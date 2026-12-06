@@ -14,61 +14,7 @@ field	Elemental::RenderTargetManager	0x0c	int	field_0c	read in one method, no ot
 field	Elemental::RenderTargetManager	0x10	void*	field_10	freed in dtor if nonzero
 field	Elemental::RenderTargetManager	0x18	void*	field_18	freed in dtor if nonzero
 
-struct	Elemental::Snapshot	0x2fc	-	size is a minimum (last field 0x2f8); layout from dtor 0055ab00 and vf01; fields are grouped in 16-byte sets: index, pointer, count, count
-field	Elemental::Snapshot	0x00	void*	vftable	stored in dtor 0055ab00
-field	Elemental::Snapshot	0x10	int	field_10	counter; compared with count at 0x230 in vf01 (doubled as a grow step)
-field	Elemental::Snapshot	0x14	int	field_14	counter; compared with count at 0x240 in vf01
-field	Elemental::Snapshot	0x18	int	field_18	counter; compared with count at 0x250 in vf01
-field	Elemental::Snapshot	0x1c	int	field_1c	counter; compared with 0x260 in vf01
-field	Elemental::Snapshot	0x20	int	field_20	counter; compared with 0x290 in vf01
-field	Elemental::Snapshot	0x24	int	field_24	counter; compared with 0x2a0 in vf01
-field	Elemental::Snapshot	0x28	int	field_28	counter; compared with 0x270 in vf01
-field	Elemental::Snapshot	0x1f8	void*	field_1f8	nonzero-checked in one method
-field	Elemental::Snapshot	0x210	void*	field_210	struct pointer; dtor zeroes its +0x10 and +0x14 and frees its two sub-pointers and itself
-field	Elemental::Snapshot	0x214	void*	field_214	freed in dtor if nonzero
-field	Elemental::Snapshot	0x220	void*	field_220	freed in dtor if nonzero
-field	Elemental::Snapshot	0x22c	int	field_22c	count; zeroed in dtor when > 0
-field	Elemental::Snapshot	0x230	int	field_230	index; zeroed in dtor and checked < 0
-field	Elemental::Snapshot	0x234	void*	field_234	freed then zeroed in dtor
-field	Elemental::Snapshot	0x238	int	field_238	count; zeroed in dtor when > 0
-field	Elemental::Snapshot	0x23c	int	field_23c	count; zeroed in dtor when > 0
-field	Elemental::Snapshot	0x240	int	field_240	index; zeroed in dtor and checked < 0
-field	Elemental::Snapshot	0x244	void*	field_244	freed then zeroed in dtor
-field	Elemental::Snapshot	0x248	int	field_248	count; zeroed in dtor when > 0
-field	Elemental::Snapshot	0x24c	int	field_24c	count; zeroed in dtor when > 0
-field	Elemental::Snapshot	0x250	int	field_250	index; zeroed in dtor and checked < 0
-field	Elemental::Snapshot	0x254	void*	field_254	freed then zeroed in dtor
-field	Elemental::Snapshot	0x258	int	field_258	count; zeroed in dtor when > 0
-field	Elemental::Snapshot	0x25c	int	field_25c	count; zeroed in dtor when > 0
-field	Elemental::Snapshot	0x260	int	field_260	index; zeroed in dtor and checked < 0
-field	Elemental::Snapshot	0x264	void*	field_264	freed then zeroed in dtor
-field	Elemental::Snapshot	0x268	int	field_268	count; zeroed in dtor when > 0
-field	Elemental::Snapshot	0x26c	int	field_26c	count; zeroed in dtor when > 0
-field	Elemental::Snapshot	0x270	int	field_270	index; zeroed in dtor and checked < 0
-field	Elemental::Snapshot	0x274	void*	field_274	freed then zeroed in dtor
-field	Elemental::Snapshot	0x278	int	field_278	count; zeroed in dtor when > 0
-field	Elemental::Snapshot	0x27c	int	field_27c	zeroed in one method
-field	Elemental::Snapshot	0x280	int	field_280	index; zeroed, checked < 0
-field	Elemental::Snapshot	0x284	void*	field_284	freed in dtor if nonzero
-field	Elemental::Snapshot	0x288	uint	field_288	compared with a uint in one method
-field	Elemental::Snapshot	0x28c	int	field_28c	count; zeroed in dtor when > 0
-field	Elemental::Snapshot	0x290	int	field_290	index; zeroed in dtor and checked < 0
-field	Elemental::Snapshot	0x294	void*	field_294	freed then zeroed in dtor
-field	Elemental::Snapshot	0x298	int	field_298	count; zeroed in dtor when > 0
-field	Elemental::Snapshot	0x29c	int	field_29c	count; zeroed in dtor when > 0
-field	Elemental::Snapshot	0x2a0	int	field_2a0	index; zeroed in dtor and checked < 0
-field	Elemental::Snapshot	0x2a4	void*	field_2a4	freed then zeroed in dtor
-field	Elemental::Snapshot	0x2a8	int	field_2a8	count; zeroed in dtor when > 0
-field	Elemental::Snapshot	0x2b0	void*	field_2b0	freed in dtor if nonzero
-field	Elemental::Snapshot	0x2b8	void*	field_2b8	freed in dtor if nonzero
-field	Elemental::Snapshot	0x2e0	void*	field_2e0	array of pointers (indexed *4); element +0xc zeroed in a method
-field	Elemental::Snapshot	0x2e4	int	field_2e4	loop bound for the 0x2e0 / 0x2e8 arrays
-field	Elemental::Snapshot	0x2e8	void*	field_2e8	table of function pointers indexed by a loop counter (called with this)
-field	Elemental::Snapshot	0x2f0	void*	field_2f0	freed in dtor if nonzero
-field	Elemental::Snapshot	0x2f8	void*	field_2f8	freed in dtor if nonzero
 
-struct	FPStateSaver	0x04	-	size is a minimum; ctor 00531ed0 and vf00 only store the vftable, no other this-fields seen
-field	FPStateSaver	0x00	void*	vftable	stored in ctor 00531ed0 and vf00 (00531ee0, scalar dtor frees this when bit 0 of param set)
 
 struct	Generic::Clock	0x28	-	list node: parent at 0x08, sibling link at 0x0c, child list head at 0x10 (ctor 00671b50 pushes itself onto parent's child list; dtor 00487c10 unlinks)
 field	Generic::Clock	0x00	void*	vftable	stored in ctor/dtor
@@ -130,3 +76,88 @@ field	IO::ReadCommand	0x10	int	field_10	zeroed in ctor
 field	IO::ReadCommand	0x14	int	field_14	zeroed in ctor
 field	IO::ReadCommand	0x18	uint	field_18	ctor param 5
 field	IO::ReadCommand	0x1c	uint	flags	bitfield: bit 0 set to 1 in ctor; bits 16-18 cleared; bits 24-31 = byte ctor param 6 (read in 2 methods)
+# --- redo pass (field_usage fix) ---
+struct	Elemental::Snapshot	0x2fc	-	size is a minimum (last field 0x2f8); layout from dtor 0055ab00 and vf01; ctor 00559e10 (filed as std::bad_alloc::ctor_dtor) covers 0x210-0x2ec; fields are grouped in 16-byte sets: index, pointer, count, count
+field	Elemental::Snapshot	0x00	void*	vftable	stored in dtor 0055ab00
+field	Elemental::Snapshot	0x10	int	field_10	counter; compared with count at 0x230 in vf01 (doubled as a grow step)
+field	Elemental::Snapshot	0x14	int	field_14	counter; compared with count at 0x240 in vf01
+field	Elemental::Snapshot	0x18	int	field_18	counter; compared with count at 0x250 in vf01
+field	Elemental::Snapshot	0x1c	int	field_1c	counter; compared with 0x260 in vf01
+field	Elemental::Snapshot	0x20	int	field_20	counter; compared with 0x290 in vf01
+field	Elemental::Snapshot	0x24	int	field_24	counter; compared with 0x2a0 in vf01
+field	Elemental::Snapshot	0x28	int	field_28	counter; compared with 0x270 in vf01
+field	Elemental::Snapshot	0x1f8	void*	field_1f8	nonzero-checked in one method
+field	Elemental::Snapshot	0x1fc	byte	field_1fc	nonzero-checked in one method
+field	Elemental::Snapshot	0x210	void*	field_210	struct pointer; ctor 00559e10 allocates 0x100 bytes here; dtor zeroes its +0x10 and +0x14 and frees its two sub-pointers and itself
+field	Elemental::Snapshot	0x214	void*	field_214	freed in dtor if nonzero; zeroed in ctor
+field	Elemental::Snapshot	0x218	int	field_218	zeroed in ctor
+field	Elemental::Snapshot	0x21c	int	field_21c	set to -3 in ctor
+field	Elemental::Snapshot	0x220	void*	field_220	freed in dtor if nonzero
+field	Elemental::Snapshot	0x224	int	field_224	zeroed in ctor
+field	Elemental::Snapshot	0x22c	int	field_22c	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x230	int	field_230	index; zeroed in dtor and checked < 0
+field	Elemental::Snapshot	0x234	void*	field_234	freed then zeroed in dtor
+field	Elemental::Snapshot	0x238	int	field_238	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x23c	int	field_23c	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x240	int	field_240	index; zeroed in dtor and checked < 0
+field	Elemental::Snapshot	0x244	void*	field_244	freed then zeroed in dtor
+field	Elemental::Snapshot	0x248	int	field_248	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x24c	int	field_24c	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x250	int	field_250	index; zeroed in dtor and checked < 0
+field	Elemental::Snapshot	0x254	void*	field_254	freed then zeroed in dtor
+field	Elemental::Snapshot	0x258	int	field_258	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x25c	int	field_25c	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x260	int	field_260	index; zeroed in dtor and checked < 0
+field	Elemental::Snapshot	0x264	void*	field_264	freed then zeroed in dtor
+field	Elemental::Snapshot	0x268	int	field_268	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x26c	int	field_26c	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x270	int	field_270	index; zeroed in dtor and checked < 0
+field	Elemental::Snapshot	0x274	void*	field_274	freed then zeroed in dtor
+field	Elemental::Snapshot	0x278	int	field_278	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x27c	int	field_27c	zeroed in one method
+field	Elemental::Snapshot	0x280	int	field_280	index; zeroed, checked < 0
+field	Elemental::Snapshot	0x284	void*	field_284	freed in dtor if nonzero
+field	Elemental::Snapshot	0x288	uint	field_288	compared with a uint in one method
+field	Elemental::Snapshot	0x28c	int	field_28c	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x290	int	field_290	index; zeroed in dtor and checked < 0
+field	Elemental::Snapshot	0x294	void*	field_294	freed then zeroed in dtor
+field	Elemental::Snapshot	0x298	int	field_298	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x29c	int	field_29c	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x2a0	int	field_2a0	index; zeroed in dtor and checked < 0
+field	Elemental::Snapshot	0x2a4	void*	field_2a4	freed then zeroed in dtor
+field	Elemental::Snapshot	0x2a8	int	field_2a8	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x2b0	void*	field_2b0	freed in dtor if nonzero; zeroed in ctor
+field	Elemental::Snapshot	0x2b4	int	field_2b4	zeroed in ctor
+field	Elemental::Snapshot	0x2b8	void*	field_2b8	freed in dtor if nonzero; zeroed in ctor
+field	Elemental::Snapshot	0x2bc	int	field_2bc	zeroed in ctor
+field	Elemental::Snapshot	0x2c0	byte	field_2c0	set to 1 in ctor
+field	Elemental::Snapshot	0x2c1	byte	field_2c1	zeroed in ctor
+field	Elemental::Snapshot	0x2c4	int	field_2c4	-1 in ctor (index-like)
+field	Elemental::Snapshot	0x2c8	int	field_2c8	-1 in ctor (index-like)
+field	Elemental::Snapshot	0x2cc	int	field_2cc	-1 in ctor (index-like)
+field	Elemental::Snapshot	0x2d0	int	field_2d0	-1 in ctor (index-like)
+field	Elemental::Snapshot	0x2d8	int	field_2d8	zeroed in ctor
+field	Elemental::Snapshot	0x2dc	int	field_2dc	zeroed in ctor
+field	Elemental::Snapshot	0x2e0	void*	field_2e0	array of pointers (indexed *4); element +0xc zeroed in a method; zeroed in ctor
+field	Elemental::Snapshot	0x2e4	int	field_2e4	loop bound for the 0x2e0 / 0x2e8 arrays
+field	Elemental::Snapshot	0x2e8	void*	field_2e8	table of function pointers indexed by a loop counter (called with this)
+field	Elemental::Snapshot	0x2ec	int	field_2ec	zeroed in ctor
+field	Elemental::Snapshot	0x2f0	void*	field_2f0	freed in dtor if nonzero
+field	Elemental::Snapshot	0x2f8	void*	field_2f8	freed in dtor if nonzero
+struct	FPStateSaver	0x1c0	-	size is a minimum (last field 0x1bc); the 0x74-0xa0 block is a 2-D position step: clamp window 0x74/0x78, positions from velocity*dt, stopped flag 0xd2. Method 008f6a50 (misfiled as ctor_dtor) uses all of these
+field	FPStateSaver	0x00	void*	vftable	stored in ctor 00531ed0 and vf00 00531ee0 (scalar dtor frees this when bit 0 of param set)
+field	FPStateSaver	0x74	float	clamp_lo	lower bound of the clamp applied to out_y (0x90), used with 0x78
+field	FPStateSaver	0x78	float	clamp_hi	upper bound of the clamp applied to out_y (0x90)
+field	FPStateSaver	0x7c	float	base_y	out_y = vel_y*dt + base_y (0x90 path)
+field	FPStateSaver	0x80	float	base_x	out_x = vel_x*dt + base_x (0x94)
+field	FPStateSaver	0x84	float	base_angle	out_angle = angle_rate*dt + base_angle (0x98); angle_rate is the float param_2[2] of 008f6a50
+field	FPStateSaver	0x88	float	vel_x	ctor-side param_2[1] stored here; read for out_x; zeroed by |v| test for is_still (0xd2); copied to 0x9c
+field	FPStateSaver	0x8c	float	vel_y	param_2[0] stored here; read for out_y; copied to 0xa0
+field	FPStateSaver	0x90	float	out_y	clamped y result written each step
+field	FPStateSaver	0x94	float	out_x	x result written each step
+field	FPStateSaver	0x98	float	out_angle	angle result written each step (Angle_WrapVec3ToTau called after)
+field	FPStateSaver	0x9c	float	prev_vx	copy of vel_x taken at the end of the step
+field	FPStateSaver	0xa0	float	prev_vy	copy of vel_y taken at the end of the step
+field	FPStateSaver	0xd2	bool	is_still	1 when |vel_x| and |vel_y| are both <= 0.0001 (set at the end of the step)
+field	FPStateSaver	0x1bc	uint	field_1bc	param_5 stored at the end of the step
+method	008f6a50	StepPosition	update step: velocity clamp, out_x/out_y/out_angle, is_still flag, copies velocity to 0x9c/0xa0 (misfiled under ctor_dtor)

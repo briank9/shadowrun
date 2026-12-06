@@ -1,0 +1,148 @@
+# REDO batch 004 (layer 1 layout). Complete replacement specs for the 5 classes in batch_004.list.
+# Constructors are taken from src/ctor_index.tsv (real_class column); several are filed under misleading names
+# (Netlib::UserIdentifier::ctor_dtor, std::bad_alloc::ctor_dtor, DirectX::JoystickAxisBinding::ctor_dtor).
+struct	Netlib::DyconetHiveState	0x2f4	Netlib::HiveState	base size 0x4 (Netlib::HiveState spec); ctor 0065c550 (ctor_index real_class DyconetHiveState, filed as Netlib::UserIdentifier::ctor_dtor) stores DyconetHiveState vftable at 0x00 and a 2nd vftable at 0x08; NetworkAddress embedded at 0xd0 not typed; size is a minimum (last field 0x2f0)
+field	Netlib::DyconetHiveState	0x08	void*	vftable_08	2nd vftable stored in ctor
+field	Netlib::DyconetHiveState	0x0c	byte	field_0c	zeroed in ctor
+field	Netlib::DyconetHiveState	0x50	int	field_50	zeroed in ctor
+field	Netlib::DyconetHiveState	0x54	uint	field_54	0x80000000 in ctor (unset sentinel)
+field	Netlib::DyconetHiveState	0x5c	void*	field_5c	self-pointer to 0x68 in ctor (list sentinel)
+field	Netlib::DyconetHiveState	0x60	int	field_60	zeroed in ctor
+field	Netlib::DyconetHiveState	0x68	void*	embedded_68	embedded object, its vftable is stored at 0x68 in ctor
+field	Netlib::DyconetHiveState	0x6c	byte	field_6c	zeroed in ctor (inside embedded object at 0x68)
+field	Netlib::DyconetHiveState	0xb0	int	field_b0	zeroed in ctor
+field	Netlib::DyconetHiveState	0xb4	uint	field_b4	0x80000000 in ctor
+field	Netlib::DyconetHiveState	0xbc	int	field_bc	zeroed in ctor
+field	Netlib::DyconetHiveState	0xc0	void*	field_c0	self-pointer to 0x08 in ctor (list sentinel)
+field	Netlib::DyconetHiveState	0xc8	int	field_c8	zeroed in ctor
+field	Netlib::DyconetHiveState	0x25c	void*	field_25c	zeroed in ctor; object pointer, vfunc +0x58 called on it in vf00 and +0x5c in another method
+field	Netlib::DyconetHiveState	0x260	int	field_260	3 in ctor
+field	Netlib::DyconetHiveState	0x264	void*	embedded_264	embedded DyconetConnectionIndex object, vftable stored at 0x264 in ctor
+field	Netlib::DyconetHiveState	0x268	byte	field_268	zeroed in ctor (inside embedded object at 0x264)
+field	Netlib::DyconetHiveState	0x2a8	uint	field_2a8	0x80000000 in ctor
+field	Netlib::DyconetHiveState	0x2ac	void*	embedded_2ac	embedded UserIndex object, vftable stored at 0x2ac in ctor
+field	Netlib::DyconetHiveState	0x2b0	byte	field_2b0	zeroed in ctor (inside embedded object at 0x2ac)
+field	Netlib::DyconetHiveState	0x2f0	int	field_2f0	zeroed in ctor
+
+struct	Elemental::Shader	0x63	Connect::Node	base size 0xc (Connect::Node spec); ctor 0057a880 (ctor_index real_class Elemental::Shader, filed as std::bad_alloc::ctor_dtor) zeroes 0x10-0x5c and sets 0x60-0x62; dtor 0057a2c0 (same filing) frees 0x18, 0x24, 0x2c, 0x3c, 0x44, 0x54; size is a minimum (last field 0x62)
+field	Elemental::Shader	0x10	byte[8]	field_10	8-byte block written by vf02 (serialize); ints zeroed in ctor
+field	Elemental::Shader	0x18	void*	field_18	not set in ctor; pushed to a free slist in dtor
+field	Elemental::Shader	0x24	void*	field_24	int array with element count at 0x28; freed in dtor
+field	Elemental::Shader	0x28	int	count_28	element count for array at 0x24 (set to DAT_0110125c in ctor)
+field	Elemental::Shader	0x2c	void*	field_2c	array of 0x20-byte elements (element dtor Obj_FreeOwnedPtr3), count in header; freed in dtor
+field	Elemental::Shader	0x30	int	field_30	zeroed in ctor
+field	Elemental::Shader	0x34	int	field_34	zeroed in ctor
+field	Elemental::Shader	0x38	int	field_38	zeroed in ctor
+field	Elemental::Shader	0x3c	void*	field_3c	zeroed in ctor; freed in dtor
+field	Elemental::Shader	0x40	int	field_40	zeroed in ctor
+field	Elemental::Shader	0x44	void*	field_44	array of 0x10-byte elements (element dtor Wrap_FreeMember0x08), count at 0x48; freed in dtor
+field	Elemental::Shader	0x48	int	count_48	element count for array at 0x44 (compared with DAT_0110125c in ctor)
+field	Elemental::Shader	0x4c	int	field_4c	zeroed in ctor
+field	Elemental::Shader	0x50	int	field_50	zeroed in ctor
+field	Elemental::Shader	0x54	void*	field_54	zeroed in ctor; freed in dtor
+field	Elemental::Shader	0x58	int	field_58	zeroed in ctor
+field	Elemental::Shader	0x5c	int	field_5c	zeroed in ctor
+field	Elemental::Shader	0x60	byte	field_60	zeroed in ctor
+field	Elemental::Shader	0x61	byte	field_61	zeroed in ctor
+field	Elemental::Shader	0x62	byte	field_62	zeroed in ctor
+
+struct	Adept::Player	0x12c	Connect::Node	base size 0xc (Connect::Node spec); ctor 0050f070 (ctor_index real_class Adept::Player, filed as Netlib::UserIdentifier::ctor_dtor) stores Adept::Player vftable at 0x00 and an Adept::PlayerIdentifier vftable at 0x10 (second base, its spec size 0x304 is not applied here); dtor 0050eb30; size is a minimum (last field 0x128)
+field	Adept::Player	0x10	void*	vftable_10	Adept::PlayerIdentifier vftable stored in ctor (2nd base)
+field	Adept::Player	0x14	byte	field_14	zeroed in ctor
+field	Adept::Player	0x58	int	field_58	zeroed in ctor
+field	Adept::Player	0x5c	uint	field_5c	0x80000000 in ctor
+field	Adept::Player	0x60	void*	embedded_60	embedded object, vftable stored at 0x60 in ctor
+field	Adept::Player	0x64	byte	field_64	zeroed in ctor
+field	Adept::Player	0xa8	int	field_a8	zeroed in ctor
+field	Adept::Player	0xac	uint	field_ac	0x80000000 in ctor
+field	Adept::Player	0xb0	void*	embedded_b0	embedded DyconetConnectionIdentifier, vftable stored at 0xb0 in ctor
+field	Adept::Player	0xb4	byte	field_b4	zeroed in ctor
+field	Adept::Player	0xf8	int	field_f8	zeroed in ctor
+field	Adept::Player	0xfc	uint	field_fc	0x80000000 in ctor
+field	Adept::Player	0x100	int	field_100	4 in ctor
+field	Adept::Player	0x104	byte	field_104	returned / assigned by two methods
+field	Adept::Player	0x105	byte	field_105	returned / assigned by two methods
+field	Adept::Player	0x108	int	field_108	zeroed in ctor
+field	Adept::Player	0x10c	int	field_10c	zeroed in ctor
+field	Adept::Player	0x110	void*	field_110	zeroed in ctor; freed in dtor (Mem_FreeOrRelease)
+field	Adept::Player	0x114	int	field_114	zeroed in ctor
+field	Adept::Player	0x118	Handle	field_118	handle into g_HandleTable, zeroed in ctor and validated in dtor; object vfunc +0xd4 called
+field	Adept::Player	0x11c	uint	field_11c	zeroed in ctor; assigned from param_2+4 in one method
+field	Adept::Player	0x120	byte[8]	field_120	zeroed in ctor (8 bytes)
+field	Adept::Player	0x128	uint	field_128	compared with *param_2 in one method
+
+struct	sr::FlyGhost	0x3a5	Elemental::Ghost	base size 0x4 is a placeholder (Elemental::Ghost has no proven layout); ctor 007c0b60 (ctor_index real_class sr::FlyGhost, filed as DirectX::JoystickAxisBinding::ctor_dtor) builds 6 embedded DeviceAxisBinding objects (0x8c-0x12c, 0x20 apart) and 10 embedded switch bindings (0x14c-0x368, 0x3c apart); size is a minimum (last field 0x3a4)
+field	sr::FlyGhost	0x04	byte	field_04	tested == 0 in one method
+field	sr::FlyGhost	0x08	float	field_08	scalar in motion update; written with -(f08)*f0c into 0x28
+field	sr::FlyGhost	0x0c	float	field_0c	scalar, multiplied into 0x28
+field	sr::FlyGhost	0x10	float	field_10	scalar, divides a speed term
+field	sr::FlyGhost	0x14	float	field_14	vector/state component; copied to 0x34 and back in 2 methods
+field	sr::FlyGhost	0x18	float	field_18	vector/state component; copied to 0x38 and back
+field	sr::FlyGhost	0x1c	float	field_1c	vector/state component; copied to 0x3c and back
+field	sr::FlyGhost	0x20	float	field_20	vector/state component; copied to 0x40 and back
+field	sr::FlyGhost	0x24	float	field_24	vector/state component; copied to 0x44 and back
+field	sr::FlyGhost	0x28	float	field_28	vector/state component; copied to 0x48 and back; also used in 0x74..0x7c terms
+field	sr::FlyGhost	0x2c	float	field_2c	zeroed or set in a method
+field	sr::FlyGhost	0x30	float	field_30	scaled by 1.5 in a method
+field	sr::FlyGhost	0x34	float	field_34	copy of 0x14 (previous state)
+field	sr::FlyGhost	0x38	float	field_38	copy of 0x18 (previous state)
+field	sr::FlyGhost	0x3c	float	field_3c	copy of 0x1c (previous state)
+field	sr::FlyGhost	0x40	float	field_40	copy of 0x20 (previous state)
+field	sr::FlyGhost	0x44	float	field_44	copy of 0x24 (previous state)
+field	sr::FlyGhost	0x48	float	field_48	copy of 0x28 (previous state)
+field	sr::FlyGhost	0x50	float	field_50	3x4 matrix/vector term, rotated in a method (0x50..0x7c)
+field	sr::FlyGhost	0x54	float	field_54	matrix/vector term (0x50..0x7c)
+field	sr::FlyGhost	0x58	float	field_58	matrix/vector term (0x50..0x7c)
+field	sr::FlyGhost	0x5c	float	field_5c	matrix/vector term (0x50..0x7c)
+field	sr::FlyGhost	0x60	float	field_60	matrix/vector term (0x50..0x7c)
+field	sr::FlyGhost	0x64	float	field_64	matrix/vector term (0x50..0x7c)
+field	sr::FlyGhost	0x68	float	field_68	matrix/vector term (0x50..0x7c)
+field	sr::FlyGhost	0x6c	float	field_6c	matrix/vector term (0x50..0x7c)
+field	sr::FlyGhost	0x70	float	field_70	matrix/vector term (0x50..0x7c)
+field	sr::FlyGhost	0x74	float	field_74	matrix/vector term (0x50..0x7c), assigned from 0x20 in one method
+field	sr::FlyGhost	0x78	float	field_78	matrix/vector term (0x50..0x7c), assigned from 0x24 in one method
+field	sr::FlyGhost	0x7c	float	field_7c	matrix/vector term (0x50..0x7c), assigned from 0x28 in one method
+field	sr::FlyGhost	0x80	int	field_80	zeroed in ctor
+field	sr::FlyGhost	0x84	float	field_84	angle-like value, converted by 100*pi/180 in a method
+field	sr::FlyGhost	0x88	byte	field_88	toggled (xor 1) in two methods
+field	sr::FlyGhost	0x89	byte	field_89	toggled in one method
+field	sr::FlyGhost	0x8a	byte	field_8a	tested != 0 in one method
+field	sr::FlyGhost	0x8b	byte	field_8b	1 in ctor; tested != 0 in one method
+field	sr::FlyGhost	0x8c	void*	binding_8c	embedded DeviceAxisBinding "TransY" (vptr at +0 set in ctor; vfunc +0x8 called in a method); NOT a pointer
+field	sr::FlyGhost	0x90	void*	field_90	+4 inside binding_8c (uncovered offset, not decoded)
+field	sr::FlyGhost	0xac	void*	binding_ac	embedded DeviceAxisBinding "TransX" (vptr at +0); vfunc +0x8 called in a method
+field	sr::FlyGhost	0xb0	void*	field_b0	+4 inside binding_ac (uncovered offset, not decoded)
+field	sr::FlyGhost	0xcc	void*	binding_cc	embedded DeviceAxisBinding "Pitch" (vptr at +0); vfunc +0x8 called in a method
+field	sr::FlyGhost	0xd0	void*	field_d0	+4 inside binding_cc (uncovered offset, not decoded)
+field	sr::FlyGhost	0xec	void*	binding_ec	embedded DeviceAxisBinding (name from DAT_00f4b79c, vptr at +0); vfunc +0x8 called in a method
+field	sr::FlyGhost	0xf0	void*	field_f0	+4 inside binding_ec (uncovered offset, not decoded)
+field	sr::FlyGhost	0x10c	void*	binding_10c	embedded DeviceAxisBinding "Left Trigger" (vptr at +0); vfunc +0x8 called in a method
+field	sr::FlyGhost	0x110	void*	field_110	+4 inside binding_10c; refcounted pointer (InterlockedDecrement at ptr-4) in dtor 007c10e0
+field	sr::FlyGhost	0x12c	void*	binding_12c	embedded DeviceAxisBinding "Right Trigger" (vptr at +0); vfunc +0x8 called in a method
+field	sr::FlyGhost	0x130	void*	field_130	+4 inside binding_12c; refcounted pointer (InterlockedDecrement at ptr-4) in dtor 007c10e0
+field	sr::FlyGhost	0x14c	void*	binding_14c	embedded JoystickSwitchBinding "Throttle up" (vptr at +0); vfunc +0xc called in a method
+field	sr::FlyGhost	0x188	void*	binding_188	embedded JoystickSwitchBinding "Throttle down" (vptr at +0); vfunc +0xc called in a method
+field	sr::FlyGhost	0x1c4	void*	binding_1c4	embedded JoystickSwitchBinding "Reset" (vptr at +0); vfunc +0xc called in a method
+field	sr::FlyGhost	0x200	void*	binding_200	embedded JoystickSwitchBinding (vptr at +0); vfunc +0xc called in a method
+field	sr::FlyGhost	0x23c	void*	binding_23c	embedded JoystickSwitchBinding (vptr at +0, set in dtor 007c10e0)
+field	sr::FlyGhost	0x278	void*	binding_278	embedded JoystickSwitchBinding (vptr at +0, set in dtor 007c10e0)
+field	sr::FlyGhost	0x2b4	void*	binding_2b4	embedded JoystickSwitchBinding (vptr at +0, set in dtor 007c10e0)
+field	sr::FlyGhost	0x2f0	void*	binding_2f0	embedded JoystickSwitchBinding (vptr at +0, set in dtor 007c10e0)
+field	sr::FlyGhost	0x32c	void*	binding_32c	embedded JoystickSwitchBinding (vptr at +0, set in dtor 007c10e0)
+field	sr::FlyGhost	0x368	void*	binding_368	embedded DeviceBinding (vptr at +0); vfunc +0xc called in a method
+field	sr::FlyGhost	0x3a4	byte	field_3a4	tested == 0 in one method (just past the last binding)
+
+struct	PC::DInput	0x92	DirectX::GenericInput	base size 0x49 (DirectX::GenericInput spec); ctor 00677760 (ctor_index real_class PC::DInput, filed as std::bad_alloc::ctor_dtor) stores its own vftable and the param_1..param_5 values; uncovered offsets 0x120-0x244 are NOT PC::DInput fields: they come from misnamed functions (Netlib_UpdateSkillEntry, Net_UpdateRollingRate, Overlapped_Init, ...), not typed; size is a minimum (last field 0x91)
+field	PC::DInput	0x50	void*	hwnd	HWND: ClientToScreen target, compared with GetForegroundWindow result in a method; param_1 stored in ctor
+field	PC::DInput	0x54	uint	field_54	param_2 stored in ctor
+field	PC::DInput	0x58	void*	field_58	IDirectInput8* out-param of DirectInput8Create in ctor; released via vfunc +0x8 in dtor (guarded by non-null); non-null tested in a method
+field	PC::DInput	0x5c	byte	field_5c	param_3 stored in ctor; tested in two methods
+field	PC::DInput	0x60	int	field_60	zeroed in ctor
+field	PC::DInput	0x64	int	field_64	zeroed in ctor
+field	PC::DInput	0x68	int	field_68	zeroed in ctor
+field	PC::DInput	0x6c	int	field_6c	zeroed in ctor
+field	PC::DInput	0x70	byte[8]	field_70	copied from 0x80 (clip rect) in ctor
+field	PC::DInput	0x78	byte[8]	field_78	copied from 0x88 (clip rect) in ctor
+field	PC::DInput	0x80	byte[0x10]	clip_rect_80	RECT written by GetClipCursor in ctor
+field	PC::DInput	0x90	byte	field_90	param_5 stored in ctor
+field	PC::DInput	0x91	byte	field_91	set to 1 in one method; tested in another

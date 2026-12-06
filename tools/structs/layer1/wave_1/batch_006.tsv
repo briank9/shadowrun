@@ -1,10 +1,5 @@
 # wave 1 batch 006: 10 classes. Base Connect::Node (size 0x0c, vftable at 0x00, id_08 at 0x08) occupies 0x00-0x0b in every class; no fields listed there.
 # Sizes are minimums (covering the last field) unless marked exact.
-struct	Adept::Player	0x12c	Connect::Node	size is a minimum; only the dtor (ctor_dtor 0050eb30) is visible, no ctor found; 0x120-0x127 unused by known methods
-field	Adept::Player	0x110	void*	field_110	freed in dtor (Mem_FreeOrRelease)
-field	Adept::Player	0x118	Handle	field_118	handle into g_HandleTable, validated in dtor; object vfunc +0xd4 called
-field	Adept::Player	0x11c	uint	field_11c	assigned from param_2+4 in one method
-field	Adept::Player	0x128	uint	field_128	compared with *param_2 in one method
 
 struct	Adept::Population	0x54	Connect::Node	size is a minimum; ctor_dtor 00525b70 calls base init (Obj_SetField8) then stores vftable; three ptr/count/index triples at 0x10, 0x20, 0x30
 field	Adept::Population	0x10	void*	field_10	ptr set from helper return in ctor; triple with 0x14/0x18
@@ -57,25 +52,6 @@ field	Adept::WSoundInstance	0x14	int	count	element count for the array at 0x18 (
 field	Adept::WSoundInstance	0x18	void*	items	array of element pointers (each freed in dtor, then the array itself)
 field	Adept::WSoundInstance	0x1c	int	field_1c	1 in ctor
 
-struct	Adept::WSoundManager	0xd4	Connect::Node	size is a minimum (largest access 0xbc+0x18); no ctor found, layout from dtor 004e48d0 (ctor_dtor)
-field	Adept::WSoundManager	0x0c	bool	akMemInit	AK::MemoryMgr::Term / DestroyPool guarded by this
-field	Adept::WSoundManager	0x0d	bool	akSoundInit	AK::SoundEngine::Term guarded by this
-field	Adept::WSoundManager	0x10	void*	field_10	WSoundIO object: ctor_dtor then freed in dtor
-field	Adept::WSoundManager	0x14	void*	field_14	object with vfunc +0 called in dtor
-field	Adept::WSoundManager	0x18	int	pool_id	memory pool id, -1 = none
-field	Adept::WSoundManager	0x20	void*	field_20	eh vector array (count at -4), StrBuf_Release per element
-field	Adept::WSoundManager	0x28	void*	field_28	freed in dtor
-field	Adept::WSoundManager	0x30	uint[2]	field_30	8 bytes zeroed in one method
-field	Adept::WSoundManager	0x38	void*	field_38	byte array, freed in dtor
-field	Adept::WSoundManager	0x40	void*	field_40	freed in dtor
-field	Adept::WSoundManager	0x48	void*	field_48	freed in dtor
-field	Adept::WSoundManager	0x50	void*	field_50	freed in dtor
-field	Adept::WSoundManager	0x5c	void*	tree_head	tree erased and freed in dtor
-field	Adept::WSoundManager	0x60	uint	field_60	zeroed in dtor
-field	Adept::WSoundManager	0x64	byte[0x18]	cs_64	CRITICAL_SECTION (DeleteCriticalSection in dtor)
-field	Adept::WSoundManager	0x84	void*	field_84	freed in dtor
-field	Adept::WSoundManager	0x90	byte[0x18]	cs_90	CRITICAL_SECTION (DeleteCriticalSection in dtor)
-field	Adept::WSoundManager	0xbc	byte[0x18]	cs_bc	CRITICAL_SECTION (Enter/Leave/Delete in dtor)
 
 struct	Anim::AnimStateEngine	0x70	Connect::Node	size is a minimum; ctor 004b0bb0 calls base init (Obj_SetField8), then zeroes pointer/count pairs 0x2c-0x48, flags, and sets -1 sentinels
 field	Anim::AnimStateEngine	0x14	int	field_14	-1 in ctor
@@ -132,3 +108,61 @@ field	Connect::DisplayStringTable	0x0c	void*	field_0c	buffer, freed in dtor
 field	Connect::DisplayStringTable	0x10	int	field_10	zeroed in ctor; nonzero means 0x0c buffer is live
 field	Connect::DisplayStringTable	0x14	void*	field_14	buffer, freed in dtor (passed to vfunc +0x1c with length 0x18*2)
 field	Connect::DisplayStringTable	0x18	int	count_18	element count (used as count*2 in a buffer call)
+# --- redo pass (field_usage fix) ---
+struct	Adept::Player	0x12c	Connect::Node	base size 0xc (Connect::Node spec); ctor 0050f070 (ctor_index real_class Adept::Player, filed as Netlib::UserIdentifier::ctor_dtor) stores Adept::Player vftable at 0x00 and an Adept::PlayerIdentifier vftable at 0x10 (second base, its spec size 0x304 is not applied here); dtor 0050eb30; size is a minimum (last field 0x128)
+field	Adept::Player	0x10	void*	vftable_10	Adept::PlayerIdentifier vftable stored in ctor (2nd base)
+field	Adept::Player	0x14	byte	field_14	zeroed in ctor
+field	Adept::Player	0x58	int	field_58	zeroed in ctor
+field	Adept::Player	0x5c	uint	field_5c	0x80000000 in ctor
+field	Adept::Player	0x60	void*	embedded_60	embedded object, vftable stored at 0x60 in ctor
+field	Adept::Player	0x64	byte	field_64	zeroed in ctor
+field	Adept::Player	0xa8	int	field_a8	zeroed in ctor
+field	Adept::Player	0xac	uint	field_ac	0x80000000 in ctor
+field	Adept::Player	0xb0	void*	embedded_b0	embedded DyconetConnectionIdentifier, vftable stored at 0xb0 in ctor
+field	Adept::Player	0xb4	byte	field_b4	zeroed in ctor
+field	Adept::Player	0xf8	int	field_f8	zeroed in ctor
+field	Adept::Player	0xfc	uint	field_fc	0x80000000 in ctor
+field	Adept::Player	0x100	int	field_100	4 in ctor
+field	Adept::Player	0x104	byte	field_104	returned / assigned by two methods
+field	Adept::Player	0x105	byte	field_105	returned / assigned by two methods
+field	Adept::Player	0x108	int	field_108	zeroed in ctor
+field	Adept::Player	0x10c	int	field_10c	zeroed in ctor
+field	Adept::Player	0x110	void*	field_110	zeroed in ctor; freed in dtor (Mem_FreeOrRelease)
+field	Adept::Player	0x114	int	field_114	zeroed in ctor
+field	Adept::Player	0x118	Handle	field_118	handle into g_HandleTable, zeroed in ctor and validated in dtor; object vfunc +0xd4 called
+field	Adept::Player	0x11c	uint	field_11c	zeroed in ctor; assigned from param_2+4 in one method
+field	Adept::Player	0x120	byte[8]	field_120	zeroed in ctor (8 bytes)
+field	Adept::Player	0x128	uint	field_128	compared with *param_2 in one method
+struct	Adept::WSoundManager	0xd4	Connect::Node	base Connect::Node at 0x00 (size 0xc); size 0xd4 from old spec (largest access 0xbc+0x18); layout checked against hidden ctor std::bad_alloc::ctor_dtor 004e2f00 (real class WSoundManager)
+field	Adept::WSoundManager	0x0c	bool	akMemInit	AK::MemoryMgr::Term / DestroyPool guarded by this; zeroed in ctor
+field	Adept::WSoundManager	0x0d	bool	akSoundInit	AK::SoundEngine::Term guarded by this; zeroed in ctor
+field	Adept::WSoundManager	0x0e	byte	field_0e	zeroed in ctor
+field	Adept::WSoundManager	0x10	void*	field_10	WSoundIO object: ctor_dtor then freed in dtor
+field	Adept::WSoundManager	0x14	void*	field_14	object with vfunc +0 called in dtor
+field	Adept::WSoundManager	0x18	int	pool_id	memory pool id, -1 = none (set in ctor)
+field	Adept::WSoundManager	0x1c	int	field_1c	zeroed in ctor
+field	Adept::WSoundManager	0x20	void*	field_20	eh vector array (count at -4 and at 0x24), StrBuf_Release per element
+field	Adept::WSoundManager	0x24	int	field_24	element count of the array at 0x20 (2 in ctor)
+field	Adept::WSoundManager	0x28	void*	field_28	array freed in dtor; per-element access in vf04
+field	Adept::WSoundManager	0x2c	int	field_2c	element count of the array at 0x28 (2 in ctor)
+field	Adept::WSoundManager	0x30	uint[2]	field_30	8 bytes zeroed in vf04
+field	Adept::WSoundManager	0x38	void*	field_38	byte array, freed in dtor; zeroed per element in vf04
+field	Adept::WSoundManager	0x3c	int	field_3c	element count of the array at 0x38 (2 in ctor)
+field	Adept::WSoundManager	0x40	void*	field_40	freed in dtor
+field	Adept::WSoundManager	0x44	int	field_44	element count of the array at 0x40 (2 in ctor)
+field	Adept::WSoundManager	0x48	void*	field_48	array of object pointers; freed in dtor; per-element zeroed in vf04
+field	Adept::WSoundManager	0x4c	int	field_4c	element count of the array at 0x48 (2 in ctor)
+field	Adept::WSoundManager	0x50	void*	field_50	freed in dtor; per-element zeroed in vf04
+field	Adept::WSoundManager	0x54	int	field_54	element count of the array at 0x50 (2 in ctor)
+field	Adept::WSoundManager	0x5c	void*	tree_head	tree head node (self-linked in ctor); tree erased and freed in dtor
+field	Adept::WSoundManager	0x60	uint	field_60	zeroed in ctor and dtor
+field	Adept::WSoundManager	0x64	byte[0x18]	cs_64	CRITICAL_SECTION (InitializeCriticalSection not seen here; DeleteCriticalSection in dtor)
+field	Adept::WSoundManager	0x7c	int	field_7c	zeroed in ctor; directly after cs_64
+field	Adept::WSoundManager	0x84	void*	field_84	freed in dtor; zeroed after free
+field	Adept::WSoundManager	0x88	int	field_88	zeroed in ctor
+field	Adept::WSoundManager	0x8c	int	field_8c	used in methods only (not initialised in ctor)
+field	Adept::WSoundManager	0x90	byte[0x18]	cs_90	CRITICAL_SECTION (InitializeCriticalSection in ctor, DeleteCriticalSection in dtor)
+field	Adept::WSoundManager	0xb0	void*	field_b0	set from a ctor_dtor result in ctor
+field	Adept::WSoundManager	0xb4	int	field_b4	zeroed in ctor
+field	Adept::WSoundManager	0xb8	int	field_b8	-1 in ctor
+field	Adept::WSoundManager	0xbc	byte[0x18]	cs_bc	CRITICAL_SECTION (Enter/Leave/Delete in dtor)

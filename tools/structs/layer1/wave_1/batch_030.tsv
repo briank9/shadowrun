@@ -24,11 +24,6 @@ field	Adept::NetMessage	0x39	byte[0x4000]	buffer	0x4000-byte buffer initialised 
 
 struct	Memory::Bitstream	0x36	Netlib::Bitstream	base Netlib::Bitstream at 0x00 (size 0x36); no own fields seen (only deleting dtor vf00); size is base size only
 
-struct	Netlib::Packet	0x17c	Netlib::Bitstream	base Netlib::Bitstream at 0x00 (size 0x36); size is a minimum (last field 0x17b)
-field	Netlib::Packet	0x50	int	field_50	set from Bitstream +0x14 in one method
-field	Netlib::Packet	0x54	int	field_54	set from Bitstream +0x14 in one method
-field	Netlib::Packet	0x178	short	field_178	subtracted from the byte count (bit count + 7 >> 3) in one method
-field	Netlib::Packet	0x17a	short	field_17a	result of the byte-count computation in one method
 
 struct	Netlib::FriendGameSearch	0xcd	Netlib::CGameSearchBase	base CGameSearchBase at 0x00 (size 0x96, 0x00-0x95); size is a minimum (last field 0xcc)
 field	Netlib::FriendGameSearch	0xa8	uint	field_a8	zeroed in ctor
@@ -73,3 +68,29 @@ field	Netlib::CQosManager	0x2730	uint	field_2730	zeroed in ctor; returned by vf0
 field	Netlib::CQosManager	0x2738	bool	field_2738	set to 0 in ctor when the global is unset; tested with +0x2730 in methods
 
 struct	ShadowrunConsole	0x04	Netlib::Console	base Netlib::Console at 0x00 (size 0x04); no own fields seen; ctor stores own vftable over the base slot at 0x00
+# --- redo pass (field_usage fix) ---
+struct	Netlib::Packet	0x17d	Netlib::Bitstream	base Netlib::Bitstream at 0x00 (size 0x36); ctor 0065f4e0 calls Bitstream ctor first; size is a minimum (last field 0x17c); embedded sub-object vftables at 0x58 and 0xa8 (no own fields listed inside 0x58-0x9b or 0xf8-0x177)
+field	Netlib::Packet	0x38	uint	field_38	zeroed in ctor; buffer argument of Buf_InitZero32 / Thunk_CallWithConst20 in vf01/vf02
+field	Netlib::Packet	0x3c	uint	field_3c	0x80000000 (unset sentinel) in ctor
+field	Netlib::Packet	0x40	uint	field_40	zeroed in ctor
+field	Netlib::Packet	0x44	uint	field_44	0x80000000 (unset sentinel) in ctor
+field	Netlib::Packet	0x48	uint	field_48	zeroed in ctor; buffer argument of Buf_InitZero32 in vf01/vf02
+field	Netlib::Packet	0x4c	uint	field_4c	0x80000000 then zeroed at end of ctor
+field	Netlib::Packet	0x50	int	field_50	set from Bitstream +0x14 in vf01 (and one other method)
+field	Netlib::Packet	0x54	int	field_54	set from Bitstream +0x14 in vf01
+field	Netlib::Packet	0x58	void*	field_58	vftable of embedded sub-object (block 0x58-0x9b), stored in ctor
+field	Netlib::Packet	0x5c	bool	field_5c	zeroed in ctor
+field	Netlib::Packet	0x9c	uint	field_9c	0x80000000 (unset sentinel) in ctor
+field	Netlib::Packet	0xa0	uint	field_a0	zeroed in ctor
+field	Netlib::Packet	0xa4	uint	field_a4	0x80000000 (unset sentinel) in ctor
+field	Netlib::Packet	0xa8	void*	field_a8	vftable of embedded sub-object, stored in ctor
+field	Netlib::Packet	0xac	bool	field_ac	zeroed in ctor
+field	Netlib::Packet	0xec	uint	field_ec	0x80000000 (unset sentinel) in ctor
+field	Netlib::Packet	0xf0	uint	field_f0	zeroed in ctor
+field	Netlib::Packet	0xf4	uint	field_f4	0x80000000 (unset sentinel) in ctor
+field	Netlib::Packet	0xf8	byte[0x40]	field_f8	memset 0x40 bytes to 0 in ctor
+field	Netlib::Packet	0x138	byte[0x40]	field_138	memset 0x40 bytes to 0 in ctor
+field	Netlib::Packet	0x178	short	field_178	zeroed in ctor; subtracted from the byte count in vf04
+field	Netlib::Packet	0x17a	short	field_17a	result of the byte-count computation in vf04; written by vf02 path
+field	Netlib::Packet	0x17c	bool	field_17c	ctor argument (param_2 / param_3); nonzero enables the 16-bit length write/read in vf01/vf02/vf04
+method	006632b0	Netlib::Packet::vf04	sets +0x17a from bit count and calls FUN_0065d240 when +0x17c is set

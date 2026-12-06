@@ -1,0 +1,233 @@
+# REDO batch 002 (layer 1, layout only). Complete replacement specs for 5 classes whose old specs missed offsets.
+# Uncovered offsets were in ctors filed under other names: Netlib::KeyPair::ctor_dtor (00656750) = LiveAdvertisedGame,
+# std::bad_alloc::ctor_dtor (005e70c0) = AIMap_PositionInfo, std::bad_alloc::ctor_dtor (00559e10) = Elemental::Snapshot,
+# Netlib::UserIdentifier::ctor_dtor (00657fe0) = CGameSearchBase (all from src/ctor_index.tsv). Misnamed ctor evidence used as-is.
+struct	Netlib::LiveAdvertisedGame	0x254	-	size is a minimum (last offset 0x250); ctor 00656750 (filed as Netlib::KeyPair::ctor_dtor) covers the 0x04-0x20c blocks; fields 0xdc-0xe4 copied from a parameter object; vf00 tests 0xec/0xf0
+field	Netlib::LiveAdvertisedGame	0x00	void*	vftable	depth-0 class with virtuals
+field	Netlib::LiveAdvertisedGame	0x04	byte[0x40]	field_04	zeroed in ctor 00656750
+field	Netlib::LiveAdvertisedGame	0x44	byte[0x40]	field_44	zeroed in ctor 00656750
+field	Netlib::LiveAdvertisedGame	0x84	void*	field_84	ctor points it at this+0x8c
+field	Netlib::LiveAdvertisedGame	0x88	uint	field_88	zeroed in ctor
+field	Netlib::LiveAdvertisedGame	0x8c	byte[0x40]	field_8c	zeroed in ctor
+field	Netlib::LiveAdvertisedGame	0xcc	int	field_cc	zeroed in ctor
+field	Netlib::LiveAdvertisedGame	0xd0	void*	field_d0	ctor points it at this+0x44
+field	Netlib::LiveAdvertisedGame	0xd4	uint	field_d4	zeroed in ctor
+field	Netlib::LiveAdvertisedGame	0xd8	byte	field_d8	zeroed in ctor
+field	Netlib::LiveAdvertisedGame	0xd9	byte	field_d9	zeroed in ctor
+field	Netlib::LiveAdvertisedGame	0xda	byte	field_da	zeroed in ctor
+field	Netlib::LiveAdvertisedGame	0xdb	byte	field_db	zeroed in ctor; set to 1 in one method
+field	Netlib::LiveAdvertisedGame	0xdc	int	field_dc	copied from parameter at +0x10
+field	Netlib::LiveAdvertisedGame	0xe0	int	field_e0	copied from parameter at +0x14
+field	Netlib::LiveAdvertisedGame	0xe4	uint	field_e4	copied from a ushort parameter at +0xe
+field	Netlib::LiveAdvertisedGame	0xec	int	field_ec	ctor sets 1; == 1 together with 0xf0 == 0 or 1 makes vf00 return 0
+field	Netlib::LiveAdvertisedGame	0xf0	int	field_f0	ctor sets 3, then 1; see 0xec
+field	Netlib::LiveAdvertisedGame	0xf4	void*	field_f4	vftable of an embedded NetworkTrunkPortAddress object (0xf4..0x138)
+field	Netlib::LiveAdvertisedGame	0xf8	byte	field_f8	zeroed in ctor
+field	Netlib::LiveAdvertisedGame	0x138	void*	field_138	vftable of an embedded NetworkAddress object (0x138..0x1ac)
+field	Netlib::LiveAdvertisedGame	0x13c	byte	field_13c	zeroed in ctor
+field	Netlib::LiveAdvertisedGame	0x17c	byte	field_17c	set to 1 in ctor
+field	Netlib::LiveAdvertisedGame	0x1a4	uint	field_1a4	set to 4 in ctor
+field	Netlib::LiveAdvertisedGame	0x1a8	uint	field_1a8	set to 0x80000000 in ctor
+field	Netlib::LiveAdvertisedGame	0x1ac	void*	field_1ac	vftable of an embedded object (symbol unnamed in the decompile)
+field	Netlib::LiveAdvertisedGame	0x1b0	byte	field_1b0	zeroed in ctor
+field	Netlib::LiveAdvertisedGame	0x1f0	byte[8]	field_1f0	8 bytes copied from param_2+0x44 in ctor
+field	Netlib::LiveAdvertisedGame	0x1f8	short	field_1f8	copied from param_2+0x4c in ctor
+field	Netlib::LiveAdvertisedGame	0x1fa	byte[8]	field_1fa	8 bytes copied from param_2+0x4e in ctor
+field	Netlib::LiveAdvertisedGame	0x202	byte[8]	field_202	8 bytes copied from param_2+0x56 in ctor
+field	Netlib::LiveAdvertisedGame	0x20a	short	field_20a	copied from param_2+0x5e in ctor
+field	Netlib::LiveAdvertisedGame	0x20c	byte[0x3c]	field_20c	zeroed in ctor (memset 0x40 from 0x20c)
+field	Netlib::LiveAdvertisedGame	0x248	ushort	field_248	zeroed in one method
+field	Netlib::LiveAdvertisedGame	0x24c	int	field_24c	set from a local
+field	Netlib::LiveAdvertisedGame	0x250	int	field_250	set to parameter at +0x3c plus a local
+struct	gaia::AIMap_PositionInfo	0x520	-	no base; vftable stored at 0 in ctor; size is a minimum (largest offset 0x518 double); ctor 005e70c0 (filed as std::bad_alloc::ctor_dtor) covers 0x04-0x1c and 0x20
+field	gaia::AIMap_PositionInfo	0x00	void*	vftable	stored in ctor
+field	gaia::AIMap_PositionInfo	0x04	void*	field_04	freed in dtor (Mem_FreeOrRelease); ctor 005e70c0 allocates 0x30 bytes here
+field	gaia::AIMap_PositionInfo	0x08	uint	field_08	set from param_1+0x00 in ctor 005e70c0
+field	gaia::AIMap_PositionInfo	0x0c	uint	field_0c	set from param_1+0x04 in ctor 005e70c0
+field	gaia::AIMap_PositionInfo	0x10	uint	field_10	set from param_1+0x08 in ctor 005e70c0
+field	gaia::AIMap_PositionInfo	0x14	int	field_14	set from param_1+0x0c in ctor 005e70c0; set from a param in another method
+field	gaia::AIMap_PositionInfo	0x18	int	field_18	set from param_2 in ctor 005e70c0; divided by 3 in one method
+field	gaia::AIMap_PositionInfo	0x1c	short	field_1c	16-bit param stored in ctor 005e70c0; zeroed in one method
+field	gaia::AIMap_PositionInfo	0x20	Handle	hRef_20	handle into g_HandleTable, validated with check table; set from *param_3 in ctor 005e70c0
+field	gaia::AIMap_PositionInfo	0x24	int	field_24	copied from other object +0x24 in one method
+field	gaia::AIMap_PositionInfo	0x30	int	field_30	added to a table base in one method
+field	gaia::AIMap_PositionInfo	0x38	void*	field_38	pointer to an array of 8-byte records (index * 8)
+field	gaia::AIMap_PositionInfo	0x3c	int	field_3c	tested == 0 in one method
+field	gaia::AIMap_PositionInfo	0x40	int	field_40	set to 5 in ctor
+field	gaia::AIMap_PositionInfo	0x44	float	field_44	read as float in one method, 2-byte test in another (type unsure)
+field	gaia::AIMap_PositionInfo	0x48	float	field_48	set from formula in ctor
+field	gaia::AIMap_PositionInfo	0x4c	int	field_4c	zeroed in ctor
+field	gaia::AIMap_PositionInfo	0x50	byte	field_50	set to 1 or 0 in methods
+field	gaia::AIMap_PositionInfo	0x60	int	field_60	written from return address in one method (suspect decompiler artifact)
+field	gaia::AIMap_PositionInfo	0x64	int	field_64	-1 in ctor
+field	gaia::AIMap_PositionInfo	0x74	int	field_74	read in one method
+field	gaia::AIMap_PositionInfo	0x7c	int	field_7c	copied from other object +0x450
+field	gaia::AIMap_PositionInfo	0x80	int	field_80	copied from other object +0x454
+field	gaia::AIMap_PositionInfo	0x84	int	field_84	copied from other object +0x458
+field	gaia::AIMap_PositionInfo	0x88	float	field_88	float in one method, int copy in another
+field	gaia::AIMap_PositionInfo	0x8c	int	field_8c	int copy from other object or 0
+field	gaia::AIMap_PositionInfo	0x90	int	field_90	copied from other object +0x1c
+field	gaia::AIMap_PositionInfo	0x97	byte	field_97	zeroed in one method
+field	gaia::AIMap_PositionInfo	0x98	double	field_98	compared against time values
+field	gaia::AIMap_PositionInfo	0xa0	void*	field_a0	object pointer, its +0x1a0 tested == 3
+field	gaia::AIMap_PositionInfo	0xa4	float	field_a4	read in one method
+field	gaia::AIMap_PositionInfo	0xa8	float	field_a8	set from constant in ctor
+field	gaia::AIMap_PositionInfo	0xac	float	field_ac	set from constant in ctor
+field	gaia::AIMap_PositionInfo	0xb0	float	field_b0	set from constant in ctor
+field	gaia::AIMap_PositionInfo	0xb4	byte	field_b4	zeroed in one method
+field	gaia::AIMap_PositionInfo	0xb8	double	field_b8	set from float value in one method
+field	gaia::AIMap_PositionInfo	0xcc	int	field_cc	read in one method
+field	gaia::AIMap_PositionInfo	0xd0	int	field_d0	index used in *0x40 table calc
+field	gaia::AIMap_PositionInfo	0xd4	int	field_d4	index used in short table (*2)
+field	gaia::AIMap_PositionInfo	0xd8	int	field_d8	index used in *0x1c table calc
+field	gaia::AIMap_PositionInfo	0xdc	int	field_dc	index used in *0x1c table calc
+field	gaia::AIMap_PositionInfo	0xec	int	field_ec	read in one method
+field	gaia::AIMap_PositionInfo	0xf0	int	field_f0	index used in *0x40 table calc
+field	gaia::AIMap_PositionInfo	0x100	uint	field_100	copied to local in one method
+field	gaia::AIMap_PositionInfo	0x104	uint	field_104	copied to local in one method
+field	gaia::AIMap_PositionInfo	0x108	uint	field_108	copied to local in one method
+field	gaia::AIMap_PositionInfo	0x10c	int	field_10c	read in one method
+field	gaia::AIMap_PositionInfo	0x110	int	field_110	index used in *0x40 table calc
+field	gaia::AIMap_PositionInfo	0x114	int	field_114	passed to Tile_ComputeGridCoords
+field	gaia::AIMap_PositionInfo	0x120	uint	field_120	copied to local in one method
+field	gaia::AIMap_PositionInfo	0x124	uint	field_124	copied to local in one method
+field	gaia::AIMap_PositionInfo	0x128	uint	field_128	copied to local in one method
+field	gaia::AIMap_PositionInfo	0x12d	byte	field_12d	tested in one method
+field	gaia::AIMap_PositionInfo	0x12e	byte	field_12e	tested with +0xf0 != -1 in one method
+field	gaia::AIMap_PositionInfo	0x138	int	field_138	compared to 0xc, 6, 8 (state-like)
+field	gaia::AIMap_PositionInfo	0x140	int	field_140	read in one method
+field	gaia::AIMap_PositionInfo	0x144	int	field_144	read in one method
+field	gaia::AIMap_PositionInfo	0x154	float	field_154	passed to Tile_ComputeGridCoords
+field	gaia::AIMap_PositionInfo	0x15c	void*	vec_15c_begin	vector begin, 4-byte elements (count = (end-begin) >> 2)
+field	gaia::AIMap_PositionInfo	0x160	void*	vec_160_end	vector end for the 0x15c vector
+field	gaia::AIMap_PositionInfo	0x188	void*	field_188	function pointer read and called in one method
+field	gaia::AIMap_PositionInfo	0x18c	void*	field_18c	function pointer read and called in one method
+field	gaia::AIMap_PositionInfo	0x194	void*	vec_194_begin	vector begin, 32-byte elements (count = (end-begin) >> 5)
+field	gaia::AIMap_PositionInfo	0x198	void*	vec_198_end	vector end for the 0x194 vector
+field	gaia::AIMap_PositionInfo	0x19c	void*	vec_19c_cap	vector capacity end for the 0x194 vector
+field	gaia::AIMap_PositionInfo	0x1a0	uint	field_1a0	set from uVar5 in one method
+field	gaia::AIMap_PositionInfo	0x1a4	uint	field_1a4	set from uVar5 in one method
+field	gaia::AIMap_PositionInfo	0x1cd	byte	field_1cd	tested in one method
+field	gaia::AIMap_PositionInfo	0x1d0	void*	field_1d0	object pointer, its +0x60 passed to Math_ComputeDirFromAngles
+field	gaia::AIMap_PositionInfo	0x1d8	void*	field_1d8	object pointer, its +0x16c tested
+field	gaia::AIMap_PositionInfo	0x518	double	field_518	set from float math in one method
+field	gaia::AIMap_PositionInfo	0x559	byte	field_559	tested in one method
+struct	Netlib::CGameSearchBase	0xa4	-	no base; vftable stored at 0 in ctor; size is a minimum (last offset 0xa0); ctor 00657fe0 (filed as Netlib::UserIdentifier::ctor_dtor) covers 0x0c-0xa0; buffer at 0x34 sized count (0x24) * 10
+field	Netlib::CGameSearchBase	0x00	void*	vftable	stored in ctor 006580c0 and 00657fe0
+field	Netlib::CGameSearchBase	0x0c	void*	field_0c	ctor points it at this+0x14
+field	Netlib::CGameSearchBase	0x10	int	field_10	zeroed in ctor
+field	Netlib::CGameSearchBase	0x18	int	field_18	zeroed in ctor
+field	Netlib::CGameSearchBase	0x1c	void*	field_1c	ctor points it at this+0x08
+field	Netlib::CGameSearchBase	0x20	int	field_20	zeroed in ctor
+field	Netlib::CGameSearchBase	0x24	uint	field_24	capacity, set to 100 in ctor (buffer at 0x34 is capacity * 10 bytes)
+field	Netlib::CGameSearchBase	0x28	byte	field_28	set to 1 in ctor
+field	Netlib::CGameSearchBase	0x2c	int	field_2c	zeroed in ctor
+field	Netlib::CGameSearchBase	0x30	int	field_30	zeroed in ctor
+field	Netlib::CGameSearchBase	0x34	void*	field_34	object; its vfunc +0x10 called with 0x35 in ctor/dtor 006580c0
+field	Netlib::CGameSearchBase	0x38	int	field_38	zeroed in one method
+field	Netlib::CGameSearchBase	0x3c	uint	field_3c	0x80000000 set in one method and in ctor
+field	Netlib::CGameSearchBase	0x40	void*	field_40	vftable of an embedded object (0x40..0x44)
+field	Netlib::CGameSearchBase	0x44	byte	field_44	zeroed in ctor
+field	Netlib::CGameSearchBase	0x88	int	field_88	zeroed in ctor
+field	Netlib::CGameSearchBase	0x8c	int	field_8c	set to 0x80000000 in ctor
+field	Netlib::CGameSearchBase	0x90	void*	field_90	object; its vfunc +0x24 called in vf04 (00658140), nullable
+field	Netlib::CGameSearchBase	0x94	bool	field_94	cleared in vf04 (00658140)
+field	Netlib::CGameSearchBase	0x95	bool	field_95	set to 1 in vf04 (00658140)
+field	Netlib::CGameSearchBase	0x98	int	field_98	zeroed in ctor
+field	Netlib::CGameSearchBase	0x9c	int	field_9c	zeroed in ctor
+field	Netlib::CGameSearchBase	0xa0	int	field_a0	zeroed in ctor
+struct	IO::Stream	0x1e8	-	no base; size is a minimum (last offset 0x1e4); ctor 00484c20 only stores vftable; 0x100-0x134 and 0x1e0 from other methods
+field	IO::Stream	0x00	void*	vftable	stored in ctor 00484c20
+field	IO::Stream	0x04	uint	field_04	zeroed in one method
+field	IO::Stream	0x08	uint	field_08	read as uint in one method; byte store of 0 in another (type unsure)
+field	IO::Stream	0x0c	int	field_0c	base value; used in vf02 (remaining = (0x18 - 0x10) + 0x0c) and vf03
+field	IO::Stream	0x10	uint	field_10	current offset; vf03 sets it to 0x0c + param
+field	IO::Stream	0x14	uint	field_14	high-water mark; raised by vf03 when the new offset is larger
+field	IO::Stream	0x18	int	field_18	end value; used with 0x10 and 0x0c in vf02
+field	IO::Stream	0x1c	void*	field_1c	pointer, nonzero-checked, freed or released in a method
+field	IO::Stream	0x20	void*	field_20	Win32 HANDLE, CloseHandle'd if nonzero
+field	IO::Stream	0x24	uint	field_24	capacity compared with a size in one method
+field	IO::Stream	0x28	void*	field_28	string, passed to String_AssignCStr; compared with magic 0x62737364 in one method
+field	IO::Stream	0x2c	byte	field_2c	zeroed in one method
+field	IO::Stream	0x30	uint	field_30	flags; bit 0x10000 tested in one method
+field	IO::Stream	0x34	void*	field_34	object whose +0x144 is used as a CRITICAL_SECTION
+field	IO::Stream	0xb0	void*	field_b0	refcounted buffer: InterlockedDecrement at (ptr - 4) when nonzero
+field	IO::Stream	0x100	uint	field_100	set from a parameter in one method
+field	IO::Stream	0x104	byte	field_104	zeroed in one method
+field	IO::Stream	0x118	int	field_118	added to a base index in one method
+field	IO::Stream	0x11c	uint	field_11c	compared with a uint in one method
+field	IO::Stream	0x120	void*	field_120	freed and zeroed in one method
+field	IO::Stream	0x124	uint	field_124	compared with a uint in one method
+field	IO::Stream	0x128	void*	field_128	freed and zeroed in one method
+field	IO::Stream	0x12c	uint	field_12c	compared with a uint in one method
+field	IO::Stream	0x130	void*	field_130	freed and zeroed in one method
+field	IO::Stream	0x134	uint	field_134	compared with a uint in one method
+field	IO::Stream	0x1e0	uint	field_1e0	FILETIME low DWORD, set in one method
+field	IO::Stream	0x1e4	uint	field_1e4	FILETIME high DWORD, set in one method
+struct	Elemental::Snapshot	0x2fc	-	size is a minimum (last field 0x2f8); layout from dtor 0055ab00 and vf01; ctor 00559e10 (filed as std::bad_alloc::ctor_dtor) covers 0x210-0x2ec; fields are grouped in 16-byte sets: index, pointer, count, count
+field	Elemental::Snapshot	0x00	void*	vftable	stored in dtor 0055ab00
+field	Elemental::Snapshot	0x10	int	field_10	counter; compared with count at 0x230 in vf01 (doubled as a grow step)
+field	Elemental::Snapshot	0x14	int	field_14	counter; compared with count at 0x240 in vf01
+field	Elemental::Snapshot	0x18	int	field_18	counter; compared with count at 0x250 in vf01
+field	Elemental::Snapshot	0x1c	int	field_1c	counter; compared with 0x260 in vf01
+field	Elemental::Snapshot	0x20	int	field_20	counter; compared with 0x290 in vf01
+field	Elemental::Snapshot	0x24	int	field_24	counter; compared with 0x2a0 in vf01
+field	Elemental::Snapshot	0x28	int	field_28	counter; compared with 0x270 in vf01
+field	Elemental::Snapshot	0x1f8	void*	field_1f8	nonzero-checked in one method
+field	Elemental::Snapshot	0x1fc	byte	field_1fc	nonzero-checked in one method
+field	Elemental::Snapshot	0x210	void*	field_210	struct pointer; ctor 00559e10 allocates 0x100 bytes here; dtor zeroes its +0x10 and +0x14 and frees its two sub-pointers and itself
+field	Elemental::Snapshot	0x214	void*	field_214	freed in dtor if nonzero; zeroed in ctor
+field	Elemental::Snapshot	0x218	int	field_218	zeroed in ctor
+field	Elemental::Snapshot	0x21c	int	field_21c	set to -3 in ctor
+field	Elemental::Snapshot	0x220	void*	field_220	freed in dtor if nonzero
+field	Elemental::Snapshot	0x224	int	field_224	zeroed in ctor
+field	Elemental::Snapshot	0x22c	int	field_22c	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x230	int	field_230	index; zeroed in dtor and checked < 0
+field	Elemental::Snapshot	0x234	void*	field_234	freed then zeroed in dtor
+field	Elemental::Snapshot	0x238	int	field_238	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x23c	int	field_23c	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x240	int	field_240	index; zeroed in dtor and checked < 0
+field	Elemental::Snapshot	0x244	void*	field_244	freed then zeroed in dtor
+field	Elemental::Snapshot	0x248	int	field_248	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x24c	int	field_24c	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x250	int	field_250	index; zeroed in dtor and checked < 0
+field	Elemental::Snapshot	0x254	void*	field_254	freed then zeroed in dtor
+field	Elemental::Snapshot	0x258	int	field_258	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x25c	int	field_25c	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x260	int	field_260	index; zeroed in dtor and checked < 0
+field	Elemental::Snapshot	0x264	void*	field_264	freed then zeroed in dtor
+field	Elemental::Snapshot	0x268	int	field_268	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x26c	int	field_26c	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x270	int	field_270	index; zeroed in dtor and checked < 0
+field	Elemental::Snapshot	0x274	void*	field_274	freed then zeroed in dtor
+field	Elemental::Snapshot	0x278	int	field_278	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x27c	int	field_27c	zeroed in one method
+field	Elemental::Snapshot	0x280	int	field_280	index; zeroed, checked < 0
+field	Elemental::Snapshot	0x284	void*	field_284	freed in dtor if nonzero
+field	Elemental::Snapshot	0x288	uint	field_288	compared with a uint in one method
+field	Elemental::Snapshot	0x28c	int	field_28c	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x290	int	field_290	index; zeroed in dtor and checked < 0
+field	Elemental::Snapshot	0x294	void*	field_294	freed then zeroed in dtor
+field	Elemental::Snapshot	0x298	int	field_298	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x29c	int	field_29c	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x2a0	int	field_2a0	index; zeroed in dtor and checked < 0
+field	Elemental::Snapshot	0x2a4	void*	field_2a4	freed then zeroed in dtor
+field	Elemental::Snapshot	0x2a8	int	field_2a8	count; zeroed in dtor when > 0
+field	Elemental::Snapshot	0x2b0	void*	field_2b0	freed in dtor if nonzero; zeroed in ctor
+field	Elemental::Snapshot	0x2b4	int	field_2b4	zeroed in ctor
+field	Elemental::Snapshot	0x2b8	void*	field_2b8	freed in dtor if nonzero; zeroed in ctor
+field	Elemental::Snapshot	0x2bc	int	field_2bc	zeroed in ctor
+field	Elemental::Snapshot	0x2c0	byte	field_2c0	set to 1 in ctor
+field	Elemental::Snapshot	0x2c1	byte	field_2c1	zeroed in ctor
+field	Elemental::Snapshot	0x2c4	int	field_2c4	-1 in ctor (index-like)
+field	Elemental::Snapshot	0x2c8	int	field_2c8	-1 in ctor (index-like)
+field	Elemental::Snapshot	0x2cc	int	field_2cc	-1 in ctor (index-like)
+field	Elemental::Snapshot	0x2d0	int	field_2d0	-1 in ctor (index-like)
+field	Elemental::Snapshot	0x2d8	int	field_2d8	zeroed in ctor
+field	Elemental::Snapshot	0x2dc	int	field_2dc	zeroed in ctor
+field	Elemental::Snapshot	0x2e0	void*	field_2e0	array of pointers (indexed *4); element +0xc zeroed in a method; zeroed in ctor
+field	Elemental::Snapshot	0x2e4	int	field_2e4	loop bound for the 0x2e0 / 0x2e8 arrays
+field	Elemental::Snapshot	0x2e8	void*	field_2e8	table of function pointers indexed by a loop counter (called with this)
+field	Elemental::Snapshot	0x2ec	int	field_2ec	zeroed in ctor
+field	Elemental::Snapshot	0x2f0	void*	field_2f0	freed in dtor if nonzero
+field	Elemental::Snapshot	0x2f8	void*	field_2f8	freed in dtor if nonzero

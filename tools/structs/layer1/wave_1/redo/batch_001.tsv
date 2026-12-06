@@ -1,0 +1,441 @@
+# wave 1 REDO batch 001 (5 classes). Complete replacement specs (old specs in wave_1/batch_038, 010, 009, 017, 032 missed offsets).
+# Misfiled ctors used (src/ctor_index.tsv real_class): 008f1930 -> sr::CameraManager, 0079c340 -> sr::ControlsManager, 0070acf0 -> sr::srLightManager, 0066c4a0 -> Netlib::Conduit (filed as Netlib::NetworkAddress::ctor_dtor).
+# Access/offset data from field_usage.py output. Base at offset 0; own fields listed only from the base SPEC size up.
+struct	sr::srAIEntity	0x468	gaia::AIEntity	base SPEC size 0x1d0; ctor 00954b50 initialises the fields below; size is a minimum (last field 0x464)
+field	sr::srAIEntity	0x1d0	Handle	handle	zeroed in ctor; validated through g_HandleTable in methods
+field	sr::srAIEntity	0x1d4	void*	ptr_1d4	deref +0x44c (short) in one method, +0xdc vfunc in others
+field	sr::srAIEntity	0x1d8	uint	field_1d8	set from uVar10 in one method
+field	sr::srAIEntity	0x1dc	int	state_1dc	3 in ctor; set from iVar17 in a method
+field	sr::srAIEntity	0x1e0	byte	byte_1e0	bool, set from compare in a method
+field	sr::srAIEntity	0x1e1	byte	byte_1e1	bool, set to 1 in a method
+field	sr::srAIEntity	0x1e2	byte	byte_1e2	bool, set in a method
+field	sr::srAIEntity	0x1e3	byte	byte_1e3	bool, read in a method
+field	sr::srAIEntity	0x1e4	byte	byte_1e4	bool, set to 1 in a method
+field	sr::srAIEntity	0x1e5	byte	byte_1e5	bool, zeroed in a method
+field	sr::srAIEntity	0x1e6	byte	byte_1e6	bool, set to 1 in a method
+field	sr::srAIEntity	0x1e7	byte	byte_1e7	bool, 1 in both methods
+field	sr::srAIEntity	0x1e8	byte	byte_1e8	bool, set from (state == 3)
+field	sr::srAIEntity	0x1e9	byte	byte_1e9	bool, set from a local
+field	sr::srAIEntity	0x1ec	float	field_1ec	0 in ctor-side method, set from fVar22
+field	sr::srAIEntity	0x1f4	float	field_1f4	0 in ctor-side method; set from owner +0x30 (double)
+field	sr::srAIEntity	0x1f8	float	field_1f8	0 in ctor-side method; set from owner +0x30 (double)
+field	sr::srAIEntity	0x1fc	uint	field_1fc	zeroed in a method
+field	sr::srAIEntity	0x200	uint	field_200	zeroed; set from uVar10 in a method
+field	sr::srAIEntity	0x204	int	field_204	zeroed; compared with 0 and 3 in a method
+field	sr::srAIEntity	0x208	uint	field_208	zeroed in both methods
+field	sr::srAIEntity	0x20c	int	field_20c	DAT_01279b54 in ctor; piVar13[0x35c] in a method
+field	sr::srAIEntity	0x210	int	field_210	DAT_01279b58 in ctor; piVar13[0x35d] in a method
+field	sr::srAIEntity	0x214	int	field_214	DAT_01279b5c in ctor; piVar13[0x35e] in a method
+field	sr::srAIEntity	0x218	uint	flags_218	ctor clears low 4 bits (&= 0xfffffff0)
+field	sr::srAIEntity	0x21c	float	field_21c	vector component, used together with 0x220/0x224
+field	sr::srAIEntity	0x220	float	field_220	vector component
+field	sr::srAIEntity	0x224	float	field_224	vector component
+field	sr::srAIEntity	0x231	byte	byte_231	bool, zeroed in methods
+field	sr::srAIEntity	0x232	byte	byte_232	zeroed in ctor
+field	sr::srAIEntity	0x233	byte	byte_233	bool, zeroed in methods
+field	sr::srAIEntity	0x234	void*	vec_234	vector begin (indexed with 0x238), freed in ctor/dtor area
+field	sr::srAIEntity	0x238	int	count_238	loop count for vec at 0x234
+field	sr::srAIEntity	0x240	float	field_240	1.0 in ctor
+field	sr::srAIEntity	0x244	float	field_244	10.0 (0x41200000) in a method, zeroed in another
+field	sr::srAIEntity	0x248	float	field_248	set in ctor (large negative default, 0xc97423f0)
+field	sr::srAIEntity	0x24c	byte	byte_24c	zeroed in ctor
+field	sr::srAIEntity	0x250	int	field_250	decremented / set from modulo in methods
+field	sr::srAIEntity	0x254	uint	field_254	uVar10 in a method, zeroed in another
+field	sr::srAIEntity	0x258	uint	field_258	uVar10 in a method, zeroed in another
+field	sr::srAIEntity	0x25c	float	field_25c	(float)pfStack_180 / 100.0 in a method, zeroed in another
+field	sr::srAIEntity	0x260	int	field_260	compared with 0 in a method; set from uVar10
+field	sr::srAIEntity	0x264	int	field_264	compared with 0 in a method; set from uVar10
+field	sr::srAIEntity	0x268	uint	field_268	set from uVar10
+field	sr::srAIEntity	0x26c	uint	field_26c	set from uVar10
+field	sr::srAIEntity	0x270	int	field_270	zeroed; compared with 0 in a method
+field	sr::srAIEntity	0x274	int	field_274	zeroed; compared with 0 in a method
+field	sr::srAIEntity	0x278	uint	field_278	zeroed / set from uVar10
+field	sr::srAIEntity	0x27c	uint	field_27c	zeroed / set from uVar10
+field	sr::srAIEntity	0x280	uint	field_280	zeroed in ctor
+field	sr::srAIEntity	0x284	uint	field_284	zeroed in ctor
+field	sr::srAIEntity	0x288	uint	field_288	zeroed in ctor
+field	sr::srAIEntity	0x28c	uint	field_28c	zeroed in ctor
+field	sr::srAIEntity	0x290	float	field_290	2.0 (0x40000000) in one method, zeroed in another
+field	sr::srAIEntity	0x294	float	field_294	2.0 (0x40000000) in one method, zeroed in another
+field	sr::srAIEntity	0x298	float	field_298	set from owner +0x30 (double) in a method
+field	sr::srAIEntity	0x29c	byte	byte_29c	bool, set in a method
+field	sr::srAIEntity	0x29d	byte	byte_29d	bool, set in a method
+field	sr::srAIEntity	0x29e	byte	byte_29e	bool, tested in a method
+field	sr::srAIEntity	0x29f	byte	byte_29f	bool, tested and set in a method
+field	sr::srAIEntity	0x2a0	byte	byte_2a0	bool, set from cVar6 != 0
+field	sr::srAIEntity	0x2a8	uint	field_2a8	zeroed in ctor
+field	sr::srAIEntity	0x2ac	uint	field_2ac	zeroed in ctor
+field	sr::srAIEntity	0x2b0	uint	field_2b0	zeroed in ctor
+field	sr::srAIEntity	0x2b4	uint	field_2b4	zeroed in ctor
+field	sr::srAIEntity	0x2b8	byte[0x20]	vec_2b8	array of 2 elements of 0x10 bytes (eh_vector_constructor_iterator count 2, size 0x10)
+field	sr::srAIEntity	0x2dc	void*	alloc_2dc	freed (Mem_FreeOrRelease) in ctor/dtor area, zeroed after
+field	sr::srAIEntity	0x2e0	uint	field_2e0	zeroed in ctor
+field	sr::srAIEntity	0x2e4	uint	field_2e4	zeroed in ctor
+field	sr::srAIEntity	0x2ec	void*	alloc_2ec	freed (Mem_FreeOrRelease) in methods, zeroed after
+field	sr::srAIEntity	0x2f0	uint	field_2f0	zeroed in ctor
+field	sr::srAIEntity	0x2f4	uint	field_2f4	zeroed in ctor
+field	sr::srAIEntity	0x2fc	void*	ptr_2fc	allocated object pointer set in ctor 00954b50
+field	sr::srAIEntity	0x300	uint	field_300	zeroed in ctor
+field	sr::srAIEntity	0x304	int	index_304	-1 in ctor (unset index)
+field	sr::srAIEntity	0x30c	void*	ptr_30c	allocated object pointer set in ctor 00954b50
+field	sr::srAIEntity	0x310	uint	field_310	zeroed in ctor
+field	sr::srAIEntity	0x314	int	index_314	-1 in ctor (unset index)
+field	sr::srAIEntity	0x318	void*	ptr_318	nonzero-checked, zeroed in a method
+field	sr::srAIEntity	0x31c	byte	byte_31c	bool, zeroed in methods
+field	sr::srAIEntity	0x31d	byte	byte_31d	bool, zeroed in methods
+field	sr::srAIEntity	0x31e	byte	byte_31e	bool, zeroed in methods
+field	sr::srAIEntity	0x31f	byte	byte_31f	bool, zeroed in methods
+field	sr::srAIEntity	0x320	byte	byte_320	bool, zeroed in methods
+field	sr::srAIEntity	0x321	byte	byte_321	bool, zeroed in methods
+field	sr::srAIEntity	0x322	byte	byte_322	bool, zeroed in methods
+field	sr::srAIEntity	0x323	byte	byte_323	bool, zeroed in methods
+field	sr::srAIEntity	0x325	byte	byte_325	bool, zeroed in methods
+field	sr::srAIEntity	0x326	byte	byte_326	bool, zeroed in methods
+field	sr::srAIEntity	0x327	byte	byte_327	bool, zeroed in methods
+field	sr::srAIEntity	0x328	int	state_328	compared with 2 and 3 in methods
+field	sr::srAIEntity	0x32c	int	field_32c	tested and set in methods
+field	sr::srAIEntity	0x330	uint	field_330	set from uVar10 in a method
+field	sr::srAIEntity	0x334	uint	field_334	zeroed / set from uVar10 in methods
+field	sr::srAIEntity	0x338	uint	field_338	set from uVar10 in a method
+field	sr::srAIEntity	0x33c	uint	field_33c	zeroed / set from uVar10 in methods
+field	sr::srAIEntity	0x340	float	time_340	0 means unset; compared against elapsed time
+field	sr::srAIEntity	0x344	int	field_344	compared with 1 in a method
+field	sr::srAIEntity	0x348	int	index_348	set to -1 in a method
+field	sr::srAIEntity	0x358	float	field_358	set from fVar22 in a method
+field	sr::srAIEntity	0x360	byte	byte_360	bool, zeroed in methods
+field	sr::srAIEntity	0x361	byte	byte_361	bool, zeroed in methods
+field	sr::srAIEntity	0x3f4	byte[8]	field_3f4	zeroed (8 bytes) in a method
+field	sr::srAIEntity	0x3fc	byte	byte_3fc	zeroed in a method
+field	sr::srAIEntity	0x3fd	byte	byte_3fd	bool, set in a method
+field	sr::srAIEntity	0x3fe	byte	byte_3fe	bool, set in a method
+field	sr::srAIEntity	0x3ff	byte	byte_3ff	bool, zeroed in methods
+field	sr::srAIEntity	0x400	uint	field_400	zeroed in methods
+field	sr::srAIEntity	0x404	byte	byte_404	copied from iVar8 + 0x9ca in a method
+field	sr::srAIEntity	0x405	byte	byte_405	bool, zeroed in methods
+field	sr::srAIEntity	0x406	byte	byte_406	bool, zeroed in methods
+field	sr::srAIEntity	0x410	uint	field_410	zeroed / set from uVar10 in methods
+field	sr::srAIEntity	0x414	byte	byte_414	zeroed in a method
+field	sr::srAIEntity	0x416	byte	byte_416	bool, zeroed in methods
+field	sr::srAIEntity	0x418	short	field_418	nonzero-checked, passed to Table_GetEntryField4
+field	sr::srAIEntity	0x44e	byte	byte_44e	zeroed in a method
+field	sr::srAIEntity	0x450	uint	field_450	set from DAT_01279cdc or owner +0x24
+field	sr::srAIEntity	0x454	uint	field_454	set from DAT_01279ce0 or owner +0x28
+field	sr::srAIEntity	0x458	uint	field_458	set from DAT_01279ce4 or owner +0x2c
+field	sr::srAIEntity	0x45c	uint	field_45c	set from DAT_01279cdc in methods
+field	sr::srAIEntity	0x460	uint	field_460	set from DAT_01279ce0 in methods
+field	sr::srAIEntity	0x464	uint	field_464	set from DAT_01279ce4 in methods
+
+struct	sr::ControlsManager	0x1b9	Connect::Node	base SPEC size 0x0c; ctor 0079c340 (misfiled as std::bad_alloc::ctor_dtor) initialises fields 0x18-0x1b4 (in_ECX is undefined4*, so in_ECX[N] = N*4); size is a minimum (last field 0x1b8)
+field	sr::ControlsManager	0x0c	void*	field_0c	refcounted buffer (count at -4), released in dtor
+field	sr::ControlsManager	0x10	Handle	field_10	handle, validated against g_HandleTable_check before use
+field	sr::ControlsManager	0x14	void*	field_14	freed in dtor
+field	sr::ControlsManager	0x18	int	field_18	zeroed in ctor
+field	sr::ControlsManager	0x1c	float	field_1c	accumulated (+= param) in a method
+field	sr::ControlsManager	0x20	Handle	field_20	handle, validated against g_HandleTable_check
+field	sr::ControlsManager	0x28	int	field_28	set from param in a method (compare then store)
+field	sr::ControlsManager	0x2c	void*	field_2c	object with vtable, vfunc 0 called in dtor (ctor zeroes)
+field	sr::ControlsManager	0x30	void*	field_30	object with vtable, vfunc 0 called in dtor
+field	sr::ControlsManager	0x34	void*	field_34	object with vtable, vfunc 0 called in dtor
+field	sr::ControlsManager	0x38	void*	field_38	object with vtable, vfunc 0 called in dtor
+field	sr::ControlsManager	0x3c	void*	field_3c	object with vtable, vfunc 0 called in dtor
+field	sr::ControlsManager	0x40	void*	field_40	object with vtable, vfunc 0 called in dtor
+field	sr::ControlsManager	0x44	void*	field_44	object with vtable, vfunc 0 called in dtor
+field	sr::ControlsManager	0x48	void*	field_48	object with vtable, vfunc 0 called in dtor
+field	sr::ControlsManager	0x4c	void*	field_4c	object with vtable, vfunc 0 called in dtor
+field	sr::ControlsManager	0x50	void*	field_50	object with vtable, vfunc 0 called in dtor
+field	sr::ControlsManager	0x54	void*	field_54	object with vtable, vfunc 0 called in dtor
+field	sr::ControlsManager	0x58	void*	field_58	object with vtable, vfunc 0 called in dtor
+field	sr::ControlsManager	0x5c	void*	field_5c	object with vtable, vfunc 0 called in dtor
+field	sr::ControlsManager	0x60	float[12]	floats_60	12 floats set to 1.0 in ctor; read individually in methods (0x60..0x8c)
+field	sr::ControlsManager	0x90	byte	byte_90	set to 1 in ctor; tested in a method
+field	sr::ControlsManager	0x91	byte	byte_91	zeroed in ctor
+field	sr::ControlsManager	0x92	byte	byte_92	zeroed in ctor; set from CVar2 in a method
+field	sr::ControlsManager	0x94	void*	field_94	freed in dtor
+field	sr::ControlsManager	0x98	int	field_98	zeroed in ctor
+field	sr::ControlsManager	0x9c	void*	field_9c	buffer with count header at -4, freed in dtor
+field	sr::ControlsManager	0xa0	int	field_a0	zeroed in ctor
+field	sr::ControlsManager	0xa4	void*	field_a4	object with vtable, vfunc 0x10 called in dtor
+field	sr::ControlsManager	0xa8	void*	field_a8	object with vtable, vfunc 0x10 called in dtor
+field	sr::ControlsManager	0xac	void*	field_ac	object with vtable, vfunc 0x10 called in dtor
+field	sr::ControlsManager	0xb0	void*	field_b0	pointer to float[4] array (+4 read in methods), count at 0xb4
+field	sr::ControlsManager	0xb4	int	count_b4	4 in ctor (count of array at 0xb0)
+field	sr::ControlsManager	0xb8	void*	field_b8	record array (0x20-byte records), count at 0xbc, freed in dtor
+field	sr::ControlsManager	0xbc	int	count_bc	0x5d in ctor (count of array at 0xb8)
+field	sr::ControlsManager	0xc0	uint	field_c0	passed to a call in a method
+field	sr::ControlsManager	0xc4	uint	field_c4	passed to a call in a method
+field	sr::ControlsManager	0xc8	uint	field_c8	passed to a call in a method
+field	sr::ControlsManager	0xcc	uint	field_cc	passed to a call in a method
+field	sr::ControlsManager	0xd4	float	field_d4	updated in a method (+= field_dc)
+field	sr::ControlsManager	0xd8	uint	field_d8	compared/passed in methods
+field	sr::ControlsManager	0xdc	float	field_dc	set from param in a method
+field	sr::ControlsManager	0xe0	float	field_e0	set in a method (summed with 0xf0)
+field	sr::ControlsManager	0xe4	uint	field_e4	passed by address to a call in a method
+field	sr::ControlsManager	0xec	byte	byte_ec	set to 1 in a method
+field	sr::ControlsManager	0xed	byte	byte_ed	zeroed in a method, tested in another
+field	sr::ControlsManager	0xee	byte	byte_ee	zeroed in ctor and in a method
+field	sr::ControlsManager	0xef	byte	byte_ef	set to 1 in a method
+field	sr::ControlsManager	0xf0	float	field_f0	summed with 0xe0 in methods
+field	sr::ControlsManager	0xf4	void*	field_f4	freed in dtor
+field	sr::ControlsManager	0xf8	uint	field_f8	compared with a uVar in a method
+field	sr::ControlsManager	0xfc	void*	field_fc	freed in dtor
+field	sr::ControlsManager	0x104	uint	field_104	set from uVar2 (masked) in a method
+field	sr::ControlsManager	0x108	void*	field_108	float array indexed by 0x104 value (written with param)
+field	sr::ControlsManager	0x10c	uint	field_10c	compared with a uVar in a method
+field	sr::ControlsManager	0x110	void*	field_110	freed in dtor
+field	sr::ControlsManager	0x118	uint	field_118	set from uVar2 (masked) in a method; index for float array at 0x108
+field	sr::ControlsManager	0x124	float	field_124	scale factor (multiplied by param)
+field	sr::ControlsManager	0x14c	float	field_14c	scale factor (multiplied by param)
+field	sr::ControlsManager	0x16c	float	field_16c	scaling term in a method
+field	sr::ControlsManager	0x170	float	field_170	scaling term in a method
+field	sr::ControlsManager	0x174	float	field_174	scale factor (multiplied by param)
+field	sr::ControlsManager	0x178	float	field_178	scale factor (multiplied by param)
+field	sr::ControlsManager	0x17c	int	index_17c	index into float array at 0x11c
+field	sr::ControlsManager	0x180	int	index_180	index into float array at 0x144
+field	sr::ControlsManager	0x184	int	field_184	percent-style value (/100.0)
+field	sr::ControlsManager	0x188	int	field_188	percent-style value (/100.0)
+field	sr::ControlsManager	0x1a4	int	field_1a4	zeroed in ctor
+field	sr::ControlsManager	0x1a8	byte	byte_1a8	zeroed in ctor; tested in a method
+field	sr::ControlsManager	0x1b4	int	field_1b4	zeroed in ctor
+field	sr::ControlsManager	0x1b8	byte	byte_1b8	tested in 4 methods
+
+struct	sr::CameraManager	0x1c4	Connect::Node	base SPEC size 0x0c; ctor 008f1930 (misfiled as Adept::PlayerIdentifier::ctor_dtor) stores sr::CameraManager vftable at 0x00; size is a minimum (last field 0x1c0)
+field	sr::CameraManager	0x0c	void*	field_0c	zeroed in ctor
+field	sr::CameraManager	0x10	int	field_10	zeroed in ctor
+field	sr::CameraManager	0x18	void*	field_18	secondary base vftable stored in ctor (the subobject's fields at 0x1c not split out)
+field	sr::CameraManager	0x60	int	field_60	zeroed in ctor
+field	sr::CameraManager	0x64	int	field_64	0x80000000 in ctor
+field	sr::CameraManager	0x6c	int	field_6c	zeroed in ctor
+field	sr::CameraManager	0x70	int	field_70	zeroed in ctor
+field	sr::CameraManager	0x74	float	field_74	-pi/2 (0xbfc90fdb) in ctor
+field	sr::CameraManager	0x78	float	field_78	+pi/2 (0x3fc90fdb) in ctor; zeroed in a method
+field	sr::CameraManager	0x7c	int	field_7c	zeroed in a method
+field	sr::CameraManager	0x80	float	field_80	pi (0x40490fdb) in a method
+field	sr::CameraManager	0x84	int	field_84	zeroed in a method
+field	sr::CameraManager	0x90	int	field_90	zeroed in a method
+field	sr::CameraManager	0x94	float	field_94	pi (0x40490fdb) in a method
+field	sr::CameraManager	0x98	int	field_98	zeroed in a method
+field	sr::CameraManager	0x9c	int	field_9c	zeroed in a method
+field	sr::CameraManager	0xa0	int	field_a0	zeroed in a method
+field	sr::CameraManager	0xac	int	field_ac	copied from 0xb8 in methods
+field	sr::CameraManager	0xb0	int	field_b0	copied from 0xbc in methods
+field	sr::CameraManager	0xb4	int	field_b4	copied from 0xc0 in methods
+field	sr::CameraManager	0xb8	int	field_b8	zeroed in ctor? (source of copies to 0xac)
+field	sr::CameraManager	0xbc	int	field_bc	source of copies to 0xb0
+field	sr::CameraManager	0xc0	float	field_c0	-1.0 (0xbf800000) in ctor; source of copies to 0xb4
+field	sr::CameraManager	0xc4	float	field_c4	0.25 (0x3e800000) in ctor
+field	sr::CameraManager	0xc8	int	field_c8	zeroed in ctor
+field	sr::CameraManager	0xcc	float	field_cc	-3.0 (0xc0400000) in ctor
+field	sr::CameraManager	0xd0	byte	byte_d0	set to 1 in a method; 1 in ctor
+field	sr::CameraManager	0xd1	byte	byte_d1	zeroed in ctor
+field	sr::CameraManager	0xd2	byte	byte_d2	set to 1 in ctor
+field	sr::CameraManager	0xd3	byte	byte_d3	zeroed in ctor
+field	sr::CameraManager	0xd4	int	field_d4	zeroed in ctor
+field	sr::CameraManager	0xd8	int	field_d8	set from uVar1 in a method; tested != 0
+field	sr::CameraManager	0xdc	float	field_dc	from DAT_012779a8 in ctor (vector x)
+field	sr::CameraManager	0xe0	float	field_e0	from DAT_012779ac in ctor (vector y)
+field	sr::CameraManager	0xe4	float	field_e4	from DAT_012779b0 in ctor (vector z)
+field	sr::CameraManager	0xe8	float	field_e8	from DAT_012779a8 in ctor (second vector x)
+field	sr::CameraManager	0xec	float	field_ec	from DAT_012779ac in ctor (second vector y)
+field	sr::CameraManager	0xf0	float	field_f0	from DAT_012779b0 in ctor (second vector z)
+field	sr::CameraManager	0xf4	byte	byte_f4	zeroed in ctor
+field	sr::CameraManager	0xf8	void*	field_f8	refcounted buffer (count at -4), released in a method
+field	sr::CameraManager	0x100	int	field_100	zeroed in ctor
+field	sr::CameraManager	0x105	byte	byte_105	zeroed in ctor
+field	sr::CameraManager	0x106	byte	byte_106	zeroed in ctor
+field	sr::CameraManager	0x108	byte	byte_108	set to 1 in ctor
+field	sr::CameraManager	0x10c	int	field_10c	zeroed in ctor
+field	sr::CameraManager	0x110	int	field_110	zeroed in ctor
+field	sr::CameraManager	0x120	float	field_120	0.25 (0x3e800000) in ctor
+field	sr::CameraManager	0x124	byte	byte_124	zeroed in ctor
+field	sr::CameraManager	0x128	float	field_128	1.0 (0x3f800000) in ctor
+field	sr::CameraManager	0x12c	void*	field_12c	object with vtable, vfunc 0x1c called in a method
+field	sr::CameraManager	0x130	void*	field_130	object with vtable, vfunc 0x1c called in a method
+field	sr::CameraManager	0x138	float	field_138	DAT_01277b08 in ctor
+field	sr::CameraManager	0x13c	float	field_13c	DAT_01277b0c in ctor
+field	sr::CameraManager	0x140	float	field_140	DAT_01277b08 in ctor
+field	sr::CameraManager	0x144	float	field_144	DAT_01277b0c in ctor
+field	sr::CameraManager	0x14c	int	field_14c	zeroed in ctor
+field	sr::CameraManager	0x150	void*	field_150	released with ReleaseOwnedPtr8 in a method
+field	sr::CameraManager	0x1c0	void*	field_1c0	refcounted buffer (count at -4), released in a method
+
+struct	sr::srLightManager	0x330	Elemental::LightManager	base SPEC size 0x04 (upper bound, base layout unknown); ctor 0070acf0 (misfiled as std::bad_alloc::ctor_dtor) initialises 0x04-0x2c4 and the critical sections at 0x218/0x234/0x250/0x26c; size is a minimum (last field 0x32c)
+field	sr::srLightManager	0x04	int	field_04	getter returns it; zeroed in ctor; compared to 0 in 2 methods
+field	sr::srLightManager	0x08	int	field_08	zeroed in ctor; state value, compared to 8 in a method
+field	sr::srLightManager	0x0c	int	field_0c	zeroed in ctor; getter returns it
+field	sr::srLightManager	0x10	int	field_10	zeroed in ctor; mode value, compared to 1 and 2
+field	sr::srLightManager	0x30	int	field_30	zeroed in ctor; set from a computed value
+field	sr::srLightManager	0x34	int	field_34	zeroed in ctor; set to 1 in a method
+field	sr::srLightManager	0x38	int	field_38	zeroed in ctor; count, loop bound (0 < n)
+field	sr::srLightManager	0x3c	int	field_3c	zeroed in ctor
+field	sr::srLightManager	0x40	void*	field_40	zeroed in ctor; freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x44	uint	field_44	zeroed in ctor
+field	sr::srLightManager	0x48	uint	field_48	zeroed in ctor
+field	sr::srLightManager	0x4c	uint	field_4c	zeroed in ctor
+field	sr::srLightManager	0x50	void*	field_50	zeroed in ctor; read in a method
+field	sr::srLightManager	0x54	uint	field_54	zeroed in ctor
+field	sr::srLightManager	0x58	void*	field_58	zeroed in ctor; vfunc 0x1c called when non-null
+field	sr::srLightManager	0x5c	int	field_5c	index/offset added to a byte-array base; byte flags at that index
+field	sr::srLightManager	0x60	int	field_60	zeroed in ctor
+field	sr::srLightManager	0x70	uint	field_70	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x74	uint	field_74	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x78	uint	field_78	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x7c	uint	field_7c	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x80	uint	field_80	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x84	uint	field_84	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x88	uint	field_88	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x8c	uint	field_8c	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x90	uint	field_90	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x94	uint	field_94	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x98	uint	field_98	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x9c	uint	field_9c	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0xa0	uint	field_a0	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0xa4	uint	field_a4	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0xa8	uint	field_a8	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0xac	uint	field_ac	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0xb4	uint	field_b4	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0xb8	uint	field_b8	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0xbc	uint	field_bc	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0xc0	uint	field_c0	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0xc8	int	field_c8	set from DAT_01277b08 in a method; zeroed/set in ctor
+field	sr::srLightManager	0xcc	int	field_cc	set from DAT_01277b0c in a method; zeroed/set in ctor
+field	sr::srLightManager	0xd0	Handle	hField_d0	handle checked against g_HandleTable_check (generation)
+field	sr::srLightManager	0xd4	uint	field_d4	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0xd8	uint	field_d8	compared with a uVar in a method
+field	sr::srLightManager	0xdc	void*	field_dc	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0xe0	uint	field_e0	compared with a uVar in a method
+field	sr::srLightManager	0xe4	int	field_e4	zeroed in a method; compared to 0 in another
+field	sr::srLightManager	0xe8	uint	field_e8	count; compared with param+1 in a method
+field	sr::srLightManager	0xec	void*	field_ec	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0xf0	uint	field_f0	compared with a uVar in a method
+field	sr::srLightManager	0xf4	uint	field_f4	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0xf8	Handle	hField_f8	handle checked against g_HandleTable_check
+field	sr::srLightManager	0xfc	uint	field_fc	count compared to 2; copied into a record
+field	sr::srLightManager	0x100	byte	byte_100	bool flag (!= 0 tested); set to 1 in methods
+field	sr::srLightManager	0x104	void*	field_104	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x108	uint	field_108	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x10c	void*	records_10c	array of 0xf0-byte records (stride 0xf0, field 0x94 in record set to -1)
+field	sr::srLightManager	0x110	uint	field_110	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x114	void*	field_114	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x118	uint	field_118	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x11c	uint	field_11c	set to a uint value in a method; -1 means unset
+field	sr::srLightManager	0x120	int	field_120	record count for the 0xf0 array at 0x10c (0 < n loop)
+field	sr::srLightManager	0x124	int	field_124	counter, decremented / incremented in methods
+field	sr::srLightManager	0x128	uint	field_128	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x12c	uint	field_12c	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x130	void*	field_130	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x134	uint	field_134	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x138	byte	byte_138	set to 1 in methods
+field	sr::srLightManager	0x13c	void*	field_13c	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x140	uint	field_140	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x144	void*	field_144	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x148	uint	field_148	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x14c	void*	field_14c	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x150	uint	field_150	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x1d8	void*	field_1d8	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x1dc	int	field_1dc	referenced in the list; type from usage unknown
+field	sr::srLightManager	0x1e0	int	field_1e0	zeroed in a method; compared with 0x1e4
+field	sr::srLightManager	0x1e4	int	field_1e4	zeroed in a method; compared with 0
+field	sr::srLightManager	0x1e8	int	field_1e8	zeroed in a method
+field	sr::srLightManager	0x268	int	field_268	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x288	int	field_288	set to 10 in a method
+field	sr::srLightManager	0x28c	int	field_28c	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x290	float	field_290	set from a double constant in a method
+field	sr::srLightManager	0x298	void*	field_298	freed, then zeroed; List_EraseRange2 owner
+field	sr::srLightManager	0x29c	int	field_29c	zeroed in a method
+field	sr::srLightManager	0x2a0	int	field_2a0	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x2a4	int	field_2a4	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x2a8	void*	field_2a8	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x2ac	int	field_2ac	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x2b0	void*	array_2b0	uint array indexed by (handle & 0xffff); freed when non-null
+field	sr::srLightManager	0x2b4	int	field_2b4	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x2b8	uint	field_2b8	index set to handle & 0xffff
+field	sr::srLightManager	0x2bc	int	field_2bc	counter, incremented
+field	sr::srLightManager	0x2c0	byte	byte_2c0	bool; tested with -1 < uVar1 in a method
+field	sr::srLightManager	0x2c4	int	field_2c4	copied from 0x2c8 or zeroed
+field	sr::srLightManager	0x2c8	int	field_2c8	set from a parameter
+field	sr::srLightManager	0x2cc	int	field_2cc	set from a parameter or zeroed
+field	sr::srLightManager	0x2d0	int	field_2d0	count; loop bound
+field	sr::srLightManager	0x2d4	int	field_2d4	high-water index, raised in a method
+field	sr::srLightManager	0x2d8	void*	array_2d8	int array indexed by index (returned element)
+field	sr::srLightManager	0x2dc	uint	field_2dc	compared with 0x2d4
+field	sr::srLightManager	0x2e0	int	field_2e0	count; loop bound
+field	sr::srLightManager	0x2e4	uint	field_2e4	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x2e8	void*	array_2e8	int array indexed by parameter (returned element)
+field	sr::srLightManager	0x2ec	void*	field_2ec	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x2f0	int	field_2f0	getter returns it
+field	sr::srLightManager	0x2f4	uint	field_2f4	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x2f8	void*	array_2f8	int array indexed by parameter (returned element)
+field	sr::srLightManager	0x2fc	uint	field_2fc	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x300	int	field_300	getter returns it
+field	sr::srLightManager	0x304	uint	field_304	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x308	void*	field_308	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x30c	uint	field_30c	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x310	int	field_310	count; loop bound
+field	sr::srLightManager	0x314	uint	field_314	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x318	void*	array_318	int array indexed by parameter (returned element)
+field	sr::srLightManager	0x31c	int	field_31c	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x320	int	field_320	count; loop bound
+field	sr::srLightManager	0x324	int	field_324	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x328	void*	array_328	int array indexed by parameter (returned element)
+field	sr::srLightManager	0x32c	int	field_32c	referenced in the list; type from usage unknown
+
+struct	Netlib::Conduit	0x97fa	Netlib::Moniker	base SPEC size 0x50; ctor 0066c4a0 (misfiled as Netlib::NetworkAddress::ctor_dtor) embeds secondary bases at 0x54 (NetworkTrunkPortAddress), 0x98 and 0x110 (TrunkPortAddress), their sizes unknown so only their vftable slots are listed; size is a minimum (last field 0x97f9)
+field	Netlib::Conduit	0x54	void*	vftable_54	secondary base NetworkTrunkPortAddress vftable stored in ctor (its inner fields are not split out)
+field	Netlib::Conduit	0x98	void*	vftable_98	vftable stored in ctor (secondary subobject)
+field	Netlib::Conduit	0x104	int	field_104	4 in ctor
+field	Netlib::Conduit	0x108	int	field_108	0x80000000 in ctor
+field	Netlib::Conduit	0x110	void*	vftable_110	TrunkPortAddress vftable stored in ctor (secondary subobject)
+field	Netlib::Conduit	0x154	int	field_154	4 in ctor
+field	Netlib::Conduit	0x158	int	field_158	zeroed in ctor
+field	Netlib::Conduit	0x15c	int	field_15c	0x80000000 in ctor
+field	Netlib::Conduit	0x160	int	field_160	0x80000000 in ctor
+field	Netlib::Conduit	0x168	short	field_168	zeroed in ctor
+field	Netlib::Conduit	0x16a	short	field_16a	zeroed in ctor; the pointer at 0x16c points here
+field	Netlib::Conduit	0x16c	void*	field_16c	points to this+0x16a; passed as %s argument in CON# name format
+field	Netlib::Conduit	0x174	int	field_174	18 (0x12) in ctor
+field	Netlib::Conduit	0x180	int	field_180	zeroed in ctor
+field	Netlib::Conduit	0x184	int	field_184	0x80000000 in ctor
+field	Netlib::Conduit	0x188	int	field_188	zeroed in ctor
+field	Netlib::Conduit	0x18c	int	field_18c	0x80000000 in ctor
+field	Netlib::Conduit	0x190	int	field_190	zeroed in ctor
+field	Netlib::Conduit	0x194	int	field_194	0x80000000 in ctor
+field	Netlib::Conduit	0x198	int	field_198	zeroed in ctor
+field	Netlib::Conduit	0x1a0	int	field_1a0	zeroed in ctor
+field	Netlib::Conduit	0x1a4	int	field_1a4	0x80000000 in ctor
+field	Netlib::Conduit	0x1a8	int	field_1a8	zeroed in ctor
+field	Netlib::Conduit	0x1ac	int	field_1ac	0x80000000 in ctor
+field	Netlib::Conduit	0x1b0	int	field_1b0	zeroed in ctor
+field	Netlib::Conduit	0x1b4	int	field_1b4	0x80000000 in ctor
+field	Netlib::Conduit	0x1c0	int	field_1c0	zeroed in ctor
+field	Netlib::Conduit	0x1c4	int	field_1c4	0x80000000 in ctor
+field	Netlib::Conduit	0x1d0	int	field_1d0	zeroed in ctor
+field	Netlib::Conduit	0x1d4	int	field_1d4	0x80000000 in ctor
+field	Netlib::Conduit	0x1dc	int	field_1dc	0x1e in ctor
+field	Netlib::Conduit	0x1e0	int	field_1e0	5 in ctor, zeroed later in ctor
+field	Netlib::Conduit	0x378	int	field_378	zeroed in ctor
+field	Netlib::Conduit	0x510	int	field_510	zeroed in ctor
+field	Netlib::Conduit	0x51c	byte	byte_51c	zeroed in ctor
+field	Netlib::Conduit	0x524	int	field_524	shifted left by 3 in ctor (count * 8)
+field	Netlib::Conduit	0x528	int	field_528	(0x530 - count) in ctor
+field	Netlib::Conduit	0x52c	int	field_52c	count * 8 in ctor
+field	Netlib::Conduit	0x530	int	field_530	result of FUN_006632f0 in ctor
+field	Netlib::Conduit	0x540	int	field_540	zeroed in ctor
+field	Netlib::Conduit	0x544	int	field_544	0x80000000 in ctor
+field	Netlib::Conduit	0x548	int	field_548	zeroed in ctor
+field	Netlib::Conduit	0x54c	int	field_54c	0x80000000 in ctor
+field	Netlib::Conduit	0x550	int	field_550	zeroed in ctor
+field	Netlib::Conduit	0x554	int	field_554	0x80000000 in ctor
+field	Netlib::Conduit	0x558	int	field_558	zeroed in ctor
+field	Netlib::Conduit	0x55c	int	field_55c	0x80000000 in ctor
+field	Netlib::Conduit	0x56c	byte[0x78]	buf_56c	zeroed with w_memset(0x78) in ctor
+field	Netlib::Conduit	0x5f8	int	field_5f8	zeroed in ctor
+field	Netlib::Conduit	0x5fc	int	field_5fc	0x80000000 in ctor
+field	Netlib::Conduit	0x1738	int	field_1738	zeroed in ctor
+field	Netlib::Conduit	0x173c	int	field_173c	0x80000000 in ctor
+field	Netlib::Conduit	0x1740	int	field_1740	zeroed in ctor
+field	Netlib::Conduit	0x1744	int	field_1744	0x80000000 in ctor
+field	Netlib::Conduit	0x1748	int	field_1748	zeroed in ctor
+field	Netlib::Conduit	0x174c	int	field_174c	0x80000000 in ctor
+field	Netlib::Conduit	0x1768	Netlib::MessagePipe	pipe	embedded; ctor calls MessagePipe::ctor_dtor on this+0x1768 (size 0x807d, ends 0x97e5); ctor also stores this at 0x97e0 (inside the pipe range, not listed separately)
+field	Netlib::Conduit	0x97f8	byte	byte_97f8	zeroed in ctor
+field	Netlib::Conduit	0x97f9	byte	byte_97f9	zeroed in ctor

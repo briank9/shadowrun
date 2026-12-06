@@ -1,40 +1,5 @@
 # Struct spec, wave 1 batch 010. Base Connect::Node (SPEC size 0x0c, phantom base) occupies 0x00-0x0b for every class here.
 # Sources: ctor_dtor / vf00 bodies in src/Shadowrun_exe_0031.c, 0034.c, 0040.c, 0041.c plus field_usage.py output.
-struct	sr::ControlsManager	0x17c	Connect::Node	size is a minimum (last used offset 0x178); 13 object pointers 0x2c-0x5c released by vfunc 0 in dtor
-field	sr::ControlsManager	0x0c	void*	field_0c	refcounted buffer (count at -4), released in dtor
-field	sr::ControlsManager	0x10	Handle	field_10	handle, validated against g_HandleTable_check before use
-field	sr::ControlsManager	0x14	void*	field_14	freed in dtor
-field	sr::ControlsManager	0x1c	float	field_1c	accumulated (+= param) in a method
-field	sr::ControlsManager	0x20	Handle	field_20	handle, validated against g_HandleTable_check
-field	sr::ControlsManager	0x2c	void*	field_2c	object with vtable, vfunc 0 called in dtor
-field	sr::ControlsManager	0x30	void*	field_30	object with vtable, vfunc 0 called in dtor
-field	sr::ControlsManager	0x34	void*	field_34	object with vtable, vfunc 0 called in dtor
-field	sr::ControlsManager	0x38	void*	field_38	object with vtable, vfunc 0 called in dtor
-field	sr::ControlsManager	0x3c	void*	field_3c	object with vtable, vfunc 0 called in dtor
-field	sr::ControlsManager	0x40	void*	field_40	object with vtable, vfunc 0 called in dtor
-field	sr::ControlsManager	0x44	void*	field_44	object with vtable, vfunc 0 called in dtor
-field	sr::ControlsManager	0x48	void*	field_48	object with vtable, vfunc 0 called in dtor
-field	sr::ControlsManager	0x4c	void*	field_4c	object with vtable, vfunc 0 called in dtor
-field	sr::ControlsManager	0x50	void*	field_50	object with vtable, vfunc 0 called in dtor
-field	sr::ControlsManager	0x54	void*	field_54	object with vtable, vfunc 0 called in dtor
-field	sr::ControlsManager	0x58	void*	field_58	object with vtable, vfunc 0 called in dtor
-field	sr::ControlsManager	0x5c	void*	field_5c	object with vtable, vfunc 0 called in dtor
-field	sr::ControlsManager	0x94	void*	field_94	freed in dtor
-field	sr::ControlsManager	0x9c	void*	field_9c	buffer with count header at -4, freed in dtor
-field	sr::ControlsManager	0xa4	void*	field_a4	object with vtable, vfunc 0x10 called in dtor
-field	sr::ControlsManager	0xa8	void*	field_a8	object with vtable, vfunc 0x10 called in dtor
-field	sr::ControlsManager	0xac	void*	field_ac	object with vtable, vfunc 0x10 called in dtor
-field	sr::ControlsManager	0xb0	void*	field_b0	pointer to object with float at +4, freed in dtor
-field	sr::ControlsManager	0xb8	void*	field_b8	freed in dtor
-field	sr::ControlsManager	0xd4	float	field_d4	updated in a method (+= field_dc)
-field	sr::ControlsManager	0xdc	float	field_dc	set from param in a method
-field	sr::ControlsManager	0xe0	uint	field_e0	set in a method
-field	sr::ControlsManager	0xf4	void*	field_f4	freed in dtor
-field	sr::ControlsManager	0xfc	void*	field_fc	freed in dtor
-field	sr::ControlsManager	0x108	void*	field_108	freed in dtor
-field	sr::ControlsManager	0x110	void*	field_110	freed in dtor
-field	sr::ControlsManager	0x174	float	field_174	scale factor (multiplied by param)
-field	sr::ControlsManager	0x178	float	field_178	scale factor (multiplied by param)
 
 struct	sr::Dialogue	0xa4	Connect::Node	size is a minimum (last field 0xa0); ctor also addresses this+0xa8, so the true size may be larger
 field	sr::Dialogue	0x0c	void*	field_0c	object with vtable, vfunc 7 (+0x1c) called in dtor
@@ -160,35 +125,147 @@ struct	sr::HUDElementList	0x14	Connect::Node	size is a minimum (last field 0x10)
 field	sr::HUDElementList	0x0c	void*	field_0c	buffer, freed in dtor if set
 field	sr::HUDElementList	0x10	int	capacity_10	set to 7 in ctor and by the grow path
 
-struct	sr::HUDWindow	0x478	Connect::Node	size is a minimum (last field 0x474); ~200 further offsets are used in ctor/methods and are left undefined here
+# --- redo pass (field_usage fix) ---
+struct	sr::ControlsManager	0x1b9	Connect::Node	base SPEC size 0x0c; ctor 0079c340 (misfiled as std::bad_alloc::ctor_dtor) initialises fields 0x18-0x1b4 (in_ECX is undefined4*, so in_ECX[N] = N*4); size is a minimum (last field 0x1b8)
+field	sr::ControlsManager	0x0c	void*	field_0c	refcounted buffer (count at -4), released in dtor
+field	sr::ControlsManager	0x10	Handle	field_10	handle, validated against g_HandleTable_check before use
+field	sr::ControlsManager	0x14	void*	field_14	freed in dtor
+field	sr::ControlsManager	0x18	int	field_18	zeroed in ctor
+field	sr::ControlsManager	0x1c	float	field_1c	accumulated (+= param) in a method
+field	sr::ControlsManager	0x20	Handle	field_20	handle, validated against g_HandleTable_check
+field	sr::ControlsManager	0x28	int	field_28	set from param in a method (compare then store)
+field	sr::ControlsManager	0x2c	void*	field_2c	object with vtable, vfunc 0 called in dtor (ctor zeroes)
+field	sr::ControlsManager	0x30	void*	field_30	object with vtable, vfunc 0 called in dtor
+field	sr::ControlsManager	0x34	void*	field_34	object with vtable, vfunc 0 called in dtor
+field	sr::ControlsManager	0x38	void*	field_38	object with vtable, vfunc 0 called in dtor
+field	sr::ControlsManager	0x3c	void*	field_3c	object with vtable, vfunc 0 called in dtor
+field	sr::ControlsManager	0x40	void*	field_40	object with vtable, vfunc 0 called in dtor
+field	sr::ControlsManager	0x44	void*	field_44	object with vtable, vfunc 0 called in dtor
+field	sr::ControlsManager	0x48	void*	field_48	object with vtable, vfunc 0 called in dtor
+field	sr::ControlsManager	0x4c	void*	field_4c	object with vtable, vfunc 0 called in dtor
+field	sr::ControlsManager	0x50	void*	field_50	object with vtable, vfunc 0 called in dtor
+field	sr::ControlsManager	0x54	void*	field_54	object with vtable, vfunc 0 called in dtor
+field	sr::ControlsManager	0x58	void*	field_58	object with vtable, vfunc 0 called in dtor
+field	sr::ControlsManager	0x5c	void*	field_5c	object with vtable, vfunc 0 called in dtor
+field	sr::ControlsManager	0x60	float[12]	floats_60	12 floats set to 1.0 in ctor; read individually in methods (0x60..0x8c)
+field	sr::ControlsManager	0x90	byte	byte_90	set to 1 in ctor; tested in a method
+field	sr::ControlsManager	0x91	byte	byte_91	zeroed in ctor
+field	sr::ControlsManager	0x92	byte	byte_92	zeroed in ctor; set from CVar2 in a method
+field	sr::ControlsManager	0x94	void*	field_94	freed in dtor
+field	sr::ControlsManager	0x98	int	field_98	zeroed in ctor
+field	sr::ControlsManager	0x9c	void*	field_9c	buffer with count header at -4, freed in dtor
+field	sr::ControlsManager	0xa0	int	field_a0	zeroed in ctor
+field	sr::ControlsManager	0xa4	void*	field_a4	object with vtable, vfunc 0x10 called in dtor
+field	sr::ControlsManager	0xa8	void*	field_a8	object with vtable, vfunc 0x10 called in dtor
+field	sr::ControlsManager	0xac	void*	field_ac	object with vtable, vfunc 0x10 called in dtor
+field	sr::ControlsManager	0xb0	void*	field_b0	pointer to float[4] array (+4 read in methods), count at 0xb4
+field	sr::ControlsManager	0xb4	int	count_b4	4 in ctor (count of array at 0xb0)
+field	sr::ControlsManager	0xb8	void*	field_b8	record array (0x20-byte records), count at 0xbc, freed in dtor
+field	sr::ControlsManager	0xbc	int	count_bc	0x5d in ctor (count of array at 0xb8)
+field	sr::ControlsManager	0xc0	uint	field_c0	passed to a call in a method
+field	sr::ControlsManager	0xc4	uint	field_c4	passed to a call in a method
+field	sr::ControlsManager	0xc8	uint	field_c8	passed to a call in a method
+field	sr::ControlsManager	0xcc	uint	field_cc	passed to a call in a method
+field	sr::ControlsManager	0xd4	float	field_d4	updated in a method (+= field_dc)
+field	sr::ControlsManager	0xd8	uint	field_d8	compared/passed in methods
+field	sr::ControlsManager	0xdc	float	field_dc	set from param in a method
+field	sr::ControlsManager	0xe0	float	field_e0	set in a method (summed with 0xf0)
+field	sr::ControlsManager	0xe4	uint	field_e4	passed by address to a call in a method
+field	sr::ControlsManager	0xec	byte	byte_ec	set to 1 in a method
+field	sr::ControlsManager	0xed	byte	byte_ed	zeroed in a method, tested in another
+field	sr::ControlsManager	0xee	byte	byte_ee	zeroed in ctor and in a method
+field	sr::ControlsManager	0xef	byte	byte_ef	set to 1 in a method
+field	sr::ControlsManager	0xf0	float	field_f0	summed with 0xe0 in methods
+field	sr::ControlsManager	0xf4	void*	field_f4	freed in dtor
+field	sr::ControlsManager	0xf8	uint	field_f8	compared with a uVar in a method
+field	sr::ControlsManager	0xfc	void*	field_fc	freed in dtor
+field	sr::ControlsManager	0x104	uint	field_104	set from uVar2 (masked) in a method
+field	sr::ControlsManager	0x108	void*	field_108	float array indexed by 0x104 value (written with param)
+field	sr::ControlsManager	0x10c	uint	field_10c	compared with a uVar in a method
+field	sr::ControlsManager	0x110	void*	field_110	freed in dtor
+field	sr::ControlsManager	0x118	uint	field_118	set from uVar2 (masked) in a method; index for float array at 0x108
+field	sr::ControlsManager	0x124	float	field_124	scale factor (multiplied by param)
+field	sr::ControlsManager	0x14c	float	field_14c	scale factor (multiplied by param)
+field	sr::ControlsManager	0x16c	float	field_16c	scaling term in a method
+field	sr::ControlsManager	0x170	float	field_170	scaling term in a method
+field	sr::ControlsManager	0x174	float	field_174	scale factor (multiplied by param)
+field	sr::ControlsManager	0x178	float	field_178	scale factor (multiplied by param)
+field	sr::ControlsManager	0x17c	int	index_17c	index into float array at 0x11c
+field	sr::ControlsManager	0x180	int	index_180	index into float array at 0x144
+field	sr::ControlsManager	0x184	int	field_184	percent-style value (/100.0)
+field	sr::ControlsManager	0x188	int	field_188	percent-style value (/100.0)
+field	sr::ControlsManager	0x1a4	int	field_1a4	zeroed in ctor
+field	sr::ControlsManager	0x1a8	byte	byte_1a8	zeroed in ctor; tested in a method
+field	sr::ControlsManager	0x1b4	int	field_1b4	zeroed in ctor
+field	sr::ControlsManager	0x1b8	byte	byte_1b8	tested in 4 methods
+struct	sr::HUDWindow	0x478	Connect::Node	base Connect::Node size 0xc; size is a minimum (last field 0x474); ~200 further offsets are used in ctor/methods and are left undefined here
 field	sr::HUDWindow	0x0c	void*	field_0c	freed in dtor if set
+field	sr::HUDWindow	0x10	int	field_10	zeroed in ctor; compared with 0xb in one method
+field	sr::HUDWindow	0x14	byte	field_14	bool parameter stored in ctor; tested in methods
+field	sr::HUDWindow	0x18	void*	field_18	object pointer, vfunc +0x1c called on it
+field	sr::HUDWindow	0x50	byte	field_50	tested in one method
+field	sr::HUDWindow	0x58	byte	field_58	0 in one method
+field	sr::HUDWindow	0x60	uint	field_60	stored in ctor; read in one method
+field	sr::HUDWindow	0x64	int	field_64	0 in one method
+field	sr::HUDWindow	0x68	int	field_68	-1 in one method
+field	sr::HUDWindow	0x6c	int	field_6c	0 in one method
+field	sr::HUDWindow	0x70	uint[5]	field_70	zeroed in ctor (0x70..0x83); copied from a node+4 in methods
 field	sr::HUDWindow	0x84	uint	field_84	passed as array-range argument to Array_ReleaseRangeRefs
 field	sr::HUDWindow	0x88	void*	field_88	array begin, released in dtor
 field	sr::HUDWindow	0x8c	void*	field_8c	array end
 field	sr::HUDWindow	0x90	void*	field_90	zeroed in ctor
 field	sr::HUDWindow	0x98	void*	field_98	node pointer, +4 link read in a method
-field	sr::HUDWindow	0x9c	uint	field_9c	zeroed in ctor
+field	sr::HUDWindow	0x9c	void*	field_9c	pointer, dereferenced in a method; zeroed in ctor
 field	sr::HUDWindow	0xa0	uint	field_a0	zeroed in ctor
+field	sr::HUDWindow	0x378	uint	field_378	zeroed in one method
+field	sr::HUDWindow	0x37c	uint	field_37c	zeroed in one method
 field	sr::HUDWindow	0x384	void*	node_384	list sentinel node pointer (+4 link used in dtor)
 field	sr::HUDWindow	0x388	uint	field_388	zeroed in ctor
+field	sr::HUDWindow	0x38c	uint	field_38c	zeroed in one method
+field	sr::HUDWindow	0x390	uint	field_390	zeroed in one method
 field	sr::HUDWindow	0x398	void*	node_398	list sentinel node pointer (+4 link set in dtor)
 field	sr::HUDWindow	0x39c	uint	field_39c	zeroed in ctor
+field	sr::HUDWindow	0x3a0	uint	field_3a0	zeroed in one method
+field	sr::HUDWindow	0x3a4	uint	field_3a4	zeroed in one method
 field	sr::HUDWindow	0x3ac	void*	node_3ac	list sentinel node pointer (+4 link set in dtor)
 field	sr::HUDWindow	0x3b0	uint	field_3b0	zeroed in ctor
+field	sr::HUDWindow	0x3b4	uint	field_3b4	zeroed in one method
+field	sr::HUDWindow	0x3b8	uint	field_3b8	zeroed in one method
 field	sr::HUDWindow	0x3c0	void*	node_3c0	list sentinel node pointer (+4 link set in dtor)
 field	sr::HUDWindow	0x3c4	uint	field_3c4	zeroed in ctor
+field	sr::HUDWindow	0x3c8	uint	field_3c8	zeroed in one method
+field	sr::HUDWindow	0x3cc	uint	field_3cc	zeroed in one method
 field	sr::HUDWindow	0x3d4	void*	node_3d4	list sentinel node pointer (+4 link set in dtor)
 field	sr::HUDWindow	0x3d8	uint	field_3d8	zeroed in ctor
+field	sr::HUDWindow	0x3dc	uint	field_3dc	zeroed in one method
+field	sr::HUDWindow	0x3e0	uint	field_3e0	zeroed in one method
 field	sr::HUDWindow	0x3e8	void*	node_3e8	list sentinel node pointer (+4 link set in dtor)
 field	sr::HUDWindow	0x3ec	uint	field_3ec	zeroed in ctor
+field	sr::HUDWindow	0x3f0	uint	field_3f0	zeroed in one method
+field	sr::HUDWindow	0x3f4	uint	field_3f4	zeroed in one method
 field	sr::HUDWindow	0x3fc	void*	node_3fc	list sentinel node pointer (+4 link set in dtor)
 field	sr::HUDWindow	0x400	uint	field_400	zeroed in ctor
+field	sr::HUDWindow	0x404	uint	field_404	zeroed in one method
+field	sr::HUDWindow	0x408	uint	field_408	zeroed in one method
 field	sr::HUDWindow	0x410	void*	node_410	list sentinel node pointer (+4 link set in dtor)
 field	sr::HUDWindow	0x414	uint	field_414	zeroed in ctor
+field	sr::HUDWindow	0x418	uint	field_418	zeroed in one method
+field	sr::HUDWindow	0x41c	uint	field_41c	zeroed in one method
 field	sr::HUDWindow	0x424	void*	node_424	list sentinel node pointer (+4 link set in dtor)
 field	sr::HUDWindow	0x428	uint	field_428	zeroed in ctor
+field	sr::HUDWindow	0x42c	uint	field_42c	zeroed in one method
+field	sr::HUDWindow	0x430	uint	field_430	zeroed in one method
+field	sr::HUDWindow	0x434	uint	field_434	copied from a DAT constant in one method
+field	sr::HUDWindow	0x438	uint	field_438	copied from a DAT constant in one method
+field	sr::HUDWindow	0x43c	uint	field_43c	copied from a DAT constant in one method
+field	sr::HUDWindow	0x440	uint	field_440	copied from a DAT constant in one method
 field	sr::HUDWindow	0x444	void*	field_444	array base, element stride 0x10 (index * 0x10 + base)
 field	sr::HUDWindow	0x448	ushort	field_448	read in a method
+field	sr::HUDWindow	0x450	uint	field_450	copied from a DAT constant in one method
+field	sr::HUDWindow	0x454	uint	field_454	copied from a DAT constant in one method
+field	sr::HUDWindow	0x458	uint	field_458	copied from a DAT constant in one method
+field	sr::HUDWindow	0x45c	uint	field_45c	copied from a DAT constant in one method
 field	sr::HUDWindow	0x460	Handle	hRef_460	handle, validated against g_HandleTable_check before use
+field	sr::HUDWindow	0x464	byte	field_464	0 or 1 in one method
 field	sr::HUDWindow	0x46c	uint	field_46c	read in a method
 field	sr::HUDWindow	0x474	float	field_474	read in a method

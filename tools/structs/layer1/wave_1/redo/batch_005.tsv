@@ -1,0 +1,116 @@
+# REDO batch 005 (layer 1, wave 1). Complete replacement specs for 5 classes.
+# Hidden ctors used as evidence: Netlib::Packet (PortAddress::ctor_dtor 0065f4e0, 00663660), PCNetwork::GameUser (Moniker::ctor_dtor 0069c830),
+# Adept::WSoundManager (std::bad_alloc::ctor_dtor 004e2f00), sr::CameraPath (sr::CameraApplyCallback::ctor_dtor 008b3710).
+# PixelStorm::LayerInstance: no hidden ctor; store pattern from the layer refresh method (Shadowrun_exe_0020.c, 0x00623760 region).
+struct	Netlib::Packet	0x17d	Netlib::Bitstream	base Netlib::Bitstream at 0x00 (size 0x36); ctor 0065f4e0 calls Bitstream ctor first; size is a minimum (last field 0x17c); embedded sub-object vftables at 0x58 and 0xa8 (no own fields listed inside 0x58-0x9b or 0xf8-0x177)
+field	Netlib::Packet	0x38	uint	field_38	zeroed in ctor; buffer argument of Buf_InitZero32 / Thunk_CallWithConst20 in vf01/vf02
+field	Netlib::Packet	0x3c	uint	field_3c	0x80000000 (unset sentinel) in ctor
+field	Netlib::Packet	0x40	uint	field_40	zeroed in ctor
+field	Netlib::Packet	0x44	uint	field_44	0x80000000 (unset sentinel) in ctor
+field	Netlib::Packet	0x48	uint	field_48	zeroed in ctor; buffer argument of Buf_InitZero32 in vf01/vf02
+field	Netlib::Packet	0x4c	uint	field_4c	0x80000000 then zeroed at end of ctor
+field	Netlib::Packet	0x50	int	field_50	set from Bitstream +0x14 in vf01 (and one other method)
+field	Netlib::Packet	0x54	int	field_54	set from Bitstream +0x14 in vf01
+field	Netlib::Packet	0x58	void*	field_58	vftable of embedded sub-object (block 0x58-0x9b), stored in ctor
+field	Netlib::Packet	0x5c	bool	field_5c	zeroed in ctor
+field	Netlib::Packet	0x9c	uint	field_9c	0x80000000 (unset sentinel) in ctor
+field	Netlib::Packet	0xa0	uint	field_a0	zeroed in ctor
+field	Netlib::Packet	0xa4	uint	field_a4	0x80000000 (unset sentinel) in ctor
+field	Netlib::Packet	0xa8	void*	field_a8	vftable of embedded sub-object, stored in ctor
+field	Netlib::Packet	0xac	bool	field_ac	zeroed in ctor
+field	Netlib::Packet	0xec	uint	field_ec	0x80000000 (unset sentinel) in ctor
+field	Netlib::Packet	0xf0	uint	field_f0	zeroed in ctor
+field	Netlib::Packet	0xf4	uint	field_f4	0x80000000 (unset sentinel) in ctor
+field	Netlib::Packet	0xf8	byte[0x40]	field_f8	memset 0x40 bytes to 0 in ctor
+field	Netlib::Packet	0x138	byte[0x40]	field_138	memset 0x40 bytes to 0 in ctor
+field	Netlib::Packet	0x178	short	field_178	zeroed in ctor; subtracted from the byte count in vf04
+field	Netlib::Packet	0x17a	short	field_17a	result of the byte-count computation in vf04; written by vf02 path
+field	Netlib::Packet	0x17c	bool	field_17c	ctor argument (param_2 / param_3); nonzero enables the 16-bit length write/read in vf01/vf02/vf04
+method	006632b0	Netlib::Packet::vf04	sets +0x17a from bit count and calls FUN_0065d240 when +0x17c is set
+
+struct	PCNetwork::GameUser	0x248	Netlib::User	base Netlib::User at 0x00 (size 0x13c); ctor is filed under Netlib::Moniker::ctor_dtor 0069c830 (real class GameUser); embedded sub-objects with vftables at 0x148, 0x190, 0x1f8 (each 0x44 bytes); size is a minimum (last field 0x247)
+field	PCNetwork::GameUser	0x148	byte[0x44]	field_148	embedded TeamIdentifier-like block: vftable stored at 0x148, 16 dwords copied from ctor argument at 0x14c
+field	PCNetwork::GameUser	0x18c	int	field_18c	copied from ctor argument (+0x44)
+field	PCNetwork::GameUser	0x190	byte[0x44]	field_190	embedded RaceIdentifier-like block: vftable stored at 0x190, 16 dwords copied at 0x194
+field	PCNetwork::GameUser	0x1d4	int	field_1d4	copied from ctor argument (+0x44); int in one method
+field	PCNetwork::GameUser	0x1d8	int	field_1d8	copied from ctor argument; int in one method
+field	PCNetwork::GameUser	0x1dc	int	field_1dc	copied from ctor argument; int in one method
+field	PCNetwork::GameUser	0x1e0	void*	field_1e0	set to a global object address (&DAT_0193e520) in ctor
+field	PCNetwork::GameUser	0x1f0	byte	field_1f0	zeroed in ctor
+field	PCNetwork::GameUser	0x1f1	byte	field_1f1	copied from ctor argument
+field	PCNetwork::GameUser	0x1f2	byte	field_1f2	copied from ctor argument
+field	PCNetwork::GameUser	0x1f3	byte	field_1f3	copied from ctor argument
+field	PCNetwork::GameUser	0x1f4	byte	field_1f4	copied from *ctor argument
+field	PCNetwork::GameUser	0x1f5	bool	field_1f5	set in ctor from a comparison with the global game object; tested in ctor_dtor 0069b8a0 before VoiceMgr_UnregisterRemoteTalker
+field	PCNetwork::GameUser	0x1f6	byte	field_1f6	zeroed in ctor
+field	PCNetwork::GameUser	0x1f8	byte[0x44]	field_1f8	embedded DyconetConnectionIdentifier-like block: vftable stored at 0x1f8, 16 dwords copied at 0x1fc
+field	PCNetwork::GameUser	0x240	int	field_240	copied from ctor argument (+0x48)
+field	PCNetwork::GameUser	0x244	int	field_244	copied from ctor argument (+0x4c)
+
+struct	Adept::WSoundManager	0xd4	Connect::Node	base Connect::Node at 0x00 (size 0xc); size 0xd4 from old spec (largest access 0xbc+0x18); layout checked against hidden ctor std::bad_alloc::ctor_dtor 004e2f00 (real class WSoundManager)
+field	Adept::WSoundManager	0x0c	bool	akMemInit	AK::MemoryMgr::Term / DestroyPool guarded by this; zeroed in ctor
+field	Adept::WSoundManager	0x0d	bool	akSoundInit	AK::SoundEngine::Term guarded by this; zeroed in ctor
+field	Adept::WSoundManager	0x0e	byte	field_0e	zeroed in ctor
+field	Adept::WSoundManager	0x10	void*	field_10	WSoundIO object: ctor_dtor then freed in dtor
+field	Adept::WSoundManager	0x14	void*	field_14	object with vfunc +0 called in dtor
+field	Adept::WSoundManager	0x18	int	pool_id	memory pool id, -1 = none (set in ctor)
+field	Adept::WSoundManager	0x1c	int	field_1c	zeroed in ctor
+field	Adept::WSoundManager	0x20	void*	field_20	eh vector array (count at -4 and at 0x24), StrBuf_Release per element
+field	Adept::WSoundManager	0x24	int	field_24	element count of the array at 0x20 (2 in ctor)
+field	Adept::WSoundManager	0x28	void*	field_28	array freed in dtor; per-element access in vf04
+field	Adept::WSoundManager	0x2c	int	field_2c	element count of the array at 0x28 (2 in ctor)
+field	Adept::WSoundManager	0x30	uint[2]	field_30	8 bytes zeroed in vf04
+field	Adept::WSoundManager	0x38	void*	field_38	byte array, freed in dtor; zeroed per element in vf04
+field	Adept::WSoundManager	0x3c	int	field_3c	element count of the array at 0x38 (2 in ctor)
+field	Adept::WSoundManager	0x40	void*	field_40	freed in dtor
+field	Adept::WSoundManager	0x44	int	field_44	element count of the array at 0x40 (2 in ctor)
+field	Adept::WSoundManager	0x48	void*	field_48	array of object pointers; freed in dtor; per-element zeroed in vf04
+field	Adept::WSoundManager	0x4c	int	field_4c	element count of the array at 0x48 (2 in ctor)
+field	Adept::WSoundManager	0x50	void*	field_50	freed in dtor; per-element zeroed in vf04
+field	Adept::WSoundManager	0x54	int	field_54	element count of the array at 0x50 (2 in ctor)
+field	Adept::WSoundManager	0x5c	void*	tree_head	tree head node (self-linked in ctor); tree erased and freed in dtor
+field	Adept::WSoundManager	0x60	uint	field_60	zeroed in ctor and dtor
+field	Adept::WSoundManager	0x64	byte[0x18]	cs_64	CRITICAL_SECTION (InitializeCriticalSection not seen here; DeleteCriticalSection in dtor)
+field	Adept::WSoundManager	0x7c	int	field_7c	zeroed in ctor; directly after cs_64
+field	Adept::WSoundManager	0x84	void*	field_84	freed in dtor; zeroed after free
+field	Adept::WSoundManager	0x88	int	field_88	zeroed in ctor
+field	Adept::WSoundManager	0x8c	int	field_8c	used in methods only (not initialised in ctor)
+field	Adept::WSoundManager	0x90	byte[0x18]	cs_90	CRITICAL_SECTION (InitializeCriticalSection in ctor, DeleteCriticalSection in dtor)
+field	Adept::WSoundManager	0xb0	void*	field_b0	set from a ctor_dtor result in ctor
+field	Adept::WSoundManager	0xb4	int	field_b4	zeroed in ctor
+field	Adept::WSoundManager	0xb8	int	field_b8	-1 in ctor
+field	Adept::WSoundManager	0xbc	byte[0x18]	cs_bc	CRITICAL_SECTION (Enter/Leave/Delete in dtor)
+
+struct	PixelStorm::LayerInstance	0x11c	Elemental::Primitive	base Elemental::Primitive at 0x00 (size 0xe0); no hidden ctor found; ctor 006b8da0 zeroes 0xe4; the 0xf0..0x118 block is stored by the layer refresh method (Shadowrun_exe_0020.c); size is a minimum (last field 0x118)
+field	PixelStorm::LayerInstance	0xe0	uint	field_e0	stored from a method argument (param_3)
+field	PixelStorm::LayerInstance	0xe4	uint	field_e4	zeroed in ctor 006b8da0
+field	PixelStorm::LayerInstance	0xec	void*	field_ec	array pointer; reallocated in the refresh method with count at 0xf0
+field	PixelStorm::LayerInstance	0xf0	uint	field_f0	array length for the pointer at 0xec (compared with a sub-object count at +0x10)
+field	PixelStorm::LayerInstance	0xf4	void*	field_f4	array pointer; reallocated in the refresh method with count at 0xf8
+field	PixelStorm::LayerInstance	0xf8	uint	field_f8	array length for the pointer at 0xf4
+field	PixelStorm::LayerInstance	0xfc	uint	field_fc	stored from a sub-object value in the refresh method
+field	PixelStorm::LayerInstance	0x100	uint	field_100	stored from a sub-object value in the refresh method
+field	PixelStorm::LayerInstance	0x104	uint	field_104	set to global constant DAT_01268d14 in one method
+field	PixelStorm::LayerInstance	0x108	uint	field_108	stored from a sub-object value in the refresh method
+field	PixelStorm::LayerInstance	0x10c	uint	field_10c	stored from a sub-object value in the refresh method
+field	PixelStorm::LayerInstance	0x110	uint	field_110	stored from a sub-object value in the refresh method
+field	PixelStorm::LayerInstance	0x114	uint	field_114	stored from a sub-object value in the refresh method
+field	PixelStorm::LayerInstance	0x118	uint	field_118	stored from a sub-object value in the refresh method
+
+struct	sr::CameraPath	0x50	Connect::Node	base Connect::Node at 0x00 (size 0xc); size 0x50 (last field 0x4c); hidden ctor sr::CameraApplyCallback::ctor_dtor 008b3710 (real class CameraPath) zeroes 0x10-0x14, 0x18-0x1c, 0x20-0x44; embedded sub-object vftable at 0x48 with back pointer at 0x4c
+field	sr::CameraPath	0x10	uint	field_10	zeroed in ctor
+field	sr::CameraPath	0x14	int	field_14	zeroed in ctor; compared with DAT_01277b0c in one method
+field	sr::CameraPath	0x18	void*	field_18	freed in dtor; zeroed in ctor
+field	sr::CameraPath	0x1c	void*	field_1c	array freed in dtor via Dtor_ClearObjectArrays; zeroed in ctor
+field	sr::CameraPath	0x20	uint	field_20	zeroed in ctor
+field	sr::CameraPath	0x24	int	field_24	zeroed in ctor; set to 1 when below 1 in one method (count)
+field	sr::CameraPath	0x28	void*	field_28	eh vector of 0x18-byte records (count at -4); destroyed in dtor; zeroed in ctor
+field	sr::CameraPath	0x2c	int	field_2c	zeroed in ctor; count compared with < 1 in one method
+field	sr::CameraPath	0x30	uint	field_30	zeroed in ctor
+field	sr::CameraPath	0x34	uint	field_34	zeroed in ctor
+field	sr::CameraPath	0x38	void*	field_38	freed in dtor; zeroed in ctor
+field	sr::CameraPath	0x3c	uint	field_3c	zeroed in ctor
+field	sr::CameraPath	0x40	uint	field_40	zeroed in ctor
+field	sr::CameraPath	0x44	uint	field_44	zeroed in ctor
+field	sr::CameraPath	0x48	void*	field_48	vftable of embedded callback sub-object (CameraApplyCallback), stored in ctor
+field	sr::CameraPath	0x4c	void*	field_4c	back pointer from the embedded callback to the owning CameraPath (this)

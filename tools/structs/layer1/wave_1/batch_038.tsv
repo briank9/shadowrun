@@ -3,49 +3,6 @@ struct	TnT::CExecuteScriptRequest	0x7f	TnT::IUploadRequest	no own fields proven;
 struct	TnT::CUploadFileRequest	0x7f	TnT::IUploadRequest	no own fields proven beyond base; ctors write 0x74/0x78/0x7d/0x7e which are base fields (IUploadRequest spec); 0x7d byte written from param in ctor 00988240 only
 struct	sr::srAIBlackboard	0x18	gaia::AIBlackboard	no own fields; ctor only re-stores vftable over the base vftable; size = base size
 struct	sr::srAIEmotion	0x2c	gaia::AIEmotion	no own fields; ctor only re-stores vftable over the base vftable; size = base size
-struct	sr::srAIEntity	0x41a	gaia::AIEntity	derived fields from 0x1d0 (base size); ctor 00954b50 initialises them; size is a minimum (last field short at 0x418)
-field	sr::srAIEntity	0x1d0	Handle	handle	zeroed in ctor; validated through g_HandleTable in methods
-field	sr::srAIEntity	0x1d4	void*	ptr_1d4	deref +0x44c (short) in one method
-field	sr::srAIEntity	0x218	uint	flags_218	ctor clears low 4 bits (&= 0xfffffff0)
-field	sr::srAIEntity	0x21c	float	field_21c	vector component, used together with 0x220/0x224
-field	sr::srAIEntity	0x220	float	field_220	vector component
-field	sr::srAIEntity	0x224	float	field_224	vector component
-field	sr::srAIEntity	0x232	byte	byte_232	zeroed in ctor
-field	sr::srAIEntity	0x234	void*	vec_234	vector begin (indexed with 0x238), freed in ctor/dtor area
-field	sr::srAIEntity	0x238	int	count_238	loop count for vec at 0x234
-field	sr::srAIEntity	0x240	float	field_240	1.0 in ctor
-field	sr::srAIEntity	0x244	uint	field_244	zeroed in ctor
-field	sr::srAIEntity	0x248	float	field_248	set in ctor (large negative default)
-field	sr::srAIEntity	0x24c	byte	byte_24c	zeroed in ctor
-field	sr::srAIEntity	0x280	uint	field_280	zeroed in ctor
-field	sr::srAIEntity	0x284	uint	field_284	zeroed in ctor
-field	sr::srAIEntity	0x288	uint	field_288	zeroed in ctor
-field	sr::srAIEntity	0x28c	uint	field_28c	zeroed in ctor
-field	sr::srAIEntity	0x2a8	uint	field_2a8	zeroed in ctor
-field	sr::srAIEntity	0x2ac	uint	field_2ac	zeroed in ctor
-field	sr::srAIEntity	0x2b0	uint	field_2b0	zeroed in ctor
-field	sr::srAIEntity	0x2b4	uint	field_2b4	zeroed in ctor
-field	sr::srAIEntity	0x2b8	byte[0x20]	vec_2b8	array of 2 elements of 0x10 bytes (_eh_vector_constructor_iterator_ count 2, size 0x10)
-field	sr::srAIEntity	0x2dc	void*	alloc_2dc	freed (Mem_FreeOrRelease) in ctor/dtor, zeroed after
-field	sr::srAIEntity	0x2e0	uint	field_2e0	zeroed in ctor
-field	sr::srAIEntity	0x2e4	uint	field_2e4	zeroed in ctor
-field	sr::srAIEntity	0x2ec	void*	alloc_2ec	freed (Mem_FreeOrRelease) in ctor/dtor, zeroed after
-field	sr::srAIEntity	0x2f0	uint	field_2f0	zeroed in ctor
-field	sr::srAIEntity	0x2f4	uint	field_2f4	zeroed in ctor
-field	sr::srAIEntity	0x2fc	void*	ptr_2fc	allocated object pointer set in ctor 00954b50
-field	sr::srAIEntity	0x300	uint	field_300	zeroed in ctor
-field	sr::srAIEntity	0x304	int	index_304	-1 in ctor (unset index)
-field	sr::srAIEntity	0x30c	void*	ptr_30c	allocated object pointer set in ctor 00954b50
-field	sr::srAIEntity	0x310	uint	field_310	zeroed in ctor
-field	sr::srAIEntity	0x314	int	index_314	-1 in ctor (unset index)
-field	sr::srAIEntity	0x318	void*	ptr_318	nonzero-checked, zeroed in a method
-field	sr::srAIEntity	0x328	int	state_328	compared with 2 and 3 in methods
-field	sr::srAIEntity	0x32c	int	field_32c	tested and set in methods
-field	sr::srAIEntity	0x340	float	time_340	0 means unset; compared against elapsed time
-field	sr::srAIEntity	0x344	int	field_344	compared with 1 in a method
-field	sr::srAIEntity	0x348	int	index_348	set to -1 in a method
-field	sr::srAIEntity	0x361	byte	byte_361	zeroed in ctor
-field	sr::srAIEntity	0x418	short	field_418	nonzero-checked, passed to Table_GetEntryField4
 struct	sr::srAIStimulus	0x74	gaia::AIStimulus	game-side stimulus; base size 0x68; size is a minimum (last field uint at 0x70)
 field	sr::srAIStimulus	0x68	byte	byte_68	zeroed in ctor
 field	sr::srAIStimulus	0x6c	float	field_6c	-10.0 (0xc1200000) in ctor
@@ -82,3 +39,127 @@ field	sr::srThreat	0x500	float	vec_500	copied from vec_4f4
 field	sr::srThreat	0x508	double	field_508	distance/time compared with owner +0x30 (double)
 field	sr::srThreat	0x510	double	field_510	compared with computed double (threshold)
 field	sr::srThreat	0x518	double	field_518	compared with computed double (threshold)
+# --- redo pass (field_usage fix) ---
+struct	sr::srAIEntity	0x468	gaia::AIEntity	base SPEC size 0x1d0; ctor 00954b50 initialises the fields below; size is a minimum (last field 0x464)
+field	sr::srAIEntity	0x1d0	Handle	handle	zeroed in ctor; validated through g_HandleTable in methods
+field	sr::srAIEntity	0x1d4	void*	ptr_1d4	deref +0x44c (short) in one method, +0xdc vfunc in others
+field	sr::srAIEntity	0x1d8	uint	field_1d8	set from uVar10 in one method
+field	sr::srAIEntity	0x1dc	int	state_1dc	3 in ctor; set from iVar17 in a method
+field	sr::srAIEntity	0x1e0	byte	byte_1e0	bool, set from compare in a method
+field	sr::srAIEntity	0x1e1	byte	byte_1e1	bool, set to 1 in a method
+field	sr::srAIEntity	0x1e2	byte	byte_1e2	bool, set in a method
+field	sr::srAIEntity	0x1e3	byte	byte_1e3	bool, read in a method
+field	sr::srAIEntity	0x1e4	byte	byte_1e4	bool, set to 1 in a method
+field	sr::srAIEntity	0x1e5	byte	byte_1e5	bool, zeroed in a method
+field	sr::srAIEntity	0x1e6	byte	byte_1e6	bool, set to 1 in a method
+field	sr::srAIEntity	0x1e7	byte	byte_1e7	bool, 1 in both methods
+field	sr::srAIEntity	0x1e8	byte	byte_1e8	bool, set from (state == 3)
+field	sr::srAIEntity	0x1e9	byte	byte_1e9	bool, set from a local
+field	sr::srAIEntity	0x1ec	float	field_1ec	0 in ctor-side method, set from fVar22
+field	sr::srAIEntity	0x1f4	float	field_1f4	0 in ctor-side method; set from owner +0x30 (double)
+field	sr::srAIEntity	0x1f8	float	field_1f8	0 in ctor-side method; set from owner +0x30 (double)
+field	sr::srAIEntity	0x1fc	uint	field_1fc	zeroed in a method
+field	sr::srAIEntity	0x200	uint	field_200	zeroed; set from uVar10 in a method
+field	sr::srAIEntity	0x204	int	field_204	zeroed; compared with 0 and 3 in a method
+field	sr::srAIEntity	0x208	uint	field_208	zeroed in both methods
+field	sr::srAIEntity	0x20c	int	field_20c	DAT_01279b54 in ctor; piVar13[0x35c] in a method
+field	sr::srAIEntity	0x210	int	field_210	DAT_01279b58 in ctor; piVar13[0x35d] in a method
+field	sr::srAIEntity	0x214	int	field_214	DAT_01279b5c in ctor; piVar13[0x35e] in a method
+field	sr::srAIEntity	0x218	uint	flags_218	ctor clears low 4 bits (&= 0xfffffff0)
+field	sr::srAIEntity	0x21c	float	field_21c	vector component, used together with 0x220/0x224
+field	sr::srAIEntity	0x220	float	field_220	vector component
+field	sr::srAIEntity	0x224	float	field_224	vector component
+field	sr::srAIEntity	0x231	byte	byte_231	bool, zeroed in methods
+field	sr::srAIEntity	0x232	byte	byte_232	zeroed in ctor
+field	sr::srAIEntity	0x233	byte	byte_233	bool, zeroed in methods
+field	sr::srAIEntity	0x234	void*	vec_234	vector begin (indexed with 0x238), freed in ctor/dtor area
+field	sr::srAIEntity	0x238	int	count_238	loop count for vec at 0x234
+field	sr::srAIEntity	0x240	float	field_240	1.0 in ctor
+field	sr::srAIEntity	0x244	float	field_244	10.0 (0x41200000) in a method, zeroed in another
+field	sr::srAIEntity	0x248	float	field_248	set in ctor (large negative default, 0xc97423f0)
+field	sr::srAIEntity	0x24c	byte	byte_24c	zeroed in ctor
+field	sr::srAIEntity	0x250	int	field_250	decremented / set from modulo in methods
+field	sr::srAIEntity	0x254	uint	field_254	uVar10 in a method, zeroed in another
+field	sr::srAIEntity	0x258	uint	field_258	uVar10 in a method, zeroed in another
+field	sr::srAIEntity	0x25c	float	field_25c	(float)pfStack_180 / 100.0 in a method, zeroed in another
+field	sr::srAIEntity	0x260	int	field_260	compared with 0 in a method; set from uVar10
+field	sr::srAIEntity	0x264	int	field_264	compared with 0 in a method; set from uVar10
+field	sr::srAIEntity	0x268	uint	field_268	set from uVar10
+field	sr::srAIEntity	0x26c	uint	field_26c	set from uVar10
+field	sr::srAIEntity	0x270	int	field_270	zeroed; compared with 0 in a method
+field	sr::srAIEntity	0x274	int	field_274	zeroed; compared with 0 in a method
+field	sr::srAIEntity	0x278	uint	field_278	zeroed / set from uVar10
+field	sr::srAIEntity	0x27c	uint	field_27c	zeroed / set from uVar10
+field	sr::srAIEntity	0x280	uint	field_280	zeroed in ctor
+field	sr::srAIEntity	0x284	uint	field_284	zeroed in ctor
+field	sr::srAIEntity	0x288	uint	field_288	zeroed in ctor
+field	sr::srAIEntity	0x28c	uint	field_28c	zeroed in ctor
+field	sr::srAIEntity	0x290	float	field_290	2.0 (0x40000000) in one method, zeroed in another
+field	sr::srAIEntity	0x294	float	field_294	2.0 (0x40000000) in one method, zeroed in another
+field	sr::srAIEntity	0x298	float	field_298	set from owner +0x30 (double) in a method
+field	sr::srAIEntity	0x29c	byte	byte_29c	bool, set in a method
+field	sr::srAIEntity	0x29d	byte	byte_29d	bool, set in a method
+field	sr::srAIEntity	0x29e	byte	byte_29e	bool, tested in a method
+field	sr::srAIEntity	0x29f	byte	byte_29f	bool, tested and set in a method
+field	sr::srAIEntity	0x2a0	byte	byte_2a0	bool, set from cVar6 != 0
+field	sr::srAIEntity	0x2a8	uint	field_2a8	zeroed in ctor
+field	sr::srAIEntity	0x2ac	uint	field_2ac	zeroed in ctor
+field	sr::srAIEntity	0x2b0	uint	field_2b0	zeroed in ctor
+field	sr::srAIEntity	0x2b4	uint	field_2b4	zeroed in ctor
+field	sr::srAIEntity	0x2b8	byte[0x20]	vec_2b8	array of 2 elements of 0x10 bytes (eh_vector_constructor_iterator count 2, size 0x10)
+field	sr::srAIEntity	0x2dc	void*	alloc_2dc	freed (Mem_FreeOrRelease) in ctor/dtor area, zeroed after
+field	sr::srAIEntity	0x2e0	uint	field_2e0	zeroed in ctor
+field	sr::srAIEntity	0x2e4	uint	field_2e4	zeroed in ctor
+field	sr::srAIEntity	0x2ec	void*	alloc_2ec	freed (Mem_FreeOrRelease) in methods, zeroed after
+field	sr::srAIEntity	0x2f0	uint	field_2f0	zeroed in ctor
+field	sr::srAIEntity	0x2f4	uint	field_2f4	zeroed in ctor
+field	sr::srAIEntity	0x2fc	void*	ptr_2fc	allocated object pointer set in ctor 00954b50
+field	sr::srAIEntity	0x300	uint	field_300	zeroed in ctor
+field	sr::srAIEntity	0x304	int	index_304	-1 in ctor (unset index)
+field	sr::srAIEntity	0x30c	void*	ptr_30c	allocated object pointer set in ctor 00954b50
+field	sr::srAIEntity	0x310	uint	field_310	zeroed in ctor
+field	sr::srAIEntity	0x314	int	index_314	-1 in ctor (unset index)
+field	sr::srAIEntity	0x318	void*	ptr_318	nonzero-checked, zeroed in a method
+field	sr::srAIEntity	0x31c	byte	byte_31c	bool, zeroed in methods
+field	sr::srAIEntity	0x31d	byte	byte_31d	bool, zeroed in methods
+field	sr::srAIEntity	0x31e	byte	byte_31e	bool, zeroed in methods
+field	sr::srAIEntity	0x31f	byte	byte_31f	bool, zeroed in methods
+field	sr::srAIEntity	0x320	byte	byte_320	bool, zeroed in methods
+field	sr::srAIEntity	0x321	byte	byte_321	bool, zeroed in methods
+field	sr::srAIEntity	0x322	byte	byte_322	bool, zeroed in methods
+field	sr::srAIEntity	0x323	byte	byte_323	bool, zeroed in methods
+field	sr::srAIEntity	0x325	byte	byte_325	bool, zeroed in methods
+field	sr::srAIEntity	0x326	byte	byte_326	bool, zeroed in methods
+field	sr::srAIEntity	0x327	byte	byte_327	bool, zeroed in methods
+field	sr::srAIEntity	0x328	int	state_328	compared with 2 and 3 in methods
+field	sr::srAIEntity	0x32c	int	field_32c	tested and set in methods
+field	sr::srAIEntity	0x330	uint	field_330	set from uVar10 in a method
+field	sr::srAIEntity	0x334	uint	field_334	zeroed / set from uVar10 in methods
+field	sr::srAIEntity	0x338	uint	field_338	set from uVar10 in a method
+field	sr::srAIEntity	0x33c	uint	field_33c	zeroed / set from uVar10 in methods
+field	sr::srAIEntity	0x340	float	time_340	0 means unset; compared against elapsed time
+field	sr::srAIEntity	0x344	int	field_344	compared with 1 in a method
+field	sr::srAIEntity	0x348	int	index_348	set to -1 in a method
+field	sr::srAIEntity	0x358	float	field_358	set from fVar22 in a method
+field	sr::srAIEntity	0x360	byte	byte_360	bool, zeroed in methods
+field	sr::srAIEntity	0x361	byte	byte_361	bool, zeroed in methods
+field	sr::srAIEntity	0x3f4	byte[8]	field_3f4	zeroed (8 bytes) in a method
+field	sr::srAIEntity	0x3fc	byte	byte_3fc	zeroed in a method
+field	sr::srAIEntity	0x3fd	byte	byte_3fd	bool, set in a method
+field	sr::srAIEntity	0x3fe	byte	byte_3fe	bool, set in a method
+field	sr::srAIEntity	0x3ff	byte	byte_3ff	bool, zeroed in methods
+field	sr::srAIEntity	0x400	uint	field_400	zeroed in methods
+field	sr::srAIEntity	0x404	byte	byte_404	copied from iVar8 + 0x9ca in a method
+field	sr::srAIEntity	0x405	byte	byte_405	bool, zeroed in methods
+field	sr::srAIEntity	0x406	byte	byte_406	bool, zeroed in methods
+field	sr::srAIEntity	0x410	uint	field_410	zeroed / set from uVar10 in methods
+field	sr::srAIEntity	0x414	byte	byte_414	zeroed in a method
+field	sr::srAIEntity	0x416	byte	byte_416	bool, zeroed in methods
+field	sr::srAIEntity	0x418	short	field_418	nonzero-checked, passed to Table_GetEntryField4
+field	sr::srAIEntity	0x44e	byte	byte_44e	zeroed in a method
+field	sr::srAIEntity	0x450	uint	field_450	set from DAT_01279cdc or owner +0x24
+field	sr::srAIEntity	0x454	uint	field_454	set from DAT_01279ce0 or owner +0x28
+field	sr::srAIEntity	0x458	uint	field_458	set from DAT_01279ce4 or owner +0x2c
+field	sr::srAIEntity	0x45c	uint	field_45c	set from DAT_01279cdc in methods
+field	sr::srAIEntity	0x460	uint	field_460	set from DAT_01279ce0 in methods
+field	sr::srAIEntity	0x464	uint	field_464	set from DAT_01279ce4 in methods

@@ -52,8 +52,6 @@ field	Elemental::Mode	0x20	int	field_20	record 2: entry count
 field	Elemental::Mode	0x24	int	field_24	zeroed in ctor
 field	Elemental::Mode	0x28	byte	field_28	zeroed in ctor; written by vf02 (serialize)
 field	Elemental::Mode	0x29	byte	field_29	zeroed in ctor; written by vf02 (serialize)
-struct	Elemental::Shader	0x18	Connect::Node	size is a minimum (last field 0x17); no ctor found in function index
-field	Elemental::Shader	0x10	byte[8]	field_10	8-byte block written by vf02 (serialize)
 struct	FasaAnim::ChannelData	0x40	Connect::Node	exact size: factory ctor 004713c0 allocates 0x40; all of 0x0c-0x2b zeroed there
 field	FasaAnim::ChannelData	0x0c	int	field_0c	zeroed in factory
 field	FasaAnim::ChannelData	0x10	int	field_10	zeroed in factory; loop count in a method
@@ -119,3 +117,25 @@ field	PixelStorm::SubEffect	0x14	uint	field_14	written by vf02 (serialize, 4 byt
 field	PixelStorm::SubEffect	0x18	uint	field_18	written by vf02 (serialize, 4 bytes)
 field	PixelStorm::SubEffect	0x20	byte[0x30]	field_20	block written by vf02 (serialize, 0x30 bytes)
 field	PixelStorm::SubEffect	0x50	void*	field_50	object with vfuncs (slot +0x10 called in dtor)
+# --- redo pass (field_usage fix) ---
+struct	Elemental::Shader	0x63	Connect::Node	base size 0xc (Connect::Node spec); ctor 0057a880 (ctor_index real_class Elemental::Shader, filed as std::bad_alloc::ctor_dtor) zeroes 0x10-0x5c and sets 0x60-0x62; dtor 0057a2c0 (same filing) frees 0x18, 0x24, 0x2c, 0x3c, 0x44, 0x54; size is a minimum (last field 0x62)
+field	Elemental::Shader	0x10	byte[8]	field_10	8-byte block written by vf02 (serialize); ints zeroed in ctor
+field	Elemental::Shader	0x18	void*	field_18	not set in ctor; pushed to a free slist in dtor
+field	Elemental::Shader	0x24	void*	field_24	int array with element count at 0x28; freed in dtor
+field	Elemental::Shader	0x28	int	count_28	element count for array at 0x24 (set to DAT_0110125c in ctor)
+field	Elemental::Shader	0x2c	void*	field_2c	array of 0x20-byte elements (element dtor Obj_FreeOwnedPtr3), count in header; freed in dtor
+field	Elemental::Shader	0x30	int	field_30	zeroed in ctor
+field	Elemental::Shader	0x34	int	field_34	zeroed in ctor
+field	Elemental::Shader	0x38	int	field_38	zeroed in ctor
+field	Elemental::Shader	0x3c	void*	field_3c	zeroed in ctor; freed in dtor
+field	Elemental::Shader	0x40	int	field_40	zeroed in ctor
+field	Elemental::Shader	0x44	void*	field_44	array of 0x10-byte elements (element dtor Wrap_FreeMember0x08), count at 0x48; freed in dtor
+field	Elemental::Shader	0x48	int	count_48	element count for array at 0x44 (compared with DAT_0110125c in ctor)
+field	Elemental::Shader	0x4c	int	field_4c	zeroed in ctor
+field	Elemental::Shader	0x50	int	field_50	zeroed in ctor
+field	Elemental::Shader	0x54	void*	field_54	zeroed in ctor; freed in dtor
+field	Elemental::Shader	0x58	int	field_58	zeroed in ctor
+field	Elemental::Shader	0x5c	int	field_5c	zeroed in ctor
+field	Elemental::Shader	0x60	byte	field_60	zeroed in ctor
+field	Elemental::Shader	0x61	byte	field_61	zeroed in ctor
+field	Elemental::Shader	0x62	byte	field_62	zeroed in ctor

@@ -1,0 +1,170 @@
+# REDO batch 003 (layer 1). Complete replacement specs for 5 classes; offsets from the old specs plus the uncovered ones found by field_usage.py and by reading the misfiled ctors (ctor_index real_class). Format as adept_entity.tsv.
+struct	FPStateSaver	0x1c0	-	size is a minimum (last field 0x1bc); the 0x74-0xa0 block is a 2-D position step: clamp window 0x74/0x78, positions from velocity*dt, stopped flag 0xd2. Method 008f6a50 (misfiled as ctor_dtor) uses all of these
+field	FPStateSaver	0x00	void*	vftable	stored in ctor 00531ed0 and vf00 00531ee0 (scalar dtor frees this when bit 0 of param set)
+field	FPStateSaver	0x74	float	clamp_lo	lower bound of the clamp applied to out_y (0x90), used with 0x78
+field	FPStateSaver	0x78	float	clamp_hi	upper bound of the clamp applied to out_y (0x90)
+field	FPStateSaver	0x7c	float	base_y	out_y = vel_y*dt + base_y (0x90 path)
+field	FPStateSaver	0x80	float	base_x	out_x = vel_x*dt + base_x (0x94)
+field	FPStateSaver	0x84	float	base_angle	out_angle = angle_rate*dt + base_angle (0x98); angle_rate is the float param_2[2] of 008f6a50
+field	FPStateSaver	0x88	float	vel_x	ctor-side param_2[1] stored here; read for out_x; zeroed by |v| test for is_still (0xd2); copied to 0x9c
+field	FPStateSaver	0x8c	float	vel_y	param_2[0] stored here; read for out_y; copied to 0xa0
+field	FPStateSaver	0x90	float	out_y	clamped y result written each step
+field	FPStateSaver	0x94	float	out_x	x result written each step
+field	FPStateSaver	0x98	float	out_angle	angle result written each step (Angle_WrapVec3ToTau called after)
+field	FPStateSaver	0x9c	float	prev_vx	copy of vel_x taken at the end of the step
+field	FPStateSaver	0xa0	float	prev_vy	copy of vel_y taken at the end of the step
+field	FPStateSaver	0xd2	bool	is_still	1 when |vel_x| and |vel_y| are both <= 0.0001 (set at the end of the step)
+field	FPStateSaver	0x1bc	uint	field_1bc	param_5 stored at the end of the step
+method	008f6a50	StepPosition	update step: velocity clamp, out_x/out_y/out_angle, is_still flag, copies velocity to 0x9c/0xa0 (misfiled under ctor_dtor)
+
+struct	Netlib::User	0x148	-	vftable in ctor 0065e4b0 (misfiled as UserIdentifier::ctor_dtor in ctor_index) and in ctor 0065e7c0; embedded sub-objects at 0x0c (UserIndex vptr), 0x58 (list node), 0xa8 (DyconetConnectionIndex vptr); size is a minimum (last field 0x140 double)
+field	Netlib::User	0x00	void*	vftable	stored in ctor 0065e7c0
+field	Netlib::User	0x08	void*	owner	object whose vfunc +0x4c is called in ctor; vfunc +0x48 called on it at the end of 0065e4b0
+field	Netlib::User	0x0c	void*	vftable_0c	UserIndex sub-object vptr, stored in ctor 0065e4b0; vfunc called on it when flag_10 is 0
+field	Netlib::User	0x10	bool	flag_10	zeroed in ctor 0065e4b0; when 0 the ctor calls a vfunc on the 0x0c object
+field	Netlib::User	0x50	uint	field_50	copied from param_3+0x44 in ctor (default 0x80000000 before that)
+field	Netlib::User	0x58	void*	vftable_58	embedded list node (List_FindNodeByKey48 on this+0x58, not split); vptr stored in ctor
+field	Netlib::User	0x5c	bool	flag_5c	zeroed in ctor; when 0 the ctor calls a vfunc on the 0x58 object
+field	Netlib::User	0xa0	uint	field_a0	copied from param_4+0x48 in ctor
+field	Netlib::User	0xa4	uint	field_a4	copied from param_4+0x4c in ctor (default 0x80000000)
+field	Netlib::User	0xa8	void*	vftable_a8	DyconetConnectionIndex sub-object vptr; vfunc called on it when flag_ac is 0
+field	Netlib::User	0xac	bool	flag_ac	zeroed in ctor 0065e4b0
+field	Netlib::User	0xec	uint	field_ec	copied from param_5 in ctor (default 0x80000000)
+field	Netlib::User	0xf0	int	name_index_f0	index into the LUSRIX name table (log "%s"); from param_6
+field	Netlib::User	0xf4	uint[16]	name_f4	16 dwords zeroed then copied from param_7; printed with %S in the "dyconet user added" log
+field	Netlib::User	0x134	uint	mute_mask	from param_8; "muteMask=%x" in the log (old field_138 was misread offset)
+field	Netlib::User	0x138	int	skill	from param_9; "skill=%d" in the log
+field	Netlib::User	0x140	double	field_140	set to -1.0 (0xbff0000000000000) in ctor
+
+struct	sr::NetUpdate	0x273	-	no base; vftable stored at 0 in ctor 0085ead0 (misfiled as DyconetConnectionIdentifier::ctor_dtor in ctor_index); embedded Netlib::Bitstream at 0x198 (size 0x36 min, so 0x19c is inside it and not listed); size is a minimum (last field 0x272)
+field	sr::NetUpdate	0x00	void*	vftable	stored in ctor
+field	sr::NetUpdate	0x08	byte	field_08	zeroed in ctor
+field	sr::NetUpdate	0x09	byte	field_09	read in ctor (dtor-side tree key)
+field	sr::NetUpdate	0x0a	byte	field_0a	read in ctor (dtor-side tree key)
+field	sr::NetUpdate	0x10	void*	vftable_10	vptr of an embedded sub-object, stored in ctor
+field	sr::NetUpdate	0x14	byte	field_14	zeroed in ctor
+field	sr::NetUpdate	0x58	int	field_58	compared with a 2-dword key (0x58,0x5c) in two methods; set to 0 in ctor
+field	sr::NetUpdate	0x5c	int	field_5c	compared with a 2-dword key (0x58,0x5c) in two methods; set to 0x80000000 in ctor
+field	sr::NetUpdate	0x60	uint	field_60	computed time value (600-based formula) in one method; zeroed in ctor
+field	sr::NetUpdate	0x64	int	field_64	index, *0x10 used in one method
+field	sr::NetUpdate	0x68	void*	ptr_68	array of 0x20 uints indexed by int*4, freed in dtor; allocated 0x80 bytes in ctor
+field	sr::NetUpdate	0x6c	uint	count_6c	capacity of ptr_68 (0x20 entries), set in ctor
+field	sr::NetUpdate	0x190	Handle	hRef_190	handle into g_HandleTable, validated with check table; zeroed in ctor
+field	sr::NetUpdate	0x194	int	field_194	set from param_3 in ctor; read in one method
+field	sr::NetUpdate	0x198	Netlib::Bitstream	bitstream_198	embedded bitstream (ctor 0065e170 path via Bitstream::ctor_dtor)
+field	sr::NetUpdate	0x1d0	uint	field_1d0	set from param in one method
+field	sr::NetUpdate	0x1d4	int	field_1d4	bit count passed to Bitstream_ReadBits (outside the bitstream)
+field	sr::NetUpdate	0x1d8	uint	field_1d8	zeroed in ctor
+field	sr::NetUpdate	0x1dc	int	field_1dc	set to 1 in ctor
+field	sr::NetUpdate	0x1e0	int	field_1e0	param_6 stored in ctor (tree key)
+field	sr::NetUpdate	0x1e4	uint	field_1e4	zeroed in ctor, then set from ushort param_3+4
+field	sr::NetUpdate	0x268	double	field_268	8-byte zero store in ctor (type unknown)
+field	sr::NetUpdate	0x270	byte	field_270	tree key byte (ctor, passed to Tree_FindNodeOrEnd)
+field	sr::NetUpdate	0x271	byte	flag_271	!= 0 gates an out_of_range throw in ctor
+field	sr::NetUpdate	0x272	byte	field_272	zeroed in ctor
+method	0085b3f0	ReadPayloadBits	vf04: Bitstream_ReadBits on the embedded bitstream, bit count from +0x1d4
+
+struct	Netlib::LocalUser	0xbf0	-	no base; ctor 0063b320 (misfiled as Moniker::ctor_dtor in ctor_index) stores vftable at 0 and an embedded sub-object vptr at 0x08; ctor 0063b560 is the dtor; size is a minimum (last field 0xbec)
+field	Netlib::LocalUser	0x00	void*	vftable	ctor stores vftable
+field	Netlib::LocalUser	0x08	void*	vftable_08	embedded sub-object vptr (set to UserIdentifier::vftable at the end of ctor 0063b320)
+field	Netlib::LocalUser	0x0c	uint[16]	copy_0c	16 dwords copied from param_3+4 in ctor 0063b320; printed as "%s" in the "created" log
+field	Netlib::LocalUser	0x50	uint	field_50	copied from param_3+0x48 in ctor
+field	Netlib::LocalUser	0x54	uint	field_54	copied from param_3+0x4c in ctor
+field	Netlib::LocalUser	0x58	uint[16]	copy_58	16 dwords copied from param_4 in ctor
+field	Netlib::LocalUser	0x98	uint	field_98	set to 0x80000000 in ctor
+field	Netlib::LocalUser	0x9c	byte[0xa90]	entries_9c	array of 52 entries x 0x34 bytes, built with _eh_vector_constructor_iterator_ in ctor, destroyed in dtor
+field	Netlib::LocalUser	0xb2c	byte[0x68]	entries_b2c	array of 2 entries x 0x34 bytes, built in ctor
+field	Netlib::LocalUser	0xb94	int	field_b94	index into a name table; slot in DAT_0153cdc0 zeroed in dtor
+field	Netlib::LocalUser	0xb98	bool	flag_b98	set to 1 in ctor and in one method; cleared in another
+field	Netlib::LocalUser	0xb99	bool	flag_b99	set to 1 in ctor and in one method; cleared in another
+field	Netlib::LocalUser	0xbc0	bool	flag_bc0	set to 1 in one method; gates the 0x98 check in another; cleared in a third
+field	Netlib::LocalUser	0xbc4	uint	field_bc4	param_5 stored in ctor
+field	Netlib::LocalUser	0xbc8	bool	field_bc8	nonzero makes the ctor and dtor call a helper (w_Ordinal_5254)
+field	Netlib::LocalUser	0xbe8	uint	field_be8	zeroed in ctor
+field	Netlib::LocalUser	0xbec	uint	field_bec	set to 0x80000000 in ctor
+method	0063ba40	ScalarDeletingDtor	vf00: calls ctor_dtor, frees the object when bit 0 of param is set
+
+struct	Connect::ParamErrorBase	0x84a	-	ctor 00485b10 sets vftable, zeroes 0x04-0x0c; size is a minimum (last field 0x849 byte). Field types are guessed from mixed access (int/float/undefined4) across 83 methods, which may include other objects; 0x838 slot array is indexed by the byte count at 0x833
+field	Connect::ParamErrorBase	0x00	void*	vftable
+field	Connect::ParamErrorBase	0x04	void*	field_04	array with element count at -4, destroyed by _eh_vector_destructor_iterator_ (StrBuf_Release)
+field	Connect::ParamErrorBase	0x08	int	field_08	zeroed in ctor
+field	Connect::ParamErrorBase	0x0c	int	field_0c	zeroed in ctor
+field	Connect::ParamErrorBase	0x10	float	field_10	access in 9 methods
+field	Connect::ParamErrorBase	0x14	float	field_14	access in 7 methods
+field	Connect::ParamErrorBase	0x18	float	field_18	access in 11 methods
+field	Connect::ParamErrorBase	0x1c	float	field_1c	access in 4 methods
+field	Connect::ParamErrorBase	0x20	float	field_20	access in 2 methods
+field	Connect::ParamErrorBase	0x24	float	field_24	access in 3 methods
+field	Connect::ParamErrorBase	0x28	int	field_28	access in 5 methods
+field	Connect::ParamErrorBase	0x2c	int	field_2c	access in 1 method
+field	Connect::ParamErrorBase	0x30	int	field_30	access in 2 methods
+field	Connect::ParamErrorBase	0x34	int	field_34	access in 3 methods
+field	Connect::ParamErrorBase	0x38	int	field_38	access in 3 methods
+field	Connect::ParamErrorBase	0x3c	int	field_3c	access in 6 methods
+field	Connect::ParamErrorBase	0x40	int	field_40	access in 3 methods
+field	Connect::ParamErrorBase	0x44	int	field_44	access in 2 methods
+field	Connect::ParamErrorBase	0x50	int	field_50	access in 2 methods
+field	Connect::ParamErrorBase	0x58	int	field_58	access in 2 methods
+field	Connect::ParamErrorBase	0x5c	int	field_5c	access in 1 method
+field	Connect::ParamErrorBase	0x60	uint	field_60	access in 6 methods
+field	Connect::ParamErrorBase	0x64	bool	field_64	byte store (zeroed) in one method
+field	Connect::ParamErrorBase	0x65	bool	field_65	byte store (zeroed) in one method
+field	Connect::ParamErrorBase	0x68	int	field_68	access in 9 methods
+field	Connect::ParamErrorBase	0x6c	uint	field_6c	access in 3 methods
+field	Connect::ParamErrorBase	0x70	double	field_70	one 8-byte access
+field	Connect::ParamErrorBase	0x78	int	field_78	access in 7 methods
+field	Connect::ParamErrorBase	0x7c	int	field_7c	access in 2 methods
+field	Connect::ParamErrorBase	0x94	int	field_94	one access
+field	Connect::ParamErrorBase	0x98	int	field_98	access in 3 methods
+field	Connect::ParamErrorBase	0x9c	int	field_9c	access in 6 methods
+field	Connect::ParamErrorBase	0xa0	uint	field_a0	access in 4 methods
+field	Connect::ParamErrorBase	0xa8	int	field_a8	one access
+field	Connect::ParamErrorBase	0xb4	int	field_b4	one access (int*)
+field	Connect::ParamErrorBase	0xb8	int	field_b8	int* access in 2 methods
+field	Connect::ParamErrorBase	0xc0	bool	field_c0	set to 1 in one method
+field	Connect::ParamErrorBase	0xdc	int	field_dc	access in 18 methods
+field	Connect::ParamErrorBase	0xe0	uint	field_e0	access in 8 methods
+field	Connect::ParamErrorBase	0xf4	int	field_f4	one access
+field	Connect::ParamErrorBase	0x100	int	field_100	access in 2 methods
+field	Connect::ParamErrorBase	0x108	int	field_108	access in 2 methods
+field	Connect::ParamErrorBase	0x10c	int	field_10c	access in 2 methods
+field	Connect::ParamErrorBase	0x13c	void*	list_head	sentinel node of a list (pointer dereferenced to walk it)
+field	Connect::ParamErrorBase	0x140	int	field_140	one access
+field	Connect::ParamErrorBase	0x144	int	field_144	one access
+field	Connect::ParamErrorBase	0x158	int	field_158	access in 2 methods
+field	Connect::ParamErrorBase	0x15c	void*	field_15c	int* access in 1 method
+field	Connect::ParamErrorBase	0x160	int	field_160	access in 3 methods
+field	Connect::ParamErrorBase	0x168	ushort	field_168	access in 4 methods
+field	Connect::ParamErrorBase	0x17c	void*	field_17c	int* access in 1 method
+field	Connect::ParamErrorBase	0x180	void*	field_180	int* access in 2 methods
+field	Connect::ParamErrorBase	0x1e4	bool	field_1e4	set to 1 in one method
+field	Connect::ParamErrorBase	0x234	int	field_234	one access
+field	Connect::ParamErrorBase	0x288	int	field_288	one access
+field	Connect::ParamErrorBase	0x290	int	field_290	one access
+field	Connect::ParamErrorBase	0x294	int	field_294	one access
+field	Connect::ParamErrorBase	0x298	int	field_298	one access
+field	Connect::ParamErrorBase	0x29c	int	field_29c	one access
+field	Connect::ParamErrorBase	0x2a0	byte	field_2a0	copied from param_2+0xfc in one method
+field	Connect::ParamErrorBase	0x2e0	uint	field_2e0	access in 4 methods
+field	Connect::ParamErrorBase	0x2e4	int	field_2e4	access in 2 methods
+field	Connect::ParamErrorBase	0x384	void*	field_384	int* access in 1 method
+field	Connect::ParamErrorBase	0x388	void*	field_388	int* access in 2 methods
+field	Connect::ParamErrorBase	0x400	int	field_400	one access
+field	Connect::ParamErrorBase	0x421	bool	field_421	tested == 0, then set to 1 in one method
+field	Connect::ParamErrorBase	0x508	int	field_508	access in 2 methods
+field	Connect::ParamErrorBase	0x50c	int	field_50c	access in 2 methods
+field	Connect::ParamErrorBase	0x564	double	field_564	8-byte access (run of doubles at 8-byte stride to 0x5b0)
+field	Connect::ParamErrorBase	0x56c	double	field_56c	8-byte access
+field	Connect::ParamErrorBase	0x574	double	field_574	8-byte access
+field	Connect::ParamErrorBase	0x57c	double	field_57c	8-byte access
+field	Connect::ParamErrorBase	0x584	double	field_584	8-byte access
+field	Connect::ParamErrorBase	0x58c	double	field_58c	8-byte access
+field	Connect::ParamErrorBase	0x594	double	field_594	8-byte access
+field	Connect::ParamErrorBase	0x59c	double	field_59c	8-byte access
+field	Connect::ParamErrorBase	0x5a4	double	field_5a4	8-byte access
+field	Connect::ParamErrorBase	0x5ac	double	field_5ac	8-byte access
+field	Connect::ParamErrorBase	0x833	byte	count_833	index for the 4-slot array at 0x838 (compared < 4)
+field	Connect::ParamErrorBase	0x834	byte	field_834	set to 7 in one method; read in another
+field	Connect::ParamErrorBase	0x838	void*[4]	slots_838	4 pointers, element chosen by count_833 (base + count*4 + 0x838)
+field	Connect::ParamErrorBase	0x848	bool	field_848	zeroed in one method
+field	Connect::ParamErrorBase	0x849	bool	field_849	zeroed in one method

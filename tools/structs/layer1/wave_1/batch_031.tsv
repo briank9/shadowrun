@@ -24,26 +24,6 @@ field	PCNetwork::GameConnection	0x114c	uint	flags_114c	OR-ed with a local in two
 field	PCNetwork::GameConnection	0x11f4	int	field_11f4	tested with 0x122c in one method
 field	PCNetwork::GameConnection	0x122c	int	field_122c	tested with 0x11f4 in one method
 
-struct	PCNetwork::PartyConnection	0x1660	Netlib::DyconetConnection	base size 0xf70 from DyconetConnection spec; size is a minimum (last written field 0x165c); ctor is the function decompiled as Netlib::UserIdentifier::ctor_dtor at 00693370 (stores PartyConnection vftable); embedded KeyPair/NetworkAddress objects at 0x12e0-0x1610 not typed
-field	PCNetwork::PartyConnection	0x10e8	int	field_10e8	tested with 0x10ec for -0x80000000 in one method
-field	PCNetwork::PartyConnection	0x10ec	int	field_10ec	tested with 0x10e8 for -0x80000000 in one method
-field	PCNetwork::PartyConnection	0x1148	int	field_1148	read in one method
-field	PCNetwork::PartyConnection	0x12c0	int	state_12c0	set to 1, 2 or 3 in methods
-field	PCNetwork::PartyConnection	0x12c4	void*	field_12c4	freed in dtor 00693650; zeroed on reset
-field	PCNetwork::PartyConnection	0x12c8	int	count_12c8	ctor writes 0; compared with 0x14 in ctor
-field	PCNetwork::PartyConnection	0x12d4	void*	field_12d4	freed in dtor 00693650
-field	PCNetwork::PartyConnection	0x12d8	int	count_12d8	ctor writes 0; compared against 0 in a method
-field	PCNetwork::PartyConnection	0x1340	int	field_1340	ctor writes 0; passed to Adept_NetworkInit
-field	PCNetwork::PartyConnection	0x1344	int	field_1344	compared with 0x20 in one method; zeroed in another
-field	PCNetwork::PartyConnection	0x15d0	uint	tick_15d0	ctor zeroed; set from a tick value in methods
-field	PCNetwork::PartyConnection	0x15d4	uint	field_15d4	ctor writes 0x80000000
-field	PCNetwork::PartyConnection	0x15d8	uint	tick_15d8	ctor writes 0; set from a tick value; compared with 0x65 window
-field	PCNetwork::PartyConnection	0x15dc	uint	field_15dc	ctor writes 0x80000000 at 0x15dc
-field	PCNetwork::PartyConnection	0x15e8	int	field_15e8	ctor writes 2; tested against 0 in one method
-field	PCNetwork::PartyConnection	0x15f4	int	index_15f4	compared with 0x15f8 in one method
-field	PCNetwork::PartyConnection	0x15f8	int	index_15f8	zeroed in one method; compared with 0x15f4
-field	PCNetwork::PartyConnection	0x1600	int	counter_1600	incremented in two methods
-field	PCNetwork::PartyConnection	0x1604	int	counter_1604	incremented in two methods
 
 struct	sr::SrGameDataPipe	0x14	Netlib::GameDataPipe	base size 0x10 from GameDataPipe spec; exact size: alloc 0x14 in SrGameDataPipeFactory::vf00
 field	sr::SrGameDataPipe	0x10	void*	field_10	zeroed in ctor 00760360; object pointer dereferenced in vf00
@@ -51,8 +31,6 @@ field	sr::SrGameDataPipe	0x10	void*	field_10	zeroed in ctor 00760360; object poi
 struct	Netlib::DyconetHive	0x34	Netlib::Hive	base size 0x29 from Hive spec; field at 0x08 lies inside the base range and is not listed; size is a minimum
 field	Netlib::DyconetHive	0x30	uint	field_30	zeroed in ctor 0065c690
 
-struct	Netlib::DyconetHiveState	0x260	Netlib::HiveState	base size 0x4 from HiveState spec; size is a minimum (last field 0x25c)
-field	Netlib::DyconetHiveState	0x25c	void*	field_25c	object pointer; vfunc +0x58 called on it in vf00
 
 struct	sr::SrLiveAdvertisedGame	0x2b4	Netlib::LiveAdvertisedGame	base size 0x254 from LiveAdvertisedGame spec; ctor 0073b100 (base is KeyPair); size is a minimum (last field 0x2b0)
 field	sr::SrLiveAdvertisedGame	0x254	byte	field_254	zeroed in ctor
@@ -80,3 +58,91 @@ field	sr::SrLiveAdvertisedGame	0x2b0	uint	field_2b0	0x80000000 in ctor
 
 struct	sr::SrLiveConnection	0x4	Netlib::LiveConnection	no own fields (ctor 00731370 only stores vftable); size is the base size
 struct	sr::SrLocalUser	0xbc9	Netlib::LocalUser	no own fields seen (ctor 0077ba20 only stores vftable and unregisters voice); size is the base size, not proven
+# --- redo pass (field_usage fix) ---
+struct	Netlib::DyconetHiveState	0x2f4	Netlib::HiveState	base size 0x4 (Netlib::HiveState spec); ctor 0065c550 (ctor_index real_class DyconetHiveState, filed as Netlib::UserIdentifier::ctor_dtor) stores DyconetHiveState vftable at 0x00 and a 2nd vftable at 0x08; NetworkAddress embedded at 0xd0 not typed; size is a minimum (last field 0x2f0)
+field	Netlib::DyconetHiveState	0x08	void*	vftable_08	2nd vftable stored in ctor
+field	Netlib::DyconetHiveState	0x0c	byte	field_0c	zeroed in ctor
+field	Netlib::DyconetHiveState	0x50	int	field_50	zeroed in ctor
+field	Netlib::DyconetHiveState	0x54	uint	field_54	0x80000000 in ctor (unset sentinel)
+field	Netlib::DyconetHiveState	0x5c	void*	field_5c	self-pointer to 0x68 in ctor (list sentinel)
+field	Netlib::DyconetHiveState	0x60	int	field_60	zeroed in ctor
+field	Netlib::DyconetHiveState	0x68	void*	embedded_68	embedded object, its vftable is stored at 0x68 in ctor
+field	Netlib::DyconetHiveState	0x6c	byte	field_6c	zeroed in ctor (inside embedded object at 0x68)
+field	Netlib::DyconetHiveState	0xb0	int	field_b0	zeroed in ctor
+field	Netlib::DyconetHiveState	0xb4	uint	field_b4	0x80000000 in ctor
+field	Netlib::DyconetHiveState	0xbc	int	field_bc	zeroed in ctor
+field	Netlib::DyconetHiveState	0xc0	void*	field_c0	self-pointer to 0x08 in ctor (list sentinel)
+field	Netlib::DyconetHiveState	0xc8	int	field_c8	zeroed in ctor
+field	Netlib::DyconetHiveState	0x25c	void*	field_25c	zeroed in ctor; object pointer, vfunc +0x58 called on it in vf00 and +0x5c in another method
+field	Netlib::DyconetHiveState	0x260	int	field_260	3 in ctor
+field	Netlib::DyconetHiveState	0x264	void*	embedded_264	embedded DyconetConnectionIndex object, vftable stored at 0x264 in ctor
+field	Netlib::DyconetHiveState	0x268	byte	field_268	zeroed in ctor (inside embedded object at 0x264)
+field	Netlib::DyconetHiveState	0x2a8	uint	field_2a8	0x80000000 in ctor
+field	Netlib::DyconetHiveState	0x2ac	void*	embedded_2ac	embedded UserIndex object, vftable stored at 0x2ac in ctor
+field	Netlib::DyconetHiveState	0x2b0	byte	field_2b0	zeroed in ctor (inside embedded object at 0x2ac)
+field	Netlib::DyconetHiveState	0x2f0	int	field_2f0	zeroed in ctor
+struct	PCNetwork::PartyConnection	0x1660	Netlib::DyconetConnection	base size 0xf70 (DyconetConnection spec); own fields from 0xf70; ctor 00693370 (filed as Netlib::UserIdentifier::ctor_dtor, ctor_index says PartyConnection); embedded KeyPair at 0xf88 and embedded objects with vftables at 0x1270/0x12e0/0x1348/0x13a8/0x13ec/0x1460/0x14c0/0x1504/0x1580/0x1610 (vftable is first field of each); size is a minimum (last field 0x165c)
+field	PCNetwork::PartyConnection	0x1268	byte	field_1268	read in one method; copied to 0x1578
+field	PCNetwork::PartyConnection	0x1270	void*	field_1270	vftable of embedded object (ctor 00693370)
+field	PCNetwork::PartyConnection	0x1274	byte	field_1274	zeroed in ctor
+field	PCNetwork::PartyConnection	0x12b8	int	field_12b8	zeroed in ctor
+field	PCNetwork::PartyConnection	0x12bc	uint	field_12bc	0x80000000 in ctor
+field	PCNetwork::PartyConnection	0x12c0	int	state_12c0	set to 1, 2 or 3 in methods
+field	PCNetwork::PartyConnection	0x12c4	void*	record_array_12c4	pointer to 0x14 records of 0x44 bytes (ctor allocs 0x550); freed in dtor 00693650; zeroed on reset
+field	PCNetwork::PartyConnection	0x12c8	int	count_12c8	record count, ctor writes 0x14 at end of ctor; compared with 0x14 in ctor
+field	PCNetwork::PartyConnection	0x12d4	void*	field_12d4	freed in dtor 00693650
+field	PCNetwork::PartyConnection	0x12d8	int	count_12d8	ctor writes 0; compared against 0 in a method
+field	PCNetwork::PartyConnection	0x12dc	byte	field_12dc	zeroed in ctor; read in one method
+field	PCNetwork::PartyConnection	0x12e0	void*	field_12e0	vftable of embedded KeyPair (ctor)
+field	PCNetwork::PartyConnection	0x12e4	byte	field_12e4	zeroed in ctor (embedded KeyPair at 0x12e0)
+field	PCNetwork::PartyConnection	0x1324	byte	field_1324	1 in ctor
+field	PCNetwork::PartyConnection	0x132e	byte	field_132e	1 in ctor
+field	PCNetwork::PartyConnection	0x1340	int	field_1340	ctor writes 0; passed to Adept_NetworkInit
+field	PCNetwork::PartyConnection	0x1344	int	field_1344	compared with 0x20 in one method; zeroed in another
+field	PCNetwork::PartyConnection	0x1348	void*	field_1348	vftable of embedded KeyPair (ctor)
+field	PCNetwork::PartyConnection	0x134c	byte	field_134c	0 in ctor
+field	PCNetwork::PartyConnection	0x138c	byte	field_138c	1 in ctor
+field	PCNetwork::PartyConnection	0x1396	byte	field_1396	1 in ctor
+field	PCNetwork::PartyConnection	0x13a8	void*	field_13a8	vftable of embedded NetworkTrunkPortAddress (ctor)
+field	PCNetwork::PartyConnection	0x13ac	byte	field_13ac	0 in ctor
+field	PCNetwork::PartyConnection	0x13ec	void*	field_13ec	vftable of embedded NetworkAddress (ctor)
+field	PCNetwork::PartyConnection	0x13f0	byte	field_13f0	0 in ctor
+field	PCNetwork::PartyConnection	0x1430	byte	field_1430	1 in ctor
+field	PCNetwork::PartyConnection	0x1458	int	field_1458	4 in ctor
+field	PCNetwork::PartyConnection	0x145c	uint	field_145c	0x80000000 in ctor
+field	PCNetwork::PartyConnection	0x1460	void*	field_1460	vftable of embedded KeyPair (ctor)
+field	PCNetwork::PartyConnection	0x1464	byte	field_1464	0 in ctor
+field	PCNetwork::PartyConnection	0x14a4	byte	field_14a4	1 in ctor and set to 1 in one method
+field	PCNetwork::PartyConnection	0x14ae	byte	field_14ae	1 in ctor and set to 1 in one method
+field	PCNetwork::PartyConnection	0x14c0	void*	field_14c0	vftable of embedded NetworkTrunkPortAddress (ctor)
+field	PCNetwork::PartyConnection	0x14c4	byte	field_14c4	0 in ctor
+field	PCNetwork::PartyConnection	0x1504	void*	field_1504	vftable of embedded NetworkAddress (ctor)
+field	PCNetwork::PartyConnection	0x1508	byte	field_1508	0 in ctor
+field	PCNetwork::PartyConnection	0x1548	byte	field_1548	1 in ctor
+field	PCNetwork::PartyConnection	0x1570	int	field_1570	4 in ctor
+field	PCNetwork::PartyConnection	0x1574	uint	field_1574	0x80000000 in ctor
+field	PCNetwork::PartyConnection	0x1578	byte	field_1578	copied from 0x1268 in one method; read in another
+field	PCNetwork::PartyConnection	0x1580	void*	field_1580	vftable of embedded DyconetConnectionIdentifier (ctor)
+field	PCNetwork::PartyConnection	0x1584	byte	field_1584	0 in ctor; set 0 in one method
+field	PCNetwork::PartyConnection	0x15c8	int	field_15c8	copied from a pointer in one method
+field	PCNetwork::PartyConnection	0x15cc	int	field_15cc	copied from a pointer in one method (ctor writes 0x80000000)
+field	PCNetwork::PartyConnection	0x15d0	uint	tick_15d0	ctor zeroed; set from a tick value in methods
+field	PCNetwork::PartyConnection	0x15d4	uint	field_15d4	ctor writes 0x80000000
+field	PCNetwork::PartyConnection	0x15d8	uint	tick_15d8	ctor writes 0; set from a tick value; compared with 0x65 window
+field	PCNetwork::PartyConnection	0x15dc	uint	field_15dc	ctor writes 0x80000000 at 0x15dc
+field	PCNetwork::PartyConnection	0x15e0	int	field_15e0	0 in ctor
+field	PCNetwork::PartyConnection	0x15e4	uint	field_15e4	0x80000000 in ctor
+field	PCNetwork::PartyConnection	0x15e8	int	field_15e8	ctor writes 2; tested against 0 in one method
+field	PCNetwork::PartyConnection	0x15ec	int	field_15ec	3 in ctor
+field	PCNetwork::PartyConnection	0x15f0	byte	field_15f0	read in one method
+field	PCNetwork::PartyConnection	0x15f4	int	index_15f4	compared with 0x15f8 in one method
+field	PCNetwork::PartyConnection	0x15f8	int	index_15f8	zeroed in one method; compared with 0x15f4
+field	PCNetwork::PartyConnection	0x15fc	byte	field_15fc	tested in one method; set 1 in another
+field	PCNetwork::PartyConnection	0x15fd	byte	field_15fd	set 0 in one method
+field	PCNetwork::PartyConnection	0x1600	int	counter_1600	incremented in two methods
+field	PCNetwork::PartyConnection	0x1604	int	counter_1604	incremented in two methods
+field	PCNetwork::PartyConnection	0x1608	byte	field_1608	0 in ctor
+field	PCNetwork::PartyConnection	0x1610	void*	field_1610	vftable of embedded object (ctor)
+field	PCNetwork::PartyConnection	0x1614	byte	field_1614	0 in ctor
+field	PCNetwork::PartyConnection	0x1658	int	field_1658	0 in ctor
+field	PCNetwork::PartyConnection	0x165c	uint	field_165c	0x80000000 in ctor

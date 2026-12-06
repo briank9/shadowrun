@@ -25,18 +25,6 @@ field	IO::ResourceManager	0x2c	int	field_2c	set to 0xc in a method
 field	IO::ResourceManager	0x30	void*	field_30	array of entries (callback entries removed in dtor 00483e50), freed with Mem_FreeOrRelease in dtor
 field	IO::ResourceManager	0x34	int	field_34	zeroed in ctor, clamped to <= 0xc in ctor
 
-struct	IO::Stream	0x38	-	size is a minimum; last used offset 0x34; no base (ctor 00484c20 only stores vftable)
-field	IO::Stream	0x00	void*	vftable	stored in ctor 00484c20
-field	IO::Stream	0x04	uint	field_04	zeroed in one method
-field	IO::Stream	0x0c	int	field_0c	base value; used in vf02 (remaining = (0x18 - 0x10) + 0x0c) and vf03
-field	IO::Stream	0x10	uint	field_10	current offset; vf03 sets it to 0x0c + param
-field	IO::Stream	0x14	uint	field_14	high-water mark; raised by vf03 when the new offset is larger
-field	IO::Stream	0x18	int	field_18	end value; used with 0x10 and 0x0c in vf02
-field	IO::Stream	0x1c	void*	field_1c	pointer, nonzero-checked, freed or released in a method
-field	IO::Stream	0x20	void*	field_20	Win32 HANDLE, CloseHandle'd if nonzero
-field	IO::Stream	0x28	void*	field_28	string, passed to String_AssignCStr
-field	IO::Stream	0x30	uint	field_30	flags; bit 0x10000 tested in one method
-field	IO::Stream	0x34	void*	field_34	object whose +0x144 is used as a CRITICAL_SECTION
 
 struct	ImageProcessing::Filter	0x04	-	size is a minimum: only a vfunc (vf00) is known, no ctor or field use found; vftable assumed at 0
 field	ImageProcessing::Filter	0x00	void*	vftable	vfunc table at 0 (MSVC polymorphic class)
@@ -64,14 +52,56 @@ field	Netlib::Bitstream	0x33	byte	field_33	zeroed in ctor; tested by Buffer_SetP
 field	Netlib::Bitstream	0x34	byte	field_34	zeroed in ctor
 field	Netlib::Bitstream	0x35	byte	field_35	zeroed in ctor
 
-struct	Netlib::CGameSearchBase	0x96	-	size is a minimum; last used offset 0x95; no base
-field	Netlib::CGameSearchBase	0x00	void*	vftable	stored in ctor 006580c0
-field	Netlib::CGameSearchBase	0x34	void*	field_34	object; its vfunc +0x10 called with 0x35 in ctor/dtor 006580c0
-field	Netlib::CGameSearchBase	0x38	int	field_38	zeroed in one method
-field	Netlib::CGameSearchBase	0x3c	uint	field_3c	0x80000000 set in one method
-field	Netlib::CGameSearchBase	0x90	void*	field_90	object; its vfunc +0x24 called in vf04 (00658140), nullable
-field	Netlib::CGameSearchBase	0x94	bool	field_94	cleared in vf04 (00658140)
-field	Netlib::CGameSearchBase	0x95	bool	field_95	set to 1 in vf04 (00658140)
 
 struct	Netlib::Console	0x04	-	size is a minimum: ctor 00bd7ee0 stores vftable only; no field use found; no base
 field	Netlib::Console	0x00	void*	vftable	stored in ctor 00bd7ee0; ctor also stores this in global DAT_01989784
+# --- redo pass (field_usage fix) ---
+struct	IO::Stream	0x1e8	-	no base; size is a minimum (last offset 0x1e4); ctor 00484c20 only stores vftable; 0x100-0x134 and 0x1e0 from other methods
+field	IO::Stream	0x00	void*	vftable	stored in ctor 00484c20
+field	IO::Stream	0x04	uint	field_04	zeroed in one method
+field	IO::Stream	0x08	uint	field_08	read as uint in one method; byte store of 0 in another (type unsure)
+field	IO::Stream	0x0c	int	field_0c	base value; used in vf02 (remaining = (0x18 - 0x10) + 0x0c) and vf03
+field	IO::Stream	0x10	uint	field_10	current offset; vf03 sets it to 0x0c + param
+field	IO::Stream	0x14	uint	field_14	high-water mark; raised by vf03 when the new offset is larger
+field	IO::Stream	0x18	int	field_18	end value; used with 0x10 and 0x0c in vf02
+field	IO::Stream	0x1c	void*	field_1c	pointer, nonzero-checked, freed or released in a method
+field	IO::Stream	0x20	void*	field_20	Win32 HANDLE, CloseHandle'd if nonzero
+field	IO::Stream	0x24	uint	field_24	capacity compared with a size in one method
+field	IO::Stream	0x28	void*	field_28	string, passed to String_AssignCStr; compared with magic 0x62737364 in one method
+field	IO::Stream	0x2c	byte	field_2c	zeroed in one method
+field	IO::Stream	0x30	uint	field_30	flags; bit 0x10000 tested in one method
+field	IO::Stream	0x34	void*	field_34	object whose +0x144 is used as a CRITICAL_SECTION
+field	IO::Stream	0xb0	void*	field_b0	refcounted buffer: InterlockedDecrement at (ptr - 4) when nonzero
+field	IO::Stream	0x100	uint	field_100	set from a parameter in one method
+field	IO::Stream	0x104	byte	field_104	zeroed in one method
+field	IO::Stream	0x118	int	field_118	added to a base index in one method
+field	IO::Stream	0x11c	uint	field_11c	compared with a uint in one method
+field	IO::Stream	0x120	void*	field_120	freed and zeroed in one method
+field	IO::Stream	0x124	uint	field_124	compared with a uint in one method
+field	IO::Stream	0x128	void*	field_128	freed and zeroed in one method
+field	IO::Stream	0x12c	uint	field_12c	compared with a uint in one method
+field	IO::Stream	0x130	void*	field_130	freed and zeroed in one method
+field	IO::Stream	0x134	uint	field_134	compared with a uint in one method
+field	IO::Stream	0x1e0	uint	field_1e0	FILETIME low DWORD, set in one method
+field	IO::Stream	0x1e4	uint	field_1e4	FILETIME high DWORD, set in one method
+struct	Netlib::CGameSearchBase	0x96	-	no base; vftable stored at 0 in ctor; size is a minimum (last offset 0xa0); ctor 00657fe0 (filed as Netlib::UserIdentifier::ctor_dtor) covers 0x0c-0xa0; buffer at 0x34 sized count (0x24) * 10 [base guard: size kept]
+field	Netlib::CGameSearchBase	0x00	void*	vftable	stored in ctor 006580c0 and 00657fe0
+field	Netlib::CGameSearchBase	0x0c	void*	field_0c	ctor points it at this+0x14
+field	Netlib::CGameSearchBase	0x10	int	field_10	zeroed in ctor
+field	Netlib::CGameSearchBase	0x18	int	field_18	zeroed in ctor
+field	Netlib::CGameSearchBase	0x1c	void*	field_1c	ctor points it at this+0x08
+field	Netlib::CGameSearchBase	0x20	int	field_20	zeroed in ctor
+field	Netlib::CGameSearchBase	0x24	uint	field_24	capacity, set to 100 in ctor (buffer at 0x34 is capacity * 10 bytes)
+field	Netlib::CGameSearchBase	0x28	byte	field_28	set to 1 in ctor
+field	Netlib::CGameSearchBase	0x2c	int	field_2c	zeroed in ctor
+field	Netlib::CGameSearchBase	0x30	int	field_30	zeroed in ctor
+field	Netlib::CGameSearchBase	0x34	void*	field_34	object; its vfunc +0x10 called with 0x35 in ctor/dtor 006580c0
+field	Netlib::CGameSearchBase	0x38	int	field_38	zeroed in one method
+field	Netlib::CGameSearchBase	0x3c	uint	field_3c	0x80000000 set in one method and in ctor
+field	Netlib::CGameSearchBase	0x40	void*	field_40	vftable of an embedded object (0x40..0x44)
+field	Netlib::CGameSearchBase	0x44	byte	field_44	zeroed in ctor
+field	Netlib::CGameSearchBase	0x88	int	field_88	zeroed in ctor
+field	Netlib::CGameSearchBase	0x8c	int	field_8c	set to 0x80000000 in ctor
+field	Netlib::CGameSearchBase	0x90	void*	field_90	object; its vfunc +0x24 called in vf04 (00658140), nullable
+field	Netlib::CGameSearchBase	0x94	bool	field_94	cleared in vf04 (00658140)
+field	Netlib::CGameSearchBase	0x95	bool	field_95	set to 1 in vf04 (00658140)

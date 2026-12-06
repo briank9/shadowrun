@@ -3,10 +3,23 @@
 struct	sr::XUIAlertCommand	0x88	sr::XUICommand	no own fields proven; ctor/dtor and vf00 touch base fields 0x04-0x18 only; no own field past 0x88
 struct	sr::XUIBladeCommand	0x88	sr::XUICommand	no own fields proven; methods touch base fields 0x04, 0x08, 0x58 only; no own field past 0x88
 struct	sr::XUIDoubleIntCommand	0x88	sr::XUICommand	no own fields proven; methods touch base fields 0x04, 0x0c, 0x10 only; no own field past 0x88
-struct	sr::XUIJoinServerCommand	0x88	sr::XUICommand	no own fields proven; method touches base field 0x0c only; no own field past 0x88
 struct	sr::XUIMessageBoxCommand	0x88	sr::XUICommand	no own fields proven; ctor/dtor touch base fields 0x04-0x22 only; no own field past 0x88
 struct	sr::XUISetPlayerExcludedMapsCommand	0x88	sr::XUICommand	no own fields proven; methods touch base fields 0x0c, 0x10 only; no own field past 0x88
 struct	sr::XUISetPlayerMatchSizeCommand	0x88	sr::XUICommand	no own fields proven; methods touch base fields 0x0c, 0x10 only; no own field past 0x88
 struct	sr::XUISingleBoolCommand	0x88	sr::XUICommand	no own fields proven; methods touch base field 0x04 only; no own field past 0x88
 struct	sr::XUISingleIntCommand	0x88	sr::XUICommand	no own fields proven; methods touch base fields 0x04, 0x08, 0x0c only; no own field past 0x88
 struct	sr::XUISingleVoidPointerCommand	0x88	sr::XUICommand	no own fields proven; dtor frees base field 0x0c; methods touch base fields 0x04, 0x08, 0x0c only; no own field past 0x88
+# --- redo pass (field_usage fix) ---
+struct	sr::XUIJoinServerCommand	0x139	sr::XUICommand	size is a minimum (last field 0x138); base size 0x88; own fields found in ctors 0073c680 and 0073c730 (both filed as Netlib::KeyPair::ctor_dtor, real_class XUIJoinServerCommand); 0073c730 copies from a source object at +0x44..+0x5e
+field	sr::XUIJoinServerCommand	0xa8	byte	field_a8	1 in both ctors; flag of the sub-object at 0x64 (its vftable and byte 0x68 are in the base range)
+field	sr::XUIJoinServerCommand	0xd0	uint	field_d0	4 in both ctors (same as the NTPA pattern)
+field	sr::XUIJoinServerCommand	0xd4	int	field_d4	0x80000000 in both ctors (unset)
+field	sr::XUIJoinServerCommand	0xd8	void*	vftable_d8	vftable of the embedded sub-object at 0xd8 (generic vftable); vf00 passes this+0xd8 to the connection creator
+field	sr::XUIJoinServerCommand	0xdc	byte	field_dc	zeroed in both ctors
+field	sr::XUIJoinServerCommand	0x11c	byte[8]	field_11c	ctor 0073c680: first byte 1; ctor 0073c730: 8-byte copy from source+0x44 (flag of the 0xd8 sub-object)
+field	sr::XUIJoinServerCommand	0x124	ushort	field_124	copied from source+0x4c in ctor 0073c730
+field	sr::XUIJoinServerCommand	0x126	byte[8]	field_126	ctor 0073c680: first byte 1; ctor 0073c730: 8-byte copy from source+0x4e
+field	sr::XUIJoinServerCommand	0x12e	byte[8]	field_12e	8-byte copy from source+0x56 in ctor 0073c730
+field	sr::XUIJoinServerCommand	0x136	ushort	field_136	copied from source+0x5e in ctor 0073c730
+field	sr::XUIJoinServerCommand	0x138	byte	field_138	0 in ctor 0073c680, param in ctor 0073c730; passed to the connection creator in vf00
+method	0073bfd0	Execute	vf00: if the session is ready and the port index is < 4, creates a DyconetConnectionIdentifier from this+0xc/0x10/0x1c/0x20/0xd8/0x138

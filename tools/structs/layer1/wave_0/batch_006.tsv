@@ -1,12 +1,5 @@
 # wave 0 batch 006: 9 classes. Layout evidence from ctor/dtor and method accesses (field_usage.py + decompiled functions).
 # Class Netlib::Moniker: copy ctors (e.g. 00429fd0, 00441650, 0063c950) write vftable at 0x00, copy a 64-byte block 0x04..0x43 wholesale, and set 0x44/0x48/0x4c separately. Several Moniker-labelled functions are derived-class code, so the tail fields are low confidence.
-struct	Netlib::Moniker	0x50	-	base of Conduit, KeyPair, NetworkAddress, etc.; size is a minimum from copy ctor tail (0x4c); 0x04..0x43 copied block not split into fields
-field	Netlib::Moniker	0x00	void*	vftable	vftable stored in every ctor
-field	Netlib::Moniker	0x20	int	refcount_20	+1 in one method (inside copied block 0x04..0x43)
-field	Netlib::Moniker	0x28	Handle	hRef_28	g_HandleTable lookup in one method (inside copied block)
-field	Netlib::Moniker	0x44	uint	field_44	set from copy source +0x44 in one ctor
-field	Netlib::Moniker	0x48	uint	field_48	copied from copy source +0x48 in copy ctors
-field	Netlib::Moniker	0x4c	uint	field_4c	copied from copy source +0x4c in copy ctors
 
 struct	Netlib::Transaction	0xf0	-	vftable only in ctor 006408e0; 0xe8/0xec are refcounted buffers (InterlockedDecrement at ptr-4); size is a minimum
 field	Netlib::Transaction	0x00	void*	vftable	stored in ctor 006408e0
@@ -14,10 +7,6 @@ field	Netlib::Transaction	0x08	void*	field_08	dereferenced (+4) in one method
 field	Netlib::Transaction	0xe8	void*	buf_e8	refcounted buffer, header at -4, released with InterlockedDecrement
 field	Netlib::Transaction	0xec	void*	buf_ec	refcounted buffer, header at -4, released with InterlockedDecrement
 
-struct	Netlib::User	0x13c	-	vftable in ctor 0065e7c0; embedded list node at 0x58 (List_FindNodeByKey48 on this+0x58, not split); size is a minimum from 0x138
-field	Netlib::User	0x00	void*	vftable	stored in ctor 0065e7c0
-field	Netlib::User	0x08	void*	owner	object whose vfunc +0x4c is called in ctor
-field	Netlib::User	0x138	uint	field_138	read in one method
 
 struct	Netlib::VoiceDataPipe	0x20	-	vftable and zeroed fields in ctor 0066a720; dtor 0066ae90 frees 0x04 and 0x10 through DAT_0153caa8 vfunc +0x10; size is a minimum
 field	Netlib::VoiceDataPipe	0x00	void*	vftable	stored in ctor
@@ -62,9 +51,38 @@ field	gaia::AIEmotion	0x24	uint	field_24	compared with a param in one method; ze
 field	gaia::AIEmotion	0x28	uint	field_28	zeroed in ctor
 method	005f7860	DestructOptionalFree	vf00: resets 0x14/0x1c, frees this when flag bit 1 is set
 
-struct	gaia::AIEntity	0x1d0	-	vftable, Handle at 0x10 and owner at 0x14 set in ctor 005f4df0; three 4x4 float matrices (identity-initialised) at 0x40, 0x80, 0xc0 not split; size from ctor reaching 0x1c8+8
+# --- redo pass (field_usage fix) ---
+struct	Netlib::Moniker	0x50	-	copy ctor 00441650 gives size minimum 0x50 (last field 0x4c); 0x04..0x43 is a copied block split only where the old spec had evidence
+field	Netlib::Moniker	0x00	void*	vftable	stored in ctor
+field	Netlib::Moniker	0x04	uint[7]	copied_04	copied block from copy source (ctor 00441650), not split
+field	Netlib::Moniker	0x20	int	refcount_20	+1 in one method
+field	Netlib::Moniker	0x24	uint	field_24	copied block
+field	Netlib::Moniker	0x28	Handle	hRef_28	g_HandleTable lookup in one method
+field	Netlib::Moniker	0x2c	uint[6]	copied_2c	copied block 0x2c..0x43, not split
+field	Netlib::Moniker	0x44	uint	field_44	set from copy source +0x44 in one ctor
+field	Netlib::Moniker	0x48	uint	field_48	copied from copy source +0x48 in copy ctors
+field	Netlib::Moniker	0x4c	uint	field_4c	copied from copy source +0x4c in copy ctors
+struct	Netlib::User	0x148	-	vftable in ctor 0065e4b0 (misfiled as UserIdentifier::ctor_dtor in ctor_index) and in ctor 0065e7c0; embedded sub-objects at 0x0c (UserIndex vptr), 0x58 (list node), 0xa8 (DyconetConnectionIndex vptr); size is a minimum (last field 0x140 double)
+field	Netlib::User	0x00	void*	vftable	stored in ctor 0065e7c0
+field	Netlib::User	0x08	void*	owner	object whose vfunc +0x4c is called in ctor; vfunc +0x48 called on it at the end of 0065e4b0
+field	Netlib::User	0x0c	void*	vftable_0c	UserIndex sub-object vptr, stored in ctor 0065e4b0; vfunc called on it when flag_10 is 0
+field	Netlib::User	0x10	bool	flag_10	zeroed in ctor 0065e4b0; when 0 the ctor calls a vfunc on the 0x0c object
+field	Netlib::User	0x50	uint	field_50	copied from param_3+0x44 in ctor (default 0x80000000 before that)
+field	Netlib::User	0x58	void*	vftable_58	embedded list node (List_FindNodeByKey48 on this+0x58, not split); vptr stored in ctor
+field	Netlib::User	0x5c	bool	flag_5c	zeroed in ctor; when 0 the ctor calls a vfunc on the 0x58 object
+field	Netlib::User	0xa0	uint	field_a0	copied from param_4+0x48 in ctor
+field	Netlib::User	0xa4	uint	field_a4	copied from param_4+0x4c in ctor (default 0x80000000)
+field	Netlib::User	0xa8	void*	vftable_a8	DyconetConnectionIndex sub-object vptr; vfunc called on it when flag_ac is 0
+field	Netlib::User	0xac	bool	flag_ac	zeroed in ctor 0065e4b0
+field	Netlib::User	0xec	uint	field_ec	copied from param_5 in ctor (default 0x80000000)
+field	Netlib::User	0xf0	int	name_index_f0	index into the LUSRIX name table (log "%s"); from param_6
+field	Netlib::User	0xf4	uint[16]	name_f4	16 dwords zeroed then copied from param_7; printed with %S in the "dyconet user added" log
+field	Netlib::User	0x134	uint	mute_mask	from param_8; "muteMask=%x" in the log (old field_138 was misread offset)
+field	Netlib::User	0x138	int	skill	from param_9; "skill=%d" in the log
+field	Netlib::User	0x140	double	field_140	set to -1.0 (0xbff0000000000000) in ctor
+struct	gaia::AIEntity	0x1d0	-	vftable, Handle at 0x10 and owner at 0x14 set in ctor 005f4df0; three float 4x4 matrices identity-initialised at 0x40/0x80/0xc0; size from ctor reaching 0x1c8+8
 field	gaia::AIEntity	0x00	void*	vftable	stored in ctor
-field	gaia::AIEntity	0x10	Handle	hHandle_10	set to invalid (Class_SetHandle 0xff) in ctor; validated against g_HandleTable_check before use
+field	gaia::AIEntity	0x10	Handle	hHandle_10	set to invalid in ctor; validated against g_HandleTable_check before use
 field	gaia::AIEntity	0x14	void*	owner_14	object with vfunc +0xf4; its double at +0x30 is compared against 0x1c8
 field	gaia::AIEntity	0x18	byte	field_18	zeroed in ctor
 field	gaia::AIEntity	0x1c	uint	field_1c	zeroed in ctor
@@ -73,18 +91,30 @@ field	gaia::AIEntity	0x24	uint	field_24	zeroed in ctor
 field	gaia::AIEntity	0x28	uint	field_28	zeroed in ctor
 field	gaia::AIEntity	0x2c	float	field_2c	set in one method
 field	gaia::AIEntity	0x30	float	field_30	set in one method
-field	gaia::AIEntity	0x100	uint	field_100	copied from a 3-dword vector in one method
-field	gaia::AIEntity	0x104	uint	field_104	copied from a 3-dword vector in one method
-field	gaia::AIEntity	0x108	uint	field_108	copied from a 3-dword vector in one method
-field	gaia::AIEntity	0x10c	uint	field_10c	copied from a 3-dword vector in one method
-field	gaia::AIEntity	0x110	uint	field_110	copied from a 3-dword vector in one method
-field	gaia::AIEntity	0x114	uint	field_114	copied from a 3-dword vector in one method
+field	gaia::AIEntity	0x40	float[16]	matrix_40	4x4 matrix, identity-initialised in ctor
+field	gaia::AIEntity	0x80	float[16]	matrix_80	4x4 matrix, identity-initialised in ctor
+field	gaia::AIEntity	0xc0	float[16]	matrix_c0	4x4 matrix, identity-initialised in ctor
+field	gaia::AIEntity	0x100	uint[6]	vec_100	two 3-dword vectors copied in one method
+field	gaia::AIEntity	0x118	uint[6]	field_118	set in one method (0x118..0x12c)
 field	gaia::AIEntity	0x130	short	field_130	set in one method
 field	gaia::AIEntity	0x132	short	field_132	set in one method
 field	gaia::AIEntity	0x134	int	field_134	set in one method
+field	gaia::AIEntity	0x138	uint[5]	field_138	used in one method (0x138..0x14b)
 field	gaia::AIEntity	0x14c	float	field_14c	compared to 0.0 in one method
+field	gaia::AIEntity	0x150	uint[6]	field_150	used in one method (0x150..0x167)
 field	gaia::AIEntity	0x168	byte	field_168	zeroed in ctor
+field	gaia::AIEntity	0x169	byte[13]	field_169	byte accesses in one method (0x169..0x175, 0x16a unused)
+field	gaia::AIEntity	0x178	uint	field_178	used in one method
+field	gaia::AIEntity	0x17c	byte[8]	field_17c	byte accesses in one method (0x17c..0x183)
+field	gaia::AIEntity	0x184	uint	field_184	used in one method
+field	gaia::AIEntity	0x190	byte[12]	field_190	byte accesses in two methods (0x190..0x19b)
 field	gaia::AIEntity	0x19c	float	field_19c	read/written in one method
 field	gaia::AIEntity	0x1a0	uint	field_1a0	set in one method
 field	gaia::AIEntity	0x1a4	float	field_1a4	set in one method
+field	gaia::AIEntity	0x1a8	uint	field_1a8	used in one method
+field	gaia::AIEntity	0x1ac	uint	field_1ac	used in one method
+field	gaia::AIEntity	0x1b0	uint	field_1b0	used in one method
+field	gaia::AIEntity	0x1b4	uint	field_1b4	used in one method
+field	gaia::AIEntity	0x1b8	uint	field_1b8	used in one method
+field	gaia::AIEntity	0x1bc	uint	field_1bc	used in one method
 field	gaia::AIEntity	0x1c8	double	field_1c8	zeroed in ctor; compared against owner +0x30

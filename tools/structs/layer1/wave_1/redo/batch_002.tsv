@@ -1,0 +1,287 @@
+# REDO batch 002 (complete replacement specs). Sources: field_usage.py (fixed helper), ctor bodies, old specs in ../batch_0NN.tsv.
+# ctor_index.tsv: 00640120 (DyconetConnectionIndex name) is really SetVoiceDestinationsMessage ctor, excluded. 0067e710 (UserIdentifier name) is PCNetworkManager ctor, used. 00693370 (UserIdentifier name) is PartyConnection ctor, used. Netlib::PortAddress::ctor_dtor entries in ctor_index belong to other classes (Packet, PartyStatusResponseMessage, etc.), excluded. No ctor_index entries for sr::HUDWindow.
+struct	PCNetwork::PartyConnection	0x1660	Netlib::DyconetConnection	base size 0xf70 (DyconetConnection spec); own fields from 0xf70; ctor 00693370 (filed as Netlib::UserIdentifier::ctor_dtor, ctor_index says PartyConnection); embedded KeyPair at 0xf88 and embedded objects with vftables at 0x1270/0x12e0/0x1348/0x13a8/0x13ec/0x1460/0x14c0/0x1504/0x1580/0x1610 (vftable is first field of each); size is a minimum (last field 0x165c)
+field	PCNetwork::PartyConnection	0x1268	byte	field_1268	read in one method; copied to 0x1578
+field	PCNetwork::PartyConnection	0x1270	void*	field_1270	vftable of embedded object (ctor 00693370)
+field	PCNetwork::PartyConnection	0x1274	byte	field_1274	zeroed in ctor
+field	PCNetwork::PartyConnection	0x12b8	int	field_12b8	zeroed in ctor
+field	PCNetwork::PartyConnection	0x12bc	uint	field_12bc	0x80000000 in ctor
+field	PCNetwork::PartyConnection	0x12c0	int	state_12c0	set to 1, 2 or 3 in methods
+field	PCNetwork::PartyConnection	0x12c4	void*	record_array_12c4	pointer to 0x14 records of 0x44 bytes (ctor allocs 0x550); freed in dtor 00693650; zeroed on reset
+field	PCNetwork::PartyConnection	0x12c8	int	count_12c8	record count, ctor writes 0x14 at end of ctor; compared with 0x14 in ctor
+field	PCNetwork::PartyConnection	0x12d4	void*	field_12d4	freed in dtor 00693650
+field	PCNetwork::PartyConnection	0x12d8	int	count_12d8	ctor writes 0; compared against 0 in a method
+field	PCNetwork::PartyConnection	0x12dc	byte	field_12dc	zeroed in ctor; read in one method
+field	PCNetwork::PartyConnection	0x12e0	void*	field_12e0	vftable of embedded KeyPair (ctor)
+field	PCNetwork::PartyConnection	0x12e4	byte	field_12e4	zeroed in ctor (embedded KeyPair at 0x12e0)
+field	PCNetwork::PartyConnection	0x1324	byte	field_1324	1 in ctor
+field	PCNetwork::PartyConnection	0x132e	byte	field_132e	1 in ctor
+field	PCNetwork::PartyConnection	0x1340	int	field_1340	ctor writes 0; passed to Adept_NetworkInit
+field	PCNetwork::PartyConnection	0x1344	int	field_1344	compared with 0x20 in one method; zeroed in another
+field	PCNetwork::PartyConnection	0x1348	void*	field_1348	vftable of embedded KeyPair (ctor)
+field	PCNetwork::PartyConnection	0x134c	byte	field_134c	0 in ctor
+field	PCNetwork::PartyConnection	0x138c	byte	field_138c	1 in ctor
+field	PCNetwork::PartyConnection	0x1396	byte	field_1396	1 in ctor
+field	PCNetwork::PartyConnection	0x13a8	void*	field_13a8	vftable of embedded NetworkTrunkPortAddress (ctor)
+field	PCNetwork::PartyConnection	0x13ac	byte	field_13ac	0 in ctor
+field	PCNetwork::PartyConnection	0x13ec	void*	field_13ec	vftable of embedded NetworkAddress (ctor)
+field	PCNetwork::PartyConnection	0x13f0	byte	field_13f0	0 in ctor
+field	PCNetwork::PartyConnection	0x1430	byte	field_1430	1 in ctor
+field	PCNetwork::PartyConnection	0x1458	int	field_1458	4 in ctor
+field	PCNetwork::PartyConnection	0x145c	uint	field_145c	0x80000000 in ctor
+field	PCNetwork::PartyConnection	0x1460	void*	field_1460	vftable of embedded KeyPair (ctor)
+field	PCNetwork::PartyConnection	0x1464	byte	field_1464	0 in ctor
+field	PCNetwork::PartyConnection	0x14a4	byte	field_14a4	1 in ctor and set to 1 in one method
+field	PCNetwork::PartyConnection	0x14ae	byte	field_14ae	1 in ctor and set to 1 in one method
+field	PCNetwork::PartyConnection	0x14c0	void*	field_14c0	vftable of embedded NetworkTrunkPortAddress (ctor)
+field	PCNetwork::PartyConnection	0x14c4	byte	field_14c4	0 in ctor
+field	PCNetwork::PartyConnection	0x1504	void*	field_1504	vftable of embedded NetworkAddress (ctor)
+field	PCNetwork::PartyConnection	0x1508	byte	field_1508	0 in ctor
+field	PCNetwork::PartyConnection	0x1548	byte	field_1548	1 in ctor
+field	PCNetwork::PartyConnection	0x1570	int	field_1570	4 in ctor
+field	PCNetwork::PartyConnection	0x1574	uint	field_1574	0x80000000 in ctor
+field	PCNetwork::PartyConnection	0x1578	byte	field_1578	copied from 0x1268 in one method; read in another
+field	PCNetwork::PartyConnection	0x1580	void*	field_1580	vftable of embedded DyconetConnectionIdentifier (ctor)
+field	PCNetwork::PartyConnection	0x1584	byte	field_1584	0 in ctor; set 0 in one method
+field	PCNetwork::PartyConnection	0x15c8	int	field_15c8	copied from a pointer in one method
+field	PCNetwork::PartyConnection	0x15cc	int	field_15cc	copied from a pointer in one method (ctor writes 0x80000000)
+field	PCNetwork::PartyConnection	0x15d0	uint	tick_15d0	ctor zeroed; set from a tick value in methods
+field	PCNetwork::PartyConnection	0x15d4	uint	field_15d4	ctor writes 0x80000000
+field	PCNetwork::PartyConnection	0x15d8	uint	tick_15d8	ctor writes 0; set from a tick value; compared with 0x65 window
+field	PCNetwork::PartyConnection	0x15dc	uint	field_15dc	ctor writes 0x80000000 at 0x15dc
+field	PCNetwork::PartyConnection	0x15e0	int	field_15e0	0 in ctor
+field	PCNetwork::PartyConnection	0x15e4	uint	field_15e4	0x80000000 in ctor
+field	PCNetwork::PartyConnection	0x15e8	int	field_15e8	ctor writes 2; tested against 0 in one method
+field	PCNetwork::PartyConnection	0x15ec	int	field_15ec	3 in ctor
+field	PCNetwork::PartyConnection	0x15f0	byte	field_15f0	read in one method
+field	PCNetwork::PartyConnection	0x15f4	int	index_15f4	compared with 0x15f8 in one method
+field	PCNetwork::PartyConnection	0x15f8	int	index_15f8	zeroed in one method; compared with 0x15f4
+field	PCNetwork::PartyConnection	0x15fc	byte	field_15fc	tested in one method; set 1 in another
+field	PCNetwork::PartyConnection	0x15fd	byte	field_15fd	set 0 in one method
+field	PCNetwork::PartyConnection	0x1600	int	counter_1600	incremented in two methods
+field	PCNetwork::PartyConnection	0x1604	int	counter_1604	incremented in two methods
+field	PCNetwork::PartyConnection	0x1608	byte	field_1608	0 in ctor
+field	PCNetwork::PartyConnection	0x1610	void*	field_1610	vftable of embedded object (ctor)
+field	PCNetwork::PartyConnection	0x1614	byte	field_1614	0 in ctor
+field	PCNetwork::PartyConnection	0x1658	int	field_1658	0 in ctor
+field	PCNetwork::PartyConnection	0x165c	uint	field_165c	0x80000000 in ctor
+
+struct	Netlib::DyconetConnectionIndex	0xf64	Netlib::Moniker	base Moniker size 0x50 (bintOf at 0x44 inside it, not listed); own fields from 0x54; size is a minimum (last field 0xf60). Misfiled 00640120 (SetVoiceDestinationsMessage ctor) excluded; the 0x54..0xf7 int block is from a method the helper attributes to this class (ctor 00647e70 failed to decompile, so per-element meaning not resolved)
+field	Netlib::DyconetConnectionIndex	0x54	int[5]	field_54	block 0x54..0x63 in one method: 0x80000000 at 0x54 and 0x5c, 0x3dcccccd (0.1f) at 0x58, -1 at 0x60
+field	Netlib::DyconetConnectionIndex	0x64	int	field_64	0 in one method
+field	Netlib::DyconetConnectionIndex	0x68	byte	field_68	set to 2 in one method
+field	Netlib::DyconetConnectionIndex	0x69	byte	field_69	set to 0 in one method
+field	Netlib::DyconetConnectionIndex	0x6c	int[7]	field_6c	0 in one method (0x6c..0x87)
+field	Netlib::DyconetConnectionIndex	0x88	int	field_88	copied from a pointer or 0
+field	Netlib::DyconetConnectionIndex	0x8c	int	field_8c	0 in one method
+field	Netlib::DyconetConnectionIndex	0x90	int	field_90	0 in one method
+field	Netlib::DyconetConnectionIndex	0x94	int[0x19]	field_94	0 in one method (0x94..0xf7)
+field	Netlib::DyconetConnectionIndex	0x118	int	field_118	copied from a pointer in one method
+field	Netlib::DyconetConnectionIndex	0x6e8	int	time_6e8	time pair with 0x6ec (0 and -0x80000000 mean unset); compared against a tick
+field	Netlib::DyconetConnectionIndex	0x6ec	int	time_6ec	time pair with 0x6e8
+field	Netlib::DyconetConnectionIndex	0x6f0	byte	flag_6f0	tested with 0xaf8 in one method
+field	Netlib::DyconetConnectionIndex	0x6f8	uint	field_6f8	passed as a printf argument in one method
+field	Netlib::DyconetConnectionIndex	0xadc	byte[8]	field_adc	8-byte value read in one method
+field	Netlib::DyconetConnectionIndex	0xae4	ushort	field_ae4	2-byte value read in one method
+field	Netlib::DyconetConnectionIndex	0xaf8	byte	flag_af8	tested with 0x6f0 in one method
+field	Netlib::DyconetConnectionIndex	0xca8	void*	field_ca8	pointer, +0xdc read in one method
+field	Netlib::DyconetConnectionIndex	0xe28	void*	field_e28	dereferenced (+0x08, then +0x258) in one method
+field	Netlib::DyconetConnectionIndex	0xe38	byte	field_e38	zeroed in one method
+field	Netlib::DyconetConnectionIndex	0xe78	uint	field_e78	incremented and masked with 0x1f (ring index of 32 entries)
+field	Netlib::DyconetConnectionIndex	0xf60	int	field_f60	compared to 0 or 1 in one method
+
+struct	Netlib::PortAddress	0xa86b	Netlib::Moniker	base Moniker size 0x50; own fields from 0x50; ctor 0042ef10 stores params at 0x44/0x48/0x4c (inside Moniker, not listed); size is a minimum (last field 0xa86a). 0xab018/0xab019 not included (beyond the object, likely from misnamed functions; offsets above 0x100000 ignored). Misnamed ctor_dtor entries in ctor_index (Packet, PartyStatusResponseMessage, etc.) excluded
+field	Netlib::PortAddress	0x50	int	field_50	0 in ctor; param copy in one method
+field	Netlib::PortAddress	0x58	void*	field_58	vftable of embedded object (ctor)
+field	Netlib::PortAddress	0x5c	uint	field_5c	0x80000000 in ctor
+field	Netlib::PortAddress	0x60	int	field_60	0 in ctor
+field	Netlib::PortAddress	0x64	uint	field_64	0x80000000 in ctor
+field	Netlib::PortAddress	0x68	byte[4]	field_68	8-byte copy from param_2 in one method; split to 4 bytes because 0x6c is a separate byte field (upper 4 bytes of the copy not typed)
+field	Netlib::PortAddress	0x6c	byte	field_6c	1 in ctor
+field	Netlib::PortAddress	0x70	ushort	field_70	copied from param_2+1
+field	Netlib::PortAddress	0x78	int	field_78	copied from *param_3 in one method
+field	Netlib::PortAddress	0x7c	int	field_7c	copied from param_3[1] in one method
+field	Netlib::PortAddress	0x80	int	field_80	copied from *param_4 in one method
+field	Netlib::PortAddress	0x84	int	field_84	copied from param_4[1] in one method
+field	Netlib::PortAddress	0x85	byte	field_85	0 in ctor
+field	Netlib::PortAddress	0x86	byte	field_86	0 in ctor
+field	Netlib::PortAddress	0x9c	int	field_9c	0x80000000 in ctor
+field	Netlib::PortAddress	0xa0	uint	field_a0	zeroed
+field	Netlib::PortAddress	0xa4	int	field_a4	0x80000000 in ctor
+field	Netlib::PortAddress	0xa8	void*	field_a8	vftable of embedded object (ctor)
+field	Netlib::PortAddress	0xac	byte	field_ac	0 in ctor
+field	Netlib::PortAddress	0xec	int	field_ec	0x80000000 in ctor
+field	Netlib::PortAddress	0xf0	uint	field_f0	zeroed
+field	Netlib::PortAddress	0xf4	int	field_f4	0x80000000 in ctor
+field	Netlib::PortAddress	0x114	byte	field_114	zeroed in one method
+field	Netlib::PortAddress	0x154	int	field_154	copied from param_5+0x44 in one method
+field	Netlib::PortAddress	0x158	uint	field_158	copied from param_5+0x48 in one method
+field	Netlib::PortAddress	0x15c	uint	field_15c	copied from param_5+0x4c in one method
+field	Netlib::PortAddress	0x160	uint	field_160	copied from param_5+0x50 in one method
+field	Netlib::PortAddress	0x170	int	field_170	compared with 2
+field	Netlib::PortAddress	0x174	int	field_174	1 in one method
+field	Netlib::PortAddress	0x178	ushort	field_178	zeroed
+field	Netlib::PortAddress	0x17c	byte	field_17c	stores a parameter
+field	Netlib::PortAddress	0x180	uint	field_180	set from a local
+field	Netlib::PortAddress	0x184	uint	field_184	set from a local
+field	Netlib::PortAddress	0x188	int	field_188	time pair with 0x18c (0 and -0x80000000 mean unset)
+field	Netlib::PortAddress	0x18c	int	field_18c	time pair with 0x188
+field	Netlib::PortAddress	0x1b0	int	field_1b0	pair with 0x1b4 (0 and -0x80000000 mean unset)
+field	Netlib::PortAddress	0x1b4	int	field_1b4	pair with 0x1b0
+field	Netlib::PortAddress	0x1b8	byte	field_1b8	0 in one method
+field	Netlib::PortAddress	0x1c0	uint	field_1c0	set from a local
+field	Netlib::PortAddress	0x1c4	uint	field_1c4	set from a local
+field	Netlib::PortAddress	0x51c	byte	field_51c	tested in one method
+field	Netlib::PortAddress	0x524	uint	field_524	read in a method
+field	Netlib::PortAddress	0x608	int	field_608	ring index, compared with 0x610
+field	Netlib::PortAddress	0x60c	uint	field_60c	read in a method
+field	Netlib::PortAddress	0x610	int	field_610	ring index, compared with 0x608
+field	Netlib::PortAddress	0x614	uint	field_614	read in a method
+field	Netlib::PortAddress	0x6f8	uint	field_6f8	argument in a method
+field	Netlib::PortAddress	0xe28	void*	field_e28	pointer, +8 read in a method
+field	Netlib::PortAddress	0xea0	uint	field_ea0	read in a method
+field	Netlib::PortAddress	0xea4	uint	field_ea4	read in a method
+field	Netlib::PortAddress	0xf70	uint	field_f70	argument in a Moniker ctor call
+field	Netlib::PortAddress	0xf78	uint	field_f78	copied from a pointer
+field	Netlib::PortAddress	0xf7c	uint	field_f7c	copied from a pointer
+field	Netlib::PortAddress	0xf80	uint	field_f80	stores a parameter
+field	Netlib::PortAddress	0x1740	int	field_1740	time pair with 0x1744
+field	Netlib::PortAddress	0x1744	int	field_1744	time pair with 0x1740
+field	Netlib::PortAddress	0x1748	int	field_1748	time pair with 0x174c
+field	Netlib::PortAddress	0x174c	int	field_174c	time pair with 0x1748
+field	Netlib::PortAddress	0x233f	byte	field_233f	0 in one method
+field	Netlib::PortAddress	0x2340	int	field_2340	0 in one method
+field	Netlib::PortAddress	0x2344	int	field_2344	0 in one method
+field	Netlib::PortAddress	0x2564	int	field_2564	ring index into the 0x2570 array
+field	Netlib::PortAddress	0x2568	uint	field_2568	ring size (mask 0x7f)
+field	Netlib::PortAddress	0x2570	void*[0x80]	field_2570	ring of pointers, indexed by field_2564
+field	Netlib::PortAddress	0x2788	int[10]	field_2788	10-dword record set in one method: 0, 100, 100, 5, 0, 0x80000000, 0x100000, 0x46800000, 0, 0 (same shape as 0x67b8)
+field	Netlib::PortAddress	0x67b8	int[10]	field_67b8	10-dword record set in one method: 1, 100, 100, 5, 0, 0x80000000, 0x100000, 0x46800000, 0, 0
+field	Netlib::PortAddress	0x97f0	void*	field_97f0	object pointer, vfunc +0x2c called on it
+field	Netlib::PortAddress	0x97f4	void*	field_97f4	object pointer, vfunc +0x20 called on it
+field	Netlib::PortAddress	0x97f8	byte	field_97f8	0 or 1 in one method
+field	Netlib::PortAddress	0x97f9	byte	field_97f9	copied from param_2+0x1b0
+field	Netlib::PortAddress	0xa7e8	void*	field_a7e8	handle stored from a Win32 call
+field	Netlib::PortAddress	0xa7f0	int	field_a7f0	passed to a socket call
+field	Netlib::PortAddress	0xa7f4	int	field_a7f4	zeroed in one method
+field	Netlib::PortAddress	0xa7f8	int	field_a7f8	stored from a local
+field	Netlib::PortAddress	0xa7fc	uint	field_a7fc	read from a pointer argument
+field	Netlib::PortAddress	0xa800	void*	field_a800	vftable store, then vfunc called on it
+field	Netlib::PortAddress	0xa804	byte	field_a804	0 in one method
+field	Netlib::PortAddress	0xa844	int	field_a844	set from a constant
+field	Netlib::PortAddress	0xa848	int	field_a848	set from a pointer argument
+field	Netlib::PortAddress	0xa84c	int	field_a84c	set from a local
+field	Netlib::PortAddress	0xa852	ushort	field_a852	read in a method
+field	Netlib::PortAddress	0xa854	int	field_a854	read in a method
+field	Netlib::PortAddress	0xa864	byte	field_a864	1 in one method
+field	Netlib::PortAddress	0xa865	byte	field_a865	copied from param_3; tested in one method
+field	Netlib::PortAddress	0xa866	byte	field_a866	set from a local in one method
+field	Netlib::PortAddress	0xa867	byte	field_a867	set 1 in one method
+field	Netlib::PortAddress	0xa868	byte	field_a868	0 in one method
+field	Netlib::PortAddress	0xa869	byte	field_a869	passed to a log format (opening)
+field	Netlib::PortAddress	0xa86a	byte	field_a86a	tested in one method
+
+struct	sr::HUDWindow	0x478	Connect::Node	base Connect::Node size 0xc; size is a minimum (last field 0x474); ~200 further offsets are used in ctor/methods and are left undefined here
+field	sr::HUDWindow	0x0c	void*	field_0c	freed in dtor if set
+field	sr::HUDWindow	0x10	int	field_10	zeroed in ctor; compared with 0xb in one method
+field	sr::HUDWindow	0x14	byte	field_14	bool parameter stored in ctor; tested in methods
+field	sr::HUDWindow	0x18	void*	field_18	object pointer, vfunc +0x1c called on it
+field	sr::HUDWindow	0x50	byte	field_50	tested in one method
+field	sr::HUDWindow	0x58	byte	field_58	0 in one method
+field	sr::HUDWindow	0x60	uint	field_60	stored in ctor; read in one method
+field	sr::HUDWindow	0x64	int	field_64	0 in one method
+field	sr::HUDWindow	0x68	int	field_68	-1 in one method
+field	sr::HUDWindow	0x6c	int	field_6c	0 in one method
+field	sr::HUDWindow	0x70	uint[5]	field_70	zeroed in ctor (0x70..0x83); copied from a node+4 in methods
+field	sr::HUDWindow	0x84	uint	field_84	passed as array-range argument to Array_ReleaseRangeRefs
+field	sr::HUDWindow	0x88	void*	field_88	array begin, released in dtor
+field	sr::HUDWindow	0x8c	void*	field_8c	array end
+field	sr::HUDWindow	0x90	void*	field_90	zeroed in ctor
+field	sr::HUDWindow	0x98	void*	field_98	node pointer, +4 link read in a method
+field	sr::HUDWindow	0x9c	void*	field_9c	pointer, dereferenced in a method; zeroed in ctor
+field	sr::HUDWindow	0xa0	uint	field_a0	zeroed in ctor
+field	sr::HUDWindow	0x378	uint	field_378	zeroed in one method
+field	sr::HUDWindow	0x37c	uint	field_37c	zeroed in one method
+field	sr::HUDWindow	0x384	void*	node_384	list sentinel node pointer (+4 link used in dtor)
+field	sr::HUDWindow	0x388	uint	field_388	zeroed in ctor
+field	sr::HUDWindow	0x38c	uint	field_38c	zeroed in one method
+field	sr::HUDWindow	0x390	uint	field_390	zeroed in one method
+field	sr::HUDWindow	0x398	void*	node_398	list sentinel node pointer (+4 link set in dtor)
+field	sr::HUDWindow	0x39c	uint	field_39c	zeroed in ctor
+field	sr::HUDWindow	0x3a0	uint	field_3a0	zeroed in one method
+field	sr::HUDWindow	0x3a4	uint	field_3a4	zeroed in one method
+field	sr::HUDWindow	0x3ac	void*	node_3ac	list sentinel node pointer (+4 link set in dtor)
+field	sr::HUDWindow	0x3b0	uint	field_3b0	zeroed in ctor
+field	sr::HUDWindow	0x3b4	uint	field_3b4	zeroed in one method
+field	sr::HUDWindow	0x3b8	uint	field_3b8	zeroed in one method
+field	sr::HUDWindow	0x3c0	void*	node_3c0	list sentinel node pointer (+4 link set in dtor)
+field	sr::HUDWindow	0x3c4	uint	field_3c4	zeroed in ctor
+field	sr::HUDWindow	0x3c8	uint	field_3c8	zeroed in one method
+field	sr::HUDWindow	0x3cc	uint	field_3cc	zeroed in one method
+field	sr::HUDWindow	0x3d4	void*	node_3d4	list sentinel node pointer (+4 link set in dtor)
+field	sr::HUDWindow	0x3d8	uint	field_3d8	zeroed in ctor
+field	sr::HUDWindow	0x3dc	uint	field_3dc	zeroed in one method
+field	sr::HUDWindow	0x3e0	uint	field_3e0	zeroed in one method
+field	sr::HUDWindow	0x3e8	void*	node_3e8	list sentinel node pointer (+4 link set in dtor)
+field	sr::HUDWindow	0x3ec	uint	field_3ec	zeroed in ctor
+field	sr::HUDWindow	0x3f0	uint	field_3f0	zeroed in one method
+field	sr::HUDWindow	0x3f4	uint	field_3f4	zeroed in one method
+field	sr::HUDWindow	0x3fc	void*	node_3fc	list sentinel node pointer (+4 link set in dtor)
+field	sr::HUDWindow	0x400	uint	field_400	zeroed in ctor
+field	sr::HUDWindow	0x404	uint	field_404	zeroed in one method
+field	sr::HUDWindow	0x408	uint	field_408	zeroed in one method
+field	sr::HUDWindow	0x410	void*	node_410	list sentinel node pointer (+4 link set in dtor)
+field	sr::HUDWindow	0x414	uint	field_414	zeroed in ctor
+field	sr::HUDWindow	0x418	uint	field_418	zeroed in one method
+field	sr::HUDWindow	0x41c	uint	field_41c	zeroed in one method
+field	sr::HUDWindow	0x424	void*	node_424	list sentinel node pointer (+4 link set in dtor)
+field	sr::HUDWindow	0x428	uint	field_428	zeroed in ctor
+field	sr::HUDWindow	0x42c	uint	field_42c	zeroed in one method
+field	sr::HUDWindow	0x430	uint	field_430	zeroed in one method
+field	sr::HUDWindow	0x434	uint	field_434	copied from a DAT constant in one method
+field	sr::HUDWindow	0x438	uint	field_438	copied from a DAT constant in one method
+field	sr::HUDWindow	0x43c	uint	field_43c	copied from a DAT constant in one method
+field	sr::HUDWindow	0x440	uint	field_440	copied from a DAT constant in one method
+field	sr::HUDWindow	0x444	void*	field_444	array base, element stride 0x10 (index * 0x10 + base)
+field	sr::HUDWindow	0x448	ushort	field_448	read in a method
+field	sr::HUDWindow	0x450	uint	field_450	copied from a DAT constant in one method
+field	sr::HUDWindow	0x454	uint	field_454	copied from a DAT constant in one method
+field	sr::HUDWindow	0x458	uint	field_458	copied from a DAT constant in one method
+field	sr::HUDWindow	0x45c	uint	field_45c	copied from a DAT constant in one method
+field	sr::HUDWindow	0x460	Handle	hRef_460	handle, validated against g_HandleTable_check before use
+field	sr::HUDWindow	0x464	byte	field_464	0 or 1 in one method
+field	sr::HUDWindow	0x46c	uint	field_46c	read in a method
+field	sr::HUDWindow	0x474	float	field_474	read in a method
+
+struct	PCNetwork::PCNetworkManager	0x144	Adept::Network	base Adept::Network size 0x5; own fields from 0x8; ctor 0067e710 (filed as Netlib::UserIdentifier::ctor_dtor, ctor_index says PCNetworkManager); size is a minimum (last field 0x140)
+field	PCNetwork::PCNetworkManager	0x08	byte[8]	field_08	zeroed as 8 bytes in ctor
+field	PCNetwork::PCNetworkManager	0x10	byte[8]	field_10	zeroed as 8 bytes in ctor
+field	PCNetwork::PCNetworkManager	0x50	int	field_50	zeroed in ctor
+field	PCNetwork::PCNetworkManager	0x6c	int	field_6c	zeroed in ctor
+field	PCNetwork::PCNetworkManager	0x70	int	field_70	zeroed in ctor
+field	PCNetwork::PCNetworkManager	0x88	int	field_88	zeroed in ctor
+field	PCNetwork::PCNetworkManager	0x90	void*	field_90	vftable of embedded object (ctor)
+field	PCNetwork::PCNetworkManager	0x94	byte	field_94	0 in ctor
+field	PCNetwork::PCNetworkManager	0xd8	int	field_d8	zeroed in ctor
+field	PCNetwork::PCNetworkManager	0xdc	uint	field_dc	0x80000000 in ctor
+field	PCNetwork::PCNetworkManager	0xe0	int	field_e0	zeroed in ctor and in a method
+field	PCNetwork::PCNetworkManager	0xe4	void*	buf_e4	refcounted buffer (refcount at -4, InterlockedDecrement in dtor, freed at 0)
+field	PCNetwork::PCNetworkManager	0xe8	byte	field_e8	0 in ctor
+field	PCNetwork::PCNetworkManager	0xec	int	field_ec	-1 in ctor
+field	PCNetwork::PCNetworkManager	0xf0	byte[8]	field_f0	zeroed as 8 bytes in ctor
+field	PCNetwork::PCNetworkManager	0xfc	uint	tick_fc	GetTickCount() result in ctor
+field	PCNetwork::PCNetworkManager	0x101	byte	field_101	0 in ctor and in a method
+field	PCNetwork::PCNetworkManager	0x102	byte	field_102	0 in ctor and in a method
+field	PCNetwork::PCNetworkManager	0x104	int	field_104	zeroed in ctor and in a method
+field	PCNetwork::PCNetworkManager	0x108	byte[8]	field_108	zeroed as 8 bytes in ctor
+field	PCNetwork::PCNetworkManager	0x110	int	field_110	zeroed in ctor
+field	PCNetwork::PCNetworkManager	0x114	int	field_114	zeroed in ctor
+field	PCNetwork::PCNetworkManager	0x118	int	field_118	zeroed in ctor
+field	PCNetwork::PCNetworkManager	0x11c	uint[4]	flags_11c	4 dwords; ctor masks and sets them to 0x20107000; bytes at +2 of each (0x11e, 0x122, 0x126, 0x12a) are zeroed in ctor and not split out
+field	PCNetwork::PCNetworkManager	0x12c	byte	field_12c	0 in ctor
+field	PCNetwork::PCNetworkManager	0x130	int	field_130	1 in ctor
+field	PCNetwork::PCNetworkManager	0x134	int	field_134	0x42680 in ctor
+field	PCNetwork::PCNetworkManager	0x138	int	field_138	0x1f400 in ctor
+field	PCNetwork::PCNetworkManager	0x13c	byte	field_13c	0 in ctor
+field	PCNetwork::PCNetworkManager	0x13d	byte	field_13d	0 in ctor
+field	PCNetwork::PCNetworkManager	0x140	int	field_140	0x1e in ctor

@@ -14,13 +14,6 @@ field	PCNetwork::TeamIdentifier	0x68	int	field_68	compared to 7 in ctor
 field	PCNetwork::TeamIdentifier	0x6f8	void*	field_6f8	passed as a %s argument to a log call
 field	PCNetwork::TeamIdentifier	0xf60	int	field_f60	compared to 0 or 1 in one method
 
-struct	Netlib::DyconetConnectionIndex	0xf64	Netlib::Moniker	first listed base is bintOf at 0x44 (size 0x04, not listed); second base Netlib::Moniker at 0x0 size 0x50 (not listed). Own fields start at 0x50; size is a minimum
-field	Netlib::DyconetConnectionIndex	0x6f8	uint	field_6f8	passed as a printf argument in one method
-field	Netlib::DyconetConnectionIndex	0xadc	byte[8]	field_adc	8-byte value read in one method
-field	Netlib::DyconetConnectionIndex	0xae4	ushort	field_ae4	2-byte value read in one method
-field	Netlib::DyconetConnectionIndex	0xe28	void*	field_e28	dereferenced (+0x08, then +0x258) in one method
-field	Netlib::DyconetConnectionIndex	0xe78	uint	field_e78	incremented and masked with 0x1f (ring index of 32 entries)
-field	Netlib::DyconetConnectionIndex	0xf60	int	field_f60	compared to 0 or 1 in one method
 
 struct	Netlib::UserIndex	0x50	Netlib::Moniker	first listed base is bintOf at 0x44 (size 0x04, not listed); second base Netlib::Moniker at 0x0 size 0x50; no own fields seen, size is the Moniker minimum
 
@@ -51,3 +44,26 @@ field	PixelStorm::EmitterCube	0x58	void*	field_58	object pointer, released via v
 field	PixelStorm::EmitterCube	0x5c	void*	field_5c	object pointer, released via vfunc +0x10 in dtor
 field	PixelStorm::EmitterCube	0x60	void*	field_60	object pointer, released via vfunc +0x10 in dtor
 field	PixelStorm::EmitterCube	0x64	void*	field_64	object pointer, released via vfunc +0x10 in dtor
+# --- redo pass (field_usage fix) ---
+struct	Netlib::DyconetConnectionIndex	0xf64	Netlib::Moniker	base Moniker size 0x50 (bintOf at 0x44 inside it, not listed); own fields from 0x54; size is a minimum (last field 0xf60). Misfiled 00640120 (SetVoiceDestinationsMessage ctor) excluded; the 0x54..0xf7 int block is from a method the helper attributes to this class (ctor 00647e70 failed to decompile, so per-element meaning not resolved)
+field	Netlib::DyconetConnectionIndex	0x54	int[5]	field_54	block 0x54..0x63 in one method: 0x80000000 at 0x54 and 0x5c, 0x3dcccccd (0.1f) at 0x58, -1 at 0x60
+field	Netlib::DyconetConnectionIndex	0x68	byte	field_68	set to 2 in one method
+field	Netlib::DyconetConnectionIndex	0x69	byte	field_69	set to 0 in one method
+field	Netlib::DyconetConnectionIndex	0x6c	int[7]	field_6c	0 in one method (0x6c..0x87)
+field	Netlib::DyconetConnectionIndex	0x88	int	field_88	copied from a pointer or 0
+field	Netlib::DyconetConnectionIndex	0x8c	int	field_8c	0 in one method
+field	Netlib::DyconetConnectionIndex	0x90	int	field_90	0 in one method
+field	Netlib::DyconetConnectionIndex	0x94	int[0x19]	field_94	0 in one method (0x94..0xf7)
+field	Netlib::DyconetConnectionIndex	0x118	int	field_118	copied from a pointer in one method
+field	Netlib::DyconetConnectionIndex	0x6e8	int	time_6e8	time pair with 0x6ec (0 and -0x80000000 mean unset); compared against a tick
+field	Netlib::DyconetConnectionIndex	0x6ec	int	time_6ec	time pair with 0x6e8
+field	Netlib::DyconetConnectionIndex	0x6f0	byte	flag_6f0	tested with 0xaf8 in one method
+field	Netlib::DyconetConnectionIndex	0x6f8	uint	field_6f8	passed as a printf argument in one method
+field	Netlib::DyconetConnectionIndex	0xadc	byte[8]	field_adc	8-byte value read in one method
+field	Netlib::DyconetConnectionIndex	0xae4	ushort	field_ae4	2-byte value read in one method
+field	Netlib::DyconetConnectionIndex	0xaf8	byte	flag_af8	tested with 0x6f0 in one method
+field	Netlib::DyconetConnectionIndex	0xca8	void*	field_ca8	pointer, +0xdc read in one method
+field	Netlib::DyconetConnectionIndex	0xe28	void*	field_e28	dereferenced (+0x08, then +0x258) in one method
+field	Netlib::DyconetConnectionIndex	0xe38	byte	field_e38	zeroed in one method
+field	Netlib::DyconetConnectionIndex	0xe78	uint	field_e78	incremented and masked with 0x1f (ring index of 32 entries)
+field	Netlib::DyconetConnectionIndex	0xf60	int	field_f60	compared to 0 or 1 in one method

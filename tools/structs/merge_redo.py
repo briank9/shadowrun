@@ -25,6 +25,48 @@ def main():
             elif p[0] == 'method' and len(p) > 2:
                 c = owner.get(p[1].lower(), cur)
                 if c: redo.setdefault(c, []).append(l.rstrip('\n'))
+    # BASE GUARD: a class that other classes derive from must not grow in a redo (derived fields above the old size
+    # would then fall "inside the base" and be dropped). For such a class keep the old size and drop redo fields at
+    # or above it; they are reported for a manual check.
+    derived = {}
+    for r in csv.DictReader(open(os.path.join(ROOT, 'src/class_hierarchy.tsv')), delimiter='\t'):
+        for b in r['direct_bases'].split(';'):
+            if b: derived.setdefault(b.split('@')[0], set()).add(r['class'])
+    bases = set(derived)
+    # fields of every spec'd class (all waves) -> to see whether a derived class really uses the range a base would take
+    all_fields = {}
+    for fn in glob.glob(os.path.join(ROOT, 'tools/structs/layer1/wave_*/batch_*.tsv')):
+        for l in open(fn, encoding='utf-8'):
+            p = l.split('\t')
+            if p[0] == 'field' and len(p) > 2:
+                try: all_fields.setdefault(p[1], []).append(int(p[2], 16))
+                except ValueError: pass
+    def derived_use(c, lo, hi):
+        todo, seen, hits = list(derived.get(c, ())), set(), []
+        while todo:
+            d = todo.pop()
+            if d in seen: continue
+            seen.add(d); todo.extend(derived.get(d, ()))
+            hits += [f'{d}+{o:#x}' for o in all_fields.get(d, []) if lo <= o < hi]
+        return hits
+    old_size = {}
+    for fn in glob.glob(os.path.join(wd, 'batch_*.tsv')):
+        for l in open(fn, encoding='utf-8'):
+            p = l.split('\t')
+            if p[0] == 'struct' and len(p) > 2: old_size[p[1]] = int(p[2], 16)
+    for c, ls in redo.items():
+        if c not in bases or c not in old_size: continue
+        st = [l for l in ls if l.startswith('struct\t')]
+        if not st or int(st[0].split('\t')[2], 16) <= old_size[c]: continue
+        clash = derived_use(c, old_size[c], int(st[0].split('\t')[2], 16))
+        if not clash:
+            print(f'grow ok {c}: {old_size[c]:#x} -> {st[0].split(chr(9))[2]} (no derived class uses that range)'); continue
+        print(f'   clash: {" ".join(clash[:8])}')
+        cut = [l for l in ls if l.startswith('field\t') and int(l.split('\t')[2], 16) >= old_size[c]]
+        print(f'GUARD {c}: is a base; redo grew it {st[0].split(chr(9))[2]} > old {old_size[c]:#x}; '
+              f'kept old size, dropped {len(cut)} fields: {" ".join(l.split(chr(9))[2] for l in cut[:12])}')
+        p = st[0].split('\t'); p[2] = f'{old_size[c]:#x}'; p[4:] = [(p[4] if len(p) > 4 else '') + ' [base guard: size kept]']
+        redo[c] = ['\t'.join(p) if l is st[0] else l for l in ls if l not in cut]
     for fn in sorted(glob.glob(os.path.join(wd, 'batch_*.tsv'))):
         lines = open(fn, encoding='utf-8').read().splitlines()
         here = {l.split('\t')[1] for l in lines if l.startswith('struct\t')} & set(redo)

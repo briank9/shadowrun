@@ -29,9 +29,6 @@ field	gaia::CSoundArea	0x04	uint	field_04	ctor param_2 stored
 field	gaia::CSoundArea	0x08	void*	entries_08	array of 4-byte entries, allocated in ctor and freed in dtor; indexed by param
 field	gaia::CSoundArea	0x0c	int	entry_count_0c	2 after ctor allocation; compared with 2 and 3 in methods
 
-struct	PCNetwork::PCNetworkManager	0xe8	Adept::Network	base Network 0x05; size is a minimum
-field	PCNetwork::PCNetworkManager	0xe0	uint	field_e0	zeroed in ctor
-field	PCNetwork::PCNetworkManager	0xe4	void*	buf_e4	refcounted buffer (refcount at -4, InterlockedDecrement in dtor, freed at 0)
 
 struct	Adept::OrderFormWithPlacement	0x54	Adept::OrderForm	no own fields found; only vf00 (vftable override in ctor)
 
@@ -61,3 +58,36 @@ field	Adept::ReceiverDataMessageOf<Adept::DangerZoneMessageData>	0x10	byte[0x20]
 struct	Adept::ReceiverDataMessageOf<Adept::TookDamageMessageData>	0x18	Adept::ReceiverMessage	exact size: vf00 allocates 0x18; payload is two dwords at +0x10 and +0x14
 field	Adept::ReceiverDataMessageOf<Adept::TookDamageMessageData>	0x10	uint	field_10	TookDamageMessageData payload, copied by vf00
 field	Adept::ReceiverDataMessageOf<Adept::TookDamageMessageData>	0x14	uint	field_14	TookDamageMessageData payload, copied by vf00
+# --- redo pass (field_usage fix) ---
+struct	PCNetwork::PCNetworkManager	0x144	Adept::Network	base Adept::Network size 0x5; own fields from 0x8; ctor 0067e710 (filed as Netlib::UserIdentifier::ctor_dtor, ctor_index says PCNetworkManager); size is a minimum (last field 0x140)
+field	PCNetwork::PCNetworkManager	0x08	byte[8]	field_08	zeroed as 8 bytes in ctor
+field	PCNetwork::PCNetworkManager	0x10	byte[8]	field_10	zeroed as 8 bytes in ctor
+field	PCNetwork::PCNetworkManager	0x50	int	field_50	zeroed in ctor
+field	PCNetwork::PCNetworkManager	0x6c	int	field_6c	zeroed in ctor
+field	PCNetwork::PCNetworkManager	0x70	int	field_70	zeroed in ctor
+field	PCNetwork::PCNetworkManager	0x88	int	field_88	zeroed in ctor
+field	PCNetwork::PCNetworkManager	0x90	void*	field_90	vftable of embedded object (ctor)
+field	PCNetwork::PCNetworkManager	0x94	byte	field_94	0 in ctor
+field	PCNetwork::PCNetworkManager	0xd8	int	field_d8	zeroed in ctor
+field	PCNetwork::PCNetworkManager	0xdc	uint	field_dc	0x80000000 in ctor
+field	PCNetwork::PCNetworkManager	0xe0	int	field_e0	zeroed in ctor and in a method
+field	PCNetwork::PCNetworkManager	0xe4	void*	buf_e4	refcounted buffer (refcount at -4, InterlockedDecrement in dtor, freed at 0)
+field	PCNetwork::PCNetworkManager	0xe8	byte	field_e8	0 in ctor
+field	PCNetwork::PCNetworkManager	0xec	int	field_ec	-1 in ctor
+field	PCNetwork::PCNetworkManager	0xf0	byte[8]	field_f0	zeroed as 8 bytes in ctor
+field	PCNetwork::PCNetworkManager	0xfc	uint	tick_fc	GetTickCount() result in ctor
+field	PCNetwork::PCNetworkManager	0x101	byte	field_101	0 in ctor and in a method
+field	PCNetwork::PCNetworkManager	0x102	byte	field_102	0 in ctor and in a method
+field	PCNetwork::PCNetworkManager	0x104	int	field_104	zeroed in ctor and in a method
+field	PCNetwork::PCNetworkManager	0x108	byte[8]	field_108	zeroed as 8 bytes in ctor
+field	PCNetwork::PCNetworkManager	0x110	int	field_110	zeroed in ctor
+field	PCNetwork::PCNetworkManager	0x114	int	field_114	zeroed in ctor
+field	PCNetwork::PCNetworkManager	0x118	int	field_118	zeroed in ctor
+field	PCNetwork::PCNetworkManager	0x11c	uint[4]	flags_11c	4 dwords; ctor masks and sets them to 0x20107000; bytes at +2 of each (0x11e, 0x122, 0x126, 0x12a) are zeroed in ctor and not split out
+field	PCNetwork::PCNetworkManager	0x12c	byte	field_12c	0 in ctor
+field	PCNetwork::PCNetworkManager	0x130	int	field_130	1 in ctor
+field	PCNetwork::PCNetworkManager	0x134	int	field_134	0x42680 in ctor
+field	PCNetwork::PCNetworkManager	0x138	int	field_138	0x1f400 in ctor
+field	PCNetwork::PCNetworkManager	0x13c	byte	field_13c	0 in ctor
+field	PCNetwork::PCNetworkManager	0x13d	byte	field_13d	0 in ctor
+field	PCNetwork::PCNetworkManager	0x140	int	field_140	0x1e in ctor

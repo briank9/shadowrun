@@ -1,0 +1,58 @@
+# REDO batch 006: complete replacement specs (old specs in ../batch_032.tsv, ../batch_043.tsv, ../batch_020.tsv were missing offsets).
+#   struct   <Class::Path>  <size hex>  <base Class::Path or ->  <comment>
+#   field    <Class::Path>  <offset hex> <type>  <name>  <comment>
+#   method   <address>      <new name (in the same class)>  <comment>
+# Misfiled ctors found in src/ctor_index.tsv (real_class column) and used as evidence below.
+
+struct	Netlib::NetworkTrunkPortAddress	0x18c	Netlib::Moniker	size is a minimum (last field 0x188); base size 0x50 (its 0x44/0x48 fields are inside the base, not listed); ctor 0065ba80 (filed as Netlib::NetworkAddress::ctor_dtor, real_class NetworkTrunkPortAddress) gives all fields 0x88-0x188; shorter ctor 00412620 (same real_class) only covers up to 0xb4
+field	Netlib::NetworkTrunkPortAddress	0x88	byte	field_88	1 in both ctors; vf00 prints the address only when 0
+field	Netlib::NetworkTrunkPortAddress	0x8a	byte[8]	field_8a	8-byte value read in vf00
+field	Netlib::NetworkTrunkPortAddress	0x92	byte[8]	field_92	8-byte value read in vf00
+field	Netlib::NetworkTrunkPortAddress	0x9a	byte[8]	field_9a	8-byte value read in vf00
+field	Netlib::NetworkTrunkPortAddress	0xa2	byte[8]	field_a2	8-byte value read in vf00
+field	Netlib::NetworkTrunkPortAddress	0xaa	uint	field_aa	read in vf00
+field	Netlib::NetworkTrunkPortAddress	0xb0	uint	field_b0	4 in both ctors; vf00 requires < 4 and prints it with %u
+field	Netlib::NetworkTrunkPortAddress	0xb4	int	field_b4	0x80000000 in both ctors (unset); vf00 requires != 0x80000000
+field	Netlib::NetworkTrunkPortAddress	0xbc	void*	field_bc	set to this+0xc4 in ctor 0065ba80 (self pointer of an embedded list head)
+field	Netlib::NetworkTrunkPortAddress	0xc0	uint	field_c0	zeroed in ctor 0065ba80; count-like (not verified beyond the ctor)
+field	Netlib::NetworkTrunkPortAddress	0xc4	void*	vftable_c4	vftable of the embedded sub-object at 0xc4 (NTPA vftable in ctor 0065ba80)
+field	Netlib::NetworkTrunkPortAddress	0xc8	byte	field_c8	zeroed in ctor 0065ba80
+field	Netlib::NetworkTrunkPortAddress	0x108	void*	vftable_108	vftable of the embedded sub-object at 0x108 (generic vftable in ctor 0065ba80)
+field	Netlib::NetworkTrunkPortAddress	0x10c	byte	field_10c	zeroed in ctor 0065ba80
+field	Netlib::NetworkTrunkPortAddress	0x14c	byte	field_14c	1 in ctor 0065ba80 (flag of the 0x108 sub-object, same layout as 0x88)
+field	Netlib::NetworkTrunkPortAddress	0x174	uint	field_174	4 in ctor 0065ba80 (same as 0xb0)
+field	Netlib::NetworkTrunkPortAddress	0x178	int	field_178	0x80000000 in ctor 0065ba80 (same as 0xb4, unset)
+field	Netlib::NetworkTrunkPortAddress	0x180	uint	field_180	zeroed in ctor 0065ba80
+field	Netlib::NetworkTrunkPortAddress	0x184	void*	field_184	set to this in ctor 0065ba80 (self pointer)
+field	Netlib::NetworkTrunkPortAddress	0x188	uint	field_188	zeroed in ctor 0065ba80
+method	0063b020	ToString	vf00: formats "NTPA#%u:%u:%02x%02x%02x%02x%02x%02x:%s" from the fields above, or "NTPA#null" when the flag at 0x88 is set
+
+struct	sr::XUIJoinServerCommand	0x139	sr::XUICommand	size is a minimum (last field 0x138); base size 0x88; own fields found in ctors 0073c680 and 0073c730 (both filed as Netlib::KeyPair::ctor_dtor, real_class XUIJoinServerCommand); 0073c730 copies from a source object at +0x44..+0x5e
+field	sr::XUIJoinServerCommand	0xa8	byte	field_a8	1 in both ctors; flag of the sub-object at 0x64 (its vftable and byte 0x68 are in the base range)
+field	sr::XUIJoinServerCommand	0xd0	uint	field_d0	4 in both ctors (same as the NTPA pattern)
+field	sr::XUIJoinServerCommand	0xd4	int	field_d4	0x80000000 in both ctors (unset)
+field	sr::XUIJoinServerCommand	0xd8	void*	vftable_d8	vftable of the embedded sub-object at 0xd8 (generic vftable); vf00 passes this+0xd8 to the connection creator
+field	sr::XUIJoinServerCommand	0xdc	byte	field_dc	zeroed in both ctors
+field	sr::XUIJoinServerCommand	0x11c	byte[8]	field_11c	ctor 0073c680: first byte 1; ctor 0073c730: 8-byte copy from source+0x44 (flag of the 0xd8 sub-object)
+field	sr::XUIJoinServerCommand	0x124	ushort	field_124	copied from source+0x4c in ctor 0073c730
+field	sr::XUIJoinServerCommand	0x126	byte[8]	field_126	ctor 0073c680: first byte 1; ctor 0073c730: 8-byte copy from source+0x4e
+field	sr::XUIJoinServerCommand	0x12e	byte[8]	field_12e	8-byte copy from source+0x56 in ctor 0073c730
+field	sr::XUIJoinServerCommand	0x136	ushort	field_136	copied from source+0x5e in ctor 0073c730
+field	sr::XUIJoinServerCommand	0x138	byte	field_138	0 in ctor 0073c680, param in ctor 0073c730; passed to the connection creator in vf00
+method	0073bfd0	Execute	vf00: if the session is ready and the port index is < 4, creates a DyconetConnectionIdentifier from this+0xc/0x10/0x1c/0x20/0xd8/0x138
+
+struct	sr::SightCaster	0xc4	Havok::BaseRayCaster	base has no spec, size guessed 0x48 from its ctor; own fields start at 0x50 (ctor 0076e790 calls the base ctor, then stores its fields); fields 0x10 and 0x20 lie in the base range but are used by vf03; size is a minimum (last field 0xc0); ctor 0076e790 is filed as sr::SightCasterHitCollector::ctor_dtor and 0076e840 as hkRayHitCollector::ctor_dtor (both real_class SightCaster)
+field	sr::SightCaster	0x00	void*	vftable	SightCaster vftable; stored after the base ctor in 0076e790, 0076e840 and vf00
+field	sr::SightCaster	0x10	float[4]	field_10	vector A read in vf03 (interpolated with vector B); base range
+field	sr::SightCaster	0x20	float[4]	field_20	vector B read in vf03; base range
+field	sr::SightCaster	0x50	void*	hitCollector_vftable	vftable of the embedded hkRayHitCollector sub-object, stored in vf00
+field	sr::SightCaster	0x54	float	field_54	set to 1.0f in ctor 0076e790 and vf01
+field	sr::SightCaster	0x70	float	field_70	set to 1.0f in ctor and vf01; interpolation factor in vf03 and Math_SqrtScaled
+field	sr::SightCaster	0x74	int	field_74	set to -1 in ctor and vf01
+field	sr::SightCaster	0x80	int	field_80	set to -1 in ctor and vf01
+field	sr::SightCaster	0xa0	int	field_a0	set to 0 in ctor and vf01
+field	sr::SightCaster	0xb0	int	field_b0	set to 0 in ctor and vf01; != 0 tested in vf02
+field	sr::SightCaster	0xc0	void*	field_c0	stores this (self pointer) in ctor 0076e790
+method	0076e800	Reset	vf01: zeroes the counter at 0xb0 and the field at 0xa0, resets 0x54, 0x70, 0x74, 0x80 to their ctor values
+method	0076e830	HasHit	vf02: returns field at 0xb0 != 0
+method	0076e920	Lerp	vf03: interpolates vector A and vector B by the factor at 0x70 and copies the result out with Vec3_Copy

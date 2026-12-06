@@ -91,7 +91,8 @@ field	Connect::NodeCache	0x00	void*	vftable
 field	Connect::NodeCache	0x04	void*	field_04	tree holder {?, head ptr at +4, size at +8}; freed in dtor, zeroed
 field	Connect::NodeCache	0x08	void*	field_08	second tree holder (RbTree), same layout as 0x04; freed in dtor, zeroed
 
-struct	Connect::ParamErrorBase	0x5b4	-	ctor 00485b10 sets vftable, zeroes 0x04-0x0c; size is a minimum (last field 0x5ac double). Field types are guessed from mixed access (int/float/undefined4) across 83 methods, which may include other objects
+# --- redo pass (field_usage fix) ---
+struct	Connect::ParamErrorBase	0x84a	-	ctor 00485b10 sets vftable, zeroes 0x04-0x0c; size is a minimum (last field 0x849 byte). Field types are guessed from mixed access (int/float/undefined4) across 83 methods, which may include other objects; 0x838 slot array is indexed by the byte count at 0x833
 field	Connect::ParamErrorBase	0x00	void*	vftable
 field	Connect::ParamErrorBase	0x04	void*	field_04	array with element count at -4, destroyed by _eh_vector_destructor_iterator_ (StrBuf_Release)
 field	Connect::ParamErrorBase	0x08	int	field_08	zeroed in ctor
@@ -114,7 +115,8 @@ field	Connect::ParamErrorBase	0x50	int	field_50	access in 2 methods
 field	Connect::ParamErrorBase	0x58	int	field_58	access in 2 methods
 field	Connect::ParamErrorBase	0x5c	int	field_5c	access in 1 method
 field	Connect::ParamErrorBase	0x60	uint	field_60	access in 6 methods
-field	Connect::ParamErrorBase	0x64	uint	field_64	access in 3 methods
+field	Connect::ParamErrorBase	0x64	bool	field_64	byte store (zeroed) in one method
+field	Connect::ParamErrorBase	0x65	bool	field_65	byte store (zeroed) in one method
 field	Connect::ParamErrorBase	0x68	int	field_68	access in 9 methods
 field	Connect::ParamErrorBase	0x6c	uint	field_6c	access in 3 methods
 field	Connect::ParamErrorBase	0x70	double	field_70	one 8-byte access
@@ -127,6 +129,7 @@ field	Connect::ParamErrorBase	0xa0	uint	field_a0	access in 4 methods
 field	Connect::ParamErrorBase	0xa8	int	field_a8	one access
 field	Connect::ParamErrorBase	0xb4	int	field_b4	one access (int*)
 field	Connect::ParamErrorBase	0xb8	int	field_b8	int* access in 2 methods
+field	Connect::ParamErrorBase	0xc0	bool	field_c0	set to 1 in one method
 field	Connect::ParamErrorBase	0xdc	int	field_dc	access in 18 methods
 field	Connect::ParamErrorBase	0xe0	uint	field_e0	access in 8 methods
 field	Connect::ParamErrorBase	0xf4	int	field_f4	one access
@@ -142,17 +145,20 @@ field	Connect::ParamErrorBase	0x160	int	field_160	access in 3 methods
 field	Connect::ParamErrorBase	0x168	ushort	field_168	access in 4 methods
 field	Connect::ParamErrorBase	0x17c	void*	field_17c	int* access in 1 method
 field	Connect::ParamErrorBase	0x180	void*	field_180	int* access in 2 methods
+field	Connect::ParamErrorBase	0x1e4	bool	field_1e4	set to 1 in one method
 field	Connect::ParamErrorBase	0x234	int	field_234	one access
 field	Connect::ParamErrorBase	0x288	int	field_288	one access
 field	Connect::ParamErrorBase	0x290	int	field_290	one access
 field	Connect::ParamErrorBase	0x294	int	field_294	one access
 field	Connect::ParamErrorBase	0x298	int	field_298	one access
 field	Connect::ParamErrorBase	0x29c	int	field_29c	one access
+field	Connect::ParamErrorBase	0x2a0	byte	field_2a0	copied from param_2+0xfc in one method
 field	Connect::ParamErrorBase	0x2e0	uint	field_2e0	access in 4 methods
 field	Connect::ParamErrorBase	0x2e4	int	field_2e4	access in 2 methods
 field	Connect::ParamErrorBase	0x384	void*	field_384	int* access in 1 method
 field	Connect::ParamErrorBase	0x388	void*	field_388	int* access in 2 methods
 field	Connect::ParamErrorBase	0x400	int	field_400	one access
+field	Connect::ParamErrorBase	0x421	bool	field_421	tested == 0, then set to 1 in one method
 field	Connect::ParamErrorBase	0x508	int	field_508	access in 2 methods
 field	Connect::ParamErrorBase	0x50c	int	field_50c	access in 2 methods
 field	Connect::ParamErrorBase	0x564	double	field_564	8-byte access (run of doubles at 8-byte stride to 0x5b0)
@@ -165,3 +171,8 @@ field	Connect::ParamErrorBase	0x594	double	field_594	8-byte access
 field	Connect::ParamErrorBase	0x59c	double	field_59c	8-byte access
 field	Connect::ParamErrorBase	0x5a4	double	field_5a4	8-byte access
 field	Connect::ParamErrorBase	0x5ac	double	field_5ac	8-byte access
+field	Connect::ParamErrorBase	0x833	byte	count_833	index for the 4-slot array at 0x838 (compared < 4)
+field	Connect::ParamErrorBase	0x834	byte	field_834	set to 7 in one method; read in another
+field	Connect::ParamErrorBase	0x838	void*[4]	slots_838	4 pointers, element chosen by count_833 (base + count*4 + 0x838)
+field	Connect::ParamErrorBase	0x848	bool	field_848	zeroed in one method
+field	Connect::ParamErrorBase	0x849	bool	field_849	zeroed in one method

@@ -1,108 +1,6 @@
 # Struct spec read by tools/ApplyStructs.java. Layer 1 (layout) for wave_1 batch_017.
 # Base classes at offset 0; fields listed only at offsets >= the base SPEC size. Base-range fields are not repeated.
-struct	sr::FlyGhost	0x36c	Elemental::Ghost	base SPEC size 0x04 is a placeholder (Ghost has no proven layout); size is a minimum (last field 0x368); FlyGhost ctor not located, 0x8a holds a byte flag used in a method (unresolved, not listed)
-field	sr::FlyGhost	0x08	float	field_08	scalar in motion update; written with -(f08)*f0c into 0x28
-field	sr::FlyGhost	0x0c	float	field_0c	scalar, multiplied into 0x28
-field	sr::FlyGhost	0x10	float	field_10	scalar, divides a speed term
-field	sr::FlyGhost	0x14	float	field_14	vector/state component; copied to 0x34 and back in 2 methods
-field	sr::FlyGhost	0x18	float	field_18	vector/state component; copied to 0x38 and back
-field	sr::FlyGhost	0x1c	float	field_1c	vector/state component; copied to 0x3c and back
-field	sr::FlyGhost	0x20	float	field_20	vector/state component; copied to 0x40 and back
-field	sr::FlyGhost	0x24	float	field_24	vector/state component; copied to 0x44 and back
-field	sr::FlyGhost	0x28	float	field_28	vector/state component; copied to 0x48 and back; also used in 0x74..0x7c terms
-field	sr::FlyGhost	0x2c	float	field_2c	zeroed or set in a method
-field	sr::FlyGhost	0x30	float	field_30	scaled by 1.5 in a method
-field	sr::FlyGhost	0x34	float	field_34	copy of 0x14 (previous state)
-field	sr::FlyGhost	0x38	float	field_38	copy of 0x18 (previous state)
-field	sr::FlyGhost	0x3c	float	field_3c	copy of 0x1c (previous state)
-field	sr::FlyGhost	0x40	float	field_40	copy of 0x20 (previous state)
-field	sr::FlyGhost	0x44	float	field_44	copy of 0x24 (previous state)
-field	sr::FlyGhost	0x48	float	field_48	copy of 0x28 (previous state)
-field	sr::FlyGhost	0x50	float	field_50	3x4 matrix/vector term, rotated in a method (0x50..0x7c)
-field	sr::FlyGhost	0x54	float	field_54	matrix/vector term (0x50..0x7c)
-field	sr::FlyGhost	0x58	float	field_58	matrix/vector term (0x50..0x7c)
-field	sr::FlyGhost	0x5c	float	field_5c	matrix/vector term (0x50..0x7c)
-field	sr::FlyGhost	0x60	float	field_60	matrix/vector term (0x50..0x7c)
-field	sr::FlyGhost	0x64	float	field_64	matrix/vector term (0x50..0x7c)
-field	sr::FlyGhost	0x68	float	field_68	matrix/vector term (0x50..0x7c)
-field	sr::FlyGhost	0x6c	float	field_6c	matrix/vector term (0x50..0x7c)
-field	sr::FlyGhost	0x70	float	field_70	matrix/vector term (0x50..0x7c)
-field	sr::FlyGhost	0x74	float	field_74	matrix/vector term (0x50..0x7c), assigned from 0x20 in one method
-field	sr::FlyGhost	0x78	float	field_78	matrix/vector term (0x50..0x7c), assigned from 0x24 in one method
-field	sr::FlyGhost	0x7c	float	field_7c	matrix/vector term (0x50..0x7c), assigned from 0x28 in one method
-field	sr::FlyGhost	0x84	float	field_84	angle-like value, converted by 100*pi/180 in a method
-field	sr::FlyGhost	0x8c	void*	field_8c	child object pointer; vtable call +0x8 (float getter)
-field	sr::FlyGhost	0xac	void*	field_ac	child object pointer; vtable call +0x8
-field	sr::FlyGhost	0xcc	void*	field_cc	child object pointer; vtable call +0x8
-field	sr::FlyGhost	0xec	void*	field_ec	child object pointer; vtable call +0x8
-field	sr::FlyGhost	0x10c	void*	field_10c	child object pointer; vtable call +0x8
-field	sr::FlyGhost	0x12c	void*	field_12c	child object pointer; vtable call +0x8
-field	sr::FlyGhost	0x14c	void*	field_14c	child object pointer; vtable call +0xc
-field	sr::FlyGhost	0x188	void*	field_188	child object pointer; vtable call +0xc
-field	sr::FlyGhost	0x1c4	void*	field_1c4	child object pointer; vtable call +0xc
-field	sr::FlyGhost	0x200	void*	field_200	child object pointer; vtable call +0xc
-field	sr::FlyGhost	0x368	void*	field_368	child object pointer; vtable call +0xc
 
-struct	sr::srLightManager	0x32c	Elemental::LightManager	base SPEC size 0x04 is an upper bound (vftable only, base layout unknown); size is a minimum (last field 0x328); no alloc size seen
-field	sr::srLightManager	0x04	int	field_04	getter returns it; compared to 0 in 2 methods
-field	sr::srLightManager	0x08	int	field_08	state value, compared to 8 in a method
-field	sr::srLightManager	0x0c	int	field_0c	getter returns it; compared to 0
-field	sr::srLightManager	0x10	int	field_10	mode value, compared to 1 and 2
-field	sr::srLightManager	0x30	int	field_30	set from a computed value
-field	sr::srLightManager	0x34	int	field_34	set to 1 in a method; zero test in another
-field	sr::srLightManager	0x38	int	field_38	count; loop bound (0 < n)
-field	sr::srLightManager	0x40	void*	field_40	freed with Mem_FreeOrRelease when non-null
-field	sr::srLightManager	0x58	int	field_58	zeroed in a method
-field	sr::srLightManager	0x5c	int	field_5c	index/offset added to a byte-array base; byte flags at that index
-field	sr::srLightManager	0xc8	int	field_c8	set from DAT_01277b08 in a method
-field	sr::srLightManager	0xcc	int	field_cc	set from DAT_01277b0c in a method
-field	sr::srLightManager	0xd0	Handle	hField_d0	handle checked against g_HandleTable_check (generation)
-field	sr::srLightManager	0xdc	void*	field_dc	freed with Mem_FreeOrRelease when non-null
-field	sr::srLightManager	0xe4	int	field_e4	zeroed in a method; compared to 0 in another
-field	sr::srLightManager	0xe8	uint	field_e8	count; compared with param+1 in a method
-field	sr::srLightManager	0xec	void*	field_ec	freed with Mem_FreeOrRelease when non-null
-field	sr::srLightManager	0xf8	Handle	hField_f8	handle checked against g_HandleTable_check
-field	sr::srLightManager	0xfc	uint	field_fc	count compared to 2; copied into a record
-field	sr::srLightManager	0x100	byte	field_100	bool flag (!= 0 tested)
-field	sr::srLightManager	0x104	void*	field_104	freed with Mem_FreeOrRelease when non-null
-field	sr::srLightManager	0x10c	void*	records_10c	array of 0xf0-byte records (stride 0xf0, field 0x94 in record set to -1)
-field	sr::srLightManager	0x114	void*	field_114	freed with Mem_FreeOrRelease when non-null
-field	sr::srLightManager	0x11c	uint	field_11c	set to a uint value in a method
-field	sr::srLightManager	0x120	int	field_120	record count for the 0xf0 array at 0x10c (0 < n loop)
-field	sr::srLightManager	0x124	int	field_124	counter, incremented
-field	sr::srLightManager	0x130	void*	field_130	freed with Mem_FreeOrRelease when non-null
-field	sr::srLightManager	0x13c	void*	field_13c	freed with Mem_FreeOrRelease when non-null
-field	sr::srLightManager	0x144	void*	field_144	freed with Mem_FreeOrRelease when non-null
-field	sr::srLightManager	0x14c	void*	field_14c	freed with Mem_FreeOrRelease when non-null
-field	sr::srLightManager	0x1d8	void*	field_1d8	freed with Mem_FreeOrRelease when non-null
-field	sr::srLightManager	0x1e0	int	field_1e0	zeroed in a method; compared with 0x1e4
-field	sr::srLightManager	0x1e4	int	field_1e4	zeroed in a method; compared with 0
-field	sr::srLightManager	0x1e8	int	field_1e8	zeroed in a method
-field	sr::srLightManager	0x288	int	field_288	set to 10 in a method
-field	sr::srLightManager	0x290	float	field_290	set from a double constant in a method
-field	sr::srLightManager	0x298	void*	field_298	freed, then zeroed
-field	sr::srLightManager	0x29c	int	field_29c	zeroed in a method
-field	sr::srLightManager	0x2a8	void*	field_2a8	freed with Mem_FreeOrRelease when non-null
-field	sr::srLightManager	0x2b0	void*	array_2b0	uint array indexed by (handle & 0xffff); freed when non-null
-field	sr::srLightManager	0x2b8	uint	field_2b8	index set to handle & 0xffff
-field	sr::srLightManager	0x2bc	int	field_2bc	counter, incremented
-field	sr::srLightManager	0x2c4	int	field_2c4	copied from 0x2c8 or zeroed
-field	sr::srLightManager	0x2c8	int	field_2c8	set from a parameter
-field	sr::srLightManager	0x2cc	int	field_2cc	set from a parameter or zeroed
-field	sr::srLightManager	0x2d0	int	field_2d0	count; loop bound
-field	sr::srLightManager	0x2d4	int	field_2d4	high-water index, raised in a method
-field	sr::srLightManager	0x2d8	void*	array_2d8	int array indexed by index (returned element)
-field	sr::srLightManager	0x2dc	uint	field_2dc	compared with 0x2d4
-field	sr::srLightManager	0x2e0	int	field_2e0	count; loop bound
-field	sr::srLightManager	0x2e8	void*	array_2e8	int array indexed by parameter (returned element)
-field	sr::srLightManager	0x2f0	int	field_2f0	getter returns it
-field	sr::srLightManager	0x2f8	void*	array_2f8	int array indexed by parameter (returned element)
-field	sr::srLightManager	0x300	int	field_300	getter returns it
-field	sr::srLightManager	0x308	void*	field_308	freed with Mem_FreeOrRelease when non-null
-field	sr::srLightManager	0x310	int	field_310	count; loop bound
-field	sr::srLightManager	0x318	void*	array_318	int array indexed by parameter (returned element)
-field	sr::srLightManager	0x320	int	field_320	count; loop bound
-field	sr::srLightManager	0x328	void*	array_328	int array indexed by parameter (returned element)
 
 struct	Adept::DecalSet	0x124	Elemental::Primitive	base Elemental::Primitive (SPEC 0xe0); ctor zeroes fields and inits a CRITICAL_SECTION at 0x10c (24 bytes); size is a minimum
 field	Adept::DecalSet	0xe0	int	field_e0	zeroed in ctor; compared to 0 in a method
@@ -158,7 +56,6 @@ field	Elemental::TextPrimitive	0x144	float	field_144	set to 720.0 in ctor (defau
 field	Elemental::TextPrimitive	0x148	float	field_148	set to 1280.0 in ctor (default height)
 field	Elemental::TextPrimitive	0x24c	uint	field_24c	copied from param+0x21c in a method
 
-struct	PixelStorm::LayerInstance	0xe0	Elemental::Primitive	no own fields found in ctor or methods (vftable only); size is the base size (minimum)
 
 struct	sr::SegmentSet	0x100	Elemental::Primitive	base Elemental::Primitive (SPEC 0xe0); ctor zeroes fields; size is a minimum (last field 0xfc)
 field	sr::SegmentSet	0xe0	int	field_e0	zeroed in ctor
@@ -168,3 +65,199 @@ field	sr::SegmentSet	0xf0	void*	field_f0	freed with Mem_FreeOrRelease when non-n
 field	sr::SegmentSet	0xf4	int	field_f4	zeroed in ctor
 field	sr::SegmentSet	0xf8	void*	field_f8	freed with Mem_FreeOrRelease when non-null; zeroed in ctor
 field	sr::SegmentSet	0xfc	int	field_fc	zeroed in ctor
+# --- redo pass (field_usage fix) ---
+struct	PixelStorm::LayerInstance	0x11c	Elemental::Primitive	base Elemental::Primitive at 0x00 (size 0xe0); no hidden ctor found; ctor 006b8da0 zeroes 0xe4; the 0xf0..0x118 block is stored by the layer refresh method (Shadowrun_exe_0020.c); size is a minimum (last field 0x118)
+field	PixelStorm::LayerInstance	0xe0	uint	field_e0	stored from a method argument (param_3)
+field	PixelStorm::LayerInstance	0xe4	uint	field_e4	zeroed in ctor 006b8da0
+field	PixelStorm::LayerInstance	0xec	void*	field_ec	array pointer; reallocated in the refresh method with count at 0xf0
+field	PixelStorm::LayerInstance	0xf0	uint	field_f0	array length for the pointer at 0xec (compared with a sub-object count at +0x10)
+field	PixelStorm::LayerInstance	0xf4	void*	field_f4	array pointer; reallocated in the refresh method with count at 0xf8
+field	PixelStorm::LayerInstance	0xf8	uint	field_f8	array length for the pointer at 0xf4
+field	PixelStorm::LayerInstance	0xfc	uint	field_fc	stored from a sub-object value in the refresh method
+field	PixelStorm::LayerInstance	0x100	uint	field_100	stored from a sub-object value in the refresh method
+field	PixelStorm::LayerInstance	0x104	uint	field_104	set to global constant DAT_01268d14 in one method
+field	PixelStorm::LayerInstance	0x108	uint	field_108	stored from a sub-object value in the refresh method
+field	PixelStorm::LayerInstance	0x10c	uint	field_10c	stored from a sub-object value in the refresh method
+field	PixelStorm::LayerInstance	0x110	uint	field_110	stored from a sub-object value in the refresh method
+field	PixelStorm::LayerInstance	0x114	uint	field_114	stored from a sub-object value in the refresh method
+field	PixelStorm::LayerInstance	0x118	uint	field_118	stored from a sub-object value in the refresh method
+struct	sr::FlyGhost	0x3a5	Elemental::Ghost	base size 0x4 is a placeholder (Elemental::Ghost has no proven layout); ctor 007c0b60 (ctor_index real_class sr::FlyGhost, filed as DirectX::JoystickAxisBinding::ctor_dtor) builds 6 embedded DeviceAxisBinding objects (0x8c-0x12c, 0x20 apart) and 10 embedded switch bindings (0x14c-0x368, 0x3c apart); size is a minimum (last field 0x3a4)
+field	sr::FlyGhost	0x04	byte	field_04	tested == 0 in one method
+field	sr::FlyGhost	0x08	float	field_08	scalar in motion update; written with -(f08)*f0c into 0x28
+field	sr::FlyGhost	0x0c	float	field_0c	scalar, multiplied into 0x28
+field	sr::FlyGhost	0x10	float	field_10	scalar, divides a speed term
+field	sr::FlyGhost	0x14	float	field_14	vector/state component; copied to 0x34 and back in 2 methods
+field	sr::FlyGhost	0x18	float	field_18	vector/state component; copied to 0x38 and back
+field	sr::FlyGhost	0x1c	float	field_1c	vector/state component; copied to 0x3c and back
+field	sr::FlyGhost	0x20	float	field_20	vector/state component; copied to 0x40 and back
+field	sr::FlyGhost	0x24	float	field_24	vector/state component; copied to 0x44 and back
+field	sr::FlyGhost	0x28	float	field_28	vector/state component; copied to 0x48 and back; also used in 0x74..0x7c terms
+field	sr::FlyGhost	0x2c	float	field_2c	zeroed or set in a method
+field	sr::FlyGhost	0x30	float	field_30	scaled by 1.5 in a method
+field	sr::FlyGhost	0x34	float	field_34	copy of 0x14 (previous state)
+field	sr::FlyGhost	0x38	float	field_38	copy of 0x18 (previous state)
+field	sr::FlyGhost	0x3c	float	field_3c	copy of 0x1c (previous state)
+field	sr::FlyGhost	0x40	float	field_40	copy of 0x20 (previous state)
+field	sr::FlyGhost	0x44	float	field_44	copy of 0x24 (previous state)
+field	sr::FlyGhost	0x48	float	field_48	copy of 0x28 (previous state)
+field	sr::FlyGhost	0x50	float	field_50	3x4 matrix/vector term, rotated in a method (0x50..0x7c)
+field	sr::FlyGhost	0x54	float	field_54	matrix/vector term (0x50..0x7c)
+field	sr::FlyGhost	0x58	float	field_58	matrix/vector term (0x50..0x7c)
+field	sr::FlyGhost	0x5c	float	field_5c	matrix/vector term (0x50..0x7c)
+field	sr::FlyGhost	0x60	float	field_60	matrix/vector term (0x50..0x7c)
+field	sr::FlyGhost	0x64	float	field_64	matrix/vector term (0x50..0x7c)
+field	sr::FlyGhost	0x68	float	field_68	matrix/vector term (0x50..0x7c)
+field	sr::FlyGhost	0x6c	float	field_6c	matrix/vector term (0x50..0x7c)
+field	sr::FlyGhost	0x70	float	field_70	matrix/vector term (0x50..0x7c)
+field	sr::FlyGhost	0x74	float	field_74	matrix/vector term (0x50..0x7c), assigned from 0x20 in one method
+field	sr::FlyGhost	0x78	float	field_78	matrix/vector term (0x50..0x7c), assigned from 0x24 in one method
+field	sr::FlyGhost	0x7c	float	field_7c	matrix/vector term (0x50..0x7c), assigned from 0x28 in one method
+field	sr::FlyGhost	0x80	int	field_80	zeroed in ctor
+field	sr::FlyGhost	0x84	float	field_84	angle-like value, converted by 100*pi/180 in a method
+field	sr::FlyGhost	0x88	byte	field_88	toggled (xor 1) in two methods
+field	sr::FlyGhost	0x89	byte	field_89	toggled in one method
+field	sr::FlyGhost	0x8a	byte	field_8a	tested != 0 in one method
+field	sr::FlyGhost	0x8b	byte	field_8b	1 in ctor; tested != 0 in one method
+field	sr::FlyGhost	0x8c	void*	binding_8c	embedded DeviceAxisBinding "TransY" (vptr at +0 set in ctor; vfunc +0x8 called in a method); NOT a pointer
+field	sr::FlyGhost	0x90	void*	field_90	+4 inside binding_8c (uncovered offset, not decoded)
+field	sr::FlyGhost	0xac	void*	binding_ac	embedded DeviceAxisBinding "TransX" (vptr at +0); vfunc +0x8 called in a method
+field	sr::FlyGhost	0xb0	void*	field_b0	+4 inside binding_ac (uncovered offset, not decoded)
+field	sr::FlyGhost	0xcc	void*	binding_cc	embedded DeviceAxisBinding "Pitch" (vptr at +0); vfunc +0x8 called in a method
+field	sr::FlyGhost	0xd0	void*	field_d0	+4 inside binding_cc (uncovered offset, not decoded)
+field	sr::FlyGhost	0xec	void*	binding_ec	embedded DeviceAxisBinding (name from DAT_00f4b79c, vptr at +0); vfunc +0x8 called in a method
+field	sr::FlyGhost	0xf0	void*	field_f0	+4 inside binding_ec (uncovered offset, not decoded)
+field	sr::FlyGhost	0x10c	void*	binding_10c	embedded DeviceAxisBinding "Left Trigger" (vptr at +0); vfunc +0x8 called in a method
+field	sr::FlyGhost	0x110	void*	field_110	+4 inside binding_10c; refcounted pointer (InterlockedDecrement at ptr-4) in dtor 007c10e0
+field	sr::FlyGhost	0x12c	void*	binding_12c	embedded DeviceAxisBinding "Right Trigger" (vptr at +0); vfunc +0x8 called in a method
+field	sr::FlyGhost	0x130	void*	field_130	+4 inside binding_12c; refcounted pointer (InterlockedDecrement at ptr-4) in dtor 007c10e0
+field	sr::FlyGhost	0x14c	void*	binding_14c	embedded JoystickSwitchBinding "Throttle up" (vptr at +0); vfunc +0xc called in a method
+field	sr::FlyGhost	0x188	void*	binding_188	embedded JoystickSwitchBinding "Throttle down" (vptr at +0); vfunc +0xc called in a method
+field	sr::FlyGhost	0x1c4	void*	binding_1c4	embedded JoystickSwitchBinding "Reset" (vptr at +0); vfunc +0xc called in a method
+field	sr::FlyGhost	0x200	void*	binding_200	embedded JoystickSwitchBinding (vptr at +0); vfunc +0xc called in a method
+field	sr::FlyGhost	0x23c	void*	binding_23c	embedded JoystickSwitchBinding (vptr at +0, set in dtor 007c10e0)
+field	sr::FlyGhost	0x278	void*	binding_278	embedded JoystickSwitchBinding (vptr at +0, set in dtor 007c10e0)
+field	sr::FlyGhost	0x2b4	void*	binding_2b4	embedded JoystickSwitchBinding (vptr at +0, set in dtor 007c10e0)
+field	sr::FlyGhost	0x2f0	void*	binding_2f0	embedded JoystickSwitchBinding (vptr at +0, set in dtor 007c10e0)
+field	sr::FlyGhost	0x32c	void*	binding_32c	embedded JoystickSwitchBinding (vptr at +0, set in dtor 007c10e0)
+field	sr::FlyGhost	0x368	void*	binding_368	embedded DeviceBinding (vptr at +0); vfunc +0xc called in a method
+field	sr::FlyGhost	0x3a4	byte	field_3a4	tested == 0 in one method (just past the last binding)
+struct	sr::srLightManager	0x330	Elemental::LightManager	base SPEC size 0x04 (upper bound, base layout unknown); ctor 0070acf0 (misfiled as std::bad_alloc::ctor_dtor) initialises 0x04-0x2c4 and the critical sections at 0x218/0x234/0x250/0x26c; size is a minimum (last field 0x32c)
+field	sr::srLightManager	0x04	int	field_04	getter returns it; zeroed in ctor; compared to 0 in 2 methods
+field	sr::srLightManager	0x08	int	field_08	zeroed in ctor; state value, compared to 8 in a method
+field	sr::srLightManager	0x0c	int	field_0c	zeroed in ctor; getter returns it
+field	sr::srLightManager	0x10	int	field_10	zeroed in ctor; mode value, compared to 1 and 2
+field	sr::srLightManager	0x30	int	field_30	zeroed in ctor; set from a computed value
+field	sr::srLightManager	0x34	int	field_34	zeroed in ctor; set to 1 in a method
+field	sr::srLightManager	0x38	int	field_38	zeroed in ctor; count, loop bound (0 < n)
+field	sr::srLightManager	0x3c	int	field_3c	zeroed in ctor
+field	sr::srLightManager	0x40	void*	field_40	zeroed in ctor; freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x44	uint	field_44	zeroed in ctor
+field	sr::srLightManager	0x48	uint	field_48	zeroed in ctor
+field	sr::srLightManager	0x4c	uint	field_4c	zeroed in ctor
+field	sr::srLightManager	0x50	void*	field_50	zeroed in ctor; read in a method
+field	sr::srLightManager	0x54	uint	field_54	zeroed in ctor
+field	sr::srLightManager	0x58	void*	field_58	zeroed in ctor; vfunc 0x1c called when non-null
+field	sr::srLightManager	0x5c	int	field_5c	index/offset added to a byte-array base; byte flags at that index
+field	sr::srLightManager	0x60	int	field_60	zeroed in ctor
+field	sr::srLightManager	0x70	uint	field_70	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x74	uint	field_74	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x78	uint	field_78	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x7c	uint	field_7c	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x80	uint	field_80	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x84	uint	field_84	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x88	uint	field_88	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x8c	uint	field_8c	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x90	uint	field_90	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x94	uint	field_94	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x98	uint	field_98	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x9c	uint	field_9c	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0xa0	uint	field_a0	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0xa4	uint	field_a4	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0xa8	uint	field_a8	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0xac	uint	field_ac	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0xb4	uint	field_b4	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0xb8	uint	field_b8	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0xbc	uint	field_bc	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0xc0	uint	field_c0	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0xc8	int	field_c8	set from DAT_01277b08 in a method; zeroed/set in ctor
+field	sr::srLightManager	0xcc	int	field_cc	set from DAT_01277b0c in a method; zeroed/set in ctor
+field	sr::srLightManager	0xd0	Handle	hField_d0	handle checked against g_HandleTable_check (generation)
+field	sr::srLightManager	0xd4	uint	field_d4	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0xd8	uint	field_d8	compared with a uVar in a method
+field	sr::srLightManager	0xdc	void*	field_dc	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0xe0	uint	field_e0	compared with a uVar in a method
+field	sr::srLightManager	0xe4	int	field_e4	zeroed in a method; compared to 0 in another
+field	sr::srLightManager	0xe8	uint	field_e8	count; compared with param+1 in a method
+field	sr::srLightManager	0xec	void*	field_ec	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0xf0	uint	field_f0	compared with a uVar in a method
+field	sr::srLightManager	0xf4	uint	field_f4	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0xf8	Handle	hField_f8	handle checked against g_HandleTable_check
+field	sr::srLightManager	0xfc	uint	field_fc	count compared to 2; copied into a record
+field	sr::srLightManager	0x100	byte	byte_100	bool flag (!= 0 tested); set to 1 in methods
+field	sr::srLightManager	0x104	void*	field_104	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x108	uint	field_108	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x10c	void*	records_10c	array of 0xf0-byte records (stride 0xf0, field 0x94 in record set to -1)
+field	sr::srLightManager	0x110	uint	field_110	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x114	void*	field_114	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x118	uint	field_118	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x11c	uint	field_11c	set to a uint value in a method; -1 means unset
+field	sr::srLightManager	0x120	int	field_120	record count for the 0xf0 array at 0x10c (0 < n loop)
+field	sr::srLightManager	0x124	int	field_124	counter, decremented / incremented in methods
+field	sr::srLightManager	0x128	uint	field_128	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x12c	uint	field_12c	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x130	void*	field_130	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x134	uint	field_134	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x138	byte	byte_138	set to 1 in methods
+field	sr::srLightManager	0x13c	void*	field_13c	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x140	uint	field_140	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x144	void*	field_144	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x148	uint	field_148	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x14c	void*	field_14c	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x150	uint	field_150	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x1d8	void*	field_1d8	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x1dc	int	field_1dc	referenced in the list; type from usage unknown
+field	sr::srLightManager	0x1e0	int	field_1e0	zeroed in a method; compared with 0x1e4
+field	sr::srLightManager	0x1e4	int	field_1e4	zeroed in a method; compared with 0
+field	sr::srLightManager	0x1e8	int	field_1e8	zeroed in a method
+field	sr::srLightManager	0x268	int	field_268	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x288	int	field_288	set to 10 in a method
+field	sr::srLightManager	0x28c	int	field_28c	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x290	float	field_290	set from a double constant in a method
+field	sr::srLightManager	0x298	void*	field_298	freed, then zeroed; List_EraseRange2 owner
+field	sr::srLightManager	0x29c	int	field_29c	zeroed in a method
+field	sr::srLightManager	0x2a0	int	field_2a0	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x2a4	int	field_2a4	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x2a8	void*	field_2a8	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x2ac	int	field_2ac	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x2b0	void*	array_2b0	uint array indexed by (handle & 0xffff); freed when non-null
+field	sr::srLightManager	0x2b4	int	field_2b4	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x2b8	uint	field_2b8	index set to handle & 0xffff
+field	sr::srLightManager	0x2bc	int	field_2bc	counter, incremented
+field	sr::srLightManager	0x2c0	byte	byte_2c0	bool; tested with -1 < uVar1 in a method
+field	sr::srLightManager	0x2c4	int	field_2c4	copied from 0x2c8 or zeroed
+field	sr::srLightManager	0x2c8	int	field_2c8	set from a parameter
+field	sr::srLightManager	0x2cc	int	field_2cc	set from a parameter or zeroed
+field	sr::srLightManager	0x2d0	int	field_2d0	count; loop bound
+field	sr::srLightManager	0x2d4	int	field_2d4	high-water index, raised in a method
+field	sr::srLightManager	0x2d8	void*	array_2d8	int array indexed by index (returned element)
+field	sr::srLightManager	0x2dc	uint	field_2dc	compared with 0x2d4
+field	sr::srLightManager	0x2e0	int	field_2e0	count; loop bound
+field	sr::srLightManager	0x2e4	uint	field_2e4	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x2e8	void*	array_2e8	int array indexed by parameter (returned element)
+field	sr::srLightManager	0x2ec	void*	field_2ec	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x2f0	int	field_2f0	getter returns it
+field	sr::srLightManager	0x2f4	uint	field_2f4	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x2f8	void*	array_2f8	int array indexed by parameter (returned element)
+field	sr::srLightManager	0x2fc	uint	field_2fc	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x300	int	field_300	getter returns it
+field	sr::srLightManager	0x304	uint	field_304	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x308	void*	field_308	freed with Mem_FreeOrRelease when non-null
+field	sr::srLightManager	0x30c	uint	field_30c	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x310	int	field_310	count; loop bound
+field	sr::srLightManager	0x314	uint	field_314	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x318	void*	array_318	int array indexed by parameter (returned element)
+field	sr::srLightManager	0x31c	int	field_31c	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x320	int	field_320	count; loop bound
+field	sr::srLightManager	0x324	int	field_324	referenced by misfiled ctor 0070acf0 (not decoded)
+field	sr::srLightManager	0x328	void*	array_328	int array indexed by parameter (returned element)
+field	sr::srLightManager	0x32c	int	field_32c	referenced in the list; type from usage unknown

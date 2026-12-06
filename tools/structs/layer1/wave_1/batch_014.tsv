@@ -4,20 +4,6 @@
 struct	Anim::BlenderNodeBase	0x08	Connect::NodeLite	no own fields found in 9 methods / ctor_dtor (004b47e0, 004b4840); size is the base size, minimum
 struct	sr::ComboSlot	0x18	Connect::NodeLite	size is a minimum, covers field at 0x14; base size 0x08 from list
 field	sr::ComboSlot	0x14	void*	field_14	object with vfunc +0x10 called in ctor_dtor (008c00c0); written in vf01
-struct	sr::DSManager	0x358	DSManagerInterface	size is a minimum, covers double at 0x350; base has no spec, base size 0x04 guessed from lowest own offset (0x04); no ctor found under this name (vftable written in Netlib::KeyPair ctor_dtor 006f25e0)
-field	sr::DSManager	0x04	void*	field_04	pointer used as base of a wide-string buffer (GAMERTAGS path in vf00)
-field	sr::DSManager	0x0c	void*	field_0c	array of wchar* (USERDATA path, vf00)
-field	sr::DSManager	0x10	int	count_10	loop count for array at 0x0c (vf00)
-field	sr::DSManager	0x14	int	field_14	passed to swprintf-style call (vf00)
-field	sr::DSManager	0x4c	uint	counter_4c	incremented in one method
-field	sr::DSManager	0x248	void*	field_248	array of wchar* (wcsnlen loop, one method)
-field	sr::DSManager	0x24c	int	count_24c	loop count for array at 0x248 / 0x250
-field	sr::DSManager	0x250	void*	field_250	array of WString* (WString_Assign loop)
-field	sr::DSManager	0x320	int	field_320	switch selector (state)
-field	sr::DSManager	0x324	int	field_324	mode, set to 0xc in one method, then switched on
-field	sr::DSManager	0x340	double	field_340	time value, tested against 0.0 then set
-field	sr::DSManager	0x348	double	field_348	time value, compared with 0x350 against 120.0
-field	sr::DSManager	0x350	double	field_350	copy of 0x348 (set from it in one method)
 struct	ThreadsafeDice	0x5ec	Dice	no own fields found; the critical section at 0x5d4 is owned by Dice (Dice spec); ctor_dtor is Dice::ctor_dtor (00bc4470 / 00bc44f0); size is the base size, minimum
 struct	PC::DXController	0x70	DirectX::Controller	base size 0x14 from list; size is a minimum, covers field_6c at 0x6c
 field	PC::DXController	0x18	void*	field_18	object, released via vfunc +0x08 in dtor (00676480); zeroed in ctor (006763f0)
@@ -67,3 +53,45 @@ field	DirectX::StaticVB	0x08	uint	field_08	set to 1 in both ctors (00538ad0, 005
 field	DirectX::StaticVB	0x0c	ushort	count_0c	ctor param; vfunc byte size is count * stride
 field	DirectX::StaticVB	0x0e	ushort	field_0e	zeroed in ctor
 field	DirectX::StaticVB	0x10	byte	stride	ctor byte param; multiplied with count at 0x0c
+# --- redo pass (field_usage fix) ---
+struct	sr::DSManager	0x370	DSManagerInterface	base DSManagerInterface (no spec; base size guessed 0x04); vftable of sr::DSManager stored at 0x00 by ctor 006f25e0 (filed under Netlib::KeyPair::ctor_dtor); size 0x370 = end of that ctor writes (0x36c last); CRITICAL_SECTION at 0x18
+field	sr::DSManager	0x04	void*	field_04	pointer used as base of a wide-string buffer (GAMERTAGS path in vf00)
+field	sr::DSManager	0x8	uint	field_08	zeroed in ctor 006f25e0
+field	sr::DSManager	0x0c	void*	field_0c	array of wchar* (USERDATA path, vf00)
+field	sr::DSManager	0x10	int	count_10	loop count for array at 0x0c (vf00)
+field	sr::DSManager	0x14	int	field_14	passed to swprintf-style call (vf00)
+field	sr::DSManager	0x18	byte[0x18]	cs_18	CRITICAL_SECTION, InitializeCriticalSection(this+0x18) in ctor 006f25e0
+field	sr::DSManager	0x30	uint	field_30	zeroed in ctor
+field	sr::DSManager	0x38	uint	field_38	zeroed in ctor
+field	sr::DSManager	0x40	byte	field_40	zeroed in ctor
+field	sr::DSManager	0x4c	uint	counter_4c	incremented in one method
+field	sr::DSManager	0x50	uint	field_50	zeroed in ctor
+field	sr::DSManager	0x54	uint	field_54	zeroed in ctor
+field	sr::DSManager	0xac	void*	field_ac	vftable of an embedded object, stored in ctor
+field	sr::DSManager	0xb0	byte	field_b0	zeroed in ctor
+field	sr::DSManager	0xf0	byte	field_f0	set 1 in ctor
+field	sr::DSManager	0xfa	byte	field_fa	set 1 in ctor
+field	sr::DSManager	0x10c	uint	field_10c	zeroed in ctor
+field	sr::DSManager	0x110	uint	field_110	zeroed in ctor
+field	sr::DSManager	0x114	uint	field_114	zeroed in ctor
+field	sr::DSManager	0x11c	uint	field_11c	zeroed in ctor
+field	sr::DSManager	0x120	uint	field_120	zeroed in ctor
+field	sr::DSManager	0x248	void*	field_248	array of wchar* (wcsnlen loop, one method)
+field	sr::DSManager	0x24c	int	count_24c	loop count for array at 0x248 / 0x250
+field	sr::DSManager	0x250	void*	field_250	array of WString* (WString_Assign loop)
+field	sr::DSManager	0x254	uint	field_254	zeroed in ctor
+field	sr::DSManager	0x320	int	field_320	switch selector (state)
+field	sr::DSManager	0x324	int	field_324	mode, set to 0xc in one method, then switched on; set to 8 in ctor 006f25e0
+field	sr::DSManager	0x328	byte	field_328	zeroed in ctor
+field	sr::DSManager	0x32c	byte	field_32c	zeroed in ctor
+field	sr::DSManager	0x330	uint	field_330	zeroed in ctor
+field	sr::DSManager	0x338	uint	field_338	zeroed in ctor
+field	sr::DSManager	0x340	double	field_340	time value, tested against 0.0 then set
+field	sr::DSManager	0x348	double	field_348	time value, compared with 0x350 against 120.0
+field	sr::DSManager	0x350	double	field_350	copy of 0x348 (set from it in one method)
+field	sr::DSManager	0x358	double	field_358	zeroed (8 bytes) in ctor
+field	sr::DSManager	0x368	byte	field_368	set 1 in one method; set 1 in ctor
+field	sr::DSManager	0x369	byte	field_369	zero-checked in one method; zeroed in ctor
+field	sr::DSManager	0x36a	byte	field_36a	set 1 in one method; zeroed in ctor
+field	sr::DSManager	0x36b	byte	field_36b	zero-checked in one method; zeroed in ctor
+field	sr::DSManager	0x36c	byte	field_36c	set 1 in one method; zeroed in ctor

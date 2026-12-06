@@ -20,21 +20,51 @@ field	Adept::PlayerIdentifier	0x1f8	void*	field_1f8	null-checked
 field	Adept::PlayerIdentifier	0x2b8	void*	field_2b8	list head compared in loop
 field	Adept::PlayerIdentifier	0x2f0	int	field_2f0	used as index into a byte table
 field	Adept::PlayerIdentifier	0x300	int	field_300	used as index into a byte table
-struct	Netlib::DyconetConnectionIdentifier	0x178	Netlib::Moniker	second base Netlib::Nonce at 0x48 (64-bit value 0x48/0x4c, 0x80000000 = unset); own fields from 0x50; size is a minimum
+struct	Netlib::DyconetIdentifier	0x50	Netlib::Moniker	no own fields seen; second base Netlib::Nonce at 0x48 (64-bit value 0x48/0x4c); no ctor in function index, size is the base size only
+struct	sr::srOutboundMessageNotifier	0x09	Netlib::OutboundMessageNotifier	base spec and ctor not found; size is a minimum; only own-field evidence is byte 0x08
+field	sr::srOutboundMessageNotifier	0x08	byte	byte_08	set to 1 in vf00 (0071e510); may belong to base, base size unknown
+struct	Netlib::DyconetHiveTransaction	0xf0	Netlib::Transaction	no own fields seen; size is the base size (minimum)
+struct	Netlib::InitializeDyconetHiveTransaction	0xf0	Netlib::Transaction	no own fields seen; size is the base size (minimum)
+struct	PCNetwork::PartyUser	0x152	Netlib::User	own fields from 0x13c; size is a minimum
+field	PCNetwork::PartyUser	0x14c	void*	field_14c	set to a global object in ctor 006a14c0; object has +0x68 state and +0xe04 flag
+field	PCNetwork::PartyUser	0x150	bool	field_150	set from a compare in ctor 006a14c0; voice registration tested in dtor
+field	PCNetwork::PartyUser	0x151	bool	field_151	zeroed in ctor 006a14c0; tested in dtor 006a1370
+# --- redo pass (field_usage fix) ---
+struct	Netlib::DyconetConnectionIdentifier	0xf64	Netlib::Moniker	second base Netlib::Nonce at 0x48 (64-bit value 0x48/0x4c, 0x80000000 = unset); own fields from 0x50; size is a minimum (last field 0xf60)
+field	Netlib::DyconetConnectionIdentifier	0x50	uint	field_50	copied from source (*puVar1) or zeroed in ctor
+field	Netlib::DyconetConnectionIdentifier	0x54	uint	field_54	0x80000000 unset sentinel in ctor, or copied from source
+field	Netlib::DyconetConnectionIdentifier	0x58	uint	field_58	zeroed in ctor or copied from param_4
 field	Netlib::DyconetConnectionIdentifier	0x5c	uint	field_5c	stored in ctor or method
 field	Netlib::DyconetConnectionIdentifier	0x60	uint	field_60	stored in ctor or method
 field	Netlib::DyconetConnectionIdentifier	0x64	uint	field_64	stored in ctor or method
+field	Netlib::DyconetConnectionIdentifier	0x68	void*	field_68	DyconetConnectionIndex vftable stored in one method; byte 1 written in another
+field	Netlib::DyconetConnectionIdentifier	0x78	void*	field_78	vftable stored (embedded object)
+field	Netlib::DyconetConnectionIdentifier	0x80	byte[8]	field_80	8 bytes copied from a global (DAT_0126deec+0x30)
+field	Netlib::DyconetConnectionIdentifier	0x88	byte	field_88	copied from source +0x88 or zeroed
+field	Netlib::DyconetConnectionIdentifier	0x90	void*	field_90	vftable stored (embedded object)
+field	Netlib::DyconetConnectionIdentifier	0x94	byte	field_94	zeroed in ctor
 field	Netlib::DyconetConnectionIdentifier	0xac	uint	field_ac	stored in ctor or method
 field	Netlib::DyconetConnectionIdentifier	0xc0	uint	field_c0	stored in ctor or method
 field	Netlib::DyconetConnectionIdentifier	0xc4	uint	field_c4	stored in ctor or method
 field	Netlib::DyconetConnectionIdentifier	0xc8	uint	field_c8	stored in ctor or method
+field	Netlib::DyconetConnectionIdentifier	0xd8	uint	field_d8	zeroed in ctor
+field	Netlib::DyconetConnectionIdentifier	0xdc	uint	field_dc	0x80000000 in ctor
+field	Netlib::DyconetConnectionIdentifier	0xe0	byte	field_e0	zeroed in ctor
+field	Netlib::DyconetConnectionIdentifier	0xe1	byte	field_e1	copied from source +0xe1 or zeroed
 field	Netlib::DyconetConnectionIdentifier	0xf4	uint	field_f4	stored in ctor or method
 field	Netlib::DyconetConnectionIdentifier	0xf8	uint	field_f8	stored in ctor or method
 field	Netlib::DyconetConnectionIdentifier	0xfc	uint	field_fc	stored in ctor or method
 field	Netlib::DyconetConnectionIdentifier	0x170	int	field_170	compared with 0 and 499 in one method
 field	Netlib::DyconetConnectionIdentifier	0x174	int	field_174	stored in one method
-struct	Netlib::DyconetIdentifier	0x50	Netlib::Moniker	no own fields seen; second base Netlib::Nonce at 0x48 (64-bit value 0x48/0x4c); no ctor in function index, size is the base size only
-struct	Netlib::UserIdentifier	0x2014	Netlib::Moniker	second base Netlib::Nonce at 0x48 (64-bit value 0x48/0x4c); many ctor-initialised fields 0x50-0x2010 (0x80000000 and 0 sentinels); size is a minimum
+field	Netlib::DyconetConnectionIdentifier	0x1c6	byte	field_1c6	set 1 in one method
+field	Netlib::DyconetConnectionIdentifier	0x1e8	byte	field_1e8	zero-checked in one method
+field	Netlib::DyconetConnectionIdentifier	0x6f8	uint	field_6f8	passed as 4-byte argument in one method
+field	Netlib::DyconetConnectionIdentifier	0x718	uint	field_718	passed as 4-byte argument of a virtual call (vfunc 0x70) in one method
+field	Netlib::DyconetConnectionIdentifier	0xadc	byte[8]	field_adc	8 bytes copied in one method
+field	Netlib::DyconetConnectionIdentifier	0xae4	ushort	field_ae4	2 bytes copied in one method
+field	Netlib::DyconetConnectionIdentifier	0xaf8	byte	field_af8	zero-checked in one method
+field	Netlib::DyconetConnectionIdentifier	0xf60	int	field_f60	compared with 0 and 1 in one method; last field, size is a minimum
+struct	Netlib::UserIdentifier	0x2098	Netlib::Moniker	second base Netlib::Nonce at 0x48 (64-bit value 0x48/0x4c); ctor-initialised fields 0x50-0x2094 (0x80000000 and 0 sentinels); size is a minimum (last field 0x2094); misfiled ctor 0067cda0 (real class Netlib::KeyPair) not used for this class; no method renames (no obvious purpose)
 field	Netlib::UserIdentifier	0x50	uint	field_50	stored in ctor
 field	Netlib::UserIdentifier	0x54	uint	field_54	stored in ctor
 field	Netlib::UserIdentifier	0x58	uint	field_58	stored in ctor
@@ -87,10 +117,14 @@ field	Netlib::UserIdentifier	0x11c	uint	field_11c	flag word: & 0xffff7000 | 0x70
 field	Netlib::UserIdentifier	0x120	uint	field_120	stored in ctor
 field	Netlib::UserIdentifier	0x124	uint	field_124	stored in ctor
 field	Netlib::UserIdentifier	0x128	uint	field_128	flag word: & 0xffff7000 | 0x7000
+field	Netlib::UserIdentifier	0x12c	byte	field_12c	set 0 in one method
 field	Netlib::UserIdentifier	0x130	int	field_130	int in one method
 field	Netlib::UserIdentifier	0x134	int	field_134	int in one method
 field	Netlib::UserIdentifier	0x138	int	field_138	int in one method
+field	Netlib::UserIdentifier	0x13c	void*	field_13c	KeyPair vftable stored in one method (embedded object or pointer); byte 0 written in another
 field	Netlib::UserIdentifier	0x140	int	field_140	int in one method
+field	Netlib::UserIdentifier	0x144	void*	field_144	NetworkAddress vftable stored in one method; byte 0 written in another
+field	Netlib::UserIdentifier	0x148	byte	field_148	set 0 in one method
 field	Netlib::UserIdentifier	0x150	uint	field_150	stored in ctor
 field	Netlib::UserIdentifier	0x154	uint	field_154	stored in ctor
 field	Netlib::UserIdentifier	0x160	uint	field_160	stored in ctor
@@ -99,16 +133,24 @@ field	Netlib::UserIdentifier	0x168	uint	field_168	stored in ctor
 field	Netlib::UserIdentifier	0x16c	uint	field_16c	stored in ctor
 field	Netlib::UserIdentifier	0x170	int	field_170	int in one method
 field	Netlib::UserIdentifier	0x174	uint	field_174	stored in ctor
+field	Netlib::UserIdentifier	0x180	byte	field_180	set 1 in one method
+field	Netlib::UserIdentifier	0x188	byte	field_188	set 1 in one method; dword 0 written in another
+field	Netlib::UserIdentifier	0x18a	byte	field_18a	set 1 in one method
 field	Netlib::UserIdentifier	0x198	uint	field_198	stored in ctor
+field	Netlib::UserIdentifier	0x19c	void*	field_19c	NetworkAddress vftable in one method; self pointer (this) in another
 field	Netlib::UserIdentifier	0x1a0	uint	field_1a0	stored in ctor
 field	Netlib::UserIdentifier	0x1b0	int	field_1b0	int in one method
 field	Netlib::UserIdentifier	0x1b4	uint	field_1b4	stored in ctor
 field	Netlib::UserIdentifier	0x1b8	uint	field_1b8	stored in ctor
 field	Netlib::UserIdentifier	0x1d4	int	field_1d4	int in one method
 field	Netlib::UserIdentifier	0x1d8	uint	field_1d8	stored in ctor
+field	Netlib::UserIdentifier	0x1e0	void*	field_1e0	DyconetConnectionIdentifier vftable in one method; byte 1 written in another
 field	Netlib::UserIdentifier	0x1fc	uint	field_1fc	stored in ctor
 field	Netlib::UserIdentifier	0x204	uint	field_204	stored in ctor
 field	Netlib::UserIdentifier	0x208	uint	field_208	stored in ctor
+field	Netlib::UserIdentifier	0x20e	byte	field_20e	set 0 in one method
+field	Netlib::UserIdentifier	0x210	void*	field_210	NetworkAddress vftable in one method; byte 0 written in another
+field	Netlib::UserIdentifier	0x214	byte	field_214	set 0 in one method
 field	Netlib::UserIdentifier	0x228	uint	field_228	stored in ctor
 field	Netlib::UserIdentifier	0x22c	uint	field_22c	stored in ctor
 field	Netlib::UserIdentifier	0x248	uint	field_248	stored in ctor
@@ -117,6 +159,10 @@ field	Netlib::UserIdentifier	0x250	uint	field_250	stored in ctor
 field	Netlib::UserIdentifier	0x254	uint	field_254	stored in ctor
 field	Netlib::UserIdentifier	0x25c	uint	field_25c	stored in ctor
 field	Netlib::UserIdentifier	0x260	uint	field_260	stored in ctor
+field	Netlib::UserIdentifier	0x278	byte	field_278	set 0 in one method
+field	Netlib::UserIdentifier	0x27c	void*	field_27c	KeyPair vftable stored in one method
+field	Netlib::UserIdentifier	0x280	void*	field_280	vftable stored in one method; byte 0 written in another
+field	Netlib::UserIdentifier	0x284	byte	field_284	set 0 in one method
 field	Netlib::UserIdentifier	0x298	uint	field_298	stored in ctor
 field	Netlib::UserIdentifier	0x2a8	uint	field_2a8	stored in ctor
 field	Netlib::UserIdentifier	0x2ac	uint	field_2ac	stored in ctor
@@ -127,12 +173,14 @@ field	Netlib::UserIdentifier	0x2c0	uint	field_2c0	stored in ctor
 field	Netlib::UserIdentifier	0x2c8	uint	field_2c8	stored in ctor
 field	Netlib::UserIdentifier	0x2cc	uint	field_2cc	stored in ctor
 field	Netlib::UserIdentifier	0x2d0	int	field_2d0	int in one method
+field	Netlib::UserIdentifier	0x2d4	byte	field_2d4	set 0 or 1 in one method
 field	Netlib::UserIdentifier	0x2dc	int	field_2dc	int in one method
 field	Netlib::UserIdentifier	0x2e0	int	field_2e0	int in one method
 field	Netlib::UserIdentifier	0x2e4	int	field_2e4	int in one method
 field	Netlib::UserIdentifier	0x2e8	int	field_2e8	int in one method
 field	Netlib::UserIdentifier	0x2ec	uint	field_2ec	stored in ctor
 field	Netlib::UserIdentifier	0x2f0	uint	field_2f0	stored in ctor
+field	Netlib::UserIdentifier	0x2f4	byte	field_2f4	set 0 in one method
 field	Netlib::UserIdentifier	0x318	uint	field_318	stored in ctor
 field	Netlib::UserIdentifier	0x31c	uint	field_31c	stored in ctor
 field	Netlib::UserIdentifier	0x320	uint	field_320	stored in ctor
@@ -153,12 +201,18 @@ field	Netlib::UserIdentifier	0x400	uint	field_400	stored in ctor
 field	Netlib::UserIdentifier	0x408	uint	field_408	stored in ctor
 field	Netlib::UserIdentifier	0x464	uint	field_464	stored in ctor
 field	Netlib::UserIdentifier	0x468	uint	field_468	stored in ctor
+field	Netlib::UserIdentifier	0x6cc	byte	field_6cc	zero-checked together with 0x6d6
+field	Netlib::UserIdentifier	0x6d6	byte	field_6d6	zero-checked together with 0x6cc
 field	Netlib::UserIdentifier	0x6f8	int	field_6f8	int in one method
+field	Netlib::UserIdentifier	0xca8	void*	field_ca8	pointer, dereferenced (+0xb08 read) in one method
+field	Netlib::UserIdentifier	0xd60	byte	field_d60	set 0 in one method
 field	Netlib::UserIdentifier	0xf60	int	field_f60	int in one method
 field	Netlib::UserIdentifier	0xf9c	void*	field_f9c	vector-like range (stride 0x58) or list head
 field	Netlib::UserIdentifier	0xfa0	void*	field_fa0	vector-like range (stride 0x58) or list head
 field	Netlib::UserIdentifier	0x1048	float	field_1048	float in one method
+field	Netlib::UserIdentifier	0x1081	byte	field_1081	checked together with Obj_GetFlagAF8 in one method
 field	Netlib::UserIdentifier	0x1084	float	field_1084	float, set from 0x1048 in one method
+field	Netlib::UserIdentifier	0x1128	byte	field_1128	zero-checked in one method
 field	Netlib::UserIdentifier	0x12b8	uint	field_12b8	stored in ctor
 field	Netlib::UserIdentifier	0x12bc	uint	field_12bc	stored in ctor
 field	Netlib::UserIdentifier	0x12c4	int	field_12c4	int in one method
@@ -180,18 +234,30 @@ field	Netlib::UserIdentifier	0x15e0	uint	field_15e0	stored in ctor
 field	Netlib::UserIdentifier	0x15e4	uint	field_15e4	stored in ctor
 field	Netlib::UserIdentifier	0x15e8	uint	field_15e8	stored in ctor
 field	Netlib::UserIdentifier	0x15ec	uint	field_15ec	stored in ctor
+field	Netlib::UserIdentifier	0x15fd	byte	field_15fd	set 1 in one method
 field	Netlib::UserIdentifier	0x1600	uint	field_1600	stored in ctor
 field	Netlib::UserIdentifier	0x1604	uint	field_1604	stored in ctor
+field	Netlib::UserIdentifier	0x1608	byte	field_1608	set 0 in one method
+field	Netlib::UserIdentifier	0x1614	byte	field_1614	set 0 in one method
 field	Netlib::UserIdentifier	0x1658	uint	field_1658	stored in ctor
 field	Netlib::UserIdentifier	0x165c	uint	field_165c	stored in ctor
 field	Netlib::UserIdentifier	0x2010	int	field_2010	int in one method
-struct	sr::srOutboundMessageNotifier	0x09	Netlib::OutboundMessageNotifier	base spec and ctor not found; size is a minimum; only own-field evidence is byte 0x08
-field	sr::srOutboundMessageNotifier	0x08	byte	byte_08	set to 1 in vf00 (0071e510); may belong to base, base size unknown
-struct	Netlib::DyconetHiveTransaction	0xf0	Netlib::Transaction	no own fields seen; size is the base size (minimum)
-struct	Netlib::InitializeDyconetHiveTransaction	0xf0	Netlib::Transaction	no own fields seen; size is the base size (minimum)
-struct	PCNetwork::GameUser	0x1f6	Netlib::User	own fields from 0x13c; size is a minimum
-field	PCNetwork::GameUser	0x1f5	bool	field_1f5	tested in ctor_dtor 0069b8a0 before VoiceMgr_UnregisterRemoteTalker
-struct	PCNetwork::PartyUser	0x152	Netlib::User	own fields from 0x13c; size is a minimum
-field	PCNetwork::PartyUser	0x14c	void*	field_14c	set to a global object in ctor 006a14c0; object has +0x68 state and +0xe04 flag
-field	PCNetwork::PartyUser	0x150	bool	field_150	set from a compare in ctor 006a14c0; voice registration tested in dtor
-field	PCNetwork::PartyUser	0x151	bool	field_151	zeroed in ctor 006a14c0; tested in dtor 006a1370
+field	Netlib::UserIdentifier	0x2094	void*	field_2094	pointer to a node, dereferenced in one method; last field, size is a minimum
+struct	PCNetwork::GameUser	0x248	Netlib::User	base Netlib::User at 0x00 (size 0x13c); ctor is filed under Netlib::Moniker::ctor_dtor 0069c830 (real class GameUser); embedded sub-objects with vftables at 0x148, 0x190, 0x1f8 (each 0x44 bytes); size is a minimum (last field 0x247)
+field	PCNetwork::GameUser	0x148	byte[0x44]	field_148	embedded TeamIdentifier-like block: vftable stored at 0x148, 16 dwords copied from ctor argument at 0x14c
+field	PCNetwork::GameUser	0x18c	int	field_18c	copied from ctor argument (+0x44)
+field	PCNetwork::GameUser	0x190	byte[0x44]	field_190	embedded RaceIdentifier-like block: vftable stored at 0x190, 16 dwords copied at 0x194
+field	PCNetwork::GameUser	0x1d4	int	field_1d4	copied from ctor argument (+0x44); int in one method
+field	PCNetwork::GameUser	0x1d8	int	field_1d8	copied from ctor argument; int in one method
+field	PCNetwork::GameUser	0x1dc	int	field_1dc	copied from ctor argument; int in one method
+field	PCNetwork::GameUser	0x1e0	void*	field_1e0	set to a global object address (&DAT_0193e520) in ctor
+field	PCNetwork::GameUser	0x1f0	byte	field_1f0	zeroed in ctor
+field	PCNetwork::GameUser	0x1f1	byte	field_1f1	copied from ctor argument
+field	PCNetwork::GameUser	0x1f2	byte	field_1f2	copied from ctor argument
+field	PCNetwork::GameUser	0x1f3	byte	field_1f3	copied from ctor argument
+field	PCNetwork::GameUser	0x1f4	byte	field_1f4	copied from *ctor argument
+field	PCNetwork::GameUser	0x1f5	bool	field_1f5	set in ctor from a comparison with the global game object; tested in ctor_dtor 0069b8a0 before VoiceMgr_UnregisterRemoteTalker
+field	PCNetwork::GameUser	0x1f6	byte	field_1f6	zeroed in ctor
+field	PCNetwork::GameUser	0x1f8	byte[0x44]	field_1f8	embedded DyconetConnectionIdentifier-like block: vftable stored at 0x1f8, 16 dwords copied at 0x1fc
+field	PCNetwork::GameUser	0x240	int	field_240	copied from ctor argument (+0x48)
+field	PCNetwork::GameUser	0x244	int	field_244	copied from ctor argument (+0x4c)

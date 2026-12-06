@@ -1,9 +1,6 @@
 # wave 1 batch 015 (10 classes). Layout from ctors/dtors and field_usage.py; base sizes from wave_0 batch_002 and wave_0p batch_003/004.
 # Only offsets >= the base size are listed. Base-region accesses (e.g. Texture 0x40-0x64, DInput 0x2c-0x40) belong to the base spec.
 struct	DirectX::DeviceValueBinding	0x08	DirectX::DeviceBinding	size is a minimum = base size; no own fields seen (vf00 only touches base vftable and field_04)
-struct	PC::DInput	0x5c	DirectX::GenericInput	size is a minimum, covers field at 0x58; no alloc seen in dtor; GenericInput base size 0x49, 0x49-0x4f padding/unknown
-field	PC::DInput	0x50	void*	hwnd	HWND: ClientToScreen target, compared with GetForegroundWindow result in a method
-field	PC::DInput	0x58	void*	field_58	object pointer released via vfunc +0x8 in dtor (guarded by non-null); non-null tested in a method
 struct	Elemental::RasterizerElemental	0x34	DirectX::Rasterizer	size is a minimum, covers field at 0x30; base Rasterizer size 0x24; ctor_dtor 0057efc0 zeroes 0x24-0x30
 field	Elemental::RasterizerElemental	0x24	Handle	field_24	handle, refcount released (InterlockedDecrement at entry+0xc, then vf07) in ctor and dtor; zeroed in ctor
 field	Elemental::RasterizerElemental	0x28	Handle	field_28	handle, same release pattern as 0x24; zeroed in ctor
@@ -28,3 +25,18 @@ struct	Elemental::Group	0x160	Elemental::Child	size is a minimum, covers field a
 field	Elemental::Group	0x154	void*	field_154	set from an allocation (std::bad_alloc::ctor_dtor result) in ctor
 field	Elemental::Group	0x158	uint	field_158	zeroed in ctor
 field	Elemental::Group	0x15c	int	field_15c	-1 in ctor (unset index)
+# --- redo pass (field_usage fix) ---
+struct	PC::DInput	0x92	DirectX::GenericInput	base size 0x49 (DirectX::GenericInput spec); ctor 00677760 (ctor_index real_class PC::DInput, filed as std::bad_alloc::ctor_dtor) stores its own vftable and the param_1..param_5 values; uncovered offsets 0x120-0x244 are NOT PC::DInput fields: they come from misnamed functions (Netlib_UpdateSkillEntry, Net_UpdateRollingRate, Overlapped_Init, ...), not typed; size is a minimum (last field 0x91)
+field	PC::DInput	0x50	void*	hwnd	HWND: ClientToScreen target, compared with GetForegroundWindow result in a method; param_1 stored in ctor
+field	PC::DInput	0x54	uint	field_54	param_2 stored in ctor
+field	PC::DInput	0x58	void*	field_58	IDirectInput8* out-param of DirectInput8Create in ctor; released via vfunc +0x8 in dtor (guarded by non-null); non-null tested in a method
+field	PC::DInput	0x5c	byte	field_5c	param_3 stored in ctor; tested in two methods
+field	PC::DInput	0x60	int	field_60	zeroed in ctor
+field	PC::DInput	0x64	int	field_64	zeroed in ctor
+field	PC::DInput	0x68	int	field_68	zeroed in ctor
+field	PC::DInput	0x6c	int	field_6c	zeroed in ctor
+field	PC::DInput	0x70	byte[8]	field_70	copied from 0x80 (clip rect) in ctor
+field	PC::DInput	0x78	byte[8]	field_78	copied from 0x88 (clip rect) in ctor
+field	PC::DInput	0x80	byte[0x10]	clip_rect_80	RECT written by GetClipCursor in ctor
+field	PC::DInput	0x90	byte	field_90	param_5 stored in ctor
+field	PC::DInput	0x91	byte	field_91	set to 1 in one method; tested in another
