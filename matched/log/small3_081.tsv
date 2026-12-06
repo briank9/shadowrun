@@ -1,0 +1,20 @@
+00753550	16.7	44	8	default	global test emitted as cmp [g],0 not mov ecx,[g]; push esi order differs
+0075a360	100.0	9	1	default	float return via fld; int test chain
+00778660	23.3	25	4	default	struct-by-value pair; original keeps field1 in esi, ours loads in ecx
+00787410	100.0	8	1	default	allocator Free template (slot 0x10)
+00797810	100.0	7	1	default	float vs double 0.05 compare
+007a9780	100.0	21	2	default	bool bit test; arg is unsigned (no and 0x1f, no movzx)
+007a97a0	100.0	0	1	default	same template
+007a97c0	100.0	0	1	default	same template
+007d0d10	100.0	21	1	default	guarded float store, helper call with no args
+007d54a0	18.8	47	6	default	arg address-taken for lookup; original keeps arg in esi and stores [esi+4]
+00867060	100.0	65	1	default	flag test then 2 float zero stores
+00867080	100.0	0	2	default	if (flag) truthiness test, not == true
+00988fba	11.8	88	7	default	scalar deleting dtor; original has mov edi,edi prologue and no vptr store, not matched
+00ac1820	100.0	8	2	default	virtual slot 0 thiscall(1) release at zero; 16-bit fields
+00b74c5f	48.4	19	8	default	if(type!=3) error else store; original shares one ret via jmp
+00b755d5	24.2	18	4	/O2 /Oy- /Gy	ebp frame needs /Oy-; arg pushed from memory directly, not via ecx; result merge differs
+00b76514	38.7	9	3	default	thiscall returns this; push [esi+4] from memory not reproduced (eax copy)
+00b7fbcb	20.0	11	1	/O1 /Gy	eax input + memset helper with edi size not reproduced (partial)
+00b7fca8	20.0	3	1	/O1 /Gy	same family as 00b7fbcb (tag 0xb, size 4), partial
+00b7fd7f	20.0	3	1	/O1 /Gy	same family as 00b7fbcb (tag 0x11, size 4), partial

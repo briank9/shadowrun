@@ -1,0 +1,3 @@
+004171a0	100.0	183	14	default	ctor; ptrs in non-polymorphic first base (vptr placed before it) fixed mov edx,4 scheduling
+0042c590	100.0	30	3	default	EH frame from scope-guard local (ctor g=0, dtor g=1); field copied to local first gives mov edx,[f] before arg load
+0042f8f0	100.0	20	1	default	XUI scene vf02 template (cf. 00439e20)

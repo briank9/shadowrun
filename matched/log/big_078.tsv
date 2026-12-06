@@ -1,0 +1,3 @@
+00444400	100.0	31	2	default	VS2005 sort_heap/pop_heap inlined; Ty copy ctor+dtor gives esp store to dead arg slot
+00478120	100.0	26	1	/MD	stdcall factory: class operator new throwing bad_alloc + nothrow ctor with refcounted string copy
+0047ac30	100.0	19	2	default	thiscall; scoped CS lock whose ctor calls Enter(c) before storing cs gives mov eax,[g]; push eax; mov edi,eax

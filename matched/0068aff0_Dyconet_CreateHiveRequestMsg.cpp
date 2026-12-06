@@ -1,3 +1,4 @@
+// STATUS: MATCH
 struct Handle { int a; int b; Handle(const Handle& o) : a(o.a), b(o.b) {} };
 struct Str { char* p; };
 void* Session_CreateWithRefs(Handle h, const Str& s1, const Str& s2, int a5, int a6);

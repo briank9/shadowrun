@@ -1,0 +1,20 @@
+004a6db0	100.0	35	4	/O2 /Oy- /Gy	volatile local this keeps frame + spill; /O2 /Oy- gives mov store
+004afad0	64.5	52	9	default	compare-two-ints: the second jne/je pair is inverted vs original; bool/unsigned/|| variants no better
+004b24f0	100.0	7	2	default	virtual float slot 18 (0x48), returns vf18()/divisor
+004b5d10	100.0	25	1	/O2 /Gy (default plus /Gy)	wcsnlen via dllimport, then Str_HashWideLen(s, 2*n) cdecl
+004db650	100.0	8	1	default	varargs wrapper over dllimport _vsnwprintf_s, va_list = &last fixed arg
+00504d40	100.0	12	3	default	ptr diff of 48-byte elements (int[12]); begin==0 early return 0
+00512280	100.0	5	1	default	thiscall two float args stored at +0x28c/+0x290
+00520000	31.6	27	4	default	Ghidra size 31 is a truncated prefix (calls stdcall helpers, jg past window); partial
+00531310	100.0	19	2	default	COM-style stdcall virtual slot 58: object pushed as first arg, vptr in ecx; int(a) passes (a,&a)
+005356e0	100.0	5	1	default	COM-style stdcall virtual slot 18: pushes (object, 0, a1, a2, a3)
+005373c0	25.8	26	6	default	slot 86 stdcall (object,*p,b); original keeps b in esi (push esi/pop esi); local copies of b did not change it
+00585950	100.0	4	1	default	float arg stored at +0x18, int 8 at +0x10, then tail call Finish(kName) reusing the arg slot
+00598600	100.0	5	1	default	same shape as Vector_CountStride48, element 36 bytes (int[9])
+00586e00	100.0	5	1	default	iterator init: zero two fields, owner=this, cur=*head, end=head
+0059fd60	100.0	4	1	default	cdecl core(sub=this+0x84, p, float r) forwarding stack args
+005b6b00	100.0	13	3	default	Prime() then flag byte at +0x30 and vslot 56 Fire(flag), f68=0 before the call
+005b8bf0	16.1	18	5	default	this kept in eax, s->node into ecx: source forms tried (member, local this, != 0) all give the same 16.1%
+005d89e0	100.0	18	1	default	global pair table indexed by idx, two out-pointer stores
+005d8cc0	100.0	18	4	default	fill 8 dwords; must return this (eax already holds it)
+005e8cb0	100.0	18	1	default	shift/or chain of five unsigned fields

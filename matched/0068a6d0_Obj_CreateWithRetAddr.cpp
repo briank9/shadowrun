@@ -1,3 +1,4 @@
+// STATUS: 89.8% the type store (+0xd0) is scheduled after the +0x14c store; tried 9 statement orders/types/helpers
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {
   virtual void f0();

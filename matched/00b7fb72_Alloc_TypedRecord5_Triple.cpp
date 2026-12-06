@@ -1,17 +1,45 @@
-// STATUS: 27.1% register-passed inputs (eax = object, ebx = record dest) cannot be expressed in plain C++; stack args and call order otherwise match
-// Alloc_TypedRecord5_Triple: Class_InitTypedHandle(5) on the object, memset-like helper on the record, stores three args into the record
-struct Handle {
-  int pad[5];
-  void Init(int v);   // Class_InitTypedHandle, __thiscall, 1 arg
-};
-void __cdecl w_memset(void);
+// FLAGS: /O1 /Gy
+extern "C" void* __cdecl memset(void*, int, unsigned int);
+#pragma function(memset)
 
+struct XUIMessage {
+    unsigned cbSize;
+    unsigned dwMessage;
+    unsigned dwFlags;
+    void* pvData;
+    unsigned cbData;
+    __declspec(noinline) void Init(unsigned id);
+};
+struct XUIMessageA { int a; int b; int c; };
+
+__declspec(noinline) void XUIMessage::Init(unsigned id)
+{
+    memset(this, 0, sizeof(*this));
+    cbSize = sizeof(*this);
+    dwMessage = id;
+}
+static __declspec(noinline) void _XuiMessageExtra(XUIMessage* pMsg, void* pData, unsigned cbData)
+{
+    pMsg->pvData = pData;
+    memset(pData, 0, cbData);
+    pMsg->cbData = cbData;
+}
 // FUNCTION: 00b7fb72
-void __stdcall Alloc_TypedRecord5_Triple(unsigned* rec, unsigned a, unsigned b, unsigned c) {
-  Handle* h = (Handle*)rec;
-  h->Init(5);
-  w_memset();
-  rec[0] = a;
-  rec[1] = b;
-  rec[2] = c;
+static __declspec(noinline) void __stdcall XuiMessageA(XUIMessage* pMsg, XUIMessageA* pData, int a, int b, int c)
+{
+    pMsg->Init(5);
+    _XuiMessageExtra(pMsg, pData, sizeof(*pData));
+    pData->a = a;
+    pData->b = b;
+    pData->c = c;
+}
+
+int __stdcall Resource_InvokeChainForHandle(int h, XUIMessage* m);
+
+int __stdcall Caller(int hObj, int hParent)
+{
+    XUIMessage msg;
+    XUIMessageA da;
+    XuiMessageA(&msg, &da, 1, 0, hParent);
+    return Resource_InvokeChainForHandle(hObj, &msg);
 }

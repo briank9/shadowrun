@@ -1,3 +1,4 @@
+// STATUS: MATCH
 void* Factory_NewTxnType0x13(int a, char b);
 struct Owner {
   void Owner_Send(void* msg);

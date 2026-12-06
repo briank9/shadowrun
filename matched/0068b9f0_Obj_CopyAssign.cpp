@@ -1,3 +1,4 @@
+// STATUS: MATCH
 struct Node { Node* left; Node* parent; Node* right; };
 struct It { Node* p; It(Node* q) : p(q) {} };
 template <int N>

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 struct S16 { int v[4]; };
 void* DyconetObj_CreateWithKey(const S16& s);
 struct Owner {

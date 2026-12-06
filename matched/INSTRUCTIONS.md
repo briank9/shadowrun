@@ -221,3 +221,9 @@ original compiler behaves (patterns that always differ, flags that changed somet
 - `mov ecx,imm; push ecx` for a constant arg: a 4-byte struct by value without a copy ctor.
 - `bool r=false; if(...) r=true; return r;` gives the `xor al,al` form. A char[] pad in a by-value struct adds /GS: use int[].
 - 0x00b4-0x00be functions with `push [esp+8]` (push from memory) need `// FLAGS: /O1 /Gy`.
+- XUI message helpers (0xb7fb11/0xb7fb2c/0xb7fb72/0xb7fd9d, args in eax/ebx/esi/edi): write them in the caller's file as
+  `static __declspec(noinline)` functions in the XUI SDK header shapes (XuiMessage = memset, cbSize=0x14, dwMessage;
+  _XuiMessageExtra = pvData, memset, cbData; XuiMessageXxx __stdcall). See matched/00b824c4_*.cpp (/O1 /Oy- /Gy).
+- Look for already-matched neighbours at nearby addresses first: sister functions share helpers and layouts.
+- An EH "ctor_dtor" with a cookie push is often just a derived class's virtual dtor body (base dtor out of line).
+- Ghidra size that is only a prologue (the next function starts right after): not scoreable, skip it.

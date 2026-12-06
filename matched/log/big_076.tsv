@@ -1,0 +1,3 @@
+00bb47ee	100.0	47	3	/O1 /Oy- /Gy	x87 lib code; max via (d>a)?d:a
+00bc83b0	100.0	116	11	default	volatile float temp reused for ratio+curve result gives x87 fdiv/fstp-fld; Quat member-wise operator= gives fld/fstp copy
+00bc87d0	100.0	38	3	default	ctor; identity 4x3 from extern const floats copied to locals first (else reloaded per store)

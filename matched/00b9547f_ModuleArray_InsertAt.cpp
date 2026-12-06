@@ -1,3 +1,4 @@
+// STATUS: 85.7% ebx/edi swapped (original: nIndex in ebx, nCount in edi); 20 source/flag variants did not flip it
 // FLAGS: /O1 /Oy- /Gy
 extern "C" void* __cdecl memmove(void*, const void*, unsigned int);
 

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 void* Factory_NewRecordType10(int a, int b);
 struct Owner {
   void Owner_Send(void* msg);

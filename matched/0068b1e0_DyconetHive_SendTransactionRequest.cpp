@@ -1,3 +1,4 @@
+// STATUS: MATCH
 void* NetMessage_CreateTypeB(int a, int b);
 struct Owner {
   void Owner_Send(void* msg);

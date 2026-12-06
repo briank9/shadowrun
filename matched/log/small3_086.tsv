@@ -1,0 +1,20 @@
+008907e0	100.0	2	2	default	sr::Weapon::vf57; reload ecx=this after VTV call, Obj::SendStateChangeMessage as thiscall via reinterpret_cast
+00891a90	100.0	1	1	default	Obj_TryComputeIfNotState7 (bool)
+008a3330	100.0	1	1	default	Vec0x34_Count
+009028e0	100.0	1	1	default	Wrap_SetUnitValue; thiscall with List_FindByKey stdcall and float 1.0
+0090bb80	64.5	0	7	default	Cond_IsNotDefaultPair; original branch layout (ret1 block before ret0) not reproduced
+009134f0	100.0	1	1	default	Vec_CountElements44
+00938e00	41.9	0	4	default	sr::StateOfTheWorldChange ctor; vtable store is literal 0xf5f50c in original, not matched
+0093ab30	100.0	2	2	default	Lock_ClearListLocked; EnterCriticalSection/LeaveCriticalSection via IAT
+0093b450	100.0	2	2	default	sr::ProjectileArmedUpdate::vf16; tail call NetUpdate::vf16
+00959180	100.0	2	5	default	sr::srAIEmotion::vf04; tail calls, 0x2000 stored to arg slot
+00978690	100.0	1	1	default	Init_ResetBoundsAndFlag (returns this)
+00978f50	100.0	1	1	default	Obj_InitRefcountOne (returns this)
+0097cc90	100.0	1	1	default	sr::BipedPositionUpdate::vf0E
+0097cdf0	100.0	1	2	default	sr::CollidablePositionUpdate::vf16
+00989860	12.9	0	1	default	__allshl CRT register ABI (edx:eax, cl) not expressible in C
+00989960	12.9	0	1	default	__aullshr CRT register ABI not expressible in C
+0098af00	7.9	0	1	default	Wrap_Memcpy: original is rep movsd + rep movsb with advanced edi/esi; loops do not match
+00a4a240	100.0	1	1	default	w_CreateSemaphoreA (returns this)
+00a5a3b0	51.6	0	3	/O2 /Gy /EHsc /arch:SSE2 /GS-	Havok ctor-wrapper: 16-aligned 0x80 frame and pushed zero not reproduced
+00a635d0	51.6	0	1	/O2 /Gy /EHsc /arch:SSE2 /GS-	Havok ctor-wrapper: same pattern as 00a5a3b0, 0x100 frame

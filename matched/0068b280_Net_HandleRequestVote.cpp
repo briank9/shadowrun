@@ -1,3 +1,4 @@
+// STATUS: MATCH
 struct LogObj {
   char pad_0[9];
   char f9;

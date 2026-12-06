@@ -1,3 +1,4 @@
+// STATUS: MATCH
 struct Pair { int a; int b; Pair(const Pair& o) : a(o.a), b(o.b) {} };
 struct It { Pair* p; It(Pair* q) : p(q) {} };
 struct PairVec {

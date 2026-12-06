@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0067aba0
 struct ListNode {
     char pad_0[8];
@@ -6,14 +7,10 @@ struct ListNode {
     unsigned char flag;
 };
 
-struct ListOwner {
-    char pad_0[8];
-    ListNode* head;
-};
-
-void List_SkipUnflagged(ListOwner* list) {
-    ListNode* n = list->head;
-    while (n->flag == 0) {
-        n = n->next;
+ListNode* List_SkipUnflagged(ListNode* list) {
+    ListNode* prev = list;
+    while (prev->next->flag == 0) {
+        prev = prev->next;
     }
+    return prev;
 }

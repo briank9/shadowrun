@@ -1,3 +1,4 @@
+// STATUS: MATCH
 struct ConnIface { virtual void f0(); };
 struct VoteMsg;
 struct GameConn : ConnIface {

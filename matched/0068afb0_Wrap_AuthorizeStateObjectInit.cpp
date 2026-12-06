@@ -1,3 +1,4 @@
+// STATUS: MATCH
 struct Handle { int a; unsigned b; Handle() : a(0), b(0x80000000) {} };
 struct S24 { Handle h[3]; };
 void* Alloc_CreateStateObject0x238(const S24& s);

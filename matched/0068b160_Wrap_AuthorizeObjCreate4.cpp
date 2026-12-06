@@ -1,3 +1,4 @@
+// STATUS: MATCH
 void* Obj_CreateWithRetAddr(int a, float b, char c, int d);
 struct Owner {
   void Owner_Submit(void* msg);

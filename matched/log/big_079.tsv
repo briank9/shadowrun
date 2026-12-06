@@ -1,0 +1,3 @@
+0048a4c0	100.0	61	15	default	lock-free pool slot alloc; new value built in a local with |= fixed ecx/edx swap
+004a28c0	100.0	27	1	/O2 /Gy /EHsc /arch:SSE2 /MD	new T(g) with throwing class operator new + operator delete
+004a2980	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2 /MD	same as 004a28c0, size 0x34

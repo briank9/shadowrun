@@ -1,3 +1,4 @@
+// STATUS: MATCH
 void* Factory_NewTxnType0xC(char c);
 struct Sub { void Notify(char v); };
 struct MemberB { void Reset(int a); };

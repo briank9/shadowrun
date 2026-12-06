@@ -1,0 +1,20 @@
+0060a020	100.0	7	1	default	float* copy of 4 floats via fld/fstp
+00632fa0	100.0	8	1	default	thiscall flag check, stdcall call to Ordinal_5005
+0063cf60	100.0	7	1	default	cdecl tail-jmp wrapper, ternary p?p+0x48:0
+0063cfa0	100.0	7	1	default	cdecl tail-jmp wrapper, ternary p?p+0x44:0
+00659110	100.0	28	2	default	scalar deleting dtor (vptr store, flag&1 -> free); emitted via new/delete users
+0065e900	100.0	11	1	default	thiscall, dllimport stdcall CryptAcquireContextA, stores this to global, returns this
+00667200	100.0	8	1	default	thiscall: copy base+0xa844 into f8, store param, set pending byte
+00672410	100.0	7	1	default	thiscall count=(end-begin)/20 signed, early 0 when begin==0
+00679df0	100.0	8	1	default	thiscall copy 2 dwords to +0x108/+0x10c, clear byte at +0x100
+0067aba0	100.0	38	4	default	cdecl returns prev node (not void); while (prev->next->flag==0) prev=prev->next
+00681080	100.0	12	1	default	base vf16 call then member(+0xfb8) Build; base modelled as 0xfb8-byte struct
+00681870	100.0	7	1	default	same as Vec20_GetCount with divisor 0xa0
+006818c0	100.0	7	1	default	same as Vec20_GetCount with divisor 0x58
+0068ceb0	100.0	9	1	default	same shape as GameConnection::vf16, member at +0xf88
+00720040	7.5	72	6	default	prologue+frame 0x404c and EH right; batch size 31 is the prologue only and the next function starts at 0x72005f, so score capped; body is a guess
+007532f0	100.0	11	2	default	thiscall, numerator from the param object (+0x244), divisor from this (+0x330), zero check
+0077d550	100.0	10	1	default	thiscall: two member calls on this, returns this
+007a9510	100.0	8	1	default	thiscall; 0.3f literal stores and two byte flags
+007a9760	100.0	12	2	default	bool; int bit (no and 0x1f: shl by cl only), mask at +0xb88
+0087c4b0	100.0	30	5	default	bool thiscall; state==6||5 -> true; ==4 -> virtual slot 29 call then true; else false (the explicit if-form lays out right, the single-return var form does not)

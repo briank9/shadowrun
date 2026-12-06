@@ -1,3 +1,4 @@
+// STATUS: MATCH
 void* Net_NewTransportObject(int a, int b);
 struct Owner {
   void Owner_Submit(void* msg);

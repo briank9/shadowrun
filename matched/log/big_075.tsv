@@ -1,0 +1,3 @@
+00b824c4	100.0	600	5	/O1 /Oy- /Gy	XUI message helpers as static noinline (stdcall for the outer ones) give the eax/ebx register convention
+00b9547f	85.7	900	26	/O1 /Oy- /Gy	CSimpleArray-like InsertAt; only ebx/edi register swap remains
+00baabd1	70.7	1000	32	/O1 /Oy- /Gy	params reused as out-vars (lines/used in dead arg slots); volatile h; dispatch via forceinline helper; block layout of else-call differs

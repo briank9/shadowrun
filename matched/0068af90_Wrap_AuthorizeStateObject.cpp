@@ -1,3 +1,4 @@
+// STATUS: MATCH
 struct S24 { int v[6]; };
 void* Alloc_CreateStateObject0x238(const S24& s);
 struct Owner {
