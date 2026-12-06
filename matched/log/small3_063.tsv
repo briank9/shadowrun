@@ -1,0 +1,20 @@
+00b73dcf	100.0	0	3	/O1 /Gy	struct Holder: calls __stdcall helpers, flags needed /O1 (default /O2 gave push via eax)
+00b74cf2	100.0	0	1	/O1 /Gy	free-field + ptr member pattern
+00b895c1	100.0	0	1	/O1 /Gy	struct copy via movsd, flag or
+00b9addb	100.0	0	2	/O1 /Gy	if (idx >= count) form matches, <= did not
+00b84080	100.0	0	1	/O1 /Gy	stdcall wrapper passes 0 flag, returns int
+00b89e3a	6.7	0	6	/O1 /Gy	compiler loads arg into edx first, lea of field before; no rewrite fixed it
+00b9d4f6	100.0	0	1	/O1 /Gy	index*16 entry copy, 4-int struct
+00b9fdc2	100.0	0	2	/O1 /Gy	stdcall, vtable call via push obj, returns field
+00ba17c3	100.0	0	1	/O1 /Gy	same family as ReleaseFieldReturnIt
+00ba4908	100.0	0	1	/O1 /Gy	virtual Add slot 0 via thiscall, returns HRESULT
+00ba5e0d	100.0	0	1	/O1 /Gy	cs object dtor then free
+00ba95d3	100.0	0	1	/O1 /Gy	IAT interlocked dec, queue drain
+00babe84	100.0	0	1	/O1 /Gy	vtable store via extern symbol, DeleteCriticalSection at +0x64
+00b9cdaa	100.0	0	2	/O1 /Gy	stdcall obj ptr arg, push [f10] after f8=1; needed 4-byte pad
+00bb087c	100.0	0	1	/O1 /Gy	stdcall two int args, short-circuit
+00bb3f9b	100.0	0	1	/O1 /Gy	stdcall int* + offset arithmetic
+00bb4243	100.0	0	1	/O1 /Gy	static fn with eax input, caller in same file (register convention)
+00bb6abf	100.0	0	1	/O1 /Gy	wrapper pushes 1,0,1 after 3 args, stdcall
+00bb6ad9	100.0	0	1	/O1 /Gy	same wrapper with 3 as 4th arg
+00bca9b0	100.0	0	1	/O1 /Gy	thiscall, two doubles + this+0x30 pointer to stdcall

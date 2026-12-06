@@ -24,7 +24,10 @@ long __stdcall Factory_CreateAndInit(unsigned w, unsigned h, int a, int b, ITex*
   *out = 0;
   ITex* tex = 0;
   unsigned dyn = g_devFlags & 1;
-  long hr = g_dev->CreateTexture(w, h, 1, dyn ? 0x200 : 0, 0x15, dyn == 0, &tex, 0);
+  int pool = dyn == 0;
+  IDev* dev = g_dev;
+  volatile unsigned long usage = dyn ? 0x200 : 0;
+  long hr = dev->CreateTexture(w, h, 1, usage, 0x15, pool, &tex, 0);
   if (hr < 0)
     return hr;
   hr = Tex_Init(g_dev, tex, a, b);

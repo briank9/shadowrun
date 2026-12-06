@@ -1,0 +1,3 @@
+00bdb020	100.0	28	4	default	inline hash helper with if+do-while (pointer copy inside the if)
+00404a10	100.0	11	1	default	12 float field copies (fld/fstp under SSE2 for plain copies)
+0044fe80	100.0	21	1	default	static noinline callees in same file -> kind in eax, handle on stack

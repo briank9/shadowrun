@@ -186,3 +186,19 @@ original compiler behaves (patterns that always differ, flags that changed somet
   call gives `mov eax,imm; push eax`. A float arg built by `fld dword [const]; fstp [esp]` = an `extern const float`.
 - Switch where one case does nothing: `case 2: return;` keeps the jump table; `case 2: break;` gives a sub/je chain.
 - Range test `add reg,-6; cmp reg,3; ja` = `switch (x) { case 6: case 7: case 8: case 9: ... }`.
+- THE GAME ALLOCATOR (global at 0x0153caa8, `[0x153caa8]`): its vtable slot 0xc is `Alloc(size, MemTag)` and slot 0x10
+  is `Free(ptr, MemTag)`, where MemTag is a 4-byte struct PASSED BY VALUE. Proven template (32 matches, e.g.
+  matched/0063fd80_*.cpp):
+      struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
+      struct Allocator { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+                         virtual void Free(void* p, MemTag tag); };   // Alloc is slot 3 (0xc)
+      extern Allocator* g_allocator;
+      ... Allocator* a = g_allocator; a->Free(this, MemTag(0x6a));   // local copy loads the global first
+  Without the user copy ctor the tag is pushed as `mov eax,imm; push eax` (the error-wrapper family at 0x00712xxx,
+  calling 0x73ee50/0x73ef20 with MemTag as LAST arg). Classes often wrap this in a class-level operator new/delete.
+- CALLER whose callee takes args in registers (eax/ecx/edx/esi, cdecl cleanup or none): declare the callee
+  `static __declspec(noinline)` in the SAME file with any plausible body; plain cl then gives it the register
+  convention and the caller matches (the callee's own address keeps its own marker or none; its body need not match).
+- `mov ecx,[g]; test ecx,ecx` where ours gives `cmp dword ptr [g],0`: the global is passed to an INLINE helper taking
+  a pointer, e.g. `template<class T> inline void Delete(T* p) { if (p) { p->~T(); Free(p); } }` called as
+  `Delete(g_obj)`. Immediate zero stores (`mov [x],0`, not a cached xor reg) also come from this inline-helper form.

@@ -1,0 +1,3 @@
+00527410	100.0	20	1	default	handle-table loop, const unsigned& Resolve helper
+005354b0	100.0	47	4	default	inline template Delete(p){p->~T();free} + map dtor erase(begin(),end()) with by-value iterators
+0058b2b0	100.0	17	1	default	thiscall swscanf_s of 23 floats (dllimport cdecl)

@@ -1,0 +1,2 @@
+00b76f48	100.0	26	2	/O1 /Gy	x87 fldz (no SSE2); returns this
+00b90904	100.0	72	2	/O1 /Oy- /Gy	static __stdcall w/ eax+esi reg args via same-file caller; local polymorphic root obj

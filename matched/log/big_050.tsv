@@ -1,0 +1,3 @@
+00468240	100.0	11	1	default	swprintf_s of 6 floats after Reserve(0x100)
+004833f0	100.0	19	1	/O2 /Gy /EHsc /arch:SSE2 /MD	g = new T with class operator new (TLS heap, throw bad_alloc), throwing ctor
+00484ec0	100.0	11	1	default	_alloca buffer + 2 memcpy + cdecl call; thiscall

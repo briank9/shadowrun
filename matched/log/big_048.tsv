@@ -1,0 +1,3 @@
+00bb30ff	100.0	32	2	/O1 /Oy- /Gy	locals placed in dead arg slots
+00bcd220	100.0	30	1	default	thiscall loop over vcalls, 2 local structs
+00bcddb0	100.0	34	3	default	double-cast compares + x87 float temps via named locals
