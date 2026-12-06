@@ -1,15 +1,17 @@
+// STATUS: MATCH
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 extern void* DAT_011e86d8;
 
+inline void StrFree(void* r) { Mem_FreeOrRelease(r, DAT_011e86d8); }
 struct RefStr {
   int flag;
   wchar_t* p;
+  long* Rc() const { return (long*)((char*)p - 4); }
   ~RefStr() {
     if (p != 0) {
-      if (InterlockedDecrement((long*)((char*)p - 4)) == 0) {
-        Mem_FreeOrRelease((char*)p - 4, DAT_011e86d8);
-      }
+      if (InterlockedDecrement(Rc()) == 0)
+        StrFree(Rc());
     }
   }
 };

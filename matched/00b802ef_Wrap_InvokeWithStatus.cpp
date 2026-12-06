@@ -26,7 +26,7 @@ static __declspec(noinline) void _XuiMessageExtra(XUIMessage* pMsg, void* pData,
 }
 
 struct XUIData {
-    char pad0[16];
+    int pad0[4];
 };
 
 static __declspec(noinline) void __stdcall Alloc_TypedRecord7D6_Zeroed(XUIMessage* pMsg, XUIData* pData)
@@ -37,7 +37,7 @@ static __declspec(noinline) void __stdcall Alloc_TypedRecord7D6_Zeroed(XUIMessag
 
 int __stdcall Resource_InvokeChainForHandle(int h, XUIMessage* m);
 
-// FUNCTION: 00b802ef
+// FUNCTION: 00b802ef ?Wrap_InvokeWithStatus@@YGXH@Z
 void __stdcall Wrap_InvokeWithStatus(int h)
 {
     XUIData d;

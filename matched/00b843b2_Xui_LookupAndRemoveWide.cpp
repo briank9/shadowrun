@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// FLAGS: /O2 /Gy /EHsc
+// FLAGS: /O1 /Gy
 // FUNCTION: 00b843b2
 int __stdcall Table_FindWideStrIndex(unsigned int id);
 
@@ -9,12 +9,12 @@ struct Lookup {
 };
 
 unsigned int Lookup::Xui_LookupAndRemoveWide(unsigned int id) {
-    unsigned int r;
     int idx = Table_FindWideStrIndex(id);
-    if (idx != -1) {
-        r = Vec_RemoveAtIndex(idx);
-    } else {
+    unsigned int r;
+    if (idx == -1) {
         r = 0;
+    } else {
+        r = Vec_RemoveAtIndex(idx);
     }
     return r;
 }

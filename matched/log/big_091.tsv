@@ -1,0 +1,3 @@
+007e4ba0	100.0	300	4	default	dtor: explicit Clear(+0x74) in body, RefStr member +0x58 inline, Mem_FreeOrRelease throw(), StrFree helper
+007ed360	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 /MD	tree _Buynode, copied 00478120 with float second member (fld/fstp)
+008319a0	100.0	240	4	default	switch of thiscall members, case tails duplicated; Owner* local for o->owner gave mov edi,[edi+0x1d8]; lea ecx,[edi+0x10]

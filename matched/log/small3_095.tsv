@@ -1,0 +1,20 @@
+008fd430	33.3	80	8	/O2 /Gy /EHsc	CRT _CIsqrt wrapper; x87 sum matches, extra arg stack slot differs
+00953130	100.0	30	6	/O2 /Gy /EHsc	per-field float copies give fld/fstp; struct assign gives mov
+00989b50	0.0	10	1	/O2 /Gy /EHsc	CRT __allshr helper; register ABI (edx:eax value, cl count) not expressible in C++
+00b754e4	61.8	38	7	/O2 /Gy /EHsc	stdcall; error path returns inline ret, original shares the ret via jmp (layout not matched)
+00b778d3	3.0	21	3	/O2 /Gy /EHsc	thiscall zero-field init; original holds this in eax and zero in ecx, ours swapped
+00b7ff02	100.0	0	0	-	already matched (existing MATCH file)
+00b7ff23	100.0	0	0	-	already matched (existing MATCH file)
+00b81ebc	100.0	19	2	/O1 /Gy /Oy-	stdcall; frame pointer needed (/Oy-); lookup via stub then thiscall with &arg
+00b837bf	100.0	10	1	/O2 /Gy /EHsc	thiscall; tail call to Obj_ReleaseAndClear3 via jmp
+00b843b2	100.0	26	5	/O1 /Gy	thiscall; /O1 gives shared epilogue (/O2 duplicated the ret)
+00b85aec	100.0	9	1	/O1 /Gy	stdcall; calls with no cleanup, tail if-call
+00b85e16	100.0	7	1	/O1 /Gy	stdcall; 12-byte struct copy gives movsd x3 under /O1
+00b86233	100.0	8	1	/O1 /Gy	stdcall; thiscall Vec4_Copy on p1+1
+00b884c1	0.0	8	0	-	skipped: inputs come in eax (this) and ebx (store pointer, unaff_EBX) plus stack arg; no C++ form found without a trial compile
+00b887e8	0.0	0	0	-	Rec_InitTag7D0Zeroed: this in eax, tag push, then register-ABI memset helper with edi=size; not expressible in C++, not attempted
+00b88874	0.0	0	0	-	Rec_InitTag7F7Zeroed: this in eax, tag push, then register-ABI memset helper with edi=size; not expressible in C++, not attempted
+00b8895c	0.0	0	0	-	Rec_InitTag7D7Zeroed: this in eax, tag push, then register-ABI memset helper with edi=size; not expressible in C++, not attempted
+00b889ec	0.0	0	0	-	Rec_InitTag7DAZeroed: this in eax, tag push, then register-ABI memset helper with edi=size; not expressible in C++, not attempted
+00b98ba5	0.0	0	0	-	Rec_InitTag7F6Zeroed: this in eax, tag push, then register-ABI memset helper with edi=size; not expressible in C++, not attempted
+00b98beb	0.0	0	0	-	Rec_InitTag7F9Zeroed: this in eax, tag push, then register-ABI memset helper with edi=size; not expressible in C++, not attempted

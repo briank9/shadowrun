@@ -1,0 +1,20 @@
+// STATUS: MATCH
+namespace gaia {
+struct AIStimTarget {
+    char pad_0[0x30];
+    double t30;
+};
+struct AIStimulus {
+    char pad_0[8];
+    AIStimTarget* p8;
+    char pad_c[0x28 - 0xc];
+    double d28;
+    double d30;
+    bool vf16(float x);
+};
+}
+// FUNCTION: 005f65a0
+bool gaia::AIStimulus::vf16(float x)
+{
+    return (double)x + d28 > p8->t30;
+}
