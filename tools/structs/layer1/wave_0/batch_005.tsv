@@ -39,121 +39,6 @@ struct	Netlib::Message	0x8	-	size is a minimum (last offset 0x04); vf00 reads th
 field	Netlib::Message	0x00	void*	vftable	depth-0 class with virtuals
 field	Netlib::Message	0x04	void*	field_04	pointer to an object; vf00 reads its +0xc field
 # --- redo pass (field_usage fix) ---
-struct	Netlib::DyconetConnection	0xf70	-	no base; size is a minimum (last offset 0xf6c); ctor 00647900 stores vftable at 0 and sets fields/sub-objects through 0x6xx-0xdxx; 16-record array at 0x88
-field	Netlib::DyconetConnection	0x00	void*	vftable	depth-0 class with virtuals, stored in ctor
-field	Netlib::DyconetConnection	0x08	int	field_08	ctor sets 4; passed to Class_CopyStateAndInit
-field	Netlib::DyconetConnection	0x0c	uint	field_0c	ctor sets 4
-field	Netlib::DyconetConnection	0x10	uint	field_10	ctor sets 3
-field	Netlib::DyconetConnection	0x14	int	field_14	read as value in one method
-field	Netlib::DyconetConnection	0x18	void*	vftable_18	sub-object vftable (DyconetConnectionIdentifier), ctor 00647900
-field	Netlib::DyconetConnection	0x1c	byte	field_1c	zeroed in ctor
-field	Netlib::DyconetConnection	0x60	int	field_60	zeroed in ctor
-field	Netlib::DyconetConnection	0x64	int	field_64	0x80000000 (unset sentinel) in ctor
-field	Netlib::DyconetConnection	0x68	int	field_68	compared with 7 in one method, logged in another
-field	Netlib::DyconetConnection	0x70	int	field_70	copied from a message member
-field	Netlib::DyconetConnection	0x74	int	field_74	copied from a message member
-field	Netlib::DyconetConnection	0x78	int	field_78	set to 0x16 in one method
-field	Netlib::DyconetConnection	0x7c	int	field_7c	ctor sets 5
-field	Netlib::DyconetConnection	0x80	int	field_80	used in one method
-field	Netlib::DyconetConnection	0x88	byte[0x600]	members_88	array of 16 records of 0x60 bytes (ctor loop): +0x0 int 0, +0x4 int 0, +0x8 DyconetConnectionIdentifier vftable, +0xc byte flag, +0x50 int, +0x54 0x80000000 sentinel; not split
-field	Netlib::DyconetConnection	0x688	void*	vftable_688	sub-object vftable, ctor 00647900
-field	Netlib::DyconetConnection	0x68c	byte	field_68c	zeroed in ctor
-field	Netlib::DyconetConnection	0x6cc	byte	field_6cc	ctor sets 1
-field	Netlib::DyconetConnection	0x6d4	short	field_6d4	used in one method
-field	Netlib::DyconetConnection	0x6d6	byte	field_6d6	ctor sets 1
-field	Netlib::DyconetConnection	0x6de	byte[8]	field_6de	8-byte access in one method
-field	Netlib::DyconetConnection	0x6e6	short	field_6e6	used in one method
-field	Netlib::DyconetConnection	0x6e8	int	field_6e8	zeroed in ctor
-field	Netlib::DyconetConnection	0x6ec	int	field_6ec	0x80000000 sentinel in ctor
-field	Netlib::DyconetConnection	0x6f0	uint	field_6f0	used in one method
-field	Netlib::DyconetConnection	0x6f4	short	field_6f4	zeroed in ctor
-field	Netlib::DyconetConnection	0x6f6	short	field_6f6	zeroed in ctor; target of self pointer at 0x6f8
-field	Netlib::DyconetConnection	0x6f8	void*	name	char* printed with %s in "added member" / "removed member" log lines
-field	Netlib::DyconetConnection	0x6fc	void*	field_6fc	zeroed in one method; +8 read in another
-field	Netlib::DyconetConnection	0x700	int	field_700	timer block: with 0x704 == INT_MIN means unset
-field	Netlib::DyconetConnection	0x704	int	field_704	copied from 0x714
-field	Netlib::DyconetConnection	0x708	int	field_708	set to now - 0x710
-field	Netlib::DyconetConnection	0x710	int	field_710	timestamp, compared against now
-field	Netlib::DyconetConnection	0x714	int	field_714	timestamp set to now
-field	Netlib::DyconetConnection	0x718	int	field_718	zeroed
-field	Netlib::DyconetConnection	0x71c	int	field_71c	used in one method
-field	Netlib::DyconetConnection	0x720	int	field_720	used in one method
-field	Netlib::DyconetConnection	0x724	int	field_724	used in one method
-field	Netlib::DyconetConnection	0x8b8	byte[8]	field_8b8	8-byte access in one method
-field	Netlib::DyconetConnection	0x8c0	byte[8]	field_8c0	8-byte access in one method
-field	Netlib::DyconetConnection	0x8c8	int	field_8c8	zeroed in ctor
-field	Netlib::DyconetConnection	0x8cc	int	field_8cc	zeroed in ctor
-field	Netlib::DyconetConnection	0x8d0	int	field_8d0	zeroed in ctor
-field	Netlib::DyconetConnection	0x8d4	int	field_8d4	zeroed in ctor
-field	Netlib::DyconetConnection	0x8d8	int	field_8d8	zeroed in ctor
-field	Netlib::DyconetConnection	0x8e0	int	field_8e0	zeroed in ctor
-field	Netlib::DyconetConnection	0x8e4	int	field_8e4	zeroed in ctor
-field	Netlib::DyconetConnection	0x8e8	int	field_8e8	zeroed in ctor
-field	Netlib::DyconetConnection	0x8ec	int	field_8ec	zeroed in ctor
-field	Netlib::DyconetConnection	0x8f0	int	field_8f0	zeroed in ctor
-field	Netlib::DyconetConnection	0x8f8	int	field_8f8	used in one method
-field	Netlib::DyconetConnection	0xa90	byte	field_a90	used in one method
-field	Netlib::DyconetConnection	0xa91	byte	field_a91	used in one method
-field	Netlib::DyconetConnection	0xa94	void*	field_a94	subobject pointer; byte flags read at +0x209 and +0x20b, byte written at +0x59
-field	Netlib::DyconetConnection	0xa98	void*	vftable_a98	sub-object vftable, ctor 00647900
-field	Netlib::DyconetConnection	0xa9c	byte	field_a9c	zeroed in ctor
-field	Netlib::DyconetConnection	0xadc	uint	field_adc	8-byte copy from another object at +0x2c0
-field	Netlib::DyconetConnection	0xae4	ushort	field_ae4	2-byte copy from another object at +0x2c8
-field	Netlib::DyconetConnection	0xae6	uint	field_ae6	8-byte copy
-field	Netlib::DyconetConnection	0xaee	uint	field_aee	8-byte copy
-field	Netlib::DyconetConnection	0xaf6	ushort	field_af6	2-byte copy
-field	Netlib::DyconetConnection	0xaf8	byte	field_af8	used in one method
-field	Netlib::DyconetConnection	0xafc	void*	vftable_afc	sub-object vftable (NetworkTrunkPortAddress), ctor 00647900
-field	Netlib::DyconetConnection	0xb00	byte	field_b00	zeroed in ctor
-field	Netlib::DyconetConnection	0xb40	void*	vftable_b40	sub-object vftable (NetworkAddress), ctor 00647900
-field	Netlib::DyconetConnection	0xb44	byte	field_b44	zeroed in ctor
-field	Netlib::DyconetConnection	0xb84	byte	field_b84	ctor sets 1
-field	Netlib::DyconetConnection	0xbac	int	field_bac	set to 4
-field	Netlib::DyconetConnection	0xbb0	int	field_bb0	set to 0x80000000 (unset sentinel)
-field	Netlib::DyconetConnection	0xbb8	void*	vftable_bb8	sub-object vftable (TrunkPortAddress), ctor 00647900; the helper reads this as int
-field	Netlib::DyconetConnection	0xbbc	byte	field_bbc	zeroed in ctor
-field	Netlib::DyconetConnection	0xbfc	int	field_bfc	set to 4
-field	Netlib::DyconetConnection	0xc00	int	field_c00	copied in and out
-field	Netlib::DyconetConnection	0xc04	int	field_c04	copied in and out
-field	Netlib::DyconetConnection	0xc08	int	field_c08	copied in and out
-field	Netlib::DyconetConnection	0xc10	void*	vftable_c10	sub-object vftable (DyconetConnectionIndex), ctor 00647900
-field	Netlib::DyconetConnection	0xc14	byte	field_c14	zeroed in ctor
-field	Netlib::DyconetConnection	0xc54	int	field_c54	stored from a pointer argument
-field	Netlib::DyconetConnection	0xc58	void*	vftable_c58	sub-object vftable (DyconetConnectionIdentifier), ctor 00647900
-field	Netlib::DyconetConnection	0xc5c	byte	field_c5c	zeroed in ctor
-field	Netlib::DyconetConnection	0xca0	int	field_ca0	stored from a pointer argument
-field	Netlib::DyconetConnection	0xca4	int	field_ca4	stored from a pointer argument
-field	Netlib::DyconetConnection	0xca8	int	field_ca8	zeroed in 4 methods
-field	Netlib::DyconetConnection	0xcac	void*	vftable_cac	sub-object vftable (NetworkTrunkPortAddress), ctor 00647900
-field	Netlib::DyconetConnection	0xcb0	byte	field_cb0	zeroed in ctor
-field	Netlib::DyconetConnection	0xcf0	void*	vftable_cf0	sub-object vftable (NetworkAddress), ctor 00647900
-field	Netlib::DyconetConnection	0xcf4	byte	field_cf4	zeroed in ctor
-field	Netlib::DyconetConnection	0xd34	byte	field_d34	ctor sets 1
-field	Netlib::DyconetConnection	0xd5c	int	field_d5c	set to 4
-field	Netlib::DyconetConnection	0xd60	int	field_d60	set to 0x80000000 (unset sentinel)
-field	Netlib::DyconetConnection	0xd68	void*	vftable_d68	sub-object vftable (DyconetConnectionIdentifier), ctor 00647900
-field	Netlib::DyconetConnection	0xd6c	byte	field_d6c	zeroed in ctor
-field	Netlib::DyconetConnection	0xdb0	int	field_db0	zeroed in ctor
-field	Netlib::DyconetConnection	0xe00	int	field_e00	zeroed in 3 methods
-field	Netlib::DyconetConnection	0xe04	byte	field_e04	used in one method
-field	Netlib::DyconetConnection	0xe08	int	field_e08	stored from a pointer argument
-field	Netlib::DyconetConnection	0xe10	int	field_e10	timestamp copied from an argument
-field	Netlib::DyconetConnection	0xe14	int	field_e14	copied from an argument
-field	Netlib::DyconetConnection	0xe18	int	field_e18	zeroed; compared with a 100 ms style window
-field	Netlib::DyconetConnection	0xe1c	int	field_e1c	set to 0x80000000 or copied from 0x714
-field	Netlib::DyconetConnection	0xe20	int	field_e20	timestamp pair with 0xe24
-field	Netlib::DyconetConnection	0xe24	int	field_e24	timestamp pair with 0xe20 (INT_MIN sentinel)
-field	Netlib::DyconetConnection	0xe28	void*	field_e28	pointer; +8 read in 5 methods
-field	Netlib::DyconetConnection	0xe38	byte	field_e38	used in one method
-field	Netlib::DyconetConnection	0xe78	int	field_e78	zeroed
-field	Netlib::DyconetConnection	0xe80	int	field_e80	used in one method
-field	Netlib::DyconetConnection	0xed0	int	field_ed0	timestamp pair with 0xed4
-field	Netlib::DyconetConnection	0xed4	int	field_ed4	timestamp pair with 0xed0 (INT_MIN sentinel)
-field	Netlib::DyconetConnection	0xef0	byte	field_ef0	used in one method
-field	Netlib::DyconetConnection	0xf60	int	field_f60	zeroed or set to 0xb
-field	Netlib::DyconetConnection	0xf64	byte	field_f64	used in one method
-field	Netlib::DyconetConnection	0xf68	int	field_f68	stored from a local
-field	Netlib::DyconetConnection	0xf6c	int	field_f6c	stored from a local
 struct	Netlib::LiveAdvertisedGame	0x254	-	size is a minimum (last offset 0x250); ctor 00656750 (filed as Netlib::KeyPair::ctor_dtor) covers the 0x04-0x20c blocks; fields 0xdc-0xe4 copied from a parameter object; vf00 tests 0xec/0xf0
 field	Netlib::LiveAdvertisedGame	0x00	void*	vftable	depth-0 class with virtuals
 field	Netlib::LiveAdvertisedGame	0x04	byte[0x40]	field_04	zeroed in ctor 00656750
@@ -258,3 +143,148 @@ field	Netlib::LocalUser	0xbc8	bool	field_bc8	nonzero makes the ctor and dtor cal
 field	Netlib::LocalUser	0xbe8	uint	field_be8	zeroed in ctor
 field	Netlib::LocalUser	0xbec	uint	field_bec	set to 0x80000000 in ctor
 method	0063ba40	ScalarDeletingDtor	vf00: calls ctor_dtor, frees the object when bit 0 of param is set
+# --- redo pass (field_usage fix) ---
+struct	Netlib::DyconetConnection	0xf80	-	no base (depth 0, vftable at 0x00); size is a minimum (last ctor write at 0xf7c, 4 bytes); no `new` size seen. Embedded sub-objects (stored vftable only, kept as void* so no fields overlap): 0x18 DyconetConnectionIdentifier, 0x688 unresolved, 0xa98 unresolved, 0xafc NetworkTrunkPortAddress (0x44), 0xb40 NetworkAddress (0x74), 0xbb8 TrunkPortAddress, 0xc10/0xdb8/0xe34 DyconetConnectionIndex, 0xc58/0xd68/0xf10 DyconetConnectionIdentifier, 0xcac NetworkTrunkPortAddress, 0xcf0 NetworkAddress. 0xa94 is a pointer to a UserIdentifier (ctor_dtor called on it), not inline. 16-record array at 0x88 (0x60 each).
+field	Netlib::DyconetConnection	0x00	void*	vftable	DyconetConnection::vftable, stored in ctor
+field	Netlib::DyconetConnection	0x08	int	field_08	ctor sets 4; passed to Class_CopyStateAndInit
+field	Netlib::DyconetConnection	0x0c	uint	field_0c	ctor sets 4
+field	Netlib::DyconetConnection	0x10	uint	field_10	ctor sets 3
+field	Netlib::DyconetConnection	0x14	int	field_14	read as value in one method
+field	Netlib::DyconetConnection	0x18	void*	vftable_18	vftable of inline DyconetConnectionIdentifier sub-object (fields 0x1c-0x67 kept separate)
+field	Netlib::DyconetConnection	0x1c	byte	field_1c	zeroed in ctor
+field	Netlib::DyconetConnection	0x60	int	field_60	zeroed in ctor
+field	Netlib::DyconetConnection	0x64	int	field_64	0x80000000 (unset sentinel) in ctor
+field	Netlib::DyconetConnection	0x68	int	field_68	compared with 7 in one method, logged in another
+field	Netlib::DyconetConnection	0x70	int	field_70	ctor 0, then w_timeGetTime low dword; copied from a message member in one method
+field	Netlib::DyconetConnection	0x74	int	field_74	ctor 0x80000000, then w_timeGetTime; copied from a message member in one method
+field	Netlib::DyconetConnection	0x78	int	field_78	ctor sets 0x16; set in one method
+field	Netlib::DyconetConnection	0x7c	int	field_7c	ctor sets 5
+field	Netlib::DyconetConnection	0x80	int	field_80	used in one method
+field	Netlib::DyconetConnection	0x88	byte[0x600]	members_88	array of 16 records of 0x60 bytes (ctor loop): +0x0 int 0, +0x4 int 0, +0x8 DyconetConnectionIdentifier vftable, +0xc byte flag, +0x50 int 0, +0x54 int 0x80000000
+field	Netlib::DyconetConnection	0x688	void*	vftable_688	vftable of inline sub-object (class not resolved from the decompile)
+field	Netlib::DyconetConnection	0x68c	byte	field_68c	zeroed in ctor
+field	Netlib::DyconetConnection	0x6cc	byte	field_6cc	ctor sets 1
+field	Netlib::DyconetConnection	0x6d4	short	field_6d4	copied from param_8+0x4c in one method
+field	Netlib::DyconetConnection	0x6d6	byte	field_6d6	ctor sets 1
+field	Netlib::DyconetConnection	0x6de	byte[8]	field_6de	8-byte access in one method
+field	Netlib::DyconetConnection	0x6e6	short	field_6e6	copied from param_8+0x5e in one method
+field	Netlib::DyconetConnection	0x6e8	int	field_6e8	zeroed in ctor
+field	Netlib::DyconetConnection	0x6ec	int	field_6ec	0x80000000 sentinel in ctor
+field	Netlib::DyconetConnection	0x6f0	byte	field_6f0	ctor sets 1 (old spec said uint; ctor writes a byte)
+field	Netlib::DyconetConnection	0x6f4	short	field_6f4	zeroed in ctor
+field	Netlib::DyconetConnection	0x6f6	short	field_6f6	zeroed in ctor; target of self pointer at 0x6f8
+field	Netlib::DyconetConnection	0x6f8	void*	name	char* printed with %s in "added member" / "removed member" log lines
+field	Netlib::DyconetConnection	0x6fc	void*	field_6fc	zeroed in ctor; pointer set in one method, +4 read in another
+field	Netlib::DyconetConnection	0x700	int	field_700	zeroed in ctor; timer block, INT_MIN at 0x704 means unset
+field	Netlib::DyconetConnection	0x704	int	field_704	0x80000000 in ctor; copied from 0x714 in one method
+field	Netlib::DyconetConnection	0x708	int	field_708	set to now - 0x710
+field	Netlib::DyconetConnection	0x710	int	field_710	zeroed in ctor; timestamp compared against now
+field	Netlib::DyconetConnection	0x714	int	field_714	0x80000000 in ctor; timestamp set to now
+field	Netlib::DyconetConnection	0x718	int	field_718	zeroed in one method, set from param in another
+field	Netlib::DyconetConnection	0x71c	int	field_71c	zeroed in one method
+field	Netlib::DyconetConnection	0x720	float	field_720	0x3dcccccd (float 0.1) stored in one method
+field	Netlib::DyconetConnection	0x724	int	field_724	zeroed in one method
+field	Netlib::DyconetConnection	0x8b8	double	field_8b8	1.0 stored in ctor-like init in two methods
+field	Netlib::DyconetConnection	0x8c0	double	field_8c0	1.0 stored in ctor-like init in two methods
+field	Netlib::DyconetConnection	0x8c8	int	field_8c8	zeroed in ctor
+field	Netlib::DyconetConnection	0x8cc	int	field_8cc	zeroed in ctor
+field	Netlib::DyconetConnection	0x8d0	int	field_8d0	zeroed in ctor
+field	Netlib::DyconetConnection	0x8d4	int	field_8d4	zeroed in ctor
+field	Netlib::DyconetConnection	0x8d8	int	field_8d8	zeroed in ctor
+field	Netlib::DyconetConnection	0x8e0	int	field_8e0	zeroed in ctor
+field	Netlib::DyconetConnection	0x8e4	int	field_8e4	zeroed in ctor
+field	Netlib::DyconetConnection	0x8e8	int	field_8e8	zeroed in ctor
+field	Netlib::DyconetConnection	0x8ec	int	field_8ec	zeroed in ctor
+field	Netlib::DyconetConnection	0x8f0	int	field_8f0	zeroed in ctor
+field	Netlib::DyconetConnection	0x8f8	int	field_8f8	set to 0 in one method
+field	Netlib::DyconetConnection	0xa90	byte	field_a90	ctor stores param_2 (flag); used in one method
+field	Netlib::DyconetConnection	0xa91	byte	field_a91	ctor stores param_3 (flag); used in one method
+field	Netlib::DyconetConnection	0xa94	void*	field_a94	pointer to a UserIdentifier (UserIdentifier::ctor_dtor called on it); byte flags read at +0x209/+0x20b
+field	Netlib::DyconetConnection	0xa98	void*	vftable_a98	vftable of inline sub-object, ctor
+field	Netlib::DyconetConnection	0xa9c	byte	field_a9c	zeroed in ctor
+field	Netlib::DyconetConnection	0xadc	byte[8]	field_adc	ctor sets first byte to 1; 8-byte copy from another object at +0x2c0 in methods
+field	Netlib::DyconetConnection	0xae4	ushort	field_ae4	2-byte copy from another object at +0x2c8
+field	Netlib::DyconetConnection	0xae6	byte[8]	field_ae6	ctor sets first byte to 1; 8-byte copy in methods
+field	Netlib::DyconetConnection	0xaee	byte[8]	field_aee	8-byte copy in methods
+field	Netlib::DyconetConnection	0xaf6	ushort	field_af6	2-byte copy in methods
+field	Netlib::DyconetConnection	0xaf8	byte	field_af8	zeroed in ctor/methods
+field	Netlib::DyconetConnection	0xafc	void*	vftable_afc	vftable of inline NetworkTrunkPortAddress (0x44); vfunc 0 called in one method
+field	Netlib::DyconetConnection	0xb00	byte	field_b00	zeroed in ctor
+field	Netlib::DyconetConnection	0xb40	void*	vftable_b40	vftable of inline NetworkAddress (0x74); the fields 0xb44-0xbb0 are inside its range, kept as scalars
+field	Netlib::DyconetConnection	0xb44	byte	field_b44	zeroed in ctor
+field	Netlib::DyconetConnection	0xb84	byte	field_b84	ctor sets 1
+field	Netlib::DyconetConnection	0xbac	int	field_bac	set to 4
+field	Netlib::DyconetConnection	0xbb0	int	field_bb0	set to 0x80000000 (unset sentinel)
+field	Netlib::DyconetConnection	0xbb8	void*	vftable_bb8	vftable of inline TrunkPortAddress; vfunc 0 called in one method
+field	Netlib::DyconetConnection	0xbbc	byte	field_bbc	zeroed in ctor
+field	Netlib::DyconetConnection	0xbfc	int	field_bfc	set to 4
+field	Netlib::DyconetConnection	0xc00	int	field_c00	ctor 0; copied in and out
+field	Netlib::DyconetConnection	0xc04	int	field_c04	ctor 0x80000000; copied in and out
+field	Netlib::DyconetConnection	0xc08	int	field_c08	ctor 0x80000000; copied in and out
+field	Netlib::DyconetConnection	0xc10	void*	vftable_c10	vftable of inline DyconetConnectionIndex sub-object
+field	Netlib::DyconetConnection	0xc14	byte	field_c14	zeroed in ctor
+field	Netlib::DyconetConnection	0xc54	int	field_c54	ctor 0x80000000; stored from a pointer argument in one method
+field	Netlib::DyconetConnection	0xc58	void*	vftable_c58	vftable of inline DyconetConnectionIdentifier sub-object
+field	Netlib::DyconetConnection	0xc5c	byte	field_c5c	zeroed in ctor
+field	Netlib::DyconetConnection	0xca0	int	field_ca0	ctor 0; stored from a pointer argument in one method
+field	Netlib::DyconetConnection	0xca4	int	field_ca4	ctor 0x80000000; stored from a pointer argument in one method
+field	Netlib::DyconetConnection	0xca8	int	field_ca8	zeroed in 4 methods
+field	Netlib::DyconetConnection	0xcac	void*	vftable_cac	vftable of inline NetworkTrunkPortAddress sub-object
+field	Netlib::DyconetConnection	0xcb0	byte	field_cb0	zeroed in ctor
+field	Netlib::DyconetConnection	0xcf0	void*	vftable_cf0	vftable of inline NetworkAddress sub-object
+field	Netlib::DyconetConnection	0xcf4	byte	field_cf4	zeroed in ctor
+field	Netlib::DyconetConnection	0xd34	byte	field_d34	ctor sets 1
+field	Netlib::DyconetConnection	0xd5c	int	field_d5c	set to 4
+field	Netlib::DyconetConnection	0xd60	int	field_d60	set to 0x80000000 (unset sentinel)
+field	Netlib::DyconetConnection	0xd68	void*	vftable_d68	vftable of inline DyconetConnectionIdentifier sub-object; vfunc 0 called in one method
+field	Netlib::DyconetConnection	0xd6c	byte	field_d6c	zeroed in ctor
+field	Netlib::DyconetConnection	0xdb0	int	field_db0	zeroed in ctor
+field	Netlib::DyconetConnection	0xdb4	int	field_db4	ctor 0x80000000
+field	Netlib::DyconetConnection	0xdb8	void*	vftable_db8	vftable of inline DyconetConnectionIndex sub-object
+field	Netlib::DyconetConnection	0xdbc	byte	field_dbc	zeroed in ctor
+field	Netlib::DyconetConnection	0xdfc	int	field_dfc	ctor 0x80000000
+field	Netlib::DyconetConnection	0xe00	int	field_e00	zeroed in 3 methods; compared with a pointer in 4
+field	Netlib::DyconetConnection	0xe04	byte	field_e04	used in one method
+field	Netlib::DyconetConnection	0xe08	int	field_e08	ctor sets 0x16; stored from a pointer argument in one method
+field	Netlib::DyconetConnection	0xe10	int	field_e10	ctor 0; timestamp copied from an argument
+field	Netlib::DyconetConnection	0xe14	int	field_e14	ctor 0x80000000; copied from an argument
+field	Netlib::DyconetConnection	0xe18	int	field_e18	ctor 0; compared with a 100 ms style window
+field	Netlib::DyconetConnection	0xe1c	int	field_e1c	ctor 0x80000000; set to 0x80000000 or copied from 0x714
+field	Netlib::DyconetConnection	0xe20	int	field_e20	ctor 0; timestamp pair with 0xe24
+field	Netlib::DyconetConnection	0xe24	int	field_e24	ctor 0x80000000; timestamp pair with 0xe20 (INT_MIN sentinel)
+field	Netlib::DyconetConnection	0xe28	void*	field_e28	ctor 0; pointer, +8 read in 7 methods
+field	Netlib::DyconetConnection	0xe34	void*	vftable_e34	vftable of inline DyconetConnectionIndex sub-object
+field	Netlib::DyconetConnection	0xe38	byte	field_e38	zeroed in ctor
+field	Netlib::DyconetConnection	0xe78	int	field_e78	ctor 0x80000000; zeroed in one method
+field	Netlib::DyconetConnection	0xe7c	int	field_e7c	ctor 0
+field	Netlib::DyconetConnection	0xe80	int	field_e80	ctor sets 7; set to 5 in one method
+field	Netlib::DyconetConnection	0xe84	int	field_e84	ctor sets 0x1e
+field	Netlib::DyconetConnection	0xe90	int	field_e90	ctor 0
+field	Netlib::DyconetConnection	0xe94	int	field_e94	ctor 0x80000000
+field	Netlib::DyconetConnection	0xeb0	int	field_eb0	ctor 0
+field	Netlib::DyconetConnection	0xeb4	int	field_eb4	ctor 0x80000000
+field	Netlib::DyconetConnection	0xec0	int	field_ec0	ctor 0
+field	Netlib::DyconetConnection	0xec4	int	field_ec4	ctor 0x80000000
+field	Netlib::DyconetConnection	0xec8	int	field_ec8	ctor 0
+field	Netlib::DyconetConnection	0xecc	int	field_ecc	ctor 0x80000000
+field	Netlib::DyconetConnection	0xed0	int	field_ed0	ctor 0; timestamp pair with 0xed4
+field	Netlib::DyconetConnection	0xed4	int	field_ed4	ctor 0x80000000; timestamp pair with 0xed0 (INT_MIN sentinel)
+field	Netlib::DyconetConnection	0xed8	byte	field_ed8	zeroed in ctor
+field	Netlib::DyconetConnection	0xee0	int	field_ee0	ctor 0
+field	Netlib::DyconetConnection	0xee4	int	field_ee4	ctor 0x80000000
+field	Netlib::DyconetConnection	0xee8	int	field_ee8	ctor 0
+field	Netlib::DyconetConnection	0xeec	int	field_eec	ctor 0x80000000
+field	Netlib::DyconetConnection	0xef0	byte	field_ef0	zeroed in ctor/methods; used in one method
+field	Netlib::DyconetConnection	0xef8	int	field_ef8	ctor 0
+field	Netlib::DyconetConnection	0xefc	int	field_efc	ctor 0x80000000
+field	Netlib::DyconetConnection	0xf10	void*	vftable_f10	vftable of inline DyconetConnectionIdentifier sub-object
+field	Netlib::DyconetConnection	0xf14	byte	field_f14	zeroed in ctor
+field	Netlib::DyconetConnection	0xf58	int	field_f58	ctor 0
+field	Netlib::DyconetConnection	0xf5c	int	field_f5c	ctor 0x80000000
+field	Netlib::DyconetConnection	0xf60	int	field_f60	zeroed or set to 0xb in methods (not set by ctor)
+field	Netlib::DyconetConnection	0xf64	byte	field_f64	used in one method
+field	Netlib::DyconetConnection	0xf68	int	field_f68	ctor 0; stored from a local in one method
+field	Netlib::DyconetConnection	0xf6c	int	field_f6c	ctor 0x80000000; stored from a local in one method
+field	Netlib::DyconetConnection	0xf70	int	field_f70	set to 0 in one method
+field	Netlib::DyconetConnection	0xf78	int	field_f78	ctor 0
+field	Netlib::DyconetConnection	0xf7c	int	field_f7c	ctor 0x80000000
