@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""check.py - compile a matching source with VS2005 (in the VM) and score every function it claims.
+
+Usage: python3 -I tools/match/check.py matched/<file>.cpp [-q] [--flags "/O2 /Gy"]
+
+The source marks each function it reproduces with a comment line right before it:
+    // FUNCTION: 00410ae0
+    // FUNCTION: 00410ae0 ?Clear@List@@QAEXXZ     (optional: exact obj symbol, else the best-scoring one is used)
+Optional file-wide flags line (default: /O2 /Gy):
+    // FLAGS: /O2 /Gy
+Prints a score per function; on a mismatch, prints our asm and the original asm side by side.
+Exit status 0 when every claimed function is a 100% byte match.
+"""
+import os, re, sys, tempfile, shutil
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from compare import ROOT, load_funcs, find_orig, trim, score   # noqa: E402
+from pecoff import PE, COFF                                   # noqa: E402
+from cl2005 import compile_src                                # noqa: E402
+from info import disasm_exe, disasm_obj                       # noqa: E402
+
+DEFAULT_FLAGS = '/O2 /Gy'
+EXE = os.path.join(ROOT, 'bin/Shadowrun.exe')
+
+def parse(src):
+    funcs, flags = [], DEFAULT_FLAGS
+    for line in open(src, errors='replace'):
+        m = re.match(r'\s*//\s*FUNCTION:\s*(?:0x)?([0-9a-fA-F]{8})\s*(\S+)?', line)
+        if m: funcs.append((int(m.group(1), 16), m.group(2)))
+        m = re.match(r'\s*//\s*FLAGS:\s*(.+)', line)
+        if m: flags = m.group(1).strip()
+    return funcs, flags
+
+def check(src, flags=None, quiet=False, show=True):
+    """-> list of (va, name, symbol, score, obj_len, exe_len); prints a report unless quiet"""
+    funcs, fflags = parse(src)
+    flags = flags or fflags
+    if not funcs:
+        print(f'{src}: no "// FUNCTION: <address>" lines'); return []
+    tmp = tempfile.mkdtemp(prefix='srchk')
+    try:
+        obj = os.path.join(tmp, 'out.obj')
+        rc, made = compile_src(src, obj, flags.split())
+        if not made:
+            print(f'{src}: COMPILE FAILED'); return [(va, '?', None, 0.0, 0, 0) for va, _ in funcs]
+        coff, pe, table = COFF(made), PE(EXE), load_funcs()
+        syms = coff.functions()
+        res = []
+        for va, want in funcs:
+            _, size, name = find_orig(table, f'{va:08x}')
+            eb, emask = pe.func_bytes(va, size); eb = trim(eb)
+            best = (-1.0, None, 0)
+            for s in ([want] if want else syms):
+                try: ob, orel = coff.func_bytes(s)
+                except Exception: continue
+                ob = trim(ob)
+                sc, _ = score(ob, orel, eb, emask)
+                if sc > best[0]: best = (sc, s, len(ob))
+            sc, sym, olen = best
+            res.append((va, name, sym, max(sc, 0.0), olen, len(eb)))
+            if not quiet:
+                tag = 'MATCH' if sc == 100.0 else 'DIFF '
+                print(f'{tag} {va:08x} {name}: {max(sc,0):.1f}%  sym {sym}  (ours {olen} bytes, original {len(eb)})')
+                if sc < 100.0 and show and sym:
+                    side_by_side(disasm_obj(made, sym), disasm_exe(va, size))
+        return res
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+def side_by_side(ours, orig, width=58):
+    def ins(t):
+        out = []
+        for l in t.splitlines():
+            m = re.match(r'\s*([0-9a-f]+):\s*(.*)', l)
+            if m and m.group(2).startswith('IMAGE_REL') and out:
+                out[-1] += '   ; ' + m.group(2).split()[-1]; continue
+            if m: out.append(f'{int(m.group(1),16) & 0xfff:03x} {m.group(2).strip()}'.replace('\t', ' '))
+        return out
+    a, b = ins(ours), ins(orig)
+    print(f'    {"OURS":<{width}} | ORIGINAL')
+    for i in range(max(len(a), len(b))):
+        x = a[i] if i < len(a) else ''
+        y = b[i] if i < len(b) else ''
+        norm = lambda t: re.sub(r'0x[0-9a-f]+', 'N', re.sub(r'^[0-9a-f]{3} ', '', t).split('   ;')[0].split(' <')[0])
+        mark = ' ' if norm(x) == norm(y) else '*'
+        print(f'  {mark} {x[:width]:<{width}} | {y}')
+
+def main():
+    a = sys.argv[1:]
+    if not a: sys.exit(__doc__)
+    flags = None
+    if '--flags' in a:
+        i = a.index('--flags'); flags = a[i + 1]; del a[i:i + 2]
+    quiet = '-q' in a
+    a = [x for x in a if x != '-q']
+    ok = True
+    for src in a:
+        res = check(src, flags, show=not quiet)
+        ok &= bool(res) and all(r[3] == 100.0 for r in res)
+    sys.exit(0 if ok else 1)
+
+if __name__ == '__main__':
+    main()

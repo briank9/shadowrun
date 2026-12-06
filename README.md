@@ -1,5 +1,14 @@
 # Shadowrun (2007 PC) decompilation
 
+<!-- PROGRESS:START -->
+## Matching progress
+
+![progress](docs/progress.svg)
+
+`░░░░░░░░░░░░░░░░░░░░` **0.00%** of game code bytes (1 / 26,887 functions = 0.00%) byte-identical with VS2005. 0 more within 90-99.9%.  
+Game code = all functions except the Havok and Wwise libraries and compiler-generated exception funclets. Updated by `python3 -I tools/match/progress.py`.
+<!-- PROGRESS:END -->
+
 Personal project: decompile Shadowrun.exe (own copy, Games for Windows Live version)
 to fix the dead GFWL dependency, and later port (Linux/Vulkan) and add maps.
 
