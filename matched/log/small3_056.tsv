@@ -1,0 +1,20 @@
+00b88d76	100.0	25	4	/O1 /Gy	FreeTwoBuffers: two SafeFree_Object calls (stdcall); default /O2 flags gave 50% (reg alloc), /O1 /Gy matched
+00b89af2	100.0	40	21	/O1 /Gy	bool-returning null check; default /O2 gave 61% (sub/neg/sbb form never produced); /O1 /Gy matched first try of the /O1 set (overspent compile budget)
+00b8e0d2	100.0	25	3	/O1 /Oy- /Gy	thiscall holder, address-of param passed to stdcall; needs frame pointer (/Oy-)
+00b99efe	100.0	20	3	/O1 /Gy	store to this then thiscall helper (Xui_SetOwnedString), returns this; default /O2 gave 33%
+00b9c56e	100.0	20	2	/O1 /Gy	flag test then stdcall query on handle; default /O2 gave 37%
+00ba3246	100.0	20	4	/O1 /Gy	global counter post-increment with wrap to 1 (inc mem + jne); default /O2 gave 17%
+00ba4b06	100.0	25	3	/O1 /Gy	stdcall virtual calls through global outer object (slot 3 then slot 12); default /O2 loaded fn ptr into edx
+00bb3ef5	100.0	15	2	/O1 /Gy	check non-null and not sentinel at +0x10 then stdcall SafeFree; default gave 63%
+00bcb760	100.0	25	9	default	stdcall virtual slot 17 (+0x44) with 2 args, child->s17(a,b); default flags match (an earlier /O1 attempt was the wrong flag)
+00411960	100.0	10	1	default	cdecl wcscpy_s via dllimport IAT, dst/src with 0x104 count
+00427830	100.0	15	2	default	virtual thiscall (ecx unused) with 2 int* args, ret 8, returns 0; stdcall guess was 88%
+00427a90	100.0	15	2	default	virtual thiscall, copies field +8 into first pointer arg +4, stores 1 to second; vptr needs pad 4 not 8
+0043b224	25.9	10	1	default	EH catch(...) funclet of a parent function (reads ebp-0x14 local, rethrows); not standalone-matchable, partial
+004554e0	100.0	8	1	default	thiscall copies field +0x18 into first ptr arg +4, stores 1 to second
+004824e9	25.9	8	1	default	EH catch(...) funclet of a parent function (local at ebp-0x18, rethrow); same shape as 0043b224, not standalone-matchable
+004846e0	40.0	15	9	default	stdcall(obj) releasing res at +0x2c then clearing flag; original pushes ecx for one extra stack slot, unused locals did not reproduce it
+00488a90	100.0	12	3	default	cdecl _wtoi via IAT; returns bool true; local copies of out and in keep eax/ecx order
+0049b150	100.0	10	2	default	thiscall: b=base+0xc, InterlockedDecrement(b+0x18) then LeaveCriticalSection(b) (dllimport stdcall)
+004a3900	100.0	6	1	default	thiscall two float args stored at +0x3c and +0x40
+004a3a00	100.0	12	3	/Od /Gy	virtual thiscall byte stores at +0x0d/+0x0e; /O1 and /O2 gave different code, /Od (no opt, this in a local) matched
