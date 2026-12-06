@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""cl2005.py - compile C/C++ on the Mac with the real VS2005 cl.exe (14.00.50727.42 RTM) in the Parallels VM.
+
+Usage: python3 -I tools/match/cl2005.py <src.c|src.cpp> [-o out.obj] [--] [cl flags...]
+       default flags: /O2 /Gy   (always added: /c /nologo)
+Prints cl's output; exit status = cl's.
+
+How: the VM only sees the Mac's standard folders (Z:\\Downloads etc., not Z:\\shadowrun-decomp), so the source is
+copied to ~/Downloads/srmatch/<job>/, cl runs there via `prlctl exec --current-user` (the SYSTEM session has no Z:),
+and the .obj is copied back next to the source (or to -o). VCVARS sets the include/lib paths.
+"""
+import os, shutil, subprocess, sys, uuid
+
+VM = os.environ.get('SR_VM', '7c5bd206-97a9-4f2d-86e8-824d1d27cb43')
+XCHG_MAC = os.path.expanduser('~/Downloads/srmatch')
+XCHG_WIN = r'Z:\Downloads\srmatch'
+VCVARS = r'C:\Program Files (x86)\Microsoft Visual Studio 8\VC\bin\vcvars32.bat'
+
+def compile_src(src, out=None, flags=None):
+    flags = flags or ['/O2', '/Gy']
+    job = uuid.uuid4().hex[:8]
+    d = os.path.join(XCHG_MAC, job)
+    os.makedirs(d)
+    try:
+        name = os.path.basename(src)
+        shutil.copy(src, os.path.join(d, name))
+        obj = os.path.splitext(name)[0] + '.obj'
+        cmd = (f'call "{VCVARS}" >nul && cd /d {XCHG_WIN}\\{job} && '
+               f'cl /c /nologo {" ".join(flags)} {name} /Fo{obj}')
+        r = subprocess.run(['prlctl', 'exec', VM, '--current-user', 'cmd', '/c', cmd],
+                           capture_output=True, text=True, errors='replace')
+        msg = (r.stdout + r.stderr).replace('\r', '').strip()
+        if msg and msg != name:
+            print(msg)
+        made = os.path.join(d, obj)
+        if not os.path.exists(made):
+            return 1, None
+        out = out or os.path.splitext(src)[0] + '.obj'
+        shutil.copy(made, out)
+        return r.returncode, out
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+def main(argv):
+    if not argv or argv[0] in ('-h', '--help'):
+        print(__doc__); return 2
+    src, out, flags = argv[0], None, []
+    rest = argv[1:]
+    while rest:
+        a = rest.pop(0)
+        if a == '-o': out = rest.pop(0)
+        elif a == '--': flags += rest; rest = []
+        else: flags.append(a)
+    rc, obj = compile_src(src, out, flags or None)
+    if obj: print(f'-> {obj}')
+    return rc
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

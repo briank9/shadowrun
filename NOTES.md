@@ -215,3 +215,11 @@ Recommended: separate STANDARD Windows account `decomp` for agents + SSH (contai
   compare.py on Mac), 2) S3 flag search on ~20 small functions -> first match, 3) USER GOAL: match a few percent to MEASURE
   speed - stratified random sample by function size (~1-2% of 17,339), time per bucket, 4) extrapolate total decomp time
   (low/high) per size bucket.
+- 2026-12-06 VS2005 INSTALLED + HOOKED UP. VM has cl 14.00.50727.42 (RTM) in C:\Program Files (x86)\Microsoft Visual
+  Studio 8\VC\bin (first install attempt stopped at Document Explorer's reboot prompt; a run from \\mac\ paths fails -
+  install from a local copy). The VM's Z: (\\Mac\Home) now shows only Desktop/Documents/Downloads/Movies/Music/Pictures,
+  NOT Z:\shadowrun-decomp, and the SYSTEM session (plain prlctl exec) has no Z: at all -> tools/match/cl2005.py copies
+  the source to ~/Downloads/srmatch/<job>/ and runs cl via `prlctl exec --current-user` (~1 s per compile).
+  FIRST VS2005 MATCHES (/O2 /Gy, C++ empty dtors): 00408fb0 CXuiModule::ctor_dtor and 00408300 srPCRenderThread::ctor_dtor
+  100%. NEXT = S3 flag search on ~20 small non-trivial functions (RTM first, SP1 only if RTM cannot match), then the
+  timed stratified sample.

@@ -15,7 +15,8 @@ Self-test 2026-12-05 (clang -target i386-pc-windows-msvc as a stand-in compiler,
   00408300 srPCRenderThread::ctor_dtor (mov [ecx],vftable; jmp base)  -> 100.0%, exit 0  (REL32 masked)
   wrong body (*self = 0)                                              -> 42.9%, exit 1   (reloc-site mismatch caught)
 
-Not done yet (needs VS2005): run cl.exe in the Parallels VM from the Mac (shared folder + prlctl exec, or ssh),
+cl2005.py: `python3 -I tools/match/cl2005.py src.cpp /O2 /Gy` -> src.obj (real VS2005 RTM cl in the Parallels VM).
+Not done yet: S3 = flag search (RTM vs SP1, /O1 /O2 /Oy /Ob /GS /EHsc) on ~20 small functions. Note: with __thiscall MSVC
 then S3 = flag search (RTM vs SP1, /O1 /O2 /Oy /Ob /GS /EHsc) on ~20 small functions. Note: with __thiscall MSVC
 names are like ?vf02@CSRResourceManager@@... - use --list to find them. MSVC pads with int3 between functions;
 compile with /Gy so each function gets its own COMDAT section.
