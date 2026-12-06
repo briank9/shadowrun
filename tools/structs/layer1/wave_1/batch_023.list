@@ -1,0 +1,21 @@
+# wave 1 batch 023: 10 classes. Output: tools/structs/layer1/wave_1/batch_023.tsv
+class sr::BuyMenu	5 methods	direct bases: IO::Cachable@0x0
+  base IO::Cachable at 0x0: SPEC size 0x40 (its base -) in tools/structs/layer1/wave_0p/batch_005.tsv
+class sr::Damage	5 methods	direct bases: IO::Cachable@0x0
+  base IO::Cachable at 0x0: SPEC size 0x40 (its base -) in tools/structs/layer1/wave_0p/batch_005.tsv
+class sr::Segment	4 methods	direct bases: IO::Cachable@0x0
+  base IO::Cachable at 0x0: SPEC size 0x40 (its base -) in tools/structs/layer1/wave_0p/batch_005.tsv
+class sr::SegmentEvent	5 methods	direct bases: IO::Cachable@0x0
+  base IO::Cachable at 0x0: SPEC size 0x40 (its base -) in tools/structs/layer1/wave_0p/batch_005.tsv
+class sr::XUIHudManager	5 methods	direct bases: IO::Cachable@0x0
+  base IO::Cachable at 0x0: SPEC size 0x40 (its base -) in tools/structs/layer1/wave_0p/batch_005.tsv
+class IO::RecordCommand	2 methods	direct bases: IO::LoadCommand@0x0
+  base IO::LoadCommand at 0x0: SPEC size 0x28 (its base -) in tools/structs/layer1/wave_0/batch_003.tsv
+class PreloadCommand	2 methods	direct bases: IO::LoadCommand@0x0
+  base IO::LoadCommand at 0x0: SPEC size 0x28 (its base -) in tools/structs/layer1/wave_0/batch_003.tsv
+class IO::MemoryMappedFileReadCommand	7 methods	direct bases: IO::ReadCommand@0x0
+  base IO::ReadCommand at 0x0: SPEC size 0x20 (its base -) in tools/structs/layer1/wave_0/batch_003.tsv
+class MegaReadCommand	5 methods	direct bases: IO::ReadCommand@0x0
+  base IO::ReadCommand at 0x0: SPEC size 0x20 (its base -) in tools/structs/layer1/wave_0/batch_003.tsv
+class IO::CachableRequest	2 methods	direct bases: IO::Request@0x0
+  base IO::Request at 0x0: SPEC size 0x1c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv

@@ -1,0 +1,21 @@
+# wave 1 batch 009: 10 classes. Output: tools/structs/layer1/wave_1/batch_009.tsv
+class gaia::UserConstants	5 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class gaia::botNameTable	5 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class gaia::gaiaMapProperties	4 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class sr::AIControlsManager	4 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class sr::Achievements	4 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class sr::BipedFacialExpression	5 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class sr::BipedRecord	4 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class sr::CameraManager	4 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class sr::CameraPath	4 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class sr::ControllerProfile	14 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv

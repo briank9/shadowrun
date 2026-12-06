@@ -1,0 +1,21 @@
+# wave 1 batch 028: 10 classes. Output: tools/structs/layer1/wave_1/batch_028.tsv
+class Netlib::PipeMessageClass<PCNetwork::GameUserCreateRequestMessage>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::PipeMessageClass<PCNetwork::PartyDestinationRequestMessage>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::PipeMessageClass<PCNetwork::PartyDestinationResponseMessage>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::PipeMessageClass<PCNetwork::PartyInformKickMessage>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::PipeMessageClass<PCNetwork::PartyMemberResponseMessage>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::PipeMessageClass<PCNetwork::PartyRequestKickMessage>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::PipeMessageClass<PCNetwork::PartyUserCreateRequestMessage>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::PipeMessageClass<PCNetwork::RequestVoteMessage>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::PipeMessageClass<PCNetwork::VoteCastMessage>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::PipeMessageClass<PCNetwork::VoteResultMessage>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv

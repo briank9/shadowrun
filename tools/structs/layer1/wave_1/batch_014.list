@@ -1,0 +1,21 @@
+# wave 1 batch 014: 10 classes. Output: tools/structs/layer1/wave_1/batch_014.tsv
+class Anim::BlenderNodeBase	9 methods	direct bases: Connect::NodeLite@0x0
+  base Connect::NodeLite at 0x0: SPEC size 0x08 (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class sr::ComboSlot	4 methods	direct bases: Connect::NodeLite@0x0
+  base Connect::NodeLite at 0x0: SPEC size 0x08 (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class sr::DSManager	3 methods	direct bases: DSManagerInterface@0x0
+  base DSManagerInterface at 0x0: no spec (no methods or not done) - find its size from the ctor
+class ThreadsafeDice	3 methods	direct bases: Dice@0x0
+  base Dice at 0x0: SPEC size 0x5ec (its base -) in tools/structs/layer1/wave_0/batch_002.tsv
+class PC::DXController	12 methods	direct bases: DirectX::Controller@0x0
+  base DirectX::Controller at 0x0: SPEC size 0x14 (its base -) in tools/structs/layer1/wave_0/batch_002.tsv
+class PC::KeyboardMouseInputController	15 methods	direct bases: DirectX::Controller@0x0
+  base DirectX::Controller at 0x0: SPEC size 0x14 (its base -) in tools/structs/layer1/wave_0/batch_002.tsv
+class PC::XInputController	13 methods	direct bases: DirectX::Controller@0x0
+  base DirectX::Controller at 0x0: SPEC size 0x14 (its base -) in tools/structs/layer1/wave_0/batch_002.tsv
+class DirectX::DXBaseTexture	2 methods	direct bases: DirectX::DeferredDeleteable@0x0
+  base DirectX::DeferredDeleteable at 0x0: SPEC size 0x08 (its base -) in tools/structs/layer1/wave_0/batch_002.tsv
+class DirectX::StaticIB	3 methods	direct bases: DirectX::DeferredDeleteable@0x0
+  base DirectX::DeferredDeleteable at 0x0: SPEC size 0x08 (its base -) in tools/structs/layer1/wave_0/batch_002.tsv
+class DirectX::StaticVB	5 methods	direct bases: DirectX::DeferredDeleteable@0x0
+  base DirectX::DeferredDeleteable at 0x0: SPEC size 0x08 (its base -) in tools/structs/layer1/wave_0/batch_002.tsv

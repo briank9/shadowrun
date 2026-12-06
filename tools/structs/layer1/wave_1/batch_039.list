@@ -1,0 +1,21 @@
+# wave 1 batch 039: 10 classes. Output: tools/structs/layer1/wave_1/batch_039.tsv
+class CustomMemory	19 methods	direct bases: hkMemory@0x0
+  base hkMemory at 0x0: LIBRARY class, no spec - find its size from the ctor (first own field)
+class PickupListener	3 methods	direct bases: hkPhantomOverlapListener@0x0
+  base hkPhantomOverlapListener at 0x0: LIBRARY class, no spec - find its size from the ctor (first own field)
+class sr::PhantomListener	3 methods	direct bases: hkPhantomOverlapListener@0x0
+  base hkPhantomOverlapListener at 0x0: LIBRARY class, no spec - find its size from the ctor (first own field)
+class sr::MinionDamageAppliedCallback	2 methods	direct bases: sr::DamageAppliedCallback@0x0
+  base sr::DamageAppliedCallback at 0x0: no spec (no methods or not done) - find its size from the ctor
+class sr::WeaponDamageCallback	2 methods	direct bases: sr::DamageAppliedCallback@0x0
+  base sr::DamageAppliedCallback at 0x0: no spec (no methods or not done) - find its size from the ctor
+class sr::BipedCombatUpdate	11 methods	direct bases: sr::NetUpdate@0x0
+  base sr::NetUpdate at 0x0: SPEC size 0x272 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::BipedPositionUpdate	17 methods	direct bases: sr::NetUpdate@0x0
+  base sr::NetUpdate at 0x0: SPEC size 0x272 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::BipedVisualUpdate	9 methods	direct bases: sr::NetUpdate@0x0
+  base sr::NetUpdate at 0x0: SPEC size 0x272 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::CollidablePositionUpdate	17 methods	direct bases: sr::NetUpdate@0x0
+  base sr::NetUpdate at 0x0: SPEC size 0x272 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::MagicEffectsUpdate	16 methods	direct bases: sr::NetUpdate@0x0
+  base sr::NetUpdate at 0x0: SPEC size 0x272 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv

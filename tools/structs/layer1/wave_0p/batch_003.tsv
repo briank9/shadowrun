@@ -1,0 +1,8 @@
+# wave 0p batch 003 (phantom bases). Derived-class evidence read from src/Shadowrun_exe_0005.c, 0007.c, 0008.c, 0011.c, 0012.c, 0014.c, 0041.c
+# CXuiListItem and CXuiScene: SKIPPED, no size evidence (Impl ctors CXuiListItemImpl/CXuiSceneImpl are not in the function index; CXUIBaseScene offsets are ambiguous without a base size)
+struct	Connect::Node	0x0c	-	phantom base, size proven: Adept::Difficulty ctor 0052e3d0 calls the base init (Obj_SetField8 -> this+0x08) then stores its own vftable and first own field at 0x0c; dtors end in Pool_ReleaseSlotLocked (base dtor). Checked by Claude.
+field	Connect::Node	0x00	void*	vftable	
+field	Connect::Node	0x08	uint	id_08	set by base init Obj_SetField8(param) (0046e410)
+struct	Connect::NodeLite	0x08	-	phantom base, size from derived ctors Anim::AnimState (own init at 0x08, after base call) and Anim::BlendBaseSlot (own field at 0x08)
+field	Connect::NodeLite	0x04	uint	field_04	written by base ctor helper SetFieldOff4 (Shadowrun_exe_0008.c:7120) on the AnimState ctor path (004a6f20)
+struct	Elemental::Atom	0x04	-	SIZE CLAMPED to vftable only (was unsure: phantom base, size from derived ctors Elemental::AtomList and Elemental::LOD (own pointer field at 0x70, array count at 0x74); size is a minimum, 0x00-0x6f content unknown)

@@ -1,0 +1,6 @@
+# wave 0p batch 007: 5 classes. Output: tools/structs/layer1/wave_0p/batch_007.tsv
+class PixelStorm::Emitter	PHANTOM (no RTTI, no methods of its own)	derived classes (5): PixelStorm::EmitterCube, PixelStorm::Explosion, PixelStorm::Fountain, PixelStorm::Singleton, PixelStorm::Trail
+class PixelStorm::HighCapacityEmitter	PHANTOM (no RTTI, no methods of its own)	derived classes (6): PixelStorm::HighCapacityEmitterBone, PixelStorm::HighCapacityEmitterCube, PixelStorm::HighCapacityEmitterPointList, PixelStorm::HighCapacityEmitterRibbon, PixelStorm::HighCapacityEmitterRibbonBone, PixelStorm::HighCapacityEmitterSphere
+class PixelStorm::Module	PHANTOM (no RTTI, no methods of its own)	derived classes (2): PixelStorm::Layer, PixelStorm::Renderer
+class PixelStorm::Physics	PHANTOM (no RTTI, no methods of its own)	derived classes (9): PixelStorm::Accelerated, PixelStorm::Ballistic, PixelStorm::Drag, PixelStorm::Drift, PixelStorm::Flocking, PixelStorm::Image, PixelStorm::Offset, PixelStorm::Seeker
+class PixelStorm::Pixy	PHANTOM (no RTTI, no methods of its own)	derived classes (2): PixelStorm::ColorFunction, PixelStorm::Function

@@ -1,0 +1,21 @@
+# wave 1 batch 041: 10 classes. Output: tools/structs/layer1/wave_1/batch_041.tsv
+class sr::BipedResurrectionChange	6 methods	direct bases: sr::StateOfTheWorldChange@0x0
+  base sr::StateOfTheWorldChange at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::BipedSlaveChange	6 methods	direct bases: sr::StateOfTheWorldChange@0x0
+  base sr::StateOfTheWorldChange at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::BipedWeaponChange	7 methods	direct bases: sr::StateOfTheWorldChange@0x0
+  base sr::StateOfTheWorldChange at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::EntityAddedChange	6 methods	direct bases: sr::StateOfTheWorldChange@0x0
+  base sr::StateOfTheWorldChange at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::EntityAlignmentChange	6 methods	direct bases: sr::StateOfTheWorldChange@0x0
+  base sr::StateOfTheWorldChange at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::EntityRemovedChange	6 methods	direct bases: sr::StateOfTheWorldChange@0x0
+  base sr::StateOfTheWorldChange at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::MinionSealChange	6 methods	direct bases: sr::StateOfTheWorldChange@0x0
+  base sr::StateOfTheWorldChange at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::ObjectGroupIDChange	6 methods	direct bases: sr::StateOfTheWorldChange@0x0
+  base sr::StateOfTheWorldChange at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::PlayerAbandonedChange	5 methods	direct bases: sr::StateOfTheWorldChange@0x0
+  base sr::StateOfTheWorldChange at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::PlayerAddedChange	5 methods	direct bases: sr::StateOfTheWorldChange@0x0
+  base sr::StateOfTheWorldChange at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv

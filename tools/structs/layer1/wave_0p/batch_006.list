@@ -1,0 +1,6 @@
+# wave 0p batch 006: 5 classes. Output: tools/structs/layer1/wave_0p/batch_006.tsv
+class Netlib::AllocatedObject	PHANTOM (no RTTI, no methods of its own)	derived classes (1): Netlib::CMessageBasedQosProber
+class Netlib::Nonce	PHANTOM (no RTTI, no methods of its own)	derived classes (4): Adept::PlayerIdentifier, Netlib::DyconetConnectionIdentifier, Netlib::DyconetIdentifier, Netlib::UserIdentifier
+class Netlib::bintOf<unsigned_long,unsigned_long,4>	PHANTOM (no RTTI, no methods of its own)	derived classes (1): PCNetwork::TeamIdentifier
+class Netlib::bintOf<unsigned_long,unsigned_long,5>	PHANTOM (no RTTI, no methods of its own)	derived classes (3): Netlib::DyconetConnectionIndex, Netlib::UserIndex, PCNetwork::RaceIdentifier
+class PixelStorm::Curve	PHANTOM (no RTTI, no methods of its own)	derived classes (4): PixelStorm::BinaryCurve, PixelStorm::ConstantCurve, PixelStorm::KeyedCurve, PixelStorm::RandomCurve

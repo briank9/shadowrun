@@ -1,0 +1,25 @@
+# wave 1 batch 034: 10 classes. Output: tools/structs/layer1/wave_1/batch_034.tsv
+class sr::SrVoiceDataPipe	9 methods	direct bases: Netlib::VoiceDataPipe@0x0
+  base Netlib::VoiceDataPipe at 0x0: SPEC size 0x20 (its base -) in tools/structs/layer1/wave_0/batch_006.tsv
+class PCNetwork::TeamIdentifier	8 methods	direct bases: Netlib::bintOf<unsigned_long,unsigned_long,4>@0x44;Netlib::Moniker@0x0
+  base Netlib::bintOf<unsigned_long,unsigned_long,4> at 0x44: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_006.tsv
+  base Netlib::Moniker at 0x0: SPEC size 0x50 (its base -) in tools/structs/layer1/wave_0/batch_006.tsv
+class Netlib::DyconetConnectionIndex	12 methods	direct bases: Netlib::bintOf<unsigned_long,unsigned_long,5>@0x44;Netlib::Moniker@0x0
+  base Netlib::bintOf<unsigned_long,unsigned_long,5> at 0x44: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_006.tsv
+  base Netlib::Moniker at 0x0: SPEC size 0x50 (its base -) in tools/structs/layer1/wave_0/batch_006.tsv
+class Netlib::UserIndex	2 methods	direct bases: Netlib::bintOf<unsigned_long,unsigned_long,5>@0x44;Netlib::Moniker@0x0
+  base Netlib::bintOf<unsigned_long,unsigned_long,5> at 0x44: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_006.tsv
+  base Netlib::Moniker at 0x0: SPEC size 0x50 (its base -) in tools/structs/layer1/wave_0/batch_006.tsv
+class PCNetwork::RaceIdentifier	7 methods	direct bases: Netlib::bintOf<unsigned_long,unsigned_long,5>@0x44;Netlib::Moniker@0x0
+  base Netlib::bintOf<unsigned_long,unsigned_long,5> at 0x44: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_006.tsv
+  base Netlib::Moniker at 0x0: SPEC size 0x50 (its base -) in tools/structs/layer1/wave_0/batch_006.tsv
+class PixelStorm::BinaryCurve	5 methods	direct bases: PixelStorm::Curve@0x0
+  base PixelStorm::Curve at 0x0: SPEC size 0x08 (its base -) in tools/structs/layer1/wave_0p/batch_006.tsv
+class PixelStorm::ConstantCurve	7 methods	direct bases: PixelStorm::Curve@0x0
+  base PixelStorm::Curve at 0x0: SPEC size 0x08 (its base -) in tools/structs/layer1/wave_0p/batch_006.tsv
+class PixelStorm::KeyedCurve	6 methods	direct bases: PixelStorm::Curve@0x0
+  base PixelStorm::Curve at 0x0: SPEC size 0x08 (its base -) in tools/structs/layer1/wave_0p/batch_006.tsv
+class PixelStorm::RandomCurve	4 methods	direct bases: PixelStorm::Curve@0x0
+  base PixelStorm::Curve at 0x0: SPEC size 0x08 (its base -) in tools/structs/layer1/wave_0p/batch_006.tsv
+class PixelStorm::EmitterCube	9 methods	direct bases: PixelStorm::Emitter@0x0
+  base PixelStorm::Emitter at 0x0: SPEC size 0x48 (its base -) in tools/structs/layer1/wave_0p/batch_007.tsv

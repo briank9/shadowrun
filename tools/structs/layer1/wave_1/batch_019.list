@@ -1,0 +1,21 @@
+# wave 1 batch 019: 10 classes. Output: tools/structs/layer1/wave_1/batch_019.tsv
+class sr::Biped::BipedWeaponApplyCallback	1 methods	direct bases: FasaAnim::ApplyCallback@0x0
+  base FasaAnim::ApplyCallback at 0x0: no spec (no methods or not done) - find its size from the ctor
+class sr::CameraApplyCallback	2 methods	direct bases: FasaAnim::ApplyCallback@0x0
+  base FasaAnim::ApplyCallback at 0x0: no spec (no methods or not done) - find its size from the ctor
+class sr::ObjectApplyCallback	3 methods	direct bases: FasaAnim::ApplyCallback@0x0
+  base FasaAnim::ApplyCallback at 0x0: no spec (no methods or not done) - find its size from the ctor
+class Generic::FrameClock	1 methods	direct bases: Generic::Clock@0x0
+  base Generic::Clock at 0x0: SPEC size 0x28 (its base -) in tools/structs/layer1/wave_0/batch_003.tsv
+class Generic::FastHeap	4 methods	direct bases: Generic::CustomHeap@0x0
+  base Generic::CustomHeap at 0x0: no spec (no methods or not done) - find its size from the ctor
+class Generic::ObfuscatedTypeOf<float>	2 methods	direct bases: Generic::Obfuscated@0x0
+  base Generic::Obfuscated at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_003.tsv
+class Generic::ObfuscatedTypeOf<int>	2 methods	direct bases: Generic::Obfuscated@0x0
+  base Generic::Obfuscated at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_003.tsv
+class Generic::ObfuscatedTypeOf<unsigned_int>	2 methods	direct bases: Generic::Obfuscated@0x0
+  base Generic::Obfuscated at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_003.tsv
+class Generic::ObfuscatedTypeOf<unsigned_long>	2 methods	direct bases: Generic::Obfuscated@0x0
+  base Generic::Obfuscated at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_003.tsv
+class Adept::MainThread	3 methods	direct bases: Generic::Thread@0x0
+  base Generic::Thread at 0x0: SPEC size 0x1a (its base -) in tools/structs/layer1/wave_0/batch_003.tsv

@@ -1,0 +1,21 @@
+# wave 1 batch 022: 10 classes. Output: tools/structs/layer1/wave_1/batch_022.tsv
+class Elemental::TonemapEvent	5 methods	direct bases: IO::Cachable@0x0
+  base IO::Cachable at 0x0: SPEC size 0x40 (its base -) in tools/structs/layer1/wave_0p/batch_005.tsv
+class Elemental::VertexDeclaration	3 methods	direct bases: IO::Cachable@0x0
+  base IO::Cachable at 0x0: SPEC size 0x40 (its base -) in tools/structs/layer1/wave_0p/batch_005.tsv
+class FasaAnim::CachableAnim	5 methods	direct bases: IO::Cachable@0x0
+  base IO::Cachable at 0x0: SPEC size 0x40 (its base -) in tools/structs/layer1/wave_0p/batch_005.tsv
+class FasaAnim::RedirectionTable	5 methods	direct bases: IO::Cachable@0x0
+  base IO::Cachable at 0x0: SPEC size 0x40 (its base -) in tools/structs/layer1/wave_0p/batch_005.tsv
+class FasaAnim::Rig	4 methods	direct bases: IO::Cachable@0x0
+  base IO::Cachable at 0x0: SPEC size 0x40 (its base -) in tools/structs/layer1/wave_0p/batch_005.tsv
+class PixelStorm::DirectionalHitTemplate	4 methods	direct bases: IO::Cachable@0x0
+  base IO::Cachable at 0x0: SPEC size 0x40 (its base -) in tools/structs/layer1/wave_0p/batch_005.tsv
+class PixelStorm::RumbleTemplate	4 methods	direct bases: IO::Cachable@0x0
+  base IO::Cachable at 0x0: SPEC size 0x40 (its base -) in tools/structs/layer1/wave_0p/batch_005.tsv
+class PixelStorm::ScreenShakeTemplate	4 methods	direct bases: IO::Cachable@0x0
+  base IO::Cachable at 0x0: SPEC size 0x40 (its base -) in tools/structs/layer1/wave_0p/batch_005.tsv
+class PixelStorm::Specification	3 methods	direct bases: IO::Cachable@0x0
+  base IO::Cachable at 0x0: SPEC size 0x40 (its base -) in tools/structs/layer1/wave_0p/batch_005.tsv
+class PixelStorm::StickMoveTemplate	4 methods	direct bases: IO::Cachable@0x0
+  base IO::Cachable at 0x0: SPEC size 0x40 (its base -) in tools/structs/layer1/wave_0p/batch_005.tsv

@@ -1,0 +1,21 @@
+# wave 1 batch 010: 10 classes. Output: tools/structs/layer1/wave_1/batch_010.tsv
+class sr::ControlsManager	14 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class sr::Dialogue	4 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class sr::DialogueControl	5 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class sr::DialogueControlEntry	4 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class sr::EmitterPlacement	6 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class sr::FacialExpression	4 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class sr::HUDBitmap	5 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class sr::HUDElement	16 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class sr::HUDElementList	5 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class sr::HUDWindow	7 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv

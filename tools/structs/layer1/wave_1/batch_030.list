@@ -1,0 +1,21 @@
+# wave 1 batch 030: 10 classes. Output: tools/structs/layer1/wave_1/batch_030.tsv
+class Netlib::TransactionClass<PCNetwork::PartyUserTransaction>	2 methods	direct bases: Netlib::AbstractTransactionClass@0x0
+  base Netlib::AbstractTransactionClass at 0x0: no spec (no methods or not done) - find its size from the ctor
+class Netlib::CMessageBasedQosProber	9 methods	direct bases: Netlib::AllocatedObject@0x8
+  base Netlib::AllocatedObject at 0x8: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_006.tsv
+class Adept::NetMessage	2 methods	direct bases: Netlib::Bitstream@0x0
+  base Netlib::Bitstream at 0x0: SPEC size 0x36 (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Memory::Bitstream	1 methods	direct bases: Netlib::Bitstream@0x0
+  base Netlib::Bitstream at 0x0: SPEC size 0x36 (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::Packet	4 methods	direct bases: Netlib::Bitstream@0x0
+  base Netlib::Bitstream at 0x0: SPEC size 0x36 (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::FriendGameSearch	10 methods	direct bases: Netlib::CGameSearchBase@0x0
+  base Netlib::CGameSearchBase at 0x0: SPEC size 0x96 (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::GameSearch	10 methods	direct bases: Netlib::CGameSearchBase@0x0
+  base Netlib::CGameSearchBase at 0x0: SPEC size 0x96 (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::CMessageBasedQosManager	15 methods	direct bases: Netlib::CQosManagerBase@0x0
+  base Netlib::CQosManagerBase at 0x0: no spec (no methods or not done) - find its size from the ctor
+class Netlib::CQosManager	12 methods	direct bases: Netlib::CQosManagerBase@0x0
+  base Netlib::CQosManagerBase at 0x0: no spec (no methods or not done) - find its size from the ctor
+class ShadowrunConsole	3 methods	direct bases: Netlib::Console@0x0
+  base Netlib::Console at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0/batch_004.tsv

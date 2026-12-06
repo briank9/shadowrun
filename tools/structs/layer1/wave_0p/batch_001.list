@@ -1,0 +1,6 @@
+# wave 0p batch 001: 5 classes. Output: tools/structs/layer1/wave_0p/batch_001.tsv
+class Adept::ApplicationTask	PHANTOM (no RTTI, no methods of its own)	derived classes (6): Adept::FryDeathRowTask, Adept::ManageTextureCacheTask, Adept::ProcessAudioTask, Adept::ProcessVoiceTask, Adept::RoutePacketsTask, sr::DrawGraphsTask
+class Adept::Cell	PHANTOM (no RTTI, no methods of its own)	derived classes (3): Adept::CellBlock, Adept::Hell, Adept::SectorMap
+class Adept::EntityManager	PHANTOM (no RTTI, no methods of its own)	derived classes (1): sr::ObjectManager
+class Adept::ISoundArea	PHANTOM (no RTTI, no methods of its own)	derived classes (1): gaia::CSoundArea
+class Adept::Portal	PHANTOM (no RTTI, no methods of its own)	derived classes (1): sr::srPortal

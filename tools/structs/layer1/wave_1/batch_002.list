@@ -1,0 +1,21 @@
+# wave 1 batch 002: 10 classes. Output: tools/structs/layer1/wave_1/batch_002.tsv
+class sr::ObjectManager	40 methods	direct bases: Adept::EntityManager@0x0
+  base Adept::EntityManager at 0x0: SPEC size 0x13c (its base -) in tools/structs/layer1/wave_0p/batch_001.tsv
+class gaia::CSoundArea	6 methods	direct bases: Adept::ISoundArea@0x0
+  base Adept::ISoundArea at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_001.tsv
+class PCNetwork::PCNetworkManager	11 methods	direct bases: Adept::Network@0x0
+  base Adept::Network at 0x0: SPEC size 0x05 (its base -) in tools/structs/layer1/wave_0/batch_001.tsv
+class Adept::OrderFormWithPlacement	1 methods	direct bases: Adept::OrderForm@0x0
+  base Adept::OrderForm at 0x0: SPEC size 0x54 (its base -) in tools/structs/layer1/wave_0/batch_001.tsv
+class sr::OrderFormMeleeDamage	5 methods	direct bases: Adept::OrderForm@0x0
+  base Adept::OrderForm at 0x0: SPEC size 0x54 (its base -) in tools/structs/layer1/wave_0/batch_001.tsv
+class sr::srPortal	15 methods	direct bases: Adept::Portal@0x0
+  base Adept::Portal at 0x0: SPEC size 0x130 (its base -) in tools/structs/layer1/wave_0p/batch_001.tsv
+class Adept::ReceiverDataMessageOf<Adept::AIInterface*>	1 methods	direct bases: Adept::ReceiverMessage@0x0
+  base Adept::ReceiverMessage at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_001.tsv
+class Adept::ReceiverDataMessageOf<Adept::AnimMessageData>	1 methods	direct bases: Adept::ReceiverMessage@0x0
+  base Adept::ReceiverMessage at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_001.tsv
+class Adept::ReceiverDataMessageOf<Adept::DangerZoneMessageData>	2 methods	direct bases: Adept::ReceiverMessage@0x0
+  base Adept::ReceiverMessage at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_001.tsv
+class Adept::ReceiverDataMessageOf<Adept::TookDamageMessageData>	1 methods	direct bases: Adept::ReceiverMessage@0x0
+  base Adept::ReceiverMessage at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_001.tsv

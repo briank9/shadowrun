@@ -1,0 +1,21 @@
+# wave 1 batch 042: 10 classes. Output: tools/structs/layer1/wave_1/batch_042.tsv
+class sr::PlayerAlignmentChange	5 methods	direct bases: sr::StateOfTheWorldChange@0x0
+  base sr::StateOfTheWorldChange at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::PlayerBindBipedChange	5 methods	direct bases: sr::StateOfTheWorldChange@0x0
+  base sr::StateOfTheWorldChange at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::PlayerConnectToWorldChange	5 methods	direct bases: sr::StateOfTheWorldChange@0x0
+  base sr::StateOfTheWorldChange at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::PlayerInventoryChange	5 methods	direct bases: sr::StateOfTheWorldChange@0x0
+  base sr::StateOfTheWorldChange at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::PlayerObserveBipedChange	5 methods	direct bases: sr::StateOfTheWorldChange@0x0
+  base sr::StateOfTheWorldChange at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::PlayerRemovedChange	5 methods	direct bases: sr::StateOfTheWorldChange@0x0
+  base sr::StateOfTheWorldChange at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::PlayerRespawnSync	5 methods	direct bases: sr::StateOfTheWorldChange@0x0
+  base sr::StateOfTheWorldChange at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::PlayerSpectatorChange	5 methods	direct bases: sr::StateOfTheWorldChange@0x0
+  base sr::StateOfTheWorldChange at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::WeaponAmmoChange	7 methods	direct bases: sr::StateOfTheWorldChange@0x0
+  base sr::StateOfTheWorldChange at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::WorldResetChange	6 methods	direct bases: sr::StateOfTheWorldChange@0x0
+  base sr::StateOfTheWorldChange at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv

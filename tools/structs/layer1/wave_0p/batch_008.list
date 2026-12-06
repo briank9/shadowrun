@@ -1,0 +1,2 @@
+# wave 0p batch 008: 1 classes. Output: tools/structs/layer1/wave_0p/batch_008.tsv
+class PixelStorm::TubeRenderer	PHANTOM (no RTTI, no methods of its own)	derived classes (6): PixelStorm::HexTubeRenderer, PixelStorm::PentaTubeRenderer, PixelStorm::RibbonCrossRenderer, PixelStorm::RibbonRenderer, PixelStorm::SquareTubeRenderer, PixelStorm::TriTubeRenderer

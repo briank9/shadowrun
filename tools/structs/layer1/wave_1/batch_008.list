@@ -1,0 +1,21 @@
+# wave 1 batch 008: 10 classes. Output: tools/structs/layer1/wave_1/batch_008.tsv
+class TestNode	14 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class XUIResource	5 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class gaia::AIMap_Data	5 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class gaia::AreaOfOperation	6 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class gaia::AreaOpFile	5 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class gaia::EncounterList	5 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class gaia::LocatorObject	7 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class gaia::MovePoint	3 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class gaia::ScriptStringTable	5 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class gaia::TriggerList	5 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv

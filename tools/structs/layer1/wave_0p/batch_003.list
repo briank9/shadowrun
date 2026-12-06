@@ -1,0 +1,6 @@
+# wave 0p batch 003: 5 classes. Output: tools/structs/layer1/wave_0p/batch_003.tsv
+class CXuiListItem	PHANTOM (no RTTI, no methods of its own)	derived classes (1): CXuiListItemImpl
+class CXuiScene	PHANTOM (no RTTI, no methods of its own)	derived classes (1): CXuiSceneImpl
+class Connect::Node	PHANTOM (no RTTI, no methods of its own)	derived classes (92): Adept::AI_MapProperties, Adept::AI_RoomData, Adept::AI_RoomPop, Adept::BSPTree, Adept::Cinema, Adept::ComponentPlacement, Adept::Difficulty, Adept::DifficultyEntry
+class Connect::NodeLite	PHANTOM (no RTTI, no methods of its own)	derived classes (5): Anim::AnimState, Anim::AnimTransitionData, Anim::BlendBaseSlot, Anim::BlenderNodeBase, sr::ComboSlot
+class Elemental::Atom	PHANTOM (no RTTI, no methods of its own)	derived classes (2): Elemental::AtomList, Elemental::LOD

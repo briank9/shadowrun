@@ -1,0 +1,83 @@
+# wave 0p batch 002: phantom bases, layout from derived-class constructors.
+# Adept::Sector: only derived sr::srSector (ctor 007a1fc0): base ctor Obj_InitFieldsAfterBase, own vftable and fields from 0x180.
+# Adept::SourceElement: derived Adept::Shape (ctor 0051a780 / 00519ef0), Adept::JointElement (ctor 00518410), Adept::ChoppedElement (dtor 005192d0 only); base chain Wrap_00565850 -> Transform_ResetDefaults -> Ctor_InitTransformDefaults; own fields start at 0x150 in Shape and JointElement.
+# Adept::World: only derived Havok::World (ctor 00610560): base ctor hk_004f3c10, own fields start at 0x154.
+# Fields listed are only those the base-side constructor chain writes (partial where the chain was read only in part).
+struct	Adept::Sector	0x180	-	phantom base, size from ctor of sr::srSector (only derived; base ctor Obj_InitFieldsAfterBase, own fields from 0x180); base chain touches 0x120-0x160
+field	Adept::Sector	0x120	uint	field_120	zeroed in base ctor Obj_InitFieldsAfterBase
+field	Adept::Sector	0x124	uint	field_124	zeroed in base ctor
+field	Adept::Sector	0x128	uint	field_128	zeroed in base ctor
+field	Adept::Sector	0x12c	uint	field_12c	zeroed in base ctor
+field	Adept::Sector	0x130	uint	field_130	zeroed in base ctor
+field	Adept::Sector	0x134	uint	field_134	zeroed in base ctor
+field	Adept::Sector	0x138	uint	field_138	zeroed in base ctor
+field	Adept::Sector	0x13c	uint	field_13c	zeroed in base ctor
+field	Adept::Sector	0x144	uint	field_144	zeroed in base ctor
+field	Adept::Sector	0x148	uint	field_148	copied from global in base ctor
+field	Adept::Sector	0x14c	uint	field_14c	copied from global in base ctor
+field	Adept::Sector	0x150	uint	field_150	copied from global in base ctor
+field	Adept::Sector	0x154	uint	field_154	copied from global in base ctor
+field	Adept::Sector	0x158	uint	field_158	copied from global in base ctor
+field	Adept::Sector	0x15c	uint	field_15c	copied from global in base ctor
+field	Adept::Sector	0x160	uint	field_160	zeroed in base ctor (last base write seen)
+
+struct	Adept::SourceElement	0x150	-	phantom base, size from ctors of Adept::Shape and Adept::JointElement (first own init at 0x150; Chopped dtor uses 0x150 too); base chain Wrap_00565850 -> Transform_ResetDefaults -> Ctor_InitTransformDefaults writes 0x08-0x14c
+field	Adept::SourceElement	0x08	uint	id_08	set by Obj_SetField8 (same helper as Adept::Receiver id_08)
+field	Adept::SourceElement	0x0c	uint	field_0c	zeroed in Ctor_InitTransformDefaults
+field	Adept::SourceElement	0x10	uint	field_10	zeroed in Ctor_InitTransformDefaults
+field	Adept::SourceElement	0x18	uint	field_18	zeroed in Ctor_InitTransformDefaults
+field	Adept::SourceElement	0x1c	uint	field_1c	zeroed in Ctor_InitTransformDefaults
+field	Adept::SourceElement	0x20	uint	field_20	zeroed in Ctor_InitTransformDefaults
+field	Adept::SourceElement	0x24	uint	field_24	zeroed in Ctor_InitTransformDefaults
+field	Adept::SourceElement	0x2c	uint	field_2c	zeroed in Ctor_InitTransformDefaults
+field	Adept::SourceElement	0x30	uint	field_30	zeroed in Ctor_InitTransformDefaults
+field	Adept::SourceElement	0x34	uint	field_34	zeroed in Ctor_InitTransformDefaults
+field	Adept::SourceElement	0x38	uint	field_38	zeroed in Ctor_InitTransformDefaults
+field	Adept::SourceElement	0x40	float	field_40	copied from global in Ctor_InitTransformDefaults; read as float by derived methods
+field	Adept::SourceElement	0x44	float	field_44	copied from global in Ctor_InitTransformDefaults; read as float by derived methods
+field	Adept::SourceElement	0x48	float	field_48	copied from global in Ctor_InitTransformDefaults; read as float by derived methods
+field	Adept::SourceElement	0x4c	uint	field_4c	copied from global in Ctor_InitTransformDefaults
+field	Adept::SourceElement	0x50	uint	field_50	copied from global in Ctor_InitTransformDefaults
+field	Adept::SourceElement	0x54	uint	field_54	copied from global in Ctor_InitTransformDefaults
+field	Adept::SourceElement	0x58	uint	field_58	copied from global in Ctor_InitTransformDefaults
+field	Adept::SourceElement	0x5c	uint	field_5c	copied from global in Ctor_InitTransformDefaults
+field	Adept::SourceElement	0x60	uint	field_60	copied from global in Ctor_InitTransformDefaults
+field	Adept::SourceElement	0x64	uint	field_64	copied from global in Ctor_InitTransformDefaults
+field	Adept::SourceElement	0x68	uint	field_68	copied from global in Ctor_InitTransformDefaults
+field	Adept::SourceElement	0x78	uint	field_78	copied from global in Ctor_InitTransformDefaults
+field	Adept::SourceElement	0x7c	uint	field_7c	copied from global in Ctor_InitTransformDefaults
+field	Adept::SourceElement	0xc0	float	field_c0	1.0f in Transform_ResetDefaults (identity diagonal)
+field	Adept::SourceElement	0xc4	uint	field_c4	zeroed in Transform_ResetDefaults
+field	Adept::SourceElement	0xc8	uint	field_c8	zeroed in Transform_ResetDefaults
+field	Adept::SourceElement	0xcc	uint	field_cc	zeroed in Transform_ResetDefaults
+field	Adept::SourceElement	0xd0	float	field_d0	1.0f in Transform_ResetDefaults (identity diagonal)
+field	Adept::SourceElement	0xd4	uint	field_d4	zeroed in Transform_ResetDefaults
+field	Adept::SourceElement	0xd8	uint	field_d8	zeroed in Transform_ResetDefaults
+field	Adept::SourceElement	0xdc	uint	field_dc	zeroed in Transform_ResetDefaults
+field	Adept::SourceElement	0xe0	float	field_e0	1.0f in Transform_ResetDefaults (identity diagonal)
+field	Adept::SourceElement	0xe4	uint	field_e4	zeroed in Transform_ResetDefaults
+field	Adept::SourceElement	0xe8	uint	field_e8	zeroed in Transform_ResetDefaults
+field	Adept::SourceElement	0xec	uint	field_ec	zeroed in Transform_ResetDefaults
+field	Adept::SourceElement	0xf0	float	field_f0	1.0f in Transform_ResetDefaults (identity diagonal)
+field	Adept::SourceElement	0xf4	uint	field_f4	zeroed in Transform_ResetDefaults
+field	Adept::SourceElement	0xf8	uint	field_f8	zeroed in Transform_ResetDefaults
+field	Adept::SourceElement	0xfc	uint	field_fc	zeroed in Transform_ResetDefaults
+field	Adept::SourceElement	0x100	float	field_100	1.0f in Transform_ResetDefaults (identity diagonal)
+field	Adept::SourceElement	0x104	uint	field_104	zeroed in Transform_ResetDefaults
+field	Adept::SourceElement	0x108	uint	field_108	zeroed in Transform_ResetDefaults
+field	Adept::SourceElement	0x120	uint	field_120	zeroed in Transform_ResetDefaults
+field	Adept::SourceElement	0x124	uint	field_124	zeroed in Transform_ResetDefaults
+field	Adept::SourceElement	0x128	uint	field_128	zeroed in Transform_ResetDefaults
+field	Adept::SourceElement	0x12c	uint	field_12c	zeroed in Transform_ResetDefaults
+field	Adept::SourceElement	0x130	uint	field_130	zeroed in Transform_ResetDefaults
+field	Adept::SourceElement	0x134	uint	field_134	zeroed in Transform_ResetDefaults
+field	Adept::SourceElement	0x138	uint	field_138	zeroed in Transform_ResetDefaults
+field	Adept::SourceElement	0x13c	float	field_13c	1.0f in Transform_ResetDefaults
+field	Adept::SourceElement	0x140	uint	field_140	copied from global in Transform_ResetDefaults
+field	Adept::SourceElement	0x144	uint	field_144	copied from global in Transform_ResetDefaults
+field	Adept::SourceElement	0x148	uint	field_148	copied from global in Transform_ResetDefaults
+
+struct	Adept::World	0x154	-	phantom base, size from ctor of Havok::World (only derived; own fields from 0x154); base ctor hk_004f3c10 (calls Adept::Entity::ctor_dtor) writes up to 0x128, so the layout is not fully settled
+field	Adept::World	0x00	void*	vftable	set via Entity ctor chain (unverified); Havok::World stores its own vftable over it
+field	Adept::World	0x98	Handle	field_98	zeroed in base ctor hk_004f3c10; validated and released in Havok::World dtor via g_HandleTable
+field	Adept::World	0x9c	Handle	field_9c	zeroed in base ctor hk_004f3c10; validated and released in Havok::World dtor via g_HandleTable

@@ -1,0 +1,21 @@
+# wave 1 batch 043: 10 classes. Output: tools/structs/layer1/wave_1/batch_043.tsv
+class sr::XUIAlertCommand	5 methods	direct bases: sr::XUICommand@0x0
+  base sr::XUICommand at 0x0: SPEC size 0x88 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::XUIBladeCommand	2 methods	direct bases: sr::XUICommand@0x0
+  base sr::XUICommand at 0x0: SPEC size 0x88 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::XUIDoubleIntCommand	2 methods	direct bases: sr::XUICommand@0x0
+  base sr::XUICommand at 0x0: SPEC size 0x88 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::XUIJoinServerCommand	2 methods	direct bases: sr::XUICommand@0x0
+  base sr::XUICommand at 0x0: SPEC size 0x88 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::XUIMessageBoxCommand	4 methods	direct bases: sr::XUICommand@0x0
+  base sr::XUICommand at 0x0: SPEC size 0x88 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::XUISetPlayerExcludedMapsCommand	2 methods	direct bases: sr::XUICommand@0x0
+  base sr::XUICommand at 0x0: SPEC size 0x88 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::XUISetPlayerMatchSizeCommand	2 methods	direct bases: sr::XUICommand@0x0
+  base sr::XUICommand at 0x0: SPEC size 0x88 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::XUISingleBoolCommand	2 methods	direct bases: sr::XUICommand@0x0
+  base sr::XUICommand at 0x0: SPEC size 0x88 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::XUISingleIntCommand	2 methods	direct bases: sr::XUICommand@0x0
+  base sr::XUICommand at 0x0: SPEC size 0x88 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::XUISingleVoidPointerCommand	3 methods	direct bases: sr::XUICommand@0x0
+  base sr::XUICommand at 0x0: SPEC size 0x88 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv

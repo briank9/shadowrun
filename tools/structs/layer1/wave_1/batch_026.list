@@ -1,0 +1,21 @@
+# wave 1 batch 026: 10 classes. Output: tools/structs/layer1/wave_1/batch_026.tsv
+class Netlib::MessengerMessageClass<PCNetwork::AdvertisedGameMessage>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::MessengerMessageClass<PCNetwork::GameJoinReserveMessage>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::MessengerMessageClass<PCNetwork::GameJoinResponseMessage>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::MessengerMessageClass<PCNetwork::PartyJoinReserveMessage>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::MessengerMessageClass<PCNetwork::PartyJoinResponseMessage>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::MessengerMessageClass<PCNetwork::PartyMemberJoinAcknowledgeMessage>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::MessengerMessageClass<PCNetwork::PartyStatusRequestMessage>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::MessengerMessageClass<PCNetwork::PartyStatusResponseMessage>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::PipeMessageClass<Netlib::ChangeAuthorityMessage>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::PipeMessageClass<Netlib::ClientMigrationResponse>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv

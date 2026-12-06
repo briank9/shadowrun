@@ -1,0 +1,6 @@
+# wave 0p batch 004: 5 classes. Output: tools/structs/layer1/wave_0p/batch_004.tsv
+class Elemental::BaseTexture	PHANTOM (no RTTI, no methods of its own)	derived classes (3): Elemental::CubeTexture, Elemental::Texture, Elemental::VolumeTexture
+class Elemental::Child	PHANTOM (no RTTI, no methods of its own)	derived classes (5): Elemental::EnvMap, Elemental::Group, Elemental::Instance, Elemental::Light, sr::SmartlinkElement
+class Elemental::Element	PHANTOM (no RTTI, no methods of its own)	derived classes (6): Adept::DecalManager, Elemental::LightShaftElement, Elemental::List, Elemental::Root, PixelStorm::EffectElement, sr::SegmentManager
+class Elemental::LightManager	PHANTOM (no RTTI, no methods of its own)	derived classes (1): sr::srLightManager
+class Elemental::Primitive	PHANTOM (no RTTI, no methods of its own)	derived classes (9): Adept::DecalSet, Elemental::IndexedPrimitive, Elemental::LightShaftPrimitive, Elemental::SortedPrimitive, Elemental::TextPrimitive, PixelStorm::LayerInstance, sr::SegmentSet, sr::SmartlinkPrimitive

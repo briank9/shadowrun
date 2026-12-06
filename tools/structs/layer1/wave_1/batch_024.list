@@ -1,0 +1,21 @@
+# wave 1 batch 024: 10 classes. Output: tools/structs/layer1/wave_1/batch_024.tsv
+class IO::LoaderRequestQueue	3 methods	direct bases: IO::RequestQueue@0x0
+  base IO::RequestQueue at 0x0: SPEC size 0x1c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class sr::srResourceManager	3 methods	direct bases: IO::ResourceManager@0x0
+  base IO::ResourceManager at 0x0: SPEC size 0x38 (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class IO::DynamicStream	4 methods	direct bases: IO::Stream@0x0
+  base IO::Stream at 0x0: SPEC size 0x38 (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class IO::File	6 methods	direct bases: IO::Stream@0x0
+  base IO::Stream at 0x0: SPEC size 0x38 (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class IO::Resource	5 methods	direct bases: IO::Stream@0x0
+  base IO::Stream at 0x0: SPEC size 0x38 (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class IO::ClientUser::EISDActionUser	7 methods	direct bases: ISDActionUser@0x0
+  base ISDActionUser at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_005.tsv
+class IO::ClientUser	12 methods	direct bases: ISDClientUser@0x0
+  base ISDClientUser at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_005.tsv
+class IO::ClientUser::EISDInputUser	7 methods	direct bases: ISDInputUser@0x0
+  base ISDInputUser at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_005.tsv
+class CSRResourceManager	13 methods	direct bases: IXuiResourceManager@0x0
+  base IXuiResourceManager at 0x0: no spec (no methods or not done) - find its size from the ctor
+class CSRResourceReader	13 methods	direct bases: IXuiResourceReader@0x0
+  base IXuiResourceReader at 0x0: no spec (no methods or not done) - find its size from the ctor

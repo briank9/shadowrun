@@ -1,0 +1,6 @@
+# wave 0p batch 002: 5 classes. Output: tools/structs/layer1/wave_0p/batch_002.tsv
+class Adept::Sector	PHANTOM (no RTTI, no methods of its own)	derived classes (1): sr::srSector
+class Adept::SourceElement	PHANTOM (no RTTI, no methods of its own)	derived classes (3): Adept::ChoppedElement, Adept::JointElement, Adept::Shape
+class Adept::World	PHANTOM (no RTTI, no methods of its own)	derived classes (1): Havok::World
+class CXuiControl	PHANTOM (no RTTI, no methods of its own)	derived classes (1): CXuiControlImpl
+class CXuiList	PHANTOM (no RTTI, no methods of its own)	derived classes (2): CXUIMultiColDisplayList, CXuiListImpl

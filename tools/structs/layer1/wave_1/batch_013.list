@@ -1,0 +1,21 @@
+# wave 1 batch 013: 10 classes. Output: tools/structs/layer1/wave_1/batch_013.tsv
+class sr::srEventObject	3 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class sr::srGameTypeMasterEntry	4 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class sr::srGameTypeRaceData	7 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class sr::srGameTypeSound	4 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class sr::teamMapData	5 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class gaia::AICache	4 methods	direct bases: Connect::NodeCache@0x0
+  base Connect::NodeCache at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_001.tsv
+class sr::ProjectileCache	3 methods	direct bases: Connect::NodeCache@0x0
+  base Connect::NodeCache at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_001.tsv
+class Anim::AnimState	10 methods	direct bases: Connect::NodeLite@0x0
+  base Connect::NodeLite at 0x0: SPEC size 0x08 (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class Anim::AnimTransitionData	4 methods	direct bases: Connect::NodeLite@0x0
+  base Connect::NodeLite at 0x0: SPEC size 0x08 (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class Anim::BlendBaseSlot	5 methods	direct bases: Connect::NodeLite@0x0
+  base Connect::NodeLite at 0x0: SPEC size 0x08 (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv

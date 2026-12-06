@@ -1,0 +1,21 @@
+# wave 1 batch 021: 10 classes. Output: tools/structs/layer1/wave_1/batch_021.tsv
+class DirectX::EffectIncludeManager	3 methods	direct bases: ID3DXInclude@0x0
+  base ID3DXInclude at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_005.tsv
+class Adept::AdeptShellData	4 methods	direct bases: IO::Cachable@0x0
+  base IO::Cachable at 0x0: SPEC size 0x40 (its base -) in tools/structs/layer1/wave_0p/batch_005.tsv
+class Adept::ComponentModel	7 methods	direct bases: IO::Cachable@0x0
+  base IO::Cachable at 0x0: SPEC size 0x40 (its base -) in tools/structs/layer1/wave_0p/batch_005.tsv
+class Adept::Decal	5 methods	direct bases: IO::Cachable@0x0
+  base IO::Cachable at 0x0: SPEC size 0x40 (its base -) in tools/structs/layer1/wave_0p/batch_005.tsv
+class Elemental::CameraState	5 methods	direct bases: IO::Cachable@0x0
+  base IO::Cachable at 0x0: SPEC size 0x40 (its base -) in tools/structs/layer1/wave_0p/batch_005.tsv
+class Elemental::ConstantTable	4 methods	direct bases: IO::Cachable@0x0
+  base IO::Cachable at 0x0: SPEC size 0x40 (its base -) in tools/structs/layer1/wave_0p/batch_005.tsv
+class Elemental::LightShaft	4 methods	direct bases: IO::Cachable@0x0
+  base IO::Cachable at 0x0: SPEC size 0x40 (its base -) in tools/structs/layer1/wave_0p/batch_005.tsv
+class Elemental::ShaderBall	7 methods	direct bases: IO::Cachable@0x0
+  base IO::Cachable at 0x0: SPEC size 0x40 (its base -) in tools/structs/layer1/wave_0p/batch_005.tsv
+class Elemental::Style	6 methods	direct bases: IO::Cachable@0x0
+  base IO::Cachable at 0x0: SPEC size 0x40 (its base -) in tools/structs/layer1/wave_0p/batch_005.tsv
+class Elemental::TonemapControl	7 methods	direct bases: IO::Cachable@0x0
+  base IO::Cachable at 0x0: SPEC size 0x40 (its base -) in tools/structs/layer1/wave_0p/batch_005.tsv

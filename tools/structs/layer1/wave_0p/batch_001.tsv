@@ -1,0 +1,17 @@
+# wave 0p batch 001 (PHANTOM bases). Layout from derived classes' ctor/dtor and field usage.
+# Phantom bases have no RTTI and no own methods, so only vftable and shared offsets are listed.
+struct	Adept::ApplicationTask	0x04	-	phantom base, derived classes (Adept::FryDeathRowTask, ManageTextureCacheTask, ProcessAudioTask, ProcessVoiceTask, RoutePacketsTask, sr::DrawGraphsTask) only store their vftable in ctor and have no own fields; size is a minimum
+field	Adept::ApplicationTask	0x00	void*	vftable	stored by derived ctors (no base ctor call visible)
+
+struct	Adept::Cell	0x04	-	SIZE CLAMPED to vftable only (was unsure: phantom base, size from ctors of Adept::CellBlock (first own offset 0x120) and Adept::SectorMap (own init starts 0x174, base init call first); smallest taken; Adept::SectorMap also touches 0x120 so overlap uncertain; Adept::Hell ctor not found)
+field	Adept::Cell	0x00	void*	vftable	stored by CellBlock and SectorMap ctor/dtor
+
+struct	Adept::EntityManager	0x13c	-	phantom base, size from ctor of sr::ObjectManager (base init call first, then vftable, own fields from 0x13c); only one derived class; fields 0x04-0x13b not determined
+field	Adept::EntityManager	0x00	void*	vftable	stored by sr::ObjectManager ctor
+
+struct	Adept::ISoundArea	0x04	-	phantom base, only vftable visible; gaia::CSoundArea ctor has no separate base call and stores its own fields from 0x04; size is a minimum
+field	Adept::ISoundArea	0x00	void*	vftable	stored by gaia::CSoundArea ctor/dtor
+
+struct	Adept::Portal	0x130	-	phantom base, size from ctor of sr::srPortal (base init call Wrap_InitObj first, then vftable; lowest own-init offset 0x130); only one derived class
+field	Adept::Portal	0x00	void*	vftable	stored by sr::srPortal ctor/dtor
+field	Adept::Portal	0x10c	int	field_10c	compared with 0x30 in one sr::srPortal method

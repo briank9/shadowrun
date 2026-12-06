@@ -1,0 +1,21 @@
+# wave 1 batch 007: 10 classes. Output: tools/structs/layer1/wave_1/batch_007.tsv
+class DirectX::Ear	2 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class DirectX::SoundBuffer	5 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class Elemental::Canvas	9 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class Elemental::ElementalConfig	5 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class Elemental::Mode	5 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class Elemental::Shader	4 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class FasaAnim::ChannelData	5 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class PixelStorm::CameraSpringTemplate	4 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class PixelStorm::Feedback	5 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class PixelStorm::SubEffect	4 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv

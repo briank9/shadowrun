@@ -1,0 +1,21 @@
+# wave 1 batch 016: 10 classes. Output: tools/structs/layer1/wave_1/batch_016.tsv
+class Elemental::Instance	8 methods	direct bases: Elemental::Child@0x0
+  base Elemental::Child at 0x0: SPEC size 0x150 (its base -) in tools/structs/layer1/wave_0p/batch_004.tsv
+class Elemental::Light	9 methods	direct bases: Elemental::Child@0x0
+  base Elemental::Child at 0x0: SPEC size 0x150 (its base -) in tools/structs/layer1/wave_0p/batch_004.tsv
+class sr::SmartlinkElement	7 methods	direct bases: Elemental::Child@0x0
+  base Elemental::Child at 0x0: SPEC size 0x150 (its base -) in tools/structs/layer1/wave_0p/batch_004.tsv
+class Elemental::DrawPrimitiveCommand	2 methods	direct bases: Elemental::DrawCommand@0x0
+  base Elemental::DrawCommand at 0x0: SPEC size 0x34 (its base -) in tools/structs/layer1/wave_0/batch_002.tsv
+class Adept::DecalManager	11 methods	direct bases: Elemental::Element@0x0
+  base Elemental::Element at 0x0: SPEC size 0xc0 (its base -) in tools/structs/layer1/wave_0p/batch_004.tsv
+class Elemental::LightShaftElement	8 methods	direct bases: Elemental::Element@0x0
+  base Elemental::Element at 0x0: SPEC size 0xc0 (its base -) in tools/structs/layer1/wave_0p/batch_004.tsv
+class Elemental::List	10 methods	direct bases: Elemental::Element@0x0
+  base Elemental::Element at 0x0: SPEC size 0xc0 (its base -) in tools/structs/layer1/wave_0p/batch_004.tsv
+class Elemental::Root	12 methods	direct bases: Elemental::Element@0x0
+  base Elemental::Element at 0x0: SPEC size 0xc0 (its base -) in tools/structs/layer1/wave_0p/batch_004.tsv
+class PixelStorm::EffectElement	11 methods	direct bases: Elemental::Element@0x0
+  base Elemental::Element at 0x0: SPEC size 0xc0 (its base -) in tools/structs/layer1/wave_0p/batch_004.tsv
+class sr::SegmentManager	8 methods	direct bases: Elemental::Element@0x0
+  base Elemental::Element at 0x0: SPEC size 0xc0 (its base -) in tools/structs/layer1/wave_0p/batch_004.tsv

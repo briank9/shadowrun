@@ -1,0 +1,19 @@
+# wave 1 batch 017: 9 classes. Output: tools/structs/layer1/wave_1/batch_017.tsv
+class sr::FlyGhost	5 methods	direct bases: Elemental::Ghost@0x0
+  base Elemental::Ghost at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0/batch_002.tsv
+class sr::srLightManager	59 methods	direct bases: Elemental::LightManager@0x0
+  base Elemental::LightManager at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_004.tsv
+class Adept::DecalSet	16 methods	direct bases: Elemental::Primitive@0x0
+  base Elemental::Primitive at 0x0: SPEC size 0xe0 (its base -) in tools/structs/layer1/wave_0p/batch_004.tsv
+class Elemental::IndexedPrimitive	6 methods	direct bases: Elemental::Primitive@0x0
+  base Elemental::Primitive at 0x0: SPEC size 0xe0 (its base -) in tools/structs/layer1/wave_0p/batch_004.tsv
+class Elemental::LightShaftPrimitive	9 methods	direct bases: Elemental::Primitive@0x0
+  base Elemental::Primitive at 0x0: SPEC size 0xe0 (its base -) in tools/structs/layer1/wave_0p/batch_004.tsv
+class Elemental::SortedPrimitive	11 methods	direct bases: Elemental::Primitive@0x0
+  base Elemental::Primitive at 0x0: SPEC size 0xe0 (its base -) in tools/structs/layer1/wave_0p/batch_004.tsv
+class Elemental::TextPrimitive	13 methods	direct bases: Elemental::Primitive@0x0
+  base Elemental::Primitive at 0x0: SPEC size 0xe0 (its base -) in tools/structs/layer1/wave_0p/batch_004.tsv
+class PixelStorm::LayerInstance	14 methods	direct bases: Elemental::Primitive@0x0
+  base Elemental::Primitive at 0x0: SPEC size 0xe0 (its base -) in tools/structs/layer1/wave_0p/batch_004.tsv
+class sr::SegmentSet	10 methods	direct bases: Elemental::Primitive@0x0
+  base Elemental::Primitive at 0x0: SPEC size 0xe0 (its base -) in tools/structs/layer1/wave_0p/batch_004.tsv

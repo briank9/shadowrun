@@ -1,0 +1,21 @@
+# wave 1 batch 037: 10 classes. Output: tools/structs/layer1/wave_1/batch_037.tsv
+class PixelStorm::Wiggler	5 methods	direct bases: PixelStorm::Physics@0x0
+  base PixelStorm::Physics at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_007.tsv
+class PixelStorm::ColorFunction	5 methods	direct bases: PixelStorm::Pixy@0x0
+  base PixelStorm::Pixy at 0x0: SPEC size 0x08 (its base -) in tools/structs/layer1/wave_0p/batch_007.tsv
+class PixelStorm::Function	13 methods	direct bases: PixelStorm::Pixy@0x0
+  base PixelStorm::Pixy at 0x0: SPEC size 0x08 (its base -) in tools/structs/layer1/wave_0p/batch_007.tsv
+class PixelStorm::HexTubeRenderer	7 methods	direct bases: PixelStorm::TubeRenderer@0x0
+  base PixelStorm::TubeRenderer at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_008.tsv
+class PixelStorm::PentaTubeRenderer	3 methods	direct bases: PixelStorm::TubeRenderer@0x0
+  base PixelStorm::TubeRenderer at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_008.tsv
+class PixelStorm::RibbonCrossRenderer	3 methods	direct bases: PixelStorm::TubeRenderer@0x0
+  base PixelStorm::TubeRenderer at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_008.tsv
+class PixelStorm::RibbonRenderer	3 methods	direct bases: PixelStorm::TubeRenderer@0x0
+  base PixelStorm::TubeRenderer at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_008.tsv
+class PixelStorm::SquareTubeRenderer	3 methods	direct bases: PixelStorm::TubeRenderer@0x0
+  base PixelStorm::TubeRenderer at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_008.tsv
+class PixelStorm::TriTubeRenderer	3 methods	direct bases: PixelStorm::TubeRenderer@0x0
+  base PixelStorm::TubeRenderer at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_008.tsv
+class TnT::UploadManagerBase	5 methods	direct bases: TnT::IUploadManager@0x0
+  base TnT::IUploadManager at 0x0: SPEC size 0xa4 (its base -) in tools/structs/layer1/wave_0/batch_006.tsv

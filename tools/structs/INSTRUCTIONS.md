@@ -50,9 +50,7 @@ These base classes have no RTTI record and no methods under their own name, but 
 2. Base size = the lowest offset that the derived ctors initialise THEMSELVES after the base ctor call; it must be
    the same for every derived class you checked (take the smallest if they differ, and say so in the comment).
 3. Write the struct line with that size, base `-`, comment "phantom base, size from ctors of <A>, <B>", and the fields
-   the base ctor/dtor touch (vftable at 0x00 if stored). Known hand spec to stay consistent with: Adept::Receiver
-   (tools/structs/adept_entity.tsv) derives from Connect::Node, so Connect::Node's size must be <= 0x08 there
-   (Receiver's own first field is at 0x08).
+   the base ctor/dtor touch (vftable at 0x00 if stored). Connect::Node is DONE (0x0c: vftable, id_08) - do not redo it.
 
 ## Output
 ONE file: `/Users/serdalkocak/shadowrun-decomp/tools/structs/layer1/wave_<D>/batch_<NNN>.tsv` (same name as your list,

@@ -1,0 +1,21 @@
+# wave 1 batch 015: 10 classes. Output: tools/structs/layer1/wave_1/batch_015.tsv
+class DirectX::DeviceValueBinding	1 methods	direct bases: DirectX::DeviceBinding@0x0
+  base DirectX::DeviceBinding at 0x0: SPEC size 0x08 (its base -) in tools/structs/layer1/wave_0/batch_002.tsv
+class PC::DInput	23 methods	direct bases: DirectX::GenericInput@0x0
+  base DirectX::GenericInput at 0x0: SPEC size 0x49 (its base -) in tools/structs/layer1/wave_0/batch_002.tsv
+class Elemental::RasterizerElemental	8 methods	direct bases: DirectX::Rasterizer@0x0
+  base DirectX::Rasterizer at 0x0: SPEC size 0x24 (its base -) in tools/structs/layer1/wave_0/batch_002.tsv
+class Elemental::AtomList	11 methods	direct bases: Elemental::Atom@0x0
+  base Elemental::Atom at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class Elemental::LOD	10 methods	direct bases: Elemental::Atom@0x0
+  base Elemental::Atom at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class Elemental::CubeTexture	6 methods	direct bases: Elemental::BaseTexture@0x0
+  base Elemental::BaseTexture at 0x0: SPEC size 0x68 (its base -) in tools/structs/layer1/wave_0p/batch_004.tsv
+class Elemental::Texture	10 methods	direct bases: Elemental::BaseTexture@0x0
+  base Elemental::BaseTexture at 0x0: SPEC size 0x68 (its base -) in tools/structs/layer1/wave_0p/batch_004.tsv
+class Elemental::VolumeTexture	5 methods	direct bases: Elemental::BaseTexture@0x0
+  base Elemental::BaseTexture at 0x0: SPEC size 0x68 (its base -) in tools/structs/layer1/wave_0p/batch_004.tsv
+class Elemental::EnvMap	8 methods	direct bases: Elemental::Child@0x0
+  base Elemental::Child at 0x0: SPEC size 0x150 (its base -) in tools/structs/layer1/wave_0p/batch_004.tsv
+class Elemental::Group	12 methods	direct bases: Elemental::Child@0x0
+  base Elemental::Child at 0x0: SPEC size 0x150 (its base -) in tools/structs/layer1/wave_0p/batch_004.tsv

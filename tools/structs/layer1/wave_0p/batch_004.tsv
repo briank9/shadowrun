@@ -1,0 +1,60 @@
+# wave 0p batch 004: phantom bases, layout from derived-class constructors (no RTTI, no methods of their own)
+# Evidence summary per struct in its comment column.
+
+struct	Elemental::BaseTexture	0x68	-	phantom base, size from ctors of Elemental::Texture and Elemental::CubeTexture: they call Ctor_ResetCharacterFields (after base init Class_InitDefaults) which initialises 0x40..0x66; size is a minimum covering last write, not confirmed. Fields 0x58..0x5e read by Texture::vf13. Second base: none known.
+field	Elemental::BaseTexture	0x40	uint	field_40	zeroed in Ctor_ResetCharacterFields
+field	Elemental::BaseTexture	0x44	uint	field_44	zeroed in Ctor_ResetCharacterFields
+field	Elemental::BaseTexture	0x50	int	field_50	zeroed in Ctor_ResetCharacterFields
+field	Elemental::BaseTexture	0x54	int	field_54	zeroed in Ctor_ResetCharacterFields
+field	Elemental::BaseTexture	0x58	uint	fourcc	not zeroed in ctor; passed to Texture_FourCCToBlockSize in Texture::vf13
+field	Elemental::BaseTexture	0x5c	ushort	width	zeroed in ctor; width * height * block size in Texture::vf13
+field	Elemental::BaseTexture	0x5e	ushort	height	zeroed in ctor; width * height * block size in Texture::vf13
+field	Elemental::BaseTexture	0x60	ushort	field_60	zeroed in Ctor_ResetCharacterFields
+field	Elemental::BaseTexture	0x62	ushort	field_62	zeroed in Ctor_ResetCharacterFields
+field	Elemental::BaseTexture	0x64	short	field_64	zeroed in ctor; compared with 1 in Texture::vf13 (scale factor 4/3 if not 1)
+field	Elemental::BaseTexture	0x66	ushort	field_66	zeroed in Ctor_ResetCharacterFields
+
+struct	Elemental::Child	0x150	-	phantom base, size from ctors of Elemental::Instance and sr::SmartlinkElement (own first write at 0x150, after base init Transform_ResetDefaults) and Elemental::Group (own first write 0x154). Elemental::EnvMap writes 0x150 in its vf01, not in ctor. Transform_ResetDefaults writes 0xc0..0x148 for this class. Base of Child not known from the list.
+field	Elemental::Child	0x0c0	float	field_c0	set to 1.0 in Transform_ResetDefaults
+field	Elemental::Child	0x0c4	uint	field_c4	zeroed in Transform_ResetDefaults
+field	Elemental::Child	0x0c8	uint	field_c8	zeroed in Transform_ResetDefaults
+field	Elemental::Child	0x0cc	uint	field_cc	zeroed in Transform_ResetDefaults
+field	Elemental::Child	0x0d0	float	field_d0	set to 1.0 in Transform_ResetDefaults
+field	Elemental::Child	0x0d4	uint	field_d4	zeroed in Transform_ResetDefaults
+field	Elemental::Child	0x0d8	uint	field_d8	zeroed in Transform_ResetDefaults
+field	Elemental::Child	0x0dc	uint	field_dc	zeroed in Transform_ResetDefaults
+field	Elemental::Child	0x0e0	float	field_e0	set to 1.0 in Transform_ResetDefaults
+field	Elemental::Child	0x0e4	uint	field_e4	zeroed in Transform_ResetDefaults
+field	Elemental::Child	0x0e8	uint	field_e8	zeroed in Transform_ResetDefaults
+field	Elemental::Child	0x0ec	uint	field_ec	zeroed in Transform_ResetDefaults
+field	Elemental::Child	0x0f0	float	field_f0	set to 1.0 in Transform_ResetDefaults
+field	Elemental::Child	0x0f4	uint	field_f4	zeroed in Transform_ResetDefaults
+field	Elemental::Child	0x120	uint	field_120	zeroed in Transform_ResetDefaults
+field	Elemental::Child	0x124	uint	field_124	zeroed in Transform_ResetDefaults
+field	Elemental::Child	0x128	uint	field_128	zeroed in Transform_ResetDefaults
+field	Elemental::Child	0x12c	uint	field_12c	zeroed in Transform_ResetDefaults
+field	Elemental::Child	0x130	uint	field_130	zeroed in Transform_ResetDefaults
+field	Elemental::Child	0x134	uint	field_134	zeroed in Transform_ResetDefaults
+field	Elemental::Child	0x138	uint	field_138	zeroed in Transform_ResetDefaults
+field	Elemental::Child	0x13c	float	field_13c	set to 1.0 in Transform_ResetDefaults
+field	Elemental::Child	0x140	uint	field_140	copied from global in Transform_ResetDefaults
+field	Elemental::Child	0x144	uint	field_144	copied from global in Transform_ResetDefaults
+field	Elemental::Child	0x148	uint	field_148	copied from global in Transform_ResetDefaults
+
+struct	Elemental::Element	0xc0	-	phantom base, size from Adept::DecalManager ctor (base init Ctor_InitTransformDefaults, then own fields from 0xc0); Elemental::List and Elemental::Root dtors use 0xc0/0xc4 as their own. Base init shown is Ctor_InitTransformDefaults, which is assumed to be this phantom's init (not proven).
+field	Elemental::Element	0x08	uint	field_08	set by Obj_SetField8 in base init
+field	Elemental::Element	0x0c	uint	field_0c	zeroed in base init
+field	Elemental::Element	0x10	uint	field_10	zeroed in base init
+field	Elemental::Element	0x18	uint	field_18	zeroed in base init
+field	Elemental::Element	0x1c	uint	field_1c	zeroed in base init
+field	Elemental::Element	0x20	uint	field_20	zeroed in base init
+field	Elemental::Element	0x24	uint	field_24	zeroed in base init
+field	Elemental::Element	0x2c	uint	field_2c	zeroed in base init
+field	Elemental::Element	0x30	uint	field_30	zeroed in base init
+field	Elemental::Element	0x34	uint	field_34	zeroed in base init
+field	Elemental::Element	0x38	uint	field_38	zeroed in base init
+
+struct	Elemental::LightManager	0x04	-	SIZE CLAMPED to vftable only (was unsure: phantom base, UPPER BOUND ONLY: sole derived class sr::srLightManager has no visible base-init call in its ctor; its dtor frees own pointers at 0x2b0..0x328. Base layout not determined; no fields proven.)
+
+struct	Elemental::Primitive	0xe0	-	phantom base, size from ctors of Elemental::SortedPrimitive (own first write 0xe0) and bound from Elemental::LightShaftPrimitive and sr::SmartlinkPrimitive whose object size is 0xe0 (alloc). Lowest derived own write across set: 0xe0 (SortedPrimitive), 0xf0 (IndexedPrimitive), 0x100 (TextPrimitive).
+field	Elemental::Primitive	0xc8	float	field_c8	read as float by vf0E of Elemental::SortedPrimitive and Elemental::LightShaftPrimitive

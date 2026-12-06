@@ -1,0 +1,22 @@
+# wave 1 batch 004: 10 classes. Output: tools/structs/layer1/wave_1/batch_004.tsv
+class CXUIMultiColDisplayList	9 methods	direct bases: CXuiElementImplBase@0x0;CXuiList@0x4
+  base CXuiElementImplBase at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0/batch_001.tsv
+  base CXuiList at 0x4: unknown class
+class CXUISceneManager	5 methods	direct bases: CXuiModule@0x0
+  base CXuiModule at 0x0: SPEC size 0xb6 (its base -) in tools/structs/layer1/wave_0/batch_001.tsv
+class Connect::NodeClassData	3 methods	direct bases: Connect::ClassData@0x0
+  base Connect::ClassData at 0x0: SPEC size 0x20 (its base -) in tools/structs/layer1/wave_0/batch_001.tsv
+class Connect::NodeLiteClassData	3 methods	direct bases: Connect::ClassData@0x0
+  base Connect::ClassData at 0x0: SPEC size 0x20 (its base -) in tools/structs/layer1/wave_0/batch_001.tsv
+class PixelStorm::PixyClassData	2 methods	direct bases: Connect::ClassData@0x0
+  base Connect::ClassData at 0x0: SPEC size 0x20 (its base -) in tools/structs/layer1/wave_0/batch_001.tsv
+class Adept::AI_MapProperties	4 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class Adept::AI_RoomData	4 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class Adept::AI_RoomPop	4 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class Adept::BSPTree	6 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv
+class Adept::Cinema	17 methods	direct bases: Connect::Node@0x0
+  base Connect::Node at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0p/batch_003.tsv

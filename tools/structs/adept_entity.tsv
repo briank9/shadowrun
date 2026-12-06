@@ -10,9 +10,7 @@
 label	011e8cf0	g_HandleTable	global handle table: entry i (8 bytes) = {object*, full handle}; i = handle & 0xffff; entry valid only if its handle equals the full handle (generation check)
 label	011e8cf4	g_HandleTable_check	second dword of g_HandleTable entries (full handle, compared to detect stale handles)
 
-struct	Adept::Receiver	0x1c	-	message receiver base; owns a vector of something at 0x10 (freed under critical section 012790a4)
-field	Adept::Receiver	0x00	void*	vftable
-field	Adept::Receiver	0x08	uint	id_08	set by base ctor helper Obj_SetField8(param)
+struct	Adept::Receiver	0x1c	Connect::Node	message receiver base (Connect::Node 0x00-0x0b: vftable, id_08); owns a vector of something at 0x10 (freed under critical section 012790a4)
 field	Adept::Receiver	0x10	void*	vec_begin	std::vector-style begin
 field	Adept::Receiver	0x14	void*	vec_end	std::vector-style end
 field	Adept::Receiver	0x18	void*	vec_capacity	std::vector-style capacity end

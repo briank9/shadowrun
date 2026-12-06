@@ -1,0 +1,5 @@
+# wave 0p batch 008: PixelStorm::TubeRenderer (phantom base)
+# Derived: HexTubeRenderer, PentaTubeRenderer, RibbonCrossRenderer, RibbonRenderer, SquareTubeRenderer, TriTubeRenderer
+# No ctor for TubeRenderer or any derived class is in the decompile (registration only). Dtors (vf00) store their own vftable at 0x00 and call no base dtor.
+# Lowest offset the derived classes touch themselves: byte 0x51 (vf01, guarded by config), then 0x52, 0x8a, 0xa1, 0xa2.
+struct	PixelStorm::TubeRenderer	0x04	-	SIZE CLAMPED to vftable only (was unsure: phantom base; size is a LOW-CONFIDENCE guess = lowest derived-owned offset 0x51 (no ctor found). No base fields proven.)

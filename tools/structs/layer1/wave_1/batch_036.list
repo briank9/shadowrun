@@ -1,0 +1,21 @@
+# wave 1 batch 036: 10 classes. Output: tools/structs/layer1/wave_1/batch_036.tsv
+class PixelStorm::Layer	6 methods	direct bases: PixelStorm::Module@0x0
+  base PixelStorm::Module at 0x0: SPEC size 0x40 (its base -) in tools/structs/layer1/wave_0p/batch_007.tsv
+class PixelStorm::Renderer	6 methods	direct bases: PixelStorm::Module@0x0
+  base PixelStorm::Module at 0x0: SPEC size 0x40 (its base -) in tools/structs/layer1/wave_0p/batch_007.tsv
+class PixelStorm::Accelerated	5 methods	direct bases: PixelStorm::Physics@0x0
+  base PixelStorm::Physics at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_007.tsv
+class PixelStorm::Ballistic	6 methods	direct bases: PixelStorm::Physics@0x0
+  base PixelStorm::Physics at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_007.tsv
+class PixelStorm::Drag	5 methods	direct bases: PixelStorm::Physics@0x0
+  base PixelStorm::Physics at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_007.tsv
+class PixelStorm::Drift	3 methods	direct bases: PixelStorm::Physics@0x0
+  base PixelStorm::Physics at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_007.tsv
+class PixelStorm::Flocking	5 methods	direct bases: PixelStorm::Physics@0x0
+  base PixelStorm::Physics at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_007.tsv
+class PixelStorm::Image	5 methods	direct bases: PixelStorm::Physics@0x0
+  base PixelStorm::Physics at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_007.tsv
+class PixelStorm::Offset	5 methods	direct bases: PixelStorm::Physics@0x0
+  base PixelStorm::Physics at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_007.tsv
+class PixelStorm::Seeker	6 methods	direct bases: PixelStorm::Physics@0x0
+  base PixelStorm::Physics at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_007.tsv

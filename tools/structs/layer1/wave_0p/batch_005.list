@@ -1,0 +1,6 @@
+# wave 0p batch 005: 5 classes. Output: tools/structs/layer1/wave_0p/batch_005.tsv
+class ID3DXInclude	PHANTOM (no RTTI, no methods of its own)	derived classes (1): DirectX::EffectIncludeManager
+class IO::Cachable	PHANTOM (no RTTI, no methods of its own)	derived classes (25): Adept::AdeptShellData, Adept::ComponentModel, Adept::Decal, Elemental::CameraState, Elemental::ConstantTable, Elemental::LightShaft, Elemental::ShaderBall, Elemental::Style
+class ISDActionUser	PHANTOM (no RTTI, no methods of its own)	derived classes (1): IO::ClientUser::EISDActionUser
+class ISDClientUser	PHANTOM (no RTTI, no methods of its own)	derived classes (1): IO::ClientUser
+class ISDInputUser	PHANTOM (no RTTI, no methods of its own)	derived classes (1): IO::ClientUser::EISDInputUser

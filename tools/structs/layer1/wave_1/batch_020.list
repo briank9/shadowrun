@@ -1,0 +1,21 @@
+# wave 1 batch 020: 10 classes. Output: tools/structs/layer1/wave_1/batch_020.tsv
+class Adept::NetworkWatchdogThread	3 methods	direct bases: Generic::Thread@0x0
+  base Generic::Thread at 0x0: SPEC size 0x1a (its base -) in tools/structs/layer1/wave_0/batch_003.tsv
+class Adept::WatchdogThread	3 methods	direct bases: Generic::Thread@0x0
+  base Generic::Thread at 0x0: SPEC size 0x1a (its base -) in tools/structs/layer1/wave_0/batch_003.tsv
+class Generic::TriggeredThread	14 methods	direct bases: Generic::Thread@0x0
+  base Generic::Thread at 0x0: SPEC size 0x1a (its base -) in tools/structs/layer1/wave_0/batch_003.tsv
+class Generic::WorkerThread	4 methods	direct bases: Generic::Thread@0x0
+  base Generic::Thread at 0x0: SPEC size 0x1a (its base -) in tools/structs/layer1/wave_0/batch_003.tsv
+class IO::LoaderThread	4 methods	direct bases: Generic::Thread@0x0
+  base Generic::Thread at 0x0: SPEC size 0x1a (its base -) in tools/structs/layer1/wave_0/batch_003.tsv
+class MemoryTestThread	2 methods	direct bases: Generic::Thread@0x0
+  base Generic::Thread at 0x0: SPEC size 0x1a (its base -) in tools/structs/layer1/wave_0/batch_003.tsv
+class NodeTestThread	2 methods	direct bases: Generic::Thread@0x0
+  base Generic::Thread at 0x0: SPEC size 0x1a (its base -) in tools/structs/layer1/wave_0/batch_003.tsv
+class SpoolerTestThread	2 methods	direct bases: Generic::Thread@0x0
+  base Generic::Thread at 0x0: SPEC size 0x1a (its base -) in tools/structs/layer1/wave_0/batch_003.tsv
+class sr::SightCaster	6 methods	direct bases: Havok::BaseRayCaster@0x0
+  base Havok::BaseRayCaster at 0x0: LIBRARY class, no spec - find its size from the ctor (first own field)
+class sr::Biped::FootIkRaycastInterface	3 methods	direct bases: Havok::hkRaycastInterface@0x0
+  base Havok::hkRaycastInterface at 0x0: LIBRARY class, no spec - find its size from the ctor (first own field)

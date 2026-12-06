@@ -1,0 +1,21 @@
+# wave 1 batch 038: 10 classes. Output: tools/structs/layer1/wave_1/batch_038.tsv
+class TnT::CExecuteScriptRequest	7 methods	direct bases: TnT::IUploadRequest@0x0
+  base TnT::IUploadRequest at 0x0: SPEC size 0x7f (its base -) in tools/structs/layer1/wave_0/batch_006.tsv
+class TnT::CUploadFileRequest	8 methods	direct bases: TnT::IUploadRequest@0x0
+  base TnT::IUploadRequest at 0x0: SPEC size 0x7f (its base -) in tools/structs/layer1/wave_0/batch_006.tsv
+class sr::srAIBlackboard	2 methods	direct bases: gaia::AIBlackboard@0x0
+  base gaia::AIBlackboard at 0x0: SPEC size 0x18 (its base -) in tools/structs/layer1/wave_0/batch_006.tsv
+class sr::srAIEmotion	6 methods	direct bases: gaia::AIEmotion@0x0
+  base gaia::AIEmotion at 0x0: SPEC size 0x2c (its base -) in tools/structs/layer1/wave_0/batch_006.tsv
+class sr::srAIEntity	8 methods	direct bases: gaia::AIEntity@0x0
+  base gaia::AIEntity at 0x0: SPEC size 0x1d0 (its base -) in tools/structs/layer1/wave_0/batch_006.tsv
+class sr::srAIStimulus	8 methods	direct bases: gaia::AIStimulus@0x0
+  base gaia::AIStimulus at 0x0: SPEC size 0x68 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class gaia::AIMap_FlyPath	7 methods	direct bases: gaia::AIUtil_AStar@0x0
+  base gaia::AIUtil_AStar at 0x0: SPEC size 0xe0 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class gaia::AIMap_GridPath	7 methods	direct bases: gaia::AIUtil_AStar@0x0
+  base gaia::AIUtil_AStar at 0x0: SPEC size 0xe0 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class gaia::AIMap_NodePath	7 methods	direct bases: gaia::AIUtil_AStar@0x0
+  base gaia::AIUtil_AStar at 0x0: SPEC size 0xe0 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv
+class sr::srThreat	16 methods	direct bases: gaia::Threat@0x0
+  base gaia::Threat at 0x0: SPEC size 0x4d0 (its base -) in tools/structs/layer1/wave_0/batch_007.tsv

@@ -1,0 +1,22 @@
+# Struct spec read by tools/ApplyStructs.java. Lines (tab-separated):
+#   struct   <Class::Path>  <size hex>  <base Class::Path or ->  <comment>
+#   field    <Class::Path>  <offset hex> <type>  <name>  <comment>
+#   method   <address>      <new name (in the same class)>  <comment>
+# Wave 0p batch 005: PHANTOM bases, sizes/layout taken from derived classes (see comments).
+struct	ID3DXInclude	0x04	-	phantom base, size from ctor of DirectX::EffectIncludeManager (00537890: vftable at 0x00, own field at 0x04 set to 0); only the vptr is inside the base
+struct	IO::Cachable	0x40	-	phantom base, size from ctors of Adept::ComponentModel, Adept::Decal, Elemental::CameraState (first own store at 0x40 after base ctor 0049bb60 call); base ctor 0049bb60 stores no vftable (derived ctors store their own at 0x00)
+field	IO::Cachable	0x08	uint	field_08	set via Obj_SetField8(param) in base ctor 0049bb60
+field	IO::Cachable	0x0c	uint	field_0c	zeroed in base ctor 0049bb60
+field	IO::Cachable	0x10	uint	field_10	zeroed in base ctor, then set to DAT_01277b08
+field	IO::Cachable	0x14	uint	field_14	zeroed in base ctor, then set to DAT_01277b0c
+field	IO::Cachable	0x1c	uint	field_1c	zeroed in base ctor 0049bb60
+field	IO::Cachable	0x20	uint	field_20	zeroed in base ctor 0049bb60
+field	IO::Cachable	0x24	uint	field_24	zeroed in base ctor 0049bb60
+field	IO::Cachable	0x28	uint	field_28	zeroed in base ctor 0049bb60
+field	IO::Cachable	0x30	uint	field_30	zeroed in base ctor 0049bb60
+field	IO::Cachable	0x34	uint	field_34	zeroed in base ctor 0049bb60
+field	IO::Cachable	0x38	uint	field_38	zeroed in base ctor 0049bb60
+field	IO::Cachable	0x3c	uint	field_3c	zeroed in base ctor 0049bb60
+struct	ISDActionUser	0x04	-	phantom base, size 4 (vptr only); IO::ClientUser::EISDActionUser subobject sits at IO::ClientUser+0x04 (thunk vf00 adjusts by -4), next base subobject at +0x08 so size <= 4; nested class methods use no fields
+struct	ISDClientUser	0x04	-	phantom base (primary base of IO::ClientUser, at 0x00); IO::ClientUser ctor not in function index (dtor 0048d020 stores its vftable at 0x00); ActionUser subobject at +0x04 so size <= 4
+struct	ISDInputUser	0x04	-	phantom base, size 4 (vptr only); IO::ClientUser::EISDInputUser subobject sits at IO::ClientUser+0x08 (thunk vf00 adjusts by -8); nested class methods use no fields

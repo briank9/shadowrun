@@ -1,0 +1,21 @@
+# wave 1 batch 003: 10 classes. Output: tools/structs/layer1/wave_1/batch_003.tsv
+class Adept::ReceiverDataMessageOf<gaia::MoverAI::HitData>	1 methods	direct bases: Adept::ReceiverMessage@0x0
+  base Adept::ReceiverMessage at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_001.tsv
+class Adept::ReceiverDataMessageOf<gaia::SoundData>	1 methods	direct bases: Adept::ReceiverMessage@0x0
+  base Adept::ReceiverMessage at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_001.tsv
+class Adept::ReceiverDataMessageOf<int>	4 methods	direct bases: Adept::ReceiverMessage@0x0
+  base Adept::ReceiverMessage at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_001.tsv
+class Adept::ReceiverDataMessageOf<std::pair<unsigned_short,int>_>	1 methods	direct bases: Adept::ReceiverMessage@0x0
+  base Adept::ReceiverMessage at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_001.tsv
+class Adept::ReceiverDataMessageOf<unsigned_long>	1 methods	direct bases: Adept::ReceiverMessage@0x0
+  base Adept::ReceiverMessage at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_001.tsv
+class Adept::ReceiverDataMessageOf<unsigned_short>	1 methods	direct bases: Adept::ReceiverMessage@0x0
+  base Adept::ReceiverMessage at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_001.tsv
+class sr::srSector	28 methods	direct bases: Adept::Sector@0x0
+  base Adept::Sector at 0x0: SPEC size 0x180 (its base -) in tools/structs/layer1/wave_0p/batch_002.tsv
+class Adept::ChoppedElement	8 methods	direct bases: Adept::SourceElement@0x0
+  base Adept::SourceElement at 0x0: SPEC size 0x150 (its base -) in tools/structs/layer1/wave_0p/batch_002.tsv
+class Adept::JointElement	9 methods	direct bases: Adept::SourceElement@0x0
+  base Adept::SourceElement at 0x0: SPEC size 0x150 (its base -) in tools/structs/layer1/wave_0p/batch_002.tsv
+class Adept::Shape	19 methods	direct bases: Adept::SourceElement@0x0
+  base Adept::SourceElement at 0x0: SPEC size 0x150 (its base -) in tools/structs/layer1/wave_0p/batch_002.tsv

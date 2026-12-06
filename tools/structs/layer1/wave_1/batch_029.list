@@ -1,0 +1,21 @@
+# wave 1 batch 029: 10 classes. Output: tools/structs/layer1/wave_1/batch_029.tsv
+class Netlib::PipeMessageClass<PCNetwork::WrapperMessage>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::TransactionClass<Netlib::DyconetClientTransaction>	2 methods	direct bases: Netlib::AbstractTransactionClass@0x0
+  base Netlib::AbstractTransactionClass at 0x0: no spec (no methods or not done) - find its size from the ctor
+class Netlib::TransactionClass<Netlib::DyconetConnectionTransaction>	2 methods	direct bases: Netlib::AbstractTransactionClass@0x0
+  base Netlib::AbstractTransactionClass at 0x0: no spec (no methods or not done) - find its size from the ctor
+class Netlib::TransactionClass<Netlib::InitializeDyconetHiveTransaction>	4 methods	direct bases: Netlib::AbstractTransactionClass@0x0
+  base Netlib::AbstractTransactionClass at 0x0: no spec (no methods or not done) - find its size from the ctor
+class Netlib::TransactionClass<Netlib::UserTransaction>	2 methods	direct bases: Netlib::AbstractTransactionClass@0x0
+  base Netlib::AbstractTransactionClass at 0x0: no spec (no methods or not done) - find its size from the ctor
+class Netlib::TransactionClass<PCNetwork::GameClientTransaction>	2 methods	direct bases: Netlib::AbstractTransactionClass@0x0
+  base Netlib::AbstractTransactionClass at 0x0: no spec (no methods or not done) - find its size from the ctor
+class Netlib::TransactionClass<PCNetwork::GameStateTransaction>	2 methods	direct bases: Netlib::AbstractTransactionClass@0x0
+  base Netlib::AbstractTransactionClass at 0x0: no spec (no methods or not done) - find its size from the ctor
+class Netlib::TransactionClass<PCNetwork::GameUserTransaction>	3 methods	direct bases: Netlib::AbstractTransactionClass@0x0
+  base Netlib::AbstractTransactionClass at 0x0: no spec (no methods or not done) - find its size from the ctor
+class Netlib::TransactionClass<PCNetwork::PartyClientTransaction>	2 methods	direct bases: Netlib::AbstractTransactionClass@0x0
+  base Netlib::AbstractTransactionClass at 0x0: no spec (no methods or not done) - find its size from the ctor
+class Netlib::TransactionClass<PCNetwork::PartyStateTransaction>	2 methods	direct bases: Netlib::AbstractTransactionClass@0x0
+  base Netlib::AbstractTransactionClass at 0x0: no spec (no methods or not done) - find its size from the ctor

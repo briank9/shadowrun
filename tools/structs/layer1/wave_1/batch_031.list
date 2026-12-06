@@ -1,0 +1,21 @@
+# wave 1 batch 031: 10 classes. Output: tools/structs/layer1/wave_1/batch_031.tsv
+class sr::SrGameDataPipeFactory	2 methods	direct bases: Netlib::DataPipeFactory@0x0
+  base Netlib::DataPipeFactory at 0x0: no spec (no methods or not done) - find its size from the ctor
+class sr::SrPartyDataPipeFactory	2 methods	direct bases: Netlib::DataPipeFactory@0x0
+  base Netlib::DataPipeFactory at 0x0: no spec (no methods or not done) - find its size from the ctor
+class PCNetwork::GameConnection	24 methods	direct bases: Netlib::DyconetConnection@0x0
+  base Netlib::DyconetConnection at 0x0: SPEC size 0xf70 (its base -) in tools/structs/layer1/wave_0/batch_005.tsv
+class PCNetwork::PartyConnection	15 methods	direct bases: Netlib::DyconetConnection@0x0
+  base Netlib::DyconetConnection at 0x0: SPEC size 0xf70 (its base -) in tools/structs/layer1/wave_0/batch_005.tsv
+class sr::SrGameDataPipe	10 methods	direct bases: Netlib::GameDataPipe@0x0
+  base Netlib::GameDataPipe at 0x0: SPEC size 0x10 (its base -) in tools/structs/layer1/wave_0/batch_005.tsv
+class Netlib::DyconetHive	2 methods	direct bases: Netlib::Hive@0x0
+  base Netlib::Hive at 0x0: SPEC size 0x29 (its base -) in tools/structs/layer1/wave_0/batch_005.tsv
+class Netlib::DyconetHiveState	3 methods	direct bases: Netlib::HiveState@0x0
+  base Netlib::HiveState at 0x0: SPEC size 0x4 (its base -) in tools/structs/layer1/wave_0/batch_005.tsv
+class sr::SrLiveAdvertisedGame	8 methods	direct bases: Netlib::LiveAdvertisedGame@0x0
+  base Netlib::LiveAdvertisedGame at 0x0: SPEC size 0x254 (its base -) in tools/structs/layer1/wave_0/batch_005.tsv
+class sr::SrLiveConnection	4 methods	direct bases: Netlib::LiveConnection@0x0
+  base Netlib::LiveConnection at 0x0: SPEC size 0x4 (its base -) in tools/structs/layer1/wave_0/batch_005.tsv
+class sr::SrLocalUser	2 methods	direct bases: Netlib::LocalUser@0x0
+  base Netlib::LocalUser at 0x0: SPEC size 0xbc9 (its base -) in tools/structs/layer1/wave_0/batch_005.tsv

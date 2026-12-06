@@ -1,0 +1,21 @@
+# wave 1 batch 001: 10 classes. Output: tools/structs/layer1/wave_1/batch_001.tsv
+class Adept::WSoundIO	10 methods	direct bases: AK::IAkLowLevelIO@0x0
+  base AK::IAkLowLevelIO at 0x0: LIBRARY class, no spec - find its size from the ctor (first own field)
+class Adept::FryDeathRowTask	3 methods	direct bases: Adept::ApplicationTask@0x0
+  base Adept::ApplicationTask at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_001.tsv
+class Adept::ManageTextureCacheTask	3 methods	direct bases: Adept::ApplicationTask@0x0
+  base Adept::ApplicationTask at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_001.tsv
+class Adept::ProcessAudioTask	3 methods	direct bases: Adept::ApplicationTask@0x0
+  base Adept::ApplicationTask at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_001.tsv
+class Adept::ProcessVoiceTask	3 methods	direct bases: Adept::ApplicationTask@0x0
+  base Adept::ApplicationTask at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_001.tsv
+class Adept::RoutePacketsTask	3 methods	direct bases: Adept::ApplicationTask@0x0
+  base Adept::ApplicationTask at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_001.tsv
+class sr::DrawGraphsTask	3 methods	direct bases: Adept::ApplicationTask@0x0
+  base Adept::ApplicationTask at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_001.tsv
+class Adept::CellBlock	14 methods	direct bases: Adept::Cell@0x0
+  base Adept::Cell at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_001.tsv
+class Adept::Hell	15 methods	direct bases: Adept::Cell@0x0
+  base Adept::Cell at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_001.tsv
+class Adept::SectorMap	44 methods	direct bases: Adept::Cell@0x0
+  base Adept::Cell at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0p/batch_001.tsv

@@ -1,0 +1,21 @@
+# wave 1 batch 025: 10 classes. Output: tools/structs/layer1/wave_1/batch_025.tsv
+class ImageProcessing::Lanczos3	1 methods	direct bases: ImageProcessing::Filter@0x0
+  base ImageProcessing::Filter at 0x0: SPEC size 0x04 (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::MessengerMessageClass<Netlib::DyconetBootMessage>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::MessengerMessageClass<Netlib::DyconetJoinRequestMessage>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::MessengerMessageClass<Netlib::DyconetJoinResponseMessage>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::MessengerMessageClass<Netlib::DyconetKeepAliveMessage>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::MessengerMessageClass<Netlib::DyconetLeaveRequestMessage>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::MessengerMessageClass<Netlib::DyconetLeaveResponseMessage>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::MessengerMessageClass<Netlib::DyconetRequestBootMessage>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::MessengerMessageClass<Netlib::DyconetTimeSyncRequestMessage>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
+class Netlib::MessengerMessageClass<Netlib::DyconetTimeSyncResponseMessage>	2 methods	direct bases: Netlib::AbstractMessageClass@0x0
+  base Netlib::AbstractMessageClass at 0x0: SPEC size 0x0c (its base -) in tools/structs/layer1/wave_0/batch_004.tsv
