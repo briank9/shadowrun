@@ -16,5 +16,5 @@
 005312f0	100.0	4	1	default	stdcall vtable slot 57 (obj,a,b)
 00531380	100.0	4	1	default	stdcall vtable slot 55 (obj,a,b)
 00536c20	100.0	6	2	default	four stack args (ret 0x10), first and last unused; slot 91 (obj,a2,a3)
-005318e0	51.9	12	4	default	loop: original holds node in ecx, eax temp; 3 loop shapes tried, compiler keeps it in eax
+005318e0	100.0	12	4	default	STL tree _Min/_Max (fixed by orchestrator)
 005363e0	100.0	4	1	default	thiscall sub-object call then virtual slot 7 on arg

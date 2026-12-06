@@ -1,0 +1,3 @@
+00bba900	100.0	30	1	/O1 /Gy /Gz	already matched (zlib gen_codes), verified
+00be3480	100.0	75	2	/O2 /Gy	static regcall (ecx,eax) via same-file caller; x87 float copies need no /arch:SSE2 + member-wise Vec4 operator=
+00424b60	100.0	22	1	default	CStats::~CStats: base virtual dtor + member(0x58) + member array[16] of 0x150 (eh vector dtor iterator), body clears global

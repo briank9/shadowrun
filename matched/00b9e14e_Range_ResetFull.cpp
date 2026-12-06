@@ -1,5 +1,5 @@
 // FLAGS: /O1 /Gy
-// STATUS: 
+// STATUS: MATCH
 // FUNCTION: 00b9e14e
 void __stdcall Range_SetClampedInterval(int a, int b);
 struct Range {

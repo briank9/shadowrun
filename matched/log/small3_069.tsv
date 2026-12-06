@@ -1,0 +1,20 @@
+00b895ea	21.9	39	4	default	loop rotation differs: original enters the loop at the key compare, returns 1 via xor/inc
+00b91bb4	100.0	27	4	/O1 /Gy	struct copy of 28-byte Rec7 by value = rep movsd under /O1
+00b9b697	100.0	10	1	default	plain struct field copy
+00b9b709	100.0	4	1	default	same shape as CopyField98 with offset 0x84
+00b9d03d	100.0	41	3	/O1 /Gy	if/else join needs /O1 (/O2 tail-duplicates the call+return)
+00b9e14e	100.0	0	2	/O1 /Gy	shares timer with 00b9d03d (batched in one turn); two member/stdcall calls
+00ba45d3	100.0	50	2	default	scalar deleting dtor returns this; DtorReleaseRefsCS is a thiscall member
+00ba4894	28.6	50	6	default	(timer shared with 00ba45d3) null-check + stdcall forwarder: original loads p into ecx first, layout not reproduced with /O1 or ternary
+00baf13d	100.0	26	2	/O1 /Gy	store-to-field via pointer; timer shared with 00bda520
+00bda520	70.4	0	3	default	arg/register load order differs (also tried /O1: 22.2%); timer shared with 00baf13d
+00bcdcf0	100.0	15	1	default	ctor with virtual method; vftable store matched
+00402c80	100.0	3	1	default	InterlockedDecrement dllimport + thiscall vf07
+00402d70	100.0	4	1	default	__int64 cdecl then cdecl call with local
+004090c0	100.0	28	3	default	vtable slot read into local before timer call; float result passed straight as arg (no temp)
+00411320	100.0	22	4	default	STL tree _Min/_Max (fixed by orchestrator)
+0046e710	100.0	0	1	default	STL tree _Min/_Max (fixed by orchestrator)
+0046e8c0	100.0	0	1	default	STL tree _Min/_Max (fixed by orchestrator)
+00453300	100.0	12	1	default	InterlockedDecrement dllimport + LeaveCriticalSection; timer shared with the two below
+00487630	100.0	0	1	default	CryptDestroyKey/CryptReleaseContext dllimport; timer shared
+0042ea70	100.0	0	1	default	stdcall two args, global dword copy; timer shared

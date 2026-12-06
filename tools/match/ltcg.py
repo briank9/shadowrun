@@ -80,7 +80,8 @@ def build(src, flags):
     co = COFF(os.path.join(d, 'nogl.obj'))
     funcs = co.functions()
     ext = set(co.undefined)
-    exp = set(funcs)
+    # compiler-made EH symbols (__ehhandler$..., __unwindfunclet$..., __catch$...) are local: exporting them fails
+    exp = {s for s in funcs if not re.match(r'_*(ehhandler|unwindfunclet|catch|tryblocktable|unwindtable)\$', s)}
     linklog = ''
     for attempt in range(6):
         write_stub_obj(os.path.join(d, 'stubs.obj'), ext)
@@ -93,10 +94,12 @@ def build(src, flags):
         gone = {m for m in re.findall(r't\.exp : error LNK2001: unresolved external symbol .*\((\S+)\)', linklog)}
         new = {m for m in re.findall(r'error LNK2019: unresolved external symbol .*?\((\S+)\)', linklog)} - ext
         new |= {m for m in UNRES.findall(linklog) if not m.startswith('"')} - ext - gone - exp
-        if not gone and not new:
+        # a stub for something the LTCG code generator also emits (e.g. a scalar deleting dtor): drop the stub
+        dup = set(re.findall(r'stubs\.obj : error LNK2005: .*?\((\S+)\) already defined in gl\.obj', linklog)) & ext
+        if not gone and not new and not dup:
             return d, None, {}, 'LINK FAILED\n' + linklog
         exp -= gone
-        ext |= new
+        ext = (ext | new) - dup
     else:
         return d, None, {}, 'LINK FAILED\n' + linklog
     addrs = {}

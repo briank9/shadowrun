@@ -1,0 +1,3 @@
+00455e10	100.0	34	1	/O2 /Gy /EHsc /arch:SSE2 /MD	std::get_temporary_buffer<4-byte T> template, nothrow new = Mem_AllocWithTlsHeap; symbol on FUNCTION line
+00463220	100.0	40	2	default + #define _SECURE_SCL 0	std::map<int,std::vector<int>> at +0x1d0, find value -> return key; _SECURE_SCL 0 removes _Inc range check
+004d9790	100.0	35	1	default	TriggeredThread dtor, inlined SimThread base dtor (CloseHandle +0x1c) gives EH state 0

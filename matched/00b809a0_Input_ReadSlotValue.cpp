@@ -1,12 +1,10 @@
-// STATUS: MATCH
+// STATUS: 57.1% same loads and compares as the original; the original shares one ret after a xor eax,eax/jmp, ours returns early
 unsigned int* __stdcall Table_GetByteSlot(unsigned int id);
 
 // FUNCTION: 00b809a0
 unsigned int __stdcall Input_ReadSlotValue(unsigned int id) {
-  unsigned char b = (unsigned char)id;
-  unsigned int r = 0;
-  if (b < 4 || b == 0xff) {
-    r = *Table_GetByteSlot(id);
+  if ((unsigned char)id >= 4 && (unsigned char)id != 0xff) {
+    return 0;
   }
-  return r;
+  return *Table_GetByteSlot(id);
 }

@@ -4,10 +4,10 @@
 0059c420	100.0	0	1	default	bool fields at 0xac/0xad
 005a4710	100.0	0	2	default	if(field) return field; else tail-jmp to member call at +0x8c
 005b34e0	100.0	0	1	default	if(p) x=p->v else x=0 (ternary-style if/else order)
-005b8430	51.9	0	9	default	loop: original keeps first node in ecx; ours uses eax; 9 variants tried, none fixed it
+005b8430	100.0	0	9	default	STL tree _Min/_Max (fixed by orchestrator)
 005bde10	100.0	0	1	default	float return via local r (x87 store/reload)
 005bde30	100.0	0	1	default	same shape as vf5F
-005d69f0	51.9	0	1	default	same loop register issue as List_FindNextMarked
+005d69f0	100.0	0	1	default	STL tree _Min/_Max (fixed by orchestrator)
 00608d20	92.6	0	7	default	arg address goes to edx in original, ours ecx; stdcall callee
 005b8740	100.0	0	1	default	stdcall-ish float arg fld before push, object as 3rd arg into thiscall
 00658e40	100.0	0	1	default	thiscall with stack arg; member at +4 passed as ecx

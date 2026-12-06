@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: 46.2% only differs: original loads the 4 into eax (mov eax,4; mov [esi+8],eax) before the 0x1c store; ours stores the immediate (rest shifts by 1 byte)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(int p, void* heap);
 extern void* DAT_011e86d8;
@@ -17,7 +17,7 @@ namespace sr {
 struct XUICommand {
     int field_04;
     int field_08;
-    XUICommand(int id, int prio) { int t[2]; t[0] = id; t[1] = prio; field_04 = t[0]; field_08 = t[1]; }
+    XUICommand(int id, int prio) : field_04(id), field_08(prio) {}
     virtual ~XUICommand();
 };
 struct XUIAlertCommand : XUICommand {

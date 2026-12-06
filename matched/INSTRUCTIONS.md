@@ -208,3 +208,7 @@ original compiler behaves (patterns that always differ, flags that changed somet
 - A "pointless" `mov eax,ecx` inside a loop, just before `ret`, is a RETURN VALUE (Ghidra often guesses void). The
   51.9% tree-walk family = VS2005 STL `_Min`/`_Max`: `Node* f(Node* p) { while (!p->left->isnil) p = p->left;
   return p; }` (`->right` at +4 for _Max; the isnil byte offset varies). See matched/005318e0_*.cpp.
+- tools/match/ltcg.py now links functions with EH frames (EH symbols are no longer exported; stubs the code generator
+  also emits are dropped).
+- Register-convention static helper: if the registers come out wrong, ROTATE the parameter order (plain cl picks which
+  params go to ecx/eax/edx by position).

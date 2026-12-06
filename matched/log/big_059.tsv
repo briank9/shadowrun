@@ -1,0 +1,3 @@
+00880870	100.0	133	12	default	handle lookup + inline member accessor gives lea ecx,[eax+0xf90]
+00884160	100.0	34	2	default	stdcall factory, class operator new throwing bad_alloc; Rec user copy ctor -> member-wise copy (fld/fstp float)
+008b32e0	100.0	122	9	default	inline TimerData::Advance member (float temps) + local d reload; named local ptr made compiler CSE the reload

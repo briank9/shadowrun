@@ -1,0 +1,20 @@
+0067ab00	100.0	60	6	default	STL _Min (fixed by orchestrator)
+0067f9d0	100.0	15	1	default	PCNetworkManager::vf09 (thiscall, no args)
+006c0046	0.0	40	1	default	not written: loads esi/edi/edx set by the caller, no self-contained function
+006c3ef0	100.0	15	1	default	LightComponent::vf1E stdcall-like thiscall with arg, ret 4
+00711c20	100.0	30	2	default	Gate_QueryIfReady: nested if (busy==0) then tail call Query on global obj
+007129a0	100.0	10	1	default	Wrap_CallCtorDtorId2: cdecl wrapper, error helper 0x73ef20 with id 2, tag 4 last
+007129c0	100.0	8	1	default	Wrap_AllocSize10: same wrapper, id 10
+007129e0	100.0	8	1	default	Wrap_CallWithCode9: same wrapper, id 9
+0071da40	100.0	15	1	default	Global_ForwardSetting: vtable slot 0x94 call with two args forwarded
+0071e590	100.0	15	1	default	Wrap_CallVirt90AndReset: vtable slot 0x90 call then tail jmp Reset on second global
+0072a180	100.0	10	1	default	srMultipassCamera::vf2B: forwards to sub-object at +0x450
+00743ac0	100.0	10	1	default	w_vswprintf_s: vswprintf_s(buf, 0x3c, fmt, va) via dllimport
+00760260	100.0	20	2	default	SrGameDataPipe::vf07: Helper(a,b) then store a at +0x10
+007704e0	100.0	10	1	default	w_vswprintf_s: same, size 0x40
+0077b6e0	0.0	60	3	default	switch 0..0x33 with jump table (only case 4 returns 0xfa00); compiler folds it to arithmetic, table not reproduced
+00798b40	100.0	12	1	default	Obj::SetFieldFromRefOrNull2: if (p) f10=p->v4 else 0
+007c2ab0	100.0	20	2	default	Query_BothFlagsClear: nested if returning 1 only when both bytes zero
+007d8130	100.0	15	1	default	RoleObj::IsRoleFourActive: if (Check()) return 0; return Helper(4)
+007fa160	18.5	50	2	default	srEvent::vf56: original loads arg, lea of arg slot, stores value back into arg slot before call; not reproduced
+008632b0	100.0	10	1	default	Obj2::SetField100FromNode: same as SetFieldFromRefOrNull2 at +0x64

@@ -1,0 +1,20 @@
+00863430	100.0	17	2		matched: non-null branch first
+00880190	100.0	12	2		vptr struct, field at +0x3c
+008801b0	100.0	4	1		vptr struct, field at +0x40
+00880300	100.0	4	1		vptr struct, same shape as SetLinkedPtr60
+00887a00	100.0	7	1		float arg at +0x4a4, byte at +0x429
+008a3d40	100.0	9	1		base ptr at +0x3c, entries 0x18 bytes from +0x10
+008a3d60	100.0	3	1		same shape as Slot_DecrementRefAt, +1
+008c1450	100.0	16	2		bool via if (s != 7) return false; return true; (plain return s==7 gave xor eax)
+008dd180	100.0	4	1		four zero stores in order 314,31c,318,320
+008f2860	100.0	16	1		same shape as SetLinkedPtr60, field at +0xc
+0097dc20	100.0	2	1		direct store then tail call; base NetUpdate is a vptr-only class
+00a4a1a0	100.0	27	2		large-case-first order: if (n > 0x10) return big; return n+8
+00a4c390	100.0	1	2		guarded do-while over child list, first next then self size
+00a4c480	100.0	9	1		same shape as List_SumChildSizes, field at +0x1c
+00b7486c	100.0	14	3	/O1 /Gy	memset(this,0,20) intrinsic gives the stosd run; tag/param stores after
+00b764a8	100.0	15	1		returns this (mov eax,esi); flag test then stdcall free
+00b809a0	57.1	60	6		stdcall; original merges the zero return into one shared ret (xor eax + jmp); not found
+00b85c99	100.0	8	1	/O1 /Gy	stdcall; 12-byte struct copy as movsd x3 under /O1
+00b888f4	100.0	13	2	/O1 /Gy	stdcall Mark(field0, const) then and field48 -2
+00b89579	100.0	5	1	/O1 /Gy	four-dword struct copy as movsd x4 then or [ecx+0xec],2; return 0

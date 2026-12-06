@@ -1,5 +1,5 @@
 // FLAGS: /O1 /Gy
-// STATUS: 
+// STATUS: MATCH
 // FUNCTION: 00ba45d3
 struct Obj;
 void __stdcall SafeFree_Object(Obj* p);

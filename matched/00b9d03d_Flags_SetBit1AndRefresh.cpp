@@ -1,5 +1,5 @@
 // FLAGS: /O1 /Gy
-// STATUS: 
+// STATUS: MATCH
 // FUNCTION: 00b9d03d
 void __cdecl Xui_UpdateFlagsFromMode(void);
 struct FlagObj {

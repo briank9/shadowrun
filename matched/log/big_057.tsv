@@ -1,0 +1,3 @@
+006d5290	100.0	16	1	default	derived dtor, non-virtual base dtor (no vptr store), 4 vcalls slot 4
+0073e160	46.2	176	24	default (tried /O1, LTCG test)	only diff: original materializes field_08=4 as mov eax,4; mov [esi+8],eax (1 byte longer); tried int/char/short/const&/struct-by-value/member struct/2-level base/redundant stores/global+LTCG
+0073e1f0	44.7	88	1	default	same source as 0073e160 + 3rd arg to field_18; same mov eax,4 diff

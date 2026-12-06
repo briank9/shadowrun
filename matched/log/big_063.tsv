@@ -1,0 +1,3 @@
+00539790	100.0	19	1	default	dtor, 4 member dtors + base dtor
+005aafb0	100.0	31	2	default	Finder helper in dead arg slot; explicit if/return for handle store
+00603350	100.0	33	2	default	VS2005 std::list<int>::_Insert range (forward_iterator_tag), _SECURE_SCL 0, real <list>
