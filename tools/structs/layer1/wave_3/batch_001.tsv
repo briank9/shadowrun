@@ -62,8 +62,11 @@ field	gaia::Trigger	0xac	void*	vec3_begin	vector of object pointers (dtor calls 
 field	gaia::Trigger	0xb0	void*	vec3_end	vector end; zeroed in ctor
 field	gaia::Trigger	0xb4	void*	vec3_cap	vector capacity; zeroed in ctor
 field	gaia::Trigger	0xb8	void*	field_b8	zeroed in ctor; set to vec3_begin in a method
-struct	sr::srApplication	0x653	Adept::Application	base Adept::Application (size 0xe8, its base Adept::Receiver); hidden ctor 007111e0 (filed as std::bad_alloc::ctor_dtor) and dtor 007116a0; size is a minimum (last field 0x652)
+struct	sr::Component	0x28	Adept::Component	base Adept::Component (size 0x28); ctor 008857d0 and dtor 00885830 only chain the base and store vftable; no own fields found, size is the base size, not proven larger
+# --- redo pass (field_usage fix) ---
+struct	sr::srApplication	0x653	Adept::Application	base Adept::Application (size 0xe8, its base Adept::Receiver); ctor 007111e0 (hidden under std::bad_alloc::ctor_dtor) and dtor 007116a0 read; size is a minimum (last field 0x652). Offsets 0x3a0-0x850 in the uncovered list are NOT this class: they come from other ctors/functions (gaia::WorldAI ctor 005bc810, sr::srPlayer ctor 00784f30, sr::BipedModel ctor 007f2dd0, unnamed hidden ctors 00784a30, 009678c0, 0070d760, 00777f40, 0084e260, 0084e320); ignored
 field	sr::srApplication	0xe8	byte	field_e8	1 in ctor
+field	sr::srApplication	0xe9	byte	field_e9	zeroed in ctor
 field	sr::srApplication	0xec	uint	field_ec	4 in ctor
 field	sr::srApplication	0xf0	byte	field_f0	zeroed in ctor
 field	sr::srApplication	0xf4	void*	field_f4	refcounted string buffer (dtor releases); zeroed in ctor
@@ -80,6 +83,7 @@ field	sr::srApplication	0x124	uint	field_124	zeroed in ctor
 field	sr::srApplication	0x128	byte	field_128	zeroed in ctor
 field	sr::srApplication	0x129	byte	field_129	zeroed in ctor
 field	sr::srApplication	0x12a	byte	field_12a	zeroed in ctor
+field	sr::srApplication	0x12c	void*	field_12c	refcounted string buffer (dtor releases); zeroed in ctor
 field	sr::srApplication	0x130	void*	field_130	refcounted string buffer (dtor releases); zeroed in ctor
 field	sr::srApplication	0x134	uint	field_134	zeroed in ctor
 field	sr::srApplication	0x138	uint	field_138	zeroed in ctor
@@ -152,4 +156,3 @@ field	sr::srApplication	0x4e8	void*	field_4e8	freed with Mem_FreeOrRelease in dt
 field	sr::srApplication	0x650	byte	field_650	zeroed in ctor
 field	sr::srApplication	0x651	byte	field_651	zeroed in ctor
 field	sr::srApplication	0x652	byte	field_652	zeroed in ctor
-struct	sr::Component	0x28	Adept::Component	base Adept::Component (size 0x28); ctor 008857d0 and dtor 00885830 only chain the base and store vftable; no own fields found, size is the base size, not proven larger

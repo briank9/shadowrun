@@ -9,35 +9,6 @@ field	sr::OrderFormsrEvent	0xec	float	field_ec	1.0f in ctor
 field	sr::OrderFormsrEvent	0xf0	uint	field_f0	zeroed in ctor
 field	sr::OrderFormsrEvent	0xf4	float	field_f4	1.0f in ctor
 
-struct	sr::MultipassSnapshot	0x450	PixelStorm::PixelStormSnapshot	base PixelStormSnapshot size 0x354 (its base Adept::SectorMapSnapshot); ctor is hidden under std::bad_alloc::ctor_dtor 007ccaa0 (in_ECX is int*, so index N = offset N*4); size is a minimum (last field 0x44c)
-field	sr::MultipassSnapshot	0x380	bool	field_380	flag tested in several methods
-field	sr::MultipassSnapshot	0x381	bool	field_381	flag tested in methods
-field	sr::MultipassSnapshot	0x382	bool	field_382	flag tested in methods
-field	sr::MultipassSnapshot	0x383	bool	field_383	flag tested in methods
-field	sr::MultipassSnapshot	0x384	bool	field_384	flag tested in methods
-field	sr::MultipassSnapshot	0x385	bool	field_385	flag tested in methods
-field	sr::MultipassSnapshot	0x386	bool	field_386	flag tested in methods
-field	sr::MultipassSnapshot	0x387	bool	field_387	flag tested in methods
-field	sr::MultipassSnapshot	0x388	uint	field_388	zeroed in hidden ctor
-field	sr::MultipassSnapshot	0x38c	uint	field_38c	zeroed in hidden ctor
-field	sr::MultipassSnapshot	0x390	void*	field_390	freed with Mem_FreeOrRelease if non-null (dtor)
-field	sr::MultipassSnapshot	0x394	uint	field_394	zeroed in hidden ctor
-field	sr::MultipassSnapshot	0x398	bool	field_398	zeroed in ctor and in a method
-field	sr::MultipassSnapshot	0x39c	void*	field_39c	freed with Mem_FreeOrRelease if non-null (dtor)
-field	sr::MultipassSnapshot	0x3a0	uint	field_3a0	zeroed in hidden ctor
-field	sr::MultipassSnapshot	0x3a4	uint	field_3a4	zeroed in hidden ctor
-field	sr::MultipassSnapshot	0x3a8	void*	field_3a8	vector begin (count at -4, eh destructor in dtor); 0x14-byte records at 0x3a8, 0x3bc, 0x3d0, 0x3e4, 0x3f8, 0x40c, 0x420
-field	sr::MultipassSnapshot	0x3bc	void*	field_3bc	vector begin, same pattern as 0x3a8
-field	sr::MultipassSnapshot	0x3d0	void*	field_3d0	vector begin, same pattern as 0x3a8
-field	sr::MultipassSnapshot	0x3e4	void*	field_3e4	vector begin, same pattern as 0x3a8
-field	sr::MultipassSnapshot	0x3f8	void*	field_3f8	vector begin, same pattern as 0x3a8
-field	sr::MultipassSnapshot	0x40c	void*	field_40c	vector begin, same pattern as 0x3a8
-field	sr::MultipassSnapshot	0x420	void*	field_420	vector begin, same pattern as 0x3a8
-field	sr::MultipassSnapshot	0x430	void*	field_430	freed with Mem_FreeOrRelease if non-null (dtor)
-field	sr::MultipassSnapshot	0x440	float	field_440	set from constant in a method
-field	sr::MultipassSnapshot	0x444	float	field_444	set from constant in a method
-field	sr::MultipassSnapshot	0x448	float	field_448	set in a method
-field	sr::MultipassSnapshot	0x44c	float	field_44c	set in a method
 
 struct	XUI::CSRScoreBoardList1	0x10	XUI::CSRScoreBoardList	no own fields found; ctor 0040f9b0 calls base ctor and stores its vftable at 0x00; size = base size
 struct	XUI::CSRScoreBoardList2	0x10	XUI::CSRScoreBoardList	no own fields found; ctor 0040fa90 same as CSRScoreBoardList1; size = base size
@@ -118,3 +89,61 @@ field	sr::AmmoModel	0x5c	uint	field_5c	mask-select result (same pattern as 0x58)
 field	sr::AmmoModel	0x60	uint	field_60	mask-select result (same pattern as 0x58)
 field	sr::AmmoModel	0x64	uint	field_64	mask-select result (same pattern as 0x58)
 field	sr::AmmoModel	0x68	uint	field_68	zeroed in a method
+# --- redo pass (field_usage fix) ---
+struct	sr::MultipassSnapshot	0x450	PixelStorm::PixelStormSnapshot	base PixelStormSnapshot (size 0x354, its base Adept::SectorMapSnapshot); hidden ctor 007ccaa0 (filed as std::bad_alloc::ctor_dtor) and ctor_dtor 007cc000 read; in_ECX is int*, so index N = offset N*4; size 0x450 kept from old spec (alloc 0x450 in srApplication ctor 007111e0 is followed by a different 6-arg ctor, so not proven); seven 0x14-byte records at 0x3a8..0x420 (+0 pointer, +4/+8/+0x10 uint, +0xc DAT_007c9c50 pointer); last field 0x434
+field	sr::MultipassSnapshot	0x380	bool	field_380	flag tested in several methods
+field	sr::MultipassSnapshot	0x381	bool	field_381	flag tested in methods
+field	sr::MultipassSnapshot	0x382	bool	field_382	flag tested in methods
+field	sr::MultipassSnapshot	0x383	bool	field_383	flag tested in methods
+field	sr::MultipassSnapshot	0x384	bool	field_384	flag tested in methods
+field	sr::MultipassSnapshot	0x385	bool	field_385	flag tested in methods
+field	sr::MultipassSnapshot	0x386	bool	field_386	flag tested in methods
+field	sr::MultipassSnapshot	0x387	bool	field_387	flag tested in methods
+field	sr::MultipassSnapshot	0x388	uint	field_388	zeroed in hidden ctor
+field	sr::MultipassSnapshot	0x38c	uint	field_38c	zeroed in hidden ctor
+field	sr::MultipassSnapshot	0x390	void*	field_390	freed with Mem_FreeOrRelease if non-null (dtor)
+field	sr::MultipassSnapshot	0x394	uint	field_394	zeroed in hidden ctor
+field	sr::MultipassSnapshot	0x398	bool	field_398	set 1 in hidden ctor, zeroed in a method
+field	sr::MultipassSnapshot	0x399	bool	field_399	zeroed in hidden ctor
+field	sr::MultipassSnapshot	0x39c	void*	field_39c	array pointer (count at 0x3a0); hidden ctor allocates count*4 and zeroes it; freed in dtor
+field	sr::MultipassSnapshot	0x3a0	uint	field_3a0	count of the 0x39c array; hidden ctor sets it from DAT_0110125c and zeroes 0x3a4
+field	sr::MultipassSnapshot	0x3a4	uint	field_3a4	zeroed in hidden ctor
+field	sr::MultipassSnapshot	0x3a8	void*	field_3a8	record begin (dtor reads it, count at -4); hidden ctor zeroes it
+field	sr::MultipassSnapshot	0x3ac	uint	field_3ac	zeroed in hidden ctor (record slot)
+field	sr::MultipassSnapshot	0x3b0	uint	field_3b0	zeroed in hidden ctor (record slot)
+field	sr::MultipassSnapshot	0x3b4	void*	field_3b4	DAT_007c9c50 stored in hidden ctor (record slot)
+field	sr::MultipassSnapshot	0x3b8	uint	field_3b8	zeroed in hidden ctor (record slot)
+field	sr::MultipassSnapshot	0x3bc	void*	field_3bc	record begin (dtor reads it, count at -4); hidden ctor zeroes it
+field	sr::MultipassSnapshot	0x3c0	uint	field_3c0	zeroed in hidden ctor (record slot)
+field	sr::MultipassSnapshot	0x3c4	uint	field_3c4	zeroed in hidden ctor (record slot)
+field	sr::MultipassSnapshot	0x3c8	void*	field_3c8	DAT_007c9c50 stored in hidden ctor (record slot)
+field	sr::MultipassSnapshot	0x3cc	uint	field_3cc	zeroed in hidden ctor (record slot)
+field	sr::MultipassSnapshot	0x3d0	void*	field_3d0	record begin (dtor reads it, count at -4); hidden ctor zeroes it
+field	sr::MultipassSnapshot	0x3d4	uint	field_3d4	zeroed in hidden ctor (record slot)
+field	sr::MultipassSnapshot	0x3d8	uint	field_3d8	zeroed in hidden ctor (record slot)
+field	sr::MultipassSnapshot	0x3dc	void*	field_3dc	DAT_007c9c50 stored in hidden ctor (record slot)
+field	sr::MultipassSnapshot	0x3e0	uint	field_3e0	zeroed in hidden ctor (record slot)
+field	sr::MultipassSnapshot	0x3e4	void*	field_3e4	record begin (dtor reads it, count at -4); hidden ctor zeroes it
+field	sr::MultipassSnapshot	0x3e8	uint	field_3e8	zeroed in hidden ctor (record slot)
+field	sr::MultipassSnapshot	0x3ec	uint	field_3ec	zeroed in hidden ctor (record slot)
+field	sr::MultipassSnapshot	0x3f0	void*	field_3f0	DAT_007c9c50 stored in hidden ctor (record slot)
+field	sr::MultipassSnapshot	0x3f4	uint	field_3f4	zeroed in hidden ctor (record slot)
+field	sr::MultipassSnapshot	0x3f8	void*	field_3f8	record begin (dtor reads it, count at -4); hidden ctor zeroes it
+field	sr::MultipassSnapshot	0x3fc	uint	field_3fc	zeroed in hidden ctor (record slot)
+field	sr::MultipassSnapshot	0x400	uint	field_400	zeroed in hidden ctor (record slot)
+field	sr::MultipassSnapshot	0x404	void*	field_404	DAT_007c9c50 stored in hidden ctor (record slot)
+field	sr::MultipassSnapshot	0x408	uint	field_408	zeroed in hidden ctor (record slot)
+field	sr::MultipassSnapshot	0x40c	void*	field_40c	record begin (dtor reads it, count at -4); hidden ctor zeroes it
+field	sr::MultipassSnapshot	0x410	uint	field_410	zeroed in hidden ctor (record slot)
+field	sr::MultipassSnapshot	0x414	uint	field_414	zeroed in hidden ctor (record slot)
+field	sr::MultipassSnapshot	0x418	void*	field_418	DAT_007c9c50 stored in hidden ctor (record slot)
+field	sr::MultipassSnapshot	0x41c	uint	field_41c	zeroed in hidden ctor (record slot)
+field	sr::MultipassSnapshot	0x420	void*	field_420	record begin (dtor reads it, count at -4); hidden ctor zeroes it
+field	sr::MultipassSnapshot	0x424	uint	field_424	zeroed in hidden ctor (record slot)
+field	sr::MultipassSnapshot	0x428	uint	field_428	zeroed in hidden ctor (record slot)
+field	sr::MultipassSnapshot	0x42c	void*	field_42c	DAT_007c9c50 stored in hidden ctor (record slot)
+field	sr::MultipassSnapshot	0x430	void*	field_430	last record +0x10 slot; freed with Mem_FreeOrRelease in dtor; zeroed in hidden ctor
+field	sr::MultipassSnapshot	0x440	float	field_440	set from constant in a method
+field	sr::MultipassSnapshot	0x444	float	field_444	set from constant in a method
+field	sr::MultipassSnapshot	0x448	float	field_448	set in a method
+field	sr::MultipassSnapshot	0x44c	float	field_44c	set in a method
