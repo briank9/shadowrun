@@ -63,22 +63,23 @@ def check(src, flags=None, quiet=False, show=True):
             eb, emask = pe.func_bytes(va, size); eb = trim(eb)
             # Ghidra's body size sometimes stops short of the real end (e.g. a trailing ret after a loop):
             # if our function is longer, read the original up to our length, but never into the next function.
+            # (decided per candidate symbol: one long helper in the .obj must not stop the extension for the others)
             nxt = next_start(va)
-            olen_max = max((len(trim(coff.func_bytes(s)[0])) for s in ([want] if want else syms)), default=0)
-            if olen_max > len(eb) and va + olen_max <= nxt:
-                eb, emask = pe.func_bytes(va, olen_max); eb = trim(eb)
-            best = (-1.0, None, 0)
+            best = (-1.0, None, 0, len(eb))
             for s in ([want] if want else syms):
                 try: ob, orel = coff.func_bytes(s)
                 except Exception: continue
                 ob = trim(ob)
-                sc, _ = score(ob, orel, eb, emask)
-                if sc > best[0]: best = (sc, s, len(ob))
-            sc, sym, olen = best
-            res.append((va, name, sym, max(sc, 0.0), olen, len(eb)))
+                e, m = eb, emask
+                if len(ob) > len(eb) and va + len(ob) <= nxt:
+                    e, m = pe.func_bytes(va, len(ob)); e = trim(e)
+                sc, _ = score(ob, orel, e, m)
+                if sc > best[0]: best = (sc, s, len(ob), len(e))
+            sc, sym, olen, elen = best
+            res.append((va, name, sym, max(sc, 0.0), olen, elen))
             if not quiet:
                 tag = 'MATCH' if sc == 100.0 else 'DIFF '
-                print(f'{tag} {va:08x} {name}: {max(sc,0):.1f}%  sym {sym}  (ours {olen} bytes, original {len(eb)})')
+                print(f'{tag} {va:08x} {name}: {max(sc,0):.1f}%  sym {sym}  (ours {olen} bytes, original {elen})')
                 if sc < 100.0 and show and sym:
                     side_by_side(disasm_obj(made, sym), disasm_exe(va, size))
         return res

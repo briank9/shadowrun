@@ -174,3 +174,10 @@ original compiler behaves (patterns that always differ, flags that changed somet
 - `xor eax,eax; cmp [mem],eax; je ...; ret` at the top of a function (even a tail call) = an INT-returning function
   written `int r = 0; if (p) r = p->f(); return r;` (the original returns 0 on the null path). A void version or
   `if (p) return p->f(); return 0;` does not produce it.
+- libpng 1.0.5 (with some later 1.0.x pieces and small game patches) is matched from its original source, 0x00bac0c4-
+  0x00bb3e4d, flags `/O1 /Gy /Gz`. The game was built with LTCG: define constant tables in the file so constant-index
+  reads fold; helpers that LTCG inlined need a `__forceinline` copy (plain inline is NOT inlined under /O1).
+  `#pragma intrinsic(memcmp, memcpy, strlen, fabs, abs)` gives the inline rep cmpsb/movsd forms.
+- Ghidra sizes are sometimes too short (a final `ret` cut off) or too long (run into the next function). check.py
+  extends the original to your length when your function is longer and the next function starts later; put the exact
+  mangled symbol on the `// FUNCTION:` line if the .obj has several functions.

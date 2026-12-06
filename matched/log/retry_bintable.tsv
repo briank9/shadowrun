@@ -1,0 +1,2 @@
+004b9000	100.0	0	9	/O2 /Gy /EHsc /arch:SSE2	base LoadStreamPos(s, BinTable t.Find(key,g), r); alloc via inline helper fixes heap/size reg order
+00562230	16.1	0	39	/O2 /Gy /EHsc /arch:SSE2 /MD	Base(s, BinTable().Find(ver,g), r); real std::map (_SECURE_SCL 0) fixed the frame to 0x64; Elem ctor throw() removed EH states; reg colouring still off

@@ -1,0 +1,20 @@
+008bf770	100.0	26	3	default	sr::ReloadComboHolder::vf0E: index<0 check, tail jmp through child obj vslot 0x38 (if i>=0 first)
+008c0570	100.0	2	1	default	same shape as ReloadComboHolder, index at +0x28
+008c9c90	100.0	2	2	default	bool (*p & 0x7ffc0000)==0x240000 via local v + if/return true/false (plain return gave xor eax first)
+008da1a0	100.0	6	1	default	Class::SetFlag340AndParam, float param
+008da1c0	100.0	1	1	default	Class::SetPendingParam, float param
+0093f060	100.0	4	1	default	Slots::GetCurrentPtr, returns int*
+00942ba0	100.0	25	1	default	shared timer with 00946b10 and 00951b70 (group window 25s); stdcall wrapper over Lookup_NextValidEntry(p,0)
+00946b10	100.0	0	2	default	shared timer (see 00942ba0); thiscall ctor_dtor with unused int param (ret 4); vftable via extern symbol
+00951b70	100.0	0	1	default	shared timer (see 00942ba0); thiscall, loads this[0] then calls thiscall with (0, v)
+00959730	100.0	14	1	default	Obj::SetFlag49C, char param
+00982430	95.8	29	7	default	FlagObj::Wrap_Forward00982340: original uses shl dl,cl (byte shift on dword 1); ours shl edx,cl; no source form found that gives byte shift; jmp target masked
+00989313	16.7	8	1	default	EH funclet reading parent frame via ebp; not expressible in plain C++ (ours has its own prologue/args)
+00989771	5.6	5	1	default	EH funclet (same as 00989313); parent-frame ebp reads; not matchable
+00a4ae80	100.0	0	1	default	w_CloseHandle: extern dllimport CloseHandle (stdcall)
+00aa3940	100.0	2	1	default	Thunk_AnimSlerpTransformPose: member at +0x50 called with (float,int)
+00b51170	100.0	18	2	default	Query_ValueOrOne: static fn taking this in esi (no prologue, tail jmp); matched once taken as static with caller in file
+00b7e632	91.7	0	3	default	shared timer with 00b80d5a and 00b868c7 (group window ~44s). Array_StoreDwordAtIndex: src reg edx in ours vs ecx in original after the null test
+00b80d5a	28.0	0	2	default	shared timer (see 00b7e632). Lookup_HasEntry: original pushes global straight from memory, ours loads it into eax
+00b868c7	51.9	0	6	default	shared timer (see 00b7e632). Wrap_VCall24IfValid: original does call [ecx+0x24] directly and shares one ret 8; ours uses call edx and duplicates ret 8
+00b8857b	17.9	0	2	default	Err_InitCode10: ecx survives the call to Rec_InitWithTag(0) in the original (no save); ours saves this to esi

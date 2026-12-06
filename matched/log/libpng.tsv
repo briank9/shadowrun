@@ -1,0 +1,99 @@
+00bac0c4	100.0	300	3	/O1 /Gy /Gz	libpng png_format_buffer (static, buffer in ecx); #pragma intrinsic(strlen), len=strlen+1 capped 64
+00bac176	100.0	60	1	/O1 /Gy /Gz	libpng png_set_error_fn
+00bac19c	100.0	120	2	/O1 /Gy /Gz	libpng png_error (default_error=longjmp inlined); exact symbol on FUNCTION line so tool reads past Ghidra size
+00bac1ba	100.0	30	1	/O1 /Gy /Gz	libpng png_warning (default_warning empty)
+00bac1d1	100.0	120	3	/O1 /Gy /Gz	libpng png_chunk_error msg[16+64] (/GS cookie)
+00bac1fd	100.0	30	2	/O1 /Gy /Gz	libpng png_chunk_warning
+00bac3d1	100.0	60	1	/O1 /Gy /Gz	libpng png_read_info (png_get_uint_31 like later 1.0.x; #pragma intrinsic(memcmp) -> dword compare of chunk names)
+00bac556	100.0	90	1	/O1 /Gy /Gz	libpng png_read_row (pass masks as static const int tables in the TU so constant-index reads fold)
+00bac8ce	100.0	20	1	/O1 /Gy /Gz	libpng png_read_rows
+00bac941	100.0	20	1	/O1 /Gy /Gz	libpng png_read_image
+00bac98c	100.0	40	2	/O1 /Gy /Gz	libpng png_read_end (real size 237: needs exact symbol)
+00baca79	100.0	40	1	/O1 /Gy /Gz	libpng png_read_destroy (palette freed via png_zfree; intrinsic memcpy -> rep movsd)
+00bacbaa	100.0	20	1	/O1 /Gy /Gz	libpng png_destroy_read_struct
+00bacc27	100.0	30	1	/O1 /Gy /Gz	libpng png_get_valid
+00bacc44	100.0	20	1	/O1 /Gy /Gz	libpng png_get_rowbytes
+00bacce9	100.0	60	1	/O1 /Gy /Gz	libpng png_get_IHDR with the later width-overflow warning (PNG_UINT_31_MAX/rowbytes_per_pixel)
+00bacdf0	100.0	20	1	/O1 /Gy /Gz	libpng png_get_tRNS
+00baceae	100.0	20	1	/O1 /Gy /Gz	libpng png_set_interlace_handling
+00baceca	100.0	20	1	/O1 /Gy /Gz	libpng png_set_filler
+00bacf22	100.0	20	1	/O1 /Gy /Gz	libpng png_do_swap
+00bacf51	100.0	30	1	/O1 /Gy /Gz	libpng png_do_bgr
+00bad0ab	100.0	60	1	/O1 /Gy /Gz	libpng png_set_dither verbatim 1.0.5 (abs intrinsic)
+00bad6d7	100.0	30	1	/O1 /Gy /Gz	libpng png_set_gamma (x87, fabs intrinsic)
+00bad73f	100.0	20	2	/O1 /Gy /Gz	libpng png_set_tRNS_to_alpha (one of 4 identical |=PNG_EXPAND setters)
+00bad75b	100.0	40	1	/O1 /Gy /Gz	libpng png_read_transform_info
+00bad85c	100.0	40	1	/O1 /Gy /Gz	libpng png_do_unpack
+00bad96d	100.0	40	1	/O1 /Gy /Gz	libpng png_do_unshift (int shift[4]: no /GS cookie for int arrays)
+00badae7	100.0	20	1	/O1 /Gy /Gz	libpng png_do_chop
+00badb2d	100.0	30	1	/O1 /Gy /Gz	libpng png_do_read_filler (later 1.0.x version with 16-bit/hi_filler)
+00badd66	100.0	30	1	/O1 /Gy /Gz	libpng png_do_gray_to_rgb
+00bade9a	100.0	20	1	/O1 /Gy /Gz	libpng png_build_grayscale_palette
+00badefc	100.0	40	1	/O1 /Gy /Gz	libpng png_do_gamma
+00bae24c	100.0	90	2	/O1 /Gy /Gz	libpng png_do_expand_palette, game-patched: extra png_ptr arg, palette index >= num_palette clamped to 0
+00bae460	100.0	40	1	/O1 /Gy /Gz	libpng png_do_expand
+00bae7ba	100.0	30	1	/O1 /Gy /Gz	libpng png_do_dither
+00bae8cd	100.0	60	1	/O1 /Gy /Gz	libpng png_build_gamma_table (later gamma!=0 guard, x87 pow/_ftol2, PNG_MAX_GAMMA_8=11)
+00baebcb	100.0	30	1	/O1 /Gy /Gz	libpng png_init_read_transformations (gamma+shift only)
+00baecdf	100.0	40	1	/O1 /Gy /Gz	libpng png_do_read_transformations (own literal for NULL row buffer msg)
+00bb07dc	100.0	30	1	/O1 /Gy /Gz	libpng pngmem malloc without error (png_malloc_warn-like, used by png_zalloc)
+00bb07fa	100.0	30	1	/O1 /Gy /Gz	libpng png_create_struct (sizes 0x40 info / 0x19c png)
+00bb0837	100.0	30	1	/O1 /Gy /Gz	libpng png_destroy_struct: GameFree declared void(void*) under /Gz -> tail jmp (was 93.3%)
+00bb087c	100.0	20	1	/O1 /Gy /Gz	libpng png_free
+00bb0896	100.0	20	1	/O1 /Gy /Gz	libpng png_memcpy_check (no size check in this build)
+00bb08ad	100.0	20	2	/O1 /Gy /Gz	libpng png_memset_check
+00baeece	100.0	20	1	/O1 /Gy /Gz	libpng png_read_data
+00baeef7	100.0	20	1	/O1 /Gy /Gz	libpng png_set_read_fn (two warnings, output_flush_fn=NULL)
+00baef69	81.1	60	1	/O1 /Gy /Gz	libpng png_sig_cmp: all 73 own bytes identical (intrinsic memcmp -> rep cmpsb); Ghidra size 90 also covers png_check_sig
+00baefc9	100.0	30	1	/O1 /Gy /Gz	libpng png_zalloc (later version: NULL check, 0x8000 split memset)
+00baf023	100.0	10	1	/O1 /Gy /Gz	libpng png_zfree (compiler tail jmp to png_free)
+00baf028	100.0	10	1	/O1 /Gy /Gz	libpng png_reset_crc
+00baf03f	100.0	20	1	/O1 /Gy /Gz	libpng png_calculate_crc
+00baf093	100.0	90	3	/O1 /Gy /Gz	libpng png_info_destroy = inlined png_info_init memset (needs __forceinline; plain __inline not inlined under /O1)
+00baf0bb	100.0	60	3	/O1 /Gy /Gz	libpng png_create_info_struct (__forceinline png_info_init)
+00baf0e7	100.0	60	3	/O1 /Gy /Gz	libpng png_destroy_info_struct (__forceinline png_info_destroy)
+00bb08c4	100.0	10	1	/O1 /Gy /Gz	libpng png_get_uint_32
+00bb08e9	100.0	10	1	/O1 /Gy /Gz	libpng png_get_uint_16
+00bb0900	100.0	10	1	/O1 /Gy /Gz	libpng png_crc_read (ebp frame + tail jmp chosen by /O1)
+00bb0917	100.0	20	1	/O1 /Gy /Gz	libpng png_crc_error
+00bb0975	100.0	20	1	/O1 /Gy /Gz	libpng png_check_chunk_name
+00bb09d7	100.0	40	1	/O1 /Gy /Gz	libpng png_combine_row
+00bb0bad	100.0	90	2	/O1 /Gy /Gz	libpng png_do_read_interlace (MSB-first: s_start=0, s_inc>0 walking backwards)
+00bb0e78	100.0	30	1	/O1 /Gy /Gz	libpng png_read_filter_row
+00bb0fef	100.0	60	1	/O1 /Gy /Gz	libpng png_read_start_row (pass tables defined in TU so yinc[0]/ystart[0] fold - game used LTCG)
+00bb11e0	100.0	10	1	/O1 /Gy /Gz	libpng png_get_uint_31
+00bb1208	100.0	20	1	/O1 /Gy /Gz	libpng png_crc_finish
+00bb1291	100.0	60	1	/O1 /Gy /Gz	libpng png_handle_IHDR (later width/height range check)
+00bb1473	100.0	60	1	/O1 /Gy /Gz	libpng png_handle_PLTE (game: png_malloc + NULL check instead of png_zalloc)
+00bb159c	100.0	30	2	/O1 /Gy /Gz	libpng png_handle_IEND (real size 69: exact symbol)
+00bb15e1	100.0	90	3	/O1 /Gy /Gz	libpng png_handle_gAMA: (float)igamma gives fadd dword fixup; info_ptr NULL -> png_error
+00bb16ee	100.0	60	2	/O1 /Gy /Gz	libpng png_handle_sRGB (own literal for the missing-IHDR error)
+00bb17d1	100.0	60	2	/O1 /Gy /Gz	libpng png_handle_tRNS (LTCG inlined png_get_uint_16 at 2 of 4 sites -> __forceinline copy)
+00bb196f	100.0	20	1	/O1 /Gy /Gz	libpng png_handle_unknown
+00bb19b5	100.0	60	2	/O1 /Gy /Gz	libpng png_read_finish_row (own extern png_IDAT copy at a different address; real size 528)
+00bb3cb2	100.0	20	1	/O1 /Gy /Gz	libpng png_set_gAMA
+00bb3ccf	100.0	40	1	/O1 /Gy /Gz	libpng png_set_IHDR (later 1.0.x: 1000000 size limit + rowbytes overflow warning)
+00bb3d8a	100.0	10	1	/O1 /Gy /Gz	libpng png_set_PLTE
+00bb3db0	100.0	10	1	/O1 /Gy /Gz	libpng png_set_sRGB
+00bb3dd0	100.0	20	1	/O1 /Gy /Gz	libpng png_set_sRGB_gAMA_and_cHRM (no cHRM part)
+00bb3e07	100.0	20	1	/O1 /Gy /Gz	libpng png_set_tRNS
+00bac169	0.0	0	0	/O1 /Gy /Gz	libpng: not in Shadowrun_exe_functions.tsv, cannot check (tiny getter/setter/thunk)
+00bac192	0.0	0	0	/O1 /Gy /Gz	libpng: not in Shadowrun_exe_functions.tsv, cannot check (tiny getter/setter/thunk)
+00bac543	0.0	0	0	/O1 /Gy /Gz	libpng: not in Shadowrun_exe_functions.tsv, cannot check (tiny getter/setter/thunk)
+00bacb99	0.0	0	0	/O1 /Gy /Gz	libpng: not in Shadowrun_exe_functions.tsv, cannot check (tiny getter/setter/thunk)
+00bacc5d	0.0	0	0	/O1 /Gy /Gz	libpng: not in Shadowrun_exe_functions.tsv, cannot check (tiny getter/setter/thunk)
+00bacdba	0.0	0	0	/O1 /Gy /Gz	libpng: not in Shadowrun_exe_functions.tsv, cannot check (tiny getter/setter/thunk)
+00bace64	0.0	0	0	/O1 /Gy /Gz	libpng: not in Shadowrun_exe_functions.tsv, cannot check (tiny getter/setter/thunk)
+00bace78	0.0	0	0	/O1 /Gy /Gz	libpng: not in Shadowrun_exe_functions.tsv, cannot check (tiny getter/setter/thunk)
+00bace93	0.0	0	0	/O1 /Gy /Gz	libpng: not in Shadowrun_exe_functions.tsv, cannot check (tiny getter/setter/thunk)
+00bad012	0.0	0	0	/O1 /Gy /Gz	libpng: not in Shadowrun_exe_functions.tsv, cannot check (tiny getter/setter/thunk)
+00bad723	0.0	0	0	/O1 /Gy /Gz	libpng: not in Shadowrun_exe_functions.tsv, cannot check (tiny getter/setter/thunk)
+00bad731	0.0	0	0	/O1 /Gy /Gz	libpng: not in Shadowrun_exe_functions.tsv, cannot check (tiny getter/setter/thunk)
+00baef34	0.0	0	0	/O1 /Gy /Gz	libpng: not in Shadowrun_exe_functions.tsv, cannot check (tiny getter/setter/thunk)
+00baef3c	0.0	0	0	/O1 /Gy /Gz	libpng: not in Shadowrun_exe_functions.tsv, cannot check (tiny getter/setter/thunk)
+00baefb2	0.0	0	0	/O1 /Gy /Gz	libpng: not in Shadowrun_exe_functions.tsv, cannot check (tiny getter/setter/thunk)
+00baf080	0.0	0	0	/O1 /Gy /Gz	libpng: not in Shadowrun_exe_functions.tsv, cannot check (tiny getter/setter/thunk)
+00baf0a6	0.0	0	0	/O1 /Gy /Gz	libpng: not in Shadowrun_exe_functions.tsv, cannot check (tiny getter/setter/thunk)
+00baf0b0	0.0	0	0	/O1 /Gy /Gz	libpng: not in Shadowrun_exe_functions.tsv, cannot check (tiny getter/setter/thunk)
+00baf0b8	0.0	0	0	/O1 /Gy /Gz	libpng: not in Shadowrun_exe_functions.tsv, cannot check (tiny getter/setter/thunk)
+00bb3e50	0.0	0	0	/O1 /Gy /Gz	libpng: not in Shadowrun_exe_functions.tsv, cannot check (tiny getter/setter/thunk)
