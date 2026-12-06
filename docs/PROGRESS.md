@@ -1,27 +1,27 @@
 # Matching progress
 
-_Updated 2026-12-06 18:09 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-06 18:13 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 3,002 | 25,923 | `██░░░░░░░░░░░░░░░░░░` 11.58% |
-| **Code bytes** | 88,839 | 5,688,002 | `░░░░░░░░░░░░░░░░░░░░` 1.56% |
+| **Functions** | 3,115 | 25,923 | `██░░░░░░░░░░░░░░░░░░` 12.02% |
+| **Code bytes** | 93,034 | 5,688,002 | `░░░░░░░░░░░░░░░░░░░░` 1.64% |
 | Close (90-99.9%) | 35 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **339 functions/hour** (at this pace the remaining 22,921 would take ~3 days).
+Recent pace: **383 functions/hour** (at this pace the remaining 22,808 would take ~2 days).
 
 ## By function size
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 1,907 | 2,496 | `███████████░░░░` 76.4% |
-| 16-63 | 807 | 8,819 | `█░░░░░░░░░░░░░░` 9.2% |
+| 16-63 | 909 | 8,819 | `██░░░░░░░░░░░░░` 10.3% |
 | 64-127 | 45 | 5,335 | `░░░░░░░░░░░░░░░` 0.8% |
-| 128-511 | 220 | 6,925 | `░░░░░░░░░░░░░░░` 3.2% |
+| 128-511 | 231 | 6,925 | `█░░░░░░░░░░░░░░` 3.3% |
 | 512-2047 | 23 | 2,041 | `░░░░░░░░░░░░░░░` 1.1% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -29,18 +29,18 @@ Recent pace: **339 functions/hour** (at this pace the remaining 22,921 would tak
 
 | area | done | total | |
 |---|---:|---:|---|
-| `Obj` | 201 | 1,597 | `██░░░░░░░░░░░░░` 12.6% |
-| `std::bad_alloc` | 8 | 1,381 | `░░░░░░░░░░░░░░░` 0.6% |
-| `Wrap` | 122 | 983 | `██░░░░░░░░░░░░░` 12.4% |
+| `Obj` | 214 | 1,597 | `██░░░░░░░░░░░░░` 13.4% |
+| `std::bad_alloc` | 9 | 1,381 | `░░░░░░░░░░░░░░░` 0.7% |
+| `Wrap` | 126 | 983 | `██░░░░░░░░░░░░░` 12.8% |
 | `unnamed (FUN_...)` | 102 | 954 | `██░░░░░░░░░░░░░` 10.7% |
-| `Class` | 64 | 646 | `█░░░░░░░░░░░░░░` 9.9% |
-| `Vec` | 8 | 590 | `░░░░░░░░░░░░░░░` 1.4% |
-| `List` | 10 | 506 | `░░░░░░░░░░░░░░░` 2.0% |
-| `Global` | 22 | 455 | `█░░░░░░░░░░░░░░` 4.8% |
-| `Tree` | 2 | 452 | `░░░░░░░░░░░░░░░` 0.4% |
-| `w` | 75 | 436 | `███░░░░░░░░░░░░` 17.2% |
+| `Class` | 66 | 646 | `██░░░░░░░░░░░░░` 10.2% |
+| `Vec` | 9 | 590 | `░░░░░░░░░░░░░░░` 1.5% |
+| `List` | 16 | 506 | `░░░░░░░░░░░░░░░` 3.2% |
+| `Global` | 23 | 455 | `█░░░░░░░░░░░░░░` 5.1% |
+| `Tree` | 33 | 452 | `█░░░░░░░░░░░░░░` 7.3% |
+| `w` | 77 | 436 | `███░░░░░░░░░░░░` 17.7% |
 | `Array` | 15 | 373 | `█░░░░░░░░░░░░░░` 4.0% |
-| `Table` | 20 | 297 | `█░░░░░░░░░░░░░░` 6.7% |
+| `Table` | 23 | 297 | `█░░░░░░░░░░░░░░` 7.7% |
 | `Xui` | 4 | 294 | `░░░░░░░░░░░░░░░` 1.4% |
 | `std::length_error` | 0 | 227 | `░░░░░░░░░░░░░░░` 0.0% |
 | `Stub` | 161 | 221 | `███████████░░░░` 72.9% |
@@ -50,33 +50,33 @@ Recent pace: **339 functions/hour** (at this pace the remaining 22,921 would tak
 | `Map` | 5 | 201 | `░░░░░░░░░░░░░░░` 2.5% |
 | `Init` | 7 | 182 | `█░░░░░░░░░░░░░░` 3.8% |
 | `Handle` | 4 | 161 | `░░░░░░░░░░░░░░░` 2.5% |
-| `sr::Biped` | 20 | 154 | `██░░░░░░░░░░░░░` 13.0% |
+| `sr::Biped` | 21 | 154 | `██░░░░░░░░░░░░░` 13.6% |
 | `Singleton` | 3 | 150 | `░░░░░░░░░░░░░░░` 2.0% |
-| `Pool` | 0 | 133 | `░░░░░░░░░░░░░░░` 0.0% |
+| `Pool` | 1 | 133 | `░░░░░░░░░░░░░░░` 0.8% |
 | `Anim` | 4 | 123 | `░░░░░░░░░░░░░░░` 3.3% |
 
 ## Who is working on what
 
 | who | claimed batches |
 |---|---|
-| briank9 | 86: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
+| briank9 | 95: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
-| [00668fa0](../matched/00668fa0_w_CreateEventA.cpp) | `w_CreateEventA` | 27 |
-| [00675050](../matched/00675050_PC_XInputController_vf07.cpp) | `PC::XInputController::vf07` | 27 |
-| [0045cbb0](../matched/0045cbb0_CSRResourceManager_vf04.cpp) | `CSRResourceManager::vf04` | 27 |
-| [006b3770](../matched/006b3770_Obj_DestroyCriticalSection.cpp) | `Obj_DestroyCriticalSection` | 132 |
-| [00454780](../matched/00454780_w__itow_s.cpp) | `w__itow_s` | 27 |
-| [00679b10](../matched/00679b10_Wrap_0069d440.cpp) | `Wrap_0069d440` | 27 |
-| [00674bd0](../matched/00674bd0_PC_DXController_vf03.cpp) | `PC::DXController::vf03` | 27 |
-| [00667d00](../matched/00667d00_List_RemoveAndSetSentinel.cpp) | `List_RemoveAndSetSentinel` | 27 |
-| [00454760](../matched/00454760_w__itow_s.cpp) | `w__itow_s` | 27 |
-| [005d9200](../matched/005d9200_Math_ComputeDirFromAngles_005d9200.cpp) | `Math_ComputeDirFromAngles_005d9200` | 132 |
-| [0043cb50](../matched/0043cb50_CGameTypeListPref_vf03.cpp) | `CGameTypeListPref::vf03` | 27 |
-| [005363e0](../matched/005363e0_DirectX_Mixer_vf02.cpp) | `DirectX::Mixer::vf02` | 27 |
-| [004beb50](../matched/004beb50_Vec4_Add.cpp) | `Vec4_Add` | 132 |
-| [006b2b10](../matched/006b2b10_List_FindActiveByKey.cpp) | `List_FindActiveByKey` | 132 |
-| [00666fd0](../matched/00666fd0_Obj_IsBusyFlags.cpp) | `Obj_IsBusyFlags` | 27 |
+| [00b7486c](../matched/00b7486c_Obj_InitTag14WithParam.cpp) | `Obj_InitTag14WithParam` | 27 |
+| [00ba45d3](../matched/00ba45d3_Obj_ScalarDeletingDtorD.cpp) | `Obj_ScalarDeletingDtorD` | 27 |
+| [00880870](../matched/00880870_sr_Reflexes_vf2F.cpp) | `sr::Reflexes::vf2F` | 132 |
+| [00a4c480](../matched/00a4c480_Table_SumChainCounts.cpp) | `Table_SumChainCounts` | 27 |
+| [00916a70](../matched/00916a70_RBTree_WalkLeftmost.cpp) | `RBTree_WalkLeftmost` | 27 |
+| [009169d0](../matched/009169d0_Tree_WalkLeftToSentinelB.cpp) | `Tree_WalkLeftToSentinelB` | 27 |
+| [00916930](../matched/00916930_Tree_WalkLeftToSentinelA.cpp) | `Tree_WalkLeftToSentinelA` | 27 |
+| [008aff80](../matched/008aff80_TreeIter_WalkToFlaggedLeft.cpp) | `TreeIter_WalkToFlaggedLeft` | 27 |
+| [00b9e14e](../matched/00b9e14e_Range_ResetFull.cpp) | `Range_ResetFull` | 27 |
+| [008881a0](../matched/008881a0_Tree_WalkLeftmost.cpp) | `Tree_WalkLeftmost` | 27 |
+| [00b9d03d](../matched/00b9d03d_Flags_SetBit1AndRefresh.cpp) | `Flags_SetBit1AndRefresh` | 27 |
+| [00888130](../matched/00888130_Tree_WalkLeftToSentinel.cpp) | `Tree_WalkLeftToSentinel` | 27 |
+| [00882d20](../matched/00882d20_Tree_FindLeftmostNode.cpp) | `Tree_FindLeftmostNode` | 27 |
+| [0085b720](../matched/0085b720_Tree_WalkToSentinelB.cpp) | `Tree_WalkToSentinelB` | 27 |
+| [00a4a1a0](../matched/00a4a1a0_CustomMemory_vf0B.cpp) | `CustomMemory::vf0B` | 27 |

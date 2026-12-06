@@ -1,0 +1,20 @@
+0047c1a0	100.0	20	2	default	vf01 tail-calls SetEvent(hEvent at +0x38); base vf01 is non-virtual call
+00488550	100.0	30	2	/O2 /Gy /EHsc (no /arch: x87 IA32)	w_floor: float arg via fld/fstp, needs IA32 (no arch:SSE2)
+00488ee0	100.0	12	1	default	bool-result negated; cdecl helper with 2 args
+004905e0	100.0	10	1	default	TriggeredThread dtor: CloseHandle then tail base dtor; vptr via own class
+004af810	100.0	10	1	default	virtual tail call slot 29 on resolved pointer
+004b5e50	100.0	8	1	default	vf02: refcount dec, virtual slot 10 call with 1 when zero
+004da260	100.0	8	1	default	thiscall flag test then cdecl 2-arg call
+004ec080	100.0	5	1	default	init fields, thiscall no-arg call, return this
+004f41c0	100.0	5	1	default	cdecl vsnprintf wrapper with va_start (lea of arg slot)
+005049e0	100.0	8	1	default	fld float into arg slot replacing this, thiscall to sub-object at +0xa0
+0050c0a0	100.0	35	2	default	needs a volatile int zero local (dead-looking store after the arg push)
+0051fcc0	100.0	6	1	default	local copy of *src passed by pointer with 8 to thiscall method
+00530910	100.0	5	1	default	stdcall vtable slot 5 call via struct of fptrs, pushes this as out arg
+00530940	100.0	4	1	default	same stdcall vtable pattern slot 6
+00530970	100.0	4	1	default	same stdcall vtable pattern slot 4
+005312f0	100.0	4	1	default	stdcall vtable slot 57 (obj,a,b)
+00531380	100.0	4	1	default	stdcall vtable slot 55 (obj,a,b)
+00536c20	100.0	6	2	default	four stack args (ret 0x10), first and last unused; slot 91 (obj,a2,a3)
+005318e0	51.9	12	4	default	loop: original holds node in ecx, eax temp; 3 loop shapes tried, compiler keeps it in eax
+005363e0	100.0	4	1	default	thiscall sub-object call then virtual slot 7 on arg

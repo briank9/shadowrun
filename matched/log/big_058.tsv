@@ -1,0 +1,3 @@
+0073f880	100.0	24	1	/O2 /Gy /EHsc /arch:SSE2 /MD	class operator new throwing bad_alloc + critical-section push
+0074ac90	100.0	12	1	default	do-while over global vec, wcscpy_s into fixed 50-entry table
+00773040	100.0	18	2	default	vector end cached in a local before begin; continue-chain filters

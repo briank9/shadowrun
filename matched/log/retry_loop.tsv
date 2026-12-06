@@ -1,0 +1,6 @@
+005318e0	100.0	120	2	default	STL _Min: returns Node*, while(!p->left->isnil) p=p->left; return p
+005b8430	100.0	30	1	default	same _Min shape (nil flag at 0x19)
+005d69f0	100.0	30	1	default	same _Min shape (nil flag at 0x25)
+00411340	100.0	30	1	default	STL _Min shape (returns Node*); old file was marked MATCH but scored 51.9
+0046e730	100.0	30	1	default	same _Min shape (flag +0x39)
+0046e8e0	100.0	30	1	default	same _Min shape; also fixed pad so flag is at +0x15

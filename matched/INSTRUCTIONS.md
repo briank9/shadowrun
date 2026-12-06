@@ -202,3 +202,9 @@ original compiler behaves (patterns that always differ, flags that changed somet
 - `mov ecx,[g]; test ecx,ecx` where ours gives `cmp dword ptr [g],0`: the global is passed to an INLINE helper taking
   a pointer, e.g. `template<class T> inline void Delete(T* p) { if (p) { p->~T(); Free(p); } }` called as
   `Delete(g_obj)`. Immediate zero stores (`mov [x],0`, not a cached xor reg) also come from this inline-helper form.
+- To learn which register carries which argument of a register-convention function, find its real callers: scan
+  the exe for `E8` rel32 calls landing on the address; the `mov eax,..`/`mov esi,..` right before each call show the
+  parameter mapping. Scratch file names must differ by more than letter case (macOS file system is case-insensitive).
+- A "pointless" `mov eax,ecx` inside a loop, just before `ret`, is a RETURN VALUE (Ghidra often guesses void). The
+  51.9% tree-walk family = VS2005 STL `_Min`/`_Max`: `Node* f(Node* p) { while (!p->left->isnil) p = p->left;
+  return p; }` (`->right` at +4 for _Max; the isnil byte offset varies). See matched/005318e0_*.cpp.

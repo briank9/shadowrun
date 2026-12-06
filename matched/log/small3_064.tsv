@@ -1,0 +1,20 @@
+00408b00	100.0	53	5	/O2 /Gy /EHsc /arch:SSE2	std::logic_error dtor: dllimport nothrow string/exception dtors, base pad 4 gives member at +0xc
+00409340	14.8	40	6	/O2 /Gy /EHsc /arch:SSE2 (also /O1 /Gy, /O2 /Oy- /Gy, /O2 /Ob1 /Gy tried)	stdcall-looking thiscall with dst in ecx and src on stack: original does mov eax,ecx first; our register allocation differs
+00409810	100.0	13	1	/O2 /Gy /EHsc /arch:SSE2	virtual thiscall with stack arg, tail call to stdcall 0x428100 with the same arg
+00411340	51.9	22	3	/O2 /Gy /EHsc /arch:SSE2	cdecl loop; original keeps the cursor in ecx and copies it to eax per step, ours loads into eax
+004224a0	29.6	32	4	/O2 /Gy /EHsc /arch:SSE2	thiscall wrapper calling cdecl 4-arg ReleaseRefArrayRange(a,b,this,b); original loads a into edx early, ours pushes differently
+00427dc0	100.0	8	1	/O2 /Gy /EHsc /arch:SSE2	virtual thiscall with 3 unused stack args, ret 0xc; string literal to cdecl wrapper
+0042d710	100.0	8	1	/O2 /Gy /EHsc /arch:SSE2	virtual thiscall, store this to global, call manager global SetActiveView(this,0,0)
+0042fb20	48.1	26	5	/O2 /Gy /EHsc /arch:SSE2	bool from unsigned compare: original uses sbb/add/test/sete (materialised int then negated); plain < gives setb; tail jmp to base vf12 ok
+004382c0	100.0	9	1	/O2 /Gy /EHsc /arch:SSE2	64-bit shift via __allshl; this->bits |= (unsigned)(1ULL << *count)
+0043cb50	100.0	22	2	/O2 /Gy /EHsc /arch:SSE2	virtual thiscall 3 args (ret 0xc), calls global object's thiscall ShowGameTypeHelp(field_08,*b). Lesson: a 'void* vfptr' member plus virtual gives TWO vptrs
+00454760	100.0	10	1	/O2 /Gy /EHsc /arch:SSE2	cdecl wrapper of dllimport _itow_s(value, buf, 12, radix)
+00454780	100.0	11	1	/O2 /Gy /EHsc /arch:SSE2	same as 00454760 with size 0x18
+0045cbb0	100.0	10	1	/O2 /Gy /EHsc /arch:SSE2	virtual thiscall, store 1 to arg+4, return flag ? 0x80004001 : 0
+0046e730	51.9	19	3	/O2 /Gy /EHsc /arch:SSE2	same loop-register issue as 00411340 (flag at +0x39); two loop shapes tried
+0046e8e0	48.1	10	1	/O2 /Gy /EHsc /arch:SSE2	same loop-register issue as ListNode_SeekFlaggedB (flag at +0x15)
+00471d60	29.6	33	3	/O2 /Gy /EHsc /arch:SSE2	Win32 imports via IAT; original loads the global into eax, saves esi, then copies to esi (ours loads into esi first)
+00471d80	29.6	33	3	/O2 /Gy /EHsc /arch:SSE2	same register-copy issue as 00471d60 (Decrement then Leave)
+0047ae40	100.0	9	1	/O2 /Gy /EHsc /arch:SSE2	thiscall refcount: refs -= n, at zero call virtual slot 0 with 1; returns count
+0047af70	100.0	8	1	/O2 /Gy /EHsc /arch:SSE2	cdecl fill of a 16-byte global then TlsAlloc() import into a global
+0047c180	100.0	20	1	/O2 /Gy /EHsc /arch:SSE2	virtual dtor: CloseHandle(+0x38) then tail call to base dtor (throw() base dtor, no EH frame). Needed a real ~ dtor, not a ctor_dtor-named method

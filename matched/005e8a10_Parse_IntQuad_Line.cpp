@@ -1,4 +1,5 @@
-extern "C" __declspec(dllimport) int swscanf(const wchar_t*, const wchar_t*, ...);
+// STATUS: 93.9% only "add esp,0x18" scheduled 2 stores earlier than original
+extern "C" __declspec(dllimport) int swscanf_s(const wchar_t*, const wchar_t*, ...);
 
 struct Lines {
     int pad0;
@@ -24,7 +25,7 @@ bool IntQuad::Parse(Lines* src, int* idx)
     int line = (*idx)++;
     bool ok = true;
     int a, b, c;
-    swscanf(src->lines[line], L"%d %d %d %d", &w, &a, &b, &c);
+    swscanf_s(src->lines[line], L"%d %d %d %d", &w, &a, &b, &c);
     head.x = a;
     head.y = b;
     head.z = c;

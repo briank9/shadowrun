@@ -1,15 +1,8 @@
-// STATUS: 51.9% loop-head alignment padding (lea esp,[esp]) and eax/ecx register roles differ; 4 variants tried
-struct TreeNode {
-    TreeNode* next;
-    char pad_4[0x75];
-    char flag;
-};
-
+// STATUS: MATCH
+// Tree_FindMinNode: VS2005 STL tree _Min (isnil byte at +0x79); see 005318e0. Returns the leftmost node.
+struct Node { Node* left; char pad[0x79 - 4]; char isnil; };
 // FUNCTION: 0067ab00
-void Tree_FindMinNode(TreeNode* n)
-{
-    n = n->next;
-    while (n->flag == 0) {
-        n = n->next;
-    }
+Node* __cdecl Tree_Min_0067ab00(Node* p) {
+    while (!p->left->isnil) p = p->left;
+    return p;
 }

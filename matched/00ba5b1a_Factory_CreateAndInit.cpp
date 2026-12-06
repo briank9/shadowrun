@@ -1,3 +1,4 @@
+// STATUS: 95.4% only the order of push 0 (shared arg) vs the g_dev load into ecx differs; volatile usage local reproduces the [ebp-4] spill
 // FLAGS: /O1 /Oy- /Gy
 struct ITex {
   virtual long __stdcall QueryInterface(void*, void**);

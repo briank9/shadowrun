@@ -1,0 +1,3 @@
+00940b80	100.0	17	2	default	thiscall, handle array lookup, float via fld
+00980850	100.0	21	1	default	derived ctor + volatile handle-entry Resolve helper
+00abe720	100.0	45	3	default	Havok: local hkConstraintOwner (base ctor sets refcount before vptr), 5 field copies
