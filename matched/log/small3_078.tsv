@@ -1,0 +1,20 @@
+00b85cb4	100.0	13	2	/O1 /Gy	stdcall, SafeFree_Object call, byte-for-byte; default /O2 gave ebp frame
+00b882a6	100.0	13	1	/O1 /Gy	thiscall, Ref_AddIfNonNull stdcall
+00b8fd72	100.0	13	2	/O1 /Gy	thiscall; compare order 'param_1 >= count' matters
+00b98c8a	100.0	13	1	/O1 /Gy	thiscall init-once guard, Timer_GetTickLocked stdcall 3 args
+00b9a788	100.0	13	4	/O1 /Gy	stdcall; float writes in each branch with the flag-set branch first (je jumps to else)
+00b9ad48	3.4	13	4	/O1 /Gy	zero-store record: original copies this to eax and zeroes from ecx; ours zeroes from eax with this in ecx; not solved
+00b9b623	100.0	13	1	/O1 /Gy	thiscall setter with change-notify call
+00b9c24f	100.0	13	1	/O1 /Gy	thiscall loop over 6 handles (pointer loop with counter)
+00b9facd	100.0	13	2	/O1 /Gy	stdcall; _byteswap_ulong intrinsic gives bswap (expanded shift expression does not)
+00ba48ca	100.0	13	1	/O1 /Gy	stdcall null check, vtable slot 0x10 call
+00ba7738	100.0	13	3	/O1 /Gy	thiscall; volatile float local and the helper declared void __stdcall
+00bac19c	100.0	13	1	/O1 /Gy	w_longjmp cdecl; hook at +0x40 then longjmp noreturn (same address as png_error file)
+00bacc27	100.0	13	3	/O1 /Gy	stdcall; if (a && b) r = b[2] & c else r = 0
+00bb3cb2	100.0	13	1	/O1 /Gy	stdcall with double arg (same address as png_set_gAMA file)
+00bca6b0	100.0	13	1	/O1 /Gy	thiscall forwarding two doubles and this+0x10 to stdcall helper
+00bcad00	100.0	13	1	/O1 /Gy	same shape as 00bca6b0 with fields 0x78, 0xd0, this+0x50
+00bdaea0	23.3	13	5	/O1 /Gy	count-check loop; counter/count register allocation differs (orig cmp eax,edx; jle)
+00c213c0	100.0	13	1	/O1 /Gy	thiscall, two __fastcall helper calls, tail call
+00407d80	100.0	13	3	/O2 /Gy	stdcall with 5 args (ret 0x14, only 2 used); unsigned '>' compare; return 1 gives mov eax,1 under /O2
+00408bf0	10.0	13	3	/O2 /Gy	register-convention helper (eax=obj, ecx=value) not reproduced; static noinline gives stack args

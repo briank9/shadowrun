@@ -7,9 +7,13 @@ struct ClassKey {
     char pad1;
     char id[8];
 };
-struct ClassNode {
-    int f0;
+struct ClassNode;
+struct ClassLink {
     ClassNode* next;
+};
+inline ClassNode* GetNext(ClassLink* l) { return l ? l->next : 0; }
+struct ClassNode : ClassLink {
+    virtual ~ClassNode();
     char pad_8[0x15c];
     char wildcard;
     char pad_165;
@@ -43,10 +47,11 @@ struct ClassFinder {
 int ClassFinder::FindByName(const ClassKey& key, ClassBuf* out) {
     int r = 0;
     EnterCriticalSection(cs);
-    for (ClassNode* n = head; n && !r; n = n->next) {
+    for (ClassNode* n = head; n; n = GetNext(n)) {
         if (n->Matches(key)) {
             out->ResetAndCopyAppend(n);
             r = 1;
+            break;
         }
     }
     LeaveCriticalSection(cs);

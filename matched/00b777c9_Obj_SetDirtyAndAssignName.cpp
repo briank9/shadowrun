@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 // FUNCTION: 00b777c9
 struct Inner {

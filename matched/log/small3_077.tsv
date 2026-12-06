@@ -1,0 +1,20 @@
+00829620	100.0	26	4	default	eax=this returned (Iter* return), ecx=loaded value
+00858b70	62.1	45	10	default	lea edx,[ecx+0x50] vs add ecx; arg1 load order differs; tried ptr/unsigned/flags variants
+00858b90	62.1	10	1	default	same shape as 00858b70 (+0x60); same register-order mismatch
+00861ce0	100.0	40	1	default	returns this in eax (Obj* return)
+0086ead0	100.0	40	1	default	Gust::vf2C base call then ListOwner method on this
+0093f190	100.0	50	3	default	stdcall 1 arg (Sub*), state check then thiscall A/B; nonzero path is the if body
+00952bb0	100.0	20	1	default	locked byte guard, char-pad struct layout
+00952bd0	100.0	20	1	default	same as 00952bb0 at other offsets
+00952c90	100.0	15	1	default	thiscall word arg, three field stores
+00a3bb78	19.0	60	6	/O2 /Oy- /Gy /hotpatch	CRT strsafe; needs hotpatch prologue; original tail-jumps (pop ebp; jmp) to worker, not matched
+00b68050	100.0	30	1	default	stack arg used as address and as this for 2nd call
+00b763a7	100.0	20	1	/O1 /Gy	plain loop hash (hash*33 + wchar), stdcall 1 arg
+00b80898	72.4	60	6	/O1 /Gy	cmp byte -1 then literal table addresses; jne/jmp layout right, one byte-level diff remains
+00b777c9	100.0	40	4	/O1 /Gy	needed /O1 (default flags gave 7000b81a6f	100.0	40	3	/O1 /Gy	stdcall lookup with global; /O1 gives the push-from-memory form
+00b3d700	34.5	60	1	default	thunk-like: dead esi load of stack arg, edi saved this; not reproduced
+00b74ab1	27.6	60	1	/O1 /Gy	eax=obj/ebx=out register convention; not reproduced
+00b74ace	0.0	5	0	-	same shape as 00b74ab1 (0x19); no compile run
+00b7fe44	0.0	5	0	-	same shape as 00b74ab1 (0x22); no compile run
+00b7fe61	0.0	5	0	-	same shape as 00b74ab1 (0x23); no compile run
+00b81a6f	100.0	40	3	/O1 /Gy	stdcall lookup with global; /O1 gives the push-from-memory form

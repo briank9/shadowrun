@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b68050
 struct Ref {
     void IncrementIfFlagged();

@@ -1,0 +1,20 @@
+005ea900	100.0	22	2	default	thiscall Wrap(a,idx,c) -> element ptr (size 0x18) ctor_dtor
+005f8740	41.4	54	8	default	ctor(void*) with virtual dtor: vptr store placed after zero stores in ours, original vptr first (not solved)
+00639840	100.0	11	1	default	thiscall, global provider Gen(8,buf); byte flags
+00639860	100.0	7	1	default	same as 00639840 with 16 bytes
+00658760	100.0	10	1	default	thiscall, cdecl w_timeGetTime(local[2]) then *p - this->start
+00675cf0	100.0	8	1	default	thiscall, table[i] vcall slot 7 with null check
+006797a0	100.0	9	1	default	virtual dtor, if field_b0 Mem_FreeOrRelease(p, global tag) stdcall
+00681230	100.0	25	2	default	thiscall, by-value 0x58 struct arg; pass &arg + 2 tail dwords; use int pad (char pad gives /GS)
+006e0820	100.0	8	1	default	thiscall(float* out, int unused) writes 1.0f x3
+006fb9c0	100.0	11	1	default	thiscall forwarder: ecx=arg object, stack (this+0x70, int, float)
+00764b00	100.0	7	1	default	thiscall int: if (this->dbl420 > global->dbl30) return 1
+00767b30	100.0	13	1	default	same as 00764b00 at offset 0x3f8
+00770180	100.0	0	1	default	thiscall returns uint*: ptr to field364 or sub->value+0x560
+007782c0	100.0	8	1	default	thiscall, stores this ptr to d[0], then this->b/c into d[1],d[2]
+0079fa80	100.0	10	1	default	thiscall: zero/copy globals into 5 int fields
+007a66e0	93.1	39	8	default	thiscall: count-1; index=table[index]; compiler puts the load in eax (orig edx), tried temps/unsigned
+007a9600	100.0	9	1	default	thiscall: flag=1; stamp = global->GetSeconds() (double)
+007f4130	100.0	16	2	default	thiscall bool: bool r=false; if (v!=-2) {*out=v; r=true;} (xor al,al first)
+00811fe0	17.2	29	9	default	thiscall copy-assign of iter; orig keeps this in eax (mov eax,ecx), ours in ecx; 4 source shapes tried, none changed it
+0061a720	100.0	10	4	default	already matched earlier (restored by orchestrator)

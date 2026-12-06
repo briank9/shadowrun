@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // sr::srGameType::vf3A: false if the player is busy (vf 0xf8) or the elapsed time is <= 1.0; true in state 2;
 // otherwise requires vf 0x1a8, the virtual delta <= the elapsed time, no handle query hit, and the global flag clear.
 

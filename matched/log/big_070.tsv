@@ -1,0 +1,3 @@
+0073f360	100.0	600	15	default	XUISingleIntCommand(0x27) post; base-class split keeps dead size=4 store (copied 0073f2d0 shape)
+0073f510	100.0	30	1	default	same as 0073f360 with type 0x1a
+00752080	100.0	66	5	default	vptr padded to 8 by double member; vslot 0x1a8; if/return-true tail gives sete al

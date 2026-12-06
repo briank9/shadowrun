@@ -212,3 +212,12 @@ original compiler behaves (patterns that always differ, flags that changed somet
   also emits are dropped).
 - Register-convention static helper: if the registers come out wrong, ROTATE the parameter order (plain cl picks which
   params go to ecx/eax/edx by position).
+- Dead store kept in a ctor (+8=4 then +8=v): split the class: a base data struct WITHOUT a vtable sets the first value,
+  the first polymorphic level sets the second (see matched/0073f2d0_*.cpp). One class always drops the dead store.
+- A class with a vptr and a `double` member pads the vptr to 8: the first field is at +8, not +4.
+- `new T` with an EH frame (state 0 store, null check, ctor call): T's ctor must be able to throw (not throw()) and T
+  needs a class-level operator delete next to its operator new (see matched/0068a8a0_*.cpp).
+- Unwind map lists locals with dtors but no dtor call on the normal path: LTCG removed them; build with ltcg.py.
+- `mov ecx,imm; push ecx` for a constant arg: a 4-byte struct by value without a copy ctor.
+- `bool r=false; if(...) r=true; return r;` gives the `xor al,al` form. A char[] pad in a by-value struct adds /GS: use int[].
+- 0x00b4-0x00be functions with `push [esp+8]` (push from memory) need `// FLAGS: /O1 /Gy`.

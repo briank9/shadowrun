@@ -1,4 +1,4 @@
-// STATUS: 0%
+// STATUS: MATCH
 struct CmpTarget {
   __declspec(noinline) void Unk_CompareUintPair(int a, int b, int c);
 };

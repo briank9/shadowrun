@@ -11,15 +11,16 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 void __stdcall Mem_FreeOrRelease(void* p, void* pool) throw();
 extern void* g_strPool;
 
-struct Handle { int a; int b; Handle(const Handle& o) : a(o.a), b(o.b) {} };
+struct Handle { int a; int b; Handle(const Handle& o) : a(o.a), b(o.b) {} Handle& operator=(const Handle& o) { a = o.a; b = o.b; return *this; } };
 struct Str {
   char* p;
+  long* Rc() const { return (long*)(p - 4); }
+  void Release() { if (p && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(Rc(), g_strPool); }
+  void AddRef() { if (p) InterlockedIncrement(Rc()); }
   Str& operator=(const Str& o) {
-    if (p && InterlockedDecrement((long*)(p - 4)) == 0)
-      Mem_FreeOrRelease(p - 4, g_strPool);
+    Release();
     p = o.p;
-    if (p)
-      InterlockedIncrement((long*)(p - 4));
+    AddRef();
     return *this;
   }
 };
@@ -28,8 +29,7 @@ struct Txn {
   char pad0[0xd0];
   int type;
   char pad1[0xe0 - 0xd4];
-  int fe0;
-  int fe4;
+  Handle h;
   Str fe8;
   Str fec;
   int ff0;
@@ -46,8 +46,7 @@ Txn* Session_CreateWithRefs(Handle h, const Str& s1, const Str& s2, int a5, int 
   t->type = 1;
   t->fe8 = s1;
   t->fec = s2;
-  t->fe0 = h.a;
-  t->fe4 = h.b;
+  t->h = h;
   t->ff0 = a5;
   t->ff4 = a6;
   return t;

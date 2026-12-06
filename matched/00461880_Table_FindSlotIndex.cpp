@@ -1,4 +1,4 @@
-// STATUS: 50.0% first 30 bytes, the else branch is a jne into Table_FindEntryIndex at 0x46189e (next function)
+// STATUS: 18.9% first 30 bytes; the else branch is a jne into the next function (Table_FindEntryIndex at 0x46189e), not reproduced
 struct Table {
   char pad_0[0x1c4];
   int first;
