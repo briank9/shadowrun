@@ -1,0 +1,3 @@
+0072f2a0	100.0	600	9	default	volatile handle-entry Resolve + Lookup(Key by value w/ copy ctor); returns Obj*, null-lookup path falls off end (C4715)
+0072f330	100.0	30	1	default	clone of 0072f2a0 (+0x168, key +0xe8)
+0072f3c0	100.0	30	1	default	clone of 0072f2a0 (+0x16c, key +0xf0)

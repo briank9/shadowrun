@@ -1,0 +1,20 @@
+005ca5b0	100.0	16	2	(default)	WrapCS::Enter thiscall, no-write struct
+005d9140	100.0	11	1	(default)	Lookup::MatchesStoredIndex thiscall bool
+005f2f49	0.0	0	0	-	EH catch-all funclet of a parent (ebp-relative locals), not standalone
+005f316b	0.0	0	0	-	EH catch-all funclet of a parent (ebp-relative locals), not standalone
+005f7fb0	100.0	60	1	(default)	gaia::AIBlackboard::vf05 virtual slot 6 call on struct fields
+00609fd0	54.1	180	6	(default)	three float copies come out as x87 fld/fstp in the original, zero 4th via xorps; movss-form gives 54.1 max; /O1 /Gy, /O2 /Oy- /Gy, no-arch /EHsc all worse
+0062f9b0	100.0	40	1	(default)	Tok::Fill, global provider Gen(8,this) loop
+00637510	100.0	40	1	(default)	thiscall byte flag, ClearNodes on subobject at +4, free if bit 0
+00639470	100.0	40	1	(default)	UserIdentifier::Init, local tag 0x8001 passed by pointer
+00639da0	100.0	40	1	(default)	Obj::ResetSubobjectsA, two thiscall helpers with +0x4e and +0x44
+00654540	100.0	40	1	(default)	LiveAdvertisedGame::vf00 virtual, field compare
+00656d30	100.0	40	1	(default)	DrainAndMaybeFree, same shape as Obj_DtorFreeIfFlag with subobject at +0x44
+0066a3f0	10.3	200	5	(default)	64-bit value minus 0x7080 with carry into hi; original uses add 0xffff8f80 / adc -1 with args pushed before the loads, not reproduced
+00671a00	100.0	40	1	(default)	Bits::WriteHeaderAndBits, two thiscall helpers
+00674c80	4.7	200	4	(default)	ClipCursor(&rc); original copies 8-byte pairs with movq xmm0; int/int64/struct8/double copies give dword moves or fld/fstp
+00682d60	100.0	40	1	(default)	GameConnection::vf05, base call at offset 0, flag at 0x1152
+0068b030	100.0	0	0	-	already matched (matched/0068b030_Wrap_AuthorizeRecordType5Args.cpp, STATUS: MATCH)
+006a4d80	100.0	60	1	/O2 /Gy /EHsc (no /arch:SSE2)	vf09 float array copy; the original uses x87 fld/fstp for float copies, so the default SSE2 flag does not match here
+006a5410	100.0	60	2	(default)	Obj::SetFieldFromRefOrNull; if (p != 0) store p->a4 and return, else store 0 (branch order matters)
+006a5440	100.0	60	2	(default)	Obj::SetField170FromParam, same shape as SetFieldFromRefOrNull

@@ -15,7 +15,7 @@ float Obj::SelectFloatByFlags()
 {
     if (flag40 != 0)
         return f_dc;
-    if (flag41 == 0)
-        return f_d8;
-    return f_d4;
+    if (flag41 != 0)
+        return f_d4;
+    return f_d8;
 }

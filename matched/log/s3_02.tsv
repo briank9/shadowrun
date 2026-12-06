@@ -1,2 +1,2 @@
 006b4080	100.0	56	3	/O2 /Gy	thiscall method returning this; dllimport InterlockedIncrement (IAT call); null branch last, push before store
-00b7fb72	27.1	56	1	/O2 /Gy	entry uses eax (object) and ebx (dest) as unaffected inputs, ret 0xc; not expressible in plain C++ (needs asm), stopped
+00b7fb72	100.0	56	1	/O2 /Gy	XUI message helper template (fixed by batch xui)

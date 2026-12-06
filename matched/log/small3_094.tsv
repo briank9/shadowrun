@@ -1,0 +1,20 @@
+006acdc0	100.0	9	1	default	first try; struct Grid with base at +0xe0, col byte +0xfc, stride word +0x144
+006ba0f0	100.0	20	1	default	same shape as Grid_GetCellAddress (offsets 0xe0 base, 0x134 stride, 0x140 col)
+006c2f70	100.0	40	2	default	null test: `if (ref != 0) {...return;}` fall-through = null path
+006ec190	100.0	60	2	default	float __thiscall with 1 unused int arg (ret 4); NextWord member called with ecx=this
+006edcd0	100.0	60	4	default	derived from BaseCurve (polymorphic, base ctor call, then own vptr, float at +8)
+007340f0	100.0	60	5	default	bool; `if (v==0) return false;` fallthrough form; setne al needs the explicit false paths
+00751bd0	100.0	20	1	default	same shape as Obj_SetParentFromRef (offset 0x550)
+00770120	100.0	30	1	default	int thiscall, sub-object flag/count with nested pointer
+0077d520	100.0	30	1	default	thiscall copy of 3 floats to out (float array member)
+0078cdd0	45.5	90	4	default (/O1 tried: 12.1)	stdcall wrapper, constant address as 5th arg; register/load order of args differs
+007acaf0	100.0	20	1	default	thiscall copy of 3 floats from src
+00819e90	100.0	20	1	default	int thiscall, (end-begin)/0x1c with null guard
+0081cc10	100.0	20	1	default	same as CountStride1C with 0x38
+0083b9d0	100.0	40	2	default	float chain; flag41 != 0 gives d4 first
+008454a0	100.0	20	1	default	same shape as SetSubPtrOrNull (offset 0x240, int src[1])
+008878d0	100.0	40	1	default	stdcall (a, obj): obj->Ordinal() then obj->SetMaskedFlags(a, r)
+00887900	100.0	40	1	default	stdcall (a, obj): obj->SetOne(obj->Ordinal(a))
+00888710	100.0	40	2	default	bool; `if (a||b||c||d) return true; return false;` form
+00888740	100.0	40	2	default	bool; `if (a||b||(c && d)) return true; return false;` form
+00895420	75.8	120	5	default	thiscall, base ctor call then copy 2 ints from +0x508/+0x50c to out; load/store interleave not reproduced (tried split, struct pair copy)

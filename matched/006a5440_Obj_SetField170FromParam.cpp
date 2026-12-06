@@ -13,9 +13,9 @@ struct Obj {
 // FUNCTION: 006a5440
 void Obj::SetField170FromParam(Ref* p)
 {
-    if (p == 0) {
-        f170 = 0;
+    if (p != 0) {
+        f170 = p->a4;
         return;
     }
-    f170 = p->a4;
+    f170 = 0;
 }

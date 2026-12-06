@@ -11,7 +11,7 @@
 00ba7c60	100.0	40	2	/O1 /Gy	hash chain walk: bucket index k&0x1f, next at +0x48
 00baf1f8	100.0	40	2	/O1 /Gy	thiscall returns this; out param = &this->f4
 00bb07dc	100.0	60	3	/O1 /Gy	if (a != 0 && b != 0) return callee(b); return 0
-00b7fec2	13.3	120	1	default	partial: eax-input thiscall/stdcall shape and the two unknown callees not worked out
+00b7fec2	100.0	120	1	default	XUI message helper template (fixed by batch xui)
 00b8fd8f	40.6	240	4	/O1 /Gy	branch shape right; count/index register assignment differs (default flags 30.3)
 00b91c3c	100.0	60	1	default	pair copy through base+idx, null check
 00bc4470	0.0	30	0	-	not attempted: dtor with two literal vtable stores and DeleteCriticalSection import

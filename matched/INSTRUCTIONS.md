@@ -227,3 +227,7 @@ original compiler behaves (patterns that always differ, flags that changed somet
 - Look for already-matched neighbours at nearby addresses first: sister functions share helpers and layouts.
 - An EH "ctor_dtor" with a cookie push is often just a derived class's virtual dtor body (base dtor out of line).
 - Ghidra size that is only a prologue (the next function starts right after): not scoreable, skip it.
+- XUI family DONE (batch xui, 33 functions): XuiMessage = `__declspec(noinline)` member XUIMessage::Init(id) with
+  `#pragma intrinsic(memset)`; wrappers /O1 /Gy, big callers /O1 /Oy- /Gy. Copy matched/00b7fb72_*.cpp or 00b84a8e_*.cpp.
+- `f(x, b ? 0 : 1)` gives sete; the original's `push edi; jmp; push 1` needs `if (b) f(x,0); else f(x,1);`.
+- Ghidra "void" functions that load the result into eax before a null test (`mov eax,[esp+8]; cmp eax,edi`) return it.

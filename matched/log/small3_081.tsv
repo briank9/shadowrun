@@ -15,6 +15,6 @@
 00b74c5f	48.4	19	8	default	if(type!=3) error else store; original shares one ret via jmp
 00b755d5	24.2	18	4	/O2 /Oy- /Gy	ebp frame needs /Oy-; arg pushed from memory directly, not via ecx; result merge differs
 00b76514	38.7	9	3	default	thiscall returns this; push [esi+4] from memory not reproduced (eax copy)
-00b7fbcb	20.0	11	1	/O1 /Gy	eax input + memset helper with edi size not reproduced (partial)
-00b7fca8	20.0	3	1	/O1 /Gy	same family as 00b7fbcb (tag 0xb, size 4), partial
-00b7fd7f	20.0	3	1	/O1 /Gy	same family as 00b7fbcb (tag 0x11, size 4), partial
+00b7fbcb	100.0	11	1	/O1 /Gy	XUI message helper template (fixed by batch xui)
+00b7fca8	100.0	3	1	/O1 /Gy	XUI message helper template (fixed by batch xui)
+00b7fd7f	100.0	3	1	/O1 /Gy	XUI message helper template (fixed by batch xui)

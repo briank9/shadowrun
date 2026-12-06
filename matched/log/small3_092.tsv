@@ -1,0 +1,20 @@
+00461d90	75.8	38	10	default /O2 /Gy /EHsc /arch:SSE2	first in ecx, dest loaded into eax after compare: loop register order differs; tried while/for/do-while/local-copy/const variants
+0046c680	100.0	13	2	default	thiscall with the object as a stack arg (ret 4); volatile int tmp=0 reproduces the dead push-ecx slot store
+00488a60	87.9	25	4	default	cdecl _wtoi via dllimport; original keeps *p in eax and out in ecx, ours swaps those two registers (pointer types, temps tried)
+0048f830	100.0	8	1	default	virtual slot 5 (0x14) call on first set; state at +4
+0049a860	100.0	11	1	default	Mem_FreeOrRelease stdcall declared; two globals
+004a9020	100.0	15	1	default	x87 float return; (x*x + y*y) + z*z
+004ab5d0	51.5	40	6	/O2 /Oy- /Gy	needs ebp frame (FLAGS); this is spilled to [ebp-4] and reloaded per store; spill order still differs
+004bf990	6.1	15	2	default	8 stores incl. 2 twos; original uses eax as base and ecx as zero reg, ours the reverse (not fixed by local ptr/int z)
+004b98b0	100.0	15	1	default	ScalarDeletingDtor returns this (Node*); DestroyChildren thiscall then conditional list PushFront
+0050eda0	100.0	15	2	default	if (src != 0) field=src[1] else field=0 (else branch last)
+004a44d0	54.5	20	3	/O2 /Oy- /Gy	ebp frame; stub is cdecl with one arg; spill of this comes before the string push in original (ordering not reproduced)
+005480a0	100.0	10	1	default	thiscall, int arg on stack; calls helper with (arg, this+0x190) then Refresh
+005480d0	100.0	8	1	default	same as 005480a0 with offset 0x1a0
+00548160	100.0	20	2	default	state at +0x150==4 and sub-object at +0x558 Check() nonzero; `if (state==4){ if (sub.Check()) return 1;} return 0;`
+005737f0	100.0	15	1	default	refcount pre-decrement; zero path Destroy + Mem_FreeOrRelease(this, g_tag) returns 0, else returns the count
+005763a0	100.0	12	1	default	flag byte at +0x29 and two globals
+005a4ce0	100.0	6	1	default	template: if (src) field=src[1] else field=0 (same as 0050eda0)
+005a4d10	100.0	6	1	default	same template, field +0x35c
+005c0860	100.0	6	1	default	same template, field +0x284
+0052a630	100.0	6	1	default	same template, field +0x84

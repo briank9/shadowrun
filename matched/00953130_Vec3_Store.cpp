@@ -14,5 +14,7 @@ struct Vec3Holder {
 };
 
 void Vec3Holder::Vec3_Store(Vec3* p) {
-    v = *p;
+    v.x = p->x;
+    v.y = p->y;
+    v.z = p->z;
 }

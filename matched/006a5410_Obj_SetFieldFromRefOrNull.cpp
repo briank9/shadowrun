@@ -13,9 +13,9 @@ struct Obj {
 // FUNCTION: 006a5410
 void Obj::SetFieldFromRefOrNull(Ref* p)
 {
-    if (p == 0) {
-        f16c = 0;
+    if (p != 0) {
+        f16c = p->a4;
         return;
     }
-    f16c = p->a4;
+    f16c = 0;
 }

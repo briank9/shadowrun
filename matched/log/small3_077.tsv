@@ -15,6 +15,6 @@
 00b3d700	34.5	60	1	default	thunk-like: dead esi load of stack arg, edi saved this; not reproduced
 00b74ab1	27.6	60	1	/O1 /Gy	eax=obj/ebx=out register convention; not reproduced
 00b74ace	0.0	5	0	-	same shape as 00b74ab1 (0x19); no compile run
-00b7fe44	0.0	5	0	-	same shape as 00b74ab1 (0x22); no compile run
-00b7fe61	0.0	5	0	-	same shape as 00b74ab1 (0x23); no compile run
+00b7fe44	100.0	5	0	-	XUI message helper template (fixed by batch xui)
+00b7fe61	100.0	5	0	-	XUI message helper template (fixed by batch xui)
 00b81a6f	100.0	40	3	/O1 /Gy	stdcall lookup with global; /O1 gives the push-from-memory form

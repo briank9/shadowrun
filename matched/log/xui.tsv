@@ -1,0 +1,33 @@
+00b7fb11	100.0	60	2	/O1 /Gy	XuiMessage = __thiscall member XUIMessage::Init(id), intrinsic memset -> 5x stosd; mangled symbol on FUNCTION line
+00b7fb2c	100.0	60	2	/O1 /Gy	_XuiMessageExtra static noinline (eax=pData esi=pMsg edi=cb); cbData@0xc pvData@0x10
+00b7fb72	100.0	300	4	/O1 /Gy	template: static noinline __stdcall XuiMessageXxx(pMsg,pData,args) + caller in same file; /Oy- gave ebp frame
+00b7fba2	100.0	15	2	/O1 /Gy	generated from template (matched/scratch/xui_gen.py)
+00b7fbcb	100.0	15	2	/O1 /Gy	generated from template (matched/scratch/xui_gen.py)
+00b7fc56	100.0	15	2	/O1 /Gy	generated from template (matched/scratch/xui_gen.py)
+00b7fc7f	100.0	15	2	/O1 /Gy	generated from template (matched/scratch/xui_gen.py)
+00b7fca8	100.0	15	2	/O1 /Gy	generated from template (matched/scratch/xui_gen.py)
+00b7fcc6	100.0	15	2	/O1 /Gy	generated from template (matched/scratch/xui_gen.py)
+00b7fd09	100.0	15	2	/O1 /Gy	generated from template (matched/scratch/xui_gen.py)
+00b7fd3b	100.0	15	2	/O1 /Gy	generated from template (matched/scratch/xui_gen.py)
+00b7fd5d	100.0	15	2	/O1 /Gy	generated from template (matched/scratch/xui_gen.py)
+00b7fd7f	100.0	15	2	/O1 /Gy	generated from template (matched/scratch/xui_gen.py)
+00b7fd9d	100.0	15	2	/O1 /Gy	generated from template (matched/scratch/xui_gen.py)
+00b7fdd0	100.0	15	2	/O1 /Gy	generated from template (matched/scratch/xui_gen.py)
+00b7fe0a	100.0	15	2	/O1 /Gy	generated from template (matched/scratch/xui_gen.py)
+00b7fe27	100.0	15	2	/O1 /Gy	generated from template (matched/scratch/xui_gen.py)
+00b7fe44	100.0	15	2	/O1 /Gy	generated from template (matched/scratch/xui_gen.py)
+00b7fe61	100.0	15	2	/O1 /Gy	generated from template (matched/scratch/xui_gen.py)
+00b7fe7e	100.0	15	2	/O1 /Gy	generated from template (matched/scratch/xui_gen.py)
+00b7fea0	100.0	15	2	/O1 /Gy	generated from template (matched/scratch/xui_gen.py)
+00b7fec2	100.0	15	2	/O1 /Gy	generated from template (matched/scratch/xui_gen.py)
+00b7fee0	100.0	15	2	/O1 /Gy	generated from template (matched/scratch/xui_gen.py)
+00b7ff02	100.0	15	2	/O1 /Gy	generated from template (matched/scratch/xui_gen.py)
+00b7ff23	100.0	15	2	/O1 /Gy	generated from template (matched/scratch/xui_gen.py)
+00b7ff44	100.0	15	2	/O1 /Gy	generated from template (matched/scratch/xui_gen.py)
+00b7ff70	100.0	15	2	/O1 /Gy	generated from template (matched/scratch/xui_gen.py)
+00b7ff99	100.0	15	2	/O1 /Gy	generated from template (matched/scratch/xui_gen.py)
+00b80e46	100.0	180	1	/O1 /Oy- /Gy	msg.Init(0x2a) member in same file; compiler knows ecx survives -> mov eax,ecx
+00b84876	100.0	180	1	/O1 /Oy- /Gy	first try
+00b84943	100.0	240	3	/O1 /Oy- /Gy	if/else with two calls (not ?:) for push edi/jmp/push 1 shape
+00b84a8e	100.0	240	2	/O1 /Oy- /Gy	dead params reused explicitly as locals to get [ebp+8]/[ebp+0xc] slots
+00b83ec3	100.0	600	6	/O1 /Oy- /Gy	local string class with dtor (no EH), early returns, param hBase reused as out-local, while loop with break
