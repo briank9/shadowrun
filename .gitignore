@@ -6,3 +6,4 @@ ghidra/
 *.rep/
 .DS_Store
 logs/
+ghidra.bak-*/
