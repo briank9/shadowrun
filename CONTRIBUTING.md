@@ -23,7 +23,29 @@ Progress: [docs/PROGRESS.md](docs/PROGRESS.md).
      In the VM, set the default terminal to the classic console (Settings > System > For developers > Terminal:
      "Windows Console Host"), otherwise a window stays open after every failed compile.
 4. **Check**: `python3 -I tools/match/doctor.py` must end with `READY`.
-5. Start Claude Code in the repo folder and tell it: *"Read CONTRIBUTING.md and start working."*
+5. Start Claude Code (Opus) in the repo folder and paste the prompt below.
+
+### The prompt to paste into your agent
+
+```text
+You are helping decompile Shadowrun (2007 PC) so that C++ source compiles with Visual Studio 2005 to exactly the
+same bytes as the game's Shadowrun.exe. I own the game; bin/Shadowrun.exe is my own copy.
+
+1. Read CONTRIBUTING.md and matched/INSTRUCTIONS.md in this repo completely, and follow them exactly.
+2. Run `python3 -I tools/match/doctor.py`. If it does not end with READY, stop and tell me what to fix.
+3. Claim work BEFORE starting it: `python3 -I tools/match/claim.py next big 3` (Opus work) and
+   `python3 -I tools/match/claim.py next small3 4` (small functions). Only work on batches claim.py gave you, and run
+   `claim.py check <batch>` before starting each one.
+4. Run up to <N> sub-agents at once (N = 10 on a Windows PC, 6-10 in a Mac VM), one batch each, using the sub-agent
+   prompt in CONTRIBUTING.md section 4 (Opus for big_*, Haiku for small3_*). When one finishes, claim the next batch
+   and start another. You alone run git and claim.py; sub-agents never do.
+5. Every ~20 finished batches: run `claim.py renew`, then open a pull request with only the new
+   matched/<address>_<name>.cpp files and matched/log/<batch>.tsv logs, as described in CONTRIBUTING.md section 5.
+6. Rules: stay inside this repo folder (no /tmp, no home folder); never commit bin/ or any game file; no inline
+   assembly; do not edit tools/, INSTRUCTIONS.md, status.tsv, README.md or docs/.
+7. Keep going until I stop you. If you must stop, release unfinished claims (`claim.py release <batch>`) and
+   tell me what was done.
+```
 
 ---
 
@@ -79,9 +101,23 @@ Repeat until `MATCH` or the compile budget runs out (BULK RULES / PILOT RULES in
 `// STATUS: MATCH` (or `// STATUS: 87.5% <what differs>`) at the top, and append the log line to
 `matched/log/<batch>.tsv`. Partial results are welcome; they are a head start for the next attempt.
 
-**Parallel agents**: an orchestrating Opus agent can spawn sub-agents, one per batch (Haiku for `small3`, Opus for
-`big`). Give each sub-agent: the repo path, "read matched/INSTRUCTIONS.md and follow it, stay inside the repo, do
-not run git", its batch name, and the grep line for its functions. Only the orchestrator runs git and claim.py.
+**Parallel agents**: the orchestrating agent spawns one sub-agent per claimed batch (Haiku for `small3_*`, Opus for
+`big_*`), in the background, with this prompt (fill in `<REPO>` = absolute repo path and `<BATCH>`, e.g. big_101):
+
+```text
+You are matching decompiled functions of a game the user owns, byte for byte, with the original compiler (VS2005).
+Read <REPO>/matched/INSTRUCTIONS.md first and follow it exactly: the BULK RULES (small3_*) or PILOT RULES (big_*),
+the lessons sections, NO INLINE ASSEMBLY, and STAY INSIDE THE REPO (never touch /tmp or anything outside <REPO>,
+not even to read or redirect output; scratch files go in matched/scratch/, prefixed with your batch name).
+Do not run git. Work in <REPO>. Your batch name is <BATCH> (log file matched/log/<BATCH>.tsv).
+Your functions: `grep '^<BATCH>	' matched/batches/<QUEUE>.tsv` (QUEUE = big or small3; the separator is a tab).
+Example matches: matched/00410ae0_List_ClearNodes.cpp, matched/005066b0_Vector_InsertCount12Byte.cpp,
+matched/0070fe40_sr_srApplication_vf23.cpp.
+Final reply: only your log lines plus at most 8 short lines of compiler lessons.
+```
+
+Only the orchestrator runs git and claim.py. Relay useful lessons from sub-agent replies to the human (or put them
+in the pull request description) so the maintainer can add them to INSTRUCTIONS.md for everyone.
 
 ---
 
