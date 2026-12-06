@@ -177,3 +177,31 @@ Recommended: separate STANDARD Windows account `decomp` for agents + SSH (contai
   AK/Wwise/std), write tools/structs/INSTRUCTIONS.md v2 (base specs given, only own fields above base size), run Haiku
   waves base-first into tools/structs/layer1/, then ApplyStructs (SKIP_FIX=1 tools/run_structs.sh - note: ApplyStructs
   reads tools/structs/*.tsv only, point it at layer1 too). Regenerate the tmp src copy for agents from current src/.
+- 2026-12-05 S1 DONE + S2 MAC SIDE DONE (session run alongside a BorosCMF session; Claude Opus + Haiku waves).
+  S1 struct layer 1: waves 0, 0p (phantom bases), 1-7 in tools/structs/layer1/wave_*/ (Haiku, 15 parallel, base-first),
+  per wave: make_wave.py <d> -> agents -> check_layer1.py --fix -> find_gaps.py 8 --lists -> redo agents ->
+  merge_redo.py <wave> --write --only batch_NNN (ALWAYS --only for a later redo; without it old redo files are re-applied
+  and pre-review specs come back - happened once, reverted). consensus_bases.tsv = hand specs for bases with no methods
+  (Netlib::PipeMessage 0x10) and Havok LIBRARY bases sized from their own ctors (size only).
+  Tools: ctor_index.py -> src/ctor_index.tsv (misfiled ctors: last vftable stored into this = real class; ~500 functions
+  are named std::bad_alloc::ctor_dtor etc.). field_usage.py bugs fixed: wrapped signatures, T** casts, and CLASS-TYPED
+  in_ECX ("State *in_ECX" in a misfiled fn) is byte-based - offsets were x4 before.
+  Review findings (all in spec comments, "review (Claude)"): Netlib::Moniker = vftable + char[0x40] name (0x44);
+  NetworkTrunkPortAddress 0x44, NetworkAddress 0x74, UserIdentifier 0x50, DyconetConnectionIdentifier 0x50,
+  PortAddress 0x50, KeyPair 0x1c0 (embeds TrunkPort@0x60, NetworkAddress@0xa4, UserIdentifier@0x118),
+  PlayerIdentifier 0x150; Dycon messages: MessengerMessage embeds PortAddress@0x18, DyconetMessengerMessage 0x70,
+  JoinRequest 0x230 = 0x70 + 5 embedded identifiers exactly. Adept::Player has NO second base: 3 embedded 0x50 identifiers.
+  Identical vftables look FOLDED by the linker (/OPT:ICF) -> a vftable name alone does not prove the class.
+  TriggeredThread 0x20, OrderForm 0x20 (placement block -> OrderFormWithPlacement), StateOfTheWorldChange 0x0c,
+  TubeRenderer owns 0x51-0xa2, IO::Stream 0x38, DyconetConnection 0xf80, JoystickAxisBinding 0x20 (layout was FlyGhost's).
+  Exact sizes seen: CRace 0x35158, CPublicMatch_Connecting 0x35168 (lobby screens ~217 KB are real).
+  Ghidra apply: run 3 aborted (ApplyStructs reused structs from the 12-03 run; fixed: clear existing structs first, failing
+  base = skip). Run 4: 1101 structs, 10392 fields, 1 skipped, thiscall 108, renamed 165; C re-exported, member accesses
+  1692 -> 55363. PEAK MEMORY 560-660 MB (12G is only the heap limit), 6 min. Backup: ghidra.bak-20261205-pre-layer1/.
+  S2: tools/match/ (pecoff.py pure-Python PE/COFF reader, compare.py per-function score with reloc masking, README).
+  Self-test with clang -target i386-pc-windows-msvc: 00408fb0 and 00408300 (REL32 tail jump) 100%, wrong body caught.
+  Exe has incremental-link-style jmp thunks at 0x401005.. (5 bytes each).
+  NEXT (user): install VS2005 in the Parallels VM. NEXT (Claude): hook cl.exe (VM shared folder + prlctl exec), S3 flag
+  search on ~20 small functions (RTM vs SP1, /O1 /O2 /Oy /Ob /GS /EHsc, /Gy) -> FIRST MATCH. Layer 2 (not blocking):
+  retype misfiled functions' `this` from ctor_index.tsv (e.g. 0067cda0 is KeyPair's ctor but typed UserIdentifier),
+  HUD field types, method name consistency (ScalarDtor/ScalarDeletingDtor/Destructor).
