@@ -1,0 +1,34 @@
+# Struct spec for wave 3 batch 005 (layer 1: layout only). Format as tools/structs/adept_entity.tsv.
+# Base sizes from wave_2 specs: CSRBaseList 0x08 (lower bound), CTeamListBase 0x51, CXUIBaseScene 0x51 (minimum from its own 0x50 field).
+struct	CGameTypeListPref	0x0c	CSRBaseList	no own vftable; own field at 0x08 (read in vf03 and passed to PrivateMatch_ShowGameTypeHelp); size is a minimum
+field	CGameTypeListPref	0x08	uint	field_08	passed to PrivateMatch_ShowGameTypeHelp in vf03 (0043cb50); type not evidenced
+struct	CMapList	0x08	CSRBaseList	no own fields used (vf01 and vf03 only forward to base or call globals); size = base size (lower bound)
+struct	CMapListPref	0x08	CSRBaseList	no own fields used in vf01/vf03; size = base size (lower bound)
+struct	CTrainingGameList	0x08	CSRBaseList	no own fields used in vf01; size = base size (lower bound)
+struct	CTrainingMapList	0x08	CSRBaseList	no own fields used in vf01/vf03 (vf03 calls CSRBaseList::vf03); size = base size (lower bound)
+struct	CXUIPartyList	0x08	CSRBaseList	no own fields used in vf01/vf03; size = base size (lower bound)
+struct	CTeam3ColumnList1	0x51	CTeamListBase	no own fields; vf02 writes this[0x50]=0, which is the base's count_50 byte (inside base range, not listed)
+struct	CTeam3ColumnList2	0x51	CTeamListBase	no own fields; vf02 writes this[0x50]=1, which is the base's count_50 byte (inside base range, not listed)
+struct	BaseVignette	0xb8	CXUIBaseScene	base CXUIBaseScene (0x51) at 0x0; fields 0x04-0x50 are base range (ctor 00422ee0 inlines them, listed in CXUIBaseScene spec); exact size: Mem_AllocWithTlsHeap(0xb8) followed by the 0x24=1 init (Shadowrun_exe_0001.c ~15095); dtor 0044a640 frees 0x68/0x78/0x88/0x98/0xa8; 0x64 and 0x74 are only passed by address to release helpers (not listed)
+field	BaseVignette	0x54	uint	startValue	out param of Xui_GetValueByName(L"Start") in vf02 (0044a780)
+field	BaseVignette	0x58	uint	field_58	out param of Xui_GetValueByName (second name) in vf02
+field	BaseVignette	0x5c	int	field_5c	set to -1 in vf02
+field	BaseVignette	0x60	bool	field_60	set to 1 in vf02
+field	BaseVignette	0x68	void*	field_68	buffer released in dtor with Array_ReleaseRefCountedRange (count at 0x6c), then Mem_FreeOrRelease
+field	BaseVignette	0x6c	uint	field_6c	count for the 0x68 range (dtor)
+field	BaseVignette	0x70	uint	field_70	zeroed in ctor and dtor
+field	BaseVignette	0x78	void*	field_78	buffer released in dtor with ReleaseRefArrayRange (count at 0x7c), then Mem_FreeOrRelease
+field	BaseVignette	0x7c	uint	field_7c	count for the 0x78 range (dtor)
+field	BaseVignette	0x80	uint	field_80	zeroed in ctor and dtor
+field	BaseVignette	0x88	void*	field_88	freed in dtor if non-null
+field	BaseVignette	0x8c	uint	field_8c	zeroed in ctor and dtor
+field	BaseVignette	0x90	uint	field_90	zeroed in ctor and dtor
+field	BaseVignette	0x98	void*	field_98	freed in dtor if non-null
+field	BaseVignette	0x9c	uint	field_9c	zeroed in ctor and dtor
+field	BaseVignette	0xa0	uint	field_a0	zeroed in ctor and dtor
+field	BaseVignette	0xa8	void*	field_a8	freed in dtor if non-null
+field	BaseVignette	0xac	uint	field_ac	zeroed in ctor and dtor
+field	BaseVignette	0xb0	uint	field_b0	zeroed in ctor and dtor
+field	BaseVignette	0xb4	uint	field_b4	zeroed in ctor
+struct	CAlertBase	0x58	CXUIBaseScene	base CXUIBaseScene (0x51) at 0x0; size is a minimum (last own field 0x54)
+field	CAlertBase	0x54	uint	field_54	written from param_2 in vf15 (00417d50); type not evidenced

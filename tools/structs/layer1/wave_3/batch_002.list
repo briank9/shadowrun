@@ -1,0 +1,21 @@
+# wave 3 batch 002: 10 classes. Output: tools/structs/layer1/wave_3/batch_002.tsv
+class sr::SimpleMesh	10 methods	direct bases: Adept::Component@0x0
+  base Adept::Component at 0x0: SPEC size 0x28 (its base Adept::Receiver) in tools/structs/adept_entity.tsv
+class Adept::EntityModelClassData	2 methods	direct bases: Adept::ComponentModelClassData@0x0
+  base Adept::ComponentModelClassData at 0x0: SPEC size 0x28 (its base Connect::NodeClassData) in tools/structs/layer1/wave_2/batch_006.tsv
+class Adept::WorldModel	10 methods	direct bases: Adept::EntityModel@0x0
+  base Adept::EntityModel at 0x0: SPEC size 0x60 (its base Adept::ComponentModel) in tools/structs/layer1/wave_2/batch_001.tsv
+class PixelStorm::EventModel	5 methods	direct bases: Adept::EntityModel@0x0
+  base Adept::EntityModel at 0x0: SPEC size 0x60 (its base Adept::ComponentModel) in tools/structs/layer1/wave_2/batch_001.tsv
+class Adept::GameTypeRounds	64 methods	direct bases: Adept::GameType@0x0
+  base Adept::GameType at 0x0: SPEC size 0x69 (its base Adept::Receiver) in tools/structs/layer1/wave_2/batch_003.tsv
+class Adept::ComponentClassData	4 methods	direct bases: Adept::ReceiverClassData@0x0
+  base Adept::ReceiverClassData at 0x0: SPEC size 0x40 (its base Connect::NodeClassData) in tools/structs/layer1/wave_2/batch_007.tsv
+class srPCRenderThread	6 methods	direct bases: Adept::RenderThread@0x0
+  base Adept::RenderThread at 0x0: SPEC size 0x34 (its base Generic::TriggeredThread) in tools/structs/layer1/wave_2/batch_009.tsv
+class Adept::BipedElement	9 methods	direct bases: Adept::RootJointElement@0x0
+  base Adept::RootJointElement at 0x0: SPEC size 0x27c (its base Adept::JointElement) in tools/structs/layer1/wave_2/batch_001.tsv
+class Adept::WeaponElement	21 methods	direct bases: Adept::RootJointElement@0x0
+  base Adept::RootJointElement at 0x0: SPEC size 0x27c (its base Adept::JointElement) in tools/structs/layer1/wave_2/batch_001.tsv
+class Adept::IKSite	4 methods	direct bases: Adept::ScalarSite@0x0
+  base Adept::ScalarSite at 0x0: SPEC size 0x54 (its base Adept::Site) in tools/structs/layer1/wave_2/batch_003.tsv

@@ -1,0 +1,22 @@
+# wave 3 batch 009: 10 classes. Output: tools/structs/layer1/wave_3/batch_009.tsv
+class CSettings_Control_Xbox_Advanced	9 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CSettings_Control_Xbox_Buttons	8 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CSettings_Control_Xbox_Thumbsticks	8 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CSettings_Video	9 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CSettings_Video_Advanced	7 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CStartHere	5 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class FinalLoading	5 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class VoteKickScene	4 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 00418410 (filed as Netlib::UserIdentifier::ctor_dtor)
+class XUIMessageBox	5 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class DirectX::JoystickAxisBinding	5 methods	direct bases: DirectX::DeviceAxisBinding@0x0
+  base DirectX::DeviceAxisBinding at 0x0: SPEC size 0x20 (its base DirectX::DeviceValueBinding) in tools/structs/layer1/wave_2/batch_007.tsv

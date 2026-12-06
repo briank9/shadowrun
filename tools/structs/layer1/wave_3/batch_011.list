@@ -1,0 +1,29 @@
+# wave 3 batch 011: 10 classes. Output: tools/structs/layer1/wave_3/batch_011.tsv
+class Netlib::DyconetJoinRequestMessage	3 methods	direct bases: Netlib::DyconetMessengerMessage@0x0
+  base Netlib::DyconetMessengerMessage at 0x0: SPEC size 0x69 (its base Netlib::MessengerMessage) in tools/structs/layer1/wave_2/batch_011.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 00646290 (filed as Netlib::UserIdentifier::ctor_dtor); 00646580 (filed as Netlib::Moniker::ctor_dtor)
+class Netlib::DyconetJoinResponseMessage	3 methods	direct bases: Netlib::DyconetMessengerMessage@0x0
+  base Netlib::DyconetMessengerMessage at 0x0: SPEC size 0x69 (its base Netlib::MessengerMessage) in tools/structs/layer1/wave_2/batch_011.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 0063f550 (filed as Netlib::NetworkAddress::ctor_dtor); 006444c0 (filed as Netlib::NetworkAddress::ctor_dtor)
+class Netlib::DyconetKeepAliveMessage	3 methods	direct bases: Netlib::DyconetMessengerMessage@0x0
+  base Netlib::DyconetMessengerMessage at 0x0: SPEC size 0x69 (its base Netlib::MessengerMessage) in tools/structs/layer1/wave_2/batch_011.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 0063fc00 (filed as Netlib::Moniker::ctor_dtor); 00644c50 (filed as Netlib::DyconetConnectionIdentifier::ctor_dtor)
+class Netlib::DyconetLeaveRequestMessage	3 methods	direct bases: Netlib::DyconetMessengerMessage@0x0
+  base Netlib::DyconetMessengerMessage at 0x0: SPEC size 0x69 (its base Netlib::MessengerMessage) in tools/structs/layer1/wave_2/batch_011.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 0063efa0 (filed as Netlib::Moniker::ctor_dtor); 00643b80 (filed as Netlib::NetworkAddress::ctor_dtor)
+class Netlib::DyconetLeaveResponseMessage	3 methods	direct bases: Netlib::DyconetMessengerMessage@0x0
+  base Netlib::DyconetMessengerMessage at 0x0: SPEC size 0x69 (its base Netlib::MessengerMessage) in tools/structs/layer1/wave_2/batch_011.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 0063f980 (filed as Netlib::DyconetConnectionIdentifier::ctor_dtor); 006447c0 (filed as Netlib::DyconetConnectionIdentifier::ctor_dtor)
+class Netlib::DyconetRequestBootMessage	3 methods	direct bases: Netlib::DyconetMessengerMessage@0x0
+  base Netlib::DyconetMessengerMessage at 0x0: SPEC size 0x69 (its base Netlib::MessengerMessage) in tools/structs/layer1/wave_2/batch_011.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 0063f340 (filed as Netlib::Moniker::ctor_dtor); 00644050 (filed as Netlib::DyconetConnectionIdentifier::ctor_dtor)
+class Netlib::DyconetTimeSyncRequestMessage	2 methods	direct bases: Netlib::DyconetMessengerMessage@0x0
+  base Netlib::DyconetMessengerMessage at 0x0: SPEC size 0x69 (its base Netlib::MessengerMessage) in tools/structs/layer1/wave_2/batch_011.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 0063f4b0 (filed as Netlib::PortAddress::ctor_dtor)
+class Netlib::DyconetTimeSyncResponseMessage	2 methods	direct bases: Netlib::DyconetMessengerMessage@0x0
+  base Netlib::DyconetMessengerMessage at 0x0: SPEC size 0x69 (its base Netlib::MessengerMessage) in tools/structs/layer1/wave_2/batch_011.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 0063fad0 (filed as Netlib::PortAddress::ctor_dtor)
+class PC::NullRasterizer	7 methods	direct bases: PC::RasterizerPC9@0x0
+  base PC::RasterizerPC9 at 0x0: SPEC size 0x88 (its base Elemental::RasterizerElemental) in tools/structs/layer1/wave_2/batch_008.tsv
+class PixelStorm::HighCapacityComponent	12 methods	direct bases: PixelStorm::BakedComponent@0x0
+  base PixelStorm::BakedComponent at 0x0: SPEC size 0x20a (its base Elemental::SortedPrimitive) in tools/structs/layer1/wave_2/batch_008.tsv

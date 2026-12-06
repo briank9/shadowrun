@@ -1,0 +1,21 @@
+# wave 3 batch 003: 10 classes. Output: tools/structs/layer1/wave_3/batch_003.tsv
+class Anim::AnimBlender1D	3 methods	direct bases: Anim::AnimBlender@0x0
+  base Anim::AnimBlender at 0x0: SPEC size 0x85 (its base Anim::BlenderNodeBase) in tools/structs/layer1/wave_2/batch_004.tsv
+class Anim::AnimBlender2D	3 methods	direct bases: Anim::AnimBlender@0x0
+  base Anim::AnimBlender at 0x0: SPEC size 0x85 (its base Anim::BlenderNodeBase) in tools/structs/layer1/wave_2/batch_004.tsv
+class Anim::AnimBlender3D	3 methods	direct bases: Anim::AnimBlender@0x0
+  base Anim::AnimBlender at 0x0: SPEC size 0x85 (its base Anim::BlenderNodeBase) in tools/structs/layer1/wave_2/batch_004.tsv
+class Anim::AnimSpeedHolder	10 methods	direct bases: Anim::AnimHolder@0x0
+  base Anim::AnimHolder at 0x0: SPEC size 0x80 (its base Anim::BlenderNodeBase) in tools/structs/layer1/wave_2/batch_004.tsv
+class Anim::AnimTimeHolder	7 methods	direct bases: Anim::AnimHolder@0x0
+  base Anim::AnimHolder at 0x0: SPEC size 0x80 (its base Anim::BlenderNodeBase) in tools/structs/layer1/wave_2/batch_004.tsv
+class Anim::DampenedAnimHolder	7 methods	direct bases: Anim::AnimHolder@0x0
+  base Anim::AnimHolder at 0x0: SPEC size 0x80 (its base Anim::BlenderNodeBase) in tools/structs/layer1/wave_2/batch_004.tsv
+class Anim::PoseHolder	9 methods	direct bases: Anim::AnimHolder@0x0
+  base Anim::AnimHolder at 0x0: SPEC size 0x80 (its base Anim::BlenderNodeBase) in tools/structs/layer1/wave_2/batch_004.tsv
+class Anim::AnimAimPoseHolderState	10 methods	direct bases: Anim::AnimHolderState@0x0
+  base Anim::AnimHolderState at 0x0: SPEC size 0x3c (its base Anim::AnimState) in tools/structs/layer1/wave_2/batch_003.tsv
+class Anim::AnimTransHolderState	34 methods	direct bases: Anim::AnimHolderState@0x0
+  base Anim::AnimHolderState at 0x0: SPEC size 0x3c (its base Anim::AnimState) in tools/structs/layer1/wave_2/batch_003.tsv
+class Anim::AnimTransitionMultiHolderSlot	4 methods	direct bases: Anim::AnimMultiHolderSlot@0x0
+  base Anim::AnimMultiHolderSlot at 0x0: SPEC size 0x28 (its base Anim::BlendBaseSlot) in tools/structs/layer1/wave_2/batch_004.tsv

@@ -1,0 +1,21 @@
+# wave 3 batch 004: 10 classes. Output: tools/structs/layer1/wave_3/batch_004.tsv
+class Anim::AnimLimitedSpeedBlender	21 methods	direct bases: Anim::AnimSpeedBlender@0x0
+  base Anim::AnimSpeedBlender at 0x0: SPEC size 0x54 (its base Anim::BlenderNodeBase) in tools/structs/layer1/wave_2/batch_005.tsv
+class Anim::AnimAction	5 methods	direct bases: Anim::AnimTransition@0x0
+  base Anim::AnimTransition at 0x0: SPEC size 0xaa (its base Anim::AnimState) in tools/structs/layer1/wave_2/batch_004.tsv
+class sr::BipedAnimTransitionState	3 methods	direct bases: Anim::AnimTransition@0x0
+  base Anim::AnimTransition at 0x0: SPEC size 0xaa (its base Anim::AnimState) in tools/structs/layer1/wave_2/batch_004.tsv
+class sr::ObjectAnimTransitionState	2 methods	direct bases: Anim::AnimTransition@0x0
+  base Anim::AnimTransition at 0x0: SPEC size 0xaa (its base Anim::AnimState) in tools/structs/layer1/wave_2/batch_004.tsv
+class sr::WeaponAnimTransitionState	5 methods	direct bases: Anim::AnimTransition@0x0
+  base Anim::AnimTransition at 0x0: SPEC size 0xaa (its base Anim::AnimState) in tools/structs/layer1/wave_2/batch_004.tsv
+class Anim::LimitedSpeedBlendHolderSlot	5 methods	direct bases: Anim::SpeedBlendHolderSlot@0x0
+  base Anim::SpeedBlendHolderSlot at 0x0: SPEC size 0x1c (its base Anim::BlendBaseSlot) in tools/structs/layer1/wave_2/batch_004.tsv
+class Anim::TransitionSpeedBlendHolderSlot	4 methods	direct bases: Anim::SpeedBlendHolderSlot@0x0
+  base Anim::SpeedBlendHolderSlot at 0x0: SPEC size 0x1c (its base Anim::BlendBaseSlot) in tools/structs/layer1/wave_2/batch_004.tsv
+class CSRButton	1 methods	direct bases: CSRBaseButton@0x0
+  base CSRBaseButton at 0x0: SPEC size 0x0c (its base CXuiControlImpl) in tools/structs/layer1/wave_2/batch_005.tsv
+class CSRNavButton	1 methods	direct bases: CSRBaseButton@0x0
+  base CSRBaseButton at 0x0: SPEC size 0x0c (its base CXuiControlImpl) in tools/structs/layer1/wave_2/batch_005.tsv
+class CGameTypeList	2 methods	direct bases: CSRBaseList@0x0
+  base CSRBaseList at 0x0: SPEC size 0x08 (its base CXuiListImpl) in tools/structs/layer1/wave_2/batch_006.tsv

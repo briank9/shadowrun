@@ -1,0 +1,21 @@
+# wave 3 batch 008: 10 classes. Output: tools/structs/layer1/wave_3/batch_008.tsv
+class CSRInGameScene	3 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CSRLogo	21 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CSRMainMenu	13 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CSRNullScreen	5 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CSRPartyScreen	10 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CSRUploadingLog	2 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CSettings	5 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CSettings_Audio	7 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CSettings_Control_PC	9 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CSettings_Control_Xbox	10 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv

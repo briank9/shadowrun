@@ -1,0 +1,37 @@
+# Struct spec, layer 1 (layout), wave 3 batch 003. Evidence: ctor/dtor bodies, field_usage.py offsets, base specs (AnimBlender 0x85, AnimHolder 0x80, AnimHolderState 0x3c, AnimMultiHolderSlot 0x28).
+struct	Anim::AnimBlender1D	0x85	Anim::AnimBlender	no own fields seen: all offsets used (0x38, 0x3c, 0x40) are inside the base; size is the base size (minimum)
+struct	Anim::AnimBlender2D	0x85	Anim::AnimBlender	no own fields seen: all offsets used (0x2c-0x80) are inside the base; size is the base size (minimum)
+struct	Anim::AnimBlender3D	0x85	Anim::AnimBlender	no own fields seen: all offsets used (0x38, 0x3c, 0x40) are inside the base; size is the base size (minimum)
+struct	Anim::AnimSpeedHolder	0xa2	Anim::AnimHolder	base 0x00-0x7f (Anim::AnimHolder, size 0x80); no ctor found; size is a minimum (last field 0xa1)
+field	Anim::AnimSpeedHolder	0x80	float	field_80	divisor in ratio 0x9c/0x80 in 2 methods
+field	Anim::AnimSpeedHolder	0x84	float	field_84	swapped with 0x8c in 2 methods; read in 3 methods
+field	Anim::AnimSpeedHolder	0x88	float	field_88	swapped with 0x90 in 2 methods; read in 3 methods
+field	Anim::AnimSpeedHolder	0x8c	float	field_8c	swapped with 0x84 in 2 methods
+field	Anim::AnimSpeedHolder	0x90	float	field_90	swapped with 0x88 in 2 methods
+field	Anim::AnimSpeedHolder	0x94	float	field_94	used as a scale in 1 method
+field	Anim::AnimSpeedHolder	0x98	void*	ptr_98	dereferenced twice (pointer to pointer to float) in 1 method
+field	Anim::AnimSpeedHolder	0x9c	float	field_9c	read/written in 3 methods; numerator of ratio with 0x80
+field	Anim::AnimSpeedHolder	0xa0	bool	flag_a0	zero-tested and set to 1 in 3 methods
+field	Anim::AnimSpeedHolder	0xa1	bool	flag_a1	zero-tested and set to 1 in 3 methods
+struct	Anim::AnimTimeHolder	0x90	Anim::AnimHolder	base 0x00-0x7f (Anim::AnimHolder, size 0x80); no ctor found; size is a minimum (last field 0x8f)
+field	Anim::AnimTimeHolder	0x80	void*	ptr_80	param stored as-is in 2 methods; dereferenced twice in 2 methods
+field	Anim::AnimTimeHolder	0x84	float	field_84	compared with 0 in 2 methods; divisor in a vfunc call
+field	Anim::AnimTimeHolder	0x88	float	field_88	set from parameter in 2 methods
+field	Anim::AnimTimeHolder	0x8c	float	field_8c	set from parameter in 2 methods
+struct	Anim::DampenedAnimHolder	0x8c	Anim::AnimHolder	base 0x00-0x7f (Anim::AnimHolder, size 0x80); ctor_dtor 004b41b0; size is a minimum (last field 0x88)
+field	Anim::DampenedAnimHolder	0x80	float	field_80	multiplier in 1 method
+field	Anim::DampenedAnimHolder	0x84	void*	ptr_84	dereferenced twice in 2 methods (NodeList_Append)
+field	Anim::DampenedAnimHolder	0x88	void*	obj_88	object pointer (0x50-byte object allocated in vf0C); freed in ctor_dtor if nonzero
+struct	Anim::PoseHolder	0x84	Anim::AnimHolder	base 0x00-0x7f (Anim::AnimHolder, size 0x80); no ctor found; size is a minimum (last field 0x80)
+field	Anim::PoseHolder	0x80	int	field_80	read and written in 2 methods
+struct	Anim::AnimAimPoseHolderState	0x4c	Anim::AnimHolderState	base 0x00-0x3b (Anim::AnimHolderState, size 0x3c); ctor_dtor 004a1a90; size is a minimum (last field 0x48)
+field	Anim::AnimAimPoseHolderState	0x3c	void*	items_3c	pointer array of object pointers; vfunc +0x10 on each in ctor_dtor, then freed
+field	Anim::AnimAimPoseHolderState	0x40	int	count_40	element count for items_3c (loop bound)
+field	Anim::AnimAimPoseHolderState	0x44	void*	ptr_44	float array (indexed by 4 bytes) used in 3 methods; freed in ctor_dtor if nonzero
+field	Anim::AnimAimPoseHolderState	0x48	uint	field_48	stores a return address (unaff_retaddr) in 1 method
+struct	Anim::AnimTransHolderState	0x40	Anim::AnimHolderState	base 0x00-0x3b (Anim::AnimHolderState, size 0x3c); size is a minimum (last field 0x3c)
+field	Anim::AnimTransHolderState	0x3c	float	field_3c	written in 1 method
+struct	Anim::AnimTransitionMultiHolderSlot	0x34	Anim::AnimMultiHolderSlot	base 0x00-0x27 (Anim::AnimMultiHolderSlot, size 0x28); ctor_dtor 004a2710; size is a minimum (last field 0x30)
+field	Anim::AnimTransitionMultiHolderSlot	0x28	bool	field_28	1 in ctor
+field	Anim::AnimTransitionMultiHolderSlot	0x2c	int	field_2c	zeroed in ctor
+field	Anim::AnimTransitionMultiHolderSlot	0x30	int	field_30	zeroed in ctor

@@ -1,0 +1,22 @@
+# wave 3 batch 013: 10 classes. Output: tools/structs/layer1/wave_3/batch_013.tsv
+class sr::OrderFormsrEvent	4 methods	direct bases: PixelStorm::OrderFormEffect@0x0
+  base PixelStorm::OrderFormEffect at 0x0: SPEC size 0xe0 (its base Adept::OrderFormWithPlacement) in tools/structs/layer1/wave_2/batch_001.tsv
+class sr::MultipassSnapshot	7 methods	direct bases: PixelStorm::PixelStormSnapshot@0x0
+  base PixelStorm::PixelStormSnapshot at 0x0: SPEC size 0x354 (its base Adept::SectorMapSnapshot) in tools/structs/layer1/wave_2/batch_003.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 007ccaa0 (filed as std::bad_alloc::ctor_dtor)
+class XUI::CSRScoreBoardList1	3 methods	direct bases: XUI::CSRScoreBoardList@0x0
+  base XUI::CSRScoreBoardList at 0x0: SPEC size 0x10 (its base CXUIMultiColDisplayList) in tools/structs/layer1/wave_2/batch_005.tsv
+class XUI::CSRScoreBoardList2	3 methods	direct bases: XUI::CSRScoreBoardList@0x0
+  base XUI::CSRScoreBoardList at 0x0: SPEC size 0x10 (its base CXUIMultiColDisplayList) in tools/structs/layer1/wave_2/batch_005.tsv
+class sr::Difficulty	6 methods	direct bases: gaia::Difficulty@0x0
+  base gaia::Difficulty at 0x0: SPEC size 0x24 (its base Adept::Difficulty) in tools/structs/layer1/wave_2/batch_001.tsv
+class sr::srCinema	12 methods	direct bases: gaia::gaiaCinema@0x0
+  base gaia::gaiaCinema at 0x0: SPEC size 0x6c (its base Adept::Cinema) in tools/structs/layer1/wave_2/batch_001.tsv
+class sr::srMission	5 methods	direct bases: gaia::gaiaMission@0x0
+  base gaia::gaiaMission at 0x0: SPEC size 0x178 (its base Adept::Mission) in tools/structs/layer1/wave_2/batch_001.tsv
+class sr::srWorld	11 methods	direct bases: gaia::gaiaWorld@0x0
+  base gaia::gaiaWorld at 0x0: SPEC size 0x1b8 (its base Havok::World) in tools/structs/layer1/wave_2/batch_009.tsv
+class sr::srBipedAnimStateEngine	15 methods	direct bases: sr::BipedAnimStateEngine@0x0
+  base sr::BipedAnimStateEngine at 0x0: SPEC size 0x7c (its base Anim::AnimStateEngine) in tools/structs/layer1/wave_2/batch_004.tsv
+class sr::AmmoModel	4 methods	direct bases: sr::ComponentModel@0x0
+  base sr::ComponentModel at 0x0: SPEC size 0x50 (its base Adept::ComponentModel) in tools/structs/layer1/wave_2/batch_001.tsv

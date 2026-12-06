@@ -1,7 +1,15 @@
 # wave 2 batch 010 (layer 1). Bases at offset 0x0. Own fields only (offsets >= base size).
 # Hidden ctors (misfiled as NetworkAddress/UserIdentifier/KeyPair ctor_dtor) are the evidence for the transaction classes.
-struct	PCNetwork::GameClient	0x15fc	Netlib::DyconetClient	no own fields; methods and ctor 0069e2a0 use 0xb28-0xbb4 which lie inside the DyconetClient base range (0x0-0x15fb), so not listed; check DyconetClient spec
-struct	PCNetwork::PartyClient	0x15fc	Netlib::DyconetClient	no own fields; methods and ctor 006a0d80 use 0xb28/0xb2c which lie inside the DyconetClient base range, so not listed; check DyconetClient spec
+struct	PCNetwork::GameClient	0xbb8	Netlib::DyconetClient	size is a minimum; own fields 0xb28+ (re-added by review after DyconetClient was cut to 0x204)
+field	PCNetwork::GameClient	0xb28	uint	field_b28	used in ctor/methods (field_usage)
+field	PCNetwork::GameClient	0xb2c	uint	field_b2c	used in ctor/methods (field_usage)
+field	PCNetwork::GameClient	0xb30	uint	field_b30	used in ctor/methods (field_usage)
+field	PCNetwork::GameClient	0xbac	uint	field_bac	used in ctor/methods (field_usage)
+field	PCNetwork::GameClient	0xbb0	uint	field_bb0	used in ctor/methods (field_usage)
+field	PCNetwork::GameClient	0xbb4	uint	field_bb4	used in ctor/methods (field_usage)
+struct	PCNetwork::PartyClient	0xb30	Netlib::DyconetClient	size is a minimum; own fields 0xb28+ (re-added by review after DyconetClient was cut to 0x204)
+field	PCNetwork::PartyClient	0xb28	uint	field_b28	used in ctor/methods (field_usage)
+field	PCNetwork::PartyClient	0xb2c	uint	field_b2c	used in ctor/methods (field_usage)
 struct	Netlib::DyconetClientTransaction	0x144	Netlib::DyconetHiveTransaction	size is a minimum (last field 0x140); fields from hidden ctor 006405e0 (misfiled NetworkAddress::ctor_dtor)
 field	Netlib::DyconetClientTransaction	0x118	uint	field_118	0x80000000 (unset sentinel) in ctor 006405e0
 field	Netlib::DyconetClientTransaction	0x120	uint	field_120	zeroed in ctor 006405e0; written in a method

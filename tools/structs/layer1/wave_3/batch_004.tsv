@@ -1,0 +1,39 @@
+# wave 3 batch 004 (layer 1): struct layout from field_usage.py and decompiled bodies in src/Shadowrun_exe_0007.c, 0001.c, 0000.c, 0002.c, 0041.c
+struct	Anim::AnimLimitedSpeedBlender	0x88	Anim::AnimSpeedBlender	base Anim::AnimSpeedBlender size 0x54 (vf00 calls its dtor); size is a minimum (last field 0x84); base 0x20-0x50 fields not repeated
+field	Anim::AnimLimitedSpeedBlender	0x54	float	field_54	compared with a float param in one method; written as dword to stream in vf01
+field	Anim::AnimLimitedSpeedBlender	0x58	int	field_58	zeroed in 2 methods
+field	Anim::AnimLimitedSpeedBlender	0x5c	int	index_5c	-1 in a method; indexes the child slot array at 0x08 (same pattern as base 0x50)
+field	Anim::AnimLimitedSpeedBlender	0x60	int	mode	switch in vf10: 0-2 use base blend, 3/4/5 blend two child slots, 4 passes through
+field	Anim::AnimLimitedSpeedBlender	0x80	float	field_80	set from a float computation in one method; returned by a getter
+field	Anim::AnimLimitedSpeedBlender	0x84	float	field_84	passed to Anim_ComputeWrappedFraction and compared as float
+
+struct	Anim::AnimAction	0xb0	Anim::AnimTransition	base Anim::AnimTransition size 0xaa (ctor 004a8590 calls its ctor); size is a minimum (last field 0xac)
+field	Anim::AnimAction	0xac	int	field_ac	zeroed in ctor 004a8590; its address is passed to a call in vf02
+
+struct	sr::BipedAnimTransitionState	0xaa	Anim::AnimTransition	base Anim::AnimTransition size 0xaa; no own fields seen (only base field 0x34 used, compared with 0x33 in vf21)
+
+struct	sr::ObjectAnimTransitionState	0xaa	Anim::AnimTransition	base Anim::AnimTransition size 0xaa; no own fields seen
+
+struct	sr::WeaponAnimTransitionState	0xb4	Anim::AnimTransition	base Anim::AnimTransition size 0xaa; size is a minimum (last field 0xb0); 0x20/0x34/0x38 are base fields
+field	sr::WeaponAnimTransitionState	0xb0	Handle	field_b0	handle looked up in g_HandleTable with generation check (g_HandleTable_check compare)
+
+struct	Anim::LimitedSpeedBlendHolderSlot	0x24	Anim::SpeedBlendHolderSlot	base Anim::SpeedBlendHolderSlot size 0x1c; size is a minimum (last field 0x20); ctor 004ac580
+field	Anim::LimitedSpeedBlendHolderSlot	0x1c	void*	field_1c	pointer to an array of child pointers; each freed via vfunc +0x10 in ctor_dtor 004ac580
+field	Anim::LimitedSpeedBlendHolderSlot	0x20	int	count	loop count for the array at 0x1c
+
+struct	Anim::TransitionSpeedBlendHolderSlot	0x3c	Anim::SpeedBlendHolderSlot	base Anim::SpeedBlendHolderSlot size 0x1c (base fields 0x0c-0x18 set in ctor 004ad5c0); size is a minimum (last field 0x38)
+field	Anim::TransitionSpeedBlendHolderSlot	0x1c	byte	field_1c	zeroed in ctor 004ad5c0
+field	Anim::TransitionSpeedBlendHolderSlot	0x1d	byte	field_1d	1 in ctor 004ad5c0
+field	Anim::TransitionSpeedBlendHolderSlot	0x20	int	field_20	zeroed in ctor
+field	Anim::TransitionSpeedBlendHolderSlot	0x24	int	field_24	zeroed in ctor
+field	Anim::TransitionSpeedBlendHolderSlot	0x28	int	field_28	4 in ctor
+field	Anim::TransitionSpeedBlendHolderSlot	0x2c	int	field_2c	4 in ctor
+field	Anim::TransitionSpeedBlendHolderSlot	0x30	int	field_30	zeroed in ctor; copied to 0x34 in one method
+field	Anim::TransitionSpeedBlendHolderSlot	0x34	int	field_34	zeroed in ctor; set from 0x30 in one method
+field	Anim::TransitionSpeedBlendHolderSlot	0x38	int	field_38	-1 in ctor
+
+struct	CSRButton	0x0c	CSRBaseButton	base CSRBaseButton size 0x0c; no own fields seen (vf01 only forwards calls on this)
+
+struct	CSRNavButton	0x0c	CSRBaseButton	base CSRBaseButton size 0x0c; no own fields seen (vf01 only forwards calls on this)
+
+struct	CGameTypeList	0x08	CSRBaseList	base CSRBaseList size 0x08; no own fields seen (vf01 and vf03 use only this and param data)

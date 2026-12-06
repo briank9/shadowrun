@@ -1,0 +1,22 @@
+# wave 3 batch 006: 10 classes. Output: tools/structs/layer1/wave_3/batch_006.tsv
+class CBetaEnd	3 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CBotTraining	5 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CBots	5 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CBugReport	6 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CCredits	6 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CDedicatedServerBrowser	7 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CDedicatedServerGateway	6 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 004174a0 (filed as Netlib::KeyPair::ctor_dtor)
+class CPreBotMatch	3 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CPreLobby	10 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CPrivateMatchBase	12 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv

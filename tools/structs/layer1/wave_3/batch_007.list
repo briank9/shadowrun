@@ -1,0 +1,21 @@
+# wave 3 batch 007: 10 classes. Output: tools/structs/layer1/wave_3/batch_007.tsv
+class CPrivateMatch_ConnectionType	4 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CPrivateMatch_Setup	5 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CPrivateMatch_Setup_Advanced	7 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CPublicMatch	4 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CPublicMatch_Connecting	8 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CPublicMatch_Preferences	7 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CRace	5 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CSRBaseLobby	5 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CSRBasicTrainingLoading	6 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CSRConnecting	9 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv

@@ -1,0 +1,13 @@
+# wave 3 batch 014: 6 classes. Output: tools/structs/layer1/wave_3/batch_014.tsv
+class sr::EquipmentModel	6 methods	direct bases: sr::ComponentModel@0x0
+  base sr::ComponentModel at 0x0: SPEC size 0x50 (its base Adept::ComponentModel) in tools/structs/layer1/wave_2/batch_001.tsv
+class sr::PhenomenaModel	6 methods	direct bases: sr::ComponentModel@0x0
+  base sr::ComponentModel at 0x0: SPEC size 0x50 (its base Adept::ComponentModel) in tools/structs/layer1/wave_2/batch_001.tsv
+class sr::DebrisMeshModel	3 methods	direct bases: sr::SimpleMeshModel@0x0
+  base sr::SimpleMeshModel at 0x0: SPEC size 0x58 (its base Adept::ComponentModel) in tools/structs/layer1/wave_2/batch_001.tsv
+class sr::StaticMeshModel	5 methods	direct bases: sr::SimpleMeshModel@0x0
+  base sr::SimpleMeshModel at 0x0: SPEC size 0x58 (its base Adept::ComponentModel) in tools/structs/layer1/wave_2/batch_001.tsv
+class sr::botPlayer	15 methods	direct bases: sr::srPlayer@0x0
+  base sr::srPlayer at 0x0: SPEC size 0x548 (its base Adept::Player) in tools/structs/layer1/wave_2/batch_002.tsv
+class sr::humanPlayer	43 methods	direct bases: sr::srPlayer@0x0
+  base sr::srPlayer at 0x0: SPEC size 0x548 (its base Adept::Player) in tools/structs/layer1/wave_2/batch_002.tsv

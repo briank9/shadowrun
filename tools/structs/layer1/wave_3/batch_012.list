@@ -1,0 +1,21 @@
+# wave 3 batch 012: 10 classes. Output: tools/structs/layer1/wave_3/batch_012.tsv
+class PixelStorm::HighCapacityRenderer	12 methods	direct bases: PixelStorm::BakedModule@0x0
+  base PixelStorm::BakedModule at 0x0: SPEC size 0x63 (its base PixelStorm::Layer) in tools/structs/layer1/wave_2/batch_014.tsv
+class PixelStorm::AreaGlowRenderer	8 methods	direct bases: PixelStorm::BillboardRenderer@0x0
+  base PixelStorm::BillboardRenderer at 0x0: SPEC size 0xa8 (its base PixelStorm::Renderer) in tools/structs/layer1/wave_2/batch_015.tsv
+class PixelStorm::CardRenderer	5 methods	direct bases: PixelStorm::BillboardRenderer@0x0
+  base PixelStorm::BillboardRenderer at 0x0: SPEC size 0xa8 (its base PixelStorm::Renderer) in tools/structs/layer1/wave_2/batch_015.tsv
+class PixelStorm::GlowRenderer	6 methods	direct bases: PixelStorm::BillboardRenderer@0x0
+  base PixelStorm::BillboardRenderer at 0x0: SPEC size 0xa8 (its base PixelStorm::Renderer) in tools/structs/layer1/wave_2/batch_015.tsv
+class PixelStorm::ProjectionRenderer	11 methods	direct bases: PixelStorm::BillboardRenderer@0x0
+  base PixelStorm::BillboardRenderer at 0x0: SPEC size 0xa8 (its base PixelStorm::Renderer) in tools/structs/layer1/wave_2/batch_015.tsv
+class PixelStorm::ClusterComponent	8 methods	direct bases: PixelStorm::Component@0x0
+  base PixelStorm::Component at 0x0: SPEC size 0x21a (its base Elemental::SortedPrimitive) in tools/structs/layer1/wave_2/batch_008.tsv
+class PixelStorm::LightComponent	7 methods	direct bases: PixelStorm::Component@0x0
+  base PixelStorm::Component at 0x0: SPEC size 0x21a (its base Elemental::SortedPrimitive) in tools/structs/layer1/wave_2/batch_008.tsv
+class PixelStorm::ProjectionComponent	5 methods	direct bases: PixelStorm::Component@0x0
+  base PixelStorm::Component at 0x0: SPEC size 0x21a (its base Elemental::SortedPrimitive) in tools/structs/layer1/wave_2/batch_008.tsv
+class PixelStorm::ShapeComponent	6 methods	direct bases: PixelStorm::Component@0x0
+  base PixelStorm::Component at 0x0: SPEC size 0x21a (its base Elemental::SortedPrimitive) in tools/structs/layer1/wave_2/batch_008.tsv
+class PixelStorm::TubeComponent	6 methods	direct bases: PixelStorm::Component@0x0
+  base PixelStorm::Component at 0x0: SPEC size 0x21a (its base Elemental::SortedPrimitive) in tools/structs/layer1/wave_2/batch_008.tsv

@@ -1,0 +1,16 @@
+# wave 3 batch 001: 7 classes. Output: tools/structs/layer1/wave_3/batch_001.tsv
+class Adept::AIInterface	55 methods	direct bases: Adept::AICoreObject@0x0
+  base Adept::AICoreObject at 0x0: SPEC size 0x1c (its base Adept::Receiver) in tools/structs/layer1/wave_2/batch_002.tsv
+class gaia::Action	6 methods	direct bases: Adept::AICoreObject@0x0
+  base Adept::AICoreObject at 0x0: SPEC size 0x1c (its base Adept::Receiver) in tools/structs/layer1/wave_2/batch_002.tsv
+class gaia::Condition	7 methods	direct bases: Adept::AICoreObject@0x0
+  base Adept::AICoreObject at 0x0: SPEC size 0x1c (its base Adept::Receiver) in tools/structs/layer1/wave_2/batch_002.tsv
+class gaia::State	42 methods	direct bases: Adept::AICoreObject@0x0
+  base Adept::AICoreObject at 0x0: SPEC size 0x1c (its base Adept::Receiver) in tools/structs/layer1/wave_2/batch_002.tsv
+class gaia::Trigger	8 methods	direct bases: Adept::AICoreObject@0x0
+  base Adept::AICoreObject at 0x0: SPEC size 0x1c (its base Adept::Receiver) in tools/structs/layer1/wave_2/batch_002.tsv
+class sr::srApplication	21 methods	direct bases: Adept::Application@0x0
+  base Adept::Application at 0x0: SPEC size 0xe8 (its base Adept::Receiver) in tools/structs/layer1/wave_2/batch_002.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 007111e0 (filed as std::bad_alloc::ctor_dtor)
+class sr::Component	4 methods	direct bases: Adept::Component@0x0
+  base Adept::Component at 0x0: SPEC size 0x28 (its base Adept::Receiver) in tools/structs/adept_entity.tsv

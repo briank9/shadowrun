@@ -1,0 +1,21 @@
+# wave 3 batch 005: 10 classes. Output: tools/structs/layer1/wave_3/batch_005.tsv
+class CGameTypeListPref	2 methods	direct bases: CSRBaseList@0x0
+  base CSRBaseList at 0x0: SPEC size 0x08 (its base CXuiListImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CMapList	2 methods	direct bases: CSRBaseList@0x0
+  base CSRBaseList at 0x0: SPEC size 0x08 (its base CXuiListImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CMapListPref	2 methods	direct bases: CSRBaseList@0x0
+  base CSRBaseList at 0x0: SPEC size 0x08 (its base CXuiListImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CTrainingGameList	1 methods	direct bases: CSRBaseList@0x0
+  base CSRBaseList at 0x0: SPEC size 0x08 (its base CXuiListImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CTrainingMapList	2 methods	direct bases: CSRBaseList@0x0
+  base CSRBaseList at 0x0: SPEC size 0x08 (its base CXuiListImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CXUIPartyList	2 methods	direct bases: CSRBaseList@0x0
+  base CSRBaseList at 0x0: SPEC size 0x08 (its base CXuiListImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CTeam3ColumnList1	2 methods	direct bases: CTeamListBase@0x0
+  base CTeamListBase at 0x0: SPEC size 0x51 (its base CXUIMultiColDisplayList) in tools/structs/layer1/wave_2/batch_005.tsv
+class CTeam3ColumnList2	2 methods	direct bases: CTeamListBase@0x0
+  base CTeamListBase at 0x0: SPEC size 0x51 (its base CXUIMultiColDisplayList) in tools/structs/layer1/wave_2/batch_005.tsv
+class BaseVignette	3 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv
+class CAlertBase	3 methods	direct bases: CXUIBaseScene@0x0
+  base CXUIBaseScene at 0x0: SPEC size 0x51 (its base CXuiSceneImpl) in tools/structs/layer1/wave_2/batch_006.tsv

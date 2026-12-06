@@ -1,0 +1,22 @@
+# wave 3 batch 010: 10 classes. Output: tools/structs/layer1/wave_3/batch_010.tsv
+class DirectX::JoystickSwitchBinding	9 methods	direct bases: DirectX::DeviceSwitchBinding@0x0
+  base DirectX::DeviceSwitchBinding at 0x0: SPEC size 0x29 (its base DirectX::DeviceValueBinding) in tools/structs/layer1/wave_2/batch_007.tsv
+class sr::BurnCamera	4 methods	direct bases: Elemental::Camera@0x0
+  base Elemental::Camera at 0x0: SPEC size 0x44e (its base Elemental::Group) in tools/structs/layer1/wave_2/batch_007.tsv
+class sr::HUDCamera	3 methods	direct bases: Elemental::Camera@0x0
+  base Elemental::Camera at 0x0: SPEC size 0x44e (its base Elemental::Group) in tools/structs/layer1/wave_2/batch_007.tsv
+class sr::ShadowCamera	4 methods	direct bases: Elemental::Camera@0x0
+  base Elemental::Camera at 0x0: SPEC size 0x44e (its base Elemental::Group) in tools/structs/layer1/wave_2/batch_007.tsv
+class sr::srMultipassCamera	15 methods	direct bases: Elemental::Camera@0x0
+  base Elemental::Camera at 0x0: SPEC size 0x44e (its base Elemental::Group) in tools/structs/layer1/wave_2/batch_007.tsv
+class Elemental::ScrollFramePrimitive	8 methods	direct bases: Elemental::FramePrimitive@0x0
+  base Elemental::FramePrimitive at 0x0: SPEC size 0x150 (its base Elemental::IndexedPrimitive) in tools/structs/layer1/wave_2/batch_008.tsv
+class Generic::TextLogger	4 methods	direct bases: Generic::Spooler@0x0
+  base Generic::Spooler at 0x0: SPEC size 0x70 (its base Generic::TriggeredThread) in tools/structs/layer1/wave_2/batch_009.tsv
+class sr::BipedGlue	26 methods	direct bases: Havok::CharacterPhantomGlue@0x0
+  base Havok::CharacterPhantomGlue at 0x0: LIBRARY class, no spec - find its size from the ctor (first own field)
+class sr::VTVGlue	6 methods	direct bases: Havok::CharacterPhantomGlue@0x0
+  base Havok::CharacterPhantomGlue at 0x0: LIBRARY class, no spec - find its size from the ctor (first own field)
+class Netlib::DyconetBootMessage	3 methods	direct bases: Netlib::DyconetMessengerMessage@0x0
+  base Netlib::DyconetMessengerMessage at 0x0: SPEC size 0x69 (its base Netlib::MessengerMessage) in tools/structs/layer1/wave_2/batch_011.tsv
+  HIDDEN ctor/dtor of this class under another name (read these too): 0063f170 (filed as Netlib::Moniker::ctor_dtor); 00643de0 (filed as Netlib::NetworkAddress::ctor_dtor)

@@ -1,0 +1,108 @@
+# Struct spec, wave 3 batch 008. Layer 1 (layout). All 10 classes derive from CXUIBaseScene at 0x00 (base SPEC size 0x51, from wave_2/batch_006.tsv).
+# Only offsets >= 0x51 are listed here; offsets below 0x51 belong to CXUIBaseScene. Sizes are minimums (last own field end), since no exact allocation size was seen.
+# Constructors (ctor_dtor) of the derived classes write only base-range offsets plus their own fields; the vftable store at 0x00 is the inherited base vftable, not listed.
+struct	CSRInGameScene	0x58	CXUIBaseScene	base CXUIBaseScene 0x00 (size 0x51); size is a minimum (last own field 0x54)
+field	CSRInGameScene	0x54	uint	field_54	zeroed in ctor
+struct	CSRLogo	0x78	CXUIBaseScene	base CXUIBaseScene 0x00 (size 0x51); size is a minimum (last own field 0x74)
+field	CSRLogo	0x54	void*	field_54	zeroed in ctor; passed to Wrap_ObjZeroSetInvoke
+field	CSRLogo	0x58	void*	field_58	zeroed in ctor; passed to Wrap_ObjZeroSetInvoke
+field	CSRLogo	0x5c	void*	field_5c	zeroed in ctor; passed to Wrap_ObjZeroSetInvoke
+field	CSRLogo	0x60	void*	field_60	zeroed in ctor; passed to Wrap_ObjZeroSetInvoke
+field	CSRLogo	0x64	void*	field_64	zeroed in ctor; passed to Wrap_ObjZeroSetInvoke
+field	CSRLogo	0x68	uint	field_68	used in one method (argument), no ctor store
+field	CSRLogo	0x70	uint	field_70	used in one method (argument), no ctor store
+field	CSRLogo	0x74	uint	field_74	used in one method (argument), no ctor store
+struct	CSRMainMenu	0x7c	CXUIBaseScene	base CXUIBaseScene 0x00 (size 0x51); size is a minimum (last own field 0x78)
+field	CSRMainMenu	0x54	uint	field_54	zeroed in ctor; copied to base 0x48 in a method
+field	CSRMainMenu	0x58	uint	field_58	zeroed in ctor; compared with an id argument
+field	CSRMainMenu	0x5c	uint	field_5c	zeroed in ctor; compared with an id argument
+field	CSRMainMenu	0x60	uint	field_60	zeroed in ctor; compared with an id argument
+field	CSRMainMenu	0x64	uint	field_64	zeroed in ctor; compared with an id argument
+field	CSRMainMenu	0x68	uint	field_68	zeroed in ctor; compared with an id argument
+field	CSRMainMenu	0x6c	uint	field_6c	zeroed in ctor; compared with an id argument
+field	CSRMainMenu	0x70	uint	field_70	set to 1 in a method; read in another
+field	CSRMainMenu	0x74	bool	field_74	cleared in a method
+field	CSRMainMenu	0x75	bool	field_75	flag: tested, then set to 1 in a method
+field	CSRMainMenu	0x78	float	field_78	zeroed in ctor; used as float (+1.0) in a method
+struct	CSRNullScreen	0x51	CXUIBaseScene	no own fields used by its methods (vf02, vf03, vf07, vf0C, vf01 only); size is the base size, a lower bound
+struct	CSRPartyScreen	0x88	CXUIBaseScene	base CXUIBaseScene 0x00 (size 0x51); ctor 00417be0 stores CXUIBaseSpinner::vftable at 0x60 (second, embedded base subobject; its fields may continue at 0x64+); size is a minimum (last own field 0x84)
+field	CSRPartyScreen	0x54	uint	field_54	zeroed in ctor; read by Xui_ReadIntClamped
+field	CSRPartyScreen	0x58	void*	field_58	zeroed in ctor; passed to Wrap_StoreFirstInvokeB
+field	CSRPartyScreen	0x5c	uint	field_5c	zeroed in ctor; copied to base 0x48 in a method
+field	CSRPartyScreen	0x60	void*	field_60	vftable of embedded CXUIBaseSpinner subobject (second base at 0x60, stored in ctor 00417be0)
+field	CSRPartyScreen	0x64	uint	field_64	zeroed in ctor; compared with an id argument
+field	CSRPartyScreen	0x68	uint	field_68	zeroed in ctor; no other use seen
+field	CSRPartyScreen	0x70	void*	field_70	zeroed in ctor; passed to Wrap_StoreFirstInvokeB
+field	CSRPartyScreen	0x74	void*	field_74	zeroed in ctor; passed to Wrap_StoreFirstInvokeB
+field	CSRPartyScreen	0x78	void*	field_78	zeroed in ctor; passed to Wrap_StoreFirstInvokeB
+field	CSRPartyScreen	0x7c	bool	field_7c	zeroed in ctor; compared with a DAT_011b63f0 byte
+field	CSRPartyScreen	0x7d	bool	field_7d	flag: tested with an id argument, cleared in a method
+field	CSRPartyScreen	0x80	int	field_80	state: compared with 2 and 4 in methods
+field	CSRPartyScreen	0x84	void*	field_84	tested non-zero, passed to Wrap_RegisterSlotFF
+struct	CSRUploadingLog	0x51	CXUIBaseScene	no own fields used by its methods (vf01, vf02 only); size is the base size, a lower bound
+struct	CSettings	0x71	CXUIBaseScene	base CXUIBaseScene 0x00 (size 0x51); size is a minimum (last own field 0x70)
+field	CSettings	0x54	uint	field_54	zeroed in ctor; compared with an id argument
+field	CSettings	0x58	void*	field_58	zeroed in ctor; passed to Wrap_ObjInitZeroInvoke
+field	CSettings	0x5c	uint	field_5c	zeroed in ctor; compared with an id argument
+field	CSettings	0x60	uint	field_60	zeroed in ctor; compared with an id argument
+field	CSettings	0x64	uint	field_64	zeroed in ctor; read in a method
+field	CSettings	0x68	void*	field_68	zeroed in ctor; passed to Wrap_ObjInitZeroInvoke
+field	CSettings	0x6c	void*	field_6c	zeroed in ctor; passed to Xui_GetChildHandleChecked
+field	CSettings	0x70	bool	field_70	cleared in a method; tested in another
+struct	CSettings_Audio	0xbd	CXUIBaseScene	base CXUIBaseScene 0x00 (size 0x51); size is a minimum (last own field 0xbc)
+field	CSettings_Audio	0x54	uint	field_54	zeroed in ctor; copied to base 0x48 in a method
+field	CSettings_Audio	0x58	void*	field_58	zeroed in ctor; passed to Com_CreateInstanceOut
+field	CSettings_Audio	0x5c	void*	field_5c	zeroed in ctor; passed to Com_CreateInstanceOut
+field	CSettings_Audio	0x60	void*	field_60	zeroed in ctor; passed to Com_CreateInstanceOut
+field	CSettings_Audio	0x64	void*	field_64	zeroed in ctor; passed to Com_CreateInstanceOut
+field	CSettings_Audio	0x68	int	field_68	set to 0xd in a method
+field	CSettings_Audio	0xbc	bool	field_bc	flag: set to 1 in a method, cleared in another
+struct	CSettings_Control_PC	0x209	CXUIBaseScene	base CXUIBaseScene 0x00 (size 0x51); no ctor-stored base-range data beyond 0x51; size is a minimum (last own field 0x208); 0x51-0x167 untouched
+field	CSettings_Control_PC	0x168	uint	field_168	zeroed in a method; copied to base 0x48 in a method
+field	CSettings_Control_PC	0x16c	uint	field_16c	zeroed in a method
+field	CSettings_Control_PC	0x170	uint	field_170	zeroed in a method
+field	CSettings_Control_PC	0x174	uint	field_174	zeroed in a method
+field	CSettings_Control_PC	0x178	uint	field_178	compared with an id argument; zeroed in a method
+field	CSettings_Control_PC	0x17c	uint	field_17c	compared with an id argument; zeroed in a method
+field	CSettings_Control_PC	0x180	uint	field_180	compared with an id argument; zeroed in a method
+field	CSettings_Control_PC	0x184	uint	field_184	compared with an id argument; zeroed in a method
+field	CSettings_Control_PC	0x188	uint	field_188	compared with an id argument; zeroed in a method
+field	CSettings_Control_PC	0x18c	uint	field_18c	compared with an id argument; zeroed in a method
+field	CSettings_Control_PC	0x190	void*	field_190	element handle: Xui_SetElementByName target; compared with an id argument
+field	CSettings_Control_PC	0x194	void*	field_194	element handle: Xui_SetElementByName target; compared with an id argument
+field	CSettings_Control_PC	0x198	uint	field_198	compared with an id argument; zeroed in a method
+field	CSettings_Control_PC	0x1ac	uint	field_1ac	zeroed in a method
+field	CSettings_Control_PC	0x1b0	uint	field_1b0	zeroed in a method
+field	CSettings_Control_PC	0x1b4	uint	field_1b4	zeroed in a method
+field	CSettings_Control_PC	0x1b8	uint	field_1b8	zeroed in a method
+field	CSettings_Control_PC	0x1bc	int	field_1bc	index into a tree-like array (puVar8[index+5]); zeroed in a method
+field	CSettings_Control_PC	0x1c4	void*	field_1c4	freed with Mem_FreeOrRelease when non-zero
+field	CSettings_Control_PC	0x1c8	void*	field_1c8	pointer compared with another pointer in a method
+field	CSettings_Control_PC	0x1cc	uint	field_1cc	zeroed in a method
+field	CSettings_Control_PC	0x1d4	void*	treeHead	sentinel/head pointer passed to Tree_EraseRange (**(p) read)
+field	CSettings_Control_PC	0x1d8	uint	field_1d8	zeroed in a method
+field	CSettings_Control_PC	0x1dc	uint	field_1dc	stored from *param_3; passed to Xui_SetElementByName
+field	CSettings_Control_PC	0x1e0	uint	field_1e0	stored from *param_3; passed to Xui_SetElementByName
+field	CSettings_Control_PC	0x1e4	bool	field_1e4	set from (*param_3 != 0)
+field	CSettings_Control_PC	0x1e5	bool	field_1e5	set from (*param_3 != 0)
+field	CSettings_Control_PC	0x1e6	bool	field_1e6	set from (*param_3 != 0)
+field	CSettings_Control_PC	0x1e7	bool	field_1e7	set from (*param_3 != 0)
+field	CSettings_Control_PC	0x1e8	bool	field_1e8	set from (*param_3 != 0)
+field	CSettings_Control_PC	0x1ec	int	field_1ec	compared with an id argument and a result value
+field	CSettings_Control_PC	0x1f0	int	field_1f0	state enum: compared with 3, set to 4 in methods
+field	CSettings_Control_PC	0x1f4	int	field_1f4	stored from iVar5 in a method; read by a call
+field	CSettings_Control_PC	0x1f8	void*	field_1f8	passed to Ui_SetValueByHandle / Wrap_ForwardTypedHeaderToWalk
+field	CSettings_Control_PC	0x1fc	int	field_1fc	stored from piVar7[9] in a method; passed to a call
+field	CSettings_Control_PC	0x204	int	field_204	stored from iVar6 in a method; read in another
+field	CSettings_Control_PC	0x208	bool	field_208	cleared/set in methods
+struct	CSettings_Control_Xbox	0x18a	CXUIBaseScene	base CXUIBaseScene 0x00 (size 0x51); size is a minimum (last own field 0x189)
+field	CSettings_Control_Xbox	0x54	void*	field_54	zeroed in ctor; passed to Class_FindTypeIn4Slots
+field	CSettings_Control_Xbox	0x58	void*	field_58	zeroed in ctor; passed to Class_FindTypeIn4Slots
+field	CSettings_Control_Xbox	0x5c	void*	field_5c	zeroed in ctor; passed to Class_FindTypeIn4Slots
+field	CSettings_Control_Xbox	0x60	void*	field_60	zeroed in ctor; passed to Com_CreateInstanceOut
+field	CSettings_Control_Xbox	0x64	void*	field_64	zeroed in ctor; passed to Com_CreateInstanceOut
+field	CSettings_Control_Xbox	0x68	void*	field_68	zeroed in ctor; passed to Class_FindTypeIn4Slots
+field	CSettings_Control_Xbox	0x6c	uint	field_6c	zeroed in ctor; compared with an id argument
+field	CSettings_Control_Xbox	0x70	void*	field_70	zeroed in ctor; passed to Wrap_ZeroSetFirstInvoke
+field	CSettings_Control_Xbox	0x188	bool	field_188	cleared/set in methods
+field	CSettings_Control_Xbox	0x189	bool	field_189	cleared/set in methods
