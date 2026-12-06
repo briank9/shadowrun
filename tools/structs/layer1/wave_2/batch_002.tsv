@@ -92,14 +92,8 @@ field	Adept::Application	0xe0	byte	field_e0	zeroed in ctor
 field	Adept::Application	0xe4	void*	obj_e4	object with vfunc slot 0 called in dtor and methods
 # --- redo pass (field_usage fix) ---
 struct	sr::srPlayer	0x548	Adept::Player	base Adept::Player 0x12c; ctor 00784f30 and dtor 00783ff0 read; size is a minimum (last field 0x544)
-field	sr::srPlayer	0x130	void*	vftable_130	PlayerIdentifier vftable, embedded object (ctor)
-field	sr::srPlayer	0x134	byte	field_134	zeroed in ctor
-field	sr::srPlayer	0x178	uint	field_178	zeroed in ctor
-field	sr::srPlayer	0x17c	uint	field_17c	0x80000000 in ctor
-field	sr::srPlayer	0x180	void*	vftable_180	PlayerIdentifier vftable, second embedded object (ctor)
-field	sr::srPlayer	0x184	byte	field_184	zeroed in ctor
-field	sr::srPlayer	0x1c8	int	field_1c8	zeroed in ctor
-field	sr::srPlayer	0x1cc	uint	field_1cc	0x80000000 in ctor
+field	sr::srPlayer	0x130	Netlib::UserIdentifier	id_130	ctor 00784f30 stores PlayerIdentifier::vftable; 0x50-byte UserIdentifier layout (see Adept::Player id_10)
+field	sr::srPlayer	0x180	Netlib::UserIdentifier	id_180	same as id_130
 field	sr::srPlayer	0x1d0	byte	field_1d0	zeroed in a method
 field	sr::srPlayer	0x1d8	uint	field_1d8	copied from global DAT_01277b08 in a method; zeroed in ctor
 field	sr::srPlayer	0x1dc	uint	field_1dc	copied from global DAT_01277b0c in a method; zeroed in ctor

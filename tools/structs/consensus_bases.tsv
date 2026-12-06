@@ -1,3 +1,16 @@
 # Base classes with NO methods of their own (so no wave gave them a spec), sized from the derived classes' ctors.
 # Only bases where independent agents agreed. Format as adept_entity.tsv. 2026-12-05.
 struct	Netlib::PipeMessage	0x10	Netlib::Message	(base Netlib::Message 0x08: vftable, field_04) no own methods; derived message ctors (SetVoiceDestinationsMessage, PartyDestinationRequestMessage, ...) store vftable, +0x04, +0x08, +0x0c before their own fields at 0x10 (wave 2 batches 012 + 013 agree)
+# Havok LIBRARY bases (review 2026-12-05): size only, = extent written by the library class's OWN ctor (last vftable stored
+# is its own). Real size may be larger (tail fields not set in the ctor); base column '-' (library chain not modelled).
+struct	hkCachingShapePhantom	0x13c	-	library; own ctor 00abec80 writes to 0x13c
+struct	hkStorageMeshShape	0x6c	-	library; own ctors 00a58550/00a58be0 write to 0x6c
+struct	Havok::World	0x194	-	library; own ctor 00610560 writes to 0x194
+struct	Havok::CharacterPhantomGlue	0x98	-	library; own ctor 0062c410 writes to 0x98
+struct	Havok::BaseRayCaster	0x54	-	library; own ctors 0060bae0/0060db70 write to 0x54
+struct	Havok::Collidable	0xa4	-	library; ctor 00610ee0 last write 0xa0 (wave 5 redo)
+struct	Havok::CollidableModel	0x84	-	library; ctor writes to 0x82 (rounded to 4); sr::ObjectModel own fields start 0x88
+struct	hkAabbPhantom	0x9c	-	library; ctor 00ac12d0 last write 0x98
+struct	hkGroupFilter	0x18	-	library; ctor writes to 0x18
+struct	hkMemory	0x2c	-	library; ctor writes to 0x2c
+struct	hkPhantomOverlapListener	0x30	-	library; ctor writes to 0x30

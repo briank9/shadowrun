@@ -14,8 +14,8 @@ field	PCNetwork::PartyUserTransaction	0x200	uint	field_200	32-bit bitstream fiel
 struct	sr::SrFriendGameSearch	0xcd	Netlib::FriendGameSearch	no own fields seen; ctor 00738d70 only calls the base ctor and stores its vftable; size is the base size
 struct	sr::SrGameSearch	0xdc	Netlib::GameSearch	no own fields seen; ctor 00738d40 only calls the base ctor and stores its vftable; size is the base size (its vf08/vf09 allocate a different object, 0x2b8 SrLiveAdvertisedGame)
 
-struct	Netlib::DyconetMessengerMessage	0x69	Netlib::MessengerMessage	vf04 passes this+0x68 to Msg_ReadFlagThen8Bits / Bitstream_WriteHeader9 (object, size unknown); size is a minimum (last field 0x68)
-field	Netlib::DyconetMessengerMessage	0x68	byte	field_68	sub-object used by vf04 (bitstream flag + 8 bits)
+struct	Netlib::DyconetMessengerMessage	0x70	Netlib::MessengerMessage	vf04 passes this+0x68 to Msg_ReadFlagThen8Bits / Bitstream_WriteHeader9 (object, size unknown); size is a minimum (last field 0x68)
+field	Netlib::DyconetMessengerMessage	0x68	byte[8]	sub_68	8-byte sub-object: DyconetBootMessage and TimeSyncRequestMessage ctors copy 8 bytes here; vf04 reads a bitstream flag + 8 bits (review)
 
 struct	PCNetwork::AdvertisedGameMessage	0x228	Netlib::MessengerMessage	ctor 0067e5a0 (filed as Netlib::PortAddress::ctor_dtor) zeroes 0x1c0 bytes from 0x68 after the embedded KeyPair ctor; size is a minimum from that memset (Netlib::KeyPair spec is 0x15fc, not used here)
 field	PCNetwork::AdvertisedGameMessage	0x68	byte[0x1c0]	keyPair_68	embedded Netlib::KeyPair sub-object (KeyPair::ctor_dtor on this+0x68 in ctor 0067e4d0, filed as PortAddress::ctor_dtor); vf02/vf04 use this+0x68 as a subsystem object

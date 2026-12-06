@@ -165,33 +165,8 @@ field	sr::srWorldModel	0x90	byte[8]	field_90	8 bytes read/written through archiv
 method	007f5920	DeletingDtor	vf00: stores vftable, calls gaiaWorldModel dtor, frees this when flag bit 0 set
 
 struct	CustomCachingShapePhantom	0x13c	hkCachingShapePhantom	LIBRARY base, size NOT known (no spec; ctor 00882b80 calls base ctor then stores vftable and initialises nothing); fields below are offsets used by methods and may partly belong to the base; size is a minimum
-field	CustomCachingShapePhantom	0x58	void*	field_58	pointer array begin (compared with 0x64 array in methods); may belong to base
-field	CustomCachingShapePhantom	0x5c	int	count_5c	element count for the 0x58 array (Alloc_FreeSized(count*4))
-field	CustomCachingShapePhantom	0x64	void*	field_64	pointer array begin (second array); may belong to base
-field	CustomCachingShapePhantom	0x68	int	count_68	element count for the 0x64 array (Alloc_FreeSized(count*4))
-field	CustomCachingShapePhantom	0xa0	float	field_a0	written from a float4 parameter in methods
-field	CustomCachingShapePhantom	0xa4	float	field_a4	written from a float4 parameter in methods
-field	CustomCachingShapePhantom	0xa8	float	field_a8	written from a float4 parameter in methods
-field	CustomCachingShapePhantom	0xac	float	field_ac	written from a float4 parameter in methods
-field	CustomCachingShapePhantom	0x130	void*	field_130	pointer array (8-byte records, indexed by count at 0x134)
-field	CustomCachingShapePhantom	0x134	int	count_134	count for the 0x130 array
-field	CustomCachingShapePhantom	0x138	int	field_138	sign-tested in methods (index, -1 = none)
 
 struct	MeshShape	0x7c	hkStorageMeshShape	LIBRARY base, size NOT known; ctor 00618160 calls base ctor, then stores the vftable at 0x00 and a second vftable at 0x10 (secondary base subobject starts at 0x10, so base guessed 0x10 from ctor); own fields from method use; size is a minimum (last field 0x78)
-field	MeshShape	0x10	void*	vftable_10	secondary vtable pointer stored in ctor
-field	MeshShape	0x14	float	field_14	float read in methods (may belong to the secondary subobject)
-field	MeshShape	0x18	float	field_18	float read in methods (may belong to the secondary subobject)
-field	MeshShape	0x20	uint	field_20	shift amount (low 5 bits used) in methods
-field	MeshShape	0x24	void*	field_24	pointer; indexed with a row offset in methods
-field	MeshShape	0x28	uint	count_28	compared with an index in methods
-field	MeshShape	0x30	void*	ptr_30	ushort array pointer, indexed in methods
-field	MeshShape	0x34	void*	records_34	array of 0x34-byte records (index * 0x34 + base)
-field	MeshShape	0x38	uint	index_38	record index, compared with 0x3c mask
-field	MeshShape	0x3c	uint	mask_3c	low 30 bits compared with index 0x38; high bits flags
-field	MeshShape	0x40	uint	field_40	read in methods
-field	MeshShape	0x50	float	field_50	added to a parameter in methods
-field	MeshShape	0x64	uint	index_64	compared with mask at 0x68
-field	MeshShape	0x68	uint	mask_68	low 30 bits compared with index at 0x64
 field	MeshShape	0x70	void*	alloc_70	freed in ctor/dtor with Pool_FreeBlock (size = count at 0x78 * 4)
 field	MeshShape	0x78	int	count_78	-1 means none; used as pool count in dtor
 

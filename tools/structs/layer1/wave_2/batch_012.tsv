@@ -8,11 +8,8 @@ field	PCNetwork::PartyStatusResponseMessage	0x74	ushort	field_74	copied in the s
 field	PCNetwork::PartyStatusResponseMessage	0x85	byte	field_85	zeroed in ctor
 field	PCNetwork::PartyStatusResponseMessage	0x86	byte	field_86	zeroed in ctor
 
-struct	Netlib::DyconetHiveTransactionRequestMessage	0xf64	Netlib::PipeMessage	PipeMessage base size 0x10 (guessed); size is a minimum (last field 0xf60); ctor returns early unless state at 0xf60 is 0, 1 or 2
-field	Netlib::DyconetHiveTransactionRequestMessage	0x10	void*	field_10	pointer to an object with a vftable; vfunc slot 0 called with 1
-field	Netlib::DyconetHiveTransactionRequestMessage	0xaf8	bool	authorized	when set, ctor calls Dyconet_AuthorizeTransaction
-field	Netlib::DyconetHiveTransactionRequestMessage	0xca8	void*	field_ca8	pointer to another message; its +0xb08 dword is read
-field	Netlib::DyconetHiveTransactionRequestMessage	0xf60	int	field_f60	state; ctor only acts for values 0, 1, 2
+struct	Netlib::DyconetHiveTransactionRequestMessage	0x14	Netlib::PipeMessage	review (Claude): dtors 0063d000/0063fdf0 (own vftable) only release an owned object at 0x10 -> 0x14 minimum. Old 0xf64 came from 0064edf0, filed under this name but storing no vftable (another class; state at 0xf60).
+field	Netlib::DyconetHiveTransactionRequestMessage	0x10	void*	ownedObj_10	deleted via its vftable slot 0 in the dtor
 
 struct	Netlib::ReplicationMessage	0xb20	Netlib::PipeMessage	PipeMessage base size 0x10 (guessed); byte at 0x04 is tested in a method, inside the base range; size is a minimum (last field 0xb1c)
 field	Netlib::ReplicationMessage	0xb08	void*	field_b08	object pointer; read in ctor and used via +0x8080 then +0x1a0 in the Start/Stop messages

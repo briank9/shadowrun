@@ -40,8 +40,6 @@ field	Elemental::ScrollFramePrimitive	0x168	float	field_168	read from archive in
 struct	Generic::TextLogger	0x70	Generic::Spooler	base Generic::Spooler (SPEC 0x70); no ctor in the function index; all offsets used by its 4 methods (0x14..0x6c) are in the base range, so no own fields listed
 
 struct	sr::BipedGlue	0x10c	Havok::CharacterPhantomGlue	LIBRARY base, no spec: base size GUESSED 0x20 from ctor 008cbe10 (lowest own field it initialises after the base ctor call, which is misfiled as std::bad_alloc::ctor_dtor(param_2)); 0x10 ushort and 0x14 Handle are base fields (read by methods, not written by ctor); size is a minimum (last field 0x108)
-field	sr::BipedGlue	0x20	bool	field_20	zeroed in ctor
-field	sr::BipedGlue	0x8c	void*	field_8c	object pointer, not set in ctor; used in method with +0x117 access
 field	sr::BipedGlue	0xac	bool	field_ac	flag tested in a method
 field	sr::BipedGlue	0xad	bool	field_ad	flag tested in a method
 field	sr::BipedGlue	0xb0	void*	field_b0	refcounted object, released in dtor; zeroed in ctor
@@ -64,15 +62,8 @@ field	sr::BipedGlue	0x108	uint	field_108	zeroed in ctor
 struct	sr::VTVGlue	0x20	Havok::CharacterPhantomGlue	LIBRARY base, no spec; size is a GUESS (0x20, same guess as sr::BipedGlue); no own fields seen: vf00 only stores vftable and calls base dtor, methods are trivial stubs
 
 struct	Netlib::DyconetBootMessage	0x184	Netlib::DyconetMessengerMessage	base DyconetMessengerMessage (SPEC 0x69, its field_68 byte); ctor 0063f170 (filed as Netlib::Moniker::ctor_dtor) and default ctor 00643de0 (filed as Netlib::NetworkAddress::ctor_dtor) both store DyconetBootMessage vftable at 0x00; the 8-byte copy to 0x68 in 0063f170 overlaps base range and is not listed; 0x178/0x17c only in 00643de0; size is a minimum (last field 0x180)
+field	Netlib::DyconetBootMessage	0x78	Netlib::DyconetConnectionIdentifier	dyconetConnectionIdentifier_78	embedded Netlib::DyconetConnectionIdentifier (real ctor stores its vftable at +0x78; review)
+field	Netlib::DyconetBootMessage	0xc8	Netlib::NetworkTrunkPortAddress	networkTrunkPortAddress_c8	embedded Netlib::NetworkTrunkPortAddress (real ctor stores its vftable at +0xc8; review)
+field	Netlib::DyconetBootMessage	0x10c	Netlib::NetworkAddress	networkAddress_10c	embedded Netlib::NetworkAddress (real ctor stores its vftable at +0x10c; review)
 field	Netlib::DyconetBootMessage	0x70	ushort	field_70	copied from param_2 (short) in ctor 0063f170
-field	Netlib::DyconetBootMessage	0x78	void*	field_78	vftable of embedded DyconetConnectionIdentifier (both ctors)
-field	Netlib::DyconetBootMessage	0x7c	byte[0x40]	field_7c	16 dwords copied from param_3 in ctor 0063f170; the identifier object occupies 0x78 to 0xbf
-field	Netlib::DyconetBootMessage	0xc0	uint	field_c0	from param_3 in ctor 0063f170; zero in default ctor 00643de0
-field	Netlib::DyconetBootMessage	0xc4	uint	field_c4	from param_3 in ctor 0063f170; 0x80000000 in default ctor 00643de0
-field	Netlib::DyconetBootMessage	0xc8	byte[0x44]	field_c8	embedded object up to 0x10c (ctor calls its ctor on this+0xc8 in 0063f170; default ctor writes NetworkTrunkPortAddress vftable here); internal layout unknown
-field	Netlib::DyconetBootMessage	0x10c	void*	field_10c	vftable of another embedded object (default ctor 00643de0 only)
-field	Netlib::DyconetBootMessage	0x110	bool	field_110	zeroed in default ctor 00643de0
-field	Netlib::DyconetBootMessage	0x150	bool	field_150	1 in default ctor 00643de0
-field	Netlib::DyconetBootMessage	0x178	uint	field_178	4 in default ctor 00643de0
-field	Netlib::DyconetBootMessage	0x17c	uint	field_17c	0x80000000 in default ctor 00643de0
 field	Netlib::DyconetBootMessage	0x180	uint	field_180	*param_5 in ctor 0063f170; 5 in default ctor 00643de0

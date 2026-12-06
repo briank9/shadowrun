@@ -4,13 +4,11 @@ struct	ShadowrunMemory	0x208	Netlib::Memory	size is a minimum; ctor zeroes byte 
 field	ShadowrunMemory	0x04	byte	field_04	zeroed in ctor
 field	ShadowrunMemory	0x08	byte[0x200]	field_08	32 records of 0x10 bytes (4 dwords each, flag masks 0x7000 and 0x20000000), set in ctor loop
 struct	Netlib::MessengerMessage	0x68	Netlib::Message	size is a minimum (no ctor in index); base size 0x8; fields copied from a second message (param_2) in a method
+field	Netlib::MessengerMessage	0x18	Netlib::PortAddress	portAddress_18	embedded PortAddress: every Dycon message ctor stores PortAddress::vftable at +0x18; old fields 0x5c/0x60/0x64 = its +0x44/+0x48/+0x4c (review)
 field	Netlib::MessengerMessage	0x08	uint	field_08	copied from param_2+0x38
 field	Netlib::MessengerMessage	0x0c	uint	field_0c	copied from param_2+0x3c
 field	Netlib::MessengerMessage	0x10	uint	field_10	copied from param_2+0x40
 field	Netlib::MessengerMessage	0x14	uint	field_14	copied from param_2+0x44
-field	Netlib::MessengerMessage	0x5c	uint	field_5c	copied from param_2+0xec
-field	Netlib::MessengerMessage	0x60	uint	field_60	copied from param_2+0xf0
-field	Netlib::MessengerMessage	0x64	uint	field_64	copied from param_2+0xf4
 struct	Netlib::DyconetClient	0x204	Netlib::Moniker	size 0x204 by review (Claude): own fields form one block 0xdc-0x200; isolated 0xb04/0x1148/0x15f4/0x15f8 came from derived/misfiled code (GameClient/PartyClient own 0xb28+). Was 0x15fc.
 field	Netlib::DyconetClient	0xdc	int	field_dc	used with %d in DC# name format
 field	Netlib::DyconetClient	0x1a0	int	field_1a0	argument in a method

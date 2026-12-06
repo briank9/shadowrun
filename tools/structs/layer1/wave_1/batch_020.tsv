@@ -32,10 +32,6 @@ method	0047c0c0	LoaderLoop	vf01 of IO::LoaderThread: waits on hEvent and TLS han
 method	004804a0	WorkerLoop	vf01 of Generic::WorkerThread: rotates counter at 0x1c, waits on handle from 0x20, runs work queue
 # --- redo pass (field_usage fix) ---
 struct	sr::SightCaster	0xc4	Havok::BaseRayCaster	base has no spec, size guessed 0x48 from its ctor; own fields start at 0x50 (ctor 0076e790 calls the base ctor, then stores its fields); fields 0x10 and 0x20 lie in the base range but are used by vf03; size is a minimum (last field 0xc0); ctor 0076e790 is filed as sr::SightCasterHitCollector::ctor_dtor and 0076e840 as hkRayHitCollector::ctor_dtor (both real_class SightCaster)
-field	sr::SightCaster	0x00	void*	vftable	SightCaster vftable; stored after the base ctor in 0076e790, 0076e840 and vf00
-field	sr::SightCaster	0x10	float[4]	field_10	vector A read in vf03 (interpolated with vector B); base range
-field	sr::SightCaster	0x20	float[4]	field_20	vector B read in vf03; base range
-field	sr::SightCaster	0x50	void*	hitCollector_vftable	vftable of the embedded hkRayHitCollector sub-object, stored in vf00
 field	sr::SightCaster	0x54	float	field_54	set to 1.0f in ctor 0076e790 and vf01
 field	sr::SightCaster	0x70	float	field_70	set to 1.0f in ctor and vf01; interpolation factor in vf03 and Math_SqrtScaled
 field	sr::SightCaster	0x74	int	field_74	set to -1 in ctor and vf01

@@ -36,8 +36,6 @@ field	gaia::gaiaThread	0x24	uint	field_24	review: re-added after base TriggeredT
 field	gaia::gaiaThread	0x2c	uint	field_2c	review: re-added after base TriggeredThread was cut to 0x20 (4-byte access, field_usage)
 
 struct	gaia::gaiaWorld	0x1b8	Havok::World	gaia world; Havok::World has no spec: base size guessed 0x128 from ctor (first own byte at 0x128 written after the Havok::World::ctor_dtor call; own ctor 00593cb0 writes 0x19c-0x1b4). Handle lookup at 0x9c (checked against g_HandleTable_check, a Handle) and 0x28/0x78/0xac are below the guessed base size, not listed; size is a minimum (last field 0x1b4)
-field	gaia::gaiaWorld	0x128	bool	field_128	zeroed in ctor; tested in 3 methods
-field	gaia::gaiaWorld	0x154	uint	field_154	read in one method
 field	gaia::gaiaWorld	0x19c	void*	field_19c	ctor stores result of an allocation call
 field	gaia::gaiaWorld	0x1a0	int	field_1a0	zeroed in ctor
 field	gaia::gaiaWorld	0x1a4	int	field_1a4	-1 in ctor

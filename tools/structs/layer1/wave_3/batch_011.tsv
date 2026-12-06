@@ -4,36 +4,23 @@
 # Several hidden ctors (JoinRequest, JoinResponse, LeaveRequest) also write a large sub-object region up to 0x22c..0x288 (NetworkAddress/UserIdentifier-named ctors). Those sizes are minimums covering the ctor writes; the ctors are misfiled so the ownership of that region is not proven.
 # Size is a minimum (last ctor-written offset), no allocation size visible.
 struct	Netlib::DyconetJoinRequestMessage	0x230	Netlib::DyconetMessengerMessage	base size 0x69 from wave_2; ctors 00646290 (UserIdentifier-named) and 00646580 (Moniker-named) store DyconetJoinRequestMessage vftable at 0x00; last write 0x22c; size is a minimum
+field	Netlib::DyconetJoinRequestMessage	0x78	Netlib::UserIdentifier	userIdentifier_78	embedded Netlib::UserIdentifier (real ctor stores its vftable at +0x78; review)
+field	Netlib::DyconetJoinRequestMessage	0xc8	Netlib::DyconetConnectionIdentifier	dyconetConnectionIdentifier_c8	embedded Netlib::DyconetConnectionIdentifier (real ctor stores its vftable at +0xc8; review)
+field	Netlib::DyconetJoinRequestMessage	0x124	Netlib::NetworkTrunkPortAddress	networkTrunkPortAddress_124	embedded Netlib::NetworkTrunkPortAddress (real ctor stores its vftable at +0x124; review)
+field	Netlib::DyconetJoinRequestMessage	0x168	Netlib::NetworkAddress	networkAddress_168	embedded Netlib::NetworkAddress (real ctor stores its vftable at +0x168; review)
+field	Netlib::DyconetJoinRequestMessage	0x1e0	Netlib::DyconetConnectionIdentifier	dyconetConnectionIdentifier_1e0	embedded Netlib::DyconetConnectionIdentifier (real ctor stores its vftable at +0x1e0; review)
 field	Netlib::DyconetJoinRequestMessage	0x70	short	field_70	2-byte copy from param_2+8 (00646580)
-field	Netlib::DyconetJoinRequestMessage	0x78	void*	field_78	vftable of embedded DyconetConnectionIdentifier sub-object
-field	Netlib::DyconetJoinRequestMessage	0x7c	byte[0x40]	field_7c	16-dword block copied from param_3 (00646580); byte 0x7c zeroed in 00646290
-field	Netlib::DyconetJoinRequestMessage	0xc0	uint	field_c0	0 or copied from param_3
-field	Netlib::DyconetJoinRequestMessage	0xc4	uint	field_c4	0x80000000 (unset) in ctors
-field	Netlib::DyconetJoinRequestMessage	0xcc	byte[0x40]	field_cc	16-dword block copied from param_4 (00646580); byte 0xcc zeroed in 00646290
-field	Netlib::DyconetJoinRequestMessage	0x110	uint	field_110	0 or copied from param_4
-field	Netlib::DyconetJoinRequestMessage	0x114	uint	field_114	0x80000000 (unset) in ctors
 field	Netlib::DyconetJoinRequestMessage	0x118	uint	field_118	2 in 00646290, copied from *param_5 in 00646580
 field	Netlib::DyconetJoinRequestMessage	0x11c	ushort	field_11c	zeroed in ctor
 field	Netlib::DyconetJoinRequestMessage	0x11e	ushort	field_11e	zeroed in ctor; self-pointer target at 0x120
 field	Netlib::DyconetJoinRequestMessage	0x120	void*	field_120	set to this+0x11e (self pointer)
-field	Netlib::DyconetJoinRequestMessage	0x124	void*	field_124	vftable of embedded NetworkTrunkPortAddress sub-object
-field	Netlib::DyconetJoinRequestMessage	0x128	byte	field_128	zeroed in ctor
-field	Netlib::DyconetJoinRequestMessage	0x168	void*	field_168	vftable of embedded NetworkAddress sub-object (00646290)
-field	Netlib::DyconetJoinRequestMessage	0x16c	byte	field_16c	zeroed in ctor (00646290)
-field	Netlib::DyconetJoinRequestMessage	0x1ac	byte	field_1ac	set to 1 in ctor (00646290)
-field	Netlib::DyconetJoinRequestMessage	0x1d4	uint	field_1d4	set to 4 in ctor (00646290)
-field	Netlib::DyconetJoinRequestMessage	0x1d8	uint	field_1d8	0x80000000 (unset) in ctor (00646290)
 field	Netlib::DyconetJoinRequestMessage	0x1dc	uint	field_1dc	copied from param_8 (00646580)
-field	Netlib::DyconetJoinRequestMessage	0x1e0	void*	field_1e0	vftable of embedded DyconetConnectionIdentifier sub-object
-field	Netlib::DyconetJoinRequestMessage	0x1e4	byte	field_1e4	zeroed in ctor
-field	Netlib::DyconetJoinRequestMessage	0x228	uint	field_228	0 or copied from *param_9+0x48 (00646580)
-field	Netlib::DyconetJoinRequestMessage	0x22c	uint	field_22c	0x80000000 (unset) or copied from param_9+0x4c (00646580)
 
 struct	Netlib::DyconetJoinResponseMessage	0x288	Netlib::DyconetMessengerMessage	base size 0x69 from wave_2; ctors 0063f550 (NetworkAddress-named) and 006444c0 (NetworkAddress-named, same body) store DyconetJoinResponseMessage vftable at 0x00; last write 0x284; size is a minimum
-field	Netlib::DyconetJoinResponseMessage	0x78	void*	field_78	vftable of embedded DyconetConnectionIdentifier sub-object
-field	Netlib::DyconetJoinResponseMessage	0x7c	byte	field_7c	zeroed in ctor
-field	Netlib::DyconetJoinResponseMessage	0xc0	uint	field_c0	zeroed in ctor
-field	Netlib::DyconetJoinResponseMessage	0xc4	uint	field_c4	0x80000000 (unset) in ctor
+field	Netlib::DyconetJoinResponseMessage	0x78	Netlib::DyconetConnectionIdentifier	dyconetConnectionIdentifier_78	embedded Netlib::DyconetConnectionIdentifier (real ctor stores its vftable at +0x78; review)
+field	Netlib::DyconetJoinResponseMessage	0x11c	Netlib::NetworkTrunkPortAddress	networkTrunkPortAddress_11c	embedded Netlib::NetworkTrunkPortAddress (real ctor stores its vftable at +0x11c; review)
+field	Netlib::DyconetJoinResponseMessage	0x160	Netlib::NetworkAddress	networkAddress_160	embedded Netlib::NetworkAddress (real ctor stores its vftable at +0x160; review)
+field	Netlib::DyconetJoinResponseMessage	0x1d8	Netlib::DyconetConnectionIdentifier	dyconetConnectionIdentifier_1d8	embedded Netlib::DyconetConnectionIdentifier (real ctor stores its vftable at +0x1d8; review)
 field	Netlib::DyconetJoinResponseMessage	0xc8	void*	field_c8	vftable of embedded DyconetConnectionIndex sub-object
 field	Netlib::DyconetJoinResponseMessage	0xcc	byte	field_cc	zeroed in ctor
 field	Netlib::DyconetJoinResponseMessage	0x10c	uint	field_10c	0x80000000 (unset) in ctor
@@ -41,17 +28,6 @@ field	Netlib::DyconetJoinResponseMessage	0x110	uint	field_110	set to 2 in ctor
 field	Netlib::DyconetJoinResponseMessage	0x114	ushort	field_114	zeroed in ctor
 field	Netlib::DyconetJoinResponseMessage	0x116	ushort	field_116	zeroed in ctor; self-pointer target at 0x118
 field	Netlib::DyconetJoinResponseMessage	0x118	void*	field_118	set to this+0x116 (self pointer)
-field	Netlib::DyconetJoinResponseMessage	0x11c	void*	field_11c	vftable of embedded NetworkTrunkPortAddress sub-object
-field	Netlib::DyconetJoinResponseMessage	0x120	byte	field_120	zeroed in ctor
-field	Netlib::DyconetJoinResponseMessage	0x160	void*	field_160	vftable (embedded sub-object)
-field	Netlib::DyconetJoinResponseMessage	0x164	byte	field_164	zeroed in ctor
-field	Netlib::DyconetJoinResponseMessage	0x1a4	byte	field_1a4	set to 1 in ctor
-field	Netlib::DyconetJoinResponseMessage	0x1cc	uint	field_1cc	set to 4 in ctor
-field	Netlib::DyconetJoinResponseMessage	0x1d0	uint	field_1d0	0x80000000 (unset) in ctor
-field	Netlib::DyconetJoinResponseMessage	0x1d8	void*	field_1d8	vftable of embedded DyconetConnectionIdentifier sub-object
-field	Netlib::DyconetJoinResponseMessage	0x1dc	byte	field_1dc	zeroed in ctor
-field	Netlib::DyconetJoinResponseMessage	0x220	uint	field_220	zeroed in ctor
-field	Netlib::DyconetJoinResponseMessage	0x224	uint	field_224	0x80000000 (unset) in ctor
 field	Netlib::DyconetJoinResponseMessage	0x228	void*	field_228	vftable of embedded DyconetConnectionIndex sub-object
 field	Netlib::DyconetJoinResponseMessage	0x22c	byte	field_22c	zeroed in ctor
 field	Netlib::DyconetJoinResponseMessage	0x26c	uint	field_26c	0x80000000 (unset) in ctor
@@ -62,41 +38,24 @@ field	Netlib::DyconetJoinResponseMessage	0x280	uint	field_280	zeroed in ctor
 field	Netlib::DyconetJoinResponseMessage	0x284	uint	field_284	0x80000000 (unset) in ctor
 
 struct	Netlib::DyconetKeepAliveMessage	0xd0	Netlib::DyconetMessengerMessage	base size 0x69 from wave_2; ctors 0063fc00 (Moniker-named, with params) and 00644c50 (DyconetConnectionIdentifier-named) store DyconetKeepAliveMessage vftable at 0x00; size is a minimum
+field	Netlib::DyconetKeepAliveMessage	0x78	Netlib::DyconetConnectionIdentifier	dyconetConnectionIdentifier_78	embedded Netlib::DyconetConnectionIdentifier (real ctor stores its vftable at +0x78; review)
 field	Netlib::DyconetKeepAliveMessage	0x70	short	field_70	2-byte copy from param_2+8 (0063fc00)
-field	Netlib::DyconetKeepAliveMessage	0x78	void*	field_78	vftable of embedded DyconetConnectionIdentifier sub-object
-field	Netlib::DyconetKeepAliveMessage	0x7c	byte[0x40]	field_7c	16-dword block copied from param_3 (0063fc00); byte 0x7c zeroed in 00644c50
-field	Netlib::DyconetKeepAliveMessage	0xc0	uint	field_c0	zeroed in ctor
-field	Netlib::DyconetKeepAliveMessage	0xc4	uint	field_c4	0x80000000 (unset) in ctor
 field	Netlib::DyconetKeepAliveMessage	0xc8	uint	field_c8	copied from param_4 (0063fc00); not written by 00644c50
 field	Netlib::DyconetKeepAliveMessage	0xcc	uint	field_cc	copied from param_5 (0063fc00)
 
 struct	Netlib::DyconetLeaveRequestMessage	0x180	Netlib::DyconetMessengerMessage	base size 0x69 from wave_2; ctors 0063efa0 (Moniker-named) and 00643b80 (NetworkAddress-named) store DyconetLeaveRequestMessage vftable at 0x00; size is a minimum (last write 0x17c)
+field	Netlib::DyconetLeaveRequestMessage	0x78	Netlib::DyconetConnectionIdentifier	dyconetConnectionIdentifier_78	embedded Netlib::DyconetConnectionIdentifier (real ctor stores its vftable at +0x78; review)
+field	Netlib::DyconetLeaveRequestMessage	0xc8	Netlib::NetworkTrunkPortAddress	networkTrunkPortAddress_c8	embedded Netlib::NetworkTrunkPortAddress (real ctor stores its vftable at +0xc8; review)
+field	Netlib::DyconetLeaveRequestMessage	0x10c	Netlib::NetworkAddress	networkAddress_10c	embedded Netlib::NetworkAddress (real ctor stores its vftable at +0x10c; review)
 field	Netlib::DyconetLeaveRequestMessage	0x70	short	field_70	2-byte copy from param_2+8 (0063efa0)
-field	Netlib::DyconetLeaveRequestMessage	0x78	void*	field_78	vftable of embedded DyconetConnectionIdentifier sub-object
-field	Netlib::DyconetLeaveRequestMessage	0x7c	byte[0x40]	field_7c	16-dword block copied from param_3 (0063efa0); byte 0x7c zeroed in 00643b80
-field	Netlib::DyconetLeaveRequestMessage	0xc0	uint	field_c0	zeroed in ctor
-field	Netlib::DyconetLeaveRequestMessage	0xc4	uint	field_c4	0x80000000 (unset) in ctor
-field	Netlib::DyconetLeaveRequestMessage	0xc8	void*	field_c8	embedded sub-object: ctor_dtor(this+200, param_4) in 0063efa0; vftable NetworkTrunkPortAddress in 00643b80
-field	Netlib::DyconetLeaveRequestMessage	0xcc	byte	field_cc	zeroed in ctor (00643b80)
-field	Netlib::DyconetLeaveRequestMessage	0x10c	void*	field_10c	vftable (embedded sub-object, 00643b80)
-field	Netlib::DyconetLeaveRequestMessage	0x110	byte	field_110	zeroed in ctor (00643b80)
-field	Netlib::DyconetLeaveRequestMessage	0x150	byte	field_150	set to 1 in ctor (00643b80)
-field	Netlib::DyconetLeaveRequestMessage	0x178	uint	field_178	set to 4 in ctor (00643b80)
-field	Netlib::DyconetLeaveRequestMessage	0x17c	uint	field_17c	0x80000000 (unset) in ctor (00643b80)
 
 struct	Netlib::DyconetLeaveResponseMessage	0xcc	Netlib::DyconetMessengerMessage	base size 0x69 from wave_2; ctors 0063f980 and 006447c0 (both DyconetConnectionIdentifier-named) store DyconetLeaveResponseMessage vftable at 0x00; size is a minimum
-field	Netlib::DyconetLeaveResponseMessage	0x78	void*	field_78	vftable of embedded DyconetConnectionIdentifier sub-object
-field	Netlib::DyconetLeaveResponseMessage	0x7c	byte	field_7c	zeroed in ctor
-field	Netlib::DyconetLeaveResponseMessage	0xc0	uint	field_c0	zeroed in ctor
-field	Netlib::DyconetLeaveResponseMessage	0xc4	uint	field_c4	0x80000000 (unset) in ctor
+field	Netlib::DyconetLeaveResponseMessage	0x78	Netlib::DyconetConnectionIdentifier	dyconetConnectionIdentifier_78	embedded Netlib::DyconetConnectionIdentifier (real ctor stores its vftable at +0x78; review)
 field	Netlib::DyconetLeaveResponseMessage	0xc8	uint	field_c8	0x80000000 (unset) in ctor
 
 struct	Netlib::DyconetRequestBootMessage	0xcc	Netlib::DyconetMessengerMessage	base size 0x69 from wave_2; ctors 0063f340 (Moniker-named) and 00644050 (DyconetConnectionIdentifier-named) store DyconetRequestBootMessage vftable at 0x00; size is a minimum
+field	Netlib::DyconetRequestBootMessage	0x78	Netlib::DyconetConnectionIdentifier	dyconetConnectionIdentifier_78	embedded Netlib::DyconetConnectionIdentifier (real ctor stores its vftable at +0x78; review)
 field	Netlib::DyconetRequestBootMessage	0x70	short	field_70	2-byte copy from param_2+8 (0063f340)
-field	Netlib::DyconetRequestBootMessage	0x78	void*	field_78	vftable of embedded DyconetConnectionIdentifier sub-object
-field	Netlib::DyconetRequestBootMessage	0x7c	byte[0x40]	field_7c	16-dword block copied from param_3 (0063f340); byte 0x7c zeroed in 00644050
-field	Netlib::DyconetRequestBootMessage	0xc0	uint	field_c0	zeroed in ctor
-field	Netlib::DyconetRequestBootMessage	0xc4	uint	field_c4	0x80000000 (unset) in ctor
 field	Netlib::DyconetRequestBootMessage	0xc8	uint	field_c8	copied from *param_4 (0063f340) or set to 5 (00644050)
 
 struct	Netlib::DyconetTimeSyncRequestMessage	0x72	Netlib::DyconetMessengerMessage	base size 0x69 from wave_2; ctor 0063f4b0 (PortAddress-named) stores DyconetTimeSyncRequestMessage vftable at 0x00; its 8-byte copy at 0x68 overlaps base field_68 (not re-listed); size is a minimum

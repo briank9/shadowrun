@@ -109,19 +109,10 @@ field	Connect::DisplayStringTable	0x10	int	field_10	zeroed in ctor; nonzero mean
 field	Connect::DisplayStringTable	0x14	void*	field_14	buffer, freed in dtor (passed to vfunc +0x1c with length 0x18*2)
 field	Connect::DisplayStringTable	0x18	int	count_18	element count (used as count*2 in a buffer call)
 # --- redo pass (field_usage fix) ---
-struct	Adept::Player	0x12c	Connect::Node	base size 0xc (Connect::Node spec); ctor 0050f070 (ctor_index real_class Adept::Player, filed as Netlib::UserIdentifier::ctor_dtor) stores Adept::Player vftable at 0x00 and an Adept::PlayerIdentifier vftable at 0x10 (second base, its spec size 0x304 is not applied here); dtor 0050eb30; size is a minimum (last field 0x128)
-field	Adept::Player	0x10	void*	vftable_10	Adept::PlayerIdentifier vftable stored in ctor (2nd base)
-field	Adept::Player	0x14	byte	field_14	zeroed in ctor
-field	Adept::Player	0x58	int	field_58	zeroed in ctor
-field	Adept::Player	0x5c	uint	field_5c	0x80000000 in ctor
-field	Adept::Player	0x60	void*	embedded_60	embedded object, vftable stored at 0x60 in ctor
-field	Adept::Player	0x64	byte	field_64	zeroed in ctor
-field	Adept::Player	0xa8	int	field_a8	zeroed in ctor
-field	Adept::Player	0xac	uint	field_ac	0x80000000 in ctor
-field	Adept::Player	0xb0	void*	embedded_b0	embedded DyconetConnectionIdentifier, vftable stored at 0xb0 in ctor
-field	Adept::Player	0xb4	byte	field_b4	zeroed in ctor
-field	Adept::Player	0xf8	int	field_f8	zeroed in ctor
-field	Adept::Player	0xfc	uint	field_fc	0x80000000 in ctor
+struct	Adept::Player	0x12c	Connect::Node	review (Claude): no second base - 0x10/0x60/0xb0 are three embedded 0x50-byte identifier objects (vftable, char[0x40] name, nonce). base size 0xc (Connect::Node spec); ctor 0050f070 (ctor_index real_class Adept::Player, filed as Netlib::UserIdentifier::ctor_dtor) stores Adept::Player vftable at 0x00 and an Adept::PlayerIdentifier vftable at 0x10 (second base, its spec size 0x304 is not applied here); dtor 0050eb30; size is a minimum (last field 0x128)
+field	Adept::Player	0x10	Netlib::UserIdentifier	id_10	ctor 0050f070 stores Adept::PlayerIdentifier::vftable here, but the object is 0x50 bytes with the UserIdentifier layout (name +4, nonce +0x48) - vftables likely folded by /OPT:ICF; NOT a second base
+field	Adept::Player	0x60	Netlib::UserIdentifier	userId_60	ctor 0050f070 stores UserIdentifier::vftable
+field	Adept::Player	0xb0	Netlib::DyconetConnectionIdentifier	connId_b0	ctor 0050f070 stores DyconetConnectionIdentifier::vftable
 field	Adept::Player	0x100	int	field_100	4 in ctor
 field	Adept::Player	0x104	byte	field_104	returned / assigned by two methods
 field	Adept::Player	0x105	byte	field_105	returned / assigned by two methods
