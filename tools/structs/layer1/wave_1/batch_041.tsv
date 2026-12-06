@@ -2,24 +2,30 @@
 # Only offsets >= 0x10 are listed. Offsets 0x0c/0x0e that the ctors write (ushort ids, vector pointer) fall inside the base range and are not listed.
 # Sizes are minimums (largest proven offset + access size) unless marked exact.
 struct	sr::BipedResurrectionChange	0x20	sr::StateOfTheWorldChange	size is a minimum (largest offset 0x1c); base 0x0c vector is the base's own field
+field	sr::BipedResurrectionChange	0xc	void*	field_c	review: own field (base StateOfTheWorldChange cut to 0x0c), 4-byte access
 field	sr::BipedResurrectionChange	0x10	int	field_10	element count of the base vector at 0x0c (ctor copies it from param)
 field	sr::BipedResurrectionChange	0x14	ushort	field_14	copied from param_2+4 in ctor
 field	sr::BipedResurrectionChange	0x18	int	field_18	read in 3 methods
 field	sr::BipedResurrectionChange	0x1c	int	field_1c	read in 3 methods
 
 struct	sr::BipedSlaveChange	0x20	sr::StateOfTheWorldChange	size is a minimum (largest offset 0x1c); ctor writes ushort ids at 0x0c/0x0e (base range, not listed)
+field	sr::BipedSlaveChange	0xc	ushort	field_c	review: own field (base StateOfTheWorldChange cut to 0x0c), 2-byte access
+field	sr::BipedSlaveChange	0xe	ushort	field_e	review: own field (base StateOfTheWorldChange cut to 0x0c), 2-byte access
 field	sr::BipedSlaveChange	0x10	int	field_10	0 if param_3 < 9, else 1 (ctor)
 field	sr::BipedSlaveChange	0x14	uint	field_14	(param_5 == 0) in ctor
 field	sr::BipedSlaveChange	0x18	uint	field_18	param_3 when param_3 < 9 (ctor)
 field	sr::BipedSlaveChange	0x1c	uint	field_1c	param_3 when param_3 >= 9 (ctor)
 
 struct	sr::BipedWeaponChange	0x1c	sr::StateOfTheWorldChange	size is a minimum (largest offset 0x18); ctor writes ushort ids at 0x0c/0x0e (base range, not listed)
+field	sr::BipedWeaponChange	0xc	ushort	field_c	review: own field (base StateOfTheWorldChange cut to 0x0c), 2-byte access
+field	sr::BipedWeaponChange	0xe	ushort	field_e	review: own field (base StateOfTheWorldChange cut to 0x0c), 2-byte access
 field	sr::BipedWeaponChange	0x10	byte	field_10	param_4 in the 4-arg ctor, unset in the 2-arg ctor
 field	sr::BipedWeaponChange	0x11	byte	field_11	1 in the 4-arg ctor, 0 in the 2-arg ctor
 field	sr::BipedWeaponChange	0x14	uint	field_14	return of Handle_QueryOrdinal in ctor
 field	sr::BipedWeaponChange	0x18	uint	field_18	return of Wrap_GetOrdinal5020Value in ctor
 
 struct	sr::EntityAddedChange	0x3a	sr::StateOfTheWorldChange	size is a minimum (largest offset 0x38 ushort); ctor copies entity data (0xb4..0xbc, quaternion from matrix at 0x90); 0x0c is base range
+field	sr::EntityAddedChange	0xc	uint	field_c	review: own field (base StateOfTheWorldChange cut to 0x0c), 4-byte access
 field	sr::EntityAddedChange	0x10	float	field_10	copied from entity +0xb8 (dword copy)
 field	sr::EntityAddedChange	0x14	float	field_14	copied from entity +0xbc (dword copy)
 field	sr::EntityAddedChange	0x20	float	field_20	quaternion component from Matrix3x3_ToQuaternion
@@ -31,17 +37,22 @@ field	sr::EntityAddedChange	0x34	uint	field_34	zeroed in ctor, then param_2+0x24
 field	sr::EntityAddedChange	0x38	ushort	field_38	entity id from param_2+4 (logged as %d)
 
 struct	sr::EntityAlignmentChange	0x14	sr::StateOfTheWorldChange	size is a minimum; ctor writes ushort entity id at 0x0c (base range, not listed)
+field	sr::EntityAlignmentChange	0xc	ushort	field_c	review: own field (base StateOfTheWorldChange cut to 0x0c), 2-byte access
 field	sr::EntityAlignmentChange	0x10	uint	field_10	param_3 from ctor (alignment value applied in vf04)
 
 struct	sr::EntityRemovedChange	0x10	sr::StateOfTheWorldChange	no own fields past base; ctor writes ushort entity id at 0x0c (base range, not listed)
+field	sr::EntityRemovedChange	0xc	ushort	field_c	review: own field (base StateOfTheWorldChange cut to 0x0c), 2-byte access
 
 struct	sr::MinionSealChange	0x20	sr::StateOfTheWorldChange	size is a minimum (largest offset 0x1c); ctor writes ushort ids at 0x0c/0x0e (base range, not listed)
+field	sr::MinionSealChange	0xc	ushort	field_c	review: own field (base StateOfTheWorldChange cut to 0x0c), 2-byte access
+field	sr::MinionSealChange	0xe	ushort	field_e	review: own field (base StateOfTheWorldChange cut to 0x0c), 2-byte access
 field	sr::MinionSealChange	0x10	ushort	field_10	copied from param_3+4 in ctor (logged %d)
 field	sr::MinionSealChange	0x14	uint	field_14	copied from param_5[0] in ctor
 field	sr::MinionSealChange	0x18	uint	field_18	copied from param_5[1] in ctor
 field	sr::MinionSealChange	0x1c	uint	field_1c	copied from param_5[2] in ctor
 
 struct	sr::ObjectGroupIDChange	0x14	sr::StateOfTheWorldChange	size is a minimum; ctor writes ushort id at 0x0c (base range, not listed)
+field	sr::ObjectGroupIDChange	0xc	ushort	field_c	review: own field (base StateOfTheWorldChange cut to 0x0c), 2-byte access
 field	sr::ObjectGroupIDChange	0x10	uint	field_10	param_3 from ctor (group id, logged in Apply)
 
 struct	sr::PlayerAbandonedChange	0x60	sr::StateOfTheWorldChange	size is a minimum; ctor (named Adept::PlayerIdentifier::ctor_dtor at 0x00948dd0, stores this vftable) writes 0x10 object with vftable, 0x58/0x5c; vf02 reads U64 at 0x10

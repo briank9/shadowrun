@@ -8,7 +8,7 @@ struct	Adept::Network	0x05	-	singleton (global DAT_01278c34 holds this); size is
 field	Adept::Network	0x00	void*	vftable
 field	Adept::Network	0x04	byte	field_04	zeroed in ctor
 
-struct	Adept::OrderForm	0x54	-	ctor 00bc84f0 sets vftable; subclass OrderFormWithPlacement overrides vftable in its ctor; size is a minimum (last field 0x50)
+struct	Adept::OrderForm	0x20	-	review (Claude): own ctor 00bc84f0 writes up to 0x1c -> 0x20. The 0x20-0x50 block (12 floats = 3x4 placement matrix + ptr) belongs to OrderFormWithPlacement; OrderFormMeleeDamage uses 0x20-0x2c differently.
 field	Adept::OrderForm	0x00	void*	vftable
 field	Adept::OrderForm	0x08	uint	field_08	copied from param_2[0] (simple ctor: global DAT_01277b08)
 field	Adept::OrderForm	0x0c	uint	field_0c	copied from param_2[1] (simple ctor: global DAT_01277b0c)
@@ -16,19 +16,6 @@ field	Adept::OrderForm	0x10	uint	field_10	ctor param_3 (zeroed in simple ctor)
 field	Adept::OrderForm	0x14	uint	field_14	ctor param_4 (zeroed in simple ctor)
 field	Adept::OrderForm	0x18	uint	field_18	ctor param_7 (zeroed in simple ctor)
 field	Adept::OrderForm	0x1c	uint	field_1c	ctor param_8 (zeroed in simple ctor)
-field	Adept::OrderForm	0x20	float	field_20	12-float matrix copied from param_5 (default block: 1.0 at 0x20, 0x30, 0x40)
-field	Adept::OrderForm	0x24	float	field_24	matrix element
-field	Adept::OrderForm	0x28	float	field_28	matrix element
-field	Adept::OrderForm	0x2c	float	field_2c	matrix element
-field	Adept::OrderForm	0x30	float	field_30	matrix element (1.0 in default block)
-field	Adept::OrderForm	0x34	float	field_34	matrix element
-field	Adept::OrderForm	0x38	float	field_38	matrix element
-field	Adept::OrderForm	0x3c	float	field_3c	matrix element
-field	Adept::OrderForm	0x40	float	field_40	matrix element (1.0 in default block)
-field	Adept::OrderForm	0x44	float	field_44	matrix element
-field	Adept::OrderForm	0x48	float	field_48	matrix element
-field	Adept::OrderForm	0x4c	float	field_4c	matrix element
-field	Adept::OrderForm	0x50	void*	field_50	param_6 object: byte flag set to 1 at +0, back-pointer to this at +4
 
 struct	Adept::ReceiverMessage	0x10	-	exact size: vf00 allocates 0x10 (Mem_AllocWithTlsHeap) and copies this+4, +8, +c into it
 field	Adept::ReceiverMessage	0x00	void*	vftable

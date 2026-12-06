@@ -55,12 +55,15 @@ field	sr::BipedBleedOutChange	0x22	byte	field_22	ctor param_3; read in vf02/vf04
 field	sr::BipedBleedOutChange	0x23	byte	field_23	ctor param_4; read in vf02/vf04
 field	sr::BipedBleedOutChange	0x24	int	field_24	ctor param_9; read in vf02
 struct	sr::BipedInventoryChange	0x24	sr::StateOfTheWorldChange	base SPEC size 0x10. CONFLICT: ctor writes ushort at 0x0c, which the base spec names ptr_0c (void*, freed in dtor); unresolved. ctor sets base byte 0x04 = 1
+field	sr::BipedInventoryChange	0xc	ushort	field_c	review: own field (base StateOfTheWorldChange cut to 0x0c), 2-byte access
 field	sr::BipedInventoryChange	0x10	int	field_10	ctor: 1 if param_3 >= 9, else 0
 field	sr::BipedInventoryChange	0x14	uint	field_14	ctor: (param_4 == 0); tested != 0 in one method
 field	sr::BipedInventoryChange	0x18	uint	field_18	ctor: param_3 when param_3 < 9
 field	sr::BipedInventoryChange	0x1c	uint	field_1c	ctor: param_3 when param_3 >= 9
 field	sr::BipedInventoryChange	0x20	int	field_20	ctor param_5
 struct	sr::BipedProjectileChange	0x33	sr::StateOfTheWorldChange	size is a minimum (last field 0x32). Two ctors with different layouts (A: 0x18..0x2c from params, 0x31 = param_3; B: 0x10/0x14/0x30/0x32=1). Same CONFLICT as BipedInventoryChange at 0x0c/0x0e ushorts
+field	sr::BipedProjectileChange	0xc	ushort	field_c	review: own field (base StateOfTheWorldChange cut to 0x0c), 2-byte access
+field	sr::BipedProjectileChange	0xe	ushort	field_e	review: own field (base StateOfTheWorldChange cut to 0x0c), 2-byte access
 field	sr::BipedProjectileChange	0x10	int	field_10	ctor B param_4; projectileType (Wrap_WriteBits32 "projectileType")
 field	sr::BipedProjectileChange	0x14	byte	field_14	ctor B param_5
 field	sr::BipedProjectileChange	0x18	float	field_18	ctor A param_4 / ctor B global; read as degrees (*57.2958)

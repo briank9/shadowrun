@@ -43,6 +43,8 @@ field	sr::PlayerSpectatorChange	0x10	byte[8]	key_10	64-bit value, List_FindByKey
 field	sr::PlayerSpectatorChange	0x60	byte	is_spectator	passed to vfunc +0xfc and %d in logs
 
 struct	sr::WeaponAmmoChange	0x20	sr::StateOfTheWorldChange	size is a minimum (last field 0x1c int); base-range bytes 0x0c (flag) and 0x0e (ushort) not listed, see header conflict
+field	sr::WeaponAmmoChange	0xc	byte	field_c	review: own field (base StateOfTheWorldChange cut to 0x0c), 1-byte access
+field	sr::WeaponAmmoChange	0xe	ushort	field_e	review: own field (base StateOfTheWorldChange cut to 0x0c), 2-byte access
 field	sr::WeaponAmmoChange	0x10	ushort	field_10	copied from param ushort (+4) in ctor; read as 16 bits in Encode
 field	sr::WeaponAmmoChange	0x12	bool	field_12	1 in ctor 1, 0 in ctor 2; selects branch in Encode/Decode
 field	sr::WeaponAmmoChange	0x14	int	field_14	set from param_4 in ctor 1; sign-extended 32-bit in Decode

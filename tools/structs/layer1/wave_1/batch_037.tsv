@@ -20,71 +20,17 @@ struct	PixelStorm::Function	0x1c	PixelStorm::Pixy	base Pixy SPEC 0x08 (low confi
 field	PixelStorm::Function	0x08	int	field_08	count 0..4; nonzero gates the slot loop in dtor; serialized as 4 bytes
 field	PixelStorm::Function	0x0c	void*[4]	field_0c	4 object slots 0x0c-0x1b; dtor calls vfunc 0x10 on each until null
 
-struct	PixelStorm::HexTubeRenderer	0xa3	PixelStorm::TubeRenderer	base TubeRenderer SPEC 0x04 (clamped, low confidence); size is a minimum; layout shared by all tube renderers
-field	PixelStorm::HexTubeRenderer	0x51	byte	field_51	read in vf01 (config-guarded)
-field	PixelStorm::HexTubeRenderer	0x52	byte	field_52	read in vf01
-field	PixelStorm::HexTubeRenderer	0x8a	byte	field_8a	read in vf01
-field	PixelStorm::HexTubeRenderer	0x90	uint	field_90	used in vf14
-field	PixelStorm::HexTubeRenderer	0x94	uint	field_94	used in vf14
-field	PixelStorm::HexTubeRenderer	0x98	uint	field_98	used in vf14
-field	PixelStorm::HexTubeRenderer	0x9c	uint	field_9c	used in vf14
-field	PixelStorm::HexTubeRenderer	0xa1	byte	field_a1	used in vf14
-field	PixelStorm::HexTubeRenderer	0xa2	byte	field_a2	used in vf14
+struct	PixelStorm::HexTubeRenderer	0xa3	PixelStorm::TubeRenderer	no own fields: every offset it uses is in the TubeRenderer layout (0x51-0xa2, moved there by review)
 
-struct	PixelStorm::PentaTubeRenderer	0xa3	PixelStorm::TubeRenderer	base TubeRenderer SPEC 0x04 (clamped, low confidence); size is a minimum; layout shared by all tube renderers
-field	PixelStorm::PentaTubeRenderer	0x51	byte	field_51	read in vf01 (config-guarded)
-field	PixelStorm::PentaTubeRenderer	0x52	byte	field_52	read in vf01
-field	PixelStorm::PentaTubeRenderer	0x8a	byte	field_8a	read in vf01
-field	PixelStorm::PentaTubeRenderer	0x90	uint	field_90	used in vf14
-field	PixelStorm::PentaTubeRenderer	0x94	uint	field_94	used in vf14
-field	PixelStorm::PentaTubeRenderer	0x98	uint	field_98	used in vf14
-field	PixelStorm::PentaTubeRenderer	0x9c	uint	field_9c	used in vf14
-field	PixelStorm::PentaTubeRenderer	0xa1	byte	field_a1	used in vf14
-field	PixelStorm::PentaTubeRenderer	0xa2	byte	field_a2	used in vf14
+struct	PixelStorm::PentaTubeRenderer	0xa3	PixelStorm::TubeRenderer	no own fields: every offset it uses is in the TubeRenderer layout (0x51-0xa2, moved there by review)
 
-struct	PixelStorm::RibbonCrossRenderer	0xa3	PixelStorm::TubeRenderer	base TubeRenderer SPEC 0x04 (clamped, low confidence); size is a minimum; layout shared by all tube renderers
-field	PixelStorm::RibbonCrossRenderer	0x51	byte	field_51	read in vf01 (config-guarded)
-field	PixelStorm::RibbonCrossRenderer	0x52	byte	field_52	read in vf01
-field	PixelStorm::RibbonCrossRenderer	0x8a	byte	field_8a	read in vf01
-field	PixelStorm::RibbonCrossRenderer	0x90	uint	field_90	used in vf14
-field	PixelStorm::RibbonCrossRenderer	0x94	uint	field_94	used in vf14
-field	PixelStorm::RibbonCrossRenderer	0x98	uint	field_98	used in vf14
-field	PixelStorm::RibbonCrossRenderer	0x9c	uint	field_9c	used in vf14
-field	PixelStorm::RibbonCrossRenderer	0xa1	byte	field_a1	used in vf14
-field	PixelStorm::RibbonCrossRenderer	0xa2	byte	field_a2	used in vf14
+struct	PixelStorm::RibbonCrossRenderer	0xa3	PixelStorm::TubeRenderer	no own fields: every offset it uses is in the TubeRenderer layout (0x51-0xa2, moved there by review)
 
-struct	PixelStorm::RibbonRenderer	0xa3	PixelStorm::TubeRenderer	base TubeRenderer SPEC 0x04 (clamped, low confidence); size is a minimum; layout shared by all tube renderers
-field	PixelStorm::RibbonRenderer	0x51	byte	field_51	read in vf01 (config-guarded)
-field	PixelStorm::RibbonRenderer	0x52	byte	field_52	read in vf01
-field	PixelStorm::RibbonRenderer	0x8a	byte	field_8a	read in vf01
-field	PixelStorm::RibbonRenderer	0x90	uint	field_90	used in vf14
-field	PixelStorm::RibbonRenderer	0x94	uint	field_94	used in vf14
-field	PixelStorm::RibbonRenderer	0x98	uint	field_98	used in vf14
-field	PixelStorm::RibbonRenderer	0x9c	uint	field_9c	used in vf14
-field	PixelStorm::RibbonRenderer	0xa1	byte	field_a1	used in vf14
-field	PixelStorm::RibbonRenderer	0xa2	byte	field_a2	used in vf14
+struct	PixelStorm::RibbonRenderer	0xa3	PixelStorm::TubeRenderer	no own fields: every offset it uses is in the TubeRenderer layout (0x51-0xa2, moved there by review)
 
-struct	PixelStorm::SquareTubeRenderer	0xa3	PixelStorm::TubeRenderer	base TubeRenderer SPEC 0x04 (clamped, low confidence); size is a minimum; layout shared by all tube renderers
-field	PixelStorm::SquareTubeRenderer	0x51	byte	field_51	read in vf01 (config-guarded)
-field	PixelStorm::SquareTubeRenderer	0x52	byte	field_52	read in vf01
-field	PixelStorm::SquareTubeRenderer	0x8a	byte	field_8a	read in vf01
-field	PixelStorm::SquareTubeRenderer	0x90	uint	field_90	used in vf14
-field	PixelStorm::SquareTubeRenderer	0x94	uint	field_94	used in vf14
-field	PixelStorm::SquareTubeRenderer	0x98	uint	field_98	used in vf14
-field	PixelStorm::SquareTubeRenderer	0x9c	uint	field_9c	used in vf14
-field	PixelStorm::SquareTubeRenderer	0xa1	byte	field_a1	used in vf14
-field	PixelStorm::SquareTubeRenderer	0xa2	byte	field_a2	used in vf14
+struct	PixelStorm::SquareTubeRenderer	0xa3	PixelStorm::TubeRenderer	no own fields: every offset it uses is in the TubeRenderer layout (0x51-0xa2, moved there by review)
 
-struct	PixelStorm::TriTubeRenderer	0xa3	PixelStorm::TubeRenderer	base TubeRenderer SPEC 0x04 (clamped, low confidence); size is a minimum; layout shared by all tube renderers
-field	PixelStorm::TriTubeRenderer	0x51	byte	field_51	read in vf01 (config-guarded)
-field	PixelStorm::TriTubeRenderer	0x52	byte	field_52	read in vf01
-field	PixelStorm::TriTubeRenderer	0x8a	byte	field_8a	read in vf01
-field	PixelStorm::TriTubeRenderer	0x90	uint	field_90	used in vf14
-field	PixelStorm::TriTubeRenderer	0x94	uint	field_94	used in vf14
-field	PixelStorm::TriTubeRenderer	0x98	uint	field_98	used in vf14
-field	PixelStorm::TriTubeRenderer	0x9c	uint	field_9c	used in vf14
-field	PixelStorm::TriTubeRenderer	0xa1	byte	field_a1	used in vf14
-field	PixelStorm::TriTubeRenderer	0xa2	byte	field_a2	used in vf14
+struct	PixelStorm::TriTubeRenderer	0xa3	PixelStorm::TubeRenderer	no own fields: every offset it uses is in the TubeRenderer layout (0x51-0xa2, moved there by review)
 
 struct	TnT::UploadManagerBase	0xb8	TnT::IUploadManager	base IUploadManager SPEC 0xa4 (size is a minimum); ctor-set fields at 0x08-0x6c and strings at 0x18/0x34/0x50 lie inside the base range and are not listed
 field	TnT::UploadManagerBase	0xa4	uint	field_a4	zeroed in ctor; written from DVar3 in vf07/vf08

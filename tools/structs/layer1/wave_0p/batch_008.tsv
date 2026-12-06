@@ -2,4 +2,13 @@
 # Derived: HexTubeRenderer, PentaTubeRenderer, RibbonCrossRenderer, RibbonRenderer, SquareTubeRenderer, TriTubeRenderer
 # No ctor for TubeRenderer or any derived class is in the decompile (registration only). Dtors (vf00) store their own vftable at 0x00 and call no base dtor.
 # Lowest offset the derived classes touch themselves: byte 0x51 (vf01, guarded by config), then 0x52, 0x8a, 0xa1, 0xa2.
-struct	PixelStorm::TubeRenderer	0x04	-	SIZE CLAMPED to vftable only (was unsure: phantom base; size is a LOW-CONFIDENCE guess = lowest derived-owned offset 0x51 (no ctor found). No base fields proven.)
+struct	PixelStorm::TubeRenderer	0xa3	-	review (Claude): all 6 subclasses are exactly 0xa3 and share the 0x51-0xa2 fields -> the layout belongs here; 0x04-0x50 unknown (phantom base, no ctor)
+field	PixelStorm::TubeRenderer	0x51	byte	field_51	moved from subclasses (used by 6/6): read in vf01 (config-guarded)
+field	PixelStorm::TubeRenderer	0x52	byte	field_52	moved from subclasses (used by 6/6): read in vf01
+field	PixelStorm::TubeRenderer	0x8a	byte	field_8a	moved from subclasses (used by 6/6): read in vf01
+field	PixelStorm::TubeRenderer	0x90	uint	field_90	moved from subclasses (used by 6/6): used in vf14
+field	PixelStorm::TubeRenderer	0x94	uint	field_94	moved from subclasses (used by 6/6): used in vf14
+field	PixelStorm::TubeRenderer	0x98	uint	field_98	moved from subclasses (used by 6/6): used in vf14
+field	PixelStorm::TubeRenderer	0x9c	uint	field_9c	moved from subclasses (used by 6/6): used in vf14
+field	PixelStorm::TubeRenderer	0xa1	byte	field_a1	moved from subclasses (used by 6/6): used in vf14
+field	PixelStorm::TubeRenderer	0xa2	byte	field_a2	moved from subclasses (used by 6/6): used in vf14

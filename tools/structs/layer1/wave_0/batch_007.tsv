@@ -44,11 +44,10 @@ field	sr::ClimbableContact	0x00	void*	vftable	stored in vf00
 
 
 
-struct	sr::StateOfTheWorldChange	0x10	-	no base; vftable stored at 0 in ctor; ctor shares a 2nd ctor that stores BipedResurrectionChange::vftable first (derived class exists); exact size unknown
+struct	sr::StateOfTheWorldChange	0xc	-	review (Claude): base ctor 00938e00 writes up to 0x08 -> 0x0c. 0x0c is subclass-owned (11 subclasses use it as byte/ushort/uint/freed ptr); old ptr_0c came from BipedResurrectionChange dtor 0093a880 filed under this name.
 field	sr::StateOfTheWorldChange	0x00	void*	vftable	stored in ctor
 field	sr::StateOfTheWorldChange	0x04	byte	field_04	zeroed in ctor
 field	sr::StateOfTheWorldChange	0x08	int	id_08	unique id from global counter DAT_0195a208 (incremented in ctor)
-field	sr::StateOfTheWorldChange	0x0c	void*	ptr_0c	freed in dtor (Mem_FreeOrRelease)
 
 struct	sr::XUICommand	0x88	-	no base; vftable stored at 0 in ctor (XUIAlertCommand::vftable stored by a copy-ctor, so XUICommand is a base of XUIAlertCommand); size is a minimum (largest offset 0x84)
 field	sr::XUICommand	0x00	void*	vftable	stored in ctor

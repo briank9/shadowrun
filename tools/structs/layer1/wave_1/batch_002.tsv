@@ -30,9 +30,26 @@ field	gaia::CSoundArea	0x08	void*	entries_08	array of 4-byte entries, allocated 
 field	gaia::CSoundArea	0x0c	int	entry_count_0c	2 after ctor allocation; compared with 2 and 3 in methods
 
 
-struct	Adept::OrderFormWithPlacement	0x54	Adept::OrderForm	no own fields found; only vf00 (vftable override in ctor)
+struct	Adept::OrderFormWithPlacement	0x54	Adept::OrderForm	review (Claude): owns the 0x20-0x50 placement block (moved from OrderForm)
+field	Adept::OrderFormWithPlacement	0x20	float	field_20	12-float matrix copied from param_5 (default block: 1.0 at 0x20, 0x30, 0x40) (moved from OrderForm by review)
+field	Adept::OrderFormWithPlacement	0x24	float	field_24	matrix element (moved from OrderForm by review)
+field	Adept::OrderFormWithPlacement	0x28	float	field_28	matrix element (moved from OrderForm by review)
+field	Adept::OrderFormWithPlacement	0x2c	float	field_2c	matrix element (moved from OrderForm by review)
+field	Adept::OrderFormWithPlacement	0x30	float	field_30	matrix element (1.0 in default block) (moved from OrderForm by review)
+field	Adept::OrderFormWithPlacement	0x34	float	field_34	matrix element (moved from OrderForm by review)
+field	Adept::OrderFormWithPlacement	0x38	float	field_38	matrix element (moved from OrderForm by review)
+field	Adept::OrderFormWithPlacement	0x3c	float	field_3c	matrix element (moved from OrderForm by review)
+field	Adept::OrderFormWithPlacement	0x40	float	field_40	matrix element (1.0 in default block) (moved from OrderForm by review)
+field	Adept::OrderFormWithPlacement	0x44	float	field_44	matrix element (moved from OrderForm by review)
+field	Adept::OrderFormWithPlacement	0x48	float	field_48	matrix element (moved from OrderForm by review)
+field	Adept::OrderFormWithPlacement	0x4c	float	field_4c	matrix element (moved from OrderForm by review)
+field	Adept::OrderFormWithPlacement	0x50	void*	field_50	param_6 object: byte flag set to 1 at +0, back-pointer to this at +4 (moved from OrderForm by review)
 
-struct	sr::OrderFormMeleeDamage	0x54	Adept::OrderForm	no own fields listed: ctor writes 0x18, 0x20, 0x24, 0x28 (byte), 0x2c inside the OrderForm range, which the OrderForm spec calls matrix/param fields; conflict not resolved here
+struct	sr::OrderFormMeleeDamage	0x30	Adept::OrderForm	review (Claude): own fields 0x20-0x2c from ctor 007b0b40 (base OrderForm is 0x20)
+field	sr::OrderFormMeleeDamage	0x20	uint	field_20	ctor 007b0b40: 0 or *(param_2+4)
+field	sr::OrderFormMeleeDamage	0x24	uint	field_24	ctor 007b0b40: 0 or *(param_3+4)
+field	sr::OrderFormMeleeDamage	0x28	byte	field_28	ctor 007b0b40: param_4 (byte)
+field	sr::OrderFormMeleeDamage	0x2c	uint	field_2c	ctor 007b0b40: param_5
 
 struct	sr::srPortal	0x164	Adept::Portal	base Portal 0x130 (phantom); size is a minimum (last field 0x160)
 field	sr::srPortal	0x130	uint	field_130	zeroed in ctor
