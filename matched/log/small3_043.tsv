@@ -1,0 +1,20 @@
+0062ed30	100.0	25	2	default	stdcall wrapper: *p=0; BitStream_ReadBitsChecked(p,3); callee is a direct stdcall (not dllimport)
+0062ed50	100.0	1	1	default	same family, N=4
+0062ed70	100.0	2	1	default	same family, N=5
+0062ed90	100.0	1	1	default	same family, N=6
+0062edb0	100.0	2	1	default	same family, N=7
+0062edd0	100.0	1	1	default	same family, N=8
+0062ee50	100.0	1	1	default	same family, N=12
+0062ee90	100.0	2	1	default	same family, N=14
+0062eed0	100.0	0	1	default	same family, N=16
+00632250	100.0	2	1	default	lazy singleton: if (g_127a0ec==0) init(); return &g
+0065d210	100.0	1	1	default	BitReader::SetPosition (thiscall, stdcall arg) f31|=(v>f18); if(f31==0) f14=v
+00667f10	100.0	2	2	default	Obj::IsIdle; written as if (a!=0 || b!=0) return false; return true; (separate ifs gave sete)
+0066a6f0	100.0	1	1	default	Netlib::GameDataPipe::SetData (thiscall, 2 stdcall-style args, ret 8)
+0067b450	100.0	1	1	default	vf02: passes this+0x68 and 0 to a member call on a global's subobject
+00688e4d	0.0	0	0	n/a	catch-block fragment inside a parent function (ebp frame); not standalone, not attempted
+0069b9c0	100.0	1	1	default	Obj::ClearFlags1F1: three byte stores of 0
+006eb040	100.0	1	1	default	Vec_CopyXZ: __stdcall with 8 args (ret 0x20), x87 fld/fstp copies
+006eb060	100.0	1	1	default	PixelStorm::Seeker::vf10: stdcall, *out = 1.0f constant (value itself not checked), return true
+00704cd0	100.0	1	1	default	Obj::FreeField0x10Ptr: if (f10) Mem_FreeOrRelease(f10, g)
+00711ce0	38.1	2	7	default	Wrap_ForwardIfEnabled: original keeps the global in ecx for the test; every variant (int/pointer/volatile/unsigned/local copy/!g) emits cmp [mem],0 instead

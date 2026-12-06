@@ -1,159 +1,125 @@
-// STATUS: 15.1% prologue (EH frame, cookie, aligned frame) and the two Build blocks are close; still differ: stack layout of the float locals, this in edi vs esi, the Guard vptr store (virtual dtor needed for the EH frame), and the handle-table loops (known LTCG xor/cmp pattern).
-// sr::srMissionExtraction::vf1B, 1177 bytes. Final draft (v5). FLAGS: default.
-struct Obj {
-  virtual void s0();
-  virtual void s1();
-  virtual void s2();
-  virtual void s3();
-  virtual void s4();
-  virtual void s5();
-  virtual void s6(int a);
-  virtual void s7();
-  virtual void s8();
-  char pad_4[0x14];
-  Obj* f18;
-  void* f1c;
-  char pad_20[0x58];
-  int f78;
-  char pad_7c[8];
-  int f84;
+// STATUS: 99.2% only register rotation in the first block's color/done/owner stores and two stack-slot choices in the second block (new temp 0x2c vs 0x28, vtable spill 0x18 vs 0x38) differ
+// sr::srMissionExtraction::vf1B(team): for the given team and for the other team, when the team's extraction
+// object is gone, no order is pending and the team id pair is set, creates an OrderFormsrEvent at the team's
+// extraction point; then clears the handles whose objects reached state 6.
+struct Vec3 { float x, y, z; };
+struct __declspec(align(16)) Mat34 { float r[9]; Vec3 pos; };
+struct Pair {
+  int a, b;
+  bool operator==(const Pair& o) const { return a == o.a && b == o.b; }
 };
+extern Pair g_NoTeam;                              // 0x1277b08
+extern float g_Zero;                               // 0xf1b18c
+extern float g_One;                                // 0xf1b190
+struct Color { int v; Color(int c); };             // 0x4e8df0
 
-struct HEntry {
-  Obj* obj;
-  unsigned int check;
-};
+struct IdTable { int GetValue(int, int, int, int, int, int, int, int); };   // 0x4eb140
+struct Game { char pad_0[0x9c]; IdTable ids; };
+extern Game* g_Game;                               // 0x12790c4
+
+namespace sr { struct srMissionCTF; }
+void __cdecl CTF_OrderCallback();                  // 0x7fc340
+void __cdecl Extraction_EventDone();               // 0x8b4700
 
 struct OrderFormsrEvent {
-  Obj* ctor_dtor(void* a, int* b, int c, int d, float* e, int f, int g, void* h);
+  virtual void v0(); virtual void v1();
+  virtual void Post();
+  virtual void v3(); virtual void v4(); virtual void v5();
+  virtual void SetId(int id);
+  char pad_4[0x14];
+  sr::srMissionCTF* owner;                         // +0x18
+  void (__cdecl* done)();                          // +0x1c
+  char pad_20[0x64];
+  int color;                                       // +0x84
+  char pad_88[0x78];
+  OrderFormsrEvent(Pair* team, const int& kind, int n, int a, Mat34* m, int b, int c, void (__cdecl* cb)());  // 0x7f9f50
+  static void* operator new(unsigned size);        // 0x71e280
+  static void operator delete(void* p);
 };
 
-struct IdTableX {
-  Obj* GetValue_Dup(int a, int b, int c, int d, int e, int f, int g, int h);
+struct Target {
+  char pad_0[0x78];
+  int state;                                       // +0x78
+  void Notify();                                   // 0x6a4cf0
+};
+struct HandleEntry { Target* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];
+
+__forceinline Target* ResolveH(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  Target* o = q->obj; unsigned t = q->tag;
+  volatile HandleEntry e;
+  e.obj = o;
+  unsigned hh = h;
+  e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
+
+struct HRef {
+  unsigned h;
+  Target* Get();                                   // 0x8798e0
 };
 
-struct SlotX { int GetValueIfValid(); };
-struct ModeX { void Mode5(); };
-struct TmpX { void SetHandle(int v); };
-
-struct Guard {
-  int state;
-  virtual ~Guard() {}
-};
-
-extern "C" void* operator_new_100(unsigned int n);
-extern void Obj_ClearMatchingSlots();
-extern void Entity_CloneFromTemplate();
-extern char* g_IdMgr;
-extern int DAT_01277b08;
-extern int DAT_01277b0c;
-extern float g_f0;
-extern float g_f1;
-extern HEntry g_HandleTable[];
-
+namespace sr {
 struct srMissionExtraction {
-  void vf1B(unsigned int* param_2);
+  char pad_0[0x200];
+  Pair team[2];                                    // +0x200
+  Pair team2[2];                                   // +0x210
+  char pad_220[0x10];
+  HRef obj[2];                                     // +0x230
+  unsigned obj2[2];                                // +0x238
+  unsigned misc[2];                                // +0x240
+  OrderFormsrEvent* order[2];                      // +0x248
+  OrderFormsrEvent* order2[2];                     // +0x250
+  char pad_258[8];
+  Vec3 point[2];                                   // +0x260
+  void vf1B(unsigned* which);
 };
 
 // FUNCTION: 008b4b30
-void srMissionExtraction::vf1B(unsigned int* param_2) {
-  unsigned int i = *param_2;
-  char* self = (char*)this;
-  Guard g;
-  __declspec(align(16)) float m1[12];
-  __declspec(align(16)) float m2[12];
-  int local98[2];
-  int local90[2];
-  if (i <= 1) {
-    if (((SlotX*)(self + 4 * i + 0x230))->GetValueIfValid() == 0 &&
-        *(int*)(self + 4 * i + 0x248) == 0 &&
-        (*(int*)(self + 8 * i + 0x200) != DAT_01277b08 ||
-         *(int*)(self + 8 * i + 0x204) != DAT_01277b0c)) {
-      float z0 = g_f0;
-      float o1 = g_f1;
-      float* v = (float*)(self + 12 * i + 0x260);
-      m1[0] = z0; m1[1] = z0; m1[2] = z0; m1[4] = z0; m1[5] = z0; m1[6] = z0;
-      m1[8] = v[0];
-      m1[9] = v[1];
-      float vz = v[2];
-      m1[0] = o1; m1[4] = o1; m1[8] = o1;
-      m1[11] = vz;
-      void* raw = operator_new_100(0x100);
-      g.state = 0;
-      int* piVar4;
-      if (raw == 0) {
-        piVar4 = 0;
-      } else {
-        local98[0] = 3;
-        piVar4 = (int*)((OrderFormsrEvent*)raw)->ctor_dtor(self + 8 * i + 0x200, local98, 3, 0, m1, 0, 0, (void*)Entity_CloneFromTemplate);
-      }
-      int uVar7 = 0;
-      *(int**)(self + 4 * i + 0x248) = piVar4;
-      g.state = -1;
-      Obj* v2 = ((IdTableX*)(g_IdMgr + 0x9c))->GetValue_Dup(0, 0, 0, 0, 0, 0, 1, 0);
-      Obj* o = *(Obj**)(self + 4 * i + 0x248);
-      o->s6(0);
-      TmpX t;
-      t.SetHandle(0xfe);
-      o->f84 = uVar7;
-      o->f1c = (void*)Obj_ClearMatchingSlots;
-      o->f18 = (Obj*)this;
-      o->s2();
-    }
+void srMissionExtraction::vf1B(unsigned* which) {
+  unsigned i = *which;
+  if (i > 1) return;
+  if (obj[i].Get() == 0 && order[i] == 0 && !(team[i] == g_NoTeam)) {
+    Mat34 m;
+    m.r[0] = g_One;  m.r[1] = g_Zero; m.r[2] = g_Zero;
+    m.r[3] = g_Zero; m.r[4] = g_One;  m.r[5] = g_Zero;
+    m.r[6] = g_Zero; m.r[7] = g_Zero; m.r[8] = g_One;
+    Vec3* pt = &point[i];
+    m.pos.x = pt->x; m.pos.y = pt->y; m.pos.z = pt->z;
+    order[i] = new OrderFormsrEvent(&team[i], 3, 3, 0, &m, 0, 0, CTF_OrderCallback);
+    order[i]->SetId(g_Game->ids.GetValue(0, 0, 0, 0, 0, 0, 1, 0));
+    Color c(0xfe);
+    order[i]->color = c.v;
+    order[i]->done = Extraction_EventDone;
+    order[i]->owner = (sr::srMissionCTF*)this;
+    order[i]->Post();
   }
-  if (((SlotX*)(self + 4 * (0x8f - i)))->GetValueIfValid() == 0 &&
-      *(int*)(self + 4 * (0x95 - i)) == 0 &&
-      (*(int*)(self + 8 * (0x43 - i)) != DAT_01277b08 ||
-       *(int*)(self + 8 * (0x43 - i) + 4) != DAT_01277b0c)) {
-    float z0 = g_f0;
-    float o1 = g_f1;
-    float* v = (float*)(self - 12 * i + 0x26c);
-    m2[0] = z0; m2[1] = z0; m2[2] = z0; m2[4] = z0; m2[5] = z0; m2[6] = z0;
-    m2[8] = v[0];
-    m2[9] = v[1];
-    float vz = v[2];
-    m2[0] = o1; m2[4] = o1; m2[8] = o1;
-    m2[11] = vz;
-    void* raw = operator_new_100(0x100);
-    g.state = 1;
-    int* piVar6;
-    if (raw == 0) {
-      piVar6 = 0;
-    } else {
-      local90[0] = 3;
-      piVar6 = (int*)((OrderFormsrEvent*)raw)->ctor_dtor(self + 8 * (0x43 - i), local90, 3, 0, m2, 0, 0, (void*)Entity_CloneFromTemplate);
-    }
-    *(int**)(self + 4 * (0x95 - i)) = piVar6;
-    g.state = -1;
-    Obj* v2 = ((IdTableX*)(g_IdMgr + 0x9c))->GetValue_Dup(0, 0, 0, 0, 0, 0, 1, 0);
-    Obj* o = *(Obj**)(self + 4 * (0x95 - i));
-    o->s6(0);
-    TmpX t;
-    t.SetHandle(0xfe);
-    o->f84 = (int)piVar6;
-    o->f1c = (void*)Obj_ClearMatchingSlots;
-    o->f18 = (Obj*)this;
-    o->s2();
+  if (((HRef*)&obj2[1 - i])->Get() == 0 && order2[1 - i] == 0 && !(team2[1 - i] == g_NoTeam)) {
+    Mat34 m;
+    m.r[0] = g_One;  m.r[1] = g_Zero; m.r[2] = g_Zero;
+    m.r[3] = g_Zero; m.r[4] = g_One;  m.r[5] = g_Zero;
+    m.r[6] = g_Zero; m.r[7] = g_Zero; m.r[8] = g_One;
+    Vec3* pt = &point[1 - i];
+    m.pos.x = pt->x; m.pos.y = pt->y; m.pos.z = pt->z;
+    order2[1 - i] = new OrderFormsrEvent(&team2[1 - i], 3, 3, 0, &m, 0, 0, CTF_OrderCallback);
+    order2[1 - i]->SetId(g_Game->ids.GetValue(0, 0, 0, 0, 0, 0, 1, 0));
+    Color c(0xfe);
+    order2[1 - i]->color = c.v;
+    order2[1 - i]->done = Extraction_EventDone;
+    order2[1 - i]->owner = (sr::srMissionCTF*)this;
+    order2[1 - i]->Post();
   }
-  int* p = (int*)(self + 0x240);
-  for (int k = 2; k != 0; --k) {
-    HEntry e = g_HandleTable[(*p) & 0xffff];
-    if (e.check == (unsigned int)*p && e.obj != 0 && e.obj->f78 == 6) {
-      ((ModeX*)e.obj)->Mode5();
-      *p = 0;
-    }
-    p = p + 1;
+  for (int k = 0; k < 2; k++) {
+    Target* t = ResolveH(&g_HandleTable[misc[k] & 0xffff], misc[k]);
+    if (t != 0 && t->state == 6) { t->Notify(); misc[k] = 0; }
   }
-  int* q = (int*)(self + 0x234 - 4 * i);
-  HEntry e2 = g_HandleTable[(*q) & 0xffff];
-  if (e2.check == (unsigned int)*q && e2.obj != 0 && e2.obj->f78 == 6) {
-    ((ModeX*)e2.obj)->Mode5();
-    *q = 0;
-  }
-  int* r = (int*)(self + 0x238 + 4 * i);
-  HEntry e3 = g_HandleTable[(*r) & 0xffff];
-  if (e3.check == (unsigned int)*r && e3.obj != 0 && e3.obj->f78 == 6) {
-    ((ModeX*)e3.obj)->Mode5();
-    *r = 0;
-  }
+  Target* t = ResolveH(&g_HandleTable[obj[1 - i].h & 0xffff], obj[1 - i].h);
+  if (t != 0 && t->state == 6) { t->Notify(); obj[1 - i].h = 0; }
+  t = ResolveH(&g_HandleTable[obj2[i] & 0xffff], obj2[i]);
+  if (t != 0 && t->state == 6) { t->Notify(); obj2[i] = 0; }
+}
 }

@@ -1,0 +1,20 @@
+00b85844	100.0	19	3	/O1 /Gy	stdcall global compare-and-clear
+00b8ca4d	100.0	14	2	/O1 /Gy	switch 1/3/5 selects field 78 vs 7c
+00b8ca62	100.0	4	1	/O1 /Gy	same as A with field_7c default
+00b8cb6a	100.0	13	1	/O1 /Gy	thiscall two out ptrs, ret 8
+00b8cc40	100.0	1	1	/O1 /Gy	same shape as cb6a (offsets 10/14)
+00b8fc23	100.0	14	1	/O1 /Gy	thunk-like forward of two floats to stdcall callee
+00b97136	100.0	1	1	/O1 /Gy	predecrement refcount, free at zero
+00b99ade	100.0	8	1	/O1 /Gy	qsort(data,count,4,&cmp) thiscall wrapper
+00b9fbc3	100.0	7	1	/O1 /Gy	stdcall, forwards pair[0],pair[1]
+00bb219f	100.0	13	1	/O1 /Gy	calls stdcall init on two globals, no add esp
+00ba2931	47.6	14	3	/O1 /Oy- /Gy	x87 st0 pass-through to CRT _CIsqrt; push ebp frame only with Oy-, arg pushed instead of st0
+00408f20	100.0	1	1	/O1 /Gy	QPF/QPC stdcall imports on this and this+8
+0041f170	100.0	2	2	/O2 /Gy	call then store eax to +4, zero +8 (O1 folded the zero store early; O2 matched)
+00422fb0	100.0	1	1	/O2 /Gy	base ctor call then vtable store via extern + byte flag
+00427720	100.0	3	3	/O2 /Gy	stdcall free-if-nonnull, needs int param and /O2 (O1 kept a stack reload)
+0042c620	100.0	1	1	/O2 /Gy	thiscall predicate then tail-ish call to State_TryAdvanceToLoading
+00441c90	100.0	2	2	/O2 /Gy	thiscall void dtor, vtable extern store, stdcall free
+004532c0	100.0	1	1	/O2 /Gy	thiscall: EnterCriticalSection(this) then InterlockedIncrement(this+0x18), dllimport
+004547a0	100.0	1	1	/O2 /Gy	cdecl wcscpy_s(dst,0x18,src) dllimport
+0047f110	100.0	1	1	/O2 /Gy	DecodePointer(global) then optional cdecl call with 0

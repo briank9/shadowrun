@@ -1,0 +1,20 @@
+00711d20	100.0	8	2	default	forwards 2 args to cdecl helper with const 8
+00711da0	100.0	7	1	default	same with const 3
+0074bfd0	100.0	7	1	default	two field tests, returns 0/1
+00752710	100.0	7	1	default	stdcall, ret 8, ecx unused; if this, add to +0x478
+00752730	100.0	7	1	default	same as vf1F at +0x47c
+00797dd0	100.0	7	1	default	thiscall float store into array at +0x14
+007fd830	100.0	7	1	default	float return scale*field, x87 fld/fstp
+00885ac0	100.0	7	3	default	stdcall; int local then 8-bit compare (byte-load form did not match)
+00887930	100.0	4	4	default	stdcall; arg passed in ecx to thiscall helper via reinterpret_cast; branch: call is fall-through
+0089a930	100.0	7	1	default	thiscall bool store, global ptr +0xa8 compare
+008b8620	100.0	7	1	default	stdcall null-check then virtual call slot 0x53 (thiscall fn ptr)
+009787a0	100.0	7	1	default	thiscall, clears 3 bytes
+00984eb0	100.0	7	1	default	thiscall, arg1 used as this for callee; matched first try
+00af2f90	100.0	7	1	default	cdecl 3 args, thiscall reset helper call, returns arg+0x40
+00b73d70	100.0	9	2	/O1 /Gy	thiscall, two stdcall frees of +4/+8 (default flags gave register copies)
+00b768b6	100.0	9	2	/O1 /Gy	thiscall, free +8 then and-to-0 both fields (/O1 and [x],0)
+00b80f56	100.0	9	3	/O1 /Gy	TlsGetValue; (0<v) via unsigned zero local; plain != 0 gave neg/sbb/neg
+00b830aa	100.0	8	2	/O1 /Oy- /Gy	stdcall 4 args, push ebp frame, tail-forwards to Dispatch_ByIndex4Way
+00b84861	100.0	10	1	/O1 /Gy	stdcall, forwards (a,0xff,b) to 3-arg stdcall helper
+00b85746	100.0	9	2	/O1 /Gy	stdcall (ret 4), Table lookup then *p != 0 (int return)

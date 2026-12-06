@@ -1,0 +1,3 @@
+00807ad0	100.0	29	1	default	Version::Convert thiscall on local in dead arg slot
+0082d190	100.0	24	1	default	1-byte struct by value, &param passed to two virtual calls
+00839f80	100.0	27	2	default	VS2005 sort_heap: pop_heap with redundant 1<n check + _Pop_heap_0 layers

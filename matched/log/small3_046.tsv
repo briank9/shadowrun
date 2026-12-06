@@ -1,0 +1,20 @@
+004892e0	100.0	9	2	default	IO::Request::vf01; thiscall, vtable slot 0 called with arg 1 (seconds = batch average, not per function)
+004907b0	100.0	9	1	default	w_CloseHandle; CloseHandle dllimport stdcall
+00497c10	100.0	9	1	default	w_CloseHandle; same, stores -1
+004a9580	100.0	9	2	default	AnimBlender::vf0E; fldz early return, tail jmp through vtable slot 14
+004ab550	86.4	9	14	/O2 /Oy- /Gy /EHsc	ArrayElemPtr_Stride4; frame and this spill match, original loads arg before reloading this (order not matched)
+004da3d0	100.0	9	1	default	w_VirtualFree; cdecl wrapper of stdcall import
+004eac50	100.0	9	1	default	Lock_ReleaseWithCounter; InterlockedDecrement and LeaveCriticalSection imports
+005293e0	90.9	9	4	default	Obj_CallVirtualChain98Then_B4; last vtable call uses eax, original uses edx
+005308f0	100.0	9	2	default	Obj_VirtualCall0c; stdcall virtual call with args (arg, this), returns this
+005313e0	100.0	9	1	default	Rasterizer::vf52; stdcall virtual slot 0x12c with (sub, arg)
+00531410	100.0	9	1	default	Rasterizer::vf54; same pattern slot 0xbc
+00531430	100.0	9	1	default	Rasterizer::vf55; same pattern slot 0xc0
+00531fd0	100.0	9	1	default	Rasterizer::vf00; __stdcall free function reading a global table, returns idx > 0
+00531ff0	100.0	9	1	default	Rasterizer::vf1D; vtable slot 0x44 with four zero args
+005a7710	100.0	9	1	default	gaia::Squad::vf80; ternary on byte at 0x281
+005a7730	100.0	9	1	default	gaia::Squad::vf81; same shape, other offsets
+005b8260	100.0	9	1	default	gaia::MissCineCoreAI::vf4D; sub-object call then tail jump
+005bdd70	100.0	9	1	default	Wrap_ObjSetPendingValueFlag; float arg forwarded to sub-object call
+005cd3b0	100.0	9	2	default	Class_CopyStampIfDirty; conditional double copy from global
+005f4b60	100.0	9	1	default	Obj_SetFlagFromValue; copies int from pointer arg and sets flag byte

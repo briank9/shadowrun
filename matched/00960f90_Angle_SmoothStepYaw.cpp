@@ -1,4 +1,4 @@
-// STATUS: 9.4% - prologue handle lookups and the angle wrap are close; the sign helpers keep -0.0 and eps math in float (subss) where this compiles to double, and the clamp tail is not aligned
+// STATUS: 16.2% - handle lookups now via the volatile Resolve helper; the sign helpers keep -0.0 and eps math in float (subss) where this compiles to double, and the clamp tail is not aligned
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 
 struct Ent {
@@ -7,6 +7,19 @@ struct Ent {
 };
 
 extern int g_HandleTable[];
+struct HEnt { int obj; unsigned tag; };
+__forceinline int ResolveH(HEnt* p, unsigned h) {
+  volatile HEnt* q = p;
+  int o = q->obj; unsigned t = q->tag;
+  volatile HEnt e;
+  e.obj = o;
+  unsigned hh = h;
+  e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
 extern float g_eps;
 extern float g_clampLoA;
 extern float g_clampHiA;
@@ -51,20 +64,10 @@ void Obj::Angle_SmoothStepYaw(float param_1, float param_2) {
   } else if (-3.1415927 > dd) {
     fVar5 = (float)((double)fVar5 - 6.2831855);
   }
-  unsigned int uVar2 = h620 & 0xffff;
-  int iVar4 = g_HandleTable[uVar2 * 2];
   fVar5 = (float)((double)f3d4 - (double)fVar5);
   param_1 = (float)((double)param_1 * (double)param_2);
-  int chk = g_HandleTable[uVar2 * 2 + 1];
-  if (chk != h620) {
-    iVar4 = 0;
-  }
-  uVar2 = h624 & 0xffff;
-  int iVar3 = g_HandleTable[uVar2 * 2];
-  chk = g_HandleTable[uVar2 * 2 + 1];
-  if (chk != h624) {
-    iVar3 = 0;
-  }
+  int iVar4 = ResolveH((HEnt*)&g_HandleTable[(h620 & 0xffff) * 2], h620);
+  int iVar3 = ResolveH((HEnt*)&g_HandleTable[(h624 & 0xffff) * 2], h624);
   if (*(float*)(iVar4 + 0x50) == 1.0f) {
     float fVar1 = f6f0;
     f700 = (float)((double)fVar5 + (double)f700);

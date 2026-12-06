@@ -5,7 +5,7 @@
 
 ![progress](docs/progress.svg)
 
-`░░░░░░░░░░░░░░░░░░░░` **0.72%** of game code bytes (2,406 / 25,923 functions = 9.28%) byte-identical with VS2005. 16 more within 90-99.9%.  
+`░░░░░░░░░░░░░░░░░░░░` **0.96%** of game code bytes (2,542 / 25,923 functions = 9.81%) byte-identical with VS2005. 19 more within 90-99.9%.  
 Game code = all functions except the Havok and Wwise libraries and compiler-generated exception funclets. Updated by `python3 -I tools/match/progress.py`. **[Full dashboard](docs/PROGRESS.md)** (history, areas, who is working on what).
 <!-- PROGRESS:END -->
 

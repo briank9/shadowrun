@@ -1,0 +1,8 @@
+// STATUS: MATCH
+void __stdcall BitStream_ReadBitsChecked(unsigned int* p, int n);
+// FUNCTION: 0062eed0
+void __stdcall Obj_ZeroAndInitDword(unsigned int* p)
+{
+    *p = 0;
+    BitStream_ReadBitsChecked(p, 16);
+}

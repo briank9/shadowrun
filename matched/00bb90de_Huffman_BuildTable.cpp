@@ -1,4 +1,4 @@
-// STATUS: MATCH (all three)
+// STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
 // zlib 1.1.4 inftrees.c (huft_build is `local` = static; the game's LTCG passes its 7th arg m in eax)
 typedef unsigned char Byte;
@@ -205,7 +205,7 @@ static int huft_build(uIntf* b, uInt n, uInt s, const uIntf* d, const uIntf* e, 
   return y != 0 && g != 1 ? Z_BUF_ERROR : Z_OK;
 }
 
-// FUNCTION: 00bb945d
+// (also in this TU: 00bb945d, see its own file)
 int inflate_trees_bits(uIntf* c, uIntf* bb, inflate_huft** tb, inflate_huft* hp, z_streamp z)
 {
   int r;
@@ -227,7 +227,7 @@ int inflate_trees_bits(uIntf* c, uIntf* bb, inflate_huft** tb, inflate_huft* hp,
   return r;
 }
 
-// FUNCTION: 00bb94d6
+// (also in this TU: 00bb94d6, see its own file)
 int inflate_trees_dynamic(uInt nl, uInt nd, uIntf* c, uIntf* bl, uIntf* bd, inflate_huft** tl, inflate_huft** td,
                           inflate_huft* hp, z_streamp z)
 {

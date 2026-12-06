@@ -1,0 +1,15 @@
+// STATUS: MATCH
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
+
+struct CSHolder {
+  char* cs_0;
+  void Lock_ReleaseWithCounter();
+};
+
+// FUNCTION: 004eac50
+void CSHolder::Lock_ReleaseWithCounter() {
+  char* cs = cs_0;
+  InterlockedDecrement((long*)(cs + 0x18));
+  LeaveCriticalSection(cs);
+}

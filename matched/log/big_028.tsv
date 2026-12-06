@@ -1,0 +1,3 @@
+0083cbe0	100.0	130	6	default	vf01(Stream*,int key,Rec*): BinTable temp in dead p3 slot, base(s, Find(key,g), r)
+00887230	100.0	30	1	default	ctor: base(a), CritSec member (Init/Delete CS), ObjArray member w/ dtor, body DestroyObjects(); /GS EH cookie came for free
+008c5ce0	100.0	17	1	default	bool vf26(float): float arg forwarded to virtual via fld/fstp [esp]

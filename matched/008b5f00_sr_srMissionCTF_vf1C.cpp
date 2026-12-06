@@ -1,82 +1,95 @@
-// STATUS: 7.4% body not built: the handle-table entry copy (mov [esp+x], ecx + xor-zero compares) is the known link-time pattern; the frame and the big flag-check structure are not matched yet
-// FUNCTION: 008b5f00
-struct HandleEntry { void* obj; unsigned int check; };
-extern HandleEntry g_HandleTable[];
-extern int DAT_01277b08;
-extern int DAT_01277b0c;
-extern int DAT_01106d90;
-extern int DAT_012790c4;
-extern int DAT_011e86d8;
-extern float DAT_00f1b18c;
-extern float DAT_00f1b190;
-void* Alloc_0x100(unsigned int);
-int IdTable_GetValue_Dup(int, int, int, int, int, int, int, int);
-void Class_VCallDC_Mode5();
-void Slots_UpdateOnRemove();
-
-struct Holder {
-  void* p;
-  void SetHandle(int h);
+// STATUS: MATCH
+// sr::srMissionCTF::vf1C: when the flag object (+0x220) is gone, no order event is pending and the team id pair is
+// set, creates an OrderFormsrEvent at the flag spawn position and registers it; then clears the +0x218 / +0x21c
+// handles whose objects reached state 6 (after notifying them).
+struct Vec3 { float x, y, z; };
+struct __declspec(align(16)) Mat34 { float r[9]; Vec3 pos; };
+struct Pair {
+  int a, b;
+  bool operator==(const Pair& o) const { return a == o.a && b == o.b; }
 };
+extern Pair g_NoTeam;                              // 0x1277b08
+extern float g_Zero;                               // 0xf1b18c
+extern float g_One;                                // 0xf1b190
+struct Color { int v; Color(int c); };             // 0x4e8df0
+
+struct IdTable { int GetValue(int, int, int, int, int, int, int, int); };   // 0x4eb140
+struct Game { char pad_0[0x9c]; IdTable ids; };
+extern Game* g_Game;                               // 0x12790c4
+
+namespace sr { struct srMissionCTF; }
+void __cdecl CTF_OrderCallback();                  // 0x7fc340
+void __cdecl CTF_EventDone();                      // 0x8b5970
 
 struct OrderFormsrEvent {
-  virtual ~OrderFormsrEvent();
-  OrderFormsrEvent* ctor_dtor(float*, int, int, int, int, int, int, int);
+  virtual void v0(); virtual void v1();
+  virtual void Post();
+  virtual void v3(); virtual void v4(); virtual void v5();
+  virtual void SetId(int id);
+  char pad_4[0x14];
+  sr::srMissionCTF* owner;                         // +0x18
+  void (__cdecl* done)();                          // +0x1c
+  char pad_20[0x64];
+  int color;                                       // +0x84
+  char pad_88[0x78];
+  OrderFormsrEvent(Pair* team, const int& kind, int n, int a, Mat34* m, int b, int c, void (__cdecl* cb)());  // 0x7f9f50
+  static void* operator new(unsigned size);        // 0x71e280
+  static void operator delete(void* p);
 };
 
+struct Target {
+  char pad_0[0x78];
+  int state;                                       // +0x78
+  void Notify();                                   // 0x6a4cf0
+};
+struct HandleEntry { Target* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];
+
+__forceinline Target* ResolveH(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  Target* o = q->obj; unsigned t = q->tag;
+  volatile HandleEntry e;
+  e.obj = o;
+  unsigned hh = h;
+  e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
+
+namespace sr {
 struct srMissionCTF {
   char pad_0[0x210];
-  int field_210;
-  int field_214;
-  int field_218;
-  int field_21c;
-  int field_220;
+  Pair team;                                       // +0x210
+  unsigned h218;
+  unsigned h21c;
+  unsigned h220;
   char pad_224[0x8];
-  void* field_22c;
-  float field_230;
-  float field_234;
-  float field_238;
-  void vf1C();
+  OrderFormsrEvent* order;                         // +0x22c
+  Vec3 spawn;                                      // +0x230
+  void vf1C(int unused);
 };
 
 // FUNCTION: 008b5f00
-void srMissionCTF::vf1C() {
-  float v[12];
-  int local_60[2];
-  HandleEntry* e;
-  unsigned int uVar2 = (unsigned int)((unsigned short)this->field_220);
-  e = &g_HandleTable[uVar2];
-  int obj = (int)e->obj;
-  unsigned int chk = e->check;
-  if ((((chk != (unsigned int)this->field_220) || (obj == 0)) && (this->field_22c == 0)) &&
-      (this->field_210 != DAT_01277b08 || this->field_214 != DAT_01277b0c)) {
-    v[0] = DAT_00f1b18c; v[1] = DAT_00f1b18c; v[2] = DAT_00f1b18c;
-    v[4] = DAT_00f1b18c; v[5] = DAT_00f1b18c; v[6] = DAT_00f1b18c;
-    v[8] = this->field_230; v[9] = this->field_234;
-    v[11] = this->field_238;
-    v[0] = DAT_00f1b190; v[4] = DAT_00f1b190; v[8] = DAT_00f1b190;
-    local_60[0] = 3;
-    void* mem = Alloc_0x100(0x100);
-    OrderFormsrEvent* ev = 0;
-    if (mem != 0) {
-      ev = ((OrderFormsrEvent*)mem)->ctor_dtor(v, 0, 0, 0, 0, 0, 0, 0);
-    }
-    this->field_22c = ev;
-    Holder h;
-    h.p = ev;
-    int r = IdTable_GetValue_Dup(0, 0, 0, 0, 0, 0, 1, 0);
-    (void)r;
+void srMissionCTF::vf1C(int unused) {
+  if (ResolveH(&g_HandleTable[h220 & 0xffff], h220) == 0 && order == 0 && !(team == g_NoTeam)) {
+    Mat34 m;
+    m.r[0] = g_One;  m.r[1] = g_Zero; m.r[2] = g_Zero;
+    m.r[3] = g_Zero; m.r[4] = g_One;  m.r[5] = g_Zero;
+    m.r[6] = g_Zero; m.r[7] = g_Zero; m.r[8] = g_One;
+    m.pos.x = spawn.x; m.pos.y = spawn.y; m.pos.z = spawn.z;
+    order = new OrderFormsrEvent(&team, 3, 3, 0, &m, 0, 0, CTF_OrderCallback);
+    order->SetId(g_Game->ids.GetValue(0, 0, 0, 0, 0, 0, 1, 0));
+    Color c(0xfe);
+    order->color = c.v;
+    order->done = CTF_EventDone;
+    order->owner = this;
+    order->Post();
   }
-  uVar2 = (unsigned int)((unsigned short)this->field_218);
-  e = &g_HandleTable[uVar2];
-  if (e->check == (unsigned int)this->field_218 && e->obj != 0 && *(int*)((char*)e->obj + 0x78) == 6) {
-    Class_VCallDC_Mode5();
-    this->field_218 = 0;
-  }
-  uVar2 = (unsigned int)((unsigned short)this->field_21c);
-  e = &g_HandleTable[uVar2];
-  if (e->check == (unsigned int)this->field_21c && e->obj != 0 && *(int*)((char*)e->obj + 0x78) == 6) {
-    Class_VCallDC_Mode5();
-    this->field_21c = 0;
-  }
+  Target* t = ResolveH(&g_HandleTable[h218 & 0xffff], h218);
+  if (t != 0 && t->state == 6) { t->Notify(); h218 = 0; }
+  t = ResolveH(&g_HandleTable[h21c & 0xffff], h21c);
+  if (t != 0 && t->state == 6) { t->Notify(); h21c = 0; }
+}
 }

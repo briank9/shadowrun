@@ -1,7 +1,21 @@
-// STATUS: 11.8% prologue handle-chain copy (known unmatchable link-time pattern); float matrix block and loop order differ
+// STATUS: 13.7% both handle lookups now match (volatile Resolve helper, globals for 0/1); frame 0x84 vs 0x94, the float matrix block and loop order differ
 // Object (this): handle chain at +0xd8 -> handle; resolved object has float matrix at +0xc0..+0xec,
 // count at +0x23c, entry array at +0x260 (0x30 bytes each). Writes a column-major 3x4 matrix to param_1.
-extern int g_HandleTable[];   // 8-byte entries: [i*2] = object pointer, [i*2+1] = check value
+extern int g_HandleTable[];
+extern float g_Zero;   // 0xf1b18c
+extern float g_One;    // 0xf1b190
+struct HEnt { int obj; unsigned tag; };
+__forceinline int ResolveH(HEnt* p, unsigned h) {
+  volatile HEnt* q = p;
+  int o = q->obj; unsigned t = q->tag;
+  unsigned hh = h;
+  volatile HEnt e;
+  e.obj = o; e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}   // 8-byte entries: [i*2] = object pointer, [i*2+1] = check value
 
 struct Mat3x4 { void CopyFrom(const float* src); };
 __declspec(align(16)) struct AlignedL { float v[12]; };
@@ -19,17 +33,13 @@ struct Owner {
 
 // FUNCTION: 0061e1f0
 void Owner::Compute(float* param_1, int param_2) {
-  unsigned h14 = *(unsigned*)(f_d8 + 0x14);
-  int idx = (int)(h14 & 0xffff);
-  char* a = (g_HandleTable[idx * 2 + 1] == (int)h14) ? (char*)g_HandleTable[idx * 2] : 0;
-  unsigned h60 = *(unsigned*)(a + 0x60);
-  int idx2 = (int)(h60 & 0xffff);
-  char* b = (char*)g_HandleTable[idx2 * 2];
-  if (g_HandleTable[idx2 * 2 + 1] != (int)h60) b = 0;
+  unsigned* r14 = (unsigned*)(f_d8 + 0x14);
+  char* a = (char*)ResolveH((HEnt*)&g_HandleTable[(*r14 & 0xffff) * 2], *r14);
+  char* b = (char*)ResolveH((HEnt*)&g_HandleTable[(*(unsigned*)(a + 0x60) & 0xffff) * 2], *(unsigned*)(a + 0x60));
 
-  param_1[0] = 1.0f; param_1[1] = 0.0f; param_1[2] = 0.0f; param_1[3] = 0.0f;
-  param_1[4] = 1.0f; param_1[5] = 0.0f; param_1[6] = 0.0f; param_1[7] = 0.0f;
-  param_1[8] = 1.0f; param_1[9] = 0.0f; param_1[10] = 0.0f; param_1[11] = 0.0f;
+  param_1[0] = g_One; param_1[1] = g_Zero; param_1[2] = g_Zero; param_1[3] = g_Zero;
+  param_1[4] = g_One; param_1[5] = g_Zero; param_1[6] = g_Zero; param_1[7] = g_Zero;
+  param_1[8] = g_One; param_1[9] = g_Zero; param_1[10] = g_Zero; param_1[11] = g_Zero;
 
   if (((f_117 == 0) || (param_2 != f_a0 && param_2 != f_a4)) && param_2 != 0) {
     AlignedL Lb;

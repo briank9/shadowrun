@@ -1,4 +1,4 @@
-// STATUS: 10.0% entry (handle-table lookup with the xor edx,edx / cmp edx,esi pattern, LTCG) and this in ebx not edi shift all offsets; the tail is mostly register and float-order differences
+// STATUS: 15.0% entry handle lookup now matches (volatile Resolve helper); frame 0x1c vs 0x18, the second flags branch shape and the float tail still differ
 // sr::srThreat::vf03: threat score. Starts from gaia::Threat::vf03, adds bonuses from the handle-table
 // unit (piVar9 here) and the manager, then scales by a table value from the manager.
 #define VCALL0(R, p, off) (((R(__thiscall*)(void*))((*(void***)(p))[(off) / 4]))(p))
@@ -13,6 +13,18 @@ struct HEntry {
   unsigned int chk;
 };
 extern HEntry g_HandleTable[];
+__forceinline void* ResolveH(HEntry* p, unsigned h) {
+  volatile HEntry* q = p;
+  void* o = (void*)q->ptr; unsigned t = q->chk;
+  volatile HEntry e;
+  *(void**)&e.ptr = o;
+  unsigned hh = h;
+  e.chk = t;
+  unsigned __int64 a = (unsigned)e.chk;
+  unsigned __int64 b = hh;
+  if (a == b) return (void*)e.ptr;
+  return 0;
+}
 extern void* DAT_01277b7c;
 extern void* DAT_0127905c;
 
@@ -84,11 +96,7 @@ struct srThreat : gaia::Threat {
 
 // FUNCTION: 00957840
 float sr::srThreat::vf03() {
-  unsigned int idx = hA_14 & 0xffff;
-  Unit* u = (Unit*)g_HandleTable[idx].ptr;
-  if (g_HandleTable[idx].chk != hA_14) {
-    u = 0;
-  }
+  Unit* u = (Unit*)ResolveH(&g_HandleTable[hA_14 & 0xffff], hA_14);
   if (u->field_1d8->f16b != 0 && ((Ext*)u)->EnsureRegistered() == 0 && flags_441[5] != 0) {
     return 0.0f;
   }

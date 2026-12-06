@@ -1,4 +1,4 @@
-// STATUS: 9.5% prologue, EH frame, cookie, handle lookups and the direction math are close; the 4x3 matrix init layout, the two new-expressions and the call order at the tail still differ
+// STATUS: 9.6% handle lookups now match (volatile Resolve helper); the 4x3 matrix init layout, the two new-expressions and the call order at the tail still differ (ours 1262 of 1427 bytes)
 // std::bad_alloc::ctor_dtor (Ghidra name): __thiscall with six float args (ret 0x18). Builds a unit direction
 // (or a fallback normal from the Ent) and a 4x3 frame, then two `new` expressions (the first nothrow-style with
 // a null check, the second with the throwing operator new that gives the bad_alloc throw), then spawns along the path.
@@ -42,6 +42,18 @@ struct Frame43 {
 
 struct HEnt { int obj; int chk; };
 extern HEnt g_HandleTable[];
+__forceinline int ResolveH(HEnt* p, unsigned h) {
+  volatile HEnt* q = p;
+  int o = q->obj; int t = q->chk;
+  volatile HEnt e;
+  e.obj = o;
+  unsigned hh = h;
+  e.chk = t;
+  unsigned __int64 a = (unsigned)e.chk;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
 extern int DAT_01277b08;
 extern int DAT_01277b0c;
 extern int DAT_01277a14;
@@ -76,16 +88,8 @@ struct Sys {
 
 // FUNCTION: 00878e90
 void Sys::ctor_dtor(float p1, float p2, float p3, float p4, float p5, float p6) {
-  unsigned h = h38 & 0xffff;
-  int ov = g_HandleTable[h].obj;
-  int ck = g_HandleTable[h].chk;
-  Ent* t = 0;
-  if (ck == h38 && t == 0) t = (Ent*)ov;
-  unsigned h2 = h1c & 0xffff;
-  int ov2 = g_HandleTable[h2].obj;
-  int ck2 = g_HandleTable[h2].chk;
-  Emit* e = 0;
-  if (ck2 == h1c && e == 0) e = (Emit*)ov2;
+  Ent* t = (Ent*)ResolveH(&g_HandleTable[(unsigned)h38 & 0xffff], h38);
+  Emit* e = (Emit*)ResolveH(&g_HandleTable[(unsigned)h1c & 0xffff], h1c);
 
   float d0 = p4 - p1;
   float d1 = p5 - p2;

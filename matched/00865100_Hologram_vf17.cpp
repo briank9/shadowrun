@@ -1,4 +1,4 @@
-// STATUS: 12% handle-table copies (LTCG-style xor/cmp artifact, not matchable yet) and double-precision float math shape differ; structure and calls are in place
+// STATUS: 35.3% all four handle lookups now match (volatile Resolve helper); local slot layout (object locals at different esp offsets) and the double-precision float math still differ
 // sr::Hologram::vf17: refreshes two handles from the handle table, checks an object state, then, when the
 // object is in the right state, reflects the object's position about the this->field_68 line and calls the
 // virtual setter (slot 0x94) on the looked-up object.
@@ -57,11 +57,19 @@ struct Hologram {
 extern HandleEntry g_HandleTable[];   // 0x011e8cf0, 8-byte entries (obj, check)
 extern unsigned DAT_01279330;         // ancestor root for Tree_IsAncestorOf
 
-static inline Obj* ResolveHandle(unsigned h) {
-  HandleEntry e = g_HandleTable[h & 0xffff];
-  if (e.check != h) return 0;
-  return e.obj;
+__forceinline Obj* ResolveH(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  Obj* o = q->obj; unsigned t = q->check;
+  volatile HandleEntry e;
+  e.obj = o;
+  unsigned hh = h;
+  e.check = t;
+  unsigned __int64 a = e.check;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
 }
+#define ResolveHandle(x) ResolveH(&g_HandleTable[(x) & 0xffff], (x))
 
 // FUNCTION: 00865100
 void Hologram::vf17() {

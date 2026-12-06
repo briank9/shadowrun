@@ -1,0 +1,3 @@
+00772760	100.0	37	4	default	globals cached in locals; owner->sub.Resolve() via forceinline helper gives lea
+0079a160	100.0	12	1	default	chained stream->Serialize(&x,4)->Serialize(&y,4) x4
+007cc8e0	100.0	44	8	default	first active=false stored through a bool* local keeps the store before the owner load
