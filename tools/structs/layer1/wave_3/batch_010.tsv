@@ -1,0 +1,78 @@
+# Struct spec, layer1 wave 3 batch 010. Format as tools/structs/adept_entity.tsv.
+# Base classes at offset 0. Sizes that are not proven are marked "minimum" or "guess" in the comment.
+struct	DirectX::JoystickSwitchBinding	0x3c	DirectX::DeviceSwitchBinding	base DeviceSwitchBinding (SPEC 0x29, so 0x24/0x28 are base fields, not listed); ctor 00bcf180 stores vftable, calls base ctor, sets 0x2c/0x30, zeroes 0x38; size is a minimum (last field 0x38). Ctor 007c10e0 is a different class (FlyGhost vftable, 0x368+ offsets) misfiled here: ignored
+field	DirectX::JoystickSwitchBinding	0x2c	float	field_2c	ctor param_8; threshold compared against 0x34 in vf05
+field	DirectX::JoystickSwitchBinding	0x30	float	field_30	ctor param_9; subtracted from 0x38 in vf05
+field	DirectX::JoystickSwitchBinding	0x34	float	field_34	set in ctor from (vf02-style value * 0x18); lowered in vf05 (minimum tracking)
+field	DirectX::JoystickSwitchBinding	0x38	float	field_38	zeroed in ctor; raised in vf05 (maximum tracking)
+
+struct	sr::BurnCamera	0x454	Elemental::Camera	base Elemental::Camera (SPEC 0x44e); ctor 008bd450 writes byte 0x44d (inside base range, not listed); size is a minimum (last field 0x450)
+field	sr::BurnCamera	0x450	uint	field_450	set to 4 in ctor
+
+struct	sr::HUDCamera	0x450	Elemental::Camera	exact size: ctor 00729eb0 allocates 0x450 for this object; no own fields seen in its methods (vf00/vf01 only use base)
+
+struct	sr::ShadowCamera	0x460	Elemental::Camera	exact size: ctor 008bd860 allocates 0x460; own fields start at 0x450
+field	sr::ShadowCamera	0x450	Handle	field_450	zeroed in ctor; g_HandleTable handle lookup in vf27
+
+struct	sr::srMultipassCamera	0x4a0	Elemental::Camera	base Elemental::Camera (SPEC 0x44e); ctor 0072bd50; size is a minimum (CRITICAL_SECTION at 0x488, 0x18 bytes)
+field	sr::srMultipassCamera	0x470	bool	field_470	set to 1 in ctor
+field	sr::srMultipassCamera	0x471	bool	field_471	set to 1 in ctor
+field	sr::srMultipassCamera	0x472	bool	field_472	set to 1 in ctor
+field	sr::srMultipassCamera	0x473	bool	field_473	set to 1 in ctor
+field	sr::srMultipassCamera	0x474	bool	field_474	set to 1 in ctor
+field	sr::srMultipassCamera	0x475	bool	field_475	set to 1 in ctor
+field	sr::srMultipassCamera	0x476	bool	field_476	set to 1 in ctor
+field	sr::srMultipassCamera	0x477	bool	field_477	set to 0 in ctor; tested in 3 methods
+field	sr::srMultipassCamera	0x47c	void*	field_47c	allocated in ctor (std::bad_alloc::ctor_dtor() result, misfiled helper name)
+field	sr::srMultipassCamera	0x480	uint	field_480	zeroed in ctor
+field	sr::srMultipassCamera	0x484	int	field_484	-1 in ctor
+field	sr::srMultipassCamera	0x488	byte[0x18]	field_488	CRITICAL_SECTION (InitializeCriticalSection in ctor; EnterCriticalSection in vf30)
+
+struct	Elemental::ScrollFramePrimitive	0x16c	Elemental::FramePrimitive	base Elemental::FramePrimitive (SPEC 0x150); no ctor in the function index; own fields from vf01 (archive reads) and vf1D; size is a minimum (last field 0x168)
+field	Elemental::ScrollFramePrimitive	0x150	int	field_150	mode 0 or 1 selecting the vf1D branch; read from archive in vf01
+field	Elemental::ScrollFramePrimitive	0x154	int	field_154	mode 2 or 3/4 in vf1D; read from archive in vf01
+field	Elemental::ScrollFramePrimitive	0x158	float	field_158	read from archive in vf01; factor in vf1D
+field	Elemental::ScrollFramePrimitive	0x15c	float	field_15c	zeroed in vf01; factor in vf1D
+field	Elemental::ScrollFramePrimitive	0x160	float	field_160	read from archive in vf01 (8 bytes at 0x160); output in vf1D
+field	Elemental::ScrollFramePrimitive	0x164	float	field_164	read from archive in vf01; output in vf1D
+field	Elemental::ScrollFramePrimitive	0x168	float	field_168	read from archive in vf01; added in vf1D
+
+struct	Generic::TextLogger	0x70	Generic::Spooler	base Generic::Spooler (SPEC 0x70); no ctor in the function index; all offsets used by its 4 methods (0x14..0x6c) are in the base range, so no own fields listed
+
+struct	sr::BipedGlue	0x10c	Havok::CharacterPhantomGlue	LIBRARY base, no spec: base size GUESSED 0x20 from ctor 008cbe10 (lowest own field it initialises after the base ctor call, which is misfiled as std::bad_alloc::ctor_dtor(param_2)); 0x10 ushort and 0x14 Handle are base fields (read by methods, not written by ctor); size is a minimum (last field 0x108)
+field	sr::BipedGlue	0x20	bool	field_20	zeroed in ctor
+field	sr::BipedGlue	0x8c	void*	field_8c	object pointer, not set in ctor; used in method with +0x117 access
+field	sr::BipedGlue	0xac	bool	field_ac	flag tested in a method
+field	sr::BipedGlue	0xad	bool	field_ad	flag tested in a method
+field	sr::BipedGlue	0xb0	void*	field_b0	refcounted object, released in dtor; zeroed in ctor
+field	sr::BipedGlue	0xb4	void*	field_b4	listener (Class_RemoveListener / PtrList_RemoveValue in dtor); zeroed in ctor
+field	sr::BipedGlue	0xb8	float[3]	field_b8	copy of global DAT_012779f8 (zero) in ctor, 3 dwords
+field	sr::BipedGlue	0xc4	float[3]	field_c4	second copy of the same 3 globals in ctor
+field	sr::BipedGlue	0xd0	void*[3]	field_d0	three refcounted pointers, zeroed in ctor, released in dtor
+field	sr::BipedGlue	0xdc	int	field_dc	-1 in ctor
+field	sr::BipedGlue	0xe0	void*	field_e0	listener / refcounted object; zeroed in ctor, released in dtor
+field	sr::BipedGlue	0xe4	void*	field_e4	refcounted object (short count at +6); zeroed in ctor
+field	sr::BipedGlue	0xec	void*	field_ec	list sentinel head; allocated in ctor, list freed in dtor
+field	sr::BipedGlue	0xf0	uint	field_f0	zeroed in ctor (list count)
+field	sr::BipedGlue	0xf4	uint	field_f4	zeroed in ctor
+field	sr::BipedGlue	0xf8	float	field_f8	zeroed in ctor; float store in a method
+field	sr::BipedGlue	0xfc	uint	field_fc	zeroed in ctor
+field	sr::BipedGlue	0x100	uint	field_100	zeroed in ctor
+field	sr::BipedGlue	0x104	float	field_104	1.0f (0x3f800000) in ctor
+field	sr::BipedGlue	0x108	uint	field_108	zeroed in ctor
+
+struct	sr::VTVGlue	0x20	Havok::CharacterPhantomGlue	LIBRARY base, no spec; size is a GUESS (0x20, same guess as sr::BipedGlue); no own fields seen: vf00 only stores vftable and calls base dtor, methods are trivial stubs
+
+struct	Netlib::DyconetBootMessage	0x184	Netlib::DyconetMessengerMessage	base DyconetMessengerMessage (SPEC 0x69, its field_68 byte); ctor 0063f170 (filed as Netlib::Moniker::ctor_dtor) and default ctor 00643de0 (filed as Netlib::NetworkAddress::ctor_dtor) both store DyconetBootMessage vftable at 0x00; the 8-byte copy to 0x68 in 0063f170 overlaps base range and is not listed; 0x178/0x17c only in 00643de0; size is a minimum (last field 0x180)
+field	Netlib::DyconetBootMessage	0x70	ushort	field_70	copied from param_2 (short) in ctor 0063f170
+field	Netlib::DyconetBootMessage	0x78	void*	field_78	vftable of embedded DyconetConnectionIdentifier (both ctors)
+field	Netlib::DyconetBootMessage	0x7c	byte[0x40]	field_7c	16 dwords copied from param_3 in ctor 0063f170; the identifier object occupies 0x78 to 0xbf
+field	Netlib::DyconetBootMessage	0xc0	uint	field_c0	from param_3 in ctor 0063f170; zero in default ctor 00643de0
+field	Netlib::DyconetBootMessage	0xc4	uint	field_c4	from param_3 in ctor 0063f170; 0x80000000 in default ctor 00643de0
+field	Netlib::DyconetBootMessage	0xc8	byte[0x44]	field_c8	embedded object up to 0x10c (ctor calls its ctor on this+0xc8 in 0063f170; default ctor writes NetworkTrunkPortAddress vftable here); internal layout unknown
+field	Netlib::DyconetBootMessage	0x10c	void*	field_10c	vftable of another embedded object (default ctor 00643de0 only)
+field	Netlib::DyconetBootMessage	0x110	bool	field_110	zeroed in default ctor 00643de0
+field	Netlib::DyconetBootMessage	0x150	bool	field_150	1 in default ctor 00643de0
+field	Netlib::DyconetBootMessage	0x178	uint	field_178	4 in default ctor 00643de0
+field	Netlib::DyconetBootMessage	0x17c	uint	field_17c	0x80000000 in default ctor 00643de0
+field	Netlib::DyconetBootMessage	0x180	uint	field_180	*param_5 in ctor 0063f170; 5 in default ctor 00643de0

@@ -1,0 +1,66 @@
+# wave 3 batch 012 (layer 1): layout from field_usage.py plus ctor/dtor bodies. Base-first: only offsets >= base SPEC size are listed.
+# Renderer bases: PixelStorm::BillboardRenderer SPEC size 0xa8. HighCapacityRenderer base PixelStorm::BakedModule SPEC size 0x63.
+# Component bases: PixelStorm::Component SPEC size 0x21a. The five Component-derived classes add no fields past 0x21a.
+
+struct	PixelStorm::HighCapacityRenderer	0x15f	PixelStorm::BakedModule	base BakedModule size 0x63 (own fields from 0x63); size is a minimum (last own field 0x15e); ctor_dtor 006b6290, dtor 006b6510
+field	PixelStorm::HighCapacityRenderer	0x70	float[8]	field_70	1.0 in ctor (8 floats 0x70-0x8f)
+field	PixelStorm::HighCapacityRenderer	0xa4	float	field_a4	-9.81 in ctor (0xc11cf5c3)
+field	PixelStorm::HighCapacityRenderer	0xb0	float[4]	field_b0	1.0 in ctor (0xb0-0xbf)
+field	PixelStorm::HighCapacityRenderer	0xc0	float	field_c0	1.0 in ctor
+field	PixelStorm::HighCapacityRenderer	0xc4	float	field_c4	1.0 in ctor
+field	PixelStorm::HighCapacityRenderer	0xd0	float	field_d0	1.0 in ctor; set to 0 in one method
+field	PixelStorm::HighCapacityRenderer	0xd4	float	field_d4	1.0 in ctor
+field	PixelStorm::HighCapacityRenderer	0xd8	float	field_d8	20.0 in ctor; range-checked against 0 and 1 in two methods
+field	PixelStorm::HighCapacityRenderer	0xdc	float	field_dc	10.0 in ctor
+field	PixelStorm::HighCapacityRenderer	0xe0	int	field_e0	zeroed in ctor
+field	PixelStorm::HighCapacityRenderer	0xe4	int	field_e4	zeroed in ctor
+field	PixelStorm::HighCapacityRenderer	0xe8	float	field_e8	1.0 in ctor
+field	PixelStorm::HighCapacityRenderer	0xec	float	field_ec	1.0 in ctor
+field	PixelStorm::HighCapacityRenderer	0xf0	float	field_f0	1.0 in ctor
+field	PixelStorm::HighCapacityRenderer	0xf4	float	field_f4	0.5 in ctor; set to 1.0 - x in one method
+field	PixelStorm::HighCapacityRenderer	0xf8	float	field_f8	0.5 in ctor; read in one method
+field	PixelStorm::HighCapacityRenderer	0xfc	float	field_fc	-1.0 in ctor
+field	PixelStorm::HighCapacityRenderer	0x100	float	field_100	1.0 in ctor
+field	PixelStorm::HighCapacityRenderer	0x104	int	field_104	zeroed in ctor and one method
+field	PixelStorm::HighCapacityRenderer	0x108	float	field_108	10.0 in ctor
+field	PixelStorm::HighCapacityRenderer	0x10c	float	field_10c	-1.0 in ctor
+field	PixelStorm::HighCapacityRenderer	0x110	float	field_110	1.0 in ctor
+field	PixelStorm::HighCapacityRenderer	0x114	float	field_114	1.0 in ctor
+field	PixelStorm::HighCapacityRenderer	0x118	float	field_118	10.0 in ctor; read in two methods
+field	PixelStorm::HighCapacityRenderer	0x11c	float	field_11c	5.0 in ctor
+field	PixelStorm::HighCapacityRenderer	0x120	float	field_120	10.0 in ctor
+field	PixelStorm::HighCapacityRenderer	0x124	float	field_124	20.0 in ctor; scaled by a float in one method
+field	PixelStorm::HighCapacityRenderer	0x128	float	field_128	50.0 in ctor; scaled by a float in one method
+field	PixelStorm::HighCapacityRenderer	0x12c	int	field_12c	zeroed in one method
+field	PixelStorm::HighCapacityRenderer	0x130	int	field_130	2 in ctor and in one method; compared with 3 in another (state value)
+field	PixelStorm::HighCapacityRenderer	0x134	int	field_134	zeroed in ctor and one method
+field	PixelStorm::HighCapacityRenderer	0x138	int	field_138	zeroed in ctor; loop bound (times *pHVar1 * 4) in one method
+field	PixelStorm::HighCapacityRenderer	0x140	void*	field_140	zeroed in ctor; freed in dtor if nonzero (also read as an int index in one method)
+field	PixelStorm::HighCapacityRenderer	0x148	int	field_148	zeroed in ctor and one method
+field	PixelStorm::HighCapacityRenderer	0x150	void*	field_150	result of std::bad_alloc::ctor_dtor in ctor; freed with Mem_FreeOrRelease in dtor
+field	PixelStorm::HighCapacityRenderer	0x154	int	field_154	zeroed in ctor and one method
+field	PixelStorm::HighCapacityRenderer	0x158	int	field_158	1 in ctor; 5 and 1 stored in methods
+field	PixelStorm::HighCapacityRenderer	0x15c	bool	field_15c	0 in ctor; 1 stored in one method
+field	PixelStorm::HighCapacityRenderer	0x15d	bool	field_15d	1 in ctor; 0 stored in one method
+field	PixelStorm::HighCapacityRenderer	0x15e	bool	field_15e	0 in ctor and one method
+
+struct	PixelStorm::AreaGlowRenderer	0xb0	PixelStorm::BillboardRenderer	base BillboardRenderer size 0xa8; size is a minimum (last own field 0xac); no ctor found in function index
+field	PixelStorm::AreaGlowRenderer	0xa8	float	field_a8	scale in one method (a * this+0xa8 + ...)
+field	PixelStorm::AreaGlowRenderer	0xac	int	field_ac	count used as modulus: (i + 1) % this+0xac in one method
+
+struct	PixelStorm::CardRenderer	0xac	PixelStorm::BillboardRenderer	base BillboardRenderer size 0xa8; size is a minimum; ctor_dtor 006d63d0
+field	PixelStorm::CardRenderer	0xa8	void*	field_a8	released via vfunc +0x10 in dtor when nonnull
+
+struct	PixelStorm::GlowRenderer	0xb4	PixelStorm::BillboardRenderer	base BillboardRenderer size 0xa8; size is a minimum (last own field 0xb0); no ctor found in function index
+field	PixelStorm::GlowRenderer	0xa8	float	field_a8	reciprocal (1.0 / x) written to output in one method
+field	PixelStorm::GlowRenderer	0xac	float	field_ac	divisor in one method
+field	PixelStorm::GlowRenderer	0xb0	float	field_b0	divisor in one method (subtracted)
+
+struct	PixelStorm::ProjectionRenderer	0xac	PixelStorm::BillboardRenderer	base BillboardRenderer size 0xa8; size is a minimum; ctor_dtor 006c6f70
+field	PixelStorm::ProjectionRenderer	0xa8	void*	field_a8	stored in one method; released via vfunc +0x10 in dtor
+
+struct	PixelStorm::ClusterComponent	0x220	PixelStorm::Component	exact size: alloc 0x220 in scalar ctor wrapper 006c44c0 (Component size 0x21a); no own fields seen; ctor_dtor 006c4800
+struct	PixelStorm::LightComponent	0x220	PixelStorm::Component	exact size: alloc 0x220 in scalar ctor wrapper 006c3d80 (Component size 0x21a); no own fields seen
+struct	PixelStorm::ProjectionComponent	0x220	PixelStorm::Component	exact size: alloc 0x220 in scalar ctor wrapper 006c3710 (Component size 0x21a); no own fields seen
+struct	PixelStorm::ShapeComponent	0x220	PixelStorm::Component	exact size: alloc 0x220 in scalar ctor wrapper 006c4050 (Component size 0x21a); no own fields seen
+struct	PixelStorm::TubeComponent	0x220	PixelStorm::Component	exact size: alloc 0x220 in scalar ctor wrapper 006c66d0 (Component size 0x21a); no own fields seen

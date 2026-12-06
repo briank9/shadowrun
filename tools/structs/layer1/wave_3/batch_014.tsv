@@ -1,0 +1,88 @@
+# Struct spec, layer 1 (layout only), wave 3 batch 014. Format as tools/structs/adept_entity.tsv.
+# Base occupies offset 0; only offsets at or above the base SPEC size are listed.
+struct	sr::EquipmentModel	0x74	sr::ComponentModel	base sr::ComponentModel 0x50; ctor 007e4c60 (base ctor call, then own fields); size is a minimum (last field 0x70)
+field	sr::EquipmentModel	0x58	uint	field_58	zeroed in ctor
+field	sr::EquipmentModel	0x5c	void*	field_5c	refcounted buffer (InterlockedDecrement at ptr-4, Mem_FreeOrRelease at zero); zeroed in ctor
+field	sr::EquipmentModel	0x60	uint	field_60	zeroed in ctor
+field	sr::EquipmentModel	0x64	uint	field_64	zeroed in ctor
+field	sr::EquipmentModel	0x68	uint	field_68	zeroed in ctor
+field	sr::EquipmentModel	0x6c	uint	field_6c	zeroed in ctor
+field	sr::EquipmentModel	0x70	uint	field_70	zeroed in ctor
+
+struct	sr::PhenomenaModel	0xb9	sr::ComponentModel	base sr::ComponentModel 0x50; ctor 007e6270 (base ctor call, then own fields); size is a minimum (last field 0xb8)
+field	sr::PhenomenaModel	0x58	uint	field_58	static triple from DAT_012779f8 in ctor
+field	sr::PhenomenaModel	0x5c	uint	field_5c	static triple from DAT_012779fc in ctor
+field	sr::PhenomenaModel	0x60	uint	field_60	static triple from DAT_01277a00 in ctor
+field	sr::PhenomenaModel	0x64	uint	field_64	copy of 0x58 triple (shifted) in ctor
+field	sr::PhenomenaModel	0x68	uint	field_68	copy of 0x5c value in ctor
+field	sr::PhenomenaModel	0x6c	uint	field_6c	copy of 0x60 value in ctor
+field	sr::PhenomenaModel	0x70	int	field_70	4 in ctor
+field	sr::PhenomenaModel	0x78	uint	field_78	DAT_01277b08 in ctor and methods; zeroed in ctor
+field	sr::PhenomenaModel	0x7c	uint	field_7c	DAT_01277b0c in ctor and methods; zeroed in ctor
+field	sr::PhenomenaModel	0x80	uint	field_80	DAT_01277b08 in ctor and methods; zeroed in ctor
+field	sr::PhenomenaModel	0x84	uint	field_84	DAT_01277b0c in ctor and methods; zeroed in ctor
+field	sr::PhenomenaModel	0x88	uint	field_88	DAT_01277b08 in ctor and methods; zeroed in ctor
+field	sr::PhenomenaModel	0x8c	uint	field_8c	DAT_01277b0c in ctor and methods; zeroed in ctor
+field	sr::PhenomenaModel	0x90	void*	field_90	refcounted buffer (InterlockedDecrement at ptr-4, freed in dtor); zeroed in ctor
+field	sr::PhenomenaModel	0x94	void*	field_94	refcounted buffer (InterlockedDecrement at ptr-4, freed in dtor); zeroed in ctor
+field	sr::PhenomenaModel	0x98	uint	field_98	DAT_01277b08 in methods; zeroed in ctor
+field	sr::PhenomenaModel	0x9c	uint	field_9c	DAT_01277b0c in methods; zeroed in ctor
+field	sr::PhenomenaModel	0xa0	void*	field_a0	refcounted buffer (InterlockedDecrement at ptr-4, freed in dtor); zeroed in ctor
+field	sr::PhenomenaModel	0xa4	void*	field_a4	refcounted buffer (InterlockedDecrement at ptr-4, freed in dtor); zeroed in ctor
+field	sr::PhenomenaModel	0xa8	float	field_a8	1.0f in ctor and methods
+field	sr::PhenomenaModel	0xac	void*	field_ac	object with vtable and 16-bit refcount at +4/+6; its slot 0 called with (1) in dtor; zeroed in ctor
+field	sr::PhenomenaModel	0xb0	int	field_b0	zeroed in ctor and methods
+field	sr::PhenomenaModel	0xb4	byte	field_b4	zeroed in ctor
+field	sr::PhenomenaModel	0xb5	byte	field_b5	zeroed in ctor
+field	sr::PhenomenaModel	0xb6	byte	field_b6	zeroed in ctor
+field	sr::PhenomenaModel	0xb7	byte	field_b7	flag: 0 in ctor, 1 in a method, tested in dtor and methods
+field	sr::PhenomenaModel	0xb8	byte	field_b8	zeroed in ctor
+
+struct	sr::DebrisMeshModel	0x58	sr::SimpleMeshModel	base sr::SimpleMeshModel 0x58; no own fields seen (no ctor in index; vf00 only calls the base dtor); size is the base size only, not proven larger
+method	007f4fb0	InitIdentityMatrix	vf10: calls Matrix_InitIdentity3x4AndSend(param_2, this)
+
+struct	sr::StaticMeshModel	0x70	sr::SimpleMeshModel	base sr::SimpleMeshModel 0x58; ctor 007f5230 (base ctor call, then own fields); size is a minimum (last field 0x6c)
+field	sr::StaticMeshModel	0x58	uint	field_58	zeroed in ctor, then DAT_01277b08 in ctor
+field	sr::StaticMeshModel	0x5c	uint	field_5c	zeroed in ctor, then DAT_01277b0c in ctor
+field	sr::StaticMeshModel	0x60	uint	field_60	zeroed in ctor, then DAT_01277b08 in ctor
+field	sr::StaticMeshModel	0x64	uint	field_64	zeroed in ctor, then DAT_01277b0c in ctor
+field	sr::StaticMeshModel	0x68	uint	field_68	zeroed in ctor, then DAT_01277b08 in ctor
+field	sr::StaticMeshModel	0x6c	uint	field_6c	zeroed in ctor, then DAT_01277b0c in ctor
+
+struct	sr::botPlayer	0x564	sr::srPlayer	base sr::srPlayer 0x548; ctor 008fb310 (base ctor call, then own fields); size is a minimum (last field 0x563); helper entries at 0x004, 0x118, 0x11c are outside this class (other object / srPlayer range) and ignored
+field	sr::botPlayer	0x548	uint[6]	field_548	6 dwords zeroed in ctor; copied from param_2[0..5] in methods
+field	sr::botPlayer	0x560	byte	field_560	zeroed in ctor; tested in methods
+field	sr::botPlayer	0x561	byte	field_561	zeroed in ctor and methods
+field	sr::botPlayer	0x562	byte	field_562	zeroed in ctor; tested in methods
+field	sr::botPlayer	0x563	byte	field_563	zeroed in ctor and methods
+
+struct	sr::humanPlayer	0x794	sr::srPlayer	base sr::srPlayer 0x548; ctor 007c8f20 (base ctor call, then own fields); size is a minimum (last field 0x790); 0x2e0/0x2e4 handles are in the srPlayer range and ignored
+field	sr::humanPlayer	0x548	byte	field_548	zeroed in ctor; tested in methods
+field	sr::humanPlayer	0x54c	int	field_54c	zeroed in ctor; tested ==0 in 8 methods
+field	sr::humanPlayer	0x550	uint	field_550	zeroed in ctor; set in a method
+field	sr::humanPlayer	0x554	byte	field_554	1 in a method; zeroed in ctor; tested with 0x555
+field	sr::humanPlayer	0x555	byte	field_555	set in a method; zeroed in ctor; tested with 0x554
+field	sr::humanPlayer	0x556	byte	field_556	zeroed in ctor; tested in methods
+field	sr::humanPlayer	0x558	float	duration_558	divisor (elapsed / duration); zeroed in ctor, set in a method
+field	sr::humanPlayer	0x55c	int	count_55c	2 in a method; times 2*pi in a method; zeroed in ctor
+field	sr::humanPlayer	0x560	float	elapsed_560	numerator (elapsed / duration); zeroed in ctor; tested > 0.0
+field	sr::humanPlayer	0x564	byte[0x50]	field_564	10 8-byte slots zeroed in ctor (0x564-0x5b3)
+field	sr::humanPlayer	0x5b4	uint[0x32]	field_5b4	zeroed in ctor by a loop of 0x32 dwords (0x5b4-0x67b)
+field	sr::humanPlayer	0x67c	byte	field_67c	zeroed in ctor; tested in methods
+field	sr::humanPlayer	0x67d	byte	field_67d	zeroed in ctor; set to 0 in a method
+field	sr::humanPlayer	0x680	double	time_680	0.0 in ctor; compared with 0.0 and subtracted from game time (DAT_0126deec + 0x30)
+field	sr::humanPlayer	0x688	float	field_688	zeroed in ctor; compared with 0.0 and subtracted from a time value
+field	sr::humanPlayer	0x68c	int	field_68c	20 (0x14) in a method
+field	sr::humanPlayer	0x690	Handle	hRef_690	handle into g_HandleTable, generation check with g_HandleTable_check
+field	sr::humanPlayer	0x698	void*	field_698	result of std::bad_alloc::ctor_dtor stored in ctor (heap pointer)
+field	sr::humanPlayer	0x69c	int	field_69c	zeroed in ctor
+field	sr::humanPlayer	0x6a0	int	index_6a0	-1 in ctor (unset index)
+field	sr::humanPlayer	0x6a4	byte	field_6a4	zeroed in ctor; 1 in a method
+field	sr::humanPlayer	0x6a8	float	field_6a8	zeroed in ctor; accumulates param_2 in a method
+field	sr::humanPlayer	0x6ac	float	field_6ac	zeroed in ctor; accumulates param_3 in a method
+field	sr::humanPlayer	0x6b0	byte	field_6b0	zeroed in ctor; 1 in methods
+field	sr::humanPlayer	0x6b1	byte	field_6b1	zeroed in ctor; 1 in methods
+field	sr::humanPlayer	0x6c0	float[12]	matrix_6c0	3x4 transform, identity in ctor (1.0 at 0x6c0, 0x6d0, 0x6e0); 4 floats per row
+field	sr::humanPlayer	0x6f0	uint[36]	vecs_6f0	12 vec3 copies from DAT_01279040/44/48 and DAT_01279060/64/68 in ctor (static init); element type not verified
+field	sr::humanPlayer	0x780	byte	field_780	zeroed in ctor; 1 or 0 in methods
+field	sr::humanPlayer	0x784	float[4]	absmax_784	zeroed in ctor; abs-max accumulators (ABS compare with param values)

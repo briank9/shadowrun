@@ -1,0 +1,141 @@
+# Struct spec, wave 3 batch 006. Layer 1 (layout). Format as adept_entity.tsv.
+# All 10 classes derive from CXUIBaseScene at 0x00 (SPEC size 0x51, wave_2 batch_006). Own fields start at 0x54; offsets below 0x51 belong to the base and are not listed.
+# Sizes: exact where a factory allocates the class before its ctor; otherwise a minimum from the last own field.
+struct	CBetaEnd	0x51	CXUIBaseScene	no own offsets used by its 3 methods; no ctor found; size is the base size only (minimum)
+struct	CBotTraining	0x68	CXUIBaseScene	exact size: alloc 0x68 in CreateCBotTraining (0041b500) before ctor 00418550
+field	CBotTraining	0x54	uint	field_54	zeroed in ctor; compared to a param_2 value in methods
+field	CBotTraining	0x58	uint	field_58	zeroed in ctor; compared to a param_2 value in methods
+field	CBotTraining	0x5c	uint	field_5c	zeroed in ctor; compared to a param_2 value in methods
+field	CBotTraining	0x60	uint	field_60	zeroed in ctor; compared to a param_2 value in methods
+field	CBotTraining	0x64	uint	field_64	zeroed in ctor; compared to a param_2 value in methods
+
+struct	CBots	0x6c	CXUIBaseScene	exact size: alloc 0x6c in CBots_Create (0041a8d0) before ctor 00416940
+field	CBots	0x54	uint	field_54	zeroed in ctor; passed to Wrap_ReadOutViaHandle_00432210 in methods
+field	CBots	0x58	uint	field_58	zeroed in ctor; passed to Wrap_ReadOutViaHandle_00432210 in methods
+field	CBots	0x5c	uint	field_5c	zeroed in ctor; passed to Wrap_ReadOutViaHandle_00432210 in methods
+field	CBots	0x60	uint	field_60	zeroed in ctor; passed to Wrap_ReadOutViaHandle_00432210 in methods
+field	CBots	0x64	uint	field_64	zeroed in ctor; passed to Wrap_ReadOutViaHandle_00432210 in methods
+field	CBots	0x68	uint	field_68	zeroed in ctor; passed to Wrap_ReadOutViaHandle_00432210 in methods
+
+struct	CBugReport	0x80	CXUIBaseScene	exact size: alloc 0x80 in CreateBugReport (0041b020) before ctor 00417ca0
+field	CBugReport	0x54	uint	field_54	zeroed in ctor; compared to a pointer in a method
+field	CBugReport	0x58	uint	field_58	zeroed in ctor; passed to Obj_EnableRecursiveByLookup in methods
+field	CBugReport	0x5c	uint	field_5c	zeroed in ctor; passed to Obj_EnableRecursiveByLookup in methods
+field	CBugReport	0x60	uint	field_60	zeroed in ctor; passed to Obj_EnableRecursiveByLookup in methods
+field	CBugReport	0x64	uint	field_64	zeroed in ctor; passed to Obj_EnableRecursiveByLookup in methods
+field	CBugReport	0x68	uint	field_68	zeroed in ctor; passed to Obj_EnableRecursiveByLookup in methods
+field	CBugReport	0x6c	uint	field_6c	zeroed in ctor; passed to Obj_EnableRecursiveByLookup in methods
+field	CBugReport	0x70	uint	field_70	zeroed in ctor; passed to Wrap_ResetStoreKeyInvoke in methods
+field	CBugReport	0x74	bool	field_74	flag set to 0 or 1 in methods (not set in ctor)
+field	CBugReport	0x78	double	field_78	written as double in methods
+
+struct	CCredits	0x70	CXUIBaseScene	exact size: alloc 0x70 in ctor 00426d00 (Mem_AllocWithTlsHeap)
+field	CCredits	0x54	uint	field_54	zeroed in ctor; passed to Query_ReadPairFirstValue in methods
+field	CCredits	0x58	uint	field_58	not set in ctor; its address is passed to Array_ClearRange18 as the array header
+field	CCredits	0x5c	void*	arrayPtr	zeroed in ctor; array data pointer, passed to Array_ClearRange18; first dword read in a method
+field	CCredits	0x60	uint	arrayCount	zeroed in ctor; passed to Array_ClearRange18; set to 0 in a method
+field	CCredits	0x64	uint	field_64	zeroed in ctor
+field	CCredits	0x68	uint	field_68	read, then overwritten with a new value in methods
+field	CCredits	0x6c	bool	changed_6c	set to (new value != old value) in methods
+
+struct	CDedicatedServerBrowser	0x9c	CXUIBaseScene	exact size: alloc 0x9c in CreateDedicatedServerBrowser (0041ae20) before ctor 004171a0
+field	CDedicatedServerBrowser	0x54	uint	field_54	zeroed in ctor; compared in methods
+field	CDedicatedServerBrowser	0x58	uint	field_58	zeroed in ctor; compared in methods
+field	CDedicatedServerBrowser	0x5c	uint	field_5c	zeroed in ctor; compared in methods
+field	CDedicatedServerBrowser	0x60	uint	field_60	zeroed in ctor; compared in methods
+field	CDedicatedServerBrowser	0x64	uint	field_64	zeroed in ctor; compared in methods
+field	CDedicatedServerBrowser	0x68	uint	field_68	zeroed in ctor; compared in methods
+field	CDedicatedServerBrowser	0x6c	uint	field_6c	zeroed in ctor
+field	CDedicatedServerBrowser	0x70	uint	field_70	zeroed in ctor; passed to Xui_ForwardToBf02Checked in a method
+field	CDedicatedServerBrowser	0x74	uint	field_74	zeroed in ctor
+field	CDedicatedServerBrowser	0x78	uint	field_78	zeroed in ctor
+field	CDedicatedServerBrowser	0x7c	uint	field_7c	zeroed in ctor
+field	CDedicatedServerBrowser	0x80	uint	field_80	zeroed in ctor
+field	CDedicatedServerBrowser	0x84	uint	field_84	zeroed in ctor
+field	CDedicatedServerBrowser	0x88	uint	field_88	zeroed in ctor
+field	CDedicatedServerBrowser	0x8c	uint	field_8c	zeroed in ctor
+field	CDedicatedServerBrowser	0x90	void*	field_90	zeroed in ctor; refcounted buffer (refcount at ptr-4), released in dtor 00417400
+field	CDedicatedServerBrowser	0x94	void*	field_94	zeroed in ctor; refcounted buffer (refcount at ptr-4), released in dtor 00417400
+field	CDedicatedServerBrowser	0x98	bool	field_98	set to 1 in methods (not set in ctor)
+
+struct	CDedicatedServerGateway	0x200	CXUIBaseScene	exact size: alloc 0x200 in CreateNetlibKeyPair (0041ae70) before ctor 004174a0 (filed as Netlib::KeyPair::ctor_dtor; that ctor stores CDedicatedServerGateway::vftable at 0x00); own fields end at 0x1fd
+field	CDedicatedServerGateway	0x54	uint	field_54	zeroed in ctor; passed to Wrap_ResetVec4Invoke in methods
+field	CDedicatedServerGateway	0x58	uint	field_58	zeroed in ctor; passed to Wrap_ZeroAndInvokeHandle in methods
+field	CDedicatedServerGateway	0x5c	uint	field_5c	zeroed in ctor; passed to Xui_ForwardToBf02Checked in methods
+field	CDedicatedServerGateway	0x60	uint	field_60	zeroed in ctor; passed to Xui_ForwardToBf02Checked in methods
+field	CDedicatedServerGateway	0x64	uint	field_64	zeroed in ctor; passed to Xui_ForwardToBf02Checked in methods
+field	CDedicatedServerGateway	0x68	uint	field_68	zeroed in ctor; passed to Wrap_ResetStoreBInvoke in methods
+field	CDedicatedServerGateway	0x6c	uint	field_6c	zeroed in ctor; passed to Wrap_ResetStoreBInvoke in methods
+field	CDedicatedServerGateway	0x70	uint	field_70	zeroed in ctor
+field	CDedicatedServerGateway	0x74	uint	field_74	zeroed in ctor
+field	CDedicatedServerGateway	0x78	uint	field_78	zeroed in ctor
+field	CDedicatedServerGateway	0x7c	uint	field_7c	zeroed in ctor
+field	CDedicatedServerGateway	0x80	uint	field_80	zeroed in ctor
+field	CDedicatedServerGateway	0x84	uint	field_84	zeroed in ctor
+field	CDedicatedServerGateway	0x88	uint	field_88	zeroed in ctor
+field	CDedicatedServerGateway	0x8c	uint	field_8c	zeroed in ctor; passed to Wrap_ResetStoreBInvoke in methods
+field	CDedicatedServerGateway	0x90	uint	field_90	zeroed in ctor; passed to Wrap_ResetStoreBInvoke in methods
+field	CDedicatedServerGateway	0x94	uint	field_94	zeroed in ctor; passed to Wrap_ResetStoreBInvoke in methods
+field	CDedicatedServerGateway	0x98	uint	field_98	zeroed in ctor; passed to Wrap_ResetStoreBInvoke in methods
+field	CDedicatedServerGateway	0xa0	uint	field_a0	read in a method (argument of a call); not set in ctor
+field	CDedicatedServerGateway	0xa4	uint	field_a4	read in a method (argument of a call); not set in ctor
+field	CDedicatedServerGateway	0xa8	void*	field_a8	zeroed in ctor; refcounted buffer (refcount at ptr-4), released in dtor
+field	CDedicatedServerGateway	0xac	void*	field_ac	embedded sub-object: its vftable is stored at 0xac in ctor (class not known); its extent is not claimed here
+field	CDedicatedServerGateway	0xb0	bool	field_b0	zeroed in ctor (inside the 0xac sub-object extent)
+field	CDedicatedServerGateway	0xf0	bool	field_f0	set to 1 in ctor
+field	CDedicatedServerGateway	0xfa	bool	field_fa	set to 1 in ctor
+field	CDedicatedServerGateway	0x10c	void*	field_10c	embedded NetworkTrunkPortAddress: NetworkTrunkPortAddress::vftable stored in ctor
+field	CDedicatedServerGateway	0x110	bool	field_110	zeroed in ctor (inside the NetworkTrunkPortAddress sub-object)
+field	CDedicatedServerGateway	0x150	void*	field_150	embedded NetworkAddress: NetworkAddress::vftable stored in ctor
+field	CDedicatedServerGateway	0x154	bool	field_154	zeroed in ctor (inside the NetworkAddress sub-object)
+field	CDedicatedServerGateway	0x194	bool	field_194	set to 1 in ctor
+field	CDedicatedServerGateway	0x1bc	uint	field_1bc	set to 4 in ctor
+field	CDedicatedServerGateway	0x1c0	uint	field_1c0	set to 0x80000000 in ctor
+field	CDedicatedServerGateway	0x1c4	int	field_1c4	used with _itow_s in a method; not set in ctor
+field	CDedicatedServerGateway	0x1c8	uint	field_1c8	compared with 0x1cc (unsigned) in methods; not set in ctor
+field	CDedicatedServerGateway	0x1cc	uint	field_1cc	compared with 0x1c8 (unsigned) in methods; not set in ctor
+field	CDedicatedServerGateway	0x1d0	void*	field_1d0	zeroed in ctor; refcounted buffer (refcount at ptr-4), released in dtor
+field	CDedicatedServerGateway	0x1d4	void*	field_1d4	zeroed in ctor; refcounted buffer (refcount at ptr-4), released in dtor
+field	CDedicatedServerGateway	0x1d8	void*	field_1d8	zeroed in ctor; refcounted buffer (refcount at ptr-4), released in dtor
+field	CDedicatedServerGateway	0x1dc	byte[0x1c]	field_1dc	array of 7 four-byte elements: constructed by _eh_vector_constructor_iterator_ (dtor StrBuf_Release), destructed in dtor
+field	CDedicatedServerGateway	0x1f9	bool	field_1f9	flag tested in a method
+field	CDedicatedServerGateway	0x1fa	bool	field_1fa	flag tested in a method
+field	CDedicatedServerGateway	0x1fb	bool	field_1fb	flag toggled in a method
+field	CDedicatedServerGateway	0x1fc	bool	field_1fc	flag tested in a method
+field	CDedicatedServerGateway	0x1fd	bool	field_1fd	flag set to 1 or 0 in methods
+
+struct	CPreBotMatch	0x58	CXUIBaseScene	no ctor found; only own offset seen is 0x54 (compared in vf03); size is a minimum
+field	CPreBotMatch	0x54	uint	field_54	compared to a param_2 value in vf03
+
+struct	CPreLobby	0x290	CXUIBaseScene	exact size: alloc 0x290 before ctor 004183a0; own fields known only up to 0x84
+field	CPreLobby	0x54	uint	field_54	zeroed in ctor
+field	CPreLobby	0x58	uint	field_58	zeroed in ctor
+field	CPreLobby	0x5c	uint	field_5c	zeroed in ctor
+field	CPreLobby	0x60	uint	field_60	zeroed in ctor
+field	CPreLobby	0x64	uint	field_64	zeroed in ctor
+field	CPreLobby	0x68	uint	field_68	zeroed in ctor; passed to Xui_SetRangeChecked in a method
+field	CPreLobby	0x6c	uint	field_6c	zeroed in ctor
+field	CPreLobby	0x70	uint	field_70	zeroed in ctor
+field	CPreLobby	0x74	uint	field_74	zeroed in ctor
+field	CPreLobby	0x78	uint	field_78	zeroed in ctor; compared to a param_2 value in a method
+field	CPreLobby	0x7c	uint	field_7c	zeroed in ctor; compared to a param_2 value in a method
+field	CPreLobby	0x80	uint	field_80	zeroed in ctor; passed to Wrap_InitSlotCInvoke in methods
+field	CPreLobby	0x84	uint	field_84	zeroed in ctor; passed to Wrap_InitSlotCInvoke in methods
+
+struct	CPrivateMatchBase	0x90	CXUIBaseScene	size is a minimum (last own field 0x8c); no allocation seen; ctor 00416250 zeroes up to 0x80
+field	CPrivateMatchBase	0x54	uint	field_54	zeroed in ctor; compared to a param_2 value in methods
+field	CPrivateMatchBase	0x58	uint	field_58	zeroed in ctor; passed to Wrap_ResetSetValueInvoke in methods
+field	CPrivateMatchBase	0x5c	uint	field_5c	zeroed in ctor; compared to a param_2 value in a method
+field	CPrivateMatchBase	0x60	uint	field_60	zeroed in ctor
+field	CPrivateMatchBase	0x64	uint	field_64	zeroed in ctor
+field	CPrivateMatchBase	0x68	uint	field_68	zeroed in ctor
+field	CPrivateMatchBase	0x6c	uint	field_6c	zeroed in ctor
+field	CPrivateMatchBase	0x70	uint	field_70	zeroed in ctor
+field	CPrivateMatchBase	0x74	uint	field_74	zeroed in ctor
+field	CPrivateMatchBase	0x78	uint	field_78	zeroed in ctor
+field	CPrivateMatchBase	0x7c	uint	field_7c	zeroed in ctor
+field	CPrivateMatchBase	0x80	uint	field_80	zeroed in ctor
+field	CPrivateMatchBase	0x85	byte	field_85	passed to State_TransitionCheck; set to 1 in a method
+field	CPrivateMatchBase	0x86	bool	field_86	set to 0 or 1 in methods
+field	CPrivateMatchBase	0x88	int	field_88	read in a method (not set in ctor)
+field	CPrivateMatchBase	0x8c	int	field_8c	compared with -1 in a method (not set in ctor)

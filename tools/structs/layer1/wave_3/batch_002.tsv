@@ -1,0 +1,103 @@
+# Struct spec, layer 1 (layout only), wave 3 batch 002. Format as tools/structs/adept_entity.tsv.
+# Base occupies offset 0; only offsets >= base SPEC size are listed. Evidence: ctor_dtor (stores + zeroing) and field_usage.py.
+struct	sr::SimpleMesh	0x38	Adept::Component	ctor stores vftable, zeroes 0x28/0x2c/0x34, sets 0x30 to -1; size is a minimum (last field 0x34)
+field	sr::SimpleMesh	0x28	uint	field_28	low dword of a 64-bit value with 0x2c; zeroed in ctor
+field	sr::SimpleMesh	0x2c	int	field_2c	high dword of the 64-bit value at 0x28 (sign-extended add in a method)
+field	sr::SimpleMesh	0x30	int	index_30	-1 in ctor (unset index); a ushort lookup result is stored here in another method
+field	sr::SimpleMesh	0x34	Handle	hRef34	handle into g_HandleTable, validated (generation check) before use; dtor calls its object vfunc +0x1c
+
+struct	Adept::EntityModelClassData	0x28	Adept::ComponentModelClassData	no own fields seen in ctor (only vftable at 0x00, base); size is the base size
+# no field lines: ctor_dtor 0052f2a0 only calls the base ctor and stores the vftable
+
+struct	Adept::WorldModel	0x78	Adept::EntityModel	base size 0x60 from the spec; ctor zeroes 0x60-0x74 and sets 0x68-0x74 from globals DAT_01277b08/0c; size is a minimum (last field 0x74)
+field	Adept::WorldModel	0x60	void*	ptr_60	freed with Mem_FreeOrRelease in dtor (zeroed in ctor)
+field	Adept::WorldModel	0x64	uint	field_64	compared with a DAT value in one method
+field	Adept::WorldModel	0x68	uint[4]	pair_68	four dwords; 0x68/0x6c and 0x70/0x74 set from the same globals in ctor
+
+struct	PixelStorm::EventModel	0xe0	Adept::EntityModel	base size 0x60 from the spec; ctor sets many fields; size is a minimum (last field 0xdc)
+field	PixelStorm::EventModel	0x60	byte	flag_60	set to 1 in ctor
+field	PixelStorm::EventModel	0x61	byte	flag_61	set to 1 in ctor
+field	PixelStorm::EventModel	0x62	byte	flag_62	set to 1 in ctor
+field	PixelStorm::EventModel	0x64	uint	field_64	copied from global DAT_01279040 in ctor
+field	PixelStorm::EventModel	0x68	uint	field_68	copied from global DAT_01279044 in ctor
+field	PixelStorm::EventModel	0x6c	uint	field_6c	copied from global DAT_01279048 in ctor
+field	PixelStorm::EventModel	0x70	float[4]	vec_70	four floats copied from globals DAT_01277b60..6c (init 0, 0, 0, 1.0)
+field	PixelStorm::EventModel	0x80	int	field_80	set to 2 in ctor
+field	PixelStorm::EventModel	0x88	uint	field_88	copied from global DAT_01277b08 in ctor
+field	PixelStorm::EventModel	0x8c	uint	field_8c	copied from global DAT_01277b0c in ctor
+field	PixelStorm::EventModel	0x90	int	field_90	zeroed in ctor
+field	PixelStorm::EventModel	0x94	int	field_94	zeroed in ctor
+field	PixelStorm::EventModel	0x98	float	field_98	0x42480000 = 50.0 in ctor
+field	PixelStorm::EventModel	0x9c	void*	ptr_9c	refcounted buffer (InterlockedDecrement on [ptr-4] in dtor)
+field	PixelStorm::EventModel	0xa0	uint	field_a0	zeroed in ctor
+field	PixelStorm::EventModel	0xa4	uint	field_a4	zeroed in ctor
+field	PixelStorm::EventModel	0xa8	uint	field_a8	zeroed in ctor
+field	PixelStorm::EventModel	0xac	int	field_ac	4 in ctor
+field	PixelStorm::EventModel	0xb0	uint	field_b0	zeroed in ctor
+field	PixelStorm::EventModel	0xb4	uint	field_b4	zeroed in ctor
+field	PixelStorm::EventModel	0xb8	byte	byte_b8	zeroed in ctor
+field	PixelStorm::EventModel	0xbc	void*	ptr_bc	zeroed in ctor; pointer freed by a method
+field	PixelStorm::EventModel	0xc0	uint	field_c0	zeroed in ctor
+field	PixelStorm::EventModel	0xc4	void*	ptr_c4	zeroed in ctor; pointer freed by a method
+field	PixelStorm::EventModel	0xc8	uint	field_c8	zeroed in ctor
+field	PixelStorm::EventModel	0xcc	uint	field_cc	zeroed in ctor
+field	PixelStorm::EventModel	0xd0	void*	obj_d0	object with vfunc +0x10 called; zeroed in ctor
+field	PixelStorm::EventModel	0xd8	uint	field_d8	zeroed in ctor
+field	PixelStorm::EventModel	0xdc	uint	field_dc	zeroed in ctor
+
+struct	Adept::GameTypeRounds	0xf0	Adept::GameType	base size 0x69 from the spec; ctor writes 0xa8-0xe8; size is a minimum (last field 0xe8)
+field	Adept::GameTypeRounds	0x70	double	time_70	read with fVar1 in several time/round computations
+field	Adept::GameTypeRounds	0x78	double	time_78	same family as 0x70 (time arithmetic)
+field	Adept::GameTypeRounds	0x80	double	time_80	same family as 0x70 (time arithmetic)
+field	Adept::GameTypeRounds	0x88	double	time_88	same family as 0x70 (time arithmetic)
+field	Adept::GameTypeRounds	0x90	double	time_90	same family as 0x70 (time arithmetic)
+field	Adept::GameTypeRounds	0x98	double	time_98	same family as 0x70 (time arithmetic)
+field	Adept::GameTypeRounds	0xa0	double	time_a0	same family as 0x70 (time arithmetic)
+field	Adept::GameTypeRounds	0xa8	int	field_a8	zeroed in ctor; compared with 9 in a method
+field	Adept::GameTypeRounds	0xac	int	field_ac	zeroed in ctor; compared with the int at 0xc8
+field	Adept::GameTypeRounds	0xb0	int	field_b0	zeroed in ctor
+field	Adept::GameTypeRounds	0xb4	byte	byte_b4	zeroed in ctor
+field	Adept::GameTypeRounds	0xb5	byte	byte_b5	zeroed in ctor
+field	Adept::GameTypeRounds	0xb8	int	field_b8	10 in ctor
+field	Adept::GameTypeRounds	0xbc	int	field_bc	zeroed in ctor
+field	Adept::GameTypeRounds	0xc0	int	field_c0	10 in ctor
+field	Adept::GameTypeRounds	0xc4	byte	byte_c4	cleared in several methods
+field	Adept::GameTypeRounds	0xc5	byte	byte_c5	cleared in several methods
+field	Adept::GameTypeRounds	0xc8	int	field_c8	zeroed in ctor; compared with 0xac
+field	Adept::GameTypeRounds	0xd0	double	time_d0	-1.0 in ctor (0xbff0000000000000)
+field	Adept::GameTypeRounds	0xd8	double	time_d8	-1.0 in ctor (0xbff0000000000000)
+field	Adept::GameTypeRounds	0xe0	byte	byte_e0	set to 1 in one method, 0 in another
+field	Adept::GameTypeRounds	0xe2	byte	byte_e2	zeroed in ctor
+field	Adept::GameTypeRounds	0xe8	double	dbl_e8	10.0 in ctor (0x4024000000000000)
+
+struct	Adept::ComponentClassData	0x44	Adept::ReceiverClassData	base size 0x40 from the spec; ctor zeroes 0x40; size is a minimum
+field	Adept::ComponentClassData	0x40	uint	field_40	zeroed in ctor
+
+struct	srPCRenderThread	0x78	Adept::RenderThread	base size 0x34 from the spec; ctor sets 0x34/0x38 to 1.0f and 0x6c/0x70/0x74; size is a minimum
+field	srPCRenderThread	0x34	float	field_34	1.0f in ctor
+field	srPCRenderThread	0x38	float	field_38	1.0f in ctor
+field	srPCRenderThread	0x44	byte	byte_44	zeroed in ctor
+field	srPCRenderThread	0x6c	int	field_6c	0x500 (1280) in ctor
+field	srPCRenderThread	0x70	int	field_70	0x2d0 (720) in ctor
+field	srPCRenderThread	0x74	int	field_74	1 in ctor
+
+struct	Adept::BipedElement	0x2b4	Adept::RootJointElement	base size 0x27c from the spec; ctor zeroes 0x280-0x2b0; freed in dtor: 0x2ac, 0x2a4 (array, count at -4), 0x294
+field	Adept::BipedElement	0x280	uint	field_280	zeroed in ctor; 0x280/0x284 tested together as a non-zero pair
+field	Adept::BipedElement	0x284	uint	field_284	zeroed in ctor; see 0x280
+field	Adept::BipedElement	0x288	Handle	hRef288	handle into g_HandleTable, validated (generation check) before use
+field	Adept::BipedElement	0x28c	float	field_28c	-1.0f in ctor; compared with -1.0 in a method
+field	Adept::BipedElement	0x290	float	field_290	-1.0f in ctor
+field	Adept::BipedElement	0x294	void*	ptr_294	zeroed in ctor; freed in dtor (Mem_FreeOrRelease)
+field	Adept::BipedElement	0x298	uint	field_298	zeroed in ctor
+field	Adept::BipedElement	0x29c	void*	ptr_29c	zeroed in ctor; read as a base address in a method
+field	Adept::BipedElement	0x2a0	uint	field_2a0	zeroed in ctor
+field	Adept::BipedElement	0x2a4	void*	arr_2a4	zeroed in ctor; array of 4-byte elements, element count at [ptr-4]; released in dtor
+field	Adept::BipedElement	0x2a8	uint	field_2a8	zeroed in ctor
+field	Adept::BipedElement	0x2ac	void*	ptr_2ac	zeroed in ctor; freed in dtor (Mem_FreeOrRelease)
+field	Adept::BipedElement	0x2b0	uint	field_2b0	zeroed in ctor
+
+struct	Adept::WeaponElement	0x27c	Adept::RootJointElement	no own fields found: every offset in its methods (0x004-0x244) is below the base size 0x27c; size is the base size
+# no field lines: all offsets used by its methods lie in the base range
+
+struct	Adept::IKSite	0x64	Adept::ScalarSite	base size 0x54 from the spec; size is a minimum (last field 0x60)
+field	Adept::IKSite	0x60	int	field_60	set to 2 and to 0 in methods (state-like value)

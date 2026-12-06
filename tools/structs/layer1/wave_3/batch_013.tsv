@@ -1,0 +1,120 @@
+# wave 3 batch 013 (layer 1, layout only). Evidence: field_usage.py, ctor/dtor bodies. Base sizes from the SPEC files named in the list.
+struct	sr::OrderFormsrEvent	0xf8	PixelStorm::OrderFormEffect	derived from OrderFormEffect (base size 0xe0 from its SPEC); size is a minimum (last field 0xf4); ctor 007fa2a0 / 007f9f50
+field	sr::OrderFormsrEvent	0xe0	uint	field_e0	zeroed in ctor
+field	sr::OrderFormsrEvent	0xe4	bool	field_e4	set 1 in ctor
+field	sr::OrderFormsrEvent	0xe5	bool	field_e5	set 0 in ctor
+field	sr::OrderFormsrEvent	0xe6	bool	field_e6	set 1 in ctor
+field	sr::OrderFormsrEvent	0xe8	uint	field_e8	zeroed in ctor
+field	sr::OrderFormsrEvent	0xec	float	field_ec	1.0f in ctor
+field	sr::OrderFormsrEvent	0xf0	uint	field_f0	zeroed in ctor
+field	sr::OrderFormsrEvent	0xf4	float	field_f4	1.0f in ctor
+
+struct	sr::MultipassSnapshot	0x450	PixelStorm::PixelStormSnapshot	base PixelStormSnapshot size 0x354 (its base Adept::SectorMapSnapshot); ctor is hidden under std::bad_alloc::ctor_dtor 007ccaa0 (in_ECX is int*, so index N = offset N*4); size is a minimum (last field 0x44c)
+field	sr::MultipassSnapshot	0x380	bool	field_380	flag tested in several methods
+field	sr::MultipassSnapshot	0x381	bool	field_381	flag tested in methods
+field	sr::MultipassSnapshot	0x382	bool	field_382	flag tested in methods
+field	sr::MultipassSnapshot	0x383	bool	field_383	flag tested in methods
+field	sr::MultipassSnapshot	0x384	bool	field_384	flag tested in methods
+field	sr::MultipassSnapshot	0x385	bool	field_385	flag tested in methods
+field	sr::MultipassSnapshot	0x386	bool	field_386	flag tested in methods
+field	sr::MultipassSnapshot	0x387	bool	field_387	flag tested in methods
+field	sr::MultipassSnapshot	0x388	uint	field_388	zeroed in hidden ctor
+field	sr::MultipassSnapshot	0x38c	uint	field_38c	zeroed in hidden ctor
+field	sr::MultipassSnapshot	0x390	void*	field_390	freed with Mem_FreeOrRelease if non-null (dtor)
+field	sr::MultipassSnapshot	0x394	uint	field_394	zeroed in hidden ctor
+field	sr::MultipassSnapshot	0x398	bool	field_398	zeroed in ctor and in a method
+field	sr::MultipassSnapshot	0x39c	void*	field_39c	freed with Mem_FreeOrRelease if non-null (dtor)
+field	sr::MultipassSnapshot	0x3a0	uint	field_3a0	zeroed in hidden ctor
+field	sr::MultipassSnapshot	0x3a4	uint	field_3a4	zeroed in hidden ctor
+field	sr::MultipassSnapshot	0x3a8	void*	field_3a8	vector begin (count at -4, eh destructor in dtor); 0x14-byte records at 0x3a8, 0x3bc, 0x3d0, 0x3e4, 0x3f8, 0x40c, 0x420
+field	sr::MultipassSnapshot	0x3bc	void*	field_3bc	vector begin, same pattern as 0x3a8
+field	sr::MultipassSnapshot	0x3d0	void*	field_3d0	vector begin, same pattern as 0x3a8
+field	sr::MultipassSnapshot	0x3e4	void*	field_3e4	vector begin, same pattern as 0x3a8
+field	sr::MultipassSnapshot	0x3f8	void*	field_3f8	vector begin, same pattern as 0x3a8
+field	sr::MultipassSnapshot	0x40c	void*	field_40c	vector begin, same pattern as 0x3a8
+field	sr::MultipassSnapshot	0x420	void*	field_420	vector begin, same pattern as 0x3a8
+field	sr::MultipassSnapshot	0x430	void*	field_430	freed with Mem_FreeOrRelease if non-null (dtor)
+field	sr::MultipassSnapshot	0x440	float	field_440	set from constant in a method
+field	sr::MultipassSnapshot	0x444	float	field_444	set from constant in a method
+field	sr::MultipassSnapshot	0x448	float	field_448	set in a method
+field	sr::MultipassSnapshot	0x44c	float	field_44c	set in a method
+
+struct	XUI::CSRScoreBoardList1	0x10	XUI::CSRScoreBoardList	no own fields found; ctor 0040f9b0 calls base ctor and stores its vftable at 0x00; size = base size
+struct	XUI::CSRScoreBoardList2	0x10	XUI::CSRScoreBoardList	no own fields found; ctor 0040fa90 same as CSRScoreBoardList1; size = base size
+
+struct	sr::Difficulty	0x84	gaia::Difficulty	base Difficulty size 0x24 (its base Adept::Difficulty); 24 object pointers at 0x24-0x80, each gets vfunc +0x1c in dtor 008fbfd0; size is a minimum (last field 0x80)
+field	sr::Difficulty	0x24	void*	field_24	object pointer, vfunc +0x1c called in dtor
+field	sr::Difficulty	0x28	void*	field_28	object pointer, vfunc +0x1c called in dtor
+field	sr::Difficulty	0x2c	void*	field_2c	object pointer, vfunc +0x1c called in dtor
+field	sr::Difficulty	0x30	void*	field_30	object pointer, vfunc +0x1c called in dtor
+field	sr::Difficulty	0x34	void*	field_34	object pointer, vfunc +0x1c called in dtor
+field	sr::Difficulty	0x38	void*	field_38	object pointer, vfunc +0x1c called in dtor
+field	sr::Difficulty	0x3c	void*	field_3c	object pointer, vfunc +0x1c called in dtor
+field	sr::Difficulty	0x40	void*	field_40	object pointer, vfunc +0x1c called in dtor
+field	sr::Difficulty	0x44	void*	field_44	object pointer, vfunc +0x1c called in dtor
+field	sr::Difficulty	0x48	void*	field_48	object pointer, vfunc +0x1c called in dtor
+field	sr::Difficulty	0x4c	void*	field_4c	object pointer, vfunc +0x1c called in dtor
+field	sr::Difficulty	0x50	void*	field_50	object pointer, vfunc +0x1c called in dtor
+field	sr::Difficulty	0x54	void*	field_54	object pointer, vfunc +0x1c called in dtor
+field	sr::Difficulty	0x58	void*	field_58	object pointer, vfunc +0x1c called in dtor
+field	sr::Difficulty	0x5c	void*	field_5c	object pointer, vfunc +0x1c called in dtor
+field	sr::Difficulty	0x60	void*	field_60	object pointer, vfunc +0x1c called in dtor
+field	sr::Difficulty	0x64	void*	field_64	object pointer, vfunc +0x1c called in dtor
+field	sr::Difficulty	0x68	void*	field_68	object pointer, vfunc +0x1c called in dtor
+field	sr::Difficulty	0x6c	void*	field_6c	object pointer, vfunc +0x1c called in dtor
+field	sr::Difficulty	0x70	void*	field_70	object pointer, vfunc +0x1c called in dtor
+field	sr::Difficulty	0x74	void*	field_74	object pointer, vfunc +0x1c called in dtor
+field	sr::Difficulty	0x78	void*	field_78	object pointer, vfunc +0x1c called in dtor
+field	sr::Difficulty	0x7c	void*	field_7c	object pointer, vfunc +0x1c called in dtor
+field	sr::Difficulty	0x80	void*	field_80	object pointer, vfunc +0x1c called in dtor
+
+struct	sr::srCinema	0xd9	gaia::gaiaCinema	base gaiaCinema size 0x6c (its base Adept::Cinema); ctor 008b27b0 (base ctor first, then fields); size is a minimum (last field 0xd8)
+field	sr::srCinema	0x74	void*	list_head	sentinel node of a self-linked list (+4/+8 point back to it), node flag at +0x15; allocated in ctor via std::bad_alloc::ctor_dtor
+field	sr::srCinema	0x78	int	field_78	zeroed in ctor
+field	sr::srCinema	0x7c	int	field_7c	zeroed in ctor
+field	sr::srCinema	0x80	int	field_80	zeroed in ctor
+field	sr::srCinema	0x84	void*	field_84	object pointer; Obj_SetMatrix3x4FromArray on +0x170
+field	sr::srCinema	0xa8	Handle	field_a8	handle (g_HandleTable lookup)
+field	sr::srCinema	0xac	Handle	field_ac	handle (g_HandleTable lookup)
+field	sr::srCinema	0xb0	int	field_b0	zeroed in ctor, then set to the DAT_01277b08 pair value
+field	sr::srCinema	0xb4	int	field_b4	zeroed in ctor, then set to the DAT_01277b0c pair value
+field	sr::srCinema	0xb8	int	field_b8	zeroed in ctor, then set to the DAT_01277b08 pair value
+field	sr::srCinema	0xbc	int	field_bc	zeroed in ctor, then set to the DAT_01277b0c pair value
+field	sr::srCinema	0xc0	float[3]	field_c0	copied from vf19 param_2 (type assumed float)
+field	sr::srCinema	0xcc	float[3]	field_cc	copied from vf19 param_3 (type assumed float)
+field	sr::srCinema	0xd8	bool	field_d8	0 in ctor, 1 in vf19
+
+struct	sr::srMission	0x1f3	gaia::gaiaMission	base gaiaMission size 0x178 (its base Adept::Mission); ctor 008b7ad0 (base ctor first, then fields); size is a minimum (last field 0x1f2)
+field	sr::srMission	0x178	int	field_178	zeroed in ctor
+field	sr::srMission	0x17c	int	field_17c	zeroed in ctor
+field	sr::srMission	0x1b0	int	field_1b0	zeroed in ctor
+field	sr::srMission	0x1b4	int	field_1b4	zeroed in ctor
+field	sr::srMission	0x1b8	int	field_1b8	zeroed in ctor
+field	sr::srMission	0x1bc	int	field_1bc	zeroed in ctor
+field	sr::srMission	0x1c4	void*	field_1c4	allocated via std::bad_alloc::ctor_dtor in ctor
+field	sr::srMission	0x1c8	int	field_1c8	zeroed in ctor
+field	sr::srMission	0x1cc	int	field_1cc	-1 in ctor
+field	sr::srMission	0x1d0	void*	field_1d0	freed with Mem_FreeOrRelease if non-null (dtor)
+field	sr::srMission	0x1d4	int	field_1d4	zeroed in ctor
+field	sr::srMission	0x1dc	void*	field_1dc	range begin (loop 0x1dc..0x1e0), freed in dtor
+field	sr::srMission	0x1e0	void*	field_1e0	range end (loop bound)
+field	sr::srMission	0x1e4	int	field_1e4	zeroed in ctor
+field	sr::srMission	0x1e8	void*	field_1e8	Connect::NodeCache object, dtor and free in dtor
+field	sr::srMission	0x1ec	void*	field_1ec	object pointer, vfunc +0x1c called in dtor
+field	sr::srMission	0x1f0	bool	field_1f0	1 in ctor
+field	sr::srMission	0x1f1	bool	field_1f1	0 in ctor
+field	sr::srMission	0x1f2	bool	field_1f2	0 in ctor
+
+struct	sr::srWorld	0x1e0	gaia::gaiaWorld	base gaiaWorld size 0x1b8 (its base Havok::World); ctor 008faa50 / dtor 008faad0; size is a minimum (CRITICAL_SECTION ends at 0x1e0)
+field	sr::srWorld	0x1bc	void*	field_1bc	allocated via std::bad_alloc::ctor_dtor in ctor
+field	sr::srWorld	0x1c0	int	field_1c0	zeroed in ctor
+field	sr::srWorld	0x1c4	int	field_1c4	-1 in ctor
+field	sr::srWorld	0x1c8	byte[0x18]	critical_section	CRITICAL_SECTION: InitializeCriticalSection in ctor, DeleteCriticalSection in dtor
+
+struct	sr::srBipedAnimStateEngine	0x7c	sr::BipedAnimStateEngine	no own fields: every offset used by the methods (0x04-0x78) is inside the base (size 0x7c, its base Anim::AnimStateEngine); size = base size
+struct	sr::AmmoModel	0x6c	sr::ComponentModel	base ComponentModel size 0x50 (its base Adept::ComponentModel); no ctor in index (vf00 is dtor); size is a minimum (last field 0x68)
+field	sr::AmmoModel	0x58	uint	field_58	mask-select result (~a & b | c & d) written in vf01
+field	sr::AmmoModel	0x5c	uint	field_5c	mask-select result (same pattern as 0x58)
+field	sr::AmmoModel	0x60	uint	field_60	mask-select result (same pattern as 0x58)
+field	sr::AmmoModel	0x64	uint	field_64	mask-select result (same pattern as 0x58)
+field	sr::AmmoModel	0x68	uint	field_68	zeroed in a method

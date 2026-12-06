@@ -1,0 +1,157 @@
+# wave 3 batch 009 (layer 1). Base CXUIBaseScene (spec size 0x51) at 0x0 for 9 classes: only offsets >= 0x51 are listed. Derived ctors also store 0x04-0x50 (base range, not listed).
+# DirectX::JoystickAxisBinding: base DirectX::DeviceAxisBinding (spec size 0x20) at 0x0; only offsets >= 0x20 listed.
+# VoteKickScene ctor is filed under Netlib::UserIdentifier::ctor_dtor at 00418410 (it stores VoteKickScene::vftable); no method rename for it.
+struct	CSettings_Control_Xbox_Advanced	0x182	CXUIBaseScene	base size 0x51 from spec; own fields from 0x54; size is a minimum (last field 0x181)
+field	CSettings_Control_Xbox_Advanced	0x54	uint	field_54	zeroed in ctor
+field	CSettings_Control_Xbox_Advanced	0x58	uint	field_58	zeroed in ctor; passed to Wrap_Vec4TempInvoke
+field	CSettings_Control_Xbox_Advanced	0x5c	uint	field_5c	zeroed in ctor; passed to Class_FindTypeIn4Slots
+field	CSettings_Control_Xbox_Advanced	0x60	uint	field_60	zeroed in ctor; passed to Class_FindTypeIn4Slots
+field	CSettings_Control_Xbox_Advanced	0x64	Handle	field_64	zeroed in ctor; passed to Query_ReadVec3ResultByHandle (type from name only)
+field	CSettings_Control_Xbox_Advanced	0x68	Handle	field_68	zeroed in ctor; passed to Query_ReadVec3ResultByHandle (type from name only)
+field	CSettings_Control_Xbox_Advanced	0x180	bool	field_180	tested in 3 methods, set to 0
+field	CSettings_Control_Xbox_Advanced	0x181	bool	field_181	tested in 3 methods, set to 0
+method	00416c40	Ctor	ctor: stores vftable at 0x00, zeroes fields, base-range init
+
+struct	CSettings_Control_Xbox_Buttons	0x58	CXUIBaseScene	base size 0x51 from spec; own fields from 0x54; size is a minimum (last field 0x54)
+field	CSettings_Control_Xbox_Buttons	0x54	uint	field_54	zeroed in ctor and in methods; copied to 0x48
+method	00416ce0	Ctor	ctor: stores vftable at 0x00, zeroes fields, base-range init
+
+struct	CSettings_Control_Xbox_Thumbsticks	0x58	CXUIBaseScene	base size 0x51 from spec; own fields from 0x54; size is a minimum (last field 0x54)
+field	CSettings_Control_Xbox_Thumbsticks	0x54	uint	field_54	zeroed in ctor and in methods; copied to 0x48
+method	00416d70	Ctor	ctor: stores vftable at 0x00, zeroes fields, base-range init
+
+struct	CSettings_Video	0xbe	CXUIBaseScene	base size 0x51 from spec; own fields from 0x54; size is a minimum (last field 0xbd)
+field	CSettings_Video	0x54	uint	field_54	zeroed in ctor
+field	CSettings_Video	0x58	uint	field_58	zeroed in ctor; passed to Wrap_InitSetValueInvoke
+field	CSettings_Video	0x5c	uint	field_5c	zeroed in ctor; passed to Class_FindTypeIn4Slots
+field	CSettings_Video	0x60	uint	field_60	zeroed in ctor; passed to Wrap_InitSetValueInvoke
+field	CSettings_Video	0x64	uint	field_64	zeroed in ctor; compared with field at 0x0c in a method
+field	CSettings_Video	0x68	uint	field_68	zeroed in ctor; passed to Wrap_InitSetValueInvoke and Xui_SetElementByName
+field	CSettings_Video	0x6c	uint	field_6c	set to 0xe in ctor; a 0x28-byte call uses this+0x6c as a block address (0x6c-0x93 may be one block, not split)
+field	CSettings_Video	0x70	float	field_70	set to param * (1/256) in 3 methods
+field	CSettings_Video	0x74	int	field_74	compared with field_9c in 3 methods
+field	CSettings_Video	0x78	int	field_78	compared with field_a0 in 3 methods
+field	CSettings_Video	0x7c	bool	field_7c	set to 0 or 1 in 2 methods; compared with field_a4
+field	CSettings_Video	0x90	uint	field_90	passed to Xui_SetElementByName
+field	CSettings_Video	0x94	uint	field_94	set to 0xe in ctor and in one method
+field	CSettings_Video	0x9c	int	field_9c	compared with field_74
+field	CSettings_Video	0xa0	int	field_a0	compared with field_78
+field	CSettings_Video	0xa4	bool	field_a4	compared with field_7c
+field	CSettings_Video	0xbc	bool	field_bc	set to 0 or 1 in 4 methods
+field	CSettings_Video	0xbd	bool	field_bd	set in 3 methods
+method	00416dc0	Ctor	ctor: stores vftable at 0x00, zeroes fields, sets 0xe at 0x6c and 0x94
+
+struct	CSettings_Video_Advanced	0xbd	CXUIBaseScene	base size 0x51 from spec; own fields from 0x54; size is a minimum (last field 0xbc)
+field	CSettings_Video_Advanced	0x54	uint	field_54	zeroed in ctor
+field	CSettings_Video_Advanced	0x58	uint	field_58	zeroed in ctor; compared with param in a method
+field	CSettings_Video_Advanced	0x5c	uint	field_5c	zeroed in ctor; compared with param in a method
+field	CSettings_Video_Advanced	0x60	uint	field_60	zeroed in ctor; compared with param in a method
+field	CSettings_Video_Advanced	0x64	uint	field_64	zeroed in ctor; passed to Wrap_ReadOutViaHandleC
+field	CSettings_Video_Advanced	0x68	uint	field_68	zeroed in ctor; passed to Wrap_ReadOutViaHandleC
+field	CSettings_Video_Advanced	0x6c	uint	field_6c	set to 0xe in ctor; a 0x28-byte call uses this+0x6c as a block address
+field	CSettings_Video_Advanced	0x84	bool[5]	field_84	five bools (0x84-0x88) set from the same test in one method
+field	CSettings_Video_Advanced	0x8c	uint	field_8c	set to 0 in ctor and to 2 in one method
+field	CSettings_Video_Advanced	0x94	uint	field_94	set to 0xe in ctor
+field	CSettings_Video_Advanced	0xbc	bool	field_bc	tested in 2 methods, zeroed in one
+method	00416e30	Ctor	ctor: stores vftable at 0x00, zeroes fields, sets 0xe at 0x6c and 0x94
+
+struct	CStartHere	0x6c	CXUIBaseScene	base size 0x51 from spec; own fields from 0x64; size is a minimum (last field 0x68)
+field	CStartHere	0x64	uint	field_64	passed as out-parameter to Xui_GetValueByName
+field	CStartHere	0x68	uint	field_68	passed to a Xui call with 0, 0 trailing args
+
+struct	FinalLoading	0xc4	CXUIBaseScene	base size 0x51 from spec; own fields from 0x54; size is a minimum (last field 0xc0); dtor releases the refcounted pointers at 0xb8, 0xbc, 0xc0
+field	FinalLoading	0x54	uint	field_54	zeroed in ctor
+field	FinalLoading	0x58	uint	field_58	zeroed in ctor; passed to Wrap_StoreParamInvokeC
+field	FinalLoading	0x5c	uint	field_5c	zeroed in ctor
+field	FinalLoading	0x60	uint	field_60	zeroed in ctor; passed to Wrap_StoreParamInvokeC
+field	FinalLoading	0x64	uint	field_64	zeroed in ctor; passed to Wrap_StoreParamInvokeC
+field	FinalLoading	0x68	uint	field_68	zeroed in ctor
+field	FinalLoading	0x6c	uint	field_6c	zeroed in ctor; passed to Wrap_StoreParamInvokeC
+field	FinalLoading	0x70	uint	field_70	zeroed in ctor; passed to Wrap_StoreParamInvokeC
+field	FinalLoading	0x74	bool	field_74	tested in 2 methods (not zeroed in ctor)
+field	FinalLoading	0x78	int	field_78	incremented in one method (not zeroed in ctor)
+field	FinalLoading	0x7c	Handle	field_7c	passed to Xui_ApplyFlagsInit and Handle_ValidateAndFinalize (dtor)
+field	FinalLoading	0x84	int[10]	field_84	ten dwords (0x84-0xab) set to 0xffffffff in one method
+field	FinalLoading	0xb0	double	field_b0	compared against 10.0 in 2 methods
+field	FinalLoading	0xb8	void*	field_b8	refcounted buffer pointer (count at ptr-4); zeroed in ctor; released in dtor
+field	FinalLoading	0xbc	void*	field_bc	refcounted buffer pointer (count at ptr-4); zeroed in ctor; released in dtor
+field	FinalLoading	0xc0	void*	field_c0	refcounted buffer pointer (count at ptr-4); zeroed in ctor; released in dtor
+method	00418060	Ctor	ctor: stores vftable at 0x00, zeroes fields
+
+struct	VoteKickScene	0x165	CXUIBaseScene	base size 0x51 from spec; own fields from 0x54; size is a minimum (last field 0x164); ctor at 00418410 (filed as Netlib::UserIdentifier::ctor_dtor)
+field	VoteKickScene	0x54	uint	field_54	zeroed in ctor
+field	VoteKickScene	0x58	uint	field_58	zeroed in ctor; compared with param in a method
+field	VoteKickScene	0x5c	uint	field_5c	zeroed in ctor
+field	VoteKickScene	0x60	uint	field_60	zeroed in ctor
+field	VoteKickScene	0x64	uint	field_64	zeroed in ctor; passed to Wrap_ZeroSetValueInvokeB
+field	VoteKickScene	0x68	uint	field_68	zeroed in ctor; passed to Wrap_ZeroSetValueInvokeB
+field	VoteKickScene	0x6c	uint	field_6c	zeroed in ctor; compared with param in a method
+field	VoteKickScene	0x70	uint	field_70	zeroed in ctor; copied to 0x48 and 0x4c
+field	VoteKickScene	0x74	uint	field_74	zeroed in ctor; compared with param in a method
+field	VoteKickScene	0x78	uint	field_78	zeroed in ctor; compared with param in a method
+field	VoteKickScene	0x7c	uint	field_7c	zeroed in ctor; compared with param in 3 methods
+field	VoteKickScene	0x80	uint	field_80	zeroed in ctor; compared with param in 2 methods
+field	VoteKickScene	0x84	uint	field_84	zeroed in ctor; compared with param in 2 methods
+field	VoteKickScene	0x88	uint	field_88	zeroed in ctor; compared with param in a method
+field	VoteKickScene	0x8c	uint	field_8c	zeroed in ctor
+field	VoteKickScene	0x90	uint	field_90	passed to Xui_ForwardToBf02Checked
+field	VoteKickScene	0x94	uint[8]	field_94	eight dwords (0x94-0xb3) zeroed in ctor
+field	VoteKickScene	0xb8	void*	field_b8	vftable stored by ctor: embedded sub-object at 0xb8 (its fields 0xbc and 0x100 are not named)
+field	VoteKickScene	0xbc	bool	field_bc	zeroed in ctor (inside the 0xb8 sub-object)
+field	VoteKickScene	0x100	uint	field_100	zeroed in ctor (inside the 0xb8 sub-object)
+field	VoteKickScene	0x104	uint	field_104	set to 0x80000000 in ctor (inside the 0xb8 sub-object)
+field	VoteKickScene	0x108	void*	field_108	vftable stored by ctor: embedded sub-object at 0x108
+field	VoteKickScene	0x10c	bool	field_10c	zeroed in ctor (inside the 0x108 sub-object)
+field	VoteKickScene	0x150	uint	field_150	zeroed in ctor
+field	VoteKickScene	0x154	uint	field_154	set to 0x80000000 in ctor
+field	VoteKickScene	0x158	int	field_158	compared with 3 and 4 in 3 methods
+field	VoteKickScene	0x164	bool	field_164	set to 0 or 1 in 2 methods
+
+struct	XUIMessageBox	0x8c	CXUIBaseScene	base size 0x51 from spec; own fields from 0x54; size is a minimum (last field 0x88); no ctor found in the index
+field	XUIMessageBox	0x54	uint	field_54	set to 0 and 1 in methods
+field	XUIMessageBox	0x58	uint	field_58	compared with param in 2 methods
+field	XUIMessageBox	0x5c	uint	field_5c	compared with param in 2 methods
+field	XUIMessageBox	0x60	uint	field_60	passed to Xui_ForwardToBf02Checked
+field	XUIMessageBox	0x6c	uint	field_6c	read in a method and passed on
+field	XUIMessageBox	0x70	uint	field_70	passed to Wrap_ForwardFiveToMember
+field	XUIMessageBox	0x78	uint	field_78	passed to Xui_ForwardToBf02Checked
+field	XUIMessageBox	0x7c	bool	field_7c	set to 0 or 1 in 3 methods
+field	XUIMessageBox	0x7d	bool	field_7d	tested in one method
+field	XUIMessageBox	0x7e	bool	field_7e	tested in 2 methods
+field	XUIMessageBox	0x80	bool	field_80	tested in 2 methods
+field	XUIMessageBox	0x88	uint	field_88	zeroed in one method
+
+struct	DirectX::JoystickAxisBinding	0x3a5	DirectX::DeviceAxisBinding	base DeviceAxisBinding spec size 0x20 at 0x0; own fields from 0x20; size is a minimum (last field 0x3a4). Ctor 007c0b60 stores sr::FlyGhost::vftable at 0x00 (likely misattributed; the 0x0076d3f0 wrapper stores this class vftable)
+field	DirectX::JoystickAxisBinding	0x20	uint	field_20	zeroed in ctor
+field	DirectX::JoystickAxisBinding	0x24	float	field_24	ctor value 1.5
+field	DirectX::JoystickAxisBinding	0x28	float	field_28	ctor value -5.0
+field	DirectX::JoystickAxisBinding	0x2c	uint	field_2c	zeroed in ctor
+field	DirectX::JoystickAxisBinding	0x30	float	field_30	ctor value 1.0
+field	DirectX::JoystickAxisBinding	0x34	uint	field_34	zeroed in ctor
+field	DirectX::JoystickAxisBinding	0x38	float	field_38	ctor value 0.35
+field	DirectX::JoystickAxisBinding	0x3c	uint	field_3c	zeroed in ctor
+field	DirectX::JoystickAxisBinding	0x40	uint	field_40	zeroed in ctor
+field	DirectX::JoystickAxisBinding	0x44	float	field_44	ctor value 1.5
+field	DirectX::JoystickAxisBinding	0x48	float	field_48	ctor value -5.0
+field	DirectX::JoystickAxisBinding	0x50	float	field_50	ctor value 1.0
+field	DirectX::JoystickAxisBinding	0x54	uint	field_54	zeroed in ctor
+field	DirectX::JoystickAxisBinding	0x58	uint	field_58	zeroed in ctor
+field	DirectX::JoystickAxisBinding	0x5c	uint	field_5c	zeroed in ctor
+field	DirectX::JoystickAxisBinding	0x60	float	field_60	ctor value 1.0
+field	DirectX::JoystickAxisBinding	0x64	uint	field_64	zeroed in ctor
+field	DirectX::JoystickAxisBinding	0x68	uint	field_68	zeroed in ctor
+field	DirectX::JoystickAxisBinding	0x6c	uint	field_6c	zeroed in ctor
+field	DirectX::JoystickAxisBinding	0x70	float	field_70	ctor value 1.0
+field	DirectX::JoystickAxisBinding	0x74	uint	field_74	zeroed in ctor
+field	DirectX::JoystickAxisBinding	0x78	uint	field_78	zeroed in ctor
+field	DirectX::JoystickAxisBinding	0x7c	uint	field_7c	zeroed in ctor
+field	DirectX::JoystickAxisBinding	0x80	uint	field_80	zeroed in ctor
+field	DirectX::JoystickAxisBinding	0x84	float	field_84	ctor value 1.0
+field	DirectX::JoystickAxisBinding	0x88	bool	field_88	set to 0 in ctor
+field	DirectX::JoystickAxisBinding	0x89	bool	field_89	set to 1 in ctor
+field	DirectX::JoystickAxisBinding	0x8a	bool	field_8a	set to 0 in ctor
+field	DirectX::JoystickAxisBinding	0x8b	bool	field_8b	set to 1 in ctor
+field	DirectX::JoystickAxisBinding	0x8c	DirectX::DeviceAxisBinding[6]	field_8c	six DeviceAxisBinding sub-objects at stride 0x20 (0x8c, 0xac, 0xcc, 0xec, 0x10c, 0x12c); ctor sets each vftable; names TransY, TransX, Pitch, Left/Right Trigger
+field	DirectX::JoystickAxisBinding	0x14c	byte[0x258]	field_14c	ten JoystickSwitchBinding sub-objects at stride 0x3c (0x14c-0x3a3); spec not known, layout not split
+field	DirectX::JoystickAxisBinding	0x3a4	bool	field_3a4	set from ctor param_2
+method	007c0b60	Ctor	ctor: stores vftable, builds the axis and switch bindings, sets default floats

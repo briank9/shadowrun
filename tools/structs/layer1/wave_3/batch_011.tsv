@@ -1,0 +1,153 @@
+# Struct spec (layer 1), wave 3 batch 011. Fields come from the HIDDEN ctor/dtor functions the list names (filed under other classes, read by address) and from the class's own vftable stores.
+# Dycon messages: base Netlib::DyconetMessengerMessage (size 0x69, from wave_2) at 0x0. Only offsets >= 0x69 are listed. The base ctor writes an 8-byte copy at 0x68 plus a 2-byte copy at 0x70, so 0x70 is listed as short; 0x68 belongs to the base (field_68) and is not re-listed.
+# Layout shared by the Dycon message ctors: 0x78 = vftable of an embedded DyconetConnectionIdentifier-like sub-object, 0x7c..0xbb = 16-dword block copied from a param (or byte 0x7c = 0 when no param), 0xc0/0xc4 = time-like pair with 0x80000000 as "unset", 0xc8/0xcc = embedded or int values.
+# Several hidden ctors (JoinRequest, JoinResponse, LeaveRequest) also write a large sub-object region up to 0x22c..0x288 (NetworkAddress/UserIdentifier-named ctors). Those sizes are minimums covering the ctor writes; the ctors are misfiled so the ownership of that region is not proven.
+# Size is a minimum (last ctor-written offset), no allocation size visible.
+struct	Netlib::DyconetJoinRequestMessage	0x230	Netlib::DyconetMessengerMessage	base size 0x69 from wave_2; ctors 00646290 (UserIdentifier-named) and 00646580 (Moniker-named) store DyconetJoinRequestMessage vftable at 0x00; last write 0x22c; size is a minimum
+field	Netlib::DyconetJoinRequestMessage	0x70	short	field_70	2-byte copy from param_2+8 (00646580)
+field	Netlib::DyconetJoinRequestMessage	0x78	void*	field_78	vftable of embedded DyconetConnectionIdentifier sub-object
+field	Netlib::DyconetJoinRequestMessage	0x7c	byte[0x40]	field_7c	16-dword block copied from param_3 (00646580); byte 0x7c zeroed in 00646290
+field	Netlib::DyconetJoinRequestMessage	0xc0	uint	field_c0	0 or copied from param_3
+field	Netlib::DyconetJoinRequestMessage	0xc4	uint	field_c4	0x80000000 (unset) in ctors
+field	Netlib::DyconetJoinRequestMessage	0xcc	byte[0x40]	field_cc	16-dword block copied from param_4 (00646580); byte 0xcc zeroed in 00646290
+field	Netlib::DyconetJoinRequestMessage	0x110	uint	field_110	0 or copied from param_4
+field	Netlib::DyconetJoinRequestMessage	0x114	uint	field_114	0x80000000 (unset) in ctors
+field	Netlib::DyconetJoinRequestMessage	0x118	uint	field_118	2 in 00646290, copied from *param_5 in 00646580
+field	Netlib::DyconetJoinRequestMessage	0x11c	ushort	field_11c	zeroed in ctor
+field	Netlib::DyconetJoinRequestMessage	0x11e	ushort	field_11e	zeroed in ctor; self-pointer target at 0x120
+field	Netlib::DyconetJoinRequestMessage	0x120	void*	field_120	set to this+0x11e (self pointer)
+field	Netlib::DyconetJoinRequestMessage	0x124	void*	field_124	vftable of embedded NetworkTrunkPortAddress sub-object
+field	Netlib::DyconetJoinRequestMessage	0x128	byte	field_128	zeroed in ctor
+field	Netlib::DyconetJoinRequestMessage	0x168	void*	field_168	vftable of embedded NetworkAddress sub-object (00646290)
+field	Netlib::DyconetJoinRequestMessage	0x16c	byte	field_16c	zeroed in ctor (00646290)
+field	Netlib::DyconetJoinRequestMessage	0x1ac	byte	field_1ac	set to 1 in ctor (00646290)
+field	Netlib::DyconetJoinRequestMessage	0x1d4	uint	field_1d4	set to 4 in ctor (00646290)
+field	Netlib::DyconetJoinRequestMessage	0x1d8	uint	field_1d8	0x80000000 (unset) in ctor (00646290)
+field	Netlib::DyconetJoinRequestMessage	0x1dc	uint	field_1dc	copied from param_8 (00646580)
+field	Netlib::DyconetJoinRequestMessage	0x1e0	void*	field_1e0	vftable of embedded DyconetConnectionIdentifier sub-object
+field	Netlib::DyconetJoinRequestMessage	0x1e4	byte	field_1e4	zeroed in ctor
+field	Netlib::DyconetJoinRequestMessage	0x228	uint	field_228	0 or copied from *param_9+0x48 (00646580)
+field	Netlib::DyconetJoinRequestMessage	0x22c	uint	field_22c	0x80000000 (unset) or copied from param_9+0x4c (00646580)
+
+struct	Netlib::DyconetJoinResponseMessage	0x288	Netlib::DyconetMessengerMessage	base size 0x69 from wave_2; ctors 0063f550 (NetworkAddress-named) and 006444c0 (NetworkAddress-named, same body) store DyconetJoinResponseMessage vftable at 0x00; last write 0x284; size is a minimum
+field	Netlib::DyconetJoinResponseMessage	0x78	void*	field_78	vftable of embedded DyconetConnectionIdentifier sub-object
+field	Netlib::DyconetJoinResponseMessage	0x7c	byte	field_7c	zeroed in ctor
+field	Netlib::DyconetJoinResponseMessage	0xc0	uint	field_c0	zeroed in ctor
+field	Netlib::DyconetJoinResponseMessage	0xc4	uint	field_c4	0x80000000 (unset) in ctor
+field	Netlib::DyconetJoinResponseMessage	0xc8	void*	field_c8	vftable of embedded DyconetConnectionIndex sub-object
+field	Netlib::DyconetJoinResponseMessage	0xcc	byte	field_cc	zeroed in ctor
+field	Netlib::DyconetJoinResponseMessage	0x10c	uint	field_10c	0x80000000 (unset) in ctor
+field	Netlib::DyconetJoinResponseMessage	0x110	uint	field_110	set to 2 in ctor
+field	Netlib::DyconetJoinResponseMessage	0x114	ushort	field_114	zeroed in ctor
+field	Netlib::DyconetJoinResponseMessage	0x116	ushort	field_116	zeroed in ctor; self-pointer target at 0x118
+field	Netlib::DyconetJoinResponseMessage	0x118	void*	field_118	set to this+0x116 (self pointer)
+field	Netlib::DyconetJoinResponseMessage	0x11c	void*	field_11c	vftable of embedded NetworkTrunkPortAddress sub-object
+field	Netlib::DyconetJoinResponseMessage	0x120	byte	field_120	zeroed in ctor
+field	Netlib::DyconetJoinResponseMessage	0x160	void*	field_160	vftable (embedded sub-object)
+field	Netlib::DyconetJoinResponseMessage	0x164	byte	field_164	zeroed in ctor
+field	Netlib::DyconetJoinResponseMessage	0x1a4	byte	field_1a4	set to 1 in ctor
+field	Netlib::DyconetJoinResponseMessage	0x1cc	uint	field_1cc	set to 4 in ctor
+field	Netlib::DyconetJoinResponseMessage	0x1d0	uint	field_1d0	0x80000000 (unset) in ctor
+field	Netlib::DyconetJoinResponseMessage	0x1d8	void*	field_1d8	vftable of embedded DyconetConnectionIdentifier sub-object
+field	Netlib::DyconetJoinResponseMessage	0x1dc	byte	field_1dc	zeroed in ctor
+field	Netlib::DyconetJoinResponseMessage	0x220	uint	field_220	zeroed in ctor
+field	Netlib::DyconetJoinResponseMessage	0x224	uint	field_224	0x80000000 (unset) in ctor
+field	Netlib::DyconetJoinResponseMessage	0x228	void*	field_228	vftable of embedded DyconetConnectionIndex sub-object
+field	Netlib::DyconetJoinResponseMessage	0x22c	byte	field_22c	zeroed in ctor
+field	Netlib::DyconetJoinResponseMessage	0x26c	uint	field_26c	0x80000000 (unset) in ctor
+field	Netlib::DyconetJoinResponseMessage	0x270	uint	field_270	set to 7 in ctor
+field	Netlib::DyconetJoinResponseMessage	0x278	uint	field_278	zeroed in ctor
+field	Netlib::DyconetJoinResponseMessage	0x27c	uint	field_27c	0x80000000 (unset) in ctor
+field	Netlib::DyconetJoinResponseMessage	0x280	uint	field_280	zeroed in ctor
+field	Netlib::DyconetJoinResponseMessage	0x284	uint	field_284	0x80000000 (unset) in ctor
+
+struct	Netlib::DyconetKeepAliveMessage	0xd0	Netlib::DyconetMessengerMessage	base size 0x69 from wave_2; ctors 0063fc00 (Moniker-named, with params) and 00644c50 (DyconetConnectionIdentifier-named) store DyconetKeepAliveMessage vftable at 0x00; size is a minimum
+field	Netlib::DyconetKeepAliveMessage	0x70	short	field_70	2-byte copy from param_2+8 (0063fc00)
+field	Netlib::DyconetKeepAliveMessage	0x78	void*	field_78	vftable of embedded DyconetConnectionIdentifier sub-object
+field	Netlib::DyconetKeepAliveMessage	0x7c	byte[0x40]	field_7c	16-dword block copied from param_3 (0063fc00); byte 0x7c zeroed in 00644c50
+field	Netlib::DyconetKeepAliveMessage	0xc0	uint	field_c0	zeroed in ctor
+field	Netlib::DyconetKeepAliveMessage	0xc4	uint	field_c4	0x80000000 (unset) in ctor
+field	Netlib::DyconetKeepAliveMessage	0xc8	uint	field_c8	copied from param_4 (0063fc00); not written by 00644c50
+field	Netlib::DyconetKeepAliveMessage	0xcc	uint	field_cc	copied from param_5 (0063fc00)
+
+struct	Netlib::DyconetLeaveRequestMessage	0x180	Netlib::DyconetMessengerMessage	base size 0x69 from wave_2; ctors 0063efa0 (Moniker-named) and 00643b80 (NetworkAddress-named) store DyconetLeaveRequestMessage vftable at 0x00; size is a minimum (last write 0x17c)
+field	Netlib::DyconetLeaveRequestMessage	0x70	short	field_70	2-byte copy from param_2+8 (0063efa0)
+field	Netlib::DyconetLeaveRequestMessage	0x78	void*	field_78	vftable of embedded DyconetConnectionIdentifier sub-object
+field	Netlib::DyconetLeaveRequestMessage	0x7c	byte[0x40]	field_7c	16-dword block copied from param_3 (0063efa0); byte 0x7c zeroed in 00643b80
+field	Netlib::DyconetLeaveRequestMessage	0xc0	uint	field_c0	zeroed in ctor
+field	Netlib::DyconetLeaveRequestMessage	0xc4	uint	field_c4	0x80000000 (unset) in ctor
+field	Netlib::DyconetLeaveRequestMessage	0xc8	void*	field_c8	embedded sub-object: ctor_dtor(this+200, param_4) in 0063efa0; vftable NetworkTrunkPortAddress in 00643b80
+field	Netlib::DyconetLeaveRequestMessage	0xcc	byte	field_cc	zeroed in ctor (00643b80)
+field	Netlib::DyconetLeaveRequestMessage	0x10c	void*	field_10c	vftable (embedded sub-object, 00643b80)
+field	Netlib::DyconetLeaveRequestMessage	0x110	byte	field_110	zeroed in ctor (00643b80)
+field	Netlib::DyconetLeaveRequestMessage	0x150	byte	field_150	set to 1 in ctor (00643b80)
+field	Netlib::DyconetLeaveRequestMessage	0x178	uint	field_178	set to 4 in ctor (00643b80)
+field	Netlib::DyconetLeaveRequestMessage	0x17c	uint	field_17c	0x80000000 (unset) in ctor (00643b80)
+
+struct	Netlib::DyconetLeaveResponseMessage	0xcc	Netlib::DyconetMessengerMessage	base size 0x69 from wave_2; ctors 0063f980 and 006447c0 (both DyconetConnectionIdentifier-named) store DyconetLeaveResponseMessage vftable at 0x00; size is a minimum
+field	Netlib::DyconetLeaveResponseMessage	0x78	void*	field_78	vftable of embedded DyconetConnectionIdentifier sub-object
+field	Netlib::DyconetLeaveResponseMessage	0x7c	byte	field_7c	zeroed in ctor
+field	Netlib::DyconetLeaveResponseMessage	0xc0	uint	field_c0	zeroed in ctor
+field	Netlib::DyconetLeaveResponseMessage	0xc4	uint	field_c4	0x80000000 (unset) in ctor
+field	Netlib::DyconetLeaveResponseMessage	0xc8	uint	field_c8	0x80000000 (unset) in ctor
+
+struct	Netlib::DyconetRequestBootMessage	0xcc	Netlib::DyconetMessengerMessage	base size 0x69 from wave_2; ctors 0063f340 (Moniker-named) and 00644050 (DyconetConnectionIdentifier-named) store DyconetRequestBootMessage vftable at 0x00; size is a minimum
+field	Netlib::DyconetRequestBootMessage	0x70	short	field_70	2-byte copy from param_2+8 (0063f340)
+field	Netlib::DyconetRequestBootMessage	0x78	void*	field_78	vftable of embedded DyconetConnectionIdentifier sub-object
+field	Netlib::DyconetRequestBootMessage	0x7c	byte[0x40]	field_7c	16-dword block copied from param_3 (0063f340); byte 0x7c zeroed in 00644050
+field	Netlib::DyconetRequestBootMessage	0xc0	uint	field_c0	zeroed in ctor
+field	Netlib::DyconetRequestBootMessage	0xc4	uint	field_c4	0x80000000 (unset) in ctor
+field	Netlib::DyconetRequestBootMessage	0xc8	uint	field_c8	copied from *param_4 (0063f340) or set to 5 (00644050)
+
+struct	Netlib::DyconetTimeSyncRequestMessage	0x72	Netlib::DyconetMessengerMessage	base size 0x69 from wave_2; ctor 0063f4b0 (PortAddress-named) stores DyconetTimeSyncRequestMessage vftable at 0x00; its 8-byte copy at 0x68 overlaps base field_68 (not re-listed); size is a minimum
+field	Netlib::DyconetTimeSyncRequestMessage	0x70	short	field_70	2-byte copy from param_2+8
+
+struct	Netlib::DyconetTimeSyncResponseMessage	0x88	Netlib::DyconetMessengerMessage	base size 0x69 from wave_2; ctor 0063fad0 (PortAddress-named) stores DyconetTimeSyncResponseMessage vftable at 0x00; size is a minimum
+field	Netlib::DyconetTimeSyncResponseMessage	0x70	short	field_70	2-byte copy from param_2+8
+field	Netlib::DyconetTimeSyncResponseMessage	0x78	uint	field_78	copied from param_3[0] (dword pair with 0x7c)
+field	Netlib::DyconetTimeSyncResponseMessage	0x7c	uint	field_7c	copied from param_3[1]
+field	Netlib::DyconetTimeSyncResponseMessage	0x80	uint	field_80	copied from param_4[0] (dword pair with 0x84)
+field	Netlib::DyconetTimeSyncResponseMessage	0x84	uint	field_84	copied from param_4[1]
+
+struct	PC::NullRasterizer	0x88	PC::RasterizerPC9	no own fields: the ctor (00408240) only stores its vftable at 0x00 and calls RasterizerPC9::ctor_dtor; the only offsets used in its methods (0x04, 0x80) are inside the base 0x88
+
+struct	PixelStorm::HighCapacityComponent	0x2c4	PixelStorm::BakedComponent	base size 0x20a from wave_2 (last own base field 0x208); ctor 006b54e0 stores vftable at 0x00 after BakedComponent ctor; own fields from 0x210; size is a minimum (last write 0x2c0)
+field	PixelStorm::HighCapacityComponent	0x210	float	field_210	written in 0x1fc divisor (1.0 / this+0x210) in a method
+field	PixelStorm::HighCapacityComponent	0x214	float	field_214	scale used with 0x21c accumulator
+field	PixelStorm::HighCapacityComponent	0x218	float	field_218	used in methods
+field	PixelStorm::HighCapacityComponent	0x21c	float	field_21c	accumulator, written in methods
+field	PixelStorm::HighCapacityComponent	0x220	float	field_220	zeroed in ctor 006b5580; compared in a method
+field	PixelStorm::HighCapacityComponent	0x224	float	field_224	accumulator, written in a method
+field	PixelStorm::HighCapacityComponent	0x228	byte	field_228	flag: tested and set to 1 in methods
+field	PixelStorm::HighCapacityComponent	0x229	byte	field_229	flag: tested and set to 1 in methods; zeroed in ctor
+field	PixelStorm::HighCapacityComponent	0x240	float	field_240	scaled by a value at 0xb0 of another object
+field	PixelStorm::HighCapacityComponent	0x244	float	field_244	scaled by a value at 0xb4 of another object
+field	PixelStorm::HighCapacityComponent	0x248	float	field_248	scaled by a value at 0xb8 of another object
+field	PixelStorm::HighCapacityComponent	0x24c	float	field_24c	scaled by a value at 0xbc of another object
+field	PixelStorm::HighCapacityComponent	0x250	uint	field_250	copied in a method
+field	PixelStorm::HighCapacityComponent	0x254	uint	field_254	copied in a method
+field	PixelStorm::HighCapacityComponent	0x258	uint	field_258	copied in a method
+field	PixelStorm::HighCapacityComponent	0x260	byte	field_260	zeroed in a method
+field	PixelStorm::HighCapacityComponent	0x264	int	field_264	index base: (field_264 + (int)(field_268 * f) + *p) * 4 arithmetic in a method
+field	PixelStorm::HighCapacityComponent	0x268	float	field_268	scale in the index arithmetic above
+field	PixelStorm::HighCapacityComponent	0x26c	void*	field_26c	object pointer; its +0x134 field is read (validity check)
+field	PixelStorm::HighCapacityComponent	0x270	void*	field_270	pointer copied to 0x278
+field	PixelStorm::HighCapacityComponent	0x278	void*	field_278	pointer, compared to 0 and to 0x280
+field	PixelStorm::HighCapacityComponent	0x27c	void*	field_27c	pointer, zeroed or set to a buffer in methods
+field	PixelStorm::HighCapacityComponent	0x280	void*	field_280	pointer, compared to 0x278
+field	PixelStorm::HighCapacityComponent	0x284	void*	field_284	zeroed in ctor
+field	PixelStorm::HighCapacityComponent	0x288	int	field_288	zeroed in ctor; set to a count in a method
+field	PixelStorm::HighCapacityComponent	0x28c	uint	field_28c	zeroed in ctor
+field	PixelStorm::HighCapacityComponent	0x290	int	field_290	zeroed in ctor
+field	PixelStorm::HighCapacityComponent	0x294	int	field_294	zeroed in ctor; signed check in dtor
+field	PixelStorm::HighCapacityComponent	0x298	void*	field_298	zeroed in ctor; freed with Mem_FreeOrRelease
+field	PixelStorm::HighCapacityComponent	0x29c	int	field_29c	zeroed in ctor; signed check in dtor
+field	PixelStorm::HighCapacityComponent	0x2a0	uint	field_2a0	zeroed in ctor
+field	PixelStorm::HighCapacityComponent	0x2a4	uint	field_2a4	zeroed in ctor
+field	PixelStorm::HighCapacityComponent	0x2a8	uint	field_2a8	zeroed in ctor; tested non-zero in a method
+field	PixelStorm::HighCapacityComponent	0x2ac	uint	field_2ac	zeroed in ctor
+field	PixelStorm::HighCapacityComponent	0x2b0	int	field_2b0	zeroed in ctor
+field	PixelStorm::HighCapacityComponent	0x2b4	int	field_2b4	zeroed in ctor; signed check
+field	PixelStorm::HighCapacityComponent	0x2b8	void*	field_2b8	zeroed in ctor; freed with Mem_FreeOrRelease
+field	PixelStorm::HighCapacityComponent	0x2bc	int	field_2bc	zeroed in ctor; signed check
+field	PixelStorm::HighCapacityComponent	0x2c0	uint	field_2c0	zeroed in ctor

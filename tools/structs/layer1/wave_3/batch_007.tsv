@@ -1,0 +1,185 @@
+# Struct spec, wave 3 batch 007. Layer 1 (layout). Format as adept_entity.tsv.
+# All 10 classes derive directly from CXUIBaseScene (SPEC size 0x51, wave_2/batch_006.tsv) at 0x0. Only offsets >= 0x51 are listed as own fields; offsets 0x04-0x50 belong to the base (e.g. 0x2c/0x30 transition args, 0x48 copy target).
+# Own fields start at 0x54 in every class (0x51-0x53 is padding). All sizes are minimums (last field + width), no ctor size seen.
+# Methods: no renames given, the bodies do not make the purpose obvious enough.
+struct	CPrivateMatch_ConnectionType	0x62	CXUIBaseScene	base 0x51 (SPEC); own fields 0x54-0x61; size is a minimum (last field 0x61)
+field	CPrivateMatch_ConnectionType	0x54	uint	field_54	compared with param_2 in one method, read in another
+field	CPrivateMatch_ConnectionType	0x58	uint	field_58	compared with param_2 in one method, read in another
+field	CPrivateMatch_ConnectionType	0x5c	uint	field_5c	compared with param_2
+field	CPrivateMatch_ConnectionType	0x60	byte	field_60	zeroed in 3 methods, tested in others
+field	CPrivateMatch_ConnectionType	0x61	byte	field_61	zeroed in 2 methods, tested in others
+
+struct	CPrivateMatch_Setup	0x7c	CXUIBaseScene	base 0x51 (SPEC); own fields 0x54-0x78; size is a minimum (last field 0x78)
+field	CPrivateMatch_Setup	0x54	uint	field_54	Xui_GetValueByName output for L"maps" lookup, read in 2 methods
+field	CPrivateMatch_Setup	0x58	uint	field_58	read in 2 methods (passed to Xui call)
+field	CPrivateMatch_Setup	0x6c	uint	field_6c	zeroed in ctor-like init, copied to 0x48 in one method
+field	CPrivateMatch_Setup	0x70	uint	field_70	zeroed
+field	CPrivateMatch_Setup	0x74	uint	field_74	zeroed
+field	CPrivateMatch_Setup	0x78	uint	field_78	zeroed
+
+struct	CPrivateMatch_Setup_Advanced	0x7e	CXUIBaseScene	base 0x51 (SPEC); own fields 0x54-0x7d; size is a minimum (last field 0x7d)
+field	CPrivateMatch_Setup_Advanced	0x54	uint	field_54	set to 0xf in one method
+field	CPrivateMatch_Setup_Advanced	0x58	int	field_58	set from a computed int (iVar3)
+field	CPrivateMatch_Setup_Advanced	0x5c	byte	field_5c	set to (iVar3 == 1)
+field	CPrivateMatch_Setup_Advanced	0x5e	byte	field_5e	set to (iVar3 == 1), read in one method
+field	CPrivateMatch_Setup_Advanced	0x60	uint	field_60	zeroed, passed to Wrap_ReadOutPairViaHandleB
+field	CPrivateMatch_Setup_Advanced	0x64	uint	field_64	zeroed, passed to Wrap_ReadOutPairViaHandleB
+field	CPrivateMatch_Setup_Advanced	0x68	uint	field_68	zeroed, passed to Wrap_ObjResetStore2Invoke
+field	CPrivateMatch_Setup_Advanced	0x6c	uint	field_6c	zeroed, passed to Wrap_ReadOutPairViaHandleB
+field	CPrivateMatch_Setup_Advanced	0x70	uint	field_70	zeroed, passed to Wrap_ReadOutPairViaHandleB
+field	CPrivateMatch_Setup_Advanced	0x74	uint	field_74	zeroed, compared with param_2
+field	CPrivateMatch_Setup_Advanced	0x78	uint	field_78	zeroed
+field	CPrivateMatch_Setup_Advanced	0x7c	byte	field_7c	cleared in one method, tested in another
+field	CPrivateMatch_Setup_Advanced	0x7d	byte	field_7d	set to 1 in one method, tested in 3
+
+struct	CPublicMatch	0x60	CXUIBaseScene	base 0x51 (SPEC); own fields 0x54-0x5c; size is a minimum (last field 0x5c); no other own offsets used
+field	CPublicMatch	0x54	uint	field_54	read in 2 methods (compared with param_2)
+field	CPublicMatch	0x58	uint	field_58	compared with param_2
+field	CPublicMatch	0x5c	uint	field_5c	compared with param_2
+
+struct	CPublicMatch_Connecting	0x35168	CXUIBaseScene	EXACT size: Mem_AllocWithTlsHeap(0x35168) at Shadowrun_exe_0001.c:7964 (review). base 0x51 (SPEC); own fields 0x54-0x35160; size is a minimum (last field 0x35160); large sparse region from 0x35118 on
+field	CPublicMatch_Connecting	0x54	uint	field_54	Xui lookup output for L"Searching", read in 2 methods
+field	CPublicMatch_Connecting	0x58	uint	field_58	read in 2 methods
+field	CPublicMatch_Connecting	0x5c	uint	field_5c	read in 1 method
+field	CPublicMatch_Connecting	0x64	byte	field_64	zeroed in one method
+field	CPublicMatch_Connecting	0x65	byte	field_65	zeroed, tested in 2 methods
+field	CPublicMatch_Connecting	0x35118	uint	field_35118	used in 1 method (compared twice)
+field	CPublicMatch_Connecting	0x3511c	uint	field_3511c	used in 1 method
+field	CPublicMatch_Connecting	0x35120	byte	field_35120	zeroed, tested in 2 methods
+field	CPublicMatch_Connecting	0x35121	byte	field_35121	zeroed, tested in 2 methods
+field	CPublicMatch_Connecting	0x35124	uint	field_35124	zeroed, passed to Xui_ForwardToBf02Checked
+field	CPublicMatch_Connecting	0x35128	uint	field_35128	zeroed, passed to Obj_ReleaseLookupEntry
+field	CPublicMatch_Connecting	0x3512c	uint	field_3512c	zeroed in ctor-like init
+field	CPublicMatch_Connecting	0x35130	uint	field_35130	zeroed in ctor-like init
+field	CPublicMatch_Connecting	0x35134	uint	field_35134	zeroed in ctor-like init
+field	CPublicMatch_Connecting	0x35138	uint	field_35138	zeroed in ctor-like init
+field	CPublicMatch_Connecting	0x3513c	uint	field_3513c	zeroed in ctor-like init
+field	CPublicMatch_Connecting	0x35140	uint	field_35140	zeroed in ctor-like init
+field	CPublicMatch_Connecting	0x35144	uint	field_35144	zeroed in ctor-like init
+field	CPublicMatch_Connecting	0x35148	uint	field_35148	zeroed in ctor-like init
+field	CPublicMatch_Connecting	0x3514c	uint	field_3514c	zeroed, passed to Wrap_StoreDwordInvokeC
+field	CPublicMatch_Connecting	0x35150	uint	field_35150	set to 0xffffffff in one method (-1 init)
+field	CPublicMatch_Connecting	0x35154	uint	field_35154	zeroed, passed to Xui_GetChildHandleChecked
+field	CPublicMatch_Connecting	0x35158	double	field_35158	set to -1.0 (0xbff0000000000000) in one method, compared to -1.0 in another
+field	CPublicMatch_Connecting	0x35160	byte	field_35160	set 1 in 1 method, cleared in 2
+
+struct	CPublicMatch_Preferences	0x294	CXUIBaseScene	base 0x51 (SPEC); own fields 0x54-0x290; size is a minimum (last field 0x290)
+field	CPublicMatch_Preferences	0x54	uint	field_54	set to 8 in one method
+field	CPublicMatch_Preferences	0x1ec	uint	field_1ec	set to 7 in one method
+field	CPublicMatch_Preferences	0x1f0	uint	field_1f0	set to 4 / copied from uVar1
+field	CPublicMatch_Preferences	0x1f4	uint	field_1f4	zeroed
+field	CPublicMatch_Preferences	0x1f8	uint	field_1f8	set to 0xb
+field	CPublicMatch_Preferences	0x1fc	uint	field_1fc	zeroed
+field	CPublicMatch_Preferences	0x200	uint	field_200	zeroed
+field	CPublicMatch_Preferences	0x204	uint	field_204	zeroed
+field	CPublicMatch_Preferences	0x208	uint	field_208	zeroed
+field	CPublicMatch_Preferences	0x210	void*	field_210	list head: double-dereferenced and passed to List_EraseRange
+field	CPublicMatch_Preferences	0x214	uint	field_214	zeroed
+field	CPublicMatch_Preferences	0x218	uint	field_218	only its address is passed (in_ECX + 0x218 to ReleaseRefArrayRange); 4 bytes assumed
+field	CPublicMatch_Preferences	0x21c	int	field_21c	count: nonzero test before ReleaseRefArrayRange
+field	CPublicMatch_Preferences	0x220	uint	field_220	zeroed, passed to ReleaseRefArrayRange
+field	CPublicMatch_Preferences	0x224	uint	field_224	zeroed
+field	CPublicMatch_Preferences	0x228	uint	field_228	only its address is passed (in_ECX + 0x228 to ReleaseRefArrayRange); 4 bytes assumed
+field	CPublicMatch_Preferences	0x22c	int	field_22c	count: nonzero test before ReleaseRefArrayRange
+field	CPublicMatch_Preferences	0x230	uint	field_230	zeroed, passed to ReleaseRefArrayRange
+field	CPublicMatch_Preferences	0x234	uint	field_234	zeroed
+field	CPublicMatch_Preferences	0x238	uint	field_238	zeroed
+field	CPublicMatch_Preferences	0x240	void*	field_240	allocation: freed with Mem_FreeOrRelease if nonzero
+field	CPublicMatch_Preferences	0x244	uint	field_244	zeroed
+field	CPublicMatch_Preferences	0x248	uint	field_248	zeroed
+field	CPublicMatch_Preferences	0x24c	uint	field_24c	set to 4 / copied from uVar1
+field	CPublicMatch_Preferences	0x250	uint	field_250	only its address is passed (in_ECX + 0x250); 4 bytes assumed
+field	CPublicMatch_Preferences	0x254	int	field_254	count: nonzero test before the range call
+field	CPublicMatch_Preferences	0x258	uint	field_258	zeroed, passed to range call
+field	CPublicMatch_Preferences	0x25c	uint	field_25c	zeroed
+field	CPublicMatch_Preferences	0x260	uint	field_260	zeroed
+field	CPublicMatch_Preferences	0x264	uint	field_264	zeroed; copied to 0x48 in one method
+field	CPublicMatch_Preferences	0x268	uint	field_268	zeroed
+field	CPublicMatch_Preferences	0x26c	uint	field_26c	lookup output (in_ECX + 0x26c), read in 2 methods
+field	CPublicMatch_Preferences	0x270	uint	field_270	read in 2 methods (passed to Xui call)
+field	CPublicMatch_Preferences	0x27c	uint	field_27c	zeroed
+field	CPublicMatch_Preferences	0x280	byte	field_280	flag: cleared in one method, tested in 3
+field	CPublicMatch_Preferences	0x284	uint	field_284	zeroed
+field	CPublicMatch_Preferences	0x288	uint	field_288	zeroed
+field	CPublicMatch_Preferences	0x28c	uint	field_28c	zeroed
+field	CPublicMatch_Preferences	0x290	uint	field_290	zeroed
+
+struct	CRace	0x35158	CXUIBaseScene	EXACT size: Mem_AllocWithTlsHeap(0x35158) at Shadowrun_exe_0001.c:7691 (review). base 0x51 (SPEC); own fields 0x54-0x35157; size is a minimum (last field 0x35150, double); 0x9c-0x3514f not touched
+field	CRace	0x54	uint	field_54	read in one method
+field	CRace	0x58	uint	field_58	read in one method
+field	CRace	0x5c	uint	field_5c	read in one method
+field	CRace	0x60	uint	field_60	read in one method
+field	CRace	0x64	uint	field_64	zeroed
+field	CRace	0x68	uint	field_68	zeroed
+field	CRace	0x6c	uint	field_6c	zeroed, compared with param_2 in 4 methods
+field	CRace	0x70	uint	field_70	zeroed, compared with param_2 in 4 methods
+field	CRace	0x74	uint	field_74	zeroed, compared with param_2 in 4 methods
+field	CRace	0x78	uint	field_78	zeroed, compared with param_2 in 4 methods
+field	CRace	0x7c	uint	field_7c	zeroed, compared with param_2 in 2 methods
+field	CRace	0x80	uint	field_80	zeroed, compared with param_2 together with 0xc
+field	CRace	0x84	uint	field_84	zeroed, used with table DAT_0153cdc0 indexed by 0x2c
+field	CRace	0x88	byte	field_88	cleared in one method, tested in another
+field	CRace	0x89	byte	field_89	set to 1 in one method, tested in another
+field	CRace	0x8c	uint	field_8c	passed to Wrap_CtorSize8 with 0x2c
+field	CRace	0x90	double	field_90	time value (fVar4) stored in one method, compared with 0.5 offset
+field	CRace	0x98	uint	field_98	passed as argument to a vfunc (+0xc)
+field	CRace	0x35150	double	field_35150	stored from fVar8 in one method
+
+struct	CSRBaseLobby	0x3518f	CXUIBaseScene	base 0x51 (SPEC); own fields from 0x35108 to 0x3518e (sparse, 0x51-0x35107 not touched by methods); size is a minimum (last field 0x3518e)
+field	CSRBaseLobby	0x35108	byte	field_35108	set 1 in one method
+field	CSRBaseLobby	0x35109	byte	field_35109	cleared, tested
+field	CSRBaseLobby	0x3510a	byte	field_3510a	cleared / set in 2 methods
+field	CSRBaseLobby	0x3510b	byte	field_3510b	set 1, tested
+field	CSRBaseLobby	0x3510c	uint	field_3510c	zeroed, compared with param_2
+field	CSRBaseLobby	0x35110	uint	field_35110	zeroed, compared with param_2 (else-if chain)
+field	CSRBaseLobby	0x35114	uint	field_35114	zeroed
+field	CSRBaseLobby	0x35118	uint	field_35118	zeroed, compared with param_2
+field	CSRBaseLobby	0x3511c	uint	field_3511c	zeroed, compared with param_2
+field	CSRBaseLobby	0x35120	uint	field_35120	zeroed
+field	CSRBaseLobby	0x35124	uint	field_35124	zeroed in one method
+field	CSRBaseLobby	0x35128	uint	field_35128	zeroed, compared with param_2
+field	CSRBaseLobby	0x3512c	uint	field_3512c	zeroed
+field	CSRBaseLobby	0x35130	uint	field_35130	zeroed
+field	CSRBaseLobby	0x35134	uint	field_35134	zeroed
+field	CSRBaseLobby	0x35138	uint	field_35138	zeroed
+field	CSRBaseLobby	0x3513c	uint	field_3513c	zeroed
+field	CSRBaseLobby	0x35140	uint	field_35140	zeroed
+field	CSRBaseLobby	0x35144	uint	field_35144	zeroed
+field	CSRBaseLobby	0x35148	uint	field_35148	zeroed, passed to Query_GetIntOrZero
+field	CSRBaseLobby	0x3514c	uint	field_3514c	zeroed, passed to Query_GetIntOrZero
+field	CSRBaseLobby	0x35150	void*	field_35150	stores local_4 in one method
+field	CSRBaseLobby	0x35154	void*	field_35154	stores local_4 in one method
+field	CSRBaseLobby	0x35158	uint	field_35158	zeroed, compared with param_2
+field	CSRBaseLobby	0x3515c	uint	field_3515c	zeroed, compared with param_2
+field	CSRBaseLobby	0x35160	uint	field_35160	zeroed, passed to Wrap_StoreFirstInvoke_00429c60
+field	CSRBaseLobby	0x35164	uint	field_35164	zeroed, passed to Wrap_StoreFirstInvoke_00429c60
+field	CSRBaseLobby	0x35168	uint	field_35168	zeroed
+field	CSRBaseLobby	0x3517c	byte	field_3517c	zeroed / set from DAT_011b63ef
+field	CSRBaseLobby	0x3517d	byte	field_3517d	set 1 in one method
+field	CSRBaseLobby	0x3517e	byte	field_3517e	set 1, tested together with 0x3517f
+field	CSRBaseLobby	0x3517f	byte	field_3517f	set 1, tested together with 0x3517e
+field	CSRBaseLobby	0x35180	byte	field_35180	cleared / set in 2 methods
+field	CSRBaseLobby	0x35184	uint	field_35184	zeroed
+field	CSRBaseLobby	0x35188	float	field_35188	set to -1.0f in one method
+field	CSRBaseLobby	0x3518c	byte	field_3518c	zeroed
+field	CSRBaseLobby	0x3518d	byte	field_3518d	set 1, tested in 2 methods
+field	CSRBaseLobby	0x3518e	byte	field_3518e	cleared, tested in 2 methods
+
+struct	CSRBasicTrainingLoading	0xbc	CXUIBaseScene	base 0x51 (SPEC); own fields 0x54-0xb8; size is a minimum (last field 0xb8)
+field	CSRBasicTrainingLoading	0x54	uint	field_54	zeroed, passed to Obj_SetValueOrError with 0xb8
+field	CSRBasicTrainingLoading	0x58	uint	field_58	zeroed
+field	CSRBasicTrainingLoading	0x5c	uint	field_5c	zeroed
+field	CSRBasicTrainingLoading	0x60	uint	field_60	zeroed
+field	CSRBasicTrainingLoading	0x64	uint	field_64	zeroed
+field	CSRBasicTrainingLoading	0x68	uint	field_68	zeroed
+field	CSRBasicTrainingLoading	0x6c	uint	field_6c	zeroed
+field	CSRBasicTrainingLoading	0x70	uint	field_70	zeroed
+field	CSRBasicTrainingLoading	0x74	uint	field_74	passed to Handle_ValidateAndFinalize and Xui_ApplyFlagsInit
+field	CSRBasicTrainingLoading	0xa8	double	field_a8	timer: compared with 10.0 in one method
+field	CSRBasicTrainingLoading	0xb8	int	field_b8	counter: incremented in one method, passed to Obj_SetValueOrError
+
+struct	CSRConnecting	0xec	CXUIBaseScene	base 0x51 (SPEC); own fields 0x54-0xe8; size is a minimum (last field 0xe8)
+field	CSRConnecting	0x54	uint	field_54	zeroed in one method
+field	CSRConnecting	0x58	byte	field_58	flag: tested in 3 methods, set to 1 in ctor-like init
+field	CSRConnecting	0x60	uint[0x22]	field_60	array of 0x22 dwords, 0x60-0xe7: zeroed in 2 methods and in the init method (index 0 at 0x60)
+field	CSRConnecting	0xe8	void*	field_e8	allocation pointer: Mem_FreeOrRelease(p - 4)
