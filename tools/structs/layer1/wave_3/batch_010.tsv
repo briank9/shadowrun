@@ -59,7 +59,7 @@ field	sr::BipedGlue	0x100	uint	field_100	zeroed in ctor
 field	sr::BipedGlue	0x104	float	field_104	1.0f (0x3f800000) in ctor
 field	sr::BipedGlue	0x108	uint	field_108	zeroed in ctor
 
-struct	sr::VTVGlue	0x20	Havok::CharacterPhantomGlue	LIBRARY base, no spec; size is a GUESS (0x20, same guess as sr::BipedGlue); no own fields seen: vf00 only stores vftable and calls base dtor, methods are trivial stubs
+struct	sr::VTVGlue	0x98	Havok::CharacterPhantomGlue	size = base size (review: was smaller than its base). LIBRARY base, no spec; size is a GUESS (0x20, same guess as sr::BipedGlue); no own fields seen: vf00 only stores vftable and calls base dtor, methods are trivial stubs
 
 struct	Netlib::DyconetBootMessage	0x184	Netlib::DyconetMessengerMessage	base DyconetMessengerMessage (SPEC 0x69, its field_68 byte); ctor 0063f170 (filed as Netlib::Moniker::ctor_dtor) and default ctor 00643de0 (filed as Netlib::NetworkAddress::ctor_dtor) both store DyconetBootMessage vftable at 0x00; the 8-byte copy to 0x68 in 0063f170 overlaps base range and is not listed; 0x178/0x17c only in 00643de0; size is a minimum (last field 0x180)
 field	Netlib::DyconetBootMessage	0x78	Netlib::DyconetConnectionIdentifier	dyconetConnectionIdentifier_78	embedded Netlib::DyconetConnectionIdentifier (real ctor stores its vftable at +0x78; review)

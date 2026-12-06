@@ -1,0 +1,4 @@
+# REDO batch 101 (polish): this spec MISSES offsets its own ctor/methods use. Write a COMPLETE new spec (replaces the old).
+# Output: tools/structs/layer1/wave_0/redo/batch_101.tsv
+class Netlib::DyconetConnection	old spec in tools/structs/layer1/wave_0/batch_005.tsv	base: - (none)
+  uncovered (29): 0xdb4 0xdb8 0xdbc 0xdfc 0xe34 0xe7c 0xe84 0xe90 ... ; ctor 00647900. Embedded objects: where the ctor stores another class's vftable at +X, type the field as that class (Netlib::UserIdentifier 0x50, Netlib::DyconetConnectionIdentifier 0x50, Netlib::PortAddress 0x50, Netlib::NetworkTrunkPortAddress 0x44, Netlib::NetworkAddress 0x74, Netlib::KeyPair 0x1c0) if it fits without overlap.

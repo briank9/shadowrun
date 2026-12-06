@@ -9,8 +9,8 @@ field	CustomMemory	0xa3c	byte[0x18]	critical_section	CRITICAL_SECTION (DeleteCri
 field	CustomMemory	0xa58	int	field_a58	set to -1 in two methods
 field	CustomMemory	0xa5c	int	field_a5c	set to -1 in two methods
 field	CustomMemory	0xa60	int	field_a60	zeroed in ctor; copied to 0x2c in one method
-struct	PickupListener	0x04	hkPhantomOverlapListener	no own fields seen (vf00-vf02 take the event, not this); no ctor in function index; size is a minimum, base size unknown
-struct	sr::PhantomListener	0x04	hkPhantomOverlapListener	no own fields seen (vf00/vf01 take the event, not this); no ctor in function index; size is a minimum, base size unknown
+struct	PickupListener	0x30	hkPhantomOverlapListener	size = base size (review: was smaller than its base). no own fields seen (vf00-vf02 take the event, not this); no ctor in function index; size is a minimum, base size unknown
+struct	sr::PhantomListener	0x30	hkPhantomOverlapListener	size = base size (review: was smaller than its base). no own fields seen (vf00/vf01 take the event, not this); no ctor in function index; size is a minimum, base size unknown
 struct	sr::MinionDamageAppliedCallback	0x08	sr::DamageAppliedCallback	base size guessed 0x04 from ctor (vftable only); size is a minimum
 field	sr::MinionDamageAppliedCallback	0x00	void*	vftable	stored in ctor
 field	sr::MinionDamageAppliedCallback	0x04	uint	field_04	copied from arg+4 in ctor, 0 when arg is null

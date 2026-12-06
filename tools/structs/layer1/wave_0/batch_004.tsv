@@ -56,7 +56,7 @@ field	Netlib::Bitstream	0x35	byte	field_35	zeroed in ctor
 struct	Netlib::Console	0x04	-	size is a minimum: ctor 00bd7ee0 stores vftable only; no field use found; no base
 field	Netlib::Console	0x00	void*	vftable	stored in ctor 00bd7ee0; ctor also stores this in global DAT_01989784
 # --- redo pass (field_usage fix) ---
-struct	IO::Stream	0x1e8	-	no base; size is a minimum (last offset 0x1e4); ctor 00484c20 only stores vftable; 0x100-0x134 and 0x1e0 from other methods
+struct	IO::Stream	0x38	-	review (Claude): capped at 0x38 - its fields run 0x00-0x34 contiguously and all 3 subclasses (File, Resource, DynamicStream) are 0x38; the stray 0xb0/0x100-0x134/0x1e0 came from other methods. Was 0x1e8.
 field	IO::Stream	0x00	void*	vftable	stored in ctor 00484c20
 field	IO::Stream	0x04	uint	field_04	zeroed in one method
 field	IO::Stream	0x08	uint	field_08	read as uint in one method; byte store of 0 in another (type unsure)
@@ -71,19 +71,6 @@ field	IO::Stream	0x28	void*	field_28	string, passed to String_AssignCStr; compar
 field	IO::Stream	0x2c	byte	field_2c	zeroed in one method
 field	IO::Stream	0x30	uint	field_30	flags; bit 0x10000 tested in one method
 field	IO::Stream	0x34	void*	field_34	object whose +0x144 is used as a CRITICAL_SECTION
-field	IO::Stream	0xb0	void*	field_b0	refcounted buffer: InterlockedDecrement at (ptr - 4) when nonzero
-field	IO::Stream	0x100	uint	field_100	set from a parameter in one method
-field	IO::Stream	0x104	byte	field_104	zeroed in one method
-field	IO::Stream	0x118	int	field_118	added to a base index in one method
-field	IO::Stream	0x11c	uint	field_11c	compared with a uint in one method
-field	IO::Stream	0x120	void*	field_120	freed and zeroed in one method
-field	IO::Stream	0x124	uint	field_124	compared with a uint in one method
-field	IO::Stream	0x128	void*	field_128	freed and zeroed in one method
-field	IO::Stream	0x12c	uint	field_12c	compared with a uint in one method
-field	IO::Stream	0x130	void*	field_130	freed and zeroed in one method
-field	IO::Stream	0x134	uint	field_134	compared with a uint in one method
-field	IO::Stream	0x1e0	uint	field_1e0	FILETIME low DWORD, set in one method
-field	IO::Stream	0x1e4	uint	field_1e4	FILETIME high DWORD, set in one method
 struct	Netlib::CGameSearchBase	0x96	-	no base; vftable stored at 0 in ctor; size is a minimum (last offset 0xa0); ctor 00657fe0 (filed as Netlib::UserIdentifier::ctor_dtor) covers 0x0c-0xa0; buffer at 0x34 sized count (0x24) * 10 [base guard: size kept]
 field	Netlib::CGameSearchBase	0x00	void*	vftable	stored in ctor 006580c0 and 00657fe0
 field	Netlib::CGameSearchBase	0x0c	void*	field_0c	ctor points it at this+0x14

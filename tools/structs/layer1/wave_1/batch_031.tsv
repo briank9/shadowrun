@@ -56,8 +56,8 @@ field	sr::SrLiveAdvertisedGame	0x2a8	uint	field_2a8	0x80000000 in ctor; set from
 field	sr::SrLiveAdvertisedGame	0x2ac	byte	field_2ac	zeroed in ctor
 field	sr::SrLiveAdvertisedGame	0x2b0	uint	field_2b0	0x80000000 in ctor
 
-struct	sr::SrLiveConnection	0x4	Netlib::LiveConnection	no own fields (ctor 00731370 only stores vftable); size is the base size
-struct	sr::SrLocalUser	0xbc9	Netlib::LocalUser	no own fields seen (ctor 0077ba20 only stores vftable and unregisters voice); size is the base size, not proven
+struct	sr::SrLiveConnection	0x40c	Netlib::LiveConnection	size = base size (review: was smaller than its base). no own fields (ctor 00731370 only stores vftable); size is the base size
+struct	sr::SrLocalUser	0xbf0	Netlib::LocalUser	size = base size (review: was smaller than its base). no own fields seen (ctor 0077ba20 only stores vftable and unregisters voice); size is the base size, not proven
 # --- redo pass (field_usage fix) ---
 struct	Netlib::DyconetHiveState	0x2f4	Netlib::HiveState	base size 0x4 (Netlib::HiveState spec); ctor 0065c550 (ctor_index real_class DyconetHiveState, filed as Netlib::UserIdentifier::ctor_dtor) stores DyconetHiveState vftable at 0x00 and a 2nd vftable at 0x08; NetworkAddress embedded at 0xd0 not typed; size is a minimum (last field 0x2f0)
 field	Netlib::DyconetHiveState	0x08	void*	vftable_08	2nd vftable stored in ctor
