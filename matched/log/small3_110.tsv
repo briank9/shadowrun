@@ -1,0 +1,20 @@
+00593c00	100.0	21	1	default	vf58 on gaiaWorld: global-object tail call via ecx, InterlockedIncrement dllimport
+005c0890	100.0	8	1	default	PoolOwner member: table at +0x274, bool FindByHandle16 then ReleaseNodeByKey (time = group of 3)
+005c3dc0	100.0	8	1	default	same shape, inverted test, InsertAfterNodeB (time = group of 3)
+005caea0	100.0	8	2	default	same shape at +0x8c in gaia::MissCineCoreAI; one stack arg so ret 4 (first try 2 args was wrong)
+005d1d70	100.0	10	1	default	returns this (mov eax,esi); float stored at +0x20; ResetMinMax then CopyFrom_8Dwords
+005d8d10	2.7	40	9	default	word copy loop of 16 words: original uses eax/edx/esi/edi (diff in esi, counter edi); ours saves only esi, 35 vs 37 bytes; 9 loop variants tried, none fixed it
+005d9570	100.0	6	1	default	thiscall float return via x87 fld; (byte at this+p+0x28) & 0x7f times float
+006339d0	97.3	20	2	default	Logger::vf03: Str_LowerHashName stdcall then byte +0x208=1; last call pops 0xc after 2 pushes (3-arg cdecl Tree_PropagateTimestamp?), ours pops 0x8
+006563e0	100.0	28	4	default	CQosManager::vf00 bool: find peer (stdcall 1 arg), t=+0x54 == 4 or 5; needs if(p!=0){ if(t==4||t==5) return true; } return false
+0065bc70	100.0	22	3	default	ListOwner::ContainsByFind: inner list at +8, FindNodeByKey48(&key,key) then compare with inner+0x60 (= this+0x68); using inner pointer local matched
+00673d50	100.0	6	1	default	HandleBuffer release: dllimport Ordinal_6 (stdcall 1) and Mem_FreeOrRelease(buf, DAT_011e86d8) stdcall
+00675160	100.0	10	1	default	PC::KeyboardMouseInputController::vf05: COM-style stdcall slot 8 calls via vt[8] on two objects, then flag=0
+00675980	100.0	8	1	default	PC::DInput::vf0D: loop over items array calling virtual slot 5 (thiscall)
+006a07c0	100.0	6	1	default	NetState::ResetNetState: plain zero/0x80000000 stores at +0x160..+0x2e1
+006ecb20	70.3	25	5	default	KeyedCurve ctor_dtor: vptr store comes after keys load (orig vptr first, no frame); virtual dtor variants add EH frame and cookie, so not matched
+0070c3f0	100.0	9	1	default	Queue::IsEmptyLocked: EnterCriticalSection(&cs), compare, LeaveCriticalSection
+007647b0	100.0	24	1	default	srGameTypeExtraction::vf9E: GTBase with 64 virtual slots then slot 64 returns object; reads +0x280/+0x284 by *p
+0076e4f0	100.0	5	2	default	ControllerProfile_Create: cdecl, Alloc_0x6c(0x6c, tag) then ctor_dtor; if(c!=0) return ...; return 0 layout
+00786a90	97.3	20	2	default	State_TickWhenInGameMode: ret 4 with unused stack arg; ours calls Build instead of the original tail jmp to 0x69ecb0 (compiler does not tail-jump here)
+00791aed	0.0	0	0	-	Catch_All: EH catch funclet that reads locals through the parent frame ebp (ebp-0x14/-0x18/-0x20); not a standalone function, skipped

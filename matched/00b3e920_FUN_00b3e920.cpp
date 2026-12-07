@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // FUN_00b3e920: runs a decomposition helper into a 16-aligned local result, copies its 3x4 float block to this,
 // returns (hkBool, via hidden pointer) whether the result's failure flag at +0x31 is clear. x87 copies.

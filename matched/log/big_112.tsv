@@ -1,0 +1,3 @@
+00b3bfa0	100.0	18	1	/O2 /Gy	x87 column-major transform, copy point to locals first
+00b3e920	100.0	39	3	/O2 /Gy	hkBool via hidden ptr, cdecl callee, 16-aligned local result struct (no char[] to avoid /GS)
+00b77542	100.0	24	2	/O1 /Gy	ctor returning this; member ctor at +4, __forceinline D3DXMatrixIdentity-style chained assigns (x87)

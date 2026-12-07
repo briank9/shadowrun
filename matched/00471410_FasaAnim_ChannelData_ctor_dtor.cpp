@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// FLAGS: /O2 /Gy
 void __stdcall Mem_FreeOrRelease(void* p, void* tag);
 extern void* DAT_011e86d8;
 

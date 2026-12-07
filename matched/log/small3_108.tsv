@@ -1,0 +1,20 @@
+00ba4a3d	100.0	52	4	/O1 /Gy	stdcall vtable chain via void** global; default flags give edx temps
+00ba7e4d	100.0	10	1	/O1 /Gy	list insert, /O1 needed for and-[x],0
+00baf161	100.0	9	1	/O1 /Gy	thiscall bool reader; callee stdcall (int,int*)
+00bb21e8	100.0	56	8	/O1 /Gy	stdcall; error path first, r=0 kept in eax; store zero as and-imm needs r set in if-branch order
+00bb7250	25.0	54	9	/O1 /Gy	thiscall node unlink/push; value vs pointer register swapped in first store, tail ok; stuck
+00e84030	100.0	44	4	/Od /Gy	thiscall wrapper; /Od gives push ebp frame, /O1 /O2 do not
+00408940	27.0	51	6	/O2 /Gy	ctor with vptr: dead store kept via Data base ctor; zero reg/param order differs
+0042ef10	8.1	29	5	/O2 /Gy	vptr store scheduled after fields; original zero-reg name store then vptr then fields; not solved
+00439d60	69.2	29	6	/O2 /Gy	copy loop: src/dst registers swapped vs original; /O1 worse
+0043e760	70.3	32	6	/O2 /Gy	holder with obj ptr; final return 1/0 tail order differs
+00445b60	94.6	21	4	/O2 /Gy	RTDynamicCast wrapper; table load register eax vs edx
+00446c33	26.3	14	2	/O2 /Gy	catch(...) funclet of a parent frame (ebp-relative args); standalone only
+0044f7d0	100.0	11	1	/O2 /Gy	thiscall stores then stdcall 6-arg call
+00454360	100.0	0	0		already matched
+0045e9f7	21.1	8	1	/O2 /Gy	EH funclet of parent frame; standalone approximation only
+0045ec79	8.8	10	1	/O2 /Gy	EH funclet copy of 0045e9f7 pattern; standalone approximation only
+0045ff20	16.2	20	4	/O2 /Gy	bool shifted compare: ours sbb/neg, original sete cl per branch
+00462210	100.0	8	1	/O2 /Gy	cdecl copy loop, unsigned count with > 0
+00466dc0	100.0	29	4	/O2 /Gy	if (*p != 0) return false; return true; gives cmp [mem],0 (return *p==0 gives xor/cmp/sete)
+00471410	100.0	19	3	/O2 /Gy	derived virtual dtor over base dtor (tail jmp); default /EHsc adds EH frame, so no EH

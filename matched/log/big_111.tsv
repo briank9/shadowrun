@@ -1,0 +1,3 @@
+00968530	100.0	120	1	default	handle Resolve + vt 0x4c, stdcall smooth
+00aa5560	100.0	300	1	default	static noinline, obj in edi via same-file caller
+00ae00d0	100.0	120	1	default	inline array PushBack + record counter helper

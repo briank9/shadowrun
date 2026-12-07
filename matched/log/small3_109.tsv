@@ -1,0 +1,19 @@
+00477580	100.0	21	2		thiscall via member StrList at +0xc (FindIndex), if(idx!=-1) form
+00480240	100.0	11	1		CS via IAT imports (dllimport), bool r=(a==b) before Leave
+00482a39	0.0	50	1		catch(...) funclet: no own COFF symbol (inside parent); parent-based best 24.3% is only the ehhandler stub
+00482c7b	0.0	20	1		same as 00482a39: catch funclet not a standalone symbol
+00488510	100.0	20	1		member Assign(L"true"/L"false") on out, bool return true
+004a2b90	100.0	21	3		thiscall float+int args via vf15 (slot 0x3c); idx local then Slot* and Child* locals
+004b8f60	100.0	17	1		virtual dtor: vptr, free field_60 via stdcall Mem_FreeOrRelease, tail ClearTwoArraysRelease
+004beb20	100.0	32	4		float* p, float v; dead __declspec(align(16)) float t[4] local gives the and-esp frame (no /Oy- needed); default flags
+004da3a0	100.0	4	1		cdecl wrapper, if(p4==0x40) p4=4, dllimport VirtualAlloc stdcall
+004e54d0	100.0	19	2		bool-flag if (byte_34 != 0) first, then 0.0 store; the == 0 form gives xorps early
+004eeaf0	100.0	24	1		virtual dtor: CloseHandle(hEvent) at +0x1c, global=0, base dtor tail-called
+004f3550	100.0	15	1		member calls on this+0x118 (inner object): bool Find, if(!found) PushBack
+0050bfa0	70.3	62	8		virtual dtor w/ base EntityModel; EH frame gone only with throw() on base+derived; original stores vptr BEFORE the field load, ours sinks it (unresolved)
+00520410	70.3	7	2		same base-dtor vptr-order issue as 0050bfa0 (original stores vptr first)
+00532060	100.0	5	1		stdcall fn-pointer call through vtable slot 0x14c with p as first arg (COM-style)
+00536c40	100.0	26	1		thiscall: if(p==g) this->vt[67](0) (__thiscall fn ptr), then p->vt[2](p) stdcall; timed with the next two
+00536cd0	100.0	0	2		same shape as 00536c40 (slot 71); compare written as global==p (operand order). time shared with 00536c40
+00536d40	100.0	0	1		same shape as 00536c40 (slot 75); time shared with 00536c40
+00573170	100.0	10	1		thiscall, unused 2nd int arg (ret 8), byte/word field loads

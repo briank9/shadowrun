@@ -1,0 +1,4 @@
+008c05b0	100.0	180	3	default	copied sister 008bf7b0 (ReloadComboHolder); obj loaded before weight
+008ea6b0	100.0	90	2	default	identity 4x3 from extern const floats zero/one; align(16) local
+00940530	100.0	420	7	default	slot accessor: if-form Slot() in validity test + separate ternary SlotAt() for the call (identical accessors get CSEd)
+00635ca0	100.0	60	2	default	was 88.9%: node via by-value param of inline Push(Node* n){PushImpl(n);} with PushImpl(Node* const&), like 00635c10

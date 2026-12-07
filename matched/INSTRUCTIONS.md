@@ -240,3 +240,6 @@ original compiler behaves (patterns that always differ, flags that changed somet
   them void. Batch zreg: 14 of 16 of these matched with just that change (e.g. matched/00608420_*.cpp, 00b9ad48_*.cpp).
   If a constant load is then scheduled too early, group the paired stores into an inline sub-struct `Set()`
   (matched/004bf990_*.cpp). No `mov eax,ecx` (e.g. a plain vptr+global store) = a void member, not a ctor.
+- Matched files are READ-ONLY on disk (chmod a-w). If a write is refused, that file is already matched: skip it.
+- Callee member of the same object: struct copied by value, then `lea eax,[ecx+N]; push eax; call` with ecx untouched = thiscall member (007e0f80/007e1040).
+- Repeated identical inline checks (no CSE in original): use two accessors of different shape (if-form vs ternary), see 00940530.

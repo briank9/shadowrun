@@ -1,4 +1,4 @@
-// STATUS: 0.0% EH catch funclet reading the parent frame (ebp-0x14 begin, ebp+0x8 end, ebp+0x14 ctx); not a standalone function
+// STATUS: 8.8% EH catch funclet reading the parent frame; standalone approximation only
 // FLAGS: /O2 /Gy
 struct Holder;
 void __cdecl Holder_Clear(void* p);

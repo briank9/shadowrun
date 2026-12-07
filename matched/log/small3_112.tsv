@@ -1,0 +1,20 @@
+00b83085	48.6	57	8	/O1 /Oy- /Gy	stdcall 4-arg wrapper of Graph_FindPathRecursive(5 args, stdcall); original uses ebp frame and an out-of-line call block after xor/jmp null path; not reached (ours keeps null path first)
+00b85721	13.5	15	1	/O1 /Oy- /Gy	register convention (eax=this for thiscall, ebx=dest pointer, edi=size); not expressible in plain C++; same blocker as 00b887b5
+00b8860d	13.5	5	1	/O1 /Oy- /Gy	Rec_InitTag803StoreOne: same family as 00b85721 (tag 0x803, eax/ebx/edi implicit registers); blocked
+00b88809	13.5	5	1	/O1 /Oy- /Gy	Rec_InitTag7D1StoreOne: same blocked family (tag 0x7d1)
+00b8884f	13.5	5	1	/O1 /Oy- /Gy	Ctor_SetValue7D3: same blocked family (tag 0x7d3)
+00b88895	13.5	5	1	/O1 /Oy- /Gy	Rec_InitTag7F8StoreOne: same blocked family (tag 0x7f8)
+00b8897d	13.5	5	1	/O1 /Oy- /Gy	Rec_InitTag7D8StoreOne: same blocked family (tag 0x7d8)
+00b889a2	13.5	5	1	/O1 /Oy- /Gy	Rec_InitTag7D9StoreOne: same blocked family (tag 0x7d9, size 8)
+00b889c7	13.5	5	1	/O1 /Oy- /Gy	Rec_InitTag7DcStoreOne: same blocked family (tag 0x7dc, size 8)
+00b88a0d	13.5	5	1	/O1 /Oy- /Gy	Rec_InitTag7DbStoreOne: same blocked family (tag 0x7db)
+00b88b79	13.5	5	1	/O1 /Oy- /Gy	Obj_ZeroInitStore0x7e3: same blocked family (tag 0x7e3, size 8)
+00b88bca	13.5	5	1	/O1 /Oy- /Gy	Rec_InitTag7E8StoreOne: same blocked family (tag 0x7e8, size 8)
+00b88c6d	13.5	5	1	/O1 /Oy- /Gy	Rec_InitTag7E7StoreOne: same blocked family (tag 0x7e7)
+00b88c92	13.5	5	1	/O1 /Oy- /Gy	Rec_InitTag7ECStoreOne: same blocked family (tag 0x7ec)
+00b8ca77	100.0	20	2	/O1 /Gy	Class_IsIndexInRange: thiscall int; compare written as f84 >= f88 (operand order matters for jge)
+00b91bcf	100.0	15	2	/O1 /Gy	Vec_FindIndexOfValue: load *value before loading data pointer (order of loads)
+00b97867	100.0	8	1	/O1 /Gy	Obj_AllocateWithHresult: stdcall Mem_AllocWithFloatConst(0x427700), store ptr then size
+00b98c0c	13.5	6	1	/O1 /Oy- /Gy	Obj_ResetAndStore_4: same blocked family (tag 0x7fd)
+00bb08c4	100.0	0	0	-	already matched (matched/00bb08c4_png_get_uint_32.cpp)
+00bcc980	100.0	12	3	default	Obj_QueryVirtual0cOrNeg1: no frame pointer with default flags; vtable slot 3 call with (0, buf), result read at buf[6] (frame 0x20)
