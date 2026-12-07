@@ -1,5 +1,5 @@
-// STATUS: 97.3% last call: original pops 0xc after 2 pushes (3-arg cdecl or unknown); ours pops 0x8
-int __stdcall Str_LowerHashName(unsigned h);
+// STATUS: MATCH
+int __cdecl Str_LowerHashName(unsigned h);
 void __cdecl Tree_PropagateTimestamp(int a, int b);
 extern int DAT_0153b58c;
 namespace Netlib {

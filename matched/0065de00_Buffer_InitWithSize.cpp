@@ -1,3 +1,4 @@
+// STATUS: MATCH
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator { virtual void s0(); virtual void s1(); virtual void s2();
                    virtual void* Alloc(int size, MemTag tag); virtual void Free(void* p, MemTag tag); };
@@ -37,7 +38,8 @@ void Buffer::InitWithSize(int a, int b, void* c)
     } else {
         m_size = a;
         m_cap = a + 0x10;
-        m_data = g_allocator->Alloc(a + 0x10, MemTag(10));
+        Allocator* al = g_allocator;
+        m_data = al->Alloc(a + 0x10, MemTag(10));
         m_owned = 1;
     }
     b31 = 0;

@@ -1,4 +1,4 @@
-// STATUS: 0% not yet compiled
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 extern int g_1988bd8;                                  // DAT_01988bd8
 extern int* g_1988bdc;                                 // DAT_01988bdc

@@ -1,4 +1,4 @@
-// STATUS: 0% not yet compiled
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 int __stdcall Obj_EnsureLayoutAndApply(int a, int b, int c, int d);
 

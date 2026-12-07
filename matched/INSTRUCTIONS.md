@@ -245,3 +245,6 @@ original compiler behaves (patterns that always differ, flags that changed somet
 - Repeated identical inline checks (no CSE in original): use two accessors of different shape (if-form vs ternary), see 00940530.
 - Adept::ReceiverDataMessageOf<T>::Clone family (`mov eax,[heap]; sub esp,0xc; push esi; push eax; push 0x10+sizeof(T)`): template 0050b6b0, generator matched/scratch/clone_gen.py (only T's size/type changes).
 - An inline dtor whose callee may throw is never inlined: declare the free function (Mem_FreeOrRelease) throw().
+- XUI 0x7xx register-ABI family (0x00b8-0x00b9): DONE by rec3 (114 functions). Generators: matched/scratch/rec3_xuigen.py, rec3_twins.py, rec3_gen2.py, rec3_notify_gen.py, rec3_caller_gen.py. Twins: compare bytes with call rel32 masked; a byte-identical twin of a matched file is a ready copy.
+- Factory `alloc(size,tag); if(p) return p->ctor(g); return 0;` (cdecl, 40 bytes): template 0054f090, generator matched/scratch/factory_gen.py.
+- check.py cut short by a bogus table entry inside the function: report it; the orchestrator fixes src/Shadowrun_exe_functions.tsv.
