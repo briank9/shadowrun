@@ -1,35 +1,10 @@
-// STATUS: 89.8% the type store (+0xd0) is scheduled after the +0x14c store; tried 9 statement orders/types/helpers
-struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
-struct Allocator {
-  virtual void f0();
-  virtual void f1();
-  virtual void f2();
-  virtual void* Alloc(unsigned int size, MemTag tag);
-};
-extern Allocator* DAT_0153caa8;
-struct Txn {
-  char pad0[0xd0 - 0x0];
-  int type;
-  char pad1[0x14c - 0xd4];
-  int f14c;
-  int f150;
-  char pad2[0x180 - 0x154];
-  float f180;
-  char pad3[0x18a - 0x184];
-  char f18a;
-  char pad4[0x238 - 0x18b];
-  Txn();
-  void operator delete(void* p);
-  void* operator new(unsigned int sz) { Allocator* a = DAT_0153caa8; return a->Alloc(sz, MemTag(0x38)); }
-};
-
+// STATUS: 89.8% type store scheduled after the first arg store in ours (tried both source orders)
+struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };
+struct IAlloc { virtual void f0(); virtual void f1(); virtual void f2(); virtual void* Alloc(unsigned sz, Tag t); virtual void Free(void* p, Tag t); };
+extern IAlloc* g_alloc;
+struct D { char p0[0xd0]; int type; char p1[0x14c - 0xd4]; int a; int c; char p2[0x180 - 0x154]; float f; char p3[6]; bool flag; char p4[0x238 - 0x18b];
+    D();
+    static void* operator new(unsigned sz) { IAlloc* al = g_alloc; return al->Alloc(sz, Tag(0x38)); }
+    static void operator delete(void* p) { IAlloc* al = g_alloc; al->Free(p, Tag(0x38)); } };
 // FUNCTION: 0068a6d0
-Txn* Obj_CreateWithRetAddr(int a, float b, char c, int d) {
-  Txn* t = new Txn;
-  t->type = 8;
-  t->f14c = a;
-  t->f180 = b;
-  t->f18a = c;
-  t->f150 = d;
-  return t;
-}
+D* Create(int a, float f, bool flag, int c) { D* d = new D; d->a = a; d->type = 8; d->f = f; d->flag = flag; d->c = c; return d; }

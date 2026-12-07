@@ -1,0 +1,4 @@
+// STATUS: MATCH
+struct V { float x, y, z, w; V(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {} };
+// FUNCTION: 005488f0
+const V& Get() { static V v(0.0f,0.0f,0.0f,2.0f); return v; }

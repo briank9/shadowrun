@@ -1,0 +1,3 @@
+00870ba0	100.0	78	2	/O2 /Gy /EHsc /arch:SSE2 /MD	Vision ctor: Tech base, std::list<GameAlloc> at +0x4c, zeroing member structs; +0x84 as struct with ctor fixed store order
+00876ae0	100.0	7	1	default	Grapple dtor: release ptr or clear handle, then Tech base dtor
+00922660	100.0	8	1	default	non-virtual empty dtor: RefStr +0, TableRef +0x20, RefStr +0x30 (EH map: one state for +0); template 006f91a0

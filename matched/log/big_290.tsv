@@ -1,0 +1,3 @@
+00abc950	100.0	120	1	/O2 /Gy	x87 hkVector4 per-float operator=, 16-aligned local struct
+00abcf70	100.0	21	1	/O2 /Gy	same hkGenericConstraintData scheme-command shape, info struct with tau=0.5
+00acd1e0	100.0	11	1	default	plain loop, tail-merged call

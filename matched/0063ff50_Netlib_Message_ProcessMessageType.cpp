@@ -1,26 +1,9 @@
-// STATUS: 68.8% this and the param are in swapped registers in the original (param in esi, this in edi); 2 variants tried
-namespace Netlib {
-struct BitStreamObj {
-    char pad_0[4];
-    int field_04;
-    void ReadBitsChecked(void* p, int bits);
-    void WriteBits(void* p, int bits);
-};
-
-struct Message {
-    void vf01(BitStreamObj* p);
-    void ProcessMessageType(BitStreamObj* p);
-};
-}
-
+// STATUS: MATCH
+struct T { int d; };
+struct Stream { int x; int mode; void Read(T* v); void Write(T* v); void Read(T* v, int n); void Write(T* v, int n); };
+inline void Ser(Stream* s, T* v) { if (s->mode == 2) s->Read(v); else s->Write(v); }
+inline void Ser(Stream* s, T* v, int n) { if (s->mode == 2) s->Read(v, n); else s->Write(v, n); }
+struct Base { void Serialize(Stream* s); };
+struct X : Base { char p0[0x10]; T m10; void Serialize(Stream* s); };
 // FUNCTION: 0063ff50
-void Netlib::Message::ProcessMessageType(BitStreamObj* p)
-{
-    BitStreamObj* q = p;
-    vf01(q);
-    if (q->field_04 == 2) {
-        q->ReadBitsChecked((char*)this + 0x10, 3);
-        return;
-    }
-    q->WriteBits((char*)this + 0x10, 3);
-}
+void X::Serialize(Stream* s) { Base::Serialize(s); Ser(s, &m10, 3); }

@@ -1,0 +1,3 @@
+00b8a4f0	100.0	150	1	/O1 /Oy- /Gy	thiscall with unused arg (ret 4), stdcall XUI helpers
+00ba6ae8	100.0	200	1	/O1 /Oy- /Gy	x87 clamp u,v to [0,1], unsigned->float, ftol, texel read
+00bc1ed0	100.0	240	1	/O2 /Gy /EHsc /arch:SSE2 /MD	virtual dtor: Clear() + inline Delete of two std::set (real <xtree>, game alloc)

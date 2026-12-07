@@ -1,33 +1,9 @@
-// STATUS: 56.0% same temp-slot pattern as 0065c730 (push ecx; mov eax,esp; mov [eax],5) not reproduced
-extern char g_vt_Packet[];
-extern struct Mgr* g_mgr;
-
-struct Key {
-  int v;
-  Key(int x) : v(x) {}
-};
-
-struct Mgr {
-  void (__thiscall **vt)(Mgr*, void*, Key);
-};
-
-struct Bitstream {
-  void* vftable;
-  void ctor_dtor();
-};
-
-namespace Netlib {
-struct Packet : Bitstream {
-  Packet* vf00(unsigned char flag);
-};
-}
-
-// FUNCTION: 0065f620
-Netlib::Packet* Netlib::Packet::vf00(unsigned char flag) {
-  *(const void**)this = g_vt_Packet;
-  Bitstream::ctor_dtor();
-  if (flag & 1) {
-    (g_mgr->vt[4])(g_mgr, this, Key(5));
-  }
-  return this;
-}
+// STATUS: MATCH
+struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };
+struct IAlloc { virtual void f0(); virtual void f1(); virtual void f2(); virtual void* Alloc(unsigned sz, Tag t); virtual void Free(void* p, Tag t); };
+extern IAlloc* g_alloc;
+struct V { virtual ~V(); };
+struct D {  virtual ~D(); void Shutdown(); static void operator delete(void* p) { IAlloc* al = g_alloc; al->Free(p, Tag(0x5)); } };
+D::~D() { Shutdown(); }
+// FUNCTION: 0065f620 ??_GD@@UAEPAXI@Z
+void anchor(D* d) { delete d; }

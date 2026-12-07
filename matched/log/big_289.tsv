@@ -1,0 +1,3 @@
+00940de0	100.0	57	5	default	bounds-checked slot accessor + handle Resolve (pre order); target fields volatile (load-then-cmp)
+00a51210	100.0	40	2	/O2 /Gy /arch:SSE2	local hkOArchive(sw, hkBool(false)) no EH; inline writeString(str) caches str in a register
+00a71070	100.0	40	2	default	Havok welding info; align(16) int[128] shape buffer (char[] adds /GS); TSV size 149, real 152

@@ -1,0 +1,3 @@
+00accf30	100.0	5	1	default	Havok-style lockCriticalOperations/unlock (inline ++ then known-0 gives mov 1), early-return locked path
+00ae7c50	100.0	6	1	/O2 /Gy /arch:SSE2	Havok: local hkArray<hkVector4> (DONT_DEALLOCATE init) + hkStridedVertices -> geometry, else clear tris/verts; no /EHsc
+00b8ac1b	100.0	8	2	/O1 /Oy- /Gy	XUI stdcall; tail-merged string-pair pushes from if/else-if chain of same call (1 compile lost to VM login error)

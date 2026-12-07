@@ -1,0 +1,1130 @@
+00ba1dcb	100.0	3	1	/O1 /Oy- /GS- /Gy	tw exact twin of 00b88ea6 (plain)
+00b9aefd	100.0	3	1	/O1 /Oy- /GS- /Gy	tw exact twin of 00b88ea6 (plain)
+00439c20	100.0	3	1	/O2 /Gy /EHsc /arch:SSE2 /MD	tw exact twin of 00439c60 (plain)
+0051c080	100.0	3	1	/O2 /Gy /EHsc /arch:SSE2 /MD	tw exact twin of 0058cbc0 (plain)
+0043b500	31.1	600	5	/MD	vector<refstr>::_Insert_n stock STL; zero-reg/edi allocation differs at _Tmp copy
+004830f0	100.0	300	1	/MD	vector<vector<int>>::_Insert_n stock STL
+00667cb0	100.0	3	1	default	tw exact twin of 006372a0 (plain)
+008bc750	100.0	3	1	/O2 /Gy /EHsc /arch:SSE2 /MD	tw exact twin of 004830f0 (plain)
+00792820	100.0	3	1	/O2 /Gy /EHsc /arch:SSE2 /MD	tw exact twin of 004830f0 (plain)
+007d4fa0	100.0	3	1	/O2 /Gy /EHsc /arch:SSE2 /fp:fast	tw exact twin of 007d3950 (plain)
+00ab14f0	100.0	2	1	default	tw exact twin of 00a6d990 (plain)
+00b647a0	100.0	2	1	default	tw loose twin of 00a6d990 (plain) consts 1
+00b1dd30	100.0	2	1	default	tw exact twin of 00ad4e90 (plain)
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+00b554a0	100.0	2	1	default	tw exact twin of 00ad4e90 (plain)
+00643a00	100.0	1	1	default	tw loose twin of 00651250 (plain) consts 2
+0063f920	100.0	1	1	default	tw loose twin of 00651250 (plain) consts 2
+00425a20	100.0	1	1	/MD	nested STL sink l_vws ?destroy@?$GameAlloc@U_Node@?$_List_nod@V?$vector@
+00482c10	100.0	1	1	/MD	nested STL sink vs_vi1 ??$_Uninit_fill_n@PAV?$vector@UE1@@V?$allocator@UE
+0045ff20	100.0	1	1	/MD	nested STL sink vg_ws ?empty@?$vector@UWS@@V?$GameAlloc@UWS@@@@@std@@QBE
+00688db0	100.0	1	1	/MD	nested STL sink mi_ws ?_Copy@?$_Tree@V?$_Tmap_traits@HUWS@@U?$less@H@std
+00791e60	100.0	2	1	/MD	nested STL sink vs_vi1 ??$_Uninit_move@PAV?$vector@UE1@@V?$allocator@UE1@
+00791c70	100.0	2	1	/MD	nested STL sink vs_vi1 ??$_Uninit_fill_n@PAV?$vector@UE1@@V?$allocator@UE
+00791d70	100.0	2	1	/MD	nested STL sink vs_vi1 ??$_Uninit_move@PAV?$vector@UE1@@V?$allocator@UE1@
+00791d20	100.0	2	1	/MD	nested STL sink vs_vi1 ??$_Move_backward_opt@PAV?$vector@UE1@@V?$allocato
+008e57a0	100.0	1	1	/MD	nested STL sink vs_lsti ?_Splice@?$list@UE1@@V?$GameAlloc@UE1@@@@@std@@QAE
+008bc2e0	100.0	2	1	/MD	nested STL sink vs_vi1 ??$_Uninit_move@PAV?$vector@UE1@@V?$allocator@UE1@
+008bc4e0	100.0	2	1	/MD	nested STL sink vs_vi1 ??$_Uninit_fill_n@PAV?$vector@UE1@@V?$allocator@UE
+008bc250	100.0	2	1	/MD	nested STL sink vs_vi1 ??$_Move_backward_opt@PAV?$vector@UE1@@V?$allocato
+00b41d60	100.0	3	1	/MD	nested STL sink vs_wsws ??$_Destroy@UX@@@std@@YAXPAUX@@@Z
+00be1500	100.0	3	1	/MD	nested STL sink mi_vi1 ?_Color@?$_Tree@V?$_Tmap_traits@HV?$vector@UE1@@V?
+00c22680	100.0	2	1	/MD	nested STL sink vs_vi1 ?U10@@YAXAAV?$vector@V?$vector@UE1@@V?$allocator@U
+00470ec0	100.0	1	1	default	tw exact twin of 00470e50 (plain)
+00468fd0	100.0	1	1	default	tw exact twin of 00468f60 (plain)
+00438ec0	100.0	1	1	default	tw exact twin of 00438290 (plain)
+004ea660	100.0	1	1	default	tw exact twin of 00470e50 (plain)
+0050cd70	100.0	3	1	default	tw exact twin of 0050c5e0 (plain)
+00564810	100.0	4	1	default	tw exact twin of 00470e50 (plain)
+005350c0	100.0	4	1	default	tw exact twin of 00470e50 (plain)
+005347b0	100.0	4	1	default	tw exact twin of 00470e50 (plain)
+0057d630	100.0	1	1	default	tw exact twin of 00470e50 (plain)
+0070ac80	100.0	1	1	default	tw exact twin of 00534710 (plain)
+00791840	100.0	1	1	default	tw exact twin of 00470e50 (plain)
+007918d0	100.0	1	1	default	tw exact twin of 00470e50 (plain)
+007bbf90	100.0	2	1	default	tw exact twin of 00470e50 (plain)
+007bc000	100.0	2	1	default	tw exact twin of 00470e50 (plain)
+00898a80	100.0	2	1	default	tw exact twin of 00470e50 (plain)
+00898a10	100.0	2	1	default	tw exact twin of 00470e50 (plain)
+0091aa70	100.0	2	1	default	tw exact twin of 00470e50 (plain)
+0091ab00	100.0	2	1	default	tw exact twin of 00470e50 (plain)
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+00be14e0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00be1500 (const not literal in template) consts 1
+00be14f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00be1500 (const not literal in template) consts 1
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+0089b5c0	100.0	3	1	default	tw exact twin of 00470e50 (plain)
+008b2740	100.0	3	1	default	tw exact twin of 00470e50 (plain)
+0091ab90	100.0	3	1	default	tw exact twin of 00470e50 (plain)
+0045e640	100.0	2	1	/MD	nested STL sink vs_ivi2 ??$_Copy_backward_opt@PAUX@@PAU1@Urandom_access_it
+0045e920	100.0	2	1	/MD	nested STL sink vs_ivi2 ??$_Fill@PAUX@@U1@@std@@YAXPAUX@@0ABU1@@Z
+0045e8e0	100.0	2	1	/MD	nested STL sink vs_ivi2 ??$_Copy_opt@PAUX@@PAU1@Urandom_access_iterator_ta
+0045e330	100.0	3	1	/MD	nested STL sink vs_ivi2 ??$_Construct@UX@@U1@@std@@YAXPAUX@@ABU1@@Z
+00bc1460	100.0	1	1	/MD	nested STL sink mi_ivi2 ??1_Node@?$_Tree_nod@V?$_Tmap_traits@HUX@@U?$less@
+00bc1750	100.0	1	1	/MD	nested STL sink mi_ivi2 ?destroy@?$GameAlloc@U_Node@?$_Tree_nod@V?$_Tmap_t
+0068c410	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00464b20 (const not literal in template) consts 2
+007165e0	0.0	0	0	default	tw loose twin of 0044a280 (const not literal in template) consts 3
+00914ed0	92.0	0	1	default	tw loose twin of 00482380 (plain) consts 3
+006c8330	100.0	0	1	default	tw exact twin of 00532640 (plain)
+007097a0	100.0	1	1	default	tw exact twin of 00533ba0 (plain)
+0067a2b0	100.0	1	1	default	tw exact twin of 0067a220 (plain)
+005ae350	20.7	500	9	/MD	GameAlloc vector _Insert_n 16-byte elem; _Tmp copy movq+mov+mov not reproduced (tried 8 layouts)
+0054cc70	80.7	900	10	default	float math via double; t->pos load order + return-tail merge differ
+004389d0	100.0	1	1	/MD	nested STL sink Avg_ws ??$_Fill@PAUWS@@U1@@std@@YAXPAUWS@@0ABU1@@Z
+00438c00	100.0	1	1	/MD	nested STL sink Avg_ws ??4WS@@QAEAAU0@ABU0@@Z
+00438b90	100.0	1	1	/MD	nested STL sink Avg_ws ??$_Copy_backward_opt@PAUWS@@PAU1@Urandom_access_i
+00401ff0	100.0	1	1	/MD	nested STL sink Avg_ws ??4WS@@QAEAAU0@ABU0@@Z
+0052c9a0	100.0	2	1	/MD	nested STL sink Avs_wsi ??4X@@QAEAAU0@ABU0@@Z
+004485a0	100.0	2	1	/MD	nested STL sink Avg_ws ??$_Copy_opt@PAUWS@@PAU1@Urandom_access_iterator_t
+004394b0	100.0	2	1	/MD	nested STL sink Avg_ws ??$_Fill@PAUWS@@U1@@std@@YAXPAUWS@@0ABU1@@Z
+00438c50	100.0	2	1	/MD	nested STL sink Avg_ws ??$_Copy_backward_opt@PAUWS@@PAU1@Urandom_access_i
+0052c9f0	100.0	3	1	/MD	nested STL sink Avs_wsi ??$_Copy_backward_opt@PAUX@@PAU1@Urandom_access_it
+0052cc10	100.0	3	1	/MD	nested STL sink Avs_wsi ??$_Copy_opt@PAUX@@PAU1@Urandom_access_iterator_ta
+0052cc90	100.0	3	1	/MD	nested STL sink Avs_wsi ??$_Fill@PAUX@@U1@@std@@YAXPAUX@@0ABU1@@Z
+00588e20	100.0	3	1	/MD	nested STL sink Avs_wsi ??4X@@QAEAAU0@ABU0@@Z
+00588e70	100.0	1	1	/MD	nested STL sink Avs_wsi ??$_Copy_backward_opt@PAUX@@PAU1@Urandom_access_it
+00589470	100.0	1	1	/MD	nested STL sink Avs_wsi ??$_Copy_opt@PAUX@@PAU1@Urandom_access_iterator_ta
+007bfdc0	100.0	1	1	/MD	nested STL sink Avg_ws ??$_Copy_opt@PAUWS@@PAU1@Urandom_access_iterator_t
+007404f0	100.0	2	1	/MD	nested STL sink Avs_iws2 ??4X@@QAEAAU0@ABU0@@Z
+005894f0	100.0	2	1	/MD	nested STL sink Avs_wsi ??$_Fill@PAUX@@U1@@std@@YAXPAUX@@0ABU1@@Z
+00512720	100.0	400	2	default	custom Array<T>::Grow + forceinline Resize (new(desc) T[n], copy down, delete[])
+00aa5cf0	0.0	0	0	default	tw loose twin of 00ac3fc0 (const not literal in template) consts 2
+00ac3f90	0.0	0	0	default	tw loose twin of 00ac3fc0 (const not literal in template) consts 2
+00b59f20	0.0	0	0	default	tw loose twin of 00ac3fc0 (const not literal in template) consts 2
+00700bc0	100.0	1	1	default	tw exact twin of 00512720 (plain)
+007a7e10	100.0	1	1	default	tw exact twin of 00512720 (plain)
+00454360	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	tw exact twin of 0049b290 (plain)
+00506df0	6.3	300	4	/MD	stock vector<E12>::resize register allocation differs (this in esi)
+00405210	100.0	2	1	default	nested STL sink arr (custom Array<T> sink)
+004b09c0	100.0	2	1	default	nested STL sink arr (custom Array<T> sink)
+004b8a10	100.0	2	1	default	nested STL sink arr (custom Array<T> sink)
+0050a670	100.0	2	1	default	nested STL sink arr (custom Array<T> sink)
+00500230	100.0	2	1	default	nested STL sink arr (custom Array<T> sink)
+005461a0	100.0	2	1	default	nested STL sink arr (custom Array<T> sink)
+005487c0	100.0	2	1	default	nested STL sink arr (custom Array<T> sink)
+0055e470	100.0	2	1	default	nested STL sink arr (custom Array<T> sink)
+00577dc0	100.0	1	1	default	nested STL sink arr0 ??$?5_J@@YAAAUArchive@@AAU0@AAU?$Array@_J@@@Z
+005db720	100.0	1	1	default	nested STL sink arr0 ?Grow@?$Array@F@@QAEXH@Z
+006bfce0	100.0	1	1	default	nested STL sink arr0 ??$?5H@@YAAAUArchive@@AAU0@AAU?$Array@H@@@Z
+00573350	100.0	1	1	default	nested STL sink arr0 ??$?5D@@YAAAUArchive@@AAU0@AAU?$Array@D@@@Z
+006fdd40	100.0	1	1	default	nested STL sink arr0 ?Grow@?$Array@H@@QAEXH@Z
+006ec8f0	100.0	1	1	default	nested STL sink arr6 ??$?5UP3@@@@YAAAUArchive@@AAU0@AAU?$Array@UP3@@@@@
+006fdc10	100.0	1	1	default	nested STL sink arr0 ?Grow@?$Array@H@@QAEXH@Z
+007378e0	100.0	1	1	default	nested STL sink arr0 ?Grow@?$Array@_J@@QAEXH@Z
+00740550	100.0	1	1	default	nested STL sink arr0 ??$?5_J@@YAAAUArchive@@AAU0@AAU?$Array@_J@@@Z
+007a7eb0	100.0	1	1	default	nested STL sink arr0 ?Grow@?$Array@H@@QAEXH@Z
+00798020	100.0	1	1	default	nested STL sink arr18 ??$?5UF8@@@@YAAAUArchive@@AAU0@AAU?$Array@UF8@@@@@
+00740b30	100.0	1	1	default	nested STL sink arr30 ??$?5UO4@@@@YAAAUArchive@@AAU0@AAU?$Array@UO4@@@@@
+007dd680	100.0	1	1	default	nested STL sink arr0 ??$?5M@@YAAAUArchive@@AAU0@AAU?$Array@M@@@Z
+008665a0	100.0	1	1	default	nested STL sink arr0 ?Grow@?$Array@F@@QAEXH@Z
+00945c90	100.0	1	1	default	nested STL sink arr0 ?Grow@?$Array@H@@QAEXH@Z
+008ef580	100.0	1	1	default	nested STL sink arr0 ??$?5H@@YAAAUArchive@@AAU0@AAU?$Array@H@@@Z
+0080d760	100.0	1	1	default	tw exact twin of 0080b960 (plain)
+0040cf80	100.0	1	1	default	tw exact twin of 0040b570 (plain)
+006ca8b0	100.0	1	1	default	tw loose twin of 007dba40 (plain) consts 1
+00435750	100.0	1	1	default	tw exact twin of 00430330 (plain)
+00869490	100.0	0	1	default	tw loose twin of 0080b960 (plain) consts 1
+00457810	100.0	3	1	default	nested STL sink arr0 ??0?$Array@_J@@QAE@ABU0@@Z
+00737f60	100.0	3	1	default	nested STL sink arr0 ??0?$Array@_J@@QAE@ABU0@@Z
+0055cd60	100.0	3	1	default	nested STL sink arr0 ??0?$Array@D@@QAE@ABU0@@Z
+00456f10	100.0	3	1	default	nested STL sink arr6 ?Assign2@?$Array@UWS@@@@QAEXPBUWS@@H@Z
+0079a990	100.0	2	1	default	nested STL sink arr0 ??0?$Array@M@@QAE@ABMH@Z
+007567c0	0.0	0	0	default	tw loose twin of 00862e60 (const not literal in template) consts 5
+007bc7c0	0.0	0	0	default	tw loose twin of 00862e60 (const not literal in template) consts 5
+007bc800	0.0	0	0	default	tw loose twin of 00862e60 (const not literal in template) consts 5
+00af2f40	98.0	0	1	default	tw loose twin of 00af42f0 (plain) consts 3
+008b74a0	100.0	0	1	default	tw exact twin of 0058d500 (plain)
+008c54d0	100.0	0	1	/O2 /Gy /EHsc	tw exact twin of 008c24b0 (plain)
+00701040	100.0	2	1	default	nested STL sink arr108 ?Assign2@?$Array@UR27@@@@QAEXPBUR27@@H@Z
+00715410	100.0	2	1	default	nested STL sink arr108 ??0?$Array@UO26@@@@QAE@ABU0@@Z
+00714ae0	100.0	2	1	default	nested STL sink arr108 ?Assign2@?$Array@UO26@@@@QAEXPBUO26@@H@Z
+0054e130	100.0	2	1	default	nested STL sink arr114 ??$?5UR32@@@@YAAAUArchive@@AAU0@AAU?$Array@UR32@@@
+007a3b20	100.0	1	1	default	nested STL sink arr108 ??$?5UR27@@@@YAAAUArchive@@AAU0@AAU?$Array@UR27@@@
+0072a820	100.0	1	1	default	nested STL sink arr96 ?Assign2@?$Array@UR16@@@@QAEXPBUR16@@H@Z
+007a3940	100.0	1	1	default	nested STL sink arr102 ??$?5UR18@@@@YAAAUArchive@@AAU0@AAU?$Array@UR18@@@
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+0088e380	100.0	1	1	default	tw loose twin of 007aebf0 (plain) consts 1
+00519e50	98.6	1	1	default	tw loose twin of 00514ae0 (plain) consts 2
+008d0740	100.0	1	1	default	tw loose twin of 007aebf0 (plain) consts 1
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+00807730	100.0	1	1	default	tw loose twin of 00598ce0 (plain) consts 1
+008a4b80	100.0	1	1	default	tw exact twin of 0046f1c0 (plain)
+00813770	100.0	1	1	default	tw loose twin of 00598ce0 (plain) consts 1
+0080c8e0	100.0	1	1	default	tw exact twin of 00598ce0 (plain)
+0083e300	100.0	0	1	default	tw loose twin of 00598ce0 (plain) consts 1
+0083ed50	100.0	0	1	default	tw loose twin of 00598ce0 (plain) consts 1
+004d1e00	100.0	300	3	default	struct operator= with inline custom Array<int>::operator= (tw2_arrhead.txt)
+0057a410	100.0	1	1	default	nested STL sink sarr75 ??4S69@@QAEAAU0@ABU0@@Z
+0055ce80	100.0	2	1	default	nested STL sink sarr250 ??4S237@@QAEAAU0@ABU0@@Z
+00458360	100.0	2	1	default	nested STL sink sarr50 ??4S48@@QAEAAU0@ABU0@@Z
+004ba990	100.0	2	1	default	nested STL sink sarr25 ??4S6@@QAEAAU0@ABU0@@Z
+00974c90	100.0	1	1	default	nested STL sink sarr75 ??4S69@@QAEAAU0@ABU0@@Z
+00413b60	100.0	1	1	default	tw exact twin of 00412f10 (plain)
+004d1c00	100.0	1	1	default	nested STL sink sarr50 ??4S27@@QAEAAU0@ABU0@@Z
+005048d0	100.0	1	1	default	nested STL sink sarr75 ??4M16@@QAEAAU0@ABU0@@Z
+004ce960	100.0	1	1	default	nested STL sink sarr75 ??4M16@@QAEAAU0@ABU0@@Z
+004027b0	100.0	1	1	default	nested STL sink sarr75 ??4M16@@QAEAAU0@ABU0@@Z
+007a4960	100.0	1	1	default	nested STL sink sarr25 ??4?$Array@UV4@@@@QAEAAU0@ABU0@@Z
+00618a50	97.9	0	1	default	tw loose twin of 0050ce00 (plain) consts 1
+0050fd10	100.0	1	1	default	nested STL sink arr0 ??$?5UV4@@@@YAAAUArchive@@AAU0@AAU?$Array@UV4@@@@@
+006fdea0	100.0	1	1	default	nested STL sink arr0 ?Grow@?$Array@UV4@@@@QAEXH@Z
+0050a580	100.0	1	1	default	nested STL sink arr0 ??$?5UV4@@@@YAAAUArchive@@AAU0@AAU?$Array@UV4@@@@@
+006e7650	100.0	1	1	default	nested STL sink arr0 ?Grow@?$Array@UV3@@@@QAEXH@Z
+007a3a30	100.0	1	1	default	nested STL sink arr0 ??$?5UV3@@@@YAAAUArchive@@AAU0@AAU?$Array@UV3@@@@@
+007e3120	100.0	1	1	default	nested STL sink arr0 ??$?5UV3@@@@YAAAUArchive@@AAU0@AAU?$Array@UV3@@@@@
+008b71e0	100.0	1	1	default	nested STL sink arr0 ?Grow@?$Array@UV3@@@@QAEXH@Z
+007b3da0	100.0	1	1	default	nested STL sink arr0 ??0?$Array@UV3@@@@QAE@ABUV3@@H@Z
+0090e1a0	100.0	0	1	default	tw loose twin of 0090e120 (plain) consts 1
+00700b00	100.0	0	1	default	nested STL sink arr0 ?Grow@?$Array@UXif@@@@QAEXH@Z
+0086a790	100.0	1	1	default	tw exact twin of 00868b70 (plain)
+00879d20	100.0	1	1	default	tw exact twin of 00868b70 (plain)
+00ba1e1f	100.0	1	1	/O1 /Oy- /GS- /Gy	tw exact twin of 00b88f83 (plain)
+0067b7b0	100.0	1	1	default	tw exact twin of 00679910 (plain)
+004571d0	100.0	2	1	/MD	nested STL sink sss ??$_Merge@PAHPAHPAHP6A_NHH@ZUrandom_access_iterato
+00457270	100.0	2	1	/MD	nested STL sink sss ??$_Merge_backward@PAHPAHPAHP6A_NHH@Z@std@@YAPAHPA
+00455f60	100.0	2	1	/MD	nested STL sink sss ??$_Upper_bound@PAHHHP6A_NHH@Z@std@@YAPAHPAH0ABHP6
+00455f00	100.0	2	1	/MD	nested STL sink sss ??$_Lower_bound@PAHHHP6A_NHH@Z@std@@YAPAHPAH0ABHP6
+00457d30	100.0	1	1	/MD	nested STL sink sv ??$_Insertion_sort@PAPAUO@@P6A_NPAU1@0@Z@std@@YAXP
+005bf780	100.0	1	1	/MD	nested STL sink sv ??$_Med3@PAPAUO@@P6A_NPAU1@0@Z@std@@YAXPAPAUO@@00P
+005b3480	100.0	1	1	/MD	nested STL sink sv ??$_Med3@PAPAUO@@P6A_NPAU1@0@Z@std@@YAXPAPAUO@@00P
+005b3c00	100.0	1	1	/MD	nested STL sink sv ??$_Adjust_heap@PAPAUO@@HPAU1@P6A_NPAU1@0@Z@std@@Y
+005c27e0	100.0	1	1	/MD	nested STL sink sv ??$_Adjust_heap@PAPAUO@@HPAU1@P6A_NPAU1@0@Z@std@@Y
+00973650	100.0	1	1	/MD	nested STL sink sv ??$_Med3@PAPAUO@@P6A_NPAU1@0@Z@std@@YAXPAPAUO@@00P
+009749c0	100.0	1	1	/MD	nested STL sink sv ??$_Adjust_heap@PAPAUO@@HPAU1@P6A_NPAU1@0@Z@std@@Y
+0050f410	100.0	700	9	default	custom Vec<T>{count,reserved,Array<T>}::PushBack returns index (tw2_arrhead.txt)
+00735470	100.0	1	1	default	nested STL sink arr6 ?PushBack@?$Vec@UWS@@@@QAEHABUWS@@@Z
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+008d0e10	100.0	1	1	default	tw exact twin of 0088e160 (plain)
+006b8950	100.0	1	1	default	tw loose twin of 006b6c80 (plain) consts 1
+00541d30	100.0	1	1	default	tw exact twin of 0050f410 (plain)
+006e0cc0	100.0	1	1	default	tw exact twin of 0050f410 (plain)
+006bb800	100.0	0	1	default	tw loose twin of 006bb780 (plain) consts 1
+00765120	100.0	0	1	default	tw loose twin of 007624a0 (plain) consts 1
+00765ae0	100.0	0	1	default	tw loose twin of 00762230 (plain) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+007680a0	100.0	0	1	default	tw loose twin of 007624a0 (plain) consts 1
+00768890	100.0	0	1	default	tw loose twin of 00762230 (plain) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+00768910	100.0	0	1	default	tw loose twin of 00765a60 (plain) consts 1
+007f64a0	100.0	0	1	default	tw loose twin of 006b6c80 (plain) consts 1
+007c5780	100.0	0	1	default	tw loose twin of 007c5660 (plain) consts 1
+00705b50	100.0	200	1	default	member wrapper: Vec<int>::PushBack inlined (tw2_arrhead.txt)
+00705c40	0.0	0	0	default	tw loose twin of 00705b50 (const not literal in template) consts 4
+00705d30	0.0	0	0	default	tw loose twin of 00705b50 (const not literal in template) consts 4
+00705e20	0.0	0	0	default	tw loose twin of 00705b50 (const not literal in template) consts 4
+00705f10	0.0	0	0	default	tw loose twin of 00705b50 (const not literal in template) consts 4
+00416ca0	98.0	1	1	default	tw loose twin of 00416b50 (plain) consts 1
+00416d30	98.0	1	1	default	tw loose twin of 00416b50 (plain) consts 1
+00705c40	100.0	30	1	default	member Vec<int>::PushBack wrapper, offset variant of 00705b50
+00705d30	100.0	30	1	default	member Vec<int>::PushBack wrapper, offset variant of 00705b50
+00705e20	100.0	30	1	default	member Vec<int>::PushBack wrapper, offset variant of 00705b50
+00705f10	100.0	30	1	default	member Vec<int>::PushBack wrapper, offset variant of 00705b50
+00407d00	0.0	0	0	default	tw loose twin of 00407a40 (const not literal in template) retrylit consts 1
+00407d20	0.0	0	0	default	tw loose twin of 00407a40 (const not literal in template) retrylit consts 1
+00407e10	0.0	0	0	default	tw loose twin of 00407a40 (const not literal in template) retrylit consts 1
+00407e20	0.0	0	0	default	tw loose twin of 00407a40 (const not literal in template) retrylit consts 1
+00407e60	0.0	0	0	default	tw loose twin of 00407a40 (const not literal in template) retrylit consts 1
+00407fa0	0.0	0	0	default	tw loose twin of 00407a40 (const not literal in template) retrylit consts 1
+00407fe0	0.0	0	0	default	tw loose twin of 00407a40 (const not literal in template) retrylit consts 1
+004080e0	0.0	0	0	default	tw loose twin of 00407a40 (const not literal in template) retrylit consts 1
+004a2c30	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) retrylit consts 1
+004b5ff0	0.0	0	0	default	tw loose twin of 004b5fd0 (const not literal in template) retrylit consts 1
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) retrylit consts 1
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) retrylit consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) retrylit consts 1
+00688ef0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00538070 (const not literal in template) retrylit consts 1
+006897f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 006893b0 (const not literal in template) retrylit consts 1
+00689970	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00506270 (const not literal in template) retrylit consts 1
+00689a20	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00446900 (const not literal in template) retrylit consts 1
+007154b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00446900 (const not literal in template) retrylit consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) retrylit consts 1
+008a7270	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 0045dfe0 (const not literal in template) retrylit consts 1
+009151e0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 004829d0 (const not literal in template) retrylit consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) retrylit consts 1
+009153e0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 0045dfe0 (const not literal in template) retrylit consts 1
+009a8970	0.0	0	0	default	tw loose twin of 0065d1c0 (const not literal in template) retrylit consts 1
+009aad00	0.0	0	0	default	tw loose twin of 009aac50 (const not literal in template) retrylit consts 1
+009aadb0	0.0	0	0	default	tw loose twin of 009aac50 (const not literal in template) retrylit consts 1
+009aae60	0.0	0	0	default	tw loose twin of 009aac50 (const not literal in template) retrylit consts 1
+009b5f40	0.0	0	0	default	tw loose twin of 00760360 (const not literal in template) retrylit consts 1
+009bbb80	0.0	0	0	default	tw loose twin of 0063c330 (const not literal in template) retrylit consts 1
+00a3fcc0	0.0	0	0	default	tw loose twin of 00407a50 (const not literal in template) retrylit consts 1
+00a4ddd0	0.0	0	0	default	tw loose twin of 0061cd80 (const not literal in template) retrylit consts 1
+00a4f570	0.0	0	0	default	tw loose twin of 0061cd80 (const not literal in template) retrylit consts 1
+00a4f580	0.0	0	0	default	tw loose twin of 0061cd80 (const not literal in template) retrylit consts 1
+00a4fdb0	0.0	0	0	default	tw loose twin of 00a4f7f0 (const not literal in template) retrylit consts 1
+00a4fe20	0.0	0	0	default	tw loose twin of 00a4f7f0 (const not literal in template) retrylit consts 1
+00a4ffd0	0.0	0	0	default	tw loose twin of 00407a40 (const not literal in template) retrylit consts 1
+00a50cb0	0.0	0	0	default	tw loose twin of 00a4f7f0 (const not literal in template) retrylit consts 1
+00a51ca0	0.0	0	0	/O2 /Gy /EHsc	tw loose twin of 00a51c50 (const not literal in template) retrylit consts 1
+00a51cc0	0.0	0	0	/O2 /Gy /EHsc	tw loose twin of 00a51c50 (const not literal in template) retrylit consts 1
+00a52350	0.0	0	0	default	tw loose twin of 00407a50 (const not literal in template) retrylit consts 1
+00a536b0	0.0	0	0	default	tw loose twin of 00407a50 (const not literal in template) retrylit consts 1
+00a559c0	0.0	0	0	default	tw loose twin of 00407a50 (const not literal in template) retrylit consts 1
+00a58d10	0.0	0	0	default	tw loose twin of 00b57a70 (const not literal in template) retrylit consts 1
+00a5a3b0	0.0	0	0	default	tw loose twin of 00b57a70 (const not literal in template) retrylit consts 1
+00a5e880	0.0	0	0	default	tw loose twin of 00407a50 (const not literal in template) retrylit consts 1
+00a5ea30	0.0	0	0	default	tw loose twin of 0061cd80 (const not literal in template) retrylit consts 1
+00a5ea40	0.0	0	0	default	tw loose twin of 0061cd80 (const not literal in template) retrylit consts 1
+00a5ea50	0.0	0	0	default	tw loose twin of 0061cd80 (const not literal in template) retrylit consts 1
+00a5ea60	0.0	0	0	default	tw loose twin of 0061cd80 (const not literal in template) retrylit consts 1
+00a60fb0	0.0	0	0	default	tw loose twin of 00b57a70 (const not literal in template) retrylit consts 1
+00a61870	0.0	0	0	default	tw loose twin of 00407a50 (const not literal in template) retrylit consts 1
+00a62730	0.0	0	0	default	tw loose twin of 00b57a70 (const not literal in template) retrylit consts 1
+00a635d0	0.0	0	0	default	tw loose twin of 00b57a70 (const not literal in template) retrylit consts 1
+00a65000	0.0	0	0	default	tw loose twin of 00b57a70 (const not literal in template) retrylit consts 1
+00a68910	0.0	0	0	default	tw loose twin of 00407a50 (const not literal in template) retrylit consts 1
+00a6b6c0	0.0	0	0	default	tw loose twin of 00b57a70 (const not literal in template) retrylit consts 1
+00a6c180	0.0	0	0	/O2 /Gy /EHsc	tw loose twin of 00a51c50 (const not literal in template) retrylit consts 1
+00a6cb20	0.0	0	0	default	tw loose twin of 00407a50 (const not literal in template) retrylit consts 1
+00a85290	0.0	0	0	default	tw loose twin of 00632fe0 (const not literal in template) retrylit consts 1
+00a852b0	0.0	0	0	default	tw loose twin of 00632fe0 (const not literal in template) retrylit consts 1
+00a852d0	0.0	0	0	default	tw loose twin of 00632fe0 (const not literal in template) retrylit consts 1
+00a964d0	0.0	0	0	default	tw loose twin of 00938e40 (const not literal in template) retrylit consts 1
+00ab0280	0.0	0	0	default	tw loose twin of 0061cd80 (const not literal in template) retrylit consts 1
+00ac2ff0	0.0	0	0	default	tw loose twin of 00b57a70 (const not literal in template) retrylit consts 1
+00ae8860	0.0	0	0	default	tw loose twin of 00ae8760 (const not literal in template) retrylit consts 1
+00b4bd30	0.0	0	0	default	tw loose twin of 00a4f7f0 (const not literal in template) retrylit consts 1
+00b4bd70	0.0	0	0	default	tw loose twin of 00a4f7f0 (const not literal in template) retrylit consts 1
+00b563d0	0.0	0	0	default	tw loose twin of 0061cd80 (const not literal in template) retrylit consts 1
+00b563e0	0.0	0	0	default	tw loose twin of 0061cd80 (const not literal in template) retrylit consts 1
+00b563f0	0.0	0	0	default	tw loose twin of 0061cd80 (const not literal in template) retrylit consts 1
+00b56740	0.0	0	0	default	tw loose twin of 00b57a70 (const not literal in template) retrylit consts 1
+00b57c50	0.0	0	0	default	tw loose twin of 0061cd80 (const not literal in template) retrylit consts 1
+00b57c60	0.0	0	0	default	tw loose twin of 0061cd80 (const not literal in template) retrylit consts 1
+00b57c70	0.0	0	0	default	tw loose twin of 0061cd80 (const not literal in template) retrylit consts 1
+00b57e40	0.0	0	0	default	tw loose twin of 00b57a70 (const not literal in template) retrylit consts 1
+00b58790	0.0	0	0	default	tw loose twin of 00b57a70 (const not literal in template) retrylit consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) retrylit consts 1
+00bcc5b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /GS-	tw loose twin of 00bcbac0 (const not literal in template) retrylit consts 1
+00bcc770	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /GS-	tw loose twin of 00bcbac0 (const not literal in template) retrylit consts 1
+00be14e0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00be1500 (const not literal in template) retrylit consts 1
+00be14f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00be1500 (const not literal in template) retrylit consts 1
+00470640	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 0043bf50 (const not literal in template) retrylit consts 2
+004a9a00	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) retrylit consts 2
+004ae010	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) retrylit consts 2
+005ea920	0.0	0	0	default	tw loose twin of 005ea900 (const not literal in template) retrylit consts 2
+0068c270	0.0	0	0	default	tw loose twin of 005a7f00 (const not literal in template) retrylit consts 2
+0068c410	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00464b20 (const not literal in template) retrylit consts 2
+006a3a00	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 0043bf50 (const not literal in template) retrylit consts 2
+006a3ba0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 0043bf50 (const not literal in template) retrylit consts 2
+00888c50	0.0	0	0	/O2 /Gy	tw loose twin of 008633f0 (const not literal in template) retrylit consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) retrylit consts 2
+0099f3e0	0.0	0	0	default	tw loose twin of 00b7dee5 (const not literal in template) retrylit consts 2
+009bb800	0.0	0	0	default	tw loose twin of 0050ec90 (const not literal in template) retrylit consts 2
+00a56910	0.0	0	0	default	tw loose twin of 0085b450 (const not literal in template) retrylit consts 2
+00a56ea0	0.0	0	0	default	tw loose twin of 005bdad0 (const not literal in template) retrylit consts 2
+00a5f680	0.0	0	0	default	tw loose twin of 0061cd80 (const not literal in template) retrylit consts 2
+00a61e00	0.0	0	0	default	tw loose twin of 005bdad0 (const not literal in template) retrylit consts 2
+00a68a70	0.0	0	0	default	tw loose twin of 005bdad0 (const not literal in template) retrylit consts 2
+004b60d0	84.2	0	1	default	tw loose twin of 004b60b0 (plain) retrylit consts 1
+004ec640	100.0	1	1	default	tw loose twin of 004ec4e0 (plain) retrylit consts 2
+00a69290	0.0	0	0	default	tw loose twin of 005bdad0 (const not literal in template) retrylit consts 2
+00a691b0	94.7	1	1	default	tw loose twin of 00a56eb0 (plain) retrylit consts 2
+006d6510	100.0	1	1	default	tw exact twin of 006c70d0 (plain) retrylit
+00a6ac50	0.0	0	0	default	tw loose twin of 00613af0 (const not literal in template) retrylit consts 2
+00a74950	97.0	1	1	default	tw loose twin of 00a5bb30 (plain) retrylit consts 2
+00a69210	96.8	1	1	default	tw loose twin of 00a56ef0 (plain) retrylit consts 2
+00a69e70	94.7	1	1	default	tw loose twin of 00a56eb0 (plain) retrylit consts 2
+00a69ed0	96.8	1	1	default	tw loose twin of 00a56ef0 (plain) retrylit consts 2
+00a74a10	97.0	0	1	default	tw loose twin of 00a5bb30 (plain) retrylit consts 2
+00a74a60	95.0	0	1	default	tw loose twin of 00a583d0 (plain) retrylit consts 2
+00a865a0	0.0	0	0	default	tw loose twin of 005bdad0 (const not literal in template) retrylit consts 2
+00a751c0	97.0	0	1	default	tw loose twin of 00a5bb30 (plain) retrylit consts 2
+00a86650	0.0	0	0	default	tw loose twin of 00a50c80 (const not literal in template) retrylit consts 2
+00a86660	0.0	0	0	default	tw loose twin of 00a50c80 (const not literal in template) retrylit consts 2
+00a75280	95.0	0	1	default	tw loose twin of 00a583d0 (plain) retrylit consts 2
+00a86640	80.0	1	1	default	tw loose twin of 00a50c80 (plain) retrylit consts 2
+00a87930	96.7	1	1	default	tw loose twin of 00a583d0 (plain) retrylit consts 2
+00a882f0	0.0	0	0	default	tw loose twin of 00a50c80 (const not literal in template) retrylit consts 2
+00a88330	0.0	0	0	default	tw loose twin of 00a50c80 (const not literal in template) retrylit consts 2
+00a88340	0.0	0	0	default	tw loose twin of 00a50c80 (const not literal in template) retrylit consts 2
+00a88350	0.0	0	0	default	tw loose twin of 00a50c80 (const not literal in template) retrylit consts 2
+00a75450	95.0	1	1	default	tw loose twin of 00a583d0 (plain) retrylit consts 2
+00a87970	96.7	1	1	default	tw loose twin of 00a583d0 (plain) retrylit consts 2
+00a87ea0	96.7	1	1	default	tw loose twin of 00a583d0 (plain) retrylit consts 2
+00a92860	95.0	1	1	default	tw loose twin of 00a583d0 (plain) retrylit consts 2
+00aab160	0.0	0	0	default	tw loose twin of 004cf060 (const not literal in template) retrylit consts 2
+00a92cd0	95.0	1	1	default	tw loose twin of 00a583d0 (plain) retrylit consts 2
+00a92820	95.0	1	1	default	tw loose twin of 00a583d0 (plain) retrylit consts 2
+00ab8eb0	0.0	0	0	default	tw loose twin of 00a4f7f0 (const not literal in template) retrylit consts 2
+00abd900	0.0	0	0	default	tw loose twin of 0061cd80 (const not literal in template) retrylit consts 2
+00abd910	0.0	0	0	default	tw loose twin of 0061cd80 (const not literal in template) retrylit consts 2
+00abf2e0	0.0	0	0	default	tw loose twin of 00a4f7f0 (const not literal in template) retrylit consts 2
+00ac0710	0.0	0	0	default	tw loose twin of 00a51b50 (const not literal in template) retrylit consts 2
+00ab8e80	80.0	1	1	default	tw loose twin of 00a50c80 (plain) retrylit consts 2
+00b4bd60	0.0	0	0	default	tw loose twin of 005bdad0 (const not literal in template) retrylit consts 2
+00ab7870	100.0	1	1	default	tw loose twin of 00ab7820 (plain) retrylit consts 2
+00b5d8a0	0.0	0	0	default	tw loose twin of 00a51b50 (const not literal in template) retrylit consts 2
+00b69300	0.0	0	0	default	tw loose twin of 00a50c80 (const not literal in template) retrylit consts 2
+00aa5cf0	100.0	1	1	default	tw loose twin of 00ac3fc0 (plain) retrylit consts 2
+00ac3f90	100.0	1	1	default	tw loose twin of 00ac3fc0 (plain) retrylit consts 2
+004ec6d0	0.0	0	0	default	tw loose twin of 004ec4e0 (const not literal in template) retrylit consts 3
+004ec760	0.0	0	0	default	tw loose twin of 004ec4e0 (const not literal in template) retrylit consts 3
+0051fda0	0.0	0	0	default	tw loose twin of 007e2f70 (const not literal in template) retrylit consts 3
+00b59f20	100.0	1	1	default	tw loose twin of 00ac3fc0 (plain) retrylit consts 2
+0056dc20	91.8	1	1	default	tw loose twin of 00543910 (plain) retrylit consts 3
+00481f70	100.0	1	1	default	tw loose twin of 00423df0 (plain) retrylit consts 3
+004e2930	100.0	1	1	default	tw loose twin of 00423df0 (plain) retrylit consts 3
+005ab570	0.0	0	0	default	tw loose twin of 007df940 (const not literal in template) retrylit consts 3
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) retrylit consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) retrylit consts 3
+0068c200	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00506fa0 (const not literal in template) retrylit consts 3
+006b92c0	0.0	0	0	default	tw loose twin of 0052eda0 (const not literal in template) retrylit consts 3
+00716570	0.0	0	0	default	tw loose twin of 005a7f00 (const not literal in template) retrylit consts 3
+007165e0	0.0	0	0	default	tw loose twin of 0044a280 (const not literal in template) retrylit consts 3
+00778b90	100.0	1	1	default	tw loose twin of 00423df0 (plain) retrylit consts 3
+00572620	67.1	1	1	default	tw loose twin of 00543910 (plain) retrylit consts 3
+008bf880	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) retrylit consts 3
+00583a70	100.0	1	1	default	tw loose twin of 00423df0 (plain) retrylit consts 3
+00583a20	100.0	1	1	default	tw loose twin of 00423df0 (plain) retrylit consts 3
+008d6350	94.5	1	1	default	tw loose twin of 00543910 (plain) retrylit consts 3
+00914b80	100.0	0	1	default	tw loose twin of 00423df0 (plain) retrylit consts 3
+008d7b10	94.5	1	1	default	tw loose twin of 00543910 (plain) retrylit consts 3
+00a752c0	0.0	0	0	default	tw loose twin of 00a58410 (const not literal in template) retrylit consts 3
+00a75490	0.0	0	0	default	tw loose twin of 00a58410 (const not literal in template) retrylit consts 3
+00a879b0	0.0	0	0	default	tw loose twin of 00a58410 (const not literal in template) retrylit consts 3
+00a87b70	0.0	0	0	default	tw loose twin of 00a58410 (const not literal in template) retrylit consts 3
+00a87ee0	0.0	0	0	default	tw loose twin of 00a58410 (const not literal in template) retrylit consts 3
+00a8a3f0	0.0	0	0	default	tw loose twin of 00a58410 (const not literal in template) retrylit consts 3
+00a92ad0	0.0	0	0	default	tw loose twin of 00a58410 (const not literal in template) retrylit consts 3
+00a92b40	0.0	0	0	default	tw loose twin of 00a58410 (const not literal in template) retrylit consts 3
+00a92d10	0.0	0	0	default	tw loose twin of 00a58410 (const not literal in template) retrylit consts 3
+008bbd80	100.0	1	1	default	tw loose twin of 00423df0 (plain) retrylit consts 3
+005432c0	0.0	0	0	default	tw loose twin of 004aafb0 (const not literal in template) retrylit consts 4
+009196f0	100.0	1	1	default	tw loose twin of 00423df0 (plain) retrylit consts 3
+006d59c0	0.0	0	0	default	tw loose twin of 004aafb0 (const not literal in template) retrylit consts 4
+006edc50	0.0	0	0	default	tw loose twin of 004aafb0 (const not literal in template) retrylit consts 4
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) retrylit consts 4
+009196a0	100.0	1	1	default	tw loose twin of 00423df0 (plain) retrylit consts 3
+0069f360	100.0	1	1	default	tw loose twin of 00753e40 (plain) retrylit consts 4
+00aa3960	0.0	0	0	default	tw loose twin of 00555630 (const not literal in template) retrylit consts 4
+00aa3990	0.0	0	0	default	tw loose twin of 00555630 (const not literal in template) retrylit consts 4
+00b59000	0.0	0	0	default	tw loose twin of 00555630 (const not literal in template) retrylit consts 4
+004b3020	0.0	0	0	default	tw loose twin of 007e6c20 (const not literal in template) retrylit consts 5
+00509fa0	0.0	0	0	default	tw loose twin of 004aafb0 (const not literal in template) retrylit consts 5
+005a9ff0	0.0	0	0	default	tw loose twin of 007e6c20 (const not literal in template) retrylit consts 5
+00639f60	0.0	0	0	default	tw loose twin of 00635a90 (const not literal in template) retrylit consts 5
+00658cb0	0.0	0	0	default	tw loose twin of 00635a90 (const not literal in template) retrylit consts 5
+00658db0	0.0	0	0	default	tw loose twin of 00636150 (const not literal in template) retrylit consts 5
+0065bb20	0.0	0	0	default	tw loose twin of 00635a90 (const not literal in template) retrylit consts 5
+00bc1520	100.0	1	1	default	tw loose twin of 00423df0 (plain) retrylit consts 3
+00a538e0	86.7	0	1	/O2 /Gy /EHsc	tw loose twin of 00a526e0 (plain) retrylit consts 4
+00a6c050	86.7	0	1	/O2 /Gy /EHsc	tw loose twin of 00a526e0 (plain) retrylit consts 4
+007e0780	0.0	0	0	default	tw loose twin of 0058a9f0 (const not literal in template) retrylit consts 5
+007e2c40	0.0	0	0	default	tw loose twin of 0058a9f0 (const not literal in template) retrylit consts 5
+00812d30	0.0	0	0	default	tw loose twin of 0058a9f0 (const not literal in template) retrylit consts 5
+0091b9b0	0.0	0	0	default	tw loose twin of 005cc3b0 (const not literal in template) retrylit consts 5
+005ad7c0	0.0	0	0	default	tw loose twin of 004b2de0 (const not literal in template) retrylit consts 6
+006bf250	0.0	0	0	default	tw loose twin of 007e6c20 (const not literal in template) retrylit consts 6
+007bc7c0	100.0	0	1	default	tw loose twin of 00862e60 (plain) retrylit consts 5
+007a0120	0.0	0	0	default	tw loose twin of 007e6c20 (const not literal in template) retrylit consts 6
+00833920	0.0	0	0	default	tw loose twin of 007e6c20 (const not literal in template) retrylit consts 6
+009a8920	0.0	0	0	default	tw loose twin of 0066a6f0 (const not literal in template) retrylit consts 6
+007896d0	0.0	0	0	default	tw loose twin of 00907930 (const not literal in template) retrylit consts 7
+005b2bf0	0.0	0	0	default	tw loose twin of 004b2de0 (const not literal in template) retrylit consts 8
+007e2bd0	0.0	0	0	default	tw loose twin of 0052e720 (const not literal in template) retrylit consts 6
+00825d70	0.0	0	0	default	tw loose twin of 004b2de0 (const not literal in template) retrylit consts 8
+007e3ad0	0.0	0	0	default	tw loose twin of 0049fba0 (const not literal in template) retrylit consts 9
+00838950	0.0	0	0	default	tw loose twin of 0049fba0 (const not literal in template) retrylit consts 9
+005917e0	0.0	0	0	default	tw loose twin of 0049fba0 (const not literal in template) retrylit consts 10
+007567c0	100.0	0	1	default	tw loose twin of 00862e60 (plain) retrylit consts 5
+00575e50	100.0	1	1	default	tw loose twin of 004cf0e0 (plain) retrylit consts 12
+007bc800	100.0	1	1	default	tw loose twin of 00862e60 (plain) retrylit consts 5
+009788d0	100.0	1	1	default	tw loose twin of 004cf0e0 (plain) retrylit consts 12
+008daeb0	100.0	1	1	default	tw loose twin of 004cf0e0 (plain) retrylit consts 12
+00692930	100.0	1	1	default	nested STL sink arr6 ?Append@?$Array@UWS@@@@QAEXABUWS@@@Z
+00530bd0	100.0	1	1	default	nested STL sink arr0 ?Append@?$Array@_J@@QAEXAB_J@Z
+00737cc0	100.0	1	1	default	nested STL sink arr0 ?Append@?$Array@_J@@QAEXAB_J@Z
+004e71a0	98.9	1	1	default	tw loose twin of 004e7140 (plain) consts 1
+004ec6d0	100.0	1	1	default	tw loose twin of 004ec640 (plain) consts 1
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+0081fd50	100.0	1	1	default	tw exact twin of 0081fa90 (plain)
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+00960680	100.0	1	1	default	tw exact twin of 00960620 (plain)
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+00be14e0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00be1500 (const not literal in template) consts 1
+00be14f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00be1500 (const not literal in template) consts 1
+0068c410	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00464b20 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+007165e0	0.0	0	0	default	tw loose twin of 0044a280 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+004ec760	100.0	1	1	default	tw loose twin of 004ec640 (plain) consts 1
+0043a0e0	100.0	1	1	/MD	nested STL sink vbs ??$_Copy_opt@V?$_Vb_const_iterator@V?$vector@_NV?$
+004386d0	100.0	1	1	/MD	nested STL sink vbs ??Y?$_Vb_const_iterator@V?$vector@_NV?$allocator@_
+0041ff60	100.0	1	1	/MD	nested STL sink vbs ??1?$vector@_NV?$allocator@_N@std@@@std@@QAE@XZ
+0043a050	100.0	1	1	/MD	nested STL sink vbs ??H?$_Vb_iterator@V?$vector@_NV?$allocator@_N@std@
+0043a1d0	100.0	1	1	/MD	nested STL sink vbs ??$_Copy_backward_opt@V?$_Vb_iterator@V?$vector@_N
+0043a150	100.0	1	1	/MD	nested STL sink vbs ??$_Fill@V?$_Vb_iterator@V?$vector@_NV?$allocator@
+0043a800	100.0	1	1	/MD	nested STL sink vbs ?erase@?$vector@_NV?$allocator@_N@std@@@std@@QAE?A
+0043a3f0	100.0	1	1	/MD	nested STL sink vbs ?_Trim@?$vector@_NV?$allocator@_N@std@@@std@@IAEXI
+0043bbc0	100.0	1	1	/MD	nested STL sink vbs ?_Insert_n@?$vector@_NV?$allocator@_N@std@@@std@@I
+005909f0	100.0	1	1	/MD	nested STL sink vbs ??Y?$_Vb_const_iterator@V?$vector@_NV?$allocator@_
+0043be30	100.0	1	1	/MD	nested STL sink vbs ?resize@?$vector@_NV?$allocator@_N@std@@@std@@QAEX
+0043b7c0	100.0	1	1	/MD	nested STL sink vbs ?_Insert_x@?$vector@_NV?$allocator@_N@std@@@std@@I
+00591d80	100.0	3	1	/MD	nested STL sink vbs ?_Trim@?$vector@_NV?$allocator@_N@std@@@std@@IAEXI
+00591d40	100.0	3	1	/MD	nested STL sink vbs ??H?$_Vb_iterator@V?$vector@_NV?$allocator@_N@std@
+00591e70	100.0	3	1	/MD	nested STL sink vbs ??$_Fill@V?$_Vb_iterator@V?$vector@_NV?$allocator@
+00591e00	100.0	3	1	/MD	nested STL sink vbs ??$_Copy_opt@V?$_Vb_const_iterator@V?$vector@_NV?$
+005921a0	100.0	1	1	/MD	nested STL sink vbs ??1?$vector@_NV?$allocator@_N@std@@@std@@QAE@XZ
+00592c50	100.0	1	1	/MD	nested STL sink vbs ?_Insert_x@?$vector@_NV?$allocator@_N@std@@@std@@I
+00591ec0	100.0	2	1	/MD	nested STL sink vbs ??$_Copy_backward_opt@V?$_Vb_iterator@V?$vector@_N
+005924f0	100.0	1	1	/MD	nested STL sink vbs ?erase@?$vector@_NV?$allocator@_N@std@@@std@@QAE?A
+00592f40	100.0	1	1	/MD	nested STL sink vbs ?resize@?$vector@_NV?$allocator@_N@std@@@std@@QAEX
+00592d40	100.0	2	1	/MD	nested STL sink vbs ?_Insert_n@?$vector@_NV?$allocator@_N@std@@@std@@I
+00592ff0	100.0	1	1	/MD	nested STL sink vbs ?insert@?$vector@_NV?$allocator@_N@std@@@std@@QAE?
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+00be14e0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00be1500 (const not literal in template) consts 1
+00be14f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00be1500 (const not literal in template) consts 1
+0068c410	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00464b20 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+007165e0	0.0	0	0	default	tw loose twin of 0044a280 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+00806d90	100.0	1	1	default	tw loose twin of 00806310 (plain) consts 1
+00810a40	100.0	1	1	default	tw exact twin of 00802700 (plain)
+005b2810	100.0	1	1	default	tw exact twin of 005b27b0 (plain)
+009873f0	100.0	0	1	/MD	nested STL sink dqs_i ?_Growmap@?$deque@HV?$allocator@H@std@@@std@@IAEXI
+0073e7d0	100.0	0	1	/MD	nested STL sink dqs_i ?_Growmap@?$deque@HV?$allocator@H@std@@@std@@IAEXI
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+00be14e0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00be1500 (const not literal in template) consts 1
+00be14f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00be1500 (const not literal in template) consts 1
+0068c410	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00464b20 (const not literal in template) consts 2
+007a0640	0.0	0	0	default	tw loose twin of 007a05e0 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+007165e0	0.0	0	0	default	tw loose twin of 0044a280 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+00477d50	100.0	300	2	default	dtor of {count,count2,Array<int>,Array<WS>} with Array dtor + nothrow free
+00477af0	99.2	500	5	default	{count,count2,Array<int>,Array<WS>}::Resize; early-exit tail duplication differs
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+009408b0	0.0	0	0	default	tw loose twin of 00940840 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+00be14e0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00be1500 (const not literal in template) consts 1
+00be14f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00be1500 (const not literal in template) consts 1
+0068c410	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00464b20 (const not literal in template) consts 2
+006efc20	0.0	0	0	default	tw loose twin of 00477d50 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+007165e0	0.0	0	0	default	tw loose twin of 0044a280 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+00493b40	100.0	0	1	default	tw exact twin of 00477d50 (plain)
+006efc20	100.0	1	1	default	nested STL sink sdt240 ??1S239@@QAE@XZ
+00512df0	100.0	1	1	default	nested STL sink sdt520 ??1S492@@QAE@XZ
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+009408b0	0.0	0	0	default	tw loose twin of 00940840 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+00be14e0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00be1500 (const not literal in template) consts 1
+00be14f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00be1500 (const not literal in template) consts 1
+0068c410	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00464b20 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+007165e0	0.0	0	0	default	tw loose twin of 0044a280 (const not literal in template) consts 3
+0072fc70	98.4	1	1	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00512df0 (plain) consts 1
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+0072fc30	98.4	1	1	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00512df0 (plain) consts 1
+00805030	100.0	1	1	default	tw loose twin of 00802770 (plain) consts 3
+00810ab0	100.0	1	1	default	tw exact twin of 00802770 (plain)
+009977c0	38.8	600	8	/O1 /Gy	Wwise AkArray::AddLast (12-member bucket); load order + fail-block placement differ
+005e0b70	100.0	0	1	default	nested STL sink arr42 ?Assign2@?$Array@UO88@@@@QAEXPBUO88@@H@Z
+00459ef0	100.0	1	1	default	nested STL sink arr42 ?PushBack@?$Vec@UO82@@@@QAEHABUO82@@@Z
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+00be14e0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00be1500 (const not literal in template) consts 1
+00be14f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00be1500 (const not literal in template) consts 1
+0068c410	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00464b20 (const not literal in template) consts 2
+00975270	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 005e0b70 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+007165e0	0.0	0	0	default	tw loose twin of 0044a280 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+0086aab0	100.0	1	1	default	tw exact twin of 00867450 (plain)
+00576e00	100.0	1	1	default	tw exact twin of 00573970 (plain)
+00477ce0	100.0	120	1	default	{count,count2,Array<int>,Array<WS>}::Add returns index, WS op= inline
+00477350	92.7	500	6	default	SA::Find(WS) with inline wcscmp; ebx/edi swap left
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+00be14e0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00be1500 (const not literal in template) consts 1
+00be14f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00be1500 (const not literal in template) consts 1
+0068c410	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00464b20 (const not literal in template) consts 2
+00975270	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 005e0b70 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+007165e0	0.0	0	0	default	tw loose twin of 0044a280 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+004940f0	100.0	0	1	default	tw exact twin of 00477ce0 (plain)
+004778d0	98.0	300	2	default	SA::SetCount; early-exit tail not duplicated in ours
+00be14f0	100.0	1	1	/MD	nested STL sink 4s_ws ?_Color@?$_Tree@V?$_Tset_traits@UWS@@UWLess@@V?$Ga
+0043b170	100.0	1	1	/MD	nested STL sink 4mw_vi1 ?_Buynode@?$_Tree@V?$_Tmap_traits@UWS@@V?$vector@U
+00be14e0	100.0	1	1	/MD	nested STL sink 4s_ws ?_Color@?$_Tree@V?$_Tset_traits@UWS@@UWLess@@V?$Ga
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+0068c410	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00464b20 (const not literal in template) consts 2
+00975270	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 005e0b70 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+007165e0	0.0	0	0	default	tw loose twin of 0044a280 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+0079edf0	100.0	200	1	default	ctor: Base(x) + Array<E8 with ctor> member, arr.Resize(7) (ARR_DTOR, nothrow free)
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+00975270	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 005e0b70 (const not literal in template) consts 2
+0068c410	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00464b20 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+007165e0	0.0	0	0	default	tw loose twin of 0044a280 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+0079f140	100.0	0	1	default	tw exact twin of 0079edf0 (plain)
+0049f990	100.0	400	6	default	ctor with 3x Vec3 = function-static Ones() (init from extern float, explicit Vec3 op=)
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+0068c410	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00464b20 (const not literal in template) consts 2
+00975270	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 005e0b70 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+007165e0	0.0	0	0	default	tw loose twin of 0044a280 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+004a0790	100.0	0	1	default	tw exact twin of 0049f990 (plain)
+007dc9b0	100.0	120	1	default	ctor: Base(x) + 6 zero-init {ptr,int} members
+008d8570	100.0	300	4	default	factory: Alloc(sizeof,tag) + placement new D (own placement new without delete = no EH frame)
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+0068c410	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00464b20 (const not literal in template) consts 2
+00975270	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 005e0b70 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+007165e0	0.0	0	0	default	tw loose twin of 0044a280 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+007606b0	100.0	300	5	default	factory: return new D; operator new/delete declared dllimport (call [imp])
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+0068c410	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00464b20 (const not literal in template) consts 2
+00975270	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 005e0b70 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+007165e0	0.0	0	0	default	tw loose twin of 0044a280 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+00760720	100.0	0	1	default	tw exact twin of 007606b0 (plain)
+006452b0	87.6	400	7	default	CreateMessage: class op new via g_alloc->Alloc(sz, Tag w/ copy ctor); esi scheduling
+0073deb0	100.0	400	2	default	factory via g_alloc->Alloc(sz, Tag) class op new + non-usual class delete (no EH); null-checked base cast
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+004a2c30	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 1
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+00bcc7c0	0.0	0	0	default	tw loose twin of 00bcc390 (const not literal in template) consts 1
+004ae010	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 2
+0068c410	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00464b20 (const not literal in template) consts 2
+00975270	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 005e0b70 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+007165e0	0.0	0	0	default	tw loose twin of 0044a280 (const not literal in template) consts 3
+008bf880	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+004a9a00	51.9	1	1	default	tw loose twin of 004a93e0 (plain) consts 1
+0073df20	99.0	1	1	default	tw loose twin of 0073deb0 (plain) consts 2
+0074d410	99.0	1	1	default	tw loose twin of 0073deb0 (plain) consts 4
+0074d410	100.0	60	1	default	twin of 0073deb0 (manual constants: tag/size/type/value offset)
+007c5c00	100.0	60	1	default	twin of 0073deb0 (manual constants: tag/size/type/value offset)
+0072d5c0	100.0	60	1	default	twin of 0073deb0 (manual constants: tag/size/type/value offset)
+0073df20	100.0	60	1	default	twin of 0073deb0 (manual constants: tag/size/type/value offset)
+004a2c30	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 1
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+004ae010	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 2
+0068c410	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00464b20 (const not literal in template) consts 2
+00975270	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 005e0b70 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+007165e0	0.0	0	0	default	tw loose twin of 0044a280 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+00645be0	100.0	60	1	default	net factory family: new D via g_alloc->Alloc(sz,Tag), t->Init(a)
+00645c70	100.0	60	1	default	net factory family: new D via g_alloc->Alloc(sz,Tag), t->Init(a)
+00645d00	100.0	60	1	default	net factory family: new D via g_alloc->Alloc(sz,Tag), t->Init(a)
+0067de70	100.0	60	1	default	net factory family: new D via g_alloc->Alloc(sz,Tag), t->Init(a)
+0067df60	100.0	60	1	default	net factory family: new D via g_alloc->Alloc(sz,Tag), t->Init(a)
+0067dfc0	100.0	60	1	default	net factory family: new D via g_alloc->Alloc(sz,Tag), t->Init(a)
+0067e020	100.0	60	1	default	net factory family: new D via g_alloc->Alloc(sz,Tag), t->Init(a)
+0067e080	100.0	60	1	default	net factory family: new D via g_alloc->Alloc(sz,Tag), t->Init(a)
+004d4df0	100.0	60	1	default	net address/user-id factory family (tw2_genfac.py)
+00646d60	100.0	60	1	default	net address/user-id factory family (tw2_genfac.py)
+00646db0	100.0	60	1	default	net address/user-id factory family (tw2_genfac.py)
+0065a5d0	100.0	60	1	default	net address/user-id factory family (tw2_genfac.py)
+0065a560	100.0	60	1	default	net address/user-id factory family (tw2_genfac.py)
+00693230	100.0	60	1	default	net address/user-id factory family (tw2_genfac.py)
+0069eb70	100.0	60	1	default	net address/user-id factory family (tw2_genfac.py)
+0069ea80	100.0	60	1	default	net address/user-id factory family (tw2_genfac.py)
+0069ebd0	100.0	60	1	default	net address/user-id factory family (tw2_genfac.py)
+0069eaf0	100.0	60	1	default	net address/user-id factory family (tw2_genfac.py)
+0074d570	100.0	60	1	default	net address/user-id factory family (tw2_genfac.py)
+0074d480	100.0	60	1	default	net address/user-id factory family (tw2_genfac.py)
+00646a00	92.7	200	3	default	net factory; flag store scheduling
+0065a4e0	88.0	200	3	default	net factory; flag store scheduling
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+004a2c30	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 1
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+004ae010	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 2
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+0068c410	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00464b20 (const not literal in template) consts 2
+006fda10	0.0	0	0	default	tw loose twin of 00611eb0 (const not literal in template) consts 2
+00975270	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 005e0b70 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+007165e0	0.0	0	0	default	tw loose twin of 0044a280 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+00a59070	100.0	0	1	default	tw exact twin of 00a49510 (plain)
+00643330	100.0	60	1	default	CreateMessage family (tw2_genmsg.py)
+006450a0	100.0	60	1	default	CreateMessage family (tw2_genmsg.py)
+00683420	100.0	60	1	default	CreateMessage family (tw2_genmsg.py)
+00645ab0	100.0	60	1	default	CreateMessage family (tw2_genmsg.py)
+00692750	100.0	60	1	default	CreateMessage family (tw2_genmsg.py)
+006927b0	100.0	60	1	default	CreateMessage family (tw2_genmsg.py)
+00644ed0	100.0	60	1	default	CreateMessage family, extra zero member
+006430e0	100.0	120	2	default	CreateMessage family; {0,0x80000000} handle member with ctor (stored after vptr)
+006452b0	100.0	120	2	default	CreateMessage family; type member is a sub-object with ctor (stored after vptr)
+0068f260	100.0	120	2	default	CreateMessage family; type member is a sub-object with ctor (stored after vptr)
+00683a50	100.0	200	4	default	CreateMessage family; embedded sub-object derived from a base whose ctor sets a flag in its body
+006926d0	100.0	200	4	default	CreateMessage family; embedded sub-object derived from a base whose ctor sets a flag in its body
+0068f480	100.0	150	3	default	CreateMessage family; embedded sub-object
+006454b0	100.0	150	3	default	CreateMessage family; embedded sub-object
+00683860	100.0	150	3	default	CreateMessage family; embedded sub-object
+0042a8a0	100.0	1	1	default	tw exact twin of 00412680 (plain)
+004a2c30	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 1
+0050edd0	100.0	1	1	default	tw exact twin of 00412680 (plain)
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+004ae010	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 2
+00413980	100.0	1	1	default	tw exact twin of 00413750 (plain)
+0068c410	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00464b20 (const not literal in template) consts 2
+00975270	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 005e0b70 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+007165e0	0.0	0	0	default	tw loose twin of 0044a280 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+00490940	100.0	1	1	default	tw loose twin of 0047c290 (plain) consts 1
+004da070	100.0	0	1	default	tw loose twin of 0047c290 (plain) consts 1
+00643ea0	100.0	60	1	default	Messenger create-from-stream family (tw2_genmsgr.py)
+006440d0	100.0	60	1	default	Messenger create-from-stream family (tw2_genmsgr.py)
+00644840	100.0	60	1	default	Messenger create-from-stream family (tw2_genmsgr.py)
+00644cd0	100.0	60	1	default	Messenger create-from-stream family (tw2_genmsgr.py)
+00644600	100.0	60	1	default	Messenger create-from-stream family (tw2_genmsgr.py)
+0064dca0	100.0	60	1	default	Messenger create-from-stream family (tw2_genmsgr.py)
+006925d0	100.0	30	1	default	Messenger create-from-stream family
+0065e1d0	100.0	60	1	default	scalar deleting dtor, class op delete -> g_alloc->Free(p, Tag) (tw2_gendd.py)
+0063fdf0	100.0	60	1	default	scalar deleting dtor, class op delete -> g_alloc->Free(p, Tag) (tw2_gendd.py)
+0066ae90	100.0	200	3	default	dtor: two g_alloc->Free(member, Tag) calls, second pointer hoisted to a local
+0066afa0	100.0	60	1	default	scalar deleting dtor of 0066ae90 (global delete)
+00692ff0	10.7	300	5	default	deleting dtor w/ WS member, no vptr store; could not get the ??_G emitted without a vptr store
+00697db0	51.4	60	1	default	delete p (WS member, class op delete); not pursued
+0065c730	100.0	60	1	default	scalar deleting dtor, class op delete -> g_alloc->Free(p, Tag with copy ctor) (tw2_gendd.py)
+0065f620	100.0	60	1	default	scalar deleting dtor, class op delete -> g_alloc->Free(p, Tag with copy ctor) (tw2_gendd.py)
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+004a2c30	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 1
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+004ae010	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 2
+00975270	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 005e0b70 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+005b23d0	100.0	1	1	default	tw exact twin of 005b2330 (plain)
+00700330	100.0	1	1	default	tw exact twin of 007002a0 (plain)
+00692f80	100.0	120	1	default	g_alloc->Free/Alloc(…, Tag w/ copy ctor) helper
+00660fd0	100.0	120	1	default	g_alloc->Free/Alloc(…, Tag w/ copy ctor) helper
+0065ebe0	100.0	120	2	default	small-string reset: free heap buffer via g_alloc->Free(p, Tag), point back at inline storage
+006611c0	100.0	120	1	default	g_alloc (net heap) helper with Tag(copy ctor) temp slot
+0065eb30	100.0	120	1	default	g_alloc (net heap) helper with Tag(copy ctor) temp slot
+00661100	100.0	120	1	default	g_alloc (net heap) helper with Tag(copy ctor) temp slot
+004a2c30	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 1
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+004ae010	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 2
+00975270	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 005e0b70 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+0065e380	100.0	300	5	default	intrusive list PushBack: node via class op new (g_alloc Tag), tail=head.prev then h=&head locals (tw2_genlist.py)
+006380d0	100.0	300	5	default	intrusive list PushBack: node via class op new (g_alloc Tag), tail=head.prev then h=&head locals (tw2_genlist.py)
+00686380	100.0	60	1	default	intrusive list PushBack twin (tw2_genlist.py)
+006390d0	100.0	60	1	default	intrusive list PushBack twin (tw2_genlist.py)
+00654f70	100.0	60	1	default	intrusive list PushBack, inline node copy (tw2_genlist.py)
+00658b90	100.0	120	1	default	intrusive list PushBack, pair node inline ctor (tw2_genlist.py)
+004a2c30	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 1
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+004ae010	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 2
+00975270	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 005e0b70 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+0065bb70	100.0	120	1	default	intrusive list PushBack, value with out-of-line copy ctor (tw2_genlist.py)
+00667fb0	100.0	120	1	default	intrusive list PushBack, value with out-of-line copy ctor (tw2_genlist.py)
+00633440	100.0	200	1	default	scalar deleting dtor of a self-recursive child list, class op new/delete via g_alloc
+00633490	100.0	200	4	default	g_root = new T(k, k) via class op new, built without /EHsc (no EH frame)
+006334e0	81.7	200	3	default	delete g_root; register choice edi vs ebx
+004a2c30	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 1
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+004ae010	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 2
+00975270	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 005e0b70 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+00680290	100.0	120	1	default	net g_alloc factory family (usual class delete => EH frame variant / memset in ctor / member call)
+00646ce0	100.0	120	1	default	net g_alloc factory family (usual class delete => EH frame variant / memset in ctor / member call)
+0068f820	100.0	120	1	default	net g_alloc factory family (usual class delete => EH frame variant / memset in ctor / member call)
+0065de90	100.0	120	2	default	release owned buffers via g_alloc->Free(p, Tag)
+0063a1f0	100.0	200	4	default	intrusive list PushBack, packed 10-byte key + member with ool ctor (tw2_genlist.py)
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+004a2c30	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+004ae010	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 2
+00975270	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 005e0b70 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+00706000	100.0	0	1	default	tw loose twin of 007060a0 (plain) consts 1
+00658a30	100.0	200	1	default	ctor: embedded array {cap,own,..,data=g_alloc->Alloc(cap*4,Tag)} + {0,0x80000000} handle
+006580c0	100.0	400	5	default	dtor: Free via an inline helper (direct call in an EH dtor adds an esp save for the Tag temp)
+00ab8700	100.0	3	1	default	tw exact twin of 00a6ba80 (plain)
+00aae460	100.0	3	1	default	tw exact twin of 00a6ba80 (plain)
+00aae500	100.0	3	1	default	tw exact twin of 00a6ba80 (plain)
+00ab87e0	100.0	3	1	default	tw exact twin of 00a6ba80 (plain)
+004a2c30	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 1
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+004ae010	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 2
+00975270	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 005e0b70 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+00ab88c0	100.0	1	1	default	tw exact twin of 00a6ba80 (plain)
+00abdf70	100.0	1	1	default	tw exact twin of 00a6ba80 (plain)
+00ab8960	100.0	1	1	default	tw exact twin of 00a6ba80 (plain)
+0068a6d0	89.8	200	2	default	net factory w/ EH; type store scheduling
+00685f80	100.0	120	1	default	Messenger create-from-stream, inline base ctor (tw2_genmb.py)
+00686030	100.0	120	1	default	Messenger create-from-stream, inline base ctor (tw2_genmb.py)
+00692520	100.0	120	1	default	Messenger create-from-stream, inline base ctor (tw2_genmb.py)
+00644a60	100.0	200	3	default	Messenger create-from-stream; bool flag lives in the template base (stored before final vptr)
+006442e0	100.0	200	3	default	Messenger create-from-stream; bool flag lives in the template base (stored before final vptr)
+00576050	100.0	1	1	default	tw exact twin of 0056f950 (plain)
+004a2c30	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 1
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+004ae010	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 2
+00975270	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 005e0b70 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+00872000	100.0	1	1	default	tw exact twin of 0056f950 (plain)
+0067a1e0	100.0	1	1	default	tw exact twin of 0067a1a0 (plain)
+006a1680	100.0	1	1	default	tw exact twin of 0065e730 (plain)
+0065e3e0	100.0	200	1	default	net user-id factory with 3 null-checked base casts + 64-byte blob copy
+00682c40	100.0	200	2	default	connection factory: new D(this, permuted 7 args), usual class delete (EH)
+006418d0	100.0	60	1	default	connection factory twin of 00682c40 (9-arg ctor, two literal zeros)
+0068dd80	100.0	30	1	default	twin of 00682c40 (size)
+006932a0	100.0	30	1	default	twin of 0065e3e0 (tag)
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+004a2c30	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 1
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+004ae010	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 2
+00975270	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 005e0b70 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+00646c20	96.8	200	2	default	net address factory; null-branch tail store order
+00697af0	69.0	300	4	default	Messenger create w/ WS member: release load order
+0066aed0	15.0	300	2	default	VoiceDataPipe::Init; zero-register (ebx) allocation differs
+0052be60	100.0	60	1	default	function-static Vec3 copied from another function-static zero vector
+004a2c30	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 1
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+004ae010	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 2
+00975270	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 005e0b70 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+0059c5a0	100.0	0	1	default	tw exact twin of 0052be60 (plain)
+00a6ba80	100.0	0	1	default	tw exact twin of 00aae460 (plain)
+0050f9a0	100.0	60	1	default	function-static float vector getter (guarded static with ctor)
+00471310	100.0	60	1	default	function-static float vector getter (guarded static with ctor)
+0053d3b0	100.0	60	1	default	function-static float vector getter (guarded static with ctor)
+0053d3f0	100.0	60	1	default	function-static float vector getter (guarded static with ctor)
+006fcda0	100.0	60	1	default	function-static float vector getter (guarded static with ctor)
+007c08b0	100.0	60	1	default	function-static float vector getter (guarded static with ctor)
+005488f0	100.0	60	1	default	function-static float vector getter (guarded static with ctor)
+007278e0	100.0	60	1	default	function-static float vector/matrix getter (guarded static with ctor)
+0053d440	100.0	60	1	default	function-static float vector/matrix getter (guarded static with ctor)
+00576580	100.0	60	1	default	function-static float vector/matrix getter (guarded static with ctor)
+006ebae0	100.0	60	1	default	function-static float vector/matrix getter (guarded static with ctor)
+007f6010	100.0	60	1	default	function-static float vector/matrix getter (guarded static with ctor)
+0093f2d0	100.0	60	1	default	function-static float vector/matrix getter (guarded static with ctor)
+00540790	100.0	60	1	default	function-static float vector/matrix getter (guarded static with ctor)
+007c3a50	100.0	60	1	default	function-static float vector/matrix getter (guarded static with ctor)
+0059c620	100.0	120	4	default	function-static 48-byte float table copied from Src() (Src throw() => no EH frame)
+004a2c30	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 1
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+004ae010	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 2
+00975270	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 005e0b70 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+008c41a0	100.0	0	1	default	tw exact twin of 008c4100 (plain)
+00809700	100.0	200	2	default	Base::Reset(); target = function-static Big(); tail-call Next()
+00817850	100.0	30	1	default	twin of 00809700
+0083dee0	100.0	30	1	default	twin of 00809700
+005bf930	100.0	120	1	default	ctor: member Init(0xff), Vec3 = function-static Big()
+008f18b0	100.0	120	1	default	z = static Zero(); a = p; b = p (memberwise Vec3 op=, fld/fstp)
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+004a2c30	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 1
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+004ae010	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 2
+00975270	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 005e0b70 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+005f9ce0	100.0	120	1	default	ctor: s.Init(0xff), a = 0, v = function-static Zero()
+00803bb0	100.0	300	4	/O2 /Gy /EHsc /arch:SSE2 /fp:fast	timer *= 0.95 (double) then float compare: needs /fp:fast
+005e8cd0	85.6	300	3	default	packed word decode + static Big(); register assignment
+004a2c30	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 1
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+004ae010	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 2
+00975270	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 005e0b70 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+006e6180	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2 /MD	tw exact twin of 004880b0 (plain)
+00571070	100.0	2	1	default	tw exact twin of 00543ab0 (plain)
+0063fb50	100.0	120	1	default	Base::Serialize + 3x inline Ser(s,&m) {mode==2 ? Read : Write}
+0063a270	100.0	60	1	default	empty dtor of struct with two members with out-of-line dtors (EH state between)
+00668790	100.0	30	1	default	twin of 0063a270
+00689280	100.0	30	1	default	twin of 0063a270
+00682330	100.0	30	1	default	twin of 0063fb50
+004a2c30	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 1
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+004ae010	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 2
+00975270	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 005e0b70 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+00607780	100.0	1	1	default	tw exact twin of 005d5300 (plain)
+006069a0	100.0	1	1	default	tw exact twin of 005d5300 (plain)
+0068fba0	100.0	60	1	default	net message Serialize: Base::Serialize + inline Ser(s,&m[,n]) mode==2 ? Read : Write (tw2_genser.py)
+0067d310	100.0	60	1	default	net message Serialize: Base::Serialize + inline Ser(s,&m[,n]) mode==2 ? Read : Write (tw2_genser.py)
+0063ff50	100.0	60	1	default	net message Serialize: Base::Serialize + inline Ser(s,&m[,n]) mode==2 ? Read : Write (tw2_genser.py)
+0063eee0	100.0	60	1	default	net message Serialize: Base::Serialize + inline Ser(s,&m[,n]) mode==2 ? Read : Write (tw2_genser.py)
+0063fe60	100.0	60	1	default	net message Serialize: Base::Serialize + inline Ser(s,&m[,n]) mode==2 ? Read : Write (tw2_genser.py)
+0068d9a0	100.0	60	1	default	net message Serialize: Base::Serialize + inline Ser(s,&m[,n]) mode==2 ? Read : Write (tw2_genser.py)
+00682480	100.0	60	1	default	net message Serialize: Base::Serialize + inline Ser(s,&m[,n]) mode==2 ? Read : Write (tw2_genser.py)
+0068d8a0	100.0	60	1	default	net message Serialize: Base::Serialize + inline Ser(s,&m[,n]) mode==2 ? Read : Write (tw2_genser.py)
+00684450	100.0	30	1	default	net message Serialize (tw2_genser.py)
+00980a20	96.2	120	1	default	serialize two bytes; relocation-only rows differ
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+004a2c30	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 1
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+004ae010	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00975270	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 005e0b70 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4
+004e0440	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2 /MD	tw exact twin of 00481030 (plain)
+004f2f80	100.0	3	1	/O2 /Gy /EHsc /arch:SSE2 /MD	tw exact twin of 00481030 (plain)
+00646480	100.0	120	1	default	Stream::SerOpt: null-flag bool then handle Read/Write
+00645e20	100.0	120	1	default	Stream::SerOpt: null-flag bool then handle Read/Write
+00658c30	100.0	200	2	default	Serialize: Ser(s,&local id) then s->SerOpt(&handle)
+004a2c30	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 1
+005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1
+005a90d0	0.0	0	0	default	tw loose twin of 005a9110 (const not literal in template) consts 1
+006114e0	0.0	0	0	default	tw loose twin of 00611480 (const not literal in template) consts 1
+00611640	0.0	0	0	default	tw loose twin of 00611540 (const not literal in template) consts 1
+007ae370	0.0	0	0	default	tw loose twin of 007ae310 (const not literal in template) consts 1
+009152b0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00482c10 (const not literal in template) consts 1
+00bb223e	0.0	0	0	/O1 /Gy	tw loose twin of 00bb220c (const not literal in template) consts 1
+004ae010	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 2
+00975270	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 005e0b70 (const not literal in template) consts 2
+00975fd0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00715410 (const not literal in template) consts 2
+00689430	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+006894f0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	tw loose twin of 00688db0 (const not literal in template) consts 3
+00a43d20	0.0	0	0	default	tw loose twin of 00a43cf0 (const not literal in template) consts 4

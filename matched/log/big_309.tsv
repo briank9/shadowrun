@@ -1,0 +1,3 @@
+00803a10	100.0	120	2	default	same as 007e69d0: init-list copy of inline static Vec3::Max() (FLT_MAX literal 3.402823466e+38F)
+008c82f0	100.0	120	1	default	Serialize template (0049fba0); count copied to local (lands in dead ctx arg slot)
+00907670	100.0	180	1	/O2 /Gy /EHsc	operator= returning *this; x87 fld/fstp float copies => no /arch:SSE2; RefStr inline operator=

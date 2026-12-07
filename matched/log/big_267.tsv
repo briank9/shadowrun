@@ -1,0 +1,3 @@
+00425ae0	100.0	329	21	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH; XUI factory, inline ctor w/ std::vector member (+8 alloc,+c..+14 ptrs) keeps EH frame; m_hObj(0) dead store gives xor edi
+0043bbc0	100.0	0	0	-	already matched (STATUS: MATCH), skipped
+0045ad40	100.0	43	3	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH; real STL _Stable_sort (sink 00457e50) + global operator delete = Mem_FreeOrRelease

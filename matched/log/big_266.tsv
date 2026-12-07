@@ -1,0 +1,3 @@
+00b9d101	100.0	235	27	/O1 /Gy	MATCH; forceinline OpenClip()/Paste() helpers fixed reg alloc
+00babbca	100.0	198	22	/O1 /Oy- /Gy	MATCH; early Leave+return inside loop (tail-merged) put cs spill at ebp-4
+00415df0	100.0	54	2	default	MATCH; virtual dtor + RefStr member, Mem_FreeOrRelease throw() drops -1 state store

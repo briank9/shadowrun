@@ -1,0 +1,3 @@
+00656560	100.0	300	4	default	dtor; virtual call via inline Shutdown() -> call [vftable+0x24]; members +4 table(rec[100]) +0x2718 list
+00678310	100.0	240	1	default	D3DFORMAT/FourCC -> bits per pixel switch; real size 274 incl. jump tables
+0067daa0	100.0	420	2	default	dtor; unwind map has only the base, so string release + member cleanups are explicit body calls

@@ -1,0 +1,3 @@
+005111e0	100.0	34	1	default	virtual dtor; members from EH unwind map (+e0/+104 owned ptrs, +10c critsec), base dtor out of line
+0052a8b0	100.0	34	2	default	bool accessor (flags>>19)&1 gives shr/test al,1; resolved ptr in a local moves the vtable load after the call
+0053b520	100.0	32	2	default	early `if (x==g) return 0;` shrink-wraps the ebp push past the first test (if-wrapped body pushed it in the prologue)

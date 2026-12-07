@@ -1,0 +1,3 @@
+0073f230	93.9	883	58	default	XUICommand w/ virtual dtor {type=t;size=s} + derived a(x) init gives the ecx-held 4; only +0x10=0 / +0xc=a store order differs
+00752230	100.0	54	3	default	unsigned stamp/1000.0 x87; HiveArg by value w/ copy ctor; global copied to local before field load
+0078e860	100.0	37	2	default	twin of 0078e900 (align(64) local frame) with an extra int arg to the callee

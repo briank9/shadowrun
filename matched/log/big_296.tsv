@@ -1,0 +1,3 @@
+007a4780	100.0	60	1	default	Stream operator<< over 3x9 float entries, copy of 007a4820
+0076adb0	100.0	600	13	default	bool member; one compare reads m_type again (not the cached local) so jump threading stays off
+0077cc70	100.0	240	2	default	align16 xform local, pre-order volatile handle Resolve, field-wise Vec3 copy (struct assign gives movq)

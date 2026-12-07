@@ -1,0 +1,3 @@
+008c7c70	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (verified MATCH)
+008de550	100.0	15	2	default	base ctor w/ reordered args; Vec3 member-wise operator= (fld/fstp); stores m68,m80,m74,m84,m88
+00931480	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched

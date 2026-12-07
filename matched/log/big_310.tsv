@@ -1,0 +1,3 @@
+0091b9b0	100.0	120	1	default	virtual dtor, five vf 0x1c calls on member ptrs, base HUDElement
+009575c0	100.0	150	1	default	handle-table mid-order Resolve, two float>0 guarded double stores
+00aa10f0	100.0	180	1	default	Havok version patch: 2 copy calls + two member accessors, hkBool isOk via hidden ptr

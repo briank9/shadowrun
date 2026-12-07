@@ -1,0 +1,3 @@
+0076ed00	100.0	120	1	default	switch case1 / case2-5 duplicated wcscmp(L"all")+_wtoi
+00770d80	100.0	180	2	default	Vec3 user copy ctor (3x movss), if/else store 0 immediate
+007e69d0	100.0	300	3	default	ctor: init-list member copy of inline static Vec3::Zero() (guarded local static), user Vec3 copy ctor, compiler vptr

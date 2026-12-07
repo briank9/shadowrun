@@ -1,0 +1,3 @@
+006a1160	100.0	200	1	default	bitstream serialize: base vf01 + inline mode==2 ? Read : Write helpers
+006e9e70	100.0	180	1	default	serialize: base vf02, two shape ptrs, stream vslot 7 returning Stream& (chained last 3)
+006eecb0	100.0	300	3	default	variadic _vsnwprintf_s + WriteConsoleW; clamp written literally as n &= (n<0)-1, buf[n++] twice

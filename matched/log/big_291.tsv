@@ -1,0 +1,3 @@
+00b3ce60	100.0	34	1	/O2 /Gy	hkTransform::setInverse, x87 _setRotatedDir
+00b999bf	100.0	19	1	/O1 /Oy- /Gy	binary search with intrinsic wcscmp
+00babdef	100.0	11	1	/O1 /Gy	CS-guarded sweep loop, stdcall free, unsigned count

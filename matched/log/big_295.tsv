@@ -1,0 +1,3 @@
+005d5300	100.0	56	2	default	virtual dtor, empty body; inline NodeVec dtor (free throw()), Path inline dtor w/ member at +0x78 (layout from 005d5260)
+0063acd0	100.0	85	15	default	thiscall bool; XNetCreateKey (static, ordinal 54) under lock; packed {bool,bool,XNKID}/{bool,bool,XNKEY} slots with inline Set(): b0=0; v=k; b1=0
+00673c10	100.0	18	1	default	bool; dllimport Win32 + ShellExecuteW > 32; wchar_t[260] gives /GS

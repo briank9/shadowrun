@@ -1,0 +1,3 @@
+00864ba0	100.0	120	1	default	handle-table mid order x2, vcall +0x54 tail
+00872bd0	100.0	240	1	default	ctor: base(a) + 2 NodeRef members (EH map) + floats
+0088cd60	100.0	150	1	default	base call + handle resolve mid order + owner check

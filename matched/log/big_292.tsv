@@ -1,0 +1,3 @@
+00bac02f	100.0	10	1	/O1 /Oy- /Gy	copied from 00babd5d sister
+004880b0	100.0	34	3	/O2 /Gy /EHsc /arch:SSE2 /MD	CRT imports need /MD; volatile ptr for and/or mem ops; count declared before ptr
+0048ba60	100.0	49	2	/O2 /Gy /EHsc /arch:SSE2 /MD	refcounted WString local (inline nothrow dtor, no EH); `return f()!=0` gave neg/sbb, `?true:false` gives setne

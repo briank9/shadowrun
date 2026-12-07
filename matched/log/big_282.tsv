@@ -1,0 +1,3 @@
+00480980	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of 00480bd0 (list<Handle> + MarkDirty), returns bool
+0049e750	100.0	600	~40	default	unit = (float)(Rand&0xffffff)*scale as a local, not the inline RandUnit(); returns this
+004aa910	100.0	0	0	-	already matched (read-only), skipped

@@ -1,0 +1,3 @@
+006be8e0	100.0	18	1	default	base vf02 + 12 member Serialize calls if depth<=0 (template 006e9e70)
+006df250	100.0	32	1	default	base vf01(s, BinTable().FindIndexBinary(ver,cls), r) + 4 guarded LoadRef (template 005735e0)
+006e93b0	100.0	5	1	default	twin of 006df250 (Drag fields +0x60..+0x6c)

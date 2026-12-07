@@ -1,25 +1,9 @@
-// STATUS: 65.2% register swap: original keeps the MsgStream arg in esi and this in edi (ours the reverse); pointer-local and int-param variants did not fix it
-struct MsgStream {
-  int f0;
-  int f4;
-  void Msg_ReadFlagThen8Bits(void* p);
-  void Bitstream_WriteHeader9(void* p);
-};
-struct MessengerMessage {
-  void vf04(MsgStream* m);
-};
-struct DyconetMessengerMessage : MessengerMessage {
-  char pad_0[0x68];
-  int sub_68;
-  void vf04(MsgStream* m);
-};
-
+// STATUS: MATCH
+struct T { int d; };
+struct Stream { int x; int mode; void Read(T* v); void Write(T* v); void Read(T* v, int n); void Write(T* v, int n); };
+inline void Ser(Stream* s, T* v) { if (s->mode == 2) s->Read(v); else s->Write(v); }
+inline void Ser(Stream* s, T* v, int n) { if (s->mode == 2) s->Read(v, n); else s->Write(v, n); }
+struct Base { void Serialize(Stream* s); };
+struct X : Base { char p0[0x68]; T m68; void Serialize(Stream* s); };
 // FUNCTION: 0063eee0
-void DyconetMessengerMessage::vf04(MsgStream* m) {
-  MessengerMessage::vf04(m);
-  if (m->f4 == 2) {
-    m->Msg_ReadFlagThen8Bits(&sub_68);
-    return;
-  }
-  m->Bitstream_WriteHeader9(&sub_68);
-}
+void X::Serialize(Stream* s) { Base::Serialize(s); Ser(s, &m68); }
