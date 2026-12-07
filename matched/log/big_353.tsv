@@ -1,0 +1,3 @@
+0049a7c0	100.0	53	5	default	sister of 0049a730; name->s in a local gives eax for the arg push
+004b5e70	100.0	31	2	default	COM QueryInterface; (char*)this+N instead of static_cast avoids null checks
+004c9b30	100.0	36	2	/O2 /Gy /EHsc /arch:SSE2 /MD	pool block grow; allocation via inline GameAlloc<char>::allocate(n) fixes push order

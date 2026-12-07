@@ -1,0 +1,3 @@
+0097db00	100.0	91	17	default	member ptr then base conversion in two statements (add 0x48; je; add 0x48); goto into shared rate check
+0097fe00	100.0	70	2	default	base vf04 + Ser(bool) read/write helper from 009807b0 + 7-bit int
+00bcc4f0	100.0	65	3	default	sister of 00bcb7f0 (DXTexture::Save) with IDirect3DCubeTexture9 + 6-face inner loop

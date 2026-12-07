@@ -1,0 +1,3 @@
+0047c1f0	100.0	26	1	/O2 /Gy /EHsc /arch:SSE2 /MD	LoaderRequestQueue thread entry, twin of 00404610 with inline derived ctor
+00480b20	100.0	14	1	/O2 /Gy /EHsc /arch:SSE2 /MD	std::list<Handle> walk + MarkDirty, from 00480980 template
+00490cc0	100.0	25	1	/O2 /Gy /EHsc /arch:SSE2 /MD	WString temp by value passed as const& to cdecl w_CreateFileW
