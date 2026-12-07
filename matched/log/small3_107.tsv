@@ -1,0 +1,20 @@
+00b74c15	100.0	15	1	default	thiscall struct member, 8 field stores
+00b74d47	100.0	85	2	default	thiscall, ptr arithmetic on char pad base (char*)this+0x200 needed
+00b78437	86.1	77	8	default	guard this?this+4:0 via (p?~0u:0u) mask; lea/sbb order still differs
+00b80b87	31.6	91	3	default	lookup+CommitBinding stdcall; param/global pushed from mem in original, ours loads regs
+00b82328	72.9	91	3	default	thiscall store-after-free; tail block placement differs
+00b86635	51.4	91	2	default	critsec address kept in esi by original, ours pushes imm
+00b869f0	36.1	91	3	default	bool return neg/sbb/neg vs setne; cmp mem vs load reg
+00b88240	100.0	70	3	/O1 /Oy- /Gy	x87 ebp-frame float scale; default SSE2 flags gave 0%
+00b8dec0	100.0	70	2	/O1 /Oy- /Gy	Stdcall resource lookup, &param taken
+00b8f0ca	100.0	70	5	/O1 /Gy	int return (Ghidra said bool); r=p; if(p){r=0;count=n;r++}
+00b9212c	30.6	70	4	/O1 /Gy	strlen-to-push; original keeps si short register and lea base first
+00b9fc0a	100.0	55	1	/O1 /Gy	virtual ctor stores vptr then fields
+00ba113a	100.0	55	1	/O1 /Gy	virtual ctor stores vptr then fields
+00ba2b8d	100.0	55	2	/O1 /Gy	memcpy 64 bytes as rep movsd via extern "C" decl + pragma intrinsic
+00ba3204	61.1	55	3	/O1 /Gy	this/next register swap (orig edi=this, ebx=next)
+00ba326f	100.0	106	2	/O1 /Gy	returns this (mov eax,ecx kept); float 0.0 store first
+00ba3a25	100.0	106	1	/O1 /Gy	virtual slot 0x48 forward, COM-style __stdcall slot, maps >=0 to 0
+00ba3a49	100.0	106	1	/O1 /Gy	virtual slot 0x4c forward, same shape as 00ba3a25
+00ba4851	100.0	106	1	/O1 /Gy	null guard then memcpy 64 bytes at +0x44
+00b7e0dd	41.7	106	1	default	not matched: this in eax, ptr in ebx, register-arg helper calls

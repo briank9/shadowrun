@@ -1,0 +1,3 @@
+007e1040	100.0	240	2	default	switch; callee 0x7e0ef0 is a thiscall member taking (ptr, Pair2 by value w/ copy ctor)
+007e10d0	100.0	60	1	default	sister of 007e1040, offsets +8
+00804410	100.0	300	3	default	Finder in dead arg slot; Read(&finder,4) reuses the same slot

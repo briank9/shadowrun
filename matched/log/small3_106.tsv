@@ -1,0 +1,20 @@
+006fbb00	100.0	40	3	default	virtual slots 0x54/0xb4 via declared virtuals
+00711c80	41.7	49	8	default; /O1 /Gy	global null test: ours cmp [g],0, orig mov ecx,[g]; test; arg load after call differs
+00727840	100.0	7	1	default	
+0076c3f0	100.0	10	1	default	virtual slot 7 Put(v,4) chained
+00770000	94.4	18	2	default	pointer load reg: ours eax, orig ecx (this)
+007acab0	100.0	20	2	default	ctor (not dtor): null branch last, vftable store masked
+008150a0	100.0	11	1	default	float+double field stores then tail jmp to base method
+008220c0	100.0	7	1	default	base call first, then double+float stores
+00848850	100.0	11	1	default	member node at +0xc unlink, then stdcall free(this, g), returns this
+008c14e0	100.0	9	1	default	base call then four zero stores
+008c5350	100.0	13	1	default	member fn: null-guard free call, cmp -1, then vf1A(a)
+008da200	100.0	33	3	default	vtable slot 35 called via __thiscall fn ptr (g, obj, v); member virtual gave wrong push order
+00947130	100.0	18	2	default	ctor: base ctor call, vptr, byte=1, word at +0xc (base pad 0xc)
+00988c1f	0.0	15	2	default	CRT memcmp: pointers in eax/ecx, count on stack; plain C calling conv does not reproduce
+00988c9a	42.1	29	7	default	list unlink: loop reg allocation (p in eax vs edx) differs
+00989edc	18.9	27	3	default	loop: pre-check and end pointer in register (orig edi); ours compares with address
+00a4ca00	100.0	9	1	default	memset(data,0,count*8+8) then flags &= 0x80000000
+00a4e3d0	100.0	16	2	default	TlsGetValue IAT import; size (f4+0xd) computed before the call
+00a51480	75.0	21	5	default	store before sete (orig after); callee not an import
+00b58fc0	100.0	20	2	/O2 /Gy /EHsc (no /arch:SSE2)	x87 float sum passed as float arg: needs no-SSE2 flags

@@ -1,20 +1,20 @@
-// STATUS: 0% pending
+// STATUS: 42.1% loop walks the list; register allocation differs (ours uses edx for the walking pointer, original eax; cmp order too)
 struct ULI {
-    ULI* next;
+    int next;
     void Unlink();
 };
 extern ULI g_uliHead_195aac8;
 // FUNCTION: 00988c9a
 void ULI::Unlink() {
     ULI* p = &g_uliHead_195aac8;
-    if (g_uliHead_195aac8.next != 0) {
-        do {
-            ULI* n = p->next;
-            if (n == this) goto found;
-            p = n;
-        } while (p->next != 0);
+    int v = g_uliHead_195aac8.next;
+    while (v != 0) {
+        int n = p->next;
+        if ((ULI*)n == this) goto found;
+        p = (ULI*)n;
+        v = p->next;
     }
-    if (p->next == this) {
+    if ((ULI*)p->next == this) {
     found:
         p->next = this->next;
     }

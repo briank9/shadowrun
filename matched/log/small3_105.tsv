@@ -1,0 +1,20 @@
+004b2950	100.0	26	4	default	volatile float r with if/else; nonnull branch first
+004b5f10	100.0	21	1	default	__stdcall free fn, 3 stack args (ret 0xc), __iob_func+0x20 fwrite
+004c7060	66.7	43	3	default	arg order right; original loads arg2 into edx after pushing arg3, ours loads into ecx early; no fix found yet
+0050e980	69.4	31	3	default	virtual Notify slot 3 on global obj; reg order of this copy and vtable fn ptr differ
+00518210	100.0	9	1	default	member returning int, field offsets via char pads
+00518240	100.0	11	1	default	same shape as 00518210 with +0xf0 base and +0x258 field
+00518270	100.0	8	1	default	same shape, base +0xc0, field +0x260
+0051bff0	100.0	7	1	default	plain for loop copying 2 dwords
+00531350	100.0	18	1	default	stdcall fn-ptr call through vtable slot 0x110 with &b as out arg
+00598f99	11.4	14	1	default	EH catch-all funclet (no prologue, ebp locals, rethrow); not reproducible as a normal function
+005993db	11.4	8	1	default	same EH catch-all funclet family as 00598f99; funclet with no prologue, not standalone
+0061a370	27.8	35	6	default	hk_00a4d8f0 is __stdcall; flag!=0 if-body is fall-through; this+8 hoisting to entry not reproduced
+00637dd0	100.0	8	1	default	thiscall void, byte/dword field stores
+00654f40	100.0	8	1	default	unsigned ring buffer count, div by size
+00667b70	100.0	12	1	default	thiscall counter wrap, &param pushed to member list at +4
+00680ca0	77.8	43	3	default	RTTI cast: pushes match with literal RTTI addrs and stdcall helper; the two direct call rel32 lines still show as differing
+00680d50	32.0	39	3	default	thunk call with 5 args ok; second call in original pushes only eax then add esp,0x14 (args reused from first call), not reproduced
+006c6fe0	100.0	13	1	default	cdecl ctor helper (ecx left as this, add esp 4) then member call on result
+006e86a0	100.0	12	1	default	thiscall: stdcall free fn then member call on this+0x60
+0068ae20	100.0	0	0	-	already matched

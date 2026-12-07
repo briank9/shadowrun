@@ -1,0 +1,3 @@
+00635ca0	88.9	227	22	default	new Node via game allocator (MemTag 0x67) + list push; node ptr lives in dead key-arg slot (only reproduced by writing to the param, union); store/lea order + ecx/edx swap remain
+0065c690	100.0	60	1	default	DyconetHive ctor: Hive(200) base + new UserIdentifier (tag 0x40, ctor throw() so no delete state)
+0065f000	83.0	204	28	default (+ltcg tried)	thiscall sorted 20-entry array insert; FindBest/EraseAt in same file (callee keeps ecx); remaining diff = induction pointer base/displacement choice in shift loop
