@@ -1,0 +1,3 @@
+004ec7f0	100.0	29	2	/O2 /Gy /EHsc /arch:SSE2 /MD	real <list>, cached end(), handle Get() reads it->h twice
+00514ae0	100.0	30	1	default	for-loop over handle array, virtual count each iteration, Resolve reads handle before both stores
+00519e50	100.0	12	2	default	twin of 00514ae0 (array +0x158, count slot 35)

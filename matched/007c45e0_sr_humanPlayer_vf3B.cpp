@@ -1,21 +1,35 @@
-// STATUS: 31.0% stack copy is in place; original reuses the reloaded hRef and keeps two zero registers compared; register order and return path differ
-struct HandleEntry { unsigned a; unsigned b; };
-extern HandleEntry g_HandleTable[];                 // DAT_011e8cf0, 8-byte entries
+// STATUS: MATCH
+struct Obj {
+  char pad_0[0xd0];
+  bool f;
+};
+struct HandleEntry { Obj* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];
 
+__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  Obj* o = q->obj; unsigned t = q->tag;
+  unsigned hh = h;
+  volatile HandleEntry e;
+  e.obj = o; e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
+
+namespace sr {
 struct humanPlayer {
   char pad_0[0x2e4];
-  unsigned hRef_2e4;
-  unsigned vf3B();
+  unsigned h;   // +0x2e4
+  bool vf3B();
 };
 
 // FUNCTION: 007c45e0
-unsigned humanPlayer::vf3B() {
-  volatile HandleEntry e;
-  e.a = g_HandleTable[hRef_2e4 & 0xffff].a;
-  e.b = g_HandleTable[hRef_2e4 & 0xffff].b;
-  unsigned uVar2 = 0;
-  if (e.b == hRef_2e4 && (uVar2 = 0, e.b != 0)) {
-    return (unsigned char)(*(char*)(e.b + 0xd0));
-  }
-  return uVar2 & 0xffffff00;
+bool humanPlayer::vf3B()
+{
+  Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
+  if (o) return o->f;
+  return false;
+}
 }

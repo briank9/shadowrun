@@ -1,3 +1,4 @@
+// STATUS: 17.5% structure right (frame, reloads of p via address-taken pp, loop); the constant 0 of the flag store is hoisted into ebx (original: immediate 0, this in ebp, ph in ecx) - no source form found that stops the hoist
 struct Pair { int a; int b; };
 struct Target { char pad_0[0xf44]; char flag_f44; char pad_f45[0xf88 - 0xf45]; Pair ab;
   void Set(const Pair& v) { ab = v; flag_f44 = 0; } };
@@ -33,12 +34,13 @@ void Owner::Obj_SetFieldOnAllNodes(Params p)
 {
   if (g_net_1279074->active == 0)
     return;
-  for (Node* n = head->next; n != head; ) {
-    unsigned* ph = n->h;
+  Params* pp = &p;
+  Node* n = head->next;
+  while (n != head) {
+    Node* c = n;
     n = n->next;
-    Target* t = Resolve(&g_HandleTable[*ph & 0xffff], *ph);
-    if (t != 0) {
-      t->Set(p.ab);
-    }
+    Target* t = Resolve(&g_HandleTable[*c->h & 0xffff], *c->h);
+    if (t != 0)
+      t->Set(pp->ab);
   }
 }

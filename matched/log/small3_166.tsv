@@ -1,0 +1,20 @@
+007842e0	100.0	60	1	default (/O2 /Gy /EHsc /arch:SSE2)	extern global ptr + double at +0x210; one compile
+007c9b00	100.0	40	1	default	base ctor 6 args (0 last), vtable store extern; one compile
+007dba40	100.0	60	2	default	< 1 compiled as <= 0 (cmp 0 / jg); base call direct non-virtual
+0080b960	100.0	120	6	default	base vf37 direct call; 8-byte handle copy: volatile ptr q, load obj and tag to temps first, then store to volatile local (idx = field & 0xffff)
+0081b800	100.0	40	1	default	thiscall member at +0x20 returns Target*; load field_1d8 before storing field_1cc
+0082bdf0	18.4	120	2	default	global head node list unlink; original keeps &h->f4 (esi) and h (edi) live across the stdcall Refcount_Release; ours uses one base register
+00845bc0	63.3	150	4	/O2 /Gy /EHsc (x87 qword copy); /Oy- 44.0, hoisted dst 7.4	loop with 16-byte copy; src/dst registers swapped vs original, no fix found
+00846290	100.0	60	2	/O2 /Gy /EHsc (x87 qword copy)	unsigned count: jbe/ja need "> 0" not "!= 0"
+00862e60	100.0	70	2	default	ret value is the out-param local (stack slot of pushed ecx), not uVar1; if-body must be the call path (fall-through)
+00862fc0	100.0	25	1	default	same shape as 00862e60 (copy of its pattern)
+00869490	100.0	40	1	default	handle-entry copy pattern from 0080b960 reused
+00880230	100.0	120	4	default	virtual slots 40/41 via dummy virtuals; bool param compared with bool field; if-body is the vfA0 path
+008c24b0	100.0	60	1	/O2 /Gy /EHsc (x87 float copies)	float param moved by fld/fstp; dead push slots used as float args; 1.0f literal
+008c7df0	100.0	25	1	/O2 /Gy /EHsc	same shape as 008c24b0 with literal 1.0f as first call arg
+00976e20	100.0	120	5	default	int table stride 3 (k=p*3), record ptr q=&tbl[k] first, then q[2] and q[1]; returns p==1 after out-param
+00985620	100.0	40	1	default	thiscall member check, base call, member at +0xbc release
+00a590b0	100.0	30	1	default	cdecl grow call with (this,1); byte store then size++
+00aba2b0	100.0	30	1	/O2 /Gy /EHsc (x87 float copy)	same as Buf_AppendByte but float element copied via x87 fld/fstp
+007c5740	100.0	60	1	default	thiscall member at +0x690 (IdTable) and vtable slot 14 call
+00af2f40	100.0	60	2	default	cdecl with unused first arg; unsigned short slot compare (0xffff); break from do-while to shared exit

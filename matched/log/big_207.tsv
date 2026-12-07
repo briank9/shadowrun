@@ -1,0 +1,3 @@
+00ba109c	100.0	19	1	/O1 /Oy- /Gy	SetFilePointer + HRESULT_FROM_WIN32 macro (GetLastError x3)
+00bb3f0d	100.0	20	1	/O1 /Oy- /Gy	growable buffer with inline storage, realloc retry
+00be33f0	100.0	31	1	/O2 /Gy	Havok x87, register-ABI static (eax/ecx) + caller; copied from sister 00be3480

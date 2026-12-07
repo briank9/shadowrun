@@ -1,3 +1,4 @@
+// STATUS: MATCH
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

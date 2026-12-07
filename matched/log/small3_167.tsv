@@ -1,0 +1,20 @@
+00af42f0	100.0	25	3	default (/O2 /Gy /EHsc /arch:SSE2)	Slots_InsertFirstFree: do-while loop, compare word with 0xffff (unsigned), break to shared store/ret
+00b647a0	100.0	0	0	-	already matched
+00b73dec	10.2	48	4	/O2 /Gy /EHsc	Obj_SetFieldWithReplace: x87 float; original keeps this in edi (push esi, push edi, lea esi,[edi+0x10]) and pushes args straight from memory; ours keeps this in esi and loads via eax/ecx
+00b770ca	100.0	0	0	-	already matched
+00b770fb	100.0	13	1	/O1 /Gy /Oy-	Prop_SetIntFieldAt0xCTag2: XuiResolveHandle setter template (offset 0xc)
+00b771c5	100.0	10	1	/O1 /Gy /Oy-	Obj_SetValueIfTypeTwo: same template (offset 0x10)
+00b771f6	100.0	8	1	/O1 /Gy /Oy-	Prop_SetIntFieldAt0x14Tag2: same template (offset 0x14)
+00b7725a	100.0	7	1	/O1 /Gy /Oy-	Xui_SetIntAttribute: same template (offset 0x1c)
+00b7741c	100.0	0	0	-	already matched
+00b7744d	100.0	0	0	-	already matched
+00b774af	100.0	0	0	-	already matched
+00b77ca5	100.0	25	3	/O1 /Gy /Oy-	Tree_HasAncestor: single-return loop (if node==target return 1 before loop); the and-store of the param is cur=0
+00b7891e	27.8	25	3	/O2 /Gy /EHsc	Singleton_GetLazyInit: original keeps obj address in esi, tests guard byte with immediate and ors dword; ours materialises mov eax,1 and or via eax. Not solved
+00b78df5	100.0	33	2	/O1 /Gy	Class_DestroyReleaseTwoMembers: /O1 needed for the and [x],0 store; tail jmp to member dtor
+00b7b7da	38.8	8	1	/O1 /Gy /Oy-	Class_QueryValueById: original passes a stack-local (ebp-0x14) in eax to the first callee; not expressible in plain C
+00b7b80b	38.8	8	1	/O1 /Gy /Oy-	Prop_WriteStringValue: same eax-local pattern as Class_QueryValueById
+00b7e5a6	46.9	15	1	/O1 /Gy /Oy- /GS-	Obj_ReleaseHandleAfterCall: original passes eax=&local and ebx=&param into the first callee; register inputs not expressible
+00b81879	100.0	0	0	-	already matched
+00b83172	27.8	10	2	/O2 /Gy /EHsc	Singleton_GetFloatOne: same shape as 00b7891e (fld1), same unsolved guard/esi issue
+00b91b03	100.0	47	2	/O1 /Gy /Oy-	Obj_SetTwoFieldsAndRefresh: reload h from the param slot for each store (no local pointer), then thiscall Refresh on h
