@@ -1,0 +1,3 @@
+0087dd00	100.0	45	3	default	negated > double compare; reuse one local for both Lookup results
+008a5090	100.0	25	1	default	compiler-generated operator= (12 ints + refcounted WS), emitted via member-fn ptr
+008bf4b0	100.0	34	2	default	local align(16) 0x160-byte object with ctor/dtor; int[] not char[] (no GS buffer)

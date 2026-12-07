@@ -1,0 +1,3 @@
+0093ad00	100.0	92	3	default	lock guard {owner, cur} holds the iterator (dead member stores kept); clear() throw() drops the -1 state store
+00985c40	100.0	0	0	-	already matched (STATUS: MATCH); twins 00985b00/00985ba0 also matched
+00411a10	100.0	0	0	-	already matched (STATUS: MATCH)
