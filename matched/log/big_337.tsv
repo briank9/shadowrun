@@ -1,0 +1,3 @@
+0065c550	100.0	70	5	default	vptr via base ctor; two-sentinel UserIdentifier list; later-field-first store = member struct with own ctor (runs before owner body)
+006752f0	100.0	149	17	default	m_data reload needed struct-field stores (W{float f}) that alias the pointer field; plain float stores are TBAA-disambiguated and CSEd
+0068fa40	100.0	107	11	default	movq+word copies = default copy of 10/18-byte short-array structs; null-checked base cast (add eax,0x48) via inline AsB(const Addr*) helper

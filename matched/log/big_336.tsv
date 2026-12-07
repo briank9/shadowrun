@@ -1,0 +1,3 @@
+00633130	100.0	28	3	default	thiscall returning 4-byte struct (hidden ret ptr) with user copy ctor
+00636470	100.0	27	1	default	inline list Remove(const&) from 00636150 + class op deletes (tags 0x18/0x67)
+0063a420	100.0	37	6	default	list member (EH state 0, dtor 0x63a160) of two inline sentinel nodes; node value split into two sub-structs with ctors fixed scheduling
