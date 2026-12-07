@@ -12476,7 +12476,6 @@ address	name	size	file
 0068ff30	Netlib_SerializeStateFlags	159	Shadowrun_exe_0024.c
 0068ffd0	PCNetwork::PartyJoinReserveMessage::vf03	25	Shadowrun_exe_0024.c
 0068fff0	Netlib::Moniker::ctor_dtor	120	Shadowrun_exe_0024.c
-00690068	sr::MultipassSnapshot::vf08	39	Shadowrun_exe_0024.c
 00690090	Netlib::KeyPair::ctor_dtor	142	Shadowrun_exe_0024.c
 006901f0	PCNetwork::PartyJoinResponseMessage::vf03	25	Shadowrun_exe_0024.c
 00690210	Net_SendOrQueue	102	Shadowrun_exe_0024.c

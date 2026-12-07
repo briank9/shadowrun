@@ -1,12 +1,11 @@
 // STATUS: MATCH
-// FLAGS: /O2 /Gy /EHsc
 extern int g_011e86d8;
-void __stdcall Mem_FreeOrRelease(void* p, int tag);
+void __stdcall Mem_FreeOrRelease(void* p, int tag) throw();
 
 struct ImageBase
 {
     virtual void Vf0();
-    ~ImageBase();
+    ~ImageBase() throw();
 };
 
 struct Image : ImageBase
@@ -16,11 +15,11 @@ struct Image : ImageBase
     void* m_78;
 
     virtual void Vf0();
-    ~Image();
+    ~Image() throw();
 };
 
-// FUNCTION: 006e6b70
-Image::~Image()
+// FUNCTION: 006e6b70 ??1Image@@QAE@XZ
+Image::~Image() throw()
 {
     Mem_FreeOrRelease(m_74, g_011e86d8);
     m_74 = 0;

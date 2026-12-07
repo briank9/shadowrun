@@ -10,8 +10,8 @@ struct SegmentSet {
 int Factory_CreateSegmentSet(int tag)
 {
     SegmentSet* p = (SegmentSet*)Mem_Alloc(0x100, tag);
-    if (p == 0) {
-        return 0;
+    if (p != 0) {
+        return p->ctor_dtor(g_01959d28);
     }
-    return p->ctor_dtor(g_01959d28);
+    return 0;
 }

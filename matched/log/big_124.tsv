@@ -1,0 +1,4 @@
+00a902f0	100.0	180	3	default	inline Put(o,a,b): AddRef, then slot ref, Release, store
+00b6c800	100.0	300	3	default	Havok hkArray<char>::operator= (TlsGetValue hkThreadMemory alloc/dealloc chunk)
+00b8500f	100.0	240	2	/O1 /Oy- /Gy	RAII lock object (Enter in ctor, Leave in dtor) + early returns; plain Enter/Leave shrink-wraps the pushes
+0068fff0	100.0	900	17	/O2 /Gy /EHsc	was 4.9%; returns this + explicit inline Init helpers; +0xc/+0x5c are 3-dword Range structs {0x80000000,0,0x80000000}; check.py shows 75.5% due to bogus fn-table entry 0x690068 (real extent 159 bytes is byte-exact)

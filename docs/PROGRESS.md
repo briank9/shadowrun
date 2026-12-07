@@ -1,26 +1,26 @@
 # Matching progress
 
-_Updated 2026-12-06 19:24 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-06 19:25 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 4,493 | 25,923 | `███░░░░░░░░░░░░░░░░░` 17.33% |
-| **Code bytes** | 175,011 | 5,688,002 | `█░░░░░░░░░░░░░░░░░░░` 3.08% |
-| Close (90-99.9%) | 44 | | |
+| **Functions** | 4,517 | 25,922 | `███░░░░░░░░░░░░░░░░░` 17.43% |
+| **Code bytes** | 176,048 | 5,687,963 | `█░░░░░░░░░░░░░░░░░░░` 3.10% |
+| Close (90-99.9%) | 42 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **666 functions/hour** (at this pace the remaining 21,430 would take ~1 days).
+Recent pace: **669 functions/hour** (at this pace the remaining 21,405 would take ~1 days).
 
 ## By function size
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 1,907 | 2,496 | `███████████░░░░` 76.4% |
-| 16-63 | 1,952 | 8,819 | `███░░░░░░░░░░░░` 22.1% |
-| 64-127 | 72 | 5,335 | `░░░░░░░░░░░░░░░` 1.3% |
+| 16-63 | 1,975 | 8,818 | `███░░░░░░░░░░░░` 22.4% |
+| 64-127 | 73 | 5,335 | `░░░░░░░░░░░░░░░` 1.4% |
 | 128-511 | 539 | 6,925 | `█░░░░░░░░░░░░░░` 7.8% |
 | 512-2047 | 23 | 2,041 | `░░░░░░░░░░░░░░░` 1.1% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
@@ -29,19 +29,19 @@ Recent pace: **666 functions/hour** (at this pace the remaining 21,430 would tak
 
 | area | done | total | |
 |---|---:|---:|---|
-| `Obj` | 355 | 1,597 | `███░░░░░░░░░░░░` 22.2% |
+| `Obj` | 364 | 1,597 | `███░░░░░░░░░░░░` 22.8% |
 | `std::bad_alloc` | 111 | 1,381 | `█░░░░░░░░░░░░░░` 8.0% |
 | `Wrap` | 191 | 983 | `███░░░░░░░░░░░░` 19.4% |
 | `unnamed (FUN_...)` | 145 | 954 | `██░░░░░░░░░░░░░` 15.2% |
-| `Class` | 112 | 646 | `███░░░░░░░░░░░░` 17.3% |
+| `Class` | 113 | 646 | `███░░░░░░░░░░░░` 17.5% |
 | `Vec` | 18 | 590 | `░░░░░░░░░░░░░░░` 3.1% |
 | `List` | 50 | 506 | `█░░░░░░░░░░░░░░` 9.9% |
 | `Global` | 27 | 455 | `█░░░░░░░░░░░░░░` 5.9% |
 | `Tree` | 71 | 452 | `██░░░░░░░░░░░░░` 15.7% |
-| `w` | 120 | 436 | `████░░░░░░░░░░░` 27.5% |
-| `Array` | 34 | 373 | `█░░░░░░░░░░░░░░` 9.1% |
+| `w` | 122 | 436 | `████░░░░░░░░░░░` 28.0% |
+| `Array` | 35 | 373 | `█░░░░░░░░░░░░░░` 9.4% |
 | `Table` | 37 | 297 | `██░░░░░░░░░░░░░` 12.5% |
-| `Xui` | 31 | 294 | `██░░░░░░░░░░░░░` 10.5% |
+| `Xui` | 32 | 294 | `██░░░░░░░░░░░░░` 10.9% |
 | `std::length_error` | 0 | 227 | `░░░░░░░░░░░░░░░` 0.0% |
 | `Stub` | 165 | 221 | `███████████░░░░` 74.7% |
 | `Vector` | 7 | 215 | `░░░░░░░░░░░░░░░` 3.3% |
@@ -59,24 +59,24 @@ Recent pace: **666 functions/hour** (at this pace the remaining 21,430 would tak
 
 | who | claimed batches |
 |---|---|
-| briank9 | 218: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
+| briank9 | 219: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
-| [00b81017](../matched/00b81017_Check_ValidateAndDispatch.cpp) | `Check_ValidateAndDispatch` | 40 |
-| [00b80f95](../matched/00b80f95_Query_IsFlagEcBit2Clear.cpp) | `Query_IsFlagEcBit2Clear` | 40 |
-| [006b57f0](../matched/006b57f0_Alloc_HighCapacityComponent.cpp) | `Alloc_HighCapacityComponent` | 40 |
-| [006ae780](../matched/006ae780_PixelStorm_CreateComponent.cpp) | `PixelStorm_CreateComponent` | 40 |
-| [007f6510](../matched/007f6510_Obj_CreateTagged.cpp) | `ProjectedParticle_Create` | 40 |
-| [006b83b0](../matched/006b83b0_Obj_CreateTagged.cpp) | `Tracer_CreateInstance` | 40 |
-| [00872ca0](../matched/00872ca0_Obj_CreateTagged.cpp) | `Ctor_AllocSmartlinkElement` | 40 |
-| [005a1320](../matched/005a1320_Obj_CreateTagged.cpp) | `Gaia_CreateAreaOfOperation` | 40 |
-| [00b47bb0](../matched/00b47bb0_Array_ReleaseSlot.cpp) | `Array_ReleaseSlot` | 40 |
-| [006a4db0](../matched/006a4db0_PixelStorm_OrderFormEffect_vf0A.cpp) | `PixelStorm::OrderFormEffect::vf0A` | 40 |
-| [00861a10](../matched/00861a10_Class_ForEachListNode.cpp) | `Class_ForEachListNode` | 40 |
-| [0067beb0](../matched/0067beb0_Bitstream_Read16x4.cpp) | `Bitstream_Read16x4` | 40 |
-| [0066a270](../matched/0066a270_Stats_AddInt64ToCounters.cpp) | `Stats_AddInt64ToCounters` | 40 |
-| [00ab76f0](../matched/00ab76f0_Array_SwapRemoveAt.cpp) | `Array_SwapRemoveAt` | 40 |
-| [0085b460](../matched/0085b460_sr_NetUpdate_vf0A.cpp) | `sr::NetUpdate::vf0A` | 40 |
+| [0077cd70](../matched/0077cd70_Obj_SetActiveTarget.cpp) | `Obj_SetActiveTarget` | 40 |
+| [008b2e20](../matched/008b2e20_Class_SetScaledField.cpp) | `Class_SetScaledField` | 40 |
+| [00742a00](../matched/00742a00_Netlib_CreateUserIdentifier.cpp) | `Netlib_CreateUserIdentifier` | 40 |
+| [00baf21f](../matched/00baf21f_Obj_CreateAndStore.cpp) | `Obj_CreateAndStore` | 40 |
+| [00ba9b7b](../matched/00ba9b7b_Subsystem_TryInitOnce.cpp) | `Subsystem_TryInitOnce` | 40 |
+| [0089d420](../matched/0089d420_sr_srMissionAI_vf3E.cpp) | `sr::srMissionAI::vf3E` | 40 |
+| [00739940](../matched/00739940_w_InterlockedIncrement.cpp) | `w_InterlockedIncrement` | 40 |
+| [008a7a70](../matched/008a7a70_Factory_CreateDialogue600.cpp) | `Factory_CreateDialogue600` | 40 |
+| [0072c000](../matched/0072c000_Factory_CreateMultipassCamera.cpp) | `Factory_CreateMultipassCamera` | 40 |
+| [00ba4829](../matched/00ba4829_COM_AddRefCopy.cpp) | `COM_AddRefCopy` | 40 |
+| [00ba2a2e](../matched/00ba2a2e_Obj_SetIndexIfChanged.cpp) | `Obj_SetIndexIfChanged` | 40 |
+| [00b81786](../matched/00b81786_Xui_IsFlag2000Set.cpp) | `Xui_IsFlag2000Set` | 40 |
+| [00889880](../matched/00889880_w_InterlockedIncrement.cpp) | `w_InterlockedIncrement` | 40 |
+| [00711a20](../matched/00711a20_Obj_AllocWithSizeCheck.cpp) | `Obj_AllocWithSizeCheck` | 40 |
+| [00887340](../matched/00887340_Factory_CreateSegmentManager.cpp) | `Factory_CreateSegmentManager` | 40 |

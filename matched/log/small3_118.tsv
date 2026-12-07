@@ -10,7 +10,7 @@
 00653740	82.1	90	9	default	virtual bool; original cmp [x],al with xor al,al exit; ours folds zero
 0065e020	100.0	30	1	default	thiscall 3 args; save/restore field +0x14 around WriteBits member call
 00678470	100.0	35	1	default	virtual: release field +0x80 via stdcall vslot 2 (push obj; call [vt+8]), then tail base vf02
-00690068	0.0	10	0	default	shared tail: no prologue, ends with pop edi/pop esi without matching pushes (entered by jump from another function); not matchable standalone
+00690068	0.0	10	0	-	not a function: tail of 0068fff0 (removed from the function table)
 0069ee30	100.0	30	1	default	thiscall 1 byte arg passed by address to cdecl NetworkAddress_Create(this+0x98,&p); then member ctor_dtor(addr) on +0xbac
 00712b60	66.7	40	5	default	cdecl 4 args (4,2,0,4) after optional member Stop on global; original keeps 4 in eax (mov eax,4; push eax twice); MemTag last arg was worse
 00724880	51.3	45	4	default	thiscall returns this; zero reg eax vs our ecx (register choice unresolved)
