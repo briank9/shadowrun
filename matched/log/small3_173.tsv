@@ -1,0 +1,20 @@
+00466570	100.0	18	1	default	matched first try (TLS shutdown)
+0048c8c0	100.0	12	1	default	thiscall ZeroFill, Reserve member
+0048f1b0	100.0	14	1	default	thiscall loop over items, cdecl Debug_SetByteFormatted(this,fmt,v)
+004a1fc0	100.0	46	3	default	virtual slot 13 call on items; ret 8 means extra unused int param
+004a93e0	100.0	15	1	default	inline item array at +8, virtual slot 11 on item->sub
+004ece60	100.0	15	1	default	CS enter/leave around member PruneStale
+004ee9c0	68.6	55	8	default	register allocation: original head=edi sub=esi node=ebx, ours swaps head/sub; local/ordering variants did not fix
+004f5780	49.0	34	5	default	sub/jne ok; original loads cache ptr into ecx and tests before push esi, ours pushes first
+00505fe0	15.4	42	8	/O1 /Gy	copy loop; struct float copies give integer movs in ours, original uses fld/fstp with different loop shape; not solved
+0051d9e0	52.6	46	7	default	bool return; ours uses movzx byte jump table and add -5 where orig has direct dword table and sub 5
+005289d0	100.0	14	2	default	non-null branch written first (orig je to null path)
+00535540	86.3	27	5	default	inverted if (jne to store) helped; orig loads vtable slot into edx after pushes, ours eax
+00538a50	100.0	23	2	default	virtual slot 0x78 of global device, 5 stack args, ecx=device
+00555b00	100.0	11	1	default	same shape as AimPoseHolder loop (thiscall on child array elem)
+0055c930	100.0	42	2	default	claimed virtual slot 14 on rec->pred (real virtual call loads slot into edx; fn-pointer cast gave eax)
+0043ad80	100.0	0	0	-	already matched
+0043f170	100.0	0	0	-	already matched
+0045c350	100.0	0	0	-	already matched
+0045dea0	100.0	0	0	-	already matched
+004a2af0	100.0	0	0	-	already matched
