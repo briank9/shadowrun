@@ -1,0 +1,3 @@
+00603260	100.0	78	4	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 vector<E{int},GameAlloc>::_Construct_n via derived-class member ptr; nonscalar 4-byte struct; real size 176
+00635d30	100.0	30	2	default	null-checked base-cast UserId copy + new Node(s,0) (throw() ctor, non-usual class delete) into a local before Push
+00641a90	100.0	264	28	default	/GS cookie w/o buffer = inline helper with a char[8] whose address goes into a pointer (optimized away); bool r=call; if(r) return r; decl order brute-forced

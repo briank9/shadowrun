@@ -4849,6 +4849,7 @@ matched/0057db60_Elemental_VolumeTexture_vf14.cpp	2b158f9adcd2	0057db60	Elementa
 matched/0057dbb0_Elemental_VolumeTexture_vf12.cpp	a967bc2e0df3	0057dbb0	Elemental::VolumeTexture::vf12	100.0	127
 matched/0057dc30_Elemental_VolumeTexture_vf00.cpp	e68837e602c2	0057dc30	Elemental::VolumeTexture::vf00	100.0	39
 matched/0057dc60_std_bad_alloc_ctor_dtor.cpp	1c25c6a94c23	0057dc60	std::bad_alloc::ctor_dtor	100.0	250
+matched/0057dd60_Elemental_VolumeTexture_vf01.cpp	0ae1b49ba134	0057dd60	Elemental::VolumeTexture::vf01	100.0	159
 matched/0057de00_Stub_Empty_0057de00.cpp	130c07dfbbdb	0057de00	Stub_Empty_0057de00	100.0	1
 matched/0057de10_Stub_NoOp_57de10.cpp	90154e26f611	0057de10	Stub_NoOp_57de10	100.0	1
 matched/0057de20_Invoke_OptionalCallback.cpp	5d1d01501cec	0057de20	Invoke_OptionalCallback	100.0	21
@@ -5909,6 +5910,7 @@ matched/005cc370_Global_ReleaseAndNullDB.cpp	79dbac163e6e	005cc370	Global_Releas
 matched/005cc390_gaia_Difficulty_ctor_dtor.cpp	bdfb8ec646f1	005cc390	gaia::Difficulty::ctor_dtor	100.0	25
 matched/005cc3b0_gaia_Difficulty_ctor_dtor.cpp	233204597fc1	005cc3b0	gaia::Difficulty::ctor_dtor	100.0	136
 matched/005cc460_gaia_Difficulty_vf00.cpp	f1dc082ff904	005cc460	gaia::Difficulty::vf00	100.0	33
+matched/005cc600_gaia_Difficulty_vf0E.cpp	6affdfccedad	005cc600	gaia::Difficulty::vf0E	100.0	180
 matched/005cc6c0_std_bad_alloc_ctor_dtor.cpp	01b126733d4f	005cc6c0	std::bad_alloc::ctor_dtor	100.0	250
 matched/005cc880_Global_ReleaseHandleC.cpp	c8a194acb356	005cc880	Global_ReleaseHandleC	100.0	29
 matched/005cc8a0_Class_GetFloatByIndex.cpp	133e9933ecdc	005cc8a0	Class_GetFloatByIndex	100.0	76
@@ -5970,6 +5972,7 @@ matched/005d24b0_Vec32_AssignRange.cpp	c2130e1b2147	005d24b0	Vec32_AssignRange	1
 matched/005d2500_Vector_FreeAndClearB.cpp	784f3fa1ae73	005d2500	Vector_FreeAndClearB	100.0	46
 matched/005d2580_Dtor_FreeAndClear_5d2580.cpp	06efa5a7de85	005d2580	Dtor_FreeAndClear_5d2580	100.0	46
 matched/005d25d0_Thunk_Range_ApplyStride20Count.cpp	17c08de54426	005d25d0	Thunk_Range_ApplyStride20Count	100.0	55
+matched/005d2730_CriticalSectionPair_Dtor.cpp	02b19eb10612	005d2730	CriticalSectionPair_Dtor	100.0	159
 matched/005d27d0_Table_InitSlots.cpp	5325ec4d78a7	005d27d0	Table_InitSlots	100.0	135
 matched/005d2860_Thunk_Array_CopyRecords0x20.cpp	a81eba125f5a	005d2860	Thunk_Array_CopyRecords0x20	100.0	41
 matched/005d2890_Obj_DestroyConditional.cpp	04a5e1a14b61	005d2890	Obj_DestroyConditional	100.0	46
@@ -6263,6 +6266,7 @@ matched/00603130_List_InitEmpty.cpp	3587e2bd2f34	00603130	List_InitEmpty	100.0	2
 matched/00603150_Class_DestroyWithFree.cpp	8bf2ddadcf98	00603150	Class_DestroyWithFree	100.0	32
 matched/006031f0_Vec_AppendRangeCopy_006031f0.cpp	f71293854d95	006031f0	Vec_AppendRangeCopy_006031f0	100.0	53
 matched/00603230_Obj_FreeAndClearThree3.cpp	63f8d702a12e	00603230	Obj_FreeAndClearThree3	100.0	46
+matched/00603260_Vec_Reserve.cpp	d71ef11a150e	00603260	Vec_Reserve	100.0	176
 matched/00603320_Wrap_CopyDwordRange.cpp	734f492f8273	00603320	Wrap_CopyDwordRange	100.0	41
 matched/00603350_List_InsertRange.cpp	e4db62e503d7	00603350	List_InsertRange	100.0	181
 matched/006034d0_Buf_FreeAndClear_8.cpp	818f623edff7	006034d0	Buf_FreeAndClear_8	100.0	46
@@ -6656,6 +6660,7 @@ matched/00635a30_List_PushNodeAlloc_00635a30.cpp	50027977b664	00635a30	List_Push
 matched/00635a90_List_ClearAllNodes.cpp	710baa9d92c1	00635a90	List_ClearAllNodes	100.0	65
 matched/00635c10_Netlib_UserIdentifier_ctor_dtor.cpp	b9bca7f2243e	00635c10	Netlib::UserIdentifier::ctor_dtor	100.0	135
 matched/00635ca0_Netlib_UserIdentifier_ctor_dtor.cpp	7c3f0146e778	00635ca0	Netlib::UserIdentifier::ctor_dtor	100.0	135
+matched/00635d30_Session_ResetOrCreate.cpp	76fbf84f57d0	00635d30	Session_ResetOrCreate	100.0	159
 matched/00635dd0_Netlib_ResetConnectionState.cpp	42c6bd7e8729	00635dd0	Netlib_ResetConnectionState	100.0	156
 matched/00636150_List_RemoveNodeFree.cpp	bf5b4fd605aa	00636150	List_RemoveNodeFree	100.0	73
 matched/00636470_Pool_ClearEntries.cpp	70472d1b25ee	00636470	Pool_ClearEntries	100.0	154
@@ -6825,6 +6830,7 @@ matched/00641a50_Thunk_Forward0065a6a0.cpp	dd573fcff907	00641a50	Thunk_Forward00
 matched/00641a60_Wrap_ListScanForKey.cpp	cbd4fbcc03a7	00641a60	Wrap_ListScanForKey	100.0	14
 matched/00641a70_Thunk_FUN_0065a760.cpp	1e79ca82b8a2	00641a70	Thunk_FUN_0065a760	100.0	14
 matched/00641a80_Obj_GetNestedPtrPlusD0.cpp	e5ab237fb9d0	00641a80	Obj_GetNestedPtrPlusD0	100.0	15
+matched/00641a90_Party_ValidateSlotMatch.cpp	6b69eb8d53aa	00641a90	Party_ValidateSlotMatch	100.0	159
 matched/006423a0_Netlib_SetVoiceDestinationsMessage_vf02.cpp	570c54d4b71a	006423a0	Netlib::SetVoiceDestinationsMessage::vf02	100.0	19
 matched/00642cd0_Netlib_AbstractMessageClass_ctor_dtor.cpp	3918235be764	00642cd0	Netlib::AbstractMessageClass::ctor_dtor	100.0	131
 matched/00642d90_Netlib_AbstractMessageClass_ctor_dtor.cpp	ab25aa991764	00642d90	Netlib::AbstractMessageClass::ctor_dtor	100.0	116

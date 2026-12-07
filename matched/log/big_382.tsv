@@ -1,0 +1,3 @@
+0057dd60	100.0	18	1	default	copied Texture::vf01 (005690a0) + depth arg
+005cc600	100.0	29	2	/O2 /Gy /EHsc	x87 float arg: inline float getter gives fstp/fld via dead arg slot; real size 180 (jump table)
+005d2730	100.0	38	1	default	non-virtual dtor: 2 DeleteCriticalSection + Vec inline Tidy dtor + two Sub members (EH map: 1 state, +8)
