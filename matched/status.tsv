@@ -1807,6 +1807,7 @@ matched/004663b0_w_TlsSetValue.cpp	8b4e002c8e37	004663b0	w_TlsSetValue	100.0	21
 matched/004663d0_w_TlsGetValue.cpp	f821334caff3	004663d0	w_TlsGetValue	100.0	13
 matched/00466570_Shutdown_TlsAndBuffer.cpp	f6f4fc7c4618	00466570	Shutdown_TlsAndBuffer	100.0	51
 matched/004665b0_Wrap_HeapGetBlockSize.cpp	e56c0970e5b3	004665b0	Wrap_HeapGetBlockSize	34.4	32
+matched/004665d0_Mem_AllocWithTlsHeap.cpp	f86990942f55	004665d0	Mem_AllocWithTlsHeap	100.0	165
 matched/00466710_MemoryTestThread_vf00.cpp	cf45d1bd481b	00466710	MemoryTestThread::vf00	100.0	33
 matched/00466c20_Stub_Empty.cpp	85a90e7e7041	00466c20	Stub_Empty	100.0	1
 matched/00466c30_Stub_Noop_A.cpp	73c656c8f3f7	00466c30	Stub_Noop_A	100.0	1
@@ -2154,6 +2155,7 @@ matched/00487ec0_Serialize_Fields0x14.cpp	fc296daed9f1	00487ec0	Serialize_Fields
 matched/004880b0_Rng_SeedAndFillTables.cpp	3151c7bfa462	004880b0	Rng_SeedAndFillTables	100.0	150
 matched/00488150_Wrap_ForwardTo880b0.cpp	4bf50fa7ddeb	00488150	Wrap_ForwardTo880b0	100.0	12
 matched/004882a0_Interp_MaskFraction.cpp	bc23d5f6ba5e	004882a0	Interp_MaskFraction	100.0	129
+matched/00488330_Math_ScaleToRange.cpp	29c0e4e76c71	00488330	Math_ScaleToRange	100.0	158
 matched/004883d0_Rand_PickInRangeMask.cpp	af0f4253be88	004883d0	Rand_PickInRangeMask	100.0	146
 matched/00488470_Lerp_ByBitFraction.cpp	befd4c1d0a03	00488470	Lerp_ByBitFraction	100.0	153
 matched/00488510_Str_FromBoolWide.cpp	a652cd72bd25	00488510	Str_FromBoolWide	100.0	37
@@ -2419,6 +2421,8 @@ matched/004a1910_Member_FreeOwnedBuffer.cpp	bc57e3eee93f	004a1910	Member_FreeOwn
 matched/004a1a60_Anim_AnimAimPoseHolderState_vf0B.cpp	58a853926a50	004a1a60	Anim::AnimAimPoseHolderState::vf0B	100.0	3
 matched/004a1a70_Anim_AnimAimPoseHolderState_vf0C.cpp	a21a2d7f530a	004a1a70	Anim::AnimAimPoseHolderState::vf0C	100.0	3
 matched/004a1a80_Anim_AnimAimPoseHolderState_vf14.cpp	4869d94d657c	004a1a80	Anim::AnimAimPoseHolderState::vf14	100.0	3
+matched/004a1a90_Anim_AnimAimPoseHolderState_ctor_dtor.cpp	e82b9a25af72	004a1a90	Anim::AnimAimPoseHolderState::ctor_dtor	100.0	158
+matched/004a1c20_std_bad_alloc_ctor_dtor.cpp	06092cea6a65	004a1c20	std::bad_alloc::ctor_dtor	100.0	158
 matched/004a1cc0_Anim_AnimAimPoseHolderState_vf00.cpp	27b0ed863d40	004a1cc0	Anim::AnimAimPoseHolderState::vf00	100.0	33
 matched/004a1e80_std_bad_alloc_ctor_dtor.cpp	6ca254eef05a	004a1e80	std::bad_alloc::ctor_dtor	100.0	250
 matched/004a1f80_Singleton_DestroyA.cpp	67a8d3835a2a	004a1f80	Singleton_DestroyA	100.0	29
@@ -15620,6 +15624,7 @@ matched/00b8f0ca_Vector_AllocateRecords1C.cpp	b070391ad98a	00b8f0ca	Vector_Alloc
 matched/00b8f250_Class_FreeOwnedPtrB.cpp	1724475740db	00b8f250	Class_FreeOwnedPtrB	100.0	28
 matched/00b8f26c_Struct_CopySevenDwords.cpp	728c1e73f278	00b8f26c	Struct_CopySevenDwords	75.0	20
 matched/00b8f2e7_Geom_PointToLineDistSq.cpp	0edf3cce0f1c	00b8f2e7	Geom_PointToLineDistSq	100.0	155
+matched/00b8f382_Geom_IsDistantFromSegment.cpp	91ff8fd135d4	00b8f382	Geom_IsDistantFromSegment	100.0	157
 matched/00b8f55c_Geom_FlattenCurveRecursive.cpp	9ce8ca933d60	00b8f55c	Geom_FlattenCurveRecursive	100.0	142
 matched/00b8f5ea_Obj_ConstructBasic.cpp	bab58e10fbbd	00b8f5ea	Obj_ConstructBasic	15.6	45
 matched/00b8fb21_Wrap_ComputeCompoundApply.cpp	ccb4c9e24765	00b8fb21	Wrap_ComputeCompoundApply	100.0	39

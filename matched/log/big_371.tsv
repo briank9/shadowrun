@@ -1,0 +1,3 @@
+00488330	100.0	180	22	default	inline fnstcw/fldcw/fistp qword = (unsigned) cast of float; return-in-branch shape
+004a1a90	100.0	41	2	default	virtual dtor body loop + two inline-dtor members (+0x3c,+0x44) from EH unwind map; Mem_FreeOrRelease stdcall throw()
+004a1c20	100.0	20	1	/O2 /Gy /EHsc /arch:SSE2 /MD	factory new AnimAimPoseHolderState(g); copied 004a1440
