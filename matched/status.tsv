@@ -2624,7 +2624,9 @@ matched/004ad780_Anim_SpeedBlendHolderSlot_vf00.cpp	6d1d01328528	004ad780	Anim::
 matched/004ad7b0_std_bad_alloc_ctor_dtor.cpp	894a3ad11bda	004ad7b0	std::bad_alloc::ctor_dtor	100.0	134
 matched/004ad840_Anim_TransitionSpeedBlendHolderSlot_vf00.cpp	7ceecf7ee9ba	004ad840	Anim::TransitionSpeedBlendHolderSlot::vf00	100.0	39
 matched/004ad8c0_Anim_AnimSpeedBlender_ctor_dtor.cpp	3efc53ebd20b	004ad8c0	Anim::AnimSpeedBlender::ctor_dtor	100.0	134
+matched/004adb10_Anim_AnimLimitedSpeedBlender_vf12.cpp	b5ce9a9bf8af	004adb10	Anim::AnimLimitedSpeedBlender::vf12	100.0	158
 matched/004adec0_Anim_AnimSpeedBlender_vf10.cpp	5ee31503f810	004adec0	Anim::AnimSpeedBlender::vf10	100.0	150
+matched/004adf60_Anim_AnimSpeedBlender_vf14.cpp	12c09d6a740c	004adf60	Anim::AnimSpeedBlender::vf14	100.0	161
 matched/004ae160_std_bad_alloc_ctor_dtor.cpp	f074fcba25be	004ae160	std::bad_alloc::ctor_dtor	100.0	250
 matched/004ae260_Anim_SpeedBlendHolderSlot_vf01.cpp	e39e2dc7ce08	004ae260	Anim::SpeedBlendHolderSlot::vf01	100.0	100
 matched/004ae320_std_bad_alloc_ctor_dtor.cpp	d15249e2b867	004ae320	std::bad_alloc::ctor_dtor	100.0	250
@@ -2647,6 +2649,7 @@ matched/004b09c0_Vector_EnsureIndexCapacity.cpp	e2ce84bb8a6d	004b09c0	Vector_Ens
 matched/004b0c20_Anim_AnimStateEngine_vf0E.cpp	32977611eed9	004b0c20	Anim::AnimStateEngine::vf0E	100.0	1
 matched/004b0c30_Anim_AnimStateEngine_vf0F.cpp	1e66e82d223b	004b0c30	Anim::AnimStateEngine::vf0F	100.0	1
 matched/004b0c40_Anim_AnimStateEngine_vf22.cpp	780f4c2f1edc	004b0c40	Anim::AnimStateEngine::vf22	100.0	3
+matched/004b16a0_Anim_AnimStateEngine_vf19.cpp	a93a5068c072	004b16a0	Anim::AnimStateEngine::vf19	100.0	158
 matched/004b1740_AnimStateEngine_vf11.cpp	022b03cabee2	004b1740	Anim::AnimStateEngine::vf11	100.0	46
 matched/004b1770_Anim_AnimStateEngine_vf10.cpp	d25ed4640463	004b1770	Anim::AnimStateEngine::vf10	100.0	46
 matched/004b1df0_Anim_AnimStateEngine_vf00.cpp	afbf67ba60df	004b1df0	Anim::AnimStateEngine::vf00	100.0	33
@@ -2680,6 +2683,7 @@ matched/004b32b0_Anim_AnimTimeHolder_vf01.cpp	0f728908777a	004b32b0	Anim::AnimTi
 matched/004b3380_std_bad_alloc_ctor_dtor.cpp	2dd0256cd76e	004b3380	std::bad_alloc::ctor_dtor	100.0	137
 matched/004b3410_Anim_AnimHolder_vf00.cpp	8d0a5de9473d	004b3410	Anim::AnimHolder::vf00	100.0	33
 matched/004b36e0_Anim_AnimSpeedHolder_vf00.cpp	e2706a57f0d1	004b36e0	Anim::AnimSpeedHolder::vf00	100.0	39
+matched/004b3710_Anim_AnimSpeedHolder_vf0D.cpp	a33dd6479de2	004b3710	Anim::AnimSpeedHolder::vf0D	100.0	158
 matched/004b3880_Anim_AnimTimeHolder_vf00.cpp	123a3ecbbadd	004b3880	Anim::AnimTimeHolder::vf00	100.0	39
 matched/004b38b0_Anim_AnimTimeHolder_vf0D.cpp	c67e49121549	004b38b0	Anim::AnimTimeHolder::vf0D	100.0	144
 matched/004b3980_Anim_AnimTimeHolder_vf14.cpp	53c5360822cb	004b3980	Anim::AnimTimeHolder::vf14	100.0	21
@@ -3938,6 +3942,7 @@ matched/0051dc30_Adept_GameTypeRounds_vf5B.cpp	e928ee4d6777	0051dc30	Adept::Game
 matched/0051dc40_Adept_GameTypeRounds_vf5D.cpp	0f71355e1e81	0051dc40	Adept::GameTypeRounds::vf5D	100.0	1
 matched/0051dc50_Adept_GameTypeRounds_vf5E.cpp	4ce9b90f1f38	0051dc50	Adept::GameTypeRounds::vf5E	100.0	8
 matched/0051dd40_Adept_GameTypeRounds_vf00.cpp	bef2d566fe93	0051dd40	Adept::GameTypeRounds::vf00	100.0	39
+matched/0051dd70_Adept_GameTypeRounds_vf13.cpp	21e5e19761d5	0051dd70	Adept::GameTypeRounds::vf13	100.0	196
 matched/0051de40_Adept_GameTypeRounds_vf27.cpp	482b90d84cb9	0051de40	Adept::GameTypeRounds::vf27	100.0	11
 matched/0051e070_Adept_GameTypeRounds_vf22.cpp	ee2a666d6420	0051e070	Adept::GameTypeRounds::vf22	100.0	44
 matched/0051e0e0_Adept_GameTypeRounds_vf4F.cpp	ef0cedb4b633	0051e0e0	Adept::GameTypeRounds::vf4F	100.0	17
@@ -5073,6 +5078,7 @@ matched/00591020_HandleTable_ResolveSlot.cpp	6664f5cdd407	00591020	HandleTable_R
 matched/005914c0_std_bad_alloc_ctor_dtor.cpp	6c0b07e5a7b6	005914c0	std::bad_alloc::ctor_dtor	100.0	76
 matched/00591530_std_bad_alloc_ctor_dtor.cpp	e7e27bf4928b	00591530	std::bad_alloc::ctor_dtor	100.0	242
 matched/00591630_gaia_gaiaGameType_vf00.cpp	caac24c64e2f	00591630	gaia::gaiaGameType::vf00	100.0	33
+matched/005917e0_gaia_gaiaGameType_vf02.cpp	22f02b1238f0	005917e0	gaia::gaiaGameType::vf02	100.0	158
 matched/00591920_Class_VectorDtor.cpp	141c55be3714	00591920	Class_VectorDtor	100.0	42
 matched/00591a00_Buffer_MoveDataTo.cpp	c3e70edfa983	00591a00	Buffer_MoveDataTo	100.0	67
 matched/00591c10_Vec_AllocCount.cpp	b48e77745726	00591c10	Vec_AllocCount	100.0	68
