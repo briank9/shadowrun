@@ -1,0 +1,20 @@
+00b976b7	100.0	19	2	/O2 /Gy /EHsc /arch:SSE2 (default)	Obj_InitDefaultsQuad: returns this (mov eax,ecx), zero in ecx
+00b9e925	74.0	54	4	/O2 /Gy /EHsc /arch:SSE2 (default)	Str_FlushTailRange: 3 calls ok; last call edx/ecx order differs
+00ba47f8	100.0	30	1	/O1 /Gy	Obj_QueryInterfaceAddRef: and [x],0 means /O1; stdcall virtual Get/AddRef
+00ba0e7f	21.2	24	3	/O2 /Gy /EHsc /arch:SSE2 (default)	Map_AddNodeLocked: original keeps CS address in esi, edi holds result; ours copies args to regs
+00ba5344	100.0	39	2	/O1 /Gy	Obj_ResetResourcesA: and [x],0 means /O1; f0c=0 sits inside the if
+00bc2ed0	100.0	14	2	/O2 /Gy /EHsc /arch:SSE2 (default)	Vec_ResizeIndexTable: loop bound reloads f20; Grow as tail jmp
+00409790	28.0	19	3	/O2 /Gy /EHsc /arch:SSE2 (default)	CXUIBaseSpinnerItem::vf01: arg register choice differs (eax vs ecx); tail jmp Forward1 ok
+00409fb0	2.0	26	4	/O2 /Gy /EHsc /arch:SSE2 (default)	CSRBaseLobby::vf01: virtual call with early returns; original keeps e in esi and loads vtable first
+0040ff00	60.0	37	3	/O2 /Gy /EHsc /arch:SSE2 (default)	CSRPauseMenu ctor: base call and zero fields match; vptr store placed at end by ours (original: right after base call)
+00415340	100.0	18	1	/O2 /Gy /EHsc /arch:SSE2 (default)	XUICommand::Dtor: probe-then-free of f14-4, tail jmp to base dtor
+00418360	100.0	8	1	/O2 /Gy /EHsc /arch:SSE2 (default)	ReleaseSharedString_OffA4: same shape as XUICommand_Dtor without the tail jmp
+0047bc70	32.0	39	5	/O2 /Gy /EHsc /arch:SSE2 (default)	Obj_DtorFreeIfFlag: frame slot via void* volatile local ok; register order of heap/ptr loads differs
+00ba1eca	26.5	41	8	/O1 /Oy- /Gy /GS-	Xui_ReadValueOrZero2: static helper with eax reg arg ok but ebx-address local and uninit return slot not reproduced
+00412f10	100.0	30	1	/O2 /Gy /EHsc /arch:SSE2 (default)	CPrivateMatch_Setup_Advanced dtor: Vignette-style scalar deleting dtor; g=0 sits in operator delete
+004554a0	100.0	12	1	/O2 /Gy /EHsc /arch:SSE2 (default)	Obj_LoadCacheEntryForIndex: local slot passed by pointer to a thiscall global object (time approx, shared timer)
+00402f00	100.0	0	0	-	already matched
+00413f40	100.0	0	0	-	already matched
+00422b10	100.0	0	0	-	already matched
+00430f20	100.0	0	0	-	already matched
+00482380	100.0	0	0	-	already matched

@@ -1,4 +1,4 @@
-// STATUS: 0.0% first draft
+// STATUS: MATCH
 struct Mgr { int RangeToIndex(int x); };
 extern Mgr* g_mgr;
 

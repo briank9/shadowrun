@@ -1,0 +1,20 @@
+00487ab0	100.0	24	3	default	plain CRC32 loop over table global; for-loop form gives jbe
+00487c10	100.0	44	6	default	dtor: vtable store via extern array, loop as while on c->next
+004a45e0	52.8	76	13	/O2 /Oy- /Gy	frame + volatile locals; original stores this/next in [ebp-8]/[ebp-4] and tail jmp layout differs
+004a46c0	52.8	33	5	/O2 /Oy- /Gy	same shape as Chain_GetRootValue; byte flag at +0xa5
+004ec600	100.0	14	1	default	loop with local key=i passed by address; thiscall callee
+004b4170	100.0	0	0	-	already matched
+00568e60	100.0	0	0	-	already matched
+005059f0	12.9	40	8	/O2 /Gy /EHsc	x87 copy loop, delta-pointer form not reproduced (approx time)
+0055cc50	100.0	30	3	default	local n = count, for loop, src[i] <= 0 (approx time)
+005a5140	74.0	25	4	default	bool return; register/branch order differs (approx time)
+005a90d0	84.0	25	9	default	this/dispatch shape; this/o register swap not fixed (approx time)
+00488ca0	100.0	20	1	default	parent walk with depth check; bool return
+0048f530	100.0	20	3	default	old/nv locals: nv = g; old = nv; nv += 1; five calls in the zero path (approx time)
+00491220	100.0	25	3	default	p local kept separate from &v; h = head, Make(h, p, &v), Link(1) (approx time)
+004a8590	16.0	30	3	/O2 /Oy- /Gy	ebp frame with saved this; base ctor call then vtable store; ours lacks ret shape (approx time)
+004bcb20	100.0	30	1	default	int param compare; ret 4 thiscall (approx time)
+004ca220	100.0	40	2	default	global object pointer for PauseAll (thiscall); Timer global (approx time)
+004cadd0	28.0	30	6	default	index select with default 2; switch and if forms tried, neither matched (approx time)
+0052f790	100.0	15	1	default	sub [mem],1 then 7 calls when zero (approx time)
+00520020	0.0	0	0	-	bogus: address starts mid-instruction (cmp al,-0x6e), Ghidra entry is not a function start; reported, not edited

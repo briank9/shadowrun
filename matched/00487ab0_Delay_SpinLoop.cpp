@@ -1,4 +1,4 @@
-// STATUS: NN.N% draft
+// STATUS: MATCH
 extern unsigned int g_crc32Table[256];
 
 // FUNCTION: 00487ab0

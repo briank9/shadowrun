@@ -1,4 +1,4 @@
-// STATUS: wip
+// STATUS: 91.6% only the first 4 instructions: original loads the param (ecx) before the zero byte stores (xor dl,dl); ours zeroes with cl first. Tried ~45 shapes (inline helpers, ctor, operator=, restrict, by-value SP, flags, LTCG)
 struct Blk { short s[18]; };
 struct State {
   int f0;

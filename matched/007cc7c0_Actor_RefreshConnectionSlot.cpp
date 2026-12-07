@@ -1,4 +1,4 @@
-// STATUS: 0.0% first draft
+// STATUS: MATCH
 struct Node { int a; int val; };
 struct Mid { Node* Find(); };
 

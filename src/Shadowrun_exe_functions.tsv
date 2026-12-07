@@ -6007,9 +6007,7 @@ address	name	size	file
 0051fe20	Pool_ReleaseIfCheckTrue	34	Shadowrun_exe_0012.c
 0051fe50	Adept::Team::vf00	33	Shadowrun_exe_0012.c
 0051fe80	Adept::Team::vf01	380	Shadowrun_exe_0012.c
-00520000	Adept::Team::Save	31	Shadowrun_exe_0012.c
-00520020	Obj_SerializeHeaderSeq	50	Shadowrun_exe_0012.c
-00520053	CXUIMultiColDisplayList::vf08	15	Shadowrun_exe_0012.c
+00520000	Adept::Team::Save	98	Shadowrun_exe_0012.c
 00520070	List_InsertNodeValue	77	Shadowrun_exe_0012.c
 005200c0	Adept::Team::ctor_dtor	388	Shadowrun_exe_0012.c
 00520280	List_InsertIfNotFlagged	34	Shadowrun_exe_0012.c

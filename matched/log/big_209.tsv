@@ -1,0 +1,3 @@
+0049ce70	100.0	150	1	default	Ref return by hidden ptr (has dtor) + deque push_back of ->value; EH cookie came by itself
+004a6f20	100.0	240	2	default	novtable base with out-of-line ctor/dtor (EH state 0), member ctor at +0x20, body field stores
+004bc7c0	100.0	150	1	default	ctor, member SlotSet{AnimSlot[2];count=0;cap=2} via eh vector ctor iterator

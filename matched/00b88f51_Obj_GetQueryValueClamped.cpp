@@ -1,4 +1,4 @@
-// STATUS: 30.0% rec3 auto-generated caller draft (XUI helper + Resource_InvokeChainForHandle); caller-specific logic still differs
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /GS- /Gy
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
@@ -27,7 +27,7 @@ static __declspec(noinline) void _XuiMessageExtra(XUIMessage* pMsg, void* pData,
 
 struct XUIData {
     int f0;
-    char pad0[4];
+    int f4;
 };
 
 static __declspec(noinline) void __stdcall Rec_InitTag7DcStoreOne(XUIMessage* pMsg, XUIData* pData, int a0)
@@ -39,11 +39,15 @@ static __declspec(noinline) void __stdcall Rec_InitTag7DcStoreOne(XUIMessage* pM
 
 int __stdcall Resource_InvokeChainForHandle(int h, XUIMessage* m);
 
-// FUNCTION: 00b88f51 ?Obj_GetQueryValueClamped@@YGHHH@Z
-int __stdcall Obj_GetQueryValueClamped(int hObj, int a0)
+// FUNCTION: 00b88f51
+int __stdcall Obj_GetQueryValueClamped(int hObj)
 {
     XUIMessage msg;
     XUIData d;
-    Rec_InitTag7DcStoreOne(&msg, &d, a0);
-    return Resource_InvokeChainForHandle(hObj, &msg);
+    Rec_InitTag7DcStoreOne(&msg, &d, 0);
+    int r = Resource_InvokeChainForHandle(hObj, &msg);
+    if (r < 0 || d.f4 < 0) {
+        return 0;
+    }
+    return d.f4;
 }

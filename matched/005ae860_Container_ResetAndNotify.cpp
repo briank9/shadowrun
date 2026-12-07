@@ -1,4 +1,5 @@
-// Container_ResetAndNotify: v.clear(); v.reserve(1); v.push_back(E(o->vf124(0)->pos, o->field4)).
+// STATUS: MATCH
+// Container_ResetAndNotify: vector<E16> erase(begin,end) written out (_Copy_opt kept out of line by a declared specialization), reserve(1), push_back(E(o->vf124(0)->pos, o->field4)).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -38,7 +39,9 @@ struct E {
   float x, y, z; int w;
   E(const Vec3& p, int w_) : x(p.x), y(p.y), z(p.z), w(w_) {}
 };
+namespace std { template<> E* _Copy_opt<E*, E*, random_access_iterator_tag>(E*, E*, E*, random_access_iterator_tag, _Nonscalar_ptr_iterator_tag, _Range_checked_iterator_tag); }
 typedef std::vector<E, GameAlloc<E> > M;
+struct VecRaw { int al; E* first; E* last; E* end; };
 
 #define V4(n) virtual void v##n##a(); virtual void v##n##b(); virtual void v##n##c(); virtual void v##n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
@@ -53,7 +56,13 @@ struct Src {
 // FUNCTION: 005ae860
 void __stdcall Container_ResetAndNotify(M* v, Src* o)
 {
-  v->erase(v->begin(), v->end());
+  VecRaw* r = (VecRaw*)v;
+  E* last = r->last;
+  E* first = r->first;
+  if (first != last)
+    r->last = stdext::unchecked_copy(last, r->last, first);
   v->reserve(1);
-  v->push_back(E(o->vf124(0)->pos, o->field4));
+  const Vec3& p = o->vf124(0)->pos;
+  E e(p, o->field4);
+  v->push_back(e);
 }

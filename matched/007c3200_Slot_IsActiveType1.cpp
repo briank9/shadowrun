@@ -1,4 +1,4 @@
-// STATUS: 0.0% first draft
+// STATUS: MATCH
 struct Entry { char pad_0[0xb4]; int type; };
 struct Cache { Entry* GetOrCreateEntry(unsigned* key); };
 extern Cache g_cache;

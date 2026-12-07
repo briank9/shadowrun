@@ -1,0 +1,3 @@
+004197a0	100.0	120	1	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL deque<E,GameAlloc>::_Tidy, E has virtual dtor slot1, size 12
+0045c260	100.0	200	1	default	copied 0042f8f0 vf02 template; field_25=0 first, focus if/else-if chain
+00454d40	91.6	1500	47	default (also /Ob1, /Ox, /O1, LTCG)	returns this; only prologue order differs: original loads param before xor dl,dl zero stores; see scratch/big_208_v*.cpp
