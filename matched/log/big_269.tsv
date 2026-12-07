@@ -1,0 +1,3 @@
+004918f0	100.0	59	2	default	returns 0; and esp,-0x40 from __declspec(align(64)) int counter; Scale returns double into a local
+00497470	100.0	27	2	default	unsigned size > 0 gives test/jbe (!= 0 gives je)
+004b82e0	100.0	46	2	default	Registry ctor: LockedTree base (tree _Init + InitializeCriticalSection, EH state 0) + list member; layout from matched dtor 004b8380

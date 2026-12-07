@@ -1,0 +1,3 @@
+004ff580	100.0	120	1	default	non-virtual dtor, member bufs + refstr, base jmp
+00514a40	100.0	240	1	default	handle-array loop summing vf 0x3c, count via virtual
+00519db0	100.0	30	1	default	twin of 00514a40

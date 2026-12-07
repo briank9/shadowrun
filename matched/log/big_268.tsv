@@ -1,0 +1,3 @@
+00487e20	100.0	10	1	default	virtual slot 6 Write x9 (int + 8 doubles)
+00487ec0	100.0	10	1	default	same, slot 7 Read
+0048db10	100.0	57	1	default	Stream(0,0,0) base + StrBuf member (p=0 ctor), Assign(0), Open(6 args); EH map read
