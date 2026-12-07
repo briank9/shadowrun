@@ -1,0 +1,20 @@
+00bdb0b0	31.4	48	4	default	count reloaded after cmp in original (51 bytes vs ours 50); tried ordering variants
+00be5760	26.9	55	5	/O2 /Gy /EHsc	x87 float; wrapper marks Emit; int-bit copy of float arg; short store narrowing mismatch
+00412680	100.0	21	2	default	this-returning copy; null src means Pair* p = src ? &src->pair : 0
+00413520	100.0	12	1	default	sister of 004132f0 (member +0x6c, global); seconds split estimated from a combined 24s span with 00413750
+00413750	100.0	12	1	default	sister of 004132f0 (member +0x58); seconds estimated, see 00413520
+004309b0	100.0	23	1	default	virtual override: menu global helper then base vf03 call (ret 0xc, returns base result)
+00445090	100.0	17	2	default	virtual override: two Xui_ForwardToBf02Checked labels then base vf07 (pad 0x14 ints since vptr at +0)
+0045c630	100.0	14	1	default	virtual override: member WStr at +0x78 IsBlank() bool, then base vf07
+004691d0	100.0	14	1	default	thiscall CStr::ReplaceChar, refcount check calls shared-copy helper then loop; returns this
+00469f70	100.0	19	1	default	thiscall CStr::NormalizeSlashes, forward slash to backslash loop; returns this
+00469ff0	100.0	0	1	default	same shape, backslash to slash; seconds not split, counted inside the 00469f70 span
+004132f0	100.0	0	0	-	already matched
+0041f1b0	100.0	0	0	-	already matched
+0041ff60	100.0	0	0	-	already matched
+00427400	100.0	0	0	-	already matched
+00428160	100.0	0	0	-	already matched
+00429b90	100.0	0	0	-	already matched
+0043a050	100.0	0	0	-	already matched
+00445720	100.0	0	0	-	already matched
+00457e50	100.0	0	0	-	already matched
