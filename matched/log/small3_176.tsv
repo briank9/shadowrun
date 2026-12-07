@@ -1,0 +1,20 @@
+00b7fabe	100.0	23	2	/O1 /Gy	thiscall member, stack arg pushed straight through (/O1)
+00b81b05	100.0	20	3	/O1 /Oy- /Gy	stdcall, EBP frame (address-taken param); /O2 /Oy- gave push-reg order diff
+00b8442b	100.0	15	1	/O1 /Gy	thiscall, 12-byte struct copy as movsd (/O1)
+00b99ca2	100.0	46	7	/O1 /Gy	thiscall; unsigned fields, zero held in ebx only under /O1 (default /O2 gave immediates)
+00b9b664	70.6	70	8	/O1 /Gy	thiscall; reload-aware; original keeps &a in eax, loads b direct after push esi (not matched)
+00b9bfed	100.0	11	1	/O1 /Gy	thiscall, and [x],0 stores (/O1)
+00b9dd38	100.0	21	4	/O1 /Gy	thiscall; flag bit computed first (shr/and), param read from stack for the 4-test
+00b9dd6b	100.0	8	1	/O1 /Gy	mirror of MoveForwardByFlags (pos-1, FindWordStart)
+00ba5e27	100.0	12	1	/O1 /Gy	global release via vtable slot 1 (stdcall virtual), and [x],0 stores
+00bb21b5	100.0	17	1	/O1 /Gy	stdcall; callee taking object in eax matched via static noinline helper in same file
+00bc6b10	100.0	28	4	/O2 /Gy	thiscall ctor-style init (vftable extern), returns this; /O1 pushed the global straight from memory
+00bceb50	68.6	35	7	default	thiscall with member alloc; reg assignment (edi/esi/ebx) not matched
+00bd9080	56.9	35	6	default	thiscall returns this; table is a thiscall member on param_1[1]; order of loads/stores differs
+00b896a9	100.0	38	2	/O1 /Oy- /GS- /Gy	stdcall; register-ABI static helper (eax msg, ebx data) with __stdcall in same file matched
+00b88724	100.0	0	0	-	already matched
+00b88782	100.0	0	0	-	already matched
+00b88ac6	100.0	0	0	-	already matched
+00b88cb7	100.0	0	0	-	already matched
+00bb3ae3	100.0	0	0	-	already matched
+00bb8b56	100.0	0	0	-	already matched

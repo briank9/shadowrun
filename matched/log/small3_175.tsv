@@ -1,0 +1,20 @@
+00770e90	100.0	20	2	default	bool-free int method, cast-based offset read
+00b77097	100.0	0	0	-	already matched
+00b77192	100.0	0	0	-	already matched
+00770f80	100.0	10	1	default	virtual slot 7 call on subobject
+00772cb0	100.0	15	1	/O2 /Gy /EHsc	x87 fld/fstp double copy needs no SSE2
+00800e80	100.0	20	2	default	if (x==0){slow} then return field: branch order matters
+00881c90	52.9	60	6	default	field test uses memory cmp, original loads ecx first; /O1 worse
+008bf880	100.0	40	2	default	slot array is inline (lea), not a pointer member
+0093f0d0	100.0	15	1	default	global ptr loaded to ecx = thiscall on global object
+00959ba0	100.0	15	1	/O2 /Gy /EHsc	x87 float copy (fld/fstp), no SSE2
+0097ccb0	100.0	15	1	default	raw this+offset pointers, unsigned counter
+0097cdb0	100.0	12	1	default	same shape as 0097ccb0, offset 0x2c8
+00984d50	100.0	40	2	default	base ctor via cast, extern vtable symbol, field at 0x278
+00a49510	100.0	20	1	default	cdecl grow call with this and 2
+00a4c910	100.0	12	1	default	memset cdecl call, returns this
+00aa9e30	87.0	32	4	default	unregister branch is a tail jmp in original (callee pops arg); ours calls
+00b42640	37.3	37	4	/O1 /Gy	needs 28-byte frame with align(16) and float arg via fstp; partial
+00b75c57	46.2	90	4	default	register-ABI callee Str16_Compare (ecx,eax) not reproduced by a static stand-in
+00b7712c	39.2	60	4	/O1 /Oy- /Gy	same null-check load problem as 00881c90 (address-taken param); /O2 40.7 scratch
+00b7e4ff	47.1	60	3	/O1 /Oy- /Gy /GS-	first call is register-ABI (eax=&local) with ebx saved; not reproduced
