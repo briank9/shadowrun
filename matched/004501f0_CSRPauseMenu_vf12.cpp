@@ -1,4 +1,4 @@
-// STATUS: 59.6% esi/edi swapped (this vs g_pl copy); flow matches
+// STATUS: 97.2% only scratch regs of the 2nd/3rd handle loads differ (eax/ecx vs ecx/edx); plain f6c read (no local h) fixes those but swaps esi/edi
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -59,7 +59,8 @@ extern Reg* g_reg;
 struct CSRPauseMenu { char pad[0x2c]; unsigned f2c; char pad30[0x5c - 0x30]; int f5c; char pad60[0xc]; int f6c; void vf12(); };
 // FUNCTION: 004501f0
 void CSRPauseMenu::vf12() {
-    if (Query_ReadCachedValue(f6c) && Wrap_GetFieldAfterReset(f6c)) {
+    int h = f6c;
+    if (Query_ReadCachedValue(h) && Wrap_GetFieldAfterReset(f6c)) {
         Wrap_StoreKindInvokeB(f5c, 0);
         return;
     }
@@ -68,7 +69,8 @@ void CSRPauseMenu::vf12() {
         void* u = g_reg->f4eafc0(&f2c);
         if (u) {
             bool on = p->IsOn(u);
-            if (on != (Query_ReadCachedValue(f5c) == 1)) Wrap_StoreKindInvokeB(f5c, on);
+            bool cur = Query_ReadCachedValue(f5c) == 1;
+            if (on != cur) Wrap_StoreKindInvokeB(f5c, on);
         }
     }
 }

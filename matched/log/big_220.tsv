@@ -1,0 +1,3 @@
+00ae99b0	100.0	26	1	/O2 /Gy	Havok FPU hkVector4::setMul3 (x87, stock source)
+00bcc390	100.0	85	3	default	virtual dtor; body as inline member (virtual call via known vptr -> call [vtbl+0xc]); Info as int[8] (char[] adds /GS buffer cookie)
+00bcc7c0	100.0	16	1	default	copy of 00bcc390 (renderer release slot 57 instead of 54)

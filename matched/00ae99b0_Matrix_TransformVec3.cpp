@@ -1,0 +1,28 @@
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+// Havok FPU hkVector4::_setMul3(const hkMatrix3&, const hkVector4&)
+typedef float hkReal;
+struct hkVector4 {
+    hkReal m_quad[4];
+    hkReal& operator()(int i) { return m_quad[i]; }
+    const hkReal& operator()(int i) const { return m_quad[i]; }
+};
+struct hkMatrix3 {
+    hkVector4 m_col0, m_col1, m_col2;
+    const hkReal& operator()(int r, int c) const { return (&m_col0)[c](r); }
+};
+struct hkVector4X : hkVector4 {
+    void setMul3(const hkMatrix3& r, const hkVector4& v);
+};
+
+// FUNCTION: 00ae99b0
+void hkVector4X::setMul3(const hkMatrix3& r, const hkVector4& v)
+{
+    hkReal v0 = v(0);
+    hkReal v1 = v(1);
+    hkReal v2 = v(2);
+    (*this)(0) = r(0,0)*v0 + r(0,1)*v1 + r(0,2)*v2;
+    (*this)(1) = r(1,0)*v0 + r(1,1)*v1 + r(1,2)*v2;
+    (*this)(2) = r(2,0)*v0 + r(2,1)*v1 + r(2,2)*v2;
+    (*this)(3) = r(3,0)*v0 + r(3,1)*v1 + r(3,2)*v2;
+}
