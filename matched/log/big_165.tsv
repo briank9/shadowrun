@@ -1,0 +1,3 @@
+00b82f00	100.0	51	3	/O1 /Oy- /Gy	early return; nMax declared first (separate frame slot), h copied to local (esi)
+00b9ce0c	36.2	419	32	/O1 /Oy- /Gy	structure exact (shrink-wrapped esi, dup fail blocks); only lo->edi copy goes via eax (+2 bytes) so score shifted
+00ba7f82	100.0	30	1	/O1 /Oy- /Gy	Desc d = {0} gives and+rep stosd; virtual Register/Unregister on global device

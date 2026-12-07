@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <list>
@@ -39,9 +40,10 @@ extern HandleEntry g_HandleTable[];
 __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   volatile HandleEntry* q = p;
   Obj* o = q->obj; unsigned t = q->tag;
-  unsigned hh = h;
   volatile HandleEntry e;
-  e.obj = o; e.tag = t;
+  e.obj = o;
+  unsigned hh = h;
+  e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
   if (a == b) return e.obj;

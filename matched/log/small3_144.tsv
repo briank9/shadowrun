@@ -1,0 +1,20 @@
+0081e4a0	100.0	0	0	-	already matched
+00838be0	100.0	0	0	-	already matched
+0085cd80	100.0	33	3	default	sr::NetUpdate::vf05: this-relative byte/double/int arrays indexed by a key field; double copy is fld/fstp (default flags match too)
+00883810	100.0	23	1	default	Obj_SetIdDerivedField: member Target* via inline Inner at +0x1c, Lookup-style thiscall call
+00908550	100.0	18	2	default	sr::HUDCinema::vf0E: base call HUDElement::vf0E then bool-gated field reset (xorps zero)
+009098c0	100.0	8	2	default	sr::HUDVision::vf0E: same shape as HUDCinema::vf0E
+0091d6c0	100.0	21	2	default	sr::HUDPause::vf13: virtual slot 14 (0x38) call on this, returns bool, ret 0x10
+00ad1e90	100.0	21	2	default	Physics_VirtualThenCheckPair: 4-level pointer chain, virtual slot 9 call, then cdecl call
+00b3ebd0	100.0	28	2	default	Thunk_ComputeIntoLocal: Mat44 local, stdcall-like callee through ecx arg, thiscall Build with &arg and &local
+00b75466	100.0	65	6	/O1 /Gy	Pool_ReturnToFreeList: free call is a stdcall tail jump under /O2; /O1 keeps push+call+ret 4; branch with in-range store first
+00b7af3c	31.4	78	8	default	Map_FreeBuckets: nested loops; ours puts loop index in edi and next node in esi (original index esi, next edi), extra mov edi,edi
+00b7e532	15.4	75	9	/O1 /Gy	Calc_MaxFieldOfArray: original reloads count and max each iteration (needs volatile here); still wrong register/prologue order, arg loaded into eax first
+00b7f7a5	30.4	45	4	default	Sync_LockedCallWrapper: EnterCriticalSection/LeaveCriticalSection imports plus thiscall Lookup on a global; original pushes arg straight from the stack and keeps lock address in esi
+00b7ff44	100.0	0	0	-	already matched
+00b81a1b	100.0	47	6	/O1 /Gy	Obj_SetFieldByIndex: stdcall, push of param from memory needs /O1; null branch yields 0x8030000a
+00b81f05	100.0	20	1	/O1 /Gy	Input_DispatchChecked: stdcall lookup with global pushed by value, then thiscall Compound(b,c)
+00b85b7a	100.0	23	4	/O1 /Gy	Node_FindAncestorValue: while-loop form (entry jumps to the condition); return inside the loop
+00b886cc	100.0	0	0	-	already matched
+00b886f8	100.0	0	0	-	already matched
+00b88495	100.0	56	6	/O1 /Gy	Xui_SetBusyAndRegisterSlot: Xui_RegisterSlot(FUN(f0), Slot(h)) as ONE call expression (right-to-left arg order gives the push order)

@@ -1,0 +1,3 @@
+00480ed0	100.0	78	8	/O2 /Gy /EHsc /arch:SSE2 /MD	real std::list erase loop + volatile handle Resolve; handle copy hh placed between e.obj and e.tag stores
+004b9820	100.0	52	2	default	~Node(): delete children (class operator delete -> pool PushFront), member ChildArray at +0xc found from EH unwind map; Mem_FreeOrRelease throw()
+004de050	100.0	20	1	/O2 /Gy /EHsc /arch:SSE2 /MD	real std::list<Sound*> erase-matching loop (remove) + free; return 0x1f on null gives lea eax,[ebx+0x1f]
