@@ -261,3 +261,10 @@ original compiler behaves (patterns that always differ, flags that changed somet
 - HAVOK (even addresses 0x00b4-0x00be): default /O2 flags, BUT a local with a dtor and no EH frame => `// FLAGS: /O2 /Gy /arch:SSE2` (drop /EHsc); x87 code => `// FLAGS: /O2 /Gy` (drop /arch:SSE2). `fldz; fst` chains = inline setAll(0.0f). `and esp,-16` frame with float temps = `__declspec(align(16)) T* p = &local;`.
 - check.py stars EVERY relocation row, even equal ones. If a score is near 100 with no visible diff, run `python3 -I matched/scratch/rc_bad.py <file>`: it prints only the bytes that really differ (e.g. a frame 4 bytes short -> local buffer needs to grow).
 - XUI CreateInstance FACTORIES DONE: 140-byte EH form (template 00414180, generator matched/scratch/big_169_gen.py, 10/10) and 61/64-byte no-EH form (template 0041a150, ctor throw(), generator matched/scratch/fac2_gen.py, 20/20). Only the allocation size and the hObj field offset vary.
+
+## STL SINK-FILE SWEEP (stl batch, 1356 matched)
+- To make the compiler emit real out-of-line STL instances, use member-function pointers in one file (`PF Use(){ return &M::clear; }`). Put many instantiations in one sink file, then score every function in the compiled .obj against every unmatched function of that length. Tools: matched/scratch/stl_sink.py, stl_sinkfix.py, stl_gen.py, stl_tpl_*.cpp.
+- For `_Insert_n` with no EH frame, explicitly specialize the stock body without try/catch, with `__declspec(noinline)` `_Umove`/`_Ufill`. Do not use `_HAS_EXCEPTIONS 0` (`_Xlen` loses noreturn).
+- The allocate call shows the allocator: `push 0; push n; call; add esp,8` is std::allocator with a Mem_FreeOrRelease deallocate. `push n; mov ecx,esi; call` is GameAlloc with a noinline allocate. No call means plain GameAlloc.
+- A map key at node+0x10 means the pair is 8-aligned (the value holds an __int64 or double). `cmp si,[x]; sbb; sbb` is an inline wcscmp on a WString key.
+- macOS file names ignore case: generated names must differ by more than case.
