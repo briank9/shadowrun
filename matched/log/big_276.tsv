@@ -1,0 +1,3 @@
+00760c50	100.0	300	5	default	Pkt::Write thiscall on arg; head store before count sub in source
+007aff60	100.0	10	0	default	already matched
+007beca0	100.0	180	2	default	handle-array loop resolve -> thiscall Mask(this); base vf25 tail

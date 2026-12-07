@@ -1,0 +1,3 @@
+007e4ac0	100.0	120	1	default	base vf02 + Serialize vcalls
+008265e0	100.0	200	1	default	temp helper in dead arg slot (Tmp::Make) feeding base vf01; version-gated Serialize
+007cfb10	100.0	180	2	default	NetLock guard scope (EH frame) + Destroy + __stdcall Mem_FreeOrRelease
