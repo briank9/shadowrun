@@ -1,0 +1,3 @@
+00710050	100.0	120	1	default	WString local + thiscall on global, double const arg
+00715410	100.0	10	0	-	already matched (skipped)
+007605c0	100.0	900	22	default	loop index as const unsigned& k fixed lea base/index order; stream skip as inline helpers

@@ -1,0 +1,3 @@
+007b16d0	100.0	300	3	default	handle Release template (006f9100); volatile pair fields give mov edx,[m]; cmp edx,eax
+0082fcd0	100.0	300	2	default	ctor; EH map gave members; trailing Init() throw() drops last state
+0088ce00	100.0	240	3	default	handle Resolve mid order; float != 0.0f literal (extern const float went via double)
