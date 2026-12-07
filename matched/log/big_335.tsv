@@ -1,0 +1,3 @@
+005b1360	100.0	41	1	default	virtual dtor, empty body; members from EH map (+0x74 strpair, +0xa0 vector inline dtor, +0xb0 list)
+005f8760	100.0	46	2	/O2 /Gy /EHsc /arch:SSE2 /MD	is the AIBlackboard virtual dtor: free bucket chains + vector.clear(), real <vector> with GameAlloc
+005f99e0	100.0	12	1	default	double local r (1000.0 or formula) returned as (float)r keeps the movsd/fld/fstp round trip

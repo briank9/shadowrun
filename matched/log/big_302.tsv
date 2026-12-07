@@ -1,0 +1,3 @@
+00454bd0	100.0	0	0	-	already matched (read-only), skipped
+00473020	100.0	120	1	/O2 /Gy /EHsc /arch:SSE2 /MD	ctor: strnlen+heap copy(throw bad_alloc)+strlwr, hash cdecl
+00481030	100.0	150	1	/O2 /Gy /EHsc /arch:SSE2 /MD	std::list<unsigned,GameAlloc> drain: Resolve(front) "pre" order, pop_front, vf 0x1c
