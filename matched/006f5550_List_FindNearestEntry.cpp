@@ -1,3 +1,4 @@
+// STATUS: 84.5% only register naming differs (v ebx/target edi/bestDiff ebp in the original vs edi/ebp/ebx ours); ~45 shapes tried (decl orders, helpers, by-value Res, LTCG)
 #include <stdlib.h>
 #pragma intrinsic(abs)
 // Picks the entry (w,h) of one of two vectors whose area is nearest to w*h.
@@ -9,6 +10,7 @@ struct ResVec {
   Res* end;
   unsigned int size() const;                 // 0x434700 (out of line)
   unsigned int isize() const { return first == 0 ? 0 : last - first; }
+  Res& operator[](unsigned int i) { return first[i]; }
   bool empty() const { return isize() == 0; }
 };
 
@@ -30,9 +32,8 @@ Res* Obj::FindNearest(int w, int h, bool useA) {
     int bestDiff = 0x7fffffff;
     int target = w * h;
     unsigned int n = v->size();
-    Res* p = v->first;
-    for (; i < n; ++i, ++p) {
-      int d = abs(p->h * p->w - target);
+    for (; i < n; ++i) {
+      int d = abs((*v)[i].h * (*v)[i].w - target);
       if (d < bestDiff) {
         best = i;
         bestDiff = d;

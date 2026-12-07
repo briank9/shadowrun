@@ -1,3 +1,4 @@
+// STATUS: 47.9% structure right (word loop, 4 explicit byte steps, shared zero exit); n lands in esi not eax, step 3 pointer increments folded into [p+1], sign tail gives setge
 // FUNCTION: 00636b90
 int Mem_CompareBytesN(const unsigned char* a, const unsigned char* b, unsigned int n)
 {

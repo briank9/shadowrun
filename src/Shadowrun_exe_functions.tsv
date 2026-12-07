@@ -14466,7 +14466,7 @@ address	name	size	file
 00734c50	Obj_IsLastEntryCurrent	112	Shadowrun_exe_0028.c
 00734cc0	Class_InvokeLastItem	138	Shadowrun_exe_0028.c
 00734d50	Ui_NotifyIfCurrentMatches	74	Shadowrun_exe_0028.c
-00734da0	sr::XUIHudManager::vf02	142	Shadowrun_exe_0028.c
+00734da0	sr::XUIHudManager::vf02	145	Shadowrun_exe_0028.c
 00734e70	Class_ReleaseBufferAt0x4	46	Shadowrun_exe_0028.c
 00734ee0	w_memmove_s	48	Shadowrun_exe_0028.c
 00734f70	Obj_FreeAndClearThree7	46	Shadowrun_exe_0028.c

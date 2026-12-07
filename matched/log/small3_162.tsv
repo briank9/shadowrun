@@ -1,0 +1,20 @@
+00883590	100.0	0	0	-	already matched
+008a5b80	100.0	8	1	default	Struct24_FillRange: six-dword struct copy loop, plain pointer loop
+008b9da0	100.0	20	2	default	Obj_GetChildValue: thiscall, early-return null checks (if (c==0) return 0; ...) match, nested if did not
+008b9dd0	100.0	10	1	default	Getter_LookupMapValueByHandle: same shape as 008b9da0 with map at +0x128
+008c0520	100.0	15	1	default	Stack_TopValueAboveThreshold: x87 float virtual call (slot 14) compare, matched first try
+008efa50	100.0	25	2	default	sr::srPortal::vf26: thiscall with one unused int param (ret 4), __debugbreak falls through to the field check
+00a3ecf0	41.7	40	6	default	Class_ReleaseTlsBlock: mask (and esi,0x3fffffff) must sit between TlsGetValue arg push and call; ours puts it after
+00a3ed20	100.0	0	0	-	already matched
+00a59130	100.0	0	0	-	already matched
+00a59160	100.0	0	0	-	already matched
+00a5fe80	39.6	25	3	default	Arena_FreeIndexed: same mask-placement problem as 00a3ecf0 (shl 5)
+00ab5eb0	56.2	30	4	default	Buffer_SetCountReserve: original branches where ours gets cmovge for newCap = n; goto variant still cmov
+00ac3fc0	100.0	20	2	default	Vec_PushBackDword: needs a local Vec* v = &vec; for the register choice
+00b3d2b0	100.0	40	5	default	FUN_00b3d2b0: 16-int local with __declspec(align(16)), thiscall pair with ebp frame
+00b42020	100.0	20	2	default	Thunk_ProcessAndCopy: 12-int local with __declspec(align(16)), same ebp frame shape
+00b4c100	0.0	30	4	default	Bounds_ResetMinMax: original keeps this in eax and zero in ecx; /O1 /Gy did not change it
+00b59ec0	100.0	10	1	default	Obj_ForEachCallVtable8: reverse loop over children calling virtual slot 2
+00b59ef0	100.0	5	1	default	Obj_NotifyChildrenReverse: same as 00b59ec0 with slot 3
+00b81191	24.5	30	3	default	Xui_LinkNodesIfValid: stdcall, original pushes global and params from memory, error return laid out differently
+00b5dea0	56.2	15	1	default	Vec_SetSize: same cmov problem as 00ab5eb0 (push 0x10 instead of 0x40)

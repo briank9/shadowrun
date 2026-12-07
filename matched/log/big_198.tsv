@@ -1,0 +1,3 @@
+00617a20	100.0	120	1	default	Havok group filter isCollisionEnabled(rayInput, body, container, key), copied neighbour 00617990
+006180a0	100.0	300	1	default	MeshShape::~MeshShape: hkStorageMeshShape base (MI, 2 vptrs) + hkArray<int> member at 0x70
+00636b90	47.9	1500	24	default (+ltcg tried)	out-of-line memcmp (31 callers); regalloc n esi vs eax, step-3 ptr folding, sign tail setge; loops never unrolled by cl

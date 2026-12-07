@@ -1,4 +1,4 @@
-// STATUS: NN.N% draft
+// STATUS: 81.2% local pointer store is scheduled before the vtable fetch; original stores it after (slot 0x70 load first)
 #define S8(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3(); \
     virtual void a##4(); virtual void a##5(); virtual void a##6(); virtual void a##7();
 #define S4(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();

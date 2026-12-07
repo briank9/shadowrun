@@ -1,0 +1,20 @@
+005013a0	100.0	15	1	default	Dtor_SharedStrAssignTwo: thiscall member at +0x144, first try
+00505a60	100.0	0	0	default	already matched
+00532010	100.0	20	1	default	DirectX::Rasterizer::vf28: stdcall virtual call through slot 0x148, 5 stack args
+00532640	100.0	20	1	default	Dtor_FreeMemberAndSelf: returns this; byte stack arg
+00535680	100.0	20	1	default	DirectX::Rasterizer::vf56: int* arg, slot 0x98
+005c83b0	100.0	0	0	default	already matched
+005cfdd0	100.0	25	1	default	Timer_ElapsedSinceMark: double member, x87 return, first try
+005d8d40	97.9	60	4	default	Wstr_CompareFixed16: base register of the table read is ecx in ours, edx in original (operand order); 4 variants tried
+005f6500	100.0	20	1	default	gaia::AIStimulus::vf03: float arg, comiss/comisd compares
+006033c1	0.0	0	0	skipped	Catch_All funclet, skipped without trying
+00610042	4.7	40	1	default	PixelStorm::ColorFunction::vf0B: original has an EH frame, /GS cookie and a state slot; not reproduced
+0061a750	100.0	0	0	default	already matched
+0061a820	100.0	0	0	default	already matched
+00636b40	22.9	60	4	default	Table_InitStride0x4C8: compiler turns the constant-trip loop into a count-down loop; for+ptr, while, /O1 (18.8) tried
+0063fe30	100.0	25	2	default	TransferAuthorityRequestMessage::ctor_dtor: needs return this (original keeps this in eax)
+0063ff50	68.8	40	2	default	Netlib::Message::ProcessMessageType: this and param swapped between esi and edi
+00652bb0	100.0	15	1	default	ThreeSubHost::Reset_ThreeSubobjects: first try
+0066ae40	97.9	60	3	default	Netlib::MessagePipe::vf00: ternary string select gets closest; pcVar layout still differs
+00670c00	89.6	30	2	default	Buffer_ClearAndZero: original interleaves the +4/+8 stores between call-arg pushes
+006743d0	100.0	30	2	default	w_RegDeleteValueA: branch layout needs the non-zero path as the first if body

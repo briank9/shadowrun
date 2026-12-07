@@ -1,0 +1,20 @@
+0067cb20	100.0	72	3	default	vf03 = member: null check, base copy of field, this->Base::~Base() qualified (non-virtual), Mem_FreeOrRelease, free(this)
+0067fb20	100.0	21	1	default	thiscall, 2 dead stack args (ret 8): sentinel from callee 0x67e1f0, flag at +0x149, returns *this
+006ac210	100.0	14	1	default	stdcall 3 args: Find(a,b) stdcall, then thiscall Insert(a,c) on the result, returns it
+006b5990	100.0	15	1	default	thiscall vf0F(int): alloc comp (cdecl 1 arg), member UpdateFromBakedModule(this,p), global rebuilder call, returns comp
+006c7e10	100.0	53	4	default	thiscall with 4 stack args (ret 0x10), ecx passed through to base ProjectionRenderer::vf0F; zeroes float +0x10,+0x18,+0x14 in that order
+006d57a0	100.0	8	1	default	sister of 006c7e10: zeroes +0x10,+0x14,+0x18 (other store order)
+006db2a0	100.0	23	2	default	ctor(int) : base(int) thiscall, then 7 zeroed pointers +0x48..+0x60, vptr store last; base shares vptr (virtual f0 in base)
+006ea940	100.0	9	1	default	sister of 006db2a0 (fields +0x60..+0x78)
+0068fca0	100.0	27	2	default	virtual slot 14 call with 10-byte struct by value (pack 2) + this; global handler pointer
+00732890	100.0	22	2	default	if-body is the fall-through (!= 0 branch first); virtual slot 4 call (p, flag, 0)
+007340c0	100.0	42	5	default	bool: early returns on null/query, 'if (x != 0) return false; return true;' form gives sete al
+007645d0	81.2	73	8	default	base call, virtual slot 64 Get, local=field then virtual slot 28 Put(&local): store ordering differs (orig fetches vtable before the store); tried typed ptr, volatile, comma, helper
+00867510	29.2	46	10	default	2 helpers on param (thiscall 0 args, and 4 args); esi/edi swapped vs original, local-order and pointer-indirection tweaks did not fix it
+006868f0	100.0	0	0	-	already matched
+00688ff0	100.0	0	0	-	already matched
+00714bd0	100.0	0	0	-	already matched
+00802610	100.0	0	0	-	already matched
+00810990	100.0	0	0	-	already matched
+0081d070	100.0	0	0	-	already matched
+0081e4e0	100.0	0	0	-	already matched

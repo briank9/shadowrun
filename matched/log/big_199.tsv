@@ -1,0 +1,3 @@
+0065a360	100.0	420	3	default	list find: for(*out=first; *out!=End(); *out=next) gives the rotated loop + separate early epilogue
+00673800	100.0	0	0	-	already matched (STATUS: MATCH), skipped
+00675070	100.0	240	1	default	virtual dtor: inline Unacquire() of both DI devices, Release mouse then keyboard, out-of-line base dtor (EH state 0)

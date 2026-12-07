@@ -1,0 +1,3 @@
+006da360	100.0	57	1	/O2 /Gy /EHsc /arch:SSE2 /MD	ctor: base(int) + real STL list<int,GameAlloc> member + zeroed fields
+006f5550	84.5	341	45	default (also /MD real vector, ltcg)	register rotation only: v/target/bestDiff; size() is out-of-line 0x434700
+00734da0	100.0	136	14	default	serialize; first call is a base-class thiscall member (callee 0x46df80 reads this+8), real size 145
