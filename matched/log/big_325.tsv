@@ -1,0 +1,3 @@
+005822c0	100.0	37	1	default	actually gaia::gaiaThread dtor; EH map: +0x24 member (dtor 5822a0) + inline TriggeredThread base
+005ab0a0	100.0	9	1	default	same shape as 0050c450 (handle +0x60, base dtor 5b2260)
+005af260	100.0	12	1	default	serialize vf02 shape from 0050c670

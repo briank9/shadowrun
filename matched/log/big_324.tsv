@@ -1,0 +1,3 @@
+00488470	100.0	22	2	default	unsigned->float via x87 fild; single float result var gives movss+fld returns
+004984e0	100.0	77	9	default	volatile flags field + volatile read for the compare; item copied to a local before the call
+0050c450	100.0	33	1	default	virtual dtor + handle-table ResolveH2 (mid order) template from 0051c8d0

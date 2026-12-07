@@ -1,0 +1,3 @@
+006559e0	100.0	150	1	/O2 /Gy /EHsc /arch:SSE2	NetLock guard (copied from 006556c0) + list walk
+0065d3a0	100.0	240	2	/O2 /Gy /EHsc /arch:SSE2	inline Read32(unsigned& r) with lo=hi=0 declared first; u64 from two dwords >> (pos&7)
+006dd830	100.0	120	1	/O2 /Gy /EHsc /arch:SSE2	serialize: count copied to local (lands in dead arg slot) + two Write loops; real size 156 (TSV 153)

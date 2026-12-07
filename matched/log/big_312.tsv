@@ -1,0 +1,3 @@
+0048a9b0	100.0	300	2	default	ctor: bitfield hdr member struct inline ctor, CSLock member + CSLock[16] (eh vector ctor)
+004a7ab0	100.0	700	9	/Od /arch:SSE2	/Od switch of Math_Lerp blends; /Od stack slot order depends on local NAMES (fBase/fTo/fFrom), not decl order
+004a7bf0	100.0	30	1	/Od /arch:SSE2	twin of 004a7ab0 (slot 0x68, base vf1A)

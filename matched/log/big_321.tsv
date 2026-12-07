@@ -1,0 +1,3 @@
+008bfdc0	100.0	240	2	default	handle Resolve via Hnd::Get wrapper (field store before load) + local Item* in loop
+008d1430	100.0	300	2	default	inline HRef::Set(p){if(p)h=p->h;else h=0;} keeps null checks after deref; Resolve on const unsigned& r->h38
+00900230	100.0	240	2	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL vector<Entry*>::erase (_SECURE_SCL 0, memmove_s); explicit ~Entry()+Mem_FreeOrRelease (no delete null check)

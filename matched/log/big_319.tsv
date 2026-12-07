@@ -1,0 +1,3 @@
+0079e760	100.0	0	0	-	already matched (skipped)
+0075c300	100.0	900	16	default	CacheIter loop (template 0078e6a0); key push belongs to 0x4e9f90 not the vcall; a,d are bool (byte) params -> b,c kept in ebx/edi; TSV size 152 real 158
+007a6980	100.0	260	13	default	flags repeated inline ((a&1) not locals); outer if(a&&b&&(a&1)!=(b&1)){...return true;} return false
