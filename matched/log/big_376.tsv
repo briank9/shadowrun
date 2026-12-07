@@ -1,0 +1,3 @@
+00755000	100.0	32	1	default	base vf59 + WString(lit) + Hnd + Global()->Cull(0x59,&h,&s)
+0077e0e0	100.0	155	2	default	handle Resolve (pre order) + union{uchar;int} slot id kept in edi
+007a8b80	100.0	38	2	/O2 /Gy /EHsc /arch:SSE2 /MD	std::map<unsigned,T20>::operator[] (template 004e29b0); T ctor sets y before x

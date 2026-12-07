@@ -1,0 +1,3 @@
+007e3ad0	100.0	11	1	default	base vf02 + 7 stream vcalls (slot 7) when ver<=0
+007e6d40	100.0	33	1	default	virtual dtor: body releases raw ptr +0x3f0; members Buf+0x360, ~PoisonBlock +0x368/+0x3f8 (from unwind map)
+008293d0	100.0	10	1	default	base vf02 + stream vcalls + 3 cdecl (s,&field) helpers when ver<=0
