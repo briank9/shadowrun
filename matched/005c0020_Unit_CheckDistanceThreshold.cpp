@@ -1,7 +1,8 @@
-// STATUS: wip
+// STATUS: 74.0% (scored vs the REAL 223 bytes 5c0020-5c00fe; the TSV splits it at 005c0073 / Range_CheckOutside, a bogus entry) pos loads scheduled before dest.x in ours; regs differ in the sub block
 struct Vec3 {
   float x, y, z;
   Vec3() {}
+  Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
   Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
   Vec3 operator-(const Vec3& o) const { Vec3 r; r.x = x - o.x; r.y = y - o.y; r.z = z - o.z; return r; }
   float LengthSq() const { return y * y + x * x + z * z; }

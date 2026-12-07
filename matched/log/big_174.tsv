@@ -1,0 +1,3 @@
+005c9ae0	100.0	8	1	default	CacheIter walk (align(8) local) copied from 0078e730
+00630f40	100.0	41	1	default	implicit dtor, members from EH unwind map, C[4] via eh vector dtor iterator
+005c0073	74.0	322	27	default	BOGUS TSV ENTRY: mid-function tail of 005c0020 (Unit_CheckDistanceThreshold, real size 223, no ret before 5c00fc); matched as matched/005c0020_Unit_CheckDistanceThreshold.cpp, 74% vs full 223 bytes (score via matched/scratch/big_174_full.py <file> 5c0020 223); fix TSV: 005c0020 size 223, drop 005c0073

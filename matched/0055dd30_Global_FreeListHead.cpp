@@ -1,4 +1,5 @@
-// STATUS: wip
+// STATUS: 46.4% only diff: original loads the capacity global into eax before 'cmp eax,ebx' (ours cmp [mem],ebx), rest identical shifted by 1 byte
+// Globals 0x1279ad0..0x1279ae4: map* (VS2005 std::map, node 0x22 bytes), count, x, buf, cap.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <map>
@@ -38,21 +39,20 @@ typedef std::map<int, T, std::less<int>, GameAlloc<std::pair<const int, T> > > M
 
 
 extern M* g_map;
-extern int g_count;
-extern int g_adc;
-struct Buf {
-  void* p; int cap;
-  void Free() { int c = cap; if (c > 0) { Mem_FreeOrRelease(p, DAT_011e86d8); p = 0; cap = 0; } }
+struct Arr {
+  int size; int x; void* buf; int cap;
+  void Clear() {
+    if (size > 0) size = 0;
+    if (cap > 0) { Mem_FreeOrRelease(buf, DAT_011e86d8); buf = 0; cap = 0; }
+    x = 0;
+  }
 };
-extern Buf g_buf;
-
+extern Arr g_arr;
 template<class X> inline void Delete(X* p) { if (p) { p->~X(); Mem_FreeOrRelease(p, DAT_011e86d8); } }
 
 // FUNCTION: 0055dd30
 void Global_FreeListHead() {
-  if (g_count > 0) g_count = 0;
-  g_buf.Free();
-  g_adc = 0;
+  g_arr.Clear();
   Delete(g_map);
   g_map = 0;
 }

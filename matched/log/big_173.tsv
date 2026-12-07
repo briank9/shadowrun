@@ -1,0 +1,3 @@
+00572e00	100.0	7	1	default	Elemental vf02 stream-save template (copied 00575a20)
+005b6a10	100.0	38	1	/MD (real STL)	std::list clear + push_back over vector<WString>, real <list>/<vector>
+0055dd30	46.4	640	30	/MD (real STL)	delete std::map* + buf/cap free; one insn differs: cap loaded to eax then cmp eax,ebx (ours cmp [mem],ebx) -> 1-byte shift tanks score; tried struct/inline/volatile/loop shapes, ltcg attempt timed out

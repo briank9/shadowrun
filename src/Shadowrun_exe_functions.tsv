@@ -8950,8 +8950,7 @@ address	name	size	file
 005bfb10	Handle_ResolveValid	89	Shadowrun_exe_0017.c
 005bfb70	gaia::MoverAI::vf02	963	Shadowrun_exe_0017.c
 005bff40	gaia::MoverAI::vf7D	216	Shadowrun_exe_0017.c
-005c0020	Unit_CheckDistanceThreshold	83	Shadowrun_exe_0017.c
-005c0073	Range_CheckOutside	140	Shadowrun_exe_0017.c
+005c0020	Unit_CheckDistanceThreshold	223	Shadowrun_exe_0017.c
 005c0100	IK_ComputeAngleWeight	791	Shadowrun_exe_0017.c
 005c0470	Entity_CountNearbyWithin	333	Shadowrun_exe_0017.c
 005c05c0	Obj_CountNearbyInRadius	484	Shadowrun_exe_0017.c
