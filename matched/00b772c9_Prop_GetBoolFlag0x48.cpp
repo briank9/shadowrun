@@ -1,5 +1,5 @@
-// STATUS: 0 (try)
-// FLAGS: /O2 /Oy- /Gy
+// STATUS: MATCH
+// FLAGS: /O1 /Oy- /Gy
 void __stdcall Resource_GetByHandle(int h, int* out);
 void __stdcall Variant_SetTypeInt(int v, int x);
 

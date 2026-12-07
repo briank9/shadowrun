@@ -1,3 +1,6 @@
+// STATUS: MATCH
+// Returns the next free UserIndex slot of the moniker into *out (explicit out pointer: the possible aliasing
+// keeps the base vptr store 0xf0afd4 that a by-value/RVO return drops).
 extern char NameBase_vftable;
 extern char UserIndex_vftable;
 
@@ -5,18 +8,17 @@ struct Name { char c[0x40]; };
 struct NameBase {
   void* vptr;
   Name name;
-  NameBase() { vptr = &NameBase_vftable; }
-  NameBase(const NameBase& o) { vptr = &NameBase_vftable; name = o.name; }
+  void CopyFrom(const NameBase& o) { vptr = &NameBase_vftable; name = o.name; }
 };
 struct IdxBase { unsigned idx; };
 struct Entry : NameBase, IdxBase {};
 
 struct UserIndex : NameBase {
   unsigned idx;
-  UserIndex() { idx = 0x80000000; name.c[0] = 0; vptr = &UserIndex_vftable; }
-  UserIndex(unsigned i, const NameBase& n) {
-    name = n.name;
-    idx = i;
+  void InitEmpty() { idx = 0x80000000; name.c[0] = 0; vptr = &UserIndex_vftable; }
+  void Init(const IdxBase* i, const NameBase& n) {
+    idx = i->idx;
+    CopyFrom(n);
     vptr = &UserIndex_vftable;
   }
 };
@@ -27,20 +29,23 @@ struct Moniker {
   char pad_cc[0x2ac - 0xcc];
   Entry cur;
   bool Check(Entry* e);
-  UserIndex Next();
+  UserIndex* Next(UserIndex* out);
 };
 
 // FUNCTION: 0065b610
-UserIndex Moniker::Next()
+UserIndex* Moniker::Next(UserIndex* out)
 {
   if (count < 0x20) {
     Entry* e = &cur;
     for (;;) {
-      if (cur.idx != 0x80000000 && !Check(e))
-        return UserIndex(static_cast<IdxBase*>(e)->idx, *e);
+      if (cur.idx != 0x80000000 && !Check(e)) {
+        out->Init(e, *e);
+        return out;
+      }
       e->idx = (e->idx + 1) & 0x1f;
       e->name.c[0] = 0;
     }
   }
-  return UserIndex();
+  out->InitEmpty();
+  return out;
 }

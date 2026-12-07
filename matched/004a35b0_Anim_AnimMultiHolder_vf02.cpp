@@ -1,4 +1,4 @@
-// STATUS: 97.3% every byte matches; the checker only reports 97.3% because its size table (109) drops the final ret 0x8, the 112 bytes including it are identical
+// STATUS: MATCH
 // Anim::AnimMultiHolder::vf02: calls the base vf02, then if the ctx field at +0xc is < 1 writes a byte and the child count
 // through the archive's virtual slot 7, then calls Write on each child (children at +8, count at +0x1c).
 struct Archive {

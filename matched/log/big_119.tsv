@@ -1,0 +1,3 @@
+006c2c90	100.0	26	3	default	handle-table loop, r = r && o->Check()
+0072d530	100.0	26	1	default	copy of sister 0069bfb0 (type 3, offsets 0x258/0x298)
+00732670	100.0	20	1	default	*this = Color(4 floats from argb bytes * (1.0/255.0)); return *this

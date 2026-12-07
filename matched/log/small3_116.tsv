@@ -1,0 +1,20 @@
+0098a0c0	100.0	32	4	/O1 /Gy	_controlfp_s(0,0x10000,0x30000) + _invoke_watson(0 x5) cdecl; needs /O1 (default /O2 gave 23%: pushes immediate zeros)
+00a502a0	100.0	15	2	default (/O2)	if(c!=0x19) return table; return inner->Get() (tail jmp); the 0x19 body is out of line
+00ac23d0	94.7	42	7	default (/O2)	thiscall, out ptr stack arg; null path matches, non-null path loads out into edx instead of eax; tried local ptr, value temp, O1 (42%)
+00b2a8e0	10.9	47	6	/O2 /Gy (no /arch:SSE2: x87 fsub)	x87 body right; original takes a from stack and out in eax, b in ecx: no plain cl signature found (static 3-reg and cdecl both fail)
+00b7b7b4	31.6	28	3	/O1 /Oy- /Gy	stdcall wrapper; helper 0xb74a8f takes &local in eax + value pushed, ret-cleaned; static helper gives ecx/eax swap, not matched
+00b80808	57.9	33	8	/O2 /Gy	stdcall(byte). Original cmp byte [esp+4],-1 in memory; ours loads al. Literal-address globals score lower than extern symbols (39.5 vs 57.9)
+00b80b61	22.5	43	6	/O2 /Gy	stdcall(key); lookup 0xb80311 is stdcall (table pushed first = 2nd param). Ours loads args into regs, original pushes memory directly
+00b80c4e	10.0	22	4	/O2 /Gy	same lookup pattern as 00b80b61 (22%); error-first if/else did not change it
+00b80ccd	10.0	23	2	/O2 /Gy	same as 00b80c4e, not improved
+00b8103f	27.9	22	4	/O2 /Gy	stdcall lookup (key,global) then o->Unlink(0) thiscall; ours reuses param slot for the 0 arg
+00408c90	0.0	21	3	/O2 /Gy	calls two opaque register-convention helpers (0x408bf0 with ecx=0x12, eax=this; 0x408c10 with eax=ptr); stubs with empty bodies get inlined away, so no calls survive
+00408cc0	0.0	0	0	-	same shape as 00408c90 (ecx=0x13, lea esi,[ecx-0xf]); helpers not reproduced, not attempted separately
+00b8353d	32.6	27	3	/O2 /Oy- /Gy	stdcall; helpers 0xb81065/0xb824c4 are plain stdcall (no add esp). Ours copies a into esi; original reads [ebp+8] memory
+00ba0a0c	71.1	18	3	/O2 /Gy	stdcall sum of 16-bit words until 0, &0x1f; original has extra movzx and two incs per word
+00baf433	42.5	17	2	/O2 /Gy	thiscall member StartOnce(float); the error path in original jumps to a shared epilogue (jmp to pop/ret), ours returns directly
+00bc44c0	100.0	9	1	/O2 /Gy	ThreadsafeDice::vf02: EnterCriticalSection(&cs); Roll() (thiscall); LeaveCriticalSection(&cs); return r. Imports via dllimport, cs at +0x5d4 (24 bytes)
+00bb3d8a	100.0	0	0	-	already matched (matched/00bb3d8a_png_set_PLTE.cpp, STATUS MATCH)
+00b88bef	0.0	0	0	-	not attempted: eax=this register convention into thiscall helpers 0xb8845d/0xb88478 with push 0x7e5 and 0xc; needs their real shapes
+00b894f4	0.0	0	0	-	not attempted: first call takes eax=&local plus a stack arg (register helper 0xb88930); skeleton would not match
+00b9a3ff	0.0	0	0	-	not attempted: callback literal 0xb9a07d pushed as argument to helper 0xb9a3b7 and a thiscall 0xb99ade; needs helper shapes

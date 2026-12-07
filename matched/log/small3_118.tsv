@@ -1,0 +1,20 @@
+005a4070	94.9	46	4	default	lea/push ecx vs original edx (register choice); callee stdcall(float*,float)
+005bdb30	97.4	45	6	default	virtual slot 0x90 call on global, tail jmp to Encounter::vf42; orig xor al,al vs our xor eax,eax
+005d0150	100.0	20	1	default	volatile HandleEntry copy, unused, handle&0xffff
+005f5f20	100.0	25	1	default	float __thiscall (a-c)/(b-c) with local copy of c
+005f60a0	100.0	30	1	default	virtual vf18 with virtual Notify(4,s) on owner->target at +0x184
+0063ae30	100.0	20	1	default	thiscall int, three-way and of byte/uint/int fields
+0063c2d0	100.0	40	3	default	scalar deleting dtor: vptr, member dtor at +8 (pad_4 before), delete if flag
+0063d1a0	100.0	40	3	default	thiscall: member Mon at +0x900; if (c!=0) tail-call GetAverage else field (if-body is fallthrough)
+0063d1d0	100.0	15	1	default	same shape as 0063d1a0 with +0x728 / +0x71c
+00653740	82.1	90	9	default	virtual bool; original cmp [x],al with xor al,al exit; ours folds zero
+0065e020	100.0	30	1	default	thiscall 3 args; save/restore field +0x14 around WriteBits member call
+00678470	100.0	35	1	default	virtual: release field +0x80 via stdcall vslot 2 (push obj; call [vt+8]), then tail base vf02
+00690068	0.0	10	0	default	shared tail: no prologue, ends with pop edi/pop esi without matching pushes (entered by jump from another function); not matchable standalone
+0069ee30	100.0	30	1	default	thiscall 1 byte arg passed by address to cdecl NetworkAddress_Create(this+0x98,&p); then member ctor_dtor(addr) on +0xbac
+00712b60	66.7	40	5	default	cdecl 4 args (4,2,0,4) after optional member Stop on global; original keeps 4 in eax (mov eax,4; push eax twice); MemTag last arg was worse
+00724880	51.3	45	4	default	thiscall returns this; zero reg eax vs our ecx (register choice unresolved)
+00736e90	38.5	40	1	default	value kept in esi (push esi) in original; ours in ecx; not resolved
+00736ec0	38.5	35	2	default	same shape as 00736e90 (offset 0x20); value kept in esi in original, ours in ecx
+00736ef0	38.5	30	1	default	same family as 00736e90 (offset 0x24)
+00745090	15.4	40	2	default	thiscall fwd of this+0x90 to a stdcall helper; original has extra push ecx local=0 and push esi before call, frame not understood

@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
@@ -25,7 +25,6 @@ static __declspec(noinline) void _XuiMessageExtra(XUIMessage* pMsg, void* pData,
     pMsg->cbData = cbData;
 }
 
-extern const float g_fDefault;
 
 struct XUIData {
     int f0;
@@ -44,7 +43,7 @@ static __declspec(noinline) void __stdcall Ctor_SetVec3(XUIMessage* pMsg, XUIDat
     pData->f0 = a0;
     pData->f4 = a4;
     pData->f8 = a8;
-    pData->f10 = g_fDefault;
+    pData->f10 = -1.0f;
 }
 
 int __stdcall Resource_InvokeChainForHandle(int h, XUIMessage* m);

@@ -1,18 +1,17 @@
-// STATUS: 91.3% vf0E: the indirect call goes through eax (original loads the vtable slot into edx); fails to get the edx register
-typedef float (__thiscall *VF)(void* self);
-
+// STATUS: MATCH
 struct AnimState {
-  void* vptr;
+  virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+  virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+  virtual void v08(); virtual void v09(); virtual void v0A(); virtual float v0B();
+  virtual void v0C(); virtual void v0D(); virtual void vf0E(int unused);
   char pad_4[0xa];
   unsigned char byte_0e;
   float field_10;
-  void vf0E(int unused);
 };
 
 // FUNCTION: 004a39d0
 void AnimState::vf0E(int unused) {
   if (byte_0e == 0) {
-    VF* vt = *(VF**)this;
-    field_10 = vt[0x2c / 4](this);
+    field_10 = v0B();
   }
 }

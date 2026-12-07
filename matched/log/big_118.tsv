@@ -1,0 +1,3 @@
+0065b610	100.0	900	12	default	Moniker next-slot into UserIndex* out; explicit out ptr keeps dead base vptr store
+00686850	100.0	120	2	default	new UserIdentifier (MemTag 0x38, ctor throw()) + null-checked base-class conversions
+0069bfb0	100.0	30	1	default	sister of 00686850 (type 2)

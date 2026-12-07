@@ -1,4 +1,5 @@
-void __stdcall Mem_FreeOrRelease(void*, void*);
+// STATUS: MATCH
+void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 extern void* g_heap;
 namespace sr {
 struct TableRef {
@@ -7,15 +8,14 @@ struct TableRef {
     ~TableRef() { ReleaseEntry(); }
 };
 
-struct TableRefPair { TableRef a; TableRef b; };
-
 struct MagicModel {
     char pad_4[0x104];
     virtual ~MagicModel();
 };
 
 struct TeleportModel : public MagicModel {
-    TableRefPair refs_108;
+    TableRef ref_108;
+    TableRef ref_10c;
     char pad_110[0x164 - 0x110];
     void* buf_164;
     virtual ~TeleportModel();

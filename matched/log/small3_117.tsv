@@ -1,0 +1,20 @@
+00429950	100.0	56	1	default	static Class_Reset with a caller in same file gives eax = self (register convention); memset(r,0,0x14) + two stores; SetPtr noinline
+00429980	100.0	6	1	default	same pattern as 00429950 with tag 0x23 (copy of matched file)
+0042a540	100.0	8	1	default	thiscall member, 2 stack ptr args ret 8, bool via neg/sbb/neg
+00466d60	100.0	17	2	default	dllimport wcsncmp; bool via if(r!=0) return false; return true (return r==0 gave neg/sbb)
+0047f720	100.0	6	1	default	stdcall-looking member (ret 4, ecx unused); InterlockedDecrement dllimport
+004801d0	100.0	6	1	default	ctor: base Thread(int) call then vptr (virtual Run in both classes), base int pad[6]
+00488ab0	100.0	3	1	default	_itow_s dllimport(value,buf,0x21,10) after thiscall Reset(0x21)
+0048fb60	100.0	8	4	default	returns this (mov eax,ecx first); null path uses pointer q=(int*)p so it loads via xor reg; non-null branch first
+004973d0	100.0	4	1	default	derived ctor over File base (virtual), fields 0x34..0x40 with f30=-1 after vptr
+004a4690	46.2	26	7	/O2 /Oy- /Gy /EHsc /arch:SSE2	this spilled to [ebp-4] needs frame; volatile this-local gives the reloads but v loaded before spill (order differs)
+004cf490	100.0	15	1	default	virtual slot 40 (0xa0) via Handler struct with s0..s39 then Handle; member returns Handler*
+004e14b0	100.0	5	1	default	member returns this; Create() thiscall; InitializeCriticalSection dllimport on +0x10
+004ea9b0	59.0	27	5	default	thiscall member on struct: SetParamByIndex(idx, x, &v) via global ptr; xor expr order/ register alloc (eax vs edx for v, idx early load) not matched
+005121b0	100.0	4	1	default	cdecl 6-int forwarder with p5/p6 swapped
+0055fc70	92.3	15	4	default	stdcall 2-arg; null branch register choice (eax reuse) not reproduced
+00573130	66.7	34	6	default	vptr store placed after the zero stores by us; original has vptr right after base call (BufferedFile got the same order though)
+00575920	100.0	5	1	default	scalar deleting dtor: virtual ~Derived{} + static operator delete calling Mem_FreeOrRelease(p, DAT_011e86d8)
+005779d0	100.0	4	1	default	thiscall member forwards to base WriteSizeWord then virtual slot 7 ReadBlock(this+0x40,0x30)
+00585160	100.0	16	2	default	thiscall no-arg: load holder->p, refcount at -0x10 ; branch order (!=0 falls through to virtual Release(3) slot 1)
+0059986a	0.0	0	0	-	Catch_All funclet: cannot be matched standalone, skipped

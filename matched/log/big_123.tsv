@@ -1,0 +1,3 @@
+00981f10	100.0	90	2	default	stdcall Mem_FreeOrRelease, inline member dtors
+00985830	100.0	60	2	default	sendto wrapper; memset(&sa,0,16) not ={0} for the two movq zero stores
+00987340	100.0	150	2	default	real VS2005 std::deque with #define _SECURE_SCL 0; explicit Enter/LeaveCriticalSection (no RAII, no EH frame)
