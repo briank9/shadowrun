@@ -1,0 +1,3 @@
+006edd50	100.0	19	1	/O2 /Gy /EHsc /arch:SSE2 /MD	new ConstantCurve(g) factory, base ctor out of line
+006f5ae0	100.0	0	0	-	already matched (read-only), skipped
+006fed60	100.0	19	1	default	find light by name; WString != template from 005c7ab0

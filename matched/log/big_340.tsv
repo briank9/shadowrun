@@ -1,0 +1,3 @@
+008054c0	100.0	19	2	default	handle Resolve mid order; vcall via named local; float temp before byte store
+008ae510	100.0	28	1	default	dtor with 7 members of out-of-line-dtor type (EH map 6 states, members +0x18..+0x30)
+008b8b70	100.0	26	1	default	CacheIter loop (template 005c9a40), align(8) iterator; table size 154 short, real 157

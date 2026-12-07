@@ -1,0 +1,3 @@
+00761820	93.5	244	24	default (also tried no-SSE2, no-EH, /O1, ltcg)	register choice ecx vs eax for field_2c4 loads; structure/branch layout exact
+007dac40	100.0	132	9	/O2 /Gy /EHsc /arch:SSE2 /MD	free ptr vector + clear; vector<WString> erase hand-inlined with extern specializations of std::_Copy_opt/_Destroy_range (out of line)
+007dc8e0	100.0	60	1	default	virtual ~D() throw() {} with WString x2 + Buf x2 members (vptr recipe)

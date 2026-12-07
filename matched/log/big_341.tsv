@@ -1,0 +1,3 @@
+0097dc40	100.0	31	1	default	virtual setters on resolved target; float literal args to cdecl gave fld1/fldz+fstp naturally
+009807b0	100.0	16	1	default	inline Ser(stream,char*) read/write by mode, same shape as 00980a20
+00b1e1a0	89.0	900	~70	/O2 /Gy	Havok x87; 16-aligned 0x3070 query struct at esp+8 right; only reg choice around cdecl call + vcall differs (stmt-order brute force, pmf, int return, LTCG, flags tried)
