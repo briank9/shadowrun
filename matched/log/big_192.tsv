@@ -1,0 +1,3 @@
+004307d0	92.3	159	17	default	unchanged from earlier attempt; only eax/ecx choice + add esp placement for g_sc->f427780(g_gm->f2d0) differs; tried locals, accessor, inline member, volatile, types, if/else, LTCG
+00434200	100.0	31	3	default	single-exit int r=1 (r=0 in handled branch) gives mov edi,1 shared with *handled=1
+0043f2d0	100.0	10	1	default	local wchar_t* table[11], identical literals pooled into ecx/edx; assert + __debugbreak

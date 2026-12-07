@@ -1,0 +1,20 @@
+00bacf22	100.0	0	0	-	already matched
+00427340	100.0	0	0	-	already matched
+00433e60	100.0	0	0	-	already matched
+00437ff0	100.0	0	0	-	already matched
+00439c90	100.0	0	0	-	already matched
+004f7a30	100.0	0	0	-	already matched
+00b8d0dd	100.0	48	3	/O1 /Gy	flag at +0xbc; O1 folds the flag pointer, default O2 gave 22.9%
+00b951dd	100.0	20	1	/O1 /Oy- /Gy	thiscall member on this+4, float pair struct, ok?0:E_FAIL
+00b9e658	100.0	18	2	/O1 /Gy	default O2 25.5% (and [x],0 means O1)
+00ba0d5c	100.0	13	1	/O1 /Gy	stdcall void, global lock + global table ptr
+00ba1ca4	100.0	12	1	/O1 /Gy	thiscall ret4, Req struct with int* kind
+00bab019	100.0	15	1	/O1 /Gy	vtable slot2 via stdcall fn ptr, table at +0x4c
+00bb3182	100.0	18	2	/O1 /Oy- /Gy	stdcall ret16; callee param int (unsigned short callee gave no movzx)
+00bb980c	100.0	19	2	/O1 /Gy	struct of code-label fn ptrs (extern "C" labels, masked); default O2 gave 30%
+00bcd650	100.0	19	2	/O2 /Gy	stdcall; ternary -1:0 then +3 gives sbb/add form
+00bdb0f0	21.3	36	5	default	thiscall member FindStringKey; original keeps dflt in edi across the call, ours reloads it
+0043f3e0	100.0	13	1	default	thiscall void, global object ptr at 0x11b63d8, Registry_MarkEntryLocked stdcall
+00475550	100.0	10	1	default	cdecl void, globals, stdcall free helper
+004ad550	100.0	14	1	default	ctor: base thiscall at +0, vtable extern, returns this
+004ed250	37.5	32	4	default	thiscall ctor returns this; orig keeps &cs in edi (lea before stores), ours does not

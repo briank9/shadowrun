@@ -1,0 +1,20 @@
+005c0830	100.0	10	1	default	bool member, scan vector of Elem* for prio<=2
+005cea10	100.0	21	1	default	float member, sqrt of sq via double, return cached if valid
+0062fc20	100.0	40	3	default	thiscall member, loop calls ReadBit with counter decremented before call, then *buf=0
+006339a0	100.0	30	1	default	thiscall member, unused this and 3rd arg; cdecl helpers with merged add esp,0xc
+006372a0	100.0	45	3	default	thiscall returns this; a=this+4, b=a+0xc (reg order from derivation)
+00651250	100.0	25	1	default	thiscall returns this, member call at +0x20, allocator Free slot 0x10 with MemTag 0x49, unsigned char flag
+00661af0	100.0	25	2	default	thiscall void, memset(this+0x10,0,0xc80) cdecl, trailing a=0 before b=0
+00662500	100.0	15	1	default	sister of 00661af0 with flag at +8 and 0xc8 memset
+006635f0	100.0	35	2	default	thiscall returns int; EnterCriticalSection/Leave via dllimport stdcall, buf at +0xc, cs at +0x20c
+00675cc0	100.0	20	1	default	thiscall void(int,float,float), virtual slot 6 call on array element if nonnull
+006b15c0	100.0	20	1	default	virtual Release slot 0x10 on 8-byte entries, zero slots via int* walk
+006e1c70	100.0	0	0	default	already matched
+006edf70	100.0	0	0	default	already matched
+008000f0	100.0	0	0	default	already matched
+00800440	100.0	0	0	default	already matched
+005cfda0	100.0	30	2	default	bool thiscall(Target*), two member calls, if(b!=a) return false; return true (sete al form)
+00732580	100.0	40	1	default	ctor: base ctor call, byte/int zero stores, vptr extern, two float 1.0 stores, returns this
+006fb7b0	100.0	60	3	default	thiscall void(unsigned), CS enter/leave, push via __forceinline by-value wrapper (copy-to-local adds a frame slot)
+007522d0	100.0	25	1	default	thiscall void, base member call, bool flag, global Query object via extern, int store at +0x148
+007b0350	36.2	40	5	default	partial: original keeps zero return in a callee-saved reg across calls; compiler rematerialises it

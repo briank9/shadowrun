@@ -1,4 +1,4 @@
-// STATUS: 28.9% register/scheduling detail left (see diff), structure matches
+// STATUS: 80.3% code/structure identical; only register choice differs (original reloads h into eax each time, ours rotates ecx/edx; f6c block edx/ecx swapped). Tried: param rotation, inline wrappers, volatile, HXUIOBJ ptr, LTCG, flags
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

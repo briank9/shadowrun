@@ -1,0 +1,3 @@
+00464b20	100.0	0	0	-	already matched (skipped)
+004bc6f0	100.0	107	7	/O2 /Gy /EHsc /arch:SSE2	virtual dtor; member struct {AnimSlot[2]; int count} at +0x40; count=0 through a local pointer (SlotSet* ps=&set) gives the lea edi CSE; GS cookie appears by itself
+004c9430	100.0	51	2	/O2 /Gy /EHsc /arch:SSE2	String(const char*) ctor returning this; member RefBuf with out-of-line dtor and NO ctor, p=0 written in the ctor body (after state-0 store); dllimport strnlen/memcpy_s

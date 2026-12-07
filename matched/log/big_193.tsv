@@ -1,0 +1,3 @@
+0045a250	100.0	60	3	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL map<u64,int>::find inline + operator[]; returned Msg needs user copy ctor (else rep movsd copy)
+0045eb00	80.3	335	27	/O2 /Gy /EHsc /arch:SSE2	was 28.9; inline HasFocus(h){return XuiGetFocus()==h;} fixed esi reuse; remaining register rotation (eax vs ecx/edx) unresolved
+0044a280	100.0	0	0	-	already matched (skipped)

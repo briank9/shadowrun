@@ -1,0 +1,20 @@
+00823130	100.0	13	1	default	State_Obey::vf10 fwd arg to slot16 on +4c,+50
+00805d90	100.0	0	0	default	already matched
+00809a80	100.0	0	0	default	already matched
+00831be0	100.0	0	0	default	already matched
+00832b40	100.0	0	0	default	already matched
+00836e80	100.0	0	0	default	already matched
+0089a530	100.0	0	0	default	already matched
+0089aba0	100.0	0	0	default	already matched
+008c2d70	100.0	0	0	default	already matched
+00b7b785	100.0	0	0	default	already matched
+00848880	100.0	20	1	default	srSquad::vf55 pool check then tail slot85
+008bb610	83.0	62	7	/O2 /Gy /EHsc	Array_CopyBackward10 x87 qword copy, int from dest+diff+8; stuck on eax load order
+008cf600	100.0	15	2	default	Obj::SetField3BCFromNode; non-null path is the if-body
+008da4e0	100.0	18	1	default	VTV::vf57 base call then virtual slot77 if byte set
+008db430	76.6	34	5	default	Biped::vf74 float vec copy + float arg; store order of +2c8/+2cc differs
+00b3e410	100.0	18	1	/O2 /Gy /EHsc	thiscall CopyTo: dst->Quat2Matrix(m) then 4 float copies (x87)
+00b53230	100.0	14	1	default	thiscall(float,int,int): RegisterInListIfIdle then virtual slot20 on +a0
+00b74b10	25.0	32	4	/O2 /Gy /EHsc	Params::SetDefaultParams; original is O1-style (and [mem],0, mov eax,ecx) - O1 gave 19.1, no gain
+00b7b560	100.0	18	1	default	Xui_ShutdownSubsystems: stdcall helper, members, tail call
+009264ff	0.0	0	0	-	Catch_All funclet, skipped without trying

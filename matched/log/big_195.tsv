@@ -1,0 +1,3 @@
+004cd080	100.0	120	1	/O2 /Gy /EHsc /arch:SSE2 /MD	dtor: empty body, std::set member with GameAlloc (inline ~_Tree), out-of-line base dtor
+004e7200	95.9	900	31	default	handle-table max search; esi/edx swap on o/priority remains (tried ~30 shapes); real size 148 (TSV 142)
+005073e0	100.0	0	0	-	already matched (read-only), skipped

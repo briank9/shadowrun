@@ -1,0 +1,3 @@
+00b7f432	100.0	27	3	/O1 /Gy	memset intrinsic -> stosd x5; goto fail chain, fail block inside last if
+00b7f829	100.0	8	1	/O1 /Gy	global lock + table, first try
+00b8a6e2	100.0	9	1	/O1 /Oy- /Gy	bool compare via sub/neg/sbb/inc, tail-merged fallback calls
