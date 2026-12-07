@@ -1,0 +1,3 @@
+0073edc0	100.0	120	2	default	XUISingleBoolCommand post; copied 0073f2d0 template
+007618c0	97.8	600	19	default	only ecx/eax swap on the team2c4 load; tried types/accessors/order/ltcg
+0076aec0	100.0	240	5	default	key read into a local before the id tests, id tests spelled out (no helper)

@@ -1,0 +1,3 @@
+00890e00	100.0	20	1	default	match first try; aligned local Mat -> and esp,-16
+0089cbc0	100.0	32	2	default	helper Finder in its own {} scope so later locals reuse dead arg slots
+008e2d10	100.0	35	2	default	0070fe40 handle template; handle read placed between e.obj and e.tag stores

@@ -15,6 +15,6 @@
 008cf730	100.0	12	1	/O2 /Gy /EHsc (x87, no SSE2)	same as 008cf520 with flag at +0x9c, floats at +0x90
 008e2700	100.0	12	1	/O2 /Gy /EHsc /arch:SSE2 (default)	thiscall ptr arg; null -> handle thiscall ResolveObject at +0x60 then +0x90; second thiscall on +0x190
 008d6320	65.0	29	2	/O2 /Gy /EHsc /arch:SSE2 (default)	same as 007e5800 (vptr hoist problem); virtual dtor form gives vptr reset before the base call
-008fdd30	77.5	30	3	/O2 /Gy /EHsc (x87 float arg)	stdcall 4 args (ret 0x10) calling a 7-arg stdcall with float last; push order matches, load order does not
+008fdd30	100.0	30	3	-	already matched earlier (restored by orchestrator)
 009476a0	90.0	46	3	/O2 /Gy /EHsc /arch:SSE2 (default)	thiscall returns this; base call then vptr literal store, byte/word field stores; base call emitted with no REL32 reloc (call bytes differ)
 00a49ed0	100.0	46	1	/O2 /Gy /EHsc /arch:SSE2 (default)	stdcall(size,tag): Alloc_FreeSized(size+0x10,tag) then stores tag/size/magic; returns p+4

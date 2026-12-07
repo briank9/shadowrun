@@ -1,25 +1,22 @@
-// STATUS: 70.3% vptr store is emitted after the list_data load (original stores it first); call and tail jmp match
-// FUNCTION: 007f5b90
-void __stdcall Mem_FreeOrRelease(void* p, void* alloc);
-extern char g_sr_MaterialForce_vt;
+// STATUS: MATCH
 extern void* g_011e86d8;
+void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 
+struct Buf {
+    void* p;
+    ~Buf() { if (p != 0) Mem_FreeOrRelease(p, g_011e86d8); }
+};
 struct PoolBase {
-  void* vftable;
-  char pad_4[0x44];
-  void Pool_ReleaseSlotLocked();
+    virtual ~PoolBase() throw();
+    char pad_4[0x44];
 };
-
-struct MaterialForce {
-  PoolBase base;
-  void* list_data;
-  void ctor_dtor();
+namespace sr {
+struct MaterialForce : PoolBase {
+    virtual ~MaterialForce() throw();
+    Buf list_data;
 };
-
-void MaterialForce::ctor_dtor() {
-  base.vftable = (void*)&g_sr_MaterialForce_vt;
-  if (list_data != 0) {
-    Mem_FreeOrRelease(list_data, g_011e86d8);
-  }
-  base.Pool_ReleaseSlotLocked();
+}
+// FUNCTION: 007f5b90
+sr::MaterialForce::~MaterialForce() throw()
+{
 }

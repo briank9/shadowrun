@@ -1,10 +1,11 @@
-// STATUS: 97.3% the index is read with movzx+[ecx+4*eax] in the original; ours folds the zero-extension into lea
+// STATUS: MATCH
 // FUNCTION: 0093ff40
 struct Target {
   void Obj_SetFlag0x42a();
 };
 
 struct Slot {
+  unsigned h;
   Target* HandleTable_Lookup();
 };
 

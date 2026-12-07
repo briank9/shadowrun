@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // Allocates a 0x10-byte sr::XUISingleBoolCommand(type, flag, size) (throws bad_alloc on failure) and pushes it onto the
 // global command queue under its critical section.
 namespace std {
@@ -43,7 +44,7 @@ struct CommandQueue {
 };
 extern CommandQueue* g_commandQueue;   // 0x1953f58
 
-// FUNCTION: 0073f2d0
+// FUNCTION: 0073edc0
 void PostSingleBoolCommand(int type, bool flag, int size)
 {
   void* mem = Mem_AllocWithTlsHeap(0x10, DAT_011e86d8);

@@ -1,17 +1,21 @@
-// STATUS: 66.7% base ctor call matches; our vptr store (mov [esi],vtable) comes last, original stores it right after the base call before the two zero fields
+// STATUS: MATCH
 struct PrimBase {
-    virtual void Dummy();
+    virtual ~PrimBase();
     int pad_4[0x37];
     PrimBase(int p);
 };
+struct Buf {
+    void* p;
+    int n;
+    Buf() : p(0), n(0) {}
+};
 namespace Elemental {
 struct SortedPrimitive : public PrimBase {
-    virtual void Dummy();
-    int f_e0;
-    int f_e4;
+    virtual ~SortedPrimitive();
+    Buf buf;
     SortedPrimitive(int p);
 };
 }
 // FUNCTION: 00573130
-Elemental::SortedPrimitive::SortedPrimitive(int p) : PrimBase(p), f_e0(0), f_e4(0) {
+Elemental::SortedPrimitive::SortedPrimitive(int p) : PrimBase(p) {
 }

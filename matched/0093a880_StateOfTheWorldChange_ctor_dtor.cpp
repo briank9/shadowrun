@@ -1,21 +1,22 @@
-// STATUS: 70.3% same vptr-store ordering problem as MaterialForce (first store is sunk after the list load)
-// FUNCTION: 0093a880
-void __stdcall Mem_FreeOrRelease(void* p, void* alloc);
-extern char g_BipedResurrectionChange_vt;
-extern char g_StateOfTheWorldChange_vt;
+// STATUS: MATCH
 extern void* g_011e86d8;
+void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 
-struct StateOfTheWorldChange {
-  void* vftable;
-  char pad_4[8];
-  void* f_c;
-  void ctor_dtor();
+struct Buf {
+    void* p;
+    ~Buf() { if (p != 0) Mem_FreeOrRelease(p, g_011e86d8); }
 };
-
-void StateOfTheWorldChange::ctor_dtor() {
-  vftable = (void*)&g_BipedResurrectionChange_vt;
-  if (f_c != 0) {
-    Mem_FreeOrRelease(f_c, g_011e86d8);
-  }
-  vftable = (void*)&g_StateOfTheWorldChange_vt;
+namespace sr {
+struct BipedResurrectionChange {
+    virtual ~BipedResurrectionChange() throw() {}
+    char pad_4[8];
+};
+struct StateOfTheWorldChange : BipedResurrectionChange {
+    virtual ~StateOfTheWorldChange() throw();
+    Buf f_c;
+};
+}
+// FUNCTION: 0093a880
+sr::StateOfTheWorldChange::~StateOfTheWorldChange() throw()
+{
 }

@@ -1,4 +1,4 @@
-// STATUS: 0.0% not yet compiled
+// STATUS: 85.4% the four zero stores before memset: original interleaves two of them with the memset argument pushes (scheduling)
 extern "C" void* w_memset(void* dst, int c, unsigned n);
 
 struct ClearBuffer {

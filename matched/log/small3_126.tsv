@@ -1,0 +1,20 @@
+004299b0	22.0	40	4	/O2 defaults	Register-convention helper: original takes self in eax, p and v on stack; ours gets ecx/edx. Family of 8 (see 00429a00 etc.)
+00429a00	22.0	40	1	/O2 defaults	Same family as 004299b0 (eax self, tag 0x7d8), register convention not reproduced
+00429a30	22.0	40	1	/O2 defaults	Same family as 004299b0 (tag 0x7d9)
+00429a60	22.0	40	1	/O2 defaults	Same family as 004299b0 (tag 0x7dc)
+0042c2e0	22.0	40	1	/O2 defaults	Same family as 004299b0 (tag 0x7d3)
+0042e1b0	22.0	40	1	/O2 defaults	Same family as 004299b0 (tag 0x7db)
+00437fc0	22.0	40	1	/O2 defaults	Same family as 004299b0 (tag 0x7e3)
+0043b2b0	53.7	40	4	/O2 defaults	7-arg forwarder: arg order and byte-flag local not reproduced
+0043ef20	22.0	40	1	/O2 defaults	Same family as 004299b0 (tag 0x7ec)
+0045f2e9	0.0	0	0	-	Catch_All funclet, skipped without trying
+00467b30	100.0	40	3	/O2 defaults	swscanf_s wrapper: local const wchar_t* s = *src; then swscanf_s(s, fmt, &r->a, &r->b) == 2
+0046f7e0	100.0	40	1	/O2 defaults	Tree_InitSentinel: head = AllocNode(); isnil=1; self-links; count=0
+0046f810	100.0	40	1	/O2 defaults	List_InitSentinelA: same shape as 0046f7e0 with isnil at +0x15
+004720a0	100.0	40	1	/O2 defaults	Holder recursive destroy: while(n){nx=n->next; n->Destroy(); Mem_FreeOrRelease(n,g_heap); n=nx;}
+00475200	100.0	40	3	/O2 defaults	TLS check: if (e != 0) { if (e->Check(f)) return true; } return false;
+0048f260	100.0	40	1	/O2 defaults	swscanf_s of a 64-bit hex pair (struct of two long long)
+0048fb30	100.0	40	1	/O2 defaults	Netlib::DyconetConnectionIndex::vf00: field44 == 0x80000000 check and two Report_Fmt calls
+00494160	100.0	40	1	/O2 defaults	Obj::Init: zero 7 fields, a=v, tail=-1, return *this
+004ac400	9.8	40	4	/O1 /Oy- /Gy	Release handle: push ebp frame with this in a local not reproduced; /O2 folds it away
+004cdd30	100.0	40	2	/O2 defaults	Adept::SectorMap::vf29: virtual slots 39 and 40 called with args swapped

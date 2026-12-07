@@ -1,0 +1,19 @@
+00484e20	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	gen gbool: g = new T(0xff0000); return g != 0;
+00568ea0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	gen free 0 args (new T())
+00569250	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	gen newT2_gen.py, size/args substituted
+0057dbb0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	gen newT2_gen.py, size/args substituted
+006f6e90	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	gen free 0 args
+0085bfd0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	hand: new T(a,b,c) cdecl 3 fwd args; template for group
+0085c070	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	gen newT2_gen.py, size/args substituted
+0085c110	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	gen newT2_gen.py, size/args substituted
+0085c1b0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	gen newT2_gen.py, size/args substituted
+0085c250	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	gen newT2_gen.py, size/args substituted
+0085c2f0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	gen newT2_gen.py, size/args substituted
+0085c390	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	gen newT2_gen.py, size/args substituted
+0085c430	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	gen newT2_gen.py, size/args substituted
+0085c530	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	gen free 4 fwd args
+0085c5d0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	gen newT2_gen.py, size/args substituted
+0085c670	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	gen newT2_gen.py, size/args substituted
+00985b00	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	gen thiscall member 5 fwd args, ret 0x14
+00985ba0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	hand: thiscall 6 args, ctor(a0,a1,a2,a3,a3,a5) (a3 twice, a4 unused)
+00985c40	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	gen newT2_gen.py, size/args substituted

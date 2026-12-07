@@ -1,0 +1,3 @@
+00b9c7ee	100.0	35	5	/O1 /Oy- /Gy	thiscall; first arg via local int a = f20 gives mov eax,[esi+20] before leas
+00b9189f	100.0	6	1	/O1 /Oy- /Gy	thiscall, switch(f74) case1/case2 gives dec/je/dec/jne
+00bb1208	100.0	0	0	/O1 /Gy /Gz	already matched (png_crc_finish, existing file STATUS: MATCH), skipped
