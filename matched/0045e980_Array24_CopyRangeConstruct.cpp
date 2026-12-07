@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // VS2005 std::_Uninit_copy(first, last, dest, alloc&) for a 24-byte element {int, int, vector}
 inline void* operator new(unsigned int, void* p) { return p; }
 inline void operator delete(void*, void*) {}

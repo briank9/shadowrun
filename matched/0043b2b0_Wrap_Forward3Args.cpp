@@ -1,11 +1,20 @@
-// STATUS: 53.7% 7-argument forwarder: argument order and the byte-flag local (stored in the ecx slot, read back as a dword) are not reproduced yet
-// FUNCTION: 0043b2b0
-struct Flag { char c; };
-struct Obj {
-  void Wrap_Forward3Args(int a1, int a2, int a3);
+// STATUS: MATCH
+// Wrap_Forward3Args: VS2005 vector::_Ucopy -> stdext::unchecked_uninitialized_copy(first, last, dest, alval):
+// calls _Uninit_copy(first, last, dest, al, _Ptr_cat(first, dest), _Range_checked_iterator_tag()).
+struct Elem;
+struct _Nonscalar_ptr_iterator_tag {};
+struct _Range_checked_iterator_tag {};
+struct Alloc {};
+
+Elem* _Uninit_copy(Elem* f, Elem* l, Elem* d, Alloc& al, _Nonscalar_ptr_iterator_tag, _Range_checked_iterator_tag);
+inline _Nonscalar_ptr_iterator_tag _Ptr_cat(Elem*, Elem*) { _Nonscalar_ptr_iterator_tag c; return c; }
+
+struct Vec {
+  Alloc alval;
+  Elem* _Ucopy(Elem* f, Elem* l, Elem* p);
 };
-extern void __cdecl Target7(int a1, int a2, int a3, Obj* self, int a3b, Flag f, int g);
-void Obj::Wrap_Forward3Args(int a1, int a2, int a3) {
-  Flag f; f.c = 0;
-  Target7(a1, a2, a3, this, a3, f, 0);
+
+// FUNCTION: 0043b2b0
+Elem* Vec::_Ucopy(Elem* f, Elem* l, Elem* p) {
+  return _Uninit_copy(f, l, p, alval, _Ptr_cat(f, p), _Range_checked_iterator_tag());
 }

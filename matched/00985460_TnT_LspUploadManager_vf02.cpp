@@ -1,24 +1,28 @@
-// STATUS: 0%
+// STATUS: MATCH
 // FUNCTION: 00985460 ?vf02@LspUploadManager@TnT@@QAE_NHPBDG@Z
 namespace TnT {
-struct StrImport {
-    __declspec(dllimport) StrImport& operator=(const char* s);
+
+struct LspStr {
+    char buf[0x18];
+    __declspec(dllimport) LspStr& operator=(const char* s);
 };
+
 struct LspUploadManager {
     char pad_0[0x34];
-    StrImport name;
-    char pad_1[0xac - 0x34 - sizeof(StrImport)];
-    unsigned short port_ac;
-    char pad_2[0xb4 - 0xae];
+    LspStr s;
+    char pad_1[0x60];
+    unsigned short f_ac;
+    char pad_2[0x6];
     bool flag_b4;
-    bool vf02(int a, const char* s, unsigned short p);
+    bool vf02(int a, const char* name, unsigned short v);
 };
-}
 
-bool TnT::LspUploadManager::vf02(int a, const char* s, unsigned short p)
+bool LspUploadManager::vf02(int a, const char* name, unsigned short v)
 {
     flag_b4 = false;
-    name = s;
-    port_ac = p;
+    s = name;
+    f_ac = v;
     return true;
+}
+
 }

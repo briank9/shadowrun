@@ -1,3 +1,4 @@
+// STATUS: 57.2% structure/strcmp inline exact; this lives in edx (orig eax) and keys ptr loads before key.s, so this is reloaded each iteration
 #include <string.h>
 #pragma intrinsic(strcmp)
 
@@ -21,9 +22,11 @@ struct StrTable {
 // FUNCTION: 0096e2c0
 void* StrTable::FindByKey(const Str& key)
 {
-    for (int i = 0; i < count; i++) {
-        if (!StrDiffers(keys[i].s, key.s))
+    Str* p = keys;
+    for (int i = 0; i < count; ++i) {
+        if (!StrDiffers(p->s, key.s))
             return values[i];
+        ++p;
     }
     return 0;
 }

@@ -1,21 +1,23 @@
-// STATUS: 0%
+// STATUS: 23.8% max(this->f8, arg->f8) becomes cmov in ours; original uses a jle branch (edx = arg value, branch copies esi)
 // FUNCTION: 00ad1250
-struct Acc {
+struct Stats {
     char pad_0[8];
     int f8;
-    int fc;
+    int f0c;
     int f10;
     int f14;
-    void Accumulate(const Acc* src);
+    void Stats_Accumulate(const Stats* s);
 };
 
-void Acc::Accumulate(const Acc* src)
+void Stats::Stats_Accumulate(const Stats* s)
 {
-    int v = src->f8;
-    if (f8 > v)
-        v = f8;
-    f8 = v;
-    fc = fc + src->fc;
-    f10 = f10 + src->f10;
-    f14 = f14 + src->f14;
+    int m = s->f8;
+    int cur = f8;
+    if (cur > m) {
+        m = cur;
+    }
+    f8 = m;
+    f0c += s->f0c;
+    f10 += s->f10;
+    f14 += s->f14;
 }

@@ -1,5 +1,5 @@
-// FLAGS: /O2 /Gy /EHsc
-// STATUS: 9.5% x87 sqrt argument (passed in st0) has no C form: callee _CIsqrt gets no visible arg
+// FLAGS: /O2 /Oy- /Gy /EHsc
+// STATUS: 38.1% x87 sqrt: the sum is in st0 for the cdecl CRT _CIsqrt (no C form for the st0 argument); original keeps v[1]*v[1] on the stack and has an ebp frame
 float __cdecl _CIsqrt(void);
 
 // FUNCTION: 00ba2970

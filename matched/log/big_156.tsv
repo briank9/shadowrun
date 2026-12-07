@@ -1,0 +1,3 @@
+0045ec00	100.0	20	1	default	VS2005 _Uninit_fill_n, unsigned count (jbe)
+004604a0	100.0	0	0	-	already matched
+0047c770	100.0	40	1	default	operator= returning *this, volatile handle Resolve helper from 0049b050
