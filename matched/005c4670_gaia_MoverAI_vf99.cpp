@@ -1,14 +1,11 @@
-// STATUS: 80.0% same register swap as vf97 (original loads the field into ecx and the pointer into eax)
-namespace gaia {
+// STATUS: MATCH
+// gaia::MoverAI::vf97: return the handle at +0x230 (non-POD 4-byte handle: returned through the hidden pointer).
+struct Handle { int v; Handle(const Handle& o) : v(o.v) {} };
 struct MoverAI {
-    char pad_0[0x230];
-    int field_230;
-    void vf99(int *out);
+  char pad_0[0x230];
+  Handle m_target;                                     // +0x230
+  Handle GetTarget() const;
 };
-}
 
 // FUNCTION: 005c4670
-void gaia::MoverAI::vf99(int *out) {
-    int v = field_230;
-    *out = v;
-}
+Handle MoverAI::GetTarget() const { return m_target; }

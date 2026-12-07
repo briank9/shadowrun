@@ -1,0 +1,108 @@
+0042eec0	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+0040dee0	0.0	0	1	-	skipped: already MATCH by another batch
+0043dd10	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+0042ff70	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+0042e9a0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+0043edd0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+004301e0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+004450d0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+0042ffe0	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+004302e0	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+0043e570	100.0	0	3	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+00435540	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+0044e630	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+00441980	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+0043e170	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+0042ee50	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+0045e880	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+00438fb0	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+00428c30	100.0	0	3	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+00443860	100.0	0	3	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+007362c0	60.6	0	5	/O2 /Gy /EHsc /arch:SSE2	g_gm->f2d0 load scheduled after the constant-4 temp (ScreenId by value); flow matches
+00451c40	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+0044e690	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+00444350	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+004520b0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+0043e370	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+0043dd80	100.0	0	3	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+0045fb70	0.0	0	0	-	skipped: TSV size (82) cuts the function inside a jump table; real size unknown
+0073cba0	0.0	0	0	-	skipped: TSV size 127 is short; real function is a big EH switch (>400 bytes)
+0042f800	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+0045c5b0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+00434620	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+0044f8b0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+00454070	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+00438300	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+00427f90	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+00441a20	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+00423690	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+004307d0	92.3	0	2	/O2 /Gy /EHsc /arch:SSE2	register/scheduling detail left (see diff), structure matches
+0045eb00	28.9	0	2	/O2 /Gy /EHsc /arch:SSE2	register/scheduling detail left (see diff), structure matches
+0042eaf0	27.3	0	3	/O2 /Gy /EHsc /arch:SSE2	xor eax,eax; cmp [g],al; sete al prologue and f4 reg (eax vs ecx) differ; rest matches (score low from 1-byte shift)
+004501f0	59.6	0	2	/O2 /Gy /EHsc /arch:SSE2	esi/edi swapped (this vs g_pl copy); flow matches
+00444a20	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+00430230	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+007127b0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+00434f80	63.8	0	2	/O2 /Gy /EHsc /arch:SSE2	register choice / CSE detail left; structure and calls match
+00427cc0	92.2	0	2	/O2 /Gy /EHsc /arch:SSE2	register choice / CSE detail left; structure and calls match
+0042c710	39.5	0	2	/O2 /Gy /EHsc /arch:SSE2	register choice / CSE detail left; structure and calls match
+00434b90	65.9	0	2	/O2 /Gy /EHsc /arch:SSE2	register choice / CSE detail left; structure and calls match
+0044f5b0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+0043dc50	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+00432040	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+00421e70	57.7	0	2	/O2 /Gy /EHsc /arch:SSE2	Make() arg/hidden-ptr register order differs; flow matches
+004355c0	94.9	0	2	/O2 /Gy /EHsc /arch:SSE2	ebx/edi swapped (this vs v); sister 00430230 matched with same shape
+00436310	54.0	0	4	/O2 /Gy /EHsc /arch:SSE2	switch layout matches; original keeps the 0 return value in edi across calls
+00427bd0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+00435030	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+0043da10	62.2	0	2	/O2 /Gy /EHsc /arch:SSE2	structure matches; register/tail-merge detail left
+00456b30	91.2	0	1	/O2 /Gy /EHsc /arch:SSE2	structure matches; register/tail-merge detail left
+00430110	62.9	0	3	/O2 /Gy /EHsc /arch:SSE2	else-if(!b) path shares the first Get call in original; xor esi placement differs
+00736320	71.1	0	3	/O2 /Gy /EHsc /arch:SSE2	p stored to dead arg slot like original; ecx/eax scheduling around it differs
+0043dae0	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+0042f530	100.0	0	3	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+0043d940	100.0	0	3	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+0042bf60	97.1	0	3	/O2 /Gy /EHsc /arch:SSE2	one register (eax vs edx) for the f35148 load before the first lookup
+0073c0b0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+00422890	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+004515c0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+00422980	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+004323b0	30.3	0	2	/O2 /Gy /EHsc /arch:SSE2	original keeps 0 in ebx (xor ebx,ebx in prologue) for the return/compare; ours folds the constant
+004348d0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+004508a0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+0044fd80	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+00433650	96.6	0	1	/O2 /Gy /EHsc /arch:SSE2	first branch schedules *h=1 before add esp; other branches match
+0043cf70	95.4	0	3	/O2 /Gy /EHsc /arch:SSE2	register rotation after the inlined vector size() (edx vs ecx for the first f4 load)
+00433540	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+004238c0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+0045c4a0	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+00436d40	87.7	0	1	/O2 /Gy /EHsc /arch:SSE2	later branches use edx/eax/ecx register rotation; first two branches match
+004315f0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+0043cb70	96.5	0	2	/O2 /Gy /EHsc /arch:SSE2	register rotation after the inlined vector size() (edx vs ecx for the first f4 load)
+00452670	100.0	0	3	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+004306b0	100.0	0	3	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+00714300	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+00429190	26.8	0	2	/O2 /Gy /EHsc /arch:SSE2	ebx=1 const + ebp=msg allocation not reproduced
+0043cc90	22.7	0	2	/O2 /Gy /EHsc /arch:SSE2	edi=0 const reused as string data; extra ebx save not reproduced
+00431410	16.9	0	1	/O2 /Gy /EHsc /arch:SSE2	esi=0 const kept for return (lea eax,[esi+8]) not reproduced
+0043e790	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+004309f0	22.7	0	1	/O2 /Gy /EHsc /arch:SSE2	ebp=0 const kept for return not reproduced; structure right
+0042a200	49.2	0	2	/O2 /Gy /EHsc /arch:SSE2	k/a register choice (eax vs edx) in select chain
+00436840	63.4	0	2	/O2 /Gy /EHsc /arch:SSE2	load ordering of g_lst vs entry address
+007363f0	15.2	0	2	/O2 /Gy /EHsc /arch:SSE2	original recomputes vector size()/back() without CSE (STL inline shape unknown)
+00436970	39.9	0	2	/O2 /Gy /EHsc /arch:SSE2	i kept in eax with loop moved to tail; structure close
+0043c540	98.4	0	5	/O2 /Gy /EHsc /arch:SSE2	eax/edx swap around vector index after f43c0f0
+004509b0	90.2	0	2	/O2 /Gy /EHsc /arch:SSE2	id/n register swap (ebx<->ebp)
+00430530	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+00440d90	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+00423760	41.2	0	3	/O2 /Gy /EHsc /arch:SSE2	inlined SetView: original tail-merges f64 path, duplicates else path (reverse of ours)
+00430860	71.3	0	3	/O2 /Gy /EHsc /arch:SSE2	this in ebx vs ebp; g_76b0 load placement
+00434c40	23.1	0	1	/O2 /Gy /EHsc /arch:SSE2	ebp=1 const hoisted for *h=1 not reproduced
+0042a3c0	58.1	0	1	/O2 /Gy /EHsc /arch:SSE2	tail-merge of the shared W() call differs
+0042cd00	31.1	0	2	/O2 /Gy /EHsc /arch:SSE2	branch chain layout / guard placement differs
+0042ce70	41.8	0	1	/O2 /Gy /EHsc /arch:SSE2	f2c compare from memory vs register
+00437660	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+0042f630	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+0043e3e0	81.3	0	5	/O2 /Gy /EHsc /arch:SSE2	loop not rotated in original; id/h register swap (ebp/edi)
+004310e0	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	caller of reg-ABI callee chain (rc_build.py)
+0043fe90	0.0	0	0	-	skipped: TSV size 381 is short (jump-table switch continues past it; real size >400)

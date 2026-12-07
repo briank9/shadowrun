@@ -1,0 +1,20 @@
+007577b0	41.9	73	5	default	by-value Pair2 arg + out ptr: load/schedule order differs (tried ctor forms, field sets, flags /O1)
+007cbfd0	100.0	18	1	default	member DestructAndFree: eh vector iterator + free, stdcall helpers
+007db960	100.0	25	1	default	thiscall vf0F: cdecl ProjectedParticle_Create(4), stdcall-style virtual Run(this,a,b) via vtable slot 0x68
+007f5c00	100.0	11	1	default	thiscall bool ContainsValue loop over data/count
+00822440	100.0	35	3	default	vf32 tail-jump base; volatile 8-byte table copy via field copies; idx as unsigned masked 0xffff
+00832680	100.0	23	1	default	stdcall 2-arg tail call to Obj_SwapAttachedChildren(0,0) reusing arg slots; double->float store
+00843c30	100.0	16	1	default	thiscall vf7F: tree->IsAncestorOf(global) then pool.ReleaseNodeByKey at +0x190
+00845550	100.0	9	1	default	same as 00843c30 with pool at +0x1f8
+00847f80	100.0	13	1	default	thiscall: null check, store f24c/f258 float 0, tail-call Helper(p+0x48). Ghidra bad_alloc guess was wrong
+00888d10	100.0	29	2	default	thiscall vf8C: virtual slot 0x180 (96 dummy slots) then bounds check, branch with positive path as fall-through
+008a6090	100.0	25	3	default	cdecl loop; while(a!=b) with a local copy d=c before the loop (copy of third param)
+008b92b0	100.0	17	1	default	stdcall(char*): probe A test, probe B(0x6b,p+0x128,p+0x224) returns this, Cull() thiscall
+008b92e0	100.0	7	1	default	sister of 008b92b0 with mode 0x6c
+008baeb0	62.8	48	7	default	loop copy of 16-byte stride records; source/dest register assignment differs (a in ecx in original)
+008bb670	100.0	18	2	default	cdecl do-while copy of count records; unsigned count with > 0 tests (jbe/ja)
+008bf850	100.0	17	1	default	thiscall loop: slots inline at +8, count +0x14, child->obj->virtual slot 21
+008c0650	100.0	8	1	default	sister of 008bf850, count at +0x1c (5 inline slots)
+008c8010	100.0	13	1	default	same volatile handle-entry template as 00822440, field at +0x70, tail-jump to own vf1A
+008d0630	53.5	59	9	default	flag test folds to and/cmp; global load order differs (tried bitfields, int view, /O1)
+008db510	100.0	16	1	default	sister of 00888d10 (Weapon): array at +0x158, same virtual lookup

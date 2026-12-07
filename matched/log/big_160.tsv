@@ -1,0 +1,3 @@
+00714520	100.0	44	3	default	operator= RefStr + UserIdentifier-style Id8 copy via inline accessor, exact symbol on FUNCTION line
+00760530	100.0	78	5	default	ring Get(i)=frames[(head+i)&31] inline; size as separate local (no lea fold)
+0078e610	87.8	588	52	default	sister of 0078e6a0/e730; only register swap (arg1 hoisted to edi in original, arg4 in ours)

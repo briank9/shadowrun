@@ -1,0 +1,3 @@
+00672870	100.0	0	0	default /MD	already matched
+00683600	100.0	300	4	default	base ctor sets header, Id64 member struct with ctor fixes store order
+00691210	100.0	50	2	default	dynamic_cast PartyUser, Id8 base of member via inline const Id8& accessor

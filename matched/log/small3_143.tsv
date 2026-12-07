@@ -1,0 +1,20 @@
+00631870	100.0	0	0	-	already matched
+006324f0	100.0	0	0	-	already matched
+00640a30	100.0	0	0	-	already matched
+00640c40	100.0	0	0	-	already matched
+00642e10	100.0	0	0	-	already matched
+00652b80	100.0	-	1	default	Obj_ResetThreeSubobjects: three thiscall subobject calls, ret 4
+0065c0f0	100.0	0	0	-	already matched
+0065c660	100.0	0	0	-	already matched
+0067b160	100.0	0	0	-	already matched
+0067cf50	100.0	0	0	-	already matched
+0067f630	100.0	-	1	default	RBTree_InitSentinelB: thiscall member AllocNode (ecx untouched) then self-linked sentinel
+0068feb0	100.0	-	1	default	Ptr_ReleaseField68: dllimport InterlockedDecrement + Mem_FreeOrRelease(p,g_mem_tag) stdcall
+006aac00	100.0	-	1	default	PixelStorm::Event::vf1B: virtual slot 0xdc/4=55 with Target(4,0) via a 55-slot dummy interface
+006e2130	100.0	-	3	default	ctor_dtor: dtor body stores field as void*, frees, zeroes; base dtor is a tail jmp. The Buf member form gave 75 (vptr store ordering)
+007164b7	0.0	0	0	-	Catch_All funclet, skipped without trying
+0072c6e0	100.0	-	1	default	Network_Shutdown: vtable slot 5 Log() under byte flag, zeroes two float globals
+00731880	100.0	-	1	default	w__BinkWait@4: thiscall, do-while over stdcall BinkWait_Ext
+00746440	93.2	-	3	default	Class_ForwardToSubobject90: original uses lea eax,[ecx+0x90]; push eax; ours folds to add ecx + push ecx. &member and char* local tried, same
+0076e680	100.0	-	2	default	Set_InsertIfMissing: load last before first (edx before eax), then vector PushBack
+00778b10	93.2	-	5	default	Obj_SyncField8FromField4: original keeps cmp esi,esi before mov eax,esi (dead loop test); ours folds or orders mov first
