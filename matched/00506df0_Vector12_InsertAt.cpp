@@ -1,4 +1,5 @@
-// STATUS: 6.3% stock vector<12-byte>::resize(n,val): original keeps this in esi/n in ebx, stock code keeps _Myfirst in esi (tried std/GameAlloc/noinline alloc)
+// STATUS: MATCH
+// stock VS2005 vector<12-byte>::resize(n,val); erase inlined (forceinline specialization) with an out-of-line copy call (noinline helper), which keeps this in esi
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -7,8 +8,17 @@ extern void* DAT_011e86d8;
 struct E { int a[3]; };
 template<> inline void std::allocator<E>::deallocate(E* p, size_t) { Mem_FreeOrRelease(p, DAT_011e86d8); }
 typedef std::vector<E> M;
-
+__declspec(noinline) E* CopyE(E* f, E* l, E* d) { for (; f != l; ++d, ++f) *d = *f; return d; }
+template<> __forceinline M::iterator M::erase(M::iterator _First, M::iterator _Last)
+{
+	if (_First != _Last)
+	{
+		pointer _Ptr = CopyE(_Last._Myptr, _Mylast, _First._Myptr);
+		_Destroy(_Ptr, _Mylast);
+		_Mylast = _Ptr;
+	}
+	return (_First);
+}
 typedef void (M::*PF)(unsigned int, E); PF U() { return &M::resize; }
 // FUNCTION: 00506df0 ?resize@?$vector@UE@@V?$allocator@UE@@@std@@@std@@QAEXIUE@@@Z
 void anchor() {}
-

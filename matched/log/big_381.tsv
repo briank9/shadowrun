@@ -1,0 +1,3 @@
+00506df0	100.0	400	4	/O2 /Gy /EHsc /arch:SSE2 /MD	vector<E12>::resize: __forceinline erase specialization + noinline copy helper (LTCG-style inlining)
+0050e4b0	100.0	180	1	default	base serialize + count via inline by-value WriteInt (dead arg slot) + handle-table loop (hr template)
+00567d20	100.0	150	2	default	handle Hnd::Get mid-order (field written first) + chained calls; Prep result in a local so the vptr load follows it

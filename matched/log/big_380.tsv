@@ -1,0 +1,3 @@
+004a1440	100.0	120	1	/O2 /Gy /EHsc /arch:SSE2 /MD	new AnimTransHolderState(classData) factory, class op new + bad_alloc
+0048f3f0	100.0	60	1	default	Archive& f(Archive&, Header&): vcall slot 7 per field, zero local twice
+0048b7d0	100.0	150	2	default	IO::File::~File: inline Close + refcounted member dtor + inline base Stream dtor; Mem_FreeOrRelease throw()

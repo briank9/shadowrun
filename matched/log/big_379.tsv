@@ -1,0 +1,3 @@
+004571d0	100.0	0	0	-	already matched (skipped)
+00ba244f	100.0	70	2	/O1 /Gy	delete[] of non-virtual class with dtor = direct ??_E(3) call; else-branch explicit per-element cleanup loops
+00b75993	100.0	420	26	/O1 /Oy- /Gy	XUI handle lookup as forceinline helper (xor edx zero shared) + class-chain walk; ctx reloaded at end of loop body
