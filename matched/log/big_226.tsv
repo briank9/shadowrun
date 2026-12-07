@@ -1,0 +1,3 @@
+0059de80	100.0	120	2	default	do-while ptr++ then --i; early-return chain = one combined || condition returning 0
+005ab2a0	100.0	25	1	default	base vf32 bool; float<0 -> clock double; switch(field_58) case 1 double add compare, case 2 iface s50/s55
+005afe00	100.0	60	1	default	ctor; EH FuncInfo 0x106239c: base Condition + StrPair at +0x80; VecD inline zeroing ctor

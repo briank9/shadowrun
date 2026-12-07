@@ -1,0 +1,3 @@
+0067e3b0	100.0	300	6	default	ctor returning this; paired vt+byte stores via inline Set(); 8-byte zero = memset(8) intrinsic -> pxor/movq
+00692490	100.0	120	1	default	inline ctor + class op new/delete (Tag 0x71); Read(pk) vf4; if pk->failed op delete, return 0
+00692640	100.0	30	1	default	twin of 00692490 (Tag 0x79, size 0x68)
