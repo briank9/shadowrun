@@ -1,5 +1,6 @@
+// STATUS: MATCH
 // gaia::Condition_OnScreen destructor: Clear() (0x5afea0), then the dword vector at +0xb8 (inline tidy) and the
-// string pair at +0x80 (dtor 0x5865e0), then base gaia::Condition (0x5b2ac0).
+// string pair at +0x80 (0x5865e0) released IN THE BODY (EH map has only the base state), then base gaia::Condition.
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 
@@ -11,7 +12,7 @@ struct Condition {
 
 struct StrPair {
   int d[2];
-  ~StrPair() throw();
+  void Release();
 };
 
 struct VecD {
@@ -19,7 +20,7 @@ struct VecD {
   void* first;   // +0xbc
   void* last;
   void* end;
-  ~VecD() throw() {
+  void Tidy() {
     if (first != 0) Mem_FreeOrRelease(first, DAT_011e86d8);
     first = 0; last = 0; end = 0;
   }
@@ -38,5 +39,7 @@ struct Condition_OnScreen : Condition {
 Condition_OnScreen::~Condition_OnScreen()
 {
   Clear();
+  fb8.Tidy();
+  f80.Release();
 }
 }

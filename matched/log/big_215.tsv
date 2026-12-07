@@ -1,0 +1,3 @@
+0072a820	-	0	0	-	already matched
+007736a0	100.0	30	1	default	handle Resolve (obj store, reload h, tag store) + set handle + 2 vcalls
+0078e900	100.0	60	3	default	CacheIter loop; and esp,-0x40 frame = __declspec(align(64)) on the Item* loop var (lives in esi)

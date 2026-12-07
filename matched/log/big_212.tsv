@@ -1,0 +1,3 @@
+00586460	100.0	42	1	default	RcStr temp + read + member Assign, returns stream
+005a4ee0	100.0	24	1	default	handle ResolveA (obj store, handle reload, tag store) + virtuals + base call
+005ae860	100.0	262	5	/O2 /Gy /EHsc /arch:SSE2 /MD	real <vector> + inline erase(begin,end) written out; _Copy_opt<E*> declared-only specialization so it stays a call

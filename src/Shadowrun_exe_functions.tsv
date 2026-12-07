@@ -15407,7 +15407,7 @@ address	name	size	file
 0077cf30	Gated_Call0x721b20	46	Shadowrun_exe_0030.c
 0077cf60	Class_SumActiveSlotCounts	90	Shadowrun_exe_0030.c
 0077cfc0	Wrap_Fwd_00721cc0	53	Shadowrun_exe_0030.c
-0077d000	Slots_ResetActiveNine	50	Shadowrun_exe_0030.c
+0077d000	Slots_ResetActiveNine	58	Shadowrun_exe_0030.c
 0077d040	Getter_GetByteAtOffset	17	Shadowrun_exe_0030.c
 0077d060	FUN_0077d060	16	Shadowrun_exe_0030.c
 0077d080	Table_LookupIdValue_5	69	Shadowrun_exe_0030.c

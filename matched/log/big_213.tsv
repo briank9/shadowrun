@@ -1,0 +1,3 @@
+005b0170	100.0	57	2	default	virtual dtor; EH map 1 state (base only) => vector tidy + pair release written in the body, not as members
+006392e0	100.0	60	3	default	virtual dtor; 3 EH states = members 0x1dc/0x200/0x328; untracked list +0x348 freed in body; ListA inline dtor
+0068cff0	100.0	27	1	default	NetLock guard (from 00752c30) + bool condition chain; name is a misnomer (not audio)

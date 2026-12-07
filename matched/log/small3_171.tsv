@@ -1,0 +1,20 @@
+00797900	100.0	20	1	default	thiscall float pair via global-object call; float[] table at +0xb0, index*8
+007c3200	100.0	20	1	default	bool thiscall: unsigned key at +0x100 <4, lookup via global object, test type +0xb4 == 1
+007cc7c0	100.0	20	1	default	thiscall: two calls on this and returned obj, store slot +0x3cc, state +0x3d8 = 0xd
+007f5b20	100.0	0	0	default	already matched: another agent wrote the MATCH version during this batch (AnimTransHolderState::vf02); my own attempt stopped at 74.0 (this/r register swap)
+00871ec0	100.0	20	1	default	stores pair at +0xd8, 6-arg cdecl call with literal global; add esp 0x18
+008898b0	100.0	40	2	default	ctor: vptr then dead f4=0; the null branch is out of line (if p2 != 0 first, then second f4=0 store)
+0089a560	100.0	20	1	default	switch(mode) case 1 / case 2 same call; cdecl call with add esp 4
+008b9e60	100.0	20	1	default	global obj ptr loaded first, two thiscall calls, virtual slot 15, tail jmp to slot 17 when flag set
+0090e120	100.0	20	1	default	flag/index guard, 48-byte table entry lookup at +0x24
+0090e160	100.0	20	1	default	same shape as 0090e120, offset +0x20
+0090e1a0	100.0	20	1	default	same shape as 0090e120, offset +0x28
+00914ed0	100.0	20	1	default	stdcall 1 arg; free member +0x38 via Mem_FreeOrRelease(p, DAT_011e86d8), zero +0x38/+0x3c/+0x40
+0093efe0	100.0	40	1	default	thiscall 4 args, virtual slot 0x24c/4 via cast fn-ptr table; branch on byte arg c (0 or b)
+00952f50	100.0	30	2	default	sets byte +0x360 and dword +0x344 from eax=1, then 3 floats copied to +0x34c..+0x354 (pad at +0x348)
+00966050	100.0	20	1	default	if (v) { f494 = v; f498 = sub(+0x1c)->GetCtx()->arr[f494] }
+00ad5530	100.0	30	1	default	thiscall, 16-bit packed bit update on byte load at this+2*idx+0xa
+00b7c93e	100.0	20	1	default	returns this; zero +0x10..+0x3c first, then +0x4, +0x8, +0xc
+009685c0	100.0	20	1	default	thiscall, 1 stack arg: HasActive/IsBelowThreshold guards then Notify if byte +0x9c6
+0098926a	0.0	0	0	skipped	__ArrayUnwind: starts with __SEH_prolog call; CRT SEH stub, skipped without trying
+0098a500	18.1	40	3	default	_com_error throw of a ComErr temporary; original builds the object in place with a literal vtable and no temp copy; not closed

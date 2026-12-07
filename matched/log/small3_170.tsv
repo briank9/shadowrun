@@ -1,0 +1,20 @@
+005a9110	100.0	85	8	default	switch with separate case bodies (same call, 3 cases) gives sub-chain; bool return (mov al,1)
+005c64c0	100.0	20	1	default	virtual calls via vt slot 4 (0x10); 2nd call tail-jumps
+005ce6a0	100.0	15	1	default	thiscall, float stores from constant pool
+005d94f0	100.0	30	2	default	thiscall, ret 4; shift count is plain 1<<slot (no and 0x1f, shl masks itself)
+005f0440	52.0	110	10	default	bool; xor eax,eax + cmp al appears where original uses cmp imm 0 and loads kind to edx; tried local, if/else, ternary, reorder, unsigned char, bool temps
+0063f920	100.0	0	0	-	already matched
+00643a00	100.0	0	0	-	already matched
+006c1da0	100.0	0	0	-	already matched
+0076d2e0	100.0	0	0	-	already matched
+0065a980	100.0	43	8	default	param slot passed by address (&key), result kept in r=0 initialised before call
+0065c730	56.0	60	9	default	vtable via extern; 0x43 arg is a temp slot (push ecx; mov [esp],0x43) not reproduced
+0065f090	28.0	60	5	default	caller uses ecx (this) after the call; callee-preserves-ecx not expressible in plain cl (LTCG and noinline helper tried)
+0065f620	56.0	40	1	default	same temp-slot arg pattern as 0065c730 (Key by value tried)
+006706f0	100.0	15	1	default	thiscall w/ memmove cdecl (CRT 0x636b70); returns this
+00679910	100.0	25	3	default	stdcall Mem_FreeOrRelease(ptr, g_heap); f1e0 store before f1dc (source order matters)
+0069b9e0	100.0	20	1	default	int64 local passed by address to cdecl double(int64*); x87 double store
+0073e120	100.0	20	1	default	dllimport InterlockedDecrement (stdcall), vtable via extern char array
+0074f3f0	10.0	45	4	default	callee State_SetByFlag(int,int,16-byte block via movq copies); tried int64 arg, S16 struct, S8 struct
+0077be80	100.0	60	5	default	bool; nested early returns (false on each failed compare), final if/return true
+0077d000	100.0	30	1	default	for loop over 9 with reload of f300 each iteration; NetMsg thiscall on global (real size 58, TSV says 50)

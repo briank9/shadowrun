@@ -1,0 +1,3 @@
+006c0070	100.0	60	1	default	cdecl Archive serialize, returns ar
+00701040	-	0	0	-	already matched
+00713db0	100.0	40	1	default	no-EH free function, local RaceIdentifier (vptr/flag/value) stored in source order
