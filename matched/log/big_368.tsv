@@ -1,0 +1,3 @@
+009767a0	100.0	120	1	default	dtor of class w/ Obfuscated member + 3 member arrays (eh vector dtor iterator)
+00981bb0	100.0	90	1	default	sister of 00981f10; double 0.0 store = xorps+movsd
+00985b00	100.0	10	0	-	already matched (read-only), skipped

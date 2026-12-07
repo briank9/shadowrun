@@ -13544,6 +13544,7 @@ matched/00976640_Obj_ResetFieldsAfterBase.cpp	f99d3de5a06b	00976640	Obj_ResetFie
 matched/00976670_Buf_CopyTailDwords32.cpp	9bb50a7d5dc8	00976670	Buf_CopyTailDwords32	100.0	19
 matched/00976690_Buf_ShiftWordsBack.cpp	0bb6dd438b4b	00976690	Buf_ShiftWordsBack	100.0	41
 matched/00976770_Generic_ObfuscatedTypeOf_unsigned_long__vf00.cpp	fcfa5495dbbe	00976770	Generic::ObfuscatedTypeOf<unsigned_long>::vf00	100.0	33
+matched/009767a0_Class_DestroyObfuscatedArrays.cpp	0a3348ebf566	009767a0	Class_DestroyObfuscatedArrays	100.0	157
 matched/00976e20_w_Ordinal_5020.cpp	494cbd083977	00976e20	w_Ordinal_5020	100.0	49
 matched/00978690_Init_ResetBoundsAndFlag.cpp	7f2163e0d1e5	00978690	Init_ResetBoundsAndFlag	100.0	31
 matched/00978720_Getter_StringAt0xC.cpp	0f5acbdc58b3	00978720	Getter_StringAt0xC	100.0	18
@@ -13605,6 +13606,7 @@ matched/00980850_sr_SimpleObjectDamageUpdate_ctor_dtor.cpp	e5b9c97da24e	00980850
 matched/00980a20_sr_SimpleObjectDamageUpdate_vf08.cpp	212254d95e59	00980a20	sr::SimpleObjectDamageUpdate::vf08	96.2	79
 matched/00980a70_sr_SimpleObjectDamageUpdate_vf09.cpp	2db8c50c960a	00980a70	sr::SimpleObjectDamageUpdate::vf09	100.0	156
 matched/00981b80_BipedPositionUpdate_vf0B.cpp	afb100ddc8cd	00981b80	sr::BipedPositionUpdate::vf0B	100.0	37
+matched/00981bb0_Class_FreeNestedBuffers.cpp	1d1386557bbf	00981bb0	Class_FreeNestedBuffers	100.0	157
 matched/00981c50_sr_CollidablePositionUpdate_vf0B.cpp	8a690b8cf085	00981c50	sr::CollidablePositionUpdate::vf0B	100.0	35
 matched/00981e60_sr_BipedPositionUpdate_vf10.cpp	06d27c052252	00981e60	sr::BipedPositionUpdate::vf10	100.0	6
 matched/00981e70_sr_BipedPositionUpdate_vf11.cpp	a31cd7c48b0d	00981e70	sr::BipedPositionUpdate::vf11	100.0	3
@@ -14673,6 +14675,7 @@ matched/00acbea0_hkSimpleConstraintContactMgr_Factory_vf00.cpp	8fd6ef40b558	00ac
 matched/00acbff0_hkSimpleConstraintContactMgr_vf08.cpp	45e63efa9f59	00acbff0	hkSimpleConstraintContactMgr::vf08	100.0	13
 matched/00acc000_hkSimpleConstraintContactMgr_vf0C.cpp	8a2ee772b792	00acc000	hkSimpleConstraintContactMgr::vf0C	100.0	3
 matched/00acc090_hkSimpleConstraintContactMgr_vf00.cpp	2f7033f0b12b	00acc090	hkSimpleConstraintContactMgr::vf00	100.0	48
+matched/00acc1c0_Obj_ShutdownChildren.cpp	4e348a24d16a	00acc1c0	Obj_ShutdownChildren	100.0	157
 matched/00accf30_Phys_RemoveBroadPhaseEntryScoped.cpp	939558d20e2f	00accf30	Phys_RemoveBroadPhaseEntryScoped	100.0	150
 matched/00acd1e0_Tree_DispatchMatchType7.cpp	9c103c7e486a	00acd1e0	Tree_DispatchMatchType7	100.0	149
 matched/00ad07d0_Lookup_ValueOrDefault200.cpp	e1db26191f18	00ad07d0	Lookup_ValueOrDefault200	100.0	25
@@ -14795,6 +14798,7 @@ matched/00b3e410_FUN_00b3e410.cpp	27ff972a6a41	00b3e410	FUN_00b3e410	100.0	47
 matched/00b3e920_FUN_00b3e920.cpp	f59746c891ab	00b3e920	FUN_00b3e920	100.0	135
 matched/00b3ebd0_Thunk_ComputeIntoLocal.cpp	04160ef9eba2	00b3ebd0	Thunk_ComputeIntoLocal	100.0	44
 matched/00b3ec00_Thunk_InitAndApplyTransform.cpp	d2a351499fdd	00b3ec00	Thunk_InitAndApplyTransform	100.0	31
+matched/00b3f0e0_Pack_Float4ToUint32.cpp	b6a82822721b	00b3f0e0	Pack_Float4ToUint32	100.0	157
 matched/00b3f740_Obj_SetTwoFields0x4c.cpp	9fe81b40acc1	00b3f740	Obj_SetTwoFields0x4c	100.0	19
 matched/00b40f60_Quat_SlerpTransform.cpp	b9bd677026b1	00b40f60	Quat_SlerpTransform	6.3	842
 matched/00b41d60_AK_SoundEngine_RenderAudio_dup.cpp	66780fb60ee6	00b41d60	AK::SoundEngine::RenderAudio_dup	100.0	9
@@ -15049,6 +15053,7 @@ matched/00b754a5_Util_ByteSwapToFloat.cpp	462784e39083	00b754a5	Util_ByteSwapToF
 matched/00b754b7_Util_CopyBlob32.cpp	ab550b2571ea	00b754b7	Util_CopyBlob32	100.0	45
 matched/00b754e4_Get_FieldOrInvalidArg.cpp	b10a7f0ffe9d	00b754e4	Get_FieldOrInvalidArg	61.8	33
 matched/00b755d5_Parse_ReadUintOrZero.cpp	2bd62cedaa15	00b755d5	Parse_ReadUintOrZero	24.2	30
+matched/00b757b1_Table_FindWideNameEntry_00b757b1.cpp	737c40bfe20a	00b757b1	Table_FindWideNameEntry_00b757b1	100.0	157
 matched/00b75993_Thunk_Call751cb_00b75993.cpp	a07c82fec5d7	00b75993	Thunk_Call751cb_00b75993	100.0	158
 matched/00b75c57_FUN_00b75c57.cpp	1ca3d98fa42e	00b75c57	FUN_00b75c57	46.2	51
 matched/00b75c8a_Wrap_CallB75c57WithZero.cpp	93311df8baef	00b75c8a	Wrap_CallB75c57WithZero	100.0	14

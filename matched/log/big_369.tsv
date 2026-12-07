@@ -1,0 +1,3 @@
+00acc1c0	100.0	420	6	default	Wwise; element test by value, call via volatile reload of the slot pointer
+00b3f0e0	100.0	400	5	/O2 /Gy	x87 (no SSE2); bits read via (const unsigned*)&v, a union read scheduled int loads late (84.7%)
+00b757b1	100.0	1500	30	/O1 /Oy- /Gy	inline wcscmp; hr+goto error exits remove the cached-zero register, count read into a local n, success is a direct return 0
