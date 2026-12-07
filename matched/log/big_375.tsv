@@ -1,0 +1,3 @@
+006b54e0	100.0	42	4	default	ctor; zeroed run after vptr = 3 member structs with inline zeroing ctors, rest in body
+006b93b0	100.0	18	1	default	Read returns Stream& (chained); 8-byte id compared via inline operator!=
+00724af0	100.0	20	1	default	if (g) QueueApply(new WorldResetChange(1)); copied 00726f10 bad_alloc operator new template

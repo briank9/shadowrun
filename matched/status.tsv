@@ -5665,6 +5665,7 @@ matched/005b7dd0_gaia_State_Migrate_vf04.cpp	47b50120da5f	005b7dd0	gaia::State_M
 matched/005b7de0_gaia_State_nullLower_vf36.cpp	c22fb770e092	005b7de0	gaia::State_nullLower::vf36	100.0	5
 matched/005b7df0_gaia_State_nullLower_vf37.cpp	220ded87fae5	005b7df0	gaia::State_nullLower::vf37	100.0	9
 matched/005b7e20_std_bad_alloc_ctor_dtor.cpp	7ace94c09e8e	005b7e20	std::bad_alloc::ctor_dtor	100.0	242
+matched/005b8050_gaia_State_vf01.cpp	f994ed5b86f1	005b8050	gaia::State::vf01	100.0	158
 matched/005b8130_gaia__State_Migrate__vf35.cpp	0b89619f1dcf	005b8130	gaia::State_Migrate::vf35	100.0	107
 matched/005b81a0_gaia_State_Migrate_vf40.cpp	4c2b2d7db5fc	005b81a0	gaia::State_Migrate::vf40	100.0	32
 matched/005b8240_Singleton_DestroyE.cpp	799b5dd3b811	005b8240	Singleton_DestroyE	100.0	29
@@ -7004,6 +7005,7 @@ matched/00656560_Netlib_CQosManager_ctor_dtor.cpp	6c802edc8a10	00656560	Netlib::
 matched/00656710_Netlib_CMessageBasedQosManager_vf0D.cpp	65ac6f53962f	00656710	Netlib::CMessageBasedQosManager::vf0D	100.0	11
 matched/00656720_Netlib_CMessageBasedQosManager_vf04.cpp	239eb012040a	00656720	Netlib::CMessageBasedQosManager::vf04	100.0	7
 matched/00656950_Netlib_LiveAdvertisedGame_vf02.cpp	ab3567ef581b	00656950	Netlib::LiveAdvertisedGame::vf02	100.0	7
+matched/00656990_Net_AllocRecvBuffer.cpp	32bca9f9344b	00656990	Net_AllocRecvBuffer	100.0	158
 matched/00656d30_List_DrainAndMaybeFree.cpp	ced230130301	00656d30	List_DrainAndMaybeFree	100.0	33
 matched/006580c0_Netlib_CGameSearchBase_ctor_dtor.cpp	d6dcc766621d	006580c0	Netlib::CGameSearchBase::ctor_dtor	100.0	113
 matched/00658140_Netlib_CGameSearchBase_vf04.cpp	e4e47f495e44	00658140	Netlib::CGameSearchBase::vf04	100.0	42
@@ -7127,6 +7129,7 @@ matched/0065fe70_Obj_ResetRangeFields.cpp	18b80dd63167	0065fe70	Obj_ResetRangeFi
 matched/0065fea0_Buffer_ReleaseTag66.cpp	5c36c30624c6	0065fea0	Buffer_ReleaseTag66	100.0	51
 matched/0065ff60_FUN_0065ff60.cpp	56ec6d598292	0065ff60	FUN_0065ff60	0.0	13
 matched/00660bd0_UserStorage_CloseSlots.cpp	cb3b49f880e6	00660bd0	UserStorage_CloseSlots	21.4	42
+matched/00660d60_Str_CompareBytes8.cpp	e3f4c7ffcd03	00660d60	Str_CompareBytes8	80.2	162
 matched/00660e50_Stub_Empty.cpp	3ba1fed8d853	00660e50	Stub_Empty	100.0	1
 matched/00660fd0_Obj_ReleaseHandleAndZero.cpp	ca7d0c6488c3	00660fd0	Obj_ReleaseHandleAndZero	100.0	55
 matched/00661100_Buffer_CopyReplace.cpp	6a6a1e299b32	00661100	Buffer_CopyReplace	100.0	123
@@ -7933,6 +7936,7 @@ matched/006b4010_IdTable_LookupValueD.cpp	2c7763b93d7a	006b4010	IdTable_LookupVa
 matched/006b4080_w_InterlockedIncrement.cpp	d14dab661976	006b4080	w_InterlockedIncrement	100.0	44
 matched/006b4190_Class_FreeOwnedPtr8.cpp	69da7ce41fcb	006b4190	Class_FreeOwnedPtr8	100.0	21
 matched/006b41b0_Buf_FreeField8.cpp	c3fa571d2fae	006b41b0	Buf_FreeField8	100.0	21
+matched/006b54e0_PixelStorm_HighCapacityComponent_ctor_dtor.cpp	8db975a1814e	006b54e0	PixelStorm::HighCapacityComponent::ctor_dtor	100.0	158
 matched/006b57f0_Alloc_HighCapacityComponent.cpp	110ff4032f64	006b57f0	Alloc_HighCapacityComponent	100.0	40
 matched/006b5820_PixelStorm_HighCapacityComponent_vf00.cpp	1ceece95ac10	006b5820	PixelStorm::HighCapacityComponent::vf00	100.0	33
 matched/006b5850_std_bad_alloc_ctor_dtor.cpp	033b122f7bf6	006b5850	std::bad_alloc::ctor_dtor	100.0	253
@@ -8007,6 +8011,7 @@ matched/006b90b0_PixelStorm_HighCapacityRenderer_vf11.cpp	a659a74029c3	006b90b0	
 matched/006b90c0_std_bad_alloc_ctor_dtor.cpp	3541e1028359	006b90c0	std::bad_alloc::ctor_dtor	100.0	253
 matched/006b9290_PixelStorm_HighCapacityRenderer_vf0D.cpp	f7731d9f61ec	006b9290	PixelStorm::HighCapacityRenderer::vf0D	100.0	46
 matched/006b9380_PixelStorm_BakedModule_vf00.cpp	057b4e3c7860	006b9380	PixelStorm::BakedModule::vf00	100.0	33
+matched/006b93b0_PixelStorm_BakedModule_vf01.cpp	5001782ec3ae	006b93b0	PixelStorm::BakedModule::vf01	100.0	158
 matched/006b9450_Global_ReleaseSlot1941a78.cpp	9e8b5dc79fbf	006b9450	Global_ReleaseSlot1941a78	100.0	29
 matched/006b9540_PixelStorm_Tracer_vf0E.cpp	a63390a7cca1	006b9540	PixelStorm::Tracer::vf0E	100.0	43
 matched/006b95d0_PixelStorm_Tracer_vf00.cpp	e7ddbeaf84b5	006b95d0	PixelStorm::Tracer::vf00	100.0	33
@@ -8706,6 +8711,7 @@ matched/00724600_Obj_InitAllocSentinelM1B.cpp	7ed05a297c21	00724600	Obj_InitAllo
 matched/007246c0_Vector_ReserveAndInsert2.cpp	7e9448aa736d	007246c0	Vector_ReserveAndInsert2	100.0	441
 matched/00724880_Obj_InitAllocSentinelM1C.cpp	f954e93269e7	00724880	Obj_InitAllocSentinelM1C	51.3	39
 matched/007248b0_sr_ObjectManager_ctor_dtor.cpp	f702f9c375e4	007248b0	sr::ObjectManager::ctor_dtor	11.5	279
+matched/00724af0_std_bad_alloc_ctor_dtor.cpp	d4c160170332	00724af0	std::bad_alloc::ctor_dtor	100.0	158
 matched/00726570_std_bad_alloc_ctor_dtor.cpp	c3912193bcfe	00726570	std::bad_alloc::ctor_dtor	100.0	169
 matched/00726620_std_bad_alloc_ctor_dtor.cpp	09a655b4241e	00726620	std::bad_alloc::ctor_dtor	100.0	169
 matched/007266d0_std_bad_alloc_ctor_dtor.cpp	51bcc212b695	007266d0	std::bad_alloc::ctor_dtor	100.0	169
