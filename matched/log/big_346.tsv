@@ -1,0 +1,3 @@
+0065d760	100.0	120	2	default	ReadBits64: Read32 inline + ReadBits; n-0x20 hoisted to a local
+00595430	100.0	600	14	default	inline NodeRef::GetFlagByType (0x594550) + AIMap Count/GetHull accessors; loop reloads global
+00625f30	100.0	420	3	default	hkLocalArray<int>::~hkLocalArray (EH state 0 = inlined ~hkArray 0x622340); hkDeallocateChunk(T* const& p,...) with getInstance() into a local first

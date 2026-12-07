@@ -1,0 +1,3 @@
+007d1300	100.0	150	2	default	op field computed before kind (register order)
+00782b30	100.0	240	1	/O2 /Gy /EHsc /arch:SSE2 /MD	std::list _Buynode (ba_tpl/list_node), value pair<double, Ident>; Ident copy ctor = Pair base via ptr + NameBase::CopyFrom + vptr
+00782bd0	100.0	60	3	/O2 /Gy /EHsc /arch:SSE2 /MD	twin of 00782b30 with float key; Pair __declspec(align(8)) keeps second at +8
