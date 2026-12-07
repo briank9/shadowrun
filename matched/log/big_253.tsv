@@ -1,0 +1,3 @@
+00babd5d	100.0	36	1	/O1 /Oy- /Gy	cache LRU sweep (layout from 00babef2)
+00bcd4e0	100.0	42	1	default	virtual dtor, copy of DXCubeTexture 00bcc7c0 with GetLevelDesc(slot 17) + mgr slot 60
+00bebc30	100.0	20	1	/O2 /Gy	x87 fldz/fst chain = hkVector4::setZero4 (v0=v1=v2=v3=0)

@@ -1,0 +1,3 @@
+00987060	100.0	61	3	default	WString temp + String return by hidden ptr (String needs dtor)
+00a6ba80	100.0	91	5	default	hkArray<int>::operator=; getInstance before m_data read, cap cached in local
+00b51300	10.0	378	34	default (also tried ltcg)	hkPackfileWriter static writePointers(oa,ptrSize | ebx=ptrs, edi=n); body same, cl only regs n; ptrs stays on stack
