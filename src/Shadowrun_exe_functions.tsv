@@ -10917,8 +10917,7 @@ address	name	size	file
 0063ff50	Net_ProcessMessageType	48	Shadowrun_exe_0021.c
 0063ffa0	Wrap_VCall10_Device	25	Shadowrun_exe_0021.c
 0063ffc0	Netlib::Moniker::ctor_dtor	112	Shadowrun_exe_0021.c
-00640040	Message_ForwardVf01_Route	43	Shadowrun_exe_0021.c
-00640061	Stub_NoOpB	3	Shadowrun_exe_0021.c
+00640040	Message_ForwardVf01_Route	46	Shadowrun_exe_0021.c
 00640090	Wrap_VCall10_Global_2	25	Shadowrun_exe_0021.c
 00640100	Wrap_HeapVCall10	25	Shadowrun_exe_0021.c
 00640120	Netlib::DyconetConnectionIndex::ctor_dtor	216	Shadowrun_exe_0021.c

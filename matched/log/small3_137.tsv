@@ -1,0 +1,20 @@
+005ab270	100.0	36	1	default	virtual tail call through vf49 after base call; 50 dummy virtuals for slot
+005ac230	100.0	18	1	default	virtual tail call with this as the arg; slot 58/59 by bool
+005bade0	100.0	17	1	default	returns this (mov eax,esi at end); Ctor call void*
+005d2280	100.0	20	2	default	return of a local copy of the arg (dst kept in d) matched
+005d8aa0	100.0	36	4	default	thiscall bool Cmp16(p); counter declared before the pointer gives the eax/edx split
+005efe90	100.0	12	1	default	__stdcall float out-param helper; x87 fld/fstp copy came out of the plain float code
+0060a040	100.0	25	2	default	plain float copies in source order (6 floats, d[3]=s[4] first); x87 comes from float copy under default flags
+006189a0	100.0	18	1	default	thiscall int ReleaseSelf; virtual s0(1) on the owner; g_heap free stdcall
+0062fd10	74.4	56	6	default	int Pos::IsDifferent(Pos* p): && chain layout is inverted in our build (ret 1 fall-through in original)
+00633830	100.0	26	1	default	allocator slot3 with MemTag by value; tail call to Global_AllocNetSlot
+0063ea40	100.0	12	1	default	bool compare with pointer-or-null field pointer (same shape as Pos_IsDifferent null path)
+00640040	100.0	85	5	default	MATCH after orchestrator removed bogus table row 00640061 (was the ret 4)
+00646840	100.0	13	1	default	if(this) member notify at +0x11c then virtual Free(this, MemTag(0x28)) slot 4
+00646980	100.0	10	1	default	sister of 00646840 (offset 0x114, tag 0x29)
+00652c30	100.0	33	3	default	import calls need NO dllimport (the original calls a linker thunk e8, not call [IAT]); a local temp for the 2nd arg
+00669f70	100.0	26	3	default	__int64 r=0; if (n > 0) r = total / n; return r (the n>0 form gives test/jle)
+0067b740	15.7	47	7	default	loop test at top with jmp back in the original; all loop spellings give the rotated form
+0069ba20	100.0	11	1	default	double return from x87 st0 (fsub qword member); int64 local passed by address
+006b9060	100.0	51	2	default	cdecl ctor_dtor(4) then virtual slot 26 with this pushed as first stack arg; 3 stack args, first one unused by the wrapper
+0067fec0	100.0	9	1	default	sister of 005bade0 (flag byte at +0x79, BadAlloc ctor void*)
