@@ -1,0 +1,3 @@
+005be850	100.0	150	9	default	Vec3 with inline ctor + operator- + Length()=sqrtf(x*x+y*y+z*z); called (a-b).Length()
+005ea860	100.0	1000	30	default	vector-like Vec<int> member at +8 (al,first,last,end) with size() + operator[]; size hoisted to a local before the copy loop (-> rep movsd)
+006015e0	100.0	420	3	default	ctor (returns this); EH map funclet +0x78 = only member with dtor, its inline ctor zeroes 0x7c-0x8c
