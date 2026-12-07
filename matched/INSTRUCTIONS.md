@@ -278,3 +278,10 @@ original compiler behaves (patterns that always differ, flags that changed somet
 - If our build has `cmov` where the original branches (e.g. 00ab5eb0, 00b5dea0), try flags without /arch:SSE2 (`/O2 /Gy /EHsc`), because /arch:SSE2 allows cmov. Untested.
 - A frame with `and esp,-16` needs a `__declspec(align(16))` local whose exact size you take from `sub esp`; Ghidra's local size overshoots.
 - The handle-table resolve pattern (0x11e8cf0, `sub esp,8; and eax,0xffff`) IS matchable (0077e050, 007ab5c0, 0080f810, 0058db80, 008ba5d0). Use a forceinline Resolve on a volatile entry. Pick the store order from the asm: if it stores e.obj, reloads the handle, then stores e.tag, write `e.obj = o; unsigned hh = h; e.tag = t;`; otherwise read the handle before both stores.
+
+## HANDLE-TABLE SWEEP (hr batch, 293 matched; details in matched/scratch/hr_lessons.md)
+- Wrong read order is the most common cause of a 50-90% score. If the handle is reloaded before both stores, use the "pre" order (`unsigned hh = h;` first). If it is reloaded between them, use the "mid" order (`e.obj = o; unsigned hh = h; e.tag = t;`).
+- If this-fields are written before the handle load, wrap the handle: `struct Hnd { unsigned h; __forceinline Obj* Get() const {...} };` and call `hnd.Get()`. A plain member gets its load hoisted above the writes.
+- An entry that is copied but never compared needs an explicit volatile copy block; an unused Resolve() is optimized away.
+- For a handle array loop, use `unsigned* ph = &arr[i]; Resolve(&T[*ph & 0xffff], *ph)`. If the count is cached in a callee-saved register, write `int c = n;` before the loop.
+- Tools: matched/scratch/hr_census.py, hr_gen.py, hr_twin.py, hr_tpl_*.cpp. matched/scratch/hr_q.txt lists 62 untried addresses for resuming.
