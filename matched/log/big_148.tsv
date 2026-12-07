@@ -1,0 +1,3 @@
+007cc730	93.5	900	45	default	ternary handle store keeps the re-test; orig per-branch stores (ebx=0) not reproduced
+007d4890	100.0	180	1	default	SecureUInt Get/Set inline (XOR mask or Ordinal_5020/5021)
+007f8570	100.0	420	5	default	ctor: member structs with inline ctors put the vptr store first (plain fields scheduled it last)

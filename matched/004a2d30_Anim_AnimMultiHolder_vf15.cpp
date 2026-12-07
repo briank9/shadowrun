@@ -1,4 +1,4 @@
-// STATUS: 0.0% not yet checked
+// STATUS: MATCH
 struct Inner {
     virtual void s0();
     virtual void s1();

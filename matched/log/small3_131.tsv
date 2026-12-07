@@ -1,0 +1,20 @@
+00bd7f50	100.0	0	7	default	virtual dtor out-of-line + operator delete; ??_G symbol
+00401f70	100.0	0	1	default	InterlockedDecrement dllimport, Mem_FreeOrRelease stdcall
+00405050	100.0	0	2	default	GetCurrentProcess call arg order: TerminateProcess(GetCurrentProcess(), 0)
+00408cf0	100.0	0	0	default	already matched
+004194b0	100.0	0	1	default	_eh_vector_destructor_iterator_ stdcall, dtor fn pointer as StrBuf_Release
+004273a0	100.0	0	0	default	already matched (appeared in matched/ during run)
+00428860	100.0	0	1	default	thiscall, stdcall Registry_MarkEntryLocked, qualified base call
+0045ecb0	100.0	0	2	default	volatile char z=0 read back as *(volatile int*)&z twice (byte store, dword reads)
+00469160	100.0	0	1	default	returns *this, strchr import via IAT, Str_Unshare stdcall
+0047c8e0	100.0	0	2	default	virtual vf02; WriteSizeWord thiscall this, ser at +0x40 thiscall; cmp 0 jg = b[3] <= 0
+0048f800	100.0	0	5	default	real virtual slot 7 (thiscall, ecx untouched = this), flag/handle fields
+004995b0	100.0	0	3	default	returns int (bool version gave mov al,1 instead of mov eax,1); pad 0xc/0x1c flags
+004b0660	100.0	0	2	default	count cached in local n; element in local e (eax)
+004ca290	100.0	0	1	default	dllimport InterlockedCompareExchange in do-while, field at +0xdc
+004da2a0	100.0	0	1	default	float arg, cdecl SetRTPCValue, enabled byte at +0xd
+004ef7f0	50.0	0	8	default	thiscall fn-ptr callee (ecx=this, 1 stack arg); push hoisting and null-branch register differ
+0051e120	38.3	0	6	default	virtual float slot 0x130 + tail jmp slot 0x1a0 ok; original uses fldz/fcompi (not reproduced)
+0053a8f0	100.0	0	1	default	virtual slots via cast (thiscall), global renderer, field at +8
+00555630	100.0	0	1	default	four float copies (x87 fld/fstp) into this+0x180
+0055f1c0	100.0	0	1	default	same template as StrArray_Destroy (0x18 elements, dtor 0x55e8f0)

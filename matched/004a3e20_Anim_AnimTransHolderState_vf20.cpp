@@ -1,4 +1,4 @@
-// STATUS: 0.0% not yet checked
+// STATUS: MATCH
 // FLAGS: /Od /Gy
 struct Child {
     virtual void s0();

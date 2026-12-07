@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00488c70
 struct GlobalObj {
     virtual void Release(int flags);

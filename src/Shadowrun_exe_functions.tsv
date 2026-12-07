@@ -2273,6 +2273,7 @@ address	name	size	file
 0045bee0	CDedicatedServerGateway::vf03	731	Shadowrun_exe_0004.c
 0045c1c0	Init_Tag14Entry	30	Shadowrun_exe_0004.c
 0045c1e0	w_memset	19	Shadowrun_exe_0004.c
+0045c200	Xui_SetHelperTag13	39	Shadowrun_exe_0004.c
 0045c230	Obj_ResetAndStoreC	41	Shadowrun_exe_0004.c
 0045c260	XUIMessageBox::vf02	143	Shadowrun_exe_0004.c
 0045c2f0	Ui_SetBadDiskState	93	Shadowrun_exe_0004.c

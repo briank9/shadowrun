@@ -1,0 +1,20 @@
+0067e600	100.0	0	1	default	KeyPair dtor: member ctor_dtor call, returns this
+0067e690	100.0	0	1	default	KeyPair init: thiscall stdcall-style arg via member call, returns this
+00681200	100.0	0	2	default	bool-like int check chain; ordering needs nested ifs and return 0
+0068f910	100.0	0	1	default	ternary null pointer + pair copy, thiscall ret 4
+0069f360	57.1	0	6	default	copy 4 dwords to out ptr: out loaded first in orig; struct copy gives movq (2.4); noarch flag still wrong order
+006ba0b0	100.0	0	5	/O2 /Gy /EHsc /arch:SSE2 /fp:fast	float compare needs /fp:fast (default promotes to double)
+006c0100	100.0	0	1	default	array delete template (elem 0x30), cookie at -4
+006e8b90	100.0	0	2	default	thiscall vf with member call and conditional member call at +0x60
+006fb470	100.0	0	2	default	global release via inline helper taking pointer
+006fbad0	100.0	0	1	default	virtual slot 16/20 forwarding, int result
+007111b0	100.0	0	1	default	array delete template (elem 0x68)
+0073b1e0	100.0	0	1	default	scalar deleting dtor: class operator delete = Mem_FreeOrRelease
+0074c210	100.0	0	1	default	cdecl 16-byte copy loop (movq halves) with while
+00752050	100.0	0	5	default	virtual slot 64 (0x100) bool; ternary return true:false gives al-only form
+00753e40	100.0	0	1	default	returns Vec4i by value (sret hidden pointer, ret 4)
+00755200	100.0	0	2	default	Key2 by-value copy ctor arg, find then f48 with if(n!=0) return
+007a4a70	100.0	0	1	default	array delete template (elem 0x40), cookie at -0x10
+007a66b0	100.0	0	3	default	bool index test: (idx & 0x80000000)==0 gives js form
+007d22a0	100.0	0	1	default	pair copy from source (same as 0068f910 template)
+007fd550	100.0	0	1	default	array delete template (elem 0x0c)
