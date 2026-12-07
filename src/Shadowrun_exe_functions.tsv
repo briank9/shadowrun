@@ -22179,7 +22179,7 @@ address	name	size	file
 00940420	sr::Biped::vfA8	124	Shadowrun_exe_0044.c
 009404a0	sr::Biped::vfA7	138	Shadowrun_exe_0044.c
 00940530	sr::Biped::vf9C	135	Shadowrun_exe_0044.c
-009405c0	Find_HandleSlotIndex	141	Shadowrun_exe_0044.c
+009405c0	Find_HandleSlotIndex	151	Shadowrun_exe_0044.c
 00940660	Party_CountEligibleMembers	189	Shadowrun_exe_0044.c
 00940730	FUN_00940730	267	Shadowrun_exe_0044.c
 00940840	sr::Biped::vfA0	103	Shadowrun_exe_0044.c
@@ -22439,7 +22439,7 @@ address	name	size	file
 00958f70	Timer_CheckDeadline	32	Shadowrun_exe_0044.c
 00958f90	sr::srAIStimulus::vf0A	104	Shadowrun_exe_0044.c
 00959010	sr::srAIEmotion::ctor_dtor	25	Shadowrun_exe_0044.c
-00959040	sr::srAIEmotion::vf03	46	Shadowrun_exe_0044.c
+00959040	sr::srAIEmotion::vf03	217	Shadowrun_exe_0044.c
 00959130	sr::srAIEmotion::vf05	70	Shadowrun_exe_0044.c
 00959180	sr::srAIEmotion::vf04	31	Shadowrun_exe_0044.c
 009591d0	sr::srAIEmotion::vf00	39	Shadowrun_exe_0044.c

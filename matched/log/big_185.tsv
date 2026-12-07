@@ -1,0 +1,3 @@
+00658170	100.0	300	5	default	ctor: base ctor + bool a8 + member ac ctor; inline SetTask(p){f90=p; if(f90) f90->AddRef();}
+006f91a0	100.0	200	1	default	non-virtual dtor, empty body: TableRef +0x80,+0x84, RefStr +0x88 (copied 004b2c50)
+00731590	100.0	180	1	default	ctor (mov eax,ecx = returns this), body stores in asm order

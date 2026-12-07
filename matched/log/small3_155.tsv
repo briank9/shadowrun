@@ -1,0 +1,20 @@
+00b8082e	100.0	83	8	/O1 /Gy	thiscall Table member (ecx=v), stdcall helper, fallthrough is p2!=0
+00b8163b	100.0	27	2	/O1 /Gy	stdcall 2 args; thiscall member on the Lookup result (stub body ok)
+00b88ea6	100.0	51	3	/O1 /Oy- /GS- /Gy	existing near-miss rewritten: out ptr is esi (static __stdcall helper, esi 2nd arg), XUIData second dword stored via out
+00b8907b	100.0	0	0	-	already matched
+0045a0f0	100.0	0	0	-	already matched
+00b9b743	34.7	65	8	/O2 /Gy /EHsc (default)	four SafeFree+zero stores; edi save/arg scheduling differs, no variant fixed it
+00b9bb08	15.2	33	4	default	virtual slot 1 call emitted as mov edx,[eax+4]; call edx, original call [eax+4]; cast fn-ptr form did not change it
+00ba7edb	100.0	13	1	/O1 /Gy	thiscall list append, 1 stack arg, and [x],0 = O1
+00ba8c5a	100.0	13	1	/O1 /Gy	cdecl init, stdcall helpers, and [x],0 at O1
+00ba8c88	49.0	49	9	default	CS imports + loop; callee must clobber regs (extern call inside) or loop var goes to ecx; lock addr not kept in edi
+00bab27c	100.0	22	2	/O1 /Oy- /Gy	stdcall 9 args, fn-ptr slot call with sub as first stack arg; /Oy- stops the tail jmp
+00bab48d	95.7	56	6	default	last gap: early-exit jne lands past mov eax,edi (compiler reuses eax=r); no variant fixed it
+00bab855	8.8	21	1	/O2 /Gy	x87 implicit arg: fld dword then call with no push and no add esp; not expressible in C (helper is asm-like)
+00bb2fb9	100.0	14	1	/O1 /Gy	stdcall refcount release, dec via O1
+00bd90c0	100.0	16	1	default	thiscall returning this; FindEntryByNameB is a thiscall on the table (ecx=p2)
+00bdaa50	100.0	33	2	default	thiscall returns *this (mov eax,ecx first); do-while with pre-test
+00bdb340	100.0	20	2	default	thiscall, TlsGetValue dllimport, scaled count computed before the TLS call
+00438290	100.0	30	4	default	thiscall; shift count read through an int pointer; 64-bit shift + mask; return-1 branch first
+00468f60	100.0	14	1	default	thiscall string holder; cdecl _mbstrnlen/_mbsupr_s dllimport; COW check via s-4
+00470c10	100.0	16	1	default	thiscall returns *this; head node init via cdecl alloc, zeroed counters

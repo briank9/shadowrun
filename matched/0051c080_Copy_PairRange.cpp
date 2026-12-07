@@ -1,17 +1,12 @@
-// STATUS: 62.8% register allocation: original keeps first in ecx and out in eax (ours swapped); loop shape tried 3 ways
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <vector>
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+extern void* DAT_011e86d8;
+struct E { int a[2]; };
+template<> inline void std::allocator<E>::deallocate(E* p, size_t) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+typedef std::vector<E> M;
 
-// FUNCTION: 0x0051c080
-void Copy_PairRange(int* first, int* last, int* out)
-{
-    if (first == last) {
-        return;
-    }
-    do {
-        if (out != 0) {
-            out[0] = first[0];
-            out[1] = first[1];
-        }
-        first += 2;
-        out += 2;
-    } while (first != last);
-}
+// FUNCTION: 0051c080
+void Use(M& v, M::iterator w, unsigned int n, const E& r) { v.insert(w, n, r); }

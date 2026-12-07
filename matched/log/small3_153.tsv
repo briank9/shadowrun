@@ -1,0 +1,20 @@
+00709aa0	100.0	27	2	default	Array dtor block, stdcall eh_vector iter + free
+00714430	100.0	22	2	default	InterlockedIncrement wrapper: out-ptr store, returns out
+0072c980	100.0	25	1	default	check helper then clear field 0xb0c
+00737c30	100.0	25	1	default	thiscall setter: find child, store if changed, dirty flag, notify
+00737c60	100.0	25	1	default	same shape as 00737c30, offset 0x48
+0074d060	100.0	0	0	already matched	
+0076eb80	100.0	0	1	default	scalar deleting dtor: two bases (second vptr at +0x50), class operator delete via MemFreeOrRelease
+00760660	21.7	0	11	default	PARTIAL: 8.7 on disk (header wrongly MATCH, file read-only); best 21.7 in matched/scratch/small3_153_vf05_v3.cpp; original has extra jbe after zero test
+0073ff70	100.0	0	1	default	virtual Test(slot) gate, slot>=4 returns flag
+00737c90	100.0	0	1	default	same shape as 00737c30, offset 0x18 (file existed; overwritten by my write, same as scored MATCH)
+0077cf30	65.2	0	3	default	PARTIAL: pass-through call of 4 args, eax=this, returns callee result; /O1 gives 47.8
+007cd1a0	100.0	0	2	default	virtual calls slot 48 then slot 45 on this; condition is == (body on equal)
+007d3950	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2 /fp:fast	float compare > extern const float, null test then resolve at +0x1c
+007d3980	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /fp:fast	same shape as 007d3950 offset 0x6a8
+008c13d0	100.0	0	2	/O2 /Gy /EHsc	null-check first, then type in {0x13,0x17}, out byte
+00890dd0	45.5	0	5	/O2 /Gy /EHsc	PARTIAL: x87 compare vs 1.0 (fld1/fcompi in original)
+008c5470	56.5	0	3	default	PARTIAL ctor: base ctor(arg), vptr, tail zero stores, float from extern const; load ordering differs
+008bb5b0	15.2	0	1	default	PARTIAL: lockstep copy loop register form
+008f94e0	33.8	0	2	default	PARTIAL: five vptr stores in original, ours duplicates sub-object vptrs
+008ff880	69.6	0	3	default	PARTIAL: found item must sit in esi, iterator in eax

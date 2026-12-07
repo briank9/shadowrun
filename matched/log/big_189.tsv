@@ -1,0 +1,3 @@
+00947610	100.0	120	1	default	ctor, base dtor state 0
+00961480	100.0	90	2	default	switch jump table, else-branch first
+00a50080	100.0	200	3	default	hkClassMember::getSizeInBytes (Havok); type via if, enum bits loaded before nelem

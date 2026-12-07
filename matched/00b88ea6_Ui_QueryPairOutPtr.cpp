@@ -1,4 +1,4 @@
-// STATUS: 65.2% rec3 auto-generated caller draft (XUI helper + Resource_InvokeChainForHandle); caller-specific logic still differs
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /GS- /Gy
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
@@ -26,7 +26,8 @@ static __declspec(noinline) void _XuiMessageExtra(XUIMessage* pMsg, void* pData,
 }
 
 struct XUIData {
-    char pad0[8];
+    unsigned first;
+    unsigned second;
 };
 
 static __declspec(noinline) void __stdcall Rec_InitTag7D7Zeroed(XUIMessage* pMsg, XUIData* pData)
@@ -37,11 +38,20 @@ static __declspec(noinline) void __stdcall Rec_InitTag7D7Zeroed(XUIMessage* pMsg
 
 int __stdcall Resource_InvokeChainForHandle(int h, XUIMessage* m);
 
-// FUNCTION: 00b88ea6 ?Ui_QueryPairOutPtr@@YGHH@Z
-int __stdcall Ui_QueryPairOutPtr(int hObj)
+// FUNCTION: 00b88ea6 ?Ui_QueryPairOutPtr@@YGHHPAI@Z
+static __declspec(noinline) int __stdcall Ui_QueryPairOutPtr(int hObj, unsigned* out)
 {
     XUIMessage msg;
     XUIData d;
     Rec_InitTag7D7Zeroed(&msg, &d);
-    return Resource_InvokeChainForHandle(hObj, &msg);
+    Resource_InvokeChainForHandle(hObj, &msg);
+    if (out != 0) {
+        *out = d.second;
+    }
+    return d.first;
+}
+
+int __stdcall Caller(int hObj, unsigned* out)
+{
+    return Ui_QueryPairOutPtr(hObj, out);
 }

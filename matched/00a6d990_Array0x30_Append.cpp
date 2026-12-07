@@ -1,0 +1,19 @@
+// STATUS: MATCH
+void __cdecl Buffer_GrowDoubleCopy(void* self, int elemSize);
+
+struct Array0x30 {
+  char* data_0;
+  int count_4;
+  unsigned int cap_8;
+  void* Append();
+};
+
+// FUNCTION: 00a6d990
+void* Array0x30::Append() {
+  if (count_4 == (int)(cap_8 & 0x3fffffffU)) {
+    Buffer_GrowDoubleCopy(this, 0x30);
+  }
+  void* r = count_4 * 0x30 + data_0;
+  count_4 = count_4 + 1;
+  return r;
+}

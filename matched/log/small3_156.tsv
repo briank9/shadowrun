@@ -1,0 +1,20 @@
+00470e50	100.0	0	2	-	List::InitSentinel returns this (mov eax,esi); AllocNode thiscall
+0047aa80	100.0	0	1	-	Thread ctor (GetCurrentThreadId import, vptr)
+00487be0	100.0	0	1	-	Profiler::StartNode (x87 double copy; loop reuses esi)
+004a1770	100.0	0	0	-	already matched
+004ba8b0	95.7	0	9	-	Queue::EnqueueType2: last diff mov edx,[eax+8] vs mov eax,[eax+8] for the list advance; local/typed/cast variants same
+004f4be0	100.0	0	1	-	List::ForEachCallback (cdecl cb(data,value))
+005053f0	100.0	0	0	-	already matched
+00505ae0	100.0	0	0	-	already matched
+0050ce00	100.0	0	0	-	already matched
+0051b180	100.0	0	3	-	Cinema::vf18: early-exit if (f28 && v20()) around v15 + Finish
+00534710	100.0	0	1	-	Tree::InitHeader returns this (same shape as InitSentinel, flag at +0x25)
+0054ee30	100.0	0	1	-	Table::SetSlotValue (3 args, ret 0xc)
+0056fd60	100.0	0	0	-	already matched
+00578eb0	100.0	0	0	-	already matched
+0058bad0	100.0	0	0	-	already matched
+005989c0	100.0	0	1	-	PositionInfo ctor: member ctor with 0xff, then Set(a)
+005aa6e0	100.0	0	0	-	already matched
+005abc00	100.0	0	0	-	already matched
+005b46a0	100.0	0	1	-	CinemaTrigger::vf34 (virtual slot 56 with 0 / 1)
+005bae10	100.0	0	1	-	Tree::InitHead (same shape, flag at +0x19)

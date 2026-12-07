@@ -1,0 +1,3 @@
+0093f9e0	100.0	30	1	default	MATCH copy of 0093f950 (data at +0x85c)
+0093fa70	100.0	30	1	default	MATCH copy of 0093f950 (data at +0x854)
+009405c0	100.0	420	14	default	MATCH dead volatile copy of own handle entry + loop; Resolve(const unsigned&) with hh read between the two stores fixed esi/edi swap; real size 151 (TSV 141)

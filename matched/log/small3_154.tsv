@@ -1,0 +1,20 @@
+009075a0	100.0	25	2	default	CS lock + flag clear; pad_d4 keeps cs at +0xd8
+00908490	100.0	20	1	default	thiscall wrapper, ecx passed through to member Events_InsertSortedEntry
+00914a90	100.0	20	1	default	free-if-set member + three zero stores
+00924170	100.0	0	0	already matched	already matched
+0093ffc0	100.0	70	3	default	Slot4 must be 4 bytes (empty struct is 1); count return type int
+00959040	41.1	120	4	default	PARTIAL: switch state load sunk into cases (original hoists to ecx); TSV size 46 is bogus, real function ~236 bytes (jump table at 0x95911c). File header says MATCH by mistake and is read-only, needs status fix
+00964ba0	100.0	20	1	default	pointer + index*4 via two members
+0097d5b0	100.0	60	3	default	if/else with the tail call in the else branch gives original layout
+009847c0	100.0	120	5	default	scalar deleting dtor: __forceinline in-class virtual dtor + nothrow base (no EH frame)
+00a43cf0	100.0	40	2	default	thiscall member call before fill loop; return &f4
+00a6d450	100.0	0	0	already matched	already matched
+00a6d990	100.0	40	2	default	append: compute element address before count increment
+00a94ce0	100.0	40	2	default	returns this (mov eax,ecx first); byte fields order b20/b21/b22 by stores
+00aa3900	100.0	60	2	/O2 /Gy	x87: local float copy v = f_dc needed before compare
+00ab5d50	100.0	25	1	default	same template as 00a6d990 with stride 0x50
+00ac9dc0	100.0	0	0	already matched	already matched
+00ad4e90	100.0	50	3	default	E12* return with count increment after address (variant v1)
+00ae87d0	89.1	120	4	default	frame is sub 0x0c (original sub 0x18); helper object location not reproduced
+00b7894f	100.0	70	3	/O1 /Gy	returns this; free callee for second call (no ecx reload); extern vtable symbol
+00b7ebae	100.0	30	1	/O1 /Gy	stdcall loop, 0x44 stride

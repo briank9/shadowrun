@@ -1,0 +1,3 @@
+00aa54d0	100.0	150	2	default	Havok hkArray loops; direct m_data+m_size (begin()/end() accessors add a mov copy)
+00ae0b10	100.0	240	3	/O2 /Gy	Havok x87; hkArray pushBack + expandOne; __declspec(align(16)) hkVector4* gives and esp,-16 + push ecx
+00b3bf10	100.0	90	1	/O2 /Gy	hkVector4::isNormalized4, copied from sister 00b3be80
