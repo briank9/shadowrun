@@ -1,0 +1,3 @@
+0048a3f0	100.0	600	13	default	Pool header fields next/f14/f18 volatile (lock-free pool), loop as inline Build()
+0049a730	100.0	420	9	default	__stdcall; RegKey local (ctor 674140, dtor 674500), no char[] (avoids /GS buffer cookie); value read before name into locals
+004b38b0	100.0	180	1	default	float virtuals; float/float math goes through double by itself

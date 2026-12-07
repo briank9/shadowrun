@@ -1,0 +1,3 @@
+004bd6c0	100.0	240	1	default	ctor: base ReadCommand(a,b,c,d,0x7f), list-like member with inline ctor (head=Buynode(), size=0), flags mask
+004d1000	100.0	200	1	default	compiler ??_E of non-virtual 0x34 class (3 Buf members, class op delete/delete[]), emitted via delete[] p; symbol on FUNCTION line
+004edbb0	100.0	240	2	default	inline Has() (Enter/PruneStale/Leave) + __forceinline Add() with ScopedLock (lock lands in dead arg slot)
