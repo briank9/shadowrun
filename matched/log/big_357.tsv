@@ -1,0 +1,3 @@
+00672a30	100.0	23	1	default	NRVO WString return (EH flag state), WStr r declared after the FormatMessageW call
+00693160	100.0	30	2	default	serialize: per-field inline Stream helper (if mode==2 Read else Write) hoists arg push above the branch
+006db2d0	100.0	11	1	default	virtual dtor: 7 member Release() vcalls + out-of-line base dtor (EH state 0)

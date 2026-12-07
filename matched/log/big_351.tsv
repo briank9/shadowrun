@@ -1,0 +1,3 @@
+00b98585	100.0	21	3	/O1 /Oy- /Gy	last out-count local in its own {} block -> placed in dead param slot
+00bb457a	100.0	30	2	/O1 /Oy- /Gy	xnamath XMVectorReciprocal (no-intrinsics) as __forceinline inside a by-value wrapper (gives V/Result copies)
+00404df0	100.0	41	6	/O2 /Gy /EHsc /arch:SSE2 /MD	/MD for IAT atoi/_itoa_s; two separate if(!x) return false give the jne-to-body layout

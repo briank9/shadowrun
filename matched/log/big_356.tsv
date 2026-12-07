@@ -1,0 +1,3 @@
+006304d0	100.0	17	1	default	OVERLAPPED x2 + CreateEventA + Ordinal_5274 stdcall
+00635dd0	100.0	35	3	default	sister of 00635c10; ctor throw(), new into a local before Push (one-expr form duplicates the tail)
+0063f340	100.0	57	5	default	sister of 00643de0; PortAddress as inline Set() struct fixes store order; pack(2) 10-byte addr, align(8) id base
