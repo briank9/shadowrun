@@ -1,0 +1,13 @@
+005bf0c0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 (default)	nt3_gen MATCH size=0x1d0 off=472 types=[] ret=False
+00771160	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 (default)	nt3_gen MATCH size=0x78 off=384 types=[] ret=False
+007711f0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 (default)	nt3_gen MATCH size=0x2c off=388 types=[] ret=False
+00771280	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 (default)	nt3_gen MATCH size=0x18 off=136 types=[] ret=False
+00771100	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 (default)	nt3_gen MATCH size=0x470 off=472 types=[] ret=False
+005bed10	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 (default)	nt3_gen MATCH size=0x4d0 off=None types=['int'] ret=False
+005beda0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 (default)	nt3_gen MATCH size=0x4d0 off=None types=['int', 'int', 'float', 'int'] ret=False
+00770fc0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 (default)	nt3_gen MATCH size=0x520 off=None types=['int', 'int', 'float', 'int'] ret=False
+005bee40	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 (default)	nt3_gen MATCH size=0x4d0 off=None types=['int', 'float', 'float'] ret=False
+00771060	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 (default)	nt3_gen MATCH size=0x520 off=None types=['int', 'float', 'float'] ret=False
+0073b210	100.0	60	1	default	nt3 hand: return new T(a,b) then p->vf04(b) (state -1 before virtual call)
+0073b2c0	100.0	60	1	default	nt3 hand: as 0073b210 + p->Set(c)
+00726f10	100.0	120	2	default	nt3 hand: if (IsOn()) QueueApply(new PlayerIdentifier(a,b)); inline bool accessor -> mov al/test al

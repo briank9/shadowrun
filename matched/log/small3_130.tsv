@@ -1,0 +1,20 @@
+00b803aa	100.0	0	0	-	already matched
+00b88690	100.0	0	0	-	already matched
+00b89173	100.0	0	0	-	already matched
+00baeece	100.0	0	0	-	already matched
+00b8aacd	100.0	10	1	default	stdcall void-like wrapper, int field, 3 calls
+00b8d88f	100.0	74	8	/O1 /Gy	thiscall deferred flush; /O2 gave 29.5% (extra early loads), /O1 matches
+00b970c6	100.0	15	1	default	stdcall 11-dword zero store (seconds approximate: timer shared)
+00b9a75f	100.0	70	9	/O1 /Gy	call to arr at +0xc is a pointer; /O2 tail-jumps the callee, /O1 keeps call+ret (seconds approximate: timer shared with prior fn)
+00b9c226	34.1	40	7	default	push-direct args match; this kept in esi, original keeps this in edi plus dead xor esi,esi (not solved)
+00ba115e	100.0	25	1	default	InterlockedDecrement dllimport, vtable extern, SafeFree stdcall
+00ba1851	100.0	15	1	default	same as 00ba115e with offset 0x10 (seconds approximate: shared timer)
+00ba4ced	100.0	90	3	/O1 /Oy- /Gy	push ebp frame needs /Oy-; /O2 gives 42.6%
+00ba5418	30.6	150	8	default	virtual Release via [ecx+8] with stdcall this; compiler loads slot into reg; partial
+00bb441d	100.0	40	3	/O1 /Oy- /Gy	x87 stdcall negate of 4 floats; push-ebp frame; /O2 default gives 16.7%; /O2 /Oy- /Gy /EHsc also matches
+00bb4873	82.9	120	5	/O1 /Oy- /Gy	push ebp frame; original stores result to ebp+0x28 (outside args), not reproduced
+00bb489c	82.9	60	3	/O1 /Oy- /Gy	same as Vec4_BroadcastDot (ebp+0x28 temp not reproduced)
+00bc1040	100.0	60	1	default	thiscall, Class_CreateDefaultNode no-arg; fields at 4/8/0x29
+00bc4490	100.0	80	3	default	CS at this+0x5d4 (EnterCriticalSection dllimport); base Dice::vf01 direct thiscall
+00bcd1f0	100.0	90	5	default	virtual slot 0x44 via function ptr (stdcall, this pushed); 28-byte frame: buf[7], return buf[6]
+00bcde40	100.0	60	2	default	thiscall via table[idx] with 2 floats and int, ret 0x10

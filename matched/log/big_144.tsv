@@ -1,0 +1,3 @@
+00633890	100.0	600	9	default	thiscall root->Register(buf, root); MemTag alloc/free
+00638370	100.0	420	4	default	ctor returns this; grouped stores in inline sub-struct Set/Init
+0067d340	100.0	180	1	default	thiscall copy; plain memcpy call

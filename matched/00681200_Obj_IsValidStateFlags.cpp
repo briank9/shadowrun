@@ -1,3 +1,4 @@
+// STATUS: MATCH
 struct FlagSub {
     char pad_0[0xca];
     char b_ca;

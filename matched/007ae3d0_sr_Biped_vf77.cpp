@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // sr::Biped::vf77: if the handle at +0xF90 resolves and the global manager exists, returns
 // o->field_ac minus the manager's scaled value for the resolved object; otherwise the base VTV::vf77.
 struct Target;
@@ -7,9 +8,10 @@ extern HandleEntry g_HandleTable[];
 __forceinline Target* Resolve(HandleEntry* p, unsigned h) {
   volatile HandleEntry* q = p;
   Target* o = q->obj; unsigned t = q->tag;
-  unsigned hh = h;
   volatile HandleEntry e;
-  e.obj = o; e.tag = t;
+  e.obj = o;
+  unsigned hh = h;
+  e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
   if (a == b) return e.obj;
@@ -35,6 +37,7 @@ struct Biped : VTV {
 float Biped::vf77(VTVArg* o) {
   Target* t = Resolve(&g_HandleTable[hF90 & 0xffff], hF90);
   if (t == 0) return VTV::vf77(o);
-  if (g_Mgr_0127905c == 0) return VTV::vf77(o);
-  return o->field_ac - g_Mgr_0127905c->Calc_ScaledWithNeighborDelta(t);
+  Mgr* m = g_Mgr_0127905c;
+  if (m != 0) return o->field_ac - m->Calc_ScaledWithNeighborDelta(t);
+  return VTV::vf77(o);
 }

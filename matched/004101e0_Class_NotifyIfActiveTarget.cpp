@@ -1,28 +1,38 @@
-// STATUS: 22.2% register/argument order differs: the original loads the stack arg (target field) into ecx before loading the byte arg into eax; ours loads the field into eax
-// FLAGS: /O2 /Gy
-struct Target {
-    char pad_0[0x15d0];
-    int f_15d0;
+// STATUS: MATCH
+#include <string.h>
+#pragma intrinsic(memset)
+struct TaggedRec {
+    int kind; int tag; int z8; int count; void* ptr;
 };
-extern Target* g_target;
-extern volatile int g_sink_helper;
-
-// callee at 0x408d80 takes a byte in eax and one stack int (cdecl): helper written in the same file
-static __declspec(noinline) void Wrap_InitStoreDwordInvoke(unsigned char a, int b) {
-    g_sink_helper = a + b;
+extern void __cdecl Rec_Fill(void* p, int zero, int n);
+static __declspec(noinline) void Rec_Init(TaggedRec* r, int t) { memset(r, 0, 0x14); r->kind = 0x14; r->tag = t; }
+static __declspec(noinline) void SetPtr(TaggedRec* r, void* p, int n) {
+    r->ptr = p;
+    Rec_Fill(p, 0, n);
+    r->count = n;
 }
-
-struct Class {
-    char pad_0[0x68];
-    Target* f_68;
-    void NotifyIfActiveTarget(unsigned char a);
+struct Data1 {
+    int f0;
 };
-
-// FUNCTION: 004101e0
-void Class::NotifyIfActiveTarget(unsigned char a) {
-    Target* t = g_target;
-    if (t != 0 && f_68 == t) {
-        int v = t->f_15d0;
-        Wrap_InitStoreDwordInvoke(a, v);
-    }
+static __declspec(noinline) void Helper1(TaggedRec* self, Data1* p, int a0) {
+    Rec_Init(self, 0x12);
+    SetPtr(self, p, 0x4);
+    p->f0 = a0;
+}
+int __stdcall Send(int h, TaggedRec* m);
+static __declspec(noinline) int Wrap_InitStoreDwordInvoke(int h, int v) {
+    TaggedRec m; Data1 d;
+    Helper1(&m, &d, v);
+    return Send(h, &m);
+}
+struct Owner { char pad[0x15d0]; int h; };
+extern Owner* g_owner;
+struct Target {
+    int pad0[26]; Owner* f68;
+    void Class_NotifyIfActiveTarget(bool b);
+};
+// FUNCTION: 004101e0 ?Class_NotifyIfActiveTarget@Target@@QAEX_N@Z
+void Target::Class_NotifyIfActiveTarget(bool b) {
+    Owner* o = g_owner;
+    if (o && f68 == o) Wrap_InitStoreDwordInvoke(o->h, b);
 }

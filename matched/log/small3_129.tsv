@@ -1,0 +1,20 @@
+0081cf40	100.0	23	2	default	cdecl loop, memcpy intrinsic 56 bytes = rep movsd
+00864ed0	100.0	26	2	default	Hologram::vf2A: byte flag at +0x2c, handles 4-byte member at +0x28
+00888c90	100.0	16	2	default	thiscall 2 args; test p first (if p!=0 branch is fall-through)
+008898f0	100.0	51	4	default	vf00(int unused) ret 4; volatile local e, obj loaded then tag loaded before stores
+00889920	100.0	5	1	default	base call VTVBase::vf15 then flag428 test, lookup at +0xbc
+008cf450	58.1	53	8	default	virtual call via global ifc (edx in orig); last branch/xor al,al and ecx test not reproduced
+00976640	100.0	31	6	default	memset intrinsic 16 bytes at +0x64 (pxor once, two movq), mov word +0x74, movq +0x76; returns this
+00976690	100.0	13	1	default	thiscall char flag, do-while loop with i>5 test first
+00989f50	100.0	0	1	default	cdecl PE header validate (BOOL from compare)
+00a3bb95	31.0	50	4	/O2 /Oy- /Gy /hotpatch	hotpatch prologue (mov edi,edi) and frame match via flags; arg-from-frame pushes and jbe layout not reproduced
+00a5af90	100.0	13	1	default	virtual loop First()/Next(i) until -1, count
+00b79b9a	61.9	48	3	default	thiscall teardown: two thiscall dtors with push 3, SafeFree stdcall; memory push of [esi+0x14] not reproduced
+00b7f0ab	31.0	30	3	default	Enter/Leave CS (dllimport stdcall) + vec PushElement(&param); the cs pointer kept in esi not reproduced
+0082edf0	100.0	73	4	default	switch jump table (6 cases), thiscall svc calls; real size 224 (Ghidra size 41 is truncated)
+00832be0	100.0	21	3	default	vec index read; reload of begin via volatile pointer-to-pointer for the final read
+00b7fba2	100.0	0	0	-	already matched
+00b7fc56	100.0	0	0	-	already matched
+00b7fc7f	100.0	0	0	-	already matched
+00b7ff70	100.0	0	0	-	already matched
+00b7ff99	100.0	0	0	-	already matched

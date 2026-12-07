@@ -1,4 +1,4 @@
-// STATUS: 0.0% not attempted yet
+// STATUS: MATCH
 struct RigSerial {
     void WriteRange(void* a, int* b);
 };

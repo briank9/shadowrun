@@ -1,3 +1,4 @@
+// STATUS: MATCH
 struct PairSrc {
     char pad_0[0x48];
     int a;
