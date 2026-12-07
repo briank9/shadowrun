@@ -1,0 +1,20 @@
+0043ca30	100.0	36	2	default	bool param of SetEnabledFlagBit; global ItemMgr thiscall
+0047b080	100.0	0	0	default	already matched
+004ac8c0	100.0	0	0	default	already matched
+004d0440	100.0	0	0	default	already matched
+004d3fc0	100.0	0	0	default	already matched
+004d4d80	100.0	0	0	default	already matched
+0053b6d0	100.0	0	0	default	already matched
+00453000	100.0	18	1	default	virtual-slot body: base ctor_dtor call, tail jump to OnTransitionComplete
+00467bc0	100.0	21	2	default	dllimport swscanf_s cdecl; local copy of *s before the float pointers
+0046fd40	100.0	21	2	default	thiscall returning this; alloc call then sentinel self-links (ret 8)
+0046fd70	100.0	10	1	default	sister of 0046fd40: flag at node+0x15, alloc 46f620
+0048b0e0	84.8	71	8	/O2 /GS- /Gy	packed 36-byte attrs struct; success path matches; failure return -1 form (or edx,eax) not reproduced
+0048f5c0	88.9	46	6	default	ctor with virtual dtor; vptr literal vs symbol and early c load differ
+004b4c90	100.0	20	2	default	returns this (mov eax,ecx first); char zeros via cl
+004b56c0	100.0	14	1	default	stdcall import Ordinal_5017 + stdcall free helper; returns this; byte flag arg
+004b5760	100.0	12	1	default	for loop over global item list calling stdcall Ordinal_5017
+004bd910	100.0	15	1	default	DeleteCriticalSection import, member PopHeadAndFree, stdcall free helper
+004ed120	100.0	13	1	default	Enter/LeaveCriticalSection imports around member HandleList::RemoveMatching at +0xd0
+00533ba0	100.0	10	1	default	sister of 0046fd40: flag at node+0x25, returns this
+00545b20	100.0	17	1	default	guarded cdecl call FPStateSaver_ctor(a,b,u->v4); u = p44 or p40

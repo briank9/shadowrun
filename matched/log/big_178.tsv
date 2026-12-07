@@ -1,0 +1,3 @@
+00901c00	100.0	17	1	default	base vf02 + version<=0 -> six Stream vf07 Serialize(field,size)
+00907930	100.0	17	1	default	same shape as 00901c00, six 4-byte fields b0..c4
+00949c50	100.0	99	5	default	ctor: embedded Identifier : Pair, IdHead(vptr) at +0x10; Set(const Identifier&) converts &id to Pair* (null-checked)

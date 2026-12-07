@@ -1,0 +1,20 @@
+00b88930	100.0	0	0	-	already matched
+00b88a32	100.0	0	0	-	already matched
+00b88a5e	100.0	0	0	-	already matched
+00b88b9e	100.0	0	0	-	already matched
+00b88c15	100.0	0	0	-	already matched
+00b88cea	100.0	0	0	-	already matched
+00b8a250	21.3	-	8	/O2 /Gy /EHsc (default, plus volatile float fields)	ours hoists the first flag OR (mov eax,2 + or reg); original keeps float stores first then immediate ORs, second OR kept
+00b98c5e	34.1	-	0	/O1 /Oy- /GS- /Gy	existing rec3 draft left unchanged (not re-tuned); its signature (stdcall int hObj) looks wrong: original is a thiscall with no args, first callee gets eax=buf plus one stack arg
+00b9962e	100.0	-	2	/O1 /Gy	MATCH: SafeFree_Object is __stdcall (no add esp), mov [x],0 needs /O1
+00b9d41f	100.0	-	1	/O1 /Gy	MATCH: template copy loop + loop zero, returns this
+00ba9291	18.4	-	6	default	ours uses eax for index and esi for count and tail-jumps ClearAtIndex; original calls it (push esi; call; pop; ret 4)
+00bab128	100.0	-	2	/O1 /Oy- /Gy	MATCH: COM-style vtable call, __stdcall, 7 args, ret 0x1c
+00baf0bb	100.0	0	0	-	already matched
+00baf311	100.0	-	2	/O1 /Gy	MATCH: returns this, stdcall callee with pushes straight from stack
+00bb2fe7	34.1	-	5	/O1 /Oy- /Gy /GS-	register-ABI guess: out pointer in eax and value in edi in original; ours gives out in ecx / value in eax
+00bc84f0	100.0	-	4	default (/O2 /Gy /EHsc)	MATCH: returns this; volatile f8/fc keep the dead zero stores; vptr store stays first
+00bcfeb0	100.0	-	1	default (/O2 /Gy /EHsc)	MATCH: stdcall Mem_FreeOrRelease with a global tag
+0040f8e0	15.6	-	6	default	bool result via sete with two jne to one block; ours folds constant returns
+0041f290	100.0	0	0	-	already matched
+0043c9c0	100.0	-	1	default	MATCH: thiscall member on global object, 3 args, returns 0

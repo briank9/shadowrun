@@ -1,0 +1,20 @@
+006f1fe0	100.0	0	0	default	already matched
+00704c80	100.0	0	0	default	already matched
+007121f0	100.0	30	3	default	Class_ResetFlagsAndWait: constant arg needs a by-value struct with ctor (Tag4(4)); plain int gives push imm
+0072b6c0	100.0	20	1	default	sr::srMultipassCamera::vf30: critical section wrapper, member at +0x478
+00771320	100.0	40	2	default	sr::srAI::vf6B: field at +8 is a POINTER (loaded into ecx directly)
+0077be10	100.0	40	2	default	Obj_GetSlotState: return (f360 == -1) + 2 after an early -1 compare chain
+007843d0	71.1	120	6	default	sr::srPlayer::vf55: original keeps first loaded field in esi (push esi frame); not matched
+00797d60	100.0	0	0	default	already matched
+00797d90	100.0	0	0	default	already matched
+0079f0e0	100.0	0	0	default	already matched
+007a5f50	100.0	20	1	default	Obj_GetRangeOffsetForIndex: a==idx || a+1==idx then field sum
+007ab680	100.0	30	1	/O2 /Gy /EHsc	Flags_SetBitWithTime: x87 template (bit or + fld/fstp double), no SSE2
+007ab6b0	100.0	10	1	/O2 /Gy /EHsc	Class_SetBitAndValue: same template as 007ab680
+007ab6e0	100.0	10	1	/O2 /Gy /EHsc	Class_MarkTimestampBit: same template as 007ab680
+007b17c0	100.0	40	2	default	Obj_FreeTwoOwnedPtrs: p58 at +0x58 (pad 4 after p50), checked first
+007b4710	13.3	150	4	/O2 /Gy /EHsc	Array_MoveRangeBackward16: original addresses the float as (src-dst) index in edx and keeps first in esi; not matched
+00802ec0	100.0	20	1	/O2 /Gy /EHsc	SetSpawnParams: 3 floats + 1 float from second pointer, x87
+00836eb0	100.0	90	4	default	sr::State_Calm::vf32: Vf6(1,0,0) virtual thiscall via a local Target* in ecx
+00887a40	100.0	20	1	default	Class_SetHoldTimer: float + extern const double, stored as float
+0089d990	95.6	150	6	default	sr::srCinemaAI::vf59: stdcall tail jmp shape matches; Query result lands in edx not eax

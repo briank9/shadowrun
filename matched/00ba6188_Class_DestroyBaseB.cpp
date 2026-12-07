@@ -1,0 +1,10 @@
+// STATUS: MATCH
+// Wwise::Obj_ResetVtableAndBase: destructor: own vptr, Term(), then the base dtor's vptr store.
+struct Base { virtual ~Base() {} };
+struct Obj : Base {
+  void Term() throw();
+  virtual ~Obj();
+};
+
+// FUNCTION: 00ba6188 ??1Obj@@UAE@XZ
+Obj::~Obj() { Term(); }

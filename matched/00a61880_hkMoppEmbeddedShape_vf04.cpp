@@ -1,0 +1,10 @@
+// STATUS: MATCH
+// hkMoppEmbeddedShape::vf04: pointer conversion of this to the secondary base at +0x10 (null-preserving).
+struct B1 { virtual void a(); int pad[3]; };
+struct B2 { virtual void b(); };
+struct hkMoppEmbeddedShape : B1, B2 {
+  B2* getContainer();
+};
+
+// FUNCTION: 00a61880
+B2* hkMoppEmbeddedShape::getContainer() { hkMoppEmbeddedShape* p = this; return p; }

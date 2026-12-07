@@ -1,0 +1,20 @@
+// STATUS: MATCH
+// Havok::hk_008f4910_dup: VS2005 std::list<int>::push_back.
+struct Node { Node* _Next; Node* _Prev; int _Myval; };
+struct List {
+  int alnod;
+  Node* _Myhead;                                       // +0x04
+  unsigned _Mysize;
+  Node* _Buynode(Node* _Next, Node* _Prev, const int& _Val);
+  void _Incsize(unsigned _Count);
+  void _Insert(Node* _Where, const int& _Val) {
+    Node* _Pnode = _Where;
+    Node* _Newnode = _Buynode(_Pnode, _Pnode->_Prev, _Val);
+    _Incsize(1);
+    _Pnode->_Prev = _Newnode;
+    _Newnode->_Prev->_Next = _Newnode;
+  }
+  void push_back_(const int& _Val);
+};
+// FUNCTION: 008f4910
+void List::push_back_(const int& _Val) { _Insert(_Myhead, _Val); }

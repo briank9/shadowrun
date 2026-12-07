@@ -1,0 +1,20 @@
+00596d30	100.0	0	0	default	already matched
+0059d610	100.0	47	3	default	local helper obj t (no init) + t.Class_SetHandle(0xff); slots[i]=t.value; init of t gave 72.9
+005a95c0	100.0	0	0	default	already matched
+005b98d0	100.0	25	1	default	head node template: n4,n0,n8 self links, flag +0x19, count=0, return this, thiscall 2 unused args
+00609e90	100.0	17	2	default	vf (arr,n,unused) thiscall ret 0xc; loop Mem_FreeOrRelease(arr[i], g_heap); first arg order was wrong
+0060b930	100.0	16	1	default	member Class_SetHandle_Obj at +0x38; return this
+006405a0	100.0	0	0	default	already matched
+00640790	100.0	0	0	default	already matched
+00672780	91.1	36	4	default	cursor show/hide: original test eax,eax;jl (register form), ours cmp [g],0; v>=0 layout matches; v>-1 and &&v==v did not help
+0067f9f0	100.0	30	1	default	sentinel template (alloc 0x67e170, flag +0x79), return this
+00688930	55.6	40	2	default	vf0C: original keeps lea ecx,[esi+0x1158] + cmp [ecx],al (2 bytes longer); ours folds the field address; tail jmp to base matches
+0069bab0	100.0	0	0	default	already matched
+0069c0c0	100.0	15	1	default	cdecl Net_CreateUserIdentifier(&f58,p) then f1e0->ctor_dtor(u) inside team-balance check
+0069d6d0	100.0	18	1	default	dllimport stdcall EnterCriticalSection(cs+0x18), member Vec_Buf +0x10 ClearBuffer, dec-if
+006a5b40	100.0	40	4	default	vtable: vf55(4,0) at slot 0xdc (index 55), tail vf21 via slot 0x54; dummy virtual slots needed to place indices
+006b9e40	100.0	0	0	default	already matched
+006c70d0	100.0	26	2	default	base vf02 call then if (b->f0c <= 0) write via member +0xa8; <= 0 gives cmp 0/jg, < 1 does not
+006d5260	100.0	10	1	default	base ctor_dtor(p), four zero stores, return this
+006d78f0	100.0	8	1	default	same as 006c70d0 with base 0x6d8e10 and member +0x90
+006ed590	100.0	0	0	default	already matched
