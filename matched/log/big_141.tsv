@@ -1,0 +1,3 @@
+00575a20	100.0	60	1	default	base vf02 + Stream::Write (slot 0x1c); first two fields via int temp
+005af120	100.0	60	1	default	ctor returning this; per-float copies give fld/fstp
+005b5d70	100.0	90	1	/O2 /Gy /EHsc /arch:SSE2 /MD	std::vector<T*> loops + clear() (memmove_s), _SECURE_SCL 0

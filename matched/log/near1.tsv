@@ -1,0 +1,47 @@
+00401d20	100.0	0	1	/O2 /Gy	CRT source form while(--count >= 0)
+00445b60	100.0	0	4	/O2 /Gy	real dynamic_cast<SrLocalUser*> + inline accessor with named local for table read
+0049d030	100.0	0	3	default	inline SyncInner::Lock()/Unlock() members (not RAII guard: adds EH) + local for callee result
+004a35b0	100.0	0	1	default	already identical; checker size now includes ret, marked MATCH
+004a39d0	100.0	0	1	default	real virtual method call (fn-ptr table gave eax, real virtual gives edx)
+004a8700	96.9	0	5	/Od /EHsc	unchanged; 4 dead dword temps between new-temps and ?: temp in /Od frame; unused locals go above the temps (96.1), base-ptr conversion no effect
+004a87f0	96.9	0	5	/Od /EHsc	unchanged; same 4 dead /Od temps as 004a8700; tried casts, throw() new, /EHa, /Oy-
+0050ffc0	100.0	0	3	/O2 /Gy /EHsc /GS-	Find is a 2-arg member of a separate 4-byte local at frame+0 (Info at +4); p4 is LoadStreamPos's 3rd arg pushed before the nested Find call
+005293e0	90.9	0	7	default	unchanged; tail jmp via eax vs edx; tried int/__int64/float return, inline Get()/Call() accessors, virtual self, /Ob1, ltcg
+0055fc70	100.0	0	6	default	one call with ternary arg f(p2 ? p2->x : p1->y); compiler tail-duplicates the call into both branches with eax in each
+00582080	94.1	0	6	default	unchanged; f20 load in edx vs esi (reuse of dead this); tried int return, accessor, local, inline wrappers, inline member on handle
+005a7f00	100.0	0	1	default	returns the out pointer (vector::insert hidden-return iterator) -> eax
+005bdb30	100.0	0	1	default	bool return (xor al,al) + real virtual on global
+005e7690	100.0	0	1	/O2 /Gy	plain indexed loop over Block blocks[16] (compiler strength-reduces) instead of hand-written pointer delta
+005e8a10	93.9	0	5	default	unchanged; add esp,0x18 scheduled 2 stores early; tried inline Set(), ctor temp (worse), local decl order, split idx++
+00608d20	100.0	0	3	default	wrapper and callee are thiscall members of the same object: this forwarded untouched in ecx, so the temp goes to edx
+005a4070	100.0	0	6	default	revisited: wrapper+callee thiscall members of same object (this forwarded in ecx)
+006339d0	100.0	0	1	default	first callee is __cdecl (its pop merged into the final add esp,0xc)
+00681490	92.0	0	6	default	unchanged; sub eax,1 vs add eax,-1; tried unsigned, v--, Sq() inline, (m-1)*(m-1) (gives add -1 but different shape)
+0069f2a0	100.0	0	1	default	callees are thiscall members (ecx forwarded)
+006e7460	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	the trailing free of +0x64 is a member's inline dtor (throw() callee) -> EH state 1
+0073b8b0	100.0	0	1	default	thiscall member calling thiscall member (ecx forwarded -> edx temp)
+00770000	94.4	0	6	default	unchanged; holder ptr loaded into eax vs ecx; tried accessor, inline predicate on holder, switch, const int&, ternary
+0077bc50	100.0	0	2	default	real virtual call (slot 0x21) instead of fn-ptr table
+00786a90	100.0	0	1	default	tail jmp: callee takes the caller's stack arg (Build(unused)), so the ret 4 is shared
+0078ba90	100.0	0	2	/O2 /Gy /arch:SSE2	plain Vec2 struct copies + field math in source order (float-float stays in double because of the later *0.5)
+007a5fc0	100.0	0	1	default	js = test of bit 31 with a mask (!(x & 0x80000000)), not x >= 0 (jl)
+007a66e0	100.0	0	1	default	returns the popped index (eax kept live = return value)
+007cc800	93.0	0	6	default	unchanged; r==0 store per-branch + unthreaded retest; if/else store forms give per-branch stores but jump-thread the retest (73.6)
+008037a0	95.0	0	4	/O2 /Gy /EHsc	unchanged; vf210 vtable load scheduled after pushes (orig before); tried extern const float, 0.5f literal, split MakeR result local
+00881550	100.0	0	1	default	thiscall member calling thiscall member (ecx forwarded)
+008b4b30	99.2	0	3	/O2 /Gy /EHsc	unchanged; reg rotation in block-1 field stores + 2 stack-slot choices in block 2; Color(0xfe).v temp much worse (64.9), pointer-to-slot local no change
+0093ff40	100.0	0	1	default	Slot struct was empty (size 1); give it its 4-byte handle field
+00982430	100.0	0	1	default	callee mask param is unsigned char -> shl dl,cl
+009842e0	100.0	0	1	default	callee is a thiscall member (ecx forwarded -> edx temp)
+00984300	100.0	0	1	default	callee is a thiscall member (ecx forwarded -> edx temp)
+00984320	100.0	0	1	default	callee is a thiscall member (ecx forwarded -> edx temp)
+00a4c400	93.4	0	5	/O2 /Gy /EHsc /arch:SSE2	unchanged; sum in ecx vs edx (+ later swaps); tried inline Total()/At() helpers, decl order, for-loop At
+00ac23d0	100.0	0	1	default	MATCH (returns out ptr); installed by orchestrator from scratch
+00b73f82	96.4	0	2	/O1 /Gy	unchanged; only the vptr store imm (orig literal 0xff0acc not masked vs our reloc); explicit extern vptr store gives the same -> scorer/reloc issue, code identical
+00b75450	100.0	0	1	/O1 /Gy	free-list pop returns the node (eax live) else returns the allocator call
+00b7aeca	96.3	0	5	/O1 /Oy-	unchanged; epilogue mov eax,ebx placed before pop edi with fail jumps past it; tried goto Cleanup, for-loop, nested ifs, ltcg
+00b7e632	100.0	0	3	/O1 /Gy	placement new (null-checked) + /O1 /Gy for the 0xb7 library range
+00b8bee0	94.7	0	8	default	unchanged; test+jbe then cmp 4/ja; v>0 / v>=1 / split / nested ifs all fold into lea v-1; cmp 3 (21.1), with /O1 too
+00ba5b1a	95.4	0	5	/O1 /Oy- /Gy	unchanged; push 0 (pool sete prep) vs g_dev load order; direct g_dev / reordered dev local / inline pool expr all same or much worse
+00ba6083	95.4	0	4	/O1 /Oy- /Gy	unchanged; same push 0 vs device load order as 00ba5b1a; usage-before-pool much worse (15.7), D3D enums no change
+00bcb7a0	100.0	0	2	default	real __stdcall virtual (COM-style) instead of fn-ptr cast

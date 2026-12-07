@@ -1,0 +1,3 @@
+00465f00	100.0	20	1	default	scene vf02, copied CBotTraining layout
+00476c90	100.0	20	1	default	RefStr operator= inline x2 + thiscall on member
+00487830	100.0	143	7	default + ltcg.py	LTCG: callees defined noinline in file so s.p stays in esi (check.py also 100% with them in-file; 42% with extern decls)

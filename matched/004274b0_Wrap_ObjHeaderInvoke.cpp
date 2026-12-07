@@ -1,13 +1,33 @@
-// STATUS: 26.8% the 1st call pushes two garbage registers (push eax, push ecx) before the local pointer; the 2nd call is stdcall-like with the local; not solved
-struct Pair8 { int a; int b; };
-struct Store20 { int pad[5]; void Init(Pair8* p); };
-void __stdcall Init_ObjectHeaderStorePair_pad(void);
-void Resource_InvokeChainForHandle_ext(int h, Store20* s);
-
-// FUNCTION: 004274b0
-void Wrap_ObjHeaderInvoke(int h) {
-  Pair8 l1;
-  Store20 l2;
-  l2.Init(&l1);
-  Resource_InvokeChainForHandle_ext(h, &l2);
+// STATUS: MATCH
+#include <string.h>
+#pragma intrinsic(memset)
+struct TaggedRec {
+    int kind; int tag; int z8; int count; void* ptr;
+};
+extern void __cdecl Rec_Fill(void* p, int zero, int n);
+static __declspec(noinline) void Rec_Init(TaggedRec* r, int t) { memset(r, 0, 0x14); r->kind = 0x14; r->tag = t; }
+static __declspec(noinline) void SetPtr(TaggedRec* r, void* p, int n) {
+    r->ptr = p;
+    Rec_Fill(p, 0, n);
+    r->count = n;
 }
+
+struct Data {
+    int f0;
+    int f4;
+};
+static __declspec(noinline) void Helper(TaggedRec* self, Data* p, int a0, int a1) {
+    Rec_Init(self, 0x7dd);
+    SetPtr(self, p, 0x8);
+    p->f0 = a0;
+    p->f4 = a1;
+}
+int __stdcall Send(int h, TaggedRec* m);
+int __stdcall Resolve(int h);
+// FUNCTION: 004274b0
+static __declspec(noinline) int Wrap_ObjHeaderInvoke(int h, int v0, int v1) {
+    TaggedRec m; Data d;
+    Helper(&m, &d, v0, v1);
+    return Send(h, &m);
+}
+int Outer(int h, int a, int b) { return Wrap_ObjHeaderInvoke(h, a, b); }

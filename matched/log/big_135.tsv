@@ -1,0 +1,3 @@
+00a96b80	100.0	22	4	default	inline CopyField helper inlined twice gives swapped stack slots
+00b7bdd2	100.0	111	13	/O1 /Gy	handle-table page array must be HEntry* volatile[] + local page ptr (load into reg, add into offset reg)
+00b8cacb	100.0	273	35	/O1 /Oy- /Gy	x87 (no SSE2 in FLAGS); stack slots sorted by size: out-floats had to be Pair{x,y} + 16-byte struct {Rect2 b; float a;}

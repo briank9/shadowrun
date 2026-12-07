@@ -1,18 +1,31 @@
-// STATUS: 23.3% stack-arg order of the first callee (eax=local, push entry eax, push &local14) not reproduced
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
-static __declspec(noinline) void Init_ResetAndStoreDword(int* a, void* b, unsigned int c)
-{
-    *a = 0;
-    *(unsigned int*)b = c;
+// STATUS: MATCH
+#include <string.h>
+#pragma intrinsic(memset)
+struct TaggedRec {
+    int kind; int tag; int z8; int count; void* ptr;
+};
+extern void __cdecl Rec_Fill(void* p, int zero, int n);
+static __declspec(noinline) void Rec_Init(TaggedRec* r, int t) { memset(r, 0, 0x14); r->kind = 0x14; r->tag = t; }
+static __declspec(noinline) void SetPtr(TaggedRec* r, void* p, int n) {
+    r->ptr = p;
+    Rec_Fill(p, 0, n);
+    r->count = n;
 }
-void __stdcall Resource_InvokeChainForHandle(unsigned int h, void* p);
 
-// FUNCTION: 00408d80
-void Wrap_InitStoreDwordInvoke(unsigned int param_1)
-{
-    unsigned int local_18;
-    unsigned char local_14[20];
-    unsigned int u;
-    Init_ResetAndStoreDword((int*)&local_18, local_14, u);
-    Resource_InvokeChainForHandle(param_1, local_14);
+struct Data {
+    int f0;
+};
+static __declspec(noinline) void Helper(TaggedRec* self, Data* p, int a0) {
+    Rec_Init(self, 0x12);
+    SetPtr(self, p, 0x4);
+    p->f0 = a0;
 }
+int __stdcall Send(int h, TaggedRec* m);
+int __stdcall Resolve(int h);
+// FUNCTION: 00408d80
+static __declspec(noinline) int Wrap_InitStoreDwordInvoke(int h, int v) {
+    TaggedRec m; Data d;
+    Helper(&m, &d, v);
+    return Send(h, &m);
+}
+int Outer(int h, int v) { return Wrap_InitStoreDwordInvoke(h, v); }

@@ -1,0 +1,3 @@
+005bf150	100.0	120	1	default	new T(this) with class operator new throwing bad_alloc (_Msg static) + operator delete
+005bf1e0	100.0	30	1	default	sister of 005bf150 (AIEmotion 0x2c, +0x184)
+005c6e40	100.0	30	1	default	sister of 005bf150 (0x18-byte obj, ctor 0x5f8740, +0x88)

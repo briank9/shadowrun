@@ -1,4 +1,4 @@
-// STATUS: 15.4% compiler emits add ecx + jmp (tail call); original keeps call 0x6699e0 + ret 0xc
+// STATUS: MATCH
 struct NetSub { void CheckFragmentsInFlight(int a, int b, int c); };
 struct NetWrap { char pad_0[0x48]; void CheckFragmentsInFlight_Fwd(int a, int b, int c); };
 

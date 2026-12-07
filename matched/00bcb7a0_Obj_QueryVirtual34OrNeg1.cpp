@@ -1,15 +1,19 @@
-// STATUS: 90.9% call target register: ours loads vtable slot into ecx, original edx
-typedef int (__stdcall *VFn)(void*);
+// STATUS: MATCH
+struct IObj {
+    virtual long __stdcall v0(); virtual long __stdcall v1(); virtual long __stdcall v2(); virtual long __stdcall v3();
+    virtual long __stdcall v4(); virtual long __stdcall v5(); virtual long __stdcall v6(); virtual long __stdcall v7();
+    virtual long __stdcall v8(); virtual long __stdcall v9(); virtual long __stdcall v10(); virtual long __stdcall v11();
+    virtual long __stdcall v12(); virtual int __stdcall Query();
+};
 
 struct QueryHolder {
     char pad_0[4];
-    void* obj;  // +0x4
+    IObj* obj;  // +0x4
     int Obj_QueryVirtual34OrNeg1();
 };
 
 // FUNCTION: 00bcb7a0
 int QueryHolder::Obj_QueryVirtual34OrNeg1() {
     if (obj == 0) return -1;
-    VFn fn = (VFn)(*(void***)obj)[13];
-    return fn(obj);
+    return obj->Query();
 }

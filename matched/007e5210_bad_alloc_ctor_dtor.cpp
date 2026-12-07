@@ -1,57 +1,42 @@
-// STATUS: 37.2% (frame is 0xc not 0x18, the name temp and EH state layout differ, immediates to code/data addresses are relocs)
-// Allocates a 0x28-byte ForcePhenomena model object, throws bad_alloc on failure, assigns a name string,
-// calls the ComponentModelClassData constructor and releases the temporary name.
-// FLAGS: /O2 /Gy /EHsc
-namespace std {
-class exception {
-public:
-  __declspec(dllimport) exception(const char* msg, int unused);
-  virtual ~exception();
-};
-class bad_alloc : public exception {
-public:
-  bad_alloc() : exception("bad allocation", 1) {}
-};
-}
-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
-void __stdcall Mem_FreeOrRelease(void* p, void* heap);
-void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+extern void* g_tlsHeap;
+extern void* g_strHeap;
 
-extern void* DAT_012768f0;
-extern void* DAT_011e86d8;
-extern int DAT_01957cc4;
-extern int DAT_01959d0c;
-extern int DAT_01957cbc;
-extern char DAT_00f4d1e0;
-void LAB_007e51c0();
-
-struct RefStr {
-  wchar_t* p;
-  int flag;
-  RefStr() { flag = 0; }
-  void Assign(const wchar_t* s);
-  ~RefStr() {
-    if (p != 0) {
-      if (InterlockedDecrement((long*)((char*)p - 4)) == 0) {
-        Mem_FreeOrRelease((char*)p - 4, DAT_011e86d8);
-      }
+struct WString {
+    wchar_t* p;
+    void Assign(const wchar_t* s);
+    WString(const wchar_t* s) { Assign(s); }
+    ~WString() {
+        if (p != 0) {
+            if (InterlockedDecrement((long volatile*)((char*)p - 4)) == 0)
+                Mem_FreeOrRelease((char*)p - 4, g_strHeap);
+        }
     }
-  }
 };
+extern int g_01957cc4;
+extern char g_00f4d1e0[];
+extern char g_007e51c0[];
+extern int g_01959d0c;
 
-struct ComponentModelClassData {
-  int ctor_dtor(RefStr* name, int a, int b, int c, int d, void* e, void* f, int g);
+struct ClassData {
+    int pad[40 / 4];
+    ClassData(const WString& name, int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+    static void* operator new(unsigned int size) {
+        void* p = Mem_AllocWithTlsHeap(size, g_tlsHeap);
+        if (p == 0) throw std::bad_alloc();
+        return p;
+    }
+    static void operator delete(void* p);
 };
+extern ClassData* g_01957cbc;
 
 // FUNCTION: 007e5210
-void sr_ForcePhenomena_Model_create() {
-  RefStr name;
-  ComponentModelClassData* obj = (ComponentModelClassData*)Mem_AllocWithTlsHeap(0x28, DAT_012768f0);
-  if (obj == 0) {
-    throw std::bad_alloc();
-  }
-  name.Assign(L"sr::ForcePhenomena::Model");
-  name.flag = 1;
-  DAT_01957cbc = obj->ctor_dtor(&name, DAT_01957cc4, 0x11, 0x9a, 0x12, (void*)&DAT_00f4d1e0, (void*)&LAB_007e51c0, DAT_01959d0c);
+void Init_sr_ForcePhenomena_Model_ClassData()
+{
+    g_01957cbc = new ClassData(WString(L"sr::ForcePhenomena::Model"), g_01957cc4, 17, 154, 18, (int)g_00f4d1e0, (int)g_007e51c0, g_01959d0c);
 }
