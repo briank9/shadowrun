@@ -1,31 +1,72 @@
 # Contributing: matching Shadowrun (2007) with your own Claude agent
 
-This file is written for **a Claude (Opus) agent** helping a human collaborator. A human does the setup in
-section 1 once (about an hour); after that the agent follows sections 2-5 on its own.
-
 Goal of the project: C++ source that the original compiler (Visual Studio 2005) turns into **exactly the same
 bytes** as each function of the game's `Shadowrun.exe`. A function counts only when the tools say `MATCH` (100%).
 Progress: [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ---
 
-## 1. One-time setup (the human does this)
+## 0. For helpers: you don't need to be technical
 
-1. **Repo access**: the owner adds your GitHub account as a collaborator. Then:
-   `git clone https://github.com/briank9/shadowrun.git && cd shadowrun && git config user.name "<your name>"`
-2. **Your own copy of the game**: copy `Shadowrun.exe` from *your own* installed retail PC copy (2007,
-   17,565,064 bytes) to `bin/Shadowrun.exe`. `bin/` is git-ignored; **never commit it or any game file**.
-3. **The compiler (VS2005 C++, RTM or SP1, both give identical bytes)**, either:
-   - **Windows PC (fastest)**: install Visual Studio 2005 (C++). Install Python 3.8+ and LLVM (for `llvm-objdump`;
-     put it on PATH as `objdump`). If vcvars32.bat is not at the default path, set `SR_VCVARS`.
-   - **Mac**: Parallels Desktop with a Windows VM that has VS2005 installed; share the Mac user folders so
-     `~/Downloads` appears as `Z:\Downloads` in the VM. Set `export SR_VM="<VM name or UUID from prlctl list -a>"`.
-     In the VM, set the default terminal to the classic console (Settings > System > For developers > Terminal:
-     "Windows Console Host"), otherwise a window stays open after every failed compile.
-4. **Check**: `python3 -I tools/match/doctor.py` must end with `READY`.
-5. Start Claude Code (Opus) in the repo folder and paste the prompt below.
+Your Claude agent does the technical work and walks you through the rest. You need:
 
-### The prompt to paste into your agent
+1. **A Claude plan that includes Claude Code** (Max is best, because the work uses a lot of tokens), with Claude
+   Code installed: <https://claude.com/claude-code>.
+2. **Your own copy of Shadowrun (2007, PC)**, installed on your computer.
+3. **A Windows PC** (easiest). A Mac also works, but it needs Parallels Desktop with Windows, which is more setup.
+4. **A GitHub account.** Send your username to the project owner and accept the invite email from GitHub.
+
+Then make an empty folder, open Claude Code in it, choose the Opus model, and paste **Prompt A** below. Your agent
+sets everything up and only asks you when it needs you: to click "allow", sign in to GitHub, or run an installer.
+When setup is done it moves straight on to the work (Prompt B) by itself.
+
+To stop, just tell your agent "stop and hand back your batches". It saves what it finished. Unfinished claims
+expire by themselves after 48 hours, so nothing breaks if you disappear.
+
+### Prompt A: setup (paste this first)
+
+```text
+I want to help the Shadowrun decompilation project at https://github.com/briank9/shadowrun. I am not technical:
+do as much as you can yourself, explain each step in plain words, and ask me only when you need me to click
+something, sign in, or run an installer. Go one step at a time and confirm each step worked before the next.
+
+1. Check what is already installed and install what is missing (on Windows use winget where you can):
+   git, GitHub CLI (gh), Python 3.8+, and LLVM (it provides llvm-objdump; make it reachable as `objdump`).
+2. Have me sign in to GitHub with `gh auth login` (tell me exactly what to choose). Check that I have access to
+   briank9/shadowrun; if not, tell me to ask the owner for a collaborator invite and to accept the email.
+3. Clone the repo into this folder and set my git user name.
+4. Find my installed Shadowrun.exe (look in the usual Program Files / Microsoft Games folders, or ask me where
+   the game is). It must be 17,565,064 bytes. Copy it to bin/Shadowrun.exe. Never commit bin/ or any game file.
+5. The compiler: Visual Studio 2005 with C++ (RTM or SP1). Check whether it is installed (vcvars32.bat). If it
+   is missing, explain to me in simple steps how to get and install it, and wait for me. If it is in a
+   non-default place, set SR_VCVARS. On a Mac: guide me through Parallels + Windows + VS2005 using the "Mac"
+   notes in CONTRIBUTING.md section 1.
+6. Run `python3 -I tools/match/doctor.py` and fix whatever it reports until it ends with READY.
+7. Tell me in one short paragraph what is set up, then continue with Prompt B from CONTRIBUTING.md.
+   Start with N = 4 sub-agents so my token use stays modest, and tell me I can ask for more or fewer.
+```
+
+---
+
+## 1. Setup details (for the agent)
+
+- **Repo access**: the owner adds the helper's GitHub account as a collaborator; the helper accepts the email.
+  `git clone https://github.com/briank9/shadowrun.git && cd shadowrun && git config user.name "<name>"`
+- **Game**: `bin/Shadowrun.exe` from the helper's own retail PC copy (2007, 17,565,064 bytes). `bin/` is
+  git-ignored; never commit it or any game file.
+- **Compiler (VS2005 C++, RTM or SP1, both give identical bytes)**:
+  - **Windows PC (fastest)**: Visual Studio 2005 (C++), Python 3.8+, LLVM (`llvm-objdump` on PATH as `objdump`).
+    If vcvars32.bat is not at the default path, set `SR_VCVARS`.
+  - **Mac**: Parallels Desktop with a Windows VM that has VS2005 installed; share the Mac user folders so
+    `~/Downloads` appears as `Z:\Downloads` in the VM. Set `export SR_VM="<VM name or UUID from prlctl list -a>"`.
+    In the VM, set the default terminal to the classic console (Settings > System > For developers > Terminal:
+    "Windows Console Host"), otherwise a window stays open after every failed compile.
+- **Check**: `python3 -I tools/match/doctor.py` must end with `READY`.
+- **Talking to the helper**: assume no technical background. Say what you are doing and why in one or two plain
+  sentences, ask before installing anything, and when something needs them (a click, a sign-in, an installer),
+  give exact step-by-step instructions and wait.
+
+### Prompt B: the work (the agent continues with this after setup)
 
 ```text
 You are helping decompile Shadowrun (2007 PC) so that C++ source compiles with Visual Studio 2005 to exactly the
@@ -36,15 +77,18 @@ same bytes as the game's Shadowrun.exe. I own the game; bin/Shadowrun.exe is my 
 3. Claim work BEFORE starting it: `python3 -I tools/match/claim.py next big 3` (Opus work) and
    `python3 -I tools/match/claim.py next small3 4` (small functions). Only work on batches claim.py gave you, and run
    `claim.py check <batch>` before starting each one.
-4. Run up to <N> sub-agents at once (N = 10 on a Windows PC, 6-10 in a Mac VM), one batch each, using the sub-agent
+4. Run up to N sub-agents at once (start with N = 4; I can ask for more, up to 10 on a Windows PC or 6-10 in a
+   Mac VM), one batch each, using the sub-agent
    prompt in CONTRIBUTING.md section 4 (Opus for big_*, Haiku for small3_*). When one finishes, claim the next batch
    and start another. You alone run git and claim.py; sub-agents never do.
 5. Every ~20 finished batches: run `claim.py renew`, then open a pull request with only the new
    matched/<address>_<name>.cpp files and matched/log/<batch>.tsv logs, as described in CONTRIBUTING.md section 5.
 6. Rules: stay inside this repo folder (no /tmp, no home folder); never commit bin/ or any game file; no inline
    assembly; do not edit tools/, INSTRUCTIONS.md, status.tsv, README.md or docs/.
-7. Keep going until I stop you. If you must stop, release unfinished claims (`claim.py release <batch>`) and
-   tell me what was done.
+7. Keep going until I stop you. Now and then, give me a one-line progress update in plain words (how many
+   functions you matched). If I say stop, or you must stop: let the running sub-agents finish or stop them, open
+   the pull request with what is done, release unfinished claims (`claim.py release <batch>`), and tell me in
+   plain words what was done.
 ```
 
 ---
