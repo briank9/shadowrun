@@ -1,4 +1,4 @@
-// STATUS: MATCH
+// STATUS: 14.6% (partial; header was wrongly MATCH)
 // FLAGS: /O2 /Gy
 // FUNCTION: 00454360
 int __stdcall Compare_Int64Greater(unsigned* a, unsigned* b)
