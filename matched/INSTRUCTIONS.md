@@ -305,3 +305,116 @@ original compiler behaves (patterns that always differ, flags that changed somet
 - Ctor stores interleaved with the vptr store: put them in the derived body in asm order with an empty base ctor.
 - vector<E>::push_back sink template (0068c4b0) fits any element size. Messenger CreateMessage (`ret 4`) template: 00692490. Real VS2005 std::_Push_heap / vector<bool> need `_SECURE_SCL 0` + `/MD`.
 - On x87: `b >= a` gives `test ah,1`; `!(b < a)` gives the NaN-aware `test ah,5; jp`.
+
+## LESSONS FROM BIG 284-363 (Dec 7)
+- /Od: stack slot order follows local NAMES, not declaration order; if slots are wrong, rename locals (fBase/fTo/fFrom).
+- `push x` right before a vcall can be the argument of the NEXT call; count args per call first.
+- Several pass-through params: only int ones get hoisted to callee-saved regs; bool/char are reloaded from the stack.
+- Field reloaded at every use -> make it `volatile`; one `mov edx,[m]; cmp ebx,edx` -> read via `*(T* volatile*)&x` only there.
+- One `float r;` result var + single return gives movss/store/fld on every path; several `return a;` give bare `fld [arg]`.
+- unsigned->float under SSE2 still uses x87 fild (+2^32 fixup).
+- `mov eax,ecx; sub eax,ecx; ... memmove_s` = real VS2005 vector::clear() (_SECURE_SCL 0, /MD, GameAlloc). `erase(Begin(),End())` for load order (args right to left).
+- std::allocator _Buynode calling _Allocate(1,0) out of line: define the game's global operator new/delete inline in the file.
+- Out-params `unsigned lo=0,hi=0; Read(lo); Read(hi);` when a reader's 0 result is spilled and reloaded.
+- Tail call that jumps to the function's own start = /OPT:ICF-folded twin: declare an extern twin and call it.
+- `int result=-1; switch{...} return result;` gives `or eax,-1` before the range check.
+- Dropping /arch:SSE2 (`/O2 /Gy /EHsc`) removes cmov the original lacks (Havok, some game code).
+- Lock guard `ScopedLock(CS* c){ cs=c; Enter(c); }` (Enter on the ARG) differs from `: cs(c){ Enter(cs); }`; copy from 004ed000.
+- `lea r,[a+b+N]` base/index swapped: index as `const unsigned& k = ...` or a named `int w = b>>5;` local.
+- ctor with no EH state for its last member -> the call after it is throw(). Last-declared member (destroyed first) has no state of its own.
+- `float != 0.0f` literal gives ucomiss; comparing to `extern const float` goes via double.
+- Thiscall that reloads the out-ptr into eax on every return = returns a 4-byte struct with a user copy ctor (hidden ret ptr).
+- Pointer field must be reloaded after float stores: store through a struct field (`W{float f}`) so MSVC assumes aliasing.
+- movq + `mov ax` copies = default copy of a 10/18-byte short-array (or `#pragma pack(2){__int64;short}`) struct.
+- `lea; test; je; add r,K` null-checked base cast: do it inside an inline `const B* AsB(const D* p){return p;}`; two-step `&c->m` then convert gives `add;je;add`.
+- `list.Push(new T(..))` duplicates the tail; use `T* n = new T(..); list.Push(n);`.
+- `mode==2 ? Read(p) : Write(p)` with the push before jne = inline helper taking p once.
+- NRVO by-value return: flag 0 then 1 at [esp+N] with an `&1` unwind funclet; ctor store position shows where `T r;` is declared.
+- /O1 does not inline plain `inline`; use __forceinline. `#pragma intrinsic(wcslen)` under /O1 gives the lea/inc/inc loop. Locals in their own `{}` go into dead param slots under /O1.
+- `if(!a) return false; if(!b) return false;` vs `if(!a||!b)` changes which block falls through.
+- x87: the operand written first is loaded last (`y*y + x*x` -> fld x; fld y). `x > 0.0f` gives fldz/fcomp/test ah,5.
+- `mov eax,reg; sub eax,1; je` (no cmp) = `switch(x){case 1:..;default:..}`.
+- COM QueryInterface without null checks: `*ppv = (char*)this + 4;` (static_cast adds null tests).
+- `new T(arg)` then unconditional delete with no null test = T's ctor is inline.
+- `++it;` as the last statement in the body (while loop) puts `add esi,1` before the local's dtor.
+- Under default SSE2 flags float math is done in double: `(double)a + b` keeps the sum unrounded.
+- CRT/delayimp code starting `mov edi,edi`: `/O1 /Oy- /hotpatch /Gy`. `__SEH_prolog4` = C `__try/__finally` with /O1 /Gy.
+- Havok getInstance().f(args): write it inline so TlsGetValue runs before the arg loads; helpers take `T* const&`.
+- check.py score can drop to ~8% from a 1-byte shift: read the starred rows in rc_bad.py, not the percentage.
+- rc_bad.py now writes a per-run .obj (rc_bad_<pid>.obj) and deletes it, so parallel agents no longer clash.
+- Known table size errors (ask the orchestrator; don't edit): 004a7ab0/004a7bf0 real 316, 0075c300 real 158, 006dd830 real 156, 00570700 real 160, 008b8b70 real 157, 00849320 real 159, 00abeb50 real 164, 00603030 real 156, 008c16a0 real 157, 00a71070 real 152. 00989789 + funclet 00989825 (w__unlock) is one function.
+- Easy follow-ups: 0073e160 (XUIAlertCommand) needs the XUICommandData{size=4} base from 0073dfe0; 00980a20 drops the vptr from struct U (fields shift by 4); 0049a220 deque/RefPtr template fits Pool_TryAcquireSlot callers 0x492d90-0x4b5380.
+
+## LESSONS FROM THE 2-MEMBER TWIN SWEEP (tw2, 425 matched)
+# tw2 lessons (2-member / orphan twin buckets, 2026-12-07)
+
+## Tools (all in matched/scratch, batch prefix tw2_)
+- tw2_census.py / tw2_plan.py / tw2_subst.py: copies of the tw_* scripts with this batch's skip list and log
+  (matched/log/tw2.tsv). tw2_subst.py adds: a uniform constant shift (all differing constants have the same
+  delta, e.g. a member at +0x2e0 vs +0x2f0 so +0x2e4/+0x2e8 are not literals in the template) now substitutes just
+  the literal one; `--retrylit` retries every earlier "const not literal in template" line (23 new matches).
+- tw2_queue.py: orphan buckets of 2-3 eligible members, biggest first (skips the LTCG handle-table shape).
+- tw2_sink.py: generic sink. `TW2_SET=<set> python3 -I matched/scratch/tw2_sink.py [tagfilter]` compiles generated
+  sources, scores every .obj function against every unmatched eligible function (same length, or shorter TSV size
+  extended up to the next function), then writes check.py-verified MATCH files. Sets: (default) nested STL
+  (vector/list/map of vector<E>, WS refstring, structs), 2, 3 (WS with inline operator=), arr (custom Array<T>),
+  sarr / sdt (structs holding Array members: implicit operator=, ctor, dtor), sort (std::sort & heap helpers with
+  function-pointer predicates), vb (std::vector<bool>), dq (deque). TW2_FLAGS overrides the flags (arr/sarr/sdt need
+  the default flags without /MD).
+- tw2_arrhead.txt: the game's custom array template (see below).
+
+## Compiler / source lessons
+- vector<vector<E>> and vector<struct holding WS/vector> instances were never in the STL sink: the nested sink
+  found ~40 of them on the first run. A 16-byte element whose copy-ctor is a call = an inner vector.
+- WS (refcounted string, char* with the count at s-4): operator= is `release; s = o.s; addref; return *this;`
+  with no self-check, release written exactly like the dtor (`if (s != 0 && InterlockedDecrement(Rc()) == 0)
+  Mem_FreeOrRelease(s - 4, heap)`). With it inline, std::copy/copy_backward/fill<WS*> match directly.
+- GAME CUSTOM ARRAY (0x4010e1 = operator new[](size, AllocDesc&), desc 0x11e86e0 or per-type descs - the desc is
+  a masked relocation so any extern works): `template<class T> struct Array { T* data; int capacity; }` with
+  __forceinline Resize(n) { if (n == capacity) return; if (n > 0) { T* nd = new (desc) T[n]; if (data) {
+  int c = keep < capacity ? keep : capacity; while (c) { --c; nd[c] = data[c]; } delete[] data; } data = nd; }
+  else { delete[] data; data = 0; } capacity = n; }, a global inline operator delete[] -> Mem_FreeOrRelease,
+  Grow(i) { if (i >= capacity) Resize(i + 1); }, copy ctor (src cached inside the if), fill ctor (const T&, int),
+  Append, serializer `ar >> a` (Read is vtable slot 6), forceinline operator= (else branch only when data != 0).
+  `Vec<T> { int count; int reserved; Array<T> arr; }` PushBack returns the index and passes the OLD count as the
+  number of elements to keep. Element copies: a float member copies with fld/fstp even under /arch:SSE2; implicit
+  struct copy gives movq, so float structs need an explicit memberwise operator=.
+- Struct dtors with Array members and no state store between members: Mem_FreeOrRelease must be throw().
+- Element type variety matters more than container methods: 1 template + ~80 element types gave ~60 matches.
+- Hand-matching big float functions (500+ bytes) within 10 compiles rarely finishes (best 80.7%); the sink route
+  is much better value. Prefer: identify the template once, then sink it over many element types.
+
+## Session 2 lessons (net heap / factories / statics)
+- NET HEAP TAG PATTERN: `mov ecx,[0x153caa8]; push ecx; mov eax,esp; mov [eax],TAG; ... call [vt+0xc]` is
+  `g_alloc->Alloc(size, Tag(TAG))` (Free is slot 0x10) where Tag is a by-value class WITH A USER COPY CTOR:
+  `struct Tag { int v; Tag(int x):v(x){} Tag(const Tag& o):v(o.v){} };`. Without the copy ctor you get `push TAG`.
+  Load the allocator into a local first (`IAlloc* al = g_alloc; al->Alloc(...)`).
+- Factories `new D` through a class `operator new(sz){ return g_alloc->Alloc(sz, Tag(t)); }`:
+  * no EH frame in the original -> declare only a NON-usual class delete (`operator delete(void*, Tag)`), or build
+    without /EHsc; * EH frame + state store -> a usual `operator delete(void*)` that calls Free.
+  * Global `call [imp]` operator new -> class-level `__declspec(dllimport) static operator new/delete`.
+  * Placement new without EH -> own `operator new(unsigned, void*)` with no matching delete (not <new>).
+- In an EH function, a direct `al->Free(p, Tag(x))` saves esp for the Tag temp (`mov [esp+N], esp`); calling it
+  through an inline helper (`void Clean(){...}` then `~S(){ Clean(); }`) removes that save.
+- Store-order clues in inlined ctors: a member stored AFTER the vptr is a sub-object with its own ctor (e.g.
+  `struct Ty { int v; Ty(int x):v(x){} }` or the {0,0x80000000} handle `Hd`); a plain member init is stored before
+  the vptr. A field set in a base ctor BODY (`SB(){ f = false; }`) lands after the base's own members. Moving a
+  member into the template base also moves it before the derived vptr.
+- Null-checked base cast copies (`X* x; Id* p = x; d->id = *p;`) give the `test; je; add ecx,0x48; jmp; xor ecx,ecx`
+  shape seen in all the Netlib address/user-id factories.
+- Intrusive list PushBack: `Node* tail = head.prev; Node* h = &head;` (that order) gives the original register use;
+  `h` first swaps ebx/esi.
+- Reading ctor push order: replay the `[esp+N]` loads with the running push count to recover permuted ctor args.
+- Function-static vectors: `inline const V& Get(){ static V v(a,b,c); return v; }`; any non-zero literal works
+  (constants are relocations); equal literals share one register like the original. Use 0.0f where it uses xorps.
+  A static initialised from a call needs the callee `throw()` to drop the EH frame.
+- sr::State_* float code: `x *= 0.95; if (x > 0.1f)` only matches with `/fp:fast` (default compares in double).
+  Worth retrying other float partials in sr::State_* / Bot_* with /fp:fast.
+- tw2_save.sh now refuses when ANY matched/ADDR_*.cpp is MATCH and writes into an existing partial's file
+  name (other agents match the same addresses concurrently; two duplicate files were caught and removed).
+- Generators written this session (matched/scratch): tw2_genfac.py (net address/user-id factories),
+  tw2_genmsg.py (PipeMessage CreateMessage), tw2_genmsgr.py / tw2_genmb.py (MessengerMessage create-from-stream),
+  tw2_gendd.py (deleting dtors with class delete), tw2_genlist.py (intrusive list PushBack), tw2_genser.py
+  (Serialize: Base::Serialize + mode==2 ? Read : Write).
+- Unsolved shapes: WS member release that loads s BEFORE g_heap (00692ff0, 00697af0), zero kept in ebx
+  (0066aed0), deleting dtor without vptr store, AkArray::AddLast fail-block placement (009977c0).
