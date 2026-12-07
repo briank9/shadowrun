@@ -1,0 +1,3 @@
+00a971a0	100.0	58	11	default	Havok member accessors + bitfield set; `int k = i >> 5; words[k] |= 1 << (i & 31);` fixed eax/edx swap
+00ac1c60	100.0	367	14	/O2 /Gy /EHsc	no /arch:SSE2 (else cmove); `Entry* found = 0;` placed right after the lock call (before `Owner* o = owner;`) gives found=edi; forceinline expandOne
+00b532f0	100.0	5	1	/O2 /Gy	Havok x87: setTransformedPos x2, setSub4, lengthSquared3, (float)sqrt
