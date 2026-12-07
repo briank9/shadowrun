@@ -1,0 +1,3 @@
+00514b80	100.0	187	17	default	4 scalar + two int[4] temp arrays copied by loops (frame 0x20)
+0054c8c0	100.0	18	1	default	returns this; float fields copy via fld/fstp, member Mat3x4::CopyFromBlock call
+00576e80	100.0	86	10	default	local src in dead arg slot; inline Count() accessor fixed eax/edx swap; first callee declared thiscall on arg3 (ecx=arg3 load)

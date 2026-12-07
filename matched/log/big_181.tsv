@@ -1,0 +1,3 @@
+00411de0	100.0	0	0	-	already matched (00411de0_std_Allocate_Elem18.cpp)
+00480bd0	100.0	29	1	/O2 /Gy /EHsc /arch:SSE2 /MD	real std::list + handle Resolve, inline MarkDirty critsec
+0049a0d0	100.0	40	3	default	for(i) loop with i*0x50000 arg (strength-reduced to esi + ebp down-counter); if(size>=chunk) first

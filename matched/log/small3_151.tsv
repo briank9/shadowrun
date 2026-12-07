@@ -1,0 +1,20 @@
+004443d0	100.0	19	1	default	CStats::vf07: virtual slot 7 on global + qualified base call, first try
+0044f680	100.0	74	4	default	CSRInGameScene::vf14 = scalar deleting dtor (??_G, global obj emits vtable); vptr, global list remove, free w/ tag
+0048b2d0	100.0	18	1	default	IO::File::vf0D: IAT CloseHandle, flag byte, member buf Release(0) at +0x1c, first try
+004b1740	100.0	19	2	default	Anim::AnimStateEngine::vf11: cdecl call then this!=0 branch as the if body
+004b7ef0	100.0	16	1	default	SyncStore::SetDword: IAT Enter/LeaveCriticalSection around a thiscall lookup, first try
+004d9360	100.0	22	1	default	Adept::VoiceManager::vf0E: thiscall Lookup on p2 (ecx), Notify(this) with (p2,r,p4), returns true, first try
+004e10b0	100.0	9	1	default	Container::FreeBuffer0x1C: Mem_FreeOrRelease with global tag, first try
+004fc8b0	100.0	14	1	/O2 /Gy	Vec3Pair::CopyTwoVec3: x87 field copies, returns *this, no EH; FLAGS /O2 /Gy (no SSE, no EHsc)
+00531fa0	100.0	11	1	default	DirectX::Rasterizer::vf0A: four stores through the global holder (reloaded each time), first try
+005356b0	100.0	15	1	default	DirectX::Rasterizer::vf57: flag test, cast-slot 40 __stdcall call with this pushed, first try
+00535800	100.0	12	1	default	DirectX::Rasterizer::vf38: slot 25 __stdcall forward of 6 args + trailing 0, first try
+005621b0	100.0	15	1	default	SyncTable::StoreLocked: member lock at +0xc (thiscall Enter/Leave), lookup thiscall, first try
+00596a00	100.0	21	1	default	Obj::FreeAndResetBuffer: same shape as 004e10b0 at +0xc; WARNING a file already existed here (Write said updated, old text not saved)
+0059cbd0	100.0	13	1	default	Lock::DestroyObject: IAT DeleteCriticalSection, member DestroyVec, flag-bit free, returns this, first try
+005b4630	100.0	22	2	default	gaia::CinemaTrigger::vf36: cdecl IntroSort (end loaded before begin), tail jmp to Trigger::vf36
+005be950	100.0	23	2	default	Actor::GetStatePtr: index variable set in if/else (1 for states 1,3,4), then this+0x40+i*0x5c
+0043a8b0	100.0	0	0	default	already matched
+0046b540	100.0	0	0	default	already matched
+0046c6b0	100.0	0	0	default	already matched
+00480f70	100.0	0	0	default	already matched

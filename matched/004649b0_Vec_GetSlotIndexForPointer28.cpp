@@ -1,29 +1,28 @@
-// STATUS: 70.3% arithmetic and call match; branch layout differs (original puts the element-index block out of line, jne to it, zero block falls through)
-// Vec_GetSlotIndexForPointer28: element index of a pointer in a 40-byte-stride array (begin +4, end +8).
-// Index is 0 when the array is empty or holds no whole element; then InsertRange(p, 1, x) is called and
-// *out = begin + index * 40 (begin re-read after the insert).
-// FLAGS: /O2 /Gy
-struct Vec28 {
-  char pad_0[4];
-  int begin;     // +0x04
-  int end;       // +0x08
-  void InsertRangeRecords0x28(int p, int count, int x);  // thiscall, callee cleans 3 args (0x463eb0)
-  void GetSlotIndexForPointer28(int* out, int p, int x);
-};
+// STATUS: MATCH (VS2005 real STL instantiation, vs40; scored symbol on the FUNCTION line)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <vector>
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+extern void* DAT_011e86d8;
+struct E { int a[10]; };
+template<> inline void std::allocator<E>::deallocate(E* p, size_t) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+typedef std::vector<E> M;
 
-// FUNCTION: 004649b0
-void Vec28::GetSlotIndexForPointer28(int* out, int p, int x) {
-  int idx = begin;
-  if (idx == 0) {
-    idx = 0;
-  } else {
-    int q = (end - idx) / 40;
-    if (q != 0) {
-      idx = (p - idx) / 40;
-    } else {
-      idx = 0;
-    }
-  }
-  InsertRangeRecords0x28(p, 1, x);
-  *out = begin + idx * 40;
-}
+
+void U1(M& v, M::iterator w, unsigned int n, const E& r) { v.insert(w, n, r); }
+typedef M::iterator (M::*PF1)(M::iterator, const E&); PF1 U2() { return &M::insert; }
+typedef void (M::*PF2)(unsigned int); PF2 U3() { return &M::reserve; }
+typedef void (M::*PF3)(unsigned int, E); PF3 U4() { return &M::resize; }
+typedef void (M::*PF4)(const E&); PF4 U5() { return &M::push_back; }
+void U6(M& v, M::iterator w, E* a, E* b) { v.insert(w, a, b); }
+typedef M::iterator (M::*PF5)(M::iterator); PF5 U7() { return &M::erase; }
+typedef M::iterator (M::*PF6)(M::iterator, M::iterator); PF6 U8() { return &M::erase; }
+void U9(M* d, const M& s) { new (d) M(s); }
+void U10(M& d, const M& s) { d = s; }
+typedef void (M::*PF7)(unsigned int, const E&); PF7 U11() { return &M::assign; }
+void U12(M* d) { d->~M(); }
+typedef void (M::*PF8)(unsigned int); PF8 U13() { return &M::resize; }
+void U14(M& v, M::const_iterator a, M::const_iterator b) { v.insert(v.end(), a, b); }
+
+// FUNCTION: 004649b0 ?insert@?$vector@UE@@V?$allocator@UE@@@std@@@std@@QAE?AV?$_Vector_iterator@UE@@V?$allocator@UE@@@std@@@2@V32@ABUE@@@Z
+void stl_anchor_004649b0() {}

@@ -1,0 +1,3 @@
+004bda20	100.0	52	2	/O2 /Gy /EHsc /arch:SSE2 /MD	ReadThread virtual dtor: real std::list + critsec in one member struct (shared base reg), rc string, inline TriggeredThread dtor
+004e0eb0	100.0	22	1	/O2 /Gy /EHsc /arch:SSE2 /MD	ScopedLock + real std::list<uchar>::push_back (copy of 004ed000)
+004ecb40	100.0	29	2	/O2 /Gy /EHsc /arch:SSE2 /MD	real std::list erase loop; list ptr cached in local, handle value read once into a local before Resolve

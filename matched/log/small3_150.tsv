@@ -1,0 +1,20 @@
+00b79b38	100.0	-	0	-	already matched
+00b7f8bb	100.0	-	1	/O1 /Gy	MATCH first try: VecArrays::StoreByIndex (12-byte struct copy as 3x movsd under /O1)
+00b813a5	100.0	-	1	/O1 /Gy	MATCH: Xui_GetPropertyDword (stdcall, and [esi],0 form)
+00b81416	23.5	-	5	/O2 /Oy- /Gy	partial: loop shape; ours caches the handle in ecx/esi, original pushes [ebp+0xc] directly and keeps no saved regs
+00b8de93	100.0	-	2	/O1 /Oy- /Gy	MATCH: returns int (xor eax form, not bool xor al); push ebp frame needs /Oy-
+00b8f5ea	15.6	-	4	/O1 /Oy- /Gy	partial: ctor with vptr + zero Vec2 copies; original keeps this in eax (mov eax,ecx before fldz)
+00b975f4	24.4	-	4	/O1 /Gy	partial: shared *out=0 tail (and [ecx],0) not reproduced
+00b9e87a	37.5	-	1	default	partial: original pushes member args straight from memory before loading ecx (thiscall callees)
+00ba334c	100.0	-	1	default	MATCH: Buffer400::Init (allocator call, returns int)
+00ba73c9	100.0	-	1	/O1 /Gy	MATCH: Layout::Reset (zeroing of dword, word and byte fields)
+00bb4446	100.0	-	1	/O1 /Gy	MATCH: Vec4_Subtract (stdcall, x87 fld/fsub/fstp)
+00bb4473	82.2	-	5	/O1 /Gy	partial: x87 fmul operand order (original loads b first); /O2 and /O1 /Oy- worse or same
+00bb4ae6	100.0	-	2	/O1 /Gy	MATCH: Table_GetEntryClamped (clamp written as idx >= count, then idx = count-1)
+00bbb610	100.0	-	2	default	MATCH: Sync init with dllimport CS/event calls, returns this (matches with default flags too)
+00bc11d0	100.0	-	2	default	MATCH: Tree_InitSentinelE (thiscall with 2 unused args, ret 8; returns this)
+0041c3f0	100.0	-	0	-	already matched
+0041f880	100.0	-	0	-	already matched
+004227b0	100.0	-	0	-	already matched (another agent's read-only file; my write was refused)
+00422c00	100.0	-	0	-	already matched (another agent's read-only file; my write was refused)
+0042eba0	100.0	-	0	-	already matched

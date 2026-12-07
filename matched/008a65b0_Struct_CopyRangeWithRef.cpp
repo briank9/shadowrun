@@ -1,11 +1,18 @@
 // STATUS: MATCH
-// Array_ConstructRecords0xA0: VS2005 _Uninit_fill_n for a 0x34-byte class (copy ctor, null-checked placement new).
-struct Rec { Rec(const Rec& o) throw(); char pad[0x34]; };
-inline void* operator new(unsigned int, void* p) { return p; }
-inline void operator delete(void*, void*) {}
+struct Rec34 {
+    void __thiscall CopyWithRef(int x);
+};
 
 // FUNCTION: 008a65b0
-void _Uninit_fill_n(Rec* _First, unsigned _Count, const Rec& _Val) {
-  for (; 0 < _Count; --_Count, ++_First)
-    new ((void*)_First) Rec(_Val);
+void Struct_CopyRangeWithRef(Rec34* p, unsigned int n, int x)
+{
+    if (n > 0) {
+        do {
+            if (p != 0) {
+                p->CopyWithRef(x);
+            }
+            n = n - 1;
+            p = (Rec34*)((char*)p + 0x34);
+        } while (n > 0);
+    }
 }

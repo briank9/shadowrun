@@ -1,0 +1,3 @@
+0058db80	100.0	32	1	default	function-local static Prop (ctor v=0, dtor) + volatile 64-bit handle Resolve template, handle ptr read twice
+00630c70	100.0	72	5	default	XOVERLAPPED[2] (0x1c stride) + XHasOverlappedIoCompleted volatile read; index loop over global ptr array gives jl
+005bf0c0	100.0	0	0	-	already matched (STATUS: MATCH), skipped

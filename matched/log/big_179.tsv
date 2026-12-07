@@ -1,0 +1,3 @@
+00a3ef10	100.0	100	6	default	hkArray<short>::operator=; getInstance() as a separate statement so m_data/a.m_size load after TlsGetValue
+00aa0480	100.0	34	1	default	Havok version update: hkClassMemberAccessor isOk (hkBool by hidden ptr), strDup, tracker.addAllocation
+00b499f0	100.0	86	8	default	Havok name-registry findNext; do{if(!prev||i>=n)break;e=&a[i++];}while(e->obj!=prev) keeps the non-inverted loop (while/for forms hoist the prev test)

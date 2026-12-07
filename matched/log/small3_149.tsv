@@ -1,0 +1,20 @@
+008a65b0	100.0	17	2	default	struct stride 0x34 thiscall member; unsigned n with n>0 loop
+008de140	79.7	113	6	default	switch jump table with 18-entry byte map: code OK, table/map layout differs (default label split not reproduced)
+00924720	100.0	0	0	default	already matched (existing MATCH file)
+00924750	100.0	0	0	default	already matched (existing MATCH file)
+00a51b50	100.0	0	0	default	already matched (existing MATCH file)
+00b777fe	100.0	0	0	default	already matched (existing MATCH file)
+00b77e9c	100.0	0	0	default	already matched (existing MATCH file)
+00b78565	100.0	0	0	default	already matched (existing MATCH file)
+00940370	100.0	23	2	default	stdcall; second arg is an object (b->StateTransition), not an int
+00959770	100.0	15	1	default	virtual slot 0x134 via fn-ptr load from vtable; base VTV::vf63 call
+00984a90	100.0	19	2	default	ret 8 means a second (unused) stack arg
+0098a1c0	0.0	0	0	default	skipped: Ghidra 45 bytes is only an SEH prologue (__SEH_prolog4 + handler body), not a stub
+00a4de70	17.4	45	5	default	cdecl; sbb/sbb return form and al/ecx register choice not reproduced
+00a59040	64.4	31	5	default	thiscall member; count/index register order after the store differs (lea vs add ecx,1)
+00a5a930	64.4	18	3	default	same near-miss as 00a59040 (lea ecx,[eax+1] vs add ecx,1 after imul)
+00ac0710	64.4	17	4	default	same near-miss family (shl 5 variant of Vec34 pattern)
+00ae8800	0.0	0	0	default	skipped: aligned ebp frame (and esp,-16) forwarding 5 args incl. float through a stack struct passed by lea ecx; needs a struct-arg model not attempted
+00b500e0	100.0	16	1	default	thiscall with 2 args; this+8 member call; cdecl fn-ptr callback
+00b5d8a0	64.4	11	2	default	same near-miss family as 00a59040 (pointer-form count did not change it)
+00b754b7	100.0	28	4	/O1 /Gy	stdcall; struct copy of 8 dwords = rep movsd under /O1, then dst->v[0]=0x20

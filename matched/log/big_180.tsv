@@ -1,0 +1,3 @@
+00bb4391	100.0	33	2	/O1 /Oy- /Gy	Vec4 __stdcall Max(Vec4 a, Vec4 b) by value, returned via hidden ptr (temps go to ebp-4 then the dead hidden-ptr slot)
+00bbabc0	100.0	0	0	-	already matched (skipped)
+00bcb7f0	100.0	48	1	default	DXTexture save mip range via IDirect3DTexture9 stdcall virtuals (GetLevelDesc/LockRect/UnlockRect); callee 0xbccb10 takes a 4th arg

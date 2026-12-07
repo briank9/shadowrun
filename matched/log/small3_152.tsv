@@ -1,0 +1,20 @@
+005c11c0	100.0	20	1	default	virtual slot 0x38 tail call with global ptr arg
+005c7c20	100.0	17	1	default	lazy cache: stdcall lookup then thiscall member
+005c7c50	100.0	10	1	default	lazy cache at +0x124, same shape as 005c7c20
+005cd380	100.0	14	1	default	init: flag, zero fields, double copy from global table
+005d1f20	32.6	48	11	default	add-mem then dead reload of count before eax=0 stores; 5 spellings tried, no change
+005d2890	100.0	50	7	default	global is a pointer to a sub-object; member call on it with this (cdecl-like pop)
+005d40a0	45.7	36	5	default	same family as 005d1f20: missing dead reload of count and flag-store placement
+005f3800	95.7	38	5	default	lea of local into eax vs edx (reg choice), 4 variants of local placement
+0061ca80	100.0	26	3	default	float result in a local r assigned per branch (SSE compare, x87 return)
+00620570	100.0	32	4	default	js as bit test, masked id local computed before TlsGetValue
+00633860	100.0	20	1	default	member Session_FreeList, DeleteCriticalSection, allocator Free with MemTag(100)
+0063eee0	65.2	53	6	default	thiscall vf04 with base direct call; esi/edi register swap remains
+006403d0	100.0	0	0	-	already matched
+0068b160	100.0	0	0	-	already matched
+0065da80	100.0	26	2	default	shift by (0x20-n) without masking; member call with this
+00667a10	100.0	17	1	default	local from this->f4->f4; both branches member calls on param
+0066a600	100.0	18	1	default	two flag-guarded thiscall calls on sub-objects at +0x48 and +0x4068
+0067fef0	100.0	17	1	default	thiscall Buynode, link sentinel, return this
+006e9b60	100.0	18	1	default	forward 5 args to base member, then float 0 store at +0x40
+006edd20	100.0	12	1	default	float a*f8+b computed in double (explicit double casts), stored as float
