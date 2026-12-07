@@ -1,0 +1,20 @@
+00750660	100.0	20	1	default	base call Adept::GameTypeRounds::vf53 via cast; vfunc slot 0xa3 via fn-ptr table
+00770c00	38.5	47	6	default	branch on mode, pointer reg reuse (ecx) not reproduced; int/bool/local variants tried
+00770f20	100.0	10	1	default	Lookup_FirstMatchingEntry __stdcall; float copies (fld/fstp) as float assigns; this unused
+00775290	74.4	33	5	default	loop reg swap (first/dst regs) not reproduced; struct Pair and int-array variants tried
+00797c70	100.0	9	1	default	thiscall int arg; float at +0x60 from -1.0f/1.0f constants
+00797ca0	100.0	17	1	default	same shape as 00797c70 (offset 0x70, cmp 0)
+00797cd0	100.0	0	1	default	same shape (offset 0x6c, cmp 1)
+00797d00	100.0	0	1	default	same shape (offset 0x7c, cmp 0)
+00797d30	100.0	0	1	default	same shape (offset 0x78, cmp 1); the 3 above timed together
+0079f8c0	100.0	14	2	default	virtual calls via vtable slots 0x37 (2 int args, thiscall, ret 8) and 0x36; args a,b unused but needed for ret 8
+007c2ff0	56.4	26	6	default	virtual call slot 0x13 OK; global test: original mov ecx,[g]; test ecx,ecx not reproduced
+007dd650	100.0	12	2	default	float return via fld; if (which != 0) first branch = arrB (source order decides fall-through)
+00837da0	100.0	13	1	default	game handle-table copy (8-byte entry via 0xffff index) into volatile local; Ghidra said void noop
+0084cb00	76.7	26	2	default	if (p!=0) first (fall-through) then base vf35(p) tail; null path arg as eax not reproduced
+00887a80	100.0	8	1	default	float==0.0 && byte flag==0 -> return 0 else 1
+0088f140	100.0	13	2	default	linear search; load *value before data pointer (order matters)
+008d1180	100.0	9	1	default	cdecl bool-ish call then three-way && chain
+0097f550	100.0	13	1	default	thiscall chain: Get() returns Registry*, ContainsByte(4) thiscall, byte store into array at 0x289
+009851d0	100.0	16	1	default	thiscall 2 args; direct vf03 + ParamError calls on this, error branch on zero
+00a6e3a0	100.0	39	5	/O2 /Gy /EHsc (no SSE2: x87 fcom)	cdecl float max via x87; float temp t; if (a > b) t=a else t=b; return t

@@ -1,35 +1,66 @@
-// STATUS: 4.9% original moves this into eax first (mov eax, ecx) and stores 0xf3bd2c at +0 before the
-// arg1 null-check; the raw-offset writes here keep this in ecx, so the register layout never lines up
+// STATUS: MATCH (byte-exact over the real 159 bytes, 0x68fff0-0x69008e; check.py prints 75.5% only because src/Shadowrun_exe_functions.tsv has a bogus entry 0x00690068 sr::MultipassSnapshot::vf08 inside this function, cutting the original at 120 bytes; verified with matched/scratch/big_124_full.py)
+// Message ctor body: {handle,0} + Range{0x80000000,0,0x80000000} + empty UserIndex + Range + Sub copy (null-checked Pair* then NameBase copy, dead base vptr kept) + 4 args.
 // FLAGS: /O2 /Gy /EHsc
-// Netlib::Moniker::ctor_dtor: thiscall with 5 stack args. Raw-offset writes of constants (vtable-like values),
-// copies 0x10 dwords from arg1+4 into this+0x6c, and copies two dwords from arg1+0x48.
 extern unsigned DAT_0193f750;
+extern char NameBase_vftable;
+extern char UserIndex_vftable;
+extern char Sub_vftable;
+extern char Moniker_vftable;
+
+struct Name { char c[0x40]; };
+struct NameBase {
+  void* vptr;
+  Name name;
+  void CopyFrom(const NameBase& o) { vptr = &NameBase_vftable; name = o.name; }
+};
+struct IdxBase { unsigned idx; };
+struct Pair { unsigned a, b; };
+struct Src : NameBase, IdxBase, Pair {};
+
+struct UserIndex : NameBase {
+  void InitEmpty() { name.c[0] = 0; vptr = &UserIndex_vftable; }
+};
+struct Range {
+  unsigned lo;
+  unsigned n;
+  unsigned hi;
+  void Init() { lo = 0x80000000; n = 0; hi = 0x80000000; }
+};
+struct Sub : NameBase {
+  unsigned idx;
+  Pair pair;
+  void Init(const Pair* p, const NameBase& n) {
+    pair = *p;
+    CopyFrom(n);
+    vptr = &Sub_vftable;
+  }
+};
 
 struct Moniker {
-  char pad_0[0x1000];
-  void ctor_dtor(unsigned* a, unsigned b, char c, unsigned d, unsigned short e);
+  void* vptr;
+  struct HV { unsigned h; unsigned z; void Set() { h = DAT_0193f750; z = 0; } } hv;
+  Range r1;
+  UserIndex ui;
+  Range r2;
+  Sub sub;
+  unsigned b;
+  char c;
+  unsigned d;
+  unsigned short e;
+  Moniker* ctor_dtor(Src* a, unsigned b, char c, unsigned d, unsigned short e);
 };
 
 // FUNCTION: 0068fff0
-void Moniker::ctor_dtor(unsigned* a, unsigned b, char c, unsigned d, unsigned short e) {
-  unsigned* w = (unsigned*)this;
-  w[1] = DAT_0193f750;
-  w[2] = 0;
-  w[3] = 0x80000000;
-  w[5] = 0x80000000;
-  w[4] = 0;
-  *(char*)((char*)this + 0x1c) = 0;
-  w[6] = 0xf0f4ec;
-  w[0x17] = 0x80000000;
-  w[0x19] = 0x80000000;
-  w[0x2c] = a[0x12];
-  w[0x2d] = a[0x13];
-  w[0x1a] = 0xf0afd4;
-  for (int i = 0; i < 0x10; i++) {
-    w[0x1b + i] = a[1 + i];
-  }
-  w[0x1a] = 0xf0f36c;
-  *(char*)((char*)this + 0xc0) = c;
-  w[0x21] = d;
-  *(unsigned short*)((char*)this + 0xe0) = e;
+Moniker* Moniker::ctor_dtor(Src* a, unsigned b_, char c_, unsigned d_, unsigned short e_) {
+  hv.Set();
+  r1.Init();
+  ui.InitEmpty();
+  r2.Init();
+  vptr = &Moniker_vftable;
+  sub.Init(a, *a);
+  b = b_;
+  c = c_;
+  d = d_;
+  e = e_;
+  return this;
 }

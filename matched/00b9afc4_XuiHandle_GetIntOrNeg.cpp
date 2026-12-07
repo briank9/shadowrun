@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
@@ -43,5 +43,7 @@ int __stdcall XuiHandle_GetIntOrNeg(int hObj)
     XUIMessage msg;
     XUIData d;
     Rec_InitTag7DaZeroedB(&msg, &d);
-    return Resource_InvokeChainForHandle(hObj, &msg);
+    if (Resource_InvokeChainForHandle(hObj, &msg) < 0)
+        return -1;
+    return *(int*)&d;
 }

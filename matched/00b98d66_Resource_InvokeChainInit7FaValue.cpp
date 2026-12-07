@@ -1,5 +1,5 @@
-// STATUS: pending
-// FLAGS: /O1 /Oy- /Gy
+// STATUS: 28.8% rec3 auto-generated caller draft (XUI helper + Resource_InvokeChainForHandle); caller-specific logic still differs
+// FLAGS: /O1 /Oy- /GS- /Gy
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -37,12 +37,13 @@ static __declspec(noinline) void __stdcall Rec_InitTag7FaStoreOne(XUIMessage* pM
 }
 
 int __stdcall Resource_InvokeChainForHandle(int h, XUIMessage* m);
+int __stdcall Obj_Resolve(int h);
 
-// FUNCTION: 00b98d66
+// FUNCTION: 00b98d66 ?Resource_InvokeChainInit7FaValue@@YGHHM@Z
 int __stdcall Resource_InvokeChainInit7FaValue(int hObj, float a0)
 {
     XUIMessage msg;
     XUIData d;
     Rec_InitTag7FaStoreOne(&msg, &d, a0);
-    return Resource_InvokeChainForHandle(hObj, &msg);
+    return Resource_InvokeChainForHandle(Obj_Resolve(hObj), &msg);
 }

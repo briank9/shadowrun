@@ -1,4 +1,4 @@
-// STATUS: 0.0 pending
+// STATUS: MATCH
 namespace gaia {
 struct gaiaGameType {
     void** vftable;
@@ -10,11 +10,9 @@ struct gaiaGameType {
 typedef char (__thiscall *VirtFn_0x1a8)(void* self);
 // FUNCTION: 005907e0
 bool gaia::gaiaGameType::vf7B() {
-    VirtFn_0x1a8 f = (VirtFn_0x1a8)vftable[0x1a8 / 4];
-    char c = f(this);
-    if (c == 0) {
-        int v = field_a8;
-        if (v != 2) return v == 5;
-    }
+    char c = ((VirtFn_0x1a8)vftable[0x1a8 / 4])(this);
+    if (c != 0) return true;
+    if (field_a8 == 2) return true;
+    if (field_a8 != 5) return false;
     return true;
 }

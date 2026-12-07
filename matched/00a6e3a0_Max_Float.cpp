@@ -1,9 +1,9 @@
-// STATUS: 0.0% first draft
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
 // FUNCTION: 00a6e3a0
 float Max_Float(float a, float b) {
   float t;
-  if (b < a) {
+  if (a > b) {
     t = a;
   } else {
     t = b;

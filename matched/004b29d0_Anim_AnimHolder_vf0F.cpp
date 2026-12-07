@@ -1,18 +1,18 @@
 // STATUS: MATCH
-namespace Anim {
-struct AnimHolder {
-    char pad_0[0x28];
-    struct Target* m28;
-    virtual void vf0F(float f, int unused);
-};
-}
-
 struct Target {
     char pad_0[0x2c];
     float m2c;
     char pad_30[0x3c - 0x30];
     float m3c;
 };
+
+namespace Anim {
+struct AnimHolder {
+    virtual void vf0F(float f, int unused);
+    char pad_4[0x28 - 4];
+    Target* m28;
+};
+}
 
 // FUNCTION: 004b29d0
 void Anim::AnimHolder::vf0F(float f, int unused)

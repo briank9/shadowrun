@@ -1,5 +1,5 @@
-// STATUS: pending
-// FLAGS: /O1 /Oy- /Gy
+// STATUS: 37.5% rec3 auto-generated caller draft (XUI helper + Resource_InvokeChainForHandle); caller-specific logic still differs
+// FLAGS: /O1 /Oy- /GS- /Gy
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -41,7 +41,7 @@ static __declspec(noinline) void __stdcall Rec_InitTag0EStoreTwo(XUIMessage* pMs
 
 int __stdcall Resource_InvokeChainForHandle(int h, XUIMessage* m);
 
-// FUNCTION: 00b9b5f3
+// FUNCTION: 00b9b5f3 ?Obj_InitPairFromHandleVisit@@YGHHHH@Z
 int __stdcall Obj_InitPairFromHandleVisit(int hObj, int a0, int a4)
 {
     XUIMessage msg;

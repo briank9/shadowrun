@@ -1,4 +1,4 @@
-// STATUS: 99.0% Info local sits 4 bytes off in our frame (lea [esp+0xc] vs original [esp+0x10]) after the Find call; Find takes 3 args here, 2 args gave 47%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /GS-
 struct Stream {
   virtual void v0();
@@ -35,8 +35,11 @@ struct Ref {
 struct Info {
   char pad_0[0xb4];
   int field_b4;
-  char pad_b8[0x134 - 0xb8];
-  unsigned int Find(unsigned int* a, unsigned int b, Params* c);
+  char pad_b8[0x130 - 0xb8];
+};
+struct Finder {
+  int x;
+  unsigned int Find(unsigned int* a, unsigned int b);
 };
 
 void Vector_ResizeCopy16(Stream* s, void* v);
@@ -56,7 +59,7 @@ struct Decal {
   Ref field_64;
   char field_68[8];
 
-  void LoadStreamPos(Stream* s, unsigned int v);
+  void LoadStreamPos(Stream* s, unsigned int v, Params* c);
   void vf01(Stream* s, unsigned int* p3, Params* p4);
 };
 
@@ -65,8 +68,8 @@ struct Decal {
 // FUNCTION: 0050ffc0
 void Adept::Decal::vf01(Stream* s, unsigned int* p3, Params* p4) {
   Info info;
-  unsigned int idx = info.Find(p3, DAT_012792f4, p4);
-  LoadStreamPos(s, idx);
+  Finder f;
+  LoadStreamPos(s, f.Find(p3, DAT_012792f4), p4);
   if (p4->field_c > 0) {
     return;
   }

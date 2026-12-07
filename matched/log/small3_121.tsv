@@ -1,0 +1,20 @@
+00bcd920	100.0	15	2	default	virtual slot-7 tail call via base class; loop zeroing float array
+00bceea0	100.0	24	2	default	virtual float vf01 with 2 unused stack args (ret 8); x87 return via fmul scale
+004020b0	100.0	20	1	default	bad_alloc dtor: extern vftable store, dllimport exception dtor, Mem_FreeOrRelease stdcall, returns this
+00408d80	23.3	42	4	/O2 /Gy /EHsc /arch:SSE2 /GS-	partial: first call passes entry eax as a stack arg (register-convention callee); not reproduced
+00415310	100.0	15	3	default	thiscall returns out; volatile dead local gives the push ecx frame slot and the mov [esp+4],0
+0043f1b0	100.0	8	1	default	thiscall guard on byte +0x90, stdcall Timer_GetTickLocked
+00455500	100.0	12	1	default	cdecl returns p1; volatile dead local for the push ecx slot; thiscall callee 0x4673a0
+0047f2a0	100.0	9	1	default	int64 local from QPC, cdecl Math_ScaleInt64ToFloat(&local), double return
+00488b80	100.0	11	1	default	bool return (mov al,1); thiscall Reserve(0x21) then dllimport _itow_s cdecl
+004a4660	10.0	24	4	/O2 /Oy- /Gy /EHsc /arch:SSE2	partial: frame pointer and this spill ok; original keeps p in memory and loads self into eax before p into ecx
+004af7d0	100.0	20	2	default	bool thiscall; two separate ifs (c, then m34) give the je layout; global passed as int arg
+004b29d0	100.0	14	2	default	virtual void(float, int) ret 8; plain float mul matched (no double needed)
+004b41b0	100.0	12	1	default	derived dtor: vptr store, Mem_FreeOrRelease if obj_88, tail jmp to base ctor_dtor
+004b5580	100.0	9	1	default	thiscall returns this; three zero stores; stdcall Ordinal_5016(0x100, &c)
+004e3450	100.0	15	2	default	cdecl alloc(0xd8,param); if (o != 0) return o->Init(g); return 0 (branch layout)
+00510c10	100.0	9	1	default	thiscall; copies pair to +f8/+fc, then thiscall on sub-object at +0xd4 (stdcall-free, callee cleans)
+00511280	100.0	9	1	default	same template as 004e3450 (alloc 0x130, if != 0 return o->ctor_dtor(g))
+0051c2f0	11.6	31	6	default	partial: plain cdecl loop; register load order and loop shape (guard + do-while with dest pre-decrement) not reproduced
+00542450	100.0	8	1	default	same template as 004e3450 (alloc 0x450, if != 0 return o->ctor_dtor(g))
+00548190	100.0	12	1	default	thiscall returns this on the early path, else tail-jumps to global vtable slot 10 with this as arg

@@ -1,0 +1,3 @@
+00803b20	100.0	300	9	default	local static Vec3 FLT_MAX + inline operator!= comparing in double
+0086bcc0	100.0	240	1	default	ctor: Magic base + std::list at 0xd8 (from FuncInfo) + zeroed ints
+00881cd0	100.0	600	9	default	handler call is thiscall on field_0c (callee ret 0x14 + ecx)

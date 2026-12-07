@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
@@ -45,6 +45,7 @@ static __declspec(noinline) void __stdcall Rec_InitTag804StoreFive(XUIMessage* p
 }
 
 int __stdcall Resource_InvokeChainForHandle(int h, XUIMessage* m);
+int __stdcall Obj_Resolve(int h);
 
 // FUNCTION: 00b899d8
 int __stdcall Resource_InvokeChainInit804Five(int hObj, int a0, int a1, int a2, int a3, int a4)
@@ -52,5 +53,5 @@ int __stdcall Resource_InvokeChainInit804Five(int hObj, int a0, int a1, int a2, 
     XUIMessage msg;
     XUIData d;
     Rec_InitTag804StoreFive(&msg, &d, a0, a1, a2, a3, a4);
-    return Resource_InvokeChainForHandle(hObj, &msg);
+    return Resource_InvokeChainForHandle(Obj_Resolve(hObj), &msg);
 }

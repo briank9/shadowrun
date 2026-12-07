@@ -1,4 +1,4 @@
-// STATUS: 0
+// STATUS: 15.4% original loads p1 into ecx (mov ecx,[esp+4]; test ecx,ecx) before the null test; ours compares memory directly
 // FLAGS: /O1 /Gy
 int __stdcall Xui_SetDefaultsAndDraw(int a, float b, int c);
 

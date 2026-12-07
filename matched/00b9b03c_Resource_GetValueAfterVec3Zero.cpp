@@ -1,5 +1,5 @@
-// STATUS: pending
-// FLAGS: /O1 /Oy- /Gy
+// STATUS: 30.6% rec3 auto-generated caller draft (XUI helper + Resource_InvokeChainForHandle); caller-specific logic still differs
+// FLAGS: /O1 /Oy- /GS- /Gy
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -47,7 +47,7 @@ static __declspec(noinline) void __stdcall Ctor_SetVec3(XUIMessage* pMsg, XUIDat
 
 int __stdcall Resource_InvokeChainForHandle(int h, XUIMessage* m);
 
-// FUNCTION: 00b9b03c
+// FUNCTION: 00b9b03c ?Resource_GetValueAfterVec3Zero@@YGHHHHH@Z
 int __stdcall Resource_GetValueAfterVec3Zero(int hObj, int a0, int a4, int a8)
 {
     XUIMessage msg;

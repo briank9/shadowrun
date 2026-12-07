@@ -1,0 +1,3 @@
+0044f520	100.0	400	4	default	inlined vector erase(begin,end) w/ own Vec, _Destroy_range out of line via _Ptr_cat tag
+0049fba0	100.0	60	1	default	serialize vf02 template from 007f6b10
+004a1510	100.0	150	2	default	virtual float result must be stored to a local before the double math

@@ -1,5 +1,5 @@
-// STATUS: pending
-// FLAGS: /O1 /Oy- /Gy
+// STATUS: 65.2% rec3 auto-generated caller draft (XUI helper + Resource_InvokeChainForHandle); caller-specific logic still differs
+// FLAGS: /O1 /Oy- /GS- /Gy
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -37,7 +37,7 @@ static __declspec(noinline) void __stdcall Rec_InitTag7D7Zeroed(XUIMessage* pMsg
 
 int __stdcall Resource_InvokeChainForHandle(int h, XUIMessage* m);
 
-// FUNCTION: 00b88ea6
+// FUNCTION: 00b88ea6 ?Ui_QueryPairOutPtr@@YGHH@Z
 int __stdcall Ui_QueryPairOutPtr(int hObj)
 {
     XUIMessage msg;

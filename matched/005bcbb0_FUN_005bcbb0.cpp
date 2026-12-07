@@ -1,0 +1,13 @@
+// STATUS: MATCH
+struct Obj3c8;
+extern int g_01279d7c;
+void* __cdecl Mem_AllocTagged(unsigned size, int tag);
+struct Obj3c8 {
+    Obj3c8* ctor_dtor(int x);
+};
+// FUNCTION: 005bcbb0
+Obj3c8* FUN_005bcbb0(int tag) {
+    Obj3c8* p = (Obj3c8*)Mem_AllocTagged(0x3c8, tag);
+    if (p) return p->ctor_dtor(g_01279d7c);
+    return 0;
+}

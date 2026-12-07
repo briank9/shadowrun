@@ -1,0 +1,20 @@
+0054f090	100.0	27	2	default	Light factory: cdecl alloc(0x570,tag) + thiscall ctor; if(p) return ctor; return 0
+00550dc0	100.0	unk	1	default	same template as 0054f090 (EnvMap, 0x170)
+00553f30	100.0	14	2	default	stdcall Lookup(t,key); if(idx!=-1) return base+idx*8; return 0
+0055fa20	100.0	unk	1	default	same template as 0054f090 (ShaderBall, 0x88)
+00560b80	60.0	unk	6	default	thiscall returns this; tail matches; prologue order (this before param load) not reproduced
+005731a0	65.0	45	6	default	vptr store (0xf29374) placed after the e0 load in ours; body otherwise matches (free + tail jmp)
+00576af0	100.0	5	1	default	same template as 0054f090 (IndexedPrimitive, 0x120)
+005907e0	100.0	48	6	default	virtual call slot 0x1a8 via vftable[106] into edx (call edx); return-true is fall-through; bool via if-return
+00596390	77.5	27	4	default	stdcall Serialize_WriteSizeWord(a,b) + thiscall SerializeSections; register swap this/b (esi/edi) not fixed
+0059c700	100.0	4	1	default	same template as 0054f090 (0x190)
+005a2400	100.0	5	1	default	same template as 0054f090 (Platoon, 0x1f8)
+005a7f70	100.0	5	1	default	same template as 0054f090 (Squad, 0x368)
+005bcbb0	100.0	5	1	default	same template as 0054f090 (0x3c8)
+005bdce0	100.0	unk	1	default	by-value 4-byte Slot param (this=&slot), SetHandle(node->h) then holder->SetFlagFromValue(&s)
+005f4d70	100.0	unk	2	default	float copies via x87 fld/fstp; flag byte made volatile to keep it after the last float store
+005f5760	100.0	5	1	default	same form as 005f4d70 (volatile flag, offsets 1a8/196)
+006303a0	39.6	unk	4	default	thiscall; low-byte-only result (xor al,al / mov al,dl) not reproduced; and/or emitted instead
+00639be0	100.0	6	1	default	thiscall loop 8x WriteByte(this, v++) do-while
+00639cc0	100.0	5	1	default	same loop as 00639be0 with 16
+00652af0	100.0	14	1	default	thiscall null-check; subobject call at +0x20; game allocator Free(this, MemTag(0x49)) slot 4

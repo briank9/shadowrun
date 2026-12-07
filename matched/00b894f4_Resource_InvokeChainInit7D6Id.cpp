@@ -1,5 +1,5 @@
-// STATUS: pending
-// FLAGS: /O1 /Oy- /Gy
+// STATUS: MATCH
+// FLAGS: /O1 /Oy- /GS- /Gy
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -41,7 +41,7 @@ static __declspec(noinline) void __stdcall Rec_InitTag7D6StoreFlagAndValue(XUIMe
 
 int __stdcall Resource_InvokeChainForHandle(int h, XUIMessage* m);
 
-// FUNCTION: 00b894f4
+// FUNCTION: 00b894f4 ?Resource_InvokeChainInit7D6Id@@YGHHH@Z
 int __stdcall Resource_InvokeChainInit7D6Id(int hObj, int a4)
 {
     XUIMessage msg;

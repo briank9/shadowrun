@@ -1,0 +1,20 @@
+00b42880	100.0	44	3	default	Obj::ResetThenFlush: __declspec(align(16)) local, 12-byte buffer (3 ints) matched
+00b772c9	100.0	40	4	/O1 /Oy- /Gy	stdcall, ebp frame needs /Oy-; /O1 gives push [ebp+c] form
+00b80f2f	100.0	14	4	/O1 /Gy	stdcall TLS counter; /O1 gives inc/dec merged tail; if(flag!=0) v++ branch order
+00b84306	100.0	31	2	/O1 /Gy	stdcall Query+Xui_CreateTransition wrapper; /O1 needed; if (p==0) r=err else r=call layout
+00b8432d	100.0	5	1	/O1 /Gy	same template as 00b84306 (offset 0x34, flags 3, 0)
+00b84354	100.0	5	1	/O1 /Gy	same template as 00b84306 (offset 0x2c, flags 1, 0)
+00b88004	29.8	85	10	default	RangeList::ContainsValue (thiscall, ushort arg); loop rotation (jmp into bottom test) not reproduced
+00b8fb21	100.0	60	2	/O1 /Gy	thiscall 2 args ret 8; /O1 gives push [edi] memory args
+00b96913	100.0	20	1	/O1 /Gy	thiscall 1 char arg; int w[0x20] layout; first try
+00b9b1d8	100.0	30	1	default	returns this (mov eax,ecx first); vtable via extern char[] symbol, first try
+00b9baa2	100.0	40	2	/O1 /Gy	virtual slot0 Release(1) over list; /O1 needed for call [eax] and and [x],0
+00b9bac9	100.0	10	1	/O1 /Gy	same as 00b9baa2 with head at +0xb8
+00b9d0da	100.0	30	2	/O1 /Gy	thiscall helpers (ecx=this kept), tail-call CreateRecordAndLink
+00ba0d35	100.0	20	1	/O1 /Gy	stdcall, CS imports, global timer thiscall; first try
+00ba3d66	100.0	25	1	/O1 /Gy	virtual Init slot1 with (this,x); null branch calls stdcall helper
+00ba524f	100.0	50	3	/O1 /Gy	memcpy 64 bytes via #pragma intrinsic (rep movsd); dirty test after copy reuses flags
+00ba5276	100.0	20	1	/O1 /Gy	same as Mat4 with m at +0x44 (pad char to dirty at +0xc4)
+00ba5b9d	15.4	80	5	/O1 /Gy	stdcall 4 args with float p3; original keeps p1 in ecx for test; memory-compare form not reproduced
+00ba74e3	100.0	30	1	/O1 /Gy	Pool { int slots[100]; unsigned count at +0x190 }; first try
+00bc4510	100.0	25	1	default	vptr via extern char[] symbols, IAT InitializeCriticalSection; first try

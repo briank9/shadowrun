@@ -1,14 +1,19 @@
-// STATUS: 97.4% original returns the cleared-low-byte value with `xor al,al`; ours `xor eax,eax` (return 0 form)
-struct Encounter { virtual unsigned vf42(); };
-struct MoverAI : Encounter { unsigned vf42(); };
-extern int* g_obj;                                     // DAT_0127905c
-typedef unsigned (__thiscall *Fn90)(void*);
+// STATUS: MATCH
+struct Encounter { virtual bool vf42(); };
+struct MoverAI : Encounter { bool vf42(); };
+struct GObj {
+  virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+  virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
+  virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f(); virtual void v10(); virtual void v11();
+  virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+  virtual void v18(); virtual void v19(); virtual void v1a(); virtual void v1b(); virtual void v1c(); virtual void v1d();
+  virtual void v1e(); virtual void v1f(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+  virtual bool v24();
+};
+extern GObj* g_obj;                                     // DAT_0127905c
 
 // FUNCTION: 005bdb30
-unsigned MoverAI::vf42() {
-  if (g_obj != 0) {
-    unsigned r = ((Fn90)(*(void***)g_obj)[36])(g_obj);
-    if ((char)r != 0) return 0;
-  }
+bool MoverAI::vf42() {
+  if (g_obj != 0 && g_obj->v24()) return false;
   return Encounter::vf42();
 }
