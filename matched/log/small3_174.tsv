@@ -1,0 +1,20 @@
+00594550	100.0	75	8	default	Node_GetFlagByType: or-chain then else idx; null test first
+00689e00	100.0	0	0	default	already matched
+005add60	62.7	55	6	/O2 /Gy	Vec_CopyDwordQuads: x87 fld/fstp copy; register/increment order not matched
+005bebb0	100.0	22	1	default	vf87: __fastcall decls for register callees, vtable slot via void** cast
+005cc8a0	100.0	37	3	default	switch: case blocks in reverse order (5..1), case 0 separate from default
+00608660	100.0	12	1	default	ReadIntTriple: thiscall member, cdecl varargs FormatWideStringAlloc
+0060dbd0	100.0	42	4	default	CopyStateFromSource: sub-object pointer kept in locals (ss, ds), returns *this
+00611eb0	100.0	11	1	default	Obj_FreeIfNonNull: two null-checked stdcall frees with global tag
+00611ef0	100.0	10	1	default	Obj_FreeTwoBuffers: same shape as 00611eb0 at offsets 0x90/0x98
+00645ff0	100.0	21	1	default	DyconetConnectionIndex copy-out: memcpy 0x40 intrinsic, vftable via extern char, idx stored before copy
+0065fea0	100.0	15	1	default	Buffer_ReleaseTag66: allocator template (MemTag copy ctor, Free slot 4)
+0069d400	100.0	23	2	default	ReleaseAndReport: bool r=false/true local keeps result in bl; two dllimport CS calls
+006bac80	100.0	13	1	default	Global_ReleaseSlot: two globals, free + virtual slot 0 call with 1, store 0
+006de240	100.0	18	1	default	Fountain ctor: polymorphic base ctor call, 8 zeroed pointers at 0x48..0x64
+006ec0f0	100.0	19	2	default	vf0B: float result through a local r (both branches assign), x87 return
+006fda10	100.0	10	1	default	ReleaseOwnedPtrD: same shape as 00611eb0 at offsets 0x9c/0xdc
+0072a200	31.4	42	5	default	vf2E: global test form (mov ecx,[g]; test) not reproduced; float arg via push ecx slot not reproduced
+007450c0	45.1	43	7	default	Wrap_GetPairSelectByFlag: returns p1; table ptr register and z slot order not reproduced
+00745100	45.1	19	3	default	Class_ForwardByFlag: same near-miss as 007450c0 (p2 register and z slot order)
+0075dc80	35.3	26	3	default	vf0E: two out stores with field pair; ecx add-0x10 pointer form not reproduced

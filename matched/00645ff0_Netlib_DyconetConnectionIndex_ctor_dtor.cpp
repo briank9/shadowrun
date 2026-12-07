@@ -1,0 +1,22 @@
+// STATUS: MATCH
+#pragma intrinsic(memcpy)
+#include <string.h>
+
+extern char DyconetConnectionIndex_vftable;
+
+struct DyconetConnectionIndex {
+    virtual void Dummy();
+    char name[0x40];
+    int idx;
+    void ctor_dtor(DyconetConnectionIndex* dst);
+};
+
+// FUNCTION: 00645ff0
+void DyconetConnectionIndex::ctor_dtor(DyconetConnectionIndex* dst) {
+    char* pcVar2 = name;
+    idx = (idx + 1) & 0x1f;
+    *pcVar2 = 0;
+    dst->idx = idx;
+    memcpy(dst->name, name, 0x40);
+    *(void**)dst = (void*)&DyconetConnectionIndex_vftable;
+}
