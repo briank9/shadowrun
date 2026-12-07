@@ -1,0 +1,3 @@
+0059ce70	100.0	24	1	default	copied 005ad730 serialize shape; id is a pointer
+0059e740	100.0	39	2	default	Vec3 user copy ctor + STL-style size() (first==0?0:last-first) + static default
+005b6470	100.0	41	1	default	cache iterator (005c9ae0) + list push_back of HRef (00526ae0 helpers)

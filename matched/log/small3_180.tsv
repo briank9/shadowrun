@@ -1,0 +1,20 @@
+006ca8b0	100.0	0	0	-	already matched
+00aabec0	100.0	0	0	-	already matched
+006fe860	100.0	67	3	default	ListRemoveByValue: goto-found shape, tail jmp to callee
+00701440	100.0	13	1	default	twin of 006fe860 (offsets 0x300/0x308)
+0071da80	100.0	22	1	default	virtual slot 0x164 call then Vec call then tail jmp slot 0x168
+00762460	100.0	19	1	default	local Finder in dead arg slot (lea ecx) + thiscall member SetCurrentRef
+0077be40	100.0	15	2	default	returns int (eax), not char
+007a6640	76.9	74	12	default	store order f98/f94 and -1 loads differ (orig: param in esi); volatile f98 variants tried
+007c30d0	100.0	19	2	default	tail jmp via field pointer (ecx=field) + global GameUsers call
+00846170	12.9	70	8	/O2 /Gy /EHsc	cdecl copy loop; register order and pointer-offset form differ
+008886d0	100.0	32	2	default	stdcall 3 args, single exit i=0 on failure; i<=0 and i>=n compare forms
+008a46d0	14.5	40	8	default	MoveBackward18: best shape (for-loop); orig uses single temp esi, pre-dec loop
+008c2390	100.0	29	2	default	return type char (al), not int
+008dc7e0	30.8	24	4	/O2 /Gy /EHsc	x87 compare: original uses fcompi, ours fcompp+fnstsw; /G6 is not accepted
+00942980	100.0	20	2	default	gate helper stdcall; 0x831 stored before 0x830
+00985a50	73.1	46	8	default	virtual slot 3 via s3(); shared zero exit block order differs
+00a4a160	53.8	33	8	default	global refcount swap; reload shape of refcount differs
+00a5a8f0	75.0	28	5	default	BumpAllocate: index register (eax vs ecx) and data load order differ
+00add340	0.0	10	0	-	skipped: TSV size 52 is far too short (real body is a multi-case switch with jump table and and-esp-16 frame); not attempted within bulk budget
+00ae8720	94.2	43	4	/O2 /Gy /EHsc /GS-	callee is a thiscall on buf+1 with buf first arg; frame layout off by 1 byte, bool via al

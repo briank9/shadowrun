@@ -1,0 +1,3 @@
+004b2f80	100.0	8	1	default	Finder helper in dead arg slot, sibling of 005ad730
+004c6fc0	32.7	285	17	default (+ltcg, /Ob1 tried)	ctor; Pair[2] loop gets unrolled in ours; dtor-less normal path reproduced via IPA (Init body known)
+00585f00	100.0	62	6	default	inline accessor C(w)->s keeps eax for each wcsncmp arg (direct w->s rotates ecx/edx)

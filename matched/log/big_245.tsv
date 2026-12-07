@@ -1,0 +1,3 @@
+005b2b50	100.0	24	1	default	Finder-in-arg-slot serialization template (005ad730)
+005beb10	100.0	44	2	default	Vec3 temp with user copy ctor passed as const& gives the 3 interleaved movss copies
+005fd9d0	89.7	132	16	default (+ltcg tried)	only scheduling of 2 short stores vs first call pushes; tried locals short/order, Set(), array, refs

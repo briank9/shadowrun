@@ -1,0 +1,32 @@
+// STATUS: 89.7% only scheduling: stores to +2/+4 should come before 'push edi' (ours sinks them past the pushes)
+// Parse_ReadFourIntRecord: reads "%d %d %d %d" from the current line into four shorts, then parses the two
+// sub-blocks at +0x8 and +0x28.
+extern "C" __declspec(dllimport) int __cdecl swscanf_s(const wchar_t* buf, const wchar_t* fmt, ...);
+
+struct TextLines {
+  int pad_0[2];
+  wchar_t** lines;
+};
+struct Block08 { char pad[0x20]; char Parse(TextLines* text, int* line); };
+struct Block28 { char Parse(TextLines* text, int* line); };
+
+struct Record {
+  short a, b, c, d;
+  Block08 blk08;
+  Block28 blk28;
+  bool Parse(TextLines* text, int* line);
+};
+
+// FUNCTION: 005fd9d0
+bool Record::Parse(TextLines* text, int* line) {
+  int i = (*line)++;
+  int va, vb, vc, vd;
+  swscanf_s(text->lines[i], L"%d %d %d %d", &va, &vb, &vc, &vd);
+  a = (short)va;
+  b = (short)vb;
+  c = (short)vc;
+  d = (short)vd;
+  if (blk08.Parse(text, line) == 0) return false;
+  if (blk28.Parse(text, line)) return true;
+  return false;
+}

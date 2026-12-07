@@ -1,0 +1,3 @@
+005c7ab0	100.0	301	38	default	WString operator!= (key by value); null-left path must return constants via if, wcscmp path `!= 0`
+005cfb60	100.0	26	1	default	handle Resolve "mid" order + vf08 name; string literals as extern const wchar_t[]
+00636760	100.0	17	1	default	straight thiscall sequence; CloseHandle dllimport
