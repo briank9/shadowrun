@@ -1,0 +1,32 @@
+0041fea0	100.0	240	1	default	thiscall; dead arg slots reused explicitly (&name, &a5) for out params; calls matched b83ec3
+00b8016b	100.0	120	1	/O1 /Oy- /Gy	helper b7fe44 (eax=msg, ebx=data) as static noinline in same file; generator matched/scratch/xui2_gen.py + xui2_drive.py
+00b8019f	100.0	30	1	/O1 /Oy- /Gy	generated (xui2_drive.py)
+00b801ce	100.0	30	1	/O1 /Oy- /Gy	generated
+00b801fd	100.0	30	1	/O1 /Oy- /Gy	generated; data struct override to read f8
+00b80237	100.0	30	1	/O1 /Oy- /Gy	generated; float pair via x87 fld/fstp (no SSE2 flag)
+00b8027c	100.0	30	1	/O1 /Oy- /Gy	generated
+00b802a1	100.0	60	1	/O1 /Oy- /Gy	rewritten: msg.Init(0x1f) member in same file gives mov eax,ecx (was 64.5%)
+00b802ca	100.0	30	1	/O1 /Oy- /Gy	generated
+00b80385	100.0	30	1	/O1 /Oy- /Gy	generated
+00b803aa	100.0	30	1	/O1 /Oy- /Gy	generated
+00b809cc	100.0	30	1	/O1 /Oy- /Gy	generated; data local lands in dead param slot by itself
+00b8173a	100.0	30	1	/O1 /Oy- /Gy	generated
+00b81879	100.0	30	1	/O1 /Oy- /Gy	generated
+00b82549	80.8	900	12	/O1 /Oy- /GS- /Gy	only block layout of the hLinked/Wrap lookup differs; tried else-if, gotos, swapped, duplicated, cached forms
+00b8275b	100.0	900	12	/O1 /Oy- /GS- /Gy	Table_GetByteSlot defined noinline in file (ecx survives call); h param enregistered -> its home packs loop byte/out/old locals automatically
+00b82988	100.0	120	1	/O1 /Oy- /Gy	generated
+00b82a39	100.0	30	1	/O1 /Oy- /Gy	generated (sibling)
+00b82aea	100.0	120	1	/O1 /Oy- /Gy	do{ root=h; Next; while(h){...} Parent } while(h); return FindNext(root)
+00b82bb0	100.0	30	1	/O1 /Oy- /Gy	generated (sibling)
+00b82d9e	100.0	240	1	/O1 /Oy- /GS- /Gy	XuiProcessInput-style keystroke dispatch, helpers b7fcc6/b7fd09
+00b83101	100.0	300	6	/O1 /Oy- /Gy	data in dead param slot explicitly ((D*)&start); 'last = cur' assigned inside loop
+00b83afe	42.1	1500	17	/O1 /Oy- /GS- /Gy	774 bytes; structure right, register/slot packing differs (see STATUS); ltcg.py worse (18%)
+00b83e1d	100.0	180	2	/O1 /Oy- /Gy	while loop (not do/while) for child walk
+00b884c1	100.0	30	1	/O1 /Gy	same XUI helper family (Init b8845d, Extra b88478) -> matched/scratch/xui_gen.py with new table entry
+00b887e8	100.0	15	1	/O1 /Gy	xui_gen.py
+00b88874	100.0	15	1	/O1 /Gy	xui_gen.py
+00b8895c	100.0	15	1	/O1 /Gy	xui_gen.py
+00b889ec	100.0	15	1	/O1 /Gy	xui_gen.py
+00b98ba5	100.0	15	1	/O1 /Gy	xui_gen.py (third copy: Init b98b77, Extra b98b92)
+00b98beb	100.0	15	1	/O1 /Gy	xui_gen.py
+00b778d3	100.0	60	1	/O1 /Gy	thiscall returning this (mov eax,ecx; xor ecx,ecx); was /O2 3%

@@ -1,9 +1,17 @@
+// STATUS: MATCH
 struct Vec {
   int alloc;
   void* first;
   void* last;
   void* end;
-  Vec() : first(0), last(0), end(0) {}
+  Vec() { Buy(0); }
+  static void Xlen();
+  bool Buy(unsigned n) {
+    first = 0; last = 0; end = 0;
+    if (n == 0) return false;
+    Xlen();
+    return true;
+  }
   ~Vec();                                                       // 0x855d10
 };
 

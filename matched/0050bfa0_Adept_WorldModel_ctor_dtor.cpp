@@ -1,4 +1,4 @@
-// STATUS: 0%
+// STATUS: 70.3% base dtor call tail is right, but ours stores vptr after the field load (original stores vptr first)
 extern void* g_worldmodel_free_tag;
 void __stdcall Mem_FreeOrRelease(void* p, void* tag);
 
@@ -9,13 +9,13 @@ struct EntityModel {
 };
 
 struct WorldModel : EntityModel {
-    virtual ~WorldModel();
+    virtual ~WorldModel() throw();
     void* ptr_60;
 };
 }
 
 // FUNCTION: 0050bfa0
-Adept::WorldModel::~WorldModel()
+Adept::WorldModel::~WorldModel() throw()
 {
     if (ptr_60 != 0)
         Mem_FreeOrRelease(ptr_60, g_worldmodel_free_tag);

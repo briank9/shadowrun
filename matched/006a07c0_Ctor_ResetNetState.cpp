@@ -1,4 +1,4 @@
-// STATUS: 0.0% first draft
+// STATUS: MATCH
 struct NetState {
     char pad_0[0x160];
     int f160;

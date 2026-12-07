@@ -1,0 +1,3 @@
+008739b0	100.0	43	4	default	handle Resolve() inline member returning Obj*, then GetEntryIfValidB vcall
+008a4500	100.0	0	0	default	already matched (008a4500_std_Allocate_Elem34.cpp)
+008bf7b0	100.0	61	6	default	fabsf vs extern float eps as !(a<=eps); child obj loaded into local before weight

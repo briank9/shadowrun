@@ -13,7 +13,7 @@
 00637dd0	100.0	8	1	default	thiscall void, byte/dword field stores
 00654f40	100.0	8	1	default	unsigned ring buffer count, div by size
 00667b70	100.0	12	1	default	thiscall counter wrap, &param pushed to member list at +4
-00680ca0	77.8	43	3	default	RTTI cast: pushes match with literal RTTI addrs and stdcall helper; the two direct call rel32 lines still show as differing
+00680ca0	100.0	43	3	default	already matched earlier (restored by orchestrator)
 00680d50	32.0	39	3	default	thunk call with 5 args ok; second call in original pushes only eax then add esp,0x14 (args reused from first call), not reproduced
 006c6fe0	100.0	13	1	default	cdecl ctor helper (ecx left as this, add esp 4) then member call on result
 006e86a0	100.0	12	1	default	thiscall: stdcall free fn then member call on this+0x60

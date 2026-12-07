@@ -1,0 +1,4 @@
+0081f3e0	100.0	60	1	default	thiscall, 14-float struct by value as last arg
+0083c270	100.0	240	10	default	handle Resolve helper with hh=h read BETWEEN the e.obj and e.tag stores
+00856a80	100.0	300	2	default	EH frame w/o state stores: vector-like member ctor calls inline Buy(0) that can reach a throwing Xlen (dead), base+4 Vec dtors read from unwind map
+007e0f80	100.0	60	1	default	was 71.4%: callee declared as thiscall member of the same object (like 007e0fb0)

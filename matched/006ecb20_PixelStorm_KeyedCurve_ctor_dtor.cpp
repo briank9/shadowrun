@@ -1,4 +1,4 @@
-// STATUS: 0.0% first draft
+// STATUS: 70.3% vptr store placed after the keys load (original stores vptr first, no EH frame); virtual dtor variants add EH/cookie frame
 extern int vftable_KeyedCurve;
 void __stdcall Mem_FreeOrRelease(void* p, void* tag);
 extern void* DAT_011e86d8;

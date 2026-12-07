@@ -1,3 +1,4 @@
+// STATUS: 42.1% structure/calls right; register+slot allocation differs: original packs out-var and float temp into the dead name/a/b param homes (here explicit macros for a/b only) and keeps e spilled at [ebp-0x10]
 // FLAGS: /O1 /Oy- /GS- /Gy
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
