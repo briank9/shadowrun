@@ -1,5 +1,8 @@
-// STATUS: NN.N% first attempt
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
+extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
+#pragma intrinsic(memcpy)
+
 struct CopyObj {
     char pad_0[0x10];
     int f10;
@@ -15,12 +18,7 @@ int __stdcall Obj_CopyBlock64(CopyObj* p, int* out) {
     } else if (p->f10 == 0) {
         r = -1;
     } else {
-        int* src = p->f30;
-        for (int i = 0x40; i != 0; i = i - 1) {
-            *out = *src;
-            src = src + 1;
-            out = out + 1;
-        }
+        memcpy(out, p->f30, 0x100);
     }
     return r;
 }

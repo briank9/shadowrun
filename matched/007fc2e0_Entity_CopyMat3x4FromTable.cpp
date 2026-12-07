@@ -1,29 +1,33 @@
-// STATUS: 27.6% stack copy is in place; original keeps two zero registers compared and its register choice and call sequence differ
-struct HandleEntry { unsigned a; unsigned b; };
-extern HandleEntry g_HandleTable[];                 // DAT_011e8cf0, 8-byte entries
-
-struct Mat3x4Block {
-  void CopyFromBlock(char* block);
+// STATUS: MATCH
+struct M34 { float m[12]; };
+struct MDst { void Copy(const M34* s); };
+struct Obj {
+  char pad_0[0x90];
+  M34 m;
 };
+struct HandleEntry { Obj* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];
 
-struct Entity {
+__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  Obj* o = q->obj; unsigned t = q->tag;
+  volatile HandleEntry e;
+  e.obj = o; unsigned hh = h; e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
+
+struct Self {
   char pad_0[0x60];
-  unsigned hRef_60;
-  char pad_64[0x240 - 0x64];
-  Mat3x4Block mat_240;
-  void CopyMat3x4FromTable();
+  unsigned h;   // +0x60
+  void Entity_CopyMat3x4FromTable();
 };
 
 // FUNCTION: 007fc2e0
-void Entity::CopyMat3x4FromTable() {
-  volatile HandleEntry e;
-  e.a = g_HandleTable[hRef_60 & 0xffff].a;
-  e.b = g_HandleTable[hRef_60 & 0xffff].b;
-  unsigned z = 0;
-  unsigned y = 0;
-  char* p = 0;
-  if (e.b == hRef_60 && z == y) {
-    p = (char*)e.b;
-  }
-  mat_240.CopyFromBlock(p + 0x90);
+void Self::Entity_CopyMat3x4FromTable()
+{
+  Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
+  (*(MDst*)((char*)this + 0x240)).Copy(&o->m);
 }

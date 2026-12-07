@@ -1,0 +1,19 @@
+00b7fd09	100.0	0	0	default	already matched
+00bc1750	100.0	0	0	default	already matched
+00416b50	100.0	0	0	default	already matched
+00429d90	100.0	0	0	default	already matched
+00439430	100.0	0	0	default	already matched
+00b7f1f3	100.0	25	1	/O1 /Gy	stdcall free of 4 fields + self
+00b85456	100.0	60	3	/O1 /Gy	stdcall; lock in local cs, loop; /O2 gives constant pushes
+00b88f51	100.0	40	2	/O1 /Oy- /GS- /Gy	XUI register-ABI helper copied from 00b889c7 into the file; result = d.f4
+00b88f83	100.0	8	1	/O1 /Oy- /GS- /Gy	same XUI caller pattern as 00b88f51, Rec arg 1
+00b898dd	92.0	60	3	/O1 /Oy- /Gy	partial: original tail-jumps to Resource_InvokeChainWithMsgObj after pop ebp; ours does call+jmp
+00b96062	100.0	30	1	/O1 /Oy- /Gy	local 12-byte struct zeroed, stdcall insert, thiscall member release
+00b97738	100.0	120	9	/O1 /Gy	fastcall(byte* in ecx); (c&0x80) branch, switch 1/2/4 with _byteswap_ushort/_byteswap_ulong
+00ba76f8	100.0	60	6	/O1 /Gy	thiscall bool-ish; r=0;r++ gives xor/inc; t-1 in place
+00ba7e71	100.0	25	2	/O2 /Gy	doubly-linked unlink, stdcall, first try
+00bb220c	100.0	40	3	/O1 /Gy	memcpy 256 bytes via #pragma intrinsic gives rep movsd
+00bb6f4c	100.0	150	7	/O1 /Gy	register-ABI static (eax=this, ecx=tbl) + caller in file; p2 as int then (short); tbl read before f18=0
+00412450	100.0	60	3	/O2 /Gy /EHsc /arch:SSE2	virtual scalar dtor: vptr, ~string, base dtor call, flag free; base has virtual dtor (no extra vfptr field)
+00412620	88.2	150	7	/O2 /Gy	ctor: vtable/zero-byte store order not reproduced (xor cl hoisted above first vptr store)
+00416c00	100.0	35	1	/O2 /Gy	stdcall dtor: vptr, flag store, member clear, free

@@ -1,17 +1,25 @@
-// STATUS: 57.1% original loads the out pointer (eax) first, then copies v0..v3 in order with edx and reloads ecx=[v3] before the last store; our compiler loads v0 first and keeps the store order. Tried struct copy (2.4%) and field copies (57.1%).
-struct BoundsSrc {
+// STATUS: MATCH
+struct Vec4i {
+    int a;
+    int b;
+    int c;
+    int d;
+};
+struct Vec4Src {
     char pad_0[0x170];
-    int v0;
-    int v1;
-    int v2;
-    int v3;
-    void CopyBoundsOut(int* out);
+    int f0;
+    int f1;
+    int f2;
+    int f3;
+    Vec4i Get_Vec4FromFields() const;
 };
 
 // FUNCTION: 0069f360
-void BoundsSrc::CopyBoundsOut(int* out) {
-    out[0] = v0;
-    out[1] = v1;
-    out[2] = v2;
-    out[3] = v3;
+Vec4i Vec4Src::Get_Vec4FromFields() const {
+    Vec4i r;
+    r.a = f0;
+    r.b = f1;
+    r.c = f2;
+    r.d = f3;
+    return r;
 }
