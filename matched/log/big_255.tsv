@@ -1,0 +1,3 @@
+00464a70	100.0	89	4	/O2 /Gy /EHsc /arch:SSE2 /MD	VS2005 _Tree::_Buynode map<int,vector>, out-of-line _Allocate(1,0) via custom allocator; real size 171
+00483570	100.0	78	5	/O2 /Gy /EHsc /arch:SSE2 /MD	global vector<Row> grow+set; real STL resize; int r=row-1 gives add -1, --row gives sub 1
+004c9390	100.0	39	2	default	WStr(const wchar_t*) ctor: refcounted WBuf member (dtor = EH state 0), wcsnlen+Reserve+memcpy_s; p=0 in ctor body (after state store)

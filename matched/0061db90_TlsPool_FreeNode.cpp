@@ -1,0 +1,24 @@
+// STATUS: MATCH
+extern int DAT_0195b754;
+__declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
+
+struct TlsPoolObj {
+    char pad_0[0x34];
+    int cap;
+    char pad_1[0x28];
+    unsigned int* head;
+    int count;
+    void Grow(int, int);
+};
+
+// FUNCTION: 0061db90
+void TlsPool_FreeNode(unsigned int* param_1)
+{
+    TlsPoolObj* p = (TlsPoolObj*)TlsGetValue(DAT_0195b754);
+    if (p->count >= p->cap) {
+        p->Grow(5, 0);
+    }
+    p->count = p->count + 1;
+    *param_1 = (unsigned int)p->head;
+    p->head = param_1;
+}

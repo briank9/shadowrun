@@ -1,0 +1,20 @@
+005f8af0	100.0	60	2	default	gaia::AIBlackboard::vf07 (Holder member as thiscall method)
+00609e50	100.0	20	1	default	CustomMemory::vf01 (plain for loop)
+0061db90	100.0	40	2	default	TlsPool_FreeNode (count>=cap test order)
+006205d0	100.0	60	4	default	Class_TlsFreeBlock30 (test with 0x80000000 gives js)
+0062e6d0	100.0	40	2	default	Wrap_CallWithValue (local int[2] frame)
+0065d440	100.0	60	2	default	BitStream_Write16Bits (struct offsets matter)
+00658720	100.0	60	3	default	CritSec_EnterWithTimestamp
+0065d4c0	100.0	40	1	default	BitWriter_WriteByte
+0065d500	100.0	60	3	default	Bitstream_ReadBit (buf index as byte offset)
+0065e730	100.0	40	1	default	Netlib::User::vf01 (7-arg cdecl)
+00654370	84.6	120	8	default	vf03: mov al,1 hoisted before field_74 store; tail jmp matches
+00661180	26.9	150	6	default	Array_InitTwoSlots: loop shape (jns vs jne) not matched
+00663530	100.0	30	1	default	Obj_InitBufferAndLock (returns this)
+0067a1a0	100.0	30	1	default	Thunk_ForwardFourFields (4 thiscall calls)
+00680020	0.0	0	0	default	skipped: SEH frame plus about 60 field stores and vtables; not attempted in this batch
+006a01c0	100.0	60	2	default	PCNetwork::GameStateTransaction::vf02 (RTTI cast; member call inline in one statement)
+006a0ba0	100.0	30	1	default	PCNetwork::PartyStateTransaction::vf02 (same shape as the Game one)
+006a4230	100.0	60	1	default	Exit_CopyAndRethrow (ExcOwner::Exception_CopyAndRethrow)
+006be750	73.1	90	3	default	PixelStorm::RumbleTemplate::Save: register assignment for this vs param differs
+00689a60	100.0	0	0	default	already matched (MATCH file exists, skipped)
