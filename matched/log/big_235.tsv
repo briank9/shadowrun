@@ -1,0 +1,3 @@
+00721260	100.0	600	9	default	handle via const unsigned& h = p->h keeps later if(p) null test; delete p + class op delete; tail list.clear()
+00756160	100.0	180	1	default	Finder helper in dead arg slot (template 008b85a0) + Stream vslot 6 reads
+00789be0	100.0	420	6	default	Vec4 with inline member-wise operator= (v = *q) gives fld/fstp copy before the movss store

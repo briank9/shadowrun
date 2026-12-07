@@ -1,0 +1,14 @@
+// STATUS: MATCH (VS2005 real STL vector<E 0xa0>::push_back)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <vector>
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+extern void* DAT_011e86d8;
+struct E { int a[40]; E(const E&); ~E(); E& operator=(const E&); };
+template<> inline void std::allocator<E>::deallocate(E* p, size_t) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+typedef std::vector<E> M;
+
+typedef void (M::*PF4)(const E&); PF4 U5() { return &M::push_back; }
+
+// FUNCTION: 0068c410 ?push_back@?$vector@UE@@V?$allocator@UE@@@std@@@std@@QAEXABUE@@@Z
+void stl_anchor_0068c410() {}
