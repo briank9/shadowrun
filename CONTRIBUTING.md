@@ -13,7 +13,7 @@ Your Claude agent does the technical work and walks you through the rest. You ne
 1. **A Claude plan that includes Claude Code** (Max is best, because the work uses a lot of tokens), with Claude
    Code installed: <https://claude.com/claude-code>.
 2. **Your own copy of Shadowrun (2007, PC)**, installed on your computer.
-3. **A Windows PC** (easiest). A Mac also works, but it needs Parallels Desktop with Windows, which is more setup.
+3. **A Windows PC.**
 4. **A GitHub account.** Send your username to the project owner and accept the invite email from GitHub.
 
 Then make an empty folder, open Claude Code in it, choose the Opus model, and paste **Prompt A** below. Your agent
@@ -39,8 +39,7 @@ something, sign in, or run an installer. Go one step at a time and confirm each 
    the game is). It must be 17,565,064 bytes. Copy it to bin/Shadowrun.exe. Never commit bin/ or any game file.
 5. The compiler: Visual Studio 2005 with C++ (RTM or SP1). Check whether it is installed (vcvars32.bat). If it
    is missing, explain to me in simple steps how to get and install it, and wait for me. If it is in a
-   non-default place, set SR_VCVARS. On a Mac: guide me through Parallels + Windows + VS2005 using the "Mac"
-   notes in CONTRIBUTING.md section 1.
+   non-default place, set SR_VCVARS.
 6. Run `python3 -I tools/match/doctor.py` and fix whatever it reports until it ends with READY.
 7. Tell me in one short paragraph what is set up, then continue with Prompt B from CONTRIBUTING.md.
    Start with N = 4 sub-agents so my token use stays modest, and tell me I can ask for more or fewer.
@@ -54,13 +53,8 @@ something, sign in, or run an installer. Go one step at a time and confirm each 
   `git clone https://github.com/briank9/shadowrun.git && cd shadowrun && git config user.name "<name>"`
 - **Game**: `bin/Shadowrun.exe` from the helper's own retail PC copy (2007, 17,565,064 bytes). `bin/` is
   git-ignored; never commit it or any game file.
-- **Compiler (VS2005 C++, RTM or SP1, both give identical bytes)**:
-  - **Windows PC (fastest)**: Visual Studio 2005 (C++), Python 3.8+, LLVM (`llvm-objdump` on PATH as `objdump`).
-    If vcvars32.bat is not at the default path, set `SR_VCVARS`.
-  - **Mac**: Parallels Desktop with a Windows VM that has VS2005 installed; share the Mac user folders so
-    `~/Downloads` appears as `Z:\Downloads` in the VM. Set `export SR_VM="<VM name or UUID from prlctl list -a>"`.
-    In the VM, set the default terminal to the classic console (Settings > System > For developers > Terminal:
-    "Windows Console Host"), otherwise a window stays open after every failed compile.
+- **Tools on the Windows PC**: Visual Studio 2005 with C++ (RTM or SP1, both give identical bytes), Python 3.8+,
+  and LLVM (`llvm-objdump` on PATH as `objdump`). If vcvars32.bat is not at the default path, set `SR_VCVARS`.
 - **Check**: `python3 -I tools/match/doctor.py` must end with `READY`.
 - **Talking to the helper**: assume no technical background. Say what you are doing and why in one or two plain
   sentences, ask before installing anything, and when something needs them (a click, a sign-in, an installer),
@@ -77,8 +71,8 @@ same bytes as the game's Shadowrun.exe. I own the game; bin/Shadowrun.exe is my 
 3. Claim work BEFORE starting it: `python3 -I tools/match/claim.py next big 3` (Opus work) and
    `python3 -I tools/match/claim.py next small3 4` (small functions). Only work on batches claim.py gave you, and run
    `claim.py check <batch>` before starting each one.
-4. Run up to N sub-agents at once (start with N = 4; I can ask for more, up to 10 on a Windows PC or 6-10 in a
-   Mac VM), one batch each, using the sub-agent
+4. Run up to N sub-agents at once (start with N = 4; I can ask for more, up to about 10), one batch each, using
+   the sub-agent
    prompt in CONTRIBUTING.md section 4 (Opus for big_*, Haiku for small3_*). When one finishes, claim the next batch
    and start another. You alone run git and claim.py; sub-agents never do.
 5. Every ~20 finished batches: run `claim.py renew`, then open a pull request with only the new
@@ -103,7 +97,7 @@ same bytes as the game's Shadowrun.exe. I own the game; bin/Shadowrun.exe is my 
   those; suggest tool or instruction changes in your pull request description instead).
 - **No inline assembly** (`__asm`, `__declspec(naked)`): that is not decompiling.
 - **Claim before you work** (section 3). Never work on a batch you have not claimed.
-- Compiler load: on a Mac VM keep at most ~10 compiles running at once (more hangs the VM). A Windows PC can do more.
+- Compiler load: keep at most about 10 compiles running at once.
 
 ---
 
