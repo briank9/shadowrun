@@ -1,4 +1,4 @@
-// STATUS: 0% not yet compiled
+// STATUS: MATCH
 struct CSRInGameScene {
   void* vt;         // +0
   void* xuiScene;   // +4

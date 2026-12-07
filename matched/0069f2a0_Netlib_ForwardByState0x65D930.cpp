@@ -1,9 +1,9 @@
-// STATUS: 93.8% else branch picks edx in the original (ours ecx)
-void __stdcall BitReader_Fetch32(int);
-void __stdcall BitWriter_Flush32(int);
+// STATUS: MATCH
 struct ByStateFwd {
     char pad_00[4];
     int state4;
+    void BitReader_Fetch32(int);
+    void BitWriter_Flush32(int);
     void Forward(int unused, int a);
 };
 

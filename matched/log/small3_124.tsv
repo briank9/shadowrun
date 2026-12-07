@@ -1,0 +1,20 @@
+007e5800	65.0	71	14	/O2 /Gy /EHsc /arch:SSE2 (default)	vptr store (literal 0xf4d27c) hoisted after buffer load; tried extern vtable, volatile field, virtual dtor forms (no match)
+008385f0	100.0	5	1	/O2 /Gy /EHsc /arch:SSE2 (default)	cdecl 12-byte struct loop (movq+mov copy)
+0085b460	100.0	9	1	/O2 /Gy /EHsc /arch:SSE2 (default)	thiscall (ret 4) 32-entry scan, byte store to flags array
+00861a10	100.0	19	2	/O2 /Gy /EHsc /arch:SSE2 (default)	thiscall list walk; node data is a pointer at +8 (mov ecx,[esi+8])
+008674b0	42.5	63	4	/O2 /Gy /EHsc /arch:SSE2 (default)	thiscall with 3 stack args (ret 0xc) calling DestroySentinel then InsertRangeCopy(node,a,b,b); callee-side order/register choice differs
+008674e0	42.5	63	1	/O2 /Gy /EHsc /arch:SSE2 (default)	same shape as 008674b0 with 2 args (ret 0x8); same register-order diff
+008866f0	100.0	24	1	/O2 /Gy /EHsc /arch:SSE2 (default)	thiscall copies two ints from pointer, then sub-object thiscall with handle
+00886e30	100.0	24	2	/O2 /Gy /EHsc /arch:SSE2 (default)	cdecl alloc(0x100,tag) then if(p!=0) return p->ctor(g) else return 0 (branch order matters)
+00887340	100.0	21	1	/O2 /Gy /EHsc /arch:SSE2 (default)	same template as 00886e30 (size 0xf0, ctor 0x887230)
+00889880	100.0	21	2	/O2 /Gy /EHsc /arch:SSE2 (default)	thiscall; the stray mov [esp+4],0 is a volatile int local = 0 (never read); InterlockedIncrement dllimport
+0089d420	100.0	19	2	/O2 /Gy /EHsc /arch:SSE2 (default)	void vf3E: non-virtual base call, then if(this!=0) store this->f4 (fall-through) else store 0 into global+0x170
+008a7a70	100.0	19	1	/O2 /Gy /EHsc /arch:SSE2 (default)	same template as 00886e30 (size 0x258, ctor 0x8a7310)
+008b2e20	100.0	20	1	/O2 /Gy /EHsc /arch:SSE2 (default)	thiscall float scale; float*float goes through double ((double)a*(double)b then float cast) to get cvtps2pd/mulsd
+008cf520	100.0	20	2	/O2 /Gy /EHsc (x87, no SSE2)	thiscall copies 3 floats via fld/fstp; flag byte at +0x444 (pad 8 after f438); needs FLAGS /O2 /Gy /EHsc
+008cf730	100.0	12	1	/O2 /Gy /EHsc (x87, no SSE2)	same as 008cf520 with flag at +0x9c, floats at +0x90
+008e2700	100.0	12	1	/O2 /Gy /EHsc /arch:SSE2 (default)	thiscall ptr arg; null -> handle thiscall ResolveObject at +0x60 then +0x90; second thiscall on +0x190
+008d6320	65.0	29	2	/O2 /Gy /EHsc /arch:SSE2 (default)	same as 007e5800 (vptr hoist problem); virtual dtor form gives vptr reset before the base call
+008fdd30	77.5	30	3	/O2 /Gy /EHsc (x87 float arg)	stdcall 4 args (ret 0x10) calling a 7-arg stdcall with float last; push order matches, load order does not
+009476a0	90.0	46	3	/O2 /Gy /EHsc /arch:SSE2 (default)	thiscall returns this; base call then vptr literal store, byte/word field stores; base call emitted with no REL32 reloc (call bytes differ)
+00a49ed0	100.0	46	1	/O2 /Gy /EHsc /arch:SSE2 (default)	stdcall(size,tag): Alloc_FreeSized(size+0x10,tag) then stores tag/size/magic; returns p+4

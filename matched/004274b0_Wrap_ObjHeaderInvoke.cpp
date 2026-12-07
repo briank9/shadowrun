@@ -1,4 +1,4 @@
-// STATUS: 0% not yet compiled
+// STATUS: 26.8% the 1st call pushes two garbage registers (push eax, push ecx) before the local pointer; the 2nd call is stdcall-like with the local; not solved
 struct Pair8 { int a; int b; };
 struct Store20 { int pad[5]; void Init(Pair8* p); };
 void __stdcall Init_ObjectHeaderStorePair_pad(void);

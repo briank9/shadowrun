@@ -1,11 +1,16 @@
-// STATUS: 99.7% only the EH state byte differs: original sets the unwind state to 1 before the first member call, ours sets 0 (base-class EH state numbering)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 
 extern void* DAT_011e86d8;
 extern unsigned int DAT_01106d90;
 extern void* vftable;
 
-void __stdcall Mem_FreeOrRelease(void* p, void* heap);
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+
+struct OwnedBuf {
+  void* p;
+  ~OwnedBuf() { if (p != 0) Mem_FreeOrRelease(p, DAT_011e86d8); }
+};
 
 struct SubObj {
   virtual void f0();
@@ -21,7 +26,7 @@ struct Obj {
 
 struct Flocking : Obj {
   char pad_4[0x60];
-  SubObj* field_64;
+  OwnedBuf field_64;
   int pad_68;
   SubObj* field_6c;
   SubObj* field_70;
@@ -61,7 +66,4 @@ Flocking::~Flocking() {
   field_a0->f4();
   field_a4->f4();
   field_a8->f4();
-  if (field_64 != 0) {
-    Mem_FreeOrRelease(field_64, DAT_011e86d8);
-  }
 }

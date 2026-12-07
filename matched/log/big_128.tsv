@@ -1,0 +1,4 @@
+004a9e00	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 /MD	new T(g) template from 004a28c0
+004b3380	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 /MD	new T(g) template from 004a28c0
+004bd760	100.0	40	2	/O2 /Gy /EHsc /arch:SSE2	min via ternary (if-form gave cmovbe)
+00817c50	100.0	420	14	/O2 /Gy /EHsc /arch:SSE2	was 5.7%; static Vec3 kInvalid inside the if after the pos copy, Vec4::Set(Vec3)+w, float cur=field_50 local, Vec3 v(x,y,z); v.y -= 1.0

@@ -1,0 +1,20 @@
+00ab76c0	100.0	19	1	default	Array_SwapRemoveAt: ArrayObj elem Release thiscall, swap-remove
+00ab76f0	100.0	7	1	default	same shape, fields at +0x2c/+0x30
+00b47bb0	100.0	15	1	default	Array_ReleaseSlot: heap->RemoveAndFreePtr thiscall, returns 0
+00b80f95	100.0	50	6	/O1 /Gy	Query_IsFlagEcBit2Clear: stdcall lookup, if(r!=0) branch first; library address needed /O1
+00b81017	100.0	35	3	/O1 /Gy	Check_ValidateAndDispatch: if/else result var, thiscall Dispatch
+00b8694b	100.0	7	2	/O1 /Gy	Obj_CallLockedVirtual: EnterCriticalSection, stdcall virtual B() on Ifc
+00b90c07	100.0	7	2	/O1 /Gy	Obj_ApplyAllEntries: for loop, return last ApplyOne result
+00b9fddc	100.0	7	2	/O1 /Gy	Obj_ReplaceRefcountedPtr: stdcall Release/AddRef slots 1/0
+00b81786	100.0	18	1	/O1 /Gy	Xui_IsFlag2000Set: stdcall Lookup, flags word 0x2000 test
+00ba2a2e	100.0	18	1	/O1 /Gy	Obj_SetIndexIfChanged: stdcall virtual slot 8 with this pushed
+00ba4829	100.0	18	1	/O1 /Gy	COM_AddRefCopy: stdcall, AddRef slot 0
+00ba9b7b	100.0	15	1	/O1 /Gy	Subsystem_TryInitOnce: cdecl, globals compare
+00baf21f	100.0	15	1	/O1 /Gy	Obj_CreateAndStore: thiscall, stdcall callee, if(r!=0) store
+00bb544a	55.0	40	6	/O1 /Oy- /Gy	Obj_ZeroFourDwords: 16-byte zero copy via movsd; store order matches, but original loads p into eax before pushes and copies to edi later; not solved
+00b98eb2	100.0	0	0	-	already matched
+00b98eda	100.0	0	0	-	already matched
+00bb11e0	100.0	0	0	-	already matched
+0040fe00	100.0	15	1	default	CSRSmartlinkHUD::ctor_dtor: vptr store, Registry_MarkEntryLocked stdcall, tail base ctor_dtor
+0041c460	100.0	15	1	default	List_InitEmptyHeadNode: Alloc_HeadNode, self-linked sentinel, isnil at +0x21
+004274b0	26.8	60	1	default	Wrap_ObjHeaderInvoke: original pushes two garbage registers before the local pointer; not solved

@@ -1,4 +1,4 @@
-// STATUS: 0% not yet compiled
+// STATUS: MATCH
 struct Node {
   Node* next;       // +0
   Node* prev;       // +4

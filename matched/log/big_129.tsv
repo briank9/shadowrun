@@ -1,0 +1,3 @@
+00609c40	100.0	240	3	default	ctor: hkMemory base, Pool(4000) member at +0xa30, loop via local Record* r = &records[i]
+006395a0	100.0	120	1	default	thiscall member; Notify unregister x2, stdcall Ordinal_72 handle release, 4 member calls
+00643b80	100.0	240	3	default	ctor returning this; raw stores, the (0,0x80000000) pairs at +8/+0x10 via inline Pair::Set() to fix edx load scheduling

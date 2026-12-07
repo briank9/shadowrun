@@ -1,0 +1,20 @@
+0065df00	100.0	14	1	default	thiscall member, free Net_ReleaseBuffers call
+0065e320	100.0	8	1	default	thiscall member, loop 32x Write16Bits
+00661ac0	100.0	10	1	default	thiscall, memset 0xc80 cdecl
+00661ea0	21.4	57	9	/O2 /Gy /EHsc (+/G6 tried)	float compare: original uses fcompi (P6-style) and xor al placement; we emit fcomp+fnstsw
+006624d0	100.0	8	1	default	thiscall, memset 0xc8 cdecl
+0066a270	100.0	6	1	default	thiscall, u64 counters with sign-extended int add
+0067beb0	100.0	6	1	default	thiscall loop 4x Read16 (same shape as 0065e320)
+006a4db0	100.0	8	1	/O2 /Gy /EHsc	thiscall, x87 float copy (fld/fstp), no SSE
+006ae780	100.0	14	3	default	cdecl free fn; alloc(0x220,tag) then ctor return value; if (c!=0) return ... ; return 0
+006b57f0	100.0	4	1	default	same shape as 006ae780 (0x2d0)
+006da1f0	40.0	23	2	default	thiscall 6 args -> stdcall Mat_TransformBoxCorners(a..f,0); register temporaries differ
+006e6b70	100.0	40	6	default	non-virtual ~Image (vptr class, no EH frame: callees throw()), tail jmp base dtor; FUNCTION line needs ??1Image@@QAE@XZ
+00711a20	100.0	5	1	default	same shape as 006ae780 (0x658)
+0072c000	100.0	4	1	default	same shape as 006ae780 (0x4b0)
+00739940	100.0	6	2	default	thiscall; dead volatile local (push ecx + mov [esp+4],0); dllimport InterlockedIncrement
+00742a00	100.0	4	1	default	same shape as 006ae780 (0x118)
+0077cd70	100.0	4	1	default	thiscall, flag + two global copies
+0079a4b0	100.0	4	1	default	same shape as 00739940 (field at +0xc)
+007a6680	100.0	8	2	default	thiscall, two-array index with count split at +0xe4
+007dfe30	65.0	26	3	default	virtual dtor body (non-virtual ~ in vptr class, throw() callees): vptr store sunk into the if-branch by us; original stores it first

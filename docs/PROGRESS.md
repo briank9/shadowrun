@@ -1,27 +1,27 @@
 # Matching progress
 
-_Updated 2026-12-06 19:26 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-06 19:29 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 4,532 | 25,922 | `███░░░░░░░░░░░░░░░░░` 17.48% |
-| **Code bytes** | 177,610 | 5,687,963 | `█░░░░░░░░░░░░░░░░░░░` 3.12% |
-| Close (90-99.9%) | 38 | | |
+| **Functions** | 4,549 | 25,922 | `████░░░░░░░░░░░░░░░░` 17.55% |
+| **Code bytes** | 178,992 | 5,687,963 | `█░░░░░░░░░░░░░░░░░░░` 3.15% |
+| Close (90-99.9%) | 34 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **671 functions/hour** (at this pace the remaining 21,390 would take ~1 days).
+Recent pace: **667 functions/hour** (at this pace the remaining 21,373 would take ~1 days).
 
 ## By function size
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 1,907 | 2,496 | `███████████░░░░` 76.4% |
-| 16-63 | 1,985 | 8,818 | `███░░░░░░░░░░░░` 22.5% |
+| 16-63 | 1,996 | 8,818 | `███░░░░░░░░░░░░` 22.6% |
 | 64-127 | 73 | 5,335 | `░░░░░░░░░░░░░░░` 1.4% |
-| 128-511 | 543 | 6,925 | `█░░░░░░░░░░░░░░` 7.8% |
+| 128-511 | 549 | 6,925 | `█░░░░░░░░░░░░░░` 7.9% |
 | 512-2047 | 24 | 2,041 | `░░░░░░░░░░░░░░░` 1.2% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -29,16 +29,16 @@ Recent pace: **671 functions/hour** (at this pace the remaining 21,390 would tak
 
 | area | done | total | |
 |---|---:|---:|---|
-| `Obj` | 365 | 1,597 | `███░░░░░░░░░░░░` 22.9% |
-| `std::bad_alloc` | 111 | 1,381 | `█░░░░░░░░░░░░░░` 8.0% |
+| `Obj` | 366 | 1,597 | `███░░░░░░░░░░░░` 22.9% |
+| `std::bad_alloc` | 112 | 1,381 | `█░░░░░░░░░░░░░░` 8.1% |
 | `Wrap` | 193 | 983 | `███░░░░░░░░░░░░` 19.6% |
 | `unnamed (FUN_...)` | 146 | 954 | `██░░░░░░░░░░░░░` 15.3% |
 | `Class` | 115 | 646 | `███░░░░░░░░░░░░` 17.8% |
 | `Vec` | 18 | 590 | `░░░░░░░░░░░░░░░` 3.1% |
-| `List` | 51 | 506 | `██░░░░░░░░░░░░░` 10.1% |
+| `List` | 52 | 506 | `██░░░░░░░░░░░░░` 10.3% |
 | `Global` | 27 | 455 | `█░░░░░░░░░░░░░░` 5.9% |
-| `Tree` | 71 | 452 | `██░░░░░░░░░░░░░` 15.7% |
-| `w` | 122 | 436 | `████░░░░░░░░░░░` 28.0% |
+| `Tree` | 72 | 452 | `██░░░░░░░░░░░░░` 15.9% |
+| `w` | 123 | 436 | `████░░░░░░░░░░░` 28.2% |
 | `Array` | 35 | 373 | `█░░░░░░░░░░░░░░` 9.4% |
 | `Table` | 37 | 297 | `██░░░░░░░░░░░░░` 12.5% |
 | `Xui` | 32 | 294 | `██░░░░░░░░░░░░░` 10.9% |
@@ -52,31 +52,31 @@ Recent pace: **671 functions/hour** (at this pace the remaining 21,390 would tak
 | `Handle` | 5 | 161 | `░░░░░░░░░░░░░░░` 3.1% |
 | `sr::Biped` | 28 | 154 | `███░░░░░░░░░░░░` 18.2% |
 | `Singleton` | 4 | 150 | `░░░░░░░░░░░░░░░` 2.7% |
-| `Pool` | 7 | 133 | `█░░░░░░░░░░░░░░` 5.3% |
+| `Pool` | 8 | 133 | `█░░░░░░░░░░░░░░` 6.0% |
 | `Anim` | 8 | 123 | `█░░░░░░░░░░░░░░` 6.5% |
 
 ## Who is working on what
 
 | who | claimed batches |
 |---|---|
-| briank9 | 219: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
+| briank9 | 225: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
-| [006395a0](../matched/006395a0_Net_ShutdownNotifications.cpp) | `Net_ShutdownNotifications` | 137 |
-| [00714010](../matched/00714010_Credits_PlayMovie.cpp) | `Credits_PlayMovie` | 137 |
-| [0041c460](../matched/0041c460_List_InitEmptyHeadNode.cpp) | `List_InitEmptyHeadNode` | 41 |
-| [0040fe00](../matched/0040fe00_CSRSmartlinkHUD_ctor_dtor.cpp) | `CSRSmartlinkHUD::ctor_dtor` | 41 |
-| [00817c50](../matched/00817c50_sr_Bot_Gust_vf32.cpp) | `sr::Bot_Gust::vf32` | 629 |
-| [006339d0](../matched/006339d0_Netlib_Logger_vf03.cpp) | `Netlib::Logger::vf03` | 37 |
-| [00609c40](../matched/00609c40_CustomMemory_ctor_dtor.cpp) | `CustomMemory::ctor_dtor` | 137 |
-| [005a4070](../matched/005a4070_Wrap_RandCheckThreshold.cpp) | `Wrap_RandCheckThreshold` | 39 |
-| [00608d20](../matched/00608d20_Wrap_AngleQuantizeDirection.cpp) | `Wrap_AngleQuantizeDirection` | 27 |
-| [00baf21f](../matched/00baf21f_Obj_CreateAndStore.cpp) | `Obj_CreateAndStore` | 40 |
-| [00ba9b7b](../matched/00ba9b7b_Subsystem_TryInitOnce.cpp) | `Subsystem_TryInitOnce` | 40 |
-| [0065de00](../matched/0065de00_Buffer_InitWithSize.cpp) | `Buffer_InitWithSize` | 137 |
-| [008e2700](../matched/008e2700_Mat3x4_CopyFromHandleOrDefault.cpp) | `Mat3x4_CopyFromHandleOrDefault` | 40 |
-| [008cf730](../matched/008cf730_Class_SetVec3Flagged.cpp) | `Class_SetVec3Flagged` | 40 |
-| [007a6680](../matched/007a6680_Class_GetIndexedItem.cpp) | `Class_GetIndexedItem` | 40 |
+| [00786a90](../matched/00786a90_State_TickWhenInGameMode.cpp) | `State_TickWhenInGameMode` | 37 |
+| [00467b30](../matched/00467b30_w_swscanf_s.cpp) | `w_swscanf_s` | 41 |
+| [0077bc50](../matched/0077bc50_sr_srPlayer_vf2D.cpp) | `sr::srPlayer::vf2D` | 20 |
+| [0048fb30](../matched/0048fb30_Netlib_DyconetConnectionIndex_vf00.cpp) | `Netlib::DyconetConnectionIndex::vf00` | 41 |
+| [004cdd30](../matched/004cdd30_Adept_SectorMap_vf29.cpp) | `Adept::SectorMap::vf29` | 41 |
+| [00494160](../matched/00494160_Obj_InitWithSentinel.cpp) | `Obj_InitWithSentinel` | 41 |
+| [0073b8b0](../matched/0073b8b0_Check_ElemCountGt3.cpp) | `Check_ElemCountGt3` | 26 |
+| [0046f810](../matched/0046f810_List_InitSentinelA.cpp) | `List_InitSentinelA` | 41 |
+| [004acae0](../matched/004acae0_new_T_withArg.cpp) | `std::bad_alloc::ctor_dtor` | 134 |
+| [0046f7e0](../matched/0046f7e0_Tree_InitSentinel.cpp) | `Tree_InitSentinel` | 41 |
+| [006e7460](../matched/006e7460_PixelStorm_Flocking_ctor_dtor.cpp) | `PixelStorm::Flocking::ctor_dtor` | 299 |
+| [0069f2a0](../matched/0069f2a0_Netlib_ForwardByState0x65D930.cpp) | `Netlib_ForwardByState0x65D930` | 32 |
+| [00a49ed0](../matched/00a49ed0_Pool_AllocTaggedBlock.cpp) | `Pool_AllocTaggedBlock` | 40 |
+| [007211d0](../matched/007211d0_sr_ObjectManager_vf21.cpp) | `sr::ObjectManager::vf21` | 137 |
+| [00643b80](../matched/00643b80_Netlib_NetworkAddress_ctor_dtor.cpp) | `Netlib::NetworkAddress::ctor_dtor` | 137 |

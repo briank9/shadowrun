@@ -1,6 +1,6 @@
-// STATUS: 97.3% last call becomes a call+ret instead of the original tail jmp into 0x69ecb0 (ret 4 vs tail call)
+// STATUS: MATCH
 extern int DAT_0193e588;
-struct Hive { void Build(); };
+struct Hive { void Build(int a); };
 extern Hive* DAT_0193f658;
 struct SubObj { void GetSubobjectAt0xFB8(); };
 extern SubObj g_0193e520;
@@ -10,7 +10,7 @@ void TickOwner::State_TickWhenInGameMode(int unused) {
     if (DAT_0193e588 == 7) {
         g_0193e520.GetSubobjectAt0xFB8();
         if (DAT_0193f658 != 0) {
-            DAT_0193f658->Build();
+            DAT_0193f658->Build(unused);
             return;
         }
     }

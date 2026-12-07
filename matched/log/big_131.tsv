@@ -1,0 +1,3 @@
+00714010	100.0	120	2	default	String local dtor; Mem_FreeOrRelease throw()
+006d70c0	100.0	90	1	default	base call + virtual float, 1.0/sqrtf(t*t+1.0) double consts
+007211d0	100.0	80	1	default	list of owned objects: delete vals then inline list clear (orig 140 bytes, Ghidra said 137)
