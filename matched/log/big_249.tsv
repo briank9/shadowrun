@@ -1,0 +1,3 @@
+006eeb20	100.0	48	3	default	lock: SyncInner* s=&inner; Enter(s->cs); long* rc=&s->refcount; memset(0x1c) gives 3 movq + mov eax
+006ef500	100.0	23	1	default	EH lock Guard{SyncInner*} local + for loop calling this->ResetId(&ids[i],1)
+00706000	100.0	0	0	default	already matched
