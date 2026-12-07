@@ -1,0 +1,20 @@
+00b907cf	100.0	0	0	-	already matched
+00b968e3	100.0	21	2	/O1 /Gy	XuiObj thiscall: count at +0x6c/+0x74, the old auto draft was replaced
+00b97674	100.0	34	2	/O1 /Gy	Buffer::CopyAllocate: Mem_AllocWithFloatConst(stdcall) then memcpy; params pushed from stack
+00b9b5f3	37.5	58	3	/O1 /Oy- /Gy	Obj_InitPairFromHandleVisit: stack/register split of the static helper (ours puts p in ecx, original pushes p and v with out in eax); ebx/esi saves missing
+00b9be94	100.0	35	3	/O1 /Oy- /Gy /GS-	Adj::Adjust_OffsetPairByRound: x87 (int) cast of the float results, Wrap_Forward00b8938a stdcall
+00b9fd55	100.0	25	3	/O1 /Gy	RefObj::ReleaseRefAndFree: InterlockedDecrement dllimport, branch order flag!=0 first
+00ba4ad6	100.0	20	2	/O1 /Gy	Global_ConditionalUpdate: stdcall virtuals on the global object, /O1 keeps the calls non-tail
+00bb3089	100.0	20	2	/O1 /Oy- /Gy	Obj_EnsureLayoutAndApply: 4 stdcall args, int (not short) param for Table_LoadAndApplyEntry
+00bcc9e0	100.0	15	1	default	Obj::CountLoaded: thiscall virtual vf3(0, buf) with callee cleanup, int buf[8] (no char array)
+004051b0	100.0	0	0	-	already matched
+00bce1e0	100.0	25	2	default	Holder::ForEach_NotifyMatching: list walk, item pointer as a local before the virtual call
+0040aa90	100.0	30	2	default	CPrivateMatchBase::vf14: scalar deleting dtor, class-level operator delete calls Mem_FreeOrRelease
+0040b570	100.0	15	1	default	CPrivateMatch_Setup_Advanced::ctor_dtor: scalar deleting dtor, member call on this, global cleared
+0040e6d0	100.0	0	0	-	already matched
+00410210	100.0	35	3	/O2 /Gy	Class::UpdateSubobjAndTime: virtual slot 17 on subobject, Audio* global used as this, x87 double store
+00430330	100.0	10	1	default	Pool_TryAcquireEntry: stdcall, pool entry at base + index*0x418
+004356a0	100.0	10	1	default	Table_AdvanceSlot: same family as Pool_TryAcquireEntry, different inner test
+0043a5c0	100.0	0	0	-	already matched
+0043c9f0	100.0	20	2	default	Holder::Unk_CheckFieldMatchSetFlag: *p1 read before the call with this->f8 (arg order)
+00467e20	100.0	20	2	default	w_swscanf_s: cdecl swscanf_s dllimport, buffer pointer loaded first, result compared with <= 4

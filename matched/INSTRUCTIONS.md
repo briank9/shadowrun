@@ -274,6 +274,7 @@ original compiler behaves (patterns that always differ, flags that changed somet
 - Deleting dtors: use a noinline ScalarDelete(flags) member, or placement new + `??_G`. `??_E` needs novtable plus new[]/delete[] used somewhere. A novtable derived class drops its own vptr store.
 - Add /GS- when a function has a local buffer but no cookie. `#pragma intrinsic(memset/wcscmp)` in the 0xb7-0xbf XUI/CRT region.
 - An empty helper object lands in a dead argument slot only when it lives inside an inline wrapper function, not as a plain local.
-- Not yet matchable: Wwise inc/dec, the LTCG handle-table resolve pattern (0x11e8cf0, `sub esp,8; and eax,0xffff`), and a tail jmp to a function that takes its argument in eax. Buckets with only 2 members were not swept.
+- Not yet matchable: Wwise inc/dec, and a tail jmp to a function that takes its argument in eax. Buckets with only 2 members were not swept.
 - If our build has `cmov` where the original branches (e.g. 00ab5eb0, 00b5dea0), try flags without /arch:SSE2 (`/O2 /Gy /EHsc`), because /arch:SSE2 allows cmov. Untested.
 - A frame with `and esp,-16` needs a `__declspec(align(16))` local whose exact size you take from `sub esp`; Ghidra's local size overshoots.
+- The handle-table resolve pattern (0x11e8cf0, `sub esp,8; and eax,0xffff`) IS matchable (0077e050, 007ab5c0, 0080f810, 0058db80, 008ba5d0). Use a forceinline Resolve on a volatile entry. Pick the store order from the asm: if it stores e.obj, reloads the handle, then stores e.tag, write `e.obj = o; unsigned hh = h; e.tag = t;`; otherwise read the handle before both stores.

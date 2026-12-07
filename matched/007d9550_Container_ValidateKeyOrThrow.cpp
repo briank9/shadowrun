@@ -1,3 +1,4 @@
+// STATUS: 62.0% structure/stack/calls identical; register allocation rotated (orig this=ebx, map=esi, node=edi, obj=ebp)
 struct Obj {
   virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
   virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
@@ -50,14 +51,15 @@ struct Container {
 // FUNCTION: 007d9550
 void Container::ValidateKeyOrThrow(int a, int key)
 {
-  iterator it = map.find(key);
-  if (it != map.end()) {
+  Map* m = &map;
+  Node* n = m->find(key)._Ptr;
+  if (n != m->_Myhead) {
     Listener* l = listener.Get();
     if (l) l->OnRemove(key);
-    Handle* h = &it._Ptr->value;
+    Handle* h = &n->value;
     Obj* o = h->Get();
     h->h = 0;
-    map.erase(it);
+    m->erase(iterator(n));
     o->Release();
   }
   Finish(a, key);

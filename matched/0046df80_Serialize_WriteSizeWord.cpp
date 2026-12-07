@@ -1,4 +1,4 @@
-// STATUS: 0.0% pending check
+// STATUS: 3.3% frame: original keeps a push ecx slot plus two pushes for the 3-int array; ours uses sub esp,12
 struct Sub {
   virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
   virtual void s4(); virtual void s5(); virtual void s6();

@@ -1,4 +1,6 @@
-struct Target { char pad_0[0xf44]; char flag_f44; char pad_f45[0xf88 - 0xf45]; int f88; int f8c; };
+struct Pair { int a; int b; };
+struct Target { char pad_0[0xf44]; char flag_f44; char pad_f45[0xf88 - 0xf45]; Pair ab;
+  void Set(const Pair& v) { ab = v; flag_f44 = 0; } };
 struct HandleEntry { Target* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
@@ -18,7 +20,7 @@ __forceinline Target* Resolve(HandleEntry* p, unsigned h) {
 }
 
 struct Node { Node* next; Node* prev; unsigned* h; };
-struct Params { int v[18]; int a; int b; };
+struct Params { int v[18]; Pair ab; };
 
 struct Owner {
   char pad_0[0xdc];
@@ -36,9 +38,7 @@ void Owner::Obj_SetFieldOnAllNodes(Params p)
     n = n->next;
     Target* t = Resolve(&g_HandleTable[*ph & 0xffff], *ph);
     if (t != 0) {
-      t->f88 = p.a;
-      t->f8c = p.b;
-      t->flag_f44 = 0;
+      t->Set(p.ab);
     }
   }
 }

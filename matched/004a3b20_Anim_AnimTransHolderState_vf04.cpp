@@ -1,5 +1,5 @@
-// STATUS: 0.0% pending check
-// FLAGS: /O1 /Oy- /Gy
+// STATUS: 46.9% prologue and calls match; original keeps the null test as cmp [ebp-4],0 and loads the vtable slot into edx before the this reload, ours uses edx for the test
+// FLAGS: /O2 /Oy- /Gy
 struct Obj {
   virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
   virtual void s4();
@@ -18,7 +18,7 @@ struct AnimTransHolderState {
 void Anim::AnimTransHolderState::vf04() {
   Anim::AnimTransHolderState* volatile me = this;
   Obj* volatile o = me->obj;
-  if (o)
+  if (o != 0)
     o->s4();
   me->Done();
 }

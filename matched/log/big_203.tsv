@@ -1,0 +1,3 @@
+007d5ec0	94.4	262	58	default	Lookup(map,&key) + Resolve()->Get(key) vs 8-byte global; key load scheduled one call early
+007d9550	62.0	205	46	default (also tried real STL map /MD)	map find/erase + listener notify; only register rotation differs
+0080f810	100.0	27	2	default	base vf37 + handle Resolve (e.obj; hh; e.tag order); vptr+double pads first field to +8

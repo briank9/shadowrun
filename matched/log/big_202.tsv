@@ -1,0 +1,3 @@
+0077e050	100.0	98	8	default	handle Resolve (e.obj; hh; e.tag order) + two early return 0s
+00797970	100.0	21	1	default	32-byte record, switch on mgr mode (0/1/default)
+007ab5c0	100.0	33	2	default	handle Resolve + IsA; if(o && IsA){return bool expr} return false

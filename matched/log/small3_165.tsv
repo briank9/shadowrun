@@ -1,0 +1,20 @@
+005f7820	100.0	29	2	default	gaia::AIEmotion::ctor_dtor (vtable extern, ret 4)
+00618ae0	100.0	21	2	default	Obj_ClearSubHandleFlag (global loaded into local before lookup)
+00618b20	100.0	11	1	default	Obj_ReleaseOptionalHandle (copy of 00618ae0 shape)
+00619c70	100.0	15	2	default	Obj_MarkDirtyOnce (same shape as 00618ae0; flag at +0x1d)
+00619cb0	100.0	8	1	default	Init_OnceFlag (flag at +0x1c, pool at +0x174)
+0061a3a0	100.0	47	4	default	HavokError::vf02 (virtual Query is thiscall; early returns: if(*pc==0) return 0 gives jne layout)
+0061a6e0	100.0	0	0	-	already matched
+00634e00	100.0	44	5	default	Netlib::UserIdentifier ctor (volatile stores pin order: name=4 first, flag store)
+00637eb0	100.0	19	2	default	Obj_CopyStateFromSource (returns this; src ? &src->f48 : 0 in ecx)
+00641000	100.0	15	1	default	Timer_CaptureTimestamp (cdecl w_timeGetTime, local 2 dwords)
+006635b0	100.0	12	1	default	Ring_PushLocked128 (IAT stdcall CS calls, data[128] at +0x0c, cs at +0x20c)
+0066cb10	44.3	61	10	default	Range_CheckWithinWindow partial: hi kept in esi via trailing use; body still takes edi, cmp folds to memory
+0067be70	100.0	10	1	default	Member_ReleaseAt60Delete (stdcall Mem_FreeOrRelease, returns this)
+00680d00	100.0	13	1	default	PCNetwork::GameConnection::vf10 (direct base call, thiscall member GetFlagAF8, cdecl CancelBankCallbackCookie_dup)
+0068d7e0	100.0	10	1	default	Net_MatchesAddress (ptr ? p+0x48 : 0 then 2 compares)
+006da311	0.0	0	0	-	Catch_All funclet: skipped without trying (per rules)
+006eedd0	100.0	9	1	default	Field_SetFromParam44 (ptr ? p+0x44 : 0, load, byte store)
+007508f0	100.0	20	2	default	sr::srGameType::vf7E (sum of 7 fields of the stack arg; this unused)
+00770c60	95.9	31	4	default	sr::srAI::vf44 (ret 8, 2 stack args); &param_2 arg in eax instead of ecx
+00771350	100.0	16	1	default	sr::srAI::vf6C (ecx=param+8 member call, global loaded first, base call)

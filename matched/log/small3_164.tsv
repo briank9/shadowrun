@@ -1,0 +1,20 @@
+00468f20	85.7	69	7	default	WString::ToUpperInPlace; reloads this->p into ecx before the n+1 add, original reloads into eax after the push (no source variant fixed it)
+0046df80	3.3	150	4	default	Serialize_WriteSizeWord: virtual call chain matches; frame differs (original push ecx + two pushes hold the 3-int array, ours sub esp,12)
+00485b70	100.0	95	4	default	Connect::ParamErrorBase::ctor_dtor: out-of-line virtual dtor, array free through a base-pointer local
+0048fbc0	100.0	30	1	default	IO::Stream::vf06
+004a3b20	46.9	240	8	/O2 /Oy- /Gy	Anim vf04: volatile this and obj locals; original null test is cmp [ebp-4],0 and the vtable slot goes through edx
+004a3ba0	10.2	120	3	/O2 /Oy- /Gy	Anim vf0B (float, slot 14): frame differs (original sub esp,8 with this and obj, ours one push slot)
+004a3d40	10.2	90	3	/O2 /Oy- /Gy	Anim vf14 (float, slot 18): same frame difference as vf0B
+004b8580	3.3	60	1	default	Stream_WriteOwnerPointer: twin of Serialize_WriteSizeWord (+4 field), same frame difference
+0052f4a0	100.0	60	2	default	Array_FindByIdBits: do-while form with count loaded first
+00546280	32.7	150	4	default	Table_SetEntryIfValid: global loaded into eax by ours, into edx by original
+00546dd0	100.0	60	2	default	Singleton_InitZeroPair: function-local static Pair with float ctor (SSE, default flags)
+00548100	100.0	40	1	default	Obj_GetIndexedValue
+00559d50	100.0	150	4	default	Obj::Delete (noinline member taking flags, ret 4); a real ??_G needs the vtable emitted, the member form matched
+00566d00	0.0	0	0	-	not attempted: out-parameter float pattern through an unknown stdcall callee (0x566af0)
+0058cb80	100.0	0	0	-	already matched
+0058d500	100.0	60	2	default	Array_FillVec3Copies: if (count <= 0) jbe and do-while with count > 0
+0059e600	63.3	150	3	/O2 /Gy	Copy_Items16Bytes: x87 float copy; register order of dst/src differs
+0059ec10	100.0	40	1	/O2 /Gy	Array_CopyNVec3Stride16
+005ca4f0	100.0	0	0	-	already matched
+005d4830	100.0	0	0	-	already matched
