@@ -1,0 +1,20 @@
+00649190	100.0	13	1	default	thiscall timeGetTime 8-byte copy, Tm64 by-value
+0071640b	0.0	0	0	-	Catch_All funclet: skipped (cannot match standalone)
+007785b0	18.4	63	7	default	stdcall Pair by value (copy ctor); original uses esi for first field, not matched
+00789430	81.6	25	5	default	thiscall, reg allocation swapped (ptr edx vs eax); not fixed by local ptr, load order or nested if
+007b3a70	100.0	11	1	default	thiscall member, Handle call passes ecx through, ret 8
+007cd950	100.0	13	2	default	thiscall bool, CS at +8 via dllimport; flag computed before LeaveCriticalSection
+008321b0	100.0	15	1	default	thiscall, 2 stack args (ret 8), 2nd unused; float 1.0 literals
+008517b0	100.0	10	1	default	thiscall; base call via cast, double 0.0 store, byte zeros
+00858d50	100.0	9	1	default	thiscall loop over ptr vector, calls member with 1 stack arg
+0085b410	100.0	8	1	default	thiscall; two virtual calls via vtable slots 8 and 9 (args in order)
+0089aa20	100.0	12	2	default	thiscall; Resolve() via ecx; if-body = f68!=0 path (fall-through)
+0089d3f0	100.0	13	1	default	base call via cast; vtable slot 64 (0x100) getter; tail jmp to Sub::Tail when field nonzero
+008a6060	100.0	10	1	default	cdecl loop over 0x34 records, thiscall member with 1 arg
+008fb3e0	71.1	38	5	default	thiscall 2 args, vtable slot 47; original pushes literal 0x1277b08 (ours symbol, scores lower with literal); a/b register swap not fixed
+00915160	100.0	7	1	default	same loop as 008a6060 template, stride 0x44
+00924f70	100.0	7	1	default	same loop template, stride 0x30
+00925000	100.0	8	1	default	same loop template, stride 0x38
+009261d6	0.0	0	0	-	Catch_All funclet: skipped (cannot match standalone)
+00982540	100.0	8	1	default	thiscall, two member calls (4-arg and 2-arg)
+00987030	100.0	8	1	default	thiscall bool, CS at +0x80, same shape as 007cd950

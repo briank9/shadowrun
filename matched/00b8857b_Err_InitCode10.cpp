@@ -1,14 +1,44 @@
-// STATUS: 17.9% original keeps ecx live across the call to Rec_InitWithTag(0) (no save); ours saves this in esi
-struct ErrObj {
-    char pad_0[0xc];
-    int code_c;
-    int field_10;
-    void Rec_InitWithTag(int tag);
-    void Err_InitCode10(int p);
+// STATUS: MATCH
+// FLAGS: /O1 /Gy
+extern "C" void* __cdecl memset(void*, int, unsigned int);
+#pragma intrinsic(memset)
+
+struct XUIMessage {
+    unsigned cbSize;
+    unsigned dwMessage;
+    unsigned dwFlags;
+    unsigned cbData;
+    void* pvData;
+    __declspec(noinline) void Init(unsigned id);
 };
+
+__declspec(noinline) void XUIMessage::Init(unsigned id)
+{
+    memset(this, 0, sizeof(*this));
+    cbSize = sizeof(*this);
+    dwMessage = id;
+}
+static __declspec(noinline) void _XuiMessageExtra(XUIMessage* pMsg, void* pData, unsigned cbData)
+{
+    pMsg->pvData = pData;
+    memset(pData, 0, cbData);
+    pMsg->cbData = cbData;
+}
+
 // FUNCTION: 00b8857b
-void ErrObj::Err_InitCode10(int p) {
-    Rec_InitWithTag(0);
-    field_10 = p;
-    code_c = 0x10;
+static __declspec(noinline) void __stdcall Err_InitCode10(XUIMessage* pMsg, void* pData)
+{
+    pMsg->Init(0);
+    pMsg->pvData = pData;
+    pMsg->cbData = 0x10;
+}
+
+int __stdcall Resource_InvokeChainForHandle(int h, XUIMessage* m);
+
+int __stdcall Caller(int hObj)
+{
+    XUIMessage msg;
+    int d[4];
+    Err_InitCode10(&msg, d);
+    return Resource_InvokeChainForHandle(hObj, &msg);
 }

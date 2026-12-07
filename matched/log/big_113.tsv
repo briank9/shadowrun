@@ -1,0 +1,3 @@
+00404610	100.0	21	1	/O2 /Gy /EHsc /arch:SSE2 /MD	thread entry: new TlsCtx (game operator new inlined), TlsSetValue, run, delete
+0041fea0	100.0	0	0	-	already matched
+0043c870	100.0	216	21	default	static noinline XUI msg helpers (h stack, ecx/eax); push-temp reg rotation fixed by named locals (const T*& k, Vec& v) in inline Count and direct h (no accessor)

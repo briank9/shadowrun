@@ -243,3 +243,5 @@ original compiler behaves (patterns that always differ, flags that changed somet
 - Matched files are READ-ONLY on disk (chmod a-w). If a write is refused, that file is already matched: skip it.
 - Callee member of the same object: struct copied by value, then `lea eax,[ecx+N]; push eax; call` with ecx untouched = thiscall member (007e0f80/007e1040).
 - Repeated identical inline checks (no CSE in original): use two accessors of different shape (if-form vs ternary), see 00940530.
+- Adept::ReceiverDataMessageOf<T>::Clone family (`mov eax,[heap]; sub esp,0xc; push esi; push eax; push 0x10+sizeof(T)`): template 0050b6b0, generator matched/scratch/clone_gen.py (only T's size/type changes).
+- An inline dtor whose callee may throw is never inlined: declare the free function (Mem_FreeOrRelease) throw().

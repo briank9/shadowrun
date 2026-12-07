@@ -1,0 +1,20 @@
+00bcc9b0	100.0	27	3	default	virtual slot 0xc out-buffer, thiscall member
+00bccd60	100.0	12	1	default	vtable slot 0x4c stdcall-ish release then counter updates
+00bcee70	100.0	11	1	default	virtual float query * scale (x87 return)
+00bdaf10	100.0	15	2	default	thiscall 1-arg loop; /O1 gave inc instead of add, default /O2 matched
+0042a110	50.0	57	5	default	cdecl pair calls; original sets eax=-1 before each call (unexplained), static-helper tries did not reproduce it
+00435720	28.9	35	4	default	two register-arg helpers (eax/ecx/esi + stack); esi=0 arg and edi-saved this not reproduced
+0043b696	0.0	5	0	default	EH catch funclet reading parent frame via ebp-0x20/-0x14; not standalone-matchable, no file
+00446820	100.0	8	1	default	cdecl loop over 0x2c-byte records calling thiscall CopyAssign
+0045daa0	100.0	8	1	default	same loop shape as 00446820, stride 8 thiscall helper
+0045e1fa	0.0	0	0	default	EH catch funclet reading parent frame ebp offsets; not standalone-matchable, no file
+0045e282	0.0	0	0	default	EH catch funclet reading parent frame ebp offsets; not standalone-matchable, no file
+0045f238	0.0	0	0	default	EH catch funclet reading parent frame ebp offsets; not standalone-matchable, no file
+0046a300	100.0	23	2	default	volatile int local=0 keeps the push ecx slot zeroed; thiscall ctor_dtor(*p,x) returns this
+00482950	100.0	27	1	default	same stride loop as 00446820, stride 0x10 thiscall helper
+004846b0	100.0	25	1	default	thiscall 2 stack params (one unused), this pushed to parent thiscall helper
+00486ee0	100.0	11	1	default	thiscall returns this; nested ptr null test then PushBack(&local)
+004a6df0	22.7	41	7	/O1 /Oy- /Gy /arch:SSE2 /EHsc (frame ptr needs /Oy-)	cdecl float wrapper: original cvtsd2ss from memory + push-ecx temp slots; ours sub esp/cvtpd2ps
+004a8560	25.0	22	4	/Od /Gy /EHsc /arch:SSE2 (best); /O2 /Oy- did not change frame	thiscall float: bool test then fld1 or tail call; original keeps this in [ebp-4] and tests movzx eax,al, not reproduced
+004ea890	100.0	10	1	default	cdecl: key=a*256+b in param slot, thiscall global tree FindOrInsert
+004ee6f0	100.0	14	1	default	virtual call loop over list nodes, returns bool false (xor al,al)

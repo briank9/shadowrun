@@ -1,0 +1,20 @@
+004f6860	100.0	16	2	/O2 /Gy /EHsc /arch:SSE2 (default)	global head cached in local; loop reloads global
+005104e0	100.0	8	1	/O2 /Gy /EHsc /arch:SSE2 (default)	thiscall member; Mem_FreeOrRelease __stdcall 2 args
+0051e360	100.0	13	1	/O2 /Gy /EHsc /arch:SSE2 (default)	virtual tail call via vptr slot 0x88 (34 dummy virtuals)
+0052e3d0	100.0	17	1	/O2 /Gy /EHsc /arch:SSE2 (default)	ctor: base ctor calls Obj_SetField8 (stdcall), vptr then field 1.0f
+00531450	100.0	18	1	/O2 /Gy /EHsc /arch:SSE2 (default)	stdcall-style vtable call (obj pushed as first arg), slot 26, 0 args interleaved
+005357d0	100.0	34	4	/O2 /Gy /EHsc /arch:SSE2 (default)	thiscall vtable slot 61 then stdcall COM-style call (obj pushed); result in a temp call expr keeps ecx
+0053c2e0	100.0	8	1	/O2 /Gy /EHsc /arch:SSE2 (default)	cdecl helper + DecodePointer dllimport stdcall; fn ptr call
+0053cfe0	100.0	32	5	/O2 /Gy /EHsc /arch:SSE2 (default)	global is a pointer to a class whose method takes ecx (tail jmp passes it); tail call via method
+00544900	10.5	36	7	/O2 /Oy- /Gy	push ebp frame ok; original has and esp,-16 with no visible aligned local (align(16) local changed frame, not matched)
+005f3ed0	100.0	9	1	/O2 /Gy /EHsc /arch:SSE2 (default)	thiscall member with CS at +0x10; dllimport stdcall CS calls
+006083c0	100.0	15	2	/O2 /Gy /EHsc /arch:SSE2 (default)	thiscall loop over 3 4-byte elements: pointer advance p+1, counter i-1
+00590f80	100.0	10	1	/O2 /Gy /EHsc /arch:SSE2 (default)	non-virtual base member call, derived field at 0x14c, global byte store
+00598770	100.0	10	1	/O2 /Gy /EHsc /arch:SSE2 (default)	cdecl loop, stride 0x24, thiscall Ctor(arg) on each element
+00599050	100.0	10	1	/O2 /Gy /EHsc /arch:SSE2 (default)	stdcall loop over 36-byte virtual elements, vtable slot 0 with push 0
+0059ab10	7.9	28	3	/O2 /Gy /EHsc /arch:SSE2 (default)	dead copy loop with self-compare kept in original; not folded in ours, partial
+0059b1f0	100.0	20	3	/O2 /Gy /EHsc /arch:SSE2 (default)	base AI::Base polymorphic (vptr at 0), nonvirtual base call, virtual bool slot 66, tail thiscall at field 0x178
+005a5110	100.0	13	2	/O2 /Gy /EHsc /arch:SSE2 (default)	thiscall with 2 stdcall args; if (node) fall-through store then ret; null path stores 0
+005cd2e0	100.0	10	1	/O2 /Gy /EHsc /arch:SSE2 (default)	zeroing via double stores (xorps), returns this (mov eax,ecx first)
+005d2110	100.0	7	1	/O2 /Gy /EHsc /arch:SSE2 (default)	same family as 00598770 with stride 0x20 and CopyFrom8 callee
+005e6e10	100.0	12	1	/O2 /Gy /EHsc /arch:SSE2 (default)	virtual dtor with vptr store then Mem_FreeOrRelease (stdcall) if field_04

@@ -1,13 +1,48 @@
-// STATUS: 13.5% entry registers (eax = this, ebx = destination pointer, edi = size) and the implicit-register callees (w_memset) are not expressible in plain C++; same blocker as 00b887b5 (Rec_InitTag06StoreTwo). Tag 0x7d8, size 4.
-// FLAGS: /O1 /Oy- /Gy
-struct Rec { void __thiscall InitWithTag(int tag); };
-static __declspec(noinline) void __cdecl w_memset_stub(void) {}
+// STATUS: MATCH
+// FLAGS: /O1 /Gy
+extern "C" void* __cdecl memset(void*, int, unsigned int);
+#pragma intrinsic(memset)
+
+struct XUIMessage {
+    unsigned cbSize;
+    unsigned dwMessage;
+    unsigned dwFlags;
+    unsigned cbData;
+    void* pvData;
+    __declspec(noinline) void Init(unsigned id);
+};
+
+__declspec(noinline) void XUIMessage::Init(unsigned id)
+{
+    memset(this, 0, sizeof(*this));
+    cbSize = sizeof(*this);
+    dwMessage = id;
+}
+static __declspec(noinline) void _XuiMessageExtra(XUIMessage* pMsg, void* pData, unsigned cbData)
+{
+    pMsg->pvData = pData;
+    memset(pData, 0, cbData);
+    pMsg->cbData = cbData;
+}
+
+struct XUIData {
+    int f0;
+};
 
 // FUNCTION: 00b8897d
-void __stdcall Rec_InitTag7D8StoreOne(int* p, int v)
+static __declspec(noinline) void __stdcall Rec_InitTag7D8StoreOne(XUIMessage* pMsg, XUIData* pData, int a0)
 {
-    Rec* self = (Rec*)0;
-    self->InitWithTag(0x7d8);
-    w_memset_stub();
-    p[0] = v;
+    pMsg->Init(0x7d8);
+    _XuiMessageExtra(pMsg, pData, sizeof(*pData));
+    pData->f0 = a0;
+}
+
+int __stdcall Resource_InvokeChainForHandle(int h, XUIMessage* m);
+
+int __stdcall Caller(int hObj)
+{
+    XUIMessage msg;
+    XUIData d;
+    Rec_InitTag7D8StoreOne(&msg, &d, (int)hObj);
+    return Resource_InvokeChainForHandle(hObj, &msg);
 }

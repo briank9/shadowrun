@@ -1,0 +1,20 @@
+00791e06	24.3	60	1	default	Catch_All funclet of a parent function; standalone form cannot reproduce the parent frame
+007f5b90	70.3	90	9	default	sr::MaterialForce::ctor_dtor; vptr store is emitted after the list_data load (original stores first)
+008158e0	100.0	40	2	default	Vec_CountEntries0x14 (signed div by 0x14)
+00882b80	100.0	60	2	default	CustomCachingShapePhantom::ctor_dtor (thiscall, callee-cleanup base ctor, return this)
+008b6990	100.0	40	1	default	Obj_FlushIfPending
+008bb5e0	100.0	50	1	default	Array_CopyVec3Pairs (16-byte stride pair copy)
+008efb70	100.0	40	1	default	sr::srPortal::vf30 (cdecl helper with 3 field addresses)
+00915249	24.3	60	1	default	Catch_All funclet (0x44 stride loop, parent frame); same limit as 00791e06
+0091531b	24.3	60	1	default	Catch_All funclet (0x44 stride loop, parent frame); same limit as 00791e06
+0093a880	70.3	90	1	default	sr::StateOfTheWorldChange::ctor_dtor; same vptr store ordering as MaterialForce
+0093ff40	97.3	120	5	default	sr::Biped::vf92; original uses movzx+[ecx+4*eax] index, ours folds zero-extension
+009403f0	100.0	60	3	default	Check_SlotAvailable (bool return, not int)
+00981b80	100.0	60	1	default	sr::BipedPositionUpdate::vf0B
+00987d40	100.0	0	0	default	already matched (MATCH file restored by coordinator; this batch did not change it)
+00a49f00	86.5	60	4	default	Heap_FreeWithPoison; original keeps tag/size in edx, ours uses ecx
+00a82610	81.1	90	4	default	Obj_IsObbSeparated; out pointer loaded before the test in ours, after it in original
+00b74c98	0.0	20	0	default	not attempted: destination in ebx and register-convention w_memset; no standalone shape
+00b77602	100.0	60	2	/O1 /Oy- /Gy	Prop_ForwardAfterLookup (needs frame pointer, /Oy-)
+00b7fdd0	100.0	0	0	default	already matched
+00b8027c	100.0	0	0	default	already matched

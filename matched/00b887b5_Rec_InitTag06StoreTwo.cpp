@@ -1,15 +1,70 @@
-// STATUS: 17.6% callees use implicit registers (w_memset: eax=dest, edi=size, esi=struct; Rec_InitTag0EStorePair: eax=this, ebx=out) that plain C++ cannot express; original saves ebx/esi/edi
-// Rec_InitTag06StoreTwo: thiscall record method; calls tag-6 init helper (on this), a memset-like helper, stores two values
-struct Rec {
-  void Rec_InitTag0EStorePair(int tag, unsigned v);
-  void InitTag06StoreTwo(unsigned* p, unsigned a, unsigned b, unsigned c);
+// STATUS: MATCH
+// FLAGS: /O1 /Gy
+extern "C" void* __cdecl memset(void*, int, unsigned int);
+#pragma intrinsic(memset)
+
+struct XUIMessage {
+    unsigned cbSize;
+    unsigned dwMessage;
+    unsigned dwFlags;
+    unsigned cbData;
+    void* pvData;
+    __declspec(noinline) void Init(unsigned id);
 };
-void __cdecl w_memset(void);
+
+__declspec(noinline) void XUIMessage::Init(unsigned id)
+{
+    memset(this, 0, sizeof(*this));
+    cbSize = sizeof(*this);
+    dwMessage = id;
+}
+static __declspec(noinline) void _XuiMessageExtra(XUIMessage* pMsg, void* pData, unsigned cbData)
+{
+    pMsg->pvData = pData;
+    memset(pData, 0, cbData);
+    pMsg->cbData = cbData;
+}
+
+struct XUINotify {
+    unsigned dwNotify;
+    unsigned hObjSource;
+    unsigned cbData;
+    void* pvData;
+};
+static __declspec(noinline) void __stdcall XuiNotify(XUIMessage* pMsg, XUINotify* pNotify, unsigned dwNotify, unsigned hObjSource)
+{
+    pMsg->Init(0xe);
+    _XuiMessageExtra(pMsg, pNotify, sizeof(*pNotify));
+    pNotify->dwNotify = dwNotify;
+    pNotify->hObjSource = hObjSource;
+}
+static __declspec(noinline) void _XuiNotifyExtra(XUINotify* pNotify, void* pData, unsigned cbData)
+{
+    pNotify->pvData = pData;
+    memset(pData, 0, cbData);
+    pNotify->cbData = cbData;
+}
+struct XUIData {
+    int f0;
+    int f4;
+};
 
 // FUNCTION: 00b887b5
-void Rec::InitTag06StoreTwo(unsigned* p, unsigned a, unsigned b, unsigned c) {
-  Rec_InitTag0EStorePair(6, a);
-  w_memset();
-  p[0] = b;
-  p[1] = c;
+static __declspec(noinline) void __stdcall Rec_InitTag06StoreTwo(XUIMessage* pMsg, XUINotify* pNotify, XUIData* pData, unsigned hObjSource, int a0, int a4)
+{
+    XuiNotify(pMsg, pNotify, 6, hObjSource);
+    _XuiNotifyExtra(pNotify, pData, sizeof(*pData));
+    pData->f0 = a0;
+    pData->f4 = a4;
+}
+
+int __stdcall Resource_InvokeChainForHandle(int h, XUIMessage* m);
+
+int __stdcall Caller(int hObj)
+{
+    XUIMessage msg;
+    XUINotify n;
+    XUIData d;
+    Rec_InitTag06StoreTwo(&msg, &n, &d, hObj, hObj, hObj);
+    return Resource_InvokeChainForHandle(hObj, &msg);
 }

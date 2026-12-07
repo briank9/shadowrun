@@ -1,0 +1,3 @@
+005cc3b0	100.0	60	1	default	virtual dtor, base dtor out of line, 5 vcalls slot 7
+0061c3b0	100.0	240	4	default	quat angle = 2*safe acos(fabs(w)); clamp branch needs result variable r (movaps)
+00658490	100.0	120	1	default	virtual dtor, member dtor at +0xcc (state 1->0), base dtor out of line
