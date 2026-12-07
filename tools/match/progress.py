@@ -2,6 +2,7 @@
 """progress.py - re-check matched/*.cpp with VS2005, then update the progress bar (docs/progress.svg + README).
 
 Usage: python3 -I tools/match/progress.py [--all]     (--all: recompile every file, not only changed ones)
+       python3 -I tools/match/progress.py --files matched/a.cpp ...   (commit-time update: only these files)
 
 Scope ("game code") = every function in src/Shadowrun_exe_functions.tsv except the middleware libraries we do not
 decompile: Havok (Havok::*, hk*) and Wwise (Wwise::*, AK::*), and compiler-generated EH funclets (Unwind@/Catch@,
@@ -47,10 +48,18 @@ def load_status():
 
 def main():
     force = '--all' in sys.argv
+    # --files a.cpp b.cpp ...: recompile only these (the files being committed); every other file keeps its stored
+    # rows, even if it changed on disk (e.g. an agent is still working on it), and files with no stored rows are
+    # left out. This keeps a commit-time update fast and counts only committed work.
+    only = None
+    if '--files' in sys.argv:
+        only = {os.path.normpath(f) for f in sys.argv[sys.argv.index('--files') + 1:]}
     old = load_status()
     files = sorted(glob.glob(os.path.join(ROOT, 'matched/*.cpp')) + glob.glob(os.path.join(ROOT, 'matched/*.c')))
     def one(path):
         rel = os.path.relpath(path, ROOT)
+        if only is not None and rel not in only:
+            return old.get(rel, [])
         try:
             h = hashlib.sha1(open(path, 'rb').read()).hexdigest()[:12]
         except FileNotFoundError:               # an agent renamed/removed it while we were scanning
