@@ -1,0 +1,3 @@
+0093fcf0	100.0	41	1	default	handle resolve (pre order) on callee-returned handle ptr + && chain
+00940f80	34.2	305	54	default (also tried /O2 /Gy /arch:SSE2, ltcg)	handle-count loop; only ebx/ebp register swap left (structure exact)
+00aa9fd0	100.0	34	2	default	ref-counted member swap; signed short refcount gives add word,-1 (imm8)

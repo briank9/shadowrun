@@ -1,0 +1,3 @@
+004736b0	100.0	150	1	default	return FromWide(*g) + "lit"; String by value with refcount dtor
+00472d80	100.0	150	1	default	NRVO String(g_empty) + GetLocalTime + cdecl varargs member Format
+00484e20	-	0	0	-	already matched (skipped)

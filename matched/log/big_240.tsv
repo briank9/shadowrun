@@ -1,0 +1,3 @@
+00b445b0	100.0	51	2	/O2 /Gy	hkaPose-like ctor: 3 hkArrays + identity hkQsTransform (x87 => no /arch:SSE2)
+00ba043d	100.0	30	2	/O1 /Oy- /Gy	XUI string-table lookup, memset intrinsic -> rep stosd
+00ba354b	100.0	34	2	/O1 /Oy- /Gy	x87 cubic Bezier; 3.0*... weights kept as double locals (no float rounding store)

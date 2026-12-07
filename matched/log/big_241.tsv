@@ -1,0 +1,3 @@
+00ba75bf	100.0	206	17	/O1 /Oy- /Gy	handler table dispatch; hr init at top (real local, not arg slot); repeat m_data[i]. instead of an Entry* local
+00baaf88	100.0	36	1	/O1 /Gy	D3D9 device helper: GetSystemMetrics (dllimport) + D3DPRESENT_PARAMETERS + Direct3DCreate9 + CreateDevice/GetDeviceCaps
+00471030	100.0	57	3	/O2 /Gy /EHsc /arch:SSE2 /MD	destroy global set<{RefString,Obj*}> (real <xtree>, GameAlloc): delete each obj then the set; name is a misnomer
