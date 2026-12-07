@@ -1,0 +1,20 @@
+0047b200	88.5	78	4	/O2 /Gy /EHsc /arch:SSE2 (default)	load order: ours loads owned ptr before push edi/flags
+0047c290	100.0	83	9	/O2 /Gy /EHsc /arch:SSE2 (default)	virtual deleting dtor: base dtor out of line (call to 0x475c10), derived dtor __forceinline, operator delete via Mem_FreeOrRelease
+0048cd70	100.0	20	2	/O2 /Gy /EHsc /arch:SSE2 (default)	thiscall helper CheckLen(int) pass-through (ecx kept), then loop zeroing 8-byte pairs
+0048ce60	100.0	35	3	/O2 /Gy /EHsc /arch:SSE2 (default)	byte-offset loop (off += 16) with data reloaded each iteration; keep=n
+004a3e50	15.4	120	8	/O1 /Oy- /Gy	partial: ebp frame + volatile this/result locals; original has sub esp,8 and mov al arg
+004cbf00	100.0	25	2	/O2 /Gy /EHsc /arch:SSE2 (default)	globals via extern pointers, virtual calls
+004ce910	100.0	60	4	/O2 /Gy /EHsc /arch:SSE2 (default)	needs an __declspec(align(16)) float local (gives push ebp + and esp,-16 frame); copy via t[] to p[]
+004d9590	100.0	25	2	/O2 /Gy /EHsc /arch:SSE2 (default)	stdcall virtual slot 1 via fn-pointer cast; global object thiscall Unregister
+004f6d50	69.2	150	7	/O2 /Gy /EHsc /arch:SSE2 (default)	partial: thiscall Alloc(h,d,&p) arg order (first param = h, pushed last); obj/head register roles differ
+005102b0	100.0	25	1	/O2 /Gy /EHsc /arch:SSE2 (default)	static table with guard bit, zero floats
+005109d0	100.0	20	1	/O2 /Gy /EHsc /arch:SSE2 (default)	sentinel stamp then conditional free
+0052f030	100.0	60	3	/O2 /Gy /EHsc /arch:SSE2 (default)	list walk; this copied to local n first (keeps this in esi); helper at +0x48 thiscall
+00536b80	100.0	120	3	/O2 /Gy /EHsc /arch:SSE2 (default)	non-dllimport extern (direct jmp, not IAT); virtual slot 0 probe; literal string
+0055cbf0	100.0	70	4	/O2 /Gy /EHsc /arch:SSE2 (default)	thiscall; null-to-zero written into the parameter itself (keeps value in eax)
+0058a560	75.0	120	5	/O2 /Gy /EHsc /arch:SSE2 (default)	partial: stdcall Serialize + cdecl WString + vslot7 Write; this/ar register roles swapped
+00590e90	100.0	40	1	/O2 /Gy /EHsc /arch:SSE2 (default)	virtual slots via vtable array casts (global slot 25, tail call slot 120)
+005ad940	63.5	150	6	/O2 /Gy /EHsc (no /arch:SSE2)	x87 fld/fstp copies of 3 floats + int dword; last/out register roles swapped
+005c0cf0	100.0	40	1	/O2 /Gy /EHsc /arch:SSE2 (default)	stdcall registry lookup, thiscall flag getter, virtual slot 15 with the found object
+004a2000	100.0	24	3	/O2 /Gy /EHsc /arch:SSE2 (default)	virtual Vf10 with item array; needed 4-byte pad after vptr (items at +8)
+00490940	0.0	0	0	-	skipped: the write+check command was refused by the permission classifier; not retried. A draft file matched/00490940_Generic_TriggeredThread_vf00.cpp exists from that command, unverified (status NN.N%)

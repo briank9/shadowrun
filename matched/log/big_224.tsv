@@ -1,0 +1,3 @@
+004f1b50	100.0	12	2	default	PoolIter local needs __declspec(align(8)) (and esp,-8); mode<=0 -> jg
+00538ad0	100.0	87	3	default	EH state 0 = DeferredDeleteable dtor; base ctor empty, handle=0/ref=1 written in derived body in asm order
+00552b70	100.0	144	9	default	if(r!=0){...;return r;} return 0; fixes this/owner reg alloc (early-return form spilled this)
