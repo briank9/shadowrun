@@ -1,0 +1,3 @@
+00603030	100.0	38	1	/O2 /Gy /EHsc /arch:SSE2 /MD	real <vector> clear (memmove_s) + hand list loops; real size 156
+00663d00	100.0	58	1	default	non-virtual dtor, members from EH unwind map; B inline dtor DeleteCriticalSection
+00664e20	50.3	516	46	default	local PortAddress(vptr 0xf0f4ec)+id+pair, table 0x662f60 fills msg+0xf8; global-pair load hoisted, store scheduling differs

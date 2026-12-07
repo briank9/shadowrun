@@ -1,0 +1,3 @@
+007fd4b0	62.4	191	31	default	handle resolve (mid order) + do-while over slots + tail base call; only two register pairs swapped
+00810b20	100.0	53	4	default	handle resolve + function-local static Vec3(FLT_MAX); returns float (fld left on stack); float arg copied via volatile local
+00838950	100.0	15	1	default	serializer: base vf02 then 7 virtual slot-7 calls under version<=0
