@@ -268,3 +268,10 @@ original compiler behaves (patterns that always differ, flags that changed somet
 - The allocate call shows the allocator: `push 0; push n; call; add esp,8` is std::allocator with a Mem_FreeOrRelease deallocate. `push n; mov ecx,esi; call` is GameAlloc with a noinline allocate. No call means plain GameAlloc.
 - A map key at node+0x10 means the pair is 8-aligned (the value holds an __int64 or double). `cmp si,[x]; sbb; sbb` is an inline wcscmp on a WString key.
 - macOS file names ignore case: generated names must differ by more than case.
+
+## TWIN PROPAGATION SWEEP (tw batch, 6294 matched)
+- Twins are unmatched functions whose masked bytes equal an existing MATCH. Copy the template and substitute symbols; after every hand match, rerun the census (matched/scratch/tw_census.py) to pick up new twins.
+- Deleting dtors: use a noinline ScalarDelete(flags) member, or placement new + `??_G`. `??_E` needs novtable plus new[]/delete[] used somewhere. A novtable derived class drops its own vptr store.
+- Add /GS- when a function has a local buffer but no cookie. `#pragma intrinsic(memset/wcscmp)` in the 0xb7-0xbf XUI/CRT region.
+- An empty helper object lands in a dead argument slot only when it lives inside an inline wrapper function, not as a plain local.
+- Not yet matchable: Wwise inc/dec, the LTCG handle-table resolve pattern (0x11e8cf0, `sub esp,8; and eax,0xffff`), and a tail jmp to a function that takes its argument in eax. Buckets with only 2 members were not swept.
