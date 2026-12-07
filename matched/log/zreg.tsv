@@ -1,0 +1,16 @@
+004bf990	100.0	0	3	default	returns this + inline Pair::Set for the 0,2 pairs
+00608420	100.0	0	1	default	returns this
+00484c80	100.0	0	2	default	returns this; compare written field_10 > field_14
+005b8bf0	100.0	0	1	default	returns *this (reference)
+0064df90	100.0	0	1	default	returns this
+006693a0	100.0	0	1	default	returns this
+0042ecb0	71.4	0	19	default	real ctor gives mov eax,ecx/xor ecx,ecx; scheduler still hoists f48=0 + 0x80000000 load above vptr/f44 (tried init list, sub-structs, poly base, float -0.0 keeps order but movss)
+004cd8b0	100.0	0	1	default	void member, extern vtable symbol
+00811fe0	100.0	0	2	default	returns *this, local n
+00872ec0	100.0	0	1	/O2 /Gy	returns this
+00b39580	100.0	0	2	/O2 /Gy	returns *this, explicit 13 copies
+00b90c2f	100.0	0	1	/O1 /Gy	returns this
+00b99956	100.0	0	1	/O1 /Gy	returns this
+00b9ad48	100.0	0	1	/O1 /Gy	returns this
+00baf9b6	100.0	0	1	/O1 /Gy	returns this
+00ba1f69	100.0	0	4	/O1 /GS- /Gy	XUI pattern: XUIMessage::Init + _XuiMessageExtra + static __stdcall noinline helper (eax)

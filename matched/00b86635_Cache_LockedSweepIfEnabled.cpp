@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: 51.4% original keeps the critical-section address in esi (mov esi,imm; push esi); ours pushes the immediate
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern unsigned char g_19886a0;

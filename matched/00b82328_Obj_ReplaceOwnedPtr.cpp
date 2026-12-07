@@ -1,4 +1,4 @@
-// STATUS: pending
+// STATUS: 72.9% ours puts the store after a tail-duplicated block; original keeps the store as the if's fall-through merge
 void __stdcall SafeFree_Object(void* p);
 struct Table { void ClearEntries(); };
 struct Obj {

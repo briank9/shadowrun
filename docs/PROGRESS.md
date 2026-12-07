@@ -1,27 +1,27 @@
 # Matching progress
 
-_Updated 2026-12-06 18:59 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-06 19:00 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 4,067 | 25,923 | `███░░░░░░░░░░░░░░░░░` 15.69% |
-| **Code bytes** | 151,082 | 5,688,002 | `█░░░░░░░░░░░░░░░░░░░` 2.66% |
+| **Functions** | 4,074 | 25,923 | `███░░░░░░░░░░░░░░░░░` 15.72% |
+| **Code bytes** | 151,433 | 5,688,002 | `█░░░░░░░░░░░░░░░░░░░` 2.66% |
 | Close (90-99.9%) | 41 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **613 functions/hour** (at this pace the remaining 21,856 would take ~1 days).
+Recent pace: **612 functions/hour** (at this pace the remaining 21,849 would take ~1 days).
 
 ## By function size
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 1,907 | 2,496 | `███████████░░░░` 76.4% |
-| 16-63 | 1,608 | 8,819 | `███░░░░░░░░░░░░` 18.2% |
+| 16-63 | 1,614 | 8,819 | `███░░░░░░░░░░░░` 18.3% |
 | 64-127 | 60 | 5,335 | `░░░░░░░░░░░░░░░` 1.1% |
-| 128-511 | 469 | 6,925 | `█░░░░░░░░░░░░░░` 6.8% |
+| 128-511 | 470 | 6,925 | `█░░░░░░░░░░░░░░` 6.8% |
 | 512-2047 | 23 | 2,041 | `░░░░░░░░░░░░░░░` 1.1% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -29,7 +29,7 @@ Recent pace: **613 functions/hour** (at this pace the remaining 21,856 would tak
 
 | area | done | total | |
 |---|---:|---:|---|
-| `Obj` | 315 | 1,597 | `███░░░░░░░░░░░░` 19.7% |
+| `Obj` | 317 | 1,597 | `███░░░░░░░░░░░░` 19.8% |
 | `std::bad_alloc` | 107 | 1,381 | `█░░░░░░░░░░░░░░` 7.7% |
 | `Wrap` | 184 | 983 | `███░░░░░░░░░░░░` 18.7% |
 | `unnamed (FUN_...)` | 126 | 954 | `██░░░░░░░░░░░░░` 13.2% |
@@ -53,27 +53,27 @@ Recent pace: **613 functions/hour** (at this pace the remaining 21,856 would tak
 | `sr::Biped` | 26 | 154 | `███░░░░░░░░░░░░` 16.9% |
 | `Singleton` | 4 | 150 | `░░░░░░░░░░░░░░░` 2.7% |
 | `Pool` | 5 | 133 | `█░░░░░░░░░░░░░░` 3.8% |
-| `Anim` | 6 | 123 | `█░░░░░░░░░░░░░░` 4.9% |
+| `Anim` | 7 | 123 | `█░░░░░░░░░░░░░░` 5.7% |
 
 ## Who is working on what
 
 | who | claimed batches |
 |---|---|
-| briank9 | 175: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
+| briank9 | 179: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
-| [00bb21e8](../matched/00bb21e8_Get_ValueOrError10.cpp) | `Get_ValueOrError10` | 36 |
-| [00b778d3](../matched/00b778d3_Ctor_InitFieldsDefault.cpp) | `Ctor_InitFieldsDefault` | 33 |
-| [00b98beb](../matched/00b98beb_Rec_InitTag7F9Zeroed.cpp) | `Rec_InitTag7F9Zeroed` | 33 |
-| [00b98ba5](../matched/00b98ba5_Rec_InitTag7F6Zeroed.cpp) | `Rec_InitTag7F6Zeroed` | 33 |
-| [00b889ec](../matched/00b889ec_Rec_InitTag7DaZeroed.cpp) | `Rec_InitTag7DaZeroed` | 33 |
-| [00b8895c](../matched/00b8895c_Rec_InitTag7D7Zeroed.cpp) | `Rec_InitTag7D7Zeroed` | 33 |
-| [00b88874](../matched/00b88874_Rec_InitTag7F7Zeroed.cpp) | `Rec_InitTag7F7Zeroed` | 33 |
-| [00b887e8](../matched/00b887e8_Rec_InitTag7D0Zeroed.cpp) | `Rec_InitTag7D0Zeroed` | 33 |
-| [00b884c1](../matched/00b884c1_Rec_InitTag04StoreOne.cpp) | `Rec_InitTag04StoreOne` | 33 |
+| [00667b70](../matched/00667b70_Counter_NextIdByte.cpp) | `Counter_NextIdByte` | 36 |
+| [00654f40](../matched/00654f40_RingBuffer_GetAvailableCount.cpp) | `RingBuffer_GetAvailableCount` | 36 |
+| [00947130](../matched/00947130_sr_EntityRemovedChange_ctor_dtor.cpp) | `sr::EntityRemovedChange::ctor_dtor` | 36 |
+| [00637dd0](../matched/00637dd0_Obj_InitDefaults_0x88.cpp) | `Obj_InitDefaults_0x88` | 36 |
+| [00baf9b6](../matched/00baf9b6_Class_InitBaseDefaults.cpp) | `Class_InitBaseDefaults` | 34 |
+| [00ba1f69](../matched/00ba1f69_Ctl_UpdateNodeState.cpp) | `Ctl_UpdateNodeState` | 130 |
+| [00b9ad48](../matched/00b9ad48_Obj_ZeroInitRecord.cpp) | `Obj_ZeroInitRecord` | 29 |
+| [00b99956](../matched/00b99956_Obj_ZeroInitFour.cpp) | `Obj_ZeroInitFour` | 16 |
+| [00b90c2f](../matched/00b90c2f_Obj_InitDefaults30.cpp) | `Obj_InitDefaults30` | 31 |
 | [00b83e1d](../matched/00b83e1d_Tree_EnumerateChildrenRecursive.cpp) | `Tree_EnumerateChildrenRecursive` | 166 |
 | [00b83101](../matched/00b83101_Xui_ApplyFlag4ChildrenLoop.cpp) | `Xui_ApplyFlag4ChildrenLoop` | 113 |
 | [00b82d9e](../matched/00b82d9e_Xui_ApplyFlagsToControl.cpp) | `Xui_ApplyFlagsToControl` | 253 |

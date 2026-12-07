@@ -1,7 +1,8 @@
+// STATUS: 27.8% hk callee is __stdcall (ret 8, no add esp); original does add ecx,8 at entry before the flag test, ours adds it inside the Insert branch
 struct HavokHashSet {
     void Insert(int key, int value);
 };
-void __cdecl hk_00a4d8f0(int p);
+void __stdcall hk_00a4d8f0(int p);
 struct HavokError {
     char pad_0[8];
     HavokHashSet set_8;

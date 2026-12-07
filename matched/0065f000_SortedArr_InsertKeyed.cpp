@@ -2,6 +2,13 @@ struct Entry {
   unsigned __int64 val;   // +0x0
   unsigned key;           // +0x8
   int extra;              // +0xc
+  Entry& operator=(const Entry& o) {
+    ((unsigned*)&val)[0] = ((const unsigned*)&o.val)[0];
+    ((unsigned*)&val)[1] = ((const unsigned*)&o.val)[1];
+    key = o.key;
+    extra = o.extra;
+    return *this;
+  }
 };
 
 struct SortedArr {
