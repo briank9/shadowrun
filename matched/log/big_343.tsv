@@ -1,0 +1,3 @@
+00be47d0	100.0	93	3	/O2 /Gy	static register-ABI (ecx,edx,esi,edi + stack) via noinline static + caller in file; x > 0.0f gives fldz/fcomp/test ah,5
+0042edb0	81.9	~300	3	/O2 /GS- /Gy /EHsc /arch:SSE2	partial; stopped because Bash was blocked (auto-mode classifier gave no verdict); temp Entry at esp+0 vs esp+2
+00467ed0	0.0	0	0	-	not started; Bash was blocked (auto-mode classifier gave no verdict)

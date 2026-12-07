@@ -1,0 +1,3 @@
+0073e080	100.0	240	1	default	sister of 0073dfe0 (XUICommandData base gives mov eax,4), extra leading int arg
+007b0bb0	94.9	900	25	default	two handle resolves + thiscall; push ebp scheduled one store late, unsolved
+00849320	100.0	300	1	default	vector size() check + loop over children (GetType()==3 -> Notify), then owner IsAncestorOf; real size 159 (TSV 156)
