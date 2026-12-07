@@ -1,0 +1,7 @@
+// STATUS: MATCH
+extern "C" __declspec(dllimport) int vsprintf_s(char* buf, unsigned int n, const char* fmt, char* ap);
+
+// FUNCTION: 006eec20 ?w_vsprintf_s@@YAXPADPBDD@Z
+void w_vsprintf_s(char* buf, const char* fmt, char a) {
+  vsprintf_s(buf, 0x100, fmt, &a);
+}

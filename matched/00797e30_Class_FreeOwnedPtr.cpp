@@ -1,0 +1,13 @@
+// STATUS: MATCH
+extern void* DAT_011e86d8;
+void __stdcall Mem_FreeOrRelease(void* p, void* dealloc);
+struct Owner {
+    void* ptr;
+    void ReleaseOwnedPtrA(void);
+};
+// FUNCTION: 00797e30
+void Owner::ReleaseOwnedPtrA(void) {
+    if (ptr != 0) {
+        Mem_FreeOrRelease(ptr, DAT_011e86d8);
+    }
+}

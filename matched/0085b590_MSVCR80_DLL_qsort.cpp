@@ -1,0 +1,6 @@
+// STATUS: MATCH
+// FUNCTION: 0085b590
+__declspec(dllimport) void D3DXMatrixInverse_import(void);
+void D3DXMatrixInverse(void) {
+  D3DXMatrixInverse_import();
+}

@@ -1,0 +1,3 @@
+0096e2c0	57.2	900	40	default	resumed; this edx vs eax reg alloc, ~35 shapes tried (operator==, Arr<T>, goto, LTCG)
+00ae01d0	100.0	60	1	default	IntArray/Vec4Array PushBack (0x00ae00d0 helpers), Vec4 memberwise op= -> fld/fstp
+00ae0260	100.0	40	1	default	twin of 00ae01d0 (opcode 2, flag 0x19)

@@ -1,0 +1,17 @@
+// STATUS: MATCH
+struct Bitstream
+{
+    void Write16Bits(int v);
+    void Write16x32(int v);
+};
+
+// FUNCTION: 0065e350
+void Bitstream::Write16x32(int v)
+{
+    int n = 0x20;
+    do {
+        n = n - 1;
+        Write16Bits(v);
+        v = v + 2;
+    } while (n != 0);
+}

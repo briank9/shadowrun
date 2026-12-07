@@ -1,0 +1,17 @@
+// STATUS: MATCH
+struct PairSrc {
+    int a;
+    int b;
+    int c;
+    void Store(int* d);
+};
+
+// FUNCTION: 0093d1f0
+void PairSrc::Store(int* d)
+{
+    d[1] = 0;
+    d[2] = 0;
+    d[0] = (int)this;
+    d[1] = this->b;
+    d[2] = this->c;
+}

@@ -1,0 +1,20 @@
+00bb3b16	100.0	0	0	-	already matched
+00bb3c7c	100.0	0	0	-	already matched
+00ba2970	38.1	55	10	/O2 /Oy- /Gy /EHsc	x87 sqrt via cdecl _CIsqrt (st0 arg); sum order/spill mismatch
+00ba2be9	66.7	90	11	/O2 /Gy /EHsc	x87 compare; NaN jp ok; original true path is xor+inc then shared ret, our mov eax,1 differs; no shape tried fixed it
+00ba529d	17.4	35	4	/O2 /Gy /EHsc	thiscall-on-flag shape; original keeps flag only on stack, our flag in edi
+00bab82b	11.7	49	8	/O2 /Gy /EHsc	stdcall wchar loop hash over towlower; loop shape and reg order differ (orig 42 bytes, ours 60)
+004467c0	100.0	40	3	/O2 /Gy /EHsc	copy dst into local d before loop (forces push edi/mov edi before je)
+00446850	100.0	25	2	/O2 /Gy /EHsc	same local-d trick; backward while loop
+0045da70	100.0	15	1	/O2 /Gy /EHsc	stride-8 twin of 004467c0
+0045dad0	100.0	15	1	/O2 /Gy /EHsc	stride-8 twin of 00446850
+00470a90	100.0	20	1	/O2 /Gy /EHsc	thiscall returns this; node alloc callee no args, flag at +0x39
+00470cc0	100.0	15	1	/O2 /Gy /EHsc	sister of 00470a90 with flag at +0x15
+00471cf0	100.0	15	1	/O2 /Gy /EHsc	x87 double return; int64 local by address; double member at +0x170
+00482980	100.0	12	1	/O2 /Gy /EHsc	stride-0x10 twin of 00446850
+00439c20	53.5	61	7	/O2 /Gy /EHsc	byte local read as dword via union gives the push pattern; original keeps p3 in ecx/edx/eax, interleaved pushes differ
+00419d60	100.0	0	0	-	already matched
+00425e00	100.0	0	0	-	already matched
+00427ba0	100.0	0	0	-	already matched
+0042a8e0	100.0	0	0	-	already matched
+00ba7f58	100.0	0	0	-	already matched

@@ -1,4 +1,4 @@
-// STATUS: 93.5% the 3 missing bytes are the final ret 4 (check.py stops at 43 bytes: src/Shadowrun_exe_functions.tsv has a bogus Stub_NoOpB entry at 0x00640061); the code bytes all match
+// STATUS: MATCH
 // Message_ForwardVf01_Route
 struct Msg {
   int pad_0;

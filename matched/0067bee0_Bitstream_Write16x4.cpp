@@ -1,0 +1,17 @@
+// STATUS: MATCH
+struct BitReader
+{
+    void Read16(int v);
+    void Read16x4(int v);
+};
+
+// FUNCTION: 0067bee0
+void BitReader::Read16x4(int v)
+{
+    int n = 4;
+    do {
+        n = n - 1;
+        Read16(v);
+        v = v + 2;
+    } while (n != 0);
+}

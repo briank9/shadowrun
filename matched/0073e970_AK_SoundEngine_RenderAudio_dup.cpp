@@ -1,0 +1,7 @@
+// STATUS: MATCH
+struct Target { void Run(); };
+extern Target* g_stub_target;
+// FUNCTION: 0073e970
+void Stub_NoOp() {
+    g_stub_target->Run();
+}

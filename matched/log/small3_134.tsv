@@ -1,0 +1,20 @@
+00804220	77.3	89	10	default	int return; original sums in edx while ours reuses eax; 8 source shapes tried
+008461e0	100.0	40	1	/O2 /Gy /EHsc	loop copying 16-byte struct (x87 fld/fstp double)
+00865da0	100.0	40	1	default	ternary pointer then two loads, byte store
+009086a0	100.0	15	1	/O2 /Gy /EHsc	four float copies via x87 fld/fstp, thiscall
+00936f30	100.0	20	1	default	guarded call chain, thiscall members on field at +0xec
+00985460	100.0	25	1	default	bool member: flag, dllimport string operator=, ushort store
+00986000	69.0	40	6	default	stdcall 2-arg callee; hoists shared v14 push above the branch, orig loads per branch
+00ad1250	23.8	60	3	default	max via branch: ours emits cmovg, original jle branch; not fixed
+00ae9460	52.4	60	3	default	store + cdecl call with zeroed local array; reg order and add esp differ
+00b49260	100.0	30	1	default	returns this; zeroed fields, sentinel store, member call on sub-object
+00b57340	100.0	40	1	default	member call then virtual slot 0x58 on embedded subobject (float,int)
+00b70a00	100.0	40	2	default	thiscall member on pointer field, stores, stdcall LeaveCriticalSection import
+00b76736	100.0	40	1	/O1 /Oy- /Gy	ebp frame stdcall 3 args; address taken local; /Oy- needed
+00b807de	100.0	45	2	/O1 /Oy- /Gy	ebp frame stdcall; result variable keeps r in eax on the null path
+00b80f6b	100.0	30	1	/O1 /Gy	stdcall lookup then thiscall member on returned pointer; error code on null
+00b81e77	100.0	25	1	/O1 /Gy	stdcall lookup, null -> error code, member call on result then stdcall free
+00b86c54	19.0	60	4	/O1 /Oy- /Gy	7 stdcall args forwarded to 6-arg callee; test-on-ecx shape not reproduced
+00b92308	100.0	25	1	/O1 /Gy	thiscall, conditional member call on flag bit, two int copies to out
+00b9b0f0	100.0	60	2	default	polymorphic base-at-4 split: base ctor sets +4/+8, derived sets vptr then zeroes; placement new returns this
+00ba0d0b	48.8	40	2	default	lock address kept in esi across calls in original; ours pushes the symbol twice

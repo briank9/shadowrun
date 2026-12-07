@@ -1,0 +1,20 @@
+004ba680	100.0	17	1	default	Array_DestroyElements MATCH (first try, existing draft rewritten)
+0048f710	100.0	0	0	-	already matched
+0048f740	100.0	0	0	-	already matched
+004921d0	100.0	0	0	-	already matched
+004a2d30	100.0	0	0	-	already matched
+004a3df0	100.0	0	0	-	already matched
+004a3e20	100.0	0	0	-	already matched
+004c5bf0	100.0	20	1	default	Vector24_Destroy MATCH (same shape as 004ba680, stride 0x18)
+004d30d0	100.0	60	2	default	TriggeredThread ctor_dtor MATCH (vtable stores via extern char g_vftable_*, base dtor tail jmp)
+004d3100	100.0	40	2	default	Obj_ReleaseChildAndFree MATCH (virtual Release is thiscall: no __stdcall; local child ptr)
+004eaed0	100.0	40	2	default	Pos_EqualsAt48 MATCH (&&-form returns 1/0)
+005183e0	100.0	40	1	default	w_InterlockedIncrement MATCH (volatile zero local = dead push ecx slot)
+0051c080	62.8	150	5	default	Copy_PairRange partial: ecx/eax register swap (first in eax); 3 loop shapes tried
+0051c320	100.0	60	2	default	Pair_CopyArray MATCH (count > 0 gives ja/jbe)
+005281c0	100.0	60	2	default	Adept::ScalarSite::SetClampedValue MATCH (float clamp as if/else-if; double promotion came from 1.0f < v)
+00529d80	100.0	120	4	default	Adept::Entity::vf07 MATCH ((flags>>3)&1 folds to test 8 unless narrowed to unsigned char b; stdcall-looking push+call is a thiscall virtual notify)
+0052a010	100.0	60	1	default	Adept::Entity::vf38 MATCH (vtable slots via macro dummies: Check slot 24, Notify slot 43)
+00534580	100.0	40	1	default	Tree_InitSentinel MATCH (returns this; BuyNode extern cdecl)
+00538980	100.0	40	1	default	DirectX::DynamicVB::ctor_dtor MATCH (base ctor_dtor 4 args, returns this)
+00553eb0	100.0	60	2	default	Obj_UpdateFlagFromCheck MATCH (if (c != 0) true-branch first gives je layout)

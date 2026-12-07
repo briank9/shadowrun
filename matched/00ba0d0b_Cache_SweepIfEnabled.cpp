@@ -1,3 +1,4 @@
+// STATUS: 48.8% original keeps the lock address in esi (mov esi,imm; push esi twice); ours rematerialises the global address as a push each time
 // FUNCTION: 00ba0d0b
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
@@ -14,8 +15,9 @@ extern SweepCache* g_SweepCache;
 void Cache_SweepIfEnabled()
 {
     if (g_SweepEnabled != 0) {
-        EnterCriticalSection(g_SweepLock);
+        void* cs = g_SweepLock;
+        EnterCriticalSection(cs);
         g_SweepCache->Cache_SweepExpiredEntries();
-        LeaveCriticalSection(g_SweepLock);
+        LeaveCriticalSection(cs);
     }
 }
