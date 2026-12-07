@@ -1,0 +1,3 @@
+008fb580	100.0	43	2	default	base call + handle copy; vcall arg into local first
+00975060	100.0	19	1	default	operator= returning *this, float fields fld/fstp, member operator=
+009858c0	100.0	31	1	default	recvfrom wrapper (XLIVE ord 20), copied from sister 00985830 sendto

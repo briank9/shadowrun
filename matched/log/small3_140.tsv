@@ -1,0 +1,20 @@
+00b8aaa2	53.2	20	4	default	Validate: two stdcall callees, pushes [esi+8]/[esi] straight from memory and returns 1 as xor+inc; ours reloads into eax/ecx
+00b8d04e	41.2	25	4	/O2 /Gy /EHsc	x87 compare: original fld const; fcomp [mem] (one pop); ours fld/fld/fcompp
+00b8d864	100.0	30	4	/O1 /Oy- /GS- /Gy /EHsc	stdcall wrapper, ebp frame, int buf[16]; second callee takes (c, buf)
+00ba0d8b	31.8	15	2	default	EnterCriticalSection import; original keeps lock address in esi across calls, ours pushes the immediate twice and tail-jumps Leave
+00ba1776	100.0	15	2	/O1 /Gy	thiscall init returning this; vtable via extern char array, and [x],0 form
+00ba3d8d	44.0	25	3	default	virtual call through [edx+8] with outer this pushed as first arg; ours goes through eax (mov eax,[edx+8]; call eax)
+00ba7de6	100.0	15	2	/O1 /Gy	linear search over pointer table, count at +0x44
+00bab0a4	100.0	15	1	/O1 /Oy- /Gy	stdcall forwarder, 9 args, virtual slot 0x5c via function pointer cast
+00bb2f67	100.0	15	2	/O1 /Gy	stdcall Copy_ReverseQuad
+00bc1d20	100.0	15	1	/O2 /Gy /EHsc	returns this; CreateDefaultNode is a thiscall member (ecx untouched)
+00bc4a10	100.0	15	1	/O2 /Gy /EHsc	x87 six-float copy returning this
+00409310	100.0	15	1	/O2 /Gy /EHsc	thiscall vf09; last call is a tail jmp to a no-arg function
+00417b40	100.0	15	1	default	refcount release at +0x78 (RefBuf template)
+00417d70	100.0	15	1	default	refcount release at +0x5c (RefBuf template)
+00432620	100.0	20	4	/O2 /Gy /EHsc	byte param copied via volatile local so it is passed by address
+0043d870	100.0	15	1	/O2 /Gy /EHsc	indexed table read, stride 0x418
+00bac1d1	100.0	0	0	already matched	already matched
+00baf0e7	100.0	0	0	already matched	already matched
+00415550	100.0	0	0	already matched	already matched
+00429d20	100.0	0	0	already matched	already matched

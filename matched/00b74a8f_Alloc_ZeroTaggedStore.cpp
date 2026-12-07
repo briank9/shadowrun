@@ -1,16 +1,48 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
-// STATUS: 23.5% register inputs (this in eax, dst in ebx, size in edi for w_memset) not reproduced; stand-in callee
-// FUNCTION: 00b74a8f
-struct TagObj {
-    void InitTag14WithParam(int tag);
+extern "C" void* __cdecl memset(void*, int, unsigned int);
+#pragma intrinsic(memset)
+
+struct XUIMessage {
+    unsigned cbSize;
+    unsigned dwMessage;
+    unsigned dwFlags;
+    unsigned cbData;
+    void* pvData;
+    __declspec(noinline) void Init(unsigned id);
 };
 
-void __cdecl w_memset_regs();   // stand-in: real callee uses eax=dst, edi=size
-
-void __stdcall Alloc_ZeroTaggedStore(unsigned* out, unsigned v)
+__declspec(noinline) void XUIMessage::Init(unsigned id)
 {
-    TagObj* self = 0;
-    self->InitTag14WithParam(0x12);
-    w_memset_regs();
-    *out = v;
+    memset(this, 0, sizeof(*this));
+    cbSize = sizeof(*this);
+    dwMessage = id;
+}
+static __declspec(noinline) void _XuiMessageExtra(XUIMessage* pMsg, void* pData, unsigned cbData)
+{
+    pMsg->pvData = pData;
+    memset(pData, 0, cbData);
+    pMsg->cbData = cbData;
+}
+
+struct XUIData {
+    int f0;
+};
+
+// FUNCTION: 00b74a8f
+static __declspec(noinline) void __stdcall Init_ZeroedOneFieldStruct(XUIMessage* pMsg, XUIData* pData, int a0)
+{
+    pMsg->Init(0x12);
+    _XuiMessageExtra(pMsg, pData, sizeof(*pData));
+    pData->f0 = a0;
+}
+
+int __stdcall Resource_InvokeChainForHandle(int h, XUIMessage* m);
+
+int __stdcall Caller(int hObj)
+{
+    XUIMessage msg;
+    XUIData d;
+    Init_ZeroedOneFieldStruct(&msg, &d, (int)hObj);
+    return Resource_InvokeChainForHandle(hObj, &msg);
 }

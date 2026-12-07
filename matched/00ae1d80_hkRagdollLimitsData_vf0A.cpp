@@ -1,0 +1,17 @@
+// STATUS: MATCH
+// hkWheelConstraintData::vf0A: getConstraintInfo(info) -> hkConstraintData::getConstraintInfoUtil(atoms, sizeof atoms, info).
+struct ConstraintInfo;
+struct Atoms { char data[0xac]; };
+struct hkConstraintData {
+  static void getConstraintInfoUtil(const void* atoms, int sizeOfAllAtoms, ConstraintInfo& info);
+};
+struct hkWheelConstraintData {
+  virtual void getConstraintInfo(ConstraintInfo& info) const;
+  int pad_4[3];
+  Atoms m_atoms;                                       // +0x10
+};
+
+// FUNCTION: 00ae1d80
+void hkWheelConstraintData::getConstraintInfo(ConstraintInfo& info) const {
+  hkConstraintData::getConstraintInfoUtil(&m_atoms, sizeof(m_atoms), info);
+}

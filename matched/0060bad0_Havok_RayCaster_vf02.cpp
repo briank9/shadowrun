@@ -1,0 +1,14 @@
+// STATUS: MATCH
+// Returns true when the dword at +0xb0 is nonzero (xor eax,eax; cmp [ecx+0xb0], eax; setne al).
+// FUNCTION: 0060bad0
+namespace Netlib {
+struct VoiceDataPipe {
+  char pad_0[0xb0];
+  int field_0c;
+  bool vf02();
+};
+}
+
+bool Netlib::VoiceDataPipe::vf02() {
+  return field_0c != 0;
+}

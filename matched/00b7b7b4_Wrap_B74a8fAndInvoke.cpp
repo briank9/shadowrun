@@ -1,15 +1,48 @@
-// STATUS: 31.6% frame and tail call right; callee 0xb74a8f takes out in eax with the value pushed and cleans up itself (stdcall-like), not reproduced
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
-struct Buf20 { int v[5]; };
-void __stdcall Resource_InvokeChainForHandle(int h, Buf20* b);
-static __declspec(noinline) void Fill_B74a8f(Buf20* out, int v)
+extern "C" void* __cdecl memset(void*, int, unsigned int);
+#pragma intrinsic(memset)
+
+struct XUIMessage {
+    unsigned cbSize;
+    unsigned dwMessage;
+    unsigned dwFlags;
+    unsigned cbData;
+    void* pvData;
+    __declspec(noinline) void Init(unsigned id);
+};
+
+__declspec(noinline) void XUIMessage::Init(unsigned id)
 {
-  out->v[0] = v;
+    memset(this, 0, sizeof(*this));
+    cbSize = sizeof(*this);
+    dwMessage = id;
 }
-// FUNCTION: 00b7b7b4 ?Wrap_B74a8fAndInvoke@@YGXHH@Z
-void __stdcall Wrap_B74a8fAndInvoke(int param_1, int param_2)
+static __declspec(noinline) void _XuiMessageExtra(XUIMessage* pMsg, void* pData, unsigned cbData)
 {
-  Buf20 local;
-  Fill_B74a8f(&local, param_2);
-  Resource_InvokeChainForHandle(param_1, &local);
+    pMsg->pvData = pData;
+    memset(pData, 0, cbData);
+    pMsg->cbData = cbData;
+}
+
+struct XUIData {
+    int f0;
+};
+
+static __declspec(noinline) void __stdcall Init_ZeroedOneFieldStruct(XUIMessage* pMsg, XUIData* pData, int a0)
+{
+    pMsg->Init(0x12);
+    _XuiMessageExtra(pMsg, pData, sizeof(*pData));
+    pData->f0 = a0;
+}
+
+int __stdcall Resource_InvokeChainForHandle(int h, XUIMessage* m);
+
+// FUNCTION: 00b7b7b4
+int __stdcall Resource_InvokeChainInitOneField(int hObj, int a0)
+{
+    XUIMessage msg;
+    XUIData d;
+    Init_ZeroedOneFieldStruct(&msg, &d, a0);
+    return Resource_InvokeChainForHandle(hObj, &msg);
 }

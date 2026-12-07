@@ -1,14 +1,17 @@
-// STATUS: 29.6% register order of the arg loads differs (original loads a into edx first, ours pushes via eax)
-// Thiscall wrapper (2 stack args, ret 8): calls the cdecl ReleaseRefArrayRange(a, b, this, b) with the
-// wrapper's own this pointer as the third argument; the caller cleans 16 bytes.
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
-struct RefArrayOwner {
-  void ReleaseRefArrayRange(int a, int b);
+// STATUS: MATCH
+// Wrap_ReleaseRefArrayRange: VS2005 vector::_Destroy(first, last) -> _Destroy_range(first, last, alval, _Ptr_cat).
+struct Ty;
+struct _Nonscalar_ptr_iterator_tag {};
+struct Alloc {};
+void _Destroy_range(Ty* first, Ty* last, Alloc& al, _Nonscalar_ptr_iterator_tag);
+inline _Nonscalar_ptr_iterator_tag _Ptr_cat(Ty*, Ty*) { _Nonscalar_ptr_iterator_tag c; return c; }
+
+struct Vec {
+  Alloc alval;
+  void _Destroy(Ty* _First, Ty* _Last);
 };
 
-void ReleaseRefArrayRange(int a, int b, RefArrayOwner* self, int c);
-
 // FUNCTION: 004224a0
-void RefArrayOwner::ReleaseRefArrayRange(int a, int b) {
-  ::ReleaseRefArrayRange(a, b, this, b);
+void Vec::_Destroy(Ty* _First, Ty* _Last) {
+  _Destroy_range(_First, _Last, alval, _Ptr_cat(_First, _Last));
 }

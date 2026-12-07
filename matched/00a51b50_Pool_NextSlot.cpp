@@ -1,0 +1,17 @@
+// STATUS: MATCH
+// Pool_NextSlot: hkArray<16-byte T>::expandOne: grow when full, return &m_data[m_size++].
+struct hkArrayUtil { static void _reserveMore(void* array, int elemSize); };
+struct T16 { int v[4]; };
+struct hkArray {
+  T16* m_data;
+  int m_size;
+  int m_capacityAndFlags;
+  int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
+  T16& expandOne();
+};
+
+// FUNCTION: 00a51b50
+T16& hkArray::expandOne() {
+  if (m_size == getCapacity()) hkArrayUtil::_reserveMore(this, sizeof(T16));
+  return m_data[m_size++];
+}

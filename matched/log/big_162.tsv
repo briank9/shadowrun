@@ -1,0 +1,3 @@
+00861760	100.0	40	2	default	one __int64 local reused (low dword written first) gives the shared 8-byte slot; x87 double math from st0-returning callee
+0086ec10	100.0	30	2	/O2 /Gy /EHsc /arch:SSE2 /MD	TreeOfLife dtor: free each ptr in real std::list<void*> (end() cached in a local), list dtor inline, base 0x87e530
+008fb0a0	100.0	19	1	default	dtor: vf7 loop over array member, member inline dtor frees buffer (state 1), base 0x46dee0

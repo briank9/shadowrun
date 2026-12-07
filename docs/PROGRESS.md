@@ -1,27 +1,27 @@
 # Matching progress
 
-_Updated 2026-12-06 22:53 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-06 23:35 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 7,994 | 25,922 | `██████░░░░░░░░░░░░░░` 30.84% |
-| **Code bytes** | 530,652 | 5,688,002 | `██░░░░░░░░░░░░░░░░░░` 9.33% |
-| Close (90-99.9%) | 27 | | |
+| **Functions** | 11,250 | 25,922 | `█████████░░░░░░░░░░░` 43.40% |
+| **Code bytes** | 718,626 | 5,688,002 | `███░░░░░░░░░░░░░░░░░` 12.63% |
+| Close (90-99.9%) | 37 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **840 functions/hour** (at this pace the remaining 17,928 would take ~1 days).
+Recent pace: **1,198 functions/hour** (at this pace the remaining 14,672 would take ~1 days).
 
 ## By function size
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
-| 0-15 | 2,221 | 2,495 | `█████████████░░` 89.0% |
-| 16-63 | 3,801 | 8,819 | `██████░░░░░░░░░` 43.1% |
-| 64-127 | 474 | 5,335 | `█░░░░░░░░░░░░░░` 8.9% |
-| 128-511 | 1,430 | 6,925 | `███░░░░░░░░░░░░` 20.6% |
+| 0-15 | 2,407 | 2,495 | `██████████████░` 96.5% |
+| 16-63 | 6,128 | 8,819 | `██████████░░░░░` 69.5% |
+| 64-127 | 937 | 5,335 | `███░░░░░░░░░░░░` 17.6% |
+| 128-511 | 1,710 | 6,925 | `████░░░░░░░░░░░` 24.7% |
 | 512-2047 | 68 | 2,041 | `░░░░░░░░░░░░░░░` 3.3% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -29,54 +29,54 @@ Recent pace: **840 functions/hour** (at this pace the remaining 17,928 would tak
 
 | area | done | total | |
 |---|---:|---:|---|
-| `Obj` | 552 | 1,597 | `█████░░░░░░░░░░` 34.6% |
-| `std::bad_alloc` | 923 | 1,381 | `██████████░░░░░` 66.8% |
-| `Wrap` | 548 | 983 | `████████░░░░░░░` 55.7% |
-| `unnamed (FUN_...)` | 215 | 954 | `███░░░░░░░░░░░░` 22.5% |
-| `Class` | 197 | 646 | `█████░░░░░░░░░░` 30.5% |
-| `Vec` | 68 | 590 | `██░░░░░░░░░░░░░` 11.5% |
-| `List` | 127 | 506 | `████░░░░░░░░░░░` 25.1% |
-| `Global` | 157 | 455 | `█████░░░░░░░░░░` 34.5% |
-| `Tree` | 95 | 452 | `███░░░░░░░░░░░░` 21.0% |
-| `w` | 184 | 436 | `██████░░░░░░░░░` 42.2% |
-| `Array` | 66 | 373 | `███░░░░░░░░░░░░` 17.7% |
-| `Table` | 47 | 297 | `██░░░░░░░░░░░░░` 15.8% |
-| `Xui` | 71 | 295 | `████░░░░░░░░░░░` 24.1% |
+| `Obj` | 724 | 1,597 | `███████░░░░░░░░` 45.3% |
+| `std::bad_alloc` | 926 | 1,381 | `██████████░░░░░` 67.1% |
+| `Wrap` | 791 | 983 | `████████████░░░` 80.5% |
+| `unnamed (FUN_...)` | 287 | 954 | `█████░░░░░░░░░░` 30.1% |
+| `Class` | 277 | 646 | `██████░░░░░░░░░` 42.9% |
+| `Vec` | 169 | 590 | `████░░░░░░░░░░░` 28.6% |
+| `List` | 247 | 506 | `███████░░░░░░░░` 48.8% |
+| `Global` | 404 | 455 | `█████████████░░` 88.8% |
+| `Tree` | 234 | 452 | `████████░░░░░░░` 51.8% |
+| `w` | 338 | 436 | `████████████░░░` 77.5% |
+| `Array` | 164 | 373 | `███████░░░░░░░░` 44.0% |
+| `Table` | 113 | 297 | `██████░░░░░░░░░` 38.0% |
+| `Xui` | 83 | 295 | `████░░░░░░░░░░░` 28.1% |
 | `std::length_error` | 225 | 227 | `███████████████` 99.1% |
-| `Stub` | 211 | 220 | `██████████████░` 95.9% |
-| `Vector` | 48 | 215 | `███░░░░░░░░░░░░` 22.3% |
-| `Thunk` | 100 | 212 | `███████░░░░░░░░` 47.2% |
-| `Net` | 24 | 202 | `██░░░░░░░░░░░░░` 11.9% |
-| `Map` | 11 | 201 | `█░░░░░░░░░░░░░░` 5.5% |
-| `Init` | 129 | 182 | `███████████░░░░` 70.9% |
-| `Handle` | 9 | 161 | `█░░░░░░░░░░░░░░` 5.6% |
-| `sr::Biped` | 32 | 154 | `███░░░░░░░░░░░░` 20.8% |
-| `Singleton` | 34 | 150 | `███░░░░░░░░░░░░` 22.7% |
-| `Pool` | 11 | 133 | `█░░░░░░░░░░░░░░` 8.3% |
-| `Anim` | 8 | 123 | `█░░░░░░░░░░░░░░` 6.5% |
+| `Stub` | 218 | 220 | `███████████████` 99.1% |
+| `Vector` | 86 | 215 | `██████░░░░░░░░░` 40.0% |
+| `Thunk` | 172 | 212 | `████████████░░░` 81.1% |
+| `Net` | 28 | 202 | `██░░░░░░░░░░░░░` 13.9% |
+| `Map` | 68 | 201 | `█████░░░░░░░░░░` 33.8% |
+| `Init` | 137 | 182 | `███████████░░░░` 75.3% |
+| `Handle` | 71 | 161 | `███████░░░░░░░░` 44.1% |
+| `sr::Biped` | 43 | 154 | `████░░░░░░░░░░░` 27.9% |
+| `Singleton` | 101 | 150 | `██████████░░░░░` 67.3% |
+| `Pool` | 12 | 133 | `█░░░░░░░░░░░░░░` 9.0% |
+| `Anim` | 9 | 123 | `█░░░░░░░░░░░░░░` 7.3% |
 
 ## Who is working on what
 
 | who | claimed batches |
 |---|---|
-| briank9 | 257: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
+| briank9 | 278: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
-| [00642cd0](../matched/00642cd0_Netlib_AbstractMessageClass_ctor_dtor.cpp) | `Netlib::AbstractMessageClass::ctor_dtor` | 131 |
-| [00410ae0](../matched/00410ae0_List_ClearNodes.cpp) | `List_ClearNodes` | 57 |
-| [00640040](../matched/00640040_Message_ForwardVf01_Route.cpp) | `Message_ForwardVf01_Route` | 46 |
-| [006104f0](../matched/006104f0_FUN_006104f0.cpp) | `FUN_006104f0` | 29 |
-| [0060e590](../matched/0060e590_Thunk_Sync_ResetEventAndEnter.cpp) | `Thunk_Sync_ResetEventAndEnter` | 24 |
-| [0060e0d0](../matched/0060e0d0_Wrap_TailPoolReleaseNodes.cpp) | `Wrap_TailPoolReleaseNodes` | 12 |
-| [006094c0](../matched/006094c0_Obj_FreeWithDecodedHook.cpp) | `Obj_FreeWithDecodedHook` | 38 |
-| [00609cd0](../matched/00609cd0_CustomMemory_vf07.cpp) | `CustomMemory::vf07` | 21 |
-| [006083f0](../matched/006083f0_Call3_00608e90.cpp) | `Call3_00608e90` | 38 |
-| [0067fec0](../matched/0067fec0_List_InitSentinelFlagged.cpp) | `List_InitSentinelFlagged` | 43 |
-| [006083a0](../matched/006083a0_Wrap_Forward_006083a0.cpp) | `Wrap_Forward_006083a0` | 30 |
-| [00607820](../matched/00607820_gaia_AIMap_GridPath_vf00.cpp) | `gaia::AIMap_GridPath::vf00` | 33 |
-| [006076f0](../matched/006076f0_gaia_AIMap_GridPath_ctor_dtor.cpp) | `gaia::AIMap_GridPath::ctor_dtor` | 129 |
-| [00607200](../matched/00607200_gaia_AIMap_GridPath_vf03.cpp) | `gaia::AIMap_GridPath::vf03` | 28 |
-| [00606a40](../matched/00606a40_gaia_AIMap_FlyPath_vf00.cpp) | `gaia::AIMap_FlyPath::vf00` | 33 |
+| [00590e30](../matched/00590e30_gaia_gaiaGameType_vf7A.cpp) | `gaia::gaiaGameType::vf7A` | 11 |
+| [00b76514](../matched/00b76514_Obj_ReleaseTwoIfFlag.cpp) | `Obj_ReleaseTwoIfFlag` | 30 |
+| [008da490](../matched/008da490_VTV_vf62.cpp) | `sr::VTV::vf62` | 15 |
+| [00670be0](../matched/00670be0_Obj_InitNegInfSentinels.cpp) | `Obj_InitNegInfSentinels` | 24 |
+| [005d4110](../matched/005d4110_Obj_ClearField0xB0.cpp) | `Obj_ClearField0xB0` | 11 |
+| [005d4100](../matched/005d4100_SetStateB0Three.cpp) | `SetStateB0Three` | 11 |
+| [005d1a80](../matched/005d1a80_FUN_005d1a80.cpp) | `FUN_005d1a80` | 11 |
+| [005c6500](../matched/005c6500_Obj_IncCounter0xB0.cpp) | `Obj_IncCounter0xB0` | 8 |
+| [005c64b0](../matched/005c64b0_gaia_Platoon_vf4E.cpp) | `gaia::Platoon::vf4E` | 8 |
+| [005bdae0](../matched/005bdae0_gaia_MoverAI_vf7A.cpp) | `gaia::MoverAI::vf7A` | 11 |
+| [0059b1c0](../matched/0059b1c0_Thunk_AIMapPosInfoDtor.cpp) | `Thunk_AIMapPosInfoDtor` | 11 |
+| [00590e20](../matched/00590e20_gaia_gaiaGameType_vf78.cpp) | `gaia::gaiaGameType::vf78` | 11 |
+| [00ba4894](../matched/00ba4894_Wrap_NullCheckSetSource.cpp) | `Wrap_NullCheckSetSource` | 27 |
+| [008674e0](../matched/008674e0_Wrap_InitListForward2.cpp) | `Wrap_InitListForward2` | 40 |
+| [008674b0](../matched/008674b0_Obj_InitListForward.cpp) | `Obj_InitListForward` | 40 |

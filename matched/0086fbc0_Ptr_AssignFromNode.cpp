@@ -1,0 +1,16 @@
+// STATUS: MATCH
+// Assign_FromOptionalField4: operator=-style assign of (p ? p->value : 0); returns *this.
+struct Src { int pad_0; int value; };
+struct Ref {
+  int v;
+  Ref& Assign(Src* p);
+};
+
+// FUNCTION: 0086fbc0
+Ref& Ref::Assign(Src* p) {
+  if (p)
+    v = p->value;
+  else
+    v = 0;
+  return *this;
+}

@@ -1,0 +1,20 @@
+0043d8a0	100.0	22	1	default	thiscall member, table entry set (ret 8)
+00469000	100.0	9	1	default	StrObj::StripExtension returns this; wcsrchr IAT, stdcall COW helper
+0046f060	100.0	2	1	default	Str field release at +0x10 (InterlockedDecrement + free)
+0046f0f0	100.0	2	1	default	same template, +0x20
+0046f1c0	100.0	2	1	default	same template, +0x30
+0046f560	100.0	2	1	default	same template, +0x0c
+00472220	100.0	3	1	default	stdcall w_strnlen; virtual slot 7 Set(s,n+1)
+004735c0	100.0	2	1	default	global LogObj*: FlushBuffers (thiscall), Release(1) slot 0, null store
+00488a10	86.4	90	9	default	swscanf_s IAT; return (r==1) as sub/neg/sbb; ecx/eax register order still differs
+004a2040	100.0	3	1	default	loop over items_08 calling virtual slot 11 (thiscall virtual, ret 4)
+004a4b70	47.7	60	6	/O2 /Oy- /Gy	deleting dtor: DtorBody member, free if flags&1; volatile this local gives frame
+004a9050	100.0	2	1	/O2 /Gy /EHsc	x87 vector length: sqrtf(x*x+y*y+z*z) thiscall float
+00488b10	100.0	2	1	default	bool cdecl (WStrBuf*, __int64): Reserve(0x42) member, _i64tow_s IAT
+0048aab0	100.0	4	3	default	thiscall CAS loop; volatile reload of *out forces store then reload; comparand in own local
+0048b410	36.4	2	3	default	cdecl wrapper of CreateFileW (7 args); arg load order differs
+0048c080	100.0	1	1	default	StrHolder release at +4
+004b48e0	100.0	3	2	default	stdcall (no ecx use); count>0 early return; int3 via __debugbreak
+004bce40	100.0	2	1	default	thiscall int: inner(+0x1c)->Op, release slot 0 if zero and this
+004ca260	100.0	2	1	default	thiscall void: counter at +0x1c, tail jmp virtual slot 1 on global
+004ca2c0	100.0	3	4	default	thiscall ClearBits: CAS loop, complement of mask inline in the exchange value

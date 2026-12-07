@@ -1,0 +1,20 @@
+008ea3a0	86.0	240	5	default	member Fields struct: vptr before zero xor not reproduced
+008ef310	100.0	60	1	default	bool loop over data[0x2c]/count[0x30]
+00915190	100.0	60	2	default	local copy of dst before loop
+00915c85	0.0	0	0	default	Catch_All funclet skipped
+00924fa0	100.0	40	1	default	same shape as 00915190 (0x30 stride)
+00925030	100.0	40	1	default	same shape, 0x38 stride
+00947160	100.0	120	1	default	ctor returns this automatically; base ctor out of line
+0097d860	100.0	120	3	default	array element at 0x2c0 stride 0x20, compare with != first
+00989350	0.0	20	0	default	CRT __alloca_probe: naked asm with xchg esp, needs inline asm; skipped
+0098af20	9.3	200	5	default	rep stosd/stosb inline not reproduced: memset intrinsic tail-jumps; loops become memset calls
+00a49e60	100.0	60	1	default	TLS get/release/set with virtual slot 4
+00a512b0	100.0	120	3	default	local nothrow ctor/dtor (no EH frame); int pad avoids /GS
+00a5bbd0	100.0	5	0	default	already matched
+00a63510	100.0	60	2	default	shift by int without masking (cl masks shl itself)
+00a8a380	100.0	90	2	default	same as NextSlot with stride 8; pointer computed before count++
+00ab3590	100.0	60	1	default	embedded object at +0xa0, virtual slot 13 (0x34)
+00af4c50	100.0	60	1	default	cdecl 3 args, null-guarded init then alloc
+00b46ad0	100.0	60	1	default	thiscall member of arg object, cdecl 3-arg grow call
+00b88757	100.0	0	0	default	already matched
+00b8a587	25.5	240	4	/O1 /Oy- /Gy	leave epilogue matched with /O1 /Oy- /Gy; local zero-store order still differs

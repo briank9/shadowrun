@@ -1,13 +1,11 @@
-// STATUS: 80.0% loads the field into eax and the pointer into ecx; original uses ecx for the field and eax for the pointer
-namespace gaia {
+// STATUS: MATCH
+// gaia::MoverAI::vf97: return the handle at +0x22c (non-POD 4-byte handle: returned through the hidden pointer).
+struct Handle { int v; Handle(const Handle& o) : v(o.v) {} };
 struct MoverAI {
-    char pad_0[0x22c];
-    int field_22C;
-    void vf97(int *out);
+  char pad_0[0x22c];
+  Handle m_target;                                     // +0x22c
+  Handle GetTarget() const;
 };
-}
 
 // FUNCTION: 005c4660
-void gaia::MoverAI::vf97(int *out) {
-    *out = field_22C;
-}
+Handle MoverAI::GetTarget() const { return m_target; }

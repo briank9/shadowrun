@@ -1,0 +1,11 @@
+// STATUS: MATCH
+void Serialize_WriteHeaderPair(int value, void* obj);
+
+struct WorldModel {
+  void vf10(int param_2);
+};
+
+// FUNCTION: 007ea4b0
+void WorldModel::vf10(int param_2) {
+  Serialize_WriteHeaderPair(param_2, this);
+}

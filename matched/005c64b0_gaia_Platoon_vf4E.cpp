@@ -1,13 +1,8 @@
-// STATUS: 0.0% first try
-namespace gaia {
-struct Platoon {
-  char pad_4[0xa9];
-  bool field_ad;
-  virtual void vf4E();
-};
+// STATUS: MATCH
+// Adept::GameTypeRounds::vf56: clears the flag byte at +0xad
+namespace Adept {
+struct GameTypeRounds { char pad_0[0xad]; bool flag_c4; void vf56(); void vf5B(); void vf5E(); };
 }
+
 // FUNCTION: 005c64b0
-void gaia::Platoon::vf4E()
-{
-  field_ad = false;
-}
+void Adept::GameTypeRounds::vf56() { flag_c4 = false; }

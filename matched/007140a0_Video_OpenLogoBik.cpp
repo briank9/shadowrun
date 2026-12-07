@@ -1,0 +1,23 @@
+// STATUS: MATCH
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+void __stdcall Mem_FreeOrRelease(void*, void*) throw();
+extern void* g_StringHeap;
+
+struct String {
+  char* p;
+  String(const char* s);
+  ~String() {
+    if (p != 0) {
+      if (InterlockedDecrement((long*)p - 1) == 0)
+        Mem_FreeOrRelease((long*)p - 1, g_StringHeap);
+    }
+  }
+};
+
+void Init_ConfigureSession(const String& name, int a, int b, int c, int d);
+
+// FUNCTION: 007140a0
+void Credits_PlayMovie(int a) {
+  String s("credits.bik");
+  Init_ConfigureSession(s, a, 1, 0x258, 0);
+}

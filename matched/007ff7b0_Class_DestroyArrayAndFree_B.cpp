@@ -1,0 +1,20 @@
+// STATUS: MATCH
+void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
+extern void* g_011e86d8;
+void __stdcall VecArray_DeleteArray(void* p, unsigned elemSize, unsigned count, void (*dtor)(void*));
+void VecArray12Elem_Dtor(void* p);
+
+struct VecArray12 {
+    void* data;
+    void Destroy();
+};
+
+// FUNCTION: 007ff7b0
+void VecArray12::Destroy() {
+    void* p = data;
+    if (p != 0) {
+        unsigned cnt = ((unsigned*)p)[-1];
+        VecArray_DeleteArray(p, 0xc, cnt, VecArray12Elem_Dtor);
+        Mem_FreeOrRelease((char*)p - 4, g_011e86d8);
+    }
+}

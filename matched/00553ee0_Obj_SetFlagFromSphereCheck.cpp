@@ -1,0 +1,20 @@
+// STATUS: MATCH
+extern "C" char __stdcall Obj_AnyEntryValid(int p);
+
+struct FlagObj {
+    char pad_0[0x20];
+    int flag;
+    bool UpdateFlagFromCheck(int p);
+};
+
+// FUNCTION: 00553ee0
+bool FlagObj::UpdateFlagFromCheck(int p)
+{
+    char c = Obj_AnyEntryValid(p);
+    if (c != 0) {
+        flag = -1;
+        return true;
+    }
+    flag = 0;
+    return false;
+}

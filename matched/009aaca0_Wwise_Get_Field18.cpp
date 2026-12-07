@@ -1,0 +1,11 @@
+// STATUS: MATCH
+struct Get {
+  char pad_0[0x18];
+  int field_18;
+  int FieldOffset18();
+};
+
+// FUNCTION: 009aaca0
+int Get::FieldOffset18() {
+  return field_18;
+}

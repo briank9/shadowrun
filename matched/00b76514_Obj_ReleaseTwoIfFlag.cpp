@@ -1,17 +1,21 @@
-// STATUS: 38.7% original pushes [esi+4] straight from memory (ours loads it into eax first)
-// Obj_ReleaseTwoIfFlag: SafeFree_Object(field +4); if (flags & 1) SafeFree_Object((int)this); returns this
-void __stdcall SafeFree_Object(int p);
-struct Obj {
-  char pad_0[4];
-  int field4;
-  Obj* ReleaseTwoIfFlag(unsigned char flags);
+// STATUS: MATCH
+// FLAGS: /O1 /Gy
+// Obj_ReleaseTwoIfFlag: scalar deleting destructor: the dtor releases the member at +4; operator delete releases
+// this through the same stdcall release.
+void __stdcall Release(void* p);
+struct __declspec(novtable) Obj {
+  static void operator delete(void* p) { Release(p); }
+  static void* operator new(unsigned int, void* p) { return p; }
+  static void operator delete(void*, void*) {}
+  Obj() {}
+  __declspec(noinline) void* ScalarDelete(unsigned int flags) {
+    this->Obj::~Obj();
+    if (flags & 1) operator delete(this);
+    return this;
+  }
+  virtual ~Obj() { Release(m_p); }
+  void* m_p;                                           // +0x04
 };
 
-// FUNCTION: 00b76514
-Obj* Obj::ReleaseTwoIfFlag(unsigned char flags) {
-  SafeFree_Object(field4);
-  if ((flags & 1) != 0) {
-    SafeFree_Object((int)this);
-  }
-  return this;
-}
+// FUNCTION: 00b76514 ?ScalarDelete@Obj@@QAEPAXI@Z
+void* f(Obj* o, unsigned int fl) { return o->ScalarDelete(fl); }

@@ -1,0 +1,15 @@
+// STATUS: MATCH
+// Adept::Application::vf33: calls a zero-returning stub with a constant data address, breaks into the debugger if it is nonzero.
+// FUNCTION: 00946b90
+struct Application {
+  void __cdecl vf33();
+};
+
+extern char g_f1e960;
+int __cdecl Stub_ReturnZero_004811e0(void*);
+
+void Application::vf33() {
+  if (Stub_ReturnZero_004811e0(&g_f1e960) != 0) {
+    __debugbreak();
+  }
+}

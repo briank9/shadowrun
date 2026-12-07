@@ -1,11 +1,10 @@
-// STATUS: 0% not tried yet
-struct Obj_b0 {
+// STATUS: MATCH
+struct GameTypeRounds_Obj {
     char pad_0[0xb0];
-    int fb0;
-    void SetStateB0Three(void);
-    void Obj_ClearField0xB0(void);
+    int field_a8;
+    void vf27(void);
 };
-// FUNCTION: 0x005d4110
-void Obj_b0::Obj_ClearField0xB0(void) {
-    fb0 = 0;
+// FUNCTION: 005d4110
+void GameTypeRounds_Obj::vf27(void) {
+    field_a8 = 0;
 }

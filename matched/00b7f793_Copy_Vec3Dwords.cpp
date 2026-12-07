@@ -1,11 +1,11 @@
-// STATUS: 44.4% struct copy gives 3 movsd but original loads this into eax/edi first (order not reproduced)
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
-struct Vec3Dwords { unsigned int v[3]; };
-struct Copy_Vec3Dwords_Obj {
-    void Copy_Vec3Dwords(unsigned int* param_1);
+// Copy_Vec3Dwords: copy constructor of a 12-byte POD wrapper.
+struct D { int v[3]; };
+struct V {
+  D d;
+  V(const V& o);
 };
+
 // FUNCTION: 00b7f793
-void Copy_Vec3Dwords_Obj::Copy_Vec3Dwords(unsigned int* param_1)
-{
-    *(Vec3Dwords*)this = *(Vec3Dwords*)param_1;
-}
+V::V(const V& o) : d(o.d) {}

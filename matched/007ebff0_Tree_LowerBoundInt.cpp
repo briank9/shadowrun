@@ -1,40 +1,41 @@
-// STATUS: 23.5% best; original spills ecx (push ecx / pop ecx as a 4-byte address-taken local) not reproduced
-// Tree_LowerBoundInt: thiscall (ecx = tree), two stack args (out pointer, int* key), ret 8.
-// this->+4 is the sentinel/head node; its +4 field is the root. Nodes: left +0, right +8, key +0x10, nil flag +0x21.
-struct Node {
-  Node* left;      // +0x00
-  Node* root;      // +0x04 (used only on the head node)
-  Node* right;     // +0x08
-  char pad_c[4];
-  int key;         // +0x10
-  char pad_14[0xd];
-  char is_nil;     // +0x21
-};
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <map>
+#include <new>
 
-struct Tree {
-  char pad_0[4];
-  Node* head;      // +0x04
-  void LowerBoundInt(Node** out, int* key);
-};
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
+extern void* DAT_011e86d8;
 
+template<class T> class GameAlloc {
+public:
+  typedef T value_type; typedef T* pointer; typedef T& reference;
+  typedef const T* const_pointer; typedef const T& const_reference;
+  typedef unsigned int size_type; typedef int difference_type;
+  template<class U> struct rebind { typedef GameAlloc<U> other; };
+  GameAlloc() throw() {}
+  GameAlloc(const GameAlloc&) throw() {}
+  template<class U> GameAlloc(const GameAlloc<U>&) throw() {}
+  pointer address(reference x) const { return &x; }
+  const_pointer address(const_reference x) const { return &x; }
+  pointer allocate(size_type n) {
+    void* p = Mem_AllocWithTlsHeap(n * sizeof(T), DAT_011e86d8);
+    if (!p) throw std::bad_alloc();
+    return (pointer)p;
+  }
+  pointer allocate(size_type n, const void*) { return allocate(n); }
+  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+  void construct(pointer p, const T& v) { new ((void*)p) T(v); }
+  void destroy(pointer p) { p->~T(); }
+  size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
+};
+template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
+template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
+
+struct T { __int64 a; };
+typedef std::map<int, T, std::less<int>, GameAlloc<std::pair<const int, T> > > M;
+
+typedef M::iterator (M::*PF)(const int&);
 // FUNCTION: 007ebff0
-void Tree::LowerBoundInt(Node** out, int* key) {
-  Node* h = this->head;
-  Node* y = h;
-  Node* x = h->root;
-  if (x->is_nil == 0) {
-    do {
-      if (x->key < *key) {
-        x = x->right;
-      } else {
-        y = x;
-        x = x->left;
-      }
-    } while (x->is_nil == 0);
-  }
-  if (y == h || *key < y->key) {
-    *out = h;
-    return;
-  }
-  *out = y;
-}
+PF Use() { return &M::find; }

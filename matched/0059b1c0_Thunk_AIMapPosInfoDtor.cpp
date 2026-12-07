@@ -1,13 +1,15 @@
-// STATUS: 0% not tried yet
-struct AIMapPos_Target {
-    void Target(void);
+// STATUS: MATCH
+// FUNCTION: 0059b1c0
+struct SoundEngine {
+  void RenderAudio_dup();
 };
-struct AIMapPos_Holder {
-    char pad_0[0x178];
-    AIMapPos_Target* p178;
-    void Thunk_AIMapPosInfoDtor(void);
+
+struct Audio {
+  char pad_0[0x178];
+  SoundEngine* field_a94;
+  void Audio_RenderTick();
 };
-// FUNCTION: 0x0059b1c0
-void AIMapPos_Holder::Thunk_AIMapPosInfoDtor(void) {
-    p178->Target();
+
+void Audio::Audio_RenderTick() {
+  field_a94->RenderAudio_dup();
 }

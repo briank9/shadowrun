@@ -1,10 +1,15 @@
-// STATUS: 42.9% vtable store uses a literal address (0xf61dec); the ctor/dtor shape and the ret match, but the score stays low
-namespace TnT {
-struct IUploadManager {
-    virtual ~IUploadManager();
+// STATUS: MATCH
+extern char g_vftable_IO_Stream[];
+
+namespace IO {
+struct Stream {
+    void* vftable;
+    void ctor_dtor();
 };
 }
+
 // FUNCTION: 00985680
-TnT::IUploadManager::~IUploadManager() {
-    *(void**)this = (void*)0xf61dec;
+void IO::Stream::ctor_dtor()
+{
+    this->vftable = (void*)g_vftable_IO_Stream;
 }

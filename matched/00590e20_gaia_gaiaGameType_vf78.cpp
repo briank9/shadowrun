@@ -1,10 +1,10 @@
-// STATUS: 0% not tried yet
-struct gaiaGameType {
+// STATUS: MATCH
+struct GameTypeRounds_Obj {
     char pad_0[0x118];
-    int f118;
-    void vf78(void);
+    int field_a8;
+    void vf27(void);
 };
-// FUNCTION: 0x00590e20
-void gaiaGameType::vf78(void) {
-    f118 = 0;
+// FUNCTION: 00590e20
+void GameTypeRounds_Obj::vf27(void) {
+    field_a8 = 0;
 }

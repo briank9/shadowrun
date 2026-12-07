@@ -1,0 +1,55 @@
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <list>
+#include <new>
+#include <new>
+
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
+extern void* DAT_011e86d8;
+
+template<class T> class GameAlloc {
+public:
+  typedef T value_type; typedef T* pointer; typedef T& reference;
+  typedef const T* const_pointer; typedef const T& const_reference;
+  typedef unsigned int size_type; typedef int difference_type;
+  template<class U> struct rebind { typedef GameAlloc<U> other; };
+  GameAlloc() throw() {}
+  GameAlloc(const GameAlloc&) throw() {}
+  template<class U> GameAlloc(const GameAlloc<U>&) throw() {}
+  pointer address(reference x) const { return &x; }
+  const_pointer address(const_reference x) const { return &x; }
+  pointer allocate(size_type n) {
+    void* p = Mem_AllocWithTlsHeap(n * sizeof(T), DAT_011e86d8);
+    if (!p) throw std::bad_alloc();
+    return (pointer)p;
+  }
+  pointer allocate(size_type n, const void*) { return allocate(n); }
+  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+  void construct(pointer p, const T& v) { new ((void*)p) T(v); }
+  void destroy(pointer p) { p->~T(); }
+  size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
+};
+template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
+template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
+
+struct V { int a[1]; bool operator==(const V& o) const { return a[0]==o.a[0]; } };
+typedef std::list<V, GameAlloc<V> > L;
+
+
+typedef void (L::*PF1)(); PF1 U1() { return &L::clear; }
+void U2(L* l) { l->~L(); }
+typedef void (L::*PF2)(const V&); PF2 U3() { return &L::push_back; }
+PF2 U4() { return &L::push_front; }
+typedef L::iterator (L::*PF3)(L::iterator); PF3 U5() { return &L::erase; }
+typedef L::iterator (L::*PF4)(L::iterator, L::iterator); PF4 U6() { return &L::erase; }
+typedef L::iterator (L::*PF5)(L::iterator, const V&); PF5 U7() { return &L::insert; }
+PF1 U8() { return &L::pop_front; }
+PF1 U9() { return &L::pop_back; }
+void U10(L* d, const L& s) { new (d) L(s); }
+void U11(L& d, const L& s) { d = s; }
+typedef void (L::*PF6)(const V&); PF6 U12() { return &L::remove; }
+
+// FUNCTION: 004eceb0 ?push_front@?$list@UV@@V?$GameAlloc@UV@@@@@std@@QAEXABUV@@@Z
+void stl_anchor_0041f1b0() {}

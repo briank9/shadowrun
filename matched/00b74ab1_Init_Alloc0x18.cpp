@@ -1,15 +1,48 @@
-// STATUS: 27.6% register convention (eax=obj, ebx=out) not reproduced; the original calls A with ecx=obj and stores to [ebx]
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
-// FUNCTION: 00b74ab1
-struct Obj {
-    void A(int n);
+extern "C" void* __cdecl memset(void*, int, unsigned int);
+#pragma intrinsic(memset)
+
+struct XUIMessage {
+    unsigned cbSize;
+    unsigned dwMessage;
+    unsigned dwFlags;
+    unsigned cbData;
+    void* pvData;
+    __declspec(noinline) void Init(unsigned id);
 };
-void __stdcall B(int* p, int q);
-static void __declspec(noinline) Init_Alloc0x18(Obj* o, int* out) {
-    o->A(0x18);
-    B(out, 4);
-    *out = 0;
+
+__declspec(noinline) void XUIMessage::Init(unsigned id)
+{
+    memset(this, 0, sizeof(*this));
+    cbSize = sizeof(*this);
+    dwMessage = id;
 }
-void Caller_Alloc0x18(Obj* o, int* out) {
-    Init_Alloc0x18(o, out);
+static __declspec(noinline) void _XuiMessageExtra(XUIMessage* pMsg, void* pData, unsigned cbData)
+{
+    pMsg->pvData = pData;
+    memset(pData, 0, cbData);
+    pMsg->cbData = cbData;
+}
+
+struct XUIData {
+    int f0;
+};
+
+// FUNCTION: 00b74ab1
+static __declspec(noinline) void __stdcall Obj_ZeroInitBase0x18(XUIMessage* pMsg, XUIData* pData)
+{
+    pMsg->Init(0x18);
+    _XuiMessageExtra(pMsg, pData, sizeof(*pData));
+    pData->f0 = 0;
+}
+
+int __stdcall Resource_InvokeChainForHandle(int h, XUIMessage* m);
+
+int __stdcall Caller(int hObj)
+{
+    XUIMessage msg;
+    XUIData d;
+    Obj_ZeroInitBase0x18(&msg, &d);
+    return Resource_InvokeChainForHandle(hObj, &msg);
 }

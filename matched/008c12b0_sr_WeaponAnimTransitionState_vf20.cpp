@@ -1,0 +1,8 @@
+// STATUS: MATCH
+// Forwards one float argument to NodeList_Append (stdcall, the callee pops the argument).
+void __stdcall NodeList_Append(float v);
+
+// FUNCTION: 008c12b0
+void __stdcall Wrap_NodeList_Append(float v) {
+  NodeList_Append(v);
+}

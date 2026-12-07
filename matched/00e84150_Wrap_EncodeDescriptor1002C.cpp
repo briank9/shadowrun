@@ -1,0 +1,12 @@
+// STATUS: MATCH
+// FLAGS: /Od /Gy
+struct DescEncoder {
+    void Encode_DescriptorBits(int a, int b, int c, int d, int e, int f, int g, int h, int i);
+};
+extern DescEncoder g_descEncoder;
+
+// FUNCTION: 00e84150
+void Wrap_EncodeDescriptor1002A()
+{
+    g_descEncoder.Encode_DescriptorBits(0x1002, 0, 2, 2, 0, 1, 1, 0, 1);
+}

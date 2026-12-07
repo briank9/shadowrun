@@ -1,13 +1,15 @@
-// STATUS: 0% not tried yet
-struct MoverAI_Target {
-    void Target(void);
+// STATUS: MATCH
+// FUNCTION: 005bdae0
+struct SoundEngine {
+  void RenderAudio_dup();
 };
-struct MoverAI {
-    char pad_0[0x1d8];
-    MoverAI_Target* p1d8;
-    void vf7A(void);
+
+struct Audio {
+  char pad_0[0x1d8];
+  SoundEngine* field_a94;
+  void Audio_RenderTick();
 };
-// FUNCTION: 0x005bdae0
-void MoverAI::vf7A(void) {
-    p1d8->Target();
+
+void Audio::Audio_RenderTick() {
+  field_a94->RenderAudio_dup();
 }
