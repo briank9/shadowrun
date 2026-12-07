@@ -1,0 +1,3 @@
+00b7ba3b	100.0	60	1	/O1 /Gy	copied handle resolve + refcount shape from 00b7bdd2; void __stdcall
+00b84c52	38.9	900	28	/O1 /Oy- /Gy	&p->flags CSE steals a register, p spilled; tried bitfield/accessors/volatile/inline wrappers/flags
+00b99cf1	100.0	77	11	/O1 /Oy- /Gy	Variant local with inline ctor/dtor (no EH under /O1) gives merged dtor-on-return tail; out-locals live in dead arg slots

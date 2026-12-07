@@ -1,0 +1,3 @@
+00ba90f7	26.3	185	24	/O1 /Oy- /Gy	f18/f20 test+use CSEd into eax and f20=0 hoisted in ours; tried volatile, int casts, wrapper structs, inline helpers, flags
+00bc24f0	100.0	48	7	default	float math promoted to double; (double)interval + last keeps unrounded sum; float p local + r <= p fixes cvt order
+00c17fa0	98.7	191	45	/O2 /Gy	x87 Havok hkVector4 setMul4/add4; refs to the body vectors fix bb load order; horizontalAdd3 x/y operand order unresolved
