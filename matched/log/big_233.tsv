@@ -1,0 +1,3 @@
+00654b50	100.0	900	16	default	volatile bool flag copied to a local gives mov al,[x]; lea ecx; cmp al,bl; MemTag 0x7f frees
+0065a7c0	100.0	300	2	default	list walk with Peer operator== copied from 0065a360 (operand order this-first)
+0065cff0	100.0	420	4	default	bit-range clear; inline LowMask(n) helper + count -= k<<3 (k*8 gives neg/lea)

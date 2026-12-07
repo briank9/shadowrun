@@ -285,3 +285,23 @@ original compiler behaves (patterns that always differ, flags that changed somet
 - An entry that is copied but never compared needs an explicit volatile copy block; an unused Resolve() is optimized away.
 - For a handle array loop, use `unsigned* ph = &arr[i]; Resolve(&T[*ph & 0xffff], *ph)`. If the count is cached in a callee-saved register, write `int c = n;` before the loop.
 - Tools: matched/scratch/hr_census.py, hr_gen.py, hr_twin.py, hr_tpl_*.cpp. matched/scratch/hr_q.txt lists 62 untried addresses for resuming.
+
+## LESSONS FROM BIG 216-237 (Dec 7)
+- Real virtual call = `mov edx,[vt+N]; call edx`; a cast function-pointer call loads the slot into eax.
+- EH frame with only the pushed `cookie^esp` (no second /GS cookie): local buffers must be `int[]`, not `char[]`. Conversely, a /GS cookie with no visible buffer: add a member struct with `char d[N]`.
+- `and esp,-8`/-16 frame with int-only locals: `__declspec(align(8))` / `align(16)` local struct.
+- `pxor xmm0,xmm0; movq [x],xmm0` = `#pragma intrinsic(memset)` + `memset(p,0,8)`.
+- `x <= 0` gives `cmp 0; jg`; `x < 1` gives `cmp 1; jge`. `id>=10 && id<=19` gives `lea; cmp 9; ja`. `!(f > c)` gives `comisd x,[c]; ja`.
+- `x -= k<<3` gives `lea ecx,[8*k]; sub`; `k*8` gives neg/lea.
+- Loop `add 4` before `sub edi,1; jne`: do-while with `p++` at end and `while (--i)`.
+- Stored-then-reloaded field with odd store order: neighbour fields are `volatile`. A `volatile bool` copied to a local gives `mov al,[x]; cmp al,bl`.
+- `if (p)` after `p->h` was read is dropped by /O2; keep it by reading through a reference: `const unsigned& h = p->h;`.
+- Non-virtual class with `??_E`: class op delete/delete[] + `delete[] p` in the file; symbol `??_ET@@QAEPAXI@Z` on the FUNCTION line. Compiler-generated `operator=`: emit via `&T::operator=` with the mangled symbol.
+- Forward-all-args without a tail call (`ret 0x18`): two dword args are one `__int64` param (blocks the tail call).
+- Zeroed member then set from a global in order: member struct whose ctor is `a(0),b(0){ *this = g; }`.
+- Store run with constants loaded too early: group vtable+byte pairs into an inline `Set()` on a small struct.
+- Lock guard holding an iterator (dead member stores): the iterator is a field of the guard; a missing -1 state store after the guard dtor means the next call is `throw()`. A helper with an EH-state guard needs `__forceinline`.
+- `if (r != 0) { ...; return r; } return 0;` vs early `if (!r) return 0;` changes which value gets the callee-saved register.
+- Ctor stores interleaved with the vptr store: put them in the derived body in asm order with an empty base ctor.
+- vector<E>::push_back sink template (0068c4b0) fits any element size. Messenger CreateMessage (`ret 4`) template: 00692490. Real VS2005 std::_Push_heap / vector<bool> need `_SECURE_SCL 0` + `/MD`.
+- On x87: `b >= a` gives `test ah,1`; `!(b < a)` gives the NaN-aware `test ah,5; jp`.
