@@ -1,0 +1,3 @@
+00589740	100.0	600	16	default	WriteSizeWord is a thiscall member (ecx=this forwarded); free stdcall gave reg swap 83%
+005c9a40	100.0	120	1	default	copied CacheIter from 005c9ae0 (align(8) iter local)
+005d5260	100.0	240	1	default	ctor from EH unwind map (AStar base, vec@0xe0, path@0xf4); first try

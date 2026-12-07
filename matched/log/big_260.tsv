@@ -1,0 +1,3 @@
+00643de0	100.0	6	1	default	copy of sister 00643b80 + field 0x180
+00674dc0	100.0	7	1	default	key name lookup, wchar_t[0x104] + WString::Assign
+006784a0	100.0	46	1	default	virtual dtor, base RasterizerElemental, COM Release, memset call

@@ -1,0 +1,3 @@
+0068fe10	100.0	101	6	default	sister of 0068fbf0 (owner from arg); bool flag at +0x6c must be a separate member struct with ctor
+006adce0	100.0	33	1	default	virtual dtor: delete[] of 4-byte elem array (class op delete[]) + TableRef member, base SortedPrimitive
+0073f190	90.5	440	75	default	command-queue post; dup size=4 across ctor levels gives the ecx form; player/vptr store order unresolved (36-variant sweep)
