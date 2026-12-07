@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
 struct Rect2 { float x, y, z; };
 struct Pair { float x, y; };
@@ -30,12 +31,10 @@ int ScrollList::IsItemVisible()
     } else {
         int i = f88 - f80 - 1;
         if (i >= 0 && i < f6c) {
-            Pair r2; float& lo = r2.x; float& hi = r2.y;
-            float a;
-            Rect2 b;
-            Class_GetPairOrFail(h, &lo, &hi);
-            ComputeItem(i, &a, &b);
-            if (b.y >= f54 && b.y + lo <= hi)
+            Pair p; struct { Rect2 b; float a; } s;
+            Class_GetPairOrFail(h, &p.x, &p.y);
+            ComputeItem(i, &s.a, &s.b);
+            if (s.b.y >= f54 && p.x + s.b.y <= p.y)
                 r = 1;
         }
     }

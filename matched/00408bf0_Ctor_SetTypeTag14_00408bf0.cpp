@@ -1,19 +1,24 @@
-// STATUS: 10% register-convention helper: eax=object, ecx=value in the original; trying param orders
-// FLAGS: /O2 /Gy
-struct Ctor_SetTypeTag14_T {
-  char pad_0[0x14];
+// STATUS: MATCH
+#include <string.h>
+#pragma intrinsic(memset)
+struct TaggedRec {
+    int kind; int tag; int z8; int count; void* ptr;
 };
-
-// FUNCTION: 00408bf0 ?Ctor_SetTypeTag14_00408bf0@@YAXPAUCtor_SetTypeTag14_T@@HH@Z
-static __declspec(noinline) void Ctor_SetTypeTag14_00408bf0(Ctor_SetTypeTag14_T* p, int dummy, int v) {
-  long long z = 0;
-  *(long long*)((char*)p + 0x0) = z;
-  *(long long*)((char*)p + 0x8) = z;
-  *(int*)((char*)p + 0x10) = 0;
-  *(int*)((char*)p + 0x0) = 0x14;
-  *(int*)((char*)p + 0x4) = v;
+extern void __cdecl Rec_Fill(void* p, int zero, int n);
+// FUNCTION: 00408bf0
+static __declspec(noinline) void Ctor_SetTypeTag14_00408bf0(TaggedRec* r, int t) { memset(r, 0, 0x14); r->kind = 0x14; r->tag = t; }
+static __declspec(noinline) void SetPtr(TaggedRec* r, void* p, int n) {
+    r->ptr = p;
+    Rec_Fill(p, 0, n);
+    r->count = n;
 }
 
-void Caller_Ctor_SetTypeTag14(Ctor_SetTypeTag14_T* p) {
-  Ctor_SetTypeTag14_00408bf0(p, 0, 3);
+struct Data {
+    int f0;
+};
+static void Helper(TaggedRec* self, Data* p) {
+    Ctor_SetTypeTag14_00408bf0(self, 0x22);
+    SetPtr(self, p, 0x4);
+    p->f0 = 0;
 }
+void Caller(TaggedRec* s, Data* p) { Helper(s, p); }

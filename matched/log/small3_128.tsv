@@ -1,0 +1,20 @@
+0066b800	85.4	33	6		memset call: original interleaves two field stores with arg pushes; no source order tried matched it
+0067a340	100.0	30	1		thiscall, three calls to a thiscall helper with ret 4 pass-through (member of same object)
+0067f2b0	100.0	40	1		thiscall; AllocNode is a thiscall member (ecx kept); self-linked sentinel node, isnil at +0x79
+0069ecb0	100.0	15	1		thiscall(1 arg) wrapper: NetAddr_CtorB(this+0x98,0,v) cdecl then member call on this+0xbac
+0069ece0	100.0	8	1		thiscall wrapper: NetAddr_CtorB(this+0x98,4,v) then Dyconet member call (generated from one template, see scratch gen_authnet)
+0069ed10	100.0	5	1		same template, type 1
+0069ed70	100.0	5	1		same template, type 2
+0069edd0	100.0	5	1		same template, type 3
+006ed940	100.0	25	1	/O2 /Gy /EHsc	x87 polynomial, float arg, ret 4: t*(f14+t*(f10+t*f0c))+f08
+006fb9f0	100.0	10	1	/O2 /Gy /EHsc	unsigned 10-bit field (>>20 &0x3ff) to float / 1023.0
+00714a80	100.0	8	1		cdecl loop over 0x150-byte records, member call with 1 arg (thiscall) per record
+0071d800	90.2	20	1		thiscall-looking stdcall(1 arg) that returns its arg; dead push ecx slot = volatile int z; cdecl call with global value; only the absolute global address bytes differ
+0072d650	100.0	10	1		stdcall 2 args; cdecl helper returns id, then ctor_dtor on a fixed global object (extern global struct)
+007325c0	100.0	8	2		base class of size 0x30 + field at 0x30; conditional call on global object then base-class direct call
+00743970	100.0	15	2		thiscall 1 arg; branch order x>=0x10 then x>=0xc (Ghidra had the second arm wrong)
+00751610	100.0	8	1		double compare of global->+0x30 minus this+0x120 < 1.0 returns int, SSE2 default flags
+0076ffd0	100.0	12	1		thiscall: base vf05 direct call, then two thiscall helper calls with global value and constant
+00770d50	63.4	20	4		thiscall 1 arg; if(field) *out = p->f218 else *out = (uint)out & ~15; branch layout fixed; register/load order in the null path still differs
+007d83e0	100.0	40	6		bool from a 3-int out-struct helper call on this+0x8b0; compare written as if/return false (the plain != form gave xor eax first)
+007d85e0	100.0	10	1		same template as 007d83e0 with helper at this+0x8ec

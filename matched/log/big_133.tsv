@@ -1,0 +1,3 @@
+0078ce00	100.0	300	8	default	inline Handle::Set + IsValid (volatile entry copy, handle read between the two volatile stores), ternary result
+0079e590	100.0	420	7	default	ctor; EH frame from inline vector-like member ctor (Buy(0), no dtor); true flags set first in source (stores sink, cl kept)
+00886da0	100.0	240	1	default	virtual dtor: Clear() + two inline member dtors (if p Mem_FreeOrRelease throw()), base dtor; layout from 00886d00 and EH unwind map

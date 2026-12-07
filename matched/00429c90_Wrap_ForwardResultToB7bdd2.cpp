@@ -1,11 +1,21 @@
-// STATUS: 0.0% not matchable yet: calls 0x429870 with ecx=9 and eax=&buffer (register args), then a 20-byte local
-// FLAGS: /O2 /Gy
-void Class_InitTaggedRecord_regs(int x);
-void Tree_RefcountWalkByHandle(int a, int b);
+// STATUS: MATCH
+#include <string.h>
+#pragma intrinsic(memset)
+struct TaggedRec {
+    int kind; int tag; int z8; int count; void* ptr;
+};
+extern void __cdecl Rec_Fill(void* p, int zero, int n);
+static __declspec(noinline) void Rec_Init(TaggedRec* r, int t) { memset(r, 0, 0x14); r->kind = 0x14; r->tag = t; }
+static __declspec(noinline) void SetPtr(TaggedRec* r, void* p, int n) {
+    r->ptr = p;
+    Rec_Fill(p, 0, n);
+    r->count = n;
+}
 
+int __stdcall Resource_InvokeChainForHandle(int h, TaggedRec* m);
 // FUNCTION: 00429c90
-void Wrap_ForwardResultToB7bdd2(int param_1) {
-  int buf[5];
-  Class_InitTaggedRecord_regs(9);
-  Tree_RefcountWalkByHandle(param_1, buf[0]);
+int Wrap_ForwardResultToB7bdd2(int h) {
+    TaggedRec m;
+    Rec_Init(&m, 0x9);
+    return Resource_InvokeChainForHandle(h, &m);
 }

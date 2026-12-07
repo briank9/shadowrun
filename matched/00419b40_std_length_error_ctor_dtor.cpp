@@ -1,7 +1,8 @@
+// STATUS: MATCH
 // std::list<T>::_Incsize(count): throws length_error("list<T> too long") when the size would overflow,
 // else _Mysize += count.
 struct StdString {
-  char pad_0[0x1c];
+  int pad_0[7];
   __declspec(dllimport) StdString(const char* s);
   __declspec(dllimport) ~StdString() throw();
 };
@@ -13,13 +14,13 @@ struct StdException {
 
 struct LogicError : StdException {
   StdString msg;
-  explicit LogicError(const StdString& m);
+  LogicError(const StdString& m);
   LogicError(const LogicError&);
   virtual ~LogicError() throw();
 };
 
 struct LengthError : LogicError {
-  explicit LengthError(const StdString& m) : LogicError(m) {}
+  LengthError(const StdString& m) : LogicError(m) {}
   LengthError(const LengthError&);
   virtual ~LengthError() throw();
 };
@@ -33,9 +34,7 @@ struct List {
 
 // FUNCTION: 00419b40
 void List::Incsize(unsigned int count) {
-  if (0x3fffffff - size < count) {
-    StdString msg("list<T> too long");
-    throw LengthError(msg);
-  }
+  if (0x3fffffff - size < count)
+    throw LengthError("list<T> too long");
   size += count;
 }

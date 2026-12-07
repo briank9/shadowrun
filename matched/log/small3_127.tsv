@@ -1,0 +1,20 @@
+004e2980	100.0	22	1	default	stdcall wrapper: zeroed 32-byte struct by value
+00505a30	100.0	9	1	/O2 /Gy /EHsc	x87 fld/fstp float copy loop
+00507480	28.9	79	5	/O2 /Gy /EHsc	uninit this in ecx; struct arg regs differ
+005c6480	100.0	20	3	/O2 /Gy /EHsc /arch:SSE2	thiscall bool: if-chain under f78 guard
+005d1aa0	36.6	34	8	/O2 /Gy /EHsc /arch:SSE2	deferred-update: original mov eax,[f]; test eax; we cmp mem; global Mgr thiscall tail
+005d46f0	100.0	20	3	/O2 /Gy /EHsc /arch:SSE2	cdecl thunk: byte-stored zero slot read back as volatile int
+005eff10	100.0	9	1	/O2 /Gy /EHsc /arch:SSE2	thiscall: three optional member calls, last one tail jmp
+005f4c90	100.0	10	1	/O2 /Gy /EHsc /arch:SSE2	thiscall: double compare via comisd, byte store
+005f3676	0.0	0	0	-	Catch_All funclet: cannot be matched standalone, skipped
+0062fac0	100.0	10	1	/O2 /Gy /EHsc /arch:SSE2	thiscall loop: count down, WriteByte(start++)
+0062fbf0	100.0	8	2	/O2 /Gy /EHsc /arch:SSE2	thiscall: n=8 set before x=v+1 (order matters)
+006303d0	100.0	10	1	/O2 /Gy /EHsc /arch:SSE2	thiscall bool: small-state check then table==2
+0065e240	100.0	9	1	/O2 /Gy /EHsc /arch:SSE2	thiscall loop: count down, Write16Bits(start), start+=2 (template of 0062fac0)
+00522a40	100.0	19	2	/O2 /Gy /EHsc /arch:SSE2	thiscall: WriteSizeWord(ecx=this) then f0c<=0 -> sub at +0xc
+00531490	100.0	11	1	/O2 /Gy /EHsc /arch:SSE2	virtual forward: stdcall fn pointer via vtable slot 27 with trailing 0
+00533500	100.0	10	1	/O2 /Gy /EHsc /arch:SSE2	thiscall: AllocNode() (ecx still this) then self-linked sentinel, count=0
+00544670	100.0	15	2	/O2 /Gy /EHsc /arch:SSE2	thiscall: clear bit, then tail-jmp vfn5(this) on global via local dispatcher pointer
+00562db0	100.0	13	2	/O2 /Gy /EHsc /arch:SSE2	cdecl: load f18, then table, then index (source order of loads)
+00598540	100.0	18	2	/O2 /Gy /EHsc	thiscall float: virtual slot 35 on global(3,p) * f30 as one expression (x87 float return, no float temp)
+005b95c0	100.0	9	1	/O2 /Gy /EHsc /arch:SSE2	thiscall: same sentinel shape as 00533500, flag at +0x19

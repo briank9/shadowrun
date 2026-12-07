@@ -1,16 +1,12 @@
-// STATUS: 0.0% not yet compiled
+// STATUS: MATCH
 struct MapIter {
-    int first;
-    int last;
+    int a;
+    int b;
+    int c;
 };
 
 struct MapRangeHelper {
     void MakeRangeFromIter(MapIter* out, unsigned char* key);
-};
-
-struct Triple {
-    MapIter it;
-    int pad;
 };
 
 struct MapOwner {
@@ -21,7 +17,8 @@ struct MapOwner {
 
 // FUNCTION: 007d83e0
 bool MapOwner::Map_IsRangeNonEmptyB(unsigned char key) {
-    Triple t;
-    helper.MakeRangeFromIter(&t.it, &key);
-    return t.it.first != t.it.last;
+    MapIter t;
+    helper.MakeRangeFromIter(&t, &key);
+    if (t.b == t.c) return false;
+    return true;
 }

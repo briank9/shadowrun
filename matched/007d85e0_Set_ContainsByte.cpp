@@ -1,16 +1,12 @@
-// STATUS: 0.0% not yet compiled
+// STATUS: MATCH
 struct MapIter {
-    int first;
-    int last;
+    int a;
+    int b;
+    int c;
 };
 
 struct MapFindHelper {
     void Wrap_MapFindNodeByIntKeyB(MapIter* out, unsigned char* key);
-};
-
-struct Triple {
-    int pad;
-    MapIter it;
 };
 
 struct SetOwner {
@@ -21,7 +17,8 @@ struct SetOwner {
 
 // FUNCTION: 007d85e0
 bool SetOwner::Set_ContainsByte(unsigned char key) {
-    Triple t;
-    helper.Wrap_MapFindNodeByIntKeyB(&t.it, &key);
-    return t.it.first != t.it.last;
+    MapIter t;
+    helper.Wrap_MapFindNodeByIntKeyB(&t, &key);
+    if (t.b == t.c) return false;
+    return true;
 }

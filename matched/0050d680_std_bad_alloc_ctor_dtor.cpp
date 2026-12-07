@@ -1,0 +1,48 @@
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#include <new>
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+extern void* g_tlsHeap;
+extern void* g_strHeap;
+
+struct WString {
+    wchar_t* p;
+    void Assign(const wchar_t* s);
+    WString(const wchar_t* s) { Assign(s); }
+    ~WString() {
+        if (p != 0) {
+            if (InterlockedDecrement((long volatile*)((char*)p - 4)) == 0)
+                Mem_FreeOrRelease((char*)p - 4, g_strHeap);
+        }
+    }
+};
+extern int g_012792c4;
+extern char g_00f20888[];
+
+struct ClassData {
+    virtual void v0();
+    int pad_4[7];
+    ClassData(const WString& name, int a1, int a2, int a3, int a4, int a5);
+    static void* operator new(unsigned int size) {
+        void* p = Mem_AllocWithTlsHeap(size, g_tlsHeap);
+        if (p == 0) throw std::bad_alloc();
+        return p;
+    }
+    static void operator delete(void* p);
+};
+
+struct NodeClassData : ClassData {
+    int f_20;
+    NodeClassData(const WString& name, int a1, int a2, int a3, int a4, int a5)
+        : ClassData(name, a1, a2, a3, a4, a5) { f_20 = 0; }
+    virtual void v0();
+};
+extern NodeClassData* g_01278cd4;
+
+// FUNCTION: 0050d680
+void Init_Adept_FilterOf_bool_ClassData()
+{
+    g_01278cd4 = new NodeClassData(WString(L"Adept::FilterOf<bool>"), g_012792c4, 8, 63, 0, (int)g_00f20888);
+}

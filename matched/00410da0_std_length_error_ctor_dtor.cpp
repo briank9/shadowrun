@@ -1,8 +1,34 @@
-// STATUS: 43.6% throw std::length_error; original calls the string ctor via dllimport IAT and logic_error ctor directly, ours inlines both
-// std::length_error::ctor_dtor: throws std::length_error("vector<T> too long") (the inline body of vector length checks)
-#include <stdexcept>
+// STATUS: MATCH
+// std::vector/deque<T>::_Xlen(): throw length_error("vector<T> too long").
+struct StdString {
+  int pad_0[7];
+  __declspec(dllimport) StdString(const char* s);
+  __declspec(dllimport) ~StdString() throw();
+};
+
+struct StdException {
+  char pad_4[0x8];
+  __declspec(dllimport) virtual ~StdException() throw();
+};
+
+struct LogicError : StdException {
+  StdString msg;
+  LogicError(const StdString& m);
+  LogicError(const LogicError&);
+  virtual ~LogicError() throw();
+};
+
+struct LengthError : LogicError {
+  LengthError(const StdString& m) : LogicError(m) {}
+  LengthError(const LengthError&);
+  virtual ~LengthError() throw();
+};
+
+struct Vector {
+  __declspec(noreturn) static void Xlen();
+};
 
 // FUNCTION: 00410da0
-void std_length_error_ctor_dtor() {
-  throw std::length_error("vector<T> too long");
+void Vector::Xlen() {
+  throw LengthError("vector<T> too long");
 }

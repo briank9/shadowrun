@@ -1,11 +1,24 @@
-// STATUS: 22.0% register convention differs (original takes self in eax, p and v on stack; ours takes them in ecx/edx); callees inlined shape not matched
-// FUNCTION: 004299b0
-struct Obj { int x; };
-static __declspec(noinline) void CallA(Obj* a, unsigned b) { volatile int q = (int)a; (void)b; }
-static __declspec(noinline) void CallB(Obj* a) { volatile int q = (int)a; }
-static __declspec(noinline) void Init_ZeroFillStoreDword_004299b0(Obj* self, unsigned* p, unsigned v) {
-  CallA(self, 0x7d1);
-  CallB(reinterpret_cast<Obj*>(p));
-  *p = v;
+// STATUS: MATCH
+#include <string.h>
+#pragma intrinsic(memset)
+struct TaggedRec {
+    int kind; int tag; int z8; int count; void* ptr;
+};
+extern void __cdecl Rec_Fill(void* p, int zero, int n);
+static __declspec(noinline) void Rec_Init(TaggedRec* r, int t) { memset(r, 0, 0x14); r->kind = 0x14; r->tag = t; }
+static __declspec(noinline) void SetPtr(TaggedRec* r, void* p, int n) {
+    r->ptr = p;
+    Rec_Fill(p, 0, n);
+    r->count = n;
 }
-void Caller_keep(Obj* o, unsigned* p) { Init_ZeroFillStoreDword_004299b0(o, p, 4); }
+
+struct Data {
+    int f0;
+};
+// FUNCTION: 004299b0
+static void Init_ZeroFillStoreDword_004299b0(TaggedRec* self, Data* p, int a0) {
+    Rec_Init(self, 0x7d1);
+    SetPtr(self, p, 0x4);
+    p->f0 = a0;
+}
+void Caller(TaggedRec* s, Data* p, int a0) { Init_ZeroFillStoreDword_004299b0(s, p, a0); }

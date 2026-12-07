@@ -1,0 +1,12 @@
+0050bfa0	100.0	0	1	default	MATCH: freed field = member struct with inline dtor, empty virtual dtor body
+00520410	100.0	0	1	default	MATCH: same member-dtor recipe
+007f5b90	100.0	0	1	default	MATCH: same member-dtor recipe (real ~MaterialForce, base dtor out of line)
+0093a880	100.0	0	1	default	MATCH: member-dtor recipe + base with inline empty virtual dtor (trailing base vptr store)
+006ecb20	100.0	0	1	default	MATCH: same member-dtor recipe
+008d6320	100.0	0	1	default	MATCH: same member-dtor recipe
+007dfe30	100.0	0	1	default	MATCH: same member-dtor recipe
+005731a0	100.0	0	1	default	MATCH: same member-dtor recipe
+007e5800	100.0	0	1	default	MATCH: member-dtor recipe (installed by orchestrator from scratch)
+00573130	100.0	0	1	default	MATCH: two zeroed fields = member struct with inline zeroing ctor (recipe a)
+009476a0	100.0	0	2	default	MATCH: real ctor (base ctor out of line, virtual dtors); fixes call reloc
+0042ef10	10.8	0	8	default	name zero now before vptr via non-polymorphic Name base + Addr member ctor; xor edx/mov dl byte-zero shape unsolved

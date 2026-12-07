@@ -1,10 +1,11 @@
-// STATUS: 91.7% original reuses ecx for the source value (edx in ours) after the null test
+// STATUS: MATCH
+// FLAGS: /O1 /Gy
+inline void* operator new(unsigned int, void* p) { return p; }
 struct IntArray {
     int* base_0;
-    void StoreDwordAtIndex(int index, int* src);
+    void StoreDwordAtIndex(int index, const int& src);
 };
 // FUNCTION: 00b7e632
-void IntArray::StoreDwordAtIndex(int index, int* src) {
-    int* p = &base_0[index];
-    if (p != 0) *p = *src;
+void IntArray::StoreDwordAtIndex(int index, const int& src) {
+    new (&base_0[index]) int(src);
 }
