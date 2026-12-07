@@ -1,0 +1,3 @@
+00988fd8	100.0	42	3	/O1 /Oy- /hotpatch /Gy	delayhlp.cpp source; __memcmp static WINAPI (eax/ecx regs), CountOfImports non-static WINAPI
+00989789	94.5	57	1	/O1 /Gy	atonexit.c source with __try/__finally; 100% over body+funclet (165 bytes) - table splits the __finally funclet off as 00989825 w__unlock (bogus boundary)
+00980a70	100.0	45	2	default	handle-table Resolve, mid order; GetObj thiscall member of this
