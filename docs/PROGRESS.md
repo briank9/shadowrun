@@ -4,24 +4,24 @@ _Updated 2026-12-07 23:18 by `tools/match/progress.py`. Every number here is re-
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 15,279 | 25,919 | `████████████░░░░░░░░` 58.95% |
-| **Code bytes** | 1,174,620 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 20.65% |
-| Close (90-99.9%) | 98 | | |
+| **Functions** | 15,318 | 25,919 | `████████████░░░░░░░░` 59.10% |
+| **Code bytes** | 1,178,097 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 20.71% |
+| Close (90-99.9%) | 100 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **170 functions/hour** (at this pace the remaining 10,640 would take ~3 days).
+Recent pace: **171 functions/hour** (at this pace the remaining 10,601 would take ~3 days).
 
 ## By function size
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 2,424 | 2,494 | `███████████████` 97.2% |
-| 16-63 | 7,485 | 8,816 | `█████████████░░` 84.9% |
+| 16-63 | 7,513 | 8,816 | `█████████████░░` 85.2% |
 | 64-127 | 2,166 | 5,335 | `██████░░░░░░░░░` 40.6% |
-| 128-511 | 3,090 | 6,926 | `███████░░░░░░░░` 44.6% |
+| 128-511 | 3,101 | 6,926 | `███████░░░░░░░░` 44.8% |
 | 512-2047 | 114 | 2,041 | `█░░░░░░░░░░░░░░` 5.6% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -29,24 +29,24 @@ Recent pace: **170 functions/hour** (at this pace the remaining 10,640 would tak
 
 | area | done | total | |
 |---|---:|---:|---|
-| `Obj` | 957 | 1,596 | `█████████░░░░░░` 60.0% |
-| `std::bad_alloc` | 989 | 1,381 | `███████████░░░░` 71.6% |
-| `Wrap` | 864 | 983 | `█████████████░░` 87.9% |
+| `Obj` | 958 | 1,596 | `█████████░░░░░░` 60.0% |
+| `std::bad_alloc` | 990 | 1,381 | `███████████░░░░` 71.7% |
+| `Wrap` | 865 | 983 | `█████████████░░` 88.0% |
 | `unnamed (FUN_...)` | 466 | 954 | `███████░░░░░░░░` 48.8% |
-| `Class` | 389 | 646 | `█████████░░░░░░` 60.2% |
-| `Vec` | 420 | 590 | `███████████░░░░` 71.2% |
+| `Class` | 391 | 646 | `█████████░░░░░░` 60.5% |
+| `Vec` | 421 | 590 | `███████████░░░░` 71.4% |
 | `List` | 375 | 506 | `███████████░░░░` 74.1% |
-| `Global` | 417 | 455 | `██████████████░` 91.6% |
+| `Global` | 418 | 455 | `██████████████░` 91.9% |
 | `Tree` | 406 | 452 | `█████████████░░` 89.8% |
 | `w` | 377 | 436 | `█████████████░░` 86.5% |
-| `Array` | 266 | 373 | `███████████░░░░` 71.3% |
+| `Array` | 269 | 373 | `███████████░░░░` 72.1% |
 | `Table` | 161 | 297 | `████████░░░░░░░` 54.2% |
-| `Xui` | 188 | 295 | `██████████░░░░░` 63.7% |
+| `Xui` | 190 | 295 | `██████████░░░░░` 64.4% |
 | `std::length_error` | 225 | 227 | `███████████████` 99.1% |
 | `Stub` | 218 | 220 | `███████████████` 99.1% |
-| `Vector` | 172 | 215 | `████████████░░░` 80.0% |
+| `Vector` | 173 | 215 | `████████████░░░` 80.5% |
 | `Thunk` | 188 | 212 | `█████████████░░` 88.7% |
-| `Net` | 51 | 202 | `████░░░░░░░░░░░` 25.2% |
+| `Net` | 52 | 202 | `████░░░░░░░░░░░` 25.7% |
 | `Map` | 136 | 201 | `██████████░░░░░` 67.7% |
 | `Init` | 151 | 182 | `████████████░░░` 83.0% |
 | `Handle` | 126 | 161 | `████████████░░░` 78.3% |
@@ -66,18 +66,18 @@ Recent pace: **170 functions/hour** (at this pace the remaining 10,640 would tak
 
 | address | function | bytes |
 |---|---|---:|
-| [00980be0](../matched/00980be0_Obj_FlushStateDefaults.cpp) | `Obj_FlushStateDefaults` | 180 |
-| [008fa960](../matched/008fa960_sr_srWorld_vf53.cpp) | `sr::srWorld::vf53` | 180 |
-| [008f0be0](../matched/008f0be0_D3D_PlaneIntersectLineSafe.cpp) | `D3D_PlaneIntersectLineSafe` | 180 |
-| [00829230](../matched/00829230_sr_Action_Effect_ctor_dtor.cpp) | `sr::Action_Effect::ctor_dtor` | 180 |
-| [00586640](../matched/00586640_Str_TrimNumericSuffix.cpp) | `Str_TrimNumericSuffix` | 182 |
-| [005728f0](../matched/005728f0_Elemental_PatchPrimitive_ctor_dtor.cpp) | `Elemental::PatchPrimitive::ctor_dtor` | 182 |
-| [004f4f50](../matched/004f4f50_Cache_ResetEntries.cpp) | `Cache_ResetEntries` | 182 |
-| [004e46b0](../matched/004e46b0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 182 |
-| [004a2c70](../matched/004a2c70_Cycle_AdvanceIndexByTime.cpp) | `Cycle_AdvanceIndexByTime` | 182 |
-| [0049e7f0](../matched/0049e7f0_Rng_FillVec3Random.cpp) | `Rng_FillVec3Random` | 182 |
-| [00673e10](../matched/00673e10_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 181 |
-| [005c97d0](../matched/005c97d0_gaia_MissCineCoreAI_vf33.cpp) | `gaia::MissCineCoreAI::vf33` | 181 |
-| [00599c00](../matched/00599c00_gaia_State_Migrate_vf32.cpp) | `gaia::State_Migrate::vf32` | 181 |
-| [00593a70](../matched/00593a70_Scene_IterateUpdate.cpp) | `Scene_IterateUpdate` | 181 |
-| [0055f960](../matched/0055f960_Elemental_ShaderBall_ctor_dtor.cpp) | `Elemental::ShaderBall::ctor_dtor` | 181 |
+| [00bdb400](../matched/00bdb400_Hash_RebuildTableFromOld.cpp) | `Hash_RebuildTableFromOld` | 177 |
+| [00bccdd0](../matched/00bccdd0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 177 |
+| [00ba8d5a](../matched/00ba8d5a_Array_DestroyWithItems.cpp) | `Array_DestroyWithItems` | 54 |
+| [00ba8ba9](../matched/00ba8ba9_Xui_FindOrSplitNode.cpp) | `Xui_FindOrSplitNode` | 177 |
+| [00ba4aa0](../matched/00ba4aa0_Factory_ConnectPair.cpp) | `Factory_ConnectPair` | 54 |
+| [00ba0b88](../matched/00ba0b88_HashTable_ClearBuckets32.cpp) | `HashTable_ClearBuckets32` | 54 |
+| [00b9d98a](../matched/00b9d98a_Class_DestroyReleaseMembers.cpp) | `Class_DestroyReleaseMembers` | 176 |
+| [00b97252](../matched/00b97252_Obj_DecRefAndFree.cpp) | `Obj_DecRefAndFree` | 54 |
+| [00b90c4e](../matched/00b90c4e_Value_ClampAndFormat.cpp) | `Value_ClampAndFormat` | 54 |
+| [00b8c95b](../matched/00b8c95b_Class_UpdateModeFlags.cpp) | `Class_UpdateModeFlags` | 54 |
+| [00b81704](../matched/00b81704_Xui_SetFlagOnObject.cpp) | `Xui_SetFlagOnObject` | 54 |
+| [00b8085c](../matched/00b8085c_Global_ClearAndDestroyHandle.cpp) | `Global_ClearAndDestroyHandle` | 54 |
+| [00b36070](../matched/00b36070_Tls_FreeArray.cpp) | `Tls_FreeArray` | 54 |
+| [00b28a50](../matched/00b28a50_Buffer_FreeIfAllocated.cpp) | `Buffer_FreeIfAllocated` | 54 |
+| [0098af60](../matched/0098af60_Timer_InitFrequencyMs.cpp) | `Timer_InitFrequencyMs` | 54 |
