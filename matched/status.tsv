@@ -8792,6 +8792,7 @@ matched/0072c670_AK_SoundEngine_RenderAudio_dup.cpp	afb1c1014b50	0072c670	AK::So
 matched/0072c6e0_Network_Shutdown.cpp	f0c78a81982c	0072c6e0	Network_Shutdown	100.0	44
 matched/0072c960_AK_SoundEngine_CancelBankCallbackCookie_dup.cpp	287005cdf151	0072c960	AK::SoundEngine::CancelBankCallbackCookie_dup	100.0	17
 matched/0072c980_Net_ClearGameClientField.cpp	3a7a842e5aa6	0072c980	Net_ClearGameClientField	100.0	46
+matched/0072c9b0_std_bad_alloc_ctor_dtor.cpp	ca36ef9c98e0	0072c9b0	std::bad_alloc::ctor_dtor	100.0	162
 matched/0072ca60_AK_SoundEngine_CancelBankCallbackCookie_dup.cpp	433d5ef1f81c	0072ca60	AK::SoundEngine::CancelBankCallbackCookie_dup	100.0	17
 matched/0072d530_Net_CreateUserIdentifier.cpp	87a5eb72af7a	0072d530	Net_CreateUserIdentifier	100.0	136
 matched/0072d5c0_Netlib_UserIdentifier_Create.cpp	67ababf5e183	0072d5c0	Netlib_UserIdentifier_Create	100.0	102
@@ -9088,6 +9089,7 @@ matched/00756790_Mem_CopyDwordRange_00756790.cpp	e4e890723e05	00756790	Mem_CopyD
 matched/007567c0_w_Ordinal_5020.cpp	a0e09797a048	007567c0	w_Ordinal_5020	100.0	64
 matched/00756c20_sr_srGameType_vf79.cpp	e53842cf3f7f	00756c20	sr::srGameType::vf79	3.4	884
 matched/007577b0_Lookup_CopyPair78.cpp	890c7e06bd39	007577b0	Lookup_CopyPair78	41.9	43
+matched/007592d0_sr_srGameType_vf83.cpp	b8d3b530a21d	007592d0	sr::srGameType::vf83	100.0	162
 matched/00759580_Entity_RefreshBindings.cpp	470639b0ec5d	00759580	Entity_RefreshBindings	100.0	140
 matched/00759a30_std_bad_alloc_ctor_dtor.cpp	1c32aa112c6a	00759a30	std::bad_alloc::ctor_dtor	100.0	252
 matched/00759bc0_Wrap_FatalFreeD.cpp	3a437bb6f184	00759bc0	Wrap_FatalFreeD	100.0	46
@@ -9366,10 +9368,12 @@ matched/0077d6a0_std_bad_alloc_ctor_dtor.cpp	6b0a5e39e373	0077d6a0	std::bad_allo
 matched/0077dff0_sr__srPlayer__vf57.cpp	a55caf8f0a3e	0077dff0	sr::srPlayer::vf57	100.0	92
 matched/0077e050_Entity_CallThreeHelpers.cpp	dafcb03ef578	0077e050	Entity_CallThreeHelpers	100.0	142
 matched/0077e0e0_Handle_QueryField438.cpp	8aba54a02d66	0077e0e0	Handle_QueryField438	100.0	158
+matched/0077e180_Entity_GetCurrentSlotValue.cpp	30fab59fe1b2	0077e180	Entity_GetCurrentSlotValue	100.0	162
 matched/0077e230_Handle_GetState.cpp	2654fee41db4	0077e230	Handle_GetState	100.0	97
 matched/0077e2a0_HandleTable_QueryObject.cpp	e9269486a0a5	0077e2a0	HandleTable_QueryObject	100.0	97
 matched/0077e7e0_sr_srPlayer_vf4E.cpp	6d798e78a7f4	0077e7e0	sr::srPlayer::vf4E	100.0	129
 matched/0077e870_sr__srPlayer__vf50.cpp	6497dee51cc6	0077e870	sr::srPlayer::vf50	100.0	109
+matched/0077ea20_Entity_CompareTimeLimit.cpp	80caa746310a	0077ea20	Entity_CompareTimeLimit	100.0	162
 matched/0077ed10_Obj_ResetSubsystems.cpp	0bc3af105968	0077ed10	Obj_ResetSubsystems	100.0	16
 matched/0077ee60_Lookup_FindPtrByHandle.cpp	80c06be29c85	0077ee60	Lookup_FindPtrByHandle	100.0	132
 matched/00781380_Ctor_ObfuscatedIntField.cpp	08519b8d3b78	00781380	Ctor_ObfuscatedIntField	100.0	19
@@ -11053,6 +11057,7 @@ matched/00836010_sr_State_Guard_vf41.cpp	fab8dff6ae68	00836010	sr::State_Guard::
 matched/00836180_sr_State_Guard_vf00.cpp	aba0fbe96ea2	00836180	sr::State_Guard::vf00	100.0	33
 matched/008361e0_sr_State_Guard_vf01.cpp	a25d3bcb4f48	008361e0	sr::State_Guard::vf01	100.0	160
 matched/00836410_sr__State_Guard__vf17.cpp	b541e6d9d76f	00836410	sr::State_Guard::vf17	100.0	98
+matched/00836480_sr_State_Guard_vf40.cpp	ceda44c30cba	00836480	sr::State_Guard::vf40	100.0	162
 matched/00836530_std_bad_alloc_ctor_dtor.cpp	b935304e51d6	00836530	std::bad_alloc::ctor_dtor	100.0	250
 matched/00836c00_Global_ReleaseSlot9c4.cpp	f6fe71833be2	00836c00	Global_ReleaseSlot9c4	100.0	29
 matched/00836d00_sr_State_Calm_vf00.cpp	3bdd9a822294	00836d00	sr::State_Calm::vf00	100.0	39
@@ -11376,6 +11381,7 @@ matched/00851820_sr_teame_ctfAttack_vf00.cpp	5b46d8974965	00851820	sr::teame_ctf
 matched/00851850_sr_teame_ctfAttack_vf01.cpp	e6b5d53a4887	00851850	sr::teame_ctfAttack::vf01	100.0	46
 matched/00851d10_Scene_CountNotMatchingFirst.cpp	b173092e73d9	00851d10	Scene_CountNotMatchingFirst	100.0	90
 matched/00851f50_sr_teame_ctfAttack_vf33.cpp	6f965b8ed926	00851f50	sr::teame_ctfAttack::vf33	100.0	16
+matched/00853870_sr_teame_ctfAttack_vf32.cpp	cf09d324a559	00853870	sr::teame_ctfAttack::vf32	100.0	412
 matched/00853a10_std_bad_alloc_ctor_dtor.cpp	51dd5e720777	00853a10	std::bad_alloc::ctor_dtor	100.0	248
 matched/00853b10_Global_ReleaseObj1959744.cpp	eaf191af35ba	00853b10	Global_ReleaseObj1959744	100.0	29
 matched/00853b30_sr_teame_State_ctor_dtor.cpp	88d1683d6ed3	00853b30	sr::teame_State::ctor_dtor	100.0	11

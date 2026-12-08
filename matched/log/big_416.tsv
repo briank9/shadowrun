@@ -1,0 +1,3 @@
+0072c9b0	100.0	120	2	default	delete+new DyconetConnectionIndex (class op new, ctor throw(), no usual op delete)
+007592d0	100.0	240	2	default	vf84(p) + obfuscated score getter; Key8 by value with user copy ctor
+0077e180	100.0	60	1	default	twin of 0077e0e0 with slot = 1 - GetSlot()
