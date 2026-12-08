@@ -1,0 +1,3 @@
+00722300	100.0	120	2	-	cdecl(ctx,unused,Stream*) apply: scoped NetGuard + id with Hd key in non-vptr base
+00777c60	100.0	60	1	-	copy of 005d75d0 + null-id early return, id at +0x10
+0079ffe0	45.1	240	2	-	all exact except g_Game+0x130 lock release lea vs add (LTCG-only shape)
