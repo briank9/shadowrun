@@ -6731,6 +6731,7 @@ matched/005d5260_gaia_AIMap_NodePath_ctor_dtor.cpp	cf201c4f96f9	005d5260	gaia::A
 matched/005d5300_gaia_AIMap_NodePath_ctor_dtor.cpp	2c0dc0fe6776	005d5300	gaia::AIMap_NodePath::ctor_dtor	100.0	150
 matched/005d53a0_gaia_AIMap_NodePath_vf00.cpp	d653365313f8	005d53a0	gaia::AIMap_NodePath::vf00	100.0	33
 matched/005d53d0_Vec_InsertRange0x24.cpp	a2a75c6458b8	005d53d0	Vec_InsertRange0x24	100.0	697
+matched/005d57c0_gaia_AIMap_Dtor.cpp	f608dc780ed9	005d57c0	gaia_AIMap_Dtor	100.0	242
 matched/005d5a10_Vec_GetIndexedPtr16.cpp	4925ce053de8	005d5a10	Vec_GetIndexedPtr16	100.0	68
 matched/005d5a60_Vec_GetIndexedPtr0x24.cpp	40379c40bfd2	005d5a60	Vec_GetIndexedPtr0x24	100.0	101
 matched/005d5ad0_Obj_ReleaseOrFree.cpp	bbc4f34ed4f1	005d5ad0	Obj_ReleaseOrFree	100.0	46
@@ -10257,6 +10258,7 @@ matched/00755200_Class_GetLookupField48.cpp	48fc24afdbdf	00755200	Class_GetLooku
 matched/00755730_Class_LookupToggleBits.cpp	0fb788e9b81f	00755730	Class_LookupToggleBits	100.0	232
 matched/00755820_Table_FindFlagsForPair.cpp	dd0846b2dffa	00755820	Table_FindFlagsForPair	100.0	159
 matched/007558c0_Table_FindEntryMaskedValue.cpp	49707eb8b3b0	007558c0	Table_FindEntryMaskedValue	100.0	159
+matched/00755b40_Adept_PlayerIdentifier_ctor_dtor.cpp	02dbf3cfcb48	00755b40	Adept::PlayerIdentifier::ctor_dtor	100.0	249
 matched/00755d60_Entities_ScanNameMatch.cpp	c1aad8df6978	00755d60	Entities_ScanNameMatch	100.0	237
 matched/00755e50_Players_ForEachSquad.cpp	fb0634503876	00755e50	Players_ForEachSquad	100.0	163
 matched/00756160_sr_srGameTypeSound_vf01.cpp	9d1ff3665e7e	00756160	sr::srGameTypeSound::vf01	100.0	145
@@ -11278,6 +11280,7 @@ matched/007cc800_Obj_RefreshTableEntry.cpp	de7176d4531a	007cc800	Obj_RefreshTabl
 matched/007cc8e0_sr_MultipassSnapshot_vf03.cpp	a739d61f81bc	007cc8e0	sr::MultipassSnapshot::vf03	100.0	130
 matched/007cce90_String_ResizeBuffer19.cpp	b2567b20428b	007cce90	String_ResizeBuffer19	100.0	178
 matched/007cd1a0_sr_srApplication_vf2F.cpp	f6c00def5d3b	007cd1a0	sr::srApplication::vf2F	100.0	46
+matched/007cd330_App_UnloadShellState.cpp	b2f61d141097	007cd330	App_UnloadShellState	100.0	242
 matched/007cd950_Queue_IsEmptyLocked.cpp	f9ddc3cf32a2	007cd950	Queue_IsEmptyLocked	100.0	38
 matched/007ce040_Obj_ScalarDeletingDtor.cpp	d87d6b5b024f	007ce040	Obj_ScalarDeletingDtor	100.0	33
 matched/007cfb10_Connect_ReleaseParamError.cpp	0caa08a4ca73	007cfb10	Connect_ReleaseParamError	100.0	148
@@ -14397,6 +14400,7 @@ matched/008cdd80_sr_Device_vf00.cpp	dd68f4183127	008cdd80	sr::Device::vf00	100.0
 matched/008ce0f0_Table_GetValueByKey3.cpp	e52db821dea3	008ce0f0	Table_GetValueByKey3	100.0	69
 matched/008ce180_sr_Device_vf01.cpp	146b9810d396	008ce180	sr::Device::vf01	100.0	221
 matched/008ce260_sr_Device_vf02.cpp	c0165af2bf9a	008ce260	sr::Device::vf02	100.0	198
+matched/008ceb10_Obj_CopyVec3OrDefault.cpp	297a6620153d	008ceb10	Obj_CopyVec3OrDefault	100.0	240
 matched/008cec00_std_bad_alloc_ctor_dtor.cpp	54d229b01878	008cec00	std::bad_alloc::ctor_dtor	100.0	253
 matched/008cee10_Global_ReleaseSingleton.cpp	a8ba057bde56	008cee10	Global_ReleaseSingleton	100.0	29
 matched/008cee60_sr_Projectile_vf54.cpp	29ec44a6c6c4	008cee60	sr::Projectile::vf54	100.0	26
@@ -14681,6 +14685,7 @@ matched/008fb3e0_Obj_SetPairAndNotify.cpp	16006291e681	008fb3e0	Obj_SetPairAndNo
 matched/008fb410_sr_botPlayer_vf1C.cpp	2636c2c15f32	008fb410	sr::botPlayer::vf1C	100.0	60
 matched/008fb450_std_bad_alloc_ctor_dtor.cpp	9b6446483f3f	008fb450	std::bad_alloc::ctor_dtor	100.0	253
 matched/008fb580_sr_botPlayer_vf2B.cpp	52aeb7029d06	008fb580	sr::botPlayer::vf2B	100.0	139
+matched/008fb610_sr_botPlayer_vf2C.cpp	465a8d49e5e3	008fb610	sr::botPlayer::vf2C	100.0	240
 matched/008fbae0_Body_UpdateFromSource.cpp	5ec94b0abdba	008fbae0	Body_UpdateFromSource	66.2	237
 matched/008fbbd0_sr__botPlayer__vf30.cpp	48f3aadc7770	008fbbd0	sr::botPlayer::vf30	100.0	91
 matched/008fbc30_sr_botPlayer_vf1B.cpp	4f9f56b6f0fe	008fbc30	sr::botPlayer::vf1B	100.0	140
@@ -15421,6 +15426,7 @@ matched/00976690_Buf_ShiftWordsBack.cpp	0bb6dd438b4b	00976690	Buf_ShiftWordsBack
 matched/00976770_Generic_ObfuscatedTypeOf_unsigned_long__vf00.cpp	fcfa5495dbbe	00976770	Generic::ObfuscatedTypeOf<unsigned_long>::vf00	100.0	33
 matched/009767a0_Class_DestroyObfuscatedArrays.cpp	0a3348ebf566	009767a0	Class_DestroyObfuscatedArrays	100.0	157
 matched/00976af0_Ordinal_DispatchFlaggedSelection.cpp	25e90c99ed71	00976af0	Ordinal_DispatchFlaggedSelection	100.0	174
+matched/00976d30_Ordinal_InitResourceLinks.cpp	35c1a7d4b3cc	00976d30	Ordinal_InitResourceLinks	51.0	240
 matched/00976e20_w_Ordinal_5020.cpp	494cbd083977	00976e20	w_Ordinal_5020	100.0	49
 matched/00978690_Init_ResetBoundsAndFlag.cpp	7f2163e0d1e5	00978690	Init_ResetBoundsAndFlag	100.0	31
 matched/00978720_Getter_StringAt0xC.cpp	0f5acbdc58b3	00978720	Getter_StringAt0xC	100.0	18

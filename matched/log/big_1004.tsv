@@ -1,0 +1,3 @@
+008ceb10	100.0	300	4	default	Hnd wrapper Get() for handle + static Zero Vec3
+008fb610	100.0	240	2	default	RefStr in inner {} scope keeps handle=0 after its dtor
+00976d30	51.0	2400	60	default	one extra mov ebp,eax (copy of out-param n) shifts the rest; else identical. others[idx] via Slot2* e=&others[idx] (sister 00976af0); a/b via char* base=this+12*i
