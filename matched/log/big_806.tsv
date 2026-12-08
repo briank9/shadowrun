@@ -1,0 +1,3 @@
+0094cad0	100.0	52	2	-	ctor; forceinline mid-order handle Resolve, align16 Quat local, Pair member zero-ctor
+00984620	100.0	185	11	/O2 /Gy /EHsc /arch:SSE2 /MD	real size 212 (TSV 209); real STL vector erase (_SECURE_SCL 0) via cursor struct {vec*, iterator}
+00b35310	35.9	114	11	-	only edi push placement differs (shrink-wrapped around rep movsd; original in prologue); tried flags/source shapes

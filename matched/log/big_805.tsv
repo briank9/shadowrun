@@ -1,0 +1,3 @@
+00804140	100.0	28	4	-	inline Vec3::IsValid static FLT_MAX + memberwise Vec3 operator= copy
+0083f7a0	80.4	193	20	-	member ctors (a(1),b(0),t(-999999),f) give the preloaded 0/1.0/-999999 regs; remaining store scheduling (+0x60 vs +0x70, 3.0 reg) unsolved
+00864d10	100.0	72	3	-	handle Resolve (pre order) forceinline + if(o); Vec3 user copy ctor, static via inline accessor
