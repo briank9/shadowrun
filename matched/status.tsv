@@ -11237,7 +11237,9 @@ matched/00838560_std_Allocate_ElemC.cpp	b64894cd735a	00838560	std::bad_alloc::ct
 matched/008385f0_Array_FillRange12.cpp	b17cbfbc4de1	008385f0	Array_FillRange12	100.0	40
 matched/008387f0_Util_CopyRecord12Range.cpp	58d64c65deaf	008387f0	Util_CopyRecord12Range	100.0	47
 matched/00838820_Struct_CopyTriple8B.cpp	8e3b8c4a7690	00838820	Struct_CopyTriple8B	100.0	47
+matched/008388a0_sr_State_MoveToFire_vf01.cpp	3b5955f2618f	008388a0	sr::State_MoveToFire::vf01	100.0	172
 matched/00838950_sr_State_MoveToFire_vf02.cpp	318ccac878f3	00838950	sr::State_MoveToFire::vf02	100.0	149
+matched/00838ac0_sr_State_MoveToFire_vf37.cpp	295a86afd307	00838ac0	sr::State_MoveToFire::vf37	100.0	172
 matched/00838be0_Array_CopyBackward0xc.cpp	de7df4e006dc	00838be0	Array_CopyBackward0xc	100.0	44
 matched/00838c20_Array_CopyVec3Dwords.cpp	8ec259264395	00838c20	Array_CopyVec3Dwords	100.0	47
 matched/00838c70_Sort_Records12Bytes.cpp	aa08ee8a7fab	00838c70	Sort_Records12Bytes	100.0	157
@@ -11261,6 +11263,7 @@ matched/0083bab0_sr_State_Investigate_vf17.cpp	77e2f57484cb	0083bab0	sr::State_I
 matched/0083bac0_sr_State_Investigate_vf18.cpp	5bcccbf3e6fc	0083bac0	sr::State_Investigate::vf18	100.0	3
 matched/0083bad0_sr_State_Investigate_vf41.cpp	3619d641a76f	0083bad0	sr::State_Investigate::vf41	100.0	3
 matched/0083bda0_sr_State_Investigate_vf00.cpp	5e7df4d07946	0083bda0	sr::State_Investigate::vf00	100.0	33
+matched/0083c1c0_sr_State_Investigate_vf36.cpp	c51460904a23	0083c1c0	sr::State_Investigate::vf36	100.0	172
 matched/0083c270_sr_State_Investigate_vf37.cpp	61eaf5527fa3	0083c270	sr::State_Investigate::vf37	100.0	135
 matched/0083c5d0_std_bad_alloc_ctor_dtor.cpp	bdae3ca6c831	0083c5d0	std::bad_alloc::ctor_dtor	100.0	251
 matched/0083ca80_Singleton_Release_H.cpp	b22bc6f7244a	0083ca80	Singleton_Release_H	100.0	29
@@ -11282,6 +11285,7 @@ matched/0083dfe0_sr_State_Search_vf18.cpp	fd32863482fa	0083dfe0	sr::State_Search
 matched/0083dff0_sr_State_Search_vf41.cpp	ab64a9cd8bf6	0083dff0	sr::State_Search::vf41	100.0	3
 matched/0083e130_sr_State_Search_vf00.cpp	625385e0c0f1	0083e130	sr::State_Search::vf00	100.0	33
 matched/0083e210_sr_State_Search_vf02.cpp	fa96dfafe479	0083e210	sr::State_Search::vf02	100.0	62
+matched/0083e250_sr_State_Search_vf3B.cpp	10675048d603	0083e250	sr::State_Search::vf3B	100.0	172
 matched/0083e300_sr_State_Search_vf37.cpp	af7f91c02370	0083e300	sr::State_Search::vf37	100.0	91
 matched/0083e360_sr__State_Search__vf17.cpp	cb66b0450553	0083e360	sr::State_Search::vf17	100.0	99
 matched/0083e520_std_bad_alloc_ctor_dtor.cpp	4bf8e56951e4	0083e520	std::bad_alloc::ctor_dtor	100.0	251
@@ -12552,6 +12556,7 @@ matched/008adfb0_std_bad_alloc_ctor_dtor.cpp	95c055016040	008adfb0	std::bad_allo
 matched/008ae4e0_Global_ReleaseSingletonL.cpp	a3da096bce90	008ae4e0	Global_ReleaseSingletonL	100.0	29
 matched/008ae510_Obj_DestroySixMembers.cpp	a61790587e29	008ae510	Obj_DestroySixMembers	100.0	154
 matched/008ae860_Obj_ScalarDeletingDtorF.cpp	1e91943ce1f2	008ae860	Obj_ScalarDeletingDtorF	100.0	33
+matched/008ae890_Obj_ResetEncodedSlots.cpp	59235e09d2b2	008ae890	Obj_ResetEncodedSlots	100.0	172
 matched/008ae940_Table_GetDwordAt.cpp	59f9b953237e	008ae940	Table_GetDwordAt	100.0	13
 matched/008ae940_Table_GetDwordAt.cpp	59f9b953237e	008ae940	Table_GetDwordAt	100.0	13
 matched/008aebf0_std_length_error_ctor_dtor.cpp	adb9ff0575b8	008aebf0	std::length_error::ctor_dtor	100.0	95
@@ -12883,6 +12888,7 @@ matched/008c9f10_PickupListener_vf01.cpp	b590463dd45e	008c9f10	PickupListener::v
 matched/008c9fc0_PickupListener_vf02.cpp	750bf6552d3f	008c9fc0	PickupListener::vf02	100.0	34
 matched/008ca6a0_sr_BipedGlue_vf2A.cpp	ac49985718f9	008ca6a0	sr::BipedGlue::vf2A	100.0	143
 matched/008cad80_sr_BipedGlue_vf33.cpp	f90e2a1a370f	008cad80	sr::BipedGlue::vf33	100.0	160
+matched/008cbaa0_sr_BipedGlue_vf20.cpp	57a5b559a1df	008cbaa0	sr::BipedGlue::vf20	100.0	172
 matched/008cbb50_List_ClearAndFree.cpp	0f53aa2004d4	008cbb50	List_ClearAndFree	100.0	57
 matched/008cbba0_Obj_CloseThenFreeField4B.cpp	d9bdcee83d53	008cbba0	Obj_CloseThenFreeField4B	100.0	32
 matched/008cbbc0_std_length_error_ctor_dtor.cpp	e27bd2f62b84	008cbbc0	std::length_error::ctor_dtor	100.0	138

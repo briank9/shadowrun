@@ -1,0 +1,3 @@
+0083e250	100.0	150	1	default	copied State_Calm vf3B; float <= 0.5f literal gives movss/comiss
+008ae890	100.0	300	2	default	ctor: 4+2 zeroed words as two sub-structs, 7 Enc members (EH map)
+008cbaa0	100.0	120	1	default	two handle resolves: 1st mid order, 2nd pre order
