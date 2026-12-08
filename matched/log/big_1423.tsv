@@ -1,0 +1,3 @@
+00554020	94.5	92	16	default	register choice only (eax/ecx/edx for arg leas); Mat34 copy ctor, Mat44 copy ctor + op*, scoped temp
+00585dd0	100.0	14	1	default	stdcall if-chain of IsAncestorOf(global) returns; last as ?: 14 : 0
+006a5920	100.0	185	20	default	StrBuf local with throw() dtor (no -1 state); char* nm = s.p and Resolve() as separate statements fixed zero-reg/ebx/ebp allocation

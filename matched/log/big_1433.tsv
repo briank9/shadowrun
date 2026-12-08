@@ -1,0 +1,3 @@
+00609820	100.0	61	5	default	Quat& return (mov eax,ecx), g_zero/g_one copied to locals, int-mask fabs
+00673fd0	100.0	170	18	default (ltcg.py)	_bstr_t local; needs LTCG (noinline ctor in file) to keep m in esi; state-0 store order differs
+0083a2b0	100.0	0	1	/MD (existing)	already MATCH (real STL _Sort), skipped

@@ -1,0 +1,3 @@
+006ef700	70.8	300	34	default	switch(12 first, 9) + Tag vcall via Session* ok; stuck: original 2nd loop over g_localUsers (0x153cdc0) is unrotated top-test (cmp esi,0x10;jae;...;jmp), every for/while/goto/flag variant rotates; sisters 00710190/007116a0 same shape
+0077d7f0	77.0	700	40	default	handle Resolve mid order x2 + Color(0xff) ctor/operator= + vcalls; rest exact; stuck on first resolve: original copies e.obj eax->ebp (no coalescing), plain forms coalesce (34.8%), 2-test Resolve2 gives 77%
+008163f0	100.0	330	5	default	Resolve mid order + Info{volatile int kind} from 0x5bdcd0 (gives mov ecx,[eax];test) + GetKind result named before the g_1277b7c vcall

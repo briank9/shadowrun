@@ -1,0 +1,3 @@
+00b8d8b8	100.0	28	1	/O1 /Oy- /Gy	x87 XUI anchor layout; off.z const folded, pos.z + 0.0 (double literal)
+004a4a40	100.0	23	1	/Od /arch:SSE2	/Od double ternaries into float locals; real size 295 (TSV 293)
+0051a780	100.0	65	7	default	Shape dtor: handle loop + Buf/delete[] members; int n=count read as dword, unsigned short i < (unsigned short)n
