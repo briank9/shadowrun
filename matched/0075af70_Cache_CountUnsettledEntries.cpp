@@ -1,0 +1,77 @@
+// STATUS: MATCH
+struct Cache;
+struct Obj;
+struct Entry { char pad_0[0x11c]; unsigned h; };
+struct CacheIter {
+    Cache* cache;
+    int pos;
+    CacheIter(Cache* c) : cache(c), pos(0) {}
+    void Reset();          // 0x480c70
+    Entry* Next();         // 0x480de0
+    void Release();        // 0x480d20
+};
+
+struct Unit;
+struct HandleEntry { void* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];
+
+__forceinline void* ResolvePre(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  void* o = q->obj; unsigned t = q->tag;
+  unsigned hh = h;
+  volatile HandleEntry e;
+  e.obj = o;
+  e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
+__forceinline void* ResolveMid(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  void* o = q->obj; unsigned t = q->tag;
+  volatile HandleEntry e;
+  e.obj = o;
+  unsigned hh = h;
+  e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
+
+struct Unit {
+  virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+  virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+  virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
+  virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
+  virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+  virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+  virtual void v18(); virtual void v19(); virtual void v1a(); virtual void v1b();
+  virtual void v1c(); virtual void v1d(); virtual void v1e(); virtual void v1f();
+  virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+  virtual void v24(); virtual void v25(); virtual void v26();
+  virtual bool IsSettled();     // 0x9c
+  int pad_4[6];
+  unsigned h;                   // +0x1c
+  bool IsValueBelowThreshold(void* o);   // 0x8dc7e0
+};
+
+struct Mgr { char pad_0[0x1c]; char cache[1]; };
+
+// FUNCTION: 0075af70
+int __stdcall Cache_CountUnsettledEntries(Mgr* m)
+{
+  int count = 0;
+  __declspec(align(8)) CacheIter it((Cache*)m->cache);
+  it.Reset();
+  for (Entry* e = it.Next(); e != 0; e = it.Next()) {
+    it.Release();
+    Unit* u = (Unit*)ResolvePre(&g_HandleTable[e->h & 0xffff], e->h);
+    if (u) {
+      if (!u->IsValueBelowThreshold(ResolveMid(&g_HandleTable[u->h & 0xffff], u->h)) && !u->IsSettled())
+        count++;
+    }
+  }
+  return count;
+}
