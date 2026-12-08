@@ -1,0 +1,3 @@
+00af68b0	100.0	57	1	default	hkArray reserve/expandOne + inline hkThreadMemory::allocateChunk (row 0xc) Node ctor
+00b7ad4b	92.3	187	22	/O1 /Gy	XUI handle lookup + callback chain; obj/page register swap in the inline lookup unresolved
+00b9a425	100.0	42	2	/O1 /Oy- /Gy	thiscall node walk + format/find/insert; str->data copied to a local before the find call

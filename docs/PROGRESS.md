@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-07 22:22 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-07 22:23 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 14,956 | 25,919 | `████████████░░░░░░░░` 57.70% |
-| **Code bytes** | 1,127,932 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 19.83% |
-| Close (90-99.9%) | 83 | | |
+| **Functions** | 14,960 | 25,919 | `████████████░░░░░░░░` 57.72% |
+| **Code bytes** | 1,128,610 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 19.84% |
+| Close (90-99.9%) | 84 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **341 functions/hour** (at this pace the remaining 10,963 would take ~1 days).
+Recent pace: **341 functions/hour** (at this pace the remaining 10,959 would take ~1 days).
 
 ## By function size
 
@@ -21,7 +21,7 @@ Recent pace: **341 functions/hour** (at this pace the remaining 10,963 would tak
 | 0-15 | 2,424 | 2,494 | `███████████████` 97.2% |
 | 16-63 | 7,403 | 8,816 | `█████████████░░` 84.0% |
 | 64-127 | 2,166 | 5,335 | `██████░░░░░░░░░` 40.6% |
-| 128-511 | 2,849 | 6,926 | `██████░░░░░░░░░` 41.1% |
+| 128-511 | 2,853 | 6,926 | `██████░░░░░░░░░` 41.2% |
 | 512-2047 | 114 | 2,041 | `█░░░░░░░░░░░░░░` 5.6% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -40,7 +40,7 @@ Recent pace: **341 functions/hour** (at this pace the remaining 10,963 would tak
 | `Tree` | 404 | 452 | `█████████████░░` 89.4% |
 | `w` | 374 | 436 | `█████████████░░` 85.8% |
 | `Array` | 265 | 373 | `███████████░░░░` 71.0% |
-| `Table` | 156 | 297 | `████████░░░░░░░` 52.5% |
+| `Table` | 157 | 297 | `████████░░░░░░░` 52.9% |
 | `Xui` | 181 | 295 | `█████████░░░░░░` 61.4% |
 | `std::length_error` | 225 | 227 | `███████████████` 99.1% |
 | `Stub` | 218 | 220 | `███████████████` 99.1% |
@@ -65,8 +65,11 @@ Recent pace: **341 functions/hour** (at this pace the remaining 10,963 would tak
 
 | address | function | bytes |
 |---|---|---:|
+| [00434b90](../matched/00434b90_CSettings_Video_vf0C.cpp) | `CSettings_Video::vf0C` | 170 |
+| [00431540](../matched/00431540_CPrivateMatch_Setup_Advanced_vf12.cpp) | `CPrivateMatch_Setup_Advanced::vf12` | 170 |
 | [00abc030](../matched/00abc030_Phys_AppendContactPoint.cpp) | `Phys_AppendContactPoint` | 169 |
 | [004b3440](../matched/004b3440_Anim_AnimHolder_vf14.cpp) | `Anim::AnimHolder::vf14` | 168 |
+| [00b9a425](../matched/00b9a425_Table_BuildFromNodes.cpp) | `Table_BuildFromNodes` | 169 |
 | [0049e4b0](../matched/0049e4b0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 168 |
 | [00982450](../matched/00982450_Obj_SetDirtyFlagsForSlots.cpp) | `Obj_SetDirtyFlagsForSlots` | 169 |
 | [0096d2f0](../matched/0096d2f0_Wrap_00468cc0.cpp) | `Wrap_00468cc0` | 169 |
@@ -77,6 +80,3 @@ Recent pace: **341 functions/hour** (at this pace the remaining 10,963 would tak
 | [00752df0](../matched/00752df0_sr_srGameType_vf4A.cpp) | `sr::srGameType::vf4A` | 170 |
 | [008c9f10](../matched/008c9f10_PickupListener_vf01.cpp) | `PickupListener::vf01` | 169 |
 | [0054cab0](../matched/0054cab0_Obj_ReleaseHandleSetPair.cpp) | `Obj_ReleaseHandleSetPair` | 170 |
-| [0054ca00](../matched/0054ca00_Obj_SetHandleAndNotify_0054ca00.cpp) | `Obj_SetHandleAndNotify_0054ca00` | 170 |
-| [0054c950](../matched/0054c950_TestNode_ReleaseAndSetKey.cpp) | `TestNode_ReleaseAndSetKey` | 170 |
-| [00543a00](../matched/00543a00_Elemental_Root_vf0F.cpp) | `Elemental::Root::vf0F` | 170 |

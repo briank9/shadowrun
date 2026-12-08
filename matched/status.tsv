@@ -984,6 +984,7 @@ matched/00431000_Handle_CloseAndZero.cpp	b95181435e83	00431000	Handle_CloseAndZe
 matched/004310e0_Xui_ApplyTextColorToList.cpp	d876dfd79f4a	004310e0	Xui_ApplyTextColorToList	100.0	244
 matched/00431310_w_InitializeCriticalSection_dup.cpp	33045ec6f435	00431310	w_InitializeCriticalSection_dup	100.0	13
 matched/00431410_CPrivateMatch_Setup_Advanced_vf03.cpp	2af9794784d0	00431410	CPrivateMatch_Setup_Advanced::vf03	16.9	295
+matched/00431540_CPrivateMatch_Setup_Advanced_vf12.cpp	02554f3f67ca	00431540	CPrivateMatch_Setup_Advanced::vf12	100.0	170
 matched/004315f0_MatchMenu_InitSpinnersAndButtons.cpp	69ff45fa9f67	004315f0	MatchMenu_InitSpinnersAndButtons	100.0	273
 matched/00432040_CPrivateMatch_Setup_Advanced_vf02.cpp	e9685cefbb6d	00432040	CPrivateMatch_Setup_Advanced::vf02	100.0	177
 matched/00432100_Ctor_SetTypeTag14_00432100.cpp	8b6d027e0555	00432100	Ctor_SetTypeTag14_00432100	100.0	30
@@ -1048,7 +1049,7 @@ matched/00434620_CSettings_Video_Advanced_vf12.cpp	2a479896f4a3	00434620	CSettin
 matched/00434700_Vec_SizeOf8ByteElems.cpp	5801e6c643ce	00434700	Vec_SizeOf8ByteElems	100.0	19
 matched/00434730_Screen_SwitchWithTransition.cpp	79d21a7c2c30	00434730	Screen_SwitchWithTransition	100.0	409
 matched/004348d0_CSettings_Video_vf02.cpp	05fa00462b4f	004348d0	CSettings_Video::vf02	100.0	255
-matched/00434b90_CSettings_Video_vf0C.cpp	4e785a8d23f0	00434b90	CSettings_Video::vf0C	65.9	170
+matched/00434b90_CSettings_Video_vf0C.cpp	c4854049cfcf	00434b90	CSettings_Video::vf0C	100.0	170
 matched/00434c40_CSettings_Video_Advanced_vf03.cpp	a627ab6c7d70	00434c40	CSettings_Video_Advanced::vf03	23.1	376
 matched/00434f80_CSettings_Video_vf0A.cpp	89dc919c7eb5	00434f80	CSettings_Video::vf0A	100.0	163
 matched/00435030_CSettings_Video_vf12.cpp	46935ca8ffe3	00435030	CSettings_Video::vf12	100.0	190
@@ -14998,6 +14999,7 @@ matched/00af4220_Havok_RegisterDispatchTable.cpp	77b029790a6a	00af4220	Havok_Reg
 matched/00af42f0_Slots_InsertFirstFree.cpp	5358285a85f4	00af42f0	Slots_InsertFirstFree	100.0	49
 matched/00af4c50_Handle_InitAndAllocTls.cpp	22069be9f7a3	00af4c50	Handle_InitAndAllocTls	100.0	43
 matched/00af4fd0_Handle_InitAndAllocTlsB.cpp	aa57c2e99a1b	00af4fd0	Handle_InitAndAllocTlsB	100.0	43
+matched/00af68b0_Mem_AllocTlsSlot.cpp	9d0f94d0f979	00af68b0	Mem_AllocTlsSlot	100.0	169
 matched/00af7670_Havok_hk_00af7670.cpp	ed3144fc5770	00af7670	Havok::hk_00af7670	100.0	24
 matched/00af78c0_Vec_ReserveNextSlot_00af78c0.cpp	87bff8321906	00af78c0	Vec_ReserveNextSlot_00af78c0	100.0	43
 matched/00af7980_Vec_FreeAndResetFlags.cpp	85036869f6f9	00af7980	Vec_FreeAndResetFlags	100.0	82
@@ -15423,6 +15425,7 @@ matched/00b79bc3_Singleton_GetVariantZero.cpp	b7874dcbd8b8	00b79bc3	Singleton_Ge
 matched/00b79dd4_Singleton_GetVariantZeroB.cpp	814f790578db	00b79dd4	Singleton_GetVariantZeroB	100.0	45
 matched/00b79e01_Static_InitDirectionDescriptor.cpp	615003f05360	00b79e01	Static_InitDirectionDescriptor	100.0	134
 matched/00b7acff_Class_LookupFieldIfNonNull.cpp	81a4ab16b480	00b7acff	Class_LookupFieldIfNonNull	31.8	17
+matched/00b7ad4b_Handle_NotifyCallbacks.cpp	0e90a8f4d41d	00b7ad4b	Handle_NotifyCallbacks	92.3	169
 matched/00b7aeca_Tree_VisitAncestorsCallback.cpp	cacb2226256e	00b7aeca	Tree_VisitAncestorsCallback	96.3	109
 matched/00b7af3c_Map_FreeBuckets.cpp	577bc911268c	00b7af3c	Map_FreeBuckets	31.4	44
 matched/00b7afe6_HashTable_LookupStringKeyAndInsert.cpp	5ce896078e73	00b7afe6	HashTable_LookupStringKeyAndInsert	52.9	34
@@ -16004,6 +16007,7 @@ matched/00b99ca2_Table_ClearEntries.cpp	64f7f2d104d1	00b99ca2	Table_ClearEntries
 matched/00b99cf1_Query_ResolveAndApply.cpp	6b4ade6c9644	00b99cf1	Query_ResolveAndApply	100.0	156
 matched/00b99efe_Obj_StoreValueThenCall.cpp	f9541d361bdd	00b99efe	Obj_StoreValueThenCall	100.0	24
 matched/00b99f16_Obj_StoreAndInit.cpp	74d1d7715225	00b99f16	Obj_StoreAndInit	100.0	24
+matched/00b9a425_Table_BuildFromNodes.cpp	29e9b0d24f8c	00b9a425	Table_BuildFromNodes	100.0	169
 matched/00b9a5ee_Init_Vec4Defaults.cpp	6a6c53495f43	00b9a5ee	Init_Vec4Defaults	100.0	23
 matched/00b9a60a_Vec4_Zero.cpp	6e0f231e49ca	00b9a60a	Vec4_Zero	100.0	20
 matched/00b9a61e_Buffer_FreeOwned.cpp	61486e466fbf	00b9a61e	Buffer_FreeOwned	100.0	14
