@@ -1,0 +1,3 @@
+00865e60	100.0	300	1	default	OrderFormsrEvent new from resolved handle team; copy of 007ab080 + mid-order Resolve
+008952f0	100.0	420	5	default	ErrorLog local (copy of 0053a000) + Ent* local reused for &e->team gives lea
+008b64f0	100.0	150	1	default	fabsf(a-b)<0.5f x3 + Vec3::Max() static (from 008189e0); real size 305 (TSV 293)

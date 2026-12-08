@@ -1,0 +1,3 @@
+00455530	89.0	1100	55	default	setup regs/order differ (n->esi before 2nd wcsnlen arg; start copied eax->edi); loop+dtors match
+00635080	100.0	420	9	default	10/18/36-byte short-array structs, BlkA/BlkB with explicit memberwise operator=
+006c2db0	100.0	240	1	default	handle-table loop (pre order Resolve) copied from 006c2430

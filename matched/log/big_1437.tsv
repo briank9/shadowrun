@@ -1,0 +1,3 @@
+007beea0	42.1	1500	31	default	logic identical; e.obj loaded to eax+copied to ebp in original (early ret via eax), ours loads straight to ebp; if(o) return o forms const-fold tail
+00909360	100.0	240	2	default	dtor: two hand PtrVec members (size via first?last-first:0), vf7 loops
+00b37f80	100.0	600	11	/O2 /Gy	x87 Havok getSupport(+dir/-dir) pick; sister 00b37d10; l1 >= l2; l1 written inline, l2 via dot3
