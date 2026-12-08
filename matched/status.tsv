@@ -12855,6 +12855,7 @@ matched/008c9360_sr_BipedGlue_vf38.cpp	f39bf0c3944a	008c9360	sr::BipedGlue::vf38
 matched/008c97c0_sr_ClimbableContact_vf00.cpp	780adf2c12b5	008c97c0	sr::ClimbableContact::vf00	100.0	34
 matched/008c9c90_sr_BipedGlue_vf32.cpp	ded93ac823e6	008c9c90	sr::BipedGlue::vf32	100.0	24
 matched/008c9dd0_Msg_FillRecordType13.cpp	a08b62e51f06	008c9dd0	Msg_FillRecordType13	100.0	72
+matched/008c9f10_PickupListener_vf01.cpp	b590463dd45e	008c9f10	PickupListener::vf01	100.0	169
 matched/008c9fc0_PickupListener_vf02.cpp	750bf6552d3f	008c9fc0	PickupListener::vf02	100.0	34
 matched/008ca6a0_sr_BipedGlue_vf2A.cpp	ac49985718f9	008ca6a0	sr::BipedGlue::vf2A	100.0	143
 matched/008cad80_sr_BipedGlue_vf33.cpp	f90e2a1a370f	008cad80	sr::BipedGlue::vf33	100.0	160
@@ -12877,6 +12878,7 @@ matched/008cd700_sr_MotionVariant_vf00.cpp	4834064981c6	008cd700	sr::MotionVaria
 matched/008cd730_Stub_Noop_I.cpp	e4f4912f3107	008cd730	Stub_Noop_I	100.0	29
 matched/008cd7d0_sr_MotionVariantData_vf00.cpp	03eafcdfc1a5	008cd7d0	sr::MotionVariantData::vf00	100.0	39
 matched/008cdb40_std_bad_alloc_ctor_dtor.cpp	dc09b9920068	008cdb40	std::bad_alloc::ctor_dtor	100.0	253
+matched/008cdc40_sr_MotionVariantData_vf01.cpp	0e839e99c932	008cdc40	sr::MotionVariantData::vf01	100.0	169
 matched/008cdcf0_Global_ReleaseSingleton_01959ea4.cpp	337287b30c60	008cdcf0	Global_ReleaseSingleton_01959ea4	100.0	29
 matched/008cdd80_sr_Device_vf00.cpp	dd68f4183127	008cdd80	sr::Device::vf00	100.0	39
 matched/008ce0f0_Table_GetValueByKey3.cpp	e52db821dea3	008ce0f0	Table_GetValueByKey3	100.0	69
@@ -13749,6 +13751,8 @@ matched/00967590_Obj_SignalSlotEvent16.cpp	bfcd7f278997	00967590	Obj_SignalSlotE
 matched/00968530_Obj_SmoothAndUpdateFrame.cpp	d38b72e6b419	00968530	Obj_SmoothAndUpdateFrame	100.0	135
 matched/009685c0_Obj_TryNotifyOnCondition.cpp	d3eec8bfe0d3	009685c0	Obj_TryNotifyOnCondition	100.0	50
 matched/0096b9c0_Anim_IsGroundedState.cpp	d3e3d9a28c69	0096b9c0	Anim_IsGroundedState	100.0	130
+matched/0096d240_Obj_CopyVec4FromHandle.cpp	b0582eee8bfe	0096d240	Obj_CopyVec4FromHandle	100.0	169
+matched/0096d2f0_Wrap_00468cc0.cpp	7b32266f9441	0096d2f0	Wrap_00468cc0	100.0	169
 matched/0096e2c0_StrTable_FindByKey.cpp	4090ad342929	0096e2c0	StrTable_FindByKey	57.2	138
 matched/00970480_Map_FindLowerBoundInt.cpp	3c07516be808	00970480	Map_FindLowerBoundInt	100.0	98
 matched/00973030_std_length_error_ctor_dtor.cpp	f3d63963f8cb	00973030	std::length_error::ctor_dtor	100.0	95
@@ -13856,6 +13860,7 @@ matched/00982190_Bits_CompareBlock10.cpp	317ea51c02c3	00982190	Bits_CompareBlock
 matched/00982290_sr_MagicEffectsUpdate_vf1E.cpp	230ccd877e61	00982290	sr::MagicEffectsUpdate::vf1E	100.0	11
 matched/009822a0_Flags_SetBitForObject.cpp	72d77a19a02f	009822a0	Flags_SetBitForObject	100.0	159
 matched/00982430_Wrap_Forward00982340.cpp	b8e9a9bf49a5	00982430	Wrap_Forward00982340	100.0	24
+matched/00982450_Obj_SetDirtyFlagsForSlots.cpp	f4610428218a	00982450	Obj_SetDirtyFlagsForSlots	100.0	169
 matched/00982500_Wrap_SetBitForObjectA.cpp	26ba4a78ba4d	00982500	Wrap_SetBitForObjectA	100.0	19
 matched/00982520_Wrap_CallWithMode2.cpp	281e01034230	00982520	Wrap_CallWithMode2	100.0	19
 matched/00982540_Obj_InitAndSetupSlots.cpp	80b7d3e93280	00982540	Obj_InitAndSetupSlots	100.0	38
@@ -14822,6 +14827,7 @@ matched/00abb500_hkHingeConstraintData_vf03.cpp	9ce83ede8686	00abb500	hkHingeCon
 matched/00abbcf0_hkHingeConstraintData_vf00.cpp	42c33287f6c1	00abbcf0	hkHingeConstraintData::vf00	100.0	49
 matched/00abbed0_hkGenericConstraintData_vf02.cpp	04c9315bb53e	00abbed0	hkGenericConstraintData::vf02	100.0	10
 matched/00abbee0_hkGenericConstraintData_vf03.cpp	eb5d716a76df	00abbee0	hkGenericConstraintData::vf03	100.0	6
+matched/00abc030_Phys_AppendContactPoint.cpp	b5e39be3ee65	00abc030	Phys_AppendContactPoint	100.0	169
 matched/00abc950_Physics_JacobianFromRecord.cpp	e40e34d0af3f	00abc950	Physics_JacobianFromRecord	100.0	149
 matched/00abcf70_Collision_BuildPairBounds.cpp	4ed75ac445ee	00abcf70	Collision_BuildPairBounds	100.0	149
 matched/00abd780_hkGenericConstraintData_vf00.cpp	1ac7f750e29c	00abd780	hkGenericConstraintData::vf00	100.0	48

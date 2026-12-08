@@ -1,0 +1,3 @@
+0096d2f0	100.0	12	1	default	twin of 0096d240 (bone +0x648, out +0x6a0)
+00982450	100.0	30	2	default	Slot local[9] + rows[32][9]; direct indexing in single-slot path
+00abc030	100.0	53	2	/O2 /Gy	Havok generic-constraint cmd handler (copied 00abc950 shape)
