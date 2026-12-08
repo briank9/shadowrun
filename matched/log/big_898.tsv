@@ -1,0 +1,3 @@
+00513b30	100.0	34	2	-	Vec4 local align(16), float arg via fld
+00518fc0	100.0	41	4	-	int c = (*byteptr)++ gives mov al/movzx/add al form
+00578170	86.2	157	18	-	decl ptr in eax vs edi (reg alloc), tried locals order/inline helpers/C-style COM vtbl/volatile

@@ -1,0 +1,3 @@
+008b9b30	100.0	300	2	-	real size 232 (TSV 225)
+008e3df0	100.0	240	2	-	ElemVec{count,res,data,cap} w/ inline delete[] dtor
+00af2490	20.0	500	2	/O2 /Gy /QIfist	Havok hkToIntFast inline-asm fistp dword, not reproducible without asm
