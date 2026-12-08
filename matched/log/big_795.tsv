@@ -1,0 +1,3 @@
+0077baa0	100.0	114	8	-	SrLocalUser ctor; voice mgr call is thiscall on the global (ecx loaded for test)
+00787510	100.0	61	5	-	WS by-value param + pack(2){__int64;short} by-value struct (movq+mov cx)
+007f5e20	100.0	35	1	-	serializer from 004b2110 template (Finder in dead arg slot)

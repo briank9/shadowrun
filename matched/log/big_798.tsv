@@ -1,0 +1,3 @@
+0042bf60	97.1	73	9	-	existing partial kept; eax/edx/ecx rotation on handle loads (likely LTCG reg alloc), 8 variants no change
+004674b0	100.0	28	2	/O2 /Gy /EHsc /arch:SSE2 /MD	RcStr(a,b) concat ctor, from 00467650 template
+00485c30	100.0	43	3	/O2 /Gy /EHsc /arch:SSE2 /MD	DecodePointer hook + ScopedLock + real VS2005 map iteration (end cached in local)

@@ -1,0 +1,3 @@
+0087c160	91.3	600	13	/O2 /Gy /EHsc /arch:SSE2 /MD	list<Entry*> push_back of new 3-int entry; only ecx/edx swap left
+00886510	100.0	240	1	-	handle resolve (mid order) + float-arg loop
+009240a0	100.0	300	3	-	implicit operator= via &Rec::operator=; +0xc member has empty user operator=
