@@ -1,0 +1,3 @@
+0058b040	100.0	21	1	-	thiscall, archive vslot 6, ret 8 unused arg
+006a1370	100.0	122	5	-	virtual dtor, lazy log channel; LogCfg::On(lvl) helper for cmp order
+00721850	100.0	64	1	-	NetMessage send template 0071e910 + inline mode==2 Read/Write helper

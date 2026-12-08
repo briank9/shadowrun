@@ -1,0 +1,3 @@
+00b8649c	100.0	31	2	/O1 /Oy- /Gy	switch writer, float cases x87 (no SSE2); real size 344 (TSV 310)
+00b9f27b	100.0	29	2	/O1 /Gy	thiscall resource text loader, fn-ptr globals, /GS arrays
+0043c540	100.0	82	10	-	fixed 98.4% partial: named key ptr local + chained call->first[sub] (no Vec* local)

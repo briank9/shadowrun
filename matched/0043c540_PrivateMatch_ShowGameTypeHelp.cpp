@@ -1,4 +1,4 @@
-// STATUS: 98.4% eax/edx swap around vector index after f43c0f0
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -40,8 +40,8 @@ struct Opt { char pad[0x1c]; int f1c; char pad20[0x20c - 0x20]; Sub s20c; char p
 // FUNCTION: 0043c540
 void Opt::PrivateMatch_ShowGameTypeHelp(int idx, int sub) {
     if (g_busy) return;
-    Vec* v = s20c.f43c0f0(&f21c[idx]);
-    int mode = v->first[sub];
+    int* q = &f21c[idx];
+    int mode = s20c.f43c0f0(q)->first[sub];
     Book* b = g_sys->GetBook();
     __int64 key = mode;
     Info* inf = b->f744dc0(&key);
