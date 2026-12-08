@@ -1,0 +1,3 @@
+00674aa0	100.0	300	2	/O2 /Gy /EHsc /arch:SSE2 /MD	new IO::ReadThread(Narrow(name).c_str(), name) + Start; inline c_str accessor fixed regs
+007095f0	100.0	400	2	-	real size 273 (TSV 267); scoped Lock in loop + handle Resolve via Hnd::Get (keeps sub=0 store before handle load)
+0084ac30	100.0	900	9	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 vectors (_SECURE_SCL 0, GameAlloc): v1<Rec48>.clear() (out-of-line _Copy_opt 0x8496b0), free loop, delete loop, v3.clear(), v2.clear()

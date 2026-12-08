@@ -1,0 +1,3 @@
+00bb15e1	100.0	0	0	-	already MATCH in repo
+00b8cd71	100.0	900	19	/O1 /Oy- /Gy	if(max==min){}else if(max<=min||max-min>=0) return calc; return end; fixed block order
+00b9673f	100.0	700	16	/O1 /Oy- /Gy	repeat len+count (CSE temp) instead of a newLen local fixed ebx/edi swap

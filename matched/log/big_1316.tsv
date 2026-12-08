@@ -1,0 +1,3 @@
+00b3efd0	20.8	93	3	/O2 /Gy /QIfist	Havok x87; original uses inline-asm fld/fistp dword (hkToIntFast), not reproducible without __asm
+00b75c9e	100.0	33	2	/O1 /Oy- /Gy	real size 300 (TSV 265); switch with swscanf locals
+00b87a87	85.3	272	22	/O1 /Oy- /Gy	register coloring stuck (p/cs/name rotate esi/edi/ebx); structure exact
