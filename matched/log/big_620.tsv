@@ -1,0 +1,3 @@
+008af3b0	100.0	57	3	default	virtual dtor, vector+buf members; zero chain end=last=first=0 gives xor eax + ascending stores
+0091fa60	100.0	33	1	default	ctor (returns this) with two WS members, Ghidra called it SharedStr_Assign
+00aa4330	100.0	129	3	default	Havok hkpWorld static updateFilterOnSinglePhantom (edi/esi regs + stack arg, caller in file); hkBool hidden-ptr returns

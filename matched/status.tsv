@@ -651,6 +651,7 @@ matched/00422b10_Dtor_EraseRangeAndFreeBuffer.cpp	8d31865283e2	00422b10	Dtor_Era
 matched/00422ba0_Holder_ReleaseResourceAndClear.cpp	1e9b165aad3b	00422ba0	Holder_ReleaseResourceAndClear	100.0	69
 matched/00422c00_Class_FreeBufferAt0x14.cpp	23329e2e0472	00422c00	Class_FreeBufferAt0x14	100.0	46
 matched/00422c30_Obj_DestroyOwnedDelete.cpp	1ea2ae60eb2f	00422c30	Obj_DestroyOwnedDelete	100.0	154
+matched/00422e20_Obj_Destroy_0x148Array.cpp	346ee356e078	00422e20	Obj_Destroy_0x148Array	100.0	186
 matched/00422fb0_Vignette1_ctor_dtor.cpp	b729c41b09a0	00422fb0	Vignette1::ctor_dtor	100.0	22
 matched/00422fd0_Vignette2_ctor_dtor.cpp	5b018c64e10c	00422fd0	Vignette2::ctor_dtor	100.0	22
 matched/00422ff0_Vignette3_ctor_dtor.cpp	e441481b5874	00422ff0	Vignette3::ctor_dtor	100.0	22
@@ -2224,6 +2225,7 @@ matched/00487ec0_Serialize_Fields0x14.cpp	fc296daed9f1	00487ec0	Serialize_Fields
 matched/00488070_Crypto_ReleaseContext.cpp	d77ea93d15f3	00488070	Crypto_ReleaseContext	100.0	54
 matched/004880b0_Rng_SeedAndFillTables.cpp	3151c7bfa462	004880b0	Rng_SeedAndFillTables	100.0	150
 matched/00488150_Wrap_ForwardTo880b0.cpp	4bf50fa7ddeb	00488150	Wrap_ForwardTo880b0	100.0	12
+matched/004881e0_Float_NormalizeToBits.cpp	426def1c56c1	004881e0	Float_NormalizeToBits	100.0	186
 matched/004882a0_Interp_MaskFraction.cpp	bc23d5f6ba5e	004882a0	Interp_MaskFraction	100.0	129
 matched/00488330_Math_ScaleToRange.cpp	29c0e4e76c71	00488330	Math_ScaleToRange	100.0	158
 matched/004883d0_Rand_PickInRangeMask.cpp	af0f4253be88	004883d0	Rand_PickInRangeMask	100.0	146
@@ -12892,6 +12894,7 @@ matched/008af0e0_Obj_ResetOwnedBuffer.cpp	1053d063d35e	008af0e0	Obj_ResetOwnedBu
 matched/008af110_std_bad_alloc_ctor_dtor.cpp	bcbe18d8314a	008af110	std::bad_alloc::ctor_dtor	100.0	76
 matched/008af180_w_memmove_s.cpp	24769833db7f	008af180	w_memmove_s	100.0	48
 matched/008af2b0_Vector_ClearAndFreeB.cpp	f2d8f796b337	008af2b0	Vector_ClearAndFreeB	100.0	46
+matched/008af3b0_sr_VocalizationTable_ctor_dtor.cpp	f5aef382ef66	008af3b0	sr::VocalizationTable::ctor_dtor	100.0	185
 matched/008af4b0_w_memmove_s.cpp	92fa6ee4d17a	008af4b0	w_memmove_s	100.0	49
 matched/008af580_sr_VocalizationTable_vf00.cpp	c14cca329413	008af580	sr::VocalizationTable::vf00	100.0	33
 matched/008af5b0_Array_CopyDwordsN.cpp	828c11336bac	008af5b0	Array_CopyDwordsN	100.0	46
@@ -13802,6 +13805,7 @@ matched/0091f370_Vector_GetCount48.cpp	c611fc3e32e1	0091f370	Vector_GetCount48	1
 matched/0091f3b0_Vector_CountElements56B.cpp	8b6bcf719b8d	0091f3b0	Vector_CountElements56B	100.0	33
 matched/0091f940_Util_FillPairRange.cpp	5f7ce592ab58	0091f940	Util_FillPairRange	100.0	42
 matched/0091f9c0_Fill_QwordCopyCount.cpp	ab653d5cf8d4	0091f9c0	Fill_QwordCopyCount	100.0	49
+matched/0091fa60_SharedStr_Assign.cpp	67e0fdbbb6fd	0091fa60	SharedStr_Assign	100.0	185
 matched/00921a50_Trigger_CheckRegionHit.cpp	c2892a0ebcd7	00921a50	Trigger_CheckRegionHit	68.0	2844
 matched/00922570_Table_SetEntryFlagInverted_00922570.cpp	8312dc639e38	00922570	Table_SetEntryFlagInverted_00922570	5.7	70
 matched/00922660_Obj_ReleaseRefPair.cpp	9b194de3140d	00922660	Obj_ReleaseRefPair	100.0	150
@@ -15088,6 +15092,7 @@ matched/00aa3e70_hkNullContactMgr_vf07.cpp	8d5ad4ed526c	00aa3e70	hkNullContactMg
 matched/00aa3e80_hkNullContactMgr_vf03.cpp	e56b9f91754a	00aa3e80	hkNullContactMgr::vf03	100.0	5
 matched/00aa3e90_hkNullContactMgr_vf08.cpp	1782cd1cdffa	00aa3e90	hkNullContactMgr::vf08	100.0	1
 matched/00aa4320_Havok_hk_00aa4320.cpp	65a41f759d73	00aa4320	Havok::hk_00aa4320	100.0	9
+matched/00aa4330_FUN_00aa4330.cpp	b4929daccbf9	00aa4330	FUN_00aa4330	100.0	185
 matched/00aa44a0_Thunk_SimAdvanceTimeStep.cpp	08c5b0837c83	00aa44a0	Thunk_SimAdvanceTimeStep	100.0	19
 matched/00aa44c0_Thunk_WorldSimulateTick.cpp	7ade858f5ac7	00aa44c0	Thunk_WorldSimulateTick	100.0	8
 matched/00aa44d0_Thunk_SyncIncrementAndUnlock.cpp	9286a899dfe4	00aa44d0	Thunk_SyncIncrementAndUnlock	100.0	8
