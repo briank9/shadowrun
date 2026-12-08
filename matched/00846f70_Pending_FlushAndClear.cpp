@@ -1,0 +1,42 @@
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <vector>
+
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+extern void* DAT_011e86d8;
+
+struct Node {
+  char pad_0[0x10];
+  ~Node();                                   // 0x480fc0
+  void operator delete(void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+};
+struct List {
+  char pad_0[0x20];
+  void UnlinkAll();                          // 0x480b10
+};
+struct Rec {
+  int a, b;
+  double t;
+  Rec& operator=(const Rec& o) { a = o.a; b = o.b; t = o.t; return *this; }
+};
+struct Pending {
+  char pad_0[0x20c];
+  std::vector<Rec> recs;                     // 0x20c
+  std::vector<Node*> nodes;                  // 0x21c
+  List list;                                 // 0x22c
+  int count;                                 // 0x24c
+  void FlushAndClear();
+};
+
+// FUNCTION: 00846f70
+void Pending::FlushAndClear()
+{
+  std::vector<Node*>::iterator e = nodes.end();
+  for (std::vector<Node*>::iterator it = nodes.begin(); it != e; ++it)
+    delete *it;
+  nodes.clear();
+  recs.clear();
+  list.UnlinkAll();
+  count = 0;
+}

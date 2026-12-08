@@ -1,0 +1,3 @@
+007fe1c0	100.0	200	1	default	serializer template from 004b8da0 (Finder + base vf01 + Read slot 6)
+008088e0	100.0	240	1	default	ctor from Bot_Guard template; member Range{a,b,c,bool} with inline ctor stored after vptr
+0080f060	100.0	150	1	default	serializer: base vf02 + separate s->Io(&f,n) calls (vslot 7)

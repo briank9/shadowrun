@@ -1,0 +1,3 @@
+00864c40	100.0	300	2	default	handle Resolve + dead volatile copy of 2nd handle after base call; !(t > 0.0f) for comiss order
+00adfc50	100.0	150	1	default	copy of 00adfad0 (tag 5, extra used[type+3])
+00ae0970	100.0	120	1	/O2 /Gy	copy of 00ae0a40 (Havok construction kit; cmd 0x14, size += 0x30)

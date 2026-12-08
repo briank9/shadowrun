@@ -1,0 +1,3 @@
+006e6f80	100.0	300	2	default	serializer: inline template operator<<(T&) -> Io(&x,sizeof(T)) vslot 7
+007533c0	100.0	600	11	default	NetLock guard in if; double return; both compared fields volatile give add ecx,-1 + load order
+00773330	100.0	240	1	default	bool vcalls; inline bool Idle(){return !ac&&!ad;} gives mov eax,1/xor eax,eax
