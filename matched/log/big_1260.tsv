@@ -1,0 +1,3 @@
+0058af10	63.0	250	14	-	vptr early via Props member sub-object; float const loads not interleaved xmm0/xmm1 (LTCG-like scheduling, cf 005cc9f0)
+005da3a0	94.5	129	8	-	only push 0xfff hoisted above not/and pair (tried volatile, loops, char* entry, inline helper)
+005eaa80	100.0	34	1	-	first try

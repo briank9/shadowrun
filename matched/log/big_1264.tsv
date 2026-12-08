@@ -1,0 +1,3 @@
+00988240	100.0	120	1	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of sister 00988610 + Game_Alloc/memcpy_s
+00ab4ac0	69.7	900	28	/O2 /Gy	Havok rotateInversePoints (x87); loop x87 operand/memory roles differ, invariant to expression order/flags
+00b18320	100.0	420	3	/O2 /Gy /EHsc /arch:SSE2	Havok hkAgentNnMachine_DestroyAgent-style; removeAt+size test via c->arr, rest via arr ref

@@ -1,0 +1,3 @@
+00946e90	100.0	31	1	-	copy of 00947190 + inline Key::Name lazy fill
+00951b90	100.0	36	1	-	thiscall, slot obj from g_slotObjs[g_curPlayer]
+00403400	100.0	59	2	-	static noinline, h ptr in edi (first param) via same-file caller; if(mh>ah) do-while
