@@ -1,0 +1,3 @@
+0052d940	100.0	0	5	/O2 /Gy /EHsc /arch:SSE2 /MD	virtual dtor, real STL vector<{WS,FData*}> + forceinline erase body (last loaded first)
+005ce2d0	100.0	0	6	/O2 /Gy /EHsc /arch:SSE2 /MD	CacheIter walk + mid-order Resolve + real std::list<int,GameAlloc>::push_back(unsigned field) (conversion temp gives late store)
+006407e0	100.0	0	3	-	macro store-run ctor; all stores volatile to stop esi-store hoisting; SBuf{len,buf,ptr=&buf}

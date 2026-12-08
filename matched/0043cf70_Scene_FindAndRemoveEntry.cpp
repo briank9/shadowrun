@@ -1,4 +1,4 @@
-// STATUS: 95.4% register rotation after the inlined vector size() (edx vs ecx for the first f4 load)
+// STATUS: 96.9% register rotation of the f4 loads after the inlined vector size() (H() accessor on the last two calls helps)
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -120,7 +120,7 @@ struct Opt { char pad[0x20c]; Sub s20c; char pad210[0x21c - 0x210]; int* f21c; c
 extern Opt* g_opt;
 void __stdcall XuiB(int v);
 inline int Count(Opt* o, int k) { if (!o->f280) return 0; Vec* v = o->s20c.f43c0f0(o->f21c[k]); return v->first == 0 ? 0 : v->last - v->first; }
-struct Scene { int f0; int f4; int f8; int Scene_FindAndRemoveEntry(int v, int a, int* out); };
+struct Scene { int f0; int f4; int f8; int H() const { return f4; } int Scene_FindAndRemoveEntry(int v, int a, int* out); };
 // FUNCTION: 0043cf70
 int Scene::Scene_FindAndRemoveEntry(int v, int a, int* out) {
     for (int i = 0; i < Unk_GetClampedValue_004380F0(f4); i++) {
@@ -131,8 +131,8 @@ int Scene::Scene_FindAndRemoveEntry(int v, int a, int* out) {
                 Wrap_InitPairInvoke(f4, 0, n);
                 Wrap_StoreDwordInvokeD(f4, 0);
                 Wrap_StoreDwordInvokeE(f4, 0);
-                XuiB(Wrap_ReadStoredValueViaHandleC(f4, 0));
-                Wrap_StoreDwordInvokeD(f4, i);
+                XuiB(Wrap_ReadStoredValueViaHandleC(H(), 0));
+                Wrap_StoreDwordInvokeD(H(), i);
                 *out = 1;
             }
             return 0;

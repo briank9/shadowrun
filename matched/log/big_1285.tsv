@@ -1,0 +1,3 @@
+00a6cd60	100.0	0	1	/O2 /Gy /EHsc	copy of sister 00a6d310 (hkpWorldRayCaster::castRay)
+00a6ce70	100.0	0	1	/O2 /Gy /EHsc	castRay with aabb cache arg, copy of 00a6cd60
+00bbef70	100.0	0	1	-	thiscall: transform 8 corners (cdecl callee), max z; result reuses arg slot
