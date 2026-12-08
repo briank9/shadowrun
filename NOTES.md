@@ -312,7 +312,6 @@ have NOT been rechecked yet: run check.py before committing.
 
 | batch | done (MATCH, unverified) | open / in progress |
 |---|---|---|
-| big_1441 | 006badc0, 007b0690 | 0084d0d0 (draft file, no STATUS); 15 scratch files |
 | big_1446 | (no log) | 007a8360 (draft), 007e4850, 0084e440 (not started); 8 scratch files |
 | big_1448 | 00b9970d | 00431410, 00506cc0 (not started) |
 | big_1449 | 0055e7c0 | 005640f0 (draft), 0056d020 (not started) |
