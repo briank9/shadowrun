@@ -1,0 +1,3 @@
+0051a070	100.0	41	1	-	game Array<T>::Resize (real size 234, TSV 228) + zero-fill loop
+00544530	100.0	27	2	-	RefPtr local in own block; while((p=q.Pop()).p) loop
+00667520	100.0	92	7	-	unrolled x3 search loop: for(i<18){if(found)break; if(active && addr==key) found=&peers[i];} 4-int addr struct with inline operator==
