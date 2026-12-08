@@ -1,0 +1,3 @@
+00907710	100.0	0	7	-	ctor: volatile b/d keep store order; static zero V
+00982340	100.0	0	17	-	unrolled x4 via Quad struct loop + inner k<4 loop, repeated g[k].e[i] exprs (no ref)
+00ab4f70	100.0	0	1	/O2 /Gy	hkArray expandOne + memberwise hkVector4 copies + addReference; x87 so no SSE2

@@ -1,0 +1,3 @@
+005c6ed0	100.0	300	4	-	static Vec3 from extern const float zero, user copy ctor for local copy
+0065f4e0	100.0	600	11	-	Packet ctor: Hd{0,0x80000000}, S:SB(name[0]=0)+Ty member, final zeroing via inline Hd::Z()
+00662b10	90.1	900	13	-	real size 232 (TSV 229); only arg-temp register choice (eax vs ecx/edx) + one push/shr swap differ, invariant over 8 variants, likely LTCG
