@@ -1,0 +1,3 @@
+00bcb5b0	100.0	120	1	-	SectorMapSnapshot virtual dtor: empty body, 4 Vec<T>{count,reserved,Array<T>} members (first holds 0x34-byte elems with out-of-line dtor), throw() Mem_FreeOrRelease
+0043acb0	100.0	420	4	-	XUI OnNotifyPress: switch(g_mode){case 1:case 2: if(Find){...;break;} case 3: ...} like 00436310; separate returns, `if (*h != 0) return 0; return Base::vf03(...)`
+004878c0	100.0	300	4	-	real size 203 (TSV 200); (SIZE_T)(double) gives inline fnstcw/fistp; do-while with a separate counter `int i = n` fixed esi/edi swap

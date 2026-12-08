@@ -1,0 +1,3 @@
+00631da0	100.0	23	1	-	Bitstream round-trip test, rand/srand dllimport, EH local dtor
+0066aed0	100.0	27	2	-	fixed old 15% partial: m8/mc zeroing after the if, not early return
+00679b40	100.0	30	1	-	logger singleton template from 00679a50; member call at this+0x18

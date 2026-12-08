@@ -1,0 +1,3 @@
+0050e3e0	100.0	120	1	-	dtor: base 0x46dee0 + Buf member, handle-table Release loop
+0055d440	100.0	600	9	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL map _Buynode; key POD with user copy ctor (3 movs), value copy ctor out of line
+005127e0	100.0	300	2	-	real size 204 (TSV 200); base vf01 with TableFinder in dead arg slot + Cache_FindOrCreatePush loop
