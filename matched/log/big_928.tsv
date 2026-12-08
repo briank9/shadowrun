@@ -1,0 +1,3 @@
+00ac4600	100.0	36	2	/O2 /Gy	Havok hkQuaternion-style mul (x87): setCross(q1,q0)+addMul4+subMul4+dot4
+00ae56a0	82.5	221	17	/O2 /Gy	static reg-ABI (out=esi,a=ecx,b=eax) sphere from two points (x87); only order of the 3 squares in length3 differs
+00b9a93e	100.0	46	4	/O1 /Oy- /Gy	XUI find-element-by-path (wcschr/wcsncpy, intrinsic wcslen/wcscpy/wcscmp, stdcall)
