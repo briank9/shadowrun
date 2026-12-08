@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-08 00:37 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-08 00:42 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 15,907 | 25,919 | `████████████░░░░░░░░` 61.37% |
-| **Code bytes** | 1,256,766 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 22.09% |
-| Close (90-99.9%) | 115 | | |
+| **Functions** | 15,916 | 25,919 | `████████████░░░░░░░░` 61.41% |
+| **Code bytes** | 1,258,538 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 22.13% |
+| Close (90-99.9%) | 117 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **58 functions/hour** (at this pace the remaining 10,012 would take ~7 days).
+Recent pace: **58 functions/hour** (at this pace the remaining 10,003 would take ~7 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **58 functions/hour** (at this pace the remaining 10,012 would take
 | 0-15 | 2,424 | 2,494 | `███████████████` 97.2% |
 | 16-63 | 7,763 | 8,816 | `█████████████░░` 88.1% |
 | 64-127 | 2,166 | 5,335 | `██████░░░░░░░░░` 40.6% |
-| 128-511 | 3,440 | 6,926 | `███████░░░░░░░░` 49.7% |
+| 128-511 | 3,449 | 6,926 | `███████░░░░░░░░` 49.8% |
 | 512-2047 | 114 | 2,041 | `█░░░░░░░░░░░░░░` 5.6% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -37,7 +37,7 @@ Recent pace: **58 functions/hour** (at this pace the remaining 10,012 would take
 | area | done | total | |
 |---|---:|---:|---|
 | `Obj` | 1,000 | 1,596 | `█████████░░░░░░` 62.7% |
-| `std::bad_alloc` | 1,010 | 1,381 | `███████████░░░░` 73.1% |
+| `std::bad_alloc` | 1,011 | 1,381 | `███████████░░░░` 73.2% |
 | `Wrap` | 871 | 983 | `█████████████░░` 88.6% |
 | `unnamed (FUN_...)` | 477 | 954 | `████████░░░░░░░` 50.0% |
 | `Class` | 401 | 646 | `█████████░░░░░░` 62.1% |
@@ -60,19 +60,22 @@ Recent pace: **58 functions/hour** (at this pace the remaining 10,012 would take
 | `sr::Biped` | 73 | 154 | `███████░░░░░░░░` 47.4% |
 | `Singleton` | 137 | 150 | `██████████████░` 91.3% |
 | `Pool` | 54 | 133 | `██████░░░░░░░░░` 40.6% |
-| `Anim` | 20 | 123 | `██░░░░░░░░░░░░░` 16.3% |
+| `Anim` | 21 | 123 | `███░░░░░░░░░░░░` 17.1% |
 
 ## Who is working on what
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 1: big_725 | 821 |
+| briank9 | - | 822 |
 | Bryman360 | 13: big_719, big_726, big_727, big_728, big_729, big_730, big_731, big_732, small3_214, small3_215, small3_216, small3_217 ... | 77 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [0050eb30](../matched/0050eb30_Adept_Player_ctor_dtor.cpp) | `Adept::Player::ctor_dtor` | 198 |
+| [0087c790](../matched/0087c790_sr_Resurrection_vf32.cpp) | `sr::Resurrection::vf32` | 196 |
+| [004ae5f0](../matched/004ae5f0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 198 |
 | [00acca80](../matched/00acca80_Scene_EndUpdateRefB.cpp) | `Scene_EndUpdateRefB` | 197 |
 | [00acc9b0](../matched/00acc9b0_Scene_EndUpdateRef.cpp) | `Scene_EndUpdateRef` | 197 |
 | [00989074](../matched/00989074_Module_UnloadPluginByName.cpp) | `Module_UnloadPluginByName` | 196 |
@@ -85,6 +88,3 @@ Recent pace: **58 functions/hour** (at this pace the remaining 10,012 would take
 | [00661030](../matched/00661030_MachineStorage_Open.cpp) | `MachineStorage_Open` | 197 |
 | [005a37a0](../matched/005a37a0_gaia_Platoon_vf34.cpp) | `gaia::Platoon::vf34` | 197 |
 | [0053db40](../matched/0053db40_Mat4_Copy.cpp) | `Mat4_Copy` | 197 |
-| [00528330](../matched/00528330_Adept_Site_ctor_dtor.cpp) | `Adept::Site::ctor_dtor` | 197 |
-| [004d95d0](../matched/004d95d0_Adept_VoiceManager_ctor_dtor.cpp) | `Adept::VoiceManager::ctor_dtor` | 197 |
-| [00bccc70](../matched/00bccc70_Stream_WriteRecordHeader.cpp) | `Stream_WriteRecordHeader` | 60 |

@@ -1,0 +1,3 @@
+007d0a20	100.0	32	1	default	log-channel static slot template from 00679c10; __stdcall with unused int arg
+007d6110	60.1	484	49	default	map<int,handle> range loop + Resolve + vcall 0x8c; original keeps iterator in esi with a single store and no reload after the vcall (non-aliased local) - not reproduced
+0087c790	100.0	51	1	default	new T(...) with class op new/delete (template 005bf150), then member call + vcall slot 2
