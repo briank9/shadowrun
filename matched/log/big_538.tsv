@@ -1,0 +1,3 @@
+0047b150	100.0	600	8	/O2 /Gy /EHsc /arch:SSE2 /MD	buffer Set: volatile flags member (mov+test, load/or/store), volatile ptr copy then local before Free
+0048a5b0	11.4	1500	30	default	lock-free free-list push (bitfield head/count CAS); same shape, idx vs &state register choice swapped
+004d4e90	100.0	700	11	default	compare new bits against d->bits (field reread via data ptr) fixed eax/edx/ecx swap

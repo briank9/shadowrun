@@ -169,6 +169,7 @@ matched/00408d80_Wrap_InitStoreDwordInvoke.cpp	437556912f00	00408d80	Wrap_InitSt
 matched/00408db0_Query_GetValueIfOk.cpp	048e865c7fa9	00408db0	Query_GetValueIfOk	100.0	55
 matched/00408f20_Timer_InitQPC.cpp	89b5c0b7cf3c	00408f20	Timer_InitQPC	100.0	22
 matched/00408fb0_CXuiModule_ctor_dtor.cpp	2eb5ff5e4219	00408fb0	CXuiModule::ctor_dtor	100.0	7
+matched/00408fc0_Obj_OpenWithRollback.cpp	15f30c22eea2	00408fc0	Obj_OpenWithRollback	100.0	176
 matched/004090c0_CXuiModule_vf03.cpp	d93920063997	004090c0	CXuiModule::vf03	100.0	28
 matched/004090e0_CXuiModule_vf02.cpp	533c6f3139d1	004090e0	CXuiModule::vf02	60.0	23
 matched/00409100_CXuiModule_vf04.cpp	42753de35542	00409100	CXuiModule::vf04	100.0	3
@@ -1684,6 +1685,7 @@ matched/0045c7a0_CSRResourceReader_vf05.cpp	9ad54401ed29	0045c7a0	CSRResourceRea
 matched/0045c7b0_CSRResourceReader_vf04.cpp	941250ab0805	0045c7b0	CSRResourceReader::vf04	100.0	13
 matched/0045c860_CSRResourceReader_vf08.cpp	2611c63e3a16	0045c860	CSRResourceReader::vf08	100.0	18
 matched/0045c880_CSRResourceReader_vf09.cpp	5664153e50aa	0045c880	CSRResourceReader::vf09	100.0	5
+matched/0045c900_Task_RunAndWaitFlag.cpp	d25cbc8970a1	0045c900	Task_RunAndWaitFlag	100.0	176
 matched/0045cb60_CSRResourceManager_vf00.cpp	24e3c539dc58	0045cb60	CSRResourceManager::vf00	100.0	11
 matched/0045cb70_CSRResourceManager_vf01.cpp	651cd78e301f	0045cb70	CSRResourceManager::vf01	100.0	29
 matched/0045cb90_CSRResourceManager_vf02.cpp	d8f5573e1ad4	0045cb90	CSRResourceManager::vf02	100.0	8
@@ -2047,6 +2049,7 @@ matched/0047af70_Tls_InitIndexAndLock.cpp	49e9f24235c8	0047af70	Tls_InitIndexAnd
 matched/0047af90_w_TlsFree.cpp	fc3500709b9a	0047af90	w_TlsFree	100.0	13
 matched/0047b080_IO_LoadCommand_vf00.cpp	2d89e3046e03	0047b080	IO::LoadCommand::vf00	100.0	45
 matched/0047b120_IO_RecordCommand_vf00.cpp	a0ad76a5ce74	0047b120	IO::RecordCommand::vf00	100.0	45
+matched/0047b150_std_bad_alloc_ctor_dtor.cpp	af257e51c067	0047b150	std::bad_alloc::ctor_dtor	100.0	176
 matched/0047b200_Class_ReleaseOwned0x18.cpp	c7940232d686	0047b200	Class_ReleaseOwned0x18	88.5	52
 matched/0047b390_Obj_CallVirt18Flag1.cpp	45d7d425a1fe	0047b390	Obj_CallVirt18Flag1	100.0	19
 matched/0047bc70_Obj_DtorFreeIfFlag.cpp	bbd06b3223cf	0047bc70	Obj_DtorFreeIfFlag	32.0	50
@@ -2231,6 +2234,7 @@ matched/004899b0_IO_Resource_vf01.cpp	176fcb2f033a	004899b0	IO::Resource::vf01	1
 matched/00489df0_IO_Resource_vf00.cpp	c5bcfe4bdf9d	00489df0	?	0.0	0
 matched/0048a3f0_Pool_Init.cpp	641c9d88426b	0048a3f0	Pool_Init	100.0	144
 matched/0048a4c0_Pool_AllocSlotLockFree.cpp	51d0b2937500	0048a4c0	Pool_AllocSlotLockFree	100.0	134
+matched/0048a5b0_Pool_ReleaseSlot.cpp	fe2b075585dd	0048a5b0	Pool_ReleaseSlot	11.4	176
 matched/0048a6c0_Global_ClearFlag14.cpp	f0bb305a14b4	0048a6c0	?	0.0	0
 matched/0048a9b0_Sync_InitObject.cpp	816f278ad660	0048a9b0	Sync_InitObject	100.0	152
 matched/0048aab0_w_InterlockedCompareExchange.cpp	240018aa4d1b	0048aab0	w_InterlockedCompareExchange	100.0	44
@@ -3082,6 +3086,7 @@ matched/004d4ab0_List_FreeNodesRecursive.cpp	a34bd00f7870	004d4ab0	List_FreeNode
 matched/004d4ba0_Netlib_DyconetHiveTransaction_vf00.cpp	e916dda8a3d8	004d4ba0	Netlib::DyconetHiveTransaction::vf00	100.0	45
 matched/004d4d80_Netlib_UserTransaction_vf00.cpp	7ee89f666b5b	004d4d80	Netlib::UserTransaction::vf00	100.0	45
 matched/004d4df0_Netlib_CreateUserIdentifier.cpp	0e2f8f886583	004d4df0	Netlib_CreateUserIdentifier	100.0	102
+matched/004d4e90_Net_SyncHiveTransactionBits.cpp	5e9a3991d356	004d4e90	Net_SyncHiveTransactionBits	100.0	176
 matched/004d4fd0_Wrap_TreeIterIncrement_004d4fd0.cpp	6a7a8a649338	004d4fd0	Wrap_TreeIterIncrement_004d4fd0	100.0	12
 matched/004d5010_Wrap_ListAdvance_004d5010.cpp	07af6c128527	004d5010	Wrap_ListAdvance_004d5010	100.0	12
 matched/004d5020_Wrap_TreeIterIncrement_004d5020.cpp	428c278265ba	004d5020	Wrap_TreeIterIncrement_004d5020	100.0	12
@@ -16753,6 +16758,7 @@ matched/00bc71a0_Obj_FreeOwnedAndZero.cpp	ddcd429fc4bc	00bc71a0	Obj_FreeOwnedAnd
 matched/00bc71e0_Vec_FreeAndReset7.cpp	4dae367e1603	00bc71e0	Vec_FreeAndReset7	100.0	46
 matched/00bc7250_w_memmove_s.cpp	18ad20a007f3	00bc7250	w_memmove_s	100.0	49
 matched/00bc72f0_w_memmove_s.cpp	133fc18acb2d	00bc72f0	w_memmove_s	100.0	49
+matched/00bc7370_Generic_HeapTier_ctor_dtor.cpp	35f10363ee21	00bc7370	Generic::HeapTier::ctor_dtor	100.0	175
 matched/00bc7500_List_InsertTripleRecord.cpp	dc8ee48052f1	00bc7500	List_InsertTripleRecord	100.0	52
 matched/00bc7540_Fill_DwordRunReturnEnd.cpp	a6df9688af9a	00bc7540	Fill_DwordRunReturnEnd	100.0	46
 matched/00bc7570_Copy_DwordRangeReturnEnd.cpp	42d00e093156	00bc7570	Copy_DwordRangeReturnEnd	100.0	46
