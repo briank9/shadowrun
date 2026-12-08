@@ -1,0 +1,3 @@
+007c3850	100.0	120	1	-	sister of vf27 (arrays +3)
+007c3940	100.0	60	1	-	sister of vf28 (arrays +3)
+007c47a0	89.0	1500	23	-	two handle resolves; push ebx scheduled early in original (mid order gives exact code but 1-byte shift=26%); likely LTCG
