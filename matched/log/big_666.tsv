@@ -1,0 +1,3 @@
+00887050	100.0	120	1	-	ScopedLock + vcall loop
+0089d330	100.0	300	3	-	Id(id,table) temp + RefStr local; like 004a3500/005cd9b0
+008e30f0	85.3	900	17	-	guard dtor lea-vs-add (mov eax,[g]; lea ecx,[eax+0x130]); same shape unmatched in 0060e5b0/008e31b0; flags/fastcall/base/volatile variants all give add; likely LTCG

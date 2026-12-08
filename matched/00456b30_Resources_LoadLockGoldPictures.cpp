@@ -1,4 +1,4 @@
-// STATUS: 91.2% structure matches; register/tail-merge detail left
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -67,7 +67,8 @@ void Res::Resources_LoadLockGoldPictures() {
         Item* it = f20[i];
         bool lk = (it->f144 & 0x40) && (it->f144 & 0x10);
         int o, c1, c2;
-        XuiGetObj(Query_ReturnFieldAfterScratch(f4, i), &o);
+        int h = Query_ReturnFieldAfterScratch(f4, i);
+        XuiGetObj(h, &o);
         XuiFindChild(o, s_lock, &c1);
         Wrap_ResetSetBInvoke(c1, lk);
         XuiFindChild(o, s_gold, &c2);
