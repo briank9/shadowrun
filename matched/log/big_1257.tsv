@@ -1,0 +1,3 @@
+00448f40	100.0	600	2	-	WS by-value key search over parallel RefStr/Entry24 arrays, wait loop Tls_IsEntryRegistered(1.0f); end_ cached in local first
+00449040	100.0	60	1	-	twin of 00448f40 (returns +0x10)
+004ac610	98.4	1500	24	-	Array<void*> Resize(n, const int& keep) gives the spilled copy; only dead arg slot assignment swapped (read slot vs copy slot)

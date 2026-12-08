@@ -1,0 +1,3 @@
+006bf0c0	100.0	120	2	-	ctor: base(int) + two inline function-local static V4 with memberwise operator=
+006f5380	100.0	600	7	-	inline int PickWidth (if-return) + inline int IsWide stored into char field
+00700430	100.0	300	1	-	real size 262 (TSV 255); mid-order inline Resolve check + Handle::Get + Root::vf1D-style child vcall

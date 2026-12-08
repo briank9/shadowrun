@@ -1,0 +1,3 @@
+004b62b0	100.0	14	3	-	COM stdcall vf, CRT dllimport stdin prompt
+0052ec30	94.5	164	17	-	len reg ecx vs eax (Seek vslot load scheduled before len store); Tell/helpers/types/order all same
+00539690	100.0	32	2	-	ctor; last int member as zeroing-ctor struct fixes store schedule
