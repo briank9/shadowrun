@@ -1,0 +1,3 @@
+00697af0	100.0	600	16	default	volatile s read passed to inline GFree fixes release load order
+006e72e0	100.0	240	4	default	base serialize is a thiscall base member (this live in ecx)
+006f8800	100.0	420	4	default	out-of-line WS(const char*) ctor; string in inner scope so return reloads field after dtor
