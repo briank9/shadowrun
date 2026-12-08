@@ -1,0 +1,3 @@
+00489300	100.0	260	12	default	ctor: handle(0) init-list + zeroed Sub member; handle-table alloc via volatile 64-bit entry pointer (load both halves, store lo then hi)
+0049e4b0	100.0	70	1	/O2 /Gy /EHsc /arch:SSE2 /MD	g_tree = new Tree() (class op new Mem_AllocWithTlsHeap+bad_alloc, op delete 0x401217, inline _Tree::_Init)
+004b3440	100.0	40	1	default	Range copied by value + inline Random(); damper Reset loop (float copy via fld/fstp)

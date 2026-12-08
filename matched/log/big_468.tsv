@@ -1,0 +1,3 @@
+00921a50	68.0	685	72	default	real size 2830 (TSV 167 short); member __forceinline Inside() + Vec2 ops; remaining diffs = operand order of float muls/adds
+00bcde70	100.0	30	1	default	game Array<T*> Resize(cap+1) + AddRef push (tw2_arrhead template)
+00483ad0	35.7	420	24	default	ScopedLock loop; body matches, loop entry lea/test/jl vs sub/js shifts 2 bytes (tried while/do/volatile/inline Size/Last, by-value Key)

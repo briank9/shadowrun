@@ -2127,6 +2127,7 @@ matched/00483480_Vector_ResizeVec16.cpp	9a0ce4485bab	00483480	Vector_ResizeVec16
 matched/00483570_Matrix_SetElement.cpp	c0ba96d1d7de	00483570	Matrix_SetElement	100.0	147
 matched/004836f0_Class_ScalarDeletingDtor.cpp	85dedd0b8fcb	004836f0	Class_ScalarDeletingDtor	100.0	33
 matched/00483890_Class_FreeMember8.cpp	a05d1c999564	00483890	Class_FreeMember8	100.0	21
+matched/00483ad0_Registry_LockFindEntry.cpp	89fbc45a2c93	00483ad0	Registry_LockFindEntry	35.7	168
 matched/004846b0_Node_SetFlagCopyParent.cpp	2515754f493f	004846b0	Node_SetFlagCopyParent	100.0	38
 matched/004846e0_Obj_ClearFlag0x10000.cpp	18886f9f54fd	004846e0	Obj_ClearFlag0x10000	40.0	25
 matched/00484760_Msg_GetStringIfEnabled.cpp	c1da3d77ce41	00484760	Msg_GetStringIfEnabled	100.0	75
@@ -2208,6 +2209,7 @@ matched/00489210_Wrap_InterlockedCmpXchg.cpp	0658cfd27d5c	00489210	Wrap_Interloc
 matched/00489230_RefTable_ExchangeCas.cpp	3a0f680b49c9	00489230	RefTable_ExchangeCas	100.0	31
 matched/004892c0_Stub_Empty.cpp	a21b722c5864	004892c0	Stub_Empty	100.0	1
 matched/004892e0_IO_Request_vf01.cpp	5997296103f3	004892e0	IO::Request::vf01	100.0	22
+matched/00489300_IO_Request_ctor_dtor.cpp	2377fb304a8b	00489300	IO::Request::ctor_dtor	100.0	168
 matched/00489480_IO_Request_vf00.cpp	3a7662106fa7	00489480	IO::Request::vf00	100.0	33
 matched/004894c0_Stub_NoOp_4894c0.cpp	76f55b327984	004894c0	Stub_NoOp_4894c0	100.0	1
 matched/004894d0_Stub_Empty.cpp	a001448b10d4	004894d0	Stub_Empty	100.0	1
@@ -2407,6 +2409,7 @@ matched/0049e210_List_ClearNodes.cpp	8a0310d6aa09	0049e210	List_ClearNodes	100.0
 matched/0049e240_Tree_EraseRange.cpp	601a245ff030	0049e240	Tree_EraseRange	100.0	180
 matched/0049e400_Tree_InitHeadNode.cpp	db3769b4ddeb	0049e400	Tree_InitHeadNode	100.0	43
 matched/0049e480_List_InitSentinel.cpp	7764aaf4036a	0049e480	List_InitSentinel	100.0	43
+matched/0049e4b0_std_bad_alloc_ctor_dtor.cpp	fc0216b55607	0049e4b0	std::bad_alloc::ctor_dtor	100.0	168
 matched/0049e750_Random_RollRangePair.cpp	06af9524cb08	0049e750	Random_RollRangePair	100.0	149
 matched/0049ea90_std_bad_alloc_ctor_dtor.cpp	91a6e9815d4d	0049ea90	std::bad_alloc::ctor_dtor	15.6	1911
 matched/0049f680_Global_ReleaseSingleton_01277990.cpp	8abed32f2d3a	0049f680	Global_ReleaseSingleton_01277990	100.0	29
@@ -2727,6 +2730,7 @@ matched/004b3210_Anim_AnimTimeHolder_vf1F.cpp	7e04cfe3deb9	004b3210	Anim::AnimTi
 matched/004b32b0_Anim_AnimTimeHolder_vf01.cpp	0f728908777a	004b32b0	Anim::AnimTimeHolder::vf01	100.0	46
 matched/004b3380_std_bad_alloc_ctor_dtor.cpp	2dd0256cd76e	004b3380	std::bad_alloc::ctor_dtor	100.0	137
 matched/004b3410_Anim_AnimHolder_vf00.cpp	8d0a5de9473d	004b3410	Anim::AnimHolder::vf00	100.0	33
+matched/004b3440_Anim_AnimHolder_vf14.cpp	53c0a002b065	004b3440	Anim::AnimHolder::vf14	100.0	168
 matched/004b36e0_Anim_AnimSpeedHolder_vf00.cpp	e2706a57f0d1	004b36e0	Anim::AnimSpeedHolder::vf00	100.0	39
 matched/004b3710_Anim_AnimSpeedHolder_vf0D.cpp	a33dd6479de2	004b3710	Anim::AnimSpeedHolder::vf0D	100.0	158
 matched/004b3880_Anim_AnimTimeHolder_vf00.cpp	123a3ecbbadd	004b3880	Anim::AnimTimeHolder::vf00	100.0	39
@@ -13423,6 +13427,7 @@ matched/0091f370_Vector_GetCount48.cpp	c611fc3e32e1	0091f370	Vector_GetCount48	1
 matched/0091f3b0_Vector_CountElements56B.cpp	8b6bcf719b8d	0091f3b0	Vector_CountElements56B	100.0	33
 matched/0091f940_Util_FillPairRange.cpp	5f7ce592ab58	0091f940	Util_FillPairRange	100.0	42
 matched/0091f9c0_Fill_QwordCopyCount.cpp	ab653d5cf8d4	0091f9c0	Fill_QwordCopyCount	100.0	49
+matched/00921a50_Trigger_CheckRegionHit.cpp	c2892a0ebcd7	00921a50	Trigger_CheckRegionHit	68.0	2844
 matched/00922570_Table_SetEntryFlagInverted_00922570.cpp	8312dc639e38	00922570	Table_SetEntryFlagInverted_00922570	5.7	70
 matched/00922660_Obj_ReleaseRefPair.cpp	9b194de3140d	00922660	Obj_ReleaseRefPair	100.0	150
 matched/00922700_Dtor_ReleaseTwoStrings.cpp	cbce3b02a838	00922700	Dtor_ReleaseTwoStrings	100.0	152
@@ -16727,6 +16732,7 @@ matched/00bcdd40_DirectX_Controller_vf05.cpp	a7a4f86192c6	00bcdd40	DirectX::Cont
 matched/00bcdd50_DirectX_Controller_vf08.cpp	8eabb8db7f6e	00bcdd50	DirectX::Controller::vf08	100.0	3
 matched/00bcddb0_Math_NormalizeClampedRatio_00bcddb0.cpp	fe8ce509f41c	00bcddb0	Math_NormalizeClampedRatio_00bcddb0	100.0	131
 matched/00bcde40_PC_DInput_vf06.cpp	3c2e5b391f3c	00bcde40	PC::DInput::vf06	100.0	41
+matched/00bcde70_Vec_PushPointerOrGrow.cpp	4e4f862a9869	00bcde70	Vec_PushPointerOrGrow	100.0	167
 matched/00bce040_List_ClearAndFreeHeadB.cpp	069e5a01d076	00bce040	List_ClearAndFreeHeadB	100.0	57
 matched/00bce080_std_length_error_ctor_dtor.cpp	251dced51572	00bce080	std::length_error::ctor_dtor	100.0	138
 matched/00bce1e0_ForEach_NotifyMatching.cpp	a3c08ee96adf	00bce1e0	ForEach_NotifyMatching	100.0	48
