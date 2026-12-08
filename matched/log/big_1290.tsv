@@ -1,0 +1,3 @@
+00acd8f0	26.8	172	12	/O2 /Gy	x87 Havok; all instructions match except eax/ecx/edx choice in first half + one hoisted load (likely LTCG)
+00bb4ef2	82.3	140	15	/O1 /Oy- /Gy /Gz	TrueType glyph loca read; size lives in eax not edi (register choice only); ((n>>8)+1)*256 keeps sar/inc/shl, <<8 folds to and/add
+004339d0	100.0	71	4	-	int r=1; X-button path does *handled=r; r=0; else-if base call; single return r keeps 1 in ebp

@@ -1,0 +1,3 @@
+00ad58b0	100.0	0	13	/O2 /Gy	real size 262 (TSV 256); x87, clamp via inline fn with extern const double
+0046b9c0	52.3	0	27	-	real size 262 (TSV 257); volatile u64 free-list init, stuck on loop index CSE/regs (i edi vs ecx)
+004d9820	91.8	0	15	-	sim local spilled via *(Sim* volatile*)&sim read in loop; scratch reg rotation remains
