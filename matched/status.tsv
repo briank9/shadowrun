@@ -11287,6 +11287,7 @@ matched/007c3f00_sr_humanPlayer_vf20.cpp	2516e4c6de02	007c3f00	sr::humanPlayer::
 matched/007c41a0_Team_CheckStateFlagsCombined.cpp	b6ff346de564	007c41a0	Team_CheckStateFlagsCombined	100.0	233
 matched/007c45e0_sr_humanPlayer_vf3B.cpp	4825782138e1	007c45e0	sr::humanPlayer::vf3B	100.0	87
 matched/007c4640_Handle_GetEntityFlagD1.cpp	34ab2315ed2e	007c4640	Handle_GetEntityFlagD1	100.0	87
+matched/007c46a0_sr_humanPlayer_vf58.cpp	dddde6b9f874	007c46a0	sr::humanPlayer::vf58	94.7	247
 matched/007c47a0_sr_humanPlayer_vf59.cpp	8ba28c5514c7	007c47a0	sr::humanPlayer::vf59	89.0	227
 matched/007c4970_sr__humanPlayer__vf47.cpp	e45305e2e77c	007c4970	sr::humanPlayer::vf47	100.0	119
 matched/007c4cf0_FUN_007c4cf0.cpp	8a72751867da	007c4cf0	FUN_007c4cf0	100.0	185
@@ -11312,6 +11313,7 @@ matched/007c9b50_sr_HUDSnapshot_vf00.cpp	5efe778d472e	007c9b50	sr::HUDSnapshot::
 matched/007c9b80_sr_HUDSnapshot_vf05.cpp	34066907caea	007c9b80	sr::HUDSnapshot::vf05	100.0	166
 matched/007ca780_Ptr_FreeIfSet.cpp	1a4b10896061	007ca780	Ptr_FreeIfSet	100.0	20
 matched/007ca810_Ptr_FreeMemberAt0x8.cpp	973eceeb10c3	007ca810	Ptr_FreeMemberAt0x8	100.0	21
+matched/007cafa0_Render_ProcessLayer.cpp	e1674752dd24	007cafa0	Render_ProcessLayer	100.0	247
 matched/007cb0a0_Dispatch_ProcessIndexedList.cpp	860b1d68c2ab	007cb0a0	Dispatch_ProcessIndexedList	100.0	187
 matched/007cbb70_Action_ActivateIfEnabled.cpp	a3ee6acbbe7d	007cbb70	Action_ActivateIfEnabled	100.0	63
 matched/007cbfd0_Array_DestructAndFree.cpp	556e7199e2b3	007cbfd0	Array_DestructAndFree	100.0	43
@@ -15366,6 +15368,7 @@ matched/0094bc80_sr_PlayerAbandonedChange_vf02.cpp	25d0839bd7ea	0094bc80	sr::Pla
 matched/0094bd80_sr_PlayerAbandonedChange_vf03.cpp	84957fa6348f	0094bd80	sr::PlayerAbandonedChange::vf03	100.0	242
 matched/0094c1a0_sr_PlayerRemovedChange_vf03.cpp	81eb87083f07	0094c1a0	sr::PlayerRemovedChange::vf03	100.0	232
 matched/0094cad0_sr_EntityAddedChange_ctor_dtor.cpp	3fc4093df73e	0094cad0	sr::EntityAddedChange::ctor_dtor	100.0	209
+matched/0094cea0_sr_EntityRemovedChange_vf02.cpp	09a38dc43c62	0094cea0	sr::EntityRemovedChange::vf02	100.0	248
 matched/0094cfa0_sr_EntityRemovedChange_vf03.cpp	71fd1cf9ef05	0094cfa0	sr::EntityRemovedChange::vf03	100.0	226
 matched/0094d190_sr_EntityAlignmentChange_vf03.cpp	228e5b3aaa5a	0094d190	sr::EntityAlignmentChange::vf03	100.0	244
 matched/0094e0e0_sr_BipedProjectileChange_ctor_dtor.cpp	e005bc6dca96	0094e0e0	sr::BipedProjectileChange::ctor_dtor	100.0	233

@@ -1,0 +1,3 @@
+008e8340	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+008eab50	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+0094cea0	100.0	24	2	default	copy of sister 0094bc80 (stateofworldencode log slot + Ser), field u16 at +0xc
