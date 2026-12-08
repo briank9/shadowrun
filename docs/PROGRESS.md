@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-07 23:21 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-07 23:24 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 15,343 | 25,919 | `████████████░░░░░░░░` 59.20% |
-| **Code bytes** | 1,182,670 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 20.79% |
+| **Functions** | 15,349 | 25,919 | `████████████░░░░░░░░` 59.22% |
+| **Code bytes** | 1,183,780 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 20.81% |
 | Close (90-99.9%) | 101 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **172 functions/hour** (at this pace the remaining 10,576 would take ~3 days).
+Recent pace: **172 functions/hour** (at this pace the remaining 10,570 would take ~3 days).
 
 ## By function size
 
@@ -21,7 +21,7 @@ Recent pace: **172 functions/hour** (at this pace the remaining 10,576 would tak
 | 0-15 | 2,424 | 2,494 | `███████████████` 97.2% |
 | 16-63 | 7,513 | 8,816 | `█████████████░░` 85.2% |
 | 64-127 | 2,166 | 5,335 | `██████░░░░░░░░░` 40.6% |
-| 128-511 | 3,126 | 6,926 | `███████░░░░░░░░` 45.1% |
+| 128-511 | 3,132 | 6,926 | `███████░░░░░░░░` 45.2% |
 | 512-2047 | 114 | 2,041 | `█░░░░░░░░░░░░░░` 5.6% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -60,24 +60,24 @@ Recent pace: **172 functions/hour** (at this pace the remaining 10,576 would tak
 | who | claimed batches |
 |---|---|
 | Bryman360 | 34: big_506, big_507, big_508, big_511, big_516, big_517, big_518, big_521, big_526, big_527, big_530, big_533 ... |
-| briank9 | 735: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
+| briank9 | 743: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
-| [00bdaf60](../matched/00bdaf60_Hash_InsertStringKey.cpp) | `Hash_InsertStringKey` | 182 |
-| [00a91220](../matched/00a91220_List_UpsertPairUnique.cpp) | `List_UpsertPairUnique` | 183 |
-| [00a61480](../matched/00a61480_Sort_QuickPartitionPairs.cpp) | `Sort_QuickPartitionPairs` | 183 |
-| [00a3edf0](../matched/00a3edf0_Struct_CopyFromShorts.cpp) | `Struct_CopyFromShorts` | 183 |
-| [0096e450](../matched/0096e450_Render_DrawTwoRects.cpp) | `Render_DrawTwoRects` | 183 |
-| [008b9c20](../matched/008b9c20_Pool_AnyEntryPassesCallback.cpp) | `Pool_AnyEntryPassesCallback` | 183 |
-| [007c5140](../matched/007c5140_sr_humanPlayer_vf41.cpp) | `sr::humanPlayer::vf41` | 183 |
-| [005923f0](../matched/005923f0_Pool_AllocFreeSlot.cpp) | `Pool_AllocFreeSlot` | 183 |
-| [004c96a0](../matched/004c96a0_WString_Assign.cpp) | `WString_Assign` | 183 |
-| [00467930](../matched/00467930_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 183 |
-| [00425400](../matched/00425400_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 183 |
+| [005c88f0](../matched/005c88f0_gaia_Encounter_vf36.cpp) | `gaia::Encounter::vf36` | 185 |
+| [005b5e00](../matched/005b5e00_gaia_TriggerList_vf02.cpp) | `gaia::TriggerList::vf02` | 185 |
+| [005a2190](../matched/005a2190_gaia_Platoon_ctor_dtor.cpp) | `gaia::Platoon::ctor_dtor` | 185 |
+| [005455d0](../matched/005455d0_Adept_EntityCleanup.cpp) | `Adept_EntityCleanup` | 185 |
+| [00533c80](../matched/00533c80_Str_AppendBytesChecked.cpp) | `Str_AppendBytesChecked` | 185 |
+| [005128b0](../matched/005128b0_Adept_BipedElement_vf28.cpp) | `Adept::BipedElement::vf28` | 185 |
+| [00ba30ac](../matched/00ba30ac_Geom_CompareSegmentOrder.cpp) | `Geom_CompareSegmentOrder` | 183 |
+| [00b8e297](../matched/00b8e297_Xui_FormatRangeLabel.cpp) | `Xui_FormatRangeLabel` | 183 |
+| [00aa0940](../matched/00aa0940_Physics_SetForceLimits.cpp) | `Physics_SetForceLimits` | 183 |
 | [0073f630](../matched/0073f630_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 184 |
+| [00635b50](../matched/00635b50_Obj_CtorInitF002.cpp) | `Obj_CtorInitF002` | 184 |
+| [00573720](../matched/00573720_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 184 |
+| [00526190](../matched/00526190_Adept_ComponentPlacement_vf02.cpp) | `Adept::ComponentPlacement::vf02` | 184 |
+| [004ab640](../matched/004ab640_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 184 |
 | [0047ef50](../matched/0047ef50_Anim_InitStateTableOnce.cpp) | `Anim_InitStateTableOnce` | 184 |
-| [004461e0](../matched/004461e0_Record44_CopyAssign.cpp) | `Record44_CopyAssign` | 184 |
-| [00405680](../matched/00405680_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 184 |

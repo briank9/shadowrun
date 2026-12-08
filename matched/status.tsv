@@ -3967,6 +3967,7 @@ matched/00512300_ReleaseOwnedPtrC.cpp	630457959633	00512300	ReleaseOwnedPtrC	100
 matched/00512500_Adept__BipedElement__vf2A.cpp	96c0c74781ff	00512500	Adept::BipedElement::vf2A	100.0	107
 matched/00512570_Adept_BipedElement_vf17.cpp	bbf63da4dc60	00512570	Adept::BipedElement::vf17	100.0	181
 matched/00512720_Vec_ResizeDwords.cpp	ad2b0afee86b	00512720	Vec_ResizeDwords	100.0	152
+matched/005128b0_Adept_BipedElement_vf28.cpp	bf7d03db4f19	005128b0	Adept::BipedElement::vf28	100.0	188
 matched/00512df0_VecDtor_DestroyArray.cpp	51af0ad2620e	00512df0	VecDtor_DestroyArray	100.0	64
 matched/00513240_Adept_BipedElement_vf00.cpp	20e903d5e863	00513240	Adept::BipedElement::vf00	100.0	33
 matched/005132a0_std_bad_alloc_ctor_dtor.cpp	abe0241c0a7a	005132a0	std::bad_alloc::ctor_dtor	100.0	253
@@ -4408,6 +4409,7 @@ matched/00533a00_Obj_ScalarDeletingDtor_00533a00.cpp	763b61354b73	00533a00	Obj_S
 matched/00533b70_Tree_InitHeadNode.cpp	80c2baa8d350	00533b70	Tree_InitHeadNode	100.0	45
 matched/00533ba0_Tree_InitHeadNode_2.cpp	9d0e9faa76e4	00533ba0	Tree_InitHeadNode_2	100.0	45
 matched/00533c10_Tree_InitSentinelHead_00533c10.cpp	a2b856c26c89	00533c10	Tree_InitSentinelHead_00533c10	100.0	45
+matched/00533c80_Str_AppendBytesChecked.cpp	78aeea88946b	00533c80	Str_AppendBytesChecked	100.0	185
 matched/00533d40_Tree_FindInsertPos.cpp	69b0bd445ab4	00533d40	Tree_FindInsertPos	100.0	185
 matched/00534000_Tree_FindInsertPosition.cpp	a0923037d70e	00534000	Tree_FindInsertPosition	100.0	354
 matched/00534170_std_out_of_range_ctor_dtor.cpp	5c6a283d2a3d	00534170	std::out_of_range::ctor_dtor	100.0	762
@@ -4604,6 +4606,7 @@ matched/00544900_Obj_UpdateIfFlagsIdle.cpp	2dcd1cc4efe2	00544900	Obj_UpdateIfFla
 matched/00544b20_std_bad_alloc_ctor_dtor.cpp	b4f23f4f08ef	00544b20	std::bad_alloc::ctor_dtor	100.0	249
 matched/00544c80_Adept__SectorMap__vf10.cpp	4d161b613dbc	00544c80	Adept::SectorMap::vf10	100.0	94
 matched/005451f0_Mat3x4_GetIdentitySingleton.cpp	4ac46518276b	005451f0	Mat3x4_GetIdentitySingleton	100.0	132
+matched/005455d0_Adept_EntityCleanup.cpp	68ae151a8a46	005455d0	Adept_EntityCleanup	100.0	185
 matched/00545750_Shutdown_ReleaseGlobalObj2.cpp	a8e9219dd241	00545750	Shutdown_ReleaseGlobalObj2	100.0	29
 matched/00545820_Stub_Empty.cpp	8ce39d1c4ec1	00545820	Stub_Empty	100.0	1
 matched/00545830_Elemental_Texture_vf11.cpp	dff2a8590390	00545830	Elemental::Texture::vf11	100.0	35
@@ -5564,6 +5567,7 @@ matched/005a1510_std_bad_alloc_ctor_dtor.cpp	a8c9287a1225	005a1510	std::bad_allo
 matched/005a1610_Tree_DestroyAndFree.cpp	a5deb203c022	005a1610	Tree_DestroyAndFree	100.0	50
 matched/005a1660_Tree_InitSentinelNodeB.cpp	a80e4abe3439	005a1660	Tree_InitSentinelNodeB	100.0	43
 matched/005a2170_Global_ReleaseObj01279cd0.cpp	758db934530f	005a2170	Global_ReleaseObj01279cd0	100.0	29
+matched/005a2190_gaia_Platoon_ctor_dtor.cpp	b6d8a6c94f37	005a2190	gaia::Platoon::ctor_dtor	100.0	185
 matched/005a2250_gaia_Platoon_vf3D.cpp	a6d9c43afcdd	005a2250	gaia::Platoon::vf3D	100.0	3
 matched/005a2260_gaia_Platoon_vf7E.cpp	59d538371d17	005a2260	gaia::Platoon::vf7E	100.0	3
 matched/005a2270_gaia_Platoon_vf7F.cpp	a6cb165d3592	005a2270	gaia::Platoon::vf7F	100.0	3
@@ -5870,6 +5874,7 @@ matched/005b5750_Buf_FreeAndReset.cpp	6841b9e8fae0	005b5750	Buf_FreeAndReset	100
 matched/005b5780_Vec_FreeAndClear.cpp	b7ee30a16030	005b5780	Vec_FreeAndClear	100.0	46
 matched/005b5950_RefArray_CopyAddRef.cpp	31eabb5a2f1d	005b5950	RefArray_CopyAddRef	100.0	74
 matched/005b5d70_gaia_CinemaTrigger_vf33.cpp	4bfa45216831	005b5d70	gaia::CinemaTrigger::vf33	100.0	138
+matched/005b5e00_gaia_TriggerList_vf02.cpp	e825970fa62d	005b5e00	gaia::TriggerList::vf02	100.0	185
 matched/005b5f40_w_memmove_s.cpp	34164c246837	005b5f40	w_memmove_s	100.0	49
 matched/005b5f80_Ptr_CopyArrayAddRef.cpp	1359849c48e2	005b5f80	Ptr_CopyArrayAddRef	100.0	65
 matched/005b5fd0_Obj_ReleaseRef.cpp	42a28cce0d7b	005b5fd0	Obj_ReleaseRef	100.0	65
@@ -6117,6 +6122,7 @@ matched/005c8520_Class_ReleaseRefAndCleanup.cpp	5a0e11c900df	005c8520	Class_Rele
 matched/005c8700_Obj_SetTargetsByFlags.cpp	edba01f7b129	005c8700	Obj_SetTargetsByFlags	100.0	135
 matched/005c87b0_gaia_Encounter_vf6E.cpp	87b05b4904ce	005c87b0	gaia::Encounter::vf6E	100.0	135
 matched/005c88c0_gaia_Encounter_vf70.cpp	d08179bc0634	005c88c0	gaia::Encounter::vf70	100.0	44
+matched/005c88f0_gaia_Encounter_vf36.cpp	70e19802fc89	005c88f0	gaia::Encounter::vf36	100.0	185
 matched/005c8d60_Obj_FreeAndClearThree2.cpp	e02c65e58377	005c8d60	Obj_FreeAndClearThree2	100.0	46
 matched/005c8dd0_Buf_ReleaseAndClear4.cpp	a58db91714a2	005c8dd0	Buf_ReleaseAndClear4	100.0	46
 matched/005c8e00_Buf_ClearAndFree.cpp	c06d44b27444	005c8e00	Buf_ClearAndFree	100.0	46
