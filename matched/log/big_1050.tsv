@@ -1,0 +1,3 @@
+00610980	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+00541220	100.0	180	4	default (ltcg.py)	thiscall; callee defined noinline in file so LTCG keeps edx live across call; success-path-in-if layout
+00632780	100.0	20	2	default	first try: two Pop loops, Id{0x80000000} ctor local, delete via virtual dtor

@@ -1,0 +1,3 @@
+0067d130	100.0	39	2	/O2 /Gy /EHsc /arch:SSE2 /MD	WrapperMessage ctor: volatile store macros + inline game alloc/bad_alloc + memcpy_s, null-checked base cast
+00753e70	100.0	0	0	-	already matched
+006f25e0	100.0	113	9	default	KeyPair ctor: Head base + Lock member (InitCS) + Pair + real-virtual Address member (non-polymorphic base -> name after vptr); body volatile stores, trailing stores plain
