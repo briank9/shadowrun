@@ -1,0 +1,3 @@
+0068e2d0	100.0	57	3	-	party log channel + vcall on global via cast
+007550a0	100.0	30	1	-	dynamic_cast list walk + virtual tail call
+007d90e0	100.0	70	5	-	thiscall bool arg; 12-byte non-POD range ret; NaN-aware !(a<=b) compare

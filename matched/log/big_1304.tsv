@@ -1,0 +1,3 @@
+008519b0	92.8	900	20	-	only ebx/ebp swap (this vs cached g_table) left; dead-check via inline Live() helper fixed block layout
+008c8ec0	100.0	120	1	/O2 /Gy /EHsc /arch:SSE2 /MD	ClassData registration, copy of 00543150 with the zero store before new
+008cb990	100.0	500	7	-	handle Peek inline + out-of-line Handle::Get (0x5bf270) thiscall on same handle
