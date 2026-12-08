@@ -1,0 +1,3 @@
+00646290	100.0	300	3	-	JoinRequestMessage ctor, raw stores + inline sub-struct Init
+0067b590	100.0	180	2	-	logger: WS by-value param of forceinline wrapper in dead arg slot
+0068bba0	14.3	900	14	-	best stays 14.3: P8 arg copied to a temp + a0-a3 preloaded before the inline 0x60 Moniker copy not reproduced (tried POD/copy-ctor P8, __int64, forceinline wrapper, Ident(), S16, user Moniker copy ctor); vector clear tail fixed via local last/first
