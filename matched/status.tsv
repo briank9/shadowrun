@@ -1617,6 +1617,7 @@ matched/00455e10_std_bad_alloc_ctor_dtor.cpp	a89ab110e588	00455e10	std::bad_allo
 matched/00455f00_UpperBound_Custom.cpp	dc8e9358726f	00455f00	UpperBound_Custom	100.0	87
 matched/00455f60_BinarySearch_LowerBound.cpp	6e86cee3635a	00455f60	BinarySearch_LowerBound	100.0	87
 matched/00456b30_Resources_LoadLockGoldPictures.cpp	9c57eb592ee4	00456b30	Resources_LoadLockGoldPictures	91.2	193
+matched/00456c00_WStr_AppendRangeToBuilder.cpp	25c6fe3e916d	00456c00	WStr_AppendRangeToBuilder	100.0	169
 matched/00456d60_Thunk_TreeIteratorDecrement.cpp	2678aded94cf	00456d60	Thunk_TreeIteratorDecrement	100.0	12
 matched/00456d70_std_bad_alloc_ctor_dtor.cpp	4172be000853	00456d70	std::bad_alloc::ctor_dtor	100.0	104
 matched/00456de0_std_bad_alloc_ctor_dtor.cpp	3ce96d3c956e	00456de0	std::bad_alloc::ctor_dtor	100.0	120
@@ -2657,6 +2658,7 @@ matched/004ad580_Anim_SpeedBlendHolderSlot_ctor_dtor.cpp	049a9b303fc0	004ad580	A
 matched/004ad590_Global_ReleaseSingleton_004ad590.cpp	c43c2e480dfe	004ad590	Global_ReleaseSingleton_004ad590	100.0	29
 matched/004ad630_Global_ReleaseObject_77a28.cpp	f3d506f173dd	004ad630	Global_ReleaseObject_77a28	100.0	29
 matched/004ad660_Anim_AnimLimitedSpeedBlender_vf0D.cpp	54ca3093408c	004ad660	Anim::AnimLimitedSpeedBlender::vf0D	100.0	28
+matched/004ad6d0_std_bad_alloc_ctor_dtor.cpp	7f62a06a9cdd	004ad6d0	std::bad_alloc::ctor_dtor	100.0	169
 matched/004ad780_Anim_SpeedBlendHolderSlot_vf00.cpp	6d1d01328528	004ad780	Anim::SpeedBlendHolderSlot::vf00	100.0	39
 matched/004ad7b0_std_bad_alloc_ctor_dtor.cpp	894a3ad11bda	004ad7b0	std::bad_alloc::ctor_dtor	100.0	134
 matched/004ad840_Anim_TransitionSpeedBlendHolderSlot_vf00.cpp	7ceecf7ee9ba	004ad840	Anim::TransitionSpeedBlendHolderSlot::vf00	100.0	39
@@ -3597,6 +3599,8 @@ matched/004fc8b0_Struct_CopyTwoVec3.cpp	1bd17f73478d	004fc8b0	Struct_CopyTwoVec3
 matched/004fcc40_Ptr_FreeChecked_004fcc40.cpp	e641475b7aad	004fcc40	Ptr_FreeChecked_004fcc40	100.0	20
 matched/004ff360_std_bad_alloc_ctor_dtor.cpp	70e42e94905f	004ff360	std::bad_alloc::ctor_dtor	100.0	250
 matched/004ff580_Obj_DestroyMembers.cpp	e5d9a07c589a	004ff580	Obj_DestroyMembers	100.0	148
+matched/004ff680_sr_srSector_vf2E.cpp	9c2938c93edd	004ff680	sr::srSector::vf2E	100.0	168
+matched/004ffff0_Struct_CopyAssign112.cpp	0a14dff30ca1	004ffff0	Struct_CopyAssign112	100.0	169
 matched/00500230_Vec_ResizeCopy4.cpp	b1ed2b90b60b	00500230	Vec_ResizeCopy4	100.0	188
 matched/005002f0_Vector_SerializeInts.cpp	9e54df70b53b	005002f0	Vector_SerializeInts	100.0	96
 matched/005013a0_Dtor_SharedStrAssignTwo.cpp	f3e718db5f2a	005013a0	Dtor_SharedStrAssignTwo	100.0	48
@@ -3946,6 +3950,7 @@ matched/0051c080_Copy_PairRange.cpp	d16f2dc0c613	0051c080	Copy_PairRange	100.0	4
 matched/0051c290_Vec_ReserveElements8.cpp	309cb4f6340d	0051c290	Vec_ReserveElements8	100.0	72
 matched/0051c2f0_Copy_BackwardPairs.cpp	c0dd14c1441b	0051c2f0	Copy_BackwardPairs	100.0	40
 matched/0051c320_Pair_CopyArray.cpp	3310e9232fff	0051c320	Pair_CopyArray	100.0	43
+matched/0051c380_Cache_FindByWideName.cpp	129921727e51	0051c380	Cache_FindByWideName	100.0	169
 matched/0051c690_Vector_ClearAndFree_0051c690.cpp	ce8705fb35d6	0051c690	Vector_ClearAndFree_0051c690	100.0	46
 matched/0051c6c0_Pair_CopyArrayReturnEnd.cpp	e4814e841da3	0051c6c0	Pair_CopyArrayReturnEnd	100.0	51
 matched/0051c730_Init_AllocWithSentinel.cpp	36d0de45daaf	0051c730	Init_AllocWithSentinel	100.0	29
@@ -4163,6 +4168,7 @@ matched/0052da40_Vector_IndexFromPointer.cpp	9b226ab813bc	0052da40	Vector_IndexF
 matched/0052da90_Adept_FDataAggregate_vf00.cpp	44b72dfd58ed	0052da90	Adept::FDataAggregate::vf00	100.0	33
 matched/0052dac0_Vec8_PushBack.cpp	00132295a49e	0052dac0	Vec8_PushBack	100.0	110
 matched/0052dcb0_Global_ReleaseObj01279644.cpp	9cd24b070d98	0052dcb0	Global_ReleaseObj01279644	100.0	29
+matched/0052de50_Stream_ReadBlock.cpp	2d056ae0ad7a	0052de50	Stream_ReadBlock	100.0	169
 matched/0052df70_Adept_FData_ctor_dtor.cpp	f3c7dc86acdf	0052df70	Adept::FData::ctor_dtor	100.0	155
 matched/0052e070_std_bad_alloc_ctor_dtor.cpp	871e3a6362ed	0052e070	std::bad_alloc::ctor_dtor	100.0	252
 matched/0052e170_Adept_FData_vf00.cpp	5d84a1bd3a12	0052e170	Adept::FData::vf00	100.0	33
@@ -4913,6 +4919,7 @@ matched/0057de20_Invoke_OptionalCallback.cpp	5d1d01501cec	0057de20	Invoke_Option
 matched/0057de40_GetField0C.cpp	4fdcb33f5e20	0057de40	GetField0C	100.0	4
 matched/0057e220_Dtor_FreeMember0.cpp	2271b20cf2ef	0057e220	Dtor_FreeMember0	100.0	20
 matched/0057e3c0_Vec_ResizeDwordArray.cpp	c392722896c3	0057e3c0	Vec_ResizeDwordArray	100.0	153
+matched/0057e460_Obj_PushBackPtr.cpp	a0c086c7cf3c	0057e460	Obj_PushBackPtr	100.0	168
 matched/0057eab0_Stub_Empty.cpp	40516f203880	0057eab0	Stub_Empty	100.0	1
 matched/0057eac0_Stub_NoOp.cpp	f5eadd31085f	0057eac0	Stub_NoOp	100.0	1
 matched/0057ead0_Elemental_RasterizerElemental_vf1A.cpp	eb5a38304dc0	0057ead0	Elemental::RasterizerElemental::vf1A	100.0	16
@@ -4983,6 +4990,7 @@ matched/00585160_Obj_ReleaseRefcountedPtr.cpp	b6bac2180ebc	00585160	Obj_ReleaseR
 matched/00585190_Havok_BaseGroupRayCaster_ctor_dtor.cpp	0afaf785bbf9	00585190	Havok::BaseGroupRayCaster::ctor_dtor	100.0	26
 matched/005851c0_Havok_BaseGroupRayCaster_vf01.cpp	28b6cec7f198	005851c0	Havok::BaseGroupRayCaster::vf01	100.0	4
 matched/00585210_gaia_HavokManager_vf00.cpp	94a3fd0a857d	00585210	gaia::HavokManager::vf00	100.0	33
+matched/00585340_Table_LookupLocked.cpp	41a5142b2857	00585340	Table_LookupLocked	33.9	168
 matched/005853f0_Generic_TriggeredThread_ctor_dtor.cpp	466fe2175306	005853f0	Generic::TriggeredThread::ctor_dtor	100.0	169
 matched/00585920_Wrap_TableLookupWideString.cpp	9d673fd85b60	00585920	Wrap_TableLookupWideString	100.0	20
 matched/00585950_Class_InitLimitAndValue.cpp	6e5f7d791178	00585950	Class_InitLimitAndValue	100.0	31
@@ -6238,6 +6246,7 @@ matched/005f4ba0_Obj_ClearThreeFlags0x195.cpp	911ccd2afa23	005f4ba0	Obj_ClearThr
 matched/005f4c30_gaia_AIEntity_vf00.cpp	e528747dd478	005f4c30	gaia::AIEntity::vf00	100.0	34
 matched/005f4c60_Timer_AdvanceMaxClamped.cpp	7fa26d731e60	005f4c60	Timer_AdvanceMaxClamped	100.0	35
 matched/005f4c90_Obj_UpdateTimeoutFlag.cpp	f666fe568633	005f4c90	Obj_UpdateTimeoutFlag	100.0	41
+matched/005f4cc0_Vec2_ClampLengthStore.cpp	40ac44f5ab92	005f4cc0	Vec2_ClampLengthStore	100.0	168
 matched/005f4d70_Obj_SetVec3AndFlag.cpp	d6aa2c78ae6f	005f4d70	Obj_SetVec3AndFlag	100.0	40
 matched/005f5450_gaia__AIEntity__vf05.cpp	4bc50d9ad981	005f5450	gaia::AIEntity::vf05	100.0	87
 matched/005f5760_Obj_SetPosAndDirty.cpp	2af4a98f01b4	005f5760	Obj_SetPosAndDirty	100.0	40

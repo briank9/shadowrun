@@ -1,0 +1,3 @@
+0057e460	100	249	~30	default	game Array<T> grow x2; returns p (eax live at ret)
+00585340	33.9	249	48	default (tried /O1, no SSE2, /Ob1)	locked 16-byte entry lookup; reg alloc differs: original does not CSE the key-store address
+005f4cc0	100	44	2	default	xz length clamp in double; y copied via float local (else fld/fstp)
