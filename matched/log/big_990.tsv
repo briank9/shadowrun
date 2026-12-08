@@ -1,0 +1,3 @@
+006f70b0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+006fa1f0	100.0	40	1	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 vector<Item*,GameAlloc>::clear() x3 + ScopedLock, callees throw()
+007250a0	100.0	180	4	default	CacheIter walk + function-static Vec3 + FLT_MAX Vec3 temp passed by const ref

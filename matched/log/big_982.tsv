@@ -1,0 +1,3 @@
+0056d5c0	96.6	900	25	default	Resolve mid-order x2 + forceinline Ratio(); push ebx scheduled 1 insn early, stuck
+005dabf0	100.0	60	1	default	local Target ctor + inline flat ushort tile lookup, 3 neighbour probes
+006a0eb0	100.0	240	13	default	dtor with static log channel; LogCfg::On(lvl) with Th() accessor fixes cmp operand order + vcall regs
