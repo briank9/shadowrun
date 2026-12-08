@@ -1,0 +1,20 @@
+007be830	100.0	18	1	default	thiscall, three ctor_dtor checks chained (bool)
+0093ff00	100.0	22	1	default	sr::Biped::vf91, table lookup then flag or
+00959be0	100.0	5	1	default	thiscall copy of a float vec3 into two field groups (ret 4)
+00ac0b10	96.6	45	8	default	virtual vf07 linear search, out-ptr register differs on fall-through path
+00b4be30	18.6	45	8	default	thiscall push-back pair, args kept across grow call (3 callee-saved regs in original), not solved
+00b75776	100.0	13	2	/O1 /Gy	stdcall handle pair getter, 0x80070057 on bad args
+00b77898	100.0	11	2	/O1 /Gy	stdcall range-checked int field set via resource handle
+00b7ad10	45.0	29	8	default	Arr dtor loop over 12-byte elems, zero kept in ebp; prologue/register order differs
+00b80311	100.0	11	2	/O1 /Gy	stdcall two-step handle lookup, returns out value
+00b856c8	100.0	0	0	/O1 /Gy	already matched (STATUS: MATCH), skipped
+00b8d079	17.6	28	4	/O2 /Gy	x87 near-target test (0.001 double), load order and fcompp shape not solved
+00b8de36	59.3	33	5	/O1 /Gy	stdcall query returning two out values; null-check order/error block layout differs
+00b98d66	52.5	31	5	/O1 /Gy	caller: float helper + handle chain; helper uses eax register ABI in original, not matched; replaced the rec3 draft
+00b8aa67	37.3	12	2	/O1 /Gy	stdcall release+notify; eax-ABI helper not reproduced, replaced rec3 draft (25.4)
+00bb2d43	100.0	12	2	/O1 /Gy	stdcall lookup of code range into bool out, 0x80000006 on bad args
+00bd9310	20.3	20	3	/O1 /Gy	bit set/clear on count-with-flag bitmap; register allocation differs
+00bdbf20	74.6	30	3	/O2 /Gy	loop calling vslot 0xc on pairs; vcall register (eax vs edx) and count loop shape differ
+00417da0	100.0	38	3	default	virtual dtor of CToast: vptr, global reset, WS-style release of field at 0x5c
+00ba3293	38.7	22	3	default	thiscall frees 3 members (stdcall free), zeroing order and register use differ
+00b868df	100.0	39	3	/O1 /Gy	stdcall COM-style virtual slots 5/6 with null checks

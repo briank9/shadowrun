@@ -1,49 +1,18 @@
-// STATUS: 28.8% rec3 auto-generated caller draft (XUI helper + Resource_InvokeChainForHandle); caller-specific logic still differs
-// FLAGS: /O1 /Oy- /GS- /Gy
-extern "C" void* __cdecl memset(void*, int, unsigned int);
-#pragma intrinsic(memset)
+// STATUS: 52.5% caller of a stdcall handle chain; the Init helper takes its buffer in eax (register ABI), not reproduced; helper body and order still differ
+// FLAGS: /O1 /Gy
+struct Local20 { int d[5]; };
+int __stdcall FUN_00b75ba6(int h, Local20* o);
+int __stdcall Resource_InvokeChainForHandle(int r);
+static __declspec(noinline) void Rec_InitTag7FaStoreOne(Local20* b, float f) { ((int*)b)[0] = (int)f; }
 
-struct XUIMessage {
-    unsigned cbSize;
-    unsigned dwMessage;
-    unsigned dwFlags;
-    unsigned cbData;
-    void* pvData;
-    __declspec(noinline) void Init(unsigned id);
-};
-
-__declspec(noinline) void XUIMessage::Init(unsigned id)
-{
-    memset(this, 0, sizeof(*this));
-    cbSize = sizeof(*this);
-    dwMessage = id;
-}
-static __declspec(noinline) void _XuiMessageExtra(XUIMessage* pMsg, void* pData, unsigned cbData)
-{
-    pMsg->pvData = pData;
-    memset(pData, 0, cbData);
-    pMsg->cbData = cbData;
-}
-
-struct XUIData {
-    float f0;
-};
-
-static __declspec(noinline) void __stdcall Rec_InitTag7FaStoreOne(XUIMessage* pMsg, XUIData* pData, float a0)
-{
-    pMsg->Init(0x7fa);
-    _XuiMessageExtra(pMsg, pData, sizeof(*pData));
-    pData->f0 = a0;
-}
-
-int __stdcall Resource_InvokeChainForHandle(int h, XUIMessage* m);
-int __stdcall Obj_Resolve(int h);
-
-// FUNCTION: 00b98d66 ?Resource_InvokeChainInit7FaValue@@YGHHM@Z
-int __stdcall Resource_InvokeChainInit7FaValue(int hObj, float a0)
-{
-    XUIMessage msg;
-    XUIData d;
-    Rec_InitTag7FaStoreOne(&msg, &d, a0);
-    return Resource_InvokeChainForHandle(Obj_Resolve(hObj), &msg);
+// FUNCTION: 00b98d66
+int __stdcall Resource_InvokeChainInit7FaValue(int h, float f) {
+  int r = 0x80070057;
+  if (h != 0) {
+    Local20 buf;
+    Rec_InitTag7FaStoreOne(&buf, f);
+    int x = FUN_00b75ba6(h, &buf);
+    r = Resource_InvokeChainForHandle(x);
+  }
+  return r;
 }

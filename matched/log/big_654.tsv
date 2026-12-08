@@ -1,0 +1,3 @@
+005fd320	100.0	600	11	default	Vec3 copied fieldwise then y recomputed; world ptr in local before call
+0052c130	100.0	60	2	default	sister of 0052c090 (ScopedLock + Insert) plus field_84.Get()->vf35
+0052b4a0	38.6	900	18	default (also /fp:fast, ltcg)	12-float align16 copy + BuildOrthonormalFrame(axis,1,2,0) + vf24; load scheduling of m[10]/m[11] (xmm1/xmm2 early) not reproduced by any layout tried (same pattern unmatched in 006d55d0)

@@ -111,6 +111,53 @@ def sizes_svg(stats, path):
              'bar = share of the functions in each size bucket that match 100%.</text></svg>\n')
     open(path, 'w').write(''.join(o))
 
+def contributors(done_files):
+    """{author: [functions, bytes]} - each matched function is credited to the author of the last commit that changed
+    its file (MATCH files are read-only afterwards, so that is the commit that made it match). Git author names only."""
+    try:
+        log = subprocess.run(['git', '-C', ROOT, 'log', '--format=@%an', '--name-only', '--', 'matched/'],
+                             capture_output=True, text=True, timeout=120).stdout
+    except Exception:
+        return {}
+    last, who = {}, None
+    for l in log.splitlines():
+        if l.startswith('@'): who = l[1:].strip()
+        elif l and who and l not in last: last[l] = who
+    out = {}
+    for f, size in done_files:
+        w = last.get(f)
+        if w:
+            e = out.setdefault(w, [0, 0]); e[0] += 1; e[1] += size
+    return out
+
+def contributors_svg(stats, path, top=10):
+    """ranked neon bars: stats = {name: [functions, bytes]}"""
+    rows = sorted(stats.items(), key=lambda kv: -kv[1][0])[:top]
+    if not rows: return
+    W, rh = 880, 40
+    H = 84 + rh * len(rows) + 30
+    mx = rows[0][1][0]
+    tot = sum(v[0] for v in stats.values())
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
+         'aria-label="Biggest contributors">', card_style(H), card_defs(W, H),
+         card_header(W, 'TOP CONTRIBUTORS', 'FUNCTIONS MATCHED  ·  CODE BYTES')]
+    bx, bw = 200, 360
+    medal = [C['amber'] if 'amber' in C else '#ffb02e', C['cyan'], C['pink']]
+    for i, (name, (nfun, nby)) in enumerate(rows):
+        yy = 84 + i * rh
+        grad = 'gf' if i % 2 == 0 else 'gb'
+        col = medal[i] if i < 3 else C['cyan'] if grad == 'gf' else C['pink']
+        nm = name if len(name) <= 16 else name[:15] + '…'
+        nm = nm.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+        o.append(f'<text x="30" y="{yy + 15}" font-size="14" font-weight="800" fill="{col}">#{i + 1}</text>'
+                 f'<text x="70" y="{yy + 15}" class="txt" font-size="14" font-weight="700">{nm}</text>'
+                 + neon_bar(bx, yy + 3, bw, 14, max(100.0 * nfun / mx, 2.0), grad, shine=False) +
+                 f'<text x="{bx + bw + 16}" y="{yy + 16}" font-size="16" font-weight="800" fill="{col}">{nfun:,}</text>'
+                 f'<text x="{W - 30}" y="{yy + 15}" class="dim" font-size="11" text-anchor="end">{nby:,} B · {100.0 * nfun / tot:.1f}%</text>')
+    o.append(f'<text x="30" y="{H - 22}" class="dim" font-size="10" letter-spacing=".5"><tspan fill="{C["cyan"]}">$</tspan> '
+             'each matched function is credited to the git author of the commit that made it match.</text></svg>\n')
+    open(path, 'w').write(''.join(o))
+
 def main():
     funcs = list(csv.DictReader(open(os.path.join(ROOT, 'src/Shadowrun_exe_functions.tsv')), delimiter='\t'))
     scope = {r['address'].lower(): (int(r['size']), r['name']) for r in funcs if in_scope(r['name']) and not is_thunk(r)}
@@ -168,6 +215,11 @@ def main():
         out.append(f'| {lab} | {d:,} | {len(t):,} | `{bar(100 * d / len(t) if t else 0, 15)}` '
                    f'{100 * d / len(t) if t else 0:.1f}% |')
     sizes_svg(sizes, os.path.join(DOCS, 'sizes.svg'))
+
+    cs = contributors([(files[a], scope[a][0]) for a in done if a in files])
+    if cs:
+        contributors_svg(cs, os.path.join(DOCS, 'contributors.svg'))
+        out += ['\n## Top contributors\n', '![top contributors](contributors.svg)\n']
 
     by = {}
     for a, (s, n) in scope.items():
