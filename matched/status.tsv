@@ -6862,6 +6862,7 @@ matched/0063eee0_Netlib_DyconetMessengerMessage_vf04.cpp	32dc73285a38	0063eee0	N
 matched/0063efa0_Netlib_Moniker_ctor_dtor.cpp	63304f13a4fc	0063efa0	Netlib::Moniker::ctor_dtor	100.0	163
 matched/0063f0a0_Netlib_DyconetLeaveRequestMessage_vf04.cpp	9a98a63e77e4	0063f0a0	Netlib::DyconetLeaveRequestMessage::vf04	100.0	130
 matched/0063f150_Netlib_DyconetLeaveRequestMessage_vf03.cpp	f92760881f19	0063f150	Netlib::DyconetLeaveRequestMessage::vf03	100.0	25
+matched/0063f250_Netlib_DyconetBootMessage_vf04.cpp	7c1d5fca627b	0063f250	Netlib::DyconetBootMessage::vf04	100.0	163
 matched/0063f320_Netlib_DyconetBootMessage_vf03.cpp	42ade12bd06c	0063f320	Netlib::DyconetBootMessage::vf03	100.0	25
 matched/0063f340_Netlib_Moniker_ctor_dtor.cpp	9f5a9b09fdd5	0063f340	Netlib::Moniker::ctor_dtor	100.0	156
 matched/0063f3e0_Netlib_DyconetRequestBootMessage_vf04.cpp	f40d6ae0d3f7	0063f3e0	Netlib::DyconetRequestBootMessage::vf04	100.0	132
@@ -7169,6 +7170,7 @@ matched/0065d1d0_Obj_SubtractField14.cpp	9c7f2ca58d4e	0065d1d0	Obj_SubtractField
 matched/0065d210_BitReader_SetPosition.cpp	6a2c6276fd33	0065d210	BitReader_SetPosition	100.0	21
 matched/0065d230_FUN_0065d230.cpp	dc882ca4d4d4	0065d230	FUN_0065d230	100.0	10
 matched/0065d240_FUN_0065d240.cpp	0d4432e3a5ff	0065d240	FUN_0065d240	100.0	14
+matched/0065d2f0_Math_ShiftU64Pair.cpp	b7ca0ee63470	0065d2f0	Math_ShiftU64Pair	100.0	163
 matched/0065d3a0_Bitstream_ReadU64.cpp	500c45e91907	0065d3a0	Bitstream_ReadU64	100.0	153
 matched/0065d440_BitStream_Write16Bits.cpp	2b6a3e6fe5bb	0065d440	BitStream_Write16Bits	100.0	52
 matched/0065d4c0_BitWriter_WriteByte.cpp	771b49e2d561	0065d4c0	BitWriter_WriteByte	100.0	52
@@ -8372,6 +8374,7 @@ matched/006e1c70_PixelStorm_HighCapacityEmitterRibbon_vf02.cpp	cd56c1cb3212	006e
 matched/006e1f90_std_bad_alloc_ctor_dtor.cpp	50fcd4a8df1a	006e1f90	std::bad_alloc::ctor_dtor	100.0	253
 matched/006e2090_Global_ReleaseSingleton_019421B8.cpp	4fc34cbebd51	006e2090	Global_ReleaseSingleton_019421B8	100.0	29
 matched/006e2130_PixelStorm_HighCapacityEmitterPointList_ctor_dtor.cpp	8434afe68216	006e2130	PixelStorm::HighCapacityEmitterPointList::ctor_dtor	100.0	44
+matched/006e2160_PixelStorm_HighCapacityEmitterPointList_vf0F.cpp	03124422d815	006e2160	PixelStorm::HighCapacityEmitterPointList::vf0F	100.0	163
 matched/006e2e20_std_bad_alloc_ctor_dtor.cpp	1201a403624c	006e2e20	std::bad_alloc::ctor_dtor	100.0	253
 matched/006e2f20_Singleton_Release_E.cpp	bb7a92963c4c	006e2f20	Singleton_Release_E	100.0	29
 matched/006e3610_PixelStorm_HighCapacityEmitterBone_ctor_dtor.cpp	1ff62a5938c2	006e3610	PixelStorm::HighCapacityEmitterBone::ctor_dtor	100.0	135
@@ -9137,6 +9140,7 @@ matched/00755000_sr_srGameType_vf59.cpp	33d67e40db2f	00755000	sr::srGameType::vf
 matched/00755200_Class_GetLookupField48.cpp	48fc24afdbdf	00755200	Class_GetLookupField48	100.0	42
 matched/00755820_Table_FindFlagsForPair.cpp	dd0846b2dffa	00755820	Table_FindFlagsForPair	100.0	159
 matched/007558c0_Table_FindEntryMaskedValue.cpp	49707eb8b3b0	007558c0	Table_FindEntryMaskedValue	100.0	159
+matched/00755e50_Players_ForEachSquad.cpp	fb0634503876	00755e50	Players_ForEachSquad	100.0	163
 matched/00756160_sr_srGameTypeSound_vf01.cpp	9d1ff3665e7e	00756160	sr::srGameTypeSound::vf01	100.0	145
 matched/00756430_Vec_FreeAndZeroHeader.cpp	fd75fb5f89fa	00756430	Vec_FreeAndZeroHeader	100.0	46
 matched/007564c0_Wrap_FatalFreeC.cpp	bc9c8653abed	007564c0	Wrap_FatalFreeC	100.0	46
@@ -11414,6 +11418,7 @@ matched/0084ebc0_sr_teamp_regroup_vf00.cpp	10b6b00a5c82	0084ebc0	sr::teamp_regro
 matched/0084ebf0_sr_teamp_regroup_vf01.cpp	3ffc20b35579	0084ebf0	sr::teamp_regroup::vf01	100.0	46
 matched/0084ec30_std_bad_alloc_ctor_dtor.cpp	f40b9a6847e9	0084ec30	std::bad_alloc::ctor_dtor	100.0	248
 matched/0084ed30_sr__teamp_regroup__vf3B.cpp	322d47835ae3	0084ed30	sr::teamp_regroup::vf3B	100.0	126
+matched/0084edb0_sr_teamp_regroup_vf36.cpp	1bf7d9c3f9c3	0084edb0	sr::teamp_regroup::vf36	100.0	163
 matched/0084ef20_Singleton_ReleaseDestroyI.cpp	48124e369cb1	0084ef20	Singleton_ReleaseDestroyI	100.0	29
 matched/0084efd0_sr_teamp_flag_vf00.cpp	8277b518d38a	0084efd0	sr::teamp_flag::vf00	100.0	39
 matched/0084f000_sr_teamp_flag_vf01.cpp	0ea12d17c53a	0084f000	sr::teamp_flag::vf01	100.0	46
@@ -12599,6 +12604,7 @@ matched/008b9e00_Registry_GetFieldAt0x128.cpp	d43fa8e0076a	008b9e00	Registry_Get
 matched/008b9e60_Class_UpdateAndDispatch.cpp	c935794bef5e	008b9e60	Class_UpdateAndDispatch	100.0	50
 matched/008ba230_Loop_DispatchFilteredEntities.cpp	5acc5b7baf9c	008ba230	Loop_DispatchFilteredEntities	100.0	289
 matched/008ba5d0_Ctl_RefreshIfEnabled.cpp	bf89c943c46b	008ba5d0	Ctl_RefreshIfEnabled	100.0	140
+matched/008ba660_Trigger_CheckAndFire.cpp	03cbf494dfb2	008ba660	Trigger_CheckAndFire	100.0	163
 matched/008baab0_Buffer_MoveDataTo8.cpp	88f9a688727a	008baab0	Buffer_MoveDataTo8	100.0	67
 matched/008bab50_Vec_FreeAndClearD.cpp	ac6ed8b436ad	008bab50	Vec_FreeAndClearD	100.0	46
 matched/008babd0_Vector_ReserveChecked.cpp	961e87105c6f	008babd0	Vector_ReserveChecked	100.0	74
