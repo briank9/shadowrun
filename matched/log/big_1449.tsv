@@ -1,0 +1,3 @@
+0055e7c0	100.0	420	6	default	inline IsValid(i) with two early returns keeps signed jl/jge (no unsigned range fold); ids as int*
+005640f0	24.2	600	7	default	resume: structure right; iterator node/end spills + reg alloc differ; Info* const& ref in loop fixed prologue regs
+0056d020	100.0	240	2	default	mid-order handle Get() forceinline; float compares written x < k (operand order = xmm reg order)
