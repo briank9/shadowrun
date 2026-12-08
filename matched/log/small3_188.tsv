@@ -1,0 +1,20 @@
+00948960	50.0	120	5	-	WeaponAmmoChange ctor: b-arg loaded early into ecx; original loads it after the ushort
+00948a80	100.0	60	2	-	Vector_MoveAssign: Mem_FreeOrRelease plain stdcall non-import
+00953830	100.0	40	1	-	FillRecords0x14 first try
+00957390	100.0	120	4	-	srThreat::vf02: switch(7,8,9) gives sub/je chain, tail call to gaia base
+0098af60	100.0	50	1	-	QueryPerformanceFrequency import, __int64/1000 to float
+00aa0ba0	20.4	300	4	/O2 /Gy /GS-	register-ABI thiscall helpers with local objects; not matched
+00b28a50	100.0	60	2	/O2 /Gy (default)	buffer free: heap import + 0x3fffffff mask; stdcall 1 extra arg, sign test as ((unsigned)n&0x80000000)==0
+00b36070	100.0	40	1	default	same family as 00b28a50, void thiscall
+00b73d85	0.0	60	0	-	not attempted: esi used without save (register-ABI helper), ebp frame
+00b74a59	0.0	60	0	-	not attempted: eax/ebx register ABI with x87 float stores
+00b76ecb	46.3	300	4	/O1 /Gy	obj out-param compared from memory; original loads it into ecx first
+00b8085c	100.0	200	3	/O1 /Gy	global handle clear: countdown pointer loop, noninline tail-less call
+00b81691	23.9	400	5	/O2 /Gy /Oy-	XUI propagate: frame ok; global push order and return path differ
+00b81704	100.0	60	1	/O1 /Gy	Xui set flag: or/and 8 on field 0xec
+00b896dc	32.2	60	0	/O1 /Oy- /GS- /Gy	pre-existing rec3 draft left unchanged; ebx-dead local, 6-arg thiscall shape unclear
+00b8c95b	100.0	120	3	/O1 /Gy	flag update: and -0xb/-6/-0x10 masks, constant 1 kept in a register
+00b90c4e	100.0	90	2	/O1 /Gy	clamp via branches (default /O2 gives cmov); cdecl format + thiscall refresh
+00b97252	100.0	240	4	/O1 /Gy	InterlockedDecrement import; flag test before destroy; /O1 gives shared return
+00b773e6	100.0	0	0	-	already MATCH in repo
+009242b0	100.0	0	0	-	already MATCH in repo

@@ -1,0 +1,20 @@
+00790980	100.0	0	0	-	already MATCH in repo
+007909c0	100.0	0	0	-	already MATCH in repo
+00790a00	100.0	0	0	-	already MATCH in repo
+00790a40	100.0	0	0	-	already MATCH in repo
+00790a80	100.0	0	0	-	already MATCH in repo
+00790ac0	100.0	0	0	-	already MATCH in repo
+00790b00	100.0	0	0	-	already MATCH in repo
+00790b40	100.0	0	0	-	already MATCH in repo
+0068fb20	100.0	60	2	-	Str_CopyWideLimited: member Set returns this, local ptr buf for zero store
+0071f1a0	100.0	40	2	-	ReceiverDataMessageOf<int> ctor_dtor: vtable as char[] extern, stores in source order
+0079df70	100.0	30	1	-	Struct_AssignRange20: 5-field struct (4 float + int), for-loop with fld/fstp copies
+00750690	100.0	40	1	-	srGameType vf55: base call via cast, vtable slot call via fn-ptr cast, this-relative fields
+007a48b0	100.0	30	1	-	Vec_InitFourComponents: four cdecl helper calls, returns first arg
+007e6900	100.0	60	2	-	sr::ComponentModel vf02: base call via cast, 0x50 stride, p[3] <= 0 test
+007bbf50	100.0	120	3	-	Wrap_PushPlayerState: float read first, double 8-byte field copy via movsd, thiscall 1 arg
+007fa180	100.0	150	8	-	srEvent vf59: flag bit via shr+test (int local v = flags>>8), global loaded into local after resolver call
+007fa260	100.0	60	1	-	srEvent vf54: do-while over 4 slots, local int passed by pointer, global object as this
+00897620	32.7	300	4	-	Iter_ForEachEntryCall: partial; original reserves 0xc frame (4 unused bytes) that we cannot reproduce
+008a47a0	63.6	300	3	-	Array_CopyRange24: partial, register order of loop ptr vs dst differs (tried while/for/reversed compare)
+008a4f70	100.0	120	2	-	Array_FillCopy16: count must be unsigned (jbe/ja), do-while with dst-null check

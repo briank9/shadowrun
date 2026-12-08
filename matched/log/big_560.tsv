@@ -1,0 +1,3 @@
+0060a190	100.0	300	3	-	Havok timer begin/end: __rdtsc + _ReadWriteBarrier + volatile lo
+0065cd70	100.0	240	2	-	bitstream reset + write bit
+00667040	100.0	150	1	-	slot scan loop (compiler unrolled x6) + placement new

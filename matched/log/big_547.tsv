@@ -1,0 +1,3 @@
+004ba990	100.0	0	0	-	already MATCH in repo
+004f01c0	100.0	75	7	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 vector::erase under global-CS guard holding {vec*, iterator}; begin() on ctor arg not member fixed ebx/edi
+0051ed10	100.0	20	3	-	member dtors read from EH unwind map; Obf member ctor = inline ctor calling out-of-line Store(0); 0x2c-0x38 a zeroing sub-struct
