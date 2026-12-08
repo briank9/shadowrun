@@ -1,0 +1,3 @@
+00af0700	100.0	300	3	-	Havok ray-cast collector addLeaf (getChildShape/filter/castRay)
+00b9a07d	100.0	240	2	/O1 /Oy- /Gy	XUI stdcall; key in dead param slot via inner {} scope, val at function scope
+00bdea10	100.0	180	2	/O2 /Gy	Havok FPU hkVector4 setMul4/mul4/add4/horizontalAdd3 + double eps

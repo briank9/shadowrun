@@ -1,0 +1,3 @@
+00472250	100.0	0	1	-	inline Put<T>(s, T v) by-value helper; hidden-ret Stamp structs
+005c4160	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL vector<Item*>::push_back(new Item(src)), class op new throws bad_alloc
+005cd7d0	100.0	0	7	-	inline Vec3 operator- temp, then d.y = (float)fabs((float)dy)*0.5 + d.y; sqrt((float)sum) intrinsic

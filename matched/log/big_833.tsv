@@ -1,0 +1,3 @@
+00640280	100.0	120	2	-	Serialize loop with bool locals in dead slots, null-checked base cast to Id
+006a08d0	94.4	1500	22	-	register rotation in case 1 copies off by one (eax vs ecx start); tried inline op=/CopyFrom/case orders/locals; likely LTCG inline
+00738080	100.0	400	3	-	inline Array operator= (this!=&o, src cached, else-free) with implicit 8-byte element copy
