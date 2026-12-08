@@ -1,0 +1,3 @@
+005d5690	100.0	42	4	-	ctor: 7 path members + body stores; counter via local, store after a64
+00678ab0	100.0	60	2	-	first try; D3D GetAdapterIdentifier + NVCPL GetProcAddress, __debugbreak assert
+006a0d80	100.0	240	5	-	novtable mid base holds id (stored before vptr); file-static g_partyCh lets the load hoist above vptr store; byte local read before Str()

@@ -1,0 +1,3 @@
+007fc760	100.0	120	2	-	OrderFormsrEvent factory, copy of 007ab080 shape
+008dc0f0	100.0	150	2	-	ObfF float Get (Ordinal_5020 or xor-masks) + inline WriteFloat(float by value)
+008f2880	100.0	300	6	-	handle Resolve mid+pre orders; Vec3 copy = cur = Vec3(x,y,z) temp + memberwise operator=

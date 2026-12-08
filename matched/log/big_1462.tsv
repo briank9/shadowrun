@@ -1,0 +1,3 @@
+00b9d861	100.0	41	1	/O1 /Gy	ctor: members with forceinline zeroing ctors (+0x7c, two 12-byte at 0xd0/0xdc) + body stores, memset intrinsic -> rep stosd
+00bb1473	100.0	0	0	-	already MATCH in repo
+00b9bec4	97.0	573	40	/O1 /Gy	XuiEdit copy-to-clipboard; only start/end stack slots swapped (counter reuses start slot via forceinline CountLF(p,len,int& i)); layout unflippable by decl order/scope/names
