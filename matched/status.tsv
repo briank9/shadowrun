@@ -2861,6 +2861,7 @@ matched/004c9320_Stub_ReturnVoid2.cpp	e0c9904b0b42	004c9320	Stub_ReturnVoid2	100
 matched/004c9330_Stub_Empty.cpp	0d287acf2812	004c9330	Stub_Empty	100.0	1
 matched/004c9390_Str_AssignWide.cpp	17e2118ca64e	004c9390	Str_AssignWide	100.0	147
 matched/004c9430_String_AssignCopy.cpp	79033aabf272	004c9430	String_AssignCopy	100.0	142
+matched/004c98c0_String_AssignBounded.cpp	0525726d7492	004c98c0	String_AssignBounded	100.0	161
 matched/004c9b30_std_bad_alloc_ctor_dtor.cpp	43a177b4d0f9	004c9b30	std::bad_alloc::ctor_dtor	100.0	156
 matched/004c9dc0_Pool_PopFreeNode_004c9dc0.cpp	621583d25dcf	004c9dc0	Pool_PopFreeNode_004c9dc0	88.9	18
 matched/004c9de0_IntrusiveList_PushFront.cpp	1d7dd921bb53	004c9de0	IntrusiveList_PushFront	100.0	15
@@ -4371,6 +4372,7 @@ matched/0053ab50_Table_SetEntry50.cpp	e838e17c7503	0053ab50	Table_SetEntry50	100
 matched/0053abe0_Handle_ResolveSelfObj.cpp	8a39d0172a52	0053abe0	Handle_ResolveSelfObj	100.0	69
 matched/0053ac50_Obj_FreeOwnedHandle.cpp	9d34def25bf3	0053ac50	Obj_FreeOwnedHandle	100.0	20
 matched/0053add0_Elemental__RenderTargetManager__vf05.cpp	ada38c2b398b	0053add0	Elemental::RenderTargetManager::vf05	100.0	91
+matched/0053ae30_Item_RefreshVisual.cpp	bb1a81ea78b3	0053ae30	Item_RefreshVisual	100.0	161
 matched/0053b010_Class_DestroyMembers.cpp	a53258badd26	0053b010	Class_DestroyMembers	100.0	129
 matched/0053b520_Elemental_RenderTargetManager_vf04.cpp	3b9d1c74cab5	0053b520	Elemental::RenderTargetManager::vf04	100.0	150
 matched/0053b6d0_Vec_DestroyArrayA0.cpp	0eddaf9a6dde	0053b6d0	Vec_DestroyArrayA0	100.0	45
@@ -4558,6 +4560,7 @@ matched/0055dfc0_Singleton_DestroyD.cpp	f9cc34968954	0055dfc0	Singleton_DestroyD
 matched/0055e160_HandleTable_Resolve.cpp	7e43d135c968	0055e160	HandleTable_Resolve	100.0	69
 matched/0055e470_Vec_ResizeRealloc.cpp	5225adef4652	0055e470	Vec_ResizeRealloc	100.0	188
 matched/0055e530_Stream_WriteIntArray.cpp	a0bda57e3ff9	0055e530	Stream_WriteIntArray	100.0	96
+matched/0055e6b0_Registry_ForEachEntry.cpp	8ce23610a01a	0055e6b0	Registry_ForEachEntry	100.0	161
 matched/0055e760_Thunk_RegistryForEach.cpp	225e7f9f93d4	0055e760	Thunk_RegistryForEach	100.0	13
 matched/0055e970_Table_HasEntryCheck.cpp	73026431acd3	0055e970	Table_HasEntryCheck	100.0	119
 matched/0055e9f0_Thunk_HandleAssign.cpp	588310f14606	0055e9f0	Thunk_HandleAssign	100.0	8
@@ -5964,6 +5967,7 @@ matched/005cfb60_Obj_GetTypeName.cpp	73674c2edfe0	005cfb60	Obj_GetTypeName	100.0
 matched/005cfc00_Table_IsKeyMatch.cpp	73f68ecf6a31	005cfc00	Table_IsKeyMatch	100.0	97
 matched/005cfda0_Obj_IsCurrentOwner.cpp	3f2f81c484aa	005cfda0	Obj_IsCurrentOwner	100.0	47
 matched/005cfdd0_Timer_ElapsedSinceMark.cpp	6726c0eea6d2	005cfdd0	Timer_ElapsedSinceMark	100.0	48
+matched/005cfe80_Obj_SetRefAndTimeField.cpp	0901ce370d9a	005cfe80	Obj_SetRefAndTimeField	100.0	161
 matched/005cff30_Obj_SetDoubleAndCache.cpp	6b3b95012f2f	005cff30	Obj_SetDoubleAndCache	100.0	120
 matched/005d0150_gaia_Threat_vf0B.cpp	0dc53882eef4	005d0150	gaia::Threat::vf0B	100.0	39
 matched/005d0b00_gaia__Threat__vf00.cpp	1df983a899c6	005d0b00	gaia::Threat::vf00	100.0	123
@@ -6695,6 +6699,7 @@ matched/00637510_Obj_DtorFreeIfFlag.cpp	e7095bea21a8	00637510	Obj_DtorFreeIfFlag
 matched/006379d0_Stub_Empty.cpp	111c52f33c2c	006379d0	Stub_Empty	100.0	1
 matched/006379e0_Noop_Void_3.cpp	d40797dc5b27	006379e0	Noop_Void_3	100.0	1
 matched/006379f0_Stub_Empty.cpp	3381d8b23949	006379f0	Stub_Empty	100.0	1
+matched/00637a50_Netlib_UserIdentifier_ctor_dtor.cpp	2d503c28139a	00637a50	Netlib::UserIdentifier::ctor_dtor	100.0	161
 matched/00637dd0_Obj_InitDefaults_0x88.cpp	236033117d9d	00637dd0	Obj_InitDefaults_0x88	100.0	36
 matched/00637eb0_Obj_CopyStateFromSource.cpp	b82cc904eaf7	00637eb0	Obj_CopyStateFromSource	100.0	49
 matched/006380d0_Netlib_CreateMonikerSlot.cpp	e9fc3f9063b2	006380d0	Netlib_CreateMonikerSlot	100.0	96

@@ -1,0 +1,3 @@
+0055e6b0	100.0	35	2	default	handle-table loop, mid read order; owner ? owner->B(o,i) : A(o,i)
+005cfe80	100.0	24	2	default	handle via Hnd{h}.Get() wrapper (stops load hoisting), mid order
+00637a50	100.0	65	3	default	stdcall FindUserIndex over XUserGetXUID; local id: non-polymorphic data base (ctor body lo,hi,b4) + derived vptr -> vptr stored last; p->vf00() via ptr gives call [vft]
