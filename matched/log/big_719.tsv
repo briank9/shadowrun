@@ -1,0 +1,3 @@
+00a976e0	100.0	0	22	/O2 /Gy /EHsc	hkVersion forEach over two SimpleArrays; static eax/ecx convention only without /arch:SSE2
+00aa9f00	100.0	0	1	-	hkpWorld::removePhysicsSystem; real size 202 (TSV 196)
+00b77b3f	100.0	0	2	/O1 /Oy- /Gy	XUI property setter switch; real size 228 (TSV 196)
