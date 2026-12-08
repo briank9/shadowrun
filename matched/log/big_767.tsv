@@ -1,0 +1,3 @@
+00b55900	100.0	57	3	/O2 /Gy /arch:SSE2	hkWorld creation (Havok new + no EH frame -> drop /EHsc)
+00b817ae	100.0	19	1	/O1 /Oy- /Gy	XUI recursive child flag set/clear, stdcall callees
+00b9c9d4	100.0	52	4	/O1 /Oy- /Gy	BOOL result var reused for both GetRange calls gives cmp eax,edi
