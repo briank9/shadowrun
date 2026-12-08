@@ -1,0 +1,3 @@
+00b73e79	100.0	30	1	/O1 /Gy	XUI audio element message handler switch
+00ba5bc4	100.0	36	4	/O1 /Gy	new Dev + COM AddRef/Release; duplicated delete-and-return per failure tail-merged
+00ba77cb	100.0	24	2	/O1 /Gy	quad -> 6 vertices (x,y,u,v); int r=0; if(n>=6){..r=6;} return r

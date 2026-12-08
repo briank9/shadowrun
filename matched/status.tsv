@@ -386,6 +386,7 @@ matched/00415020_Wrap_TreeIterNext_00415020.cpp	8b1307ca97c1	00415020	Wrap_TreeI
 matched/00415120_RefStr_ReleaseDelete.cpp	ca02d05642e8	00415120	RefStr_ReleaseDelete	100.0	66
 matched/00415170_CowString_ReleaseOptFree.cpp	a8c6c46c2e27	00415170	CowString_ReleaseOptFree	100.0	66
 matched/004151c0_SharedRefPair_Release.cpp	1cd8f516c2c4	004151c0	SharedRefPair_Release	100.0	82
+matched/00415260_sr_XUIAlertCommand_ctor_dtor.cpp	7e0191d8be5d	00415260	sr::XUIAlertCommand::ctor_dtor	100.0	169
 matched/00415310_w_InterlockedIncrement.cpp	d2068ad83e69	00415310	w_InterlockedIncrement	100.0	40
 matched/00415340_XUICommand_Dtor.cpp	c170869fc9c4	00415340	XUICommand_Dtor	100.0	50
 matched/004153d0_StrRef_Release.cpp	3cb8452fd9b3	004153d0	StrRef_Release	100.0	42
@@ -633,6 +634,7 @@ matched/00422740_Wrap_ReleaseSlotArrayRefs.cpp	f3a0a2b049d1	00422740	Wrap_Releas
 matched/00422760_Wrap_RefPairArrayRelease.cpp	ef3dd30f82f2	00422760	Wrap_RefPairArrayRelease	100.0	27
 matched/00422780_Dtor_ResetAndMaybeFree.cpp	105d7708eca8	00422780	Dtor_ResetAndMaybeFree	100.0	36
 matched/004227b0_ObjBuf_ResetPtrTriple.cpp	dce89defdc20	004227b0	ObjBuf_ResetPtrTriple	100.0	46
+matched/004227e0_XuiAlert_CreateAndRun.cpp	76d8fe131c55	004227e0	XuiAlert_CreateAndRun	100.0	169
 matched/00422890_Scene_ReleaseLinkedNodes.cpp	5d2641186193	00422890	Scene_ReleaseLinkedNodes	100.0	237
 matched/00422980_Scene_ClearEntryList.cpp	9486b538a546	00422980	Scene_ClearEntryList	100.0	227
 matched/00422a70_Class_ReleaseHandles.cpp	50ba051ce6e3	00422a70	Class_ReleaseHandles	100.0	69
@@ -1396,6 +1398,7 @@ matched/004485a0_StrRefArray_CopyForward.cpp	2138833947db	004485a0	StrRefArray_C
 matched/004489f0_Wrap_CopyRecordBackward.cpp	ad9fa40d3da1	004489f0	Wrap_CopyRecordBackward	100.0	43
 matched/00448a20_w_memmove_s.cpp	caa33f403b0a	00448a20	w_memmove_s	100.0	48
 matched/00448a50_w_memmove_s.cpp	6cd5343d001e	00448a50	w_memmove_s	100.0	48
+matched/00449140_StrList_ContainsSorted.cpp	cebacc60b86b	00449140	StrList_ContainsSorted	100.0	169
 matched/004493c0_w_memmove_s.cpp	714965e36d25	004493c0	w_memmove_s	100.0	56
 matched/00449400_w_memmove_s.cpp	c8e3bfe8b01c	00449400	w_memmove_s	100.0	56
 matched/00449440_Array_ConstructRange.cpp	a104cb642c9b	00449440	Array_ConstructRange	100.0	54
@@ -7815,6 +7818,7 @@ matched/006904c0_Wrap_FactoryVCall10.cpp	a1b94ea96916	006904c0	Wrap_FactoryVCall
 matched/00690530_Netlib_UserIdentifier_ctor_dtor.cpp	c905c265dd4d	00690530	Netlib::UserIdentifier::ctor_dtor	100.0	146
 matched/006906e0_PartyDestinationRequestMessage_vf03.cpp	1989ceda7489	006906e0	PCNetwork::PartyDestinationRequestMessage::vf03	100.0	25
 matched/00690860_PartyUserCreateRequestMessage_vf03.cpp	c097e603cc73	00690860	PCNetwork::PartyUserCreateRequestMessage::vf03	100.0	25
+matched/00690880_Netlib_Moniker_ctor_dtor.cpp	108a4a365daf	00690880	Netlib::Moniker::ctor_dtor	100.0	169
 matched/00691210_Party_FindUserAndCheckState.cpp	b1b257ab9223	00691210	Party_FindUserAndCheckState	100.0	139
 matched/00692490_Netlib_MessengerMessageClass_PCNetwork_PartyStatusRequestMessage_CreateMessage.cpp	ecc8de6026b4	00692490	Netlib::MessengerMessageClass<PCNetwork::PartyStatusRequestMessage>::CreateMessage	100.0	144
 matched/00692520_Netlib_MessengerMessageClass_PartyJoinReserveMessage_CreateMessage.cpp	2830c5d3f54c	00692520	Netlib::MessengerMessageClass<PCNetwork::PartyJoinReserveMessage>::CreateMessage	100.0	169
@@ -7841,6 +7845,7 @@ matched/00697e10_PCNetwork_PartyDestinationRequestMessage_vf02.cpp	60c916cdace5	
 matched/00697e40_PCNetwork_PartyDestinationRequestMessage_vf02_dup.cpp	5cf601f50836	00697e40	PCNetwork::PartyDestinationRequestMessage::vf02_dup	100.0	48
 matched/00697e70_PCNetwork_PartyDestinationRequestMessage_vf02_dup.cpp	c2107abdf6df	00697e70	PCNetwork::PartyDestinationRequestMessage::vf02_dup	100.0	48
 matched/00697ea0_PCNetwork_PartyConnection_vf03.cpp	f7adeaef9a53	00697ea0	PCNetwork::PartyConnection::vf03	100.0	44
+matched/006990a0_Vector_CopyStride44.cpp	6358fa6f60c9	006990a0	Vector_CopyStride44	100.0	169
 matched/0069b760_Netlib_SerializeBitsByState.cpp	838562dbcf99	0069b760	Netlib_SerializeBitsByState	28.6	35
 matched/0069b9c0_Obj_ClearFlags1F1.cpp	5e960fb50d71	0069b9c0	Obj_ClearFlags1F1	100.0	21
 matched/0069b9e0_Timer_StartPerfCounter.cpp	5c40e953dfb1	0069b9e0	Timer_StartPerfCounter	100.0	50
@@ -8120,6 +8125,7 @@ matched/006b9450_Global_ReleaseSlot1941a78.cpp	9e8b5dc79fbf	006b9450	Global_Rele
 matched/006b9540_PixelStorm_Tracer_vf0E.cpp	a63390a7cca1	006b9540	PixelStorm::Tracer::vf0E	100.0	43
 matched/006b95d0_PixelStorm_Tracer_vf00.cpp	e7ddbeaf84b5	006b95d0	PixelStorm::Tracer::vf00	100.0	33
 matched/006b9630_std_bad_alloc_ctor_dtor.cpp	d3116c6f629d	006b9630	std::bad_alloc::ctor_dtor	100.0	250
+matched/006b98a0_PixelStorm_Tracer_vf02.cpp	d581965bf302	006b98a0	PixelStorm::Tracer::vf02	100.0	169
 matched/006b9990_Global_ReleaseComObjD.cpp	da46eb318c06	006b9990	Global_ReleaseComObjD	100.0	29
 matched/006b9ac0_PixelStorm_ParticleSystem_ctor_dtor.cpp	a924ef6546b3	006b9ac0	PixelStorm::ParticleSystem::ctor_dtor	100.0	129
 matched/006b9bf0_PixelStorm_ParticleSystem_vf00.cpp	51f151f53cbf	006b9bf0	PixelStorm::ParticleSystem::vf00	100.0	33
@@ -15241,6 +15247,7 @@ matched/00b73d70_Class_ReleaseTwoMembers.cpp	6a1ff436280e	00b73d70	Class_Release
 matched/00b73dcf_Holder_ReleaseTwoFields.cpp	a48d77e5d03b	00b73dcf	Holder_ReleaseTwoFields	100.0	26
 matched/00b73dec_Obj_SetFieldWithReplace.cpp	25c0bd43fcfc	00b73dec	Obj_SetFieldWithReplace	10.2	49
 matched/00b73e59_Class_ReleaseAndReset.cpp	b32887eb731c	00b73e59	Class_ReleaseAndReset	100.0	20
+matched/00b73e79_FUN_00b73e79.cpp	66997667c2db	00b73e79	FUN_00b73e79	100.0	168
 matched/00b73f41_Stub_ReturnZero.cpp	dec041c20a5a	00b73f41	Stub_ReturnZero	100.0	28
 matched/00b73f82_Obj_DestructorReleaseChild.cpp	620850dd24d9	00b73f82	Obj_DestructorReleaseChild	96.4	28
 matched/00b744d5_Editor_PressKeyItem.cpp	c0f2d3678b25	00b744d5	Editor_PressKeyItem	100.0	130
@@ -16218,6 +16225,7 @@ matched/00ba5418_Obj_ReleaseMembers.cpp	3d69a25a5dc9	00ba5418	Obj_ReleaseMembers
 matched/00ba5418_Obj_ReleaseMembers.cpp	3d69a25a5dc9	00ba5418	Obj_ReleaseMembers	30.6	41
 matched/00ba5b1a_Factory_CreateAndInit.cpp	f7da8ffbbd81	00ba5b1a	Factory_CreateAndInit	95.4	131
 matched/00ba5b9d_Wrap_NullCheckSetDefaultsDraw.cpp	64edae0767ef	00ba5b9d	Wrap_NullCheckSetDefaultsDraw	15.4	39
+matched/00ba5bc4_Factory_CreateWithInit1fc.cpp	25b65bfea235	00ba5bc4	Factory_CreateWithInit1fc	100.0	168
 matched/00ba5e0d_Obj_CleanupAndFreeB.cpp	1a1d01563c45	00ba5e0d	Obj_CleanupAndFreeB	100.0	26
 matched/00ba5e27_Shutdown_ReleaseDat01988b98.cpp	f9672f46d067	00ba5e27	Shutdown_ReleaseDat01988b98	100.0	51
 matched/00ba5ee0_Wrap_NullCheckCopyDirty.cpp	796f734f40be	00ba5ee0	Wrap_NullCheckCopyDirty	100.0	27
@@ -16248,6 +16256,7 @@ matched/00ba75bf_Table_DispatchById.cpp	313d9d15cd8c	00ba75bf	Table_DispatchById
 matched/00ba76eb_Obj_SetFieldFromGlobal10.cpp	bb24e28e84b2	00ba76eb	Obj_SetFieldFromGlobal10	100.0	13
 matched/00ba76f8_Obj_IsValidForUse.cpp	a844bd2a3e8b	00ba76f8	Obj_IsValidForUse	100.0	50
 matched/00ba7738_Obj_FloorFieldAndRound.cpp	a5b60128f9b9	00ba7738	Obj_FloorFieldAndRound	100.0	29
+matched/00ba77cb_Copy6DwordsIfLarge.cpp	acc61d4b2994	00ba77cb	Copy6DwordsIfLarge	100.0	168
 matched/00ba7c60_Hash_FindChainNode.cpp	d613c5ce9d09	00ba7c60	Hash_FindChainNode	100.0	30
 matched/00ba7de6_Table_FindIndexByKey.cpp	496209035712	00ba7de6	Table_FindIndexByKey	100.0	43
 matched/00ba7e4d_List_InsertAfter.cpp	088cd76b58fd	00ba7e4d	List_InsertAfter	100.0	36

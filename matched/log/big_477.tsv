@@ -1,0 +1,3 @@
+00415260	100.0	9	1	default	XUIAlertCommand(a,b,c,const wchar_t** t) with XUICommandData{size=4} base from 0073dfe0
+004227e0	100.0	33	4	default	Run(XUIAlertCommand temp); inline dtor needs Mem_FreeOrRelease throw() + novtable to drop vptr store; args pre-read into locals
+00449140	100.0	63	5	default	bool Contains(RefStr by value): inline operator!= with nested-if null branches + strcmp intrinsic; Rc() accessor in dtor
