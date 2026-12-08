@@ -1,0 +1,3 @@
+00423690	100	0	0	-	already matched (STATUS: MATCH, skipped)
+0042eaf0	27.3	283	55	/O2 /Gy /EHsc /arch:SSE2 (+ /O1, /Ox, /Os, /fp:fast, no SSE2, LTCG tried)	only prologue xor eax,eax;cmp [g],al;sete al and late f4 load into eax differ; ~45 source variants failed
+00441a20	100	0	0	-	already matched (STATUS: MATCH, skipped)

@@ -1,0 +1,3 @@
+005bee40	100.0	0	0		already matched
+005d8c20	100.0	150	3		swscanf_s 16 ints -> bytes; line ptr in a local loads it before the pushes
+006e5400	100.0	60	1		copied Sphere vf0F (006e4620) template, offsets changed

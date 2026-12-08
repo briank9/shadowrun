@@ -1,4 +1,4 @@
-// STATUS: 27.3% xor eax,eax; cmp [g],al; sete al prologue and f4 reg (eax vs ecx) differ; rest matches (score low from 1-byte shift)
+// STATUS: 27.3% xor eax,eax; cmp [g],al; sete al prologue and f4 reg (eax vs ecx) differ; rest matches (1-byte shift). Tried bool/int/char/bitfield/ternary/if forms, member getter, LTCG, flags - no change
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

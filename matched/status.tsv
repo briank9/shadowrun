@@ -894,7 +894,7 @@ matched/0042e9e0_Global_ClearFlag011dcdcc.cpp	46322346df67	0042e9e0	Global_Clear
 matched/0042ea70_FUN_0042ea70.cpp	aafff866c521	0042ea70	FUN_0042ea70	100.0	28
 matched/0042ea90_Table_LoadEntryAndSetFlag.cpp	4fed1a67c650	0042ea90	Table_LoadEntryAndSetFlag	100.0	36
 matched/0042eac0_Query_BoolFromSubobjectB.cpp	aa58ba3e2b2a	0042eac0	Query_BoolFromSubobjectB	100.0	39
-matched/0042eaf0_CPrivateMatchXboxLive_vf12.cpp	2e2add14b22f	0042eaf0	CPrivateMatchXboxLive::vf12	27.3	161
+matched/0042eaf0_CPrivateMatchXboxLive_vf12.cpp	a1ae8f89989b	0042eaf0	CPrivateMatchXboxLive::vf12	27.3	161
 matched/0042eba0_CPrivateMatchSysLink_vf02.cpp	6c11bfcd1595	0042eba0	CPrivateMatchSysLink::vf02	100.0	46
 matched/0042ebd0_CPrivateMatchLocal_vf02.cpp	cd1022fa66d2	0042ebd0	CPrivateMatchLocal::vf02	100.0	46
 matched/0042ec20_w_InterlockedIncrement.cpp	ffac101fe967	0042ec20	w_InterlockedIncrement	100.0	31
@@ -5012,6 +5012,7 @@ matched/0058b830_Table_LookupIdValue_2.cpp	a894946bcb52	0058b830	Table_LookupIdV
 matched/0058b8b0_std_bad_alloc_ctor_dtor.cpp	b8762e682a33	0058b8b0	std::bad_alloc::ctor_dtor	100.0	249
 matched/0058ba80_gaia_gaiaCinema_vf01.cpp	3fd292b64a3a	0058ba80	gaia::gaiaCinema::vf01	100.0	70
 matched/0058bad0_gaia_gaiaCinema_vf02.cpp	ab470086912e	0058bad0	gaia::gaiaCinema::vf02	100.0	47
+matched/0058bb00_gaia_gaiaCinema_vf14.cpp	fe5245242629	0058bb00	gaia::gaiaCinema::vf14	93.1	160
 matched/0058bba0_gaia__gaiaCinema__vf16.cpp	e70dbdd2b86c	0058bba0	gaia::gaiaCinema::vf16	100.0	113
 matched/0058bd50_gaia_gaiaCinema_vf15.cpp	ff83d028dc67	0058bd50	gaia::gaiaCinema::vf15	100.0	23
 matched/0058bd90_Global_ReleaseSingleton.cpp	765ac303ed97	0058bd90	Global_ReleaseSingleton	100.0	29
@@ -5091,6 +5092,7 @@ matched/005914c0_std_bad_alloc_ctor_dtor.cpp	6c0b07e5a7b6	005914c0	std::bad_allo
 matched/00591530_std_bad_alloc_ctor_dtor.cpp	e7e27bf4928b	00591530	std::bad_alloc::ctor_dtor	100.0	242
 matched/00591630_gaia_gaiaGameType_vf00.cpp	caac24c64e2f	00591630	gaia::gaiaGameType::vf00	100.0	33
 matched/005917e0_gaia_gaiaGameType_vf02.cpp	22f02b1238f0	005917e0	gaia::gaiaGameType::vf02	100.0	158
+matched/00591880_SoundBank_FindByName.cpp	9933630cbe5e	00591880	SoundBank_FindByName	100.0	160
 matched/00591920_Class_VectorDtor.cpp	141c55be3714	00591920	Class_VectorDtor	100.0	42
 matched/00591a00_Buffer_MoveDataTo.cpp	c3e70edfa983	00591a00	Buffer_MoveDataTo	100.0	67
 matched/00591c10_Vec_AllocCount.cpp	b48e77745726	00591c10	Vec_AllocCount	100.0	68
@@ -6070,6 +6072,7 @@ matched/005d8b00_Thunk_VirtCall1C.cpp	69b3d557e3ec	005d8b00	Thunk_VirtCall1C	100
 matched/005d8b20_Obj_CallVirtual18.cpp	460471c82222	005d8b20	Obj_CallVirtual18	100.0	19
 matched/005d8b40_Vfunc_InvokeArray16.cpp	c8c247513082	005d8b40	Vfunc_InvokeArray16	100.0	45
 matched/005d8b70_Obj_ForEachSlot16.cpp	2f73715a28df	005d8b70	Obj_ForEachSlot16	100.0	45
+matched/005d8c20_Parse_Ints14FromString.cpp	5fac032e7992	005d8c20	Parse_Ints14FromString	100.0	160
 matched/005d8cc0_Obj_FillSentinel8.cpp	248cd97027a1	005d8cc0	Obj_FillSentinel8	100.0	31
 matched/005d8ce0_Table_SetWordEntry.cpp	397bb32b3699	005d8ce0	Table_SetWordEntry	100.0	16
 matched/005d8cf0_Table_SetFlagBit15_005d8cf0.cpp	97f9fbf192e5	005d8cf0	Table_SetFlagBit15_005d8cf0	100.0	13
@@ -8299,6 +8302,7 @@ matched/006e4620_PixelStorm_HighCapacityEmitterSphere_vf0F.cpp	6d360c0bead3	006e
 matched/006e4760_PixelStorm_HighCapacityEmitterSphere_vf00.cpp	3d8764dd2074	006e4760	PixelStorm::HighCapacityEmitterSphere::vf00	100.0	39
 matched/006e5250_std_bad_alloc_ctor_dtor.cpp	0adeb58ba6b4	006e5250	std::bad_alloc::ctor_dtor	100.0	253
 matched/006e5350_Global_ReleaseAndNull_E.cpp	3f99ef893125	006e5350	Global_ReleaseAndNull_E	100.0	29
+matched/006e5400_PixelStorm_HighCapacityEmitterCube_vf0F.cpp	1d9bef87e24d	006e5400	PixelStorm::HighCapacityEmitterCube::vf0F	100.0	160
 matched/006e5530_PixelStorm_HighCapacityEmitterCube_vf00.cpp	e260f6e82bee	006e5530	PixelStorm::HighCapacityEmitterCube::vf00	100.0	39
 matched/006e5df0_std_bad_alloc_ctor_dtor.cpp	70dabdb3217d	006e5df0	std::bad_alloc::ctor_dtor	100.0	253
 matched/006e5ef0_Global_ReleaseObj19421c8.cpp	5a9989b82be3	006e5ef0	Global_ReleaseObj19421c8	100.0	29
