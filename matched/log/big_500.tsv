@@ -1,0 +1,3 @@
+0043a800	100.0	0	0	-	already matched (read-only), skipped
+0047f670	100.0	42	2	default	inline CanWrite() bool member gives seta/test
+00480d20	100.0	175	18	/O2 /Gy /EHsc /arch:SSE2 /MD	real std::list<Hnd>::iterator member; ++it/end() fixes load order, it->Get() fixes eax/ecx

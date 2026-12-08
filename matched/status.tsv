@@ -2061,6 +2061,7 @@ matched/0047f2a0_Timer_GetElapsedSeconds.cpp	ecf77aa57712	0047f2a0	Timer_GetElap
 matched/0047f2f0_Global_ReleaseE50Object.cpp	1299696c13a1	0047f2f0	Global_ReleaseE50Object	100.0	44
 matched/0047f330_Flush_IfPending.cpp	8e6bd0318890	0047f330	Flush_IfPending	100.0	18
 matched/0047f3f0_Generic_TextLogger_vf00.cpp	54b220a8c92a	0047f3f0	Generic::TextLogger::vf00	100.0	33
+matched/0047f670_Log_AppendLineLocked.cpp	8506c8ae744b	0047f670	Log_AppendLineLocked	100.0	171
 matched/0047f720_Generic_TextLogger_vf02.cpp	1e59e7a881c0	0047f720	Generic::TextLogger::vf02	100.0	39
 matched/004801d0_Generic_WorkerThread_ctor_dtor.cpp	f41a43491f6e	004801d0	Generic::WorkerThread::ctor_dtor	100.0	39
 matched/00480200_Generic_WorkerThread_ctor_dtor.cpp	aa8d34178ea3	00480200	Generic::WorkerThread::ctor_dtor	100.0	11
@@ -2075,6 +2076,7 @@ matched/00480980_Queue_EnqueueUnlessFlagged_00480980.cpp	8acf1b12ed6c	00480980	Q
 matched/00480a20_List_GetNthValidEntry.cpp	f83040c51d43	00480a20	List_GetNthValidEntry	100.0	172
 matched/00480b20_Pool_ReleaseNodeByKey.cpp	34315c6e99fe	00480b20	Pool_ReleaseNodeByKey	100.0	166
 matched/00480bd0_ObjList_FindCached.cpp	eeece5767dd0	00480bd0	ObjList_FindCached	100.0	147
+matched/00480d20_Pool_ReleaseNodes.cpp	de549edb72ff	00480d20	Pool_ReleaseNodes	100.0	177
 matched/00480de0_Cache_FindNextEntry.cpp	f4f53ba94100	00480de0	Cache_FindNextEntry	100.0	153
 matched/00480ed0_Cache_DropInvalidNodes.cpp	9b21cd776898	00480ed0	Cache_DropInvalidNodes	100.0	153
 matched/00480f70_ObjList_PopFrontFree.cpp	fb33ca0b4d2a	00480f70	ObjList_PopFrontFree	100.0	46
@@ -2517,6 +2519,7 @@ matched/004a2f70_Obj_CallVtbl18Flag1.cpp	688273ffd521	004a2f70	Obj_CallVtbl18Fla
 matched/004a2f90_Wrap_VCall1C_Arg1B.cpp	ee954aeb578d	004a2f90	Wrap_VCall1C_Arg1B	100.0	19
 matched/004a2fb0_std_bad_alloc_ctor_dtor.cpp	9ce57888bb16	004a2fb0	std::bad_alloc::ctor_dtor	100.0	250
 matched/004a3260_std_bad_alloc_ctor_dtor.cpp	5dcc9f808d13	004a3260	std::bad_alloc::ctor_dtor	100.0	250
+matched/004a3420_std_bad_alloc_ctor_dtor.cpp	191fb27972be	004a3420	std::bad_alloc::ctor_dtor	100.0	171
 matched/004a34d0_Anim_AnimMultiHolder_vf00.cpp	dfb46b8d9ec2	004a34d0	Anim::AnimMultiHolder::vf00	100.0	33
 matched/004a3500_Anim_AnimMultiHolder_vf01.cpp	55a0672019e4	004a3500	Anim::AnimMultiHolder::vf01	100.0	170
 matched/004a35b0_Anim_AnimMultiHolder_vf02.cpp	bddcf9ee369a	004a35b0	Anim::AnimMultiHolder::vf02	100.0	112
@@ -3855,6 +3858,7 @@ matched/005104e0_Obj_FreeArrayIfSet.cpp	ed824b9c8e68	005104e0	Obj_FreeArrayIfSet
 matched/00510510_Dtor_FreeIfSet.cpp	24fcb4a837eb	00510510	Dtor_FreeIfSet	100.0	20
 matched/005109d0_Obj_ResetSentinelFree.cpp	ee0ba014c8f9	005109d0	Obj_ResetSentinelFree	100.0	52
 matched/00510c10_Class_SetPairAt0xF8.cpp	8a41ce1ae753	00510c10	Class_SetPairAt0xF8	100.0	40
+matched/00510d70_Buffer_FillAndFinalize512.cpp	ad206a727361	00510d70	Buffer_FillAndFinalize512	100.0	171
 matched/00511110_Adept_DecalSet_ctor_dtor.cpp	64e28c78c8c3	00511110	Adept::DecalSet::ctor_dtor	100.0	164
 matched/005111c0_Adept_DecalSet_vf0E.cpp	b0e99d94ab93	005111c0	Adept::DecalSet::vf0E	100.0	7
 matched/005111d0_Adept_DecalSet_vf16.cpp	d22505954efe	005111d0	Adept::DecalSet::vf16	100.0	3
@@ -4717,6 +4721,7 @@ matched/00566490_Getter_TimeStepOrDefault.cpp	1d3cd8cb7440	00566490	Getter_TimeS
 matched/005664b0_Elemental_TextPrimitive_vf18.cpp	dcf1d53aee0e	005664b0	Elemental::TextPrimitive::vf18	100.0	3
 matched/00567020_Elemental_TextPrimitive_vf0E.cpp	209b88ab90ff	00567020	Elemental::TextPrimitive::vf0E	100.0	7
 matched/00567030_Elemental_TextPrimitive_vf0F.cpp	ae51c30e1f6c	00567030	Elemental::TextPrimitive::vf0F	100.0	5
+matched/00567bd0_Elemental_TextPrimitive_ctor_dtor.cpp	ca7b3939f983	00567bd0	Elemental::TextPrimitive::ctor_dtor	100.0	178
 matched/00567d20_Elemental_TextPrimitive_vf12.cpp	659798ea760e	00567d20	Elemental::TextPrimitive::vf12	100.0	159
 matched/00567dc0_std_bad_alloc_ctor_dtor.cpp	7418c2de8b13	00567dc0	std::bad_alloc::ctor_dtor	100.0	250
 matched/00567ec0_Elemental_TextPrimitive_vf00.cpp	ce30c9cfc5df	00567ec0	Elemental::TextPrimitive::vf00	100.0	33
