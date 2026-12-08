@@ -1,0 +1,3 @@
+00792280	100.0	155	8	/O2 /Gy /EHsc /arch:SSE2 /MD	WS local in block scope lands in dead param slot; free via inline helper loads p before heap
+007c40a0	100.0	38	3	-	empty lock guard; bool tests written == true give cmp byte,1
+007fe0c0	100.0	0	0	-	already MATCH in repo
