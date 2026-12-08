@@ -1,0 +1,3 @@
+00682d90	100.0	900	16	default	__int64 id copies (p then msg) for the lo/hi compares; pass-through arg must be a POINTER (void*) to get hoisted into ebx (int was not)
+00690cf0	100.0	700	12	/O2 /GS- /Gy /EHsc /arch:SSE2	local Entry (name at +4, memset via #pragma function), ring push as __forceinline member of a sub-struct (fixes head+count operand order)
+00728110	100.0	150	1	default	handle-table Resolve (pre order) in nested loop, global cached in local

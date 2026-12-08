@@ -3448,6 +3448,7 @@ matched/004eb590_Obj_FreeField8.cpp	3fde88accc2d	004eb590	Obj_FreeField8	100.0	2
 matched/004eb8c0_Wrap_ListClearAndFreeHead.cpp	cbae4f4409a0	004eb8c0	Wrap_ListClearAndFreeHead	100.0	32
 matched/004eb8e0_std_length_error_ctor_dtor.cpp	f15b8b88256f	004eb8e0	std::length_error::ctor_dtor	100.0	138
 matched/004eb9f0_Obj_ScalarDeletingDtor.cpp	ce9ebb9cf4e8	004eb9f0	Obj_ScalarDeletingDtor	100.0	49
+matched/004ebaa0_sr_ObjectManager_vf09.cpp	78739f3834ae	004ebaa0	sr::ObjectManager::vf09	100.0	174
 matched/004ec030_List_PopFrontFree.cpp	75961010d972	004ec030	List_PopFrontFree	100.0	46
 matched/004ec080_Obj_InitWithParam.cpp	56a0fe327bfb	004ec080	Obj_InitWithParam	100.0	27
 matched/004ec0b0_std_bad_alloc_ctor_dtor.cpp	7f995d9617b9	004ec0b0	std::bad_alloc::ctor_dtor	100.0	75
@@ -4479,6 +4480,7 @@ matched/0053e360_Elemental_Camera_vf2D.cpp	b821575dd128	0053e360	Elemental::Came
 matched/0053e370_Elemental_Camera_vf2E.cpp	d2e2260318b7	0053e370	Elemental::Camera::vf2E	100.0	3
 matched/0053e380_Elemental_Camera_vf2F.cpp	b5053d84283e	0053e380	Elemental::Camera::vf2F	100.0	3
 matched/0053e390_Elemental_Camera_vf30.cpp	da8189facf64	0053e390	Elemental::Camera::vf30	100.0	3
+matched/0053f2a0_Geom_TryComputeArcSpan.cpp	13fa449ef135	0053f2a0	Geom_TryComputeArcSpan	100.0	174
 matched/00540790_Matrix4_GetIdentitySingleton.cpp	1a1ffd7f438a	00540790	Matrix4_GetIdentitySingleton	100.0	168
 matched/00540a90_Elemental_Camera_vf00.cpp	d97642802bf8	00540a90	Elemental::Camera::vf00	100.0	33
 matched/00541000_Wrap_ForwardTo47c770.cpp	4e8f268945b8	00541000	Wrap_ForwardTo47c770	100.0	11
@@ -6441,6 +6443,7 @@ matched/0060a020_Vec4_Copy.cpp	ac16a6b2e406	0060a020	Vec4_Copy	100.0	31
 matched/0060a040_Struct_Copy24Bytes.cpp	54d175efdfc4	0060a040	Struct_Copy24Bytes	100.0	43
 matched/0060a250_Obj_SetIdAndInit.cpp	a5791fe5854e	0060a250	Obj_SetIdAndInit	100.0	20
 matched/0060a270_Tls_CallWithContext.cpp	8dee339c2c64	0060a270	Tls_CallWithContext	100.0	32
+matched/0060a9f0_Xform_InitFromSource.cpp	2c438140676a	0060a9f0	Xform_InitFromSource	100.0	174
 matched/0060b1e0_Havok_BaseRayCaster_ctor_dtor.cpp	c389ac747407	0060b1e0	Havok::BaseRayCaster::ctor_dtor	100.0	7
 matched/0060b650_hkRayHitCollector_ctor_dtor.cpp	1a559da48f62	0060b650	hkRayHitCollector::ctor_dtor	100.0	7
 matched/0060b660_hkRayHitCollector_vf01.cpp	db24e07a6c12	0060b660	hkRayHitCollector::vf01	100.0	34
@@ -7652,6 +7655,7 @@ matched/00682cf0_Query_IsListEmpty.cpp	4156af8cadcf	00682cf0	Query_IsListEmpty	1
 matched/00682d00_Query_StateEqualsOne.cpp	a78317ff803a	00682d00	Query_StateEqualsOne	100.0	10
 matched/00682d10_Obj_IsStateTwo.cpp	22018213eb67	00682d10	Obj_IsStateTwo	100.0	10
 matched/00682d60_PCNetwork_GameConnection_vf05.cpp	4cdefba8db99	00682d60	PCNetwork::GameConnection::vf05	100.0	33
+matched/00682d90_Net_NotifyMonikerSlot.cpp	7d0bca051e66	00682d90	Net_NotifyMonikerSlot	100.0	174
 matched/00682e40_Netlib_AbstractMessageClass_ctor_dtor.cpp	694efb4f08e8	00682e40	Netlib::AbstractMessageClass::ctor_dtor	100.0	131
 matched/00682f10_Netlib_AbstractMessageClass_ctor_dtor.cpp	862f66cd5867	00682f10	Netlib::AbstractMessageClass::ctor_dtor	100.0	116
 matched/00682f90_Netlib_MessengerMessageClass_PCNetwork_GameJoinReserveMessage__ScalarDtor.cpp	1126491a9209	00682f90	Netlib::MessengerMessageClass<PCNetwork::GameJoinReserveMessage>::ScalarDtor	100.0	44
@@ -7872,6 +7876,7 @@ matched/00690530_Netlib_UserIdentifier_ctor_dtor.cpp	c905c265dd4d	00690530	Netli
 matched/006906e0_PartyDestinationRequestMessage_vf03.cpp	1989ceda7489	006906e0	PCNetwork::PartyDestinationRequestMessage::vf03	100.0	25
 matched/00690860_PartyUserCreateRequestMessage_vf03.cpp	c097e603cc73	00690860	PCNetwork::PartyUserCreateRequestMessage::vf03	100.0	25
 matched/00690880_Netlib_Moniker_ctor_dtor.cpp	108a4a365daf	00690880	Netlib::Moniker::ctor_dtor	100.0	169
+matched/00690cf0_Ring_PushNamedEntry.cpp	c606228f4c13	00690cf0	Ring_PushNamedEntry	100.0	174
 matched/00691210_Party_FindUserAndCheckState.cpp	b1b257ab9223	00691210	Party_FindUserAndCheckState	100.0	139
 matched/00692490_Netlib_MessengerMessageClass_PCNetwork_PartyStatusRequestMessage_CreateMessage.cpp	ecc8de6026b4	00692490	Netlib::MessengerMessageClass<PCNetwork::PartyStatusRequestMessage>::CreateMessage	100.0	144
 matched/00692520_Netlib_MessengerMessageClass_PartyJoinReserveMessage_CreateMessage.cpp	2830c5d3f54c	00692520	Netlib::MessengerMessageClass<PCNetwork::PartyJoinReserveMessage>::CreateMessage	100.0	169
@@ -8903,6 +8908,7 @@ matched/007278e0_Static_InitBoundsVector.cpp	0974f8d717ca	007278e0	Static_InitBo
 matched/00727950_Class_CopyFieldOrNull.cpp	8ea0249dec10	00727950	Class_CopyFieldOrNull	100.0	27
 matched/007279f0_Table_LookupByHandle_D.cpp	4364abb7eb5e	007279f0	Table_LookupByHandle_D	100.0	69
 matched/00727a80_sr_srLightManager_vf33.cpp	00611954b83b	00727a80	sr::srLightManager::vf33	100.0	16
+matched/00728110_Obj_FindIdInSlotList.cpp	d65a793b92b6	00728110	Obj_FindIdInSlotList	100.0	174
 matched/00729e50_Singleton_ReleaseD.cpp	c377166ce03b	00729e50	Singleton_ReleaseD	100.0	29
 matched/00729ef0_sr_HUDCamera_vf00.cpp	186616c7ed14	00729ef0	sr::HUDCamera::vf00	100.0	39
 matched/00729f20_sr_HUDCamera_vf01.cpp	4fa6a204eb78	00729f20	sr::HUDCamera::vf01	100.0	46
