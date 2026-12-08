@@ -1,4 +1,4 @@
-// STATUS: 16.9% esi=0 const kept for return (lea eax,[esi+8]) not reproduced
+// STATUS: 55.3% only diff: original zeroes esi at entry (push esi in prologue) and returns 0 via mov eax,esi on the f74 path; ours shrink-wraps esi into the fc block (likely LTCG reg alloc)
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -30,7 +30,6 @@ static __declspec(noinline) int Wrap_ReadOutPairViaHandleB(int h, int* out) {
 }
 struct Tag { int v; };
 int Shell_X(int a, int b, bool flag);
-extern "C" int __cdecl Opt_Get(int h);
 extern "C" void __cdecl Snd_Enable(bool on);
 extern "C" void __cdecl Ui_Notify4(int code, void* p, int sz, unsigned n);
 struct Cfg { char pad[0x20]; unsigned f20; };
@@ -47,12 +46,12 @@ int CPrivateMatch_Setup_Advanced::vf03(int id, int a, int* h) {
         f4277f0();
         unsigned n = g_cfg->f20;
         if (n < 4) {
-            int v = Opt_Get(f60);
+            int v = Wrap_ReadOutPairViaHandleB(f60, 0);
             f58 = v == 0 ? 8 : (v != 1 ? 0x10 : 0xc);
-            f5c = Opt_Get(f64) == 1;
-            Snd_Enable(Opt_Get(f6c) == 0);
+            f5c = Wrap_ReadOutPairViaHandleB(f64, 0) == 1;
+            Snd_Enable(Wrap_ReadOutPairViaHandleB(f6c, 0) == 0);
             char old = f5e;
-            f5e = Opt_Get(f70) == 1;
+            f5e = Wrap_ReadOutPairViaHandleB(f70, 0) == 1;
             if (f5e && !old) g_hud->f42b570();
             Ui_Notify4(0x29, f54, 0xc, n);
         }

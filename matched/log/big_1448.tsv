@@ -1,0 +1,3 @@
+00b9970d	100.0	600	9	/O1 /Gy	slot pool alloc; repeated full blocks[h>>9][h&0x1ff] exprs (no local pb) fix base/index order
+00431410	55.3	1300	22	default	up from 16.9: 0x430dc0 is static reg-ABI (out ptr in esi) - copied in file; left: orig zeroes esi at entry and returns it on f74 path (LTCG reg alloc?)
+00506cc0	100.0	200	1	default	~DecalManager: empty body + inline member dtors (CritSec, OwnedPtr, 4 vectors), layout from ctor 005074f0, Mem_FreeOrRelease throw()
