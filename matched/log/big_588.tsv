@@ -1,0 +1,3 @@
+008bbaa0	100.0	0	0	-	already matched
+008f0400	100.0	200	1	default	ctor: 3 list-like members (EH map), last has no state
+00b8dbfd	100.0	400	3	/O1 /Oy- /Gy	XUI handler, static stdcall Rec_InitTag7EC (eax/ebx) in file; count-1==0 for dec; prop local for load order

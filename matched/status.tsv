@@ -11888,6 +11888,7 @@ matched/00865da0_Obj_CopyPairFromParam.cpp	bab1dd049e2c	00865da0	Obj_CopyPairFro
 matched/00865dd0_sr_Resurrection_vf1F.cpp	b1fad4542069	00865dd0	sr::Resurrection::vf1F	100.0	142
 matched/00865f90_sr__Resurrection__vf17.cpp	86a9c974ceb2	00865f90	sr::Resurrection::vf17	100.0	92
 matched/00866090_sr_Resurrection_vf38.cpp	8151b783a756	00866090	sr::Resurrection::vf38	100.0	131
+matched/008662b0_sr_Resurrection_vf39.cpp	80698488f16b	008662b0	sr::Resurrection::vf39	100.0	181
 matched/008663f0_List_EraseNode.cpp	b1aadc482978	008663f0	List_EraseNode	100.0	58
 matched/00866430_List_DestroySentinel.cpp	c5a615e3cdd6	00866430	List_DestroySentinel	100.0	57
 matched/00866490_Class_DestroySentinelAndFree.cpp	bc920f64a77b	00866490	Class_DestroySentinelAndFree	100.0	32
@@ -12138,6 +12139,7 @@ matched/0087c550_sr_Gust_vf2C.cpp	6d0cac2f293f	0087c550	sr::Gust::vf2C	100.0	13
 matched/0087c5d0_std_length_error_ctor_dtor.cpp	c508c0c6fab5	0087c5d0	std::length_error::ctor_dtor	100.0	95
 matched/0087ca70_CopyDwordRange.cpp	79aae6a62526	0087ca70	CopyDwordRange	100.0	37
 matched/0087cd20_FUN_0087cd20.cpp	69121648d351	0087cd20	FUN_0087cd20	100.0	85
+matched/0087ceb0_sr_Gust_vf18.cpp	fad392a62877	0087ceb0	sr::Gust::vf18	100.0	181
 matched/0087cf70_sr_Ghost_vf1F.cpp	5cbb683f8e03	0087cf70	sr::Ghost::vf1F	100.0	166
 matched/0087d020_Entry_GetXorFieldValue.cpp	19a21c1734e5	0087d020	Entry_GetXorFieldValue	100.0	94
 matched/0087d960_Obj_ApplyScaleToTransform.cpp	27716c3e886a	0087d960	Obj_ApplyScaleToTransform	100.0	168
@@ -13217,6 +13219,7 @@ matched/008efc50_sr_srPortal_vf1E.cpp	dfa900e6b7ad	008efc50	sr::srPortal::vf1E	1
 matched/008efc60_sr_srPortal_vf01.cpp	b6a9d0bf2fbc	008efc60	sr::srPortal::vf01	100.0	46
 matched/008efcf0_sr_srPortal_vf00.cpp	378916acf1df	008efcf0	sr::srPortal::vf00	100.0	33
 matched/008efd20_sr_srPortal_vf32.cpp	e450b05d0e5c	008efd20	sr::srPortal::vf32	100.0	159
+matched/008f0400_sr_srPortal_ctor_dtor.cpp	9816891ba9b1	008f0400	sr::srPortal::ctor_dtor	100.0	181
 matched/008f0640_std_bad_alloc_ctor_dtor.cpp	d648b0659eb4	008f0640	std::bad_alloc::ctor_dtor	100.0	250
 matched/008f07c0_Global_ReleaseSingletonM.cpp	b5d214919d84	008f07c0	Global_ReleaseSingletonM	100.0	29
 matched/008f1270_Wrap_FreeMemberPtr3.cpp	e5f622e9fb01	008f1270	Wrap_FreeMemberPtr3	100.0	20
@@ -16062,6 +16065,7 @@ matched/00b8d864_Wrap_UiCallWithBuffer.cpp	c7226de0df32	00b8d864	Wrap_UiCallWith
 matched/00b8d88f_Deferred_FlushPending.cpp	6d590108ce58	00b8d88f	Deferred_FlushPending	100.0	41
 matched/00b8da11_Wrap_SetFlagOne.cpp	84f41273895d	00b8da11	Wrap_SetFlagOne	100.0	10
 matched/00b8dbb9_Wrap_SetFlagOneB.cpp	490a13819a14	00b8dbb9	Wrap_SetFlagOneB	100.0	10
+matched/00b8dbfd_UI_ParseButtonIndex.cpp	64790f237dd1	00b8dbfd	UI_ParseButtonIndex	100.0	181
 matched/00b8de71_Obj_FindAndForward.cpp	24f269e68b67	00b8de71	Obj_FindAndForward	100.0	34
 matched/00b8de93_Query_FlagBitFromLookup.cpp	7a033c5a9b0c	00b8de93	Query_FlagBitFromLookup	100.0	45
 matched/00b8dec0_Xui_QueryField90.cpp	7c5fd0e1775b	00b8dec0	Xui_QueryField90	100.0	36
