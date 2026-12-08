@@ -1,0 +1,3 @@
+006e98c0	100.0	272	40	default	base vf0E is thiscall (ecx untouched); math on local V3 copies (v then o) with (double)dt
+0072f0b0	100.0	60	1	default	handle-table mid order template (0072f160) with slot index flag!=0, key ?: select
+0072f1f0	100.0	20	2	default	sister of 0072f0b0 (slots +0x15c, keys +0xd0/+0xd8)

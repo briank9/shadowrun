@@ -8437,6 +8437,7 @@ matched/006e94a0_std_bad_alloc_ctor_dtor.cpp	894e670924b7	006e94a0	std::bad_allo
 matched/006e97b0_Singleton_ReleaseDAT_019427bc.cpp	005da4e25f42	006e97b0	Singleton_ReleaseDAT_019427bc	100.0	29
 matched/006e9850_PixelStorm_Drift_vf00.cpp	51032bb6f4cd	006e9850	PixelStorm::Drift::vf00	100.0	39
 matched/006e9880_PixelStorm_Drift_vf01.cpp	028eca79e7b1	006e9880	PixelStorm::Drift::vf01	100.0	46
+matched/006e98c0_PixelStorm_Drift_vf0E.cpp	4153db31595c	006e98c0	PixelStorm::Drift::vf0E	100.0	166
 matched/006e9970_std_bad_alloc_ctor_dtor.cpp	903b167e9239	006e9970	std::bad_alloc::ctor_dtor	100.0	250
 matched/006e9aa0_Global_ReleaseSlot19427c0.cpp	a599a5d0f3ef	006e9aa0	Global_ReleaseSlot19427c0	100.0	29
 matched/006e9b60_PixelStorm_Collider_vf0F.cpp	abb3f8e47ad7	006e9b60	PixelStorm::Collider::vf0F	100.0	46
@@ -8879,7 +8880,9 @@ matched/0072e1c0_sr_srVoiceManager_vf00.cpp	59e3fbc98ec7	0072e1c0	?	0.0	0
 matched/0072e1f0_sr_srVoiceManager_vf01.cpp	1aceef6799b0	0072e1f0	sr::srVoiceManager::vf01	100.0	46
 matched/0072e320_std_bad_alloc_ctor_dtor.cpp	05ff420e6625	0072e320	std::bad_alloc::ctor_dtor	100.0	253
 matched/0072e4e0_Shutdown_ReleaseGlobalObj5.cpp	c01771a13b6c	0072e4e0	?	0.0	0
+matched/0072f0b0_Connect_RefreshSlotA.cpp	8dc401768e97	0072f0b0	Connect_RefreshSlotA	100.0	166
 matched/0072f160_Connect_RefreshHandle158.cpp	692bf281c791	0072f160	Connect_RefreshHandle158	100.0	134
+matched/0072f1f0_Connect_RefreshSlotB.cpp	d58572e9e616	0072f1f0	Connect_RefreshSlotB	100.0	166
 matched/0072f2a0_Connect_RefreshHandle164.cpp	796272528b89	0072f2a0	Connect_RefreshHandle164	100.0	134
 matched/0072f330 Connect_EnsureParamError 0x168 0xe8_.cpp	b7d190aa5e6a	0072f330	?	0.0	0
 matched/0072f330_Connect_EnsureParamError.cpp	1a29d4d2a960	0072f330	Connect_EnsureParamError	100.0	134
@@ -10019,6 +10022,7 @@ matched/007c45e0_sr_humanPlayer_vf3B.cpp	4825782138e1	007c45e0	sr::humanPlayer::
 matched/007c4640_Handle_GetEntityFlagD1.cpp	34ab2315ed2e	007c4640	Handle_GetEntityFlagD1	100.0	87
 matched/007c4970_sr__humanPlayer__vf47.cpp	e45305e2e77c	007c4970	sr::humanPlayer::vf47	100.0	119
 matched/007c5200_Handle_ResolveAndCall.cpp	134b674902dd	007c5200	Handle_ResolveAndCall	100.0	87
+matched/007c52e0_Obj_CanProceedOrBroadcast.cpp	63e8243af5ab	007c52e0	Obj_CanProceedOrBroadcast	100.0	166
 matched/007c5660_sr__humanPlayer__vf3A.cpp	84e7f427f656	007c5660	sr::humanPlayer::vf3A	100.0	95
 matched/007c56c0_sr__humanPlayer__vf5A.cpp	bf1e0a1fc1d6	007c56c0	sr::humanPlayer::vf5A	100.0	115
 matched/007c5740_Ui_NotifyRecipientIfReady.cpp	1fb6ff6a26fa	007c5740	Ui_NotifyRecipientIfReady	100.0	49
@@ -10034,6 +10038,7 @@ matched/007c60f0_sr_humanPlayer_vf0F.cpp	ecc80c3cd9c1	007c60f0	sr::humanPlayer::
 matched/007c9540_Vec_ReserveWithLengthCheck.cpp	d9ac0e4e8219	007c9540	Vec_ReserveWithLengthCheck	100.0	79
 matched/007c9b00_sr_HUDSnapshot_ctor_dtor.cpp	c08d797d9745	007c9b00	sr::HUDSnapshot::ctor_dtor	100.0	49
 matched/007c9b50_sr_HUDSnapshot_vf00.cpp	5efe778d472e	007c9b50	sr::HUDSnapshot::vf00	100.0	39
+matched/007c9b80_sr_HUDSnapshot_vf05.cpp	34066907caea	007c9b80	sr::HUDSnapshot::vf05	100.0	166
 matched/007ca780_Ptr_FreeIfSet.cpp	1a4b10896061	007ca780	Ptr_FreeIfSet	100.0	20
 matched/007ca810_Ptr_FreeMemberAt0x8.cpp	973eceeb10c3	007ca810	Ptr_FreeMemberAt0x8	100.0	21
 matched/007cbfd0_Array_DestructAndFree.cpp	556e7199e2b3	007cbfd0	Array_DestructAndFree	100.0	43
@@ -10183,6 +10188,7 @@ matched/007dfde0_Global_ReleaseSlotc84.cpp	05992fa19ca3	007dfde0	Global_ReleaseS
 matched/007dfe10_sr_StrangleModel_vf10.cpp	c8116d0d7d1f	007dfe10	sr::StrangleModel::vf10	100.0	17
 matched/007dfe30_sr_StrangleModel_ctor_dtor.cpp	ef12a667d2ee	007dfe30	sr::StrangleModel::ctor_dtor	100.0	40
 matched/007dfe60_sr_StrangleModel_vf11.cpp	9f9a51f150ee	007dfe60	sr::StrangleModel::vf11	100.0	6
+matched/007dfec0_sr_StrangleModel_ctor_dtor.cpp	f5fc3bf01efa	007dfec0	sr::StrangleModel::ctor_dtor	75.9	166
 matched/007dffa0_std_bad_alloc_ctor_dtor.cpp	dfb6fa894adb	007dffa0	std::bad_alloc::ctor_dtor	100.0	247
 matched/007e0250_Singleton_ReleaseG.cpp	37510d4eca04	007e0250	Singleton_ReleaseG	100.0	29
 matched/007e0290_sr_TreeOfLifeModel_vf11.cpp	9332dc51d609	007e0290	sr::TreeOfLifeModel::vf11	100.0	6
