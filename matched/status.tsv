@@ -1902,6 +1902,7 @@ matched/00469080_WStr_ReplaceChar.cpp	8854e1fe2dd7	00469080	WStr_ReplaceChar	100
 matched/00469160_Str_StripFileExtension.cpp	52ab313f124b	00469160	Str_StripFileExtension	100.0	42
 matched/004691d0_String_ReplaceChar.cpp	343cf467e39c	004691d0	String_ReplaceChar	100.0	52
 matched/00469e40_Wrap_FindStringEntry.cpp	e895d19aced1	00469e40	Wrap_FindStringEntry	35.3	34
+matched/00469e70_WStrList_FindByPrefix.cpp	e60a66e4f129	00469e70	WStrList_FindByPrefix	100.0	193
 matched/00469f70_Path_NormalizeSlashes.cpp	c3b797faee2b	00469f70	Path_NormalizeSlashes	100.0	52
 matched/00469fb0_Path_NormalizeSlashes.cpp	8bd88f7b9825	00469fb0	Path_NormalizeSlashes	100.0	56
 matched/00469ff0_Path_NormalizeSlashes.cpp	98154ff9327c	00469ff0	Path_NormalizeSlashes	100.0	52
@@ -2135,6 +2136,7 @@ matched/0047f330_Flush_IfPending.cpp	8e6bd0318890	0047f330	Flush_IfPending	100.0
 matched/0047f3f0_Generic_TextLogger_vf00.cpp	54b220a8c92a	0047f3f0	Generic::TextLogger::vf00	100.0	33
 matched/0047f670_Log_AppendLineLocked.cpp	8506c8ae744b	0047f670	Log_AppendLineLocked	100.0	171
 matched/0047f720_Generic_TextLogger_vf02.cpp	1e59e7a881c0	0047f720	Generic::TextLogger::vf02	100.0	39
+matched/00480100_Buffer_ShutdownAndFree.cpp	c856961345e0	00480100	Buffer_ShutdownAndFree	100.0	193
 matched/004801d0_Generic_WorkerThread_ctor_dtor.cpp	f41a43491f6e	004801d0	Generic::WorkerThread::ctor_dtor	100.0	39
 matched/00480200_Generic_WorkerThread_ctor_dtor.cpp	aa8d34178ea3	00480200	Generic::WorkerThread::ctor_dtor	100.0	11
 matched/00480240_SyncCounter_IsEqual.cpp	ab9e02bf3a01	00480240	SyncCounter_IsEqual	100.0	37
@@ -2323,6 +2325,7 @@ matched/0048b570_RefPtr_AssignCopy.cpp	aecbd674e4b9	0048b570	?	0.0	0
 matched/0048b7d0_IO_Stream_ctor_dtor.cpp	4ceff4fd41ca	0048b7d0	IO::Stream::ctor_dtor	100.0	159
 matched/0048b9b0_Scm_RevertFile.cpp	461b90873ec8	0048b9b0	Scm_RevertFile	100.0	162
 matched/0048ba60_File_ExistsIgnoreSuffix.cpp	0943fd9e1c80	0048ba60	File_ExistsIgnoreSuffix	100.0	150
+matched/0048bb00_Str_FileExistsIgnoreSuffix.cpp	4dd98a9fc614	0048bb00	Str_FileExistsIgnoreSuffix	100.0	193
 matched/0048c080_Ref_ReleaseMember4.cpp	d384cbc2afcf	0048c080	Ref_ReleaseMember4	100.0	44
 matched/0048c110_Ref_ReleasePair.cpp	fbc96a5cca64	0048c110	Ref_ReleasePair	100.0	82
 matched/0048c380_Ptr_ReleasePair.cpp	be2e8cc9b216	0048c380	Ptr_ReleasePair	100.0	162
@@ -2460,6 +2463,7 @@ matched/004998a0_IO_MemoryMappedFileReadCommand_vf00.cpp	b4850507bb80	004998a0	I
 matched/0049a0d0_Heap_AllocBlocksForSize.cpp	79fcc1dad240	0049a0d0	Heap_AllocBlocksForSize	100.0	148
 matched/0049a170_Deque_ClearElements.cpp	508ba2101696	0049a170	Deque_ClearElements	100.0	167
 matched/0049a220_Range_AcquireAllPool.cpp	927c20964718	0049a220	Range_AcquireAllPool	100.0	155
+matched/0049a2c0_Queue_DrainEntries.cpp	e038125a88ad	0049a2c0	Queue_DrainEntries	100.0	193
 matched/0049a580_Ring_CountAcquired.cpp	553e6687c18d	0049a580	Ring_CountAcquired	100.0	188
 matched/0049a730_Registry_ReadSRValue.cpp	e8abbe3ac40d	0049a730	Registry_ReadSRValue	100.0	144
 matched/0049a7c0_Registry_CheckGameKeyValue.cpp	dc1cc125e1de	0049a7c0	Registry_CheckGameKeyValue	100.0	156
@@ -3193,6 +3197,7 @@ matched/004d30d0_Generic_TriggeredThread_ctor_dtor.cpp	caa2ea24e797	004d30d0	Gen
 matched/004d3100_Obj_ReleaseChildAndFree.cpp	a5e329b75f66	004d3100	Obj_ReleaseChildAndFree	100.0	43
 matched/004d3130_Wrap_ScalarDelete.cpp	ba410b47ec26	004d3130	Wrap_ScalarDelete	100.0	33
 matched/004d3160_Obj_ClearAndFree.cpp	7095ad90bc92	004d3160	Obj_ClearAndFree	100.0	33
+matched/004d31e0_Pool_FlushSLists.cpp	b895ba702072	004d31e0	Pool_FlushSLists	40.7	193
 matched/004d32b0_Adept_RenderThread_RenderLoop.cpp	828dff9b3a2d	004d32b0	Adept::RenderThread::RenderLoop	79.2	172
 matched/004d3370_Netlib_Transaction_vf03.cpp	a9eb14381ccf	004d3370	Netlib::Transaction::vf03	100.0	3
 matched/004d3380_Netlib_Transaction_vf04.cpp	801fc79bec68	004d3380	Netlib::Transaction::vf04	100.0	5
@@ -3260,6 +3265,7 @@ matched/004d7090_Wrap_DestroyListHead.cpp	a2c889df390e	004d7090	Wrap_DestroyList
 matched/004d70d0_Map_InitSentinel.cpp	e6bef3da8545	004d70d0	Map_InitSentinel	100.0	43
 matched/004d7100_Map_LookupOrInsert64.cpp	f4a894408681	004d7100	Map_LookupOrInsert64	100.0	91
 matched/004d7160_Map_FindOrInsertKey.cpp	eb3ad40dcef3	004d7160	Map_FindOrInsertKey	100.0	108
+matched/004d7210_Adept_VoiceManager_ctor_dtor.cpp	be077d79d878	004d7210	Adept::VoiceManager::ctor_dtor	100.0	193
 matched/004d7ca0_Obj_DestroyAndFree_004d7ca0.cpp	670422f639e0	004d7ca0	Obj_DestroyAndFree_004d7ca0	100.0	50
 matched/004d8820_Obj_AllocDefaults.cpp	5279f3964b41	004d8820	Obj_AllocDefaults	100.0	43
 matched/004d8850_std_bad_alloc_ctor_dtor.cpp	716c3e8d73ec	004d8850	std::bad_alloc::ctor_dtor	100.0	253

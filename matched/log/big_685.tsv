@@ -1,0 +1,3 @@
+0049a2c0	100.0	200	1	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 deque (_SECURE_SCL 0, GameAlloc) + RefPtr from 0049a220: while(!empty()){RefPtr t(front()); if(t.p) return false; pop_front();}
+004d31e0	40.7	2400	36	default	all instructions match but ours inserts a 6-byte loop-alignment pad before the first SList loop (tried loop shapes, inline helpers, /O2 /Gy, /Ox, LTCG); volatile bool flag gives mov cl/test and fixed the vcall register rotation
+004d7210	100.0	600	4	default	ctor: polymorphic base (virtual dtor, EH state 0), +0x2018 bool and +0x2080 int in ONE sub-object with inline ctor (stored after vptr), inline Tree ctor via Buynode member, body sets the rest + memset

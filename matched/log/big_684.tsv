@@ -1,0 +1,3 @@
+00469e70	100.0	900	27	default	null path = return *this (inline refcount copy ctor); found/not-found via break + inline WStr(const wchar_t*) ctor; WStr dtor throw() gives NRVO flag
+00480100	100.0	2400	35	default	dtor (WS +4, CS +8 from EH map); rotated eax/ecx/edx in the final WS release fixed by reading buf through an inline accessor Buf() in Mem_FreeOrRelease(Buf(), heap)
+0048bb00	100.0	700	10	default	Utf8 local + WS temp; passing the temp through an inline operator const wchar_t*() (not .s) fixed a rotated eax/ecx/edx register choice in the dtor releases

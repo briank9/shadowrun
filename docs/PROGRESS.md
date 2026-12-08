@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-07 23:59 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-08 00:05 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 15,790 | 25,919 | `████████████░░░░░░░░` 60.92% |
-| **Code bytes** | 1,239,585 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 21.79% |
+| **Functions** | 15,795 | 25,919 | `████████████░░░░░░░░` 60.94% |
+| **Code bytes** | 1,240,550 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 21.81% |
 | Close (90-99.9%) | 113 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **111 functions/hour** (at this pace the remaining 10,129 would take ~4 days).
+Recent pace: **110 functions/hour** (at this pace the remaining 10,124 would take ~4 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **111 functions/hour** (at this pace the remaining 10,129 would tak
 | 0-15 | 2,424 | 2,494 | `███████████████` 97.2% |
 | 16-63 | 7,721 | 8,816 | `█████████████░░` 87.6% |
 | 64-127 | 2,166 | 5,335 | `██████░░░░░░░░░` 40.6% |
-| 128-511 | 3,365 | 6,926 | `███████░░░░░░░░` 48.6% |
+| 128-511 | 3,370 | 6,926 | `███████░░░░░░░░` 48.7% |
 | 512-2047 | 114 | 2,041 | `█░░░░░░░░░░░░░░` 5.6% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -73,6 +73,8 @@ Recent pace: **111 functions/hour** (at this pace the remaining 10,129 would tak
 
 | address | function | bytes |
 |---|---|---:|
+| [004d7210](../matched/004d7210_Adept_VoiceManager_ctor_dtor.cpp) | `Adept::VoiceManager::ctor_dtor` | 193 |
+| [0049a2c0](../matched/0049a2c0_Queue_DrainEntries.cpp) | `Queue_DrainEntries` | 193 |
 | [00bc7330](../matched/00bc7330_Generic_HeapTier_ctor_dtor.cpp) | `Generic::HeapTier::ctor_dtor` | 58 |
 | [00bab62b](../matched/00bab62b_Rec_CopySevenDwords.cpp) | `Rec_CopySevenDwords` | 58 |
 | [00ba393d](../matched/00ba393d_Slot_SetIndexAndBind.cpp) | `Slot_SetIndexAndBind` | 58 |
@@ -86,5 +88,3 @@ Recent pace: **111 functions/hour** (at this pace the remaining 10,129 would tak
 | [008ef340](../matched/008ef340_Array_FindPairValue.cpp) | `Array_FindPairValue` | 58 |
 | [008c7c00](../matched/008c7c00_sr_ObjectAnimStateEngine_vf23.cpp) | `sr::ObjectAnimStateEngine::vf23` | 58 |
 | [00882bd0](../matched/00882bd0_Singleton_ReleasePair_01959D14.cpp) | `Singleton_ReleasePair_01959D14` | 58 |
-| [00880f50](../matched/00880f50_sr_Tech_ctor_dtor.cpp) | `sr::Tech::ctor_dtor` | 58 |
-| [0085fda0](../matched/0085fda0_Dispatch_ForEachCall0x30.cpp) | `Dispatch_ForEachCall0x30` | 58 |
