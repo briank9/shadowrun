@@ -1,0 +1,3 @@
+008919c0	100.0	34	1	-	handle-table mid order x2, bool
+008c4240	100.0	28	3	-	handle-table mid order; bool read before if/else stores
+009736b0	100.0	21	1	-	function-static Vec3 zero + local copy, memberwise out copy

@@ -1,0 +1,3 @@
+006f6ab0	100.0	0	0	-	already MATCH in repo
+00782340	100.0	29	3	-	handle-table loop (pre order, const unsigned& handle), end cached in local
+00879c50	100.0	78	3	-	unused first handle copy (volatile Touch) + mid-order Resolve; 4 cmps = two unsigned __int64 != global
