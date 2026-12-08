@@ -1,0 +1,3 @@
+00b8b1b6	100.0	150	2	/O1 /Oy- /Gy	XUI SetBounds-if-changed; block-scoped float locals share the slot with the child ptr; early return
+00bc7b20	100.0	260	3	default	free-list pool init; callee object via inline getArena() returning a reference gives mov eax,[eax+28]/push/mov ecx,eax; real size 162 (TSV 159)
+00405420	100.0	130	4	/O2 /Gy /EHsc /arch:SSE2 /MD	thread entry: new TlsCtx (class op new + bad_alloc), TlsSetValue, run, delete; push ebx between zero stores = last two fields are a member struct with its own ctor/dtor

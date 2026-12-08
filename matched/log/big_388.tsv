@@ -1,0 +1,3 @@
+00a4d060	100.0	40	1	default	earlier attempt already matched; added STATUS
+00a672a0	28.3	600	24	/O2 /Gy	Havok calculatePerpendicularVector; all identical except 3 lea-vs-mov imm constant loads (tried flags, LTCG, decl orders)
+00b6c970	88.1	700	22	default (also /O2 /Gy, LTCG)	hkArray<0xc0 float T>::operator= from template 00a3f740; ebx/esi swap (a vs cap), ~20 shapes tried

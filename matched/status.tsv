@@ -37,6 +37,7 @@ matched/00405050_App_TerminateSelf.cpp	cc7eb0251dfe	00405050	App_TerminateSelf	1
 matched/004050d0_Class_FreeArrayMember.cpp	e584410b3b4a	004050d0	Class_FreeArrayMember	100.0	42
 matched/004051b0_Obj_FreeBufferAndMaybeDelete.cpp	ca979283acfe	004051b0	Obj_FreeBufferAndMaybeDelete	100.0	49
 matched/00405210_Vector_EnsureSize.cpp	290c147f0de5	00405210	Vector_EnsureSize	100.0	151
+matched/00405420_std_bad_alloc_ctor_dtor.cpp	998f1c76a6d7	00405420	std::bad_alloc::ctor_dtor	100.0	160
 matched/004079f0_Stub_ReturnZero.cpp	3b231e05885a	004079f0	Stub_ReturnZero	100.0	3
 matched/00407a00_Stub_NoOp.cpp	a7fad51fb25c	00407a00	Stub_NoOp	100.0	3
 matched/00407a10_Stub_ReturnFalse.cpp	73629e457ce7	00407a10	Stub_ReturnFalse	100.0	5
@@ -14066,6 +14067,7 @@ matched/00a4ca00_w_memset.cpp	646b352cd6b1	00a4ca00	w_memset	100.0	36
 matched/00a4cb90_w_memset.cpp	b45574c48bfb	00a4cb90	w_memset	100.0	35
 matched/00a4cbf0_Pool_ComputeBucketSize.cpp	f25d7d2e9fee	00a4cbf0	Pool_ComputeBucketSize	100.0	26
 matched/00a4cfd0_HashTable_FindSlot.cpp	0404d4e210bc	00a4cfd0	HashTable_FindSlot	100.0	134
+matched/00a4d060_HashMap_Lookup64.cpp	59edb15f0c87	00a4d060	HashMap_Lookup64	100.0	159
 matched/00a4dc60_Buffer_GrowDoubleCopy.cpp	d9e8ef257e0a	00a4dc60	Buffer_GrowDoubleCopy	100.0	152
 matched/00a4ddb0_hkStreamWriter_vf06.cpp	895a21a7f966	00a4ddb0	hkStreamWriter::vf06	100.0	8
 matched/00a4ddc0_hkStreamWriter_vf07.cpp	07d30c8b9735	00a4ddc0	hkStreamWriter::vf07	100.0	4
@@ -14203,6 +14205,7 @@ matched/00a655c0_Getter_FloatAt0x14.cpp	e142ab4b9c34	00a655c0	Getter_FloatAt0x14
 matched/00a655d0_hkCylinderShape_vf08.cpp	8c5ce2431639	00a655d0	hkCylinderShape::vf08	100.0	6
 matched/00a655e0_hkCylinderShape_vf01.cpp	86bae2178a62	00a655e0	hkCylinderShape::vf01	100.0	35
 matched/00a65e70_hkCylinderShape_vf0A.cpp	54ff0f5523d0	00a65e70	hkCylinderShape::vf0A	100.0	30
+matched/00a672a0_Vec3_ComputePerpendicular.cpp	9466f286d37f	00a672a0	Vec3_ComputePerpendicular	28.3	159
 matched/00a67520_hkCylinderShape_vf00.cpp	1eeaf54b9b94	00a67520	hkCylinderShape::vf00	100.0	49
 matched/00a67570_hkConvexVerticesShape_vf08.cpp	f40e575677b1	00a67570	hkConvexVerticesShape::vf08	100.0	4
 matched/00a67c60_hkConvexVerticesShape_vf0E.cpp	5dbc3f61bdb3	00a67c60	hkConvexVerticesShape::vf0E	100.0	30
@@ -15060,6 +15063,7 @@ matched/00b69290_hkVehicleWheelCollide_vf00.cpp	dd03bc7d4376	00b69290	hkVehicleW
 matched/00b692f0_hkVehicleInstance_vf09.cpp	9dfdbb0d97d8	00b692f0	hkVehicleInstance::vf09	100.0	7
 matched/00b6c800_Array_ResizeCopyBytes.cpp	d7ad0caf59e8	00b6c800	Array_ResizeCopyBytes	100.0	136
 matched/00b6c900_hkVehicleInstance_vf00.cpp	cb7834e63394	00b6c900	hkVehicleInstance::vf00	100.0	48
+matched/00b6c970_FUN_00b6c970.cpp	9c2053535ada	00b6c970	FUN_00b6c970	88.1	159
 matched/00b6d4e0_hkVehicleDriverInputStatus_vf00.cpp	a736fc0cda89	00b6d4e0	hkVehicleDriverInputStatus::vf00	100.0	49
 matched/00b6d540_hkVehicleDriverInput_vf00.cpp	3d9fb1355246	00b6d540	hkVehicleDriverInput::vf00	100.0	49
 matched/00b6d580_hkVehicleDriverInputAnalogStatus_vf00.cpp	317b66c1d42d	00b6d580	hkVehicleDriverInputAnalogStatus::vf00	100.0	49
@@ -15658,6 +15662,7 @@ matched/00b8aa67_Xui_ReleaseHandleAndNotify.cpp	32db8a28994a	00b8aa67	Xui_Releas
 matched/00b8aaa2_Xui_ValidateAndLink.cpp	e5d28792f9a0	00b8aaa2	Xui_ValidateAndLink	53.2	43
 matched/00b8aacd_Xui_UpdateScrollLayout.cpp	906ec80c0c0e	00b8aacd	Xui_UpdateScrollLayout	100.0	41
 matched/00b8ac1b_Xui_ButtonPressAnimation.cpp	323bc7e69865	00b8ac1b	Xui_ButtonPressAnimation	100.0	150
+matched/00b8b1b6_Ui_SetFloatPairIfChanged.cpp	e1939dc859f7	00b8b1b6	Ui_SetFloatPairIfChanged	100.0	159
 matched/00b8bee0_Obj_SetModeClamped.cpp	1ab609f0b63f	00b8bee0	Obj_SetModeClamped	94.7	19
 matched/00b8bef3_Setter_SetModeIfValid.cpp	c03cda931759	00b8bef3	Setter_SetModeIfValid	100.0	15
 matched/00b8bf02_Obj_AssignWStrAt0x20.cpp	864a2fc2d73b	00b8bf02	Obj_AssignWStrAt0x20	100.0	16
@@ -16430,6 +16435,7 @@ matched/00bc77c0_Vec_InsertDwordsRange.cpp	cd31773b0461	00bc77c0	Vec_InsertDword
 matched/00bc7980_Vec_EmplaceIteratorIndex.cpp	fbdb84271f9f	00bc7980	Vec_EmplaceIteratorIndex	100.0	68
 matched/00bc79d0_Vec_InsertDwordsRangeIter.cpp	b4af038aa8dc	00bc79d0	Vec_InsertDwordsRangeIter	100.0	68
 matched/00bc7a20_Vec_PushDwordOrGrow.cpp	fd5e419ee89a	00bc7a20	Vec_PushDwordOrGrow	100.0	77
+matched/00bc7b20_Pool_InitGridNodes.cpp	567f791f2958	00bc7b20	Pool_InitGridNodes	100.0	162
 matched/00bc83b0_Anim_SetInterpolatedPose.cpp	efb7c179b145	00bc83b0	Anim_SetInterpolatedPose	100.0	133
 matched/00bc84d0_Adept_OrderForm_ctor_dtor.cpp	545eccab2ecc	00bc84d0	Adept::OrderForm::ctor_dtor	100.0	7
 matched/00bc84e0_gaia_OrderFormAI_vf04.cpp	56f51c20729e	00bc84e0	gaia::OrderFormAI::vf04	100.0	3
