@@ -1,0 +1,20 @@
+00a975a0	100.0	0	0	-	already MATCH in repo
+00b74bc7	100.0	0	0	-	already MATCH in repo
+00b801fd	100.0	0	0	-	already MATCH in repo
+00a4e450	100.0	29	1	-	MATCH first try (TlsGetValue + thiscall Alloc)
+00a98820	100.0	11	1	-	MATCH first try (member Reset + Insert loop, returns this)
+00ac7390	100.0	28	2	-	MATCH (member with embedded lock at +0x140, pointer locals)
+00b494b0	100.0	42	1	-	MATCH first try (member, grow cdecl call)
+00b5ec20	100.0	30	3	/O2 /Gy (no /arch:SSE2, x87 fst of 0.0)	MATCH: member returning this, float zeroing
+00b7dd00	100.0	30	1	/O1 /Oy- /Gy	MATCH first try (stdcall 6 args)
+00b8a9ea	100.0	94	2	/O1 /Oy- /Gy	MATCH (stdcall, &x param loop)
+00b888ba	100.0	143	4	/O1 /Gy	MATCH: early returns, flags via local, no ebp frame
+00b8551d	60.3	143	6	/O1 /Oy- /Gy tried; /O1 /Gy best	stdcall CS wrapper; success-block layout (jmp back to Leave) not matched
+00b7e15d	100.0	30	1	/O2 /Gy	MATCH (stdcall 1 arg, float 0 store)
+00b84488	100.0	60	3	/O1 /Gy	MATCH (global loop, tail call to container member)
+00b8dbc3	100.0	60	4	/O1 /Gy	MATCH (member with sub-object at +4, byte store via this)
+00b97634	100.0	40	3	/O1 /Gy	MATCH (if n!=count*4 return 0; if idx>=cap return 0; memcpy; return 1)
+00b976ec	87.9	60	9	/O1 /Gy	switch+_byteswap intrinsics; mask/value register swap remains (orig value eax, mask edx)
+00b98cec	100.0	120	2	/O1 /Gy	MATCH (rewrote partial: XUI helper eax-ABI + resolve/check helpers)
+00b77e62	93.1	90	4	/O1 /Gy	lazy static guard; same shape, residual diff in masked relocations
+00aa0be0	0.0	20	0	-	not matched: eax input + temp objects with thiscall helpers (Xml/Ptr_WriteNonNullFlag); no file written
