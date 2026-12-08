@@ -1,0 +1,3 @@
+00b5ed30	100.0	0	5	/O2 /Gy	hkInertiaTensorComputer::computeBoxVolumeMassProperties; dead 0/1 stores kept by using different access forms in setAll/setIdentity/setDiagonal, aligned hkVector4 local for x,y,z,k
+00ba8a77	100.0	0	6	/O1 /Oy- /Gy	out-param Acquire(&tmp) then copy to local; cmp [nb+8],0 form via b->next->next
+004bd940	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	IO::ReadThread ctor (real std::list + GameAlloc, layout from 004bda20 dtor)

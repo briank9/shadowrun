@@ -1,0 +1,3 @@
+00981aa0	100.0	60	1	-	delete a/b/c with Buf member dtors + class op delete
+00a4e7d0	100.0	300	6	-	hkString::operator+=; getInstance() local after size spill; clamp as c>=0x33?c:0x33
+00476d20	100.0	150	2	-	WS copy local + strncmp; Mem_FreeOrRelease throw() drops -1 state store
