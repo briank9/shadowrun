@@ -1,0 +1,3 @@
+007c5140	100.0	300	5	default	handle resolve mid; (flags>>3)&1 via inline Test(n) gives shr+test cl,1
+008b9c20	100.0	120	1	default	nested loops, global cached in local
+0096e450	100.0	100	1	default	handle resolve mid + two cdecl calls

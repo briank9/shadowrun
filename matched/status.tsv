@@ -690,6 +690,7 @@ matched/00425120_XuiScene_GetClassHandle.cpp	8c579cf30fe5	00425120	XuiScene_GetC
 matched/00425190_Vignette_InitXurPath.cpp	fddefe4d3a78	00425190	Vignette_InitXurPath	100.0	135
 matched/00425220_CSRScoreBoard_CreateInstance.cpp	67c25fd41c88	00425220	CSRScoreBoard_CreateInstance	100.0	140
 matched/004252b0_List_EraseRange.cpp	5e2a9a4034e8	004252b0	List_EraseRange	100.0	180
+matched/00425400_std_bad_alloc_ctor_dtor.cpp	8d31fc36bc29	00425400	std::bad_alloc::ctor_dtor	100.0	183
 matched/00425520_CStats_Create.cpp	5d0fd0f4a683	00425520	CStats_Create	100.0	140
 matched/004255b0_Xui_QuerySceneClassB.cpp	0d971cf62713	004255b0	Xui_QuerySceneClassB	100.0	112
 matched/00425620_Ui_SetScoreBoardPath.cpp	7c753ac52461	00425620	Ui_SetScoreBoardPath	100.0	135
@@ -1855,6 +1856,7 @@ matched/00467320_WString_Assign.cpp	366e665dd6e6	00467320	WString_Assign	100.0	5
 matched/00467650_std_bad_alloc_ctor_dtor.cpp	043931685a9d	00467650	std::bad_alloc::ctor_dtor	100.0	163
 matched/00467700_std_bad_alloc_ctor_dtor.cpp	ba56b3fddb67	00467700	std::bad_alloc::ctor_dtor	100.0	173
 matched/004677b0_std_bad_alloc_ctor_dtor.cpp	42900523cb41	004677b0	std::bad_alloc::ctor_dtor	100.0	162
+matched/00467930_std_bad_alloc_ctor_dtor.cpp	fcfb30463d97	00467930	std::bad_alloc::ctor_dtor	100.0	183
 matched/00467b30_w_swscanf_s.cpp	f8c0506a613a	00467b30	w_swscanf_s	100.0	41
 matched/00467bc0_w_swscanf_s.cpp	868f27faf0d4	00467bc0	w_swscanf_s	100.0	45
 matched/00467e20_w_swscanf_s.cpp	2506f748ed27	00467e20	w_swscanf_s	100.0	49
@@ -2966,6 +2968,7 @@ matched/004c9320_Stub_ReturnVoid2.cpp	e0c9904b0b42	004c9320	Stub_ReturnVoid2	100
 matched/004c9330_Stub_Empty.cpp	0d287acf2812	004c9330	Stub_Empty	100.0	1
 matched/004c9390_Str_AssignWide.cpp	17e2118ca64e	004c9390	Str_AssignWide	100.0	147
 matched/004c9430_String_AssignCopy.cpp	79033aabf272	004c9430	String_AssignCopy	100.0	142
+matched/004c96a0_WString_Assign.cpp	753b5cca902a	004c96a0	WString_Assign	100.0	183
 matched/004c9760_CString_AssignWithSuffix.cpp	229968b1ab68	004c9760	CString_AssignWithSuffix	100.0	173
 matched/004c9810_WString_AssignLimited.cpp	0da9f6703018	004c9810	WString_AssignLimited	100.0	167
 matched/004c98c0_String_AssignBounded.cpp	0525726d7492	004c98c0	String_AssignBounded	100.0	161
@@ -5305,6 +5308,7 @@ matched/005921a0_Obj_ResetAndFree.cpp	f3f1d4b3fa10	005921a0	Obj_ResetAndFree	100
 matched/00592220_Thunk_Bits_CopyBitRange.cpp	9d404da9a1f1	00592220	Thunk_Bits_CopyBitRange	100.0	94
 matched/005922c0_Thunk_Bitset_CopyReverse.cpp	d70405a0fb65	005922c0	Thunk_Bitset_CopyReverse	100.0	94
 matched/00592320_w_memmove_s.cpp	2cd600a297bc	00592320	w_memmove_s	100.0	49
+matched/005923f0_Pool_AllocFreeSlot.cpp	c9000bd72c77	005923f0	Pool_AllocFreeSlot	100.0	183
 matched/005924f0_Bitset_ResizeCopyBack.cpp	088b489fbe08	005924f0	Bitset_ResizeCopyBack	100.0	171
 matched/005925a0_Mem_FillDwordsReturnEnd.cpp	a5a1e1ea2d78	005925a0	Mem_FillDwordsReturnEnd	100.0	46
 matched/00592650_FUN_00592650.cpp	7d75fe465342	00592650	FUN_00592650	100.0	29
@@ -10307,6 +10311,7 @@ matched/007c3f00_sr_humanPlayer_vf20.cpp	2516e4c6de02	007c3f00	sr::humanPlayer::
 matched/007c45e0_sr_humanPlayer_vf3B.cpp	4825782138e1	007c45e0	sr::humanPlayer::vf3B	100.0	87
 matched/007c4640_Handle_GetEntityFlagD1.cpp	34ab2315ed2e	007c4640	Handle_GetEntityFlagD1	100.0	87
 matched/007c4970_sr__humanPlayer__vf47.cpp	e45305e2e77c	007c4970	sr::humanPlayer::vf47	100.0	119
+matched/007c5140_sr_humanPlayer_vf41.cpp	e827081e4478	007c5140	sr::humanPlayer::vf41	100.0	183
 matched/007c5200_Handle_ResolveAndCall.cpp	134b674902dd	007c5200	Handle_ResolveAndCall	100.0	87
 matched/007c52e0_Obj_CanProceedOrBroadcast.cpp	63e8243af5ab	007c52e0	Obj_CanProceedOrBroadcast	100.0	166
 matched/007c5660_sr__humanPlayer__vf3A.cpp	84e7f427f656	007c5660	sr::humanPlayer::vf3A	100.0	95
@@ -12981,6 +12986,7 @@ matched/008b9610_std_Allocate_Elem8.cpp	a534282a12be	008b9610	std::bad_alloc::ct
 matched/008b96a0_std_Allocate_Elem10.cpp	624859515e1b	008b96a0	std::bad_alloc::ctor_dtor	100.0	135
 matched/008b9730_std_Allocate_Elem10.cpp	e3a1784c51cb	008b9730	std::bad_alloc::ctor_dtor	100.0	135
 matched/008b98a0_Class_ResetBuffer4.cpp	371395fc5553	008b98a0	Class_ResetBuffer4	100.0	21
+matched/008b9c20_Pool_AnyEntryPassesCallback.cpp	4a688ad72644	008b9c20	Pool_AnyEntryPassesCallback	100.0	183
 matched/008b9da0_Obj_GetChildValue.cpp	5f4a222f6e95	008b9da0	Obj_GetChildValue	100.0	48
 matched/008b9dd0_Getter_LookupMapValueByHandle.cpp	8b885f5caad8	008b9dd0	Getter_LookupMapValueByHandle	100.0	48
 matched/008b9e00_Registry_GetFieldAt0x128.cpp	d43fa8e0076a	008b9e00	Registry_GetFieldAt0x128	100.0	94
@@ -14100,6 +14106,7 @@ matched/0096d240_Obj_CopyVec4FromHandle.cpp	b0582eee8bfe	0096d240	Obj_CopyVec4Fr
 matched/0096d2f0_Wrap_00468cc0.cpp	7b32266f9441	0096d2f0	Wrap_00468cc0	100.0	169
 matched/0096e2c0_StrTable_FindByKey.cpp	4090ad342929	0096e2c0	StrTable_FindByKey	57.2	138
 matched/0096e390_Class_ApplyRangeKernels.cpp	d5ec0ae0e4b8	0096e390	Class_ApplyRangeKernels	100.0	179
+matched/0096e450_Render_DrawTwoRects.cpp	86cedcbc2795	0096e450	Render_DrawTwoRects	100.0	183
 matched/00970480_Map_FindLowerBoundInt.cpp	3c07516be808	00970480	Map_FindLowerBoundInt	100.0	98
 matched/00973030_std_length_error_ctor_dtor.cpp	f3d63963f8cb	00973030	std::length_error::ctor_dtor	100.0	95
 matched/00973420_Array_FillDwords.cpp	c075bcf99796	00973420	Array_FillDwords	100.0	30
@@ -14527,6 +14534,7 @@ matched/00a3d1c0_hkSkeletalAnimation_vf05.cpp	80ce7c2546c2	00a3d1c0	hkSkeletalAn
 matched/00a3d4b0_hkSkeletalAnimation_vf00.cpp	148bbc7b30a4	00a3d4b0	hkSkeletalAnimation::vf00	100.0	49
 matched/00a3ecf0_Class_ReleaseTlsBlock.cpp	ba9f5135eb07	00a3ecf0	Class_ReleaseTlsBlock	41.7	48
 matched/00a3ed20_Pool_ReleaseTlsBlock.cpp	bb4e2a099045	00a3ed20	Pool_ReleaseTlsBlock	100.0	48
+matched/00a3edf0_Struct_CopyFromShorts.cpp	d80b3ee63425	00a3edf0	Struct_CopyFromShorts	100.0	183
 matched/00a3eee0_Pool_FreeTlsBlockAlt.cpp	33fdfb4d0031	00a3eee0	Pool_FreeTlsBlockAlt	100.0	48
 matched/00a3ef10_Vec2_AssignCopy.cpp	c2c65e91b92b	00a3ef10	Vec2_AssignCopy	100.0	140
 matched/00a3f740_Array70_Resize.cpp	6c92879e28bd	00a3f740	Array70_Resize	100.0	148
@@ -14727,6 +14735,7 @@ matched/00a5f670_hkMultiRayShape_vf03.cpp	eb1e0d5bf265	00a5f670	hkMultiRayShape:
 matched/00a5fe80_Arena_FreeIndexed.cpp	b387191d1572	00a5fe80	Arena_FreeIndexed	39.6	48
 matched/00a60100_hkMoppEmbeddedShape_vf08.cpp	324d4e4be838	00a60100	hkMoppEmbeddedShape::vf08	100.0	3
 matched/00a60110_hkMoppEmbeddedShape_vf09.cpp	3a3fda7500ab	00a60110	hkMoppEmbeddedShape::vf09	100.0	3
+matched/00a61480_Sort_QuickPartitionPairs.cpp	be10caa87bce	00a61480	Sort_QuickPartitionPairs	100.0	190
 matched/00a61880_hkMoppEmbeddedShape_vf04.cpp	e42dc3da178d	00a61880	hkMoppEmbeddedShape::vf04	100.0	11
 matched/00a618d0_hkMoppEmbeddedShape_vf00.cpp	1d90ddd981d1	00a618d0	hkMoppEmbeddedShape::vf00	100.0	48
 matched/00a61e30_hkMoppBvTreeShape_vf00.cpp	cfc1e58d96da	00a61e30	hkMoppBvTreeShape::vf00	100.0	48
@@ -14958,6 +14967,7 @@ matched/00a900f0_hkSymmetricAgentLinearCast_hkBvTreeAgent__vf03.cpp	3d7bd500d246
 matched/00a902e0_Obj_SetFlag1ce2.cpp	d6b5a5aee9d0	00a902e0	Obj_SetFlag1ce2	100.0	13
 matched/00a902e0_Obj_SetFlag1ce2.cpp	d6b5a5aee9d0	00a902e0	Obj_SetFlag1ce2	100.0	13
 matched/00a902f0_Table_SwapRefSlots.cpp	5d21fbf87eab	00a902f0	Table_SwapRefSlots	100.0	136
+matched/00a91220_List_UpsertPairUnique.cpp	50d114bfe046	00a91220	List_UpsertPairUnique	100.0	197
 matched/00a91560_Vector8_Append.cpp	fa9b55fad614	00a91560	Vector8_Append	100.0	43
 matched/00a91650_hkCollisionDispatcher_vf00.cpp	009351a6b2df	00a91650	hkCollisionDispatcher::vf00	100.0	48
 matched/00a924e0_Havok_InitFlipCollectors.cpp	896eb3e0b79b	00a924e0	Havok_InitFlipCollectors	100.0	129
@@ -17302,6 +17312,7 @@ matched/00bdaec0_FUN_00bdaec0.cpp	cd49881204ae	00bdaec0	FUN_00bdaec0	100.0	16
 matched/00bdaed0_FUN_00bdaed0.cpp	3caf18c9720c	00bdaed0	FUN_00bdaed0	100.0	19
 matched/00bdaf10_Array_SkipFreeSlots.cpp	245770cb6fc0	00bdaf10	Array_SkipFreeSlots	100.0	37
 matched/00bdaf40_Obj_StoreLessEqualLimit.cpp	e1b6ae6522ca	00bdaf40	Obj_StoreLessEqualLimit	89.5	19
+matched/00bdaf60_Hash_InsertStringKey.cpp	62116bb9ecdd	00bdaf60	Hash_InsertStringKey	100.0	182
 matched/00bdb020_Hash_FindStringKey.cpp	f48aa3aa232b	00bdb020	Hash_FindStringKey	100.0	131
 matched/00bdb0b0_Table_GetIndexedValue.cpp	3c4dc0054764	00bdb0b0	Table_GetIndexedValue	31.4	51
 matched/00bdb0f0_Hash_LookupStringKeyOrDefault.cpp	4b218b8b055c	00bdb0f0	Hash_LookupStringKeyOrDefault	21.3	47
