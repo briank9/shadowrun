@@ -1,0 +1,3 @@
+00578f60	100.0	27	3	-	nested insertion sort, ternary arm order i>=0 first
+00595db0	100.0	90	6	-	thiscall out-ptr Vec3; int[] pads (no /GS), copy-ctor fld/fstp, inline GetCell(type,i) fixed reg alloc
+005c6fc0	100.0	35	3	-	dead function-static Vec3 guard, double-promoted inline operator-, node pos copied to local Vec3 first
