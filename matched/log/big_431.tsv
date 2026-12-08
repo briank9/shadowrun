@@ -1,0 +1,3 @@
+004ecc10	100.0	50	2	/O2 /Gy /EHsc /arch:SSE2 /MD	live-handle list iterator First(): real std::list erase, list ptr cached in local (from 004ec7f0)
+004f2dd0	100.0	10	1	/O2 /Gy /EHsc /arch:SSE2 /MD	sister of 004ecc10: end=l->end(); ++it; then skip dead
+00511110	100.0	41	1	default	ctor: members from EH unwind map (e0/104/10c CritSec), base ctor out of line

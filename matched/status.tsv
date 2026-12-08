@@ -2678,6 +2678,7 @@ matched/004b1770_Anim_AnimStateEngine_vf10.cpp	d25ed4640463	004b1770	Anim::AnimS
 matched/004b1df0_Anim_AnimStateEngine_vf00.cpp	afbf67ba60df	004b1df0	Anim::AnimStateEngine::vf00	100.0	33
 matched/004b1e20_std_bad_alloc_ctor_dtor.cpp	050463c1e9a9	004b1e20	std::bad_alloc::ctor_dtor	100.0	250
 matched/004b2030_Global_ReleaseSingleton_A.cpp	ca5019664e1c	004b2030	Global_ReleaseSingleton_A	100.0	29
+matched/004b21d0_Anim_AnimTransitionData_vf02.cpp	64a462fbe01a	004b21d0	Anim::AnimTransitionData::vf02	100.0	164
 matched/004b2280_std_bad_alloc_ctor_dtor.cpp	8cc18b1fe018	004b2280	std::bad_alloc::ctor_dtor	100.0	160
 matched/004b2320_Anim_AnimTransitionData_vf00.cpp	201c47e94208	004b2320	Anim::AnimTransitionData::vf00	100.0	33
 matched/004b2350_std_bad_alloc_ctor_dtor.cpp	e8cfb638ee0e	004b2350	std::bad_alloc::ctor_dtor	100.0	250
@@ -2879,6 +2880,8 @@ matched/004c9e40_Adept_RoutePacketsTask_ctor_dtor.cpp	2e0381a7a0b0	004c9e40	Adep
 matched/004c9e70_Adept_ManageTextureCacheTask_ctor_dtor.cpp	cc0aac5983ba	004c9e70	Adept::ManageTextureCacheTask::ctor_dtor	100.0	18
 matched/004c9ea0_Adept_ProcessAudioTask_ctor_dtor.cpp	b2fa378f38fc	004c9ea0	Adept::ProcessAudioTask::ctor_dtor	100.0	18
 matched/004c9ed0_Adept_ProcessVoiceTask_ctor_dtor.cpp	038f05012a3f	004c9ed0	Adept::ProcessVoiceTask::ctor_dtor	100.0	18
+matched/004c9f80_Struct_EqualsOptionalBlocks.cpp	7b98f0686c56	004c9f80	Struct_EqualsOptionalBlocks	100.0	164
+matched/004ca030_Key_CompareNotEqual.cpp	ee648cd3cec2	004ca030	Key_CompareNotEqual	100.0	164
 matched/004ca0e0_Global_ReleaseSingleton_01277ba0.cpp	cb1901fe4fe0	004ca0e0	Global_ReleaseSingleton_01277ba0	100.0	29
 matched/004ca110_Adept_Application_vf01.cpp	fc69bb7645bd	004ca110	Adept::Application::vf01	100.0	46
 matched/004ca150_Adept_Application_vf18.cpp	7464fd1bccbb	004ca150	Adept::Application::vf18	100.0	5
@@ -3416,6 +3419,7 @@ matched/004ec890_Init_AllocBufferZeroCount.cpp	f343ad1697dd	004ec890	Init_AllocB
 matched/004ec8b0_Dtor_DestroyAndFreeChild.cpp	ab846e78e15e	004ec8b0	Dtor_DestroyAndFreeChild	100.0	32
 matched/004ec980_Handles_CountValid.cpp	2266d4c2f0c6	004ec980	Handles_CountValid	100.0	163
 matched/004ecb40_IdList_AdvanceValid.cpp	4bc73f441ff7	004ecb40	IdList_AdvanceValid	100.0	141
+matched/004ecc10_List_PruneInactiveEntries.cpp	53cab0fd547c	004ecc10	List_PruneInactiveEntries	100.0	164
 matched/004ece60_sr_ObjectManager_vf18.cpp	83e28ffc7a01	004ece60	sr::ObjectManager::vf18	100.0	51
 matched/004eceb0_List_LinkNewNodeAtEnd.cpp	c04406f0ff46	004eceb0	List_LinkNewNodeAtEnd	100.0	52
 matched/004ed000_sr_ObjectManager_vf0C.cpp	2e3cfdc8eb7f	004ed000	sr::ObjectManager::vf0C	100.0	140
@@ -3493,6 +3497,7 @@ matched/004f1690_CritSection_Destroy.cpp	571036a75690	004f1690	CritSection_Destr
 matched/004f18a0_gaia__gaiaWorld__vf2E.cpp	03a45ef38253	004f18a0	gaia::gaiaWorld::vf2E	9.0	111
 matched/004f1920_gaia_gaiaWorld_vf22.cpp	3e547fc0be59	004f1920	gaia::gaiaWorld::vf22	100.0	28
 matched/004f1b50_Adept_ProcessEntityQueue.cpp	f213cc701c4c	004f1b50	Adept_ProcessEntityQueue	100.0	144
+matched/004f2dd0_Registry_PruneInvalid.cpp	55d9d61c9ca2	004f2dd0	Registry_PruneInvalid	100.0	164
 matched/004f2f60_Wrap_RegistryPrune.cpp	f212c19f58f6	004f2f60	Wrap_RegistryPrune	100.0	12
 matched/004f2f80_List_DrainHandleQueue.cpp	10e88790c500	004f2f80	List_DrainHandleQueue	100.0	151
 matched/004f30d0_List_InsertAfterNode.cpp	7186fd227b35	004f30d0	List_InsertAfterNode	100.0	77
@@ -3816,6 +3821,7 @@ matched/005104e0_Obj_FreeArrayIfSet.cpp	ed824b9c8e68	005104e0	Obj_FreeArrayIfSet
 matched/00510510_Dtor_FreeIfSet.cpp	24fcb4a837eb	00510510	Dtor_FreeIfSet	100.0	20
 matched/005109d0_Obj_ResetSentinelFree.cpp	ee0ba014c8f9	005109d0	Obj_ResetSentinelFree	100.0	52
 matched/00510c10_Class_SetPairAt0xF8.cpp	8a41ce1ae753	00510c10	Class_SetPairAt0xF8	100.0	40
+matched/00511110_Adept_DecalSet_ctor_dtor.cpp	64e28c78c8c3	00511110	Adept::DecalSet::ctor_dtor	100.0	164
 matched/005111c0_Adept_DecalSet_vf0E.cpp	b0e99d94ab93	005111c0	Adept::DecalSet::vf0E	100.0	7
 matched/005111d0_Adept_DecalSet_vf16.cpp	d22505954efe	005111d0	Adept::DecalSet::vf16	100.0	3
 matched/005111e0_Adept_DecalSet_ctor_dtor.cpp	8868f37eb0ab	005111e0	Adept::DecalSet::ctor_dtor	100.0	150
