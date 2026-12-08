@@ -1,0 +1,3 @@
+00700590	100.0	120	1	-	handle resolve template + memberwise float copies
+00822920	100.0	90	1	-	State vf02 serialize template (00800440)
+008292f0	100.0	100	1	-	Action vf01 template (0082cdd0), Finder in inline wrapper
