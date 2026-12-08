@@ -2551,6 +2551,7 @@ matched/00498930_w_InitializeCriticalSection.cpp	5d513cb8bbaf	00498930	w_Initial
 matched/00498ee0_Class_DestroyAndFreeBlock.cpp	a90336af9bb1	00498ee0	Class_DestroyAndFreeBlock	100.0	32
 matched/00498f00_std_length_error_ctor_dtor.cpp	33496501e4fa	00498f00	std::length_error::ctor_dtor	100.0	138
 matched/004990b0_CritSectObj_Dtor.cpp	cd69a460e053	004990b0	CritSectObj_Dtor	100.0	187
+matched/00499170_Cache_ReleaseBlockRange.cpp	de8f776ec4dc	00499170	Cache_ReleaseBlockRange	100.0	250
 matched/00499280_std_bad_alloc_ctor_dtor.cpp	9b9fbab7d318	00499280	std::bad_alloc::ctor_dtor	100.0	75
 matched/004992e0_std_bad_alloc_ctor_dtor.cpp	ce031ce2ba31	004992e0	std::bad_alloc::ctor_dtor	100.0	100
 matched/004993d0_Pair_InitDefault.cpp	0ad27345845f	004993d0	Pair_InitDefault	100.0	22
@@ -2985,6 +2986,7 @@ matched/004b24f0_Anim_AnimHolder_vf13.cpp	ba7998f5353b	004b24f0	Anim::AnimHolder
 matched/004b2510_Anim_AnimHolder_vf15.cpp	1c956c0be44e	004b2510	Anim::AnimHolder::vf15	100.0	5
 matched/004b2520_Global_ReleaseSingleton.cpp	6809abd6f08b	004b2520	Global_ReleaseSingleton	100.0	29
 matched/004b2550_Global_ReleaseComObjB.cpp	3970c59ab25a	004b2550	Global_ReleaseComObjB	100.0	29
+matched/004b2850_std_bad_alloc_ctor_dtor.cpp	cb2c5b1e277b	004b2850	std::bad_alloc::ctor_dtor	100.0	250
 matched/004b2950_Anim_AnimHolder_vf12.cpp	e5afe0996837	004b2950	Anim::AnimHolder::vf12	100.0	36
 matched/004b29b0_Anim_AnimHolder_vf0E.cpp	614ce0e0a4c7	004b29b0	Anim::AnimHolder::vf0E	100.0	30
 matched/004b29d0_Anim_AnimHolder_vf0F.cpp	b85d4deccc5f	004b29d0	Anim::AnimHolder::vf0F	100.0	40
