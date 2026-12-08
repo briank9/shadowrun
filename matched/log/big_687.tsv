@@ -1,0 +1,3 @@
+00584ab0	100.0	0	22	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL vector (SECURE_SCL 0) iterator loops + push_back; volatile bool flag; real size 196 (TSV 193)
+005b0d40	100.0	0	1	-	sister of 005ad730 (Condition_IsNear); id is unsigned* checked for version bits
+005bc1c0	100.0	0	2	-	CacheIter template from 004ec440 + volatile handle Resolve (mid order); vcall result in a local so it runs before the float arg

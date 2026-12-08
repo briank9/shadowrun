@@ -1,0 +1,20 @@
+0053a530	36.7	122	13	-	RenderTargetManager::vf06 prologue matches; call-site load/test order still differs (variant volatile target)
+0057ea70	100.0	21	2	-	switch(mode) with default first, cases 2,1,0 (sub/je chain)
+005924b0	28.8	41	8	-	RngPool::Pick; zero-divisor branch keeps ecx zero (xor ecx) instead of esi; esi save missing
+0061cc80	100.0	60	3	/O2 /Gy /EHsc	no /arch:SSE2 (drops cmov on the min); esi reload kept by the source
+0065a900	100.0	120	5	-	it/end order: it first then end; pp check after the obj/next loads; found via if
+0065ef90	100.0	40	1	-	unsigned* p = (unsigned*)this + i*4 loop, count reread each iteration
+00674280	100.0	22	3	-	RegW::SetValue, if(valid!=0){r=call;status=r;if(r==0)flag=1;return r;} return status
+00674390	100.0	10	1	-	same shape as 00674280 with type 4
+006928f0	45.8	46	4	-	Dispatch: stored local this emitted from esi (original pushes ecx at entry); tail-call-free else path ok
+006a20d0	14.3	60	7	-	ternary ptr compare; orig keeps y in ecx, ours in esi (regalloc)
+005d6c50	100.0	0	0	-	already MATCH in repo
+005f0020	13.3	22	3	-	f^=((f^*p)&1) then reload f; orig uses memory xor and reloads field, ours CSEs
+005f5f80	100.0	23	1	-	bool vf04(float a,float b): b>0.1 && q>=a with q=(double)f10/(double)b
+005f70c0	100.0	60	5	-	ctor_dtor returning this; volatile zero fields keep vptr-first store order
+00617fb0	59.3	60	4	-	frame 0x110 matched with __declspec(align(16)) int z=0 local; push const vs xor/push eax and dead [esp] reload missing
+006a5b70	30.5	60	4	-	Ghidra "p==0 || (flags|=0x100, p==0)" shape; compiler drops the second test, orig keeps it
+006f4e00	8.5	60	1	-	float result returned in xmm0 (cvtpd2ps; no fld): x87 return convention does not match, unresolved
+00711e10	100.0	40	1	-	real size 88 (TSV 59); switch with 0..6 jump table, default -1
+00712140	52.5	60	4	-	copied param local t=param then &t; orig global load after push; zero returns not merged in orig
+007a11a0	100.0	20	1	-	three ParamErrorBase::ctor_dtor calls via this+offset helpers, nested ifs

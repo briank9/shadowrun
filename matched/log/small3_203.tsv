@@ -1,0 +1,20 @@
+006eea90	100.0	25	2	-	CS member thiscall: cs ptr local (self->cs), count at c+0x18
+007154b0	10.3	50	7	-	thiscall 3 args, 6-arg cdecl call; orig loads p3 into edx before esi/edi saves; not reproduced
+0073bdd0	50.5	72	13	-	real size 457 (TSV 58); switch+cookie frame shape ok, case bodies approximate, jump-table disp differs
+0073c070	100.0	40	2	-	if(type!=3){if(type==0x24)..;return;} body3 tail; unsigned char val
+0075b160	100.0	40	3	-	thiscall loop: i++ placed after sum+=c (second stmt order)
+00787a30	1.7	60	2	-	vtable slot2 3 args, then ecx=[esp+0x18] reads beyond ret 8 args (odd cleanup); unresolved
+0079d4e0	63.8	150	9	-	float copy via E20 struct members (x87 fld/fstp ok); last/dst register roles swapped
+0081c6e0	100.0	120	13	-	virtual dtor {}, member Buf3 (free+zero) then base dtor tail jmp; vptr store first
+0081f290	100.0	20	2	-	sister of 0081c6e0 (pad 0x44, vptr 0xf512cc) same template
+0084e1d0	100.0	60	3	-	sub-object ptr local (Bad* then int* q) keeps edi; float copies after stores; returns this
+0085fd20	100.0	40	3	-	stdcall 1 arg; Iter 12-byte out struct; cast fn-ptr slot 0x28, it++ before the call
+0085fd60	100.0	15	1	-	twin of 0085fd20 with vtable slot 0x2c ([11])
+0085fda0	100.0	15	1	-	twin of 0085fd20 with vtable slot 0x30 ([12])
+00880f50	100.0	120	5	-	base call then vptr + zero stores kept in order by volatile fields; returns this
+00882bd0	100.0	25	1	-	cast fn-ptr slot 2 and slot 0 on two globals, delete arg 1
+008c7c00	100.0	30	1	-	bool result; float vcall slot 0x2c in st0 vs 1.0f; slot 0x30 with (0.0f, 0)
+008ef340	100.0	30	1	-	thiscall bool(int key, float* out); copy-then-count loop
+009154f0	12.1	60	7	-	same call family as 007154b0 (6 args, p3 twice, this as arg); best 12.1, register roles of p3 not reproduced
+009534d0	63.8	90	4	-	backward copy 4 int + 1 float field; last/dst register roles swapped, same as 0079d4e0
+00988030	100.0	120	5	-	EnterCS/LeaveCS stdcall imports; memset(&a,0,8) intrinsic; volatile read for the call arg only

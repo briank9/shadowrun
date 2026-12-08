@@ -1,0 +1,3 @@
+0080c610	100.0	0	1	-	handle-table mid+pre Resolve
+00810600	100.0	0	1	-	handle-table mid Resolve + extern const float args
+0084bfd0	100.0	0	11	/O2 /Gy /EHsc	x87 float return; s->team.Get() twice (not a THandle* local) gives lea

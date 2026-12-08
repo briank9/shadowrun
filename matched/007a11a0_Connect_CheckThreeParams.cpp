@@ -1,0 +1,26 @@
+// STATUS: MATCH
+namespace Connect {
+struct ParamErrorBase {
+    bool ctor_dtor();
+};
+}
+
+struct ConnectObj {
+    char pad_0[0x180];
+    Connect::ParamErrorBase* at180() { return (Connect::ParamErrorBase*)((char*)this + 0x180); }
+    Connect::ParamErrorBase* at198() { return (Connect::ParamErrorBase*)((char*)this + 0x198); }
+    Connect::ParamErrorBase* at1b0() { return (Connect::ParamErrorBase*)((char*)this + 0x1b0); }
+    int CheckThreeParams();
+};
+
+// FUNCTION: 007a11a0
+int ConnectObj::CheckThreeParams() {
+    if (at180()->ctor_dtor()) {
+        if (at198()->ctor_dtor()) {
+            if (at1b0()->ctor_dtor()) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}

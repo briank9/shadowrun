@@ -1,0 +1,3 @@
+00aa1190	100.0	120	2	/O2 /Gy /EHsc	Havok versioning Field helpers (template 00aa10f0); x87 fldz chain = no /arch:SSE2
+00bacf51	100.0	0	0	-	already MATCH in repo
+00ba187a	100.0	300	8	/O1 /Oy- /Gy	XUI; class __stdcall operator new (no pop after call); (comma - s) inline twice instead of a local n fixed esi/edi swap
