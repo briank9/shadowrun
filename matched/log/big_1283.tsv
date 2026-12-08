@@ -1,0 +1,3 @@
+00581f20	100.0	14	2	-	decrement refcount, 48 calls
+005f9270	100.0	40	4	-	!(abs<=eps) tests, bit-and fabs helper, atan2f
+0060c2c0	91.5	313	48	-	unrolled 4-iter loop over float* a/b; only reg permutation of i/poses/i<<7 left (regs right variants flip x product order)

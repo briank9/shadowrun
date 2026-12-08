@@ -1,0 +1,3 @@
+0047cb20	100.0	129	10	-	align(16) Quat temp + explicit memberwise operator=, extern const one/zero
+00517990	100.0	40	1	-	implicit operator= of struct with game Array<E16> (E16 has out-of-line ctor), +4 member with empty operator=
+005264a0	100.0	59	1	-	copied BipedElement vf01 shape (TableFinder in dead arg slot + base vf01, stream Read vcalls)
