@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-08 01:06 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-08 06:31 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 16,181 | 25,919 | `████████████░░░░░░░░` 62.43% |
-| **Code bytes** | 1,291,706 | 5,688,196 | `█████░░░░░░░░░░░░░░░` 22.71% |
-| Close (90-99.9%) | 124 | | |
+| **Functions** | 16,181 | 25,918 | `████████████░░░░░░░░` 62.43% |
+| **Code bytes** | 1,296,071 | 5,695,086 | `█████░░░░░░░░░░░░░░░` 22.76% |
+| Close (90-99.9%) | 123 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **69 functions/hour** (at this pace the remaining 9,738 would take ~6 days).
+Recent pace: **165 functions/hour** (at this pace the remaining 9,737 would take ~2 days).
 
 ## By function size
 
@@ -20,12 +20,12 @@ Recent pace: **69 functions/hour** (at this pace the remaining 9,738 would take 
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
-| 0-15 | 2,424 | 2,494 | `███████████████` 97.2% |
-| 16-63 | 7,880 | 8,816 | `█████████████░░` 89.4% |
-| 64-127 | 2,194 | 5,335 | `██████░░░░░░░░░` 41.1% |
-| 128-511 | 3,569 | 6,926 | `████████░░░░░░░` 51.5% |
-| 512-2047 | 114 | 2,041 | `█░░░░░░░░░░░░░░` 5.6% |
-| 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
+| 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
+| 16-63 | 7,875 | 8,811 | `█████████████░░` 89.4% |
+| 64-127 | 2,198 | 5,339 | `██████░░░░░░░░░` 41.2% |
+| 128-511 | 3,569 | 6,924 | `████████░░░░░░░` 51.5% |
+| 512-2047 | 116 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
+| 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
 ## Top contributors
 
@@ -39,13 +39,13 @@ Recent pace: **69 functions/hour** (at this pace the remaining 9,738 would take 
 | `Obj` | 1,023 | 1,596 | `██████████░░░░░` 64.1% |
 | `std::bad_alloc` | 1,016 | 1,381 | `███████████░░░░` 73.6% |
 | `Wrap` | 873 | 983 | `█████████████░░` 88.8% |
-| `unnamed (FUN_...)` | 482 | 954 | `████████░░░░░░░` 50.5% |
+| `unnamed (FUN_...)` | 483 | 954 | `████████░░░░░░░` 50.6% |
 | `Class` | 414 | 646 | `██████████░░░░░` 64.1% |
 | `Vec` | 432 | 590 | `███████████░░░░` 73.2% |
 | `List` | 394 | 506 | `████████████░░░` 77.9% |
 | `Global` | 421 | 455 | `██████████████░` 92.5% |
 | `Tree` | 413 | 452 | `██████████████░` 91.4% |
-| `w` | 398 | 436 | `██████████████░` 91.3% |
+| `w` | 397 | 435 | `██████████████░` 91.3% |
 | `Array` | 282 | 373 | `███████████░░░░` 75.6% |
 | `Table` | 168 | 297 | `████████░░░░░░░` 56.6% |
 | `Xui` | 200 | 295 | `██████████░░░░░` 67.8% |
@@ -66,13 +66,14 @@ Recent pace: **69 functions/hour** (at this pace the remaining 9,738 would take 
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | - | 826 |
-| Bryman360 | 13: big_765, big_771, big_774, big_775, big_776, big_777, big_778, big_779, big_780, big_781, big_782, big_783 ... | 131 |
+| briank9 | 4: big_949, big_957, big_958, big_960 | 834 |
+| Bryman360 | 178: big_765, big_771, big_774, big_775, big_776, big_777, big_778, big_779, big_780, big_781, big_782, big_783 ... | 131 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [00989789](../matched/00989789___onexit.cpp) | `__onexit` | 165 |
 | [00bcf180](../matched/00bcf180_DirectX_JoystickSwitchBinding_ctor_dtor.cpp) | `DirectX::JoystickSwitchBinding::ctor_dtor` | 203 |
 | [00b9c9d4](../matched/00b9c9d4_Playback_UpdatePosition.cpp) | `Playback_UpdatePosition` | 203 |
 | [00b817ae](../matched/00b817ae_Tree_ApplyFlagRecursive.cpp) | `Tree_ApplyFlagRecursive` | 203 |
@@ -87,4 +88,3 @@ Recent pace: **69 functions/hour** (at this pace the remaining 9,738 would take 
 | [008975e0](../matched/008975e0_List_ForEachCtorCall.cpp) | `List_ForEachCtorCall` | 64 |
 | [008831c0](../matched/008831c0_CustomAabbPhantom_vf06.cpp) | `CustomAabbPhantom::vf06` | 64 |
 | [008189e0](../matched/008189e0_sr_Bot_Minion_ctor_dtor.cpp) | `sr::Bot_Minion::ctor_dtor` | 203 |
-| [007bea00](../matched/007bea00_sr_srSectorMap_vf01.cpp) | `sr::srSectorMap::vf01` | 203 |

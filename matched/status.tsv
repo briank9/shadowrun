@@ -15121,8 +15121,7 @@ matched/0098921c___security_check_cookie.cpp	0d0db206da33	0098921c	__security_ch
 matched/00989313_Unwind_ArrayCleanup.cpp	c5759e69ad6e	00989313	Unwind_ArrayCleanup	16.7	36
 matched/009896ea_entry.cpp	328864717619	009896ea	entry	100.0	10
 matched/00989771_Unwind_ArrayCleanup.cpp	b34ccf9a22c5	00989771	Unwind_ArrayCleanup	5.6	24
-matched/00989789___onexit.cpp	6eb8bb920fdb	00989789	__onexit	94.5	156
-matched/00989825_w__unlock.cpp	4c56ab98ec16	00989825	w__unlock	100.0	9
+matched/00989789___onexit.cpp	a93e04688c53	00989789	__onexit	100.0	165
 matched/0098982e_Wrap_OnExit.cpp	8e5716f6144a	0098982e	Wrap_OnExit	100.0	18
 matched/00989860___allshl.cpp	200225e7147f	00989860	__allshl	12.9	31
 matched/00989960___aullshr.cpp	a5449f1d7b5d	00989960	__aullshr	12.9	31

@@ -2438,7 +2438,7 @@ address	name	size	file
 00463530	Mem_FillDwordsReturnEnd	51	Shadowrun_exe_0004.c
 00463620	Vector_CopyConstructFrom	179	Shadowrun_exe_0004.c
 004636d3	Catch_All@004636d3	17	Shadowrun_exe_0004.c
-004636f0	Vec_ConstructFilled	160	Shadowrun_exe_0004.c
+004636f0	Vec_ConstructFilled	177	Shadowrun_exe_0004.c
 00463790	Catch_All@00463790	17	Shadowrun_exe_0004.c
 004637b0	Vector_CopyRangeToEnd	53	Shadowrun_exe_0004.c
 00463840	Thunk_ArrayCopyRange	41	Shadowrun_exe_0004.c
@@ -2459,7 +2459,7 @@ address	name	size	file
 00464940	Vec_ResizeFill_00464940	105	Shadowrun_exe_0004.c
 004649b0	Vec_GetSlotIndexForPointer28	101	Shadowrun_exe_0004.c
 00464a20	Vec_IterToIndex4	68	Shadowrun_exe_0004.c
-00464a70	Obj_CreateWithCopy	147	Shadowrun_exe_0004.c
+00464a70	Obj_CreateWithCopy	171	Shadowrun_exe_0004.c
 00464b03	Catch_All@00464b03	24	Shadowrun_exe_0004.c
 00464b20	Vector40_PushBack	142	Shadowrun_exe_0004.c
 00464bb0	Vec_PushBack	110	Shadowrun_exe_0004.c
@@ -2483,7 +2483,7 @@ address	name	size	file
 00466530	Heap_AllocWithFlags	61	Shadowrun_exe_0004.c
 00466570	Shutdown_TlsAndBuffer	51	Shadowrun_exe_0004.c
 004665b0	Wrap_HeapGetBlockSize	32	Shadowrun_exe_0004.c
-004665d0	Mem_AllocWithTlsHeap	158	Shadowrun_exe_0004.c
+004665d0	Mem_AllocWithTlsHeap	165	Shadowrun_exe_0004.c
 00466680	Mem_FreeOrRelease	85	Shadowrun_exe_0004.c
 00466710	MemoryTestThread::vf00	33	Shadowrun_exe_0004.c
 00466740	MemoryTestThread::vf01	992	Shadowrun_exe_0004.c
@@ -2944,9 +2944,9 @@ address	name	size	file
 00480730	Stub_NoOp_480730	1	Shadowrun_exe_0005.c
 004807b0	Handle_ResolveSelfPtr	69	Shadowrun_exe_0005.c
 00480840	Table_FindByHandle16	116	Shadowrun_exe_0005.c
-004808c0	Pool_ReleaseInactiveNodes	166	Shadowrun_exe_0005.c
+004808c0	Pool_ReleaseInactiveNodes	178	Shadowrun_exe_0005.c
 00480980	Queue_EnqueueUnlessFlagged_00480980	149	Shadowrun_exe_0005.c
-00480a20	List_GetNthValidEntry	166	Shadowrun_exe_0005.c
+00480a20	List_GetNthValidEntry	172	Shadowrun_exe_0005.c
 00480b10	List_UnlinkAll	5	Shadowrun_exe_0005.c
 00480b20	Pool_ReleaseNodeByKey	155	Shadowrun_exe_0005.c
 00480bd0	ObjList_FindCached	141	Shadowrun_exe_0005.c
@@ -3093,7 +3093,7 @@ address	name	size	file
 00487660	Crypto_DeriveKey32	204	Shadowrun_exe_0006.c
 00487730	Crypto_VerifySignature	114	Shadowrun_exe_0006.c
 00487830	ErrorCode_FormatLastError	138	Shadowrun_exe_0006.c
-004878c0	Mem_AllocRandomPadding	200	Shadowrun_exe_0006.c
+004878c0	Mem_AllocRandomPadding	203	Shadowrun_exe_0006.c
 004879f0	Crypto_InitKeyContainer	187	Shadowrun_exe_0006.c
 00487ab0	Delay_SpinLoop	50	Shadowrun_exe_0006.c
 00487af0	Crc32_Update	66	Shadowrun_exe_0006.c
@@ -3801,7 +3801,7 @@ address	name	size	file
 004a4dd0	Anim::AnimTransition::vf00	44	Shadowrun_exe_0007.c
 004a4e00	Anim::AnimTransition::vf0F	3369	Shadowrun_exe_0007.c
 004a5b30	Anim::AnimTransition::vf1D	283	Shadowrun_exe_0007.c
-004a5c50	Anim::AnimTransition::vf0E	189	Shadowrun_exe_0007.c
+004a5c50	Anim::AnimTransition::vf0E	1576	Shadowrun_exe_0007.c
 004a6280	Anim::AnimTransition::vf20	80	Shadowrun_exe_0007.c
 004a6800	AnimState_ComputeBlendWeight	1106	Shadowrun_exe_0007.c
 004a6ca0	Anim::AnimTransition::vf1C	93	Shadowrun_exe_0007.c
@@ -3821,8 +3821,8 @@ address	name	size	file
 004a75c0	Anim::AnimTransition::vf04	111	Shadowrun_exe_0007.c
 004a7630	Anim::AnimTransition::vf01	604	Shadowrun_exe_0007.c
 004a7890	Anim::AnimTransition::vf02	544	Shadowrun_exe_0007.c
-004a7ab0	Anim::AnimTransition::vf19	152	Shadowrun_exe_0007.c
-004a7bf0	Anim::AnimTransition::vf1A	152	Shadowrun_exe_0007.c
+004a7ab0	Anim::AnimTransition::vf19	316	Shadowrun_exe_0007.c
+004a7bf0	Anim::AnimTransition::vf1A	316	Shadowrun_exe_0007.c
 004a7d30	Anim::AnimTransition::vf1B	225	Shadowrun_exe_0007.c
 004a8320	Anim::AnimTransition::vf0D	134	Shadowrun_exe_0007.c
 004a8560	Anim::AnimTransition::vf0B	38	Shadowrun_exe_0007.c
@@ -3962,7 +3962,7 @@ address	name	size	file
 004adb10	Anim::AnimLimitedSpeedBlender::vf12	158	Shadowrun_exe_0007.c
 004adbb0	Anim::AnimLimitedSpeedBlender::vf1C	756	Shadowrun_exe_0007.c
 004adec0	Anim::AnimSpeedBlender::vf10	139	Shadowrun_exe_0007.c
-004adf60	Anim::AnimSpeedBlender::vf14	158	Shadowrun_exe_0007.c
+004adf60	Anim::AnimSpeedBlender::vf14	161	Shadowrun_exe_0007.c
 004ae010	Anim::AnimLimitedSpeedBlender::vf20	54	Shadowrun_exe_0007.c
 004ae050	Anim::AnimLimitedSpeedBlender::vf15	54	Shadowrun_exe_0007.c
 004ae090	Anim::AnimLimitedSpeedBlender::vf17	70	Shadowrun_exe_0007.c
@@ -5108,7 +5108,7 @@ address	name	size	file
 004ec7f0	List_PruneStaleEntries	143	Shadowrun_exe_0010.c
 004ec890	Init_AllocBufferZeroCount	22	Shadowrun_exe_0010.c
 004ec8b0	Dtor_DestroyAndFreeChild	32	Shadowrun_exe_0010.c
-004ec8d0	Handles_PruneStale	167	Shadowrun_exe_0010.c
+004ec8d0	Handles_PruneStale	174	Shadowrun_exe_0010.c
 004ec980	Handles_CountValid	163	Shadowrun_exe_0010.c
 004eca70	HandleList_RemoveMatching	205	Shadowrun_exe_0010.c
 004ecb40	IdList_AdvanceValid	141	Shadowrun_exe_0010.c
@@ -5746,7 +5746,7 @@ address	name	size	file
 00512570	Adept::BipedElement::vf17	181	Shadowrun_exe_0011.c
 00512630	Adept::BipedElement::vf19	55	Shadowrun_exe_0011.c
 00512720	Vec_ResizeDwords	152	Shadowrun_exe_0011.c
-005127e0	Adept::BipedElement::vf01	200	Shadowrun_exe_0011.c
+005127e0	Adept::BipedElement::vf01	206	Shadowrun_exe_0011.c
 005128b0	Adept::BipedElement::vf28	185	Shadowrun_exe_0011.c
 00512970	Adept::BipedElement::vf1D	276	Shadowrun_exe_0011.c
 00512c30	Vec4_GrowAndAssign	434	Shadowrun_exe_0011.c
@@ -5939,7 +5939,7 @@ address	name	size	file
 0051d6c0	Adept::GameTypeRounds::vf72	3	Shadowrun_exe_0011.c
 0051d6d0	Adept::GameTypeRounds::ctor_dtor	11	Shadowrun_exe_0011.c
 0051d6e0	Adept::GameTypeRounds::vf73	112	Shadowrun_exe_0011.c
-0051d780	Adept::GameTypeRounds::vf74	142	Shadowrun_exe_0011.c
+0051d780	Adept::GameTypeRounds::vf74	180	Shadowrun_exe_0011.c
 0051d840	Lookup_MapEnumToCode	77	Shadowrun_exe_0011.c
 0051d8c0	Adept::GameTypeRounds::vf68	26	Shadowrun_exe_0011.c
 0051d8e0	Adept::GameTypeRounds::vf4A	15	Shadowrun_exe_0011.c
@@ -7156,7 +7156,7 @@ address	name	size	file
 00567040	Elemental::TextPrimitive::vf01	1455	Shadowrun_exe_0014.c
 005675f0	Elemental::TextPrimitive::vf02	686	Shadowrun_exe_0014.c
 005678b0	std::bad_alloc::ctor_dtor	793	Shadowrun_exe_0014.c
-00567bd0	Elemental::TextPrimitive::ctor_dtor	171	Shadowrun_exe_0014.c
+00567bd0	Elemental::TextPrimitive::ctor_dtor	178	Shadowrun_exe_0014.c
 00567cc0	Elemental::TextPrimitive::vf14	81	Shadowrun_exe_0014.c
 00567d20	Elemental::TextPrimitive::vf12	159	Shadowrun_exe_0014.c
 00567dc0	std::bad_alloc::ctor_dtor	250	Shadowrun_exe_0014.c
@@ -7274,7 +7274,7 @@ address	name	size	file
 00570620	Elemental::Group::vf01	126	Shadowrun_exe_0014.c
 005706b0	Elemental::Group::vf00	33	Shadowrun_exe_0014.c
 005706e0	Elemental::Camera::vf0F	28	Shadowrun_exe_0014.c
-00570700	Elemental::Group::vf02	154	Shadowrun_exe_0014.c
+00570700	Elemental::Group::vf02	160	Shadowrun_exe_0014.c
 005707a0	Elemental::Group::vf17	142	Shadowrun_exe_0014.c
 00570830	Elemental::Group::vf1D	103	Shadowrun_exe_0014.c
 005708e0	List_EraseNode_005708e0	56	Shadowrun_exe_0014.c
@@ -7624,9 +7624,9 @@ address	name	size	file
 005848b0	Vector_IteratorToIndex	68	Shadowrun_exe_0015.c
 00584900	Vector_PushBackDword	77	Shadowrun_exe_0015.c
 00584950	Vec_PushBackDword	77	Shadowrun_exe_0015.c
-005849a0	Event_RegisterWaitHandle	193	Shadowrun_exe_0015.c
+005849a0	Event_RegisterWaitHandle	196	Shadowrun_exe_0015.c
 00584a70	Locked_UpdateSubsystem	57	Shadowrun_exe_0015.c
-00584ab0	Event_AddHandleAndSignal	193	Shadowrun_exe_0015.c
+00584ab0	Event_AddHandleAndSignal	196	Shadowrun_exe_0015.c
 00584b80	Queue_LockedNotify	57	Shadowrun_exe_0015.c
 00584cc0	Util_ForEachStrided	55	Shadowrun_exe_0015.c
 00584d00	EventQueue_Enqueue	265	Shadowrun_exe_0015.c
@@ -7643,7 +7643,7 @@ address	name	size	file
 00585210	gaia::HavokManager::vf00	33	Shadowrun_exe_0015.c
 00585280	Havok::BaseGroupRayCaster::ctor_dtor	131	Shadowrun_exe_0015.c
 00585340	Table_LookupLocked	168	Shadowrun_exe_0015.c
-005853f0	Generic::TriggeredThread::ctor_dtor	163	Shadowrun_exe_0015.c
+005853f0	Generic::TriggeredThread::ctor_dtor	169	Shadowrun_exe_0015.c
 005854a0	gaia::HavokManager::vf01	1052	Shadowrun_exe_0015.c
 00585920	Wrap_TableLookupWideString	20	Shadowrun_exe_0015.c
 00585940	Node_UnlinkAndDelete	5	Shadowrun_exe_0015.c
@@ -8192,7 +8192,7 @@ address	name	size	file
 0059cf10	gaia::MovePoint::vf02	105	Shadowrun_exe_0016.c
 0059cf80	std::bad_alloc::ctor_dtor	249	Shadowrun_exe_0016.c
 0059d080	Singleton_ReleaseDestroy	29	Shadowrun_exe_0016.c
-0059d0b0	gaia::AreaOpFile::vf02	176	Shadowrun_exe_0016.c
+0059d0b0	gaia::AreaOpFile::vf02	183	Shadowrun_exe_0016.c
 0059d170	gaia::AreaOpFile::ctor_dtor	84	Shadowrun_exe_0016.c
 0059d1d0	gaia::AreaOpFile::ctor_dtor	239	Shadowrun_exe_0016.c
 0059d300	gaia::AreaOpFile::vf00	33	Shadowrun_exe_0016.c
@@ -8428,7 +8428,7 @@ address	name	size	file
 005a98b0	Scene_ProcessModeCommand	445	Shadowrun_exe_0016.c
 005a9a80	State_TransitionChildren	163	Shadowrun_exe_0016.c
 005a9b30	Cache_ForEachTransitionChildren	122	Shadowrun_exe_0016.c
-005a9bb0	gaia::Action_Migrate::vf33	195	Shadowrun_exe_0016.c
+005a9bb0	gaia::Action_Migrate::vf33	324	Shadowrun_exe_0016.c
 005a9d80	Shutdown_ReleaseGlobal279cfc	29	Shadowrun_exe_0016.c
 005a9dc0	gaia::Action_Alignment::vf3A	5	Shadowrun_exe_0016.c
 005a9dd0	gaia::Action_Alignment::vf3B	3	Shadowrun_exe_0016.c
@@ -9170,7 +9170,7 @@ address	name	size	file
 005cc460	gaia::Difficulty::vf00	33	Shadowrun_exe_0018.c
 005cc490	gaia::Difficulty::vf01	242	Shadowrun_exe_0018.c
 005cc590	gaia::Difficulty::vf02	82	Shadowrun_exe_0018.c
-005cc600	gaia::Difficulty::vf0E	159	Shadowrun_exe_0018.c
+005cc600	gaia::Difficulty::vf0E	180	Shadowrun_exe_0018.c
 005cc6c0	std::bad_alloc::ctor_dtor	250	Shadowrun_exe_0018.c
 005cc7c0	gaia::Difficulty::vf0F	180	Shadowrun_exe_0018.c
 005cc880	Global_ReleaseHandleC	29	Shadowrun_exe_0018.c
@@ -9784,7 +9784,7 @@ address	name	size	file
 005f8ab0	gaia::AIBlackboard::vf01	53	Shadowrun_exe_0019.c
 005f8af0	gaia::AIBlackboard::vf07	52	Shadowrun_exe_0019.c
 005f8b30	gaia::AIBlackboard::vf08	131	Shadowrun_exe_0019.c
-005f8bc0	gaia::AIBlackboard::vf02	163	Shadowrun_exe_0019.c
+005f8bc0	gaia::AIBlackboard::vf02	166	Shadowrun_exe_0019.c
 005f8c70	gaia::AIBlackboard::vf06	307	Shadowrun_exe_0019.c
 005f8db0	Transform_InitIdentity	188	Shadowrun_exe_0019.c
 005f8eb0	Physics_CheckSlopeLimit	260	Shadowrun_exe_0019.c
@@ -9870,14 +9870,14 @@ address	name	size	file
 00602eb0	Class_AllocAndZeroMember	24	Shadowrun_exe_0019.c
 00602f40	std::bad_alloc::ctor_dtor	100	Shadowrun_exe_0019.c
 00602fc0	Array_ElemAddr4B	51	Shadowrun_exe_0019.c
-00603030	Pathfind_ResetLists	149	Shadowrun_exe_0019.c
+00603030	Pathfind_ResetLists	156	Shadowrun_exe_0019.c
 006030d0	Vector_InitEmpty	22	Shadowrun_exe_0019.c
 006030f0	Obj_ScalarDeletingDtorC	32	Shadowrun_exe_0019.c
 00603130	List_InitEmpty	22	Shadowrun_exe_0019.c
 00603150	Class_DestroyWithFree	32	Shadowrun_exe_0019.c
 006031f0	Vec_AppendRangeCopy_006031f0	53	Shadowrun_exe_0019.c
 00603230	Obj_FreeAndClearThree3	46	Shadowrun_exe_0019.c
-00603260	Vec_Reserve	159	Shadowrun_exe_0019.c
+00603260	Vec_Reserve	176	Shadowrun_exe_0019.c
 006032ff	Catch_All@006032ff	17	Shadowrun_exe_0019.c
 00603320	Wrap_CopyDwordRange	41	Shadowrun_exe_0019.c
 00603350	List_InsertRange	133	Shadowrun_exe_0019.c
@@ -11364,7 +11364,7 @@ address	name	size	file
 0065a9c0	Net_HandleClientStateChange	111	Shadowrun_exe_0022.c
 0065b1b0	Net_UpdateBandwidthTest	101	Shadowrun_exe_0022.c
 0065b610	Netlib::Moniker::ctor_dtor	136	Shadowrun_exe_0022.c
-0065b6a0	Dispatch_ApplyStateKind	198	Shadowrun_exe_0022.c
+0065b6a0	Dispatch_ApplyStateKind	217	Shadowrun_exe_0022.c
 0065b780	Netlib::DyconetConnectionTransaction::vf02	13	Shadowrun_exe_0022.c
 0065b790	Netlib::DyconetClientTransaction::vf02	13	Shadowrun_exe_0022.c
 0065b7a0	Netlib::UserTransaction::vf02	13	Shadowrun_exe_0022.c
@@ -11887,7 +11887,7 @@ address	name	size	file
 006782a0	PC::RasterizerPC9::ctor_dtor	70	Shadowrun_exe_0023.c
 006782f0	Get_Field68	4	Shadowrun_exe_0023.c
 00678300	Stub_ReturnZero2	5	Shadowrun_exe_0023.c
-00678310	Texture_FormatBytesFromFourCC	148	Shadowrun_exe_0023.c
+00678310	Texture_FormatBytesFromFourCC	274	Shadowrun_exe_0023.c
 00678430	PC::RasterizerPC9::vf01	55	Shadowrun_exe_0023.c
 00678470	PC::NullRasterizer::vf02	39	Shadowrun_exe_0023.c
 006784a0	PC::RasterizerPC9::ctor_dtor	147	Shadowrun_exe_0023.c
@@ -12281,7 +12281,7 @@ address	name	size	file
 006893b0	Tree_CopyAssign	117	Shadowrun_exe_0024.c
 00689430	Tree_CopyNodesRecursive	157	Shadowrun_exe_0024.c
 006894cd	Catch_All@006894cd	21	Shadowrun_exe_0024.c
-006894f0	Tree_CopyNodesRecursive2	166	Shadowrun_exe_0024.c
+006894f0	Tree_CopyNodesRecursive2	187	Shadowrun_exe_0024.c
 00689596	Catch_All@00689596	21	Shadowrun_exe_0024.c
 006896d0	Wrap_Forward3ArgsToHelper	43	Shadowrun_exe_0024.c
 00689710	Wrap_CopyBackwardRecords58	43	Shadowrun_exe_0024.c
@@ -13045,7 +13045,7 @@ address	name	size	file
 006ba9f0	Obj_ClampScaleFactors	237	Shadowrun_exe_0026.c
 006bab30	Vec3_WithinTolerance	224	Shadowrun_exe_0026.c
 006bac80	Global_ReleaseSlot941a90	51	Shadowrun_exe_0026.c
-006bacf0	Slot_FindBestCandidate	200	Shadowrun_exe_0026.c
+006bacf0	Slot_FindBestCandidate	203	Shadowrun_exe_0026.c
 006badc0	Table_WriteRecord0x60	293	Shadowrun_exe_0026.c
 006baef0	Pool_FourSlotCheck	232	Shadowrun_exe_0026.c
 006baff0	TableRef_ReleaseEntry	5	Shadowrun_exe_0026.c
@@ -13420,7 +13420,7 @@ address	name	size	file
 006dd550	Global_ReleasePtr_019421a0	29	Shadowrun_exe_0026.c
 006dd5b0	PixelStorm::DebrisEmitter::ctor_dtor	57	Shadowrun_exe_0026.c
 006dd5f0	PixelStorm::DebrisEmitter::vf01	555	Shadowrun_exe_0026.c
-006dd830	PixelStorm::DebrisEmitter::vf02	153	Shadowrun_exe_0026.c
+006dd830	PixelStorm::DebrisEmitter::vf02	156	Shadowrun_exe_0026.c
 006dd8d0	PixelStorm::DebrisEmitter::vf13	1936	Shadowrun_exe_0026.c
 006de0b0	PixelStorm::DebrisEmitter::vf00	81	Shadowrun_exe_0026.c
 006de110	std::bad_alloc::ctor_dtor	250	Shadowrun_exe_0026.c
@@ -13631,7 +13631,7 @@ address	name	size	file
 006ec5a0	PixelStorm::BinaryCurve::vf01	85	Shadowrun_exe_0027.c
 006ec600	PixelStorm::BinaryCurve::vf02	62	Shadowrun_exe_0027.c
 006ec660	ReleaseGlobalPtr_006ec660	29	Shadowrun_exe_0027.c
-006ec740	Keyframe_FindIndexFloat	182	Shadowrun_exe_0027.c
+006ec740	Keyframe_FindIndexFloat	188	Shadowrun_exe_0027.c
 006ec8f0	Vec12_Resize	224	Shadowrun_exe_0027.c
 006ec9d0	Serialize_WriteCountAndEntries	101	Shadowrun_exe_0027.c
 006ecab0	PixelStorm::KeyedCurve::vf0B	58	Shadowrun_exe_0027.c
@@ -14053,7 +14053,7 @@ address	name	size	file
 00711d40	Wrap_CtorErrorCode19	18	Shadowrun_exe_0028.c
 00711da0	Alloc_CheckedCtorC	21	Shadowrun_exe_0028.c
 00711dc0	Audio_RenderAndShutdown	80	Shadowrun_exe_0028.c
-00711e10	Enum_ValidateIndex7	59	Shadowrun_exe_0028.c
+00711e10	Enum_ValidateIndex7	88	Shadowrun_exe_0028.c
 00711e70	Throw_BadAlloc	13	Shadowrun_exe_0028.c
 00711f00	w__vsnwprintf_s	35	Shadowrun_exe_0028.c
 00712140	Check_IsServiceAvailable	59	Shadowrun_exe_0028.c
@@ -14963,7 +14963,7 @@ address	name	size	file
 0075b350	sr::srGameType::vf3D	2534	Shadowrun_exe_0029.c
 0075bd40	Adept::PlayerIdentifier::ctor_dtor	804	Shadowrun_exe_0029.c
 0075c070	Adept::PlayerIdentifier::ctor_dtor	643	Shadowrun_exe_0029.c
-0075c300	Scene_ForEachNotifyChild	152	Shadowrun_exe_0029.c
+0075c300	Scene_ForEachNotifyChild	158	Shadowrun_exe_0029.c
 0075c3a0	sr::srGameType::vf8D	412	Shadowrun_exe_0029.c
 0075c540	sr::srGameType::vf77	783	Shadowrun_exe_0029.c
 0075c860	Obj_ResetOwnedBuffer	46	Shadowrun_exe_0029.c
@@ -18059,7 +18059,7 @@ address	name	size	file
 0082ecb0	sr::Action_Cinema::vf02	81	Shadowrun_exe_0036.c
 0082ed10	Notify_ForwardIfEnabled	115	Shadowrun_exe_0036.c
 0082ed90	Handle_NotifyByValidity	90	Shadowrun_exe_0036.c
-0082edf0	sr::Action_Cinema::vf33	41	Shadowrun_exe_0036.c
+0082edf0	sr::Action_Cinema::vf33	224	Shadowrun_exe_0036.c
 0082ef10	Global_ReleaseSingletonE	29	Shadowrun_exe_0036.c
 0082ef80	sr::Action_Light::vf33	67	Shadowrun_exe_0036.c
 0082f010	sr::Action_Light::ctor_dtor	112	Shadowrun_exe_0036.c
@@ -18536,7 +18536,7 @@ address	name	size	file
 00845dc0	Queue_PopFiltered	211	Shadowrun_exe_0037.c
 00845eb0	Count_EntriesNotMatching	123	Shadowrun_exe_0037.c
 00845f30	Scene_HasActiveCandidate	218	Shadowrun_exe_0037.c
-00846010	Obj_UpdateGameState	189	Shadowrun_exe_0037.c
+00846010	Obj_UpdateGameState	192	Shadowrun_exe_0037.c
 008460f0	Class_FreeMemberAndZero2	46	Shadowrun_exe_0037.c
 00846120	w_memmove_s	56	Shadowrun_exe_0037.c
 00846170	Array_CopyRecords16	52	Shadowrun_exe_0037.c
@@ -18557,7 +18557,7 @@ address	name	size	file
 00846c30	Wrap_CopyRecords16Index	55	Shadowrun_exe_0037.c
 00846c70	Vector_InsertReturnPos	68	Shadowrun_exe_0037.c
 00846cf0	Obj_InitWithSentinelNode	101	Shadowrun_exe_0037.c
-00846d60	List_BuildFromSourceEntries	191	Shadowrun_exe_0037.c
+00846d60	List_BuildFromSourceEntries	197	Shadowrun_exe_0037.c
 00846e30	sr::srPlatoon::ctor_dtor	246	Shadowrun_exe_0037.c
 00846f30	sr::srPlatoon::vf80	13	Shadowrun_exe_0037.c
 00846f40	sr::srPlatoon::vf7E	43	Shadowrun_exe_0037.c
@@ -18598,7 +18598,7 @@ address	name	size	file
 00848fd0	sr::srSquad::vf80	96	Shadowrun_exe_0037.c
 00849190	w_memmove_s	48	Shadowrun_exe_0037.c
 00849240	Records_CopyBackward48	85	Shadowrun_exe_0037.c
-00849320	Obj_NotifyChildrenOfType3	156	Shadowrun_exe_0037.c
+00849320	Obj_NotifyChildrenOfType3	159	Shadowrun_exe_0037.c
 008493c0	Pool_FindAndClearEntry	232	Shadowrun_exe_0037.c
 008495a0	Class_FreeMemberAndZero3	46	Shadowrun_exe_0037.c
 00849670	Vec_FreeAndClearB	46	Shadowrun_exe_0037.c
@@ -18635,7 +18635,7 @@ address	name	size	file
 0084b010	Pool_SelectRoundRobinEntry	383	Shadowrun_exe_0037.c
 0084b1f0	Wrap_CopyRecords24	41	Shadowrun_exe_0037.c
 0084b250	sr::srSquad::vf00	33	Shadowrun_exe_0037.c
-0084b280	Scene_CollectActiveEntries	160	Shadowrun_exe_0037.c
+0084b280	Scene_CollectActiveEntries	166	Shadowrun_exe_0037.c
 0084b330	sr::srSquad::vf7F	377	Shadowrun_exe_0037.c
 0084b4b0	Handle_FindOrAllocate	619	Shadowrun_exe_0037.c
 0084b720	Vector_InsertCount48Byte	718	Shadowrun_exe_0037.c
@@ -18804,7 +18804,7 @@ address	name	size	file
 00852f90	sr::teame_ctfAttack::ctor_dtor	240	Shadowrun_exe_0037.c
 00853080	sr::teame_ctfAttack::vf38	1190	Shadowrun_exe_0037.c
 00853530	Obj_RebuildSlotsAndCommit	773	Shadowrun_exe_0037.c
-00853870	sr::teame_ctfAttack::vf32	162	Shadowrun_exe_0037.c
+00853870	sr::teame_ctfAttack::vf32	412	Shadowrun_exe_0037.c
 00853a10	std::bad_alloc::ctor_dtor	248	Shadowrun_exe_0037.c
 00853b10	Global_ReleaseObj1959744	29	Shadowrun_exe_0037.c
 00853b30	sr::teame_State::ctor_dtor	11	Shadowrun_exe_0037.c
@@ -19297,7 +19297,7 @@ address	name	size	file
 0086bad0	Vec_InsertRangeDwords	439	Shadowrun_exe_0038.c
 0086bcc0	sr::Strangle::ctor_dtor	136	Shadowrun_exe_0038.c
 0086bd80	sr::Strangle::ctor_dtor	271	Shadowrun_exe_0038.c
-0086bea0	sr::Strangle::vf35	192	Shadowrun_exe_0038.c
+0086bea0	sr::Strangle::vf35	199	Shadowrun_exe_0038.c
 0086bf70	Vector_IteratorToIndex2	68	Shadowrun_exe_0038.c
 0086bfc0	Vec_ResizeFillDword_0086bfc0	105	Shadowrun_exe_0038.c
 0086c030	Wrap_InsertRangeDwordsIndex	68	Shadowrun_exe_0038.c
@@ -19520,7 +19520,7 @@ address	name	size	file
 0087b650	List_CopyRangeInsert	133	Shadowrun_exe_0039.c
 0087b6c1	Catch_All@0087b6c1	48	Shadowrun_exe_0039.c
 0087b710	sr::Minion::ctor_dtor	147	Shadowrun_exe_0039.c
-0087b7e0	sr::Minion::ctor_dtor	184	Shadowrun_exe_0039.c
+0087b7e0	sr::Minion::ctor_dtor	191	Shadowrun_exe_0039.c
 0087b8a0	sr::Minion::vf2C	397	Shadowrun_exe_0039.c
 0087ba80	Registry_NotifyAndRemove	262	Shadowrun_exe_0039.c
 0087bb90	Registry_NotifyAndRemove	5	Shadowrun_exe_0039.c
@@ -20154,7 +20154,7 @@ address	name	size	file
 008a0ac0	Vec_QuickSortPass	592	Shadowrun_exe_0040.c
 008a0d40	Vec_SortNetwork32	551	Shadowrun_exe_0040.c
 008a0f70	Sort_InsertByKey	314	Shadowrun_exe_0040.c
-008a10b0	Sort_InsertionByFloat16	187	Shadowrun_exe_0040.c
+008a10b0	Sort_InsertionByFloat16	197	Shadowrun_exe_0040.c
 008a1180	Heap_SiftDown32ByteEntries	269	Shadowrun_exe_0040.c
 008a1290	Heap_SiftDownPairs	186	Shadowrun_exe_0040.c
 008a1350	Array_CopyHeaderThenHeapInit	131	Shadowrun_exe_0040.c
@@ -20533,7 +20533,7 @@ address	name	size	file
 008b88e0	sr::srGameTypeSP::vf36	81	Shadowrun_exe_0041.c
 008b8940	std::bad_alloc::ctor_dtor	253	Shadowrun_exe_0041.c
 008b8a70	std::bad_alloc::ctor_dtor	248	Shadowrun_exe_0041.c
-008b8b70	sr::srGameTypeSP::vf25	154	Shadowrun_exe_0041.c
+008b8b70	sr::srGameTypeSP::vf25	157	Shadowrun_exe_0041.c
 008b8c10	sr::srGameTypeSP::vf13	339	Shadowrun_exe_0041.c
 008b8d70	Global_ReleaseSingleton6	29	Shadowrun_exe_0041.c
 008b8da0	sr::sitAware::vf0E	1	Shadowrun_exe_0041.c
@@ -20665,7 +20665,7 @@ address	name	size	file
 008bf900	sr::ReloadComboHolder::vf17	66	Shadowrun_exe_0041.c
 008bf950	std::bad_alloc::ctor_dtor	182	Shadowrun_exe_0041.c
 008bfa10	sr::ReloadComboHolder::vf00	33	Shadowrun_exe_0041.c
-008bfa40	sr::ReloadComboHolder::vf01	163	Shadowrun_exe_0041.c
+008bfa40	sr::ReloadComboHolder::vf01	170	Shadowrun_exe_0041.c
 008bfaf0	sr::ReloadComboHolder::vf02	128	Shadowrun_exe_0041.c
 008bfb70	Anim_AdvanceBlendSequence	512	Shadowrun_exe_0041.c
 008bfd70	sr::ReloadComboHolder::vf0F	74	Shadowrun_exe_0041.c
@@ -20718,7 +20718,7 @@ address	name	size	file
 008c1630	sr::WeaponAnimTransitionState::vf00	39	Shadowrun_exe_0041.c
 008c1660	sr::WeaponAnimTransitionState::vf01	46	Shadowrun_exe_0041.c
 008c1690	Anim::AnimTransition::vf02	5	Shadowrun_exe_0041.c
-008c16a0	sr::WeaponAnimStateEngine::vf07	149	Shadowrun_exe_0041.c
+008c16a0	sr::WeaponAnimStateEngine::vf07	157	Shadowrun_exe_0041.c
 008c1740	Obj_SetOwnerAndRefreshSubs	243	Shadowrun_exe_0041.c
 008c1840	Obj_LookupAndNotify	250	Shadowrun_exe_0041.c
 008c1940	Anim_InitSubObjectSlots	2628	Shadowrun_exe_0041.c
@@ -21515,8 +21515,8 @@ address	name	size	file
 00905630	sr::HUDGameType::vf0F	2560	Shadowrun_exe_0043.c
 00906030	Singleton_ReleaseObjVtbl1	29	Shadowrun_exe_0043.c
 00906050	sr::HUDElement::vf0F	5	Shadowrun_exe_0043.c
-00906070	sr::HUDElemental::vf02	173	Shadowrun_exe_0043.c
-00906120	sr::HUDElemental::ctor_dtor	199	Shadowrun_exe_0043.c
+00906070	sr::HUDElemental::vf02	176	Shadowrun_exe_0043.c
+00906120	sr::HUDElemental::ctor_dtor	206	Shadowrun_exe_0043.c
 009061f0	sr::HUDElemental::vf15	6	Shadowrun_exe_0043.c
 00906200	sr::HUDElemental::ctor_dtor	93	Shadowrun_exe_0043.c
 00906260	sr::HUDElemental::vf00	33	Shadowrun_exe_0043.c
@@ -21556,7 +21556,7 @@ address	name	size	file
 009086a0	Obj_SetVec4Field0xC0	42	Shadowrun_exe_0043.c
 009086d0	sr::HUDCinema::vf02	113	Shadowrun_exe_0043.c
 00908750	sr::HUDCinema::vf0F	500	Shadowrun_exe_0043.c
-00908aa0	sr::HUDCinema::ctor_dtor	199	Shadowrun_exe_0043.c
+00908aa0	sr::HUDCinema::ctor_dtor	206	Shadowrun_exe_0043.c
 00908b70	sr::HUDCinema::vf15	6	Shadowrun_exe_0043.c
 00908b80	sr::HUDCinema::ctor_dtor	289	Shadowrun_exe_0043.c
 00908cb0	sr::HUDCinema::vf00	33	Shadowrun_exe_0043.c
@@ -21846,7 +21846,7 @@ address	name	size	file
 0091fb50	sr::HUDBuy::vf02	7262	Shadowrun_exe_0043.c
 009217c0	sr::HUDBuy::vf0E	399	Shadowrun_exe_0043.c
 00921950	Timer_StepState	232	Shadowrun_exe_0043.c
-00921a50	Trigger_CheckRegionHit	167	Shadowrun_exe_0043.c
+00921a50	Trigger_CheckRegionHit	2848	Shadowrun_exe_0043.c
 00922570	Table_SetEntryFlagInverted_00922570	70	Shadowrun_exe_0043.c
 009225c0	Class_SetEntryFlagByIndex	77	Shadowrun_exe_0043.c
 00922610	Array_SetFlagAt0x35	77	Shadowrun_exe_0043.c
@@ -21892,7 +21892,7 @@ address	name	size	file
 00924780	Array_CopyRefCountedN	65	Shadowrun_exe_0043.c
 009248f0	Array_ReleaseRangeRefs	65	Shadowrun_exe_0043.c
 009249f0	Grid_FindRectContaining	178	Shadowrun_exe_0043.c
-00924ab0	Hitbox_FindContainingRect	186	Shadowrun_exe_0043.c
+00924ab0	Hitbox_FindContainingRect	189	Shadowrun_exe_0043.c
 00924b70	Obj_ResetThreeFields4	46	Shadowrun_exe_0043.c
 00924ba0	Obj_FreeAndResetPtrE	46	Shadowrun_exe_0043.c
 00924c10	Array_FillFromValueAdvance	51	Shadowrun_exe_0043.c
@@ -22605,8 +22605,8 @@ address	name	size	file
 00979930	Map_InputTypeToCode	99	Shadowrun_exe_0045.c
 009799b0	Obj_SetModeCodeAndApply	99	Shadowrun_exe_0045.c
 00979ac0	Wrap_CopyBoundsAndInit	112	Shadowrun_exe_0045.c
-00979b30	Camera_SetEulerAndMode	171	Shadowrun_exe_0045.c
-00979c10	Anim_StartRotationMode	171	Shadowrun_exe_0045.c
+00979b30	Camera_SetEulerAndMode	216	Shadowrun_exe_0045.c
+00979c10	Anim_StartRotationMode	216	Shadowrun_exe_0045.c
 00979cf0	Anim_StartSequenceByType	171	Shadowrun_exe_0045.c
 00979dd0	Timer_AdvanceFloatFields	4217	Shadowrun_exe_0045.c
 0097aee0	Anim_UpdateStateTimer	90	Shadowrun_exe_0045.c
@@ -22902,8 +22902,7 @@ address	name	size	file
 0098971e	MSVCR80.DLL::_vscwprintf	6	Shadowrun_exe_0045.c
 00989724	`eh_vector_constructor_iterator'	77	Shadowrun_exe_0045.c
 00989771	Unwind_ArrayCleanup	24	Shadowrun_exe_0045.c
-00989789	__onexit	156	Shadowrun_exe_0045.c
-00989825	w__unlock	9	Shadowrun_exe_0045.c
+00989789	__onexit	165	Shadowrun_exe_0045.c
 0098982e	Wrap_OnExit	18	Shadowrun_exe_0045.c
 00989840	MSVCR80.DLL::memcpy	6	Shadowrun_exe_0045.c
 00989846	MSVCR80.DLL::__RTDynamicCast	6	Shadowrun_exe_0045.c
@@ -22945,7 +22944,7 @@ address	name	size	file
 00989edc	Callbacks_RunRegistered	36	Shadowrun_exe_0045.c
 00989f50	__ValidateImageBase	41	Shadowrun_exe_0045.c
 00989f80	__FindPESection	66	Shadowrun_exe_0045.c
-00989fd0	__IsNonwritableInCurrentImage	164	Shadowrun_exe_0045.c
+00989fd0	__IsNonwritableInCurrentImage	187	Shadowrun_exe_0045.c
 0098a08c	MSVCR80.DLL::initterm	6	Shadowrun_exe_0045.c
 0098a092	MSVCR80.DLL::initterm_e	6	Shadowrun_exe_0045.c
 0098a0c0	__setdefaultprecision	38	Shadowrun_exe_0045.c
@@ -25155,7 +25154,7 @@ address	name	size	file
 00a49120	Index_BuildMatchingList	355	Shadowrun_exe_0050.c
 00a49340	Math_QuatBlend	463	Shadowrun_exe_0050.c
 00a49510	Vector16bit_PushBack	51	Shadowrun_exe_0050.c
-00a495c0	WStr_InsertCharsAt	184	Shadowrun_exe_0050.c
+00a495c0	WStr_InsertCharsAt	191	Shadowrun_exe_0050.c
 00a49790	TlsArena_AllocB	97	Shadowrun_exe_0050.c
 00a49850	Havok::hk_00a49850	16	Shadowrun_exe_0050.c
 00a49870	hkThreadMemory::vf02	57	Shadowrun_exe_0050.c
@@ -25274,7 +25273,7 @@ address	name	size	file
 00a4c390	List_SumChildSizes	27	Shadowrun_exe_0050.c
 00a4c400	Table_FindEntryByName	122	Shadowrun_exe_0050.c
 00a4c480	Table_SumChainCounts	27	Shadowrun_exe_0050.c
-00a4c4a0	Table_EntryAtOffset	62	Shadowrun_exe_0050.c
+00a4c4a0	Table_EntryAtOffset	65	Shadowrun_exe_0050.c
 00a4c4f0	Table_EntryAtOffset	5	Shadowrun_exe_0050.c
 00a4c500	Getter_ReturnField1C	4	Shadowrun_exe_0050.c
 00a4c510	Vec_ElementAt0x14	16	Shadowrun_exe_0050.c
@@ -25663,7 +25662,7 @@ address	name	size	file
 00a60d30	hkBaseObject::ctor_dtor	112	Shadowrun_exe_0051.c
 00a60da0	Bounds_ComputeTransformed	492	Shadowrun_exe_0051.c
 00a60fb0	Havok_CreateShapeContainer	31	Shadowrun_exe_0051.c
-00a61480	Sort_QuickPartitionPairs	183	Shadowrun_exe_0051.c
+00a61480	Sort_QuickPartitionPairs	190	Shadowrun_exe_0051.c
 00a615b0	FUN_00a615b0	587	Shadowrun_exe_0051.c
 00a61870	hkMoppEmbeddedShape::vf05	8	Shadowrun_exe_0051.c
 00a61880	hkMoppEmbeddedShape::vf04	11	Shadowrun_exe_0051.c
@@ -25680,7 +25679,7 @@ address	name	size	file
 00a61e00	hkMoppBvTreeShape::vf04	10	Shadowrun_exe_0051.c
 00a61e30	hkMoppBvTreeShape::vf00	48	Shadowrun_exe_0051.c
 00a61e80	MeshShape::vf02	108	Shadowrun_exe_0051.c
-00a61ef0	MeshShape::vf03	191	Shadowrun_exe_0051.c
+00a61ef0	MeshShape::vf03	197	Shadowrun_exe_0051.c
 00a61fc0	MeshShape::vf04	63	Shadowrun_exe_0051.c
 00a62000	Havok::hk_00a63b40_dup	334	Shadowrun_exe_0051.c
 00a62150	MeshShape::vf06	367	Shadowrun_exe_0051.c
@@ -25915,7 +25914,7 @@ address	name	size	file
 00a70c40	Vec_NormalizeHelper	402	Shadowrun_exe_0051.c
 00a70de0	Math_AngleToBucket32	143	Shadowrun_exe_0051.c
 00a70e70	Collide_UpdateFiveBitMask	511	Shadowrun_exe_0051.c
-00a71070	Collide_ComputeSixteenBitMask	149	Shadowrun_exe_0051.c
+00a71070	Collide_ComputeSixteenBitMask	152	Shadowrun_exe_0051.c
 00a71190	Ray_IntersectTriangle	623	Shadowrun_exe_0051.c
 00a71400	Geom_SegmentTriangleTest	623	Shadowrun_exe_0051.c
 00a71690	ComputeBoundingBox	359	Shadowrun_exe_0051.c
@@ -26339,7 +26338,7 @@ address	name	size	file
 00a90f50	Havok::hk_00a90f50	137	Shadowrun_exe_0052.c
 00a90fe0	Physics_AddCollectorEntries	214	Shadowrun_exe_0052.c
 00a910c0	Havok_RecordContactPair	339	Shadowrun_exe_0052.c
-00a91220	List_UpsertPairUnique	183	Shadowrun_exe_0052.c
+00a91220	List_UpsertPairUnique	197	Shadowrun_exe_0052.c
 00a912f0	hkCollisionDispatcher::ctor_dtor	250	Shadowrun_exe_0052.c
 00a913f0	hkBaseObject::ctor_dtor	151	Shadowrun_exe_0052.c
 00a91560	Vector8_Append	43	Shadowrun_exe_0052.c
@@ -26642,7 +26641,7 @@ address	name	size	file
 00aa9d80	Havok_RemoveFromWorld	166	Shadowrun_exe_0053.c
 00aa9e30	Obj_DispatchMessageB	51	Shadowrun_exe_0053.c
 00aa9e70	Obj_ClearSubsystemLists	130	Shadowrun_exe_0053.c
-00aa9f00	Havok_ProcessCollisionBatch	196	Shadowrun_exe_0053.c
+00aa9f00	Havok_ProcessCollisionBatch	202	Shadowrun_exe_0053.c
 00aa9fd0	Obj_SetOwnedRef	145	Shadowrun_exe_0053.c
 00aab000	Havok::hk_00aab000	61	Shadowrun_exe_0053.c
 00aab0c0	hkNullContactMgr::vf00	49	Shadowrun_exe_0053.c
@@ -27029,7 +27028,7 @@ address	name	size	file
 00abe720	CustomCachingShapePhantom::vf0A	132	Shadowrun_exe_0054.c
 00abe7b0	CustomCachingShapePhantom::vf0C	710	Shadowrun_exe_0054.c
 00abea80	hkCachingShapePhantom::vf06	206	Shadowrun_exe_0054.c
-00abeb50	CustomCachingShapePhantom::vf01	156	Shadowrun_exe_0054.c
+00abeb50	CustomCachingShapePhantom::vf01	164	Shadowrun_exe_0054.c
 00abec00	hkCachingShapePhantom::ctor_dtor	75	Shadowrun_exe_0054.c
 00abec50	hkCachingShapePhantom::ctor_dtor	33	Shadowrun_exe_0054.c
 00abec80	hkCachingShapePhantom::ctor_dtor	63	Shadowrun_exe_0054.c
@@ -27970,7 +27969,7 @@ address	name	size	file
 00b3af80	Plane_SignedDistance	81	Shadowrun_exe_0055.c
 00b3b000	Plane_FromThreePoints	376	Shadowrun_exe_0055.c
 00b3b1d0	Clip_PlaneTestRange	177	Shadowrun_exe_0055.c
-00b3b290	Arrays_ClearStrides	63	Shadowrun_exe_0055.c
+00b3b290	Arrays_ClearStrides	66	Shadowrun_exe_0055.c
 00b3b2e0	FUN_00b3b2e0	642	Shadowrun_exe_0055.c
 00b3b620	Collision_UpdateBestContact	465	Shadowrun_exe_0055.c
 00b3b800	FUN_00b3b800	1433	Shadowrun_exe_0055.c
@@ -28088,7 +28087,7 @@ address	name	size	file
 00b44930	FUN_00b44930	107	Shadowrun_exe_0056.c
 00b449a0	Havok::hk_00b449a0	269	Shadowrun_exe_0056.c
 00b44ad0	Havok::hk_00b44ad0	337	Shadowrun_exe_0056.c
-00b44c80	FUN_00b44c80	190	Shadowrun_exe_0056.c
+00b44c80	FUN_00b44c80	198	Shadowrun_exe_0056.c
 00b44d50	Havok::hk_00b44d50	127	Shadowrun_exe_0056.c
 00b44dd0	Havok::hk_00b44dd0	178	Shadowrun_exe_0056.c
 00b44e90	Havok::hk_00b44e90	2287	Shadowrun_exe_0056.c
@@ -28907,7 +28906,7 @@ address	name	size	file
 00b77a10	Obj_ReleaseHandleAndZero	22	Shadowrun_exe_0057.c
 00b77a2b	Tree_FreeRecursive	111	Shadowrun_exe_0057.c
 00b77a9a	Resource_ResolveHandle	165	Shadowrun_exe_0057.c
-00b77b3f	Ole_WriteVariant	196	Shadowrun_exe_0057.c
+00b77b3f	Ole_WriteVariant	228	Shadowrun_exe_0057.c
 00b77c23	Path_AppendXusExtension	89	Shadowrun_exe_0057.c
 00b77c8c	Class_ResetBuffer5	25	Shadowrun_exe_0057.c
 00b77ca5	Tree_HasAncestor	49	Shadowrun_exe_0057.c
@@ -30582,7 +30581,7 @@ address	name	size	file
 00bac556	Stream_ProcessChunkState	888	Shadowrun_exe_0061.c
 00bac8ce	Array_ZipCallPairs	115	Shadowrun_exe_0061.c
 00bac941	Obj_ApplyValueList	75	Shadowrun_exe_0061.c
-00bac98c	Png_ProcessChunks	235	Shadowrun_exe_0061.c
+00bac98c	Png_ProcessChunks	237	Shadowrun_exe_0061.c
 00baca79	Obj_ResetPreservingIds	288	Shadowrun_exe_0061.c
 00bacbaa	Obj_ReleaseThreeHandles	125	Shadowrun_exe_0061.c
 00bacc27	Mask_AndFieldIfValid	29	Shadowrun_exe_0061.c
@@ -30690,12 +30689,12 @@ address	name	size	file
 00bb1208	Stream_WriteBytes	137	Shadowrun_exe_0061.c
 00bb1291	Exc_JumpToHandler	482	Shadowrun_exe_0061.c
 00bb1473	Stream_WriteBytesTriples	297	Shadowrun_exe_0061.c
-00bb159c	Ctx_LongjmpOnFailure	62	Shadowrun_exe_0061.c
+00bb159c	Ctx_LongjmpOnFailure	69	Shadowrun_exe_0061.c
 00bb15e1	Obj_ApplyTimeoutScaled	265	Shadowrun_exe_0061.c
 00bb16ee	Png_HandleSRGBChunk	223	Shadowrun_exe_0061.c
 00bb17d1	Stream_WriteControlPacket	412	Shadowrun_exe_0061.c
 00bb196f	Stream_ValidateAndWriteBytes	70	Shadowrun_exe_0061.c
-00bb19b5	Stream_ReadChunkLoop	523	Shadowrun_exe_0061.c
+00bb19b5	Stream_ReadChunkLoop	528	Shadowrun_exe_0061.c
 00bb1bcb	Crc32_Update	236	Shadowrun_exe_0061.c
 00bb1d35	Obj_UnregisterAll	111	Shadowrun_exe_0061.c
 00bb1da4	Font_ParseGlyfTable	360	Shadowrun_exe_0061.c
@@ -30845,7 +30844,7 @@ address	name	size	file
 00bb8987	Zlib_InitDeflateState	431	Shadowrun_exe_0061.c
 00bb8b36	Wrap_ForwardTo_bb8987	32	Shadowrun_exe_0061.c
 00bb8b56	Alloc_InitRecord0x1C	51	Shadowrun_exe_0061.c
-00bb8b89	Inflate_RunStateMachine	139	Shadowrun_exe_0061.c
+00bb8b89	Inflate_RunStateMachine	1348	Shadowrun_exe_0061.c
 00bb90cd	Wrap_InvokeCallback24	17	Shadowrun_exe_0061.c
 00bb90de	Huffman_BuildTable	895	Shadowrun_exe_0061.c
 00bb945d	Inflate_ReadDynamicLengths	121	Shadowrun_exe_0061.c
@@ -31116,7 +31115,7 @@ address	name	size	file
 00bc79d0	Vec_InsertDwordsRangeIter	68	Shadowrun_exe_0062.c
 00bc7a20	Vec_PushDwordOrGrow	77	Shadowrun_exe_0062.c
 00bc7a70	Alloc_BumpAllocate16	96	Shadowrun_exe_0062.c
-00bc7b20	Pool_InitGridNodes	159	Shadowrun_exe_0062.c
+00bc7b20	Pool_InitGridNodes	162	Shadowrun_exe_0062.c
 00bc7bd0	std::bad_alloc::ctor_dtor	247	Shadowrun_exe_0062.c
 00bc7cd0	std::bad_alloc::ctor_dtor	418	Shadowrun_exe_0062.c
 00bc7e80	Generic::FastHeap::vf00	653	Shadowrun_exe_0062.c

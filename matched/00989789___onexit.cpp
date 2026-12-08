@@ -1,4 +1,4 @@
-// STATUS: 94.5% all 165 bytes (body + __finally funclet) byte-identical to the exe; the table cuts the funclet off as 00989825 w__unlock, so check.py counts it as extra
+// STATUS: MATCH (body + __finally funclet, 165 bytes; the table used to split the funclet off as 00989825)
 // FLAGS: /O1 /Gy
 // atonexit.c (VS2005 SP1 msvcrt.lib, EXE side): _onexit
 typedef int (__cdecl* _onexit_t)(void);
