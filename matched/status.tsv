@@ -1045,7 +1045,7 @@ matched/00434730_Screen_SwitchWithTransition.cpp	79d21a7c2c30	00434730	Screen_Sw
 matched/004348d0_CSettings_Video_vf02.cpp	05fa00462b4f	004348d0	CSettings_Video::vf02	100.0	255
 matched/00434b90_CSettings_Video_vf0C.cpp	4e785a8d23f0	00434b90	CSettings_Video::vf0C	65.9	170
 matched/00434c40_CSettings_Video_Advanced_vf03.cpp	a627ab6c7d70	00434c40	CSettings_Video_Advanced::vf03	23.1	376
-matched/00434f80_CSettings_Video_vf0A.cpp	bb5e036a0f07	00434f80	CSettings_Video::vf0A	63.8	163
+matched/00434f80_CSettings_Video_vf0A.cpp	89dc919c7eb5	00434f80	CSettings_Video::vf0A	100.0	163
 matched/00435030_CSettings_Video_vf12.cpp	46935ca8ffe3	00435030	CSettings_Video::vf12	100.0	190
 matched/004350f0_Ctor_SetTypeTag14_004350f0.cpp	aa5197ee7b8d	004350f0	Ctor_SetTypeTag14_004350f0	100.0	30
 matched/00435110_w_memset.cpp	f10ee005b477	00435110	w_memset	100.0	19
@@ -1822,6 +1822,7 @@ matched/00466d60_w_wcsncmp.cpp	ac79ffa981f6	00466d60	w_wcsncmp	100.0	39
 matched/00466dc0_Str_IsBlankWide.cpp	4931e2f14737	00466dc0	Str_IsBlankWide	100.0	44
 matched/00466df0_String_IsBlankWs.cpp	4be979b9c2e4	00466df0	String_IsBlankWs	75.6	38
 matched/00466f50_Struct16_Copy.cpp	fa2f092a6ae7	00466f50	Struct16_Copy	100.0	31
+matched/00467650_std_bad_alloc_ctor_dtor.cpp	043931685a9d	00467650	std::bad_alloc::ctor_dtor	100.0	163
 matched/004677b0_std_bad_alloc_ctor_dtor.cpp	42900523cb41	004677b0	std::bad_alloc::ctor_dtor	100.0	162
 matched/00467b30_w_swscanf_s.cpp	f8c0506a613a	00467b30	w_swscanf_s	100.0	41
 matched/00467bc0_w_swscanf_s.cpp	868f27faf0d4	00467bc0	w_swscanf_s	100.0	45
@@ -1925,6 +1926,7 @@ matched/00470820_RbTree_EraseRange.cpp	0b1a8b6b23f3	00470820	RbTree_EraseRange	1
 matched/00470a90_List_InitSentinel.cpp	078aea749c5a	00470a90	List_InitSentinel	100.0	43
 matched/00470c10_Tree_InitHeadNodeCounters.cpp	8eb2ae33fbf9	00470c10	Tree_InitHeadNodeCounters	100.0	47
 matched/00470cc0_List_InitSentinelB.cpp	2cff66fec144	00470cc0	List_InitSentinelB	100.0	43
+matched/00470d70_Obj_DestroyAfterCleanup.cpp	827d32d6be5d	00470d70	Obj_DestroyAfterCleanup	100.0	163
 matched/00470e20_Class_DeletingDestructor.cpp	e1a332469c98	00470e20	Class_DeletingDestructor	100.0	33
 matched/00470e50_List_InitSentinel.cpp	57d2b39a6443	00470e50	List_InitSentinel	100.0	47
 matched/00470ec0_List_InitSentinel.cpp	deb1e926525e	00470ec0	List_InitSentinel	100.0	47
@@ -3412,6 +3414,7 @@ matched/004ec760_Cache_FindByKeyPair.cpp	ea09e5a2f4cc	004ec760	Cache_FindByKeyPa
 matched/004ec7f0_List_PruneStaleEntries.cpp	4aed10083ef8	004ec7f0	List_PruneStaleEntries	100.0	154
 matched/004ec890_Init_AllocBufferZeroCount.cpp	f343ad1697dd	004ec890	Init_AllocBufferZeroCount	100.0	22
 matched/004ec8b0_Dtor_DestroyAndFreeChild.cpp	ab846e78e15e	004ec8b0	Dtor_DestroyAndFreeChild	100.0	32
+matched/004ec980_Handles_CountValid.cpp	2266d4c2f0c6	004ec980	Handles_CountValid	100.0	163
 matched/004ecb40_IdList_AdvanceValid.cpp	4bc73f441ff7	004ecb40	IdList_AdvanceValid	100.0	141
 matched/004ece60_sr_ObjectManager_vf18.cpp	83e28ffc7a01	004ece60	sr::ObjectManager::vf18	100.0	51
 matched/004eceb0_List_LinkNewNodeAtEnd.cpp	c04406f0ff46	004eceb0	List_LinkNewNodeAtEnd	100.0	52
@@ -4105,6 +4108,7 @@ matched/0052bf30_Adept_Entity_vf49.cpp	742ec7e9cf38	0052bf30	Adept::Entity::vf49
 matched/0052bf50_Adept_Entity_vf00.cpp	c0de917565d3	0052bf50	Adept::Entity::vf00	100.0	33
 matched/0052bf80_List_InsertAfterNode.cpp	a6ab8788150d	0052bf80	List_InsertAfterNode	100.0	77
 matched/0052c090_Adept_Entity_vf14.cpp	e1dfa08243ff	0052c090	Adept::Entity::vf14	100.0	154
+matched/0052c1f0_Adept_Entity_vf21.cpp	2e48b4d55edb	0052c1f0	Adept::Entity::vf21	100.0	163
 matched/0052c410_std_bad_alloc_ctor_dtor.cpp	37f38b3b0f08	0052c410	std::bad_alloc::ctor_dtor	100.0	250
 matched/0052c520_Global_ReleaseObj_01279640.cpp	be37683d7c77	0052c520	Global_ReleaseObj_01279640	100.0	29
 matched/0052c830_std_length_error_ctor_dtor.cpp	f85bd0fd04b0	0052c830	std::length_error::ctor_dtor	100.0	95
@@ -4336,6 +4340,7 @@ matched/00536d20_DirectX_Rasterizer_vf48.cpp	a1ddfce3e7b0	00536d20	DirectX::Rast
 matched/00536d40 DirectX_Rasterizer_vf4A 0x127973c 75 vf4A_.cpp	440d0ab5f974	00536d40	?	0.0	0
 matched/00536d40_DirectX_Rasterizer_vf4A.cpp	6e37fa247cd8	00536d40	DirectX::Rasterizer::vf4A	100.0	37
 matched/00536d70_DirectX_Rasterizer_vf4B.cpp	99122d0f3de9	00536d70	DirectX::Rasterizer::vf4B	100.0	28
+matched/00536ec0_DirectX_Rasterizer_vf4E.cpp	346a1577b191	00536ec0	DirectX::Rasterizer::vf4E	100.0	163
 matched/00536fd0_DirectX_EffectIncludeManager_vf01.cpp	d9d19e26da3a	00536fd0	DirectX::EffectIncludeManager::vf01	100.0	29
 matched/005373c0_DirectX_Rasterizer_vf49.cpp	f59a785d6104	005373c0	DirectX::Rasterizer::vf49	25.8	31
 matched/00537520_Map_IterAdvance.cpp	f15170a85946	00537520	Map_IterAdvance	100.0	83

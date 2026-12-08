@@ -1,0 +1,3 @@
+004ec980	100.0	27	1	/O2 /Gy /EHsc /arch:SSE2 /MD	std::list<Handle> count valid / erase stale; template 004ec7f0
+0052c1f0	100.0	24	1	/O2 /Gy /EHsc /arch:SSE2 /MD	list<Handle>::push_back via forceinline by-value wrapper + handle resolve + vcall
+00536ec0	100.0	181	13	default	D3DXCreateEffect wrapper: FPStateSaver local (EH state, dtor 531ed0), plain errors ptr + Release; flags |= 0x100 on the PARAM fixed reg order

@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-07 21:51 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-07 21:52 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 14,786 | 25,919 | `███████████░░░░░░░░░` 57.05% |
-| **Code bytes** | 1,099,685 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 19.33% |
+| **Functions** | 14,792 | 25,919 | `███████████░░░░░░░░░` 57.07% |
+| **Code bytes** | 1,100,663 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 19.35% |
 | Close (90-99.9%) | 77 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **341 functions/hour** (at this pace the remaining 11,133 would take ~1 days).
+Recent pace: **341 functions/hour** (at this pace the remaining 11,127 would take ~1 days).
 
 ## By function size
 
@@ -21,7 +21,7 @@ Recent pace: **341 functions/hour** (at this pace the remaining 11,133 would tak
 | 0-15 | 2,424 | 2,494 | `███████████████` 97.2% |
 | 16-63 | 7,403 | 8,816 | `█████████████░░` 84.0% |
 | 64-127 | 2,166 | 5,335 | `██████░░░░░░░░░` 40.6% |
-| 128-511 | 2,679 | 6,926 | `██████░░░░░░░░░` 38.7% |
+| 128-511 | 2,685 | 6,926 | `██████░░░░░░░░░` 38.8% |
 | 512-2047 | 114 | 2,041 | `█░░░░░░░░░░░░░░` 5.6% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -29,8 +29,8 @@ Recent pace: **341 functions/hour** (at this pace the remaining 11,133 would tak
 
 | area | done | total | |
 |---|---:|---:|---|
-| `Obj` | 924 | 1,596 | `█████████░░░░░░` 57.9% |
-| `std::bad_alloc` | 963 | 1,381 | `██████████░░░░░` 69.7% |
+| `Obj` | 925 | 1,596 | `█████████░░░░░░` 58.0% |
+| `std::bad_alloc` | 964 | 1,381 | `██████████░░░░░` 69.8% |
 | `Wrap` | 860 | 983 | `█████████████░░` 87.5% |
 | `unnamed (FUN_...)` | 452 | 954 | `███████░░░░░░░░` 47.4% |
 | `Class` | 379 | 646 | `█████████░░░░░░` 58.7% |
@@ -59,12 +59,17 @@ Recent pace: **341 functions/hour** (at this pace the remaining 11,133 would tak
 
 | who | claimed batches |
 |---|---|
-| briank9 | 579: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
+| briank9 | 581: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [00536ec0](../matched/00536ec0_DirectX_Rasterizer_vf4E.cpp) | `DirectX::Rasterizer::vf4E` | 163 |
+| [00434f80](../matched/00434f80_CSettings_Video_vf0A.cpp) | `CSettings_Video::vf0A` | 163 |
+| [005cd9b0](../matched/005cd9b0_World_LoadAiBrain.cpp) | `World_LoadAiBrain` | 162 |
+| [005b4040](../matched/005b4040_Sort_InsertionWithPredicate.cpp) | `Sort_InsertionWithPredicate` | 162 |
+| [005b06d0](../matched/005b06d0_Class_RefreshEntryList.cpp) | `Class_RefreshEntryList` | 162 |
 | [0063efa0](../matched/0063efa0_Netlib_Moniker_ctor_dtor.cpp) | `Netlib::Moniker::ctor_dtor` | 163 |
 | [005f8bc0](../matched/005f8bc0_gaia_AIBlackboard_vf02.cpp) | `gaia::AIBlackboard::vf02` | 163 |
 | [005b6890](../matched/005b6890_List_RebuildFromIterator.cpp) | `List_RebuildFromIterator` | 163 |
@@ -75,8 +80,3 @@ Recent pace: **341 functions/hour** (at this pace the remaining 11,133 would tak
 | [00ba51ad](../matched/00ba51ad_Init_ConfigureLayer.cpp) | `Init_ConfigureLayer` | 162 |
 | [00ad42f0](../matched/00ad42f0_Pool_InitHeaderAndFree.cpp) | `Pool_InitHeaderAndFree` | 162 |
 | [008e25d0](../matched/008e25d0_Timer_DecayEntries.cpp) | `Timer_DecayEntries` | 162 |
-| [008acb00](../matched/008acb00_sr_ReplyControl_ctor_dtor.cpp) | `sr::ReplyControl::ctor_dtor` | 162 |
-| [00594870](../matched/00594870_Cmp_PhysicsSweepFromEvents.cpp) | `Cmp_PhysicsSweepFromEvents` | 162 |
-| [00586510](../matched/00586510_Obj_InitFromString.cpp) | `Obj_InitFromString` | 162 |
-| [00584f10](../matched/00584f10_Generic_TriggeredThread_ctor_dtor.cpp) | `Generic::TriggeredThread::ctor_dtor` | 162 |
-| [0048c380](../matched/0048c380_Ptr_ReleasePair.cpp) | `Ptr_ReleasePair` | 162 |

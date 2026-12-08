@@ -1,4 +1,4 @@
-// STATUS: 63.8% register choice / CSE detail left; structure and calls match
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -33,7 +33,7 @@ struct Pair { int a; int b; };
 struct Arr { int x; Pair* p; };
 struct Tbl { int f0; Arr a4; int fc; int f10; Arr a14; };
 extern Tbl* g_tbl;
-inline bool IsZero(int h) { return Wrap_ReadOutViaHandleC(h, 0) == 0; }
+inline bool IsZero(const int& h) { return Wrap_ReadOutViaHandleC(h, 0) == 0; }
 struct Base { int f427990(int id, int* b, int* h); void Obj_SetIndexedName(int id); };
 struct CSettings_Video : Base { char pad[0x58]; int f58; int f5c; char pad60[0x74 - 0x60]; int f74; int f78;
     void f434dc0(int a, int b, bool c); int vf0A(int id, int* b, int* h); };
@@ -45,7 +45,8 @@ int CSettings_Video::vf0A(int id, int* b, int* h) {
     }
     if (id == f5c) f434dc0(f74, f78, *b == 0);
     if (id == f58) {
-        Arr* a = IsZero(f5c) ? &g_tbl->a4 : &g_tbl->a14;
+        bool z = IsZero(f5c); const bool& rz = z;
+        Arr* a = rz ? &g_tbl->a4 : &g_tbl->a14;
         int i = *b;
         f74 = a->p[i].a;
         f78 = a->p[i].b;
