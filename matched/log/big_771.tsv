@@ -1,0 +1,3 @@
+006932a0	100.0	0	0	-	already MATCH in repo
+006b1a30	100.0	41	2	-	base Write + chained stream writes; count loop as pointer walk with unsigned local
+006e0da0	100.0	195	14	-	body r = Range(DefVec(),DefVec()) with ref-returning static getter, Range ctor body hi=h;lo=l; extern float g_one for the init value

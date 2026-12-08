@@ -1,0 +1,3 @@
+00738160	100.0	38	1	-	Array<Pair> forceinline operator= with self-check, thiscall node update
+0076df50	100.0	63	1	-	virtual dtor, members read from EH unwind map (Buf/vector-like/out-of-line M60), Mem_FreeOrRelease throw()
+007d13a0	100.0	50	2	-	align(16) Vec4 local reused for both calls; float-literal math (0.2f) evaluated in double
