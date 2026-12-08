@@ -1,0 +1,3 @@
+005801f0	100.0	60	1	-	struct dtor with 6 WS members
+005a6470	100.0	180	2	-	CacheIter loop + volatile handle resolve
+005d86b0	100.0	150	1	-	ctor: zero fields/globals, new PathObjs (class new throws bad_alloc, ctor throw(), non-usual delete)

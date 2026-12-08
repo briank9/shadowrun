@@ -1,0 +1,3 @@
+0088e080	85.3	300	4	default	LTCG-only lock-release lea vs add (g_Game+0x130); rest matches (vcall via fn-ptr in forceinline helper)
+008cd3e0	100.0	240	4	default	dtor: handle-loop Release (mid read order) + game Array Resize(0) inline + member dtor
+00a99b10	100.0	70	1	/O2 /Gy /EHsc	copied from sister 00a99ce0 (hkClassMemberAccessor versioning helper, transforms)

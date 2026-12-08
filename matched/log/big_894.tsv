@@ -1,0 +1,3 @@
+00a99ce0	100.0	38	1	/O2 /Gy /EHsc	Havok versioning helper, sister of 00a99ee0
+00aaea00	100.0	43	2	-	Havok hkpShapePhantom::setShape (queue op if locked, lock/swap shape/unlock)
+00ac70a0	100.0	133	5	-	real size 588 incl. jump table (TSV 224); Havok MT simulation job loop
