@@ -1,0 +1,3 @@
+00842350	100.0	66	4	-	Str member 0x586510 + zeroing member struct at +0x78 fixes store order
+0094cd70	100.0	27	1	-	copy of 0094cfa0 template with four Ser members
+00a9f620	95.3	274	21	-	real size 341 (TSV 304); hkVersionUtil-style copyObject; only scratch-register rotation (eax/ecx vs ecx/edx) left
