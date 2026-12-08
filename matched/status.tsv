@@ -6972,6 +6972,7 @@ matched/00646db0_NetAddr_Create.cpp	580d7822789d	00646db0	NetAddr_Create	100.0	9
 matched/00647050_List_CallEachVtbl18.cpp	7cdcbad26e94	00647050	List_CallEachVtbl18	100.0	35
 matched/00648de0_Slot_GetIfReady.cpp	8a00c096a82d	00648de0	Slot_GetIfReady	100.0	87
 matched/00649190_Timer_ElapsedSinceStamp.cpp	0fa552b4d4e1	00649190	Timer_ElapsedSinceStamp	100.0	38
+matched/0064a020_Slots_PurgeExpiredCount.cpp	d4517b6462f7	0064a020	Slots_PurgeExpiredCount	88.5	157
 matched/0064cba0_Net_StartBandwidthTest.cpp	922f18bcf6b7	0064cba0	Net_StartBandwidthTest	28.1	461
 matched/0064d0a0_Netlib_SetVoiceDestinationsMessage_vf02_dup.cpp	49610cedd8f0	0064d0a0	Netlib::SetVoiceDestinationsMessage::vf02_dup	100.0	19
 matched/0064d0c0_Netlib_SetVoiceDestinationsMessage_vf02_dup.cpp	bc273b10d4af	0064d0c0	Netlib::SetVoiceDestinationsMessage::vf02_dup	100.0	19
@@ -7087,6 +7088,7 @@ matched/00659510_Conn_KeepAliveIfFlagged.cpp	d7a70bc73a95	00659510	Conn_KeepAliv
 matched/00659530_Obj_SetFlag1B1.cpp	f8cf2e160000	00659530	Obj_SetFlag1B1	100.0	13
 matched/00659540_Obj_GetFlagB16.cpp	17fe5f40f12c	00659540	Obj_GetFlagB16	100.0	7
 matched/00659a20_Obj_SetMaskAndPopCount.cpp	5a371fe8f09b	00659a20	Obj_SetMaskAndPopCount	100.0	34
+matched/00659c90_Table_Init8Links.cpp	4c373542aa39	00659c90	Table_Init8Links	100.0	159
 matched/0065a360_List_FindMatchingPeer.cpp	2a4e9840c844	0065a360	List_FindMatchingPeer	100.0	142
 matched/0065a4e0_Netlib_CreateNetworkAddress.cpp	047ff5dcaa71	0065a4e0	Netlib_CreateNetworkAddress	88.0	125
 matched/0065a560_NetAddr_CtorDtor.cpp	513afa13e8b5	0065a560	NetAddr_CtorDtor	100.0	103
@@ -7582,6 +7584,7 @@ matched/00689280_Class_CloseHandleAndCleanup.cpp	8ec30ce173cc	00689280	Class_Clo
 matched/00689350_PCNetwork_GameUserCreateRequestMessage_vf02.cpp	47f4710e2bd0	00689350	PCNetwork::GameUserCreateRequestMessage::vf02	100.0	48
 matched/00689380_Obj_FreeAndClearThree4.cpp	f6441f047913	00689380	Obj_FreeAndClearThree4	100.0	46
 matched/006893b0_Tree_CopyAssign.cpp	1918a65e9ecd	006893b0	Tree_CopyAssign	100.0	117
+matched/00689430_Tree_CopyNodesRecursive.cpp	703d01b72325	00689430	Tree_CopyNodesRecursive	100.0	178
 matched/006896d0_Wrap_Forward3ArgsToHelper.cpp	9ccf2ddb41e2	006896d0	Wrap_Forward3ArgsToHelper	100.0	43
 matched/00689710_Wrap_CopyBackwardRecords58.cpp	e1a1a24c5015	00689710	Wrap_CopyBackwardRecords58	100.0	43
 matched/00689740_w_memmove_s.cpp	9d5b290ed9cd	00689740	w_memmove_s	100.0	49
