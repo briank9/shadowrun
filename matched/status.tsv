@@ -3262,6 +3262,7 @@ matched/004df930_std_length_error_ctor_dtor.cpp	cb20eab0d52a	004df930	std::lengt
 matched/004dfb20_std_bad_alloc_ctor_dtor.cpp	e32f88addd10	004dfb20	std::bad_alloc::ctor_dtor	100.0	134
 matched/004dfbb0_Tree_DestroyRecursive.cpp	4b9e04cfb36d	004dfbb0	Tree_DestroyRecursive	100.0	100
 matched/004dfc20_Wrap_CopyItems32.cpp	7bd08a19026a	004dfc20	?	0.0	0
+matched/004dfc50_Audio_UnregisterGameObjectLocked.cpp	0a723e8992aa	004dfc50	Audio_UnregisterGameObjectLocked	100.0	175
 matched/004dfd00_Audio_RegisterGameObjId.cpp	ec501442c6e4	004dfd00	Audio_RegisterGameObjId	100.0	135
 matched/004dfd90_Vector_FreeAndClear3.cpp	1e66df66f852	004dfd90	Vector_FreeAndClear3	100.0	46
 matched/004dfdc0_std_out_of_range_ctor_dtor.cpp	3ea1a73d31aa	004dfdc0	std::out_of_range::ctor_dtor	100.0	724
@@ -4060,6 +4061,7 @@ matched/00520410_Adept_AI_MapProperties_ctor_dtor.cpp	88b942561661	00520410	Adep
 matched/00520780_std_bad_alloc_ctor_dtor.cpp	cae18f648d71	00520780	std::bad_alloc::ctor_dtor	100.0	253
 matched/00520890_Shutdown_ReleaseDat012793e8.cpp	a8b45ac63966	00520890	Shutdown_ReleaseDat012793e8	100.0	29
 matched/00520900_Class_FreeMember0x0.cpp	bd9190fb9a27	00520900	Class_FreeMember0x0	100.0	20
+matched/00520b50_Adept_AI_RoomPop_ctor_dtor.cpp	08c15aaee436	00520b50	Adept::AI_RoomPop::ctor_dtor	100.0	175
 matched/00520c40_std_bad_alloc_ctor_dtor.cpp	b910dad76567	00520c40	std::bad_alloc::ctor_dtor	100.0	253
 matched/00520d40_Adept_AI_RoomPop_vf00.cpp	4fa3896492d6	00520d40	Adept::AI_RoomPop::vf00	100.0	33
 matched/00520d70_Global_ReleaseObj012793EC.cpp	6cd76a4b6b2b	00520d70	Global_ReleaseObj012793EC	100.0	29
@@ -4694,6 +4696,7 @@ matched/00562ba0_Tree_DestroySubtree.cpp	9c1bdd223367	00562ba0	Tree_DestroySubtr
 matched/00562be0_Tree_AdvanceToSentinel.cpp	6a1e20c211b2	00562be0	Tree_AdvanceToSentinel	100.0	28
 matched/00562c30_TreeIter_Decrement.cpp	ec3012ea261b	00562c30	TreeIter_Decrement	100.0	83
 matched/00562db0_Table_GetIdAndFlag.cpp	6c80a7413646	00562db0	Table_GetIdAndFlag	100.0	41
+matched/00563000_Render_SubmitWithFpState.cpp	6cddda61ac1b	00563000	Render_SubmitWithFpState	100.0	175
 matched/005636c0_Tree_IteratorIncrement_005636c0.cpp	9a032eee7f0d	005636c0	Tree_IteratorIncrement_005636c0	100.0	75
 matched/00563710_List_ClearAndReset_00563710.cpp	cea2e5cb7446	00563710	List_ClearAndReset_00563710	100.0	43
 matched/00563740_List_RelinkNode.cpp	9e489551ee8a	00563740	List_RelinkNode	100.0	78
@@ -6046,6 +6049,7 @@ matched/005cd3b0_Class_CopyStampIfDirty.cpp	039e29e799a7	005cd3b0	Class_CopyStam
 matched/005cd9b0_World_LoadAiBrain.cpp	246eab1bfb68	005cd9b0	World_LoadAiBrain	100.0	162
 matched/005cdf60_gaia_OrderFormAI_vf05.cpp	bd9a09aa7b69	005cdf60	gaia::OrderFormAI::vf05	100.0	3
 matched/005ce1d0_gaia_OrderFormAI_vf00.cpp	b257d43988c6	005ce1d0	gaia::OrderFormAI::vf00	100.0	33
+matched/005ce3d0_Query_TryFirstEntry.cpp	03c3e83fa926	005ce3d0	Query_TryFirstEntry	100.0	175
 matched/005ce4d0_Obj_DecCounter0x4B4.cpp	13e87fdddbe4	005ce4d0	Obj_DecCounter0x4B4	100.0	14
 matched/005ce580_Ring_AdvanceIndex15.cpp	a13be886bd44	005ce580	Ring_AdvanceIndex15	100.0	29
 matched/005ce650_gaia_Threat_vf04.cpp	0f7fe8b198fe	005ce650	gaia::Threat::vf04	100.0	3
@@ -6796,6 +6800,7 @@ matched/00635ca0_Netlib_UserIdentifier_ctor_dtor.cpp	7c3f0146e778	00635ca0	Netli
 matched/00635d30_Session_ResetOrCreate.cpp	76fbf84f57d0	00635d30	Session_ResetOrCreate	100.0	159
 matched/00635dd0_Netlib_ResetConnectionState.cpp	42c6bd7e8729	00635dd0	Netlib_ResetConnectionState	100.0	156
 matched/00636150_List_RemoveNodeFree.cpp	bf5b4fd605aa	00636150	List_RemoveNodeFree	100.0	73
+matched/006361a0_Handles_CloseAll.cpp	ac20b3bb7e4c	006361a0	Handles_CloseAll	100.0	175
 matched/00636470_Pool_ClearEntries.cpp	70472d1b25ee	00636470	Pool_ClearEntries	100.0	154
 matched/00636760_Session_Shutdown.cpp	c4f577bbd499	00636760	Session_Shutdown	100.0	147
 matched/00636b40_Table_InitStride0x4C8.cpp	8d6db8a2d393	00636b40	Table_InitStride0x4C8	22.9	48
@@ -6923,6 +6928,7 @@ matched/0063eee0_Netlib_DyconetMessengerMessage_vf04.cpp	32dc73285a38	0063eee0	N
 matched/0063efa0_Netlib_Moniker_ctor_dtor.cpp	63304f13a4fc	0063efa0	Netlib::Moniker::ctor_dtor	100.0	163
 matched/0063f0a0_Netlib_DyconetLeaveRequestMessage_vf04.cpp	9a98a63e77e4	0063f0a0	Netlib::DyconetLeaveRequestMessage::vf04	100.0	130
 matched/0063f150_Netlib_DyconetLeaveRequestMessage_vf03.cpp	f92760881f19	0063f150	Netlib::DyconetLeaveRequestMessage::vf03	100.0	25
+matched/0063f170_Netlib_Moniker_ctor_dtor.cpp	9518bfe63847	0063f170	Netlib::Moniker::ctor_dtor	100.0	175
 matched/0063f250_Netlib_DyconetBootMessage_vf04.cpp	7c1d5fca627b	0063f250	Netlib::DyconetBootMessage::vf04	100.0	163
 matched/0063f320_Netlib_DyconetBootMessage_vf03.cpp	42ade12bd06c	0063f320	Netlib::DyconetBootMessage::vf03	100.0	25
 matched/0063f340_Netlib_Moniker_ctor_dtor.cpp	9f5a9b09fdd5	0063f340	Netlib::Moniker::ctor_dtor	100.0	156

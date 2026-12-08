@@ -1,0 +1,3 @@
+004dfc50	100.0	156	9	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL map find/erase + lock guard holding iterator; hand-written iterator left erase temp out of the dead param slot
+00520b50	100.0	46	4	default	virtual dtor, PtrArray member (inline Clear + dtor via inline operator delete[]), Mem_FreeOrRelease throw()
+00563000	100.0	27	1	default	cdecl 13 args, vcall slot 4

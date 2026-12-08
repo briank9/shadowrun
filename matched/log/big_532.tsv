@@ -1,0 +1,3 @@
+005ce3d0	100.0	27	1	default	local handle Pool (inline ctor: Buynode head, size 0, nextFree -1; out-of-line dtor)
+006361a0	100.0	29	1	default	empty non-virtual dtor; 7 members with dtors from the EH unwind map
+0063f170	100.0	36	1	default	copy of sister 0063f340 (DyconetRequestBootMessage) + out-of-line 0xb8 member copy at +0xc8
