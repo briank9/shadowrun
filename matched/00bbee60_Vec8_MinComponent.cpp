@@ -1,0 +1,26 @@
+// STATUS: MATCH
+struct Vec3 { float x, y, z; };
+struct Mat;
+struct Box;
+void __cdecl Box_TransformCorners(const Box* box, const Mat* m, Vec3* out);
+
+struct Box {
+    float MinZ(const Mat* m) const;
+};
+
+// FUNCTION: 00bbee60
+float Box::MinZ(const Mat* m) const
+{
+    Vec3 c[8];
+    Box_TransformCorners(this, m, c);
+    float r = 3.402823466e+38F;
+    if (c[0].z < r) r = c[0].z;
+    if (c[1].z < r) r = c[1].z;
+    if (c[2].z < r) r = c[2].z;
+    if (c[3].z < r) r = c[3].z;
+    if (c[4].z < r) r = c[4].z;
+    if (c[5].z < r) r = c[5].z;
+    if (c[6].z < r) r = c[6].z;
+    if (c[7].z < r) r = c[7].z;
+    return r;
+}

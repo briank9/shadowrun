@@ -1,0 +1,3 @@
+00470b00	100.0	14	3	/O2 /Gy /EHsc /arch:SSE2 /MD	map<K,V>[key]=v with V::operator= out of line, memberwise GUID copy
+004e2820	100.0	6	2	-	Wwise callback (7-arg AkCallbackFunc), ScopedLock + map insert
+005369d0	100.0	55	2	-	StaticIB load from stream (class op new + bad_alloc); if/else single return fixed ebx/edi swap
