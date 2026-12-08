@@ -1,0 +1,3 @@
+00a53710	36.4	346	42	/O2 /Gy	hkVector4Util::transformPoints x87; real size 321 (TSV 309); do-while+hkTransform copy right, x87 enregisters translation not c0.y/z
+00b77627	100.0	45	2	/O1 /Gy	XUIElementPropDef static array; entry with omitted trailing fields -> rep stosd
+00489b50	97.7	488	49	-	lazy LogSlot (static, EH state) + inline Emit(q,it,o); only mov ebp,ecx vs lea order differs

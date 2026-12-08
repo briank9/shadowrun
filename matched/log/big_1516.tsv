@@ -1,0 +1,3 @@
+0048cac0	100.0	120	2	/O2 /Gy /EHsc /arch:SSE2 /MD	WSPair vector Reserve, copy of 0048c170
+004ba020	57.5	900	16	-	only this/nd callee-saved reg swap (edi/ebp), rest identical; Vec SetCount1 + Make helper
+00519bd0	100.0	150	1	-	handle-table pre-order Resolve loop + guarded vcall, sister of 00519b20

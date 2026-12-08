@@ -1,0 +1,3 @@
+00949900	100.0	44	4	-	sister of 00949a40; volatile bool copied to local for cmp al,bl
+00a709c0	100.0	107	9	/O2 /Gy	x87 hkVector4; distanceToSquared3 inline helper fixed fld order
+00a9adb0	100.0	87	4	/O2 /Gy	static register-ABI (esi=accessor, edi=pivotB); caller needs align(16) frame so ebx is not used for params
