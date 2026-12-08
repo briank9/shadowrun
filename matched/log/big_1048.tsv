@@ -1,0 +1,3 @@
+0089ea00	100.0	0	0	default /MD	already matched
+0094bc80	100.0	20	2	default	sister of 0094bd80 vf03 (encode, Ser after log)
+00c19c40	0.0	34	0	-	not attempted: real size 6975 (TSV 245); x87 (no SSE2) Havok-style solver schema interpreter, 27-case jump table, fxch-scheduled float kernels, 0x3b4 align16 frame - not feasible by hand

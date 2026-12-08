@@ -1,0 +1,3 @@
+00c21be0	100.0	200	27	/O2 /Gy	Havok hkMatrix6 mul (free fn); x87 fadd operand order fixed by add4 via local float* p/q
+00427e90	100.0	45	2	default	XUI list msg handler; while (hr == 0 && child) loop gives the top-tested loop
+00497fc0	100.0	216	32	default	switch cases in layout order (c000,8000,0); volatile flags; named locals (info, base ptr, name) fix scheduling/regs

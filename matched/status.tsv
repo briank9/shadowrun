@@ -808,6 +808,7 @@ matched/00427df0_CSRBaseButton_vf03_dup.cpp	024477d71757	00427df0	CSRBaseButton:
 matched/00427e10_CSRBaseButton_vf03.cpp	09ebfa757fb8	00427e10	CSRBaseButton::vf03	100.0	30
 matched/00427e30_XuiControl_Create.cpp	3672a8748b83	00427e30	XuiControl_Create	100.0	57
 matched/00427e70_Xui_QueryControlIntFlagOut.cpp	03b8b15eb6dd	00427e70	Xui_QueryControlIntFlagOut	100.0	31
+matched/00427e90_XuiList_RefreshItems.cpp	072d7fb2642f	00427e90	XuiList_RefreshItems	100.0	243
 matched/00427f90_ListItem_UpdateFocusState.cpp	df153b8ac2ac	00427f90	ListItem_UpdateFocusState	100.0	162
 matched/00428160_Ctor_InitValueAndFlag.cpp	adb16026cc6e	00428160	Ctor_InitValueAndFlag	100.0	52
 matched/00428470_CSRMainMenu_vf07.cpp	e4db5b1fa083	00428470	CSRMainMenu::vf07	100.0	156
@@ -2538,6 +2539,7 @@ matched/00497bd0_PreloadCommand_vf01.cpp	4720f2ba8e80	00497bd0	PreloadCommand::v
 matched/00497c10_w_CloseHandle.cpp	36c366048474	00497c10	w_CloseHandle	100.0	22
 matched/00497f00_std_bad_alloc_ctor_dtor.cpp	8774baf778da	00497f00	std::bad_alloc::ctor_dtor	100.0	129
 matched/00497f90_PreloadCommand_vf00.cpp	f498ed0088eb	00497f90	PreloadCommand::vf00	100.0	45
+matched/00497fc0_Heap_SetBlockState.cpp	7ce9f56c0603	00497fc0	Heap_SetBlockState	100.0	243
 matched/00498120_Heap_DecommitRange.cpp	eb29336f0fc4	00498120	Heap_DecommitRange	93.0	228
 matched/004984e0_Bucket_RemoveItem.cpp	3197236144e8	004984e0	Bucket_RemoveItem	100.0	153
 matched/00498590_Obj_FreeMemberPtrNonNull.cpp	dfc37697c35b	00498590	Obj_FreeMemberPtrNonNull	100.0	20
@@ -4385,6 +4387,7 @@ matched/0051d9e0_Adept_GameTypeRounds_vf2A.cpp	f4170050e39c	0051d9e0	Adept::Game
 matched/0051da40_Obj_CallVirtual1C8.cpp	fbe5b144eb14	0051da40	Obj_CallVirtual1C8	100.0	15
 matched/0051da50_Obj_GetVirtualDelta.cpp	36a4ef211408	0051da50	Obj_GetVirtualDelta	100.0	21
 matched/0051da70_Timer_ElapsedSinceMark.cpp	4c3c7e7463b8	0051da70	Timer_ElapsedSinceMark	100.0	21
+matched/0051da90_Adept_GameTypeRounds_vf4C.cpp	dfefee0f667b	0051da90	Adept::GameTypeRounds::vf4C	100.0	280
 matched/0051dbb0_Adept_GameTypeRounds_vf4D.cpp	da08e25213c2	0051dbb0	Adept::GameTypeRounds::vf4D	100.0	1
 matched/0051dbc0_Adept_GameTypeRounds_vf52.cpp	c2e8277aff2b	0051dbc0	Adept::GameTypeRounds::vf52	100.0	1
 matched/0051dbd0_Adept_GameTypeRounds_vf55.cpp	20bbc1a1dd26	0051dbd0	Adept::GameTypeRounds::vf55	100.0	34
@@ -6957,6 +6960,7 @@ matched/005f6080_gaia_AIStimulus_vf14.cpp	03c089aa39bd	005f6080	gaia::AIStimulus
 matched/005f60a0_gaia_AIStimulus_vf18.cpp	90aec06f8b1e	005f60a0	gaia::AIStimulus::vf18	100.0	39
 matched/005f60d0_gaia_AIStimulus_vf19.cpp	81f52620b8b0	005f60d0	gaia::AIStimulus::vf19	100.0	61
 matched/005f6110_gaia_AIStimulus_vf1A.cpp	885cc3ef6292	005f6110	gaia::AIStimulus::vf1A	100.0	61
+matched/005f63d0_gaia_AIStimulus_vf02.cpp	16ca74db5bca	005f63d0	gaia::AIStimulus::vf02	100.0	245
 matched/005f64d0_gaia_AIStimulus_vf0C.cpp	7ba811f7f4a5	005f64d0	gaia::AIStimulus::vf0C	100.0	10
 matched/005f64e0_gaia_AIStimulus_vf0D.cpp	28ec386dffc2	005f64e0	gaia::AIStimulus::vf0D	100.0	32
 matched/005f6500_gaia_AIStimulus_vf03.cpp	45980a467c61	005f6500	gaia::AIStimulus::vf03	100.0	48
@@ -7321,6 +7325,7 @@ matched/00620610_std_bad_alloc_ctor_dtor.cpp	c1fe9dd7cbf5	00620610	std::bad_allo
 matched/00620710_Obj_ReleaseThreeBuffers.cpp	b62b59b26a79	00620710	Obj_ReleaseThreeBuffers	100.0	209
 matched/00622290_w_TlsGetValue.cpp	16eb1387262a	00622290	w_TlsGetValue	100.0	35
 matched/00622310_w_TlsGetValue.cpp	ecf52e6dc7bf	00622310	w_TlsGetValue	100.0	35
+matched/006223f0_Obj_InitArraysFromHeader.cpp	2b3112155365	006223f0	Obj_InitArraysFromHeader	100.0	245
 matched/006224f0_Class_DeletingDtorE.cpp	652cb69129b0	006224f0	Class_DeletingDtorE	100.0	33
 matched/00625e90_TlsArena_Alloc.cpp	44b96de65a5a	00625e90	TlsArena_Alloc	100.0	151
 matched/00625f30_Tls_FreeBlockAndNotify.cpp	918ed0a7322b	00625f30	Tls_FreeBlockAndNotify	100.0	155
@@ -7560,6 +7565,7 @@ matched/0063acd0_Session_FetchAndRegisterLocked.cpp	fb5c75066602	0063acd0	Sessio
 matched/0063ad80_Netlib_NetworkAddress_vf00.cpp	b56c16518bfd	0063ad80	Netlib::NetworkAddress::vf00	100.0	134
 matched/0063ae30_Obj_IsActiveState.cpp	930708c0cb89	0063ae30	Obj_IsActiveState	100.0	39
 matched/0063ae60_Init_ClearFieldRanges.cpp	7c727371bb97	0063ae60	Init_ClearFieldRanges	100.0	169
+matched/0063b020_Netlib_NetworkTrunkPortAddress_ToString.cpp	2621ce4c1b16	0063b020	Netlib::NetworkTrunkPortAddress::ToString	100.0	245
 matched/0063b270_Wrap_FlagClearByte_A.cpp	9e3f10b2cf34	0063b270	Wrap_FlagClearByte_A	100.0	15
 matched/0063b290_Wrap_FlagClearByte_B.cpp	3481d7a39ac7	0063b290	Wrap_FlagClearByte_B	100.0	15
 matched/0063b2b0_Obj_SetSlotValueDirty.cpp	90f0c88c4352	0063b2b0	Obj_SetSlotValueDirty	100.0	28
@@ -15320,6 +15326,7 @@ matched/00948960_sr_WeaponAmmoChange_ctor_dtor.cpp	e2c5a6c1333b	00948960	sr::Wea
 matched/00948a80_Vector_MoveAssign.cpp	8c9711f85c87	00948a80	Vector_MoveAssign	100.0	54
 matched/00949a40_sr_ObjectGroupIDChange_vf04.cpp	4738be96fce0	00949a40	sr::ObjectGroupIDChange::vf04	100.0	229
 matched/00949c50_Adept_PlayerIdentifier_ctor_dtor.cpp	e7350a8e2080	00949c50	Adept::PlayerIdentifier::ctor_dtor	100.0	140
+matched/0094bc80_sr_PlayerAbandonedChange_vf02.cpp	25d0839bd7ea	0094bc80	sr::PlayerAbandonedChange::vf02	100.0	245
 matched/0094bd80_sr_PlayerAbandonedChange_vf03.cpp	84957fa6348f	0094bd80	sr::PlayerAbandonedChange::vf03	100.0	242
 matched/0094c1a0_sr_PlayerRemovedChange_vf03.cpp	81eb87083f07	0094c1a0	sr::PlayerRemovedChange::vf03	100.0	232
 matched/0094cad0_sr_EntityAddedChange_ctor_dtor.cpp	3fc4093df73e	0094cad0	sr::EntityAddedChange::ctor_dtor	100.0	209
@@ -19063,6 +19070,7 @@ matched/00c1f0e0_Math_Dot12Floats.cpp	439bbfbf0192	00c1f0e0	Math_Dot12Floats	99.
 matched/00c213b0_w__time64.cpp	4ac724b5e33c	00c213b0	w__time64	100.0	12
 matched/00c213c0_Obj_NotifyIfFieldsSet.cpp	753392d75169	00c213c0	Obj_NotifyIfFieldsSet	100.0	29
 matched/00c21700_Wrap_ClearFourSlots_b41340.cpp	01ccb13074f2	00c21700	Wrap_ClearFourSlots_b41340	100.0	63
+matched/00c21be0_Mat_AccumulateBlockJacobian.cpp	e6c9fcc5bff6	00c21be0	Mat_AccumulateBlockJacobian	100.0	242
 matched/00c22680_AK_SoundEngine_CancelBankCallbackCookie_dup.cpp	8d6e5dfd5ef7	00c22680	AK::SoundEngine::CancelBankCallbackCookie_dup	100.0	15
 matched/00c22700_Mat_AccumulateBlock2x2.cpp	2547d58435a4	00c22700	Mat_AccumulateBlock2x2	100.0	241
 matched/00c22cbb_Stub_Empty_00c22cbb.cpp	7ced264fe2e3	00c22cbb	Stub_Empty_00c22cbb	100.0	1

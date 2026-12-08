@@ -1,0 +1,3 @@
+005f63d0	100.0	300	2	default	bool flag via if, unsigned short history shift
+006223f0	100.0	420	5	default	hkArray ctor+setSize x3; bools as member struct with ctor (plain bools let the header load hoist)
+0063b020	100.0	600	8	default	pack(2) struct w/ XNADDR at +0x8a; if(!IsValid()) inline {null; return;} gives null-first layout

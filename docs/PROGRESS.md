@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-08 07:06 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-08 07:08 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 16,771 | 25,918 | `█████████████░░░░░░░` 64.71% |
-| **Code bytes** | 1,426,453 | 5,695,086 | `█████░░░░░░░░░░░░░░░` 25.05% |
+| **Functions** | 16,779 | 25,918 | `█████████████░░░░░░░` 64.74% |
+| **Code bytes** | 1,428,407 | 5,695,086 | `█████░░░░░░░░░░░░░░░` 25.08% |
 | Close (90-99.9%) | 151 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **217 functions/hour** (at this pace the remaining 9,147 would take ~2 days).
+Recent pace: **217 functions/hour** (at this pace the remaining 9,139 would take ~2 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **217 functions/hour** (at this pace the remaining 9,147 would take
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,875 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,207 | 5,339 | `██████░░░░░░░░░` 41.3% |
-| 128-511 | 4,150 | 6,924 | `█████████░░░░░░` 59.9% |
+| 128-511 | 4,158 | 6,924 | `█████████░░░░░░` 60.1% |
 | 512-2047 | 116 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -36,7 +36,7 @@ Recent pace: **217 functions/hour** (at this pace the remaining 9,147 would take
 
 | area | done | total | |
 |---|---:|---:|---|
-| `Obj` | 1,067 | 1,596 | `██████████░░░░░` 66.9% |
+| `Obj` | 1,068 | 1,596 | `██████████░░░░░` 66.9% |
 | `std::bad_alloc` | 1,037 | 1,381 | `███████████░░░░` 75.1% |
 | `Wrap` | 873 | 983 | `█████████████░░` 88.8% |
 | `unnamed (FUN_...)` | 499 | 954 | `████████░░░░░░░` 52.3% |
@@ -66,25 +66,25 @@ Recent pace: **217 functions/hour** (at this pace the remaining 9,147 would take
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | - | 916 |
+| briank9 | - | 928 |
 | Bryman360 | 12: big_936, big_937, big_938, big_940, big_941, big_942, big_943, big_944, big_945, big_946, big_947, big_948 | 297 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
-| [00477f70](../matched/00477f70_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 245 |
-| [00545950](../matched/00545950_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 245 |
-| [00ba3f44](../matched/00ba3f44_Dx_ApplyVertexParamsAndBind.cpp) | `Dx_ApplyVertexParamsAndBind` | 243 |
-| [00b3f3d0](../matched/00b3f3d0_Math_Atan2Approx.cpp) | `Math_Atan2Approx` | 242 |
-| [00a64800](../matched/00a64800_Obj_InitFromParamBlock.cpp) | `Obj_InitFromParamBlock` | 242 |
-| [009854e0](../matched/009854e0_Net_FormatIpAddress.cpp) | `Net_FormatIpAddress` | 243 |
-| [0094bd80](../matched/0094bd80_sr_PlayerAbandonedChange_vf03.cpp) | `sr::PlayerAbandonedChange::vf03` | 242 |
-| [00940e80](../matched/00940e80_Table_FindFirstValidEntry.cpp) | `Table_FindFirstValidEntry` | 242 |
-| [00933e40](../matched/00933e40_sr_HUDBuy_vf0F.cpp) | `sr::HUDBuy::vf0F` | 243 |
-| [0085d760](../matched/0085d760_Player_UpdateRespawnPose.cpp) | `Player_UpdateRespawnPose` | 242 |
-| [00845600](../matched/00845600_sr_srPlatoon_vf81.cpp) | `sr::srPlatoon::vf81` | 242 |
-| [0067ea10](../matched/0067ea10_Net_SendMessageChecked.cpp) | `Net_SendMessageChecked` | 243 |
-| [005e7470](../matched/005e7470_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 243 |
-| [004f8020](../matched/004f8020_Adept_SectorMap_vf0E.cpp) | `Adept::SectorMap::vf0E` | 243 |
+| [0051da90](../matched/0051da90_Adept_GameTypeRounds_vf4C.cpp) | `Adept::GameTypeRounds::vf4C` | 246 |
+| [0094bc80](../matched/0094bc80_sr_PlayerAbandonedChange_vf02.cpp) | `sr::PlayerAbandonedChange::vf02` | 245 |
+| [00497fc0](../matched/00497fc0_Heap_SetBlockState.cpp) | `Heap_SetBlockState` | 243 |
+| [0063b020](../matched/0063b020_Netlib_NetworkTrunkPortAddress_ToString.cpp) | `Netlib::NetworkTrunkPortAddress::ToString` | 245 |
 | [00be16f0](../matched/00be16f0_Constraint_ComputeWeightedMassSum.cpp) | `Constraint_ComputeWeightedMassSum` | 244 |
+| [007ae210](../matched/007ae210_sr__Biped__vf2A.cpp) | `sr::Biped::vf2A` | 244 |
+| [006a3840](../matched/006a3840_Tree_InsertOrFindPair.cpp) | `Tree_InsertOrFindPair` | 244 |
+| [0067a440](../matched/0067a440_Audio_RenderAndUpdateVolume.cpp) | `Audio_RenderAndUpdateVolume` | 244 |
+| [00545950](../matched/00545950_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 245 |
+| [0048c170](../matched/0048c170_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 242 |
+| [00477f70](../matched/00477f70_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 245 |
+| [00470360](../matched/00470360_Tree_FindInsertPos.cpp) | `Tree_FindInsertPos` | 242 |
+| [006223f0](../matched/006223f0_Obj_InitArraysFromHeader.cpp) | `Obj_InitArraysFromHeader` | 245 |
+| [005f63d0](../matched/005f63d0_gaia_AIStimulus_vf02.cpp) | `gaia::AIStimulus::vf02` | 245 |
+| [00ba3f44](../matched/00ba3f44_Dx_ApplyVertexParamsAndBind.cpp) | `Dx_ApplyVertexParamsAndBind` | 243 |
