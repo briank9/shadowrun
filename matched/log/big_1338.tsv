@@ -1,0 +1,3 @@
+0071f3d0	100.0	120	2	-	real size 273 (TSV 270); copy of 0071e910 shape
+007bf8b0	100.0	400	5	-	members from EH unwind map; volatile byte_1f8 store places the state-4 store
+00836070	100.0	240	3	-	State_Hologram template; field_24=1 first hoists mov ecx,1
