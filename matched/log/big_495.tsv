@@ -1,0 +1,3 @@
+0073ee50	100.0	62	5	default	copy of 0073ef20 + queue switch; Enter/Push4/Leave in inline Post(q, void* p) by value (p lives in dead type arg slot)
+00752df0	100.0	35	2	default	group loop with GroupCount() vcall in the for condition; g->list.X() not a cached &list pointer
+007d41d0	100.0	43	2	default	handle Resolve (mid order) + inline int Elapsed() helper (stdcall query or xor form), float(o->base - Elapsed())

@@ -5120,6 +5120,8 @@ matched/0058dd70_Obj_FreeAndClearThree.cpp	12df0fe745c8	0058dd70	Obj_FreeAndClea
 matched/0058dde0_Record12_CopyForward.cpp	99776af3d9df	0058dde0	Record12_CopyForward	6.1	66
 matched/0058de80_Mem_CopyBackwardDwords_0058de80.cpp	c53133b958d7	0058de80	Mem_CopyBackwardDwords_0058de80	100.0	34
 matched/0058deb0_Copy_Dword3Range.cpp	3b9e6f77fa6f	0058deb0	Copy_Dword3Range	100.0	42
+matched/0058e550_gaia_gaiaMission_vf18.cpp	be5f0cb2e178	0058e550	gaia::gaiaMission::vf18	100.0	170
+matched/0058e600_gaia_gaiaMission_vf19.cpp	023193888b53	0058e600	gaia::gaiaMission::vf19	100.0	170
 matched/0058e7f0_Class_FreeBufferReset.cpp	d7f1f2860c9a	0058e7f0	Class_FreeBufferReset	100.0	46
 matched/0058e830_Class_ReleaseBufferAt0x4.cpp	dc26656b6d7d	0058e830	Class_ReleaseBufferAt0x4	100.0	46
 matched/0058e8a0_Vector_FreeAndClear.cpp	10fb7f56e108	0058e8a0	Vector_FreeAndClear	100.0	46
@@ -9039,6 +9041,7 @@ matched/0073e970_AK_SoundEngine_RenderAudio_dup.cpp	7bc00b87b388	0073e970	AK::So
 matched/0073e980_w_InitializeCriticalSection.cpp	1b5756c5357e	0073e980	w_InitializeCriticalSection	100.0	28
 matched/0073eb30_Locked_ChunkArrayPush4.cpp	263a6e65499b	0073eb30	Locked_ChunkArrayPush4	100.0	34
 matched/0073edc0_std_bad_alloc_ctor_dtor.cpp	a057e3d006bd	0073edc0	std::bad_alloc::ctor_dtor	100.0	137
+matched/0073ee50_std_bad_alloc_ctor_dtor.cpp	fb187e7494bc	0073ee50	std::bad_alloc::ctor_dtor	100.0	196
 matched/0073ef20_std_bad_alloc_ctor_dtor.cpp	a9e5862c6e92	0073ef20	std::bad_alloc::ctor_dtor	100.0	144
 matched/0073f100_std_bad_alloc_ctor_dtor.cpp	3a84bd7f652c	0073f100	std::bad_alloc::ctor_dtor	100.0	138
 matched/0073f190_std_bad_alloc_ctor_dtor.cpp	6e4be76710f9	0073f190	std::bad_alloc::ctor_dtor	90.5	147
@@ -9167,6 +9170,7 @@ matched/007528e0_sr_srGameType_vf65.cpp	734bb774a8af	007528e0	sr::srGameType::vf
 matched/00752a80_Game_CheckStateMatch.cpp	c280b3118640	00752a80	Game_CheckStateMatch	100.0	167
 matched/00752c30_sr_srGameType_vf69.cpp	b672d54d8623	00752c30	sr::srGameType::vf69	100.0	141
 matched/00752cc0_Obj_IsKindSet3459.cpp	49554c70246f	00752cc0	Obj_IsKindSet3459	100.0	64
+matched/00752df0_sr_srGameType_vf4A.cpp	789f074b8f3c	00752df0	sr::srGameType::vf4A	100.0	170
 matched/00752f20_ForEach_CallVirtualUpdate.cpp	e847ce49dec5	00752f20	ForEach_CallVirtualUpdate	100.0	131
 matched/007530b0_Dtor_DeletingWrapper_7530b0.cpp	580fe4b73a67	007530b0	Dtor_DeletingWrapper_7530b0	100.0	33
 matched/007532f0_Calc_SafeDivideByField330.cpp	c5b2c1a8a657	007532f0	Calc_SafeDivideByField330	100.0	31
@@ -10098,6 +10102,7 @@ matched/007d39b0_sr_Biped_vf7E.cpp	bb87c21def46	007d39b0	sr::Biped::vf7E	100.0	1
 matched/007d3a40_sr_Biped_vf80.cpp	9a91b5adda8a	007d3a40	sr::Biped::vf80	100.0	133
 matched/007d4110_sr__Biped__vfAB.cpp	7e19515def5e	007d4110	sr::Biped::vfAB	100.0	93
 matched/007d4170_sr__Biped__vfB6.cpp	8ae1274dde2b	007d4170	sr::Biped::vfB6	100.0	83
+matched/007d41d0_sr_Biped_vfB7.cpp	573aa5ddaf92	007d41d0	sr::Biped::vfB7	100.0	170
 matched/007d4280_sr__Biped__vf85.cpp	c2fc8ccb9542	007d4280	sr::Biped::vf85	100.0	83
 matched/007d4800_sr_Biped_vfB1.cpp	bcbf5064cb1c	007d4800	sr::Biped::vfB1	100.0	140
 matched/007d4890_sr_Biped_vfB2.cpp	189e286a9be4	007d4890	sr::Biped::vfB2	100.0	138
