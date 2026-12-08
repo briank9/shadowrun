@@ -1,0 +1,3 @@
+00689ef0	94.9	118	13	-	ctor; Hd h38[3] array + volatile Cfg fields fixed order; stuck on 2 scheduling swaps
+007910d0	100.0	0	0	-	already MATCH in repo
+00849dd0	100.0	72	5	-	CacheIter walk (align(8) iterator) + inline Vec3 operator-; compare written bestD > d2

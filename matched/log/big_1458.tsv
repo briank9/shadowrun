@@ -1,0 +1,3 @@
+004e0f40	63.6	272	17	-	only ebx push/pop placement differs (ours shrink-wraps ebx around the obj block, original saves in prologue)
+00566ef0	100.0	59	3	-	static Vec2/Vec4 guards; Vec2 literal must differ from Vec4 1.0 to avoid constant hoist
+00669b80	100.0	115	4	-	sister of 006712b0 (pool struct {count; items[]}, single-return f=0 gives xor ebx,ebx zero reg)
