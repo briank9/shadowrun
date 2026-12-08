@@ -1,0 +1,3 @@
+00588850	98.9	249	17	/O2 /Gy /EHsc /arch:SSE2 /MD	real size 269 (TSV 266); real STL map clear + iterator range walk; spill slot placement of end iterator differs
+00593d50	100.0	62	2	-	lock guard (Enter+InterlockedIncrement) + align(8) CacheIter walk
+006dc810	100.0	37	2	-	copy of 006c7ab0 shape (FindIndex inline Finder in dead arg slot) + 8 guarded ClassFactory_CreateObject

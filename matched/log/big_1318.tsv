@@ -1,0 +1,3 @@
+00499790	23.8	900	9	/O2 /Gy /EHsc /arch:SSE2	logic right; missing EH state store + loop reg/and-vs-test look LTCG-only
+004e47c0	100.0	150	1	/O2 /Gy /EHsc /arch:SSE2 /MD	ClassData registration template 0046c080 + trailing InitGlobals() call
+0057d960	100.0	300	2	/O2 /Gy /EHsc /arch:SSE2	delete map ptrs (out-of-line erase, inline Alloc::deallocate) + delete[] StrBuf member
