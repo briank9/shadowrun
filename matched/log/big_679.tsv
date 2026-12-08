@@ -1,0 +1,3 @@
+007ac060	100.0	300	1	default	Adept::PlayerIdentifier copy ctor; Identifier : Pair(__int64), IdHead(vptr+int[16]); null-checked base copy is implicit
+007b05d0	100.0	240	2	default	handle Resolve (mid order) + idx%n or RandF() pick; element type needs sizeof 4
+007d8700	100.0	240	2	default	thiscall; non-null body as if-block (fall-through) then return false

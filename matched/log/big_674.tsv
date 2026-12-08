@@ -1,0 +1,3 @@
+00846d60	100.0	73	4	default	ctor: base{HList,idx=-1} + list push_back of HRef; real size 197
+00885ef0	100.0	31	1	default	D3DXFLOAT16(float) inline ctor -> temps in dead arg slots
+008c48c0	100.0	46	2	default	factory: new(align) T(g) + class-op-new Pool member

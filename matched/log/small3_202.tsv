@@ -1,0 +1,20 @@
+005d4020	100.0	24	1	default	thiscall member, TryEnterCriticalSection + TLS
+005d7700	12.9	104	6	default	virtual slot 61 call ok; orig keeps only 2 callee-saved regs (this=esi, p=edi), ours keeps r in esi too, goto/ternary forms no change
+00602b10	100.0	0	0	default	already matched (STATUS: MATCH), skipped
+005e76d0	100.0	21	2	default	thiscall bool loop over 16 x 0x38 entries; d=p-this, arg=(int)e+d
+005f2cf0	100.0	29	2	default	ctor: virtual vf0 (vptr), member Inner(0xff) at +0x20, base call BaseInit(a), f24=b
+00632630	22.4	44	6	default	cdecl pair copy from Timer_GetTickStamp; global load reg eax vs ecx and copy order unresolved
+006423c0	100.0	15	1	default	thiscall void, int loc[2] passed to cdecl w_timeGetTime
+00652f00	100.0	22	2	default	thiscall void reset: stdcall Ordinal_72 if f4c, then ordered field stores
+0065cc60	36.2	49	6	default	thiscall bit append; returns this; flag reg (esi) and idx order unresolved
+0066c430	20.7	54	8	default	thiscall 2 args (2nd unused); 64-bit counter lo/hi; zero reg and limit reg differ
+00670740	93.1	24	3	default	thiscall reset of NetHolder; obj reg eax vs ecx differs (2 branches, two stdcall callees)
+00674d80	100.0	13	1	default	thiscall void(float*), float->long pair, ClientToScreen/SetCursorPos imports
+00676130	89.7	39	4	default	vf0C: base.s5, stdcall vslot13 call with obj pushed, tail jmp s4; ecx/edx regs for value vs slot differ
+0069bc30	100.0	0	0	default	already matched (STATUS: MATCH), skipped
+0069f390	100.0	0	0	default	already matched (STATUS: MATCH), skipped
+0069f3d0	100.0	0	0	default	already matched (STATUS: MATCH), skipped
+0069d690	91.8	31	3	default	linked list free loop (FreeSelf thiscall, stdcall Mem_FreeOrRelease); tail stores order differs
+006a5bb0	28.6	33	5	default	thiscall 2 args; second a==0 test after flag or is dropped by our form
+006a5bf0	28.6	14	3	default	same shape as 006a5bb0 (fields c8/d0); second a==0 test dropped
+006ecab0	91.4	50	5	default	x87 float10 keyframe lerp: volatile float temp for t-key, final fmul operand order differs

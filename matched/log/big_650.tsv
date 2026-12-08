@@ -1,0 +1,3 @@
+00b71240	100.0	120	1	/O2 /Gy	Havok x87 hkVector4 setZero4/setAdd4/setSub4 loop
+00b7cd35	100.0	420	4	/O1 /Oy- /Gy	XUI HRESULT chain; goto into else-branch for refresh==0 shortcut; forceinline FreeChunk(c)
+00b85370	42.5	1300	16	/O1 /Oy- /Gy	crit-section lock guard + WStr local; register allocation of the zero constant differs (orig shares esi with hr/key)

@@ -1,0 +1,20 @@
+0042a0b0	100.0	0	0	default	already matched (skipped)
+0042e520	100.0	0	0	default	already matched (skipped)
+0043e170	100.0	0	0	default	already matched (skipped)
+00443860	100.0	0	0	default	already matched (skipped)
+004450d0	100.0	0	0	default	already matched (skipped)
+00452590	100.0	0	0	default	already matched (skipped)
+0042d8f0	100.0	14	1	default	vf08: base call + Obj_SetValueOrError, pre-increment
+00431090	100.0	34	1	default	stdcall wrapper: float triple local to Xui_SetPropertyChecked
+00431710	100.0	10	1	default	handle release at +0x78, stdcall callees
+00469080	100.0	17	1	default	WS char replace, copy of Path_NormalizeSlashes shape
+00473140	100.0	34	3	default	CAS push: Init(a,b) then local fn ptr copy, do-while on next
+004806e0	100.0	13	1	default	event dtor: CloseHandle via fn ptr global, DeleteCriticalSection dllimport, Mem_FreeOrRelease
+00487d20	100.0	12	1	default	three vslot-6 Xfer calls on fields at +0x14/+0x18/+0x20
+00487d60	100.0	9	1	default	sister of 00487d20 with Xfer at slot 7 (+0x1c)
+00489170	32.2	61	9	default	CAS-loop Set: loop compare order and fn ptr load position unresolved
+0048fda0	100.0	40	3	default	vf07: memcpy_s args pushed before a thiscall size vcall (vt[2]); if (f10 > f14)
+004ca930	100.0	42	3	default	vcall slot 0x38 with a 5-dword local {vt,4,1,0,-1}; vt stored between c and d, pointer computed first
+0053d8a0	84.5	32	8	default	float record copy: base load order (original loads idx first, base kept in ecx)
+005c07f0	100.0	9	1	default	bool scan of Item** list, three field tests
+005d1ea0	100.0	14	1	default	TryEnterCriticalSection dllimport, bool result, TLS store

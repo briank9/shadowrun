@@ -1,0 +1,3 @@
+00885fb0	100.0	23	1	default	D3DXFLOAT16(float) inline ctor x3 into vertex[i] (+8), thiscall
+008ef930	100.0	37	2	default	serializer (copy of 0049fba0); 8-byte members as int pairs (an __int64 pads the vptr to 8)
+0091db00	100.0	99	11	default	serializer + Vec<Child*> loop (like 00906070); `!first` in size() + `for (i = 0;...)` with i declared uninitialised gives cmp eax,ebx

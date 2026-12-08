@@ -1,0 +1,3 @@
+00a862c0	100.0	60	1	default	AgentFuncs x3 registerCollisionAgent (template 00a8a290)
+00a8a5e0	100.0	30	1	default	twin of 00a862c0 with type 0x1b
+00a99a50	86.2	1500	24	/O2 /Gy /EHsc	static reg-ABI (eax variant, edi tracker) + stack data arg; could not get stack-passed data into ebx

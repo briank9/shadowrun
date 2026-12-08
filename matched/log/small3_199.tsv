@@ -1,0 +1,20 @@
+00672e10	100.0	0	0	default	already matched (STATUS: MATCH), skipped
+0067c610	100.0	46	3	default	thiscall recursive destroy; loop var q reads child/next, free uses arg p
+006a1200	32.8	74	6	default	virtual-ish base vf03 + factory + list append; arg kept in eax not edi (prologue order unresolved)
+006a9100	100.0	12	1	default	thiscall vcall slot 7 via fn-ptr cast, 0 inserted as 8th arg
+006dd5b0	100.0	18	4	default	virtual dtor defined out of class (symbol on FUNCTION line); members DbBuf free via inline dtor, base dtor tail jmp
+006dff00	100.0	95	3	default	thiscall 3 args; Finder temp in dead param slot; vf01_dup takes 3 args; x<=0 gives cmp 0/jg
+0072b740	100.0	17	2	default	field at +0x448 needs a char pad (not base inheritance); cast this to base for the tail vcall
+00779340	22.8	37	4	default	dead copy loop in original (cmp edx,edx) not reproduced; compiler folds the loop
+00783a10	100.0	10	1	default	thiscall float return (fld); float sum local, p->v + sum order
+0079df20	63.2	30	4	default	float x4+int struct copy: fld/fstp ok; src/dst registers swapped vs original (ecx=src)
+00802640	100.0	18	1	default	out-struct via thiscall member Set (ecx=hidden out) then copy floats
+0087c430	63.2	23	1	default	thiscall ClearAndFree x2 + CopyRangeInsert(4 args); final arg order/regs differ (param reloaded from stack)
+008a5c20	63.2	22	3	default	same register swap as 0079df20 (src ecx in original)
+008bd110	57.9	40	4	default	vcall slot 7 (real virtual) + inner field call; esi/edi roles for this and p2 swapped
+008ea510	100.0	17	1	default	base call via cast to base; resolver member at +0x34 then cast fn-ptr vcall slot 7
+0090e0a0	100.0	69	5	default	bool return with unsigned char local (xor ecx/setne cl/mov al,cl); int return and bool local gave other shapes
+0090e060	100.0	2	1	default	sibling of 0090e0a0 (offset 0x24), copied template
+0090e0e0	100.0	2	1	default	sibling of 0090e0a0 (offset 0x28), copied template
+0091baa0	100.0	9	1	default	thiscall state init; float copy via fld/fstp, double global *0x30 cast to float
+0093de80	100.0	37	4	default	stdcall w_memmove_s; src = d+4 as its own local gives the ecx copy

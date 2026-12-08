@@ -1,0 +1,20 @@
+0097ddd0	100.0	16	2	default	local 16-byte struct zeroed by ctor (stores reversed) then copied out
+00a129a0	15.5	75	10	/O1 /Oy- /hotpatch /Gy	stdcall; original keeps saved counter in esi with push esi frame; ours puts counter in edx
+00a5b860	100.0	11	1	default	thiscall member, table entries merge bytes from owner base
+00b41300	100.0	9	1	/O2 /Gy	x87 float swap of 4 field pairs, thiscall member (x87 => no /arch:SSE2)
+00b73e1d	14.0	39	5	default	stdcall-like thiscall calling Slot_ReplaceWithRelease(int,float,uint); register allocation of this/flag arg differs
+00b775c9	15.0	42	5	/O2 /Oy- /Gy	stdcall with address-taken param; original pushes handle from [ebp+0xc] directly, ours preloads it into ecx
+00b779ca	15.0	19	7	/O2 /Oy- /Gy	same shape as 00b775c9 (handle pushed from memory vs preloaded into ecx); not solved
+00b7bcff	100.0	30	3	/O1 /Oy- /Gy	stdcall; param passed by address to Node_CreateAndLinkChild, out copied via esi; null branch order: if(out!=0) *keep=*out else 0
+00ba8920	100.0	23	2	/O1 /Gy	thiscall member; Hash_FindChainNode stdcall, Unlink/Remove members, g_pool.Release global; /O2 gave wrong key load
+00ba92bd	100.0	24	2	/O1 /Gy	thiscall loop, 12-byte entries, thiscall callee on the arg pointer (ecx = arg)
+00bb44a0	86.0	48	6	/O2 /Oy- /Gy	stdcall 13 args, x87 mul-add; frame needs /Oy-; first fld loads a2 instead of a6 (operand order not solved)
+00bc0bc0	100.0	54	5	/O2 /Gy	cdecl AllocNode(1,0) (std::bad_alloc::ctor_dtor name), null-checked p+1/p+2 via separate locals, byte store order 0x29 then 0x28
+00bceed0	4.8	48	5	default	virtual call via g_dev slot 5 stdcall with float args; ecx/eax global load order and float result rounding not matched
+00b7e00b	20.6	28	4	/O2 /Oy- /Gy	stdcall x87 lerp, frame needs /Oy-; register allocation of the 3 pointer args differs
+00b8159e	100.0	13	1	/O1 /Gy	stdcall out-param, Resolve stdcall with global arg, thiscall GetFlagNibble on the result
+00b8db80	100.0	15	1	/O1 /Gy	thiscall, stdcall callees Layout_ComputeFitRect and D3DXMatrixTranspose with interior pointers
+00b94616	100.0	11	1	/O1 /Gy	thiscall setter, tail call to a no-arg cdecl function, one short store
+00413e50	100.0	28	2	/O2 /Gy	thiscall ctor_dtor; vtable store needs an extern symbol (literal immediate gets masked as a fixup); stdcall Registry/Mem_FreeOrRelease
+00414be0	100.0	13	1	/O2 /Gy	thiscall ring pop; virtual call via cast fn-ptr (__thiscall typedef, slot 1)
+0042a070	100.0	35	0	-	already matched by another agent (STATUS: MATCH, read-only file present); skipped

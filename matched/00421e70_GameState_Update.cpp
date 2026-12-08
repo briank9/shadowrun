@@ -1,4 +1,4 @@
-// STATUS: 57.7% Make() arg/hidden-ptr register order differs; flow matches
+// STATUS: 57.7% hoists &tmp lea above the branch; original hoists mov ecx,esi + n load (in-branch reads, distinct temps, ++n, ref-return, forceinline member all tried)
 struct Tag { int v; Tag(int x) : v(x) {} };
 int Scene_SwitchWithTransition(Tag a, Tag b, bool flag);
 extern int g_cur, g_prev;

@@ -1,0 +1,3 @@
+0057a410	MATCH	0	0	-	already matched
+00589ef0	MATCH	0	0	-	already matched
+00512e30	MATCH	41	1	/O2 /Gy /EHsc /arch:SSE2	virtual dtor, base 0x5175e0, M288 + 3 game Array<T> members (inline delete[] incl. eh vector dtor iterator)

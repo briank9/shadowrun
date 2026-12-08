@@ -1,0 +1,3 @@
+0085cfd0	100.0	22	1	default	stdcall(int) + lazy static LogSlot macro (copy of 004d4450)
+0086bea0	100.0	41	2	/O2 /Gy /EHsc /arch:SSE2 /MD	std::list<Handle*> walk + Resolve(pre order) + push_back via forceinline by-value wrapper (real size 199)
+008800c0	100.0	67	6	default	x87 double vcalls; early return `if (amount <= Get() && t < 0.5f) return;` gives the spill+fxch+jb shape

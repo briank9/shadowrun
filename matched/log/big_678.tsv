@@ -1,0 +1,3 @@
+0063d870	100.0	120	1	default	log-channel static template from 006593d0
+00671f90	2.6	300	2	default	fnstcw/fldcw to game global 0x193da38 around each op = inline-asm FPU guard; skipped (same as 00671bd0)
+00679a50	100.0	150	1	default	network log-channel static (template 004d4450) + base vf02 call

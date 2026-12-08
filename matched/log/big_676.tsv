@@ -1,0 +1,3 @@
+00b772f0	16.2	158	22	/O2 /Gy /EHsc	only diff: true const cached in al (4 bool stores); tried volatile, LTCG, array, distinct types, flags
+00b8fc83	MATCH	47	3	/O1 /Oy- /Gy	pnpoly, count/pts cached in locals
+00426630	MATCH	64	2	/O2 /Gy /EHsc /arch:SSE2 /MD	virtual dtor: Member@0x54, vector<int,GameAlloc>@0x1c0, set<V> (from 00425e30)@0x1d0
