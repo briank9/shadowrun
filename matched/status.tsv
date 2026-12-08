@@ -12008,6 +12008,7 @@ matched/0087ca70_CopyDwordRange.cpp	79aae6a62526	0087ca70	CopyDwordRange	100.0	3
 matched/0087cd20_FUN_0087cd20.cpp	69121648d351	0087cd20	FUN_0087cd20	100.0	85
 matched/0087cf70_sr_Ghost_vf1F.cpp	5cbb683f8e03	0087cf70	sr::Ghost::vf1F	100.0	166
 matched/0087d020_Entry_GetXorFieldValue.cpp	19a21c1734e5	0087d020	Entry_GetXorFieldValue	100.0	94
+matched/0087d960_Obj_ApplyScaleToTransform.cpp	27716c3e886a	0087d960	Obj_ApplyScaleToTransform	100.0	168
 matched/0087dd00_sr_Resurrection_vf3B.cpp	eb6ca24bb115	0087dd00	sr::Resurrection::vf3B	100.0	144
 matched/0087dde0_Vec_ClearAndFreeC.cpp	59f8131b3e93	0087dde0	Vec_ClearAndFreeC	100.0	46
 matched/0087de10_std_bad_alloc_ctor_dtor.cpp	e4d9f9aa8fe4	0087de10	std::bad_alloc::ctor_dtor	100.0	76
@@ -12893,6 +12894,7 @@ matched/008d1120_Table_GetFlagByte3fc.cpp	3868408d0a03	008d1120	Table_GetFlagByt
 matched/008d1180_Check_CanActivateState.cpp	22d440249e14	008d1180	Check_CanActivateState	100.0	39
 matched/008d1210_sr_OrderFormProjectile_vf00.cpp	c38e35e23edb	008d1210	sr::OrderFormProjectile::vf00	100.0	33
 matched/008d1430_Class_SetFromRecord.cpp	00a6627bcf74	008d1430	Class_SetFromRecord	100.0	152
+matched/008d1690_sr_Projectile_ctor_dtor.cpp	83cd4b2c81bd	008d1690	sr::Projectile::ctor_dtor	100.0	168
 matched/008d1740_sr_Projectile_vf1E.cpp	d4b71785145a	008d1740	sr::Projectile::vf1E	100.0	3
 matched/008d17d0_sr_Projectile_vf18.cpp	353ebe39aabc	008d17d0	sr::Projectile::vf18	100.0	3
 matched/008d17e0_sr_Projectile_vf42.cpp	c433a5601b88	008d17e0	sr::Projectile::vf42	100.0	7
@@ -13092,6 +13094,7 @@ matched/008f95b0_Class_DestroyCriticalSection.cpp	764521b1c332	008f95b0	Class_De
 matched/008f9b00_sr__srWorld__vf4D.cpp	8a68a9633ffc	008f9b00	sr::srWorld::vf4D	100.0	105
 matched/008f9b70_Connect_ForwardIfValidObj.cpp	02f48cc80db7	008f9b70	Connect_ForwardIfValidObj	78.4	124
 matched/008fa0f0_Wrap_PruneInvalidNodes.cpp	70fe91c7cb95	008fa0f0	Wrap_PruneInvalidNodes	100.0	12
+matched/008fa390_Queue_DrainLocked.cpp	bc0d29bef457	008fa390	Queue_DrainLocked	100.0	168
 matched/008fa6c0_List_InsertAfterB.cpp	c703ee986b87	008fa6c0	List_InsertAfterB	100.0	77
 matched/008faa20_Class_InitCriticalSection.cpp	ad59faf206d0	008faa20	Class_InitCriticalSection	100.0	39
 matched/008fac00_sr_srWorld_vf00.cpp	4aac4d5e9f42	008fac00	sr::srWorld::vf00	100.0	33
@@ -13592,6 +13595,7 @@ matched/0093ea20_sr_WeaponUpdate_vf14.cpp	e60a0b3df527	0093ea20	sr::WeaponUpdate
 matched/0093eae0_sr_WeaponUpdate_vf00.cpp	f84245bdc6a9	0093eae0	sr::WeaponUpdate::vf00	100.0	33
 matched/0093eb60_Vec_PushBack.cpp	6bd13ad91ddb	0093eb60	Vec_PushBack	100.0	77
 matched/0093ee70_Class_ResetDefaults.cpp	ce194a38027a	0093ee70	Class_ResetDefaults	100.0	159
+matched/0093ef10_Visibility_CheckCondition.cpp	6b7119d506ac	0093ef10	Visibility_CheckCondition	100.0	168
 matched/0093efc0_Flags_AnyPendingSet.cpp	9357d7a02fe9	0093efc0	Flags_AnyPendingSet	100.0	16
 matched/0093efe0_sr_Biped_vf96.cpp	bfa7c9265529	0093efe0	sr::Biped::vf96	100.0	50
 matched/0093f020_Actor_HasFlagPair.cpp	27aeaf5c9da8	0093f020	Actor_HasFlagPair	100.0	16
@@ -13838,6 +13842,7 @@ matched/00982070_sr_CollidablePositionUpdate_vf13.cpp	694087b9e8d3	00982070	sr::
 matched/00982080_sr_CollidablePositionUpdate_vf14.cpp	1f46862cbacf	00982080	sr::CollidablePositionUpdate::vf14	100.0	6
 matched/00982100_sr_BipedPositionUpdate_vf00.cpp	51b7dec264f1	00982100	sr::BipedPositionUpdate::vf00	100.0	33
 matched/00982130_sr_CollidablePositionUpdate_vf00.cpp	9678f6e3becd	00982130	sr::CollidablePositionUpdate::vf00	100.0	33
+matched/00982190_Bits_CompareBlock10.cpp	317ea51c02c3	00982190	Bits_CompareBlock10	100.0	168
 matched/00982290_sr_MagicEffectsUpdate_vf1E.cpp	230ccd877e61	00982290	sr::MagicEffectsUpdate::vf1E	100.0	11
 matched/009822a0_Flags_SetBitForObject.cpp	72d77a19a02f	009822a0	Flags_SetBitForObject	100.0	159
 matched/00982430_Wrap_Forward00982340.cpp	b8e9a9bf49a5	00982430	Wrap_Forward00982340	100.0	24
@@ -15195,6 +15200,7 @@ matched/00b5ddd0_Obj_FreeTlsBlock16.cpp	e0999e240e0a	00b5ddd0	Obj_FreeTlsBlock16
 matched/00b5de70_Pool_FreeBlock0x10Alt.cpp	f0c0eef23994	00b5de70	Pool_FreeBlock0x10Alt	100.0	48
 matched/00b5dea0_Vec_SetSize.cpp	6fd89bf29ea0	00b5dea0	Vec_SetSize	56.2	48
 matched/00b5e160_hkCharacterProxy_vf00.cpp	82a9e34b6ce4	00b5e160	hkCharacterProxy::vf00	100.0	48
+matched/00b5ec80_Physics_ComputeSphereInertia.cpp	aba084b03a99	00b5ec80	Physics_ComputeSphereInertia	29.8	168
 matched/00b5ee10_Matrix_ApplyInertiaDelta.cpp	b8ea9922e9d4	00b5ee10	Matrix_ApplyInertiaDelta	100.0	166
 matched/00b5eec0_Physics_AddInertiaFromPoint.cpp	158917603103	00b5eec0	Physics_AddInertiaFromPoint	100.0	160
 matched/00b5ef60_Scale_FieldAndNotify.cpp	a951dc3306c7	00b5ef60	Scale_FieldAndNotify	100.0	25

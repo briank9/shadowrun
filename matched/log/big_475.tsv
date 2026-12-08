@@ -1,0 +1,3 @@
+0093ef10	100.0	31	3	default	ok = a&&f() || b&&g() shared fail block; literal 0.5f compare -> comiss
+00982190	100.0	77	9	default	inline Pack(): for(i=0;i<10;++i) v |= b[i]<<i (compiler reverses to add/or chain)
+00b5ec80	29.8	238	53	/O2 /Gy	Havok computeSphereVolumeMassProperties; dead-store elimination differs (orig keeps 0/1.0/k stores) + success branch out of line; /fp:strict worse

@@ -1,0 +1,3 @@
+0087d960	100.0	39	2	default	fabs<=float const, xor-decoded float via *(float*)&r, vslot 0x2c0
+008d1690	100.0	38	1	default	virtual dtor body m.Reset(1) + inline member dtor (EH map: member 0x3c0 dtor 7b1770)
+008fa390	100.0	39	1	default	ScopedLock + __declspec(align(8)) iterator local (and esp,-8)
