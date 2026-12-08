@@ -13558,6 +13558,7 @@ matched/00924720_Array_ForEachCall0x30.cpp	32ce73bfb766	00924720	Array_ForEachCa
 matched/00924750_Array_ReleaseStrideBlocks.cpp	f66d05445ec2	00924750	Array_ReleaseStrideBlocks	100.0	45
 matched/00924780_Array_CopyRefCountedN.cpp	65d814385321	00924780	Array_CopyRefCountedN	100.0	65
 matched/009248f0_Array_ReleaseRangeRefs.cpp	614eba9ef96b	009248f0	Array_ReleaseRangeRefs	100.0	65
+matched/009249f0_Grid_FindRectContaining.cpp	d78ee1fc966e	009249f0	Grid_FindRectContaining	100.0	178
 matched/00924b70_Obj_ResetThreeFields4.cpp	0b747317e37e	00924b70	Obj_ResetThreeFields4	100.0	46
 matched/00924ba0_Obj_FreeAndResetPtrE.cpp	7270afce6e97	00924ba0	Obj_FreeAndResetPtrE	100.0	46
 matched/00924c10_Array_FillFromValueAdvance.cpp	3ad65bc8f6cd	00924c10	Array_FillFromValueAdvance	100.0	51
@@ -15126,6 +15127,7 @@ matched/00b117e0_FUN_00b117e0.cpp	4e5746c461a8	00b117e0	FUN_00b117e0	0.0	589
 matched/00b17670_Event_DispatchByType.cpp	6edd8cc05307	00b17670	Event_DispatchByType	100.0	173
 matched/00b19280_Vector_ReserveNext8.cpp	0bc9d71492fe	00b19280	Vector_ReserveNext8	100.0	43
 matched/00b192b0_Array_PushDword.cpp	5c4c3bfda0f9	00b192b0	Array_PushDword	100.0	49
+matched/00b192f0_Vec_InsertRange.cpp	468b649809b9	00b192f0	Vec_InsertRange	100.0	178
 matched/00b19400_hkContinuousSimulation_vf08.cpp	0f030c3fbc29	00b19400	hkContinuousSimulation::vf08	100.0	3
 matched/00b194a0_hkContinuousSimulation_vf0A.cpp	1cb2c09509f5	00b194a0	hkContinuousSimulation::vf0A	100.0	3
 matched/00b1dd30_Array_AllocNextSlot12.cpp	dbbe5cf9dce5	00b1dd30	Array_AllocNextSlot12	100.0	46
