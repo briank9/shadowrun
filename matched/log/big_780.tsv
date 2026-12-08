@@ -1,0 +1,3 @@
+008acfa0	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL vector<Child*>::push_back, BinTable temp
+008bcb00	100.0	150	4	/O2 /Gy /EHsc /arch:SSE2 /MD	virtual dtor throw(); forceinline ~vector/_Tidy spec + noinline _Destroy_range spec
+0093ed80	100.0	120	3	-	new T(arg) with class op new/delete; p passed by value to inline PushBack wrapper (lives in dead arg slot)
