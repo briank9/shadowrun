@@ -1,0 +1,3 @@
+0053aee0	100.0	300	4	-	handle-table Resolve x2 in switch (cases in order 0,1,2)
+005c2bc0	100.0	400	7	/O2 /Gy /EHsc /arch:SSE2 /MD	real size 274 (TSV 267); vector erase loops; delete *it keeps null test (delete t drops it)
+005d8810	93.6	900	17	-	ErrorLog local (sister 0053a000); vptr store scheduled before state -1 in original, could not reproduce

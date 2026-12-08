@@ -1,0 +1,3 @@
+005b72d0	100.0	420	7	/O2 /Gy /EHsc /arch:SSE2 /MD	real std::vector members (_SECURE_SCL 0) give the scheduling barriers; trailing int as zeroing sub-struct
+00680f50	100.0	300	2	-	lazy game-connection LogSlot via __forceinline GcLog() fixed esi/edi swap
+0077ead0	100.0	240	2	-	float r = vcall(); r -= ...; per-statement float rounding (cvtpd2ps/cvtss2sd each step)
