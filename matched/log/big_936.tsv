@@ -1,0 +1,3 @@
+00415950	100.0	0	7	-	sub-struct for the two =4 fields fixed lea scheduling; member ctor throw()
+004435e0	100.0	0	11	/O2 /Gy /EHsc /arch:SSE2 /MD	std::_Push_heap<vector<Rec>::iterator,int,Rec,bool(*)(const Rec&,const Rec&)>; char[] member -> /GS pred shadow copy
+0046da50	31.3	0	18	-	shift <<32 is an __allshl call in the original on a memory-resident u64 local; could not get both allshl and memory form
