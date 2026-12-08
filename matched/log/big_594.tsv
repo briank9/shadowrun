@@ -1,0 +1,3 @@
+0089eb00	100.0	420	3	default	srPlayerAI factory: aligned new(size,4) w/o delete (no EH), vptr+align8 Id8 pads first field to +8
+008bf950	100.0	400	4	/O2 /Gy /EHsc /arch:SSE2 /MD	ba newderived template; mem-inits f14,f18,f2c then body fl.Reset() for the late store group
+008c8540	100.0	1100	26	default	sister 008bfa40: 0x48dec0 is ctor Id(const Id&, Table*) temp in dead arg slot; count local declared at function top

@@ -9349,6 +9349,7 @@ matched/0074c120_Session_ReportStop.cpp	256e0fe0bbd4	0074c120	Session_ReportStop
 matched/0074c210_CopyRangeQwords.cpp	7f1e6591bbf4	0074c210	CopyRangeQwords	100.0	42
 matched/0074c240_std_Allocate_Elem10.cpp	a26bc96ffe1e	0074c240	std::bad_alloc::ctor_dtor	100.0	135
 matched/0074c3a0_Copy_QwordPairs.cpp	87131987c277	0074c3a0	Copy_QwordPairs	100.0	49
+matched/0074c560_Netlib_Moniker_ctor_dtor.cpp	95224342a1ab	0074c560	Netlib::Moniker::ctor_dtor	100.0	182
 matched/0074d060_Mem_CopyBackward16.cpp	05c6e22292db	0074d060	Mem_CopyBackward16	100.0	46
 matched/0074d0a0_Array_FillPairs.cpp	ba60c4ae2397	0074d0a0	Array_FillPairs	100.0	49
 matched/0074d160_Heap_SiftDownWithCompare.cpp	7a37b359dc66	0074d160	Heap_SiftDownWithCompare	100.0	174
@@ -9421,6 +9422,7 @@ matched/00752f20_ForEach_CallVirtualUpdate.cpp	e847ce49dec5	00752f20	ForEach_Cal
 matched/007530b0_Dtor_DeletingWrapper_7530b0.cpp	580fe4b73a67	007530b0	Dtor_DeletingWrapper_7530b0	100.0	33
 matched/007532f0_Calc_SafeDivideByField330.cpp	c5b2c1a8a657	007532f0	Calc_SafeDivideByField330	100.0	31
 matched/00753310_Calc_ScaledWithNeighborDelta.cpp	5929c352afe6	00753310	Calc_ScaledWithNeighborDelta	100.0	129
+matched/00753490_Table_PickRandomEntry.cpp	5f6f319bcadc	00753490	Table_PickRandomEntry	100.0	182
 matched/00753550_Obj_SetFlagAndNotify.cpp	66f63f72f281	00753550	Obj_SetFlagAndNotify	16.7	30
 matched/007535d0_Handle_LookupValue.cpp	6b62f5212982	007535d0	Handle_LookupValue	100.0	69
 matched/00753660_HandleTable_LookupB.cpp	c738ebf456ce	00753660	HandleTable_LookupB	100.0	69
@@ -9545,6 +9547,7 @@ matched/007639a0_sr_srGameTypeDeathMatch_vf4E.cpp	00da9c190116	007639a0	sr::srGa
 matched/00764470_Singleton_ReleaseF.cpp	5bb83ef80eb2	00764470	Singleton_ReleaseF	100.0	29
 matched/007644a0_sr_srGameTypeExtraction_vfA2.cpp	d9e4e0930b8e	007644a0	sr::srGameTypeExtraction::vfA2	100.0	7
 matched/007645d0_sr_srGameTypeExtraction_vf51.cpp	0e6e6f332fbd	007645d0	sr::srGameTypeExtraction::vf51	81.2	48
+matched/00764600_sr_srGameTypeExtraction_vf1A.cpp	8a159f13a747	00764600	sr::srGameTypeExtraction::vf1A	98.9	182
 matched/00764780_sr_srGameTypeExtraction_vf38.cpp	56691f990050	00764780	sr::srGameTypeExtraction::vf38	100.0	35
 matched/007647b0_sr_srGameTypeExtraction_vf9E.cpp	5d8e291cadb9	007647b0	sr::srGameTypeExtraction::vf9E	100.0	37
 matched/00764a90_sr_srGameTypeExtraction_vf29.cpp	1d2e028799f9	00764a90	sr::srGameTypeExtraction::vf29	100.0	22
@@ -12715,6 +12718,7 @@ matched/0089e900_sr_srPlayerAI_vf01.cpp	2081740ecbe2	0089e900	sr::srPlayerAI::vf
 matched/0089e940_sr__srPlayerAI__vfA3.cpp	9b6c79e6655a	0089e940	sr::srPlayerAI::vfA3	100.0	92
 matched/0089e9a0_sr__srPlayerAI__vfA4.cpp	85d2049dd7d3	0089e9a0	sr::srPlayerAI::vfA4	100.0	87
 matched/0089ea00_std_bad_alloc_ctor_dtor.cpp	86db9633597f	0089ea00	std::bad_alloc::ctor_dtor	100.0	245
+matched/0089eb00_sr_srPlayerAI_ctor_dtor.cpp	fb58da98db73	0089eb00	sr::srPlayerAI::ctor_dtor	100.0	182
 matched/0089eda0_Global_ReleaseSlot9de0.cpp	453fc902a296	0089eda0	Global_ReleaseSlot9de0	100.0	29
 matched/0089ef20_sr_AIControlsManager_vf00.cpp	75c252e36fc3	0089ef20	sr::AIControlsManager::vf00	100.0	33
 matched/0089ef50_std_bad_alloc_ctor_dtor.cpp	e3e0a8e158dc	0089ef50	std::bad_alloc::ctor_dtor	100.0	253
@@ -13076,6 +13080,7 @@ matched/008bf790_sr_ReloadComboHolder_vf12.cpp	61ade68ba04d	008bf790	sr::ReloadC
 matched/008bf7b0_sr_ReloadComboHolder_vf10.cpp	10bf2e09d1c9	008bf7b0	sr::ReloadComboHolder::vf10	100.0	146
 matched/008bf850_sr_ReloadComboHolder_vf15.cpp	a839c2c3abbc	008bf850	sr::ReloadComboHolder::vf15	100.0	43
 matched/008bf880_sr_ReloadComboHolder_vf1E.cpp	474945048a99	008bf880	sr::ReloadComboHolder::vf1E	100.0	51
+matched/008bf950_std_bad_alloc_ctor_dtor.cpp	989b9acd82c2	008bf950	std::bad_alloc::ctor_dtor	100.0	182
 matched/008bfa10_sr_ReloadComboHolder_vf00.cpp	903eaf5626bb	008bfa10	sr::ReloadComboHolder::vf00	100.0	33
 matched/008bfa40_sr_ReloadComboHolder_vf01.cpp	ae031267058d	008bfa40	sr::ReloadComboHolder::vf01	100.0	170
 matched/008bfdc0_sr_ReloadComboHolder_vf14.cpp	7019c3e36123	008bfdc0	sr::ReloadComboHolder::vf14	100.0	152
@@ -13181,6 +13186,7 @@ matched/008c80c0_std_bad_alloc_ctor_dtor.cpp	058424d9c7a2	008c80c0	std::bad_allo
 matched/008c81c0_Global_ReleaseAndClearM.cpp	93089668b445	008c81c0	Global_ReleaseAndClearM	100.0	29
 matched/008c82f0_sr_PersonDescription_Save.cpp	a74139dcbb5b	008c82f0	sr::PersonDescription::Save	100.0	151
 matched/008c8510_Class_FreeTwoMembers.cpp	85f1bb5ae9ae	008c8510	Class_FreeTwoMembers	100.0	45
+matched/008c8540_sr_PersonDescription_Load.cpp	d721a2e069f2	008c8540	sr::PersonDescription::Load	100.0	182
 matched/008c86c0_sr_PersonDescription_ctor_dtor.cpp	c29a07c39a0d	008c86c0	sr::PersonDescription::ctor_dtor	100.0	145
 matched/008c8760_std_bad_alloc_ctor_dtor.cpp	b9a55c2fea16	008c8760	std::bad_alloc::ctor_dtor	100.0	252
 matched/008c8860_sr_PersonDescription_vf00.cpp	293affa9d8c1	008c8860	sr::PersonDescription::vf00	100.0	33
