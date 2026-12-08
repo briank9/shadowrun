@@ -12870,6 +12870,8 @@ matched/008dc0c0_Ref_ReleaseStringField.cpp	d5ae89caa08d	008dc0c0	Ref_ReleaseStr
 matched/008dc580_Prop_ReadFloat0x284.cpp	c5f43c3cd3ff	008dc580	Prop_ReadFloat0x284	40.0	80
 matched/008dc7e0_Obj_IsValueBelowThreshold.cpp	3102205dbfee	008dc7e0	Obj_IsValueBelowThreshold	30.8	52
 matched/008dc8c0_Handle_ResetAndNotifyTarget.cpp	29ef30335a9f	008dc8c0	Handle_ResetAndNotifyTarget	100.0	102
+matched/008dc930_sr__Biped__vf78.cpp	2dc2bfaa26fa	008dc930	sr::Biped::vf78	100.0	164
+matched/008dc9e0_sr__Biped__vf79.cpp	1dd194fb1c75	008dc9e0	sr::Biped::vf79	100.0	164
 matched/008dcef0_sr__Biped__vf7D.cpp	6284a9a6c6d1	008dcef0	sr::Biped::vf7D	100.0	83
 matched/008dd040_sr__Biped__vf73.cpp	68e16ab73b5f	008dd040	sr::Biped::vf73	76.7	114
 matched/008dd180_Obj_ClearFourFields.cpp	a0b224779a13	008dd180	Obj_ClearFourFields	100.0	27
@@ -13848,6 +13850,7 @@ matched/00989b50___allshr.cpp	d81675d21d8e	00989b50	__allshr	3.1	33
 matched/00989cc0_MSVCR80_DLL_qsort.cpp	0597b810dce3	00989cc0	MSVCR80.DLL::qsort	100.0	6
 matched/00989edc_Callbacks_RunRegistered.cpp	d60ae690888f	00989edc	Callbacks_RunRegistered	18.9	37
 matched/00989f50___ValidateImageBase.cpp	464f07088c8f	00989f50	__ValidateImageBase	100.0	41
+matched/00989fd0___IsNonwritableInCurrentImage.cpp	df825de2a98e	00989fd0	__IsNonwritableInCurrentImage	100.0	187
 matched/0098a0c0___setdefaultprecision.cpp	1dc57a44d746	0098a0c0	__setdefaultprecision	100.0	41
 matched/0098a0f3_Stub_ReturnZero.cpp	3cdb08e9e68e	0098a0f3	Stub_ReturnZero	100.0	3
 matched/0098a10e____security_init_cookie.cpp	d729ca6404be	0098a10e	___security_init_cookie	100.0	148
@@ -15106,6 +15109,7 @@ matched/00b665d0_hkCharacterStateJumping_vf00.cpp	75b493e1f0e7	00b665d0	hkCharac
 matched/00b66700_hkCharacterStateManager_vf00.cpp	a0b0a5a85e5d	00b66700	hkCharacterStateManager::vf00	100.0	48
 matched/00b66760_Wrap_Forward00a4d860.cpp	5a033c812df7	00b66760	Wrap_Forward00a4d860	100.0	12
 matched/00b66930_FUN_00b66930.cpp	195824dd23dd	00b66930	FUN_00b66930	100.0	147
+matched/00b66eb0_FUN_00b66eb0.cpp	051287bd1057	00b66eb0	FUN_00b66eb0	100.0	164
 matched/00b679e0_Obj_FreeTlsBlock16B.cpp	167f0de48a3b	00b679e0	Obj_FreeTlsBlock16B	100.0	48
 matched/00b67bd0_Dtor_FreeArray16B.cpp	1480b2426ba6	00b67bd0	Dtor_FreeArray16B	100.0	48
 matched/00b68050_Thunk_SetByteAndNotify_00b68050.cpp	e221a90a743f	00b68050	Thunk_SetByteAndNotify_00b68050	100.0	29
@@ -15673,6 +15677,7 @@ matched/00b88f28_Resource_GetValueAfterInitC.cpp	963192e5f10e	00b88f28	Resource_
 matched/00b88f51_Obj_GetQueryValueClamped.cpp	47b6a97a71fe	00b88f51	Obj_GetQueryValueClamped	100.0	50
 matched/00b88f83_Query_IntOrZeroB.cpp	380818eeabbf	00b88f83	Query_IntOrZeroB	100.0	50
 matched/00b8907b_Class_GetOrMinusOne.cpp	1593f1988ad8	00b8907b	Class_GetOrMinusOne	100.0	46
+matched/00b890a9_Obj_UnlinkFromList.cpp	4bcd02f8b9c1	00b890a9	Obj_UnlinkFromList	100.0	164
 matched/00b8914d_Resource_InvokeChainWithMsgObj.cpp	aa84ff116cda	00b8914d	Resource_InvokeChainWithMsgObj	100.0	38
 matched/00b89173_Resource_InvokeChainWithPair.cpp	a51410760077	00b89173	Resource_InvokeChainWithPair	100.0	41
 matched/00b8919c_Copy_PairToBlockSetFlag.cpp	bfa31e1b89ff	00b8919c	Copy_PairToBlockSetFlag	100.0	30
@@ -15777,6 +15782,7 @@ matched/00b91c0c_Array_SetDwordAt.cpp	3d7d7fc73d9b	00b91c0c	Array_SetDwordAt	100
 matched/00b91c24_Vec_SetElementIfValid.cpp	1c6f8ae30e1f	00b91c24	Vec_SetElementIfValid	100.0	24
 matched/00b91c3c_Util_SetPairAtIndex.cpp	28da69115fbe	00b91c3c	Util_SetPairAtIndex	100.0	30
 matched/00b9212c_Xui_AppendWideString.cpp	08b6836e2fa8	00b9212c	Xui_AppendWideString	30.6	36
+matched/00b92150_Format_FloatListCsv.cpp	c013fa9fdb3f	00b92150	Format_FloatListCsv	100.0	164
 matched/00b92210_Wrap_NotifyPair.cpp	f58333b6b049	00b92210	Wrap_NotifyPair	100.0	30
 matched/00b92308_Xui_GetCachedBounds.cpp	190e8ffc45ce	00b92308	Xui_GetCachedBounds	100.0	42
 matched/00b924b4_Wrap_PropApplyByType.cpp	c2e78af04018	00b924b4	Wrap_PropApplyByType	100.0	17

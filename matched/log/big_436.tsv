@@ -1,0 +1,3 @@
+008dc930	100.0	26	1	default	handle-table x2 + vcall(this), mid order
+008dc9e0	100.0	10	1	default	twin of 008dc930
+00989fd0	100.0	27	1	default	CRT pesect.c __try/__except (real size 187, table says 164)
