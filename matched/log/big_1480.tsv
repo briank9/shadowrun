@@ -1,0 +1,3 @@
+00731a00	100.0	240	3	-	stdcall CreateLocked texture: new DXTexture, LockRect
+007667c0	100.0	150	3	-	copy of sister 00762700 (resolve before Color, new offsets)
+007895a0	100.0	420	8	-	ReadKey inline + QItem::SetKey; key compare via !(key != g) const-ref operator!=

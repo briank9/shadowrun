@@ -1,0 +1,3 @@
+0058b180	100.0	60	1	-	thiscall Write(Archive*), vslot 7 + Obj_CallVirt1CArg8
+006e6e40	100.0	300	2	/O2 /Gy /EHsc /arch:SSE2 /MD	real size 310 (TSV 304); inline Alloc helper (TLS heap + bad_alloc) fixed regs
+00726fc0	100.0	240	2	-	new EntityRemovedChange via class op new/delete; msg fill via inline helper taking id as int (movzx first)

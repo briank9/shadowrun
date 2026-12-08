@@ -1,0 +1,3 @@
+007f7000	100.0	0	11	-	handle Resolve mid order; team.a direct, t.b via const ref
+00b2ad60	100.0	0	9	/O2 /Gy	Havok x87: setDiagonal scale, setRows+mul+getRow, v.setAdd4(v,offset) via local ref
+00baba9c	100.0	0	1	/O1 /Oy- /Gy	stdcall hash-cache insert, sister of 00bab999
