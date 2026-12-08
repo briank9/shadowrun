@@ -1,0 +1,3 @@
+0048d200	100.0	72	3	/O2 /Gy /EHsc /arch:SSE2 /MD	real size 301 (TSV 298); Vec of inner-vec Reserve, nd copied to loop local
+0069d530	100.0	124	11	-	unsigned char loop index = rolled loop, no pointer differencing
+007525e0	100.0	86	4	-	Flags* const& f = *g_world->flags (local ptr swapped regs); Vec3::Max static + operator==

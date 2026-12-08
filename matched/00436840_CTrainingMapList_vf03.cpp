@@ -1,4 +1,4 @@
-// STATUS: 63.4% load ordering of g_lst vs entry address
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -71,7 +71,8 @@ static __declspec(noinline) int Init_ThreeStageSequenceB(int h, int v) {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern int g_Mem_tag_refbuf;
 void __stdcall Mem_FreeOrRelease(void* p, int tag) throw();
-struct Str { int data; Str() : data(0) {} ~Str() { if (data) { if (InterlockedDecrement((long*)(data - 4)) == 0) Mem_FreeOrRelease((void*)(data - 4), g_Mem_tag_refbuf); } } };
+inline void FreeBuf(void* p) { Mem_FreeOrRelease(p, g_Mem_tag_refbuf); }
+struct Str { int data; Str() : data(0) {} ~Str() { if (data) { if (InterlockedDecrement((long*)(data - 4)) == 0) FreeBuf((void*)(data - 4)); } } };
 bool Str_FromInt(Str* s, int v);
 int __stdcall XuiSetText4(int h, int a, int b, int c);
 struct Entry { char d[0x78]; };
@@ -100,9 +101,10 @@ int CTrainingMapList::vf03(int id, int* sel, int* h) {
     Str s;
     Str_FromInt(&s, map);
     XuiSetText4(g_pane->f60, s.data, s.data, s.data);
-    g_sys->GetBook()->f7449a0(g_maps[i], &g_key);
-    Lst* l = g_lst;
-    Wrap_PairStoreInvoke(l->f4, 0, g_76b0);
-    Init_ThreeStageSequenceB(l->f4, 0);
+    Book* b = g_sys->GetBook();
+    b->f7449a0(g_maps[i], &g_key);
+    int* ph = &g_lst->f4;
+    Wrap_PairStoreInvoke(*ph, 0, g_76b0);
+    Init_ThreeStageSequenceB(*ph, 0);
     return f427dc0(id, sel, h);
 }

@@ -1,0 +1,3 @@
+0040d170	100.0	35	1	-	XUI msg map, copy of 0040b270
+004309f0	100.0	57	2	-	single int r=0 result var gives ebp=0; sound helpers are cdecl free fns
+00443910	100.0	152	4	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 std::_Adjust_heap (vector iterator, char[] pad -> /GS pred copy), WS dtor with named rc ptr
