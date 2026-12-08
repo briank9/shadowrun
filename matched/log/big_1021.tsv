@@ -1,0 +1,3 @@
+004f8020	100.0	900	24	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 list<Handle>::push_back under ScopedLock in a forceinline Add(e); list taken as a local reference inside Add
+005e7470	100.0	120	1	/O2 /Gy /EHsc /arch:SSE2 /MD	operator= with deep copy of owned align(16) 11-float block (class op new + bad_alloc), explicit memberwise operator=
+0067ea10	100.0	180	2	default	__stdcall; static LogChannel(2,"network:status") forceinline getter, copied from 006a0eb0

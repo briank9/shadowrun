@@ -1,0 +1,3 @@
+0094bd80	100.0	30	2	default	PlayerRemovedChange + base vf03 call (sister 0094c1a0/0094cfa0)
+00a64800	100.0	152	17	default	Havok ctor: memCpy4-style ptr copy on (m_data, m_size) + Vec4 explicit op= for fld/fstp matrix copy; real size 248 (TSV 242)
+00b3f3d0	100.0	80	11	/O2 /Gy /EHsc	Havok atan2fApproximation, x87 (no SSE2), fabsf store/reload
