@@ -9236,6 +9236,7 @@ matched/00756610_Struct_CopyTriplePtr.cpp	537f06a42a0c	00756610	Struct_CopyTripl
 matched/00756760_Array_CopyRange4.cpp	0a240586251f	00756760	Array_CopyRange4	100.0	37
 matched/00756790_Mem_CopyDwordRange_00756790.cpp	e4e890723e05	00756790	Mem_CopyDwordRange_00756790	100.0	37
 matched/007567c0_w_Ordinal_5020.cpp	a0e09797a048	007567c0	w_Ordinal_5020	100.0	64
+matched/00756920_Event_DispatchPendingTimers.cpp	e5128d0526e9	00756920	Event_DispatchPendingTimers	100.0	173
 matched/00756c20_sr_srGameType_vf79.cpp	e53842cf3f7f	00756c20	sr::srGameType::vf79	3.4	884
 matched/007577b0_Lookup_CopyPair78.cpp	890c7e06bd39	007577b0	Lookup_CopyPair78	41.9	43
 matched/007592d0_sr_srGameType_vf83.cpp	b8d3b530a21d	007592d0	sr::srGameType::vf83	100.0	162
@@ -9394,6 +9395,7 @@ matched/0076eb80_sr_SightCaster_vf00.cpp	136c485d21e8	0076eb80	sr::SightCaster::
 matched/0076ec00_Stub_ReturnZeroFloat.cpp	d08f64c3d09a	0076ec00	Stub_ReturnZeroFloat	100.0	3
 matched/0076ec10_FUN_0076ec10.cpp	ca10b005b9f1	0076ec10	FUN_0076ec10	100.0	1
 matched/0076ec20_Stub_Empty_0076ec20.cpp	86b52e58e97f	0076ec20	Stub_Empty_0076ec20	100.0	1
+matched/0076ec50_Str_ClassifyPlayerMode.cpp	5f8e4750e5c2	0076ec50	Str_ClassifyPlayerMode	100.0	173
 matched/0076ed00_Cmd_ParseTargetCount.cpp	3e6b33dbc6ff	0076ed00	Cmd_ParseTargetCount	100.0	151
 matched/0076ffd0_sr_srAI_vf05.cpp	59a61416260e	0076ffd0	sr::srAI::vf05	100.0	41
 matched/00770000_sr_srAI_vf83.cpp	dd09e930ce17	00770000	sr::srAI::vf83	94.4	36
@@ -10939,6 +10941,8 @@ matched/00822440_sr_State_Surprise_vf32.cpp	7adfc83dd5b0	00822440	sr::State_Surp
 matched/008225a0_std_bad_alloc_ctor_dtor.cpp	98037c3bf96d	008225a0	std::bad_alloc::ctor_dtor	100.0	248
 matched/008226a0_Global_ReleaseHandleF.cpp	f1eb7f9b85e0	008226a0	Global_ReleaseHandleF	100.0	29
 matched/008226f0_sr_State_Berserk_vf00.cpp	8aabce6debd5	008226f0	sr::State_Berserk::vf00	100.0	39
+matched/00822720_sr_State_Berserk_ctor_dtor.cpp	d809175b3f12	00822720	sr::State_Berserk::ctor_dtor	76.3	173
+matched/00822bc0_sr_State_Berserk_vf36.cpp	84c26857fe68	00822bc0	sr::State_Berserk::vf36	100.0	173
 matched/00823000_std_bad_alloc_ctor_dtor.cpp	56c8ecabc23b	00823000	std::bad_alloc::ctor_dtor	100.0	248
 matched/00823100_Global_ReleaseHandleG.cpp	0abd273e7b0a	00823100	Global_ReleaseHandleG	100.0	29
 matched/00823130_sr_State_Obey_vf10.cpp	f7260fe833f3	00823130	sr::State_Obey::vf10	100.0	47
@@ -12254,6 +12258,7 @@ matched/00889950_sr_Weapon_vf14.cpp	04b541071be0	00889950	sr::Weapon::vf14	100.0
 matched/00889980_sr__Weapon__vf28.cpp	b15cc62d53df	00889980	sr::Weapon::vf28	100.0	100
 matched/008899f0_FUN_008899f0.cpp	5df9b9b06340	008899f0	FUN_008899f0	100.0	91
 matched/0088a190_Handle_GetFloat0x4E0.cpp	7b30b9c5e636	0088a190	Handle_GetFloat0x4E0	100.0	83
+matched/0088ccb0_sr_Weapon_vf24.cpp	cfb664bb1d8f	0088ccb0	sr::Weapon::vf24	100.0	173
 matched/0088cd60_sr_Weapon_vf2E.cpp	3f06b6fa0d77	0088cd60	sr::Weapon::vf2E	100.0	149
 matched/0088ce00_Obj_UpdateFlagFromTimer.cpp	429020756c4c	0088ce00	Obj_UpdateFlagFromTimer	100.0	153
 matched/0088cea0_Lookup_GetFlagByHandle.cpp	f68a30f97e53	0088cea0	Lookup_GetFlagByHandle	100.0	95
@@ -12441,6 +12446,7 @@ matched/0089ea00_std_bad_alloc_ctor_dtor.cpp	86db9633597f	0089ea00	std::bad_allo
 matched/0089eda0_Global_ReleaseSlot9de0.cpp	453fc902a296	0089eda0	Global_ReleaseSlot9de0	100.0	29
 matched/0089ef20_sr_AIControlsManager_vf00.cpp	75c252e36fc3	0089ef20	sr::AIControlsManager::vf00	100.0	33
 matched/0089ef50_std_bad_alloc_ctor_dtor.cpp	e3e0a8e158dc	0089ef50	std::bad_alloc::ctor_dtor	100.0	253
+matched/0089f050_sr_AIControlsManager_vf01.cpp	79f20586bb85	0089f050	sr::AIControlsManager::vf01	100.0	173
 matched/0089f330_Global_ReleaseSingletonK.cpp	af0e1b2e3fe0	0089f330	Global_ReleaseSingletonK	100.0	29
 matched/0089f730_Copy_PairRange.cpp	7f7eff46120f	0089f730	Copy_PairRange	100.0	49
 matched/0089f8f0_std_length_error_ctor_dtor.cpp	3874ed969f46	0089f8f0	std::length_error::ctor_dtor	100.0	95
