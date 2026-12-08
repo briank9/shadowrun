@@ -1,0 +1,3 @@
+00a3eb40	98.6	1300	34	/O2 /Gy	hkQuaternion::setShortestRotation; x87 operand order in cross.y stuck
+00ba866e	100.0	240	1	/O1 /Gy	XUI-lib context reset
+00baca79	100.0	30	1	/O1 /Gy /Gz	already matched earlier (libpng png_read_destroy), verified
