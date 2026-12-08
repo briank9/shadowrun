@@ -1593,6 +1593,7 @@ matched/00450fe0_Wrap_Vec4TempInvoke.cpp	fdabccd38aef	00450fe0	Wrap_Vec4TempInvo
 matched/00451020_Query_ReadVec3ResultByHandle.cpp	22c446b804e2	00451020	Query_ReadVec3ResultByHandle	100.0	53
 matched/00451060_Range_IsIndexVisible.cpp	7931a4614d23	00451060	Range_IsIndexVisible	100.0	58
 matched/004510a0_Probe_PrimaryOrFallbackB.cpp	beedd951122f	004510a0	Probe_PrimaryOrFallbackB	100.0	53
+matched/004510e0_CSettings_Control_Xbox_Advanced_vf02.cpp	8ae03ab96878	004510e0	CSettings_Control_Xbox_Advanced::vf02	100.0	251
 matched/00451240_CSettings_Control_Xbox_Advanced_vf04.cpp	ba2eebd0c1b9	00451240	CSettings_Control_Xbox_Advanced::vf04	41.0	61
 matched/00451280_Scene_LoadShellAndTransition.cpp	8d0d53d9e535	00451280	Scene_LoadShellAndTransition	100.0	409
 matched/00451420_Shell_GoToScreen.cpp	a40db3afc57e	00451420	Shell_GoToScreen	100.0	409
@@ -14151,6 +14152,7 @@ matched/008b3fa0_sr_srMissionDeathMatch_vf00.cpp	5d3188847b8e	008b3fa0	sr::srMis
 matched/008b40c0_std_bad_alloc_ctor_dtor.cpp	590b767ec50b	008b40c0	std::bad_alloc::ctor_dtor	100.0	253
 matched/008b41c0_Global_ReleaseObj_01959e10.cpp	6cac1918c1d8	008b41c0	Global_ReleaseObj_01959e10	100.0	29
 matched/008b4290_sr_srMissionExtraction_vf00.cpp	89d9f763d1d0	008b4290	sr::srMissionExtraction::vf00	100.0	33
+matched/008b4700_Obj_ClearMatchingSlots.cpp	ac319cfca80d	008b4700	Obj_ClearMatchingSlots	100.0	250
 matched/008b4b30_sr_srMissionExtraction_vf1B.cpp	1600c8d1116d	008b4b30	sr::srMissionExtraction::vf1B	99.2	1177
 matched/008b54a0_std_bad_alloc_ctor_dtor.cpp	b785352d274b	008b54a0	std::bad_alloc::ctor_dtor	100.0	253
 matched/008b55a0_Global_ReleasePtr_01959e14.cpp	67904cd4d876	008b55a0	Global_ReleasePtr_01959e14	100.0	29
@@ -14344,6 +14346,7 @@ matched/008c1630_sr_WeaponAnimTransitionState_vf00.cpp	ffe643ebb23e	008c1630	sr:
 matched/008c1660_sr_WeaponAnimTransitionState_vf01.cpp	55bc3a79ab1e	008c1660	sr::WeaponAnimTransitionState::vf01	100.0	46
 matched/008c16a0_sr_WeaponAnimStateEngine_vf07.cpp	68ceb7582b74	008c16a0	sr::WeaponAnimStateEngine::vf07	100.0	157
 matched/008c1740_Obj_SetOwnerAndRefreshSubs.cpp	127e3b398eeb	008c1740	Obj_SetOwnerAndRefreshSubs	100.0	243
+matched/008c1840_Obj_LookupAndNotify.cpp	0b72babe386f	008c1840	Obj_LookupAndNotify	91.6	250
 matched/008c2390_Check_ObjTypeAndFlag.cpp	46538f95baec	008c2390	Check_ObjTypeAndFlag	100.0	52
 matched/008c23d0_Objs_SetWeightOne.cpp	6127688cf09a	008c23d0	Objs_SetWeightOne	100.0	215
 matched/008c24b0_sr_WeaponAnimStateEngine_vf1E.cpp	be9687e9883e	008c24b0	sr::WeaponAnimStateEngine::vf1E	100.0	49
@@ -15376,6 +15379,7 @@ matched/00946e40_Wrap_BitstreamWrite32B.cpp	bbaf3d167e30	00946e40	Wrap_Bitstream
 matched/00946e60_Wrap_BitstreamRead32.cpp	f47e5161a75b	00946e60	Wrap_BitstreamRead32	100.0	34
 matched/00947130_sr_EntityRemovedChange_ctor_dtor.cpp	f53450b8684e	00947130	sr::EntityRemovedChange::ctor_dtor	100.0	36
 matched/00947160_sr_EntityAlignmentChange_ctor_dtor.cpp	273663fa050e	00947160	sr::EntityAlignmentChange::ctor_dtor	100.0	43
+matched/00947190_sr_EntityAlignmentChange_vf04.cpp	e1ad0f82c9a0	00947190	sr::EntityAlignmentChange::vf04	100.0	250
 matched/00947290_sr_ObjectGroupIDChange_ctor_dtor.cpp	bd85a4c1b8d0	00947290	sr::ObjectGroupIDChange::ctor_dtor	100.0	43
 matched/00947610_sr_BipedWeaponChange_ctor_dtor.cpp	85b8cad09735	00947610	sr::BipedWeaponChange::ctor_dtor	100.0	141
 matched/009476a0_sr_BipedWeaponChange_ctor_dtor.cpp	0e34071a37c6	009476a0	sr::BipedWeaponChange::ctor_dtor	100.0	40
@@ -15502,6 +15506,7 @@ matched/00974d50_Array_FillCopyN.cpp	0988a84088fa	00974d50	Array_FillCopyN	100.0
 matched/00974d80_Vec_InsertRangeC.cpp	68f45ee15274	00974d80	Vec_InsertRangeC	100.0	439
 matched/00975060_Record_CopyFields_00975060.cpp	c1bbe1bb0ae5	00975060	Record_CopyFields_00975060	100.0	139
 matched/009750f0_Array4_IndexOfB.cpp	9bf6611adaa6	009750f0	Array4_IndexOfB	100.0	68
+matched/00975270_Vec_ResizeAndInitRecords.cpp	15c7462b802d	00975270	Vec_ResizeAndInitRecords	100.0	250
 matched/00975370_Heap_SortPtrsByComparator.cpp	a6693d0d5fd9	00975370	Heap_SortPtrsByComparator	100.0	74
 matched/00975950_std_bad_alloc_ctor_dtor.cpp	0ab006ea11b3	00975950	std::bad_alloc::ctor_dtor	13.3	1639
 matched/00975fd0_Vec80_AllocAndConstruct.cpp	02291db8aae1	00975fd0	Vec80_AllocAndConstruct	100.0	163
@@ -16811,7 +16816,9 @@ matched/00acca80_Scene_EndUpdateRefB.cpp	1f06ae7f0d3c	00acca80	Scene_EndUpdateRe
 matched/00accf30_Phys_RemoveBroadPhaseEntryScoped.cpp	939558d20e2f	00accf30	Phys_RemoveBroadPhaseEntryScoped	100.0	150
 matched/00acd1e0_Tree_DispatchMatchType7.cpp	9c103c7e486a	00acd1e0	Tree_DispatchMatchType7	100.0	149
 matched/00acd470_Collect_MatchingEntries.cpp	5e922ef0b2b3	00acd470	Collect_MatchingEntries	100.0	226
+matched/00ace730_Pool_SortAndReleaseEntries.cpp	ab878ea66ed1	00ace730	Pool_SortAndReleaseEntries	100.0	250
 matched/00acee30_Collision_ScratchVtbl10Call.cpp	be880020e0a0	00acee30	Collision_ScratchVtbl10Call	100.0	235
+matched/00acff90_Phys_PropagateFlagsToChildren.cpp	c55a3dac3328	00acff90	Phys_PropagateFlagsToChildren	100.0	254
 matched/00ad07d0_Lookup_ValueOrDefault200.cpp	e1db26191f18	00ad07d0	Lookup_ValueOrDefault200	100.0	25
 matched/00ad1030_Stub_NoOp_00ad1030.cpp	b902d8102f64	00ad1030	Stub_NoOp_00ad1030	100.0	1
 matched/00ad1250_Stats_Accumulate.cpp	39fdb83607f2	00ad1250	Stats_Accumulate	23.8	42
@@ -18225,6 +18232,7 @@ matched/00b9ed97_Obj_DispatchOpByCode.cpp	1cadce16201e	00b9ed97	Obj_DispatchOpBy
 matched/00b9edd4_Xui_CandidateListClassLookup.cpp	7a235a7e8308	00b9edd4	Xui_CandidateListClassLookup	100.0	81
 matched/00b9ee5a_Mem_FreeIfNonNull.cpp	c3c931ec4332	00b9ee5a	Mem_FreeIfNonNull	100.0	28
 matched/00b9f3b1_Reg_ReadStringValues.cpp	e02d568c4116	00b9f3b1	Reg_ReadStringValues	100.0	136
+matched/00b9f439_Input_SendInput.cpp	3f3689c26601	00b9f439	Input_SendInput	100.0	250
 matched/00b9f7cc_Xui_RegisterMultilineEdit.cpp	8e09ee9293e5	00b9f7cc	Xui_RegisterMultilineEdit	100.0	87
 matched/00b9f833_Xui_RegisterListClasses.cpp	d548879bbfd9	00b9f833	Xui_RegisterListClasses	100.0	81
 matched/00b9f992_Obj_ZeroInit3.cpp	b4bb5a3e1fec	00b9f992	Obj_ZeroInit3	100.0	17
@@ -18922,6 +18930,7 @@ matched/00bccbe0_Stream_ReadBlockAdvance.cpp	aadc5bc0190c	00bccbe0	Stream_ReadBl
 matched/00bccc70_Stream_WriteRecordHeader.cpp	aeab6a860654	00bccc70	Stream_WriteRecordHeader	100.0	60
 matched/00bccd60_Node_DetachAndUpdateCounters.cpp	b17fda1b0861	00bccd60	Node_DetachAndUpdateCounters	100.0	37
 matched/00bccdd0_std_bad_alloc_ctor_dtor.cpp	3aed44b6fac9	00bccdd0	std::bad_alloc::ctor_dtor	100.0	177
+matched/00bcce90_std_bad_alloc_ctor_dtor.cpp	92a969841adc	00bcce90	std::bad_alloc::ctor_dtor	100.0	250
 matched/00bccf90_std_bad_alloc_ctor_dtor.cpp	9c8ba07afba8	00bccf90	std::bad_alloc::ctor_dtor	100.0	221
 matched/00bcd070_std_bad_alloc_ctor_dtor.cpp	23f4d899a636	00bcd070	std::bad_alloc::ctor_dtor	100.0	174
 matched/00bcd120_Wrap_InvokeVirtual44Out.cpp	08b6d95adec5	00bcd120	Wrap_InvokeVirtual44Out	100.0	52
@@ -19100,6 +19109,7 @@ matched/00bdb530_hkOffsetOnlyStreamWriter_vf07.cpp	a611c4e28f87	00bdb530	hkOffse
 matched/00bdb540_hkOffsetOnlyStreamWriter_vf02.cpp	a26cff8bd0ab	00bdb540	hkOffsetOnlyStreamWriter::vf02	100.0	10
 matched/00bdb550_hkOffsetOnlyStreamWriter_vf05.cpp	08552568bec0	00bdb550	hkOffsetOnlyStreamWriter::vf05	100.0	10
 matched/00bdb580_hkOffsetOnlyStreamWriter_vf00.cpp	d442d6ac71b2	00bdb580	hkOffsetOnlyStreamWriter::vf00	100.0	49
+matched/00bdbd80_Phys_RayCastSetup.cpp	e456de073092	00bdbd80	Phys_RayCastSetup	100.0	250
 matched/00bdbf20_Obj_DispatchEntriesVirtual.cpp	f02b9e81ebaf	00bdbf20	Obj_DispatchEntriesVirtual	74.6	59
 matched/00bdc3d0_hkNullBroadPhaseListener_vf00.cpp	4b3ceff508b0	00bdc3d0	hkNullBroadPhaseListener::vf00	100.0	49
 matched/00bdc980_hkNullBroadPhaseListener_vf02.cpp	8af6ecd36b98	00bdc980	hkNullBroadPhaseListener::vf02	100.0	3

@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-08 07:36 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-08 07:44 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 16,843 | 25,918 | `█████████████░░░░░░░` 64.99% |
-| **Code bytes** | 1,444,233 | 5,695,086 | `█████░░░░░░░░░░░░░░░` 25.36% |
-| Close (90-99.9%) | 158 | | |
+| **Functions** | 16,852 | 25,918 | `█████████████░░░░░░░` 65.02% |
+| **Code bytes** | 1,446,484 | 5,695,086 | `█████░░░░░░░░░░░░░░░` 25.40% |
+| Close (90-99.9%) | 159 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **213 functions/hour** (at this pace the remaining 9,075 would take ~2 days).
+Recent pace: **211 functions/hour** (at this pace the remaining 9,066 would take ~2 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **213 functions/hour** (at this pace the remaining 9,075 would take
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,875 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,207 | 5,339 | `██████░░░░░░░░░` 41.3% |
-| 128-511 | 4,222 | 6,924 | `█████████░░░░░░` 61.0% |
+| 128-511 | 4,231 | 6,924 | `█████████░░░░░░` 61.1% |
 | 512-2047 | 116 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -36,12 +36,12 @@ Recent pace: **213 functions/hour** (at this pace the remaining 9,075 would take
 
 | area | done | total | |
 |---|---:|---:|---|
-| `Obj` | 1,070 | 1,596 | `██████████░░░░░` 67.0% |
-| `std::bad_alloc` | 1,043 | 1,381 | `███████████░░░░` 75.5% |
+| `Obj` | 1,071 | 1,596 | `██████████░░░░░` 67.1% |
+| `std::bad_alloc` | 1,044 | 1,381 | `███████████░░░░` 75.6% |
 | `Wrap` | 873 | 983 | `█████████████░░` 88.8% |
 | `unnamed (FUN_...)` | 499 | 954 | `████████░░░░░░░` 52.3% |
 | `Class` | 428 | 646 | `██████████░░░░░` 66.3% |
-| `Vec` | 440 | 590 | `███████████░░░░` 74.6% |
+| `Vec` | 441 | 590 | `███████████░░░░` 74.7% |
 | `List` | 399 | 506 | `████████████░░░` 78.9% |
 | `Global` | 421 | 455 | `██████████████░` 92.5% |
 | `Tree` | 417 | 452 | `██████████████░` 92.3% |
@@ -59,32 +59,32 @@ Recent pace: **213 functions/hour** (at this pace the remaining 9,075 would take
 | `Handle` | 132 | 161 | `████████████░░░` 82.0% |
 | `sr::Biped` | 76 | 154 | `███████░░░░░░░░` 49.4% |
 | `Singleton` | 137 | 150 | `██████████████░` 91.3% |
-| `Pool` | 57 | 133 | `██████░░░░░░░░░` 42.9% |
+| `Pool` | 58 | 133 | `███████░░░░░░░░` 43.6% |
 | `Anim` | 24 | 123 | `███░░░░░░░░░░░░` 19.5% |
 
 ## Who is working on what
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | - | 1,046 |
+| briank9 | - | 1,056 |
 | Bryman360 | 12: big_936, big_937, big_938, big_940, big_941, big_942, big_943, big_944, big_945, big_946, big_947, big_948 | 297 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [00b9f439](../matched/00b9f439_Input_SendInput.cpp) | `Input_SendInput` | 250 |
+| [00acff90](../matched/00acff90_Phys_PropagateFlagsToChildren.cpp) | `Phys_PropagateFlagsToChildren` | 250 |
+| [004510e0](../matched/004510e0_CSettings_Control_Xbox_Advanced_vf02.cpp) | `CSettings_Control_Xbox_Advanced::vf02` | 251 |
+| [00ace730](../matched/00ace730_Pool_SortAndReleaseEntries.cpp) | `Pool_SortAndReleaseEntries` | 250 |
+| [00bdbd80](../matched/00bdbd80_Phys_RayCastSetup.cpp) | `Phys_RayCastSetup` | 250 |
+| [008b4700](../matched/008b4700_Obj_ClearMatchingSlots.cpp) | `Obj_ClearMatchingSlots` | 250 |
+| [00975270](../matched/00975270_Vec_ResizeAndInitRecords.cpp) | `Vec_ResizeAndInitRecords` | 250 |
+| [00bcce90](../matched/00bcce90_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 250 |
+| [00947190](../matched/00947190_sr_EntityAlignmentChange_vf04.cpp) | `sr::EntityAlignmentChange::vf04` | 250 |
+| [0087db50](../matched/0087db50_sr_Gust_vf39.cpp) | `sr::Gust::vf39` | 250 |
+| [00817470](../matched/00817470_sr_Bot_Resurrection_ctor_dtor.cpp) | `sr::Bot_Resurrection::ctor_dtor` | 250 |
+| [007c2c00](../matched/007c2c00_sr_humanPlayer_vf26.cpp) | `sr::humanPlayer::vf26` | 250 |
 | [00770660](../matched/00770660_Ray_SetFromPoints.cpp) | `Ray_SetFromPoints` | 250 |
 | [00761f30](../matched/00761f30_sr_srGameTypeDeathMatch_vf02.cpp) | `sr::srGameTypeDeathMatch::vf02` | 250 |
-| [00817470](../matched/00817470_sr_Bot_Resurrection_ctor_dtor.cpp) | `sr::Bot_Resurrection::ctor_dtor` | 250 |
 | [00752b30](../matched/00752b30_sr_srGameType_vf96.cpp) | `sr::srGameType::vf96` | 250 |
-| [0087db50](../matched/0087db50_sr_Gust_vf39.cpp) | `sr::Gust::vf39` | 250 |
-| [007c2c00](../matched/007c2c00_sr_humanPlayer_vf26.cpp) | `sr::humanPlayer::vf26` | 250 |
-| [00712e20](../matched/00712e20_Map_EventCodeToSoundId.cpp) | `Map_EventCodeToSoundId` | 250 |
-| [004b2850](../matched/004b2850_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 250 |
-| [00499170](../matched/00499170_Cache_ReleaseBlockRange.cpp) | `Cache_ReleaseBlockRange` | 250 |
-| [0045fcb0](../matched/0045fcb0_ControlsMenu_BindControls.cpp) | `ControlsMenu_BindControls` | 250 |
-| [00b3d2e0](../matched/00b3d2e0_Xform_ApplyMatrixToVec4Array.cpp) | `Xform_ApplyMatrixToVec4Array` | 248 |
-| [008a52c0](../matched/008a52c0_Class_InitFromSharedRefs.cpp) | `Class_InitFromSharedRefs` | 249 |
-| [00b47d70](../matched/00b47d70__anon_859F87D3_PackfileObjectsCollector_vf01.cpp) | `_anon_859F87D3::PackfileObjectsCollector::vf01` | 248 |
-| [00820ce0](../matched/00820ce0_sr_State_Panic_vf01.cpp) | `sr::State_Panic::vf01` | 249 |
-| [00bf2260](../matched/00bf2260_Math_ComputeLinearError.cpp) | `Math_ComputeLinearError` | 247 |

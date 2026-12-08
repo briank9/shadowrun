@@ -1,0 +1,3 @@
+00ace730	100.0	420	14	/O2 /Gy /EHsc	Havok entry pool; volatile count decrement for add [mem],-1; size via getSize() in loop conds fixed ecx/edx swap; no SSE2 kills cmov
+00acff90	100.0	29	1	/O2 /Gy /EHsc	sister of 00ace730 (same Entry bitfields); real size 254 (TSV 250)
+00b9f439	100.0	53	2	/O1 /Oy- /Gy	IME candidate select -> SendInput; global copied to a local first to get load order; memset intrinsic on the INPUT union
