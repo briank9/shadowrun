@@ -1,0 +1,3 @@
+007249d0	100.0	420	8	default	NetLock guard + lazy LogSlot (obj->On(level) form) + locked list push_back
+009068a0	100.0	47	2	default	HUDControl Vec(Buy(0)) keeps EH frame w/o state stores; static Col{1,0,0,1} + memberwise operator=
+00922df0	100.0	27	1	default	ctor: Id{0,0}, 2 WS (operator= release/addref), NodeRef (0x47c770 operator=), body assigns in source order

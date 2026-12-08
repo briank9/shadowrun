@@ -1,0 +1,3 @@
+008fc740	100.0	5	1	default	base vf02 + 24 member Save calls
+00aced10	100.0	59	1	/O2 /Gy /arch:SSE2	hkpWorldOperationUtil::removeEntityBP shape, hkLocalArray template from 00acebf0
+00b65100	100.0	35	2	/O2 /Gy /arch:SSE2 /GS-	hkConstraintUtils motors switch + HK_WARN (hkErrStream is 12 bytes)

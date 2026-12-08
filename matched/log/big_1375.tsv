@@ -1,0 +1,3 @@
+00aa47b0	100.0	16	1	default	hkpWorld::addEntity, copy of removeEntity sister 00aa48d0
+00b39b50	97.1	389	96	/O2 /Gy /EHsc	Havok x87: all verts of 2 arrays below planes (hkBool ret); x-product fld operand swapped; ~85 compiles were scripted brute force
+00b56cd0	100.0	154	25	/O2 /Gy /EHsc	Havok x87 position-change mask; eps must be a float literal (fcom [mem]) not an extern global
