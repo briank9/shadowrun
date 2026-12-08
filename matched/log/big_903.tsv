@@ -1,0 +1,3 @@
+00af3550	12.8	900	16	/O2 /Gy	static reg-ABI callee (eax/ecx + 2 stack args); plain cl always reg-passes 3 params, likely LTCG-only convention; best other variant 36.0 with wrong float order
+0042cc10	100.0	150	1	-	MATCH first try
+004ae500	100.0	120	1	-	MATCH first try (BlendSlot vf02 template)
