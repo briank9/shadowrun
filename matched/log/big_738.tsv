@@ -1,0 +1,3 @@
+008862c0	100.0	60	1	-	static zero Vec3 guard x2, record reset
+00906120	100.0	120	1	-	real size 206 (TSV 199); dtor with inline ptr-vector member
+00908aa0	100.0	40	1	-	real size 206 (TSV 199); twin of 00906120 (member +0xb4)

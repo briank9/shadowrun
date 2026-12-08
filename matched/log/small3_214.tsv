@@ -1,0 +1,20 @@
+008bf730	100.0	70	2	-	MATCH sr::ReloadComboHolder::vf0C (inline child array, virtual slot 12 call)
+008c04e0	100.0	25	1	-	MATCH sr::MeleeComboHolder::vf0C (same shape, count at +0x1c)
+008dc880	100.0	112	9	-	MATCH Class_CheckThresholdActive; bool via `bad = flag && read<=thr; return !bad;`
+0093a920	100.0	25	1	-	MATCH sr::BipedResurrectionChange::vf00 (deleting dtor, base vptr store trails the member free)
+00940110	100.0	25	2	-	MATCH Obj_ResetPendingFlag (state byte +0x833, slot array +0x838, flag +0x848)
+00943850	41.0	40	4	-	Wrap_ListEraseByKeyField: original does this+0x85c add after the key push in each branch; ours hoists it
+00952ef0	4.9	50	3	-	Obj_MatchesTwoPairs: original keeps a1/b0 in esi (push esi), ours uses cmp [mem]; 3 variants same score
+009538c0	63.9	35	4	-	Array_CopyRecords20: register swap only (original cursor in ecx, dst in eax); 4 variants
+00954720	100.0	20	2	-	MATCH Array_FillStruct0x14 (loop `while (count > 0)` gives ja)
+00979770	11.5	16	3	-	Obj_InitFromRefAndFlags: original moves this to eax first and keeps ref in ecx; ours keeps this in ecx
+00984a20	100.0	20	1	-	MATCH sr::PlayerUpdate::ctor_dtor (base ctor call with 10,a,b,c,0; vptr then two zero fields)
+00a1284f	67.2	45	3	/O1 /Oy- /hotpatch /Gy	_StringCopyWorkerA@12: loop/break shape right; original cmp's count against literal 0 after loop, ours uses eax
+00a4afd0	100.0	25	2	-	MATCH Tls_ShutdownThreadState (TlsGetValue through a local copy of the global fn pointer)
+00a502d0	21.3	30	2	-	Read_SignedByWidth: original keeps a zero in esi across the call (push esi; xor esi,esi); ours does not
+00a51180	100.0	20	1	-	MATCH Map_LookupLinearPair
+00abdbd0	34.4	40	2	-	FUN_00abdbd0: original keeps *p in ecx for the xor after the zero test; ours folds the zero into the xor
+00af2630	100.0	25	2	-	MATCH Slots_FlushThreeEntries (vcall via cast fn ptr, `((VFn)(*(void***)obj)[4])(obj,s,p4)`)
+00af7820	100.0	15	1	-	MATCH Class_CopyHeaderState (8 float + 1 int copy, returns this)
+00b46f00	100.0	40	2	-	MATCH Obj_SetDataOrDefault (fallback path keeps vtable in a local, real vcall)
+00b49170	100.0	30	4	-	MATCH Buffer_FreeTlsStride8 (`if ((cnt & 0x80000000) == 0)` gives js; TlsGetValue via global fn pointer)

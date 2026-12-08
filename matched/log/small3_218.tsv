@@ -1,0 +1,20 @@
+0082b380	100.0	25	2	-	matched first try
+008328d0	100.0	42	2	-	matched (2nd arg is the store target, first arg is the call receiver)
+00837260	100.0	13	2	-	matched; same shape as the State_Search/Close family
+008b8640	100.0	20	2	-	matched: vcall slots 0x1a0/0x1a8 via a macro-declared vtable
+00940150	100.0	11	2	-	matched first try (member fn, thiscall no args)
+00a49e10	100.0	19	2	-	matched: cast fn-ptr call via __thiscall typedef, TLS imports dllimport
+00a4c4a0	100.0	20	2	-	real size 65 (TSV 62); chain walk with ret 4 member
+00a63570	11.3	23	3	-	stuck: original copies this to eax before loading arg2; pointer-local variants gave same 11.3
+00ac0ad0	100.0	16	3	-	matched: float copies via local dest pointer, tail call to member
+00b59e80	100.0	16	2	-	matched: cast vtable slot call (eax), args pushed in natural order
+00b7728b	100.0	10	2	/O1 /Oy- /Gy	matched: stdcall with address-taken handle param
+00b80bab	40.3	31	4	/O1 /Oy- /Gy /GS-	stuck: original has mov ecx,eax before test (extra 2 bytes); memset(&st[1],0,12) gives the zero shape
+00b8989f	100.0	21	3	/O1 /Gy	matched: for-loop with jmp-to-condition needs /O1 (default /O2 rotated it)
+0082ce70	100.0	0	0	-	already MATCH in repo
+00833670	100.0	0	0	-	already MATCH in repo
+00837820	100.0	0	0	-	already MATCH in repo
+0083e210	100.0	0	0	-	already MATCH in repo
+0083eb70	100.0	0	0	-	already MATCH in repo
+00899bc0	100.0	0	0	-	already MATCH in repo
+00b85b13	100.0	0	0	-	already MATCH in repo
