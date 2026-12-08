@@ -4000,6 +4000,7 @@ matched/0051e120_Adept_GameTypeRounds_vf51.cpp	fed8675a1b7d	0051e120	Adept::Game
 matched/0051e180_Adept_GameTypeRounds_vf54.cpp	0dacc5b0966e	0051e180	Adept::GameTypeRounds::vf54	100.0	17
 matched/0051e360_Adept_GameTypeRounds_vf5C.cpp	5dfcef0d0777	0051e360	Adept::GameTypeRounds::vf5C	100.0	38
 matched/0051e390_std_bad_alloc_ctor_dtor.cpp	7ad26481231e	0051e390	std::bad_alloc::ctor_dtor	100.0	242
+matched/0051ec30_Adept_GameTypeRounds_vf3E.cpp	c75a4a25a918	0051ec30	Adept::GameTypeRounds::vf3E	100.0	166
 matched/0051ece0_Global_ReleaseSlot3d8.cpp	88ffd8937320	0051ece0	Global_ReleaseSlot3d8	100.0	29
 matched/0051efb0_std_bad_alloc_ctor_dtor.cpp	ae522c6c4e8f	0051efb0	std::bad_alloc::ctor_dtor	100.0	253
 matched/0051f0b0_Adept_GameTypeMapReference_vf00.cpp	27fa76321db4	0051f0b0	Adept::GameTypeMapReference::vf00	100.0	33
@@ -4100,6 +4101,7 @@ matched/0052a6a0_Table_LookupValueById_0052a6a0.cpp	48bbbd4fcb90	0052a6a0	Table_
 matched/0052a8b0_Adept_Entity_Save.cpp	c5f71d7f856b	0052a8b0	Adept::Entity::Save	100.0	150
 matched/0052a950_Archive_ReadPolymorphicObject.cpp	ee0f2bb46e2a	0052a950	Archive_ReadPolymorphicObject	16.2	398
 matched/0052b290_Adept_Entity_vf25.cpp	9742e0514127	0052b290	Adept::Entity::vf25	100.0	130
+matched/0052b320_Adept_Entity_vf28.cpp	afe5cc19353e	0052b320	Adept::Entity::vf28	100.0	166
 matched/0052b3d0_Adept__Entity__vf27.cpp	daa24107ec35	0052b3d0	Adept::Entity::vf27	100.0	94
 matched/0052b670_Adept__Entity__vf3E.cpp	3b3ee7ec82d2	0052b670	Adept::Entity::vf3E	100.0	120
 matched/0052bd20_Adept_Entity_vf13.cpp	9863eee811db	0052bd20	Adept::Entity::vf13	100.0	3
@@ -4429,6 +4431,7 @@ matched/0053d970_Elemental_Camera_vf1B.cpp	93509c043f8f	0053d970	Elemental::Came
 matched/0053d9c0_Class_FreeMember0x0Alt.cpp	0ff30b402e36	0053d9c0	Class_FreeMember0x0Alt	100.0	20
 matched/0053e030_Generic_FrameClock_vf00.cpp	31e1e4488f5a	0053e030	Generic::FrameClock::vf00	100.0	33
 matched/0053e250_Dtor_FreeOwnedPtrAt8.cpp	762d9e2e6b22	0053e250	Dtor_FreeOwnedPtrAt8	100.0	21
+matched/0053e270_Elemental_Camera_ctor_dtor.cpp	63156bdc1fa2	0053e270	Elemental::Camera::ctor_dtor	100.0	166
 matched/0053e320_Elemental_Camera_vf29.cpp	1a4aa48511e3	0053e320	Elemental::Camera::vf29	100.0	3
 matched/0053e330_Elemental_Camera_vf2A.cpp	19fca44b5a42	0053e330	Elemental::Camera::vf2A	100.0	3
 matched/0053e340_Elemental_Camera_vf2B.cpp	aa0fe14b1763	0053e340	Elemental::Camera::vf2B	100.0	3
@@ -4713,6 +4716,7 @@ matched/0056b990_Elemental_TonemapControl_vf0F.cpp	4345fb23b5e7	0056b990	Element
 matched/0056c9e0_Struct_CopyFromDwords.cpp	6da9e892b7e1	0056c9e0	Struct_CopyFromDwords	100.0	900
 matched/0056d150_Obj_InitWithParam.cpp	6e3954bce1f9	0056d150	Obj_InitWithParam	100.0	44
 matched/0056d180_Fade_SetDuration.cpp	375be463e78b	0056d180	Fade_SetDuration	100.0	131
+matched/0056d210_Node_SetNegatedAndReset.cpp	fe0af7aad549	0056d210	Node_SetNegatedAndReset	100.0	166
 matched/0056d310_std_bad_alloc_ctor_dtor.cpp	ab5bf9f42057	0056d310	std::bad_alloc::ctor_dtor	100.0	250
 matched/0056d410_Elemental_TonemapControl_vf00.cpp	112164af19de	0056d410	Elemental::TonemapControl::vf00	100.0	33
 matched/0056d8c0_Global_ReleaseObj01279B68.cpp	fe18feb5b823	0056d8c0	Global_ReleaseObj01279B68	100.0	29
@@ -6183,6 +6187,7 @@ matched/005ec5a0_Array_ElemAddr8.cpp	fdfb3988774a	005ec5a0	Array_ElemAddr8	100.0
 matched/005ec640_Wrap_Forward_005926c0.cpp	513dfb437553	005ec640	Wrap_Forward_005926c0	100.0	77
 matched/005ec690_VectorF32_Reserve.cpp	be12dce160f6	005ec690	VectorF32_Reserve	100.0	226
 matched/005ec780_Wrap_ForwardThreeArgs_005ec780.cpp	94e36fc8882f	005ec780	Wrap_ForwardThreeArgs_005ec780	100.0	41
+matched/005ec7b0_Serialize_ReadFourIntsVec.cpp	c5e8d7540716	005ec7b0	Serialize_ReadFourIntsVec	100.0	166
 matched/005ee140_Vector_InsertIterAt8.cpp	9141010b255c	005ee140	Vector_InsertIterAt8	100.0	68
 matched/005efaa0_Vector_PushBack8.cpp	99aed6b7f85b	005efaa0	Vector_PushBack8	100.0	110
 matched/005efc30_Global_CopyDwordPair.cpp	27bd12a4c51a	005efc30	Global_CopyDwordPair	100.0	31
