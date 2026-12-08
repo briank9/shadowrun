@@ -1,0 +1,3 @@
+0093bf70	100.0	91	5	default	ctor; vptr after +0x94/+0xd8 = polymorphic class over NON-polymorphic base (base ctor body sets byte after its Hd member)
+0096e390	100.0	17	1	default	handle resolve (mid order) + two guarded cdecl calls
+00ae69f0	100.0	149	15	default	Havok: align(16) hkVector4 NRVO return (user copy ctor), unsigned index local, hkDeallocate(T* const&)

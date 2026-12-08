@@ -1,0 +1,3 @@
+0054e220	100.0	60	1	default	Stream<< count+entries, zero pad via inline by-value WriteInt
+005fbc90	100.0	420	4	/O2 /Gy /EHsc /arch:SSE2 /MD	ctor; real std::vector members keep the EH frame (stateless) via _Buy(0) throw path
+006801a0	100.0	100	1	default	derived Transaction virtual dtor, 2 WS members + out-of-line last member
