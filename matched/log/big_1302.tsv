@@ -1,0 +1,3 @@
+00653520	100.0	26	4	-	lazy log channel, g_log read early via LogObj*& helper param
+007892b0	100.0	15	3	-	ctor: Pair zero-ctor then =global, 4x V2 = static V2(g_zero,g_zero) implicit copy
+007c0300	100.0	124	8	/O2 /Gy /EHsc /arch:SSE2 /MD	ctor: member@0x108 + inline Settings (vtbl, vector<int,GameAlloc> @0x174 gives EH frame w/o state stores, Range::Set body stores)
