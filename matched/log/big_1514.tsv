@@ -1,0 +1,3 @@
+008cbfb0	100.0	84	3	-	dtor: body refptr releases + inline list member (split Tidy/clear, Mem_FreeOrRelease throw())
+0094ff00	100.0	117	8	-	CacheIter walk + new PlayerIdentifier(e, bool vcall) + CS-locked list push_back via inline Add(Value); align(8) on the register-held loop pointer, not on the iterator
+00959a60	100.0	23	1	-	thiscall ret 8; float ==0.0f on x87 return; Vec3 explicit memberwise operator= gives fld/fstp copies

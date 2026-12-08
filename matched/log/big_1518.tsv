@@ -1,0 +1,3 @@
+0090dd30	100.0	66	2	-	dtor; WS nested-if Free, ~PtrQueue throw() drops state 0 store
+00942bc0	100.0	68	4	-	handle mid-order Resolve; nested && condition + early return for the e test
+00985090	100.0	78	3	-	stdcall stream round-trip with ErrorLog local (copy of 0053a000); vcall on local needs a pointer
