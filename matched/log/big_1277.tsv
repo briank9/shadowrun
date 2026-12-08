@@ -1,0 +1,3 @@
+007b27d0	100.0	300	2	-	real size 268 (TSV 257); handle-table mid-order loop
+007c5440	100.0	240	3	-	handle mid-order; slot 0x58 called with 2 float args and with none (alias vtable struct)
+008ef820	100.0	150	2	-	serializer, copy of 007fe1c0 template

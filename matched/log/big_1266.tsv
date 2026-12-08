@@ -1,0 +1,3 @@
+004348d0	100.0	0	0	-	already MATCH in repo
+00489700	80.4	344	21	-	scoped CS lock + assert; original masks a dword load (and 0xffff) and hoists the data push before the branch (likely LTCG); volatile blk/d30 fix the trailing reloads
+004cb050	100.0	70	1	/O2 /Gy /EHsc /arch:SSE2 /MD	ClassData registration new T(WString(L"Adept::Application"),...) with 9-arg ctor; template 0046c080
