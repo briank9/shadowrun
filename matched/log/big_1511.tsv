@@ -1,0 +1,3 @@
+006f3010	100.0	240	2	-	lock guard + Array::Resize(0) delete[] of 0x280 elems
+0077e8e0	100.0	200	3	-	handle Resolve mid order; slots[i] indexing (not a Slot* local)
+007c4e70	100.0	150	2	-	two mid-order handle Resolves + FLT_MAX Vec3 local
