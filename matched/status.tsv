@@ -316,6 +316,7 @@ matched/00411680_List_RelinkNodeBeforeSentinel.cpp	3825aa2d8f20	00411680	?	0.0	0
 matched/00411710_RbTree_IncrementIter.cpp	23342b555d1c	00411710	RbTree_IncrementIter	100.0	75
 matched/00411760_TreeIter_Increment.cpp	d5a01fe2ee7a	00411760	TreeIter_Increment	100.0	75
 matched/004117c0_Tree_IterNext.cpp	c75bc72ab12e	004117c0	Tree_IterNext	100.0	75
+matched/00411810_std_bad_alloc_ctor_dtor.cpp	708976ad749b	00411810	std::bad_alloc::ctor_dtor	100.0	165
 matched/004118c0_std_bad_alloc_ctor_dtor.cpp	15cb06db73b4	004118c0	std::bad_alloc::ctor_dtor	100.0	147
 matched/00411960_w_wcscpy_s.cpp	74870b56be97	00411960	w_wcscpy_s	100.0	25
 matched/00411a10_std_Allocate_Elem1C.cpp	6811c5002ca1	00411a10	std::bad_alloc::ctor_dtor	100.0	145
@@ -1629,6 +1630,7 @@ matched/00458070_Sort_MergeDwords.cpp	e20ef5782430	00458070	Sort_MergeDwords	100
 matched/00458360_Vec_CopyAssignPairs.cpp	fb1f29476dbe	00458360	Vec_CopyAssignPairs	100.0	185
 matched/00458840_List_InitSentinel.cpp	170209f1b8cf	00458840	List_InitSentinel	100.0	45
 matched/00458870_Map_FindInsertPos.cpp	411aa129778f	00458870	Map_FindInsertPos	100.0	211
+matched/00458fd0_Wrap_MergeWithPredicateFree.cpp	7f26fc791e3f	00458fd0	Wrap_MergeWithPredicateFree	100.0	165
 matched/00459080_Obj_EnableAfterInit.cpp	70f8c94922d6	00459080	Obj_EnableAfterInit	100.0	19
 matched/00459860_Map_InsertWithHint.cpp	18519220e0a1	00459860	Map_InsertWithHint	100.0	417
 matched/00459e60_Tree_InitHeadNode.cpp	f8c420352b87	00459e60	Tree_InitHeadNode	100.0	43
@@ -2697,6 +2699,7 @@ matched/004b29b0_Anim_AnimHolder_vf0E.cpp	614ce0e0a4c7	004b29b0	Anim::AnimHolder
 matched/004b29d0_Anim_AnimHolder_vf0F.cpp	b85d4deccc5f	004b29d0	Anim::AnimHolder::vf0F	100.0	40
 matched/004b2a00_Anim_AnimHolder_vf20.cpp	bab69733c541	004b2a00	Anim::AnimHolder::vf20	100.0	30
 matched/004b2aa0_Handle_Resolve.cpp	d7258e781f44	004b2aa0	Handle_Resolve	100.0	69
+matched/004b2b90_Anim_AnimHolder_ctor_dtor.cpp	5f2add712218	004b2b90	Anim::AnimHolder::ctor_dtor	100.0	165
 matched/004b2c40_Anim_AnimHolder_vf18.cpp	e0e2593ca6fa	004b2c40	Anim::AnimHolder::vf18	100.0	3
 matched/004b2c50_Anim_AnimHolder_ctor_dtor.cpp	2c446ffcf700	004b2c50	Anim::AnimHolder::ctor_dtor	100.0	134
 matched/004b2de0_Anim_AnimHolder_vf02.cpp	4c25ff8ea45c	004b2de0	Anim::AnimHolder::vf02	100.0	105
@@ -4760,6 +4763,7 @@ matched/00571f30_std_bad_alloc_ctor_dtor.cpp	a0683b13d58c	00571f30	std::bad_allo
 matched/00572030_Elemental_LOD_vf00.cpp	9d9eba589623	00572030	Elemental::LOD::vf00	100.0	33
 matched/00572060_Global_ReleaseDtor_2.cpp	98418bbf5cba	00572060	Global_ReleaseDtor_2	100.0	29
 matched/00572090_Elemental_AtomList_vf13.cpp	bb9cdb0ab683	00572090	Elemental::AtomList::vf13	100.0	3
+matched/005720a0_Elemental_AtomList_vf02.cpp	c33ef3f60965	005720a0	Elemental::AtomList::vf02	100.0	165
 matched/00572150_Elemental__AtomList__vf0E.cpp	74a0cf548949	00572150	Elemental::AtomList::vf0E	100.0	132
 matched/005722e0_Elemental__AtomList__vf11.cpp	128735a68921	005722e0	Elemental::AtomList::vf11	100.0	112
 matched/00572670_Elemental_AtomList_vf00.cpp	8030bfc1b96c	00572670	Elemental::AtomList::vf00	100.0	33
@@ -6241,6 +6245,7 @@ matched/005f65a0_gaia_AIStimulus_vf16.cpp	4866ff67dec7	005f65a0	gaia::AIStimulus
 matched/005f65d0_gaia_AIStimulus_vf17.cpp	569a6f53d499	005f65d0	gaia::AIStimulus::vf17	100.0	34
 matched/005f66a0_std_length_error_ctor_dtor.cpp	7aca58184de6	005f66a0	std::length_error::ctor_dtor	100.0	95
 matched/005f67e0_Array_FillDword_2.cpp	00a832c1e5d1	005f67e0	Array_FillDword_2	100.0	30
+matched/005f69e0_gaia_AIStimulus_vf0E.cpp	eec8d1ae3e10	005f69e0	gaia::AIStimulus::vf0E	100.0	165
 matched/005f6a90_gaia_AIStimulus_vf0F.cpp	d41f2357ec20	005f6a90	gaia::AIStimulus::vf0F	100.0	165
 matched/005f6b70_Buf_FreeAndClear_7.cpp	39a6b47ddf83	005f6b70	Buf_FreeAndClear_7	100.0	46
 matched/005f6ba0_std_bad_alloc_ctor_dtor.cpp	f0b48914a608	005f6ba0	std::bad_alloc::ctor_dtor	100.0	76
@@ -16006,6 +16011,7 @@ matched/00ba0d0b_Cache_SweepIfEnabled.cpp	fa2c1fdd5ad7	00ba0d0b	Cache_SweepIfEna
 matched/00ba0d35_Lock_RunLockedCall.cpp	da8cdf966f91	00ba0d35	Lock_RunLockedCall	100.0	39
 matched/00ba0d5c_Table_ClearFieldLocked.cpp	4e9593208d79	00ba0d5c	Table_ClearFieldLocked	100.0	47
 matched/00ba0d8b_StrMap_EraseLockedIfEnabled.cpp	baf5771e8215	00ba0d8b	StrMap_EraseLockedIfEnabled	31.8	44
+matched/00ba0ddb_Map_AddNodeToBucket.cpp	fe8c12208564	00ba0ddb	Map_AddNodeToBucket	100.0	164
 matched/00ba0e7f_Map_AddNodeLocked.cpp	67da0834a591	00ba0e7f	Map_AddNodeLocked	21.2	52
 matched/00ba0f27_Path_ToBackslashes.cpp	13a5b48e244f	00ba0f27	Path_ToBackslashes	100.0	30
 matched/00ba0fb2_Obj_ReleaseField1cAndGet.cpp	4b95ff4c14a6	00ba0fb2	Obj_ReleaseField1cAndGet	100.0	26

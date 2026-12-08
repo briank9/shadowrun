@@ -1,0 +1,3 @@
+00ba0ddb	100.0	45	2	/O1 /Oy- /Gy	thiscall map add; explicit ReleaseChained+free instead of delete
+00411810	100.0	43	1	/O2 /Gy /EHsc /arch:SSE2 /MD	wide RcStr Reserve; new wchar_t[n+3] (inline placement op new[]) gives the mul/seto overflow size
+00458fd0	100.0	110	3	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 stdext::unchecked_merge<int*,int*,_Temp_iterator<int>,pred> via stable_sort sink (template 0045a050)
