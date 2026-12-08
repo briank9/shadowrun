@@ -4948,6 +4948,7 @@ matched/00585160_Obj_ReleaseRefcountedPtr.cpp	b6bac2180ebc	00585160	Obj_ReleaseR
 matched/00585190_Havok_BaseGroupRayCaster_ctor_dtor.cpp	0afaf785bbf9	00585190	Havok::BaseGroupRayCaster::ctor_dtor	100.0	26
 matched/005851c0_Havok_BaseGroupRayCaster_vf01.cpp	28b6cec7f198	005851c0	Havok::BaseGroupRayCaster::vf01	100.0	4
 matched/00585210_gaia_HavokManager_vf00.cpp	94a3fd0a857d	00585210	gaia::HavokManager::vf00	100.0	33
+matched/005853f0_Generic_TriggeredThread_ctor_dtor.cpp	466fe2175306	005853f0	Generic::TriggeredThread::ctor_dtor	100.0	169
 matched/00585920_Wrap_TableLookupWideString.cpp	9d673fd85b60	00585920	Wrap_TableLookupWideString	100.0	20
 matched/00585950_Class_InitLimitAndValue.cpp	6e5f7d791178	00585950	Class_InitLimitAndValue	100.0	31
 matched/00585990_Wrap_PoolReleaseNodes_B.cpp	1616698ca4b4	00585990	Wrap_PoolReleaseNodes_B	100.0	12
@@ -5459,6 +5460,7 @@ matched/005a9540_gaia_Action_Migrate_vf00.cpp	df22004f4bd1	005a9540	gaia::Action
 matched/005a9570_gaia_Action_Migrate_vf01.cpp	760e3c05c261	005a9570	gaia::Action_Migrate::vf01	100.0	68
 matched/005a95c0_gaia_Action_Migrate_vf02.cpp	0460beee318d	005a95c0	gaia::Action_Migrate::vf02	100.0	45
 matched/005a95f0_std_bad_alloc_ctor_dtor.cpp	3c64bfa13ab8	005a95f0	std::bad_alloc::ctor_dtor	100.0	244
+matched/005a9a80_State_TransitionChildren.cpp	4455bd084131	005a9a80	State_TransitionChildren	100.0	163
 matched/005a9d80_Shutdown_ReleaseGlobal279cfc.cpp	811921cf7851	005a9d80	Shutdown_ReleaseGlobal279cfc	100.0	29
 matched/005a9dc0_gaia_Action_Alignment_vf3A.cpp	ccecbe64e238	005a9dc0	gaia::Action_Alignment::vf3A	100.0	5
 matched/005a9dd0_gaia_Action_Alignment_vf3B.cpp	6c77a02567ef	005a9dd0	gaia::Action_Alignment::vf3B	100.0	3
@@ -5680,6 +5682,7 @@ matched/005b6380_Vector_InsertIterAt.cpp	11d2bcc823e7	005b6380	Vector_InsertIter
 matched/005b63d0_Wrap_005b5fd0.cpp	99f9d96ab4f8	005b63d0	Wrap_005b5fd0	100.0	27
 matched/005b6420_List_PushBackNode.cpp	49f1e21060af	005b6420	List_PushBackNode	100.0	76
 matched/005b6470_List_CopyNodes.cpp	d6c0458d3456	005b6470	List_CopyNodes	100.0	147
+matched/005b6890_List_RebuildFromIterator.cpp	dec1487e870f	005b6890	List_RebuildFromIterator	100.0	163
 matched/005b69e0_Thunk_RefArray_CopyAddRef.cpp	1c51faf3e688	005b69e0	Thunk_RefArray_CopyAddRef	100.0	41
 matched/005b6a10_Obj_RebuildEntryList.cpp	c3a6d1e6b59f	005b6a10	Obj_RebuildEntryList	100.0	140
 matched/005b6b00_gaia_Trigger_vf36.cpp	d5ea348c00f8	005b6b00	gaia::Trigger::vf36	100.0	31
@@ -6259,6 +6262,7 @@ matched/005f8860_Vec_InsertElementsAt.cpp	d240b0b96f02	005f8860	Vec_InsertElemen
 matched/005f8a20_Vec_ResizeAndFill.cpp	ccacf046333d	005f8a20	Vec_ResizeAndFill	100.0	105
 matched/005f8af0_gaia_AIBlackboard_vf07.cpp	40e693655b00	005f8af0	gaia::AIBlackboard::vf07	100.0	52
 matched/005f8b30_gaia_AIBlackboard_vf08.cpp	1d1ef454beec	005f8b30	gaia::AIBlackboard::vf08	97.8	131
+matched/005f8bc0_gaia_AIBlackboard_vf02.cpp	204e3e981681	005f8bc0	gaia::AIBlackboard::vf02	100.0	166
 matched/005f99e0_Score_ComputeTileCost.cpp	eb4f48465284	005f99e0	Score_ComputeTileCost	100.0	154
 matched/005f9cb0_Array_CopyDwords.cpp	4287fb5f016f	005f9cb0	Array_CopyDwords	100.0	37
 matched/005f9ce0_gaia_AIMap_PositionInfo_ctor_dtor.cpp	9dd1ce9fa72c	005f9ce0	gaia::AIMap_PositionInfo::ctor_dtor	100.0	118
@@ -6818,6 +6822,7 @@ matched/0063ea40_Obj_CompareField44.cpp	2947898c062e	0063ea40	Obj_CompareField44
 matched/0063eb80_Netlib_MessengerMessage_vf01.cpp	e2bc588d5e71	0063eb80	Netlib::MessengerMessage::vf01	100.0	3
 matched/0063eda0_Netlib_DyconetConnection_vf02.cpp	3187b247fd4e	0063eda0	Netlib::DyconetConnection::vf02	100.0	8
 matched/0063eee0_Netlib_DyconetMessengerMessage_vf04.cpp	32dc73285a38	0063eee0	Netlib::DyconetMessengerMessage::vf04	100.0	46
+matched/0063efa0_Netlib_Moniker_ctor_dtor.cpp	63304f13a4fc	0063efa0	Netlib::Moniker::ctor_dtor	100.0	163
 matched/0063f0a0_Netlib_DyconetLeaveRequestMessage_vf04.cpp	9a98a63e77e4	0063f0a0	Netlib::DyconetLeaveRequestMessage::vf04	100.0	130
 matched/0063f150_Netlib_DyconetLeaveRequestMessage_vf03.cpp	f92760881f19	0063f150	Netlib::DyconetLeaveRequestMessage::vf03	100.0	25
 matched/0063f320_Netlib_DyconetBootMessage_vf03.cpp	42ade12bd06c	0063f320	Netlib::DyconetBootMessage::vf03	100.0	25
