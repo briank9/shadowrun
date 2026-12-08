@@ -1,0 +1,3 @@
+005a37a0	100.0	0	2	-	CacheIter walk template from 0058e550; base Encounter holds vptr
+00661030	100.0	0	1	-	log-singleton template from 0063d870
+007687c0	100.0	0	1	-	handle-table Resolve (mid order) + float fld/fstp copies

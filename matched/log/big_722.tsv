@@ -1,0 +1,3 @@
+0080a610	100.0	60	1	default	sr::Bot_Search ctor (State base + new CritSecs), copied from 0080e290
+008178c0	100.0	400	9	default	two handle resolves; lea ecx,[eax+0x10] needed `Holder* hd = self->h1d8;` local after the null test, early returns
+0093e3e0	100.0	200	3	/O2 /Gy /EHsc /arch:SSE2 /MD	delete each Item* (inline dtor + class op delete) + real VS2005 vector::clear (_SECURE_SCL 0, GameAlloc)
