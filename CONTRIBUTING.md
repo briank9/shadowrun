@@ -177,6 +177,31 @@ worse one, or if it touches anything outside `matched/`. Then it is merged and t
 
 Keep a pull request to at most ~20 batches so it is quick to verify. Renew your claims while a PR is open.
 
+**Copy-paste prompt for your orchestrator when you are done** (it does all of the above safely):
+
+```
+Our matching work is done for now. Send it to the maintainer as pull request(s), following CONTRIBUTING.md section 5:
+1. `git status` and `git log origin/main..HEAD`. Do NOT commit to main; if earlier commits of mine are on local main, tell me and stop.
+2. Find my batches: matched/log/<batch>.tsv files I created that are not on origin/main yet (`git fetch origin`,
+   `git status --porcelain matched/log/`). Per batch, send its log plus the matched/<address>_*.cpp/.c file of every
+   address in column 1 of that log that is new or changed.
+3. Send nothing else: nothing under tools/, bin/, docs/, README.md, matched/INSTRUCTIONS.md, matched/status.tsv, no
+   scratch files (if tools/ was edited locally, undo it with `git checkout -- tools/`). No file may contain __asm or
+   __declspec(naked). Every file whose header says `// STATUS: MATCH` must print MATCH in
+   `python3 tools/match/check.py <file>`; otherwise change the header to the real score (e.g. `// STATUS: 87.5%`).
+4. `git pull --rebase origin main` (stash first if needed).
+5. Group my batches into pull requests of at most ~20 batches; for each group:
+       git checkout -b work/<my-github-name>/<first-batch>-<last-batch> origin/main
+       git add <only that group's .cpp/.c and log .tsv files>
+       git commit -m "<N> functions matched (<first-batch>-<last-batch>)"
+       git push -u origin HEAD
+       gh pr create --fill
+   If the push is refused (no write access): `gh repo fork --remote`, push to the fork, then gh pr create.
+6. In each PR description list the batches, how many functions reached 100%, and my agents' compiler lessons (short bullets).
+7. `python3 -I tools/match/claim.py renew` so my claims stay alive until the PRs are merged.
+8. Report back: PR links, file count per PR, and anything left out and why.
+```
+
 ---
 
 ## 6. Useful facts (details in matched/INSTRUCTIONS.md)
