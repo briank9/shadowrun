@@ -85,8 +85,11 @@ same bytes as the game's Shadowrun.exe. I own the game; bin/Shadowrun.exe is my 
    the sub-agent
    prompt in CONTRIBUTING.md section 4 (Opus for big_*, Haiku for small3_*). When one finishes, claim the next batch
    and start another. You alone run git and claim.py; sub-agents never do.
-5. Every ~20 finished batches: run `claim.py renew`, then open a pull request with only the new
+5. SEND RESULTS AS YOU GO - do not wait until everything is finished. Every time about 5 batches are finished
+   (or at least every ~2 hours, whichever comes first), while the other sub-agents keep working: run
+   `claim.py renew`, then open a small pull request with only those finished batches' new
    matched/<address>_<name>.cpp files and matched/log/<batch>.tsv logs, as described in CONTRIBUTING.md section 5.
+   Never include a batch whose sub-agent is still running.
 6. Rules: stay inside this repo folder (no /tmp, no home folder); never commit bin/ or any game file; no inline
    assembly; do not edit tools/, INSTRUCTIONS.md, status.tsv, README.md or docs/.
 7. Keep going until I stop you. Now and then, give me a one-line progress update in plain words (how many
@@ -185,12 +188,18 @@ The maintainer runs `python3 -I tools/match/verify_branch.py` on every pull requ
 changed and rejects the PR if a file says `STATUS: MATCH` but is not 100%, if it would replace a 100% file with a
 worse one, or if it touches anything outside `matched/`. Then it is merged and the progress page updates.
 
-Keep a pull request to at most ~20 batches so it is quick to verify. Renew your claims while a PR is open.
+**Send results as they come in - don't save them up.** Open a pull request every ~5 finished batches (or every ~2
+hours), while your other sub-agents keep working. Small, frequent PRs are verified and merged faster, your matches show
+up on the progress page sooner, nobody else's agent repeats work you already did, and nothing is lost if your session
+or computer stops. Only include batches whose sub-agent has finished; never a batch that is still being worked on.
+Keep a pull request to at most ~20 batches. Renew your claims while a PR is open.
 
-**Copy-paste prompt for your orchestrator when you are done** (it does all of the above safely):
+**Copy-paste prompt for your orchestrator** - use it every ~5 finished batches while work continues, and once more
+at the end (it does all of the above safely):
 
 ```
-Our matching work is done for now. Send it to the maintainer as pull request(s), following CONTRIBUTING.md section 5:
+Send the batches that are finished so far to the maintainer as pull request(s), following CONTRIBUTING.md section 5.
+Only batches whose sub-agent has finished; keep the other sub-agents running.
 1. `git status` and `git log origin/main..HEAD`. Do NOT commit to main; if earlier commits of mine are on local main, tell me and stop.
 2. Find my batches: matched/log/<batch>.tsv files I created that are not on origin/main yet (`git fetch origin`,
    `git status --porcelain matched/log/`). Per batch, send its log plus the matched/<address>_*.cpp/.c file of every
