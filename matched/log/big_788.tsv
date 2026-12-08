@@ -1,0 +1,3 @@
+0057e2d0	100.0	120	1	-	ctor: Array<T> member + inline Resize(5)
+00630400	82.1	1500	47	-	XUserCreateAchievementEnumerator+XEnumerate; volatile flag read; xuid struct copy; entry-ptr/scheduling regs differ
+006394d0	100.0	240	2	-	XNetGetTitleXnAddr + notify regs; (r & 0x80) gives test al,al; jns
