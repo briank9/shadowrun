@@ -6849,6 +6849,7 @@ matched/0063f9f0_Netlib_DyconetLeaveResponseMessage_vf04.cpp	94174d15b8e2	0063f9
 matched/0063faa0_Netlib_DyconetLeaveResponseMessage_vf03.cpp	42aab56dd039	0063faa0	Netlib::DyconetLeaveResponseMessage::vf03	100.0	25
 matched/0063fb50_Messenger_OnMessageReceived.cpp	373ec7a9b41b	0063fb50	Messenger_OnMessageReceived	100.0	97
 matched/0063fbe0_Netlib_DyconetTimeSyncResponseMessage_vf03.cpp	ae098aba4692	0063fbe0	Netlib::DyconetTimeSyncResponseMessage::vf03	100.0	25
+matched/0063fcb0_Netlib_DyconetKeepAliveMessage_vf04.cpp	e8699165bdad	0063fcb0	Netlib::DyconetKeepAliveMessage::vf04	100.0	161
 matched/0063fd80_Netlib_DyconetKeepAliveMessage_vf03.cpp	691103f08d4a	0063fd80	Netlib::DyconetKeepAliveMessage::vf03	100.0	25
 matched/0063fdf0_Netlib_DyconetHiveTransactionRequestMessage_ctor_dtor.cpp	11cbe8147ad8	0063fdf0	Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor	100.0	60
 matched/0063fe30_Netlib_TransferAuthorityRequestMessage_ctor_dtor.cpp	df19967ac90d	0063fe30	Netlib::TransferAuthorityRequestMessage::ctor_dtor	100.0	48
@@ -7797,6 +7798,7 @@ matched/00693200_PCNetwork_PartyDestinationRequestMessage_vf02_dup.cpp	08db30c13
 matched/00693230_Factory_CreateNetworkAddress.cpp	2d0e54d32ccf	00693230	Factory_CreateNetworkAddress	100.0	110
 matched/006932a0_Netlib_CreateUserIdentifier.cpp	99c1a70ab62d	006932a0	Netlib_CreateUserIdentifier	100.0	204
 matched/00693640_PCNetwork_PartyConnection_vf1B.cpp	255eec649bc4	00693640	PCNetwork::PartyConnection::vf1B	100.0	3
+matched/00694b80_Netlib_CreateKeyPairTxn.cpp	f0b31742565a	00694b80	Netlib_CreateKeyPairTxn	100.0	161
 matched/00697ac0_PCNetwork_PartyUserCreateRequestMessage_vf02.cpp	4c5e56489174	00697ac0	PCNetwork::PartyUserCreateRequestMessage::vf02	100.0	48
 matched/00697af0_Netlib_MessengerMessageClass_PartyStatusResponseMessage_CreateMessage.cpp	f38d26328ba1	00697af0	Netlib::MessengerMessageClass<PCNetwork::PartyStatusResponseMessage>::CreateMessage	69.0	229
 matched/00697e00_PCNetwork_PartyJoinResponseMessage_vf02.cpp	5ae53d9d63b2	00697e00	PCNetwork::PartyJoinResponseMessage::vf02	100.0	12
@@ -7885,6 +7887,7 @@ matched/006a3170_std_length_error_ctor_dtor.cpp	68ab9aaf4d31	006a3170	std::lengt
 matched/006a3560_std_length_error_ctor_dtor.cpp	5b38109fcd4a	006a3560	std::length_error::ctor_dtor	100.0	490
 matched/006a3940_Tree_FindLowerBoundAssign.cpp	0a68659eba81	006a3940	Tree_FindLowerBoundAssign	100.0	185
 matched/006a3d40_Map_FindInsertPosRanged.cpp	1ce29d883f7e	006a3d40	Map_FindInsertPosRanged	100.0	354
+matched/006a3f90_Map_FindOrInsertByKey.cpp	4bb3c33376b0	006a3f90	Map_FindOrInsertByKey	100.0	161
 matched/006a4190_PlayerId_CopyFrom.cpp	04488cad7121	006a4190	PlayerId_CopyFrom	100.0	152
 matched/006a4230_Exception_CopyAndRethrow.cpp	d7696a720366	006a4230	Exception_CopyAndRethrow	100.0	52
 matched/006a4460_Wrap_Call0062EB40.cpp	0fbe34d1e7f5	006a4460	Wrap_Call0062EB40	100.0	31
@@ -9318,6 +9321,7 @@ matched/00771fe0_Mem_FillRangeDwords.cpp	8d82a7d32bef	00771fe0	Mem_FillRangeDwor
 matched/00772000_std_Allocate_Elem4.cpp	cd0f1c527f07	00772000	std::bad_alloc::ctor_dtor	100.0	139
 matched/007725b0_sr_srAI_vf36.cpp	8e09ff04c1c5	007725b0	sr::srAI::vf36	100.0	19
 matched/00772760_Game_UpdateStateAfterChecks.cpp	67bb97048c3c	00772760	Game_UpdateStateAfterChecks	100.0	130
+matched/00772940_sr_srAI_vf8B.cpp	9e8a7cf5625f	00772940	sr::srAI::vf8B	96.3	161
 matched/00772cb0_Action_TryCommitIfUsable.cpp	c7ffc7ffa29e	00772cb0	Action_TryCommitIfUsable	100.0	51
 matched/00773040_Count_EligibleEntities.cpp	bab0d8bcf105	00773040	Count_EligibleEntities	100.0	132
 matched/007730d0_sr__srAI__vf49.cpp	1673e29ba16c	007730d0	sr::srAI::vf49	100.0	87
@@ -10473,6 +10477,7 @@ matched/008013e0_sr_State_Cover_vf18.cpp	cad01cf4cd61	008013e0	sr::State_Cover::
 matched/008013f0_sr_State_Cover_vf41.cpp	6684d2a4e7f0	008013f0	sr::State_Cover::vf41	100.0	3
 matched/008014a0_sr_State_Cover_vf00.cpp	1f49d285d511	008014a0	sr::State_Cover::vf00	100.0	33
 matched/00801940_sr__State_Cover__vf37.cpp	516274b46025	00801940	sr::State_Cover::vf37	100.0	100
+matched/00801b90_sr_State_Cover_vf36.cpp	5fc127336a2a	00801b90	sr::State_Cover::vf36	95.0	161
 matched/00801c40_std_bad_alloc_ctor_dtor.cpp	6fa674681198	00801c40	std::bad_alloc::ctor_dtor	100.0	251
 matched/00802400_Global_ReleaseSlot956c.cpp	9838bde88b5b	00802400	Global_ReleaseSlot956c	100.0	29
 matched/00802480_sr_State_Aim_vf37.cpp	0be9e0b174c8	00802480	sr::State_Aim::vf37	100.0	12
@@ -12067,6 +12072,7 @@ matched/00888710_State_IsActiveOrFlagged.cpp	2e4f8383a0e2	00888710	State_IsActiv
 matched/00888740_Obj_IsStateActiveOrReady.cpp	a422e44801c1	00888740	Obj_IsStateActiveOrReady	100.0	33
 matched/00888770_Obj_IsStateSevenOrEight.cpp	779dbfb9cc20	00888770	Obj_IsStateSevenOrEight	100.0	19
 matched/00888790_Obj_NotifyIfTypeMatch.cpp	127a7ea02fd1	00888790	Obj_NotifyIfTypeMatch	100.0	28
+matched/00888ac0_Obj_GetRefOrDefaultOne.cpp	3732045855a6	00888ac0	Obj_GetRefOrDefaultOne	100.0	161
 matched/00888b70_sr__Weapon__vf5D.cpp	5822d8b8834f	00888b70	sr::Weapon::vf5D	100.0	127
 matched/00888bf0_sr_OrderFormWeapon_ctor_dtor.cpp	3a35ca21b142	00888bf0	sr::OrderFormWeapon::ctor_dtor	100.0	25
 matched/00888c20_sr_OrderFormWeapon_vf00.cpp	3af81a3b0d1e	00888c20	sr::OrderFormWeapon::vf00	100.0	33
