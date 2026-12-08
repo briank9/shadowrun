@@ -1,0 +1,3 @@
+0069d700	57.9	167	12	default	CS prune loop; address CSE of n->next vs separate [esi+4] reloads unsolved (tried helper/iterator/volatile/ltcg)
+006d6e00	100.0	18	1	default	virtual dtor: 6 member vcalls slot 4, out-of-line base dtor
+006eda00	100.0	28	1	/O2 /Gy /EHsc /arch:SSE2 /MD	new Derived(g) factory (ba_tpl/newderived) over ConstantCurve ctor + 3 zero floats

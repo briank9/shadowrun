@@ -1,0 +1,3 @@
+00bac0c4	100.0	0	0	-	already matched (png_format_buffer)
+0043be30	100.0	0	0	-	already matched
+00427cc0	100.0	53	10	default	XUI handles as void* (int handle gave ebx/edi swap)
