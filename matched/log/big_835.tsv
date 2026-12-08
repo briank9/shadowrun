@@ -1,0 +1,3 @@
+0085ab50	100.0	100	8	/O2 /Gy /EHsc /arch:SSE2 /MD	real <list> push_back (_SECURE_SCL 0); slot address via inline accessor fixed eax/ecx/edx rotation; Str24 buffer int[] (char[] adds /GS)
+00988070	100.0	74	6	default	scoped lock guard (dtor Leave dup per return), XLive callees throw(), early return false + error branch return false
+00adad70	81.7	419	42	/O2 /Gy /EHsc	static register-ABI (job eax, state esi) + caller; only prologue differs (entries load sunk / ebp pushed late); early-load variants make cl CSE const 1 into ebx

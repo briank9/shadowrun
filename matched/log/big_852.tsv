@@ -1,0 +1,3 @@
+00858d80	100.0	41	5	-	virtual dtor; WS release via inline StrFree(p) helper loads s before heap
+0085a960	100.0	30	1	-	ctor: Base, Pair, Id, Name, 2 vectors, list(Buynode); Reset(Id(0xff)) temp in arg slot
+0086dfb0	100.0	47	5	-	new OrderFormProjectile (Resurrection vf32 template); bool f = g->flag; if (f) gives mov al/test al
