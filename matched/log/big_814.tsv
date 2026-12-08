@@ -1,0 +1,3 @@
+00458870	100.0	0	0	-	already MATCH in repo
+00483e50	100.0	43	1	-	virtual dtor: CS/WS/PtrArray members + ScopedLock (from EH unwind map)
+004994c0	53.1	292	20	/O2 /Gy /EHsc /arch:SSE2 /MD	real std::list member; arg order + unfused loop ++ (load/add/store) unresolved, likely LTCG
