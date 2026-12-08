@@ -1,0 +1,3 @@
+0041b7a0	100.0	30	1	default	two list<HXUIOBJ> erase loops; list helper from 0041c130
+00467700	100.0	51	4	/O2 /Gy /EHsc /arch:SSE2 /MD	refcounted wide string ctor(src,maxlen); new (HeapTag(g)) wchar_t[n+2] gives seto overflow check
+0046b330	100.0	32	3	default	matrix ctor from 16 floats: rows = align(16) Vec4 temps with memberwise operator= (leaves and esp,-16 frame)

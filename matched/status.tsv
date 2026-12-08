@@ -488,6 +488,7 @@ matched/0041b3e0_CPreLobby_CreateInstance.cpp	ee82e11f3b6b	0041b3e0	CPreLobby_Cr
 matched/0041b430_UserIdentifier_Create.cpp	233be4dd94b4	0041b430	UserIdentifier_Create	100.0	66
 matched/0041b500_CreateCBotTraining.cpp	0661849b2937	0041b500	CreateCBotTraining	100.0	63
 matched/0041b540_std_bad_alloc_ctor_dtor.cpp	c0b3d72bffbc	0041b540	std::bad_alloc::ctor_dtor	100.0	162
+matched/0041b7a0_Scene_ClearTwoLinkLists.cpp	d39791b89a3b	0041b7a0	Scene_ClearTwoLinkLists	100.0	173
 matched/0041c130_Owner_PruneUnusedEntries.cpp	4b17b2afaeac	0041c130	Owner_PruneUnusedEntries	100.0	139
 matched/0041c380_VecPtr_ClearAndFree.cpp	1b8ee7cf25c1	0041c380	VecPtr_ClearAndFree	100.0	112
 matched/0041c3f0_Buf_FreeAndClear.cpp	8f92cc9f4695	0041c3f0	Buf_FreeAndClear	100.0	46
@@ -1834,6 +1835,7 @@ matched/00466dc0_Str_IsBlankWide.cpp	4931e2f14737	00466dc0	Str_IsBlankWide	100.0
 matched/00466df0_String_IsBlankWs.cpp	4be979b9c2e4	00466df0	String_IsBlankWs	75.6	38
 matched/00466f50_Struct16_Copy.cpp	fa2f092a6ae7	00466f50	Struct16_Copy	100.0	31
 matched/00467650_std_bad_alloc_ctor_dtor.cpp	043931685a9d	00467650	std::bad_alloc::ctor_dtor	100.0	163
+matched/00467700_std_bad_alloc_ctor_dtor.cpp	ba56b3fddb67	00467700	std::bad_alloc::ctor_dtor	100.0	173
 matched/004677b0_std_bad_alloc_ctor_dtor.cpp	42900523cb41	004677b0	std::bad_alloc::ctor_dtor	100.0	162
 matched/00467b30_w_swscanf_s.cpp	f8c0506a613a	00467b30	w_swscanf_s	100.0	41
 matched/00467bc0_w_swscanf_s.cpp	868f27faf0d4	00467bc0	w_swscanf_s	100.0	45
@@ -1850,6 +1852,7 @@ matched/00469f70_Path_NormalizeSlashes.cpp	c3b797faee2b	00469f70	Path_NormalizeS
 matched/00469ff0_Path_NormalizeSlashes.cpp	98154ff9327c	00469ff0	Path_NormalizeSlashes	100.0	52
 matched/0046a2d0_Obj_CtorDtorReturnFirst.cpp	e25efde5e9b8	0046a2d0	Obj_CtorDtorReturnFirst	100.0	40
 matched/0046a300_Obj_CtorDtorReturnFirstB.cpp	f70a1169a969	0046a300	Obj_CtorDtorReturnFirstB	100.0	38
+matched/0046b330_Class_SetFields16.cpp	00e46f51e89e	0046b330	Class_SetFields16	100.0	173
 matched/0046b540_TestNode_vf01.cpp	78748dac7839	0046b540	TestNode::vf01	100.0	46
 matched/0046b7d0_w_DeleteCriticalSection.cpp	21f679b99d46	0046b7d0	w_DeleteCriticalSection	100.0	8
 matched/0046b8b0_TestNode_vf03.cpp	173e0af1dc9d	0046b8b0	TestNode::vf03	100.0	3
@@ -13698,6 +13701,7 @@ matched/00940f80_Slots_CountValidEntries.cpp	5b4d759f519d	00940f80	Slots_CountVa
 matched/00941a60_HandleTable_ResolveIndexed2.cpp	c1c91c81a9b8	00941a60	HandleTable_ResolveIndexed2	100.0	95
 matched/00942600_std_length_error_ctor_dtor.cpp	867c09be201b	00942600	std::length_error::ctor_dtor	100.0	138
 matched/00942980_Obj_SetFlagsIfGateOpen.cpp	1cfd0f7ec5a6	00942980	Obj_SetFlagsIfGateOpen	100.0	52
+matched/009429c0_Obj_UpdateStateSlot.cpp	d08dd624e6b9	009429c0	Obj_UpdateStateSlot	100.0	172
 matched/00942ba0_Wrap_ResultNotEquals7.cpp	9d9afbea3681	00942ba0	Wrap_ResultNotEquals7	100.0	24
 matched/00943640_List_EraseByKey.cpp	5b12fc483849	00943640	List_EraseByKey	100.0	80
 matched/00943690_std_bad_alloc_ctor_dtor.cpp	cba8fe7c9e62	00943690	std::bad_alloc::ctor_dtor	100.0	100
@@ -14880,6 +14884,7 @@ matched/00abbee0_hkGenericConstraintData_vf03.cpp	eb5d716a76df	00abbee0	hkGeneri
 matched/00abc030_Phys_AppendContactPoint.cpp	b5e39be3ee65	00abc030	Phys_AppendContactPoint	100.0	169
 matched/00abc950_Physics_JacobianFromRecord.cpp	e40e34d0af3f	00abc950	Physics_JacobianFromRecord	100.0	149
 matched/00abcf70_Collision_BuildPairBounds.cpp	4ed75ac445ee	00abcf70	Collision_BuildPairBounds	100.0	149
+matched/00abd0a0_Physics_CopyNodeAndDispatch.cpp	77dee3685105	00abd0a0	Physics_CopyNodeAndDispatch	100.0	172
 matched/00abd780_hkGenericConstraintData_vf00.cpp	1ac7f750e29c	00abd780	hkGenericConstraintData::vf00	100.0	48
 matched/00abd7c0_hkFixedRigidMotion_vf18.cpp	afae6ec0f695	00abd7c0	hkFixedRigidMotion::vf18	100.0	3
 matched/00abd8b0_hkFixedRigidMotion_vf00.cpp	ec32b30d43de	00abd8b0	hkFixedRigidMotion::vf00	100.0	48
@@ -16255,6 +16260,7 @@ matched/00ba2b06_Color_SetArgbIfChanged.cpp	8bca9e347cc3	00ba2b06	Color_SetArgbI
 matched/00ba2b8d_Obj_CopyBlock16Dwords.cpp	463ffbb2c96e	00ba2b8d	Obj_CopyBlock16Dwords	100.0	36
 matched/00ba2be9_Vec2_Equals.cpp	3380226b248c	00ba2be9	Vec2_Equals	66.7	45
 matched/00ba2c78_Ctor_ClearLinkList.cpp	be47dacfa79a	00ba2c78	Ctor_ClearLinkList	100.0	34
+matched/00ba2c9a_Bounds_AddPointNode.cpp	5d8e7e803743	00ba2c9a	Bounds_AddPointNode	100.0	172
 matched/00ba2e33_Geom_IsCollinear.cpp	1e1230abbc04	00ba2e33	Geom_IsCollinear	100.0	35
 matched/00ba2e56_Range_OverlapsWithNaNCheck.cpp	45eddbaa3ceb	00ba2e56	Range_OverlapsWithNaNCheck	100.0	161
 matched/00ba3010_Geom_AnyPairIntersects.cpp	273a187f27b6	00ba3010	Geom_AnyPairIntersects	100.0	156
