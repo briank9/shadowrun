@@ -1,0 +1,20 @@
+00b9de5f	100.0	35	3	/O1 /Oy- /Gy	thiscall member, ebp frame needs /Oy-; (p&4) test first, then the out-param call
+00b9df2c	100.0	35	5	/O1 /Gy	thiscall; flags test then else-branch as fall-through call
+00ba0063	100.0	25	2	/O1 /Gy	Pool::AllocTwoArrays thiscall, two GameAlloc-style calls, early returns
+00ba15f4	100.0	29	2	/O1 /Gy	w_memcpy stdcall: virtual slot 5 read before cap, memcpy 3 args, *out=n
+00ba393d	100.0	30	2	/O1 /Gy	Slot::SetIndexAndBind thiscall: int* pi=&idx, stdcall virtual slot 16 with sub[p]
+00bab62b	100.0	25	2	/O1 /Gy	Rec_CopySevenDwords stdcall: *out=p28, virtual slot 1, memcpy 28 (rep movsd)
+00bac1fd	100.0	0	0	-	already MATCH in repo
+00bb48c5	67.2	90	9	/O1 /Gy	Vec4 splat-sum stdcall; x87 operand order and dst early read (mov eax,[dst]) not reproduced
+00bc7330	100.0	39	7	/O2 /Gy	HeapTier ctor thiscall: __forceinline member Lst ctor, stores f24,f20,f28 order
+00bd9220	91.4	46	9	/O2 /Gy	Xml lookup thiscall: base load (this->f0) before name load in ours, reversed in original
+0040e160	100.0	15	1	/O2 /Gy	CPreLobby scalar deleting dtor (??_G), global store, Thing call, class operator delete
+0042b6d0	100.0	18	1	/O2 /Gy	GetActiveSlotFlag0x106 cdecl: global mgr, table test, Lookup(&i)->flag
+00455990	100.0	0	0	-	already MATCH in repo
+0045d710	19.0	35	6	/O2 /Gy	Vec8::GetSize thiscall: two-path shape with begin kept in edx; not reproduced
+0046e1b0	8.5	40	3	/O1 /Gy	Stream_WriteDword: virtual slot 6 calls with a pushed local; stack offsets unresolved
+00480320	100.0	17	1	/O2 /Gy	Sync_IncrementAndSignal thiscall with imported EnterCriticalSection/SetEvent
+004164d0	66.1	42	3	/O2 /Gy	CPrivateMatchSysLink deleting dtor; vptr store placed after arg setup in original (CPreLobby ordering differs)
+004a11d0	100.0	17	1	/O2 /Gy	NodeLiteClassData ctor (7 args): base ctor takes 6, field +0x20 = 7th arg
+004b8bb0	100.0	41	4	/O2 /Gy	DisplayStringTable dtor: free this->+0x14 (unconditional), then +0x0c if nonzero, tail jmp base
+00529cb0	100.0	21	2	/O2 /Gy	Adept::Entity::vf03 thiscall: virtual slot 55 with 2 args, global mgr slots 0 and 2
