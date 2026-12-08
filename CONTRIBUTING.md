@@ -95,6 +95,10 @@ same bytes as the game's Shadowrun.exe. I own the game; bin/Shadowrun.exe is my 
 - **Only commit**: `matched/<address>_<name>.cpp` files and `matched/log/<batch>.tsv` logs. Do not edit
   `tools/`, `matched/INSTRUCTIONS.md`, `matched/status.tsv`, `README.md`, `docs/` (the maintainer regenerates
   those; suggest tool or instruction changes in your pull request description instead).
+- **A tool is broken?** Do not patch it in your branch (the PR check rejects changes to `tools/`). Stop, tell your
+  human the exact error, and they open a GitHub issue or message the maintainer. The fix lands on `main`; then
+  `git pull --rebase` and continue. (Example: native Windows compiles were fixed in `tools/match/cl2005.py` on
+  Dec 7 - pull if `check.py` cannot start VS2005.)
 - **No inline assembly** (`__asm`, `__declspec(naked)`): that is not decompiling.
 - **Claim before you work** (section 3). Never work on a batch you have not claimed.
 - Compiler load: keep at most about 10 compiles running at once.
