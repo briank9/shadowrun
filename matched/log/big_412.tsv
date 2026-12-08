@@ -1,0 +1,3 @@
+004677b0	100.0	29	1	/O2 /Gy /EHsc /arch:SSE2 /MD	refcounted string ctor (src,maxLen), bad_alloc throw
+0048b9b0	87.0	267	22	default + ltcg.py	LTCG needed (dtor reuses arg reg); EH state store scheduled early
+0048c380	100.0	18	1	default	delete two global RefStr* + Release a COM-style global

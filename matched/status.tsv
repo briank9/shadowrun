@@ -1822,6 +1822,7 @@ matched/00466d60_w_wcsncmp.cpp	ac79ffa981f6	00466d60	w_wcsncmp	100.0	39
 matched/00466dc0_Str_IsBlankWide.cpp	4931e2f14737	00466dc0	Str_IsBlankWide	100.0	44
 matched/00466df0_String_IsBlankWs.cpp	4be979b9c2e4	00466df0	String_IsBlankWs	75.6	38
 matched/00466f50_Struct16_Copy.cpp	fa2f092a6ae7	00466f50	Struct16_Copy	100.0	31
+matched/004677b0_std_bad_alloc_ctor_dtor.cpp	42900523cb41	004677b0	std::bad_alloc::ctor_dtor	100.0	162
 matched/00467b30_w_swscanf_s.cpp	f8c0506a613a	00467b30	w_swscanf_s	100.0	41
 matched/00467bc0_w_swscanf_s.cpp	868f27faf0d4	00467bc0	w_swscanf_s	100.0	45
 matched/00467e20_w_swscanf_s.cpp	2506f748ed27	00467e20	w_swscanf_s	100.0	49
@@ -2207,9 +2208,11 @@ matched/0048b2d0_IO_File_vf0D.cpp	125204805067	0048b2d0	IO::File::vf0D	100.0	46
 matched/0048b410_w_CreateFileW.cpp	5a4b75913953	0048b410	w_CreateFileW	36.4	44
 matched/0048b570_RefPtr_AssignCopy.cpp	aecbd674e4b9	0048b570	?	0.0	0
 matched/0048b7d0_IO_Stream_ctor_dtor.cpp	4ceff4fd41ca	0048b7d0	IO::Stream::ctor_dtor	100.0	159
+matched/0048b9b0_Scm_RevertFile.cpp	461b90873ec8	0048b9b0	Scm_RevertFile	100.0	162
 matched/0048ba60_File_ExistsIgnoreSuffix.cpp	0943fd9e1c80	0048ba60	File_ExistsIgnoreSuffix	100.0	150
 matched/0048c080_Ref_ReleaseMember4.cpp	d384cbc2afcf	0048c080	Ref_ReleaseMember4	100.0	44
 matched/0048c110_Ref_ReleasePair.cpp	fbc96a5cca64	0048c110	Ref_ReleasePair	100.0	82
+matched/0048c380_Ptr_ReleasePair.cpp	be2e8cc9b216	0048c380	Ptr_ReleasePair	100.0	162
 matched/0048c4b0_IO_File_vf00.cpp	9f001646d331	0048c4b0	IO::File::vf00	100.0	33
 matched/0048c810_Member_ReleaseRefStrAt04.cpp	757039356ab0	0048c810	Member_ReleaseRefStrAt04	100.0	68
 matched/0048c8c0_Array_ResizeZeroFill.cpp	6484ba8a1562	0048c8c0	Array_ResizeZeroFill	100.0	51
@@ -4939,6 +4942,7 @@ matched/00584860_Vector_GetIndexIterator.cpp	14db42d4298d	00584860	Vector_GetInd
 matched/005848b0_Vector_IteratorToIndex.cpp	f11ed0d5181d	005848b0	Vector_IteratorToIndex	100.0	68
 matched/00584900_Vector_PushBackDword.cpp	4f1e9197d4a6	00584900	Vector_PushBackDword	100.0	77
 matched/00584950_Vec_PushBackDword.cpp	a1e3917424f8	00584950	Vec_PushBackDword	100.0	77
+matched/00584f10_Generic_TriggeredThread_ctor_dtor.cpp	0cba4d1d8602	00584f10	Generic::TriggeredThread::ctor_dtor	100.0	162
 matched/00585140_Obj_FreeMemberPtr_00585140.cpp	148ec8696457	00585140	Obj_FreeMemberPtr_00585140	100.0	20
 matched/00585160_Obj_ReleaseRefcountedPtr.cpp	b6bac2180ebc	00585160	Obj_ReleaseRefcountedPtr	100.0	39
 matched/00585190_Havok_BaseGroupRayCaster_ctor_dtor.cpp	0afaf785bbf9	00585190	Havok::BaseGroupRayCaster::ctor_dtor	100.0	26
@@ -4957,6 +4961,7 @@ matched/00586250_RbTree_RotateNode.cpp	cbdf32b1a2b1	00586250	RbTree_RotateNode	1
 matched/005862b0_Tree_IncrementIterator.cpp	6df28d9c3cdf	005862b0	Tree_IncrementIterator	100.0	83
 matched/00586460_Stream_ReadWStringTemp.cpp	490fdf8af009	00586460	Stream_ReadWStringTemp	100.0	143
 matched/005864f0_Init_ZeroFieldsAndAssign.cpp	74799e7671b1	005864f0	Init_ZeroFieldsAndAssign	100.0	29
+matched/00586510_Obj_InitFromString.cpp	290d3706c804	00586510	Obj_InitFromString	100.0	162
 matched/005865c0_Init_ZeroFieldsAndAssignB.cpp	7dd9d80b7c3b	005865c0	Init_ZeroFieldsAndAssignB	100.0	29
 matched/00586af0_Obj_ReleasePtrAt0.cpp	d48b7f8ac75e	00586af0	Obj_ReleasePtrAt0	100.0	42
 matched/00586b50_Wrap_RbTreeIterPrev.cpp	2efa1118239b	00586b50	Wrap_RbTreeIterPrev	100.0	12
@@ -5164,6 +5169,7 @@ matched/005946b0_Class_DecEntryCount900.cpp	20845aeea84e	005946b0	Class_DecEntry
 matched/005946f0_AIMap_PositionInfo_Dtor.cpp	6eba9384df4e	005946f0	AIMap_PositionInfo_Dtor	34.5	29
 matched/00594730_Cmp_ContactTimeFromEvents.cpp	b182ae1cb8ea	00594730	Cmp_ContactTimeFromEvents	100.0	154
 matched/005947d0_Cmp_HitBoxSweepFromEvents.cpp	b13ff4397de8	005947d0	Cmp_HitBoxSweepFromEvents	100.0	152
+matched/00594870_Cmp_PhysicsSweepFromEvents.cpp	1a420df4a4f5	00594870	Cmp_PhysicsSweepFromEvents	100.0	162
 matched/00594920_Cmp_CollideTimeFromEvents.cpp	3ffeb883760b	00594920	Cmp_CollideTimeFromEvents	100.0	144
 matched/005949b0_Cmp_GridNeighborFromEvents.cpp	8192e6f821db	005949b0	Cmp_GridNeighborFromEvents	100.0	144
 matched/00594a40_Cmp_AiPathStepFromEvents.cpp	b83beeb3098d	00594a40	Cmp_AiPathStepFromEvents	100.0	149

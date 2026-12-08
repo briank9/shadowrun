@@ -1,0 +1,3 @@
+00584f10	100.0	34	1	default	derived virtual dtor over inline TriggeredThread dtor + out-of-line Thread dtor
+00586510	100.0	61	2	default	ctor: 2 String members (EH map), named local String passed to nothrow SetName
+00594870	100.0	33	2	default	thiscall 9 args; 0x40-byte Body element + local Body* before the call

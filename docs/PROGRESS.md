@@ -4,15 +4,15 @@ _Updated 2026-12-07 21:49 by `tools/match/progress.py`. Every number here is re-
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 14,766 | 25,919 | `███████████░░░░░░░░░` 56.97% |
-| **Code bytes** | 1,096,440 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 19.28% |
+| **Functions** | 14,772 | 25,919 | `███████████░░░░░░░░░` 56.99% |
+| **Code bytes** | 1,097,412 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 19.29% |
 | Close (90-99.9%) | 76 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **341 functions/hour** (at this pace the remaining 11,153 would take ~1 days).
+Recent pace: **341 functions/hour** (at this pace the remaining 11,147 would take ~1 days).
 
 ## By function size
 
@@ -21,7 +21,7 @@ Recent pace: **341 functions/hour** (at this pace the remaining 11,153 would tak
 | 0-15 | 2,424 | 2,494 | `███████████████` 97.2% |
 | 16-63 | 7,403 | 8,816 | `█████████████░░` 84.0% |
 | 64-127 | 2,166 | 5,335 | `██████░░░░░░░░░` 40.6% |
-| 128-511 | 2,659 | 6,926 | `██████░░░░░░░░░` 38.4% |
+| 128-511 | 2,665 | 6,926 | `██████░░░░░░░░░` 38.5% |
 | 512-2047 | 114 | 2,041 | `█░░░░░░░░░░░░░░` 5.6% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -29,8 +29,8 @@ Recent pace: **341 functions/hour** (at this pace the remaining 11,153 would tak
 
 | area | done | total | |
 |---|---:|---:|---|
-| `Obj` | 923 | 1,596 | `█████████░░░░░░` 57.8% |
-| `std::bad_alloc` | 962 | 1,381 | `██████████░░░░░` 69.7% |
+| `Obj` | 924 | 1,596 | `█████████░░░░░░` 57.9% |
+| `std::bad_alloc` | 963 | 1,381 | `██████████░░░░░` 69.7% |
 | `Wrap` | 860 | 983 | `█████████████░░` 87.5% |
 | `unnamed (FUN_...)` | 451 | 954 | `███████░░░░░░░░` 47.3% |
 | `Class` | 378 | 646 | `█████████░░░░░░` 58.5% |
@@ -59,24 +59,24 @@ Recent pace: **341 functions/hour** (at this pace the remaining 11,153 would tak
 
 | who | claimed batches |
 |---|---|
-| briank9 | 571: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
+| briank9 | 573: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [00594870](../matched/00594870_Cmp_PhysicsSweepFromEvents.cpp) | `Cmp_PhysicsSweepFromEvents` | 162 |
+| [00853870](../matched/00853870_sr_teame_ctfAttack_vf32.cpp) | `sr::teame_ctfAttack::vf32` | 162 |
+| [00836480](../matched/00836480_sr_State_Guard_vf40.cpp) | `sr::State_Guard::vf40` | 162 |
+| [0077ea20](../matched/0077ea20_Entity_CompareTimeLimit.cpp) | `Entity_CompareTimeLimit` | 162 |
+| [0077e180](../matched/0077e180_Entity_GetCurrentSlotValue.cpp) | `Entity_GetCurrentSlotValue` | 162 |
+| [007592d0](../matched/007592d0_sr_srGameType_vf83.cpp) | `sr::srGameType::vf83` | 162 |
+| [0072c9b0](../matched/0072c9b0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 162 |
+| [00586510](../matched/00586510_Obj_InitFromString.cpp) | `Obj_InitFromString` | 162 |
 | [00ba2e56](../matched/00ba2e56_Range_OverlapsWithNaNCheck.cpp) | `Range_OverlapsWithNaNCheck` | 161 |
 | [00b8e34e](../matched/00b8e34e_XuiSetTransitionIndex.cpp) | `XuiSetTransitionIndex` | 161 |
 | [00b4c9f0](../matched/00b4c9f0_Queue_AppendRecordTyped.cpp) | `Queue_AppendRecordTyped` | 161 |
 | [00981fa0](../matched/00981fa0_sr_CollidablePositionUpdate_ctor_dtor.cpp) | `sr::CollidablePositionUpdate::ctor_dtor` | 161 |
 | [0090a8d0](../matched/0090a8d0_sr_HUDVision_ctor_dtor.cpp) | `sr::HUDVision::ctor_dtor` | 161 |
 | [008f3290](../matched/008f3290_Wrap_ResetScaleDefault.cpp) | `Wrap_ResetScaleDefault` | 161 |
-| [00853870](../matched/00853870_sr_teame_ctfAttack_vf32.cpp) | `sr::teame_ctfAttack::vf32` | 162 |
 | [00689430](../matched/00689430_Tree_CopyNodesRecursive.cpp) | `Tree_CopyNodesRecursive` | 157 |
-| [00659c90](../matched/00659c90_Table_Init8Links.cpp) | `Table_Init8Links` | 159 |
-| [00836480](../matched/00836480_sr_State_Guard_vf40.cpp) | `sr::State_Guard::vf40` | 162 |
-| [00bcf050](../matched/00bcf050_DirectX_DeviceSwitchBinding_ctor_dtor.cpp) | `DirectX::DeviceSwitchBinding::ctor_dtor` | 161 |
-| [00bb44d9](../matched/00bb44d9_Math_SanitizeFloats4.cpp) | `Math_SanitizeFloats4` | 161 |
-| [0041b540](../matched/0041b540_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 162 |
-| [00414590](../matched/00414590_Sound_ResetListenerState.cpp) | `Sound_ResetListenerState` | 162 |
-| [00414350](../matched/00414350_Audio_RenderFrameCheck.cpp) | `Audio_RenderFrameCheck` | 162 |
