@@ -1,0 +1,3 @@
+00b8239a	55.7	195	22	/O1 /Oy- /Gy	only 2nd inline wcscpy dest-offset lea shape differs (+3 bytes); tried ptr/int/byte/helper/wchar_t- variants
+00bc1d50	100.0	75	2	/O2 /Gy /EHsc /arch:SSE2 /MD	Connect::NodeCache ctor: new std::set x2 via inline global op new (game heap + bad_alloc); copied from 00bc1ed0
+00bc22f0	100.0	91	9	-	float fmod overload + float pi constants; first two wraps use <= -pi, last <; returns out (float*)
