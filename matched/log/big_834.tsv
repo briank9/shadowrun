@@ -1,0 +1,3 @@
+007820f0	100.0	240	2	-	handle copy needs align(8) volatile local
+0079e680	100.0	120	1	-	virtual dtor, vector member with inline freeing dtor
+007a18c0	100.0	150	1	-	based on 005127e0 template (TableFinder in dead arg slot)

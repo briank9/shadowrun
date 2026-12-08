@@ -1,0 +1,3 @@
+00b97b5e	100.0	111	11	/O1 /Oy- /Gy	out-local in dead p slot (not &p) freed scheduling
+00bd11a0	37.0	207	11	default (tried /O1, /O2 /Os)	D3DX surface->volume helper; zero-in-ebp shape unsolved, ={0} box gets ebp but adds block stores
+0040d4a0	100.0	32	1	default	XUI msg map, template 0040b270
