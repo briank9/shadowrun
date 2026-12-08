@@ -1,0 +1,3 @@
+004cdba0	100.0	60	1	-	log-singleton template from 004cda00
+0051c800	100.0	300	6	-	ctor; f0c as Zero sub-object puts its store after vptr; tail fields in zeroing member struct
+005395c0	100.0	32	2	-	serialize template from 0049fba0; 8-byte fields as int[2] (an __int64 member pads the vptr to 8)
