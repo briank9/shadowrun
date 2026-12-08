@@ -1,0 +1,3 @@
+0079fb30	100.0	43	5	-	Vec3 + inline DistXZ(const Vec3&,const Vec3&) helper
+0079feb0	88.6	95	4	-	only g_Game+0x130 lock-release lea vs add (LTCG-only shape); rest exact
+00b0e9e0	60.7	266	22	/O2 /Gy /GS-	real size 305 (TSV 298); static helper, ptr in edx via dummy int 1st param; x87 hkVector4 zero; loop-1 reg alloc (const 1 in ebx) unsolved
