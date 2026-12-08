@@ -1,0 +1,20 @@
+004480d0	54.7	600	18	default	Record18_CopyBackward: last in ecx / dst in eax register split not reproduced (char*, int*, while/for forms tried)
+0045e8e0	100.0	0	0	-	already MATCH in repo
+00469190	100.0	60	1	default	String_TrimTrailingSpaces: Str_Unshare stdcall, strnlen dllimport, return this
+0046b860	100.0	40	2	default	Unpack_U16TypeAndValue: 0x8000-set block must be the first if
+00488ea0	100.0	25	1	default	Connect::ClassData::ctor_dtor
+00491ce0	100.0	60	2	default	w_InterlockedIncrement: volatile zero local, idx<count first
+004a4010	100.0	120	3	/Od /Gy	Obj_SetLinkedNode: ebp frame needs /Od; if (node != 0) first
+004bcbe0	100.0	120	2	default	w_InterlockedCompareExchange: static noinline helper with caller in same file
+004d0fc0	100.0	25	1	default	Obj_DtorFreeThree
+004df570	100.0	0	0	-	already MATCH in repo
+00512df0	100.0	0	0	-	already MATCH in repo
+00535930	100.0	90	1	default	DirectX::Rasterizer::vf3D: __stdcall virtual at slot 65 (0x104)
+0057f840	100.0	240	4	default	Obj_DispatchSetValue: per-branch virtual calls, type != 3 first (fn-ptr variants failed)
+0058cdb0	34.8	240	4	default	Table_GetEntryIfValid: original keeps count in eax and reloads idx; ours uses an extra edi
+005a41c0	100.0	40	1	default	AnyEntryFlagSet
+005d8a30	100.0	40	1	default	Pack_NormalizedByte
+005f9bf0	100.0	60	1	default	Vec_ConstructElements: stdcall iterator call, do-while over 16
+005fcb10	100.0	40	1	default	FUN_005fcb10: Piece thiscall sub-object calls
+00608470	37.5	200	4	default	Cmp_EqualTriplet: original returns !equal via sete; ours lacks byte-diff addressing
+00609a00	81.2	200	3	default	WaitQueue_Signal: literal global addresses; prev != 0 branch first; call rows still differ

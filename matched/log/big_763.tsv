@@ -1,0 +1,3 @@
+005630b0	100.0	60	1	-	13-arg cdecl call + vcall slot 39
+005dc370	100.0	420	6	-	first CheckFlags site inlined (forceinline copy, id/cell locals), others call 005daa10
+00630180	100.0	150	1	-	sister of 00630250 (state=idx, signedIn=2, + one-shot callback)

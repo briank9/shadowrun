@@ -1,0 +1,3 @@
+00b669d0	100.0	300	6	default	sister of 00b66930; dead stores kept = 0x50-byte local record whose members are passed by ref
+00b8c41c	100.0	400	4	/O1 /Oy- /Gy	XUI DispatchMessage switch; tail-merged duplicate case body sits at the position of the case written FIRST
+00b946d9	100.0	300	3	/O1 /Oy- /Gy	x87 XUI timeline seek; if/else with duplicated multiply (not ternary), compare written t < m_cur

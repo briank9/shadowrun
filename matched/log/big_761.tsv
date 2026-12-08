@@ -1,0 +1,3 @@
+00b99534	27.9	185	9	/O1 /Oy- /Gy	loop structure right; zero-register/loop-invariant hoist differ (LTCG alias?)
+00ba193b	100.0	85	7	/O1 /Oy- /Gy	duplicated fail returns tail-merged
+004951f0	100.0	40	1	default	WS temp + operator= (tw2 WS template)
