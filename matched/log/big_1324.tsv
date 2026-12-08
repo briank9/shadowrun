@@ -1,0 +1,3 @@
+00940730	97.0	600	14	-	push ebp scheduled one slot late; handle mid/pre Resolve otherwise exact
+00abd150	100.0	900	17	/O2 /Gy	hkGenericConstraintData angle-wrap command; nested ifs fix x87 constant order; static noinline callee gives ecx/edx
+00b37d10	100.0	500	6	/O2 /Gy	Havok x87 support-vertex extreme along plane; d1>=d2 compare, block-scoped diff temps fix slots
