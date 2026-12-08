@@ -1,0 +1,3 @@
+00940d30	100.0	120	1	default	copied 00940de0 slot loop + 00888ac0 static default
+00958e70	100.0	300	4	default	virtual call result in a local before the float-arg pushes
+00976af0	100.0	240	2	default	for(k<n) index loop (not do-while) gives the test-before-pushes shape

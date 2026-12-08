@@ -13701,6 +13701,7 @@ matched/00940840_sr__Biped__vfA0.cpp	af332cddfcc8	00940840	sr::Biped::vfA0	100.0
 matched/009408b0_sr__Biped__vfA2.cpp	b5a198fdb68b	009408b0	sr::Biped::vfA2	100.0	103
 matched/00940a80_sr_Biped_vfA5.cpp	8c0f9692ecc6	00940a80	sr::Biped::vfA5	100.0	146
 matched/00940b80_Get_ScalarSettingByIndex.cpp	60650d61101e	00940b80	Get_ScalarSettingByIndex	100.0	132
+matched/00940d30_Obj_FindFreeSlot3.cpp	01bf9b0d039d	00940d30	Obj_FindFreeSlot3	100.0	174
 matched/00940de0_Obj_FindSlotByPair.cpp	614bfbd98293	00940de0	Obj_FindSlotByPair	100.0	149
 matched/00940f80_Slots_CountValidEntries.cpp	5b4d759f519d	00940f80	Slots_CountValidEntries	34.2	145
 matched/00941a60_HandleTable_ResolveIndexed2.cpp	c1c91c81a9b8	00941a60	HandleTable_ResolveIndexed2	100.0	95
@@ -13773,6 +13774,7 @@ matched/00958000_sr__srThreat__vf0B.cpp	1c9d919dc843	00958000	sr::srThreat::vf0B
 matched/00958d70_sr_srAIStimulus_vf09.cpp	546d8b0420e8	00958d70	sr::srAIStimulus::vf09	100.0	4
 matched/00958d90_sr_srAIStimulus_vf1D.cpp	926779d1ccb3	00958d90	sr::srAIStimulus::vf1D	100.0	3
 matched/00958e40_sr_srAIStimulus_vf00.cpp	42b923e084c3	00958e40	sr::srAIStimulus::vf00	100.0	39
+matched/00958e70_sr_srAIStimulus_vf02.cpp	00f03ddd345c	00958e70	sr::srAIStimulus::vf02	100.0	174
 matched/00958f70_Timer_CheckDeadline.cpp	cd0469b9011e	00958f70	Timer_CheckDeadline	100.0	32
 matched/00958f90_sr__srAIStimulus__vf0A.cpp	f8dfc11fc318	00958f90	sr::srAIStimulus::vf0A	81.5	104
 matched/00959010_sr_srAIEmotion_ctor_dtor.cpp	17029bc0d535	00959010	sr::srAIEmotion::ctor_dtor	100.0	25
@@ -13835,6 +13837,7 @@ matched/00976670_Buf_CopyTailDwords32.cpp	9bb50a7d5dc8	00976670	Buf_CopyTailDwor
 matched/00976690_Buf_ShiftWordsBack.cpp	0bb6dd438b4b	00976690	Buf_ShiftWordsBack	100.0	41
 matched/00976770_Generic_ObfuscatedTypeOf_unsigned_long__vf00.cpp	fcfa5495dbbe	00976770	Generic::ObfuscatedTypeOf<unsigned_long>::vf00	100.0	33
 matched/009767a0_Class_DestroyObfuscatedArrays.cpp	0a3348ebf566	009767a0	Class_DestroyObfuscatedArrays	100.0	157
+matched/00976af0_Ordinal_DispatchFlaggedSelection.cpp	25e90c99ed71	00976af0	Ordinal_DispatchFlaggedSelection	100.0	174
 matched/00976e20_w_Ordinal_5020.cpp	494cbd083977	00976e20	w_Ordinal_5020	100.0	49
 matched/00978690_Init_ResetBoundsAndFlag.cpp	7f2163e0d1e5	00978690	Init_ResetBoundsAndFlag	100.0	31
 matched/00978720_Getter_StringAt0xC.cpp	0f5acbdc58b3	00978720	Getter_StringAt0xC	100.0	18
@@ -14704,6 +14707,7 @@ matched/00a990e0_Sync_MultithreadLockForward.cpp	ff673ab0007a	00a990e0	Sync_Mult
 matched/00a99e40_Havok_SetStiffSpringLength.cpp	b6ed0599d457	00a99e40	Havok_SetStiffSpringLength	100.0	160
 matched/00a99ee0_Xml_WriteLinearTypeAxis.cpp	187b12da970c	00a99ee0	Xml_WriteLinearTypeAxis	100.0	160
 matched/00a9fec0_Array_AllocNextSlot8.cpp	3b4906a1c1a5	00a9fec0	Array_AllocNextSlot8	100.0	43
+matched/00a9ff60_Physics_RemoveHkMotionEntries.cpp	1680f8600196	00a9ff60	Physics_RemoveHkMotionEntries	100.0	174
 matched/00aa0480_Serialize_ReadClassAndVariant.cpp	a3a99d1b161f	00aa0480	Serialize_ReadClassAndVariant	100.0	140
 matched/00aa10f0_Anim_CopyHeaderFields.cpp	1ef7fe53d341	00aa10f0	Anim_CopyHeaderFields	100.0	151
 matched/00aa1a50_Anim_RemapNodeTypesRecursive.cpp	dc14e99e4af7	00aa1a50	Anim_RemapNodeTypesRecursive	100.0	160
@@ -15159,6 +15163,7 @@ matched/00b493b0_Vec_AllocNextSlot.cpp	89f96a3e2830	00b493b0	Vec_AllocNextSlot	1
 matched/00b498b0_hkPackfileObjectUpdateTracker_vf00.cpp	2a904a6eeb46	00b498b0	hkPackfileObjectUpdateTracker::vf00	100.0	48
 matched/00b498e0_hkBinaryPackfileReader_vf00.cpp	c80fe3ea87ec	00b498e0	hkBinaryPackfileReader::vf00	100.0	48
 matched/00b499f0_FUN_00b499f0.cpp	e9a2eb545632	00b499f0	FUN_00b499f0	100.0	140
+matched/00b49e20_Graph_VisitRecursive.cpp	d9db365838aa	00b49e20	Graph_VisitRecursive	100.0	174
 matched/00b49f90_hkBinaryPackfileWriter_ctor_dtor.cpp	7857e82bd8eb	00b49f90	hkBinaryPackfileWriter::ctor_dtor	100.0	11
 matched/00b4a5e0_Buffer_AllocFillBytes.cpp	d2d0c72ac45a	00b4a5e0	Buffer_AllocFillBytes	7.3	192
 matched/00b4b420_Thunk_CallBdb2f0_00b4b420.cpp	542c490030bf	00b4b420	Thunk_CallBdb2f0_00b4b420	100.0	12
@@ -16670,6 +16675,7 @@ matched/00bc1790_std_out_of_range_ctor_dtor.cpp	bffbd4b90b5c	00bc1790	std::out_o
 matched/00bc1a60_Tree_DestroyRecursive.cpp	f69a98bc14ae	00bc1a60	Tree_DestroyRecursive	100.0	88
 matched/00bc1ac0_Tree_ClearToSentinel.cpp	bfd8fae692d1	00bc1ac0	Tree_ClearToSentinel	100.0	43
 matched/00bc1af0_Tree_EraseRange.cpp	aaf2894744cb	00bc1af0	Tree_EraseRange	100.0	180
+matched/00bc1bb0_sr_ProjectileCache_vf00.cpp	05e1a205fdc2	00bc1bb0	sr::ProjectileCache::vf00	100.0	174
 matched/00bc1d20_Tree_InitDefaultSentinel.cpp	0c2e9eff0ecf	00bc1d20	Tree_InitDefaultSentinel	100.0	43
 matched/00bc1ed0_Connect_NodeCache_ctor_dtor.cpp	3843e718bfe4	00bc1ed0	Connect::NodeCache::ctor_dtor	100.0	151
 matched/00bc24f0_Rand_CheckCachedThreshold.cpp	a2431705e746	00bc24f0	Rand_CheckCachedThreshold	100.0	156
