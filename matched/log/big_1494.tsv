@@ -1,0 +1,3 @@
+0072b580	100.0	66	1	-	ScopedLock + IdIter walk + mid-order handle Resolve (template 008fa390)
+007f7570	100.0	38	1	-	base vf02 + version<=0 serializer, count-prefixed WS arrays (template 007dd0a0)
+008ad820	100.0	16	1	-	base vf02 + version<=0 run of stream Serialize calls (template 007dd0a0)
