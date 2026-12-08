@@ -1354,6 +1354,7 @@ matched/00441f20_CStats_vf16.cpp	a904c3b23f07	00441f20	CStats::vf16	100.0	8
 matched/00441f30_IdTable_LookupValue.cpp	d7ac2b1761e3	00441f30	IdTable_LookupValue	100.0	69
 matched/00443860_Container_ProcessAllEntries.cpp	09ff58db485a	00443860	Container_ProcessAllEntries	100.0	58
 matched/004438b0_Sort_CompareSwapTriple.cpp	d9ef0b01aa6a	004438b0	Sort_CompareSwapTriple	100.0	88
+matched/00443e30_Sort_Records0x150.cpp	75d428477254	00443e30	Sort_Records0x150	100.0	181
 matched/00444240_Sort_InsertionRecords0x150.cpp	d62a48b15200	00444240	Sort_InsertionRecords0x150	100.0	166
 matched/00444350_CStats_vf0A.cpp	64350cdd2a11	00444350	CStats::vf0A	100.0	115
 matched/004443d0_CStats_vf07.cpp	669f1855a2dd	004443d0	CStats::vf07	100.0	46
@@ -1974,6 +1975,7 @@ matched/00471fc0_Obj_ScalarDeletingDtor.cpp	405c2a995f29	00471fc0	Obj_ScalarDele
 matched/00471ff0_Dtor_ScalarDeleting.cpp	f78ea068fd70	00471ff0	Dtor_ScalarDeleting	100.0	33
 matched/004720a0_Class_DestroyOwnedPtr.cpp	910a894033ee	004720a0	Class_DestroyOwnedPtr	100.0	47
 matched/00472220_w_strnlen.cpp	91f61b07a580	00472220	w_strnlen	100.0	44
+matched/00472c90_Log_WriteIfEnabled.cpp	a3d6540cc2dc	00472c90	Log_WriteIfEnabled	100.0	181
 matched/00472d80_Time_FormatNow.cpp	c594fda9ac14	00472d80	Time_FormatNow	100.0	146
 matched/00472e20_Str_FormatVarArgsFromRes.cpp	892e2a72ce66	00472e20	Str_FormatVarArgsFromRes	20.7	129
 matched/00472eb0_std_bad_alloc_ctor_dtor.cpp	8d1cd9cdd4d2	00472eb0	std::bad_alloc::ctor_dtor	100.0	166
@@ -14924,6 +14926,7 @@ matched/00ab2750_Obj_CallVtbl18Member.cpp	0f089fc07598	00ab2750	Obj_CallVtbl18Me
 matched/00ab2770_Thunk_InnerVtbl1CCall.cpp	b5d6561c41ac	00ab2770	Thunk_InnerVtbl1CCall	88.2	17
 matched/00ab2bf0_hkRigidBody_vf03.cpp	cb4ccfce608f	00ab2bf0	hkRigidBody::vf03	100.0	7
 matched/00ab3590_Thunk_VirtualCall34ThenDispatch.cpp	ec279c8425ce	00ab3590	Thunk_VirtualCall34ThenDispatch	100.0	43
+matched/00ab35f0_Obj_DispatchOrQueue.cpp	494338b02cd0	00ab35f0	Obj_DispatchOrQueue	97.8	180
 matched/00ab36b0_Obj_QueueDeferredCommand.cpp	2d0c23954cc7	00ab36b0	Obj_QueueDeferredCommand	97.5	163
 matched/00ab3d10_hkKeyframedRigidMotion_vf00.cpp	5f39a4997398	00ab3d10	hkKeyframedRigidMotion::vf00	100.0	48
 matched/00ab3d70_hkMaxSizeMotion_vf00.cpp	eed0bb00e469	00ab3d70	hkMaxSizeMotion::vf00	100.0	48
@@ -16108,6 +16111,7 @@ matched/00b924c5_Wrap_PropApplyByTypeB.cpp	af5731683d37	00b924c5	Wrap_PropApplyB
 matched/00b94bcc_Wrap_RemoveAndNotify.cpp	91eee9076bff	00b94bcc	Wrap_RemoveAndNotify	100.0	34
 matched/00b94c37_Table_AppendDword.cpp	c38e92e53272	00b94c37	Table_AppendDword	100.0	73
 matched/00b94c80_Obj_RemoveById.cpp	41d3fa862647	00b94c80	Obj_RemoveById	100.0	33
+matched/00b9501b_Xui_EmitGeometryRecords.cpp	d3f44159260d	00b9501b	Xui_EmitGeometryRecords	100.0	180
 matched/00b951dd_Win_HResultFromBool.cpp	6af799e82711	00b951dd	Win_HResultFromBool	100.0	47
 matched/00b953cf_Obj_CommitStateOrRelease.cpp	1c7df29a9452	00b953cf	Obj_CommitStateOrRelease	100.0	176
 matched/00b9547f_ModuleArray_InsertAt.cpp	d51c7c7cd80e	00b9547f	ModuleArray_InsertAt	85.7	133
@@ -16405,6 +16409,7 @@ matched/00ba42de_Global_GetFlagBit0.cpp	ae207f728d41	00ba42de	Global_GetFlagBit0
 matched/00ba42e7_Identity_ReturnFirstArg.cpp	7028197f1d08	00ba42e7	Identity_ReturnFirstArg	100.0	7
 matched/00ba42ee_Stub_ReturnArg.cpp	91613e8959c6	00ba42ee	Stub_ReturnArg	100.0	7
 matched/00ba45d3_Obj_ScalarDeletingDtorD.cpp	853a2fc0a5a8	00ba45d3	Obj_ScalarDeletingDtorD	100.0	27
+matched/00ba45ee_Module_LoadWithCache.cpp	8f4f47980a61	00ba45ee	Module_LoadWithCache	100.0	180
 matched/00ba46f7_Obj_DestructFree2.cpp	2932b8877182	00ba46f7	Obj_DestructFree2	100.0	27
 matched/00ba4712_Global_SetDwordValue.cpp	c3cac1ae6e00	00ba4712	Global_SetDwordValue	100.0	14
 matched/00ba4720_Wrap_NullCheckCall3977.cpp	694ac5296b5e	00ba4720	Wrap_NullCheckCall3977	100.0	23
