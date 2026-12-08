@@ -1,0 +1,3 @@
+00b8b255	100.0	24	4	/O1 /Oy- /Gy	XUI OnMessage switch; 0x23 case duplicates the bHandled tail
+00b9fea4	100.0	7	2	/O1 /Oy- /Gy	substream seek SET/CUR/END, stdcall
+004708e0	41.4	166	5	/O2 /Gy /EHsc /arch:SSE2 /MD	real size 251 (TSV 207); std::map<K16,V24>::operator[]; LTCG-only: normal-path dtor of mapped_type() temp elided (unwind map still lists it), rest identical
