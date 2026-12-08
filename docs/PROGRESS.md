@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-08 07:29 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-08 07:33 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 16,836 | 25,918 | `█████████████░░░░░░░` 64.96% |
-| **Code bytes** | 1,442,483 | 5,695,086 | `█████░░░░░░░░░░░░░░░` 25.33% |
-| Close (90-99.9%) | 157 | | |
+| **Functions** | 16,837 | 25,918 | `█████████████░░░░░░░` 64.96% |
+| **Code bytes** | 1,442,733 | 5,695,086 | `█████░░░░░░░░░░░░░░░` 25.33% |
+| Close (90-99.9%) | 158 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **215 functions/hour** (at this pace the remaining 9,082 would take ~2 days).
+Recent pace: **213 functions/hour** (at this pace the remaining 9,081 would take ~2 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **215 functions/hour** (at this pace the remaining 9,082 would take
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,875 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,207 | 5,339 | `██████░░░░░░░░░` 41.3% |
-| 128-511 | 4,215 | 6,924 | `█████████░░░░░░` 60.9% |
+| 128-511 | 4,216 | 6,924 | `█████████░░░░░░` 60.9% |
 | 512-2047 | 116 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -54,7 +54,7 @@ Recent pace: **215 functions/hour** (at this pace the remaining 9,082 would take
 | `Vector` | 176 | 215 | `████████████░░░` 81.9% |
 | `Thunk` | 190 | 212 | `█████████████░░` 89.6% |
 | `Net` | 69 | 202 | `█████░░░░░░░░░░` 34.2% |
-| `Map` | 147 | 201 | `███████████░░░░` 73.1% |
+| `Map` | 148 | 201 | `███████████░░░░` 73.6% |
 | `Init` | 152 | 182 | `█████████████░░` 83.5% |
 | `Handle` | 132 | 161 | `████████████░░░` 82.0% |
 | `sr::Biped` | 76 | 154 | `███████░░░░░░░░` 49.4% |
@@ -66,15 +66,16 @@ Recent pace: **215 functions/hour** (at this pace the remaining 9,082 would take
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | - | 1,017 |
+| briank9 | - | 1,019 |
 | Bryman360 | 12: big_936, big_937, big_938, big_940, big_941, big_942, big_943, big_944, big_945, big_946, big_947, big_948 | 297 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
-| [00499170](../matched/00499170_Cache_ReleaseBlockRange.cpp) | `Cache_ReleaseBlockRange` | 250 |
+| [00712e20](../matched/00712e20_Map_EventCodeToSoundId.cpp) | `Map_EventCodeToSoundId` | 250 |
 | [004b2850](../matched/004b2850_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 250 |
+| [00499170](../matched/00499170_Cache_ReleaseBlockRange.cpp) | `Cache_ReleaseBlockRange` | 250 |
 | [0045fcb0](../matched/0045fcb0_ControlsMenu_BindControls.cpp) | `ControlsMenu_BindControls` | 250 |
 | [00b3d2e0](../matched/00b3d2e0_Xform_ApplyMatrixToVec4Array.cpp) | `Xform_ApplyMatrixToVec4Array` | 248 |
 | [008a52c0](../matched/008a52c0_Class_InitFromSharedRefs.cpp) | `Class_InitFromSharedRefs` | 249 |
@@ -87,4 +88,3 @@ Recent pace: **215 functions/hour** (at this pace the remaining 9,082 would take
 | [00786ec0](../matched/00786ec0_Netlib_DyconetConnectionIdentifier_ctor_dtor.cpp) | `Netlib::DyconetConnectionIdentifier::ctor_dtor` | 249 |
 | [00662930](../matched/00662930_Hosting_LogSessionStart.cpp) | `Hosting_LogSessionStart` | 248 |
 | [00571630](../matched/00571630_Elemental_LOD_vf02.cpp) | `Elemental::LOD::vf02` | 249 |
-| [00546740](../matched/00546740_Elemental_Texture_vf10.cpp) | `Elemental::Texture::vf10` | 249 |

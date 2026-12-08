@@ -9804,6 +9804,7 @@ matched/00712b90_Wrap_ErrCode6Param.cpp	09a61a134986	00712b90	Wrap_ErrCode6Param
 matched/00712ca0_Wrap_ErrSize28.cpp	6115d65aa389	00712ca0	Wrap_ErrSize28	100.0	19
 matched/00712cc0_Handle_ResolveAtOffset0B.cpp	3ea77a5b2b35	00712cc0	Handle_ResolveAtOffset0B	100.0	69
 matched/00712d50_Audio_PlayUiSoundForMessage.cpp	5401fb14e50e	00712d50	Audio_PlayUiSoundForMessage	100.0	200
+matched/00712e20_Map_EventCodeToSoundId.cpp	edbd3c78ef66	00712e20	Map_EventCodeToSoundId	100.0	348
 matched/00713d90_Thunk_00712180.cpp	bf6a704515aa	00713d90	Thunk_00712180	100.0	22
 matched/00713db0_PCNetwork_RaceIdentifier_ctor_dtor.cpp	f0fcfa45ca43	00713db0	PCNetwork::RaceIdentifier::ctor_dtor	100.0	143
 matched/00714010_Credits_PlayMovie.cpp	b1bb2c2c4e70	00714010	Credits_PlayMovie	100.0	137
@@ -10114,6 +10115,7 @@ matched/0073e080_sr_XUIMessageBoxCommand_ctor_dtor.cpp	d8324807cbad	0073e080	sr:
 matched/0073e120_sr_XUICommand_ctor_dtor.cpp	569c073e9972	0073e120	sr::XUICommand::ctor_dtor	100.0	50
 matched/0073e160_sr_XUIAlertCommand_ctor_dtor.cpp	3c454e60d5f3	0073e160	sr::XUIAlertCommand::ctor_dtor	46.2	132
 matched/0073e1f0_sr_XUIAlertCommand_ctor_dtor.cpp	5910579016d7	0073e1f0	sr::XUIAlertCommand::ctor_dtor	44.7	132
+matched/0073e280_sr_XUISetPlayerExcludedMapsCommand_vf00.cpp	77354b2d0aa4	0073e280	sr::XUISetPlayerExcludedMapsCommand::vf00	98.8	250
 matched/0073e380_sr_XUISetPlayerMatchSizeCommand_vf00.cpp	878226bb6aae	0073e380	sr::XUISetPlayerMatchSizeCommand::vf00	98.8	246
 matched/0073e500_Vec_FreeAllBuffers.cpp	c4e3e7c99b8d	0073e500	Vec_FreeAllBuffers	100.0	112
 matched/0073e660_Queue_DestroyAndDrain.cpp	6cf2d0825bc5	0073e660	Queue_DestroyAndDrain	100.0	199
