@@ -1,0 +1,3 @@
+006e8bc0	100.0	74	3	-	base vf0E + out = V3(dir*(double)s + pos) temp
+00751eb0	100.0	44	1	-	real size 232 (TSV 226); layout from sister 00752170
+0077ebe0	100.0	46	1	-	handle-table mid-order Resolve (template 0077e050) + slot array

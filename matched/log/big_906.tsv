@@ -1,0 +1,3 @@
+007bf100	100.0	120	2	-	handle-array loops, pre-order Resolve, real size 233 (TSV 226)
+007c41a0	100.0	150	3	-	NetLock guard; == true compares + r=true/false single return; real size 233 (TSV 226)
+0085ead0	100.0	420	7	-	virtual dtor; Key ctor param order fixes loads; erase result written into the find local via out-param

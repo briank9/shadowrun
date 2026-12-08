@@ -1,0 +1,3 @@
+00862b60	100.0	0	2	-	inline Finder wrapper puts helper in dead arg slot
+00880600	100.0	0	3	-	sister of 00868ac0 (handle resolve + Post msg 0x18)
+008a53c0	100.0	0	2	-	cmp operand order: write field >= r->level
