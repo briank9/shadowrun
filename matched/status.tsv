@@ -6345,6 +6345,7 @@ matched/006034d0_Buf_FreeAndClear_8.cpp	818f623edff7	006034d0	Buf_FreeAndClear_8
 matched/00603520_Vec_ResizeInsert.cpp	b06e3438412c	00603520	Vec_ResizeInsert	100.0	599
 matched/00603940_Vec_ResizeDwordRange.cpp	6e9ce3cafc5f	00603940	Vec_ResizeDwordRange	100.0	105
 matched/00603b20_gaia_AIUtil_AStar_vf03.cpp	574ca2186b9e	00603b20	gaia::AIUtil_AStar::vf03	100.0	1
+matched/00603d90_gaia_AIUtil_AStar_ctor_dtor.cpp	17ff7b5552ec	00603d90	gaia::AIUtil_AStar::ctor_dtor	100.0	168
 matched/00603e40_gaia_AIUtil_AStar_vf00.cpp	228623d688ec	00603e40	gaia::AIUtil_AStar::vf00	100.0	33
 matched/006058b0_Vec_FreeAndClearB.cpp	d326998399a0	006058b0	Vec_FreeAndClearB	100.0	46
 matched/00605990_Vec_FreeAndClearD.cpp	e2c093fb9eeb	00605990	Vec_FreeAndClearD	100.0	46
@@ -8318,6 +8319,7 @@ matched/006da590_std_bad_alloc_ctor_dtor.cpp	ef1a4e5d1748	006da590	std::bad_allo
 matched/006da690_PixelStorm_Renderer_vf00.cpp	6914a62ccc14	006da690	PixelStorm::Renderer::vf00	100.0	33
 matched/006da9b0_Singleton_DestroyF.cpp	c728c26bf769	006da9b0	Singleton_DestroyF	100.0	29
 matched/006dab40_PixelStorm_SubEffect_vf00.cpp	1c5e6152edd4	006dab40	PixelStorm::SubEffect::vf00	100.0	33
+matched/006dab70_PixelStorm_SubEffect_vf01.cpp	eedfd18142c7	006dab70	PixelStorm::SubEffect::vf01	100.0	168
 matched/006dac20_std_bad_alloc_ctor_dtor.cpp	972e813e43af	006dac20	std::bad_alloc::ctor_dtor	100.0	250
 matched/006dad20_Global_ReleaseObject_1942190.cpp	9ace247509c6	006dad20	Global_ReleaseObject_1942190	100.0	29
 matched/006dad80_PixelStorm_Beam_vf10.cpp	8066c35bdc62	006dad80	PixelStorm::Beam::vf10	100.0	3
@@ -8933,6 +8935,7 @@ matched/00735e10_Vec_InsertAt2.cpp	5adaaecfe783	00735e10	Vec_InsertAt2	100.0	441
 matched/00735fd0_std_bad_alloc_ctor_dtor.cpp	9371335902ab	00735fd0	std::bad_alloc::ctor_dtor	100.0	253
 matched/007360d0_sr_XUIHudManager_vf00.cpp	0fbae36dd17b	007360d0	?	0.0	0
 matched/00736100_Vec_GetEndPtr.cpp	2b342a173222	00736100	?	0.0	0
+matched/007361a0_Vec_RemoveAllMatches.cpp	05df91ede2bd	007361a0	Vec_RemoveAllMatches	100.0	168
 matched/007362c0_Class_SetDirtyAndNotify.cpp	06c3760d796e	007362c0	Class_SetDirtyAndNotify	60.6	94
 matched/00736320_Sound_CancelBankCallbacks.cpp	111ff8c5fd94	00736320	?	0.0	0
 matched/007363f0_UI_OnSelectionChanged.cpp	fde5acd45c4d	007363f0	?	0.0	0
@@ -11145,6 +11148,7 @@ matched/00836d30_std_bad_alloc_ctor_dtor.cpp	f9b1edf56022	00836d30	std::bad_allo
 matched/00836e30_sr_State_Calm_vf01.cpp	fde1fb1b9d98	00836e30	sr::State_Calm::vf01	100.0	70
 matched/00836e80_sr_State_Calm_vf02.cpp	9f4d2779e202	00836e80	sr::State_Calm::vf02	100.0	47
 matched/00836eb0_sr_State_Calm_vf32.cpp	a09241891178	00836eb0	sr::State_Calm::vf32	100.0	45
+matched/00836ee0_sr_State_Calm_vf3B.cpp	5dbb3873a06f	00836ee0	sr::State_Calm::vf3B	100.0	168
 matched/00836f90_Global_ReleaseObj19596c8.cpp	943cdad503bf	00836f90	Global_ReleaseObj19596c8	100.0	29
 matched/00837020_sr_State_Combat_vf32.cpp	ac0bea3fe079	00837020	sr::State_Combat::vf32	100.0	8
 matched/008370b0_sr_State_Combat_vf00.cpp	3655f8b5820a	008370b0	sr::State_Combat::vf00	100.0	39
