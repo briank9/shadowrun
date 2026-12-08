@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-07 22:04 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-07 22:05 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 14,867 | 25,919 | `███████████░░░░░░░░░` 57.36% |
-| **Code bytes** | 1,112,999 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 19.57% |
+| **Functions** | 14,873 | 25,919 | `███████████░░░░░░░░░` 57.38% |
+| **Code bytes** | 1,113,995 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 19.58% |
 | Close (90-99.9%) | 81 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **341 functions/hour** (at this pace the remaining 11,052 would take ~1 days).
+Recent pace: **342 functions/hour** (at this pace the remaining 11,046 would take ~1 days).
 
 ## By function size
 
@@ -21,7 +21,7 @@ Recent pace: **341 functions/hour** (at this pace the remaining 11,052 would tak
 | 0-15 | 2,424 | 2,494 | `███████████████` 97.2% |
 | 16-63 | 7,403 | 8,816 | `█████████████░░` 84.0% |
 | 64-127 | 2,166 | 5,335 | `██████░░░░░░░░░` 40.6% |
-| 128-511 | 2,760 | 6,926 | `██████░░░░░░░░░` 39.8% |
+| 128-511 | 2,766 | 6,926 | `██████░░░░░░░░░` 39.9% |
 | 512-2047 | 114 | 2,041 | `█░░░░░░░░░░░░░░` 5.6% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -29,12 +29,12 @@ Recent pace: **341 functions/hour** (at this pace the remaining 11,052 would tak
 
 | area | done | total | |
 |---|---:|---:|---|
-| `Obj` | 929 | 1,596 | `█████████░░░░░░` 58.2% |
-| `std::bad_alloc` | 968 | 1,381 | `███████████░░░░` 70.1% |
+| `Obj` | 930 | 1,596 | `█████████░░░░░░` 58.3% |
+| `std::bad_alloc` | 969 | 1,381 | `███████████░░░░` 70.2% |
 | `Wrap` | 861 | 983 | `█████████████░░` 87.6% |
 | `unnamed (FUN_...)` | 456 | 954 | `███████░░░░░░░░` 47.8% |
 | `Class` | 379 | 646 | `█████████░░░░░░` 58.7% |
-| `Vec` | 414 | 590 | `███████████░░░░` 70.2% |
+| `Vec` | 415 | 590 | `███████████░░░░` 70.3% |
 | `List` | 371 | 506 | `███████████░░░░` 73.3% |
 | `Global` | 417 | 455 | `██████████████░` 91.6% |
 | `Tree` | 404 | 452 | `█████████████░░` 89.4% |
@@ -59,24 +59,24 @@ Recent pace: **341 functions/hour** (at this pace the remaining 11,052 would tak
 
 | who | claimed batches |
 |---|---|
-| briank9 | 611: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
+| briank9 | 613: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [008c28f0](../matched/008c28f0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 166 |
 | [008027e0](../matched/008027e0_sr_State_Aim_vf3B.cpp) | `sr::State_Aim::vf3B` | 167 |
 | [00800b70](../matched/00800b70_sr_State_Minion_vf36.cpp) | `sr::State_Minion::vf36` | 167 |
 | [007f5ef0](../matched/007f5ef0_sr_MaterialForce_vf02.cpp) | `sr::MaterialForce::vf02` | 167 |
 | [007c0a80](../matched/007c0a80_sr_FlyGhost_vf04.cpp) | `sr::FlyGhost::vf04` | 167 |
+| [0087cf70](../matched/0087cf70_sr_Ghost_vf1F.cpp) | `sr::Ghost::vf1F` | 166 |
+| [008478a0](../matched/008478a0_Obj_CollectListIntoVector.cpp) | `Obj_CollectListIntoVector` | 166 |
+| [008448d0](../matched/008448d0_Vec_AppendFromList.cpp) | `Vec_AppendFromList` | 166 |
+| [0082e1c0](../matched/0082e1c0_sr_Action_Camera_ctor_dtor.cpp) | `sr::Action_Camera::ctor_dtor` | 166 |
+| [00820de0](../matched/00820de0_sr_State_Panic_vf02.cpp) | `sr::State_Panic::vf02` | 166 |
 | [008ba660](../matched/008ba660_Trigger_CheckAndFire.cpp) | `Trigger_CheckAndFire` | 163 |
 | [0084edb0](../matched/0084edb0_sr_teamp_regroup_vf36.cpp) | `sr::teamp_regroup::vf36` | 163 |
 | [00755e50](../matched/00755e50_Players_ForEachSquad.cpp) | `Players_ForEachSquad` | 163 |
 | [006e2160](../matched/006e2160_PixelStorm_HighCapacityEmitterPointList_vf0F.cpp) | `PixelStorm::HighCapacityEmitterPointList::vf0F` | 163 |
 | [0065d2f0](../matched/0065d2f0_Math_ShiftU64Pair.cpp) | `Math_ShiftU64Pair` | 163 |
-| [0063f250](../matched/0063f250_Netlib_DyconetBootMessage_vf04.cpp) | `Netlib::DyconetBootMessage::vf04` | 163 |
-| [006e2f50](../matched/006e2f50_PixelStorm_HighCapacityEmitterBone_vf0F.cpp) | `PixelStorm::HighCapacityEmitterBone::vf0F` | 166 |
-| [006dc6e0](../matched/006dc6e0_PixelStorm_EmitterCube_ctor_dtor.cpp) | `PixelStorm::EmitterCube::ctor_dtor` | 166 |
-| [005ec7b0](../matched/005ec7b0_Serialize_ReadFourIntsVec.cpp) | `Serialize_ReadFourIntsVec` | 166 |
-| [0056d210](../matched/0056d210_Node_SetNegatedAndReset.cpp) | `Node_SetNegatedAndReset` | 166 |
-| [0053e270](../matched/0053e270_Elemental_Camera_ctor_dtor.cpp) | `Elemental::Camera::ctor_dtor` | 166 |

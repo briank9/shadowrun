@@ -10839,6 +10839,7 @@ matched/00820a40_sr_State_Panic_vf39.cpp	56d4f94a29c9	00820a40	sr::State_Panic::
 matched/00820a50_sr_State_Panic_vf17.cpp	ba7fba503331	00820a50	sr::State_Panic::vf17	100.0	3
 matched/00820a60_sr_State_Panic_vf18.cpp	e6db30f30f25	00820a60	sr::State_Panic::vf18	100.0	10
 matched/00820b10_sr_State_Panic_vf00.cpp	c58940daedba	00820b10	sr::State_Panic::vf00	100.0	33
+matched/00820de0_sr_State_Panic_vf02.cpp	3ed1d13344a9	00820de0	sr::State_Panic::vf02	100.0	166
 matched/00821030_sr_State_Panic_vf37.cpp	9b326df41f29	00821030	sr::State_Panic::vf37	100.0	138
 matched/00821350_std_bad_alloc_ctor_dtor.cpp	9087a1b6ca92	00821350	std::bad_alloc::ctor_dtor	100.0	251
 matched/008220a0_Global_ReleaseObjectI.cpp	710aa1a7e10c	008220a0	Global_ReleaseObjectI	100.0	29
@@ -11007,6 +11008,7 @@ matched/0082d760_std_bad_alloc_ctor_dtor.cpp	8d3c5c5456f4	0082d760	std::bad_allo
 matched/0082e040_Singleton_ReleaseDAT_01959668.cpp	7010102e0f87	0082e040	Singleton_ReleaseDAT_01959668	100.0	29
 matched/0082e1a0_sr_Action_Camera_vf3A.cpp	909629127501	0082e1a0	sr::Action_Camera::vf3A	100.0	5
 matched/0082e1b0_sr_Action_Camera_vf3B.cpp	07cf8508dff0	0082e1b0	sr::Action_Camera::vf3B	100.0	3
+matched/0082e1c0_sr_Action_Camera_ctor_dtor.cpp	8a61acaa1859	0082e1c0	sr::Action_Camera::ctor_dtor	100.0	166
 matched/0082e350_sr_Action_Camera_vf02.cpp	a236010e5d33	0082e350	sr::Action_Camera::vf02	100.0	182
 matched/0082e440_sr_Action_Camera_vf00.cpp	2db90cea45bb	0082e440	sr::Action_Camera::vf00	100.0	33
 matched/0082e470_std_bad_alloc_ctor_dtor.cpp	8a6985406c82	0082e470	std::bad_alloc::ctor_dtor	100.0	248
@@ -11279,6 +11281,7 @@ matched/008446e0_Obj_InitWithSentinel.cpp	ac74247ee004	008446e0	Obj_InitWithSent
 matched/00844700_List_InsertNodeTailB.cpp	de31382727a1	00844700	List_InsertNodeTailB	100.0	77
 matched/00844750_Vector_InsertDwordAt.cpp	3a60385c2ac5	00844750	Vector_InsertDwordAt	100.0	68
 matched/00844820_sr_srEncounter_vf7E.cpp	5f45d1a8b347	00844820	sr::srEncounter::vf7E	100.0	43
+matched/008448d0_Vec_AppendFromList.cpp	faa520cff253	008448d0	Vec_AppendFromList	100.0	166
 matched/00844980_std_bad_alloc_ctor_dtor.cpp	f1e64c7fa352	00844980	std::bad_alloc::ctor_dtor	100.0	248
 matched/00844a80_Global_ReleaseObj1959700.cpp	43c05b8b4a67	00844a80	Global_ReleaseObj1959700	100.0	29
 matched/00844aa0_sr_srPlatoon_vf31.cpp	2ea417f4942e	00844aa0	sr::srPlatoon::vf31	100.0	21
@@ -11319,6 +11322,7 @@ matched/00846f30_sr_srPlatoon_vf80.cpp	a219230fd760	00846f30	sr::srPlatoon::vf80
 matched/00846f40_sr_srPlatoon_vf7E.cpp	9085745507a4	00846f40	sr::srPlatoon::vf7E	100.0	43
 matched/008475e0_Vec_PushBackDword.cpp	d57c5b2a8687	008475e0	Vec_PushBackDword	100.0	77
 matched/00847630_Wrap_CopyRange16.cpp	9d3be9f23a2d	00847630	Wrap_CopyRange16	100.0	41
+matched/008478a0_Obj_CollectListIntoVector.cpp	d8d81dda1f9b	008478a0	Obj_CollectListIntoVector	100.0	166
 matched/00847e50_std_bad_alloc_ctor_dtor.cpp	ebfb22f707e3	00847e50	std::bad_alloc::ctor_dtor	100.0	248
 matched/00847f50_sr_srPlatoon_vf00.cpp	795c919a4530	00847f50	sr::srPlatoon::vf00	100.0	33
 matched/00847f80_Obj_ConstructAndReset.cpp	3112c888b7ab	00847f80	Obj_ConstructAndReset	100.0	43
@@ -11957,6 +11961,7 @@ matched/0087c550_sr_Gust_vf2C.cpp	6d0cac2f293f	0087c550	sr::Gust::vf2C	100.0	13
 matched/0087c5d0_std_length_error_ctor_dtor.cpp	c508c0c6fab5	0087c5d0	std::length_error::ctor_dtor	100.0	95
 matched/0087ca70_CopyDwordRange.cpp	79aae6a62526	0087ca70	CopyDwordRange	100.0	37
 matched/0087cd20_FUN_0087cd20.cpp	69121648d351	0087cd20	FUN_0087cd20	100.0	85
+matched/0087cf70_sr_Ghost_vf1F.cpp	5cbb683f8e03	0087cf70	sr::Ghost::vf1F	100.0	166
 matched/0087d020_Entry_GetXorFieldValue.cpp	19a21c1734e5	0087d020	Entry_GetXorFieldValue	100.0	94
 matched/0087dd00_sr_Resurrection_vf3B.cpp	eb6ca24bb115	0087dd00	sr::Resurrection::vf3B	100.0	144
 matched/0087dde0_Vec_ClearAndFreeC.cpp	59f8131b3e93	0087dde0	Vec_ClearAndFreeC	100.0	46
@@ -12718,6 +12723,7 @@ matched/008c2390_Check_ObjTypeAndFlag.cpp	46538f95baec	008c2390	Check_ObjTypeAnd
 matched/008c24b0_sr_WeaponAnimStateEngine_vf1E.cpp	be9687e9883e	008c24b0	sr::WeaponAnimStateEngine::vf1E	100.0	49
 matched/008c24f0_sr_WeaponAnimStateEngine_vf21.cpp	57b5db09eb7d	008c24f0	sr::WeaponAnimStateEngine::vf21	100.0	165
 matched/008c2880_Table_LookupIdValue_7.cpp	95f1d58857a5	008c2880	Table_LookupIdValue_7	100.0	69
+matched/008c28f0_std_bad_alloc_ctor_dtor.cpp	f6807fee0ce5	008c28f0	std::bad_alloc::ctor_dtor	100.0	166
 matched/008c2b90_Class_DtorFreeBuffer.cpp	e2efc42858bd	008c2b90	sr::WeaponAnimStateEngine::ctor_dtor	100.0	40
 matched/008c2d70_sr_WeaponAnimStateEngine_vf02.cpp	d3c09e0ad7f5	008c2d70	sr::WeaponAnimStateEngine::vf02	100.0	47
 matched/008c4100_sr_WeaponAnimStateEngine_vf11.cpp	aafce45a8a4c	008c4100	sr::WeaponAnimStateEngine::vf11	100.0	148

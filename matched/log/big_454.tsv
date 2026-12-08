@@ -1,0 +1,3 @@
+00820de0	100.0	23	2	default	copied State_Patrol vf02 shape
+0082e1c0	100.0	41	1	default	dtor: RelPtr+StrPair+RefStr members, from ObeyCommand template
+008448d0	100.0	35	1	/O2 /Gy /EHsc /arch:SSE2 /MD	CacheIter align(8) loop + real VS2005 vector push_back

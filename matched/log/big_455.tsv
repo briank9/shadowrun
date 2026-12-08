@@ -1,0 +1,3 @@
+008478a0	100.0	14	1	/O2 /Gy /EHsc /arch:SSE2 /MD	twin of 008448d0 (cache at +0x1f8)
+0087cf70	100.0	42	2	default	handle Resolve mid order + xor Sec + vcalls
+008c28f0	100.0	33	1	/O2 /Gy /EHsc /arch:SSE2 /MD	WeaponAnimTransitionState factory, from 004b2280 template
