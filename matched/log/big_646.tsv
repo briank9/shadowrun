@@ -1,0 +1,3 @@
+0067d030	100.0	61	4	default	raw stores through volatile macros keep asm order; tail {4, memset 0x40, 0x80000000} as forceinline Init on a non-volatile struct
+007446d0	100.0	24	2	default	stdcall loop over vector<Entry*>; dllimport wcscpy_s; k=0; if(b42) k=1
+007bf1f0	100.0	41	1	default	handle-table Resolve (mid order, const unsigned& h) + base vf1D, vf51, obj vf29, cdecl + member notify

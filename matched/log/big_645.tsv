@@ -1,0 +1,3 @@
+00593460	100.0	172	9	/O2 /Gy /EHsc /arch:SSE2 /MD	real vector<bool>::push_back(false) + temp RcStr; free via inline StrFree(p) loads p before heap
+005f8db0	100.0	76	7	default	3 Vec3 rows + t built from local z/o copies of extern const floats (Vec3 temps fix mov eax,1 scheduling); static zero Vec3 guard
+0060be10	100.0	33	1	default	sister of 0060baf0 (Vec3 diff Length * table[i].scale, align(16) local)

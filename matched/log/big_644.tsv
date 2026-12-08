@@ -1,0 +1,3 @@
+005142c0	100.0	240	1	default	serialize: base vf02 + version<=0 block, ushort count local, 8-byte entry copy
+00529e90	74.5	1500	24	default	handle-table resolve + flag test; only a mov ecx,eax copy of the resolved ptr differs (register coalescing)
+00545690	100.0	300	2	default	switch on (int)flags&0x300; case 0x100/0x200 via inline by-value Add() wrapper (arg-slot temp)

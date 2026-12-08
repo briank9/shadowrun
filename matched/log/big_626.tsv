@@ -1,0 +1,3 @@
+008632d0	42.5	900	28	default	register alloc: this spilled in original, resolved ptr spilled in ours
+008a1290	100.0	120	1	default	std::_Adjust_heap 16-byte float-key elem
+008d1370	100.0	300	2	default	handle resolve pre-order; p?p->id:0 sets via member struct Link::Set (blocks jump threading)

@@ -1,4 +1,4 @@
-// STATUS: 96.8% only the null-branch tail stores flag2 before id2 (tail-duplicated block scheduling); tried swapping source order
+// STATUS: MATCH
 struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };
 struct IAlloc { virtual void f0(); virtual void f1(); virtual void f2(); virtual void* Alloc(unsigned sz, Tag t); virtual void Free(void* p, Tag t); };
 extern IAlloc* g_alloc;
@@ -9,7 +9,7 @@ struct M { void Set(int v); };
 struct Id4 { int a; };
 struct P44 { char pad[0x44]; };
 struct X4 : P44, Id4 { };
-struct D { char p0[0xd0]; int type; int v; M m1; char p1[0xb]; bool flag; char p2[0x128 - 0xe5]; Id8 id; char p3[4]; bool flag2; char p5[0x174 - 0x135]; Id4 id2; M m; char p4[0x280 - 0x179];
+struct D { char p0[0xd0]; int type; int v; M m1; char p1[0xb]; bool flag; char p2[0x128 - 0xe5]; Id8 id; char p3[4]; volatile bool flag2; char p5[0x174 - 0x135]; Id4 id2; M m; char p4[0x280 - 0x179];
     D();
     static void* operator new(unsigned sz) { IAlloc* al = g_alloc; return al->Alloc(sz, Tag(0x48)); } static void operator delete(void*, Tag); };
 // FUNCTION: 00646c20

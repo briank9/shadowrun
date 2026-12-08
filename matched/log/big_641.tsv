@@ -1,0 +1,3 @@
+0043dc50	100	0	0	-	already matched
+00426d00	100	291	22	default	XUI factory, all-inline ctor; frame kept by dead if(z) call; 4-pair via S2c(int g) param ctor
+00466430	100	30	1	default	stack array of 4 objects w/ out-of-line ctor/dtor (EH vector iterators), Start loop + WaitForMultipleObjects

@@ -1,0 +1,3 @@
+00924ab0	100.0	200	1	default	void twin of 009249f0 (real size 189)
+00a96d20	100.0	420	1	default	Havok version patch: accessors + static noinline helper (esi/edi regs), temp accessors as args (right-to-left)
+00ac2400	100.0	700	12	/O2 /Gy	Havok x87: float literal hoisted (fld once, fst x2), do-while with pp++, byte read via volatile local copy

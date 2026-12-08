@@ -1,0 +1,3 @@
+0049a580	100.0	600	22	/O2 /Gy /arch:SSE2 /MD	deque erase loop with RefPtr temp; no /EHsc; Obj* o=*it local fixed ecx/edx
+004b8a10	100.0	30	0	-	already matched (read-only, skipped)
+004d4bd0	100.0	900	27	default	macro ctor (006405e0 form); vt+byte pairs in VB::Set, vptr+0xd0 grouped, 0xc8=4 written before BY(0x60) in source
