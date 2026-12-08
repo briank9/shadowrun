@@ -2451,6 +2451,7 @@ matched/0049e400_Tree_InitHeadNode.cpp	db3769b4ddeb	0049e400	Tree_InitHeadNode	1
 matched/0049e480_List_InitSentinel.cpp	7764aaf4036a	0049e480	List_InitSentinel	100.0	43
 matched/0049e4b0_std_bad_alloc_ctor_dtor.cpp	fc0216b55607	0049e4b0	std::bad_alloc::ctor_dtor	100.0	168
 matched/0049e750_Random_RollRangePair.cpp	06af9524cb08	0049e750	Random_RollRangePair	100.0	149
+matched/0049e7f0_Rng_FillVec3Random.cpp	8cf100040905	0049e7f0	Rng_FillVec3Random	100.0	182
 matched/0049ea90_std_bad_alloc_ctor_dtor.cpp	91a6e9815d4d	0049ea90	std::bad_alloc::ctor_dtor	15.6	1911
 matched/0049f680_Global_ReleaseSingleton_01277990.cpp	8abed32f2d3a	0049f680	Global_ReleaseSingleton_01277990	100.0	29
 matched/0049f800_Static_GetInitBlock.cpp	e96be9885875	0049f800	Static_GetInitBlock	100.0	57
@@ -2543,6 +2544,7 @@ matched/004a2b70_Anim_AnimMultiHolder_vf0E.cpp	69ebbb70d371	004a2b70	Anim::AnimM
 matched/004a2b90_Anim_AnimMultiHolder_vf0F.cpp	479444eb5738	004a2b90	Anim::AnimMultiHolder::vf0F	100.0	37
 matched/004a2bc0_Anim_AnimMultiHolder_vf12.cpp	d36d1e2dc172	004a2bc0	Anim::AnimMultiHolder::vf12	100.0	28
 matched/004a2c30_Anim_AnimMultiHolder_vf20.cpp	451c1a21589f	004a2c30	Anim::AnimMultiHolder::vf20	100.0	54
+matched/004a2c70_Cycle_AdvanceIndexByTime.cpp	a053939435dc	004a2c70	Cycle_AdvanceIndexByTime	100.0	182
 matched/004a2d30_Anim_AnimMultiHolder_vf15.cpp	cbad84d5a2d0	004a2d30	Anim::AnimMultiHolder::vf15	100.0	43
 matched/004a2d60_Anim_AnimMultiHolder_vf17.cpp	517f3838465a	004a2d60	Anim::AnimMultiHolder::vf17	100.0	66
 matched/004a2db0_Anim_AnimMultiHolder_vf18.cpp	615b1070c8a7	004a2db0	Anim::AnimMultiHolder::vf18	100.0	53
@@ -3351,6 +3353,7 @@ matched/004e4060_Obj_DestroyAndFree.cpp	e1042973f488	004e4060	Obj_DestroyAndFree
 matched/004e44b0_Tree_InitHeaderNode.cpp	dcf6ee95f2ad	004e44b0	Tree_InitHeaderNode	100.0	43
 matched/004e44e0_Tree_InitSentinel.cpp	c848961c96b5	004e44e0	Tree_InitSentinel	100.0	43
 matched/004e4510_Adept_WSoundIO_Dtor.cpp	e1987ea17957	004e4510	Adept_WSoundIO_Dtor	100.0	33
+matched/004e46b0_std_bad_alloc_ctor_dtor.cpp	c417e70966ce	004e46b0	std::bad_alloc::ctor_dtor	100.0	182
 matched/004e4cf0_CritSec_DestroyAndFree.cpp	d866f5dfda19	004e4cf0	CritSec_DestroyAndFree	100.0	160
 matched/004e4d90_Singleton_ReleaseMain.cpp	366e2723c32c	004e4d90	Singleton_ReleaseMain	100.0	34
 matched/004e4dc0_Adept_WSoundManager_vf00.cpp	5a4f17ee3989	004e4dc0	Adept::WSoundManager::vf00	100.0	33
@@ -3623,6 +3626,7 @@ matched/004f4d30_std_bad_alloc_ctor_dtor.cpp	45f1c224036b	004f4d30	std::bad_allo
 matched/004f4da0_Tree_EraseRange.cpp	b1b25884cc2a	004f4da0	Tree_EraseRange	100.0	180
 matched/004f4e70_std_bad_alloc_ctor_dtor.cpp	8aab736340fc	004f4e70	std::bad_alloc::ctor_dtor	100.0	104
 matched/004f4ee0_std_bad_alloc_ctor_dtor.cpp	1c5dba13c194	004f4ee0	std::bad_alloc::ctor_dtor	100.0	112
+matched/004f4f50_Cache_ResetEntries.cpp	4e0be16c8dde	004f4f50	Cache_ResetEntries	100.0	182
 matched/004f5010_Init_AllocPtrZeroCount.cpp	1bcd54913b17	004f5010	Init_AllocPtrZeroCount	100.0	22
 matched/004f5030_Obj_DestroyAndFreeMember4B.cpp	f967292387de	004f5030	Obj_DestroyAndFreeMember4B	100.0	32
 matched/004f50d0_List_InitSentinelWithFlag.cpp	6a66679dd6c2	004f50d0	List_InitSentinelWithFlag	100.0	41
@@ -4895,6 +4899,7 @@ matched/00572670_Elemental_AtomList_vf00.cpp	8030bfc1b96c	00572670	Elemental::At
 matched/005726a0_std_bad_alloc_ctor_dtor.cpp	482f0514051c	005726a0	std::bad_alloc::ctor_dtor	100.0	249
 matched/00572810_Singleton_ReleaseC.cpp	8d42a46a8143	00572810	Singleton_ReleaseC	100.0	29
 matched/005728e0_Elemental_PatchPrimitive_vf0E.cpp	e82cb4b3dd02	005728e0	Elemental::PatchPrimitive::vf0E	100.0	7
+matched/005728f0_Elemental_PatchPrimitive_ctor_dtor.cpp	501c47484471	005728f0	Elemental::PatchPrimitive::ctor_dtor	100.0	182
 matched/005729b0_Elemental_PatchPrimitive_vf00.cpp	9ebaf318de96	005729b0	Elemental::PatchPrimitive::vf00	100.0	39
 matched/00572bc0_Elemental_PatchPrimitive_vf12.cpp	3eb81eb60c34	00572bc0	Elemental::PatchPrimitive::vf12	100.0	21
 matched/00572be0_std_bad_alloc_ctor_dtor.cpp	a79ca9cded77	00572be0	std::bad_alloc::ctor_dtor	100.0	250
@@ -5112,6 +5117,7 @@ matched/00586460_Stream_ReadWStringTemp.cpp	490fdf8af009	00586460	Stream_ReadWSt
 matched/005864f0_Init_ZeroFieldsAndAssign.cpp	74799e7671b1	005864f0	Init_ZeroFieldsAndAssign	100.0	29
 matched/00586510_Obj_InitFromString.cpp	290d3706c804	00586510	Obj_InitFromString	100.0	162
 matched/005865c0_Init_ZeroFieldsAndAssignB.cpp	7dd9d80b7c3b	005865c0	Init_ZeroFieldsAndAssignB	100.0	29
+matched/00586640_Str_TrimNumericSuffix.cpp	1e19ff508401	00586640	Str_TrimNumericSuffix	100.0	182
 matched/00586af0_Obj_ReleasePtrAt0.cpp	d48b7f8ac75e	00586af0	Obj_ReleasePtrAt0	100.0	42
 matched/00586b50_Wrap_RbTreeIterPrev.cpp	2efa1118239b	00586b50	Wrap_RbTreeIterPrev	100.0	12
 matched/00586bb0_StrBuf_ReleaseField0C.cpp	80d5ef74b414	00586bb0	StrBuf_ReleaseField0C	100.0	44

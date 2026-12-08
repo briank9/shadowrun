@@ -1,0 +1,3 @@
+0049e7f0	100.0	120	1	default	RangeF lo=-RandF, hi=RandF, lerp; inline RandF helper
+004a2c70	100.0	300	3	default	weighted pick; !(eps >= fabs(sum)); member count in loop (not local) gave edi
+004e46b0	100.0	400	3	/O2 /Gy /EHsc /arch:SSE2 /MD	static init: new CS + InitializeCriticalSection, new map (inline _Tree ctor); class new with only non-usual delete -> no EH frame
