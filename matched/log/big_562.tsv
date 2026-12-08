@@ -1,0 +1,3 @@
+008a2560	100.0	900	22	default	ctor; EH state-0 store position set by nesting members (store lands before the last member of an inline sub-object ctor); fake Blk1 grouping
+008db730	100.0	700	12	default	vf79(vf35(), *Get(), *Get(), 0): inner M-returning vcall takes only the hidden ptr; vptr reload came from arg order
+0090b0c0	100.0	100	1	default	Serialize: base + version<=0 block, member-pointer ->Serialize(ar,c) + ar->vf7

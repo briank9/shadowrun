@@ -7564,6 +7564,7 @@ matched/0067b1e0_PCNetwork_TeamIdentifier_vf00.cpp	2f1f8b0d91ae	0067b1e0	PCNetwo
 matched/0067b450_PCNetwork_AdvertisedGameMessage_vf02.cpp	8bec9eff25da	0067b450	PCNetwork::AdvertisedGameMessage::vf02	100.0	21
 matched/0067b470_Obj_ReadAndShutdownSubsystems.cpp	1b821cf7498c	0067b470	Obj_ReadAndShutdownSubsystems	100.0	135
 matched/0067b500_Obj_ResetAllSubobjects.cpp	2ab5c9dcf297	0067b500	Obj_ResetAllSubobjects	100.0	135
+matched/0067b680_ShadowrunLogger_vf02.cpp	dc3faf12c15a	0067b680	ShadowrunLogger::vf02	100.0	178
 matched/0067b740_ShadowrunMemory_vf01.cpp	e6b741681eaf	0067b740	ShadowrunMemory::vf01	15.7	43
 matched/0067b770_ShadowrunMemory_vf03.cpp	e8be9e746e3b	0067b770	ShadowrunMemory::vf03	100.0	17
 matched/0067b790_ShadowrunMemory_vf04.cpp	17fd6354989b	0067b790	ShadowrunMemory::vf04	100.0	17
@@ -10176,6 +10177,7 @@ matched/007cc730_Obj_ArmListNode.cpp	257309df9f53	007cc730	Obj_ArmListNode	93.5	
 matched/007cc7c0_Actor_RefreshConnectionSlot.cpp	3adaba7292da	007cc7c0	Actor_RefreshConnectionSlot	100.0	50
 matched/007cc800_Obj_RefreshTableEntry.cpp	de7176d4531a	007cc800	Obj_RefreshTableEntry	93.0	128
 matched/007cc8e0_sr_MultipassSnapshot_vf03.cpp	a739d61f81bc	007cc8e0	sr::MultipassSnapshot::vf03	100.0	130
+matched/007cce90_String_ResizeBuffer19.cpp	b2567b20428b	007cce90	String_ResizeBuffer19	100.0	178
 matched/007cd1a0_sr_srApplication_vf2F.cpp	f6c00def5d3b	007cd1a0	sr::srApplication::vf2F	100.0	46
 matched/007cd950_Queue_IsEmptyLocked.cpp	f9ddc3cf32a2	007cd950	Queue_IsEmptyLocked	100.0	38
 matched/007ce040_Obj_ScalarDeletingDtor.cpp	d87d6b5b024f	007ce040	Obj_ScalarDeletingDtor	100.0	33
@@ -10400,6 +10402,7 @@ matched/007e57e0_sr_TransferPhenomenaModel_vf10.cpp	ea75495d4832	007e57e0	sr::Tr
 matched/007e5800_sr_TransferPhenomenaModel_ctor_dtor.cpp	0848af4249c5	007e5800	sr::TransferPhenomenaModel::ctor_dtor	100.0	40
 matched/007e5880_sr_TransferPhenomenaModel_ctor_dtor.cpp	bae9033d43f3	007e5880	sr::TransferPhenomenaModel::ctor_dtor	100.0	143
 matched/007e5940_std_bad_alloc_ctor_dtor.cpp	2471092f7c3f	007e5940	std::bad_alloc::ctor_dtor	100.0	250
+matched/007e5c50_sr_TransferPhenomenaModel_vf02.cpp	1b6059dfb3f7	007e5c50	sr::TransferPhenomenaModel::vf02	100.0	178
 matched/007e5d10_Global_ReleaseSingletonE.cpp	31883816d7f4	007e5d10	Global_ReleaseSingletonE	100.0	29
 matched/007e5d40_sr_PhenomenaModel_vf10.cpp	588db2ae4767	007e5d40	sr::PhenomenaModel::vf10	100.0	17
 matched/007e6240_sr_PhenomenaModel_vf00.cpp	da195eb6c7c3	007e6240	sr::PhenomenaModel::vf00	100.0	33
@@ -12549,6 +12552,7 @@ matched/008a2100_Buffer_ResetFields_H.cpp	bb38ed2eb198	008a2100	Buffer_ResetFiel
 matched/008a2150_Vec_FreeAndZeroThreeB.cpp	a7c631d0ef51	008a2150	Vec_FreeAndZeroThreeB	100.0	46
 matched/008a2180_Vector16_Resize.cpp	08bbf0c43438	008a2180	Vector16_Resize	100.0	107
 matched/008a24f0_Sort_HeapSort16.cpp	be674fda43a6	008a24f0	Sort_HeapSort16	100.0	103
+matched/008a2560_sr_LoadOutPref_ctor_dtor.cpp	3e84daa69d00	008a2560	sr::LoadOutPref::ctor_dtor	100.0	178
 matched/008a2770_Vec32_ResizeTo.cpp	127aee7346b0	008a2770	Vec32_ResizeTo	100.0	107
 matched/008a2830_sr_LoadOutPref_vf00.cpp	8d41764e089a	008a2830	sr::LoadOutPref::vf00	100.0	33
 matched/008a2900_Sort_IntrosortRange.cpp	3ee69622cd35	008a2900	Sort_IntrosortRange	100.0	205
@@ -13103,6 +13107,7 @@ matched/008db080_sr_VTV_vf4F.cpp	325111dd9627	008db080	sr::VTV::vf4F	100.0	143
 matched/008db430_sr_Biped_vf74.cpp	cee5ab792315	008db430	sr::Biped::vf74	76.6	47
 matched/008db510_sr_VTV_vf6B.cpp	5dc23f6f65cd	008db510	sr::VTV::vf6B	100.0	43
 matched/008db710_sr_Biped_vf0A.cpp	159801b7c0b6	008db710	sr::Biped::vf0A	100.0	20
+matched/008db730_sr_VTV_vf37.cpp	fc8c63fb22aa	008db730	sr::VTV::vf37	100.0	178
 matched/008db7f0_Handle_SetFlagOnEntry.cpp	2088b5e6a7f5	008db7f0	Handle_SetFlagOnEntry	100.0	126
 matched/008db8a0_Handle_LookupPointer.cpp	60c80c99fd75	008db8a0	Handle_LookupPointer	100.0	69
 matched/008db960_Table_LookupByLow16D.cpp	05ebadb96b6d	008db960	Table_LookupByLow16D	100.0	69
@@ -13370,6 +13375,7 @@ matched/0090a8d0_sr_HUDVision_ctor_dtor.cpp	175dbc22c7e5	0090a8d0	sr::HUDVision:
 matched/0090a980_sr_HUDVision_vf00.cpp	51f48195de66	0090a980	sr::HUDVision::vf00	100.0	33
 matched/0090a9e0_std_bad_alloc_ctor_dtor.cpp	1a0112330578	0090a9e0	std::bad_alloc::ctor_dtor	100.0	253
 matched/0090af20_Singleton_ReleaseAndClear_6.cpp	d1094b8d5a39	0090af20	Singleton_ReleaseAndClear_6	100.0	29
+matched/0090b0c0_sr_HUDHit_vf02.cpp	967fdaf1eeab	0090b0c0	sr::HUDHit::vf02	100.0	178
 matched/0090b900_sr_HUDHit_vf15.cpp	1a332e838b91	0090b900	sr::HUDHit::vf15	100.0	6
 matched/0090b940_sr_HUDHit_ctor_dtor.cpp	379b4b20e2da	0090b940	sr::HUDHit::ctor_dtor	82.7	192
 matched/0090ba00_std_bad_alloc_ctor_dtor.cpp	b539fbdde15b	0090ba00	std::bad_alloc::ctor_dtor	100.0	253
