@@ -1,0 +1,3 @@
+0081e360	100.0	60	1	-	14 Xfer(&f[i],4) member
+008de430	100.0	70	3	-	Link sub-object ctor keeps vptr store first; static Zero Vec3 guard
+0091e040	100.0	230	9	-	Vec2 by-value param + inline operator+=; GetRange(Range* out) returns ptr

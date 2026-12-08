@@ -1,0 +1,3 @@
+007107e0	100.0	43	2	-	String += chain + crc; Mem_FreeOrRelease throw()
+007d8a20	100.0	64	6	-	inline Has()/Get() map helpers; Iter needs user dtor for setne/test; Vec3 user copy ctor
+007e00a0	100.0	77	3	-	copied GhostModel vf01 shape (TableFinder in dead arg slot); 8-byte field as int[2]
