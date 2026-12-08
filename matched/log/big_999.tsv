@@ -1,0 +1,3 @@
+007c0900	100.0	24	2	default	Vec3::WrapToTau returns this; copysign-pi bit trick, double tau
+00831d10	100.0	28	1	default	sister of 00746620; stdcall(Target*, Entry by value), float arg via fld/fstp
+00b2fd10	100.0	27	1	default	Havok hkArray setSize + pushBack (templates 00a59160/00a4b660), index remap

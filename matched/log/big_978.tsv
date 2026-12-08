@@ -1,0 +1,3 @@
+00aa6a30	100.0	240	1	/O2 /Gy /arch:SSE2	hkpWorld::activateRegion; real size 243 (TSV 236)
+00adce90	58.0	483	38	default	hkpJobQueueUtils::popIntegrateJob (Havok, 0x80-byte JobQueueEntry); real size 676 (TSV 236); only diff: two `return 1` come out as lea eax,[esi-0x3f] instead of mov eax,1, so everything after is shifted 4 bytes
+00b41c70	61.7	222	61	/O2 /Gy	Havok hkMatrix3 out=a*b (x87, cdecl free fn, sister of 00b41d70); frame/copy/loop OK, x87 term order in row 0 stuck (48 term permutations tried, none fixes it)

@@ -1,0 +1,3 @@
+008079e0	100.0	39	2	default	sister of Bot_Minion ctor (Range member), reordered 34/48 stores
+008fbae0	66.2	350	30	default	handle resolve + GetPose/Apply/Xform; orig pushes edx(=0 hi of 64-bit compare) as arg3; this/o esi/edi swap unresolved
+00aef470	100.0	180	19	/O2 /Gy	havok x87; Recip() inline gives float spill, 16-aligned query box {2 ints,Q,offset,scale}, Run is thiscall on this, f20 store via volatile
