@@ -1,0 +1,3 @@
+0049cf00	100.0	60	1	-	map<u64,Ref>::operator[] hand-rolled STL shape
+004a7d30	99.9	1500	22	/Od /arch:SSE2	real size 1512 (TSV 225); clamp hi 1.0f: original movss load, ours cvtsd2ss/fld1
+0050c930	100.0	600	9	-	dtor + static LogSlot; threshold via inline accessor lvl >= Th()

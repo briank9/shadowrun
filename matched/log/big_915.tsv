@@ -1,0 +1,3 @@
+00764b20	100.0	60	1	-	dtor: handle Resolve + vf54, 4 PoisonBlock members
+007c3670	100.0	240	5	-	float fabs threshold + switch pointer select
+007c3760	100.0	40	1	-	twin of 007c3670 (fields +0x48, flag 0x6b1)
