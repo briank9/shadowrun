@@ -1,0 +1,3 @@
+008395f0	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 std::_Adjust_heap, element operator< (no pred)
+008c29e0	100.0	0	1	-	two mid-order handle Resolves + base call
+008ce260	100.0	0	1	-	base Serialize + version<=0 vcall chain

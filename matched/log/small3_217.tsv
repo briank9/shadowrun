@@ -1,0 +1,20 @@
+0065cd20	100.0	23	4	default	BitSink::w_memmove thiscall ret 8; compute n*8 into a local first
+00663850	100.0	13	2	default	Obj_CopyRecordAndFields; global object at 0x153ef88 as thiscall receiver
+00673f00	100.0	11	2	default	returns this; IAT Ordinal_6 + Mem_FreeOrRelease
+00674350	100.0	16	3	default	RegSetValueExA IAT; branch sense is enabled != 0 first
+0069d3c0	100.0	16	2	default	CS_CallWithLock; callback gets a 2-dword local pair
+0069d820	100.0	12	2	default	Obj_SetStateFromPair; sub-object thiscall at +0x10
+006e8f90	100.0	24	3	default	PixelStorm::Accelerated::vf02; marker must be the address
+006eaf90	100.0	11	2	default	returns this; 1.0f stores
+006ec600	100.0	17	2	default	BinaryCurve::vf02; stream virtual slot 7 (0x1c) Put twice
+006ed500	100.0	80	10	default	??_G deleting dtor: base dtor chain, member buf frees, global object to emit it (literal vtable and volatile tries failed)
+0073eae0	100.0	22	4	default	Globals_FreeTwo; __forceinline helper taking the global pointer
+007e1860	100.0	26	3	default	??1 dtor, real size 62; RefString member at +0xe0 and base dtor tail jmp
+007f57a0	100.0	12	2	default	SimpleMeshModel::vf02 (vf02 template, 2 fields)
+007f5bc0	100.0	11	2	default	MaterialForce deleting dtor (same shape as 006ed500)
+008044a0	100.0	9	2	default	State_Melee::vf02 (vf02 template)
+0080d4f0	100.0	8	2	default	Bot_MoveToFire::vf02 (vf02 template)
+00819910	100.0	9	2	default	Bot_SmartLink::vf02 (vf02 template)
+00823e00	100.0	0	0	-	already MATCH in repo
+00828640	100.0	9	2	default	Action_Vocalization::vf02 (vf02 template)
+0082b1e0	100.0	21	2	default	Container_DrainAll; local class with ctor(a) then thiscall members
