@@ -1,0 +1,3 @@
+00baaeb2	100.0	0	22	/O1 /Oy- /Gy	later checks in __forceinline static helper with const& params; split box/len returns
+00bf2c30	100.0	0	9	/O2 /Gy	x87 Havok; setMul3(ta,jac) + vel.setAdd3(vel,ta) fix operand order
+00bf32b0	98.1	0	25	/O2 /Gy	x87 twin of 00bf2c30; first vel add operand order (fld tmp/fadd vel) unreachable via source order/forms

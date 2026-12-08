@@ -1,0 +1,3 @@
+00540970	100.0	120	1	-	Array assign: free/new[] then memberwise copy (float members fld/fstp)
+0055dab0	100.0	600	3	/O2 /Gy /EHsc /arch:SSE2 /MD	std::map<int,V>::operator[]; temp dtor elided only when Buf copy ctor body is visible (noinline)
+0057edd0	100.0	240	1	-	two chained handle-table resolves (pre order) + vcall slot 75 + 2 cdecl calls

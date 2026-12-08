@@ -1,0 +1,3 @@
+004a4310	100.0	240	1	/Od	/Od debug-style code; 4 locals named in slot order, extra local copy for the vcall
+004a43f0	100.0	60	1	/Od	sister of 004a4310 (flag +0xb, slots 0x94/0x60)
+004e1c50	100.0	600	8	-	zero kept in edi = inst=0 merged with success path via goto done; return inst
