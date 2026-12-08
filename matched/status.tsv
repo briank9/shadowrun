@@ -1960,6 +1960,7 @@ matched/004720a0_Class_DestroyOwnedPtr.cpp	910a894033ee	004720a0	Class_DestroyOw
 matched/00472220_w_strnlen.cpp	91f61b07a580	00472220	w_strnlen	100.0	44
 matched/00472d80_Time_FormatNow.cpp	c594fda9ac14	00472d80	Time_FormatNow	100.0	146
 matched/00472e20_Str_FormatVarArgsFromRes.cpp	892e2a72ce66	00472e20	Str_FormatVarArgsFromRes	20.7	129
+matched/00472eb0_std_bad_alloc_ctor_dtor.cpp	8d1cd9cdd4d2	00472eb0	std::bad_alloc::ctor_dtor	100.0	166
 matched/00473020_std_bad_alloc_ctor_dtor.cpp	e345753464ab	00473020	std::bad_alloc::ctor_dtor	100.0	151
 matched/00473380_Log_FlushIfActive.cpp	262e7e8812b8	00473380	Log_FlushIfActive	50.0	16
 matched/004733b0_Global_CallVirt44.cpp	6e7a72df4546	004733b0	Global_CallVirt44	100.0	18
@@ -2012,6 +2013,7 @@ matched/00477d50_Class_DestructArrayAndBuffer.cpp	3b85ff00b54e	00477d50	Class_De
 matched/004780f0_List_InitSentinelFlag15.cpp	e42010d5f658	004780f0	List_InitSentinelFlag15	100.0	41
 matched/00478120_std_bad_alloc_ctor_dtor.cpp	cf4d33a400cf	00478120	std::bad_alloc::ctor_dtor	100.0	134
 matched/004781b0_Tree_DestroyNodeRecursive.cpp	8ddf5e37518b	004781b0	Tree_DestroyNodeRecursive	100.0	100
+matched/00478220_Obj_DestroyRefFields.cpp	b12210ee8fda	00478220	Obj_DestroyRefFields	100.0	166
 matched/004786c0_std_out_of_range_ctor_dtor.cpp	c1d4dbcf3295	004786c0	std::out_of_range::ctor_dtor	100.0	724
 matched/004789a0_Tree_InitSentinel.cpp	5c59a0ee5686	004789a0	Tree_InitSentinel	100.0	45
 matched/004789d0_std_length_error_ctor_dtor.cpp	ecc1407a8b31	004789d0	std::length_error::ctor_dtor	100.0	490
@@ -2060,7 +2062,9 @@ matched/00480510_Vec_FreeBuffer.cpp	480fc2f1e4f8	00480510	Vec_FreeBuffer	100.0	2
 matched/00480720_Global_ClearFlag5c.cpp	31fc7b352fea	00480720	Global_ClearFlag5c	100.0	11
 matched/00480730_Stub_NoOp_480730.cpp	002bbfb6fb33	00480730	Stub_NoOp_480730	100.0	1
 matched/004807b0_Handle_ResolveSelfPtr.cpp	65bec1d38751	004807b0	Handle_ResolveSelfPtr	100.0	69
+matched/004808c0_Pool_ReleaseInactiveNodes.cpp	af129da9dedf	004808c0	Pool_ReleaseInactiveNodes	100.0	178
 matched/00480980_Queue_EnqueueUnlessFlagged_00480980.cpp	8acf1b12ed6c	00480980	Queue_EnqueueUnlessFlagged_00480980	100.0	155
+matched/00480a20_List_GetNthValidEntry.cpp	f83040c51d43	00480a20	List_GetNthValidEntry	100.0	172
 matched/00480b20_Pool_ReleaseNodeByKey.cpp	34315c6e99fe	00480b20	Pool_ReleaseNodeByKey	100.0	166
 matched/00480bd0_ObjList_FindCached.cpp	eeece5767dd0	00480bd0	ObjList_FindCached	100.0	147
 matched/00480de0_Cache_FindNextEntry.cpp	f4f53ba94100	00480de0	Cache_FindNextEntry	100.0	153
@@ -2652,6 +2656,7 @@ matched/004ad780_Anim_SpeedBlendHolderSlot_vf00.cpp	6d1d01328528	004ad780	Anim::
 matched/004ad7b0_std_bad_alloc_ctor_dtor.cpp	894a3ad11bda	004ad7b0	std::bad_alloc::ctor_dtor	100.0	134
 matched/004ad840_Anim_TransitionSpeedBlendHolderSlot_vf00.cpp	7ceecf7ee9ba	004ad840	Anim::TransitionSpeedBlendHolderSlot::vf00	100.0	39
 matched/004ad8c0_Anim_AnimSpeedBlender_ctor_dtor.cpp	3efc53ebd20b	004ad8c0	Anim::AnimSpeedBlender::ctor_dtor	100.0	134
+matched/004ad990_Anim_AnimLimitedSpeedBlender_vf0C.cpp	ca9cac6e0dc5	004ad990	Anim::AnimLimitedSpeedBlender::vf0C	100.0	166
 matched/004adb10_Anim_AnimLimitedSpeedBlender_vf12.cpp	b5ce9a9bf8af	004adb10	Anim::AnimLimitedSpeedBlender::vf12	100.0	158
 matched/004adec0_Anim_AnimSpeedBlender_vf10.cpp	5ee31503f810	004adec0	Anim::AnimSpeedBlender::vf10	100.0	150
 matched/004adf60_Anim_AnimSpeedBlender_vf14.cpp	12c09d6a740c	004adf60	Anim::AnimSpeedBlender::vf14	100.0	161
@@ -2734,6 +2739,7 @@ matched/004b43e0_Anim_PoseHolder_vf0D.cpp	8988b8c5022e	004b43e0	Anim::PoseHolder
 matched/004b43f0_Anim_PoseHolder_vf0F.cpp	e49645972fbb	004b43f0	Anim::PoseHolder::vf0F	100.0	3
 matched/004b4400_Anim_PoseHolder_vf14.cpp	e06e5e7fde9b	004b4400	Anim::PoseHolder::vf14	100.0	1
 matched/004b4410_Anim_PoseHolder_vf12.cpp	6665cf8febc2	004b4410	Anim::PoseHolder::vf12	100.0	7
+matched/004b4460_std_bad_alloc_ctor_dtor.cpp	0ff59610b471	004b4460	std::bad_alloc::ctor_dtor	100.0	166
 matched/004b4510_Anim_PoseHolder_vf00.cpp	a36cb98fdeda	004b4510	Anim::PoseHolder::vf00	100.0	39
 matched/004b45f0_std_bad_alloc_ctor_dtor.cpp	8ab149db963f	004b45f0	std::bad_alloc::ctor_dtor	100.0	250
 matched/004b4760_Anim_PoseHolder_vf02.cpp	ceca5ab5bf31	004b4760	Anim::PoseHolder::vf02	100.0	68
