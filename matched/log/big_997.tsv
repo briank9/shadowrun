@@ -1,0 +1,3 @@
+0058ceb0	100.0	600	12	default	lo/hi range then separate loop var k; inline size() custom vector; handle pre-order Resolve
+0059d1d0	100.0	240	2	/MD	dtor: real VS2005 vector<Hnd struct> + GameAlloc, clear() in body; struct element gives copy loop (not memmove); real size 247
+006a3750	100.0	240	2	/MD	real VS2005 std::set::insert via &M::insert sink; V : A(0x48), K{u64}; comparator converts pointers (null-checked base cast), second arg first

@@ -1,0 +1,3 @@
+006e5560	100.0	25	1	default	copy of 006dab70 shape, chained Read x12
+00735740	100.0	88	4	default	virtual dtor; EH map read; body does Clear()+delete[] (no state for those)
+00775c50	100.0	38	3	default	bool vf; double-member layout padding (vptr->8, base size rounds to 8)
