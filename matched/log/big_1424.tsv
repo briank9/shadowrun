@@ -1,0 +1,3 @@
+00863720	56.1	240	38	default	sister of 00863210/008630f0 (Masked Get + mid-order Resolve); b.Get() result kept in edx, original spills it to [esp+0x18] -> regalloc shift; tried volatile/ref/out-param/expr orders/ltcg
+00870c70	100.0	51	3	/O2 /Gy /EHsc /arch:SSE2 /MD	sr::Vision dtor: real std::list + Buf members with freeing inline dtor, lea [eax+0xf90] needs inline &member accessor
+008deab0	100.0	34	1	default	WS by-value param, if/else-if on name.FindByPrefix(lit).s, vcalls 0x1ac/0x1a8

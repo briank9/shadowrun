@@ -1,0 +1,3 @@
+00534900	97.6	210	16	/O2 /Gy /EHsc /arch:SSE2 /MD	Rasterizer ctor; original gives 2nd bad_alloc temp its own slot (frame 0x18), ours packs both (0xc)
+0059a9f0	100.0	99	6	/O2 /Gy /EHsc /arch:SSE2 /MD	EncounterList dtor: real vector<Hnd>::clear, handle check (post order, r=0;if(a==b)r=obj;if(r)) + Resolve indexed by hh
+008305f0	100.0	51	2	default	stdcall; Event ctor 0x8eb190 layout + static Vec3 copy + mid-order Resolve, vf 0x1bc
