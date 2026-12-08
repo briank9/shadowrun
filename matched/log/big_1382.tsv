@@ -1,0 +1,3 @@
+00be1a40	98.2	342	42	/O2 /Gy	static ecx-conv; do-while (no unroll) + hkVector4 user copy/op=; one x87 operand choice in y row
+00448bf0	97.1	313	32	/O2 /Gy /EHsc /arch:SSE2 /MD	std::count_if (end loaded first) + early return + forceinline Update(); 2 reg-choice diffs left
+004915b0	100.0	105	4	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH: ScopedLock(cs) + real std::list<Page*,GameAlloc>::push_back via inline by-value wrapper (arg-slot local); placement new w/ null check + assert

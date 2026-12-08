@@ -1,0 +1,3 @@
+0055db90	100.0	300	2	/O2 /Gy /EHsc /arch:SSE2 /MD	static init: Array shrink + new Holder{map}; own placement new w/o delete
+006217e0	100.0	420	4	default	lock/loop/body filter update; reload via volatile cast inside inline helper gives mov eax,edx copy
+00650075	0.0	120	0	-	mid-function fragment (no prologue, uses live ebx/edi/esi/EH frame): tail of 0064fd30, whose real size is 1120 (TSV 819); 00650063 also inside it. Skip
