@@ -238,9 +238,13 @@ def main():
         who = {}
         for r in act: who.setdefault(r['who'], []).append(r['batch'])
         if who:
-            out += ['| who | claimed batches |', '|---|---|']
-            for w, bs in sorted(who.items()):
-                out.append(f'| {w} | {len(bs)}: {", ".join(sorted(bs)[:12])}{" ..." if len(bs) > 12 else ""} |')
+            # a claim stays in claims.tsv after the batch is done (its log exists): show open work and finished counts
+            fin = lambda b: os.path.exists(os.path.join(ROOT, 'matched/log', b + '.tsv'))
+            out += ['| who | working on now | batches finished |', '|---|---|---:|']
+            for w, bs in sorted(who.items(), key=lambda kv: -len(kv[1])):
+                now_ = sorted(b for b in bs if not fin(b))
+                txt = (f'{len(now_)}: {", ".join(now_[:12])}{" ..." if len(now_) > 12 else ""}') if now_ else '-'
+                out.append(f'| {w} | {txt} | {len(bs) - len(now_):,} |')
         else:
             out.append('Nobody has active claims. Start with `python3 -I tools/match/claim.py next big 3` '
                        '(see CONTRIBUTING.md).')
