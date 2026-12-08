@@ -1,0 +1,3 @@
+008ba360	100.0	60	2	-	copy of sister 008ba230 with one extra int arg
+0094aea0	100.0	200	3	-	StateOfTheWorldChange base + game Array<ushort> member taking ownership (Resize then steal)
+0094fb10	100.0	300	4	/O2 /Gy /EHsc /arch:SSE2 /MD	CacheIter walk + new EntityAddedChange pushed via forceinline Push(Value v) into locked hand-written list

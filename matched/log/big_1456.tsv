@@ -1,0 +1,3 @@
+008b0fd0	100.0	153	5	-	CacheIter walk + mid/pre handle resolve; iterator WITHOUT align(8) (frame aligned by volatile entries)
+009024b0	100.0	7	1	-	WS operator= + static zero Vec4 + memberwise Vec4 operator= (fld/fstp from param, movss from static)
+00b7b2cc	100.0	86	2	/O1 /Oy- /Gy	XUI x87 caller; register-ABI msg helpers (Init member + _XuiMessageExtra) as static noinline in file

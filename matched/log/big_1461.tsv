@@ -1,0 +1,3 @@
+00a9fba0	100.0	134	5	/O2 /Gy /arch:SSE2	Context derives from out-of-line-dtor base and holds hkArray member (explains dtor order + layout)
+00b513a0	100.0	153	9	/O2 /Gy /arch:SSE2	static padUp(writer, pad in eax) + caller in file; hkLocalArray<char>::setSize(n,0); real size 304 (TSV 297)
+00b94ef2	100.0	29	2	/O1 /Oy- /Gy	stdcall, x87 wcstod->float (no SSE2); separate loop counter copy delays push ebx past early return
