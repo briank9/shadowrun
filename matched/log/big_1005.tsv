@@ -1,0 +1,3 @@
+00aa9c30	100.0	600	14	default	hkpWorld add-entity style; lock check via int-returning inline accessor (mov eax/test, full prologue)
+00ac9df0	100.0	240	8	/O2 /Gy /EHsc	hkArray<20-byte T>::insertAt; needs no /arch:SSE2 (with SSE2 ecx/edx swap in loop)
+00422560	100.0	420	4	/O2 /Gy /EHsc /arch:SSE2 /MD	deque<XUIAlertCommand> find-by-id + push_back (real VS2005 deque, _SECURE_SCL 0); base copy ctor with no-op base init + body assignments keeps base vptr store

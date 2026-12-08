@@ -1,0 +1,3 @@
+004b2ce0	100.0	300	3	default	AnimHolder serializer; one function-scope char dummy for both skipped bytes
+004d3560	100.0	600	11	default	NetLock guard; mask-bit test via inline helper with mask/group copied to locals (loads mask before the shift)
+0050ae30	100.0	0	0	-	already matched

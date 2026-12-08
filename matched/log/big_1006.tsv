@@ -1,0 +1,3 @@
+004323b0	100.0	420	9	default	int r=0; else-if assigns r=Base call, return r (keeps 0 in ebx); Or7 takes const int&; XuiSound_LoadBack is free fn
+005cceb0	100.0	600	18	default	dtor: handle loop with count via const int* pn=&n (spills n, zero in ebx); Clear+dtor free via inline Free()
+005b2930	100.0	0	0	-	already matched
