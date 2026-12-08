@@ -60,13 +60,16 @@ Recent pace: **170 functions/hour** (at this pace the remaining 10,640 would tak
 | who | claimed batches |
 |---|---|
 | Bryman360 | 29: big_506, big_507, big_508, big_511, big_516, big_517, big_518, big_521, big_526, big_527, big_530, big_533 ... |
-| briank9 | 729: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
+| briank9 | 731: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
 | [00980be0](../matched/00980be0_Obj_FlushStateDefaults.cpp) | `Obj_FlushStateDefaults` | 180 |
+| [008fa960](../matched/008fa960_sr_srWorld_vf53.cpp) | `sr::srWorld::vf53` | 180 |
+| [008f0be0](../matched/008f0be0_D3D_PlaneIntersectLineSafe.cpp) | `D3D_PlaneIntersectLineSafe` | 180 |
+| [00829230](../matched/00829230_sr_Action_Effect_ctor_dtor.cpp) | `sr::Action_Effect::ctor_dtor` | 180 |
 | [00586640](../matched/00586640_Str_TrimNumericSuffix.cpp) | `Str_TrimNumericSuffix` | 182 |
 | [005728f0](../matched/005728f0_Elemental_PatchPrimitive_ctor_dtor.cpp) | `Elemental::PatchPrimitive::ctor_dtor` | 182 |
 | [004f4f50](../matched/004f4f50_Cache_ResetEntries.cpp) | `Cache_ResetEntries` | 182 |
@@ -78,6 +81,3 @@ Recent pace: **170 functions/hour** (at this pace the remaining 10,640 would tak
 | [00599c00](../matched/00599c00_gaia_State_Migrate_vf32.cpp) | `gaia::State_Migrate::vf32` | 181 |
 | [00593a70](../matched/00593a70_Scene_IterateUpdate.cpp) | `Scene_IterateUpdate` | 181 |
 | [0055f960](../matched/0055f960_Elemental_ShaderBall_ctor_dtor.cpp) | `Elemental::ShaderBall::ctor_dtor` | 181 |
-| [0054b600](../matched/0054b600_Math_Sqrt.cpp) | `Math_Sqrt` | 181 |
-| [00bd9a20](../matched/00bd9a20_Sync_ReleaseSemaphoreCount.cpp) | `Sync_ReleaseSemaphoreCount` | 53 |
-| [00bcec50](../matched/00bcec50_DirectX_JoystickSwitchBinding_vf02.cpp) | `DirectX::JoystickSwitchBinding::vf02` | 53 |
