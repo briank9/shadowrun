@@ -1,0 +1,3 @@
+00752b30	100.0	10	2	default	new OrderFormsrEvent(...)->Post() + Net_SendUpdateIfChanged(Pair by value w/ copy ctor); kind=3 named local
+00761f30	100.0	13	1	default	base vf02 + raw Write vcalls (slot 7) of fields
+00770660	100.0	21	2	default	returns this; explicit Vec3 operator= (fld/fstp), inline operator- temp, sqrtf(y*y+x*x+z*z), per-field dir stores

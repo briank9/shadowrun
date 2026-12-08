@@ -10280,6 +10280,7 @@ matched/00752880_Vec_SizeInDwords.cpp	62a38061c7e8	00752880	Vec_SizeInDwords	100
 matched/007528a0_PtrVec_GetElemPtrChecked.cpp	6f14891a6ec0	007528a0	Vec_GetElemPtrChecked	84.9	53
 matched/007528e0_sr_srGameType_vf65.cpp	734bb774a8af	007528e0	sr::srGameType::vf65	100.0	1
 matched/00752a80_Game_CheckStateMatch.cpp	c280b3118640	00752a80	Game_CheckStateMatch	100.0	167
+matched/00752b30_sr_srGameType_vf96.cpp	997bc156f24c	00752b30	sr::srGameType::vf96	100.0	250
 matched/00752c30_sr_srGameType_vf69.cpp	b672d54d8623	00752c30	sr::srGameType::vf69	100.0	141
 matched/00752cc0_Obj_IsKindSet3459.cpp	49554c70246f	00752cc0	Obj_IsKindSet3459	100.0	64
 matched/00752d00_Scene_RefreshFlaggedItems.cpp	1d95f4405fc1	00752d00	Scene_RefreshFlaggedItems	100.0	233
@@ -10411,6 +10412,7 @@ matched/007618c0_sr_srGameTypeDeathMatch_vf1A.cpp	8b89201a886f	007618c0	sr::srGa
 matched/00761950_sr_srGameTypeDeathMatch_vf37.cpp	2d1f051df9be	00761950	sr::srGameTypeDeathMatch::vf37	100.0	61
 matched/00761a60_Mem_FillDwordRange_00761a60.cpp	c87272657d98	00761a60	Mem_FillDwordRange_00761a60	100.0	30
 matched/00761a80_std_Allocate_Elem4.cpp	d471e017ce89	00761a80	std::bad_alloc::ctor_dtor	100.0	139
+matched/00761f30_sr_srGameTypeDeathMatch_vf02.cpp	a0807d12736c	00761f30	sr::srGameTypeDeathMatch::vf02	100.0	250
 matched/00762030_sr_srGameTypeDeathMatch_vf4D.cpp	1b2cd6a05907	00762030	sr::srGameTypeDeathMatch::vf4D	100.0	204
 matched/00762100_sr__srGameTypeDeathMatch__vf9B.cpp	b17665ee3f36	00762100	sr::srGameTypeDeathMatch::vf9B	100.0	85
 matched/00762160_Obj_SetCurrentRef.cpp	44c7939471a7	00762160	Obj_SetCurrentRef	100.0	196
@@ -10535,6 +10537,7 @@ matched/00770180_sr_srAI_vf82.cpp	6b814b656192	00770180	sr::srAI::vf82	100.0	29
 matched/007701a0_Class_GetNestedFlag404.cpp	ca5f884cdf76	007701a0	Class_GetNestedFlag404	100.0	13
 matched/00770340_std_length_error_ctor_dtor.cpp	f4cc8abc984d	00770340	std::length_error::ctor_dtor	100.0	95
 matched/007704e0_w_vswprintf_s.cpp	b53adf418e2b	007704e0	w_vswprintf_s	100.0	27
+matched/00770660_Ray_SetFromPoints.cpp	a7c09a65d002	00770660	Ray_SetFromPoints	100.0	250
 matched/00770ab0_Obj_SelectSubobject.cpp	632ee5ce8967	00770ab0	Obj_SelectSubobject	100.0	34
 matched/00770c00_Obj_CheckModeIsThree.cpp	42513b5175b3	00770c00	Obj_CheckModeIsThree	38.5	39
 matched/00770c60_sr_srAI_vf44.cpp	09d05cda44b0	00770c60	sr::srAI::vf44	95.9	49
@@ -11275,6 +11278,7 @@ matched/007c2b20_sr_humanPlayer_vf1F.cpp	44558745ec27	007c2b20	sr::humanPlayer::
 matched/007c2b30_sr_humanPlayer_vf1D.cpp	4b2bc8b357a7	007c2b30	sr::humanPlayer::vf1D	100.0	16
 matched/007c2b40_sr_humanPlayer_vf1E.cpp	97c501b8e7c0	007c2b40	sr::humanPlayer::vf1E	100.0	16
 matched/007c2b50_sr_humanPlayer_vf34.cpp	775cc3e15105	007c2b50	sr::humanPlayer::vf34	100.0	18
+matched/007c2c00_sr_humanPlayer_vf26.cpp	4f6c72d18fed	007c2c00	sr::humanPlayer::vf26	100.0	250
 matched/007c2d00_AK_SoundEngine_RenderAudio_dup.cpp	976ba7c7a10a	007c2d00	AK::SoundEngine::RenderAudio_dup	100.0	11
 matched/007c2f30_sr_humanPlayer_vf31.cpp	65a0af4fbde1	007c2f30	sr::humanPlayer::vf31	47.0	180
 matched/007c2ff0_sr_humanPlayer_vf32.cpp	349033e5989e	007c2ff0	sr::humanPlayer::vf32	56.4	39
@@ -12113,6 +12117,7 @@ matched/00816710_sr_Bot_Resurrection_vf01.cpp	2d9c52351091	00816710	sr::Bot_Resu
 matched/00816750_sr__Bot_Resurrection__vf39.cpp	e32cb023c7a6	00816750	sr::Bot_Resurrection::vf39	100.0	99
 matched/00817400_Ctor_InitHandleMinusOneB.cpp	5d26d10bd818	00817400	Ctor_InitHandleMinusOneB	100.0	29
 matched/00817420_List_InsertAfter.cpp	3d32aa2ae8e8	00817420	List_InsertAfter	100.0	77
+matched/00817470_sr_Bot_Resurrection_ctor_dtor.cpp	065aa1d34c34	00817470	sr::Bot_Resurrection::ctor_dtor	100.0	250
 matched/00817850_sr_Bot_Resurrection_vf36.cpp	c2e74fd771da	00817850	sr::Bot_Resurrection::vf36	100.0	106
 matched/008178c0_sr_Bot_Resurrection_vf31.cpp	0f2d5901fa01	008178c0	sr::Bot_Resurrection::vf31	100.0	197
 matched/008179c0_std_bad_alloc_ctor_dtor.cpp	3e54991fa8ff	008179c0	std::bad_alloc::ctor_dtor	100.0	248
@@ -13506,6 +13511,7 @@ matched/0087ceb0_sr_Gust_vf18.cpp	fad392a62877	0087ceb0	sr::Gust::vf18	100.0	181
 matched/0087cf70_sr_Ghost_vf1F.cpp	5cbb683f8e03	0087cf70	sr::Ghost::vf1F	100.0	166
 matched/0087d020_Entry_GetXorFieldValue.cpp	19a21c1734e5	0087d020	Entry_GetXorFieldValue	100.0	94
 matched/0087d960_Obj_ApplyScaleToTransform.cpp	27716c3e886a	0087d960	Obj_ApplyScaleToTransform	100.0	168
+matched/0087db50_sr_Gust_vf39.cpp	b7139c83271d	0087db50	sr::Gust::vf39	100.0	250
 matched/0087dc50_sr_Resurrection_vf3A.cpp	1a4e82179a1b	0087dc50	sr::Resurrection::vf3A	100.0	171
 matched/0087dd00_sr_Resurrection_vf3B.cpp	eb6ca24bb115	0087dd00	sr::Resurrection::vf3B	100.0	144
 matched/0087dde0_Vec_ClearAndFreeC.cpp	59f8131b3e93	0087dde0	Vec_ClearAndFreeC	100.0	46
