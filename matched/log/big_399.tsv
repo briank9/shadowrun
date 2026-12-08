@@ -1,0 +1,3 @@
+008cad80	100.0	231	18	default	double handle resolve (pre then mid); callee is thiscall member of the resolved Biped
+00988340	100.0	67	2	/O2 /Gy /EHsc /arch:SSE2 /MD	CUploadFileRequest dtor: real std::string members, free callee throw() drops the last state
+00a99e40	100.0	58	2	/O2 /Gy /EHsc	static esi-variant Havok versioning helper; named hkClassMemberAccessor locals; x87 float copy needs no /arch:SSE2

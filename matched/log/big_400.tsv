@@ -1,0 +1,3 @@
+00a99ee0	100.0	22	1	/O2 /Gy /EHsc	twin of 00a99e40 (TYPE_LIN + axisIndex byte via asInt8 0xbd91a0)
+00aa1a50	100.0	27	1	default	Havok class walk; tail recursion on getParent() became the outer loop
+00ad1df0	100.0	76	3	default	island pick; MarkDirty inline helper (byte &~2|1), is=ia before MarkDirty avoids tail merge, listener loaded before call

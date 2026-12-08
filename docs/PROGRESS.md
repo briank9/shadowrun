@@ -4,15 +4,15 @@ _Updated 2026-12-07 21:43 by `tools/match/progress.py`. Every number here is re-
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 14,733 | 25,919 | `███████████░░░░░░░░░` 56.84% |
-| **Code bytes** | 1,091,141 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 19.18% |
+| **Functions** | 14,739 | 25,919 | `███████████░░░░░░░░░` 56.87% |
+| **Code bytes** | 1,092,101 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 19.20% |
 | Close (90-99.9%) | 74 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **341 functions/hour** (at this pace the remaining 11,186 would take ~1 days).
+Recent pace: **341 functions/hour** (at this pace the remaining 11,180 would take ~1 days).
 
 ## By function size
 
@@ -21,7 +21,7 @@ Recent pace: **341 functions/hour** (at this pace the remaining 11,186 would tak
 | 0-15 | 2,424 | 2,494 | `███████████████` 97.2% |
 | 16-63 | 7,403 | 8,816 | `█████████████░░` 84.0% |
 | 64-127 | 2,166 | 5,335 | `██████░░░░░░░░░` 40.6% |
-| 128-511 | 2,626 | 6,926 | `██████░░░░░░░░░` 37.9% |
+| 128-511 | 2,632 | 6,926 | `██████░░░░░░░░░` 38.0% |
 | 512-2047 | 114 | 2,041 | `█░░░░░░░░░░░░░░` 5.6% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -53,30 +53,30 @@ Recent pace: **341 functions/hour** (at this pace the remaining 11,186 would tak
 | `sr::Biped` | 67 | 154 | `███████░░░░░░░░` 43.5% |
 | `Singleton` | 136 | 150 | `██████████████░` 90.7% |
 | `Pool` | 44 | 133 | `█████░░░░░░░░░░` 33.1% |
-| `Anim` | 14 | 123 | `██░░░░░░░░░░░░░` 11.4% |
+| `Anim` | 15 | 123 | `██░░░░░░░░░░░░░` 12.2% |
 
 ## Who is working on what
 
 | who | claimed batches |
 |---|---|
-| briank9 | 557: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
+| briank9 | 559: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [00ad1df0](../matched/00ad1df0_Physics_CheckPairFilter.cpp) | `Physics_CheckPairFilter` | 160 |
+| [00637a50](../matched/00637a50_Netlib_UserIdentifier_ctor_dtor.cpp) | `Netlib::UserIdentifier::ctor_dtor` | 161 |
+| [005cfe80](../matched/005cfe80_Obj_SetRefAndTimeField.cpp) | `Obj_SetRefAndTimeField` | 161 |
+| [0055e6b0](../matched/0055e6b0_Registry_ForEachEntry.cpp) | `Registry_ForEachEntry` | 161 |
+| [0053ae30](../matched/0053ae30_Item_RefreshVisual.cpp) | `Item_RefreshVisual` | 161 |
+| [004c98c0](../matched/004c98c0_String_AssignBounded.cpp) | `String_AssignBounded` | 161 |
 | [005843b0](../matched/005843b0_Sync_ResetTwoLockedLists.cpp) | `Sync_ResetTwoLockedLists` | 160 |
 | [00531250](../matched/00531250_DirectX_Rasterizer_vf1C.cpp) | `DirectX::Rasterizer::vf1C` | 160 |
 | [004e4cf0](../matched/004e4cf0_CritSec_DestroyAndFree.cpp) | `CritSec_DestroyAndFree` | 160 |
 | [004b2280](../matched/004b2280_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 160 |
 | [004ae850](../matched/004ae850_Anim_AnimSpeedBlender_vf02.cpp) | `Anim::AnimSpeedBlender::vf02` | 160 |
-| [00637a50](../matched/00637a50_Netlib_UserIdentifier_ctor_dtor.cpp) | `Netlib::UserIdentifier::ctor_dtor` | 161 |
+| [00aa1a50](../matched/00aa1a50_Anim_RemapNodeTypesRecursive.cpp) | `Anim_RemapNodeTypesRecursive` | 160 |
+| [00a99ee0](../matched/00a99ee0_Xml_WriteLinearTypeAxis.cpp) | `Xml_WriteLinearTypeAxis` | 160 |
 | [004a2430](../matched/004a2430_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 160 |
 | [00492e50](../matched/00492e50_Queue_ContainsEntry.cpp) | `Queue_ContainsEntry` | 160 |
-| [0046dee0](../matched/0046dee0_Pool_ReleaseSlotLocked.cpp) | `Pool_ReleaseSlotLocked` | 160 |
-| [004636f0](../matched/004636f0_Vec_ConstructFilled.cpp) | `Vec_ConstructFilled` | 160 |
-| [0045fdb0](../matched/0045fdb0_Layout_BindNamedChildren.cpp) | `Layout_BindNamedChildren` | 160 |
-| [0040f9d0](../matched/0040f9d0_XUI_CSRScoreBoardList1_vf01.cpp) | `XUI::CSRScoreBoardList1::vf01` | 160 |
-| [005cfe80](../matched/005cfe80_Obj_SetRefAndTimeField.cpp) | `Obj_SetRefAndTimeField` | 161 |
-| [0055e6b0](../matched/0055e6b0_Registry_ForEachEntry.cpp) | `Registry_ForEachEntry` | 161 |
-| [006e5400](../matched/006e5400_PixelStorm_HighCapacityEmitterCube_vf0F.cpp) | `PixelStorm::HighCapacityEmitterCube::vf0F` | 160 |
