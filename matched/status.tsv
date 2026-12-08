@@ -8395,6 +8395,7 @@ matched/006edf20_PixelStorm_ConstantCurve_vf01.cpp	38d7404ca3a0	006edf20	PixelSt
 matched/006edf70_PixelStorm_ConstantCurve_vf02.cpp	3ba4911f4fa9	006edf70	PixelStorm::ConstantCurve::vf02	100.0	47
 matched/006edfb0_PixelStorm_PixyClassData_ctor_dtor.cpp	5f68281ec84f	006edfb0	PixelStorm::PixyClassData::ctor_dtor	100.0	11
 matched/006ee140_Obj_FreeField8Buffer.cpp	a020bbc69375	006ee140	Obj_FreeField8Buffer	100.0	21
+matched/006ee520_PixelStorm_PixelStormSnapshot_ctor_dtor.cpp	56edfe6d2af7	006ee520	PixelStorm::PixelStormSnapshot::ctor_dtor	100.0	160
 matched/006ee9d0_PixelStorm_PixelStormSnapshot_vf00.cpp	dfa5b7272a4d	006ee9d0	PixelStorm::PixelStormSnapshot::vf00	100.0	33
 matched/006eeb20_Session_ResetAndStart.cpp	c6171ce1c394	006eeb20	Session_ResetAndStart	100.0	146
 matched/006eec20_w_vswprintf_s.cpp	adb18da46bfc	006eec20	w_vswprintf_s	100.0	30
@@ -9462,6 +9463,7 @@ matched/0078dfa0_std_bad_alloc_ctor_dtor.cpp	6688c4a74ea3	0078dfa0	std::bad_allo
 matched/0078e610_Cache_AnyEntryAccepts.cpp	0f73c15baebf	0078e610	Cache_AnyEntryAccepts	87.8	139
 matched/0078e6a0_Obj_BroadcastAnyTrue.cpp	c2f55c6ea35e	0078e6a0	Obj_BroadcastAnyTrue	100.0	135
 matched/0078e730_List_AnyTrueVirtual48.cpp	2b552bf81188	0078e730	List_AnyTrueVirtual48	100.0	135
+matched/0078e7c0_Components_NotifyByOwner.cpp	b5f2d3c6694b	0078e7c0	Components_NotifyByOwner	100.0	160
 matched/0078e860_List_DispatchToMatchingEntity.cpp	e074e53eac25	0078e860	List_DispatchToMatchingEntity	100.0	147
 matched/0078e900_List_FindAndNotify.cpp	77a81227a773	0078e900	List_FindAndNotify	100.0	143
 matched/0078ea30_Iter_InitFromListHead.cpp	de933f709c55	0078ea30	Iter_InitFromListHead	100.0	31
@@ -13407,6 +13409,7 @@ matched/0093ea10_sr_WeaponUpdate_vf13.cpp	760ebc6bcb07	0093ea10	sr::WeaponUpdate
 matched/0093ea20_sr_WeaponUpdate_vf14.cpp	e60a0b3df527	0093ea20	sr::WeaponUpdate::vf14	100.0	3
 matched/0093eae0_sr_WeaponUpdate_vf00.cpp	f84245bdc6a9	0093eae0	sr::WeaponUpdate::vf00	100.0	33
 matched/0093eb60_Vec_PushBack.cpp	6bd13ad91ddb	0093eb60	Vec_PushBack	100.0	77
+matched/0093ee70_Class_ResetDefaults.cpp	ce194a38027a	0093ee70	Class_ResetDefaults	100.0	159
 matched/0093efc0_Flags_AnyPendingSet.cpp	9357d7a02fe9	0093efc0	Flags_AnyPendingSet	100.0	16
 matched/0093efe0_sr_Biped_vf96.cpp	bfa7c9265529	0093efe0	sr::Biped::vf96	100.0	50
 matched/0093f020_Actor_HasFlagPair.cpp	27aeaf5c9da8	0093f020	Actor_HasFlagPair	100.0	16
@@ -13650,6 +13653,7 @@ matched/00982080_sr_CollidablePositionUpdate_vf14.cpp	1f46862cbacf	00982080	sr::
 matched/00982100_sr_BipedPositionUpdate_vf00.cpp	51b7dec264f1	00982100	sr::BipedPositionUpdate::vf00	100.0	33
 matched/00982130_sr_CollidablePositionUpdate_vf00.cpp	9678f6e3becd	00982130	sr::CollidablePositionUpdate::vf00	100.0	33
 matched/00982290_sr_MagicEffectsUpdate_vf1E.cpp	230ccd877e61	00982290	sr::MagicEffectsUpdate::vf1E	100.0	11
+matched/009822a0_Flags_SetBitForObject.cpp	72d77a19a02f	009822a0	Flags_SetBitForObject	100.0	159
 matched/00982430_Wrap_Forward00982340.cpp	b8e9a9bf49a5	00982430	Wrap_Forward00982340	100.0	24
 matched/00982500_Wrap_SetBitForObjectA.cpp	26ba4a78ba4d	00982500	Wrap_SetBitForObjectA	100.0	19
 matched/00982520_Wrap_CallWithMode2.cpp	281e01034230	00982520	Wrap_CallWithMode2	100.0	19
