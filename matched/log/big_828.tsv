@@ -1,0 +1,3 @@
+0041fc50	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 /MD	derived virtual dtor: 3 std::list<V,GameAlloc> members + CBQueue member, 2 global RefStr=0 in body
+00432ce0	100.0	300	6	default	XUI child-scene loop; while(hr==0&&child), split if/else calls, temp for GetRoot, m_hObj copied to local first
+0046a1f0	100.0	120	2	default	swscanf_s switch(3 falls into 4); align(16) Quat temp; string ptr copied to a local before the call

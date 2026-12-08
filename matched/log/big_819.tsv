@@ -1,0 +1,3 @@
+0083e050	100.0	120	1	-	State_Search ctor, new CritSecs with class delete
+00845dc0	90.8	1500	19	-	switch case tail-merge direction differs (case3->case1 vs original case2->case4)
+008d6520	100.0	300	1	-	handle-table resolve (mid order) + loop (pre order)
