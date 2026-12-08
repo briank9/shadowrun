@@ -1,0 +1,3 @@
+008f3290	100.0	26	1	default	double handle resolve (copy of 008f21d0) + thiscall calls
+0090a8d0	100.0	45	2	/O2 /Gy /EHsc /arch:SSE2 /MD	ctor: real std::vector members (_SECURE_SCL 0) keep EH frame w/o state stores
+00981fa0	100.0	41	2	default	ctor: align(16) member (no dtor) + Entry[32] eh_vector_ctor last member, base virtual dtor

@@ -12930,6 +12930,7 @@ matched/008f2e70_sr_CameraManager_vf00.cpp	db2c49b8ae9c	008f2e70	sr::CameraManag
 matched/008f2f90_std_bad_alloc_ctor_dtor.cpp	73c6d6d16a13	008f2f90	std::bad_alloc::ctor_dtor	100.0	75
 matched/008f2fe0_List_DestroyAndFree.cpp	7e0554ceed93	008f2fe0	List_DestroyAndFree	100.0	32
 matched/008f30c0_std_bad_alloc_ctor_dtor.cpp	646dfb226261	008f30c0	std::bad_alloc::ctor_dtor	100.0	250
+matched/008f3290_Wrap_ResetScaleDefault.cpp	e8fa7b2ba399	008f3290	Wrap_ResetScaleDefault	100.0	161
 matched/008f3340_Obj_AllocFieldAndZeroTailB.cpp	a99c76df058c	008f3340	Obj_AllocFieldAndZeroTailB	100.0	22
 matched/008f3360_Dtor_CallBaseThenFatalB.cpp	07c6112db770	008f3360	Dtor_CallBaseThenFatalB	100.0	32
 matched/008f4910_Havok_hk_008f4910.cpp	e90e627b8366	008f4910	Havok::hk_008f4910	100.0	50
@@ -13065,6 +13066,7 @@ matched/009098c0_sr_HUDVision_vf0E.cpp	1924873ec3b0	009098c0	sr::HUDVision::vf0E
 matched/009098f0_Obj_ResetPairFields0x180.cpp	375ed44bba91	009098f0	Obj_ResetPairFields0x180	100.0	22
 matched/00909910_Obj_InitStateFourZero.cpp	28d1f2ed7f22	00909910	Obj_InitStateFourZero	100.0	22
 matched/0090a8c0_sr_HUDVision_vf15.cpp	ab0bb6a39cde	0090a8c0	sr::HUDVision::vf15	100.0	6
+matched/0090a8d0_sr_HUDVision_ctor_dtor.cpp	175dbc22c7e5	0090a8d0	sr::HUDVision::ctor_dtor	100.0	161
 matched/0090a980_sr_HUDVision_vf00.cpp	51f48195de66	0090a980	sr::HUDVision::vf00	100.0	33
 matched/0090a9e0_std_bad_alloc_ctor_dtor.cpp	1a0112330578	0090a9e0	std::bad_alloc::ctor_dtor	100.0	253
 matched/0090af20_Singleton_ReleaseAndClear_6.cpp	d1094b8d5a39	0090af20	Singleton_ReleaseAndClear_6	100.0	29
@@ -13675,6 +13677,7 @@ matched/00981e70_sr_BipedPositionUpdate_vf11.cpp	a31cd7c48b0d	00981e70	sr::Biped
 matched/00981e80_sr_BipedPositionUpdate_vf13.cpp	406ddbcd3833	00981e80	sr::BipedPositionUpdate::vf13	100.0	6
 matched/00981e90_sr_BipedPositionUpdate_vf14.cpp	11ccf614b53d	00981e90	sr::BipedPositionUpdate::vf14	100.0	6
 matched/00981f10_Obj_DestructorChain.cpp	9fd88cae4a7d	00981f10	Obj_DestructorChain	100.0	136
+matched/00981fa0_sr_CollidablePositionUpdate_ctor_dtor.cpp	724a01c41a88	00981fa0	sr::CollidablePositionUpdate::ctor_dtor	100.0	161
 matched/00982050_sr_CollidablePositionUpdate_vf10.cpp	aa1cd43fcf60	00982050	sr::CollidablePositionUpdate::vf10	100.0	6
 matched/00982060_sr_CollidablePositionUpdate_vf11.cpp	a3a361bf03eb	00982060	sr::CollidablePositionUpdate::vf11	100.0	6
 matched/00982070_sr_CollidablePositionUpdate_vf13.cpp	694087b9e8d3	00982070	sr::CollidablePositionUpdate::vf13	100.0	6
@@ -14921,6 +14924,7 @@ matched/00b4bd50_hkSubStreamWriter_vf03.cpp	ff05451b1250	00b4bd50	hkSubStreamWri
 matched/00b4bdf0_hkSubStreamWriter_vf00.cpp	2862c6d333a1	00b4bdf0	hkSubStreamWriter::vf00	100.0	49
 matched/00b4c0d0_Mem_FreeTlsBuffer_00b4c0d0.cpp	8a2bf7cf37e3	00b4c0d0	Mem_FreeTlsBuffer_00b4c0d0	100.0	48
 matched/00b4c100_Bounds_ResetMinMax.cpp	4ad0710f30ec	00b4c100	Bounds_ResetMinMax	0.0	48
+matched/00b4c9f0_Queue_AppendRecordTyped.cpp	f1cd1836897f	00b4c9f0	Queue_AppendRecordTyped	100.0	161
 matched/00b4cfb0_Thunk_AllocZero0x80_00b4cfb0.cpp	a7cab7f741e4	00b4cfb0	Thunk_AllocZero0x80_00b4cfb0	100.0	12
 matched/00b4cfd0_Thunk_00A4D860.cpp	66665785354b	00b4cfd0	Thunk_00A4D860	100.0	12
 matched/00b4cff0_Thunk_CallBdb2f0_00b4cff0.cpp	eedc0bddda7b	00b4cff0	Thunk_CallBdb2f0_00b4cff0	100.0	12
@@ -15700,6 +15704,7 @@ matched/00b8de93_Query_FlagBitFromLookup.cpp	7a033c5a9b0c	00b8de93	Query_FlagBit
 matched/00b8dec0_Xui_QueryField90.cpp	7c5fd0e1775b	00b8dec0	Xui_QueryField90	100.0	36
 matched/00b8e0b0_Wrap_MessageBoxForward.cpp	4d0f57f1e19c	00b8e0b0	Wrap_MessageBoxForward	100.0	34
 matched/00b8e0d2_Xui_GetNamedIndex.cpp	3583a63d58dc	00b8e0d2	Xui_GetNamedIndex	100.0	24
+matched/00b8e34e_XuiSetTransitionIndex.cpp	11c16b934f12	00b8e34e	XuiSetTransitionIndex	100.0	161
 matched/00b8f0ab_Xui_HandleTypeEvent.cpp	821d95117e38	00b8f0ab	Xui_HandleTypeEvent	100.0	28
 matched/00b8f0ca_Vector_AllocateRecords1C.cpp	b070391ad98a	00b8f0ca	Vector_AllocateRecords1C	100.0	36
 matched/00b8f250_Class_FreeOwnedPtrB.cpp	1724475740db	00b8f250	Class_FreeOwnedPtrB	100.0	28
@@ -16002,6 +16007,7 @@ matched/00ba2b8d_Obj_CopyBlock16Dwords.cpp	463ffbb2c96e	00ba2b8d	Obj_CopyBlock16
 matched/00ba2be9_Vec2_Equals.cpp	3380226b248c	00ba2be9	Vec2_Equals	66.7	45
 matched/00ba2c78_Ctor_ClearLinkList.cpp	be47dacfa79a	00ba2c78	Ctor_ClearLinkList	100.0	34
 matched/00ba2e33_Geom_IsCollinear.cpp	1e1230abbc04	00ba2e33	Geom_IsCollinear	100.0	35
+matched/00ba2e56_Range_OverlapsWithNaNCheck.cpp	45eddbaa3ceb	00ba2e56	Range_OverlapsWithNaNCheck	100.0	161
 matched/00ba3010_Geom_AnyPairIntersects.cpp	273a187f27b6	00ba3010	Geom_AnyPairIntersects	100.0	156
 matched/00ba3204_List_RefreshMutualFlags.cpp	f8bd4475fa49	00ba3204	List_RefreshMutualFlags	61.1	36
 matched/00ba3246_IdGen_NextNonZeroId.cpp	d583c1479468	00ba3246	IdGen_NextNonZeroId	100.0	24

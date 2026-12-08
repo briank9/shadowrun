@@ -1,0 +1,3 @@
+00b4c9f0	100.0	134	11	/O2 /Gy /EHsc	no /arch:SSE2: 24-byte struct copy becomes 6 dword movs (or ecx,-1) instead of movq
+00b8e34e	100.0	26	1	/O1 /Oy- /Gy	XUI thiscall, wchar_t[26] buffer + w__vswprintf cdecl
+00ba2e56	100.0	78	4	/O1 /Oy- /Gy	x87 point-on-segment; Pt structs by value (push dword [ebp+N]), bool ret, || of && expressions
