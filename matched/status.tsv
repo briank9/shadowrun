@@ -517,6 +517,7 @@ matched/0041b3e0_CPreLobby_CreateInstance.cpp	ee82e11f3b6b	0041b3e0	CPreLobby_Cr
 matched/0041b430_UserIdentifier_Create.cpp	233be4dd94b4	0041b430	UserIdentifier_Create	100.0	66
 matched/0041b500_CreateCBotTraining.cpp	0661849b2937	0041b500	CreateCBotTraining	100.0	63
 matched/0041b540_std_bad_alloc_ctor_dtor.cpp	c0b3d72bffbc	0041b540	std::bad_alloc::ctor_dtor	100.0	162
+matched/0041b6a0_Queue_PopAndDispatchItem.cpp	8d56d419f3c6	0041b6a0	Queue_PopAndDispatchItem	100.0	242
 matched/0041b7a0_Scene_ClearTwoLinkLists.cpp	d39791b89a3b	0041b7a0	Scene_ClearTwoLinkLists	100.0	173
 matched/0041c130_Owner_PruneUnusedEntries.cpp	4b17b2afaeac	0041c130	Owner_PruneUnusedEntries	100.0	139
 matched/0041c380_VecPtr_ClearAndFree.cpp	1b8ee7cf25c1	0041c380	VecPtr_ClearAndFree	100.0	112
@@ -9109,6 +9110,7 @@ matched/006bb240_Handle_ResolveAtOffset0.cpp	8d5bba24a108	006bb240	Handle_Resolv
 matched/006bb290_Table_GetValueByWordKey3.cpp	dab7c0247d97	006bb290	Table_GetValueByWordKey3	100.0	69
 matched/006bb2e0_Handle_LookupObject2.cpp	c5106ce9585c	006bb2e0	Handle_LookupObject2	100.0	69
 matched/006bb330_Class_GetValueIfBelowLimit.cpp	cf4544cb55e5	006bb330	Class_GetValueIfBelowLimit	100.0	34
+matched/006bb680_PixelStorm_Feedback_ctor_dtor.cpp	910de5135538	006bb680	PixelStorm::Feedback::ctor_dtor	100.0	243
 matched/006bb780_Event_QueueHandleArgs.cpp	aec9d3b02b6b	006bb780	Event_QueueHandleArgs	100.0	121
 matched/006bb800_Handle_QueueEventOnObject.cpp	f15e97b7173f	006bb800	Handle_QueueEventOnObject	100.0	121
 matched/006bba60_Handle_DispatchVfunc0xBC.cpp	f20940eaf110	006bba60	Handle_DispatchVfunc0xBC	86.4	110
@@ -10412,6 +10414,7 @@ matched/00767b00_sr_srGameTypeCTF_vf99.cpp	1eefb1161f10	00767b00	sr::srGameTypeC
 matched/00767b10_sr_srGameTypeCTF_vf9D.cpp	686668526209	00767b10	sr::srGameTypeCTF::vf9D	100.0	7
 matched/00767b20_sr_srGameTypeCTF_vf85.cpp	32ece4e4baad	00767b20	sr::srGameTypeCTF::vf85	100.0	7
 matched/00767b30_sr_srGameTypeCTF_vfA1.cpp	dd4ab1e173c0	00767b30	sr::srGameTypeCTF::vfA1	100.0	29
+matched/00767b50_sr_srGameTypeCTF_ctor_dtor.cpp	597fdb132034	00767b50	sr::srGameTypeCTF::ctor_dtor	100.0	243
 matched/00767f60_sr__srGameTypeCTF__vf9B.cpp	0feef192054d	00767f60	sr::srGameTypeCTF::vf9B	100.0	85
 matched/00767fc0_sr_srGameTypeCTF_vf14.cpp	0e239a250a28	00767fc0	sr::srGameTypeCTF::vf14	100.0	214
 matched/007680a0_sr_srGameTypeCTF_vf98.cpp	59a364094530	007680a0	sr::srGameTypeCTF::vf98	100.0	92
@@ -10422,6 +10425,7 @@ matched/007687c0_Wrap_Fwd_004ce200.cpp	2537f9ac4805	007687c0	Wrap_Fwd_004ce200	1
 matched/00768890_sr_srGameTypeCTF_vf9C.cpp	f96a771c2644	00768890	sr::srGameTypeCTF::vf9C	100.0	127
 matched/00768910_sr_srGameTypeCTF_vf87.cpp	6517156a3bc4	00768910	sr::srGameTypeCTF::vf87	100.0	118
 matched/007689c0_sr_srGameTypeCTF_vf00.cpp	94e8201af279	007689c0	sr::srGameTypeCTF::vf00	100.0	33
+matched/007689f0_sr_srGameTypeCTF_vf9A.cpp	21e8b14b0b35	007689f0	sr::srGameTypeCTF::vf9A	100.0	243
 matched/00768af0_Render_SetTransformFromObj.cpp	ee6976720aa2	00768af0	Render_SetTransformFromObj	100.0	230
 matched/00768be0_sr_srGameTypeCTF_vf5A.cpp	d4ecbee7c326	00768be0	sr::srGameTypeCTF::vf5A	100.0	233
 matched/007691b0_std_bad_alloc_ctor_dtor.cpp	fce579490a42	007691b0	std::bad_alloc::ctor_dtor	100.0	248
@@ -12407,6 +12411,7 @@ matched/008313a0_sr_Action_Weapon_vf3B.cpp	aa79063233ba	008313a0	sr::Action_Weap
 matched/008313b0_Obj_CallVtbl270.cpp	6e1e2e6e5b35	008313b0	Obj_CallVtbl270	54.5	22
 matched/008313d0_Obj_CallVtbl26c.cpp	bc08d9bcaff3	008313d0	Obj_CallVtbl26c	54.5	22
 matched/00831430_sr_Action_Weapon_vf00.cpp	ebb8b5a46fbd	00831430	sr::Action_Weapon::vf00	100.0	39
+matched/008315e0_Obj_ApplyPendingState.cpp	b323796ff580	008315e0	Obj_ApplyPendingState	100.0	243
 matched/008316e0_Obj_FindMatchingSlotAndSet.cpp	4e033dfd8122	008316e0	Obj_FindMatchingSlotAndSet	100.0	187
 matched/008317a0_Obj_CallVtbl25c.cpp	6789f23b930e	008317a0	Obj_CallVtbl25c	100.0	87
 matched/00831800_std_bad_alloc_ctor_dtor.cpp	6d0dd5d596ab	00831800	std::bad_alloc::ctor_dtor	100.0	247
@@ -14246,6 +14251,7 @@ matched/008c0970_sr_MeleeComboHolder_vf00.cpp	2e4589c017c6	008c0970	sr::MeleeCom
 matched/008c09a0_sr_MeleeComboHolder_vf01.cpp	705ecfe58ced	008c09a0	sr::MeleeComboHolder::vf01	100.0	176
 matched/008c0e20_sr_MeleeComboHolder_vf14.cpp	99bfba6d6ccf	008c0e20	sr::MeleeComboHolder::vf14	100.0	160
 matched/008c0ec0_std_bad_alloc_ctor_dtor.cpp	bb2625f2f9ad	008c0ec0	std::bad_alloc::ctor_dtor	100.0	253
+matched/008c0fc0_Class_SetActiveStateSlot.cpp	160f52f70816	008c0fc0	Class_SetActiveStateSlot	100.0	243
 matched/008c1270_Global_ReleaseSingleton.cpp	a7569f7f174e	008c1270	Global_ReleaseSingleton	100.0	29
 matched/008c12b0_sr_WeaponAnimTransitionState_vf20.cpp	9eb852dc61a1	008c12b0	sr::WeaponAnimTransitionState::vf20	100.0	16
 matched/008c12c0_Global_ReleaseObj01959e64.cpp	105aba6f1a38	008c12c0	Global_ReleaseObj01959e64	100.0	29
@@ -14258,6 +14264,7 @@ matched/008c1560_Check_StateNotIdle.cpp	ea4fdb641c43	008c1560	Check_StateNotIdle
 matched/008c1630_sr_WeaponAnimTransitionState_vf00.cpp	ffe643ebb23e	008c1630	sr::WeaponAnimTransitionState::vf00	100.0	39
 matched/008c1660_sr_WeaponAnimTransitionState_vf01.cpp	55bc3a79ab1e	008c1660	sr::WeaponAnimTransitionState::vf01	100.0	46
 matched/008c16a0_sr_WeaponAnimStateEngine_vf07.cpp	68ceb7582b74	008c16a0	sr::WeaponAnimStateEngine::vf07	100.0	157
+matched/008c1740_Obj_SetOwnerAndRefreshSubs.cpp	127e3b398eeb	008c1740	Obj_SetOwnerAndRefreshSubs	100.0	243
 matched/008c2390_Check_ObjTypeAndFlag.cpp	46538f95baec	008c2390	Check_ObjTypeAndFlag	100.0	52
 matched/008c23d0_Objs_SetWeightOne.cpp	6127688cf09a	008c23d0	Objs_SetWeightOne	100.0	215
 matched/008c24b0_sr_WeaponAnimStateEngine_vf1E.cpp	be9687e9883e	008c24b0	sr::WeaponAnimStateEngine::vf1E	100.0	49
@@ -18254,6 +18261,7 @@ matched/00ba3977_Stream_FinishIfReady.cpp	67f2686f405e	00ba3977	Stream_FinishIfR
 matched/00ba3a25_Xui_ForwardCallCheckHr.cpp	eabfe643d319	00ba3a25	Xui_ForwardCallCheckHr	100.0	36
 matched/00ba3a49_Obj_CallVirtualStatus.cpp	861a2b62e24e	00ba3a49	Obj_CallVirtualStatus	100.0	36
 matched/00ba3bf3_Render_BuildAndSubmitMatrix.cpp	f31ff6b00da7	00ba3bf3	Render_BuildAndSubmitMatrix	100.0	130
+matched/00ba3c75_Render_SetOrthoProjection.cpp	07568a20c089	00ba3c75	Render_SetOrthoProjection	100.0	241
 matched/00ba3d66_Obj_SetHandlerAndInit.cpp	d97d5109f707	00ba3d66	Obj_SetHandlerAndInit	100.0	39
 matched/00ba3d8d_Obj_StoreObjectAndInit.cpp	2ce7b64668f0	00ba3d8d	Obj_StoreObjectAndInit	44.0	43
 matched/00ba3e6c_Class_SetSourceHResult.cpp	da15ecaceff7	00ba3e6c	Class_SetSourceHResult	100.0	35
@@ -19028,6 +19036,7 @@ matched/00c213b0_w__time64.cpp	4ac724b5e33c	00c213b0	w__time64	100.0	12
 matched/00c213c0_Obj_NotifyIfFieldsSet.cpp	753392d75169	00c213c0	Obj_NotifyIfFieldsSet	100.0	29
 matched/00c21700_Wrap_ClearFourSlots_b41340.cpp	01ccb13074f2	00c21700	Wrap_ClearFourSlots_b41340	100.0	63
 matched/00c22680_AK_SoundEngine_CancelBankCallbackCookie_dup.cpp	8d6e5dfd5ef7	00c22680	AK::SoundEngine::CancelBankCallbackCookie_dup	100.0	15
+matched/00c22700_Mat_AccumulateBlock2x2.cpp	2547d58435a4	00c22700	Mat_AccumulateBlock2x2	100.0	241
 matched/00c22cbb_Stub_Empty_00c22cbb.cpp	7ced264fe2e3	00c22cbb	Stub_Empty_00c22cbb	100.0	1
 matched/00c22cbc_Stub_ReturnVoid3.cpp	3bacb1aa082b	00c22cbc	Stub_ReturnVoid3	100.0	1
 matched/00e84030_Wrap_EncodeDescriptor1002A.cpp	c71f7a87b796	00e84030	Wrap_EncodeDescriptor1002A	100.0	36

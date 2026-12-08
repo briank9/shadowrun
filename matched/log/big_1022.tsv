@@ -1,0 +1,3 @@
+006bb680	100.0	120	1	default	dtor: handle Resolve (mid order) + v07, 5 member dtors, out-of-line base dtor
+00767b50	100.0	90	2	default	twin of 006bb680 (vcall 0x54, members 0x3d4-0x3e4, handle 0x408)
+007689f0	100.0	180	2	default	align(16) Xform local from const Vec3& with pos read into locals first, g_zero/g_one externs
