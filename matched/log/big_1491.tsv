@@ -1,0 +1,3 @@
+0083ee20	100.0	300	5	-	State_Combat template; double member pads vptr to 8; Vec3 explicit operator= for fld/fstp order
+009026e0	100.0	240	3	-	WS operator= + vector op= member + static zero Vec4 with explicit memberwise operator=
+00b41e60	68.3	1500	20	/O2 /Gy	hkMatrix3::setMulInverse x87; x87 operand-role choice in row 0 stuck like sisters 00b41c70/00b41d70; expression order/locals/fp flags invariant

@@ -1,4 +1,4 @@
-// STATUS: 90.2% id/n register swap (ebx<->ebp)
+// STATUS: 93.2% id/n register swap (ebx<->ebp); field offsets fixed (+0x70 member)
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -30,17 +30,16 @@ static __declspec(noinline) int Xui_QueryValueOut(int h, int* out) {
 }
 extern "C" void __cdecl Ui_Notify4(int code, void* p, int sz, unsigned n);
 int __stdcall XuiGetValue(int h, int* out);
-struct Cfg { char pad[0x20]; unsigned f20; };
+struct Cfg { char pad[0x20]; int f20; };
 extern Cfg* g_cfg;
 extern int g_btn[];
-struct Base { void f4277f0(); void f4277d0(); int f4285b0(int id, int a, int* h); };
-struct CSettings_Control_Xbox : Base { int f0, f4, f8, fc, f10, f14, f18; char pad1c[0x54 - 0x1c]; int f54, f58, f5c, f60, f64, f68, f6c; char f74[4]; int f78[4], f88[4], f98[4], fa8[4], fb8[4]; char padc8[0x178 - 0xc8]; char f178[4]; char pad17c[0x188 - 0x17c]; char f188; char f189;
-    int vf03(int id, int a, int* h); };
-// FUNCTION: 004509b0
-int CSettings_Control_Xbox::vf03(int id, int a, int* h) {
-    if (id == fc) f4277f0(); else f4277d0();
-    if ((id == fc || id == f6c) && g_cfg->f20 < 4) {
-        int n = g_cfg->f20;
+typedef struct _H* H;
+struct Base { void f4277f0(); void f4277d0(); int f4285b0(H id, int a, int& h); };
+struct CSettings_Control_Xbox : Base { int f0, f4, f8; H fc; int f10, f14; H f18; char pad1c[0x54 - 0x1c]; int f54, f58, f5c, f60, f64, f68; H f6c; int f70; char f74[4]; int f78[4], f88[4], f98[4], fa8[4], fb8[4]; char padc8[0x178 - 0xc8]; char f178[4]; char pad17c[0x188 - 0x17c]; char f188; char f189;
+    int vf03(H id, int a, int& h);
+    __forceinline void Snd(H id) { if (id == fc) f4277f0(); else f4277d0(); }
+    __forceinline void Save(int& n) {
+        n = g_cfg->f20;
         f78[n] = g_btn[Xui_QueryValueOut(f54, 0)];
         f88[n] = g_btn[Xui_QueryValueOut(f58, 0)];
         f98[n] = Xui_QueryValueOut(f5c, 0);
@@ -51,9 +50,13 @@ int CSettings_Control_Xbox::vf03(int id, int a, int* h) {
         XuiGetValue(f64, &v);
         fb8[n] = v;
         Ui_Notify4(0xd, f74, 0x114, n);
-    }
-    if (id == f18) { f189 = 1; *h = 1; return 0; }
-    if (id == f6c) { f188 = 1; *h = 1; return 0; }
-    if (*h == 0) f4285b0(id, a, h);
-    return 1;
+    } };
+// FUNCTION: 004509b0
+int CSettings_Control_Xbox::vf03(H id, int a, int& h) {
+    Snd(id);
+    int n;
+    if (id == fc || id == f6c) { if ((unsigned)g_cfg->f20 < 4) Save(n); }
+    if (id == f18) { f189 = 1; h = 1; return 0; }
+    else if (id == f6c) { f188 = 1; h = 1; return 0; }
+    else { if (h == 0) f4285b0(id, a, h); return 1; }
 }
