@@ -1,0 +1,3 @@
+005074f0	100.0	300	1	-	ctor: base + CS + OwnedPtr + 4 vector-like members, Reserve x4
+00559a10	98.1	600	4	-	real size 276 (TSV 269); game Vec<T88>::SetCount (Reserve keep const int&); original duplicates early-exit count=n tail, ours merges (known 00477af0 shape)
+00581e10	100.0	120	1	-	if (g++ == 0) { 48 init calls } return g;

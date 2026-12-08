@@ -1,0 +1,3 @@
+00489fb0	71.0	189	12	-	EH ctor ok; rec volatile reproduces reloads; stuck on ecx/edx choices
+004f1940	100.0	59	6	-	handle Resolve mid/mid/pre; signed int bitfield st:2 == -2
+005394b0	100.0	42	2	-	copy of 0049fac0 serializer template (Id temp + Base01)

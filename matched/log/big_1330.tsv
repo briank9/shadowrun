@@ -1,0 +1,3 @@
+00a64120	100.0	40	6	/O2 /Gy /EHsc	Havok-style hkArray<short> reserve+setSize; no SSE2 (cmov); volatile bool stores keep order
+00b947a3	100.0	112	8	/O1 /Oy- /Gy	x87; clamp written as (a-b < 0.0f) ? 0.0f : a-b (expression repeated, no named temp)
+004d0eb0	100.0	59	2	-	Vec<ushort>::SetCount(0) template from 00458270 + align(16) local walker object

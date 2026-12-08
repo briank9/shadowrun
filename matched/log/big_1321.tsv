@@ -1,0 +1,3 @@
+00ac2090	100.0	44	6	/O2 /Gy	hkpRigidBodyCinfo ctor; volatile diag stores keep dead zero stores, volatile last byte store
+0047fff0	99.3	297	26	-	only addref lea ecx vs eax left; arg locals (sz then d) + thiscall fn-ptr casts fixed eax/edx roles
+00b9c64e	59.1	213	24	/O1 /Oy- /Gy	x87 + _ftol2 (no SSE2); only diff: lineStart+baseChar add path reloads [ebp+8] (3-byte shift); temps reuse dead arg slots via {} scope
