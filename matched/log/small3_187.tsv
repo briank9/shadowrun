@@ -1,0 +1,20 @@
+005f7720	100.0	16	3	default	match (shifts unmasked, return recomputed 1u<<i)
+0063ea70	100.0	16	1	default	match (memcpy 0x40 + vptr stores around)
+006632b0	100.0	46	6	default	match (store before push; Emit(short) arg via (short) expr twice)
+00669130	100.0	10	1	default	match (virtual slot 1 call, InterlockedDecrement dllimport)
+006713f0	100.0	11	1	default	match (returns *this, for-loop byte copy)
+006725e0	100.0	0	0	-	already MATCH in repo
+006733e0	100.0	0	0	-	already MATCH in repo
+008a6180	100.0	0	0	-	already MATCH in repo
+00924270	100.0	0	0	-	already MATCH in repo
+006744c0	77.8	34	8	default	near: register choice for index (edx in original) and arg order
+0067b020	100.0	8	1	default	match (do-while on count, if-else virtual-free thiscall calls)
+00682d20	100.0	15	1	default	match (dynamic_cast to GameClient, global thiscall, tail jmp)
+006ba240	92.6	32	5	default	near: vptr store scheduled after push of memset dst in ours
+00768780	100.0	22	4	default	match (if (!(t <= 0.0)) gives the xorps/comisd form; if (0.0 < t) does not)
+007a1380	100.0	7	1	default	match (member bool calls, flag store first)
+007a40b0	83.3	41	7	default	near: obj/ptr register swap (obj in edi, pointer in esi in original)
+007a40f0	83.3	41	2	default	twin of 007a40b0 (vtable slot 7), same register swap
+007ab3c0	23.2	28	6	/O2 /Gy (x87)	near: x87 sum order and temp slot differ
+008c1480	100.0	14	2	default	match (unsigned x<=1 range test; if (i!=0x40) return false; return true)
+008cf760	22.2	35	9	default	near: callee is __stdcall; return-0 block layout and field test form differ

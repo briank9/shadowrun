@@ -1,0 +1,3 @@
+00ba2262	100.0	54	3	/O1 /Oy- /Gy	slider mouse->value; w/h in inner block so int->float temp reuses slot
+00bc8720	100.0	75	5	default	bool r=true; r=false set in two branches, single return -> bl=1 kept
+0040ab10	100.0	41	4	default	XUI msg map; ON_NOTIFY with pData local

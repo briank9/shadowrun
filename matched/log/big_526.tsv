@@ -1,0 +1,3 @@
+0074d160	100.0	120	3	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL _Push_heap<E{double,double}, bool(*)(E,E)>
+007721b0	100.0	180	2	-	handle-table Hnd::Get wrapper keeps store before handle load
+0077bcb0	69.5	900	52	-	scheduling only: save prev=cur then reset 3x{-1,-1,-1,0}; last movq store sinks below resets

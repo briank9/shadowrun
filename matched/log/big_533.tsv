@@ -1,0 +1,3 @@
+007a8860	100.0	113	7	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL set walker struct {M*,iterator}, noinline Inc
+007ad6c0	16.6	193	28	/O2 /Gy /EHsc /arch:SSE2	fast-sqrt bit hack; same instrs, but p reg eax vs ecx and stack slot packing differ (tried inline/union/volatile/Vec2/ternary)
+007adcb0	100.0	34	1	/O2 /Gy /EHsc /arch:SSE2	WString temp + vcall slot 22, template 00710050

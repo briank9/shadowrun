@@ -1,0 +1,20 @@
+004a2c30	100.0	25	2	default	AnimMultiHolder::vf20 loop over inline slot array, pad 0x10 before count
+004a9a00	100.0	13	1	default	AnimBlender::vf20 same loop shape, count at 0x2c
+004a3d00	40.0	77	9	/O2 /Oy- /Gy	vf0D: frame via volatile self/p OK; p test and arg reg order still differ
+004ae010	100.0	8	1	default	LimitedSpeedBlender::vf20 same loop, 6 inline slots, count at 0x20
+004ae050	100.0	4	1	default	LimitedSpeedBlender::vf15 null-check then vt[21] call, float store first
+004e72a0	100.0	14	2	default	Count_SumTwoSources; Lookup helper must be __stdcall (callee pops), member call on +0x1c
+004b3940	100.0	10	1	default	AnimSpeedHolder::vf14; tail jmp to base vf14 matched
+004bcb60	100.0	8	2	default	CAS loop: save old=comp in its own var before the call
+005d1ee0	92.6	27	6	default	ThreadCtx::BeginSection: byte flag store moved after count add, reorders did not help
+005d4060	92.6	8	1	default	ThreadCtx::EnterLocked: same flag-store reorder as BeginSection
+005061f0	100.0	0	0	-	already MATCH in repo
+00599510	100.0	0	0	-	already MATCH in repo
+005c07b0	100.0	5	1	default	List_CountMatching: virtual slot 9 predicate, char result
+004f7df0	100.0	13	2	default	SectorMap::vf0F: cs at 0xf0 via local char*, empty list member call
+004eebe0	53.6	30	4	default,/O1 /Gy	NetworkWatchdogThread::vf01: IAT ptr preloaded into edi and lea padding not reproduced; branch layout still off
+0051dd00	100.0	10	1	default	GameTypeRounds::vf24: virtual slot 75 double call, const compare
+00536b40	32.1	40	3	default	Rasterizer::vf3E: stdcall vt[0](0) without this; compiler picks ecx for the pointer, original uses edx
+0054b430	100.0	15	2	default	Geom_SmoothFalloffFromOffset40: callee is stdcall (ret 4), local Vec3 12 bytes
+0057e070	100.0	9	1	default	DrawBucket::vf01: vt slot 19 thiscall with 3 args, element sub at 0x38
+00595210	100.0	8	1	default	Table_GetRowAddrByType: idx 0/1 selects pair.a via if/else

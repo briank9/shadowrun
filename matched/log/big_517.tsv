@@ -1,0 +1,3 @@
+005198f0	100.0	60	1	default	handle loop, template 00543ab0
+00526250	100.0	300	7	default	dtor; WS free via helper with local b=s-4 loads s before heap
+005cdeb0	100.0	230	2	default	ctor; members from EH unwind map (dtors at +0x7c,+0x80); +0x84 belongs to the +0x80 member

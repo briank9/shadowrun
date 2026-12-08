@@ -1,0 +1,20 @@
+0065ec70	100.0	25	1	default	thiscall member returns this; memcpy_s cdecl import
+0066a230	100.0	9	1	default	thiscall member, float 0.2f, returns this
+0068fae0	100.0	28	2	default	local wchar_t* p = buf; returns this; wcsncpy_s import
+006b6d80	100.0	23	1	default	thiscall 3 args ret 0xc; base direct call; vtable slot 0x3c call
+006c3710	100.0	25	3	default	static cdecl ctor; null-check must be if(p!=0){..return p;} return 0; vptr via extern char array
+006d7ea0	100.0	22	1	default	thiscall 5 args ret 0x14 (2 unused); x87 float copies OK by default
+00729eb0	100.0	8	1	default	static cdecl ctor pattern (same as 006c3710)
+0072e180	100.0	8	1	default	static cdecl ctor pattern (same as 006c3710)
+007398d0	100.0	21	3	default	int vf00 calls base vf00 directly; ushort return compared directly (no local)
+0074a1d0	100.0	9	1	default	thiscall 1 arg; row = this+0x34f8c+idx*0x10 local pointer
+007528a0	84.9	54	8	default	branch layout found (n=0 in if/else, idx<0 early return); final load differs (mov eax,edx then [eax+4*esi])
+0077cfc0	100.0	15	1	default	thiscall loop; g_NetMgr thiscall 5 args (this, i+10, 0, 0, -1); loop with do-while
+0079f4c0	100.0	8	1	default	static cdecl ctor pattern (same as 006c3710)
+007adf00	100.0	18	2	default	void, null-branch placed after ret: write if(src!=0){..return;} then else part
+00831f80	100.0	32	5	default	bool thiscall 2 args ret 8; virtual float slot 0xec/4 via (*(void***)t)[59]; return f == 0.0f (single return)
+00846210	4.8	44	8	default	cdecl 3 args; loop structure not matched (ours uses too many regs, 62 vs 53 bytes); fld/fstp qword copy OK
+00885a50	100.0	7	1	default	static cdecl ctor pattern (same as 006c3710)
+0088e210	100.0	12	2	default	virtual slot 0x180/4 via vtable typedef; if (idx>=f154) return ...; return 0
+008c8040	100.0	9	1	default	char return; base direct call; field-member lookup; vtable slot 0x134/4 call
+008dea70	100.0	6	1	default	same shape as Weapon::vf8B, field at 0x160

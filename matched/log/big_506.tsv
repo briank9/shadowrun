@@ -1,0 +1,3 @@
+00979cf0	100.0	60	2	default	switch cases in body order; rad computed before switch
+00b57d70	100.0	35	2	default	Havok hkBool hidden-ret; explicit search loop + hkArray pushBack + hkSmallArray indexOf
+00b858ef	100.0	246	20	/O1 /Oy- /Gy	callee 0xb85859 takes ctx in EBX: static noinline __stdcall helper in same file; forceinline Wrap(h,p,a) for mov ecx/push ecx arg

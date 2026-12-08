@@ -1,0 +1,20 @@
+004a2db0	100.0	25	1	(default)	virtual slot 24 float forward, thiscall loop
+004a99c0	100.0	5	1	(default)	same shape as AnimMultiHolder vf18
+004ae120	100.0	11	3	(default)	if(sel>=0) branch first (fall-through = subs path); float copies via fld/fstp
+004b8260	100.0	52	2	(default)	returns this; cs lea after count store; sentinel self-links via ListNode_Alloc
+004e9bd0	100.0	140	12	(default)	already MATCH in repo (file unchanged)
+00505f20	98.1	160	6	(default)	if(count>=0) gives jl; original js; tried >=0, <0 return, !(<0) all same
+0055c970	32.1	40	3	(default)	5-arg thiscall, reread d from stack after call; ours keeps d in edi
+0056e090	100.0	40	2	(default)	if(r!=0){...return r;} return 0; vtable via extern symbol
+0058dee0	12.1	120	8	(default)	cdecl 3-arg backward copy; loop vars in wrong registers (ours ebx/edi, orig esi/ecx/eax/edx)
+0059fab0	5.2	60	4	(default)	float third copy (fld/fstp); same register-allocation problem as 0058dee0
+005ad6b0	20.0	60	6	(default)	list copy with null-dest test; ours uses eax for first, orig ecx; 55 vs 53 bytes
+005ad8e0	32.7	40	3	(default)	count loop copy with null-dest test; ours 55 vs 53 bytes
+005c6d70	100.0	20	1	(default)	float local 0 then conditional store; x87 return
+005f8ab0	100.0	20	1	(default)	thiscall member on sub-object vec_8, chain walk
+0060c1c0	100.0	20	1	(default)	two cdecl calls, idx*0x40 with shl
+0060c780	96.2	30	3	(default)	out pointer register: orig reuses eax (loop counter) after loop; ours ecx
+00619cf0	100.0	20	1	(default)	sentinel init like List_InitWithCriticalSection, isnil at +0x21, returns this
+00636b00	22.6	60	6	(default)	slot loop; O2 turns 3-iteration loop into sub/jne; O1 worse (18.9)
+00658ec0	35.6	40	3	(default)	key loaded before loop, base ptr = this+4; original reuses ecx base for the call
+0065d480	100.0	20	1	(default)	flag |= (end-pos)<16 then conditional 16-bit read

@@ -1,0 +1,3 @@
+00480c70	100.0	600	9	default	while loop + scoped Lock guard + volatile handle Resolve; returns *this
+004d32b0	79.2	1200	30	default (tried /Ox,/Ob1,/fp:fast,no SSE2,/Oy-)	register rotation only, same as sister 005829a0; ltcg.py fails here (vcvars quoting)
+005523d0	100.0	400	3	default	self-call not tail-eliminated = call to an extern ICF twin; positive-test-first branches

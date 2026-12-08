@@ -1,0 +1,20 @@
+00b73d1c	100.0	159	8	/O1 /Gy	stdcall; /O1 avoids tail-dup of epilogue
+00b74f49	100.0	159	7	/O1 /Oy- /Gy	swscanf varargs; frame via /Oy-
+00b7b751	100.0	21	5	/O1 /GS- /Gy	already MATCH in repo (file unchanged)
+00b83376	43.4	34	9	/O1 /Oy- /Gy	no tail-jmp emitted; /O2 gives no frame-tail either
+00b9c1f1	100.0	16	4	/O1 /Oy- /Gy	thiscall member; globals are stdcall fn ptrs
+00ba0968	100.0	31	6	/O1 /Gy	stdcall; virtual slot1 as stdcall member; /O1 for layout
+00ba3977	100.0	16	2	/O1 /Gy	thiscall; early return for second check
+00ba747d	15.3	20	3	/O2 /Gy	thiscall; flag-in-edi pattern unresolved
+00bb4ab2	82.1	26	7	/O1 /Gy	low-word merge (mov ax,cx) not reproduced; call arg order
+00bcd120	100.0	19	3	/O2 /Gy	virtual slot 0x44 stdcall; locals out[7]
+00bd80c0	0.0	3	0	-	CRT __allmul is hand-written asm in the VS CRT (mul/add); no C++ source matches without inline asm; skipped
+0041f110	34.5	15	3	/O2 /Gy	copy of lParam held in esi in original; unresolved
+00429e30	100.0	16	0	-	already MATCH in repo (file unchanged)
+0042e410	100.0	13	1	/O2 /GS- /Gy	already MATCH in repo (file unchanged)
+0042e560	100.0	4	0	-	already MATCH in repo (file unchanged)
+004637b0	100.0	11	2	/O1 /Gy	already MATCH in repo (file unchanged)
+00487ba0	100.0	27	6	/O2 /Gy /arch:SSE2	thiscall recursive-ish loop; needs /arch:SSE2 in FLAGS (dropping it gives x87)
+00488590	100.0	18	3	/O2 /Gy /arch:SSE2	cdecl float args; fabs via andpd mask; comparison written as m <= b
+0049b970	67.9	15	6	/O2 /Gy	stdcall; null-check per field; third field pointer register choice differs
+004a2b30	85.7	31	6	/O2 /Gy	thiscall float+uint+char; virtual slot 13 stdcall-style; xor al,al early return unresolved

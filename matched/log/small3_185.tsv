@@ -1,0 +1,20 @@
+00429d50	100.0	0	0	-	already MATCH in repo
+0042e3d0	100.0	0	0	-	already MATCH in repo
+0043d640	100.0	0	0	-	already MATCH in repo
+00449440	100.0	0	0	-	already MATCH in repo
+0045e920	100.0	0	0	-	already MATCH in repo
+004634c0	100.0	0	0	-	already MATCH in repo
+00ba1beb	100.0	65	6	/O1 /Gy	thiscall member; /O1 needed for push-mem args
+00baf694	96.2	110	10	/O1 /Gy	float select: fcompp order right, jp/test ah,5 form not reached
+00bb223e	100.0	60	3	/O1 /Gy	memcpy intrinsic -> rep movsd; result var form
+00bbb6a0	100.0	70	4	/O2 /Gy (default)	import calls; local void* for event handle needed; /O1 gave 75.5
+00bd9a20	100.0	60	3	/O2 /Gy (default)	loop: sub/test form needs /O2 not /O1
+0042f7c0	44.4	150	6	/O2 /Gy (default)	bad_alloc size arg in eax; sz local/flags did not fix
+004397c0	100.0	40	1	/O2 /Gy (default)	flag bytes in base at 0x26; cast this to next base
+0043a3b0	100.0	60	2	/O2 /Gy (default)	struct return: temp copied to second local before return (NRVO off)
+00488070	100.0	30	1	/O2 /Gy (default)	plain globals + dllimport
+00488b40	100.0	40	1	/O2 /Gy (default)	cdecl varargs swprintf_s dllimport; float promoted to double
+00498930	70.4	120	2	/O2 /Gy (default)	lea of cs interleaved with stores in original; not solved
+0049b880	90.7	200	6	/O2 /Gy (default)	shared cs base pointer; b=0 store ordering vs arg push differs
+00476e50	92.6	200	3	/O2 /Gy (default)	call args order ok; register assignment of args differs
+00bcec50	100.0	40	2	/O2 /Gy (default)	virtual slot call; return expr without temp float
