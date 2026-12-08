@@ -1,0 +1,3 @@
+00bb40ba	100.0	31	2	/O1 /Oy- /Gy /Gz	HRESULT result var, stdcall callees
+00bce570	100.0	36	2	-	ctor, two list members + pair, vptr padded to 8 by double
+00456b30	100.0	20	2	-	prior 91.2% partial; call result into a local before passing with &out

@@ -1,4 +1,4 @@
-// STATUS: 62.9% else-if(!b) path shares the first Get call in original; xor esi placement differs
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -76,12 +76,12 @@ int Menu::Ui_SelectListEntry(int v, bool b, int c) {
     int i;
     if (g_lobby && XuiIsVisible(g_lobby->f4)) {
         i = Xui_GetControlValuePair(f4, 0);
-    } else if (!b) {
-        i = Xui_GetControlValuePair(f4, 0);
-    } else {
+    } else if (b) {
         for (i = 0; i < Unk_GetClampedValue_0042fe40(f4); i++)
             if (v == Wrap_ReadStoredValueViaHandleB(f4, i)) goto found;
         return 0;
+    } else {
+        i = Xui_GetControlValuePair(f4, 0);
     }
 found:
     if (i != -1) {

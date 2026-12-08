@@ -1,0 +1,3 @@
+008e31b0	85.3	900	16	-	guard dtor lea vs add (all 0xbbb6a0 lock sites use lea form; many guard/helper variants tried)
+0093f6b0	100.0	400	8	-	flag read via *(volatile bool*)& into a local (mov al,[x]; test al,al)
+00adfad0	100.0	300	2	-	inline Array<T>::PushBack/Append (Buffer_GrowDoubleCopy), idx read before Append

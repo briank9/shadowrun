@@ -1,0 +1,3 @@
+00be2140	100.0	120	1	/O2 /Gy	static edi-arg helper + caller in file, x87 memberwise V4 copy, align(16) local
+004058c0	100.0	300	6	-	game Array<T>::Append(const T&) { int i=capacity; Resize(i+1); data[i]=v; } forceinline
+00430110	100.0	420	7	-	branch order: else-if(b){loop} else {GetPair} so the two GetPair calls cross-jump

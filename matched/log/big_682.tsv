@@ -1,0 +1,3 @@
+009388c0	100.0	0	0	-	already MATCH in repo
+00b8ab5b	100.0	55	2	/O1 /Oy- /Gy /GS-	XUI key/accept-cancel handler, Rec_InitTag7E5 static helper in file
+00b8e1d7	100.0	25	1	/O1 /Gy	wchar buf[26] + intrinsic wcscat(L"End"), swprintf cdecl
