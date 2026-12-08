@@ -1,0 +1,3 @@
+00530bd0	100.0	0	0	-	already matched (read-only), skipped
+00519b20	100.0	120	1	default	HRef slot loop, ushort count/index, pre-order Resolve (from 00519a80)
+00543a00	100.0	40	1	default	twin of 00519b20 (offsets 0xc0/0xc4)
