@@ -1,0 +1,3 @@
+00479c70	100.0	600	11	-	Preproc ctor; String(const char*) inline calling out-of-line Init (0x467360) so temp is re-lea d
+0058bc20	100.0	49	1	-	copy of sister 005d75d0 (ErrorLog + IoResource locals)
+00654410	100.0	168	6	-	locals in separate {} blocks share a slot; TPA ctor body writes inner NetworkAddress fields in asm order

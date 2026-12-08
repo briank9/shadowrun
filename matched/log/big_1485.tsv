@@ -1,0 +1,3 @@
+0045ca10	100.0	23	4	/O2 /Gy /EHsc /arch:SSE2 /MD	CSRResourceReader ctor; String by-value args need user copy ctor for in-place construction
+004971f0	100.0	207	13	-	Entry ctor (int, const Src&): WS s1/s2 operator= + new Item; InterlockedIncrement via nested inline AddRefRc() makes Increment (not Decrement) the ebp-cached import
+004916d0	100.0	61	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Spooler::AllocBuffer, copy of 004915b0 template (ScopedLock, CAS loop, VirtualAlloc Page, list push_back)
