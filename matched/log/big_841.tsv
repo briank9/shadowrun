@@ -1,0 +1,3 @@
+0085d860	100.0	220	14	-	by-value inline PutU/PutB wrappers; local decl order v5c,v54,b18,b78 fixed ebx/edi
+00889770	100.0	95	2	-	ctor: init-list ic/i10 + Hd member, body bytes, Vec3 memberwise operator= from function-static zero
+008e3010	100.0	120	1	-	CacheIter align(8) loop from 004ec440 + ReadFloat compare from 008e37e0

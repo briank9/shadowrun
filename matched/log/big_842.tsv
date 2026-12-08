@@ -1,0 +1,3 @@
+00a90fe0	100.0	0	5	/O2 /Gy /EHsc	20-byte struct copy as 5 movs needs no /arch:SSE2
+00a97240	100.0	0	2	/O2 /Gy	Havok versioning hkArray copy, x87 float copy (template 00a97320)
+00b7adf4	100.0	0	2	/O1 /Gy	XUI handle lookup via forceinline Lookup() keeps p=0 + test (sister 00b7ad4b)
