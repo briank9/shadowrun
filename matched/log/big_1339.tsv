@@ -1,0 +1,3 @@
+0094be80	100.0	37	1	-	copy of 0094bc80 + int field WriteBits
+00842ee0	100.0	73	7	-	byte temps reuse one char local (dead arg slot); Vec3 via inline SerV(Stream*,Vec3&) fixed SIB order
+00923100	78.1	196	18	-	only esi/edi swap of this vs resolved handle obj; tried nesting, accessors, forceinline helpers, decl order

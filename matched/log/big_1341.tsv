@@ -1,0 +1,3 @@
+00414640	100.0	60	4	-	real size 308 (TSV 271); case 0 needs own body (merged after lowering)
+00440220	100.0	44	1	-	first try; real virtual slot 0x14 + base vf12 tail call
+004805d0	100.0	76	2	-	ctor (returns this, ret 8); Array<E8> member + CritSec member; implicit 8-byte struct copy
