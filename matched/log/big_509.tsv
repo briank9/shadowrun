@@ -1,0 +1,3 @@
+00575970	99.4	600	24	default	Finder helper lands in h arg slot instead of id slot; t local in MapId-wrapper form matched
+005b56a0	100.0	240	2	/O2 /Gy /EHsc /arch:SSE2 /MD	real std::vector<Target*> loops; double member pads vptr to 8
+005c2290	95.9	1500	52	default	handle resolve; early return keeps regs/late esi push only when r not folded (unsigned r>0 -> ja vs orig jne); e-store order differs

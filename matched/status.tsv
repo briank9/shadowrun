@@ -4859,6 +4859,7 @@ matched/00575550_std_bad_alloc_ctor_dtor.cpp	af88dd01f063	00575550	std::bad_allo
 matched/00575650_Elemental_ProgressiveIndexedPrimitive_vf00.cpp	8ee65145e1ef	00575650	Elemental::ProgressiveIndexedPrimitive::vf00	100.0	33
 matched/005758e0_Shutdown_ReleaseDat01279ba4.cpp	2bb67a9ce1d8	005758e0	Shutdown_ReleaseDat01279ba4	100.0	29
 matched/00575920_Elemental_ScrollFramePrimitive_vf00.cpp	4feeaed7ede8	00575920	Elemental::ScrollFramePrimitive::vf00	100.0	39
+matched/00575970_Elemental_ScrollFramePrimitive_vf01.cpp	11ed22e6cdf6	00575970	Elemental::ScrollFramePrimitive::vf01	99.4	172
 matched/00575a20_Elemental_ScrollFramePrimitive_vf02.cpp	8c1008c427ce	00575a20	Elemental::ScrollFramePrimitive::vf02	100.0	138
 matched/00575c80_std_bad_alloc_ctor_dtor.cpp	9d3d389601de	00575c80	std::bad_alloc::ctor_dtor	100.0	250
 matched/00575d80_Shutdown_ReleaseDat01279ba8.cpp	5839496cfbaf	00575d80	Shutdown_ReleaseDat01279ba8	100.0	29
@@ -5755,6 +5756,7 @@ matched/005b5170_Vector_ResetStorageC.cpp	315269035410	005b5170	Vector_ResetStor
 matched/005b51a0_std_bad_alloc_ctor_dtor.cpp	284f003c9f13	005b51a0	std::bad_alloc::ctor_dtor	100.0	76
 matched/005b51f0_std_bad_alloc_ctor_dtor.cpp	34df7338595d	005b51f0	std::bad_alloc::ctor_dtor	100.0	76
 matched/005b5280_w_memmove_s.cpp	742274134cdf	005b5280	w_memmove_s	100.0	48
+matched/005b56a0_gaia_CinemaTrigger_vf38.cpp	d0c5a9343fc5	005b56a0	gaia::CinemaTrigger::vf38	100.0	172
 matched/005b5750_Buf_FreeAndReset.cpp	6841b9e8fae0	005b5750	Buf_FreeAndReset	100.0	46
 matched/005b5780_Vec_FreeAndClear.cpp	b7ee30a16030	005b5780	Vec_FreeAndClear	100.0	46
 matched/005b5950_RefArray_CopyAddRef.cpp	31eabb5a2f1d	005b5950	RefArray_CopyAddRef	100.0	74
@@ -5920,6 +5922,7 @@ matched/005c1470_Sort_IntrosortRange.cpp	1fa7bd7992c8	005c1470	Sort_IntrosortRan
 matched/005c15b0_Algo_RotateElements4.cpp	a4cc916ff0ec	005c15b0	Algo_RotateElements4	100.0	184
 matched/005c16d0_Getter_CountDwords.cpp	feb50138757b	005c16d0	Getter_CountDwords	100.0	25
 matched/005c2200_Session_ProcessIfResult.cpp	1ccc937dc524	005c2200	Session_ProcessIfResult	100.0	26
+matched/005c2290_Table_ValidateSlotMatch.cpp	ca0547e4a163	005c2290	Table_ValidateSlotMatch	95.9	172
 matched/005c2340_Vec_ResetAndFree.cpp	5f092ebbcacd	005c2340	Vec_ResetAndFree	100.0	46
 matched/005c2400_Adept_ReceiverDataMessageOf_gaia_MoverAI_HitData_Clone.cpp	968ea65599cc	005c2400	Adept::ReceiverDataMessageOf<gaia::MoverAI::HitData>::Clone	100.0	134
 matched/005c27b0_Thunk_Array_CopyDwords.cpp	fc11eaeaf87e	005c27b0	Thunk_Array_CopyDwords	100.0	41
@@ -6204,6 +6207,7 @@ matched/005d9140_Lookup_MatchesStoredIndex.cpp	3acd568fae55	005d9140	Lookup_Matc
 matched/005d9200_Math_ComputeDirFromAngles_005d9200.cpp	ed11d301b401	005d9200	Math_ComputeDirFromAngles_005d9200	100.0	132
 matched/005d94f0_Table_CheckSlotValid.cpp	650f16dcc50e	005d94f0	Table_CheckSlotValid	100.0	50
 matched/005d9570_Scale_ByteFlagTimesFloat.cpp	96c7776c84b6	005d9570	Scale_ByteFlagTimesFloat	100.0	37
+matched/005d9870_Tile_ComputeGridCoords.cpp	656bea28eaaf	005d9870	Tile_ComputeGridCoords	98.8	172
 matched/005d9c30_Vector_CountElements36.cpp	d03a4acc0de5	005d9c30	Vector_CountElements36	100.0	31
 matched/005daab0_Wrap_GeomTestOrientedBoxList.cpp	0878536c7dfc	005daab0	Wrap_GeomTestOrientedBoxList	100.0	29
 matched/005db720_Vec_ResizeWord16.cpp	0b8b382f070e	005db720	Vec_ResizeWord16	100.0	153
@@ -6457,6 +6461,7 @@ matched/0060b9f0_Havok_BaseRayCaster_vf00.cpp	d27c43b3f2ae	0060b9f0	Havok::BaseR
 matched/0060ba90_Havok_RayCaster_vf04.cpp	3638786c542f	0060ba90	Havok::RayCaster::vf04	100.0	4
 matched/0060bad0_Havok_RayCaster_vf02.cpp	eebc7e2a810b	0060bad0	Havok::RayCaster::vf02	100.0	12
 matched/0060bba0_Accessor_GetFloat70.cpp	e7b595405c6e	0060bba0	Accessor_GetFloat70	100.0	4
+matched/0060bca0_Vec3_TransformAndNormalize.cpp	9ef9a17c5aa9	0060bca0	Vec3_TransformAndNormalize	100.0	172
 matched/0060bdf0_Wrap_ReleaseMember0xB0.cpp	8f9c3c1fc200	0060bdf0	Wrap_ReleaseMember0xB0	75.0	16
 matched/0060be00_Buf_GetEndPtr.cpp	b1aa02d5dd13	0060be00	Buf_GetEndPtr	100.0	13
 matched/0060c190_AIMap_SetNodeEntry.cpp	184e683a6ef0	0060c190	AIMap_SetNodeEntry	95.2	42
@@ -6723,6 +6728,7 @@ matched/0062f7a0_Wrap_BitStreamReadCode3.cpp	3720bffd1eb3	0062f7a0	Wrap_BitStrea
 matched/0062f7b0_Wrap_Dispatch_0065d700_8.cpp	6c50fadfc01d	0062f7b0	Wrap_Dispatch_0065d700_8	100.0	15
 matched/0062f7c0_Init_ZeroFieldSetWidth8.cpp	067cfd95278d	0062f7c0	Init_ZeroFieldSetWidth8	100.0	21
 matched/0062f7e0_Init_ZeroAndRegister.cpp	baf083360f85	0062f7e0	Init_ZeroAndRegister	100.0	34
+matched/0062f810_Guid_ParseString.cpp	3f0d7c5d9316	0062f810	Guid_ParseString	100.0	172
 matched/0062f950_Class_ResetSubobject.cpp	fe4086e9ae39	0062f950	Class_ResetSubobject	100.0	18
 matched/0062f970_Obj_ResetSubobject.cpp	c5bf5b0281d8	0062f970	Obj_ResetSubobject	100.0	18
 matched/0062f990_Wrap_ShiftU64Pair.cpp	66508f706bfd	0062f990	Wrap_ShiftU64Pair	100.0	16

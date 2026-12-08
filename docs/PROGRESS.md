@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-07 22:42 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-07 22:43 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 15,033 | 25,919 | `████████████░░░░░░░░` 58.00% |
-| **Code bytes** | 1,141,167 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 20.06% |
-| Close (90-99.9%) | 84 | | |
+| **Functions** | 15,036 | 25,919 | `████████████░░░░░░░░` 58.01% |
+| **Code bytes** | 1,141,683 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 20.07% |
+| Close (90-99.9%) | 87 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **339 functions/hour** (at this pace the remaining 10,886 would take ~1 days).
+Recent pace: **339 functions/hour** (at this pace the remaining 10,883 would take ~1 days).
 
 ## By function size
 
@@ -21,7 +21,7 @@ Recent pace: **339 functions/hour** (at this pace the remaining 10,886 would tak
 | 0-15 | 2,424 | 2,494 | `███████████████` 97.2% |
 | 16-63 | 7,403 | 8,816 | `█████████████░░` 84.0% |
 | 64-127 | 2,166 | 5,335 | `██████░░░░░░░░░` 40.6% |
-| 128-511 | 2,926 | 6,926 | `██████░░░░░░░░░` 42.2% |
+| 128-511 | 2,929 | 6,926 | `██████░░░░░░░░░` 42.3% |
 | 512-2047 | 114 | 2,041 | `█░░░░░░░░░░░░░░` 5.6% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -32,7 +32,7 @@ Recent pace: **339 functions/hour** (at this pace the remaining 10,886 would tak
 | `Obj` | 943 | 1,596 | `█████████░░░░░░` 59.1% |
 | `std::bad_alloc` | 979 | 1,381 | `███████████░░░░` 70.9% |
 | `Wrap` | 862 | 983 | `█████████████░░` 87.7% |
-| `unnamed (FUN_...)` | 460 | 954 | `███████░░░░░░░░` 48.2% |
+| `unnamed (FUN_...)` | 461 | 954 | `███████░░░░░░░░` 48.3% |
 | `Class` | 380 | 646 | `█████████░░░░░░` 58.8% |
 | `Vec` | 419 | 590 | `███████████░░░░` 71.0% |
 | `List` | 372 | 506 | `███████████░░░░` 73.5% |
@@ -60,24 +60,24 @@ Recent pace: **339 functions/hour** (at this pace the remaining 10,886 would tak
 | who | claimed batches |
 |---|---|
 | Bryman360 | 20: big_506, big_507, big_508, big_511, big_516, big_517, big_518, big_521, big_526, big_527, big_530, big_533 ... |
-| briank9 | 667: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
+| briank9 | 669: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [0062f810](../matched/0062f810_Guid_ParseString.cpp) | `Guid_ParseString` | 172 |
 | [0063f170](../matched/0063f170_Netlib_Moniker_ctor_dtor.cpp) | `Netlib::Moniker::ctor_dtor` | 175 |
+| [006361a0](../matched/006361a0_Handles_CloseAll.cpp) | `Handles_CloseAll` | 175 |
+| [005ce3d0](../matched/005ce3d0_Query_TryFirstEntry.cpp) | `Query_TryFirstEntry` | 175 |
+| [00563000](../matched/00563000_Render_SubmitWithFpState.cpp) | `Render_SubmitWithFpState` | 175 |
+| [00520b50](../matched/00520b50_Adept_AI_RoomPop_ctor_dtor.cpp) | `Adept::AI_RoomPop::ctor_dtor` | 175 |
+| [004dfc50](../matched/004dfc50_Audio_UnregisterGameObjectLocked.cpp) | `Audio_UnregisterGameObjectLocked` | 175 |
+| [0060bca0](../matched/0060bca0_Vec3_TransformAndNormalize.cpp) | `Vec3_TransformAndNormalize` | 172 |
 | [00728110](../matched/00728110_Obj_FindIdInSlotList.cpp) | `Obj_FindIdInSlotList` | 174 |
 | [00690cf0](../matched/00690cf0_Ring_PushNamedEntry.cpp) | `Ring_PushNamedEntry` | 174 |
 | [00682d90](../matched/00682d90_Net_NotifyMonikerSlot.cpp) | `Net_NotifyMonikerSlot` | 174 |
 | [0060a9f0](../matched/0060a9f0_Xform_InitFromSource.cpp) | `Xform_InitFromSource` | 174 |
 | [0053f2a0](../matched/0053f2a0_Geom_TryComputeArcSpan.cpp) | `Geom_TryComputeArcSpan` | 174 |
 | [004ebaa0](../matched/004ebaa0_sr_ObjectManager_vf09.cpp) | `sr::ObjectManager::vf09` | 174 |
-| [006361a0](../matched/006361a0_Handles_CloseAll.cpp) | `Handles_CloseAll` | 175 |
-| [005ce3d0](../matched/005ce3d0_Query_TryFirstEntry.cpp) | `Query_TryFirstEntry` | 175 |
 | [0089f050](../matched/0089f050_sr_AIControlsManager_vf01.cpp) | `sr::AIControlsManager::vf01` | 173 |
-| [0088ccb0](../matched/0088ccb0_sr_Weapon_vf24.cpp) | `sr::Weapon::vf24` | 173 |
-| [00822bc0](../matched/00822bc0_sr_State_Berserk_vf36.cpp) | `sr::State_Berserk::vf36` | 173 |
-| [0076ec50](../matched/0076ec50_Str_ClassifyPlayerMode.cpp) | `Str_ClassifyPlayerMode` | 173 |
-| [00756920](../matched/00756920_Event_DispatchPendingTimers.cpp) | `Event_DispatchPendingTimers` | 173 |
-| [00563000](../matched/00563000_Render_SubmitWithFpState.cpp) | `Render_SubmitWithFpState` | 175 |
