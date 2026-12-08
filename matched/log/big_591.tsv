@@ -1,0 +1,3 @@
+005d0a40	100.0	120	1	default	explicit memberwise operator=, align(16) Mat3x4 member
+005d4aa0	100.0	600	5	default	VS2005 _Uninit_fill_n, 36-byte elem (Bounds + 4 bitfields); _Construct with ::new((void*)p) (no vp local) gives the sub esp,8 frame
+005db5d0	100.0	300	2	default	format 8 ints + point pairs + sub-record loop; both loop counts cached in locals
