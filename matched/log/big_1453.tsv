@@ -1,0 +1,3 @@
+00479da0	100.0	25	3	default	resumed draft; both branches pass temp to one AssignPair (tail-merged); String(const char*) ctor = inline call to void Assign()
+00518a80	100.0	72	6	/O2 /Gy /EHsc /arch:SSE2 /MD	find-free-slot + inline Array::Resize(n+1) with inline new[] (TlsHeap+bad_alloc); WeaponElement* volatile elem fixes store order; real size 299
+00660c30	44.9	190	15	default	UserStorageMgr::Update; unrotated slot loop (known dead end, tried for/while/goto/continue/inline helper/LTCG) + tail register rotation; Time as unsigned __int64 member with inline Check(const Time&) fixed prologue
