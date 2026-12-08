@@ -1,0 +1,3 @@
+007a8360	98.6	420	11	default	resume; `cur = head = *e` gives the lea form; only mov [eax],ecx / mov esi,ebp order swapped
+007e4850	100.0	120	1	default	MATCH; serializer after EquipmentModel::vf02, 8-byte global copy + 0.0f local
+0084e440	23.6	600	9	default	handle Resolve x2 + CacheIter walk; Lists* spilled instead of ebp, frame 4 bytes too big
