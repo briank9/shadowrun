@@ -38,6 +38,7 @@ matched/004050d0_Class_FreeArrayMember.cpp	e584410b3b4a	004050d0	Class_FreeArray
 matched/004051b0_Obj_FreeBufferAndMaybeDelete.cpp	ca979283acfe	004051b0	Obj_FreeBufferAndMaybeDelete	100.0	49
 matched/00405210_Vector_EnsureSize.cpp	290c147f0de5	00405210	Vector_EnsureSize	100.0	151
 matched/00405420_std_bad_alloc_ctor_dtor.cpp	998f1c76a6d7	00405420	std::bad_alloc::ctor_dtor	100.0	160
+matched/00407880_Startup_InitComAndRun.cpp	d38fa87e9494	00407880	Startup_InitComAndRun	100.0	164
 matched/004079f0_Stub_ReturnZero.cpp	3b231e05885a	004079f0	Stub_ReturnZero	100.0	3
 matched/00407a00_Stub_NoOp.cpp	a7fad51fb25c	00407a00	Stub_NoOp	100.0	3
 matched/00407a10_Stub_ReturnFalse.cpp	73629e457ce7	00407a10	Stub_ReturnFalse	100.0	5
@@ -188,6 +189,7 @@ matched/00409920_CSRLogo_vf01.cpp	3652d47e53ea	00409920	CSRLogo::vf01	100.0	455
 matched/00409b90_CSRMainMenu_vf11.cpp	d6577a628852	00409b90	CSRMainMenu::vf11	100.0	1
 matched/00409b90_CSRMainMenu_vf11.cpp	d6577a628852	00409b90	CSRMainMenu::vf11	100.0	1
 matched/00409ba0_CSRMainMenu_vf01.cpp	0c5819b1c6b0	00409ba0	?	0.0	0
+matched/00409e90_CTeam3ColumnList2_vf01.cpp	5ac6aef34db5	00409e90	CTeam3ColumnList2::vf01	100.0	164
 matched/00409fb0_CSRBaseLobby_vf01.cpp	39794f43d7cb	00409fb0	CSRBaseLobby::vf01	2.0	50
 matched/0040a4d0_CSRNullScreen_vf01.cpp	48e760294736	0040a4d0	CSRNullScreen::vf01	100.0	455
 matched/0040a720_CSRBasicTrainingLoading_Dtor.cpp	a2c550eb202d	0040a720	CSRBasicTrainingLoading_Dtor	100.0	33
@@ -1961,6 +1963,7 @@ matched/004733b0_Global_CallVirt44.cpp	6e7a72df4546	004733b0	Global_CallVirt44	1
 matched/004733d0_Shutdown_ReleaseDat01268d44.cpp	1b3caf963328	004733d0	Shutdown_ReleaseDat01268d44	100.0	29
 matched/004735c0_Log_ShutdownGlobal.cpp	f79c35d1dd94	004735c0	Log_ShutdownGlobal	100.0	44
 matched/004736b0_Str_BuildFromWideKey.cpp	0cf188da85f0	004736b0	Str_BuildFromWideKey	100.0	146
+matched/004738b0_Time_FormatSystemTime.cpp	1dc368d662b9	004738b0	Time_FormatSystemTime	100.0	164
 matched/00474e00_Stub_NoOp_474e00.cpp	3f957f802512	00474e00	Stub_NoOp_474e00	100.0	1
 matched/00474e10_Global_IsNotSet.cpp	be81df98b6ee	00474e10	Global_IsNotSet	100.0	13
 matched/00475200_Tls_IsEntryRegistered.cpp	f09f428bf672	00475200	Tls_IsEntryRegistered	100.0	41
@@ -16104,6 +16107,7 @@ matched/00ba524f_Mat4_CopyAndDirty.cpp	870614136c5a	00ba524f	Mat4_CopyAndDirty	1
 matched/00ba5276_Render_CopyParamsAndSubmit.cpp	14339358655f	00ba5276	Render_CopyParamsAndSubmit	100.0	39
 matched/00ba529d_Stream_SetStateAndSubmit.cpp	5706ae43e3da	00ba529d	Stream_SetStateAndSubmit	17.4	42
 matched/00ba5344_Obj_ResetResourcesA.cpp	21678b3a7661	00ba5344	Obj_ResetResourcesA	100.0	49
+matched/00ba5375_Init_CreateViaFactory.cpp	660c89f49307	00ba5375	Init_CreateViaFactory	100.0	163
 matched/00ba5418_Obj_ReleaseMembers.cpp	3d69a25a5dc9	00ba5418	Obj_ReleaseMembers	30.6	41
 matched/00ba5418_Obj_ReleaseMembers.cpp	3d69a25a5dc9	00ba5418	Obj_ReleaseMembers	30.6	41
 matched/00ba5b1a_Factory_CreateAndInit.cpp	f7da8ffbbd81	00ba5b1a	Factory_CreateAndInit	95.4	131
@@ -16355,6 +16359,7 @@ matched/00bb4473_Vec4_MulComponents.cpp	8a71efaeb448	00bb4473	Vec4_MulComponents
 matched/00bb44d9_Math_SanitizeFloats4.cpp	94273faa2ef4	00bb44d9	Math_SanitizeFloats4	100.0	161
 matched/00bb457a_Math_ReciprocalVec4.cpp	b224d2758ed0	00bb457a	Math_ReciprocalVec4	100.0	155
 matched/00bb4615_Vec4_RecipSqrtSafe.cpp	ce1fb5a07111	00bb4615	Vec4_RecipSqrtSafe	100.0	148
+matched/00bb46a9_Math_ReciprocalVec4.cpp	1f4f86628368	00bb46a9	Math_ReciprocalVec4	100.0	163
 matched/00bb474c_Vec4_MaxAbsOfPairs.cpp	999cabb6f058	00bb474c	Vec4_MaxAbsOfPairs	100.0	162
 matched/00bb47ee_Geom_BoxOverlapCheck.cpp	8abb7fd7be35	00bb47ee	Geom_BoxOverlapCheck	100.0	133
 matched/00bb4873_Vec4_BroadcastDot.cpp	a82fc07e60d2	00bb4873	Vec4_BroadcastDot	82.9	41

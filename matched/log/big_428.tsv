@@ -1,0 +1,3 @@
+00ba5375	100.0	23	3	/O1 /Oy- /Gy	thiscall factory init, Info local struct
+00bb46a9	100.0	65	3	/O1 /Oy- /Gy	XNA XMVectorReciprocalSqrt = wrapper around forceinline Est (sibling 00bb4615)
+00407880	100.0	18	1	default	WinMain
