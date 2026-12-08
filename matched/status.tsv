@@ -1106,7 +1106,7 @@ matched/00435c90_Shell_TransitionTo_B.cpp	be5058121dcf	00435c90	Shell_Transition
 matched/00435e30_Scene_SwitchWithTransitionAlt.cpp	a41a5a45dc03	00435e30	Scene_SwitchWithTransitionAlt	100.0	409
 matched/00435fd0_UI_OpenShellScreen.cpp	0b24ebfc89f0	00435fd0	UI_OpenShellScreen	100.0	409
 matched/00436170_Shell_LoadAndTransition.cpp	786bb3375773	00436170	Shell_LoadAndTransition	100.0	409
-matched/00436310_CStartHere_vf03.cpp	78371c33d0a3	00436310	CStartHere::vf03	54.0	187
+matched/00436310_CStartHere_vf03.cpp	2e39b29a84fe	00436310	CStartHere::vf03	100.0	187
 matched/004365a0_CStartHere_vf07.cpp	6e3450ebff1b	004365a0	CStartHere::vf07	100.0	29
 matched/00436840_CTrainingMapList_vf03.cpp	7868e8f8d68e	00436840	CTrainingMapList::vf03	63.4	298
 matched/00436970_Panel_SelectSlotByIndex.cpp	a69398f480ee	00436970	Panel_SelectSlotByIndex	39.9	325
@@ -1313,6 +1313,7 @@ matched/0043f130_CAsserts_vf08.cpp	24a54f9c1123	0043f130	CAsserts::vf08	100.0	55
 matched/0043f170_Owner_FlushPendingNotify.cpp	a3ed67b2b0ff	0043f170	Owner_FlushPendingNotify	100.0	51
 matched/0043f1b0_Timer_ArmOnceFifteenSeconds.cpp	96fa6997eb6d	0043f1b0	Timer_ArmOnceFifteenSeconds	100.0	40
 matched/0043f1e0_Obj_ReleaseNotifyFlag.cpp	2fc47d4768eb	0043f1e0	Obj_ReleaseNotifyFlag	100.0	35
+matched/0043f210_CToast_vf02.cpp	1fbdad230055	0043f210	CToast::vf02	100.0	187
 matched/0043f2d0_GetLocalizedAlertText.cpp	ed28547ebf64	0043f2d0	GetLocalizedAlertText	100.0	142
 matched/0043f3e0_CAsserts_vf14.cpp	021c00c4c866	0043f3e0	CAsserts::vf14	100.0	48
 matched/00440330_CAsserts_vf03.cpp	3850ded0f9c8	00440330	CAsserts::vf03	100.0	268
@@ -1856,6 +1857,7 @@ matched/00466df0_String_IsBlankWs.cpp	4be979b9c2e4	00466df0	String_IsBlankWs	75.
 matched/00466f50_Struct16_Copy.cpp	fa2f092a6ae7	00466f50	Struct16_Copy	100.0	31
 matched/00467320_WString_Assign.cpp	366e665dd6e6	00467320	WString_Assign	100.0	55
 matched/00467320_WString_Assign.cpp	366e665dd6e6	00467320	WString_Assign	100.0	55
+matched/00467590_std_bad_alloc_ctor_dtor.cpp	38b8ad1b045d	00467590	std::bad_alloc::ctor_dtor	100.0	187
 matched/00467650_std_bad_alloc_ctor_dtor.cpp	043931685a9d	00467650	std::bad_alloc::ctor_dtor	100.0	163
 matched/00467700_std_bad_alloc_ctor_dtor.cpp	ba56b3fddb67	00467700	std::bad_alloc::ctor_dtor	100.0	173
 matched/004677b0_std_bad_alloc_ctor_dtor.cpp	42900523cb41	004677b0	std::bad_alloc::ctor_dtor	100.0	162
@@ -2215,6 +2217,7 @@ matched/004873d0_List_InitSentinel.cpp	9fb69744a3e0	004873d0	List_InitSentinel	1
 matched/00487400_Map_FindOrInsertKey64.cpp	8bc0347c0beb	00487400	Map_FindOrInsertKey64	100.0	91
 matched/00487630_Crypto_ReleaseKeyAndContext.cpp	cad3f3d7d8da	00487630	Crypto_ReleaseKeyAndContext	100.0	28
 matched/00487830_ErrorCode_FormatLastError.cpp	2a068a2fd11e	00487830	ErrorCode_FormatLastError	100.0	138
+matched/004879f0_Crypto_InitKeyContainer.cpp	993a630dfc15	004879f0	Crypto_InitKeyContainer	100.0	187
 matched/00487ab0_Delay_SpinLoop.cpp	29fd822f0d12	00487ab0	Delay_SpinLoop	100.0	50
 matched/00487b40_w_QueryPerformanceCounter.cpp	b29adb761264	00487b40	w_QueryPerformanceCounter	100.0	31
 matched/00487ba0_Profiler_StopNode.cpp	02d770cca70d	00487ba0	Profiler_StopNode	100.0	53
@@ -2346,6 +2349,7 @@ matched/00492bb0_SegmentedBuffer_CopyRange.cpp	552c28185a37	00492bb0	SegmentedBu
 matched/00492c70_Deque_GetElementPtr.cpp	113961f6a70f	00492c70	Deque_GetElementPtr	100.0	32
 matched/00492cb0_Wrap_SegmentCopyRange.cpp	bda4b5031d32	00492cb0	Wrap_SegmentCopyRange	100.0	94
 matched/00492d10_Deque_CopyRange.cpp	153d107ee9b3	00492d10	Deque_CopyRange	100.0	120
+matched/00492d90_Queue_DrainEntries.cpp	6c13bf0420a2	00492d90	Queue_DrainEntries	100.0	187
 matched/00492e50_Queue_ContainsEntry.cpp	1ef4c757c3cc	00492e50	Queue_ContainsEntry	100.0	160
 matched/004930c0_Wrap_00492d10.cpp	d6c1a8633390	004930c0	Wrap_00492d10	100.0	94
 matched/00493120_Ring_AdvanceCursor.cpp	a624b5c61a2e	00493120	Ring_AdvanceCursor	100.0	250
@@ -2392,6 +2396,7 @@ matched/00498670_List_ClearAndFreeHead.cpp	a6531baba3df	00498670	List_ClearAndFr
 matched/00498930_w_InitializeCriticalSection.cpp	5d513cb8bbaf	00498930	w_InitializeCriticalSection	70.4	54
 matched/00498ee0_Class_DestroyAndFreeBlock.cpp	a90336af9bb1	00498ee0	Class_DestroyAndFreeBlock	100.0	32
 matched/00498f00_std_length_error_ctor_dtor.cpp	33496501e4fa	00498f00	std::length_error::ctor_dtor	100.0	138
+matched/004990b0_CritSectObj_Dtor.cpp	cd69a460e053	004990b0	CritSectObj_Dtor	100.0	187
 matched/00499280_std_bad_alloc_ctor_dtor.cpp	9b9fbab7d318	00499280	std::bad_alloc::ctor_dtor	100.0	75
 matched/004992e0_std_bad_alloc_ctor_dtor.cpp	ce031ce2ba31	004992e0	std::bad_alloc::ctor_dtor	100.0	100
 matched/004993d0_Pair_InitDefault.cpp	0ad27345845f	004993d0	Pair_InitDefault	100.0	22

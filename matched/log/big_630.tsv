@@ -1,0 +1,3 @@
+00436310	100.0	300	7	default	r = base() then return r keeps 0 in edi; XuiSound_LoadBack is cdecl
+0043f210	100.0	120	1	default	first try
+00467590	100.0	150	2	/O2 /Gy /EHsc /arch:SSE2 /MD	RcWStr(src, wchar_t c) ctor; copy of 00467650 wide; count as (n-2)*2
