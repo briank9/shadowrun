@@ -1,0 +1,3 @@
+007c7700	100.0	120	2	-	sister of 00831d10 (ParamErrorBase stream load + debugbreak)
+0087d490	100.0	150	2	-	handle-table Resolve x2 (pre order, unsigned* ph) + two switches
+00880e20	100.0	180	2	-	virtual dtor: member Owned (inline dtor, EH state 1) + mid-order handle Resolve

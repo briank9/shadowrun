@@ -1,0 +1,3 @@
+00a73740	100.0	56	3	/O2 /Gy	hkSweptTransformUtil::calcTimInfo, x87 Havok
+0041efd0	100.0	600	11	-	two switches via one forceinline helper; cases 0,1,2,3 written separately fixed tail-merge layout
+0048c930	100.0	92	16	/O2 /Gy /EHsc /arch:SSE2 /MD	Vec<{int,WS,bool}>::Reserve from 0048c170 template; alloc+throw in forceinline helper fixed reload order
