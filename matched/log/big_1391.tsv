@@ -1,0 +1,3 @@
+00b3cf00	100.0	327	42	/O2 /Gy	hkTransform::setMul x87; pointer-local reads (const float* p=v.q, float* d=q, add4 const float* s) fix x87 operand choice
+00b5e2f0	100.0	76	13	/O2 /Gy	x87 swept pos/quat delta setup; fabsf(w) > 0.9999999 (double) gives fcomp qword; split `a=getAngle(); a*=t;` fixed mul4 operand order
+00bb6f9d	100.0	150	10	/O1 /Gy	static stdcall reg-ABI (eax ctx) + noinline Obj_InitIndexedRecord in file; tables as tbl+4 exprs (no CSE); 0x80 pair via forceinline helper

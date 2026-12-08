@@ -1,0 +1,3 @@
+007ab080	100.0	60	1	default	new OrderFormsrEvent member; sister of 008dfa70
+00855bf0	100.0	23	2	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL vector, end() read before begin()
+00b3a550	90.1	206	52	/O2 /Gy	Havok tetra init (x87); only ebx/edi swap of faces[0]/faces[3] ptr locals left

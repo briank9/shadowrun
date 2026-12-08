@@ -1,0 +1,3 @@
+006912e0	100.0	300	6	default	UserId by value; __int64 id copy keeps temp stores
+006e48e0	100.0	60	1	default	copy of EmitterCube vf02 template
+00737990	30.5	1500	40	default	stuck on g_sessions[*idx] CSE / shared 4*i; EH (D2 state0, WS in arg slot state1) right

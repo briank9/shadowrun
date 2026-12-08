@@ -1,0 +1,3 @@
+0057f160	100.0	21	1	default	handle Release x3 (mid order) + listener vcall + base tail
+005daad0	93.3	222	24	default	sectors via forceinline ToSector(float) land in dead arg slots; one movss scheduled late (tried ~15 shapes + ltcg)
+006c0560	100.0	35	3	default	implicit operator= (tw2 Array/WS header); __int64 members explain skipped pad dwords; real size 290 (TSV 284)
