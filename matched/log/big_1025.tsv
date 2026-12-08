@@ -1,0 +1,3 @@
+004310e0	100.0	0	0	default	already matched
+004f0cc0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+004ffa60	99.6	218	42	default (also tried /Ox, no SSE2, no EHsc, /Oy-, ltcg)	handle-table pre-order Resolve x2; only SIB base/index swap in movzx [eax+ebx+0x70] remains
