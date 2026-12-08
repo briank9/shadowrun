@@ -1,0 +1,3 @@
+00bb7274	100.0	14	3	/O1 /Oy- /Gy /Gz	static register-conv callee List_PushFreeNode in file; st=dv then if(st) div
+00456f10	100.0	10	1	/O2 /Gy /EHsc /arch:SSE2	already MATCH (read-only, tw2 sink); re-verified, no change
+00472b60	100.0	58	8	(default)	Log::Write(WS by value) sister of 00472c90; threshold read into a local int t first gives load-then-cmp [ebx+4]

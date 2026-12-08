@@ -317,7 +317,6 @@ have NOT been rechecked yet: run check.py before committing.
 | big_1448 | 00b9970d | 00431410, 00506cc0 (not started) |
 | big_1449 | 0055e7c0 | 005640f0 (draft), 0056d020 (not started) |
 | big_1451 | (no log) | 0087d360 (draft), 00ae6ab0, 00b8bb11 (not started); 9 scratch files |
-| big_1452 | 00bb7274, 00472b60 (00456f10 was already matched) | none: just verify + commit |
 | big_1453 | (no log) | 00479da0 (STATUS: draft), 00518a80, 00660c30 (not started) |
 | big_1454 | (no log) | 006ee8a0 (draft), 0075cdf0, 007696b0 (not started) |
 
