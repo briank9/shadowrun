@@ -1,0 +1,3 @@
+00641d70	87.3	235	21	-	prologue reg/schedule diff only (holder load eax vs ecx, ebx/ebp swap); null-checked two-step base cast P->PB->Id
+00659560	100.0	47	3	-	forceinline double-checked static LogChannel getter; global read before byte stores
+00693050	100.0	60	2	-	Serialize family; mid-function push/pop ebx = inline helper holding its pointer param
