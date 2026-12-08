@@ -1,0 +1,3 @@
+006eb9b0	100.0	31	2	default	Vec4 by-value return; data[off] read then p=&data[off]
+00714300	100.0	0	1	default	already MATCH (existing file), verified
+007a7130	100.0	86	6	/O2 /Gy /EHsc /arch:SSE2 /MD	Array<void*> swap-remove + Resize (TLS-heap new[]); loop written directly in the member, not via inline helper

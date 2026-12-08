@@ -1,0 +1,3 @@
+008f20a0	100.0	41	4	default	dtor: polymorphic base 0x46dee0, WS members, inline RefObj release
+00982b00	100.0	7	2	default	loop of 9 unrolled x3 by compiler
+00ae0600	100.0	24	1	/O2 /Gy /EHsc	copy of sister 00ae0510 (Cos) with two sins in an align(16) {a,b} local
