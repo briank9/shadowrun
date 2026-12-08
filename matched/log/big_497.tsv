@@ -1,0 +1,3 @@
+008c5570	67.4	223	34	default (tried /Ox, /Os, /fp:fast, ltcg)	instruction-identical with bool-local variant except near-vs-short jumps; original seems to drop xor eax,eax after branch sizing
+0093dcf0	14.1	179	18	/O2 /Gy /EHsc /arch:SSE2 /MD (tried ltcg)	vector<T*>::erase loop; only reg alloc differs (c in ebp vs it+1 strength-reduced into ebp)
+0093f810	100.0	35	2	default	early-return chain of thiscall members + vcall slot 0x93

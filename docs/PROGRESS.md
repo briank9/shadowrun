@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-07 22:27 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-07 22:28 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 14,979 | 25,919 | `████████████░░░░░░░░` 57.79% |
-| **Code bytes** | 1,131,850 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 19.90% |
+| **Functions** | 14,982 | 25,919 | `████████████░░░░░░░░` 57.80% |
+| **Code bytes** | 1,132,360 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 19.91% |
 | Close (90-99.9%) | 84 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **341 functions/hour** (at this pace the remaining 10,940 would take ~1 days).
+Recent pace: **341 functions/hour** (at this pace the remaining 10,937 would take ~1 days).
 
 ## By function size
 
@@ -21,7 +21,7 @@ Recent pace: **341 functions/hour** (at this pace the remaining 10,940 would tak
 | 0-15 | 2,424 | 2,494 | `███████████████` 97.2% |
 | 16-63 | 7,403 | 8,816 | `█████████████░░` 84.0% |
 | 64-127 | 2,166 | 5,335 | `██████░░░░░░░░░` 40.6% |
-| 128-511 | 2,872 | 6,926 | `██████░░░░░░░░░` 41.5% |
+| 128-511 | 2,875 | 6,926 | `██████░░░░░░░░░` 41.5% |
 | 512-2047 | 114 | 2,041 | `█░░░░░░░░░░░░░░` 5.6% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -50,7 +50,7 @@ Recent pace: **341 functions/hour** (at this pace the remaining 10,940 would tak
 | `Map` | 136 | 201 | `██████████░░░░░` 67.7% |
 | `Init` | 151 | 182 | `████████████░░░` 83.0% |
 | `Handle` | 126 | 161 | `████████████░░░` 78.3% |
-| `sr::Biped` | 70 | 154 | `███████░░░░░░░░` 45.5% |
+| `sr::Biped` | 71 | 154 | `███████░░░░░░░░` 46.1% |
 | `Singleton` | 136 | 150 | `██████████████░` 90.7% |
 | `Pool` | 49 | 133 | `██████░░░░░░░░░` 36.8% |
 | `Anim` | 16 | 123 | `██░░░░░░░░░░░░░` 13.0% |
@@ -59,18 +59,20 @@ Recent pace: **341 functions/hour** (at this pace the remaining 10,940 would tak
 
 | who | claimed batches |
 |---|---|
-| Bryman360 | 7: big_506, big_507, big_508, small3_181, small3_182, small3_183, small3_184 |
-| briank9 | 649: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
+| Bryman360 | 8: big_506, big_507, big_508, big_511, small3_181, small3_182, small3_183, small3_184 |
+| briank9 | 651: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [0093f810](../matched/0093f810_sr_Biped_vf98.cpp) | `sr::Biped::vf98` | 170 |
+| [00b9fc7a](../matched/00b9fc7a_Stream_ReadHeaderAndString.cpp) | `Stream_ReadHeaderAndString` | 170 |
+| [00a97320](../matched/00a97320_Vec_AppendTwoShorts.cpp) | `Vec_AppendTwoShorts` | 170 |
+| [00a4dd00](../matched/00a4dd00_Tls_GetSlotChecked.cpp) | `Tls_GetSlotChecked` | 170 |
 | [00979c10](../matched/00979c10_Anim_StartRotationMode.cpp) | `Anim_StartRotationMode` | 171 |
 | [00979b30](../matched/00979b30_Camera_SetEulerAndMode.cpp) | `Camera_SetEulerAndMode` | 171 |
-| [00b9fc7a](../matched/00b9fc7a_Stream_ReadHeaderAndString.cpp) | `Stream_ReadHeaderAndString` | 170 |
 | [00567bd0](../matched/00567bd0_Elemental_TextPrimitive_ctor_dtor.cpp) | `Elemental::TextPrimitive::ctor_dtor` | 171 |
-| [00a97320](../matched/00a97320_Vec_AppendTwoShorts.cpp) | `Vec_AppendTwoShorts` | 170 |
 | [00510d70](../matched/00510d70_Buffer_FillAndFinalize512.cpp) | `Buffer_FillAndFinalize512` | 171 |
 | [00b9a425](../matched/00b9a425_Table_BuildFromNodes.cpp) | `Table_BuildFromNodes` | 169 |
 | [00af68b0](../matched/00af68b0_Mem_AllocTlsSlot.cpp) | `Mem_AllocTlsSlot` | 169 |
@@ -79,5 +81,3 @@ Recent pace: **341 functions/hour** (at this pace the remaining 10,940 would tak
 | [004b3eb0](../matched/004b3eb0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 170 |
 | [004a3420](../matched/004a3420_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 171 |
 | [00480d20](../matched/00480d20_Pool_ReleaseNodes.cpp) | `Pool_ReleaseNodes` | 171 |
-| [004a3500](../matched/004a3500_Anim_AnimMultiHolder_vf01.cpp) | `Anim::AnimMultiHolder::vf01` | 170 |
-| [0087dc50](../matched/0087dc50_sr_Resurrection_vf3A.cpp) | `sr::Resurrection::vf3A` | 171 |
