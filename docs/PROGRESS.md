@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-08 01:05 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-08 01:06 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 16,144 | 25,919 | `████████████░░░░░░░░` 62.29% |
-| **Code bytes** | 1,285,991 | 5,688,196 | `█████░░░░░░░░░░░░░░░` 22.61% |
-| Close (90-99.9%) | 121 | | |
+| **Functions** | 16,181 | 25,919 | `████████████░░░░░░░░` 62.43% |
+| **Code bytes** | 1,291,706 | 5,688,196 | `█████░░░░░░░░░░░░░░░` 22.71% |
+| Close (90-99.9%) | 124 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **67 functions/hour** (at this pace the remaining 9,775 would take ~6 days).
+Recent pace: **69 functions/hour** (at this pace the remaining 9,738 would take ~6 days).
 
 ## By function size
 
@@ -22,8 +22,8 @@ Recent pace: **67 functions/hour** (at this pace the remaining 9,775 would take 
 |---|---:|---:|---|
 | 0-15 | 2,424 | 2,494 | `███████████████` 97.2% |
 | 16-63 | 7,880 | 8,816 | `█████████████░░` 89.4% |
-| 64-127 | 2,181 | 5,335 | `██████░░░░░░░░░` 40.9% |
-| 128-511 | 3,545 | 6,926 | `████████░░░░░░░` 51.2% |
+| 64-127 | 2,194 | 5,335 | `██████░░░░░░░░░` 41.1% |
+| 128-511 | 3,569 | 6,926 | `████████░░░░░░░` 51.5% |
 | 512-2047 | 114 | 2,041 | `█░░░░░░░░░░░░░░` 5.6% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -36,24 +36,24 @@ Recent pace: **67 functions/hour** (at this pace the remaining 9,775 would take 
 
 | area | done | total | |
 |---|---:|---:|---|
-| `Obj` | 1,022 | 1,596 | `██████████░░░░░` 64.0% |
-| `std::bad_alloc` | 1,015 | 1,381 | `███████████░░░░` 73.5% |
+| `Obj` | 1,023 | 1,596 | `██████████░░░░░` 64.1% |
+| `std::bad_alloc` | 1,016 | 1,381 | `███████████░░░░` 73.6% |
 | `Wrap` | 873 | 983 | `█████████████░░` 88.8% |
 | `unnamed (FUN_...)` | 482 | 954 | `████████░░░░░░░` 50.5% |
-| `Class` | 411 | 646 | `██████████░░░░░` 63.6% |
+| `Class` | 414 | 646 | `██████████░░░░░` 64.1% |
 | `Vec` | 432 | 590 | `███████████░░░░` 73.2% |
-| `List` | 393 | 506 | `████████████░░░` 77.7% |
+| `List` | 394 | 506 | `████████████░░░` 77.9% |
 | `Global` | 421 | 455 | `██████████████░` 92.5% |
-| `Tree` | 412 | 452 | `██████████████░` 91.2% |
+| `Tree` | 413 | 452 | `██████████████░` 91.4% |
 | `w` | 398 | 436 | `██████████████░` 91.3% |
-| `Array` | 280 | 373 | `███████████░░░░` 75.1% |
-| `Table` | 167 | 297 | `████████░░░░░░░` 56.2% |
+| `Array` | 282 | 373 | `███████████░░░░` 75.6% |
+| `Table` | 168 | 297 | `████████░░░░░░░` 56.6% |
 | `Xui` | 200 | 295 | `██████████░░░░░` 67.8% |
 | `std::length_error` | 225 | 227 | `███████████████` 99.1% |
 | `Stub` | 218 | 220 | `███████████████` 99.1% |
 | `Vector` | 175 | 215 | `████████████░░░` 81.4% |
 | `Thunk` | 190 | 212 | `█████████████░░` 89.6% |
-| `Net` | 61 | 202 | `█████░░░░░░░░░░` 30.2% |
+| `Net` | 62 | 202 | `█████░░░░░░░░░░` 30.7% |
 | `Map` | 143 | 201 | `███████████░░░░` 71.1% |
 | `Init` | 152 | 182 | `█████████████░░` 83.5% |
 | `Handle` | 131 | 161 | `████████████░░░` 81.4% |
@@ -67,24 +67,24 @@ Recent pace: **67 functions/hour** (at this pace the remaining 9,775 would take 
 | who | working on now | batches finished |
 |---|---|---:|
 | briank9 | - | 826 |
-| Bryman360 | 18: big_762, big_764, big_765, big_766, big_767, big_768, big_769, big_770, big_771, big_772, big_773, big_774 ... | 121 |
+| Bryman360 | 13: big_765, big_771, big_774, big_775, big_776, big_777, big_778, big_779, big_780, big_781, big_782, big_783 ... | 131 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
-| [00c21700](../matched/00c21700_Wrap_ClearFourSlots_b41340.cpp) | `Wrap_ClearFourSlots_b41340` | 63 |
-| [00bcb5b0](../matched/00bcb5b0_Adept_SectorMapSnapshot_ctor_dtor.cpp) | `Adept::SectorMapSnapshot::ctor_dtor` | 199 |
-| [00ba7756](../matched/00ba7756_Class_MatchesIdAndPriority.cpp) | `Class_MatchesIdAndPriority` | 63 |
-| [00ba40b7](../matched/00ba40b7_Render_SetupBufferParams.cpp) | `Render_SetupBufferParams` | 199 |
-| [00ba193b](../matched/00ba193b_Res_LoadFromModule.cpp) | `Res_LoadFromModule` | 202 |
-| [00b9be48](../matched/00b9be48_Notify_IfMatchingHandle.cpp) | `Notify_IfMatchingHandle` | 62 |
-| [00b9bb7f](../matched/00b9bb7f_Class_CreateAndLinkNode.cpp) | `Class_CreateAndLinkNode` | 63 |
-| [00b9b4b0](../matched/00b9b4b0_Text_FindCharIndexAtX.cpp) | `Text_FindCharIndexAtX` | 199 |
-| [00b9a5b0](../matched/00b9a5b0_Wrap_TraverseNodesWithCopy.cpp) | `Wrap_TraverseNodesWithCopy` | 62 |
-| [00b946d9](../matched/00b946d9_Class_SeekToFrame.cpp) | `Class_SeekToFrame` | 202 |
-| [00b90d5f](../matched/00b90d5f_Obj_InitRangeDefaults.cpp) | `Obj_InitRangeDefaults` | 62 |
-| [00b8c41c](../matched/00b8c41c_Msg_DispatchCode.cpp) | `Msg_DispatchCode` | 202 |
-| [00b8989f](../matched/00b8989f_Obj_ReleaseTreeRecursive.cpp) | `Obj_ReleaseTreeRecursive` | 62 |
-| [00b8409a](../matched/00b8409a_Serial_ReadArrayItemsChecked.cpp) | `Serial_ReadArrayItemsChecked` | 63 |
-| [00b7728b](../matched/00b7728b_Prop_SetBoolFlag0x48.cpp) | `Prop_SetBoolFlag0x48` | 62 |
+| [00bcf180](../matched/00bcf180_DirectX_JoystickSwitchBinding_ctor_dtor.cpp) | `DirectX::JoystickSwitchBinding::ctor_dtor` | 203 |
+| [00b9c9d4](../matched/00b9c9d4_Playback_UpdatePosition.cpp) | `Playback_UpdatePosition` | 203 |
+| [00b817ae](../matched/00b817ae_Tree_ApplyFlagRecursive.cpp) | `Tree_ApplyFlagRecursive` | 203 |
+| [00b55900](../matched/00b55900_Physics_CreateWorldFilter.cpp) | `Physics_CreateWorldFilter` | 203 |
+| [00b53390](../matched/00b53390_Obj_SetPlanePairAndDistance.cpp) | `Obj_SetPlanePairAndDistance` | 203 |
+| [00b39a80](../matched/00b39a80_Geom_CheckSharedEdges.cpp) | `Geom_CheckSharedEdges` | 203 |
+| [00add300](../matched/00add300_Msg_SendTaggedRecord.cpp) | `Msg_SendTaggedRecord` | 64 |
+| [00ac4b70](../matched/00ac4b70_Constraint_ComputeErrors.cpp) | `Constraint_ComputeErrors` | 203 |
+| [00ac3d80](../matched/00ac3d80_Array_CompactRemoveZeros.cpp) | `Array_CompactRemoveZeros` | 64 |
+| [00ab7760](../matched/00ab7760_Class_RemoveAtSwapLast.cpp) | `Class_RemoveAtSwapLast` | 64 |
+| [00ab7720](../matched/00ab7720_Array_RemoveSwapLastRefcount.cpp) | `Array_RemoveSwapLastRefcount` | 64 |
+| [008975e0](../matched/008975e0_List_ForEachCtorCall.cpp) | `List_ForEachCtorCall` | 64 |
+| [008831c0](../matched/008831c0_CustomAabbPhantom_vf06.cpp) | `CustomAabbPhantom::vf06` | 64 |
+| [008189e0](../matched/008189e0_sr_Bot_Minion_ctor_dtor.cpp) | `sr::Bot_Minion::ctor_dtor` | 203 |
+| [007bea00](../matched/007bea00_sr_srSectorMap_vf01.cpp) | `sr::srSectorMap::vf01` | 203 |
