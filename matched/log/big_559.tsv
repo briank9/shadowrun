@@ -1,0 +1,3 @@
+00bdb400	100.0	0	7	-	Havok hash rehash; ThreadMemory& m local before Free; numElems=0 before hashMod
+0042a140	100.0	0	7	-	OR-chain in __forceinline bool helper puts the true-block first
+00480360	100.0	0	2	-	ring-buffer Pop under scoped lock; if(head!=tail){...return true;} return false;

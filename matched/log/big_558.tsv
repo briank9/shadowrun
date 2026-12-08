@@ -1,0 +1,3 @@
+00bc1af0	100.0	0	0	-	already MATCH in repo
+00ba8ba9	100.0	161	15	/O1 /Oy- /Gy	thiscall; reload after cmp mem,0 via at->prev->prev store-forwarded expr
+00bccdd0	100.0	58	1	/O2 /Gy /EHsc /arch:SSE2 /MD	new Item(x): class op new (bad_alloc) + op delete, inline ctor with vcall+counters
