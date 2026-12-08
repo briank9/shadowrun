@@ -1,0 +1,3 @@
+00538e10	100.0	120	1	/O2 /Gy /EHsc /arch:SSE2 /MD	StaticVB load from stream, class op new w/ bad_alloc, ctor throw()
+005ce200	100.0	300	2	-	handle Resolve mid order; Vec3 copy ctor memberwise -> movss copies
+006300b0	70.1	1500	31	-	only diff: cur field (+0x2d0) compared from memory twice in original, ours CSEs into eax; tried volatile/ref/inline/ternary/flags

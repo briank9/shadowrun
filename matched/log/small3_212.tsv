@@ -1,0 +1,20 @@
+00bb01fd	100.0	0	0	-	already MATCH in repo
+00bccbe0	100.0	60	2	default	Stream_ReadBlockAdvance: vtable slot 6 ReadRaw(&n,4) with n in dead arg slot; pos/end at +0x10/+0x14
+00bccc70	100.0	70	2	default	Stream_WriteRecordHeader: 3rd stack arg (rec) after an unused int; rec->f8 passed as buffer
+004082b0	100.0	90	3	default	srPCRenderThread::ctor_dtor: real ctor (vptr after base ctor call) returning this via mov eax,esi
+00419530	100.0	45	1	default	Queue_PopAndDispatch: cast fn-ptr call (eax) then head/count update
+00451240	41.0	240	5	default	CSettings_Control_Xbox_Advanced::vf04: if-body laid out at the end (or-test); 4 branch shapes tried
+00454dd0	100.0	300	6	default	Record_CopyFields: #pragma pack(2) Blk10{i64,short} + Blk18{i64,i64,short} struct copies; returns this (eax)
+00466530	53.2	300	5	default	Heap_AllocWithFlags: original keeps dead first arg loaded into ecx (ours does not); bit test uses eax
+0047f350	100.0	120	3	default	w_memcpy: signed compare (0x80000-u) >= n
+0048a970	100.0	60	1	default	Heap_AllocPage64K: VirtualAlloc/InterlockedExchangeAdd imports + Pool::Init thiscall on result
+0048cca0	100.0	60	1	default	Vector_ResizeVec12: Reserve thiscall then 12-byte slot zeroing loop
+004a20b0	100.0	60	1	default	Anim::AnimAimPoseHolder::vf17: items pointer array, real virtual slot 23 with 4 args
+004bf9c0	59.0	200	3	default	Ctor_InitFieldsThenCall: original loads constant 2 after the four zero stores; ours hoists it
+004e4e10	100.0	120	2	default	w_GetCurrentThreadId: ThreadMgr::IsCurrentThread; pad fix (main at +0x38)
+00555740	100.0	120	2	default	Container_DeleteAllElements: list[i]!=0 test then reread slot via cast vtable[0](p,1)
+00586360	100.0	180	5	default	w_wcsnlen: FindChar(wchar_t) with wcsnlen import; n>0 (jbe) form
+005f60d0	100.0	90	1	default	gaia::AIStimulus::vf19: 85-slot Owner vtable (GetKey slot 85), Table::CheckEntryFlag at +0x144
+005f6110	100.0	60	1	default	gaia::AIStimulus::vf1A: same template as vf19, CheckEntryTypeTwo and notify arg 5
+004a9420	100.0	90	2	default	AnimBlender::vf0C: inline pointer array at +8, count at +0x2c; pointer walk over items
+00532090	100.0	150	3	default	Rasterizer::vf26: branch-first layout and inline cast call of vtable slot 100 (eax call)

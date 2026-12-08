@@ -1,0 +1,20 @@
+00b74b75	100.0	0	0	-	already MATCH in repo
+00b77dea	100.0	0	0	-	already MATCH in repo
+00b77e26	100.0	0	0	-	already MATCH in repo
+00b81065	100.0	0	0	-	already MATCH in repo
+00b810a1	100.0	0	0	-	already MATCH in repo
+00b810dd	100.0	0	0	-	already MATCH in repo
+00b81119	100.0	0	0	-	already MATCH in repo
+00b81155	100.0	0	0	-	already MATCH in repo
+00b8568c	100.0	0	0	-	already MATCH in repo
+00b3f180	100.0	5	1	-	LCG seed global, unsigned masked, (float)s*double, first try
+00b767d8	20.6	0	7	/O2 /Oy- /Gy	stdcall callees; push-from-memory and ecx/eax register order for h/p3 still differ
+00b71c60	22.2	0	5	/O1 /Oy- /Gy /GS-	frame: original push ebp + and esp,-16 aligned local; partial
+00b81b85	100.0	0	2	/O1 /Gy	result var with shared return; branch order: p==0 first, a>=b as the then-block
+00b82f8b	100.0	0	1	/O1 /Gy	first try; table of 16-byte rows as int[] (index*4)
+00b89852	100.0	0	2	/O1 /Gy	int r + if/else; len<=0 and idx>=len+start (test/jle form)
+00b98620	100.0	0	1	/O1 /Gy	count-guarded do-while free loop, SafeFree then data=0; cap/count zeroed after
+00ba7e11	100.0	0	1	/O1 /Gy	doubly linked unlink, head at +0xd4, flag byte at +0x28
+00b77946	52.4	0	4	/O1 /Oy- /Gy	frame ok, h/p3 register swap (h in eax in original); same family as 00b767d8
+00b9a68b	40.0	0	4	/O1 /Gy	struct S7 float fields; original keeps 2 fst temps in frame; partial
+00b76e8f	30.0	0	3	/O1 /Gy	Vec3 struct copies (movsd x3) match shape; this kept in eax in original and reinit of temp before 2nd copy; partial

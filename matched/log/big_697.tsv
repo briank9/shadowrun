@@ -1,0 +1,3 @@
+00661750	100.0	60	1	-	logger static template from 0063d870
+006773f0	100.0	90	1	-	derived ctor body = inline Array<float>::Resize(0xba)
+00693710	100.0	240	2	-	lock guard + by-value Moniker temp (0x50), null-checked base cast via Ptr()

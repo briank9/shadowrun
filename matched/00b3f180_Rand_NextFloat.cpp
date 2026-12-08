@@ -1,0 +1,11 @@
+// STATUS: MATCH
+// FUNCTION: 00b3f180
+extern unsigned int g_randSeed;
+
+float Rand_NextFloat(void)
+{
+    unsigned int s = (0x3039u - g_randSeed * 0x3e39b193u) & 0x7fffffffu;
+    g_randSeed = s;
+    float r = (float)s * 4.656613e-10;
+    return r;
+}
