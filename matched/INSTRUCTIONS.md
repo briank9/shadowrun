@@ -383,6 +383,40 @@ Compiler / source lessons:
 - `if ((a&&b)||c) {X; return 1;} return 0;` with the c test after the return block: write two ifs that each contain X. The compiler merges the copies.
 - Known stuck shapes (don't burn budget): vector::erase loops where the original does not strength-reduce p+1 (008e5680, 0093dcf0); commutative xmm role swaps (005ab770, 0080a8d0); `mov ebx,ecx` copy of a resolved handle (008493c0, 94.8%).
 
+## LESSONS FROM BIG 961-1195 (Dec 8)
+Templates to copy first (sister files):
+- sr::*Change::vf02/vf03 encoders/decoders: 0094bc80 / 0094cfa0 (static LogSlot "stateofworldencode", then Ser); vf03 does Ser BEFORE the log. vf04 "stateofworldapply": 00949a40.
+- XUISet*Command::vf00: 0073e380 (both it and 0073e280 stuck at 98.8% on one esi/edx choice for the Moniker source).
+- Bot_* ctors: 008189e0 / 00817470 (gaia::State base 0x5b7f20 + Vec3::Max static). ClassData registration: 0046c080.
+- Havok: hkLocalArray<int> 00b640a0 (no /EHsc, forceinline ctor/dtor); TLS stack-alloc 00bdac00 + stock hkArray::setSize; quickSortRecursive 00ac84d0; hkpWorld helpers 00aa6260.
+- Real STL: std::_Med3 via std::sort + predicate (008386f0, family 0x838xxx-0x839xxx); map<K16,T24>::insert (00470360); set::insert with null-checked base casts (006a3840); list<HeapSection*,GameAlloc> (00bc7bd0).
+- Wide/narrow string twins (004c94c0 <-> 004c95c0): copy the twin's expression shape (ternary lengths).
+- Lazy log channel (g_log + GetCS + static LogObj): 0063d870 / 00662a30; read `LogObj* p = g_log;` early if the original does.
+Compiler/source shapes:
+- WS release that loads s BEFORE g_heap (was unsolved): nest the ifs and free through `inline void Free(void* p){ Mem_FreeOrRelease(p, g_heap); }` called as Free(s-4).
+- `add [mem],k` read-modify-write: `*(volatile int*)&p->count += k;`. `add [eax+edi],1`: `(*(int*)(off+base))++` with a named int off.
+- A param written back to its own arg slot: take its address (`int* pn=&n; *pn = ...`).
+- If/else-if chain gives `cmp;jne` chains; switch gives `sub` chains. Jump-table entries all hitting one `return 0`: give each case its own `return 0;` (tail merge runs after lowering). Exact case set decides pivot/clusters: brute-force small variants.
+- A switch where every case pushes a constant to one shared call: `s->Play(K); break;` in each case (the compiler merges them).
+- Shared epilogue for several returns: one result var + single `return r;`, set before the early test.
+- Null-test-first layout: `if (!IsValid()) {...; return;}` through an inline bool helper.
+- `bool r=false; if(a>b) r=true;` gives `xor bl,bl; comisd; jbe; mov bl,1`. `unsigned short f > 0` gives jbe; `!= 0` gives je.
+- Floats: an int-returning rand gives cvtsi2ss (unsigned gives fild + 2^32 fixup). FLT_MAX literal `3.402823466e+38F`. `fabsf(a) > fabsf(b)` with #pragma intrinsic(fabs) gives the cvtps2pd/andpd/cvtsd2ss/cvtss2sd/comisd pattern. #pragma intrinsic(wcslen/memset) only works AFTER the declaration (include the header).
+- x87 Havok operand order: bind operands as named const refs at the top, in a set order (`const hkVector4& jB = jac->angB; const hkVector4& bA = b->ang;`); use x,y,z,w members, not float v[4]; write math as __forceinline members; local float* p/q pointers fix fadd order (00c21be0).
+- Mixed SSE/x87: a sqrt result stored before a call and fld'ed later = store into a local struct field, read back once via *(volatile float*)&v.z.
+- `new T()` with no EH frame: T's ctor `throw()`. EH state missing for the last member: the calls after it are throw(). Members whose inline dtor only frees: Mem_FreeOrRelease declared throw().
+- A store run in a ctor: real member sub-objects with ctors, then volatile body stores, then plain trailing stores. A byte zeroed before the vptr store: data in a non-polymorphic base, vptr class derives from it.
+- A field zeroed right after an inlined member ctor = its own member struct with a zeroing ctor.
+- Vector delete count at [data-0x10] = element type is align(16). `and esp,-16` with no stack use = one align(16) float local held in a register.
+- /GS shadow copies of params appear only for POINTER params (declare void*, not int).
+- Register-arg callees (esi/eax, ecx/esi/edx/edi): `static __declspec(noinline)` in the same file; LTCG-preserved edx across a call: noinline callee in file + tools/match/ltcg.py. ltcg.py needs the mangled symbol for EH functions.
+- Dead-arg-slot reuse depends on the other dead-slot locals' sizes and scopes (give an empty helper an `int d;` and its own {} block).
+- Mis-labelled "std::bad_alloc::ctor_dtor" is often a member that inlines `new T(...)` (put the mangled symbol on the FUNCTION line).
+- Code that reuses WS::operator=(const wchar_t*) (0x467860) results: `a = (b = L"");`.
+- objdump stops at `$LN` labels after a jump table: matched/scratch/big_1030_full.py does a full-section disassembly.
+Known stuck shapes: one esi/edx choice in the XUISet*Command family; `mov ebx,[arg]; mov eax,ebx` switch copy (007d9d40); XUI vf03 identical-tail merge choice (00432700); State_* ctor constant rotation (00840c50); this/id esi/edi with a base at +0xe8 (008c1840); SIB base/index order (004ffa60); D3D9 ebx/ebp (00678da0).
+Table size note: 00c19c40 is really 6975 bytes (x87 solver interpreter, skip).
+
 ## LESSONS FROM THE 2-MEMBER TWIN SWEEP (tw2, 425 matched)
 # tw2 lessons (2-member / orphan twin buckets, 2026-12-07)
 
