@@ -1,0 +1,3 @@
+0063d4a0	100.0	45	3	-	manual inlined logger getter with g_log load before mode store
+0063d570	100.0	25	1	-	copy of 0063d4a0 (mode=2, other logger global)
+00690610	100.0	40	1	-	Serialize: Base + mode==2 ? Read : Write inline helpers

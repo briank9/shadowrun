@@ -1,0 +1,3 @@
+00ad4a70	100.0	60	2	default	explicit memberwise operator= (char,char,int,int,28 floats) gives fld/fstp copies
+00ae0440	100.0	240	4	/O2 /Gy /EHsc	hkArray pushBack x2 + expandOne; __declspec(align(16)) Vec4* local gives and esp,-16/push ecx frame
+00b50730	100.0	90	2	/O2 /Gy /arch:SSE2	Havok holder dtor: delete m_obj + 4 hkArray member dtors (TlsGetValue getInstance), no /EHsc
