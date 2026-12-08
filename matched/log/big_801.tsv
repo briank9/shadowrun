@@ -1,0 +1,3 @@
+00574490	100.0	160	19	-	dtor; count read into local before loop and re-read at loop end; delete[] of Rec array inlines eh_vector_destructor_iterator
+00587730	100.0	120	1	-	local handle Pool (template 005ce3d0) + vcall slot 0x168
+005b20d0	100.0	150	2	-	jump-table switch + inline vector size(); real size 238 incl. switch tables (TSV 209)
