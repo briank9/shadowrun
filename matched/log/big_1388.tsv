@@ -1,0 +1,3 @@
+006c9930	100.0	17	2	default	sister of LightRenderer vf01 (006c7ab0)
+00723a20	100.0	22	2	default	cdecl stream handler; UserId vptr class over non-polymorphic data base (ctor stores before vptr)
+00619570	100.0	331	9	/O2 /Gy /EHsc /arch:SSE2 /MD	real std::map<u64,Entry*> erase + lock guard (noinline ctor in file); refcount dec+free duplicated in both if-branches

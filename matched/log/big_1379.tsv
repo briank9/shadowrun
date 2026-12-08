@@ -1,0 +1,3 @@
+00774070	43.5	250	34	default	sr::srAI::vf2E structure identical to sister 007735b0; stuck on this=edi/e=ebp swap (orig ebp/edi) + movzx ecx vs eax
+007a6b90	100.0	9	2	default	sr::srLightManager::vf07 MATCH: 4 nested scoped locks (3 CS guards, 1 CS+InterlockedIncrement guard), CS stride 0x1c
+008b25b0	98.9	232	42	default	sr::srCinema::vf01 serializer; Finder = cast of &id; only loop counter stack slot differs (arg1 vs arg2)

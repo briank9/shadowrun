@@ -1,0 +1,3 @@
+0065e7c0	100.0	67	5	default	User dtor: inline List::Remove + (char*)this+8 accessor fixed esi/edi; network:status log
+0069dfa0	100.0	24	1	default	GameClient dtor: copy of PartyClient dtor template (006a0eb0) + two flag stores
+0088d320	98.6	135	22	default	plain float*float promotes to double under default flags; stuck on xmm0/xmm1 load swap for rows a[0]/b[0]

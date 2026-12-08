@@ -1,0 +1,3 @@
+004177d0	100.0	31	2	default	dtor: g=0 body + WS members + WS[7] (eh vector dtor iterator); dtor NOT throw() for EH frame
+004ff460	75.1	548	50	default (ltcg.py)	ctor: LTCG-only static-guard forwarding; f148 = Box(Big(),Big()) temp with ctor body b=q;a=p + explicit operator=; FLT_MAX const load scheduled too early
+0051de50	100.0	133	30	default	sister of 0051df70; esi/edi swap fixed by moving the lazy log-slot block into a __forceinline LogSlot* StatusLog() helper
