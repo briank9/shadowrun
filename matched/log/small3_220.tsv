@@ -1,0 +1,20 @@
+005b3d80	100.0	0	0	-	already MATCH in repo
+0066ae90	100.0	0	0	-	already MATCH in repo
+0068afb0	100.0	0	0	-	already MATCH in repo
+0051c4a0	100.0	60	2	-	Adept::Mission::vf16 virtual slot-22 dispatch, fastcall string test
+00526720	100.0	68	3	-	Adept::Hell::vf01 Refresh(a1,Find,a3) arg order inline
+0052e6e0	100.0	67	4	-	factory: polymorphic base ctor out of line, if(p!=0) new-placement form
+0059df10	100.0	27	3	-	thiscall array scan: do-while with i<20 check
+005a8ff0	100.0	10	2	-	switch on call result, tail jmps
+005aab40	100.0	52	3	-	dtor: vptr, field58=0 body, RcBuf member frees the buffer
+005abed0	100.0	12	1	-	base vf02 call then Serialize slot 7, Wrap helper cdecl
+005bdaf0	100.0	31	1	-	virtual slot 0x108 via 66 dummy virtuals in base, tail virtual slot 1
+005ce770	100.0	41	5	-	bool thiscall: a>b, a<b, then float compare with operand order f45c<other.f458
+00608d60	100.0	25	2	-	thiscall, int-sized char param (no movsx), shl by cl
+00633210	100.0	12	2	-	cdecl recursive list walk, offsets 0x208 flag and 0x20c int
+0063a2d0	100.0	37	3	-	thiscall bool: lock Enter, out-param find, Leave; if-return form for bool
+0065ecb0	100.0	13	2	-	thiscall; count copy in a separate local (tmp) so the loop counter stays in a register
+00679fe0	100.0	24	1	-	bool thiscall, global-object calls, tail ordering by plain source
+0067c680	100.0	44	5	-	thiscall recursive; param is the cursor, walker copy (walk=next before free)
+006865c0	10.8	120	9	-	backward 0x58 record copy: dst register biased (add 0x4c) in every shape tried, partial
+00689020	7.7	22	10	-	forward 0x58 record copy: dst register biased by +0x4c in every shape tried, partial
