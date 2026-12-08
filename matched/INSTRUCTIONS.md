@@ -347,8 +347,41 @@ original compiler behaves (patterns that always differ, flags that changed somet
 - Havok getInstance().f(args): write it inline so TlsGetValue runs before the arg loads; helpers take `T* const&`.
 - check.py score can drop to ~8% from a 1-byte shift: read the starred rows in rc_bad.py, not the percentage.
 - rc_bad.py now writes a per-run .obj (rc_bad_<pid>.obj) and deletes it, so parallel agents no longer clash.
-- Known table size errors (ask the orchestrator; don't edit): 004a7ab0/004a7bf0 real 316, 0075c300 real 158, 006dd830 real 156, 00570700 real 160, 008b8b70 real 157, 00849320 real 159, 00abeb50 real 164, 00603030 real 156, 008c16a0 real 157, 00a71070 real 152. 00989789 + funclet 00989825 (w__unlock) is one function.
+- Table size errors: the 70 known ones were fixed in src/Shadowrun_exe_functions.tsv on Dec 8 (incl. 00921a50 = 2848 with its jump table, and 00989825 merged into 00989789 __onexit). New ones: note `real size N (TSV M)` in the log comment; don't edit the table.
 - Easy follow-ups: 0073e160 (XUIAlertCommand) needs the XUICommandData{size=4} base from 0073dfe0; 00980a20 drops the vptr from struct U (fields shift by 4); 0049a220 deque/RefPtr template fits Pool_TryAcquireSlot callers 0x492d90-0x4b5380.
+
+## LESSONS FROM BIG 442-544 AND 949-960 (Dec 8)
+Templates to copy first (most new matches were a copy of a sister file plus new offsets):
+- Handle-table Resolve, "mid order": 0072f160, 00800b70, 004b2e50; "pre order": 007c5200, 00519a80. Most game logic that touches handles is one of these.
+- CacheIter walk (an `__declspec(align(8))` iterator local gives `and esp,-8`): 004ec440, 0059bc90, 005ca2d0. Two iterators at function scope get separate slots (0058e550).
+- Factories `g = new T(g_classData)` (class op new = TLS heap + bad_alloc, class op delete): 004b4460, 004b2280, 004a2430.
+- Serializers (chained Read/Write returning Stream*): 006dab70, 008347e0, 006be8e0. Stream Read/Write are THISCALL members of the stream (`mov ecx,[stream]; cmp [ecx+4],2; push; call`, no add esp), even when their bodies never touch ecx. Declaring them stdcall gives a stuck 95.3%.
+- Havok: hkpWorld add/remove (queue the op when locked, otherwise lock/work/unlock inline): 00aa9d80, 00aa4990. hkArray: removeAt is `m_data[i] = m_data[--m_size]` (`add [size],-1` then reload); indexOf is inline, ending in `or eax,-1`. hkArrayUtil helpers are in 00bd9550; _reduce needs a separate newCapacity local for the imul operand order.
+- Real VS2005 STL (`_SECURE_SCL 0`, `/MD`, GameAlloc): vector push_back/erase 005ec7b0, 007361a0; deque pop_front 0049a170; hash_map::clear 00604480; _Tree::_Copy 00689430.
+Compiler / source lessons:
+- `Audio_PostPlayEventName` is a thiscall on `g_audio`, not a cdecl with a global. This should fix 00753550 and 00711bb0 (both stuck on `cmp [g],0`).
+- x87 math.h `fabsf` (store + reload temp) is the pattern in about 30 functions built without SSE2; see 00ae44d0. `(int)float` without SSE2 = fld + `call _ftol2`.
+- Field reloaded / odd store order around a flags word: make the flags member `volatile` (this should fix 0047b200).
+- XUI commands: an XUICommandData{size=4} base from 0073dfe0 (00415260, 004227e0). This should fix 0073e160 and 0073e1f0 ("original loads the 4 into eax"). The inline dtor needs Mem_FreeOrRelease `throw()` plus novtable to drop the vptr store.
+- 00979cf0 is a third twin of 00979b30/00979c10 (Camera/Anim rotation mode, 216 bytes with the jump table).
+- Switch case blocks come out in SOURCE order: write the cases in the layout order you see (e.g. 1,2,3,4,6,5,7,8,9). rc_bad only flags the jump-table relocs.
+- A vcall arg loaded before the vptr: compute the arg into a named local first (`int p = s->f(); o->v(a,p);`).
+- An index reloaded from `this` at every store: pass it to a `__forceinline` helper as `const int&` (a plain `inline` helper was not inlined).
+- Game Vec<T>::SetCount(0) = `if(reserved<0)..; if(capacity<0) Resize`. Reserve takes `keep` as `const int&` and ResizeKeep takes it by value; any other combination changes the load order or the registers.
+- WS (string) local copied from a member with `mov eax,[eax+0xe0]`: use an `explicit WS(char*)` ctor on `obj->name.s`; the `const WS&` copy ctor gives `add eax,0xe0`.
+- An empty helper struct used only for thiscalls takes 1 byte: give it an `int d;` or every later offset shifts.
+- Static zero Vec3 copied into members: `inline const Vec3& Zero(){ static Vec3 v(0,0,0); return v; }` + explicit memberwise operator=, empty default ctor on the member (ctor-init adds zero stores).
+- `(float)(now+dt)` gives the cvtpd2ps/cvtss2sd round trip; `x = -v` is movss -0.0/subss.
+- Memberwise float copies via fld/fstp = explicit `operator=` (emit it via `&S::operator=`); implicit copy gives movq.
+- 16 zero bytes via pxor/movq = `memset` intrinsic on `int[4]`. `for(i<10) v |= b[i]<<i` is reversed into an add/or chain; that's expected.
+- Placement new on a named pointer, with no placement delete, has no EH frame (007866d0, 00a97320).
+- `xor edi,edi` used both as the loop's zero and as the return value: `int r = 0; for (...) { if (..) { r = ..; break; } } return r;`. Walk a table with a pointer (`for (const E* e = tbl; e->v; ++e)`).
+- A value read back from the stack after a "ctor" call means it is NOT a ctor: `Color c; c.Set(0xff);` with Set returning this (0x4e8df0).
+- Call `g->list.Count()` / `g->list.Get(j)` each time to get `lea ebp,[eax+0x1c]`; an `ItemList* l = &g->list` local gives `mov; add` and swaps registers. The same goes for `P* p = o->Get(); p->m.Find();` when you want `mov ecx,eax; add ecx,N`.
+- A source pointer kept across `movss [eax],[eax+4],[eax+8]` means the Vec3 was passed to an inline ctor as `const Vec3&`. Identity values loaded from memory come from `extern const float g_one/g_zero`.
+- An entry copied but never compared, then the handle reset: `volatile HandleEntry e; e.obj=a; e.tag=b; h = 0;` with `h = 0` written last.
+- `if ((a&&b)||c) {X; return 1;} return 0;` with the c test after the return block: write two ifs that each contain X. The compiler merges the copies.
+- Known stuck shapes (don't burn budget): vector::erase loops where the original does not strength-reduce p+1 (008e5680, 0093dcf0); commutative xmm role swaps (005ab770, 0080a8d0); `mov ebx,ecx` copy of a resolved handle (008493c0, 94.8%).
 
 ## LESSONS FROM THE 2-MEMBER TWIN SWEEP (tw2, 425 matched)
 # tw2 lessons (2-member / orphan twin buckets, 2026-12-07)

@@ -1,0 +1,3 @@
+00690700	100.0	240	2	default	MATCH Netlib msg ctor 0xf3bd88: UserId + KeyPair copies (forceinline Init), copied 0063efa0 shape
+00751c00	100.0	420	3	default	MATCH Class_SetHandle is a this-returning Set() on a local (not ctor); forceinline helpers put their local in the dead arg slot
+00752d00	100.0	300	6	default	MATCH nested loops of vcalls; use g->list.X() each time (no ItemList* local) for lea ebp,[eax+0x1c]

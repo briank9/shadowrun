@@ -1,0 +1,3 @@
+008493c0	94.8	600	16	default	slot-finder loop, handle resolve; ecx->ebx copy of resolved ptr unsolved
+008730d0	100.0	56	3	default	WS local in dead arg slot; copy from member via WS(char*) ctor (copy ctor gave add eax,0xe0)
+00921950	100.0	43	2	default	switch with jump table, case blocks in layout order 0,4,1,2,3

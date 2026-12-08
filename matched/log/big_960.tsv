@@ -1,0 +1,3 @@
+00b4ed10	100.0	51	2	default	hkVersionRegistry::getClassNameRegistry; loop var + break single return; static eax helper
+00bc9840	100.0	40	3	default	align16 hkVector4 locals; (a&&b)||c split into two ifs with duplicated body for jbe layout
+0060b070	100.0	20	1	default	new hkThreadMemory via class op new/_aligned_malloc + op delete (EH state 0); CS-guarded slot loop with break

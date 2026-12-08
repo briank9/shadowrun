@@ -1,0 +1,3 @@
+00762830	100.0	400	5	default	identity Mat43 inline ctor(const Vec3&) + vcalls
+00765bc0	100.0	60	2	default	twin of 00762830 (flag +0x400, pos +0x28c)
+00768be0	100.0	300	5	default	Resolve mid-order + trailing volatile entry copy then h=0
