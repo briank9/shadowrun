@@ -1,0 +1,3 @@
+0064d140	100.0	56	6	default	lazy migration log + AddrStr member (Set via member, Get via local ptr)
+00685d80	100.0	35	3	default	game-connection log slot + dynamic_cast<GameUser*> (call result in a local first)
+007ca410	100.0	60	1	default	float k[16] align(16) + memset intrinsic, double math with cvtpd2ps per store
