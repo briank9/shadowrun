@@ -8988,6 +8988,7 @@ matched/00739170_Stub_ReturnZero_00739170.cpp	d89284fe4f2b	00739170	Stub_ReturnZ
 matched/00739190_Getter_Field0xA0.cpp	c4e01c0f109e	00739190	Getter_Field0xA0	100.0	18
 matched/007392b0_Obj_CallVtbl8IfIdle.cpp	626928f2246a	007392b0	Obj_CallVtbl8IfIdle	100.0	22
 matched/00739940_w_InterlockedIncrement.cpp	552d78726b99	00739940	w_InterlockedIncrement	100.0	40
+matched/0073b100_sr_SrLiveAdvertisedGame_ctor_dtor.cpp	35781dd6609a	0073b100	sr::SrLiveAdvertisedGame::ctor_dtor	100.0	169
 matched/0073b1b0_sr_SrLiveAdvertisedGame_vf02.cpp	36f717a32b36	0073b1b0	sr::SrLiveAdvertisedGame::vf02	100.0	22
 matched/0073b1e0_sr_SrLiveAdvertisedGame_vf06.cpp	ca488dc5f0aa	0073b1e0	sr::SrLiveAdvertisedGame::vf06	100.0	42
 matched/0073b210_sr_SrGameSearch_vf09.cpp	0a925b2b4da6	0073b210	sr::SrGameSearch::vf09	100.0	168
@@ -10819,6 +10820,7 @@ matched/0081a210_std_Allocate_Elem1C.cpp	5b423055a4cd	0081a210	std::bad_alloc::c
 matched/0081a320_Array_CopyRecords1c.cpp	c46dcce9b15f	0081a320	Array_CopyRecords1c	100.0	67
 matched/0081b790_sr__Bot_Fire__vf04.cpp	d93f21aa984e	0081b790	sr::Bot_Fire::vf04	100.0	100
 matched/0081b800_sr_Bot_Fire_vf37.cpp	94731ae867fa	0081b800	sr::Bot_Fire::vf37	100.0	49
+matched/0081b840_sr_Bot_Fire_vf36.cpp	bf2bfb143d9a	0081b840	sr::Bot_Fire::vf36	100.0	169
 matched/0081bf20_Wrap_0081a040.cpp	bc99b327cbed	0081bf20	Wrap_0081a040	100.0	43
 matched/0081bf60_Mem_CopyRecordsN28_0081bf60.cpp	b89daa0d036d	0081bf60	Mem_CopyRecordsN28_0081bf60	100.0	67
 matched/0081c2a0_Array1c_CopyRangeReturnEnd.cpp	a30c0caa8bce	0081c2a0	Array1c_CopyRangeReturnEnd	100.0	60
@@ -11543,6 +11545,7 @@ matched/00855b90_Array_CopyRange4b.cpp	1888ae49fa44	00855b90	Array_CopyRange4b	1
 matched/00855bc0_Array_CopyDwords.cpp	83ea5e256774	00855bc0	Array_CopyDwords	100.0	37
 matched/00855d10_Class_FreeAndClear.cpp	027f9ec79d0e	00855d10	Class_FreeAndClear	100.0	46
 matched/00855d40_Obj_ResetThreeFields2.cpp	428ba61edc2f	00855d40	Obj_ResetThreeFields2	100.0	46
+matched/00856490_Query_MinPositiveDistance.cpp	dcebee2df78c	00856490	Query_MinPositiveDistance	100.0	169
 matched/008567b0_Vector_ClearAndFree_008567b0.cpp	4a7ba0cebfd0	008567b0	Vector_ClearAndFree_008567b0	100.0	46
 matched/008567e0_Array_GetElementPtr8.cpp	345a7d635612	008567e0	Array_GetElementPtr8	100.0	51
 matched/00856830_Class_FreeMemberAndZero5.cpp	843e6a5f0d50	00856830	Class_FreeMemberAndZero5	100.0	46

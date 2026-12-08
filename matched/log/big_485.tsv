@@ -1,0 +1,3 @@
+0073b100	100.0	300	4	default	ctor: all fields are tiny member structs with ctors (stored after vptr); field_254 in body
+0081b840	100.0	240	3	default	handle resolve mid order (ResolveH2); machine ptr in a local for the final vcall
+00856490	100.0	300	2	default	stdcall, Vec3 by value; and esp,-8 comes from the float/double compare, no align() needed
