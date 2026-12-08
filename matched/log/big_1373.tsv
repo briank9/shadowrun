@@ -1,0 +1,3 @@
+00659e80	93.9	130	30	default	inlined msg ctor + lazy log channel; only register coloring differs (sister 00659d70 same)
+00839a30	100.0	102	12	default	EH frame w/o state stores = inlined member ctor calling a may-throw fn in a dead branch (if(0) Ext())
+008faf10	100.0	7	1	default	serializer: base vf01(MapId) + Array<Obj*>::Resize(n) + unsigned short create loop (HUDElemental 009063c0 + tw2 Array)

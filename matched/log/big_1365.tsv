@@ -1,0 +1,3 @@
+0084e320	100.0	42	1	/O2 /Gy /EHsc /arch:SSE2 /MD	new Item(Vec3) + real STL vector<Item*,GameAlloc>::push_back
+00851890	100.0	82	6	default	copy of ctfDefend vf3B 00850020; early-return chain layout
+00860cb0	56.7	354	40	default (ltcg.py tried)	WS str + Format/strnlen hash + Range-by-value loop; stuck on al bool load and str.s kept in esi across calls into dtor

@@ -1,0 +1,3 @@
+0052dd30	100.0	200	24	default	ScopedLock block + inline KeyAt() accessor + inline u64 Find wrapper fixed push order/regs
+00551950	100.0	29	2	default	inline Vec3 operator- + LengthSq; eps is -g_eps (movss/subss negation); real size 280
+00642070	100.0	35	2	default	DycoLog lazy-static template (0063d240) + TimeStamp non-POD returned via hidden ptr, assigned straight to a member

@@ -1,0 +1,3 @@
+008cb700	100.0	180	17	default	sister of 008cb990; scale-mult inline Mul(Vec3&,const Vec3&,const Vec3&) on the Get() result fixes xmm0/xmm1 swap
+008e8440	100.0	150	4	default	mid + pre handle resolves; Vec3 temp built in the vcall arg (V3(o->pos) bound to const V3&) interleaves vptr load
+00938b00	100.0	300	7	default	Array<WS> reader (stdcall a, ar): Read(&n,4); Resize(c, WS()); loop ReadWS + data[i]=s; needs int c=n copy and WS release via inline Free(s-4)

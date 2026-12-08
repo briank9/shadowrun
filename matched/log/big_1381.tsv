@@ -1,0 +1,3 @@
+00949b30	100.0	300	2	default	PlayerSpectatorChange ctor; base needs a dtor for the EH state; lazy log slot from 0051df70
+00a6d830	100.0	150	1	default	hkpAgentRegisterUtil::registerAllAgents; hkBool by value with user copy ctor
+00b948af	100.0	600	7	/O1 /Oy- /Gy	voice Start (x87); min written as repeated-expression ternary
