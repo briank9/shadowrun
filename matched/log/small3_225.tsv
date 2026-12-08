@@ -1,0 +1,17 @@
+00b7502d	100.0	26	2	/O1 /Oy- /Gy	MATCH; stdcall ret 8, swscanf variadic into 3 floats of a local Vec3
+00b76099	100.0	20	2	/O1 /Gy	MATCH; thiscall table iterator, bound check via signed ++h loop
+00b77858	100.0	13	2	/O1 /Oy- /Gy	MATCH
+00b86cdd	26.9	164	6	default (/O2 /Gy /EHsc /arch:SSE2)	PARTIAL: this/n register swap (ours this in edi, original this in esi); /O2 without SSE2 and reordered variants did not fix it
+00b87a47	100.0	35	4	/O1 /Gy	MATCH; separate reads of the global (int iv = g; if (g != 0)) give mov ecx,[g]; test; mov esi,ecx
+00b88632	100.0	0	0	-	already MATCH in repo
+00b8d242	100.0	11	1	/O1 /Gy	MATCH
+00b98d26	55.4	56	5	/O1 /Gy	PARTIAL: stdcall float (x87) matches; helper taking buf in eax + stack ptr with ret 4 not reproduced (static noinline gives cdecl pop)
+00b98da1	100.0	14	2	/O1 /Oy- /Gy	MATCH
+00b9ca9f	100.0	14	2	/O1 /Gy	MATCH; self copy + field pointer thiscall tail jump
+00b9dbf9	100.0	14	2	/O1 /Gy	MATCH
+00b9deec	100.0	32	5	/O1 /Gy	MATCH; if (flags&2) clip first, else compare, early return 0
+00ba28f1	29.7	45	6	/O1 /Gy	PARTIAL: first block loads items into ecx and tests it; ours uses cmp mem,0 (inline helper, ref, O2 did not change it); loop matches
+00bb2f27	26.2	40	1	/O1 /Gy	PARTIAL: callee takes args in eax/edi/esi (register ABI) plus ebx out pointer; not reproduced
+00bbb660	21.9	50	6	/O1 /Gy	PARTIAL: dllimport Win32 calls match; spin loop register choice (ecx/edx vs eax) and the mov edi,edi loop label differ
+00bbb6e0	23.4	11	1	/O1 /Gy	PARTIAL: same shape as 00bbb660 with 0xffff
+00bccba0	20.3	79	6	default	PARTIAL: vcall slot 6 via struct with virtual dummies; ebp/esi copy and param slot reloads differ
