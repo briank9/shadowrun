@@ -1,0 +1,3 @@
+006e7650	100.0	0	0	-	already MATCH in repo
+00772870	100.0	26	1	-	sister of 00772760
+007731f0	65.7	252	10	-	new Task(this,e) with class op new; only reg choice differs (heap load ecx vs eax, 1 byte longer), same shape in 6 unmatched sisters (0086dfb0, 006a17b0...), likely LTCG

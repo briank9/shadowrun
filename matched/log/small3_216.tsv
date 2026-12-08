@@ -1,0 +1,20 @@
+004716a0	100.0	60	1	default	FasaAnim::ChannelData::vf00 (seconds approximate)
+0049d520	100.0	300	5	default	Tree_InitWithCriticalSection: head from out-of-line Buynode, cs pointer local placed after the left store (seconds approximate)
+004b79f0	100.0	120	1	default	List_ClearLocked (seconds approximate)
+004b8fc0	100.0	60	1	default	FasaAnim::RedirectionTable::vf00 (seconds approximate)
+004bd7f0	100.0	180	2	default	MegaReadCommand::ctor_dtor: Holder* local kept across the member call (seconds approximate)
+004db810	100.0	0	0	-	already MATCH in repo
+004e2a20	100.0	60	1	default	List_InitSentinelWithLock, isnil at +0x15 (seconds approximate)
+004eeba0	100.0	60	1	default	Adept::NetworkWatchdogThread::vf00 (seconds approximate)
+0050bfe0	100.0	0	0	-	already MATCH in repo
+00520740	100.0	240	4	default	Adept::AI_MapProperties::vf00: member dtors (Buf, Handle) called explicitly after the vptr store (seconds approximate)
+00528cd0	100.0	0	0	-	already MATCH in repo
+0052f2a0	100.0	90	1	default	Adept::EntityModelClassData::ctor_dtor, 8 forwarded args (seconds approximate)
+00536be0	100.0	240	2	default	Global_SetCurrentObject: vslot63 call takes 3 stdcall args (obj, &local, r), returns local (seconds approximate)
+0053c7e0	100.0	90	1	default	Global_DestroyIfSet (seconds approximate)
+0057df90	100.0	60	1	default	Sort_QuickRecursive (seconds approximate)
+005a9380	100.0	0	0	-	already MATCH in repo
+005ac460	100.0	120	1	default	gaia::Condition_Exist::vf02 (seconds approximate)
+00646230	100.0	180	2	default	Obj_CopyHeaderFields: returns this (eax), null-checked src+8 pair pointer (seconds approximate)
+0065cca0	100.0	60	1	default	BitStream_ReadBool (seconds approximate)
+0065cce0	100.0	60	1	default	w_memmove (seconds approximate)

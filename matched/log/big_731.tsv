@@ -1,0 +1,3 @@
+00a9a460	100.0	120	1	-	static register-ABI (Key* in esi) + caller in same file
+00b01e30	100.0	400	9	/O2 /Gy	Havok x87; idx-4 local shared by in->pos.q[j] and arr[j] keeps the sub
+00b82aea	100.0	0	0	-	already MATCH in repo
