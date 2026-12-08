@@ -1,0 +1,3 @@
+00850020	100.0	300	2	-	handle resolve mid order + local Checker
+008ced00	26.4	900	13	-	switch layout/regs right; only tail-dup of the arg==0 return path differs (check.py score low because ours is cut at $LN labels)
+00a6e150	100.0	240	1	/O2 /Gy	hkShapeCollection::getMaximumProjection, stock Havok + timer macros
