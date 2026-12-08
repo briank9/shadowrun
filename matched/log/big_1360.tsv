@@ -1,0 +1,3 @@
+00b94de0	40.9	900	18	/O1 /Gy	only diff: last switch case (0x12, dec eax;jne fallthrough) emits inc eax (knows eax==0) vs original xor eax,eax;inc eax; 2-byte shift
+00ba1187	100.0	300	6	/O1 /Oy- /Gy	MATCH; HRESULT goto-cleanup, two duplicated HRESULT_FROM_WIN32(GetLastError()) else-arms merged
+00ba3682	100.0	120	1	/O1 /Gy	MATCH; returns this, two inline D3DXMatrixIdentity (chained assigns), memset intrinsic 20B stosd + 0x40 call

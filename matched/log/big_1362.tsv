@@ -1,0 +1,3 @@
+0058e6b0	26.5	206	20	default	logic identical; original hoists InterlockedDecrement IAT into ebp + pads loop head (mov edi,edi), mgr load order differs; no source form found
+005d0da0	100.0	41	2	default	TryEnterCS guard; ternary cond -> nested ifs with duplicated fail block (merged)
+006712b0	100.0	42	3	default	lazy log channel template (00662a30); single return var f=0 gives xor ebx,ebx zero reg

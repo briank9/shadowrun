@@ -1,0 +1,3 @@
+0067cb80	100.0	137	6	default	PCNetwork::GameUserTransaction ctor from real member classes (Key32/Ident types of 006832c0)
+00681370	100.0	18	1	default	copy of sister 006810f0 (lazy log channel + GameConn flags)
+006a17b0	100.0	159	13	default	PartyUserList::OnTransaction: Find iterator (hidden-ptr ret) scoped so new-temp shares the dead arg slot; goto for case-0 fallthrough

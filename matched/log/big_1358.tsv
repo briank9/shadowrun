@@ -1,0 +1,3 @@
+0081ff70	100.0	273	76	default	sr::State_Evade ctor; S1{3 floats+char} member ctor, rest in body in order 24,34,2c,74,7c,... (scheduler)
+0086e860	100.0	40	2	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 std::list<Item*,GameAlloc> erase + mid-order handle Resolve, first try
+00984840	100.0	43	4	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 vector<T*,GameAlloc>::push_back inline; if/else store instead of ?: fixed loop-head reload

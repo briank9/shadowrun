@@ -1,0 +1,3 @@
+009063c0	100.0	5	1	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of HUDCinema vf01 template, 3 extra Reads, vector at +0xd0
+00981d40	75.1	229	31	/O2 /Gy /EHsc /arch:SSE2	structure exact; push scheduling of eh vector ctor args vs member stores differs (tried volatile combos, Mid base, fp:fast, ltcg)
+00b099a0	100.0	5	1	/O2 /Gy	x87 Havok; timer template from 00a6e150, hkBool sret, identity rotation zeros-then-ones, out-of-line operator= at 0x60d2e0
