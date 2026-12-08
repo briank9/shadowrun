@@ -204,6 +204,36 @@ Our matching work is done for now. Send it to the maintainer as pull request(s),
 
 ---
 
+## 5b. Known tool quirks - expected, not your problem
+
+These are known and handled. If your agents hit one, they note it in the batch log / PR description and **carry on**.
+None of them is a reason to stop, to edit `tools/`, or to worry that your work will be rejected.
+
+- **`check.py` could not start VS2005 on Windows** - fixed on `main` on Dec 7 (`tools/match/cl2005.py`). Just
+  `git pull --rebase`. If it still fails, set `SR_VCVARS` to your `vcvars32.bat`; if that fails too, send the exact
+  error to the maintainer (see "A tool is broken?" in section 2) and pause until it is fixed.
+- **Wrong function size in `src/Shadowrun_exe_functions.tsv`** - several entries are a few bytes short (often the
+  jump table or the final `ret` is cut off). `check.py` compares the real length. Do not edit the table; just mention
+  it in the log comment, e.g. `real size 183 (TSV 176)`. The maintainer collects these.
+- **`rc_bad.py` shows differences that `check.py` does not** (relocation bytes past the table size) - trust
+  `check.py`. If it prints MATCH, the function is matched.
+- **Functions that cannot be matched without inline assembly** - the C runtime helpers `__allmul`, `__alldiv`,
+  `__allrem`, `__aullshr`, ... (hand-written MASM in the VS CRT). Log them as `0.0 ... CRT hand-written asm, skipped`
+  and move on. They are expected; they do not count against you.
+- **Functions that only match with whole-program optimisation (LTCG)** - e.g. a constructor whose EH frame has no
+  state stores at all, or code where every temp register is rotated by one. `ltcg.py` can try, but if it does not
+  get there, log the best score and move on.
+- **`ltcg.py` runs for many minutes on a file that includes the real STL** - stop it after ~5 minutes and keep the
+  plain-`cl` result.
+- **A compile that times out** ("COMPILE TIMEOUT") - the source made the optimiser loop; simplify it. Not a tool bug.
+- **Partial matches are welcome.** A file at 87% with an honest `// STATUS: 87.5% ...` header is useful work and
+  passes the PR check. Only a false `STATUS: MATCH` or a change outside `matched/` gets a PR rejected - and the
+  maintainer tells you exactly what to fix, nothing is lost.
+- **Claims and pull requests while the maintainer is offline** - your PRs simply wait on GitHub and are verified and
+  merged when the maintainer is back. Keep running `claim.py renew` daily so your batches stay yours.
+
+---
+
 ## 6. Useful facts (details in matched/INSTRUCTIONS.md)
 
 - Default flags `/O2 /Gy /EHsc /arch:SSE2` fit most game code. Exceptions found so far: 0x004a3000-0x004abfff
