@@ -1,0 +1,3 @@
+00bccf90	100.0	120	2	-	Block_Load: Stream read + new Block (class op new/bad_alloc, ctor registers)
+00478fa0	84.7	700	9	/MD	real map<WS,int>::operator[] (sink-style, mangled sym); eax/ecx/edx rotation at pair temp+insert args and heap reg; tried ptr/float/unsigned T, less<WS>, dtor/copy variants, hand-written Get
+00498120	93.0	600	8	-	ScopedLock + chunk decommit loop; real size 228 incl. pad (TSV 222); only the EH state-0 store differs (original frame has none; VirtualFree must be C++ decl to get the frame) - LTCG-only shape

@@ -1,0 +1,3 @@
+00a940b0	100.0	0	1	-	switch with cases in jump-target order
+00bb0239	100.0	0	0	-	already MATCH in repo
+00bcaeb0	78.7	0	37	-	ctor; Seg temp+explicit operator= fixed reloads; remaining diffs are scheduling only (tried /fp:fast,/Ox,no EHsc)
