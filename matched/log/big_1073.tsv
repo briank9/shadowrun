@@ -1,0 +1,3 @@
+008e9c50	100.0	0	1	default+/MD	already matched
+00937880	100.0	300	35	default	float field set from forceinline float helper, then reread into local and clamped
+00bb66b8	100.0	41	2	/O1 /Oy- /Gy /Gz	static noinline Grow (esi/eax) in same file; Entry* local declared before flags ptr
