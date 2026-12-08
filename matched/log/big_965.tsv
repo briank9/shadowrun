@@ -1,0 +1,3 @@
+004cf590	100.0	21	1	default	copy of 005198f0 handle loop, pre order, no null check
+00510e20	100.0	14	2	default	ScopedLock + inline SetPair(g_pair, 0) with NodeRef::operator= (0047c770 inline)
+005192d0	100.0	16	1	default	virtual dtor: handle loop vcall slot 7 + two Buf members (Mem_FreeOrRelease throw())

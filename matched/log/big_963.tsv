@@ -1,0 +1,3 @@
+008030d0	100.0	300	2	default	mid+pre handle resolve, one || chain returning 0
+008137d0	100.0	420	8	default	sister of 00814f90: volatile type + if/else selects team block
+00822470	100.0	360	2	default	real size 304 (TSV 234) incl. jump table; switch + static Vec3 guard + base vf36 tail call

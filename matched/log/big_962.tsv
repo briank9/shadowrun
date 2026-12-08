@@ -1,0 +1,3 @@
+00757ac0	100.0	30	2	default	vf83 neighbour layout; inline Give(id<=8 ? small : big); cached end ptr
+00787a70	100.0	222	18	default	Conn::Create(UserIndex*,int* type,int* name); pointer params get hoisted, int params not; types from caller 0073bfd0
+007a3a30	100.0	12	1	default	already MATCH (read-only file from tw2 arr sink), re-verified

@@ -1,0 +1,3 @@
+00563180	100.0	5	1	default	plain loop; local in dead arg slot by itself
+0058da90	100.0	19	1	default	ctor + custom Array<Elem(ctor)>.Resize(2), template tw2_arrhead
+005c6530	100.0	18	1	default	switch of vcalls returning float; int->float return gives fild via arg slot; real size 288 (TSV 235)

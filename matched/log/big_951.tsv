@@ -1,0 +1,3 @@
+006ebdb0	100.0	22	3	default	inline operator<<(Stream&,uchar&) wrapper fixes vcall arg/slot order
+0073c730	100.0	401	33	default	XUIJoinServerCommand ctor: State is a 2nd BASE (lea ecx this-adjust), derived novtable, IdBlk operator=
+00755730	100.0	19	1	default	handle-table Resolve template (00755820) + two id-range lists

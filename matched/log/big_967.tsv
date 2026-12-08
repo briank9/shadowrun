@@ -1,0 +1,3 @@
+00636a10	100.0	22	2	default	send-queue check is an inline member of the +0x470 sub-object
+00671ea0	11.9	20	1	default	fnstcw/fldcw guard to global 0x193da38 = inline-asm macro (same family as 00671f90/00671bd0); skipped
+0071d3b0	100.0	54	5	default	WS by value (NRVO) + temporaries inline in the Format call; WS dtor frees via inline StrFree(Rc())
