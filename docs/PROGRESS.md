@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-07 23:58 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-07 23:59 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 15,740 | 25,919 | `████████████░░░░░░░░` 60.73% |
-| **Code bytes** | 1,234,909 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 21.71% |
-| Close (90-99.9%) | 112 | | |
+| **Functions** | 15,790 | 25,919 | `████████████░░░░░░░░` 60.92% |
+| **Code bytes** | 1,239,585 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 21.79% |
+| Close (90-99.9%) | 113 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **108 functions/hour** (at this pace the remaining 10,179 would take ~4 days).
+Recent pace: **111 functions/hour** (at this pace the remaining 10,129 would take ~4 days).
 
 ## By function size
 
@@ -21,9 +21,9 @@ Recent pace: **108 functions/hour** (at this pace the remaining 10,179 would tak
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 2,424 | 2,494 | `███████████████` 97.2% |
-| 16-63 | 7,684 | 8,816 | `█████████████░░` 87.2% |
+| 16-63 | 7,721 | 8,816 | `█████████████░░` 87.6% |
 | 64-127 | 2,166 | 5,335 | `██████░░░░░░░░░` 40.6% |
-| 128-511 | 3,352 | 6,926 | `███████░░░░░░░░` 48.4% |
+| 128-511 | 3,365 | 6,926 | `███████░░░░░░░░` 48.6% |
 | 512-2047 | 114 | 2,041 | `█░░░░░░░░░░░░░░` 5.6% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -36,17 +36,17 @@ Recent pace: **108 functions/hour** (at this pace the remaining 10,179 would tak
 
 | area | done | total | |
 |---|---:|---:|---|
-| `Obj` | 993 | 1,596 | `█████████░░░░░░` 62.2% |
+| `Obj` | 995 | 1,596 | `█████████░░░░░░` 62.3% |
 | `std::bad_alloc` | 1,006 | 1,381 | `███████████░░░░` 72.8% |
-| `Wrap` | 867 | 983 | `█████████████░░` 88.2% |
-| `unnamed (FUN_...)` | 475 | 954 | `███████░░░░░░░░` 49.8% |
+| `Wrap` | 868 | 983 | `█████████████░░` 88.3% |
+| `unnamed (FUN_...)` | 476 | 954 | `███████░░░░░░░░` 49.9% |
 | `Class` | 400 | 646 | `█████████░░░░░░` 61.9% |
-| `Vec` | 427 | 590 | `███████████░░░░` 72.4% |
-| `List` | 382 | 506 | `███████████░░░░` 75.5% |
+| `Vec` | 428 | 590 | `███████████░░░░` 72.5% |
+| `List` | 383 | 506 | `███████████░░░░` 75.7% |
 | `Global` | 419 | 455 | `██████████████░` 92.1% |
 | `Tree` | 407 | 452 | `██████████████░` 90.0% |
-| `w` | 385 | 436 | `█████████████░░` 88.3% |
-| `Array` | 275 | 373 | `███████████░░░░` 73.7% |
+| `w` | 388 | 436 | `█████████████░░` 89.0% |
+| `Array` | 277 | 373 | `███████████░░░░` 74.3% |
 | `Table` | 165 | 297 | `████████░░░░░░░` 55.6% |
 | `Xui` | 198 | 295 | `██████████░░░░░` 67.1% |
 | `std::length_error` | 225 | 227 | `███████████████` 99.1% |
@@ -58,8 +58,8 @@ Recent pace: **108 functions/hour** (at this pace the remaining 10,179 would tak
 | `Init` | 152 | 182 | `█████████████░░` 83.5% |
 | `Handle` | 130 | 161 | `████████████░░░` 80.7% |
 | `sr::Biped` | 73 | 154 | `███████░░░░░░░░` 47.4% |
-| `Singleton` | 136 | 150 | `██████████████░` 90.7% |
-| `Pool` | 53 | 133 | `██████░░░░░░░░░` 39.8% |
+| `Singleton` | 137 | 150 | `██████████████░` 91.3% |
+| `Pool` | 54 | 133 | `██████░░░░░░░░░` 40.6% |
 | `Anim` | 20 | 123 | `██░░░░░░░░░░░░░` 16.3% |
 
 ## Who is working on what
@@ -73,18 +73,18 @@ Recent pace: **108 functions/hour** (at this pace the remaining 10,179 would tak
 
 | address | function | bytes |
 |---|---|---:|
-| [00be2140](../matched/00be2140_Constraint_ForEachIndexedPair.cpp) | `Constraint_ForEachIndexedPair` | 190 |
-| [00bce570](../matched/00bce570_DirectX_GenericInput_ctor_dtor.cpp) | `DirectX::GenericInput::ctor_dtor` | 192 |
-| [00bb40ba](../matched/00bb40ba_Buffer_AllocAndReadRange_00bb40ba.cpp) | `Buffer_AllocAndReadRange_00bb40ba` | 192 |
-| [00ba7b5a](../matched/00ba7b5a_Render_DrawWithMatrix.cpp) | `Render_DrawWithMatrix` | 190 |
-| [00b9b222](../matched/00b9b222_Str_FilterCopyWide.cpp) | `Str_FilterCopyWide` | 189 |
-| [00b98cec](../matched/00b98cec_Resource_QueryIdByHandle.cpp) | `Resource_QueryIdByHandle` | 58 |
-| [00b97634](../matched/00b97634_w_memcpy.cpp) | `w_memcpy` | 58 |
-| [00b8e1d7](../matched/00b8e1d7_Label_FormatRangeText.cpp) | `Label_FormatRangeText` | 192 |
-| [00b8dbc3](../matched/00b8dbc3_Class_StartPendingOp.cpp) | `Class_StartPendingOp` | 58 |
-| [00b8ab5b](../matched/00b8ab5b_Xui_HandleControlEvent.cpp) | `Xui_HandleControlEvent` | 192 |
-| [00b8a9ea](../matched/00b8a9ea_Node_CountChildren.cpp) | `Node_CountChildren` | 58 |
-| [00b888ba](../matched/00b888ba_Timer_ArmPendingTick.cpp) | `Timer_ArmPendingTick` | 58 |
-| [00b84488](../matched/00b84488_Class_ReleaseAllItems.cpp) | `Class_ReleaseAllItems` | 58 |
-| [00b82fc7](../matched/00b82fc7_Str_LookupUnicodeNameTable.cpp) | `Str_LookupUnicodeNameTable` | 190 |
-| [00b7e15d](../matched/00b7e15d_Obj_ResetEditorFields.cpp) | `Obj_ResetEditorFields` | 58 |
+| [00bc7330](../matched/00bc7330_Generic_HeapTier_ctor_dtor.cpp) | `Generic::HeapTier::ctor_dtor` | 58 |
+| [00bab62b](../matched/00bab62b_Rec_CopySevenDwords.cpp) | `Rec_CopySevenDwords` | 58 |
+| [00ba393d](../matched/00ba393d_Slot_SetIndexAndBind.cpp) | `Slot_SetIndexAndBind` | 58 |
+| [00ba187a](../matched/00ba187a_Parse_CommaSeparatedPair.cpp) | `Parse_CommaSeparatedPair` | 193 |
+| [00ba15f4](../matched/00ba15f4_w_memcpy.cpp) | `w_memcpy` | 58 |
+| [00ba0063](../matched/00ba0063_Pool_AllocTwoArrays.cpp) | `Pool_AllocTwoArrays` | 58 |
+| [00b9df2c](../matched/00b9df2c_Ring_TryAdvance.cpp) | `Ring_TryAdvance` | 58 |
+| [00b9de5f](../matched/00b9de5f_Range_SetIndexFromFlags.cpp) | `Range_SetIndexFromFlags` | 58 |
+| [00aa1190](../matched/00aa1190_Havok_ReadInitialTransformAndLocks.cpp) | `Havok_ReadInitialTransformAndLocks` | 193 |
+| [00988030](../matched/00988030_Session_ReleaseHandleLocked.cpp) | `Session_ReleaseHandleLocked` | 58 |
+| [008ef340](../matched/008ef340_Array_FindPairValue.cpp) | `Array_FindPairValue` | 58 |
+| [008c7c00](../matched/008c7c00_sr_ObjectAnimStateEngine_vf23.cpp) | `sr::ObjectAnimStateEngine::vf23` | 58 |
+| [00882bd0](../matched/00882bd0_Singleton_ReleasePair_01959D14.cpp) | `Singleton_ReleasePair_01959D14` | 58 |
+| [00880f50](../matched/00880f50_sr_Tech_ctor_dtor.cpp) | `sr::Tech::ctor_dtor` | 58 |
+| [0085fda0](../matched/0085fda0_Dispatch_ForEachCall0x30.cpp) | `Dispatch_ForEachCall0x30` | 58 |
