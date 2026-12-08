@@ -1,0 +1,3 @@
+006116b0	100.0	43	2	-	static Zero Vec3 + handle Resolve pre-order
+00660110	100.0	56	6	-	lazy log channel template; IsPending() inline accessor gives mov al/cmp al,bl
+00978310	52.2	203	17	-	all but one spot match: original lea G;add 0x910 (base-class conversion w/o null test, likely LTCG); ours keeps test/jmp or folds the lea
