@@ -1,0 +1,3 @@
+004e4390	100.0	29	1	/O2 /Gy /EHsc /arch:SSE2 /MD	float var map set: WS key find/operator[] + inline new-throw bad_alloc
+0054c780	100.0	68	8	/O2 /Gy /EHsc /arch:SSE2	game Array<T> operator>> (tw2_arrhead); elem {__int64 id; int c,d,e;} explicit memberwise operator=
+00558e30	100.0	25	2	default	thiscall Pool::Add, 10 args ret 0x28, explicit unrolled transposes (loops gave 23%)

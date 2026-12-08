@@ -1,4 +1,4 @@
-// STATUS: 96.5% register rotation after the inlined vector size() (edx vs ecx for the first f4 load)
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -85,14 +85,14 @@ static __declspec(noinline) int Wrap_InitPairInvoke(int h, int v0, int v1) {
     return Send(h, &m);
 }
 struct Vec { int al; int* first; int* last; int* end; };
-struct Sub { Vec* f43c0f0(const int& p); };
+struct Sub { Vec* f43c0f0(int* p); };
 struct Opt { int f0; int f4; char pad8[0x20c - 8]; Sub s20c; char pad210[0x21c - 0x210]; int* f21c; char pad220[0x274 - 0x220]; int f274; int f278; char pad27c[4]; char f280; void f427ca0(int h); };
 extern Opt* g_opt;
 struct Lst { int f0; int f4; int f8; };
 extern Lst* g_lst;
 void __stdcall XuiB(int v);
 int __stdcall XuiSel(int h, int a, int b, int c, int d, int e);
-inline int Count(Opt* o, int k) { if (!o->f280) return 0; Vec* v = o->s20c.f43c0f0(o->f21c[k]); return v->first == 0 ? 0 : v->last - v->first; }
+inline int Count(Opt* o, int k) { if (!o->f280) return 0; int* q = o->f21c + k; Vec* v = o->s20c.f43c0f0(q); return v->first == 0 ? 0 : v->last - v->first; }
 struct Scene { int f0; int f4; int Xui_FindAndActivateItem(int v, int a, int* out); };
 // FUNCTION: 0043cb70
 int Scene::Xui_FindAndActivateItem(int v, int a, int* out) {

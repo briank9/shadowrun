@@ -1,0 +1,3 @@
+0062e030	100.0	66	5	/O2 /Gy /EHsc /arch:SSE2 /MD	ReadRec: bool-present + new Rec (op new TLS heap/bad_alloc), member C3{3} ctor struct fixes store order
+00642190	97.9	123	22	default	Dyconet::SetRecoveryState, lazy log template 006422c0; Stamp user operator=; one load/store order swap left
+006c1c30	100.0	24	1	default	~EffectElement: handle loop (pre-order Resolve) + single handle (mid-order) + HArray member dtor
