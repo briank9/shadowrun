@@ -1,0 +1,3 @@
+00816510	100.0	34	2	default	handle resolve (mid order) + double->float, if/else on idx!=-1
+00880a10	100.0	37	2	default	handle resolve + double r local (0.0 / g_one - ratio) returned as (float)r; extern const double for 1.0
+008daf00	100.0	44	4	default	ctor returning this: member Hnd(0xff), id(0) init, function-static Vec3 (guard) assigned via user operator=, if/else (not ?:) keeps 0 in ecx
