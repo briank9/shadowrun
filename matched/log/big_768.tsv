@@ -1,0 +1,3 @@
+00bcf180	100.0	60	1	-	inline Value() helper (= vf02) in derived ctor
+00487660	97.5	900	15	-	only ecx/edx swap in memset(key+n,0,32-n) args; robust to 15 shapes (helpers, types, struct, Hash RAII class)
+004cf3c0	100.0	240	2	-	float copies as explicit per-field loops (p[] then q[]), Event padded to 0x30

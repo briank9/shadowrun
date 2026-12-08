@@ -1,0 +1,3 @@
+0067ce20	100.0	60	5	-	volatile raw stores in asm order; 0x14 and 0xd0 stores non-volatile fix push edi/lea placement
+007bea00	100.0	90	2	-	BinTable().FindIndexBinary temp (0x6df250 shape); if/else handle stores
+008189e0	100.0	600	10	-	Range member (1,0,-999999,false; same as Bot_Tree 008088e0) whose stores body overrides: dead-store loads give the multi-xmm schedule

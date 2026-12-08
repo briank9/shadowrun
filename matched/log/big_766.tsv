@@ -1,0 +1,3 @@
+00ac4b70	100.0	49	2	/O2 /Gy	static reg-ABI (eax=quat, edi=obj) Havok setRotatedDir/setSub4, x87
+00b39a80	100.0	24	3	-	hkBool hidden-ptr return; int locals from ushort (cmp ecx not cx)
+00b53390	100.0	30	3	/O2 /Gy	Havok x87 setTransformedPos x2 + sqrt length; body ptrs cached in locals first
