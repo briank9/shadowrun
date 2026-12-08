@@ -1,0 +1,3 @@
+00ba2820	100.0	17	2	/O1 /Oy- /Gy	new XUIValue[n] (stdcall class new[]), arg ptrs as locals before call
+00bacce9	100.0	0	0	-	already MATCH in repo
+00b3f260	38.3	322	17	/O2 /Gy	branchless float->int floor (x87, no SSE2); reg alloc/scheduling differs

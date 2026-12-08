@@ -1,0 +1,3 @@
+00563430	100.0	60	1	-	first try
+005702b0	100.0	120	2	-	forceinline handle Release (mid order) + Finder MapId
+00589e10	100.0	150	1	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 vector dtor (_SECURE_SCL 0), template from 005897f0

@@ -1,0 +1,3 @@
+007ef5d0	55.9	900	17	-	Array<E16>::operator= (float,skip,int,int); loop uses offset induction [ecx+edi] vs our pointer induction, regs ebp/edi swapped
+00824780	100.0	120	1	-	stdcall id->WString name switch; real size 256 (TSV 210)
+008b7ad0	100.0	600	3	-	srMission ctor; 0x1b8 pair is a sub-struct with zeroing ctor (moves EH state store earlier); list member ctor calls Buynode member
