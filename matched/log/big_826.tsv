@@ -1,0 +1,3 @@
+00addf40	100.0	272	18	-	hkQueue<T>::setCapacity sizeof 0x80; n read volatile at alloc, dealloc copies m_data inside if
+00b80546	100.0	170	2	/O1 /Oy- /Gy	static stdcall with pA/pB in edi/esi (caller in file); out copies = *p = D3DXVECTOR2(v.x,v.y)
+00b808ba	100.0	150	5	/O1 /Gy	result var + shared return-0 via goto for key==9 path
