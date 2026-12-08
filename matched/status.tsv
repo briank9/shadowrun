@@ -14276,6 +14276,7 @@ matched/00a4cbf0_Pool_ComputeBucketSize.cpp	f25d7d2e9fee	00a4cbf0	Pool_ComputeBu
 matched/00a4cfd0_HashTable_FindSlot.cpp	0404d4e210bc	00a4cfd0	HashTable_FindSlot	100.0	134
 matched/00a4d060_HashMap_Lookup64.cpp	59edb15f0c87	00a4d060	HashMap_Lookup64	100.0	159
 matched/00a4dc60_Buffer_GrowDoubleCopy.cpp	d9e8ef257e0a	00a4dc60	Buffer_GrowDoubleCopy	100.0	152
+matched/00a4dd00_Tls_GetSlotChecked.cpp	18d2fc2570c3	00a4dd00	Tls_GetSlotChecked	100.0	170
 matched/00a4ddb0_hkStreamWriter_vf06.cpp	895a21a7f966	00a4ddb0	hkStreamWriter::vf06	100.0	8
 matched/00a4ddc0_hkStreamWriter_vf07.cpp	07d30c8b9735	00a4ddc0	hkStreamWriter::vf07	100.0	4
 matched/00a4de30_w__vsnprintf.cpp	1974c9ebd1f0	00a4de30	w__vsnprintf	100.0	30
@@ -14299,6 +14300,7 @@ matched/00a50040_Accessor_GetField4.cpp	259360c086cd	00a50040	Accessor_GetField4
 matched/00a50050_Accessor_GetField8.cpp	cd2739cd7ac6	00a50050	Accessor_GetField8	100.0	4
 matched/00a50060_Accessor_GetShortField0E.cpp	c6520db2516c	00a50060	Accessor_GetShortField0E	100.0	5
 matched/00a50080_Type_ComputeElementSize.cpp	4ef00a885247	00a50080	Type_ComputeElementSize	100.0	190
+matched/00a50140_Type_ComputeSizeRecursive.cpp	b18bdaef01e7	00a50140	Type_ComputeSizeRecursive	75.9	170
 matched/00a50290_Getter_ByteAt0xD.cpp	a13eba81f8fe	00a50290	Getter_ByteAt0xD	100.0	5
 matched/00a502a0_Type_GetCode.cpp	7a3ec514708b	00a502a0	Type_GetCode	100.0	38
 matched/00a50a80_Stream_WriteByte.cpp	39c034f92d83	00a50a80	Stream_WriteByte	100.0	20
@@ -14659,6 +14661,7 @@ matched/00a96af0_Anim_ReadAttributes.cpp	884e9a90633e	00a96af0	Anim_ReadAttribut
 matched/00a96b80_Serialize_GainParams.cpp	4cf5167c3b1d	00a96b80	Serialize_GainParams	100.0	137
 matched/00a97100_Anim_BuildBoneBitmask.cpp	8a1f3839cc2f	00a97100	Anim_BuildBoneBitmask	100.0	156
 matched/00a971a0_Anim_MarkKeyframedBones.cpp	71128aaaa904	00a971a0	Anim_MarkKeyframedBones	100.0	155
+matched/00a97320_Vec_AppendTwoShorts.cpp	cdb0d63d4f9f	00a97320	Vec_AppendTwoShorts	100.0	170
 matched/00a975a0_Vec8_PushBack.cpp	009436605ac9	00a975a0	Vec8_PushBack	100.0	58
 matched/00a979f0_Anim_BindInterleavedAnimation.cpp	19cfa41cf8ea	00a979f0	Anim_BindInterleavedAnimation	100.0	131
 matched/00a986c0_Wrap_00a4d860.cpp	478532845de2	00a986c0	Wrap_00a4d860	100.0	12
@@ -16138,6 +16141,7 @@ matched/00b9fb3d_Buffer_AppendBool.cpp	14e8d618e6bf	00b9fb3d	Buffer_AppendBool	1
 matched/00b9fb5c_Stream_WriteDwordBigEndian.cpp	4a6ec48d5f0e	00b9fb5c	Stream_WriteDwordBigEndian	100.0	29
 matched/00b9fbc3_Buffer_AppendRangeBytes.cpp	3e69f0f04e03	00b9fbc3	Buffer_AppendRangeBytes	100.0	21
 matched/00b9fc0a_InitVtableObjectA.cpp	8679bd6e374d	00b9fc0a	InitVtableObjectA	100.0	36
+matched/00b9fc7a_Stream_ReadHeaderAndString.cpp	3eaa7d55e6a3	00b9fc7a	Stream_ReadHeaderAndString	100.0	170
 matched/00b9fd35_Obj_AddRefInitOnFirst.cpp	3ccc4cc932b4	00b9fd35	Obj_AddRefInitOnFirst	100.0	32
 matched/00b9fd55_Obj_ReleaseRefAndFree.cpp	488d4e798ce2	00b9fd55	Obj_ReleaseRefAndFree	100.0	48
 matched/00b9fd85_WStr_AssignAtSubobj8.cpp	0c5c98153020	00b9fd85	WStr_AssignAtSubobj8	100.0	16

@@ -1,0 +1,3 @@
+00989c10	0.0	60	0	-	CRT __alldiv, hand-written asm (lldiv.asm: rcr loop, or eax,eax), not compiled C
+00a4dd00	100.0	300	3	default	hkArrayUtil::_reduce; separate newCapacity local fixed imul operand order
+00a50140	75.9	1500	24	default (also tried no-SSE2, /Oy-, /Ox, /O1, LTCG)	hkClassMember::getAlignment; known-value peephole lea ebx,[eax-0x18] for const 1 could not be avoided
