@@ -1,0 +1,24 @@
+// STATUS: 44.4% wrong register for the bad_alloc size arg (original: mov eax,4; push eax)
+struct CPrivateMatchBase
+{
+    void vf03(void* a, int b, int c);
+};
+
+struct CPrivateMatchXboxLive
+{
+    char pad_0[0xc];
+    void* xboxBackButton;
+    void vf03(void* p2, int p3, int p4);
+};
+
+void bad_alloc_ctor_dtor(int a, int b, int c);
+
+// FUNCTION: 0042f7c0
+void CPrivateMatchXboxLive::vf03(void* p2, int p3, int p4)
+{
+    if (p2 == xboxBackButton)
+    {
+        bad_alloc_ctor_dtor(0x1e, 0, 4);
+    }
+    ((CPrivateMatchBase*)this)->vf03(p2, p3, p4);
+}

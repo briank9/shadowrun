@@ -1,0 +1,3 @@
+008b5970	100.0	91	9	-	inline helper taking Node*& refs fixed pop placement; returns call result
+00906070	100.0	36	1	-	first try; vector size() first==0?0:last-first, real size 176
+00986030	100.0	50	5	/O2 /Gy /EHsc	no /arch:SSE2 (cmov); do-while; n = len >= 0x400 ? 0x400 : len

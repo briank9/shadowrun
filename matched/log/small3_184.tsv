@@ -1,0 +1,20 @@
+009881c0	100.0	15	2	default	thiscall method, tail CloseHandle
+00a4ac90	100.0	60	1	default	Tls alloc+TlsSet/Get, cdecl alloc call
+00a4ca80	100.0	120	4	default	thiscall returns this
+00a4d8b0	100.0	120	3	default	local k=f2*2+2 read before TlsGetValue
+00a4da60	100.0	30	1	default	same as 00a4d8b0 with k*8
+00aaebd0	100.0	60	2	/O2 /Gy /EHsc	x87 float math without /arch:SSE2
+00acc180	100.0	90	4	default	cmp-on-memory loop with Child** slot
+00ae8790	100.0	90	2	/O2 /Gy /EHsc /GS-	local 0xd0 align16 object, 3 methods
+00b352d0	100.0	90	2	default	struct copy gives rep movsd
+00b7676b	28.3	150	6	default	thiscall; original keeps this+0x10 in esi, register order differs
+00b78530	100.0	200	8	/O1 /Gy	already MATCH in repo (file unchanged)
+00b7a659	45.3	150	6	/O1 /Gy	stdcall; param reload order differs
+00b7acca	50.9	300	9	default	CRITICAL_SECTION address kept in edi in original
+00b80d25	100.0	120	3	/O1 /Gy	already MATCH in repo (file unchanged)
+00b81a8c	100.0	150	3	/O1 /Oy- /Gy	ebp frame; param pushed from memory
+00b85c1a	29.6	150	3	/O1 /Gy	global old-value register order differs
+00b8d9dc	100.0	90	3	/O1 /Gy	else-if chain on local copy of f74
+00b9459a	100.0	60	2	/O1 /Gy	if (p) set else clear; tail shared
+00b9a3b7	100.0	60	2	/O1 /Oy- /Gy	ebp frame, struct temp zeroed
+00b9da3a	100.0	60	2	/O1 /Oy- /Gy	out-param local, ebp frame

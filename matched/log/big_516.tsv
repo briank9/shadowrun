@@ -1,0 +1,3 @@
+00475140	100.0	17	1	default	ScopedLock guard + thiscall float callee
+004a4910	100.0	16	2	default	inline (float)fabs(double) helper, double consts
+004c9760	100.0	22	1	default	String(const char*,char) ctor, RefBuf member (sister of 004c98c0)
