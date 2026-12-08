@@ -1,0 +1,3 @@
+0050e670	99.4	228	21	-	Array Resize(n)->Realloc(n, const int& keep); only stack slot of the count copy differs (local vs dead arg slot)
+00533a30	70.5	202	24	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL map clear + SList release; only cmp [ebx],0 vs mov/test null-test shape differs (possibly LTCG)
+0053cc90	100.0	52	5	-	inline Delete(T* p){ if(p){ p->~T(); Free(p);} } (a class op delete put push esi late)
