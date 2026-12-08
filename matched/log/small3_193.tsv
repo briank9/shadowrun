@@ -1,0 +1,20 @@
+00b80c96	100.0	74	10	/O1 /Gy	Xui GetOrComputeValue: stdcall lookup + Audio_AcquireVoiceSlot, return-var form under /O1
+00b83298	100.0	22	2	/O1 /Gy	Thiscall float-arg member SetSizeScaled on the looked-up object; /O1 /Gy frame
+00b8437b	100.0	23	4	/O1 /Gy	cmp 2/ja layout: if(p<=2) call else error const
+00b86849	100.0	10	1	/O1 /Gy	first try: out-param local, ebp frame
+00b8cc63	100.0	9	1	/O1 /Gy	thiscall struct member, bool-as-int args from field compares
+00b98cb5	52.7	33	3	/O1 /Gy /GS-	callee eax=ptr + stack value not reproduced by static helper; body otherwise matches shape
+00ba0ca7	100.0	12	1	/O1 /Gy	dllimport CS calls; global pointer used as thiscall object (ecx = global)
+00baf1af	100.0	30	2	/O1 /Gy	thiscall returns this (mov eax,esi); if(p!=0) load else 0 layout
+00bb24e1	100.0	20	1	/O1 /Gy	recursive stdcall release, dec/jne form
+00bb3dd0	100.0	15	1	/O1 /Gy	double constant as decimal literal (exact repr of 0x3fdd1758e0000000)
+00bc0b60	100.0	0	0	-	already MATCH in repo (w_memmove_s, another file)
+00bcbea0	45.5	42	4	/O1 /Gy	thiscall vcall slot4 via fn cast: orig keeps param in eax + call eax; ours call [eax+0x10]
+00bd3ad0	18.2	83	4	default	SSE2 float default stores; store/load order of the 0.2 and 1.0 constants differs
+004493c0	0.0	60	1	-	Vec::_Move-like: n=(x-x) folded shape, source not recovered; not matched
+00b992f1	100.0	25	1	/O1 /Gy	CS at this+0x10 (member array), thiscall table lookup, InterlockedIncrement dllimport
+0044ec40	100.0	0	0	-	already MATCH in repo
+00469fb0	100.0	40	1	default	WStr refcount check + wchar loop returning this
+0046a030	100.0	20	1	default	same as 00469fb0 with 0x5c->0x2f
+0048f220	100.0	30	1	default	thiscall Alloc(0x21) on the buffer object, cdecl swprintf_s varargs of 4 dwords
+00497a30	100.0	25	1	default	thiscall forwarding 6 args then 1 arg to two members

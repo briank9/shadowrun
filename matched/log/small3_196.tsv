@@ -1,0 +1,20 @@
+007d5e30	100.0	88	4	-	Map range helper, 12-byte out pair at +4
+007d5fb0	100.0	0	3	-	twin of 007d5e30, member at +0x8ec
+00756860	100.0	88	3	-	virtual slot 0xc0 + by-value Pair copy ctor, if(e!=0) return
+0082f400	100.0	12	1	-	already: WS member release + virtual dtor tail jmp to base
+00883200	58.9	52	8	-	tail call to Fail (jmp) since key stays in memory; stdcall Fail gives 50%; original keeps key in esi and calls Fail before pop esi
+00985ac0	100.0	5	1	-	vcall slot 3 bool, then two stdcall imports on failure
+00b767a0	100.0	0	0	-	already MATCH in repo
+00b76814	100.0	0	0	-	already MATCH in repo
+00b899d8	100.0	0	0	-	already MATCH in repo
+00a4cd00	100.0	36	1	-	do-while probe, mask+1 on miss
+00b3be00	96.4	36	4	/O2 /Gy	x87 float copy; out ptr loaded to ecx not eax
+00b3be40	96.4	0	2	/O2 /Gy	twin of Vec3_IsFinite, out ptr reg differs
+00b814a4	26.6	95	4	-	XUI out-param: epilogue merged differently (jmp to shared pop esi)
+00b814dc	34.4	0	9	-	stdcall XUI getter: original shares one epilogue via jmp, ours duplicates ret
+00b8153c	34.4	0	1	-	twin of 00b814dc with +0xe8
+00b88033	38.3	95	6	-	push pair node; original merges returns, ours duplicates epilogue
+00ab2da0	100.0	101	2	-	vcall via vtable slot 10 of member at +0xa0, aligned local
+00b74fb1	39.0	101	3	/O2 /Gy	sscanf into the union param slot; push ebp frame needs /Oy- but then 21.7
+00b76bfc	23.7	0	6	/O2 /Gy	x87 const float load first in original; ours loads eax/zeros in other order
+00b9e8ed	32.2	0	3	-	original pushes [esi+0x14],[esi+0x10],[esi+0x20] from memory; ours preloads registers
