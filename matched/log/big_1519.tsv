@@ -1,0 +1,3 @@
+00466160	100.0	0	3	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL vector+set members; base with vptr but no dtor (no EH state)
+00496d70	100.0	0	6	/O2 /Gy /EHsc /arch:SSE2 /MD	lazy new T(WS temp) with flag; inline Path() accessor fixed register allocation
+005464c0	17.8	0	42	/O2 /Gy /EHsc /arch:SSE2 /MD	lock guard holding tree iterator + pre-order Resolve; only diff: orig end test via edi=&g->head with head reload (4-byte shift tanks score)

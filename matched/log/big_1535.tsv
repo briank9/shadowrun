@@ -1,0 +1,3 @@
+005ec940	100.0	120	3	-	count copied to local before each loop
+00697870	100.0	150	1	-	lazy log channel + Moniker::Next into local UserIndex
+007bf330	100.0	180	2	-	virtual dtor; layout from sister ctor 007bf8b0, mid-order Resolve, inline Quad free

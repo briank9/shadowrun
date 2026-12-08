@@ -1,0 +1,3 @@
+004983a0	100.0	65	3	-	ScopedLock + chunk wait loop
+00498d10	100.0	62	4	-	real size 327 (TSV 319); Array<T> Clear + inline Dec helper
+0059cc00	100.0	54	2	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL vector<Handle> clear + mid-order Resolve; virtual dtor
