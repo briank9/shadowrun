@@ -1,0 +1,3 @@
+00b17670	100.0	180	2	/O2 /Gy	x87 switch dispatch; local ptr to d30 before compare
+00403020	100.0	60	1	default	returns this; 4x create+Init
+00414210	100.0	120	1	default	XUI CreateInstance with inline ctor (base ctor + 10 zeroed ints)

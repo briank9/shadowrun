@@ -1,0 +1,3 @@
+004405e0	100.0	150	1	default	virtual dtor throw(): XUI release calls + 3 WS members
+0047f010	100.0	60	1	default	if(--refcount==0){31 calls} return refcount
+004a9b50	100.0	240	3	/O2 /Gy /EHsc /arch:SSE2 /MD	new Node(bad_alloc op new); base field set in intermediate ctor body lands before derived vptr

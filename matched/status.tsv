@@ -23,6 +23,7 @@ matched/00402cf0_TableRef_ReleaseEntry.cpp	98a32f31fa63	00402cf0	TableRef_Releas
 matched/00402d70_Time_QueryNowToFloat.cpp	24226bb1019d	00402d70	Time_QueryNowToFloat	100.0	28
 matched/00402e00_Stub_NoOp_00402e00.cpp	ec309aca7ae9	00402e00	Stub_NoOp_00402e00	100.0	1
 matched/00402f00_Netlib_DyconetIdentifier_vf00_dup.cpp	3e6a1ce1bb85	00402f00	Netlib::DyconetIdentifier::vf00_dup	100.0	50
+matched/00403020_FasaAnim_InitChannelSet.cpp	236c8bdec1ca	00403020	FasaAnim_InitChannelSet	100.0	174
 matched/00403270_Shutdown_ResetPendingAndClearGlobal.cpp	a48fcb292e98	00403270	Shutdown_ResetPendingAndClearGlobal	100.0	16
 matched/00403300_Wrap_SoundEngine_RenderAudio.cpp	468108b04207	00403300	Wrap_SoundEngine_RenderAudio	100.0	12
 matched/00404200_Dtor_ScalarDeleting_00404200.cpp	428c2aca7d98	00404200	Dtor_ScalarDeleting_00404200	100.0	33
@@ -373,6 +374,7 @@ matched/00414080_Vignette6_ctor_dtor.cpp	30225c890a5d	00414080	Vignette6::ctor_d
 matched/00414120_CSRScoreBoardList_Destroy.cpp	d103db0657f8	00414120	CSRScoreBoardList_Destroy	100.0	33
 matched/00414150_CSRScoreBoardList_ScalarDtor.cpp	76204a63a892	00414150	CSRScoreBoardList_ScalarDtor	100.0	33
 matched/00414180_CSRSmartlinkHUD_Create.cpp	d5aef99af4e9	00414180	CSRSmartlinkHUD_Create	100.0	140
+matched/00414210_CSRPauseMenu_ctor_dtor.cpp	d6015e7fcf91	00414210	CSRPauseMenu::ctor_dtor	100.0	174
 matched/004142d0_GetShellTestState.cpp	e5deb51779cf	004142d0	GetShellTestState	12.6	126
 matched/00414350_Audio_RenderFrameCheck.cpp	0b0f3241c8ca	00414350	Audio_RenderFrameCheck	100.0	193
 matched/00414590_Sound_ResetListenerState.cpp	6dbce5ca4a20	00414590	Sound_ResetListenerState	100.0	162
@@ -1306,6 +1308,7 @@ matched/00440500_Init_ZeroFillStoreParam_00440500.cpp	5153c83fbaa7	00440500	Init
 matched/00440530_Obj_InitFourDwords.cpp	a794bf19b91f	00440530	Obj_InitFourDwords	100.0	62
 matched/00440570_Wrap_StoreParamInvokeC.cpp	e0974a204858	00440570	Wrap_StoreParamInvokeC	100.0	40
 matched/004405a0_Wrap_ResolveAndInvokeVec4.cpp	f02da2a1baf5	004405a0	Wrap_ResolveAndInvokeVec4	100.0	51
+matched/004405e0_FinalLoading_ctor_dtor.cpp	10c5c166b485	004405e0	FinalLoading::ctor_dtor	100.0	174
 matched/00440d90_FinalLoading_vf07.cpp	db3e76b385ed	00440d90	FinalLoading::vf07	100.0	355
 matched/00440f00_std_bad_alloc_ctor_dtor.cpp	f8c332695c93	00440f00	std::bad_alloc::ctor_dtor	100.0	67
 matched/00440f50_Struct_InitHeader0x14.cpp	cf74cec595bd	00440f50	Struct_InitHeader0x14	100.0	30
@@ -2057,6 +2060,7 @@ matched/0047c770_Handle_AssignNodeRef.cpp	e8fd5f817587	0047c770	Handle_AssignNod
 matched/0047c840_FasaAnim_Rig_vf00.cpp	a575a41c0420	0047c840	FasaAnim::Rig::vf00	100.0	33
 matched/0047c8e0_FasaAnim_Rig_vf02.cpp	07d9d00eca8d	0047c8e0	FasaAnim::Rig::vf02	100.0	42
 matched/0047c910_Table_LookupValueByKey.cpp	2c7b2b2d2191	0047c910	Table_LookupValueByKey	100.0	69
+matched/0047f010_Subsys_ShutdownAll.cpp	f6398f2a9c0c	0047f010	Subsys_ShutdownAll	100.0	174
 matched/0047f0f0_Engine_InitSubsystems.cpp	744f8d56dd2d	0047f0f0	Engine_InitSubsystems	100.0	30
 matched/0047f110_w_DecodePointer.cpp	f1badf0dd285	0047f110	w_DecodePointer	100.0	22
 matched/0047f280_Generic_TextLogger_vf03.cpp	87f4de23cbf4	0047f280	Generic::TextLogger::vf03	100.0	1
@@ -2624,6 +2628,7 @@ matched/004a98e0_Anim_AnimBlender_vf15.cpp	75f52f1f91f5	004a98e0	Anim::AnimBlend
 matched/004a9a60_Anim_AnimBlender1D_vf22.cpp	28fa107474ee	004a9a60	Anim::AnimBlender1D::vf22	100.0	10
 matched/004a9aa0_Anim_AnimBlender2D_vf22.cpp	37416de00fb3	004a9aa0	Anim::AnimBlender2D::vf22	100.0	17
 matched/004a9af0_Anim_AnimBlender3D_vf22.cpp	0a6158cd21a1	004a9af0	Anim::AnimBlender3D::vf22	100.0	24
+matched/004a9b50_std_bad_alloc_ctor_dtor.cpp	12040aa5bb5d	004a9b50	std::bad_alloc::ctor_dtor	100.0	174
 matched/004a9c00_Anim_BlendSlot_vf00.cpp	7e8ec5e14b76	004a9c00	Anim::BlendSlot::vf00	100.0	39
 matched/004a9c30_std_bad_alloc_ctor_dtor.cpp	1c2320629b29	004a9c30	std::bad_alloc::ctor_dtor	100.0	250
 matched/004a9e00_std_bad_alloc_ctor_dtor.cpp	69e81e3438a1	004a9e00	std::bad_alloc::ctor_dtor	100.0	137
@@ -15057,6 +15062,7 @@ matched/00af8be0_Math_ClosestPointsSegments.cpp	b98c4fcd2136	00af8be0	Math_Close
 matched/00b064b0_Math_ComputeBlendByMode.cpp	33a7c4fad9ba	00b064b0	Math_ComputeBlendByMode	9.5	1953
 matched/00b07330_Geom_ClipSegmentWithPlanes.cpp	7c1ce11984f1	00b07330	Geom_ClipSegmentWithPlanes	7.7	1707
 matched/00b117e0_FUN_00b117e0.cpp	4e5746c461a8	00b117e0	FUN_00b117e0	0.0	589
+matched/00b17670_Event_DispatchByType.cpp	6edd8cc05307	00b17670	Event_DispatchByType	100.0	173
 matched/00b19280_Vector_ReserveNext8.cpp	0bc9d71492fe	00b19280	Vector_ReserveNext8	100.0	43
 matched/00b192b0_Array_PushDword.cpp	5c4c3bfda0f9	00b192b0	Array_PushDword	100.0	49
 matched/00b19400_hkContinuousSimulation_vf08.cpp	0f030c3fbc29	00b19400	hkContinuousSimulation::vf08	100.0	3
