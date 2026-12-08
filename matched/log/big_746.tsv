@@ -1,0 +1,3 @@
+00b3a3f0	100.0	300	4	/O2 /Gy	Pool::Walk recursive clip walk; do-while, float literal (x87 fld/fstp)
+00bb2978	100.0	300	3	/O1 /Oy- /Gy	font line height; ceil(x*2.0) gives fadd st0,st
+00bb9744	100.0	400	2	/O1 /Oy- /Gy	glyph coverage RLE; param reuse start+=base fixed reg order

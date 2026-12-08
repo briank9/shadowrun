@@ -1672,6 +1672,7 @@ matched/00455ca0_Class_FreeOwnedPtr.cpp	d08dfd86079c	00455ca0	Class_FreeOwnedPtr
 matched/00455e10_std_bad_alloc_ctor_dtor.cpp	a89ab110e588	00455e10	std::bad_alloc::ctor_dtor	100.0	143
 matched/00455f00_UpperBound_Custom.cpp	dc8e9358726f	00455f00	UpperBound_Custom	100.0	87
 matched/00455f60_BinarySearch_LowerBound.cpp	6e86cee3635a	00455f60	BinarySearch_LowerBound	100.0	87
+matched/00456080_Netlib_KeyPair_ctor_dtor.cpp	b599896fbe33	00456080	Netlib::KeyPair::ctor_dtor	100.0	201
 matched/00456360_PtrList_FindPairIndex.cpp	0a0df6da9f05	00456360	PtrList_FindPairIndex	12.9	62
 matched/004563b0_Session_InitTimeouts.cpp	4adeee9e795e	004563b0	Session_InitTimeouts	100.0	170
 matched/00456b30_Resources_LoadLockGoldPictures.cpp	0fda43d99920	00456b30	Resources_LoadLockGoldPictures	100.0	193
@@ -9509,6 +9510,7 @@ matched/0072b6f0_List_PushBackCopy_0072b6f0.cpp	81dcf5458114	0072b6f0	List_PushB
 matched/0072b740_sr_srMultipassCamera_vf27.cpp	1be2c8a84b29	0072b740	sr::srMultipassCamera::vf27	100.0	57
 matched/0072bd20_Class_InitCriticalSection.cpp	70fa973db981	0072bd20	Class_InitCriticalSection	100.0	39
 matched/0072c000_Factory_CreateMultipassCamera.cpp	631da1dcd1c0	0072c000	Factory_CreateMultipassCamera	100.0	40
+matched/0072c220_Globals_ResetBlock.cpp	0f1e0d120cc7	0072c220	Globals_ResetBlock	100.0	200
 matched/0072c4c0_Stub_Empty2.cpp	a9735ebfaf64	0072c4c0	Stub_Empty2	100.0	1
 matched/0072c670_AK_SoundEngine_RenderAudio_dup.cpp	afb1c1014b50	0072c670	AK::SoundEngine::RenderAudio_dup	100.0	11
 matched/0072c6e0_Network_Shutdown.cpp	f0c78a81982c	0072c6e0	Network_Shutdown	100.0	44
@@ -9566,6 +9568,7 @@ matched/007325c0_sr_srRenderTargetManager_vf02.cpp	90cd4a739687	007325c0	sr::srR
 matched/00732670_Color_UnpackArgbFloats.cpp	0a8356875b90	00732670	Color_UnpackArgbFloats	100.0	136
 matched/007327e0_RenderTargetManager_ScalarDelete.cpp	fe402bf2a158	007327e0	?	0.0	0
 matched/00732890_sr_srRenderTargetManager_vf03.cpp	faccd61ecf51	00732890	sr::srRenderTargetManager::vf03	100.0	48
+matched/007328f0_sr_srRenderTargetManager_vf0C.cpp	e232e352a9f4	007328f0	sr::srRenderTargetManager::vf0C	100.0	200
 matched/00732e30_RenderTargetMgr_Destroy.cpp	9b37f2a3191d	00732e30	?	0.0	0
 matched/00733fe0_Obj_InitWithTag14B.cpp	8e904442afaa	00733fe0	Obj_InitWithTag14B	100.0	30
 matched/00734000_w_memset.cpp	8962a4f034eb	00734000	w_memset	100.0	19
@@ -10860,6 +10863,7 @@ matched/007d5870_std_length_error_ctor_dtor.cpp	3e47bb78b9ae	007d5870	std::lengt
 matched/007d5e30_Map_CheckRangeNonEmpty.cpp	5c757d0c5a99	007d5e30	Map_CheckRangeNonEmpty	100.0	56
 matched/007d5ec0_Net_SendIfStateChanged.cpp	cc2eb9b14b2f	007d5ec0	Net_SendIfStateChanged	94.4	142
 matched/007d5fb0_Map_CompareRangeThenCall.cpp	febbbd535efc	007d5fb0	Map_CompareRangeThenCall	100.0	56
+matched/007d6040_Tree_ForEachCallVirtual.cpp	49cc3d2bf7b6	007d6040	Tree_ForEachCallVirtual	100.0	200
 matched/007d6110_Map_ForEachCallVirtual8c.cpp	7047126d7e57	007d6110	Map_ForEachCallVirtual8c	60.1	196
 matched/007d6b90_Map_MakeRangeFromIter.cpp	be523aa641b3	007d6b90	Map_MakeRangeFromIter	100.0	53
 matched/007d6bd0_Wrap_MapFindNodeByIntKeyB.cpp	997b72583116	007d6bd0	Wrap_MapFindNodeByIntKeyB	100.0	53
@@ -12825,6 +12829,7 @@ matched/0087a930_std_bad_alloc_ctor_dtor.cpp	1c51edac2084	0087a930	std::bad_allo
 matched/0087a990_std_bad_alloc_ctor_dtor.cpp	172c746c2de1	0087a990	std::bad_alloc::ctor_dtor	100.0	75
 matched/0087a9f0_std_bad_alloc_ctor_dtor.cpp	6b3f2035e404	0087a9f0	std::bad_alloc::ctor_dtor	100.0	100
 matched/0087aa60_std_bad_alloc_ctor_dtor.cpp	dc71690bc4d8	0087aa60	std::bad_alloc::ctor_dtor	100.0	100
+matched/0087aad0_List_RemoveByHandleId.cpp	f4188c070edb	0087aad0	List_RemoveByHandleId	46.6	200
 matched/0087b500_Init_AllocBufferZeroCount.cpp	8b3dfde5349f	0087b500	Init_AllocBufferZeroCount	100.0	22
 matched/0087b520_Wrap_ClearHeadListAndFree.cpp	678761bdb3d4	0087b520	Wrap_ClearHeadListAndFree	100.0	32
 matched/0087b540_Tree_RemoveByKey.cpp	9224cf401c12	0087b540	Tree_RemoveByKey	100.0	80
@@ -13747,6 +13752,7 @@ matched/008c9360_sr_BipedGlue_vf38.cpp	f39bf0c3944a	008c9360	sr::BipedGlue::vf38
 matched/008c97c0_sr_ClimbableContact_vf00.cpp	780adf2c12b5	008c97c0	sr::ClimbableContact::vf00	100.0	34
 matched/008c9c90_sr_BipedGlue_vf32.cpp	ded93ac823e6	008c9c90	sr::BipedGlue::vf32	100.0	24
 matched/008c9dd0_Msg_FillRecordType13.cpp	a08b62e51f06	008c9dd0	Msg_FillRecordType13	100.0	72
+matched/008c9e40_PickupListener_vf00.cpp	03f36de9df51	008c9e40	PickupListener::vf00	100.0	200
 matched/008c9f10_PickupListener_vf01.cpp	b590463dd45e	008c9f10	PickupListener::vf01	100.0	169
 matched/008c9fc0_PickupListener_vf02.cpp	750bf6552d3f	008c9fc0	PickupListener::vf02	100.0	34
 matched/008ca6a0_sr_BipedGlue_vf2A.cpp	ac49985718f9	008ca6a0	sr::BipedGlue::vf2A	100.0	143
@@ -16083,6 +16089,7 @@ matched/00b28b60_w_LeaveCriticalSection.cpp	9602cbac835c	00b28b60	w_LeaveCritica
 matched/00b28e50_Geom_ComputeOrientedNormal.cpp	f487df85471a	00b28e50	Geom_ComputeOrientedNormal	100.0	177
 matched/00b2a050_Thunk_FreeBlockChecked_00b2a050.cpp	0a075185d5c0	00b2a050	Thunk_FreeBlockChecked_00b2a050	100.0	58
 matched/00b2a8e0_Vec4_Subtract.cpp	50cd63732c1a	00b2a8e0	Vec4_Subtract	10.9	38
+matched/00b2fe00_Graph_AppendEdgeRecords.cpp	cd5afeeff625	00b2fe00	Graph_AppendEdgeRecords	100.0	200
 matched/00b32d40_Vec_AllocNext16Entry.cpp	95d34733f0b1	00b32d40	Vec_AllocNext16Entry	100.0	45
 matched/00b32d70_Vec_PushBackPair.cpp	51e960910406	00b32d70	Vec_PushBackPair	100.0	58
 matched/00b32df0_Obj_ReleaseMemory.cpp	05d11cb589a5	00b32df0	Obj_ReleaseMemory	100.0	58
@@ -16106,6 +16113,7 @@ matched/00b399e0_hkToiResourceMgr_vf03.cpp	f893ac5b6a9e	00b399e0	hkToiResourceMg
 matched/00b399f0_hkToiResourceMgr_vf04.cpp	01bb72c89d30	00b399f0	hkToiResourceMgr::vf04	100.0	6
 matched/00b39a00_hkToiResourceMgr_vf00.cpp	4bae973bdb1f	00b39a00	hkToiResourceMgr::vf00	100.0	49
 matched/00b39a40_hkDefaultToiResourceMgr_vf00.cpp	f806ee5a3e11	00b39a40	hkDefaultToiResourceMgr::vf00	100.0	49
+matched/00b3a3f0_FUN_00b3a3f0.cpp	d1e0207921c6	00b3a3f0	FUN_00b3a3f0	100.0	200
 matched/00b3a4c0_Ring_TakeFromBuffer.cpp	8fbbef7d11a6	00b3a4c0	Ring_TakeFromBuffer	100.0	130
 matched/00b3b1d0_Clip_PlaneTestRange.cpp	a619d091706b	00b3b1d0	Clip_PlaneTestRange	100.0	177
 matched/00b3be00_Vec3_IsFinite.cpp	eac051dd2e53	00b3be00	Vec3_IsFinite	96.4	56
@@ -17694,6 +17702,7 @@ matched/00bb220c_Obj_CopyBlock64.cpp	16d0ff98bf31	00bb220c	Obj_CopyBlock64	100.0
 matched/00bb223e_Obj_CopyHeaderBlock64.cpp	e7f76aaf70ee	00bb223e	Obj_CopyHeaderBlock64	100.0	53
 matched/00bb24e1_Obj_ReleaseRefcounted.cpp	f34fe114a15d	00bb24e1	Obj_ReleaseRefcounted	100.0	55
 matched/00bb293b_Image_GetScaleRatio.cpp	6bf1d78190c6	00bb293b	Image_GetScaleRatio	100.0	61
+matched/00bb2978_Layout_ComputeNormalizedFloat.cpp	62a03cc4060c	00bb2978	Layout_ComputeNormalizedFloat	100.0	200
 matched/00bb2d43_Table_LookupBoolResult.cpp	99ec183aa818	00bb2d43	Table_LookupBoolResult	100.0	59
 matched/00bb2f1b_Class_AddRefReturn0.cpp	27327f173609	00bb2f1b	Class_AddRefReturn0	100.0	12
 matched/00bb2f67_Copy_ReverseQuad.cpp	1f57a959738b	00bb2f67	Copy_ReverseQuad	100.0	43
@@ -17789,6 +17798,7 @@ matched/00bb945d_Inflate_ReadDynamicLengths.cpp	ec6ca8c6b6f9	00bb945d	Inflate_Re
 matched/00bb94d6_Inflate_BuildDynamicTrees.cpp	01ff7fbffa34	00bb94d6	Inflate_BuildDynamicTrees	100.0	277
 matched/00bb9618_Ring_CopyOutWithWrap.cpp	ab564f9ab022	00bb9618	Ring_CopyOutWithWrap	100.0	232
 matched/00bb9700_Stub_NoOp_bb9700.cpp	9a18396b4380	00bb9700	Stub_NoOp_bb9700	100.0	3
+matched/00bb9744_Compress_EmitRunLength.cpp	5ee9abca912d	00bb9744	Compress_EmitRunLength	100.0	200
 matched/00bb980c_Compress_InitEmitter.cpp	15b93f61060b	00bb980c	Compress_InitEmitter	100.0	47
 matched/00bb983c_Obj_ClearFourTableArrays.cpp	2cfa6afaa958	00bb983c	Obj_ClearFourTableArrays	100.0	94
 matched/00bb989a_Heap_SiftDownByKey.cpp	8bd5cd799191	00bb989a	Heap_SiftDownByKey	100.0	178
