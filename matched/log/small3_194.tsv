@@ -1,0 +1,20 @@
+004a2070	100.0	6	1	default	virtual slot 12 loop over items (thiscall, 3 args)
+004a4550	100.0	16	2	/Od /Gy /EHsc /arch:SSE2	/Od needed: this kept in a stack slot, no tail call
+004ecbd0	48.2	63	6	default	unlink: original copies nx via edx before the store; 5 store-order/type variants tried, no gain
+004f2450	100.0	23	2	default	aligned local ParamTmp (align 16) ctor from arg3, helper call with arg4
+00505d70	100.0	19	1	default	thiscall base Sub(a) with float local spilled across it, returns this
+00506270	100.0	0	0	default	already matched by an earlier file (STATUS: MATCH), skipped
+005284d0	100.0	0	0	default	already matched by an earlier file (STATUS: MATCH), skipped
+005ca3a0	100.0	0	0	default	already matched by an earlier file (STATUS: MATCH), skipped
+00515fe0	100.0	13	1	default	three thiscall calls on subobjects with the same pointer arg, then flag and
+0052eb90	42.9	50	7	default	thiscall, stdcall Serialize_WriteSizeWord(stream,blob); this/stream register swap unsolved; global cmp byte via volatile gives mov cl
+00535890	100.0	17	1	default	stdcall fn-ptr call through vtable slot 24, this passed as arg 1, 0 as last arg
+00545ae0	100.0	12	1	default	global table of ptrs, virtual slot 51 call on global object with (idx, value)
+005557e0	100.0	8	1	default	loop over item array, two thiscall calls per item with this
+0058a420	100.0	27	3	default	virtual dtor: vptr, inline WS release (InterlockedDecrement dllimport), tail jmp to base dtor; symbol on FUNCTION line
+005a36f0	100.0	9	1	default	stdcall bool query, tail jump to member Scene_UpdateTreeNodes
+005aa350	100.0	11	1	default	same virtual dtor shape as 0058a420 (WS at +0x58, tail jmp to base dtor)
+005b8010	100.0	8	1	default	same virtual dtor shape (WS at +0x1c)
+005f2a10	100.0	38	4	default	if(first!=last) do-while; element copy = operator= call then float field copy at +0x24; plain return result at end
+005f2a90	100.0	10	1	default	backward twin of 005f2a10: same do-while shape with pre-decrement of both pointers
+0060a070	100.0	38	4	default	float struct copy via fld/fstp; zero store scheduled between the fld and fstp of f6 (order: f6 = p2->f5 before f7 = 0)
