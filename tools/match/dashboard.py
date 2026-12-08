@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""dashboard.py - write docs/PROGRESS.md (+ docs/history.svg) from matched/status.tsv, for following progress on GitHub.
+"""dashboard.py - write docs/PROGRESS.md (+ docs/history.svg, docs/sizes.svg) from matched/status.tsv, for following progress on GitHub.
 
 Called at the end of progress.py; can also be run alone: python3 -I tools/match/dashboard.py
 Sections: totals, progress over time (docs/history.tsv, one row per run), by function size, by game area (name
 prefix), who is working on what (matched/claims.tsv), recent matches.
 """
-import csv, datetime as dt, os, re, subprocess, sys
+import csv, datetime as dt, math, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from compare import ROOT                    # noqa: E402
-from progress import in_scope, is_thunk     # noqa: E402
+from progress import in_scope, is_thunk, C, card_defs, card_style, card_header, neon_bar   # noqa: E402
 
 DOCS = os.path.join(ROOT, 'docs')
 HIST = os.path.join(DOCS, 'history.tsv')
@@ -28,28 +28,88 @@ def bar(pct, width=20):
     return '█' * f + '░' * (width - f)
 
 def history_svg(rows, path):
-    W, H, L, B = 640, 220, 48, 30
+    """dark neon area chart of functions matched (% of game code) over time, labelled axes"""
+    W, H, L, R, T, B = 880, 340, 66, 30, 84, 56
     if len(rows) < 2:
         rows = rows * 2
     t0 = rows[0][0]; t1 = rows[-1][0]
     span = max((t1 - t0).total_seconds(), 1)
-    ymax = max(max(r[1] for r in rows) * 1.15, 10)
-    def x(t): return L + (W - L - 12) * (t - t0).total_seconds() / span
-    def y(v): return H - B - (H - B - 14) * v / ymax
-    pts = ' '.join(f'{x(t):.1f},{y(v):.1f}' for t, v, _ in rows)
-    grid = ''
-    for i in range(5):
-        v = ymax * i / 4
-        grid += (f'<line x1="{L}" x2="{W-12}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="#e5e7eb"/>'
-                 f'<text x="{L-6}" y="{y(v)+4:.1f}" text-anchor="end" class="t">{v:.0f}%</text>')
-    lab = (f'<text x="{L}" y="{H-8}" class="t">{t0:%b %d %H:%M}</text>'
-           f'<text x="{W-12}" y="{H-8}" class="t" text-anchor="end">{t1:%b %d %H:%M}</text>')
-    open(path, 'w').write(
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
-        '<style>.t{font:11px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#57606a}</style>'
-        f'<rect width="100%" height="100%" rx="8" fill="#fff"/>{grid}'
-        f'<polyline points="{pts}" fill="none" stroke="#2da44e" stroke-width="2.5" stroke-linejoin="round"/>'
-        f'<text x="{L}" y="12" class="t">functions matched (% of game code)</text>{lab}</svg>\n')
+    top = max(r[1] for r in rows)
+    ys = next(s for s in (2, 5, 10, 20, 25) if math.ceil(max(top, 1) * 1.12 / s) <= 6)
+    ymax = min(100, ys * math.ceil(max(top, 1) * 1.12 / ys))
+    def x(t): return L + (W - L - R) * (t - t0).total_seconds() / span
+    def y(v): return H - B - (H - B - T) * v / ymax
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
+         f'aria-label="Functions matched over time, now {rows[-1][1]:.2f}%">', card_style(H), card_defs(W, H),
+         card_header(W, 'PROGRESS OVER TIME', f'FUNCTIONS MATCHED  ·  % OF GAME CODE  ·  {len(rows)} RUNS')]
+    # y axis: gridlines every ymax/5
+    for i in range(int(round(ymax / ys)) + 1):
+        v = min(ys * i, 100); yy = y(v)
+        o.append(f'<line x1="{L}" x2="{W - R}" y1="{yy:.1f}" y2="{yy:.1f}" stroke="{C["line"]}" '
+                 f'stroke-dasharray="{"none" if i == 0 else "3 5"}"/>'
+                 f'<text x="{L - 10}" y="{yy + 4:.1f}" class="dim" font-size="11" text-anchor="end">{v:.0f}%</text>')
+    # x axis: a "nice" tick step, at most ~7 ticks
+    hours = span / 3600
+    st = next((s for s in (1, 2, 3, 6, 12, 24, 48, 72, 168, 336, 720) if hours / s <= 7), 720)
+    tk = t0.replace(minute=0, second=0)
+    if st >= 24:
+        tk = tk.replace(hour=0)
+    else:
+        tk = tk.replace(hour=tk.hour - tk.hour % st)
+    while tk < t0:
+        tk += dt.timedelta(hours=st)
+    last_day = None
+    while tk <= t1:
+        xx = x(tk)
+        o.append(f'<line x1="{xx:.1f}" x2="{xx:.1f}" y1="{H - B}" y2="{H - B + 5}" stroke="{C["dim"]}"/>')
+        if st < 24:
+            o.append(f'<text x="{xx:.1f}" y="{H - B + 19}" class="dim" font-size="11" text-anchor="middle">{tk:%H:%M}</text>')
+        if tk.date() != last_day or st >= 24:
+            o.append(f'<text x="{xx:.1f}" y="{H - B + (33 if st < 24 else 19)}" class="txt" font-size="11" '
+                     f'text-anchor="middle" opacity=".8">{tk:%b %d}</text>')
+            last_day = tk.date()
+        tk += dt.timedelta(hours=st)
+    pts = [(x(t), y(v)) for t, v, _ in rows]
+    line = ' '.join(f'{a:.1f},{b:.1f}' for a, b in pts)
+    o.append('<linearGradient id="area" x1="0" y1="0" x2="0" y2="1">'
+             f'<stop offset="0" stop-color="{C["cyan"]}" stop-opacity=".5"/><stop offset=".7" stop-color="{C["violet"]}" stop-opacity=".12"/>'
+             f'<stop offset="1" stop-color="{C["violet"]}" stop-opacity="0"/></linearGradient>'
+             '<linearGradient id="stroke" x1="0" x2="1"><stop offset="0" stop-color="#8b3dff"/>'
+             f'<stop offset=".5" stop-color="{C["blue"]}"/><stop offset="1" stop-color="{C["cyan"]}"/></linearGradient>'
+             f'<polygon points="{pts[0][0]:.1f},{H - B} {line} {pts[-1][0]:.1f},{H - B}" fill="url(#area)"/>'
+             f'<polyline points="{line}" fill="none" stroke="url(#stroke)" stroke-width="2.5" stroke-linejoin="round" filter="url(#glow)"/>')
+    ex, ey = pts[-1]
+    t, v, n = rows[-1]
+    o.append(f'<line x1="{ex:.1f}" x2="{ex:.1f}" y1="{ey:.1f}" y2="{H - B}" stroke="{C["cyan"]}" stroke-dasharray="2 3" opacity=".6"/>'
+             f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="4.5" fill="{C["cyan"]}"/>'
+             f'<circle class="pulse" cx="{ex:.1f}" cy="{ey:.1f}" r="4.5" fill="{C["cyan"]}"/>'
+             f'<text x="{ex - 16:.1f}" y="{ey - 14:.1f}" text-anchor="end" font-size="22" font-weight="800" fill="{C["cyan"]}" '
+             f'filter="url(#glow)">{v:.2f}%</text>'
+             f'<text x="{ex - 16:.1f}" y="{ey + 4:.1f}" text-anchor="end" class="dim" font-size="11">{n:,} functions</text>')
+    o.append('</svg>\n')
+    open(path, 'w').write(''.join(o))
+
+def sizes_svg(stats, path):
+    """neon bar per function-size bucket: stats = [(label, done, total)]"""
+    W, rh = 880, 38
+    H = 84 + rh * len(stats) + 30
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
+         'aria-label="Functions matched by function size">', card_style(H), card_defs(W, H),
+         card_header(W, 'MATCHED BY FUNCTION SIZE', 'BYTES PER FUNCTION  ·  DONE / TOTAL')]
+    bx, bw = 170, 500
+    for i, (lab, d, t) in enumerate(stats):
+        yy = 84 + i * rh
+        pct = 100 * d / t if t else 0
+        grad = 'gf' if i < (len(stats) + 1) // 2 else 'gb'
+        col = C['cyan'] if grad == 'gf' else C['pink']
+        o.append(f'<text x="30" y="{yy + 14}" class="txt" font-size="14" font-weight="700">{lab}'
+                 f'<tspan class="dim" font-size="11" font-weight="400"> B</tspan></text>'
+                 + neon_bar(bx, yy + 3, bw, 14, pct, grad, shine=False) +
+                 f'<text x="{bx + bw + 20}" y="{yy + 15}" font-size="16" font-weight="800" fill="{col}">{pct:.1f}%</text>'
+                 f'<text x="{W - 30}" y="{yy + 15}" class="dim" font-size="11" text-anchor="end">{d:,} / {t:,}</text>')
+    o.append(f'<text x="30" y="{H - 22}" class="dim" font-size="10" letter-spacing=".5"><tspan fill="{C["cyan"]}">$</tspan> '
+             'bar = share of the functions in each size bucket that match 100%.</text></svg>\n')
+    open(path, 'w').write(''.join(o))
 
 def main():
     funcs = list(csv.DictReader(open(os.path.join(ROOT, 'src/Shadowrun_exe_functions.tsv')), delimiter='\t'))
@@ -98,13 +158,16 @@ def main():
         out.append(f'Recent pace: **{rate:,.0f} functions/hour** '
                    f'(at this pace the remaining {tf - nf:,} would take ~{(tf - nf) / rate / 24:,.0f} days).\n')
 
-    out += ['## By function size\n', '| size (bytes) | done | total | |', '|---|---:|---:|---|']
+    out += ['## By function size\n', '![by function size](sizes.svg)\n', '| size (bytes) | done | total | |', '|---|---:|---:|---|']
+    sizes = []
     for lo, hi in EDGES:
         t = [a for a, (s, _) in scope.items() if lo <= s < hi]
         d = sum(a in done for a in t)
         lab = f'{lo}-{hi - 1}' if hi < 10**9 else f'{lo}+'
+        sizes.append((lab, d, len(t)))
         out.append(f'| {lab} | {d:,} | {len(t):,} | `{bar(100 * d / len(t) if t else 0, 15)}` '
                    f'{100 * d / len(t) if t else 0:.1f}% |')
+    sizes_svg(sizes, os.path.join(DOCS, 'sizes.svg'))
 
     by = {}
     for a, (s, n) in scope.items():

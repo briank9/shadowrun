@@ -1,6 +1,6 @@
 # Matching progress
 
-_Updated 2026-12-07 23:44 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-07 23:51 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
@@ -15,6 +15,8 @@ _Updated 2026-12-07 23:44 by `tools/match/progress.py`. Every number here is re-
 Recent pace: **101 functions/hour** (at this pace the remaining 10,367 would take ~4 days).
 
 ## By function size
+
+![by function size](sizes.svg)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
@@ -59,25 +61,25 @@ Recent pace: **101 functions/hour** (at this pace the remaining 10,367 would tak
 
 | who | claimed batches |
 |---|---|
-| Bryman360 | 51: big_506, big_507, big_508, big_511, big_516, big_517, big_518, big_521, big_526, big_527, big_530, big_533 ... |
-| briank9 | 787: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
+| Bryman360 | 58: big_506, big_507, big_508, big_511, big_516, big_517, big_518, big_521, big_526, big_527, big_530, big_533 ... |
+| briank9 | 804: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
-| [00545690](../matched/00545690_Adept_SectorMap_vf12.cpp) | `Adept::SectorMap::vf12` | 188 |
+| [00ac2400](../matched/00ac2400_Phys_ResetLimitsAndPropagate.cpp) | `Phys_ResetLimitsAndPropagate` | 186 |
+| [00a96d20](../matched/00a96d20_Audio_CopyControlDataGains.cpp) | `Audio_CopyControlDataGains` | 186 |
+| [00924ab0](../matched/00924ab0_Hitbox_FindContainingRect.cpp) | `Hitbox_FindContainingRect` | 186 |
+| [008d1370](../matched/008d1370_Obj_LoadFieldsFromRecord.cpp) | `Obj_LoadFieldsFromRecord` | 186 |
+| [008a1290](../matched/008a1290_Heap_SiftDownPairs.cpp) | `Heap_SiftDownPairs` | 186 |
+| [007bf1f0](../matched/007bf1f0_sr_srSectorMap_vf1D.cpp) | `sr::srSectorMap::vf1D` | 188 |
+| [007446d0](../matched/007446d0_Save_CollectNamedEntries.cpp) | `Save_CollectNamedEntries` | 188 |
+| [0073f6f0](../matched/0073f6f0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 189 |
+| [0070e4e0](../matched/0070e4e0_Logger_SetupChannel.cpp) | `Logger_SetupChannel` | 189 |
+| [006b9480](../matched/006b9480_PixelStorm_Tracer_ctor_dtor.cpp) | `PixelStorm::Tracer::ctor_dtor` | 189 |
+| [006a0be0](../matched/006a0be0_Netlib_CreateSessionState.cpp) | `Netlib_CreateSessionState` | 189 |
+| [0067d030](../matched/0067d030_Netlib_UserIdentifier_ctor_dtor.cpp) | `Netlib::UserIdentifier::ctor_dtor` | 188 |
 | [00646c20](../matched/00646c20_CreateNetworkAddress.cpp) | `CreateNetworkAddress` | 189 |
-| [00ba7ea3](../matched/00ba7ea3_HashTable_RemoveNode.cpp) | `HashTable_RemoveNode` | 56 |
-| [00ba3887](../matched/00ba3887_Render_SetStateFromFlags.cpp) | `Render_SetStateFromFlags` | 56 |
-| [00b9df66](../matched/00b9df66_Str_ApplyNormalizedName.cpp) | `Str_ApplyNormalizedName` | 187 |
-| [00b8c991](../matched/00b8c991_Layout_ComputeVisibleIndex.cpp) | `Layout_ComputeVisibleIndex` | 184 |
-| [00b773af](../matched/00b773af_Obj_ReleaseFiveMembers.cpp) | `Obj_ReleaseFiveMembers` | 55 |
-| [00b71e40](../matched/00b71e40_Thunk_CallB3ebd0AndB71ca0.cpp) | `Thunk_CallB3ebd0AndB71ca0` | 55 |
-| [00b55170](../matched/00b55170_Array_ScaleByCount.cpp) | `Array_ScaleByCount` | 187 |
-| [00af07e0](../matched/00af07e0_Copy_8Dwords.cpp) | `Copy_8Dwords` | 55 |
-| [00ad91b0](../matched/00ad91b0_Xform_ComputeOffset.cpp) | `Xform_ComputeOffset` | 187 |
-| [00ad14f0](../matched/00ad14f0_Vec_AppendPointerAndLink.cpp) | `Vec_AppendPointerAndLink` | 55 |
-| [00a8db10](../matched/00a8db10_Havok_RegisterFlipAgentsC.cpp) | `Havok_RegisterFlipAgentsC` | 187 |
-| [00a8aac0](../matched/00a8aac0_Havok_RegisterFlipAgentsB.cpp) | `Havok_RegisterFlipAgentsB` | 187 |
-| [00a47960](../matched/00a47960_Class_FreeFourTlsBuffers.cpp) | `Class_FreeFourTlsBuffers` | 187 |
+| [0060be10](../matched/0060be10_Math_SqrtScaledByTable.cpp) | `Math_SqrtScaledByTable` | 188 |
+| [005f8db0](../matched/005f8db0_Transform_InitIdentity.cpp) | `Transform_InitIdentity` | 188 |

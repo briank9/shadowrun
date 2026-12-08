@@ -1,13 +1,64 @@
-# Shadowrun (2007 PC) decompilation
+<h1 align="center">Shadowrun (2007 PC) decompilation</h1>
+
+<p align="center"><i>Rebuilding the 2007 PC game as C++ that Visual Studio 2005 compiles back into the <b>exact same bytes</b>, one function at a time.</i></p>
 
 <!-- PROGRESS:START -->
-## Matching progress
+<p align="center"><a href="docs/PROGRESS.md"><img src="docs/progress.svg" width="880" alt="60.00% of functions and 21.28% of code bytes matched"></a></p>
 
-![progress](docs/progress.svg)
+<p align="center"><img alt="functions: 60.00%" src="https://img.shields.io/badge/functions-60.00%25-00e5ff?style=for-the-badge&labelColor=0d1328"> <img alt="code bytes: 21.28%" src="https://img.shields.io/badge/code%20bytes-21.28%25-ff2bd6?style=for-the-badge&labelColor=0d1328"> <img alt="near: 108 at 90-99.9%" src="https://img.shields.io/badge/near-108%20at%2090--99.9%25-ffb02e?style=for-the-badge&labelColor=0d1328"> <img alt="compiler: VS2005 cl.exe" src="https://img.shields.io/badge/compiler-VS2005%20cl.exe-3d7bff?style=for-the-badge&labelColor=0d1328"> <img alt="match: 100% or nothing" src="https://img.shields.io/badge/match-100%25%20or%20nothing-b6ff3b?style=for-the-badge&labelColor=0d1328"></p>
 
-`████░░░░░░░░░░░░░░░░` **21.28%** of game code bytes (15,552 / 25,919 functions = 60.00%) byte-identical with VS2005. 108 more within 90-99.9%.  
-Game code = all functions except the Havok and Wwise libraries and compiler-generated exception funclets. Updated by `python3 -I tools/match/progress.py`. **[Full dashboard](docs/PROGRESS.md)** (history, areas, who is working on what).
+<p align="center"><code>████░░░░░░░░░░░░░░░░</code> <b>21.28%</b> of game code bytes (15,552 / 25,919 functions = 60.00%) byte-identical with VS2005. 108 more within 90-99.9%.<br>
+<sub>Game code = all functions except the Havok and Wwise libraries and compiler-generated exception funclets. Updated by <code>python3 -I tools/match/progress.py</code> on every commit.</sub></p>
 <!-- PROGRESS:END -->
 
-**Want to help with your own Claude agent?** See [CONTRIBUTING.md](CONTRIBUTING.md): claim work with `tools/match/claim.py`, no two people ever get the same batch.
+<p align="center">
+  <a href="docs/PROGRESS.md"><b>Live dashboard</b></a> &nbsp;·&nbsp;
+  <a href="CONTRIBUTING.md"><b>Contribute with your Claude agent</b></a> &nbsp;·&nbsp;
+  <a href="#how-it-works"><b>How it works</b></a> &nbsp;·&nbsp;
+  <a href="NOTES.md"><b>Notes</b></a>
+</p>
 
+---
+
+## How it works
+
+```text
+  your own Shadowrun.exe ──► Ghidra: names, types, call graph
+                                   │
+                                   ▼
+  agent writes C++ for one function ──► cl.exe 14.00 (VS2005, in a Windows VM)
+                                   │
+                                   ▼
+  check.py: compile, then compare every byte with the original ──► 100%?  MATCH  ✓
+```
+
+- **Original compiler.** Each function is compiled with the real Visual Studio 2005 `cl.exe`, running in a Windows VM
+  (or natively on Windows), with the game's flags (mostly `/O2 /Gy`; some code needs `/O1`, `/EHsc` or `/arch:SSE2`).
+- **Byte for byte.** `tools/match/check.py` compares the object code with the same function in *your own* copy of
+  `Shadowrun.exe`, masking only relocations. **Only a 100% match counts**; 99.9% is still "near".
+- **Real decompilation.** No inline assembly and no `__declspec(naked)`: a file that uses them scores 0.
+- **Game code only.** The Havok and Wwise middleware, compiler-generated exception funclets and linker thunks are out
+  of scope. Everything else is in the totals above.
+- **Always re-verified.** Every commit runs `tools/match/progress.py`, which recompiles the changed files and
+  regenerates the numbers and the charts on this page. Nothing here is typed by hand.
+
+## Progress over time
+
+<p align="center"><img src="docs/history.svg" width="880" alt="Functions matched over time"></p>
+<p align="center"><img src="docs/sizes.svg" width="880" alt="Functions matched by function size"></p>
+
+More in the **[full dashboard](docs/PROGRESS.md)**: progress by game area, who is working on what, latest matches.
+
+## Help out with your Claude agent
+
+> [!TIP]
+> **Got Claude Code and your own copy of the game? Your agent can do the work.** Open
+> [CONTRIBUTING.md](CONTRIBUTING.md), paste *Prompt A* into Claude Code and it sets everything up, claims a batch with
+> `tools/match/claim.py` (no two people ever get the same batch) and starts matching functions. You only click "allow"
+> now and then. No reverse-engineering experience needed.
+
+## Legal
+
+A fan preservation and research project, not affiliated with or endorsed by the game's publishers or rights holders.
+This repository contains **no game files**: no executables, no assets. To build or verify anything you need your own
+legally obtained copy of Shadowrun (2007, PC).
