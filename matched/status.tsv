@@ -1617,6 +1617,7 @@ matched/00455ca0_Class_FreeOwnedPtr.cpp	d08dfd86079c	00455ca0	Class_FreeOwnedPtr
 matched/00455e10_std_bad_alloc_ctor_dtor.cpp	a89ab110e588	00455e10	std::bad_alloc::ctor_dtor	100.0	143
 matched/00455f00_UpperBound_Custom.cpp	dc8e9358726f	00455f00	UpperBound_Custom	100.0	87
 matched/00455f60_BinarySearch_LowerBound.cpp	6e86cee3635a	00455f60	BinarySearch_LowerBound	100.0	87
+matched/004563b0_Session_InitTimeouts.cpp	4adeee9e795e	004563b0	Session_InitTimeouts	100.0	170
 matched/00456b30_Resources_LoadLockGoldPictures.cpp	9c57eb592ee4	00456b30	Resources_LoadLockGoldPictures	91.2	193
 matched/00456c00_WStr_AppendRangeToBuilder.cpp	25c6fe3e916d	00456c00	WStr_AppendRangeToBuilder	100.0	169
 matched/00456d60_Thunk_TreeIteratorDecrement.cpp	2678aded94cf	00456d60	Thunk_TreeIteratorDecrement	100.0	12
@@ -1940,6 +1941,7 @@ matched/00470d70_Obj_DestroyAfterCleanup.cpp	827d32d6be5d	00470d70	Obj_DestroyAf
 matched/00470e20_Class_DeletingDestructor.cpp	e1a332469c98	00470e20	Class_DeletingDestructor	100.0	33
 matched/00470e50_List_InitSentinel.cpp	57d2b39a6443	00470e50	List_InitSentinel	100.0	47
 matched/00470ec0_List_InitSentinel.cpp	deb1e926525e	00470ec0	List_InitSentinel	100.0	47
+matched/00470f30_std_bad_alloc_ctor_dtor.cpp	dc7c3fab09bb	00470f30	std::bad_alloc::ctor_dtor	100.0	170
 matched/00471030_Container_FrontOrThrow.cpp	f9656c625f3f	00471030	Container_FrontOrThrow	100.0	146
 matched/00471190_Util_RoundUpPacked5.cpp	0b2c2f0404ee	00471190	Util_RoundUpPacked5	100.0	136
 matched/00471310_Math_GetIdentityQuaternion.cpp	1b44d3cd4df6	00471310	Math_GetIdentityQuaternion	100.0	73
@@ -2143,6 +2145,7 @@ matched/00484c40_IO_Stream_vf03.cpp	9c9eaca7e757	00484c40	IO::Stream::vf03	21.7	
 matched/00484c60_IO_Stream_vf04.cpp	75fc51344764	00484c60	IO::Stream::vf04	100.0	19
 matched/00484c80_IO_Stream_vf05.cpp	9b313cbf96e8	00484c80	IO::Stream::vf05	100.0	23
 matched/00484ca0_IO_Stream_vf00.cpp	0a2996fb85d9	00484ca0	IO::Stream::vf00	100.0	34
+matched/00484d10_std_bad_alloc_ctor_dtor.cpp	315daa0a1095	00484d10	std::bad_alloc::ctor_dtor	100.0	170
 matched/00484df0_Dtor_MaybeFree.cpp	d31e43be3682	00484df0	Dtor_MaybeFree	100.0	33
 matched/00484e20_std_bad_alloc_ctor_dtor.cpp	805bc44ebcbe	00484e20	std::bad_alloc::ctor_dtor	100.0	146
 matched/00484ec0_Queue_AppendBytesAtOffset.cpp	3865f7ef697d	00484ec0	Queue_AppendBytesAtOffset	100.0	132
@@ -2306,6 +2309,7 @@ matched/004937b0_Obj_DeleteField8.cpp	ceb8b0fdc5c7	004937b0	Obj_DeleteField8	100
 matched/00493b40_Obj_DestroyStringArray.cpp	0556eec0515e	00493b40	Obj_DestroyStringArray	100.0	126
 matched/004940f0_Class_SetRefStringAtIndex.cpp	ea7f4dff3a00	004940f0	Class_SetRefStringAtIndex	100.0	111
 matched/00494160_Obj_InitWithSentinel.cpp	fa2241c7300d	00494160	Obj_InitWithSentinel	100.0	41
+matched/00494800_Obj_ReleaseStringMembers.cpp	99daf88b0c86	00494800	Obj_ReleaseStringMembers	100.0	170
 matched/00494e70_Str_ParseLongFromField.cpp	6188013754dc	00494e70	Str_ParseLongFromField	100.0	146
 matched/00494fe0_Str_ParseUnsignedLong.cpp	88addfe52d83	00494fe0	Str_ParseUnsignedLong	100.0	146
 matched/00495150_Str_ToInt64Member.cpp	3c7b2382b3d4	00495150	Str_ToInt64Member	100.0	146
@@ -2514,6 +2518,7 @@ matched/004a2f90_Wrap_VCall1C_Arg1B.cpp	ee954aeb578d	004a2f90	Wrap_VCall1C_Arg1B
 matched/004a2fb0_std_bad_alloc_ctor_dtor.cpp	9ce57888bb16	004a2fb0	std::bad_alloc::ctor_dtor	100.0	250
 matched/004a3260_std_bad_alloc_ctor_dtor.cpp	5dcc9f808d13	004a3260	std::bad_alloc::ctor_dtor	100.0	250
 matched/004a34d0_Anim_AnimMultiHolder_vf00.cpp	dfb46b8d9ec2	004a34d0	Anim::AnimMultiHolder::vf00	100.0	33
+matched/004a3500_Anim_AnimMultiHolder_vf01.cpp	55a0672019e4	004a3500	Anim::AnimMultiHolder::vf01	100.0	170
 matched/004a35b0_Anim_AnimMultiHolder_vf02.cpp	bddcf9ee369a	004a35b0	Anim::AnimMultiHolder::vf02	100.0	112
 matched/004a36b0_std_bad_alloc_ctor_dtor.cpp	f434f3d198ca	004a36b0	std::bad_alloc::ctor_dtor	100.0	250
 matched/004a37b0_Wrap_VirtualCall0x18.cpp	3557e32c7ef9	004a37b0	Wrap_VirtualCall0x18	100.0	19
@@ -2742,6 +2747,7 @@ matched/004b3c20_std_bad_alloc_ctor_dtor.cpp	0590ecd62c91	004b3c20	std::bad_allo
 matched/004b3d20_std_bad_alloc_ctor_dtor.cpp	e3d60545868c	004b3d20	std::bad_alloc::ctor_dtor	100.0	250
 matched/004b3e20_Singleton_Release.cpp	8c2969a2fd49	004b3e20	Singleton_Release	100.0	29
 matched/004b3e80_Anim_DampenedAnimHolder_vf0B.cpp	d88720570438	004b3e80	Anim::DampenedAnimHolder::vf0B	100.0	35
+matched/004b3eb0_std_bad_alloc_ctor_dtor.cpp	91910cc9d574	004b3eb0	std::bad_alloc::ctor_dtor	100.0	170
 matched/004b3f60_Anim_DampenedAnimHolder_vf10.cpp	c00a32676005	004b3f60	Anim::DampenedAnimHolder::vf10	100.0	145
 matched/004b4000_std_bad_alloc_ctor_dtor.cpp	085dd5fd0bc8	004b4000	std::bad_alloc::ctor_dtor	100.0	250
 matched/004b4120_Anim_DampenedAnimHolder_vf01.cpp	2f749e90933f	004b4120	Anim::DampenedAnimHolder::vf01	100.0	73

@@ -4,15 +4,15 @@ _Updated 2026-12-07 22:23 by `tools/match/progress.py`. Every number here is re-
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 14,960 | 25,919 | `████████████░░░░░░░░` 57.72% |
-| **Code bytes** | 1,128,610 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 19.84% |
+| **Functions** | 14,966 | 25,919 | `████████████░░░░░░░░` 57.74% |
+| **Code bytes** | 1,129,630 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 19.86% |
 | Close (90-99.9%) | 84 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **341 functions/hour** (at this pace the remaining 10,959 would take ~1 days).
+Recent pace: **341 functions/hour** (at this pace the remaining 10,953 would take ~1 days).
 
 ## By function size
 
@@ -21,7 +21,7 @@ Recent pace: **341 functions/hour** (at this pace the remaining 10,959 would tak
 | 0-15 | 2,424 | 2,494 | `███████████████` 97.2% |
 | 16-63 | 7,403 | 8,816 | `█████████████░░` 84.0% |
 | 64-127 | 2,166 | 5,335 | `██████░░░░░░░░░` 40.6% |
-| 128-511 | 2,853 | 6,926 | `██████░░░░░░░░░` 41.2% |
+| 128-511 | 2,859 | 6,926 | `██████░░░░░░░░░` 41.3% |
 | 512-2047 | 114 | 2,041 | `█░░░░░░░░░░░░░░` 5.6% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -29,8 +29,8 @@ Recent pace: **341 functions/hour** (at this pace the remaining 10,959 would tak
 
 | area | done | total | |
 |---|---:|---:|---|
-| `Obj` | 937 | 1,596 | `█████████░░░░░░` 58.7% |
-| `std::bad_alloc` | 973 | 1,381 | `███████████░░░░` 70.5% |
+| `Obj` | 938 | 1,596 | `█████████░░░░░░` 58.8% |
+| `std::bad_alloc` | 976 | 1,381 | `███████████░░░░` 70.7% |
 | `Wrap` | 862 | 983 | `█████████████░░` 87.7% |
 | `unnamed (FUN_...)` | 460 | 954 | `███████░░░░░░░░` 48.2% |
 | `Class` | 379 | 646 | `█████████░░░░░░` 58.7% |
@@ -59,24 +59,25 @@ Recent pace: **341 functions/hour** (at this pace the remaining 10,959 would tak
 
 | who | claimed batches |
 |---|---|
+| Bryman360 | 7: big_506, big_507, big_508, small3_181, small3_182, small3_183, small3_184 |
 | briank9 | 647: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [00b9a425](../matched/00b9a425_Table_BuildFromNodes.cpp) | `Table_BuildFromNodes` | 169 |
+| [00af68b0](../matched/00af68b0_Mem_AllocTlsSlot.cpp) | `Mem_AllocTlsSlot` | 169 |
 | [00434b90](../matched/00434b90_CSettings_Video_vf0C.cpp) | `CSettings_Video::vf0C` | 170 |
 | [00431540](../matched/00431540_CPrivateMatch_Setup_Advanced_vf12.cpp) | `CPrivateMatch_Setup_Advanced::vf12` | 170 |
+| [004b3eb0](../matched/004b3eb0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 170 |
+| [004a3500](../matched/004a3500_Anim_AnimMultiHolder_vf01.cpp) | `Anim::AnimMultiHolder::vf01` | 170 |
 | [00abc030](../matched/00abc030_Phys_AppendContactPoint.cpp) | `Phys_AppendContactPoint` | 169 |
 | [004b3440](../matched/004b3440_Anim_AnimHolder_vf14.cpp) | `Anim::AnimHolder::vf14` | 168 |
-| [00b9a425](../matched/00b9a425_Table_BuildFromNodes.cpp) | `Table_BuildFromNodes` | 169 |
 | [0049e4b0](../matched/0049e4b0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 168 |
 | [00982450](../matched/00982450_Obj_SetDirtyFlagsForSlots.cpp) | `Obj_SetDirtyFlagsForSlots` | 169 |
 | [0096d2f0](../matched/0096d2f0_Wrap_00468cc0.cpp) | `Wrap_00468cc0` | 169 |
 | [0096d240](../matched/0096d240_Obj_CopyVec4FromHandle.cpp) | `Obj_CopyVec4FromHandle` | 169 |
 | [007d41d0](../matched/007d41d0_sr_Biped_vfB7.cpp) | `sr::Biped::vfB7` | 170 |
 | [00489300](../matched/00489300_IO_Request_ctor_dtor.cpp) | `IO::Request::ctor_dtor` | 168 |
-| [008cdc40](../matched/008cdc40_sr_MotionVariantData_vf01.cpp) | `sr::MotionVariantData::vf01` | 169 |
-| [00752df0](../matched/00752df0_sr_srGameType_vf4A.cpp) | `sr::srGameType::vf4A` | 170 |
-| [008c9f10](../matched/008c9f10_PickupListener_vf01.cpp) | `PickupListener::vf01` | 169 |
-| [0054cab0](../matched/0054cab0_Obj_ReleaseHandleSetPair.cpp) | `Obj_ReleaseHandleSetPair` | 170 |
+| [00494800](../matched/00494800_Obj_ReleaseStringMembers.cpp) | `Obj_ReleaseStringMembers` | 170 |
