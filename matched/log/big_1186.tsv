@@ -1,0 +1,3 @@
+008002e0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+005c9610	100.0	38	1	default	sister of 005c9710 + Frame from 005c98f0
+007fb220	100.0	41	2	default	__int64 id compare; Math_LerpWithFactor takes ints (mov/push, not fld/fstp)

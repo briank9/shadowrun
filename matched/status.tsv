@@ -3192,6 +3192,7 @@ matched/004beb20_Fill_Vec4Dwords.cpp	0c961bac051c	004beb20	Fill_Vec4Dwords	100.0
 matched/004beb50_Vec4_Add.cpp	f4171192ba7c	004beb50	Vec4_Add	100.0	132
 matched/004bebe0_Vec4_ComponentMul.cpp	29c1a6cb6c6f	004bebe0	Vec4_ComponentMul	100.0	132
 matched/004bec70_Vec4_MulAddTransform.cpp	cd422063f78d	004bec70	Vec4_MulAddTransform	100.0	187
+matched/004bed30_Vec4_Lerp.cpp	ecbb6b9fe1c8	004bed30	Vec4_Lerp	100.0	251
 matched/004bf900_Anim_ReleaseEntriesByType.cpp	fb28d90640dc	004bf900	Anim_ReleaseEntriesByType	100.0	135
 matched/004bf990_Init_ResetStateDefaults.cpp	06470d0c3407	004bf990	Init_ResetStateDefaults	100.0	33
 matched/004bf9c0_Ctor_InitFieldsThenCall.cpp	8fb622c143e9	004bf9c0	Ctor_InitFieldsThenCall	59.0	61
@@ -4410,6 +4411,7 @@ matched/0051dd00_Adept_GameTypeRounds_vf24.cpp	c82ab18a5620	0051dd00	Adept::Game
 matched/0051dd40_Adept_GameTypeRounds_vf00.cpp	bef2d566fe93	0051dd40	Adept::GameTypeRounds::vf00	100.0	39
 matched/0051dd70_Adept_GameTypeRounds_vf13.cpp	21e5e19761d5	0051dd70	Adept::GameTypeRounds::vf13	100.0	196
 matched/0051de40_Adept_GameTypeRounds_vf27.cpp	482b90d84cb9	0051de40	Adept::GameTypeRounds::vf27	100.0	11
+matched/0051df70_Adept_GameTypeRounds_vf26.cpp	5080dc668975	0051df70	Adept::GameTypeRounds::vf26	100.0	251
 matched/0051e070_Adept_GameTypeRounds_vf22.cpp	ee2a666d6420	0051e070	Adept::GameTypeRounds::vf22	100.0	44
 matched/0051e0a0_Adept_GameTypeRounds_vf4E.cpp	4647e41880df	0051e0a0	Adept::GameTypeRounds::vf4E	100.0	60
 matched/0051e0e0_Adept_GameTypeRounds_vf4F.cpp	ef0cedb4b633	0051e0e0	Adept::GameTypeRounds::vf4F	100.0	17
@@ -6593,6 +6595,7 @@ matched/005c83b0_w_memmove_s.cpp	471a7681dcc9	005c83b0	w_memmove_s	100.0	48
 matched/005c84c0_Util_CopyQwordRange.cpp	23d526258855	005c84c0	Util_CopyQwordRange	100.0	35
 matched/005c84f0_Array_CopyRange_005c84f0.cpp	01559df4e566	005c84f0	Array_CopyRange_005c84f0	100.0	37
 matched/005c8520_Class_ReleaseRefAndCleanup.cpp	5a0e11c900df	005c8520	Class_ReleaseRefAndCleanup	100.0	129
+matched/005c85b0_gaia_Encounter_vf04.cpp	75c848b9bc30	005c85b0	gaia::Encounter::vf04	100.0	251
 matched/005c8700_Obj_SetTargetsByFlags.cpp	edba01f7b129	005c8700	Obj_SetTargetsByFlags	100.0	135
 matched/005c87b0_gaia_Encounter_vf6E.cpp	87b05b4904ce	005c87b0	gaia::Encounter::vf6E	100.0	135
 matched/005c88c0_gaia_Encounter_vf70.cpp	d08179bc0634	005c88c0	gaia::Encounter::vf70	100.0	44
@@ -6601,6 +6604,7 @@ matched/005c8d60_Obj_FreeAndClearThree2.cpp	e02c65e58377	005c8d60	Obj_FreeAndCle
 matched/005c8dd0_Buf_ReleaseAndClear4.cpp	a58db91714a2	005c8dd0	Buf_ReleaseAndClear4	100.0	46
 matched/005c8e00_Buf_ClearAndFree.cpp	c06d44b27444	005c8e00	Buf_ClearAndFree	100.0	46
 matched/005c9530_gaia_Encounter_vf3E.cpp	aaaa502c3d58	005c9530	gaia::Encounter::vf3E	100.0	220
+matched/005c9610_gaia_AI_vf31.cpp	2858d20a4311	005c9610	gaia::AI::vf31	100.0	251
 matched/005c9710_gaia_AI_vf32.cpp	c269a7588bd0	005c9710	gaia::AI::vf32	100.0	177
 matched/005c97d0_gaia_MissCineCoreAI_vf33.cpp	1195a2d65bc0	005c97d0	gaia::MissCineCoreAI::vf33	100.0	181
 matched/005c98f0_Scene_SetBoundsFromRef.cpp	7348098c514a	005c98f0	Scene_SetBoundsFromRef	100.0	212
@@ -11832,6 +11836,7 @@ matched/007fad70_HandleTable_GetObjectByHandle4.cpp	7470502ce7be	007fad70	Handle
 matched/007fadd0_Class_FreeOwnedPtrB.cpp	10a7717213f2	007fadd0	Class_FreeOwnedPtrB	100.0	20
 matched/007fadf0_HandleTable_GetObjectByHandle5.cpp	7327c357a3aa	007fadf0	HandleTable_GetObjectByHandle5	100.0	69
 matched/007fae80_Handle_LookupValue2.cpp	51c0c05e3197	007fae80	Handle_LookupValue2	100.0	69
+matched/007fb220_sr_srEvent_vf4C.cpp	bd7535953c22	007fb220	sr::srEvent::vf4C	100.0	251
 matched/007fc2e0_Entity_CopyMat3x4FromTable.cpp	e2f9cbecd283	007fc2e0	Entity_CopyMat3x4FromTable	100.0	87
 matched/007fce50_Timer_ForEachInWindow.cpp	eaf48c4dd877	007fce50	Timer_ForEachInWindow	100.0	173
 matched/007fd4b0_sr_srEvent_vf15.cpp	a2f8051c032f	007fd4b0	sr::srEvent::vf15	62.4	149
@@ -12180,6 +12185,7 @@ matched/0081b840_sr_Bot_Fire_vf36.cpp	bf2bfb143d9a	0081b840	sr::Bot_Fire::vf36	1
 matched/0081b8f0_Actor_CanTakeAction.cpp	7933c0146fac	0081b8f0	Actor_CanTakeAction	100.0	175
 matched/0081bf20_Wrap_0081a040.cpp	bc99b327cbed	0081bf20	Wrap_0081a040	100.0	43
 matched/0081bf60_Mem_CopyRecordsN28_0081bf60.cpp	b89daa0d036d	0081bf60	Mem_CopyRecordsN28_0081bf60	100.0	67
+matched/0081bfe0_sr_Bot_Fire_vf01.cpp	a0f4438b1814	0081bfe0	sr::Bot_Fire::vf01	100.0	254
 matched/0081c0e0_sr_Bot_Fire_vf02.cpp	2a0bd9e34490	0081c0e0	sr::Bot_Fire::vf02	100.0	222
 matched/0081c2a0_Array1c_CopyRangeReturnEnd.cpp	a30c0caa8bce	0081c2a0	Array1c_CopyRangeReturnEnd	100.0	60
 matched/0081c310_Vector_ClearAndFree_0081c310.cpp	3e13afe3e0a6	0081c310	Vector_ClearAndFree_0081c310	100.0	46
