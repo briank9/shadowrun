@@ -1,0 +1,3 @@
+0052bc10	100.0	120	3	-	dtor; last member dtor Clear throw() drops state 0 store
+0061c580	100.0	240	4	-	Mat44 assign via 4 align(16) Vec4 temps (memberwise copy ctor/op=), returns *this
+00646870	100.0	300	3	-	thiscall 10 args, null-checked base casts; last flag store volatile to keep it after the id store
