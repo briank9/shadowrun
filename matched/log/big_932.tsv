@@ -1,0 +1,3 @@
+00786c10	100.0	0	8	-	log-macro static slot + net lock guard; volatile f6c fixes cmp operand order
+007a0410	100.0	0	1	-	handle resolve (mid order) + 6 ObjSet members
+007f6bf0	100.0	0	3	-	ctor: zeroing Hd member + body float stores + static Vec3s with memberwise operator=
