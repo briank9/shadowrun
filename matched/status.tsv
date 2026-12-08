@@ -16492,6 +16492,7 @@ matched/00aa00e0_Tls_ResetBuffer.cpp	164816cceb5d	00aa00e0	Tls_ResetBuffer	23.3	
 matched/00aa0480_Serialize_ReadClassAndVariant.cpp	a3a99d1b161f	00aa0480	Serialize_ReadClassAndVariant	100.0	140
 matched/00aa0940_Physics_SetForceLimits.cpp	00db204ca04f	00aa0940	Physics_SetForceLimits	100.0	183
 matched/00aa0ba0_FUN_00aa0ba0.cpp	aa15ddfc7e39	00aa0ba0	FUN_00aa0ba0	20.4	54
+matched/00aa0fa0_Physics_SerializeSystemNodes.cpp	37d27cb63de0	00aa0fa0	Physics_SerializeSystemNodes	100.0	251
 matched/00aa10f0_Anim_CopyHeaderFields.cpp	1ef7fe53d341	00aa10f0	Anim_CopyHeaderFields	100.0	151
 matched/00aa1190_Havok_ReadInitialTransformAndLocks.cpp	2baea853afe8	00aa1190	Havok_ReadInitialTransformAndLocks	100.0	193
 matched/00aa1310_Anim_SerializeNumPoses.cpp	30d3949a496a	00aa1310	Anim_SerializeNumPoses	100.0	226
@@ -17201,6 +17202,7 @@ matched/00b5eec0_Physics_AddInertiaFromPoint.cpp	158917603103	00b5eec0	Physics_A
 matched/00b5ef60_Scale_FieldAndNotify.cpp	a951dc3306c7	00b5ef60	Scale_FieldAndNotify	100.0	25
 matched/00b604a0_Mat4_ZeroAndSetDiagonal.cpp	bc55557854ea	00b604a0	Mat4_ZeroAndSetDiagonal	100.0	139
 matched/00b60e60_FUN_00b60e60.cpp	b780bba0d81f	00b60e60	FUN_00b60e60	4.0	25
+matched/00b640a0_Sort_IndexArrayScratch.cpp	915358edd8eb	00b640a0	Sort_IndexArrayScratch	100.0	251
 matched/00b646c0_Mat4_SetIdentity.cpp	7beb149697a9	00b646c0	Mat4_SetIdentity	100.0	129
 matched/00b647a0_Pool_AllocSlot90.cpp	f19494990c50	00b647a0	Pool_AllocSlot90	100.0	49
 matched/00b647e0_Class_DestroyMember4.cpp	ce4ce33834fd	00b647e0	Class_DestroyMember4	100.0	49
@@ -19129,6 +19131,7 @@ matched/00be14e0_Havok_hk_00be14e0.cpp	3f115aad6ee1	00be14e0	Havok::hk_00be14e0	
 matched/00be14f0_Havok_hk_00be14f0.cpp	e49b2bf2b6e3	00be14f0	Havok::hk_00be14f0	100.0	8
 matched/00be1500_Havok_hk_00be1500.cpp	82e798743127	00be1500	Havok::hk_00be1500	100.0	8
 matched/00be16f0_Constraint_ComputeWeightedMassSum.cpp	ffa7b987dff1	00be16f0	Constraint_ComputeWeightedMassSum	100.0	244
+matched/00be1d80_Xform_TwoPointsMatrix.cpp	5a3f4dcd48ca	00be1d80	Xform_TwoPointsMatrix	100.0	251
 matched/00be2050_Constraint_ApplyBoneOffsetPair.cpp	4ca7bbdd08f3	00be2050	Constraint_ApplyBoneOffsetPair	100.0	239
 matched/00be2140_Constraint_ForEachIndexedPair.cpp	7a453887171c	00be2140	Constraint_ForEachIndexedPair	100.0	190
 matched/00be2200_Tree_InsertLeafRecord.cpp	e06c91c47a91	00be2200	Tree_InsertLeafRecord	78.8	132

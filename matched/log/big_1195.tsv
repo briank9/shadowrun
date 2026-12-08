@@ -1,0 +1,3 @@
+00aa0fa0	100.0	150	1	/O2 /Gy /EHsc	hkClassMemberAccessor versioning helper, SimpleArray copy
+00b640a0	100.0	86	6	/O2 /Gy /arch:SSE2	hkLocalArray<int> forceinline ctor/dtor; hkDeallocateChunk(T* const&, n) with mem local
+00be1d80	100.0	62	3	/O2 /Gy	static reg-ABI (ecx,esi,edx,edi) x87 Havok setTransformedPos x2, forceinline helper; no callers in exe
