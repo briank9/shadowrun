@@ -1,0 +1,3 @@
+00726e60	100.0	24	1	default	new T(a,b) with out-of-line class operator new, EH frame
+00731740	100.0	375	~75 (incl. brute-force variants)	default	loop IV base: repeated arr[i].f expressions, not a reference/inline method
+007866d0	100.0	22	1	default	mid-order Resolve + placement new(desc) without delete (no EH) + PushBack(T* const&)

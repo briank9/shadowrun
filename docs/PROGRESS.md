@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-07 22:31 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-07 22:32 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 14,988 | 25,919 | `████████████░░░░░░░░` 57.83% |
-| **Code bytes** | 1,133,392 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 19.93% |
+| **Functions** | 14,994 | 25,919 | `████████████░░░░░░░░` 57.85% |
+| **Code bytes** | 1,134,418 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 19.94% |
 | Close (90-99.9%) | 84 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **340 functions/hour** (at this pace the remaining 10,931 would take ~1 days).
+Recent pace: **340 functions/hour** (at this pace the remaining 10,925 would take ~1 days).
 
 ## By function size
 
@@ -21,7 +21,7 @@ Recent pace: **340 functions/hour** (at this pace the remaining 10,931 would tak
 | 0-15 | 2,424 | 2,494 | `███████████████` 97.2% |
 | 16-63 | 7,403 | 8,816 | `█████████████░░` 84.0% |
 | 64-127 | 2,166 | 5,335 | `██████░░░░░░░░░` 40.6% |
-| 128-511 | 2,881 | 6,926 | `██████░░░░░░░░░` 41.6% |
+| 128-511 | 2,887 | 6,926 | `██████░░░░░░░░░` 41.7% |
 | 512-2047 | 114 | 2,041 | `█░░░░░░░░░░░░░░` 5.6% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -29,7 +29,7 @@ Recent pace: **340 functions/hour** (at this pace the remaining 10,931 would tak
 
 | area | done | total | |
 |---|---:|---:|---|
-| `Obj` | 939 | 1,596 | `█████████░░░░░░` 58.8% |
+| `Obj` | 940 | 1,596 | `█████████░░░░░░` 58.9% |
 | `std::bad_alloc` | 977 | 1,381 | `███████████░░░░` 70.7% |
 | `Wrap` | 862 | 983 | `█████████████░░` 87.7% |
 | `unnamed (FUN_...)` | 460 | 954 | `███████░░░░░░░░` 48.2% |
@@ -59,25 +59,25 @@ Recent pace: **340 functions/hour** (at this pace the remaining 10,931 would tak
 
 | who | claimed batches |
 |---|---|
-| Bryman360 | 8: big_506, big_507, big_508, big_511, small3_181, small3_182, small3_183, small3_184 |
-| briank9 | 653: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
+| Bryman360 | 12: big_506, big_507, big_508, big_511, big_516, big_517, big_518, big_521, small3_181, small3_182, small3_183, small3_184 |
+| briank9 | 655: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [007866d0](../matched/007866d0_sr_srPlayer_vf4B.cpp) | `sr::srPlayer::vf4B` | 171 |
 | [008cbaa0](../matched/008cbaa0_sr_BipedGlue_vf20.cpp) | `sr::BipedGlue::vf20` | 172 |
 | [008ae890](../matched/008ae890_Obj_ResetEncodedSlots.cpp) | `Obj_ResetEncodedSlots` | 172 |
 | [0083e250](../matched/0083e250_sr_State_Search_vf3B.cpp) | `sr::State_Search::vf3B` | 172 |
 | [0083c1c0](../matched/0083c1c0_sr_State_Investigate_vf36.cpp) | `sr::State_Investigate::vf36` | 172 |
 | [00838ac0](../matched/00838ac0_sr_State_MoveToFire_vf37.cpp) | `sr::State_MoveToFire::vf37` | 172 |
 | [008388a0](../matched/008388a0_sr_State_MoveToFire_vf01.cpp) | `sr::State_MoveToFire::vf01` | 172 |
+| [00731740](../matched/00731740_Obj_ReleaseAllRefs.cpp) | `Obj_ReleaseAllRefs` | 171 |
 | [0093f810](../matched/0093f810_sr_Biped_vf98.cpp) | `sr::Biped::vf98` | 170 |
 | [00b9fc7a](../matched/00b9fc7a_Stream_ReadHeaderAndString.cpp) | `Stream_ReadHeaderAndString` | 170 |
 | [00a97320](../matched/00a97320_Vec_AppendTwoShorts.cpp) | `Vec_AppendTwoShorts` | 170 |
 | [00a4dd00](../matched/00a4dd00_Tls_GetSlotChecked.cpp) | `Tls_GetSlotChecked` | 170 |
 | [00979c10](../matched/00979c10_Anim_StartRotationMode.cpp) | `Anim_StartRotationMode` | 171 |
 | [00979b30](../matched/00979b30_Camera_SetEulerAndMode.cpp) | `Camera_SetEulerAndMode` | 171 |
-| [00567bd0](../matched/00567bd0_Elemental_TextPrimitive_ctor_dtor.cpp) | `Elemental::TextPrimitive::ctor_dtor` | 171 |
-| [00510d70](../matched/00510d70_Buffer_FillAndFinalize512.cpp) | `Buffer_FillAndFinalize512` | 171 |
-| [00b9a425](../matched/00b9a425_Table_BuildFromNodes.cpp) | `Table_BuildFromNodes` | 169 |
+| [00726e60](../matched/00726e60_sr_ObjectManager_vf23.cpp) | `sr::ObjectManager::vf23` | 171 |
