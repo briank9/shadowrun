@@ -4190,6 +4190,7 @@ matched/0052e900_Adept_AdeptShellData_ctor_dtor.cpp	3011cd1b0281	0052e900	Adept:
 matched/0052e920_Adept_AdeptShellData_ctor_dtor.cpp	748405405009	0052e920	Adept::AdeptShellData::ctor_dtor	100.0	11
 matched/0052e940_Adept_AdeptShellData_vf00.cpp	2d050c50d367	0052e940	Adept::AdeptShellData::vf00	100.0	39
 matched/0052e990_std_bad_alloc_ctor_dtor.cpp	941864b6e812	0052e990	std::bad_alloc::ctor_dtor	100.0	252
+matched/0052ea90_Adept_AdeptShellData_vf01.cpp	59181d4b28df	0052ea90	Adept::AdeptShellData::vf01	100.0	169
 matched/0052eb40_ReleaseGlobalPtr_0052eb40.cpp	05c48c321e4c	0052eb40	ReleaseGlobalPtr_0052eb40	100.0	29
 matched/0052eda0_Adept_Component_ctor_dtor.cpp	29d9ecbf3da5	0052eda0	Adept::Component::ctor_dtor	100.0	185
 matched/0052ee60_Adept_Component_vf00.cpp	668fb07f743c	0052ee60	Adept::Component::vf00	100.0	33
@@ -5867,6 +5868,7 @@ matched/005c0020_Unit_CheckDistanceThreshold.cpp	721f8ed8fb6f	005c0020	Unit_Chec
 matched/005c0830_Search_FirstPriorityNode.cpp	d70833843155	005c0830	Search_FirstPriorityNode	100.0	47
 matched/005c0860_Obj_SetPtrField284.cpp	0b02365df187	005c0860	Obj_SetPtrField284	100.0	33
 matched/005c0890_Pool_ReleaseIfRegistered.cpp	e24684482ff1	005c0890	Pool_ReleaseIfRegistered	100.0	37
+matched/005c0b70_gaia_MoverAI_vf93.cpp	76aeb48e1a78	005c0b70	gaia::MoverAI::vf93	100.0	169
 matched/005c0cf0_gaia_MoverAI_vf69.cpp	35d0f7fba664	005c0cf0	gaia::MoverAI::vf69	100.0	52
 matched/005c11c0_gaia_MoverAI_vf3F.cpp	3916bcbb7d26	005c11c0	gaia::MoverAI::vf3F	100.0	46
 matched/005c11f0_Wrap_CtorCallReturnArg.cpp	f3105cf03b09	005c11f0	Wrap_CtorCallReturnArg	100.0	38
@@ -6168,6 +6170,7 @@ matched/005dfb80_Array_FindPtrIter_B.cpp	9517eef90a9f	005dfb80	Array_FindPtrIter
 matched/005e0a40_Vector_Reserve36.cpp	8cb7d40ca64e	005e0a40	Vector_Reserve36	100.0	289
 matched/005e0b70_Vec_Resize160Objs.cpp	a2dcdff8151f	005e0b70	Vec_Resize160Objs	100.0	250
 matched/005e6e10_gaia_AIMap_PositionInfo_ctor_dtor.cpp	e6f4f56512c4	005e6e10	gaia::AIMap_PositionInfo::ctor_dtor	100.0	38
+matched/005e7570_Struct_SetFromDefaultsOrParams.cpp	deb1ade2a2cf	005e7570	Struct_SetFromDefaultsOrParams	100.0	169
 matched/005e7690_Obj_CopyBlockFields.cpp	b47cf4b30923	005e7690	Obj_CopyBlockFields	100.0	60
 matched/005e7f20_Serialize_Write16Items.cpp	e271280b1bdf	005e7f20	Serialize_Write16Items	100.0	54
 matched/005e7f60_Map_LoadSerializedTiles.cpp	43567d4341ab	005e7f60	Map_LoadSerializedTiles	100.0	59
@@ -6362,6 +6365,7 @@ matched/00603940_Vec_ResizeDwordRange.cpp	6e9ce3cafc5f	00603940	Vec_ResizeDwordR
 matched/00603b20_gaia_AIUtil_AStar_vf03.cpp	574ca2186b9e	00603b20	gaia::AIUtil_AStar::vf03	100.0	1
 matched/00603d90_gaia_AIUtil_AStar_ctor_dtor.cpp	17ff7b5552ec	00603d90	gaia::AIUtil_AStar::ctor_dtor	100.0	168
 matched/00603e40_gaia_AIUtil_AStar_vf00.cpp	228623d688ec	00603e40	gaia::AIUtil_AStar::vf00	100.0	33
+matched/00604480_HashTable_InitBins.cpp	915ca90685dc	00604480	HashTable_InitBins	100.0	169
 matched/006058b0_Vec_FreeAndClearB.cpp	d326998399a0	006058b0	Vec_FreeAndClearB	100.0	46
 matched/00605990_Vec_FreeAndClearD.cpp	e2c093fb9eeb	00605990	Vec_FreeAndClearD	100.0	46
 matched/006063a0_gaia_AIMap_FlyPath_vf03.cpp	1af7b93fc67b	006063a0	gaia::AIMap_FlyPath::vf03	100.0	28
@@ -6798,6 +6802,7 @@ matched/0063acb0_Wrap_KeyPairs_Register0.cpp	0add17350bb2	0063acb0	Wrap_KeyPairs
 matched/0063acd0_Session_FetchAndRegisterLocked.cpp	fb5c75066602	0063acd0	Session_FetchAndRegisterLocked	100.0	150
 matched/0063ad80_Netlib_NetworkAddress_vf00.cpp	b56c16518bfd	0063ad80	Netlib::NetworkAddress::vf00	100.0	134
 matched/0063ae30_Obj_IsActiveState.cpp	930708c0cb89	0063ae30	Obj_IsActiveState	100.0	39
+matched/0063ae60_Init_ClearFieldRanges.cpp	7c727371bb97	0063ae60	Init_ClearFieldRanges	100.0	169
 matched/0063b270_Wrap_FlagClearByte_A.cpp	9e3f10b2cf34	0063b270	Wrap_FlagClearByte_A	100.0	15
 matched/0063b290_Wrap_FlagClearByte_B.cpp	3481d7a39ac7	0063b290	Wrap_FlagClearByte_B	100.0	15
 matched/0063b2b0_Obj_SetSlotValueDirty.cpp	90f0c88c4352	0063b2b0	Obj_SetSlotValueDirty	100.0	28

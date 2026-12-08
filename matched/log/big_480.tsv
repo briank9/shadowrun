@@ -1,0 +1,3 @@
+0052ea90	100.0	120	1	default	copied 004b9000 shape; 5 reads into one zeroed u64 local
+005c0b70	100.0	150	1	default	mid-order Resolve + vector size()/[0]; returns Forward() result
+005e7570	100.0	180	2	default	explicit field copies from global (flag,c,b,a,val,pos); implicit copy gave movq
