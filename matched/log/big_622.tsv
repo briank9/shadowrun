@@ -1,0 +1,3 @@
+004a31a0	100.0	18	1	default	serialize chain, stream vslot 7 returns Stream&
+004b3620	100.0	38	2	/O2 /Gy /EHsc /arch:SSE2 /MD	new AnimSpeedHolder factory (template 004a1c20)
+004b8da0	100.0	51	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Finder idx + base vf01, ar>>Array<int>, new(HeapTag) wchar_t[count]

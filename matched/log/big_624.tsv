@@ -1,0 +1,3 @@
+0069e4e0	100.0	42	3	default	SerBits inline + if/else-if chain on result (switch gives sub/je)
+006b1790	100.0	36	4	default	float arg copied to a float local (fld/fstp/fld), unsigned char op, switch on (o>>5)&3, acc=(double)r+acc; decl order sets lea/mov order
+00726da0	100.0	35	1	default	copied sister vf23; else branch obj->vfEC(Handle(b)) (temp lands in dead arg slot)
