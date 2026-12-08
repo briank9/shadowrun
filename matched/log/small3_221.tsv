@@ -1,0 +1,20 @@
+006b6d10	100.0	44	1	-	factory: Mem_AllocTagged(0x130,tag), base ctor(g), vptr, field+0x120=0 (seconds approx)
+006d6dc0	100.0	31	1	-	base ctor then 6 zero fields then vptr last (seconds approx)
+0071e720	100.0	12	1	-	stdcall List_FindByKeyPair + ResolveSelfC + tree test (seconds approx)
+00744d80	50.8	64	7	-	non-null path: original keeps entry in ecx and loads out ptr after the reads; fallback loads out late; not fixed
+007839d0	100.0	17	2	-	double list sum: __declspec(align(8)) local gives push ebp / and esp,-8 frame
+007c3020	66.7	50	6	-	virtual slot 19 + tail jmp matched; global null test emitted as cmp [g],0 (orig mov ecx,[g]; test) 1 byte short; local copy, pointer type, nested if and inline helper all tried
+007cbb70	100.0	19	1	-	bool return (mov al,1), virtual slot 4 Dispatch, two thiscall globals
+007dd7a0	100.0	12	1	-	virtual dtor empty body, buf at +0xf4 declared first, +0x134 last (frees in reverse decl order)
+007e2170	100.0	12	1	-	same dtor shape as 007dd7a0 (buf at +0x140 first, +0x148 last)
+00819fb0	100.0	0	0	-	already MATCH in repo
+0086b7a0	100.0	17	1	-	Gust::vf2C direct call, Strangle members Sub38 at +0x38
+008bd860	100.0	8	1	-	factory template as 006b6d10 (size 0x460, field +0x450)
+008bf8c0	100.0	12	1	-	virtual slot 31 (0x7c) stdcall-style float args, loop over child slots
+008d8530	100.0	12	1	-	virtual dtor empty body, base Adept::Shape, fields 0x170/0x178
+008efcb0	100.0	35	3	-	thiscall counter += (b==0x30)?1:-1; ternary form needed; virtual slot 37 (0x94)
+009084c0	100.0	19	2	-	thunk: Index* at +0x18 (pointer, not sub-object), Insert(... -1.0 ...)
+00915010	100.0	17	2	-	cdecl loop over 0x44-byte records with int* pointer walk (Rec* form gave 22%)
+00a61fc0	100.0	50	4	-	secondary base at this-0x10; `||` with comma assignment keeps single fail exit
+00ab77a0	100.0	22	2	-	Buf* bp = &b local keeps the esi=this+8 register use
+00ab77e0	100.0	10	1	-	PtrVec twin of 00ab77a0 (pad 0x2c)

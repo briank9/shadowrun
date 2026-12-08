@@ -1,0 +1,3 @@
+005a7030	39.3	226	13	/O2 /Gy /EHsc /arch:SSE2 /MD	handle resolve + real STL list push_back; jump-threading/regalloc differ, likely LTCG
+005cd700	97.0	182	13	default	Vec3 operator- temp + inline double Sq (x87 fld/fmul st); one cvt pair scheduled differently
+00661280	100.0	60	2	default	StorageFile::Close; sister of 00661750, global read before the byte stores

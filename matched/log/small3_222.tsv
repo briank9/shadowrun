@@ -1,0 +1,20 @@
+00b3b290	100.0	30	3	default	real size 66 (TSV 63); matched
+00b71300	98.4	60	6	default	frame 0x2c vs original 0x1c: aligned local (align 16) pads to 32; partial
+00b783d6	12.1	40	5	default	node/this register assignment differs and the callee is tail-called by us; partial
+00b784b2	100.0	0	0	-	already MATCH in repo
+00b784f1	100.0	0	0	-	already MATCH in repo
+00b788df	100.0	0	0	-	already MATCH in repo
+00b78cca	100.0	0	0	-	already MATCH in repo
+00b7b58f	38.1	30	7	/O1 /Gy	stdcall 3 args; buffer address kept in esi instead of recomputed lea; partial
+00b8409a	100.0	20	5	/O1 /Gy	matched with /O1 /Gy (default /O2 gives frame without ebp)
+00b9bb7f	100.0	20	3	/O1 /Gy	thiscall list link; vtable as extern char array
+00ba7756	100.0	35	4	/O1 /Gy	float-to-int casts (CRT _ftol, no SSE2 flags); /O1 /Gy
+00bb01be	100.0	0	0	-	already MATCH in repo
+00c21700	100.0	15	3	default	four thiscall Clear calls on offsets; default flags matched
+00eaa0a0	58.7	40	5	/O2 /Gy /GS-	Havok static ctor: original zeroes the flag with xor eax,eax + push eax; ours push 0
+00eaa180	58.7	20	2	/O2 /Gy /GS-	same shape as 00eaa0a0 (sub 0x60); partial
+00ee4080	58.7	30	2	/O2 /Gy /GS-	same shape as 00eaa0a0 (sub 0x40); partial
+00408bb0	82.8	40	7	default	float clamp: branch layout matches, result slot differs; partial
+004091d0	100.0	25	4	default	aggregate init of a 5-field struct {p1..p5} then Registry call with 0
+004390a0	35.9	30	5	default	stdcall reader; original loads the stack args only inside each branch; partial
+0043c7c0	100.0	30	4	default	thiscall lookup via member map; intermediate values in locals
