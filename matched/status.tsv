@@ -7312,6 +7312,7 @@ matched/006563e0_Netlib_CQosManager_vf00.cpp	e1185682a4e3	006563e0	Netlib::CQosM
 matched/00656410_Netlib_CQosManager_vf02.cpp	4bba1bdf7542	00656410	Netlib::CQosManager::vf02	100.0	18
 matched/00656550_Netlib_CQosManager_vf04.cpp	c53073ac83f1	00656550	Netlib::CQosManager::vf04	100.0	7
 matched/00656560_Netlib_CQosManager_ctor_dtor.cpp	6c802edc8a10	00656560	Netlib::CQosManager::ctor_dtor	100.0	148
+matched/00656600_Netlib_CMessageBasedQosManager_vf03.cpp	53cb722241fa	00656600	Netlib::CMessageBasedQosManager::vf03	100.0	185
 matched/00656710_Netlib_CMessageBasedQosManager_vf0D.cpp	65ac6f53962f	00656710	Netlib::CMessageBasedQosManager::vf0D	100.0	11
 matched/00656720_Netlib_CMessageBasedQosManager_vf04.cpp	239eb012040a	00656720	Netlib::CMessageBasedQosManager::vf04	100.0	7
 matched/00656950_Netlib_LiveAdvertisedGame_vf02.cpp	ab3567ef581b	00656950	Netlib::LiveAdvertisedGame::vf02	100.0	7
@@ -8363,6 +8364,7 @@ matched/006b90a0_PixelStorm_HighCapacityRenderer_vf10.cpp	0dcfef71e2cf	006b90a0	
 matched/006b90b0_PixelStorm_HighCapacityRenderer_vf11.cpp	a659a74029c3	006b90b0	PixelStorm::HighCapacityRenderer::vf11	100.0	3
 matched/006b90c0_std_bad_alloc_ctor_dtor.cpp	3541e1028359	006b90c0	std::bad_alloc::ctor_dtor	100.0	253
 matched/006b9290_PixelStorm_HighCapacityRenderer_vf0D.cpp	f7731d9f61ec	006b9290	PixelStorm::HighCapacityRenderer::vf0D	100.0	46
+matched/006b92c0_PixelStorm_BakedModule_ctor_dtor.cpp	c8db35a92018	006b92c0	PixelStorm::BakedModule::ctor_dtor	100.0	185
 matched/006b9380_PixelStorm_BakedModule_vf00.cpp	057b4e3c7860	006b9380	PixelStorm::BakedModule::vf00	100.0	33
 matched/006b93b0_PixelStorm_BakedModule_vf01.cpp	5001782ec3ae	006b93b0	PixelStorm::BakedModule::vf01	100.0	158
 matched/006b9450_Global_ReleaseSlot1941a78.cpp	9e8b5dc79fbf	006b9450	Global_ReleaseSlot1941a78	100.0	29
@@ -9676,6 +9678,7 @@ matched/007732c0_sr__srAI__vf8C.cpp	6f03819e498b	007732c0	sr::srAI::vf8C	100.0	1
 matched/007735b0_sr_srAI_vf2C.cpp	798b89830039	007735b0	sr::srAI::vf2C	100.0	138
 matched/00773640_Table_LookupBoolByKey.cpp	3d2ebdd62794	00773640	Table_LookupBoolByKey	100.0	95
 matched/007736a0_Set_HandleAndNotify.cpp	b70d73ef00b1	007736a0	Set_HandleAndNotify	100.0	143
+matched/00773730_sr_srAI_vf31.cpp	7f67e4488e33	00773730	sr::srAI::vf31	100.0	185
 matched/00774780_Obj_ScaleIfActive.cpp	b762e5f861c6	00774780	Obj_ScaleIfActive	12.0	117
 matched/00774800_sr__srAI__vf57.cpp	28ecf9230d6d	00774800	sr::srAI::vf57	100.0	90
 matched/00774860_Table_ForwardIfValid.cpp	aedffffd475b	00774860	Table_ForwardIfValid	100.0	97
@@ -10337,6 +10340,7 @@ matched/007c3f00_sr_humanPlayer_vf20.cpp	2516e4c6de02	007c3f00	sr::humanPlayer::
 matched/007c45e0_sr_humanPlayer_vf3B.cpp	4825782138e1	007c45e0	sr::humanPlayer::vf3B	100.0	87
 matched/007c4640_Handle_GetEntityFlagD1.cpp	34ab2315ed2e	007c4640	Handle_GetEntityFlagD1	100.0	87
 matched/007c4970_sr__humanPlayer__vf47.cpp	e45305e2e77c	007c4970	sr::humanPlayer::vf47	100.0	119
+matched/007c4cf0_FUN_007c4cf0.cpp	8a72751867da	007c4cf0	FUN_007c4cf0	100.0	185
 matched/007c4db0_Obj_UpdateAllowFlag.cpp	72bec5ff53e2	007c4db0	Obj_UpdateAllowFlag	100.0	183
 matched/007c5140_sr_humanPlayer_vf41.cpp	e827081e4478	007c5140	sr::humanPlayer::vf41	100.0	183
 matched/007c5200_Handle_ResolveAndCall.cpp	134b674902dd	007c5200	Handle_ResolveAndCall	100.0	87

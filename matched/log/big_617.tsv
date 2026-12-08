@@ -1,0 +1,3 @@
+00773730	100.0	240	2	default	inline Resolve peek + out-of-line Handle::Get; float>double literal (inexact 0.1) gives cvtps2pd/comisd
+007a8950	100.0	0	0	-	already matched (skipped)
+007c4cf0	100.0	1500	45	default	single return of field read via volatile accessor (tail-duplicated returns); if(enabled){if(a&&b&&c){...}}
