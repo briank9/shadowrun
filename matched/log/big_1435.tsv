@@ -1,0 +1,3 @@
+00b3cd30	100.0	34	1	/O2 /Gy /EHsc	hkTransform::isApproximatelyEqual (x87, hkBool by hidden ptr)
+00b3e7f0	100.0	54	1	/O2 /Gy	hkQsTransform::get4x4ColumnMajor (inline copyToTransform, x87)
+00448d10	57.9	247	31	default	structure exact; 2nd Resolve index reload vs orig mov eax,ecx (CSE of 1st hh), same unsolved shape as 00515360; all diffs are that 4-byte shift

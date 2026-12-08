@@ -1,0 +1,3 @@
+00b4faa0	100.0	300	2	/O2 /Gy /arch:SSE2	local hkArray w/ dtor, no EH; if(!A && !B){loop; return 0;} return 1
+0043cc90	89.3	1500	32	default (ltcg.py)	LTCG: in-file callee bodies + taking &g_opt fix aliasing; left EH state/zero-store scheduling
+0044e710	100.0	1100	24	default	XUI OnNotifyPress: else-if chain incl. back button, all set *h=1; int r=0; if(!*h) r=super(); return r -> ebx zero + 3->0 tail merge
