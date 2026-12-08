@@ -1,0 +1,3 @@
+004315f0	100.0	0	0	-	already MATCH in repo
+00bb2d7e	100.0	300	11	/O1 /Oy- /Gy	register-ABI LoadFtxtOrGlyf copied in as static noinline; goto into 2nd fail block for layout
+00bce680	100.0	45	1	/O2 /Gy /EHsc /arch:SSE2 /MD	virtual dtor: real VS2005 list<T*,GameAlloc> x2 + PtrArr member, delete elems
