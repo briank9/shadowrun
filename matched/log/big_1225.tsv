@@ -1,0 +1,3 @@
+0079f2a0	100.0	0	0	-	already MATCH in repo
+007a50a0	100.0	0	0	-	already MATCH in repo
+007aeaf0	100.0	41	3	-	Vec3 by value; vcall returns const Mat3* into align16 local; float math promoted to double by compiler
