@@ -1,0 +1,3 @@
+00674e80	100.0	45	1	-	COM-style engine Enum/Create, memset via #pragma function
+0072dfe0	100.0	93	3	-	NetLock guard + dynamic_cast user loop; bit test via inline bool accessor gives shr/test al,1
+007a6cb0	100.0	52	4	-	out-param Vec3& (not hidden return); explicit operator= gives fld/fstp; int j=i+i local

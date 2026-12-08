@@ -1,0 +1,3 @@
+00bcd350	100.0	84	3	-	DXVolumeTexture::Load (create, staging SYSTEMMEM + UpdateTexture); real size 305 (TSV 302)
+00c17e70	99.3	535	57	/O2 /Gy	Havok x87 jacobian velocity term; only horizontalAdd3 fld y/fadd x order differs (hkSimdReal-return fixes it but flips l1.x)
+0042a200	100.0	190	13	-	tmp passed by ref to inline Read2; single f34=0 after if/else chain (no xor-zero reg); separate idx var fixes base/index order

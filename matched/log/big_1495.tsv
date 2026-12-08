@@ -1,0 +1,3 @@
+00abd260	100.0	136	5	/O2 /Gy	hkGenericConstraintData linear-limit row cmd; Buf is 24 bytes (Ghidra said 36)
+00b3d9b0	21.6	180	12	/O2 /Gy	only 3 index consts differ: ours lea reg,[reg+k], orig mov reg,imm (tried /Ox,/O1,/Oy-,/fp:fast,unsigned,order)
+00b7a039	100.0	68	2	/O1 /Gy	XUI prop-def static table (copy of 00b79e01); omitted trailing initializers give the stosd zero-fill
