@@ -1,0 +1,3 @@
+00b9c020	100.0	88	14	/O1 /Oy- /Gy	DXUT-style IME indicator; lang test written inline at each compare (no local) fixed ebx/edi swap
+00be2050	100.0	43	3	/O2 /Gy	Havok static reg-ABI (eax=info, esi=base) + caller in file; sister of 00be2140
+00456270	100.0	43	1	default	WS member assigns + Array<WS>::Resize(0) (delete[] via eh vector dtor iterator) + char bitfields
