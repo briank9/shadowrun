@@ -12762,6 +12762,7 @@ matched/00846c10_Obj_RefreshPairFromField.cpp	ba73cb1ee80f	00846c10	Obj_RefreshP
 matched/00846c30_Wrap_CopyRecords16Index.cpp	66de8fc67626	00846c30	Wrap_CopyRecords16Index	100.0	55
 matched/00846c70_Vector_InsertReturnPos.cpp	07f44675500c	00846c70	Vector_InsertReturnPos	100.0	68
 matched/00846d60_List_BuildFromSourceEntries.cpp	17532ec66f82	00846d60	List_BuildFromSourceEntries	100.0	197
+matched/00846e30_sr_srPlatoon_ctor_dtor.cpp	fc0370f499d8	00846e30	sr::srPlatoon::ctor_dtor	100.0	246
 matched/00846f30_sr_srPlatoon_vf80.cpp	a219230fd760	00846f30	sr::srPlatoon::vf80	100.0	13
 matched/00846f30_sr_srPlatoon_vf80.cpp	a219230fd760	00846f30	sr::srPlatoon::vf80	100.0	13
 matched/00846f40_sr_srPlatoon_vf7E.cpp	9085745507a4	00846f40	sr::srPlatoon::vf7E	100.0	43
@@ -15313,6 +15314,7 @@ matched/00942ba0_Wrap_ResultNotEquals7.cpp	9d9afbea3681	00942ba0	Wrap_ResultNotE
 matched/00943640_List_EraseByKey.cpp	5b12fc483849	00943640	List_EraseByKey	100.0	80
 matched/00943690_std_bad_alloc_ctor_dtor.cpp	cba8fe7c9e62	00943690	std::bad_alloc::ctor_dtor	100.0	100
 matched/00943850_Wrap_ListEraseByKeyField.cpp	6198c0bb0319	00943850	Wrap_ListEraseByKeyField	41.0	61
+matched/009444d0_Biped_GrabClosestPickup.cpp	f07fb99704c3	009444d0	Biped_GrabClosestPickup	95.9	246
 matched/009445d0_List_SpliceAfter.cpp	957696d93bf2	009445d0	List_SpliceAfter	100.0	52
 matched/00945a10_Counter_Increment14.cpp	b2a949028011	00945a10	Counter_Increment14	20.0	10
 matched/00945bb0_Obj_DeletePtrField.cpp	c6bd3b7d2034	00945bb0	Obj_DeletePtrField	100.0	20
@@ -16730,6 +16732,7 @@ matched/00ac7080_hkMultiThreadedSimulation_vf0A.cpp	56b2d7848580	00ac7080	hkMult
 matched/00ac7090_hkMultiThreadedSimulation_vf08.cpp	c1ca73b149dd	00ac7090	hkMultiThreadedSimulation::vf08	100.0	3
 matched/00ac70a0_Constraint_RunOpcodeLoop.cpp	11a5cae3b947	00ac70a0	Constraint_RunOpcodeLoop	100.0	588
 matched/00ac7390_Sync_IncrementAndUnlock.cpp	125a7c7050fa	00ac7390	Sync_IncrementAndUnlock	100.0	58
+matched/00ac83d0_Sort_QuickRecords8Cmp.cpp	2be4f260a326	00ac83d0	Sort_QuickRecords8Cmp	100.0	254
 matched/00ac84d0_Sort_QuickWithCompare.cpp	0bfb2ad73afe	00ac84d0	Sort_QuickWithCompare	100.0	231
 matched/00ac8660_hkMultiThreadedSimulation_MtEntityEntityBroadPhaseListener_vf00.cpp	0f0afd8be7c7	00ac8660	hkMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::vf00	100.0	49
 matched/00ac86a0_hkMultiThreadedSimulation_MtPhantomBroadPhaseListener_vf00.cpp	3f5b18644a67	00ac86a0	hkMultiThreadedSimulation::MtPhantomBroadPhaseListener::vf00	100.0	49

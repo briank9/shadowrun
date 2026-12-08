@@ -5,7 +5,7 @@ Called at the end of progress.py; can also be run alone: python3 -I tools/match/
 Sections: totals, progress over time (docs/history.tsv, one row per run), by function size, by game area (name
 prefix), who is working on what (matched/claims.tsv), recent matches.
 """
-import csv, datetime as dt, math, os, re, subprocess, sys
+import glob, csv, datetime as dt, math, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -239,11 +239,18 @@ def main():
         for r in act: who.setdefault(r['who'], []).append(r['batch'])
         if who:
             # a claim stays in claims.tsv after the batch is done (its log exists): show open work and finished counts
-            # finished = its log is committed (agents write the log while they work, so a file on disk is not enough)
-            import subprocess
+            # finished = its log has a line for every function of the batch (agents write the log as they go,
+            # so a log file alone does not mean the batch is done)
+            bsize = {}
+            for q in glob.glob(os.path.join(ROOT, 'matched/batches/*.tsv')):
+                for l in open(q):
+                    b = l.split('\t', 1)[0]
+                    bsize[b] = bsize.get(b, 0) + 1
             committed = set(subprocess.run(['git', 'ls-files', 'matched/log'], cwd=ROOT, capture_output=True,
                                            text=True).stdout.split())
-            fin = lambda b: f'matched/log/{b}.tsv' in committed
+            def fin(b):                                   # committed, or complete on disk
+                f = os.path.join(ROOT, 'matched/log', b + '.tsv')
+                return f'matched/log/{b}.tsv' in committed or os.path.exists(f) and sum(1 for l in open(f) if l.strip()) >= bsize.get(b, 1)
             out += ['| who | working on now | batches finished |', '|---|---|---:|']
             for w, bs in sorted(who.items(), key=lambda kv: -len(kv[1])):
                 now_ = sorted(b for b in bs if not fin(b))
