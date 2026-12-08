@@ -1,0 +1,3 @@
+00545d40	100.0	300	2	-	Resource::LoadStreamPos + chained Stream::Read, vptr in base
+005c10f0	100.0	400	3	-	GetPos() result in a local before the &out arg push
+00443a60	24.7	900	6	-	std::_Pop_heap<Moniker 0x150>; original loads pred into edi early and uses a fresh local for the esp save (sister _Adjust_heap/_Push_heap 443910/4435e0 copy pred to a local too); likely LTCG
