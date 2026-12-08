@@ -1,0 +1,3 @@
+005a4200	100.0	39	3	default	count loop: int k=a-b; if(k>0){int i=k; do..while(--i);} (copy gives ecx then mov ebp,ecx)
+00630250	100.0	162	15	default	not a ctor: sign-in handler (XUserGetXUID + XUserCheckPrivilege); UserIdentifier op= {lo,hi,b4=0}; privilege call via forceinline wrapper Check(&v, idx) fixed the push order
+006c9870	100.0	19	1	default	virtual dtor: 5 explicit if(p) p->Release(); member +0x98 with out-of-line dtor

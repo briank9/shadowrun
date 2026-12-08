@@ -4265,6 +4265,7 @@ matched/0052bee0_Adept_Entity_vf44.cpp	070fd78ce880	0052bee0	Adept::Entity::vf44
 matched/0052bf30_Adept_Entity_vf49.cpp	742ec7e9cf38	0052bf30	Adept::Entity::vf49	100.0	24
 matched/0052bf50_Adept_Entity_vf00.cpp	c0de917565d3	0052bf50	Adept::Entity::vf00	100.0	33
 matched/0052bf80_List_InsertAfterNode.cpp	a6ab8788150d	0052bf80	List_InsertAfterNode	100.0	77
+matched/0052bfd0_Adept_Entity_ctor_dtor.cpp	8383250cbd93	0052bfd0	Adept::Entity::ctor_dtor	100.0	187
 matched/0052c090_Adept_Entity_vf14.cpp	e1dfa08243ff	0052c090	Adept::Entity::vf14	100.0	154
 matched/0052c1f0_Adept_Entity_vf21.cpp	2e48b4d55edb	0052c1f0	Adept::Entity::vf21	100.0	163
 matched/0052c410_std_bad_alloc_ctor_dtor.cpp	37f38b3b0f08	0052c410	std::bad_alloc::ctor_dtor	100.0	250
@@ -4543,6 +4544,7 @@ matched/0053a3d0_NoOp_Stub3.cpp	ceffeece1a4a	0053a3d0	NoOp_Stub3	100.0	3
 matched/0053a480_std_bad_alloc_ctor_dtor.cpp	777db2c24949	0053a480	std::bad_alloc::ctor_dtor	100.0	67
 matched/0053a4e0_Elemental_RenderTargetManager_vf00.cpp	efbe5bea3727	0053a4e0	Elemental::RenderTargetManager::vf00	19.2	25
 matched/0053a500_Elemental_RenderTargetManager_vf01.cpp	899a4b0925a3	0053a500	Elemental::RenderTargetManager::vf01	100.0	44
+matched/0053a7e0_Elemental_RenderTargetManager_vf0A.cpp	26df653968e3	0053a7e0	Elemental::RenderTargetManager::vf0A	100.0	187
 matched/0053a8f0_Renderer_SubmitIndexedItem.cpp	1a74afdcb37d	0053a8f0	Renderer_SubmitIndexedItem	100.0	42
 matched/0053ab50_Table_SetEntry50.cpp	e838e17c7503	0053ab50	Table_SetEntry50	100.0	131
 matched/0053abe0_Handle_ResolveSelfObj.cpp	8a39d0172a52	0053abe0	Handle_ResolveSelfObj	100.0	69
@@ -4912,6 +4914,7 @@ matched/0056fff0_Global_ReleaseObj01279B7C.cpp	572838bdc174	0056fff0	Global_Rele
 matched/00570020_Elemental_Instance_vf0E.cpp	2aa280d6386d	00570020	Elemental::Instance::vf0E	100.0	3
 matched/00570030_Elemental_Instance_vf0F.cpp	4532563c498c	00570030	Elemental::Instance::vf0F	100.0	3
 matched/00570120_Elemental__Instance__vf1D.cpp	0b543ece08fc	00570120	Elemental::Instance::vf1D	100.0	148
+matched/005701c0_Elemental_Instance_ctor_dtor.cpp	397bf81dd272	005701c0	Elemental::Instance::ctor_dtor	100.0	187
 matched/00570280_Elemental_Instance_vf00.cpp	10cee62ff6e5	00570280	Elemental::Instance::vf00	100.0	33
 matched/005704e0_Global_ReleasePtr_01279b84.cpp	162fa90b07c9	005704e0	Global_ReleasePtr_01279b84	100.0	29
 matched/005706b0_Elemental_Group_vf00.cpp	3514439e0a9a	005706b0	Elemental::Group::vf00	100.0	33
@@ -5604,6 +5607,7 @@ matched/005a3a10_std_length_error_ctor_dtor.cpp	1b5ea1179d15	005a3a10	std::lengt
 matched/005a3bb0_std_length_error_ctor_dtor.cpp	6b70bb7fe1f0	005a3bb0	std::length_error::ctor_dtor	100.0	95
 matched/005a3f30_Vec3_GetFloatMaxStatic.cpp	40c66aa5eb7c	005a3f30	Vec3_GetFloatMaxStatic	100.0	57
 matched/005a4070_Wrap_RandCheckThreshold.cpp	e52106547fda	005a4070	Wrap_RandCheckThreshold	100.0	39
+matched/005a4200_gaia_Squad_vf33.cpp	d17d9014fd5c	005a4200	gaia::Squad::vf33	100.0	187
 matched/005a42c0_Scene_ApplyFlagToEntries.cpp	4c256534b160	005a42c0	Scene_ApplyFlagToEntries	100.0	135
 matched/005a4710_gaia_Squad_vf5C.cpp	deae950f9043	005a4710	gaia::Squad::vf5C	100.0	27
 matched/005a4b30_Array_FillDwords.cpp	f9ec7f920022	005a4b30	Array_FillDwords	100.0	30
@@ -6912,6 +6916,7 @@ matched/0062fea0_Callback_RunOnce.cpp	f98c2fd65337	0062fea0	Callback_RunOnce	100
 matched/0062ff00_Str_CopyWideName32.cpp	7544ed4d9426	0062ff00	Str_CopyWideName32	100.0	44
 matched/0062ff40_Class_ResetPendingState.cpp	c3fbf5e4038d	0062ff40	Class_ResetPendingState	100.0	146
 matched/0062ffe0_Audio_FindSlotForObject.cpp	6dd1bc18b423	0062ffe0	Audio_FindSlotForObject	64.8	129
+matched/00630250_Netlib_UserIdentifier_ctor_dtor.cpp	1fab9fe3d466	00630250	Netlib::UserIdentifier::ctor_dtor	100.0	187
 matched/00630310_Audio_ResetStateToFour.cpp	058e76bba605	00630310	Audio_ResetStateToFour	26.1	138
 matched/006303a0_Query_SlotActive.cpp	a710639a15f1	006303a0	Query_SlotActive	39.6	40
 matched/006303d0_Obj_IsStateTwoForIndex.cpp	9ead845ee3f0	006303d0	Obj_IsStateTwoForIndex	100.0	41
@@ -8525,6 +8530,7 @@ matched/006c9200_Singleton_Release01942138.cpp	2a2dd1cec48a	006c9200	Singleton_R
 matched/006c9230_PixelStorm_ShapeRenderer_vf0E.cpp	2b651bb073ac	006c9230	PixelStorm::ShapeRenderer::vf0E	100.0	36
 matched/006c9850_PixelStorm_ShapeRenderer_vf15.cpp	bc25fc5bac17	006c9850	PixelStorm::ShapeRenderer::vf15	100.0	3
 matched/006c9860_PixelStorm_ShapeRenderer_vf17.cpp	a8ae9d55f4e9	006c9860	PixelStorm::ShapeRenderer::vf17	100.0	3
+matched/006c9870_PixelStorm_ShapeRenderer_ctor_dtor.cpp	3cf0ad9c55c5	006c9870	PixelStorm::ShapeRenderer::ctor_dtor	100.0	187
 matched/006c9a50_PixelStorm_ShapeRenderer_vf02.cpp	1012048bf8f7	006c9a50	PixelStorm::ShapeRenderer::vf02	100.0	133
 matched/006ca100_PixelStorm_ShapeRenderer_vf00.cpp	4a12e4bdd2c3	006ca100	PixelStorm::ShapeRenderer::vf00	100.0	33
 matched/006ca6b0_std_bad_alloc_ctor_dtor.cpp	c7dcbbb144ef	006ca6b0	std::bad_alloc::ctor_dtor	100.0	250

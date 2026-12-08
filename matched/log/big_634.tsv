@@ -1,0 +1,3 @@
+0052bfd0	100.0	17	2	default	Entity ctor; +0x60 is a sub-object with inline zeroing ctor (stored before the state-2 store)
+0053a7e0	100.0	43	1	default	new DXTexture + vcall Create; assert-stub + __debugbreak; Texture_Create(4)->SetSurface
+005701c0	100.0	22	1	default	copy of Component ctor template (HRef member Release in ctor), 0052eda0

@@ -4,15 +4,15 @@ _Updated 2026-12-07 23:34 by `tools/match/progress.py`. Every number here is re-
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 15,420 | 25,919 | `████████████░░░░░░░░` 59.49% |
-| **Code bytes** | 1,196,910 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 21.04% |
+| **Functions** | 15,426 | 25,919 | `████████████░░░░░░░░` 59.52% |
+| **Code bytes** | 1,198,032 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 21.06% |
 | Close (90-99.9%) | 102 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **174 functions/hour** (at this pace the remaining 10,499 would take ~3 days).
+Recent pace: **174 functions/hour** (at this pace the remaining 10,493 would take ~3 days).
 
 ## By function size
 
@@ -21,7 +21,7 @@ Recent pace: **174 functions/hour** (at this pace the remaining 10,499 would tak
 | 0-15 | 2,424 | 2,494 | `███████████████` 97.2% |
 | 16-63 | 7,513 | 8,816 | `█████████████░░` 85.2% |
 | 64-127 | 2,166 | 5,335 | `██████░░░░░░░░░` 40.6% |
-| 128-511 | 3,203 | 6,926 | `███████░░░░░░░░` 46.2% |
+| 128-511 | 3,209 | 6,926 | `███████░░░░░░░░` 46.3% |
 | 512-2047 | 114 | 2,041 | `█░░░░░░░░░░░░░░` 5.6% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -66,6 +66,7 @@ Recent pace: **174 functions/hour** (at this pace the remaining 10,499 would tak
 
 | address | function | bytes |
 |---|---|---:|
+| [006c9870](../matched/006c9870_PixelStorm_ShapeRenderer_ctor_dtor.cpp) | `PixelStorm::ShapeRenderer::ctor_dtor` | 187 |
 | [005256d0](../matched/005256d0_Adept_Population_ctor_dtor.cpp) | `Adept::Population::ctor_dtor` | 187 |
 | [00522b70](../matched/00522b70_Obj_ResetTransformDefaults.cpp) | `Obj_ResetTransformDefaults` | 187 |
 | [005056f0](../matched/005056f0_Adept_DecalManager_vf1D.cpp) | `Adept::DecalManager::vf1D` | 187 |
@@ -73,11 +74,10 @@ Recent pace: **174 functions/hour** (at this pace the remaining 10,499 would tak
 | [004b34f0](../matched/004b34f0_Anim_AnimHolder_vf0D.cpp) | `Anim::AnimHolder::vf0D` | 187 |
 | [004b2110](../matched/004b2110_Anim_AnimTransitionData_vf01.cpp) | `Anim::AnimTransitionData::vf01` | 187 |
 | [008a10b0](../matched/008a10b0_Sort_InsertionByFloat16.cpp) | `Sort_InsertionByFloat16` | 187 |
+| [00630250](../matched/00630250_Netlib_UserIdentifier_ctor_dtor.cpp) | `Netlib::UserIdentifier::ctor_dtor` | 187 |
 | [00833490](../matched/00833490_sr_ThreatObeyCommand_vf0E.cpp) | `sr::ThreatObeyCommand::vf0E` | 186 |
 | [00752170](../matched/00752170_sr_srGameType_vf78.cpp) | `sr::srGameType::vf78` | 186 |
 | [0074c010](../matched/0074c010_Net_GetConnectionStateCode.cpp) | `Net_GetConnectionStateCode` | 186 |
 | [00726da0](../matched/00726da0_sr_ObjectManager_vf02.cpp) | `sr::ObjectManager::vf02` | 186 |
 | [006b1790](../matched/006b1790_PixelStorm_Function_vf0B.cpp) | `PixelStorm::Function::vf0B` | 186 |
 | [0069e4e0](../matched/0069e4e0_PCNetwork_GameClientTransaction_vf01.cpp) | `PCNetwork::GameClientTransaction::vf01` | 186 |
-| [005f7ef0](../matched/005f7ef0_gaia_AIBlackboard_vf04.cpp) | `gaia::AIBlackboard::vf04` | 186 |
-| [00565a20](../matched/00565a20_Obj_CopyStateBlock.cpp) | `Obj_CopyStateBlock` | 186 |
