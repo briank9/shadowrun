@@ -1,0 +1,3 @@
+00739f10	100.0	300	4	-	lazy log channel template 007397c0; bool reads via inline getters give mov al/test al
+008fac30	100.0	60	2	/O2 /Gy /EHsc /arch:SSE2 /MD	ClassData registration, copy of 00593f20 + trailing global store
+00989d20	0.0	30	0	-	CRT gs_report.c: register/segment/pushfd capture is inline __asm in the CRT source, skipped
