@@ -1,0 +1,3 @@
+00422890	100.0	0	0	default	already matched
+0048fe10	75.0	355	38	default	real size 244 (TSV 237); forceinline helper(dst&,n) gives n param-slot shape; p spill late + edi/ebp swap remain
+004d12f0	55.7	188	31	default	Vec<T>::SetCount(0) + Array ResizeKeep, 16-byte float elem; only copy-loop address arithmetic differs (2-byte shift inflates diff)

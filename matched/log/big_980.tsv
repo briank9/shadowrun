@@ -1,0 +1,3 @@
+00418410	100.0	36	4	default	ctor: base data struct (Z8 + Pair{4,4} member ctors, rest in body) + Block + 2 Msg members
+00c1ce10	99.2	434	~110 (mostly scripted sweeps)	/O2 /Gy	Havok x87 Jacobian dot (align16 hkVector4 temps); stuck on x-lane fld/fmul operand swap of one setMul
+00c1f0e0	99.2	80	~26	/O2 /Gy	twin of 00c1ce10 (arg order j,a,b), same x-lane operand swap

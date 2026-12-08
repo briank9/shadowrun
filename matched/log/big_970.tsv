@@ -1,0 +1,3 @@
+00b360b0	71.9	240	34	/O2 /Gy	Havok MOPP VM init; hkBool done fixed scheduling; stuck on lea esi,[ebx+0xd] vs mov esi,0xd
+00b41d70	57.3	337	48	/O2 /Gy	hkMatrix3::setMul FPU (copy a, do-while i=2..0, forceinline _setMul3); x87 term order in row 0 differs
+00b8c78f	100.0	97	6	/O1 /Oy- /Gy	MATCH: tail duplicated per branch (compiler cross-jumps), sum inline not a var, e in own {} -> dead param slot
