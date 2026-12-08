@@ -1,0 +1,3 @@
+00866d50	65.9	1500	25	/O2 /Gy /EHsc /arch:SSE2 /MD	STL list + handle Resolve (sister 0086e860); register allocation stuck (item ptr ebp vs key ebp)
+00b866d2	45.5	900	18	/O1 /Oy- /Gy	only the inline wcscpy loop differs (orig 2 pointer IVs, ours 1 IV with dst-src offset); 1-byte shift drags score
+0051e600	100.0	160	2	-	serializer, sister 0051f380

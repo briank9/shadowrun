@@ -1,0 +1,3 @@
+004bee30	87.6	263	21	-	mulsd dest reg in normalize branch differs (inv temp vs x), conversions scheduled late in original; tried ctor/Set/Scale/loop/double temps/fp:fast
+00587ab0	100.0	7	1	-	real size 349 (TSV 299); copy of sister 00587c10 State_Dispatch
+00592060	100.0	311	8	-	nested CacheIter x3; NO align(8) declspec (and esp,-8 appears anyway; declspec suppressed the xor ebp,ebp zero reg)
