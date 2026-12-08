@@ -1,0 +1,3 @@
+00731d90	100.0	61	5	default	cached index local -> CSE base; stdcall COM vcalls
+0077cbb0	100.0	53	6	default	new PlayerIdentifier(this) via class op new; bool local copy gives mov al/test al
+007bfce0	100.0	21	2	default	inline Range::Contains(v>=lo && v<=hi), float compares in double
