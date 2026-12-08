@@ -1,0 +1,3 @@
+00655760	100.0	180	4	-	lock guard + list walk; count copied to local gives mov eax+cmp ebx
+00672140	96.1	900	16	-	PT local fixes x-before-y order; cursorShow cmp-mem vs mov/test and eax-avoid at GetWindowRect unresolved
+006fa5b0	100.0	240	1	-	dtor: members with inline free/zero dtors + Elem[2] array (eh vector dtor iterator)
