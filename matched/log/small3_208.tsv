@@ -1,0 +1,20 @@
+00429fd0	100.0	40	3	default	Netlib::Moniker copy ctor: key via null-checked ptr, base vptr, memcpy 64 data, own vptr
+004419e0	100.0	9	1	default	CStats::vf0C: null-check tail call to CSRNullScreen::vf0C(int*,int*)
+00448650	100.0	7	1	default	Copy_Records24: 24-byte record copy loop, cdecl
+0044fb80	81.7	54	8	default	CSRSmartlinkHUD::vf12: scene ptr loaded early into ecx; original loads it after the push 1/0/v args (volatile/local variants did not fix)
+0047bf00	100.0	13	2	default	Subsystems_ReleaseAndShutdown: global refcount dec, 9 cdecl shutdown calls at zero
+00488ce0	100.0	11	1	default	Node_FindRecursive: virtual slot1 predicate, recursive sibling walk (thiscall ret 4)
+0048ff60	100.0	15	1	default	BitWriter::ScaleAndPut: thiscall 4 args returns this, local result passed by address to PutBits
+004b82a0	63.3	50	7	default	Obj::DestroyWithCritSection: DeleteCriticalSection, list erase into out-ptr, heap free; reg choice ecx/edx differs
+004be3b0	100.0	18	2	default	Select_ByFloatSign: cdecl float select vs extern const 0.0f; condition written as a >= K
+004f1410	100.0	17	2	default	gaia::gaiaWorld::vf4F: sub-object of global at +0x9c, release then cast fn-ptr slot 0x48 loop
+005180c0	100.0	16	1	default	Adept::JointElement::vf13: base SectorMap::vf13 call, then cast-slot 0x4c loop with &0xffff index
+0051e0a0	100.0	19	2	default	Adept::GameTypeRounds::vf4E: real virtual slots 76 (float) and 104 via a 105-slot struct, tail jmp
+00528460	78.3	28	4	default	Adept::Site::vf02: stdcall WriteSizeWord, cdecl WriteString, stream vcall slot 7; this/stream register roles swapped
+00531050	100.0	23	1	default	Shutdown_ResetFPStateSaver: two cdecl calls on the global (one add esp 8), then zero 3 globals
+005313a0	31.1	41	6	default	DirectX::Rasterizer::vf25: 39-slot struct, real virtual slot 0x98 call; original keeps arr[i]==0 as cmp mem, ours tests a register
+00429b50	100.0	0	0	default	already matched (skipped, STATUS: MATCH on disk)
+0053d3b0	100.0	0	0	default	already matched (skipped, STATUS: MATCH on disk)
+0053d440	100.0	0	0	default	already matched (skipped, STATUS: MATCH on disk)
+00576580	100.0	0	0	default	already matched (skipped, STATUS: MATCH on disk)
+00525b30	100.0	43	6	default	Obj_GetNameRefByMode: if(mode!=0) branch first; volatile n store keeps the zero store inside each branch

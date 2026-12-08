@@ -1,0 +1,35 @@
+// STATUS: MATCH
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
+void __stdcall Mem_FreeOrRelease(int p, void* heap) throw();
+extern void* DAT_011e86d8;
+
+struct WStr {
+    int p;
+    WStr(const wchar_t* s);                // 0x467320
+    ~WStr() {
+        if (p != 0 && InterlockedDecrement((long volatile*)(p - 4)) == 0)
+            Mem_FreeOrRelease(p - 4, DAT_011e86d8);
+    }
+};
+
+void PostAlertCommand(int a, int b);                      // 0x73f630
+void PostAlertCommandText(int a, int b, int c, WStr* t);  // 0x73f7b0
+
+struct Ui { void Refresh(WStr* s); };                     // 0x6f4650
+extern Ui* g_ui;
+
+struct Profile { char pad_0[0xf4]; wchar_t name[1]; };
+
+// FUNCTION: 00714460
+void Shell_ReadConfigString(Profile* prof, bool failed)
+{
+    if (failed) {
+        PostAlertCommand(0, 0x30);
+        return;
+    }
+    if (prof != 0) {
+        WStr s(prof->name);
+        PostAlertCommandText(0, 0x2f, 0, &s);
+        g_ui->Refresh(&s);
+    }
+}

@@ -1,0 +1,20 @@
+005aaa50	100.0	0	0	default	already matched (STATUS: MATCH on disk), skipped
+005ac930	100.0	0	0	default	already matched (STATUS: MATCH on disk), skipped
+0063fdf0	100.0	0	0	default	already matched (STATUS: MATCH on disk), skipped
+00686630	100.0	0	0	default	already matched (STATUS: MATCH on disk), skipped
+00714c00	100.0	0	0	default	already matched (STATUS: MATCH on disk), skipped
+007f6010	100.0	0	0	default	already matched (STATUS: MATCH on disk), skipped
+0080c5d0	100.0	0	0	default	already matched (STATUS: MATCH on disk), skipped
+00819ff0	100.0	0	0	default	already matched (STATUS: MATCH on disk), skipped
+005b80f0	78.3	70	4	default	ar/this register swap (ar esi, this edi); sibling Action_Misc matches with the base call; seconds approximate
+005bdbb0	100.0	20	1	default	vcall slot 0x24c(1) then vcall slot 0x154 -> Sub at +0x144 Check(v); MATCH first try
+005bdbf0	100.0	15	1	default	same shape as vf94 (slot 0x254 + slot 0x154, Sub at +0x144); MATCH first try
+0063a310	100.0	60	3	default	thiscall, lock at +0x100 (Enter/Leave), Find(&key,key) at this+4; bool as 'if (key==this+0x80) return false; return true;' (plain != gave xor eax)
+00652e90	100.0	60	2	default	bool return (mov al,1); Ordinal_72 is a direct stdcall call (not dllimport); field clears in asm order
+006561f0	100.0	70	5	default	bool return; cc!=0 is the fall-through call branch (if/else with return true in else); 'return r&0xffffff00' gave and not xor al,al
+00689190	100.0	80	3	default	cdecl 3 args; if (parent != 0) lea-branch else null src; parent+0x50 reloaded in loop
+00751ff0	75.0	120	6	default	vcall slot 0x1a8 then int field dec; original stores sete cl from the cmp flags of g->f178 (folded to mov byte 0 by ours); best with = 0
+00771bb0	100.0	90	2	default	vcall slot 0xe0 then load obj->f68 before taking &f68 (p[1] for f6c); two extern int compares
+0077ce80	100.0	120	4	default	thiscall wrapper; this passed as int first arg of a thiscall on the global (extern ptr); range test as p2-10U <= 9
+00782f40	70.3	240	9	default	stdcall 4 args; Input(a,b)/Input(a,c)/Slot(a,d) branch layout; original hoists a into edx before the c==-1 test, ours reloads it
+00674c40	100.0	120	3	/O2 /Gy /EHsc	max-with-store via int v; /arch:SSE2 default gives cmov, /EHsc without SSE2 gives jge; compare written as x > field

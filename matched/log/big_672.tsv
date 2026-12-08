@@ -1,0 +1,3 @@
+005ea290	63.5	386	33	default	Polar(from,to) ctor-like returning this; post-call length uses scalar cvtss2sd-mem/cvtsd2ss forms we cannot reproduce (tried casts, helpers, ctor, /fp:fast, /Ox, LTCG)
+005f7fe0	100	138	9	/O2 /Gy /EHsc /arch:SSE2 /MD	real vector<Node*,GameAlloc>; write buckets[i] twice (a Node*& ref CSEs 4*i and spills n)
+006579c0	100	33	1	default	MemTag allocator Free x2 + entry-list walk with vcall slot 12
