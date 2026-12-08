@@ -1,0 +1,3 @@
+005a2c70	100.0	5	1	default	CacheIter walk template (00570700), ushort count via unsigned local
+0064b460	100.0	8	2	default	lazy log channel template (0063d870), static LogObj(2,"dyconet:hive")
+0072a400	100.0	93	12	default	D3D effect params; two align(16) Vec4 locals only laid out right as one Vec4 v[2] array; -1.0/(float)unsigned via x87
