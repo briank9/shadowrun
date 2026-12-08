@@ -1,4 +1,4 @@
-// STATUS: 14.3% structure right (base call, member Reset, vector clear via _Copy_opt); original loads a1-a4 before the 0x60-byte Moniker copy (ebp + 2 spills) and orders the vptr stores differently
+// STATUS: 14.3% structure right (base call, member Reset, vector clear via _Copy_opt, tail from 0x...c3d matches with last/first locals); original loads a1-a4 before the 0x60-byte Moniker copy (ebp + 2 spills) and orders the vptr stores differently
 struct C10 { short s[5]; };
 struct C18 { short s[9]; };
 namespace Netlib {
@@ -24,8 +24,9 @@ struct ElemVec {
   Elem* last;
   Elem* end;
   void clear() {
-    if (first != last)
-      last = _Copy_opt(last, last, first, TagA(), TagB(), TagC());
+    Elem* l = last; Elem* f = first;
+    if (f != l)
+      last = _Copy_opt(l, l, f, TagA(), TagB(), TagC());
   }
 };
 struct MemberA { void Reset(); char pad[0x180]; };
