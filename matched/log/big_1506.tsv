@@ -1,0 +1,3 @@
+007e6100	100.0	73	3	-	WS members + inline refobj release in body
+0083d030	100.0	106	5	-	scoped yp/v block so doubles reuse slots; align16 Transform with int pads
+008ba490	100.0	90	6	-	callee 0x78e7c0 is thiscall on the resolved handle object (ecx kept), pre-order Resolve
