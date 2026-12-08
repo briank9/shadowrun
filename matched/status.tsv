@@ -11220,6 +11220,7 @@ matched/008290e0_Tree_IncrementIter.cpp	9c8fca6be12e	008290e0	Tree_IncrementIter
 matched/00829180_sr_Action_Effect_ctor_dtor.cpp	54bc92beddc2	00829180	sr::Action_Effect::ctor_dtor	100.0	143
 matched/00829210_sr_Action_Effect_vf3A.cpp	cd7d67d826c7	00829210	sr::Action_Effect::vf3A	100.0	5
 matched/00829220_sr_Action_Effect_vf3B.cpp	d7b581b2086d	00829220	sr::Action_Effect::vf3B	100.0	3
+matched/00829230_sr_Action_Effect_ctor_dtor.cpp	f4fa057568e6	00829230	sr::Action_Effect::ctor_dtor	100.0	180
 matched/008293d0_sr_Action_Effect_vf02.cpp	2f32b02ed563	008293d0	sr::Action_Effect::vf02	100.0	158
 matched/008294a0_Str_ReleaseRef.cpp	6bfacff0d91a	008294a0	Str_ReleaseRef	100.0	42
 matched/00829520_Thunk_008290E0.cpp	06c63a2a70c0	00829520	Thunk_008290E0	100.0	12
@@ -13036,6 +13037,7 @@ matched/008c0590_sr_MeleeComboHolder_vf12.cpp	8ede413d1b73	008c0590	sr::MeleeCom
 matched/008c05b0_sr_MeleeComboHolder_vf10.cpp	78cdeafab768	008c05b0	sr::MeleeComboHolder::vf10	100.0	146
 matched/008c0650_sr_MeleeComboHolder_vf15.cpp	ef1623871477	008c0650	sr::MeleeComboHolder::vf15	100.0	43
 matched/008c06d0_std_bad_alloc_ctor_dtor.cpp	a72bc2798475	008c06d0	std::bad_alloc::ctor_dtor	100.0	253
+matched/008c08b0_std_bad_alloc_ctor_dtor.cpp	05e0e63bc4bc	008c08b0	std::bad_alloc::ctor_dtor	96.7	180
 matched/008c0970_sr_MeleeComboHolder_vf00.cpp	2e4589c017c6	008c0970	sr::MeleeComboHolder::vf00	100.0	33
 matched/008c09a0_sr_MeleeComboHolder_vf01.cpp	705ecfe58ced	008c09a0	sr::MeleeComboHolder::vf01	100.0	176
 matched/008c0e20_sr_MeleeComboHolder_vf14.cpp	99bfba6d6ccf	008c0e20	sr::MeleeComboHolder::vf14	100.0	160
@@ -13369,6 +13371,7 @@ matched/008efd20_sr_srPortal_vf32.cpp	e450b05d0e5c	008efd20	sr::srPortal::vf32	1
 matched/008f0400_sr_srPortal_ctor_dtor.cpp	9816891ba9b1	008f0400	sr::srPortal::ctor_dtor	100.0	181
 matched/008f0640_std_bad_alloc_ctor_dtor.cpp	d648b0659eb4	008f0640	std::bad_alloc::ctor_dtor	100.0	250
 matched/008f07c0_Global_ReleaseSingletonM.cpp	b5d214919d84	008f07c0	Global_ReleaseSingletonM	100.0	29
+matched/008f0be0_D3D_PlaneIntersectLineSafe.cpp	1c5c39c20a25	008f0be0	D3D_PlaneIntersectLineSafe	100.0	180
 matched/008f1270_Wrap_FreeMemberPtr3.cpp	e5f622e9fb01	008f1270	Wrap_FreeMemberPtr3	100.0	20
 matched/008f18b0_Obj_CopyVec3ToPairFields.cpp	41727fd0b339	008f18b0	Obj_CopyVec3ToPairFields	100.0	125
 matched/008f21d0_Query_IsHandleEqual.cpp	0fe30511db60	008f21d0	Query_IsHandleEqual	100.0	155
@@ -13397,6 +13400,7 @@ matched/008f9b70_Connect_ForwardIfValidObj.cpp	02f48cc80db7	008f9b70	Connect_For
 matched/008fa0f0_Wrap_PruneInvalidNodes.cpp	70fe91c7cb95	008fa0f0	Wrap_PruneInvalidNodes	100.0	12
 matched/008fa390_Queue_DrainLocked.cpp	bc0d29bef457	008fa390	Queue_DrainLocked	100.0	168
 matched/008fa6c0_List_InsertAfterB.cpp	c703ee986b87	008fa6c0	List_InsertAfterB	100.0	77
+matched/008fa960_sr_srWorld_vf53.cpp	f85cd4f9455e	008fa960	sr::srWorld::vf53	100.0	180
 matched/008faa20_Class_InitCriticalSection.cpp	ad59faf206d0	008faa20	Class_InitCriticalSection	100.0	39
 matched/008fac00_sr_srWorld_vf00.cpp	4aac4d5e9f42	008fac00	sr::srWorld::vf00	100.0	33
 matched/008fad40_Global_ReleaseSingleton_K.cpp	ef84ebb05861	008fad40	Global_ReleaseSingleton_K	100.0	29
@@ -13996,6 +14000,7 @@ matched/00952f50_Obj_SetFlagsAndVec3.cpp	a6480cf06e07	00952f50	Obj_SetFlagsAndVe
 matched/00953080_std_Allocate_Elem14.cpp	fe71e20da1ce	00953080	std::bad_alloc::ctor_dtor	100.0	139
 matched/00953130_Vec3_Store.cpp	03be60f42cab	00953130	Vec3_Store	100.0	33
 matched/00953200_sr__srAIEntity__vf03.cpp	fd5a3b34873a	00953200	sr::srAIEntity::vf03	61.8	121
+matched/00953280_sr_srAIEntity_vf06.cpp	92b4836a8529	00953280	sr::srAIEntity::vf06	76.1	180
 matched/00954630_List_InitIterator.cpp	b83b3b2c6bc4	00954630	List_InitIterator	100.0	31
 matched/00954660_Wrap_TreeIterPrevNode.cpp	af43483533ea	00954660	Wrap_TreeIterPrevNode	100.0	15
 matched/00954680_Buffer_Reset.cpp	83a03066c554	00954680	Buffer_Reset	100.0	46
@@ -14146,6 +14151,7 @@ matched/009807b0_sr_ObjectDamageUpdate_vf08.cpp	730bb863785a	009807b0	sr::Object
 matched/00980850_sr_SimpleObjectDamageUpdate_ctor_dtor.cpp	e5b9c97da24e	00980850	sr::SimpleObjectDamageUpdate::ctor_dtor	100.0	132
 matched/00980a20_sr_SimpleObjectDamageUpdate_vf08.cpp	212254d95e59	00980a20	sr::SimpleObjectDamageUpdate::vf08	96.2	79
 matched/00980a70_sr_SimpleObjectDamageUpdate_vf09.cpp	2db8c50c960a	00980a70	sr::SimpleObjectDamageUpdate::vf09	100.0	156
+matched/00980be0_Obj_FlushStateDefaults.cpp	a0e053666a8e	00980be0	Obj_FlushStateDefaults	100.0	180
 matched/00981b80_BipedPositionUpdate_vf0B.cpp	afb100ddc8cd	00981b80	sr::BipedPositionUpdate::vf0B	100.0	37
 matched/00981bb0_Class_FreeNestedBuffers.cpp	1d1386557bbf	00981bb0	Class_FreeNestedBuffers	100.0	157
 matched/00981c50_sr_CollidablePositionUpdate_vf0B.cpp	8a690b8cf085	00981c50	sr::CollidablePositionUpdate::vf0B	100.0	35

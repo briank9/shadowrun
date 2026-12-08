@@ -1,0 +1,3 @@
+008fa960	100.0	40	1	default	IsA check, srEmitter::Create+CopyFrom, ScopedLock(cs=c;Enter(c)) + list insert, else base vf53
+00953280	76.1	316	49	default	structure right (inline Obj::GetActor gives lea); reg alloc of state-index block differs (ebx/ecx/edx)
+00980be0	100.0	47	4	default	ctor: zero int3/float3 sub-structs with ctors, guarded static identity Quat (extern const floats), memberwise copy, pack call

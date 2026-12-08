@@ -1,0 +1,3 @@
+00829230	100.0	78	5	default	dtor: WS member release via local q=p-4 (loads p before heap)
+008c08b0	96.7	218	28	/O2 /Gy /EHsc /arch:SSE2 /MD	new MeleeComboHolder factory; or eax,-1 scheduled before f34 store (volatile f34 gets closest)
+008f0be0	100.0	55	2	default	thiscall Plane::Intersect(out, seg) -> D3DXPlaneIntersectLine; fail value = extern const float zero read into a local
