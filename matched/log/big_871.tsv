@@ -1,0 +1,3 @@
+006fd1a0	100.0	60	2	-	Color memberwise operator= for movss copies
+007391b0	100.0	60	1	-	log-singleton template from 00679c10 + delete via virtual dtor
+0076dd50	100.0	180	4	-	custom Array<8-byte POD> forceinline operator= (implicit struct copy, not memberwise)
