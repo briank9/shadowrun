@@ -1,0 +1,3 @@
+00baebcb	100.0	0	1	/O1 /Gy /Gz	already matched (png_init_read_transformations), verified
+00bb3b4f	100.0	0	1	/O1 /Oy- /Gy /Gz	already matched (zlib adler32), verified
+004148a0	100.0	48	6	default	NetLock guard + default Moniker local passed to UserIdentifier_Create; tbl value in a named local

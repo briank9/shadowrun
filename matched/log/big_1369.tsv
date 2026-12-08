@@ -1,0 +1,3 @@
+0080ef40	100.0	36	1	default	copy of Bot_Fire vf01 shape
+0093fff0	100.0	35	2	default	sister of Biped vf98; empty Table struct needs int d for 4-byte stride
+00b82549	80.8	124	16	/O1 /Oy- /GS- /Gy (tried /Ob1, /O2 /Os, ltcg)	stuck on block layout: original places Wrap_LookupStringResult branch after the hLinked-detach code (tail-merged Lookup call); 12 source shapes (goto, inline helper, swapped ifs) all keep it inline

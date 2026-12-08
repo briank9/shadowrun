@@ -1,0 +1,3 @@
+004306b0	100.0	6	1	default	already MATCH (existing file)
+004680b0	100.0	11	1	default	copy of sister 00467f70 with 16 floats
+00518930	100.0	73	6	default	virtual dtor; count read via 4-byte Cnt struct copy (dword load + ax); WS release via inline Free(s-4)

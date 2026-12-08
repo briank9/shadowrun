@@ -1,0 +1,3 @@
+0075dcf0	100.0	120	1	/O2 /Gy /EHsc /arch:SSE2 /MD	virtual dtor, GameAlloc std::vectors + RefBuf/PtrPair members
+007d02e0	85.1	1500	36	default	lazy log + LockGuard + double copy via local; vcall and clock-load regs swapped (eax vs edx/ecx)
+00837c10	100.0	420	4	/O2 /Gy /EHsc /arch:SSE	mid-order handle Resolve; x87 fadd/fcompi + comiss = /arch:SSE (not SSE2); double len vs float sum

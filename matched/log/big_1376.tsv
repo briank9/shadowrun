@@ -1,0 +1,3 @@
+00bb67af	100.0	31	2	/O1 /Oy- /Gy /Gz	sister of 00bb66b8; static Grow (esi,eax); else c=0 branch
+00bb94d6	100.0	0	0	/O1 /Gy /Gz	already MATCH (zlib inflate_trees_dynamic)
+00b8ef96	100.0	23	1	/O1 /Oy- /Gy	switch cases in layout order 0x29,0x28,0x10,0; inline Rebuild helper
