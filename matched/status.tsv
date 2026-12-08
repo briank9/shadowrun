@@ -2644,6 +2644,7 @@ matched/004ae160_std_bad_alloc_ctor_dtor.cpp	f074fcba25be	004ae160	std::bad_allo
 matched/004ae260_Anim_SpeedBlendHolderSlot_vf01.cpp	e39e2dc7ce08	004ae260	Anim::SpeedBlendHolderSlot::vf01	100.0	100
 matched/004ae320_std_bad_alloc_ctor_dtor.cpp	d15249e2b867	004ae320	std::bad_alloc::ctor_dtor	100.0	250
 matched/004ae6c0_Anim_AnimSpeedBlender_vf00.cpp	b9ddbf0dab81	004ae6c0	Anim::AnimSpeedBlender::vf00	100.0	33
+matched/004ae850_Anim_AnimSpeedBlender_vf02.cpp	36016c1f4205	004ae850	Anim::AnimSpeedBlender::vf02	100.0	160
 matched/004af390_std_bad_alloc_ctor_dtor.cpp	f376e1db7429	004af390	std::bad_alloc::ctor_dtor	100.0	250
 matched/004af540_Global_ReleaseSingletonA.cpp	96bbf82dee97	004af540	Global_ReleaseSingletonA	100.0	29
 matched/004af570_Anim_AnimStateEngine_vf1B.cpp	34a217dc8ba1	004af570	Anim::AnimStateEngine::vf1B	100.0	10
@@ -2668,6 +2669,7 @@ matched/004b1770_Anim_AnimStateEngine_vf10.cpp	d25ed4640463	004b1770	Anim::AnimS
 matched/004b1df0_Anim_AnimStateEngine_vf00.cpp	afbf67ba60df	004b1df0	Anim::AnimStateEngine::vf00	100.0	33
 matched/004b1e20_std_bad_alloc_ctor_dtor.cpp	050463c1e9a9	004b1e20	std::bad_alloc::ctor_dtor	100.0	250
 matched/004b2030_Global_ReleaseSingleton_A.cpp	ca5019664e1c	004b2030	Global_ReleaseSingleton_A	100.0	29
+matched/004b2280_std_bad_alloc_ctor_dtor.cpp	8cc18b1fe018	004b2280	std::bad_alloc::ctor_dtor	100.0	160
 matched/004b2320_Anim_AnimTransitionData_vf00.cpp	201c47e94208	004b2320	Anim::AnimTransitionData::vf00	100.0	33
 matched/004b2350_std_bad_alloc_ctor_dtor.cpp	e8cfb638ee0e	004b2350	std::bad_alloc::ctor_dtor	100.0	250
 matched/004b2490_Global_DeleteSingleton.cpp	8f303bca728f	004b2490	Global_DeleteSingleton	100.0	29
@@ -3248,6 +3250,7 @@ matched/004e4060_Obj_DestroyAndFree.cpp	e1042973f488	004e4060	Obj_DestroyAndFree
 matched/004e44b0_Tree_InitHeaderNode.cpp	dcf6ee95f2ad	004e44b0	Tree_InitHeaderNode	100.0	43
 matched/004e44e0_Tree_InitSentinel.cpp	c848961c96b5	004e44e0	Tree_InitSentinel	100.0	43
 matched/004e4510_Adept_WSoundIO_Dtor.cpp	e1987ea17957	004e4510	Adept_WSoundIO_Dtor	100.0	33
+matched/004e4cf0_CritSec_DestroyAndFree.cpp	d866f5dfda19	004e4cf0	CritSec_DestroyAndFree	100.0	160
 matched/004e4d90_Singleton_ReleaseMain.cpp	366e2723c32c	004e4d90	Singleton_ReleaseMain	100.0	34
 matched/004e4dc0_Adept_WSoundManager_vf00.cpp	5a4f17ee3989	004e4dc0	Adept::WSoundManager::vf00	100.0	33
 matched/004e4f30_Adept_MainThread_vf00.cpp	8057dcca9e12	004e4f30	Adept::MainThread::vf00	100.0	33
@@ -4170,6 +4173,7 @@ matched/00530b30_Wrap_ForwardToVtable13c.cpp	dad0d7a7e0dd	00530b30	Wrap_ForwardT
 matched/00530bd0_Vec8_PushBack.cpp	7f509dec1f54	00530bd0	Vec8_PushBack	100.0	170
 matched/00531090_DirectX_Rasterizer_vf09.cpp	9dab79fcded0	00531090	DirectX::Rasterizer::vf09	0.0	10
 matched/005311f0_DirectX_Rasterizer_vf19.cpp	b74f5872e032	005311f0	DirectX::Rasterizer::vf19	100.0	15
+matched/00531250_DirectX_Rasterizer_vf1C.cpp	0dc5064de82f	00531250	DirectX::Rasterizer::vf1C	100.0	160
 matched/005312f0_DirectX_Rasterizer_vf2E.cpp	b4ab320999cf	005312f0	DirectX::Rasterizer::vf2E	100.0	27
 matched/00531310_DirectX_Rasterizer_vf2F.cpp	395505590160	00531310	DirectX::Rasterizer::vf2F	100.0	31
 matched/00531330_DirectX_Rasterizer_vf30.cpp	3caa0a22a82c	00531330	DirectX::Rasterizer::vf30	100.0	32
@@ -4896,6 +4900,7 @@ matched/00582100_Thunk_ClearA.cpp	109700278720	00582100	Thunk_ClearA	100.0	12
 matched/005822a0_Dtor_FreeSubBuffer.cpp	62734beb3a11	005822a0	Dtor_FreeSubBuffer	100.0	21
 matched/005822c0_Generic_TriggeredThread_ctor_dtor.cpp	74c2935c779f	005822c0	Generic::TriggeredThread::ctor_dtor	100.0	153
 matched/005825a0_gaia_gaiaThread_vf00.cpp	6f4fa0a903d5	005825a0	gaia::gaiaThread::vf00	100.0	33
+matched/005829a0_gaia_gaiaThread_vf01.cpp	b2e0df663251	005829a0	gaia::gaiaThread::vf01	94.4	160
 matched/00582f00_Dtor_ScalarDeleting_00582f00.cpp	79218c271618	00582f00	Dtor_ScalarDeleting_00582f00	100.0	33
 matched/00582f30_Obj_CloseAndMaybeFree.cpp	26ffc0dd7ed4	00582f30	Obj_CloseAndMaybeFree	100.0	33
 matched/00582f60_w_SetEvent.cpp	8a9e0625f3e0	00582f60	w_SetEvent	100.0	24
@@ -4917,6 +4922,7 @@ matched/00583e70_w_memmove_s.cpp	b14a0c0eb902	00583e70	w_memmove_s	100.0	56
 matched/00583ec0_w_memmove_s.cpp	9d1e48d2b2f5	00583ec0	w_memmove_s	100.0	56
 matched/00583f60_w_memmove_s.cpp	ed871b6e9fdb	00583f60	w_memmove_s	100.0	49
 matched/00583fa0_w_memmove_s.cpp	6e595201b51b	00583fa0	w_memmove_s	100.0	49
+matched/005843b0_Sync_ResetTwoLockedLists.cpp	616080d57997	005843b0	Sync_ResetTwoLockedLists	100.0	160
 matched/00584450_Array_FillNDwords2.cpp	fe4e9e7fd8df	00584450	Array_FillNDwords2	100.0	46
 matched/00584480_Array_FillDwords.cpp	85eccc25240b	00584480	Array_FillDwords	100.0	46
 matched/005844b0_Vector_InsertDwords.cpp	64bb1fe0b43a	005844b0	Vector_InsertDwords	100.0	439

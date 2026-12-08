@@ -1,0 +1,3 @@
+00531250	100.0	70	1	default	D3D SetRenderState(scissor,0)+Clear via fn-ptr vtable slots, optional-ptr flags
+005829a0	94.4	1100	42	default (also tried no-SSE2, /Ox, /Ob1, LTCG)	thread loop; volatile stop flag; leftover eax/ecx/edx rotation not fixed by loop shapes/wrappers
+005843b0	100.0	40	1	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 vector::clear() on two vector* members under CS lock
