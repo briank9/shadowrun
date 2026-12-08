@@ -1,0 +1,3 @@
+00474540	100.0	700	20	/O2 /Gy /EHsc /arch:SSE2 /MD	NRVO String Mid(); /MD for imported strnlen; loop test via operator const char* + (*this)[i] (order [eax+esi])
+0049a170	100.0	240	1	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 deque<T*> front/pop_front (_SECURE_SCL 0), local Ref with out-of-line ctor/dtor
+004b2e50	100.0	300	3	default	handle-table mid-order Resolve; Anim* m = f28 local before the ?: float store

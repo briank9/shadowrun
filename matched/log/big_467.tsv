@@ -1,0 +1,3 @@
+008e5680	45.1	307	27	/O2 /Gy /EHsc /arch:SSE2 /MD	vector erase loop: original keeps p+1 CSE (lea ecx) w/o strength reduction + memmove_s hoisted to ebp; std::vector erase SRs p+1 into ebp
+008e6d80	100.0	44	3	default	vcall arg loaded before vptr: copy arg into a local first
+008efba0	100.0	40	1	default	virtual dtor, 3 List members drained in body (EH states from FuncInfo 0x10865b0)

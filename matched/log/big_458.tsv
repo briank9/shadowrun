@@ -1,0 +1,3 @@
+00ba35dc	100.0	240	3	/O1 /Oy- /Gy	x87 bezier bounds; local copy of out ptr + do-while fixed esi/edi
+00bd95e0	100.0	120	1	default	hkArrayUtil::_reserveMore; copied 00bd9550 helpers
+0042c710	72.5	900	16	default (tried ltcg)	Slot() inline wrapper + separate idx fixed call order/phi; zero-in-ebx CSE remains (tried bool, inline helpers, refs)
