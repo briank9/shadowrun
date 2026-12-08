@@ -1,0 +1,3 @@
+00bb49d0	50.9	0	34	/O1 /Oy- /Gy	TrueType cmap fmt4 lookup; original spills start var to dead param slot, could not reproduce
+00483d60	100.0	0	5	-	ctor: CritSect+Ptr+Vec<Array> members, members from EH unwind map; Reserve tail store duplicated per branch
+00488f00	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	ClassData registration template (0046c080), base ClassData directly, heap 0x12768f0
