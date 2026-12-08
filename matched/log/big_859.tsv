@@ -1,0 +1,3 @@
+006fb5a0	100.0	65	4	-	Pool::Acquire (lock, pop back of free vector via resize, else new T 0xa0)
+00701360	100.0	40	2	-	game Array<{int,float}> Resize(count+1) inline + two field stores (int a, float b params)
+00714130	100.0	315	44	-	local name table + WS temp; register rotation fixed by unsigned lang local declared before the array (Mem_FreeOrRelease throw() drops -1 state)

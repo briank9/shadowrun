@@ -1,0 +1,32 @@
+// STATUS: MATCH
+struct Ref {
+  int h;
+  Ref();                          // 0x00489070
+  ~Ref();                         // 0x00489250
+  Ref& operator=(const Ref& o);   // 0x00489230
+  void CallVirt0C(int a);         // 0x00489150
+};
+
+struct RingQueue {
+  Ref Drain();                    // 0x004b5380
+};
+
+namespace Adept {
+struct SectorMap {
+  virtual void vf00();
+  char pad_4[0x24];
+  RingQueue queue;                // +0x28
+  char pad_2c[0x58];
+  unsigned flags;                 // +0x84
+  void vf15();
+};
+
+// FUNCTION: 00544440
+void SectorMap::vf15()
+{
+  flags |= 0x300;
+  Ref p;
+  while ((p = queue.Drain()).h != 0)
+    p.CallVirt0C(0);
+}
+}
