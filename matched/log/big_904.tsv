@@ -1,0 +1,3 @@
+004b0690	100.0	60	2	-	first try
+004b0780	100.0	40	2	-	first try
+0050fc00	100.0	70	3	-	ushort->int locals remove movzx

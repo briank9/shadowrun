@@ -1,0 +1,3 @@
+0088d090	87.9	260	27	-	float->uint reload of clamped value lands in ecx before cmp (orig eax after cmp); secure-value Get/Set inline
+008c2ab0	100.0	40	1	-	handle-table Resolve mid order x2
+008c9140	38.1	250	24	-	structure/calls all right; callee-saved reg rotation + out-ptr reg differ; plain int counter gives loop-alignment pad (34.5)
