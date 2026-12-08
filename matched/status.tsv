@@ -7075,6 +7075,7 @@ matched/00654540_Netlib_LiveAdvertisedGame_vf00.cpp	a062a50498d7	00654540	Netlib
 matched/00654570_w_wcscpy_s.cpp	a1f35d373de3	00654570	w_wcscpy_s	100.0	26
 matched/00654590_Netlib_CGameSearchBase_vf02.cpp	65b60c6b063a	00654590	Netlib::CGameSearchBase::vf02	100.0	26
 matched/00654b50_Net_ResetBuffers.cpp	b81f3b0f62e7	00654b50	Net_ResetBuffers	100.0	145
+matched/00654df0_Netlib_KeyPair_ctor_dtor.cpp	9b3ce733a241	00654df0	Netlib::KeyPair::ctor_dtor	91.0	167
 matched/00654f40_RingBuffer_GetAvailableCount.cpp	0968b341e033	00654f40	RingBuffer_GetAvailableCount	100.0	36
 matched/00654f70_List_AllocNodeLink48.cpp	c710ebab7fc2	00654f70	List_AllocNodeLink48	100.0	89
 matched/00655020_List_InsertNodeAtTail.cpp	a5bcdeadf12c	00655020	List_InsertNodeAtTail	100.0	87
@@ -8006,6 +8007,7 @@ matched/006b1650_PixelStorm_Function_vf05.cpp	6c4dadc729f3	006b1650	PixelStorm::
 matched/006b1660_PixelStorm_Function_vf06.cpp	99ea7ae5baf6	006b1660	PixelStorm::Function::vf06	100.0	3
 matched/006b1670_PixelStorm_Function_vf07.cpp	184a3956bbf4	006b1670	PixelStorm::Function::vf07	100.0	3
 matched/006b1680_PixelStorm_Function_vf08.cpp	ea38e2b039ed	006b1680	PixelStorm::Function::vf08	100.0	3
+matched/006b16b0_std_bad_alloc_ctor_dtor.cpp	d519b34ec58b	006b16b0	std::bad_alloc::ctor_dtor	100.0	167
 matched/006b1760_PixelStorm_Function_vf00.cpp	9d52ff1d2a6b	006b1760	PixelStorm::Function::vf00	100.0	33
 matched/006b1850_std_bad_alloc_ctor_dtor.cpp	1763c93736b2	006b1850	std::bad_alloc::ctor_dtor	100.0	249
 matched/006b1b00_PixelStorm_Function_vf09.cpp	ae4e2f4310f2	006b1b00	PixelStorm::Function::vf09	100.0	33
@@ -8894,6 +8896,7 @@ matched/0072f840_Connect_RefreshHandle18c.cpp	bb0421656ad4	0072f840	Connect_Refr
 matched/0072f8d0_Connect_InitParamError.cpp	89851a5c71dd	0072f8d0	Connect_InitParamError	100.0	134
 matched/0072f960_Connect_RefreshHandle194.cpp	3c38069491db	0072f960	Connect_RefreshHandle194	100.0	134
 matched/0072f9f0_Connect_ResolveAndCacheParam.cpp	25f8266b6836	0072f9f0	Connect_ResolveAndCacheParam	100.0	134
+matched/0072fa80_Connect_CollectParamValues.cpp	2b267b307217	0072fa80	Connect_CollectParamValues	91.0	167
 matched/007305e0_sr_srConfig_vf00.cpp	41d961250c72	007305e0	?	0.0	0
 matched/00731250_std_bad_alloc_ctor_dtor.cpp	1276cb5cccba	00731250	std::bad_alloc::ctor_dtor	100.0	250
 matched/00731360_Stub_Empty.cpp	81b2fb947690	00731360	Stub_Empty	100.0	1
@@ -9125,12 +9128,14 @@ matched/00752150_sr_srGameType_vf2B.cpp	05cf5472b8b0	00752150	sr::srGameType::vf
 matched/00752230_sr_srGameType_vf74.cpp	ab937f22330a	00752230	sr::srGameType::vf74	100.0	147
 matched/007522d0_sr_srGameType_vf58.cpp	6ba77a7cf232	007522d0	sr::srGameType::vf58	100.0	47
 matched/00752300_sr_srGameType_vf60.cpp	fb00c767c542	00752300	sr::srGameType::vf60	100.0	22
+matched/00752320_sr_srGameType_vf4E.cpp	a42e41cc50ce	00752320	sr::srGameType::vf4E	100.0	167
 matched/00752550_sr_srGameType_vf8F.cpp	4543845e00ea	00752550	sr::srGameType::vf8F	84.8	132
 matched/00752710_sr_srGameType_vf1F.cpp	a35afa466b85	00752710	sr::srGameType::vf1F	100.0	21
 matched/00752730_sr_srGameType_vf20.cpp	46e7160391c6	00752730	sr::srGameType::vf20	100.0	21
 matched/007527a0_sr_srGameType_vf8E.cpp	fd0dce9a011b	007527a0	sr::srGameType::vf8E	100.0	129
 matched/00752880_Vec_SizeInDwords.cpp	62a38061c7e8	00752880	Vec_SizeInDwords	100.0	25
 matched/007528e0_sr_srGameType_vf65.cpp	734bb774a8af	007528e0	sr::srGameType::vf65	100.0	1
+matched/00752a80_Game_CheckStateMatch.cpp	c280b3118640	00752a80	Game_CheckStateMatch	100.0	167
 matched/00752c30_sr_srGameType_vf69.cpp	b672d54d8623	00752c30	sr::srGameType::vf69	100.0	141
 matched/00752cc0_Obj_IsKindSet3459.cpp	49554c70246f	00752cc0	Obj_IsKindSet3459	100.0	64
 matched/00752f20_ForEach_CallVirtualUpdate.cpp	e847ce49dec5	00752f20	ForEach_CallVirtualUpdate	100.0	131
@@ -9227,6 +9232,7 @@ matched/007605c0_sr_SrVoiceDataPipe_vf06.cpp	ef7b5bf0e3b8	007605c0	sr::SrVoiceDa
 matched/00760660_sr_SrVoiceDataPipe_vf05.cpp	1bfb12ba42c2	00760660	sr::SrVoiceDataPipe::vf05	8.7	46
 matched/007606b0_sr_SrGameDataPipeFactory_CreateVoiceDataPipe.cpp	495f8064a201	007606b0	sr::SrGameDataPipeFactory::CreateVoiceDataPipe	100.0	104
 matched/00760720_sr_SrPartyDataPipeFactory_vf01.cpp	b710f2d4dba2	00760720	sr::SrPartyDataPipeFactory::vf01	100.0	104
+matched/00760790_sr_SrGameDataPipe_vf05.cpp	11473c40e786	00760790	sr::SrGameDataPipe::vf05	100.0	167
 matched/00760c50_sr_SrVoiceDataPipe_vf07.cpp	4e01551d0b0d	00760c50	sr::SrVoiceDataPipe::vf07	100.0	148
 matched/00761290_Global_ReleaseObj_0195414c.cpp	285735f6bdae	00761290	Global_ReleaseObj_0195414c	100.0	29
 matched/00761330_sr_srGameTypeDeathMatch_vf97.cpp	c0e171fee2a3	00761330	sr::srGameTypeDeathMatch::vf97	100.0	9
