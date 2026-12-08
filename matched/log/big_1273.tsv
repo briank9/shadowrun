@@ -1,0 +1,3 @@
+00642b90	96.5	186	17	-	tail log-arg register rotation; dead st store = volatile local
+00684a30	100.0	92	3	-	member subobject + null-checked base cast; GS from char pad
+00a6d310	100.0	37	1	/O2 /Gy /EHsc	twin of 00bdbd80 (Havok ray cast setup, extra arg, body10 at +0x44)

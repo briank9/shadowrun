@@ -1,0 +1,3 @@
+00b9f543	100.0	120	2	/O1 /Oy- /Gy	switch; empty case 0x286 needs return 0
+0043cf70	96.9	600	35	/O2 /Gy /EHsc /arch:SSE2	stuck: f4-load register rotation after inlined size(); Count with n=0 pre-def fixes rotation but breaks layout
+0047f130	100.0	200	1	default	WS(char*) + wide WStr (inline ctor->Assign, nested-if dtor via Free) locals
