@@ -1,0 +1,3 @@
+0056fb10	100.0	60	1	-	virtual dtor body: inline handle release (volatile Resolve, mid order) + TableRef member
+005f8fc0	100.0	240	3	-	atan2f + int-mask fabs helper; !(a<=eps && b<=eps) gives comisd eps,a; jb
+00653200	100.0	120	1	-	adapted sister vf04 (00653140): LockGuard + KeyPair local + Unregister

@@ -1,0 +1,3 @@
+0080e3f0	100.0	38	2	-	handle Resolve + 2 real vcalls, volatile float temp
+0083d4a0	100.0	26	2	-	member struct TA ctor (1,0,-999999,false) + inline static MaxVec, memberwise Vec3 operator=
+00847950	100.0	34	3	-	thiscall Add(item): new Wrapper (class op new/bad_alloc) passed to inline by-value Push -> dead arg slot
