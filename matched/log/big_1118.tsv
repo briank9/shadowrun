@@ -1,0 +1,3 @@
+00aa6260	100.0	26	3	default	hkpWorld::getWorldAsSystems; static reg-ABI helpers in file, ctor throw()
+00ba9c1f	97.2	303	58	/O1 /Oy- /Gy	XUI font find-or-create; tmp/f copy pair + *out=0 inside both clamp branches; FindMatch result reg order differs
+0045fcb0	100.0	18	1	default	13x GetChildById(L"..", &m_h[i]) thiscall on base
