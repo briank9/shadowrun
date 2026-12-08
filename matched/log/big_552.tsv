@@ -1,0 +1,3 @@
+00775040	100.0	120	1	default	handle-table pre order, memberwise Vec3 copy
+007a4bf0	100.0	420	8	default	all members in one __forceinline member struct ctor (xor after vptr)
+007ac890	100.0	300	1	default	Identifier(Pair+IdHead) template from 00949c50, two Identifiers by value
