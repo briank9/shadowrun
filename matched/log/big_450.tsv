@@ -1,0 +1,3 @@
+006532d0	100.0	240	2	default	lock guard + bool expr (mov eax,1 form from plain && assignment)
+00656d60	100.0	300	2	default	intrusive list unlink via locals; class operator delete + inline member dtor
+006583e0	100.0	420	8	default	ctor; field=g; if(field) field->AddRef() gives mov eax,[g]; mov ecx,eax

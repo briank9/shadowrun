@@ -7056,6 +7056,7 @@ matched/00653070_Netlib_CQosManager_vf08.cpp	2f385e46af1b	00653070	Netlib::CQosM
 matched/006530a0_Array_DestroyEntries0x60.cpp	82d620f3ea57	006530a0	Array_DestroyEntries0x60	100.0	22
 matched/00653120_Netlib_CMessageBasedQosProber_vf01.cpp	226448269242	00653120	Netlib::CMessageBasedQosProber::vf01	100.0	8
 matched/00653130_Netlib_CMessageBasedQosProber_vf02.cpp	10666fc24735	00653130	Netlib::CMessageBasedQosProber::vf02	100.0	10
+matched/006532d0_Netlib_CMessageBasedQosProber_vf08.cpp	51c4c049f5f7	006532d0	Netlib::CMessageBasedQosProber::vf08	100.0	166
 matched/006533a0_Netlib_CMessageBasedQosManager_vf0A.cpp	818cea27b768	006533a0	Netlib::CMessageBasedQosManager::vf0A	100.0	3
 matched/006533b0_Netlib_CMessageBasedQosManager_vf0B.cpp	a61e772f4b69	006533b0	Netlib::CMessageBasedQosManager::vf0B	100.0	3
 matched/006533c0_Netlib_CMessageBasedQosManager_vf00.cpp	da300b448e8f	006533c0	Netlib::CMessageBasedQosManager::vf00	100.0	30
@@ -7092,11 +7093,13 @@ matched/00656720_Netlib_CMessageBasedQosManager_vf04.cpp	239eb012040a	00656720	N
 matched/00656950_Netlib_LiveAdvertisedGame_vf02.cpp	ab3567ef581b	00656950	Netlib::LiveAdvertisedGame::vf02	100.0	7
 matched/00656990_Net_AllocRecvBuffer.cpp	32bca9f9344b	00656990	Net_AllocRecvBuffer	100.0	158
 matched/00656d30_List_DrainAndMaybeFree.cpp	ced230130301	00656d30	List_DrainAndMaybeFree	100.0	33
+matched/00656d60_List_RemoveMatchingEntries.cpp	ec311cad65b4	00656d60	List_RemoveMatchingEntries	100.0	166
 matched/006580c0_Netlib_CGameSearchBase_ctor_dtor.cpp	d6dcc766621d	006580c0	Netlib::CGameSearchBase::ctor_dtor	100.0	113
 matched/00658140_Netlib_CGameSearchBase_vf04.cpp	e4e47f495e44	00658140	Netlib::CGameSearchBase::vf04	100.0	42
 matched/00658170_Netlib_GameSearch_ctor_dtor.cpp	4c880428833a	00658170	Netlib::GameSearch::ctor_dtor	100.0	141
 matched/00658200_Netlib_GameSearch_vf06.cpp	85c6574f697e	00658200	Netlib::GameSearch::vf06	100.0	7
 matched/00658210_Netlib_GameSearch_ctor_dtor.cpp	f6c1cc98983d	00658210	Netlib::GameSearch::ctor_dtor	100.0	129
+matched/006583e0_Netlib_FriendGameSearch_ctor_dtor.cpp	e67a802fefe3	006583e0	Netlib::FriendGameSearch::ctor_dtor	100.0	166
 matched/00658490_Netlib_FriendGameSearch_ctor_dtor.cpp	b86b5e34c137	00658490	Netlib::FriendGameSearch::ctor_dtor	100.0	136
 matched/00658670_Netlib_CGameSearchBase_vf00.cpp	53b234167a0f	00658670	Netlib::CGameSearchBase::vf00	100.0	30
 matched/00658690_Netlib_GameSearch_vf00.cpp	f4cca0c6f6d1	00658690	Netlib::GameSearch::vf00	100.0	30
@@ -7638,6 +7641,7 @@ matched/00689350_PCNetwork_GameUserCreateRequestMessage_vf02.cpp	47f4710e2bd0	00
 matched/00689380_Obj_FreeAndClearThree4.cpp	f6441f047913	00689380	Obj_FreeAndClearThree4	100.0	46
 matched/006893b0_Tree_CopyAssign.cpp	1918a65e9ecd	006893b0	Tree_CopyAssign	100.0	117
 matched/00689430_Tree_CopyNodesRecursive.cpp	703d01b72325	00689430	Tree_CopyNodesRecursive	100.0	178
+matched/006894f0_Tree_CopyNodesRecursive2.cpp	60c6a2ee1524	006894f0	Tree_CopyNodesRecursive2	100.0	187
 matched/006896d0_Wrap_Forward3ArgsToHelper.cpp	9ccf2ddb41e2	006896d0	Wrap_Forward3ArgsToHelper	100.0	43
 matched/00689710_Wrap_CopyBackwardRecords58.cpp	e1a1a24c5015	00689710	Wrap_CopyBackwardRecords58	100.0	43
 matched/00689740_w_memmove_s.cpp	9d5b290ed9cd	00689740	w_memmove_s	100.0	49
@@ -8337,6 +8341,7 @@ matched/006dc450_PixelStorm_Singleton_vf0E.cpp	cf9fa0ad6c96	006dc450	PixelStorm:
 matched/006dc470_PixelStorm_Singleton_vf0F.cpp	e2c3afd4fcb3	006dc470	?	0.0	0
 matched/006dc490_PixelStorm_Singleton_vf12.cpp	39a534ca705f	006dc490	?	0.0	0
 matched/006dc670_Singleton_DestroyG.cpp	2a2e7c230f61	006dc670	Singleton_DestroyG	100.0	29
+matched/006dc6e0_PixelStorm_EmitterCube_ctor_dtor.cpp	4bd1f6379e48	006dc6e0	PixelStorm::EmitterCube::ctor_dtor	100.0	166
 matched/006dc7e0_PixelStorm_EmitterCube_vf00.cpp	ed1307c59100	006dc7e0	PixelStorm::EmitterCube::vf00	100.0	33
 matched/006dc990_std_bad_alloc_ctor_dtor.cpp	d4b7cf335fbc	006dc990	std::bad_alloc::ctor_dtor	100.0	253
 matched/006dca90_PixelStorm_EmitterCube_vf0E.cpp	22dcb29de17c	006dca90	PixelStorm::EmitterCube::vf0E	100.0	20
@@ -8377,6 +8382,7 @@ matched/006e2130_PixelStorm_HighCapacityEmitterPointList_ctor_dtor.cpp	8434afe68
 matched/006e2160_PixelStorm_HighCapacityEmitterPointList_vf0F.cpp	03124422d815	006e2160	PixelStorm::HighCapacityEmitterPointList::vf0F	100.0	163
 matched/006e2e20_std_bad_alloc_ctor_dtor.cpp	1201a403624c	006e2e20	std::bad_alloc::ctor_dtor	100.0	253
 matched/006e2f20_Singleton_Release_E.cpp	bb7a92963c4c	006e2f20	Singleton_Release_E	100.0	29
+matched/006e2f50_PixelStorm_HighCapacityEmitterBone_vf0F.cpp	dd6c8b9e6fe6	006e2f50	PixelStorm::HighCapacityEmitterBone::vf0F	100.0	166
 matched/006e3610_PixelStorm_HighCapacityEmitterBone_ctor_dtor.cpp	1ff62a5938c2	006e3610	PixelStorm::HighCapacityEmitterBone::ctor_dtor	100.0	135
 matched/006e4420_PixelStorm_HighCapacityEmitterBone_vf00.cpp	a18f55d578b9	006e4420	PixelStorm::HighCapacityEmitterBone::vf00	100.0	33
 matched/006e4450_std_bad_alloc_ctor_dtor.cpp	2755e9483468	006e4450	std::bad_alloc::ctor_dtor	100.0	253
