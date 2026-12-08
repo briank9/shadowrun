@@ -1,0 +1,3 @@
+004d95d0	100.0	300	3	-	dtor; tree dealloc via inline helper fixed eax/edx
+00528330	100.0	240	2	-	ctor; align(16) local ptr gives and esp,-16 frame
+0053db40	100.0	600	13	-	returns *this; 4 locals + int t[12] temp; store order 12,14,13,15

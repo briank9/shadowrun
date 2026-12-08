@@ -1,0 +1,3 @@
+00acc9b0	100.0	300	1	default	hkWorldCallbackUtil::fireIslandActivated (Havok src, static cleanupNullPointers in eax)
+00acca80	100.0	60	1	default	fireIslandDeactivated, same file as 00acc9b0
+00b3ec30	59.4	400	3	/O2 /Gy /QIfist	hkVector4 add/mul + hkToIntFast: original is inline asm fld/fistp dword; QIfist only gives fistp qword
