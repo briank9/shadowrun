@@ -1,0 +1,20 @@
+00408c50	100.0	0	0	-	already MATCH in repo
+00414f70	100.0	0	0	-	already MATCH in repo
+004826f0	100.0	0	0	-	already MATCH in repo
+0049f800	100.0	0	0	-	already MATCH in repo
+004d4ab0	100.0	0	0	-	already MATCH in repo
+00ba3887	100.0	40	2	/O1 /Gy	matched with /O1 (push/pop consts, direct vtbl call)
+00ba277b	9.5	300	4	default	stdcall cb; orig p in esi, i in edi, cb reloaded from stack; ours p in edi
+00ba7ea3	100.0	60	5	/O1 /Gy	while loop jmp-to-cond layout needs /O1; if (prev!=0) first
+00bb58a8	24.1	300	3	/O1 /Oy- /Gy	stdcall, &param passed as int*; orig p in esi with ebp frame, ours reg order differs
+00427a40	100.0	60	1	default	thiscall vf04, int field at +0xc, ret 8
+00427e30	100.0	120	4	default	thiscall with 2 unused stdcall args (ret 8); early return on failure gives je/jne layout
+00453150	54.4	600	12	default	local stores match; 8-byte copies need movq xmm0 (orig) but __m64 gives movq mm0, __m128i intrinsics realign stack; open
+00462080	100.0	180	4	default	cdecl; separate pointer vars for each null check; byte stores order 0x21 then 0x20
+004682d0	100.0	240	4	default	varargs import swscanf_s cdecl; load *param_1 into local first; float out args in order p0,p3,p1,p4,p2,p5
+004735f0	100.0	120	2	default	thiscall 1 char arg; if (len > 0) do-while gives jbe (len==0 gave je)
+0048e3e0	12.3	400	5	default	stdcall-ish thiscall; orig loads p2 into edx first and p1 via movzx eax with add-chain; ours orders differ, open
+004a3670	100.0	40	1	default	thiscall vf14, loop of vtable calls at +0x50 on child->inner, tail to Cycle_AdvanceIndexByTime
+004ae0e0	100.0	60	1	default	thiscall vf18(float), null-checked inner vtable call at +0x60 with float arg
+004cdc70	100.0	40	1	default	stdcall 3 args, variadic cdecl Spew_WriteRecord call with a table lookup
+004cf010	71.9	300	4	default	thiscall ctor, vptr store lands last in ours but second in orig

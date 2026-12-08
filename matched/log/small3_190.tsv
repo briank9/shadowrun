@@ -1,0 +1,20 @@
+004ded30	100.0	0	0	-	already MATCH in repo
+005b8fe0	100.0	0	0	-	already MATCH in repo
+005b95f0	100.0	0	0	-	already MATCH in repo
+00660fd0	100.0	0	0	-	already MATCH in repo
+00512630	100.0	11	3	default	partial fixed: shift by p with no &0x1f mask
+00544990	100.0	26	7	default	force 16-byte frame with __declspec(align(16)) int local
+0057ea30	100.0	35	4	default	vptr first via member Buf dtor (no pad before field)
+00584cc0	96.4	240	12	default	cb this=first arg, second arg advances too; remaining: count-1 emitted as add -1 (orig sub 1)
+00591c90	100.0	60	4	default	cdecl callees with combined add esp; cmp 0 then jg = <= 0 test; gap of 4 before vec at +0x14
+005adef0	100.0	30	1	default	float fields copied one by one (fld/fstp), unsigned 4th
+005ce9d0	61.8	60	10	default	thiscall this kept in ecx; original copies this to eax (mov eax,ecx) - unsolved
+005e6d50	100.0	20	1	default	five-int key compare, if-chain return 1/0
+005e6d90	100.0	20	1	default	same as Key4_Equals with return 0/1 swapped
+005e6eb0	100.0	40	3	default	int fields then float fields copied one by one, returns this
+005eff90	14.5	60	5	default	compiler CSEs the xor; original recomputes per test - unsolved
+005f2e00	100.0	60	1	default	ctor: vptr, member ctor with 0xff in init list, base-init call, float copy
+0064f590	69.1	60	6	default	register roles of cnt-1 and call result swapped vs original
+00678430	100.0	40	1	default	memset cdecl call, COM-style stdcall virtual release, tail jmp to base member
+0067b100	100.0	45	3	default	load field before vptr store, explicit Mem_FreeOrRelease and dllimport free
+00689a20	10.9	60	4	default	callee is cdecl with 6 pushed args (this pushed as 4th); load order of p3 into edx differs - unsolved

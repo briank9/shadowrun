@@ -1,0 +1,3 @@
+00a8aac0	100.0	22	1	default	copy of FlipAgentsA shape, bool flags (zero cached in bl)
+00a8db10	100.0	13	1	default	sister of 00a8aac0, type 0x13
+00ad91b0	100.0	60	3	/O2 /Gy /EHsc	Havok x87: setRotation thiscall + scalar locals + 16-aligned result vec; w - 0.0 double
