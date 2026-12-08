@@ -263,6 +263,7 @@ matched/0040f8e0_FUN_0040f8e0.cpp	8343928fc065	0040f8e0	FUN_0040f8e0	15.6	45
 matched/0040f980_Wrap_FreeMemory2.cpp	af9954f11e38	0040f980	Wrap_FreeMemory2	100.0	17
 matched/0040f980_Wrap_FreeMemory2.cpp	af9954f11e38	0040f980	Wrap_FreeMemory2	100.0	17
 matched/0040f9b0_XUI_CSRScoreBoardList1_ctor_dtor.cpp	4164afb7446b	0040f9b0	XUI::CSRScoreBoardList1::ctor_dtor	100.0	18
+matched/0040f9d0_XUI_CSRScoreBoardList1_vf01.cpp	0d508c5998b9	0040f9d0	XUI::CSRScoreBoardList1::vf01	100.0	160
 matched/0040fa90_XUI_CSRScoreBoardList2_ctor_dtor.cpp	3624b287c03a	0040fa90	XUI::CSRScoreBoardList2::ctor_dtor	100.0	18
 matched/0040fbb0_Wrap_RaiseFatalError.cpp	2d86793d6a41	0040fbb0	Wrap_RaiseFatalError	100.0	17
 matched/0040fbb0_Wrap_RaiseFatalError.cpp	2d86793d6a41	0040fbb0	Wrap_RaiseFatalError	100.0	17
@@ -1746,6 +1747,7 @@ matched/0045f930_Wrap_Init4FieldsInvoke.cpp	3a80680cea9e	0045f930	Wrap_Init4Fiel
 matched/0045f970_Wrap_StoreTypedInvoke.cpp	5104b0c93b96	0045f970	Wrap_StoreTypedInvoke	100.0	40
 matched/0045f9a0_Range_IsIndexVisible.cpp	bb58320253eb	0045f9a0	Range_IsIndexVisible	100.0	58
 matched/0045f9e0_Probe_TryThreeStepSequence.cpp	059ed778d47f	0045f9e0	Probe_TryThreeStepSequence	100.0	53
+matched/0045fdb0_Layout_BindNamedChildren.cpp	14364cce77cc	0045fdb0	Layout_BindNamedChildren	100.0	160
 matched/0045fe80_Input_IsSpecialCode.cpp	9282ccd8b215	0045fe80	Input_IsSpecialCode	68.6	35
 matched/0045fed0_ItemList_GetCount.cpp	d68f7ae76a6d	0045fed0	ItemList_GetCount	100.0	31
 matched/0045ff20_Vec_IsEmptyOrSmall.cpp	94e7bd6393d8	0045ff20	Vec_IsEmptyOrSmall	100.0	37
@@ -1779,6 +1781,7 @@ matched/004634c0_Array_GetElementAddr.cpp	12af1eb4ad62	004634c0	Array_GetElement
 matched/00463500_ListNode_InitEmpty2.cpp	4daae22a71f2	00463500	ListNode_InitEmpty2	100.0	45
 matched/00463530_Mem_FillDwordsReturnEnd.cpp	2d6d2b425cae	00463530	Mem_FillDwordsReturnEnd	100.0	51
 matched/00463620_Vector_CopyConstructFrom.cpp	a489c63df30c	00463620	Vector_CopyConstructFrom	100.0	196
+matched/004636f0_Vec_ConstructFilled.cpp	3b8a303f4071	004636f0	Vec_ConstructFilled	100.0	177
 matched/004637b0_Vector_CopyRangeToEnd.cpp	8fdc36d82213	004637b0	Vector_CopyRangeToEnd	100.0	53
 matched/00463840_Thunk_ArrayCopyRange.cpp	91a68cd63cf1	00463840	Thunk_ArrayCopyRange	100.0	41
 matched/00463870_Thunk_CopyArray40ByteElements.cpp	0987329fa9a8	00463870	Thunk_CopyArray40ByteElements	100.0	41
@@ -1869,6 +1872,7 @@ matched/0046d980_Class_VCallSlot18.cpp	243701a3fc5f	0046d980	Class_VCallSlot18	1
 matched/0046d9d0_Key_GetUpper12Bits.cpp	237c765be1ef	0046d9d0	Key_GetUpper12Bits	100.0	6
 matched/0046d9e0_Container_HasEntries.cpp	64661e1ff847	0046d9e0	Container_HasEntries	100.0	8
 matched/0046dc40_CriticalSection_Destroy.cpp	5cfa20409417	0046dc40	CriticalSection_Destroy	100.0	33
+matched/0046dee0_Pool_ReleaseSlotLocked.cpp	21e7c53a16be	0046dee0	Pool_ReleaseSlotLocked	100.0	160
 matched/0046df80_Serialize_WriteSizeWord.cpp	da46a7af2a06	0046df80	Serialize_WriteSizeWord	3.3	49
 matched/0046e410_Obj_SetField8.cpp	174a7b386e71	0046e410	Obj_SetField8	100.0	12
 matched/0046e5c0_Copy_Vec4Fields.cpp	c72ba6f54705	0046e5c0	Copy_Vec4Fields	100.0	31
@@ -2267,6 +2271,7 @@ matched/00492bb0_SegmentedBuffer_CopyRange.cpp	552c28185a37	00492bb0	SegmentedBu
 matched/00492c70_Deque_GetElementPtr.cpp	113961f6a70f	00492c70	Deque_GetElementPtr	100.0	32
 matched/00492cb0_Wrap_SegmentCopyRange.cpp	bda4b5031d32	00492cb0	Wrap_SegmentCopyRange	100.0	94
 matched/00492d10_Deque_CopyRange.cpp	153d107ee9b3	00492d10	Deque_CopyRange	100.0	120
+matched/00492e50_Queue_ContainsEntry.cpp	1ef4c757c3cc	00492e50	Queue_ContainsEntry	100.0	160
 matched/004930c0_Wrap_00492d10.cpp	d6c1a8633390	004930c0	Wrap_00492d10	100.0	94
 matched/00493120_Ring_AdvanceCursor.cpp	a624b5c61a2e	00493120	Ring_AdvanceCursor	100.0	250
 matched/00493550_Obj_ReleaseStringsMaybeFree.cpp	a0da94ca5762	00493550	Obj_ReleaseStringsMaybeFree	100.0	33
@@ -2448,6 +2453,7 @@ matched/004a2200_Anim_AnimAimPoseHolder_vf18.cpp	ab4b4bc486c3	004a2200	Anim::Ani
 matched/004a2210_Anim_AnimAimPoseHolder_vf14.cpp	d83c9ab493b9	004a2210	Anim::AnimAimPoseHolder::vf14	100.0	1
 matched/004a2220_Anim_AnimAimPoseHolder_vf15.cpp	7a8736fc0794	004a2220	Anim::AnimAimPoseHolder::vf15	100.0	1
 matched/004a2230_Anim_AnimAimPoseHolder_ctor_dtor.cpp	e9515e723591	004a2230	Anim::AnimAimPoseHolder::ctor_dtor	100.0	138
+matched/004a2430_std_bad_alloc_ctor_dtor.cpp	56ad6f2a3111	004a2430	std::bad_alloc::ctor_dtor	100.0	160
 matched/004a24d0_Anim_AnimAimPoseHolder_vf00.cpp	69356a7eb84f	004a24d0	Anim::AnimAimPoseHolder::vf00	100.0	33
 matched/004a2500_std_bad_alloc_ctor_dtor.cpp	03568d78761d	004a2500	std::bad_alloc::ctor_dtor	100.0	249
 matched/004a2650_Global_ReleaseObject_779c4.cpp	ecbf810f168c	004a2650	Global_ReleaseObject_779c4	100.0	29

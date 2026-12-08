@@ -1,0 +1,3 @@
+0046dee0	100.0	150	13	default	volatile __int64 link read+write, masked hi|lo halves
+00492e50	100.0	22	1	/O2 /Gy /EHsc /arch:SSE2 /MD	deque/RefPtr Contains template 0049a220, deque member at +0x1c
+004a2430	100.0	44	1	/O2 /Gy /EHsc /arch:SSE2 /MD	factory new AnimAimPoseHolder(g), class op new/delete, member RefArray zeroing ctor

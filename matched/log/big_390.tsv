@@ -1,0 +1,3 @@
+0040f9d0	100.0	30	1	default	earlier partial already matched; added status
+0045fdb0	100.0	29	2	default	memberwise 16-byte copy (struct copy gives movq)
+004636f0	100.0	51	1	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 vector<E>::_Construct_n, std::allocator (real size 177)
