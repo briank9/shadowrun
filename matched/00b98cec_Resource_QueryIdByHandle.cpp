@@ -1,5 +1,5 @@
-// STATUS: 29.3% rec3 auto-generated caller draft (XUI helper + Resource_InvokeChainForHandle); caller-specific logic still differs
-// FLAGS: /O1 /Oy- /GS- /Gy
+// STATUS: MATCH
+// FLAGS: /O1 /Gy
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -26,7 +26,7 @@ static __declspec(noinline) void _XuiMessageExtra(XUIMessage* pMsg, void* pData,
 }
 
 struct XUIData {
-    char pad0[4];
+    int value;
 };
 
 static __declspec(noinline) void __stdcall Rec_InitTag7FcZeroed(XUIMessage* pMsg, XUIData* pData)
@@ -35,13 +35,20 @@ static __declspec(noinline) void __stdcall Rec_InitTag7FcZeroed(XUIMessage* pMsg
     _XuiMessageExtra(pMsg, pData, sizeof(*pData));
 }
 
-int __stdcall Resource_InvokeChainForHandle(int h, XUIMessage* m);
+int __stdcall Resource_ResolveHandle(int h, XUIMessage* m);
+int __stdcall Resource_CheckResult(int r);
 
-// FUNCTION: 00b98cec ?Resource_QueryIdByHandle@@YGHH@Z
+// FUNCTION: 00b98cec
 int __stdcall Resource_QueryIdByHandle(int hObj)
 {
-    XUIMessage msg;
-    XUIData d;
-    Rec_InitTag7FcZeroed(&msg, &d);
-    return Resource_InvokeChainForHandle(hObj, &msg);
+    int id = 0;
+    if (hObj != 0) {
+        XUIMessage msg;
+        XUIData d;
+        Rec_InitTag7FcZeroed(&msg, &d);
+        int r = Resource_CheckResult(Resource_ResolveHandle(hObj, &msg));
+        if (r >= 0)
+            id = d.value;
+    }
+    return id;
 }
