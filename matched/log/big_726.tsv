@@ -1,0 +1,3 @@
+00603a50	100.0	900	4	/O2 /Gy /EHsc /arch:SSE2 /MD	real std::list/vector members; ResetLists() throw() so only the 2 lists get EH states
+0065b6a0	100.0	900	9	-	real size 217 (TSV 198); orphan EH state via local guard + dead throwing call in int3 branch
+006aac90	100.0	120	2	-	if/else stores (ternary gives xor eax per field)

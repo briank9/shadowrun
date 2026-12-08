@@ -1,0 +1,3 @@
+0050a670	100.0	0	0	-	already MATCH in repo
+00519200	100.0	40	1	-	handle-table resolve pre-order template, first try
+0053a570	100.0	60	2	-	unsigned <= 0 gives jbe; class op new/delete EH new + __debugbreak assert

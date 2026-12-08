@@ -1,0 +1,20 @@
+00b529d0	68.9	300	9	/O2 /Gy /EHsc /arch:SSE2	__thiscall member + cast vcall; this/delta register order differs
+00b816c7	100.0	200	5	/O1 /Gy	match; null-check branch as if/else with one result var
+00b87547	27.0	300	8	/O1 /Oy- /Gy	push ebp frame matches; call-result vs saved out-ptr registers swapped (edi/esi)
+00b9629e	0.0	5	0	-	not attempted: real function is far larger than TSV 61 (big switch with jump table)
+00b9ed97	100.0	120	3	/O1 /Gy	match with switch statement (if-chain gave 33.8%)
+00baeef7	100.0	0	0	-	already MATCH in repo
+00bb07fa	100.0	0	0	-	already MATCH in repo
+00bb293b	100.0	60	1	/O1 /Gy	match (x87 scale ratio, int return via r var)
+00bc8860	100.0	90	1	default	match: vf00 with vptr stores, zeroing and optional Mem_FreeOrRelease
+00bcef10	100.0	150	3	default	match; x87 return of vcall result times float, no temporary
+00bdab40	14.8	300	5	default	loop shape wrong; original keeps piVar3 in eax and piVar4 in edx
+00bdf4f0	100.0	60	1	/O2 /Gy	match; param_2 stored as dword, double constant fadd
+00412530	100.0	200	3	default	match; vftable extern, QueryPerformance calls via a local pointer
+00429b10	100.0	0	0	-	already MATCH in repo
+004155a0	64.5	250	5	default	second vcall (real virtual) matches; first is a cast fn-pointer call in original, not reproduced
+0042d9c0	51.6	200	4	/O2 /Gy	double compare: original uses fcompi, ours fcomp+fnstsw; /G6 not recognised by the tool
+0042de90	100.0	120	1	default	match
+00455410	17.7	250	6	/O2 /Gy	loop: original reloads both fields through one ebx temp; not reproduced
+00456360	12.9	200	3	/O2 /Gy	pointer-list search; register allocation and branch layout differ
+0045c700	100.0	150	1	default	match: stdcall virtual on field A and thiscall virtual on field B
