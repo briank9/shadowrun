@@ -1,4 +1,5 @@
-// STATUS: 69.0% the WS member release loads s before g_heap in the original (here heap first); tried local p, inline free wrapper. Same issue as 00692ff0
+// STATUS: MATCH
+// WS release: s read through a volatile lvalue and passed to the inline GFree -> s load scheduled before g_heap.
 #define MFR_THROW throw()
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
@@ -17,7 +18,7 @@ struct WS { char* s;
   WS() : s(0) {}
   WS(const WS& o) : s(o.s) { if (s) InterlockedIncrement(Rc()); }
   WS& operator=(const WS& o) { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, g_heap); s = o.s; if (s) InterlockedIncrement(Rc()); return *this; }
-  ~WS() { if (s != 0 && InterlockedDecrement(Rc()) == 0) GFree(s - 4); } };
+  ~WS() { if (s != 0 && InterlockedDecrement(Rc()) == 0) GFree(*(char* volatile*)&s - 4); } };
 struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };
 struct IAlloc { virtual void f0(); virtual void f1(); virtual void f2(); virtual void* Alloc(unsigned sz, Tag t); virtual void Free(void* p, Tag t); };
 extern IAlloc* g_alloc;

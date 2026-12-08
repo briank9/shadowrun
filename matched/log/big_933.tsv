@@ -1,0 +1,3 @@
+00840eb0	100.0	40	1	-	sister of State_MoveToFire vf02
+00850220	100.0	110	10	-	handle Resolve mid order; reset block repeated per branch (tail-merged) fixed ebx/ebp swap
+00884840	39.3	176	10	-	virtual dtor: inline ref member w/ lock guard + _Tree _Tidy; diffs = ebx-cached const 1 and LTCG lea lock-release (scratch px variant 44.5 but worse structure)

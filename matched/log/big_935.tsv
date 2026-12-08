@@ -1,0 +1,3 @@
+00949a40	100.0	102	6	-	log-slot template 00948820 + inline Lookup(id) helper
+00988610	100.0	33	2	/O2 /Gy /EHsc /arch:SSE2 /MD	sister template 00988470 (real std::string)
+00a4e8b0	100.0	100	7	-	Havok hkString::operator+=(const char*); dealloc size computed before separate getInstance() statement
