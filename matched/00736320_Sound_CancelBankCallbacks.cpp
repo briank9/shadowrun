@@ -1,4 +1,4 @@
-// STATUS: 71.1% p stored to dead arg slot like original; ecx/eax scheduling around it differs
+// STATUS: 86.1% g_reg load now first; arg-slot store scheduled after push, eax/ecx/edx choices at Shell call, g_cur push and else vcall differ
 struct Tag { int v; Tag(int x) : v(x) {} };
 int Shell_TransitionToScreen(int a, Tag b, bool flag);
 extern char g_cancel, g_pending;
@@ -29,7 +29,7 @@ void Snd::Sound_CancelBankCallbacks(bool b) {
     if (b) {
         unsigned p = g_gm->f20;
         if (p < 4) {
-            Prof* pr = g_reg->Lookup(p);
+            Reg* r = g_reg; Prof* pr = r->Lookup(p);
             if (pr) {
                 pr->s.f6f8020();
                 Shell_TransitionToScreen(pr->f100, Tag(4), true);

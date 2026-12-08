@@ -1,0 +1,20 @@
+0081c2a0	100.0	0	0	-	already MATCH in repo
+0081ee50	100.0	0	0	-	already MATCH in repo
+008222e0	100.0	120	2	-	State_Surprise vf02 (base call + slot7 Serialize + cdecl helper), approx time
+00832740	100.0	60	1	-	ThreatObeyCommand vf02, approx time
+008331c0	100.0	60	1	-	MoveToObeyCommand vf02, approx time
+00833aa0	100.0	60	1	-	EffectObeyCommand vf02, approx time
+0087e830	100.0	600	5	-	thiscall range loop; Deref inline accessor, approx time
+008a54b0	100.0	300	3	-	The if(r != 0) branch must come first (r->val load falls through), approx time
+008cad40	100.0	60	1	-	BipedGlue vf15 (4 args, thiscall, ret 0x10)
+008cf580	43.3	600	9	-	byte+float set on shift/mask cond; compiler folds shr+and into and 0x6000 (see note), best so far
+008cf5c0	43.3	120	2	-	same shape as 008cf580, same diff
+009855e0	100.0	300	4	-	vf07: early return if flag set, then Net check; base call then sub-object release
+00a94ca0	96.7	400	3	-	count-1 loop over 4-byte entries; out pointer register differs (ecx vs eax on exit)
+00919bd0	71.7	500	8	-	call on sub-object at +0x138; compound null/second test layout still differs in final load
+00aa00e0	23.3	600	6	-	TLS + pool free + tail call; masked count multiply order and ecx/esi register choice differ
+00ae0050	88.3	400	4	-	Buffer push 0x0A; buffer pointer lea scheduled before cap load (original adds 0x1c after the load)
+00ae0090	88.3	120	1	-	same as 00ae0050 with 0x0B and flag at +0x17
+008fb410	100.0	60	1	-	six dword copy into this+0x548
+00af42b0	82.5	600	4	-	cdecl remove-by-short-key; base ptr vs t in esi differs
+00b0d7c0	0.0	0	0	-	real size >179 (TSV 60); large float switch fn, not attempted

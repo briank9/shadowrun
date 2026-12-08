@@ -1,0 +1,3 @@
+007872f0	100.0	0	6	-	stdcall; f=t<0?5.9f:t ternary; svc local hoisted
+007d0af0	100.0	0	1	-	static LogSlot channel template from 0085cfd0
+007e0180	100.0	0	1	-	serializer template from 0083fa50

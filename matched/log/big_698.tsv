@@ -1,0 +1,3 @@
+006eb340	100.0	27	1	-	template 006e93b0 + chained stream Read
+0071e5b0	100.0	60	1	-	static log-channel template 0085cfd0
+00736320	86.1	420	22	-	from 71.1; reg alloc (eax vs ecx/edx) + arg-slot store order differ, likely LTCG

@@ -1,0 +1,20 @@
+0062f910	100.0	22	1	-	default flags; __thiscall MacAddr member, cdecl variadic Str_FormatAppend
+00673890	0.0	0	0	-	not attempted, no file
+00638130	96.7	59	7	-	out-pointer reg: original reloads out slot into eax after Free call, ours uses ecx
+00658d70	62.3	68	7	-	loop-exit test threaded away by optimiser; key/k regs differ; Dummy slot = push ecx
+0065ef10	6.5	55	5	-	partial: max-record loop shape (best offset in esi, index in eax) not reproduced
+0065ef50	6.5	31	3	-	partial: min-record loop, same shape problem as 0065ef10
+00667dc0	62.3	28	3	-	memset args pushed before the 0x1e0/0x1ec stores in original; ours stores first
+006699a0	100.0	26	2	-	while-loop form matched (do-while gave 98.4)
+0068aff0	100.0	0	0	-	already MATCH in repo
+00761950	100.0	31	1	-	virtual slot 0x144 (f81), field address passed as arg
+0078ad20	100.0	25	2	-	thiscall wrapper, float arg via fld/fstp; time shared with 0078ad60 (approx)
+0078ad60	100.0	25	1	-	sister of 0078ad20 (approx time)
+00797c30	100.0	18	1	-	if/else float constant then nested null checks
+007a5e70	16.4	30	3	/O2 /Gy /EHsc /QIfist	(int)(__int64) cast with inline fnstcw/fldcw; default flags call _ftol, /QIfist drops cw change; float x double
+00822c70	100.0	24	1	-	base call + tail-like timer call, namespaced base
+0082eaf0	100.0	25	2	-	branch layout: f8c!=0 is the fall-through block
+00864b60	100.0	38	2	-	param p passed as arg of Tech::vf01 with Find() result in the middle
+00865b00	52.5	38	4	-	partial: returns this; null-path duplicate stores merged, x/y load order differs
+0089d950	100.0	18	1	-	base-class call qualified, cdecl Ustr_Compare
+008b85e0	100.0	20	1	-	sister of 00761950 (field 0x3a0)
