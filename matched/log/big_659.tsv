@@ -1,0 +1,3 @@
+00915560	100.0	78	3	-	ctor; vector ctor via Buy(0)+Xlen keeps EH frame
+00940660	100.0	54	4	-	handle-table mid order; Flag3() inline bool; if(n>lim) return true
+00981c80	100.0	13	1	-	three deletes; Buf members with freeing dtors + class op delete
