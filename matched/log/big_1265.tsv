@@ -1,0 +1,3 @@
+00b90d9d	100.0	300	2	/O1 /Oy- /Gy	XUI slider SetValue; XuiNotifyValueChanging/Changed register-ABI helpers copied into file
+00baa2e8	100.0	240	2	/O1 /Oy- /Gy	thiscall tokenizer; p=text init must precede end=0 for store order
+00bb775a	100.0	2400	26	/O1 /Gy /Gz	register-ABI static callees (eax/esi) written in file; volatile read of ps; named locals for l and bottom
