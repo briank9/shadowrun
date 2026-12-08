@@ -1,0 +1,3 @@
+006fb6f0	100.0	420	5	/O2 /Gy /EHsc /arch:SSE2 /MD	ScopedLock + volatile index + vector<int,GameAlloc> loop + if(!v.empty()) v.clear(); Push throw()
+0072dec0	100.0	600	12	default	stdcall(X by value 0x50); net LockGuard; inline bool accessors IsActive()/IsReady() (plain member read gave cmp byte)
+0072e420	100.0	480	7	default	list walk; locals order n, pool(global), end gives the original regs (4/5 orders tried)

@@ -6137,6 +6137,7 @@ matched/005d4630_std_bad_alloc_ctor_dtor.cpp	978b21337ef1	005d4630	std::bad_allo
 matched/005d46f0_Thunk_Copy_FlaggedRecords.cpp	375f21fb6a11	005d46f0	Thunk_Copy_FlaggedRecords	100.0	41
 matched/005d47d0_Obj_GuardedCopyState.cpp	5d2fcd0bf2ab	005d47d0	Obj_GuardedCopyState	100.0	81
 matched/005d4830_Util_FillPairsCount.cpp	4d11d6f26d4c	005d4830	Util_FillPairsCount	100.0	49
+matched/005d48e0_Array_MergeFlagBits36.cpp	1b3bc4eb7b95	005d48e0	Array_MergeFlagBits36	100.0	186
 matched/005d49f0_Vector36_Reserve.cpp	95f8b861d7fd	005d49f0	Vector36_Reserve	100.0	71
 matched/005d4a70_Thunk_Array_CopyReverseRecords.cpp	70998f588f55	005d4a70	Thunk_Array_CopyReverseRecords	100.0	43
 matched/005d4cb0_Dtor_FreeIfOwned.cpp	766cd12d5fdb	005d4cb0	Dtor_FreeIfOwned	100.0	46
@@ -6391,6 +6392,7 @@ matched/005fcc70_Table_Get4x4Entry.cpp	710683619c8c	005fcc70	Table_Get4x4Entry	1
 matched/005fcff0_Wrap_NotHelperResult.cpp	56b26d2023b7	005fcff0	Wrap_NotHelperResult	100.0	20
 matched/005fd9d0_Parse_ReadFourIntRecord.cpp	0ed797373d76	005fd9d0	Parse_ReadFourIntRecord	89.7	146
 matched/006015e0_Obj_ResetDefaults.cpp	1c178b958418	006015e0	Obj_ResetDefaults	100.0	156
+matched/00601950_State_CopyFrom.cpp	842dd53e6a0c	00601950	State_CopyFrom	100.0	177
 matched/006020d0_Copy_DwordRange_006020d0.cpp	00435bc4b451	006020d0	Copy_DwordRange_006020d0	100.0	37
 matched/00602200_Class_FreeHandle_B.cpp	4ffaad7eb2c0	00602200	Class_FreeHandle_B	100.0	20
 matched/006024b0_std_length_error_ctor_dtor.cpp	728f7af701b6	006024b0	std::length_error::ctor_dtor	100.0	95
@@ -8672,6 +8674,7 @@ matched/006faab0_Obj_CloseAndMaybeFreeB.cpp	02ab9efefe2c	006faab0	Obj_CloseAndMa
 matched/006fb3d0_Vec_InsertAtIndexPtr.cpp	5daaf6f23b23	006fb3d0	Vec_InsertAtIndexPtr	100.0	68
 matched/006fb470_Global_ReleaseObject_1942c18.cpp	97d80131fbd1	006fb470	Global_ReleaseObject_1942c18	100.0	42
 matched/006fb680_Vector_PushBackDword.cpp	1c3fd4166701	006fb680	Vector_PushBackDword	100.0	110
+matched/006fb6f0_Queue_SwapAndFlush.cpp	3456446991e6	006fb6f0	Queue_SwapAndFlush	100.0	177
 matched/006fb7b0_Queue_PushWithLock.cpp	39770b57e469	006fb7b0	Queue_PushWithLock	100.0	47
 matched/006fb9c0_Wrap_ForwardTo54d6f0.cpp	2420e2c530d3	006fb9c0	Wrap_ForwardTo54d6f0	100.0	29
 matched/006fb9f0_Bits_GetNormalized10.cpp	df7f7e0edc02	006fb9f0	Bits_GetNormalized10	100.0	41
@@ -8972,10 +8975,12 @@ matched/0072d530_Net_CreateUserIdentifier.cpp	87a5eb72af7a	0072d530	Net_CreateUs
 matched/0072d5c0_Netlib_UserIdentifier_Create.cpp	67ababf5e183	0072d5c0	Netlib_UserIdentifier_Create	100.0	102
 matched/0072d630_AK_SoundEngine_CancelBankCallbackCookie_dup.cpp	158c19ad5ad9	0072d630	AK::SoundEngine::CancelBankCallbackCookie_dup	100.0	17
 matched/0072d650_Net_SendHiveTransactionRequest.cpp	8dd5954e6b26	0072d650	Net_SendHiveTransactionRequest	100.0	41
+matched/0072dec0_Audio_RenderAndSendHiveRequest.cpp	037efd59740d	0072dec0	Audio_RenderAndSendHiveRequest	100.0	177
 matched/0072e120_Singleton_ReleaseDAT_019430c4.cpp	51f877d62655	0072e120	Singleton_ReleaseDAT_019430c4	100.0	29
 matched/0072e1c0_sr_srVoiceManager_vf00.cpp	59e3fbc98ec7	0072e1c0	?	0.0	0
 matched/0072e1f0_sr_srVoiceManager_vf01.cpp	1aceef6799b0	0072e1f0	sr::srVoiceManager::vf01	100.0	46
 matched/0072e320_std_bad_alloc_ctor_dtor.cpp	05ff420e6625	0072e320	std::bad_alloc::ctor_dtor	100.0	253
+matched/0072e420_sr_srVoiceManager_vf0E.cpp	fe95bcbdf1a6	0072e420	sr::srVoiceManager::vf0E	100.0	177
 matched/0072e4e0_Shutdown_ReleaseGlobalObj5.cpp	c01771a13b6c	0072e4e0	?	0.0	0
 matched/0072f0b0_Connect_RefreshSlotA.cpp	8dc401768e97	0072f0b0	Connect_RefreshSlotA	100.0	166
 matched/0072f160_Connect_RefreshHandle158.cpp	692bf281c791	0072f160	Connect_RefreshHandle158	100.0	134
