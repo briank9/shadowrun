@@ -1,0 +1,3 @@
+00bb1bcb	100.0	0	0	/O1 /Gy /Gz	already matched
+00b751cb	100.0	120	1	/O1 /Oy- /Gy	XUI prop def switch, stdcall setters (copied Variant_SetByKind shape)
+00ba1299	100.0	240	4	/O1 /Oy- /Gy	CreateFileW wrap; intrinsic wcslen (pragma after decl), HRESULT_FROM_WIN32 as macro, early returns

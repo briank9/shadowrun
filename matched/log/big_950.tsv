@@ -1,0 +1,3 @@
+00668fd0	100.0	17	1	default	log singleton template from 0063d4a0
+00679440	100.0	527	100	default	inlined helpers 0x6793a0/0x679400; range check unfolded only with if(k>=0){if(k<=3) r=tab; else r=r;}
+006baef0	100.0	143	30	default	Vec3 (user copy ctor) passed BY VALUE to inline V4 ctor -> 3 loads then stores; align(16) local

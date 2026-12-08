@@ -1,0 +1,3 @@
+008bff60	100.0	167	13	default	handle copy w/o compare via const unsigned& in Hnd::Touch; if(!flag){...} return false gives the dup tails; real size 238
+00987650	100.0	38	2	/O2 /Gy /EHsc /arch:SSE2 /MD	UploadManagerBase dtor (layout from 00987550 ctor); last member dtor throw() drops state-0 store
+00acee30	100.0	87	7	/O2 /Gy /arch:SSE2	hkLocalArray<8-byte> + collector vcall; needs __forceinline ctor/dtor/alloc helpers, no /EHsc; ctor order data, cap, localMem

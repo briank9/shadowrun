@@ -1,0 +1,3 @@
+00664490	60.3	420	34	default	union{Raw t;Due d(volatile hi)} + user op= gives reloads/spill; only lea for hi read differs
+0074dc90	100.0	29	3	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 std::_Adjust_heap<P16*,int,P16,bool(*)(P16,P16)>
+00757840	100.0	45	2	default	Hnd with user copy ctor/op= (fieldwise copies), handle copied to local before != test
