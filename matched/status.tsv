@@ -14611,6 +14611,7 @@ matched/00aa58b0_Obj_RegisterChild.cpp	fc1e5dbd63fe	00aa58b0	Obj_RegisterChild	1
 matched/00aa5cf0_Havok_hk_00aa5cf0.cpp	c9653abb3285	00aa5cf0	Havok::hk_00aa5cf0	100.0	54
 matched/00aa7cf0_Obj_UnregisterChild.cpp	643ed42e21b2	00aa7cf0	Obj_UnregisterChild	20.6	422
 matched/00aa7fc0_Phys_QueryWithTempArena.cpp	01bc19c05c18	00aa7fc0	Phys_QueryWithTempArena	18.5	848
+matched/00aa9d80_Havok_RemoveFromWorld.cpp	c8c4afc84a7d	00aa9d80	Havok_RemoveFromWorld	100.0	166
 matched/00aa9e30_Obj_DispatchMessageB.cpp	fd699a488cde	00aa9e30	Obj_DispatchMessageB	87.0	51
 matched/00aa9e70_Obj_ClearSubsystemLists.cpp	ea0ce8a6adb3	00aa9e70	Obj_ClearSubsystemLists	100.0	130
 matched/00aa9fd0_Obj_SetOwnedRef.cpp	794c7886bc15	00aa9fd0	Obj_SetOwnedRef	100.0	145
@@ -14905,6 +14906,7 @@ matched/00ae2a80_hkRagdollConstraintData_vf03.cpp	ef02a30d735c	00ae2a80	hkRagdol
 matched/00ae32b0_Thunk_CallWithOffset20.cpp	232ed2edb64f	00ae32b0	Thunk_CallWithOffset20	100.0	23
 matched/00ae3aa0_hkRagdollConstraintData_vf00.cpp	c4a3759b08f4	00ae3aa0	hkRagdollConstraintData::vf00	100.0	48
 matched/00ae3d40_hkConvexPieceStreamData_vf00.cpp	0bf6afbfd244	00ae3d40	hkConvexPieceStreamData::vf00	100.0	48
+matched/00ae44d0_Vec3_IsUnitLength.cpp	73f01ed75d29	00ae44d0	Vec3_IsUnitLength	100.0	166
 matched/00ae7c50_Class_ResetCounters.cpp	75c214bdb8f4	00ae7c50	Class_ResetCounters	100.0	150
 matched/00ae8720_Query_ProcessBoolResult.cpp	e5a361fea361	00ae8720	Query_ProcessBoolResult	94.2	52
 matched/00ae8760_Thunk_HavokComputeGridBounds.cpp	615d626ba10f	00ae8760	Thunk_HavokComputeGridBounds	100.0	34
@@ -15142,6 +15144,7 @@ matched/00b5ddd0_Obj_FreeTlsBlock16.cpp	e0999e240e0a	00b5ddd0	Obj_FreeTlsBlock16
 matched/00b5de70_Pool_FreeBlock0x10Alt.cpp	f0c0eef23994	00b5de70	Pool_FreeBlock0x10Alt	100.0	48
 matched/00b5dea0_Vec_SetSize.cpp	6fd89bf29ea0	00b5dea0	Vec_SetSize	56.2	48
 matched/00b5e160_hkCharacterProxy_vf00.cpp	82a9e34b6ce4	00b5e160	hkCharacterProxy::vf00	100.0	48
+matched/00b5ee10_Matrix_ApplyInertiaDelta.cpp	b8ea9922e9d4	00b5ee10	Matrix_ApplyInertiaDelta	100.0	166
 matched/00b5eec0_Physics_AddInertiaFromPoint.cpp	158917603103	00b5eec0	Physics_AddInertiaFromPoint	100.0	160
 matched/00b5ef60_Scale_FieldAndNotify.cpp	a951dc3306c7	00b5ef60	Scale_FieldAndNotify	100.0	25
 matched/00b604a0_Mat4_ZeroAndSetDiagonal.cpp	bc55557854ea	00b604a0	Mat4_ZeroAndSetDiagonal	100.0	139
@@ -15659,6 +15662,7 @@ matched/00b87c80_Wrap_VCall04_5Args.cpp	96288e778ea3	00b87c80	Wrap_VCall04_5Args
 matched/00b87c9c_Thunk_CallVtable8.cpp	7db49f0b64a6	00b87c9c	Thunk_CallVtable8	100.0	28
 matched/00b87e56_Wrap_VCall20_6Args.cpp	a58e680dca37	00b87e56	Wrap_VCall20_6Args	100.0	31
 matched/00b87e75_Wrap_VCall24_6Args.cpp	0c03c19cf7f6	00b87e75	Wrap_VCall24_6Args	100.0	31
+matched/00b87f5e_XACT_CreateDebugEngine.cpp	d553fcc18e72	00b87f5e	XACT_CreateDebugEngine	100.0	166
 matched/00b88004_Range_ListContains.cpp	7a5f0c7273b2	00b88004	Range_ListContains	29.8	47
 matched/00b88132_floorf.cpp	30c3a13aeab6	00b88132	floorf	100.0	28
 matched/00b8814e_floorf.cpp	73441eed5ab9	00b8814e	floorf	100.0	28
@@ -16065,6 +16069,7 @@ matched/00ba0fcc_Ptr_SetRefcountedObject_00ba0fcc.cpp	ad039b1229ac	00ba0fcc	Ptr_
 matched/00ba109c_File_SeekChecked.cpp	82389c84cc06	00ba109c	File_SeekChecked	100.0	142
 matched/00ba113a_Ctor_SetVtableDefaults.cpp	76d087fd5c38	00ba113a	Ctor_SetVtableDefaults	100.0	36
 matched/00ba115e_Refcount_ReleaseInterlocked.cpp	87979f47c388	00ba115e	Refcount_ReleaseInterlocked	100.0	41
+matched/00ba154e_Str_ParseCommaPair.cpp	60349192bd10	00ba154e	Str_ParseCommaPair	100.0	166
 matched/00ba1724_RefObj_ReleaseVirtual.cpp	e7f518069ff6	00ba1724	RefObj_ReleaseVirtual	100.0	41
 matched/00ba174d_Obj_ReleaseRefCount.cpp	e9e39b752d85	00ba174d	Obj_ReleaseRefCount	100.0	41
 matched/00ba1776_Obj_InitWithVtable.cpp	301eb62acc41	00ba1776	Obj_InitWithVtable	100.0	43

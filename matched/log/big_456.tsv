@@ -1,0 +1,3 @@
+00aa9d80	100.0	180	1	default	hkpWorld op-queue + hkBool hidden ret
+00ae44d0	100.0	900	19	/O2 /Gy /EHsc	x87 math.h fabsf (store+reload temp), static eax-reg fn + caller
+00b5ee10	100.0	120	1	/O2 /Gy	x87 Havok inertia shift, float temp copied to symmetric pair

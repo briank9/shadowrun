@@ -1,0 +1,3 @@
+00b83e1d	100.0	0	0	/O1 /Oy- /Gy	already matched (skipped)
+00b87f5e	100.0	150	1	/O1 /Oy- /Gy	xact3.h inline XACT3CreateEngine from SDK source
+00ba154e	100.0	120	2	/O1 /Oy- /Gy	v<0 || v>=countof(table) gives jl+jae
