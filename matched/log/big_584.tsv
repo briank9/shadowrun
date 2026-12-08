@@ -1,0 +1,3 @@
+00599c00	100.0	600	7	default	per-branch int k + float v locals; volatile int* for mov/test
+005c97d0	100.0	200	2	default	CacheIter loop + float dt accum; vptr padded to 8 by double
+00673e10	100.0	180	1	/O2 /Gy /EHsc /arch:SSE2 /MD	_bstr_t ctor: new Data_t(s) with game op new, SysAllocString

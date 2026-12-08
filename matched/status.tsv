@@ -4608,6 +4608,7 @@ matched/005487c0_String_AssignResize.cpp	b2f845d90384	005487c0	String_AssignResi
 matched/005488f0_Singleton_GetHolder.cpp	6e157405e392	005488f0	Singleton_GetHolder	100.0	68
 matched/00548950_Math_Length.cpp	da853ea1bc01	00548950	Math_Length	100.0	138
 matched/0054b430_Geom_SmoothFalloffFromOffset40.cpp	1dfcfb7dcf97	0054b430	Geom_SmoothFalloffFromOffset40	100.0	54
+matched/0054b600_Math_Sqrt.cpp	090c5f649da3	0054b600	Math_Sqrt	100.0	181
 matched/0054c8c0_Obj_CopyStateFromOther.cpp	8a98f29ae16c	0054c8c0	Obj_CopyStateFromOther	100.0	141
 matched/0054c950_TestNode_ReleaseAndSetKey.cpp	681324c70201	0054c950	TestNode_ReleaseAndSetKey	100.0	170
 matched/0054ca00_Obj_SetHandleAndNotify_0054ca00.cpp	0c56b4448c93	0054ca00	Obj_SetHandleAndNotify_0054ca00	100.0	170
@@ -4708,6 +4709,7 @@ matched/0055e970_Table_HasEntryCheck.cpp	73026431acd3	0055e970	Table_HasEntryChe
 matched/0055e9f0_Thunk_HandleAssign.cpp	588310f14606	0055e9f0	Thunk_HandleAssign	100.0	8
 matched/0055f1c0_Vec18_Destroy.cpp	9e70435765eb	0055f1c0	Vec18_Destroy	100.0	42
 matched/0055f350_Tree_LowerBoundByInt.cpp	647b0d29fb71	0055f350	Tree_LowerBoundByInt	100.0	98
+matched/0055f960_Elemental_ShaderBall_ctor_dtor.cpp	919a022eea34	0055f960	Elemental::ShaderBall::ctor_dtor	100.0	181
 matched/0055fa20_Factory_CreateShaderBall.cpp	129cca35d4a8	0055fa20	Factory_CreateShaderBall	100.0	40
 matched/0055fa50_Havok_hk_00884090_dup.cpp	77a940ca9f7e	0055fa50	Havok::hk_00884090_dup	100.0	53
 matched/0055fa90_std_bad_alloc_ctor_dtor.cpp	f06d29f78c9f	0055fa90	std::bad_alloc::ctor_dtor	100.0	250
@@ -5303,6 +5305,7 @@ matched/00593700_gaia_gaiaWorld_vf59.cpp	db67dbaaf0a2	00593700	gaia::gaiaWorld::
 matched/00593710_gaia_gaiaWorld_vf5B.cpp	18797f03665f	00593710	gaia::gaiaWorld::vf5B	100.0	1
 matched/00593720_Table_GetEntryByHandle.cpp	b3035c909443	00593720	Table_GetEntryByHandle	100.0	69
 matched/00593770_gaia_gaiaWorld_vf00.cpp	e89017e019d4	00593770	gaia::gaiaWorld::vf00	100.0	33
+matched/00593a70_Scene_IterateUpdate.cpp	66bc19dec36b	00593a70	Scene_IterateUpdate	100.0	181
 matched/00593c00_gaia_gaiaWorld_vf58.cpp	c1dfa8c93a67	00593c00	gaia::gaiaWorld::vf58	100.0	37
 matched/00593c40_Ctor_InitHandleMinusOne.cpp	13e8f7f3728d	00593c40	Ctor_InitHandleMinusOne	100.0	29
 matched/00593c60_List_InsertAfterNode.cpp	d07b0b3cb798	00593c60	List_InsertAfterNode	100.0	77
@@ -5379,6 +5382,7 @@ matched/00599510_Wrap_AIMapPosInfoAdvance.cpp	d683a5def5d4	00599510	Wrap_AIMapPo
 matched/005995b0_Wrap_Forward00598f40.cpp	0ef218a29ee0	005995b0	Wrap_Forward00598f40	100.0	41
 matched/005998f0_Vec36_GetPointerAt.cpp	81aec72c8924	005998f0	Vec36_GetPointerAt	100.0	101
 matched/00599960_Vec_PushBack0x24.cpp	11cf72909e1e	00599960	Vec_PushBack0x24	100.0	142
+matched/00599c00_gaia_State_Migrate_vf32.cpp	bf7fe75cb5cd	00599c00	gaia::State_Migrate::vf32	100.0	181
 matched/00599cc0_gaia__State_Migrate__vf36.cpp	ea7c86ecbd0c	00599cc0	gaia::State_Migrate::vf36	100.0	106
 matched/00599d30_Global_ReleaseSingleton_01279C58.cpp	6d36e12b5fb3	00599d30	Global_ReleaseSingleton_01279C58	100.0	29
 matched/00599d90_gaia_State_nullLower_vf3B.cpp	2b6093885303	00599d90	gaia::State_nullLower::vf3B	100.0	3
@@ -6086,6 +6090,7 @@ matched/005c8d60_Obj_FreeAndClearThree2.cpp	e02c65e58377	005c8d60	Obj_FreeAndCle
 matched/005c8dd0_Buf_ReleaseAndClear4.cpp	a58db91714a2	005c8dd0	Buf_ReleaseAndClear4	100.0	46
 matched/005c8e00_Buf_ClearAndFree.cpp	c06d44b27444	005c8e00	Buf_ClearAndFree	100.0	46
 matched/005c9710_gaia_AI_vf32.cpp	c269a7588bd0	005c9710	gaia::AI::vf32	100.0	177
+matched/005c97d0_gaia_MissCineCoreAI_vf33.cpp	1195a2d65bc0	005c97d0	gaia::MissCineCoreAI::vf33	100.0	181
 matched/005c9a40_gaia_Encounter_vf10.cpp	18148781140c	005c9a40	gaia::Encounter::vf10	100.0	148
 matched/005c9ae0_gaia_Encounter_vf51.cpp	da33d428be1e	005c9ae0	gaia::Encounter::vf51	100.0	140
 matched/005c9be0_gaia_Encounter_vf34.cpp	e17a5eefca5c	005c9be0	gaia::Encounter::vf34	100.0	177
@@ -7536,6 +7541,7 @@ matched/00673800_Vec20_PushOrReserve.cpp	9642ee909bfe	00673800	Vec20_PushOrReser
 matched/00673c10_Shell_LaunchEhShell.cpp	a8ec492ade88	00673c10	Shell_LaunchEhShell	100.0	150
 matched/00673d50_Dtor_ReleaseHandleAndBuffer.cpp	9964299af4a4	00673d50	Dtor_ReleaseHandleAndBuffer	100.0	37
 matched/00673d80_Install_RunSetupExe.cpp	b717787f6fe5	00673d80	Install_RunSetupExe	100.0	133
+matched/00673e10_std_bad_alloc_ctor_dtor.cpp	da9ef8b34cd4	00673e10	std::bad_alloc::ctor_dtor	100.0	181
 matched/00673ed0_Dtor_CloseAndFreeBuffer.cpp	e4c56b483c5e	00673ed0	Dtor_CloseAndFreeBuffer	100.0	37
 matched/00673f90_Class_FreeOwnedIfNonzero.cpp	1b7bf8a124ac	00673f90	Class_FreeOwnedIfNonzero	100.0	22
 matched/00673fb0_Wrap_ReleaseSharedIfSet.cpp	59d12a7bf8ec	00673fb0	Wrap_ReleaseSharedIfSet	100.0	22

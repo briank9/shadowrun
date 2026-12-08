@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-07 23:14 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-07 23:15 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 15,263 | 25,919 | `████████████░░░░░░░░` 58.89% |
-| **Code bytes** | 1,171,722 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 20.60% |
+| **Functions** | 15,269 | 25,919 | `████████████░░░░░░░░` 58.91% |
+| **Code bytes** | 1,172,808 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 20.62% |
 | Close (90-99.9%) | 97 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **170 functions/hour** (at this pace the remaining 10,656 would take ~3 days).
+Recent pace: **170 functions/hour** (at this pace the remaining 10,650 would take ~3 days).
 
 ## By function size
 
@@ -21,7 +21,7 @@ Recent pace: **170 functions/hour** (at this pace the remaining 10,656 would tak
 | 0-15 | 2,424 | 2,494 | `███████████████` 97.2% |
 | 16-63 | 7,485 | 8,816 | `█████████████░░` 84.9% |
 | 64-127 | 2,166 | 5,335 | `██████░░░░░░░░░` 40.6% |
-| 128-511 | 3,074 | 6,926 | `███████░░░░░░░░` 44.4% |
+| 128-511 | 3,080 | 6,926 | `███████░░░░░░░░` 44.5% |
 | 512-2047 | 114 | 2,041 | `█░░░░░░░░░░░░░░` 5.6% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -30,7 +30,7 @@ Recent pace: **170 functions/hour** (at this pace the remaining 10,656 would tak
 | area | done | total | |
 |---|---:|---:|---|
 | `Obj` | 956 | 1,596 | `█████████░░░░░░` 59.9% |
-| `std::bad_alloc` | 987 | 1,381 | `███████████░░░░` 71.5% |
+| `std::bad_alloc` | 988 | 1,381 | `███████████░░░░` 71.5% |
 | `Wrap` | 864 | 983 | `█████████████░░` 87.9% |
 | `unnamed (FUN_...)` | 465 | 954 | `███████░░░░░░░░` 48.7% |
 | `Class` | 389 | 646 | `█████████░░░░░░` 60.2% |
@@ -66,6 +66,7 @@ Recent pace: **170 functions/hour** (at this pace the remaining 10,656 would tak
 
 | address | function | bytes |
 |---|---|---:|
+| [00673e10](../matched/00673e10_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 181 |
 | [00bd9a20](../matched/00bd9a20_Sync_ReleaseSemaphoreCount.cpp) | `Sync_ReleaseSemaphoreCount` | 53 |
 | [00bcec50](../matched/00bcec50_DirectX_JoystickSwitchBinding_vf02.cpp) | `DirectX::JoystickSwitchBinding::vf02` | 53 |
 | [00bcd120](../matched/00bcd120_Wrap_InvokeVirtual44Out.cpp) | `Wrap_InvokeVirtual44Out` | 52 |
@@ -80,4 +81,3 @@ Recent pace: **170 functions/hour** (at this pace the remaining 10,656 would tak
 | [00b9da3a](../matched/00b9da3a_Class_LoadValueAndFlag.cpp) | `Class_LoadValueAndFlag` | 53 |
 | [00b9c1f1](../matched/00b9c1f1_Obj_RegisterHandleNotify.cpp) | `Obj_RegisterHandleNotify` | 52 |
 | [00b9a3b7](../matched/00b9a3b7_Xui_BuildVisualTreeTemp.cpp) | `Xui_BuildVisualTreeTemp` | 53 |
-| [00b9459a](../matched/00b9459a_Obj_SetFlag94Bit2.cpp) | `Obj_SetFlag94Bit2` | 53 |
