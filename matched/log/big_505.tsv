@@ -1,0 +1,3 @@
+008c6400	56.1	900	21	default (tried /O1, /Os, ltcg)	only diff: VS2005 jump-threads the null-resolve path into the else store; original keeps join+test (same as 008c6240); tried ternary/inline helpers/refs/Hnd/bool flag
+00979b30	100.0	300	1	default	real size 199+jump table (TSV 171); switch cases in block order; fld1/fldz float const args come from plain literals
+00979c10	100.0	120	1	default	twin of 00979b30 (flag +0x232, Rot at +0x294, euler.z); real size 199+jump table

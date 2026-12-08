@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-07 22:25 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-07 22:26 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 14,971 | 25,919 | `████████████░░░░░░░░` 57.76% |
-| **Code bytes** | 1,130,485 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 19.87% |
+| **Functions** | 14,976 | 25,919 | `████████████░░░░░░░░` 57.78% |
+| **Code bytes** | 1,131,340 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 19.89% |
 | Close (90-99.9%) | 84 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **341 functions/hour** (at this pace the remaining 10,948 would take ~1 days).
+Recent pace: **341 functions/hour** (at this pace the remaining 10,943 would take ~1 days).
 
 ## By function size
 
@@ -21,7 +21,7 @@ Recent pace: **341 functions/hour** (at this pace the remaining 10,948 would tak
 | 0-15 | 2,424 | 2,494 | `███████████████` 97.2% |
 | 16-63 | 7,403 | 8,816 | `█████████████░░` 84.0% |
 | 64-127 | 2,166 | 5,335 | `██████░░░░░░░░░` 40.6% |
-| 128-511 | 2,864 | 6,926 | `██████░░░░░░░░░` 41.4% |
+| 128-511 | 2,869 | 6,926 | `██████░░░░░░░░░` 41.4% |
 | 512-2047 | 114 | 2,041 | `█░░░░░░░░░░░░░░` 5.6% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -53,7 +53,7 @@ Recent pace: **341 functions/hour** (at this pace the remaining 10,948 would tak
 | `sr::Biped` | 70 | 154 | `███████░░░░░░░░` 45.5% |
 | `Singleton` | 136 | 150 | `██████████████░` 90.7% |
 | `Pool` | 49 | 133 | `██████░░░░░░░░░` 36.8% |
-| `Anim` | 15 | 123 | `██░░░░░░░░░░░░░` 12.2% |
+| `Anim` | 16 | 123 | `██░░░░░░░░░░░░░` 13.0% |
 
 ## Who is working on what
 
@@ -66,6 +66,8 @@ Recent pace: **341 functions/hour** (at this pace the remaining 10,948 would tak
 
 | address | function | bytes |
 |---|---|---:|
+| [00979c10](../matched/00979c10_Anim_StartRotationMode.cpp) | `Anim_StartRotationMode` | 171 |
+| [00979b30](../matched/00979b30_Camera_SetEulerAndMode.cpp) | `Camera_SetEulerAndMode` | 171 |
 | [00567bd0](../matched/00567bd0_Elemental_TextPrimitive_ctor_dtor.cpp) | `Elemental::TextPrimitive::ctor_dtor` | 171 |
 | [00510d70](../matched/00510d70_Buffer_FillAndFinalize512.cpp) | `Buffer_FillAndFinalize512` | 171 |
 | [00b9a425](../matched/00b9a425_Table_BuildFromNodes.cpp) | `Table_BuildFromNodes` | 169 |
@@ -76,8 +78,6 @@ Recent pace: **341 functions/hour** (at this pace the remaining 10,948 would tak
 | [004a3420](../matched/004a3420_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 171 |
 | [00480d20](../matched/00480d20_Pool_ReleaseNodes.cpp) | `Pool_ReleaseNodes` | 171 |
 | [004a3500](../matched/004a3500_Anim_AnimMultiHolder_vf01.cpp) | `Anim::AnimMultiHolder::vf01` | 170 |
+| [0087dc50](../matched/0087dc50_sr_Resurrection_vf3A.cpp) | `sr::Resurrection::vf3A` | 171 |
+| [00863ce0](../matched/00863ce0_sr_Reflexes_vf16.cpp) | `sr::Reflexes::vf16` | 171 |
 | [00abc030](../matched/00abc030_Phys_AppendContactPoint.cpp) | `Phys_AppendContactPoint` | 169 |
-| [004b3440](../matched/004b3440_Anim_AnimHolder_vf14.cpp) | `Anim::AnimHolder::vf14` | 168 |
-| [0049e4b0](../matched/0049e4b0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 168 |
-| [00982450](../matched/00982450_Obj_SetDirtyFlagsForSlots.cpp) | `Obj_SetDirtyFlagsForSlots` | 169 |
-| [0096d2f0](../matched/0096d2f0_Wrap_00468cc0.cpp) | `Wrap_00468cc0` | 169 |

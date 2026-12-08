@@ -1,0 +1,3 @@
+00803c60	100.0	120	1	default	handle-table double resolve, pre order
+00863ce0	100.0	150	1	default	base call + handle resolve (mid order) + timer countdown vcall
+0087dc50	100.0	240	2	default	fabs(0) guard + int bits reinterpreted as float via union, vcall 0x2c0
