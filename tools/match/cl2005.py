@@ -26,9 +26,10 @@ def compile_native(src, out, flags):
     try:
         name = os.path.basename(src); shutil.copy(src, os.path.join(d, name))
         obj = os.path.splitext(name)[0] + '.obj'
+        # run as one shell string: a list arg makes Python escape the quotes as \" which cmd.exe does not understand
         cmd = f'call "{VCVARS}" >nul && cd /d "{d}" && cl /c /nologo {" ".join(flags)} {name} /Fo{obj}'
         try:
-            r = subprocess.run(['cmd', '/c', cmd], capture_output=True, text=True, errors='replace', timeout=TIMEOUT)
+            r = subprocess.run(cmd, shell=True, capture_output=True, text=True, errors='replace', timeout=TIMEOUT)
         except subprocess.TimeoutExpired:
             print(f'COMPILE TIMEOUT after {TIMEOUT} s: simplify the source'); return 1, None
         msg = (r.stdout + r.stderr).replace('\r', '').strip()
