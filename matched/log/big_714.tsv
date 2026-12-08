@@ -1,0 +1,3 @@
+006560c0	100.0	173	14	default	list insert-unique by wcscmp key, 64B key by value as int[16], count read via volatile local
+00656430	100.0	203	17	default	NetLock + peer Reset inline + list Erase(const&); erase arg in dead param slot via inline helper Release(p, p, r)
+006b85e0	100.0	47	2	default	copy of BakedInstance::vf19 (006b6950) + ancestor check clearing b, bool TransformAndClip

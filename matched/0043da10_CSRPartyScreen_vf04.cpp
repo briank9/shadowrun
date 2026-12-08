@@ -1,4 +1,4 @@
-// STATUS: 62.2% structure matches; register/tail-merge detail left
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -32,17 +32,19 @@ int __stdcall XuiSetText(int h, const wchar_t* a, const wchar_t* b, const wchar_
 extern const wchar_t s_on[], s_off[];
 struct Base { int f427860(int id, int a, int* h); };
 struct CSRPartyScreen : Base { char pad[0x1c]; int f1c; int f20; char pad24[0x64 - 0x24]; int f64; int vf04(int id, int a, int* h);
-    void SetLabels(const wchar_t* s) { XuiSetText(f1c, s, s, s); XuiSetText(f20, s, s, s); } };
+    };
+static inline void SetText(int h, const wchar_t* s) { XuiSetText(h, s, s, s); }
 // FUNCTION: 0043da10
 int CSRPartyScreen::vf04(int id, int a, int* h) {
     if (id == f64) {
         switch (Wrap_ZeroInitOutInvoke(id, 0)) {
         case 1:
-            SetLabels(s_on);
-            *h = 1;
-            return 0;
+            SetText(f1c, s_on);
+            SetText(f20, s_on);
+            break;
         case 0:
-            SetLabels(s_off);
+            SetText(f1c, s_off);
+            SetText(f20, s_off);
             break;
         }
         *h = 1;

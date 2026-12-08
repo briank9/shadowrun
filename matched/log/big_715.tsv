@@ -1,0 +1,3 @@
+00762160	100.0	27	2	default	handle Resolve (mid order) == 0 test, Vec3 with user operator= (fld/fstp copy)
+007658c0	100.0	108	11	default	handle Resolve + base tail call; result ptr is the Get() result reused (cast); 3x movss copy = Vec3 temp ctor then memberwise stores
+00765990	100.0	14	1	default	twin of 00762160 (field offsets shifted)

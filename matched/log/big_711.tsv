@@ -1,0 +1,3 @@
+0047acc0	100.0	420	6	default	Thread dtor: ScopedLock guard (Enter on ctor arg), copy loop -> rep movsd by itself, Delete helper with explicit ~T()+free
+004888e0	100.0	360	9	default	floorf inline under SSE2 (cmpnlesd); float temp d; if (d >= 0.5f) return i+1 for fld-const-first/jae
+004b4a40	100.0	420	6	default	Hermite basis; double consts 3.0/2.0 (SSE), 2.0f*t2 folds to x87 fadd; sum written right-nested
