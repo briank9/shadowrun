@@ -1,0 +1,3 @@
+0066dbf0	100.0	300	2	default	lazy log channel read before count++ (inline the helper)
+0073e380	98.8	1800	46	default	LockGuard(0x631550/631560)+Moniker copy; users[idx]+8 in edx not esi
+0076b620	100.0	900	31	default	load both Binding fields into locals before the compare; WS temp in dead arg slot
