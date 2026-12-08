@@ -1,0 +1,20 @@
+008a7090	100.0	0	0	-	already MATCH in repo
+008dbf40	100.0	0	0	-	already MATCH in repo
+00919b90	100.0	0	0	-	already MATCH in repo
+00919c10	100.0	0	0	-	already MATCH in repo
+008db460	100.0	25	1	-	sr::VTV::vf5D, struct with int** at +0x158 and flag at +0x15c
+009085f0	100.0	19	2	-	bool return (al), count/limit compare at d4/e8, state ec/f0
+0093f4d0	100.0	23	2	-	thiscall ret 4 ptr-return; local Ret* r forces call before arg loads
+0097ce60	100.0	17	2	-	loop over 32 ints at +0x1e8, byte array at +0x70, ints at +0x288 (gap pad)
+0098a4c0	100.0	24	2	-	virtual dtor (vptr stored as immediate first); COM release via stdcall fn ptr slot 2; HeapFree dllimport
+00a12969	16.1	41	4	/O1 /Oy- /Gy /hotpatch	stdcall 3 args; hotpatch mov edi,edi prologue matches; original uses push esi counter, ours does not
+00a523a0	5.5	23	4	/O1 /Gy	thiscall copy of 8 floats via fld/fstp; original does mov eax,ecx (dst first) - could not reproduce register order
+00aba9e0	96.4	19	3	/O1 /Gy	thiscall 2 args ret 8, bool via sete, fldz stores; only reg choice for link ptr differs (ecx vs eax)
+00ac3e30	18.2	56	7	/O1 /Gy	calls vtbl slot2 on items then tail-jmps Array_CompactRemoveZeros(eax=&items); orig keeps this in esi, i in edi; static helper inlines, so external
+00ac3e70	18.2	0	2	/O1 /Gy	same as 00ac3e30 with vf1 slot; not timed separately
+00ac3eb0	18.2	0	2	/O1 /Gy	same as 00ac3e30 with vf3 slot; not timed separately
+00ad14f0	100.0	26	5	/O2 /Gy	thiscall ptr to +0x3c Vec; flags masked read first; cdecl grow call; /O1 gives pop ecx cleanup, /O2 add esp
+00af07e0	100.0	20	3	/O2 /Gy	member copy; returning this (Blk*) makes eax=this; void version loads this into ecx
+00b71e40	100.0	26	4	/O2 /Gy	frame via __declspec(align(16)) local struct; 48-byte struct gives sub esp,0x3c (16-byte struct padding changes frame)
+00b773af	100.0	20	4	/O1 /Gy	push [mem] args from int fields (O2 loads to reg); tail jmp to member at +0x98
+00b74a22	1.8	17	1	/O1 /Gy	needs ebx (target ptr), eax (this) and esi/edi (w_memset regs) as register inputs; not matchable from a normal member; no file written

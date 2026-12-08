@@ -1,0 +1,20 @@
+0050a350	100.0	0	0	-	already MATCH in repo
+00532730	100.0	0	0	-	already MATCH in repo
+00672960	100.0	0	0	-	already MATCH in repo
+00529e50	100.0	22	1	-	thiscall vf1A(int unused) via vptr casts, PendingQueue::Process at +0x34
+0053d010	100.0	13	1	-	delete of two globals with virtual dtor (slot0 push 1)
+00545910	100.0	10	1	-	base call returns this, shorts zeroed
+00584a70	100.0	20	1	-	CS lock + list push, thiscall with stdcall dllimport EnterCriticalSection
+00584b80	100.0	20	1	-	same shape as 00584a70, offsets 0x2c/0x48
+005863f0	91.2	23	3	-	loop reg alloc differs (ptr in esi, c in cx in original); wchar_t* and predecrement variants no better
+00592ba0	100.0	45	2	-	local copy of index ptr (esi in original); default returns &global
+00598ba0	100.0	25	2	-	callee takes retbuf in ecx: model as member of Vec3 (ToYawPitch), explicit memberwise operator=
+005bdd10	100.0	25	2	-	vptr-cast calls slot 0xfc, needs one unused stack arg (ret 4)
+005c0f70	100.0	30	1	-	vptr slot 0xd8 call on this after Resolver::Valid and short compare
+005f76e0	63.2	39	5	-	bits register allocation (orig esi=bits, push esi); tried unsigned/int/signed variants, no gain
+0061b230	100.0	25	1	-	bool result from state checks, early true returns
+00640c70	98.2	36	4	-	string select branch layout differs (game default, je over party); ternary and flipped if variants tried
+00657a80	100.0	40	3	-	per-node drain call on v+0x44 (lea), cdecl free, tail jmp to ClearAndFreeNodes
+00659d30	33.3	?	8	-	variadic vsnprintf_s; chain load register and dc held in esi differ; several source shapes tried
+0066a020	25.3	?	6	-	original is x87 (fild, fadd float const, fdivr double 1000); SSE build 25.3, /O2 /Gy /EHsc x87 variants 4.3
+00671bd0	5.3	4	1	-	needs fnstcw/or 0x300/fldcw control word sequence around fild/fmul; not expressible without asm
