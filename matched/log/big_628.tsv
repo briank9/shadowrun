@@ -1,0 +1,3 @@
+00b07ad0	100.0	15	1	/O2 /Gy	x87 transform copy, Havok flags
+00b7f68e	100.0	5	1	/O1 /Gy	parallel array remove (StrVec from 00b7f910)
+00b836b3	100.0	11	1	/O1 /Gy	twin of 00b7f68e with 8-byte second array

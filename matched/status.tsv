@@ -201,6 +201,7 @@ matched/0040aa90_CPrivateMatchBase_vf14.cpp	f009a467e283	0040aa90	CPrivateMatchB
 matched/0040ab10_CXUIMultiplayerSessionList_vf01.cpp	f39f72b75f4a	0040ab10	CXUIMultiplayerSessionList::vf01	100.0	172
 matched/0040ad80_CPrivateMatch_ConnectionType_vf01.cpp	8bf378b19ee0	0040ad80	?	0.0	0
 matched/0040aff0_CPrivateMatch_Setup_vf01.cpp	055c9245304c	0040aff0	?	0.0	0
+matched/0040b270_CGameTypeList_vf01.cpp	4fa65925355e	0040b270	CGameTypeList::vf01	100.0	187
 matched/0040b3a0_CPrivateMatch_Setup_Advanced_vf01.cpp	26a3fc5d19a2	0040b3a0	CPrivateMatch_Setup_Advanced::vf01	100.0	455
 matched/0040b570_CPrivateMatch_Setup_Advanced_ctor_dtor.cpp	77f63f32e676	0040b570	CPrivateMatch_Setup_Advanced::ctor_dtor	100.0	49
 matched/0040b620_CBots_vf01.cpp	2609154cc2f4	0040b620	CBots::vf01	100.0	455
@@ -15522,6 +15523,7 @@ matched/00af7d60_Pair_BuildFromSources.cpp	8af8866b6763	00af7d60	Pair_BuildFromS
 matched/00af8be0_Math_ClosestPointsSegments.cpp	b98c4fcd2136	00af8be0	Math_ClosestPointsSegments	3.8	736
 matched/00b064b0_Math_ComputeBlendByMode.cpp	33a7c4fad9ba	00b064b0	Math_ComputeBlendByMode	9.5	1953
 matched/00b07330_Geom_ClipSegmentWithPlanes.cpp	7c1ce11984f1	00b07330	Geom_ClipSegmentWithPlanes	7.7	1707
+matched/00b07ad0_Copy_TransformParams.cpp	49e73b2ac74b	00b07ad0	Copy_TransformParams	100.0	186
 matched/00b117e0_FUN_00b117e0.cpp	4e5746c461a8	00b117e0	FUN_00b117e0	0.0	589
 matched/00b17670_Event_DispatchByType.cpp	6edd8cc05307	00b17670	Event_DispatchByType	100.0	173
 matched/00b19280_Vector_ReserveNext8.cpp	0bc9d71492fe	00b19280	Vector_ReserveNext8	100.0	43
@@ -16037,6 +16039,7 @@ matched/00b7f1f3_Obj_FreeFieldsAndSelf.cpp	256ca72c177e	00b7f1f3	Obj_FreeFieldsA
 matched/00b7f432_Obj_CreateAndCopy20.cpp	755421595d8f	00b7f432	Obj_CreateAndCopy20	100.0	141
 matched/00b7f609_Table_FindWideKeyIndex.cpp	92fb8b00e6f3	00b7f609	Table_FindWideKeyIndex	100.0	84
 matched/00b7f66f_Array_GetByIndexLookup.cpp	1c20c1927dbd	00b7f66f	Array_GetByIndexLookup	100.0	31
+matched/00b7f68e_Array_RemoveAtIndex12.cpp	9a4c7cc87583	00b7f68e	Array_RemoveAtIndex12	100.0	186
 matched/00b7f748_Buffer_ReleaseAll.cpp	ca9cd3f4c8eb	00b7f748	Buffer_ReleaseAll	100.0	75
 matched/00b7f793_Copy_Vec3Dwords.cpp	f549489985eb	00b7f793	?	0.0	0
 matched/00b7f7a5_Sync_LockedCallWrapper.cpp	3aea794ed008	00b7f7a5	Sync_LockedCallWrapper	30.4	44
@@ -16195,6 +16198,7 @@ matched/00b83376_Xui_InitAndQueryIfValid.cpp	84c4543debe3	00b83376	Xui_InitAndQu
 matched/00b8353d_Tree_RecurseAndRefreshByName.cpp	17cb849287d6	00b8353d	Tree_RecurseAndRefreshByName	32.6	38
 matched/00b83563_Container_ReleaseHandles.cpp	3d8afef700e0	00b83563	Container_ReleaseHandles	100.0	75
 matched/00b835ae_Array_ReleaseItemsAndFree.cpp	5eb401357d8f	00b835ae	Array_ReleaseItemsAndFree	100.0	75
+matched/00b836b3_Vec_RemoveAtIndexParallel.cpp	de86fd288265	00b836b3	Vec_RemoveAtIndexParallel	100.0	186
 matched/00b8376d_Obj_Copy3Dwords.cpp	ed08bc2554a2	00b8376d	Obj_Copy3Dwords	100.0	18
 matched/00b8377f_Vec3_CopyFromDwords.cpp	753ddc4472df	00b8377f	Vec3_CopyFromDwords	100.0	18
 matched/00b837a1_Obj_SetFieldIfLoaded.cpp	bf3adeda8161	00b837a1	Obj_SetFieldIfLoaded	22.2	30
@@ -16859,6 +16863,7 @@ matched/00ba5418_Obj_ReleaseMembers.cpp	3d69a25a5dc9	00ba5418	Obj_ReleaseMembers
 matched/00ba5b1a_Factory_CreateAndInit.cpp	f7da8ffbbd81	00ba5b1a	Factory_CreateAndInit	95.4	131
 matched/00ba5b9d_Wrap_NullCheckSetDefaultsDraw.cpp	64edae0767ef	00ba5b9d	Wrap_NullCheckSetDefaultsDraw	15.4	39
 matched/00ba5bc4_Factory_CreateWithInit1fc.cpp	25b65bfea235	00ba5bc4	Factory_CreateWithInit1fc	100.0	168
+matched/00ba5c6c_Init_CreateAndRegisterModule.cpp	bb9278617f07	00ba5c6c	Init_CreateAndRegisterModule	100.0	186
 matched/00ba5e0d_Obj_CleanupAndFreeB.cpp	1a1d01563c45	00ba5e0d	Obj_CleanupAndFreeB	100.0	26
 matched/00ba5e27_Shutdown_ReleaseDat01988b98.cpp	f9672f46d067	00ba5e27	Shutdown_ReleaseDat01988b98	100.0	51
 matched/00ba5ee0_Wrap_NullCheckCopyDirty.cpp	796f734f40be	00ba5ee0	Wrap_NullCheckCopyDirty	100.0	27
@@ -17283,6 +17288,7 @@ matched/00bc8720_Class_AttachCallbackState.cpp	8f4cb24d6f63	00bc8720	Class_Attac
 matched/00bc87d0_Adept_OrderForm_ctor_dtor.cpp	d12ea72f02a9	00bc87d0	Adept::OrderForm::ctor_dtor	100.0	133
 matched/00bc88a0_Timer_IsExpired.cpp	023e7a4a023f	00bc88a0	Timer_IsExpired	100.0	34
 matched/00bc94a0_Track_UpdateAngleRateLimited.cpp	0469e575c611	00bc94a0	Track_UpdateAngleRateLimited	8.4	527
+matched/00bc96b0_Anim_StartSegment.cpp	1dfbb9cc5654	00bc96b0	Anim_StartSegment	91.9	186
 matched/00bca6b0_Wrap_RecordTransformHist.cpp	01927612cb59	00bca6b0	Wrap_RecordTransformHist	100.0	29
 matched/00bca9b0_Wrap_StartAnimSegment.cpp	3b00757363d6	00bca9b0	Wrap_StartAnimSegment	100.0	26
 matched/00bcad00_Wrap_Unk_00bc9930.cpp	0d59ffe5ca0e	00bcad00	Wrap_Unk_00bc9930	100.0	29
