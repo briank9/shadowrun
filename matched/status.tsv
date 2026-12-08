@@ -5562,6 +5562,7 @@ matched/00587230_ListNode_InsertNew.cpp	162a0f4d799e	00587230	ListNode_InsertNew
 matched/00587280_List_ClearAndReset.cpp	d3e724f1d185	00587280	List_ClearAndReset	100.0	43
 matched/005872b0_Map_FindWideKey.cpp	d79368d3abef	005872b0	Map_FindWideKey	100.0	270
 matched/00587730_Components_ForEachCall0x168.cpp	6e061bf01efc	00587730	Components_ForEachCall0x168	100.0	209
+matched/005879b0_Table_ResolveNodeByKey.cpp	c4b6da4159a3	005879b0	Table_ResolveNodeByKey	100.0	248
 matched/00587d40_Class_GetLazyHandle.cpp	8242865ddd5a	00587d40	Class_GetLazyHandle	100.0	26
 matched/00588610_List_ClearAndResetSentinel.cpp	c97af60aefe1	00588610	List_ClearAndResetSentinel	100.0	43
 matched/00588640_Map_InsertWithHint.cpp	cb54a4108ed3	00588640	Map_InsertWithHint	100.0	410
@@ -7992,6 +7993,7 @@ matched/0065b780_Netlib_DyconetConnectionTransaction_vf02.cpp	4208eaa1684f	0065b
 matched/0065b790_Netlib_DyconetClientTransaction_vf02.cpp	634565ab8827	0065b790	Netlib::DyconetClientTransaction::vf02	100.0	13
 matched/0065b7a0_Netlib_UserTransaction_vf02.cpp	c50b840af192	0065b7a0	Netlib::UserTransaction::vf02	100.0	13
 matched/0065b940_Netlib_DyconetClient_vf02.cpp	bad69b710174	0065b940	Netlib::DyconetClient::vf02	100.0	3
+matched/0065b950_Netlib_DyconetClient_vf03.cpp	4d13554b0309	0065b950	Netlib::DyconetClient::vf03	100.0	247
 matched/0065ba80_Netlib_NetworkAddress_ctor_dtor.cpp	991dc264cc6e	0065ba80	Netlib::NetworkAddress::ctor_dtor	100.0	133
 matched/0065bb70_List_AppendNewNodeC4.cpp	33b644bbfff1	0065bb70	List_AppendNewNodeC4	100.0	123
 matched/0065bc70_List_ContainsByFind.cpp	41a20bfb5cc1	0065bc70	List_ContainsByFind	100.0	37
@@ -8870,6 +8872,7 @@ matched/006a16c0_PCNetwork_PartyUserTransaction_vf01.cpp	38c4c2f601fc	006a16c0	P
 matched/006a18d0_PCNetwork_PartyUserTransaction_vf02.cpp	45220b513196	006a18d0	PCNetwork::PartyUserTransaction::vf02	100.0	13
 matched/006a18e0_Stub_NoOp.cpp	2ca79039349f	006a18e0	Stub_NoOp	100.0	1
 matched/006a1a30_Session_ConfigureByRole.cpp	bc48783cc7ce	006a1a30	Session_ConfigureByRole	100.0	179
+matched/006a1bb0_PCNetworkManager_PCNetworkManager.cpp	405e48c4b48b	006a1bb0	PCNetworkManager::PCNetworkManager	100.0	247
 matched/006a1e40_Tree_AdvanceIterator.cpp	1a81c6ab1192	006a1e40	Tree_AdvanceIterator	100.0	83
 matched/006a20d0_Cmp_TimestampLess.cpp	3cc7d2073e44	006a20d0	Cmp_TimestampLess	14.3	70
 matched/006a2240_Wrap_TreeAdvanceIter.cpp	544b83dcfdbe	006a2240	Wrap_TreeAdvanceIter	100.0	12
@@ -9172,6 +9175,7 @@ matched/006bfe90_Obj_VectorScalarDelete.cpp	b7417a8f9a3e	006bfe90	Obj_VectorScal
 matched/006c0061_Wrap_Vec4Resize.cpp	eab1d93e00c5	006c0061	Wrap_Vec4Resize	28.6	14
 matched/006c0070_sr_SightCaster_vf05.cpp	a9e98f8a666e	006c0070	sr::SightCaster::vf05	100.0	143
 matched/006c0100_Vec30_Destroy.cpp	57d1dce9a3a3	006c0100	Vec30_Destroy	100.0	42
+matched/006c01f0_PixelStorm_EventModel_ctor_dtor.cpp	b9cb7f4d200f	006c01f0	PixelStorm::EventModel::ctor_dtor	100.0	247
 matched/006c02f0_PixelStorm_EventModel_vf00.cpp	ca3dc31f36ca	006c02f0	PixelStorm::EventModel::vf00	100.0	33
 matched/006c0690_std_bad_alloc_ctor_dtor.cpp	2986f69945a5	006c0690	std::bad_alloc::ctor_dtor	100.0	247
 matched/006c0d60_Global_ReleaseSingleton.cpp	1aead9b3f47a	006c0d60	Global_ReleaseSingleton	100.0	29

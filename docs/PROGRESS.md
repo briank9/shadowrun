@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-08 07:12 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-08 07:15 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 16,799 | 25,918 | `█████████████░░░░░░░` 64.82% |
-| **Code bytes** | 1,433,312 | 5,695,086 | `█████░░░░░░░░░░░░░░░` 25.17% |
+| **Functions** | 16,803 | 25,918 | `█████████████░░░░░░░` 64.83% |
+| **Code bytes** | 1,434,301 | 5,695,086 | `█████░░░░░░░░░░░░░░░` 25.18% |
 | Close (90-99.9%) | 152 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **217 functions/hour** (at this pace the remaining 9,119 would take ~2 days).
+Recent pace: **217 functions/hour** (at this pace the remaining 9,115 would take ~2 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **217 functions/hour** (at this pace the remaining 9,119 would take
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,875 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,207 | 5,339 | `██████░░░░░░░░░` 41.3% |
-| 128-511 | 4,178 | 6,924 | `█████████░░░░░░` 60.3% |
+| 128-511 | 4,182 | 6,924 | `█████████░░░░░░` 60.4% |
 | 512-2047 | 116 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -47,7 +47,7 @@ Recent pace: **217 functions/hour** (at this pace the remaining 9,119 would take
 | `Tree` | 417 | 452 | `██████████████░` 92.3% |
 | `w` | 397 | 435 | `██████████████░` 91.3% |
 | `Array` | 288 | 373 | `████████████░░░` 77.2% |
-| `Table` | 173 | 297 | `█████████░░░░░░` 58.2% |
+| `Table` | 174 | 297 | `█████████░░░░░░` 58.6% |
 | `Xui` | 207 | 295 | `███████████░░░░` 70.2% |
 | `std::length_error` | 225 | 227 | `███████████████` 99.1% |
 | `Stub` | 218 | 220 | `███████████████` 99.1% |
@@ -66,13 +66,19 @@ Recent pace: **217 functions/hour** (at this pace the remaining 9,119 would take
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 5: big_1051, big_1053, big_1057, big_1058, big_1060 | 933 |
+| briank9 | 6: big_1057, big_1060, big_1073, big_1074, big_1075, big_1077 | 949 |
 | Bryman360 | 12: big_936, big_937, big_938, big_940, big_941, big_942, big_943, big_944, big_945, big_946, big_947, big_948 | 297 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [005879b0](../matched/005879b0_Table_ResolveNodeByKey.cpp) | `Table_ResolveNodeByKey` | 248 |
+| [006c01f0](../matched/006c01f0_PixelStorm_EventModel_ctor_dtor.cpp) | `PixelStorm::EventModel::ctor_dtor` | 247 |
+| [00ac83d0](../matched/00ac83d0_Sort_QuickRecords8Cmp.cpp) | `Sort_QuickRecords8Cmp` | 246 |
+| [00846e30](../matched/00846e30_sr_srPlatoon_ctor_dtor.cpp) | `sr::srPlatoon::ctor_dtor` | 246 |
+| [006a1bb0](../matched/006a1bb0_PCNetworkManager_PCNetworkManager.cpp) | `PCNetworkManager::PCNetworkManager` | 247 |
+| [0065b950](../matched/0065b950_Netlib_DyconetClient_vf03.cpp) | `Netlib::DyconetClient::vf03` | 247 |
 | [00833390](../matched/00833390_sr_ThreatObeyCommand_vf01.cpp) | `sr::ThreatObeyCommand::vf01` | 242 |
 | [00824d50](../matched/00824d50_sr_Action_Training_vf32.cpp) | `sr::Action_Training::vf32` | 242 |
 | [0075daa0](../matched/0075daa0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 247 |
@@ -82,9 +88,3 @@ Recent pace: **217 functions/hour** (at this pace the remaining 9,119 would take
 | [005a5f60](../matched/005a5f60_Pick_WeightedRandomEntry.cpp) | `Pick_WeightedRandomEntry` | 247 |
 | [00543150](../matched/00543150_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 247 |
 | [004f1a50](../matched/004f1a50_Object_SwitchIdEntries.cpp) | `Object_SwitchIdEntries` | 247 |
-| [004c94c0](../matched/004c94c0_WStr_ConcatAssign.cpp) | `WStr_ConcatAssign` | 247 |
-| [00ac83d0](../matched/00ac83d0_Sort_QuickRecords8Cmp.cpp) | `Sort_QuickRecords8Cmp` | 246 |
-| [0094d190](../matched/0094d190_sr_EntityAlignmentChange_vf03.cpp) | `sr::EntityAlignmentChange::vf03` | 244 |
-| [00863510](../matched/00863510_sr_Ammo_ctor_dtor.cpp) | `sr::Ammo::ctor_dtor` | 244 |
-| [0082fd90](../matched/0082fd90_sr_Action_Model_ctor_dtor.cpp) | `sr::Action_Model::ctor_dtor` | 244 |
-| [0081d280](../matched/0081d280_Obj_ComputeScaledValue.cpp) | `Obj_ComputeScaledValue` | 245 |

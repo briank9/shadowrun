@@ -1,0 +1,3 @@
+00802890	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (00802890_std_bad_alloc_ctor_dtor.cpp), skipped by orchestrator
+00803e80	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (00803e80_std_bad_alloc_ctor_dtor.cpp), skipped by orchestrator
+00805b20	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (00805b20_std_bad_alloc_ctor_dtor.cpp), skipped by orchestrator
