@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-07 21:43 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-07 21:44 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 14,739 | 25,919 | `███████████░░░░░░░░░` 56.87% |
-| **Code bytes** | 1,092,101 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 19.20% |
-| Close (90-99.9%) | 74 | | |
+| **Functions** | 14,743 | 25,919 | `███████████░░░░░░░░░` 56.88% |
+| **Code bytes** | 1,092,741 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 19.21% |
+| Close (90-99.9%) | 76 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **341 functions/hour** (at this pace the remaining 11,180 would take ~1 days).
+Recent pace: **341 functions/hour** (at this pace the remaining 11,176 would take ~1 days).
 
 ## By function size
 
@@ -21,7 +21,7 @@ Recent pace: **341 functions/hour** (at this pace the remaining 11,180 would tak
 | 0-15 | 2,424 | 2,494 | `███████████████` 97.2% |
 | 16-63 | 7,403 | 8,816 | `█████████████░░` 84.0% |
 | 64-127 | 2,166 | 5,335 | `██████░░░░░░░░░` 40.6% |
-| 128-511 | 2,632 | 6,926 | `██████░░░░░░░░░` 38.0% |
+| 128-511 | 2,636 | 6,926 | `██████░░░░░░░░░` 38.1% |
 | 512-2047 | 114 | 2,041 | `█░░░░░░░░░░░░░░` 5.6% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -32,9 +32,9 @@ Recent pace: **341 functions/hour** (at this pace the remaining 11,180 would tak
 | `Obj` | 923 | 1,596 | `█████████░░░░░░` 57.8% |
 | `std::bad_alloc` | 959 | 1,381 | `██████████░░░░░` 69.4% |
 | `Wrap` | 859 | 983 | `█████████████░░` 87.4% |
-| `unnamed (FUN_...)` | 448 | 954 | `███████░░░░░░░░` 47.0% |
+| `unnamed (FUN_...)` | 450 | 954 | `███████░░░░░░░░` 47.2% |
 | `Class` | 378 | 646 | `█████████░░░░░░` 58.5% |
-| `Vec` | 412 | 590 | `██████████░░░░░` 69.8% |
+| `Vec` | 413 | 590 | `██████████░░░░░` 70.0% |
 | `List` | 367 | 506 | `███████████░░░░` 72.5% |
 | `Global` | 417 | 455 | `██████████████░` 91.6% |
 | `Tree` | 402 | 452 | `█████████████░░` 88.9% |
@@ -59,13 +59,18 @@ Recent pace: **341 functions/hour** (at this pace the remaining 11,180 would tak
 
 | who | claimed batches |
 |---|---|
-| briank9 | 559: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
+| briank9 | 561: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
 | [00ad1df0](../matched/00ad1df0_Physics_CheckPairFilter.cpp) | `Physics_CheckPairFilter` | 160 |
+| [00aa1a50](../matched/00aa1a50_Anim_RemapNodeTypesRecursive.cpp) | `Anim_RemapNodeTypesRecursive` | 160 |
+| [00a99ee0](../matched/00a99ee0_Xml_WriteLinearTypeAxis.cpp) | `Xml_WriteLinearTypeAxis` | 160 |
+| [00a99e40](../matched/00a99e40_Havok_SetStiffSpringLength.cpp) | `Havok_SetStiffSpringLength` | 160 |
+| [00988340](../matched/00988340_TnT_IUploadRequest_ctor_dtor.cpp) | `TnT::IUploadRequest::ctor_dtor` | 160 |
+| [008cad80](../matched/008cad80_sr_BipedGlue_vf33.cpp) | `sr::BipedGlue::vf33` | 160 |
 | [00637a50](../matched/00637a50_Netlib_UserIdentifier_ctor_dtor.cpp) | `Netlib::UserIdentifier::ctor_dtor` | 161 |
 | [005cfe80](../matched/005cfe80_Obj_SetRefAndTimeField.cpp) | `Obj_SetRefAndTimeField` | 161 |
 | [0055e6b0](../matched/0055e6b0_Registry_ForEachEntry.cpp) | `Registry_ForEachEntry` | 161 |
@@ -75,8 +80,3 @@ Recent pace: **341 functions/hour** (at this pace the remaining 11,180 would tak
 | [00531250](../matched/00531250_DirectX_Rasterizer_vf1C.cpp) | `DirectX::Rasterizer::vf1C` | 160 |
 | [004e4cf0](../matched/004e4cf0_CritSec_DestroyAndFree.cpp) | `CritSec_DestroyAndFree` | 160 |
 | [004b2280](../matched/004b2280_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 160 |
-| [004ae850](../matched/004ae850_Anim_AnimSpeedBlender_vf02.cpp) | `Anim::AnimSpeedBlender::vf02` | 160 |
-| [00aa1a50](../matched/00aa1a50_Anim_RemapNodeTypesRecursive.cpp) | `Anim_RemapNodeTypesRecursive` | 160 |
-| [00a99ee0](../matched/00a99ee0_Xml_WriteLinearTypeAxis.cpp) | `Xml_WriteLinearTypeAxis` | 160 |
-| [004a2430](../matched/004a2430_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 160 |
-| [00492e50](../matched/00492e50_Queue_ContainsEntry.cpp) | `Queue_ContainsEntry` | 160 |

@@ -14837,6 +14837,7 @@ matched/00b335e0_Tls_ResetCache.cpp	5bbea225e92e	00b335e0	Tls_ResetCache	100.0	1
 matched/00b33740_TLS_GetContextC.cpp	22764df62f58	00b33740	TLS_GetContextC	100.0	48
 matched/00b337f0_Pool_AllocFromTlsHeap.cpp	9859614b011c	00b337f0	Pool_AllocFromTlsHeap	100.0	101
 matched/00b33cd0_IntArray_QuickSort.cpp	fe9f0cd7eb58	00b33cd0	IntArray_QuickSort	100.0	129
+matched/00b33dc0_Entry8Pair_Push.cpp	86584459bc94	00b33dc0	Entry8Pair_Push	100.0	160
 matched/00b35180_FUN_00b35180.cpp	96b217867893	00b35180	FUN_00b35180	100.0	129
 matched/00b36040_Init_ResetPhysicsState.cpp	1dfc1093e753	00b36040	Init_ResetPhysicsState	100.0	46
 matched/00b39580_Struct_CopyFromDwords.cpp	e14e461558eb	00b39580	Struct_CopyFromDwords	100.0	85
@@ -15019,6 +15020,7 @@ matched/00b5ddd0_Obj_FreeTlsBlock16.cpp	e0999e240e0a	00b5ddd0	Obj_FreeTlsBlock16
 matched/00b5de70_Pool_FreeBlock0x10Alt.cpp	f0c0eef23994	00b5de70	Pool_FreeBlock0x10Alt	100.0	48
 matched/00b5dea0_Vec_SetSize.cpp	6fd89bf29ea0	00b5dea0	Vec_SetSize	56.2	48
 matched/00b5e160_hkCharacterProxy_vf00.cpp	82a9e34b6ce4	00b5e160	hkCharacterProxy::vf00	100.0	48
+matched/00b5eec0_Physics_AddInertiaFromPoint.cpp	158917603103	00b5eec0	Physics_AddInertiaFromPoint	100.0	160
 matched/00b5ef60_Scale_FieldAndNotify.cpp	a951dc3306c7	00b5ef60	Scale_FieldAndNotify	100.0	25
 matched/00b604a0_Mat4_ZeroAndSetDiagonal.cpp	bc55557854ea	00b604a0	Mat4_ZeroAndSetDiagonal	100.0	139
 matched/00b60e60_FUN_00b60e60.cpp	b780bba0d81f	00b60e60	FUN_00b60e60	4.0	25
@@ -15295,6 +15297,7 @@ matched/00b7f7a5_Sync_LockedCallWrapper.cpp	3aea794ed008	00b7f7a5	Sync_LockedCal
 matched/00b7f829_Ui_UnregisterCallbackEntry.cpp	6b4070353253	00b7f829	Ui_UnregisterCallbackEntry	100.0	141
 matched/00b7f8bb_Obj_StoreVec3AndFloatByIndex.cpp	45d31d669327	00b7f8bb	Obj_StoreVec3AndFloatByIndex	100.0	45
 matched/00b7f8fd_Global_LockedQueryIfSet.cpp	42df01c37b3a	00b7f8fd	Global_LockedQueryIfSet	100.0	19
+matched/00b7f910_Vector12_Append.cpp	1a574e372724	00b7f910	Vector12_Append	100.0	160
 matched/00b7fabe_Class_SetEnabledRecursive.cpp	488617f2dc28	00b7fabe	Class_SetEnabledRecursive	100.0	51
 matched/00b7fb11_Class_InitTypedHandle.cpp	6f4957624096	00b7fb11	Class_InitTypedHandle	100.0	27
 matched/00b7fb2c_w_memset.cpp	9ad8b5e5847b	00b7fb2c	w_memset	100.0	19
@@ -15462,6 +15465,7 @@ matched/00b84a8e_Xui_MoveElementToParent.cpp	03d93322aaa2	00b84a8e	Xui_MoveEleme
 matched/00b84c34_Wrap_CreateAndStoreHandle.cpp	01f377307001	00b84c34	Wrap_CreateAndStoreHandle	100.0	30
 matched/00b84c52_Entry_LockedUpdateChecked.cpp	dc63e4eef0c9	00b84c52	Entry_LockedUpdateChecked	38.9	156
 matched/00b84cee_Wrap_EntryLockedUpdate.cpp	15ec7f1c5747	00b84cee	Wrap_EntryLockedUpdate	100.0	22
+matched/00b84e07_Vec_AppendEntry12.cpp	1b5d7d451093	00b84e07	Vec_AppendEntry12	100.0	160
 matched/00b8500f_Registry_AddRefLocked.cpp	39a8d38a82db	00b8500f	Registry_AddRefLocked	100.0	136
 matched/00b8542c_FUN_00b8542c.cpp	0215abcefe8e	00b8542c	FUN_00b8542c	100.0	8
 matched/00b85434_Global_FreeListChain.cpp	e1fb0efad10c	00b85434	Global_FreeListChain	100.0	34
@@ -15859,6 +15863,7 @@ matched/00b9c633_Obj_ScalarDeleteFlag_00b9c633.cpp	5c7c715f326d	00b9c633	Obj_Sca
 matched/00b9c758_Range_ClampAndFindIndex.cpp	0323d386f0ac	00b9c758	Range_ClampAndFindIndex	100.0	150
 matched/00b9c7ee_Obj_UpdateChildrenByFlags.cpp	00d9e1315c97	00b9c7ee	Obj_UpdateChildrenByFlags	100.0	137
 matched/00b9c877_Text_FindWordBoundary.cpp	f7d53548fab3	00b9c877	Text_FindWordBoundary	100.0	134
+matched/00b9cb29_Range_SetClampedInterval.cpp	634393e9a26c	00b9cb29	Range_SetClampedInterval	91.9	160
 matched/00b9cdaa_Obj_SetActiveAndNotify.cpp	1da0b48bb64f	00b9cdaa	Obj_SetActiveAndNotify	100.0	26
 matched/00b9ce0c_Obj_CreateRecordAndLink.cpp	68e1069ac1cb	00b9ce0c	Obj_CreateRecordAndLink	36.2	139
 matched/00b9cf0b_Obj_InsertNodeChecked.cpp	a23d8722d825	00b9cf0b	Obj_InsertNodeChecked	100.0	205
@@ -16373,6 +16378,7 @@ matched/00bc14d0_Vec_InsertDwordReturnIter.cpp	d8aaa911a70f	00bc14d0	Vec_InsertD
 matched/00bc1520_Obj_FreeBufferAndDelete.cpp	06a6642d6fbd	00bc1520	Obj_FreeBufferAndDelete	100.0	70
 matched/00bc15b0_Tree_InitHeaderB.cpp	3c754ad4d25d	00bc15b0	Tree_InitHeaderB	100.0	43
 matched/00bc15e0_Vec4_PushBackChecked.cpp	d011638f8733	00bc15e0	Vec4_PushBackChecked	100.0	77
+matched/00bc16b0_gaia_AICache_vf02.cpp	b81980414eed	00bc16b0	gaia::AICache::vf02	91.9	160
 matched/00bc1750_Buf_ResetFieldsB.cpp	18000e8f1496	00bc1750	Buf_ResetFieldsB	100.0	50
 matched/00bc1790_std_out_of_range_ctor_dtor.cpp	bffbd4b90b5c	00bc1790	std::out_of_range::ctor_dtor	18.0	716
 matched/00bc1a60_Tree_DestroyRecursive.cpp	f69a98bc14ae	00bc1a60	Tree_DestroyRecursive	100.0	88

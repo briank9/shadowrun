@@ -1,0 +1,3 @@
+00b84e07	100.0	60	1	/O1 /Oy- /Gy	sister of 00b7f910 with 8-byte values
+00b9cb29	91.9	1500	40	/O1 /Oy- /Gy	selection clamp + MinMax + rec fill; two register-swap pairs remain (tried locals order, refs, forceinline helpers)
+00bc16b0	91.9	1300	30	/O2 /Gy /EHsc /arch:SSE2 /MD	limit map + list map find, real std::vector<Obj*> size/push_back; only size() register/lea shape differs
