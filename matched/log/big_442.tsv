@@ -1,0 +1,3 @@
+0093f3b0	100.0	900	32	default	thiscall forwarding ecx to IsBusyOrPending; per-branch if(a){..return true;} chains + one final return false
+00a99030	100.0	240	2	default	Havok versioning Field helper (copied from 00aa10f0); threadId=-15, lockCount int=0, lockBitStack short=0
+00aae790	100.0	1200	24	/O2 /Gy /EHsc	hkArray<16-byte int[4]>::operator= inlined at +0x4c; 4x mov copy needs no /arch:SSE2 (SSE2 gives movq)

@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-07 22:09 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-07 22:10 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 14,882 | 25,919 | `███████████░░░░░░░░░` 57.42% |
-| **Code bytes** | 1,115,497 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 19.61% |
+| **Functions** | 14,887 | 25,919 | `███████████░░░░░░░░░` 57.44% |
+| **Code bytes** | 1,116,322 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 19.63% |
 | Close (90-99.9%) | 81 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **341 functions/hour** (at this pace the remaining 11,037 would take ~1 days).
+Recent pace: **341 functions/hour** (at this pace the remaining 11,032 would take ~1 days).
 
 ## By function size
 
@@ -21,7 +21,7 @@ Recent pace: **341 functions/hour** (at this pace the remaining 11,037 would tak
 | 0-15 | 2,424 | 2,494 | `███████████████` 97.2% |
 | 16-63 | 7,403 | 8,816 | `█████████████░░` 84.0% |
 | 64-127 | 2,166 | 5,335 | `██████░░░░░░░░░` 40.6% |
-| 128-511 | 2,775 | 6,926 | `██████░░░░░░░░░` 40.1% |
+| 128-511 | 2,780 | 6,926 | `██████░░░░░░░░░` 40.1% |
 | 512-2047 | 114 | 2,041 | `█░░░░░░░░░░░░░░` 5.6% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -34,7 +34,7 @@ Recent pace: **341 functions/hour** (at this pace the remaining 11,037 would tak
 | `Wrap` | 861 | 983 | `█████████████░░` 87.6% |
 | `unnamed (FUN_...)` | 457 | 954 | `███████░░░░░░░░` 47.9% |
 | `Class` | 379 | 646 | `█████████░░░░░░` 58.7% |
-| `Vec` | 416 | 590 | `███████████░░░░` 70.5% |
+| `Vec` | 417 | 590 | `███████████░░░░` 70.7% |
 | `List` | 371 | 506 | `███████████░░░░` 73.3% |
 | `Global` | 417 | 455 | `██████████████░` 91.6% |
 | `Tree` | 404 | 452 | `█████████████░░` 89.4% |
@@ -59,24 +59,24 @@ Recent pace: **341 functions/hour** (at this pace the remaining 11,037 would tak
 
 | who | claimed batches |
 |---|---|
-| briank9 | 617: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
+| briank9 | 619: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [00b9e1e6](../matched/00b9e1e6_Timeline_OnEventRange.cpp) | `Timeline_OnEventRange` | 165 |
+| [00b85eb9](../matched/00b85eb9_Variant_SetByKind.cpp) | `Variant_SetByKind` | 165 |
+| [00836ee0](../matched/00836ee0_sr_State_Calm_vf3B.cpp) | `sr::State_Calm::vf3B` | 168 |
+| [007361a0](../matched/007361a0_Vec_RemoveAllMatches.cpp) | `Vec_RemoveAllMatches` | 168 |
+| [006dab70](../matched/006dab70_PixelStorm_SubEffect_vf01.cpp) | `PixelStorm::SubEffect::vf01` | 168 |
+| [00603d90](../matched/00603d90_gaia_AIUtil_AStar_ctor_dtor.cpp) | `gaia::AIUtil_AStar::ctor_dtor` | 168 |
 | [00ba154e](../matched/00ba154e_Str_ParseCommaPair.cpp) | `Str_ParseCommaPair` | 166 |
 | [00b87f5e](../matched/00b87f5e_XACT_CreateDebugEngine.cpp) | `XACT_CreateDebugEngine` | 166 |
 | [00b5ee10](../matched/00b5ee10_Matrix_ApplyInertiaDelta.cpp) | `Matrix_ApplyInertiaDelta` | 166 |
 | [00ae44d0](../matched/00ae44d0_Vec3_IsUnitLength.cpp) | `Vec3_IsUnitLength` | 166 |
 | [00aa9d80](../matched/00aa9d80_Havok_RemoveFromWorld.cpp) | `Havok_RemoveFromWorld` | 166 |
-| [00836ee0](../matched/00836ee0_sr_State_Calm_vf3B.cpp) | `sr::State_Calm::vf3B` | 168 |
-| [007361a0](../matched/007361a0_Vec_RemoveAllMatches.cpp) | `Vec_RemoveAllMatches` | 168 |
-| [006dab70](../matched/006dab70_PixelStorm_SubEffect_vf01.cpp) | `PixelStorm::SubEffect::vf01` | 168 |
-| [00603d90](../matched/00603d90_gaia_AIUtil_AStar_ctor_dtor.cpp) | `gaia::AIUtil_AStar::ctor_dtor` | 168 |
 | [008c28f0](../matched/008c28f0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 166 |
 | [0087cf70](../matched/0087cf70_sr_Ghost_vf1F.cpp) | `sr::Ghost::vf1F` | 166 |
 | [008478a0](../matched/008478a0_Obj_CollectListIntoVector.cpp) | `Obj_CollectListIntoVector` | 166 |
 | [008448d0](../matched/008448d0_Vec_AppendFromList.cpp) | `Vec_AppendFromList` | 166 |
-| [0082e1c0](../matched/0082e1c0_sr_Action_Camera_ctor_dtor.cpp) | `sr::Action_Camera::ctor_dtor` | 166 |
-| [00820de0](../matched/00820de0_sr_State_Panic_vf02.cpp) | `sr::State_Panic::vf02` | 166 |
