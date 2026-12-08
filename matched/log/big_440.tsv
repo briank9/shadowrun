@@ -1,0 +1,3 @@
+005f6a90	100.0	240	2	default	handle resolve, handle read once into local
+0071f210	100.0	420	2	default	new T(TempIndex) w/ bad_alloc; vptr-last temp = non-polymorphic data base
+006c7ab0	100.0	300	2	default	empty Finder helper in inline wrapper lands in dead arg slot; base padded to 0x54

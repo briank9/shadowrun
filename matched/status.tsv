@@ -6241,6 +6241,7 @@ matched/005f65a0_gaia_AIStimulus_vf16.cpp	4866ff67dec7	005f65a0	gaia::AIStimulus
 matched/005f65d0_gaia_AIStimulus_vf17.cpp	569a6f53d499	005f65d0	gaia::AIStimulus::vf17	100.0	34
 matched/005f66a0_std_length_error_ctor_dtor.cpp	7aca58184de6	005f66a0	std::length_error::ctor_dtor	100.0	95
 matched/005f67e0_Array_FillDword_2.cpp	00a832c1e5d1	005f67e0	Array_FillDword_2	100.0	30
+matched/005f6a90_gaia_AIStimulus_vf0F.cpp	d41f2357ec20	005f6a90	gaia::AIStimulus::vf0F	100.0	165
 matched/005f6b70_Buf_FreeAndClear_7.cpp	39a6b47ddf83	005f6b70	Buf_FreeAndClear_7	100.0	46
 matched/005f6ba0_std_bad_alloc_ctor_dtor.cpp	f0b48914a608	005f6ba0	std::bad_alloc::ctor_dtor	100.0	76
 matched/005f6c10_w_memmove_s.cpp	11e6c306ab2f	005f6c10	w_memmove_s	100.0	48
@@ -8208,6 +8209,7 @@ matched/006c7820_Shutdown_ReleaseDat0194212c.cpp	d562d0443996	006c7820	Shutdown_
 matched/006c7900_PixelStorm_LightRenderer_vf0E.cpp	f3ff8189ae1b	006c7900	PixelStorm::LightRenderer::vf0E	100.0	36
 matched/006c7980_PixelStorm_LightRenderer_vf00.cpp	3c8874819161	006c7980	PixelStorm::LightRenderer::vf00	100.0	33
 matched/006c79b0_std_bad_alloc_ctor_dtor.cpp	59762ee309d9	006c79b0	std::bad_alloc::ctor_dtor	100.0	250
+matched/006c7ab0_PixelStorm_LightRenderer_vf01.cpp	aa54f63fc387	006c7ab0	PixelStorm::LightRenderer::vf01	100.0	165
 matched/006c7bc0_PixelStorm_LightRenderer_vf0F.cpp	fa57fc08dcda	006c7bc0	PixelStorm::LightRenderer::vf0F	100.0	146
 matched/006c7e10_PixelStorm_AreaGlowRenderer_vf0F.cpp	5d69d7384941	006c7e10	PixelStorm::AreaGlowRenderer::vf0F	100.0	48
 matched/006c7f90_PixelStorm_AreaGlowRenderer_vf00.cpp	1ab522aef8c6	006c7f90	PixelStorm::AreaGlowRenderer::vf00	100.0	39
@@ -8743,6 +8745,8 @@ matched/0071ed20_HandleTable_GetPtrD.cpp	8332d64be767	0071ed20	HandleTable_GetPt
 matched/0071ef30_Netlib_DispatchByState.cpp	e84937c425eb	0071ef30	Netlib_DispatchByState	100.0	32
 matched/0071efa0_Fill_RangeFromValue.cpp	990bddbb4450	0071efa0	Fill_RangeFromValue	100.0	30
 matched/0071efc0_std_Allocate_Elem4.cpp	e100409c2f28	0071efc0	std::bad_alloc::ctor_dtor	100.0	139
+matched/0071f210_sr_ObjectManager_vf1B.cpp	6a9eaf26156c	0071f210	sr::ObjectManager::vf1B	100.0	165
+matched/0071f2c0_sr_ObjectManager_vf1D.cpp	1d74751c9987	0071f2c0	sr::ObjectManager::vf1D	100.0	165
 matched/0071f4f0_Wrap_00897480.cpp	41fb7fd52a51	0071f4f0	Wrap_00897480	100.0	93
 matched/00720040_NetMsg_SendConnectRequest.cpp	8f488cd41563	00720040	NetMsg_SendConnectRequest	7.5	31
 matched/00720cf0_Table_GetValueByKeyAt8B.cpp	116e38574c67	00720cf0	Table_GetValueByKeyAt8B	100.0	71
@@ -11637,6 +11641,7 @@ matched/00863b20_sr_Reflexes_vf00.cpp	472a66704686	00863b20	sr::Reflexes::vf00	1
 matched/00863b50_sr_Reflexes_vf01.cpp	77025249c75e	00863b50	sr::Reflexes::vf01	100.0	46
 matched/00863b90_Handle_GetValueIfValid.cpp	be483ab04c05	00863b90	Handle_GetValueIfValid	100.0	69
 matched/00863be0_std_bad_alloc_ctor_dtor.cpp	27f73100d67d	00863be0	std::bad_alloc::ctor_dtor	100.0	248
+matched/00863d90_sr_Reflexes_vf28.cpp	cd3be79cc513	00863d90	sr::Reflexes::vf28	100.0	165
 matched/00863eb0_sr__Reflexes__vf24.cpp	ecb51b4a4efb	00863eb0	sr::Reflexes::vf24	100.0	83
 matched/00863f10_Global_ReleaseObject_00863f10.cpp	97bab65cc1af	00863f10	Global_ReleaseObject_00863f10	100.0	29
 matched/00863fa0_Table_GetValueByWordKey5.cpp	97e319717ced	00863fa0	Table_GetValueByWordKey5	100.0	69
@@ -12667,6 +12672,7 @@ matched/008c1660_sr_WeaponAnimTransitionState_vf01.cpp	55bc3a79ab1e	008c1660	sr:
 matched/008c16a0_sr_WeaponAnimStateEngine_vf07.cpp	68ceb7582b74	008c16a0	sr::WeaponAnimStateEngine::vf07	100.0	157
 matched/008c2390_Check_ObjTypeAndFlag.cpp	46538f95baec	008c2390	Check_ObjTypeAndFlag	100.0	52
 matched/008c24b0_sr_WeaponAnimStateEngine_vf1E.cpp	be9687e9883e	008c24b0	sr::WeaponAnimStateEngine::vf1E	100.0	49
+matched/008c24f0_sr_WeaponAnimStateEngine_vf21.cpp	57b5db09eb7d	008c24f0	sr::WeaponAnimStateEngine::vf21	100.0	165
 matched/008c2880_Table_LookupIdValue_7.cpp	95f1d58857a5	008c2880	Table_LookupIdValue_7	100.0	69
 matched/008c2b90_Class_DtorFreeBuffer.cpp	e2efc42858bd	008c2b90	sr::WeaponAnimStateEngine::ctor_dtor	100.0	40
 matched/008c2d70_sr_WeaponAnimStateEngine_vf02.cpp	d3c09e0ad7f5	008c2d70	sr::WeaponAnimStateEngine::vf02	100.0	47
