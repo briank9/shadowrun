@@ -1,0 +1,3 @@
+005f05f0	100.0	55	4	-	Vec3 by value, static zero, volatile type field
+006b3a20	100.0	133	10	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL list (erase/push_back/remove) + ScopedLock; early return if count==0 fixed reg rotation
+0071e7a0	100.0	180	2	-	lazy log channel (0067ea10 template) + bool accessor for (flags>>3)&1 gives shr/test dl
