@@ -1,0 +1,3 @@
+006ab5f0	100.0	33	1	-	handle-table mid order + bitfield hi:5
+0081a370	100.0	26	2	-	handle-table mid order; hoisted mode/sub locals
+00884770	100.0	77	2	/O2 /Gy /EHsc /arch:SSE2 /MD	real std::map (_SECURE_SCL 0) in struct with 2 ints; Mat3x4 calls throw()

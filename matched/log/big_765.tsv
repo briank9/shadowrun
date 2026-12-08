@@ -1,0 +1,3 @@
+00861d00	93.1	221	19	-	vector-holder dtor (range loop + inline clear/_Tidy); range end loaded via eax then copied to ebx
+00865030	100.0	127	6	-	Hologram::RefreshParamError: handle resolve (pre order, align(8) volatile entry) + Xform substruct at +0x90
+00923030	82.8	218	23	-	HUDBuy::vf11; only reg swap in 2nd branch clock load / sound arg (1-byte shift)
