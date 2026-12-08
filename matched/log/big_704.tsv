@@ -1,0 +1,3 @@
+005bc6d0	100.0	87	4	default	PositionInfo(Elem*) local in while loop, erase returns Iter by value; Sub needs int member
+005c0c20	100.0	29	2	default	handle-table Resolve (mid order) + vcall + pointer-vector scan
+005dfe10	100.0	35	1	default	empty dtor of class with 4 Array<T> members (2 with element dtors), Mem_FreeOrRelease throw()

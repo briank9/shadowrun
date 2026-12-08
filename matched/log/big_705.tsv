@@ -1,0 +1,3 @@
+005ec0c0	100.0	20	1	default	ctor: E18 arr[10] member (eh vector ctor iterator) + 27 explicit -1 stores in body + bool
+00637820	100.0	283	28	default	dtor: CloseHandle + delete items of List<Item*> (inline ~Item frees inner list data); ebx/ebp swap fixed by a block-local `void* d = *i;` in inner loop
+00655a80	100.0	148	13	default	NetLock guard + inline pool Alloc/Release + __forceinline Submit(Msg* m) with register copy p=m (m spilled to dead arg slot for PushBack(const&)); int c = Check(a) local gives cmp eax,ebx

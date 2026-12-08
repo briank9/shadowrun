@@ -1,0 +1,3 @@
+00a93fe0	100.0	19	1	default	cdecl, 17 thiscall calls
+00aa52a0	100.0	268	24	default	hkBool return: tail (ecx ptr, al value, mov eax,ecx) only when function is static (file-local) with a caller
+00baab0f	100.0	75	7	/O1 /Oy- /Gy	x87 _ftol2; local rect declared at function top (not in inner block) keeps the last store before the +0xc0 load
