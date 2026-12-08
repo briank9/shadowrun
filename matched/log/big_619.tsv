@@ -1,0 +1,3 @@
+008207e0	100.0	26	1	default	handle Resolve (State_Aim vf36 template) + unused static Vec3::Max()
+00850160	100.0	50	4	default	handle Resolve + double copy written before the bool store (fld/fstp)
+00858e70	100.0	57	2	default	ctor: EH map (base, vec +0x28, name +0x38); Set(0xfe) on dead arg slot = inline Reset(Id) by-value param

@@ -10426,6 +10426,7 @@ matched/007d6d10_Tree_FindOrInsert2.cpp	8f69e5e3a63e	007d6d10	Tree_FindOrInsert2
 matched/007d8130_Obj_IsRoleFourActive.cpp	8a52e8c3eedd	007d8130	Obj_IsRoleFourActive	100.0	27
 matched/007d83e0_Map_IsRangeNonEmptyB.cpp	32aa2a9a7db2	007d83e0	Map_IsRangeNonEmptyB	100.0	41
 matched/007d85e0_Set_ContainsByte.cpp	71d7ce3e7277	007d85e0	Set_ContainsByte	100.0	41
+matched/007d8be0_sr_Biped_vfB3.cpp	6dd3df77899f	007d8be0	sr::Biped::vfB3	100.0	185
 matched/007d8da0_Tree_FindInsertPosition.cpp	a8c0d5cbcd73	007d8da0	Tree_FindInsertPosition	100.0	354
 matched/007d8f10_Map_FindInsertPosition.cpp	661632b4e81f	007d8f10	Map_FindInsertPosition	100.0	354
 matched/007d9550_Container_ValidateKeyOrThrow.cpp	7eb5fa546603	007d9550	Container_ValidateKeyOrThrow	62.0	142
@@ -10995,6 +10996,7 @@ matched/0080e100_sr__Bot_MoveToFire__vf36.cpp	176d9d791f3f	0080e100	sr::Bot_Move
 matched/0080e180_Global_ReleasePtr_019595a8.cpp	a81cdb04e9d0	0080e180	Global_ReleasePtr_019595a8	100.0	29
 matched/0080e220_sr_Bot_MoveToUncover_vf18.cpp	77b639dc9bdf	0080e220	sr::Bot_MoveToUncover::vf18	100.0	3
 matched/0080e230_sr_Bot_MoveToUncover_vf41.cpp	e5637a183fa2	0080e230	sr::Bot_MoveToUncover::vf41	100.0	3
+matched/0080e290_sr_Bot_MoveToUncover_ctor.cpp	e6aa9db28723	0080e290	std::bad_alloc::ctor_dtor	100.0	185
 matched/0080e350_sr_Bot_MoveToUncover_vf00.cpp	46170a9a5079	0080e350	sr::Bot_MoveToUncover::vf00	100.0	33
 matched/0080e380_sr_Bot_MoveToUncover_vf01.cpp	99a9fbce5207	0080e380	sr::Bot_MoveToUncover::vf01	100.0	46
 matched/0080e4c0_sr__Bot_MoveToUncover__vf17.cpp	7fa3ade0e1c4	0080e4c0	sr::Bot_MoveToUncover::vf17	100.0	101
@@ -11192,6 +11194,7 @@ matched/0081fe80_sr_State_Evade_vf41.cpp	eb7c5fcfad76	0081fe80	sr::State_Evade::
 matched/0081fee0_sr_State_Evade_vf00.cpp	1399e5942583	0081fee0	sr::State_Evade::vf00	100.0	33
 matched/00820090_sr_State_Evade_vf01.cpp	943079430d29	00820090	sr::State_Evade::vf01	100.0	179
 matched/00820410_sr__State_Evade__vf37.cpp	f2a8e1a3f094	00820410	sr::State_Evade::vf37	100.0	105
+matched/008207e0_sr_State_Evade_vf36.cpp	0a9ed3852386	008207e0	sr::State_Evade::vf36	100.0	185
 matched/008208a0_std_bad_alloc_ctor_dtor.cpp	40e63049370b	008208a0	std::bad_alloc::ctor_dtor	100.0	251
 matched/008209b0_Global_ReleaseSingletonH.cpp	7c647b9c4ed2	008209b0	Global_ReleaseSingletonH	100.0	29
 matched/00820a40_sr_State_Panic_vf39.cpp	56d4f94a29c9	00820a40	sr::State_Panic::vf39	100.0	6
@@ -11832,6 +11835,7 @@ matched/0084fad0_sr_teame_ctfDefend_vf33.cpp	7033746b130d	0084fad0	sr::teame_ctf
 matched/0084fb20_sr_teame_ctfDefend_vf00.cpp	90e57db0bf69	0084fb20	sr::teame_ctfDefend::vf00	100.0	33
 matched/0084fb50_sr_teame_ctfDefend_vf01.cpp	2fcff72e1dd9	0084fb50	sr::teame_ctfDefend::vf01	100.0	46
 matched/0084fb90_sr_teame_ctfDefend_vf36.cpp	1e931cdfd348	0084fb90	sr::teame_ctfDefend::vf36	100.0	134
+matched/00850160_Ai_BeginTimedState.cpp	7c34a4310c50	00850160	Ai_BeginTimedState	100.0	185
 matched/008510d0_sr_teame_ctfDefend_vf32.cpp	4024dc3ffcba	008510d0	sr::teame_ctfDefend::vf32	100.0	244
 matched/008511d0_sr_teame_ctfDefend_ctor_dtor.cpp	3a7f05fcb9c9	008511d0	sr::teame_ctfDefend::ctor_dtor	100.0	150
 matched/008515d0_std_bad_alloc_ctor_dtor.cpp	d53c974fbf18	008515d0	std::bad_alloc::ctor_dtor	100.0	248
@@ -11920,6 +11924,7 @@ matched/00858c10_Wrap_FindMatchingAt60.cpp	837e7af9f6f2	00858c10	Wrap_FindMatchi
 matched/00858c30_Singleton_ReleaseAndClear_4.cpp	610f67dfb3a1	00858c30	Singleton_ReleaseAndClear_4	100.0	29
 matched/00858d50_Vec4_ForEachCall.cpp	b3b6a24cee3a	00858d50	Vec4_ForEachCall	100.0	38
 matched/00858e60_sr_interestAreaList_vf08.cpp	2319efd482b6	00858e60	sr::interestAreaList::vf08	100.0	4
+matched/00858e70_sr_interestAreaList_ctor.cpp	df3d89177414	00858e70	sr::interestAreaList::ctor_dtor	100.0	185
 matched/00858f30_sr_interestAreaList_vf00.cpp	3fc59da1a10e	00858f30	sr::interestAreaList::vf00	100.0	33
 matched/00858f90_std_bad_alloc_ctor_dtor.cpp	4eab0f872043	00858f90	std::bad_alloc::ctor_dtor	100.0	253
 matched/00859230_Global_ReleaseObj1959750.cpp	39772da9b2ca	00859230	Global_ReleaseObj1959750	100.0	29

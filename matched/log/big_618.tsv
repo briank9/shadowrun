@@ -1,0 +1,3 @@
+007eef10	MATCH	0	0	-	already matched
+007d8be0	100.0	57	4	/O2 /Gy /EHsc /arch:SSE2 /MD	real std::list push_back + forceinline GameAlloc; loop "e=*it; ++it;"
+0080e290	100.0	28	1	default	sr::Bot_MoveToUncover ctor: State base + new X (class op new, throw() ctor)
