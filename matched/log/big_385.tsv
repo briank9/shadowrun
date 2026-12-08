@@ -1,0 +1,3 @@
+00755820	100.0	300	3	default	handle Resolve + loop; key pair is one unsigned __int64 param (compared from stack, not hoisted); (~m&v)|(~v&m)
+007558c0	100.0	30	1	default	twin of 00755820 (field +0xc)
+007fa1c0	100.0	120	1	default	thiscall calls + if(b) Set(1,-1) else Set(0,-1)

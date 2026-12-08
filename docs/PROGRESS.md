@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-07 02:54 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-07 21:33 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 14,692 | 25,919 | `███████████░░░░░░░░░` 56.68% |
-| **Code bytes** | 1,084,596 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 19.07% |
+| **Functions** | 14,704 | 25,919 | `███████████░░░░░░░░░` 56.73% |
+| **Code bytes** | 1,086,498 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 19.10% |
 | Close (90-99.9%) | 72 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **1,148 functions/hour** (at this pace the remaining 11,227 would take ~0 days).
+Recent pace: **342 functions/hour** (at this pace the remaining 11,215 would take ~1 days).
 
 ## By function size
 
@@ -21,7 +21,7 @@ Recent pace: **1,148 functions/hour** (at this pace the remaining 11,227 would t
 | 0-15 | 2,424 | 2,494 | `███████████████` 97.2% |
 | 16-63 | 7,403 | 8,816 | `█████████████░░` 84.0% |
 | 64-127 | 2,166 | 5,335 | `██████░░░░░░░░░` 40.6% |
-| 128-511 | 2,585 | 6,926 | `██████░░░░░░░░░` 37.3% |
+| 128-511 | 2,597 | 6,926 | `██████░░░░░░░░░` 37.5% |
 | 512-2047 | 114 | 2,041 | `█░░░░░░░░░░░░░░` 5.6% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -30,7 +30,7 @@ Recent pace: **1,148 functions/hour** (at this pace the remaining 11,227 would t
 | area | done | total | |
 |---|---:|---:|---|
 | `Obj` | 922 | 1,596 | `█████████░░░░░░` 57.8% |
-| `std::bad_alloc` | 956 | 1,381 | `██████████░░░░░` 69.2% |
+| `std::bad_alloc` | 957 | 1,381 | `██████████░░░░░` 69.3% |
 | `Wrap` | 859 | 983 | `█████████████░░` 87.4% |
 | `unnamed (FUN_...)` | 448 | 954 | `███████░░░░░░░░` 47.0% |
 | `Class` | 377 | 646 | `█████████░░░░░░` 58.4% |
@@ -40,7 +40,7 @@ Recent pace: **1,148 functions/hour** (at this pace the remaining 11,227 would t
 | `Tree` | 402 | 452 | `█████████████░░` 88.9% |
 | `w` | 374 | 436 | `█████████████░░` 85.8% |
 | `Array` | 264 | 373 | `███████████░░░░` 70.8% |
-| `Table` | 153 | 297 | `████████░░░░░░░` 51.5% |
+| `Table` | 155 | 297 | `████████░░░░░░░` 52.2% |
 | `Xui` | 181 | 295 | `█████████░░░░░░` 61.4% |
 | `std::length_error` | 225 | 227 | `███████████████` 99.1% |
 | `Stub` | 218 | 220 | `███████████████` 99.1% |
@@ -65,18 +65,18 @@ Recent pace: **1,148 functions/hour** (at this pace the remaining 11,227 would t
 
 | address | function | bytes |
 |---|---|---:|
+| [00641a90](../matched/00641a90_Party_ValidateSlotMatch.cpp) | `Party_ValidateSlotMatch` | 159 |
+| [00635d30](../matched/00635d30_Session_ResetOrCreate.cpp) | `Session_ResetOrCreate` | 159 |
+| [00603260](../matched/00603260_Vec_Reserve.cpp) | `Vec_Reserve` | 159 |
+| [005d2730](../matched/005d2730_CriticalSectionPair_Dtor.cpp) | `CriticalSectionPair_Dtor` | 159 |
+| [005cc600](../matched/005cc600_gaia_Difficulty_vf0E.cpp) | `gaia::Difficulty::vf0E` | 159 |
+| [0057dd60](../matched/0057dd60_Elemental_VolumeTexture_vf01.cpp) | `Elemental::VolumeTexture::vf01` | 159 |
+| [008efd20](../matched/008efd20_sr_srPortal_vf32.cpp) | `sr::srPortal::vf32` | 159 |
+| [008c57c0](../matched/008c57c0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 159 |
+| [0082cdd0](../matched/0082cdd0_sr_Action_Control_vf01.cpp) | `sr::Action_Control::vf01` | 159 |
 | [00724af0](../matched/00724af0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 158 |
 | [006b93b0](../matched/006b93b0_PixelStorm_BakedModule_vf01.cpp) | `PixelStorm::BakedModule::vf01` | 158 |
 | [006b54e0](../matched/006b54e0_PixelStorm_HighCapacityComponent_ctor_dtor.cpp) | `PixelStorm::HighCapacityComponent::ctor_dtor` | 158 |
 | [00656990](../matched/00656990_Net_AllocRecvBuffer.cpp) | `Net_AllocRecvBuffer` | 158 |
 | [005b8050](../matched/005b8050_gaia_State_vf01.cpp) | `gaia::State::vf01` | 158 |
-| [00641a90](../matched/00641a90_Party_ValidateSlotMatch.cpp) | `Party_ValidateSlotMatch` | 159 |
 | [00b757b1](../matched/00b757b1_Table_FindWideNameEntry_00b757b1.cpp) | `Table_FindWideNameEntry_00b757b1` | 157 |
-| [00b3f0e0](../matched/00b3f0e0_Pack_Float4ToUint32.cpp) | `Pack_Float4ToUint32` | 157 |
-| [00acc1c0](../matched/00acc1c0_Obj_ShutdownChildren.cpp) | `Obj_ShutdownChildren` | 157 |
-| [00981bb0](../matched/00981bb0_Class_FreeNestedBuffers.cpp) | `Class_FreeNestedBuffers` | 157 |
-| [009767a0](../matched/009767a0_Class_DestroyObfuscatedArrays.cpp) | `Class_DestroyObfuscatedArrays` | 157 |
-| [00b8f382](../matched/00b8f382_Geom_IsDistantFromSegment.cpp) | `Geom_IsDistantFromSegment` | 157 |
-| [004a1c20](../matched/004a1c20_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 158 |
-| [004a1a90](../matched/004a1a90_Anim_AnimAimPoseHolderState_ctor_dtor.cpp) | `Anim::AnimAimPoseHolderState::ctor_dtor` | 158 |
-| [00488330](../matched/00488330_Math_ScaleToRange.cpp) | `Math_ScaleToRange` | 158 |
