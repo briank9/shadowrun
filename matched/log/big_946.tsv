@@ -1,0 +1,3 @@
+00aa0ca0	100.0	73	3	-	Havok versioning hkClassMemberAccessor patch
+00b18420	100.0	65	3	-	Havok hkInplaceArray optimizeCapacity + TLS thread memory
+00ba5d26	11.3	120	7	/O1 /Gy	same code/regs but original sinks ebx/edi pushes after the arg check and orders blocks differently (shrink-wrap/PGO-like layout); /O2 /Os same

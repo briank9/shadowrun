@@ -1,0 +1,3 @@
+00834be0	100.0	0	0	-	already MATCH in repo
+00834ce0	100.0	0	0	-	already MATCH in repo
+00828780	100.0	66	3	-	CacheIter walk (align(8) iter) + switch(mode) vcall slot 0x110 with 8-byte by-value Id (user copy ctor); template 00824d50

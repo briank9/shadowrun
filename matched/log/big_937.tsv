@@ -1,0 +1,3 @@
+00491800	50.4	900	22	-	list push_back+guard match; CAS loop schedule (lea vs mov/add) unresolved
+00564510	98.7	1500	18	-	only dead-arg-slot choice for loop local differs (s slot vs h slot)
+005aa810	100.0	300	1	-	real size 292 (TSV 230); List local + CacheIter from 005a9bb0/005a37a0
