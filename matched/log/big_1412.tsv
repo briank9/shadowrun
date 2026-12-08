@@ -1,0 +1,3 @@
+005d8560	100.0	80	5	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL map<u64,int> operator[] inline + vector iter, for(i<count) loop
+00653ec0	100.0	96	4	default	XNet QoS lookup setup; pack(2) moniker copies (out-of-line copy ctors), bool ok result var gives xor ebx zero
+00755c40	100.0	38	3	default	handle-table Resolve mid order; inner do-while with i=0 declared before the cnt<=0 early return

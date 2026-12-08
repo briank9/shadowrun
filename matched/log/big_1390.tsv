@@ -1,0 +1,3 @@
+00adfe10	100.0	1500	22	default	MATCH hkpConstraintConstructionKit::setAngularBasisA; expandOne + next &m_scheme->m_data taken BEFORE the column copy
+00adff30	100.0	60	1	default	MATCH twin of 00adfe10 (setAngularBasisB, cmd 9, flag +0x17)
+00af4450	93.2	2400	60	/O2 /Gy /EHsc	hkGskCalcSeparatingNormal (hkpGsk on stack + setRotatedDir); fp part matches with v[4]+operator() setRotatedDir; prologue load/store schedule differs (300 init orders tried)

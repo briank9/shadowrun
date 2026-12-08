@@ -282,3 +282,20 @@ Recommended: separate STANDARD Windows account `decomp` for agents + SSH (contai
   8-byte stack local and reloaded, only `volatile` reproduces it (24%, placeholder).
   + 00858bd0/bf0/c10 (orig `lea edx,[ecx+X]; push edx`, RTM gives `add ecx,X; push ecx`), 00ab2750/2770 (vtable
   tail call target in eax vs edx) - recurring register-choice patterns, test with SP1.
+- 2026-12-08 VM CONSOLE WINDOWS FIX (LOCAL ONLY, NOT PUSHED - user decides whether other Mac/Parallels helpers need it).
+  Problem: every compile ran `prlctl exec --current-user cmd /c ...` = in the logged-in desktop session, so with 10
+  agents the VM desktop flashed black console windows nonstop. Fix in tools/match/cl2005.py (uncommitted working-tree
+  change; copy of the diff in logs/cl2005_system_unc.patch, logs/ is gitignored):
+  * compiles run as SYSTEM (plain `prlctl exec`, no --current-user) = session 0, no windows at all;
+  * SYSTEM has no Z: drive and cmd cannot `cd` into a UNC path, so cl gets full paths: new XCHG_UNC =
+    \\psf\Home\Downloads\srmatch (same folder as Z:\Downloads\srmatch), `cl ... "<unc>\job\x.cpp" "/Fo<unc>\job\x.obj"`;
+  * timeout kill of a stuck cl.exe also runs as SYSTEM (a normal user could not kill SYSTEM's cl.exe);
+  * NOT pushd: pushd maps a drive letter that SYSTEM shares across processes and never frees if cmd exits (a test left
+    Z: mapped for SYSTEM; removed with `net use Z: /delete`).
+  Verified: same .obj code bytes as before (only the embedded job-folder path differs), known MATCH files still MATCH,
+  00b94de0 still 40.9%, compile errors still printed, doctor.py READY, ~20 batches since compiled fine; user confirmed
+  the windows are gone. Native Windows path unchanged. ltcg.py still uses --current-user + `cd /d Z:` (opens a window
+  when used; rare) - convert the same way if wanted. If pulling a main that changes cl2005.py: stash, pull, re-apply
+  logs/cl2005_system_unc.patch.
+  Also checked: the VM's default cl is VS2005 SP1 14.00.50727.762 (C:\vc8rtm = RTM .42). All matching since the
+  "SP1 candidates" notes above has been on SP1, so SP1 does not fix those register-choice near-misses.

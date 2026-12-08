@@ -1,0 +1,3 @@
+0052b9d0	100.0	18	3	default	ErrorLog local + Packet_BuildAndSend; pointer params get /GS shadow regs
+0053a1f0	100.0	12	1	default	handle Resolve mid order + ErrorLog load fallback (0053a000 template)
+00530dd0	100.0	68	6	default	COM-style vcalls + WS/WStr temps; operator= throw() drops temp EH state; *idx into named int first
