@@ -1,0 +1,3 @@
+0043bcb0	100.0	0	0	-	already MATCH in repo
+00c17b40	100.0	81	7	/O2 /Gy	hkVector4 x87; horizontalAdd3 returning hkSimdReal fixes hadd operand order; named float product temp
+00469880	43.0	900	20	/O2 /Gy /EHsc /arch:SSE2 /MD	path 1 exact (WBuf in dead arg slot + adopting WString local copied to ret); path 2 original holds w.s in esi across 2nd MultiByteToWideChar, likely LTCG-only (source copy makes cl cache 0 in a reg); best 44.1 variant had more differing rows

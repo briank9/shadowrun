@@ -1,0 +1,3 @@
+0086bd80	100.0	120	2	/O2 /Gy /EHsc /arch:SSE2 /MD	real size 274 (TSV 271); real STL list+vector erase loops, GameAlloc
+008865e0	85.6	600	11	-	only reg choice of shared zero (eax vs edx) differs
+008c88e0	97.8	900	13	-	ctor: novtable base ctor + __stosd member; rep stosd ecx/edi setup order differs (like 008c8890)
