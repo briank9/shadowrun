@@ -6066,6 +6066,7 @@ matched/005ce1d0_gaia_OrderFormAI_vf00.cpp	b257d43988c6	005ce1d0	gaia::OrderForm
 matched/005ce3d0_Query_TryFirstEntry.cpp	03c3e83fa926	005ce3d0	Query_TryFirstEntry	100.0	175
 matched/005ce4d0_Obj_DecCounter0x4B4.cpp	13e87fdddbe4	005ce4d0	Obj_DecCounter0x4B4	100.0	14
 matched/005ce580_Ring_AdvanceIndex15.cpp	a13be886bd44	005ce580	Ring_AdvanceIndex15	100.0	29
+matched/005ce5a0_gaia_Threat_ctor_dtor.cpp	38e4ebde7cd1	005ce5a0	gaia::Threat::ctor_dtor	100.0	176
 matched/005ce650_gaia_Threat_vf04.cpp	0f7fe8b198fe	005ce650	gaia::Threat::vf04	100.0	3
 matched/005ce660_gaia_Threat_vf05.cpp	ab5daf7e286a	005ce660	gaia::Threat::vf05	100.0	3
 matched/005ce670_gaia_Threat_vf09.cpp	5337dae02fdb	005ce670	gaia::Threat::vf09	100.0	3
@@ -7935,6 +7936,7 @@ matched/0069bab0_PCNetwork_GameUserTransaction_vf03.cpp	96288600f7ed	0069bab0	PC
 matched/0069bae0_PCNetwork_GameUserTransaction_vf04.cpp	9459dd83ffce	0069bae0	PCNetwork::GameUserTransaction::vf04	100.0	45
 matched/0069bc30_Netlib_DyconetConnectionIdentifier_ctor_dtor.cpp	f990c97366f3	0069bc30	Netlib::DyconetConnectionIdentifier::ctor_dtor	100.0	58
 matched/0069bc70_PCNetwork_GameUser_vf00.cpp	cfe9dbeafeba	0069bc70	PCNetwork::GameUser::vf00	100.0	33
+matched/0069bca0_Net_CheckTeamBalance.cpp	8b9b904fc4b7	0069bca0	Net_CheckTeamBalance	100.0	176
 matched/0069bfb0_Net_CreateUserIdentifier.cpp	acce6494d4f2	0069bfb0	Net_CreateUserIdentifier	100.0	136
 matched/0069c0c0_Net_SendDyconetHiveRequest.cpp	224800a4a299	0069c0c0	Net_SendDyconetHiveRequest	100.0	45
 matched/0069d220_PCNetwork_GameUserTransaction_vf02.cpp	4fd5aa92bbb8	0069d220	PCNetwork::GameUserTransaction::vf02	100.0	13
@@ -8702,6 +8704,7 @@ matched/006fdc10_Vec_ResizeDwordArray.cpp	b7af8d7c9446	006fdc10	Vec_ResizeDwordA
 matched/006fdd40_Obj_ResizeAndCopyPtrs.cpp	c563f823eebb	006fdd40	Obj_ResizeAndCopyPtrs	100.0	151
 matched/006fdea0_Vec_Resize0x10.cpp	f0937f738441	006fdea0	Vec_Resize0x10	100.0	204
 matched/006fe740_Class_FreeField8.cpp	57c3fd58cf44	006fe740	Class_FreeField8	100.0	21
+matched/006fe770_Vector_PushBackDwordGrow.cpp	d14affcb0f2b	006fe770	Vector_PushBackDwordGrow	100.0	176
 matched/006fe860_List_RemoveByValue.cpp	afc62f822318	006fe860	List_RemoveByValue	100.0	52
 matched/006fe970_Member_FreeIfSet_006fe970.cpp	ded136e4d57c	006fe970	Member_FreeIfSet_006fe970	100.0	21
 matched/006fe990_Member_FreeIfSet_006fe990.cpp	cdae4fb3e746	006fe990	Member_FreeIfSet_006fe990	100.0	21
@@ -11770,6 +11773,7 @@ matched/0085ee20_w_memmove_s.cpp	8e0374d5fffc	0085ee20	w_memmove_s	100.0	56
 matched/0085eee0_Tree_AllocSentinelList.cpp	aace28d52e4d	0085eee0	Tree_AllocSentinelList	100.0	41
 matched/0085ef10_std_length_error_ctor_dtor.cpp	61c701d1ba29	0085ef10	std::length_error::ctor_dtor	100.0	490
 matched/0085f100_sr_NetUpdate_vf00.cpp	f657c633b380	0085f100	sr::NetUpdate::vf00	100.0	33
+matched/00861580_Netlib_DyconetConnectionIndex_ctor_dtor.cpp	7cd57214c0db	00861580	Netlib::DyconetConnectionIndex::ctor_dtor	100.0	176
 matched/00861750_Thunk_ClientUpdateActiveCount.cpp	4e24544afa30	00861750	Thunk_ClientUpdateActiveCount	100.0	7
 matched/00861760_Class_UpdateFrameRateAverage.cpp	e07b8db16801	00861760	Class_UpdateFrameRateAverage	100.0	139
 matched/00861a00_Obj_FlushIfPending.cpp	8dfe2dc29200	00861a00	Obj_FlushIfPending	100.0	14
@@ -12487,6 +12491,7 @@ matched/008a0180_std_bad_alloc_ctor_dtor.cpp	e2091a80dabe	008a0180	std::bad_allo
 matched/008a01d0_std_bad_alloc_ctor_dtor.cpp	c132d936ee30	008a01d0	std::bad_alloc::ctor_dtor	100.0	72
 matched/008a0280_Array_CopyBackward16.cpp	89141fc371a6	008a0280	Array_CopyBackward16	100.0	46
 matched/008a0460_Sort_MedianPartition.cpp	2b3cd52f134e	008a0460	Sort_MedianPartition	100.0	138
+matched/008a0610_PQueue_InsertSiftUp.cpp	62579c09a0aa	008a0610	PQueue_InsertSiftUp	100.0	176
 matched/008a09b0_Array_GetSlotAddr_008a09b0.cpp	446349b626c9	008a09b0	Array_GetSlotAddr_008a09b0	100.0	55
 matched/008a0a30_Thunk_Entry32CopyBackward.cpp	0d4965e254fb	008a0a30	Thunk_Entry32CopyBackward	100.0	43
 matched/008a0d40_Vec_SortNetwork32.cpp	11f896a0525c	008a0d40	Vec_SortNetwork32	100.0	551

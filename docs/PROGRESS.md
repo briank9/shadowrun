@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-07 22:52 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-07 22:54 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 15,057 | 25,919 | `████████████░░░░░░░░` 58.09% |
-| **Code bytes** | 1,145,374 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 20.14% |
+| **Functions** | 15,062 | 25,919 | `████████████░░░░░░░░` 58.11% |
+| **Code bytes** | 1,146,254 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 20.15% |
 | Close (90-99.9%) | 88 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **295 functions/hour** (at this pace the remaining 10,862 would take ~2 days).
+Recent pace: **163 functions/hour** (at this pace the remaining 10,857 would take ~3 days).
 
 ## By function size
 
@@ -21,7 +21,7 @@ Recent pace: **295 functions/hour** (at this pace the remaining 10,862 would tak
 | 0-15 | 2,424 | 2,494 | `███████████████` 97.2% |
 | 16-63 | 7,403 | 8,816 | `█████████████░░` 84.0% |
 | 64-127 | 2,166 | 5,335 | `██████░░░░░░░░░` 40.6% |
-| 128-511 | 2,950 | 6,926 | `██████░░░░░░░░░` 42.6% |
+| 128-511 | 2,955 | 6,926 | `██████░░░░░░░░░` 42.7% |
 | 512-2047 | 114 | 2,041 | `█░░░░░░░░░░░░░░` 5.6% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -44,9 +44,9 @@ Recent pace: **295 functions/hour** (at this pace the remaining 10,862 would tak
 | `Xui` | 181 | 295 | `█████████░░░░░░` 61.4% |
 | `std::length_error` | 225 | 227 | `███████████████` 99.1% |
 | `Stub` | 218 | 220 | `███████████████` 99.1% |
-| `Vector` | 171 | 215 | `████████████░░░` 79.5% |
+| `Vector` | 172 | 215 | `████████████░░░` 80.0% |
 | `Thunk` | 188 | 212 | `█████████████░░` 88.7% |
-| `Net` | 49 | 202 | `████░░░░░░░░░░░` 24.3% |
+| `Net` | 50 | 202 | `████░░░░░░░░░░░` 24.8% |
 | `Map` | 136 | 201 | `██████████░░░░░` 67.7% |
 | `Init` | 151 | 182 | `████████████░░░` 83.0% |
 | `Handle` | 126 | 161 | `████████████░░░` 78.3% |
@@ -66,11 +66,13 @@ Recent pace: **295 functions/hour** (at this pace the remaining 10,862 would tak
 
 | address | function | bytes |
 |---|---|---:|
+| [008a0610](../matched/008a0610_PQueue_InsertSiftUp.cpp) | `PQueue_InsertSiftUp` | 176 |
 | [004d4e90](../matched/004d4e90_Net_SyncHiveTransactionBits.cpp) | `Net_SyncHiveTransactionBits` | 176 |
 | [00abbd90](../matched/00abbd90_Physics_ComputeJacobianRows3.cpp) | `Physics_ComputeJacobianRows3` | 175 |
 | [008e6eb0](../matched/008e6eb0_List_MergeSortedFloatKeys.cpp) | `List_MergeSortedFloatKeys` | 175 |
 | [008d4480](../matched/008d4480_sr_Projectile_ctor_dtor.cpp) | `sr::Projectile::ctor_dtor` | 175 |
 | [008ac650](../matched/008ac650_sr_ReplyControlEntry_Load.cpp) | `sr::ReplyControlEntry::Load` | 175 |
+| [00861580](../matched/00861580_Netlib_DyconetConnectionIndex_ctor_dtor.cpp) | `Netlib::DyconetConnectionIndex::ctor_dtor` | 176 |
 | [005bec50](../matched/005bec50_gaia_MoverAI_vf33.cpp) | `gaia::MoverAI::vf33` | 176 |
 | [005af1b0](../matched/005af1b0_gaia_Condition_OnScreen_vf01.cpp) | `gaia::Condition_OnScreen::vf01` | 176 |
 | [005ae070](../matched/005ae070_gaia_Condition_IsNear_ctor_dtor.cpp) | `gaia::Condition_IsNear::ctor_dtor` | 176 |
@@ -79,5 +81,3 @@ Recent pace: **295 functions/hour** (at this pace the remaining 10,862 would tak
 | [0056cd70](../matched/0056cd70_Tonemap_Init.cpp) | `Tonemap_Init` | 176 |
 | [00b953cf](../matched/00b953cf_Obj_CommitStateOrRelease.cpp) | `Obj_CommitStateOrRelease` | 176 |
 | [00b8d282](../matched/00b8d282_Resource_LoadByExtension.cpp) | `Resource_LoadByExtension` | 176 |
-| [00b78d45](../matched/00b78d45_Obj_ConstructWidgetDefaults.cpp) | `Obj_ConstructWidgetDefaults` | 176 |
-| [00a82560](../matched/00a82560_FUN_00a82560.cpp) | `FUN_00a82560` | 176 |

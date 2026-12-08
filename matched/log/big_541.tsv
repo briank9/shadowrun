@@ -1,0 +1,3 @@
+005ce5a0	100.0	120	1	default	virtual dtor, body releases 3 slots, RefHolder member at 0x4c8 (EH state 0)
+0069bca0	100.0	150	1	default	new unsigned[n] (seto) + inline delete[] -> Mem_FreeOrRelease, for/break loop
+006fe770	100.0	300	4	default	game Array<unsigned> forceinline Grow(i)->Resize(i+1) then data[count++]=v

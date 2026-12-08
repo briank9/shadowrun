@@ -1,0 +1,3 @@
+00700b00	100.0	0	0	-	already matched (existing STATUS: MATCH file), skipped
+00861580	100.0	1500	32	default	list member +4 (EH state 0); sub-object: SB{f,h(H1 ctor)} <- Mid(poly, body f=false) <- Sub(override, own vptr); rate=0.1f literal
+008a0610	100.0	1500	45	default	Push_heap-style sift-up, 32-byte Elem by value, explicit memberwise op= with {c,d} sub-struct (explicit op=) at +0x10
