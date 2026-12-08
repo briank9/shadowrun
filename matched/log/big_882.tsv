@@ -1,0 +1,3 @@
+00720700	99.1	420	27	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 std::vector (_SECURE_SCL 0); base/index order swapped in last 2 [first+i*4] loads
+0081c0e0	100.0	90	1	/O2 /Gy /EHsc /arch:SSE2 /MD	real std::vector<Elem 0x1c>, unsigned count loop
+008ca360	100.0	160	3	-	handle Resolve (mid order) + inline static Vec3 getter used twice; Get() result in a local before the vcall
