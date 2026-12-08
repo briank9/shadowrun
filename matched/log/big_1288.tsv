@@ -1,0 +1,3 @@
+005f8eb0	100.0	36	3	-	float r declared inside the mode==3 block (shared zero reg)
+00659d70	95.8	181	17	-	inlined msg ctor: eax/ecx role swap on first two loads (conn vs global), rest exact
+006979b0	100.0	34	3	-	lock guard + by-value Moniker temp; if/else with a call per branch instead of ?:
