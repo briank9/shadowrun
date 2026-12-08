@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-08 07:16 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-08 07:17 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 16,810 | 25,918 | `█████████████░░░░░░░` 64.86% |
-| **Code bytes** | 1,436,029 | 5,695,086 | `█████░░░░░░░░░░░░░░░` 25.22% |
+| **Functions** | 16,814 | 25,918 | `█████████████░░░░░░░` 64.87% |
+| **Code bytes** | 1,437,020 | 5,695,086 | `█████░░░░░░░░░░░░░░░` 25.23% |
 | Close (90-99.9%) | 153 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **217 functions/hour** (at this pace the remaining 9,108 would take ~2 days).
+Recent pace: **217 functions/hour** (at this pace the remaining 9,104 would take ~2 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **217 functions/hour** (at this pace the remaining 9,108 would take
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,875 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,207 | 5,339 | `██████░░░░░░░░░` 41.3% |
-| 128-511 | 4,189 | 6,924 | `█████████░░░░░░` 60.5% |
+| 128-511 | 4,193 | 6,924 | `█████████░░░░░░` 60.6% |
 | 512-2047 | 116 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -36,7 +36,7 @@ Recent pace: **217 functions/hour** (at this pace the remaining 9,108 would take
 
 | area | done | total | |
 |---|---:|---:|---|
-| `Obj` | 1,069 | 1,596 | `██████████░░░░░` 67.0% |
+| `Obj` | 1,070 | 1,596 | `██████████░░░░░` 67.0% |
 | `std::bad_alloc` | 1,041 | 1,381 | `███████████░░░░` 75.4% |
 | `Wrap` | 873 | 983 | `█████████████░░` 88.8% |
 | `unnamed (FUN_...)` | 499 | 954 | `████████░░░░░░░` 52.3% |
@@ -66,25 +66,25 @@ Recent pace: **217 functions/hour** (at this pace the remaining 9,108 would take
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 5: big_1060, big_1073, big_1074, big_1077, big_1102 | 975 |
+| briank9 | 6: big_1060, big_1073, big_1074, big_1077, big_1104, big_1105 | 977 |
 | Bryman360 | 12: big_936, big_937, big_938, big_940, big_941, big_942, big_943, big_944, big_945, big_946, big_947, big_948 | 297 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [00bdacf0](../matched/00bdacf0_Vec_ScatterPermuteSum.cpp) | `Vec_ScatterPermuteSum` | 246 |
+| [00b85097](../matched/00b85097_Resource_UnloadByName.cpp) | `Resource_UnloadByName` | 246 |
+| [0076b620](../matched/0076b620_sr_ControllerProfile_vf15.cpp) | `sr::ControllerProfile::vf15` | 246 |
+| [0066dbf0](../matched/0066dbf0_Conduit_Start.cpp) | `Conduit_Start` | 246 |
 | [00545c40](../matched/00545c40_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 248 |
+| [0051f380](../matched/0051f380_Adept_GameTypeMapReference_vf02.cpp) | `Adept::GameTypeMapReference::vf02` | 248 |
+| [00518410](../matched/00518410_Adept_JointElement_ctor_dtor.cpp) | `Adept::JointElement::ctor_dtor` | 248 |
+| [008386f0](../matched/008386f0_Sort_ThreeByFloatKey.cpp) | `Sort_ThreeByFloatKey` | 248 |
+| [00891ca0](../matched/00891ca0_Obj_UpdateStateMachine.cpp) | `Obj_UpdateStateMachine` | 248 |
+| [008c2780](../matched/008c2780_sr_WeaponAnimStateEngine_vf20.cpp) | `sr::WeaponAnimStateEngine::vf20` | 248 |
 | [006c01f0](../matched/006c01f0_PixelStorm_EventModel_ctor_dtor.cpp) | `PixelStorm::EventModel::ctor_dtor` | 247 |
 | [006a1bb0](../matched/006a1bb0_PCNetworkManager_PCNetworkManager.cpp) | `PCNetworkManager::PCNetworkManager` | 247 |
 | [0065b950](../matched/0065b950_Netlib_DyconetClient_vf03.cpp) | `Netlib::DyconetClient::vf03` | 247 |
 | [005879b0](../matched/005879b0_Table_ResolveNodeByKey.cpp) | `Table_ResolveNodeByKey` | 248 |
-| [00518410](../matched/00518410_Adept_JointElement_ctor_dtor.cpp) | `Adept::JointElement::ctor_dtor` | 248 |
-| [0076b620](../matched/0076b620_sr_ControllerProfile_vf15.cpp) | `sr::ControllerProfile::vf15` | 246 |
-| [0051f380](../matched/0051f380_Adept_GameTypeMapReference_vf02.cpp) | `Adept::GameTypeMapReference::vf02` | 248 |
-| [00ac83d0](../matched/00ac83d0_Sort_QuickRecords8Cmp.cpp) | `Sort_QuickRecords8Cmp` | 246 |
-| [00846e30](../matched/00846e30_sr_srPlatoon_ctor_dtor.cpp) | `sr::srPlatoon::ctor_dtor` | 246 |
-| [00833390](../matched/00833390_sr_ThreatObeyCommand_vf01.cpp) | `sr::ThreatObeyCommand::vf01` | 242 |
-| [00824d50](../matched/00824d50_sr_Action_Training_vf32.cpp) | `sr::Action_Training::vf32` | 242 |
-| [0075daa0](../matched/0075daa0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 247 |
-| [007128a0](../matched/007128a0_Audio_QueueUserSoundEvent.cpp) | `Audio_QueueUserSoundEvent` | 247 |
-| [00675a30](../matched/00675a30_Wnd_HandleInputMessage.cpp) | `Wnd_HandleInputMessage` | 244 |
+| [005fb4e0](../matched/005fb4e0_Score_DistancePenalty.cpp) | `Score_DistancePenalty` | 247 |
