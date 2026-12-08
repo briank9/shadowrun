@@ -1,0 +1,3 @@
+0073b2c0	100.0	0	0	-	already matched (read-only), skipped
+006870c0	100.0	300	4	default	local id: non-poly base sets byte before derived vptr; if/else with duplicated calls
+006f88f0	92.8	1500	40	default	returns int; __int64 handle; inline FindFrom with null handle BY VALUE param (spills count); loop register rotation left

@@ -1,0 +1,3 @@
+0077ca40	100.0	240	3	default	new PlayerIdentifier(this) via class op new; inline bool accessor gives mov al/test al
+007c2f30	47.0	1500	40	default	forward Identifier(0x50, by value, implicit copy: rep movsd 16 dwords, 8-aligned pair) + 8 ints to srPlayer::vf31, then new(desc) HumanExtra; arg push scheduling/regs differ
+007f6f40	100.0	180	1	default	WS operator= (release/assign/addref) + memberwise float copies (fld/fstp)

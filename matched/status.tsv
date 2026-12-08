@@ -7853,6 +7853,7 @@ matched/00686850_UserIdentifier_Create.cpp	4f116031c8a6	00686850	UserIdentifier_
 matched/006868e0_PCNetwork_GameJoinReserveMessage_vf02.cpp	134aa80b9b05	006868e0	PCNetwork::GameJoinReserveMessage::vf02	100.0	12
 matched/006868f0_PCNetwork_PartyDestinationRequestMessage_vf02_dup.cpp	5de62300e7f7	006868f0	PCNetwork::PartyDestinationRequestMessage::vf02_dup	100.0	48
 matched/00686de0_Netlib_UserIdentifier_ctor_dtor.cpp	d161b5d50ebe	00686de0	Netlib::UserIdentifier::ctor_dtor	0.0	727
+matched/006870c0_PCNetwork_TeamIdentifier_ctor_dtor.cpp	2a078e9e8481	006870c0	PCNetwork::TeamIdentifier::ctor_dtor	100.0	180
 matched/00688930_PCNetwork_GameConnection_vf0C.cpp	b869a1286abd	00688930	PCNetwork::GameConnection::vf0C	55.6	45
 matched/00688a60_Team_GetIdentifierIfAvailable.cpp	c8bbd5034e80	00688a60	Team_GetIdentifierIfAvailable	100.0	32
 matched/00688c20_Table_FindPairLink.cpp	1ab3a30c177d	00688c20	Table_FindPairLink	100.0	181
@@ -8784,6 +8785,7 @@ matched/006f83a0_std_Allocate_Elem4.cpp	37d46f220dd5	006f83a0	std::bad_alloc::ct
 matched/006f8440_Array_FillRange.cpp	f6cadaff2ef8	006f8440	Array_FillRange	100.0	30
 matched/006f8460_std_Allocate_Elem4.cpp	2857aee67700	006f8460	std::bad_alloc::ctor_dtor	100.0	139
 matched/006f85e0_Array_CopyDwords.cpp	72080184f1a4	006f85e0	Array_CopyDwords	100.0	37
+matched/006f88f0_Class_SelectSlotByThreshold.cpp	0f3065b9fb01	006f88f0	Class_SelectSlotByThreshold	92.8	180
 matched/006f89b0_Obj_NotifySlotsVirtual.cpp	6e1b54d9a63a	006f89b0	Obj_NotifySlotsVirtual	100.0	98
 matched/006f8a20_Dispatch_ActiveHandlers.cpp	8f4dcd3aa5e3	006f8a20	Dispatch_ActiveHandlers	100.0	102
 matched/006f8b10_Obj_ForEachHandleSlot4.cpp	796963fd851e	006f8b10	Obj_ForEachHandleSlot4	100.0	100
@@ -9701,6 +9703,7 @@ matched/0077c700_Generic_Obfuscated_vf00.cpp	aea8de36b2c1	0077c700	Generic::Obfu
 matched/0077c820_sr_srPlayer_vf3F.cpp	0cf6af8cd66b	0077c820	sr::srPlayer::vf3F	100.0	13
 matched/0077c870_HasAnyChars.cpp	8be75d8049df	0077c870	HasAnyChars	100.0	20
 matched/0077c940_Generic_ObfuscatedTypeOf_int__vf00.cpp	40cd4902aeeb	0077c940	Generic::ObfuscatedTypeOf<int>::vf00	100.0	33
+matched/0077ca40_sr_srPlayer_vf07.cpp	45aeaddc3cc2	0077ca40	sr::srPlayer::vf07	100.0	180
 matched/0077cb00_sr_srPlayer_vf01.cpp	ed9c8e337e2f	0077cb00	sr::srPlayer::vf01	100.0	46
 matched/0077cb40_sr_srPlayer_vf13.cpp	e99ebca40bdb	0077cb40	sr::srPlayer::vf13	100.0	19
 matched/0077cc70_Wrap_004f11a0.cpp	51d6381af9ef	0077cc70	Wrap_004f11a0	100.0	150
@@ -10287,6 +10290,7 @@ matched/007c2b30_sr_humanPlayer_vf1D.cpp	4b2bc8b357a7	007c2b30	sr::humanPlayer::
 matched/007c2b40_sr_humanPlayer_vf1E.cpp	97c501b8e7c0	007c2b40	sr::humanPlayer::vf1E	100.0	16
 matched/007c2b50_sr_humanPlayer_vf34.cpp	775cc3e15105	007c2b50	sr::humanPlayer::vf34	100.0	18
 matched/007c2d00_AK_SoundEngine_RenderAudio_dup.cpp	976ba7c7a10a	007c2d00	AK::SoundEngine::RenderAudio_dup	100.0	11
+matched/007c2f30_sr_humanPlayer_vf31.cpp	65a0af4fbde1	007c2f30	sr::humanPlayer::vf31	47.0	180
 matched/007c2ff0_sr_humanPlayer_vf32.cpp	349033e5989e	007c2ff0	sr::humanPlayer::vf32	56.4	39
 matched/007c3060_Obj_ScalarDeletingDtor.cpp	ed7d0a4a41b8	007c3060	Obj_ScalarDeletingDtor	100.0	33
 matched/007c3090_sr_humanPlayer_vf01.cpp	00864599f8f4	007c3090	sr::humanPlayer::vf01	100.0	46
@@ -10718,6 +10722,7 @@ matched/007f6be0_sr_EmitterPlacement_vf08.cpp	3ab026e81a71	007f6be0	sr::EmitterP
 matched/007f6d70_std_bad_alloc_ctor_dtor.cpp	57db05dac4d3	007f6d70	std::bad_alloc::ctor_dtor	100.0	253
 matched/007f6ed0_Global_ReleaseSingletonC.cpp	00cb14eaec85	007f6ed0	Global_ReleaseSingletonC	100.0	29
 matched/007f6f00_sr_srEmitter_vf01.cpp	b9fadfaa2555	007f6f00	sr::srEmitter::vf01	100.0	46
+matched/007f6f40_Obj_CopyFromRecord.cpp	eed548c8e199	007f6f40	Obj_CopyFromRecord	100.0	180
 matched/007f7130_Timer_ResetRandomDelay.cpp	01dd65975192	007f7130	Timer_ResetRandomDelay	100.0	144
 matched/007f7290_sr_srEmitter_vf08.cpp	3b1291e2e02d	007f7290	sr::srEmitter::vf08	100.0	4
 matched/007f73a0_sr_srEmitter_vf00.cpp	1fde59cca947	007f73a0	sr::srEmitter::vf00	100.0	33
