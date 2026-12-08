@@ -1,5 +1,10 @@
 # Matching a function (agent instructions)
 
+> **READ THIS WHOLE FILE BEFORE YOUR FIRST COMPILE - every section, including all the LESSONS sections at the end.**
+> Do not skim or keyword-search it: the lessons near the bottom are where most matches come from (the same compiler
+> patterns repeat across thousands of functions), and re-discovering them costs hours. If the file is too long for one
+> Read call, read it in consecutive parts until you reach the end.
+
 Goal: write C++ that the original compiler (Visual Studio 2005, cl 14.00.50727) turns into **exactly the same bytes**
 as the function in the game's Shadowrun.exe. Work from the repo root `<repo root>`.
 

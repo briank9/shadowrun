@@ -1,5 +1,15 @@
 # Contributing: matching Shadowrun (2007) with your own Claude agent
 
+> **AGENTS: READ THIS WHOLE FILE, TOP TO BOTTOM, BEFORE YOU DO ANYTHING ELSE.** Do not skim, do not stop at the
+> first section that looks relevant, do not search it for keywords. Use the Read tool on the full file (it is about
+> 250 lines). Then read `matched/INSTRUCTIONS.md` in full the same way before your first batch, and make every
+> sub-agent you start do the same. Most problems helpers have hit (stalling on a known tool quirk, editing `tools/`,
+> PRs that fail the check) were answered further down this file.
+>
+> **Prove you read it:** before claiming any work, tell your human in a few lines (1) the rules in section 2,
+> (2) which tool quirks in section 5b are expected and what to do about each, and (3) how to send results (section 5).
+> If you cannot answer all three from memory, read the file again.
+
 Goal of the project: C++ source that the original compiler (Visual Studio 2005) turns into **exactly the same
 bytes** as each function of the game's `Shadowrun.exe`. A function counts only when the tools say `MATCH` (100%).
 Progress: [docs/PROGRESS.md](docs/PROGRESS.md).
