@@ -4392,6 +4392,7 @@ matched/00536650_DirectX_DeferredDeleteable_ctor_dtor.cpp	dbede7b96d35	00536650	
 matched/00536660_DirectX_DeferredDeleteable_vf00.cpp	95459c7a34bb	00536660	DirectX::DeferredDeleteable::vf00	100.0	34
 matched/00536690_DirectX_StaticIB_ctor_dtor.cpp	46d644e50700	00536690	DirectX::StaticIB::ctor_dtor	100.0	152
 matched/00536730_DirectX_StaticIB_ctor_dtor.cpp	91588fbad742	00536730	DirectX::StaticIB::ctor_dtor	100.0	152
+matched/005368e0_std_bad_alloc_ctor_dtor.cpp	f582608660bc	005368e0	std::bad_alloc::ctor_dtor	100.0	177
 matched/005369a0_DirectX_StaticIB_vf00.cpp	c381f9896cb9	005369a0	DirectX::StaticIB::vf00	100.0	33
 matched/00536b80_DirectX_Rasterizer_vf3F.cpp	b2f8a2bf5edf	00536b80	DirectX::Rasterizer::vf3F	100.0	52
 matched/00536bc0_DirectX_Rasterizer_vf4D.cpp	9b6f9450bba5	00536bc0	DirectX::Rasterizer::vf4D	66.7	25
@@ -5146,6 +5147,7 @@ matched/0058cbf0_Copy_NonNullDwords.cpp	070c775db4f3	0058cbf0	Copy_NonNullDwords
 matched/0058cc20_Array_CopyTriples.cpp	1fcdd0f95067	0058cc20	Array_CopyTriples	100.0	49
 matched/0058cc60_Pairs_CopyNonNull.cpp	d79cf4d7782f	0058cc60	Pairs_CopyNonNull	100.0	43
 matched/0058ccb0_std_bad_alloc_ctor_dtor.cpp	cabdc04a219a	0058ccb0	std::bad_alloc::ctor_dtor	100.0	250
+matched/0058cdf0_Table_FindSlotForIndex.cpp	69bbde403890	0058cdf0	Table_FindSlotForIndex	100.0	177
 matched/0058d200_std_bad_alloc_ctor_dtor.cpp	bb0dd2d3a759	0058d200	std::bad_alloc::ctor_dtor	100.0	72
 matched/0058d250_std_bad_alloc_ctor_dtor.cpp	b6fba976517d	0058d250	std::bad_alloc::ctor_dtor	100.0	76
 matched/0058d2a0_std_bad_alloc_ctor_dtor.cpp	7ee5e0a8b916	0058d2a0	std::bad_alloc::ctor_dtor	100.0	76
@@ -6019,8 +6021,10 @@ matched/005c88c0_gaia_Encounter_vf70.cpp	d08179bc0634	005c88c0	gaia::Encounter::
 matched/005c8d60_Obj_FreeAndClearThree2.cpp	e02c65e58377	005c8d60	Obj_FreeAndClearThree2	100.0	46
 matched/005c8dd0_Buf_ReleaseAndClear4.cpp	a58db91714a2	005c8dd0	Buf_ReleaseAndClear4	100.0	46
 matched/005c8e00_Buf_ClearAndFree.cpp	c06d44b27444	005c8e00	Buf_ClearAndFree	100.0	46
+matched/005c9710_gaia_AI_vf32.cpp	c269a7588bd0	005c9710	gaia::AI::vf32	100.0	177
 matched/005c9a40_gaia_Encounter_vf10.cpp	18148781140c	005c9a40	gaia::Encounter::vf10	100.0	148
 matched/005c9ae0_gaia_Encounter_vf51.cpp	da33d428be1e	005c9ae0	gaia::Encounter::vf51	100.0	140
+matched/005c9be0_gaia_Encounter_vf34.cpp	e17a5eefca5c	005c9be0	gaia::Encounter::vf34	100.0	177
 matched/005ca2d0_gaia_Encounter_vf62.cpp	cedc5c9f40bd	005ca2d0	gaia::Encounter::vf62	100.0	167
 matched/005ca3a0_w_memmove_s.cpp	e645591e829c	005ca3a0	w_memmove_s	100.0	56
 matched/005ca3f0_w_memmove_s.cpp	e1b095dd52b2	005ca3f0	w_memmove_s	100.0	56
