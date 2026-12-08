@@ -1,0 +1,3 @@
+007f56e0	100.0	240	2	default	ComponentModel load + new IoResource; BinTable in its own {} block moves new-temp to arg3 slot
+0080c450	100.0	300	3	default	State ctor; Vec2 member zero ctor; Max() static ASSIGNED in body (memberwise op=) after int stores
+008211a0	100.0	420	5	default	swprintf debug string; Assign(c ? Fmt(buf,a,d) : Fmt(buf,b,d)) gives shared eax

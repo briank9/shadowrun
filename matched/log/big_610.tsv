@@ -1,0 +1,3 @@
+00a495c0	100.0	120	1	default	Havok hkArray<hkUint16>::insertAt, copy of 00b192f0 template; table size short (real 191)
+00ad4d00	100.0	420	3	/O2 /Gy	Havok x87: chained setZero4 (reverse stores) + setAll(v) (forward), align(16) local pointer gives and esp,-16 frame; `off != p->f` operand order
+00b4e2c0	100.0	360	3	default	Havok-style ctor (returns this) over hkStringMap base: get(name,&tmp)==0 ? tmp : create+insert, pushBack index; call results into locals to fix arg evaluation order

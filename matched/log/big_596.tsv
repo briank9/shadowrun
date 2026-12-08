@@ -1,0 +1,3 @@
+00988470	100.0	300	1	/O2 /Gy /EHsc /arch:SSE2 /MD	ctor, real <string> imported from MSVCP80, layout from 00988340
+00aa5730	100.0	420	3	/O2 /Gy	Havok x87; hkStepInfo(getCurrentTime(), getCurrentTime()) inline getter fixed temp slot order
+00bb003b	100.0	600	5	/O1 /Oy- /Gy	x87 lib code; if(n) memset else n=0; fail label inside the error block puts the success return last

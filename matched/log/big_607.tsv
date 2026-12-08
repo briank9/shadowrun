@@ -1,0 +1,3 @@
+00787f70	100.0	300	3	default	new Msg(checksum) EH factory; MsgBase w/o vtable + Msg cs member
+007899e0	100.0	120	1	default	struct copies (8-float movq, 16-float rep movsd) + handle assign
+007d4050	100.0	180	2	default	resolve-or-param, two x87-returning vcalls -> SetPair

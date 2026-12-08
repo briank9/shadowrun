@@ -1,0 +1,3 @@
+0087b7e0	100.0	300	2	/O2 /Gy /EHsc /arch:SSE2 /MD	dtor: two std::list<T*> members (real <list>, GameAlloc), body frees elements (p=*it;++it;free) + clear; table size short (real 191)
+00897a00	100.0	240	2	default	thiscall: local DyconetConnectionIdentifier (0xe8, char[8] in Rec38 gives /GS), out-of-line Rec38::operator=, member call with bool
+008c0310	100.0	150	1	default	factory new D(g) with class op new (Mem_AllocWithTlsHeap, throw bad_alloc) + delete; base ctor out of line, derived float fields inline
