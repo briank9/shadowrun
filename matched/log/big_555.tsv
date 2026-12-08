@@ -1,0 +1,3 @@
+00a4d300	100.0	109	13	default	hkMap<uint64>::isOk (hkBool by hidden ptr); loop bound from member, mask local only in hash; reread entries[i] in while
+00b28e50	100.0	145	10	/O2 /Gy	Havok x87: setCross + inline dot (+0.0 double) > 0 then setNeg4; fmul operand order tuned per product
+00b3b1d0	100.0	106	13	/O2 /Gy	Havok x87 clip plane range test; align(16) hkVector4 diff; d+1e-7 (double) unnamed; tmin>=tmax

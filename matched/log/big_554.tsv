@@ -1,0 +1,3 @@
+0084a9e0	2.3	80	5	default (+ltcg.py tried)	body identical; original EH frame with all state stores removed (LTCG cross-module ctor inlining), not reproducible
+0086f820	100.0	44	4	default	t<x compares (double), float a declared inside the if to delay its spill
+008710a0	100.0	45	1	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL list<Seen*,GameAlloc>::push_back + class op new throwing bad_alloc

@@ -1,0 +1,3 @@
+0052c760	100.0	120	1	default	vector<Bank> loop, intrinsic wcscmp, global mgr local
+00543720	100.0	150	1	default	Save: base, ushort count, handle-table child loop (Resolve template)
+005cc7c0	100.0	120	1	default	name->index chain via operator!=(WString,wchar_t*), first case falls through
