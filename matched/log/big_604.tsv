@@ -1,0 +1,3 @@
+00405680	100.0	107	6	/O2 /Gy /EHsc /arch:SSE2 /MD	thread entry (template 00405420); address-taken local in dead arg slot = local inside forceinline helper
+004461e0	100.0	25	1	default	implicit operator= of WS/int/float record (004027b0 WS)
+0047ef50	100.0	15	1	default	if (g++ == 0) { 31 calls } return g;
