@@ -1,0 +1,3 @@
+004a3f30	100.0	300	3	/Od /Gy	inverted if/else (|| form) to match branch layout
+00543b50	100.0	240	3	-	real size 218 (TSV 211); handle-table Resolve loop, unsigned short counter, unused 3rd arg (ret 0xc)
+0055ebe0	40.3	2400	25	-	esi/edi swap ar vs ctx/elem ptr; orig computes elem ptr with mov,mov,lea (ours add [mem]); tried refs, inline helpers, user offset var, Array op[], no-SSE2

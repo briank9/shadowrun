@@ -1,0 +1,3 @@
+00527270	100.0	38	2	-	virtual dtor, handle-table Release loop + Buf member dtor
+00585030	100.0	11200	14	-	ring push; head/tail +1 via inline Adv(unsigned&) (ref helper gives mov edx,1/add + cmp reg,[mem])
+005c98f0	100.0	38	3	-	by-value align(16) Frame return + function-static Vec3 FLT_MAX; if/else not ternary for field store

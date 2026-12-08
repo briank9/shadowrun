@@ -1,0 +1,3 @@
+00832920	100.0	120	1	-	handle Resolve pre-order + vcalls, extern const float -1
+00862c50	100.0	240	2	-	obfuscated-int Get() forceinline; last Write via inline by-value helper (dead arg slot)
+008cac60	100.0	150	1	-	handle Resolve mid-order, result+0x90 subobject
