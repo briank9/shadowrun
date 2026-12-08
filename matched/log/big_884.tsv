@@ -1,0 +1,3 @@
+00510c40	100.0	54	2	-	Array<__int64> Resize + sentinel reset + memcpy_s
+005fd5c0	100.0	48	4	-	real size 230 (TSV 223); repeat cx+bx expressions (a local gets folded to unsigned range check)
+0067d230	100.0	113	9	-	operator=-style copy returning this; null-checked base cast + volatile flag fixed store order
