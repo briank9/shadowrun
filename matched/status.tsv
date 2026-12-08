@@ -4763,6 +4763,7 @@ matched/0056b880_Pair_ResetAndRelease.cpp	a919e5899dfa	0056b880	Pair_ResetAndRel
 matched/0056b980_Elemental_TonemapControl_vf0E.cpp	6e965fb6a2de	0056b980	Elemental::TonemapControl::vf0E	100.0	1
 matched/0056b990_Elemental_TonemapControl_vf0F.cpp	4345fb23b5e7	0056b990	Elemental::TonemapControl::vf0F	100.0	1
 matched/0056c9e0_Struct_CopyFromDwords.cpp	6da9e892b7e1	0056c9e0	Struct_CopyFromDwords	100.0	900
+matched/0056cd70_Tonemap_Init.cpp	f5a19ec13413	0056cd70	Tonemap_Init	100.0	176
 matched/0056d150_Obj_InitWithParam.cpp	6e3954bce1f9	0056d150	Obj_InitWithParam	100.0	44
 matched/0056d180_Fade_SetDuration.cpp	375be463e78b	0056d180	Fade_SetDuration	100.0	131
 matched/0056d210_Node_SetNegatedAndReset.cpp	fe0af7aad549	0056d210	Node_SetNegatedAndReset	100.0	166
@@ -4887,6 +4888,7 @@ matched/00577850_std_bad_alloc_ctor_dtor.cpp	eddd6023c5ea	00577850	std::bad_allo
 matched/00577950_Wrap_Call0049bb60.cpp	cae70730ccca	00577950	Wrap_Call0049bb60	100.0	19
 matched/005779d0_Stream_ReadBlock0x30.cpp	950892f55031	005779d0	Stream_ReadBlock0x30	100.0	39
 matched/00577c10_Global_ReleaseSingleton.cpp	447dfbc90216	00577c10	Global_ReleaseSingleton	100.0	29
+matched/00577ce0_std_bad_alloc_ctor_dtor.cpp	b166de57b472	00577ce0	std::bad_alloc::ctor_dtor	100.0	176
 matched/00577dc0_Vector_ResizeElements8.cpp	744ade66234f	00577dc0	Vector_ResizeElements8	100.0	199
 matched/00577ef0_std_bad_alloc_ctor_dtor.cpp	5c939e9fd1c8	00577ef0	std::bad_alloc::ctor_dtor	100.0	250
 matched/00577ff0_Elemental_VertexDeclaration_vf00.cpp	9d74bd07c621	00577ff0	Elemental::VertexDeclaration::vf00	100.0	33
@@ -5394,6 +5396,7 @@ matched/0059cdf0_gaia_MovePoint_vf00.cpp	80e9536c2a86	0059cdf0	gaia::MovePoint::
 matched/0059ce70_gaia_MovePoint_vf01.cpp	7b2005a9bc0c	0059ce70	gaia::MovePoint::vf01	100.0	147
 matched/0059cf80_std_bad_alloc_ctor_dtor.cpp	8b371ddd6113	0059cf80	std::bad_alloc::ctor_dtor	100.0	249
 matched/0059d080_Singleton_ReleaseDestroy.cpp	163bf50e7f8b	0059d080	Singleton_ReleaseDestroy	100.0	29
+matched/0059d0b0_gaia_AreaOpFile_vf02.cpp	159c2aa4867a	0059d0b0	gaia::AreaOpFile::vf02	100.0	183
 matched/0059d300_gaia_AreaOpFile_vf00.cpp	daba7c358495	0059d300	gaia::AreaOpFile::vf00	100.0	33
 matched/0059d330_std_bad_alloc_ctor_dtor.cpp	9c5493b80976	0059d330	std::bad_alloc::ctor_dtor	100.0	250
 matched/0059d5e0_Global_ReleaseSingleton_279cbc.cpp	28da17863d66	0059d5e0	Global_ReleaseSingleton_279cbc	100.0	29
@@ -5642,6 +5645,7 @@ matched/005ade80_Array_CopyAndReturnEnd16.cpp	12fdca2dd690	005ade80	Array_CopyAn
 matched/005adf30_Thunk_Vec_CopyReverse16.cpp	8e03d08b8dcf	005adf30	Thunk_Vec_CopyReverse16	100.0	43
 matched/005adfc0_gaia_Condition_IsNear_ctor_dtor.cpp	f043c96e03b3	005adfc0	gaia::Condition_IsNear::ctor_dtor	86.1	151
 matched/005ae060_gaia_Condition_IsNear_vf3A.cpp	58ba29265eba	005ae060	gaia::Condition_IsNear::vf3A	100.0	3
+matched/005ae070_gaia_Condition_IsNear_ctor_dtor.cpp	90baa81856ce	005ae070	gaia::Condition_IsNear::ctor_dtor	100.0	176
 matched/005ae120_Field_AssignUintRealloc.cpp	917ed7617a45	005ae120	Field_AssignUintRealloc	100.0	64
 matched/005ae190_Thunk_Vec16_CopyRange.cpp	57d36dc4e93b	005ae190	Thunk_Vec16_CopyRange	100.0	41
 matched/005ae1f0_gaia_Condition_IsNear_vf00.cpp	80165183f57d	005ae1f0	gaia::Condition_IsNear::vf00	100.0	33
@@ -5658,6 +5662,7 @@ matched/005aeea0_std_length_error_ctor_dtor.cpp	1a6f95960f01	005aeea0	std::lengt
 matched/005af040_Array_FillDwordValue.cpp	967399a516c0	005af040	Array_FillDwordValue	100.0	30
 matched/005af0f0_Array_CopyDwords.cpp	a1bfcf89a8f4	005af0f0	Array_CopyDwords	100.0	37
 matched/005af120_Struct_CopyInitDefaults.cpp	2de7bfb7331e	005af120	Struct_CopyInitDefaults	100.0	138
+matched/005af1b0_gaia_Condition_OnScreen_vf01.cpp	b8c79b91cc2f	005af1b0	gaia::Condition_OnScreen::vf01	100.0	176
 matched/005af260_gaia_Condition_OnScreen_vf02.cpp	ca0ca6b9d5e5	005af260	gaia::Condition_OnScreen::vf02	100.0	153
 matched/005af330_Vec_ClearAndFree2.cpp	d73644421af9	005af330	Vec_ClearAndFree2	100.0	46
 matched/005af360_std_bad_alloc_ctor_dtor.cpp	96a4c07b668e	005af360	std::bad_alloc::ctor_dtor	100.0	76
@@ -5890,6 +5895,7 @@ matched/005beab0_Wrap_DestructAndFree.cpp	0e7ae8c92880	005beab0	Wrap_DestructAnd
 matched/005beae0_Threat_DestroyObject.cpp	8bd3072842b2	005beae0	Threat_DestroyObject	100.0	33
 matched/005beb10_gaia_MoverAI_vf7C.cpp	cb82537d3f52	005beb10	gaia::MoverAI::vf7C	100.0	146
 matched/005bebb0_gaia_MoverAI_vf87.cpp	d01c4ea3f807	005bebb0	gaia::MoverAI::vf87	100.0	51
+matched/005bec50_gaia_MoverAI_vf33.cpp	624492509245	005bec50	gaia::MoverAI::vf33	100.0	176
 matched/005bed10_gaia_MoverAI_vf90.cpp	f36d7f349975	005bed10	gaia::MoverAI::vf90	100.0	142
 matched/005beda0_gaia_MoverAI_vf8F.cpp	7fb6ee580689	005beda0	gaia::MoverAI::vf8F	100.0	160
 matched/005bee40_gaia_MoverAI_vf8E.cpp	ad0a131c9888	005bee40	gaia::MoverAI::vf8E	100.0	160

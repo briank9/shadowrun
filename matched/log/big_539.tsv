@@ -1,0 +1,3 @@
+0056cd70	100.0	51	1	default	ctor: 2 aligned-new TonemapControl ptrs + 2 Ref members (out-of-line dtor)
+00577ce0	100.0	98	9	/O2 /Gy /EHsc /arch:SSE2 /MD	VertexDeclaration dtor; SList node value set via placement-new ctor (ecx vs edx)
+0059d0b0	100.0	51	2	default	handle-vector serialize (mid-order Resolve); real size 183 (TSV 176)
