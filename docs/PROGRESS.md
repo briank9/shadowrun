@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-07 22:48 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-07 22:50 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 15,048 | 25,919 | `████████████░░░░░░░░` 58.06% |
-| **Code bytes** | 1,143,795 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 20.11% |
-| Close (90-99.9%) | 87 | | |
+| **Functions** | 15,052 | 25,919 | `████████████░░░░░░░░` 58.07% |
+| **Code bytes** | 1,144,495 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 20.12% |
+| Close (90-99.9%) | 88 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **295 functions/hour** (at this pace the remaining 10,871 would take ~2 days).
+Recent pace: **295 functions/hour** (at this pace the remaining 10,867 would take ~2 days).
 
 ## By function size
 
@@ -21,7 +21,7 @@ Recent pace: **295 functions/hour** (at this pace the remaining 10,871 would tak
 | 0-15 | 2,424 | 2,494 | `███████████████` 97.2% |
 | 16-63 | 7,403 | 8,816 | `█████████████░░` 84.0% |
 | 64-127 | 2,166 | 5,335 | `██████░░░░░░░░░` 40.6% |
-| 128-511 | 2,941 | 6,926 | `██████░░░░░░░░░` 42.5% |
+| 128-511 | 2,945 | 6,926 | `██████░░░░░░░░░` 42.5% |
 | 512-2047 | 114 | 2,041 | `█░░░░░░░░░░░░░░` 5.6% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -35,7 +35,7 @@ Recent pace: **295 functions/hour** (at this pace the remaining 10,871 would tak
 | `unnamed (FUN_...)` | 462 | 954 | `███████░░░░░░░░` 48.4% |
 | `Class` | 380 | 646 | `█████████░░░░░░` 58.8% |
 | `Vec` | 419 | 590 | `███████████░░░░` 71.0% |
-| `List` | 372 | 506 | `███████████░░░░` 73.5% |
+| `List` | 373 | 506 | `███████████░░░░` 73.7% |
 | `Global` | 417 | 455 | `██████████████░` 91.6% |
 | `Tree` | 404 | 452 | `█████████████░░` 89.4% |
 | `w` | 374 | 436 | `█████████████░░` 85.8% |
@@ -77,7 +77,7 @@ Recent pace: **295 functions/hour** (at this pace the remaining 10,871 would tak
 | [00b78d45](../matched/00b78d45_Obj_ConstructWidgetDefaults.cpp) | `Obj_ConstructWidgetDefaults` | 176 |
 | [00a82560](../matched/00a82560_FUN_00a82560.cpp) | `FUN_00a82560` | 176 |
 | [00a708f0](../matched/00a708f0__anon_26F867D7_RotateNormalHitCollector_vf00.cpp) | `_anon_26F867D7::RotateNormalHitCollector::vf00` | 176 |
+| [00abbd90](../matched/00abbd90_Physics_ComputeJacobianRows3.cpp) | `Physics_ComputeJacobianRows3` | 175 |
 | [008c09a0](../matched/008c09a0_sr_MeleeComboHolder_vf01.cpp) | `sr::MeleeComboHolder::vf01` | 176 |
+| [008e6eb0](../matched/008e6eb0_List_MergeSortedFloatKeys.cpp) | `List_MergeSortedFloatKeys` | 175 |
 | [0062f810](../matched/0062f810_Guid_ParseString.cpp) | `Guid_ParseString` | 172 |
-| [0060bca0](../matched/0060bca0_Vec3_TransformAndNormalize.cpp) | `Vec3_TransformAndNormalize` | 172 |
-| [005b56a0](../matched/005b56a0_gaia_CinemaTrigger_vf38.cpp) | `gaia::CinemaTrigger::vf38` | 172 |

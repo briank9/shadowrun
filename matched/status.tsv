@@ -12586,6 +12586,7 @@ matched/008ac2a0_std_length_error_ctor_dtor.cpp	e9b6ba5fec0c	008ac2a0	std::lengt
 matched/008ac410_Array_FillDwords.cpp	d67bf8fe5abb	008ac410	Array_FillDwords	100.0	30
 matched/008ac430_std_Allocate_Elem4.cpp	43279023808b	008ac430	std::bad_alloc::ctor_dtor	100.0	139
 matched/008ac550_std_bad_alloc_ctor_dtor.cpp	cdc0ff1ce614	008ac550	std::bad_alloc::ctor_dtor	100.0	253
+matched/008ac650_sr_ReplyControlEntry_Load.cpp	e4eda70e6c4f	008ac650	sr::ReplyControlEntry::Load	100.0	175
 matched/008ac700_sr_ReplyControlEntry_Save.cpp	2ce25df7308b	008ac700	sr::ReplyControlEntry::Save	100.0	152
 matched/008ac880_w_memmove_s.cpp	429e4d53282a	008ac880	w_memmove_s	100.0	48
 matched/008ac960_Class_FreeMemberIfSet5.cpp	cdfd849309e1	008ac960	Class_FreeMemberIfSet5	100.0	46
@@ -12995,6 +12996,7 @@ matched/008d17f0_sr_Projectile_vf43.cpp	aa06537c91f0	008d17f0	sr::Projectile::vf
 matched/008d1800_sr_Projectile_vf46.cpp	cefec7c2a6fc	008d1800	sr::Projectile::vf46	100.0	7
 matched/008d1810_sr_Projectile_vf47.cpp	a619b3d7270e	008d1810	sr::Projectile::vf47	100.0	7
 matched/008d4460_Class_ResetListHead.cpp	16164811dd08	008d4460	Class_ResetListHead	100.0	27
+matched/008d4480_sr_Projectile_ctor_dtor.cpp	30f4599d2867	008d4480	sr::Projectile::ctor_dtor	100.0	175
 matched/008d4530_sr_Projectile_vf00.cpp	446b2f1795d0	008d4530	sr::Projectile::vf00	100.0	33
 matched/008d5740_Obj_SetFieldHighWordChain.cpp	71259873307e	008d5740	Obj_SetFieldHighWordChain	77.9	153
 matched/008d57e0_sr__Projectile__vf1C.cpp	b176c8965b91	008d57e0	?	0.0	0
@@ -13110,6 +13112,7 @@ matched/008e57a0_List_SpliceNodes.cpp	fd03ae2479e6	008e57a0	List_SpliceNodes	100
 matched/008e57f0_Array_GetSlotPtr.cpp	98b24b346ee5	008e57f0	Array_GetSlotPtr	100.0	68
 matched/008e5f60_sr_Object_vf00.cpp	b8e0d400677f	008e5f60	sr::Object::vf00	100.0	33
 matched/008e6d80_sr_VTV_vf2D.cpp	f9d43a7f6027	008e6d80	sr::VTV::vf2D	100.0	167
+matched/008e6eb0_List_MergeSortedFloatKeys.cpp	d13fd56e6af7	008e6eb0	List_MergeSortedFloatKeys	100.0	175
 matched/008e7040_std_bad_alloc_ctor_dtor.cpp	6a95029d2bfb	008e7040	std::bad_alloc::ctor_dtor	100.0	253
 matched/008e80e0_Cleanup_DeleteGlobalObj_195a0dc.cpp	5a56f4e729b1	008e80e0	Cleanup_DeleteGlobalObj_195a0dc	100.0	29
 matched/008e8190_sr_DebrisMesh_vf16.cpp	feadab6e84b6	008e8190	sr::DebrisMesh::vf16	100.0	21
@@ -14921,6 +14924,7 @@ matched/00abb4b0_hkHingeConstraintData_vf04.cpp	2cf3554cb329	00abb4b0	hkHingeCon
 matched/00abb4e0_hkHingeConstraintData_vf0A.cpp	cc4bd2d58dff	00abb4e0	hkHingeConstraintData::vf0A	100.0	25
 matched/00abb500_hkHingeConstraintData_vf03.cpp	9ce83ede8686	00abb500	hkHingeConstraintData::vf03	100.0	6
 matched/00abbcf0_hkHingeConstraintData_vf00.cpp	42c33287f6c1	00abbcf0	hkHingeConstraintData::vf00	100.0	49
+matched/00abbd90_Physics_ComputeJacobianRows3.cpp	4e7046cdd2b6	00abbd90	Physics_ComputeJacobianRows3	100.0	175
 matched/00abbed0_hkGenericConstraintData_vf02.cpp	04c9315bb53e	00abbed0	hkGenericConstraintData::vf02	100.0	10
 matched/00abbee0_hkGenericConstraintData_vf03.cpp	eb5d716a76df	00abbee0	hkGenericConstraintData::vf03	100.0	6
 matched/00abc030_Phys_AppendContactPoint.cpp	b5e39be3ee65	00abc030	Phys_AppendContactPoint	100.0	169
@@ -16103,6 +16107,7 @@ matched/00b99ca2_Table_ClearEntries.cpp	64f7f2d104d1	00b99ca2	Table_ClearEntries
 matched/00b99cf1_Query_ResolveAndApply.cpp	6b4ade6c9644	00b99cf1	Query_ResolveAndApply	100.0	156
 matched/00b99efe_Obj_StoreValueThenCall.cpp	f9541d361bdd	00b99efe	Obj_StoreValueThenCall	100.0	24
 matched/00b99f16_Obj_StoreAndInit.cpp	74d1d7715225	00b99f16	Obj_StoreAndInit	100.0	24
+matched/00b9a152_Tree_ForEachChildRecursive.cpp	751b0337f486	00b9a152	Tree_ForEachChildRecursive	96.0	175
 matched/00b9a425_Table_BuildFromNodes.cpp	29e9b0d24f8c	00b9a425	Table_BuildFromNodes	100.0	169
 matched/00b9a5ee_Init_Vec4Defaults.cpp	6a6c53495f43	00b9a5ee	Init_Vec4Defaults	100.0	23
 matched/00b9a60a_Vec4_Zero.cpp	6e0f231e49ca	00b9a60a	Vec4_Zero	100.0	20

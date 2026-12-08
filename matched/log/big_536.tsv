@@ -1,0 +1,3 @@
+00bb0709	100.0	0	0	-	already matched (STATUS: MATCH), skipped
+00abbd90	100.0	240	2	/O2 /Gy	sister of 00abc950 (hkGenericConstraintData); axis setZero4 (x=y=z=w=0) then per-element writes
+00b9a152	96.0	1500	145	/O1 /Oy- /Gy	structure exact; frame 4 bytes short + slot packing differs (108-perm decl-order scan, types, goto/hr forms, static reg-conv all no change)
