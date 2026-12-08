@@ -4,15 +4,15 @@ _Updated 2026-12-07 22:48 by `tools/match/progress.py`. Every number here is re-
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 15,042 | 25,919 | `████████████░░░░░░░░` 58.03% |
-| **Code bytes** | 1,142,739 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 20.09% |
+| **Functions** | 15,048 | 25,919 | `████████████░░░░░░░░` 58.06% |
+| **Code bytes** | 1,143,795 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 20.11% |
 | Close (90-99.9%) | 87 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **295 functions/hour** (at this pace the remaining 10,877 would take ~2 days).
+Recent pace: **295 functions/hour** (at this pace the remaining 10,871 would take ~2 days).
 
 ## By function size
 
@@ -21,7 +21,7 @@ Recent pace: **295 functions/hour** (at this pace the remaining 10,877 would tak
 | 0-15 | 2,424 | 2,494 | `███████████████` 97.2% |
 | 16-63 | 7,403 | 8,816 | `█████████████░░` 84.0% |
 | 64-127 | 2,166 | 5,335 | `██████░░░░░░░░░` 40.6% |
-| 128-511 | 2,935 | 6,926 | `██████░░░░░░░░░` 42.4% |
+| 128-511 | 2,941 | 6,926 | `██████░░░░░░░░░` 42.5% |
 | 512-2047 | 114 | 2,041 | `█░░░░░░░░░░░░░░` 5.6% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -29,10 +29,10 @@ Recent pace: **295 functions/hour** (at this pace the remaining 10,877 would tak
 
 | area | done | total | |
 |---|---:|---:|---|
-| `Obj` | 943 | 1,596 | `█████████░░░░░░` 59.1% |
+| `Obj` | 945 | 1,596 | `█████████░░░░░░` 59.2% |
 | `std::bad_alloc` | 980 | 1,381 | `███████████░░░░` 71.0% |
 | `Wrap` | 862 | 983 | `█████████████░░` 87.7% |
-| `unnamed (FUN_...)` | 461 | 954 | `███████░░░░░░░░` 48.3% |
+| `unnamed (FUN_...)` | 462 | 954 | `███████░░░░░░░░` 48.4% |
 | `Class` | 380 | 646 | `█████████░░░░░░` 58.8% |
 | `Vec` | 419 | 590 | `███████████░░░░` 71.0% |
 | `List` | 372 | 506 | `███████████░░░░` 73.5% |
@@ -59,8 +59,8 @@ Recent pace: **295 functions/hour** (at this pace the remaining 10,877 would tak
 
 | who | claimed batches |
 |---|---|
-| Bryman360 | 20: big_506, big_507, big_508, big_511, big_516, big_517, big_518, big_521, big_526, big_527, big_530, big_533 ... |
-| briank9 | 671: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
+| Bryman360 | 22: big_506, big_507, big_508, big_511, big_516, big_517, big_518, big_521, big_526, big_527, big_530, big_533 ... |
+| briank9 | 673: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
 
 ## Latest matches
 
@@ -71,13 +71,13 @@ Recent pace: **295 functions/hour** (at this pace the remaining 10,877 would tak
 | [005ae070](../matched/005ae070_gaia_Condition_IsNear_ctor_dtor.cpp) | `gaia::Condition_IsNear::ctor_dtor` | 176 |
 | [0059d0b0](../matched/0059d0b0_gaia_AreaOpFile_vf02.cpp) | `gaia::AreaOpFile::vf02` | 176 |
 | [00577ce0](../matched/00577ce0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 176 |
+| [0056cd70](../matched/0056cd70_Tonemap_Init.cpp) | `Tonemap_Init` | 176 |
+| [00b953cf](../matched/00b953cf_Obj_CommitStateOrRelease.cpp) | `Obj_CommitStateOrRelease` | 176 |
+| [00b8d282](../matched/00b8d282_Resource_LoadByExtension.cpp) | `Resource_LoadByExtension` | 176 |
+| [00b78d45](../matched/00b78d45_Obj_ConstructWidgetDefaults.cpp) | `Obj_ConstructWidgetDefaults` | 176 |
+| [00a82560](../matched/00a82560_FUN_00a82560.cpp) | `FUN_00a82560` | 176 |
+| [00a708f0](../matched/00a708f0__anon_26F867D7_RotateNormalHitCollector_vf00.cpp) | `_anon_26F867D7::RotateNormalHitCollector::vf00` | 176 |
+| [008c09a0](../matched/008c09a0_sr_MeleeComboHolder_vf01.cpp) | `sr::MeleeComboHolder::vf01` | 176 |
 | [0062f810](../matched/0062f810_Guid_ParseString.cpp) | `Guid_ParseString` | 172 |
 | [0060bca0](../matched/0060bca0_Vec3_TransformAndNormalize.cpp) | `Vec3_TransformAndNormalize` | 172 |
 | [005b56a0](../matched/005b56a0_gaia_CinemaTrigger_vf38.cpp) | `gaia::CinemaTrigger::vf38` | 172 |
-| [0056cd70](../matched/0056cd70_Tonemap_Init.cpp) | `Tonemap_Init` | 176 |
-| [0063f170](../matched/0063f170_Netlib_Moniker_ctor_dtor.cpp) | `Netlib::Moniker::ctor_dtor` | 175 |
-| [006361a0](../matched/006361a0_Handles_CloseAll.cpp) | `Handles_CloseAll` | 175 |
-| [005ce3d0](../matched/005ce3d0_Query_TryFirstEntry.cpp) | `Query_TryFirstEntry` | 175 |
-| [00563000](../matched/00563000_Render_SubmitWithFpState.cpp) | `Render_SubmitWithFpState` | 175 |
-| [00520b50](../matched/00520b50_Adept_AI_RoomPop_ctor_dtor.cpp) | `Adept::AI_RoomPop::ctor_dtor` | 175 |
-| [004dfc50](../matched/004dfc50_Audio_UnregisterGameObjectLocked.cpp) | `Audio_UnregisterGameObjectLocked` | 175 |

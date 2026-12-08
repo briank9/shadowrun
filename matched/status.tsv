@@ -12839,6 +12839,7 @@ matched/008c05b0_sr_MeleeComboHolder_vf10.cpp	78cdeafab768	008c05b0	sr::MeleeCom
 matched/008c0650_sr_MeleeComboHolder_vf15.cpp	ef1623871477	008c0650	sr::MeleeComboHolder::vf15	100.0	43
 matched/008c06d0_std_bad_alloc_ctor_dtor.cpp	a72bc2798475	008c06d0	std::bad_alloc::ctor_dtor	100.0	253
 matched/008c0970_sr_MeleeComboHolder_vf00.cpp	2e4589c017c6	008c0970	sr::MeleeComboHolder::vf00	100.0	33
+matched/008c09a0_sr_MeleeComboHolder_vf01.cpp	705ecfe58ced	008c09a0	sr::MeleeComboHolder::vf01	100.0	176
 matched/008c0e20_sr_MeleeComboHolder_vf14.cpp	99bfba6d6ccf	008c0e20	sr::MeleeComboHolder::vf14	100.0	160
 matched/008c0ec0_std_bad_alloc_ctor_dtor.cpp	bb2625f2f9ad	008c0ec0	std::bad_alloc::ctor_dtor	100.0	253
 matched/008c1270_Global_ReleaseSingleton.cpp	a7569f7f174e	008c1270	Global_ReleaseSingleton	100.0	29
@@ -14510,6 +14511,7 @@ matched/00a6e3a0_Max_Float.cpp	dc9a39df1a24	00a6e3a0	Max_Float	100.0	39
 matched/00a6e600_hkConvexShape_vf0D.cpp	d66040af1fca	00a6e600	hkConvexShape::vf0D	100.0	8
 matched/00a708b0__anon_26F867D7_NearestHitCollector_vf01.cpp	c8124d8097ce	00a708b0	_anon_26F867D7::NearestHitCollector::vf01	100.0	31
 matched/00a708d0__anon_26F867D7_RotateNormalHitCollector_vf01.cpp	75db0c94c97b	00a708d0	_anon_26F867D7::RotateNormalHitCollector::vf01	100.0	31
+matched/00a708f0__anon_26F867D7_RotateNormalHitCollector_vf00.cpp	538813866fee	00a708f0	_anon_26F867D7::RotateNormalHitCollector::vf00	100.0	176
 matched/00a70de0_Math_AngleToBucket32.cpp	63cd7a7a7f64	00a70de0	Math_AngleToBucket32	100.0	143
 matched/00a71070_Collide_ComputeSixteenBitMask.cpp	7d66c38352ba	00a71070	Collide_ComputeSixteenBitMask	100.0	152
 matched/00a71800_hkConvexPieceShape_vf08.cpp	7ba1d2a133d3	00a71800	hkConvexPieceShape::vf08	100.0	4
@@ -14600,6 +14602,7 @@ matched/00a821a0_hkBoxBoxAgent_vf03.cpp	8930aa8083c1	00a821a0	hkBoxBoxAgent::vf0
 matched/00a824b0_hkBoxBoxAgent_vf02.cpp	96c44ccef3a4	00a824b0	hkBoxBoxAgent::vf02	100.0	31
 matched/00a824d0_Havok_RegisterCallbacks.cpp	7633bb998b30	00a824d0	Havok_RegisterCallbacks	100.0	67
 matched/00a82520_hkBoxBoxAgent_vf00.cpp	1a6dc1c50a0b	00a82520	hkBoxBoxAgent::vf00	100.0	49
+matched/00a82560_FUN_00a82560.cpp	0af1094822b9	00a82560	FUN_00a82560	100.0	176
 matched/00a82610_Obj_IsObbSeparated.cpp	15d7a6f06331	00a82610	Obj_IsObbSeparated	81.1	37
 matched/00a82740_hkPredGskfAgent_vf00.cpp	f5bd98ba85ec	00a82740	hkPredGskfAgent::vf00	100.0	49
 matched/00a84220_hkHeightFieldAgent_vf04.cpp	b7a1d9b98580	00a84220	hkHeightFieldAgent::vf04	100.0	36
@@ -15505,6 +15508,7 @@ matched/00b78acc_Singleton_GetLazyInstance.cpp	bd2b31f286b6	00b78acc	Singleton_G
 matched/00b78c9d_Xui_GetSingletonDefault.cpp	d8fba154bfe2	00b78c9d	Xui_GetSingletonDefault	100.0	45
 matched/00b78cca_Singleton_GetColorDescriptor.cpp	135adbd99476	00b78cca	Singleton_GetColorDescriptor	100.0	63
 matched/00b78d09_Singleton_GetVariantFiveB.cpp	03c863497f12	00b78d09	Singleton_GetVariantFiveB	100.0	60
+matched/00b78d45_Obj_ConstructWidgetDefaults.cpp	4599faed86a3	00b78d45	Obj_ConstructWidgetDefaults	100.0	176
 matched/00b78df5_Class_DestroyReleaseTwoMembers.cpp	fabe64189713	00b78df5	Class_DestroyReleaseTwoMembers	100.0	49
 matched/00b79422_Singleton_GetFloatMinusOne.cpp	8e94e3b2a9fd	00b79422	Singleton_GetFloatMinusOne	100.0	53
 matched/00b798b7_Obj_InitDefaultsMinusOne.cpp	477372c0727d	00b798b7	Obj_InitDefaultsMinusOne	100.0	32
@@ -15984,6 +15988,7 @@ matched/00b8cc40_Obj_GetPairOut.cpp	6aa2fc36900d	00b8cc40	Obj_GetPairOut	100.0	2
 matched/00b8cf7e_Buffer_GetEndPointer.cpp	f35a40807829	00b8cf7e	Buffer_GetEndPointer	100.0	18
 matched/00b8d04e_Accessor_IsNearZero.cpp	220093a6886f	00b8d04e	Accessor_IsNearZero	41.2	43
 matched/00b8d0dd_Rng_SeedFromTickCountOnce.cpp	d61b58d25f49	00b8d0dd	Rng_SeedFromTickCountOnce	100.0	47
+matched/00b8d282_Resource_LoadByExtension.cpp	f5faf68cffe4	00b8d282	Resource_LoadByExtension	100.0	176
 matched/00b8d864_Wrap_UiCallWithBuffer.cpp	c7226de0df32	00b8d864	Wrap_UiCallWithBuffer	100.0	43
 matched/00b8d88f_Deferred_FlushPending.cpp	6d590108ce58	00b8d88f	Deferred_FlushPending	100.0	41
 matched/00b8da11_Wrap_SetFlagOne.cpp	84f41273895d	00b8da11	Wrap_SetFlagOne	100.0	10
@@ -16031,6 +16036,7 @@ matched/00b94bcc_Wrap_RemoveAndNotify.cpp	91eee9076bff	00b94bcc	Wrap_RemoveAndNo
 matched/00b94c37_Table_AppendDword.cpp	c38e92e53272	00b94c37	Table_AppendDword	100.0	73
 matched/00b94c80_Obj_RemoveById.cpp	41d3fa862647	00b94c80	Obj_RemoveById	100.0	33
 matched/00b951dd_Win_HResultFromBool.cpp	6af799e82711	00b951dd	Win_HResultFromBool	100.0	47
+matched/00b953cf_Obj_CommitStateOrRelease.cpp	1c7df29a9452	00b953cf	Obj_CommitStateOrRelease	100.0	176
 matched/00b9547f_ModuleArray_InsertAt.cpp	d51c7c7cd80e	00b9547f	ModuleArray_InsertAt	85.7	133
 matched/00b96062_Wrap_CallWithLocalPair.cpp	94e749b9cd64	00b96062	Wrap_CallWithLocalPair	100.0	50
 matched/00b96848_TextBuf_InsertWide.cpp	80ea87c35c95	00b96848	TextBuf_InsertWide	100.0	155
