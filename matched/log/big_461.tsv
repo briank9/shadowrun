@@ -1,0 +1,3 @@
+005ab770	58.8	296	28	default (/fp:fast worse)	all but 8 bytes match: commutative b+a / b*a computed into the other xmm register; tried operand order, temps, helpers, decl order, arrays, goto form
+005ca2d0	100.0	23	1	default	average of vcall 0x164 over CacheIter (align(8) iterator, 004ec440 helpers)
+005efb10	6.6	1343	31	/O2 /Gy /EHsc /arch:SSE2 /MD (no-SSE2 same)	for(it) out.push_back(Ref(*it)) with forceinline stock push_back; only diff = and esp,-8 aligned frame (8-byte Ref) that the original lacks; ltcg.py hung

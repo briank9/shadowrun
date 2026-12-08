@@ -2906,6 +2906,7 @@ matched/004c9320_Stub_ReturnVoid2.cpp	e0c9904b0b42	004c9320	Stub_ReturnVoid2	100
 matched/004c9330_Stub_Empty.cpp	0d287acf2812	004c9330	Stub_Empty	100.0	1
 matched/004c9390_Str_AssignWide.cpp	17e2118ca64e	004c9390	Str_AssignWide	100.0	147
 matched/004c9430_String_AssignCopy.cpp	79033aabf272	004c9430	String_AssignCopy	100.0	142
+matched/004c9810_WString_AssignLimited.cpp	0da9f6703018	004c9810	WString_AssignLimited	100.0	167
 matched/004c98c0_String_AssignBounded.cpp	0525726d7492	004c98c0	String_AssignBounded	100.0	161
 matched/004c9b30_std_bad_alloc_ctor_dtor.cpp	43a177b4d0f9	004c9b30	std::bad_alloc::ctor_dtor	100.0	156
 matched/004c9dc0_Pool_PopFreeNode_004c9dc0.cpp	621583d25dcf	004c9dc0	Pool_PopFreeNode_004c9dc0	88.9	18
@@ -3452,6 +3453,7 @@ matched/004ec760_Cache_FindByKeyPair.cpp	ea09e5a2f4cc	004ec760	Cache_FindByKeyPa
 matched/004ec7f0_List_PruneStaleEntries.cpp	4aed10083ef8	004ec7f0	List_PruneStaleEntries	100.0	154
 matched/004ec890_Init_AllocBufferZeroCount.cpp	f343ad1697dd	004ec890	Init_AllocBufferZeroCount	100.0	22
 matched/004ec8b0_Dtor_DestroyAndFreeChild.cpp	ab846e78e15e	004ec8b0	Dtor_DestroyAndFreeChild	100.0	32
+matched/004ec8d0_Handles_PruneStale.cpp	57ecc377892a	004ec8d0	Handles_PruneStale	100.0	174
 matched/004ec980_Handles_CountValid.cpp	2266d4c2f0c6	004ec980	Handles_CountValid	100.0	163
 matched/004ecb40_IdList_AdvanceValid.cpp	4bc73f441ff7	004ecb40	IdList_AdvanceValid	100.0	141
 matched/004ecc10_List_PruneInactiveEntries.cpp	53cab0fd547c	004ecc10	List_PruneInactiveEntries	100.0	164
@@ -5328,6 +5330,7 @@ matched/0059b1f0_gaia_Encounter_vf31.cpp	61a7e2571b31	0059b1f0	gaia::Encounter::
 matched/0059b220_gaia_Encounter_vf32.cpp	748f8cc611a4	0059b220	gaia::Encounter::vf32	100.0	24
 matched/0059b240_gaia_Encounter_vf33.cpp	74d73a9bbf52	0059b240	gaia::Encounter::vf33	100.0	21
 matched/0059b400_AIMap_PositionInfo_Destroy.cpp	5d2a8cbcf161	0059b400	AIMap_PositionInfo_Destroy	100.0	33
+matched/0059bc90_List_FindByUShortKey.cpp	7a74a0a3e2b7	0059bc90	List_FindByUShortKey	100.0	167
 matched/0059c220_AIMap_DestroyPositionRange.cpp	5569a871a605	0059c220	AIMap_DestroyPositionRange	100.0	35
 matched/0059c350_gaia_Encounter_vf7E.cpp	b931a6b0c8a4	0059c350	gaia::Encounter::vf7E	100.0	3
 matched/0059c360_gaia_Encounter_vf7F.cpp	16497344cc95	0059c360	gaia::Encounter::vf7F	100.0	3
@@ -5572,6 +5575,7 @@ matched/005ab4c0_gaia_Action_Counter_ctor_dtor.cpp	bce4205839de	005ab4c0	gaia::A
 matched/005ab550_gaia_Action_Counter_vf3A.cpp	7c47c6fd99bd	005ab550	gaia::Action_Counter::vf3A	100.0	5
 matched/005ab560_gaia_Action_Counter_vf3B.cpp	d78613ae9356	005ab560	gaia::Action_Counter::vf3B	100.0	3
 matched/005ab670_gaia_Action_Counter_vf00.cpp	986f869a79f9	005ab670	gaia::Action_Counter::vf00	100.0	33
+matched/005ab770_gaia_Action_Counter_vf32.cpp	ca580ddddc6f	005ab770	gaia::Action_Counter::vf32	58.8	320
 matched/005ab8c0_std_bad_alloc_ctor_dtor.cpp	fffd79e2fc62	005ab8c0	std::bad_alloc::ctor_dtor	100.0	244
 matched/005ab9c0_Global_ReleaseHandleB.cpp	bf93ebef569d	005ab9c0	Global_ReleaseHandleB	100.0	29
 matched/005aba00_gaia_Action_Trigger_vf3B.cpp	31fb8c18b070	005aba00	gaia::Action_Trigger::vf3B	100.0	3
@@ -5990,6 +5994,7 @@ matched/005c8dd0_Buf_ReleaseAndClear4.cpp	a58db91714a2	005c8dd0	Buf_ReleaseAndCl
 matched/005c8e00_Buf_ClearAndFree.cpp	c06d44b27444	005c8e00	Buf_ClearAndFree	100.0	46
 matched/005c9a40_gaia_Encounter_vf10.cpp	18148781140c	005c9a40	gaia::Encounter::vf10	100.0	148
 matched/005c9ae0_gaia_Encounter_vf51.cpp	da33d428be1e	005c9ae0	gaia::Encounter::vf51	100.0	140
+matched/005ca2d0_gaia_Encounter_vf62.cpp	cedc5c9f40bd	005ca2d0	gaia::Encounter::vf62	100.0	167
 matched/005ca3a0_w_memmove_s.cpp	e645591e829c	005ca3a0	w_memmove_s	100.0	56
 matched/005ca3f0_w_memmove_s.cpp	e1b095dd52b2	005ca3f0	w_memmove_s	100.0	56
 matched/005ca4b0_w_memmove_s.cpp	f41a10caace0	005ca4b0	w_memmove_s	100.0	49
@@ -6230,6 +6235,7 @@ matched/005ec780_Wrap_ForwardThreeArgs_005ec780.cpp	94e36fc8882f	005ec780	Wrap_F
 matched/005ec7b0_Serialize_ReadFourIntsVec.cpp	c5e8d7540716	005ec7b0	Serialize_ReadFourIntsVec	100.0	166
 matched/005ee140_Vector_InsertIterAt8.cpp	9141010b255c	005ee140	Vector_InsertIterAt8	100.0	68
 matched/005efaa0_Vector_PushBack8.cpp	99aed6b7f85b	005efaa0	Vector_PushBack8	100.0	110
+matched/005efb10_Queue_FlushPendingItems.cpp	09dfd0183433	005efb10	Queue_FlushPendingItems	6.6	167
 matched/005efc30_Global_CopyDwordPair.cpp	27bd12a4c51a	005efc30	Global_CopyDwordPair	100.0	31
 matched/005efd00_Angle_FromEnumRadians.cpp	c40c39387ec9	005efd00	Angle_FromEnumRadians	100.0	168
 matched/005efe90_Wrap_InitVec2ZeroOne.cpp	8c52dfb04048	005efe90	Wrap_InitVec2ZeroOne	100.0	43
