@@ -1,0 +1,3 @@
+008c8fd0	100.0	42	1	-	sister of 0089f050
+0098acc0	100.0	37	1	-	VS2005 comsupp source, <ole2.h>
+00a9bd70	100.0	144	2	-	static register-ABI callees (a999b0 eax, a99bf0 esi/edi, a99e40 esi) in file; hkVariant non-POD (hidden-ptr return)

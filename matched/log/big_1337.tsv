@@ -1,0 +1,3 @@
+00478bf0	100.0	0	0	-	already MATCH in repo
+005ba2a0	100.0	0	0	-	already MATCH in repo
+006b7210	100.0	60	2	-	thiscall Init returning this; two inline static zero Vec3s + memberwise operator=; memset call not inlined

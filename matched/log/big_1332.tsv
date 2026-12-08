@@ -1,0 +1,3 @@
+005a35e0	100.0	0	7	-	CacheIter nested walk; no align(8) locals (and esp,-8 still appears)
+00672210	100.0	0	3	-	volatile state global; rect center via POINT local fields
+00697be0	100.0	0	5	-	game Array<T>::PushBack (Resize keep=n); elem op= uses RecB::operator=(*b) on null-checked base ptr
