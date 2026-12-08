@@ -4180,6 +4180,7 @@ matched/0050ed90_Adept_Player_vf2A.cpp	4b7f36322a68	0050ed90	Adept::Player::vf2A
 matched/0050eda0_Adept_Player_vf21.cpp	898e6e527453	0050eda0	Adept::Player::vf21	100.0	33
 matched/0050edd0_Obj_CopyInitFields.cpp	fa67986f5325	0050edd0	Obj_CopyInitFields	100.0	52
 matched/0050ee10_Class_ReleaseHandleArray.cpp	0b9a626bbb8e	0050ee10	Class_ReleaseHandleArray	100.0	146
+matched/0050eeb0_Adept_Player_vf22.cpp	63f8b8253a84	0050eeb0	Adept::Player::vf22	100.0	242
 matched/0050f070_Netlib_UserIdentifier_ctor_dtor.cpp	a711d3f38d8a	0050f070	Netlib::UserIdentifier::ctor_dtor	93.5	232
 matched/0050f160_Adept_Player_vf00.cpp	116067cb14bd	0050f160	Adept::Player::vf00	100.0	33
 matched/0050f410_Vector4_PushBack.cpp	d69a5f947170	0050f410	Vector4_PushBack	100.0	215
@@ -7947,6 +7948,7 @@ matched/00659560_Network_LogStopReplicationAck.cpp	2ab890df3ed4	00659560	Network
 matched/00659a20_Obj_SetMaskAndPopCount.cpp	5a371fe8f09b	00659a20	Obj_SetMaskAndPopCount	100.0	34
 matched/00659c90_Table_Init8Links.cpp	4c373542aa39	00659c90	Table_Init8Links	100.0	159
 matched/00659d30_Netlib_DyconetClient_vf00.cpp	e3aadb19ec71	00659d30	Netlib::DyconetClient::vf00	33.3	57
+matched/00659fa0_Replication_OnStartResponse.cpp	4e07fe51a7ff	00659fa0	Replication_OnStartResponse	100.0	240
 matched/0065a360_List_FindMatchingPeer.cpp	2a4e9840c844	0065a360	List_FindMatchingPeer	100.0	142
 matched/0065a4e0_Netlib_CreateNetworkAddress.cpp	047ff5dcaa71	0065a4e0	Netlib_CreateNetworkAddress	88.0	125
 matched/0065a560_NetAddr_CtorDtor.cpp	513afa13e8b5	0065a560	NetAddr_CtorDtor	100.0	103
@@ -8644,6 +8646,7 @@ matched/0068da70_Netlib_DispatchMessageByType.cpp	67e9d7c5dedd	0068da70	Netlib_D
 matched/0068dac0_Wrap_VCall10_NoArgs_0068dac0.cpp	bbb098df36a1	0068dac0	Wrap_VCall10_NoArgs_0068dac0	100.0	25
 matched/0068db00_Ctor_ResetNetState.cpp	59e48a49e0b3	0068db00	Ctor_ResetNetState	100.0	182
 matched/0068dbc0_ReleaseGlobalObjs0193f75x.cpp	7dee29f6e685	0068dbc0	ReleaseGlobalObjs0193f75x	100.0	199
+matched/0068dc90_Netlib_Moniker_ctor_dtor.cpp	6d6774adfd1f	0068dc90	Netlib::Moniker::ctor_dtor	100.0	240
 matched/0068dd80_PCNetwork_PartyConnection_vf0D.cpp	333e8b6ef8fd	0068dd80	PCNetwork::PartyConnection::vf0D	100.0	162
 matched/0068e600_Obj_InitChildAtOffset0xD4.cpp	f6fa0e8c9524	0068e600	Obj_InitChildAtOffset0xD4	100.0	35
 matched/0068e640_Netlib_AbstractMessageClass_ctor_dtor.cpp	526df1c51791	0068e640	Netlib::AbstractMessageClass::ctor_dtor	100.0	131
@@ -11811,6 +11814,7 @@ matched/00801c40_std_bad_alloc_ctor_dtor.cpp	6fa674681198	00801c40	std::bad_allo
 matched/00802400_Global_ReleaseSlot956c.cpp	9838bde88b5b	00802400	Global_ReleaseSlot956c	100.0	29
 matched/00802480_sr_State_Aim_vf37.cpp	0be9e0b174c8	00802480	sr::State_Aim::vf37	100.0	12
 matched/00802490_sr_State_Aim_vf41.cpp	6e491682cb9b	00802490	sr::State_Aim::vf41	100.0	3
+matched/008024e0_sr_State_Aim_ctor_dtor.cpp	96e2ff500e17	008024e0	sr::State_Aim::ctor_dtor	100.0	241
 matched/008025e0_sr_State_Aim_vf00.cpp	2e20f8f2e8d7	008025e0	sr::State_Aim::vf00	100.0	33
 matched/00802610_sr_State_Aim_vf02.cpp	ab4c2c8c65b1	00802610	sr::State_Aim::vf02	100.0	48
 matched/00802640_Obj_GetYawPitchAt78.cpp	1a7f5085fd3e	00802640	Obj_GetYawPitchAt78	100.0	57
@@ -12978,6 +12982,7 @@ matched/0085a3e0_Vector12_InsertRange.cpp	e7264de1f1b3	0085a3e0	Vector12_InsertR
 matched/0085a6a0_Vector_InsertStride12.cpp	96985fb33e65	0085a6a0	Vector_InsertStride12	100.0	689
 matched/0085a960_sr_interestingAreaOfOp_ctor_dtor.cpp	1b14192ba58a	0085a960	sr::interestingAreaOfOp::ctor_dtor	100.0	216
 matched/0085aa40_sr_interestingAreaOfOp_vf08.cpp	af7745cc7c31	0085aa40	sr::interestingAreaOfOp::vf08	100.0	4
+matched/0085aa50_sr_interestingAreaOfOp_ctor_dtor.cpp	af000c9da761	0085aa50	sr::interestingAreaOfOp::ctor_dtor	100.0	241
 matched/0085ab50_List_RebuildFromSlots.cpp	2e5fc93955d4	0085ab50	List_RebuildFromSlots	100.0	213
 matched/0085ada0_sr_interestingAreaOfOp_vf00.cpp	4acd423f6a44	0085ada0	sr::interestingAreaOfOp::vf00	100.0	33
 matched/0085ae30_std_bad_alloc_ctor_dtor.cpp	dfae35df3354	0085ae30	std::bad_alloc::ctor_dtor	100.0	252
@@ -14033,6 +14038,7 @@ matched/008b2370_RBTree_EraseRange.cpp	56e2a9756775	008b2370	RBTree_EraseRange	1
 matched/008b2710_List_InitSentinelC.cpp	ee45c5ead348	008b2710	List_InitSentinelC	100.0	43
 matched/008b2740_List_InitSentinel15c.cpp	a91fb0eee7b8	008b2740	List_InitSentinel15c	100.0	47
 matched/008b2770_List_DestroyHead.cpp	493bce7ad538	008b2770	List_DestroyHead	100.0	50
+matched/008b27b0_sr_srCinema_ctor_dtor.cpp	689e11d4071e	008b27b0	sr::srCinema::ctor_dtor	100.0	241
 matched/008b2b30_sr_srCinema_vf00.cpp	a42c60fd5049	008b2b30	sr::srCinema::vf00	100.0	33
 matched/008b2b60_std_bad_alloc_ctor_dtor.cpp	22cec138ed2c	008b2b60	std::bad_alloc::ctor_dtor	100.0	253
 matched/008b2c60_Global_ReleaseSingletonH.cpp	f09782ba6e59	008b2c60	Global_ReleaseSingletonH	100.0	29
@@ -14735,6 +14741,7 @@ matched/009028e0_Wrap_SetUnitValue.cpp	f797f690b652	009028e0	Wrap_SetUnitValue	1
 matched/00902940_Obj_SetTimestampNow.cpp	a9cd1b794bbb	00902940	Obj_SetTimestampNow	100.0	15
 matched/00902950_Class_InitTimestamp.cpp	c0837c8b2fce	00902950	Class_InitTimestamp	100.0	15
 matched/00902db0_sr_HUDGameType_vf15.cpp	dc502ad43af8	00902db0	sr::HUDGameType::vf15	100.0	6
+matched/00903b80_sr_HUDGameType_ctor_dtor.cpp	3c0ff0457022	00903b80	sr::HUDGameType::ctor_dtor	100.0	241
 matched/00903c80_Obj_ResolveDisplayName.cpp	781ed36e183e	00903c80	Obj_ResolveDisplayName	25.6	1239
 matched/009046b0_std_bad_alloc_ctor_dtor.cpp	19754ff7071c	009046b0	std::bad_alloc::ctor_dtor	100.0	253
 matched/009047b0_sr_HUDGameType_vf00.cpp	98aa2b03dd0d	009047b0	sr::HUDGameType::vf00	100.0	33
@@ -15844,6 +15851,8 @@ matched/00a443a0_Havok_hk_00a443a0.cpp	806d58e6d553	00a443a0	Havok::hk_00a443a0	
 matched/00a443a0_Havok_hk_00a443a0.cpp	806d58e6d553	00a443a0	Havok::hk_00a443a0	100.0	13
 matched/00a44e50_FUN_00a44e50.cpp	4d2854c0b413	00a44e50	FUN_00a44e50	100.0	148
 matched/00a44ef0_FUN_00a44ef0.cpp	9521435f3c9e	00a44ef0	FUN_00a44ef0	84.5	206
+matched/00a47410_Vec3_CompareWithinEpsilon.cpp	83b3b9e4cb6c	00a47410	Vec3_CompareWithinEpsilon	100.0	241
+matched/00a47510_Vec3_ComparePerAxisEpsilon.cpp	e51da240c4ef	00a47510	Vec3_ComparePerAxisEpsilon	100.0	241
 matched/00a47610_Vec3_MaxAbsAxisIndex.cpp	cec0075cab5f	00a47610	Vec3_MaxAbsAxisIndex	100.0	130
 matched/00a47960_Class_FreeFourTlsBuffers.cpp	75fe4bba2406	00a47960	Class_FreeFourTlsBuffers	100.0	187
 matched/00a49510_Vector16bit_PushBack.cpp	5873c118ee04	00a49510	Vector16bit_PushBack	100.0	51

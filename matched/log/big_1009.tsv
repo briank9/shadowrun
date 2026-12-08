@@ -1,0 +1,3 @@
+00903b80	100.0	120	1	default	HUDGameType dtor: 3 RefStr + StrBuf[4] (out-of-line elem dtor)
+00a47410	100.0	240	2	/O2 /Gy /EHsc	hkVector4::equals3 (x87, forceinline compareLessThanEqual4, int return)
+00a47510	100.0	60	1	/O2 /Gy /EHsc	hkVector4::equals4 twin of 00a47410
