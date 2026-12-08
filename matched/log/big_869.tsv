@@ -1,0 +1,3 @@
+005c9530	100.0	60	2	-	inline Lookup(const unsigned&) helper fixed g_map load order
+005cc9f0	70.0	600	16	-	float-constant store scheduling differs (orig 2-reg rotation); tried orders, member structs, extern consts, /fp:fast
+005f6900	100.0	180	5	-	float dx/dy/dz locals (not Vec3 operator-) give per-component cvtpd2ps order

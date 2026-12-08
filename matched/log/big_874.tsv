@@ -1,0 +1,3 @@
+00945f20	100.0	42	2	-	ctor Hdr{2,0} + Array<int>::Resize(300); arg stores in reversed order
+00aa5950	100.0	32	1	-	hkpWorld::addEntity (old Havok, 1 arg) written from stock logic
+00ac84d0	100.0	64	3	-	real size 231 (TSV 220); hkAlgorithm::quickSortRecursive<void*, hkBool(*)(T,T)>, align(16) volatile pivot
