@@ -1,0 +1,3 @@
+00548330	100.0	0	3	-	Vec4 inline member Mul/Set (ref aliasing keeps store order)
+005a2460	100.0	0	6	-	real size 248 (TSV 218); switch with case 0 explicit, && returns
+005fd240	100.0	0	4	-	Vec3 local copy, two index locals (declared reverse), callee this in local, if-return bool

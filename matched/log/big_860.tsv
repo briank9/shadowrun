@@ -1,0 +1,3 @@
+00780520	100.0	300	4	-	real size 227 (TSV 218); Key by-value w/ user copy ctor, local copy before compare
+0081de90	100.0	150	2	-	handle Resolve (mid order) + fabs(float) compares; 12-byte YawPitch local
+00844260	22.0	600	5	-	logic+switch identical; original reuses ebp as a register in the and-esp,-8 frame (this in ebp), ours spills this; likely LTCG-only (22 exe fns with this prologue, none matched)
