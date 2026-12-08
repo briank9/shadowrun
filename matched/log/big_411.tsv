@@ -1,0 +1,3 @@
+00414590	100.0	25	1	default	NetLock guard + table lookup(&h) + global stores in asm order
+0041b540	100.0	32	1	/O2 /Gy /EHsc /arch:SSE2 /MD	XUI CreateInstance: new XObj (0x10, out-of-line base ctor, inline derived ctor sets vptr)
+00427f90	100.0	0	0	-	already matched (STATUS: MATCH), skipped

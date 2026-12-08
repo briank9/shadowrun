@@ -371,6 +371,8 @@ matched/00414120_CSRScoreBoardList_Destroy.cpp	d103db0657f8	00414120	CSRScoreBoa
 matched/00414150_CSRScoreBoardList_ScalarDtor.cpp	76204a63a892	00414150	CSRScoreBoardList_ScalarDtor	100.0	33
 matched/00414180_CSRSmartlinkHUD_Create.cpp	d5aef99af4e9	00414180	CSRSmartlinkHUD_Create	100.0	140
 matched/004142d0_GetShellTestState.cpp	e5deb51779cf	004142d0	GetShellTestState	12.6	126
+matched/00414350_Audio_RenderFrameCheck.cpp	0b0f3241c8ca	00414350	Audio_RenderFrameCheck	100.0	193
+matched/00414590_Sound_ResetListenerState.cpp	6dbce5ca4a20	00414590	Sound_ResetListenerState	100.0	162
 matched/00414aa0_Class_FreeMember4AndExit.cpp	579e9ca64eee	00414aa0	Class_FreeMember4AndExit	100.0	32
 matched/00414eb0_List_MoveNodeToFront.cpp	8e0b60cba4a5	00414eb0	List_MoveNodeToFront	100.0	78
 matched/00414f70_RbTree_DestroySubtree.cpp	9dea70f7b9cd	00414f70	RbTree_DestroySubtree	100.0	57
@@ -481,6 +483,7 @@ matched/0041b370_XuiList_RegisterClass.cpp	312c264ac24e	0041b370	XuiList_Registe
 matched/0041b3e0_CPreLobby_CreateInstance.cpp	ee82e11f3b6b	0041b3e0	CPreLobby_CreateInstance	100.0	66
 matched/0041b430_UserIdentifier_Create.cpp	233be4dd94b4	0041b430	UserIdentifier_Create	100.0	66
 matched/0041b500_CreateCBotTraining.cpp	0661849b2937	0041b500	CreateCBotTraining	100.0	63
+matched/0041b540_std_bad_alloc_ctor_dtor.cpp	c0b3d72bffbc	0041b540	std::bad_alloc::ctor_dtor	100.0	162
 matched/0041c130_Owner_PruneUnusedEntries.cpp	4b17b2afaeac	0041c130	Owner_PruneUnusedEntries	100.0	139
 matched/0041c380_VecPtr_ClearAndFree.cpp	1b8ee7cf25c1	0041c380	VecPtr_ClearAndFree	100.0	112
 matched/0041c3f0_Buf_FreeAndClear.cpp	8f92cc9f4695	0041c3f0	Buf_FreeAndClear	100.0	46
@@ -16298,6 +16301,7 @@ matched/00bb4391_Vec4_ClampMinMax.cpp	ce448d7a5fbb	00bb4391	Vec4_ClampMinMax	100
 matched/00bb441d_Vec4_Negate.cpp	a6f7c6e4dfe6	00bb441d	Vec4_Negate	100.0	41
 matched/00bb4446_Vec4_Subtract.cpp	701e09fea087	00bb4446	Vec4_Subtract	100.0	45
 matched/00bb4473_Vec4_MulComponents.cpp	8a71efaeb448	00bb4473	Vec4_MulComponents	82.2	45
+matched/00bb44d9_Math_SanitizeFloats4.cpp	94273faa2ef4	00bb44d9	Math_SanitizeFloats4	100.0	161
 matched/00bb457a_Math_ReciprocalVec4.cpp	b224d2758ed0	00bb457a	Math_ReciprocalVec4	100.0	155
 matched/00bb4615_Vec4_RecipSqrtSafe.cpp	ce1fb5a07111	00bb4615	Vec4_RecipSqrtSafe	100.0	148
 matched/00bb47ee_Geom_BoxOverlapCheck.cpp	8abb7fd7be35	00bb47ee	Geom_BoxOverlapCheck	100.0	133
@@ -16541,6 +16545,7 @@ matched/00bcecb0_DirectX_JoystickSwitchBinding_vf04.cpp	4afd8f81aafc	00bcecb0	Di
 matched/00bcee70_DirectX_MouseAxisBinding_vf02.cpp	9461fc756685	00bcee70	DirectX::MouseAxisBinding::vf02	100.0	37
 matched/00bceea0_MouseAxisBinding_vf01.cpp	b9b935a0195e	00bceea0	DirectX::MouseAxisBinding::vf01	100.0	39
 matched/00bcf000_DirectX_DeviceValueBinding_vf00.cpp	c3c042e4277e	00bcf000	DirectX::DeviceValueBinding::vf00	100.0	74
+matched/00bcf050_DirectX_DeviceSwitchBinding_ctor_dtor.cpp	d35b673553e6	00bcf050	DirectX::DeviceSwitchBinding::ctor_dtor	100.0	161
 matched/00bcf2a0_DirectX_DeviceBinding_ctor_dtor.cpp	8e02d89c6b6b	00bcf2a0	DirectX::DeviceBinding::ctor_dtor	100.0	50
 matched/00bcf2e0_DirectX_MouseAxisBinding_vf00.cpp	e5e12e78ceb2	00bcf2e0	DirectX::MouseAxisBinding::vf00	100.0	74
 matched/00bcf380_DirectX_DeviceAxisBinding_vf00.cpp	625007bab18b	00bcf380	DirectX::DeviceAxisBinding::vf00	100.0	74

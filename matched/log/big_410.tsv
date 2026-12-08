@@ -1,0 +1,3 @@
+00bb44d9	100.0	38	2	/O1 /Oy- /Gy	XMVectorReciprocal written directly (twin of 00bb457a)
+00bcf050	100.0	68	3	default	fields in non-inline-vptr intermediate base ctor -> stored before vptr
+00414350	100.0	52	3	default	NetLock guard; if(s<22) switch{false cases: break; default: return true}
