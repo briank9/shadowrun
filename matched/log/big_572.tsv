@@ -1,0 +1,3 @@
+0043b170	100.0	0	0	/MD	already matched
+00483480	100.0	0	0	/MD	already matched
+00490230	100.0	43	2	/O2 /Gy /EHsc /arch:SSE2 /MD	grow buffer, throw bad_alloc; single return (if/else-if) makes edi pushed in prologue

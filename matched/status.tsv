@@ -434,6 +434,7 @@ matched/00417d60_CAlertBase_vf16.cpp	7112a79d894b	00417d60	CAlertBase::vf16	100.
 matched/00417d70_ObjRef_ReleaseBuffer.cpp	66d95e467f16	00417d70	ObjRef_ReleaseBuffer	100.0	44
 matched/00417de0_CToast_vf01.cpp	54bd7db59229	00417de0	CToast::vf01	100.0	455
 matched/004180d0_FinalLoading_vf01.cpp	0d37df4ca449	004180d0	FinalLoading::vf01	100.0	455
+matched/004182a0_std_bad_alloc_ctor_dtor.cpp	6baefbd7f357	004182a0	std::bad_alloc::ctor_dtor	100.0	180
 matched/00418360_ReleaseSharedString_OffA4.cpp	10e06d789260	00418360	ReleaseSharedString_OffA4	100.0	50
 matched/004185b0_XUI_ScoreBoardList_Delete.cpp	29bc5e8f6801	004185b0	XUI_ScoreBoardList_Delete	100.0	34
 matched/004185e0_CSRScoreBoardList_ScalarDelete.cpp	4d0efe6b10c3	004185e0	CSRScoreBoardList_ScalarDelete	100.0	34
@@ -2287,6 +2288,7 @@ matched/0048fb30_Netlib_DyconetConnectionIndex_vf00.cpp	eabcd1d930d7	0048fb30	Ne
 matched/0048fb60_Setter_CopyField44.cpp	88576dec6927	0048fb60	Setter_CopyField44	100.0	39
 matched/0048fbc0_IO_Stream_vf06.cpp	b6e644ca008e	0048fbc0	IO::Stream::vf06	100.0	49
 matched/00490210_IO_DynamicStream_ctor_dtor.cpp	8497268413bc	00490210	IO::DynamicStream::ctor_dtor	100.0	32
+matched/00490230_IO_DynamicStream_vf04.cpp	9e74d8917a49	00490230	IO::DynamicStream::vf04	100.0	180
 matched/004905e0_Generic_TriggeredThread_ctor_dtor.cpp	3d191a117c6e	004905e0	Generic::TriggeredThread::ctor_dtor	100.0	27
 matched/004907b0_w_CloseHandle.cpp	ebf9b512cd9a	004907b0	w_CloseHandle	100.0	22
 matched/00490900_w_vsprintf_s.cpp	e34dadefebe1	00490900	w_vsprintf_s	100.0	30
@@ -16697,6 +16699,7 @@ matched/00bb65c5_Obj_FreeTwoBuffers_00bb65c5.cpp	8802acaef24f	00bb65c5	Obj_FreeT
 matched/00bb65e8_Obj_ClearFlagsAndCounter.cpp	9a79e45a71f0	00bb65e8	Obj_ClearFlagsAndCounter	100.0	18
 matched/00bb663e_FUN_00bb663e.cpp	0efe7d96ff03	00bb663e	FUN_00bb663e	100.0	13
 matched/00bb664b_Bitstream_SetLastByteFlag.cpp	1d4514e31299	00bb664b	Bitstream_SetLastByteFlag	100.0	32
+matched/00bb68c4_Bezier_IsFlatEnough.cpp	f420bf51dbd8	00bb68c4	Bezier_IsFlatEnough	100.0	179
 matched/00bb6abf_Buf_AppendRunLengthOne.cpp	9727e24bb5c3	00bb6abf	Buf_AppendRunLengthOne	100.0	26
 matched/00bb6ad9_Buf_AppendRunLengthThree.cpp	ed2d18415013	00bb6ad9	Buf_AppendRunLengthThree	100.0	26
 matched/00bb6c85_Mat_CopyFromRecordFixed.cpp	2a3d166d826e	00bb6c85	Mat_CopyFromRecordFixed	100.0	32
