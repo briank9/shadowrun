@@ -1,0 +1,3 @@
+0084b280	100.0	22	2	/O2 /Gy /EHsc /arch:SSE2 /MD	edited earlier partial; push_back of a per-iteration copy local (real size 166, TSV 160)
+00862d30	100.0	35	3	default	inline Diff(a,b)=~a&b|~b&a; arg order picks load order (later arg loaded first)
+008c0e20	100.0	18	1	default	Resolve template + switch(mode) case1/3,case2 + child loop

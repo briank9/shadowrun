@@ -9763,6 +9763,7 @@ matched/007adf40_Obj_ClearOwnerRef.cpp	035dc2158d6f	007adf40	Obj_ClearOwnerRef	1
 matched/007ae1a0_sr__Biped__vf29.cpp	d566f5e54120	007ae1a0	sr::Biped::vf29	100.0	97
 matched/007ae310_sr__Biped__vf3F.cpp	6c83ff63cd8b	007ae310	sr::Biped::vf3F	100.0	86
 matched/007ae3d0_sr_Biped_vf77.cpp	89f41831535f	007ae3d0	sr::Biped::vf77	100.0	138
+matched/007ae640_sr_Biped_vf6E.cpp	8992e5535b73	007ae640	sr::Biped::vf6E	100.0	160
 matched/007aebf0_sr__Biped__vf4B.cpp	4ae49aaebc5a	007aebf0	sr::Biped::vf4B	100.0	83
 matched/007af510_sr__Biped__vfBE.cpp	e1c8020cb61f	007af510	sr::Biped::vfBE	100.0	83
 matched/007af7c0_Handle_CheckStateThenCallVirtual50.cpp	77eab7fb98d5	007af7c0	Handle_CheckStateThenCallVirtual50	100.0	118
@@ -10586,6 +10587,7 @@ matched/008144f0_Handle_ResolveIndexed.cpp	65140ca7d47f	008144f0	Handle_ResolveI
 matched/00814900_Cmp_HandleFieldsMatch.cpp	b1aceb8d0cf2	00814900	Cmp_HandleFieldsMatch	100.0	112
 matched/008149e0_std_bad_alloc_ctor_dtor.cpp	c30e9116629f	008149e0	std::bad_alloc::ctor_dtor	100.0	251
 matched/00814cc0_List_PushBackNode.cpp	9359f2ea45c2	00814cc0	List_PushBackNode	100.0	79
+matched/00814f90_sr_Bot_Weapon_vf18.cpp	064b5c68c43a	00814f90	sr::Bot_Weapon::vf18	100.0	160
 matched/00815030_Global_ReleasePtr_019595c4.cpp	f03c1b8e4f9d	00815030	Global_ReleasePtr_019595c4	100.0	29
 matched/008150a0_sr_Bot_Team_vf36.cpp	14cb352270a0	008150a0	sr::Bot_Team::vf36	100.0	36
 matched/008150d0_sr_Bot_Team_vf17.cpp	57a8ed59acb1	008150d0	sr::Bot_Team::vf17	100.0	3
@@ -11019,6 +11021,7 @@ matched/00835c30_std_bad_alloc_ctor_dtor.cpp	096b14742bd1	00835c30	std::bad_allo
 matched/00835f70_Global_ReleaseObjectK.cpp	529652762bf2	00835f70	Global_ReleaseObjectK	100.0	29
 matched/00836010_sr_State_Guard_vf41.cpp	fab8dff6ae68	00836010	sr::State_Guard::vf41	100.0	3
 matched/00836180_sr_State_Guard_vf00.cpp	aba0fbe96ea2	00836180	sr::State_Guard::vf00	100.0	33
+matched/008361e0_sr_State_Guard_vf01.cpp	a25d3bcb4f48	008361e0	sr::State_Guard::vf01	100.0	160
 matched/00836410_sr__State_Guard__vf17.cpp	b541e6d9d76f	00836410	sr::State_Guard::vf17	100.0	98
 matched/00836530_std_bad_alloc_ctor_dtor.cpp	b935304e51d6	00836530	std::bad_alloc::ctor_dtor	100.0	250
 matched/00836c00_Global_ReleaseSlot9c4.cpp	f6fe71833be2	00836c00	Global_ReleaseSlot9c4	100.0	29
@@ -11242,6 +11245,7 @@ matched/0084a920_Array48_GetElementAt.cpp	e0ad73a97522	0084a920	Array48_GetEleme
 matched/0084a960_Vec_EmplaceAtIndex_0084a960.cpp	32494c3a6207	0084a960	Vec_EmplaceAtIndex_0084a960	100.0	68
 matched/0084b1f0_Wrap_CopyRecords24.cpp	394420a3f696	0084b1f0	Wrap_CopyRecords24	100.0	41
 matched/0084b250_sr_srSquad_vf00.cpp	82842bf90e54	0084b250	sr::srSquad::vf00	100.0	33
+matched/0084b280_Scene_CollectActiveEntries.cpp	582c4d74aaac	0084b280	Scene_CollectActiveEntries	100.0	166
 matched/0084ba10_std_bad_alloc_ctor_dtor.cpp	6c862d70b8ea	0084ba10	std::bad_alloc::ctor_dtor	100.0	247
 matched/0084bb10_Vector48_InsertIterAt.cpp	274a5ba1c138	0084bb10	Vector48_InsertIterAt	100.0	101
 matched/0084bb80_Vector48_PushBack.cpp	a4ccf87a2ca2	0084bb80	Vector48_PushBack	100.0	142
@@ -11533,6 +11537,7 @@ matched/00862930_Generic_ObfuscatedTypeOf_unsigned_int__vf00.cpp	52c0b76114e8	00
 matched/00862980_Ammo_ctor_dtor.cpp	162003991e85	00862980	sr::Ammo::ctor_dtor	100.0	107
 matched/00862a60_Table_LookupByKey16.cpp	baa6496bef63	00862a60	Table_LookupByKey16	100.0	69
 matched/00862b30_sr_Ammo_vf00.cpp	31afef15679c	00862b30	sr::Ammo::vf00	100.0	33
+matched/00862d30_Flags_HasPendingDiff.cpp	adee20b52e62	00862d30	Flags_HasPendingDiff	100.0	160
 matched/00862dd0_Handle_CompareBoundGreater.cpp	71d887829dd9	00862dd0	Handle_CompareBoundGreater	100.0	142
 matched/00862e60_w_Ordinal_5020.cpp	b8ae2c56c907	00862e60	w_Ordinal_5020	100.0	49
 matched/00862ea0_Lookup_GetHandleValue.cpp	52ea29f9acdc	00862ea0	Lookup_GetHandleValue	100.0	86
@@ -12575,6 +12580,7 @@ matched/008c05b0_sr_MeleeComboHolder_vf10.cpp	78cdeafab768	008c05b0	sr::MeleeCom
 matched/008c0650_sr_MeleeComboHolder_vf15.cpp	ef1623871477	008c0650	sr::MeleeComboHolder::vf15	100.0	43
 matched/008c06d0_std_bad_alloc_ctor_dtor.cpp	a72bc2798475	008c06d0	std::bad_alloc::ctor_dtor	100.0	253
 matched/008c0970_sr_MeleeComboHolder_vf00.cpp	2e4589c017c6	008c0970	sr::MeleeComboHolder::vf00	100.0	33
+matched/008c0e20_sr_MeleeComboHolder_vf14.cpp	99bfba6d6ccf	008c0e20	sr::MeleeComboHolder::vf14	100.0	160
 matched/008c0ec0_std_bad_alloc_ctor_dtor.cpp	bb2625f2f9ad	008c0ec0	std::bad_alloc::ctor_dtor	100.0	253
 matched/008c1270_Global_ReleaseSingleton.cpp	a7569f7f174e	008c1270	Global_ReleaseSingleton	100.0	29
 matched/008c12b0_sr_WeaponAnimTransitionState_vf20.cpp	9eb852dc61a1	008c12b0	sr::WeaponAnimTransitionState::vf20	100.0	16
