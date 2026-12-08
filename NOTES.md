@@ -299,3 +299,35 @@ Recommended: separate STANDARD Windows account `decomp` for agents + SSH (contai
   logs/cl2005_system_unc.patch.
   Also checked: the VM's default cl is VS2005 SP1 14.00.50727.762 (C:\vc8rtm = RTM .42). All matching since the
   "SP1 candidates" notes above has been on SP1, so SP1 does not fix those register-choice near-misses.
+
+## 2026-12-08: 10-agent big_* session, stopped early (out of tokens)
+
+Ran 10 Opus agents on big_* batches all session, committing straight to main. Result: 227 new matches in 98
+batches (big_1390..big_1447), all checked with check.py before each commit (header STATUS == check.py score, no asm).
+
+### Stopped mid-batch: claims KEPT (briank9), work is LOCAL ONLY on the VM-host checkout (uncommitted)
+Resume each by re-running an agent on the same batch name. Tell it to read matched/log/big_N.tsv and the
+existing files first and only finish what's open. Files marked MATCH below are the agents' own claims and
+have NOT been rechecked yet: run check.py before committing.
+
+| batch | done (MATCH, unverified) | open / in progress |
+|---|---|---|
+| big_1441 | 006badc0, 007b0690 | 0084d0d0 (draft file, no STATUS); 15 scratch files |
+| big_1446 | (no log) | 007a8360 (draft), 007e4850, 0084e440 (not started); 8 scratch files |
+| big_1448 | 00b9970d | 00431410, 00506cc0 (not started) |
+| big_1449 | 0055e7c0 | 005640f0 (draft), 0056d020 (not started) |
+| big_1450 | 0064d140, 00685d80 | 007ca410 (draft) |
+| big_1451 | (no log) | 0087d360 (draft), 00ae6ab0, 00b8bb11 (not started); 9 scratch files |
+| big_1452 | 00bb7274, 00472b60 (00456f10 was already matched) | none: just verify + commit |
+| big_1453 | (no log) | 00479da0 (STATUS: draft), 00518a80, 00660c30 (not started) |
+| big_1454 | (no log) | 006ee8a0 (draft), 0075cdf0, 007696b0 (not started) |
+
+big_1455 was never started and has been released.
+
+### Unsolved near-miss patterns seen this session (don't re-brute-force them)
+- Handle double-resolve where the 2nd lookup reuses the 1st's reloaded handle (`mov eax,ecx`): 00448d10, 00515360.
+- Loop over g_localUsers (0x153cdc0) kept unrotated (top-test + jmp back): every C loop form gets rotated (006ef700).
+- `if (o) return o; ...` where the original copies o eax->ebp: cl folds it to xor eax,eax (007beea0, 0077d7f0).
+- Two inlined `throw bad_alloc` temps each in their own slot (00534900); push_back(new T) slot sharing (00847770).
+- x87 commutative multiply operand order is canonicalised; can't be steered from source (00a3eb40).
+- 10-arg vcall with by-value Tag(0) (0069d900); 0 kept in edi + dead `sub eax,ebx` (00429190).
