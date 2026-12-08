@@ -1,0 +1,3 @@
+007e49e0	100.0	300	3	-	Id(id,table) temp helper; base needs vptr
+0081acf0	100.0	1500	36	-	single float result var reused (v=t->lo; v=lerp; v=Get*v; clamp) gives x87 lerp + spill-slot reuse
+0081add0	100.0	60	1	-	twin of 0081acf0 (+8 field offset)

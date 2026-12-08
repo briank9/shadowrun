@@ -1,0 +1,3 @@
+00660330	100.0	22	3	-	log-channel static; g_log read before flag store
+007a4cb0	100.0	41	4	-	dtor: frees in body, only records Arr is a dtor member (1 EH state)
+0082e270	100.0	38	1	-	copied Action_Light vf01 template (Finder helper)
