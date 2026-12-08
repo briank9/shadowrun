@@ -1,0 +1,3 @@
+005b06d0	100.0	45	3	default	CacheIter align(8) local; key in local before Add
+005b4040	100.0	44	3	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 _Insertion_sort on vector<X*>::iterator, by-value fn-ptr pred
+005cd9b0	100.0	41	2	default	named RefStr local (temp reuses ctor eax), EH frame

@@ -5591,6 +5591,7 @@ matched/005b02f0_Vec_IndexOfElementPtr.cpp	d20d5dfe8491	005b02f0	Vec_IndexOfElem
 matched/005b0340_std_bad_alloc_ctor_dtor.cpp	4e2022a91303	005b0340	std::bad_alloc::ctor_dtor	100.0	244
 matched/005b0440_gaia_Condition_OnScreen_vf00.cpp	7d9d0448c224	005b0440	gaia::Condition_OnScreen::vf00	100.0	33
 matched/005b04c0_std_bad_alloc_ctor_dtor.cpp	d0681f9555a9	005b04c0	std::bad_alloc::ctor_dtor	100.0	517
+matched/005b06d0_Class_RefreshEntryList.cpp	26a9dbb5c6f3	005b06d0	Class_RefreshEntryList	100.0	162
 matched/005b0920_Global_ReleaseHandleB.cpp	b0aa0797d03e	005b0920	Global_ReleaseHandleB	100.0	29
 matched/005b0b50_std_length_error_ctor_dtor.cpp	7b5ffa261bed	005b0b50	std::length_error::ctor_dtor	100.0	95
 matched/005b0ec0_std_bad_alloc_ctor_dtor.cpp	e481373f43a6	005b0ec0	std::bad_alloc::ctor_dtor	100.0	72
@@ -5650,6 +5651,7 @@ matched/005b3d40_w_memmove_s.cpp	a9bac4a3eb6f	005b3d40	w_memmove_s	100.0	49
 matched/005b3d80_Heap_BuildWithCompare.cpp	86df5ec28b21	005b3d80	Heap_BuildWithCompare	100.0	63
 matched/005b3e20_Mem_FillDwords.cpp	8f33dcccec2d	005b3e20	Mem_FillDwords	100.0	46
 matched/005b3e50_Vec_InsertNCopies2.cpp	3c12091ddb45	005b3e50	Vec_InsertNCopies2	100.0	439
+matched/005b4040_Sort_InsertionWithPredicate.cpp	544dfaba1a0d	005b4040	Sort_InsertionWithPredicate	100.0	162
 matched/005b4130_Vector_IndexOfPtr4.cpp	81f24fa1fcbb	005b4130	Vector_IndexOfPtr4	100.0	68
 matched/005b4180_Algo_SortRangeByPredicate.cpp	aa21facf6be7	005b4180	Algo_SortRangeByPredicate	100.0	74
 matched/005b44f0_Sort_IntroSortRange.cpp	8990afd2baf4	005b44f0	Sort_IntroSortRange	100.0	238
@@ -5957,6 +5959,7 @@ matched/005cd330_Global_SetDc4Value.cpp	bf7d54e5662c	005cd330	Global_SetDc4Value
 matched/005cd340_FUN_005cd340.cpp	897ae93a5a7e	005cd340	FUN_005cd340	100.0	1
 matched/005cd380_Obj_InitTimestamped.cpp	e3149001049b	005cd380	Obj_InitTimestamped	100.0	46
 matched/005cd3b0_Class_CopyStampIfDirty.cpp	039e29e799a7	005cd3b0	Class_CopyStampIfDirty	100.0	22
+matched/005cd9b0_World_LoadAiBrain.cpp	246eab1bfb68	005cd9b0	World_LoadAiBrain	100.0	162
 matched/005cdf60_gaia_OrderFormAI_vf05.cpp	bd9a09aa7b69	005cdf60	gaia::OrderFormAI::vf05	100.0	3
 matched/005ce1d0_gaia_OrderFormAI_vf00.cpp	b257d43988c6	005ce1d0	gaia::OrderFormAI::vf00	100.0	33
 matched/005ce4d0_Obj_DecCounter0x4B4.cpp	13e87fdddbe4	005ce4d0	Obj_DecCounter0x4B4	100.0	14
@@ -7281,6 +7284,7 @@ matched/00670af0_Obj_GetSharedPtrRef.cpp	35a6fc326483	00670af0	Obj_GetSharedPtrR
 matched/00670be0_Obj_InitNegInfSentinels.cpp	3a576d6426a3	00670be0	Obj_InitNegInfSentinels	100.0	24
 matched/00670c00_Buffer_ClearAndZero.cpp	3fc7bb703689	00670c00	Buffer_ClearAndZero	89.6	48
 matched/00670d70_Wrap_PipeInboundStop2.cpp	6a7fd1a62099	00670d70	Wrap_PipeInboundStop2	100.0	17
+matched/00671900_Stream_DrainFragmentsLoop.cpp	68be3dfd3dba	00671900	Stream_DrainFragmentsLoop	97.5	162
 matched/00671a00_Bitstream_WriteHeaderAndBits.cpp	a46b44d35064	00671a00	Bitstream_WriteHeaderAndBits	100.0	33
 matched/00671a30_Obj_ReleaseMembers.cpp	9a9dad1c0c4b	00671a30	Obj_ReleaseMembers	100.0	33
 matched/00671a90_w_QueryPerformanceCounter.cpp	0c9dcae6c8b2	00671a90	w_QueryPerformanceCounter	100.0	24
