@@ -1,0 +1,3 @@
+005056f0	100.0	43	5	default	lock+loop in __forceinline helper puts ScopedLock in dead arg slots; 3rd unused arg (ret 0xc). TABLE: size 187 is short, real 190 (ret 0xc at 0x5057ab)
+00522b70	100.0	17	2	default	ctor: init-list zeros, pos = static Zero() vec, constant copied to a local once (else reloaded per store)
+005256d0	100.0	21	2	default	dtor from EH map (lists +c/+1c/+2c, WS +50); WS release loading s before g_heap = inline Free(p){Mem_FreeOrRelease(p,g_heap);}

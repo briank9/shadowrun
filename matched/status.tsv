@@ -2776,6 +2776,7 @@ matched/004b1770_Anim_AnimStateEngine_vf10.cpp	d25ed4640463	004b1770	Anim::AnimS
 matched/004b1df0_Anim_AnimStateEngine_vf00.cpp	afbf67ba60df	004b1df0	Anim::AnimStateEngine::vf00	100.0	33
 matched/004b1e20_std_bad_alloc_ctor_dtor.cpp	050463c1e9a9	004b1e20	std::bad_alloc::ctor_dtor	100.0	250
 matched/004b2030_Global_ReleaseSingleton_A.cpp	ca5019664e1c	004b2030	Global_ReleaseSingleton_A	100.0	29
+matched/004b2110_Anim_AnimTransitionData_vf01.cpp	522726c3194c	004b2110	Anim::AnimTransitionData::vf01	100.0	187
 matched/004b21d0_Anim_AnimTransitionData_vf02.cpp	64a462fbe01a	004b21d0	Anim::AnimTransitionData::vf02	100.0	164
 matched/004b2280_std_bad_alloc_ctor_dtor.cpp	8cc18b1fe018	004b2280	std::bad_alloc::ctor_dtor	100.0	160
 matched/004b2320_Anim_AnimTransitionData_vf00.cpp	201c47e94208	004b2320	Anim::AnimTransitionData::vf00	100.0	33
@@ -2809,6 +2810,7 @@ matched/004b32b0_Anim_AnimTimeHolder_vf01.cpp	0f728908777a	004b32b0	Anim::AnimTi
 matched/004b3380_std_bad_alloc_ctor_dtor.cpp	2dd0256cd76e	004b3380	std::bad_alloc::ctor_dtor	100.0	137
 matched/004b3410_Anim_AnimHolder_vf00.cpp	8d0a5de9473d	004b3410	Anim::AnimHolder::vf00	100.0	33
 matched/004b3440_Anim_AnimHolder_vf14.cpp	53c0a002b065	004b3440	Anim::AnimHolder::vf14	100.0	168
+matched/004b34f0_Anim_AnimHolder_vf0D.cpp	21685c035c00	004b34f0	Anim::AnimHolder::vf0D	100.0	187
 matched/004b3620_std_bad_alloc_ctor_dtor.cpp	4d4c11690c6b	004b3620	std::bad_alloc::ctor_dtor	100.0	186
 matched/004b36e0_Anim_AnimSpeedHolder_vf00.cpp	e2706a57f0d1	004b36e0	Anim::AnimSpeedHolder::vf00	100.0	39
 matched/004b3710_Anim_AnimSpeedHolder_vf0D.cpp	a33dd6479de2	004b3710	Anim::AnimSpeedHolder::vf0D	100.0	158
@@ -2973,6 +2975,7 @@ matched/004be210_Connect_NodeLiteClassData_ctor_dtor.cpp	830dfd930793	004be210	C
 matched/004beb20_Fill_Vec4Dwords.cpp	0c961bac051c	004beb20	Fill_Vec4Dwords	100.0	37
 matched/004beb50_Vec4_Add.cpp	f4171192ba7c	004beb50	Vec4_Add	100.0	132
 matched/004bebe0_Vec4_ComponentMul.cpp	29c1a6cb6c6f	004bebe0	Vec4_ComponentMul	100.0	132
+matched/004bec70_Vec4_MulAddTransform.cpp	cd422063f78d	004bec70	Vec4_MulAddTransform	100.0	187
 matched/004bf900_Anim_ReleaseEntriesByType.cpp	fb28d90640dc	004bf900	Anim_ReleaseEntriesByType	100.0	135
 matched/004bf990_Init_ResetStateDefaults.cpp	06470d0c3407	004bf990	Init_ResetStateDefaults	100.0	33
 matched/004c5bf0_Vector24_Destroy.cpp	5cbc9f687a03	004c5bf0	Vector24_Destroy	100.0	43
@@ -3736,6 +3739,7 @@ matched/00505420_Util_CopyStructArray24.cpp	96531521cb3a	00505420	Util_CopyStruc
 matched/005054e0_hkBaseObject_vf00.cpp	38d04c19db11	005054e0	hkBaseObject::vf00	100.0	34
 matched/00505580_hkCdBodyPairCollector_vf00.cpp	37e945ec4ca9	00505580	hkCdBodyPairCollector::vf00	100.0	69
 matched/00505630_Container_ShutdownLocked.cpp	07726a3bd182	00505630	Container_ShutdownLocked	100.0	181
+matched/005056f0_Adept_DecalManager_vf1D.cpp	a1889a766194	005056f0	Adept::DecalManager::vf1D	100.0	190
 matched/005057f0_Havok_hk_005057f0.cpp	c517eb633764	005057f0	Havok::hk_005057f0	100.0	30
 matched/00505850_std_bad_alloc_ctor_dtor.cpp	7c235411ed35	00505850	std::bad_alloc::ctor_dtor	100.0	76
 matched/005058c0_std_bad_alloc_ctor_dtor.cpp	e3591430a8b3	005058c0	std::bad_alloc::ctor_dtor	100.0	75
@@ -4155,8 +4159,10 @@ matched/00520d40_Adept_AI_RoomPop_vf00.cpp	4fa3896492d6	00520d40	Adept::AI_RoomP
 matched/00520d70_Global_ReleaseObj012793EC.cpp	6cd76a4b6b2b	00520d70	Global_ReleaseObj012793EC	100.0	29
 matched/00520f70_Dtor_FreeMember8.cpp	e3be3b3c0601	00520f70	Dtor_FreeMember8	100.0	21
 matched/00522a40_Adept_AI_RoomData_vf02.cpp	ccb6c3030787	00522a40	Adept::AI_RoomData::vf02	100.0	41
+matched/00522b70_Obj_ResetTransformDefaults.cpp	111d77fcb338	00522b70	Obj_ResetTransformDefaults	100.0	187
 matched/00525530_std_bad_alloc_ctor_dtor.cpp	2cf907e16ada	00525530	std::bad_alloc::ctor_dtor	100.0	253
 matched/00525680_Global_ReleaseInstanceB.cpp	faa6fb657a2f	00525680	Global_ReleaseInstanceB	100.0	29
+matched/005256d0_Adept_Population_ctor_dtor.cpp	1e71c8e3b62f	005256d0	Adept::Population::ctor_dtor	100.0	187
 matched/00525790_Adept_Population_vf00.cpp	4cd4aa168b4a	00525790	Adept::Population::vf00	100.0	33
 matched/00525f70_std_bad_alloc_ctor_dtor.cpp	f81321c61dda	00525f70	std::bad_alloc::ctor_dtor	100.0	253
 matched/005260b0_Global_ReleaseSingleton.cpp	1b760b5477ac	005260b0	Global_ReleaseSingleton	100.0	29
