@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-07 22:01 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-07 22:04 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 14,863 | 25,919 | `███████████░░░░░░░░░` 57.34% |
-| **Code bytes** | 1,112,331 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 19.56% |
+| **Functions** | 14,867 | 25,919 | `███████████░░░░░░░░░` 57.36% |
+| **Code bytes** | 1,112,999 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 19.57% |
 | Close (90-99.9%) | 81 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **342 functions/hour** (at this pace the remaining 11,056 would take ~1 days).
+Recent pace: **341 functions/hour** (at this pace the remaining 11,052 would take ~1 days).
 
 ## By function size
 
@@ -21,7 +21,7 @@ Recent pace: **342 functions/hour** (at this pace the remaining 11,056 would tak
 | 0-15 | 2,424 | 2,494 | `███████████████` 97.2% |
 | 16-63 | 7,403 | 8,816 | `█████████████░░` 84.0% |
 | 64-127 | 2,166 | 5,335 | `██████░░░░░░░░░` 40.6% |
-| 128-511 | 2,756 | 6,926 | `██████░░░░░░░░░` 39.8% |
+| 128-511 | 2,760 | 6,926 | `██████░░░░░░░░░` 39.8% |
 | 512-2047 | 114 | 2,041 | `█░░░░░░░░░░░░░░` 5.6% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -59,12 +59,16 @@ Recent pace: **342 functions/hour** (at this pace the remaining 11,056 would tak
 
 | who | claimed batches |
 |---|---|
-| briank9 | 609: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
+| briank9 | 611: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [008027e0](../matched/008027e0_sr_State_Aim_vf3B.cpp) | `sr::State_Aim::vf3B` | 167 |
+| [00800b70](../matched/00800b70_sr_State_Minion_vf36.cpp) | `sr::State_Minion::vf36` | 167 |
+| [007f5ef0](../matched/007f5ef0_sr_MaterialForce_vf02.cpp) | `sr::MaterialForce::vf02` | 167 |
+| [007c0a80](../matched/007c0a80_sr_FlyGhost_vf04.cpp) | `sr::FlyGhost::vf04` | 167 |
 | [008ba660](../matched/008ba660_Trigger_CheckAndFire.cpp) | `Trigger_CheckAndFire` | 163 |
 | [0084edb0](../matched/0084edb0_sr_teamp_regroup_vf36.cpp) | `sr::teamp_regroup::vf36` | 163 |
 | [00755e50](../matched/00755e50_Players_ForEachSquad.cpp) | `Players_ForEachSquad` | 163 |
@@ -76,7 +80,3 @@ Recent pace: **342 functions/hour** (at this pace the remaining 11,056 would tak
 | [005ec7b0](../matched/005ec7b0_Serialize_ReadFourIntsVec.cpp) | `Serialize_ReadFourIntsVec` | 166 |
 | [0056d210](../matched/0056d210_Node_SetNegatedAndReset.cpp) | `Node_SetNegatedAndReset` | 166 |
 | [0053e270](../matched/0053e270_Elemental_Camera_ctor_dtor.cpp) | `Elemental::Camera::ctor_dtor` | 166 |
-| [0052b320](../matched/0052b320_Adept_Entity_vf28.cpp) | `Adept::Entity::vf28` | 166 |
-| [0051ec30](../matched/0051ec30_Adept_GameTypeRounds_vf3E.cpp) | `Adept::GameTypeRounds::vf3E` | 166 |
-| [006894f0](../matched/006894f0_Tree_CopyNodesRecursive2.cpp) | `Tree_CopyNodesRecursive2` | 166 |
-| [004b4460](../matched/004b4460_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 166 |

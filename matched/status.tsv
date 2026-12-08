@@ -9978,6 +9978,7 @@ matched/007bfdc0_StrArray_AssignRange.cpp	d210bb1bc322	007bfdc0	StrArray_AssignR
 matched/007c04d0_Obj_ResetAndReinit.cpp	249b86f31542	007c04d0	Obj_ResetAndReinit	100.0	24
 matched/007c0840_Elemental_Ghost_vf02.cpp	36e39ad9976d	007c0840	Elemental::Ghost::vf02	100.0	3
 matched/007c08b0_Getter_StaticVec3NegOne.cpp	7f910ed1af16	007c08b0	Getter_StaticVec3NegOne	100.0	65
+matched/007c0a80_sr_FlyGhost_vf04.cpp	6bd40cfd07e5	007c0a80	sr::FlyGhost::vf04	100.0	167
 matched/007c10c0_sr_FlyGhost_vf01.cpp	0b4c96bc575c	007c10c0	sr::FlyGhost::vf01	100.0	4
 matched/007c10d0_sr_FlyGhost_vf02.cpp	173d742c9211	007c10d0	sr::FlyGhost::vf02	100.0	4
 matched/007c2780_sr_FlyGhost_vf03.cpp	673c554a8995	007c2780	sr::FlyGhost::vf03	100.0	33
@@ -10391,6 +10392,7 @@ matched/007f5b60_Stub_Noop_E.cpp	f8bc88512ce2	007f5b60	Stub_Noop_E	100.0	29
 matched/007f5b90_sr_MaterialForce_ctor_dtor.cpp	0746691f52d9	007f5b90	sr::MaterialForce::ctor_dtor	100.0	37
 matched/007f5c00_List_ContainsValue.cpp	9abd3cc5b532	007f5c00	List_ContainsValue	100.0	43
 matched/007f5d20_std_bad_alloc_ctor_dtor.cpp	1905c2952b73	007f5d20	std::bad_alloc::ctor_dtor	100.0	253
+matched/007f5ef0_sr_MaterialForce_vf02.cpp	1451483079e5	007f5ef0	sr::MaterialForce::vf02	100.0	167
 matched/007f5fa0_Global_ReleaseObj_0195951c.cpp	9f0968650f9c	007f5fa0	Global_ReleaseObj_0195951c	100.0	29
 matched/007f5fd0_sr_ProjectedParticleSystemInstance_vf01.cpp	717405434d5a	007f5fd0	sr::ProjectedParticleSystemInstance::vf01	100.0	3
 matched/007f5fe0_sr_ProjectedParticleSystemInstance_vf02.cpp	8efd0b106adc	007f5fe0	sr::ProjectedParticleSystemInstance::vf02	100.0	3
@@ -10501,6 +10503,7 @@ matched/008002b0_sr_State_Minion_vf00.cpp	c28135bfae26	008002b0	sr::State_Minion
 matched/008002e0_std_bad_alloc_ctor_dtor.cpp	8c40d8694cff	008002e0	std::bad_alloc::ctor_dtor	100.0	251
 matched/008003e0_sr_State_Minion_vf01.cpp	73829e337ecc	008003e0	sr::State_Minion::vf01	100.0	89
 matched/00800440_sr_State_Minion_vf02.cpp	eb7c238e80b0	00800440	sr::State_Minion::vf02	100.0	47
+matched/00800b70_sr_State_Minion_vf36.cpp	31aa4606cdca	00800b70	sr::State_Minion::vf36	100.0	167
 matched/00800c20_Global_ReleaseSingletonD.cpp	6f8df5e02d44	00800c20	Global_ReleaseSingletonD	100.0	29
 matched/00800c50_sr_State_Hologram_vf35.cpp	7ada5aaada3e	00800c50	sr::State_Hologram::vf35	100.0	24
 matched/00800c70_sr_State_Hologram_vf38.cpp	f583d2c70b6d	00800c70	sr::State_Hologram::vf38	100.0	1
@@ -10529,6 +10532,7 @@ matched/00802610_sr_State_Aim_vf02.cpp	ab4c2c8c65b1	00802610	sr::State_Aim::vf02
 matched/008026b0_sr_State_Aim_vf01.cpp	d8e6d7372fc3	008026b0	sr::State_Aim::vf01	100.0	73
 matched/00802700_sr__State_Aim__vf36.cpp	8b59918e3423	00802700	sr::State_Aim::vf36	100.0	97
 matched/00802770_Class_CopyVec3FromVtbl.cpp	601b2447714f	00802770	Class_CopyVec3FromVtbl	100.0	110
+matched/008027e0_sr_State_Aim_vf3B.cpp	d9f07921062c	008027e0	sr::State_Aim::vf3B	100.0	167
 matched/00802890_std_bad_alloc_ctor_dtor.cpp	7ec987245d47	00802890	std::bad_alloc::ctor_dtor	100.0	248
 matched/00802990_State_Aim_vf32.cpp	f5b6ca49b2b6	00802990	sr::State_Aim::vf32	19.1	1166
 matched/00802e20_Global_ReleaseSingleton_01959570.cpp	a5777d1aac9c	00802e20	Global_ReleaseSingleton_01959570	100.0	29

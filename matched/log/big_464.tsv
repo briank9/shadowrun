@@ -1,0 +1,3 @@
+007c0a80	100.0	28	4	default	swap of two Vec3 pairs (Vec3 user op=, implicit copy), flag toggled first
+007f5ef0	100.0	32	2	default	serializer, copied from sister 007f6b10
+00800b70	100.0	33	2	default	handle-table Resolve (mid order) from sister 00804840
