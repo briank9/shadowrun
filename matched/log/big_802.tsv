@@ -1,0 +1,3 @@
+005efdb0	50.5	22	1	-	LTCG-only: original keeps out ptr in ecx and xmm3 live across calls to Set (IPA register info); ours spills to esi/ebp
+005f9d60	100.0	22	2	-	single && chain, (double)f == (double)g
+00620710	100.0	30	1	-	hkArray x3 member dtor (template 008f31e0)
