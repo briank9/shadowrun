@@ -1,0 +1,3 @@
+0051e1a0	100.0	120	1	-	log-channel static + 16-byte GameId by-value vcall
+00525b70	100.0	240	2	-	novtable-style base ctor call, 3 inline List ctors, body zero+global copies
+00543830	100.0	300	3	-	handle-loop dtor; dword load+test ax = 4-byte {short n,cap} struct copied to a local

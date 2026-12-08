@@ -1,0 +1,3 @@
+00b9d194	100.0	35	1	/O1 /Gy	matched first try
+00baadb9	100.0	19	1	/O1 /Oy- /Gy	matched first try (x87, ftol calls)
+005d9920	37.6	209	14	-	logic/branches right; ebp/esi allocation differs (orig caches cx, re-reads grid->sx)
