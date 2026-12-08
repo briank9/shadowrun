@@ -1,0 +1,3 @@
+008d63a0	100.0	75	4	-	real size 230 (TSV 227); loop with goto found, vcall arg in local
+008dcf50	100.0	219	13	-	SecureFloat::Set inline; float->bits via separate inline Bits(f) union per branch (compiler hoists the common load)
+00958c70	100.0	32	1	-	ctor from sister 00957420 layout; body stores in asm order
