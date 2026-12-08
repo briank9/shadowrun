@@ -1,0 +1,3 @@
+008acb00	100.0	240	2	default	virtual dtor, loop via inline Begin()/End() accessors (end loaded to reg for first test)
+008e25d0	100.0	300	2	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 std::list<float-first,GameAlloc>; list.erase(it++) form
+00ad42f0	100.0	420	3	/O2 /Gy /arch:SSE2	Havok local align(16) struct with hkArray dtor (no EH); cap cached + (cap&0x80000000)==0 gives test/js
