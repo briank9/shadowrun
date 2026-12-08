@@ -15958,6 +15958,7 @@ matched/00b8939d_Resource_InvokeChainInit7D3.cpp	7035cfc84dc2	00b8939d	Resource_
 matched/00b893c3_Resource_GetValueAfterZeroInit7F7.cpp	5f6ef39e7a8b	00b893c3	Resource_GetValueAfterZeroInit7F7	100.0	37
 matched/00b893e8_Resource_InvokeChainInit7F8.cpp	fe61bd77aa85	00b893e8	Resource_InvokeChainInit7F8	100.0	38
 matched/00b8940e_Obj_GetVec3Field0x38.cpp	3b8f99396bd5	00b8940e	Obj_GetVec3Field0x38	100.0	19
+matched/00b89421_Xui_UpdateLayoutFlags.cpp	daf373b7b110	00b89421	Xui_UpdateLayoutFlags	100.0	177
 matched/00b894d2_Resource_InvokeChainInitEmpty.cpp	72a56c1dad11	00b894d2	Resource_InvokeChainInitEmpty	100.0	34
 matched/00b894f4_Resource_InvokeChainInit7D6Id.cpp	33a2e2706904	00b894f4	Resource_InvokeChainInit7D6Id	100.0	38
 matched/00b8951a_Resource_GetValueAfterZeroInit7D0.cpp	81de7cc8c4b9	00b8951a	Resource_GetValueAfterZeroInit7D0	100.0	37
@@ -16177,6 +16178,7 @@ matched/00b9b697_Out_CopyField98.cpp	18275a5441f6	00b9b697	Out_CopyField98	100.0
 matched/00b9b709_Out_WriteField84.cpp	1085ef21d8d1	00b9b709	Out_WriteField84	100.0	27
 matched/00b9b724_Out_StoreClampedIndex.cpp	7e247042ca68	00b9b724	Out_StoreClampedIndex	100.0	31
 matched/00b9b743_Dtor_ReleaseFourBuffers.cpp	611f37fa2e39	00b9b743	Dtor_ReleaseFourBuffers	34.7	46
+matched/00b9b87d_Text_ConvertLfToCrLf.cpp	caeac83c6336	00b9b87d	Text_ConvertLfToCrLf	100.0	177
 matched/00b9b92e_Str_RebuildWideCopy.cpp	1bef0813aacd	00b9b92e	Str_RebuildWideCopy	100.0	136
 matched/00b9b9b6_Str_GetValueOrRebuild.cpp	5410d6fb938d	00b9b9b6	Str_GetValueOrRebuild	100.0	25
 matched/00b9ba14_WString_InsertAt.cpp	9a98a9e97d27	00b9ba14	WString_InsertAt	100.0	142
@@ -16435,6 +16437,8 @@ matched/00ba7e71_List_UnlinkNode.cpp	6b951ec3087d	00ba7e71	List_UnlinkNode	100.0
 matched/00ba7edb_List_AppendNode.cpp	d4cd2139affb	00ba7edb	List_AppendNode	100.0	46
 matched/00ba7f58_Registry_IncrementAndWalk.cpp	629f32f4f836	00ba7f58	Registry_IncrementAndWalk	100.0	42
 matched/00ba7f82_Callbacks_Rebind.cpp	a573a8d80c27	00ba7f82	Callbacks_Rebind	100.0	139
+matched/00ba83e8_Xui_ComputeAnchoredRect.cpp	48cec522b730	00ba83e8	Xui_ComputeAnchoredRect	100.0	177
+matched/00ba84fb_Filter_SetCurrentDevice.cpp	0e033c701f29	00ba84fb	Filter_SetCurrentDevice	100.0	177
 matched/00ba85ac_Thunk_ResetLayoutFields.cpp	40ff230e836e	00ba85ac	Thunk_ResetLayoutFields	100.0	12
 matched/00ba85b8_Wrap_ResetFields.cpp	f41b0514b5b2	00ba85b8	Wrap_ResetFields	100.0	12
 matched/00ba8c5a_Init_AllocAndInitBuffer2580.cpp	9ab6a31e1aad	00ba8c5a	Init_AllocAndInitBuffer2580	100.0	46

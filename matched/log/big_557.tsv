@@ -1,0 +1,3 @@
+00b9b87d	100.0	32	2	/O1 /Gy	WideStr sister of 00b9b92e; i++ in body, s++ in for header
+00ba83e8	100.0	44	2	/O1 /Oy- /Gy	x87; out->y written per branch (0.0f const reused from out->x = 0)
+00ba84fb	100.0	126	14	/O1 /Oy- /Gy	separate Leave+return per exit (tail-merged into first exit); goto/single-exit forms stuck at 24%
