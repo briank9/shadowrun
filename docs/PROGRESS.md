@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-07 23:06 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-07 23:07 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 15,105 | 25,919 | `████████████░░░░░░░░` 58.28% |
-| **Code bytes** | 1,153,907 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 20.29% |
+| **Functions** | 15,111 | 25,919 | `████████████░░░░░░░░` 58.30% |
+| **Code bytes** | 1,154,981 | 5,688,196 | `████░░░░░░░░░░░░░░░░` 20.30% |
 | Close (90-99.9%) | 88 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **164 functions/hour** (at this pace the remaining 10,814 would take ~3 days).
+Recent pace: **164 functions/hour** (at this pace the remaining 10,808 would take ~3 days).
 
 ## By function size
 
@@ -21,7 +21,7 @@ Recent pace: **164 functions/hour** (at this pace the remaining 10,814 would tak
 | 0-15 | 2,424 | 2,494 | `███████████████` 97.2% |
 | 16-63 | 7,403 | 8,816 | `█████████████░░` 84.0% |
 | 64-127 | 2,166 | 5,335 | `██████░░░░░░░░░` 40.6% |
-| 128-511 | 2,998 | 6,926 | `██████░░░░░░░░░` 43.3% |
+| 128-511 | 3,004 | 6,926 | `███████░░░░░░░░` 43.4% |
 | 512-2047 | 114 | 2,041 | `█░░░░░░░░░░░░░░` 5.6% |
 | 2048+ | 0 | 307 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -30,9 +30,9 @@ Recent pace: **164 functions/hour** (at this pace the remaining 10,814 would tak
 | area | done | total | |
 |---|---:|---:|---|
 | `Obj` | 948 | 1,596 | `█████████░░░░░░` 59.4% |
-| `std::bad_alloc` | 983 | 1,381 | `███████████░░░░` 71.2% |
+| `std::bad_alloc` | 984 | 1,381 | `███████████░░░░` 71.3% |
 | `Wrap` | 862 | 983 | `█████████████░░` 87.7% |
-| `unnamed (FUN_...)` | 463 | 954 | `███████░░░░░░░░` 48.5% |
+| `unnamed (FUN_...)` | 464 | 954 | `███████░░░░░░░░` 48.6% |
 | `Class` | 384 | 646 | `█████████░░░░░░` 59.4% |
 | `Vec` | 420 | 590 | `███████████░░░░` 71.2% |
 | `List` | 373 | 506 | `███████████░░░░` 73.7% |
@@ -60,24 +60,24 @@ Recent pace: **164 functions/hour** (at this pace the remaining 10,814 would tak
 | who | claimed batches |
 |---|---|
 | Bryman360 | 30: big_506, big_507, big_508, big_511, big_516, big_517, big_518, big_521, big_526, big_527, big_530, big_533 ... |
-| briank9 | 703: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
+| briank9 | 707: big_009, big_010, big_011, big_012, big_013, big_014, big_015, big_016, big_017, big_018, big_019, big_020 ... |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
 | [00ae69f0](../matched/00ae69f0_Points_CopyAndProcessTemp.cpp) | `Points_CopyAndProcessTemp` | 179 |
+| [0096e390](../matched/0096e390_Class_ApplyRangeKernels.cpp) | `Class_ApplyRangeKernels` | 179 |
+| [0093bf70](../matched/0093bf70_Netlib_DyconetConnectionIdentifier_ctor_dtor.cpp) | `Netlib::DyconetConnectionIdentifier::ctor_dtor` | 179 |
+| [008f2270](../matched/008f2270_Class_CanActivateChild.cpp) | `Class_CanActivateChild` | 179 |
+| [008eb190](../matched/008eb190_Obj_ResetDefaults.cpp) | `Obj_ResetDefaults` | 179 |
 | [007a8f90](../matched/007a8f90_Class_ComputeVisibilityFactor.cpp) | `Class_ComputeVisibilityFactor` | 179 |
+| [0073c560](../matched/0073c560_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 179 |
+| [006a1a30](../matched/006a1a30_Session_ConfigureByRole.cpp) | `Session_ConfigureByRole` | 179 |
+| [006801a0](../matched/006801a0_Netlib_Transaction_ctor_dtor.cpp) | `Netlib::Transaction::ctor_dtor` | 179 |
+| [005fbc90](../matched/005fbc90_Obj_ResetState.cpp) | `Obj_ResetState` | 179 |
+| [0054e220](../matched/0054e220_Serial_ReadEntryArray.cpp) | `Serial_ReadEntryArray` | 179 |
+| [00869210](../matched/00869210_sr_Ghost_vf1D.cpp) | `sr::Ghost::vf1D` | 179 |
 | [00653140](../matched/00653140_Netlib_CMessageBasedQosProber_vf04.cpp) | `Netlib::CMessageBasedQosProber::vf04` | 180 |
 | [00b3b1d0](../matched/00b3b1d0_Clip_PlaneTestRange.cpp) | `Clip_PlaneTestRange` | 177 |
-| [0073c560](../matched/0073c560_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 179 |
 | [0072e420](../matched/0072e420_sr_srVoiceManager_vf0E.cpp) | `sr::srVoiceManager::vf0E` | 177 |
-| [0072dec0](../matched/0072dec0_Audio_RenderAndSendHiveRequest.cpp) | `Audio_RenderAndSendHiveRequest` | 177 |
-| [006fb6f0](../matched/006fb6f0_Queue_SwapAndFlush.cpp) | `Queue_SwapAndFlush` | 177 |
-| [00601950](../matched/00601950_State_CopyFrom.cpp) | `State_CopyFrom` | 177 |
-| [005d48e0](../matched/005d48e0_Array_MergeFlagBits36.cpp) | `Array_MergeFlagBits36` | 177 |
-| [0060f7b0](../matched/0060f7b0_Phantom_CreateAabb.cpp) | `Phantom_CreateAabb` | 180 |
-| [006a1a30](../matched/006a1a30_Session_ConfigureByRole.cpp) | `Session_ConfigureByRole` | 179 |
-| [00b192f0](../matched/00b192f0_Vec_InsertRange.cpp) | `Vec_InsertRange` | 178 |
-| [009249f0](../matched/009249f0_Grid_FindRectContaining.cpp) | `Grid_FindRectContaining` | 178 |
-| [006801a0](../matched/006801a0_Netlib_Transaction_ctor_dtor.cpp) | `Netlib::Transaction::ctor_dtor` | 179 |

@@ -1,0 +1,3 @@
+007ac950	100.0	240	3	default	two function-static Vec3 getters; volatile flags for and-after-store order
+007f8600	100.0	300	2	default	dtor, two game Array<WS> members (inline ~Array delete[] data), out-of-line base dtor
+0080cf70	100.0	240	1	default	two handle-table resolves (mid order, then pre order), copied from 00804840
