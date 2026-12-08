@@ -1,0 +1,3 @@
+00713bd0	100.0	95	4	-	bool fn; nested if body, return false at end; else-if for state 0 shares epilogue
+00869380	100.0	61	2	-	handle mid-order + Hnd::Get wrapper for 2nd resolve; inline bool HasTarget helper for branch layout; float passed as *(int*)&f
+00925590	100.0	50	2	-	real size 288 (TSV 266); switch cases in layout order 0,4,1,2,3 each with own call; named local for call result gives lea ecx,[eax+N]

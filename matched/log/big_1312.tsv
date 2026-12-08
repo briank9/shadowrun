@@ -1,0 +1,3 @@
+00576f10	100.0	31	2	-	new unsigned short[n] (inline op new[] + bad_alloc) + StaticIB_Create/Unlock
+005e0a40	100.0	0	0	-	already MATCH in repo
+00584d00	100.0	334	27	-	ring index struct: id=head.v; ++head; if(head==tail) ++tail; fill via forceinline Event::Init, src indexed &src[i]

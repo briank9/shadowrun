@@ -1,0 +1,3 @@
+005f9090	100.0	71	6	-	float bit-abs via int temp; !(a<=eps && b<=eps) for comisd eps,a; jb
+00639e00	100.0	31	1	-	ScopedLock + XNADDR local copy, bool ok
+0064dfc0	100.0	200	11	-	store scheduling fixed by nested inline sub-object Reset()/Clear() groups + Timer::Restart; pack(4) for __int64 member

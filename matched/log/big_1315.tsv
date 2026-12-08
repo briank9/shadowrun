@@ -1,0 +1,3 @@
+006be7d0	100.0	51	2	-	copy of 006c7ab0 sister shape
+00741460	100.0	52	3	-	virtual dtor, layout from ctor 00742590; WS release via nested if + inline Free
+00862250	100.0	71	3	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 list<T*,GameAlloc> pop_front/push_back pool; push_back(q) with a copy q=p keeps p in a register
