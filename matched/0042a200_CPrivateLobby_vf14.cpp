@@ -1,4 +1,4 @@
-// STATUS: 49.2% k/a register choice (eax vs edx) in select chain
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -31,34 +31,34 @@ static __declspec(noinline) int Lookup_ReadOutByHandle_00429cb0(int h, int* out)
 int __stdcall XuiSetText4(int h, const wchar_t* a, const wchar_t* b, const wchar_t* c);
 extern const wchar_t sA1[], sA2[], sB1[], sB2[], sC1[], sC2[], sD1[], sD2[], sE1[], sE3[];
 extern char g_63dd;
+inline int Read2(int h, int& t) { return Lookup_ReadOutByHandle_00429cb0(h, &t); }
 struct Ent { union { char r[5][16]; struct { char d[0x50]; unsigned char f50; }; }; };
-struct CPrivateLobby { char pad[0x1c]; int f1c; char pad20[0x34 - 0x20]; char f34; char pad35[0x35148 - 0x35]; int f35148; int f3514c; Ent* f35150; Ent* f35154; void vf14(); };
+struct CPrivateLobby { char pad[0x1c]; int f1c; char pad20[0x34 - 0x20]; char f34; char pad35[0x35148 - 0x35]; int f35148; int f3514c; Ent* f35150; Ent* f35154; void vf14();
+    void Show(const wchar_t* a, const wchar_t* b, const wchar_t* c) { XuiSetText4(f1c, a, b, c); f34 = 0; } };
 // FUNCTION: 0042a200
 void CPrivateLobby::vf14() {
     int tmp;
-    int a = Lookup_ReadOutByHandle_00429cb0(f35148, &tmp);
-    int k = Lookup_ReadOutByHandle_00429cb0(f3514c, &tmp);
-    Ent* e;
+    int a = Read2(f35148, tmp);
+    int k = Read2(f3514c, tmp);
+    Ent* e; int idx;
     if (a == k) {
         if (a == -1) return;
-        e = f35150; k = a;
+        e = f35150; idx = a;
     } else if (a != -1) {
-        e = f35150; k = a;
+        e = f35150; idx = a;
     } else {
-        e = f35154;
+        e = f35154; idx = k;
     }
     if (!e) return;
     int n = e->f50;
-    char* p3 = &e->r[n + 3][k];
-    char* p1 = &e->r[n + 1][k];
-    if (*p3) {
-        if (*p1) { XuiSetText4(f1c, sA2, sA2, sA1); f34 = 0; return; }
-        XuiSetText4(f1c, sB2, sB2, sB1); f34 = 0; return;
+    if (e->r[n + 3][idx]) {
+        if (e->r[n + 1][idx]) XuiSetText4(f1c, sA2, sA2, sA1);
+        else XuiSetText4(f1c, sB2, sB2, sB1);
+    } else if (e->r[n + 1][idx]) {
+        if (g_63dd) XuiSetText4(f1c, sC2, sC2, sC1);
+        else XuiSetText4(f1c, sD2, sD2, sD1);
+    } else {
+        XuiSetText4(f1c, sE3, sD2, sE1);
     }
-    if (*p1) {
-        if (g_63dd) { XuiSetText4(f1c, sC2, sC2, sC1); f34 = 0; return; }
-        XuiSetText4(f1c, sD2, sD2, sD1); f34 = 0; return;
-    }
-    XuiSetText4(f1c, sE3, sD2, sE1);
     f34 = 0;
 }
