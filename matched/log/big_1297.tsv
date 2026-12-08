@@ -1,0 +1,3 @@
+007a1420	99.6	96	15	-	SIB base/index swap in movzx [esi+edx+0x70], same stuck shape as 004ffa60
+007d1550	100.0	47	4	-	inline Lerp(r,a,b,t) helper fixes operand load order
+0087ba80	34.4	223	18	-	owner resolved before loop is spilled to stack in original (frame 0x14), ours keeps it in ecx; tried volatile/ref/struct/std::list

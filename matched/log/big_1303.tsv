@@ -1,0 +1,3 @@
+00827f20	100.0	0	0	-	already MATCH in repo
+007ca830	100.0	54	4	-	real size 270 (TSV 263); pre+mid handle resolve, thiscall on 2nd resolved obj
+007e3770	100.0	64	4	-	Pair members with zeroing ctor + explicit operator= from global, volatile float fields

@@ -1,0 +1,3 @@
+008b57b0	100.0	57	3	-	Finder dead-arg-slot template from 004b2ce0
+009081c0	100.0	52	3	-	virtual dtor body; delete[] align16 elems + inline Free helper for heap-after-ptr load order
+00bed3c0	100.0	85	9	/O2 /Gy	x87 Havok; IV ptr cur=out+1 with cur[-1] zeroed and cur[i-1]/cur[i] indexing
