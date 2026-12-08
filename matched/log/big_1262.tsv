@@ -1,0 +1,3 @@
+007a44e0	100.0	120	2	-	Array<T> stream >> (Read slot 6), Elem operator= copies +0x10 V3 then V4
+007a8260	100.0	150	2	-	Array<int>::Grow(count) + `int i = count++; data[i] = v;`
+007c2870	100.0	200	1	-	real size 260 (TSV 254); D3DGAMMARAMP + powf, SetGammaRamp slot 21
