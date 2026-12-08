@@ -7470,6 +7470,7 @@ matched/00674120_w_RegFlushKey.cpp	e05d0f8ff801	00674120	w_RegFlushKey	100.0	26
 matched/00674140_Reg_OpenOrCreateKey.cpp	164972377d22	00674140	Reg_OpenOrCreateKey	100.0	151
 matched/006741e0_RegKey_SetHandle.cpp	e0da93551c9e	006741e0	RegKey_SetHandle	100.0	62
 matched/006743d0_w_RegDeleteValueA.cpp	01cdc2202f1e	006743d0	w_RegDeleteValueA	100.0	48
+matched/006747f0_Registry_QueryValue.cpp	ee57b1d8d9b0	006747f0	Registry_QueryValue	100.0	181
 matched/00674a90_Getter_Global0193da98.cpp	fb561a863e11	00674a90	Getter_Global0193da98	100.0	6
 matched/00674bd0_PC_DXController_vf03.cpp	cfba643177c2	00674bd0	PC::DXController::vf03	100.0	27
 matched/00674c80_w_ClipCursor.cpp	acaa98af4056	00674c80	w_ClipCursor	4.7	33
@@ -7748,6 +7749,7 @@ matched/006868f0_PCNetwork_PartyDestinationRequestMessage_vf02_dup.cpp	5de62300e
 matched/00686de0_Netlib_UserIdentifier_ctor_dtor.cpp	d161b5d50ebe	00686de0	Netlib::UserIdentifier::ctor_dtor	0.0	727
 matched/00688930_PCNetwork_GameConnection_vf0C.cpp	b869a1286abd	00688930	PCNetwork::GameConnection::vf0C	55.6	45
 matched/00688a60_Team_GetIdentifierIfAvailable.cpp	c8bbd5034e80	00688a60	Team_GetIdentifierIfAvailable	100.0	32
+matched/00688c20_Table_FindPairLink.cpp	1ab3a30c177d	00688c20	Table_FindPairLink	100.0	181
 matched/00688d80_Obj_FreeMember4AndReset.cpp	69db96451822	00688d80	Obj_FreeMember4AndReset	100.0	46
 matched/00688db0_Tree_CloneRecursive.cpp	c5dca24af651	00688db0	Tree_CloneRecursive	100.0	178
 matched/00688ff0_Array_ConstructRecords0xA0.cpp	4498d33aec2e	00688ff0	Array_ConstructRecords0xA0	100.0	48
@@ -8669,6 +8671,7 @@ matched/006f85e0_Array_CopyDwords.cpp	72080184f1a4	006f85e0	Array_CopyDwords	100
 matched/006f89b0_Obj_NotifySlotsVirtual.cpp	6e1b54d9a63a	006f89b0	Obj_NotifySlotsVirtual	100.0	98
 matched/006f8a20_Dispatch_ActiveHandlers.cpp	8f4dcd3aa5e3	006f8a20	Dispatch_ActiveHandlers	100.0	102
 matched/006f8b10_Obj_ForEachHandleSlot4.cpp	796963fd851e	006f8b10	Obj_ForEachHandleSlot4	100.0	100
+matched/006f8b80_Audio_RenderFrameAndUpdate.cpp	80427e42247b	006f8b80	Audio_RenderFrameAndUpdate	100.0	181
 matched/006f8fd0_Mem_CopyBackwardDwords.cpp	d6eefaf31c5c	006f8fd0	Mem_CopyBackwardDwords	100.0	34
 matched/006f9000_w_memmove_s.cpp	b5d78b64e452	006f9000	w_memmove_s	100.0	48
 matched/006f9040_Array_FillDwordValue.cpp	fadf219ac45a	006f9040	Array_FillDwordValue	100.0	37
@@ -9365,6 +9368,7 @@ matched/00760660_sr_SrVoiceDataPipe_vf05.cpp	1bfb12ba42c2	00760660	sr::SrVoiceDa
 matched/007606b0_sr_SrGameDataPipeFactory_CreateVoiceDataPipe.cpp	495f8064a201	007606b0	sr::SrGameDataPipeFactory::CreateVoiceDataPipe	100.0	104
 matched/00760720_sr_SrPartyDataPipeFactory_vf01.cpp	b710f2d4dba2	00760720	sr::SrPartyDataPipeFactory::vf01	100.0	104
 matched/00760790_sr_SrGameDataPipe_vf05.cpp	11473c40e786	00760790	sr::SrGameDataPipe::vf05	100.0	167
+matched/00760b90_sr_SrGameDataPipe_vf03.cpp	4614e1633029	00760b90	sr::SrGameDataPipe::vf03	100.0	181
 matched/00760c50_sr_SrVoiceDataPipe_vf07.cpp	4e01551d0b0d	00760c50	sr::SrVoiceDataPipe::vf07	100.0	148
 matched/00761290_Global_ReleaseObj_0195414c.cpp	285735f6bdae	00761290	Global_ReleaseObj_0195414c	100.0	29
 matched/00761330_sr_srGameTypeDeathMatch_vf97.cpp	c0e171fee2a3	00761330	sr::srGameTypeDeathMatch::vf97	100.0	9
@@ -10676,6 +10680,7 @@ matched/00800e30_sr_State_Hologram_vf3A.cpp	d0c958ac9ec0	00800e30	sr::State_Holo
 matched/00800e40_sr_State_Hologram_vf39.cpp	fb6cd0189be4	00800e40	sr::State_Hologram::vf39	100.0	15
 matched/00800e80_sr_State_Hologram_vf3B.cpp	ff99d608f049	00800e80	sr::State_Hologram::vf3B	100.0	51
 matched/00800ec0_std_bad_alloc_ctor_dtor.cpp	7ac47b62492a	00800ec0	std::bad_alloc::ctor_dtor	100.0	251
+matched/00801270_sr_State_Hologram_vf36.cpp	45bfdc1fba15	00801270	sr::State_Hologram::vf36	100.0	181
 matched/00801330_Global_ReleaseDtor_7.cpp	b3c6566dcb63	00801330	Global_ReleaseDtor_7	100.0	29
 matched/008013d0_sr_State_Cover_vf17.cpp	a7e3d9009a5d	008013d0	sr::State_Cover::vf17	100.0	3
 matched/008013e0_sr_State_Cover_vf18.cpp	cad01cf4cd61	008013e0	sr::State_Cover::vf18	100.0	3
@@ -10839,6 +10844,7 @@ matched/00811c00_sr_Bot_Purchase_vf00.cpp	98647011bca1	00811c00	sr::Bot_Purchase
 matched/00811c30_sr_Bot_Purchase_vf01.cpp	b7d86ef2a504	00811c30	sr::Bot_Purchase::vf01	100.0	46
 matched/00811cc0_Handle_ResolveSelfF.cpp	d56f979579fb	00811cc0	Handle_ResolveSelfF	100.0	69
 matched/00811d50_std_bad_alloc_ctor_dtor.cpp	67533f9368fa	00811d50	std::bad_alloc::ctor_dtor	100.0	248
+matched/00811ec0_sr_Bot_Purchase_vf36.cpp	4c96cd78d9a8	00811ec0	sr::Bot_Purchase::vf36	100.0	181
 matched/00811fe0_Iter_CopyAssign.cpp	031e5bca5a87	00811fe0	Iter_CopyAssign	100.0	29
 matched/00812000_Iter_CopyFromNode.cpp	8f64e16cae16	00812000	Iter_CopyFromNode	100.0	29
 matched/008122a0_Iter_InitFromBeginEnd.cpp	dbd8c45e65c1	008122a0	Iter_InitFromBeginEnd	100.0	29

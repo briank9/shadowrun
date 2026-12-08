@@ -1,0 +1,3 @@
+006747f0	100.0	120	2	default	RegQueryValueExA wrapper; local decl order type before size
+00688c20	100.0	600	8	default	vector<Link> pair search; id is __int64 compare (cmp lo/jne/cmp hi), end hoisted to local
+006f8b80	100.0	300	2	default	NetLock scope with early return inside (gives EH frame+cookie), then 4x IdRef Lookup vcall loop
