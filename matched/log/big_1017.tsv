@@ -1,0 +1,3 @@
+00824d50	100.0	906	9	default	real size 640 (TSV 242); List+CacheIter walk, WS temps; NO align(8) on iterator (align(8) blocked ebp as reg)
+00833390	100.0	126	9	default	Id(const Id&,Table*) ctor for Table_FindIndexBinary; inner Id as arg of forceinline wrapper calling base vf01; WS temp in forceinline helper
+00840c50	42.6	152	19	default (tried /fp:fast, /Ox, ltcg)	stores in right order; constant-load scheduling/register rotation differs (known State_* ctor family issue)

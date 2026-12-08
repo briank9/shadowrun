@@ -1,0 +1,3 @@
+005b0340	100.0	0	0	default /MD	already matched
+0065f320	100.0	89	5	default	log-channel static template (0063d870) + SortedArr; median via Entry copy with memberwise operator= (gives dead lea)
+00675a30	100.0	337	19	default	switch: every case its own `return 0;` (late tail-merge keeps tables), 0x203-group `break`, WM_DEADCHAR not a case; pivot/cluster set by exact case list

@@ -1,0 +1,3 @@
+00543150	100.0	9	1	/O2 /Gy /EHsc /arch:SSE2 /MD	NodeClassData registration copied from 0046c080, f_20=0 + trailing global=0
+0058a880	100.0	0	0	-	already matched
+005a5f60	100.0	32	3	default	real size 250 (TSV 247); int-returning rand -> cvtsi2ss, early returns for fall-through layout

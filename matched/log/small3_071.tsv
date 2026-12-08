@@ -1,0 +1,20 @@
+005d69d0	100.0	49	5	default	STL tree _Min/_Max (fixed by orchestrator)
+005f37e0	100.0	12	1	default	returns this (mov eax,esi at end), Ghidra said void; InitializeCriticalSection dllimport
+005f5f60	100.0	9	1	default	thiscall with 2 stack args (ret 8), second unused
+006063a0	100.0	12	1	default	virtual member, sub-object call with this+0xe0 and arg this+0xd0
+0062f0d0	100.0	6	1	default	__stdcall 1 arg (ret 4); callee BitReader_ReadBits64 stdcall
+0062f0f0	100.0	4	1	default	same shape as Buf_InitZero32 with 63
+006317a0	100.0	12	1	default	global allocator vslot 4 (+0x10) with MemTag by value, template from notes
+006317e0	100.0	4	1	default	same template, MemTag 0x10
+00631820	100.0	4	1	default	same template, MemTag 0x1e
+0063b2b0	100.0	6	1	default	thiscall 2 args, char array with idx*0x34 stride
+0063b2d0	100.0	6	1	default	same as Obj_SetSlotValueDirty, offsets 0xb34/0xb99
+0063dcd0	100.0	3	1	default	game allocator vslot 4 template, MemTag 0x17
+0063e660	100.0	3	1	default	game allocator vslot 4 template, MemTag 0x39
+00640470	100.0	3	1	default	game allocator vslot 4 template, MemTag 0x20
+00640a80	100.0	3	1	default	game allocator vslot 4 template, MemTag 0x43
+0065f600	100.0	3	1	default	game allocator vslot 4 template, MemTag 5
+00658880	100.0	8	1	default	member: passes this+0x10 as the int arg, MemTag 0x35
+0064df90	10.7	14	3	default	sentinel+global init; compiler keeps this in ecx, original copies this to eax first
+0065f670	100.0	7	1	default	thiscall 2 args, ret 8, global stored at +0xc
+00668f50	28.6	19	3	default	compare on this->f4 (ours uses memory cmp; original loads into ecx first); local copy and unsigned did not change it

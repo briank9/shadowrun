@@ -1,0 +1,20 @@
+0066a690	15.4	177	6	default /O1 /O2 /Ob0 /Oy-	this+0x48 forwarder: compiler emits add ecx;jmp tail call, original keeps call+ret 0xc
+00674120	100.0	7	1	default	thiscall long, dllimport RegFlushKey
+00674fc0	100.0	13	1	default	virtual slot6 float,float via base at +0
+0070c590	100.0	24	4	default	thiscall; global is Timer* used as this; tail jmp to base vf17
+0073b8b0	92.3	60	4	default	stdcall; &x lands in ecx not edx (reg alloc), cmp [p],4 form OK
+007aab70	100.0	6	1	default	thiscall float >= 1.0f ? 1 : 0
+007b0ae0	53.8	57	5	default	ctor_dtor: base ctor_dtor call then vptr then f20/f24; store order differs (vptr last in ours)
+00864a30	100.0	8	1	default	thiscall float > 0.0f ? 1 : 0
+0087c4d0	100.0	11	1	default	virtual slots 38 and 40 via base at +0 (generated slot struct)
+008cee60	100.0	16	1	default	thiscall wrapper, 3 args, base call not tail
+008da4a0	100.0	33	4	default	virtual slot 105 then tail call ctor_dtor(a,b) passing the args through (ret 8); bool return
+0090e2c0	100.0	16	2	default	global AudioMgr* loaded into local first (orig loads global into eax first)
+00936bb0	100.0	12	1	default	same as 0090e2c0 with field at +0x17c
+0093f0a0	100.0	8	1	default	thiscall unsigned char idx < 4 ? this+0x838+idx*4 : 0
+009575a0	100.0	8	1	default	thiscall, virtual slot 35 on global ptr with (6, a)
+00a4afa0	100.0	8	1	default	cdecl, three calls, returns 0
+00a4cbf0	100.0	7	1	default	cdecl do-while power-of-two, return b<<5
+00a94d60	69.2	22	3	default	flag=0 store scheduled after the count load (orig: store first); volatile flag and local temp did not change it
+0082fc50	100.0	13	1	default	thiscall with one stack arg (a->Find(this+0xc0)->UpdateStateTimer)
+0084dc20	100.0	13	1	default	bool; base call then sub.Resolve at +0x40 on true

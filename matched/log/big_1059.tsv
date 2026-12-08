@@ -1,0 +1,3 @@
+006c0690	100.0	0	0	default /MD	already matched
+0075daa0	100.0	37	3	/O2 /Gy /EHsc /arch:SSE2 /MD	new Result (throw() ctor, class op new) + nested child/item loops; inner list ptr local
+007128a0	100.0	26	1	default	dynamic_cast LocalUser->SrLocalUser + LockGuard scope (copied from 0072dec0)

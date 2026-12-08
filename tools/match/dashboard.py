@@ -239,7 +239,11 @@ def main():
         for r in act: who.setdefault(r['who'], []).append(r['batch'])
         if who:
             # a claim stays in claims.tsv after the batch is done (its log exists): show open work and finished counts
-            fin = lambda b: os.path.exists(os.path.join(ROOT, 'matched/log', b + '.tsv'))
+            # finished = its log is committed (agents write the log while they work, so a file on disk is not enough)
+            import subprocess
+            committed = set(subprocess.run(['git', 'ls-files', 'matched/log'], cwd=ROOT, capture_output=True,
+                                           text=True).stdout.split())
+            fin = lambda b: f'matched/log/{b}.tsv' in committed
             out += ['| who | working on now | batches finished |', '|---|---|---:|']
             for w, bs in sorted(who.items(), key=lambda kv: -len(kv[1])):
                 now_ = sorted(b for b in bs if not fin(b))
