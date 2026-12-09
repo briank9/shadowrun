@@ -6351,7 +6351,7 @@ matched/005a4070_Wrap_RandCheckThreshold.cpp	e52106547fda	005a4070	Wrap_RandChec
 matched/005a41c0_AnyEntryFlagSet.cpp	73bfdc5d0226	005a41c0	AnyEntryFlagSet	100.0	64
 matched/005a4200_gaia_Squad_vf33.cpp	d17d9014fd5c	005a4200	gaia::Squad::vf33	100.0	187
 matched/005a42c0_Scene_ApplyFlagToEntries.cpp	4c256534b160	005a42c0	Scene_ApplyFlagToEntries	100.0	135
-matched/005a4550_Bounds_ExpandToActiveObjects.cpp	f8db962cf191	005a4550	Bounds_ExpandToActiveObjects	35.9	362
+matched/005a4550_Bounds_ExpandToActiveObjects.cpp	f20c9e42e375	005a4550	Bounds_ExpandToActiveObjects	100.0	364
 matched/005a4710_gaia_Squad_vf5C.cpp	deae950f9043	005a4710	gaia::Squad::vf5C	100.0	27
 matched/005a4b30_Array_FillDwords.cpp	f9ec7f920022	005a4b30	Array_FillDwords	100.0	30
 matched/005a4c50_Array_CopyDwordsNullable.cpp	5e6b432672ae	005a4c50	Array_CopyDwordsNullable	100.0	37
@@ -6516,7 +6516,7 @@ matched/005acdb0_gaia_Condition_Counter_vf36.cpp	456195dad70f	005acdb0	gaia::Con
 matched/005ace60_gaia_Condition_Counter_vf00.cpp	65633d14848b	005ace60	gaia::Condition_Counter::vf00	100.0	33
 matched/005ace90_Obj_EvaluateLookupState.cpp	590b0a25e5c6	005ace90	Obj_EvaluateLookupState	100.0	94
 matched/005acef0_Value_EvaluateByHandleState.cpp	0879e49ca298	005acef0	Value_EvaluateByHandleState	100.0	100
-matched/005acf60_Condition_EvaluateCompare.cpp	a2379e4cde93	005acf60	Condition_EvaluateCompare	33.9	372
+matched/005acf60_Condition_EvaluateCompare.cpp	3d0027739a79	005acf60	Condition_EvaluateCompare	100.0	388
 matched/005ad0f0_gaia_Condition_Counter_vf32.cpp	45915c5e3220	005ad0f0	gaia::Condition_Counter::vf32	100.0	26
 matched/005ad110_std_bad_alloc_ctor_dtor.cpp	81457b3bcd9b	005ad110	std::bad_alloc::ctor_dtor	100.0	244
 matched/005ad2f0_Global_ReleaseSingleton_005ad2f0.cpp	76f89a04174c	005ad2f0	Global_ReleaseSingleton_005ad2f0	100.0	29
@@ -15760,6 +15760,7 @@ matched/00908cb0_sr_HUDCinema_vf00.cpp	ec63aac53bed	00908cb0	sr::HUDCinema::vf00
 matched/00908d10_std_bad_alloc_ctor_dtor.cpp	1fb5ca969b3a	00908d10	std::bad_alloc::ctor_dtor	100.0	253
 matched/00908e10_sr_HUDCinema_vf01.cpp	d768b2bd9a64	00908e10	sr::HUDCinema::vf01	100.0	234
 matched/00908f10_Singleton_ReleaseObjVtbl3.cpp	7cbf4442c046	00908f10	Singleton_ReleaseObjVtbl3	100.0	29
+matched/00908f40_sr_HUDHologram_vf02.cpp	6fbf0e300aff	00908f40	sr::HUDHologram::vf02	100.0	368
 matched/00909360_sr_HUDHologram_ctor_dtor.cpp	77371e5d6957	00909360	sr::HUDHologram::ctor_dtor	100.0	300
 matched/00909490_sr_HUDHologram_vf15.cpp	8b82a70a0aeb	00909490	sr::HUDHologram::vf15	100.0	6
 matched/00909510_sr_HUDHologram_vf00.cpp	d6f1030ec359	00909510	sr::HUDHologram::vf00	100.0	33
@@ -17950,7 +17951,7 @@ matched/00b114a0_FUN_00b114a0.cpp	e56b7e94647e	00b114a0	FUN_00b114a0	99.3	303
 matched/00b117e0_FUN_00b117e0.cpp	4e5746c461a8	00b117e0	FUN_00b117e0	0.0	589
 matched/00b159b0_Obj_VirtualReset.cpp	39b4b7732566	00b159b0	Obj_VirtualReset	100.0	202
 matched/00b17670_Event_DispatchByType.cpp	6edd8cc05307	00b17670	Event_DispatchByType	100.0	173
-matched/00b17b70_Pool_PopRecord128.cpp	be5b83b7272b	00b17b70	Pool_PopRecord128	88.6	360
+matched/00b17b70_Pool_PopRecord128.cpp	5dea2ebc19cc	00b17b70	Pool_PopRecord128	100.0	360
 matched/00b17ce0_Obj_AllocAndLinkRecord.cpp	94b2b9e6d0fa	00b17ce0	Obj_AllocAndLinkRecord	100.0	237
 matched/00b18320_FUN_00b18320.cpp	bc191bd4cbad	00b18320	FUN_00b18320	100.0	254
 matched/00b18420_Buf_DrainIntoBlocks.cpp	4898faa87df0	00b18420	Buf_DrainIntoBlocks	100.0	231
@@ -19792,6 +19793,7 @@ matched/00bb17d1_png_handle_tRNS.cpp	2f5028b8bdae	00bb17d1	Stream_WriteControlPa
 matched/00bb196f_png_handle_unknown.cpp	dae7ac772dfe	00bb196f	Stream_ValidateAndWriteBytes	100.0	70
 matched/00bb19b5_png_read_finish_row.cpp	2019e12e227f	00bb19b5	Stream_ReadChunkLoop	100.0	528
 matched/00bb1bcb_Crc32_Update.cpp	ef076de20b97	00bb1bcb	Crc32_Update	100.0	236
+matched/00bb1da4_Font_ParseGlyfTable.cpp	0f9b09c4a094	00bb1da4	Font_ParseGlyfTable	63.3	360
 matched/00bb2119_Font_LoadFtxtOrGlyfTable.cpp	248f100dee67	00bb2119	Font_LoadFtxtOrGlyfTable	100.0	134
 matched/00bb219f_List_ResetGlobalSentinels.cpp	6e99d315cd91	00bb219f	List_ResetGlobalSentinels	100.0	21
 matched/00bb21b5_Obj_ReleaseRefcounted.cpp	2428d2894f57	00bb21b5	Obj_ReleaseRefcounted	100.0	51

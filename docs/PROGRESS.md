@@ -4,15 +4,15 @@ _Updated 2026-12-08 20:49 by `tools/match/progress.py`. Every number here is re-
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 17,834 | 25,918 | `██████████████░░░░░░` 68.81% |
-| **Code bytes** | 1,737,276 | 5,695,086 | `██████░░░░░░░░░░░░░░` 30.50% |
+| **Functions** | 17,838 | 25,918 | `██████████████░░░░░░` 68.82% |
+| **Code bytes** | 1,738,719 | 5,695,086 | `██████░░░░░░░░░░░░░░` 30.53% |
 | Close (90-99.9%) | 251 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **135 functions/hour** (at this pace the remaining 8,084 would take ~3 days).
+Recent pace: **135 functions/hour** (at this pace the remaining 8,080 would take ~2 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **135 functions/hour** (at this pace the remaining 8,084 would take
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,875 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,207 | 5,339 | `██████░░░░░░░░░` 41.3% |
-| 128-511 | 5,213 | 6,924 | `███████████░░░░` 75.3% |
+| 128-511 | 5,217 | 6,924 | `███████████░░░░` 75.3% |
 | 512-2047 | 116 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -59,7 +59,7 @@ Recent pace: **135 functions/hour** (at this pace the remaining 8,084 would take
 | `Handle` | 132 | 161 | `████████████░░░` 82.0% |
 | `sr::Biped` | 90 | 154 | `█████████░░░░░░` 58.4% |
 | `Singleton` | 138 | 150 | `██████████████░` 92.0% |
-| `Pool` | 64 | 133 | `███████░░░░░░░░` 48.1% |
+| `Pool` | 65 | 133 | `███████░░░░░░░░` 48.9% |
 | `Anim` | 35 | 123 | `████░░░░░░░░░░░` 28.5% |
 
 ## Who is working on what
@@ -73,6 +73,10 @@ Recent pace: **135 functions/hour** (at this pace the remaining 8,084 would take
 
 | address | function | bytes |
 |---|---|---:|
+| [00b17b70](../matched/00b17b70_Pool_PopRecord128.cpp) | `Pool_PopRecord128` | 360 |
+| [005acf60](../matched/005acf60_Condition_EvaluateCompare.cpp) | `Condition_EvaluateCompare` | 360 |
+| [005a4550](../matched/005a4550_Bounds_ExpandToActiveObjects.cpp) | `Bounds_ExpandToActiveObjects` | 362 |
+| [00908f40](../matched/00908f40_sr_HUDHologram_vf02.cpp) | `sr::HUDHologram::vf02` | 361 |
 | [005eca80](../matched/005eca80_Parse_IntLinesTable.cpp) | `Parse_IntLinesTable` | 361 |
 | [00491990](../matched/00491990_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 362 |
 | [00ba7c7e](../matched/00ba7c7e_Grid_ClearAndFillCells.cpp) | `Grid_ClearAndFillCells` | 360 |
@@ -84,7 +88,3 @@ Recent pace: **135 functions/hour** (at this pace the remaining 8,084 would take
 | [0057efc0](../matched/0057efc0_Elemental_RasterizerElemental_ctor_dtor.cpp) | `Elemental::RasterizerElemental::ctor_dtor` | 361 |
 | [008b4490](../matched/008b4490_sr_srMissionExtraction_vf01.cpp) | `sr::srMissionExtraction::vf01` | 360 |
 | [004b9150](../matched/004b9150_FasaAnim_RedirectionTable_Save.cpp) | `FasaAnim::RedirectionTable::Save` | 362 |
-| [008b35a0](../matched/008b35a0_Vec_ResizeRecords0x18.cpp) | `Vec_ResizeRecords0x18` | 360 |
-| [0053cb20](../matched/0053cb20_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 361 |
-| [00acef20](../matched/00acef20_Registry_CollectMatchingNodes.cpp) | `Registry_CollectMatchingNodes` | 361 |
-| [00ba24f9](../matched/00ba24f9_Xui_CopyRecordTable.cpp) | `Xui_CopyRecordTable` | 360 |
