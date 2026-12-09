@@ -507,3 +507,26 @@ write gets rotated (test moved to the bottom), write it with an hkBool-style fla
 - Plain bool, volatile bool, a struct counter, while/for/goto/continue and LTCG all still rotate.
 - If the condition shares a load with the body and the original reloads it, read it in the body as `*(volatile T*)&field`.
 - Sister functions with the same loop shape (not yet retried): 00710190, 007116a0.
+
+## LESSONS FROM BIG 1669-1688 (Dec 9)
+- Two registers swapped across a whole function (a param in esi vs edi): change the param type int -> void* first (0068c540).
+  Also try `const int& k = i` as an index (fixed SIB base/index swap in 0079d5c0).
+- A thiscall forwarding two dwords with `call; ret 8` instead of a tail jmp takes one `unsigned __int64` param (0066a630).
+- Field compared from memory then reloaded for a call arg: plain read in the `if`, `*(volatile T*)&field` only in the arg (0042ce70).
+  Same trick restores a reload of a ring-buffer tail/head (00656e30, 00646030).
+- Lazy-log global loaded before unrelated stores: declare it `static` (00662330).
+- Virtual call on a local or global object gets devirtualised: call through `Stream* st = &f;` or `((Svc*)(void*)&g)->f()`.
+- Field loaded before the param (`mov eax,[esi+N]; cmp ebx,eax`): `int t = field; if (id == t)` (0042cd00).
+- `if (n == cap) return;` vs `if (n != cap) {...}` changes shared tail-block order in inlined resize (004d0580).
+- Ctor arg evaluated before the constant pushes in a new-expression: wrap it in an inline helper (007ae4d0).
+- Class op new inline + throws bad_alloc: compiler drops the null test after new; ctor `throw()` + non-usual `operator delete(void*,int)` removes the EH frame.
+- `memset(&p,0,sizeof p)` with `#pragma intrinsic(memset)` gives `movq [s],xmm0; mov [s+8],0`; `= {0}` loses the +8 store.
+- Byte/data stored before the vptr store: data lives in a non-polymorphic base declared FIRST (`struct E : Data, Poly`).
+- Store after an if/else in a shared tail with wrong regs: write the store at the end of both branches (00781f80 66->93%).
+- A call with `push; call` and no `mov ecx` among thiscalls: the callee is static __stdcall.
+- Cleanup block placed right after the first failing test: write the cleanup twice (`if(!v){Free;return;} ... if(r<0){Free;return;}`) (00b99d8d).
+- VS2005 /O2 auto-unrolls counted loops x4 only if the count is in a local (`int n = p->count;`).
+- Count-down loop `for (int i = w; i > 0; i--)` gives `sub esi,1; test; jg`; count-up gives `xor edi,edi`.
+- Two-array Vec4 global inits: inline `Vec4::Set(x,y,z,w)` on an array of globals, not separate float stores (004b4b10).
+- DEAD ENDS (don't brute force): switch-case tail merging that depends on register allocation (008efe30, 007a0950);
+  temp-register naming in the 2nd of two identical inner loops (008c2610, 008c5620 at 97.6%); inline-asm FPU guard family (00671bd0/00671c50/00671f90).

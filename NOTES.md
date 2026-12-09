@@ -398,3 +398,13 @@ bool, while(!done) and for(;;) all rotate. Adapt the idea (a memory-resident str
 - Handle Resolve whose result is reloaded from the entry slot with no spill: end with `return ((HandleEntry&)e).obj;` (00576b20).
 - Ctor EH frame with no state stores: non-polymorphic data base + dead `int z=0; if(z) Foo();` (00426250).
 - Constant arg as `mov eax,imm; push eax`: 4-byte POD by value from an inline MkSlot(int) (00414420).
+
+## Session big_1669-1688 (2026-12-09)
+- 54/60 functions matched in 20 batches + retries 00710190, 007116a0, 0066a630 (all 100%). 69.05% functions.
+- Unrotated-loop trick SOLVED (INSTRUCTIONS "UNROTATED TOP-TEST LOOPS"); also pointed to from CONTRIBUTING section 6.
+- Near-misses from this session: 00781f80 93.1% (slot/code ebx/edi swap), 008736b0 36.1% (ebx/ebp swap), 0066c9a0 77.7%
+  (log-ptr ebx/ebp swap), 008c2610 + 008c5620 97.6% (dead end), 008efe30 46.7% + 007a0950 65.3% (switch tail merge, dead end),
+  00477df0 28.2% (map iterator gets own stack slot in original; ltcg.py hangs on it), 00671c50 (inline asm, out of reach),
+  006ef700 96.2%, 00646030 97.9%, 00660c30 50.5%.
+- Retry leads: try int->void* param type on the register-swap near-misses (00781f80, 008736b0, 0066c9a0);
+  0052b4a0 (38.6%) try the align(16) Frame {float m[9]; Vec3 pos;} + ascending explicit copy ctor from 006d55d0.
