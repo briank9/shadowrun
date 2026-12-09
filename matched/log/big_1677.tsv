@@ -1,0 +1,3 @@
+00b46600	100.0	99	5	/O2 /Gy /arch:SSE2 /GS-	Havok hkStructureLayout getMemberSize; enum type param + getSubType() fixed regs; real size 434 (TSV 365)
+00402210	100.0	80	3	default	WS/NS refstrings + extern "C" import-stub callee (nothrow under /EHsc)
+00425f10	100.0	70	2	/O2 /Gy /EHsc /arch:SSE2 /MD	virtual dtor: real STL set+vector members (GameAlloc), member struct {int;vector<int>;int} whose dtor zeroes the int
