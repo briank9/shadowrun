@@ -2261,6 +2261,7 @@ matched/0047b150_std_bad_alloc_ctor_dtor.cpp	af257e51c067	0047b150	std::bad_allo
 matched/0047b200_Class_ReleaseOwned0x18.cpp	c7940232d686	0047b200	Class_ReleaseOwned0x18	88.5	52
 matched/0047b240_Resource_ReleaseRefCount.cpp	271cba1912bf	0047b240	Resource_ReleaseRefCount	97.8	325
 matched/0047b390_Obj_CallVirt18Flag1.cpp	45d7d425a1fe	0047b390	Obj_CallVirt18Flag1	100.0	19
+matched/0047baf0_std_bad_alloc_ctor_dtor.cpp	16bc69413ec2	0047baf0	std::bad_alloc::ctor_dtor	100.0	373
 matched/0047bc70_Obj_DtorFreeIfFlag.cpp	bbd06b3223cf	0047bc70	Obj_DtorFreeIfFlag	32.0	50
 matched/0047bf00_Subsystems_ReleaseAndShutdown.cpp	962f0721330e	0047bf00	Subsystems_ReleaseAndShutdown	100.0	60
 matched/0047bf70_w_GetSystemTimeAsFileTime.cpp	676442a853c8	0047bf70	w_GetSystemTimeAsFileTime	100.0	24
@@ -5501,6 +5502,7 @@ matched/00567d20_Elemental_TextPrimitive_vf12.cpp	659798ea760e	00567d20	Elementa
 matched/00567dc0_std_bad_alloc_ctor_dtor.cpp	7418c2de8b13	00567dc0	std::bad_alloc::ctor_dtor	100.0	250
 matched/00567ec0_Elemental_TextPrimitive_vf00.cpp	ce30c9cfc5df	00567ec0	Elemental::TextPrimitive::vf00	100.0	33
 matched/00567ef0_Vector_DestroyPointers.cpp	2eb3ac00eb7c	00567ef0	Vector_DestroyPointers	100.0	42
+matched/00568730_Elemental_TextPrimitive_vf13.cpp	826467713715	00568730	Elemental::TextPrimitive::vf13	100.0	373
 matched/00568d30_Global_ReleaseSlotb48.cpp	12f86a2d8192	00568d30	Global_ReleaseSlotb48	100.0	29
 matched/00568e50_Elemental_Texture_vf14.cpp	f4dcc5862853	00568e50	Elemental::Texture::vf14	100.0	3
 matched/00568e60_Elemental_Texture_ctor_dtor.cpp	ea33a2c2bbae	00568e60	Elemental::Texture::ctor_dtor	100.0	50
@@ -13252,6 +13254,7 @@ matched/0082f370_Singleton_Release_01959678.cpp	cfd87cabc830	0082f370	Singleton_
 matched/0082f3e0_sr_Action_Obey_vf3A.cpp	d1803c5213d0	0082f3e0	sr::Action_Obey::vf3A	100.0	5
 matched/0082f3f0_sr_Action_Obey_vf3B.cpp	ef71fffc9969	0082f3f0	sr::Action_Obey::vf3B	100.0	3
 matched/0082f400_sr_Action_Obey_ctor_dtor.cpp	75cdf25fabeb	0082f400	sr::Action_Obey::ctor_dtor	100.0	56
+matched/0082f510_Handle_ResolveOrCreate.cpp	b3d94bed1c0e	0082f510	Handle_ResolveOrCreate	100.0	373
 matched/0082f740_std_bad_alloc_ctor_dtor.cpp	64b99dabd28d	0082f740	std::bad_alloc::ctor_dtor	100.0	248
 matched/0082f840_sr_Action_Obey_vf32.cpp	73947d8aa0c7	0082f840	sr::Action_Obey::vf32	100.0	351
 matched/0082f9e0_Singleton_ReleaseDestroyG.cpp	45a39fecb5a5	0082f9e0	Singleton_ReleaseDestroyG	100.0	29

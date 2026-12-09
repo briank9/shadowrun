@@ -4,15 +4,15 @@ _Updated 2026-12-09 00:10 by `tools/match/progress.py`. Every number here is re-
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 17,923 | 25,918 | `██████████████░░░░░░` 69.15% |
-| **Code bytes** | 1,769,875 | 5,695,086 | `██████░░░░░░░░░░░░░░` 31.08% |
+| **Functions** | 17,926 | 25,918 | `██████████████░░░░░░` 69.16% |
+| **Code bytes** | 1,770,994 | 5,695,086 | `██████░░░░░░░░░░░░░░` 31.10% |
 | Close (90-99.9%) | 260 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **88 functions/hour** (at this pace the remaining 7,995 would take ~4 days).
+Recent pace: **88 functions/hour** (at this pace the remaining 7,992 would take ~4 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **88 functions/hour** (at this pace the remaining 7,995 would take 
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,876 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,208 | 5,339 | `██████░░░░░░░░░` 41.4% |
-| 128-511 | 5,299 | 6,924 | `███████████░░░░` 76.5% |
+| 128-511 | 5,302 | 6,924 | `███████████░░░░` 76.6% |
 | 512-2047 | 117 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -37,7 +37,7 @@ Recent pace: **88 functions/hour** (at this pace the remaining 7,995 would take 
 | area | done | total | |
 |---|---:|---:|---|
 | `Obj` | 1,104 | 1,596 | `██████████░░░░░` 69.2% |
-| `std::bad_alloc` | 1,115 | 1,381 | `████████████░░░` 80.7% |
+| `std::bad_alloc` | 1,116 | 1,381 | `████████████░░░` 80.8% |
 | `Wrap` | 873 | 983 | `█████████████░░` 88.8% |
 | `unnamed (FUN_...)` | 534 | 954 | `████████░░░░░░░` 56.0% |
 | `Class` | 446 | 646 | `██████████░░░░░` 69.0% |
@@ -56,7 +56,7 @@ Recent pace: **88 functions/hour** (at this pace the remaining 7,995 would take 
 | `Net` | 89 | 202 | `███████░░░░░░░░` 44.1% |
 | `Map` | 156 | 201 | `████████████░░░` 77.6% |
 | `Init` | 154 | 182 | `█████████████░░` 84.6% |
-| `Handle` | 132 | 161 | `████████████░░░` 82.0% |
+| `Handle` | 133 | 161 | `████████████░░░` 82.6% |
 | `sr::Biped` | 90 | 154 | `█████████░░░░░░` 58.4% |
 | `Singleton` | 138 | 150 | `██████████████░` 92.0% |
 | `Pool` | 66 | 133 | `███████░░░░░░░░` 49.6% |
@@ -68,17 +68,20 @@ _As of 2026-12-09 05:10 UTC (updated with every claim, renew and batch commit; a
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 8: big_1700, big_1701, big_1702, big_1703, big_1704, big_1705, big_1707, big_1708 | 1,086 |
+| briank9 | 7: big_1700, big_1702, big_1703, big_1704, big_1705, big_1707, big_1708 | 1,087 |
 | Bryman360 | 12: big_1630, big_1635, big_1636, big_1640, big_1641, big_1642, big_1643, big_1644, big_1645, big_1646, big_1647, big_1648 | 622 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [0082f510](../matched/0082f510_Handle_ResolveOrCreate.cpp) | `Handle_ResolveOrCreate` | 373 |
 | [00886390](../matched/00886390_Obj_UpdateAnchorPoints.cpp) | `Obj_UpdateAnchorPoints` | 372 |
 | [00947ca0](../matched/00947ca0_sr_BipedSlaveChange_vf03.cpp) | `sr::BipedSlaveChange::vf03` | 375 |
 | [00885d70](../matched/00885d70_Vtx_WriteHalfFloatVertex.cpp) | `Vtx_WriteHalfFloatVertex` | 372 |
+| [00568730](../matched/00568730_Elemental_TextPrimitive_vf13.cpp) | `Elemental::TextPrimitive::vf13` | 373 |
 | [00891b20](../matched/00891b20_Order_SubmitFormEvent.cpp) | `Order_SubmitFormEvent` | 375 |
+| [0047baf0](../matched/0047baf0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 373 |
 | [007a06a0](../matched/007a06a0_Geo_RecurseNearestUpdate.cpp) | `Geo_RecurseNearestUpdate` | 375 |
 | [00bc3f40](../matched/00bc3f40_Sample_RandomSortedInts.cpp) | `Sample_RandomSortedInts` | 371 |
 | [005583f0](../matched/005583f0_Pool_AllocNextSlot0x38.cpp) | `Pool_AllocNextSlot0x38` | 372 |
@@ -87,6 +90,3 @@ _As of 2026-12-09 05:10 UTC (updated with every claim, renew and batch commit; a
 | [0093a530](../matched/0093a530_State_ApplyChangeLogged.cpp) | `State_ApplyChangeLogged` | 371 |
 | [00b803d3](../matched/00b803d3_Xui_SerializeNodeTree.cpp) | `Xui_SerializeNodeTree` | 371 |
 | [006e8890](../matched/006e8890_PixelStorm_Wiggler_vf0E.cpp) | `PixelStorm::Wiggler::vf0E` | 371 |
-| [00798140](../matched/00798140_sr_ControlsManager_vf15.cpp) | `sr::ControlsManager::vf15` | 370 |
-| [009512f0](../matched/009512f0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 370 |
-| [00658f00](../matched/00658f00_Net_DispatchMessageHandlers.cpp) | `Net_DispatchMessageHandlers` | 371 |
