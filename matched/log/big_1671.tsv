@@ -1,0 +1,3 @@
+007f8c90	100.0	93	3	default	MATCH; real size 516 (TSV 363) incl jump table; f+=v in double
+0090af50	100.0	34	1	default	MATCH; copy of HUDElemental vf01 shape (009063c0)
+00bd0550	100.0	72	3	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH; float volume transpose via new float[n] + memcpy_s; real size 376 (TSV 363)
