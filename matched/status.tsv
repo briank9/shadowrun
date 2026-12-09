@@ -2274,6 +2274,7 @@ matched/0047c770_Handle_AssignNodeRef.cpp	e8fd5f817587	0047c770	Handle_AssignNod
 matched/0047c840_FasaAnim_Rig_vf00.cpp	a575a41c0420	0047c840	FasaAnim::Rig::vf00	100.0	33
 matched/0047c8e0_FasaAnim_Rig_vf02.cpp	07d9d00eca8d	0047c8e0	FasaAnim::Rig::vf02	100.0	42
 matched/0047c910_Table_LookupValueByKey.cpp	2c7b2b2d2191	0047c910	Table_LookupValueByKey	100.0	69
+matched/0047c9a0_Quat_Multiply.cpp	2a55ba75533e	0047c9a0	Quat_Multiply	100.0	370
 matched/0047cb20_Quat_Inverse.cpp	e631f15fa43f	0047cb20	Quat_Inverse	100.0	260
 matched/0047cc60_std_bad_alloc_ctor_dtor.cpp	6d2b55b3b864	0047cc60	std::bad_alloc::ctor_dtor	100.0	360
 matched/0047ef50_Anim_InitStateTableOnce.cpp	f8a696b7b8f1	0047ef50	Anim_InitStateTableOnce	100.0	184
@@ -3148,6 +3149,7 @@ matched/004b38b0_Anim_AnimTimeHolder_vf0D.cpp	c67e49121549	004b38b0	Anim::AnimTi
 matched/004b3940_Anim_AnimSpeedHolder_vf14.cpp	f8be70095129	004b3940	Anim::AnimSpeedHolder::vf14	100.0	54
 matched/004b3980_Anim_AnimTimeHolder_vf14.cpp	53c5360822cb	004b3980	Anim::AnimTimeHolder::vf14	100.0	21
 matched/004b39a0_std_bad_alloc_ctor_dtor.cpp	c37aca6f6a28	004b39a0	std::bad_alloc::ctor_dtor	100.0	249
+matched/004b3aa0_Anim_AnimHolder_vf0C.cpp	089a60b0815b	004b3aa0	Anim::AnimHolder::vf0C	100.0	370
 matched/004b3c20_std_bad_alloc_ctor_dtor.cpp	0590ecd62c91	004b3c20	std::bad_alloc::ctor_dtor	100.0	250
 matched/004b3d20_std_bad_alloc_ctor_dtor.cpp	e3d60545868c	004b3d20	std::bad_alloc::ctor_dtor	100.0	250
 matched/004b3e20_Singleton_Release.cpp	8c2969a2fd49	004b3e20	Singleton_Release	100.0	29
@@ -3444,6 +3446,7 @@ matched/004cd220_Adept_DisplayStringManager_ctor_dtor.cpp	c4b414fb2731	004cd220	
 matched/004cd2b0_Adept_DisplayStringManager_vf00.cpp	af1273ff2932	004cd2b0	Adept::DisplayStringManager::vf00	100.0	33
 matched/004cd2e0_RbTree_InsertHintStr.cpp	8a9b2f91a9a2	004cd2e0	RbTree_InsertHintStr	100.0	417
 matched/004cd530_std_bad_alloc_ctor_dtor.cpp	5134289a0f82	004cd530	std::bad_alloc::ctor_dtor	100.0	297
+matched/004cd660_Connect_SetParamValue.cpp	8baa3922869d	004cd660	Connect_SetParamValue	51.6	370
 matched/004cd880_Shutdown_ReleaseGlobals.cpp	a1efe2ab9c24	004cd880	Shutdown_ReleaseGlobals	100.0	10
 matched/004cd890_Adept_Network_ctor_dtor.cpp	b44f1a04ac51	004cd890	Adept::Network::ctor_dtor	100.0	18
 matched/004cd8b0_Adept_Network_ctor_dtor.cpp	da53840931eb	004cd8b0	Adept::Network::ctor_dtor	100.0	17

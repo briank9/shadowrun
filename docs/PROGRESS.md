@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-08 21:44 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-08 21:47 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 17,908 | 25,918 | `██████████████░░░░░░` 69.09% |
-| **Code bytes** | 1,764,296 | 5,695,086 | `██████░░░░░░░░░░░░░░` 30.98% |
+| **Functions** | 17,910 | 25,918 | `██████████████░░░░░░` 69.10% |
+| **Code bytes** | 1,765,036 | 5,695,086 | `██████░░░░░░░░░░░░░░` 30.99% |
 | Close (90-99.9%) | 257 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **132 functions/hour** (at this pace the remaining 8,010 would take ~3 days).
+Recent pace: **132 functions/hour** (at this pace the remaining 8,008 would take ~3 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **132 functions/hour** (at this pace the remaining 8,010 would take
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,876 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,208 | 5,339 | `██████░░░░░░░░░` 41.4% |
-| 128-511 | 5,284 | 6,924 | `███████████░░░░` 76.3% |
+| 128-511 | 5,286 | 6,924 | `███████████░░░░` 76.3% |
 | 512-2047 | 117 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -66,7 +66,7 @@ Recent pace: **132 functions/hour** (at this pace the remaining 8,010 would take
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 6: big_1689, big_1692, big_1695, big_1696, big_1697, big_1698 | 1,078 |
+| briank9 | 5: big_1692, big_1695, big_1696, big_1697, big_1698 | 1,079 |
 | Bryman360 | 12: big_1630, big_1635, big_1636, big_1640, big_1641, big_1642, big_1643, big_1644, big_1645, big_1646, big_1647, big_1648 | 622 |
 
 ## Latest matches
@@ -79,12 +79,12 @@ Recent pace: **132 functions/hour** (at this pace the remaining 8,010 would take
 | [00658f00](../matched/00658f00_Net_DispatchMessageHandlers.cpp) | `Net_DispatchMessageHandlers` | 371 |
 | [00720580](../matched/00720580_Net_SendMagicHandshake.cpp) | `Net_SendMagicHandshake` | 371 |
 | [0060dc70](../matched/0060dc70_Vector_ResizeEhElems128.cpp) | `Vector_ResizeEhElems128` | 370 |
+| [004b3aa0](../matched/004b3aa0_Anim_AnimHolder_vf0C.cpp) | `Anim::AnimHolder::vf0C` | 370 |
 | [0070fed0](../matched/0070fed0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 371 |
 | [006eb080](../matched/006eb080_Math_CosineForVectorA.cpp) | `Math_CosineForVectorA` | 371 |
 | [005ea660](../matched/005ea660_Score_AverageOverNodes.cpp) | `Score_AverageOverNodes` | 370 |
 | [00bd03d0](../matched/00bd03d0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 370 |
+| [0047c9a0](../matched/0047c9a0_Quat_Multiply.cpp) | `Quat_Multiply` | 370 |
 | [007df7c0](../matched/007df7c0_sr_GhostModel_vf02.cpp) | `sr::GhostModel::vf02` | 370 |
 | [0068c540](../matched/0068c540_Netlib_UserIdentifier_ctor_dtor.cpp) | `Netlib::UserIdentifier::ctor_dtor` | 369 |
 | [007b3380](../matched/007b3380_Camera_ApplyOffsetFromAnchor.cpp) | `Camera_ApplyOffsetFromAnchor` | 369 |
-| [00be1800](../matched/00be1800_Constraint_NormalizeAndCompute.cpp) | `Constraint_NormalizeAndCompute` | 366 |
-| [007a2250](../matched/007a2250_sr_srSector_vf34.cpp) | `sr::srSector::vf34` | 367 |
