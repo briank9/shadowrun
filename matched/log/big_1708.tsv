@@ -1,0 +1,3 @@
+00543ec0	100.0	201	22	/O2 /Gy /EHsc /arch:SSE2 /MD	Hnd array resize + handle release loop; loop bound must use the unsigned short param directly (int n = count copy folds the double test)
+0056e240	100.0	51	1	default	sister of 00575ee0/00576c90; pre-order + mid-order handle Resolve, Vec4 const loop
+0057ad90	100.0	43	1	default	Array<Elem32>::PushBack via forceinline Resize; Elem has ctor/dtor (eh vector iterators) + out-of-line Vec16::operator= tail call
