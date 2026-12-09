@@ -1,0 +1,3 @@
+008ce330	100.0	120	2	-	identity Mat43 from extern const floats + static zero Vec3, writes via Archive vslot 7
+00af8ec0	99.1	420	11	/O2 /Gy	x87 hkVector4 segment projection; only the x87 pop order in the first early-return branch differs
+0042b570	61.3	600	11	-	NetLock guard + UserId[3] (vector ctor iter); copy loop of 2 UserIds gets a dst-src delta in ours, original keeps 2 ptrs (implicit array op= inlined by LTCG?); rest identical
