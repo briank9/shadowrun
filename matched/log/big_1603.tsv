@@ -1,0 +1,3 @@
+009761c0	97.4	295	22	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL vector<E80*>+sort, Vec copy; counter spill scheduled before jle
+00b79762	98.8	99	8	/O1 /Gy	XUI prop table; push 3/xor eax scheduling swap before rep stosd
+004cebd0	100.0	76	4	-	align(16) Mat43 local copy via Vec3 user copy ctor; returns *this
