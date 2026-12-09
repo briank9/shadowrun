@@ -12226,6 +12226,7 @@ matched/007df530_Singleton_ReleaseDestroyF.cpp	68fcc3e7a904	007df530	Singleton_R
 matched/007df560_sr_GhostModel_vf10.cpp	1f06dd4005d3	007df560	sr::GhostModel::vf10	100.0	17
 matched/007df580_sr_GhostModel_vf01.cpp	159cfdc542bb	007df580	sr::GhostModel::vf01	100.0	574
 matched/007df580_sr_GhostModel_vf01.cpp	159cfdc542bb	007df580	sr::GhostModel::vf01	100.0	574
+matched/007df7c0_sr_GhostModel_vf02.cpp	4ab0b5b6c985	007df7c0	sr::GhostModel::vf02	100.0	370
 matched/007df940_sr_GhostModel_ctor_dtor.cpp	cbdc177d910b	007df940	sr::GhostModel::ctor_dtor	100.0	129
 matched/007df9d0_sr_GhostModel_vf11.cpp	2d2d8b8abb47	007df9d0	sr::GhostModel::vf11	100.0	6
 matched/007df9e0_sr_GhostModel_vf00.cpp	624b147f027a	007df9e0	sr::GhostModel::vf00	100.0	33
@@ -14362,6 +14363,7 @@ matched/0087e4d0_Iter_InitRange.cpp	45b0f7fdcb85	0087e4d0	Iter_InitRange	100.0	2
 matched/0087e830_List_ForEachCallItems.cpp	7cafcdf07753	0087e830	List_ForEachCallItems	100.0	60
 matched/0087e950_sr_Magic_vf00.cpp	4ba4e4cd46d2	0087e950	sr::Magic::vf00	100.0	33
 matched/0087ee70_sr_Gust_vf1C.cpp	0791e4ac71eb	0087ee70	sr::Gust::vf1C	100.0	339
+matched/0087f7d0_sr_Resurrection_vf24.cpp	0af9f84fd7c0	0087f7d0	sr::Resurrection::vf24	93.8	370
 matched/0087f950_sr_Resurrection_vf2D.cpp	31d643f5abf1	0087f950	sr::Resurrection::vf2D	100.0	365
 matched/0087fac0_Vector_ReserveN.cpp	f9835e51b569	0087fac0	Vector_ReserveN	100.0	227
 matched/0087fbb0_sr_Resurrection_vf36.cpp	36a35fd54beb	0087fbb0	sr::Resurrection::vf36	100.0	364
@@ -16380,6 +16382,7 @@ matched/0094fb10_std_bad_alloc_ctor_dtor.cpp	64c27d0a2dfe	0094fb10	std::bad_allo
 matched/0094fc40_std_bad_alloc_ctor_dtor.cpp	a53468e51d4f	0094fc40	std::bad_alloc::ctor_dtor	100.0	333
 matched/0094ff00_std_bad_alloc_ctor_dtor.cpp	96e32dc61f70	0094ff00	std::bad_alloc::ctor_dtor	100.0	312
 matched/009509a0_std_bad_alloc_ctor_dtor.cpp	c7aab48c475e	009509a0	std::bad_alloc::ctor_dtor	9.6	988
+matched/009512f0_std_bad_alloc_ctor_dtor.cpp	73b1da44d7c1	009512f0	std::bad_alloc::ctor_dtor	100.0	370
 matched/00951800_sr_ShadowSnapshot_vf04.cpp	6039c5db0416	00951800	sr::ShadowSnapshot::vf04	100.0	1
 matched/00951820_sr_ShadowSnapshot_vf00.cpp	b1a825383a57	00951820	sr::ShadowSnapshot::vf00	100.0	39
 matched/00951b70_Wrap_SetSlotValueDirty.cpp	edb5edfb8049	00951b70	Wrap_SetSlotValueDirty	100.0	24
