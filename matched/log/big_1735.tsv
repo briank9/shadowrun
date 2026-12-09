@@ -1,0 +1,3 @@
+0063d960	100.0	160	10	-	lazy log x2 (shared guard, statics in one fn); flag read as bool r = *(volatile bool*)&f fixed eax/ecx/edx rotation
+00684b30	100.0	90	2	-	six new T(name) via class op new Tag(0x17) + usual op delete (EH states 0-5)
+006f7cc0	96.9	1200	31	-	returns out ptr; align(16) float local gives and esp,-16; floorf(x+0.5) inline SSE2 floor; in->h read into a local before out->h store; prologue copy load order still differs

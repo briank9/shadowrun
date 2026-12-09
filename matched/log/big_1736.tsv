@@ -1,0 +1,3 @@
+007389b0	100.0	220	22	-	Array<Pair> operator= from by-value Merge temp; index/global read order via int i=*p; ParamMgr* m=g; inline helper(m,id)
+00738b40	100.0	15	1	-	twin of 007389b0 (mode 0, field +0xb8)
+00757930	100.0	144	14	-	single return r (r=true in both order blocks) gives tail-duplicated epilogues + shrink-wrap; Hd operator!= on local copies; placement new(desc) w/o delete = no EH
