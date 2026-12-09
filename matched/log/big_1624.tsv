@@ -1,0 +1,3 @@
+00a6e240	100.0	600	7	/O2 /Gy	hkShapeCollection::castRayWithCollector; both timers share one function-scope volatile ticks local
+005a0d30	100.0	420	2	-	ctor; members from EH unwind map; Obf member via inline default-ctor wrapper (push after lea)
+0067dd10	87.4	1500	20	-	virtual Send(owner,packet,force,..) with stack WrapperMessage; stuck on ebx/ebp swap of the two pointer args + rotated scratch regs
