@@ -1,0 +1,3 @@
+005e1160	100.0	322	29	-	real size 326 (TSV 318); Vtx{Vec3,color} reused; loop body as forceinline AddTwice with its own local (no-alias load order)
+00767e20	100.0	30	2	-	copy of DeathMatch vf02 sister (00761f30)
+007af840	100.0	14459	3	-	real size 484 (TSV 318, jump table); seconds include a usage-limit pause; handle Resolve mid order, ActState bitfield {2,16,14}, case-8 if/else to keep per-branch mov al,1

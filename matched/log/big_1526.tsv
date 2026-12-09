@@ -1,0 +1,3 @@
+0046a800	80.4	262	17	/O2 /Gy /EHsc /arch:SSE2 /MD	NRVO String; only heap-global load reg in tail release differs (ecx vs eax)
+008f6910	57.9	292	30	-	handle-table resolves; jump threading of mismatch->r=0 and success-tail block layout not reproduced
+004d1ef0	36.4	600	9	-	Array<E34>::ResizeKeep; original calls ??_E (push 3) in copy branch but inlines delete[] in else; ours inlines both
