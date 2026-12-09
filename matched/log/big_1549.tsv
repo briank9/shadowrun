@@ -1,0 +1,3 @@
+00b8e4b1	100.0	113	9	/O1 /Oy- /Gy	XUI OnMessage switch; break instead of early return in case 0xc; named locals for pvData in case 0xf
+00b9d2c9	95.4	245	40	/O1 /Oy- /Gy	XUI edit popup placement (x87, _ftol2); stuck: x/hParent slot swap + canonical fadd order
+00bbb930	100.0	118	8	default	Havok 6x hkVector4 equals: tol.setAll(eps) + inline withinTolerance (sister 00bbb800); the aligned tol local gives and esp,-16
