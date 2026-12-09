@@ -9167,6 +9167,7 @@ matched/0068c2e0_Netlib_CreateConnection.cpp	268075ce41f1	0068c2e0	Netlib_Create
 matched/0068c3f0_Wrap_AuthorizeConnection.cpp	694e15616a99	0068c3f0	Wrap_AuthorizeConnection	100.0	28
 matched/0068c410_Vec0xA0_PushBack.cpp	09f740310979	0068c410	Vec0xA0_PushBack	100.0	145
 matched/0068c4b0_Vec_PushBackStride58.cpp	2db3b38dece5	0068c4b0	Vec_PushBackStride58	100.0	142
+matched/0068c540_Netlib_UserIdentifier_ctor_dtor.cpp	3ff9b9e00b69	0068c540	Netlib::UserIdentifier::ctor_dtor	100.0	369
 matched/0068c6c0_Netlib_UserIdentifier_ctor_dtor.cpp	52eb8cd26cb5	0068c6c0	Netlib::UserIdentifier::ctor_dtor	100.0	368
 matched/0068c830_PCNetwork_PartyDestinationRequestMessage_vf02_dup.cpp	bcea38013ffe	0068c830	PCNetwork::PartyDestinationRequestMessage::vf02_dup	100.0	48
 matched/0068cd60_PCNetwork_PartyConnection_vf0B.cpp	5d215bb80fbb	0068cd60	PCNetwork::PartyConnection::vf0B	100.0	56
@@ -15265,6 +15266,7 @@ matched/008c5470_sr_BipedAnimStateEngine_ctor_dtor.cpp	31812466c872	008c5470	sr:
 matched/008c54a0_sr_BipedAnimStateEngine_vf00.cpp	1fdeb297f064	008c54a0	sr::BipedAnimStateEngine::vf00	100.0	39
 matched/008c54d0_sr_srBipedAnimStateEngine_vf1E.cpp	8657cd376906	008c54d0	sr::srBipedAnimStateEngine::vf1E	100.0	49
 matched/008c5570_State_IsInActionRange.cpp	32e70999dc4b	008c5570	State_IsInActionRange	67.4	170
+matched/008c5620_Scene_SetOwnerForChildren.cpp	4529b840b3fb	008c5620	Scene_SetOwnerForChildren	97.6	368
 matched/008c57c0_std_bad_alloc_ctor_dtor.cpp	a213c499567f	008c57c0	std::bad_alloc::ctor_dtor	100.0	159
 matched/008c58a0_sr_BipedAnimTransitionState_vf21.cpp	c33a773ead3a	008c58a0	sr::BipedAnimTransitionState::vf21	100.0	131
 matched/008c5930_std_bad_alloc_ctor_dtor.cpp	3d461b3414f4	008c5930	std::bad_alloc::ctor_dtor	100.0	218
@@ -18035,6 +18037,7 @@ matched/00b28b50_Wrap_Forward0060a190.cpp	f5fe165b23d7	00b28b50	Wrap_Forward0060
 matched/00b28b60_w_LeaveCriticalSection.cpp	9602cbac835c	00b28b60	w_LeaveCriticalSection	100.0	23
 matched/00b28e50_Geom_ComputeOrientedNormal.cpp	f487df85471a	00b28e50	Geom_ComputeOrientedNormal	100.0	177
 matched/00b2a050_Thunk_FreeBlockChecked_00b2a050.cpp	0a075185d5c0	00b2a050	Thunk_FreeBlockChecked_00b2a050	100.0	58
+matched/00b2a170_Sort_QuickSort16.cpp	70f9880efed1	00b2a170	Sort_QuickSort16	100.0	374
 matched/00b2a8e0_Vec4_Subtract.cpp	50cd63732c1a	00b2a8e0	Vec4_Subtract	10.9	38
 matched/00b2ad60_Array_OffsetVec4.cpp	8af7ef2f6ca6	00b2ad60	Array_OffsetVec4	100.0	302
 matched/00b2c2b0_Array_CompactZeroW16.cpp	888f29f7e0c5	00b2c2b0	Array_CompactZeroW16	100.0	301
