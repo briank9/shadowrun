@@ -3769,6 +3769,7 @@ matched/004e0f40_Sound_PostEventWithMaterial.cpp	5370d7f176e5	004e0f40	Sound_Pos
 matched/004e1070_Map_DestroyNode.cpp	a25e9bd4de19	004e1070	?	0.0	0
 matched/004e10b0_Container_FreeBuffer0x1C.cpp	fa4b3488ba12	004e10b0	Container_FreeBuffer0x1C	100.0	46
 matched/004e1120_Adept_WSoundIO_vf00.cpp	8d8768dd5d3b	004e1120	Adept::WSoundIO::vf00	100.0	263
+matched/004e1230_Adept_WSoundIO_vf01.cpp	5464f237051f	004e1230	Adept::WSoundIO::vf01	100.0	376
 matched/004e13b0_List_ResetSentinel.cpp	5e3f68cde9b6	004e13b0	List_ResetSentinel	100.0	43
 matched/004e13e0_Tree_InitSentinelNode.cpp	c99fc3e298dd	004e13e0	?	0.0	0
 matched/004e1420_Map_InsertNode.cpp	9311e114a2dc	004e1420	?	0.0	0
@@ -20446,6 +20447,7 @@ matched/00c0a880_Table_LookupByteFlag.cpp	6d656a468b5a	00c0a880	Table_LookupByte
 matched/00c17b40_Constraint_ComputeErrorScaled.cpp	511c99f398f9	00c17b40	Constraint_ComputeErrorScaled	100.0	269
 matched/00c17e70_Constraint_ComputeSeparationTerm.cpp	dd57934d252d	00c17e70	Constraint_ComputeSeparationTerm	99.3	302
 matched/00c17fa0_Constraint_ComputeResidualTerm.cpp	886596a6f77b	00c17fa0	Constraint_ComputeResidualTerm	98.7	156
+matched/00c1b8c0_Mat4_Invert.cpp	cc1c44a03293	00c1b8c0	Mat4_Invert	94.7	375
 matched/00c1ce10_Math_ComputeRelativeDotSum.cpp	fc87571d910a	00c1ce10	Math_ComputeRelativeDotSum	99.2	236
 matched/00c1d630_Sort_BodyPairsByDistance.cpp	34e0de4c011d	00c1d630	Sort_BodyPairsByDistance	100.0	237
 matched/00c1edb0_Math_WeightedDot6.cpp	25c55ce4a3e3	00c1edb0	Math_WeightedDot6	100.0	207

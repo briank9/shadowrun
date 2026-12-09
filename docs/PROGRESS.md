@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-09 00:12 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-09 00:13 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 17,932 | 25,918 | `██████████████░░░░░░` 69.19% |
-| **Code bytes** | 1,773,245 | 5,695,086 | `██████░░░░░░░░░░░░░░` 31.14% |
-| Close (90-99.9%) | 261 | | |
+| **Functions** | 17,933 | 25,918 | `██████████████░░░░░░` 69.19% |
+| **Code bytes** | 1,773,621 | 5,695,086 | `██████░░░░░░░░░░░░░░` 31.14% |
+| Close (90-99.9%) | 262 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **88 functions/hour** (at this pace the remaining 7,986 would take ~4 days).
+Recent pace: **88 functions/hour** (at this pace the remaining 7,985 would take ~4 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **88 functions/hour** (at this pace the remaining 7,986 would take 
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,876 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,208 | 5,339 | `██████░░░░░░░░░` 41.4% |
-| 128-511 | 5,308 | 6,924 | `███████████░░░░` 76.7% |
+| 128-511 | 5,309 | 6,924 | `████████████░░░` 76.7% |
 | 512-2047 | 117 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -64,17 +64,18 @@ Recent pace: **88 functions/hour** (at this pace the remaining 7,986 would take 
 
 ## Who is working on what
 
-_As of 2026-12-09 05:12 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-09 05:13 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 4: big_1700, big_1703, big_1704, big_1707 | 1,090 |
+| briank9 | 3: big_1700, big_1703, big_1704 | 1,091 |
 | Bryman360 | 12: big_1630, big_1635, big_1636, big_1640, big_1641, big_1642, big_1643, big_1644, big_1645, big_1646, big_1647, big_1648 | 622 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [004e1230](../matched/004e1230_Adept_WSoundIO_vf01.cpp) | `Adept::WSoundIO::vf01` | 376 |
 | [00720400](../matched/00720400_Net_SendTechSyncMessage.cpp) | `Net_SendTechSyncMessage` | 375 |
 | [0057ad90](../matched/0057ad90_Vec_PushBack32.cpp) | `Vec_PushBack32` | 376 |
 | [0056e240](../matched/0056e240_Elemental_LightShaftPrimitive_vf13.cpp) | `Elemental::LightShaftPrimitive::vf13` | 376 |
@@ -89,4 +90,3 @@ _As of 2026-12-09 05:12 UTC (updated with every claim, renew and batch commit; a
 | [0047baf0](../matched/0047baf0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 373 |
 | [007a06a0](../matched/007a06a0_Geo_RecurseNearestUpdate.cpp) | `Geo_RecurseNearestUpdate` | 375 |
 | [0052adf0](../matched/0052adf0_Stream_WriteRenderState.cpp) | `Stream_WriteRenderState` | 375 |
-| [00bc3f40](../matched/00bc3f40_Sample_RandomSortedInts.cpp) | `Sample_RandomSortedInts` | 371 |
