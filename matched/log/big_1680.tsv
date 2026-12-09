@@ -1,0 +1,3 @@
+00476ff0	100.0	53	2	default	sister of 00476e90; Stream* st=&f to keep the vcall
+0066b980	100.0	113	3	default	Conduit::Close; local PortAddress (name byte in non-poly base, ctor params reversed for load order) + ConduitLog
+006d55d0	100.0	116	11	default	align16 Frame memberwise copy (pos as Vec3) + double subtract; early-return Draw(src) + Draw(&f) instead of a merged src pointer fixed eax/ecx choice
