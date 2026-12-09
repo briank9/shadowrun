@@ -1,0 +1,3 @@
+0094b9c0	100.0	24	2	-	serializer, template Ser member
+00a9a670	100.0	29	2	/O2 /Gy /EHsc	copy of sister 00a9a530 (static, variant in esi)
+00471a90	100.0	44	3	/O2 /Gy /EHsc /arch:SSE2 /MD	real size 353; template 004bc4d0, alloc via inline helper
