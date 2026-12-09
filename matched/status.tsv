@@ -927,7 +927,7 @@ matched/0042c8d0_Shell_BeginSecondaryTransition.cpp	45fa6ec3ca80	0042c8d0	Shell_
 matched/0042ca70_Game_StartSceneTransition.cpp	acda8e127126	0042ca70	Game_StartSceneTransition	100.0	409
 matched/0042cc10_CPrivateLobby_vf02.cpp	10196ec7a4b7	0042cc10	CPrivateLobby::vf02	100.0	226
 matched/0042cd00_CPrivateLobby_vf03.cpp	f214bcc41b0f	0042cd00	CPrivateLobby::vf03	100.0	363
-matched/0042ce70_CPublicLobby_vf02.cpp	ad405a0098e4	0042ce70	CPublicLobby::vf02	41.8	368
+matched/0042ce70_CPublicLobby_vf02.cpp	8725e222d82e	0042ce70	CPublicLobby::vf02	100.0	368
 matched/0042d710_CSRNullScreen_vf02.cpp	f8d2ddd38cef	0042d710	CSRNullScreen::vf02	100.0	27
 matched/0042d730_CSRNullScreen_vf03.cpp	ec74eede10e9	0042d730	CSRNullScreen::vf03	100.0	15
 matched/0042d740_CSRNullScreen_vf07.cpp	3d5f0450969d	0042d740	CSRNullScreen::vf07	100.0	5
@@ -9907,6 +9907,7 @@ matched/006db430_PixelStorm_Trail_vf01.cpp	62a6991bfd9a	006db430	PixelStorm::Tra
 matched/006db5d0_std_bad_alloc_ctor_dtor.cpp	70600e4b4ccf	006db5d0	std::bad_alloc::ctor_dtor	100.0	250
 matched/006db6d0_PixelStorm_Beam_vf0E.cpp	e970ab3adb9b	006db6d0	PixelStorm::Beam::vf0E	100.0	20
 matched/006db6f0_PixelStorm_Trail_vf0F.cpp	1fe2775c819c	006db6f0	PixelStorm::Trail::vf0F	100.0	25
+matched/006db710_PixelStorm_Trail_vf10.cpp	1cf1a608020d	006db710	PixelStorm::Trail::vf10	100.0	367
 matched/006db880_PixelStorm_Beam_vf12.cpp	c78f5fe3cdab	006db880	?	0.0	0
 matched/006dc230_Global_ReleaseAndNull_D.cpp	f2d4d9076f02	006dc230	?	0.0	0
 matched/006dc290_PixelStorm_Singleton_vf10.cpp	ef4564379da0	006dc290	PixelStorm::Singleton::vf10	100.0	3
@@ -11670,6 +11671,7 @@ matched/007a1e50_Class_CtorAllocHandle.cpp	f7e8b30af892	007a1e50	Class_CtorAlloc
 matched/007a1ec0_Vec_InitAllocSentinel.cpp	da963a32cd16	007a1ec0	Vec_InitAllocSentinel	100.0	29
 matched/007a1f30_Vec_InitEmptyCapMinusOne.cpp	92ae918c6c03	007a1f30	Vec_InitEmptyCapMinusOne	100.0	29
 matched/007a1f50_FUN_007a1f50.cpp	359a8b2cb527	007a1f50	FUN_007a1f50	100.0	29
+matched/007a2250_sr_srSector_vf34.cpp	c1dffd8d7d14	007a2250	sr::srSector::vf34	100.0	367
 matched/007a2560_Map_InsertPlainKeyed.cpp	904e72682306	007a2560	Map_InsertPlainKeyed	100.0	333
 matched/007a26e0_std_bad_alloc_ctor_dtor.cpp	211efa1c8d9e	007a26e0	std::bad_alloc::ctor_dtor	100.0	250
 matched/007a27e0_Global_ReleaseSingleton_01957970.cpp	ad15fc3c51e2	007a27e0	Global_ReleaseSingleton_01957970	100.0	29
