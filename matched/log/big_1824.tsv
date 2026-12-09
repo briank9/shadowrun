@@ -1,0 +1,3 @@
+00b2ff50	100.0	128	15	/O2 /Gy	Havok x87 hkLocalArray remap; named ref to source vector fixed esi/edx swap
+00b8bc38	100.0	374	24	/O1 /Oy- /Gy	callee 0xb881be takes &member in esi (static noinline in file); style bits via bitfield assign; block-scoped locals per case
+004ac220	100.0	163	25	/Od /arch:SSE2	/Od; ref locals in an inner block (slots after named locals); slot order by local names (renamed by trial)
