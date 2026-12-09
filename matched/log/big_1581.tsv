@@ -1,0 +1,3 @@
+007d46b0	81.1	338	30	default	SecureFloat Get+mid-order handle resolve; only the movss of the Get result is scheduled after the resolve (tried volatile load, by-value helper, Hnd, FromBits, ltcg, escaped e, shared union)
+007d9e80	100.0	84	3	default	Lookup by const&, Pair hidden-ptr return (copy ctor), stream local 0x6618
+007e4f70	100.0	48	1	default	count copied to local n, loop over 0x30-byte entries (real size 341)
