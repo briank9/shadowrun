@@ -1,0 +1,3 @@
+0059b430	100.0	117	19	-	WS path concat; inline WS(const wchar_t*) ctor calling out-of-line Assign then separate t.s[i]=0; path.s via c_str() accessor
+00632ad0	100.0	89	8	-	lazy log channel template 0063d870; volatile bool copied to local; inline Delete(T*) helper doing delete p with class op delete
+007783e0	100.0	412	46	-	inline by-value AngleDiff wrapper takes dead arg slots; Collect() returns Vec3 temp sharing slot with block Vec3 tg (tg.y=yaw); volatile Holder::type
