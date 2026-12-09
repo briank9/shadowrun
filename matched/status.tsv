@@ -18727,6 +18727,7 @@ matched/00b80311_Lookup_ResolveHandleToValue.cpp	26a6c734d35a	00b80311	Lookup_Re
 matched/00b80360_Obj_DestroyAndFreeIfFlag.cpp	cba78fc16651	00b80360	?	0.0	0
 matched/00b80385_Wrap_LookupStringResult.cpp	d7ed866dcfc1	00b80385	Wrap_LookupStringResult	100.0	37
 matched/00b803aa_Obj_AllocZeroed0x1CAndInvoke.cpp	0d0b144f6f16	00b803aa	Obj_AllocZeroed0x1CAndInvoke	100.0	41
+matched/00b803d3_Xui_SerializeNodeTree.cpp	87c4fb69a73f	00b803d3	Xui_SerializeNodeTree	100.0	371
 matched/00b80546_UV_ComputeRotationOffsets.cpp	5fe6cec3ca6c	00b80546	UV_ComputeRotationOffsets	100.0	212
 matched/00b8067a_Obj_ThunkDestroyAndFree.cpp	79aa9b873ae1	00b8067a	?	0.0	0
 matched/00b80696_Global_SetInvalidHandle.cpp	e46c98e75899	00b80696	Global_SetInvalidHandle	100.0	8
@@ -19837,6 +19838,7 @@ matched/00baf611_Dtor_ReleaseSubobjectAndFree.cpp	411f7d2613a8	00baf611	Dtor_Rel
 matched/00baf694_Calc_SevenMinusRoundedMax.cpp	751dc59a57ed	00baf694	Calc_SevenMinusRoundedMax	96.2	53
 matched/00baf6c9_Calc_SevenMinusRounded.cpp	dc58ed6d4256	00baf6c9	Calc_SevenMinusRounded	100.0	22
 matched/00baf74b_Layout_GetExtentsInEighths.cpp	2924519753a6	00baf74b	Layout_GetExtentsInEighths	100.0	215
+matched/00baf822_Render_DrawRectIntoSlot.cpp	b59064ccd14b	00baf822	Render_DrawRectIntoSlot	100.0	371
 matched/00baf99f_Obj_AllocAndInitHandle.cpp	382f7c74c336	00baf99f	Obj_AllocAndInitHandle	100.0	23
 matched/00baf9b6_Class_InitBaseDefaults.cpp	fe45508b9e87	00baf9b6	Class_InitBaseDefaults	100.0	34
 matched/00bafad3_Buffer_AllocAlignedPair.cpp	ef3c2a1ad8f8	00bafad3	Buffer_AllocAlignedPair	100.0	264
@@ -20073,6 +20075,7 @@ matched/00bc2d20_Wrap_FreeMember0x00.cpp	4b5d3aa6ab00	00bc2d20	Wrap_FreeMember0x
 matched/00bc2da0_Vec_ResizeIdentityPerm.cpp	6fde4f98610a	00bc2da0	Vec_ResizeIdentityPerm	100.0	300
 matched/00bc2ed0_Vec_ResizeIndexTable.cpp	d8e108430756	00bc2ed0	Vec_ResizeIndexTable	100.0	49
 matched/00bc3540_Ringbuf_ResizeHistory.cpp	f63b44429049	00bc3540	Ringbuf_ResizeHistory	100.0	336
+matched/00bc3f40_Sample_RandomSortedInts.cpp	461eb5109e89	00bc3f40	Sample_RandomSortedInts	100.0	377
 matched/00bc43a0_Dice_vf00.cpp	7998ff8c4484	00bc43a0	Dice::vf00	100.0	34
 matched/00bc43d0_Dice_vf01.cpp	25f6ee12a376	00bc43d0	Dice::vf01	100.0	154
 matched/00bc4490_ThreadsafeDice_vf01.cpp	90fcd5091266	00bc4490	ThreadsafeDice::vf01	100.0	41

@@ -4,15 +4,15 @@ _Updated 2026-12-08 23:54 by `tools/match/progress.py`. Every number here is re-
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 17,915 | 25,918 | `██████████████░░░░░░` 69.12% |
-| **Code bytes** | 1,766,893 | 5,695,086 | `██████░░░░░░░░░░░░░░` 31.02% |
+| **Functions** | 17,918 | 25,918 | `██████████████░░░░░░` 69.13% |
+| **Code bytes** | 1,768,006 | 5,695,086 | `██████░░░░░░░░░░░░░░` 31.04% |
 | Close (90-99.9%) | 260 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **94 functions/hour** (at this pace the remaining 8,003 would take ~4 days).
+Recent pace: **94 functions/hour** (at this pace the remaining 8,000 would take ~4 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **94 functions/hour** (at this pace the remaining 8,003 would take 
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,876 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,208 | 5,339 | `██████░░░░░░░░░` 41.4% |
-| 128-511 | 5,291 | 6,924 | `███████████░░░░` 76.4% |
+| 128-511 | 5,294 | 6,924 | `███████████░░░░` 76.5% |
 | 512-2047 | 117 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -48,7 +48,7 @@ Recent pace: **94 functions/hour** (at this pace the remaining 8,003 would take 
 | `w` | 397 | 435 | `██████████████░` 91.3% |
 | `Array` | 293 | 373 | `████████████░░░` 78.6% |
 | `Table` | 183 | 297 | `█████████░░░░░░` 61.6% |
-| `Xui` | 212 | 295 | `███████████░░░░` 71.9% |
+| `Xui` | 213 | 295 | `███████████░░░░` 72.2% |
 | `std::length_error` | 225 | 227 | `███████████████` 99.1% |
 | `Stub` | 218 | 220 | `███████████████` 99.1% |
 | `Vector` | 184 | 215 | `█████████████░░` 85.6% |
@@ -73,9 +73,12 @@ Recent pace: **94 functions/hour** (at this pace the remaining 8,003 would take 
 
 | address | function | bytes |
 |---|---|---:|
+| [00bc3f40](../matched/00bc3f40_Sample_RandomSortedInts.cpp) | `Sample_RandomSortedInts` | 371 |
 | [005583f0](../matched/005583f0_Pool_AllocNextSlot0x38.cpp) | `Pool_AllocNextSlot0x38` | 372 |
+| [00baf822](../matched/00baf822_Render_DrawRectIntoSlot.cpp) | `Render_DrawRectIntoSlot` | 371 |
 | [00550f20](../matched/00550f20_Obj_CopyStateFrom.cpp) | `Obj_CopyStateFrom` | 372 |
 | [0093a530](../matched/0093a530_State_ApplyChangeLogged.cpp) | `State_ApplyChangeLogged` | 371 |
+| [00b803d3](../matched/00b803d3_Xui_SerializeNodeTree.cpp) | `Xui_SerializeNodeTree` | 371 |
 | [006e8890](../matched/006e8890_PixelStorm_Wiggler_vf0E.cpp) | `PixelStorm::Wiggler::vf0E` | 371 |
 | [00798140](../matched/00798140_sr_ControlsManager_vf15.cpp) | `sr::ControlsManager::vf15` | 370 |
 | [009512f0](../matched/009512f0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 370 |
@@ -85,6 +88,3 @@ Recent pace: **94 functions/hour** (at this pace the remaining 8,003 would take 
 | [004b3aa0](../matched/004b3aa0_Anim_AnimHolder_vf0C.cpp) | `Anim::AnimHolder::vf0C` | 370 |
 | [0070fed0](../matched/0070fed0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 371 |
 | [006eb080](../matched/006eb080_Math_CosineForVectorA.cpp) | `Math_CosineForVectorA` | 371 |
-| [005ea660](../matched/005ea660_Score_AverageOverNodes.cpp) | `Score_AverageOverNodes` | 370 |
-| [00bd03d0](../matched/00bd03d0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 370 |
-| [008a73f0](../matched/008a73f0_sr_Dialogue_ctor_dtor.cpp) | `sr::Dialogue::ctor_dtor` | 371 |
