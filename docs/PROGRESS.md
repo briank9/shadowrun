@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-09 00:10 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-09 00:11 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 17,927 | 25,918 | `██████████████░░░░░░` 69.17% |
-| **Code bytes** | 1,771,367 | 5,695,086 | `██████░░░░░░░░░░░░░░` 31.10% |
+| **Functions** | 17,930 | 25,918 | `██████████████░░░░░░` 69.18% |
+| **Code bytes** | 1,772,495 | 5,695,086 | `██████░░░░░░░░░░░░░░` 31.12% |
 | Close (90-99.9%) | 261 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **88 functions/hour** (at this pace the remaining 7,991 would take ~4 days).
+Recent pace: **88 functions/hour** (at this pace the remaining 7,988 would take ~4 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **88 functions/hour** (at this pace the remaining 7,991 would take 
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,876 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,208 | 5,339 | `██████░░░░░░░░░` 41.4% |
-| 128-511 | 5,303 | 6,924 | `███████████░░░░` 76.6% |
+| 128-511 | 5,306 | 6,924 | `███████████░░░░` 76.6% |
 | 512-2047 | 117 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -41,7 +41,7 @@ Recent pace: **88 functions/hour** (at this pace the remaining 7,991 would take 
 | `Wrap` | 873 | 983 | `█████████████░░` 88.8% |
 | `unnamed (FUN_...)` | 534 | 954 | `████████░░░░░░░` 56.0% |
 | `Class` | 446 | 646 | `██████████░░░░░` 69.0% |
-| `Vec` | 457 | 590 | `████████████░░░` 77.5% |
+| `Vec` | 458 | 590 | `████████████░░░` 77.6% |
 | `List` | 403 | 506 | `████████████░░░` 79.6% |
 | `Global` | 422 | 455 | `██████████████░` 92.7% |
 | `Tree` | 420 | 452 | `██████████████░` 92.9% |
@@ -64,19 +64,22 @@ Recent pace: **88 functions/hour** (at this pace the remaining 7,991 would take 
 
 ## Who is working on what
 
-_As of 2026-12-09 05:10 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-09 05:11 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 6: big_1700, big_1703, big_1704, big_1705, big_1707, big_1708 | 1,088 |
+| briank9 | 5: big_1700, big_1703, big_1704, big_1705, big_1707 | 1,089 |
 | Bryman360 | 12: big_1630, big_1635, big_1636, big_1640, big_1641, big_1642, big_1643, big_1644, big_1645, big_1646, big_1647, big_1648 | 622 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [0057ad90](../matched/0057ad90_Vec_PushBack32.cpp) | `Vec_PushBack32` | 376 |
+| [0056e240](../matched/0056e240_Elemental_LightShaftPrimitive_vf13.cpp) | `Elemental::LightShaftPrimitive::vf13` | 376 |
 | [0094c7c0](../matched/0094c7c0_sr_PlayerBindBipedChange_vf02.cpp) | `sr::PlayerBindBipedChange::vf02` | 373 |
 | [0082f510](../matched/0082f510_Handle_ResolveOrCreate.cpp) | `Handle_ResolveOrCreate` | 373 |
+| [00543ec0](../matched/00543ec0_Elemental_Root_vf23.cpp) | `Elemental::Root::vf23` | 376 |
 | [00886390](../matched/00886390_Obj_UpdateAnchorPoints.cpp) | `Obj_UpdateAnchorPoints` | 372 |
 | [00947ca0](../matched/00947ca0_sr_BipedSlaveChange_vf03.cpp) | `sr::BipedSlaveChange::vf03` | 375 |
 | [00885d70](../matched/00885d70_Vtx_WriteHalfFloatVertex.cpp) | `Vtx_WriteHalfFloatVertex` | 372 |
@@ -87,6 +90,3 @@ _As of 2026-12-09 05:10 UTC (updated with every claim, renew and batch commit; a
 | [00bc3f40](../matched/00bc3f40_Sample_RandomSortedInts.cpp) | `Sample_RandomSortedInts` | 371 |
 | [005583f0](../matched/005583f0_Pool_AllocNextSlot0x38.cpp) | `Pool_AllocNextSlot0x38` | 372 |
 | [00baf822](../matched/00baf822_Render_DrawRectIntoSlot.cpp) | `Render_DrawRectIntoSlot` | 371 |
-| [00550f20](../matched/00550f20_Obj_CopyStateFrom.cpp) | `Obj_CopyStateFrom` | 372 |
-| [0093a530](../matched/0093a530_State_ApplyChangeLogged.cpp) | `State_ApplyChangeLogged` | 371 |
-| [00b803d3](../matched/00b803d3_Xui_SerializeNodeTree.cpp) | `Xui_SerializeNodeTree` | 371 |

@@ -5200,6 +5200,7 @@ matched/00543b50_Elemental_Root_vf1D.cpp	11ab1e38a774	00543b50	Elemental::Root::
 matched/00543c30_std_bad_alloc_ctor_dtor.cpp	3851bcd2483c	00543c30	std::bad_alloc::ctor_dtor	100.0	250
 matched/00543d30_Elemental_Root_vf01.cpp	df1a56d6306f	00543d30	Elemental::Root::vf01	100.0	350
 matched/00543e90_Elemental_Root_vf00.cpp	5fa1139222d4	00543e90	Elemental::Root::vf00	100.0	33
+matched/00543ec0_Elemental_Root_vf23.cpp	bd599672c1e7	00543ec0	Elemental::Root::vf23	100.0	382
 matched/00544040_Global_ReleaseObj012799BC.cpp	0889835df291	00544040	Global_ReleaseObj012799BC	100.0	29
 matched/00544070_Adept_SectorMap_vf14.cpp	b292ec92bdd8	00544070	Adept::SectorMap::vf14	100.0	23
 matched/00544090_Adept_SectorMap_vf11.cpp	6ca0aae1ef32	00544090	Adept::SectorMap::vf11	100.0	17
@@ -5553,6 +5554,7 @@ matched/0056e0e0_Elemental_LightShaftPrimitive_vf18.cpp	557564d60e50	0056e0e0	El
 matched/0056e1c0_Elemental_LightShaftPrimitive_vf0E.cpp	025e6bad6ccb	0056e1c0	Elemental::LightShaftPrimitive::vf0E	100.0	7
 matched/0056e1d0_Elemental_LightShaftElement_vf01.cpp	8edaba5b11b8	0056e1d0	Elemental::LightShaftElement::vf01	100.0	46
 matched/0056e210_Elemental_LightShaftPrimitive_vf00.cpp	7ee877996de0	0056e210	Elemental::LightShaftPrimitive::vf00	100.0	39
+matched/0056e240_Elemental_LightShaftPrimitive_vf13.cpp	9944ea5c2183	0056e240	Elemental::LightShaftPrimitive::vf13	100.0	376
 matched/0056e3e0_Table_LookupById_0056e3e0.cpp	5ba6200c1207	0056e3e0	Table_LookupById_0056e3e0	100.0	69
 matched/0056e470_Elemental_LightShaftElement_ctor_dtor.cpp	fcd1615e4ef6	0056e470	Elemental::LightShaftElement::ctor_dtor	100.0	73
 matched/0056f850_std_bad_alloc_ctor_dtor.cpp	e0e7576cf8ed	0056f850	std::bad_alloc::ctor_dtor	100.0	250
@@ -5706,6 +5708,7 @@ matched/0057a410_Vec_AssignElements12.cpp	b9f3083b7a6a	0057a410	Vec_AssignElemen
 matched/0057a4d0_Vec16_CopyAssign.cpp	915eb116d211	0057a4d0	Vec16_CopyAssign	100.0	236
 matched/0057a5c0_Elemental_Shader_vf00.cpp	a5336903df45	0057a5c0	Elemental::Shader::vf00	100.0	33
 matched/0057ac90_std_bad_alloc_ctor_dtor.cpp	7a092332f354	0057ac90	std::bad_alloc::ctor_dtor	100.0	250
+matched/0057ad90_Vec_PushBack32.cpp	2248c47c492e	0057ad90	Vec_PushBack32	100.0	376
 matched/0057b370_Elemental_Shader_vf01.cpp	357e61c71048	0057b370	Elemental::Shader::vf01	100.0	308
 matched/0057b4c0_Global_ReleaseAndNull_C.cpp	015b87479fad	0057b4c0	Global_ReleaseAndNull_C	100.0	29
 matched/0057b650_Tree_FindExtremeNode.cpp	aceb8d409107	0057b650	Tree_FindExtremeNode	100.0	27
