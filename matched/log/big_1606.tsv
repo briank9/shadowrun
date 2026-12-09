@@ -1,0 +1,3 @@
+0051a8b0	100.0	300	4	-	ErrorLog + handle Resolve (pre order) template from 00539c60; named id/ref locals in order
+00630620	94.2	1500	21	-	net-lock guard + addr-taken bool param reused as XNet out; stuck on eax/edx idx register choice
+006ebc50	100.0	240	1	-	real size 346 (TSV 343); Anim vf01 loader template (004a6fb0) with chained Read calls

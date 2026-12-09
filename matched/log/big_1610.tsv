@@ -1,0 +1,3 @@
+007a1040	87.5	184	13	-	only eax-vs-ecx/edx register choice in two spots (entry reload, heap load in inlined ErrorLog dtor)
+0081aa60	100.0	86	3	-	handle-resolve pre order + Dist::Get; clamp vs extern const double, 1.0f from extern const float
+008233d0	100.0	87	4	-	copied State_Obey sisters; early returns give the shrink-wrapped pushes
