@@ -1,0 +1,3 @@
+00977330	100.0	32	4	/O2 /Gy /EHsc /arch:SSE2 /MD	C++ <string.h> strstr(char*) overload gives eax-reload shape
+00b17b70	100.0	154	18	default	Havok agent-track dealloc: forceinline 32-dword operator=; 1-iter loop for first link blocks load hoisting
+00b5ffd0	100.0	83	7	/O2 /Gy	hkpInertiaTensorComputer::computeBoxSurfaceMassProperties; one && condition with success body inside
