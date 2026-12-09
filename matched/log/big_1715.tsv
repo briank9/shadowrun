@@ -1,0 +1,3 @@
+00bad96d	100.0	0	0	-	already MATCH in repo
+00833ae0	100.0	86	3	-	copy of sister 00829f70 + pre-order handle Resolve
+00b04e30	98.9	253	15	/O2 /Gy	Havok x87 cross+flip+rotatedInverseDir; one fld st/fmul mem operand-order choice left, insensitive to operand order/loops/pointers

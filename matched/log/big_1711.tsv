@@ -1,0 +1,3 @@
+0052ac70	100.0	40	1	-	copy of sister 0052adf0 (c param instead of 4, ReadPolymorphicObject)
+0057c200	100.0	210	13	/O2 /Gy /EHsc /arch:SSE2 /MD	real size 380 (TSV 377); real VS2005 std::map iteration, map ptr copied to a local before begin/end
+005eae30	100.0	97	6	-	type read into a local before the world/grid load (both sites); bool found flag loops

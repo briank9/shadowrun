@@ -1,0 +1,3 @@
+0052a4a0	100.0	124	8	-	Pos() by value + member operator-(Vec3 o) by value; other->Pos() - Pos()
+0067bcf0	100.0	85	3	-	two lazy log channels; first Enabled via int t = cfg->level local
+006a8f70	100.0	137	4	-	sub-struct ctor keeps dead f7c store; align(16) zero local in inline SetIdentity gives and esp,-16; rows as Vec3(o,z,z) assigns
