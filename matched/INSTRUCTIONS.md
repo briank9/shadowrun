@@ -551,3 +551,26 @@ write gets rotated (test moved to the bottom), write it with an hkBool-style fla
   queue XxxChange family (0x94f-0x951) -> 0094fc40; OrderFormsrEvent spawners -> 00880c00; CacheIter diff walks -> 00881120.
 - DEAD ENDS: register-priority swaps unaffected by types (00781f80, 008736b0, 0066c9a0, 00acd2f0, 00b0d030, 004cd660);
   0087f7d0 vcall arg-load scheduling; 00a6dda0 hkBool slot sharing; 00b3d020 temp slot sharing (frame 16 short).
+
+## LESSONS FROM BIG 1699-1708 (Dec 9)
+- Shared `return false` block right after the LAST of several early tests: `bool ok=false; if(...){... ok=true;} if(!ok) return false;`
+  (00891b20). Separate ifs put it after the FIRST test (see the duplicate-cleanup lesson above).
+- Lazy-log pointer `mov eax,[g]; ... mov edi,eax`: make it an extern global, not a function-local static (00947940).
+- Constant 0 kept in ebx across a switch: write the shared cleanup out in each case instead of goto (0043e1d0).
+- `~T() throw()` drops the `state=-1` store before a local's dtor call.
+- State_* ctor stores regrouped: write each as `{ float& q = field; q = K; }` to keep source order (00801530; try on 00822720, 0083f7a0).
+- Float compare in double with xmm roles swapped: flip it (`e->time < t` instead of `t > e->time`) (00886390).
+- `!x ? A : B` vs `x ? B : A` flips the jcc after `cmp [x],0` (00947ca0).
+- Ghidra "void" function keeping out in eax throughout: it returns the out pointer (00514e10).
+- Load order of `cellExpr->Method(args)`: pass the pieces to a __forceinline helper; its PARAMETER ORDER sets the scheduling (005dbb80).
+- Havok containers whose getter calls come before constant pushes: inline template wrappers (`hkStringMap<T>`) over the base (00b4c6e0).
+- x87 cofactor inverse: write the setCross calls as a loop over (i+1)%3,(i+2)%3 (00c1b8c0 55->94.7%).
+- `if (old > n)` + loop guard both kept: use the unsigned short param directly, not an int copy (00543ec0). A __forceinline helper
+  can exhaust the inline budget so `inline operator new[]` stops inlining: make it __forceinline too.
+- Variable-size alloc: placement `new (Obj::Alloc(len + 0x38)) Obj` with a static inline Alloc (0047baf0).
+- Version compares `cmp ah,N`: `union { unsigned d; struct { unsigned char lo, hi; } b; }` from a stack slot (005786f0).
+- Jump-table / small switches may lay cases out in REVERSE source order: check the layout and reorder cases.
+- Templates: Elemental *Primitive::vf13 -> 00575ee0/00576c90; sr::*Change::vf02 encoders -> 0094be80; queue-change with handle
+  check -> 0094f840 + ResolveMid; Net_Send*/Stream_Write* twins 0x7204xx-0x7209xx and 008ea550; half floats via D3DXFLOAT16 (00885d70).
+- DEAD ENDS: 0087f300/0087f7d0 Make() vcall arg-load vs vptr scheduling; 00bd06d0 w*d*h reassociation; 00433760 cmp byte,0 vs
+  zero register; 005786f0 `cmp bh,N` on a register-held union; State_* xmm0/xmm1 constant preload rotation.
