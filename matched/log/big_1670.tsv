@@ -1,0 +1,3 @@
+006c7c60	100.0	240	1	default	LightRenderer vf10: handle resolve + Ctrl::Eval x87 floats, align16 Color local, explicit Color op=
+00774610	100.0	150	2	default	srAI vf68: 3x vtable getter (cast fn-ptr slots 0x194..0x19c) + pre-order handle Resolve via const unsigned&
+00781f80	93.1	1500	50	default	slot/code ebx<->edi swap only; InRange is static stdcall (no ecx); shared tail store duplicated per branch fixed l->ebp; decl order/accessors/inline impl/unsigned/ltcg/no-SSE2 no effect
