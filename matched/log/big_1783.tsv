@@ -1,0 +1,3 @@
+00a55310	100.0	250	30	/O2 /Gy	x87 Havok: c/s as const float& into table row + self-assign t1.x/t2.x to fix commutative operand ranking
+00a55800	100.0	32	4	/O2 /Gy	twin of 00a55310 with only t2.x self-assign
+00a70c40	98.8	326	47	/O2 /Gy	x87 edge.normalize4 y-multiply operand order stuck (fld [mem] vs fld st0); setCross(edge,n0)+normal1.dot3(orth) found by operand side
