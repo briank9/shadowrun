@@ -1,0 +1,3 @@
+00476e90	96.8	296	17	-	scratch reg choice only (eax/ecx/edx), likely LTCG
+0049e5d0	100.0	30	1	-	File local + char buf + WString(L"") ctor via void Assign
+004e6980	100.0	65	3	-	thiscall returns this; Vec3 n(ctor) temp, t=-n.y (movss -0.0/subss), math.h float atan2/sqrt
