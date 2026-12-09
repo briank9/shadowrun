@@ -1,0 +1,3 @@
+00b25940	100.0	46	2	/O2 /Gy	hkVector4Util convertToUint16WithClip, x87, forceinline setMin4/setMax4
+00b3a270	97.6	403	62	/O2 /Gy	Face plane: loop setSub4 + forceinline normalize3; x87 cross load order of 2 operand pairs still swapped
+00b3d020	91.1	7554	22	/O2 /Gy	hkTransform::setMulInverseMul, do-while i=2..0 keeps loop rolled; frame 16 bytes short (temp slot sharing)
