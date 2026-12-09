@@ -1,0 +1,3 @@
+004b41e0	100.0	300	9	/O2 /Gy /EHsc /arch:SSE2 /MD	new Damper w/ class op new; local Damper* for float store and for final mul (operand load order)
+00646030	36.4	900	19	/O2 /Gy /EHsc /arch:SSE2	unrotated while(full) pop loop (known dead end); rest matches shifted by 2 bytes
+00675b70	100.0	420	5	/O2 /Gy /EHsc /arch:SSE2	DIEFFECT SetParameters; !(fabsf(d) <= g_eps) gives comisd eps,abs;jb; y product hoisted into a local before memset
