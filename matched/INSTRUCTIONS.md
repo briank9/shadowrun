@@ -530,3 +530,24 @@ write gets rotated (test moved to the bottom), write it with an hkBool-style fla
 - Two-array Vec4 global inits: inline `Vec4::Set(x,y,z,w)` on an array of globals, not separate float stores (004b4b10).
 - DEAD ENDS (don't brute force): switch-case tail merging that depends on register allocation (008efe30, 007a0950);
   temp-register naming in the 2nd of two identical inner loops (008c2610, 008c5620 at 97.6%); inline-asm FPU guard family (00671bd0/00671c50/00671f90).
+
+## LESSONS FROM BIG 1689-1698 (Dec 9)
+- Whole-function register rotation one step off (every lea uses the next register): one temp too many/few earlier;
+  add/remove a local like `World* w = g_world;` (0093a530). A global loaded into ecx (6 bytes) instead of eax: read it through
+  an inline accessor `Grid* G(){return *grid;}` (005ea660).
+- Array data pointer cached in a register across calls: `__declspec(noalias)` on every later callee (00bc3f40). LTCG doesn't.
+- /GS shadow copies of params at entry (with a char-buffer local): those params are POINTERS; declare them void* (004b3aa0).
+- /O1 XUI cleanup: give each failing test its own `{Reset(&v); return r;}`; cl merges them after the first test (00b803d3, 00b99d8d).
+- Min with a register-naming diff: write it macro-style with the expression repeated in ?: (00baf822).
+- Havok x87: min/max helpers and hkVector4 helpers need __forceinline; setSub4 as a 4-iteration for-loop removes operand ranking
+  in later x87 multiplies (00b3a270); `int i = 2; do {...} while (--i >= 0);` keeps a 3-column loop rolled (00b3d020).
+- Havok rdtsc timer slot reused later: plain local with volatile accesses, not a volatile local (00a6dda0).
+- Hand-written vector _Tidy: free through an inline `alval.deallocate(p,n)` (008a73f0).
+- Lock guard whose EH state store follows find(): the guard holds the iterator and calls find in its ctor (004b7c10).
+- Locals in dead param slots follow the order of their initialising statements (006eb080).
+- `cosf()` under /arch:SSE2 forces the whole chain to x87; write plain float code with double constants (006eb080).
+- Mis-labelled "std::bad_alloc::ctor_dtor" near 0xbd0xxx: `new float[n]` image transposes, no /arch:SSE2, /MD (00bd03d0, 00bd0550).
+- Templates: Pool_AllocNextSlot family -> 0055c5f0; Quat_Multiply family -> 0047cb20; sr::*Model::vf02 -> 007e2030;
+  queue XxxChange family (0x94f-0x951) -> 0094fc40; OrderFormsrEvent spawners -> 00880c00; CacheIter diff walks -> 00881120.
+- DEAD ENDS: register-priority swaps unaffected by types (00781f80, 008736b0, 0066c9a0, 00acd2f0, 00b0d030, 004cd660);
+  0087f7d0 vcall arg-load scheduling; 00a6dda0 hkBool slot sharing; 00b3d020 temp slot sharing (frame 16 short).
