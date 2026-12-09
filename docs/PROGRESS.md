@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-09 00:14 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-09 00:17 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 17,937 | 25,918 | `██████████████░░░░░░` 69.21% |
-| **Code bytes** | 1,775,113 | 5,695,086 | `██████░░░░░░░░░░░░░░` 31.17% |
-| Close (90-99.9%) | 263 | | |
+| **Functions** | 17,939 | 25,918 | `██████████████░░░░░░` 69.21% |
+| **Code bytes** | 1,775,861 | 5,695,086 | `██████░░░░░░░░░░░░░░` 31.18% |
+| Close (90-99.9%) | 264 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **88 functions/hour** (at this pace the remaining 7,981 would take ~4 days).
+Recent pace: **88 functions/hour** (at this pace the remaining 7,979 would take ~4 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **88 functions/hour** (at this pace the remaining 7,981 would take 
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,876 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,208 | 5,339 | `██████░░░░░░░░░` 41.4% |
-| 128-511 | 5,313 | 6,924 | `████████████░░░` 76.7% |
+| 128-511 | 5,315 | 6,924 | `████████████░░░` 76.8% |
 | 512-2047 | 117 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -64,11 +64,11 @@ Recent pace: **88 functions/hour** (at this pace the remaining 7,981 would take 
 
 ## Who is working on what
 
-_As of 2026-12-09 05:14 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-09 05:17 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 1: big_1704 | 1,093 |
+| briank9 | - | 1,094 |
 | Bryman360 | 12: big_1630, big_1635, big_1636, big_1640, big_1641, big_1642, big_1643, big_1644, big_1645, big_1646, big_1647, big_1648 | 622 |
 
 ## Latest matches
@@ -79,6 +79,7 @@ _As of 2026-12-09 05:14 UTC (updated with every claim, renew and batch commit; a
 | [004e1230](../matched/004e1230_Adept_WSoundIO_vf01.cpp) | `Adept::WSoundIO::vf01` | 376 |
 | [00720400](../matched/00720400_Net_SendTechSyncMessage.cpp) | `Net_SendTechSyncMessage` | 375 |
 | [0057ad90](../matched/0057ad90_Vec_PushBack32.cpp) | `Vec_PushBack32` | 376 |
+| [00947940](../matched/00947940_sr_BipedInventoryChange_vf03.cpp) | `sr::BipedInventoryChange::vf03` | 374 |
 | [0056e240](../matched/0056e240_Elemental_LightShaftPrimitive_vf13.cpp) | `Elemental::LightShaftPrimitive::vf13` | 376 |
 | [0094c7c0](../matched/0094c7c0_sr_PlayerBindBipedChange_vf02.cpp) | `sr::PlayerBindBipedChange::vf02` | 373 |
 | [0082f510](../matched/0082f510_Handle_ResolveOrCreate.cpp) | `Handle_ResolveOrCreate` | 373 |
@@ -89,4 +90,3 @@ _As of 2026-12-09 05:14 UTC (updated with every claim, renew and batch commit; a
 | [00885d70](../matched/00885d70_Vtx_WriteHalfFloatVertex.cpp) | `Vtx_WriteHalfFloatVertex` | 372 |
 | [00568730](../matched/00568730_Elemental_TextPrimitive_vf13.cpp) | `Elemental::TextPrimitive::vf13` | 373 |
 | [00891b20](../matched/00891b20_Order_SubmitFormEvent.cpp) | `Order_SubmitFormEvent` | 375 |
-| [00514e10](../matched/00514e10_Quat_Multiply.cpp) | `Quat_Multiply` | 374 |

@@ -1356,6 +1356,7 @@ matched/0043dc50_CSRPartyScreen_vf12.cpp	3fc99f12332a	0043dc50	CSRPartyScreen::v
 matched/0043dd10_Obj_StoreParamAndInit.cpp	bbd0e1ea349f	0043dd10	Obj_StoreParamAndInit	100.0	75
 matched/0043dd80_Slot_SetNameAndRefresh.cpp	1557cd10889d	0043dd80	Slot_SetNameAndRefresh	100.0	107
 matched/0043e170_CXUIPartyList_vf03.cpp	c38fc990e987	0043e170	CXUIPartyList::vf03	100.0	58
+matched/0043e1d0_Net_HandlePendingState.cpp	51ac275796fc	0043e1d0	Net_HandlePendingState	98.9	375
 matched/0043e350_Manager_InitGlobalSingleton.cpp	fe7e23344644	0043e350	Manager_InitGlobalSingleton	100.0	29
 matched/0043e370_Container_FindAndFlag.cpp	f8cfd13813b3	0043e370	Container_FindAndFlag	100.0	112
 matched/0043e3e0_CSRPartyScreen_vf03.cpp	61666b12f3bb	0043e3e0	CSRPartyScreen::vf03	81.3	400
@@ -12216,6 +12217,7 @@ matched/007dd170_ReleaseGlobalObj01957c68.cpp	e5a8039affb3	007dd170	ReleaseGloba
 matched/007dd1a0_sr_AmmoModel_vf10.cpp	01ebd1757b38	007dd1a0	sr::AmmoModel::vf10	100.0	17
 matched/007dd250_sr_AmmoModel_vf00.cpp	30184e9ad209	007dd250	sr::AmmoModel::vf00	100.0	39
 matched/007dd320_std_bad_alloc_ctor_dtor.cpp	400d60598237	007dd320	std::bad_alloc::ctor_dtor	100.0	247
+matched/007dd420_sr_AmmoModel_vf01.cpp	2a295dbe56b4	007dd420	sr::AmmoModel::vf01	100.0	374
 matched/007dd5a0_sr_AmmoModel_vf02.cpp	ec985e7a44f5	007dd5a0	sr::AmmoModel::vf02	100.0	107
 matched/007dd610_Global_ReleaseAndClearL.cpp	636064a85dae	007dd610	Global_ReleaseAndClearL	100.0	29
 matched/007dd650_Obj_GetFloatFromArray.cpp	d093048f7d8a	007dd650	Obj_GetFloatFromArray	100.0	39
@@ -16381,6 +16383,7 @@ matched/00947190_sr_EntityAlignmentChange_vf04.cpp	e1ad0f82c9a0	00947190	sr::Ent
 matched/00947290_sr_ObjectGroupIDChange_ctor_dtor.cpp	bd85a4c1b8d0	00947290	sr::ObjectGroupIDChange::ctor_dtor	100.0	43
 matched/00947610_sr_BipedWeaponChange_ctor_dtor.cpp	85b8cad09735	00947610	sr::BipedWeaponChange::ctor_dtor	100.0	141
 matched/009476a0_sr_BipedWeaponChange_ctor_dtor.cpp	0e34071a37c6	009476a0	sr::BipedWeaponChange::ctor_dtor	100.0	40
+matched/00947940_sr_BipedInventoryChange_vf03.cpp	a24bc52ca68b	00947940	sr::BipedInventoryChange::vf03	100.0	374
 matched/00947ca0_sr_BipedSlaveChange_vf03.cpp	8299fa495065	00947ca0	sr::BipedSlaveChange::vf03	100.0	375
 matched/00948110_sr_WorldResetChange_vf02.cpp	17c1980093dc	00948110	sr::WorldResetChange::vf02	100.0	194
 matched/009486c0_sr_BipedBleedOutChange_vf04.cpp	92d455a18ca0	009486c0	sr::BipedBleedOutChange::vf04	100.0	340
