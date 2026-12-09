@@ -1,0 +1,3 @@
+004d0580	100.0	84	8	default	Vec{count,reserved,Array<E64>,Array<int>} SetCount; ResizeKeep as if(n!=capacity){...} not early return
+007ae4d0	100.0	89	5	default	sister of 00880c00; ctor arg via inline MatOf(ref) helper evaluates the call before the constant pushes
+0087f950	100.0	21	1	default	sister of 00880c00 (Resolve mid order, inline op new w/ heap 0x1942e4c drops null test)
