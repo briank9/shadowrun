@@ -1,0 +1,3 @@
+007dce10	100.0	141	17	default	Array<R24> serializer (tw2 Array template); __int64 first member decides the strength-reduced copy base
+008736b0	36.1	356	30	default (+ltcg.py tried)	register-naming only: ebx/ebp swap of &target(+0x4c)/&flags(+0x54) and MatOf/new ptr regs; 25 source variants all identical; sister 007ae4d0 shapes used
+0087fbb0	100.0	60	1	default	copy of sister 00881120 (CacheIter diff walk), only vtable slots changed
