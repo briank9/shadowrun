@@ -1,0 +1,3 @@
+00bc3540	100.0	40	2	default	Ringbuf ctor: 4 game Array<int> members + ints, Resize(0x400)/(0x100) forceinline
+006efca0	100.0	38	3	default	empty dtor: WS x3 + Array<WS> x3 members (template 00492200, MFR throw())
+00740de0	100.0	59	1	default	static register-ABI (edi=Array&) bitstream reader: ReadBit count, Array<E16>.Resize, ReadU64+ReadSlot loop; caller in file
