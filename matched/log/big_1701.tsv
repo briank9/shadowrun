@@ -1,0 +1,3 @@
+0047baf0	100.0	76	6	/O2 /Gy /EHsc /arch:SSE2 /MD	stream loader: swap ReadSwap / chained Read; placement new on inline Alloc(len+0x38) helper
+00568730	100.0	84	9	default	local ResHolder* then &hh->mgr (gives lea ecx,[eax+0x40]); Get result in named local before vcall; ushort arg passed as int
+0082f510	100.0	45	1	default	handle Resolve mid order (0072f160) + WS local Assign/Append + Find(name,create)
