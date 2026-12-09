@@ -1,0 +1,3 @@
+009615a0	100.0	79	3	-	OrderFormsrEvent spawner, 0x71e280 class op new, literal 1.0f
+004b85c0	100.0	87	5	-	id loaded into a local after Find; Load gets &id (arg slot), size read unused
+005875b0	100.0	54	2	-	inline list ctor (Buynode/0/-1), compare written v < r for xmm roles

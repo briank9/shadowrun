@@ -1,0 +1,3 @@
+00aca010	100.0	123	8	-	hkAlgorithm::quickSortRecursive, 20-byte elem w/ explicit copy ops, hkBool cmp; temp at function scope; real size 385 (TSV 379)
+00acd5e0	100.0	16	2	-	Havok island entity loop: forceinline helper (addReference, lock/unlock world, hkArray pushBack); real size 382 (TSV 379)
+00b3c670	99.5	424	37	/O2 /Gy	hkVector4::setRotatedDir x87; loops in setMul4/setCross + pointer dot3 fix ranking; one dot3 fld operand swap left
