@@ -13672,6 +13672,7 @@ matched/0084e1d0_Obj_InitFromTriple.cpp	eba33d0e2465	0084e1d0	Obj_InitFromTriple
 matched/0084e260_std_bad_alloc_ctor_dtor.cpp	465efff974d5	0084e260	std::bad_alloc::ctor_dtor	100.0	179
 matched/0084e320_std_bad_alloc_ctor_dtor.cpp	0b3df634452c	0084e320	std::bad_alloc::ctor_dtor	100.0	275
 matched/0084e440_Scene_ClearEntryLists.cpp	2a502aa74e9d	0084e440	Scene_ClearEntryLists	23.6	294
+matched/0084e570_sr_teamp_defend_vf36.cpp	10020cf01785	0084e570	sr::teamp_defend::vf36	17.6	448
 matched/0084e7f0_sr_teamp_capture_vf00.cpp	313924c0d9b3	0084e7f0	sr::teamp_capture::vf00	100.0	39
 matched/0084e820_sr_teamp_capture_vf01.cpp	32d20f593242	0084e820	sr::teamp_capture::vf01	100.0	46
 matched/0084e860_std_bad_alloc_ctor_dtor.cpp	5f4d7d9280ea	0084e860	std::bad_alloc::ctor_dtor	100.0	248
