@@ -1,0 +1,3 @@
+008a96c0	39.7	210	17	-	only ebx/ebp swap (entry param vs owner); loop/handles/calls identical
+0095baa0	100.0	8	1	-	pre-order Resolve on &arr[i], inline delete wrappers
+00b37e20	56.0	246	17	/O2 /Gy	x87 Havok GJK step (hkBool ret); structure/frame/copies match, sqrt operand CSEd with earlier |p|^2 test in ours
