@@ -1,0 +1,3 @@
+00576b20	100.0	73	5	default	Resolve mid order; return ((HandleEntry&)e).obj (non-volatile read) lets c spill reuse e.obj slot without store
+0078d000	100.0	92	22	default	vector size() null test; per-branch pos.x -= (double)w * 0.5 * f47c (tail-merged; explicit (double) cast fixes xmm1/xmm2 roles)
+009753c0	90.5	125	24	default	Vec<E128 align16>::SetCount (game Array, EH vector iterators); tail-dup vs esi/edi swap, known 004bab60 shape
