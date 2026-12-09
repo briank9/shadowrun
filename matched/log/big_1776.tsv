@@ -1,0 +1,3 @@
+0089bb60	100.0	14341	2	-	CacheIter walk, copy of 00823f40; mode==1 as switch (sub eax,1); seconds include a usage-limit pause
+00b7b83c	100.0	171	7	/O1 /Oy- /Gy	XUI create-object; cleanup duplicated per failure; while((c=c->child)) loop
+0042f980	12.3	355	19	-	structure exact; whole-function ebx/edi swap (r vs id) -> cmp byte,0 instead of bl shifts bytes; earlier variant scored 22.9 but is structurally worse

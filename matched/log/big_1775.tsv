@@ -1,0 +1,3 @@
+00619690	100.0	125	6	/O2 /Gy /EHsc /arch:SSE2 /MD	guard holds map iterator (begin in ctor via param), sister of 00619570
+007a9050	100.0	14514	21	/O2 /Gy /EHsc /arch:SSE	x87 fcomip + inline fistp: /arch:SSE (not SSE2); signed int lo = v&0xffff gives and (unsigned gives movzx)
+0082ceb0	100.0	66	3	-	copy of 00828780 CacheIter walk + two pre-order handle Resolves; On/Off are thiscalls on the resolved target
