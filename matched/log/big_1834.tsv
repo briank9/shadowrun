@@ -1,0 +1,3 @@
+0089a1b0	100.0	40	2	-	copy of 00899d00 sister, vcall slot 0x168 int out
+008b1190	28.6	360	19	-	only diff: original keeps 0 in ebx (cmp esi,ebx) with &cache in ebp; no source shape found (dead stores, scoping, reuse, /Os, inline helper)
+009484a0	100.0	122	8	-	real size 429 (TSV 422); 00949a40 template, HandleRef at fn scope + forceinline Lookup(r,id) to avoid slot sharing, Count() accessor fixed eax/ecx
