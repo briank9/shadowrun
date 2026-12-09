@@ -1,0 +1,3 @@
+0050f4f0	100.0	114	7	-	game Vec<H>::SetCount(1) inlined; explicit early-return count>0 branch first (Grow(0) form CSEs count)
+0059b810	100.0	56	3	-	real size 328 (TSV 318); Platoon vf02 CacheIter template + mid-order Resolve; size via if/else, not ternary
+005a7cc0	100.0	131	2	-	two unused WS locals (EH states from unwind map), Handle::Get()->vf154 args, cdecl OrderFormAI_Create in both if/else branches
