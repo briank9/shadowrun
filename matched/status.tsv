@@ -12645,6 +12645,7 @@ matched/008013d0_sr_State_Cover_vf17.cpp	a7e3d9009a5d	008013d0	sr::State_Cover::
 matched/008013e0_sr_State_Cover_vf18.cpp	cad01cf4cd61	008013e0	sr::State_Cover::vf18	100.0	3
 matched/008013f0_sr_State_Cover_vf41.cpp	6684d2a4e7f0	008013f0	sr::State_Cover::vf41	100.0	3
 matched/008014a0_sr_State_Cover_vf00.cpp	1f49d285d511	008014a0	sr::State_Cover::vf00	100.0	33
+matched/00801530_sr_State_Cover_ctor_dtor.cpp	0aae372be8ee	00801530	sr::State_Cover::ctor_dtor	88.4	372
 matched/008016b0_sr_State_Cover_vf01.cpp	1e20b15026ef	008016b0	sr::State_Cover::vf01	100.0	175
 matched/008017e0_sr_State_Cover_vf3B.cpp	fd23ffcd7047	008017e0	sr::State_Cover::vf3B	100.0	342
 matched/00801940_sr__State_Cover__vf37.cpp	516274b46025	00801940	sr::State_Cover::vf37	100.0	100
@@ -14493,11 +14494,13 @@ matched/00885cd0_sr_SegmentSet_vf01.cpp	5d13c1445d70	00885cd0	sr::SegmentSet::vf
 matched/00885ce0_sr_SegmentSet_vf02.cpp	bc245fbe71d1	00885ce0	sr::SegmentSet::vf02	100.0	3
 matched/00885cf0_sr_SegmentSet_vf0F.cpp	f8785cb797b2	00885cf0	sr::SegmentSet::vf0F	100.0	5
 matched/00885d00_sr_SegmentSet_vf18.cpp	504bc509e684	00885d00	sr::SegmentSet::vf18	100.0	3
+matched/00885d70_Vtx_WriteHalfFloatVertex.cpp	b10d3aa6890a	00885d70	Vtx_WriteHalfFloatVertex	100.0	372
 matched/00885ef0_Vtx_PackHalfFloatRecords.cpp	443be0b1f710	00885ef0	Vtx_PackHalfFloatRecords	100.0	191
 matched/00885fb0_Mesh_FillVertexFloat16Array.cpp	a17c26664d56	00885fb0	Mesh_FillVertexFloat16Array	100.0	192
 matched/00886250_Dtor_FreeMemberB.cpp	344d50ef7ce8	00886250	Dtor_FreeMemberB	100.0	20
 matched/00886280_Obj_FreeMemberPtrNonNull3.cpp	504ba888005c	00886280	Obj_FreeMemberPtrNonNull3	100.0	20
 matched/008862c0_Obj_ResetRecordAtIndex.cpp	e9ba9bb60fed	008862c0	Obj_ResetRecordAtIndex	100.0	199
+matched/00886390_Obj_UpdateAnchorPoints.cpp	06d089aee617	00886390	Obj_UpdateAnchorPoints	100.0	372
 matched/00886510_sr_SegmentSet_vf12.cpp	e0d9625fc2ff	00886510	sr::SegmentSet::vf12	100.0	208
 matched/008865e0_RingBuffer_PushSample.cpp	d0945c812e12	008865e0	RingBuffer_PushSample	85.6	271
 matched/008866f0_Obj_SetRefPairAndAssign.cpp	d4980ef896a5	008866f0	Obj_SetRefPairAndAssign	100.0	40

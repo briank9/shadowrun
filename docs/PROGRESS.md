@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-09 00:09 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-09 00:10 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 17,921 | 25,918 | `██████████████░░░░░░` 69.14% |
-| **Code bytes** | 1,769,131 | 5,695,086 | `██████░░░░░░░░░░░░░░` 31.06% |
+| **Functions** | 17,923 | 25,918 | `██████████████░░░░░░` 69.15% |
+| **Code bytes** | 1,769,875 | 5,695,086 | `██████░░░░░░░░░░░░░░` 31.08% |
 | Close (90-99.9%) | 260 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **88 functions/hour** (at this pace the remaining 7,997 would take ~4 days).
+Recent pace: **88 functions/hour** (at this pace the remaining 7,995 would take ~4 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **88 functions/hour** (at this pace the remaining 7,997 would take 
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,876 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,208 | 5,339 | `██████░░░░░░░░░` 41.4% |
-| 128-511 | 5,297 | 6,924 | `███████████░░░░` 76.5% |
+| 128-511 | 5,299 | 6,924 | `███████████░░░░` 76.5% |
 | 512-2047 | 117 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -36,7 +36,7 @@ Recent pace: **88 functions/hour** (at this pace the remaining 7,997 would take 
 
 | area | done | total | |
 |---|---:|---:|---|
-| `Obj` | 1,103 | 1,596 | `██████████░░░░░` 69.1% |
+| `Obj` | 1,104 | 1,596 | `██████████░░░░░` 69.2% |
 | `std::bad_alloc` | 1,115 | 1,381 | `████████████░░░` 80.7% |
 | `Wrap` | 873 | 983 | `█████████████░░` 88.8% |
 | `unnamed (FUN_...)` | 534 | 954 | `████████░░░░░░░` 56.0% |
@@ -64,18 +64,20 @@ Recent pace: **88 functions/hour** (at this pace the remaining 7,997 would take 
 
 ## Who is working on what
 
-_As of 2026-12-09 05:09 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-09 05:10 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 9: big_1699, big_1700, big_1701, big_1702, big_1703, big_1704, big_1705, big_1707, big_1708 | 1,085 |
+| briank9 | 8: big_1700, big_1701, big_1702, big_1703, big_1704, big_1705, big_1707, big_1708 | 1,086 |
 | Bryman360 | 12: big_1630, big_1635, big_1636, big_1640, big_1641, big_1642, big_1643, big_1644, big_1645, big_1646, big_1647, big_1648 | 622 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [00886390](../matched/00886390_Obj_UpdateAnchorPoints.cpp) | `Obj_UpdateAnchorPoints` | 372 |
 | [00947ca0](../matched/00947ca0_sr_BipedSlaveChange_vf03.cpp) | `sr::BipedSlaveChange::vf03` | 375 |
+| [00885d70](../matched/00885d70_Vtx_WriteHalfFloatVertex.cpp) | `Vtx_WriteHalfFloatVertex` | 372 |
 | [00891b20](../matched/00891b20_Order_SubmitFormEvent.cpp) | `Order_SubmitFormEvent` | 375 |
 | [007a06a0](../matched/007a06a0_Geo_RecurseNearestUpdate.cpp) | `Geo_RecurseNearestUpdate` | 375 |
 | [00bc3f40](../matched/00bc3f40_Sample_RandomSortedInts.cpp) | `Sample_RandomSortedInts` | 371 |
@@ -88,5 +90,3 @@ _As of 2026-12-09 05:09 UTC (updated with every claim, renew and batch commit; a
 | [00798140](../matched/00798140_sr_ControlsManager_vf15.cpp) | `sr::ControlsManager::vf15` | 370 |
 | [009512f0](../matched/009512f0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 370 |
 | [00658f00](../matched/00658f00_Net_DispatchMessageHandlers.cpp) | `Net_DispatchMessageHandlers` | 371 |
-| [00720580](../matched/00720580_Net_SendMagicHandshake.cpp) | `Net_SendMagicHandshake` | 371 |
-| [0060dc70](../matched/0060dc70_Vector_ResizeEhElems128.cpp) | `Vector_ResizeEhElems128` | 370 |
