@@ -1,4 +1,5 @@
-// STATUS: 36.4% the ring-buffer 'while (full) pop' loop is unrotated in the original (top test + jmp back); every loop form tried (while/for/goto/break/inline Full()/tail recursion/volatile/LTCG//Os) rotates, rest after the loop shifts 2 bytes but matches
+// STATUS: 97.9% loop unrotated via hkBool done-flag do-loop + volatile tail read in PopFront (both match); left: next++ order (mov ecx,[+24] before add [+20],1)
+struct hkBool { char m_bool; hkBool(bool b) { m_bool = (char)b; } operator bool() const { return m_bool != 0; } };
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -54,14 +55,19 @@ struct Replicator {
     Transaction** data;    // +0x1c
     union { volatile unsigned __int64 next; struct { unsigned nextLo; unsigned nextHi; }; }; // +0x20
     bool Full() const { return !empty && head == tail; }
-    void PopFront() { Transaction* o = data[tail]; if (o) o->Destroy(1); tail = (tail + 1) % cap; empty = head == tail; }
+    void PopFront() { Transaction* o = data[*(volatile unsigned*)&tail]; if (o) o->Destroy(1); tail = (tail + 1) % cap; empty = head == tail; }
     void AddTransaction(Transaction* t);
 };
 
 // FUNCTION: 00646030
 void Replicator::AddTransaction(Transaction* t)
 {
-    while (!empty && head == tail) PopFront();
+    hkBool done = false;
+    do {
+        if (done) break;
+        if (empty || head != tail) { done = true; continue; }
+        PopFront();
+    } while (true);
     unsigned __int64 id = next++;
     nextHi = 0;
     t->idLo = (unsigned)id;

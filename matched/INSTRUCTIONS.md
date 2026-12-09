@@ -490,3 +490,20 @@ Table size note: 00c19c40 is really 6975 bytes (x87 solver interpreter, skip).
   (Serialize: Base::Serialize + mode==2 ? Read : Write).
 - Unsolved shapes: WS member release that loads s BEFORE g_heap (00692ff0, 00697af0), zero kept in ebx
   (0066aed0), deleting dtor without vptr store, AkArray::AddLast fail-block placement (009977c0).
+
+## UNROTATED TOP-TEST LOOPS (Dec 9, verified on 006ef700 70.8->96.2%, 00646030 36.4->97.9%, 00660c30, 00b3a670)
+If the original keeps a loop's test at the TOP (`cmp i,N; jae exit; ...body...; jmp top`) and every C loop form you
+write gets rotated (test moved to the bottom), write it with an hkBool-style flag:
+
+    struct hkBool { char m_bool; hkBool(bool b) : m_bool(b) {} operator bool() const { return m_bool != 0; } };
+    hkBool done = false;
+    do { if (done) break; if (!COND) { done = true; continue; } BODY; } while (true);
+    // or: do { if (done) break; if (COND) { BODY } else done = true; } while (true);
+
+- The flag is set to a constant and the loop exits at once, so cl threads the flag away completely: no flag byte is left,
+  and the loop keeps its top test (even a known-true first test) and the `jmp` back.
+- If the flag is set conditionally and the loop does NOT exit right away, the flag stays in memory as a
+  `cmp byte [esp+N],0` test (00b3a670). Use that form only when the original really has that flag byte.
+- Plain bool, volatile bool, a struct counter, while/for/goto/continue and LTCG all still rotate.
+- If the condition shares a load with the body and the original reloads it, read it in the body as `*(volatile T*)&field`.
+- Sister functions with the same loop shape (not yet retried): 00710190, 007116a0.

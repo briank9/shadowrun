@@ -1,4 +1,5 @@
-// STATUS: 70.8% local-user loop: original is an unrotated top-test loop (cmp esi,0x10; jae; ...; jmp back) with byte-offset index; store/push order in the loop body differs
+// STATUS: 96.2% loop now unrotated via hkBool done-flag do-loop (matches); only the Reset store vs push ecx order inside the loop body differs
+struct hkBool { char m_bool; hkBool(bool b) { m_bool = (char)b; } operator bool() const { return m_bool != 0; } };
 struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };
 
 namespace Netlib {
@@ -96,14 +97,19 @@ void NetState::ResetUsersState() {
           t->Request(0);
         }
       }
-      for (unsigned i = 0; i < 4; ++i) {
-        if (IsLocal(i)) {
+      unsigned i = 0;
+      hkBool done = false;
+      do {
+        if (done) break;
+        if (i >= 4) { done = true; continue; }
+        if (g_localUsers[i]) {
           sr::SrLocalUser* lu = dynamic_cast<sr::SrLocalUser*>(g_localUsers[i]);
           HiveRec* r = &lu->rec;
           r->Reset();
           hive->Send(lu->ident, r);
         }
-      }
+        ++i;
+      } while (true);
       state = 6;
       t340 = t348;
     }

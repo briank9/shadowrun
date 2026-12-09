@@ -1,4 +1,5 @@
-// STATUS: 44.9% structure, frame, Timer::Check(__int64) and store order right; original 4-slot XUserGetSigninState loop is unrotated (cmp edi,4; jae; jmp back - known dead end, same as 00660bd0), plus eax/ecx/edx rotation in the tail
+// STATUS: 50.5% slot loop now unrotated via hkBool done-flag do-loop (matches); left: eax/ecx/edx rotation in the tail (g_cfg load in ecx, +1 byte)
+struct hkBool { char m_bool; hkBool(bool b) { m_bool = (char)b; } operator bool() const { return m_bool != 0; } };
 struct UserId { unsigned a; unsigned b; };
 inline bool operator!=(const UserId& x, const UserId& y) { return x.a != y.a || x.b != y.b; }
 
@@ -69,14 +70,15 @@ void UserStorageMgr::Update()
         return;
     unsigned i = 0;
     UserStorage* p = slots;
-top:
-    if (i < 4) {
+    hkBool done = false;
+    do {
+        if (done) break;
+        if (i >= 4) { done = true; continue; }
         if (XUserGetSigninState(i) != 2 && p->ready)
             p->Close();
         i++;
         p++;
-        goto top;
-    }
+    } while (true);
     unsigned idx = g_cfg->localUser;
     if (idx < 4) {
         int user = idx;

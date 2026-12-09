@@ -388,7 +388,7 @@ the function table. Also unlisted: 0x6c0930 (Array<Elem>::Resize, sister of 006c
 only), 0089b630 59.9% (one missing 4-byte flag reset after a WString temp dtor; same in 0082c230), 00b419b0 52.4% and
 00b3a670 35.6% (x87 product operand order, canonicalised).
 
-### UNROTATED LOOP - possible fix (try on 006ef700, 00660c30, 00646030)
+### UNROTATED LOOP - SOLVED 2026-12-09 (now in matched/INSTRUCTIONS.md 'UNROTATED TOP-TEST LOOPS'; 006ef700 96.2%, 00646030 97.9%, 00660c30 50.5%)
 `hkBool done = false; do { if (done) break; ... } while (i != 3);` kept the top-of-loop `cmp byte [esp+N],0` test in
 00b3a670: hkBool is a struct wrapping a char, so it stays in memory and the loop is not rotated. Plain bool, volatile
 bool, while(!done) and for(;;) all rotate. Adapt the idea (a memory-resident struct flag tested at the top of a do-loop).
