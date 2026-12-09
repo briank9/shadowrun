@@ -1,0 +1,3 @@
+00436970	100.0	900	8	/O2 /Gy /EHsc /arch:SSE2	forceinline FindSlot member returning -1; entry ptr computed before map read
+004444a0	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 std::_Sort sink, copy of 00443e30 with the _Sort symbol
+004731c0	100.0	160	3	/O2 /Gy /EHsc /arch:SSE2	string arg via implicit operator const char*() gives eax for every load; static NameKey + new SessionCfg with class new/delete

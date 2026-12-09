@@ -1,4 +1,4 @@
-// STATUS: 39.9% i kept in eax with loop moved to tail; structure close
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -72,23 +72,19 @@ struct Lst { int f0; int f4; int f8; };
 extern Lst* g_lst;
 struct Pane { char pad[0x5c]; int f5c; int f60; };
 extern Pane* g_pane;
-struct Panel { int f0; int f4; int Panel_SelectSlotByIndex(int id, bool flag, int x); };
+struct Panel { int f0; int f4; int Panel_SelectSlotByIndex(int id, bool flag, int x); __forceinline int FindSlot(int id) { for (int i = 0; i < Query_GetIntOrZeroB(f4); i++) if (id == Wrap_ReadAssignedValue(f4, i)) return i; return -1; } };
 // FUNCTION: 00436970
 int Panel::Panel_SelectSlotByIndex(int id, bool flag, int x) {
     int i;
-    if (g_lst && XuiIsVisible(g_lst->f4)) {
+    if (g_lst && XuiIsVisible(g_lst->f4))
         i = Lookup_ReadOutViaHandle_004352e0(f4, 0);
-    } else if (!flag) {
+    else if (flag)
+        i = FindSlot(id);
+    else
         i = Lookup_ReadOutViaHandle_004352e0(f4, 0);
-    } else {
-        for (i = 0; i < Query_GetIntOrZeroB(f4); i++)
-            if (id == Wrap_ReadAssignedValue(f4, i)) goto found;
-        return 0;
-    }
-found:
     if (i != -1) {
-        int map = g_maps[i];
         Entry* e = &g_entries[i];
+        int map = g_maps[i];
         XuiSetText4(g_pane->f5c, (int)e, (int)e, (int)e);
         Str s;
         Str_FromInt(&s, map);
