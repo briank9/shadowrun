@@ -4759,6 +4759,7 @@ matched/0052a670_Adept_Entity_CompareKey.cpp	f8d0eb2d6d95	0052a670	Adept::Entity
 matched/0052a6a0_Table_LookupValueById_0052a6a0.cpp	48bbbd4fcb90	0052a6a0	Table_LookupValueById_0052a6a0	100.0	69
 matched/0052a8b0_Adept_Entity_Save.cpp	c5f71d7f856b	0052a8b0	Adept::Entity::Save	100.0	150
 matched/0052a950_Archive_ReadPolymorphicObject.cpp	ee0f2bb46e2a	0052a950	Archive_ReadPolymorphicObject	16.2	398
+matched/0052adf0_Stream_WriteRenderState.cpp	2cb16f3412c3	0052adf0	Stream_WriteRenderState	100.0	375
 matched/0052af70_Archive_WriteObjectData.cpp	8d252b30470b	0052af70	Archive_WriteObjectData	100.0	227
 matched/0052b0e0_Adept_Entity_vf23.cpp	447e1a39baee	0052b0e0	Adept::Entity::vf23	100.0	181
 matched/0052b1a0_Adept_Entity_vf24.cpp	54cf156785e9	0052b1a0	Adept::Entity::vf24	100.0	232
@@ -5688,6 +5689,7 @@ matched/00578480_Global_ReleaseSlotbdc.cpp	53f0c28058e0	00578480	Global_ReleaseS
 matched/005784b0_Util_IsNull.cpp	e2b0b169d0cf	005784b0	Util_IsNull	100.0	10
 matched/005784c0_Elemental_Shader_vf0E.cpp	707f497e128d	005784c0	Elemental::Shader::vf0E	100.0	3
 matched/005786c0_Dtor_ObjectWithFree.cpp	d465215478c9	005786c0	Dtor_ObjectWithFree	100.0	33
+matched/005786f0_Shader_CheckModelSupport.cpp	c58dd3476f9c	005786f0	Shader_CheckModelSupport	45.0	424
 matched/00578980_Dtor_FreeFirstMember.cpp	a5b8fe9ec89c	00578980	Dtor_FreeFirstMember	100.0	20
 matched/00578e70_Wrap_FreeMember0x08.cpp	7f1b83677ada	00578e70	Wrap_FreeMember0x08	100.0	21
 matched/00578e90_Wrap_FreeMember8.cpp	a02c4085a34f	00578e90	Wrap_FreeMember8	100.0	21
@@ -10482,6 +10484,7 @@ matched/0071f2c0_sr_ObjectManager_vf1D.cpp	1d74751c9987	0071f2c0	sr::ObjectManag
 matched/0071f3d0_Net_SendBitstreamUntilAck.cpp	ca5d282c63cf	0071f3d0	Net_SendBitstreamUntilAck	100.0	273
 matched/0071f4f0_Wrap_00897480.cpp	41fb7fd52a51	0071f4f0	Wrap_00897480	100.0	93
 matched/00720040_NetMsg_SendConnectRequest.cpp	8f488cd41563	00720040	NetMsg_SendConnectRequest	7.5	31
+matched/00720400_Net_SendTechSyncMessage.cpp	605354519ee8	00720400	Net_SendTechSyncMessage	100.0	375
 matched/00720580_Net_SendMagicHandshake.cpp	c625f560a64e	00720580	Net_SendMagicHandshake	100.0	371
 matched/00720700_Class_ReleaseMatchingEntry.cpp	da4f4cc09a10	00720700	Class_ReleaseMatchingEntry	99.1	222
 matched/007209b0_Net_SendBitstreamMessage.cpp	ea4edfccbeb7	007209b0	Net_SendBitstreamMessage	100.0	301
