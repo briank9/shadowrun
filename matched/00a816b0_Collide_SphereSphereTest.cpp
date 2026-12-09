@@ -1,0 +1,65 @@
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+#include <math.h>
+typedef float hkReal;
+namespace hkMath {
+    inline hkReal sqrt(hkReal r) { return (hkReal)::sqrt(r); }
+    inline hkReal sqrtInverse(hkReal r) { return 1.0f / hkMath::sqrt(r); }
+}
+struct hkBool { char m_bool; hkBool(bool b) : m_bool(b) {} };
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
+    __forceinline void setMul4(hkReal s, const hkVector4& a) { x = s * a.x; y = s * a.y; z = s * a.z; w = s * a.w; }
+    __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { x = a.x + b.x * r; y = a.y + b.y * r; z = a.z + b.z * r; w = a.w + b.w * r; }
+};
+extern const hkVector4 g_xAxis;   // 0x1164200
+struct hkTransform { hkVector4 rot[3]; hkVector4 t; const hkVector4& getTranslation() const { return t; } };
+struct hkMotionState { hkTransform m_transform; };
+struct hkpSphereShape { char pad_0[0x10]; hkReal m_radius; hkReal getRadius() const { return m_radius; } };
+struct hkCdBody {
+    const hkpSphereShape* m_shape;
+    int m_shapeKey;
+    const hkMotionState* m_motion;
+    const hkpSphereShape* getShape() const { return m_shape; }
+    const hkTransform& getTransform() const { return m_motion->m_transform; }
+};
+struct hkpCollisionInput { int pad_0; hkReal m_tolerance; };
+struct hkContactPoint {
+    hkVector4 m_position;
+    hkVector4 m_separatingNormal;
+    hkVector4& getSeparatingNormal() { return m_separatingNormal; }
+    void setDistance(hkReal d) { m_separatingNormal.w = d; }
+};
+
+// FUNCTION: 00a816b0
+hkBool Collide_SphereSphereTest(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkpCollisionInput& input, hkContactPoint& point)
+{
+    const hkpSphereShape* sB = bodyB.getShape();
+    const hkpSphereShape* sA = bodyA.getShape();
+    const hkVector4& posA = bodyA.getTransform().getTranslation();
+    const hkVector4& posB = bodyB.getTransform().getTranslation();
+    hkVector4 vec; vec.setSub4(posA, posB);
+    hkReal distSquared = vec.dot3(vec);
+    hkReal radiusSum = sA->getRadius() + sB->getRadius() + input.m_tolerance;
+    if (distSquared < radiusSum * radiusSum) {
+        hkReal dist;
+        if (distSquared > 0.0f) {
+            hkReal invDist = hkMath::sqrtInverse(distSquared);
+            point.getSeparatingNormal().setMul4(invDist, vec);
+            dist = distSquared * invDist;
+        } else {
+            dist = 0.0f;
+            point.m_separatingNormal.x = g_xAxis.x;
+            point.m_separatingNormal.y = g_xAxis.y;
+            point.m_separatingNormal.z = g_xAxis.z;
+        }
+        hkReal rA = sA->getRadius();
+        hkReal rB = sB->getRadius();
+        point.m_position.setAddMul4(posB, point.m_separatingNormal, sB->getRadius());
+        point.setDistance(dist - (rB + rA));
+        return true;
+    }
+    return false;
+}
