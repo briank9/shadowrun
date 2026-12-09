@@ -1,0 +1,3 @@
+00542210	100.0	84	2	/O2 /Gy /EHsc /arch:SSE2 /MD	real size 335 (TSV 326); Vec SetCount(0) with inline throwing new[] + Elem ctor
+00571ab0	98.8	127	20	/O2 /Gy /EHsc /arch:SSE2	Array<E12>::Resize (H handle + 2 floats, EH ctor/dtor); spill-reload order after copy loop differs
+0058fa90	100.0	72	2	/O2 /Gy /EHsc /arch:SSE2	ctor; members from EH unwind map (7 states); clear() copy callee throw()
