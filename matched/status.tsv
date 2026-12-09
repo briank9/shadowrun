@@ -8421,6 +8421,7 @@ matched/00658c90_Netlib_Hive_ScalarDeletingDtor.cpp	a4f0205ec2f6	00658c90	Netlib
 matched/00658d70_Map_FindOrInsertKey.cpp	9c484465a71c	00658d70	Map_FindOrInsertKey	62.3	61
 matched/00658e40_Map_EraseAndResetSentinel.cpp	c36a0030cf73	00658e40	Map_EraseAndResetSentinel	100.0	27
 matched/00658ec0_List_FindAndGetValue.cpp	aa2fbfd42dc4	00658ec0	List_FindAndGetValue	35.6	53
+matched/00658f00_Net_DispatchMessageHandlers.cpp	cfdb39f28dc0	00658f00	Net_DispatchMessageHandlers	100.0	371
 matched/00659100_Netlib_HiveState_ctor_dtor.cpp	bcf227f5aecd	00659100	Netlib::HiveState::ctor_dtor	100.0	7
 matched/00659110_Netlib_HiveState_vf02.cpp	fc28a3873512	00659110	Netlib::HiveState::vf02	100.0	31
 matched/006592f0_Wrap_WriteBits3.cpp	20738281966c	006592f0	Wrap_WriteBits3	100.0	15
@@ -10015,6 +10016,7 @@ matched/006e85e0_Shutdown_ReleaseGlobalObj.cpp	b0d16f005cff	006e85e0	Shutdown_Re
 matched/006e86a0_PixelStorm_Wiggler_vf02.cpp	cc15a37dd416	006e86a0	PixelStorm::Wiggler::vf02	100.0	36
 matched/006e8710_PixelStorm_Wiggler_vf00.cpp	4d2aab0602bf	006e8710	PixelStorm::Wiggler::vf00	100.0	33
 matched/006e8790_std_bad_alloc_ctor_dtor.cpp	ca59b93efd44	006e8790	std::bad_alloc::ctor_dtor	100.0	249
+matched/006e8890_PixelStorm_Wiggler_vf0E.cpp	a306bb553170	006e8890	PixelStorm::Wiggler::vf0E	100.0	371
 matched/006e8a10_Global_ReleaseSlot19427b0.cpp	4a6838729552	006e8a10	Global_ReleaseSlot19427b0	100.0	29
 matched/006e8b10_PixelStorm_Offset_vf00.cpp	80e6b4dc21ef	006e8b10	PixelStorm::Offset::vf00	100.0	33
 matched/006e8b90_PixelStorm_Offset_vf02.cpp	c14965131c0c	006e8b90	PixelStorm::Offset::vf02	100.0	42
@@ -20247,6 +20249,7 @@ matched/00bcf480_DirectX_JoystickRepeatingSwitchBinding_vf00.cpp	00d2249801e2	00
 matched/00bcf500_ImageProcessing_Filter_vf00.cpp	9e6748f55905	00bcf500	ImageProcessing::Filter::vf00	100.0	5
 matched/00bcfd90_ImageProcessing_Lanczos3_Weight.cpp	0336372ee36f	00bcfd90	ImageProcessing::Lanczos3::Weight	96.8	280
 matched/00bcfeb0_Buf_FreeAndResetFields.cpp	5af6e71440b7	00bcfeb0	Buf_FreeAndResetFields	100.0	44
+matched/00bd03d0_std_bad_alloc_ctor_dtor.cpp	7922c65df955	00bd03d0	std::bad_alloc::ctor_dtor	100.0	376
 matched/00bd0550_std_bad_alloc_ctor_dtor.cpp	a048e7333dba	00bd0550	std::bad_alloc::ctor_dtor	100.0	376
 matched/00bd0b10_std_bad_alloc_ctor_dtor.cpp	8217fdda752f	00bd0b10	std::bad_alloc::ctor_dtor	18.2	314
 matched/00bd0c50_Vector_FreeAndClearF.cpp	8a46bca095d1	00bd0c50	Vector_FreeAndClearF	100.0	44
