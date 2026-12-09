@@ -1,0 +1,3 @@
+007ef730	100.0	0	0	-	already MATCH in repo
+00876b90	100.0	220	19	-	member init field_6c(3) + body re-store of 3 gives the mov ecx,3 reg; statics via extern const float
+0087d5c0	100.0	160	1	-	copy of sister 0087d730 (vf27) with new offsets; flag is first byte of the H object at +0x48
