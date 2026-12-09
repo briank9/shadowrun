@@ -1,0 +1,3 @@
+00984ac0	100.0	300	2	-	TeamUpdate vf03 template + pack(4) obj, out-param via temp
+00b79ee7	100.0	120	1	/O1 /Gy	static XUIElementPropDef[3] table, copy of 00b77627
+00b8599a	100.0	900	10	/O1 /Oy- /Gy	stdcall if-chain + register-ABI XUI helpers in file; wheel x/y via local POINT struct
