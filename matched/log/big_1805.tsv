@@ -1,0 +1,3 @@
+00849bb0	100.0	202	15	/O2 /Gy /EHsc	real size 413 (TSV 410); x87 return: return v *= 0.5 / v *= 2.0 without /arch:SSE2
+00946f90	100.0	93	6	-	sister 00946e90 + 2nd static spectator slot; Enabled as early-return ifs with int lim local
+00b71ca0	100.0	52	1	/O2 /Gy	stock Havok hkDebugDisplay::displayFrame (x87, align16 hkVector4)

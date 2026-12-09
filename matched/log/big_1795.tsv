@@ -1,0 +1,3 @@
+004f3580	100.0	261	14	/O2 /Gy /EHsc /arch:SSE2 /MD	guard block with LiveIter in nested block, CacheIter in own block (slot sharing)
+00ae7a30	100.0	106	3	/O2 /Gy	hkGeometryUtility::createConvexGeometry; timer template 00ada890, hull array dtor inline, int[] pad avoids /GS
+004f3a40	97.8	419	28	/O2 /Gy /EHsc /arch:SSE2 /MD	only stack-slot packing differs (LiveIter shares counter i slot; orig shares r/pool spill slot); scoping/decl-order/helper variants no effect
