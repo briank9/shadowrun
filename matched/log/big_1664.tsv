@@ -1,0 +1,3 @@
+0053cb20	100.0	57	4	/O2 /Gy /EHsc /arch:SSE2 /MD	module init refcount; early return g++ != 0 keeps eax on skip path
+0057efc0	100.0	5	1	default	copy of 005701c0 HRef Release template, 4 TableRef members
+005eca80	100.0	50	5	default	version if/else-if with duplicated 4-int block; int i=(*idx)++ statement form
