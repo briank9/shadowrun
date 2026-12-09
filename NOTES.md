@@ -325,3 +325,19 @@ big_1455 was never started and has been released.
 - Unrotated `cmp i,4; jae; ...; jmp back` slot loop again (00660c30): for/while/goto/continue/inline/LTCG all rotate.
 - Shared `return E_INVALIDARG` block kept inline after the first test in the original, ours merges it at the end
   (00b8bb11, /O1 XUI lib; goto/label/helper/hr var failed).
+
+## 2026-12-08 (evening): big_1541..big_1550, 10 Opus agents
+26 of 30 functions matched (all rechecked with check.py before each per-batch commit). Partials: 0070d540 97.5%
+(xmm0/xmm1 role swap), 00b9d2c9 95.4% (/O1 x87: two address-taken int slots swap -4/-8 + canonical fadd order),
+00912640 81.7% (branch threading; bool kept in al as a known zero), plus nothing else open.
+
+### Promising new tricks (try them on the older near-misses)
+- Commutative SSE2 `a*s + b*t` operand order: swapping the source does nothing, but splitting through a named
+  `double` temp does (`double a; a = cx*s; v.x = a + o->x*t;`, 007d3ad0). Retry 005ab770, 0080a8d0.
+- "Constant 0 kept in a callee-saved register" family: declaring the touched globals `static` (internal linkage,
+  address never taken) let cl keep the 0 in edi and sink the store (0070d540). Retry 007696b0, 0066aed0, 00429190.
+- Virtual call on a local stack object gets devirtualised; `((T*)(void*)&r)->f()` keeps the vcall (0062e360).
+- `if (p) x = p->f; else x = 0;` = one store per branch; `?:` merges into one store after xor (007fc890).
+- Unexplained `and esp,-16` in Havok code: an aligned `hkVector4 tol; tol.setAll(eps);` that gets scalar-replaced (00bbb930).
+- A no-ret-check search that threads -1 past `cmp eax,-1`: __forceinline member search returning -1 (00436970).
+- Big std::sort pieces 0x4440xx-0x4446xx: copy 00443e30 and change only the mangled symbol (004444a0).
