@@ -1,0 +1,3 @@
+00684600	100.0	89	6	/O2 /Gy /EHsc /arch:SSE2	MATCH; ptr-returning __forceinline NewUser() gives the single join store into the dead arg slot
+008f1f30	100.0	27	1	/O2 /Gy /EHsc /arch:SSE2	MATCH first try; serializer template (006be8e0) + bool has-flag write
+0042a3c0	100.0	15	2	/O2 /Gy /EHsc /arch:SSE2	MATCH (was 58.1%); ternary arg -> if/else of two calls: push in each arm + add esp,4 stops the cross-block tail merge

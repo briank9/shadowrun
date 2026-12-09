@@ -1,4 +1,4 @@
-// STATUS: 58.1% tail-merge of the shared W() call differs
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -53,7 +53,8 @@ void CPublicLobby::vf13() {
         return;
     }
     if (f3517c) {
-        Wrap_StoreFirstInvoke_00429c60(f3517e ? f35168 : f3510c, 1);
+        if (f3517e) Wrap_StoreFirstInvoke_00429c60(f35168, 1);
+        else Wrap_StoreFirstInvoke_00429c60(f3510c, 1);
         Wrap_StoreFirstInvoke_00429c60(f35114, 1);
         Wrap_StoreFirstInvoke_00429c60(f35120, 1);
         Wrap_StoreFirstInvoke_00429c60(f35110, 0);
