@@ -12492,6 +12492,7 @@ matched/007f8a30_sr_Segment_vf00.cpp	51edeb1c7e98	007f8a30	sr::Segment::vf00	100
 matched/007f8b30_Shutdown_ReleaseDat01959540.cpp	2b155a7493ee	007f8b30	Shutdown_ReleaseDat01959540	100.0	29
 matched/007f8c20_sr_VTVControllerProfile_vf00.cpp	2d6fac11c1de	007f8c20	sr::VTVControllerProfile::vf00	100.0	33
 matched/007f8c50_sr_VTVControllerProfile_vf01.cpp	301c14becd5e	007f8c50	sr::VTVControllerProfile::vf01	100.0	46
+matched/007f8c90_sr_VTVControllerProfile_vf16.cpp	74f6ea8e5b63	007f8c90	sr::VTVControllerProfile::vf16	100.0	516
 matched/007f8ea0_std_bad_alloc_ctor_dtor.cpp	8a0bd180b4de	007f8ea0	std::bad_alloc::ctor_dtor	100.0	253
 matched/007f9210_Global_ReleaseSingleton_H.cpp	004111207970	007f9210	Global_ReleaseSingleton_H	100.0	29
 matched/007f9270_sr_VTVControlsManager_vf0E.cpp	75160c690742	007f9270	sr::VTVControlsManager::vf0E	100.0	3
@@ -15788,6 +15789,7 @@ matched/0090a8d0_sr_HUDVision_ctor_dtor.cpp	175dbc22c7e5	0090a8d0	sr::HUDVision:
 matched/0090a980_sr_HUDVision_vf00.cpp	51f48195de66	0090a980	sr::HUDVision::vf00	100.0	33
 matched/0090a9e0_std_bad_alloc_ctor_dtor.cpp	1a0112330578	0090a9e0	std::bad_alloc::ctor_dtor	100.0	253
 matched/0090af20_Singleton_ReleaseAndClear_6.cpp	d1094b8d5a39	0090af20	Singleton_ReleaseAndClear_6	100.0	29
+matched/0090af50_sr_HUDHit_vf01.cpp	58136aab74ed	0090af50	sr::HUDHit::vf01	100.0	363
 matched/0090b0c0_sr_HUDHit_vf02.cpp	967fdaf1eeab	0090b0c0	sr::HUDHit::vf02	100.0	178
 matched/0090b900_sr_HUDHit_vf15.cpp	1a332e838b91	0090b900	sr::HUDHit::vf15	100.0	6
 matched/0090b940_sr_HUDHit_ctor_dtor.cpp	379b4b20e2da	0090b940	sr::HUDHit::ctor_dtor	82.7	192
@@ -20193,6 +20195,7 @@ matched/00bcf480_DirectX_JoystickRepeatingSwitchBinding_vf00.cpp	00d2249801e2	00
 matched/00bcf500_ImageProcessing_Filter_vf00.cpp	9e6748f55905	00bcf500	ImageProcessing::Filter::vf00	100.0	5
 matched/00bcfd90_ImageProcessing_Lanczos3_Weight.cpp	0336372ee36f	00bcfd90	ImageProcessing::Lanczos3::Weight	96.8	280
 matched/00bcfeb0_Buf_FreeAndResetFields.cpp	5af6e71440b7	00bcfeb0	Buf_FreeAndResetFields	100.0	44
+matched/00bd0550_std_bad_alloc_ctor_dtor.cpp	a048e7333dba	00bd0550	std::bad_alloc::ctor_dtor	100.0	376
 matched/00bd0b10_std_bad_alloc_ctor_dtor.cpp	8217fdda752f	00bd0b10	std::bad_alloc::ctor_dtor	18.2	314
 matched/00bd0c50_Vector_FreeAndClearF.cpp	8a46bca095d1	00bd0c50	Vector_FreeAndClearF	100.0	44
 matched/00bd11a0_Texture_LoadVolumeFromMemory.cpp	f3377ca87bf0	00bd11a0	Texture_LoadVolumeFromMemory	37.0	230

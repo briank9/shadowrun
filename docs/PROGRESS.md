@@ -4,15 +4,15 @@ _Updated 2026-12-08 21:13 by `tools/match/progress.py`. Every number here is re-
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 17,855 | 25,918 | `██████████████░░░░░░` 68.89% |
-| **Code bytes** | 1,744,901 | 5,695,086 | `██████░░░░░░░░░░░░░░` 30.64% |
+| **Functions** | 17,858 | 25,918 | `██████████████░░░░░░` 68.90% |
+| **Code bytes** | 1,745,990 | 5,695,086 | `██████░░░░░░░░░░░░░░` 30.66% |
 | Close (90-99.9%) | 253 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **133 functions/hour** (at this pace the remaining 8,063 would take ~3 days).
+Recent pace: **133 functions/hour** (at this pace the remaining 8,060 would take ~3 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **133 functions/hour** (at this pace the remaining 8,063 would take
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,875 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,207 | 5,339 | `██████░░░░░░░░░` 41.3% |
-| 128-511 | 5,234 | 6,924 | `███████████░░░░` 75.6% |
+| 128-511 | 5,237 | 6,924 | `███████████░░░░` 75.6% |
 | 512-2047 | 116 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -37,7 +37,7 @@ Recent pace: **133 functions/hour** (at this pace the remaining 8,063 would take
 | area | done | total | |
 |---|---:|---:|---|
 | `Obj` | 1,101 | 1,596 | `██████████░░░░░` 69.0% |
-| `std::bad_alloc` | 1,110 | 1,381 | `████████████░░░` 80.4% |
+| `std::bad_alloc` | 1,111 | 1,381 | `████████████░░░` 80.4% |
 | `Wrap` | 873 | 983 | `█████████████░░` 88.8% |
 | `unnamed (FUN_...)` | 534 | 954 | `████████░░░░░░░` 56.0% |
 | `Class` | 446 | 646 | `██████████░░░░░` 69.0% |
@@ -66,25 +66,25 @@ Recent pace: **133 functions/hour** (at this pace the remaining 8,063 would take
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 4: big_1669, big_1670, big_1674, big_1677 | 1,060 |
+| briank9 | 3: big_1669, big_1670, big_1674 | 1,061 |
 | Bryman360 | 12: big_1630, big_1635, big_1636, big_1640, big_1641, big_1642, big_1643, big_1644, big_1645, big_1646, big_1647, big_1648 | 622 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [00bd0550](../matched/00bd0550_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 363 |
 | [0087f950](../matched/0087f950_sr_Resurrection_vf2D.cpp) | `sr::Resurrection::vf2D` | 365 |
 | [007beb30](../matched/007beb30_Str_CompareCaseSensitive.cpp) | `Str_CompareCaseSensitive` | 366 |
 | [007ae4d0](../matched/007ae4d0_Order_TickAndSpawnEvent.cpp) | `Order_TickAndSpawnEvent` | 365 |
 | [0058e2a0](../matched/0058e2a0_Connect_ParamErrorBase_ctor_dtor.cpp) | `Connect::ParamErrorBase::ctor_dtor` | 364 |
 | [007aae90](../matched/007aae90_Event_CreateOrderForm.cpp) | `Event_CreateOrderForm` | 366 |
+| [0090af50](../matched/0090af50_sr_HUDHit_vf01.cpp) | `sr::HUDHit::vf01` | 363 |
 | [00a5e5e0](../matched/00a5e5e0_TLS_GetPerThreadPtr.cpp) | `TLS_GetPerThreadPtr` | 365 |
 | [004b4b10](../matched/004b4b10_Table_InitFloatDefaults.cpp) | `Table_InitFloatDefaults` | 364 |
 | [0052db30](../matched/0052db30_Adept_FDataAggregate_vf01.cpp) | `Adept::FDataAggregate::vf01` | 366 |
 | [00a47c20](../matched/00a47c20_Anim_CopyActiveSlots.cpp) | `Anim_CopyActiveSlots` | 365 |
+| [007f8c90](../matched/007f8c90_sr_VTVControllerProfile_vf16.cpp) | `sr::VTVControllerProfile::vf16` | 363 |
 | [004d0580](../matched/004d0580_Deque_Reserve.cpp) | `Deque_Reserve` | 365 |
 | [0041fd30](../matched/0041fd30_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 364 |
 | [00970980](../matched/00970980_IO_CreateStreamResource.cpp) | `IO_CreateStreamResource` | 365 |
-| [00b5ffd0](../matched/00b5ffd0_FUN_00b5ffd0.cpp) | `FUN_00b5ffd0` | 360 |
-| [005f14c0](../matched/005f14c0_AIMap_SearchPositions.cpp) | `AIMap_SearchPositions` | 362 |
-| [0081da80](../matched/0081da80_Anim_UpdateStateByProgress.cpp) | `Anim_UpdateStateByProgress` | 360 |
