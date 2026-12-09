@@ -12955,6 +12955,7 @@ matched/0081e360_Stream_SerializeFields13.cpp	cc6c5f88c778	0081e360	Stream_Seria
 matched/0081e4a0_Array_CopyBackward56.cpp	260455ff445c	0081e4a0	Array_CopyBackward56	100.0	44
 matched/0081e4e0_Array_CopyRecords14.cpp	6190ef91e7f5	0081e4e0	Array_CopyRecords14	100.0	48
 matched/0081e510_Wrap_CopyRecords56Zero.cpp	145acc149490	0081e510	Wrap_CopyRecords56Zero	100.0	42
+matched/0081e730_sr_State_Fire_vf02.cpp	fe8df1f2b249	0081e730	sr::State_Fire::vf02	100.0	369
 matched/0081ee50_Array_ElementAt56.cpp	fd9343392568	0081ee50	Array_ElementAt56	100.0	60
 matched/0081eec0_Obj_FreeOwnedArrayAndClear.cpp	dd17b7a8632a	0081eec0	Obj_FreeOwnedArrayAndClear	100.0	46
 matched/0081eef0_Vec_CopyRange56.cpp	f71f9d223ab6	0081eef0	Vec_CopyRange56	100.0	74
@@ -17048,6 +17049,7 @@ matched/00a4de70_Str_CompareOrdinal.cpp	d220f233eefe	00a4de70	Str_CompareOrdinal
 matched/00a4e000_Str_CountChars.cpp	19db3b74802b	00a4e000	Str_CountChars	100.0	19
 matched/00a4e3d0_Tls_AllocArenaBlock.cpp	6a56d84c2d26	00a4e3d0	Tls_AllocArenaBlock	100.0	36
 matched/00a4e450_Tls_AllocHeader.cpp	5b2b49b0d3c3	00a4e450	Tls_AllocHeader	100.0	58
+matched/00a4e530_Str_FormatPrintfTls.cpp	9664c26e7823	00a4e530	Str_FormatPrintfTls	100.0	376
 matched/00a4e7d0_Str_AppendBuffered.cpp	8d6b8da0fd95	00a4e7d0	Str_AppendBuffered	100.0	222
 matched/00a4e8b0_String_AppendToBuffer.cpp	c740d6294874	00a4e8b0	String_AppendToBuffer	100.0	229
 matched/00a4ee60_hkMemoryStreamReader_vf08.cpp	5f3d06cfdd50	00a4ee60	hkMemoryStreamReader::vf08	100.0	10
@@ -18547,6 +18549,7 @@ matched/00b7b2b1_Obj_ScalarDeletingDtorC.cpp	5c07f5bcf0cb	00b7b2b1	?	0.0	0
 matched/00b7b2cc_Layout_SetSizeScaled.cpp	5474d2c32616	00b7b2cc	Layout_SetSizeScaled	100.0	296
 matched/00b7b560_Xui_ShutdownSubsystems.cpp	5b705ed1516e	00b7b560	Xui_ShutdownSubsystems	100.0	47
 matched/00b7b58f_Prop_ReadStringTag4.cpp	87656e6a79b2	00b7b58f	Prop_ReadStringTag4	38.1	63
+matched/00b7b5ce_Descriptor_InitSoundStateEditor.cpp	97578b2d7da8	00b7b5ce	Descriptor_InitSoundStateEditor	100.0	369
 matched/00b7b751_Prop_ReadStringOrFail.cpp	89151f4d6aae	00b7b751	?	0.0	0
 matched/00b7b785_UI_SetTextByName.cpp	c781d712afe3	00b7b785	UI_SetTextByName	100.0	47
 matched/00b7b7b4_Wrap_B74a8fAndInvoke.cpp	eb6c5b4c0a36	00b7b7b4	?	0.0	0
