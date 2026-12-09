@@ -18041,6 +18041,7 @@ matched/00b19fb0_ToiQueue_PushEvent.cpp	0c2049360c17	00b19fb0	ToiQueue_PushEvent
 matched/00b1dd30_Array_AllocNextSlot12.cpp	dbbe5cf9dce5	00b1dd30	Array_AllocNextSlot12	100.0	46
 matched/00b1e1a0_Thunk_DispatchConstraintType.cpp	620360bf75a1	00b1e1a0	Thunk_DispatchConstraintType	89.0	154
 matched/00b1e490_Pool_AllocBumpArray.cpp	8dfbe390b2fc	00b1e490	Pool_AllocBumpArray	100.0	101
+matched/00b25940_Bounds_QuantizeToShortGrid.cpp	3671cd594e3a	00b25940	Bounds_QuantizeToShortGrid	100.0	371
 matched/00b25f40_Vector_PushBackPair8.cpp	94405902740a	00b25f40	Vector_PushBackPair8	100.0	58
 matched/00b25f80_Vec_PushBack4.cpp	10edd0eff537	00b25f80	Vec_PushBack4	100.0	49
 matched/00b260e0_Pool_AllocNextSlot16.cpp	a105b4fbe4e2	00b260e0	Pool_AllocNextSlot16	100.0	45
@@ -18101,6 +18102,7 @@ matched/00b39a40_hkDefaultToiResourceMgr_vf00.cpp	f806ee5a3e11	00b39a40	hkDefaul
 matched/00b39a80_Geom_CheckSharedEdges.cpp	77563b6718b7	00b39a80	Geom_CheckSharedEdges	100.0	203
 matched/00b39b50_Str_BuildMessage.cpp	cae897dbdd29	00b39b50	Str_BuildMessage	97.1	277
 matched/00b39c70_FUN_00b39c70.cpp	b35acf875636	00b39c70	FUN_00b39c70	33.6	226
+matched/00b3a270_Geom_ComputeTrianglePlane.cpp	407b1cecdc49	00b3a270	Geom_ComputeTrianglePlane	97.6	371
 matched/00b3a3f0_FUN_00b3a3f0.cpp	d1e0207921c6	00b3a3f0	FUN_00b3a3f0	100.0	200
 matched/00b3a4c0_Ring_TakeFromBuffer.cpp	8fbbef7d11a6	00b3a4c0	Ring_TakeFromBuffer	100.0	130
 matched/00b3a550_Grid_InitCells.cpp	1c928153884f	00b3a550	Grid_InitCells	90.1	282
@@ -18116,6 +18118,7 @@ matched/00b3c030_Vec3_TransformPoint.cpp	63b6767d1b12	00b3c030	Vec3_TransformPoi
 matched/00b3cd30_FUN_00b3cd30.cpp	147db637d554	00b3cd30	FUN_00b3cd30	100.0	291
 matched/00b3ce60_Matrix_ComputeNegatedRotation.cpp	ec0937da05f2	00b3ce60	Matrix_ComputeNegatedRotation	100.0	149
 matched/00b3cf00_FUN_00b3cf00.cpp	bfb923af1594	00b3cf00	FUN_00b3cf00	100.0	280
+matched/00b3d020_FUN_00b3d020.cpp	6cc886d59763	00b3d020	FUN_00b3d020	91.1	371
 matched/00b3d1a0_Thunk_Vec3Transform_00b3d1a0.cpp	d0d1ce3df8bd	00b3d1a0	Thunk_Vec3Transform_00b3d1a0	100.0	272
 matched/00b3d2b0_FUN_00b3d2b0.cpp	35e6345b3bf8	00b3d2b0	FUN_00b3d2b0	100.0	48
 matched/00b3d2e0_Xform_ApplyMatrixToVec4Array.cpp	a0e9492ebc01	00b3d2e0	Xform_ApplyMatrixToVec4Array	100.0	248
