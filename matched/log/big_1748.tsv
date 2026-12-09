@@ -1,0 +1,3 @@
+00721990	100.0	54	1	-	NetLockGuard scope with early return + template 00721850
+007862a0	99.0	165	18	-	3x new+QueueApply (template 0077cbb0); last alloc register rotation ecx/edx vs edx/eax unsolved
+007af330	100.0	83	7	-	static Vec3 guards + Mat3 rows; first product in a double local fixes term order

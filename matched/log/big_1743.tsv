@@ -1,0 +1,3 @@
+005ae8f0	100.0	53	1	-	OnScreen vf31 sister template
+006689c0	100.0	75	4	-	two lazy logs sharing guard; int lv = p->cfg->level local fixed cmp order
+006f4650	98.5	260	17	-	WS temps via inline ctor calling Assign + nested-if Free release; this/import-ptr ebp/edi swap left
