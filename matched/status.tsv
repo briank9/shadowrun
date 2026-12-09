@@ -8376,6 +8376,7 @@ matched/00656990_Net_AllocRecvBuffer.cpp	32bca9f9344b	00656990	Net_AllocRecvBuff
 matched/00656c80_Netlib_FriendGameSearch_vf05.cpp	a838c943e31c	00656c80	Netlib::FriendGameSearch::vf05	100.0	171
 matched/00656d30_List_DrainAndMaybeFree.cpp	ced230130301	00656d30	List_DrainAndMaybeFree	100.0	33
 matched/00656d60_List_RemoveMatchingEntries.cpp	ec311cad65b4	00656d60	List_RemoveMatchingEntries	100.0	166
+matched/00656e30_NetSearch_HandleSessionResult.cpp	c993e113637f	00656e30	NetSearch_HandleSessionResult	100.0	364
 matched/006579c0_Session_ReleaseBuffers.cpp	ead6a6c4855f	006579c0	Session_ReleaseBuffers	100.0	191
 matched/00657a80_List_DestroyEntries.cpp	4594f11c82db	00657a80	List_DestroyEntries	100.0	57
 matched/00657ac0_GameSearch_ClearResults.cpp	6ef818a2c381	00657ac0	GameSearch_ClearResults	100.0	221
@@ -8560,6 +8561,7 @@ matched/00661b30_Obj_GetOffsetPlus16000.cpp	0163694150a8	00661b30	Obj_GetOffsetP
 matched/00661ea0_Stats_IsHitRatioBelow10.cpp	23df867d96ff	00661ea0	Stats_IsHitRatioBelow10	21.4	40
 matched/006620e0_Buffer_ReplaceCopyData.cpp	5c63517d9376	006620e0	Buffer_ReplaceCopyData	100.0	131
 matched/006621d0_Netlib_SerializeRecordsToBitstream.cpp	055506e279df	006621d0	Netlib_SerializeRecordsToBitstream	91.5	258
+matched/00662330_Bandwidth_AddOutboundReport.cpp	93d9e661729f	00662330	Bandwidth_AddOutboundReport	100.0	364
 matched/006624d0_Buf_ClearIfInitialized.cpp	fa2918e7be92	006624d0	Buf_ClearIfInitialized	100.0	40
 matched/00662500_Obj_ResetRecordBuffer.cpp	03f686721767	00662500	Obj_ResetRecordBuffer	100.0	47
 matched/00662930_Hosting_LogSessionStart.cpp	d46339cfd9db	00662930	Hosting_LogSessionStart	100.0	248
@@ -9058,6 +9060,7 @@ matched/00686380_Moniker_CreateAndLink.cpp	02fb56f82dd4	00686380	Moniker_CreateA
 matched/006863e0_w_memmove_s.cpp	34f80ff9230c	006863e0	w_memmove_s	100.0	48
 matched/006865c0_Mem_CopyBackwardRecords58.cpp	74af97510750	006865c0	Mem_CopyBackwardRecords58_006865c0	10.8	65
 matched/00686630_Netlib_CopyMonikerRange.cpp	554963384074	00686630	Netlib_CopyMonikerRange	100.0	60
+matched/006866e0_Netlib_UserCtor.cpp	5aa97bf567c6	006866e0	Netlib_UserCtor	100.0	364
 matched/00686850_UserIdentifier_Create.cpp	4f116031c8a6	00686850	UserIdentifier_Create	100.0	136
 matched/006868e0_PCNetwork_GameJoinReserveMessage_vf02.cpp	134aa80b9b05	006868e0	PCNetwork::GameJoinReserveMessage::vf02	100.0	12
 matched/006868f0_PCNetwork_PartyDestinationRequestMessage_vf02_dup.cpp	5de62300e7f7	006868f0	PCNetwork::PartyDestinationRequestMessage::vf02_dup	100.0	48
