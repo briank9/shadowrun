@@ -1,0 +1,3 @@
+00acf0f0	10.1	186	10	/O2 /Gy /arch:SSE2	Havok addActions+hkInplaceArray<16>; original keeps duplicate other->isFixed() test (no CSE, bl=7, island spilled) - LTCG-inline shape?
+00b97288	99.7	166	14	/O1 /Gy	only e32 zero-loop store SIB order differs ([edx+eax+4] vs ours [eax+edx+4]); tried member/raw/forceinline shapes
+00969950	0.0	60	0	-	real size 4432 (TSV 346); nested switches (3 jump tables) + mixed SSE/x87 float, handle resolve; not attempted (too large for budget)

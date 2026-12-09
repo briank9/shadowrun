@@ -1,0 +1,3 @@
+00897480	100.0	117	7	-	handle-table Resolve; 2nd resolve returns ((HandleEntry*)&e)->obj (non-volatile read) so the obj spill reuses the entry slot
+00b7a68e	100.0	37	1	/O1 /Gy	copy of XUIElementPropDef table template 00b77627
+00be5eb0	100.0	126	3	/O2 /Gy	hkpLinMotorConstraintAtom buildJacobian; static noinline + caller gives atom in esi; x87 (no SSE2)
