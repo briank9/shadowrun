@@ -1,0 +1,3 @@
+008b8680	100.0	143	6	-	lazy log channel template 0075cdf0 + vf78 loop; name and fc8 into locals for arg-load order
+008dc3e0	87.0	282	24	-	handle Resolve mid + Vec3 3-arg-ctor operator- fixed floats; idx==0 return block tail-merged (orig keeps separate epilogue)
+00465f90	100.0	259	22	-	XUI OnNotifyPress; h kept in ebx only once n is forced to the stack via *(volatile int*)&n at its use

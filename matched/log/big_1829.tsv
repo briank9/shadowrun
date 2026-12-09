@@ -1,0 +1,3 @@
+00474f90	100.0	120	1	-	lock guard + RefPtr loop, first try
+00513010	100.0	300	3	-	Array<Pair>::Resize + KeyVec find + forceinline handle Reset (template 00512ef0)
+007be630	100.0	240	3	/O2 /Gy /EHsc /arch:SSE2 /MD	EntityClassData registration + 6 PushBack on +0x48 (template 0046c080, out-of-line ctor)
