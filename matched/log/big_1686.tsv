@@ -1,0 +1,3 @@
+006bb4d0	100.0	28	1	default	chained Archive::Serialize serializer
+007a0950	65.3	382	~125	default	switch(flags&0x18); RA of case 0 (s reg vs spill) decides which tails merge; 96-variant case-order/nesting sweep, temps, LTCG all stuck
+007b3380	100.0	91	6	default	handle Resolve mid order; and esp,-16 = align(16) Vec3 temp of m.pos-r2 (scalar-replaced); e slot needs align(8)
