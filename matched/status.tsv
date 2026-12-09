@@ -3492,6 +3492,7 @@ matched/004cf590_Adept_SectorMap_vf17.cpp	33ef950af955	004cf590	Adept::SectorMap
 matched/004cfc60_Param_ReportIfMismatch.cpp	542735cc7c68	004cfc60	Param_ReportIfMismatch	100.0	85
 matched/004cfcc0_Container_ShutdownIfMatch.cpp	978141f2e155	004cfcc0	Container_ShutdownIfMatch	100.0	83
 matched/004d0440_Obj_FreeMembers.cpp	a0d8f628aed8	004d0440	Obj_FreeMembers	100.0	45
+matched/004d0580_Deque_Reserve.cpp	c0ab87ca3ad8	004d0580	Deque_Reserve	100.0	365
 matched/004d0c00_Adept_SectorMap_vf26.cpp	9d54bb9b9b9d	004d0c00	Adept::SectorMap::vf26	100.0	280
 matched/004d0d20_std_bad_alloc_ctor_dtor.cpp	c2ab0178c326	004d0d20	std::bad_alloc::ctor_dtor	100.0	364
 matched/004d0eb0_WStr_ResizeAndAssign.cpp	1d292cee68ce	004d0eb0	WStr_ResizeAndAssign	100.0	269
@@ -11810,6 +11811,7 @@ matched/007ae1a0_sr__Biped__vf29.cpp	d566f5e54120	007ae1a0	sr::Biped::vf29	100.0
 matched/007ae210_sr__Biped__vf2A.cpp	4bebe0fea4f9	007ae210	sr::Biped::vf2A	100.0	244
 matched/007ae310_sr__Biped__vf3F.cpp	6c83ff63cd8b	007ae310	sr::Biped::vf3F	100.0	86
 matched/007ae3d0_sr_Biped_vf77.cpp	89f41831535f	007ae3d0	sr::Biped::vf77	100.0	138
+matched/007ae4d0_Order_TickAndSpawnEvent.cpp	08ccf10434ae	007ae4d0	Order_TickAndSpawnEvent	100.0	365
 matched/007ae640_sr_Biped_vf6E.cpp	8992e5535b73	007ae640	sr::Biped::vf6E	100.0	160
 matched/007aeaf0_sr__Biped__vf44.cpp	04b8a7a2cb59	007aeaf0	sr::Biped::vf44	100.0	253
 matched/007aebf0_sr__Biped__vf4B.cpp	4ae49aaebc5a	007aebf0	sr::Biped::vf4B	100.0	83
@@ -14324,6 +14326,7 @@ matched/0087e4d0_Iter_InitRange.cpp	45b0f7fdcb85	0087e4d0	Iter_InitRange	100.0	2
 matched/0087e830_List_ForEachCallItems.cpp	7cafcdf07753	0087e830	List_ForEachCallItems	100.0	60
 matched/0087e950_sr_Magic_vf00.cpp	4ba4e4cd46d2	0087e950	sr::Magic::vf00	100.0	33
 matched/0087ee70_sr_Gust_vf1C.cpp	0791e4ac71eb	0087ee70	sr::Gust::vf1C	100.0	339
+matched/0087f950_sr_Resurrection_vf2D.cpp	31d643f5abf1	0087f950	sr::Resurrection::vf2D	100.0	365
 matched/0087fac0_Vector_ReserveN.cpp	f9835e51b569	0087fac0	Vector_ReserveN	100.0	227
 matched/0087ff90_std_bad_alloc_ctor_dtor.cpp	af0e8c1ee773	0087ff90	std::bad_alloc::ctor_dtor	100.0	245
 matched/00880090_Singleton_Release_01959D00.cpp	d3e0d125c354	00880090	Singleton_Release_01959D00	100.0	29
