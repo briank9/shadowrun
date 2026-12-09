@@ -261,3 +261,5 @@ None of them is a reason to stop, to edit `tools/`, or to worry that your work w
 - Out of scope (not counted): Havok and Wwise library classes (`Havok::`, `hk*`, `Wwise::`, `AK::`),
   compiler-made exception funclets, linker thunks and import stubs.
 - `tools/match/ltcg.py <file>` builds with link-time code generation, rarely needed.
+- Loop whose test stays at the top (`cmp; jae exit; ...; jmp top`) but every C loop you write gets rotated: use the
+  hkBool done-flag do-loop in INSTRUCTIONS.md "UNROTATED TOP-TEST LOOPS" (took 00646030 from 36% to 98%).
