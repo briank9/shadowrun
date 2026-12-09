@@ -2,6 +2,27 @@
 
 Last updated: 2026-12-03. Newest entries at the bottom of "Log".
 
+## MAINTAINER CHECKLIST (read this first every session - user asked not to re-derive it)
+- **Start:** `python3 -I tools/match/doctor.py`. If the VM line says FIX: `prlctl start <uuid from doctor output>`.
+- **cl2005.py is LOCAL ONLY** (VM no-console-window fix, logs/cl2005_system_unc.patch). Never stage it; always
+  `git pull --autostash --ff-only`.
+- **Claim:** `claim.py next big 10` (or `renew`). claim.py pushes its commit straight to origin WITHOUT moving local main
+  and leaves matched/claims.tsv looking modified. After every claim/renew: `git checkout -- matched/claims.tsv &&
+  git pull -q --autostash --ff-only`.
+- **Agents:** max 10 at once (VM hangs at ~19). Opus, prompt = CONTRIBUTING.md section 4 + "check matched/<addr>_*.cpp,
+  scratch/rc_*<addr>*, log/*.tsv first; continue from existing work". Before launching, grep for prior files per address.
+- **Commit each batch when its agent finishes:** run check.py on every file in matched/log/<batch>.tsv (a STATUS: MATCH
+  header must score MATCH), commit only those .cpp files + the log, message `big_N`, push to main.
+- **GitHub progress page is NOT automatic** (no git hook, no CI). After commits/merges run
+  `python3 -I tools/match/progress.py` (no args = recheck changed files, ~1-2 min). It rewrites README.md,
+  docs/PROGRESS.md, docs/*.svg, docs/history.tsv, matched/status.tsv: commit those as `progress: N/25918 functions (P%)`
+  and push. Do this after every batch commit and every PR merge round.
+- **Contributor PRs (pre-approved by user 2026-12-09, ask only on problems):** fetch `pull/N/head` to a temp ref, check
+  it only touches matched/, `python3 -I tools/match/verify_branch.py <ref>` (reads via git show, safe while agents run),
+  then `gh pr merge N --merge --match-head-commit <verified sha>` (retry on "Base branch was modified"), then progress.py.
+- **Shell gotcha:** the shell is zsh - `$list` of names does not word-split. Use arrays or a bash script.
+- **Near-misses:** leave them for the end (more context and lessons by then); only quick-test brand-new tricks now.
+
 ## Goal
 GFWL (Games for Windows Live) is dead, so the 2007 PC game can't be played.
 1. Decompile Shadowrun.exe (own copy) -> fix / replace GFWL.
