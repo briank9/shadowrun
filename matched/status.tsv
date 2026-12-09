@@ -10047,6 +10047,7 @@ matched/006eaf60_Global_ReleaseSingletonC.cpp	c89e0c352cd4	006eaf60	Global_Relea
 matched/006eaf90_Class_InitDefaultsFloat1.cpp	38c7f45db3c0	006eaf90	Class_InitDefaultsFloat1	100.0	62
 matched/006eb040_Vec_CopyXZ.cpp	6bd712a7fdf1	006eb040	Vec_CopyXZ	100.0	21
 matched/006eb060_PixelStorm_Seeker_vf10.cpp	42e206e60c4c	006eb060	PixelStorm::Seeker::vf10	100.0	21
+matched/006eb080_Math_CosineForVectorA.cpp	43412113b496	006eb080	Math_CosineForVectorA	100.0	371
 matched/006eb200_std_bad_alloc_ctor_dtor.cpp	16d95bfce11b	006eb200	std::bad_alloc::ctor_dtor	29.2	305
 matched/006eb340_BotPlayer_SerializeState.cpp	ccff56dcf2dd	006eb340	BotPlayer_SerializeState	100.0	194
 matched/006eb490_PixelStorm_Seeker_vf0F.cpp	51fbe4dba1da	006eb490	PixelStorm::Seeker::vf0F	100.0	350
@@ -10340,6 +10341,7 @@ matched/0070ec00_Buf_FreeField0.cpp	5029342305fe	0070ec00	Buf_FreeField0	100.0	2
 matched/0070fc20_Session_ResetState.cpp	fac107b16fdc	0070fc20	Session_ResetState	100.0	306
 matched/0070fd60_Connect_EnsureParamError.cpp	687b92b3bca3	0070fd60	Connect_EnsureParamError	100.0	209
 matched/0070fe40_sr_srApplication_vf23.cpp	5814d12d18d1	0070fe40	sr::srApplication::vf23	100.0	129
+matched/0070fed0_std_bad_alloc_ctor_dtor.cpp	15332b496908	0070fed0	std::bad_alloc::ctor_dtor	100.0	371
 matched/00710050_sr_srApplication_vf20.cpp	8bad4c2463a8	00710050	sr::srApplication::vf20	100.0	153
 matched/00710190_LocalUsers_SetField0xCC4.cpp	c36dc76eeb8f	00710190	LocalUsers_SetField0xCC4	100.0	107
 matched/00710430_sr_srApplication_vf32.cpp	d3df540982cf	00710430	sr::srApplication::vf32	100.0	285
@@ -10465,6 +10467,7 @@ matched/0071f2c0_sr_ObjectManager_vf1D.cpp	1d74751c9987	0071f2c0	sr::ObjectManag
 matched/0071f3d0_Net_SendBitstreamUntilAck.cpp	ca5d282c63cf	0071f3d0	Net_SendBitstreamUntilAck	100.0	273
 matched/0071f4f0_Wrap_00897480.cpp	41fb7fd52a51	0071f4f0	Wrap_00897480	100.0	93
 matched/00720040_NetMsg_SendConnectRequest.cpp	8f488cd41563	00720040	NetMsg_SendConnectRequest	7.5	31
+matched/00720580_Net_SendMagicHandshake.cpp	c625f560a64e	00720580	Net_SendMagicHandshake	100.0	371
 matched/00720700_Class_ReleaseMatchingEntry.cpp	da4f4cc09a10	00720700	Class_ReleaseMatchingEntry	99.1	222
 matched/007209b0_Net_SendBitstreamMessage.cpp	ea4edfccbeb7	007209b0	Net_SendBitstreamMessage	100.0	301
 matched/00720cf0_Table_GetValueByKeyAt8B.cpp	116e38574c67	00720cf0	Table_GetValueByKeyAt8B	100.0	71
