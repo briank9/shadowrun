@@ -1,0 +1,3 @@
+00423760	41.2	194	13	-	existing partial kept; tail-dup of vcall lands in wrong inlined copy (tried goto/order/explicit split/ternary helpers)
+00489c90	37.2	222	12	-	close structurally; 0 in edi vs ebx, loop-entry cmp folded to js (orig add -1/cmp ebx/jl)
+004d1400	100.0	45	1	/O2 /Gy /EHsc /arch:SSE2 /MD	ClassData template 0046c080 + TlsAlloc/new TlsBlock (class op new on g_strHeap)

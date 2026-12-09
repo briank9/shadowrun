@@ -1,0 +1,3 @@
+006c4800	100.0	0	11	-	ring-buffer handle release in derived virtual dtor; unsigned short index local was the key
+007e1ed0	100.0	0	1	-	copy of EquipmentModel vf01 template (007e49e0); discard read into a block-scoped local
+008e9aa0	25.6	0	8	-	structure/EH exact; stuck on frame packing (3 lock guards + hkBool temp) and known LTCG g_Game+0x130 lock lea/add shape
