@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-08 21:32 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-08 21:37 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 17,895 | 25,918 | `██████████████░░░░░░` 69.04% |
-| **Code bytes** | 1,759,483 | 5,695,086 | `██████░░░░░░░░░░░░░░` 30.89% |
+| **Functions** | 17,897 | 25,918 | `██████████████░░░░░░` 69.05% |
+| **Code bytes** | 1,760,221 | 5,695,086 | `██████░░░░░░░░░░░░░░` 30.91% |
 | Close (90-99.9%) | 256 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **133 functions/hour** (at this pace the remaining 8,023 would take ~3 days).
+Recent pace: **133 functions/hour** (at this pace the remaining 8,021 would take ~3 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **133 functions/hour** (at this pace the remaining 8,023 would take
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,876 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,208 | 5,339 | `██████░░░░░░░░░` 41.4% |
-| 128-511 | 5,271 | 6,924 | `███████████░░░░` 76.1% |
+| 128-511 | 5,273 | 6,924 | `███████████░░░░` 76.2% |
 | 512-2047 | 117 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -47,14 +47,14 @@ Recent pace: **133 functions/hour** (at this pace the remaining 8,023 would take
 | `Tree` | 420 | 452 | `██████████████░` 92.9% |
 | `w` | 397 | 435 | `██████████████░` 91.3% |
 | `Array` | 293 | 373 | `████████████░░░` 78.6% |
-| `Table` | 182 | 297 | `█████████░░░░░░` 61.3% |
+| `Table` | 183 | 297 | `█████████░░░░░░` 61.6% |
 | `Xui` | 212 | 295 | `███████████░░░░` 71.9% |
 | `std::length_error` | 225 | 227 | `███████████████` 99.1% |
 | `Stub` | 218 | 220 | `███████████████` 99.1% |
 | `Vector` | 183 | 215 | `█████████████░░` 85.1% |
 | `Thunk` | 191 | 212 | `██████████████░` 90.1% |
 | `Net` | 87 | 202 | `██████░░░░░░░░░` 43.1% |
-| `Map` | 155 | 201 | `████████████░░░` 77.1% |
+| `Map` | 156 | 201 | `████████████░░░` 77.6% |
 | `Init` | 154 | 182 | `█████████████░░` 84.6% |
 | `Handle` | 132 | 161 | `████████████░░░` 82.0% |
 | `sr::Biped` | 90 | 154 | `█████████░░░░░░` 58.4% |
@@ -66,7 +66,7 @@ Recent pace: **133 functions/hour** (at this pace the remaining 8,023 would take
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 1: big_1688 | 1,073 |
+| briank9 | - | 1,074 |
 | Bryman360 | 12: big_1630, big_1635, big_1636, big_1640, big_1641, big_1642, big_1643, big_1644, big_1645, big_1646, big_1647, big_1648 | 622 |
 
 ## Latest matches
@@ -84,7 +84,7 @@ Recent pace: **133 functions/hour** (at this pace the remaining 8,023 would take
 | [00b7b5ce](../matched/00b7b5ce_Descriptor_InitSoundStateEditor.cpp) | `Descriptor_InitSoundStateEditor` | 369 |
 | [0066b980](../matched/0066b980_Netlib_PortAddress_ctor_dtor.cpp) | `Netlib::PortAddress::ctor_dtor` | 367 |
 | [0042ce70](../matched/0042ce70_CPublicLobby_vf02.cpp) | `CPublicLobby::vf02` | 368 |
+| [00bd7330](../matched/00bd7330_Map_FindOrInsertUShort.cpp) | `Map_FindOrInsertUShort` | 369 |
 | [00a4e530](../matched/00a4e530_Str_FormatPrintfTls.cpp) | `Str_FormatPrintfTls` | 369 |
 | [007a62d0](../matched/007a62d0_Obj_ResetDefaultState.cpp) | `Obj_ResetDefaultState` | 368 |
-| [0066a630](../matched/0066a630_Net_AckFragmentsIfIdle.cpp) | `Net_AckFragmentsIfIdle` | 30 |
-| [0079d5c0](../matched/0079d5c0_sr_HUDElement_vf02.cpp) | `sr::HUDElement::vf02` | 368 |
+| [00b99d8d](../matched/00b99d8d_Table_InsertParsedEntry.cpp) | `Table_InsertParsedEntry` | 369 |

@@ -2225,6 +2225,7 @@ matched/004778d0_Vector_ResizeObjectArray.cpp	157efbfb59ae	004778d0	Vector_Resiz
 matched/00477af0_Vec4_Resize.cpp	e3ad1620e518	00477af0	Vec4_Resize	99.2	487
 matched/00477ce0_Array_SetRefCountedSlot.cpp	812e3b77dc71	00477ce0	Array_SetRefCountedSlot	100.0	111
 matched/00477d50_Class_DestructArrayAndBuffer.cpp	3b85ff00b54e	00477d50	Class_DestructArrayAndBuffer	100.0	126
+matched/00477df0_Str_ExpandMacroRefs.cpp	1840dda7031c	00477df0	Str_ExpandMacroRefs	28.2	370
 matched/00477f70_std_bad_alloc_ctor_dtor.cpp	02036b3c122c	00477f70	std::bad_alloc::ctor_dtor	100.0	245
 matched/004780f0_List_InitSentinelFlag15.cpp	e42010d5f658	004780f0	List_InitSentinelFlag15	100.0	41
 matched/00478120_std_bad_alloc_ctor_dtor.cpp	cf4d33a400cf	00478120	std::bad_alloc::ctor_dtor	100.0	134
@@ -19268,6 +19269,7 @@ matched/00b99c03_Array_TruncateShorts.cpp	9b42a314a599	00b99c03	Array_TruncateSh
 matched/00b99c19_Xui_SetOwnedString.cpp	bc30f5bf9d5e	00b99c19	Xui_SetOwnedString	100.0	32
 matched/00b99ca2_Table_ClearEntries.cpp	64f7f2d104d1	00b99ca2	Table_ClearEntries	100.0	51
 matched/00b99cf1_Query_ResolveAndApply.cpp	6b4ade6c9644	00b99cf1	Query_ResolveAndApply	100.0	156
+matched/00b99d8d_Table_InsertParsedEntry.cpp	1d0f8bf8a85f	00b99d8d	Table_InsertParsedEntry	100.0	369
 matched/00b99efe_Obj_StoreValueThenCall.cpp	f9541d361bdd	00b99efe	Obj_StoreValueThenCall	100.0	24
 matched/00b99f16_Obj_StoreAndInit.cpp	74d1d7715225	00b99f16	Obj_StoreAndInit	100.0	24
 matched/00b99f33_Parse_SiuxHeaderRecords.cpp	1da7aaa62323	00b99f33	Parse_SiuxHeaderRecords	21.0	330
@@ -20279,6 +20281,7 @@ matched/00bd7070_Map_FindUshortKey.cpp	73027181800b	00bd7070	Map_FindUshortKey	1
 matched/00bd7130_Wrap_ForwardTo_bd6140.cpp	92f734ccfe40	00bd7130	Wrap_ForwardTo_bd6140	100.0	41
 matched/00bd7190_Havok_ShapeCaster_vf00.cpp	77da5b8cb618	00bd7190	Havok::ShapeCaster::vf00	100.0	33
 matched/00bd71c0_Map_InsertRangeLimited.cpp	6d2098ba9ebd	00bd71c0	Map_InsertRangeLimited	100.0	354
+matched/00bd7330_Map_FindOrInsertUShort.cpp	7b759df14436	00bd7330	Map_FindOrInsertUShort	100.0	369
 matched/00bd74b0_Vec8_InsertRange.cpp	18fe871bf340	00bd74b0	Vec8_InsertRange	100.0	605
 matched/00bd7710_Wrap_CopyDwordRange.cpp	605e943bd739	00bd7710	Wrap_CopyDwordRange	100.0	41
 matched/00bd7740_Map_FindOrInsertKey.cpp	7fcf17f24971	00bd7740	Map_FindOrInsertKey	100.0	108
