@@ -1,0 +1,3 @@
+0077de10	100.0	51	1	-	lazy log + handle resolve, sister of 007bab40
+00788c90	100.0	260	6	-	Mgr::Init(const&,const&,const&,int,KeyPair by value); ref params hoisted like 006ef5a0 caller says
+007a75c0	96.2	353	24	-	sphere/box bounds; esi/edi fixed by duplicating FromSphere tail per branch; pop esi in zero branch scheduled early

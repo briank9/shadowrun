@@ -1,0 +1,3 @@
+00bdcd20	99.0	297	31	/O2 /Gy	hkJac getNonDiag twin of 00bdcb90 (getSimdAt(3) for masses fixed the stack dup); x87 rank leaves a1.x and final add operand order swapped
+004899c0	100.0	84	3	-	sister of 00489820 (resource LogSlot + WS name + ScopedLock); Emit helper param order picks ebp vs stack
+00572480	100.0	118	2	-	copy of 008cd4c0 Array template; single-arg Resize(int n) by value puts n in the dead arg slot; real size 406 (TSV 397)
