@@ -1,0 +1,3 @@
+0071d660	100.0	102	3	/O2 /Gy /EHsc /arch:SSE2 /MD	srResourceManager ctor: Vec PushBack(new ResEntry(String,String,0)); class op delete(void*,int) drops new-expr EH state; Array own zeroing ctor fixes state-0 store position
+00721b20	100.0	28	1	-	copy of sister 00721990 + Broadcast before SendChecked, type 0x20
+007c4440	100.0	202	9	-	lazy log + Id::Name x2 + handle Resolve mid order + WS temp Replace; `int lv = cfg->level; if (level >= lv)` fixed whole-function eax/edx rotation
