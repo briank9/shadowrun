@@ -7265,6 +7265,7 @@ matched/005e9cf0_Pack_IdAndTypeBits.cpp	eb24e76afe26	005e9cf0	Pack_IdAndTypeBits
 matched/005ea050_std_length_error_ctor_dtor.cpp	e8e9ccb102d5	005ea050	std::length_error::ctor_dtor	100.0	95
 matched/005ea0e0_std_Allocate_Elem8.cpp	b5342aca20db	005ea0e0	std::bad_alloc::ctor_dtor	100.0	139
 matched/005ea290_Vec3_ComputeDistance.cpp	b483bf0fd487	005ea290	Vec3_ComputeDistance	63.5	200
+matched/005ea660_Score_AverageOverNodes.cpp	39eb8ac3978c	005ea660	Score_AverageOverNodes	100.0	381
 matched/005ea860_Format_WriteStateLine.cpp	98444c50e395	005ea860	Format_WriteStateLine	100.0	156
 matched/005ea900_Wrap_AIMapPosInfoDtor.cpp	379acab9cb73	005ea900	Wrap_AIMapPosInfoDtor	100.0	29
 matched/005ea940_Serialize_WriteStateRecord.cpp	6b5adb4c0084	005ea940	Serialize_WriteStateRecord	100.0	317
@@ -7573,6 +7574,7 @@ matched/0060da50_Havok_RayCasterAllHits_vf02.cpp	6600f814a2e3	0060da50	Havok::Ra
 matched/0060dbd0_CopyStateFromSource.cpp	09731c5e8b5b	0060dbd0	CopyStateFromSource	100.0	51
 matched/0060dc10_hkAllRayHitCollector_vf01.cpp	8ec8d2c9ab0f	0060dc10	hkAllRayHitCollector::vf01	100.0	33
 matched/0060dc40_Havok_RayCasterAllHits_vf00.cpp	20746ffccb80	0060dc40	Havok::RayCasterAllHits::vf00	100.0	33
+matched/0060dc70_Vector_ResizeEhElems128.cpp	429ed173c204	0060dc70	Vector_ResizeEhElems128	100.0	375
 matched/0060dfc0_Havok_GroupRayCaster_vf03.cpp	68960db8fb16	0060dfc0	Havok::GroupRayCaster::vf03	100.0	6
 matched/0060dfd0_Havok_GroupRayCaster_vf02.cpp	8eb5e0f59d1d	0060dfd0	Havok::GroupRayCaster::vf02	100.0	4
 matched/0060dfe0_Havok_GroupRayCaster_vf00.cpp	be70e1e678fb	0060dfe0	Havok::GroupRayCaster::vf00	100.0	33
@@ -11584,6 +11586,7 @@ matched/00797e30_Class_FreeOwnedPtr.cpp	bb2b8dbe5a9f	00797e30	Class_FreeOwnedPtr
 matched/00797e60_Dtor_FreeOwnedPtrB.cpp	6ae1f882111d	00797e60	Dtor_FreeOwnedPtrB	100.0	20
 matched/00798020_Vec_ResizeRecords0x20.cpp	80d7d20065d7	00798020	Vec_ResizeRecords0x20	100.0	245
 matched/00798120_Camera_UpdateModeFromCf2.cpp	42f2df0ddd81	00798120	Camera_UpdateModeFromCf2	100.0	17
+matched/00798140_sr_ControlsManager_vf15.cpp	57bccc57ff30	00798140	sr::ControlsManager::vf15	100.0	370
 matched/007982c0_Handle_CallVirtual50.cpp	04bbf81e2764	007982c0	Handle_CallVirtual50	100.0	74
 matched/00798b40_Obj_SetFieldFromRefOrNull2.cpp	039c553e4f10	00798b40	Obj_SetFieldFromRefOrNull2	100.0	27
 matched/00798b60_Wrap_InitIfLive.cpp	8d063da6daa7	00798b60	Wrap_InitIfLive	100.0	79
