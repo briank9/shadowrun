@@ -4818,6 +4818,7 @@ matched/0052d940_Adept_FDataAggregate_ctor_dtor.cpp	e4a542349285	0052d940	Adept:
 matched/0052da40_Vector_IndexFromPointer.cpp	9b226ab813bc	0052da40	Vector_IndexFromPointer	100.0	68
 matched/0052da90_Adept_FDataAggregate_vf00.cpp	44b72dfd58ed	0052da90	Adept::FDataAggregate::vf00	100.0	33
 matched/0052dac0_Vec8_PushBack.cpp	00132295a49e	0052dac0	Vec8_PushBack	100.0	110
+matched/0052db30_Adept_FDataAggregate_vf01.cpp	1d592a5ee539	0052db30	Adept::FDataAggregate::vf01	100.0	366
 matched/0052dcb0_Global_ReleaseObj01279644.cpp	9cd24b070d98	0052dcb0	Global_ReleaseObj01279644	100.0	29
 matched/0052dd30_Resource_AcquireRef.cpp	efb289687043	0052dd30	Resource_AcquireRef	100.0	277
 matched/0052de50_Stream_ReadBlock.cpp	2d056ae0ad7a	0052de50	Stream_ReadBlock	100.0	169
@@ -11750,6 +11751,7 @@ matched/007aab50_sr_Biped_BipedLargeWeaponApplyCallback_vf00.cpp	a1a6058b7949	00
 matched/007aab70_Obj_IsFloat984AtLeastOne.cpp	2f9ff11f159d	007aab70	Obj_IsFloat984AtLeastOne	100.0	26
 matched/007aad30_Generic_ObfuscatedTypeOf_float__vf00.cpp	d5a915622f4f	007aad30	Generic::ObfuscatedTypeOf<float>::vf00	100.0	33
 matched/007aae00_Anim_IsDoneWithinThreshold.cpp	c89bb68d0a1a	007aae00	Anim_IsDoneWithinThreshold	100.0	129
+matched/007aae90_Event_CreateOrderForm.cpp	49c9f41185b7	007aae90	Event_CreateOrderForm	100.0	366
 matched/007ab080_std_bad_alloc_ctor_dtor.cpp	61afd4da1466	007ab080	std::bad_alloc::ctor_dtor	100.0	282
 matched/007ab1a0_GetFlag0x9C9.cpp	c9d7f8ca6314	007ab1a0	GetFlag0x9C9	100.0	13
 matched/007ab1b0_Accessor_GetByte0x9ca.cpp	12b72540c3ed	007ab1b0	Accessor_GetByte0x9ca	100.0	13
@@ -11913,6 +11915,7 @@ matched/007be830_Connect_CheckParamErrors.cpp	a28cc7358546	007be830	Connect_Chec
 matched/007be960_Handle_ResolveObjectC.cpp	f422222c42e1	007be960	Handle_ResolveObjectC	100.0	69
 matched/007be9b0_Lookup_GetHandleValue.cpp	92b078814eb5	007be9b0	Lookup_GetHandleValue	100.0	69
 matched/007bea00_sr_srSectorMap_vf01.cpp	d0f507c3998f	007bea00	sr::srSectorMap::vf01	100.0	203
+matched/007beb30_Str_CompareCaseSensitive.cpp	3cb01057ba91	007beb30	Str_CompareCaseSensitive	100.0	366
 matched/007beca0_sr_srSectorMap_vf25.cpp	4b366dc135d2	007beca0	sr::srSectorMap::vf25	100.0	151
 matched/007bed40_sr__srSectorMap__vf35.cpp	7034727cadb9	007bed40	sr::srSectorMap::vf35	100.0	124
 matched/007bedc0_Connect_ReportParamErrorIfValid.cpp	6328f2435d43	007bedc0	Connect_ReportParamErrorIfValid	78.4	124
