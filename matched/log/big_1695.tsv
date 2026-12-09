@@ -1,0 +1,3 @@
+008a73f0	100.0	300	2	default	Dialogue dtor; hand vectors, NVec frees via alval.deallocate (fixed eax/ecx swap)
+0093a530	100.0	1500	32	default	stateofworldapply loop; World* w local + ChangeType* t = &tbl[id]; t->create() (register round-robin)
+00a6dda0	98.9	2400	40	/O2 /Gy	hkShapeCollection::castRay (copy of 00a6e240); non-volatile timer local via *(volatile unsigned*)&lo; 2nd hit byte slot 0x12 vs 0x13
