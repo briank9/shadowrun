@@ -1,0 +1,3 @@
+00a71690	100.0	61	3	/O2 /Gy	hkAabbUtil::calcAabb x87, explicit hkVector4 operator=, p=verts+i*stride
+00b3a670	35.6	312	50	/O2 /Gy	thiscall Hull walk (ClearFlags passthrough), hkBool done + do{if(done)break;..}while(i!=3) gives unrotated loop; x87 cross-product operand scheduling stuck (all 16 operand orders/flags/LTCG same)
+0047cc60	100.0	30	2	/O2 /Gy /EHsc /arch:SSE2 /MD	ClassData registration (0046c080 template) + TlsAlloc/TlsSetValue(new ChannelSet); WS free via inline FreeStr(heap 0x11e86d8)
