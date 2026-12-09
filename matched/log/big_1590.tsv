@@ -1,0 +1,3 @@
+00bb7fe4	100.0	120	1	/O1 /Gy /Gz	zlib fill_window: now MATCH; real extent 337 bytes (tool fixed); 0xbb8135-0xbb8875 (1856 B) = unlisted deflate_stored/fast/slow
+004bab60	89.6	900	25	default	Vec<E16>::SetCount (game Array template); same early-exit tail-duplication issue as 004778d0/00477af0; v3 variant fixes tails but swaps esi/edi
+004bc4d0	100.0	600	7	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH: vptr in base; count/max in a +0x40 sub-object (store via elem ptr base); BinTable{int d;} in own {} scope frees the arg slot for n

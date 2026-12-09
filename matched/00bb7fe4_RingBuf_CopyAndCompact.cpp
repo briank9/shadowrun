@@ -1,4 +1,4 @@
-// STATUS: 38.2% by the tool, but all 337 bytes of fill_window are identical: the tool reads the original on into the unlisted deflate_stored/fast/slow (883 bytes)
+// STATUS: MATCH (zlib fill_window, 337 bytes; 0xbb8135-0xbb8875 = unlisted deflate_stored/deflate_fast/deflate_slow)
 // FLAGS: /O1 /Gy /Gz
 // zlib 1.1.4 (deflate side; whole library built with /Gz: everything __stdcall)
 typedef unsigned char Byte;
