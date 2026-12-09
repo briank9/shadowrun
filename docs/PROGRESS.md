@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-08 21:19 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-08 21:23 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 17,870 | 25,918 | `██████████████░░░░░░` 68.95% |
-| **Code bytes** | 1,750,359 | 5,695,086 | `██████░░░░░░░░░░░░░░` 30.73% |
+| **Functions** | 17,873 | 25,918 | `██████████████░░░░░░` 68.96% |
+| **Code bytes** | 1,751,390 | 5,695,086 | `██████░░░░░░░░░░░░░░` 30.75% |
 | Close (90-99.9%) | 254 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **133 functions/hour** (at this pace the remaining 8,048 would take ~3 days).
+Recent pace: **133 functions/hour** (at this pace the remaining 8,045 would take ~3 days).
 
 ## By function size
 
@@ -21,10 +21,10 @@ Recent pace: **133 functions/hour** (at this pace the remaining 8,048 would take
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
-| 16-63 | 7,875 | 8,811 | `█████████████░░` 89.4% |
-| 64-127 | 2,207 | 5,339 | `██████░░░░░░░░░` 41.3% |
+| 16-63 | 7,876 | 8,811 | `█████████████░░` 89.4% |
+| 64-127 | 2,208 | 5,339 | `██████░░░░░░░░░` 41.4% |
 | 128-511 | 5,249 | 6,924 | `███████████░░░░` 75.8% |
-| 512-2047 | 116 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
+| 512-2047 | 117 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
 ## Top contributors
@@ -53,7 +53,7 @@ Recent pace: **133 functions/hour** (at this pace the remaining 8,048 would take
 | `Stub` | 218 | 220 | `███████████████` 99.1% |
 | `Vector` | 183 | 215 | `█████████████░░` 85.1% |
 | `Thunk` | 191 | 212 | `██████████████░` 90.1% |
-| `Net` | 86 | 202 | `██████░░░░░░░░░` 42.6% |
+| `Net` | 87 | 202 | `██████░░░░░░░░░` 43.1% |
 | `Map` | 155 | 201 | `████████████░░░` 77.1% |
 | `Init` | 154 | 182 | `█████████████░░` 84.6% |
 | `Handle` | 132 | 161 | `████████████░░░` 82.0% |
@@ -66,13 +66,16 @@ Recent pace: **133 functions/hour** (at this pace the remaining 8,048 would take
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | - | 1,064 |
+| briank9 | 10: big_1679, big_1680, big_1681, big_1682, big_1683, big_1684, big_1685, big_1686, big_1687, big_1688 | 1,064 |
 | Bryman360 | 12: big_1630, big_1635, big_1636, big_1640, big_1641, big_1642, big_1643, big_1644, big_1645, big_1646, big_1647, big_1648 | 622 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [0066a630](../matched/0066a630_Net_AckFragmentsIfIdle.cpp) | `Net_AckFragmentsIfIdle` | 30 |
+| [007116a0](../matched/007116a0_sr_srApplication_ctor_dtor.cpp) | `sr::srApplication::ctor_dtor` | 894 |
+| [00710190](../matched/00710190_LocalUsers_SetField0xCC4.cpp) | `LocalUsers_SetField0xCC4` | 107 |
 | [0087fbb0](../matched/0087fbb0_sr_Resurrection_vf36.cpp) | `sr::Resurrection::vf36` | 364 |
 | [00425f10](../matched/00425f10_CPublicMatch_Preferences_ctor_dtor.cpp) | `CPublicMatch_Preferences::ctor_dtor` | 366 |
 | [006866e0](../matched/006866e0_Netlib_UserCtor.cpp) | `Netlib_UserCtor` | 364 |
@@ -85,6 +88,3 @@ Recent pace: **133 functions/hour** (at this pace the remaining 8,048 would take
 | [00662330](../matched/00662330_Bandwidth_AddOutboundReport.cpp) | `Bandwidth_AddOutboundReport` | 364 |
 | [007aae90](../matched/007aae90_Event_CreateOrderForm.cpp) | `Event_CreateOrderForm` | 366 |
 | [007dce10](../matched/007dce10_Stream_SerializeRecords24.cpp) | `Stream_SerializeRecords24` | 364 |
-| [0090af50](../matched/0090af50_sr_HUDHit_vf01.cpp) | `sr::HUDHit::vf01` | 363 |
-| [00a5e5e0](../matched/00a5e5e0_TLS_GetPerThreadPtr.cpp) | `TLS_GetPerThreadPtr` | 365 |
-| [004b4b10](../matched/004b4b10_Table_InitFloatDefaults.cpp) | `Table_InitFloatDefaults` | 364 |

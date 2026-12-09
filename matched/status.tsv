@@ -8654,7 +8654,7 @@ matched/0066a5b0_Class_SetPendingValue.cpp	c904380b76a4	0066a5b0	Class_SetPendin
 matched/0066a5d0_Obj_ResetCounter8080.cpp	6bfbe4368d07	0066a5d0	Obj_ResetCounter8080	100.0	15
 matched/0066a5e0_Buffer_InitAndClear16K.cpp	67cc8ca0757a	0066a5e0	Buffer_InitAndClear16K	100.0	23
 matched/0066a600_Obj_EnsureSubsystemsInit.cpp	9f4b0e9acbff	0066a600	Obj_EnsureSubsystemsInit	100.0	46
-matched/0066a630_Net_AckFragmentsIfIdle.cpp	8f44866cc8b3	0066a630	Net_AckFragmentsIfIdle	40.0	30
+matched/0066a630_Net_AckFragmentsIfIdle.cpp	141a8c88d74b	0066a630	Net_AckFragmentsIfIdle	100.0	30
 matched/0066a670_Wrap_Unk_006699a0.cpp	2040cc3ed918	0066a670	Wrap_Unk_006699a0	100.0	8
 matched/0066a690_Wrap_CheckFragmentsInFlight.cpp	beefd57bf1e2	0066a690	Wrap_CheckFragmentsInFlight	15.4	26
 matched/0066a6b0_FUN_0066a6b0.cpp	622245dbc2e1	0066a6b0	FUN_0066a6b0	100.0	1
@@ -10330,6 +10330,7 @@ matched/0070fc20_Session_ResetState.cpp	fac107b16fdc	0070fc20	Session_ResetState
 matched/0070fd60_Connect_EnsureParamError.cpp	687b92b3bca3	0070fd60	Connect_EnsureParamError	100.0	209
 matched/0070fe40_sr_srApplication_vf23.cpp	5814d12d18d1	0070fe40	sr::srApplication::vf23	100.0	129
 matched/00710050_sr_srApplication_vf20.cpp	8bad4c2463a8	00710050	sr::srApplication::vf20	100.0	153
+matched/00710190_LocalUsers_SetField0xCC4.cpp	c36dc76eeb8f	00710190	LocalUsers_SetField0xCC4	100.0	107
 matched/00710430_sr_srApplication_vf32.cpp	d3df540982cf	00710430	sr::srApplication::vf32	100.0	285
 matched/00710550_String_Release_00710550.cpp	1e13c451b700	00710550	String_Release_00710550	100.0	42
 matched/00710580_Resources_LoadLocaleStrings.cpp	59907ab8f0c3	00710580	Resources_LoadLocaleStrings	7.0	596
@@ -10337,6 +10338,7 @@ matched/007107e0_Version_ComputeHash16.cpp	79f185304e4e	007107e0	Version_Compute
 matched/00710ba0_sr_srApplication_vf15.cpp	2863e56a37f2	00710ba0	sr::srApplication::vf15	100.0	204
 matched/00710e30_sr_srApplication_vf26.cpp	35d9bf7f3de9	00710e30	sr::srApplication::vf26	100.0	305
 matched/007111b0_VectorArray68_Destroy.cpp	5d9b96d4faae	007111b0	VectorArray68_Destroy	100.0	42
+matched/007116a0_sr_srApplication_ctor_dtor.cpp	772bff747b8d	007116a0	sr::srApplication::ctor_dtor	100.0	894
 matched/00711a20_Obj_AllocWithSizeCheck.cpp	2a09a576e5c3	00711a20	Obj_AllocWithSizeCheck	100.0	40
 matched/00711a50_sr_srApplication_vf00.cpp	9e233f4d562e	00711a50	sr::srApplication::vf00	100.0	33
 matched/00711bb0_Wrap_IfAudioEnabled.cpp	3d3aa033f72e	00711bb0	Wrap_IfAudioEnabled	34.8	23
