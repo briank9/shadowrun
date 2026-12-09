@@ -1,0 +1,3 @@
+00881330	100.0	25	1	default	switch id->WString::operator=(L"..") return bool
+008efe30	46.7	340	46	default	switch flags&0x18, sphere/OBB cull checks; case-8 activation copy merged by our cl (tail-merge), stuck
+00be1800	100.0	88	2	/O2 /Gy	Havok stiff-spring jacobian: static reg-arg (ecx=A,eax=B) + caller, forceinline hkVector4 normalizeWithLength3, math.h sqrtf
