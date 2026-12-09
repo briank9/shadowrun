@@ -1,0 +1,3 @@
+00b30700	100.0	87	6	/O2 /Gy	Havok x87; hkInplaceArray<Elem,2> forceinline, unsigned short id gives cmp dx,0xffff imm16
+00ba878e	100.0	27	1	/O1 /Oy- /Gy	first try; goto-next in bucket loop, COM stdcall Release slot 2
+00bb239e	100.0	40	1	/O1 /Oy- /Gy	first try; font layout, local int placed in dead arg slot by /O1, Metrics struct copy = rep movsd
