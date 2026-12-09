@@ -13672,7 +13672,7 @@ matched/0084e1d0_Obj_InitFromTriple.cpp	eba33d0e2465	0084e1d0	Obj_InitFromTriple
 matched/0084e260_std_bad_alloc_ctor_dtor.cpp	465efff974d5	0084e260	std::bad_alloc::ctor_dtor	100.0	179
 matched/0084e320_std_bad_alloc_ctor_dtor.cpp	0b3df634452c	0084e320	std::bad_alloc::ctor_dtor	100.0	275
 matched/0084e440_Scene_ClearEntryLists.cpp	2a502aa74e9d	0084e440	Scene_ClearEntryLists	23.6	294
-matched/0084e570_sr_teamp_defend_vf36.cpp	83305a2ad83a	0084e570	sr::teamp_defend::vf36	17.6	448
+matched/0084e570_sr_teamp_defend_vf36.cpp	840ed28f507f	0084e570	sr::teamp_defend::vf36	86.4	464
 matched/0084e7f0_sr_teamp_capture_vf00.cpp	313924c0d9b3	0084e7f0	sr::teamp_capture::vf00	100.0	39
 matched/0084e820_sr_teamp_capture_vf01.cpp	32d20f593242	0084e820	sr::teamp_capture::vf01	100.0	46
 matched/0084e860_std_bad_alloc_ctor_dtor.cpp	5f4d7d9280ea	0084e860	std::bad_alloc::ctor_dtor	100.0	248
@@ -14535,6 +14535,7 @@ matched/0088d090_Value_AdjustClamp150.cpp	2f01926ab474	0088d090	Value_AdjustClam
 matched/0088d170_Wrap_AdjustClamp410.cpp	badd57c89c71	0088d170	Wrap_AdjustClamp410	100.0	85
 matched/0088d1d0_Lerp_Vec2Pair.cpp	1dc63483a0ea	0088d1d0	Lerp_Vec2Pair	100.0	328
 matched/0088d320_Scale_PercentToVec2Pair.cpp	936844afadd0	0088d320	Scale_PercentToVec2Pair	98.6	281
+matched/0088d440_Geom_ApplyOffsetClamp.cpp	3c7197ecfa6c	0088d440	Geom_ApplyOffsetClamp	97.2	360
 matched/0088d5b0_Wrap_Lerp_Vec2PairZero.cpp	f4b2980b0309	0088d5b0	Wrap_Lerp_Vec2PairZero	88.2	34
 matched/0088d5e0_Obj_ShouldTriggerTimed.cpp	e35440768571	0088d5e0	Obj_ShouldTriggerTimed	100.0	227
 matched/0088d6d0_State_IsFlagSetOrClear.cpp	1efd5328022a	0088d6d0	State_IsFlagSetOrClear	100.0	95
