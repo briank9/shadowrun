@@ -1,0 +1,3 @@
+00595e90	100.0	76	4	-	real size 404 (TSV 398); magic local in its own {} block shares slot
+006320c0	83.5	222	19	-	register rotation one step off from the memset lea onward (eax/ecx/edx); structure, EH, lazy log all match
+0065b7b0	97.2	14570	42	-	~DyconetClient; frame 4 bytes too big (Tag esp-save not sharing the dead iterator slot) + conduit cmp ecx vs eax

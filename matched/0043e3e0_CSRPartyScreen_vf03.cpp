@@ -1,6 +1,7 @@
-// STATUS: 81.3% loop not rotated in original; id/h register swap (ebp/edi)
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(memset)
+struct hkBool { char m_bool; hkBool(bool b) : m_bool(b) {} operator bool() const { return m_bool != 0; } };
 struct TaggedRec {
     int kind; int tag; int z8; int count; void* ptr;
 };
@@ -68,12 +69,14 @@ int CSRPartyScreen::vf03(int id, int a, int* h) {
             f80 = 0;
             if (f84) XuiB(f84);
             f84 = 0;
-        } else {
-            if (g_1170 || g_ac44 != 7) goto tail;
+            *h = 1;
+        } else if (!g_1170 && g_ac44 == 7) {
             Query_MaskedUintViaHandle(f58, -1);
+            *h = 1;
         }
     } else if (id == f14) {
         Query_MaskedUintViaHandle(c, -1);
+        *h = 1;
     } else if (id == f58) {
         if (g_116c == 1) {
             Snd_Ok();
@@ -85,26 +88,30 @@ int CSRPartyScreen::vf03(int id, int a, int* h) {
             f80 = 4;
             Ui_Focus(f4, 1);
         }
+        *h = 1;
     } else if (id == f5c) {
+        hkBool done = false;
         unsigned i = 0;
-        for (;;) {
-            if (i >= 4) goto set;
-            if (g_pads[i] && g_cfg->f24[i] == 2) break;
+        do {
+            if (done) break;
+            if (!(i < 4)) { done = true; continue; }
+            if (g_pads[i] && g_cfg->f24[i] == 2) { XShowSignin(i); break; }
             i++;
-        }
-        XShowSignin(i);
+        } while (true);
+        *h = 1;
     } else if (id == f64) {
+        *h = 1;
     } else if (id == f78) {
         Obj_StoreParamAndInit(1);
         if (Xui_ReadIntClamped(f54) == 1) f43e1d0(1);
+        *h = 1;
     } else if (id == f70) {
         Obj_StoreParamAndInit(2);
+        *h = 1;
     } else if (id == f74) {
         Obj_StoreParamAndInit(3);
-    } else goto tail;
-set:
-    *h = 1;
-tail:
+        *h = 1;
+    }
     if (id != fc) Snd_Back();
     if (!*h) f4285b0(id, a, h);
     return 0;

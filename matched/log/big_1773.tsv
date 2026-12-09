@@ -1,0 +1,3 @@
+007c3f10	100.0	73	3	-	Mat3+t local (align16), pre-order Resolve, Xform w=(float)sqrt(3.0)
+009217c0	100.0	109	5	-	dead handle resolve: 64-bit compare on non-volatile copies, result unused (if(R(..)){})
+00b8774a	33.0	14457	17	/O1 /Oy- /Gy	logic right; out param not in esi (register priority), slot order scheme/hstr/obj differs; frag in own {} block puts it in dead name slot
