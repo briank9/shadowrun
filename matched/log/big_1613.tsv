@@ -1,0 +1,3 @@
+00713e40	100.0	57	3	-	cdecl, inline accessors (ret-early layout), Msg temp
+007a02b0	100.0	49	3	-	thiscall, align(16) Box local w/ memberwise copy ctor, handle pre-order resolve
+0083d830	100.0	220	13	-	else-if f28 recheck, pragma pack(4) double pos, Data* local fixed eax/edx swap

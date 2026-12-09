@@ -1,0 +1,3 @@
+0082f840	100.0	63	4	-	real size 351 (TSV 342); handle Resolve pre order; no align on CacheIter (the __int64 compare gives and esp,-8)
+00a69f30	59.6	483	33	/O2 /Gy	real size 354 (TSV 342); x87 Havok; 4 separate align16 Vec4 copies give the int-move copy + m1/m2 hoist; r.x term schedule (fld mem first) unsolved
+00aa0e40	100.0	61	2	/O2 /Gy	Havok versioning patch (hkClassMemberAccessor, x87); float temps for acos/asin results
