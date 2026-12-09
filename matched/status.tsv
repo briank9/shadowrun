@@ -7300,6 +7300,7 @@ matched/005f0440_Obj_CheckBlockedState.cpp	f67c456b788f	005f0440	Obj_CheckBlocke
 matched/005f0500_Actor_GetStateFlag.cpp	6b27e636d546	005f0500	Actor_GetStateFlag	13.6	44
 matched/005f0530_Vec3_LookupDynamicPos.cpp	5b6046e39dd7	005f0530	Vec3_LookupDynamicPos	100.0	180
 matched/005f05f0_Class_GetStateSnapshot.cpp	6c99f5b2bf85	005f05f0	Class_GetStateSnapshot	100.0	271
+matched/005f14c0_AIMap_SearchPositions.cpp	491f71e8c1ea	005f14c0	AIMap_SearchPositions	14.9	362
 matched/005f2890_Noop_Void_2.cpp	da78b50d1500	005f2890	Noop_Void_2	100.0	1
 matched/005f2910_Vec_CountElements40.cpp	c4e5a352a983	005f2910	Vec_CountElements40	100.0	31
 matched/005f2a10_Array_CopyRecords0x28.cpp	f64b25046d16	005f2a10	Array_CopyRecords0x28	100.0	56
@@ -11423,6 +11424,7 @@ matched/0078cd20_HandleTable_ReadFlagByte.cpp	f2fb411ac4b5	0078cd20	HandleTable_
 matched/0078cd70_FUN_0078cd70.cpp	86e43838b8f8	0078cd70	FUN_0078cd70	100.0	84
 matched/0078cdd0_Wrap_Fwd_0078bb50.cpp	8b22c6945039	0078cdd0	Wrap_Fwd_0078bb50	45.5	33
 matched/0078ce00_Class_SetHandleSlotValue.cpp	47f390846fef	0078ce00	Class_SetHandleSlotValue	100.0	137
+matched/0078ce90_Motion_GetScaledVelocity.cpp	1b3775a6b492	0078ce90	Motion_GetScaledVelocity	83.6	360
 matched/0078d000_FUN_0078d000.cpp	69f7da631f8d	0078d000	FUN_0078d000	100.0	357
 matched/0078d2b0_Tree_DestroyRecursive.cpp	3e3d51e26fb0	0078d2b0	Tree_DestroyRecursive	100.0	57
 matched/0078d330_RbTree_DestroySubtree.cpp	597ebd420492	0078d330	RbTree_DestroySubtree	100.0	57
@@ -18254,6 +18256,7 @@ matched/00b5eec0_Physics_AddInertiaFromPoint.cpp	158917603103	00b5eec0	Physics_A
 matched/00b5ef60_Scale_FieldAndNotify.cpp	a951dc3306c7	00b5ef60	Scale_FieldAndNotify	100.0	25
 matched/00b5f630_FUN_00b5f630.cpp	ba9e179f76d0	00b5f630	FUN_00b5f630	100.0	312
 matched/00b5fe80_Geom_SphereCapVolume.cpp	349b977a9a92	00b5fe80	Geom_SphereCapVolume	100.0	322
+matched/00b5ffd0_FUN_00b5ffd0.cpp	2d66c74da8f9	00b5ffd0	FUN_00b5ffd0	16.7	360
 matched/00b604a0_Mat4_ZeroAndSetDiagonal.cpp	bc55557854ea	00b604a0	Mat4_ZeroAndSetDiagonal	100.0	139
 matched/00b60e60_FUN_00b60e60.cpp	b780bba0d81f	00b60e60	FUN_00b60e60	4.0	25
 matched/00b640a0_Sort_IndexArrayScratch.cpp	915358edd8eb	00b640a0	Sort_IndexArrayScratch	100.0	251
