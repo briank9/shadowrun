@@ -1,0 +1,3 @@
+0081e730	100.0	53	3	default	State_Fire vf02 serializer; count via if/else (not inline Count()) keeps 0 in ebp
+00a4e530	100.0	88	9	default	hkString::printf (cdecl variadic); real size 376 (TSV 369); clamp written if(c<0x33)c=0x33 avoids jump threading
+00b7b5ce	100.0	42	1	/O1 /Gy	XUI prop-def static table (template 00b79762), trailing omitted inits give rep stosd
