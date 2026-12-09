@@ -2208,6 +2208,7 @@ matched/00476c90_SharedPtr_AssignPair.cpp	0863a1378f70	00476c90	SharedPtr_Assign
 matched/00476d20_Str_MatchQuotedName.cpp	25eaba3c6d19	00476d20	Str_MatchQuotedName	100.0	223
 matched/00476e50_Dump_WriteEntriesLoop.cpp	5b3eb82935d7	00476e50	Dump_WriteEntriesLoop	92.6	54
 matched/00476e90_BufferedFile_SaveToPath.cpp	e98330709ed3	00476e90	BufferedFile_SaveToPath	96.8	345
+matched/00476ff0_File_WriteBufferedUnicode.cpp	6d3a7a4a300a	00476ff0	File_WriteBufferedUnicode	100.0	367
 matched/00477160_Obj_CtorDtorReturnFirstC.cpp	3708028843b9	00477160	Obj_CtorDtorReturnFirstC	100.0	38
 matched/004771c0_Thunk_RbTreeIncrementIterB.cpp	4e11ee053d05	004771c0	Thunk_RbTreeIncrementIterB	100.0	12
 matched/004771d0_String_Release.cpp	b35129f4445d	004771d0	String_Release	100.0	42
@@ -8674,6 +8675,7 @@ matched/0066aed0_Netlib_VoiceDataPipe_vf0A.cpp	e76c2532c8cb	0066aed0	Netlib::Voi
 matched/0066afa0_Netlib_VoiceDataPipe_vf00.cpp	8d73d9e3eb26	0066afa0	Netlib::VoiceDataPipe::vf00	100.0	83
 matched/0066b2d0_Netlib_Conduit_ctor_dtor.cpp	12158e2bcf0a	0066b2d0	Netlib::Conduit::ctor_dtor	100.0	133
 matched/0066b800_Init_ClearBufferStruct.cpp	3d68e04d42a0	0066b800	Init_ClearBufferStruct	85.4	41
+matched/0066b980_Netlib_PortAddress_ctor_dtor.cpp	f40d6fc5ec87	0066b980	Netlib::PortAddress::ctor_dtor	100.0	367
 matched/0066bf40_Netlib_Conduit_vf00.cpp	60a169c30af8	0066bf40	Netlib::Conduit::vf00	64.3	42
 matched/0066c290_Conduit_KeepAlive.cpp	850d23da0fbb	0066c290	Conduit_KeepAlive	100.0	258
 matched/0066c430_Ring_AdvanceClearSlots.cpp	1e51a788dec6	0066c430	Ring_AdvanceClearSlots	20.7	58
@@ -9840,6 +9842,7 @@ matched/006d5320_PixelStorm_HexTubeRenderer_vf0E.cpp	a85f526750e9	006d5320	Pixel
 matched/006d5350_std_bad_alloc_ctor_dtor.cpp	85d1412c4bf4	006d5350	std::bad_alloc::ctor_dtor	100.0	250
 matched/006d5450_Renderer_ReadPassConfig.cpp	f0fd1b71cfba	006d5450	Renderer_ReadPassConfig	100.0	228
 matched/006d5540_Renderer_InitDefaults.cpp	f7ac1bdbe688	006d5540	Renderer_InitDefaults	100.0	138
+matched/006d55d0_Render_ApplyTransformAndDraw.cpp	3c9a71a52f80	006d55d0	Render_ApplyTransformAndDraw	100.0	367
 matched/006d5740_Singleton_Release01942174.cpp	8e906f1fcb5f	006d5740	Singleton_Release01942174	100.0	29
 matched/006d57a0_PixelStorm_GlowRenderer_vf0F.cpp	974297f7c5f2	006d57a0	PixelStorm::GlowRenderer::vf0F	100.0	48
 matched/006d5810_PixelStorm_GlowRenderer_vf00.cpp	5f187f927b59	006d5810	PixelStorm::GlowRenderer::vf00	100.0	39

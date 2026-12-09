@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-08 21:26 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-08 21:27 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 17,883 | 25,918 | `██████████████░░░░░░` 69.00% |
-| **Code bytes** | 1,755,073 | 5,695,086 | `██████░░░░░░░░░░░░░░` 30.82% |
+| **Functions** | 17,886 | 25,918 | `██████████████░░░░░░` 69.01% |
+| **Code bytes** | 1,756,174 | 5,695,086 | `██████░░░░░░░░░░░░░░` 30.84% |
 | Close (90-99.9%) | 255 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **133 functions/hour** (at this pace the remaining 8,035 would take ~3 days).
+Recent pace: **133 functions/hour** (at this pace the remaining 8,032 would take ~3 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **133 functions/hour** (at this pace the remaining 8,035 would take
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,876 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,208 | 5,339 | `██████░░░░░░░░░` 41.4% |
-| 128-511 | 5,259 | 6,924 | `███████████░░░░` 76.0% |
+| 128-511 | 5,262 | 6,924 | `███████████░░░░` 76.0% |
 | 512-2047 | 117 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -74,7 +74,9 @@ Recent pace: **133 functions/hour** (at this pace the remaining 8,035 would take
 | address | function | bytes |
 |---|---|---:|
 | [0068c6c0](../matched/0068c6c0_Netlib_UserIdentifier_ctor_dtor.cpp) | `Netlib::UserIdentifier::ctor_dtor` | 368 |
+| [006d55d0](../matched/006d55d0_Render_ApplyTransformAndDraw.cpp) | `Render_ApplyTransformAndDraw` | 367 |
 | [00b7b5ce](../matched/00b7b5ce_Descriptor_InitSoundStateEditor.cpp) | `Descriptor_InitSoundStateEditor` | 369 |
+| [0066b980](../matched/0066b980_Netlib_PortAddress_ctor_dtor.cpp) | `Netlib::PortAddress::ctor_dtor` | 367 |
 | [00a4e530](../matched/00a4e530_Str_FormatPrintfTls.cpp) | `Str_FormatPrintfTls` | 369 |
 | [007a62d0](../matched/007a62d0_Obj_ResetDefaultState.cpp) | `Obj_ResetDefaultState` | 368 |
 | [0066a630](../matched/0066a630_Net_AckFragmentsIfIdle.cpp) | `Net_AckFragmentsIfIdle` | 30 |
@@ -82,9 +84,7 @@ Recent pace: **133 functions/hour** (at this pace the remaining 8,035 would take
 | [007116a0](../matched/007116a0_sr_srApplication_ctor_dtor.cpp) | `sr::srApplication::ctor_dtor` | 894 |
 | [0081e730](../matched/0081e730_sr_State_Fire_vf02.cpp) | `sr::State_Fire::vf02` | 369 |
 | [005210f0](../matched/005210f0_Serialize_WriteRecordFormatted.cpp) | `Serialize_WriteRecordFormatted` | 368 |
+| [00476ff0](../matched/00476ff0_File_WriteBufferedUnicode.cpp) | `File_WriteBufferedUnicode` | 367 |
 | [008aedf0](../matched/008aedf0_Serialize_WriteRecordFields.cpp) | `Serialize_WriteRecordFields` | 368 |
 | [006e7170](../matched/006e7170_PixelStorm_Flocking_vf01.cpp) | `PixelStorm::Flocking::vf01` | 368 |
 | [007e5f90](../matched/007e5f90_sr_PhenomenaModel_vf02.cpp) | `sr::PhenomenaModel::vf02` | 368 |
-| [00710190](../matched/00710190_LocalUsers_SetField0xCC4.cpp) | `LocalUsers_SetField0xCC4` | 107 |
-| [0087fbb0](../matched/0087fbb0_sr_Resurrection_vf36.cpp) | `sr::Resurrection::vf36` | 364 |
-| [00425f10](../matched/00425f10_CPublicMatch_Preferences_ctor_dtor.cpp) | `CPublicMatch_Preferences::ctor_dtor` | 366 |
