@@ -1,0 +1,3 @@
+0052adf0	100.0	21	1	default	MATCH; copy of sister 008ea550 + flags|=res->f54&mask write
+005786f0	45.0	297	24	default (also /O2 /Gy /EHsc same)	union Ver{d; struct{lo,hi}} gives orig cmp ah from memory; register-held ps uses shr instead of cmp bh; jump-table cases written in reverse (4,2/3,1,0) to match layout
+00720400	100.0	22	1	default	MATCH; twin of 00720580 (L"tech", first bool = true)
