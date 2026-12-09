@@ -1,0 +1,3 @@
+00706540	100.0	300	13	-	Array<H> grow+assign; explicit if(i>=cap) in caller (forceinline Grow CSEs capacity); real size 330 (TSV 320)
+007c4b50	100.0	420	6	-	handle mid-order; Query out-param reuses tbl var (address-taken -> spilled); index in named local; real size 320
+0080a790	100.0	360	4	-	Bot_*::vf3B sister (0080e3f0/00815330): mid+pre Resolve, static Vec3, volatile float; positive-nested if with single return 0 at end

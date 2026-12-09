@@ -1,0 +1,3 @@
+00475580	100.0	128	6	-	Array Resize + ScopedLock; Drain result into named local
+005b07e0	100.0	63	2	-	align16 Mat34 + pre-order ResolveH + List local (copied 00830e30/005aa0d0)
+0064d490	99.4	129	16	-	lazy log template 0064d5d0; stuck on eax/edx for m->repl load in list loop
