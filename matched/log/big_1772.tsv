@@ -1,0 +1,3 @@
+009472c0	100.0	89	4	-	sister of 00946e90; 2nd static log slot; Enabled with f6c read into a local
+005a43c0	100.0	39	1	-	sister of 005a4550 (same Entry/EntryList); static Zero + Vec3 += / *= inline
+007a4d90	100.0	61	2	-	serializer; one shared count/index var for both loops (arg-slot reuse), inline WriteSub(const Sub50&) for the lea ebx base
