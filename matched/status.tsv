@@ -7300,7 +7300,7 @@ matched/005f0440_Obj_CheckBlockedState.cpp	f67c456b788f	005f0440	Obj_CheckBlocke
 matched/005f0500_Actor_GetStateFlag.cpp	6b27e636d546	005f0500	Actor_GetStateFlag	13.6	44
 matched/005f0530_Vec3_LookupDynamicPos.cpp	5b6046e39dd7	005f0530	Vec3_LookupDynamicPos	100.0	180
 matched/005f05f0_Class_GetStateSnapshot.cpp	6c99f5b2bf85	005f05f0	Class_GetStateSnapshot	100.0	271
-matched/005f14c0_AIMap_SearchPositions.cpp	491f71e8c1ea	005f14c0	AIMap_SearchPositions	14.9	362
+matched/005f14c0_AIMap_SearchPositions.cpp	870d7a3f5b38	005f14c0	AIMap_SearchPositions	100.0	362
 matched/005f2890_Noop_Void_2.cpp	da78b50d1500	005f2890	Noop_Void_2	100.0	1
 matched/005f2910_Vec_CountElements40.cpp	c4e5a352a983	005f2910	Vec_CountElements40	100.0	31
 matched/005f2a10_Array_CopyRecords0x28.cpp	f64b25046d16	005f2a10	Array_CopyRecords0x28	100.0	56
@@ -12921,7 +12921,7 @@ matched/0081d070_CopyRecords56Bytes.cpp	e79e3077720a	0081d070	CopyRecords56Bytes
 matched/0081d0a0_Anim_ComputeStateOffset.cpp	7fb25fa0bafc	0081d0a0	Anim_ComputeStateOffset	100.0	235
 matched/0081d190_Obj_UpdateAnimTime.cpp	d4b968d33795	0081d190	Obj_UpdateAnimTime	100.0	225
 matched/0081d280_Obj_ComputeScaledValue.cpp	1d1b2e045ea9	0081d280	Obj_ComputeScaledValue	100.0	245
-matched/0081da80_Anim_UpdateStateByProgress.cpp	1126a4194c77	0081da80	Anim_UpdateStateByProgress	69.4	360
+matched/0081da80_Anim_UpdateStateByProgress.cpp	a597255febcd	0081da80	Anim_UpdateStateByProgress	100.0	360
 matched/0081dbf0_sr__State_Fire__vf04.cpp	66e092794f4b	0081dbf0	sr::State_Fire::vf04	100.0	98
 matched/0081de90_Ai_CheckDistanceToTarget.cpp	73731f6223d9	0081de90	Ai_CheckDistanceToTarget	100.0	218
 matched/0081df70_Unit_CanActNow.cpp	9264c4987620	0081df70	Unit_CanActNow	100.0	175

@@ -4,15 +4,15 @@ _Updated 2026-12-08 20:50 by `tools/match/progress.py`. Every number here is re-
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 17,840 | 25,918 | `██████████████░░░░░░` 68.83% |
-| **Code bytes** | 1,739,439 | 5,695,086 | `██████░░░░░░░░░░░░░░` 30.54% |
+| **Functions** | 17,842 | 25,918 | `██████████████░░░░░░` 68.84% |
+| **Code bytes** | 1,740,161 | 5,695,086 | `██████░░░░░░░░░░░░░░` 30.56% |
 | Close (90-99.9%) | 251 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **135 functions/hour** (at this pace the remaining 8,078 would take ~2 days).
+Recent pace: **135 functions/hour** (at this pace the remaining 8,076 would take ~2 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **135 functions/hour** (at this pace the remaining 8,078 would take
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,875 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,207 | 5,339 | `██████░░░░░░░░░` 41.3% |
-| 128-511 | 5,219 | 6,924 | `███████████░░░░` 75.4% |
+| 128-511 | 5,221 | 6,924 | `███████████░░░░` 75.4% |
 | 512-2047 | 116 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -60,19 +60,21 @@ Recent pace: **135 functions/hour** (at this pace the remaining 8,078 would take
 | `sr::Biped` | 90 | 154 | `█████████░░░░░░` 58.4% |
 | `Singleton` | 138 | 150 | `██████████████░` 92.0% |
 | `Pool` | 65 | 133 | `███████░░░░░░░░` 48.9% |
-| `Anim` | 35 | 123 | `████░░░░░░░░░░░` 28.5% |
+| `Anim` | 36 | 123 | `████░░░░░░░░░░░` 29.3% |
 
 ## Who is working on what
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 4: big_1659, big_1660, big_1662, big_1667 | 1,050 |
+| briank9 | 3: big_1659, big_1660, big_1662 | 1,051 |
 | Bryman360 | 12: big_1630, big_1635, big_1636, big_1640, big_1641, big_1642, big_1643, big_1644, big_1645, big_1646, big_1647, big_1648 | 622 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [005f14c0](../matched/005f14c0_AIMap_SearchPositions.cpp) | `AIMap_SearchPositions` | 362 |
+| [0081da80](../matched/0081da80_Anim_UpdateStateByProgress.cpp) | `Anim_UpdateStateByProgress` | 360 |
 | [00736d20](../matched/00736d20_Node_ApplyTransformAndUpdate.cpp) | `Node_ApplyTransformAndUpdate` | 360 |
 | [00bb1da4](../matched/00bb1da4_Font_ParseGlyfTable.cpp) | `Font_ParseGlyfTable` | 360 |
 | [00b17b70](../matched/00b17b70_Pool_PopRecord128.cpp) | `Pool_PopRecord128` | 360 |
@@ -86,5 +88,3 @@ Recent pace: **135 functions/hour** (at this pace the remaining 8,078 would take
 | [0042a3c0](../matched/0042a3c0_CPublicLobby_vf13.cpp) | `CPublicLobby::vf13` | 363 |
 | [008f1f30](../matched/008f1f30_sr_CameraManager_vf02.cpp) | `sr::CameraManager::vf02` | 362 |
 | [00ba33da](../matched/00ba33da_Path_AppendPointTrack.cpp) | `Path_AppendPointTrack` | 361 |
-| [00684600](../matched/00684600_Session_CreateMirrored.cpp) | `Session_CreateMirrored` | 362 |
-| [0057efc0](../matched/0057efc0_Elemental_RasterizerElemental_ctor_dtor.cpp) | `Elemental::RasterizerElemental::ctor_dtor` | 361 |
