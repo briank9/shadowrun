@@ -1,0 +1,3 @@
+007234d0	56.0	500	8	/O2 /Gy /EHsc /arch:SSE2 /MD	register choice only: original uses ebp as this + -1 in ebx inside and esp,-8 EH frame (likely LTCG); rest equal
+007b3200	100.0	160	3	-	float compares in explicit double; call result in a local before the timer load
+008b1580	94.8	700	12	-	volatile iterator members keep the dead stores; __declspec(noalias) on callees taking &local restores the tail jmp; only zero-init store scheduling differs (likely LTCG)
