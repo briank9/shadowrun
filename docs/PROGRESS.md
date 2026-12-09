@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-08 23:53 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-08 23:54 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 17,913 | 25,918 | `██████████████░░░░░░` 69.11% |
-| **Code bytes** | 1,766,151 | 5,695,086 | `██████░░░░░░░░░░░░░░` 31.01% |
-| Close (90-99.9%) | 259 | | |
+| **Functions** | 17,915 | 25,918 | `██████████████░░░░░░` 69.12% |
+| **Code bytes** | 1,766,893 | 5,695,086 | `██████░░░░░░░░░░░░░░` 31.02% |
+| Close (90-99.9%) | 260 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **95 functions/hour** (at this pace the remaining 8,005 would take ~4 days).
+Recent pace: **94 functions/hour** (at this pace the remaining 8,003 would take ~4 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **95 functions/hour** (at this pace the remaining 8,005 would take 
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,876 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,208 | 5,339 | `██████░░░░░░░░░` 41.4% |
-| 128-511 | 5,289 | 6,924 | `███████████░░░░` 76.4% |
+| 128-511 | 5,291 | 6,924 | `███████████░░░░` 76.4% |
 | 512-2047 | 117 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -66,7 +66,7 @@ Recent pace: **95 functions/hour** (at this pace the remaining 8,005 would take 
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 2: big_1695, big_1697 | 1,082 |
+| briank9 | - | 1,084 |
 | Bryman360 | 12: big_1630, big_1635, big_1636, big_1640, big_1641, big_1642, big_1643, big_1644, big_1645, big_1646, big_1647, big_1648 | 622 |
 
 ## Latest matches
@@ -75,6 +75,7 @@ Recent pace: **95 functions/hour** (at this pace the remaining 8,005 would take 
 |---|---|---:|
 | [005583f0](../matched/005583f0_Pool_AllocNextSlot0x38.cpp) | `Pool_AllocNextSlot0x38` | 372 |
 | [00550f20](../matched/00550f20_Obj_CopyStateFrom.cpp) | `Obj_CopyStateFrom` | 372 |
+| [0093a530](../matched/0093a530_State_ApplyChangeLogged.cpp) | `State_ApplyChangeLogged` | 371 |
 | [006e8890](../matched/006e8890_PixelStorm_Wiggler_vf0E.cpp) | `PixelStorm::Wiggler::vf0E` | 371 |
 | [00798140](../matched/00798140_sr_ControlsManager_vf15.cpp) | `sr::ControlsManager::vf15` | 370 |
 | [009512f0](../matched/009512f0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 370 |
@@ -86,5 +87,4 @@ Recent pace: **95 functions/hour** (at this pace the remaining 8,005 would take 
 | [006eb080](../matched/006eb080_Math_CosineForVectorA.cpp) | `Math_CosineForVectorA` | 371 |
 | [005ea660](../matched/005ea660_Score_AverageOverNodes.cpp) | `Score_AverageOverNodes` | 370 |
 | [00bd03d0](../matched/00bd03d0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 370 |
-| [00b25940](../matched/00b25940_Bounds_QuantizeToShortGrid.cpp) | `Bounds_QuantizeToShortGrid` | 371 |
-| [0047c9a0](../matched/0047c9a0_Quat_Multiply.cpp) | `Quat_Multiply` | 370 |
+| [008a73f0](../matched/008a73f0_sr_Dialogue_ctor_dtor.cpp) | `sr::Dialogue::ctor_dtor` | 371 |

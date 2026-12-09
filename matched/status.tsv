@@ -14914,6 +14914,7 @@ matched/008a7100_Vector24_PushBack.cpp	920ad31621f0	008a7100	Vector24_PushBack	1
 matched/008a71c0_Obj_DestroyRangeThenFree.cpp	3cbd8d3ced89	008a71c0	Obj_DestroyRangeThenFree	100.0	69
 matched/008a72e0_Thunk_MoveRangeElements.cpp	6aa2f3a1ecf3	008a72e0	Thunk_MoveRangeElements	100.0	41
 matched/008a7310_sr_Dialogue_ctor_dtor.cpp	ce762dfd25f1	008a7310	sr::Dialogue::ctor_dtor	100.0	215
+matched/008a73f0_sr_Dialogue_ctor_dtor.cpp	89ef027a1c1b	008a73f0	sr::Dialogue::ctor_dtor	100.0	371
 matched/008a7a70_Factory_CreateDialogue600.cpp	2af74a6fc3bc	008a7a70	Factory_CreateDialogue600	100.0	40
 matched/008a7aa0_sr_Dialogue_vf00.cpp	3ab5013f60ba	008a7aa0	sr::Dialogue::vf00	100.0	33
 matched/008a95c0_Vec52_InsertPtrReserve.cpp	b58c1260cd51	008a95c0	Vec52_InsertPtrReserve	100.0	98
@@ -16198,6 +16199,7 @@ matched/0093a400_sr_PlayerObserveBipedChange_vf00.cpp	b3ad962fae85	0093a400	sr::
 matched/0093a450_sr_MinionSealChange_vf01.cpp	4f6da3fd212e	0093a450	sr::MinionSealChange::vf01	100.0	6
 matched/0093a4d0_sr_MinionSealChange_vf00.cpp	48e4e43f721b	0093a4d0	sr::MinionSealChange::vf00	100.0	34
 matched/0093a500_sr_StateOfTheWorldChange_vf00.cpp	0e81214be08b	0093a500	sr::StateOfTheWorldChange::vf00	100.0	34
+matched/0093a530_State_ApplyChangeLogged.cpp	cb4b05233eae	0093a530	State_ApplyChangeLogged	100.0	371
 matched/0093a6b0_Queue_IsEmptyLocked.cpp	4c511892dc2c	0093a6b0	Queue_IsEmptyLocked	100.0	35
 matched/0093a780_List_ClearAndFreeHead.cpp	55080d6fc318	0093a780	List_ClearAndFreeHead	100.0	57
 matched/0093a870_sr_BipedResurrectionChange_vf01.cpp	05b279489533	0093a870	sr::BipedResurrectionChange::vf01	100.0	6
@@ -17263,6 +17265,7 @@ matched/00a6d830_Havok_RegisterAllAgents.cpp	5cc53e843515	00a6d830	Havok_Registe
 matched/00a6d990_Array0x30_Append.cpp	5096f9134cfc	00a6d990	Array0x30_Append	100.0	46
 matched/00a6dd30_MeshShape_vf04.cpp	454aaef7a79f	00a6dd30	MeshShape::vf04	100.0	11
 matched/00a6dd40_hkTriSampledHeightFieldCollection_vf01.cpp	46543d893b07	00a6dd40	hkTriSampledHeightFieldCollection::vf01	100.0	35
+matched/00a6dda0_MeshShape_vf07.cpp	56e47d186840	00a6dda0	MeshShape::vf07	98.9	371
 matched/00a6e150_MeshShape_vf02.cpp	81037b57f0bb	00a6e150	MeshShape::vf02	100.0	231
 matched/00a6e240_MeshShape_vf03.cpp	b7c0cb9f5d16	00a6e240	MeshShape::vf03	100.0	348
 matched/00a6e3a0_Max_Float.cpp	dc9a39df1a24	00a6e3a0	Max_Float	100.0	39
