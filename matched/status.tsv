@@ -10636,6 +10636,7 @@ matched/007362c0_Class_SetDirtyAndNotify.cpp	06c3760d796e	007362c0	Class_SetDirt
 matched/00736320_Sound_CancelBankCallbacks.cpp	939435e00ee9	00736320	Sound_CancelBankCallbacks	86.1	194
 matched/007363f0_UI_OnSelectionChanged.cpp	ead839fc84f8	007363f0	UI_OnSelectionChanged	100.0	315
 matched/00736c30_Net_InitSessionEntry.cpp	d6d918e3f339	00736c30	Net_InitSessionEntry	100.0	136
+matched/00736d20_Node_ApplyTransformAndUpdate.cpp	9821e68baf95	00736d20	Node_ApplyTransformAndUpdate	65.4	360
 matched/00736e90_Node_SetValueMarkDirty.cpp	dffec041e591	00736e90	Node_SetValueMarkDirty	38.5	39
 matched/00736ec0_Obj_SetFieldIfChanged.cpp	810d471af6da	00736ec0	Obj_SetFieldIfChanged	38.5	39
 matched/00736ef0_Slot_SetFieldDirty.cpp	1d457fafa5ea	00736ef0	Slot_SetFieldDirty	38.5	39
@@ -19793,7 +19794,7 @@ matched/00bb17d1_png_handle_tRNS.cpp	2f5028b8bdae	00bb17d1	Stream_WriteControlPa
 matched/00bb196f_png_handle_unknown.cpp	dae7ac772dfe	00bb196f	Stream_ValidateAndWriteBytes	100.0	70
 matched/00bb19b5_png_read_finish_row.cpp	2019e12e227f	00bb19b5	Stream_ReadChunkLoop	100.0	528
 matched/00bb1bcb_Crc32_Update.cpp	ef076de20b97	00bb1bcb	Crc32_Update	100.0	236
-matched/00bb1da4_Font_ParseGlyfTable.cpp	0f9b09c4a094	00bb1da4	Font_ParseGlyfTable	63.3	360
+matched/00bb1da4_Font_ParseGlyfTable.cpp	ad3b70d34abc	00bb1da4	Font_ParseGlyfTable	100.0	360
 matched/00bb2119_Font_LoadFtxtOrGlyfTable.cpp	248f100dee67	00bb2119	Font_LoadFtxtOrGlyfTable	100.0	134
 matched/00bb219f_List_ResetGlobalSentinels.cpp	6e99d315cd91	00bb219f	List_ResetGlobalSentinels	100.0	21
 matched/00bb21b5_Obj_ReleaseRefcounted.cpp	2428d2894f57	00bb21b5	Obj_ReleaseRefcounted	100.0	51
