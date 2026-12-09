@@ -1,0 +1,3 @@
+0046a070	100.0	66	3	-	swscanf 11/16 floats; *str into local first
+004d2030	100.0	163	6	-	Vec<E34>::SetCount; copy-branch delete[] = explicit out-of-line ??_E call (VecDelDtor(3)), else branch inline delete[]; if(n!=cap){} form
+004d2860	100.0	23	2	-	counter-guarded chain of 72 cdecl init calls (last is tail jmp)

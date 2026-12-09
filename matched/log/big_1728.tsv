@@ -1,0 +1,3 @@
+005c4c80	100.0	33	1	-	handle Resolve mid order x4 + base call
+00723d80	100.0	39	4	/O2 /Gy /EHsc /arch:SSE2 /MD	dtor; real STL vector erase loop, list Clear throw(), inline Dealloc helper fixed reg swap
+008048e0	100.0	43	5	-	Resolve mid order; int helper result tested as (char) gives xor/setg/test al

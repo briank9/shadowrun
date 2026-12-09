@@ -1,0 +1,3 @@
+0055c9b0	100.0	25	2	-	copy of 0055c5f0 Pool template (elem 0x38, Init+Setup after)
+00ba502b	100.0	400	26	/O1 /Oy- /Gy	XUI polygon ear-clip Triangulate; hkBool unrotated find loop, if+do-while, p=out+2
+00bcaf90	100.0	70	2	-	ctor (returns this); align(16) V4 members give and esp,-16; explicit V4/Seg operator= give fld/fstp copies; 4D sister of 00bcaeb0
