@@ -1,0 +1,3 @@
+0042ce70	100.0	600	14	/O2 /Gy /EHsc /arch:SSE2	MATCH: *(volatile unsigned*)&f2c only in the call arg (cmp mem + reload); table-index wrapper param order (h,v)
+006db710	100.0	420	14	/O2 /Gy /EHsc /arch:SSE2	MATCH: copy of Beam vf0F 006daf50; Vec3 op = ref->pos copied to a local first, operator-(Vec3, const Vec3&)
+007a2250	100.0	240	1	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH first try: copy of 007a2560 (list push_back x2 + handle Resolve + Ref temp) plus two g_mgr vcalls

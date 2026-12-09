@@ -1,4 +1,4 @@
-// STATUS: 41.8% f2c compare from memory vs register
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -21,7 +21,7 @@ static __declspec(noinline) void Helper_0(TaggedRec* self, Data_0* p, int a0) {
 }
 int __stdcall Send(int h, TaggedRec* m);
 int __stdcall Resolve(int h);
-static __declspec(noinline) int Wrap_InitValueAInvoke(int h, int v) {
+static __declspec(noinline) int Wrap_InitValueAInvoke(int v, int h) {
     TaggedRec m; Data_0 d;
     Helper_0(&m, &d, v);
     return Send(h, &m);
@@ -59,7 +59,7 @@ static __declspec(noinline) void Helper_2(TaggedRec* self, Data_2* p, int a0) {
     SetPtr(self, p, 0x4);
     p->f0 = a0;
 }
-static __declspec(noinline) int Wrap_CtorPtrFieldAInvoke(int h, int v) {
+static __declspec(noinline) int Wrap_CtorPtrFieldAInvoke(int v, int h) {
     TaggedRec m; Data_2 d;
     Helper_2(&m, &d, v);
     return Send(h, &m);
@@ -90,24 +90,22 @@ int CPublicLobby::vf02(int a, int b) {
     }
     f35190 = 0;
     if (!g_63e8) {
-        if (f2c < 4) Err_Report3(0x17, 0, f2c);
+        if (f2c < 4) Err_Report3(0x17, 0, *(volatile unsigned*)&f2c);
         f35190 = 1;
     }
     f35194 = -1;
     f35198 = -1;
-    Wrap_CtorPtrFieldAInvoke(f35118, 0);
-    Wrap_InitValueAInvoke(f35118, 0);
+    Wrap_CtorPtrFieldAInvoke(0, f35118);
+    Wrap_InitValueAInvoke(0, f35118);
     Lock_Enter();
     if (!g_ebec && !g_ebf6) {
-        Wrap_CtorPtrFieldAInvoke(f35118, 1);
-        Wrap_InitValueAInvoke(f35118, 1);
-        const wchar_t* t[11];
-        t[0] = t810; t[1] = t800; t[2] = t7f0; t[3] = t810; t[4] = t7e0; t[5] = t810;
-        t[6] = t7d8; t[7] = t7d4; t[8] = t7cc; t[9] = t7c4; t[10] = t800;
+        Wrap_CtorPtrFieldAInvoke(1, f35118);
+        Wrap_InitValueAInvoke(1, f35118);
+        const wchar_t* t[11] = { t810, t800, t7f0, t810, t7e0, t810, t7d8, t7d4, t7cc, t7c4, t800 };
         Xui_ResolveAndQueryObject(f35118, (int)t[g_sel]);
     }
     Lock_Leave();
-    f4c = f48 = f3511c;
+    f48 = f4c = f3511c;
     f35191 = 0;
     return 0;
 }
