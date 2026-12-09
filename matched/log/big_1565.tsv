@@ -1,0 +1,3 @@
+00bd3980	100.0	40	3	-	ctor; V4 members with user copy ctor from extern const V4
+0059ed30	100.0	60	1	-	returns Vec3; two inline function-static Vec3s, int-mask fabs helper
+005c3160	100.0	80	1	/O2 /Gy /EHsc /arch:SSE2 /MD	real size 336 (TSV 329); real VS2005 vector erase/clear, _SECURE_SCL 0
