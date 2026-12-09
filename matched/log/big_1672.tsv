@@ -1,0 +1,3 @@
+0041fd30	100.0	88	2	/O2 /Gy /EHsc /arch:SSE2 /MD	XUI app init; class op new + non-usual delete (no EH); memset intrinsic for params
+004b4b10	100.0	35	2	default	9 Vec4 globals set in reverse order via inline Set(x,y,z,w); scheduler hoists the constants
+0058e2a0	100.0	45	1	default	for over __int64 ids != null id: ErrorLog (inline ctor, 00526ae0) + IoResource + Serial_CreateObjectFromClass, Sync, vf 0x1c
