@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-08 21:16 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-08 21:19 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 17,866 | 25,918 | `██████████████░░░░░░` 68.93% |
-| **Code bytes** | 1,748,905 | 5,695,086 | `██████░░░░░░░░░░░░░░` 30.71% |
+| **Functions** | 17,868 | 25,918 | `██████████████░░░░░░` 68.94% |
+| **Code bytes** | 1,749,633 | 5,695,086 | `██████░░░░░░░░░░░░░░` 30.72% |
 | Close (90-99.9%) | 254 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **133 functions/hour** (at this pace the remaining 8,052 would take ~3 days).
+Recent pace: **133 functions/hour** (at this pace the remaining 8,050 would take ~3 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **133 functions/hour** (at this pace the remaining 8,052 would take
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,875 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,207 | 5,339 | `██████░░░░░░░░░` 41.3% |
-| 128-511 | 5,245 | 6,924 | `███████████░░░░` 75.8% |
+| 128-511 | 5,247 | 6,924 | `███████████░░░░` 75.8% |
 | 512-2047 | 116 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -66,13 +66,14 @@ Recent pace: **133 functions/hour** (at this pace the remaining 8,052 would take
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 2: big_1669, big_1674 | 1,062 |
+| briank9 | - | 1,064 |
 | Bryman360 | 12: big_1630, big_1635, big_1636, big_1640, big_1641, big_1642, big_1643, big_1644, big_1645, big_1646, big_1647, big_1648 | 622 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [0087fbb0](../matched/0087fbb0_sr_Resurrection_vf36.cpp) | `sr::Resurrection::vf36` | 364 |
 | [00425f10](../matched/00425f10_CPublicMatch_Preferences_ctor_dtor.cpp) | `CPublicMatch_Preferences::ctor_dtor` | 366 |
 | [006866e0](../matched/006866e0_Netlib_UserCtor.cpp) | `Netlib_UserCtor` | 364 |
 | [00bd0550](../matched/00bd0550_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 363 |
@@ -83,8 +84,7 @@ Recent pace: **133 functions/hour** (at this pace the remaining 8,052 would take
 | [0058e2a0](../matched/0058e2a0_Connect_ParamErrorBase_ctor_dtor.cpp) | `Connect::ParamErrorBase::ctor_dtor` | 364 |
 | [00662330](../matched/00662330_Bandwidth_AddOutboundReport.cpp) | `Bandwidth_AddOutboundReport` | 364 |
 | [007aae90](../matched/007aae90_Event_CreateOrderForm.cpp) | `Event_CreateOrderForm` | 366 |
+| [007dce10](../matched/007dce10_Stream_SerializeRecords24.cpp) | `Stream_SerializeRecords24` | 364 |
 | [0090af50](../matched/0090af50_sr_HUDHit_vf01.cpp) | `sr::HUDHit::vf01` | 363 |
 | [00a5e5e0](../matched/00a5e5e0_TLS_GetPerThreadPtr.cpp) | `TLS_GetPerThreadPtr` | 365 |
 | [004b4b10](../matched/004b4b10_Table_InitFloatDefaults.cpp) | `Table_InitFloatDefaults` | 364 |
-| [0052db30](../matched/0052db30_Adept_FDataAggregate_vf01.cpp) | `Adept::FDataAggregate::vf01` | 366 |
-| [00a47c20](../matched/00a47c20_Anim_CopyActiveSlots.cpp) | `Anim_CopyActiveSlots` | 365 |

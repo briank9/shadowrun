@@ -12162,6 +12162,7 @@ matched/007dc980_sr_srEventModel_vf00.cpp	8a2c41b97a7c	007dc980	sr::srEventModel
 matched/007dc9b0_sr_srEventModel_ctor_dtor.cpp	f2f0854b2138	007dc9b0	sr::srEventModel::ctor_dtor	100.0	99
 matched/007dcc80_std_bad_alloc_ctor_dtor.cpp	d1df89dfc6c1	007dcc80	std::bad_alloc::ctor_dtor	100.0	250
 matched/007dcd80_Archive_ReadRecord18Array.cpp	b298c510daad	007dcd80	Archive_ReadRecord18Array	100.0	133
+matched/007dce10_Stream_SerializeRecords24.cpp	f74b06d141d6	007dce10	Stream_SerializeRecords24	100.0	364
 matched/007dcfa0_sr_srEventModel_vf01.cpp	1ea5762da474	007dcfa0	sr::srEventModel::vf01	100.0	255
 matched/007dd0a0_sr_srEventModel_vf02.cpp	b5c460ef8423	007dd0a0	sr::srEventModel::vf02	100.0	202
 matched/007dd170_ReleaseGlobalObj01957c68.cpp	e5a8039affb3	007dd170	ReleaseGlobalObj01957c68	100.0	29
@@ -14214,6 +14215,7 @@ matched/00873000_Handle_ResolveC.cpp	85d12fe4f92a	00873000	Handle_ResolveC	100.0
 matched/00873050_Handle_ResolveSelfG.cpp	d2f37792bd9d	00873050	Handle_ResolveSelfG	100.0	69
 matched/008730d0_sr_Smartlink_vf15.cpp	c90f33aa37c5	008730d0	sr::Smartlink::vf15	100.0	232
 matched/00873360_sr__Smartlink__vf2A.cpp	3c75133b1916	00873360	sr::Smartlink::vf2A	100.0	105
+matched/008736b0_Order_FormSrEvent.cpp	503433d32519	008736b0	Order_FormSrEvent	36.1	364
 matched/00873820_Obj_CopyPairFromSource.cpp	a164f4810d3c	00873820	Obj_CopyPairFromSource	100.0	36
 matched/00873880_sr_Smartlink_ctor_dtor.cpp	a47e84770fe1	00873880	sr::Smartlink::ctor_dtor	100.0	288
 matched/008739a0_sr_Smartlink_vf30.cpp	d9b7f0e15948	008739a0	sr::Smartlink::vf30	100.0	13
@@ -14337,6 +14339,7 @@ matched/0087e950_sr_Magic_vf00.cpp	4ba4e4cd46d2	0087e950	sr::Magic::vf00	100.0	3
 matched/0087ee70_sr_Gust_vf1C.cpp	0791e4ac71eb	0087ee70	sr::Gust::vf1C	100.0	339
 matched/0087f950_sr_Resurrection_vf2D.cpp	31d643f5abf1	0087f950	sr::Resurrection::vf2D	100.0	365
 matched/0087fac0_Vector_ReserveN.cpp	f9835e51b569	0087fac0	Vector_ReserveN	100.0	227
+matched/0087fbb0_sr_Resurrection_vf36.cpp	36a35fd54beb	0087fbb0	sr::Resurrection::vf36	100.0	364
 matched/0087ff90_std_bad_alloc_ctor_dtor.cpp	af0e8c1ee773	0087ff90	std::bad_alloc::ctor_dtor	100.0	245
 matched/00880090_Singleton_Release_01959D00.cpp	d3e0d125c354	00880090	Singleton_Release_01959D00	100.0	29
 matched/008800c0_sr_Reflexes_vf18.cpp	ed3624c48520	008800c0	sr::Reflexes::vf18	100.0	192
