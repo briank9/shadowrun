@@ -4660,6 +4660,7 @@ matched/00520d40_Adept_AI_RoomPop_vf00.cpp	4fa3896492d6	00520d40	Adept::AI_RoomP
 matched/00520d70_Global_ReleaseObj012793EC.cpp	6cd76a4b6b2b	00520d70	Global_ReleaseObj012793EC	100.0	29
 matched/00520f70_Dtor_FreeMember8.cpp	e3be3b3c0601	00520f70	Dtor_FreeMember8	100.0	21
 matched/00520f90_Archive_SerializeState_00520f90.cpp	9c271513adb7	00520f90	Archive_SerializeState_00520f90	100.0	340
+matched/005210f0_Serialize_WriteRecordFormatted.cpp	b1e38e4aebde	005210f0	Serialize_WriteRecordFormatted	100.0	371
 matched/00522a40_Adept_AI_RoomData_vf02.cpp	ccb6c3030787	00522a40	Adept::AI_RoomData::vf02	100.0	41
 matched/00522b70_Obj_ResetTransformDefaults.cpp	111d77fcb338	00522b70	Obj_ResetTransformDefaults	100.0	187
 matched/00525530_std_bad_alloc_ctor_dtor.cpp	2cf907e16ada	00525530	std::bad_alloc::ctor_dtor	100.0	253
@@ -8697,6 +8698,7 @@ matched/00671a30_Obj_ReleaseMembers.cpp	9a9dad1c0c4b	00671a30	Obj_ReleaseMembers
 matched/00671a90_w_QueryPerformanceCounter.cpp	0c9dcae6c8b2	00671a90	w_QueryPerformanceCounter	100.0	24
 matched/00671b50_Generic_Clock_ctor_dtor.cpp	ecd74ac55350	00671b50	Generic::Clock::ctor_dtor	100.0	58
 matched/00671bd0_Math_ScaleInt64ToFloat.cpp	1ce262121330	00671bd0	Math_ScaleInt64ToFloat	5.3	57
+matched/00671c50_std_bad_alloc_ctor_dtor.cpp	0bd4df568d1f	00671c50	std::bad_alloc::ctor_dtor	11.7	368
 matched/00671ea0_Timer_UpdateElapsed.cpp	3a98c4839c49	00671ea0	Timer_UpdateElapsed	11.9	235
 matched/00671f90_Timer_GetPerfCounterSeconds.cpp	e7d466c9ef45	00671f90	Timer_GetPerfCounterSeconds	2.6	192
 matched/00672050_Global_SetHandleValue.cpp	5357d29ddd07	00672050	Global_SetHandleValue	100.0	10
@@ -9163,6 +9165,7 @@ matched/0068c2e0_Netlib_CreateConnection.cpp	268075ce41f1	0068c2e0	Netlib_Create
 matched/0068c3f0_Wrap_AuthorizeConnection.cpp	694e15616a99	0068c3f0	Wrap_AuthorizeConnection	100.0	28
 matched/0068c410_Vec0xA0_PushBack.cpp	09f740310979	0068c410	Vec0xA0_PushBack	100.0	145
 matched/0068c4b0_Vec_PushBackStride58.cpp	2db3b38dece5	0068c4b0	Vec_PushBackStride58	100.0	142
+matched/0068c6c0_Netlib_UserIdentifier_ctor_dtor.cpp	52eb8cd26cb5	0068c6c0	Netlib::UserIdentifier::ctor_dtor	100.0	368
 matched/0068c830_PCNetwork_PartyDestinationRequestMessage_vf02_dup.cpp	bcea38013ffe	0068c830	PCNetwork::PartyDestinationRequestMessage::vf02_dup	100.0	48
 matched/0068cd60_PCNetwork_PartyConnection_vf0B.cpp	5d215bb80fbb	0068cd60	PCNetwork::PartyConnection::vf0B	100.0	56
 matched/0068cda0_PCNetwork_PartyConnection_vf0C.cpp	13f63f4fb701	0068cda0	PCNetwork::PartyConnection::vf0C	100.0	15
