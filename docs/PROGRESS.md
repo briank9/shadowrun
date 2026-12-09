@@ -4,15 +4,15 @@ _Updated 2026-12-08 21:19 by `tools/match/progress.py`. Every number here is re-
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 17,868 | 25,918 | `██████████████░░░░░░` 68.94% |
-| **Code bytes** | 1,749,633 | 5,695,086 | `██████░░░░░░░░░░░░░░` 30.72% |
+| **Functions** | 17,870 | 25,918 | `██████████████░░░░░░` 68.95% |
+| **Code bytes** | 1,750,359 | 5,695,086 | `██████░░░░░░░░░░░░░░` 30.73% |
 | Close (90-99.9%) | 254 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **133 functions/hour** (at this pace the remaining 8,050 would take ~3 days).
+Recent pace: **133 functions/hour** (at this pace the remaining 8,048 would take ~3 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **133 functions/hour** (at this pace the remaining 8,050 would take
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,875 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,207 | 5,339 | `██████░░░░░░░░░` 41.3% |
-| 128-511 | 5,247 | 6,924 | `███████████░░░░` 75.8% |
+| 128-511 | 5,249 | 6,924 | `███████████░░░░` 75.8% |
 | 512-2047 | 116 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -37,7 +37,7 @@ Recent pace: **133 functions/hour** (at this pace the remaining 8,050 would take
 | area | done | total | |
 |---|---:|---:|---|
 | `Obj` | 1,101 | 1,596 | `██████████░░░░░` 69.0% |
-| `std::bad_alloc` | 1,111 | 1,381 | `████████████░░░` 80.4% |
+| `std::bad_alloc` | 1,112 | 1,381 | `████████████░░░` 80.5% |
 | `Wrap` | 873 | 983 | `█████████████░░` 88.8% |
 | `unnamed (FUN_...)` | 534 | 954 | `████████░░░░░░░` 56.0% |
 | `Class` | 446 | 646 | `██████████░░░░░` 69.0% |

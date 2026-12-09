@@ -926,7 +926,7 @@ matched/0042c710_CPublicLobby_vf14.cpp	a75646c9141a	0042c710	CPublicLobby::vf14	
 matched/0042c8d0_Shell_BeginSecondaryTransition.cpp	45fa6ec3ca80	0042c8d0	Shell_BeginSecondaryTransition	100.0	409
 matched/0042ca70_Game_StartSceneTransition.cpp	acda8e127126	0042ca70	Game_StartSceneTransition	100.0	409
 matched/0042cc10_CPrivateLobby_vf02.cpp	10196ec7a4b7	0042cc10	CPrivateLobby::vf02	100.0	226
-matched/0042cd00_CPrivateLobby_vf03.cpp	8b081d6be45a	0042cd00	CPrivateLobby::vf03	31.1	363
+matched/0042cd00_CPrivateLobby_vf03.cpp	f214bcc41b0f	0042cd00	CPrivateLobby::vf03	100.0	363
 matched/0042ce70_CPublicLobby_vf02.cpp	ad405a0098e4	0042ce70	CPublicLobby::vf02	41.8	368
 matched/0042d710_CSRNullScreen_vf02.cpp	f8d2ddd38cef	0042d710	CSRNullScreen::vf02	100.0	27
 matched/0042d730_CSRNullScreen_vf03.cpp	ec74eede10e9	0042d730	CSRNullScreen::vf03	100.0	15
@@ -2156,6 +2156,7 @@ matched/00471ff0_Dtor_ScalarDeleting.cpp	f78ea068fd70	00471ff0	Dtor_ScalarDeleti
 matched/004720a0_Class_DestroyOwnedPtr.cpp	910a894033ee	004720a0	Class_DestroyOwnedPtr	100.0	47
 matched/00472220_w_strnlen.cpp	91f61b07a580	00472220	w_strnlen	100.0	44
 matched/00472250_Timer_SerializeTimestamps.cpp	f4453fbe9a7b	00472250	Timer_SerializeTimestamps	100.0	214
+matched/00472460_std_bad_alloc_ctor_dtor.cpp	ab306b8ece94	00472460	std::bad_alloc::ctor_dtor	100.0	363
 matched/004727d0_Log_FormatAndPrint.cpp	57f66effc20d	004727d0	Log_FormatAndPrint	100.0	290
 matched/00472b60_Logger_WriteWithVersion.cpp	af93b1a79220	00472b60	Logger_WriteWithVersion	100.0	296
 matched/00472c90_Log_WriteIfEnabled.cpp	a3d6540cc2dc	00472c90	Log_WriteIfEnabled	100.0	181
@@ -8675,6 +8676,7 @@ matched/0066b800_Init_ClearBufferStruct.cpp	3d68e04d42a0	0066b800	Init_ClearBuff
 matched/0066bf40_Netlib_Conduit_vf00.cpp	60a169c30af8	0066bf40	Netlib::Conduit::vf00	64.3	42
 matched/0066c290_Conduit_KeepAlive.cpp	850d23da0fbb	0066c290	Conduit_KeepAlive	100.0	258
 matched/0066c430_Ring_AdvanceClearSlots.cpp	1e51a788dec6	0066c430	Ring_AdvanceClearSlots	20.7	58
+matched/0066c9a0_Net_OnPacketAcked.cpp	1b18846d4d05	0066c9a0	Net_OnPacketAcked	77.7	363
 matched/0066cb10_Range_CheckWithinWindow.cpp	4f845b78ac48	0066cb10	Range_CheckWithinWindow	44.3	49
 matched/0066dbf0_Conduit_Start.cpp	558fbbcb2d13	0066dbf0	Conduit_Start	100.0	246
 matched/00670500_StrBuf64_SetCopy.cpp	0a8669474b38	00670500	StrBuf64_SetCopy	100.0	42
