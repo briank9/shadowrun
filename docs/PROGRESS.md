@@ -4,15 +4,15 @@ _Updated 2026-12-09 00:14 by `tools/match/progress.py`. Every number here is re-
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 17,935 | 25,918 | `██████████████░░░░░░` 69.20% |
-| **Code bytes** | 1,774,365 | 5,695,086 | `██████░░░░░░░░░░░░░░` 31.16% |
-| Close (90-99.9%) | 262 | | |
+| **Functions** | 17,937 | 25,918 | `██████████████░░░░░░` 69.21% |
+| **Code bytes** | 1,775,113 | 5,695,086 | `██████░░░░░░░░░░░░░░` 31.17% |
+| Close (90-99.9%) | 263 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **88 functions/hour** (at this pace the remaining 7,983 would take ~4 days).
+Recent pace: **88 functions/hour** (at this pace the remaining 7,981 would take ~4 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **88 functions/hour** (at this pace the remaining 7,983 would take 
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,876 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,208 | 5,339 | `██████░░░░░░░░░` 41.4% |
-| 128-511 | 5,311 | 6,924 | `████████████░░░` 76.7% |
+| 128-511 | 5,313 | 6,924 | `████████████░░░` 76.7% |
 | 512-2047 | 117 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -68,13 +68,14 @@ _As of 2026-12-09 05:14 UTC (updated with every claim, renew and batch commit; a
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 2: big_1703, big_1704 | 1,092 |
+| briank9 | 1: big_1704 | 1,093 |
 | Bryman360 | 12: big_1630, big_1635, big_1636, big_1640, big_1641, big_1642, big_1643, big_1644, big_1645, big_1646, big_1647, big_1648 | 622 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [005dbb80](../matched/005dbb80_Slot_TryClaimCell.cpp) | `Slot_TryClaimCell` | 374 |
 | [004e1230](../matched/004e1230_Adept_WSoundIO_vf01.cpp) | `Adept::WSoundIO::vf01` | 376 |
 | [00720400](../matched/00720400_Net_SendTechSyncMessage.cpp) | `Net_SendTechSyncMessage` | 375 |
 | [0057ad90](../matched/0057ad90_Vec_PushBack32.cpp) | `Vec_PushBack32` | 376 |
@@ -88,5 +89,4 @@ _As of 2026-12-09 05:14 UTC (updated with every claim, renew and batch commit; a
 | [00885d70](../matched/00885d70_Vtx_WriteHalfFloatVertex.cpp) | `Vtx_WriteHalfFloatVertex` | 372 |
 | [00568730](../matched/00568730_Elemental_TextPrimitive_vf13.cpp) | `Elemental::TextPrimitive::vf13` | 373 |
 | [00891b20](../matched/00891b20_Order_SubmitFormEvent.cpp) | `Order_SubmitFormEvent` | 375 |
-| [0047baf0](../matched/0047baf0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 373 |
-| [0094f990](../matched/0094f990_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 372 |
+| [00514e10](../matched/00514e10_Quat_Multiply.cpp) | `Quat_Multiply` | 374 |

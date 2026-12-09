@@ -1095,6 +1095,7 @@ matched/004331f0_Scene_TransitionTo.cpp	599fcbb91206	004331f0	Scene_TransitionTo
 matched/00433390_Shell_LoadAndTransition.cpp	3c385cf95692	00433390	Shell_LoadAndTransition	100.0	409
 matched/00433540_CSettings_vf02.cpp	ffd653c6ae11	00433540	CSettings::vf02	100.0	265
 matched/00433650_CSettings_vf03.cpp	fa9309822625	00433650	CSettings::vf03	100.0	262
+matched/00433760_CSettings_vf12.cpp	3daf2a27fc1d	00433760	CSettings::vf12	99.5	374
 matched/00433900_CSettings_Audio_vf02.cpp	055602f39a54	00433900	CSettings_Audio::vf02	100.0	144
 matched/00433990_CSettings_Audio_vf0A.cpp	234fc1484272	00433990	CSettings_Audio::vf0A	100.0	30
 matched/004339b0_CSettings_Audio_vf04.cpp	260470503d0e	004339b0	CSettings_Audio::vf04	100.0	30
@@ -4474,6 +4475,7 @@ matched/00514a40_Adept__WeaponElement__vf21.cpp	30d70609bb49	00514a40	Adept::Wea
 matched/00514ae0_Adept_WeaponElement_vf22.cpp	41e78378a534	00514ae0	Adept::WeaponElement::vf22	100.0	146
 matched/00514b80_Mat3x4_CopyFromBlock.cpp	7fb52edff6fa	00514b80	Mat3x4_CopyFromBlock	100.0	141
 matched/00514c10_Vec_DestroyElements.cpp	0ce8a131b3bb	00514c10	Vec_DestroyElements	100.0	42
+matched/00514e10_Quat_Multiply.cpp	bb5f75304b45	00514e10	Quat_Multiply	100.0	374
 matched/00515230_Adept_RootJointElement_ctor_dtor.cpp	b73ad3a89c9d	00515230	Adept::RootJointElement::ctor_dtor	100.0	255
 matched/00515360_Adept_RootJointElement_vf13.cpp	064d61a82856	00515360	Adept::RootJointElement::vf13	51.7	602
 matched/00515fe0_Obj_ResetThreeFieldsFlags.cpp	d146cf6d0538	00515fe0	Obj_ResetThreeFieldsFlags	100.0	56
@@ -7244,6 +7246,7 @@ matched/005db110_Entity_FindNearestCandidate.cpp	9cc1f3e1e091	005db110	Entity_Fi
 matched/005db4b0_Serialize_AIMapNodeState.cpp	96787533efde	005db4b0	Serialize_AIMapNodeState	100.0	274
 matched/005db5d0_Parse_IntsFromString.cpp	05187f78f5e6	005db5d0	Parse_IntsFromString	100.0	182
 matched/005db720_Vec_ResizeWord16.cpp	0b8b382f070e	005db720	Vec_ResizeWord16	100.0	153
+matched/005dbb80_Slot_TryClaimCell.cpp	94c840b71a45	005dbb80	Slot_TryClaimCell	100.0	374
 matched/005dc230_Layout_TryPlaceItem.cpp	cf818b7aa924	005dc230	Layout_TryPlaceItem	71.5	309
 matched/005dc370_Probe_AnyModeSucceeds.cpp	fd540432eda1	005dc370	Probe_AnyModeSucceeds	100.0	203
 matched/005dc540_Event_DispatchIfListening.cpp	9c16f102be50	005dc540	Event_DispatchIfListening	100.0	148
