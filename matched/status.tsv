@@ -3242,6 +3242,7 @@ matched/004b7800_Map_LookupWideKey.cpp	35d7c0640ea5	004b7800	Map_LookupWideKey	1
 matched/004b7910_List_EraseRange.cpp	2c6784763307	004b7910	List_EraseRange	100.0	180
 matched/004b79f0_List_ClearLocked.cpp	83e1ca78fadd	004b79f0	List_ClearLocked	100.0	62
 matched/004b7a30_Tree_TryInsertHint.cpp	2c8dd9efb2ef	004b7a30	Tree_TryInsertHint	100.0	410
+matched/004b7c10_Registry_UnregisterObject.cpp	d951900bcdf0	004b7c10	Registry_UnregisterObject	59.3	372
 matched/004b7ef0_SyncStore_SetDword.cpp	abbff489a06d	004b7ef0	SyncStore_SetDword	100.0	46
 matched/004b7f60_List_InitSentinel.cpp	6fa9951618b1	004b7f60	List_InitSentinel	100.0	43
 matched/004b8260_List_InitWithCriticalSection.cpp	2b6c7a200f45	004b8260	List_InitWithCriticalSection	100.0	53
@@ -5287,6 +5288,7 @@ matched/00550c60_Elemental_EnvMap_ctor_dtor.cpp	d9cfae7f8a17	00550c60	Elemental:
 matched/00550dc0_EnvMap_CreateIfAlloc.cpp	fa5d112cbecf	00550dc0	EnvMap_CreateIfAlloc	100.0	40
 matched/00550df0_std_bad_alloc_ctor_dtor.cpp	a9d46c32acce	00550df0	std::bad_alloc::ctor_dtor	100.0	249
 matched/00550ef0_Elemental_EnvMap_vf00.cpp	251d980f9678	00550ef0	Elemental::EnvMap::vf00	100.0	33
+matched/00550f20_Obj_CopyStateFrom.cpp	fb3717e0926f	00550f20	Obj_CopyStateFrom	100.0	372
 matched/00551420_Elemental_DrawCommand_vf00.cpp	0579843c2dd8	00551420	Elemental::DrawCommand::vf00	100.0	15
 matched/00551710_Ctor_CopyFromSource.cpp	db273fd2a494	00551710	Ctor_CopyFromSource	77.8	126
 matched/005518d0_Check_ConsumePendingFlag.cpp	99aa5cb1f239	005518d0	Check_ConsumePendingFlag	100.0	26
@@ -5337,6 +5339,7 @@ matched/00557050_Obj_ResetFieldsB.cpp	ea9e2dff2cb8	00557050	Obj_ResetFieldsB	100
 matched/00558060_Buf_FreeAtOffset0C.cpp	3f587d8e9693	00558060	Buf_FreeAtOffset0C	100.0	21
 matched/005580c0_Wrap_00555480.cpp	d3811d9d50ae	005580c0	Wrap_00555480	100.0	12
 matched/005580d0_Thunk_RbTreeStepNext.cpp	b59b5d946c98	005580d0	Thunk_RbTreeStepNext	100.0	12
+matched/005583f0_Pool_AllocNextSlot0x38.cpp	2e8a1ca38c21	005583f0	Pool_AllocNextSlot0x38	100.0	372
 matched/00558710_Vec_AppendRange12.cpp	f3ba3c30bd26	00558710	Vec_AppendRange12	100.0	362
 matched/00558ce0_Pool_AllocNextSlot0x90.cpp	4f35bd4e9024	00558ce0	Pool_AllocNextSlot0x90	100.0	327
 matched/00558e30_Mat4_BuildRecordTransposed.cpp	666580064000	00558e30	Mat4_BuildRecordTransposed	100.0	286
