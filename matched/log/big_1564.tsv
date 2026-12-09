@@ -1,0 +1,3 @@
+00af05b0	76.5	57	5	/O2 /Gy /QIfist	Havok hkToIntFast inline asm (fistp dword); /QIfist gives fistp qword
+00af1cd0	100.0	92	11	/O2 /Gy	x87 Havok; memberwise operator= for the bounds copy, d read via this->grid after store
+00bb6977	100.0	111	7	/O1 /GS- /Gy	static stdcall w/ in-ptr in eax (put it LAST param); /O1 without /Oy- gives lea ebp,[esp-0x6c] frame

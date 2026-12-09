@@ -1,0 +1,3 @@
+00b30e60	97.0	163	13	-	real size 337 (TSV 329); eax/ecx/edx rotation around the two hkBool hidden-ret calls
+00bc2070	100.0	39	3	-	float-literal fmod overload (inline fmodf gives the x87 store/reload)
+004bdb30	100.0	66	3	-	Guard ctor Enter(p) on the arg gives the 2nd cs slot; CAS as do-while

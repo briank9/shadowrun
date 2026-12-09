@@ -1,0 +1,61 @@
+// STATUS: 98.8% final offset add: original loads row before oy (edx/ecx swap)
+struct CellRef {
+    int d0, d4;
+    int index;   // +8
+    int tile;    // +0xc
+    int dir;     // +0x10
+    int d14, d18, d1c;
+    void CopyFrom(const CellRef* o);
+};
+
+int Grid_ResolveNeighbour(int dir, int p, int* dx, int* dy);
+int Grid_LookupTileFromOffset(int tile, int dir, int* ox, int* oy);
+
+struct Grid {
+    char pad_0[0x14];
+    int width;   // +0x14
+    int layers;  // +0x18
+    int height;  // +0x1c
+    int GetCellIndex(int x, int layer, int y);
+    int CellAt(int x, int l, int y, int ox, int oy) { return GetCellIndex(ox + x, l, oy + y); }
+    void ApplyCommand(int cell, int tile, int res, CellRef* out);
+    bool TryNeighborCell(CellRef* src, CellRef* out, int p, int mode);
+};
+
+// FUNCTION: 005da6c0
+bool Grid::TryNeighborCell(CellRef* src, CellRef* out, int p, int mode)
+{
+    out->CopyFrom(src);
+    int idx = src->index;
+    int col = idx % width;
+    int plane = height * width;
+    int layer = idx / plane;
+    int row = (idx % plane) / width;
+    if (mode == 0)
+        layer--;
+    else if (mode == 2)
+        layer++;
+    if (layer < 0 || layer >= layers)
+        return false;
+    int dx = 0;
+    int dy = 0;
+    int ox = 0;
+    int oy = 0;
+    int dir = src->dir;
+    int res = Grid_ResolveNeighbour(dir, p, &dx, &dy);
+    int tile = src->tile;
+    int dummy;
+    if (dx == 1)
+        tile = Grid_LookupTileFromOffset(tile, 2, &ox, &dummy);
+    else if (dx == -1)
+        tile = Grid_LookupTileFromOffset(tile, 6, &ox, &dummy);
+    if (dy == 1)
+        tile = Grid_LookupTileFromOffset(tile, 0, &dummy, &oy);
+    else if (dy == -1)
+        tile = Grid_LookupTileFromOffset(tile, 4, &dummy, &oy);
+    int cell = CellAt(col, layer, row, ox, oy);
+    if (cell == -1)
+        return false;
+    ApplyCommand(cell, tile, res, out);
+    return true;
+}
