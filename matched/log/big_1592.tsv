@@ -1,0 +1,3 @@
+006ef5a0	97.9	465	29	-	lock guard + LocalUser(IdHolder,NameBase) + Moniker Init; only stack slots of two address-taken ints swapped
+006f5f60	100.0	37	3	-	RegKey local (int d[7]) + SetInt/SetFloat thiscalls
+00797a70	100.0	66	3	-	fabsf first, reset-then-if(*dir==0) keeps the dead *dir=0 store; result = curve(t)*(p5-1)+1

@@ -1,0 +1,3 @@
+008b8c10	28.8	197	14	-	only diff: original keeps 0 in ebx function-wide (cmp edi,ebx vs test); 8-byte shift; tried dead-zero locals/loop forms
+008c9480	100.0	39	2	-	cross into float locals, then store + add
+00a910c0	100.0	70	5	/O2 /Gy	no /arch:SSE2 (48-byte struct copy = rep movsd, not movq); returns count++

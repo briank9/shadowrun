@@ -1,0 +1,3 @@
+008771a0	100.0	45	2	-	Teleport ctor: Magic base, 2 DynamicStream(0) members, static Up/Zero Vec3
+0087ee70	100.0	77	3	-	Gust vf1C: state machine, success path first in if, EncF::Set(float) -> Ordinal_5021 with float bits
+00ba6951	100.0	103	6	/O1 /Oy- /Gy	D3DX texture load: param1 has stdcall virtual GetDevice (slot 2), pool/usage getters are 0-arg cdecl; out-info copied field by field (struct copy gives rep movsd)
