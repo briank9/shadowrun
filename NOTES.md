@@ -13,8 +13,10 @@ Last updated: 2026-12-03. Newest entries at the bottom of "Log".
   scratch/rc_*<addr>*, log/*.tsv first; continue from existing work". Before launching, grep for prior files per address.
 - **Commit each batch when its agent finishes:** run check.py on every file in matched/log/<batch>.tsv (a STATUS: MATCH
   header must score MATCH), commit only those .cpp files + the log, message `big_N`, push to main.
-- **GitHub progress page is NOT automatic** (no git hook, no CI). After commits/merges run
-  `python3 -I tools/match/progress.py` (no args = recheck changed files, ~1-2 min). It rewrites README.md,
+- **GitHub progress page is NOT automatic** (no git hook, no CI). After each batch commit run
+  `python3 -I tools/match/progress.py --files <the .cpp files just committed>`. WITHOUT --files it counts every .cpp on
+  disk, including uncommitted files of agents still running (overcounts) - use the bare form only when no agent is
+  running (e.g. after merging PRs). It rewrites README.md,
   docs/PROGRESS.md, docs/*.svg, docs/history.tsv, matched/status.tsv: commit those as `progress: N/25918 functions (P%)`
   and push. Do this after every batch commit and every PR merge round.
 - **Contributor PRs (pre-approved by user 2026-12-09, ask only on problems):** fetch `pull/N/head` to a temp ref, check
