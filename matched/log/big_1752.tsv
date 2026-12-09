@@ -1,0 +1,3 @@
+00b66f60	100.0	76	3	/O2 /Gy	hkpConstraintChainUtil::addConstraintToChain; reference to chain array declared first hoists the chain load
+00b9f645	26.9	242	14	/O1 /Oy- /Gy	XUI switch handler, all logic matches; 0x7e8 case uses known-zero inc eax (orig xor/inc, 2-byte shift) + this esi/edi swap; tried inline XUI-macro handlers, hr var, case order, unsigned
+00611b00	100.0	86	2	-	OrderFormEffect spawner (copy of 00880c00): handle Resolve mid order, GetMat by value, Kind local declared before new
