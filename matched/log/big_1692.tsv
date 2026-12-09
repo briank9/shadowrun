@@ -1,0 +1,3 @@
+00bb7c65	100.0	10	1	/O1 /Gy /Gz	zlib deflateCopy, already MATCH, verified
+00acd2f0	85.9	269	31	/O2 /Gy /arch:SSE2	hkpWorldOperationUtil::addEntitySI; only register naming differs (world/entity/i/island), param types/loop forms/LTCG no help
+00b0d030	38.6	214	36	/O2 /Gy /arch:SSE2	byte-keyed table search + move-to-front; same instruction sequence, register rotation from n type (char gives cl, orig movzx esi); 18-combo type brute force done
