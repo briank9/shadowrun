@@ -1,0 +1,3 @@
+0084b010	25.1	389	23	-	logic complete; reg alloc (best/this/end) differs, best-after-if variants spill this but swap ebx/ebp
+00965450	100.0	83	2	-	handle Resolve mid + pre order, real virtuals
+00403540	100.0	65	2	-	static noinline ComputeSize (edi arg) copied into file

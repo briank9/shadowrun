@@ -1,0 +1,3 @@
+007e3310	100.0	20	1	-	copy of MinionModel::vf02 shape
+0052a320	94.8	269	25	-	static Vec3 + 2x handle Resolve + forceinline Distance(const Vec3&, Vec3 byval); x87 squares from sqrtf; only SSE cvt scheduling differs
+006f04f0	100.0	64	3	-	SyncLock guard (ctor locks via the arg, not the member) + pack(2) for unaligned +0xf2/+0xfc fields; 16-byte by-value struct arg

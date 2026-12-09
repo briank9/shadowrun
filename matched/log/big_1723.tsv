@@ -1,0 +1,3 @@
+00591660	100.0	99	2	-	Finder temp in dead arg slot + Pair* local for 64-bit compare
+0043fe90	100.0	276	6	-	real size 900 incl. jump table (TSV 381); noalias on FormatWideStringAlloc keeps s1/s2 in ebx/ebp
+00639650	100.0	311	17	-	SetUserProperty; Entry ctor reading key/val through ptrs + raw vptr store last + `int v = *val` after ctor (CSE) for the else

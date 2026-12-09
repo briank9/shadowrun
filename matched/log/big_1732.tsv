@@ -1,0 +1,3 @@
+004cb170	100.0	92	3	/O2 /Gy /EHsc /arch:SSE2 /MD	real size 392 (TSV 385); lock guard + mid-order Resolve; loop index declared before ptr
+00575af0	96.9	311	22	-	xmm2/xmm3 role swap of the two float locals; structure, identity stores and align16 frame match
+00598d40	100.0	40	2	-	stdcall float, Vec3 by value; GetExtent result lands in the dead pos arg slot
