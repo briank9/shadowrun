@@ -1,16 +1,18 @@
-// STATUS: 40.0% compiler emits a tail jmp to the callee where the original does call + ret 8 (tried /O1, /Oy-, volatile arg copies)
+// STATUS: MATCH
 struct AckSub {
-  int Net_AckFragmentsByKey(int a, int b);
+  void Net_AckFragmentsByKey(unsigned __int64 key);
 };
 struct FragOwner {
-  char pad_0[0x4060];
-  int counter4060;
-  void Net_AckFragmentsIfIdle(int a, int b);
+  char pad_0[0x48];
+  AckSub sub;                                      // +0x48
+  char pad_49[0x4060 - 0x49];
+  int counter4060;                                 // +0x4060
+  void Net_AckFragmentsIfIdle(unsigned __int64 key);
 };
 
-// FUNCTION: 0066a630 ?Net_AckFragmentsIfIdle@FragOwner@@QAEXHH@Z
-void FragOwner::Net_AckFragmentsIfIdle(int a, int b) {
+// FUNCTION: 0066a630
+void FragOwner::Net_AckFragmentsIfIdle(unsigned __int64 key) {
   if (counter4060 == 0) {
-    ((AckSub*)((char*)this + 0x48))->Net_AckFragmentsByKey(a, b);
+    sub.Net_AckFragmentsByKey(key);
   }
 }
