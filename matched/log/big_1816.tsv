@@ -1,0 +1,3 @@
+0049cae0	95.4	192	13	-	std::map walk under lock guard + list push_back; only __aullrem arg-load/o-store scheduling differs
+0050f190	100.0	63	1	-	two lazy log statics (one guard) + null-checked Hd base copy
+00583fe0	96.6	126	7	/O2 /Gy /EHsc /arch:SSE2 /MD	gaia::PathManager ctor; only frame size differs (4 bad_alloc temps unshared in original, LTCG-only)

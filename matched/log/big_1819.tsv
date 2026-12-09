@@ -1,0 +1,3 @@
+00492030	100.0	73	4	-	Vec<WS>::SetCount; Reserve keep const int&, ResizeKeep if(n!=cap){} form
+005771b0	100.0	70	2	-	Array<Vec4>(2) local + static zero, chained a[0]=a[1]=Zero()
+00655b50	100.0	216	12	-	real size 423 (TSV 416); KeyPair by-value param of inline Same; base KeyBase w/ forceinline copy ctor delays vptr store; align(8)?no
