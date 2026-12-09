@@ -1,0 +1,3 @@
+0089f180	100.0	22	2	default	fabs local first; dup store via if(s!=*dir){reset} then if(*dir==0) threading
+008f04c0	94.6	237	20	default	list push_back x2 (HRef) + pre-order Resolve + Ref temp; stuck on xor ecx/edx order of 64-bit compare zeros
+0094fc40	100.0	187	14	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of 0094fb10 + align(8) Entry* e (0094f840) + inline ctor whose fields are a member sub-object Info(a,x)
