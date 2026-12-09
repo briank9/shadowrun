@@ -1,0 +1,3 @@
+00475ee0	100.0	20	1	default	already MATCH (deque::_Growmap), verified
+00545fe0	100.0	150	5	default	WS temps + inline strcmp; int return (xor/setl into edi), two returns duplicate the dtors
+006937e0	100.0	170	3	/O2 /GS- /Gy /EHsc /arch:SSE2	Array<Entry>::Resize(cap+1) + local {int;Name} name buffer (sister 00690cf0); Entry needs explicit memberwise operator=; real size 361 (TSV 358)
