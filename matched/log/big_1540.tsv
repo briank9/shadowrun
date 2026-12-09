@@ -1,0 +1,3 @@
+00b8069e	100.0	80	7	/O1 /Oy- /Gy	inline wcscmp chain; found++ in each branch fixed slot order
+005c7800	100.0	340	31	-	handle mid-order; Find is thiscall on resolved obj (ecx); tail-duplicated Append(""); c_str() accessor fixed reg swaps
+007d0bc0	100.0	46	2	-	NetLock guard + ScopedLock CS + handle mid-order Resolve, first try

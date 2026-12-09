@@ -1,0 +1,3 @@
+00680054	0.0	60	0	-	not a function: mid-ctor fragment of 00680020 (GameStateTransaction ctor, real size 378 (TSV 52)); bogus table entry
+008b98c0	100.0	240	1	-	real size 329 (TSV 326); sister of 008c8fd0, BinTable temp in dead arg slot
+00aa1580	100.0	300	2	/O2 /Gy /EHsc	Havok hkaSkeleton versioning (renameMember + accessor copy of initialTransform into referencePose)

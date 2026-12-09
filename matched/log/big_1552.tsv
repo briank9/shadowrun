@@ -1,0 +1,3 @@
+00573820	91.2	186	19	-	esi/edi role swap (Rec*/chunk vs this/item), item ptr folded; real size 328 (TSV 325)
+00663980	100.0	149	16	-	lazy log channel + Ring::PopLocked128 inline; out param __restrict moves g_log load above *out store
+00a4c660	100.0	43	1	/O2 /Gy /arch:SSE2	hkClass::writeBinary (stock Havok: hkOArchive local w/ dtor, no EH -> no /EHsc)
