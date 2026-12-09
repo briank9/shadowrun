@@ -358,3 +358,20 @@ the function table. Also unlisted: 0x6c0930 (Array<Elem>::Resize, sister of 006c
   separate early exits; the esi/edi swap of this/n is still open.
 - Inlined vector erase/clear with an out-of-line _Copy_opt: real <xutility>, _SECURE_SCL 0, declared-but-undefined
   _Copy_opt specialization (005b1d50, 008a6610).
+
+## 2026-12-09: big_1649..big_1658, 10 Opus agents
+24 of 30 functions matched (00475ee0 was already a match; check.py before each per-batch commit). Partials: 009753c0 and
+00459c90 90.5% (Vec::SetCount esi/edi swap family with 004bab60, 004778d0, 00477af0), 00537620 77.3% (register naming
+only), 0089b630 59.9% (one missing 4-byte flag reset after a WString temp dtor; same in 0082c230), 00b419b0 52.4% and
+00b3a670 35.6% (x87 product operand order, canonicalised).
+
+### UNROTATED LOOP - possible fix (try on 006ef700, 00660c30, 00646030)
+`hkBool done = false; do { if (done) break; ... } while (i != 3);` kept the top-of-loop `cmp byte [esp+N],0` test in
+00b3a670: hkBool is a struct wrapping a char, so it stays in memory and the loop is not rotated. Plain bool, volatile
+bool, while(!done) and for(;;) all rotate. Adapt the idea (a memory-resident struct flag tested at the top of a do-loop).
+
+### Other tricks
+- SSE2 `x = w * c->f` operand roles: re-index through the array in the expression (`w * (*arr.data[i]).weight`) (004ba160).
+- Handle Resolve whose result is reloaded from the entry slot with no spill: end with `return ((HandleEntry&)e).obj;` (00576b20).
+- Ctor EH frame with no state stores: non-polymorphic data base + dead `int z=0; if(z) Foo();` (00426250).
+- Constant arg as `mov eax,imm; push eax`: 4-byte POD by value from an inline MkSlot(int) (00414420).
