@@ -1,0 +1,3 @@
+00829f70	100.0	300	2	default	sister of 007fc890 (new OrderFormsrEvent member)
+0082e570	100.0	2400	30	default	real size 804 (TSV 335); listener read via *(T* volatile*)&l in cases 7/8 frees ebx for const 1; shared Vec3 p for merged cases 3/4
+008a6610	100.0	1300	13	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL vector<Rec20>::erase x2 (one inlined copy, one _Copy_opt call); handle entry non-volatile local written through a volatile pointer so later e.obj==p folds to cmp [mem],reg
