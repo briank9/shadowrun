@@ -1,0 +1,3 @@
+00b419b0	52.4	226	50	/O2 /Gy	hkMatrix3::invertSymmetric x87; only commutative fmul/fadd operand order differs (2 cross terms + dot3 term order), canonicalised
+00b8da1b	100.0	51	7	/O1 /Oy- /Gy	MATCH; Rec_Init 0x7e1 static reg-ABI in file, inline wcscmp, if/else-if chain 4/2/3/1
+00426250	100.0	32	6	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH; non-polymorphic SceneBase data base + real std::map (GameAlloc) + dead call for stateless EH frame; Q4 zeroing sub-struct fixes lea scheduling
