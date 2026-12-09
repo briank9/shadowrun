@@ -16423,6 +16423,7 @@ matched/0096e2c0_StrTable_FindByKey.cpp	4090ad342929	0096e2c0	StrTable_FindByKey
 matched/0096e390_Class_ApplyRangeKernels.cpp	d5ec0ae0e4b8	0096e390	Class_ApplyRangeKernels	100.0	179
 matched/0096e450_Render_DrawTwoRects.cpp	86cedcbc2795	0096e450	Render_DrawTwoRects	100.0	183
 matched/00970480_Map_FindLowerBoundInt.cpp	3c07516be808	00970480	Map_FindLowerBoundInt	100.0	98
+matched/00970980_IO_CreateStreamResource.cpp	2d4c2fea7d0e	00970980	IO_CreateStreamResource	100.0	365
 matched/00973030_std_length_error_ctor_dtor.cpp	f3d63963f8cb	00973030	std::length_error::ctor_dtor	100.0	95
 matched/00973420_Array_FillDwords.cpp	c075bcf99796	00973420	Array_FillDwords	100.0	30
 matched/00973650_Sort_ThreeElements.cpp	510b6da7ad6d	00973650	Sort_ThreeElements	100.0	94
@@ -16928,6 +16929,7 @@ matched/00a47410_Vec3_CompareWithinEpsilon.cpp	83b3b9e4cb6c	00a47410	Vec3_Compar
 matched/00a47510_Vec3_ComparePerAxisEpsilon.cpp	e51da240c4ef	00a47510	Vec3_ComparePerAxisEpsilon	100.0	241
 matched/00a47610_Vec3_MaxAbsAxisIndex.cpp	cec0075cab5f	00a47610	Vec3_MaxAbsAxisIndex	100.0	130
 matched/00a47960_Class_FreeFourTlsBuffers.cpp	75fe4bba2406	00a47960	Class_FreeFourTlsBuffers	100.0	187
+matched/00a47c20_Anim_CopyActiveSlots.cpp	572eb7ff2080	00a47c20	Anim_CopyActiveSlots	100.0	365
 matched/00a49510_Vector16bit_PushBack.cpp	5873c118ee04	00a49510	Vector16bit_PushBack	100.0	51
 matched/00a495c0_WStr_InsertCharsAt.cpp	f4fb690a4230	00a495c0	WStr_InsertCharsAt	100.0	191
 matched/00a49bd0_FUN_00a49bd0.cpp	af179d3c2cd7	00a49bd0	FUN_00a49bd0	100.0	155
@@ -17125,6 +17127,7 @@ matched/00a5bbd0_Array_NextSlot.cpp	543f61b22b9a	00a5bbd0	Array_NextSlot	100.0	4
 matched/00a5bce0_hkPlaneShape_vf01.cpp	80f702691424	00a5bce0	hkPlaneShape::vf01	100.0	35
 matched/00a5c610_hkPlaneShape_vf00.cpp	480a609b655a	00a5c610	hkPlaneShape::vf00	100.0	49
 matched/00a5c9c0_hkPackedConvexVerticesShape_vf0A.cpp	ea97482cce78	00a5c9c0	hkPackedConvexVerticesShape::vf0A	100.0	3
+matched/00a5e5e0_TLS_GetPerThreadPtr.cpp	90696fae7413	00a5e5e0	TLS_GetPerThreadPtr	100.0	368
 matched/00a5eb30_hkMultiSphereShape_vf08.cpp	3edaee8d19bf	00a5eb30	hkMultiSphereShape::vf08	100.0	4
 matched/00a5eb40_hkMultiSphereShape_vf01.cpp	d2f9d4223cb6	00a5eb40	hkMultiSphereShape::vf01	100.0	35
 matched/00a5f620_hkMultiSphereShape_vf00.cpp	5460232d11b0	00a5f620	hkMultiSphereShape::vf00	100.0	49
