@@ -16,6 +16,8 @@ Last updated: 2026-12-03. Newest entries at the bottom of "Log".
 - **"Who is working on what"** is rewritten by claim.py on every next/renew/release (tools/match/whoboard.py; only
   committed logs count as finished). Release batches you abandon. Run `claim.py renew` after the last batch of a
   round is committed so the section shows nothing open.
+- **Commit a finished batch:** `tools/match/commit_batch.sh big_N` = check.py on every logged file (refuses if a
+  STATUS: MATCH file does not score MATCH), commit + push the batch, then progress.py --files + commit + push the page.
 - **GitHub progress page is NOT automatic** (no git hook, no CI). After each batch commit run
   `python3 -I tools/match/progress.py --files <the .cpp files just committed>`. WITHOUT --files it counts every .cpp on
   disk, including uncommitted files of agents still running (overcounts) - use the bare form only when no agent is
