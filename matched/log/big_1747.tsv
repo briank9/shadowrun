@@ -1,0 +1,3 @@
+00720ae0	100.0	46	1	-	NetMessage 0x39 sister of 007209b0, lock guard + Lookup helper
+004b80d0	41.0	221	8	-	WString name swap; LTCG-only: nb value forwarded in ebx across calls (mod/ref), ebx then frees ours for import caching
+00a9a7d0	100.0	180	1	/O2 /Gy /EHsc	copy of sister 00a9a670 (twist limit) + 4th char field; static, variant in esi

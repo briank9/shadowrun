@@ -1,0 +1,3 @@
+007581e0	100.0	181	9	-	NetMessage 0x37 sender; (unsigned char)(f>>4)&1 gives shr bl,4/test bl,1 and fixed regs
+007b0000	97.9	192	14	-	handle-table mid order x2 + double float math; only push ebx scheduling differs (pre order/r-var forms fix push but break elsewhere)
+007fccc0	55.8	373	21	-	OrderFormsrEvent spawner; only vptr-load placement differs (this->Make vptr head-merged early vs ev->SetTarget vptr early in original); 4dbf00 takes 1 arg, Make takes 6
