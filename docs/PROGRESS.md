@@ -4,15 +4,15 @@ _Updated 2026-12-09 00:10 by `tools/match/progress.py`. Every number here is re-
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 17,926 | 25,918 | `██████████████░░░░░░` 69.16% |
-| **Code bytes** | 1,770,994 | 5,695,086 | `██████░░░░░░░░░░░░░░` 31.10% |
-| Close (90-99.9%) | 260 | | |
+| **Functions** | 17,927 | 25,918 | `██████████████░░░░░░` 69.17% |
+| **Code bytes** | 1,771,367 | 5,695,086 | `██████░░░░░░░░░░░░░░` 31.10% |
+| Close (90-99.9%) | 261 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **88 functions/hour** (at this pace the remaining 7,992 would take ~4 days).
+Recent pace: **88 functions/hour** (at this pace the remaining 7,991 would take ~4 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **88 functions/hour** (at this pace the remaining 7,992 would take 
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,876 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,208 | 5,339 | `██████░░░░░░░░░` 41.4% |
-| 128-511 | 5,302 | 6,924 | `███████████░░░░` 76.6% |
+| 128-511 | 5,303 | 6,924 | `███████████░░░░` 76.6% |
 | 512-2047 | 117 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -68,13 +68,14 @@ _As of 2026-12-09 05:10 UTC (updated with every claim, renew and batch commit; a
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 7: big_1700, big_1702, big_1703, big_1704, big_1705, big_1707, big_1708 | 1,087 |
+| briank9 | 6: big_1700, big_1703, big_1704, big_1705, big_1707, big_1708 | 1,088 |
 | Bryman360 | 12: big_1630, big_1635, big_1636, big_1640, big_1641, big_1642, big_1643, big_1644, big_1645, big_1646, big_1647, big_1648 | 622 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [0094c7c0](../matched/0094c7c0_sr_PlayerBindBipedChange_vf02.cpp) | `sr::PlayerBindBipedChange::vf02` | 373 |
 | [0082f510](../matched/0082f510_Handle_ResolveOrCreate.cpp) | `Handle_ResolveOrCreate` | 373 |
 | [00886390](../matched/00886390_Obj_UpdateAnchorPoints.cpp) | `Obj_UpdateAnchorPoints` | 372 |
 | [00947ca0](../matched/00947ca0_sr_BipedSlaveChange_vf03.cpp) | `sr::BipedSlaveChange::vf03` | 375 |
@@ -89,4 +90,3 @@ _As of 2026-12-09 05:10 UTC (updated with every claim, renew and batch commit; a
 | [00550f20](../matched/00550f20_Obj_CopyStateFrom.cpp) | `Obj_CopyStateFrom` | 372 |
 | [0093a530](../matched/0093a530_State_ApplyChangeLogged.cpp) | `State_ApplyChangeLogged` | 371 |
 | [00b803d3](../matched/00b803d3_Xui_SerializeNodeTree.cpp) | `Xui_SerializeNodeTree` | 371 |
-| [006e8890](../matched/006e8890_PixelStorm_Wiggler_vf0E.cpp) | `PixelStorm::Wiggler::vf0E` | 371 |

@@ -14379,6 +14379,7 @@ matched/0087e4d0_Iter_InitRange.cpp	45b0f7fdcb85	0087e4d0	Iter_InitRange	100.0	2
 matched/0087e830_List_ForEachCallItems.cpp	7cafcdf07753	0087e830	List_ForEachCallItems	100.0	60
 matched/0087e950_sr_Magic_vf00.cpp	4ba4e4cd46d2	0087e950	sr::Magic::vf00	100.0	33
 matched/0087ee70_sr_Gust_vf1C.cpp	0791e4ac71eb	0087ee70	sr::Gust::vf1C	100.0	339
+matched/0087f300_sr_Resurrection_vf21.cpp	1abf060ef7aa	0087f300	sr::Resurrection::vf21	93.8	373
 matched/0087f7d0_sr_Resurrection_vf24.cpp	0af9f84fd7c0	0087f7d0	sr::Resurrection::vf24	93.8	370
 matched/0087f950_sr_Resurrection_vf2D.cpp	31d643f5abf1	0087f950	sr::Resurrection::vf2D	100.0	365
 matched/0087fac0_Vector_ReserveN.cpp	f9835e51b569	0087fac0	Vector_ReserveN	100.0	227
@@ -16389,6 +16390,7 @@ matched/0094be80_sr_PlayerAlignmentChange_vf02.cpp	633cb4722b9d	0094be80	sr::Pla
 matched/0094bf90_sr_PlayerAlignmentChange_vf03.cpp	400ff8270ac0	0094bf90	sr::PlayerAlignmentChange::vf03	100.0	261
 matched/0094c0a0_sr_PlayerRemovedChange_vf02.cpp	0608ca3dfaba	0094c0a0	sr::PlayerRemovedChange::vf02	100.0	254
 matched/0094c1a0_sr_PlayerRemovedChange_vf03.cpp	81eb87083f07	0094c1a0	sr::PlayerRemovedChange::vf03	100.0	232
+matched/0094c7c0_sr_PlayerBindBipedChange_vf02.cpp	891eec22894c	0094c7c0	sr::PlayerBindBipedChange::vf02	100.0	373
 matched/0094cad0_sr_EntityAddedChange_ctor_dtor.cpp	3fc4093df73e	0094cad0	sr::EntityAddedChange::ctor_dtor	100.0	209
 matched/0094cd70_sr_EntityAddedChange_vf03.cpp	78c3dad307f7	0094cd70	sr::EntityAddedChange::vf03	100.0	304
 matched/0094cea0_sr_EntityRemovedChange_vf02.cpp	09a38dc43c62	0094cea0	sr::EntityRemovedChange::vf02	100.0	248
