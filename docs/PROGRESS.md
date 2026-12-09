@@ -4,15 +4,15 @@ _Updated 2026-12-08 21:14 by `tools/match/progress.py`. Every number here is re-
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 17,861 | 25,918 | `██████████████░░░░░░` 68.91% |
-| **Code bytes** | 1,747,082 | 5,695,086 | `██████░░░░░░░░░░░░░░` 30.68% |
+| **Functions** | 17,864 | 25,918 | `██████████████░░░░░░` 68.93% |
+| **Code bytes** | 1,748,179 | 5,695,086 | `██████░░░░░░░░░░░░░░` 30.70% |
 | Close (90-99.9%) | 253 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **133 functions/hour** (at this pace the remaining 8,057 would take ~3 days).
+Recent pace: **133 functions/hour** (at this pace the remaining 8,054 would take ~3 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **133 functions/hour** (at this pace the remaining 8,057 would take
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,875 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,207 | 5,339 | `██████░░░░░░░░░` 41.3% |
-| 128-511 | 5,240 | 6,924 | `███████████░░░░` 75.7% |
+| 128-511 | 5,243 | 6,924 | `███████████░░░░` 75.7% |
 | 512-2047 | 116 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -73,11 +73,13 @@ Recent pace: **133 functions/hour** (at this pace the remaining 8,057 would take
 
 | address | function | bytes |
 |---|---|---:|
+| [00425f10](../matched/00425f10_CPublicMatch_Preferences_ctor_dtor.cpp) | `CPublicMatch_Preferences::ctor_dtor` | 366 |
 | [006866e0](../matched/006866e0_Netlib_UserCtor.cpp) | `Netlib_UserCtor` | 364 |
 | [00bd0550](../matched/00bd0550_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 363 |
 | [0087f950](../matched/0087f950_sr_Resurrection_vf2D.cpp) | `sr::Resurrection::vf2D` | 365 |
 | [007beb30](../matched/007beb30_Str_CompareCaseSensitive.cpp) | `Str_CompareCaseSensitive` | 366 |
 | [007ae4d0](../matched/007ae4d0_Order_TickAndSpawnEvent.cpp) | `Order_TickAndSpawnEvent` | 365 |
+| [00402210](../matched/00402210_Startup_LoadExeDirAndRun.cpp) | `Startup_LoadExeDirAndRun` | 366 |
 | [0058e2a0](../matched/0058e2a0_Connect_ParamErrorBase_ctor_dtor.cpp) | `Connect::ParamErrorBase::ctor_dtor` | 364 |
 | [00662330](../matched/00662330_Bandwidth_AddOutboundReport.cpp) | `Bandwidth_AddOutboundReport` | 364 |
 | [007aae90](../matched/007aae90_Event_CreateOrderForm.cpp) | `Event_CreateOrderForm` | 366 |
@@ -86,5 +88,3 @@ Recent pace: **133 functions/hour** (at this pace the remaining 8,057 would take
 | [004b4b10](../matched/004b4b10_Table_InitFloatDefaults.cpp) | `Table_InitFloatDefaults` | 364 |
 | [0052db30](../matched/0052db30_Adept_FDataAggregate_vf01.cpp) | `Adept::FDataAggregate::vf01` | 366 |
 | [00a47c20](../matched/00a47c20_Anim_CopyActiveSlots.cpp) | `Anim_CopyActiveSlots` | 365 |
-| [007f8c90](../matched/007f8c90_sr_VTVControllerProfile_vf16.cpp) | `sr::VTVControllerProfile::vf16` | 363 |
-| [004d0580](../matched/004d0580_Deque_Reserve.cpp) | `Deque_Reserve` | 365 |

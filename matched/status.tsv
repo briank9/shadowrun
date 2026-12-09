@@ -11,6 +11,7 @@ matched/00401ff0_SmartPtr_AssignRefcounted.cpp	65599d19f719	00401ff0	SmartPtr_As
 matched/004020b0_std_bad_alloc_ctor_dtor.cpp	4e2eb66f97eb	004020b0	std::bad_alloc::ctor_dtor	100.0	40
 matched/004020f0_StrBuf_Release.cpp	02aad16a67f2	004020f0	StrBuf_Release	100.0	42
 matched/004021d0_RefBuf_ReleaseMember.cpp	c493f7a29638	004021d0	RefBuf_ReleaseMember	100.0	42
+matched/00402210_Startup_LoadExeDirAndRun.cpp	ba6b5023e9e3	00402210	Startup_LoadExeDirAndRun	100.0	366
 matched/004023e0_Srs_ForwardSrswCommand.cpp	458e1bcca418	004023e0	Srs_ForwardSrswCommand	91.7	228
 matched/004025b0_w_LeaveCriticalSection.cpp	c95d3fef71f6	004025b0	w_LeaveCriticalSection	100.0	10
 matched/004025c0_Vec4_CopyFrom.cpp	366d659cde7b	004025c0	Vec4_CopyFrom	100.0	31
@@ -753,6 +754,7 @@ matched/00425d50_Obj_DestroyChildPtr.cpp	7b35ef4f3ce9	00425d50	Obj_DestroyChildP
 matched/00425d90_Xui_CheckXuiListClass.cpp	b5a33d5d579a	00425d90	Xui_CheckXuiListClass	100.0	112
 matched/00425e00_ListHead_Init.cpp	531cebbc0267	00425e00	ListHead_Init	100.0	43
 matched/00425e30_Tree_EraseRange.cpp	6c87b8f36f51	00425e30	Tree_EraseRange	100.0	180
+matched/00425f10_CPublicMatch_Preferences_ctor_dtor.cpp	a05792eb0ff1	00425f10	CPublicMatch_Preferences::ctor_dtor	100.0	366
 matched/00426080_CPublicMatch_Preferences_vf01.cpp	262a4561f0ab	00426080	CPublicMatch_Preferences::vf01	100.0	455
 matched/00426250_CPublicMatch_Preferences_ctor_dtor.cpp	86273aeba732	00426250	CPublicMatch_Preferences::ctor_dtor	100.0	358
 matched/004263c0_CPublicMatch_Preferences_ScalarDelete.cpp	d00e89e64e18	004263c0	CPublicMatch_Preferences_ScalarDelete	100.0	33
@@ -18100,6 +18102,7 @@ matched/00b445b0_FUN_00b445b0.cpp	0f43dc63d2cb	00b445b0	FUN_00b445b0	100.0	145
 matched/00b44c80_FUN_00b44c80.cpp	b278ab0a3ec8	00b44c80	FUN_00b44c80	100.0	198
 matched/00b465e0_FUN_00b465e0.cpp	59b4542b52b6	00b465e0	FUN_00b465e0	100.0	11
 matched/00b465f0_FUN_00b465f0.cpp	1013c6d88726	00b465f0	FUN_00b465f0	100.0	13
+matched/00b46600_Layout_GetMemberSize.cpp	b2613b31ca76	00b46600	Layout_GetMemberSize	100.0	434
 matched/00b467c0_Tree_ComputeMaxDepthByType.cpp	8e483e33aaad	00b467c0	Tree_ComputeMaxDepthByType	100.0	203
 matched/00b46ad0_FUN_00b46ad0.cpp	5ecc95688f95	00b46ad0	FUN_00b46ad0	100.0	43
 matched/00b46df0_hkObjectInspector_ObjectListener_vf00.cpp	f35f2cce9087	00b46df0	hkObjectInspector::ObjectListener::vf00	100.0	31
