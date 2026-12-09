@@ -9791,6 +9791,7 @@ matched/006c7980_PixelStorm_LightRenderer_vf00.cpp	3c8874819161	006c7980	PixelSt
 matched/006c79b0_std_bad_alloc_ctor_dtor.cpp	59762ee309d9	006c79b0	std::bad_alloc::ctor_dtor	100.0	250
 matched/006c7ab0_PixelStorm_LightRenderer_vf01.cpp	aa54f63fc387	006c7ab0	PixelStorm::LightRenderer::vf01	100.0	165
 matched/006c7bc0_PixelStorm_LightRenderer_vf0F.cpp	fa57fc08dcda	006c7bc0	PixelStorm::LightRenderer::vf0F	100.0	146
+matched/006c7c60_PixelStorm_LightRenderer_vf10.cpp	6128a271c743	006c7c60	PixelStorm::LightRenderer::vf10	100.0	363
 matched/006c7e10_PixelStorm_AreaGlowRenderer_vf0F.cpp	5d69d7384941	006c7e10	PixelStorm::AreaGlowRenderer::vf0F	100.0	48
 matched/006c7f90_PixelStorm_AreaGlowRenderer_vf00.cpp	1ab522aef8c6	006c7f90	PixelStorm::AreaGlowRenderer::vf00	100.0	39
 matched/006c8330_Obj_DeletingDestructor.cpp	b46ddd11f3a6	006c8330	Obj_DeletingDestructor	100.0	48
@@ -11216,6 +11217,7 @@ matched/00773640_Table_LookupBoolByKey.cpp	3d2ebdd62794	00773640	Table_LookupBoo
 matched/007736a0_Set_HandleAndNotify.cpp	b70d73ef00b1	007736a0	Set_HandleAndNotify	100.0	143
 matched/00773730_sr_srAI_vf31.cpp	7f67e4488e33	00773730	sr::srAI::vf31	100.0	185
 matched/00774070_sr_srAI_vf2E.cpp	28dfc681cb26	00774070	sr::srAI::vf2E	43.5	278
+matched/00774610_sr_srAI_vf68.cpp	7060eabf96eb	00774610	sr::srAI::vf68	100.0	363
 matched/00774780_Obj_ScaleIfActive.cpp	b762e5f861c6	00774780	Obj_ScaleIfActive	12.0	117
 matched/00774800_sr__srAI__vf57.cpp	28ecf9230d6d	00774800	sr::srAI::vf57	100.0	90
 matched/00774860_Table_ForwardIfValid.cpp	aedffffd475b	00774860	Table_ForwardIfValid	100.0	97
@@ -11323,6 +11325,7 @@ matched/007814b0_Obj_FreeAndClearThree8.cpp	86f40bfca5d1	007814b0	Obj_FreeAndCle
 matched/007814e0_std_length_error_ctor_dtor.cpp	97b2f9f97e08	007814e0	std::length_error::ctor_dtor	100.0	138
 matched/007815d0_std_length_error_ctor_dtor.cpp	92f43af8beae	007815d0	std::length_error::ctor_dtor	100.0	138
 matched/007817a0_w_memmove_s.cpp	fab1a45e73cb	007817a0	w_memmove_s	100.0	48
+matched/00781f80_Input_DispatchCommandCode.cpp	adb33a670ba7	00781f80	Input_DispatchCommandCode	93.1	363
 matched/007820f0_List_SetStateByClass.cpp	63519c7ba0e1	007820f0	List_SetStateByClass	100.0	213
 matched/00782220_Get_DoubleFieldOrNeg1.cpp	8215bbdeeb84	00782220	Get_DoubleFieldOrNeg1	100.0	32
 matched/00782340_Timer_MarkEntryByType.cpp	65cb24f31dcf	00782340	Timer_MarkEntryByType	100.0	201
