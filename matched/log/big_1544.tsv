@@ -1,0 +1,3 @@
+005cd520	100.0	36	2	default	Vec3::FromMatrix returns this; eps hoisted to a local const float
+0062e360	100.0	68	3	/O2 /Gy /EHsc /arch:SSE2 /MD	Havok packfile load from stream; vcall on local object needs ((T*)(void*)&r)->f() to stop devirtualization
+007622b0	100.0	50	3	default	nested child/item loop, two mid-order handle resolves; 0x8dc880 called as thiscall on the resolved entity (ecx kept live)
