@@ -305,15 +305,10 @@ Recommended: separate STANDARD Windows account `decomp` for agents + SSH (contai
 Ran 10 Opus agents on big_* batches all session, committing straight to main. Result: 227 new matches in 98
 batches (big_1390..big_1447), all checked with check.py before each commit (header STATUS == check.py score, no asm).
 
-### Stopped mid-batch: claims KEPT (briank9), work is LOCAL ONLY on the VM-host checkout (uncommitted)
-Resume each by re-running an agent on the same batch name. Tell it to read matched/log/big_N.tsv and the
-existing files first and only finish what's open. Files marked MATCH below are the agents' own claims and
-have NOT been rechecked yet: run check.py before committing.
-
-| batch | done (MATCH, unverified) | open / in progress |
-|---|---|---|
-| big_1451 | (no log) | 0087d360 (draft), 00ae6ab0, 00b8bb11 (not started); 9 scratch files |
-
+### Stopped mid-batch: resumed and finished 2026-12-08 (later)
+big_1448/1451/1453/1454 were resumed from their drafts and committed (+7 matches: 00b9970d, 00506cc0, 00479da0,
+00518a80, 006ee8a0, 0075cdf0, 00ae6ab0; partials 00431410 16.9->55.3%, 0087d360 85.8%, 00b8bb11 74.6%,
+00660c30 44.9%, 007696b0 66.9%). 0087d360: matched/scratch/big_1451_y1.cpp is structurally closer (1 byte short).
 big_1455 was never started and has been released.
 
 ### Unsolved near-miss patterns seen this session (don't re-brute-force them)
@@ -323,3 +318,10 @@ big_1455 was never started and has been released.
 - Two inlined `throw bad_alloc` temps each in their own slot (00534900); push_back(new T) slot sharing (00847770).
 - x87 commutative multiply operand order is canonicalised; can't be steered from source (00a3eb40).
 - 10-arg vcall with by-value Tag(0) (0069d900); 0 kept in edi + dead `sub eax,ebx` (00429190).
+- Original zeroes esi at entry and returns it via `mov eax,esi`; ours shrink-wraps the esi save into one branch
+  (00431410, likely LTCG reg alloc; ltcg.py drops the out param entirely).
+- Constant 0 kept in ebx for the whole function (`cmp r,ebx`) vs our `test r,r` (007696b0, 24 variants + 4 flag sets;
+  same family as 0066aed0 / 00429190).
+- Unrotated `cmp i,4; jae; ...; jmp back` slot loop again (00660c30): for/while/goto/continue/inline/LTCG all rotate.
+- Shared `return E_INVALIDARG` block kept inline after the first test in the original, ours merges it at the end
+  (00b8bb11, /O1 XUI lib; goto/label/helper/hr var failed).

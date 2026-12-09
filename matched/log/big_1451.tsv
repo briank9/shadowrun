@@ -1,0 +1,3 @@
+0087d360	85.8	1500	38	default	handle x2 + Sec(int) vcalls; frame 4B big (const int& x own slot); y1 variant exact except prologue push ebx order + 1st vptr hoist
+00ae6ab0	100.0	53	2	/O2 /Gy /arch:SSE2	hkStridedVertices -> hkArray<hkVector4> expandOne, index j+=stride reread m_vertices
+00b8bb11	74.6	186	11	/O1 /Oy- /GS- /Gy	XUI msg 0x7df helper (eax/ebx static) + range validation; only shared E_INVALIDARG block placement differs (tried goto/label/helper/hr var)
