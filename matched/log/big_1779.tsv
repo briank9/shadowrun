@@ -1,0 +1,3 @@
+00820e90	46.4	14680	24	-	x87 zero-holding/score-block placement differ; flag98 double test = ((d>t&&f)||f); time includes usage-limit pause
+00859b80	100.0	65	2	-	copied 00858c60 Save; both vector counts share one local (dead ctx slot); real size 404 (TSV 401)
+008cbe10	42.6	216	11	-	ctor layout/EH/list Buynode right; static Vec3 copy register allocation (xmm4-6 copy) + const load placement differ

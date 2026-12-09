@@ -1,0 +1,3 @@
+00bb6af3	100.0	155	13	/O1 /GS- /Gy	returns int r (r=0 first, i=0 before identity test); Bezier_FlattenToLines static reg-arg copy in file
+004292c0	100.0	86	1	-	Wrap_ResetSetFirstInvoke static reg-arg copy (v in eax) in file
+00587810	100.0	81	4	-	thiscall Obj member; lookup is thiscall on g_game->f138 cached in a local; _wtof dllimport
