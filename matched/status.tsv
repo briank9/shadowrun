@@ -11424,7 +11424,7 @@ matched/0078cd20_HandleTable_ReadFlagByte.cpp	f2fb411ac4b5	0078cd20	HandleTable_
 matched/0078cd70_FUN_0078cd70.cpp	86e43838b8f8	0078cd70	FUN_0078cd70	100.0	84
 matched/0078cdd0_Wrap_Fwd_0078bb50.cpp	8b22c6945039	0078cdd0	Wrap_Fwd_0078bb50	45.5	33
 matched/0078ce00_Class_SetHandleSlotValue.cpp	47f390846fef	0078ce00	Class_SetHandleSlotValue	100.0	137
-matched/0078ce90_Motion_GetScaledVelocity.cpp	1b3775a6b492	0078ce90	Motion_GetScaledVelocity	83.6	360
+matched/0078ce90_Motion_GetScaledVelocity.cpp	2fc64492424e	0078ce90	Motion_GetScaledVelocity	93.6	360
 matched/0078d000_FUN_0078d000.cpp	69f7da631f8d	0078d000	FUN_0078d000	100.0	357
 matched/0078d2b0_Tree_DestroyRecursive.cpp	3e3d51e26fb0	0078d2b0	Tree_DestroyRecursive	100.0	57
 matched/0078d330_RbTree_DestroySubtree.cpp	597ebd420492	0078d330	RbTree_DestroySubtree	100.0	57
@@ -13672,7 +13672,7 @@ matched/0084e1d0_Obj_InitFromTriple.cpp	eba33d0e2465	0084e1d0	Obj_InitFromTriple
 matched/0084e260_std_bad_alloc_ctor_dtor.cpp	465efff974d5	0084e260	std::bad_alloc::ctor_dtor	100.0	179
 matched/0084e320_std_bad_alloc_ctor_dtor.cpp	0b3df634452c	0084e320	std::bad_alloc::ctor_dtor	100.0	275
 matched/0084e440_Scene_ClearEntryLists.cpp	2a502aa74e9d	0084e440	Scene_ClearEntryLists	23.6	294
-matched/0084e570_sr_teamp_defend_vf36.cpp	10020cf01785	0084e570	sr::teamp_defend::vf36	17.6	448
+matched/0084e570_sr_teamp_defend_vf36.cpp	83305a2ad83a	0084e570	sr::teamp_defend::vf36	17.6	448
 matched/0084e7f0_sr_teamp_capture_vf00.cpp	313924c0d9b3	0084e7f0	sr::teamp_capture::vf00	100.0	39
 matched/0084e820_sr_teamp_capture_vf01.cpp	32d20f593242	0084e820	sr::teamp_capture::vf01	100.0	46
 matched/0084e860_std_bad_alloc_ctor_dtor.cpp	5f4d7d9280ea	0084e860	std::bad_alloc::ctor_dtor	100.0	248
