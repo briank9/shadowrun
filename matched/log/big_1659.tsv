@@ -1,0 +1,3 @@
+005acf60	100.0	184	37	default	switch of x87 compares; case 0 needs if{r=1;break;} r=0; others r=c?1:0 (int r)
+00736d20	100.0	22	2	default	audio volume + target setters
+0078ce90	93.6	159	31	default	static zero Vec2 via extern const float g_zero; read *str before scale stores; esi/edi swap of this/out remains
