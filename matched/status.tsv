@@ -14384,6 +14384,7 @@ matched/00881120_sr_Reflexes_vf20.cpp	e0e8dcc2770f	00881120	sr::Reflexes::vf20	1
 matched/00881290_Singleton_Release_01959D04.cpp	473d48b066fe	00881290	Singleton_Release_01959D04	100.0	29
 matched/008812b0_sr_Equipment_ctor_dtor.cpp	bd3f63070e3f	008812b0	sr::Equipment::ctor_dtor	100.0	25
 matched/00881310_sr_Equipment_ctor_dtor.cpp	d0ae7bcdbd11	00881310	sr::Equipment::ctor_dtor	100.0	11
+matched/00881330_Skill_NameLookupMagicTech.cpp	4c85c50d37ef	00881330	Skill_NameLookupMagicTech	100.0	452
 matched/00881550_Wrap_BitstreamWrite32.cpp	926400ef8fdd	00881550	Wrap_BitstreamWrite32	100.0	23
 matched/00881570_Bitstream_ReadU32Checked.cpp	9fa90cf2daee	00881570	Bitstream_ReadU32Checked	100.0	34
 matched/008815a0_sr_Equipment_vf00.cpp	67f697dc926d	008815a0	sr::Equipment::vf00	100.0	39
@@ -15623,6 +15624,7 @@ matched/008efc60_sr_srPortal_vf01.cpp	b6a9d0bf2fbc	008efc60	sr::srPortal::vf01	1
 matched/008efcb0_Obj_AdjustCounterAndNotify.cpp	a8dff6dc1e8b	008efcb0	Obj_AdjustCounterAndNotify	100.0	63
 matched/008efcf0_sr_srPortal_vf00.cpp	378916acf1df	008efcf0	sr::srPortal::vf00	100.0	33
 matched/008efd20_sr_srPortal_vf32.cpp	e450b05d0e5c	008efd20	sr::srPortal::vf32	100.0	159
+matched/008efe30_Trigger_CheckAndActivate.cpp	9ca225adafe0	008efe30	Trigger_CheckAndActivate	46.7	366
 matched/008f0400_sr_srPortal_ctor_dtor.cpp	9816891ba9b1	008f0400	sr::srPortal::ctor_dtor	100.0	181
 matched/008f04c0_FUN_008f04c0.cpp	cb242a6c09f0	008f04c0	FUN_008f04c0	94.6	333
 matched/008f0640_std_bad_alloc_ctor_dtor.cpp	d648b0659eb4	008f0640	std::bad_alloc::ctor_dtor	100.0	250
@@ -20355,6 +20357,7 @@ matched/00be14e0_Havok_hk_00be14e0.cpp	3f115aad6ee1	00be14e0	Havok::hk_00be14e0	
 matched/00be14f0_Havok_hk_00be14f0.cpp	e49b2bf2b6e3	00be14f0	Havok::hk_00be14f0	100.0	8
 matched/00be1500_Havok_hk_00be1500.cpp	82e798743127	00be1500	Havok::hk_00be1500	100.0	8
 matched/00be16f0_Constraint_ComputeWeightedMassSum.cpp	ffa7b987dff1	00be16f0	Constraint_ComputeWeightedMassSum	100.0	244
+matched/00be1800_Constraint_NormalizeAndCompute.cpp	7bb80e38893f	00be1800	Constraint_NormalizeAndCompute	100.0	366
 matched/00be1a40_Math_TransformFourVec3AddOffset.cpp	a0cdb91488a0	00be1a40	Math_TransformFourVec3AddOffset	98.2	278
 matched/00be1d80_Xform_TwoPointsMatrix.cpp	5a3f4dcd48ca	00be1d80	Xform_TwoPointsMatrix	100.0	251
 matched/00be2050_Constraint_ApplyBoneOffsetPair.cpp	4ca7bbdd08f3	00be2050	Constraint_ApplyBoneOffsetPair	100.0	239
