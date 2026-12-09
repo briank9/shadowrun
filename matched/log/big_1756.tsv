@@ -1,0 +1,3 @@
+00b91fa4	96.2	140	9	/O1 /Oy- /Gy	sister of 00b91ec1; zero-register choice (eax reuse vs xor ebx) left
+00bc4880	96.2	330	20	-	only len vs temp stack-slot swap left; v.x CSE (no vx local) fixed x87 order; consts = extern const float copied to locals
+00bdcb90	100.0	245	17	/O2 /Gy	hkp jacobian getNonDiag; x87 operand rank fixed by `const hkJac& t = *this;` used for one operand
