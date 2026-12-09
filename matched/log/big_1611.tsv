@@ -1,0 +1,3 @@
+0094bb20	100.0	28	1	-	Ser inline helpers on Stream
+008e3ee0	100.0	46	1	-	Vec local with delete[] of dtor elements; real virtual slots
+00b055a0	100.0	148	9	/O2 /Gy	x87 Havok; (float)int * double scale gives fimul for last component
