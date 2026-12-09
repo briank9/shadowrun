@@ -1,0 +1,3 @@
+00737e10	100.0	64	4	default	ErrorLog local + 2 IoResource; StrBuf delete[] array holder (not explicit eh_vector call)
+007408c0	100.0	36	2	default	game Array<E16> RemoveAt: shift loop under extra 'if (capacity > 1)' + forceinline Resize(cap-1)
+00824b00	100.0	50	2	default	Action_*::Load sister (Finder in dead arg slot); WS block local lands in dead h slot by itself
