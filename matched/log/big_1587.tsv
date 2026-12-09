@@ -1,0 +1,3 @@
+00761de0	100.0	120	1	default	copy of DeathMatch vf02 / Sound vf01 shape
+00815480	100.0	900	8	default	Patrol vf36 shape; 0x84b4b0 is thiscall on the 2nd resolved obj, 0x5bdcd0 is a no-arg getter and 0x5f0140 takes 9 args
+0086e330	71.7	1500	31	default (+/fp:fast tried, ltcg same)	only a scheduling diff: vptr load hoisted above the and/cvtsi2ss of the RandF (eax vs edx); 25 source variants all identical
