@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-09 00:13 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-09 00:14 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 17,933 | 25,918 | `██████████████░░░░░░` 69.19% |
-| **Code bytes** | 1,773,621 | 5,695,086 | `██████░░░░░░░░░░░░░░` 31.14% |
+| **Functions** | 17,935 | 25,918 | `██████████████░░░░░░` 69.20% |
+| **Code bytes** | 1,774,365 | 5,695,086 | `██████░░░░░░░░░░░░░░` 31.16% |
 | Close (90-99.9%) | 262 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **88 functions/hour** (at this pace the remaining 7,985 would take ~4 days).
+Recent pace: **88 functions/hour** (at this pace the remaining 7,983 would take ~4 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **88 functions/hour** (at this pace the remaining 7,985 would take 
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,876 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,208 | 5,339 | `██████░░░░░░░░░` 41.4% |
-| 128-511 | 5,309 | 6,924 | `████████████░░░` 76.7% |
+| 128-511 | 5,311 | 6,924 | `████████████░░░` 76.7% |
 | 512-2047 | 117 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -37,7 +37,7 @@ Recent pace: **88 functions/hour** (at this pace the remaining 7,985 would take 
 | area | done | total | |
 |---|---:|---:|---|
 | `Obj` | 1,104 | 1,596 | `██████████░░░░░` 69.2% |
-| `std::bad_alloc` | 1,116 | 1,381 | `████████████░░░` 80.8% |
+| `std::bad_alloc` | 1,117 | 1,381 | `████████████░░░` 80.9% |
 | `Wrap` | 873 | 983 | `█████████████░░` 88.8% |
 | `unnamed (FUN_...)` | 534 | 954 | `████████░░░░░░░` 56.0% |
 | `Class` | 446 | 646 | `██████████░░░░░` 69.0% |
@@ -64,11 +64,11 @@ Recent pace: **88 functions/hour** (at this pace the remaining 7,985 would take 
 
 ## Who is working on what
 
-_As of 2026-12-09 05:13 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-09 05:14 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 3: big_1700, big_1703, big_1704 | 1,091 |
+| briank9 | 2: big_1703, big_1704 | 1,092 |
 | Bryman360 | 12: big_1630, big_1635, big_1636, big_1640, big_1641, big_1642, big_1643, big_1644, big_1645, big_1646, big_1647, big_1648 | 622 |
 
 ## Latest matches
@@ -82,11 +82,11 @@ _As of 2026-12-09 05:13 UTC (updated with every claim, renew and batch commit; a
 | [0094c7c0](../matched/0094c7c0_sr_PlayerBindBipedChange_vf02.cpp) | `sr::PlayerBindBipedChange::vf02` | 373 |
 | [0082f510](../matched/0082f510_Handle_ResolveOrCreate.cpp) | `Handle_ResolveOrCreate` | 373 |
 | [00543ec0](../matched/00543ec0_Elemental_Root_vf23.cpp) | `Elemental::Root::vf23` | 376 |
+| [00b4c6e0](../matched/00b4c6e0_Havok_ResolveClassMetadata.cpp) | `Havok_ResolveClassMetadata` | 372 |
 | [00886390](../matched/00886390_Obj_UpdateAnchorPoints.cpp) | `Obj_UpdateAnchorPoints` | 372 |
 | [00947ca0](../matched/00947ca0_sr_BipedSlaveChange_vf03.cpp) | `sr::BipedSlaveChange::vf03` | 375 |
 | [00885d70](../matched/00885d70_Vtx_WriteHalfFloatVertex.cpp) | `Vtx_WriteHalfFloatVertex` | 372 |
 | [00568730](../matched/00568730_Elemental_TextPrimitive_vf13.cpp) | `Elemental::TextPrimitive::vf13` | 373 |
 | [00891b20](../matched/00891b20_Order_SubmitFormEvent.cpp) | `Order_SubmitFormEvent` | 375 |
 | [0047baf0](../matched/0047baf0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 373 |
-| [007a06a0](../matched/007a06a0_Geo_RecurseNearestUpdate.cpp) | `Geo_RecurseNearestUpdate` | 375 |
-| [0052adf0](../matched/0052adf0_Stream_WriteRenderState.cpp) | `Stream_WriteRenderState` | 375 |
+| [0094f990](../matched/0094f990_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 372 |

@@ -16409,6 +16409,7 @@ matched/0094e960_sr_MinionSealChange_vf02.cpp	27a1508dc609	0094e960	sr::MinionSe
 matched/0094f590_sr_PlayerAbandonedChange_vf04.cpp	507bbb413653	0094f590	sr::PlayerAbandonedChange::vf04	100.0	310
 matched/0094f6d0_std_bad_alloc_ctor_dtor.cpp	e57ec7e0aa71	0094f6d0	std::bad_alloc::ctor_dtor	100.0	358
 matched/0094f840_std_bad_alloc_ctor_dtor.cpp	c69ab425a4e4	0094f840	std::bad_alloc::ctor_dtor	100.0	323
+matched/0094f990_std_bad_alloc_ctor_dtor.cpp	3b9696f6f803	0094f990	std::bad_alloc::ctor_dtor	100.0	372
 matched/0094fb10_std_bad_alloc_ctor_dtor.cpp	64c27d0a2dfe	0094fb10	std::bad_alloc::ctor_dtor	100.0	297
 matched/0094fc40_std_bad_alloc_ctor_dtor.cpp	a53468e51d4f	0094fc40	std::bad_alloc::ctor_dtor	100.0	333
 matched/0094ff00_std_bad_alloc_ctor_dtor.cpp	96e32dc61f70	0094ff00	std::bad_alloc::ctor_dtor	100.0	312
@@ -18224,6 +18225,7 @@ matched/00b4bdf0_hkSubStreamWriter_vf00.cpp	2862c6d333a1	00b4bdf0	hkSubStreamWri
 matched/00b4be30_Vector_PushBackPair8.cpp	0e5443b9f630	00b4be30	Vector_PushBackPair8	18.6	59
 matched/00b4c0d0_Mem_FreeTlsBuffer_00b4c0d0.cpp	8a2bf7cf37e3	00b4c0d0	Mem_FreeTlsBuffer_00b4c0d0	100.0	48
 matched/00b4c100_Bounds_ResetMinMax.cpp	4ad0710f30ec	00b4c100	Bounds_ResetMinMax	0.0	48
+matched/00b4c6e0_Havok_ResolveClassMetadata.cpp	f95b362e7557	00b4c6e0	Havok_ResolveClassMetadata	100.0	372
 matched/00b4c8d0_Types_ResolveOrReport.cpp	0f2110e85541	00b4c8d0	Types_ResolveOrReport	92.3	273
 matched/00b4c9f0_Queue_AppendRecordTyped.cpp	f1cd1836897f	00b4c9f0	Queue_AppendRecordTyped	100.0	161
 matched/00b4cfb0_Thunk_AllocZero0x80_00b4cfb0.cpp	a7cab7f741e4	00b4cfb0	Thunk_AllocZero0x80_00b4cfb0	100.0	12
@@ -20286,6 +20288,7 @@ matched/00bcfd90_ImageProcessing_Lanczos3_Weight.cpp	0336372ee36f	00bcfd90	Image
 matched/00bcfeb0_Buf_FreeAndResetFields.cpp	5af6e71440b7	00bcfeb0	Buf_FreeAndResetFields	100.0	44
 matched/00bd03d0_std_bad_alloc_ctor_dtor.cpp	7922c65df955	00bd03d0	std::bad_alloc::ctor_dtor	100.0	376
 matched/00bd0550_std_bad_alloc_ctor_dtor.cpp	a048e7333dba	00bd0550	std::bad_alloc::ctor_dtor	100.0	376
+matched/00bd06d0_std_bad_alloc_ctor_dtor.cpp	46f091cb75fd	00bd06d0	std::bad_alloc::ctor_dtor	26.9	372
 matched/00bd0b10_std_bad_alloc_ctor_dtor.cpp	8217fdda752f	00bd0b10	std::bad_alloc::ctor_dtor	18.2	314
 matched/00bd0c50_Vector_FreeAndClearF.cpp	8a46bca095d1	00bd0c50	Vector_FreeAndClearF	100.0	44
 matched/00bd11a0_Texture_LoadVolumeFromMemory.cpp	f3377ca87bf0	00bd11a0	Texture_LoadVolumeFromMemory	37.0	230
