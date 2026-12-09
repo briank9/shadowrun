@@ -1,0 +1,3 @@
+006b9730	100.0	43	1	-	Layer::vf01 + Read + ClassFactory chain
+006feba0	95.8	1500	27	-	handle Resolve mid-order + const int& idx + ScopedLock; outer i ecx vs ebp
+0073a2d0	100.0	268	31	-	lazy log channel + Bitstream; mode==2 Read/Write must be an inline fields.Serialize(bs) member (fixes ebx/edi swap)

@@ -1,0 +1,3 @@
+005bb950	100.0	43	1	-	chain of Ustr_Compare + base call
+00669dd0	91.0	321	15	/O2 /Gy /EHsc /arch:SSE	x87 fcomi needs /arch:SSE; min-result dead store after fild not reproduced (volatile approximates)
+0066b000	100.0	81	3	-	ring buffer push + lazy log; param order (a, from, data, len)
