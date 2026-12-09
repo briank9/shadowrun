@@ -1,0 +1,3 @@
+00b871b4	100.0	142	9	/O1 /Oy- /Gy	param slot reused for out-ptrs; ternary arg
+0050a400	100.0	116	5	-	Transform temp + explicit memberwise copy/assign; extern const float zero/one in function statics
+0051fe80	100.0	83	2	-	copy of WorldModel vf01 template (0050bdd0) with Array Resize(11)
