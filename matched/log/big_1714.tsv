@@ -1,0 +1,3 @@
+00437660	100.0	0	0	-	already MATCH in repo
+00475a90	100.0	83	2	/O2 /Gy /EHsc /arch:SSE2 /MD	IO::RequestQueue ctor: Lock member + registry Array ResizeKeep, first try
+00ab2860	100.0	81	2	/O2 /Gy	Havok x87: getAabb(identity,0) + float locals for extents, double 0.5 literals; first try
