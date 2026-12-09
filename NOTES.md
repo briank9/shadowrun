@@ -341,3 +341,20 @@ big_1455 was never started and has been released.
 - Unexplained `and esp,-16` in Havok code: an aligned `hkVector4 tol; tol.setAll(eps);` that gets scalar-replaced (00bbb930).
 - A no-ret-check search that threads -1 past `cmp eax,-1`: __forceinline member search returning -1 (00436970).
 - Big std::sort pieces 0x4440xx-0x4446xx: copy 00443e30 and change only the mangled symbol (004444a0).
+
+## 2026-12-09: big_1577..big_1591, 15 batches at max 10 agents
+36 of 45 functions matched (each rechecked with check.py before its per-batch commit). Partials: 0065c380 96.7%,
+008f04c0 94.6%, 004bab60 89.6%, 007d46b0 81.1%, 0086e330 71.7%, 008cb5a0 56.7% (better variant in
+matched/scratch/big_1589_n2.cpp), 00646030 36.4% (unrotated loop), 00ba00de 30.3%, 00afc610 28.3% (x87 cached elements).
+00bb7fe4 (zlib fill_window) is now MATCH at 337 bytes; 0xbb8135-0xbb8875 (1,856 B, deflate_stored/fast/slow) is NOT in
+the function table. Also unlisted: 0x6c0930 (Array<Elem>::Resize, sister of 006c0a20).
+
+### Retry leads for older near-misses
+- 008037a0 (State_Patrol vf36, 95%): 0x5bdcd0 is a no-arg getter and 0x5f0140 takes 9 args; it declares MakeR with 6
+  and Run with 4. Re-read the pushes as args of the later call (see 00815480).
+- 00534900 (97.6%, two bad_alloc temps): the slot sharing is controlled by a by-value empty-struct default arg on the
+  second class's inline ctor with throw() ctors (00779620).
+- Vec::SetCount tail duplication (004bab60, 004778d0, 00477af0): `return` in ResizeKeep's delete branch gives the
+  separate early exits; the esi/edi swap of this/n is still open.
+- Inlined vector erase/clear with an out-of-line _Copy_opt: real <xutility>, _SECURE_SCL 0, declared-but-undefined
+  _Copy_opt specialization (005b1d50, 008a6610).
