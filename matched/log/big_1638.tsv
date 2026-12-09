@@ -1,0 +1,3 @@
+0055c5f0	100.0	38	2	-	copy of 00558ce0 template, E88 with non-inline ctor/operator=
+0055d8d0	100.0	0	0	-	already MATCH in repo
+006bb360	100.0	63	2	-	ctor: PairM members zeroed by ctor, body assigns from global via inline operator=(const Pair&)

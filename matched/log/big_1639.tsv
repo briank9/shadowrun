@@ -1,0 +1,3 @@
+006fc970	100.0	600	9	-	Quat::FromVectors thiscall; inline Vec3 operator/(v,len){inv=1.0/len; Vec3(x*inv..)}
+007a8a10	100.0	0	0	-	already MATCH in repo
+007a6a20	100.0	420	6	-	srLightManager::Update; handle Resolve pre-order; int fr = frame local fixes cmp order
