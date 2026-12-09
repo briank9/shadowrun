@@ -1,0 +1,3 @@
+00acef20	100.0	46	2	/O2 /Gy /arch:SSE2	Havok action collect, hkInplaceArray<16>; storageIndex unsigned short
+00ba33da	100.0	61	4	/O1 /Oy- /Gy	x87 D3DXVECTOR2 path add; d2 = op- then d2=VEC2(-d2.y,d2.x) in place; (float)fabs((double)f) with intrinsic
+00491990	100.0	49	2	/O2 /Gy /EHsc /arch:SSE2 /MD	Spooler self-test: Spooler local + 4x new SpoolerTestThread (class op new/bad_alloc), WaitForMultipleObjects, delete
