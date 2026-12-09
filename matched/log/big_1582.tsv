@@ -1,0 +1,3 @@
+00976840	100.0	120	1	default	saturating ushort counters via inline helpers
+00bd31a0	100.0	150	1	default	ctor: f2c=0, new PathObjs (template 005d86b0), 3x Vec3::Max static
+00404ac0	100.0	420	6	default	identity Matrix4 from extern const g_one/g_zero; float& At() accessor stops CSE of unsigned->float
