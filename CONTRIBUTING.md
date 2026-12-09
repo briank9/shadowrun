@@ -141,6 +141,13 @@ taken:
 Before starting each batch, run `claim.py check <batch>`; if it says TAKEN or DONE, skip it.
 A batch counts as DONE once its log `matched/log/<batch>.tsv` is on GitHub.
 
+**Keep "Who is working on what" accurate.** The section on [docs/PROGRESS.md](docs/PROGRESS.md) is rebuilt by
+`claim.py` itself on every `next`, `renew` and `release` (it is the only part of docs/ you ever change, and only through
+the tool). It shows a batch as "working on now" while your claim is active and its log is not yet on main. So:
+`git pull` first so you run the current claim.py; `renew` at least daily while you work; `release` every batch you
+stop working on (do not just walk away: an abandoned claim shows as yours for 48 h); and get finished batches into a
+pull request soon, since they only count as finished once merged.
+
 ---
 
 ## 4. Doing a batch

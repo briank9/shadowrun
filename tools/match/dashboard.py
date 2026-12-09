@@ -230,37 +230,15 @@ def main():
         out.append(f'| `{k}` | {d:,} | {t:,} | `{bar(100 * d / t, 15)}` {100 * d / t:.1f}% |')
 
     cl = os.path.join(ROOT, 'matched/claims.tsv')
-    out += ['\n## Who is working on what\n']
+    out.append('')
     if os.path.exists(cl):
-        lim = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=48)
-        act = [r for r in csv.DictReader(open(cl), delimiter='\t')
-               if dt.datetime.strptime(r['renewed'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=dt.timezone.utc) >= lim]
-        who = {}
-        for r in act: who.setdefault(r['who'], []).append(r['batch'])
-        if who:
-            # a claim stays in claims.tsv after the batch is done (its log exists): show open work and finished counts
-            # finished = its log has a line for every function of the batch (agents write the log as they go,
-            # so a log file alone does not mean the batch is done)
-            bsize = {}
-            for q in glob.glob(os.path.join(ROOT, 'matched/batches/*.tsv')):
-                for l in open(q):
-                    b = l.split('\t', 1)[0]
-                    bsize[b] = bsize.get(b, 0) + 1
-            committed = set(subprocess.run(['git', 'ls-files', 'matched/log'], cwd=ROOT, capture_output=True,
-                                           text=True).stdout.split())
-            def fin(b):                                   # committed, or complete on disk
-                f = os.path.join(ROOT, 'matched/log', b + '.tsv')
-                return f'matched/log/{b}.tsv' in committed or os.path.exists(f) and sum(1 for l in open(f) if l.strip()) >= bsize.get(b, 1)
-            out += ['| who | working on now | batches finished |', '|---|---|---:|']
-            for w, bs in sorted(who.items(), key=lambda kv: -len(kv[1])):
-                now_ = sorted(b for b in bs if not fin(b))
-                txt = (f'{len(now_)}: {", ".join(now_[:12])}{" ..." if len(now_) > 12 else ""}') if now_ else '-'
-                out.append(f'| {w} | {txt} | {len(bs) - len(now_):,} |')
-        else:
-            out.append('Nobody has active claims. Start with `python3 -I tools/match/claim.py next big 3` '
-                       '(see CONTRIBUTING.md).')
+        import whoboard
+        committed = subprocess.run(['git', 'ls-files', 'matched/log'], cwd=ROOT, capture_output=True,
+                                   text=True).stdout.split()
+        finished = {os.path.basename(f)[:-4] for f in committed if f.endswith('.tsv')}
+        out += whoboard.section(list(csv.DictReader(open(cl), delimiter='\t')), finished)
     else:
-        out.append('No claims yet (see CONTRIBUTING.md).')
+        out += ['## Who is working on what\n', 'No claims yet (see CONTRIBUTING.md).']
 
     # recent matches: newest matched files by git add time is costly; use file mtime as a cheap proxy
     rec = sorted(done, key=lambda a: -os.path.getmtime(os.path.join(ROOT, files[a])) if os.path.exists(

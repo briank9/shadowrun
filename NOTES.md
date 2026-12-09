@@ -13,6 +13,9 @@ Last updated: 2026-12-03. Newest entries at the bottom of "Log".
   scratch/rc_*<addr>*, log/*.tsv first; continue from existing work". Before launching, grep for prior files per address.
 - **Commit each batch when its agent finishes:** run check.py on every file in matched/log/<batch>.tsv (a STATUS: MATCH
   header must score MATCH), commit only those .cpp files + the log, message `big_N`, push to main.
+- **"Who is working on what"** is rewritten by claim.py on every next/renew/release (tools/match/whoboard.py; only
+  committed logs count as finished). Release batches you abandon. Run `claim.py renew` after the last batch of a
+  round is committed so the section shows nothing open.
 - **GitHub progress page is NOT automatic** (no git hook, no CI). After each batch commit run
   `python3 -I tools/match/progress.py --files <the .cpp files just committed>`. WITHOUT --files it counts every .cpp on
   disk, including uncommitted files of agents still running (overcounts) - use the bare form only when no agent is

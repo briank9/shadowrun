@@ -14,7 +14,7 @@ push is rejected; that claimer re-reads the claims and takes the next free range
 
 A claim expires EXPIRE_H hours after its last renew; a batch counts as done once its log file
 matched/log/<batch>.tsv is on GitHub. Your name = `git config user.name` (or --who NAME). Needs a clean push access
-to the repo; only matched/claims.tsv is ever committed by this tool.
+to the repo; this tool commits only matched/claims.tsv and the "Who is working on what" section of docs/PROGRESS.md.
 """
 import csv, datetime as dt, io, os, subprocess, sys
 
@@ -81,6 +81,18 @@ def me(argv):
         sys.exit('set your name: git config user.name "<name>" (or --who NAME)')
     return n
 
+PAGE = 'docs/PROGRESS.md'
+
+def board_page(rows):
+    """origin's docs/PROGRESS.md with its claims section rebuilt from `rows`; None if it cannot be built"""
+    try:
+        sys.path.insert(0, HERE)
+        import whoboard
+        md = remote_text(PAGE)
+        return whoboard.splice(md, whoboard.section(rows, done_batches())) if md else None
+    except Exception:                           # the page must never block a claim
+        return None
+
 def write_and_push(rows, msg):
     """write claims on top of origin/main and push; True = pushed (we own it), False = someone pushed first"""
     # work on a temporary index/commit built straight from origin/main, so the user's working tree and branch are
@@ -94,6 +106,11 @@ def write_and_push(rows, msg):
     run = lambda *a: subprocess.run(['git', '-C', ROOT, *a], capture_output=True, text=True, env=env, check=True)
     run('read-tree', f'origin/{BRANCH}')
     run('update-index', '--add', '--cacheinfo', f'100644,{blob},{CLAIMS}')
+    page = board_page(rows)                     # keep the "Who is working on what" section in step with the claims
+    if page is not None:
+        pblob = subprocess.run(['git', '-C', ROOT, 'hash-object', '-w', '--stdin'], input=page,
+                               capture_output=True, text=True, check=True).stdout.strip()
+        run('update-index', '--add', '--cacheinfo', f'100644,{pblob},{PAGE}')
     tree = run('write-tree').stdout.strip()
     commit = run('commit-tree', tree, '-p', f'origin/{BRANCH}', '-m', msg).stdout.strip()
     r = git('push', '-q', 'origin', f'{commit}:refs/heads/{BRANCH}', check=False)
