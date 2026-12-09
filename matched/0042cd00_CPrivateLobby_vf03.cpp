@@ -1,4 +1,4 @@
-// STATUS: 31.1% branch chain layout / guard placement differs
+// STATUS: MATCH
 void Lock_Enter();
 void Lock_Leave();
 struct Guard { Guard() { Lock_Enter(); } ~Guard() { Lock_Leave(); } };
@@ -17,7 +17,8 @@ struct CPrivateLobby : Base { int f0, f4, f8, fc; char pad10[0x2c - 0x10]; int f
     int vf03(int id, int a, int* h); };
 // FUNCTION: 0042cd00
 int CPrivateLobby::vf03(int id, int a, int* h) {
-    if (id == f35114) {
+    int t = f35114;
+    if (id == t) {
         f4277d0();
         *h = 1;
         Shell_BeginSecondaryTransition(f2c, f30, true);
@@ -25,7 +26,7 @@ int CPrivateLobby::vf03(int id, int a, int* h) {
         Guard g;
         if (g_svcBusy == 7) {
             unsigned n = g_svc.f641520();
-            if (n > g_svc.Max()) {
+            if (n > ((Svc*)(void*)&g_svc)->Max()) {
                 Ui_Focus(0, 0xd);
                 *h = 1;
             } else if (g_svcBusy != 0 && g_svcMode == 1) {
@@ -47,6 +48,6 @@ int CPrivateLobby::vf03(int id, int a, int* h) {
         Net_Cancel();
     }
 tail:
-    if (*h) return 0;
-    return f42ae20(id, a, h);
+    if (*h == 0) return f42ae20(id, a, h);
+    return 0;
 }

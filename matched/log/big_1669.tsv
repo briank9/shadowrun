@@ -1,0 +1,3 @@
+0042cd00	100.0	300	4	/O2 /Gy /EHsc /arch:SSE2	field cached in local before first compare; vcall on global object via (Svc*)(void*)& cast
+00472460	100.0	600	5	/O2 /Gy /EHsc /arch:SSE2 /MD	g=new Record(WS(s),WS(s)) with non-usual op delete + ctor throw(); new CSLock; bool=1; WS free via inline Free()
+0066c9a0	77.7	2400	52	/O2 /Gy /EHsc /arch:SSE2	lazy conduit:packet log + PacketId{__int64} by-value inline helpers; stuck on log-ptr ebx/ebp swap and dead hi-store scheduling
