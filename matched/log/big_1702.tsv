@@ -1,0 +1,3 @@
+0087f300	93.8	208	26	default (+/O2 /Gy /EHsc, /Ox, LTCG 91.2)	copy of sister 0087f7d0; Make() vcall arg-load vs vptr scheduling only (bool/char/int64/float/void* types, wrappers, volatile tried)
+0094c7c0	100.0	150	1	default	copy of 0094be80 (stateofworldencode LogSlot) + template Stream::Ser overloads
+00b84a8e	100.0	20	1	/O1 /Oy- /Gy	already MATCH (xui batch), verified with check.py
