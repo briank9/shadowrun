@@ -17881,6 +17881,7 @@ matched/00acc9b0_Scene_EndUpdateRef.cpp	32e2d2d47e1b	00acc9b0	Scene_EndUpdateRef
 matched/00acca80_Scene_EndUpdateRefB.cpp	1f06ae7f0d3c	00acca80	Scene_EndUpdateRefB	100.0	203
 matched/00accf30_Phys_RemoveBroadPhaseEntryScoped.cpp	939558d20e2f	00accf30	Phys_RemoveBroadPhaseEntryScoped	100.0	150
 matched/00acd1e0_Tree_DispatchMatchType7.cpp	9c103c7e486a	00acd1e0	Tree_DispatchMatchType7	100.0	149
+matched/00acd2f0_Island_AddBodyOrCreate.cpp	bad5103ad8c0	00acd2f0	Island_AddBodyOrCreate	85.9	370
 matched/00acd470_Collect_MatchingEntries.cpp	5e922ef0b2b3	00acd470	Collect_MatchingEntries	100.0	226
 matched/00acd8f0_Havok_InsertBodyIntoSlotList.cpp	ee96cc13a4fd	00acd8f0	Havok_InsertBodyIntoSlotList	26.8	260
 matched/00ace730_Pool_SortAndReleaseEntries.cpp	ab878ea66ed1	00ace730	Pool_SortAndReleaseEntries	100.0	250
@@ -18016,6 +18017,7 @@ matched/00b07330_Geom_ClipSegmentWithPlanes.cpp	7c1ce11984f1	00b07330	Geom_ClipS
 matched/00b079e0_Sort_NetworkUshort3.cpp	c8674652cba1	00b079e0	Sort_NetworkUshort3	100.0	232
 matched/00b07ad0_Copy_TransformParams.cpp	49e73b2ac74b	00b07ad0	Copy_TransformParams	100.0	186
 matched/00b099a0_Havok_RayCast.cpp	f9f348fad5a2	00b099a0	Havok_RayCast	100.0	273
+matched/00b0d030_Table_FindAndMoveToFront.cpp	56813d43e01d	00b0d030	Table_FindAndMoveToFront	38.6	370
 matched/00b0d200_Physics_CopyContactIfClose.cpp	d0d26186b859	00b0d200	Physics_CopyContactIfClose	100.0	219
 matched/00b0e9e0_Pack_CompactIndexTable.cpp	47487b052c89	00b0e9e0	Pack_CompactIndexTable	60.7	305
 matched/00b113b0_FUN_00b113b0.cpp	63673a9b54f1	00b113b0	FUN_00b113b0	100.0	210

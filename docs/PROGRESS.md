@@ -1,6 +1,6 @@
 # Matching progress
 
-_Updated 2026-12-08 21:47 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-08 21:48 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
@@ -12,7 +12,7 @@ _Updated 2026-12-08 21:47 by `tools/match/progress.py`. Every number here is re-
 
 ![history](history.svg)
 
-Recent pace: **132 functions/hour** (at this pace the remaining 8,008 would take ~3 days).
+Recent pace: **131 functions/hour** (at this pace the remaining 8,008 would take ~3 days).
 
 ## By function size
 
@@ -66,7 +66,7 @@ Recent pace: **132 functions/hour** (at this pace the remaining 8,008 would take
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 5: big_1692, big_1695, big_1696, big_1697, big_1698 | 1,079 |
+| briank9 | 4: big_1695, big_1696, big_1697, big_1698 | 1,080 |
 | Bryman360 | 12: big_1630, big_1635, big_1636, big_1640, big_1641, big_1642, big_1643, big_1644, big_1645, big_1646, big_1647, big_1648 | 622 |
 
 ## Latest matches
