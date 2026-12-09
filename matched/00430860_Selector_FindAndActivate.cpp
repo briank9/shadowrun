@@ -1,4 +1,4 @@
-// STATUS: 71.3% this in ebx vs ebp; g_76b0 load placement
+// STATUS: 96.0% mode==1 block: original loads g_3168 (ecx) before pushing g_cfg->f2d0 (eax) and uses eax for out; ours ecx/edx
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -87,7 +87,7 @@ static __declspec(noinline) int Wrap_ObjResetPairInvoke(int h, int v0, int v1) {
 struct Lst { int f0; int f4; };
 extern Lst* g_316c;
 extern Lst* g_3170;
-struct Scr { char pad[0x4]; int f4; char pad8[0x5c - 8]; int f5c; int f60; void f427780(int v); void f427ca0(int h); };
+struct Scr { char pad[0x4]; int f4; char pad8[0x5c - 8]; int f5c; int f60; int f427780(int v); void f427ca0(int h); };
 extern Scr* g_3168;
 struct Mgr { char pad[0xb4]; char fb4; };
 extern Mgr* g_mgr;
@@ -114,7 +114,7 @@ int Selector::Selector_FindAndActivate(int v, int a, int* out) {
                     return 0;
                 }
                 int* ph = &g_3170->f4;
-                Wrap_ObjResetPairInvoke(*ph, 0, 0);
+                Wrap_ObjResetPairInvoke(*ph, 0, md);
                 Wrap_ZeroSetValueInvoke(*ph, 0);
                 Wrap_ObjResetSetInvoke(*ph, 0);
                 XuiB(Wrap_ReadStoredValueViaHandleB(g_3170->f4, 0));
