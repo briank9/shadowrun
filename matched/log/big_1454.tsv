@@ -1,0 +1,3 @@
+006ee8a0	100.0	900	12	/O2 /Gy /EHsc	Vec::Reserve(n,const int& keep) template; no SSE2 to avoid cmov; old count read before n*size
+0075cdf0	100.0	300	5	default	copy of 007523d0 lazy log channel; bool copied to local gives mov al/test al
+007696b0	66.9	1500	40	default (also tried /O2 /Gy /EHsc, no SSE2, /GS-, LTCG)	CacheIter + Resolve(mid) template from 0075af70; stuck on zero-in-ebx constant register (cmp r,ebx vs test r,r)
