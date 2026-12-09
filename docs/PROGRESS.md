@@ -4,15 +4,15 @@ _Updated 2026-12-08 20:49 by `tools/match/progress.py`. Every number here is re-
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 17,839 | 25,918 | `██████████████░░░░░░` 68.83% |
-| **Code bytes** | 1,739,079 | 5,695,086 | `██████░░░░░░░░░░░░░░` 30.54% |
+| **Functions** | 17,840 | 25,918 | `██████████████░░░░░░` 68.83% |
+| **Code bytes** | 1,739,439 | 5,695,086 | `██████░░░░░░░░░░░░░░` 30.54% |
 | Close (90-99.9%) | 251 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **135 functions/hour** (at this pace the remaining 8,079 would take ~2 days).
+Recent pace: **135 functions/hour** (at this pace the remaining 8,078 would take ~2 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **135 functions/hour** (at this pace the remaining 8,079 would take
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,875 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,207 | 5,339 | `██████░░░░░░░░░` 41.3% |
-| 128-511 | 5,218 | 6,924 | `███████████░░░░` 75.4% |
+| 128-511 | 5,219 | 6,924 | `███████████░░░░` 75.4% |
 | 512-2047 | 116 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -66,13 +66,14 @@ Recent pace: **135 functions/hour** (at this pace the remaining 8,079 would take
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 5: big_1659, big_1660, big_1661, big_1662, big_1667 | 1,049 |
+| briank9 | 4: big_1659, big_1660, big_1662, big_1667 | 1,050 |
 | Bryman360 | 12: big_1630, big_1635, big_1636, big_1640, big_1641, big_1642, big_1643, big_1644, big_1645, big_1646, big_1647, big_1648 | 622 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [00736d20](../matched/00736d20_Node_ApplyTransformAndUpdate.cpp) | `Node_ApplyTransformAndUpdate` | 360 |
 | [00bb1da4](../matched/00bb1da4_Font_ParseGlyfTable.cpp) | `Font_ParseGlyfTable` | 360 |
 | [00b17b70](../matched/00b17b70_Pool_PopRecord128.cpp) | `Pool_PopRecord128` | 360 |
 | [005acf60](../matched/005acf60_Condition_EvaluateCompare.cpp) | `Condition_EvaluateCompare` | 360 |
@@ -87,4 +88,3 @@ Recent pace: **135 functions/hour** (at this pace the remaining 8,079 would take
 | [00ba33da](../matched/00ba33da_Path_AppendPointTrack.cpp) | `Path_AppendPointTrack` | 361 |
 | [00684600](../matched/00684600_Session_CreateMirrored.cpp) | `Session_CreateMirrored` | 362 |
 | [0057efc0](../matched/0057efc0_Elemental_RasterizerElemental_ctor_dtor.cpp) | `Elemental::RasterizerElemental::ctor_dtor` | 361 |
-| [008b4490](../matched/008b4490_sr_srMissionExtraction_vf01.cpp) | `sr::srMissionExtraction::vf01` | 360 |

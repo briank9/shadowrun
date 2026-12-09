@@ -10636,7 +10636,7 @@ matched/007362c0_Class_SetDirtyAndNotify.cpp	06c3760d796e	007362c0	Class_SetDirt
 matched/00736320_Sound_CancelBankCallbacks.cpp	939435e00ee9	00736320	Sound_CancelBankCallbacks	86.1	194
 matched/007363f0_UI_OnSelectionChanged.cpp	ead839fc84f8	007363f0	UI_OnSelectionChanged	100.0	315
 matched/00736c30_Net_InitSessionEntry.cpp	d6d918e3f339	00736c30	Net_InitSessionEntry	100.0	136
-matched/00736d20_Node_ApplyTransformAndUpdate.cpp	9821e68baf95	00736d20	Node_ApplyTransformAndUpdate	65.4	360
+matched/00736d20_Node_ApplyTransformAndUpdate.cpp	b6d48dd3c15c	00736d20	Node_ApplyTransformAndUpdate	100.0	360
 matched/00736e90_Node_SetValueMarkDirty.cpp	dffec041e591	00736e90	Node_SetValueMarkDirty	38.5	39
 matched/00736ec0_Obj_SetFieldIfChanged.cpp	810d471af6da	00736ec0	Obj_SetFieldIfChanged	38.5	39
 matched/00736ef0_Slot_SetFieldDirty.cpp	1d457fafa5ea	00736ef0	Slot_SetFieldDirty	38.5	39
@@ -15263,7 +15263,7 @@ matched/008c8040_sr_ObjectAnimStateEngine_vf21.cpp	0a368a3463d8	008c8040	sr::Obj
 matched/008c80c0_std_bad_alloc_ctor_dtor.cpp	058424d9c7a2	008c80c0	std::bad_alloc::ctor_dtor	100.0	253
 matched/008c81c0_Global_ReleaseAndClearM.cpp	93089668b445	008c81c0	Global_ReleaseAndClearM	100.0	29
 matched/008c82f0_sr_PersonDescription_Save.cpp	a74139dcbb5b	008c82f0	sr::PersonDescription::Save	100.0	151
-matched/008c83a0_Vec8_ReserveGrow.cpp	e895108563cc	008c83a0	Vec8_ReserveGrow	97.8	360
+matched/008c83a0_Vec8_ReserveGrow.cpp	9bbb7abcce0d	008c83a0	Vec8_ReserveGrow	97.8	360
 matched/008c8510_Class_FreeTwoMembers.cpp	85f1bb5ae9ae	008c8510	Class_FreeTwoMembers	100.0	45
 matched/008c8540_sr_PersonDescription_Load.cpp	d721a2e069f2	008c8540	sr::PersonDescription::Load	100.0	182
 matched/008c86c0_sr_PersonDescription_ctor_dtor.cpp	c29a07c39a0d	008c86c0	sr::PersonDescription::ctor_dtor	100.0	145
