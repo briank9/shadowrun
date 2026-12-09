@@ -1,0 +1,3 @@
+007dd420	100.0	39	1	default	chained Stream::Read + xor-decode locals in dead arg slots (EquipmentModel vf01 template)
+00947940	100.0	242	27	default	Change vf03 decode + lazy log; s_p must be an extern global (function-static s_p gave eax->edi copy, 60%)
+0043e1d0	98.9	341	53	default	thiscall; zero in ebx needs duplicated handle cleanup in case 2; member Name() accessor gives lea; forceinline Notify(int, WString by value); ~WString throw() drops -1 store; left: case-2 eax/ecx swap
