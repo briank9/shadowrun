@@ -1,0 +1,3 @@
+009486c0	100.0	94	4	-	vf04 template 00949a40 + LogObj::On form (0050c930)
+008839e0	100.0	60	3	-	Aabb memberwise copy ctor + single out-param Mat44 local
+008bd450	100.0	77	4	-	real size 351 (TSV 340); ctor + forceinline Array::Resize(3) (00541b30), Mem_FreeOrRelease/op= throw() so nd reuses the EH this slot

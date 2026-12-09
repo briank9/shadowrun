@@ -1,0 +1,3 @@
+0093c0b0	88.0	360	25	-	lock guard + dynamic_cast loop; else-branch slot load reg (ecx vs eax->ecx) unresolved
+00ba8d95	76.8	305	17	/O1 /Oy- /Gy	Wwise-style; hr/node slot swap + success-block placement unresolved
+004f8710	100.0	84	2	-	ScopedLock + align(8) IdIter + Ref/Slot_Assign; done[i] indexed twice (not via char* p) fixes store order

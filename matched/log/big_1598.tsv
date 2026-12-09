@@ -1,0 +1,3 @@
+00631e90	100.0	138	5	-	member layout + macro stores; name zero in Addr body after flag
+00634180	100.0	46	4	-	lazy GameSession log template; inline IsPending() accessor gives mov al/test al
+007cd1d0	100.0	91	4	-	lazy app-state log + NetLock guard; LogCfg::On(lvl) helper fixes cmp order and vcall regs

@@ -1,0 +1,3 @@
+00b7f4bf	34.8	444	32	/O1 /Gy	lock address cached in esi in original (rematerialized after loop); hr/r/n register choice differs; goto/tail-merge/lock-guard variants tried
+00b89ea0	100.0	234	15	/O1 /Gy	x87 D3DX math; accumulate with inline D3DXVECTOR2::operator+= fixed the temp stack slots
+00b99f33	21.0	274	21	/O1 /Gy	structure matches; unsigned count makes cl keep 0 in ebx (ushort count avoids it but tests 16-bit); hr/e esi/edi swap; E_INVALIDARG block placement
