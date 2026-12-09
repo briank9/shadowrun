@@ -1,0 +1,3 @@
+00648e40	93.2	193	11	-	lazy log + DyconetRequestBootMessage send; this-spill scheduled late
+0066a0a0	20.0	295	19	-	only diff: cutoff spill/reload at loop entry (ours recomputes); rest in sync
+0068d0c0	100.0	77	4	-	two function-local LogSlot statics (guard bits 1/2), template 00692330

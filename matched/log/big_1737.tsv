@@ -1,0 +1,3 @@
+007e2dd0	100.0	78	4	-	Pair members + F6 float zero struct; volatile body-stored floats/bool fix order
+0084aaa0	100.0	88	3	/O2 /Gy /EHsc /arch:SSE2 /MD	dtor: real VS2005 vectors (GameAlloc), cached end() loops, inline Free helper, delete[]-style array member dtor
+00adee90	95.4	243	10	/O2 /Gy /EHsc	real size 393 (TSV 386); Havok removeConstraint: memmove count operand order + zero reg (ecx vs edi) differ
