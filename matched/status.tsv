@@ -642,6 +642,7 @@ matched/0041faa0_Notification_SetXurPath.cpp	fea358e90fbd	0041faa0	Notification_
 matched/0041fb30_CXuiModule_ctor_dtor.cpp	2ec54670055f	0041fb30	CXuiModule::ctor_dtor	100.0	268
 matched/0041fc40_CXUISceneManager_vf0C.cpp	11161109f72b	0041fc40	CXUISceneManager::vf0C	100.0	3
 matched/0041fc50_CXUISceneManager_ctor_dtor.cpp	103f3a571235	0041fc50	CXUISceneManager::ctor_dtor	100.0	213
+matched/0041fd30_std_bad_alloc_ctor_dtor.cpp	d1f3b1148c83	0041fd30	std::bad_alloc::ctor_dtor	100.0	364
 matched/0041fea0_Xui_LoadScenePathAndDispatch.cpp	d44e1115bda1	0041fea0	Xui_LoadScenePathAndDispatch	100.0	136
 matched/0041ff30_Wrap_RegisterCallback0041f110.cpp	98a75c219613	0041ff30	Wrap_RegisterCallback0041f110	100.0	12
 matched/0041ff60_Buffer_ResetAndFree.cpp	5b7ee9086ca0	0041ff60	Buffer_ResetAndFree	100.0	52
@@ -3173,6 +3174,7 @@ matched/004b4850_Anim_BlenderNodeBase_vf00.cpp	3869b2d6a4c6	004b4850	Anim::Blend
 matched/004b48e0_Anim_BlenderNodeBase_vf02.cpp	f39814c0a4ef	004b48e0	Anim::BlenderNodeBase::vf02	100.0	44
 matched/004b4910_std_bad_alloc_ctor_dtor.cpp	10d2501868c0	004b4910	std::bad_alloc::ctor_dtor	100.0	249
 matched/004b4a40_Curve_EvalCubicBlend.cpp	4c69ffd2ec72	004b4a40	Curve_EvalCubicBlend	100.0	196
+matched/004b4b10_Table_InitFloatDefaults.cpp	7cca0d6d9a02	004b4b10	Table_InitFloatDefaults	100.0	364
 matched/004b4c80_Stub_Empty_004b4c80.cpp	83a3d8b157f1	004b4c80	Stub_Empty_004b4c80	100.0	1
 matched/004b4c90_Init_BoundsDefault.cpp	c17c2501dcaa	004b4c90	Init_BoundsDefault	100.0	45
 matched/004b52b0_Queue_DrainRingBuffer.cpp	c5ca3962f61a	004b52b0	Queue_DrainRingBuffer	100.0	208
@@ -5980,6 +5982,7 @@ matched/0058dde0_Record12_CopyForward.cpp	99776af3d9df	0058dde0	Record12_CopyFor
 matched/0058de80_Mem_CopyBackwardDwords_0058de80.cpp	c53133b958d7	0058de80	Mem_CopyBackwardDwords_0058de80	100.0	34
 matched/0058deb0_Copy_Dword3Range.cpp	3b9e6f77fa6f	0058deb0	Copy_Dword3Range	100.0	42
 matched/0058dee0_Array_MoveBackward.cpp	836e919ce263	0058dee0	?	0.0	0
+matched/0058e2a0_Connect_ParamErrorBase_ctor_dtor.cpp	5c388ef1819c	0058e2a0	Connect::ParamErrorBase::ctor_dtor	100.0	364
 matched/0058e410_gaia_gaiaMission_vf0F.cpp	e640efe9cd9a	0058e410	gaia::gaiaMission::vf0F	27.4	313
 matched/0058e550_gaia_gaiaMission_vf18.cpp	be5f0cb2e178	0058e550	gaia::gaiaMission::vf18	100.0	170
 matched/0058e600_gaia_gaiaMission_vf19.cpp	023193888b53	0058e600	gaia::gaiaMission::vf19	100.0	170
