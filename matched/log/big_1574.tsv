@@ -1,0 +1,3 @@
+006e4790	100.0	60	2	-	chained Stream::Read returning Stream*, PixelStorm template 006c7ab0
+007b28e0	100.0	70	3	-	copy of sister 007b27d0 + mid-order handle Resolve of this+0x1c
+007f6570	94.9	900	36	-	align(8) volatile HandleEntry fixes slots; __restrict store ptr + separate vcall ptr needed for load hoisting; vtable-slot load scheduled one store early

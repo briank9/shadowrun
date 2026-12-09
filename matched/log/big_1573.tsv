@@ -1,0 +1,3 @@
+00491eb0	42.4	55	2	-	LTCG shape: original keeps path.s in ebx across w_GetFileAttributesExA (callee known not to write it); logic/EH/frame otherwise same
+0053109a	0.0	180	8	-	mid-function fragment: real function is 00531090, real size 345 (TSV 10 for 00531090, 332 here); draft in matched/scratch/big_1573_r.cpp, only the two 64-byte zero blocks (pxor+8 movq) unsolved
+006b6fd0	100.0	60	3	-	Color sample: D3DCOLOR_ARGB of 4 channel vcalls *255.0, else texel bytes via int offset

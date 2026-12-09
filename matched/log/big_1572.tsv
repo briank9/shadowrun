@@ -1,0 +1,3 @@
+00b84943	100.0	0	0	-	already MATCH in repo
+0094e960	93.7	280	26	-	ebx/edi swap (this vs log ptr/const 2); template 0094d090, stuck
+00b26730	23.9	235	20	-	Havok 3AxisSweep bitfield query; logic identical, reg alloc differs (id kept in ebp vs node ptr), tried /O1 /Os /O2 /Gy
