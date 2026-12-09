@@ -1,0 +1,3 @@
+00836a70	94.7	206	11	-	last null test mov ecx,[eax];test vs cmp [eax],0 (tried volatile, helpers, int64, bitfield)
+00b3b000	74.7	426	32	/O2 /Gy	x87 Havok-style; compares match (zero var in inline blocks compare folding); mul4 operand order stuck
+00bc9930	100.0	50	4	-	ring-buffer push as inline member fixed store order

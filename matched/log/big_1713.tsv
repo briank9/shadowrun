@@ -1,0 +1,3 @@
+0084b330	95.8	225	9	-	sr::srSquad::vf7F copy of 005a7cc0; vptr load of 2nd Now() vcall scheduled late (edx/ecx swap)
+008c9b10	90.7	111	3	-	only the g_mgr+0x130 lock-release lea vs add differs (known LTCG shape)
+00a62400	89.4	267	19	/O2 /Gy	hkpMeshShape::getChildShape; only esi/edi swap (this vs key/part) remains

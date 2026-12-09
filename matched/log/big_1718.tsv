@@ -1,0 +1,3 @@
+007cd9f0	97.1	234	18	-	this in edi vs ebp (register choice only); log channel + NetLock template
+00852680	100.0	61	4	-	stdcall, vector local with free-dtor; early return true first for epilogue layout
+008806f0	100.0	87	3	-	handle Resolve mid order x3; 3rd entry with non-volatile obj (volatile store only) so the result is reloaded from the slot

@@ -1,0 +1,3 @@
+00947b20	100.0	47	1	-	copy of sister 009477c0 (+slave field)
+0094e1d0	100.0	60	3	-	sister 009477c0 + inline mode==2 Ser helpers, bool fields
+00abcb20	100.0	37	1	/O2 /Gy	x87 Havok: align(16) Vec4 with memberwise operator=, 3 Jac3 builds
