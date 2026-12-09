@@ -9690,6 +9690,7 @@ matched/006bb290_Table_GetValueByWordKey3.cpp	dab7c0247d97	006bb290	Table_GetVal
 matched/006bb2e0_Handle_LookupObject2.cpp	c5106ce9585c	006bb2e0	Handle_LookupObject2	100.0	69
 matched/006bb330_Class_GetValueIfBelowLimit.cpp	cf4544cb55e5	006bb330	Class_GetValueIfBelowLimit	100.0	34
 matched/006bb360_PixelStorm_Feedback_ctor_dtor.cpp	582e11ef3dbd	006bb360	PixelStorm::Feedback::ctor_dtor	100.0	354
+matched/006bb4d0_PixelStorm_Feedback_vf02.cpp	702cbbf7eee8	006bb4d0	PixelStorm::Feedback::vf02	100.0	369
 matched/006bb680_PixelStorm_Feedback_ctor_dtor.cpp	910de5135538	006bb680	PixelStorm::Feedback::ctor_dtor	100.0	243
 matched/006bb780_Event_QueueHandleArgs.cpp	aec9d3b02b6b	006bb780	Event_QueueHandleArgs	100.0	121
 matched/006bb800_Handle_QueueEventOnObject.cpp	f15e97b7173f	006bb800	Handle_QueueEventOnObject	100.0	121
@@ -11661,6 +11662,7 @@ matched/007a0570_sr__srSector__vf20.cpp	da97fe742477	007a0570	sr::srSector::vf20
 matched/007a05e0_sr__srSector__vf38.cpp	6dd30a6ba09a	007a05e0	sr::srSector::vf38	100.0	89
 matched/007a0640_sr__srSector__vf39.cpp	b37fb2b4f06d	007a0640	sr::srSector::vf39	100.0	89
 matched/007a08d0_sr__srSector__vf13.cpp	afab711988e6	007a08d0	sr::srSector::vf13	85.2	128
+matched/007a0950_Interact_TryApplyByFlags.cpp	1806c5158563	007a0950	Interact_TryApplyByFlags	65.3	369
 matched/007a1040_Connect_ParamErrorBase_ctor_dtor.cpp	010a318e7cbf	007a1040	Connect::ParamErrorBase::ctor_dtor	87.5	344
 matched/007a11a0_Connect_CheckThreeParams.cpp	f38bebd2f106	007a11a0	Connect_CheckThreeParams	100.0	59
 matched/007a1380_ParamErr_InitAndCheck.cpp	f49a419abb02	007a1380	ParamErr_InitAndCheck	100.0	54
@@ -11875,6 +11877,7 @@ matched/007b1770_Class_ResetAndDetach.cpp	ccb5ff8302d5	007b1770	Class_ResetAndDe
 matched/007b17c0_Obj_FreeTwoOwnedPtrs.cpp	180e64e6f7a7	007b17c0	Obj_FreeTwoOwnedPtrs	100.0	45
 matched/007b27d0_sr_Biped_vf25.cpp	a50144e8db5f	007b27d0	sr::Biped::vf25	100.0	268
 matched/007b28e0_sr_Biped_vf4F.cpp	6a33c5ec4440	007b28e0	sr::Biped::vf4F	100.0	332
+matched/007b3380_Camera_ApplyOffsetFromAnchor.cpp	6db079920216	007b3380	Camera_ApplyOffsetFromAnchor	100.0	369
 matched/007b3a70_sr_Biped_vf13.cpp	e5418c0019a7	007b3a70	sr::Biped::vf13	100.0	38
 matched/007b3b00_Dtor_EhVectorMembers8.cpp	fd2c6cb50d0b	007b3b00	Dtor_EhVectorMembers8	100.0	42
 matched/007b3bd0_std_bad_alloc_ctor_dtor.cpp	31cfe7e0bf83	007b3bd0	std::bad_alloc::ctor_dtor	100.0	75

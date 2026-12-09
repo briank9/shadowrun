@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-08 21:29 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-08 21:30 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 17,891 | 25,918 | `██████████████░░░░░░` 69.03% |
-| **Code bytes** | 1,758,008 | 5,695,086 | `██████░░░░░░░░░░░░░░` 30.87% |
+| **Functions** | 17,893 | 25,918 | `██████████████░░░░░░` 69.04% |
+| **Code bytes** | 1,758,746 | 5,695,086 | `██████░░░░░░░░░░░░░░` 30.88% |
 | Close (90-99.9%) | 255 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **133 functions/hour** (at this pace the remaining 8,027 would take ~3 days).
+Recent pace: **133 functions/hour** (at this pace the remaining 8,025 would take ~3 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **133 functions/hour** (at this pace the remaining 8,027 would take
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,876 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,208 | 5,339 | `██████░░░░░░░░░` 41.4% |
-| 128-511 | 5,267 | 6,924 | `███████████░░░░` 76.1% |
+| 128-511 | 5,269 | 6,924 | `███████████░░░░` 76.1% |
 | 512-2047 | 117 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -66,13 +66,14 @@ Recent pace: **133 functions/hour** (at this pace the remaining 8,027 would take
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 3: big_1685, big_1686, big_1688 | 1,071 |
+| briank9 | 2: big_1685, big_1688 | 1,072 |
 | Bryman360 | 12: big_1630, big_1635, big_1636, big_1640, big_1641, big_1642, big_1643, big_1644, big_1645, big_1646, big_1647, big_1648 | 622 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [007b3380](../matched/007b3380_Camera_ApplyOffsetFromAnchor.cpp) | `Camera_ApplyOffsetFromAnchor` | 369 |
 | [00be1800](../matched/00be1800_Constraint_NormalizeAndCompute.cpp) | `Constraint_NormalizeAndCompute` | 366 |
 | [007a2250](../matched/007a2250_sr_srSector_vf34.cpp) | `sr::srSector::vf34` | 367 |
 | [006db710](../matched/006db710_PixelStorm_Trail_vf10.cpp) | `PixelStorm::Trail::vf10` | 367 |
@@ -87,4 +88,3 @@ Recent pace: **133 functions/hour** (at this pace the remaining 8,027 would take
 | [0079d5c0](../matched/0079d5c0_sr_HUDElement_vf02.cpp) | `sr::HUDElement::vf02` | 368 |
 | [007116a0](../matched/007116a0_sr_srApplication_ctor_dtor.cpp) | `sr::srApplication::ctor_dtor` | 894 |
 | [0081e730](../matched/0081e730_sr_State_Fire_vf02.cpp) | `sr::State_Fire::vf02` | 369 |
-| [005210f0](../matched/005210f0_Serialize_WriteRecordFormatted.cpp) | `Serialize_WriteRecordFormatted` | 368 |
