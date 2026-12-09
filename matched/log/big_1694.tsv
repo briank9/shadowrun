@@ -1,0 +1,3 @@
+006eb080	100.0	103	7	default	Perlin-style 1D noise; cosf interp; sum declared before x for slot order, wsum+=amp first in do-while
+0070fed0	100.0	13	2	/O2 /Gy /EHsc /arch:SSE2 /MD	file CRC16: WS temp to w_CreateFileW(const WS&), inline alloc+throw bad_alloc; size copied to local before alloc
+00720580	100.0	7	1	default	NetMessage(0x27) template from 0071e910 + inline SerBool x2 + WriteNamed(L"magic")
