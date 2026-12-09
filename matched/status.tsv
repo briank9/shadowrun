@@ -9992,6 +9992,7 @@ matched/006e6cf0_std_bad_alloc_ctor_dtor.cpp	3e65d0cbdcd9	006e6cf0	std::bad_allo
 matched/006e6e40_PixelStorm_Image_vf01.cpp	02298c7db452	006e6e40	PixelStorm::Image::vf01	100.0	310
 matched/006e6f80_PixelStorm_Image_vf02.cpp	3f229a63fd06	006e6f80	PixelStorm::Image::vf02	100.0	195
 matched/006e7050_Singleton_Release_F.cpp	15b363a8d1e1	006e7050	Singleton_Release_F	100.0	29
+matched/006e7170_PixelStorm_Flocking_vf01.cpp	d44866c0a045	006e7170	PixelStorm::Flocking::vf01	100.0	368
 matched/006e72e0_PixelStorm_Flocking_vf02.cpp	820b0a311de7	006e72e0	PixelStorm::Flocking::vf02	100.0	229
 matched/006e73e0_Class_FreeMember0x0C.cpp	2a08ee8c2cb5	006e73e0	Class_FreeMember0x0C	100.0	20
 matched/006e7460_PixelStorm_Flocking_ctor_dtor.cpp	dba622713a7a	006e7460	PixelStorm::Flocking::ctor_dtor	100.0	299
@@ -11592,6 +11593,7 @@ matched/0079d2e0_std_length_error_ctor_dtor.cpp	c2d154eb8ad4	0079d2e0	std::lengt
 matched/0079d3e0_std_Allocate_Elem14.cpp	e0a001a46132	0079d3e0	std::bad_alloc::ctor_dtor	100.0	139
 matched/0079d4e0_Copy_BackwardStride20.cpp	dd8b25bf1551	0079d4e0	Copy_BackwardStride20	63.8	58
 matched/0079d520_Array_CopyRecords0x14.cpp	a294c5624a2c	0079d520	Array_CopyRecords0x14	100.0	57
+matched/0079d5c0_sr_HUDElement_vf02.cpp	1161221fdfc6	0079d5c0	sr::HUDElement::vf02	100.0	368
 matched/0079df20_Struct_CopyRange20.cpp	3859de400442	0079df20	Struct_CopyRange20	63.2	57
 matched/0079df70_Struct_AssignRange20.cpp	89cb1b6274d0	0079df70	Struct_AssignRange20	100.0	55
 matched/0079dfd0_Copy_Records20Bytes.cpp	1a16fcf77b01	0079dfd0	Copy_Records20Bytes	100.0	57
@@ -11691,6 +11693,7 @@ matched/007a6000_Handle_Encode40.cpp	0d1980688080	007a6000	Handle_Encode40	100.0
 matched/007a6020_sr_srLightManager_vf09.cpp	83ca71a3d201	007a6020	sr::srLightManager::vf09	100.0	136
 matched/007a60b0_sr_srLightManager_vf06.cpp	cd406406c97e	007a60b0	sr::srLightManager::vf06	100.0	31
 matched/007a61f0_Tree_IteratorDecrement.cpp	0aec09d24554	007a61f0	Tree_IteratorDecrement	100.0	83
+matched/007a62d0_Obj_ResetDefaultState.cpp	bfa68cc53344	007a62d0	Obj_ResetDefaultState	100.0	368
 matched/007a6640_Obj_InitTrackingState.cpp	d8b93a11298c	007a6640	Obj_InitTrackingState	76.9	52
 matched/007a6680_Class_GetIndexedItem.cpp	6834f975cf49	007a6680	Class_GetIndexedItem	100.0	40
 matched/007a66b0_Flags_TestBit9AtIndex.cpp	3e648a35d19b	007a66b0	Flags_TestBit9AtIndex	100.0	42

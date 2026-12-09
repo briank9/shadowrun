@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-08 21:23 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-08 21:24 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 17,873 | 25,918 | `██████████████░░░░░░` 68.96% |
-| **Code bytes** | 1,751,390 | 5,695,086 | `██████░░░░░░░░░░░░░░` 30.75% |
+| **Functions** | 17,876 | 25,918 | `██████████████░░░░░░` 68.97% |
+| **Code bytes** | 1,752,494 | 5,695,086 | `██████░░░░░░░░░░░░░░` 30.77% |
 | Close (90-99.9%) | 254 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **133 functions/hour** (at this pace the remaining 8,045 would take ~3 days).
+Recent pace: **133 functions/hour** (at this pace the remaining 8,042 would take ~3 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **133 functions/hour** (at this pace the remaining 8,045 would take
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,876 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,208 | 5,339 | `██████░░░░░░░░░` 41.4% |
-| 128-511 | 5,249 | 6,924 | `███████████░░░░` 75.8% |
+| 128-511 | 5,252 | 6,924 | `███████████░░░░` 75.9% |
 | 512-2047 | 117 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -36,7 +36,7 @@ Recent pace: **133 functions/hour** (at this pace the remaining 8,045 would take
 
 | area | done | total | |
 |---|---:|---:|---|
-| `Obj` | 1,101 | 1,596 | `██████████░░░░░` 69.0% |
+| `Obj` | 1,102 | 1,596 | `██████████░░░░░` 69.0% |
 | `std::bad_alloc` | 1,112 | 1,381 | `████████████░░░` 80.5% |
 | `Wrap` | 873 | 983 | `█████████████░░` 88.8% |
 | `unnamed (FUN_...)` | 534 | 954 | `████████░░░░░░░` 56.0% |
@@ -66,15 +66,18 @@ Recent pace: **133 functions/hour** (at this pace the remaining 8,045 would take
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 10: big_1679, big_1680, big_1681, big_1682, big_1683, big_1684, big_1685, big_1686, big_1687, big_1688 | 1,064 |
+| briank9 | 9: big_1679, big_1680, big_1681, big_1682, big_1684, big_1685, big_1686, big_1687, big_1688 | 1,065 |
 | Bryman360 | 12: big_1630, big_1635, big_1636, big_1640, big_1641, big_1642, big_1643, big_1644, big_1645, big_1646, big_1647, big_1648 | 622 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [007a62d0](../matched/007a62d0_Obj_ResetDefaultState.cpp) | `Obj_ResetDefaultState` | 368 |
 | [0066a630](../matched/0066a630_Net_AckFragmentsIfIdle.cpp) | `Net_AckFragmentsIfIdle` | 30 |
+| [0079d5c0](../matched/0079d5c0_sr_HUDElement_vf02.cpp) | `sr::HUDElement::vf02` | 368 |
 | [007116a0](../matched/007116a0_sr_srApplication_ctor_dtor.cpp) | `sr::srApplication::ctor_dtor` | 894 |
+| [006e7170](../matched/006e7170_PixelStorm_Flocking_vf01.cpp) | `PixelStorm::Flocking::vf01` | 368 |
 | [00710190](../matched/00710190_LocalUsers_SetField0xCC4.cpp) | `LocalUsers_SetField0xCC4` | 107 |
 | [0087fbb0](../matched/0087fbb0_sr_Resurrection_vf36.cpp) | `sr::Resurrection::vf36` | 364 |
 | [00425f10](../matched/00425f10_CPublicMatch_Preferences_ctor_dtor.cpp) | `CPublicMatch_Preferences::ctor_dtor` | 366 |
@@ -85,6 +88,3 @@ Recent pace: **133 functions/hour** (at this pace the remaining 8,045 would take
 | [007ae4d0](../matched/007ae4d0_Order_TickAndSpawnEvent.cpp) | `Order_TickAndSpawnEvent` | 365 |
 | [00402210](../matched/00402210_Startup_LoadExeDirAndRun.cpp) | `Startup_LoadExeDirAndRun` | 366 |
 | [0058e2a0](../matched/0058e2a0_Connect_ParamErrorBase_ctor_dtor.cpp) | `Connect::ParamErrorBase::ctor_dtor` | 364 |
-| [00662330](../matched/00662330_Bandwidth_AddOutboundReport.cpp) | `Bandwidth_AddOutboundReport` | 364 |
-| [007aae90](../matched/007aae90_Event_CreateOrderForm.cpp) | `Event_CreateOrderForm` | 366 |
-| [007dce10](../matched/007dce10_Stream_SerializeRecords24.cpp) | `Stream_SerializeRecords24` | 364 |
