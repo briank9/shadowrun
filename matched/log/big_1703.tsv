@@ -1,0 +1,3 @@
+00514e10	100.0	95	12	default	Quat_Multiply by local Quat::FromMatrix; returns out (eax), forceinline Mul
+00433760	99.5	166	36	default	f70 test: orig cmp byte,0 w/ zero in edi; !f70 puts 0 in ebx (cmp bl); f70!=true gives cmp 1 (only diff)
+005dbb80	100.0	127	21	default	first cell check via __forceinline CheckAt(Area* a, int tile, int dir) (arg order fixes regs/scheduling); IsOpen forceinline
