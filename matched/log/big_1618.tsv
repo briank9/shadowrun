@@ -1,0 +1,3 @@
+00820b80	97.1	420	7	-	State_* ctor const-load rotation after member ctor call (xmm1/xmm0 alternation), rest exact
+00837650	100.0	300	2	-	sr::State_MoveToUncover ctor (mislabelled bad_alloc); state 0 = base, new Obj560 state 1
+0084cb30	100.0	480	6	-	CacheIter walk + MaxVec compare; v param declared const Vec3* volatile to get ok in bl and v reloaded

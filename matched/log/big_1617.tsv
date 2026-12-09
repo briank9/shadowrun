@@ -1,0 +1,3 @@
+00564910	100.0	900	15	/O2 /Gy /EHsc /arch:SSE2 /MD	real size 349 (TSV 346); real STL set dtor; ForEach{m,it,end} split ctor+Begin, end local via same base ptr
+00692330	100.0	240	1	-	lazy LogSlot template (0068b280) + GamerTag by value + inline wcscmp loop (00690bd0)
+00786d00	100.0	420	5	-	lazy LogSlot + LockGuard; Enabled needs volatile f6c with `level >= o->f6c` (mov eax,[o+6c]; cmp [esi+4],eax; jl)
