@@ -1,0 +1,3 @@
+005ea660	100.0	73	9	default	real size 381 (TSV 370); inline World::G() accessor for 2nd grid load fixed eax/ecx reg choice; copy of 005eb1c0
+0060dc70	100.0	107	6	default	real size 375; game Array<E>::Resize, E: base{vptr(v0,dtor),float} + In{M align16, int} + int (In gives the [&src.m+0x50] CSE)
+00798140	100.0	63	4	default	handle Resolve mid order + return ((HandleEntry&)e).obj (obj reloaded from stack slot); two branches written out in full, compiler merges tail
