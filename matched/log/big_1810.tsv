@@ -1,0 +1,3 @@
+004f31b0	100.0	49	2	-	novtable Entity-derived dtor, mid-order Resolve x2, counted CS lock guard
+006c0320	100.0	109	4	-	ctor; static Zero/Identity, memberwise Pair operator=, Sub::Init() for a8-b4 store order
+0075c3a0	100.0	171	11	-	j=0 at outer-loop top, named vcall arg, field f19c read at each use (not a local) puts the result in eax
