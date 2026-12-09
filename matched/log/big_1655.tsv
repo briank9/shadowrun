@@ -1,0 +1,3 @@
+00414420	100.0	67	6	default	thiscall state machine; Slot by-value via inline MkSlot gives mov eax,4;push eax; addr-taken idx copied from temp after range test
+00558710	100.0	54	11	default	game Vec<E12> template; Reserve keep const int&, forceinline SetCount, inline Max(a,b); real size 362 (TSV 359)
+0055c7c0	100.0	90	11	default	lookup via inline Find(id) returning r; key as named unsigned k=(unsigned short)(id+base); handle Resolve pre-order; real size 367 (TSV 359)
