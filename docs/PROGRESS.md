@@ -4,15 +4,15 @@ _Updated 2026-12-08 20:50 by `tools/match/progress.py`. Every number here is re-
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 17,842 | 25,918 | `██████████████░░░░░░` 68.84% |
-| **Code bytes** | 1,740,161 | 5,695,086 | `██████░░░░░░░░░░░░░░` 30.56% |
+| **Functions** | 17,843 | 25,918 | `██████████████░░░░░░` 68.84% |
+| **Code bytes** | 1,740,521 | 5,695,086 | `██████░░░░░░░░░░░░░░` 30.56% |
 | Close (90-99.9%) | 251 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **135 functions/hour** (at this pace the remaining 8,076 would take ~2 days).
+Recent pace: **135 functions/hour** (at this pace the remaining 8,075 would take ~2 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **135 functions/hour** (at this pace the remaining 8,076 would take
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,875 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,207 | 5,339 | `██████░░░░░░░░░` 41.3% |
-| 128-511 | 5,221 | 6,924 | `███████████░░░░` 75.4% |
+| 128-511 | 5,222 | 6,924 | `███████████░░░░` 75.4% |
 | 512-2047 | 116 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -39,7 +39,7 @@ Recent pace: **135 functions/hour** (at this pace the remaining 8,076 would take
 | `Obj` | 1,101 | 1,596 | `██████████░░░░░` 69.0% |
 | `std::bad_alloc` | 1,109 | 1,381 | `████████████░░░` 80.3% |
 | `Wrap` | 873 | 983 | `█████████████░░` 88.8% |
-| `unnamed (FUN_...)` | 533 | 954 | `████████░░░░░░░` 55.9% |
+| `unnamed (FUN_...)` | 534 | 954 | `████████░░░░░░░` 56.0% |
 | `Class` | 446 | 646 | `██████████░░░░░` 69.0% |
 | `Vec` | 457 | 590 | `████████████░░░` 77.5% |
 | `List` | 403 | 506 | `████████████░░░` 79.6% |
@@ -66,13 +66,14 @@ Recent pace: **135 functions/hour** (at this pace the remaining 8,076 would take
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 3: big_1659, big_1660, big_1662 | 1,051 |
+| briank9 | 2: big_1659, big_1660 | 1,052 |
 | Bryman360 | 12: big_1630, big_1635, big_1636, big_1640, big_1641, big_1642, big_1643, big_1644, big_1645, big_1646, big_1647, big_1648 | 622 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [00b5ffd0](../matched/00b5ffd0_FUN_00b5ffd0.cpp) | `FUN_00b5ffd0` | 360 |
 | [005f14c0](../matched/005f14c0_AIMap_SearchPositions.cpp) | `AIMap_SearchPositions` | 362 |
 | [0081da80](../matched/0081da80_Anim_UpdateStateByProgress.cpp) | `Anim_UpdateStateByProgress` | 360 |
 | [00736d20](../matched/00736d20_Node_ApplyTransformAndUpdate.cpp) | `Node_ApplyTransformAndUpdate` | 360 |
@@ -87,4 +88,3 @@ Recent pace: **135 functions/hour** (at this pace the remaining 8,076 would take
 | [008cb820](../matched/008cb820_sr_BipedGlue_vf1D.cpp) | `sr::BipedGlue::vf1D` | 361 |
 | [0042a3c0](../matched/0042a3c0_CPublicLobby_vf13.cpp) | `CPublicLobby::vf13` | 363 |
 | [008f1f30](../matched/008f1f30_sr_CameraManager_vf02.cpp) | `sr::CameraManager::vf02` | 362 |
-| [00ba33da](../matched/00ba33da_Path_AppendPointTrack.cpp) | `Path_AppendPointTrack` | 361 |
