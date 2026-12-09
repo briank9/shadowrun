@@ -1,0 +1,3 @@
+007a29e0	100.0	128	9	-	BVH octree descend; repeated inline (mx+mn)*0.5 compares hoisted by compiler
+007b5850	98.9	1500	16	-	real size 356 (TSV 353); map key serializer, only dead-arg-slot choice for key temps differs
+00850da0	100.0	79	6	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 vector<Item*,GameAlloc>; early return true + two returns gives orig epilogue layout

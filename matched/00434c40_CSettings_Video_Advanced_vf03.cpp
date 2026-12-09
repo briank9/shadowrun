@@ -1,4 +1,4 @@
-// STATUS: 23.1% ebp=1 const hoisted for *h=1 not reproduced
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -37,6 +37,7 @@ struct CSettings_Video_Advanced : Base { int f0, f4, f8, fc, f10, f14, f18; char
     bool f4346a0(); int vf03(int id, int a, int* h); };
 // FUNCTION: 00434c40
 int CSettings_Video_Advanced::vf03(int id, int a, int* h) {
+    int r = 1;
     if (id == fc) f4277f0(); else f4277d0();
     if (id == fc) {
         switch (Wrap_ReadOutViaHandleC(f64, 0)) {
@@ -61,8 +62,9 @@ int CSettings_Video_Advanced::vf03(int id, int a, int* h) {
         Err_Report3(0x24, 1, T4());
         f26 = 1;
         *h = 1;
-        return 0;
+        r = 0;
+    } else {
+        if (!*h) return f4285b0(id, a, h);
     }
-    if (*h) return 0;
-    return f4285b0(id, a, h);
+    return r;
 }

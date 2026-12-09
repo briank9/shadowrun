@@ -1,0 +1,3 @@
+00bd0dd0	100.0	600	4	/O2 /Gy /EHsc /arch:SSE2 /MD	Surface flip (LockRect, new int[w], memcpy row swap, index loops)
+00bf2ac0	95.5	900	22	/O2 /Gy	Havok-style x87 impulse apply; fadd operand order in 3 adds unresolved (depends on ref-binding order)
+006916f0	100.0	300	1	-	party log channel (template 00680e00) + null-checked base copy + base Connect(...,false)

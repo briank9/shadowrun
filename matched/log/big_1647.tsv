@@ -1,0 +1,3 @@
+00785d40	100.0	600	3	-	list push-or-accumulate; inline push_back wrapper fixed regs
+0079d140	95.5	700	11	-	commutative xmm role swap on final out->y add (stuck)
+0094fd90	100.0	420	5	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of 0094fc40 + IsAncestorOf filter; x set in ctor body
