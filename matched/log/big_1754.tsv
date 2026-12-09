@@ -1,0 +1,3 @@
+007a1530	100.0	420	6	-	real size 395 (TSV 392); unsigned short loop var kept in stack slot, ret 4 unused param
+007a1730	100.0	240	1	-	srSector dtor; members from EH unwind map, Destroy()/Mem_FreeOrRelease throw()
+007fd690	100.0	600	7	-	srEvent ctor; Mat43 SetIdentity via Vec3 rows + align(16) ptr; Pair member ctor keeps vptr store first

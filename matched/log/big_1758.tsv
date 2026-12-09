@@ -1,0 +1,3 @@
+0053e0c0	100.0	76	3	/O2 /Gy /EHsc /arch:SSE2 /MD	FrameClock + NodeClassData static init (Clock ctor throw())
+0058b340	100.0	21	2	-	varargs wide format of 23 floats, thiscall
+0072c060	100.0	21	2	-	zeroes fields of 3 global blocks, stores in asm order
