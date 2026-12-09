@@ -1,0 +1,3 @@
+00518d30	100.0	300	2	default	WS by-value GetName + WS operator= into array, recursive child walk
+005b1d50	100.0	1700	41	default	HList+CacheIter walk; inline vector clear via stdext::unchecked_copy + declared (undefined) _Copy_opt specialization; push_back(Entry(c, id)) temp with ctor(const Vec3&, const int&), id stored last
+005c08c0	100.0	400	2	default	static eps Vec3 + forceinline int-mask Abs, Vec3 user copy ctor (movss copies), cached end ptr
