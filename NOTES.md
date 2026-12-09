@@ -408,3 +408,7 @@ bool, while(!done) and for(;;) all rotate. Adapt the idea (a memory-resident str
   006ef700 96.2%, 00646030 97.9%, 00660c30 50.5%.
 - Retry leads: try int->void* param type on the register-swap near-misses (00781f80, 008736b0, 0066c9a0);
   0052b4a0 (38.6%) try the align(16) Frame {float m[9]; Vec3 pos;} + ascending explicit copy ctor from 006d55d0.
+- Retry3 result (2026-12-09): int->void*/unsigned/const int& did NOT fix 00781f80, 008736b0, 0066c9a0 (register-priority swaps,
+  type-independent) - treat as dead ends. 0052b4a0: 006d55d0 Frame layout gives store order but not the m[10]/m[11] early loads
+  (those come from later pos reads in 006d55d0). Variants in matched/scratch/retry3_*.cpp.
+- Retry lead: 00658ec0 (35.6%) is the out-of-line map Lookup inlined in 00658f00: copy `MNode* q = p;` before the `if (p != &head)` test.
