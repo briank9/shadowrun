@@ -1,0 +1,3 @@
+007d9270	100.0	47	2	default	copy of 007d90e0 shape; !(f > 0.05) for comisd/ja
+00912640	81.7	276	44	default	stuck on branch threading/bool compare (f in al, cmp on,al) vs !on; goto into else-branch got 73.6->81.7
+00b5fe80	100.0	99	13	/O2 /Gy	hkInertiaTensorComputer sphere-shell mass props; early-return ifs, K*r*r*r, named float dm local
