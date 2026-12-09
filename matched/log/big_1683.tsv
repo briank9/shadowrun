@@ -1,0 +1,3 @@
+006e7170	100.0	33	1	default	copy of 006b1950 shape; Finder in dead arg slot
+0079d5c0	100.0	55	5	default	SIB base/index fixed with const int& k = i index
+007a62d0	100.0	36	6	default	static zero Vec3 guard x2; volatile f98 pins mov edx,1 schedule
