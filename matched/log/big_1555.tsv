@@ -1,0 +1,3 @@
+00592880	100.0	61	2	-	copy of Population ctor shape (List + Pair8)
+005c7950	88.0	284	18	-	handle Resolve mid order; only tail differs: redundant test edi,edi kept before +0xc4 store (LTCG-only shape?)
+00662e10	84.1	340	27	-	real size 334 (TSV 326); lazy log channel template 00662a30; loop IV base (+0x120 vs +0x11c) and first count compare differ

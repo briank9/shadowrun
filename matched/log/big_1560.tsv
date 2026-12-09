@@ -1,0 +1,3 @@
+005d58c0	100.0	66	2	-	locals for the two int args hoist them into ebx/edi
+00661600	100.0	126	8	-	named bytes local fixes ctor-arg scheduling; inner loop --k first
+00731c20	100.0	135	9	-	real size 331 (TSV 327); direct outs[i]/ins[i] indexing (no refs) gives the cached-zero reg and IV bases
