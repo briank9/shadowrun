@@ -1,0 +1,3 @@
+0087b8a0	43.8	339	25	-	instruction shape matches (custom ResolveK reads volatile slot mid-resolve); stuck on register rotation this/node/p
+00a503c0	100.0	122	5	/O2 /Gy /arch:SSE2	Havok hkString temporaries (forceinline ctor/dtor/op=, no /EHsc)
+00bc3be0	100.0	95	3	/O2 /Gy /EHsc	x87 twin of 00bc3f40 (unsigned values, no /arch:SSE2)

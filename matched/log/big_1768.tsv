@@ -1,0 +1,3 @@
+0061a520	100.0	300	2	-	HavokError ctor: hkReferencedObject base + hkPointerMap + hkArray members, insert list
+00868bd0	55.2	900	9	-	LTCG-inlined Polar::ComputeDistance (cf. 005ea290 63.5%): scalar cvtss2sd-mem reloads after ToYawPitch
+00877b10	100.0	500	8	-	mid-order Resolve + unused volatile entry copy; IsSet() inline helper fixes branch layout; d=fwd*K then to.x=d.x+from.x memberwise
