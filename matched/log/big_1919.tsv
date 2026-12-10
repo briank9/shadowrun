@@ -1,0 +1,3 @@
+00ba95ed	100.0	1100	20	/O1 /Gy	MATCH; inline floorf with volatile float result, float refs for fadd operand order
+00441d20	97.3	3000	>300 (over the 60 budget: scripted variant sweeps)	default	shared *handled=1 tail via goto done gives eax everywhere; only the ready block wants ecx; scratch big_1919_v*.py
+00b3b620	96.6	900	60	/O2 /Gy	static noinline fn + caller gives ecx/edi/esi args; 5 x87 product operand orders left
