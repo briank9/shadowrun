@@ -1,0 +1,3 @@
+00850f10	100.0	53	4	-	handle Resolve mid order; if/else duplicate Spawn calls tail-merged
+00434dc0	100.0	175	7	-	XUI register-ABI callees copied in as static noinline; __declspec(noalias) on FormatWideStringAlloc lets the WS ptr live in esi across the call
+00512c30	100.0	119	6	-	real size 440 (TSV 434); game Array<T>::ResizeKeep x2 (Ref + int) from 0051ab60; needed if(n != capacity){...} form to stop tail cross-jumping
