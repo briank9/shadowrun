@@ -1,0 +1,3 @@
+008588d0	100.0	600	4	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL vector<Cand> + GameAlloc dealloc; cache list end; real size 449
+00937980	100.0	300	2	default	dtor: 3 ptr-vec Release loops + 2 WS (nested-if inline Free); copied HUDElemental layout
+00432b20	96.7	700	19	default	register rotation from Moniker src onward (sister 0073e280 stuck same); ltcg.py fails on Windows (vcvars32 path)
