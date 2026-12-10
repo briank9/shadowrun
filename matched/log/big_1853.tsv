@@ -1,0 +1,3 @@
+007a7260	88.3	336	22	-	cmp al vs cmp eax on flags&0x18 (LTCG-inlined helper?), handle=-1 block layout, recs eax/ecx swap
+007d4df0	100.0	75	5	-	obfuscated-value template Set(T) with per-branch Bits(v) by value
+00a6db20	100.0	104	6	/O2 /Gy /EHsc	hkAlgorithm::quickSortRecursive, x87 V4 memberwise copy, function-scope swap temp

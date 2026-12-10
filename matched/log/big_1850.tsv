@@ -1,0 +1,3 @@
+0051ab60	100.0	193	13	-	real size 437 (TSV 430); Array<Ref>::Append (Resize=ResizeKeep(n,n)) of a Ref built from Obj* in the arg slot, then vf35()-1
+0057ec20	100.0	120	2	-	switch(type) case 0/2 + WS local in dead arg slot, D3DXGet*ShaderProfile compares, then base Rasterizer::vf00
+0059be80	100.0	137	16	-	CacheIter walk summing Vec3 GetPos() from a static zero Vec3; result = sum / (float)n via inline operator/ (float f = 1.0/d)
