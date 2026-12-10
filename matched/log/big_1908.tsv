@@ -1,0 +1,3 @@
+00ba61ea	33.0	699	47	/O1 /Oy- /Gy	inline Finish() helper gives the 2 return tails; whole Finish part identical, Init/AddPoint fail-block layout+register (ebx vs esi) unsolved
+00bbac4c	100.0	10	0	/O1 /Gy /Gz	already STATUS: MATCH (zlib _tr_align), skipped
+004dbc60	100.0	162	17	/O2 /Gy /EHsc /arch:SSE2	split state!=1 test into own if (fail block inline); loop as inline bool helper with by-value n; off=i*0x28000; named Digest* temp for add-from-mem
