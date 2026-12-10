@@ -1,0 +1,3 @@
+00844090	100.0	377	29	default	CacheIter as union with __int64 (natural 8-align frees ebp as GPR); forceinline Find helper writing out-ref; if(found&&!engaged)..else if(!found)
+005c3e50	100.0	233	20	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL vector erase/insert(begin,val); first handle resolved inline in caller, key read as Obj* const& me = *(Obj* const*)&e.obj (cmp [mem] operand)
+0063b6a0	100.0	36	1	default	twin of 0063b870 (XUserSetPropertyEx(u,id,4,&value,ov), property log strings)
