@@ -574,3 +574,16 @@ write gets rotated (test moved to the bottom), write it with an hkBool-style fla
   check -> 0094f840 + ResolveMid; Net_Send*/Stream_Write* twins 0x7204xx-0x7209xx and 008ea550; half floats via D3DXFLOAT16 (00885d70).
 - DEAD ENDS: 0087f300/0087f7d0 Make() vcall arg-load vs vptr scheduling; 00bd06d0 w*d*h reassociation; 00433760 cmp byte,0 vs
   zero register; 005786f0 `cmp bh,N` on a register-held union; State_* xmm0/xmm1 constant preload rotation.
+
+## LESSONS FROM BIG 1890 (Dec 10)
+- A local whose address went to a call is later kept in a register across another call and into its inlined dtor (the original had
+  LTCG info): `__declspec(noalias)` on the callee that took the address, here varargs FormatWideStringAlloc 0x412400. It also fixed
+  which local got the dead param slot (00712f80 49.7->64.8%). Extends the noalias lesson of 00bc3f40.
+- Scratch registers rotated one step (ecx,edx vs eax,ecx) and the last field loaded into its own pointer's register
+  (`mov esi,[esi+14]`): read the fields through inline accessors, `p->Id()` not `p->id` (00712f80 64.8->87.3%).
+- WS dtor release that loads s before g_heap: `if (s != 0) { if (InterlockedDecrement(Rc()) == 0) Free(Rc()); }` with inline
+  `long* Rc()` AND `inline void Free(void* p) { Mem_FreeOrRelease(p, g_heap); }` (00712f80: 60% without Rc(), 87% without Free()).
+- `xorps xmm0` scheduled BEFORE the vptr store in a ctor: zero plain ints one by one in the init list. Grouping them as nine 2-int
+  members puts it after the vptr store, 97.8%; 3-, 9-, 18-int or __int64 members also match (008b42c0).
+- Obfuscated-field loop pushing (a, b, 0) to 0xbbb56c: inline member `Set(unsigned v) { Ordinal_5021(a, b, v); }` on an array of class
+  members; the eh vector ctor calls come from plain member arrays. Template for the class family: 00976ed0.
