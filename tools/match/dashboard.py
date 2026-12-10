@@ -240,9 +240,22 @@ def main():
     else:
         out += ['## Who is working on what\n', 'No claims yet (see CONTRIBUTING.md).']
 
-    # recent matches: newest matched files by git add time is costly; use file mtime as a cheap proxy
-    rec = sorted(done, key=lambda a: -os.path.getmtime(os.path.join(ROOT, files[a])) if os.path.exists(
-        os.path.join(ROOT, files[a])) else 0)[:15]
+    # recent matches: newest by the time of the commit that added the file (mtime is useless after a pull or merge,
+    # where every file gets the same time); files not committed yet fall back to their mtime
+    added = {}
+    try:
+        log = subprocess.run(['git', '-C', ROOT, 'log', '--format=@%ct', '--name-only', '--diff-filter=A', '--',
+                              'matched/'], capture_output=True, text=True, timeout=120).stdout
+        t = 0
+        for l in log.splitlines():
+            if l.startswith('@'): t = int(l[1:])
+            elif l and l not in added: added[l] = t
+    except Exception:
+        pass
+    def when(a):
+        p = os.path.join(ROOT, files[a])
+        return added.get(files[a]) or (os.path.getmtime(p) if os.path.exists(p) else 0)
+    rec = sorted(done, key=lambda a: -when(a))[:15]
     out += ['\n## Latest matches\n', '| address | function | bytes |', '|---|---|---:|']
     for a in rec:
         out.append(f'| [{a}](../{files[a]}) | `{scope[a][1]}` | {scope[a][0]} |')

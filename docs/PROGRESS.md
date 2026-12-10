@@ -1,6 +1,6 @@
 # Matching progress
 
-_Updated 2026-12-09 19:44 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-09 19:49 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
@@ -64,7 +64,7 @@ Recent pace: **19 functions/hour** (at this pace the remaining 7,671 would take 
 
 ## Who is working on what
 
-_As of 2026-12-10 00:45 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-10 00:49 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
@@ -75,18 +75,18 @@ _As of 2026-12-10 00:45 UTC (updated with every claim, renew and batch commit; a
 
 | address | function | bytes |
 |---|---|---:|
-| [00bcbb60](../matched/00bcbb60_Mesh_RecursiveSubdivide.cpp) | `Mesh_RecursiveSubdivide` | 408 |
-| [00bc7cd0](../matched/00bc7cd0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 418 |
-| [00bc3d70](../matched/00bc3d70_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 424 |
-| [00bc3be0](../matched/00bc3be0_Sample_RandomIntsRoundedSorted.cpp) | `Sample_RandomIntsRoundedSorted` | 397 |
-| [00bc3870](../matched/00bc3870_Sample_RandomSortedFloats.cpp) | `Sample_RandomSortedFloats` | 410 |
-| [00bb75a1](../matched/00bb75a1_Raster_FlushSpanCoverage.cpp) | `Raster_FlushSpanCoverage` | 401 |
-| [00bb73f7](../matched/00bb73f7_Raster_EmitSpanPoints.cpp) | `Raster_EmitSpanPoints` | 412 |
-| [00bb6af3](../matched/00bb6af3_Span_ProcessRunsCallback.cpp) | `Span_ProcessRunsCallback` | 402 |
-| [00bb4b13](../matched/00bb4b13_Texture_EncodeBC1Block.cpp) | `Texture_EncodeBC1Block` | 414 |
-| [00b9e98b](../matched/00b9e98b_Xui_DispatchNodeOpByType.cpp) | `Xui_DispatchNodeOpByType` | 407 |
+| [00572a10](../matched/00572a10_Vec_ScaledLengthCombo.cpp) | `Vec_ScaledLengthCombo` | 421 |
+| [00457ec0](../matched/00457ec0_Vector_RotateElements.cpp) | `Vector_RotateElements` | 426 |
+| [007e2780](../matched/007e2780_sr_GrappleModel_Save.cpp) | `sr::GrappleModel::Save` | 425 |
+| [00b7bad7](../matched/00b7bad7_Locked_Init.cpp) | `Locked_Init` | 425 |
+| [0046e210](../matched/0046e210_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 426 |
 | [00b99017](../matched/00b99017_Xui_ProcessVisualProperties.cpp) | `Xui_ProcessVisualProperties` | 420 |
-| [00b90a0a](../matched/00b90a0a_Obj_AllocParallelArrays.cpp) | `Obj_AllocParallelArrays` | 416 |
-| [00b8bc38](../matched/00b8bc38_Xui_OnEventMessage.cpp) | `Xui_OnEventMessage` | 417 |
-| [00b8732f](../matched/00b8732f_Asset_ResolveMemorySectionUrl.cpp) | `Asset_ResolveMemorySectionUrl` | 408 |
-| [00b833aa](../matched/00b833aa_Xui_QueryAndBindValue.cpp) | `Xui_QueryAndBindValue` | 403 |
+| [009484a0](../matched/009484a0_sr_BipedResurrectionChange_vf04.cpp) | `sr::BipedResurrectionChange::vf04` | 422 |
+| [0089c660](../matched/0089c660_sr_Condition_Equipment_vf33.cpp) | `sr::Condition_Equipment::vf33` | 425 |
+| [0089a1b0](../matched/0089a1b0_sr_Condition_BuyMenu_vf33.cpp) | `sr::Condition_BuyMenu::vf33` | 422 |
+| [0051edd0](../matched/0051edd0_Adept_GameTypeMapReference_ctor_dtor.cpp) | `Adept::GameTypeMapReference::ctor_dtor` | 423 |
+| [006429e0](../matched/006429e0_Net_HandleLeaveRequest.cpp) | `Net_HandleLeaveRequest` | 423 |
+| [0081ebb0](../matched/0081ebb0_sr_State_Fire_vf32.cpp) | `sr::State_Fire::vf32` | 422 |
+| [00906540](../matched/00906540_sr_HUDResurrection_vf02.cpp) | `sr::HUDResurrection::vf02` | 421 |
+| [00646580](../matched/00646580_Netlib_Moniker_ctor_dtor.cpp) | `Netlib::Moniker::ctor_dtor` | 421 |
+| [006345a0](../matched/006345a0_GameSession_DeleteSessionLogged.cpp) | `GameSession_DeleteSessionLogged` | 423 |
