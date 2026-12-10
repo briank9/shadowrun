@@ -1,0 +1,3 @@
+0093ebb0	68.3	500	49	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 vector<T*,GameAlloc> push_back/reserve + mid-order Resolve; EH state-0 store lands before the member zero stores (orig after) and Resolve result in ecx (orig eax + mov ecx,eax); Mid-base/second-base/flags/helper variants all fail
+00b417e0	98.9	360	43	/O2 /Gy	stock hkMatrix3::invert (setCross x3, dot3, fabsf, 1/det, setMul4 x3, transpose); dot3 must return an hkSimdReal struct and dinv be hkSimdReal (38%->98.9%); only col1.x fmul operand form differs
+00547b10	97.4	310	35	/O2 /Gy /EHsc /arch:SSE2	a.Normalize() (member) + b.SetNormalized(b) (const ref src -> reloads after stores) + c.SetCross(a,b); remaining diffs are canonicalised commutative xmm operand roles
