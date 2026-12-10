@@ -7469,6 +7469,7 @@ matched/005f0530_Vec3_LookupDynamicPos.cpp	5b6046e39dd7	005f0530	Vec3_LookupDyna
 matched/005f05f0_Class_GetStateSnapshot.cpp	6c99f5b2bf85	005f05f0	Class_GetStateSnapshot	100.0	271
 matched/005f0830_std_bad_alloc_ctor_dtor.cpp	beba1edc0a9f	005f0830	std::bad_alloc::ctor_dtor	91.0	400
 matched/005f14c0_AIMap_SearchPositions.cpp	870d7a3f5b38	005f14c0	AIMap_SearchPositions	100.0	362
+matched/005f19a0_Vec3_DistanceToNext.cpp	cb44010939aa	005f19a0	Vec3_DistanceToNext	50.0	450
 matched/005f2890_Noop_Void_2.cpp	da78b50d1500	005f2890	Noop_Void_2	100.0	1
 matched/005f2910_Vec_CountElements40.cpp	c4e5a352a983	005f2910	Vec_CountElements40	100.0	31
 matched/005f2a10_Array_CopyRecords0x28.cpp	f64b25046d16	005f2a10	Array_CopyRecords0x28	100.0	56
@@ -10061,6 +10062,7 @@ matched/006cfc10_PixelStorm_SquareTubeRenderer_vf00.cpp	6abc2405ae79	006cfc10	Pi
 matched/006cfca0_std_bad_alloc_ctor_dtor.cpp	7f5045e72723	006cfca0	std::bad_alloc::ctor_dtor	100.0	449
 matched/006cfe70_Global_ReleaseDualPointers_006cfe70.cpp	7fc1e9a99103	006cfe70	Global_ReleaseDualPointers_006cfe70	100.0	84
 matched/006d1660_PixelStorm_TriTubeRenderer_vf00.cpp	8e8c49303d68	006d1660	PixelStorm::TriTubeRenderer::vf00	100.0	39
+matched/006d16f0_std_bad_alloc_ctor_dtor.cpp	2d6879b050ff	006d16f0	std::bad_alloc::ctor_dtor	100.0	450
 matched/006d18c0_ReleaseGlobalPtr_006d18c0.cpp	121d96a7ec70	006d18c0	ReleaseGlobalPtr_006d18c0	100.0	84
 matched/006d2a00_PixelStorm_RibbonCrossRenderer_vf00.cpp	2dde1e655862	006d2a00	PixelStorm::RibbonCrossRenderer::vf00	100.0	39
 matched/006d2c60_Shutdown_ReleaseGlobalsPair2.cpp	9077c409d802	006d2c60	Shutdown_ReleaseGlobalsPair2	100.0	84
@@ -11256,6 +11258,7 @@ matched/0075a3a0_sr_srGameType_vf9D.cpp	3955e961d8b5	0075a3a0	sr::srGameType::vf
 matched/0075a3b0_sr_srGameType_vf9F.cpp	3d1971345746	0075a3b0	sr::srGameType::vf9F	100.0	3
 matched/0075a3c0_sr_srGameType_vfA1.cpp	2dd1edfe28be	0075a3c0	sr::srGameType::vfA1	100.0	3
 matched/0075a3d0_sr_srGameType_vfA2.cpp	ca50c9fbc66e	0075a3d0	sr::srGameType::vfA2	100.0	3
+matched/0075a3e0_sr_srGameType_vf45.cpp	d92202aa11f7	0075a3e0	sr::srGameType::vf45	100.0	450
 matched/0075ade0_Game_SetStateTransition.cpp	dab057188153	0075ade0	Game_SetStateTransition	100.0	254
 matched/0075af70_Cache_CountUnsettledEntries.cpp	e434a3b9fba2	0075af70	Cache_CountUnsettledEntries	100.0	269
 matched/0075b080_Wrap_0075af70.cpp	d4abff8e474a	0075b080	Wrap_0075af70	100.0	35

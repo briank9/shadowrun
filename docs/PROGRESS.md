@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-10 00:45 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-10 01:07 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 18,318 | 25,918 | `██████████████░░░░░░` 70.68% |
-| **Code bytes** | 1,928,654 | 5,695,086 | `███████░░░░░░░░░░░░░` 33.87% |
-| Close (90-99.9%) | 335 | | |
+| **Functions** | 18,332 | 25,918 | `██████████████░░░░░░` 70.73% |
+| **Code bytes** | 1,934,933 | 5,695,086 | `███████░░░░░░░░░░░░░` 33.98% |
+| Close (90-99.9%) | 336 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **22 functions/hour** (at this pace the remaining 7,600 would take ~14 days).
+Recent pace: **23 functions/hour** (at this pace the remaining 7,586 would take ~14 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **22 functions/hour** (at this pace the remaining 7,600 would take 
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,876 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,208 | 5,339 | `██████░░░░░░░░░` 41.4% |
-| 128-511 | 5,694 | 6,924 | `████████████░░░` 82.2% |
+| 128-511 | 5,708 | 6,924 | `████████████░░░` 82.4% |
 | 512-2047 | 117 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -37,7 +37,7 @@ Recent pace: **22 functions/hour** (at this pace the remaining 7,600 would take 
 | area | done | total | |
 |---|---:|---:|---|
 | `Obj` | 1,113 | 1,596 | `██████████░░░░░` 69.7% |
-| `std::bad_alloc` | 1,141 | 1,381 | `████████████░░░` 82.6% |
+| `std::bad_alloc` | 1,144 | 1,381 | `████████████░░░` 82.8% |
 | `Wrap` | 873 | 983 | `█████████████░░` 88.8% |
 | `unnamed (FUN_...)` | 548 | 954 | `█████████░░░░░░` 57.4% |
 | `Class` | 452 | 646 | `██████████░░░░░` 70.0% |
@@ -59,16 +59,16 @@ Recent pace: **22 functions/hour** (at this pace the remaining 7,600 would take 
 | `Handle` | 133 | 161 | `████████████░░░` 82.6% |
 | `sr::Biped` | 94 | 154 | `█████████░░░░░░` 61.0% |
 | `Singleton` | 138 | 150 | `██████████████░` 92.0% |
-| `Pool` | 69 | 133 | `████████░░░░░░░` 51.9% |
+| `Pool` | 70 | 133 | `████████░░░░░░░` 52.6% |
 | `Anim` | 41 | 123 | `█████░░░░░░░░░░` 33.3% |
 
 ## Who is working on what
 
-_As of 2026-12-10 06:06 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-10 06:07 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 1: big_1893 | 1,095 |
+| briank9 | - | 1,096 |
 | Bryman360 | 13: big_1866, big_1873, big_1874, big_1875, big_1876, big_1877, big_1878, big_1879, big_1880, big_1881, big_1882, big_1883 ... | 797 |
 | EMERGx | 11: big_1891, big_1892, big_1894, big_1895, big_1896, big_1897, big_1898, big_1899, big_1900, big_1901, big_1902 | 5 |
 
@@ -76,18 +76,18 @@ _As of 2026-12-10 06:06 UTC (updated with every claim, renew and batch commit; a
 
 | address | function | bytes |
 |---|---|---:|
+| [0075a3e0](../matched/0075a3e0_sr_srGameType_vf45.cpp) | `sr::srGameType::vf45` | 450 |
+| [006d16f0](../matched/006d16f0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 450 |
+| [006cfca0](../matched/006cfca0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 449 |
+| [00635f80](../matched/00635f80_Netlib_UserIdentifier_ctor_dtor.cpp) | `Netlib::UserIdentifier::ctor_dtor` | 449 |
+| [005873c0](../matched/005873c0_Query_DispatchByKind.cpp) | `Query_DispatchByKind` | 449 |
+| [005c7c80](../matched/005c7c80_gaia_Encounter_vf58.cpp) | `gaia::Encounter::vf58` | 449 |
+| [006e2520](../matched/006e2520_PixelStorm_HighCapacityEmitterPointList_vf02.cpp) | `PixelStorm::HighCapacityEmitterPointList::vf02` | 449 |
 | [008b42c0](../matched/008b42c0_sr_srMissionExtraction_ctor_dtor.cpp) | `sr::srMissionExtraction::ctor_dtor` | 449 |
-| [00712f80](../matched/00712f80_Format_LookSensitivityEntries.cpp) | `Format_LookSensitivityEntries` | 449 |
 | [00976ed0](../matched/00976ed0_Init_ResetObfuscatedFields.cpp) | `Init_ResetObfuscatedFields` | 449 |
-| [00943b90](../matched/00943b90_sr_Biped_vf9D.cpp) | `sr::Biped::vf9D` | 440 |
-| [00648fd0](../matched/00648fd0_Net_RemoveClientAndNotify.cpp) | `Net_RemoveClientAndNotify` | 436 |
-| [005b1990](../matched/005b1990_Actor_UpdateAudioSlots.cpp) | `Actor_UpdateAudioSlots` | 442 |
-| [0046cbd0](../matched/0046cbd0_Vector_ResizeNestedArrays.cpp) | `Vector_ResizeNestedArrays` | 437 |
-| [005df640](../matched/005df640_Vec_ResizeEightByteEntries.cpp) | `Vec_ResizeEightByteEntries` | 439 |
-| [0083be70](../matched/0083be70_sr_State_Investigate_vf01.cpp) | `sr::State_Investigate::vf01` | 436 |
-| [006dc4b0](../matched/006dc4b0_PixelStorm_Singleton_vf13.cpp) | `PixelStorm::Singleton::vf13` | 439 |
-| [009082d0](../matched/009082d0_Events_InsertSortedEntry.cpp) | `Events_InsertSortedEntry` | 440 |
-| [00b9a201](../matched/00b9a201_Xui_BuildVisualTree.cpp) | `Xui_BuildVisualTree` | 438 |
-| [0046b0c0](../matched/0046b0c0_Matrix4_ParseFromString.cpp) | `Matrix4_ParseFromString` | 435 |
-| [00b5f770](../matched/00b5f770_Bounds_CenterAndExtentsFromPoints.cpp) | `Bounds_CenterAndExtentsFromPoints` | 439 |
-| [004ca690](../matched/004ca690_Adept_Application_vf16.cpp) | `Adept::Application::vf16` | 440 |
+| [00712f80](../matched/00712f80_Format_LookSensitivityEntries.cpp) | `Format_LookSensitivityEntries` | 449 |
+| [00937980](../matched/00937980_sr_HUDHealth_ctor_dtor.cpp) | `sr::HUDHealth::ctor_dtor` | 447 |
+| [007e25c0](../matched/007e25c0_sr_GrappleModel_Load.cpp) | `sr::GrappleModel::Load` | 448 |
+| [007d69d0](../matched/007d69d0_Dispatch_TryStateHandlers.cpp) | `Dispatch_TryStateHandlers` | 448 |
+| [008588d0](../matched/008588d0_Ai_FindSiblingCandidates.cpp) | `Ai_FindSiblingCandidates` | 447 |
+| [004be950](../matched/004be950_Half_ConvertVec4.cpp) | `Half_ConvertVec4` | 448 |
