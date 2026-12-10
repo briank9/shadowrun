@@ -1,0 +1,3 @@
+00b7db4e	100.0	51	3	/O1 /Oy- /Gy /GS-	XuiInit; fn-ptr array of 31 regs; if(hr<0) shutdown at single return
+00bcc1d0	30.4	433	19	-	real size 443 (TSV 434); DXTexture fill 4 channels from files/constant; stuck on reg alloc (orig spills i, channels+i IV with fill-channels offset)
+0046b0c0	100.0	204	9	-	Xform parse via swscanf_s (dllimport); 16-float form = Mat3->Quat; str->s read into a local before the call
