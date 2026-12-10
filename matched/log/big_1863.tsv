@@ -1,0 +1,3 @@
+00980320	100.0	103	3	-	zeroed fields in member struct ctor (vptr before state store); mid-order Resolve
+0059c030	100.0	138	6	-	float box via forceinline Init/Grow(const AABB&) on by-value temp; !(b<r) operand order; CacheIter align(8)
+00634750	100.0	52	3	-	two lazy-log statics in one function share guard bits; bool accessor gives mov al/test; int lv = cfg->level local fixed cmp operand order

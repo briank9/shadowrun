@@ -1,0 +1,3 @@
+00900070	84.3	231	12	/O2 /Gy /EHsc /arch:SSE2 /MD	real std::vector erase; remove-block tail-merge placement differs (after b92 test)
+0094d640	100.0	49	2	-	copy of 0094c430 + base vf03 call
+00b71aa0	97.7	338	26	/O2 /Gy	hkDebugDisplay::displayArrow(hkQsTransform,...) inline setRotatedDir; x87 operand-ranking on 2 multiplies
