@@ -1,0 +1,3 @@
+004718f0	100.0	101	5	-	real size 412 (TSV 406); indexed &p[i] loops in own scopes
+004e84d0	100.0	42	1	-	handle-table pre order Resolve on two handle arrays
+0062e530	82.5	538	39	-	shape-key material lookup w/ hkThreadMemory stack buffer; Mat returned by value (hidden ptr) + switch; case 0x12/0x1b schedule differs

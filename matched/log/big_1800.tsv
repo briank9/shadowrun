@@ -1,0 +1,3 @@
+004f2490	100.0	111	8	-	Resource 0x38 bytes; WS release via nested ifs + inline Free
+0067bb30	100.0	165	8	-	net host wrapper; a0-a3 are POINTER params (/GS shadow copies), by-value Moniker
+0073a680	100.0	88	6	-	real size 452 (TSV 409) incl. jump tables; check.py stops at jump table (verified full bytes via scratch/big_1800_diff.py)

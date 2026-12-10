@@ -1,0 +1,3 @@
+006699e0	100.0	233	19	-	Handle with user operator= keeps lo/hi store order; cb call arg via volatile reload
+006b8e90	100.0	141	8	-	xf = Xform(Vec4::Zero(), Quat::Identity(), Vec3::Zero()) temporary; explicit memberwise copies
+00827820	100.0	202	7	-	copy of 00823f40 CacheIter+Resolve; NO align(8) declspec (the __int64 compare already aligns the frame and frees ebp)
