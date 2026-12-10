@@ -1,0 +1,3 @@
+00491260	100.0	125	5	/O2 /Gy /EHsc /arch:SSE2 /MD	Spooler ctor; dead volatile read of emergency + volatile current for store order
+004bf430	100.0	14556	19	-	Rig find; plain if-stmts (not inline Pair method), per-field float copy, handle Resolve mid order
+006a9d20	100.0	81	4	-	Event virtual dtor; switch case 5/6, count read into local for guard, WS Free helper
