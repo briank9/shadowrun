@@ -1,0 +1,15 @@
+004b4330	100.0	46	5		base dtor out of line; Fr() inline helper fixes vptr order
+0041f440	100.0	0	1	/MD	already matched
+0043a670	100.0	0	1	/MD	already matched
+0044ff10	100.0	0	1		already matched
+004123b0	100	16	1		varargs vscprintf+Alloc+vsnprintf_s
+00427b20	100	16	1		direct
+004b5ca0	30.8	74	9		original keeps rotated byte in dead n arg slot (ror mem); ours in register
+004db7c0	100	15	6		returns dest pointer (eax live)
+0045e640	100	9	1		returns dest end
+00469110	100	15	2		do-while shape from Ghidra; returns this
+0047aae0	93.8	60	8		only helper arg reg differs: original callee takes ecx+stack arg cdecl cleanup; ours eax+stack
+004da2d0	100	23	2		direct call not dllimport
+0052cff0	100	18	1	/MD	copy of 0041f440 with 8-byte element
+0050f9a0	100	7	2		static with inline ctor
+0053d3f0	100	0	1		static with inline ctor

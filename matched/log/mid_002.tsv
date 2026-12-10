@@ -1,0 +1,15 @@
+00573580	100.0	300	2	/O2 /Gy /EHsc /arch:SSE2	derived dtor + Buf member + out-of-line base dtor (vptr recipe)
+00594c70	100.0	200	3	default	inline Get(Id*) helper + local Tile*; if-body then return false
+005cd450	100.0	150	2	/O2 /Gy	x87; n!=0 branch first with local t=now
+00635a90	100.0	0	0	default	already matched
+00646d60	100.0	0	0	default	already matched
+00653480	100.0	150	3	default	bool r=false; cached count; break on found
+006566c0	100.0	250	4	default	list ctor with local LNode* s=&sentinel; kp at +8
+00658cb0	100.0	100	2	default	sister of 00635a90 (offsets +8/+0x10/+0x20, tag 0x37)
+0065ec20	100.0	80	1	default	strnlen/memcpy_s dllimport, returns this
+006622e0	100.0	80	1	default	callees are thiscall members taking &global
+00663cb0	100.0	80	1	default	thiscall on global object
+00674bf0	100.0	200	4	default	if(acquired){..if/else store; return hr>=0} return false; avoids range-fold
+006a5380	100.0	0	0	default	already matched
+006a93a0	100.0	80	1	default	WS release with Rc() accessor
+006fed10	100.0	80	1	default	goto found search loop + RemoveAt(i)

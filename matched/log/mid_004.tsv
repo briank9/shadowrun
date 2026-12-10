@@ -1,0 +1,15 @@
+00888cc0	100.0	25	2	default	positive-first branch
+008d6720	100.0	31	2	default	scalar deleting dtor ??_G via class operator delete
+00967600	100.0	30	1	default	base call, GetHolder->Lookup->vcall (slot via dummy virtuals)
+00967650	100.0	30	1	default	base call, GetHolder->Lookup->vcall (slot via dummy virtuals)
+009856d0	100.0	60	3	default	char buf[36] for /GS; returns bool true
+00a65610	14.3	120	4	/O2 /Gy /QIfist	x87 round via fistp dword; original likely inline-asm lrint, stuck
+00ad1280	100.0	90	2	default	local Arr* p = &a
+00ada5b0	100.0	60	1	default	local PtrArray{0,0,0x80000000}, stub thiscall, cdecl Collect
+00b28cd0	100.0	100	2	default	load key[0] into local before data ptr
+00b7478e	4.6	240	7	/O1 /Gy	register-ABI wcscmp; could not get sbb/sbb -1 idiom or eax/ecx arg regs
+00b74f08	100.0	60	2	/O1 /Gy	no /Oy- needed
+00b831a3	100.0	45	1	/O1 /Oy- /Gy	static Variant s = MakeVariantVec3(&Vec3(..)) stdcall hidden-ret
+00b831e4	100.0	45	1	/O1 /Oy- /Gy	static Variant s = MakeVariantVec3(&Vec3(..)) stdcall hidden-ret
+00b832cf	100.0	60	2	/O1 /Gy	callee returns int, return it
+00b91e33	100.0	45	1	/O1 /Oy- /Gy	first try
