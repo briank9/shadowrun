@@ -1,0 +1,3 @@
+00b75dca	48.2	269	14	/O1 /Oy- /Gy	all cases match except case-5 loop: 16-bit shr cx;je guard + movzx load not reproduced (positional score)
+00bea070	91.9	183	15	/O2 /Gy	sister of 00bf1ff0 (same 16-byte frame shortfall); out copied via named local fixes lengthSquared load order
+005beee0	91.3	107	9	default	static eps Vec3 guard + bit-and Abs + PushMessage all match; only y/z load order (xmm role swap) left
