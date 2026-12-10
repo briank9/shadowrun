@@ -1,6 +1,6 @@
 # Matching progress
 
-_Updated 2026-12-10 01:08 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-10 01:37 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
@@ -12,7 +12,7 @@ _Updated 2026-12-10 01:08 by `tools/match/progress.py`. Every number here is re-
 
 ![history](history.svg)
 
-Recent pace: **24 functions/hour** (at this pace the remaining 7,574 would take ~13 days).
+Recent pace: **23 functions/hour** (at this pace the remaining 7,574 would take ~14 days).
 
 ## By function size
 
@@ -64,7 +64,7 @@ Recent pace: **24 functions/hour** (at this pace the remaining 7,574 would take 
 
 ## Who is working on what
 
-_As of 2026-12-10 06:35 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-10 06:37 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
@@ -76,18 +76,18 @@ _As of 2026-12-10 06:35 UTC (updated with every claim, renew and batch commit; a
 
 | address | function | bytes |
 |---|---|---:|
-| [0075a3e0](../matched/0075a3e0_sr_srGameType_vf45.cpp) | `sr::srGameType::vf45` | 450 |
 | [006d16f0](../matched/006d16f0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 450 |
-| [004ac050](../matched/004ac050_Anim_ComputeBlendFactor.cpp) | `Anim_ComputeBlendFactor` | 450 |
-| [005c3e50](../matched/005c3e50_List_RemoveByKeyAndNotify.cpp) | `List_RemoveByKeyAndNotify` | 454 |
-| [00844090](../matched/00844090_Ai_UpdateTargetAndNodes.cpp) | `Ai_UpdateTargetAndNodes` | 453 |
-| [00566270](../matched/00566270_Adept_JointElement_vf18.cpp) | `Adept::JointElement::vf18` | 455 |
-| [0055eff0](../matched/0055eff0_Connect_ParamErrorBase_ctor_dtor.cpp) | `Connect::ParamErrorBase::ctor_dtor` | 450 |
-| [00b378e0](../matched/00b378e0_BVH_TestNodeOverlap.cpp) | `BVH_TestNodeOverlap` | 449 |
-| [0063b6a0](../matched/0063b6a0_LiveUser_SetProperty.cpp) | `LiveUser_SetProperty` | 454 |
+| [0075a3e0](../matched/0075a3e0_sr_srGameType_vf45.cpp) | `sr::srGameType::vf45` | 450 |
 | [00950500](../matched/00950500_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 454 |
-| [00bc3a10](../matched/00bc3a10_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 454 |
+| [00b378e0](../matched/00b378e0_BVH_TestNodeOverlap.cpp) | `BVH_TestNodeOverlap` | 449 |
+| [005bafc0](../matched/005bafc0_gaia_MissCineCoreAI_ctor_dtor.cpp) | `gaia::MissCineCoreAI::ctor_dtor` | 450 |
 | [007e1910](../matched/007e1910_sr_SmartlinkModel_ctor_dtor.cpp) | `sr::SmartlinkModel::ctor_dtor` | 454 |
 | [006c0b90](../matched/006c0b90_PixelStorm_EventModel_vf01.cpp) | `PixelStorm::EventModel::vf01` | 454 |
-| [005bafc0](../matched/005bafc0_gaia_MissCineCoreAI_ctor_dtor.cpp) | `gaia::MissCineCoreAI::ctor_dtor` | 450 |
-| [005c7c80](../matched/005c7c80_gaia_Encounter_vf58.cpp) | `gaia::Encounter::vf58` | 449 |
+| [0063b6a0](../matched/0063b6a0_LiveUser_SetProperty.cpp) | `LiveUser_SetProperty` | 454 |
+| [005c3e50](../matched/005c3e50_List_RemoveByKeyAndNotify.cpp) | `List_RemoveByKeyAndNotify` | 454 |
+| [00bc3a10](../matched/00bc3a10_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 454 |
+| [0055eff0](../matched/0055eff0_Connect_ParamErrorBase_ctor_dtor.cpp) | `Connect::ParamErrorBase::ctor_dtor` | 450 |
+| [004ac050](../matched/004ac050_Anim_ComputeBlendFactor.cpp) | `Anim_ComputeBlendFactor` | 450 |
+| [00844090](../matched/00844090_Ai_UpdateTargetAndNodes.cpp) | `Ai_UpdateTargetAndNodes` | 453 |
+| [00566270](../matched/00566270_Adept_JointElement_vf18.cpp) | `Adept::JointElement::vf18` | 455 |
+| [005873c0](../matched/005873c0_Query_DispatchByKind.cpp) | `Query_DispatchByKind` | 449 |
