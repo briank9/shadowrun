@@ -1,0 +1,3 @@
+00a3be0b	22.1	53	2	/O1 /Oy- /hotpatch /Gy	dxerr DXTraceA; lib built with VS2003 (/GS cookie not xor ebp) - unmatchable 4-byte shift
+0046cd90	100.0	25	1		copy of sister 0046cbd0 Array<IntArr>::Resize with a 4-byte element E that has a ctor
+00662730	100.0	33	1		sisters 00662a30 (HhLog lazy log) + 00661430 (Bitstream); memset/memmove are calls 0x636b80/0x636b70
