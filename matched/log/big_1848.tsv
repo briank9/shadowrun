@@ -1,0 +1,3 @@
+0059d430	100.0	14531	7	-	ErrorLog loop loader; key param is a pointer, finder in inline helper
+0066ac20	100.0	87	5	-	two lazy log statics; one result var + if/else + single return keeps 0 in edi
+007c4290	99.5	202	17	-	copy of sister 007c4440; Msg* const& ref to param keeps WS out of the dead arg slot; uid temp slot (0x14 vs 0x18) unsolved
