@@ -1,0 +1,3 @@
+0051edd0	100.0	107	3	-	virtual dtor, empty body; WS members via nested-if Free(s-4) helper
+006345a0	100.0	121	8	-	two lazy logs via macro (shared static guard bits 1/2); inline bool IsValid() accessor gave mov al/test
+006429e0	100.0	109	9	-	two lazy logs (macro); event local at function scope (not in dead arg slot); inline accessors Id()/Src()/GetPeer() fixed temp-register rotation

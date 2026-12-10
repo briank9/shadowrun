@@ -1,0 +1,3 @@
+00502080	100.0	36	1	-	derived vf02: Base::vf02 + chained slot-7 Writes, two record loops
+0067eb70	100.0	203	5	/O2 /Gy /EHsc /arch:SSE2 /MD	net message receive: inline new Entry (forceinline class op new + bad_alloc), Memory::Bitstream local, vf34 dispatch
+0081ebb0	100.0	111	3	-	real size 440 (TSV 422); switch cases in layout order 0,2/3,1; vptr+double class pads to 8

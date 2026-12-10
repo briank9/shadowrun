@@ -1,0 +1,3 @@
+006d4730	100.0	83	1	/O2 /Gy /EHsc /arch:SSE2 /MD	ClassData registration (0046c080) + new Vec3Array(2) with Array op new[]
+008019b0	100.0	136	5	-	State_Cover sister (008017e0); callee float args = by-value F2 struct (mov/push)
+0043cdc0	100.0	416	22	-	sister 0043cb70 helpers; forceinline FindIndex (search block out of line) + forceinline LoadEntry (WS in dead arg slot) + forceinline Lst::SetIndex; noalias callees
