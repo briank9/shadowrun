@@ -1,0 +1,3 @@
+008107b0	100.0	51	1	-	sr::Bot_Aim ctor (State_Aim template + Member48 dtor + new CritSecs)
+0088deb0	100.0	50	2	-	handle Resolve mid order; Vec3 temp copy gives load-all-then-store
+0094c430	100.0	117	4	-	vf03 template 0094bd80 + 2 lazy slots; first slot needs obj->On(level) helper (cmp [esi+4],eax)
