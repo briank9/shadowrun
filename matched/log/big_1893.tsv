@@ -1,0 +1,3 @@
+005f19a0	50.0	900	~330	default	PARTIAL, over the 60-compile budget; float part matches in shape; left: constant 1 kept in ebx for guard + idx+1 (score is alignment-sensitive, real gap is register choice); seconds approximate
+006d16f0	100.0	60	1	/MD	MATCH first compile; ClassData template 0046c080 + new Vec3[3] array holder; seconds approximate
+0075a3e0	100.0	120	3	default	MATCH; mid-order handle Resolve + IoResource + ErrorLog (0056d440); path via inline accessor fixed register rotation; seconds approximate
