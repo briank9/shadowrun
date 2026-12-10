@@ -1,0 +1,3 @@
+00847a20	100.0	189	12	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 list/vector (_SECURE_SCL 0, GameAlloc) + CacheIter WITHOUT align(8); and esp,-8 comes from STL
+008dfb90	100.0	269	28	default	OrderFormsrEvent spawner (008dfa70 sister); layout needed inline bool InRange() helper; ctor ptr arg in ebp needed member struct with inline IsBusy() + &sub
+00635610	98.0	973	38	default	live=1 byte store and lea sessData swapped
