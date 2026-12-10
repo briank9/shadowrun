@@ -1,0 +1,3 @@
+008ad960	100.0	70	2	-	base Save + 28 WriteU32 + vector<Obj*> count/Save loop
+008db540	100.0	308	29	-	real size 456 (TSV 429); zero rgb temp = struct {b,g,r} with ctor; align(16) frac local for and esp,-16
+00446390	100.0	317	13	/O2 /Gy /EHsc /arch:SSE	real size 488 (TSV 430); x87 float math + cvttss2si = /arch:SSE; switch(mode){case 3: case 4:} gives add eax,-3; ~WS() throw(); tick out-param with unsigned tmp[2]
