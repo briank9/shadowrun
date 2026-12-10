@@ -1,0 +1,3 @@
+0094c5e0	100.0	176	9	default	PlayerBindBipedChange ctor; copy of 00949090 + Resolve; BI::Set(ushort,char,char) inline for movzx/load order; align(8) volatile entry fixed slot
+00973e00	100.0	240	20	default	mid-order Resolve; 11-float bounds copy interleaved (two xmm chains) only via a __restrict source pointer
+006357e0	100.0	89	7	default	copy of 00634930 LAZY_LOG; bool local for pending read; int t = cfg->level for first compare; index loop (signed jl) not pointer loop
