@@ -26,7 +26,8 @@ from pecoff import PE, COFF                         # noqa: E402
 
 def run_vm(cmd):
     if os.name == 'nt':
-        r = subprocess.run(['cmd', '/c', f'call "{VCVARS}" >nul && {cmd}'.replace(XCHG_WIN, XCHG_MAC)],
+        # one shell string: a list arg makes Python escape the quotes as \" which cmd.exe does not understand
+        r = subprocess.run(f'call "{VCVARS}" >nul && {cmd}', shell=True,
                            capture_output=True, text=True, errors='replace')
         return r.returncode, (r.stdout + r.stderr).replace('\r', '')
     r = subprocess.run(['prlctl', 'exec', VM, '--current-user', 'cmd', '/c', f'call "{VCVARS}" >nul && {cmd}'],
@@ -66,11 +67,13 @@ UNRES = re.compile(r'unresolved external symbol (\S+)')
 def build(src, flags):
     """-> (dll path in a temp dir the caller must delete, {symbol: va}, link log) or (None, {}, log)"""
     job = uuid.uuid4().hex[:8]
-    d = os.path.join(XCHG_MAC, job)
+    # native Windows builds inside the repo (git-ignored); only the Mac needs the folder shared with the VM
+    d = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'matched', 'scratch', f'ltcg{job}') if os.name == 'nt' \
+        else os.path.join(XCHG_MAC, job)
     os.makedirs(d)
     name = os.path.basename(src)
     shutil.copy(src, os.path.join(d, name))
-    w = f'{XCHG_WIN}\\{job}'
+    w = f'"{d}"' if os.name == 'nt' else f'{XCHG_WIN}\\{job}'
     f = ' '.join(flags)
     rc, log = run_vm(f'cd /d {w} && cl /c /nologo {f} {name} /Fonogl.obj >cl1.txt 2>&1 & '
                      f'cl /c /nologo {f} /GL {name} /Fogl.obj >cl2.txt 2>&1')
