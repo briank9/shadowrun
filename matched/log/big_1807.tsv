@@ -1,0 +1,3 @@
+004f11a0	100.0	61	3	-	sinf/cosf locals, m[2] before m[5]
+0052a040	48.4	346	24	-	only push/pop esi placement differs (shrink-wrap); body = vf32 inlined with by-value Vec3 (LTCG?)
+00688a80	100.0	92	3	-	copy of 00697870 (party create request) + inline temp UserIndex (idx,name,vptr order)

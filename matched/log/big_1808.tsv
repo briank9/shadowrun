@@ -1,0 +1,3 @@
+00777da0	100.0	204	9	-	sister of 00777c60; two if/else stores via inline SetId(int&,r) to avoid jump threading
+007e0d20	77.1	295	17	-	layout from 007e0be0 dtor (TableRef x10 at 0x138); stuck on 15.2f xmm1 preload scheduling (cf. GliderModel 007e1cb0)
+008731c0	100.0	77	3	-	handle ResolveMid via Hnd::Get wrapper (keeps float stores before handle loads); inline Clamp/Lerp
