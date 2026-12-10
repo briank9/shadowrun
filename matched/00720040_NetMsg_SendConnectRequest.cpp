@@ -1,70 +1,77 @@
-// STATUS: 7.5% original is only 31 bytes (0x720040-0x72005f, next function Net_BuildAndSendMessage starts there); prologue (EH frame, alloca 0x404c, cookie) is right, body not contiguous/unverified
-// FUNCTION: 00720040 ?NetMsg_SendConnectRequest@@YAXHHED@Z
+// STATUS: 100.0% vs the FULL function (real size 466 = 0x720040-0x720212; TSV 31 here and bogus entry 0072005f/435 is its body) via matched/scratch/big_1862_full.py <file> <sym> 720040 466; check.py is capped by the TSV size
 namespace Netlib {
 struct Bitstream {
-    virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03(int a);
-    virtual void vf04();
-    Bitstream* ctor_dtor();
-    int field_04;
+    int pad[0x38 / 4 - 1];
+    virtual ~Bitstream();
+    void Begin(int a);                                  // 0x65cd70
+    void ReadBool(bool* b);                             // 0x65cca0
+    void WriteBool(bool* b);                            // 0x65cc60
+    void WriteBits(unsigned int* v, unsigned int n);    // 0x65d660
+    void WriteByte(unsigned char* v, unsigned int n);   // 0x65d5d0
+    void WriteBits32(unsigned int* v, unsigned int n);  // 0x65da80
+    void End();                                         // 0x65d140
+    int Mode() const { return pad[0]; }
 };
 }
-struct NetMessage {
-    Netlib::Bitstream base;
-    NetMessage(int n);
-    ~NetMessage();
+namespace Adept {
+struct NetMessage : Netlib::Bitstream {
+    unsigned char type;
+    unsigned char buffer[0x4000];
+    NetMessage(unsigned char t);
+    virtual ~NetMessage();
 };
-struct SecurityCookieDummy {};
-extern "C" unsigned int DAT_01106d90;
-extern "C" void* ExceptionList;
-bool Class_HasValidHandle44C(void*);
-int Class_GetHandleSlotField0x438();
-unsigned char Stub_ReturnTwo();
-void BitWriter_WriteBits(void* p, int n);
-void BitStream_ReadBool(char* p);
-void Bitset_AppendBit(char* p);
-unsigned Handle_QueryOrdinal();
-unsigned Wrap_GetOrdinal5020Value();
-void Bits_MaskLowAndStore(unsigned* p, int n);
-void Net_SendMessageChecked(NetMessage* m);
-void Network_CheckLockHoldTime();
-void __cdecl __security_check_cookie(unsigned int c);
+}
+inline void SerBool(Netlib::Bitstream& s, bool* b)
+{
+    if (s.Mode() == 2) s.ReadBool(b); else s.WriteBool(b);
+}
+void __cdecl Net_Lock();            // 0x631550
+void __cdecl Network_CheckLockHoldTime();   // 0x631560
+struct NetLockGuard {
+    NetLockGuard() { Net_Lock(); }
+    ~NetLockGuard() { Network_CheckLockHoldTime(); }
+};
+struct NetSender { void SendChecked(Adept::NetMessage* m); };   // 0x67ea10
+extern NetSender* g_netSender;      // 0x1278c34
 
-void NetMsg_SendConnectRequest(int a1, int a2, unsigned char p3, char p4) {
-    char local_buf[0x4034];
-    char cond = p4;
-    if (cond != 0) {
-        if (Class_HasValidHandle44C(local_buf + 0x8c)) return;
+struct ObjA {
+    int pad; unsigned short id;
+    unsigned char Stub();           // 0x93f0c0
+};
+struct ObjB {
+    int pad; unsigned short id;
+    bool HasValidHandle();          // 0x88e160
+    int GetHandle();                // 0x88e380
+    unsigned QueryOrdinal();        // 0x890d70
+    unsigned GetOrdinalValue();     // 0x890cb0
+};
+
+// FUNCTION: 00720040 ?NetMsg_SendConnectRequest@@YGXPAUObjA@@PAUObjB@@E_N@Z
+void __stdcall NetMsg_SendConnectRequest(ObjA* a, ObjB* b, unsigned char kind, bool local)
+{
+    if (local && b->HasValidHandle()) return;
+    Adept::NetMessage m(0x28);
+    unsigned short ia = a->id;
+    unsigned short ib = b->id;
+    if (b->GetHandle() == 1) kind = a->Stub();
+    m.Begin(0);
+    unsigned int w = ia;
+    m.WriteBits(&w, 0x10);
+    w = ib;
+    m.WriteBits(&w, 0x10);
+    union { unsigned char c; unsigned int i; } u;
+    u.c = kind;
+    m.WriteByte(&u.c, 8);
+    SerBool(m, &local);
+    if (!local) {
+        unsigned o = b->QueryOrdinal();
+        unsigned v = b->GetOrdinalValue();
+        w = o;
+        m.WriteBits32(&w, 0x20);
+        w = v;
+        m.WriteBits32(&w, 0x20);
     }
-    NetMessage m(0x28);
-    unsigned short uVar1 = *(unsigned short*)(a1 + 4);
-    unsigned short uVar2 = *(unsigned short*)(a2 + 4);
-    if (Class_GetHandleSlotField0x438() == 1) {
-        p3 = Stub_ReturnTwo();
-    }
-    m.base.vf03(0);
-    unsigned int w = uVar1;
-    BitWriter_WriteBits(&w, 16);
-    w = uVar2;
-    BitWriter_WriteBits(&w, 16);
-    unsigned char b = p3;
-    BitWriter_WriteBits(&b, 8);
-    if (m.base.field_04 == 2) {
-        BitStream_ReadBool(&cond);
-    } else {
-        Bitset_AppendBit(&cond);
-    }
-    if (cond == 0) {
-        unsigned uVar5 = Handle_QueryOrdinal();
-        unsigned uVar6 = Wrap_GetOrdinal5020Value();
-        w = uVar5;
-        Bits_MaskLowAndStore(&w, 0x20);
-        w = uVar6;
-        Bits_MaskLowAndStore(&w, 0x20);
-    }
-    m.base.vf04();
-    Net_SendMessageChecked(&m);
-    Network_CheckLockHoldTime();
+    m.End();
+    NetLockGuard g;
+    g_netSender->SendChecked(&m);
 }
