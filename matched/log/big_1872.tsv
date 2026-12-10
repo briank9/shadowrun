@@ -1,0 +1,3 @@
+0043a9b0	100.0	0	0	-	already MATCH in repo
+004fc990	96.7	189	17	-	real size 449 (TSV 442); xmm scheduling in cross x term; Cross(Vec3,Vec3) by value took 90->96.7
+005b1990	100.0	230	3	/O2 /Gy /EHsc /arch:SSE2 /MD	real size 453 (TSV 442); real STL vector clear + handle Resolve pre/mid
