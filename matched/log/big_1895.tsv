@@ -1,0 +1,3 @@
+00661430	96.5	1826	52	default	StateBlock read from Bitstream; v=0 init explains 2nd 'state' store (arg slot); esi/edi swap entry ptr vs &entry.n in loop remains
+00abaf40	100.0	195	13	/O2 /Gy	Havok x87 setInWorldSpace: calculatePerpendicularVector+normalize3+setCross+6x setRotatedInverseDir; perp.y/x/z self-assigns fix x87 operand ranking
+00b9520c	100.0	368	30	/O1 /Gy	XUI figure hit-test: Rec_InitTag03 + point list + bezier flatten into polygon sink + inverse xform; /O1 /Gy (not /Oy-) gives the lea ebp,[esp-0x74] frame; local data copy + &c[j] gives the param-slot induction ptr
