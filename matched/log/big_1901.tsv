@@ -1,0 +1,3 @@
+005929d0	100.0	85	2	/O2 /Gy /EHsc /arch:SSE2 /MD	ErrorLog+Resource load, real STL list push_back of resolved handle ids (mid-order Resolve), end cached in local
+005a7100	100.0	35	1	/O2 /Gy /EHsc /arch:SSE2 /MD	IdList (std::list+cursor) local; real STL push_back; mid-order Resolve
+005ca830	100.0	6	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched by an earlier batch (real STL vector<double>::_Insert_n); verified only
