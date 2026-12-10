@@ -1,0 +1,3 @@
+00433ae0	100.0	65	3	-	CSettings_Audio vf12, fresh write
+004f8190	100.0	289	16	/O2 /Gy /EHsc /arch:SSE2 /MD	ErrorLog job loader + real STL list push_back; cls/g/info named locals fixed regs
+00603e70	13.8	514	29	/O2 /Gy /EHsc /arch:SSE2 /MD	AStar open-list push (hash_set<unsigned> + list<Node*>); only reg alloc of this/src/id + vcall tail-merge choice differ (3-byte shift tanks score)

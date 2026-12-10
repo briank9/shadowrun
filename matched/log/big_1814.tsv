@@ -1,0 +1,3 @@
+00706140	100.0	68	1	-	CacheIter walks + handle Resolve pre order, align(16) Vec4 local
+009526e0	100.0	488	36	-	fields set via sub-struct inline method (Clock::Update) to force memory reload; I64 by-value operator= for hi-first copies; hi=0 written from outer fn
+009795d0	97.1	160	13	-	slot Reset inlines (Bounds::Init + 2 floats + flag) all match; only xor eax,eax scheduled before push esi in original (tried ctor, chained/local zero, sub-struct, ptr types, ref return)

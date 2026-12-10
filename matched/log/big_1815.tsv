@@ -1,0 +1,3 @@
+00491410	96.1	1129	33	/O2 /Gy /EHsc /arch:SSE2 /MD	Spooler dtor: real std::list push_back + CAS loop, volatile current/stop; stuck on temp-register rotation after Join
+0093fb00	100.0	73	1	-	WString temp + ResolveMid + 2x Resolve (templates 0087d490/004f1940)
+00bb4b13	100.0	199	9	/O1 /Oy- /Gy	TrueType outline->lines/cubics (misnamed); v[8] at function scope keeps p->x reloads; k=i; if(i++>end) k=first
