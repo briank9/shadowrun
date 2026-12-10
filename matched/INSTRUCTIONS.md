@@ -587,3 +587,15 @@ write gets rotated (test moved to the bottom), write it with an hkBool-style fla
   members puts it after the vptr store, 97.8%; 3-, 9-, 18-int or __int64 members also match (008b42c0).
 - Obfuscated-field loop pushing (a, b, 0) to 0xbbb56c: inline member `Set(unsigned v) { Ordinal_5021(a, b, v); }` on an array of class
   members; the eh vector ctor calls come from plain member arrays. Template for the class family: 00976ed0.
+
+## LESSONS FROM BIG 1893 (Dec 10)
+- `cvtss2sd xmm,[esp+N]` reloads of a local after its address went to a call (ours: movss + cvtps2pd): the original had LTCG info on
+  the callee. Define the callee in the same file as `__declspec(noinline)` taking const Vec3*; that also gives the final cvtsd2ss.
+  Declaring it noalias does not work (005f19a0, float part only). Untested: 005ea290.
+- `mov edi,[edi]` with the next temps in eax (ours: ecx/edx): read the field through an inline accessor, `path->Str()`
+  (0075a3e0 59.6->100%). Same trick as 00712f80.
+- `if (!res.IsValid()) {..} else {..}` with an inline bool helper puts the failure block first (je/ja); a direct `a == 0 || b <= 0`
+  moves it to the end (0075a3e0).
+- `Elem& n = data[i+1]` keeps `add eax,1`; binding the Vec3 member instead folds it into +0x38 (005f19a0).
+- Templates: handle Resolve + IoResource + ErrorLog -> 0075a3e0 / 0056d440; ClassData -> 0046c080, with `new Vec3[3]` 006d16f0 (/MD).
+- DEAD END 005f19a0: constant 1 kept in ebx for guard + idx+1. Statement order, lock guards, loop wraps, dead stores and LTCG all fail.
