@@ -1,0 +1,3 @@
+007e16c0	100.0	23	1	-	copy of GliderModel vf02 template
+00837370	100.0	58	1	-	handle Resolve mid order + Calm vf3B Obj layout
+008562e0	100.0	77	3	-	stdcall, Vec3 by value; CacheIter WITHOUT align(8) (and esp,-8 came anyway)

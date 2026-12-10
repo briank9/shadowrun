@@ -1,0 +1,3 @@
+007af190	100.0	128	7	-	out-ptr param + *out = Vec3(...) temp; align(16) Mat3x4 local, mid-order Resolve
+007d3390	100.0	34	1	-	static Vec4 guard + != via double; align(16) Mat3x4 local
+007fdcb0	100.0	283	3	-	virtual dtor; members ElemArray(delete[]) 0x230, RcHandle 0x294, HandleArray 0x298 from EH unwind map; long r = InterlockedDecrement() gives cmp eax,ebx
