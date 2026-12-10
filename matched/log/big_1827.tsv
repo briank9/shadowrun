@@ -1,0 +1,3 @@
+0044f9d0	100.0	58	2	-	double member zeroed (xorps/movsd)
+0054b280	70.2	185	13	-	thiscall float; SSE2 normalize/dot scheduling (dir.z load hoisted before sqrt) unsolved; float range=hi-lo local gives the x87 tail
+005a5db0	100.0	95	5	-	handle Resolve mid order; top-tested while loop for the sum so it==end merges with return 0; sum declared first
