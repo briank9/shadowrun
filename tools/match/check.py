@@ -8,10 +8,12 @@ The source marks each function it reproduces with a comment line right before it
     // FUNCTION: 00410ae0 ?Clear@List@@QAEXXZ     (optional: exact obj symbol, else the best-scoring one is used)
 Optional file-wide flags line (default: /O2 /Gy /EHsc /arch:SSE2):
     // FLAGS: /O2 /Gy
+Optional, only for code that was built with VS2005 RTM instead of SP1 (needs RTM installed, see SR_VCVARS_RTM):
+    // COMPILER: RTM
 Prints a score per function; on a mismatch, prints our asm and the original asm side by side.
 Exit status 0 when every claimed function is a 100% byte match.
 """
-import os, re, sys, tempfile, shutil
+import os, re, subprocess, sys, tempfile, shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -43,6 +45,22 @@ def parse(src):
         if m: flags = m.group(1).strip()
     return funcs, flags
 
+RTM_VCVARS = os.environ.get('SR_VCVARS_RTM', r'C:\vc8rtm\vcvars_rtm.bat')
+
+def wants_rtm(src):
+    """True if the source says `// COMPILER: RTM`: some statically linked library code (Havok) was built with VS2005 RTM
+    (14.00.50727.42), which differs from SP1 (.762, our standard) in a few x87 functions, e.g. 00abaf40"""
+    return any(re.match(r'\s*//\s*COMPILER:\s*RTM\b', l) for l in open(src, errors='replace'))
+
+def compile_rtm(src, out, flags):
+    """cl2005.py in its own process, so that SR_VCVARS is different without affecting other threads"""
+    r = subprocess.run([sys.executable, '-I', os.path.join(HERE, 'cl2005.py'), src, '-o', out, '--', *flags],
+                       capture_output=True, text=True, errors='replace', env={**os.environ, 'SR_VCVARS': RTM_VCVARS})
+    if r.returncode == 0 and os.path.exists(out): return 0, out
+    print((r.stdout + r.stderr).strip())
+    print(f'(this source needs VS2005 RTM: {RTM_VCVARS}; set SR_VCVARS_RTM if yours is somewhere else)')
+    return 1, None
+
 def check(src, flags=None, quiet=False, show=True):
     """-> list of (va, name, symbol, score, obj_len, exe_len); prints a report unless quiet"""
     funcs, fflags = parse(src)
@@ -52,7 +70,7 @@ def check(src, flags=None, quiet=False, show=True):
     tmp = tempfile.mkdtemp(prefix='srchk')
     try:
         obj = os.path.join(tmp, 'out.obj')
-        rc, made = compile_src(src, obj, flags.split())
+        rc, made = (compile_rtm if wants_rtm(src) else compile_src)(src, obj, flags.split())
         if not made:
             print(f'{src}: COMPILE FAILED'); return [(va, '?', None, 0.0, 0, 0) for va, _ in funcs]
         coff, pe, table = COFF(made), PE(EXE), load_funcs()

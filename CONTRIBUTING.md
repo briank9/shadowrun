@@ -47,7 +47,7 @@ something, sign in, or run an installer. Go one step at a time and confirm each 
 3. Clone the repo into this folder and set my git user name.
 4. Find my installed Shadowrun.exe (look in the usual Program Files / Microsoft Games folders, or ask me where
    the game is). It must be 17,565,064 bytes. Copy it to bin/Shadowrun.exe. Never commit bin/ or any game file.
-5. The compiler: Visual Studio 2005 with C++ (RTM or SP1). Check whether it is installed (vcvars32.bat). If it
+5. The compiler: Visual Studio 2005 with C++ and Service Pack 1 (SP1). Check whether it is installed (vcvars32.bat). If it
    is missing, explain to me in simple steps how to get and install it, and wait for me. If it is in a
    non-default place, set SR_VCVARS.
 6. Run `python3 -I tools/match/doctor.py` and fix whatever it reports until it ends with READY.
@@ -63,7 +63,8 @@ something, sign in, or run an installer. Go one step at a time and confirm each 
   `git clone https://github.com/briank9/shadowrun.git && cd shadowrun && git config user.name "<name>"`
 - **Game**: `bin/Shadowrun.exe` from the helper's own retail PC copy (2007, 17,565,064 bytes). `bin/` is
   git-ignored; never commit it or any game file.
-- **Tools on the Windows PC**: Visual Studio 2005 with C++ (RTM or SP1, both give identical bytes), Python 3.8+,
+- **Tools on the Windows PC**: Visual Studio 2005 with C++ and SP1 (`cl` must say 14.00.50727.762; RTM .42 differs
+  in a few functions; a source that only matches with RTM needs the line `// COMPILER: RTM`), Python 3.8+,
   and LLVM (`llvm-objdump` on PATH as `objdump`). If vcvars32.bat is not at the default path, set `SR_VCVARS`.
 - **Check**: `python3 -I tools/match/doctor.py` must end with `READY`.
 - **Talking to the helper**: assume no technical background. Say what you are doing and why in one or two plain
