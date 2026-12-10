@@ -1981,6 +1981,7 @@ matched/00464b20_Vector40_PushBack.cpp	2500bd55031e	00464b20	Vector40_PushBack	1
 matched/00464bb0_Vec_PushBack.cpp	35832f964fc8	00464bb0	Vec_PushBack	100.0	110
 matched/00464c20_std_length_error_ctor_dtor.cpp	5a8c19f7f020	00464c20	std::length_error::ctor_dtor	100.0	490
 matched/00465590_IntMap_FindInsertPos.cpp	f0bcfde71dd2	00465590	IntMap_FindInsertPos	100.0	185
+matched/00465830_CSettings_Control_PC_vf12.cpp	007da96b06d4	00465830	CSettings_Control_PC::vf12	100.0	1008
 matched/00465f00_CSettings_Control_PC_vf02.cpp	a8172b11f054	00465f00	CSettings_Control_PC::vf02	100.0	138
 matched/00465f90_CSettings_Control_PC_vf03.cpp	af7d5e9dcb96	00465f90	CSettings_Control_PC::vf03	100.0	416
 matched/00466130_List_InitEmptyHeadNodeB.cpp	7b40fe827e5f	00466130	List_InitEmptyHeadNodeB	100.0	43
@@ -6453,6 +6454,7 @@ matched/0059f850_std_bad_alloc_ctor_dtor.cpp	5e802905a5f8	0059f850	std::bad_allo
 matched/0059fa80_Array_CopyVec3Records.cpp	8405dbb16a6f	0059fa80	Array_CopyVec3Records	100.0	42
 matched/0059fab0_Vec_MoveBackward16.cpp	952ef083a05c	0059fab0	Vec_MoveBackward16	5.2	53
 matched/0059fb40_w_memmove_s.cpp	85ce7bcb115e	0059fb40	w_memmove_s	100.0	49
+matched/0059fb80_gaia_AreaOfOperation_vf02.cpp	bcdb32213eb4	0059fb80	gaia::AreaOfOperation::vf02	100.0	466
 matched/0059fd60_Obj_TestRadiusSubobject84.cpp	ef6e51f58ee8	0059fd60	Obj_TestRadiusSubobject84	100.0	31
 matched/0059fda0_Obj_FreeAndResetPtr.cpp	76c88dd11bd9	0059fda0	Obj_FreeAndResetPtr	100.0	46
 matched/0059fdd0_w_memmove_s.cpp	38c5ce523153	0059fdd0	w_memmove_s	100.0	56
@@ -9946,6 +9948,7 @@ matched/006bb4d0_PixelStorm_Feedback_vf02.cpp	702cbbf7eee8	006bb4d0	PixelStorm::
 matched/006bb680_PixelStorm_Feedback_ctor_dtor.cpp	910de5135538	006bb680	PixelStorm::Feedback::ctor_dtor	100.0	243
 matched/006bb780_Event_QueueHandleArgs.cpp	aec9d3b02b6b	006bb780	Event_QueueHandleArgs	100.0	121
 matched/006bb800_Handle_QueueEventOnObject.cpp	f15e97b7173f	006bb800	Handle_QueueEventOnObject	100.0	121
+matched/006bb880_Physics_ApplyGroundForce.cpp	b462466ec0e5	006bb880	Physics_ApplyGroundForce	100.0	466
 matched/006bba60_Handle_DispatchVfunc0xBC.cpp	f20940eaf110	006bba60	Handle_DispatchVfunc0xBC	86.4	110
 matched/006bc4b0_std_bad_alloc_ctor_dtor.cpp	afe51f7cdec9	006bc4b0	std::bad_alloc::ctor_dtor	100.0	250
 matched/006bc5b0_PixelStorm_Feedback_vf00.cpp	43ed2f29e2e2	006bc5b0	PixelStorm::Feedback::vf00	100.0	33
