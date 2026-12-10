@@ -1,0 +1,3 @@
+0052a710	100.0	600	3	-	Entity vf01: Component::vf01 base call, Resource local vcall via pointer, swap with temp
+00566950	100.0	420	4	-	thiscall; (double)x/o*scale math; ?: for the per-pass bases (if/else swapped xmm regs)
+005bb750	100.0	480	8	-	returns this; static identity Quat + memberwise op=; inline SetAddScale(a,b,extern const float); LengthSq as explicit double accumulation

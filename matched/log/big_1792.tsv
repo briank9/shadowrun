@@ -1,0 +1,3 @@
+0081c8b0	100.0	68	3	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL vector<Rec28>::resize(6,Rec(1.0f)); static zero Vec3 from extern const float
+0083ebb0	100.0	62	3	-	Resolve mid order + !(a>b) compares; vptr padded to 8 by double member
+008d0830	80.3	161	7	-	player id is an __int64 compare (fixed block layout); rest only g_mgr eax/ecx incl. LTCG lock-release lea shape

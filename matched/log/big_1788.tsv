@@ -1,0 +1,3 @@
+00604010	81.8	285	20	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 list/vector; clear() specialization declared extern, ~list without head reset (LTCG); push_back(m_c) out of line via IntVec cast; only diff tmp.end() cached in ebx
+00608eb0	100.0	89	4	-	ray probe; (float)(r*0.5) inline in the compare gives fmul/fstp/fld
+0064e0d0	70.0	250	16	-	BootClient, copy of sister 00648e40 + RemoveClient; stuck on this/reason ebx-ebp swap (spill choice) and PortAddress load scheduling
