@@ -1,0 +1,3 @@
+007263c0	97.7	209	14	-	obj/Ordinal esi-edi swap in loop (zero reg edi), all else matches
+007e2780	100.0	42	2	-	GliderModel vf02 template
+0089c660	100.0	112	5	-	real size 808 (TSV 425); BuyMenu vf33 CacheIter template, case 6 needs int local
