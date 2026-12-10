@@ -1,0 +1,3 @@
+00af6960	100.0	14619	21	/O2 /Gy	static reg-arg (ecx/edx) x87 Havok-style, caller in file; inner-scope Vec3 reuse, const-ref binding for fadd order
+00bb75a1	100.0	105	3	/O1 /Oy- /Gy /Gz	static reg-arg (eax/esi) callee of 00bb775a, caller in file; abs() intrinsic gives cdq/xor/sub
+005a4d40	50.3	219	6	-	WS by-value return; head/loop match (r via default ctor + inline operator=); return copy+dtor share one reg in original (LTCG-only shape?)
