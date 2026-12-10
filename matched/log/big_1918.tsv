@@ -1,0 +1,3 @@
+00692da0	63.7	404	55	default	log+new structure right; scratch regs rotated after the if-log join (z1: unconditional log fixes alloc vcall regs)
+006ba2f0	100.0	84	3	default	memcpy_s dllimport; unsigned loop index kept in arg slot (real size 471)
+00771390	37.7	1510	19	default	Sq length cvtsd2ss matches; SweepPair movss not fld; second compare comisd
