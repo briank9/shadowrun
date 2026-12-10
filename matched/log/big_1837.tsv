@@ -1,0 +1,3 @@
+006084b0	67.0	1100	23	-	float block after Table_LookupPair8 scheduled differently (x/z interleave, f*0.5 late)
+00845c00	100.0	600	14	-	CacheIter walk + switch; real size 440 (TSV 424)
+008f9080	100.0	300	2	-	memberwise Vec3 operator= gives the movss copies

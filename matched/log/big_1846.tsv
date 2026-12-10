@@ -1,0 +1,3 @@
+008a7ad0	100.0	130	8	-	ErrorLog+IoResource load, template 0058bc20; settings id via by-value inline helper
+004a9ec0	100.0	71	3	-	sister of 004ae6f0; min compares written x < mn.x (operand order)
+004ec290	100.0	14455	6	-	DynamicStream+ErrorLog create; ResId as 2 ints (no 8-align), count read into a local before the call
