@@ -1,0 +1,3 @@
+0043e3e0	100.0	96	5	-	hkBool unrotated loop + *h=1 written in every branch (no goto) fixed ebp/edi swap
+0052aae0	98.5	150	14	-	copy of 004b85c0 + arg factory at +0x44; one register rotation in factory call/null block unresolved
+005f0830	91.0	131	8	-	ctor w/ 3 inline class op new (bad_alloc); throw temps share one slot in ours vs 3 slots orig (LTCG shape?); /MD+<new>, forceinline, template NewObj no change
