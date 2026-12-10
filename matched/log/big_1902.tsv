@@ -1,0 +1,3 @@
+00788030	100.0	189	7	default	Key arg 12-byte struct (no char array, else /GS copies it); KeyRec 0x64; c_str() accessor for eax
+0078bf50	100.0	24	2	default	Quad emit; Vec4 explicit memberwise operator=, Vec2(a,b) temps for UVs, extern const floats
+00792500	45.5	242	21	default (ltcg.py tried)	ErrorLog + vector<Handle> push_back loop; Handle temp value forwarded across push_back in esi = LTCG artifact; ltcg.py forwards it but aligns frame (and esp,-8)
