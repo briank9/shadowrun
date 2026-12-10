@@ -1,0 +1,3 @@
+007d69d0	100.0	62	1	default	inline GetHandler(int key) by-value key in dead arg slot; Lookup from 007d9fd0
+007e25c0	100.0	84	1	default	copy of GliderModel::Load 007e1ed0 template, new field layout
+008ef0b0	49.3	513	58	default	Resource load + 2 stdcall spawners; pointer params = /GS shadow copies; shared tail-arg hoist before branch not reproduced (plain floats 47.3, POD V2 49.3)

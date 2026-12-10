@@ -1,0 +1,3 @@
+0044a310	100.0	900	14	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL vector clears; Job : POD base {a,b} + explicit operator= calling JB::operator= sets the strength-reduced field
+004be950	100.0	400	3	default	returns align(16) Vec4 by value (NRVO, eax=ret ptr); inline half->float union; real size 456 (TSV 448)
+00678be0	100.0	600	3	/O2 /Gy /EHsc /arch:SSE2 /MD	D3D renderer factory: class op new + bad_alloc, memcpy_s pp, CreateDevice, CreateQuery probe; PP copy via forceinline helper taking PP by value
