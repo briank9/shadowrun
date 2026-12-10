@@ -1,0 +1,3 @@
+00767c50	100.0	61	4	default	sister of DeathMatch vf01 / CTF vf02; Finder in a __forceinline VersionIndex() wrapper so it lands in a dead arg slot and c is pushed before Find
+00784860	100.0	47	1	default	Array<Array<E8>> assign without self-check, inline inner operator= (template 0046cbd0/00458360); E8 ctor out of line
+008eb890	100.0	41	1	default	~Damage: ResolveMid for +0x78/+0x84, ResolvePre (unsigned* ph) for array loops, HArr member dtors free, Mem_FreeOrRelease throw()

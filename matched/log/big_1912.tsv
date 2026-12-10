@@ -1,0 +1,3 @@
+0061a110	99.3	338	18	default	locked-tree find guard (noalias ctor keeps tree in edi) + new IoResource/ErrorLog register; only not-found unlock lea vs add differs
+00779170	100.0	74	2	default	srAI dtor: Vec/WS/NodeList members, mid-order Resolve; WS release via Rc()+Free() helpers
+00824450	95.2	289	38	default	copy of BindingMenu vf33 (CacheIter + Resolve); stuck on mode eax vs edx in the mode/kind switch (if-chains, switch, locals, accessors, inline helpers, types all tried)

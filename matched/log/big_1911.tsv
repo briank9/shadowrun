@@ -1,0 +1,3 @@
+00689aa0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already STATUS: MATCH (read-only, skipped)
+00b8dee4	100.0	967	43	/O1 /Oy- /Gy	RAII guard dtor inside if(cButtons-1<=8){...} plus ICF-twin Variant_Clear2 on the outer E_INVALIDARG; noinline XUIMessage::Init
+00bb5472	100.0	64	1	/O1 /Oy- /Gy	actually XMVector2Normalize (xboxmath no-intrinsics, all helpers __forceinline, selectany g_XMInfinity)
