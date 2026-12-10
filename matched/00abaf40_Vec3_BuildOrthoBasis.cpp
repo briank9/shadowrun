@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// COMPILER: RTM
 // FLAGS: /O2 /Gy
 #include <math.h>
 typedef float hkReal;
