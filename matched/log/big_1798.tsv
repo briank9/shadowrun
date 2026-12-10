@@ -1,0 +1,3 @@
+005ec330	100.0	0	0	-	already MATCH in repo
+0065fa90	100.0	157	4	-	fn-ptr vtables (edx=vptr,eax=slot); 4-byte Flag struct by value from byte; class op new Tag(5)
+00b8732f	100.0	70	5	/O1 /Oy- /Gy	wcscmp intrinsic; scheme copied to a local after GetBase (frees edi from phObj); joined in its own block -> dead param slot

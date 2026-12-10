@@ -1,0 +1,3 @@
+005ec190	100.0	59	4	-	hand-written operator= (byte member copied before loop), real size 414 (TSV 407)
+00859090	100.0	139	4	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL vector reserve/push_back; count local at function scope fixes slot, real size 414 (TSV 407)
+00b30560	100.0	96	2	/O2 /Gy	Havok hkInplaceArray<Elem,64> + setSize(1), x87; *p2 load declared before self->tol

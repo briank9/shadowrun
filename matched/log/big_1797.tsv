@@ -1,0 +1,3 @@
+00b9e98b	100.0	209	13	/O1 /Gy	EditCtl OnKey nested switch; void cases r=0;break + if(!(f&4)){if(f&2)Paste();}else Copy(); fixes cross-jump direction
+00420970	100.0	0	0	-	already MATCH in repo
+005277b0	100.0	103	2	-	copy of 0050e670 FilterSet template (Array<Handle>::Resize, chained Stream* Read)
