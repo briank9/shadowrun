@@ -1,0 +1,3 @@
+00bc3a10	100.0	49	1	/O2 /Gy /EHsc /MD	copy of sister 00bc3d70: unsigned data, x87 (no /arch:SSE2)
+00409920	100.0	5	0	-	already MATCH on disk (read-only), skipped
+00566270	100.0	108	21	default	Vec3-field matrix (a,b,c,t) + Pose struct; if(mode!=0){if(mode==8)call}else inline

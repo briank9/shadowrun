@@ -1,0 +1,3 @@
+00b378e0	100.0	88	4	/O2 /Gy	Havok x87 hull expander test; w.compareLessThan4(limit) mask
+00be1e80	80.9	353	18	/O2 /Gy	static esi/edi regs; 2x inlined rotatePoints (copy of 00b3d2e0 shape); loop2 x87 operand folding differs
+00bf1ff0	90.4	276	22	/O2 /Gy	Havok x87 twist angle: normalize(a+b) else b, cross x2, Math_Atan2Approx(c.cr, c.e); frame 16 short
