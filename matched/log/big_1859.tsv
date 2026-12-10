@@ -1,0 +1,3 @@
+006ab6c0	100.0	113	4	-	IoResource+ErrorLog loader (template 0058bc20); vcall on local via pointer; align16 Mat3x4 local
+00726be0	100.0	84	3	-	sister of 00726fc0; second sink read into a local before the inline Msg build
+007e7970	100.0	72	1	-	dtor, template 007e6d40; 9 Buf members + PoisonBlock, Mem_FreeOrRelease throw()

@@ -1,0 +1,3 @@
+005e7d30	100.0	186	10	-	thiscall board of 16 0x38-byte cells; range check via inline bool helper with separate returns; real size 460 (TSV 432)
+0066dcf0	99.5	350	33	-	two lazy logs sharing one guard; lv local fixes cfg compare; state push eax vs ecx left
+008a0740	100.0	91	3	-	serializer; one count var reused (lands in dead s arg slot), owner copy in own {} block (dead info slot)
