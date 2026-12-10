@@ -1452,6 +1452,7 @@ matched/004419e0_CStats_vf0C.cpp	4f051bcf85b0	004419e0	CStats::vf0C	100.0	60
 matched/00441a20_Scene_HandleMessage.cpp	54ba01dffccb	00441a20	Scene_HandleMessage	100.0	194
 matched/00441c90_CStatsList_ctor_dtor.cpp	1225d201bf60	00441c90	CStatsList::ctor_dtor	100.0	22
 matched/00441d10_CStatsList_vf02.cpp	992969dbf80a	00441d10	CStatsList::vf02	100.0	11
+matched/00441d20_CStatsList_vf05.cpp	488b8ff56235	00441d20	CStatsList::vf05	97.3	488
 matched/00441f10_CStats_vf15.cpp	b174a822c365	00441f10	CStats::vf15	100.0	8
 matched/00441f20_CStats_vf16.cpp	a904c3b23f07	00441f20	CStats::vf16	100.0	8
 matched/00441f30_IdTable_LookupValue.cpp	d7ac2b1761e3	00441f30	IdTable_LookupValue	100.0	69
@@ -18664,6 +18665,7 @@ matched/00b3a670_Mesh_WalkNeighborTriangles.cpp	adab77d09ab9	00b3a670	Mesh_WalkN
 matched/00b3b000_Plane_FromThreePoints.cpp	5adb7e550c22	00b3b000	Plane_FromThreePoints	74.7	376
 matched/00b3b1d0_Clip_PlaneTestRange.cpp	a619d091706b	00b3b1d0	Clip_PlaneTestRange	100.0	177
 matched/00b3b290_Arrays_ClearStrides.cpp	c5791a353c24	00b3b290	Arrays_ClearStrides	100.0	66
+matched/00b3b620_Collision_UpdateBestContact.cpp	6762fd419e97	00b3b620	Collision_UpdateBestContact	96.6	465
 matched/00b3be00_Vec3_IsFinite.cpp	eac051dd2e53	00b3be00	Vec3_IsFinite	96.4	56
 matched/00b3be40_Float4_IsFinite.cpp	1d5ae416cb54	00b3be40	Float4_IsFinite	96.4	56
 matched/00b3be80_Vec3_IsNearUnitLength.cpp	568f708cad15	00b3be80	Vec3_IsNearUnitLength	100.0	134
@@ -20302,6 +20304,7 @@ matched/00ba91ae_Map_InsertOrUpdateShortKey.cpp	0284df0ff37c	00ba91ae	Map_Insert
 matched/00ba9291_Slots_RemoveByKey.cpp	4c5810670b19	00ba9291	Slots_RemoveByKey	18.4	44
 matched/00ba92bd_Vec_ReleaseNonzeroEntries.cpp	a55ba486a711	00ba92bd	Vec_ReleaseNonzeroEntries	100.0	57
 matched/00ba95d3_Refcount_DecrementAndRelease.cpp	3e1b12585ef7	00ba95d3	Refcount_DecrementAndRelease	100.0	26
+matched/00ba95ed_Rect_FloorBoundsAndFetch.cpp	a19515b26bf6	00ba95ed	Rect_FloorBoundsAndFetch	100.0	465
 matched/00ba9811_Audio_SetupVoice.cpp	700cfde3ae53	00ba9811	Audio_SetupVoice	0.6	640
 matched/00ba9af6_Table_GetWordByKey.cpp	ee9171b00567	00ba9af6	Table_GetWordByKey	100.0	28
 matched/00ba9b73_Wrap_00ba9b12.cpp	7c8bb6a2f9c8	00ba9b73	Wrap_00ba9b12	100.0	8

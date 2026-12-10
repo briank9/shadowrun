@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-10 08:28 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-10 09:21 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 18,387 | 25,918 | `██████████████░░░░░░` 70.94% |
-| **Code bytes** | 1,960,041 | 5,695,086 | `███████░░░░░░░░░░░░░` 34.42% |
-| Close (90-99.9%) | 346 | | |
+| **Functions** | 18,388 | 25,918 | `██████████████░░░░░░` 70.95% |
+| **Code bytes** | 1,960,506 | 5,695,086 | `███████░░░░░░░░░░░░░` 34.42% |
+| Close (90-99.9%) | 348 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **17 functions/hour** (at this pace the remaining 7,531 would take ~19 days).
+Recent pace: **16 functions/hour** (at this pace the remaining 7,530 would take ~19 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **17 functions/hour** (at this pace the remaining 7,531 would take 
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,876 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,208 | 5,339 | `██████░░░░░░░░░` 41.4% |
-| 128-511 | 5,763 | 6,924 | `████████████░░░` 83.2% |
+| 128-511 | 5,764 | 6,924 | `████████████░░░` 83.2% |
 | 512-2047 | 117 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -64,11 +64,11 @@ Recent pace: **17 functions/hour** (at this pace the remaining 7,531 would take 
 
 ## Who is working on what
 
-_As of 2026-12-10 14:08 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-10 14:21 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 2: big_1919, big_1920 | 1,096 |
+| briank9 | 1: big_1920 | 1,097 |
 | Bryman360 | 13: big_1866, big_1873, big_1874, big_1875, big_1876, big_1877, big_1878, big_1879, big_1880, big_1881, big_1882, big_1883 ... | 797 |
 | EMERGx | 1: big_1904 | 30 |
 
@@ -76,18 +76,18 @@ _As of 2026-12-10 14:08 UTC (updated with every claim, renew and batch commit; a
 
 | address | function | bytes |
 |---|---|---:|
+| [00ba95ed](../matched/00ba95ed_Rect_FloorBoundsAndFetch.cpp) | `Rect_FloorBoundsAndFetch` | 465 |
 | [006ba2f0](../matched/006ba2f0_PixelStorm_BakedComponent_vf12.cpp) | `PixelStorm::BakedComponent::vf12` | 465 |
-| [008dfb90](../matched/008dfb90_Ai_IssueOrderEvent.cpp) | `Ai_IssueOrderEvent` | 455 |
 | [00847a20](../matched/00847a20_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 455 |
+| [008dfb90](../matched/008dfb90_Ai_IssueOrderEvent.cpp) | `Ai_IssueOrderEvent` | 455 |
+| [005929d0](../matched/005929d0_Connect_ParamErrorBase_ctor_dtor.cpp) | `Connect::ParamErrorBase::ctor_dtor` | 455 |
 | [0078bf50](../matched/0078bf50_Render_EmitQuadVertices.cpp) | `Render_EmitQuadVertices` | 455 |
 | [00788030](../matched/00788030_sr_CSrMessageBasedQosManager_vf0E.cpp) | `sr::CSrMessageBasedQosManager::vf0E` | 455 |
-| [005929d0](../matched/005929d0_Connect_ParamErrorBase_ctor_dtor.cpp) | `Connect::ParamErrorBase::ctor_dtor` | 455 |
 | [005a7100](../matched/005a7100_AIList_RebuildEntries.cpp) | `AIList_RebuildEntries` | 455 |
 | [00ae94a0](../matched/00ae94a0_Geom_BoxDistanceMetric.cpp) | `Geom_BoxDistanceMetric` | 464 |
 | [006d2a90](../matched/006d2a90_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 464 |
-| [005b9390](../matched/005b9390_Connect_ParamErrorBase_ctor_dtor.cpp) | `Connect::ParamErrorBase::ctor_dtor` | 465 |
-| [00a64620](../matched/00a64620_Tls_GetFloatAndCompute.cpp) | `Tls_GetFloatAndCompute` | 464 |
-| [00755960](../matched/00755960_sr_srGameType_vf84.cpp) | `sr::srGameType::vf84` | 464 |
 | [0093c740](../matched/0093c740_Netlib_DyconetConnectionIdentifier_ctor_dtor.cpp) | `Netlib::DyconetConnectionIdentifier::ctor_dtor` | 464 |
-| [00b8dee4](../matched/00b8dee4_MessageBox_Show.cpp) | `MessageBox_Show` | 460 |
-| [00767c50](../matched/00767c50_sr_srGameTypeCTF_vf01.cpp) | `sr::srGameTypeCTF::vf01` | 463 |
+| [00a64620](../matched/00a64620_Tls_GetFloatAndCompute.cpp) | `Tls_GetFloatAndCompute` | 464 |
+| [005b9390](../matched/005b9390_Connect_ParamErrorBase_ctor_dtor.cpp) | `Connect::ParamErrorBase::ctor_dtor` | 465 |
+| [00755960](../matched/00755960_sr_srGameType_vf84.cpp) | `sr::srGameType::vf84` | 464 |
+| [00779170](../matched/00779170_sr_srAI_ctor_dtor.cpp) | `sr::srAI::ctor_dtor` | 461 |
