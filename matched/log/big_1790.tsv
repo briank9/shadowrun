@@ -1,0 +1,3 @@
+007e46b0	100.0	51	3	-	TechModel deserializer; EquipmentModel vf01 Id-temp template, tmp+dummy share one local
+00adab00	100.0	103	6	-	real size 415 (TSV 404); sister of 00ada890; job struct built as a temp arg (stores land between arg pushes)
+00b2a970	100.0	24	1	/O2 /Gy	x87 Havok AABB from hkArray<hkVector4>; forceinline min2/max2 by value

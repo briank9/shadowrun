@@ -1,0 +1,3 @@
+004d6850	95.0	14523	13	-	voice AddVoiceData map walk; vcall loads /GS-shadowed arg before vptr chain (eax/edx swap); seconds include usage-limit pause
+005cffb0	100.0	121	2	-	ResolveMid + static Vec3 Max compared in double
+0064cf00	82.8	393	31	-	scheduling only: PushBack store order, g_alloc vs inner->st load order, Push temp store placement
