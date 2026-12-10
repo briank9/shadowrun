@@ -69,7 +69,7 @@ _As of 2026-12-10 04:09 UTC (updated with every claim, renew and batch commit; a
 | who | working on now | batches finished |
 |---|---|---:|
 | briank9 | - | 1,094 |
-| Bryman360 | 41: big_1836, big_1837, big_1840, big_1842, big_1843, big_1844, big_1845, big_1846, big_1847, big_1848, big_1849, big_1850 ... | 764 |
+| Bryman360 | 42: big_1836, big_1837, big_1840, big_1842, big_1843, big_1844, big_1845, big_1846, big_1847, big_1848, big_1849, big_1850 ... | 764 |
 
 ## Latest matches
 
