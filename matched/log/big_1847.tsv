@@ -1,0 +1,3 @@
+0056a530	100.0	57	1	-	thiscall base Save + Serialize vcalls
+007fc5b0	100.0	14428	2	-	OrderFormsrEvent spawner (sister 007fc760); Kind(3) temp, align16 Mat memberwise copy
+009427d0	67.0	274	21	-	float joined var spilled via x87 fld/fstp; per-branch call variant gets the float right but spills e2 (const 1 in bl)
