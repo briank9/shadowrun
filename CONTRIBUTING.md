@@ -66,6 +66,10 @@ something, sign in, or run an installer. Go one step at a time and confirm each 
 - **Tools on the Windows PC**: Visual Studio 2005 with C++ and SP1 (`cl` must say 14.00.50727.762; RTM .42 differs
   in a few functions; a source that only matches with RTM needs the line `// COMPILER: RTM`), Python 3.8+,
   and LLVM (`llvm-objdump` on PATH as `objdump`). If vcvars32.bat is not at the default path, set `SR_VCVARS`.
+- **Check the compiler version**: run `cl` in a VS2005 command prompt and read the version number.
+  `14.00.50727.762` is SP1: all set. `14.00.50727.42` is RTM: install Visual Studio 2005 Service Pack 1. Before
+  installing it, keep a copy of the RTM `VC` folder if you can, and afterwards re-run `check.py` on every match you
+  have not sent yet. `doctor.py` does not check this.
 - **Check**: `python3 -I tools/match/doctor.py` must end with `READY`.
 - **Talking to the helper**: assume no technical background. Say what you are doing and why in one or two plain
   sentences, ask before installing anything, and when something needs them (a click, a sign-in, an installer),
@@ -250,6 +254,14 @@ None of them is a reason to stop, to edit `tools/`, or to worry that your work w
 - **Functions that only match with whole-program optimisation (LTCG)** - e.g. a constructor whose EH frame has no
   state stores at all, or code where every temp register is rotated by one. `ltcg.py` can try, but if it does not
   get there, log the best score and move on.
+- **`check.py` says MATCH for you, but your PR is rejected for that function** - you are probably compiling with VS2005
+  RTM while the project uses SP1 (see section 1). Most functions come out the same with both, but not all. Switch to
+  SP1 and check again.
+- **A function that matches only with VS2005 RTM** - rare, so far only Havok code (00abaf40). Put `// COMPILER: RTM`
+  on the line under `// STATUS: MATCH`; `check.py` then uses RTM for that file and SP1 for everything else. Set
+  `SR_VCVARS_RTM` to a .bat file that sets up your RTM compiler. Do not try RTM on ordinary near-misses: 60 were
+  tested and none became a match. If you have no RTM, "COMPILE FAILED ... needs VS2005 RTM" on such a file is
+  expected; leave the file alone.
 - **`ltcg.py` runs for many minutes on a file that includes the real STL** - stop it after ~5 minutes and keep the
   plain-`cl` result.
 - **A compile that times out** ("COMPILE TIMEOUT") - the source made the optimiser loop; simplify it. Not a tool bug.
