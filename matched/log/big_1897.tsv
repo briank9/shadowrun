@@ -1,0 +1,3 @@
+008554d0	100.0	708	2	default	Save: vector<Item*> counts + item->Save, sister of 00858c60
+00534b00	100.0	784	9	/O2 /Gy /EHsc /arch:SSE2 /MD	mis-labelled: DynamicVB pool Get(count, format) over std::map<uchar,VBSet>; inline class op new + bad_alloc, ctor throw()
+0081dcc0	100.0	290	18	default	Resolve mid + Range::Lerp(RandUnit()) copied from sister 0081d190; tail vcall needs Mode* local for early pops

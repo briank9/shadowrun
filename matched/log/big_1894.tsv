@@ -1,0 +1,3 @@
+0044e8d0	100.0	1351	1	default	if-chain of 5 stdcall blocks; last case via non-inline Holder::ForwardFiveToMember thiscall (timer included initial reading)
+00886070	100.0	43	2	default	D3DXFLOAT16 ctor template (00885d70); (float)((double)a+b) for the cvtps2pd/addsd sum; named end local fixes store order
+0085d090	100.0	99	2	default	stdcall (ret 8, 2nd arg = crc seed); mid-order Resolve; local DynamicStream, vf09 non-virtual, Seek via Stream* to stop devirtualisation; dead arg slot reused for type
