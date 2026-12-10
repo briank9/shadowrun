@@ -6,6 +6,7 @@ import hashlib, os, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE)          # python -I leaves the script's folder off sys.path
 EXE_SHA256 = 'c03c4e4e5b04ed972b013b5a124c8e37b339b5c58a1ae82ff1f2c0df95e6d567'   # Shadowrun.exe, PC retail 2007
 ok = True
 
@@ -39,7 +40,6 @@ else:
     if not shutil.which('prlctl'):
         say(False, 'Parallels (prlctl)', 'Mac needs Parallels Desktop with a Windows VM that has VS2005 installed')
     else:
-        sys.path.insert(0, HERE)
         from cl2005 import VM                                     # noqa: E402
         r = subprocess.run(['prlctl', 'list', '-i', VM], capture_output=True, text=True)
         say(r.returncode == 0 and 'State: running' in r.stdout, f'Parallels VM {VM} running',
