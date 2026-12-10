@@ -1,0 +1,3 @@
+0089cc50	100.0	87	2	default	copy of Condition_Equipment vf33 shape; Resolve by pointer+value (const& gave add eax,0x10)
+008bb8a0	100.0	0	0	/MD (existing)	already STATUS: MATCH (pvs5 real STL _Insert_n), skipped
+00b86a58	32.4	515	56	/O1 /Oy- /Gy	calls/frame/branches right; stuck on register choice for the '..' walk pointer vs path (p mem-home with per-step store vs orig single store after loop); decl-order perms, helpers, index form, base-slot reuse all tried

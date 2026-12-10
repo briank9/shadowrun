@@ -1,0 +1,3 @@
+00710f70	100.0	210	10	default	srApplication vf22: Hnd mid-order Resolve + ErrorLog; switch cases each call IO_ConstructStreamAndCall into the reused Res* var (tail-merged)
+007207e0	100.0	34	2	default	NetMessage(0x29) + 2x WriteBits16 + 5x inline SerBool(char*) helper; copy of 007209b0
+007e3c40	100.0	219	22	default	MagicModel ctor: Pair{ctor zero, op=} members; float t=0.0f declared FIRST in body, f7c/f90 are ints set via *(int*)&t (gives early xorps + [esp+8] bit copies)
