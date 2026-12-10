@@ -1,0 +1,3 @@
+00b90a0a	100.0	130	6	/O1 /Oy- /Gy	new R12[n]/new Variant[n] with class op new[]; each OOM test own {hr=E;goto fail;}; static register-ABI Chain helper in file
+00459860	100.0	0	0	-	already MATCH in repo
+004ed840	99.1	172	9	-	real size 423 (TSV 417); local HList + ScopedLock + CacheIter + mid-order Resolve; handle via const unsigned& keeps HRef null test; 2nd CacheIter &l in ecx vs eax (stuck like 0051cc40)
