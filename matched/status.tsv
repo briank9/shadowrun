@@ -10629,6 +10629,7 @@ matched/00712ca0_Wrap_ErrSize28.cpp	6115d65aa389	00712ca0	Wrap_ErrSize28	100.0	1
 matched/00712cc0_Handle_ResolveAtOffset0B.cpp	3ea77a5b2b35	00712cc0	Handle_ResolveAtOffset0B	100.0	69
 matched/00712d50_Audio_PlayUiSoundForMessage.cpp	5401fb14e50e	00712d50	Audio_PlayUiSoundForMessage	100.0	200
 matched/00712e20_Map_EventCodeToSoundId.cpp	edbd3c78ef66	00712e20	Map_EventCodeToSoundId	100.0	348
+matched/00712f80_Format_LookSensitivityEntries.cpp	d18287916c5a	00712f80	Format_LookSensitivityEntries	100.0	449
 matched/00713bd0_State_TransitionCheck.cpp	72bd7c39164b	00713bd0	State_TransitionCheck	100.0	266
 matched/00713d90_Thunk_00712180.cpp	bf6a704515aa	00713d90	Thunk_00712180	100.0	22
 matched/00713db0_PCNetwork_RaceIdentifier_ctor_dtor.cpp	f0fcfa45ca43	00713db0	PCNetwork::RaceIdentifier::ctor_dtor	100.0	143
@@ -15413,6 +15414,7 @@ matched/008b3fa0_sr_srMissionDeathMatch_vf00.cpp	5d3188847b8e	008b3fa0	sr::srMis
 matched/008b40c0_std_bad_alloc_ctor_dtor.cpp	590b767ec50b	008b40c0	std::bad_alloc::ctor_dtor	100.0	253
 matched/008b41c0_Global_ReleaseObj_01959e10.cpp	6cac1918c1d8	008b41c0	Global_ReleaseObj_01959e10	100.0	29
 matched/008b4290_sr_srMissionExtraction_vf00.cpp	89d9f763d1d0	008b4290	sr::srMissionExtraction::vf00	100.0	33
+matched/008b42c0_sr_srMissionExtraction_ctor_dtor.cpp	67c79dae9df8	008b42c0	sr::srMissionExtraction::ctor_dtor	100.0	449
 matched/008b4490_sr_srMissionExtraction_vf01.cpp	c52525acac06	008b4490	sr::srMissionExtraction::vf01	100.0	360
 matched/008b4600_sr_srMissionExtraction_vf02.cpp	502721e930c0	008b4600	sr::srMissionExtraction::vf02	100.0	255
 matched/008b4700_Obj_ClearMatchingSlots.cpp	ac319cfca80d	008b4700	Obj_ClearMatchingSlots	100.0	250
@@ -16958,6 +16960,7 @@ matched/00976990_Net_ParseProfileMessage.cpp	bc6b998c8772	00976990	Net_ParseProf
 matched/00976af0_Ordinal_DispatchFlaggedSelection.cpp	25e90c99ed71	00976af0	Ordinal_DispatchFlaggedSelection	100.0	174
 matched/00976d30_Ordinal_InitResourceLinks.cpp	35c1a7d4b3cc	00976d30	Ordinal_InitResourceLinks	51.0	240
 matched/00976e20_w_Ordinal_5020.cpp	494cbd083977	00976e20	w_Ordinal_5020	100.0	49
+matched/00976ed0_Init_ResetObfuscatedFields.cpp	40444a02814b	00976ed0	Init_ResetObfuscatedFields	100.0	449
 matched/00977330_Stats_CountGameonSuffix.cpp	7b4484dc0219	00977330	Stats_CountGameonSuffix	100.0	360
 matched/009781c0_Net_SerializeStateBitstream.cpp	d4978eab31a3	009781c0	Net_SerializeStateBitstream	100.0	328
 matched/00978310_Renderer_CopySlotState.cpp	9aef4afd4d6d	00978310	Renderer_CopySlotState	52.2	259
