@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-09 13:46 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-09 19:44 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 18,085 | 25,918 | `██████████████░░░░░░` 69.78% |
-| **Code bytes** | 1,831,515 | 5,695,086 | `██████░░░░░░░░░░░░░░` 32.16% |
-| Close (90-99.9%) | 303 | | |
+| **Functions** | 18,247 | 25,918 | `██████████████░░░░░░` 70.40% |
+| **Code bytes** | 1,897,945 | 5,695,086 | `███████░░░░░░░░░░░░░` 33.33% |
+| Close (90-99.9%) | 322 | | |
 
 ## Over time
 
 ![history](history.svg)
 
-Recent pace: **25 functions/hour** (at this pace the remaining 7,833 would take ~13 days).
+Recent pace: **19 functions/hour** (at this pace the remaining 7,671 would take ~17 days).
 
 ## By function size
 
@@ -23,7 +23,7 @@ Recent pace: **25 functions/hour** (at this pace the remaining 7,833 would take 
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,876 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,208 | 5,339 | `██████░░░░░░░░░` 41.4% |
-| 128-511 | 5,461 | 6,924 | `████████████░░░` 78.9% |
+| 128-511 | 5,623 | 6,924 | `████████████░░░` 81.2% |
 | 512-2047 | 117 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
@@ -36,25 +36,25 @@ Recent pace: **25 functions/hour** (at this pace the remaining 7,833 would take 
 
 | area | done | total | |
 |---|---:|---:|---|
-| `Obj` | 1,107 | 1,596 | `██████████░░░░░` 69.4% |
-| `std::bad_alloc` | 1,127 | 1,381 | `████████████░░░` 81.6% |
+| `Obj` | 1,113 | 1,596 | `██████████░░░░░` 69.7% |
+| `std::bad_alloc` | 1,137 | 1,381 | `████████████░░░` 82.3% |
 | `Wrap` | 873 | 983 | `█████████████░░` 88.8% |
-| `unnamed (FUN_...)` | 537 | 954 | `████████░░░░░░░` 56.3% |
-| `Class` | 447 | 646 | `██████████░░░░░` 69.2% |
-| `Vec` | 459 | 590 | `████████████░░░` 77.8% |
-| `List` | 403 | 506 | `████████████░░░` 79.6% |
+| `unnamed (FUN_...)` | 543 | 954 | `█████████░░░░░░` 56.9% |
+| `Class` | 451 | 646 | `██████████░░░░░` 69.8% |
+| `Vec` | 461 | 590 | `████████████░░░` 78.1% |
+| `List` | 404 | 506 | `████████████░░░` 79.8% |
 | `Global` | 422 | 455 | `██████████████░` 92.7% |
-| `Tree` | 421 | 452 | `██████████████░` 93.1% |
+| `Tree` | 422 | 452 | `██████████████░` 93.4% |
 | `w` | 397 | 435 | `██████████████░` 91.3% |
 | `Array` | 294 | 373 | `████████████░░░` 78.8% |
-| `Table` | 183 | 297 | `█████████░░░░░░` 61.6% |
-| `Xui` | 213 | 295 | `███████████░░░░` 72.2% |
+| `Table` | 184 | 297 | `█████████░░░░░░` 62.0% |
+| `Xui` | 217 | 295 | `███████████░░░░` 73.6% |
 | `std::length_error` | 225 | 227 | `███████████████` 99.1% |
 | `Stub` | 218 | 220 | `███████████████` 99.1% |
-| `Vector` | 184 | 215 | `█████████████░░` 85.6% |
+| `Vector` | 185 | 215 | `█████████████░░` 86.0% |
 | `Thunk` | 191 | 212 | `██████████████░` 90.1% |
-| `Net` | 97 | 202 | `███████░░░░░░░░` 48.0% |
-| `Map` | 156 | 201 | `████████████░░░` 77.6% |
+| `Net` | 102 | 202 | `████████░░░░░░░` 50.5% |
+| `Map` | 157 | 201 | `████████████░░░` 78.1% |
 | `Init` | 156 | 182 | `█████████████░░` 85.7% |
 | `Handle` | 133 | 161 | `████████████░░░` 82.6% |
 | `sr::Biped` | 92 | 154 | `█████████░░░░░░` 59.7% |
@@ -64,29 +64,29 @@ Recent pace: **25 functions/hour** (at this pace the remaining 7,833 would take 
 
 ## Who is working on what
 
-_As of 2026-12-09 23:41 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-10 00:45 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
 | briank9 | - | 1,094 |
-| Bryman360 | 82: big_1766, big_1768, big_1769, big_1770, big_1771, big_1772, big_1773, big_1774, big_1775, big_1776, big_1777, big_1778 ... | 692 |
+| Bryman360 | 10: big_1836, big_1837, big_1840, big_1842, big_1843, big_1844, big_1845, big_1846, big_1847, big_1848 | 764 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
-| [00bdcb90](../matched/00bdcb90_Math_QuadraticForm.cpp) | `Math_QuadraticForm` | 392 |
-| [00a9aa80](../matched/00a9aa80_Havok_SetAngMotorAttributes.cpp) | `Havok_SetAngMotorAttributes` | 395 |
-| [00a816b0](../matched/00a816b0_Collide_SphereSphereTest.cpp) | `Collide_SphereSphereTest` | 392 |
-| [0097de10](../matched/0097de10_Math_RoundPairToInt.cpp) | `Math_RoundPairToInt` | 392 |
-| [0091c1c0](../matched/0091c1c0_Anim_ComputeFadeAlpha.cpp) | `Anim_ComputeFadeAlpha` | 394 |
-| [00899d00](../matched/00899d00_sr_Condition_BindingMenu_vf33.cpp) | `sr::Condition_BindingMenu::vf33` | 395 |
-| [0082fa80](../matched/0082fa80_Init_ResetFieldsFromGlobals.cpp) | `Init_ResetFieldsFromGlobals` | 393 |
-| [007c4fb0](../matched/007c4fb0_Input_RouteSlotCommand.cpp) | `Input_RouteSlotCommand` | 394 |
-| [00788c90](../matched/00788c90_Netlib_Moniker_ctor_dtor.cpp) | `Netlib::Moniker::ctor_dtor` | 393 |
-| [0077de10](../matched/0077de10_sr_srPlayer_vf33.cpp) | `sr::srPlayer::vf33` | 393 |
-| [0074b160](../matched/0074b160_Net_DispatchMessageByType.cpp) | `Net_DispatchMessageByType` | 395 |
-| [00633ff0](../matched/00633ff0_Session_ModifySession.cpp) | `Session_ModifySession` | 396 |
-| [00617580](../matched/00617580_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 395 |
-| [00572480](../matched/00572480_Elemental_AtomList_vf01.cpp) | `Elemental::AtomList::vf01` | 397 |
-| [004d9d10](../matched/004d9d10_Worker_InitCriticalAndEvent.cpp) | `Worker_InitCriticalAndEvent` | 396 |
+| [00bcbb60](../matched/00bcbb60_Mesh_RecursiveSubdivide.cpp) | `Mesh_RecursiveSubdivide` | 408 |
+| [00bc7cd0](../matched/00bc7cd0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 418 |
+| [00bc3d70](../matched/00bc3d70_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 424 |
+| [00bc3be0](../matched/00bc3be0_Sample_RandomIntsRoundedSorted.cpp) | `Sample_RandomIntsRoundedSorted` | 397 |
+| [00bc3870](../matched/00bc3870_Sample_RandomSortedFloats.cpp) | `Sample_RandomSortedFloats` | 410 |
+| [00bb75a1](../matched/00bb75a1_Raster_FlushSpanCoverage.cpp) | `Raster_FlushSpanCoverage` | 401 |
+| [00bb73f7](../matched/00bb73f7_Raster_EmitSpanPoints.cpp) | `Raster_EmitSpanPoints` | 412 |
+| [00bb6af3](../matched/00bb6af3_Span_ProcessRunsCallback.cpp) | `Span_ProcessRunsCallback` | 402 |
+| [00bb4b13](../matched/00bb4b13_Texture_EncodeBC1Block.cpp) | `Texture_EncodeBC1Block` | 414 |
+| [00b9e98b](../matched/00b9e98b_Xui_DispatchNodeOpByType.cpp) | `Xui_DispatchNodeOpByType` | 407 |
+| [00b99017](../matched/00b99017_Xui_ProcessVisualProperties.cpp) | `Xui_ProcessVisualProperties` | 420 |
+| [00b90a0a](../matched/00b90a0a_Obj_AllocParallelArrays.cpp) | `Obj_AllocParallelArrays` | 416 |
+| [00b8bc38](../matched/00b8bc38_Xui_OnEventMessage.cpp) | `Xui_OnEventMessage` | 417 |
+| [00b8732f](../matched/00b8732f_Asset_ResolveMemorySectionUrl.cpp) | `Asset_ResolveMemorySectionUrl` | 408 |
+| [00b833aa](../matched/00b833aa_Xui_QueryAndBindValue.cpp) | `Xui_QueryAndBindValue` | 403 |
