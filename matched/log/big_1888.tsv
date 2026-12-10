@@ -1,0 +1,3 @@
+00541010	7.8	1500	19	default (+ltcg.py 7.6, /Os,/O1,/Ox)	retry: source verified vs asm (same corners/loop/frame/thiscall); ltcg.py does not reproduce pushes-up-front, lea ebx,[ebp+8], movaps copy, no loop pad - codegen only (PGO/size LTCG?)
+005873c0	100.0	72	1	default	MATCH; ItemList from sister 005875b0, case blocks in layout order; real size 494 (TSV 449)
+005c7c80	100.0	25	1	default	MATCH; copy of sister 005bb950 (Ustr_Compare chain), last one as ?: -1 : 12
