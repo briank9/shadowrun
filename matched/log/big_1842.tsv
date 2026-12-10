@@ -1,0 +1,3 @@
+005742b0	100.0	216	10	-	Array<E>::operator= inline in outer operator=; NodeRef op= via named TestNode* local; real size 431 (TSV 426)
+0058d010	100.0	56	2	-	pre-order Resolve for area handles, mid-order for link handles; real size 432 (TSV 426)
+005fd010	24.2	14603	19	-	same structure; only eax/edi swap of slot word vs masked id (shifts 3 bytes, score low); goto shares return-true block
