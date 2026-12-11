@@ -1,0 +1,3 @@
+0097e940	100.0	21	1		Ser template 009807b0 + cdecl x87 Lerp_ByBitFraction with extern const floats
+006697b0	99.2	130	14		lazy-log x2 with shared static guard written in-body; Handle Valid()/operator== copy fields first; 'int lv = cfg->level; if (level >= lv)'; stuck on spill reload order ebx/edi
+0045e690	54.0	700	41	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 vector<pair<WString,WString>,GameAlloc> (_SECURE_SCL 0) + _alloca/wcsnlen/wcscpy_s/wcstok_s; in-file push_back body gives the register-cached pair dtors; stuck on erase-temp slot and one copy reg (ltcg.py: command line too long)

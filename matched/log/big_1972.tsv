@@ -1,0 +1,3 @@
+00b4cd60	100.0	330	13	/O2 /Gy /arch:SSE2	hkPackfileWriter::addObject; hkPointerMap wrapper with __forceinline hasKey (reads hashMod via map ptr), if(pointer){..}else{..} block order
+00ba6b7f	42.3	1500	27	/O1 /Oy- /Gy	x87 2x2 average; explicit (o&mask)|sum form + Grid built from 4 scalar params gives right consts/frame; stuck on (x>>2) CSE and dead-param slot choice
+00a60da0	82.1	2400	38	/O2 /Gy	hkMoppEmbeddedShape query (x87): lea/and edx = __declspec(align(16)) int buf[16] + manual ((p+15)&~15) cast, hkVector4 align16; only prologue f18/esi scheduling left
