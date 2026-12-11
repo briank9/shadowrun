@@ -1,0 +1,15 @@
+005430d0	100.0	120	2		factory new CameraState: Base(int) out-of-line ctor + derived vptr class, placement new
+005488f0	100.0	10	1		already matched
+0054d6f0	63.2	240	7		x87 Vec3 copy; arg a edx load scheduled later than original
+0058fd60	100.0	10	1		already matched
+00591c10	100.0	10	1		already matched
+00594460	100.0	150	4		loop of 16 slots; last short member volatile moved the lea ecx after stores; returns this
+005a2560	100.0	100	3		real virtual slot 0x1a8 via dummy-virtual base
+005a9030	100.0	60	1		switch 5/6/7 on thiscall members
+005a9570	100.0	10	1		already matched
+005d2b20	100.0	10	1		already matched
+0060c200	91.2	420	10		only order of first two loads differs (volatile data read gives fld/fstp shape)
+00638170	100.0	60	1		copy of List_ClearAllNodes template
+00639f60	100.0	30	1		same template, tag 0x37
+0064cd70	100.0	200	3		mid->h pointer then sub+8 sentinel; k ? &k->id : 0
+00654fd0	100.0	30	1		same template, links at +0x40

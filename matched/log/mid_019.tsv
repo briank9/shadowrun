@@ -1,0 +1,15 @@
+00959200	20.2	600	9	 default	switch skeleton size matches (756); esi/edi swap this vs target, check.py stops at jump table
+00a1288c	94.1	420	8	/O1 /Oy- /hotpatch /Gy	strsafe StringCopyWorkerW; only movzx vs mov cx and cmp [cch],0 imm differ
+00a4cd40	97.1	240	6	 default	only final add edx,eax vs add eax,edx (m+i order)
+00abe620	97.1	200	5	 default	only out-ptr reg ecx vs eax at the exit store
+00b7506d	100.0	60	1	/O1 /Oy- /Gy	swscanf 4 floats into local struct, no GS
+00b76fcb	100.0	300	6	/O1 /Oy- /Gy	out param is the handle arg slot (Resource_GetByHandle(r,&r)); read back via *(Rec* volatile*)&r to get esi
+00b7700f	100.0	10	1	/O1 /Oy- /Gy	twin of 00b76fcb field +8
+00b77053	100.0	10	1	/O1 /Oy- /Gy	twin of 00b76fcb field +0xC
+00b813d2	100.0	60	1	/O1 /Gy	plain stdcall with throw-free checks
+00b81ac1	100.0	60	1	/O1 /Oy- /Gy	out param kept in esi; Resource_GetByHandle(r,&out) reuses arg slot
+00b86a14	100.0	60	1	/O1 /Gy	#pragma intrinsic(wcslen) gives inline loop
+00b9b2fa	100.0	60	1	/O1 /Gy	thiscall member ret 4; memset non-intrinsic (call)
+00402ad0	100.0	20	1	 default	already matched (verified)
+00421e20	100.0	90	2	 default	int return (xor eax,eax; mov [g],eax): Ghidra void is really int 0
+00422a70	100.0	20	1	 default	already matched (verified)
