@@ -1,0 +1,15 @@
+0050c3f0	100.0	39	5		zero-init members with Z(volatile) sub-structs + volatile plain stores
+00525630	100.0	150	1		vf01 serializer: Base::vf01(s, Id(id,tbl), c); then member Load
+0053c990	100.0	120	1		plain member returning this; frees b then a (asm order = free +8 first), flags&1 frees this
+00563280	100.0	60	1		14-arg cdecl forward with four 0s inserted
+00572620	100.0	200	3		factory new(tag) T(g) ; class size 0x80 incl base 0x70
+00603820	100.0	150	3		forceinline List::Free() on sub-object at +4 (free +4 field, ClearAll)
+006063c0	100.0	150	2		local Bounds with int pad[5] (no /GS) ; cdecl decode ; float copy
+0063b120	100.0	60	1		four thiscall members of this forwarding char* p+off
+00654050	100.0	100	1		bool r=false; stdcall Ordinal_70 12 args; members passed as pointers
+00656500	100.0	200	3		inline list-header ctor L() with local Node* n=&node (sentinel list at +0x2718)
+0066b930	83.6	500	10		hkBool top-test loop + volatile 32-bit head reads + dead volatile hi store; edx/ebx swap left
+00751fa0	53.7	700	10		vcall slot 0x6a via dummy base; sete not reproduced (compiler folds the 1 into ecx)
+006d7920	100.0	90	1		base vf0F then *out = sinf(curve->Eval(a)) (x87 _CIsin)
+0074ea90	100.0	10	0	/MD	already matched
+00791d20	100.0	10	0	/MD	already matched
