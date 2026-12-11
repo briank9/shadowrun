@@ -1,0 +1,3 @@
+00b8518d	100.0	94	4	/O1 /Oy- /Gy	cleanup duplicated per exit (tail-merged after first test); !p ? 0 : p->count
+00511ef0	100.0	51	2	default	Array<P8>::operator= + Array<Ref>::Resize (template 00954790); implicit 8-byte copy; real size 496
+005c05c0	49.5	17322	15	default	sister 005c0470 + inline Vec3 diff/LengthSq; first-in-source branch gets x/y xmm role swap (known stuck shape); tried ref/ptr helper, ctor vs stores, flipped compare, branch swap, shared dsq/ptrs

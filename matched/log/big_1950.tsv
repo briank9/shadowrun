@@ -1,0 +1,3 @@
+005954d0	72.3	520	31		Pool::Add find/reuse/grow; inline new[] + Resize; stuck on 2nd-loop index reg (edi vs ebx) and slot store addressing
+005aca70	24.6	160	12		structure exact (ItemList x2 + CacheIter walk, switch on mode); only diff: original enregisters constant 1 in ebx, entry in ebp
+006a4270	100.0	57	1		Stream serializer (template 007216f0 PlayerIdentifier + inline mode==2 Read/Write helpers)
