@@ -1,0 +1,3 @@
+00477af0	99.2	124	10	default	earlier partial kept; early-exit 'count2=n;ret' tail is cross-jumped in ours, duplicated in original (if/else, inline helper, volatile all fail)
+00427050	100.0	29	1	/O2 /Gy /EHsc /arch:SSE2 /MD	class op new TLS heap+bad_alloc, ctor throw(), op delete(void*,int) -> no EH frame
+00abd590	100.0	134	7	/O2 /Gy	sister of 00abd260 (hkGenericConstraintData cmd); d->x self-copy = volatile read in set()
