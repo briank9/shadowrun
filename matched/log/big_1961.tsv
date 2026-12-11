@@ -1,0 +1,3 @@
+00456550	100.0	17235	2	default	switch with shared tail; positive flag tests first; CRT template wrappers as externs
+00623570	66.4	242	58	default	hkpRigidBody motion/inertia loop; all code matches except xmm0/xmm1 role of min result (missing movaps copy shifts rest)
+00632c30	100.0	93	5	default	lazy-log template from 00631360; times as {lo,hi} structs (hi=0 const gives xor reg), keepalive diff with volatile hi

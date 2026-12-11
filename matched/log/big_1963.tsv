@@ -1,0 +1,3 @@
+00444010	100.0	37	2	/O2 /Gy /EHsc /arch:SSE2 /MD	VS2005 std::_Unguarded_partition, Rec with WS@0xa4 (from 004436d0) + fn-ptr pred
+004a73d0	100.0	41	3	/Od /Gy /arch:SSE2	real ctor deriving AnimState (004a6f20), member stores in asm order
+006577d0	100.0	97	6	default	lazy GsLog + list walk; ShouldRemove() bool r chain gives sete; SessionInfo id as uchar[8] gives /GS cookie; ItemList base at +0x2718 gives null-checked lea

@@ -1,0 +1,3 @@
+00ae9670	100.0	35	1	/O2 /Gy /EHsc	copy of sister 00ae94a0, Process split into two thiscalls
+00ae4c70	99.2	1200	26	/O2 /Gy /EHsc	static eax-arg fn; callee ae49e0 needs esi (body copying p and using it after sqrt calls); one x87 fld st0/fmul mem choice left
+0042c040	100.0	65	2		if/else chain + 429cf0 static (v in eax); dead store 4c=v kept by volatile field_4c
