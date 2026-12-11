@@ -1,0 +1,15 @@
+004db8b0	100.0	5	0		already matched
+004a3ac0	100.0	120	3	/Od	p?p->vf0(1):0 with temp local
+004a9970	100.0	100	2		vcall slot 0x5c via dummy virtuals; default flags (not /Od)
+004b26d0	100.0	60	1		(float)fmod(a,b) if a>=b else 0
+004bfa00	100.0	200	2		sub-struct Pair::Set() for (0,2) stores like 004bf990; returns this
+004ca160	100.0	90	1		dummy-virtual base; obj->d(1) if non-null
+004e3db0	21.2	400	8		counter address recomputed (no CSE) in original; ours CSEs into ebx; stuck
+004e6270	24.2	400	8		redundant 2nd flag test kept in al in original; ours folds or setne
+004f1850	100.0	150	3		forceinline template W<T>(s, T v) by-value param puts locals in dead arg slot
+0052f330	100.0	120	2		base ClassData has vptr (7 dwords after it): derived fields at 0x20/0x24
+005389c0	100.0	150	3		unsigned short param; thiscall callee
+0053a8a0	100.0	100	1		dummy-virtual gfx class; entry stride 0xa0
+00543040	100.0	80	1		dummy-virtual gfx slot 0xb8
+00565420	100.0	100	1		dummy-virtual base slot 0x4c; IsNull cdecl; list[idx]->PushBack
+0051d8f0	100.0	100	1		base vf49 then stores; param int stored as char
