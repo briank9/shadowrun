@@ -1,0 +1,3 @@
+007dec30	100.0	30	2	default	MATCH, copy of sister vf02 template (007e0180 MagicModel base)
+007e14d0	100.0	45	3	default	MATCH, GliderModel_Load template; else-branch order flipped
+00aba4d0	20.1	120	10	/O2 /Gy	hkLimitedHingeConstraintData::setInWorldSpace; only SP1 lea-derived index constants differ; sister 00abaf40 matches with // COMPILER: RTM, RTM not installed here
