@@ -1,0 +1,3 @@
+00782730	100.0	177	17		obfuscated int Get/Set (Ordinal_5020/5021) forceinline Adjust x2; Enc(key,val) operand order, unsigned v; v+=d
+00867660	100.0	109	7		CacheIter walk WITHOUT align(8) (frame aligns itself, ebp free as gp reg); (unsigned char)(flags>>3)&1 gives shr+test cl,1
+00ab6ac0	100.0	118	5	/O2 /Gy	hkpPointToPathConstraintData::setInWorldSpace from stock Havok; setCross must use v(i) operator() indexing for x87 operand order
