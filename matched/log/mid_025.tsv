@@ -1,0 +1,15 @@
+00595390	100.0	67	11		idx loaded first, forceinline At(k,i) tail-calls the bool callee
+005aa690	100.0	5	1		already matched
+005abbb0	100.0	5	1		already matched
+005daa60	100.0	6	1		chained pointer loads
+0063fe60	100.0	5	1		already matched
+00641980	100.0	27	3		null-checked member address via inline IdOf(&b)
+00645860	90.4	80	12		only push esi placed after +4/+8 stores; entry data in non-poly base
+0065d580	100.0	7	1		u32 load, shift, mask
+00663ad0	97.1	44	12		only [esi+eax+0x30] vs [eax+esi+0x30] base/index order
+00674230	100.0	21	1		RegSetValueExA via IAT
+006782a0	100.0	4	2		ctor: base ctor + body stores (base pad 0x68)
+00688960	100.0	17	1		IdOf(&b) null-checked member + derived mirror member
+006e09c0	100.0	16	3		two statements for chained string writes
+006e1c20	100.0	5	1		already matched
+006edf20	100.0	5	1		already matched

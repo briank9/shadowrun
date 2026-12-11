@@ -1,0 +1,15 @@
+00b9e2ff	100.0	7	1	/O1 /Gy	copy of 00ba204f shape
+00b9fb7e	100.0	45	6	/O1 /Gy	wcslen intrinsic on short* + callee param unsigned, arg cast (unsigned short)
+00ba162e	100.0	6	1	/O1 /Oy- /Gy	stdcall if-chain
+00ba1ce5	100.0	24	1	/O1 /Oy- /Gy	copy of 00ba1af3 helpers + caller
+00bcbac0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /GS-	already matched (verified)
+00bcc5b0	100.0	26	3	/O2 /Gy /EHsc /arch:SSE2 /GS-	copy of 00bcbac0, release slot 0x39
+00bcd2b0	100.0	5	1	/O2 /Gy /EHsc /arch:SSE2 /GS-	stdcall COM-style vslot 0x11 on attached obj
+00403ef0	100.0	126	6	default	real size 556 (TSV 70); lazy-log switch; case 4 written before case 3 (block layout follows source order)
+0045c810	95.7	50	13	default	switch cases 4,2,1; case 1 store load order (eax/ecx) swapped; tried ifs, helpers, refs, unsigned
+00447bb0	100.0	49	4	/O2 /Gy /EHsc /arch:SSE2 /MD	cdecl, IO::Request template from 00489430; dead 'push ecx; mov [esp],0' = volatile int zero = 0
+00423df0	100.0	0	0	(file flags)	already matched (verified with check.py)
+00423e40	100.0	0	0	(file flags)	already matched (verified with check.py)
+0042e950	100.0	0	0	(file flags)	already matched (verified with check.py)
+0042ffe0	100.0	0	0	(file flags)	already matched (verified with check.py)
+00446580	100.0	0	0	(file flags)	already matched (verified with check.py)

@@ -25,33 +25,34 @@ static __declspec(noinline) void _XuiMessageExtra(XUIMessage* pMsg, void* pData,
     pMsg->cbData = cbData;
 }
 
-
-struct D_fbcb {
-    float x;
-    float y;
+struct XUIData {
+    float a, b;
 };
 
-static __declspec(noinline) void __stdcall Alloc_TypedRecord6_Zeroed(XUIMessage* pMsg, D_fbcb* pData)
+
+static __declspec(noinline) void __stdcall Alloc_TypedRecord6_Zeroed(XUIMessage* pMsg, XUIData* pData)
 {
     pMsg->Init(0x6);
     _XuiMessageExtra(pMsg, pData, sizeof(*pData));
 }
 
-
-int __stdcall Resource_InvokeChainForHandle(int obj, XUIMessage* m);
+int __stdcall Resource_InvokeChainForHandle(int h, XUIMessage* m);
 
 // FUNCTION: 00b80237
-int __stdcall Xui_GetFloatPair(int h, float* px, float* py)
+int __stdcall XuiGetPropertyPair(int hObj, float* pa, float* pb)
 {
     XUIMessage msg;
-    D_fbcb d;
+    XUIData d;
     Alloc_TypedRecord6_Zeroed(&msg, &d);
-    int hr = Resource_InvokeChainForHandle(h, &msg);
-    if (hr < 0)
-        return hr;
-    if (msg.dwFlags == 0)
-        return 0x80300011;
-    *px = d.x;
-    *py = d.y;
-    return 0;
+    int r = Resource_InvokeChainForHandle(hObj, &msg);
+    if (r >= 0) {
+        if (msg.dwFlags == 0) {
+            r = 0x80300011;
+        } else {
+            *pa = d.a;
+            *pb = d.b;
+            r = 0;
+        }
+    }
+    return r;
 }
