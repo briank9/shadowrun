@@ -68,7 +68,7 @@ _As of 2026-12-12 06:35 UTC (updated with every claim, renew and batch commit; a
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 2: big_1875, big_1876 | 1,101 |
+| briank9 | 3: big_1875, big_1876, big_1877 | 1,101 |
 | BumJamas2 | 7: big_1974, big_1977, big_1978, big_1979, big_1980, big_1981, big_1982 | 46 |
 | EMERGx | 5: big_1929, big_1931, big_1936, big_1937, big_1938 | 35 |
 | Steve | 8: mid_027, mid_028, mid_029, mid_030, mid_031, mid_032, mid_033, mid_034 | 26 |
