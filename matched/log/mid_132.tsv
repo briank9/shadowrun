@@ -1,0 +1,15 @@
+00864280	100.0	13	2	default	Temporary key before base call and resource assignment through model handle
+0086b740	100.0	8	1	default	Resolve object once and pass it to both settings callbacks
+0087d020	100.0	1	1	default	already matched
+008871d0	100.0	5	1	default	Destroy each element and free pointer array when count is nonzero
+008b9e00	100.0	1	1	default	already matched
+008c5510	100.0	8	1	default	Stop on the first node with type 0x38 and rank below five
+008cf630	100.0	7	1	default	Notify on mode change after resolving handle and checking target tag
+00ac4b00	100.0	8	1	default	Bind both member arrays by reference, reload owner for virtual callback
+00b70a30	100.0	8	1	default	Forward four arguments to virtual slot 1 while holding traced lock
+00b70a90	100.0	3	1	default	Forward four arguments to virtual slot 2 while holding traced lock
+00b70cf0	100.0	5	1	default	Forward four arguments to virtual slot 8 while holding traced lock
+00b71920	100.0	4	1	default	Forward four arguments to virtual slot 10 while holding traced lock
+00b71980	100.0	4	1	default	Forward four arguments to virtual slot 12 while holding traced lock
+00b9bc27	100.0	8	1	/O1 /Gy	Inline stack Push after each successful virtual call
+00ba1385	100.0	12	2	/O1 /Gy	Explicit zero return after cleanup leaves nonzero refcount in eax

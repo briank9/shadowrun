@@ -1,0 +1,15 @@
+007362c0	100.0	37	6	default	Pass two screen IDs to the inline transition helper
+0073ff10	100.0	6	1	default	Unsigned byte count local and two by-reference writes per sixteen-byte entry
+00757740	100.0	23	3	default	Saved end iterator and ordered identifier stores, real size 100 (TSV 94)
+00789750	100.0	4	1	default	Virtual destructor with bitmap member at 0x10 and base destructor cleanup
+007c0470	100.0	5	1	default	Constructor with storage member cleanup and a double timer return through x87
+007f8880	100.0	6	1	default	Virtual destructor with table reference at 0x48 and base cleanup
+00809ab0	100.0	1	1	default	Already matched, rechecked unchanged
+00812d80	100.0	8	1	default	Save the world across two type checks and return two on a successful handle lookup
+00816600	100.0	7	1	default	Virtual destructor releases the NodeList member at 0x60 then the State base
+00824700	100.0	8	1	default	Virtual destructor releases the StringPair member at 0x5c then the Action base
+00825a80	100.0	3	1	default	Virtual destructor releases the StringPair member at 0x70 then the Action base
+00826440	100.0	3	1	default	Virtual destructor releases the StringPair member at 0x60 then the Action base
+0082d0e0	100.0	3	1	default	Virtual destructor releases the StringPair member at 0x68 then the Action base
+00842240	100.0	3	1	default	Virtual destructor releases the StringPair member at 0x4c then the State base
+008640d0	100.0	3	1	default	Virtual destructor releases the TableRef member at 0x54 then the Tech base
