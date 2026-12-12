@@ -1,0 +1,3 @@
+00786fc0	72.2	192	10	default	lock guard + EH ok; cap byte branch: original keeps byte in al (movzx x2), min tails not merged
+00aa02a0	100.0	112	5	default	Havok hkClassMemberAccessor versioning patch (Update_hkaQuantizedAnimation)
+00b91c5f	84.8	185	19	/O1 /Oy- /Gy	x87 D3DX identity ctor; trailing zero stores via xor eax vs fldz kept live

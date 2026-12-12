@@ -1,0 +1,3 @@
+﻿0049e8b0	95.3	231	13	/O2 /Gy /EHsc /arch:SSE2 /MD	bit-stream self test; frame 4 bytes short (unused slot at esp+0x18), rest identical; Stream dtor dropped (LTCG)
+00657ba0	31.6	209	17	default	regs differ: orig keeps &op ebx, idx ebp, 0 in edi; struct{bool a,b} gives the sete/setne pair
+00721eb0	100.0	43	1	default	copy of sister 00721b20 + SerBool/SerBits
