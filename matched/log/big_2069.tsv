@@ -1,0 +1,3 @@
+00641b30	100.0	206	58	default	561 bytes, changed bool assigned per kind sinks float branch after epilogue. Three inline field accessors fix prologue and compare registers
+00739cd0	100.0	91	20	/O2 /Gy /EHsc /arch:SSE2 /MD	561 bytes, LogObj::Threshold and UserIndex::Name fix registers, local User reference moves destination LEA ahead of null test
+008add10	100.0	25	1	default	561 bytes, ReplyControl release loop and 28 individual U32 members preserve descending destructor states
