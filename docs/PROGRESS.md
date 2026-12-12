@@ -1,35 +1,35 @@
 # Matching progress
 
-_Updated 2026-12-12 01:25 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-12 01:33 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 18,732 | 25,918 | `██████████████░░░░░░` 72.27% |
-| **Code bytes** | 2,022,454 | 5,695,086 | `███████░░░░░░░░░░░░░` 35.51% |
-| Close (90-99.9%) | 381 | | |
+| **Functions** | 18,733 | 25,918 | `██████████████░░░░░░` 72.28% |
+| **Code bytes** | 2,022,897 | 5,695,086 | `███████░░░░░░░░░░░░░` 35.52% |
+| Close (90-99.9%) | 382 | | |
 
 ## Over time
 
-![history](history.svg?v=18732)
+![history](history.svg?v=18733)
 
-Recent pace: **2,283 functions/hour** (at this pace the remaining 7,186 would take ~0 days).
+Recent pace: **1,044 functions/hour** (at this pace the remaining 7,185 would take ~0 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=18732)
+![by function size](sizes.svg?v=18733)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,876 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,458 | 5,339 | `███████░░░░░░░░` 46.0% |
-| 128-511 | 5,858 | 6,924 | `█████████████░░` 84.6% |
+| 128-511 | 5,859 | 6,924 | `█████████████░░` 84.6% |
 | 512-2047 | 117 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
 ## Top contributors
 
-![top contributors](contributors.svg?v=18732)
+![top contributors](contributors.svg?v=18733)
 
 
 ## By game area (largest 25, by name prefix)
@@ -64,11 +64,11 @@ Recent pace: **2,283 functions/hour** (at this pace the remaining 7,186 would ta
 
 ## Who is working on what
 
-_As of 2026-12-12 06:26 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-12 06:33 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 3: big_1866, big_1873, big_1874 | 1,098 |
+| briank9 | 2: big_1866, big_1873 | 1,099 |
 | BumJamas2 | 7: big_1974, big_1977, big_1978, big_1979, big_1980, big_1981, big_1982 | 46 |
 | EMERGx | 5: big_1929, big_1931, big_1936, big_1937, big_1938 | 35 |
 | Steve | 8: mid_027, mid_028, mid_029, mid_030, mid_031, mid_032, mid_033, mid_034 | 26 |
@@ -77,18 +77,18 @@ _As of 2026-12-12 06:26 UTC (updated with every claim, renew and batch commit; a
 
 | address | function | bytes |
 |---|---|---:|
-| [0097e940](../matched/0097e940_sr_BipedPositionUpdate_vf08.cpp) | `sr::BipedPositionUpdate::vf08` | 493 |
-| [0097d890](../matched/0097d890_sr_CollidablePositionUpdate_vf0F.cpp) | `sr::CollidablePositionUpdate::vf0F` | 495 |
-| [00bc2f10](../matched/00bc2f10_Radix_UpdateHistogramTable.cpp) | `Radix_UpdateHistogramTable` | 494 |
-| [00741270](../matched/00741270_sr_PlayerProfile_Save.cpp) | `sr::PlayerProfile::Save` | 495 |
-| [00664ec0](../matched/00664ec0_Net_ProcessTickQueues.cpp) | `Net_ProcessTickQueues` | 494 |
+| [004349d0](../matched/004349d0_CSettings_Video_vf03.cpp) | `CSettings_Video::vf03` | 443 |
 | [00b4cd60](../matched/00b4cd60_FUN_00b4cd60.cpp) | `FUN_00b4cd60` | 492 |
+| [00bc2f10](../matched/00bc2f10_Radix_UpdateHistogramTable.cpp) | `Radix_UpdateHistogramTable` | 494 |
+| [00664ec0](../matched/00664ec0_Net_ProcessTickQueues.cpp) | `Net_ProcessTickQueues` | 494 |
+| [00741270](../matched/00741270_sr_PlayerProfile_Save.cpp) | `sr::PlayerProfile::Save` | 495 |
+| [0097e940](../matched/0097e940_sr_BipedPositionUpdate_vf08.cpp) | `sr::BipedPositionUpdate::vf08` | 493 |
 | [006f8610](../matched/006f8610_Anim_ComputeOffsetPair.cpp) | `Anim_ComputeOffsetPair` | 494 |
-| [00403ef0](../matched/00403ef0_Pool_DispatchByOpcode.cpp) | `Pool_DispatchByOpcode` | 70 |
-| [00750850](../matched/00750850_sr_srGameType_vf90.cpp) | `sr::srGameType::vf90` | 70 |
+| [0097d890](../matched/0097d890_sr_CollidablePositionUpdate_vf0F.cpp) | `sr::CollidablePositionUpdate::vf0F` | 495 |
+| [00ba1ce5](../matched/00ba1ce5_Query_SetValueFromHandle.cpp) | `Query_SetValueFromHandle` | 69 |
+| [005daa60](../matched/005daa60_Map_GetTileIdMasked.cpp) | `Map_GetTileIdMasked` | 70 |
+| [0082a990](../matched/0082a990_sr_Action_Sound_vf02.cpp) | `sr::Action_Sound::vf02` | 70 |
+| [00bcd2b0](../matched/00bcd2b0_Node_ReleaseAttached.cpp) | `Node_ReleaseAttached` | 69 |
 | [00595390](../matched/00595390_Dispatch_ForTypeGroup.cpp) | `Dispatch_ForTypeGroup` | 70 |
-| [004b05c0](../matched/004b05c0_Obj_IsInActiveSlot.cpp) | `Obj_IsInActiveSlot` | 70 |
-| [00887990](../matched/00887990_Wrap_007fb8d0.cpp) | `Wrap_007fb8d0` | 70 |
-| [008cf6e0](../matched/008cf6e0_Anim_SetParamsAndFlag.cpp) | `Anim_SetParamsAndFlag` | 69 |
-| [008a02e0](../matched/008a02e0_Array_CopyRecords32.cpp) | `Array_CopyRecords32` | 69 |
-| [0065d580](../matched/0065d580_BitReader_ReadBits.cpp) | `BitReader_ReadBits` | 70 |
+| [00b9fb7e](../matched/00b9fb7e_Stream_WriteShortString.cpp) | `Stream_WriteShortString` | 69 |
+| [007aeaa0](../matched/007aeaa0_Sum_ListFloatField8.cpp) | `Sum_ListFloatField8` | 69 |

@@ -1153,6 +1153,7 @@ matched/00434620_CSettings_Video_Advanced_vf12.cpp	2a479896f4a3	00434620	CSettin
 matched/00434700_Vec_SizeOf8ByteElems.cpp	5801e6c643ce	00434700	Vec_SizeOf8ByteElems	100.0	19
 matched/00434730_Screen_SwitchWithTransition.cpp	79d21a7c2c30	00434730	Screen_SwitchWithTransition	100.0	409
 matched/004348d0_CSettings_Video_vf02.cpp	05fa00462b4f	004348d0	CSettings_Video::vf02	100.0	255
+matched/004349d0_CSettings_Video_vf03.cpp	c9739491f686	004349d0	CSettings_Video::vf03	100.0	443
 matched/00434b90_CSettings_Video_vf0C.cpp	c4854049cfcf	00434b90	CSettings_Video::vf0C	100.0	170
 matched/00434c40_CSettings_Video_Advanced_vf03.cpp	4bf4e3df5ebd	00434c40	CSettings_Video_Advanced::vf03	100.0	384
 matched/00434dc0_Display_FindClosestResolution.cpp	048c5072102d	00434dc0	Display_FindClosestResolution	100.0	434
@@ -2234,6 +2235,7 @@ matched/004735f0_w_strnlen.cpp	35890870e5f4	004735f0	w_strnlen	100.0	57
 matched/004736b0_Str_BuildFromWideKey.cpp	0cf188da85f0	004736b0	Str_BuildFromWideKey	100.0	146
 matched/00473750_Str_SanitizePathChars.cpp	9f7879d6b87c	00473750	Str_SanitizePathChars	83.1	284
 matched/004738b0_Time_FormatSystemTime.cpp	1dc368d662b9	004738b0	Time_FormatSystemTime	100.0	164
+matched/00474380_Session_CreateShadowrunInstance.cpp	db98c84d1aed	00474380	Session_CreateShadowrunInstance	20.1	443
 matched/00474540_String_CopyRange.cpp	88c9f012f460	00474540	String_CopyRange	100.0	167
 matched/004745f0_Path_ReplaceSepsAndAssign.cpp	248558f1f8b4	004745f0	Path_ReplaceSepsAndAssign	100.0	398
 matched/00474e00_Stub_NoOp_474e00.cpp	3f957f802512	00474e00	Stub_NoOp_474e00	100.0	1
@@ -17179,6 +17181,7 @@ matched/0094c5e0_Adept_PlayerIdentifier_ctor_dtor.cpp	abd1dda5c272	0094c5e0	Adep
 matched/0094c7c0_sr_PlayerBindBipedChange_vf02.cpp	891eec22894c	0094c7c0	sr::PlayerBindBipedChange::vf02	100.0	373
 matched/0094c940_sr_PlayerBindBipedChange_vf03.cpp	c7dce830d3b6	0094c940	sr::PlayerBindBipedChange::vf03	100.0	387
 matched/0094cad0_sr_EntityAddedChange_ctor_dtor.cpp	3fc4093df73e	0094cad0	sr::EntityAddedChange::ctor_dtor	100.0	209
+matched/0094cbb0_sr_EntityAddedChange_vf02.cpp	b34b5c2b4635	0094cbb0	sr::EntityAddedChange::vf02	95.0	442
 matched/0094cd70_sr_EntityAddedChange_vf03.cpp	78c3dad307f7	0094cd70	sr::EntityAddedChange::vf03	100.0	304
 matched/0094cea0_sr_EntityRemovedChange_vf02.cpp	09a38dc43c62	0094cea0	sr::EntityRemovedChange::vf02	100.0	248
 matched/0094cfa0_sr_EntityRemovedChange_vf03.cpp	71fd1cf9ef05	0094cfa0	sr::EntityRemovedChange::vf03	100.0	226
