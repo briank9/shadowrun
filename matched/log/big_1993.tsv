@@ -1,0 +1,4 @@
+00792080	100.0	120	1	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of sister 00792280 with two branches (vector + WS per branch)
+00b97c32	100.0	900	9	/O1 /Oy- /Gy	for(;;){if(i>=cnt) return E;...goto found} keeps the error block before found; loop var reused for 2nd loop; n&=0x7f in place
+00c1c550	99.2	1500	22	/O2 /Gy	three inline 3x3 muls (2nd transposed, in place in d); d=b-c as a 3-iter loop fixed 2nd matmul x87 order; y/z final fadd operand order stuck
+00b04a40	100.0	300	3	/O2 /Gy	retry 96.7->100: eps sign flips as a 3-iter loop AND mul4 as a 4-iter loop (loop eps alone: 82.2%)

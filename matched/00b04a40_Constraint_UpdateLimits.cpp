@@ -1,4 +1,4 @@
-// STATUS: 96.7% only x87 operand order: eps*sign (y,z) and eps+row adds load the other operand first (source-insensitive so far)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 typedef float hkReal;
 struct hkSimdReal { hkReal r; __forceinline hkSimdReal(hkReal v) : r(v) {} __forceinline operator hkReal() const { return r; } };
@@ -11,7 +11,7 @@ struct hkVector4 {
   __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
   __forceinline void setMul4(hkReal s, const hkVector4& v) { x = s * v.x; y = s * v.y; z = s * v.z; w = s * v.w; }
   __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
-  __forceinline void mul4(hkSimdReal s) { x *= s; y *= s; z *= s; w *= s; }
+  __forceinline void mul4(hkSimdReal s) { for (int i = 0; i < 4; i++) (&x)[i] *= s; }
   __forceinline void add4(const hkVector4& v) { for (int i = 0; i < 4; i++) (&x)[i] += (&v.x)[i]; }
   __forceinline hkReal& operator()(int i) { return (&x)[i]; }
   __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
@@ -71,9 +71,7 @@ void LimitSource::UpdateLimits(PlaneInfo* info, int axis) {
     info->normal.setNeg4(dir);
   }
   eps.setAll(-1e-5f);
-  if (ref.x > 0.0f) eps.x = 1e-5f;
-  if (ref.y > 0.0f) eps.y = 1e-5f;
-  if (ref.z > 0.0f) eps.z = 1e-5f;
+  for (int k = 0; k < 3; k++) if (ref(k) > 0.0f) eps(k) = 1e-5f;
   eps.mul4(info->sign);
   row.add4(eps);
   for (int i = 0; i < 4; i++)
