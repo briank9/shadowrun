@@ -1,0 +1,3 @@
+006dd5f0	100.0	44	3	default	561 bytes vs TSV 555, stream reads with Vec3 and float array resize
+006e22f0	100.0	111	49	default	Chained stream reads with checked TLS heap allocation for point array
+00b7a7e9	100.0	19	1	/O1 /Gy	Six XUI tab property definitions with implicit trailing nulls and inline first ID

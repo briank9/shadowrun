@@ -1,0 +1,3 @@
+00be5c00	97.1	157	60	/O2 /Gy	555/555 bytes. Static noinline helper takes link in eax. Mixed dot product operand order fixes x87 spills except z multiply, x add and one scheduled move.
+0078aaf0	100.0	24	1	default	A 0x6618-byte ParamErrorBase and StrBuf delete[] match cleanup. fabsf of scaled UV differences emits cvtpd2ps then cvtss2sd and andpd.
+00958240	100.0	37	1	default	Resolve via volatile table pointer and volatile local. Read id between the two local stores and compare widened unsigned tags.
