@@ -1,0 +1,15 @@
+00951880	100.0	6	1	default	Reset 25 handlers after base initialization and override slot 23
+00a4a310	100.0	9	2	/O2 /Gy /GS-	Cache sink before computing formatted length in large stack buffer
+00b75129	48.9	54	15	/O1 /Gy	Page pointer load folds into indexed ADD and changes ESI lifetime
+00b7f2fc	100.0	6	1	/O1 /Gy	Add allocation sizes for the record and all nonnull children
+00b7f7d1	100.0	6	1	/O1 /Gy	Release objects and free list storage under lock
+00b9b3be	100.0	8	1	/O1 /Gy /Oy-	Invoke parent first then fill inactive event data and notify target
+00b9de07	100.0	20	7	/O1 /Gy /Oy-	Reuse flag slot as x and preserve selection option
+00b9e344	100.0	7	1	/O1 /Gy /Oy-	Adjust and resolve coordinates for type one before selecting
+00baceca	100.0	1	1	/O1 /Gy /Gz	already matched
+00bb4915	100.0	7	1	/O1 /Gy	Clear stream, allocate page buffer and initialize embedded object
+004048b0	100.0	7	1	default	Release four optional members then honor scalar delete flag
+00417ca0	100.0	9	1	default	Pair constructor and base body before eight derived zero initializers
+00427680	100.0	15	2	default	Static realloc helper plus explicit minimum expression
+0042a330	100.0	11	2	default	Only clear waiting for non-type-one messages
+0047aed0	100.0	9	2	default	Set refcount inside constructor body after base fields
