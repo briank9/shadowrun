@@ -1,0 +1,22 @@
+// STATUS: MATCH
+struct Object {
+    int Ready();
+    int Query();
+};
+struct Link { Object* Resolve(); };
+struct Chain {
+    Link* Get();
+    Object* Current() { return Get() ? Get()->Resolve() : 0; }
+    bool Ready() { Object* curr = Current(); return curr && curr->Ready(); }
+    int CheckReadyThenQuery();
+};
+
+// FUNCTION: 007b0380
+int Chain::CheckReadyThenQuery() {
+    int result = 0;
+    if (Get()) {
+        Object* obj = Get()->Resolve();
+        result = Ready() ? obj->Query() : 0;
+    }
+    return result;
+}
