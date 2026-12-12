@@ -1,0 +1,3 @@
+00aa96d0	97.1	76	4	/O2 /Gy	copy of sister 00aa94f0 + earlyOut break; only stack-slot coloring differs
+0081e540	100.0	46	1		Id temp ctor template from 00833390 + vf02 sister layout; Vec2 zero temp for old-version skip
+00846330	98.8	17537	26		CacheIter template 00845c00/00849dd0; second iterator in its own {} block fixed slots; xmm reg + return-0 tail placement left

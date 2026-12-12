@@ -1,0 +1,3 @@
+0086fdf0	100.0	38	1		handle Resolve mid/pre + vcalls, first try
+00b9cbc9	68.8	1500	24	/O1 /Oy- /Gy	XUI text GetSourceText handler; loop3 src index i<<3 CSE across call not reproduced (seconds estimated: wall clock 17599 incl. usage-limit pause)
+0064e850	100.0	39	1		two lazy status logs via macro (shared static guard bits 1/2), msg with non-poly data base

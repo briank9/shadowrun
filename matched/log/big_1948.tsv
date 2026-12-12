@@ -1,0 +1,3 @@
+00b3c240	100.0	140	13	/O2 /Gy	hkVector4::setTransformedPos(hkQsTransform) x87; q2minus1 as for-loop fixed dot3 load order
+00b3c7f0	100.0	60	2	/O2 /Gy	twin of 00b3c240 (setTransformedPos) with setMul4(b, scale) operand order
+00b05910	97.5	270	57	/O2 /Gy	static edx-verts register conv via in-file caller; refs to verts[a]/verts[b] inside the if; only the 4 hkVector4 temp stack slots differ
