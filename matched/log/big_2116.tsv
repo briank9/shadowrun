@@ -1,0 +1,3 @@
+0091c350	100.0	24	3	default	Timed Fader sibling, static black color copied before linear interpolation
+00bdf540	100.0	61	11	/O2 /Gy	Aligned x87 vector helpers, inline rotation and angular Jacobian update
+007351c0	100.0	81	14	default	Loader path and handle accessors, nothrow free and inline ErrorLog, real size 601 (TSV 598)
