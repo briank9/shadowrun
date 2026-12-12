@@ -196,7 +196,7 @@ def main():
            f'| **Functions** | {nf:,} | {tf:,} | `{bar(pf)}` {pf:.2f}% |',
            f'| **Code bytes** | {nb:,} | {tb:,} | `{bar(100*nb/tb)}` {100*nb/tb:.2f}% |',
            f'| Close (90-99.9%) | {len(near):,} | | |\n',
-           '## Over time\n', '![history](history.svg)\n']
+           '## Over time\n', f'![history](history.svg?v={nf})\n']
     # rate over the last ~24h of history
     day = [r for r in rows if (now - r[0]).total_seconds() <= 86400]
     if len(day) >= 2 and day[-1][2] > day[0][2]:
@@ -205,7 +205,7 @@ def main():
         out.append(f'Recent pace: **{rate:,.0f} functions/hour** '
                    f'(at this pace the remaining {tf - nf:,} would take ~{(tf - nf) / rate / 24:,.0f} days).\n')
 
-    out += ['## By function size\n', '![by function size](sizes.svg)\n', '| size (bytes) | done | total | |', '|---|---:|---:|---|']
+    out += ['## By function size\n', f'![by function size](sizes.svg?v={nf})\n', '| size (bytes) | done | total | |', '|---|---:|---:|---|']
     sizes = []
     for lo, hi in EDGES:
         t = [a for a, (s, _) in scope.items() if lo <= s < hi]
@@ -219,7 +219,7 @@ def main():
     cs = contributors([(files[a], scope[a][0]) for a in done if a in files])
     if cs:
         contributors_svg(cs, os.path.join(DOCS, 'contributors.svg'))
-        out += ['\n## Top contributors\n', '![top contributors](contributors.svg)\n']
+        out += ['\n## Top contributors\n', f'![top contributors](contributors.svg?v={nf})\n']
 
     by = {}
     for a, (s, n) in scope.items():

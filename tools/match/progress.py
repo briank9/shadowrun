@@ -250,7 +250,7 @@ def write_readme(pf, pb, nf, tf, nb, tb, near):
     badges = ' '.join([badge('functions', f'{pf:.2f}%', '00e5ff'), badge('code bytes', f'{pb:.2f}%', 'ff2bd6'),
                        badge('near', f'{near:,} at 90-99.9%', 'ffb02e'), badge('compiler', 'VS2005 cl.exe', '3d7bff'),
                        badge('match', '100% or nothing', 'b6ff3b')])
-    block = (f'{start}\n<p align="center"><a href="docs/PROGRESS.md"><img src="docs/progress.svg" width="880" '
+    block = (f'{start}\n<p align="center"><a href="docs/PROGRESS.md"><img src="docs/progress.svg?v={nf}" width="880" '
              f'alt="{pf:.2f}% of functions and {pb:.2f}% of code bytes matched"></a></p>\n\n'
              f'<p align="center">{badges}</p>\n\n'
              f'<p align="center"><code>{"█" * filled}{"░" * (20 - filled)}</code> <b>{pb:.2f}%</b> of game code bytes '
@@ -265,6 +265,8 @@ def write_readme(pf, pb, nf, tf, nb, tb, near):
     else:
         lines = txt.split('\n', 1)
         txt = lines[0] + '\n\n' + block + '\n' + (lines[1] if len(lines) > 1 else '')
+    # ?v=<count>: GitHub lets browsers cache repo images, so without a changing URL the page shows old charts
+    txt = re.sub(r'docs/(history|sizes|contributors)\.svg(\?v=\d+)?', lambda m: f'docs/{m.group(1)}.svg?v={nf}', txt)
     open(README, 'w').write(txt)
 
 if __name__ == '__main__':

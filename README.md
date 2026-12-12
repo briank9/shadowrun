@@ -3,7 +3,7 @@
 <p align="center"><i>Rebuilding the 2007 PC game as C++ that Visual Studio 2005 compiles back into the <b>exact same bytes</b>, one function at a time.</i></p>
 
 <!-- PROGRESS:START -->
-<p align="center"><a href="docs/PROGRESS.md"><img src="docs/progress.svg" width="880" alt="72.27% of functions and 35.51% of code bytes matched"></a></p>
+<p align="center"><a href="docs/PROGRESS.md"><img src="docs/progress.svg?v=18732" width="880" alt="72.27% of functions and 35.51% of code bytes matched"></a></p>
 
 <p align="center"><img alt="functions: 72.27%" src="https://img.shields.io/badge/functions-72.27%25-00e5ff?style=for-the-badge&labelColor=0d1328"> <img alt="code bytes: 35.51%" src="https://img.shields.io/badge/code%20bytes-35.51%25-ff2bd6?style=for-the-badge&labelColor=0d1328"> <img alt="near: 381 at 90-99.9%" src="https://img.shields.io/badge/near-381%20at%2090--99.9%25-ffb02e?style=for-the-badge&labelColor=0d1328"> <img alt="compiler: VS2005 cl.exe" src="https://img.shields.io/badge/compiler-VS2005%20cl.exe-3d7bff?style=for-the-badge&labelColor=0d1328"> <img alt="match: 100% or nothing" src="https://img.shields.io/badge/match-100%25%20or%20nothing-b6ff3b?style=for-the-badge&labelColor=0d1328"></p>
 
@@ -44,9 +44,9 @@
 
 ## Progress over time
 
-<p align="center"><img src="docs/history.svg" width="880" alt="Functions matched over time"></p>
-<p align="center"><img src="docs/sizes.svg" width="880" alt="Functions matched by function size"></p>
-<p align="center"><img src="docs/contributors.svg" width="880" alt="Top contributors"></p>
+<p align="center"><img src="docs/history.svg?v=18732" width="880" alt="Functions matched over time"></p>
+<p align="center"><img src="docs/sizes.svg?v=18732" width="880" alt="Functions matched by function size"></p>
+<p align="center"><img src="docs/contributors.svg?v=18732" width="880" alt="Top contributors"></p>
 
 More in the **[full dashboard](docs/PROGRESS.md)**: progress by game area, who is working on what, latest matches.
 

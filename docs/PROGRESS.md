@@ -1,6 +1,6 @@
 # Matching progress
 
-_Updated 2026-12-12 01:22 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-12 01:25 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
@@ -10,13 +10,13 @@ _Updated 2026-12-12 01:22 by `tools/match/progress.py`. Every number here is re-
 
 ## Over time
 
-![history](history.svg)
+![history](history.svg?v=18732)
 
 Recent pace: **2,283 functions/hour** (at this pace the remaining 7,186 would take ~0 days).
 
 ## By function size
 
-![by function size](sizes.svg)
+![by function size](sizes.svg?v=18732)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
@@ -29,7 +29,7 @@ Recent pace: **2,283 functions/hour** (at this pace the remaining 7,186 would ta
 
 ## Top contributors
 
-![top contributors](contributors.svg)
+![top contributors](contributors.svg?v=18732)
 
 
 ## By game area (largest 25, by name prefix)
@@ -64,7 +64,7 @@ Recent pace: **2,283 functions/hour** (at this pace the remaining 7,186 would ta
 
 ## Who is working on what
 
-_As of 2026-12-12 06:22 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-12 06:25 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
@@ -78,17 +78,17 @@ _As of 2026-12-12 06:22 UTC (updated with every claim, renew and batch commit; a
 | address | function | bytes |
 |---|---|---:|
 | [0097e940](../matched/0097e940_sr_BipedPositionUpdate_vf08.cpp) | `sr::BipedPositionUpdate::vf08` | 493 |
-| [006f8610](../matched/006f8610_Anim_ComputeOffsetPair.cpp) | `Anim_ComputeOffsetPair` | 494 |
 | [0097d890](../matched/0097d890_sr_CollidablePositionUpdate_vf0F.cpp) | `sr::CollidablePositionUpdate::vf0F` | 495 |
-| [00741270](../matched/00741270_sr_PlayerProfile_Save.cpp) | `sr::PlayerProfile::Save` | 495 |
 | [00bc2f10](../matched/00bc2f10_Radix_UpdateHistogramTable.cpp) | `Radix_UpdateHistogramTable` | 494 |
-| [00b4cd60](../matched/00b4cd60_FUN_00b4cd60.cpp) | `FUN_00b4cd60` | 492 |
+| [00741270](../matched/00741270_sr_PlayerProfile_Save.cpp) | `sr::PlayerProfile::Save` | 495 |
 | [00664ec0](../matched/00664ec0_Net_ProcessTickQueues.cpp) | `Net_ProcessTickQueues` | 494 |
-| [0057e0b0](../matched/0057e0b0_Vec_RefreshChangedEntries.cpp) | `Vec_RefreshChangedEntries` | 70 |
-| [00672320](../matched/00672320_Window_SavePlacementToRegistry.cpp) | `Window_SavePlacementToRegistry` | 69 |
-| [00b9464f](../matched/00b9464f_Obj_AdvanceCursor.cpp) | `Obj_AdvanceCursor` | 69 |
-| [0089fcb0](../matched/0089fcb0_Entry32_CopyBackward.cpp) | `Entry32_CopyBackward` | 70 |
-| [00bcc5b0](../matched/00bcc5b0_Obj_ReleaseDeviceHandle.cpp) | `Obj_ReleaseDeviceHandle` | 69 |
-| [008cf4d0](../matched/008cf4d0_Class_SetPivotAndOffset.cpp) | `Class_SetPivotAndOffset` | 69 |
-| [007fb8d0](../matched/007fb8d0_Class_ResetStateFlags.cpp) | `Class_ResetStateFlags` | 70 |
-| [008437e0](../matched/008437e0_sr_srEncounter_vf4F.cpp) | `sr::srEncounter::vf4F` | 70 |
+| [00b4cd60](../matched/00b4cd60_FUN_00b4cd60.cpp) | `FUN_00b4cd60` | 492 |
+| [006f8610](../matched/006f8610_Anim_ComputeOffsetPair.cpp) | `Anim_ComputeOffsetPair` | 494 |
+| [00403ef0](../matched/00403ef0_Pool_DispatchByOpcode.cpp) | `Pool_DispatchByOpcode` | 70 |
+| [00750850](../matched/00750850_sr_srGameType_vf90.cpp) | `sr::srGameType::vf90` | 70 |
+| [00595390](../matched/00595390_Dispatch_ForTypeGroup.cpp) | `Dispatch_ForTypeGroup` | 70 |
+| [004b05c0](../matched/004b05c0_Obj_IsInActiveSlot.cpp) | `Obj_IsInActiveSlot` | 70 |
+| [00887990](../matched/00887990_Wrap_007fb8d0.cpp) | `Wrap_007fb8d0` | 70 |
+| [008cf6e0](../matched/008cf6e0_Anim_SetParamsAndFlag.cpp) | `Anim_SetParamsAndFlag` | 69 |
+| [008a02e0](../matched/008a02e0_Array_CopyRecords32.cpp) | `Array_CopyRecords32` | 69 |
+| [0065d580](../matched/0065d580_BitReader_ReadBits.cpp) | `BitReader_ReadBits` | 70 |
