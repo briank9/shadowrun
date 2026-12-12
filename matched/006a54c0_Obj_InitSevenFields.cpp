@@ -1,0 +1,35 @@
+// STATUS: MATCH
+struct Vec3 {
+    float x, y, z;
+    Vec3& operator=(const Vec3& v)
+    {
+        x = v.x;
+        y = v.y;
+        z = v.z;
+        return *this;
+    }
+};
+struct Color {
+    unsigned value;
+    Color(unsigned alpha);
+};
+struct Obj {
+    int id;
+    Vec3 position;
+    Color color;
+    int field_14;
+    float scale;
+
+    Obj(int id, const Vec3& pos, unsigned color, int arg, float scale);
+};
+
+// FUNCTION: 006a54c0
+Obj::Obj(int id, const Vec3& pos, unsigned color, int arg, float scale)
+    : color(0xff)
+{
+    this->id = id;
+    position = pos;
+    this->color.value = color;
+    field_14 = arg;
+    this->scale = scale;
+}
