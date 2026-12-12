@@ -13332,6 +13332,7 @@ matched/008065d0_Global_ReleaseSlot1959584.cpp	7797596b041a	008065d0	Global_Rele
 matched/00806610_sr_Bot_Grenade_vf00.cpp	da7f94f0202f	00806610	sr::Bot_Grenade::vf00	100.0	39
 matched/008066a0_sr_Bot_Grenade_vf01.cpp	30819654bee6	008066a0	sr::Bot_Grenade::vf01	100.0	89
 matched/00806700_sr_Bot_Grenade_vf02.cpp	b1982758eb67	00806700	sr::Bot_Grenade::vf02	100.0	47
+matched/00806bd0_sr_Bot_Grenade_vf3B.cpp	37d2ad4abae1	00806bd0	sr::Bot_Grenade::vf3B	93.9	443
 matched/00806d90_sr_Bot_Grenade_vf36.cpp	f6fc88ee86c5	00806d90	sr::Bot_Grenade::vf36	100.0	97
 matched/00806e00_sr_Bot_Grenade_vf37.cpp	20c72ea30255	00806e00	sr::Bot_Grenade::vf37	100.0	189
 matched/00806f40_std_bad_alloc_ctor_dtor.cpp	ac1acb988297	00806f40	std::bad_alloc::ctor_dtor	100.0	248
@@ -15592,6 +15593,7 @@ matched/008a47a0_Array_CopyRange24.cpp	cbd06d21c379	008a47a0	Array_CopyRange24	6
 matched/008a47e0_Copy_QwordPairRange.cpp	61427eeeebcb	008a47e0	Copy_QwordPairRange	100.0	49
 matched/008a4820_Vec_SizeDwords.cpp	6f338b3a1fc8	008a4820	Vec_SizeDwords	100.0	19
 matched/008a4880_std_bad_alloc_ctor_dtor.cpp	c3ee55587c08	008a4880	std::bad_alloc::ctor_dtor	100.0	253
+matched/008a4980_Str_ParseFormatAndResolve.cpp	f9cc88c0b233	008a4980	Str_ParseFormatAndResolve	64.9	496
 matched/008a4b80_String_ReleaseRefAt30.cpp	d16c6d2d20cd	008a4b80	String_ReleaseRefAt30	100.0	44
 matched/008a4c70_Vec_ClearAndFreeD.cpp	3d9a83e8b95f	008a4c70	Vec_ClearAndFreeD	100.0	46
 matched/008a4ca0_std_bad_alloc_ctor_dtor.cpp	aed21ffcfe6f	008a4ca0	std::bad_alloc::ctor_dtor	100.0	76
@@ -16010,6 +16012,7 @@ matched/008c4100_sr_WeaponAnimStateEngine_vf11.cpp	aafce45a8a4c	008c4100	sr::Wea
 matched/008c41a0_sr_WeaponAnimStateEngine_vf10.cpp	c9755f5ee67c	008c41a0	sr::WeaponAnimStateEngine::vf10	100.0	148
 matched/008c4240_sr_WeaponAnimStateEngine_vf15.cpp	b0bd4bd037f7	008c4240	sr::WeaponAnimStateEngine::vf15	100.0	201
 matched/008c4440_std_bad_alloc_ctor_dtor.cpp	dbbf1c39300d	008c4440	std::bad_alloc::ctor_dtor	100.0	250
+matched/008c4540_sr_WeaponAnimStateEngine_ctor_dtor.cpp	63479b2ef542	008c4540	sr::WeaponAnimStateEngine::ctor_dtor	100.0	443
 matched/008c4750_Class_RegisterCallbacks.cpp	b79446cc059d	008c4750	Class_RegisterCallbacks	100.0	138
 matched/008c48c0_std_bad_alloc_ctor_dtor.cpp	77e7f54d1ba1	008c48c0	std::bad_alloc::ctor_dtor	100.0	191
 matched/008c4a10_std_bad_alloc_ctor_dtor.cpp	8adbfbedf125	008c4a10	std::bad_alloc::ctor_dtor	100.0	250
