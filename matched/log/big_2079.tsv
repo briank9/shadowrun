@@ -1,0 +1,3 @@
+00915660	100.0	22	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Real VS2005 vectors and game heap deallocation match all 572 bytes including the last three epilogue bytes beyond the listing
+00aa6b30	98.6	253	60	/O2 /Gy /arch:SSE2	Both 569 bytes. The edi reload from the phantom parameter lands before the overlap helper call instead of after it
+00badb2d	100.0	0	1	/O1 /Gy /Gz	already matched, checked

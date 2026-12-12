@@ -1,0 +1,3 @@
+00b3f500	68.8	174	60	/O2 /Gy	574 vs 570 bytes, ESI saved later, midpoint spill slots and x87 normalization schedule differ
+005cb8f0	100.0	83	9	default	Gaia AI constructor, three list heads and six text members
+0082a0c0	100.0	39	4	default	Order event with averaged transform, two handle lookups and allocation failure path
