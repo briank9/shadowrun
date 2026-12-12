@@ -1,0 +1,15 @@
+008c47e0	100.0	7	1	default	Shared member address across two virtual calls
+0091f7d0	100.0	8	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Game allocation for 56-byte entries with unused hint
+00934640	100.0	8	1	default	Reset fields, narrow clock time and notify optional service
+009401d0	100.0	5	1	default	Check byte index and both references before callback
+00a627e0	100.0	11	2	default	Place missing-data return after byte and word cases
+00aa0de0	100.0	13	1	/O2 /Gy	Use x87 fabsf and asin with saturated endpoints
+00ac3820	100.0	5	1	default	16-bit capacity flags and 48-byte entries in TLS array
+00acf090	100.0	6	1	default	Use local 12-byte operation when world is locked
+00b4d140	100.0	7	1	default	Member-wise assignment before incrementing array count
+00b70bb0	100.0	7	1	default	Inline unlock resets owner and level after virtual notifications
+00b752df	100.0	40	10	/O1 /Gy	Return early in inline allocation and increment before pointer arithmetic
+00b79457	100.0	8	1	/O1 /Gy	Constructor initialization split by global flag query
+00b7f609	100.0	0	1	/O1 /Gy	already matched, checked
+00b8cf90	100.0	7	1	/O1 /Gy	Separate state transitions with shared target callback
+00ba2d46	100.0	23	5	/O1 /Oy- /Gy	Three by-value Point arguments reproduce x87 spill slot and load order
