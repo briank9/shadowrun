@@ -1,0 +1,15 @@
+009403a0	100.0	90	2		match: two accessors of different shape (if-form + ternary)
+0096e510	100.0	60	3		match: stdcall helper, tail-jmp vcall slot 0x17, Holder needs int member
+00989f80	100.0	300	5		match: IMAGE_SECTION_HEADER layout, plain /O2 default
+00a8e0a0	100.0	200	4		match: align(16) 64-byte local (Ghidra's 76 was wrong), stdcall-less thiscall vcall slot 6
+00ab7870	100.0	10	1		already matched
+00ac0a80	100.0	60	2	/O2 /Gy	match: x87 (no SSE2) float copies
+00b49420	100.0	50	2		match: memberwise copy (not movq)
+00b81bc1	100.0	40	1	/O1 /Oy- /Gy	match first try
+00b86f12	39.4	400	7	/O1 /Gy	stuck: only eax vs ecx for g_list loads (accessors, volatile, local, for-loop tried)
+00b8b323	100.0	100	2	/O1 /Oy- /Gy	match: while ((cur = h) != 0) puts test at loop entry with eax reuse
+00b98f38	100.0	40	1	/O1 /Oy- /Gy	match first try
+00ba204f	100.0	30	1	/O1 /Gy	match first try
+00ba808a	13.6	300	5	/O1 /Gy	stuck: head load+null test scheduled before push esi (while/do-while/for/if forms tried)
+00bab44b	100.0	60	2	/O1 /Gy	match: extern C memcpy before #pragma intrinsic gives rep movsd
+00eaa0e0	100.0	150	3	/O2 /Gy /GS-	match: ctor arg is by-value struct Flag z={0}; ctor_dtor(z) gives xor eax,eax; push eax (sibling 00eaa0a0 likely same fix)

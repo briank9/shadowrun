@@ -1,0 +1,15 @@
+005d4120	100.0	60	2		global is ptr; volatile on the doubly-stored byte keeps dup store
+00640b00	100.0	0	0		already matched
+006674d0	100.0	120	2		Slot array indexed from sub-object at +0x64; entry = this-0x54
+00670a70	100.0	240	9		if-form bool returns; stale-ecx call = thiscall member of this; param reused as out slot
+00850110	100.0	240	1		vcall slot 0x40 returns cfg obj; Get(ptr,float,int) thiscall, default flags (x87 float args)
+00851d70	100.0	20	1		twin of 00850110, offset 0x114
+0076e020	60.9	600	8		std::find+erase shape; orig has end in eax/value in esi and no recheck after find loop
+008bf900	100.0	60	1		template from 004a2d60 AnimMultiHolder::vf17
+008c0680	100.0	10	1		sister of 008bf900 (count at +0x1c, 5 holders)
+0065ed60	18.2	900	7		varargs (Str* s, fmt, ...) calling 2 IAT fns with ap from &s; reg alloc differs (fmt eax->edi copy)
+0089e810	100.0	100	1		base check then double compare with early return false
+00637fb0	100.0	240	2		char result var (mov al,[m]) with source-order branches
+00653890	100.0	120	2		member array w/ ctor+dtor (eh_vector ctor iterator) + ptr table; first(0) in init list
+0065a260	68.2	700	6		volatile reload of *out at body top, returns out; end/key esi/edi swapped
+00761680	53.0	300	3		stdcall forward of a,b,c,d,e,e,e,e,-1.0,0.0,-1.0,-1.0,1,1; arg-load regs differ
