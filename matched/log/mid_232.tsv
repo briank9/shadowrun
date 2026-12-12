@@ -1,0 +1,15 @@
+0068ab20	100.0	4	1	default	Already matched, rechecked unchanged
+0068f480	100.0	1	1	default	Already matched, rechecked unchanged
+0069ec30	100.0	12	1	default	Send three mapped values through the same temporary after the base call
+00713d10	100.0	13	1	default	Resolve a copied identifier and dispatch through the ready or fallback virtual slot
+0072e230	100.0	6	1	default	Cache the manager before iterating active entries and set the corresponding bit for each matching identity
+0073d2e0	39.2	207	8	default	Nested command switches and scoped locks, stack layout and branches diverge beyond first table (1544 bytes vs TSV 123)
+0073f080	100.0	60	1	default	Use the neighboring 0073f100 command queue pattern with a two-argument constructor
+00775bd0	100.0	128	3	default	Reference the end before the begin iterator in both loops
+007afee0	100.0	101	2	default	Byte loop counter kept within four-byte slot wrapper, validated handle snapshot
+0082ec30	100.0	14	1	default	Action base helper and WString read precede version-dependent trailing word
+00845eb0	100.0	8	1	default	Aligned cache iterator with an early return for the unfiltered count
+00849d50	100.0	16	1	default	Same filtered count as 00845eb0 with embedded cache at offset 0x8c
+008a06c0	100.0	8	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Instantiate the VS2005 STL push_heap on a descending 16-byte entry type
+008ea2d0	100.0	9	1	default	Resolve mesh handle through the table snapshot then dispatch two virtual calls to each object
+00959980	100.0	0	1	default	Already matched, rechecked unchanged

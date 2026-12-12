@@ -1,0 +1,15 @@
+00864df0	100.0	7	1	default	Keep the target in EAX through handle resolution and clear the timer unconditionally
+00872cd0	100.0	1	1	default	already matched
+0087caa0	100.0	9	1	default	Check both halves of a key after base deserialization, then transfer the optional payload
+008b2cc0	100.0	11	1	default	Single precision fmodf before a cached ratio and integer subtraction
+008f9b70	100.0	9	1	default	Improved from 78.4, use a thiscall method to forward the eight arguments
+008fbcc0	100.0	12	1	/O2 /Gy /EHsc /arch:SSE2 /GS-	Cache both globals before removing the object and copying its name
+00940420	100.0	7	1	default	Byte loop index with a bounds-checked handle accessor and two-part key comparison
+00a98980	100.0	4	1	/O2 /Gy	Scale by four then round to the next aligned byte count under /O2 /Gy
+00b89a10	100.0	29	8	/O1 /Gy	Return success immediately after matching the requested name
+00ba9ba3	100.0	8	1	/O1 /Gy	Class allocation and deletion through stdcall helpers before linking the new voice
+00bb3fb5	100.0	17	4	/O1 /Gy	Signed short exponent combined with an early zero check on the doubled bit representation
+00415400	100.0	6	1	default	Initialize type in the member list before constructing both four-element arrays
+0042ed30	85.6	50	15	default	Payload copy matches length but source address adjustment is scheduled one load later
+00434320	100.0	6	1	default	Store four comparison results before testing the flag, pair, value and identifier
+004829d0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
