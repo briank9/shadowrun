@@ -1,0 +1,15 @@
+004a23d0	100.0	14	2	default	Write count from the by-value stream wrapper through virtual slot seven
+004b2a20	100.0	11	2	default	Save state to a pointer after the virtual call and scale its speed
+004ca450	100.0	9	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Receiver message clone through the TLS heap using three constructor arguments
+004cacc0	100.0	7	1	default	Imported compare-exchange loops bracket the virtual notification using float-converted clock time
+004e7140	100.0	0	1	default	Already matched, rechecked unchanged
+004e71a0	100.0	7	1	default	Same handle resolution as vf42 with the member offset at 0x38
+004f5d20	100.0	9	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Initialize global counters on first use via placement new and native bad_alloc
+0052be60	100.0	1	1	default	Already matched, rechecked unchanged
+00537130	100.0	15	1	default	Stack-based FPStateSaver guard around a stdcall interface invocation
+005700c0	100.0	7	1	default	Separate presence-byte writes in the resolved and null branches reuse the context argument slot
+00593ba0	100.0	7	1	default	Temporary four-float color passed by const reference followed by the scene update tail call
+005a9ff0	100.0	6	1	default	Write the four alignment fields through stream slot seven in serialization order
+005ab040	100.0	1	1	default	Already matched, rechecked unchanged
+005b5580	100.0	6	1	default	Double timer reset and two iterator loops over the stored trigger lists
+005d43a0	100.0	84	13	default	Non-null placement fill of valid range entries with nonthrowing payload copy

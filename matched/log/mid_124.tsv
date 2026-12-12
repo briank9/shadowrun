@@ -1,0 +1,15 @@
+008c6d70	100.0	7	1	default	Archive eight floats individually followed by two complete triples
+008c90e0	100.0	5	1	default	Archive 50 two-byte fields followed by two four-byte fields
+00aaeae0	100.0	14	1	/O2 /Gy	16-byte aligned transform with x87 double multiplication
+00b740df	100.0	10	1	/O1 /Oy- /Gy	Bound check and callback on 52-byte entries
+00b74e56	100.0	14	2	/O1 /Gy	Initialize eleven global locks using a cached import
+00b8fdad	100.0	35	7	/O1 /Oy- /Gy	Increment index then point while testing rectangles with radius three
+00b922ac	100.0	10	2	/O1 /Oy- /Gy	Assign width before height to share the final height store
+00b99af3	100.0	6	1	/O1 /Gy	Grow by 50 slots then zero the new tail and append
+00b9c978	100.0	9	1	/O1 /Oy- /Gy	Complement sentinel detects a stalled clamped index update
+00ba230d	100.0	9	1	/O1 /Gy	Read mode after optional registration and preserve payload across refresh
+00ba68f5	100.0	7	1	/O1 /Gy	Null-check custom allocation and destroy on failed initialization
+00ba9577	100.0	8	1	/O1 /Gy	Restart at head after detaching and deleting each ready node
+00bc33d0	100.0	9	1	default	Placement array allocation emits the overflow test
+004223a0	100.0	19	4	default	Wrap the queue index and construct a command in allocated storage
+00429800	100.0	5	1	default	Null-aware wide string inequality with intrinsic wcscmp

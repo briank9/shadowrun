@@ -1,0 +1,15 @@
+0074e700	100.0	3	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, verified unchanged
+007524f0	100.0	19	3	default	Compare scores and issue virtual round completion
+007556d0	100.0	11	1	default	Compare resolved handles with active flag fallback
+007624a0	100.0	3	1	default	Already matched, verified unchanged
+00765120	100.0	1	1	default	Already matched, verified unchanged
+007680a0	100.0	0	1	default	Already matched, verified unchanged
+0077dff0	100.0	0	1	default	Already matched, verified unchanged
+007c0410	100.0	19	2	default	Inline range cleanup using noninitializing tag
+007c4890	100.0	10	1	default	Check player, slot and state before immediate transition
+00833920	100.0	7	1	default	Versioned command fields via stream slot 7
+00845700	100.0	11	2	default	Improved from 96.7, clear the local handle even on lookup failure
+00858aa0	100.0	11	1	default	Dispatch two candidate methods with by-value vector copy
+00865f90	100.0	3	1	default	Already matched, verified unchanged
+0089e940	100.0	1	1	default	Already matched, verified unchanged
+008ad0a0	100.0	13	1	default	Dialogue controls initialize both durations and invalid index

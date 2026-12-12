@@ -1,0 +1,15 @@
+005f16e0	100.0	15	2	default	Volatile type load before choosing source to lock
+005fcf90	100.0	11	2	default	Short-circuit two member comparisons between pairs of short fields
+00609a40	100.0	11	1	default	Link node under semaphore then initialize critical section with supplied spin count
+006182c0	100.0	4	1	default	Optional resource released before base destructor
+0063a270	100.0	1	1	default	already matched
+00644050	100.0	7	1	default	DyconetRequestBootMessage with type argument and status five
+0065e380	100.0	0	1	default	already matched
+00686d70	100.0	14	1	default	Equal counts advance rand before choosing the second group
+00689280	100.0	1	1	default	already matched
+006bf250	100.0	8	1	default	Four virtual writes gated by signed version after base serialization
+006e6a40	100.0	9	1	default	Chain four writes through the returned stream reference
+00736cc0	100.0	10	1	default	Cache count and stop iteration once the string comparison yields a match
+00738ec0	100.0	6	1	default	Inline helper appends command pairs through 16-bit count
+0074d480	100.0	1	1	default	already matched
+0074d570	100.0	0	1	default	already matched
