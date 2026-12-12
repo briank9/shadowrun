@@ -1,0 +1,15 @@
+0048b700	100.0	15	2	default	Inline getters for both text pointers preserve the argument registers
+004a4080	100.0	8	1	/Od /Gy	Unoptimized virtual dispatch with true float parameters and unused this
+004b20b0	100.0	7	1	default	Nothrow heap release in both inline string destructors followed by the base destructor tail call
+004b4880	100.0	29	4	default	By-value lookup key supplies both the helper address and the search key
+004e7530	100.0	7	1	default	Save count for the loop but reread it to reserve the eight-byte entries
+00518100	100.0	13	2	default	Order the two link clears following removal of the first matching entry
+0051c5a0	100.0	9	1	default	Eight-byte aligned cache iterator advances before virtual slot 19 cleanup
+00535ac0	100.0	8	1	default	Stdcall D3DX buffer accessors supply the size and pointer to the virtual stream write
+00538d40	100.0	6	1	default	COM Lock with byte stride, 16-bit index output and return of the mapped pointer
+0053b7c0	100.0	14	2	default	Member destructors for two buffers and the 16-byte-aligned 160-byte target array
+0053f350	100.0	7	1	default	Store the first float argument and update each 96-byte camera record, ignoring the second argument
+00552720	100.0	17	2	/O2 /Gy	Initialize and return the reserved pointer in the success branch
+005b2cc0	100.0	6	1	default	Virtual base cleanup across explicit initialization of the member at 0xc0
+005cdf70	100.0	6	1	default	Two inline reference releases and a nonvirtual OrderForm base destructor tail call
+006380d0	100.0	1	1	default	Already matched, rechecked unchanged

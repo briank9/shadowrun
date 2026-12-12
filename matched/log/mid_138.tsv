@@ -1,0 +1,15 @@
+00683f90	100.0	7	1	default	Member copy constructor with IdPair base and 64-byte moniker
+00684450	100.0	0	1	default	already matched
+00686380	100.0	1	1	default	already matched
+006b69e0	84.4	44	15	default	Improved 83.3 to 84.4 by restoring edx virtual jump, epilogue scheduling differs
+006b86b0	85.4	24	11	default	Handle resolution matches, virtual tail jump schedules pops and loads differently
+006e8640	100.0	4	1	default	Virtual resource release in derived destructor before base call
+00732700	100.0	9	1	default	Local triangular offsets and distinct float stores for layout slot
+0076e790	84.4	47	15	default	Collector constructor reorders fraction and sentinel stores and uses eax for minus one
+0077c8e0	100.0	6	1	default	Specialized integer destructor and inline virtual base destructor
+008091d0	100.0	1	1	default	already matched
+0081dc60	100.0	15	1	default	Base state callback and quarter-second timer update before optional notification
+00824a70	100.0	7	1	default	Three independent virtual writes around cdecl data helper
+0082acf0	100.0	6	1	default	Two string destructors in reverse order followed by tail call to base destructor
+00839820	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+008425e0	100.0	17	2	default	Double return lets x87 divide float field directly without temporary spills

@@ -1,0 +1,15 @@
+00842640	100.0	21	3	default	Inline target handle setter and default context
+00848fd0	100.0	3	1	default	Already matched, verified unchanged
+0084bc10	65.6	38	15	default	Record setup uses eax instead of edx for zero fields
+008aeaa0	100.0	19	5	default	Independent early true checks for mapped pair and fallbacks
+008c00c0	100.0	5	1	default	Virtual binding release followed by base destructor
+008fb030	100.0	9	1	default	Version-checked profile list serialization
+00908630	100.0	5	1	default	Initialize repeated id and float fields
+00983080	100.0	15	2	default	Consume levels only for enabled slots resolved to an object
+0098a210	19.7	26	5	/O2 /Gy /Oi /Oy-	CPUID intrinsics differ from handwritten CRT register saves and layout
+00a4a620	100.0	12	1	/O2 /Gy /GS-	Format a 64-bit integer into a large stack buffer
+00a64900	100.0	20	2	default	Explicit TLS allocator reference before deallocation
+00ac1870	100.0	14	1	default	Unique key check and in-place array expansion
+00b05f40	100.0	18	2	/O2 /Gy	Static noinline normal first for register order
+00b3cc90	100.0	10	1	/O2 /Gy	Set four XYZ vectors then update homogeneous coordinate
+00b79e87	100.0	18	2	/O1 /Gy	Inline default property ID begins dynamic initialization
