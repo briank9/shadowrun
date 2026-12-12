@@ -1,0 +1,3 @@
+00bd2a40	100.0	43	11	/O2 /Gy /EHsc /arch:SSE2 /MD	Repeat f.Size() for the allocation to produce LEA, then keep the cube edge in a local shared by dimensions and CreateCube
+00582740	100.0	42	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Ordinary inline placement new[] stays out of line for SetCount but inlines inside the iterator loop, real size 596 (TSV 593)
+008cd8e0	100.0	19	1	default	Pass each Range by value, keep the scaled random sample as float and use six explicit calls as in 008cd1a0
