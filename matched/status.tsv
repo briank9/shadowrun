@@ -17274,6 +17274,7 @@ matched/00957660_sr_srThreat_vf00.cpp	5702d7306915	00957660	sr::srThreat::vf00	1
 matched/00957840_sr_srThreat_vf03.cpp	d87157aea8fb	00957840	sr::srThreat::vf03	15.0	1366
 matched/00957fb0_sr_srThreat_vf0C.cpp	49edc29cae5d	00957fb0	sr::srThreat::vf0C	100.0	67
 matched/00958000_sr__srThreat__vf0B.cpp	1c9d919dc843	00958000	sr::srThreat::vf0B	100.0	120
+matched/00958080_sr_srThreat_vf07.cpp	fc05cb6626c1	00958080	sr::srThreat::vf07	100.0	445
 matched/00958c70_sr_srThreat_ctor_dtor.cpp	9c6f1a8bfb09	00958c70	sr::srThreat::ctor_dtor	100.0	227
 matched/00958d70_sr_srAIStimulus_vf09.cpp	546d8b0420e8	00958d70	sr::srAIStimulus::vf09	100.0	4
 matched/00958d90_sr_srAIStimulus_vf1D.cpp	926779d1ccb3	00958d90	sr::srAIStimulus::vf1D	100.0	3
@@ -17493,6 +17494,7 @@ matched/009825a0_sr_TechUpdate_vf13.cpp	3611d04f63a4	009825a0	sr::TechUpdate::vf
 matched/009825b0_sr_TechUpdate_vf14.cpp	bf7cab516ff1	009825b0	sr::TechUpdate::vf14	100.0	6
 matched/009825c0_sr_TechUpdate_vf1E.cpp	905e6c4809af	009825c0	sr::TechUpdate::vf1E	100.0	11
 matched/00982780_Handle_LookupEntry_2.cpp	560648198eea	00982780	Handle_LookupEntry_2	100.0	77
+matched/00982850_sr_MagicEffectsUpdate_vf0B.cpp	7f8b65b70296	00982850	sr::MagicEffectsUpdate::vf0B	100.0	445
 matched/00982a10_sr_MagicEffectsUpdate_vf0F.cpp	63847b00fb1d	00982a10	sr::MagicEffectsUpdate::vf0F	100.0	233
 matched/00982b00_sr_MagicEffectsUpdate_vf0E.cpp	d76faa55e30e	00982b00	sr::MagicEffectsUpdate::vf0E	100.0	294
 matched/00982f90_sr_TechUpdate_vf00.cpp	5b578ecc506e	00982f90	sr::TechUpdate::vf00	100.0	39
