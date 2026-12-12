@@ -12263,6 +12263,7 @@ matched/007a29e0_Tree_TraverseBVH.cpp	a5c09b290d9f	007a29e0	Tree_TraverseBVH	100
 matched/007a3940_Vec_ResizeElems72.cpp	6cb18c929fc1	007a3940	Vec_ResizeElems72	100.0	238
 matched/007a3a30_Vec_ResizeStride12.cpp	8ef07cfe483e	007a3a30	Vec_ResizeStride12	100.0	234
 matched/007a3b20_Vec_ResizeRecords0x6c.cpp	04756c0f79dc	007a3b20	Vec_ResizeRecords0x6c	100.0	228
+matched/007a3cc0_Vec_ResizeFillNeg1.cpp	c251377afe68	007a3cc0	Vec_ResizeFillNeg1	100.0	446
 matched/007a3e80_Table_LookupVec4Pair.cpp	e2fa5a5c3402	007a3e80	Table_LookupVec4Pair	100.0	210
 matched/007a40b0_Matrix_FillVirtual3x9.cpp	fd858d66a9ed	007a40b0	Matrix_FillVirtual3x9	83.3	54
 matched/007a40f0_Archive_SerializeMatrix3x9.cpp	66821e043e68	007a40f0	Archive_SerializeMatrix3x9	83.3	54
@@ -13736,6 +13737,7 @@ matched/008255a0_sr_Action_Tech_vf3A.cpp	0f326b2a25eb	008255a0	sr::Action_Tech::
 matched/008255b0_sr_Action_Tech_vf3B.cpp	c907cb6465bd	008255b0	sr::Action_Tech::vf3B	100.0	3
 matched/00825660_sr_Action_Tech_vf00.cpp	9a6dcc063de2	00825660	sr::Action_Tech::vf00	100.0	39
 matched/00825690_std_bad_alloc_ctor_dtor.cpp	279327cac4f9	00825690	std::bad_alloc::ctor_dtor	100.0	248
+matched/00825860_sr_Action_Tech_vf33.cpp	ade5b00c7471	00825860	sr::Action_Tech::vf33	100.0	446
 matched/00825a60_Global_ReleaseObject_00825a60.cpp	8adc88cd3527	00825a60	Global_ReleaseObject_00825a60	100.0	29
 matched/00825ae0_sr_Action_Player_vf3A.cpp	4e42b1b33aa7	00825ae0	sr::Action_Player::vf3A	100.0	5
 matched/00825af0_sr_Action_Player_vf3B.cpp	23928cc82f84	00825af0	sr::Action_Player::vf3B	100.0	3
@@ -17942,6 +17944,7 @@ matched/00a4cd40_HashTable_FindValue.cpp	3f9a8c74aa7c	00a4cd40	HashTable_FindVal
 matched/00a4cef0_HashTable_InsertKey64.cpp	a7f2e301b0e5	00a4cef0	HashTable_InsertKey64	100.0	216
 matched/00a4cfd0_HashTable_FindSlot.cpp	0404d4e210bc	00a4cfd0	HashTable_FindSlot	100.0	134
 matched/00a4d060_HashMap_Lookup64.cpp	59edb15f0c87	00a4d060	HashMap_Lookup64	100.0	159
+matched/00a4d140_HashTable_EraseSlot.cpp	a97a9e3bd945	00a4d140	HashTable_EraseSlot	100.0	446
 matched/00a4d300_Hash_RebuildWithRehash.cpp	ce44003b0e89	00a4d300	Hash_RebuildWithRehash	100.0	177
 matched/00a4d8b0_Tls_GetCurrentSlot.cpp	6982ea495be8	00a4d8b0	Tls_GetCurrentSlot	100.0	53
 matched/00a4d940_Array_ReallocWithTls.cpp	fe9ca8d7805d	00a4d940	Array_ReallocWithTls	100.0	198
