@@ -1,0 +1,3 @@
+00b8ad29	100.0	16	2	/O1 /Oy- /Gy	sister of 00b8a7b5; CondSetPos with flag test wrapping the range path, flags!&2 branch as else
+005a98b0	100.0	25	2	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL list<unsigned,GameAlloc> IdList temp + CacheIter walks (template 005a7100/005a9a80); call result in a named local before the recursive call
+0067db50	74.4	1161	16	default	sister of 0067dd10 + log call + Accumulate; a6 stored via inline MsgHolder ctor (fixes order); stuck on one-step scratch-register rotation around the MsgType byte temp; alt big_1878_b.cpp fixes all but a movzx fold
