@@ -1,0 +1,15 @@
+00469490	100.0	7	1	default	Detach shared strings before copying the prefix-stripped text with a do-while loop
+004713c0	100.0	24	3	default	Placement delete with nonthrowing constructors avoids C4291 without introducing an exception handler
+00484bd0	100.0	6	1	default	Integer result with eight explicit short-circuit comparisons
+00489100	81.0	65	11	default	Entry address calculation uses a separate lea for the tag field before the otherwise matching loop
+004ad870	100.0	60	9	default	Making the count, capacity and first flag volatile delays the remaining writes
+004dbe30	100.0	10	1	default	Fill device capabilities before reloading device ID and copying the wide device name
+004e35c0	100.0	7	1	default	Member forwarding a local 20-word array and a signed vector count, real size 85 (TSV 79)
+004f0430	100.0	6	1	default	Virtual destructor releases owned storage and clears the other buffer before tail-calling its base
+00517830	100.0	8	1	default	Keep the old masked flags as an unsigned local across matrix updates and notification
+0051fc70	100.0	7	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Game allocator with real std::bad_alloc, default-construct the field before copying
+0052cdf0	100.0	7	1	default	Return a pair by value, copying then releasing the refcounted string argument
+0054f040	100.0	8	1	default	Array delete of eight-byte entries with an inline heap deallocator and capacity guard
+0056d2c0	100.0	7	1	default	Assignment returns this after two handle assignments and four explicit float stores
+0058cfc0	100.0	8	1	default	Retry lookup using 1.0f and store the selected entry value or zero via the destination reference
+005c3b20	100.0	1	1	default	Already matched, rechecked unchanged

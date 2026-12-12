@@ -1,0 +1,15 @@
+005e86f0	100.0	6	1	default	Explicit header stores followed by a fixed array of Vec3 assignments returning *this
+005f2d90	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, rechecked unchanged
+0060f760	100.0	9	1	default	24-byte local with a separate masked flag word reusing the source argument slot
+00652be0	100.0	10	2	default	Assign address conversion to a local so subsequent arguments are pushed after the call
+006552c0	100.0	7	1	default	Switch in emitted case order with a nullable status pointer and tail calls
+006720b0	100.0	5	1	default	Aggregate RECT with imported stdcall AdjustWindowRect
+00675000	100.0	7	1	default	Scale both XInput motor speeds with a double constant and pass the packed structure
+0067c430	100.0	6	1	default	Imported class operator new and nonthrowing constructor with unconditional virtual read
+0067c780	100.0	8	1	default	Left rotate of a tree node with nil flag at 0x79 and head at +4
+0068add0	100.0	0	1	default	Already matched, rechecked unchanged
+00690280	100.0	7	1	default	Inline address validation and mutable null bit reusing the address argument slot
+006c7080	100.0	14	2	default	Named local finder in a dead argument slot, nested inside base call
+00700540	100.0	1	1	default	Already matched, rechecked unchanged
+00778390	100.0	19	3	default	Read the volatile state type directly inside the guard selection
+0077edc0	100.0	9	1	default	Flag array plus handle resolution and a genuine virtual call at slot 76

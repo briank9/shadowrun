@@ -1,0 +1,15 @@
+00b0d1b0	100.0	6	1	default	Release valid 16-bit IDs with unsigned loop index
+00b47b60	100.0	23	9	default	Cache loop bound and reload updated size for swap
+00b49ed0	88.6	43	14	default	Final call optimized to a tail jump with ECX argument
+00b4c1b0	100.0	8	1	/O2 /Gy /arch:SSE2	Cached loop bound and masked heap allocation size
+00b8234c	100.0	10	2	/O1 /Gy	Default entry selected inside null-key branch
+00b9a63d	100.0	6	1	/O1 /Oy- /Gy	Free nested rows and cells with correct strides
+00ba272d	100.0	28	3	/O1 /Gy	Cache first element pointer before initializer loop
+00ba5f43	100.0	6	1	/O1 /Gy	Placement new for 16-byte object with initial refcount one
+00bab883	68.8	52	15	/O1 /Gy	Tail pointer access sequence differs by two bytes
+00c0c220	8.9	66	10	/O2 /Gy	Truncated 78-byte listing of huge switch, numeric row cases incomplete
+00402910	100.0	0	1	default	already matched, checked
+0045c7c0	100.0	22	6	default	Compute source inside each memcpy branch
+00461df0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched, checked
+00462190	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched, checked
+00469210	100.0	8	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Shared string detach and imported wide string searches
