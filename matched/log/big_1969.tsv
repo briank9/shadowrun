@@ -1,0 +1,3 @@
+009482b0	94.1	117	10		sister 009484a0 Enabled2 for first log; only this(edi)/log(esi) register swap left
+00522740	100.0	47	3		static Vec3 from extern const float g_zero; min compares written a<b (flip) for xmm roles
+00786780	21.9	17512	13	/O2 /Gy /EHsc /arch:SSE2 /MD	mislabelled: vector<Item*> free+clear, handle Resolve, CacheIter walk, push_back(new Item); stuck on zero-in-ebx register allocation (tried dead stores, loop forms, no-SSE2; ltcg link fails)
