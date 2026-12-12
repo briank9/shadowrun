@@ -1,4 +1,4 @@
-// STATUS: 20.7% vector<16-byte E, GameAlloc noinline allocate>::_Insert_n; only the _Tmp copy differs (orig movq+mov+mov, ours movq+movq), rest aligned
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -33,8 +33,13 @@ public:
 template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
 template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
 
-struct E { float x, y, z, w; };
+struct V { int x, y, z; };
+struct E {
+  V v;
+  int w;
+  E(const E& e) : v(e.v), w(e.w) {}
+};
 typedef std::vector<E, GameAlloc<E> > M;
 
-// FUNCTION: 005ae350
+// FUNCTION: 005ae350 ?_Insert_n@?$vector@UE@@V?$GameAlloc@UE@@@@@std@@IAEXV?$_Vector_iterator@UE@@V?$GameAlloc@UE@@@@@2@IABUE@@@Z
 void Use(M& v, M::iterator w, unsigned int n, const E& r) { v.insert(w, n, r); }
