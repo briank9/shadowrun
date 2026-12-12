@@ -1,0 +1,3 @@
+005a96f0	100.0	300	3	default	MATCH; holder->ref.Resolve() via inline Holder::Get() gives mov esi,[esi+1d8]; lea ecx
+00785eb0	93.2	1500	20	default	Tracker::Add(float) list<(float,Ident)> accumulate/push_back; noalias on Ident copy ctor + CopyStateFrom fixed frame (26->80%), push helper as List member fixed regs (93%); left: store/load scheduling in inlined push_back
+007d3c20	100.0	400	3	default	MATCH; copy of 007d3ad0 lerp + !(fabsf(d) <= g_eps) and blend < x for the comisd operand order
