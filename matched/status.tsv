@@ -4227,6 +4227,7 @@ matched/004f3350_Queue_FlushLocked.cpp	a8d185639452	004f3350	Queue_FlushLocked	1
 matched/004f34c0_gaia_gaiaWorld_vf3D.cpp	85340106969e	004f34c0	gaia::gaiaWorld::vf3D	100.0	140
 matched/004f3550_Obj_ProcessIfNotFlagged.cpp	553b678d11ce	004f3550	Obj_ProcessIfNotFlagged	100.0	37
 matched/004f3580_gaia_gaiaWorld_vf1E.cpp	2e3197cc5f31	004f3580	gaia::gaiaWorld::vf1E	100.0	413
+matched/004f3720_gaia_gaiaWorld_vf4C.cpp	ec1d0a96b5a6	004f3720	gaia::gaiaWorld::vf4C	100.0	504
 matched/004f3920_gaia_gaiaWorld_vf4D.cpp	b5386eda3ea9	004f3920	gaia::gaiaWorld::vf4D	100.0	283
 matched/004f3a40_gaia_gaiaWorld_vf4E.cpp	c8bee3e5049f	004f3a40	gaia::gaiaWorld::vf4E	97.8	407
 matched/004f3d50_Timer_ComputeRatePerSecond.cpp	3695e32da4c2	004f3d50	Timer_ComputeRatePerSecond	48.5	68
@@ -8651,6 +8652,7 @@ matched/00649190_Timer_ElapsedSinceStamp.cpp	0fa552b4d4e1	00649190	Timer_Elapsed
 matched/0064a020_Slots_PurgeExpiredCount.cpp	d4517b6462f7	0064a020	Slots_PurgeExpiredCount	88.5	157
 matched/0064b320_Net_HandleMigrationRequest.cpp	15497b214ecc	0064b320	Net_HandleMigrationRequest	100.0	314
 matched/0064b460_Dyconet_AuthorizeTransaction.cpp	bdfcc8d466e2	0064b460	Dyconet_AuthorizeTransaction	100.0	273
+matched/0064c9a0_Net_SetTargetBandwidth.cpp	da7ffedf95d6	0064c9a0	Net_SetTargetBandwidth	100.0	504
 matched/0064cba0_Net_StartBandwidthTest.cpp	922f18bcf6b7	0064cba0	Net_StartBandwidthTest	28.1	461
 matched/0064cd70_NetList_FindByKey.cpp	c27a872f17f6	0064cd70	NetList_FindByKey	100.0	68
 matched/0064cdc0_Netlib_DyconetConnection_vf17.cpp	b4531d7c825c	0064cdc0	Netlib::DyconetConnection::vf17	100.0	318
@@ -21367,6 +21369,7 @@ matched/00bd0dd0_std_bad_alloc_ctor_dtor.cpp	f7fb27caeac8	00bd0dd0	std::bad_allo
 matched/00bd11a0_Texture_LoadVolumeFromMemory.cpp	f3377ca87bf0	00bd11a0	Texture_LoadVolumeFromMemory	37.0	230
 matched/00bd2630_Texture_SaveFramesToTga.cpp	c993db8e6f6f	00bd2630	Texture_SaveFramesToTga	100.0	287
 matched/00bd2750_Gfx_DumpCubeFacesToTga_00bd2750.cpp	d3b7e0282de4	00bd2750	Gfx_DumpCubeFacesToTga_00bd2750	100.0	236
+matched/00bd2840_std_bad_alloc_ctor_dtor.cpp	ead9db3571d4	00bd2840	std::bad_alloc::ctor_dtor	62.0	503
 matched/00bd3130_Thunk_CallVtable58.cpp	e08aff533a83	00bd3130	Thunk_CallVtable58	100.0	17
 matched/00bd3150_Stub_Empty.cpp	658c7178058f	00bd3150	Stub_Empty	100.0	1
 matched/00bd3180_Obj_ReleaseOptionalSubsystem.cpp	0332a02de4fa	00bd3180	Obj_ReleaseOptionalSubsystem	100.0	13
