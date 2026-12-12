@@ -1,4 +1,4 @@
-// STATUS: MATCH (VS2005 real STL instantiation, Rvs4; scored symbol on the FUNCTION line)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -6,10 +6,10 @@ void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
-struct E { char* s; int r[1];
+struct E { char* s; int pad; 
   long* Rc() const { return (long*)(s - 4); }
   E() : s(0) {}
-  E(const E& o) : s(o.s) { for (int i = 0; i < 1; i++) r[i] = o.r[i]; if (s) InterlockedIncrement(Rc()); }
+  E(const E& o) : s(o.s)  { if (s) InterlockedIncrement(Rc()); }
   E& operator=(const E& o);
   ~E() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, DAT_011e86d8); } };
 template<> inline void std::allocator<E>::deallocate(E* p, size_t) { Mem_FreeOrRelease(p, DAT_011e86d8); }
@@ -33,3 +33,5 @@ void U14(M& v, M::const_iterator a, M::const_iterator b) { v.insert(v.end(), a, 
 
 // FUNCTION: 0052cff0 ??$_Destroy_range@UE@@V?$allocator@UE@@@std@@@std@@YAXPAUE@@0AAV?$allocator@UE@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z
 void stl_anchor_0052cff0() {}
+
+

@@ -1,0 +1,15 @@
+007278e0	100.0	0	1		already matched
+007c08b0	100.0	0	1		already matched
+0070c2e0	100.0	120	2		
+007146b0	100.0	60	2		4-byte struct arg by value (mov eax,4; push eax)
+00731630	100.0	90	2		cast fn-ptr table vcall
+00736820	100.0	60	1		
+0077bd70	100.0	60	1		
+0077bdc0	100.0	30	1		twin of 0077bd70 shifted +4
+0077cb60	100.0	100	2		
+00786bc0	100.0	240	4		forceinline IdOf+Eq helpers, int r + break, signed int loop ptr
+00789550	100.0	100	1		class op new(sz,a) + throw() ctors, Sub member at +0x10
+007c9cf0	100.0	30	1		
+007e5830	100.0	200	1		scalar deleting dtor via delete p + ??_G symbol, class op delete
+007dfe70	100.0	60	2		twin of 007e5830 (+0xf8 buf)
+00880960	100.0	90	2		
