@@ -1,0 +1,15 @@
+00814cc0	100.0	5	1	default	Already matched, verified unchanged
+008163a0	100.0	0	1	default	Already matched, verified unchanged
+00862720	100.0	35	5	/O2 /Gy /EHsc /arch:SSE2 /MD	Inline deletion of game-allocated set
+00874af0	100.0	4	1	default	Already matched, verified unchanged
+0087cd80	100.0	12	2	default	Progress computed from decoded remaining timer
+008b3710	100.0	50	6	default	Callback stores owner through an inline accessor before buffer initialization
+008b7be0	100.0	3	1	default	Already matched, verified unchanged
+008bb750	100.0	32	4	/O2 /Gy /EHsc /arch:SSE2 /MD	Real STL vector erase with double and int pair
+008cf480	100.0	11	2	default	Explicit target ID branches and memberwise point copy
+00925110	100.0	98	10	default	HUD input switch and five jump tables, real size 1140 (TSV 79)
+00980a20	100.0	10	3	default	Improved from 96.2 by accounting for four-byte vptr in field padding
+00aa0090	100.0	6	1	default	Initialize map from key value entries
+00aa5660	100.0	9	1	default	Queue operation 0x22 while world is locked
+00ae3350	100.0	8	1	/O2 /Gy	Complementary flags and two groups of six zeroed floats
+00b7dd3a	100.0	13	2	/O1 /Oy- /Gy	Float cast rounds cubic term before final sum

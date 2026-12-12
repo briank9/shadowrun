@@ -1,0 +1,15 @@
+00b80a16	100.0	34	6	/O1 /Oy- /Gy	Forceinline primary comparison gives mov eax, test, mov esi
+00b99b52	100.0	9	1	/O1 /Gy	Populate only missing handles and return first failing result
+00ba4e7d	100.0	10	1	/O1 /Gy	Forceinline identity matrix initialization with chained float stores
+00ba88d1	100.0	12	1	/O1 /Gy	Cache tail and next while reordering flagged nodes
+00bcca60	100.0	14	2	default	One row-count variable and multiply after five-format switch
+00bcf330	100.0	16	1	default	Inline DeviceValueBinding base initializes two ints and three floats
+004158a0	100.0	17	1	default	CXUIBaseScene layout from 00415950 and five zero fields in ctor body
+00416ce0	100.0	13	2	default	Subobject constructor at +0x54 keeps lea after vptr store
+0046e3c0	100.0	13	1	default	Delete five critical sections with class delete, then manager via virtual dtor
+004802d0	100.0	12	1	default	Cache tail, update both fields, wrap with conditional expression
+00484470	100.0	11	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Global vector allocation with class operator new, bad_alloc and /MD
+0048dec0	100.0	20	2	default	Cache key table and high bits before signed countdown
+004a6280	100.0	113	13	/Od /arch:SSE2	real size 1396 (TSV 80), /Od local names and declaration order set slots
+004b0610	100.0	9	1	default	Guarded child lookup after type and owner index tests
+004cad80	100.0	8	1	default	Compare-exchange loops on a volatile flags word around a virtual call
