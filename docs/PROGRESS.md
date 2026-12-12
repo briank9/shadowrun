@@ -1,35 +1,35 @@
 # Matching progress
 
-_Updated 2026-12-12 02:44 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-12 02:45 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 18,771 | 25,918 | `██████████████░░░░░░` 72.42% |
-| **Code bytes** | 2,040,631 | 5,695,086 | `███████░░░░░░░░░░░░░` 35.83% |
-| Close (90-99.9%) | 387 | | |
+| **Functions** | 18,772 | 25,918 | `██████████████░░░░░░` 72.43% |
+| **Code bytes** | 2,041,133 | 5,695,086 | `███████░░░░░░░░░░░░░` 35.84% |
+| Close (90-99.9%) | 388 | | |
 
 ## Over time
 
-![history](history.svg?v=18771)
+![history](history.svg?v=18772)
 
-Recent pace: **244 functions/hour** (at this pace the remaining 7,147 would take ~1 days).
+Recent pace: **243 functions/hour** (at this pace the remaining 7,146 would take ~1 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=18771)
+![by function size](sizes.svg?v=18772)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,876 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,458 | 5,339 | `███████░░░░░░░░` 46.0% |
-| 128-511 | 5,897 | 6,924 | `█████████████░░` 85.2% |
+| 128-511 | 5,898 | 6,924 | `█████████████░░` 85.2% |
 | 512-2047 | 117 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
 ## Top contributors
 
-![top contributors](contributors.svg?v=18771)
+![top contributors](contributors.svg?v=18772)
 
 
 ## By game area (largest 25, by name prefix)
@@ -68,7 +68,7 @@ _As of 2026-12-12 07:45 UTC (updated with every claim, renew and batch commit; a
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 2: big_1988, big_1990 | 1,117 |
+| briank9 | 1: big_1990 | 1,118 |
 | BumJamas2 | 7: big_1974, big_1977, big_1978, big_1979, big_1980, big_1981, big_1982 | 46 |
 | EMERGx | 5: big_1929, big_1931, big_1936, big_1937, big_1938 | 35 |
 | Steve | 8: mid_027, mid_028, mid_029, mid_030, mid_031, mid_032, mid_033, mid_034 | 26 |
@@ -77,18 +77,18 @@ _As of 2026-12-12 07:45 UTC (updated with every claim, renew and batch commit; a
 
 | address | function | bytes |
 |---|---|---:|
-| [007a6440](../matched/007a6440_Obj_BuildStateFlags.cpp) | `Obj_BuildStateFlags` | 503 |
+| [008238a0](../matched/008238a0_sr_State_Obey_vf40.cpp) | `sr::State_Obey::vf40` | 502 |
 | [007cc000](../matched/007cc000_sr_MultipassSnapshot_ctor_dtor.cpp) | `sr::MultipassSnapshot::ctor_dtor` | 503 |
-| [00510f10](../matched/00510f10_Adept_DecalSet_vf13.cpp) | `Adept::DecalSet::vf13` | 502 |
+| [007a6440](../matched/007a6440_Obj_BuildStateFlags.cpp) | `Obj_BuildStateFlags` | 503 |
 | [00b420c0](../matched/00b420c0_Anim_SlerpTransformPose.cpp) | `Anim_SlerpTransformPose` | 501 |
+| [00510f10](../matched/00510f10_Adept_DecalSet_vf13.cpp) | `Adept::DecalSet::vf13` | 502 |
 | [005c28b0](../matched/005c28b0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 502 |
 | [005ccb00](../matched/005ccb00_gaia_UserConstants_vf02.cpp) | `gaia::UserConstants::vf02` | 500 |
 | [006f3150](../matched/006f3150_Obj_ReleaseArrayLocked.cpp) | `Obj_ReleaseArrayLocked` | 500 |
-| [00b7cb2f](../matched/00b7cb2f_Xui_ShutdownAndUnregisterAll.cpp) | `Xui_ShutdownAndUnregisterAll` | 500 |
 | [00722600](../matched/00722600_Net_BuildTechMessage.cpp) | `Net_BuildTechMessage` | 500 |
-| [007d5c10](../matched/007d5c10_Connect_ValidateParamAndRespond.cpp) | `Connect_ValidateParamAndRespond` | 447 |
-| [004cb3f0](../matched/004cb3f0_Adept_Application_ctor_dtor.cpp) | `Adept::Application::ctor_dtor` | 447 |
+| [00b7cb2f](../matched/00b7cb2f_Xui_ShutdownAndUnregisterAll.cpp) | `Xui_ShutdownAndUnregisterAll` | 500 |
 | [00b40da0](../matched/00b40da0_FUN_00b40da0.cpp) | `FUN_00b40da0` | 446 |
-| [0087e530](../matched/0087e530_sr_Magic_ctor_dtor.cpp) | `sr::Magic::ctor_dtor` | 499 |
-| [00a818a0](../matched/00a818a0_Obj_InitFromMatricesAndSums.cpp) | `Obj_InitFromMatricesAndSums` | 499 |
+| [004cb3f0](../matched/004cb3f0_Adept_Application_ctor_dtor.cpp) | `Adept::Application::ctor_dtor` | 447 |
+| [007d5c10](../matched/007d5c10_Connect_ValidateParamAndRespond.cpp) | `Connect_ValidateParamAndRespond` | 447 |
 | [00890e90](../matched/00890e90_Physics_RaycastClosestHit.cpp) | `Physics_RaycastClosestHit` | 499 |
+| [0087e530](../matched/0087e530_sr_Magic_ctor_dtor.cpp) | `sr::Magic::ctor_dtor` | 499 |

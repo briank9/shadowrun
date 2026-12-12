@@ -11794,6 +11794,7 @@ matched/00775040_Class_SetEndpointsFromNodes.cpp	3299eb73c4a7	00775040	Class_Set
 matched/00775100_Obj_EnsureRegistered.cpp	21f9724e7128	00775100	Obj_EnsureRegistered	79.8	107
 matched/00775290_Copy_PairRange.cpp	21c54860b761	00775290	Copy_PairRange	100.0	39
 matched/007752c0_w_memmove_s.cpp	0941d60dff33	007752c0	w_memmove_s	100.0	48
+matched/007759d0_Cleanup_CallsAndFree.cpp	00c45ca0ae6c	007759d0	Cleanup_CallsAndFree	83.1	503
 matched/00775c50_sr_srAI_vf32.cpp	92f52d7e4c2d	00775c50	sr::srAI::vf32	100.0	239
 matched/00775df0_Obj_FreeAndResetPtrB.cpp	51278e71bb3f	00775df0	Obj_FreeAndResetPtrB	100.0	46
 matched/00777ae0_Query_FindNodeInRange.cpp	e0b182f9bfe4	00777ae0	Query_FindNodeInRange	100.0	164
@@ -13720,6 +13721,7 @@ matched/00823530_sr_State_Obey_vf33.cpp	f497f57daf83	00823530	sr::State_Obey::vf
 matched/008235d0_sr_State_Obey_vf36.cpp	f64d86d66bec	008235d0	sr::State_Obey::vf36	100.0	269
 matched/008236e0_sr__State_Obey__vf04.cpp	3da608bda0f9	008236e0	sr::State_Obey::vf04	92.0	125
 matched/00823760_Obj_SwapAttachedChildren.cpp	7224bef3288d	00823760	Obj_SwapAttachedChildren	100.0	214
+matched/008238a0_sr_State_Obey_vf40.cpp	841ffa0e0123	008238a0	sr::State_Obey::vf40	100.0	502
 matched/00823aa0_std_bad_alloc_ctor_dtor.cpp	25c9f9e0826e	00823aa0	std::bad_alloc::ctor_dtor	100.0	248
 matched/00823c40_Global_ReleaseSingletonG.cpp	4c261c4e78c2	00823c40	Global_ReleaseSingletonG	100.0	29
 matched/00823d70_sr_Action_BindingMenu_vf00.cpp	66a578bba71b	00823d70	sr::Action_BindingMenu::vf00	100.0	39
@@ -18626,6 +18628,7 @@ matched/00ab60e0_hkPositionConstraintMotor_vf00.cpp	70865e818758	00ab60e0	hkPosi
 matched/00ab61a0_hkPointToPlaneConstraintData_vf0A.cpp	a660db529ce2	00ab61a0	hkPointToPlaneConstraintData::vf0A	100.0	25
 matched/00ab61c0_hkPointToPlaneConstraintData_vf04.cpp	c55d23bd0d67	00ab61c0	hkPointToPlaneConstraintData::vf04	100.0	43
 matched/00ab61f0_hkPointToPlaneConstraintData_vf03.cpp	a83da0b7a162	00ab61f0	hkPointToPlaneConstraintData::vf03	100.0	6
+matched/00ab6200_Math_BuildOrthonormalBasis.cpp	db467bde43d8	00ab6200	Math_BuildOrthonormalBasis	95.6	502
 matched/00ab67d0_hkPointToPlaneConstraintData_vf00.cpp	73e8b3752b49	00ab67d0	hkPointToPlaneConstraintData::vf00	100.0	49
 matched/00ab6890_hkPointToPathConstraintData_vf04.cpp	0bba64ee9c82	00ab6890	hkPointToPathConstraintData::vf04	100.0	20
 matched/00ab68b0_hkPointToPathConstraintData_vf03.cpp	40ae1bea20ce	00ab68b0	hkPointToPathConstraintData::vf03	100.0	6
