@@ -1,0 +1,3 @@
+00667280	100.0	188	39	default	Pass packet type by value to inline serialization and name the PortAddress local to separate the allocation and type stack slots
+0086dae0	100.0	28	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Reuse vf19 handle lookup and GameAlloc with real VS2005 list and vector, then zero the count after the slot constructor
+00b98319	100.0	56	4	/O1 /Oy- /Gy	Separate 32-bit type cases produce a jump table before VC8 merges their bodies, real size 620 (TSV 588)

@@ -1,0 +1,3 @@
+0086c380	100.0	42	5	/O2 /Gy /EHsc /arch:SSE2 /MD	The real VS2005 vector and list use the game allocator. A ternary handle resolution folds the null path and places vector growth out of line
+008cf200	100.0	58	15	default	An inline static Vec3 gives all three initialization guards. Clearing the integer and float before the 1000.0f defaults gets the SSE store order
+00bf2700	100.0	34	4	/O2 /Gy	16-byte vectors and two inlined Jacobian helpers match the x87 frame. One local pointer for body A gives the original multiply order
