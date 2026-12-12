@@ -1,42 +1,42 @@
 # Matching progress
 
-_Updated 2026-12-12 02:29 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-12 02:31 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 18,756 | 25,918 | `██████████████░░░░░░` 72.37% |
-| **Code bytes** | 2,033,283 | 5,695,086 | `███████░░░░░░░░░░░░░` 35.70% |
+| **Functions** | 18,759 | 25,918 | `██████████████░░░░░░` 72.38% |
+| **Code bytes** | 2,034,780 | 5,695,086 | `███████░░░░░░░░░░░░░` 35.73% |
 | Close (90-99.9%) | 385 | | |
 
 ## Over time
 
-![history](history.svg?v=18756)
+![history](history.svg?v=18759)
 
-Recent pace: **281 functions/hour** (at this pace the remaining 7,162 would take ~1 days).
+Recent pace: **279 functions/hour** (at this pace the remaining 7,159 would take ~1 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=18756)
+![by function size](sizes.svg?v=18759)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,876 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,458 | 5,339 | `███████░░░░░░░░` 46.0% |
-| 128-511 | 5,882 | 6,924 | `█████████████░░` 85.0% |
+| 128-511 | 5,885 | 6,924 | `█████████████░░` 85.0% |
 | 512-2047 | 117 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
 ## Top contributors
 
-![top contributors](contributors.svg?v=18756)
+![top contributors](contributors.svg?v=18759)
 
 
 ## By game area (largest 25, by name prefix)
 
 | area | done | total | |
 |---|---:|---:|---|
-| `Obj` | 1,144 | 1,596 | `███████████░░░░` 71.7% |
+| `Obj` | 1,145 | 1,596 | `███████████░░░░` 71.7% |
 | `std::bad_alloc` | 1,156 | 1,381 | `█████████████░░` 83.7% |
 | `Wrap` | 876 | 983 | `█████████████░░` 89.1% |
 | `unnamed (FUN_...)` | 558 | 954 | `█████████░░░░░░` 58.5% |
@@ -64,11 +64,11 @@ Recent pace: **281 functions/hour** (at this pace the remaining 7,162 would take
 
 ## Who is working on what
 
-_As of 2026-12-12 07:30 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-12 07:31 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 3: big_1884, big_1983, big_1985 | 1,111 |
+| briank9 | 2: big_1884, big_1985 | 1,112 |
 | BumJamas2 | 7: big_1974, big_1977, big_1978, big_1979, big_1980, big_1981, big_1982 | 46 |
 | EMERGx | 5: big_1929, big_1931, big_1936, big_1937, big_1938 | 35 |
 | Steve | 8: mid_027, mid_028, mid_029, mid_030, mid_031, mid_032, mid_033, mid_034 | 26 |
@@ -77,18 +77,18 @@ _As of 2026-12-12 07:30 UTC (updated with every claim, renew and batch commit; a
 
 | address | function | bytes |
 |---|---|---:|
-| [00beb910](../matched/00beb910_Constraint_ComputeRelVelocityErr.cpp) | `Constraint_ComputeRelVelocityErr` | 499 |
-| [00beb710](../matched/00beb710_Constraint_ComputeRelVelocity.cpp) | `Constraint_ComputeRelVelocity` | 499 |
+| [00890e90](../matched/00890e90_Physics_RaycastClosestHit.cpp) | `Physics_RaycastClosestHit` | 499 |
+| [0087e530](../matched/0087e530_sr_Magic_ctor_dtor.cpp) | `sr::Magic::ctor_dtor` | 499 |
+| [00a818a0](../matched/00a818a0_Obj_InitFromMatricesAndSums.cpp) | `Obj_InitFromMatricesAndSums` | 499 |
 | [00450af0](../matched/00450af0_CSettings_Control_Xbox_vf12.cpp) | `CSettings_Control_Xbox::vf12` | 500 |
+| [00beb710](../matched/00beb710_Constraint_ComputeRelVelocity.cpp) | `Constraint_ComputeRelVelocity` | 499 |
+| [00beb910](../matched/00beb910_Constraint_ComputeRelVelocityErr.cpp) | `Constraint_ComputeRelVelocityErr` | 499 |
 | [0051c0b0](../matched/0051c0b0_Adept_Mission_vf02.cpp) | `Adept::Mission::vf02` | 446 |
-| [00a4d140](../matched/00a4d140_HashTable_EraseSlot.cpp) | `HashTable_EraseSlot` | 446 |
 | [007a3cc0](../matched/007a3cc0_Vec_ResizeFillNeg1.cpp) | `Vec_ResizeFillNeg1` | 446 |
+| [00a4d140](../matched/00a4d140_HashTable_EraseSlot.cpp) | `HashTable_EraseSlot` | 446 |
 | [00825860](../matched/00825860_sr_Action_Tech_vf33.cpp) | `sr::Action_Tech::vf33` | 446 |
 | [005a27e0](../matched/005a27e0_Path_ResolveFileRef.cpp) | `Path_ResolveFileRef` | 446 |
 | [005ba0e0](../matched/005ba0e0_gaia_MissCineCoreAI_vf58.cpp) | `gaia::MissCineCoreAI::vf58` | 446 |
 | [0059afc0](../matched/0059afc0_gaia_EncounterList_vf01.cpp) | `gaia::EncounterList::vf01` | 446 |
 | [00704720](../matched/00704720_sr_srLightManager_vf1B.cpp) | `sr::srLightManager::vf1B` | 445 |
 | [006ab880](../matched/006ab880_Net_ApplyConnectTarget.cpp) | `Net_ApplyConnectTarget` | 445 |
-| [00b8ad29](../matched/00b8ad29_Ctl_DispatchNormalCheck.cpp) | `Ctl_DispatchNormalCheck` | 444 |
-| [005a98b0](../matched/005a98b0_Scene_ProcessModeCommand.cpp) | `Scene_ProcessModeCommand` | 445 |
-| [00958080](../matched/00958080_sr_srThreat_vf07.cpp) | `sr::srThreat::vf07` | 445 |

@@ -15090,6 +15090,7 @@ matched/0087de10_std_bad_alloc_ctor_dtor.cpp	e4d9f9aa8fe4	0087de10	std::bad_allo
 matched/0087e3e0_Vec_ClearAndFree4.cpp	24dbeb7624d1	0087e3e0	Vec_ClearAndFree4	100.0	46
 matched/0087e4a0_Vec_FreeAndResetE.cpp	e027195da1ca	0087e4a0	Vec_FreeAndResetE	100.0	46
 matched/0087e4d0_Iter_InitRange.cpp	45b0f7fdcb85	0087e4d0	Iter_InitRange	100.0	29
+matched/0087e530_sr_Magic_ctor_dtor.cpp	ab571a7c397a	0087e530	sr::Magic::ctor_dtor	100.0	499
 matched/0087e830_List_ForEachCallItems.cpp	7cafcdf07753	0087e830	List_ForEachCallItems	100.0	60
 matched/0087e8b0_Iter_ForEachCall.cpp	9867a73c46f2	0087e8b0	Iter_ForEachCall	100.0	68
 matched/0087e950_sr_Magic_vf00.cpp	4ba4e4cd46d2	0087e950	sr::Magic::vf00	100.0	33
@@ -15365,6 +15366,7 @@ matched/00890d10_Obj_GetLinkedValue.cpp	6e6e97d51568	00890d10	Obj_GetLinkedValue
 matched/00890d70_Handle_QueryOrdinal.cpp	0c7273aba2e3	00890d70	Handle_QueryOrdinal	100.0	85
 matched/00890dd0_Timer_CheckExpiredAndCount.cpp	febadaf7b8f8	00890dd0	Timer_CheckExpiredAndCount	45.5	46
 matched/00890e00_Obj_DispatchByMode.cpp	0abc50ca017f	00890e00	Obj_DispatchByMode	100.0	137
+matched/00890e90_Physics_RaycastClosestHit.cpp	dec2ab7f89df	00890e90	Physics_RaycastClosestHit	100.0	499
 matched/008919c0_Obj_GetResolvedStateFlag.cpp	d9a05d1c8585	008919c0	Obj_GetResolvedStateFlag	100.0	201
 matched/00891a90_Obj_TryComputeIfNotState7.cpp	b7964dc5cf49	00891a90	Obj_TryComputeIfNotState7	100.0	31
 matched/00891ab0_Session_MatchesOrdinal.cpp	d24a72b8d40b	00891ab0	Session_MatchesOrdinal	100.0	108
@@ -18252,6 +18254,7 @@ matched/00a81600_hkSphereSphereAgent_vf02.cpp	4764c336caaf	00a81600	hkSphereSphe
 matched/00a81620_Havok_RegisterCollectorCallbacks.cpp	b14a506e5935	00a81620	Havok_RegisterCollectorCallbacks	100.0	67
 matched/00a81670_hkSphereSphereAgent_vf00.cpp	5420aad209db	00a81670	hkSphereSphereAgent::vf00	100.0	49
 matched/00a816b0_Collide_SphereSphereTest.cpp	87f3d19b3e13	00a816b0	Collide_SphereSphereTest	100.0	392
+matched/00a818a0_Obj_InitFromMatricesAndSums.cpp	4e6f5d61d383	00a818a0	Obj_InitFromMatricesAndSums	100.0	499
 matched/00a821a0_hkBoxBoxAgent_vf03.cpp	8930aa8083c1	00a821a0	hkBoxBoxAgent::vf03	100.0	31
 matched/00a824b0_hkBoxBoxAgent_vf02.cpp	96c44ccef3a4	00a824b0	hkBoxBoxAgent::vf02	100.0	31
 matched/00a824d0_Havok_RegisterCallbacks.cpp	7633bb998b30	00a824d0	Havok_RegisterCallbacks	100.0	67
