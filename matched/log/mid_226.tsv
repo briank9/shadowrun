@@ -1,0 +1,15 @@
+0058a7a0	100.0	6	1	default	Default-construct the three pairs then assign the shared pair to each in order
+005a3040	100.0	12	1	default	Separate missing id store and notify live entries after advancing the iterator
+005c9f40	100.0	12	1	default	Accumulate each virtual query at single precision using an aligned cache iterator
+005c9fc0	100.0	5	1	default	Accumulate each virtual query at single precision using an aligned cache iterator
+005ca1e0	100.0	5	1	default	Accumulate each virtual query at single precision using an aligned cache iterator
+0063fad0	100.0	42	2	default	Use an inline port initializer before setting the invalid marker
+0068cf70	100.0	14	1	default	Hold the global network lock across either virtual query and return the saved result
+006bb780	100.0	0	1	default	Already matched, rechecked unchanged
+006bb800	100.0	1	1	default	Already matched, rechecked unchanged
+0072bca0	100.0	14	1	default	Lock the camera collection before testing and adding the element
+0074a440	100.0	14	1	default	Distribute five source counters into the four player columns and use eight for absent slots
+007603e0	100.0	27	2	/O2 /Gy /EHsc /arch:SSE2 /MD	Import the class allocation operator and retain constructor exception cleanup
+007b3da0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	Already matched, rechecked unchanged
+007f8a60	100.0	13	1	default	Read the two words and pair before resolving the pair into the intervening handle
+008050f0	100.0	23	1	default	Resolve the owner and return the fallback when the selected entry is absent or yields zero

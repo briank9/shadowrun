@@ -1,0 +1,15 @@
+0078f1a0	100.0	1	1	default	already matched
+007c48f0	100.0	7	1	default	Load animation and state before testing mode and computing duration
+007de700	100.0	9	1	default	Transfer the flag before the type and use natural alignment for the eight-byte field
+00827240	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+0089f100	100.0	7	1	default	Interleave three controller saves with two pairs of stream writes
+0090dfc0	100.0	21	3	default	Count-first inline reset function for three record arrays, real size 128 (TSV 122)
+00a4c520	100.0	39	7	default	Inline entry resolution and name lookup after initializing the traversal cursor
+00a98a00	100.0	14	1	/O2 /Gy	Align word count in bytes and use /O2 without SSE2 for branch-based growth
+00a99dc0	100.0	19	1	/O2 /Gy /EHsc	Static noinline type setter receives its variant in ESI under /O2 /Gy /EHsc
+00ae7bd0	100.0	16	2	/O2 /Gy	Explicit high-bit test and cached pool pointer in the job destructor
+00b5da60	100.0	6	1	/O2 /Gy	Explicit vector assignment followed by four integer fields under /O2 /Gy
+00b76cb4	100.0	9	1	/O1 /Gy	Switch over paired read and write messages with a shared result register
+00b857ba	100.0	12	1	/O1 /Gy	Static XUI message helper for old and new targets with the same data object
+00b85859	100.0	14	1	/O1 /Gy	Static stdcall helper with point construction after matrix inversion
+00b91a89	100.0	17	2	/O1 /Gy	Shared dirty flag after reset and cached message payload

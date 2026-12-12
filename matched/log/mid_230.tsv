@@ -1,0 +1,15 @@
+00b9a8c4	100.0	14	2	/O1 /Gy	Reload array header after recursive cleanup
+00bab301	98.4	48	15	/O1 /Oy- /Gy	Height store uses cached parameter pointer rather than display base
+00bb325b	100.0	12	1	/O1 /Oy- /Gy	Initialize inflater, finish stream and report produced length
+00bba81f	100.0	1	1	/O1 /Gy /Gz	Already matched, verified unchanged
+00bc1f70	100.0	18	4	default	Normalize angle with float remainder and compound assignments
+00bd0f40	100.0	8	1	default	Copy six cube map faces and release both surfaces per face
+00423e90	100.0	6	1	default	Construct two member arrays then clear flag in constructor body
+00423f60	100.0	17	2	default	Cache XUI payload before passing handled field by reference
+00432550	100.0	18	2	default	Normalize each final option with explicit branch
+0045c670	100.0	11	1	default	Configure widget, apply flags and optionally reset its range
+004730c0	100.0	46	15	default	Resolve each index and report updated active state
+00487da0	82.1	43	15	default	Final stores of scaled delta and total are scheduled differently
+00499350	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Use STL lower_bound on bidirectional list iterators
+004b88f0	100.0	5	1	default	Construct stack stream and preserve result through destructor
+00538f60	100.0	8	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Throw on failed allocation, construct and store initialization result

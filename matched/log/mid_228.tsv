@@ -1,0 +1,15 @@
+00473540	100.0	13	2	/O2 /Gy /EHsc /arch:SSE2 /MD	Nothrow constructor suppresses placement cleanup around allocated manager
+004944e0	100.0	6	1	default	Clear object then destroy member and shared string reference
+00505350	100.0	28	4	default	Middle four-component assignment reproduces backward copy induction pointer at 0x14
+00505bc0	100.0	22	3	default	Advance destination before source after copying the same 48-byte record
+00535e40	100.0	14	3	default	Initialize sound buffer member list then clear level
+00552e60	85.2	38	15	/O2 /Gy /EHsc /arch:SSE2 /MD	Compiler swaps EBX and EDI for record count and table pointer
+005a9b30	100.0	14	3	default	Store child lookup result before passing to transition cache
+005cefd0	100.0	78	1	default	Improved from 87.7% by resolving the handle by reference and always setting the new flag
+005f0480	100.0	24	5	default	Early return from inline Size keeps null first as zero
+006eb410	100.0	7	1	default	Chain three four-byte writes and restart archive writes for the flag
+006f5970	100.0	10	1	default	Use two independent rate tests followed by mode validation
+006fd120	100.0	21	4	default	Clear copy flag on conversion then use conditional clone in Add
+0070c6b0	100.0	18	5	default	EnterCriticalSection on constructor parameter gives ESI for the lock
+007896d0	100.0	7	1	default	Five individual vector writes then final four-byte field
+0078d4d0	100.0	5	1	default	Resolve source handles by reference while copying backward
