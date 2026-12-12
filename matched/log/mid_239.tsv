@@ -1,0 +1,15 @@
+004142d0	100.0	6	2	default	improved from 12.6%, MATCH using direct bool returns
+0046189e	8.7	22	4	default	function was split at 0046189e after the key check in 00461880, includes full entry
+004768d0	100.0	10	1	default	MATCH
+00477d50	100.0	1	1	default	already MATCH in repo
+004a8680	96.8	22	7	/Od /EHsc /Gy	unoptimized new expression has 0x10 fewer frame bytes as in 004a8700
+004ea740	100.0	15	2	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH
+00514890	100.0	0	1	default	already MATCH in repo
+005362f0	100.0	6	1	default	MATCH
+00570620	100.0	17	4	default	MATCH
+00572150	100.0	0	1	default	already MATCH in repo
+005ab570	100.0	6	1	default	MATCH
+00603870	100.0	10	2	default	MATCH
+006181d0	100.0	23	4	default	MATCH
+0062df30	100.0	15	2	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH
+0067cce0	100.0	16	1	default	MATCH

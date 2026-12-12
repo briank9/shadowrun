@@ -1,0 +1,15 @@
+006b1530	100.0	13	2	default	Release up to four function parts until the first empty slot
+006be9c0	100.0	9	1	default	Read four legacy parts after mapping the key and loading the base template
+00752ea0	100.0	20	4	default	Cache both counts and notify each enabled object in each scene group
+00791c70	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+007d4fd0	100.0	8	1	default	Mark a matching list entry active and copy a float from the resolved object
+007d6610	100.0	24	4	default	Store readiness in a local boolean before the state-specific checks
+00804f20	100.0	8	1	default	Write three fields and the legacy look state payload after base serialization
+008236e0	100.0	27	8	default	Ordered state write and volatile first-member accessor restore scheduling, clear second member first
+008447a0	100.0	21	1	default	Initialize an encounter queue with an invalid index and clear active state
+00845580	100.0	0	1	default	already matched
+008687f0	100.0	13	1	default	Apply actor and threshold checks before processing the active state
+0089dbb0	100.0	17	2	/O2 /Gy /EHsc /arch:SSE2 /MD	Write a short count then iterate through eight-byte records
+008b41f0	100.0	7	1	default	Release three extraction mission members before the base destructor
+008c1350	100.0	20	5	default	Reject the empty pair, excluded modes and reserved codes in either input
+008d43e0	100.0	16	3	default	Prepare actor state then apply data and clear a flag for a valid handle

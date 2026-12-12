@@ -1,0 +1,15 @@
+00482c10	100.0	3	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, verified unchanged
+0048ca40	100.0	6	1	default	Destroy tail pairs in increasing order and reset array size
+0048f5f0	100.0	7	1	default	Read fixed-size elements and reverse each byte sequence
+004ada90	100.0	14	1	default	Adjust blend step then propagate original arguments to active children
+004e1d30	100.0	18	3	default	Preserve material argument across event name formatting
+004ec570	100.0	8	1	default	Scan valid cache entries through an aligned iterator
+004f1be0	100.0	8	1	default	Forward world update to nonempty list using aligned iterator
+005177b0	100.0	8	1	default	Copy current transform and preserve saved flag for conditional refresh
+005b26b0	100.0	8	1	default	Preserve repeated flag transfer around legacy record read
+005d9a00	100.0	64	2	default	Snapshot each table pointer before inlined mode selection
+005f7890	100.0	84	7	default	Noinline tag implementation preserves ecx, real size 960 (TSV 125)
+0065a4e0	100.0	12	2	default	Preserve flag and field assignment order
+0068a420	100.0	8	1	default	Already matched, verified unchanged
+0068a4a0	100.0	1	1	default	Already matched, verified unchanged
+0068c370	100.0	17	2	default	Local channel and queue references across calls
