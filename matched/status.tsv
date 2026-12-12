@@ -9921,6 +9921,7 @@ matched/006aad60_Obj_ProcessAndSerialize.cpp	9ca46bbdf3eb	006aad60	Obj_ProcessAn
 matched/006ab5c0_PixelStorm_Event_vf00.cpp	624b6db58c33	006ab5c0	PixelStorm::Event::vf00	100.0	33
 matched/006ab5f0_PixelStorm_Event_vf1C.cpp	f7a13c0243eb	006ab5f0	PixelStorm::Event::vf1C	100.0	207
 matched/006ab6c0_Connect_ParamErrorBase_ctor_dtor.cpp	fb43754a135f	006ab6c0	Connect::ParamErrorBase::ctor_dtor	100.0	434
+matched/006ab880_Net_ApplyConnectTarget.cpp	bf78240800fa	006ab880	Net_ApplyConnectTarget	100.0	445
 matched/006aba40_std_bad_alloc_ctor_dtor.cpp	6a686b64d5a8	006aba40	std::bad_alloc::ctor_dtor	100.0	250
 matched/006abb40_Global_ReleaseSingleton_01941A20.cpp	b22afecf9529	006abb40	Global_ReleaseSingleton_01941A20	100.0	29
 matched/006abb60_Obj_StoreField04.cpp	bf454bed8ab0	006abb60	Obj_StoreField04	100.0	12
@@ -10739,6 +10740,7 @@ matched/00701440_Wrap_006fe8e0.cpp	a04c8dcbc1d7	00701440	Wrap_006fe8e0	100.0	52
 matched/00701480_sr_srLightManager_vf15.cpp	93cb45a4e615	00701480	sr::srLightManager::vf15	84.4	442
 matched/00701640_sr_srLightManager_vf2D.cpp	3d3ebdcdbdd3	00701640	sr::srLightManager::vf2D	100.0	269
 matched/007045b0_Lookup_FindMatchingByKey.cpp	8a8a1bb00481	007045b0	Lookup_FindMatchingByKey	100.0	353
+matched/00704720_sr_srLightManager_vf1B.cpp	1dff8c938b80	00704720	sr::srLightManager::vf1B	100.0	445
 matched/00704c80_Array_DestroyStride240.cpp	3f7ae9d02575	00704c80	Array_DestroyStride240	100.0	45
 matched/00704cd0_Obj_FreeField0x10Ptr.cpp	b1f2beeff096	00704cd0	Obj_FreeField0x10Ptr	100.0	21
 matched/00704d10_std_out_of_range_ctor_dtor.cpp	c9fc03320dbc	00704d10	std::out_of_range::ctor_dtor	100.0	675
@@ -13839,6 +13841,7 @@ matched/0082bbe0_List_ClearAndReset3.cpp	bd01a145b36c	0082bbe0	List_ClearAndRese
 matched/0082bc10_Tree_FindInsertSlot.cpp	4dc2218395ad	0082bc10	Tree_FindInsertSlot	100.0	410
 matched/0082bdf0_sr_Action_Sound_vf35.cpp	3aead1cd8705	0082bdf0	sr::Action_Sound::vf35	18.4	49
 matched/0082bfb0_List_InitSentinelC.cpp	c5a27509e042	0082bfb0	List_InitSentinelC	100.0	43
+matched/0082c230_std_bad_alloc_ctor_dtor.cpp	e0e3f53d46c0	0082c230	std::bad_alloc::ctor_dtor	51.0	445
 matched/0082c440_Global_ShutdownGroup.cpp	d1e9cc9c546e	0082c440	Global_ShutdownGroup	100.0	140
 matched/0082c510_Global_ReleaseSingleton_I.cpp	3ab1aecb7582	0082c510	Global_ReleaseSingleton_I	100.0	29
 matched/0082c550_sr_Action_Multiplayer_vf3A.cpp	d7a016653cc4	0082c550	sr::Action_Multiplayer::vf3A	100.0	5
