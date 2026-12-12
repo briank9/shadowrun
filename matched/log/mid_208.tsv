@@ -1,0 +1,15 @@
+0084c710	100.0	22	3	default	Return zero for individual matching ancestor types
+0085a0c0	100.0	6	1	default	Advance aligned iterator before predicate evaluation
+0085cd00	100.0	18	1	default	Filter matching player IDs, then apply per-slot send interval
+008b2e70	100.0	9	1	default	Run controller methods then copy two float vectors
+008c6380	100.0	8	1	default	Set animation flag by signed state ranges, then update owner
+00914e50	100.0	6	1	default	Copy scalar float and byte fields then construct tail
+00914f50	100.0	11	2	default	Assign header words, byte fields and floats separately
+009797b0	100.0	39	11	default	Load requested mode before ordered state change and vector copy
+00987c70	100.0	12	1	default	Initialize synchronization objects and start upload worker
+00a98900	100.0	8	1	/O2 /Gy	Grow aligned byte buffer and record destination offset
+00a9b390	100.0	70	11	default	Reflect bridge member then register its pointer with tracker
+00aa56b0	100.0	16	1	/O2 /Gy	Build aligned step from time getters before virtual call
+00b64480	100.0	7	1	/O2 /Gy	Copy two scalars then four aligned vectors componentwise
+00b7b3f4	100.0	7	1	/O1 /Oy- /Gy	Clamp width and notify before and after update
+00b7b467	100.0	6	1	/O1 /Oy- /Gy	Clamp height and notify before and after update

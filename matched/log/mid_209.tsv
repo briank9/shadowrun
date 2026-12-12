@@ -1,0 +1,15 @@
+00b854aa	100.0	9	1	/O1 /Gy	Use a scoped lock to share cleanup on allocation failure and success
+00b89008	100.0	11	1	/O1 /Oy- /Gy	Include the 00b88504 initializer to produce the eax and ebx inputs for recursive traversal
+00b95fb8	100.0	13	2	/O1 /Gy	Use intrinsic wcslen and separate null and range checks
+00b9d44b	100.0	22	2	/O1 /Gy	Inline the constructor around a stdcall initializer for each of six static entries
+00b9e687	100.0	10	1	/O1 /Oy- /Gy	Return the original success code after updating both fields through the candidate handle
+00ba3db8	100.0	7	1	/O1 /Oy- /Gy	Submit a rectangle as two triangles through the stdcall device interface
+00bac8ce	100.0	1	1	/O1 /Gy /Gz	Already matched, rechecked unchanged
+00bb014b	100.0	9	1	/O1 /Oy- /Gy	Check the renderer and slot, prepare the indexed pair, then forward the draw arguments
+00412b70	100.0	18	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Use a throwing class allocator and a base constructor to clear three fields before installing the derived vtable
+004344a0	100.0	9	1	default	Check four controls before handling the event or deferring an unhandled one
+004505c0	100.0	10	1	default	Check the last Xbox control first, then the first three in order
+0045fc30	100.0	19	2	default	Mark event one handled in every state and switch only the two transitions
+00467d30	100.0	24	2	default	Retrieve the input string through an inline getter before scanning y, x and z
+0046f840	100.0	24	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Allocate a 64-byte record with a throwing allocator and initialize the nested reference before both flags
+00476100	100.0	53	6	/O2 /Gy /EHsc /arch:SSE2 /MD	Exit early on an empty request handle

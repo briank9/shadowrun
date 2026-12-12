@@ -1,0 +1,15 @@
+00bc8110	100.0	25	7	default	Reuse the time slot for rounded ratio and evaluated curve value
+00bd77b0	100.0	16	2	/O2 /Gy /EHsc /arch:SSE2 /MD	VS2005 std::map<unsigned short, int> subscript with _SECURE_SCL disabled
+00413080	100.0	4	1	default	Two arrays of four entries destroyed in reverse declaration order
+00444350	100.0	1	1	default	already matched
+00451b70	100.0	16	1	default	Resolve controller spinner, default and southpaw values before base scene activation
+004a6d00	100.0	6	1	/Od /Gy /EHsc /arch:SSE2	Unoptimized dispatch stores separate cast locals for the two types
+004e5240	100.0	9	1	default	Format Stop_%s in a 512-wide-character local buffer and resolve its event ID
+004f5dc0	100.0	9	1	default	Use imported time and handle functions around the final timestamp record
+005961f0	100.0	8	1	default	Two groups map signed 16-bit indices to 900-byte records with 56-byte cells
+005a91a0	100.0	7	1	default	Switch on encounter mode with a shared second-visit completion path
+005aa050	100.0	10	1	default	Version-gated transfer visits the two middle fields in reverse order
+005cd8b0	100.0	5	1	default	Five 64-bit values, an int and a flag transferred via stream slot six
+005cd930	100.0	3	1	default	Complementary seven transfers via stream slot seven
+005f03c0	100.0	9	1	default	Compare the single-precision result of an inline vector length squared
+0065ce40	100.0	6	1	default	Handle writes crossing byte boundaries by advancing the byte index and masking the bit offset

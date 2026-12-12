@@ -1,0 +1,15 @@
+00661b40	100.0	7	1	default	Compute hit ratio using unsigned counters and a shared float return
+006b20f0	100.0	14	2	default	Cache homogeneous coordinates before expanding packed vectors
+006e69c0	100.0	7	1	default	Refresh base then read four chained archive fields in serialized order
+006fb520	100.0	7	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Push pointer into active vector under critical section
+00700170	100.0	13	1	default	Improved 86.1% to exact by giving each element its four-byte value
+0072a290	100.0	9	1	default	Select between aligned four-component temporaries for render parameter
+00753030	100.0	22	3	default	Cache slot pointer so inner list address uses LEA
+0078f220	100.0	6	1	default	Resolve copied handles and increment live reference counts
+007c56c0	100.0	1	1	default	already matched, checked
+007f60d0	100.0	5	1	default	Release object before table reference and base destructor
+0081bdc0	100.0	6	1	default	Read seven dwords through archive slot six
+0081be40	100.0	3	1	default	Write seven dwords through archive slot seven
+0082a910	100.0	7	1	default	Read second sound reference only in newer archive versions
+0082ed10	100.0	7	1	default	Resolve slot zero, filter by type and forward event
+0084c3f0	100.0	10	1	default	Return type-dependent scalar adjustment
