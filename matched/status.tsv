@@ -5312,6 +5312,7 @@ matched/0053a640_Elemental_RenderTargetManager_vf09.cpp	c91b3fed5ae7	0053a640	El
 matched/0053a7e0_Elemental_RenderTargetManager_vf0A.cpp	26df653968e3	0053a7e0	Elemental::RenderTargetManager::vf0A	100.0	187
 matched/0053a8a0_Draw_SubmitEntry0xA0.cpp	b2281527a4ea	0053a8a0	Draw_SubmitEntry0xA0	100.0	66
 matched/0053a8f0_Renderer_SubmitIndexedItem.cpp	1a74afdcb37d	0053a8f0	Renderer_SubmitIndexedItem	100.0	42
+matched/0053a920_Draw_SubmitColoredQuad.cpp	490207414e61	0053a920	Draw_SubmitColoredQuad	89.5	438
 matched/0053ab50_Table_SetEntry50.cpp	e838e17c7503	0053ab50	Table_SetEntry50	100.0	131
 matched/0053abe0_Handle_ResolveSelfObj.cpp	8a39d0172a52	0053abe0	Handle_ResolveSelfObj	100.0	69
 matched/0053ac50_Obj_FreeOwnedHandle.cpp	9d34def25bf3	0053ac50	Obj_FreeOwnedHandle	100.0	20
@@ -6957,6 +6958,7 @@ matched/005b63d0_Wrap_005b5fd0.cpp	99f9d96ab4f8	005b63d0	Wrap_005b5fd0	100.0	27
 matched/005b6420_List_PushBackNode.cpp	49f1e21060af	005b6420	List_PushBackNode	100.0	76
 matched/005b6470_List_CopyNodes.cpp	d6c0458d3456	005b6470	List_CopyNodes	100.0	147
 matched/005b6510_Cache_CollectMatchingEntries.cpp	fe7efe3cd760	005b6510	Cache_CollectMatchingEntries	97.3	301
+matched/005b66c0_gaia_TriggerList_vf01.cpp	02474995618d	005b66c0	gaia::TriggerList::vf01	99.1	449
 matched/005b6890_List_RebuildFromIterator.cpp	dec1487e870f	005b6890	List_RebuildFromIterator	100.0	163
 matched/005b69e0_Thunk_RefArray_CopyAddRef.cpp	1c51faf3e688	005b69e0	Thunk_RefArray_CopyAddRef	100.0	41
 matched/005b6a10_Obj_RebuildEntryList.cpp	c3a6d1e6b59f	005b6a10	Obj_RebuildEntryList	100.0	140
@@ -8257,6 +8259,7 @@ matched/006339d0_Netlib_Logger_vf03.cpp	9e6ee8885618	006339d0	Netlib::Logger::vf
 matched/00633a20_Wrap_Unk_00639840.cpp	e7b077f82cb2	00633a20	Wrap_Unk_00639840	100.0	20
 matched/00633a50_Value_IsUnsetSentinel.cpp	1399cb445997	00633a50	Value_IsUnsetSentinel	95.2	42
 matched/00633b20_Stub_NoOp_00633b20.cpp	09cbacc55f9b	00633b20	Stub_NoOp_00633b20	100.0	1
+matched/00633b30_XSession_End.cpp	b763336e91d1	00633b30	XSession_End	100.0	438
 matched/00633cf0_Obj_IsBit9Clear.cpp	b2080dcba1a2	00633cf0	Obj_IsBit9Clear	100.0	15
 matched/00633ff0_Session_ModifySession.cpp	2e7f91f931b9	00633ff0	Session_ModifySession	100.0	396
 matched/00634180_LiveSession_ModifyMaxPlayers.cpp	b4fc4bb402e7	00634180	LiveSession_ModifyMaxPlayers	100.0	340
