@@ -1,4 +1,4 @@
-// STATUS: 44.6% handle-resolve hand attempt, see hr log
+// STATUS: MATCH
 struct Cls;
 struct Type { bool IsA(Cls* c); };
 extern Cls* g_1959e94;
@@ -29,7 +29,8 @@ struct Self {
 // FUNCTION: 007b0500
 Obj* Self::Handle_ResolveChecked()
 {
+  Obj* result = 0;
   Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
-  if (o && o->type->IsA(g_1959e94)) return o;
-  return 0;
+  if (o && o->type->IsA(g_1959e94)) result = o;
+  return result;
 }
