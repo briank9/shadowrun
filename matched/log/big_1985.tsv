@@ -1,0 +1,3 @@
+005ccb00	100.0	300	2	default	gaia::UserConstants::vf02 save; handle loop via unsigned* ph = &arr[i] (pre-order Resolve)
+006f3150	100.0	240	1	default	Console::Refresh (sister of 006f3010): Guard + Array<Line>::Resize(0) + Ordinal_5234 with int ids[12]
+005462c0	84.6	1500	23	default	locked tree walk + Array<Obj*>::Grow; key: end pointer is a guard member m=&x->map set after begin (gives the head reload); stuck on stack-slot order (entry temp vs guard) and ebx/ebp zero choice
