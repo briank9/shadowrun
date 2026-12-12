@@ -6459,6 +6459,7 @@ matched/0059add0_gaia_EncounterList_vf00.cpp	02dec5ab7c85	0059add0	gaia::Encount
 matched/0059ae00_Vec_IteratorAtIndex4.cpp	7c655cae1943	0059ae00	Vec_IteratorAtIndex4	100.0	68
 matched/0059ae50_std_bad_alloc_ctor_dtor.cpp	051c594c8927	0059ae50	std::bad_alloc::ctor_dtor	100.0	250
 matched/0059af50_Vector_PushBackPtr.cpp	1cc19fd45721	0059af50	Vector_PushBackPtr	100.0	110
+matched/0059afc0_gaia_EncounterList_vf01.cpp	a16b26c714d7	0059afc0	gaia::EncounterList::vf01	100.0	446
 matched/0059b190_Global_ReleaseSingleton.cpp	85867ba50714	0059b190	Global_ReleaseSingleton	100.0	29
 matched/0059b1c0_Thunk_AIMapPosInfoDtor.cpp	b89cb0e0aa2c	0059b1c0	Thunk_AIMapPosInfoDtor	100.0	11
 matched/0059b1f0_gaia_Encounter_vf31.cpp	61a7e2571b31	0059b1f0	gaia::Encounter::vf31	100.0	38
@@ -6612,6 +6613,7 @@ matched/005a2460_Query_CheckRatioThreshold.cpp	83081284b050	005a2460	Query_Check
 matched/005a2560_Actor_TryTriggerEvent.cpp	58f6132ade98	005a2560	Actor_TryTriggerEvent	100.0	68
 matched/005a25e0_std_bad_alloc_ctor_dtor.cpp	db8d62eb2ea6	005a25e0	std::bad_alloc::ctor_dtor	100.0	245
 matched/005a26e0_gaia_Platoon_vf4F.cpp	7096005e9fe5	005a26e0	gaia::Platoon::vf4F	100.0	255
+matched/005a27e0_Path_ResolveFileRef.cpp	eadc6d280486	005a27e0	Path_ResolveFileRef	100.0	446
 matched/005a29a0_gaia__Platoon__vf55.cpp	291a51b45ce8	005a29a0	gaia::Platoon::vf55	100.0	97
 matched/005a2c70_gaia_Platoon_vf02.cpp	7ef9073e6a41	005a2c70	gaia::Platoon::vf02	100.0	273
 matched/005a35e0_Scene_UpdateTreeNodes.cpp	32994e71ebd5	005a35e0	Scene_UpdateTreeNodes	100.0	269
@@ -7024,6 +7026,7 @@ matched/005b9900_std_length_error_ctor_dtor.cpp	bf828e51399b	005b9900	std::lengt
 matched/005b9af0_std_out_of_range_ctor_dtor.cpp	cdac871ed4e2	005b9af0	std::out_of_range::ctor_dtor	100.0	762
 matched/005b9df0_Tree_DestroyNodeRecursive.cpp	dce1c8223b39	005b9df0	Tree_DestroyNodeRecursive	100.0	136
 matched/005b9e80_Vec4_InsertRange.cpp	bef50404c5b6	005b9e80	Vec4_InsertRange	100.0	602
+matched/005ba0e0_gaia_MissCineCoreAI_vf58.cpp	f81c51592515	005ba0e0	gaia::MissCineCoreAI::vf58	100.0	446
 matched/005ba2a0_Tree_FindWideStringNode.cpp	031632df2be2	005ba2a0	Tree_FindWideStringNode	100.0	270
 matched/005ba3b0_List_ResetSentinelC.cpp	f0bbec3cd303	005ba3b0	List_ResetSentinelC	100.0	43
 matched/005ba400_Tree_InsertNodeOrdered.cpp	82106eb2c074	005ba400	Tree_InsertNodeOrdered	100.0	410

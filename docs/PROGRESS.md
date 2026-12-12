@@ -1,35 +1,35 @@
 # Matching progress
 
-_Updated 2026-12-12 02:22 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-12 02:23 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 18,746 | 25,918 | `██████████████░░░░░░` 72.33% |
-| **Code bytes** | 2,028,663 | 5,695,086 | `███████░░░░░░░░░░░░░` 35.62% |
+| **Functions** | 18,749 | 25,918 | `██████████████░░░░░░` 72.34% |
+| **Code bytes** | 2,030,001 | 5,695,086 | `███████░░░░░░░░░░░░░` 35.64% |
 | Close (90-99.9%) | 385 | | |
 
 ## Over time
 
-![history](history.svg?v=18746)
+![history](history.svg?v=18749)
 
-Recent pace: **303 functions/hour** (at this pace the remaining 7,172 would take ~1 days).
+Recent pace: **302 functions/hour** (at this pace the remaining 7,169 would take ~1 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=18746)
+![by function size](sizes.svg?v=18749)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,876 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,458 | 5,339 | `███████░░░░░░░░` 46.0% |
-| 128-511 | 5,872 | 6,924 | `█████████████░░` 84.8% |
+| 128-511 | 5,875 | 6,924 | `█████████████░░` 84.8% |
 | 512-2047 | 117 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
 ## Top contributors
 
-![top contributors](contributors.svg?v=18746)
+![top contributors](contributors.svg?v=18749)
 
 
 ## By game area (largest 25, by name prefix)
@@ -64,11 +64,11 @@ Recent pace: **303 functions/hour** (at this pace the remaining 7,172 would take
 
 ## Who is working on what
 
-_As of 2026-12-12 07:22 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-12 07:23 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 3: big_1881, big_1882, big_1883 | 1,107 |
+| briank9 | 2: big_1881, big_1883 | 1,108 |
 | BumJamas2 | 7: big_1974, big_1977, big_1978, big_1979, big_1980, big_1981, big_1982 | 46 |
 | EMERGx | 5: big_1929, big_1931, big_1936, big_1937, big_1938 | 35 |
 | Steve | 8: mid_027, mid_028, mid_029, mid_030, mid_031, mid_032, mid_033, mid_034 | 26 |
@@ -77,18 +77,18 @@ _As of 2026-12-12 07:22 UTC (updated with every claim, renew and batch commit; a
 
 | address | function | bytes |
 |---|---|---:|
-| [00704720](../matched/00704720_sr_srLightManager_vf1B.cpp) | `sr::srLightManager::vf1B` | 445 |
+| [005ba0e0](../matched/005ba0e0_gaia_MissCineCoreAI_vf58.cpp) | `gaia::MissCineCoreAI::vf58` | 446 |
+| [0059afc0](../matched/0059afc0_gaia_EncounterList_vf01.cpp) | `gaia::EncounterList::vf01` | 446 |
+| [005a27e0](../matched/005a27e0_Path_ResolveFileRef.cpp) | `Path_ResolveFileRef` | 446 |
 | [006ab880](../matched/006ab880_Net_ApplyConnectTarget.cpp) | `Net_ApplyConnectTarget` | 445 |
+| [00704720](../matched/00704720_sr_srLightManager_vf1B.cpp) | `sr::srLightManager::vf1B` | 445 |
 | [00b8ad29](../matched/00b8ad29_Ctl_DispatchNormalCheck.cpp) | `Ctl_DispatchNormalCheck` | 444 |
 | [005a98b0](../matched/005a98b0_Scene_ProcessModeCommand.cpp) | `Scene_ProcessModeCommand` | 445 |
-| [00982850](../matched/00982850_sr_MagicEffectsUpdate_vf0B.cpp) | `sr::MagicEffectsUpdate::vf0B` | 445 |
 | [00958080](../matched/00958080_sr_srThreat_vf07.cpp) | `sr::srThreat::vf07` | 445 |
+| [00982850](../matched/00982850_sr_MagicEffectsUpdate_vf0B.cpp) | `sr::MagicEffectsUpdate::vf0B` | 445 |
 | [008183d0](../matched/008183d0_sr_Bot_Ghost_vf3B.cpp) | `sr::Bot_Ghost::vf3B` | 444 |
 | [00938c20](../matched/00938c20_XUIResource_vf01.cpp) | `XUIResource::vf01` | 444 |
 | [007d3c20](../matched/007d3c20_sr_Biped_vf82.cpp) | `sr::Biped::vf82` | 443 |
 | [005a96f0](../matched/005a96f0_Obj_ProcessWithPathSep.cpp) | `Obj_ProcessWithPathSep` | 443 |
 | [008c4540](../matched/008c4540_sr_WeaponAnimStateEngine_ctor_dtor.cpp) | `sr::WeaponAnimStateEngine::ctor_dtor` | 443 |
 | [00710c70](../matched/00710c70_sr_srApplication_vf24.cpp) | `sr::srApplication::vf24` | 442 |
-| [00633b30](../matched/00633b30_XSession_End.cpp) | `XSession_End` | 438 |
-| [004349d0](../matched/004349d0_CSettings_Video_vf03.cpp) | `CSettings_Video::vf03` | 443 |
-| [00bc2f10](../matched/00bc2f10_Radix_UpdateHistogramTable.cpp) | `Radix_UpdateHistogramTable` | 494 |
