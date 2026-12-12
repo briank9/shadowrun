@@ -1,0 +1,15 @@
+00530c80	100.0	7	1	default	Map type to width index and pack two low bytes from the value halves
+00532a70	100.0	4	1	/O2 /Gy /EHsc /arch:SSE2 /MD	VS2005 map lookup on unsigned byte and 20-byte mapped type
+00538c00	100.0	8	1	default	Empty polymorphic base destructor restores vtable after optional virtual release
+00543390	100.0	8	1	default	Virtual delete expression followed by implicit base destructor
+0054e2e0	100.0	6	1	default	Reserve storage from current count then iterate the archived count
+00554220	22.8	42	15	default	MSVC rematerializes zero rather than retaining it in EDI across fallback
+00554290	96.0	46	15	default	Retains zero in EDI but uses it in pointer comparisons instead of self tests
+00554300	96.0	32	15	default	MSVC uses cmp against zeroed EDI for both null checks
+00581da0	100.0	6	1	default	Two unsigned loops reading bounds from a local counts object
+00584fc0	100.0	12	2	default	Implicit copy constructor for aligned vector and nontrivial element array
+005998f0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched, checked
+00615950	100.0	7	1	default	Field-wise copy preserves padding and individual float moves
+006325c0	100.0	27	2	default	Use separate signed tick delta before multiplication by reciprocal frequency
+0065b1b0	95.3	128	15	default	1108-byte switch, residual register and scheduling differences in logging cases
+0065c5f0	100.0	7	1	default	Two member destructors and inline base vtable reset
