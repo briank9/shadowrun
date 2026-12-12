@@ -1,0 +1,15 @@
+0066d110	38.1	41	15	default	advance calls reuse zero or push immediate instead of separately clearing EAX and ECX
+00674cb0	100.0	10	1	default	MATCH
+0068f260	100.0	1	1	default	already MATCH in repo
+006f5be0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already MATCH in repo
+00723650	100.0	15	1	default	MATCH actual 111 incl epilogue (TSV 105)
+007506e0	100.0	8	1	default	MATCH
+00750750	100.0	4	1	default	MATCH
+00756200	100.0	10	1	default	MATCH
+007a4040	100.0	8	1	default	MATCH
+007afac0	100.0	0	1	default	already MATCH in repo
+007b0b40	100.0	9	1	default	MATCH
+00820410	100.0	1	1	default	already MATCH in repo
+008251e0	100.0	9	1	default	MATCH
+00825d70	100.0	9	1	default	MATCH
+00836280	100.0	6	1	default	MATCH

@@ -1,0 +1,15 @@
+00ba80cc	100.0	15	2	/O1 /Oy- /Gy	Signed search bounds initialized between zero outputs
+00bb6dbe	100.0	7	1	/O1 /Oy- /Gy	Transform two corners in 16-unit tiles and normalize each axis
+00bc4580	100.0	5	1	default	Round the ratio to float before combining weighted endpoints
+00bd0360	100.0	9	1	default	Lazy initialization of normalized and gamma-corrected float tables
+0041b070	86.7	78	15	default	Matching stores, compiler hoists the shared DL constant by four stores
+00438b90	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+0043ab70	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+0043b240	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+00454100	100.0	16	2	default	Initialize the short key before clearing the second pair of flags
+00457de0	100.0	40	3	/O2 /Gy /EHsc /arch:SSE2 /MD	VS2005 unchecked copy temporary iterator with inline game deallocation
+00483cf0	100.0	15	3	default	Handle both-null keys as a separate equality branch
+004a95a0	100.0	10	1	default	Select float time with a ternary then forward original arguments to each slot
+004b2de0	100.0	1	1	default	already matched
+004b8060	100.0	8	1	default	Reference-counted string assignment between removal and reinsertion
+004c00c0	100.0	34	10	default	Pointer to aligned result prevents early signed short loads
