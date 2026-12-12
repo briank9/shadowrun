@@ -1649,6 +1649,7 @@ matched/00450580_Probe_TryStagedInit.cpp	8e74ff5654b1	00450580	Probe_TryStagedIn
 matched/00450700_UI_TransitionToSceneB.cpp	33022d850516	00450700	UI_TransitionToSceneB	100.0	409
 matched/004508a0_CSettings_Control_Xbox_vf02.cpp	79fd4261cc72	004508a0	CSettings_Control_Xbox::vf02	100.0	262
 matched/004509b0_CSettings_Control_Xbox_vf03.cpp	d673b7ad9440	004509b0	CSettings_Control_Xbox::vf03	93.2	307
+matched/00450af0_CSettings_Control_Xbox_vf12.cpp	a85d75955909	00450af0	CSettings_Control_Xbox::vf12	100.0	500
 matched/00450cf0_Class_InitTaggedRecord_B.cpp	d09bbcd4154c	00450cf0	Class_InitTaggedRecord_B	100.0	30
 matched/00450d10_w_memset.cpp	e23c23d38d4e	00450d10	w_memset	100.0	19
 matched/00450d30_Init_ZeroFillStoreDword_00450d30.cpp	630d83bbf811	00450d30	Init_ZeroFillStoreDword_00450d30	100.0	39
@@ -21487,6 +21488,8 @@ matched/00be5eb0_Constraint_EmitEffectiveRow.cpp	0f531bcf0fe3	00be5eb0	Constrain
 matched/00bea070_Quat_ComputeTwistAngle.cpp	7c7b7f9d01a8	00bea070	Quat_ComputeTwistAngle	91.9	469
 matched/00bea9e0_Bits_Get2BitField.cpp	7a68446039ba	00bea9e0	Bits_Get2BitField	100.0	20
 matched/00beaa60_Mass_DotWeightedSix.cpp	9b04b51aaa62	00beaa60	Mass_DotWeightedSix	100.0	204
+matched/00beb710_Constraint_ComputeRelVelocity.cpp	23c54502862d	00beb710	Constraint_ComputeRelVelocity	100.0	499
+matched/00beb910_Constraint_ComputeRelVelocityErr.cpp	c791164a676a	00beb910	Constraint_ComputeRelVelocityErr	100.0	499
 matched/00bebb10_Mat_ResetByMaskFlags.cpp	c3d87efa6d86	00bebb10	Mat_ResetByMaskFlags	100.0	283
 matched/00bebc30_ResetFlagsAndFields.cpp	f5bba056a27a	00bebc30	ResetFlagsAndFields	100.0	146
 matched/00bebcd0_Pack_SelectTwoBitValue.cpp	1c23b5b3f56e	00bebcd0	Pack_SelectTwoBitValue	15.3	85
