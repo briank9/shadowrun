@@ -10979,6 +10979,7 @@ matched/00721b20_Net_SendControlMapping.cpp	86621112ada1	00721b20	Net_SendContro
 matched/00721cc0_Net_SendControlMapping.cpp	c80b5ae757f0	00721cc0	Net_SendControlMapping	100.0	488
 matched/00721eb0_NetMsg_SendControlMapping.cpp	dd79aca5c780	00721eb0	NetMsg_SendControlMapping	100.0	468
 matched/00722300_Adept_PlayerIdentifier_ctor_dtor.cpp	43b85b49b220	00722300	Adept::PlayerIdentifier::ctor_dtor	100.0	317
+matched/00722600_Net_BuildTechMessage.cpp	54e1e1cec9b4	00722600	Net_BuildTechMessage	100.0	500
 matched/00722ce0_Net_SendUpdateIfChanged.cpp	02719d260320	00722ce0	Net_SendUpdateIfChanged	100.0	307
 matched/00722e20_std_bad_alloc_ctor_dtor.cpp	948dad35253b	00722e20	std::bad_alloc::ctor_dtor	100.0	330
 matched/00722f70_Obj_FreeAndClearThree6.cpp	49619548fcaf	00722f70	Obj_FreeAndClearThree6	100.0	46
@@ -16620,6 +16621,7 @@ matched/00908530_Global_ReleaseSingleton_0195a178.cpp	678bb067496f	00908530	?	0.
 matched/00908550_sr_HUDCinema_vf0E.cpp	a05d66756249	00908550	sr::HUDCinema::vf0E	100.0	44
 matched/009085f0_Obj_CheckCountSetState3.cpp	59532efecea2	009085f0	Obj_CheckCountSetState3	100.0	55
 matched/009086a0_Obj_SetVec4Field0xC0.cpp	74b9f6bdabbd	009086a0	Obj_SetVec4Field0xC0	100.0	42
+matched/00908750_sr_HUDCinema_vf0F.cpp	bef9610b409a	00908750	sr::HUDCinema::vf0F	99.1	848
 matched/00908aa0_sr_HUDCinema_ctor_dtor.cpp	58a75c6875b3	00908aa0	sr::HUDCinema::ctor_dtor	100.0	206
 matched/00908b70_sr_HUDCinema_vf15.cpp	ec4e97201b24	00908b70	sr::HUDCinema::vf15	100.0	6
 matched/00908b80_sr_HUDCinema_ctor_dtor.cpp	2c45b19c455e	00908b80	sr::HUDCinema::ctor_dtor	100.0	289
@@ -19613,6 +19615,7 @@ matched/00b7c844_Wrap_ReleaseLayoutDescriptor.cpp	9c6abf1f3146	00b7c844	Wrap_Rel
 matched/00b7c860_Dtor_B7b560AndMaybeFree.cpp	c685fab29ded	00b7c860	?	0.0	0
 matched/00b7c93e_Struct_ZeroFields0x3c.cpp	1d15c20edff0	00b7c93e	Struct_ZeroFields0x3c	100.0	50
 matched/00b7c9db_Ui_ResolveOrCreateEntry.cpp	81123627232a	00b7c9db	Ui_ResolveOrCreateEntry	100.0	340
+matched/00b7cb2f_Xui_ShutdownAndUnregisterAll.cpp	0fb0d74eb1dd	00b7cb2f	Xui_ShutdownAndUnregisterAll	100.0	500
 matched/00b7cd23_Wrap_ResolveOrCreateEntry.cpp	fc7f82da20d5	00b7cd23	Wrap_ResolveOrCreateEntry	100.0	18
 matched/00b7cd35_Obj_OpenWithFlagsAndInit.cpp	f2550b3e3f48	00b7cd35	Obj_OpenWithFlagsAndInit	100.0	188
 matched/00b7cdf1_Wrap_OpenWithFlagsZero.cpp	ea31554ebdca	00b7cdf1	Wrap_OpenWithFlagsZero	100.0	22
