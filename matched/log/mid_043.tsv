@@ -1,0 +1,15 @@
+00419eb0	100.0	3	1	default	already matched
+00425a20	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+0043a310	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+0045a200	100.0	6	1	default	tree header sentinel and zero fields
+004690c0	100.0	11	1	default	real size 80 (TSV 74), returns this
+004bca80	100.0	12	1	default	masked state transition 3 to 4
+004bcad0	100.0	4	1	default	masked state transition 4 to 5
+0052f3b0	100.0	10	1	default	ReceiverClassData base constructor with final three arguments reordered
+00535980	100.0	11	1	default	D3DX texture creation wrapper with null palette
+005925d0	100.0	18	3	default	local pool pointer and null-first count ternary
+005a9150	100.0	10	1	default	encounter mode switch with repeated dispatch flag
+005b4180	100.0	3	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+005d9170	48.7	47	15	default	separate x bound check width reload into ecx instead of imul memory operand
+00609aa0	100.0	30	1	default	release lock and unlink doubly linked list node
+00612090	100.0	6	1	default	scalar deleting destructor with two buffer releases
