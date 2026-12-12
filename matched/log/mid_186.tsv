@@ -1,0 +1,15 @@
+00592de0	100.0	59	10	/O2 /Gy /EHsc /arch:SSE2 /MD	Two real VS2005 vectors at +0x20 and +0x30 preserve the empty EH frame
+00593a00	100.0	7	1	default	Set globals and dispatch slot 0x30 through an aligned cache iterator
+00596180	100.0	9	2	default	Select the tile group and read its packed 12-bit index
+005ad7c0	100.0	8	1	default	Write radius, three flag bytes and wide string for older conditions
+005c1010	100.0	12	1	default	Validate handle and entry type before forwarding the resolved value
+0066bfc0	100.0	10	1	default	Set latency thresholds and pass two levels by value before updating bandwidth
+006a1ea0	100.0	12	1	default	Use VS2005 tree iterator decrement with sentinel byte at +0x149
+006a93f0	100.0	0	1	default	already matched
+0070d2f0	100.0	30	7	default	File-static playback flag sets reset store order and timer correctly
+0076ad00	100.0	11	2	default	Pass five floats to joystick base and initialize the action and threshold
+007701c0	100.0	8	1	default	Compare against range endpoints then normalize the value
+007e3030	100.0	11	1	default	Check 64-bit key before lookup and refresh missing handle via queue
+007e30a0	100.0	4	1	default	Check second 64-bit key before lookup and refresh missing handle via queue
+0082f170	100.0	9	1	default	Serialize five legacy light fields after the base Action record
+00862770	100.0	7	1	default	Delete list contents before resetting the sentinel and freeing nodes
