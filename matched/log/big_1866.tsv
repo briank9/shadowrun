@@ -1,0 +1,3 @@
+0053a920	89.5	171	24	/O2 /Gy /EHsc	x87 (no SSE2) ftol; colour OR-tree canonicalised: r converted before a, every source order/type tried gives same
+005b66c0	99.1	160	14	/O2 /Gy /EHsc /arch:SSE2 /MD	sister 0059d430 + real VS2005 std::list<HRef,GameAlloc> (undefined _Buynode/_Incsize specializations); hand-written list gave 84.2%; left: Read vcall eax/edx naming
+00633b30	100.0	41	2	default	lazy-log template 006345a0 (two LAZY_LOG statics share one guard); first level test needs `int lv = p->cfg->level;` first; busy=false written in both branches for the two exits
