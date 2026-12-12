@@ -1,0 +1,15 @@
+0043a460	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already MATCH in repo
+0046e150	100.0	11	1	default	MATCH
+0047c060	100.0	8	1	default	MATCH
+004cac00	100.0	12	1	default	MATCH
+004d1560	100.0	12	2	default	MATCH
+004d87c0	100.0	10	1	default	MATCH
+004e3560	83.0	44	15	default	esi and edi assignment reversed for this and the active flag
+0052b3d0	100.0	1	1	default	already MATCH in repo
+00531f40	100.0	21	2	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH
+005374b0	100.0	10	1	default	MATCH
+00544c80	100.0	1	1	default	already MATCH in repo
+0056b9a0	100.0	4	1	default	MATCH
+00577e90	100.0	9	1	default	MATCH
+0058b6c0	100.0	4	1	default	MATCH
+005a4160	100.0	14	2	default	MATCH

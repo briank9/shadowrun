@@ -1,0 +1,15 @@
+0065a640	100.0	8	1	default	Traverse sentinel list and compare ID base fields
+0065a6a0	100.0	4	1	default	Return peer pointer from matching sentinel list entry
+0066c940	100.0	32	3	default	Masked 64-bit elapsed delta with default false result
+00671ab0	59.1	40	15	/O2 /Gy	x87 control-word instructions represented by external precision helpers
+006763f0	100.0	7	1	default	Initialize button arrays and input state
+006f9b70	100.0	5	1	default	Three default constructed references with unwind states
+0071f4f0	100.0	3	1	default	Already matched, verified unchanged
+007577e0	100.0	10	1	default	Handle resolution then by-value pair call
+0079fab0	100.0	17	2	default	Compare elapsed time against shared float threshold
+007d4110	100.0	3	1	default	Already matched, verified unchanged
+00820150	100.0	8	1	default	Serialize versioned state fields and data pair
+00826520	100.0	7	1	default	Polymorphic action base with magic field initializer
+00826680	100.0	7	1	default	Three action fields and nested magic record
+008356d0	100.0	14	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Default reference and command vector construction
+00906200	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Default vector construction after HUD base constructor

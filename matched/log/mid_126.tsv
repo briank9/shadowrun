@@ -1,0 +1,15 @@
+004be0e0	100.0	8	1	default	Polling loop loads volatile flags and reuses imported wait routine
+004d5280	100.0	6	1	default	Per-branch bool temporaries for conditional read or write
+0050a980	100.0	13	2	default	Key temporary before base call and chained extraction after matrix read
+00513630	100.0	11	2	default	Fieldwise vector assignment in a 48-byte record
+00520af0	100.0	7	1	default	Stream a local copy of room count before serializing individual rooms
+00520de0	100.0	4	1	default	Three float equality checks with explicit integer return values
+00535dc0	100.0	22	4	default	Explicit flag fast path merges activation with do-while loop success path
+005511a0	89.2	53	15	default	This and reserved entry use swapped esi and edi registers
+00551260	89.2	44	13	default	Correct length and operations, esi and edi exchanged for owner and entry
+005512c0	89.2	25	8	default	Type 5 registration has the same esi and edi swap as 00551260
+00552a50	100.0	7	1	default	Type 8 append followed by indexed 16-byte data record update
+00597fc0	100.0	8	1	default	Key temporary for base read, then activate both populated parts
+005a9400	100.0	4	1	default	Polymorphic Action base followed by member construction at +0x58
+005ac720	100.0	5	1	default	Polymorphic Condition base followed by member construction at +0x6c
+0060a5e0	100.0	8	1	default	Append 20-byte record and reset tracing fields before releasing lock

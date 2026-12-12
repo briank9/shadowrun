@@ -1,0 +1,15 @@
+00948a20	100.0	15	3	default	Maintain position store order before active flag
+00948e80	100.0	16	3	default	Inline identifier selection before copying pair base
+00960620	100.0	1	1	default	already matched
+00a4a5c0	100.0	8	1	/O2 /Gy /GS-	Promote float to double for formatting then write using cached sink
+00ab5c60	100.0	8	2	/O2 /Gy	Disable SSE2 for aligned temporary and component assignment
+00b667b0	100.0	4	1	/O2 /Gy	Default temporary then explicit assignment gives three x87 copies
+00b70da0	100.0	6	1	default	Transform two aligned vectors using common 48-byte temporary
+00b76adb	100.0	8	1	/O1 /Gy	Update type-three state and mark affected objects dirty
+00b90baa	100.0	22	2	/O1 /Gy /Oy-	Static stdcall chain helper naturally passes context in EAX and chain in ESI
+00b982a0	100.0	7	1	/O1 /Gy	Allocate header and initialize records using stored stride
+00b9dcdb	100.0	6	1	/O1 /Gy /Oy-	Coordinate pair puts y in first stack slot for next-line selection
+00409110	100.0	0	1	default	already matched
+00412860	100.0	11	2	default	Read payload to local before passing handled pointer
+004168e0	100.0	15	2	default	Initialize options and slots as a group between enable flags
+004280a0	100.0	8	1	default	Assign short-circuit result to integer then set handled
