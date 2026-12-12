@@ -1811,6 +1811,7 @@ matched/00458840_List_InitSentinel.cpp	170209f1b8cf	00458840	List_InitSentinel	1
 matched/00458870_Map_FindInsertPos.cpp	411aa129778f	00458870	Map_FindInsertPos	100.0	211
 matched/00458fd0_Wrap_MergeWithPredicateFree.cpp	7f26fc791e3f	00458fd0	Wrap_MergeWithPredicateFree	100.0	165
 matched/00459080_Obj_EnableAfterInit.cpp	70f8c94922d6	00459080	Obj_EnableAfterInit	100.0	19
+matched/00459500_Table_RebuildSortedIndex.cpp	7ef7d5f8e9ce	00459500	Table_RebuildSortedIndex	100.0	505
 matched/00459700_Vector_ReallocateStorage.cpp	1f4e25d05e9d	00459700	Vector_ReallocateStorage	100.0	346
 matched/00459860_Map_InsertWithHint.cpp	18519220e0a1	00459860	Map_InsertWithHint	100.0	417
 matched/00459b40_Sort_IntrosortRange.cpp	42952646dfeb	00459b40	Sort_IntrosortRange	100.0	328
@@ -5442,7 +5443,7 @@ matched/00545e00_Class_SerializeFields.cpp	45567f25b3b5	00545e00	Class_Serialize
 matched/00545fe0_String_CompareLess.cpp	35da1652f177	00545fe0	String_CompareLess	100.0	358
 matched/005461a0_Class_DestroyMembers.cpp	423e91ef63e7	005461a0	Class_DestroyMembers	100.0	151
 matched/00546280_Table_SetEntryIfValid.cpp	d5bc8b5f7c62	00546280	Table_SetEntryIfValid	32.7	49
-matched/005462c0_Class_AcquireLocked.cpp	052451eb1bb3	005462c0	Class_AcquireLocked	84.6	500
+matched/005462c0_Class_AcquireLocked.cpp	d0c05b77eaec	005462c0	Class_AcquireLocked	100.0	500
 matched/005464c0_Manager_SumActiveCounts.cpp	115db4b4a444	005464c0	Manager_SumActiveCounts	100.0	314
 matched/00546600_Registry_NotifyActive.cpp	6e1122c1c9a9	00546600	Registry_NotifyActive	100.0	311
 matched/00546740_Elemental_Texture_vf10.cpp	5eb93acbd8e1	00546740	Elemental::Texture::vf10	100.0	249
@@ -9915,6 +9916,7 @@ matched/006a90f0_PixelStorm_OrderFormEffect_vf05.cpp	1bdbda684104	006a90f0	Pixel
 matched/006a9100_PixelStorm_OrderFormEffect_vf06.cpp	a9668d520fa1	006a9100	PixelStorm::OrderFormEffect::vf06	100.0	57
 matched/006a9140_OrderFormEffect_vf0B.cpp	0f9facd0bfc8	006a9140	PixelStorm::OrderFormEffect::vf0B	100.0	17
 matched/006a9170_PixelStorm_OrderFormEffect_vf00.cpp	fa7d74a160cc	006a9170	PixelStorm::OrderFormEffect::vf00	100.0	33
+matched/006a91a0_PixelStorm_OrderFormEffect_ctor_dtor.cpp	312359c89498	006a91a0	PixelStorm::OrderFormEffect::ctor_dtor	100.0	505
 matched/006a93a0_Class_ReleaseOwnedPair.cpp	1497010cc9f9	006a93a0	Class_ReleaseOwnedPair	100.0	65
 matched/006a93f0_PixelStorm__Event__vf24.cpp	5eb6c0f33fb6	006a93f0	PixelStorm::Event::vf24	100.0	108
 matched/006a9460_PixelStorm_Event_vf2E.cpp	6ffab6a3a62f	006a9460	PixelStorm::Event::vf2E	100.0	231
@@ -10663,6 +10665,7 @@ matched/006f9230_Obj_DestructAndFreeIfFlag.cpp	e101651f79d2	006f9230	Obj_Destruc
 matched/006f9260_Class_ReleaseFourHandles.cpp	1fbe2ac1b922	006f9260	Class_ReleaseFourHandles	100.0	115
 matched/006f99e0_Vec_AssignRangeMove.cpp	167921397ef1	006f99e0	Vec_AssignRangeMove	100.0	67
 matched/006f9a80_Obj_FreeAndClearThree5.cpp	6980ca75ee2d	006f9a80	Obj_FreeAndClearThree5	100.0	46
+matched/006f9e40_Connect_ParamErrorBase_ctor_dtor.cpp	806e5a1aca1a	006f9e40	Connect::ParamErrorBase::ctor_dtor	100.0	505
 matched/006fa060_Vec_FreeAndReset3.cpp	d092619b6a1d	006fa060	Vec_FreeAndReset3	100.0	46
 matched/006fa090_w_memmove_s.cpp	b01baddf281d	006fa090	w_memmove_s	100.0	56
 matched/006fa0e0_Vec_FreeAndClear.cpp	33dd4c84d59a	006fa0e0	Vec_FreeAndClear	100.0	46

@@ -1,35 +1,35 @@
 # Matching progress
 
-_Updated 2026-12-12 02:52 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-12 02:55 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 18,780 | 25,918 | `██████████████░░░░░░` 72.46% |
-| **Code bytes** | 2,044,417 | 5,695,086 | `███████░░░░░░░░░░░░░` 35.90% |
+| **Functions** | 18,784 | 25,918 | `██████████████░░░░░░` 72.47% |
+| **Code bytes** | 2,046,432 | 5,695,086 | `███████░░░░░░░░░░░░░` 35.93% |
 | Close (90-99.9%) | 387 | | |
 
 ## Over time
 
-![history](history.svg?v=18780)
+![history](history.svg?v=18784)
 
-Recent pace: **231 functions/hour** (at this pace the remaining 7,138 would take ~1 days).
+Recent pace: **226 functions/hour** (at this pace the remaining 7,134 would take ~1 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=18780)
+![by function size](sizes.svg?v=18784)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,876 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,458 | 5,339 | `███████░░░░░░░░` 46.0% |
-| 128-511 | 5,906 | 6,924 | `█████████████░░` 85.3% |
+| 128-511 | 5,910 | 6,924 | `█████████████░░` 85.4% |
 | 512-2047 | 117 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
 ## Top contributors
 
-![top contributors](contributors.svg?v=18780)
+![top contributors](contributors.svg?v=18784)
 
 
 ## By game area (largest 25, by name prefix)
@@ -40,14 +40,14 @@ Recent pace: **231 functions/hour** (at this pace the remaining 7,138 would take
 | `std::bad_alloc` | 1,158 | 1,381 | `█████████████░░` 83.9% |
 | `Wrap` | 876 | 983 | `█████████████░░` 89.1% |
 | `unnamed (FUN_...)` | 559 | 954 | `█████████░░░░░░` 58.6% |
-| `Class` | 468 | 646 | `███████████░░░░` 72.4% |
+| `Class` | 469 | 646 | `███████████░░░░` 72.6% |
 | `Vec` | 475 | 590 | `████████████░░░` 80.5% |
 | `List` | 414 | 506 | `████████████░░░` 81.8% |
 | `Global` | 423 | 455 | `██████████████░` 93.0% |
 | `Tree` | 423 | 452 | `██████████████░` 93.6% |
 | `w` | 397 | 435 | `██████████████░` 91.3% |
 | `Array` | 296 | 373 | `████████████░░░` 79.4% |
-| `Table` | 191 | 297 | `██████████░░░░░` 64.3% |
+| `Table` | 192 | 297 | `██████████░░░░░` 64.6% |
 | `Xui` | 226 | 295 | `███████████░░░░` 76.6% |
 | `std::length_error` | 226 | 227 | `███████████████` 99.6% |
 | `Stub` | 218 | 220 | `███████████████` 99.1% |
@@ -64,11 +64,11 @@ Recent pace: **231 functions/hour** (at this pace the remaining 7,138 would take
 
 ## Who is working on what
 
-_As of 2026-12-12 07:53 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-12 07:56 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 3: big_1992, big_1993, big_1994 | 1,120 |
+| briank9 | 2: big_1993, big_1994 | 1,121 |
 | BumJamas2 | 7: big_1974, big_1977, big_1978, big_1979, big_1980, big_1981, big_1982 | 46 |
 | EMERGx | 5: big_1929, big_1931, big_1936, big_1937, big_1938 | 35 |
 | Steve | 8: mid_027, mid_028, mid_029, mid_030, mid_031, mid_032, mid_033, mid_034 | 26 |
@@ -77,18 +77,18 @@ _As of 2026-12-12 07:53 UTC (updated with every claim, renew and batch commit; a
 
 | address | function | bytes |
 |---|---|---:|
-| [004f3720](../matched/004f3720_gaia_gaiaWorld_vf4C.cpp) | `gaia::gaiaWorld::vf4C` | 504 |
+| [006a91a0](../matched/006a91a0_PixelStorm_OrderFormEffect_ctor_dtor.cpp) | `PixelStorm::OrderFormEffect::ctor_dtor` | 505 |
+| [006f9e40](../matched/006f9e40_Connect_ParamErrorBase_ctor_dtor.cpp) | `Connect::ParamErrorBase::ctor_dtor` | 505 |
+| [00459500](../matched/00459500_Table_RebuildSortedIndex.cpp) | `Table_RebuildSortedIndex` | 505 |
 | [0064c9a0](../matched/0064c9a0_Net_SetTargetBandwidth.cpp) | `Net_SetTargetBandwidth` | 504 |
+| [004f3720](../matched/004f3720_gaia_gaiaWorld_vf4C.cpp) | `gaia::gaiaWorld::vf4C` | 504 |
 | [006cdca0](../matched/006cdca0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 504 |
 | [006a3360](../matched/006a3360_std_length_error_ctor_dtor.cpp) | `std::length_error::ctor_dtor` | 504 |
 | [00b04c30](../matched/00b04c30_Contact_ComputeSeparationFrame.cpp) | `Contact_ComputeSeparationFrame` | 504 |
 | [008238a0](../matched/008238a0_sr_State_Obey_vf40.cpp) | `sr::State_Obey::vf40` | 502 |
-| [007a6440](../matched/007a6440_Obj_BuildStateFlags.cpp) | `Obj_BuildStateFlags` | 503 |
 | [007cc000](../matched/007cc000_sr_MultipassSnapshot_ctor_dtor.cpp) | `sr::MultipassSnapshot::ctor_dtor` | 503 |
+| [007a6440](../matched/007a6440_Obj_BuildStateFlags.cpp) | `Obj_BuildStateFlags` | 503 |
 | [00510f10](../matched/00510f10_Adept_DecalSet_vf13.cpp) | `Adept::DecalSet::vf13` | 502 |
-| [00b420c0](../matched/00b420c0_Anim_SlerpTransformPose.cpp) | `Anim_SlerpTransformPose` | 501 |
 | [005c28b0](../matched/005c28b0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 502 |
-| [005ccb00](../matched/005ccb00_gaia_UserConstants_vf02.cpp) | `gaia::UserConstants::vf02` | 500 |
+| [00b420c0](../matched/00b420c0_Anim_SlerpTransformPose.cpp) | `Anim_SlerpTransformPose` | 501 |
 | [006f3150](../matched/006f3150_Obj_ReleaseArrayLocked.cpp) | `Obj_ReleaseArrayLocked` | 500 |
-| [00b7cb2f](../matched/00b7cb2f_Xui_ShutdownAndUnregisterAll.cpp) | `Xui_ShutdownAndUnregisterAll` | 500 |
-| [00722600](../matched/00722600_Net_BuildTechMessage.cpp) | `Net_BuildTechMessage` | 500 |
