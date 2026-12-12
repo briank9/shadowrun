@@ -2726,6 +2726,7 @@ matched/00496c00_Str_ParseWideScanf.cpp	95c6306410b7	00496c00	Str_ParseWideScanf
 matched/00496d70_std_bad_alloc_ctor_dtor.cpp	1ed511d59c66	00496d70	std::bad_alloc::ctor_dtor	100.0	314
 matched/00496eb0_Class_SetNameIfChanged.cpp	f1b80ec85746	00496eb0	Class_SetNameIfChanged	98.8	327
 matched/00497000_Stub_InitThenReturnTrue.cpp	3b2bda21de57	00497000	Stub_InitThenReturnTrue	100.0	34
+matched/00497030_Entry_ParseNameColonValue.cpp	eae4450491e6	00497030	Entry_ParseNameColonValue	27.1	446
 matched/004971f0_std_bad_alloc_ctor_dtor.cpp	b465fae7acfb	004971f0	std::bad_alloc::ctor_dtor	100.0	304
 matched/00497320_std_bad_alloc_ctor_dtor.cpp	22d047588569	00497320	std::bad_alloc::ctor_dtor	100.0	154
 matched/004973d0_IO_BufferedFile_ctor_dtor.cpp	5c7c5e0eda70	004973d0	IO::BufferedFile::ctor_dtor	100.0	39
@@ -4732,6 +4733,7 @@ matched/0051bdc0_std_bad_alloc_ctor_dtor.cpp	83bfa6f9d016	0051bdc0	std::bad_allo
 matched/0051bec0_Class_ResetFlagThenRelease.cpp	7a67cb37298f	0051bec0	Class_ResetFlagThenRelease	100.0	29
 matched/0051bff0_Struct_CopyPairRange.cpp	4cd9692ed62d	0051bff0	Struct_CopyPairRange	100.0	36
 matched/0051c080_Copy_PairRange.cpp	d16f2dc0c613	0051c080	Copy_PairRange	100.0	43
+matched/0051c0b0_Adept_Mission_vf02.cpp	5278adf59b5a	0051c0b0	Adept::Mission::vf02	100.0	446
 matched/0051c290_Vec_ReserveElements8.cpp	309cb4f6340d	0051c290	Vec_ReserveElements8	100.0	72
 matched/0051c2f0_Copy_BackwardPairs.cpp	c0dd14c1441b	0051c2f0	Copy_BackwardPairs	100.0	40
 matched/0051c320_Pair_CopyArray.cpp	3310e9232fff	0051c320	Pair_CopyArray	100.0	43
