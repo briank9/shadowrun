@@ -1,0 +1,15 @@
+00ae0160	100.0	7	1	default	Grow command array before emitting tag 0xd then account for the three records
+00b06180	100.0	37	5	/O2 /Gy	Aligned vector delta and componentwise copy before the dot product
+00b75bf5	100.0	18	1	/O1 /Gy	Duplicate nonempty string before replacing previous destination
+00b821bc	100.0	8	1	/O1 /Gy	Initialize rectangle and lazily obtain the handle before querying text bounds
+00b9f9c3	100.0	13	2	/O1 /Gy	Choose 512 for empty buffer, then double until the new data fits
+00bade9a	100.0	1	1	/O1 /Gy /Gz	Already matched, rechecked unchanged
+00bb0975	100.0	1	1	/O1 /Gy /Gz	Already matched, rechecked unchanged
+004552a0	100.0	12	1	default	Replace a reference-counted slot if in range and always set the dirty flag
+0045e330	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, rechecked unchanged
+004875a0	100.0	7	1	default	Register the allocated block by key and accumulate its 16-byte-rounded size
+00499040	100.0	61	9	default	Store list sentinel and release object through saved count
+004a40e0	100.0	9	1	/Od /Gy	Unoptimized parent chain check with depth limit of four
+004b56f0	100.0	10	2	default	Match key, clear one bit in 64-bit field and zero both handles
+004b6450	100.0	17	2	default	Read count before taking the vector reference and round reservation to next 8192 boundary
+004cd4c0	100.0	78	10	/O2 /Gy /EHsc /arch:SSE2 /MD	VS2005 map operator[] preserves the second word of storage in the mapped value

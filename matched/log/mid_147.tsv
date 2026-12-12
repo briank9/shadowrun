@@ -1,0 +1,15 @@
+0065d800	100.0	12	1	default	MATCH
+00664420	100.0	13	1	default	MATCH
+00667f30	37.4	45	15	default	two sentinel constructors emit separate high-bit immediates instead of sharing esi
+0066a540	100.0	5	1	default	MATCH
+00684cc0	100.0	15	1	default	MATCH actual 104 including trailing return (TSV 98)
+0068c270	100.0	33	9	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH
+006c8360	100.0	10	1	default	MATCH
+006f89b0	100.0	1	1	default	already MATCH in repo
+007893c0	100.0	7	1	default	MATCH
+0079aa10	100.0	6	1	default	MATCH
+007a8510	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already MATCH in repo
+007a9850	100.0	12	2	default	MATCH
+007c57e0	100.0	1	1	default	already MATCH in repo
+007d30f0	100.0	1	1	default	already MATCH in repo
+0080a530	100.0	4	1	default	MATCH
