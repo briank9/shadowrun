@@ -1,6 +1,4 @@
-// STATUS: 90.7% handle-resolve hand attempt, see hr log
-extern const double g_c1;
-extern const double g_k;
+// STATUS: MATCH
 struct Obj {
   char pad_0[0x30];
   double t;
@@ -32,5 +30,5 @@ void Self::Obj_SetTimeOffsetFromRatio(float f)
 {
   Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
   double t = o->t;
-  d478 = t - (g_c1 - f) * g_k;
+  d478 = t - (1.0 - f) * 10.0;
 }
