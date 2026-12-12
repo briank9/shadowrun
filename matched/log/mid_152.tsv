@@ -1,0 +1,15 @@
+00835f90	100.0	5	1	default	Release area through virtual slot seven before State base destructor
+0083e360	100.0	0	1	default	already matched, checked
+008f9d10	100.0	6	1	default	Aligned eight-byte iterator and virtual update at slot 64
+00948650	100.0	31	6	default	Custom four-word assignment operator preserves vtable and zeroing order
+00979930	100.0	7	1	/O2 /Gy	Switch begins with case four and passes x87 float to embedded interpolation
+009799b0	100.0	4	1	/O2 /Gy	Mode five uses same four-case input translation and x87 argument
+00985970	100.0	29	8	default	Loop-carried bool readiness flag and volatile rate preserve division register
+00a50350	100.0	6	1	default	Cache signed mask byte address while recomputing source from current data
+00aa1260	100.0	8	1	/O2 /Gy	Read and write a short by reference using two eight-byte attributes
+00ab2c00	100.0	7	1	/O2 /Gy	Stack command containing three byte flags or direct motion update
+00ae02f0	100.0	7	1	/O2 /Gy	Use two aligned vectors and return result of first contact update
+00b3cc20	100.0	10	2	/O2 /Gy	Advance destination by a row and overwrite final homogeneous component
+00b75b31	60.6	43	15	/O1 /Gy	MSVC folds page pointer into add and offsets the remaining list walk
+00b84d04	100.0	16	2	/O1 /Gy	Explicit failure unlock allows compiler to fold the successful epilogue
+00b8666f	100.0	7	1	/O1 /Oy- /Gy	Wide URL split preserves the marker when fragment text is empty

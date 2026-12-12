@@ -1,0 +1,15 @@
+0049e1a0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+004a3360	100.0	11	1	default	Serialize one flag separately and chain the remaining two fields
+004a8c80	100.0	8	1	default	Virtual member release at slot four followed by base destruction
+004ae260	100.0	1	1	default	already matched
+004ca530	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+0050a740	100.0	6	1	default	Write local count and reserve the original vector byte length
+0052e720	100.0	1	1	default	already matched
+00543250	100.0	4	1	default	Chained stream places the trailing flag before the two 32-bit fields
+0057fc70	100.0	5	1	default	Stack range and address-taken entry guard the final comparison
+0057fe00	100.0	4	1	default	Smaller range contains an unsigned count at offset eight
+005acef0	100.0	1	1	default	already matched
+005b6b20	100.0	13	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Virtual notification followed by VS2005 unchecked vector push_back
+005b8850	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+005e7620	100.0	7	1	default	Two range filters select a signed value with early exit at 100
+005f6890	100.0	26	5	default	Loading the type ID into a local after the null check puts it in EAX

@@ -1,0 +1,15 @@
+006a2370	100.0	19	2	default	Construct PlayerIdentifier from identifier, name and six detail fields
+006b6c80	100.0	1	1	default	already matched
+006b8950	100.0	0	1	default	already matched
+006c6f70	100.0	5	1	default	Release resource at +0xa8 before BillboardRenderer destruction
+006c7890	100.0	5	1	default	Release resource at +0x94 before Renderer destruction
+006d77a0	100.0	3	1	default	Release resource at +0x90 before Renderer destruction
+00712180	100.0	14	1	default	Update state flags and cursor visibility with by-value command on reset
+00735150	100.0	21	3	default	Erase matching entries with memmove_s and invoke last item if changed
+00772c40	100.0	32	9	default	A local bool for interval and readiness places the false return first
+007a0570	100.0	1	1	default	already matched
+007aca10	100.0	6	1	/O2 /Gy	Copy six floats and four unsigned bit fields with assignment operator
+007dc9b0	100.0	1	1	default	already matched
+00813700	100.0	1	1	default	already matched
+00816750	100.0	0	1	default	already matched
+00819950	100.0	0	1	default	already matched
