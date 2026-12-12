@@ -1,0 +1,15 @@
+005ad290	100.0	7	1	default	Base call then two interleaved writes at archive slot seven
+005b9040	100.0	7	1	default	Implicit pair copy inlines two retained references
+005e89b0	100.0	12	2	default	Advance index before reading output base pointer
+005e8da0	100.0	23	5	default	Read type and index into locals before resolving current scene
+005ea200	95.6	34	15	default	Reverse copy decrements pointers via add of negative stride instead of sub
+005f0700	62.6	41	15	default	MSVC folds the slot address into its load and allocates different registers
+00632720	20.9	37	15	/O1 /Gy	Compiler uses countdown loop instead of unsigned top-tested loop
+006458d0	100.0	1	1	default	already matched, checked
+0065e170	100.0	19	2	default	State initializer precedes original uninitialized bytes read before reset
+00678830	100.0	11	1	default	Two stdcall virtual methods with explicit stack receiver
+00683420	100.0	0	1	default	already matched, checked
+00692750	100.0	1	1	default	already matched, checked
+006927b0	100.0	0	1	default	already matched, checked
+006be6f0	100.0	7	1	default	Temporary key bound to const reference then two factory calls
+006c1de0	100.0	0	1	default	already matched, checked

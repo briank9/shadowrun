@@ -1,0 +1,15 @@
+00b2a350	100.0	14	1	default	MATCH
+00b4f7f0	22.8	37	15	default	original takes vector in eax and count in ebx via custom register convention, prologue shifted
+00b77d8f	54.9	56	15	/O1 /Gy	original resolver uses eax and ebx register arguments instead of fastcall ecx and edx
+00b7de8a	100.0	14	1	/O1 /Gy	MATCH
+00b897f7	100.0	9	1	/O1 /Gy	MATCH
+00b8cbe0	100.0	9	1	/O1 /Gy	MATCH
+00b9bd96	100.0	9	1	/O1 /Gy	MATCH
+00ba08f2	100.0	9	1	/O1 /Gy	MATCH
+00ba32ce	26.4	55	15	/O1 /Gy	bounds stores use ecx instead of esi, changing scheduling and frame size
+00bab3f0	100.0	11	1	/O1 /Gy	MATCH
+004154f0	100.0	16	2	default	MATCH
+00440440	100.0	14	1	default	MATCH incl 16-byte jump table (actual 108, TSV 92)
+00455240	100.0	8	1	default	MATCH
+00482f60	100.0	58	13	default	MATCH
+004a1b30	100.0	9	1	default	MATCH

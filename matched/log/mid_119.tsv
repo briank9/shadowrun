@@ -1,0 +1,15 @@
+0075aee0	100.0	7	1	default	Sum count fields with aligned cache iterator
+00774010	100.0	7	1	default	Process enabled event and clear both flags after resolving object
+007e0470	100.0	3	1	default	Transfer legacy eight-byte and four-byte fields after base lookup
+007f8b80	100.0	4	1	default	Virtual destructor runs cleanup before base unwind
+00807730	100.0	1	1	default	already matched
+00815a20	100.0	1	1	default	already matched
+008899f0	100.0	1	1	default	already matched
+00890800	94.5	37	15	default	Retain prior 94.5, EAX and EDX swapped after resolve
+00892090	100.0	0	1	default	already matched
+008bd0b0	100.0	5	1	default	Transfer legacy pair then read tagged entry
+008bd8e0	100.0	4	1	default	Reset global before destroying two reference members in reverse
+008c9830	100.0	9	2	default	Explicit clear when source absent
+008fbbd0	100.0	0	1	default	already matched
+00961540	100.0	7	1	default	Clear handle for null source else resolve and copy both references
+00b29ff0	100.0	6	1	default	Compare masked capacity then copy four floats and three integers

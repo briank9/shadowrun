@@ -1,0 +1,15 @@
+00ba1495	100.0	12	2	/O1 /Oy- /Gy	Unsigned digit ranges, signed index, and descending hex scale
+00ba21aa	100.0	13	1	/O1 /Gy	Guard on active state and event type before scheduling or releasing
+00ba4fd1	100.0	23	2	/O1 /Gy	Pass neighboring 2D points as structs by value avoiding x87 stack stores
+00ba5f91	100.0	8	1	/O1 /Gy	Class-specific allocator and virtual delete on initialization failure
+00baefc9	100.0	1	1	/O1 /Gy /Gz	already matched
+00bb00f1	100.0	7	1	/O1 /Gy	Unlink by predecessor and invoke nonvirtual destructor before class deallocation
+00402cf0	100.0	1	1	default	already matched
+00410180	100.0	7	1	default	Separate global view accesses and byte comparison converted to integer flag
+0043faf0	100.0	7	1	default	Nothrow cleanup call and inline string destructor after unregistering
+00459e90	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+0045d6b0	100.0	25	4	default	Reload volatile vector start after count check and select field by pointer
+00482e30	100.0	20	2	default	Empty nonscalar iterator tag with user-provided default constructor in DestroyRange
+0048f9d0	100.0	20	4	default	Save output pointer and initialize bit index before memset
+00497990	100.0	4	1	default	Vtable and both calls identify IO::BufferedFile destructor despite FID label
+0049aff0	100.0	0	1	default	already matched
