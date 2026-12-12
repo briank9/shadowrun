@@ -1,4 +1,4 @@
-// STATUS: 96.7% handle-resolve hand attempt, see hr log
+// STATUS: MATCH
 struct Own { char pad_0[0x240]; int link; };
 typedef Own Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
@@ -29,6 +29,6 @@ void Entity::Entity_ClearOwnerLink()
   Link* l = &link;
   if (l->Valid()) {
     l->Get()->link = 0;
-    l->h = 0;
   }
+  l->h = 0;
 }
