@@ -1,0 +1,3 @@
+007af570	100.0	68	18	default	A separate local for the alternate value on the zero-duration path fixes the stack allocation of handle and float temporaries.
+00bed170	100.0	153	48	/O2 /Gy	Separate the Jacobian index from its array access. A float multiplier for sv and a scalar wrapper for sd match x87 operand order.
+007b8c60	100.0	5	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched, real size 604 (TSV 580)
