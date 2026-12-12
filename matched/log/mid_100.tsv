@@ -1,0 +1,15 @@
+00585c70	100.0	7	1	default	Release previous reference then retain new pointer
+00588410	100.0	6	1	default	Return reference-counted string by value
+00592390	100.0	10	1	/O2 /Gy /EHsc /arch:SSE2 /MD	VS2005 vector<bool> indexed clear
+005a3870	100.0	10	1	default	Conditional update after AI base and virtual predicate
+005b0780	100.0	12	2	default	Local virtual result before call preserves source in edi
+005f5450	100.0	3	1	default	Already matched, verified unchanged
+00635a30	100.0	1	1	default	Already matched, verified unchanged
+0065a300	100.0	12	1	default	Free tagged list nodes, real size 96 (TSV 87)
+0065d6a0	100.0	11	1	default	Two 32-bit words combined into a 64-bit shift
+00668070	100.0	3	1	default	Free entries and update count, real size 96 (TSV 87)
+0066b830	100.0	33	4	default	Capture both halves of counter and index by low bits
+00670780	100.0	18	3	default	Accumulate size from wrapped delta and record length
+00676170	100.0	31	9	default	Mouse cooperative mode using application window
+0067d400	100.0	6	1	default	Clear buffer before and after snapshot copy
+006a21b0	100.0	24	3	default	Compare both ID bases after extracting the node key

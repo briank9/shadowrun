@@ -1,0 +1,15 @@
+006d59c0	100.0	8	1	default	Serialize three fields via chained stream calls
+006f6e30	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, verified unchanged
+0073d8f0	100.0	30	1	default	Full switch with RAII guard and profile updates
+00756800	100.0	5	1	default	Flag change mask or notification
+00762400	100.0	4	1	default	Already matched, verified unchanged
+00770cf0	100.0	12	2	default	Two virtual checks and local owner
+007ae310	100.0	10	1	default	Already matched, verified unchanged
+007ae370	100.0	4	1	default	Handle lookup and multiply at offset 0x500
+007bead0	100.0	9	1	default	Stream sector records with stride 24
+007de530	100.0	10	1	default	Three versioned data fields after TechModel
+007e0780	100.0	4	1	default	Versioned fields include three-word record
+007e2c40	100.0	4	1	default	Two three-word records and trailing field
+007f45c0	100.0	15	2	default	Release member buffers in reverse order
+0080b9a0	100.0	4	1	default	Already matched, verified unchanged
+0080c940	100.0	1	1	default	Already matched, verified unchanged
