@@ -1,0 +1,15 @@
+004a2a70	100.0	6	1	default	Release held animation references before base destruction
+004a9360	100.0	9	1	default	Release blended animation references before base destruction
+004af900	87.5	74	15	default	Rotated scratch registers after switch, real size 192 (TSV 118)
+004cee30	100.0	15	1	default	Copy eleven individual floats after constructing the record metadata
+004e4540	100.0	51	7	default	Use an inline wide-name getter for LoadBank after the conditional bank cache insert
+0051b520	100.0	9	1	default	Serialize a name, count, eight-byte entries and trailing flag
+00561040	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+00570b10	100.0	24	5	default	Append a handle to the camera list then update the reverse reference
+00572260	100.0	11	1	default	Resolve each atom handle and sum slot sixteen results
+00572350	100.0	5	1	default	Cache atom count and forward both arguments to each resolved object
+00580170	100.0	8	1	default	Destroy three shared strings in reverse member order
+005cb870	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Push a member onto the encounter vector then set its parent link
+005cfae0	100.0	20	2	default	Literal double constants 1.0 and 10.0 recover time load scheduling
+005e8cd0	100.0	19	2	default	Unpack fields from high to low and construct the default vector with FLT_MAX
+005ea7e0	100.0	13	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Write two header fields followed by vector length and individual elements

@@ -1,0 +1,15 @@
+004a7130	100.0	7	1	/Od /Gy /arch:SSE2	Unoptimized constructor with scalar SSE2 field assignments
+004f0fc0	99.2	61	15	/O2 /Gy /EHsc /arch:SSE2 /MD	Null sender branch skips the redundant ID store instead of repeating it
+0052b060	100.0	13	2	default	Detach child and notify the target for a resolved reference
+00552ee0	100.0	15	2	/O2 /Gy /EHsc /arch:SSE2 /MD	Reserve table entry and copy requested words to indexed record
+00552f60	100.0	3	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Copy words into reserved type 11 record
+0055e630	100.0	5	1	default	Find matching record and validate its handle against the table
+0055e970	100.0	1	1	default	already matched, checked
+00576710	100.0	20	4	default	Pair default construction and ordered short stores preserve field initialization
+00583ac0	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Release item and erase matching vector entry under critical section
+00583b40	100.0	5	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Release and erase matching state from second locked collection
+0058a390	100.0	30	5	default	Aligned local axis vector preserves stack alignment even after scalar replacement
+005ac3e0	100.0	7	1	default	Conditionally read two flags at separate archive version thresholds
+005d8ba0	100.0	14	2	default	Advance string slot before preparing sixteen byte arguments
+005d8f00	100.0	13	1	default	Original word format has eighteen conversions but call presents sixteen words
+005fd1c0	100.0	7	1	default	Test packed slot flags and low twelve-bit identifier

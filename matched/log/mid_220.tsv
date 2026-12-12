@@ -1,0 +1,15 @@
+0066dea0	100.0	19	3	default	Compare saved 64-bit timestamp before checking low delta
+0067cda0	100.0	40	7	default	Default user key in constructor body after initializing record type
+00683c50	100.0	9	1	default	Copy two identifiers with key and polymorphic name bases
+00688e70	100.0	14	4	/O2 /Gy /EHsc /arch:SSE2 /MD	Create tree node and copy aligned payload through member function
+0069c040	100.0	12	1	default	Pass user identifiers and widened flag bytes to factory
+006adb73	5.0	48	5	default	Split block borrows stack frame at 006adb50 so standalone prologue offsets bytes
+006daa80	100.0	8	1	default	Chain four stream writes before serializing both effects
+006f8a90	100.0	8	1	default	Notify resolved objects in four fixed slots from aligned stack
+0073e9a0	100.0	19	2	/O2 /Gy /EHsc /arch:SSE2 /MD	Instantiate deque with static two-argument block allocator
+0078e590	100.0	7	1	default	Advance aligned listener iterator and short-circuit acceptance
+007c4970	100.0	0	1	default	Already matched, verified unchanged
+007d1230	100.0	4	1	default	Compare all four vector components
+007d89a0	100.0	14	1	default	Test key presence then resolve lower bound for value access
+007d8ca0	100.0	9	1	default	Check mapped object then query optional state record
+007d8d20	100.0	8	1	default	Test presence then resolve flag with by-value map keys
