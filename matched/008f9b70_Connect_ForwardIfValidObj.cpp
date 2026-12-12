@@ -1,6 +1,7 @@
-// STATUS: 78.4% handle-resolve hand attempt, see hr log
-struct Obj;
-void __stdcall Ext(Obj* o, int a, int b, int c, int d, int e, int f, int g, float x);
+// STATUS: MATCH
+struct Obj {
+  void report(int a, int b, int c, int d, int e, int f, int g, float x);
+};
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
@@ -26,5 +27,5 @@ struct Self {
 void Self::Connect_ForwardIfValidObj(int a, int b, int c, int d, int e, int f, int g, float x)
 {
   Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
-  if (o) Ext(o, a, b, c, d, e, f, g, x);
+  if (o) o->report(a, b, c, d, e, f, g, x);
 }
