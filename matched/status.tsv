@@ -4130,6 +4130,7 @@ matched/004ed1e0_List_InsertAfter.cpp	91d46dd6e507	004ed1e0	List_InsertAfter	100
 matched/004ed250_Ctor_InitLockedObject.cpp	2ede688c0b6b	004ed250	Ctor_InitLockedObject	37.5	48
 matched/004ed280_List_PushLocked.cpp	5e226bd1072b	004ed280	List_PushLocked	100.0	151
 matched/004ed840_Cache_UpdateLocked.cpp	3fe8b4cd0c5e	004ed840	Cache_UpdateLocked	99.1	423
+matched/004ed9f0_sr_ObjectManager_vf05.cpp	605522fc5e91	004ed9f0	sr::ObjectManager::vf05	52.2	444
 matched/004edbb0_sr_ObjectManager_vf16.cpp	8e7dd9d11390	004edbb0	sr::ObjectManager::vf16	100.0	144
 matched/004edc70_Init_CriticalSectionHolder.cpp	a1c6155663ec	004edc70	Init_CriticalSectionHolder	100.0	39
 matched/004ee170_NoOp_Stub.cpp	5a0affbf9c51	004ee170	NoOp_Stub	100.0	3
@@ -13532,6 +13533,7 @@ matched/00818230_sr_Bot_Ghost_vf00.cpp	ca5d220ca4fc	00818230	sr::Bot_Ghost::vf00
 matched/008182c0_sr_Bot_Ghost_vf01.cpp	2475249cb84b	008182c0	sr::Bot_Ghost::vf01	100.0	89
 matched/00818320_sr_Bot_Ghost_vf02.cpp	b599f6d178f1	00818320	sr::Bot_Ghost::vf02	100.0	47
 matched/00818350_sr__Bot_Ghost__vf32.cpp	e5c6795bca4a	00818350	sr::Bot_Ghost::vf32	69.0	120
+matched/008183d0_sr_Bot_Ghost_vf3B.cpp	d02a0103d79b	008183d0	sr::Bot_Ghost::vf3B	100.0	444
 matched/00818610_std_bad_alloc_ctor_dtor.cpp	8ca749f7ae8e	00818610	std::bad_alloc::ctor_dtor	100.0	248
 matched/00818710_Global_ReleaseSingletonG.cpp	f50daece4cff	00818710	Global_ReleaseSingletonG	100.0	29
 matched/00818760_sr_Bot_Glider_vf32.cpp	370f3435a281	00818760	sr::Bot_Glider::vf32	100.0	8
@@ -16932,6 +16934,7 @@ matched/009388c0_Vec_ResizeAndReleaseRef.cpp	80aa4f2bc6f6	009388c0	Vec_ResizeAnd
 matched/009389b0_XUIResource_vf00.cpp	8d47e203ebd6	009389b0	XUIResource::vf00	100.0	33
 matched/00938a00_std_bad_alloc_ctor_dtor.cpp	8824002bfd97	00938a00	std::bad_alloc::ctor_dtor	100.0	252
 matched/00938b00_StrRefArray_ClearAll.cpp	b0cccaf0818c	00938b00	StrRefArray_ClearAll	100.0	278
+matched/00938c20_XUIResource_vf01.cpp	dc3b4f5841a2	00938c20	XUIResource::vf01	100.0	444
 matched/00938e00_sr_StateOfTheWorldChange_ctor_dtor.cpp	a39bd42f951d	00938e00	sr::StateOfTheWorldChange::ctor_dtor	41.9	31
 matched/00938e20_sr_StateOfTheWorldChange_ctor_dtor.cpp	167cf9b6ca86	00938e20	sr::StateOfTheWorldChange::ctor_dtor	100.0	7
 matched/00938e30_sr_StateOfTheWorldChange_vf02.cpp	ac3101e7674b	00938e30	sr::StateOfTheWorldChange::vf02	100.0	3
