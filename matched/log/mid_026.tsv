@@ -1,0 +1,15 @@
+0074a250	100.0	60	2		int a[21] stores in column order
+00750850	100.0	60	1		local H (Set returns this) in dead arg slot; vf92(h.Set(p),0,0,0,0) via dummy virtuals
+007531b0	100.0	60	1		stdcall(Owner*); List Count/Get thiscalls on +0x1c; guarded do-while
+007fb8d0	100.0	60	1		member Reset(char); Resolve()/Go() thiscalls on this
+008000a0	100.0	5	1		already matched (verified)
+00809a30	100.0	5	1		already matched (verified)
+0082a990	100.0	60	1		base vf02 then stream Serialize slot7 + two cdecl WriteWS
+00831b90	100.0	5	1		already matched (verified)
+00836e30	100.0	5	1		already matched (verified)
+008437e0	100.0	90	2		class with 0x4f dummy virtuals; pad exact 0x8c
+0085f130	100.0	90	3		copy iter.cur/end to locals; cur++ right after load
+00887990	100.0	30	1		calls matched 007fb8d0 Reset on C c[3] at +0x52c
+0089a4e0	100.0	5	1		already matched (verified)
+0089ab50	100.0	5	1		already matched (verified)
+0089fcb0	100.0	60	1		explicit memberwise operator= (fld/fstp floats), copy_backward loop returns dest

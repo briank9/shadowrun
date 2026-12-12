@@ -1,0 +1,15 @@
+00869140	100.0	0	1		already matched
+00865ff0	100.0	200	1		Gust::vf2B + Settings->Apply, vcall slot 0x14
+008a02e0	100.0	90	2		returns dst (E* copy loop, explicit operator= like sister 008a0330)
+008cf4d0	100.0	60	1		V3 explicit operator= gives fld/fstp
+008cf6e0	100.0	60	2		sister of 008cf4d0, pivot at 0x8c
+008dbe10	100.0	40	1		P2 local copy then member assign
+0091e430	100.0	120	2		P2 with user copy ctor passed by value, fields int via union
+00989e2c	0.0	0	0		CRT hand-written asm, skipped
+00ad36b0	51.1	200	6		partial: ebx=0x50 hoist and plain movzx in switch not reproduced; volatile op gets header right
+00b7440e	100.0	40	1	/O1 /Gy	8 release calls
+00b75333	100.0	60	1	/O1 /Gy	pool state struct, dllimport crit sec
+00b80237	100.0	150	3	/O1 /Oy- /Gy	copied 00b7fbcb template; test is msg.dwFlags (+8)
+00b9464f	100.0	100	2	/O1 /Gy	struct layout only
+00b94694	100.0	10	2	/O1 /Gy	sister of 00b9464f
+00b9b9cf	100.0	50	1	/O1 /Gy	memmove shift, thiscall ret 8

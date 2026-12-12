@@ -1,0 +1,15 @@
+0060ef70	100.0	240	3		virtual slot 0x94 via struct, id at +4
+00633440	100.0	10	1		already matched
+0065d2a0	100.0	200	3		(u64)q[0]|((u64)q[1]<<32) >> (pos&7); err |= cond
+00672320	100.0	150	2		GetWindowPlacement/IsZoomed; showCmd=0 if not zoomed
+00678890	100.0	300	8		store order i7c,b6c,b74,w78; pad before buf
+006792b0	100.0	60	1		GetVersionExA platform==2
+006b3cc0	100.0	90	1		
+006e22a0	100.0	200	3		scalar deleting dtor ??_G; needs a global instance to emit vtable
+00724670	100.0	200	1		std::list push_back under CS
+007449e0	100.0	150	2		callee is thiscall member of this
+0074bf80	100.0	200	2		int address loop (signed jl) + bool r
+00787430	100.0	150	2		void Assign with tail-jmp InterlockedIncrement
+007aeaa0	100.0	60	1		p->f + s
+007d8150	84.1	500	10		only tail jmp (vs call eax) differs
+007d87c0	100.0	400	5		key via forceinline by-value wrapper FindKey

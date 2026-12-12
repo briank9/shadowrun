@@ -1,0 +1,15 @@
+0050a9e0	100.0	16	2	default	serializer chain: Serialize vcall returns stream, cdecl helpers
+0052e360	78.6	81	14	default	esi/edi swap of ar/this; tried locals, void*, throw(), early return, chain
+004ae090	100.0	22	2	default	guarded do-while with child vcall slot 0x5c
+004b05c0	100.0	18	1	default	first try
+00481f70	100.0	0	0	default	already matched (verified with check.py)
+004a1720	100.0	0	0	default	already matched (verified with check.py)
+004e2930	100.0	0	0	default	already matched (verified with check.py)
+0050cd20	100.0	0	0	default	already matched (verified with check.py)
+00528a40	100.0	0	0	default	already matched (verified with check.py)
+0058ba80	100.0	0	0	default	already matched (verified with check.py)
+00535840	100.0	11	2	default	D3D vcalls are __stdcall (push this)
+005621e0	100.0	13	2	default	inline Delete(T*) helper on the global
+0057e0b0	100.0	11	2	default	count copied to local m inside the guard
+00489430	100.0	15	1	/MD	new IO::Request: class op new TLS heap+bad_alloc, ctor throw(), non-usual delete; tail jmp to ctor
+0049ab20	100.0	13	2	default	dead local zero store = volatile int dead = 0
