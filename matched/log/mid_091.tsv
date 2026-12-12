@@ -1,0 +1,15 @@
+00550c00	100.0	45	13	default	Environment map initializes vtable and fields
+005518f0	100.0	13	3	default	Table entry subscript
+0055cd60	100.0	3	1	/O2 /Gy /EHsc /arch:SSE2	Already matched, verified unchanged
+00593e60	100.0	12	1	default	Create locator or defer to Havok base
+005a9320	100.0	3	1	default	Already matched, verified unchanged
+005fd970	100.0	6	1	default	Serialize four unsigned shorts then two fields
+006326c0	100.0	14	3	default	Preserve timestamp, count and delay store order
+0063f4b0	100.0	29	2	default	Packed endpoint copy in message constructor
+00657f80	100.0	6	1	default	Base destructor cleanup under exception handler
+00667220	100.0	6	1	default	Port loop passes reason object by value
+00679300	100.0	10	1	default	Keyboard subtype switch with default kind 99
+0067c890	100.0	7	1	default	Right rotation with nil sentinel
+0067e4d0	100.0	7	1	default	Port address header with key pair copy
+006824e0	100.0	28	6	default	Multiple inheritance with padded moniker and explicit name copy
+006b6c20	100.0	4	1	default	Already matched, verified unchanged

@@ -1,0 +1,15 @@
+009606e0	100.0	4	1	default	Already matched, rechecked unchanged
+0097b4c0	100.0	15	2	default	Save the slot before dispatch to keep the tail call
+009859f0	100.0	8	1	default	Unsigned GetTickCount comparison followed by three short-circuit boolean tests
+00a4e2c0	72.9	81	12	default	Same size, different scan registers and reassociated subtraction of suffix length
+00a4eab0	100.0	40	7	/O2 /Gy	Save the header and return the resulting buffer after the replacement loop
+00aa45a0	100.0	8	1	/O2 /Gy	Inline Havok reference count methods with virtual delete at zero
+00abe080	100.0	7	1	/O2 /Gy	Masked capacity test inside the inline array push with separate reference for the first two slots
+00ac2310	100.0	6	1	/O2 /Gy	Inline indexOf returning minus one on miss followed by the original unconditional null store
+00ac3640	100.0	7	1	/O2 /Gy	Masked short capacity is evaluated before TLS lookup, then reset ownership flags
+00b15950	100.0	7	1	/O2 /Gy	Copy by field with x87 float transfers and integer slots 9, 11 and 12
+00b7d901	100.0	10	1	/O1 /Oy- /Gy	XUI registration template with name getter and null base class
+00b95883	100.0	6	1	/O1 /Oy- /Gy	Indexed array of 28-byte records with an out-of-memory failure return
+00b99c4d	100.0	6	1	/O1 /Gy	Repeated indexed slot lookup and stdcall release, first pointer controlled by ownership flags
+00ba2091	100.0	84	13	/O1 /Oy- /Gy	Scope the property pointer outside the message check
+00ba4df6	100.0	21	3	/O1 /Gy	Keep stores ordered across state and matrix fields

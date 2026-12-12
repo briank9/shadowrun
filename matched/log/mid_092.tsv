@@ -1,0 +1,15 @@
+006ec5a0	100.0	14	1	default	Chain stream writes through slot 6 for legacy versions
+007404f0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+00762100	100.0	1	1	default	already matched
+00764fe0	100.0	1	1	default	already matched
+00767f60	100.0	1	1	default	already matched
+00771100	100.0	1	1	default	already matched
+0077d570	100.0	12	1	default	Default player construction then assign the nonpolymorphic ID base
+007c5850	100.0	0	1	default	already matched
+007d0d80	100.0	9	1	default	Branch on sign and pass negated amount to slot B0
+00803030	100.0	6	1	default	Two independent legacy transfers of 8 bytes and one byte
+0080c570	100.0	1	1	default	already matched
+0080d490	100.0	4	1	default	Serialize 12-byte and 4-byte fields for old versions
+008198b0	100.0	3	1	default	Serialize two eight-byte fields for old versions
+00822280	100.0	4	1	default	Slot 6 transfers nonadjacent fields at 0x40 and 0x58
+00823da0	100.0	1	1	default	already matched
