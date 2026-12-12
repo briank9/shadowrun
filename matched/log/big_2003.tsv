@@ -1,0 +1,3 @@
+00a70e70	100.0	57	4	/O2 /Gy	Both corners add zero to w, letting x87 share a single rounded result and stack slot
+00ba63b3	100.0	50	6	/O1 /Oy- /Gy	Scope the polygon to nonconvex paths so it shares the previous Bezier buffer on the stack
+004e48d0	100.0	59	3	default	Typed inline deallocator gives matching heap loads for both container destructors

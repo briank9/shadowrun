@@ -1,0 +1,3 @@
+00693e40	100.0	33	2	default	Named authority local before pipe lookup fixes scratch registers in both party log paths
+008f1d20	100.0	29	1	default	Camera deserializer, explicit Vec3 assignment gives x87 copies between SSE initializers
+00a7df90	98.8	169	60	/O2 /Gy	Sphere-triangle contact, x87 operand ordering differs for transformed Y coordinate
