@@ -1,0 +1,15 @@
+008339b0	100.0	11	1	default	MATCH
+008377b0	100.0	18	1	default	MATCH
+00860b60	90.4	53	15	default	EBX/EBP swapped for event and index; actual length 104 incl ret
+00860bd0	90.4	27	10	default	EBX/EBP swapped for event and index, actual length 104 incl ret
+00860c40	90.4	18	6	default	EBX/EBP swapped for event and index, actual length 104 incl ret
+008627e0	100.0	7	1	default	MATCH
+00867100	100.0	17	1	default	MATCH actual 110 incl epilogue (TSV 102)
+0089cf40	100.0	16	3	default	MATCH from 84.3, bool return through short-circuit then tail call
+008ae950	100.0	23	2	default	MATCH
+008ae9c0	100.0	4	1	default	MATCH
+008c25a0	100.0	11	2	default	MATCH
+008d06a0	100.0	12	1	default	MATCH
+008dc8c0	100.0	1	1	default	already MATCH in repo
+008ff920	100.0	8	1	default	MATCH
+00924340	98.6	62	16	default	first two loads reversed, actual size 444 with jump tables (TSV 102)

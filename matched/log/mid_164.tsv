@@ -1,0 +1,15 @@
+0068de30	100.0	6	1	default	Copy identifier separately from 64-byte payload and wrap at twenty
+00690210	100.0	4	1	default	State-specific bool local initialized by two flag checks
+006bffe0	71.3	26	2	default	Function table splits at 006c0046 after 102 bytes, manual 143-byte comparison matched
+006db520	100.0	7	1	default	Base serialization followed by seven explicit field writes
+006eab80	100.0	8	1	default	Seven field writes starting after the 96-byte base
+006f8a20	100.0	0	1	default	already matched, checked
+0070ce10	100.0	19	2	default	Volatile completion flag preserves the load and AL comparison
+0070e470	100.0	9	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Allocate and placement-construct DrawGraphsTask before task insertion
+0072d5c0	100.0	1	1	default	already matched, checked
+007350e0	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2 /MD	VS2005 erase iterator and a bool to flush only if changed
+0073c950	100.0	11	1	default	Nonpolymorphic params base preserves initial value before command assignment
+00775170	100.0	8	1	default	Cache session before virtual count and index queries
+007a6740	100.0	32	8	default	RAII lock and inlined record disable method preserve register allocation
+007ae460	100.0	9	1	default	Volatile handle table snapshot before masked type query
+007c5c00	100.0	1	1	default	already matched, checked

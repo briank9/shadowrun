@@ -1,0 +1,15 @@
+005370c0	100.0	11	1	default	Guard device slot 60 with FPStateSaver and check for success
+00537190	100.0	5	1	default	Guard device slot 67 with FPStateSaver and reset global state
+00538cd0	100.0	7	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Allocate a StaticVB with separate base and derived field initialization
+00552640	100.0	12	2	/O2 /Gy	Update first index and count then copy xyz into a 16-byte slot
+005887e0	100.0	23	3	default	Resolve linked handle for filter 1 or return unit if classification matches
+005adc30	100.0	11	2	default	Refresh proximity after the timer expires and cache the previous result
+005b2640	100.0	8	1	default	Serialize legacy action fields including repeated byte at +0x50
+005c99d0	100.0	17	1	default	Use an eight-byte aligned cache iterator to visit child slot 0x30
+005c9d10	100.0	5	1	default	Set active and iterate over the +0x8c cache dispatching slot 0x53
+0060a640	100.0	13	2	default	Process unmarked records then restore count and clear lock owner fields
+00635eb0	100.0	21	4	default	Initialize list sentinels, lock member and counters
+00639b70	100.0	5	1	default	Initialize entry and copy a moniker with two key records
+0064b580	100.0	18	4	default	Iterate session list sentinels and count active entries in state 2
+00684db0	100.0	8	1	default	Scan runtime-cast game users for the largest valid unsigned sequence
+00684e20	100.0	3	1	default	Scan runtime-cast game users for the smallest valid unsigned sequence
