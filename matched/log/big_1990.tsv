@@ -1,0 +1,3 @@
+00bd2840	62.0	159	14	default	Texture load-from-file (D3DXGetImageInfo + File read + texmgr vf7); only edi/ebp swap info vs size + lea, 2 bytes short; vars order/types/accessors/LTCG no effect
+004f3720	100.0	66	3	/O2 /Gy /EHsc /arch:SSE2 /MD	save twin of vf4E: count under lock (Write inside lock scope), serialize pass, CacheIter walk via Cache* local
+0064c9a0	100.0	128	16	default	switch 3/4/5 + 2 function statics sharing one guard; case 3 via bool local (seta/cmp al,bl); log A needs Name() accessor + cfg level in a local first
