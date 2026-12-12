@@ -1,0 +1,3 @@
+008183d0	100.0	73	6	default	sr::Bot_Ghost::vf3B; float x87 compare vs extern float (non-const) global, call on left
+004ed9f0	52.2	251	23	/O2 /Gy /EHsc /arch:SSE2 /MD	sr::ObjectManager::vf05; structure right (Count guard inline, Guard ~throw(), real STL erase), stack-slot packing differs: temp1 shares guard slot instead of iterator
+00938c20	100.0	21	3	/O2 /Gy /EHsc /arch:SSE2 /MD	XUIResource::vf01; real vector<E>::resize, n declared at function top (frame slot, not dead arg slot), WS operator= release nested-if + inline Free(Rc())
