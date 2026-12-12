@@ -1,0 +1,3 @@
+00786070	100.0	27	1		Array<Array<E8>>::operator= (sister 00784860 + self-check)
+00923210	69.0	13783	37		inline volatile handle resolve (o reread from e.obj slot), unsigned-char slot via union, Pair arg copy still materializes base+off
+00b05700	92.0	131	20	/O2 /Gy	x87 Havok; only this/offset esi-edi swap left (types, order, accessors, LTCG tried)

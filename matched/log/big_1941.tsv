@@ -1,0 +1,3 @@
+00698ec0	100.0	72	3	default	lazy party log + NetLockGuard; GamerTag int[16] buffer avoids /GS
+0072ffb0	100.0	26	1	default	Array<Array<E4>>::Resize, template 00784860 + tw2 Resize
+007d42e0	100.0	280	29	default	sister 007d44c0; Set via Bits/Enc helpers; clamp f=(float)(expr) recomputed (CSE) not f=lim

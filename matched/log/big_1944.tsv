@@ -1,0 +1,3 @@
+0054ec40	100.0	35	1	default	Array<E{NodeRef,int}>::Grow + reset loop (Resolve mid order)
+005f73c0	100.0	60	2	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL vector<E*>::erase/push_back + inline class op new; dist compare as LenSq() < r*r
+0078bd70	100.0	32	1	default	copy of sister 0078bf50 (EmitQuad) with +1.0 double corners
