@@ -1,0 +1,3 @@
+0069dd10	90.1	197	57	default	Pointer parameters and paired peer layout fix prologue, final manager call still differs in register order and tag copy
+007214e0	100.0	38	2	default	Enclose the slot loop in the table check so a missing table and no matching slot share one false return
+00783a50	97.7	253	60	default	Pair assignment loads both fields before stores and a by-value team accessor matches comparison, local offsets and pair high register differ

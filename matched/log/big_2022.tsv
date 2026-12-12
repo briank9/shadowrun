@@ -1,0 +1,3 @@
+004516b0	97.7	150	60	default	Both option switches use different index registers and shift subsequent argument registers
+004791f0	63.7	366	60	default	Include pointer calculation and trim loop layout differ, real size 531 vs 525 listed
+004871c0	100.0	176	3	default	Volatile entry flags keep the full-width load, nonthrowing queue destructor removes the final EH state store
