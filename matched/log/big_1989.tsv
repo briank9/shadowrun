@@ -1,0 +1,3 @@
+007a6440	100.0	25	4	default	guarded static Vec3s (literal 0 / g_zero) + volatile tail stores
+007cc000	100.0	71	3	default	dtor: members from EH map, body frees +0x430/+0x420, nothrow free in members without state stores
+00a81400	99.6	188	17	/O2 /Gy	sphere-sphere closest point via forceinline bool test on event.m_contact; 2nd timer rdtsc slot 0x1c vs 0x10 (slot sharing)
