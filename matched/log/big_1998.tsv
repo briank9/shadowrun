@@ -1,0 +1,3 @@
+00bf33d0	100.0	70	9	/O2 /Gy	Keep vector damping reads in order
+00580480	38.2	179	25	default	Temporary refcounted strings and search body recovered, loop alignment and branch layout differ (518 vs 513 bytes)
+005a2d90	100.0	54	8	default	Use locals for both appended names and the reference-count allocation
