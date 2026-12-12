@@ -1,0 +1,3 @@
+00840290	100.0	238	11	/O2 /Gy /EHsc /arch:SSE2 /fp:fast	MATCH; vf210 has only the hidden R ret, its 5 'args' belong to TryExecute 0x5f0140 (9 args); float local + if(!(v<g)) under fp:fast
+00b79bf0	100.0	42	2	/O1 /Gy	MATCH; XUI propdef table (sister 00b79e01); entries with omitted trailing members give the rep stosd zero-fill
+00be3510	100.0	172	2	/O2 /Gy	MATCH; Havok x87 static reg-arg helper (ecx/edx/esi/edi + stack) with fake caller; no direct callers in exe; if(enabled){...return 0;} return 1; for je-to-end layout

@@ -1,0 +1,3 @@
+0093db00	87.5	341	23	/O2 /Gy /EHsc /arch:SSE2 /MD	delete p (class op delete) fixed EH save; hand erase without named it+1 avoids SR but loses lea ecx CSE; named it+1 always strength-reduced
+007b25e0	100.0	300	9		x87 fabsf compare: 'if (fabsf(c) <= kEps) return;' with extern const float gives fld temp; fld [const]; fcompi; jae
+008e23d0	96.9	147	17		OrderFormsrEvent spawner + obfuscated float; x87 '!(Call() <= field)' gives fld field; fcompi; jae; ebx/edi swap unresolved (locals, helpers, accessor, ltcg tried)
