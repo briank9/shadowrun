@@ -1,0 +1,15 @@
+00bcfee0	100.0	19	2	/O2 /Gy /EHsc /MD	Allocate float array after dimension and size multiplication
+00418060	100.0	11	1	default	Inline control defaults then clear inherited enabled flag
+00428c30	100.0	3	1	default	Already matched, verified unchanged
+00452240	100.0	9	2	default	Separate signed length and unsigned allocation count
+0047a300	100.0	12	1	default	Three reference members before throwing initializer
+0048b760	100.0	7	1	default	Initialize stream then clear the owned filename and file state
+004b6240	100.0	9	1	default	Convert bounded ANSI string to BSTR variant
+004b64c0	100.0	36	8	default	Block reservation before inline resize then update new entry
+004be870	100.0	16	3	default	Aligned quaternion output and double-precision scaling
+004da0b0	94.3	37	15	default	Event handle and shutdown loads rotate through different registers
+004e1ef0	100.0	10	1	default	Post pause event with release on registration or playback failure
+004eba30	100.0	16	2	default	Remove matching node inside traversal then exit the loop
+004f7580	93.4	46	15	default	Two-bit state test uses shift and mask before comparison
+0050b640	100.0	3	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, verified unchanged
+00526960	100.0	7	1	default	Advance aligned iterator before visiting each sector

@@ -1,0 +1,15 @@
+00694b10	100.0	10	2	default	Time object with constructor is returned through an eight-byte stack slot
+006a4120	100.0	27	9	/O2 /Gy /EHsc /arch:SSE2 /MD	Map subscript zero-initializes the four-byte record
+006be2a0	100.0	14	1	default	Two unconditional slot-four release calls before base destruction
+0072e2b0	100.0	16	3	default	Unsigned temporary channel ID gives a register loop count, real size 109 (TSV 106)
+00759260	100.0	13	1	default	Temporary player identifier with sentinel high word as a setup argument
+0076ae50	100.0	9	1	default	Skip reserved action IDs then test the matching input state
+0078cb00	100.0	7	1	default	Remove cache entry, clear its owner and reset one typed slot
+0078e050	100.0	11	1	default	Handle reread between the two snapshot stores, real size 113 (TSV 106)
+007a16c0	100.0	5	1	default	Eight-byte aligned iterator releases each entry before the type check
+007dace0	100.0	16	2	/O2 /Gy /EHsc /arch:SSE2 /MD	Real STL vector cleanup for reference-counted strings and scalar entries
+007db8a0	100.0	5	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Construct both vectors before publishing the singleton and invoking setup
+00809700	100.0	1	1	default	already matched
+008656c0	100.0	1	1	default	already matched
+008ac7a0	100.0	7	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Versioned vector count and per-item save, real size 109 (TSV 106)
+008ea740	100.0	1	1	default	already matched
