@@ -1,0 +1,3 @@
+00710c70	100.0	300	1	default	lazy config load: Hnd Get (mid order) + IoResource + ErrorLog, returns Obj*
+00701480	84.4	1500	20	default	only 2 insns differ in inlined shift loop (add ecx,-1 vs sub ecx,1; lea-first element copy); 12 loop/element-type variants all identical
+007073a0	46.2	1500	27	default	all else identical incl. lock dtor inline/out-of-line mix; only table-entry addressing (load [esi+ecx] then add) differs, 1-byte shift tanks score
