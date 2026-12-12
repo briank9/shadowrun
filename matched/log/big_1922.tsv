@@ -1,0 +1,3 @@
+00726990	100.0	118	3	default	BipedProjectileChange queue; flag bit via inline bool accessor ((flags>>3)&1)!=0 gives shr/test dl
+008a7570	99.8	139	22	default	find-or-load resource entry (ErrorLog/IoResource, see 0058e2a0); Entry ctor by-value u64 fixed id copy; stuck on SIB base/index order of one store
+008dcd10	100.0	24	2	default	SecureFloat Get/Set (template 008dcf50); fail block at end via if (IsActive) {...return true;} return false;

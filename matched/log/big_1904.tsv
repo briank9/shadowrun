@@ -1,0 +1,3 @@
+00818da0	79.4	321	38	default	only push ebp placement differs (shrink-wrap); target is Vec3+float at 0x218 (WIP resumed)
+0083f880	100.0	51	1	default	serializer, copy of 00840d50 template
+00a67340	59.4	335	112	/O2 /Gy	x87 octant decode (unsigned bits=p; bool flags; hkVector4 setMul4/setAdd4); byte-vs-dword bit ops and 2nd setMul4 operand order differ; 84 of the compiles were declaration-order brute force
