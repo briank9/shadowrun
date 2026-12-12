@@ -1,0 +1,15 @@
+0079f090	100.0	0	0		already matched
+007c3a50	100.0	0	0		already matched
+00940230	100.0	0	0		already matched
+007e04d0	100.0	60	1		template GliderModel
+00848f80	100.0	30	1		template
+00832790	100.0	60	2		float local for rounded diff
+007b48c0	100.0	40	1		scalar dtor shape
+007c76b0	100.0	240	5		volatile Ent* + hoisted key (real size 71)
+008b4070	100.0	30	1		template
+008c1400	100.0	40	1		
+008dbef0	100.0	90	3		18-int by-value struct pad param
+00952c10	100.0	30	1		
+00900020	100.0	150	3		WS member with inline dtor called explicitly
+0093bad0	100.0	100	3		f278 volatile puts vptr store before byte stores
+0087e8b0	100.0	90	2		end cached in local, deref via copy of pos

@@ -1,0 +1,15 @@
+0046f790	100.0	3	1	default	already matched (verified)
+00478070	100.0	15	1	default	Vec at +0xc, loop re-reads count, elem dtor + Mem_FreeOrRelease, Vec::Resize(0)
+0048c810	100.0	3	1	default	already matched (verified)
+0048e550	92.6	60	10	default	handle-table copy + 64-bit zero test; eax/edx roles swapped
+00490460	100.0	15	1	default	template 00490350 with wchar len*2+2
+0049de10	100.0	3	1	default	already matched (verified)
+004a1810	100.0	25	3	default	pad offsets: vptr class, flag at +0xe, items +0x3c
+004a3620	100.0	10	1	default	loop over Slot*[] calling inner vcall slot 0xc then Advance()
+004a3d80	100.0	20	2	/Od	base AnimState needs a virtual (vptr at 0) so flag is at +0x2c
+004ac870	100.0	3	1	default	already matched (verified)
+004b4760	100.0	3	1	default	already matched (verified)
+004d3190	100.0	15	1	default	scalar deleting dtor: Thread base out of line, TriggeredThread/RenderThread forceinline dtors + class delete, ??_G on FUNCTION line
+004df3b0	100.0	50	6	default	guard ctor; Sync{CS;long} member so +0x18 add reuses ebx; n as NP member with zeroing ctor puts store before push
+004f3d50	48.5	60	9	default	original keeps now in edi, prev in edx, cur cached in extra ebx; ours reuses registers
+004f4b90	100.0	3	1	default	already matched (verified)

@@ -1,0 +1,15 @@
+0065bb20	100.0	60	1		List drain+free tag 0x37, sentinel via char array
+006840a0	100.0	30	1		sister of 0065bb20 (offsets 0x50/0x58/0xb0, tag 0x18)
+006b9df0	100.0	10	1		already matched
+006c83d0	100.0	60	1		base vf02 + two chained Stream::Write(&f,4) via slot 7
+006cb690	100.0	10	1		already matched
+006cdc40	100.0	10	1		already matched
+006cfc40	100.0	20	1		twin of HexTube (global 0x1942154, value 8)
+006d1690	100.0	10	1		twin of HexTube (global 0x194215c, value 6)
+006d46d0	100.0	10	1		twin of HexTube (global 0x194216c, value 2)
+006ed540	100.0	10	1		already matched
+00740f40	41.2	400	14		loop regs i=edi/off=esi OK; original loads both entry ints into ecx/edx before compare, ours cmp mem
+00744dc0	35.3	300	9		original keeps handle ptr in esi, reloads h->idx and array element; ours caches idx in edx
+007551b0	100.0	120	2		cache end in a local before the loop (end loaded first)
+0076d3f0	100.0	60	1		derived ctor forwarding 7 args (3 floats) to out-of-line base ctor; vptr store auto
+007822a0	100.0	120	2		resolver as __fastcall(unsigned) = ecx; float temp p then p*0.5
