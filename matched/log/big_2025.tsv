@@ -1,0 +1,3 @@
+008617f0	100.0	148	58	default	526 bytes, volatile lazy log pointers and named enable flag recover version load order
+005dd310	100.0	80	2	default	527 bytes, increment count after candidate assignment to keep destination in edi across call
+00804c50	100.0	161	40	default	527 bytes, separate Range constructor references and direct duration stores before two inline Set calls match xmm rotation
