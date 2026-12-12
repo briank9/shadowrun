@@ -1,0 +1,3 @@
+0060ad10	100.0	44	2	default	614 bytes through ret, file-static stack pointer scheduled between vcall pushes
+00669540	100.0	43	2	default	611 bytes through ret 8, named head and edge locals retain registers through scans and log call
+00678540	100.0	76	9	default	606 bytes, assign bool result separately on Reset failure and success

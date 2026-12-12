@@ -1,0 +1,3 @@
+00befd80	100.0	186	30	/O2 /Gy	MATCH, real size 620 with jump table (TSV 604)
+005a2a10	100.0	45	3	default	MATCH
+0075cf20	64.8	183	60	default	MSVC merges early returns at final epilogue, spills next before award and swaps locals, 611 vs 605 bytes

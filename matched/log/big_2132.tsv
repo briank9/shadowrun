@@ -1,0 +1,3 @@
+00a6d570	100.0	182	55	/O2 /Gy	Explicit swap block and bool context parameter matched both final register reloads
+00468cc0	100.0	100	27	default	Quaternion reference return and local one and half constants after the trace fixed the SSE2 register order
+004aa6b0	100.0	55	15	default	Forced inline falloff update, matching SSE2 order with x z y locals in LengthSq
