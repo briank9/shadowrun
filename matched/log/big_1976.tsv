@@ -1,0 +1,3 @@
+00741270	100.0	29	1		Serialize_WriteSizeWord + Archive vslot7 template (008c82f0)
+0097d890	100.0	88	6		new T(...) x2 EH; align(64) entry ptr; named double dt local fixes xmm0/xmm1 roles
+00afe730	21.8	378	46	/O2 /Gy	Havok x87 sign-mask feature codes; structure exact, stuck on ecx/edx register swap (zero/w-bit web) + prologue load hoist; tried SSE2,/O1,/Ox,/Oy-,/fp:fast,LTCG, copy forms
