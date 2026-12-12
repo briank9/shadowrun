@@ -1,0 +1,15 @@
+005afca0	100.0	10	1	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH original reads erased slot after erase, including last-element case
+005ce6e0	100.0	13	1	default	MATCH
+005dc440	94.6	39	15	default	post-init loads scheduled in a different order before block lookup
+005f6530	100.0	16	2	default	MATCH
+0065a9c0	81.8	131	16	default	log threshold registers and virtual add argument scheduling differ, actual 2024 incl jump table (TSV 111)
+006f9bd0	100.0	12	1	default	MATCH
+006fc300	100.0	8	1	default	MATCH
+007003c0	100.0	11	2	default	improved from 60.2%, MATCH with six scalar call arguments
+00713fa0	100.0	30	3	default	MATCH
+00732290	100.0	12	1	default	MATCH
+007785e0	26.8	53	15	default	iterator reload differs and comparisons fold memory operands, TSV misses success epilogue
+007b3f30	100.0	30	5	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH
+007cd980	100.0	9	1	default	MATCH
+007f4180	100.0	8	1	default	MATCH
+008363a0	100.0	10	1	default	MATCH

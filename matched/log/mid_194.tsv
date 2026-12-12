@@ -1,0 +1,15 @@
+00456750	100.0	7	1	default	Select icon path by state and gold status
+00457720	100.0	17	1	default	Initialize embedded key pair and both network addresses
+00471da0	100.0	8	1	default	Propagate selected state recursively through child lists
+00477ce0	100.0	0	1	default	already matched, checked
+00489690	100.0	7	1	default	Scope registry lock with an RAII guard
+0048aae0	100.0	30	4	default	Retry loop with explicit empty-head check matches CAS failure branches
+004a75c0	100.0	11	1	/Od /Gy	Unoptimized member and transition locals reproduce stack-based dispatch
+004f18a0	100.0	47	4	default	Improved 9.0% to exact by narrowing shifted flags before the bit test
+0051c430	100.0	7	1	default	Walk aligned pool iterator until virtual match predicate succeeds
+0052b430	100.0	8	1	default	Shifted byte flag check and fallback to world target
+0053aae0	100.0	6	1	default	Triangular group offsets and wrapped index into 80-byte records
+0056b810	100.0	4	1	default	Release and clear child before reference destruction
+005763d0	100.0	8	1	default	Initialize one buffer for each entry and finish request
+00598ed0	100.0	12	1	default	Placement construction of position info with default handle before copy
+005a3ec0	100.0	4	1	default	Negate inlined component-wise equality comparison

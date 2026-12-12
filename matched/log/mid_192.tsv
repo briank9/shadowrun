@@ -1,0 +1,15 @@
+005acd40	100.0	5	1	default	Destroy string pairs at +0x9c and +0x70 then the base condition
+005b4b90	100.0	4	1	default	Drain trigger queue before destroying it and releasing the base slot
+00609f40	100.0	19	1	default	Inline three float copies and one homogeneous component for each of four vectors
+00618b60	100.0	6	1	default	Recursive visit over 16-byte child records and a tail-recursive single link
+00641860	36.9	95	15	default	Compiler copies this to eax before the state check instead of retaining ecx
+00661bc0	100.0	84	1	default	Compute ratio of qualifying unflagged entries to flagged entries
+00663890	100.0	17	3	default	Process packet fields according to mode and save the two positions
+0066c3c0	84.5	37	15	default	Sentinel arrays match but reset stores and memset arguments are scheduled differently
+0066d180	14.4	47	15	default	64-bit tick high word spills before memset instead of in the bitmap loop
+00693230	100.0	0	1	default	already matched
+006a8eb0	100.0	17	2	default	Check state first and fall back to checking the resolved handle
+006bba60	100.0	15	3	default	Declare restricted dispatch parameter and typed float field to schedule vptr load before store
+006d7050	100.0	12	1	default	Call the base renderer then visit six parts if status is nonpositive
+006eafd0	100.0	18	3	default	Destructor shuts down three subsystems before base cleanup
+0074f300	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched

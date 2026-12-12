@@ -1,0 +1,15 @@
+007793d0	100.0	125	2	default	Clear array fields in ascending order before releasing its owner
+0077cda0	100.0	8	1	default	Send the three padded triples as separate arguments
+0078e260	100.0	10	1	default	Advance the aligned iterator before calling the virtual key getter
+0079f830	100.0	8	1	default	Notify both recipients only when the selected entry accepts the change
+007a0500	100.0	1	1	default	Already matched, rechecked unchanged
+00802770	100.0	0	1	default	Already matched, rechecked unchanged
+008040d0	97.3	96	12	default	Key dispatch through 0x154 uses eax and edx in the opposite order, other instructions match
+00848f10	100.0	19	1	default	Use the last parameter slot for the finder and retain the 1.0 threshold
+0086eb70	100.0	11	1	default	Initialize nested list with a sentinel and retain base cleanup for allocation failure
+008a1b60	100.0	18	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Instantiate VS2005 _Make_heap on the same 32-byte element as 008a1180
+008b4000	100.0	8	1	default	Same serializer as 00848f10 with two larger fields and the 15.0 threshold
+0093f110	100.0	16	1	default	Cache the manager across the slot query and branch on the fallback flag
+00b8aee5	100.0	10	1	/O1 /Gy	Save the previous binding after the notifications and convert both for dispatch
+00b9452c	100.0	7	1	/O1 /Gy	Guard disabling by the lock bit and update the object style and flags together
+00bb42de	100.0	6	1	/O1 /Oy- /Gy	Return a four-lane equality mask by value using the hidden stdcall result pointer

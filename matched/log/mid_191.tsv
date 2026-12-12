@@ -1,0 +1,15 @@
+004183a0	100.0	6	1	default	Shared XUI scene base followed by pre-lobby control initialization
+00431240	100.0	11	1	default	Stack variant cleanup on lookup failure and after applying the float value
+0043bdc0	100.0	1	1	default	already matched
+0045e5a0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+00467cc0	100.0	12	1	default	Format y, x and z components in degrees as a wide string
+004723f0	100.0	10	2	default	Explicit null guard for final global after clearing the log pointer
+0048f140	100.0	21	1	default	Bounded content stack append with null text fallback and explicit terminator
+00497c30	100.0	9	1	default	Load resource 0x71 into a 200-character stack buffer for the fatal dialog
+004af5b0	75.5	47	15	default	Correct state fallback and calls, ESI and EDI are reversed
+004b35b0	100.0	12	2	default	Scale delta into a float local before adding it to the state time
+0050aa80	100.0	7	1	default	Initialize the interface then register through virtual slot 61
+00535bf0	100.0	5	1	default	Explicit member cleanup followed by implicit member and base destruction
+005372e0	100.0	11	1	default	FP state guard around slot 58 with updates to both cached globals
+0058fe70	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+00591fe0	100.0	22	6	default	Return the final entry from the cache loop, real size 116 (TSV 110)
