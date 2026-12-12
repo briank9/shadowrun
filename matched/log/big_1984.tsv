@@ -1,0 +1,3 @@
+00beb710	100.0	300	2	/O2 /Gy	MATCH hkVector4 setSub4/setMul4/setAdd4 temps, x87
+00beb910	100.0	60	1	/O2 /Gy	MATCH twin of 00beb710, s*j->m_b.w instead of param
+00450af0	100.0	120	2	default	MATCH Probe_TryStagedInit chain (eax/esi static) + Profile local 0x114 char buf; real size 500
