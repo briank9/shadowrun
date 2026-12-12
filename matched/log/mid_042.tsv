@@ -1,0 +1,15 @@
+00b7f1a5	100.0	10	1	/O1 /Gy	Track state reset with separate cleanup paths
+00b7f354	100.0	5	1	/O1 /Gy	Free four pointers per entry before freeing array
+00b84784	100.0	10	2	/O1 /Gy	Capacity test in zero-first ternary
+00b8a2de	100.0	15	1	/O1 /Oy- /Gy	XUI tag 14 helper with parent lookup
+00b94bee	100.0	4	1	/O1 /Gy	Append 28-byte record with capacity growth
+00b94d97	100.0	5	1	/O1 /Gy	Append 8-byte record with capacity growth
+00b9965a	100.0	16	5	/O1 /Gy	Paged handle lookup and generation packing
+00b9bb36	100.0	6	1	/O1 /Gy	Class-specific allocation and linked list insertion
+00b9e722	100.0	4	1	/O1 /Gy	Append 16-byte record with capacity growth
+00baef69	100.0	1	1	/O1 /Gy /Gz	Already matched, verified unchanged
+00bb3e07	100.0	1	1	/O1 /Gy /Gz	Already matched, verified unchanged
+00bcda30	100.0	7	1	default	Timestamp and virtual device update loop
+00bceb90	100.0	14	3	default	Two output pointers stored in array
+00402b50	100.0	4	1	default	Single precision absolute difference with inclusive tolerance
+0040fbd0	100.0	5	1	default	Nine control pointers initialized in unrolled loop

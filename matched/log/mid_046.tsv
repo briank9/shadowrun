@@ -1,0 +1,15 @@
+00b7684c	100.0	11	1	/O1 /Oy- /Gy	Range check over 52-byte property entries
+00b809cc	100.0	0	1	/O1 /Oy- /Gy	already matched, checked
+00b80dc5	100.0	7	1	/O1 /Gy	Null outputs checked before property lookup
+00b83310	100.0	7	1	/O1 /Gy	Lookup and default read under one critical section
+00b8a206	100.0	7	1	/O1 /Gy	Cached property release followed by checked reload
+00b9cadf	100.0	5	1	/O1 /Gy	Clamp and return whether requested position changed
+00babc9b	100.0	7	1	/O1 /Gy	Remove and release unreferenced pool item under lock
+00bccc20	100.0	6	1	default	Three virtual writes using header stride and element count
+00410320	100.0	6	1	default	Activate current item with fallback
+00411710	100.0	0	1	default	already matched, checked
+00418810	100.0	11	1	default	Only load and free path on lookup success
+004188b0	100.0	8	1	default	Check skin state against game skin id
+00419840	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched, checked
+00419f30	100.0	6	1	default	Scalar delete releases reference-counted text before base
+0042ece0	100.0	5	1	default	Copy constructor clears name and copies packed payload

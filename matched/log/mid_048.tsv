@@ -1,0 +1,15 @@
+005322e0	100.0	3	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, verified unchanged
+00537450	100.0	4	1	default	Ordinal comparison via strcmp intrinsic
+0057fd10	100.0	8	1	default	Short-circuit lookup reuses dead input slot
+00594c20	100.0	11	2	default	Entry pointer local before forwarding call
+005abf10	100.0	15	1	default	Timer operation switch, real size 164 (TSV 75)
+005b88d0	100.0	3	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, verified unchanged
+005d6f00	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, verified unchanged
+005d95e0	100.0	5	1	default	Shared inverted bit mask across three member calls
+0060d130	100.0	8	1	default	Output pointer forwarded to optional virtual callback
+00633490	100.0	3	1	/O2 /Gy /arch:SSE2	Already matched, verified unchanged
+00673f40	100.0	9	1	default	Final release inlines destructor and class delete
+0067af10	100.0	9	1	default	In-order successor with sentinel byte at offset 0x79
+006fbb30	100.0	10	2	default	Common light local for both virtual dispatch paths
+0070c5e0	100.0	11	1	default	Repeated Sleep import cached in EDI
+0074c120	100.0	7	1	default	Already matched, verified unchanged

@@ -1,0 +1,15 @@
+006120e0	100.0	5	1	default	Scalar deleting destructor releases two buffers
+00639130	100.0	15	2	default	Read list node before adjusting user to Key base
+00655670	100.0	7	1	default	Check QoS states while current result remains true
+0067e6c0	100.0	10	1	default	Buffer assignment resets storage then appends
+00684130	100.0	14	1	default	Key declared before polymorphic Moniker base
+006b6f20	100.0	11	1	default	Prepare slot and dispatch virtual slot 0x48
+006d7e40	100.0	10	1	default	Empty Finder in dead parameter slot and legacy defaults
+006fcf90	100.0	13	3	default	Volatile loop-bound read only, plain initial count test
+006fcfe0	100.0	8	1	default	Volatile loop-bound read only, count at 0x2f0
+006fd030	100.0	2	1	default	Volatile loop-bound read only, count at 0x310
+006fd080	100.0	1	1	default	Volatile loop-bound read only, count at 0x320
+006fe8e0	100.0	1	1	default	Volatile loop-bound read only, count at 0x300
+00734d50	100.0	13	1	default	Inline Top and Count over STL vector
+0073e5a0	100.0	7	1	default	Release text then restore base vtable and conditionally free
+0076d320	100.0	1	1	default	already matched

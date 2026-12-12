@@ -1,0 +1,15 @@
+008a03a0	100.0	28	1	default	MATCH
+008c0ad0	100.0	12	2	default	MATCH
+008d6350	100.0	23	3	default	Nonthrowing constructor and paired placement delete avoid C4291
+008e57a0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already MATCH in repo
+00925a70	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already MATCH in repo
+00925ac0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already MATCH in repo
+0098919d	100.0	17	1	/O1 /Gy	MATCH
+00a94d10	100.0	16	2	default	MATCH
+00aba260	100.0	7	1	default	MATCH
+00ac3f40	100.0	25	6	default	MATCH
+00acda00	100.0	10	2	default	MATCH
+00add140	100.0	13	2	default	MATCH
+00b2bca0	69.9	38	9	default	eax and edx swapped in outer comparisons, middle pair load order
+00b52800	100.0	40	12	/O2 /Gy	MATCH
+00b7ebdc	100.0	1	1	/O1 /Gy	already MATCH in repo

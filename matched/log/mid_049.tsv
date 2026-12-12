@@ -1,0 +1,15 @@
+00752830	90.7	41	15	default	flag update id comparison and cleared flag store scheduled differently
+00774190	100.0	6	1	default	virtual check and exact single-precision scale test
+007829d0	100.0	4	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+007978a0	100.0	7	1	default	memberwise Vec3 assignments and zero two floats
+007d8660	100.0	14	1	default	lookup by copied key then resolve property
+007d86b0	100.0	5	1	default	forward float to resolved property
+0082f4c0	100.0	11	1	default	base serialization then flags surrounding wide string
+00846b90	100.0	9	1	default	nullable item ID passed by reference to list insertion
+0085d3b0	100.0	11	2	default	nested equality checks use shared false return
+0088e1c0	100.0	19	2	default	virtual index then mode-specific array selection
+008e2a10	100.0	3	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+008f2f90	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+009892c8	75.8	17	1	/O1 /Gy	real size 99 (TSV 75), __finally funclet split off as 00989313 (24 bytes)
+0098a580	100.0	12	1	default	scalar deleting destructor for COM error
+00aa1af0	100.0	9	1	/O2 /Gy /arch:SSE2	local visited set for recursive animation node walk

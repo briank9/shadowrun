@@ -1,0 +1,15 @@
+004cd830	100.0	10	1	default	Four separate 255-entry loops give rep stosd
+00526910	100.0	17	1	default	Mesh refresh then locked RemoveMatching and owner reset
+00529390	100.0	11	1	default	Single case switch on new state and paired virtual callbacks
+00543910	100.0	1	1	default	already matched
+00548c00	100.0	8	1	default	Boolean return of two cached query results
+0055f910	100.0	19	1	default	Three Array members with zero-initializing constructors
+0056dc20	100.0	12	1	default	Factory with placement new and throw() constructor as in 00543910
+0059c6b0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+005effd0	100.0	8	1	default	operator!= negates inline per-bit operator==
+005f4bd0	100.0	6	1	default	Explicit memberwise float assignment returns *this
+0060eaa0	100.0	15	2	default	Explicit bool returns give setne al after world removal
+00636150	100.0	0	1	default	already matched
+00658db0	100.0	12	1	default	Sentinel walk and class delete with MemTag 0x37
+00668020	100.0	9	1	default	Return iterator to next node after MemTag 0x18 delete
+006c1d50	100.0	0	1	default	already matched
