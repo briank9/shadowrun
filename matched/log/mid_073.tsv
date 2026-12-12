@@ -1,0 +1,15 @@
+005b81c0	100.0	12	2	default	Scalar deleting destructor releases string then base
+005bebf0	100.0	11	2	default	Local comparator pointer before forwarding six arguments
+005cd670	100.0	6	1	default	Reference-counted member assignment with tail increment
+00637e50	100.0	20	5	default	References preserve order of identifier initialization
+006530c0	100.0	11	1	default	Polymorphic key pair copied by value
+00658c30	100.0	3	1	default	Already matched, verified unchanged
+0065a700	100.0	7	1	default	Sentinel traversal and adjusted identifier base pointer
+0065a760	100.0	4	1	default	Sentinel traversal returns matching item
+00662d90	100.0	7	1	default	Three-field identifier comparison and default invalid index
+00663360	100.0	6	1	default	Save pair and restore previous selection after transition
+0067c830	100.0	7	1	default	Tree left rotation with right child pivot
+006a2150	100.0	12	2	default	Right base adjusted before left in unsigned 64-bit comparison
+006ae3f0	100.0	27	6	default	Nested vector and array constructors before memset
+006b9fd0	100.0	6	1	default	Scalar deleting destructor releases string then base
+006c7b60	100.0	12	1	default	Versioned renderer serialization around a nested light call
