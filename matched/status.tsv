@@ -10732,6 +10732,7 @@ matched/00700bc0_Vector_ResizeDword.cpp	9376cb2f8dc6	00700bc0	Vector_ResizeDword
 matched/00701040_Vec_ResizeCopy.cpp	8a7afa50eff2	00701040	Vec_ResizeCopy	100.0	143
 matched/00701360_Vec8Pair_PushBack.cpp	7c52cbfbb4b3	00701360	Vec8Pair_PushBack	100.0	218
 matched/00701440_Wrap_006fe8e0.cpp	a04c8dcbc1d7	00701440	Wrap_006fe8e0	100.0	52
+matched/00701480_sr_srLightManager_vf15.cpp	93cb45a4e615	00701480	sr::srLightManager::vf15	84.4	442
 matched/00701640_sr_srLightManager_vf2D.cpp	3d3ebdcdbdd3	00701640	sr::srLightManager::vf2D	100.0	269
 matched/007045b0_Lookup_FindMatchingByKey.cpp	8a8a1bb00481	007045b0	Lookup_FindMatchingByKey	100.0	353
 matched/00704c80_Array_DestroyStride240.cpp	3f7ae9d02575	00704c80	Array_DestroyStride240	100.0	45
@@ -10748,6 +10749,7 @@ matched/007060a0_std_bad_alloc_ctor_dtor.cpp	bcb4cc84f333	007060a0	std::bad_allo
 matched/00706140_Lookup_RefreshAllEntries.cpp	c5d130fced0f	00706140	Lookup_RefreshAllEntries	100.0	413
 matched/00706540_sr_srLightManager_vf2F.cpp	385ba45222c4	00706540	sr::srLightManager::vf2F	100.0	330
 matched/00706690_srLightManager_vf21.cpp	121c7254eb77	00706690	sr::srLightManager::vf21	100.0	17
+matched/007073a0_sr_srLightManager_vf1E.cpp	ca551e3ba585	007073a0	sr::srLightManager::vf1E	46.2	442
 matched/007076b0_Obj_ReleaseOwnedResources.cpp	43c6f7748c56	007076b0	Obj_ReleaseOwnedResources	100.0	402
 matched/00708290_List_EraseRange2.cpp	a3d8c6e07ea7	00708290	List_EraseRange2	100.0	180
 matched/00708350_List_InitSentinel3.cpp	d2dcd27cf10a	00708350	List_InitSentinel3	100.0	41
@@ -10817,6 +10819,7 @@ matched/00710550_String_Release_00710550.cpp	1e13c451b700	00710550	String_Releas
 matched/00710580_Resources_LoadLocaleStrings.cpp	59907ab8f0c3	00710580	Resources_LoadLocaleStrings	7.0	596
 matched/007107e0_Version_ComputeHash16.cpp	79f185304e4e	007107e0	Version_ComputeHash16	100.0	219
 matched/00710ba0_sr_srApplication_vf15.cpp	2863e56a37f2	00710ba0	sr::srApplication::vf15	100.0	204
+matched/00710c70_sr_srApplication_vf24.cpp	2d518ef3e7a4	00710c70	sr::srApplication::vf24	100.0	442
 matched/00710e30_sr_srApplication_vf26.cpp	35d9bf7f3de9	00710e30	sr::srApplication::vf26	100.0	305
 matched/00710f70_sr_srApplication_vf22.cpp	5c05149b4b4a	00710f70	sr::srApplication::vf22	100.0	568
 matched/007111b0_VectorArray68_Destroy.cpp	5d9b96d4faae	007111b0	VectorArray68_Destroy	100.0	42
