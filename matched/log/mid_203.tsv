@@ -1,0 +1,15 @@
+00432650	100.0	8	1	default	Immediate update or deferred value with a double-precision timer
+00443ef0	100.0	14	1	/O2 /Gy /EHsc /arch:SSE2 /MD	VS2005 heap construction over 336-byte records, real size 122 (TSV 114)
+0047c340	100.0	6	1	default	Two guarded slot-seven releases before base destruction
+00487730	100.0	19	4	default	Convert the byte status to bool after releasing the hash
+00488660	100.0	9	1	default	Single-precision fractional part after the floorf intrinsic
+00489610	100.0	14	2	default	Always call end even if the message pointer remains null
+0048b350	100.0	13	1	default	Seek only on position mismatch and select ReadFileEx for callback reads
+0048f860	100.0	8	1	default	Read a low-order bit and refill the buffer when an entire byte is consumed
+004af680	100.0	10	2	default	Local pointers for both state branches avoid reloads across argument setup
+004cf0e0	100.0	0	1	default	already matched
+004ecf80	100.0	8	1	default	Early pending check and aligned cache walk with a shared false return
+0050fb50	100.0	6	1	default	Member and buffer destruction before the base destructor
+00511600	100.0	8	1	default	Cache the original flag then dispatch slot 23 starting at child index one
+00513c20	100.0	49	3	default	Save count before virtual lookup and validate the output range for 48-byte records
+005182a0	100.0	10	1	default	Unsigned short child index and three byte accumulators, real size 120 (TSV 114)

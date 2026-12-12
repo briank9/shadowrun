@@ -1,0 +1,15 @@
+007a9580	100.0	6	1	default	Keep elapsed time in double precision and retain a float duration for the final division
+007e65a0	100.0	9	2	default	Nothrow free removes the intermediate unwind state
+008011f0	100.0	39	3	default	Exit immediately when inactive
+00810700	100.0	7	1	default	Release the optional reference in the destructor body before member cleanup
+0083b8e0	100.0	7	1	default	Release the optional reference in the destructor body before member cleanup
+00862360	100.0	11	1	default	Build a temporary key and zero value only for insertion at the lower bound
+008d57e0	98.2	113	11	default	Repaired duplicate member and field offsets, only fallback id passed via ecx instead of eax
+008dd040	100.0	32	3	default	Call fallback when the flag is clear or the threshold check fails, including unordered values
+00961720	100.0	11	1	default	Resolve the object then skip matching keys for event types one and two
+009788d0	100.0	1	1	default	Already matched, rechecked unchanged
+0097cb00	100.0	14	1	default	Assign the four words and twelve bytes in field order and return the destination
+00988530	100.0	30	3	/O2 /Gy /EHsc /arch:SSE2 /MD	Use the matching constructor layout from 00988470 with three real VS2005 std::string members
+00b89b2f	100.0	12	1	/O1 /Oy- /Gy	Save the dimensions before querying the child and copy both vector and pair
+00b9e0ba	100.0	23	1	/O1 /Gy	Dispatch indexed edit commands with a shared status variable and two boolean queries, real size 148 with jump table (TSV 114)
+00bc0fc0	100.0	53	5	/O2 /Gy /EHsc /arch:SSE2 /MD	Reuse the decremented iterator for access and erase
