@@ -5442,8 +5442,8 @@ matched/00545fe0_String_CompareLess.cpp	35da1652f177	00545fe0	String_CompareLess
 matched/005461a0_Class_DestroyMembers.cpp	423e91ef63e7	005461a0	Class_DestroyMembers	100.0	151
 matched/00546280_Table_SetEntryIfValid.cpp	d5bc8b5f7c62	00546280	Table_SetEntryIfValid	32.7	49
 matched/005462c0_Class_AcquireLocked.cpp	052451eb1bb3	005462c0	Class_AcquireLocked	84.6	500
-matched/005464c0_Manager_SumActiveCounts.cpp	e66ce882ff6e	005464c0	Manager_SumActiveCounts	17.8	314
-matched/00546600_Registry_NotifyActive.cpp	15c416a32d4a	00546600	Registry_NotifyActive	21.1	308
+matched/005464c0_Manager_SumActiveCounts.cpp	115db4b4a444	005464c0	Manager_SumActiveCounts	100.0	314
+matched/00546600_Registry_NotifyActive.cpp	6e1122c1c9a9	00546600	Registry_NotifyActive	100.0	311
 matched/00546740_Elemental_Texture_vf10.cpp	5eb93acbd8e1	00546740	Elemental::Texture::vf10	100.0	249
 matched/00546a60_Global_ReleaseObject_00546a60.cpp	744c7c998f49	00546a60	Global_ReleaseObject_00546a60	100.0	29
 matched/00546a90_Range_ComputeInvSpans.cpp	3165f7c33f17	00546a90	Range_ComputeInvSpans	100.0	254
@@ -12748,7 +12748,7 @@ matched/007d5870_std_length_error_ctor_dtor.cpp	3e47bb78b9ae	007d5870	std::lengt
 matched/007d5a60_Wrap_007b5230.cpp	a9ad6aae7184	007d5a60	Wrap_007b5230	56.6	424
 matched/007d5c10_Connect_ValidateParamAndRespond.cpp	8255676e8801	007d5c10	Connect_ValidateParamAndRespond	100.0	447
 matched/007d5e30_Map_CheckRangeNonEmpty.cpp	5c757d0c5a99	007d5e30	Map_CheckRangeNonEmpty	100.0	56
-matched/007d5ec0_Net_SendIfStateChanged.cpp	cc2eb9b14b2f	007d5ec0	Net_SendIfStateChanged	94.4	142
+matched/007d5ec0_Net_SendIfStateChanged.cpp	fc11353b5ecb	007d5ec0	Net_SendIfStateChanged	100.0	142
 matched/007d5fb0_Map_CompareRangeThenCall.cpp	febbbd535efc	007d5fb0	Map_CompareRangeThenCall	100.0	56
 matched/007d6040_Tree_ForEachCallVirtual.cpp	49cc3d2bf7b6	007d6040	Tree_ForEachCallVirtual	100.0	200
 matched/007d6110_Map_ForEachCallVirtual8c.cpp	7047126d7e57	007d6110	Map_ForEachCallVirtual8c	60.1	196
@@ -19109,7 +19109,7 @@ matched/00b3f260_FUN_00b3f260.cpp	1353e4946333	00b3f260	FUN_00b3f260	38.3	209
 matched/00b3f3d0_Math_Atan2Approx.cpp	0df9bfe7ca76	00b3f3d0	Math_Atan2Approx	100.0	242
 matched/00b3f740_Obj_SetTwoFields0x4c.cpp	9fe81b40acc1	00b3f740	Obj_SetTwoFields0x4c	100.0	19
 matched/00b40da0_FUN_00b40da0.cpp	89ff7934275b	00b40da0	FUN_00b40da0	100.0	446
-matched/00b40f60_Quat_SlerpTransform.cpp	b9bd677026b1	00b40f60	Quat_SlerpTransform	6.3	842
+matched/00b40f60_Quat_SlerpTransform.cpp	62a5c374cb5b	00b40f60	Quat_SlerpTransform	54.8	842
 matched/00b41300_Swap_FieldPairs.cpp	58aef24b8747	00b41300	Swap_FieldPairs	100.0	57
 matched/00b417e0_Math_InvertMatrix4x4.cpp	e3fbc2e25a5f	00b417e0	Math_InvertMatrix4x4	98.9	461
 matched/00b419b0_Matrix4_Invert.cpp	02b889b19c4a	00b419b0	Matrix4_Invert	52.4	357
