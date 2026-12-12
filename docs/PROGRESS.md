@@ -1,35 +1,35 @@
 # Matching progress
 
-_Updated 2026-12-12 02:55 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-12 02:56 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 18,784 | 25,918 | `██████████████░░░░░░` 72.47% |
-| **Code bytes** | 2,046,432 | 5,695,086 | `███████░░░░░░░░░░░░░` 35.93% |
+| **Functions** | 18,787 | 25,918 | `██████████████░░░░░░` 72.49% |
+| **Code bytes** | 2,047,931 | 5,695,086 | `███████░░░░░░░░░░░░░` 35.96% |
 | Close (90-99.9%) | 387 | | |
 
 ## Over time
 
-![history](history.svg?v=18784)
+![history](history.svg?v=18787)
 
-Recent pace: **226 functions/hour** (at this pace the remaining 7,134 would take ~1 days).
+Recent pace: **226 functions/hour** (at this pace the remaining 7,131 would take ~1 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=18784)
+![by function size](sizes.svg?v=18787)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 2,423 | 2,493 | `███████████████` 97.2% |
 | 16-63 | 7,876 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 2,458 | 5,339 | `███████░░░░░░░░` 46.0% |
-| 128-511 | 5,910 | 6,924 | `█████████████░░` 85.4% |
+| 128-511 | 5,913 | 6,924 | `█████████████░░` 85.4% |
 | 512-2047 | 117 | 2,043 | `█░░░░░░░░░░░░░░` 5.7% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
 ## Top contributors
 
-![top contributors](contributors.svg?v=18784)
+![top contributors](contributors.svg?v=18787)
 
 
 ## By game area (largest 25, by name prefix)
@@ -68,7 +68,7 @@ _As of 2026-12-12 07:56 UTC (updated with every claim, renew and batch commit; a
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 3: big_1993, big_1994, big_1995 | 1,121 |
+| briank9 | 2: big_1994, big_1995 | 1,122 |
 | BumJamas2 | 7: big_1974, big_1977, big_1978, big_1979, big_1980, big_1981, big_1982 | 46 |
 | EMERGx | 5: big_1929, big_1931, big_1936, big_1937, big_1938 | 35 |
 | Steve | 8: mid_027, mid_028, mid_029, mid_030, mid_031, mid_032, mid_033, mid_034 | 26 |
@@ -77,18 +77,18 @@ _As of 2026-12-12 07:56 UTC (updated with every claim, renew and batch commit; a
 
 | address | function | bytes |
 |---|---|---:|
-| [006a91a0](../matched/006a91a0_PixelStorm_OrderFormEffect_ctor_dtor.cpp) | `PixelStorm::OrderFormEffect::ctor_dtor` | 505 |
+| [00b97c32](../matched/00b97c32_Parse_CompressedStringTable.cpp) | `Parse_CompressedStringTable` | 505 |
+| [00792080](../matched/00792080_Text_ExpandTimeTokensWide.cpp) | `Text_ExpandTimeTokensWide` | 505 |
 | [006f9e40](../matched/006f9e40_Connect_ParamErrorBase_ctor_dtor.cpp) | `Connect::ParamErrorBase::ctor_dtor` | 505 |
 | [00459500](../matched/00459500_Table_RebuildSortedIndex.cpp) | `Table_RebuildSortedIndex` | 505 |
-| [0064c9a0](../matched/0064c9a0_Net_SetTargetBandwidth.cpp) | `Net_SetTargetBandwidth` | 504 |
+| [006a91a0](../matched/006a91a0_PixelStorm_OrderFormEffect_ctor_dtor.cpp) | `PixelStorm::OrderFormEffect::ctor_dtor` | 505 |
 | [004f3720](../matched/004f3720_gaia_gaiaWorld_vf4C.cpp) | `gaia::gaiaWorld::vf4C` | 504 |
-| [006cdca0](../matched/006cdca0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 504 |
+| [0064c9a0](../matched/0064c9a0_Net_SetTargetBandwidth.cpp) | `Net_SetTargetBandwidth` | 504 |
 | [006a3360](../matched/006a3360_std_length_error_ctor_dtor.cpp) | `std::length_error::ctor_dtor` | 504 |
 | [00b04c30](../matched/00b04c30_Contact_ComputeSeparationFrame.cpp) | `Contact_ComputeSeparationFrame` | 504 |
+| [006cdca0](../matched/006cdca0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 504 |
 | [008238a0](../matched/008238a0_sr_State_Obey_vf40.cpp) | `sr::State_Obey::vf40` | 502 |
-| [007cc000](../matched/007cc000_sr_MultipassSnapshot_ctor_dtor.cpp) | `sr::MultipassSnapshot::ctor_dtor` | 503 |
 | [007a6440](../matched/007a6440_Obj_BuildStateFlags.cpp) | `Obj_BuildStateFlags` | 503 |
-| [00510f10](../matched/00510f10_Adept_DecalSet_vf13.cpp) | `Adept::DecalSet::vf13` | 502 |
+| [007cc000](../matched/007cc000_sr_MultipassSnapshot_ctor_dtor.cpp) | `sr::MultipassSnapshot::ctor_dtor` | 503 |
 | [005c28b0](../matched/005c28b0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 502 |
-| [00b420c0](../matched/00b420c0_Anim_SlerpTransformPose.cpp) | `Anim_SlerpTransformPose` | 501 |
-| [006f3150](../matched/006f3150_Obj_ReleaseArrayLocked.cpp) | `Obj_ReleaseArrayLocked` | 500 |
+| [00510f10](../matched/00510f10_Adept_DecalSet_vf13.cpp) | `Adept::DecalSet::vf13` | 502 |

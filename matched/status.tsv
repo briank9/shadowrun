@@ -12130,6 +12130,7 @@ matched/00791e06_Catch_All_00791e06.cpp	fe239a9aca73	00791e06	Catch_All@00791e06
 matched/00791e60_Array_SwapRangeStride16.cpp	a5c38ec8a3eb	00791e60	Array_SwapRangeStride16	100.0	227
 matched/00791f50_Vec_GetElementPtrAt.cpp	ca47a02dd94d	00791f50	Vec_GetElementPtrAt	100.0	68
 matched/00791ff0_Wrap_SwapRangeBackward16.cpp	fe6def59cb0f	00791ff0	Wrap_SwapRangeBackward16	100.0	41
+matched/00792080_Text_ExpandTimeTokensWide.cpp	944c02984c41	00792080	Text_ExpandTimeTokensWide	100.0	505
 matched/00792280_Text_ExpandDecodedField.cpp	90b94b9019c5	00792280	Text_ExpandDecodedField	100.0	252
 matched/00792380_Vec_EmplaceBack4.cpp	bca8a5e4ca8c	00792380	Vec_EmplaceBack4	100.0	110
 matched/007923f0_Wrap_ResetRecords16.cpp	5776c780051a	007923f0	Wrap_ResetRecords16	100.0	27
@@ -18970,7 +18971,7 @@ matched/00afe730_Encode_SignMaskPair.cpp	56ddd40a3a54	00afe730	Encode_SignMaskPa
 matched/00b01b20_Math_ComputeAbsDeltaRow4.cpp	c7bcc89bf6a8	00b01b20	Math_ComputeAbsDeltaRow4	100.0	263
 matched/00b01d70_Test_PointInBoundsFlag.cpp	5071d70c39cc	00b01d70	Test_PointInBoundsFlag	100.0	190
 matched/00b01e30_Bounds_CheckInside.cpp	8f731e5b33f4	00b01e30	Bounds_CheckInside	100.0	198
-matched/00b04a40_Constraint_UpdateLimits.cpp	476c915daeab	00b04a40	Constraint_UpdateLimits	96.7	489
+matched/00b04a40_Constraint_UpdateLimits.cpp	4243739cf879	00b04a40	Constraint_UpdateLimits	100.0	489
 matched/00b04c30_Contact_ComputeSeparationFrame.cpp	378c78c317e1	00b04c30	Contact_ComputeSeparationFrame	100.0	504
 matched/00b04e30_Plane_ComputeFromLocal.cpp	fb62ca72c6db	00b04e30	Plane_ComputeFromLocal	98.9	378
 matched/00b055a0_Anim_DecodePackedQuat.cpp	5e745dfed1e4	00b055a0	Anim_DecodePackedQuat	100.0	344
@@ -20284,6 +20285,7 @@ matched/00b9793b_Buf_AllocateFromPool.cpp	0084e441085d	00b9793b	Buf_AllocateFrom
 matched/00b9795a_Buffer_BumpAllocDwords.cpp	a54527b8e060	00b9795a	Buffer_BumpAllocDwords	100.0	31
 matched/00b97ad6_Mem_CopyWithCall.cpp	14584c4371ab	00b97ad6	Mem_CopyWithCall	100.0	136
 matched/00b97b5e_Codec_ReadTypedValueBE.cpp	7be468d009bf	00b97b5e	Codec_ReadTypedValueBE	100.0	212
+matched/00b97c32_Parse_CompressedStringTable.cpp	7fe3d2fcff3e	00b97c32	Parse_CompressedStringTable	100.0	505
 matched/00b97e2b_Chunk_ReadHeaderBigEndian.cpp	07f56a755f8a	00b97e2b	Chunk_ReadHeaderBigEndian	100.0	253
 matched/00b982fd_Obj_DeletingDestructorD.cpp	be1e75043fe6	00b982fd	Obj_DeletingDestructorD	100.0	28
 matched/00b98585_List_CountRecursive.cpp	4f743de92a55	00b98585	List_CountRecursive	100.0	155
@@ -21548,6 +21550,7 @@ matched/00c17b40_Constraint_ComputeErrorScaled.cpp	511c99f398f9	00c17b40	Constra
 matched/00c17e70_Constraint_ComputeSeparationTerm.cpp	dd57934d252d	00c17e70	Constraint_ComputeSeparationTerm	99.3	302
 matched/00c17fa0_Constraint_ComputeResidualTerm.cpp	886596a6f77b	00c17fa0	Constraint_ComputeResidualTerm	98.7	156
 matched/00c1b8c0_Mat4_Invert.cpp	cc1c44a03293	00c1b8c0	Mat4_Invert	94.7	375
+matched/00c1c550_Math_ComputeJacobianRow.cpp	0adbc018576c	00c1c550	Math_ComputeJacobianRow	99.2	505
 matched/00c1ce10_Math_ComputeRelativeDotSum.cpp	fc87571d910a	00c1ce10	Math_ComputeRelativeDotSum	99.2	236
 matched/00c1d630_Sort_BodyPairsByDistance.cpp	34e0de4c011d	00c1d630	Sort_BodyPairsByDistance	100.0	237
 matched/00c1edb0_Math_WeightedDot6.cpp	25c55ce4a3e3	00c1edb0	Math_WeightedDot6	100.0	207
