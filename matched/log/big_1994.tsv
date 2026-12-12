@@ -1,0 +1,3 @@
+007c80c0	100.0	25	5	default	MATCH: ErrorLog local (ctor 0x485b10) + pack(4) doubles + int loop -> rep stosd
+00941020	100.0	50	4	default	MATCH: copy of 00940920 (BipedWeaponChange) shape; pre-order Resolve, bool a=w->active; queued declared before limit
+00490fe0	86.5	260	20	/O2 /Gy /EHsc /arch:SSE2 /MD	partial: inner pop loop rotated; unrotated Next()/hkBool forms hoist 0 into ebx + align loop head (20.7%); single-loop form caches LeaveCriticalSection in ebp (25.7%)
