@@ -1,0 +1,3 @@
+0085fde0	100.0	65	14	default	Real size 620. Cast shifted flags to unsigned char before testing bit zero. Initialize the shared child index before caching the count
+00a48500	100.0	70	25	/O2 /Gy	Havok x87 setAdd4 with a.v[i] + b(i) gets the first fld and fadd operand order. Test parent != -1 first
+005a1eb0	100.0	34	4	/O2 /Gy /EHsc /arch:SSE2 /MD	STL map with explicit empty comparator constructor removes a byte store. Cache map.end before obtaining the second vector range
