@@ -1,0 +1,15 @@
+00467db0	100.0	6	1	default	Reserve 256 wide characters then promote four floats for swprintf_s
+0046f5b0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, rechecked unchanged
+0046f620	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, rechecked unchanged
+0048cc00	100.0	8	1	default	Call each 12-byte entry destructor before freeing and clearing the array
+004b3020	100.0	8	1	default	After base serialization, write four 4-byte members when the descriptor allows it
+004b5c30	100.0	31	4	default	Inline two hash passes with seed first and postincremented character input
+004b7160	100.0	14	2	default	Read the returned iterator immediately under the scoped lock
+004bc9e0	100.0	22	2	default	Use volatile flags to retain three ordered bit updates
+004f3450	100.0	48	4	/O2 /Gy /EHsc /arch:SSE2 /MD	Push the object handle into a VS2005 std::list and notify the listener
+004f4570	100.0	11	1	default	Construct an empty reference-counted string before assigning the incoming name
+004f8120	100.0	21	2	default	Use a one-bit field at bit 19 and capture the current world after testing it
+005229b0	100.0	6	1	default	Five 16-byte buffer members destruct in reverse order
+00532e80	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, rechecked unchanged
+00534fe0	100.0	15	2	default	Scalar deleting destructor releases two COM interfaces before optional heap cleanup
+00538070	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, rechecked unchanged
