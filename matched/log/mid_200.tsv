@@ -1,0 +1,15 @@
+0052cc10	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched, checked
+00569560	100.0	15	4	default	Single shared float return after selecting curve or inverted value
+00570570	100.0	4	1	default	Explicitly clear group members before list and base destruction
+0058bba0	100.0	1	1	default	already matched, checked
+005a22a0	100.0	4	1	default	Destroy both platoon members before base teardown
+005b3c00	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched, checked
+005b5500	100.0	10	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Clear listener owner, erase vector entry and reset iterator
+005bbad0	100.0	13	2	default	Guarded registry lookup skips blank names
+005efc80	100.0	29	3	default	Common sector return and double arithmetic using single-precision pi
+005f2e70	100.0	12	3	default	Placement copy of position member and floating weight
+00656270	100.0	13	3	default	Compare empty flag before testing eight-byte ring key
+006580c0	100.0	1	1	default	already matched, checked
+0067e1f0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched, checked
+0067e330	100.0	38	11	default	Address index accessor followed by volatile flag update preserves store order
+0068aaa0	100.0	0	1	default	already matched, checked

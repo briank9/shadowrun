@@ -1,0 +1,15 @@
+0065dd90	100.0	9	1	default	Accumulate indexed deltas or use the total when offsets are inconsistent
+0065de90	100.0	0	1	default	already matched
+00662f60	100.0	17	3	default	Copy a 64-byte table entry or build a temporary from a lazy key
+00686310	100.0	17	1	default	Copy the identifier first through multiple inheritance and let the polymorphic moniker occupy offset zero
+006907f0	100.0	14	2	default	Construct a message with dual inheritance in its identifier and endpoint
+0069d7b0	100.0	7	1	default	Decrement a live count and clean up under the lock before deleting it
+006dc920	100.0	7	1	default	Visit all eight emitter parts after checking the base operation status
+006e9ad0	100.0	5	1	default	Release both collider parts before base destruction
+00734c50	100.0	17	2	/O2 /Gy /EHsc /arch:SSE2 /MD	Read the last vector element twice through an inline helper and check both current pointers
+00814900	100.0	1	1	default	already matched
+008167c0	100.0	20	4	default	Load the volatile state type before selecting the active timestamp source
+0082f010	100.0	54	13	default	Use a separate value member constructor and name destructor to place zero stores before the EH state change
+0083b850	100.0	1	1	default	already matched
+008b55d0	100.0	5	1	default	Release two mission members through slot seven before base destruction
+008b9240	99.1	42	15	/O2 /Gy /EHsc /arch:SSE2 /MD	Elapsed time check has a remaining indexed-address encoding difference

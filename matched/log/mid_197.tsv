@@ -1,0 +1,15 @@
+0043a0e0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+00454e90	100.0	14	1	default	Inline key pair copy with a 64-byte identity and two packed keys
+004af890	75.0	114	15	default	Checks and floating-point comparisons match, compiler moves the false exit
+004d5200	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+0051d6e0	100.0	12	1	default	Switch ordered by virtual call layout, real size 148 (TSV 112)
+00537270	100.0	5	1	default	FP state guard around device slot 66 followed by two global resets
+00552c70	100.0	6	1	default	Variable-sized copy to a type-sixteen pool entry
+005722e0	100.0	1	1	default	already matched
+005ab6a0	100.0	11	1	default	Three 44-byte item transfers followed by a virtual count transfer
+005d2310	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+005d23f0	100.0	19	3	default	Copy construction with cleanup of partially filled range, real size 121 (TSV 112)
+005d87a0	100.0	7	1	default	Release four global buffers in reverse order then clear two optional objects
+005e6e40	100.0	13	1	default	Initialize bounds from a function-local static maximum vector
+0060f5a0	100.0	41	12	default	Isolate temporary identifier storage for the stream call
+0063ffc0	100.0	13	2	default	Nonpolymorphic base stores type before the derived virtual table
