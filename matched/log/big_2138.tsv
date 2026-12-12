@@ -1,0 +1,3 @@
+008a21f0	100.0	16	1	/O2 /Gy /EHsc /arch:SSE2 /MD	real size 634 (TSV 610), VS2005 vector::_Insert_n for 32-byte element skipping offset 12
+00b8bf16	100.0	43	2	/O1 /Oy- /GS- /Gy	XUI visual press and selection animations with optional hover transitions and fallback state forwarding
+00bef4e0	94.3	116	60	/O2 /Gy	610 bytes, x87 multiply operand order and loop pointer registers differ

@@ -1,0 +1,3 @@
+00782cd0	100.0	44	2	default	Named identity transform and scalar position writes reproduce both aligned locals. Single return shares the error log cleanup
+007f8fa0	100.0	33	1	/O2 /Gy /EHsc /MD	Class operator new with std::bad_alloc and /MD reproduces both throw paths. Omitting /arch:SSE2 produces x87 float argument stores
+00b8af53	100.0	57	4	/O1 /Oy- /Gy	Nested switch source order 2, 3, 1 puts the shared event call after case 2. Cache the source handle before reading the other handle
