@@ -1,0 +1,23 @@
+// STATUS: MATCH
+extern void* g_heap;
+void __stdcall Free(void*, void*);
+struct Entry { ~Entry(); void operator delete(void* p) { Free(p, g_heap); } };
+struct Vec {
+    int count, reserved;
+    Entry** p;
+    int capacity;
+    void SetCount(int);
+};
+struct Container {
+    int pad[2];
+    Vec vec;
+    int other[2], current;
+    void Clear();
+};
+// FUNCTION: 00494490
+void Container::Clear() {
+    for (int i = 0; i < vec.count; ++i)
+        delete vec.p[i];
+    vec.SetCount(0);
+    current = -1;
+}
