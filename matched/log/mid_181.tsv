@@ -1,0 +1,15 @@
+004485a0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already MATCH in repo
+0044e690	100.0	0	1	default	already MATCH in repo
+00471220	100.0	13	1	default	MATCH
+00489080	29.4	58	15	default	compiler spills the slot pointer instead of this and uses ESI for CAS comparison
+0049bbb0	100.0	18	3	default	MATCH
+004a2df0	100.0	12	1	default	MATCH
+004cab90	100.0	20	2	default	MATCH
+004e14e0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already MATCH in repo
+004e6fa0	100.0	13	1	default	MATCH
+004f4c10	3.7	70	15	default	register allocation keeps this live instead of spilling, tick and total registers differ
+00512500	100.0	0	1	default	already MATCH in repo
+00550cf0	100.0	8	1	default	MATCH
+0056d550	100.0	8	1	default	MATCH
+00590fb0	100.0	22	7	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH
+00593b30	100.0	8	1	default	MATCH
