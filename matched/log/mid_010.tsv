@@ -1,0 +1,15 @@
+00401ec0	100.0	0	1	/MD	already matched
+0041c940	100.0	0	1	default	already matched
+0043a090	100.0	0	1	default	already matched
+0041e5d0	100.0	7	1	default	copy of Ref_ReleaseBuffer, offset 0x78 + 2nd heap global
+00448810	100.0	60	3	default	uninit_copy returns dest (Rec* return)
+00448a80	100.0	30	1	default	uninit_fill_n with user copy ctor placement new
+0044f860	83.6	240	9	default	only load position of [this+4] differs (edx vs eax)
+0048d330	100.0	90	1	default	Reserve(n) + placement-new Elem16() with ctor stores a,b,d,c
+00490350	100.0	60	1	default	cdecl Stream* ReadString(Stream*, Str*): Read(&len,4) vslot6 then Alloc+Read
+004b4cc0	100.0	30	1	default	store order b,c,a,d,e,f,g
+004e50a0	100.0	60	1	default	derived dtor throw() + out-of-line base dtor (tail jmp), free items loop
+00493a40	100.0	45	1	default	delete p with out-of-line dtor + class operator delete
+004a8630	100.0	60	2	/Od /Gy /EHsc /arch:SSE2	/Od; early return gives je+jmp layout
+00403100	100.0	30	1	default	four null-checked slot 7 vcalls, last is tail jmp
+00ee2ed0	60.6	300	11	default	only 'xor eax,eax; push eax' vs 'push 0' for ctor arg differs; tried int/bool/char/ptr/ref/flags

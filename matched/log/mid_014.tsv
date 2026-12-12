@@ -1,0 +1,15 @@
+00ba2c35	73.1	240	13	/O1 /Oy- /Gy	x87 float temps via inline F(v) pair Set; first pair temp slots -4/-8 swapped
+00ba31c1	100.0	60	2	/O1 /Oy- /Gy	int-returning thiscall, 3 member callees
+00ba4737	100.0	60	1	/O1 /Gy	stdcall, virtual stdcall call through *obj
+00bab8d1	100.0	90	3	/O1 /Gy	ctor with virtual dtor, memset extern cdecl, InitializeCriticalSection
+00bd98b0	92.5	200	9	/O2 /Gy	only global load before push edi differs
+00401ff0	100.0	5	0	default	already matched (verified)
+004029a0	100.0	120	3	/O2 /Gy /EHsc /arch:SSE2 /MD	class op new(size, const HeapRef&) with inline Get() accessor
+00409df0	47.1	200	9	default	msg ptr/type register swap (ecx/eax vs eax/edx) unsolved
+00419f80	100.0	5	0	default	already matched (verified)
+0041af00	100.0	5	0	default	already matched (verified)
+00429ac0	100.0	5	0	default	already matched (verified)
+0043ae00	100.0	5	0	default	already matched (verified)
+0044f6b0	100.0	200	8	default	non-poly Data base ctor; zeros as 4 pair members Z2 moved mov edx,4 after zero stores
+0045e3d0	100.0	5	0	default	already matched (verified)
+0046f510	100.0	5	0	default	already matched (verified)

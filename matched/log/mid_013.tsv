@@ -1,0 +1,15 @@
+00a81620	100.0	10	1		already matched (verified)
+00a824d0	100.0	10	1		already matched (verified)
+00a94f30	100.0	10	1		already matched (verified)
+00b7fcc6	100.0	10	1	/O1 /Gy	already matched (verified)
+00a82b80	100.0	60	1		copy of 00a7bd40 with (1,1), predictive=true
+00ad1090	100.0	120	1		plain loop with goto found
+00add230	100.0	150	4		body=b first; words = *src struct copy -> rep movsd
+00b785bf	100.0	60	1	/O1 /Gy	first try; float field via fld/fstp
+00b7df8b	100.0	45	1	/O1 /Gy	ATL RemoveAt with memmove
+00b98de1	100.0	200	4	/O1 /Oy- /Gy	int return; v unsigned dword local, no byte cast
+00b98e24	100.0	20	1	/O1 /Oy- /Gy	sister of b98de1
+00b8aa24	100.0	60	1	/O1 /Oy- /Gy	first try
+00b8be3d	100.0	45	1	/O1 /Oy- /Gy	first try
+00b86f54	100.0	400	10	/O1 /Gy	Lock guard + early return on null (not else-form); virtual AddRef; g_table is a pointer
+00aa18f0	24.0	300	3		LTCG-only register ABI (tracker eax/ebx, array edi); sister of 00aa1960, not matched

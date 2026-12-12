@@ -1,0 +1,15 @@
+0081a320	100.0	0	1		already matched
+0081bf60	100.0	0	1		already matched
+0083f670	100.0	0	1		already matched
+008baab0	100.0	0	1		already matched
+00a7bd40	100.0	0	1		already matched
+007f55c0	100.0	48	5		literal 1.0f (not a global) member init; Hd member with zero ctor then copy of global
+007ab510	100.0	8	1		explicit V4 operator= (x87 fld/fstp copy)
+008327e0	100.0	60	1		tail call to thiscall member of b with (0,o)
+00871d90	100.0	30	1		factory template 0054f090 with inline derived ctor (throw(), class op new(sz,tag))
+00a4c270	100.0	30	1		thiscall member returning this, ret 0x28 skipping arg4
+008d11b0	100.0	27	4		zero fields as members with zeroing ctors (Z, Hd, Z3) keep xor after vptr store
+008a0330	100.0	40	1		explicit memberwise operator= (floats fld/fstp, +0xc skipped) in fill loop
+008a6560	79.1	42	8		register allocation off (esi/edi/ebx rotated); tried while/do-while/_Destroy_range/inline release
+00957fb0	100.0	19	2		x==0 || !Is || m84.Get() -> true
+0082ef80	92.1	52	10		real size 140 (TSV 67); switch jump table; edx/eax choice for switch value after vcall, mov ecx,eax placement unsolved
