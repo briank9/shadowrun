@@ -1,0 +1,15 @@
+00812cb0	100.0	11	1	default	Use the binary lookup for base dispatch then transfer three fields at version 3.0
+00828aa0	100.0	10	1	default	Use the binary lookup for base dispatch then apply independent gates for versions 2 and 3
+008335f0	100.0	11	1	default	Use the binary lookup for base dispatch then dispatch using the mapped base key
+00833a20	100.0	11	1	default	Use the binary lookup for base dispatch then dispatch using the mapped base key
+008371e0	100.0	8	1	default	Use the binary lookup for base dispatch then apply independent gates for versions 1 and 2
+0083e190	100.0	8	1	default	Use the binary lookup for base dispatch then apply independent gates for versions 1 and 2
+00844010	100.0	9	1	default	Advance the aligned cache iterator before checking both eligibility conditions
+00891e00	100.0	39	2	default	Store the item id in separate branches before clearing pending state
+0089fdc0	100.0	8	1	default	Swap the 32-byte heap records from 008a1180 with an aligned copyable subobject
+008c07d0	100.0	13	1	default	Chain three virtual reads using the returned stream then resolve the final field
+008fb700	100.0	17	1	default	Snapshot the manager before lookup and pass a pending flag through the two-stage update
+0093c030	100.0	16	1	default	Clear the embedded state, copy from a valid source when allowed, then set the refresh flag
+0098b1b0	22.3	45	4	/O2 /Gy /GS- /Oy-	CPUID intrinsic spills registers, SSE probe uses MXCSR instead of xorps, real size 181 (TSV 119)
+00a4deb0	100.0	35	4	/O2 /Gy	Inline early return for ASCII capitals
+00a97b80	100.0	21	1	/O2 /Gy	Preserve the local static initialization guard and scope the registration context
