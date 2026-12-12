@@ -1,4 +1,4 @@
-// STATUS: 68.2% handle-resolve hand attempt, see hr log
+// STATUS: MATCH
 struct Obj;
 struct X {
   virtual void v0();
@@ -147,7 +147,8 @@ struct TreeOfLife {
 // FUNCTION: 0086e690
 void TreeOfLife::vf38(X* x)
 {
-  Obj* o = Resolve(&g_HandleTable[x->h & 0xffff], x->h);
+  const unsigned* handle = (const unsigned*)((unsigned)x + 0x1c);
+  Obj* o = Resolve(&g_HandleTable[*handle & 0xffff], *handle);
   if (!x) return;
   if (!x->Check(o)) return;
   x->V(0);

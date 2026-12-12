@@ -1,4 +1,4 @@
-// STATUS: 79.8% handle-resolve hand attempt, see hr log
+// STATUS: MATCH
 struct Obj;
 struct S { Obj* Ext(); };
 struct X { char pad_0[0x11c]; S s; };
@@ -30,6 +30,6 @@ Obj* Self::Obj_EnsureRegistered()
   Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
   if (o) return o;
   X* x = f450.Find();
-  if (x) return x->s.Ext();
-  return 0;
+  if (!x) return 0;
+  return x->s.Ext();
 }
