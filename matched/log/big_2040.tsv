@@ -1,0 +1,3 @@
+00934a70	100.0	57	3	default	Testing the absolute duration against the external epsilon with a negated <= condition reproduces the SSE register order
+004420f0	100.0	178	15	default	Use the existing static XUI query helpers and a by-value ScreenId local, then add the page direction before the current index
+006b3800	100.0	37	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Reuse adjacent pool list allocator and lock, advance slot and state pointers together, actual length 540 vs TSV 538
