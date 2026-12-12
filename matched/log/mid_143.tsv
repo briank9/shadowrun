@@ -1,0 +1,15 @@
+0075b1a0	100.0	9	1	default	Eight-byte-aligned cache iterator counts entries after advancing the cursor
+007612c0	100.0	7	1	default	Virtual destructor releases the State member at 0x3e4 then the srGameType base
+00774860	100.0	0	1	default	Already matched, rechecked unchanged
+00778540	100.0	29	5	default	Capture both volatile range pointers before checking each integer key
+0077ce10	100.0	8	1	default	Three independent mapping resets with a 16-byte slot stride
+0077cec0	100.0	6	1	default	Check the second word of each 16-byte slot before releasing the mapping
+0077e230	100.0	0	1	default	Already matched, rechecked unchanged
+0077e2a0	100.0	1	1	default	Already matched, rechecked unchanged
+007a3f60	100.0	31	4	default	Ordered reads of row data and node value
+007ade20	100.0	1	1	default	Already matched, rechecked unchanged
+007ae1a0	100.0	0	1	default	Already matched, rechecked unchanged
+007be8c0	100.0	7	1	default	Initialize three 24-byte members once from a saved unsigned short ID after the base call
+007d4a60	100.0	62	9	default	Preserve the incoming key and convert the selected float via the volatile by-value union
+007f5230	100.0	6	1	default	Three zero-initialized pairs assigned in order from the shared default
+00802700	100.0	0	1	default	Already matched, rechecked unchanged

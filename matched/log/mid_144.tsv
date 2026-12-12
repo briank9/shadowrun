@@ -1,0 +1,15 @@
+00804b90	100.0	4	1	default	Destroy subsystem at +0xac then run State base destructor
+00806310	100.0	0	1	default	already matched
+00806d90	100.0	1	1	default	already matched
+0081fa90	100.0	1	1	default	already matched
+00843440	100.0	73	1	default	Destroy node at +0x190 then run Encounter base destructor
+008691a0	100.0	0	1	default	already matched
+008aea30	100.0	6	1	default	Switch between three point pairs with hidden return buffer
+008db4a0	100.0	5	1	default	Store two float triples with their respective scalars
+008f2330	100.0	1	1	default	already matched
+00947750	100.0	7	1	default	Set change fields and choose inventory category at item 8
+009853d0	100.0	5	1	default	Destroy critical section at +0xbc then run base destructor
+00a49790	100.0	13	3	default	Use the hkLocalArray constructor from 00625e90 with byte elements
+00af4f30	100.0	14	1	default	Aligned agent table with list callbacks registered for shape pair (-1,10)
+00af62a0	100.0	3	1	default	Aligned agent table with tree callbacks registered for shape pair (-1,11)
+00b70510	100.0	6	1	/O2 /Gy	Grow on masked capacity and copy eight float fields with x87

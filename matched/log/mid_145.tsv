@@ -1,0 +1,15 @@
+00b763c4	100.0	9	1	/O1 /Gy	Walk 27-bucket hash chain with intrinsic wcscmp
+00b8cb7f	100.0	41	9	/O1 /Oy- /Gy	Timeline interpolation with signed range check
+00b949c5	100.0	7	1	/O1 /Gy	Check cursor, flags and offset before optional scroll
+00ba3379	100.0	8	1	/O1 /Gy	Double capacity by allocation or reallocation
+00ba9b12	100.0	11	1	/O1 /Gy	Release global state and conditionally flush secondary cache
+00bb2792	100.0	38	6	/O1 /Gy	Static selection helper passes table in esi and ushort key on stack
+00bb70b5	100.0	12	1	/O1 /Gy	Static raster release and linked list helpers
+0042ea00	100.0	7	1	default	Select fixed-stride buffer by request kind
+0042ee50	100.0	5	1	default	Already matched, verified unchanged
+004451e0	100.0	1	1	default	Already matched, verified unchanged
+00457070	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, verified unchanged
+004632c0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, verified unchanged
+0047c870	100.0	21	1	default	Load base resource with index then create and bind channel data
+004d5700	100.0	4	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, verified unchanged
+004e9ff0	100.0	1	1	default	Already matched, verified unchanged
