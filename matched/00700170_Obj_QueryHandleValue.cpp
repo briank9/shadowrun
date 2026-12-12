@@ -1,5 +1,5 @@
-// STATUS: 86.1% handle-resolve hand attempt, see hr log
-struct El { int Get(); };
+// STATUS: MATCH
+struct El { unsigned value; int Get(); };
 struct Obj {
   char pad_0[0x10];
   int n;
