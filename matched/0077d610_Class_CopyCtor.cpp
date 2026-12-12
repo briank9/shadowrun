@@ -1,0 +1,27 @@
+// STATUS: MATCH
+struct Transform {
+    char data[0x90];
+    Transform();
+};
+
+struct Class {
+    bool flag0, flag1, flag2;
+    unsigned int id;
+    double time;
+    char pad[0x10];
+    Transform transform;
+    double lastTime;
+
+    Class(const Class* source);
+};
+
+// FUNCTION: 0077d610
+Class::Class(const Class* source) : id(0) {
+    time = 0.0;
+    lastTime = 0.0;
+    flag0 = flag1 = flag2 = false;
+    if (source)
+        id = source->id;
+    else
+        id = 0;
+}
