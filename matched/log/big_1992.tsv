@@ -1,0 +1,4 @@
+006f9e40	100.0	260	14	default	ErrorLog+IoResource table load, retry reopen; v is void* (GS shadow copy -> ebp); retry written inline at outer scope (helper fn gave wrong slot order + reg rotation)
+006a91a0	100.0	90	1	default	copy of 006a8f70 + 7-arg base ctor, int* kind param, second static zero Vec3
+00459500	100.0	116	4	/MD	real VS2005 map<u64,int>::find + game Vec<u64> (out-of-line operator= / Array copy ctor), by-value Vec return; loop bound via inline Count() accessor loads count into eax for the first test
+005462c0	100.0	60	1	default	retry 84.6->100: sister guard {Registry* r; Iter it;}, named head local in guard ctor, loop vs r->map.end()

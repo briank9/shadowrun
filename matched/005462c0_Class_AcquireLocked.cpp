@@ -1,4 +1,4 @@
-// STATUS: 84.6% body identical; HandleEntry temp slot sits below the guard (orig above it), zero in ebx not ebp so n+1 folds to mov ebx,1 (orig lea ebx,[ebp+1]), cs in esi not ebx
+// STATUS: MATCH
 // Under the registry lock, walk its std::set-style tree, resolve each handle and append every live object whose
 // tree node is under g_root and whose +0x44 field is set to the caller's Array<Obj*>; returns the count.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
@@ -103,12 +103,10 @@ struct Registry {
 extern Registry* g_registry;
 
 struct Guard {
-    Map* m;
-    Lock* cs;
     Registry* r;
     Iter it;
-    Guard(Registry* x) : cs(&x->lock), r(x) { EnterCriticalSection(cs->cs); InterlockedIncrement(&cs->count); it.p = x->map.head->left; m = &x->map; }
-    ~Guard() throw() { Lock* l = *(Lock* volatile*)&cs; InterlockedDecrement(&l->count); LeaveCriticalSection(l->cs); }
+    Guard(Registry* x) : r(x) { Lock* l = &x->lock; EnterCriticalSection(l->cs); InterlockedIncrement(&l->count); Node* h = x->map.head; it.p = h->left; }
+    ~Guard() { Lock* l = &r->lock; InterlockedDecrement(&l->count); LeaveCriticalSection(l->cs); }
 };
 
 // FUNCTION: 005462c0
@@ -116,7 +114,7 @@ int Class_AcquireLocked(Array<Obj*>* out)
 {
     int n = 0;
     Guard g(g_registry);
-    for (; g.it != g.m->end(); g.it.Inc()) {
+    for (; g.it != g.r->map.end(); g.it.Inc()) {
         Obj* o = Resolve(g.it.p->h);
         if (o && o->node->IsAncestorOf(g_root) && o->f44 != 0) {
             out->Grow(n);
