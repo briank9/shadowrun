@@ -1,0 +1,29 @@
+// STATUS: 89.2% Type 5 registration has the same esi and edi swap as 00551260
+struct Table;
+struct Entry {
+  unsigned short index;
+  void IndexToPtr16(Table* table, void** out);
+};
+struct Table {
+  Entry* ReserveAppend(unsigned short& index, int key, int type, int flags);
+};
+
+struct Slots {
+  char pad[0x8];
+  unsigned short first;
+  unsigned short count;
+  Entry* Table_RegisterEntryB(Table* table, int key, void** out, int flags);
+};
+
+// FUNCTION: 005512c0
+Entry* Slots::Table_RegisterEntryB(Table* table, int key, void** out, int flags) {
+  unsigned short index;
+  Entry* entry = table->ReserveAppend(index, key, 5, flags);
+  if (entry) {
+    if (!count) first = index;
+    ++count;
+    entry->IndexToPtr16(table, out);
+    return entry;
+  }
+  return 0;
+}

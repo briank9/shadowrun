@@ -1,0 +1,25 @@
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS-
+extern const char format[];
+extern void formatMessage(char*, unsigned, const char*, ...);
+extern unsigned length(const char*);
+struct Sink {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void write(const char*, unsigned);
+};
+struct Log {
+    int pad[2];
+    Sink* sink;
+    Log* append(float);
+};
+
+// FUNCTION: 00a4a5c0
+Log* Log::append(float value) {
+    char buffer[0x2728];
+    formatMessage(buffer, sizeof(buffer), format, value);
+    Sink* output = sink;
+    output->write(buffer, length(buffer));
+    return this;
+}
