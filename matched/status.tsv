@@ -4595,6 +4595,7 @@ matched/00510c10_Class_SetPairAt0xF8.cpp	8a41ce1ae753	00510c10	Class_SetPairAt0x
 matched/00510c40_Vec8_AssignFromBuffer.cpp	6daf80f50aaa	00510c40	Vec8_AssignFromBuffer	100.0	223
 matched/00510d70_Buffer_FillAndFinalize512.cpp	ad206a727361	00510d70	Buffer_FillAndFinalize512	100.0	171
 matched/00510e20_Node_ResetAndRelease.cpp	6f50d5682866	00510e20	Node_ResetAndRelease	100.0	235
+matched/00510f10_Adept_DecalSet_vf13.cpp	bb09a4bff618	00510f10	Adept::DecalSet::vf13	100.0	502
 matched/00511110_Adept_DecalSet_ctor_dtor.cpp	64e28c78c8c3	00511110	Adept::DecalSet::ctor_dtor	100.0	164
 matched/005111c0_Adept_DecalSet_vf0E.cpp	b0e99d94ab93	005111c0	Adept::DecalSet::vf0E	100.0	7
 matched/005111d0_Adept_DecalSet_vf16.cpp	d22505954efe	005111d0	Adept::DecalSet::vf16	100.0	3
@@ -7160,6 +7161,7 @@ matched/005c2340_Vec_ResetAndFree.cpp	5f092ebbcacd	005c2340	Vec_ResetAndFree	100
 matched/005c2400_Adept_ReceiverDataMessageOf_gaia_MoverAI_HitData_Clone.cpp	968ea65599cc	005c2400	Adept::ReceiverDataMessageOf<gaia::MoverAI::HitData>::Clone	100.0	134
 matched/005c27b0_Thunk_Array_CopyDwords.cpp	fc11eaeaf87e	005c27b0	Thunk_Array_CopyDwords	100.0	41
 matched/005c27e0_Heap_SiftDownWithCompare.cpp	23dabd071efb	005c27e0	Heap_SiftDownWithCompare	100.0	113
+matched/005c28b0_std_bad_alloc_ctor_dtor.cpp	0ed1650601e9	005c28b0	std::bad_alloc::ctor_dtor	100.0	502
 matched/005c2ab0_Class_ProcessDispatch.cpp	434a903c8447	005c2ab0	Class_ProcessDispatch	100.0	266
 matched/005c2bc0_Threats_PruneInactive.cpp	6ed8a3ffa749	005c2bc0	Threats_PruneInactive	100.0	274
 matched/005c2ce0_w_memmove_s.cpp	412b024cd8ad	005c2ce0	w_memmove_s	100.0	56
@@ -19110,6 +19112,7 @@ matched/00b41d60_AK_SoundEngine_RenderAudio_dup.cpp	66780fb60ee6	00b41d60	AK::So
 matched/00b41d70_FUN_00b41d70.cpp	eca27080e1fc	00b41d70	FUN_00b41d70	57.3	235
 matched/00b41e60_Mat4_TransformVec4Block.cpp	bf669a22491f	00b41e60	Mat4_TransformVec4Block	68.3	305
 matched/00b42020_Thunk_ProcessAndCopy.cpp	b95ceab7ffb4	00b42020	Thunk_ProcessAndCopy	100.0	48
+matched/00b420c0_Anim_SlerpTransformPose.cpp	907f98b6856a	00b420c0	Anim_SlerpTransformPose	100.0	501
 matched/00b42520_Math_QuaternionToMatrix.cpp	3b34041ba134	00b42520	Math_QuaternionToMatrix	100.0	273
 matched/00b42640_Quat_FromAxisAngleToMatrix.cpp	55e54b20cc45	00b42640	Quat_FromAxisAngleToMatrix	37.3	51
 matched/00b42880_Thunk_ResetThenFlush_00b42880.cpp	11a8b8e84deb	00b42880	Thunk_ResetThenFlush_00b42880	100.0	39
