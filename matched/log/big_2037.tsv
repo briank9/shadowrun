@@ -1,0 +1,3 @@
+00ab6400	98.5	128	60	/O2 /Gy	x87 operand order differs on the normalized z component and one cross product term (both 534 bytes)
+00ba8ee1	100.0	135	46	/O1 /Oy- /Gy	Caching the renderer pointer before the region avoids spilling the glyph identifier at the comparison
+00bcb880	100.0	30	2	default	Store HSV value before computing delta to schedule the SSE conversion after the output store
