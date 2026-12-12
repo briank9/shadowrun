@@ -1,0 +1,3 @@
+00806bd0	93.9	66	9	default	sched of o->time movsd vs vptr loads before vcall 0x154; ebp=g_gen via local, early returns as two ifs
+008a4980	64.9	132	12	default	code shape identical (check.py stops at jump table); only register naming after the loop (w/q/o/ref rotated); import is isdigit(int)
+008c4540	100.0	57	1	default	ctor: base 0x4b0bb0, Array<char> member (out-of-line dtor 0x4dbfb0, EH state 1), SetSize(27)+zero loop in body
