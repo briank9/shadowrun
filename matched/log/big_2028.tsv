@@ -1,0 +1,3 @@
+00bed4d0	52.7	187	60	/O2 /Gy	x87 loop matches through the flags test, then VS2005 groups bone and axis offsets before the base and changes end registers, 537 vs 536 bytes
+004fd580	100.0	28	3	default	MATCH
+00511c00	100.0	42	5	default	MATCH including 539-byte compared symbol after boundary extension
