@@ -9859,6 +9859,7 @@ matched/006a23e0_Wrap_TreeAdvanceIterB.cpp	9719d3ffe75d	006a23e0	Wrap_TreeAdvanc
 matched/006a23f0_Wrap_RbTreeStepNextB.cpp	026858acb10d	006a23f0	Wrap_RbTreeStepNextB	100.0	12
 matched/006a2400_Wrap_TreeIterNextB.cpp	3bc0358a2b1c	006a2400	Wrap_TreeIterNextB	100.0	12
 matched/006a3170_std_length_error_ctor_dtor.cpp	68ab9aaf4d31	006a3170	std::length_error::ctor_dtor	100.0	490
+matched/006a3360_std_length_error_ctor_dtor.cpp	23edf1554c39	006a3360	std::length_error::ctor_dtor	100.0	504
 matched/006a3560_std_length_error_ctor_dtor.cpp	5b38109fcd4a	006a3560	std::length_error::ctor_dtor	100.0	490
 matched/006a3750_Tree_FindInsertByPair.cpp	be5fa97e545a	006a3750	Tree_FindInsertByPair	100.0	239
 matched/006a3840_Tree_InsertOrFindPair.cpp	0a34b413dbe8	006a3840	Tree_InsertOrFindPair	100.0	244
@@ -10285,6 +10286,7 @@ matched/006cb690_PixelStorm_HexTubeRenderer_vf01.cpp	56147810e358	006cb690	Pixel
 matched/006cb950_Shutdown_ReleaseGlobalsPair.cpp	c976387a0b31	006cb950	Shutdown_ReleaseGlobalsPair	100.0	84
 matched/006cdc10_PixelStorm_PentaTubeRenderer_vf00.cpp	fbceb0b5bad1	006cdc10	PixelStorm::PentaTubeRenderer::vf00	100.0	39
 matched/006cdc40_PixelStorm_PentaTubeRenderer_vf01.cpp	0d4c8444c22a	006cdc40	PixelStorm::PentaTubeRenderer::vf01	100.0	68
+matched/006cdca0_std_bad_alloc_ctor_dtor.cpp	edac6ff4b50e	006cdca0	std::bad_alloc::ctor_dtor	100.0	504
 matched/006cdea0_Global_ReleaseAndClearI.cpp	6b28c539ff55	006cdea0	Global_ReleaseAndClearI	100.0	84
 matched/006cfc10_PixelStorm_SquareTubeRenderer_vf00.cpp	6abc2405ae79	006cfc10	PixelStorm::SquareTubeRenderer::vf00	100.0	39
 matched/006cfc40_PixelStorm_SquareTubeRenderer_vf01.cpp	4c3a5e4dce32	006cfc40	PixelStorm::SquareTubeRenderer::vf01	100.0	68
@@ -18964,6 +18966,7 @@ matched/00b01b20_Math_ComputeAbsDeltaRow4.cpp	c7bcc89bf6a8	00b01b20	Math_Compute
 matched/00b01d70_Test_PointInBoundsFlag.cpp	5071d70c39cc	00b01d70	Test_PointInBoundsFlag	100.0	190
 matched/00b01e30_Bounds_CheckInside.cpp	8f731e5b33f4	00b01e30	Bounds_CheckInside	100.0	198
 matched/00b04a40_Constraint_UpdateLimits.cpp	476c915daeab	00b04a40	Constraint_UpdateLimits	96.7	489
+matched/00b04c30_Contact_ComputeSeparationFrame.cpp	378c78c317e1	00b04c30	Contact_ComputeSeparationFrame	100.0	504
 matched/00b04e30_Plane_ComputeFromLocal.cpp	fb62ca72c6db	00b04e30	Plane_ComputeFromLocal	98.9	378
 matched/00b055a0_Anim_DecodePackedQuat.cpp	5e745dfed1e4	00b055a0	Anim_DecodePackedQuat	100.0	344
 matched/00b05700_Havok_UpdateContactCache.cpp	bfd020bfdf12	00b05700	Havok_UpdateContactCache	92.0	473
