@@ -1,0 +1,2 @@
+00958080	100.0	52	15	default	MATCH; handle Resolve mid order; `b494 = !b446; b446 = true;` (cl reorders the stores) gives cmp mem/mov/sete dl
+00982850	100.0	14	2	default	MATCH; 9-iteration loop of inline Reset() on 0x24-byte entries of a 0x144-byte slot, fully unrolled by cl
