@@ -1,0 +1,3 @@
+00439800	100.0	41	2	default	A named local copy of the created handle keeps it in esi for all properties and child insertion
+0048d430	100.0	47	6	default	Inline string getter lets the compiler reuse the file argument slot for the message buffer
+00519600	100.0	61	5	default	Named Id lookup and branched handle assignment match all 550 bytes including the epilogue beyond the 543-byte listing
