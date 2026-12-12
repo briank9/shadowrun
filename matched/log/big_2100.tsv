@@ -1,0 +1,3 @@
+00874de0	100.0	164	42	default	ResolveMid align(8), compare config key via pointer but create via config, real size 608 (TSV 584)
+008c5a90	100.0	19	1	default	ResolveMid and if/else ladder reassigning id before one base call
+008fbd40	45.0	225	60	default	Bot factory 585/584, compiler elides the 8-byte ID stack copy and materializes the log level test before the branch

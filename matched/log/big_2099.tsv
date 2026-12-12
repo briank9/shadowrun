@@ -1,0 +1,3 @@
+006ef820	100.0	112	28	default	586 bytes actual (583 listed), local Users result and raw global storage preserve register choice and virtual dispatch
+00840fa0	100.0	61	11	default	583 bytes, volatile flag and handle index order the initial stores, slot 0x24c
+0084adc0	100.0	132	27	/O2 /Gy /EHsc /arch:SSE2 /MD	583 bytes, inline FindEntry and owner field pointer preserve both null tests

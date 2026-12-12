@@ -1,0 +1,3 @@
+00520440	100.0	18	1	default	Versioned reads share a discarded scalar and a zeroed two-float point. Resizing the point array inlines the reverse copy loop
+00656a30	100.0	47	6	default	Separate reset exits let MSVC share the first cleanup block. A local peer pointer for the append keeps the created peer in edi
+0072c710	100.0	34	1	default	Inline message registration with handler, name and mask arrays reuses eax for all 23 masks and tail calls the table reset
