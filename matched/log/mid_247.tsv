@@ -1,0 +1,15 @@
+007727f0	100.0	60	4	default	Read owner once before shared slot lookup
+007a08d0	100.0	156	9	default	Read ID between snapshot stores and order the clear before publishing the inactive state
+007d94d0	100.0	157	3	default	Recycle key-copy and input slots for the returned iterators
+007de4b0	100.0	25	1	default	Use the base serializer then three reads gated by version eight
+0085cc80	100.0	37	1	default	Select rate pair on two-word ID match and clamp elapsed interval before scaling
+008bfaf0	100.0	50	2	default	Use a virtual stream write and pass a copy of count
+008c0a50	100.0	62	1	default	Use virtual stream writes and a count copy like 008bfaf0 with five entries
+00a968a0	100.0	27	1	/O2 /Gy	Use aligned reflection accessors for per-element byte to unsigned short conversion
+00ac73d0	100.0	28	1	/O2 /Gy /EHsc	Use the paired Havok monitor timestamps around mode selection
+00adf020	100.0	27	1	/O2 /Gy	Scan both sides of the pair and compare each 48-byte record using its XOR key
+00b4d3a0	100.0	20	1	/O2 /Gy	Construct both member accessors and reuse the same byte scratch for validity tests
+00b874c7	100.0	19	1	/O1 /Oy- /Gy	Resolve the URL, parse its three parts then release the temporary on either parse outcome
+00bb333b	100.0	0	1	/O1 /Gy /Gz	Already matched, rechecked unchanged
+00bcf100	100.0	33	1	default	Derived destructor unregisters this before the base destructor releases its refcounted name
+00bd9c30	100.0	33	1	/O2 /Gy	Align queue data local, enqueue by mode and reset the lock state before leaving

@@ -1,0 +1,15 @@
+004ec760	100.0	0	1	default	already matched
+0052f1d0	100.0	5	1	default	Array delete with four-byte elements and game heap deallocation
+00552ce0	100.0	12	2	default	Use the successful allocation path first with an explicit null fallback
+00571e60	100.0	5	1	default	Array delete with twelve-byte elements followed by base destruction
+00572400	100.0	4	1	default	Destroy four-byte elements through array delete before the base destructor
+005bfa90	100.0	20	3	default	Return the invalid point by reference then reset scalar fields in order
+005fbfd0	100.0	23	3	/O2 /Gy /EHsc /arch:SSE2 /MD	Use std::vector<Position>::clear and resize with nontrivial Position operations
+00608c40	100.0	12	1	default	Wrap negative angles and return the stored bin, real size 134 (TSV 128)
+00632520	88.3	62	15	default	All conditions and sizes match but compiler reverses placement of the two return blocks
+00655960	100.0	31	6	default	Use a local pending predicate and packed unsigned 64-bit timestamp
+00680bd0	100.0	10	1	default	Recursive enumeration with unsigned candidate indices and signed comparison of scores
+006ae700	100.0	7	1	default	Virtual service deletion followed by protected array and owner cleanup
+006c1150	100.0	5	1	default	Array of four-byte elements released through the game allocator before the base destructor
+0073e730	100.0	7	1	default	Use the VS2005 deque with unchecked iterators and release the lock before callback dispatch
+00744c60	85.2	64	15	default	Named return and inline Free helper match the layout but ESI and EDI are swapped
