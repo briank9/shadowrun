@@ -6708,6 +6708,7 @@ matched/005a9570_gaia_Action_Migrate_vf01.cpp	760e3c05c261	005a9570	gaia::Action
 matched/005a95c0_gaia_Action_Migrate_vf02.cpp	0460beee318d	005a95c0	gaia::Action_Migrate::vf02	100.0	45
 matched/005a95f0_std_bad_alloc_ctor_dtor.cpp	3c64bfa13ab8	005a95f0	std::bad_alloc::ctor_dtor	100.0	244
 matched/005a96f0_Obj_ProcessWithPathSep.cpp	6b8fa6f15073	005a96f0	Obj_ProcessWithPathSep	100.0	443
+matched/005a98b0_Scene_ProcessModeCommand.cpp	0af752458b2d	005a98b0	Scene_ProcessModeCommand	100.0	451
 matched/005a9a80_State_TransitionChildren.cpp	4455bd084131	005a9a80	State_TransitionChildren	100.0	163
 matched/005a9bb0_gaia_Action_Migrate_vf33.cpp	b26dc905df72	005a9bb0	gaia::Action_Migrate::vf33	100.0	324
 matched/005a9d80_Shutdown_ReleaseGlobal279cfc.cpp	811921cf7851	005a9d80	Shutdown_ReleaseGlobal279cfc	100.0	29
@@ -9340,6 +9341,7 @@ matched/0067d310_PCNetwork_AdvertisedGameMessage_vf04.cpp	b02dfa1dd4d1	0067d310	
 matched/0067d340_Buf_CopyAppend.cpp	6029dc8ce8b3	0067d340	Buf_CopyAppend	100.0	138
 matched/0067daa0_PCNetwork_PCNetworkManager_ctor_dtor.cpp	2e919c9cee63	0067daa0	PCNetwork::PCNetworkManager::ctor_dtor	100.0	148
 matched/0067db40_PCNetwork_PCNetworkManager_vf01.cpp	4a9a637eb4b1	0067db40	PCNetwork::PCNetworkManager::vf01	100.0	3
+matched/0067db50_PCNetwork_WrapperMessage_ctor_dtor.cpp	48eb32803372	0067db50	PCNetwork::WrapperMessage::ctor_dtor	74.4	445
 matched/0067dd10_PCNetwork_WrapperMessage_ctor_dtor.cpp	06a40ec05f7c	0067dd10	PCNetwork::WrapperMessage::ctor_dtor	87.4	349
 matched/0067de70_Netlib_TransactionClass_GameUserTransaction_vf00.cpp	d0fc337dbab7	0067de70	Netlib::TransactionClass<PCNetwork::GameUserTransaction>::vf00	100.0	83
 matched/0067ded0_List_ResetSentinel.cpp	7145b6d67130	0067ded0	List_ResetSentinel	100.0	43
@@ -20079,6 +20081,7 @@ matched/00b8aaa2_Xui_ValidateAndLink.cpp	e5d28792f9a0	00b8aaa2	Xui_ValidateAndLi
 matched/00b8aacd_Xui_UpdateScrollLayout.cpp	906ec80c0c0e	00b8aacd	Xui_UpdateScrollLayout	100.0	41
 matched/00b8ab5b_Xui_HandleControlEvent.cpp	ba18efb1d4f2	00b8ab5b	Xui_HandleControlEvent	100.0	192
 matched/00b8ac1b_Xui_ButtonPressAnimation.cpp	323bc7e69865	00b8ac1b	Xui_ButtonPressAnimation	100.0	150
+matched/00b8ad29_Ctl_DispatchNormalCheck.cpp	a517c3d46c0f	00b8ad29	Ctl_DispatchNormalCheck	100.0	444
 matched/00b8b1b6_Ui_SetFloatPairIfChanged.cpp	e1939dc859f7	00b8b1b6	Ui_SetFloatPairIfChanged	100.0	159
 matched/00b8b255_Param_ApplyTypedValue.cpp	aac70f271ff6	00b8b255	Param_ApplyTypedValue	100.0	206
 matched/00b8b323_Xui_FindAncestorOfClass.cpp	5cf9929a4a3e	00b8b323	Xui_FindAncestorOfClass	100.0	66
