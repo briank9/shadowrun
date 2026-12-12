@@ -1,0 +1,15 @@
+006c04f0	100.0	6	1	default	Serialize count through virtual slot then visit 48-byte entries
+00700010	100.0	7	1	default	Bounds check then local and global fallbacks
+0076e730	100.0	7	1	default	Select override, extract type and skip excluded entries
+0076eda0	26.4	119	14	default	Truncated 82-byte listing of 2628-byte switch, frame and loop layouts differ
+007c2ba0	100.0	15	5	default	Set flag before double-precision additions
+007cc880	100.0	7	1	default	Guard source update by global type and apply ID
+0087cdd0	100.0	10	1	default	Switch with fractional progress in state five
+00880900	100.0	10	1	default	Resolve target, update cached value and invoke two virtual callbacks
+0088e250	100.0	12	2	default	Single false return shared by failed base and missing target
+008b3080	70.7	55	15	default	SSE position and x87 rotation matched in size, address registers differ
+008d8570	100.0	1	1	default	already matched, checked with existing C4291 warning
+00a625e0	100.0	15	1	default	Report owned subpart byte counts via collector
+00aae620	100.0	1	1	default	already matched, checked
+00abf180	100.0	4	1	default	TLS allocator receives masked capacity in bytes at eight bytes per element
+00b1f110	100.0	5	1	default	Binary narrowing then linear scan to sentinel

@@ -1,0 +1,15 @@
+005b8460	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+005b8c60	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+005b8d70	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+005cc590	100.0	12	1	default	Base serializer and five version-dependent range calls
+005d6870	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+005f7660	100.0	9	1	default	Two-case switch after resetting int and short pairs
+006355b0	100.0	14	2	default	One Update after early returns gives identical eax loads on both tail paths
+0063b170	100.0	13	1	default	Stream member calls interleaved with three flag resets
+006408e0	100.0	33	1	default	One unwind state for Transaction, novtable derived dtor and buffer at 0xd8
+00644c50	100.0	17	1	default	Connection message constructor with embedded port address and identifier
+00652c60	100.0	17	2	default	Named address conversion result before 32-byte buffer call
+0065e110	100.0	16	1	default	Unsigned byte count, signed remainder and unsigned capacity comparison
+0067c7d0	100.0	12	1	default	Right rotation with sentinel marker at 0x79
+00688a00	100.0	13	2	default	Cache end before walking user IDs to fix 64-bit comparison registers
+00692f80	100.0	0	1	default	already matched
