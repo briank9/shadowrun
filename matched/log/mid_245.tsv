@@ -1,0 +1,15 @@
+00b448b0	100.0	21	2	/O2 /Gy /EHsc	Visit non-null child objects and dispatch by type using a one-byte flag wrapper
+00b74019	100.0	7	1	/O1 /Oy- /Gy	Search a wide name table with intrinsic wcscmp and return the matching entry
+00b7bc80	100.0	9	1	/O1 /Gy	Validate the handle, adjust the parent count and remove the element under the lock
+00bc8440	100.0	37	10	default	Reuse the fraction local for the evaluated curve value before interpolation
+00402130	100.0	9	1	default	Assign from a temporary shared string and release its reference afterward
+00423d70	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+0043c940	100.0	11	2	/O2 /Gy /EHsc /arch:SSE2 /MD	Count row entries when active, update each item and return the count and status
+0046e420	100.0	6	1	default	Wrap a local stream around the source and preserve the result across destruction
+0047c0c0	100.0	15	1	default	Wait on the queue and TLS context events and stop before processing pending work
+004893b0	100.0	36	7	default	Release the request handle and append its slot to the free list under the lock
+004a70b0	100.0	9	1	default	Write legacy animation flags, index and data in stream order
+004aa070	100.0	9	1	default	Write two vectors and a count before saving each animation
+004e6f20	100.0	15	2	default	Cache count, access array handles by reference and model the unused argument
+004ec640	100.0	1	1	default	already matched
+004ec6d0	100.0	1	1	default	already matched

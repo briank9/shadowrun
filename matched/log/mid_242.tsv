@@ -1,0 +1,15 @@
+00438300	100.0	0	1	default	already matched
+00443560	100.0	9	1	default	Copy and swap records with nonthrowing assignment and reference-counted cleanup
+0045c5b0	100.0	1	1	default	already matched
+00467230	100.0	11	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Heap-tagged array allocation includes two wide characters for the initial reference count
+004811f0	100.0	21	3	/Od /Gy /EHsc /arch:SSE2	Unoptimized diagnostic switch and locally named float operands, real size 129 (TSV 127)
+0048a2b0	100.0	15	2	default	Typed resource fields avoid a stack-buffer cookie on the local object
+004b55d0	100.0	10	1	default	Use signed 64-bit loop index, shift operations and a zero mask for the exhausted case
+004e3480	100.0	12	1	default	Render conditionally and scope the critical section to the pending list drain
+004ea230	100.0	28	7	default	Pass computed key by const reference and construct second type on demand
+0051fda0	100.0	7	1	default	Nonthrowing buffer release followed by both member destructors and the base
+00535580	100.0	16	1	default	Use stdcall COM calls with separate device parameters and surface descriptor locals
+00535600	100.0	3	1	default	Check texture format support with default usage and resource type three
+0053b150	100.0	5	1	default	Two distinct four-byte member types constructed as pairs with exception cleanup
+00568ea0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+005cd4a0	100.0	8	1	default	Copy fields individually and guard the two optional wide-string assignments

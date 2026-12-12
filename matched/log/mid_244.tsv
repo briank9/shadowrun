@@ -1,0 +1,15 @@
+0078e160	100.0	12	2	default	MATCH
+007d4630	100.0	12	1	default	MATCH
+007d8920	100.0	16	2	default	MATCH
+007e6ba0	100.0	8	1	default	MATCH
+00803bb0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /fp:fast	already MATCH in repo
+00812c30	37.8	48	15	default	float constants use one XMM register and vtable store scheduled later
+00841b20	100.0	1	1	default	already MATCH in repo
+00866fc0	100.0	12	2	default	MATCH
+008872c0	100.0	11	1	default	MATCH
+00888b70	100.0	1	1	default	already MATCH in repo
+00897400	100.0	9	1	default	MATCH
+008d10a0	100.0	15	2	default	MATCH
+008faa50	100.0	8	1	default	MATCH
+00a4dbe0	100.0	11	1	default	MATCH
+00a977b0	100.0	18	1	/O2 /Gy /EHsc	MATCH
