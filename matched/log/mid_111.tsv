@@ -1,0 +1,15 @@
+00b512a0	18.8	49	15	default	Static helper takes archive on stack rather than in ebx
+00b70af0	100.0	12	1	default	Three-argument child dispatch under lock
+00b70b50	100.0	3	1	default	Locked virtual dispatch through slot 4
+00b70c90	100.0	3	1	default	Locked virtual dispatch through slot 7
+00b718c0	100.0	4	1	default	Locked virtual dispatch through slot 9
+00b719e0	100.0	3	1	default	Locked virtual dispatch through slot 11
+00b75378	100.0	16	2	/O1 /Gy	Empty text handled separately from allocation and copy
+00b753f7	100.0	11	2	/O1 /Gy	Use forward count for dec and jne linked slot loop
+00b7563a	48.3	44	15	/O1 /Gy	Compiler folds handle page load into add and restores esi before flag test
+00b77c23	100.0	6	1	/O1 /Gy	Replace last three wide characters of copied path
+00b99966	100.0	7	1	/O1 /Gy	Binary search with optional result index
+00ba4311	100.0	15	2	/O1 /Gy	Inline counter update and common draw arguments
+00ba740a	100.0	10	1	/O1 /Gy	x87 zero stores interleaved with scalar field resets
+00ba8615	100.0	7	1	/O1 /Gy	Recycle pooled object or construct 0x5c-byte allocation
+00bab791	100.0	8	1	/O1 /Gy	Search 17 hash buckets under critical section

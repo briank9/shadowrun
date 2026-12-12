@@ -1,0 +1,15 @@
+00bafbdb	100.0	10	2	/O1 /Gy	Getter on left of unsigned comparison preserves branch direction
+0040aa30	100.0	13	2	default	Cache payload after matching notification ID
+00428040	100.0	6	1	default	Copy five words locally and return only application failures
+00428bd0	100.0	8	1	default	Nontrivial identifier copy and race switch
+004311e0	100.0	19	3	default	Explicit clear on both control paths permits address hoist
+00438fb0	100.0	1	1	default	already matched, checked
+004511e0	100.0	74	5	default	Separate fallback test after setting handled permits early return
+0045dc40	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched, checked
+00467b60	100.0	8	1	default	Wide format call with three float promotions
+0046f4b0	100.0	7	1	default	Pair constructor retains the referenced buffer before copying length
+00475c10	100.0	9	1	default	Nested queue data destructor anchors local lock and pending list
+0048c0b0	82.2	36	15	default	Same size, EBX and EDI swapped for vector and loop index
+004a85d0	100.0	9	1	/Od /Gy	Unoptimized temporary key passed by const reference to base handler
+004b9570	100.0	11	2	/O2 /Gy /EHsc /arch:SSE2 /MD	36-byte table initialized after imported bad_alloc path
+0050b500	93.3	33	15	default	Last position component and mode stores scheduled in opposite order

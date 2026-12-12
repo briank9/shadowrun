@@ -1,0 +1,15 @@
+00528400	100.0	16	3	default	Zero paired fields then serialize legacy record
+00528970	100.0	1	1	default	already matched
+00558570	100.0	7	1	default	Preserve active state for guarded apply and observer notification
+00584e10	66.7	37	15	default	First index narrowed to unsigned byte, ID and slot registers differ
+00589db0	100.0	51	4	/O2 /Gy /EHsc /arch:SSE2 /MD	Real VS2005 vector after first buffer and virtual base
+005a50b0	100.0	1	1	default	already matched
+005f77a0	100.0	6	1	default	Update maximum and cache first tag under flag gate
+006086a0	100.0	15	3	default	Increment index before reading and preserve parsed field order
+0061e020	100.0	8	1	default	Compare packed physics filter before updating body and world
+0063ebf0	100.0	34	8	default	Ring-buffer slot resolved from index and base before testing expiration
+00656190	100.0	13	2	default	Initialize null result then break when inline key comparison succeeds
+00658b90	100.0	1	1	default	already matched
+006640a0	100.0	8	1	default	Initialize ID and table before scalar defaults and SSE float constants
+00674400	100.0	7	1	default	Query 4-byte registry data with initial type 3 and status-based fallback
+006749b0	100.0	6	1	default	Run startup and create signaled event only on first reference
