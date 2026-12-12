@@ -1,0 +1,21 @@
+// STATUS: MATCH
+struct Flag { char value; };
+struct List {
+    int slots[8];
+    unsigned char flag, count;
+    Flag Contains(const int* value);
+    int Add(int, int, const int* value);
+};
+// FUNCTION: 00a94d10
+int List::Add(int, int, const int* value) {
+    unsigned char old = count;
+    if (old > 8) return -1;
+    if (Contains(value).value) return -1;
+    const int index = old;
+    if (index < 8) {
+        slots[index] = *value;
+        ++count;
+        return index;
+    }
+    return -1;
+}
