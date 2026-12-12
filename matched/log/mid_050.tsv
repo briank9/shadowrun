@@ -1,0 +1,15 @@
+00acdef0	100.0	8	1	default	Detach item and remove empty pool with deleting destructor
+00ad1040	100.0	25	7	default	Load pool data before removed item
+00b7f0e5	100.0	10	1	/O1 /Gy	Reset each 0x44-byte item before vector delete
+00b7f748	100.0	1	1	/O1 /Gy	already matched
+00b878d9	100.0	7	1	/O1 /Gy	Cache map for lookup, reload after stdcall virtual Release
+00b8a378	100.0	36	1	/O1 /Oy- /Gy	XUI helper chain with byte data and query result
+00b8cec2	100.0	10	1	/O1 /Gy	Parse new name and clear nodes on allocation failure
+00b8fc38	100.0	12	2	/O1 /Gy	Success branch first for /O1 wide append
+00b978f0	100.0	9	1	/O1 /Oy- /Gy	Initialize variants in contiguous pool storage
+00b97979	100.0	5	1	/O1 /Oy- /Gy	Allocate and clear three-dword records
+00b979c4	100.0	7	1	/O1 /Oy- /Gy	Initialize 16-byte records in pool
+00b97a0f	100.0	4	1	/O1 /Oy- /Gy	Initialize 32-byte records in pool
+00b9a845	100.0	10	1	/O1 /Oy- /Gy	Construct Vec3 from float pointer before assigning output
+00b9dbae	100.0	17	1	/O1 /Gy	Switch on wide character and map carriage return to newline
+00bac941	100.0	1	1	/O1 /Gy /Gz	already matched
