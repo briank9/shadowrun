@@ -1,0 +1,15 @@
+004902f0	100.0	6	1	default	Reserve, copy and update both end pointer and maximum size
+0049b540	100.0	1	1	default	already matched
+004e9f30	100.0	32	7	default	Separate owner and sentinel checks control fall-through
+004e9f90	100.0	5	1	default	Inline iterator valid predicate before checking type two
+004ff620	100.0	6	1	default	Only check sector bit for matching object kind
+0051fce0	100.0	10	1	default	Throw bad_alloc on allocation failure and read eight signed bits
+00536f70	100.0	12	1	default	Stack FPStateSaver protects effect Release
+00536ff0	100.0	5	1	default	Reverse flags for free function with protected member call
+00544c20	100.0	7	1	default	Write flags before optional block and common legacy block
+00585fa0	100.0	20	4	default	Sequence volatile tag and shared storage updates
+00594cc0	100.0	6	1	default	Select into local record then call indexed 64-byte entry
+00595330	100.0	7	1	default	Loop by group with count selected using type aliases
+0059be20	100.0	15	1	default	Eight-byte aligned cache iterator released before draining entry
+005aabc0	100.0	10	2	default	Sequence vtable and state stores before releasing shared text
+005ab210	100.0	1	1	default	already matched

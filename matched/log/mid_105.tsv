@@ -1,0 +1,15 @@
+005b27b0	100.0	1	1	default	already matched
+005b6aa0	100.0	8	1	default	Reload each end pointer after every virtual update
+005bda30	100.0	6	1	default	Base call followed by five calls reloading global for each id
+005c76a0	100.0	0	1	default	already matched
+005f5e50	100.0	7	1	default	Float parameter stored before inline refcounted assignment
+00604860	100.0	11	2	default	Bounds local with int fields avoids a security cookie, return vector via float constructor
+00635f20	100.0	6	1	default	Container destructor destroys +0x20 member before list
+0063f980	100.0	29	3	default	DyconetLeaveResponseMessage constructor with IdPair base before polymorphic Moniker
+00640aa0	100.0	9	1	default	Mode 2 reads identifier and asks registry factory to create handler
+006447c0	100.0	7	1	default	DyconetLeaveResponseMessage with type from constructor argument
+006461d0	100.0	16	2	default	Separate IdPair member constructor at +0x58 and null-checked base conversion
+00658e60	100.0	52	13	default	Indexed insertion uses temporary storage for a value slot that is overwritten immediately
+0067af60	100.0	8	1	default	Traversal follows the in-order successor using node sentinel byte at +0x149
+0067cef0	100.0	7	1	default	Virtual base destructor inlined after party state member destruction
+0067eb10	100.0	10	1	default	Network state at +0x68 gates lookup and six-argument dispatch
