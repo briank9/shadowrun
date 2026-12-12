@@ -1,0 +1,3 @@
+006cdca0	100.0	4	1	/O2 /Gy /EHsc /arch:SSE2 /MD	ClassData PentaTubeRenderer + new V3Array(5); copy of 006cfca0
+006a3360	100.0	13	1	default	_Tree::_Insert copy of 005a05c0, 8-aligned 0x138-byte value
+00b04c30	100.0	46	10	/O2 /Gy	sister of 00b04a40; eps sign flips as a loop over ref(k) fixed the eps.z*sign x87 operand order
