@@ -1,0 +1,3 @@
+005eb980	100.0	41	3	default	Packed handle local reference and endpoint Id locals before Vec3 conversion
+006e95a0	100.0	19	1	default	Velocity relative to curve values rounded before drag and integration
+008560d0	100.0	23	2	default	Five item release loops and reverse vector cleanup
