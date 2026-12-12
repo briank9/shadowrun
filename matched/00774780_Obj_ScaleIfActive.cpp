@@ -1,6 +1,7 @@
-// STATUS: 12.0% handle-resolve hand attempt, see hr log
-struct Obj;
-float __stdcall Ext(void* t, int a, float f, int c);
+// STATUS: MATCH
+struct Obj {
+  float ApplyChainedFloat(void* t, int a, float f, int c);
+};
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
@@ -25,6 +26,6 @@ struct Self {
 float Self::Obj_ScaleIfActive(int a, float f, int c)
 {
   Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
-  if (o) return Ext(this, a, f, c);
+  if (o) return o->ApplyChainedFloat(this, a, f, c);
   return f;
 }
