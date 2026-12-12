@@ -1,0 +1,15 @@
+00732300	100.0	11	1	default	Advance and decode Bink video, skipping late frames
+00740c80	100.0	8	1	default	Write vector count and reserve storage before paired writes
+0074a4c0	100.0	29	5	default	Resolve current profile after bounds and activity checks
+00760840	100.0	11	1	default	Require eligible session state and data flags
+00774780	100.0	26	2	default	Call shared modifier as method of the resolved object
+0079a000	100.0	17	2	default	Resolve target before preparing activation arguments
+0079a990	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	Already matched, verified unchanged
+007d49e0	100.0	36	3	default	Reset identifier using an inline value assignment
+0080e100	100.0	3	1	default	Already matched, verified unchanged
+00825790	100.0	8	1	default	Use high ID bits to gate third field during legacy load
+0082f440	100.0	5	1	default	Read legacy flag and value then optional secondary flag
+00849b30	100.0	6	1	default	Advance aligned iterator then test virtual and direct predicates
+0084ad40	100.0	7	1	default	Set scene fields then flush entries using aligned iterator
+008a2470	69.2	57	15	/O2 /Gy /EHsc /arch:SSE2 /MD	STL heap loop computes slot address early in ECX during record copy
+0093c370	100.0	6	1	default	Serialize two flags then an optional flag and seven bits

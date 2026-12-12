@@ -1,0 +1,15 @@
+009489a0	100.0	15	1	default	Player identifier inherits the integer pair before the polymorphic name base
+0098a310	100.0	9	1	default	COM stdcall virtual methods and an imported GetErrorInfo call
+00aa1870	100.0	39	10	/O2 /Gy	Static rename helper with a caller for register parameters
+00af2e40	100.0	12	1	/O2 /Gy	Aligned dispatcher table includes update callback and three optional slots
+00b41fa0	100.0	6	1	/O2 /Gy	Use an aligned three-vector temporary followed by component-wise copies
+00b9ce97	100.0	20	3	/O1 /Gy	Separate failure returns share a virtual deleting destructor under /O1
+00b9e28b	100.0	18	2	/O1 /Gy	Save the computed index before passing the mode argument
+00bb27f3	100.0	10	1	/O1 /Gy	Short metric with optional rounded adjustment before floating-point scaling
+00bb2a40	100.0	7	1	/O1 /Gy	Use the short difference of two neighboring font metrics under /O1
+00434620	100.0	1	1	default	already matched
+00476050	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+00488160	100.0	14	2	/O2 /Gy /EHsc /arch:SSE2 /MD	Save allocated RNG pointer before setting the 2^-24 scale factor
+004ea140	100.0	48	10	default	Inline lookup output and fallback comparison helper
+004eea40	100.0	5	1	default	Virtual thread destructor stops an active thread and closes its event before base cleanup
+0050f7e0	100.0	28	8	default	Signed pack return with a shared float scale produces the required SSE2 conversions

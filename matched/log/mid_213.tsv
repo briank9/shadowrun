@@ -1,0 +1,15 @@
+005131c0	100.0	13	2	default	State member followed by four arrays and two float sentinels
+00560540	100.0	6	1	default	Construct array of three members then clear mode flags
+00566d40	25.8	45	15	/O2 /Gy /EHsc /arch:SSE2 /MD	MSVC loads the percent marker into AX instead of comparing its memory operand directly
+00570a60	100.0	5	1	default	Initialize member list storage, count and unlinked sentinel
+005a5030	100.0	10	2	default	Cache array end and count both unresolved and matching handles
+005accc0	100.0	7	1	default	Initialize both embedded members before resetting counter
+0063d080	100.0	5	1	default	Destroy paired channel members before connection state
+00644600	100.0	0	1	default	already matched, checked
+0064dca0	100.0	1	1	default	already matched, checked
+006893b0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched, checked
+006897f0	100.0	10	1	/O2 /Gy /EHsc /arch:SSE2 /MD	STL map assignment with 104-byte mapped value emits the required tree copy
+0068f820	100.0	0	1	default	already matched, checked
+006b8a30	100.0	1	1	default	already matched, checked
+006d8bf0	100.0	12	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Resolve named renderer component before dropping name reference
+006fb4a0	100.0	5	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Prepare item and append to pending vector under lock
