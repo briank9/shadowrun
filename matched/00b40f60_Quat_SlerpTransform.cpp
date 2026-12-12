@@ -1,65 +1,88 @@
-// STATUS: 6.3% x87 (no SSE2) needed; the stack temporaries and the float stores after the dot product still differ
-// FLAGS: /O2 /Gy /EHsc
-// Quat_SlerpTransform: blends a 4x4 transform by quaternion slerp (Ghidra's C is a guess)
-__declspec(dllimport) float _CIsqrt(void);
-void Math_QuaternionToMatrix(float* q);
+// STATUS: 54.8% structure/frame right; x87 operand order differs in the t<0.5 interpolate (t*b first), setAdd4 z, normalize keeps the 0 on the stack (fldz; fld st0), _setRotatedDir row order
+// Havok swept-transform lerp (calcTransAtT-style): slerp-ish lerp of rotation0/1 via a normalized half quaternion,
+// setRotation, interpolated center of mass minus the rotated local center (tail = calcTransAtT1 in 00b40da0).
+// FLAGS: /O2 /Gy
+typedef float hkReal;
+struct hkMatrix3;
+struct __declspec(align(16)) hkVector4 {
+  hkReal x, y, z, w;
+  __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+  __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+  __forceinline void sub4(const hkVector4& a) { x = x - a.x; y = y - a.y; z = z - a.z; w = w - a.w; }
+  __forceinline void mul4(hkReal s) { x = x * s; y = y * s; z = z * s; w = w * s; }
+  __forceinline hkReal lengthSquared4() const { return x * x + y * y + z * z + w * w; }
+  __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) {
+    hkReal s = 1.0f - t;
+    x = s * a.x + t * b.x; y = s * a.y + t * b.y; z = s * a.z + t * b.z; w = s * a.w + t * b.w;
+  }
+  __forceinline void _setRotatedDir(const hkMatrix3& r, const hkVector4& v);
+};
+struct hkMatrix3 {
+  hkVector4 m_col0, m_col1, m_col2;
+  __forceinline const hkReal& operator()(int r, int c) const { return (&m_col0)[c](r); }
+};
+struct hkQuaternion {
+  hkVector4 m_vec;
+};
+struct hkRotation : hkMatrix3 {
+  void set(const hkQuaternion& q);                 // 0xb42520
+};
+__forceinline void hkVector4::_setRotatedDir(const hkMatrix3& r, const hkVector4& v)
+{
+  hkReal v0 = v(0);
+  hkReal v1 = v(1);
+  hkReal v2 = v(2);
+  x = r(0,0)*v0 + r(0,1)*v1 + r(0,2)*v2;
+  y = r(1,0)*v0 + r(1,1)*v1 + r(1,2)*v2;
+  z = r(2,0)*v0 + r(2,1)*v1 + r(2,2)*v2;
+  w = 0;
+}
+struct hkTransform {
+  hkRotation m_rotation;
+  hkVector4 m_translation;
+  __forceinline hkRotation& getRotation() { return m_rotation; }
+  __forceinline hkVector4& getTranslation() { return m_translation; }
+  __forceinline void setRotation(const hkQuaternion& q) { m_rotation.set(q); }
+};
+struct hkSweptTransform {
+  hkVector4 m_centerOfMass0;     // +0x00
+  hkVector4 m_centerOfMass1;     // +0x10
+  hkQuaternion m_rotation0;      // +0x20
+  hkQuaternion m_rotation1;      // +0x30
+  hkVector4 m_centerOfMassLocal; // +0x40
+};
+extern "C" double __cdecl sqrt(double);
+#pragma intrinsic(sqrt)
+
+__forceinline void lerpRot(const hkQuaternion& q0, const hkQuaternion& q1, hkReal t, hkQuaternion& qOut)
+{
+  hkVector4 r0 = q0.m_vec;
+  hkVector4 r1 = q1.m_vec;
+  qOut.m_vec.setAdd4(r0, r1);
+  {
+    hkReal len2 = qOut.m_vec.lengthSquared4();
+    hkReal inv = 0.75 - 0.125 * len2;
+    inv = inv * (1.5 - 0.5 * len2 * inv * inv);
+    qOut.m_vec.mul4(inv);
+  }
+  if (t < 0.5f) {
+    qOut.m_vec.setInterpolate4(r0, qOut.m_vec, t * 2.0f);
+  } else {
+    qOut.m_vec.setInterpolate4(qOut.m_vec, r1, t * 2.0f - 1.0f);
+  }
+  hkReal l = qOut.m_vec.lengthSquared4();
+  hkReal n = (l != 0.0f) ? 1.0f / (hkReal)sqrt(l) : 0.0f;
+  qOut.m_vec.mul4(n);
+}
 
 // FUNCTION: 00b40f60
-void Quat_SlerpTransform(float* param_1, float param_2, float* param_3) {
-  __declspec(align(16)) float q[4];
-  float l9 = param_1[9];
-  float l8 = param_1[8];
-  float l10 = param_1[10];
-  float l12 = param_1[12];
-  float l15 = param_1[15];
-  float a = l12 + l8;
-  float l11 = param_1[11];
-  float l13 = param_1[13];
-  float b = l13 + l9;
-  float l14 = param_1[14];
-  float c = l10 + l14;
-  float d = l15 + l11;
-  float dot = c * c + a * a + b * b + d * d;
-  float inv = 0.75f - dot * 0.125f;
-  inv = inv * (1.5f - inv * inv * dot * 0.5f);
-  float t = param_2 + param_2;
-  float w;
-  if (param_2 >= 0.5f) {
-    t = t - 1.0f;
-    float s = 1.0f - t;
-    q[0] = t * l12 + s * inv * a;
-    q[1] = l13 * t + inv * b * s;
-    q[2] = l14 * t + inv * c * s;
-    q[3] = s * inv * d;
-    w = l15;
-  } else {
-    float s = 1.0f - t;
-    q[0] = s * l8 + t * inv * a;
-    q[1] = s * l9 + inv * b * t;
-    q[2] = inv * c * t + l10 * s;
-    q[3] = s * l11;
-    w = inv * d;
-  }
-  q[3] = q[3] + w * t;
-  float n = 0.0f;
-  if (q[3] * q[3] + q[2] * q[2] + q[0] * q[0] + q[1] * q[1] != 0.0f) {
-    n = 1.0f / _CIsqrt();
-  }
-  q[0] = n * q[0];
-  q[1] = n * q[1];
-  q[2] = q[2] * n;
-  q[3] = n * q[3];
-  Math_QuaternionToMatrix(q);
-  float u = 1.0f - param_2;
-  param_3[12] = param_2 * param_1[4] + u * param_1[0];
-  param_3[13] = param_1[5] * param_2 + param_1[1] * u;
-  param_3[14] = param_1[6] * param_2 + param_1[2] * u;
-  param_3[15] = u * param_1[3] + param_1[7] * param_2;
-  float x = param_1[16];
-  float y = param_1[17];
-  float z = param_1[18];
-  param_3[12] = param_3[12] - (x * param_3[0] + y * param_3[4] + z * param_3[8]);
-  param_3[13] = param_3[13] - (param_3[9] * z + param_3[1] * x + param_3[5] * y);
-  param_3[14] = param_3[14] - (x * param_3[2] + param_3[6] * y + param_3[10] * z);
-  param_3[15] = param_3[15] - 0.0f;
+void calcTransAtT(const hkSweptTransform& sweptTrans, hkReal t, hkTransform& transformOut)
+{
+  hkQuaternion qt;
+  lerpRot(sweptTrans.m_rotation0, sweptTrans.m_rotation1, t, qt);
+  transformOut.setRotation(qt);
+  transformOut.getTranslation().setInterpolate4(sweptTrans.m_centerOfMass0, sweptTrans.m_centerOfMass1, t);
+  hkVector4 centerShift; centerShift._setRotatedDir(transformOut.getRotation(), sweptTrans.m_centerOfMassLocal);
+  transformOut.getTranslation().sub4(centerShift);
 }

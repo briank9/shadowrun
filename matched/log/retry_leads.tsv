@@ -1,0 +1,4 @@
+007d5ec0	100.0	120	1	default	MATCH: key loaded after Resolve via *(volatile int*)&key (lead from 007d5c10)
+005464c0	100.0	1000	15	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH 17.8->100: guard {Mgr* r; Iter it;} (r stored only for EH unwind), loop it != r->map.end(), ctor `Node* h = x->map.head; it.p = h->left;`
+00546600	100.0	300	7	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH 21.1->100: copy of 005464c0 shape with vf44 call
+00b40f60	54.8	1500	15	/O2 /Gy	6.3->54.8: Havok swept lerp (half-quat approx normalize, t<0.5 interpolate, _CIsqrt normalize, calcTransAtT1 tail); x87 operand-order diffs remain

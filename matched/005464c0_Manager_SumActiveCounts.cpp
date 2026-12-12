@@ -1,4 +1,4 @@
-// STATUS: 17.8% structure right (4-byte shift): orig keeps &g->head in edi (add edi,4) and reloads head for the first end test; ours caches it
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <set>
@@ -33,37 +33,43 @@ __forceinline Obj* Resolve(HandleEntry* p, const unsigned& h) {
 }
 struct Elem { int a, b, c; unsigned h; int e; };
 struct Node { Node* left; Node* parent; Node* right; Elem v; char color; char isnil; };
-struct Mgr {
-  int alloc;               // +0x00
-  Node* head;              // +0x04
-  int size;                // +0x08
-  struct Lock {
-    char cs[0x18];
-    long count;
-    void Acquire() { EnterCriticalSection(cs); InterlockedIncrement(&count); }
-    void Release() { InterlockedDecrement(&count); LeaveCriticalSection(cs); }
-  } lock;                  // +0x0c
+struct Lock {
+  char cs[0x18];
+  long count;
 };
-extern Mgr* g_127795c;
-struct LockedIter {
-  Mgr* m;
+struct Iter {
   Node* p;
-  LockedIter(Mgr* g) : m(g) { g->lock.Acquire(); p = g->head->left; }
-  ~LockedIter() { m->lock.Release(); }
+  bool operator!=(const Iter& o) const { return p != o.p; }
   void Inc() {
     if (p->isnil) ;
     else if (!p->right->isnil) { Node* n = p->right; while (!n->left->isnil) n = n->left; p = n; }
     else { Node* n; while (!(n = p->parent)->isnil && p == n->right) p = n; p = n; }
   }
 };
+struct Map {
+  Node* head;
+  int size;
+  Iter end() { Iter i; i.p = head; return i; }
+};
+struct Mgr {
+  int alloc;               // +0x00
+  Map map;                 // +0x04
+  Lock lock;               // +0x0c
+};
+extern Mgr* g_127795c;
+struct Guard {
+  Mgr* r;
+  Iter it;
+  Guard(Mgr* x) : r(x) { Lock* l = &x->lock; EnterCriticalSection(l->cs); InterlockedIncrement(&l->count); Node* h = x->map.head; it.p = h->left; }
+  ~Guard() { Lock* l = &r->lock; InterlockedDecrement(&l->count); LeaveCriticalSection(l->cs); }
+};
 
 // FUNCTION: 005464c0
 int Manager_SumActiveCounts() {
-  Mgr* g = g_127795c;
   int sum = 0;
-  LockedIter li(g);
-  for (; li.p != g->head; li.Inc()) {
-    Obj* o = Resolve(&g_HandleTable[li.p->v.h & 0xffff], li.p->v.h);
+  Guard g(g_127795c);
+  for (; g.it != g.r->map.end(); g.it.Inc()) {
+    Obj* o = Resolve(&g_HandleTable[g.it.p->v.h & 0xffff], g.it.p->v.h);
     if (o && o->node->IsAncestorOf(g_1279a70))
       sum += o->Count();
   }

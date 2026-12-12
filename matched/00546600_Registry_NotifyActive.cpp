@@ -1,98 +1,75 @@
-// STATUS: 21.1% loop body/epilogue identical; original reloads head for the first it!=end test (cmp eax,[edi], edi=r+4) where cl CSEs it - likely LTCG-inlined guard ctor (real size 311, TSV 308)
-// Lock the registry (guard dtor 0x49b150 on unwind), walk its std::set-style tree, resolve each handle and call
-// vf44 on objects whose tree node is under g_root.
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <set>
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 
-struct TreeNodeX {
-    bool IsAncestorOf(void* other);   // 0x488ca0
-};
-
+struct TreeNode { bool IsAncestorOf(TreeNode* other); };
+extern TreeNode* g_1279a70;
 struct Obj {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
-    virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
-    virtual void v10(); virtual void Notify();
-    int pad4;
-    TreeNodeX* node;  // 8
+  virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+  virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+  virtual void v0a(); virtual void v0b(); virtual void v0c(); virtual void v0d(); virtual void v0e();
+  virtual void v0f(); virtual void v10(); 
+  virtual void Notify();   // +0x44
+  int pad_4;
+  TreeNode* node;          // +0x08
 };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
-extern void* g_root;
-
-__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
-    volatile HandleEntry* q = p;
-    Obj* o = q->obj; unsigned t = q->tag;
-    unsigned hh = h;
-    volatile HandleEntry e;
-    e.obj = o; e.tag = t;
-    unsigned __int64 a = e.tag;
-    unsigned __int64 b = hh;
-    if (a == b) return e.obj;
-    return 0;
+__forceinline Obj* Resolve(HandleEntry* p, const unsigned& h) {
+  volatile HandleEntry* q = p;
+  Obj* o = q->obj; unsigned t = q->tag;
+  unsigned hh = h;
+  volatile HandleEntry e;
+  e.obj = o; e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
 }
-
-struct Node {
-    Node* left; Node* parent; Node* right;
-    int key[3];
-    unsigned h;      // 18
-    int pad1c;
-    char color;      // 20
-    char isnil;      // 21
+struct Elem { int a, b, c; unsigned h; int e; };
+struct Node { Node* left; Node* parent; Node* right; Elem v; char color; char isnil; };
+struct Lock {
+  char cs[0x18];
+  long count;
 };
-
 struct Iter {
-    Node* p;
-    bool operator!=(const Iter& o) const { return p != o.p; }
-    void Inc() {
-        if (p->isnil) {
-        } else if (!p->right->isnil) {
-            Node* n = p->right;
-            while (!n->left->isnil) n = n->left;
-            p = n;
-        } else {
-            Node* n;
-            while (!(n = p->parent)->isnil && p == n->right) p = n;
-            p = n;
-        }
-    }
+  Node* p;
+  bool operator!=(const Iter& o) const { return p != o.p; }
+  void Inc() {
+    if (p->isnil) ;
+    else if (!p->right->isnil) { Node* n = p->right; while (!n->left->isnil) n = n->left; p = n; }
+    else { Node* n; while (!(n = p->parent)->isnil && p == n->right) p = n; p = n; }
+  }
 };
-
 struct Map {
-    Node* head;
-    int size;
-    Iter begin() { Iter i; i.p = head->left; return i; }
-    Iter end() { Iter i; i.p = head; return i; }
+  Node* head;
+  int size;
+  Iter end() { Iter i; i.p = head; return i; }
 };
-
-struct Registry {
-    int pad0;
-    Map map;         // 4
-    char cs[0x18];   // c
-    long count;      // 24
+struct Mgr {
+  int alloc;               // +0x00
+  Map map;                 // +0x04
+  Lock lock;               // +0x0c
 };
-extern Registry* g_registry;
-
+extern Mgr* g_127795c;
 struct Guard {
-    char* base;
-    Iter it;
-    Guard(Registry* r) : base((char*)r) { char* c = base + 0xc; EnterCriticalSection(c); InterlockedIncrement((long*)(c + 0x18)); it = R()->map.begin(); }
-    Registry* R() { return (Registry*)base; }
-    bool More() { return it != R()->map.end(); }
-    ~Guard() { char* c = base + 0xc; InterlockedDecrement((long*)(c + 0x18)); LeaveCriticalSection(c); }
+  Mgr* r;
+  Iter it;
+  Guard(Mgr* x) : r(x) { Lock* l = &x->lock; EnterCriticalSection(l->cs); InterlockedIncrement(&l->count); Node* h = x->map.head; it.p = h->left; }
+  ~Guard() { Lock* l = &r->lock; InterlockedDecrement(&l->count); LeaveCriticalSection(l->cs); }
 };
 
 // FUNCTION: 00546600
-void Registry_NotifyActive()
-{
-    Registry* r = g_registry;
-    Guard g(r);
-    for (; g.More(); g.it.Inc()) {
-        Obj* o = Resolve(&g_HandleTable[g.it.p->h & 0xffff], g.it.p->h);
-        if (o && o->node->IsAncestorOf(g_root))
-            o->Notify();
-    }
+void Registry_NotifyActive() {
+  Guard g(g_127795c);
+  for (; g.it != g.r->map.end(); g.it.Inc()) {
+    Obj* o = Resolve(&g_HandleTable[g.it.p->v.h & 0xffff], g.it.p->v.h);
+    if (o && o->node->IsAncestorOf(g_1279a70))
+      o->Notify();
+  }
 }

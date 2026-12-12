@@ -1,4 +1,4 @@
-// STATUS: 94.4% key load into edi scheduled before the Resolve call (original loads it after); copying after Resolve gives mov ecx/push/mov edi,ecx
+// STATUS: MATCH
 struct Node;
 struct iterator {
   Node* _Ptr;
@@ -47,8 +47,8 @@ bool Net::SendIfStateChanged(int key, int extra)
   Lookup l = map.MakeLookup(key);
   if (l.m_it != l.m_end)
     return false;
-  int k = key;
   Table* t = holder.Resolve();
+  int k = *(volatile int*)&key;
   Val8 v = t->Get(k);
   if (!(v == g_1277b08)) {
     s->Send(this, k, 1, extra);
