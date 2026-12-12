@@ -1,0 +1,2 @@
+0051c0b0	100.0	44	1	/O2 /Gy /EHsc /arch:SSE2 /MD	real vector<Rec8>.size + CellBlock Resolve loop + ResolveMid for hRef
+00497030	27.1	1219	13	/O2 /Gy /EHsc /arch:SSE2 /MD	sister of 00496d70; WWS(b,e) ctor fixes pre-Alloc; stuck: original recomputes (c-name) twice for wcsncpy_s (no CSE), separate no-colon push, temp reg rotation
