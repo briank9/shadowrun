@@ -1,0 +1,15 @@
+00987c10	100.0	9	1	default	Queue and signal under the same critical section
+00989724	76.2	25	2	/O1 /Gy	Object includes extra 24-byte finally funclet beyond 77-byte function boundary
+00a1291c	100.0	29	5	/O1 /Oy- /hotpatch /Gy	One terminator store and common return for all outcomes
+00ac38e0	100.0	10	2	default	Explicit ownership bit test gives js branch
+00b64750	100.0	6	1	default	Grow 144-byte entries then copy base and member
+00b70d50	100.0	8	1	default	Two 16-byte aligned locals shared by final dispatch
+00b7645b	100.0	6	1	/O1 /Gy	Intrinsic wcslen and byte count including terminator
+00b81b38	100.0	9	2	/O1 /Oy- /Gy	Separate early returns for null and invalid size
+00b8e464	100.0	9	1	/O1 /Gy	Range check with wrapping followed by direction dispatch
+00b8ef49	100.0	10	2	/O1 /Oy- /Gy	Early return on failed name resolution
+00b91e74	100.0	7	1	/O1 /Gy	Parent dimensions scale two axes after full position copy
+00ba826e	100.0	6	1	/O1 /Gy	Separate pointer checks before entering critical section
+00baf62f	100.0	8	2	/O1 /Gy	Release pairs via inline helper and reset each reference
+00bb666b	100.0	11	1	/O1 /Gy	Static helper permits ESI and EAX parameters
+00bb7961	100.0	0	1	/O1 /Gy /Gz	already matched, checked
