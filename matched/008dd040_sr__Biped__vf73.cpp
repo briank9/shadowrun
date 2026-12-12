@@ -1,4 +1,4 @@
-// STATUS: 76.7% handle-resolve hand attempt, see hr log
+// STATUS: MATCH
 struct Obj {
   char pad_0[0x8d];
   bool b8d;
@@ -151,6 +151,6 @@ struct Biped : BipedBase {
 void Biped::vf73()
 {
   Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
-  if (o->b8d && Get() > o->fa4) V(0);
+  if (!o->b8d || !(Get() <= o->fa4)) V(0);
 }
 }
