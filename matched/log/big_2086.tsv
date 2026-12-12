@@ -1,0 +1,3 @@
+00bb2b05	100.0	65	13	/O1 /Oy- /Gy	Read the high contour byte through a volatile access for ch before cl. A double divisor preserves x87 precision through the first three bounds
+00c21ce0	97.9	130	60	/O2 /Gy	Both 574 bytes. Only the second 3x3 block has a different x87 multiply order on its y and z rows
+00445ee0	100.0	188	26	default	Three named identifier buffers share the six returned values. An inline state getter reuses ebx for the comparison

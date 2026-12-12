@@ -1,0 +1,3 @@
+0067e710	100.0	58	5	default	574 bytes, PCNetworkManager inline UserIdentifier, two MemSlot arrays of two match bitfield scheduling
+0080d030	100.0	105	4	default	Volatile movement state and explicit position lookups before both radius tests
+00851ac0	98.3	167	60	default	580 bytes real (574 listed), final plan and index loads scheduled in different registers
