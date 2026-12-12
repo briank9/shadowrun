@@ -1,0 +1,3 @@
+00721300	100.0	92	6		Net_Send sister + lazy log channel; byte/dword payloads via inline by-value Ser8/Ser32 helpers
+00ba70cf	100.0	13563	15	/O1 /Oy- /Gy /Gz	libpng 1.0.5 decode-to-BGRA (setjmp); slot order by ref count (unmerged error blocks), goto-into-if for || check
+0049d250	100.0	100	13		job: cache lookup + ErrorLog load + publish (sisters 0049d0f0/00612130); reg rotation fixed by JobInfo* local and r->Name() accessor
