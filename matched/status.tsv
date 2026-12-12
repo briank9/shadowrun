@@ -5440,6 +5440,7 @@ matched/00545e00_Class_SerializeFields.cpp	45567f25b3b5	00545e00	Class_Serialize
 matched/00545fe0_String_CompareLess.cpp	35da1652f177	00545fe0	String_CompareLess	100.0	358
 matched/005461a0_Class_DestroyMembers.cpp	423e91ef63e7	005461a0	Class_DestroyMembers	100.0	151
 matched/00546280_Table_SetEntryIfValid.cpp	d5bc8b5f7c62	00546280	Table_SetEntryIfValid	32.7	49
+matched/005462c0_Class_AcquireLocked.cpp	052451eb1bb3	005462c0	Class_AcquireLocked	84.6	500
 matched/005464c0_Manager_SumActiveCounts.cpp	e66ce882ff6e	005464c0	Manager_SumActiveCounts	17.8	314
 matched/00546600_Registry_NotifyActive.cpp	15c416a32d4a	00546600	Registry_NotifyActive	21.1	308
 matched/00546740_Elemental_Texture_vf10.cpp	5eb93acbd8e1	00546740	Elemental::Texture::vf10	100.0	249
@@ -7306,6 +7307,7 @@ matched/005cc8a0_Class_GetFloatByIndex.cpp	133e9933ecdc	005cc8a0	Class_GetFloatB
 matched/005cc940_Obj_FreeMemberPtr_005cc940.cpp	1a81bce8004f	005cc940	Obj_FreeMemberPtr_005cc940	100.0	20
 matched/005cc980_Handle_ResolveSelfE.cpp	997c1d961108	005cc980	Handle_ResolveSelfE	100.0	69
 matched/005cc9f0_gaia_UserConstants_ctor_dtor.cpp	7aa25b774ec8	005cc9f0	gaia::UserConstants::ctor_dtor	70.0	220
+matched/005ccb00_gaia_UserConstants_vf02.cpp	76158a4a0ab9	005ccb00	gaia::UserConstants::vf02	100.0	500
 matched/005ccdb0_std_bad_alloc_ctor_dtor.cpp	c5936ff80848	005ccdb0	std::bad_alloc::ctor_dtor	100.0	250
 matched/005cceb0_gaia_UserConstants_ctor_dtor.cpp	7f845c6e63f6	005cceb0	gaia::UserConstants::ctor_dtor	100.0	241
 matched/005cd2b0_gaia_UserConstants_vf00.cpp	5049a490a179	005cd2b0	gaia::UserConstants::vf00	100.0	33
@@ -10588,6 +10590,7 @@ matched/006f04f0_Net_StartUserSession.cpp	b199756fe4f2	006f04f0	Net_StartUserSes
 matched/006f1fe0_Vec_DestroyArray.cpp	b435114a9ad6	006f1fe0	Vec_DestroyArray	100.0	45
 matched/006f25e0_Netlib_KeyPair_ctor_dtor.cpp	1b7f939b1e0a	006f25e0	Netlib::KeyPair::ctor_dtor	100.0	245
 matched/006f3010_Console_Shutdown.cpp	c6a6c1ed9eaa	006f3010	Console_Shutdown	100.0	311
+matched/006f3150_Obj_ReleaseArrayLocked.cpp	408e2ee1a642	006f3150	Obj_ReleaseArrayLocked	100.0	500
 matched/006f4650_Ui_RefreshDataSourceOnFlag.cpp	4ba87c7f04d3	006f4650	Ui_RefreshDataSourceOnFlag	98.5	388
 matched/006f47e0_sr_DSManager_vf01.cpp	6933edb3182a	006f47e0	sr::DSManager::vf01	100.0	619
 matched/006f4e00_w_GetSystemMetrics.cpp	b6374e111c29	006f4e00	w_GetSystemMetrics	8.5	59
