@@ -1,0 +1,3 @@
+00659a90	69.2	900	18	default	unsigned casts give the inline fnstcw/fistp qword ftol; only the r>=want return-res epilogue placement differs (not tail-merged after the r<want branch)
+008adb10	100.0	60	1	default	Base(int)+vector(+0xc)+pair(+0x1c)+28 Obf members whose inline ctor calls StoreEncodedValue(0)
+00bcf750	100.0	1500	14	default	all-index source (rows[r].count/taps, dst[k*w*n+r*w+j], s=src+(k*w+j)*stride) lets cl pick the original induction vars; float sum += float*float went through double
