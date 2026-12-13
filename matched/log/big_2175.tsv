@@ -1,0 +1,3 @@
+005e1b50	100.0	100	2	default	implicit operator= of struct with Array<ushort>x2 + Array<Rec0x160>; floats +8..+10 = V3 with explicit y,x,z operator=; real size 648
+00ba92f6	99.8	492	26	/O1 /Oy- /Gy	XUI glyph cache GetOrCreate; extra ptrs (Box* bx, GI* g, ushort* pw/q) to block store reordering; one esi/ebx choice for a zero store left
+006f2010	73.1	434	22	default	SHGetFolderPath + WS path building; double copy duplicated into both if-arms kept the branchy 1/0 store; copy.s not cached across Load (esi/edi swap, +5 bytes)
