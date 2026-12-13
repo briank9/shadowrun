@@ -1,0 +1,3 @@
+00b60e79	23.1	181	31	/O2 /Gy	629/623 bytes standalone. Split at 00b60e60 + 25 changes stack and loop alignment. Complete BuildConvexHull matches 648/648 bytes with compare.score
+004bef60	100.0	48	10	default	Return Quat&, copy components in each sign branch, then cache zero and one as floats before the normalization test
+0057a880	100.0	42	5	/O2 /Gy /EHsc /arch:SSE2 /MD	Elemental::Shader constructor. Use an inline Settings ctor and nonthrowing Slot ctor with placement new[] and delete[] to avoid extra EH cleanup

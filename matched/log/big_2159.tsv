@@ -1,0 +1,3 @@
+00783ff0	100.0	44	3	default	MATCH. Checker and disassembly confirm 628 bytes through ret, 625 in batch. Force-inlined list destructors and free wrappers.
+00b60140	100.0	35	3	/O2 /Gy	MATCH. 631 bytes through ret, 625 in batch. A separate element volume local fixes the x87 add order.
+00be2960	98.1	141	60	/O2 /Gy	Both 625 bytes. Only x87 operand order in the second rotation and diagonal sum differs.
