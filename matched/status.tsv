@@ -8832,6 +8832,7 @@ matched/00659530_Obj_SetFlag1B1.cpp	f8cf2e160000	00659530	Obj_SetFlag1B1	100.0	1
 matched/00659540_Obj_GetFlagB16.cpp	17fe5f40f12c	00659540	Obj_GetFlagB16	100.0	7
 matched/00659560_Network_LogStopReplicationAck.cpp	2ab890df3ed4	00659560	Network_LogStopReplicationAck	100.0	220
 matched/00659a20_Obj_SetMaskAndPopCount.cpp	5a371fe8f09b	00659a20	Obj_SetMaskAndPopCount	100.0	34
+matched/00659a90_Net_ComputeSendRateBudget.cpp	0742e3e36716	00659a90	Net_ComputeSendRateBudget	69.2	507
 matched/00659c90_Table_Init8Links.cpp	4c373542aa39	00659c90	Table_Init8Links	100.0	159
 matched/00659d30_Netlib_DyconetClient_vf00.cpp	e3aadb19ec71	00659d30	Netlib::DyconetClient::vf00	33.3	57
 matched/00659d70_Netlib_StartReplicationRequestMessage_ctor_dtor.cpp	c596603e58b4	00659d70	Netlib::StartReplicationRequestMessage::ctor_dtor	95.8	260
@@ -15728,6 +15729,7 @@ matched/008ad5b0_std_bad_alloc_ctor_dtor.cpp	8682b4c8354b	008ad5b0	std::bad_allo
 matched/008ad6b0_sr_DialogueControlEntry_vf01.cpp	5e455dd73fd8	008ad6b0	sr::DialogueControlEntry::vf01	100.0	359
 matched/008ad820_sr_DialogueControlEntry_vf02.cpp	5835cb276d29	008ad820	sr::DialogueControlEntry::vf02	100.0	306
 matched/008ad960_sr_DialogueControl_vf02.cpp	4e1f035fcea7	008ad960	sr::DialogueControl::vf02	100.0	429
+matched/008adb10_sr_DialogueControl_ctor_dtor.cpp	9539b2d8df75	008adb10	sr::DialogueControl::ctor_dtor	100.0	507
 matched/008adf80_sr_DialogueControl_vf00.cpp	7b73da8ed26a	008adf80	sr::DialogueControl::vf00	100.0	33
 matched/008adfb0_std_bad_alloc_ctor_dtor.cpp	95c055016040	008adfb0	std::bad_alloc::ctor_dtor	100.0	253
 matched/008ae4e0_Global_ReleaseSingletonL.cpp	a3da096bce90	008ae4e0	Global_ReleaseSingletonL	100.0	29
@@ -21369,6 +21371,7 @@ matched/00bcf380_DirectX_DeviceAxisBinding_vf00.cpp	625007bab18b	00bcf380	Direct
 matched/00bcf3d0_DirectX_DeviceSwitchBinding_vf00.cpp	f5b28ed633b0	00bcf3d0	DirectX::DeviceSwitchBinding::vf00	100.0	33
 matched/00bcf480_DirectX_JoystickRepeatingSwitchBinding_vf00.cpp	00d2249801e2	00bcf480	DirectX::JoystickRepeatingSwitchBinding::vf00	100.0	39
 matched/00bcf500_ImageProcessing_Filter_vf00.cpp	9e6748f55905	00bcf500	ImageProcessing::Filter::vf00	100.0	5
+matched/00bcf750_Image_ApplyWeightedKernel.cpp	9de582fca0f4	00bcf750	Image_ApplyWeightedKernel	100.0	515
 matched/00bcfd90_ImageProcessing_Lanczos3_Weight.cpp	0336372ee36f	00bcfd90	ImageProcessing::Lanczos3::Weight	96.8	280
 matched/00bcfeb0_Buf_FreeAndResetFields.cpp	5af6e71440b7	00bcfeb0	Buf_FreeAndResetFields	100.0	44
 matched/00bd03d0_std_bad_alloc_ctor_dtor.cpp	7922c65df955	00bd03d0	std::bad_alloc::ctor_dtor	100.0	376
