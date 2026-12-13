@@ -1,0 +1,3 @@
+00841400	100.0	97	2	default	622 bytes. Inline the position constructor, preserve the two local vectors and pass the actor request by const reference.
+0052d580	100.0	36	1	/O2 /Gy /EHsc /arch:SSE2 /MD	699 bytes through ret (TSV 623). Use STL insertion for a reference-counted string plus an integer and named count pointer.
+00589af0	100.0	17	3	/O2 /Gy /EHsc /arch:SSE2 /MD	699 bytes through ret (TSV 623). GameAlloc changes the allocation call and stack cleanup compared with 0052d580.
