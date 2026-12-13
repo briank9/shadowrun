@@ -3733,6 +3733,7 @@ matched/004d8820_Obj_AllocDefaults.cpp	5279f3964b41	004d8820	Obj_AllocDefaults	1
 matched/004d8850_std_bad_alloc_ctor_dtor.cpp	716c3e8d73ec	004d8850	std::bad_alloc::ctor_dtor	100.0	253
 matched/004d8d80_Audio_UpdateVoices.cpp	1f4cc0e738d3	004d8d80	Audio_UpdateVoices	17.5	1491
 matched/004d9360_VoiceManager_vf0E.cpp	afdcf6e095cb	004d9360	Adept::VoiceManager::vf0E	100.0	46
+matched/004d9390_Voice_CreateXHVEngine.cpp	22d174ad4a2d	004d9390	Voice_CreateXHVEngine	100.0	507
 matched/004d9590_Obj_ReleaseSubobject.cpp	d4544d857aa4	004d9590	Obj_ReleaseSubobject	100.0	52
 matched/004d95d0_Adept_VoiceManager_ctor_dtor.cpp	7a4bb8b372f8	004d95d0	Adept::VoiceManager::ctor_dtor	100.0	197
 matched/004d96a0_Adept_VoiceManager_vf00.cpp	6cf94f63a8bc	004d96a0	Adept::VoiceManager::vf00	100.0	33
@@ -4279,6 +4280,7 @@ matched/004f5e40_Table_SetByteAt.cpp	8d67f88cc7c2	004f5e40	Table_SetByteAt	100.0
 matched/004f5e50_w_memset.cpp	41f791d238c9	004f5e50	w_memset	100.0	24
 matched/004f5e70_Global_FillBytePair.cpp	d39a1d501de1	004f5e70	Global_FillBytePair	7.9	37
 matched/004f5f90_w__vsnprintf_s.cpp	c5bcfbb5f8a4	004f5f90	w__vsnprintf_s	100.0	31
+matched/004f61f0_Spew_WriteRecord.cpp	a53ca066b86e	004f61f0	Spew_WriteRecord	100.0	507
 matched/004f6410_List_ClearAndFreeHead.cpp	a23cebe85f03	004f6410	List_ClearAndFreeHead	100.0	57
 matched/004f64b0_Obj_DtorFreeMember_004f64b0.cpp	b82e3007ea2e	004f64b0	Obj_DtorFreeMember_004f64b0	100.0	32
 matched/004f64d0_std_length_error_ctor_dtor.cpp	28f47e768ab9	004f64d0	std::length_error::ctor_dtor	100.0	138
@@ -7494,7 +7496,7 @@ matched/005d8490_Map_FindOrInsertKeyPair.cpp	40c39bb4cc53	005d8490	Map_FindOrIns
 matched/005d8560_AICache_ProcessPathEntries.cpp	494b337370cb	005d8560	AICache_ProcessPathEntries	100.0	287
 matched/005d8690_Ptr_ReleaseAndNull.cpp	01bfea64734e	005d8690	Ptr_ReleaseAndNull	100.0	24
 matched/005d86b0_std_bad_alloc_ctor_dtor.cpp	1c07b8a313ea	005d86b0	std::bad_alloc::ctor_dtor	100.0	225
-matched/005d8810_Connect_ParamErrorBase_ctor_dtor.cpp	4439113971a1	005d8810	Connect::ParamErrorBase::ctor_dtor	93.6	267
+matched/005d8810_Connect_ParamErrorBase_ctor_dtor.cpp	844f86fe27be	005d8810	Connect::ParamErrorBase::ctor_dtor	100.0	267
 matched/005d8920_Grid_ResolveNeighbour.cpp	6b8dfb48e3c0	005d8920	Grid_ResolveNeighbour	100.0	190
 matched/005d89e0_Table_LookupPair8.cpp	87bca23960c3	005d89e0	Table_LookupPair8	100.0	31
 matched/005d8a00_Table_Lookup2DDword.cpp	002d3f67e916	005d8a00	Table_Lookup2DDword	100.0	19
@@ -8267,6 +8269,7 @@ matched/00633360_w_vsprintf_s.cpp	fa7bca7ab330	00633360	w_vsprintf_s	100.0	30
 matched/00633440_Tree_DestroyRecursive.cpp	806968ef39fe	00633440	Tree_DestroyRecursive	100.0	69
 matched/00633490_Global_AllocNetSlot.cpp	aec96fb2f86e	00633490	Global_AllocNetSlot	100.0	75
 matched/006334e0_Session_FreeList.cpp	50331c18dbdc	006334e0	Session_FreeList	81.7	71
+matched/00633530_Log_RegisterCategoryPath.cpp	38a2e054fd68	00633530	Log_RegisterCategoryPath	100.0	507
 matched/006337a0_Log_FormatMessage.cpp	2a3a2e483b13	006337a0	Log_FormatMessage	100.0	138
 matched/00633830_CSLock_Create.cpp	e3df00d24187	00633830	CSLock_Create	100.0	43
 matched/00633860_Dtor_DeleteCriticalSectionObj.cpp	0710151b6fb9	00633860	Dtor_DeleteCriticalSectionObj	100.0	46
