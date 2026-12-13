@@ -1,0 +1,3 @@
+00ae49e0	98.1	760	44	/O2 /Gy /EHsc	Havok OBB volume (esi-reg static + noinline calcAabb callee w/ void* verts for eax/ecx/edi conv); x87 operand order left
+00b3b2e0	73.5	495	20	/O2 /Gy	Havok hull fan builder (Face/Edge from 00b3a270); sqrtInverse with z local keeps double zero test; operator= float copy; only x87 mul4/dot3 operand choice left (~12 instrs)
+00423070	100.0	490	20	default	switch layout 7,6,0,4,2,default; f(Fade(4),Fade(4),1) by-value struct no copy ctor = mov eax,4/mov ecx,eax; single g_mode=0 after inner switch stops xor ebx zero hoist
