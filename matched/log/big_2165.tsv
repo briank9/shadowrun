@@ -1,0 +1,3 @@
+00b368b0	88.6	259	60	/O2 /Gy /arch:SSE2 /GS-	828 bytes including tables, 631 in TSV. Stack and terminal decode differ. Kept four decoded property slots over invalid one-slot indexing.
+007275b0	90.9	248	60	/O2 /Gy /arch:SSE2 /MD	Append evaluates actor handle before bucket lookup and spills this at list insertion, 636 vs 632 bytes
+00814d10	100.0	129	33	default	MATCH. Bind a copied Vec3 temporary to a const reference to keep position storage separate from both handle lookup slots.

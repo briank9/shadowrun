@@ -1,0 +1,3 @@
+00598270	100.0	21	5	default	Cache g_zero and set yaw separately in all three branches. VS2005 hoists the store after the first near-zero test
+0059f390	100.0	15	1	default	Return Vec3 by value with an explicit component copy ctor and assignment. Scale delta in place before adding to preserve float rounding
+0074aa10	100.0	33	2	default	Make the free helper throw() to eliminate a redundant WString cleanup state write. Checker verifies 636 bytes including aligned loop

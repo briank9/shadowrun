@@ -1,0 +1,3 @@
+009053b0	100.0	29	1	default	HUD renders formatted count label using four color components and text cached by count
+00923670	95.7	152	60	default	629 bytes, only EBX and EBP swapped for player and feedback or price in the HUD purchase and slot assignment branches
+00b9eb22	100.0	31	3	/O1 /Oy- /Gy	Wide text composition update groups adjacent equal attributes into runs with paired styles
