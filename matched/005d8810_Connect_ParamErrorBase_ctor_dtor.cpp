@@ -1,5 +1,5 @@
-// STATUS: 93.6% only the inlined ErrorLog dtor order differs: original stores the vptr before the EH state -1 (sisters 0053a000 etc. are state-first; only 0x8ef0b0 shares this order)
-void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+// STATUS: MATCH
+void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern void* DAT_011e86d8;
 
 struct ThreadId { int lo; int hi; };
@@ -45,7 +45,7 @@ struct Job {
   int count;
   char data[0x6618 - 0x10];
   Job();
-  virtual ~Job() throw() {}
+  virtual ~Job() {}
 };
 
 extern int g_waitTimeout;   // 0x1268cf0
@@ -63,6 +63,7 @@ void ParamErrorBase::Run() {
   {
     Job job;
     result = Thread_RunAndWait(&id, &job, 4, g_waitTimeout);
-    if (job.count <= 0) result->Drain();
+    if (job.count > 0) return;
+    result->Drain();
   }
 }

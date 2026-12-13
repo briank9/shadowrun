@@ -1,0 +1,4 @@
+004d9390	100.0	300	2	default	XHV_INIT_PARAMS p = {0} (memset intrinsic gave wrong order + ebp hr); lazy voice log slots like 004d4450
+004f61f0	100.0	420	3	default	strnlen into a named len before each WriteFile; ~Str() throw() drops state -1 store; #pragma function(memset)
+00633530	100.0	600	7	/O2 /Gy /arch:SSE2	thiscall LogNode::Register returning node; esi/edi swap fixed by a __forceinline Find() helper returning the node; new via class op new Tag(0x52), ctor throw()
+005d8810	100.0	400	6	default	was 93.6%: `if (job.count > 0) return; result->Drain();` (early return inside the scope) puts the vptr store before state -1; dtor/free not throw()
