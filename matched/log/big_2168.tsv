@@ -1,0 +1,3 @@
+008dca90	100.0	70	11	default	633 bytes. Assign the HSV result into a separate aligned color via memberwise operator= for the return buffer and SSE copy.
+00bb2518	47.8	341	60	/O1 /Oy- /Gy	642 vs 634 bytes. Font cache and scaled glyph bounds, stack slots and register selection differ during big-endian reads and fixed-point scaling.
+005f0140	100.0	110	40	default	635 bytes. GetSettings() moves the pointer load before GetHandle(). A const unsigned reference index with a named enabled pointer matched the last SIB byte.
