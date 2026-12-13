@@ -1,0 +1,3 @@
+00ea6e40	100.0	18	1	default	Global aggregate array of seven 48-byte slots with WString and aligned Vec4 members
+004feb40	93.2	126	60	default	619 bytes, SSE operand selection and conversion scheduling differ while computing the cross product
+00573ad0	100.0	44	3	/O2 /Gy /EHsc /arch:SSE2 /MD	real size 622 (TSV 619), resize node references and use original starting index for each assignment
