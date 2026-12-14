@@ -1,0 +1,15 @@
+00982f10	100.0	10	1	default	Clear each ten-byte record and the corresponding counter in one loop
+009899f6	0.0	13	0	default	CRT hand-written asm, skipped (_ftol2, x87 stack input)
+00989ac0	0.0	13	0	default	CRT hand-written asm, skipped (__aullrem)
+00a4cc80	100.0	10	1	/O2 /Gy	Probe until a matching or empty key, then write into the parallel value array
+00a974b0	100.0	18	1	/O2 /Gy	Use a static pair helper and child constructors to reproduce the two register arguments
+00abe5a0	87.2	187	15	/O2 /Gy	Same size and loop, virtual target loaded after arguments through eax instead of earlier through edx
+00abeed0	100.0	25	2	/O2 /Gy	Test the ownership bit with a mask before deallocating empty storage
+00ac1500	100.0	25	2	/O2 /Gy	Test the ownership bit with a mask before deallocating empty storage
+00b8e3ef	100.0	17	1	/O1 /Oy- /Gy	Use a 26-wide-character buffer and one-based tab names while keeping the selection zero-based
+00b8f617	100.0	9	1	/O1 /Oy- /Gy	Initialize both extrema on the first point, then perform four independent comparisons
+00b9b57e	100.0	10	1	/O1 /Gy	Move the visible range only when necessary and clamp to both the page and list limits
+00bcd5d0	100.0	35	2	default	Round the first axis to float before the second virtual call
+0043c680	100.0	102	7	/O2 /Gy /EHsc /arch:SSE2 /MD	Use the real packed bool vector at 0x238 to match the mapped bit test
+0043ca60	100.0	48	3	default	Read key through a getter on the final call
+00484f50	100.0	22	2	default	Reload the volatile flags word for the high-bit value after checking the type
