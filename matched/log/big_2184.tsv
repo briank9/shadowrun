@@ -1,0 +1,3 @@
+00709810	100.0	300	2	default	game Array<int> forceinline op= + implicit operator= via &Obj::operator=; Xf with uncopied pad
+00757f50	99.7	900	17	default	real <map> iterators _SECURE_SCL 0 + lazy log channel (arg 0); stuck on edx/eax lea temp in loop 2
+007c3c70	100.0	700	9	default	humanPlayer dtor: lazy log + Name::Str() + mid-order handle Resolve x3; log args pre-read into locals, Enabled via Lvl() accessor
