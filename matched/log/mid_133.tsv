@@ -1,0 +1,15 @@
+00ba2204	100.0	15	2	/O1 /Gy	Explicit default direction and conditional reversal
+00ba3163	94.7	79	15	/O1 /Oy- /Gy	Loop back edge compares esi before the move to eax
+00ba67be	100.0	6	1	/O1 /Gy	Class-specific stdcall allocation and failure cleanup
+00bafa24	100.0	7	1	/O1 /Oy- /Gy	Glyph bounds and float advance
+00bb0917	100.0	2	1	/O1 /Gy /Gz	Already matched, verified unchanged
+00bb983c	100.0	1	1	/O1 /Gy /Gz	Already matched, verified unchanged
+00bbab62	100.0	1	1	/O1 /Gy /Gz	Already matched, verified unchanged
+00bcee10	100.0	6	1	default	Rearm delay or decrement repeat timer
+00bcef50	100.0	10	1	default	Initialize ref-counted name then assign wide string
+00408aa0	100.0	4	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, verified unchanged
+00410950	100.0	1	1	default	Already matched, verified unchanged
+00416c40	100.0	25	4	default	Inline member constructors control store scheduling
+004254c0	100.0	19	3	default	Nested pair array destruction with empty iterator tag
+004389d0	100.0	4	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, verified unchanged
+004469c0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, verified unchanged

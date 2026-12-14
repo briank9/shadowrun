@@ -1,0 +1,15 @@
+00472040	100.0	6	1	default	Copy short and full names with explicit final null bytes
+00497400	100.0	7	1	default	Read byte directly when buffered else check availability and call read
+0049f770	100.0	13	1	default	Promote float two-pi to double and preserve sign for nearest turn
+004bc450	100.0	6	1	default	Release shared text, owned extra buffer and final allocation
+004cac60	100.0	7	1	default	Set and clear flag atomically around guarded callback then decrement counter
+004d9ed0	100.0	18	5	default	Advance cached head after nonthrowing assignment
+0051ca50	100.0	32	11	default	List insertion uses value copy after resolving sentinel
+00530a50	100.0	7	1	default	Validate description before converting BOOL output to bool
+0056fd00	100.0	6	1	default	Bind legacy callback after transferring eight-byte field
+005b5640	100.0	6	1	default	Invoke slot 49 for two active object ranges after base call
+005c0fb0	100.0	8	1	default	Resolve enabled event target and check type before notifying listener
+005cd3d0	91.6	41	15	default	First sum loads partial directly instead of copying elapsed time
+005e7ff0	16.8	47	15	default	Argument and loop registers swapped, two-byte shift, same control flow
+006333e0	100.0	6	1	default	Default active session with reverse-order name copies
+006543b0	100.0	11	2	default	Assign ID halves directly to reuse zero register under lock
