@@ -1,0 +1,15 @@
+0082e930	100.0	6	1	default	MATCH
+00842dd0	100.0	1	1	default	already MATCH in repo
+0088de30	100.0	14	2	default	improved from 70.2%, MATCH with separate early returns sharing false branch
+0089ffe0	100.0	7	1	default	MATCH
+008bd6e0	100.0	1	1	default	already MATCH in repo
+008c6cf0	100.0	9	1	default	MATCH
+008ea040	75.4	35	15	default	unlock address uses mov ecx and add instead of mov eax and lea ecx
+00953200	100.0	30	6	default	improved from 61.8%, MATCH using named callback slot and explicit base flag
+0097dba0	100.0	79	3	default	MATCH
+009827d0	100.0	10	1	default	MATCH
+00ac6af0	100.0	16	2	/O2 /Gy	MATCH
+00af4bb0	100.0	14	1	default	MATCH
+00bb945d	100.0	1	1	/O1 /Gy /Gz	already MATCH in repo
+004462f0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already MATCH in repo
+004466e0	100.0	10	1	default	MATCH

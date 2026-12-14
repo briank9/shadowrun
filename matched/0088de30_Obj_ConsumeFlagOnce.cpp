@@ -1,4 +1,4 @@
-// STATUS: 70.2% handle-resolve hand attempt, see hr log
+// STATUS: MATCH
 struct Obj {
   char pad_0[0x4cd];
   bool b;
@@ -33,9 +33,8 @@ bool Self::Obj_ConsumeFlagOnce()
 {
   Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
   if (!o->b) return false;
-  if (b42a && t44c.Check()) {
-    b42a = false;
-    return true;
-  }
-  return false;
+  if (!b42a) return false;
+  if (!t44c.Check()) return false;
+  b42a = false;
+  return true;
 }
