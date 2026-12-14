@@ -1,0 +1,3 @@
+004bdd70	96.1	137	60	default	Same 594 bytes with stack slot ordering and one unlock register difference. Also tried /MD, /GS-, /Ob1, no SSE2
+00517bb0	100.0	35	4	/O2 /Gy /EHsc /arch:SSE2 /MD	Append 40-byte records for child elements and an optional final handle
+005937a0	100.0	37	2	default	World load, user.constants fallback and secondary resource stream with scoped error log
