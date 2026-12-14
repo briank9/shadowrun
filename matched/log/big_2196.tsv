@@ -1,0 +1,3 @@
+00583bc0	100.0	129	12	/O2 /Gy /EHsc /arch:SSE2 /MD	hand-written vector erase; 4 dead tag byte stores = volatile struct {char x4; int} passed by ref
+00886960	82.0	235	20	/O2 /Gy /EHsc /arch:SSE2 /MD	SegmentSet::Reset (two Array resizes + handle release); only Record copy-loop address operand order differs
+0091ac20	100.0	67	1	default	HUDWeapon ctor: Vec + 4 inline _Tree-init members + 3 static Vec4 colours (template 00915560)
