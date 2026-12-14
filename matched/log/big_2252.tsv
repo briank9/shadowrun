@@ -1,0 +1,3 @@
+00a554b0	56.4	423	32	/O2 /Gy	x87 Havok quat: inlined 00a55800 body + dot3 projection + normalize4; operand-ranking diffs in 2nd half
+0042d010	87.2	506	28	default	ModeOk inline bool fixed mode-test layout; f351a0=g; if(f351a0) gave cl; Sel() accessor fixed eax reloads; else block still before epilogue
+00693370	88.3	301	8	default	PCNetwork::PartyConnection ctor (mislabelled); custom Array ResizeKeep(20) of 0x44 recs matches exactly; raw volatile member stores, plain body stores; one constant-load placement differs

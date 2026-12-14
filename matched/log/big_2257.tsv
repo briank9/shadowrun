@@ -1,0 +1,3 @@
+00b7e6c3	47.9	443	21	/O1 /Oy- /Gy	XUI timeline update; x87 + static register-ABI callees (Bezier eax, Lerp eax/ecx stdcall) right; stuck on ebx allocation of values offset
+005f33e0	100.0	138	2	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 vector::_Insert_n, element with inline copy ctor (Sub(0xff), blk=0, Assign, f24), GameAlloc noinline allocate; real size 797
+0093e4b0	87.6	232	9	/O2 /Gy /EHsc /arch:SSE2 /MD	decode loop: class op new + mid-order handle Resolve + list push_back(void* temp) + static LogSlot; stuck on early store of the push_back temp

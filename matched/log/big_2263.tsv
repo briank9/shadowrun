@@ -1,0 +1,3 @@
+00470080	100.0	0	0	default /MD	already matched (_Tree::erase)
+0049dec0	100.0	0	0	default /MD	already matched (_Tree::erase)
+0075f7b0	99.7	259	11	default	srGameType dtor; only cmp eax,ebp vs test eax,eax after InterlockedDecrement of node handle at +0x37c
