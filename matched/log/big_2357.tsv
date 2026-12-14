@@ -1,0 +1,3 @@
+00739970	100.0	1500	24	default	XUSER_PROPERTY[32] add-macro; lo/hi computed in both branches of the range test; id++ inside macro arg
+00b3f820	32.5	1800	34	/O2 /Gy	Havok _lerp2 approxTransformAt; x87 operand-pair order flipped vs original everywhere (tried term orders, dot4, array fields, /Ox, /fp:strict, member/static forms); see 00b420c0/00bd82a0
+00421f30	100.0	600	4	default	Fade(4) by-value args; read globals directly (no locals) to keep the dl/cl allocation; bool b=false; if(g) b=true; AudioLock guard for the EH state
