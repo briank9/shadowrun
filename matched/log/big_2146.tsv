@@ -1,0 +1,3 @@
+007ffa70	100.0	29	3	default	616 bytes, null guard in Array destructor before delete[]
+008aba90	100.0	85	32	default	616 bytes, const int reference to outer loop index fixed ESI and EDI reload order
+008cf830	92.0	117	60	default	616 bytes, different operand load order in two vector rotations

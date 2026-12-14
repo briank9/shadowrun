@@ -1,0 +1,3 @@
+00668b50	100.0	24	1	default	MATCH
+007a0d90	100.0	84	22	default	MATCH
+00af4c80	91.9	174	60	/O2 /Gy	x87 math matches, argument registers rotate at ProcessList and final timer uses another stack slot, 614 vs 615 bytes

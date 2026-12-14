@@ -1,0 +1,3 @@
+00770760	100.0	84	27	default	Round quadratic intermediates to float, read the discriminant again after rejection and clamp negative distances
+0078a5d0	72.6	195	60	default	616/616 bytes, SSE register and instruction ordering differs while copying colors and adding offsets.
+007e7610	100.0	18	1	default	Chained virtual stream writes use the returned stream for only two sequences
