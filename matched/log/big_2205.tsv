@@ -1,0 +1,3 @@
+00677fc0	87.0	256	37	default	PCC compat settings; hr chain gives cmp eax,ebx; tex clamp and-operand reg swap left
+006b3d20	100.0	81	4	default	dynamic_cast + align(16) float local for the and esp,-16 frame
+004f65c0	100.0	120	2	default	WS refstring loop; operator= release via nested if + inline Free (pointer loaded before heap)

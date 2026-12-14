@@ -1,0 +1,3 @@
+00b7a16b	100.0	47	1	/O1 /Gy	static XUIElementPropDef table, copy of 00b7a039
+00c1cb60	100.0	147	7	/O2 /Gy /arch:SSE2 /GS-	Havok keycode check; extern char msg (no strlen fold), success block written twice via macro
+0079a210	100.0	208	9	default	dtor: 13 deletes, Hnd.Peek()+thiscall Hnd::Get()->v7 (ecx=&handle), Array members w/ inline delete[]

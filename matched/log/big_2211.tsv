@@ -1,0 +1,3 @@
+0041c510	100.0	0	0	-	already matched
+006c4960	100.0	67	5	default	handle Resolve mid order + ring walk, unsigned short j
+008da960	100.0	77	4	default	Vec3::FromQuat euler; template 005cd520 (extern const floats, int-mask Abs, atan2f/asinf), eps load must be declared at top
