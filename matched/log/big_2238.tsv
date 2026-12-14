@@ -1,0 +1,3 @@
+004d79e0	100.0	182	9	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL map<u64,unsigned> find/erase/[]; it assigned (not init); volatile xuid read at COM call; 3 lazy "voice" log statics
+005d0460	100.0	89	4	default	sister of 005d0380; vptr padded to 8 (double member); Vec3 user copy ctor + align(16) local; 4 Mat43 Set from g_zero/g_one
+0079b530	29.3	861	40	default	real size 3471 (TSV 698); full switch written, all 31 case blocks match in order; positional score low from 36-byte length drift (case 0x1b ph CSE in esi blocks full tail cross-jump, prologue regs). check.py shows 7.4% vs 698-byte TSV

@@ -1,0 +1,3 @@
+00738230	100.0	237	17	/O2 /Gy /EHsc /arch:SSE2 /MD	Array<Entry> filter by type groups (NRVO); Array::Count() accessor fixed i/n register swap; 1st new[] out of line, 2nd inline
+005bbdc0	100.0	202	6	default	load by resolved handle id + ErrorLog + CacheIter walk; early bool for g flag (setne before id cmp), WS Free(Rc()) release, Str() accessor
+0062d320	100.0	177	7	/O2 /Gy /EHsc /arch:SSE2 /MD	really a ctor (base 0x614950 + Array<Slot> member, dtor 0x6158b0 from unwind map); listener ctor takes owner ptr, owner zeroed by sub-object ctor; static zero Vec3; float store order
