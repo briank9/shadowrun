@@ -1,4 +1,4 @@
-// STATUS: 81.5% handle-resolve hand attempt, see hr log
+// STATUS: MATCH
 struct Cls;
 struct Type { bool IsA(Cls* c); };
 extern Cls* g_1279d84;
@@ -22,10 +22,14 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   return 0;
 }
 
+namespace gaia {
+struct AIStimulus {
+  void vf0A(P* p);
+};
+}
+
 namespace sr {
-struct srAIStimulus {
-  unsigned h;   // +0x0
-  void Ext(P* p);
+struct srAIStimulus : gaia::AIStimulus {
   void vf0A(P* p);
 };
 
@@ -34,6 +38,8 @@ void srAIStimulus::vf0A(P* p)
 {
   unsigned hv = p->h;
   Obj* o = Resolve(&g_HandleTable[hv & 0xffff], hv);
-  if (o && o->type->IsA(g_1279d84)) Ext(p);
+  if (o)
+    o->type->IsA(g_1279d84);
+  gaia::AIStimulus::vf0A(p);
 }
 }

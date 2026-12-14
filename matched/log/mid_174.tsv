@@ -1,0 +1,15 @@
+00505c40	88.6	144	15	default	Destination induction pointer uses another field offset, changing store displacements
+00535740	100.0	10	1	default	Device texture creation and debug report
+005365a0	100.0	7	1	default	Wrap index buffer when discard requested or full
+00537200	100.0	11	1	default	Stack FPStateSaver preserves exception cleanup around COM call
+00560700	100.0	0	1	default	already matched, checked
+00561ed0	100.0	6	1	default	Initialize empty tree then construct next member
+0059cf10	100.0	9	1	default	Serialize point data and reference at depth zero
+005a4350	100.0	7	1	default	Propagate squad flag to eligible members
+005b2bf0	100.0	7	1	default	Write condition fields and embedded data
+005bd7a0	100.0	10	2	default	Priority equality as fallthrough before virtual value comparison
+005c1080	100.0	6	1	default	Copy event range and check threshold crossing
+005c51f0	100.0	9	1	default	Free rejected temporary threat after target selection
+006452b0	100.0	0	1	default	already matched, checked
+00646480	100.0	1	1	default	already matched, checked
+00667fb0	100.0	0	1	default	already matched, checked

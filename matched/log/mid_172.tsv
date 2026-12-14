@@ -1,0 +1,15 @@
+0077d0f0	100.0	12	1	default	Initialize both fields in base before registering addresses in derived constructor
+007a0120	100.0	10	1	default	Write four eight-byte fields for older sector formats
+008326c0	100.0	7	1	default	Copy a lazily initialized FLT_MAX vector to the command target
+00837d30	100.0	1	1	default	already matched
+0083eb00	100.0	13	1	default	Translate ID for base read then read two fields using original ID and version
+0083edb0	100.0	0	1	default	already matched
+008c9aa0	100.0	7	1	default	Convert xyz to an aligned four-vector and update the attached object
+00958f90	100.0	10	1	default	Improved 81.5 to exact by making the base handler unconditional after the optional type check
+00989ba0	0.0	10	0	default	CRT hand-written asm, skipped
+0098a410	100.0	8	1	/O2 /Gy /GS-	Use property put by reference for dispatch and unknown variant types
+00a8e380	100.0	3	1	default	Use hkLocalArray for 12-byte records allocated from thread memory
+00b3d450	100.0	32	6	/O2 /Gy	Volatile w preserves the intermediate product store before cos replaces it
+00b85bb2	100.0	8	1	/O1 /Oy- /Gy	Dispatch to resolved window or use DefWindowProcW for WM_IME_SETCONTEXT
+00ba2a9e	100.0	19	3	/O1 /Oy- /Gy	Cast packed ARGB channels to unsigned char then normalize and send RGBA
+00ba673b	100.0	11	1	/O1 /Oy- /Gy	Set flag and create a 128 by 128 resource only on cache miss
