@@ -1,0 +1,3 @@
+006bbad0	100.0	39	8	default	Negate fabsf(time) <= epsilon with intrinsic fabs to preserve SSE compare order, promote the first factor to double
+00788e20	100.0	82	8	default	Scope the temporary string and pass a literal by const reference for stack reuse, assign the XOR seed before copying the ID
+008835f0	100.0	71	9	default	An inline unsigned short GetId reproduces both movzx instructions, named hkPropertyValue locals preserve register pushes
