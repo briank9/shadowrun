@@ -1,0 +1,3 @@
+0083d570	100.0	600	4	default	State_Tree vf32; vcall arg via named local fixed late edi push; volatile int read for test eax,eax
+00ae4e60	21.7	1500	19	/O2 /Gy	register-arg static (ecx=m eax=d esi=out, t on stack); x87 order/CSE stuck under SP1, probably RTM-built Havok (RTM not installed)
+004d0940	100.0	700	7	/O2 /Gy /EHsc /arch:SSE2 /MD	CellBlock 005277b0 template; 2nd array via inline new[](size,HeapVal) throwing std::bad_alloc; Realloc(int n,int keep) by value; n,m declared at function top

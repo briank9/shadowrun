@@ -1,0 +1,3 @@
+008427d0	100.0	86	1	default	sister of 00840290/0080faa0; static Max Vec3 guard + != in double, Rand range
+00ae5790	44.0	712	48	/O2 /Gy	x87 circumsphere, static reg-arg (p0 stack, p1 ecx, p2 edx, out esi); missing a double fstp of the two lengthSquared scalars
+00b794ab	96.8	155	5	/O1 /Gy	XUI propdef static table (template 00b79bf0); push 6 scheduling only
