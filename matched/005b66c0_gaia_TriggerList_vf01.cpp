@@ -1,18 +1,14 @@
-// STATUS: 99.1% only the Read vcall temps differ (orig vptr in eax + &n in ecx, ours vptr in edx + &n in eax)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-// gaia::TriggerList::vf01 (Load): base load, then for version <= 0 the 16-bit trigger count and each trigger
-// created from the archive (error-log local), its handle pushed onto the std::list at +0xc.
+// gaia::TriggerList::vf01 (Load): base load, the trigger count as a 16-bit value, then every trigger object
+// is created from the stream with an error-log local and its id pushed onto the list at +0xc.
 #define _SECURE_SCL 0
 #include <list>
 #include <new>
-extern void* DAT_011e86d8;
-void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
-void __stdcall _eh_vector_destructor_iterator_(void* p, unsigned int size, int count, void (*dtor)(void*));
+
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
-void StrBuf_Release(void* p) throw();
-extern void* g_mem_tag_0x11e86d8;   // DAT_011e86d8
-int Stub_ReturnZero_004811c0(const wchar_t* msg);
-extern int DAT_01279d6c;
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
+extern void* DAT_011e86d8;
 
 template<class T> class GameAlloc {
 public:
@@ -39,80 +35,74 @@ public:
 template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
 template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
 
-struct ArrHolder {
-  void* p;
+struct StrBuf {
+  char* s;
+  ~StrBuf();                                              // 0x40114f
+  static void operator delete[](void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+};
+struct MsgArray {
+  StrBuf* p;
   int cap;
-  ArrHolder() { p = 0; cap = 0; }
-  ~ArrHolder() {
-    if (p) {
-      char* base = (char*)p - 4;
-      int cnt = *(int*)base;
-      _eh_vector_destructor_iterator_(p, 4, cnt, StrBuf_Release);
-      Mem_FreeOrRelease(base, g_mem_tag_0x11e86d8);
-    }
-  }
+  MsgArray() : p(0), cap(0) {}
+  ~MsgArray() { if (p != 0) delete[] p; }
 };
-
 struct ErrorLog {
-  ArrHolder arr;
+  MsgArray msgs;
   int count;
-  char buf[0x6618 - 0x10];
-  ErrorLog() { count = 0; Reset(); }
-  void Reset();     // 0x48e5b0
-  void Report();    // 0x48e5a0
-  virtual ~ErrorLog() throw() {}
+  char buf[0x6608];
+  ErrorLog() : count(0) { Reset(); }
+  virtual ~ErrorLog() {}
+  void Reset();                                           // 0x48e5b0
+  void Spew();                                            // 0x48e5a0
 };
+int __cdecl Debug_Assert(const wchar_t* msg);             // 0x4811c0
 
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void v4(); virtual void v5();
-  virtual void Read(void* p, int n);                // +0x18
+  virtual Stream& Read(void* p, int n);                      // slot 6 (0x18)
 };
-struct Ctx {
+struct Rec {
   char pad_0[0xc];
-  int count;            // +0x0c
+  int count;                                              // +0xc
 };
-struct Loaded {
-  int pad_0;
-  unsigned handle;      // +0x4
+struct SerObj {
+  int f0;
+  unsigned id;
 };
-Loaded* Serial_CreateObjectFromClass(Stream* s, ErrorLog* log, int n, int cls);   // 0x46dfc0
+struct ClassInfo;
+struct Id { unsigned v, pad; };
+extern ClassInfo* g_triggerClass;                         // 0x1279d6c
+SerObj* __cdecl Serial_CreateObjectFromClass(Stream* s, ErrorLog* log, int flags, ClassInfo* c);   // 0x46dfc0
 
-struct HRef {
-  unsigned h;
-};
-typedef std::list<HRef, GameAlloc<HRef> > HList;
-template<> HList::_Nodeptr HList::_Buynode(_Nodeptr, _Nodeptr, const HRef&);
-template<> void HList::_Incsize(size_type);
-
-struct TrigBase {
-  void vf01(Stream* s, int id, Ctx* c);   // 0x46d8a0
-};
+typedef std::list<unsigned, GameAlloc<unsigned> > L;
 
 namespace gaia {
-struct TriggerList : TrigBase {
+struct Base {
+  void vf01(Stream* s, const Id& a, Rec* r);                    // 0x46d8a0
+};
+struct TriggerList : Base {
   char pad_0[0xc];
-  HList list;           // +0xc
-  void vf01(Stream* s, int id, Ctx* c);
+  L list;                                                 // +0xc
+  void vf01(Stream* s, const Id& a, Rec* r);
 };
 
 // FUNCTION: 005b66c0
-void TriggerList::vf01(Stream* s, int id, Ctx* c)
+void TriggerList::vf01(Stream* s, const Id& a, Rec* r)
 {
-  TrigBase::vf01(s, id, c);
-  if (c->count > 0) return;
-  int n = 0;
-  s->Read(&n, 2);
-  for (int i = 0; i < (unsigned short)n; i++) {
-    ErrorLog log;
-    Loaded* o = Serial_CreateObjectFromClass(s, &log, 4, DAT_01279d6c);
-    if (log.count > 0) {
-      log.Report();
-      if (Stub_ReturnZero_004811c0(L"failed load, check spew log")) __debugbreak();
+  Base::vf01(s, a, r);
+  if (r->count <= 0) {
+    unsigned n = 0;
+    s->Read(&n, 2);
+    for (int i = 0; i < (unsigned short)n; i++) {
+      ErrorLog log;
+      SerObj* o = Serial_CreateObjectFromClass(s, &log, 4, g_triggerClass);
+      if (log.count > 0) {
+        log.Spew();
+        if (Debug_Assert(L"failed load, check spew log")) __debugbreak();
+      }
+      list.push_back(o ? o->id : 0);
     }
-    HRef r;
-    if (o != 0) r.h = o->handle; else r.h = 0;
-    list.push_back(r);
   }
 }
 }
