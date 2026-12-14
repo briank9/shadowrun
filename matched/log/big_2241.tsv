@@ -1,0 +1,3 @@
+00bd0850	100.0	129	7	/O2 /Gy /EHsc /arch:SSE2 /MD	image resample contrib list (new[] w/ bad_alloc); buf+i*span strength-reduced
+006342e0	100.0	15	2	default	lazy-log sister of 006345a0; log ptr read before the flag store
+00663da0	100.0	208	10	default	lazy-log + inline ring push; r=true AFTER the signal call in the push branch; t40 copied field-wise through a pointer

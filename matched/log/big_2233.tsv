@@ -1,0 +1,3 @@
+00831040	100.0	161	5	default	CacheIter walk + switch; forceinline R(e) {Holder* h=e->holder; ...} gives mov esi,[esi+1d8]; lea ecx
+008e53c0	97.3	612	34	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 std::list find-or-push_back; new-value ctor store order (name/vptr/hd.b) left
+0086a7f0	75.0	463	24	default	slot compare as unsigned __int64 fixed loop/spills; remaining one-step eax/ecx/edx rotation after Raise() (a1/a2 load order)
