@@ -1,0 +1,3 @@
+0047f480	97.0	900	15	default	inline w_memcpy (Put) for fixed fields, string writes reg alloc differ
+007ab1d0	100.0	600	13	default	Clamp helper vs ternary picks the two clamp layouts; f8a0 += p->f34 fixes addsd dest; !(fabsf(x) <= eps)
+0097fa70	100.0	230	7	default	if(f27d==0){...}else tail-vcall; f27c read twice directly (no local) keeps it in bl

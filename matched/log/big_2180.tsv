@@ -1,0 +1,3 @@
+008d03a0	100.0	900	17	default	Color local Set(0xff) then overwritten; 2nd team compare needs volatile field reads
+00936140	100.0	420	8	default	8 separate Vec members (array gives eh vector ctor); static Vec2 from extern const g_zero; DefCol static
+009770a0	100.0	300	2	/O2 /Gy /EHsc /arch:SSE2 /MD	twin of 00977330; decrement as a for loop (unrolled RMW adds, no cached counts)

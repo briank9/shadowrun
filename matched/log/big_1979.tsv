@@ -1,0 +1,3 @@
+00466f70	100.0	110	25	default	double locals for the shared half-products fix xmm/slot allocation
+004e5a50	100.0	49	14	default	float two = g_two at top of function
+00599a00	100.0	297	10	default	TryExecute(9 args, ret 0x24) takes most pushes; vf210 has only the hidden ret ptr; pos at function scope
