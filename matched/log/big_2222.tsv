@@ -1,0 +1,3 @@
+00419200	100.0	130	5	default	XUI menu input; per-branch calls for tail-merged pushes, Query_GetValueIfOk static (al reg arg)
+00444680	89.9	11839	36	default	CStats::vf12; static Wrap/Query reg-arg helpers in file, ScreenId by-value struct for mov eax,4; handle copy regs + final sete unsolved
+008a6940	100.0	150	4	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL _Insert_n, E{24B, copy ctor copies 0,8,c,10; operator= throw() drops the -1 state store before fill}
