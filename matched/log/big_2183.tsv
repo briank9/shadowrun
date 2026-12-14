@@ -1,0 +1,3 @@
+00bdf7a0	31.0	256	14	/O2 /Gy	Havok x87 angular jacobian batch; structure right, x87 register scheduling differs (commutative order not source-driven)
+00c1c2c0	33.7	121	11	/O2 /Gy	Havok x87 accumulator apply; all but 3 x87 insn-selection spots match (rest shifted)
+00a8e0f0	97.4	388	32	/O2 /Gy	Havok bv-agent partner list sync (hkArray removeAtAndCopy/expandAt, dispatcher getNewCollisionAgent); only fnptr/arg regs of createFunc call differ

@@ -1,0 +1,3 @@
+005db8f0	100.0	45	5	default	Grid query; p -= min in place, cell/16 locals before iy
+00897c90	99.7	394	34	default	Resolve mid + forceinline o->Flagged()/SetTimer(ctx->f3a8) removed zero-reg; result spilled to arg a slot instead of m slot
+00a95c30	95.5	290	16	/O2 /Gy	hkpGskBaseAgent::getClosestPoint from sister 00a962e0; x87 body matches, prologue gsk.init byte-load order differs

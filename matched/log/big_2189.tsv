@@ -1,0 +1,3 @@
+00936c20	100.0	35	1	default	serializer, vector counts in dead arg slot
+006707e0	98.0	276	29	default	masked seq add needs int temp; push/lea order + log eax/ecx swap left
+007d0780	93.6	321	26	default	and esp,-8 frame with ebp reused = iterator 8-aligned via __int64 union (not declspec align); 3 reg/sched diffs left
