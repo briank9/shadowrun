@@ -1,0 +1,15 @@
+00888580	100.0	32	8	default	Pair returned by value with empty destructor, implicit copy
+008885d0	100.0	5	1	default	Clamped pair returned by value, implicit copy
+00888620	100.0	4	1	default	Clamped pair returned by value, implicit copy
+008c9dd0	100.0	1	1	/O2 /Gy	Already matched, verified unchanged
+008dc000	100.0	1	1	/O2 /Gy	Already matched, verified unchanged
+008f9450	100.0	6	1	default	Conditional dispatch with shared zero float argument
+00925a20	100.0	5	1	default	Local Vec4 with chained assignment passed by value
+00946000	100.0	7	1	default	Releases elements then array, real size 75 (TSV 72)
+00948910	100.0	12	1	default	Change constructor with optional owner and target IDs
+00984f40	100.0	20	4	default	Separate early rejection branch fixes ESI and EDI assignment
+00a4d860	100.0	5	1	default	Table constructor obtains allocator from thread local storage
+00a9fd20	100.0	5	1	/O2 /Gy	Aligned Vec4 temporary copied without SSE2
+00acc130	100.0	12	1	default	Static helper with register argument, real size 78 (TSV 72)
+00b74219	100.0	6	1	/O1 /Oy- /Gy	Stack Vec3 with memberwise reads then struct copy
+00b74261	100.0	5	1	/O1 /Oy- /Gy	Stack Vec3 with memberwise reads then struct copy
