@@ -1,0 +1,3 @@
+0057e510	100.0	600	16	default	MATCH; partition from 0057e100 template, align(16) V4 with ctor, (unsigned) x87 inline ftol
+0057e7a0	100.0	30	1	default	MATCH; twin of 0057e510 (key = k, else 0xffffffff)
+00b380b0	19.2	414	60	/O2 /Gy	only diff lea vs mov imm for calcPerp index constants (2-byte shift); rest identical (difflib ratio 0.987)

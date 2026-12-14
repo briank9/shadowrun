@@ -1,0 +1,3 @@
+007a1fc0	100.0	164	3	default	srSector ctor: Timer/Vec/Arr/deque/Handle/7 lists, forceinline handle Release (mid order)
+0047b3f0	100.0	149	4	default	lazy resource log + String + Ref/RingQueue drain loop; res pointer member volatile (reloaded each use)
+004f8330	100.0	227	22	/O2 /Gy /EHsc /arch:SSE2 /MD	sister of 004f8190 + handle Resolve (pre order) + align(16) Mat copy; pos offset as Vec3(m.tx + p.x, ...) from a copy-ctor copy, mgr hoisted
