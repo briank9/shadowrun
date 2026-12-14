@@ -1,0 +1,15 @@
+006404d0	100.0	21	4	default	Numeric ID bases before moniker and a member index after the port vtable
+00646db0	100.0	1	1	default	already matched, checked
+0065a5d0	100.0	0	1	default	already matched, checked
+0066a300	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Imported UTC conversion and formatted output preserve original day adjustment
+00682330	100.0	0	1	default	already matched, checked
+00685eb0	100.0	12	2	default	Advance client iterator after dynamic cast before state check
+00686670	100.0	7	1	default	Placement copy over aligned 88-byte user records with multiple inheritance
+00689060	100.0	4	1	default	Placement fill loop over 88-byte user records
+006b68e0	100.0	4	1	default	Table reference member teardown before LayerInstance
+006b7150	100.0	13	2	/O2 /Gy /EHsc /arch:SSE2 /MD	Signed masked sample avoids x87 unsigned conversion path
+006b7320	100.0	23	4	default	Aligned aggregate initialized by three float components keeps all three SSE loads
+006b8dd0	100.0	5	1	default	Member cleanup at offset 0xe4 followed by base teardown
+006ba280	100.0	5	1	default	TableRef member cleanup precedes SortedPrimitive destructor
+006ca840	100.0	5	1	default	TableRef member cleanup precedes Renderer destructor
+00736250	100.0	12	1	/O2 /Gy /EHsc /arch:SSE2 /MD	VS2005 vector push_back followed by Flush
