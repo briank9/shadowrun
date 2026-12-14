@@ -1,0 +1,15 @@
+00bb4289	100.0	7	1	/O1 /Oy- /Gy	Four masked components and by-value return
+00bba6e5	100.0	0	1	/O1 /Gy /Gz	already matched, checked
+00be3010	100.0	27	6	/O2 /Gy	Advance record cursor then write fields relative to next entry
+00bf02c0	100.0	5	1	/O2 /Gy	Same floating record layout with 80-byte cursor advance
+004158f0	100.0	22	2	default	Base and derived loops unroll into ordered zero stores
+00428530	100.0	0	1	default	already matched, checked
+00435540	100.0	1	1	default	already matched, checked
+00472160	100.0	51	11	default	Explicit null on stream allocation failure avoids carrying result through calls
+004804a0	100.0	6	1	default	Cache worker and wait handle before checking volatile stop flag
+00490c60	100.0	13	1	default	Release shared string and optionally decommit and free page
+004a2710	100.0	39	7	default	Separate member initializers for 4 and body stores for flags and zeros
+00509fa0	100.0	7	1	default	Chained stream reference for three 16-bit fields
+00529fb0	100.0	42	12	default	Signed flags give full-width AND before low-byte compare
+0052b890	100.0	16	3	default	Conditional local overwrite keeps bit extraction shared
+005320d0	100.0	10	1	default	Buffer lock and unlock use stdcall virtual methods

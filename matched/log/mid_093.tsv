@@ -1,0 +1,15 @@
+008285e0	100.0	14	1	default	Inline temporary Key before base call and two version-gated reads
+00849240	100.0	9	1	default	Fieldwise assignment emits x87 float and double copies even with SSE2 enabled
+00849840	100.0	8	1	default	48-byte stride with 12-byte vector member copy and placement new null check
+0084a2c0	100.0	6	1	default	Placement copy of one record into count destinations with unsigned count > 0
+0085e6a0	100.0	27	3	default	Cache head pointer then select temporary end iterator or local iterator by ternary
+0086ea70	100.0	9	1	default	Gust base call and handle resolution preceding four-argument Apply
+0087cd20	100.0	1	1	default	already matched
+0087d900	100.0	10	1	default	Write xor as two complemented masks before signed float conversion
+00883250	100.0	13	2	default	Cache manager pointer before testing requested active state
+0088d170	100.0	1	1	default	already matched
+00890860	100.0	0	1	default	already matched
+00890b90	100.0	1	1	default	already matched
+00899b60	100.0	1	1	default	already matched
+008df420	100.0	1	1	default	already matched
+00948e20	100.0	19	1	default	Vtable identifies PlayerAlignmentChange with multiple-inheritance identifier at +0x10
