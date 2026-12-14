@@ -1,0 +1,15 @@
+004346a0	100.0	6	1	default	Return one on any changed value or flag, zero on full equality
+00441980	100.0	1	1	default	already matched
+0044e630	100.0	1	1	default	already matched
+0045c2f0	100.0	13	2	default	Tag before flag assignments selects EAX for index
+0045e880	100.0	1	1	default	already matched
+00475230	100.0	6	1	default	RAII guard around bool-returning state call
+00480270	100.0	18	3	default	Guard and distinct success values keep BL live through unlock
+00485d10	100.0	34	5	/O2 /Gy /EHsc /arch:SSE2 /MD	Standard map find with unsigned 64-bit key
+00487f60	100.0	9	2	default	Volatile state forces both word loads before XOR
+0048aa50	100.0	5	1	default	Destroy sixteen 28-byte elements before deleting critical section
+0048c860	100.0	7	1	default	Destroy refcounted entry members from truncation index forward
+004a6ca0	100.0	7	1	/Od /Gy	Unoptimized type test and local derived pointer before base acceptance
+004ac520	100.0	5	1	default	Construct polymorphic slot then initialize embedded blend
+004b0cc0	100.0	11	1	default	Named return value constructed in caller-provided string storage
+004b8ad0	100.0	1	1	default	already matched
