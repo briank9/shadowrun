@@ -1,0 +1,3 @@
+00bdfd20	60.0	1500	52	/O2 /Gy	Havok 1d-linear jacobian builder; structure/frame/stack slots identical (872 bytes), only x87 commutative tie-break operand order differs (bodyA cross, bodyB rotate, first dot3); insensitive to source operand order and local names
+00be2290	28.5	600	45	/O2 /Gy	same builder inlined in a 3-row do-while over identity rows (count in [esp+10], x87 0/eps kept in regs, A/B/jac hoisted); in-ptr register in prologue + x87 tie-break order differ (878 vs 872)
+0080e9f0	100.0	130	6	default	MATCH: Bot_Search template; TryExecute 9 args with R MakeR() by value; a->ground read via inline accessor fixed load order
