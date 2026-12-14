@@ -1,0 +1,3 @@
+00633d00	100.0	16	2	default	three lazy LogObj statics in one fn (shared guard); int lv local for first two compares
+00655d00	100.0	583	37	default	LockGuard+2 lazy logs; KeyRec out-buffers as 2 fn-scope locals + Key union w/ char array (GS order); key via inline Id() return
+00877820	86.5	365	24	default	Spawner: 3 handle resolves + new OrderFormsrEvent (template 007ae4d0, inline op new w/ bad_alloc); stuck on whole-function esi/edi swap + 4-byte frame slot shift

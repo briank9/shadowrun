@@ -1,0 +1,3 @@
+00541e10	82.0	112	9	default	Camera ctor: Group base + Array/Vec members + HRef Release + two inline Array::Resize; only Elem96 copy-loop src-pointer add order differs
+009467d0	97.6	355	21	/O2 /Gy /EHsc /arch:SSE2 /MD	Src::Build(Factory*): Create graph, 2x Array::Resize, new Node loop, new int[] counts, real STL vector push_back; scratch-register naming in 3 loops
+00941320	25.5	464	23	default	lazy peterbu log + Array<Array<HRef>> operator[] (gives the add-chain CSE) + WS temps + OrderFormsrEvent spawn; remaining = stack-slot assignment (param-home reuse) and ebx/ebp swap

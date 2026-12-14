@@ -1,0 +1,3 @@
+00534170	100.0	0	0	-	already matched (existing STATUS: MATCH file)
+005b9af0	100.0	0	0	-	already matched (existing STATUS: MATCH file)
+00728280	97.4	522	27	/O2 /Gy /EHsc /arch:SSE2 /MD	Shadow canvas/camera setup loop (Vec PushBack + class op new ctor throw()); only scissor-inset register allocation differs

@@ -1,0 +1,3 @@
+005c60c0	100.0	200	2	default	serializer, EncounterList FindIdx template + WS loop push_back
+006d7a70	100.0	900	13	default	Vec3 BY VALUE into inline Xform fixed add order; s loaded before h fixed regs
+00716220	100.0	600	5	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL _Insert_n; E has char buf (/GS biased-ebp frame), inline WS dtor at +0xa4, operator= throw()
