@@ -1,0 +1,3 @@
+0064fd30	73.1	140	4	default	MATCH; real size 1120 (TSV 819), check.py shows 73.1% on the truncated range, full bytes verified
+0067f2f0	100.0	71	1	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH; real STL _Tree::erase copy of 0041c510 with V size 0x13c; real size 825 (TSV 819)
+006f22a0	100.0	559	31	default	MATCH; SyncLock + hkBool top-test loop + align(8) Keys{Key8,Key16} local + Field<T>{a,b,v}::Set forceinline

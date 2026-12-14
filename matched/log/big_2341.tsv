@@ -1,0 +1,3 @@
+0059c880	100.0	138	4	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL vector<HRef> push_back (POD struct -> out-of-line _Uninitialized_fill_n); each loop in its own {} block for slot reuse
+00bc8e20	100.0	152	6	default	V3 operator- temps + MulAdd helper (unrounded mul-add), align(8) double local, bool a^b, moved-block written out at every exit
+00bd32f0	100.0	231	9	default	Vec3 statics (Max/Zero guard), memberwise Vec3 copy, noinline FromVec in file (cvtss2sd mem reloads), *out = Vec3(yaw,pitch,len), local copy of target before operator-
