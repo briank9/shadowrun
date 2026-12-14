@@ -1,0 +1,3 @@
+008de190	100.0	403	40	default	Vec3 a(center), b(a); a+=e; b-=e via indexed (&x)[i] loops keeps the stack stores; HandleEntry align(8) for slot
+00952880	100.0	51	1	default	stream writer: inline WriteOpt helpers (char null flag in dead arg slot)
+0077f150	99.0	264	28	default	only stack slots of spilled h and Vec3 v swapped; ternary ref to m->r[3] gives add eax,0x24; key via unsigned short local
