@@ -1,0 +1,3 @@
+0079b320	100.0	32	2	default	Load the selected profile resource and pass the alternative-layout flag by byte
+009386b0	100.0	17	1	default	Use nine vector members with a nonthrowing range destructor and allocator deallocation
+00949ce0	100.0	21	1	default	Scope the two static log slots independently, then serialize copied fields at 16, 8 and 32 bits

@@ -1,0 +1,3 @@
+00475c70	100.0	91	2	default	Scoped locks, game Array resize and explicit reference header local for final release
+0086e480	93.6	237	59	default	516/516 bytes, second handle test branches reversed and ebx cleared before dispatcher lookup instead of in event setup
+00977fb0	99.6	169	60	default	516/516 bytes, only final ShiftWordsBack argument load and push use edx instead of ecx
