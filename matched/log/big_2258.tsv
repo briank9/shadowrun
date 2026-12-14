@@ -1,0 +1,3 @@
+00b3abf0	80.3	480	20	/O2 /Gy	Havok cone fan build w/ hkInplaceArray<Face*,100>; ints/flow match, x87 mul4/dot3 operand order differs
+004426d0	100.0	124	3	default	MATCH implicit copy ctor emitted via #pragma inline_depth(0) + forceinline member copy ctors
+009804e0	18.6	387	19	default	structure right; r spilled/c in bl and ebp=2 reg alloc differs (frame 0x24 vs 0x20)
