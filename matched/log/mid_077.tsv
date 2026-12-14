@@ -1,0 +1,15 @@
+0046e920	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+0048cf20	100.0	11	1	default	Resize or shrink then copy reference pairs
+0048d020	100.0	8	1	default	Empty virtual destructor with four nonthrowing member destructors
+0048f8e0	100.0	7	1	default	Normalize byte to bit then flush a full buffer
+004903a0	100.0	7	1	default	Write length from a separate local and then nonempty string
+004980c0	100.0	14	2	default	Compute next state locally and reload saved word on zero
+004a3c40	100.0	6	1	/Od /Gy	Unoptimized virtual calls with local holder pointer
+004a9da0	100.0	7	1	default	Emit presence byte through inline stream helper
+004df2e0	100.0	10	1	default	Erase tree and reset sentinel links under lock
+005116f0	100.0	13	1	default	Real size 89 (TSV 82), forward to children beginning at index 1
+0052f170	100.0	15	2	default	Pair member constructor schedules zeroing after vptr
+005323e0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+00536840	100.0	8	1	default	Index buffer lock with byte offsets and 16-bit count
+0055cb30	100.0	7	1	default	Pass two query results and eight forwarded arguments
+005865e0	100.0	7	1	default	Nonthrowing StrRef member destructors run in reverse order
