@@ -1,0 +1,3 @@
+007ad000	31.7	604	24	default	all code identical except double copy fld/fstp vs original movsd (4-byte shift); tail via __forceinline helper in both branches fixed ebx/epilogue
+00b25b20	11.8	900	22	/O2 /Gy	hkp3AxisSweep AABB->uint16 quantize; x87 op sequence matches, union copy u.q=x.m_quad keeps the dead w path; stuck on esi/edx param regs + temp slot order (like sister 00b25db0)
+006e0a20	100.0	420	6	default	MATCH real size 658 (TSV 651); game Array<WS>::Resize(1) x2 forceinline; Finder inside inline Lookup() moved the new[] temp into the info arg slot
