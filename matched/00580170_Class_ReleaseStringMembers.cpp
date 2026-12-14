@@ -1,0 +1,20 @@
+// STATUS: MATCH
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+extern void __stdcall Mem_FreeOrRelease(void*, void*) throw();
+extern void* g_heap;
+struct String {
+  wchar_t* data;
+  ~String() {
+    if (data && InterlockedDecrement((long*)data - 1) == 0)
+      Mem_FreeOrRelease((long*)data - 1, g_heap);
+  }
+};
+struct Record {
+  String first, second;
+  int value;
+  String third;
+  ~Record();
+};
+
+// FUNCTION: 00580170 ??1Record@@QAE@XZ
+Record::~Record() {}

@@ -1,0 +1,15 @@
+007ab420	100.0	34	8	default	Reload handle through a volatile reference and use a distinct output vector
+007af7c0	100.0	1	1	default	already matched
+007c00a0	100.0	8	1	default	Reuse a single double timestamp for hourly resets and one-second retries
+007c5260	100.0	6	1	default	Reload handle before the volatile pair copy and forward two floating-point arguments
+007ec480	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+00830fa0	100.0	12	1	default	Case 10 after case 3 with shared return, real size 160 (TSV 118)
+008bf6b0	100.0	7	1	default	Release an inline pointer array via virtual slot four before the base destructor
+00b6fd80	100.0	11	2	/O2 /Gy	Aligned record pointer and ordered vector component clears under x87
+00b8221e	100.0	8	1	/O1 /Gy	Class array operator new emits a size overflow check before copying pairs
+00b9b13d	100.0	8	1	/O1 /Gy	Save source range and metadata before allocating a terminated wide substring
+00bcc880	100.0	13	1	default	Single switch over numeric formats and FourCC codes, real size 245 (TSV 118)
+00439f70	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+00457150	100.0	15	1	/O2 /Gy /EHsc /arch:SSE2 /MD	VS2005 std::_Temp_iterator<int> output with a specialized temporary buffer release
+0048ee80	100.0	62	4	default	Error list append after breakpoint, real size 638 (TSV 119)
+0049d780	100.0	25	3	/O2 /Gy /EHsc /arch:SSE2 /MD	VS2005 set destruction with the game allocator releases the registry before the service
