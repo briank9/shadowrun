@@ -1,0 +1,15 @@
+00537050	100.0	4	1	default	Guard device slot 61 and return value written to its output parameter
+0058a980	100.0	7	1	default	Translate ID for base WorldModel read before three legacy eight-byte fields
+00599cc0	100.0	0	1	default	already matched
+005b1920	62.3	61	15	default	Iterator tag loaded once for three pushes instead of reloaded for each
+005bc360	100.0	6	1	default	Use aligned cache iterator to compare each entry address
+005ca260	100.0	8	1	default	Scan cached children for any true result from virtual slot 0x63
+00619280	100.0	8	1	default	Lock before lower-bound lookup with an unsigned 64-bit key
+00643c30	100.0	0	1	default	already matched
+00643ea0	100.0	1	1	default	already matched
+006440d0	100.0	1	1	default	already matched
+00644840	100.0	1	1	default	already matched
+00644cd0	100.0	0	1	default	already matched
+0065a470	100.0	11	1	default	Advance the list before invoking two listener callbacks and save the new range
+0067cf80	100.0	21	2	default	Initialize base transaction, embedded network addresses and derived connection index
+006925d0	100.0	0	1	default	already matched

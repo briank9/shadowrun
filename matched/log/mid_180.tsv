@@ -1,0 +1,15 @@
+00908580	100.0	6	1	default	Initialize field block and reset elapsed time
+0090e5d0	100.0	13	1	default	Float trigonometric wrappers on scaled rotation
+0093d840	100.0	8	1	default	Count bits for selected network recipient
+00958dd0	100.0	8	1	default	Initialize stimulus flags and time before base setup
+00984f90	100.0	38	13	default	Resolve filter and body first then copy listener pair into a local
+00988150	100.0	43	8	default	Reload handle at close and memset the eight-byte identifier under lock
+00b3ab80	89.6	41	15	/O2 /Gy	The first zero store precedes the EDI save and load
+00b7e197	100.0	8	1	/O1 /Oy- /Gy	Update slot ownership and cache the last key
+00b8cfe4	100.0	8	1	/O1 /Oy- /Gy	Release prior player and pass a local playback rectangle
+00b996a3	100.0	19	4	/O1 /Gy	Postincrement node index before setting chain links
+00bab92f	100.0	25	2	/O1 /Oy- /Gy	Release bucket chains and clear counters under table lock
+00bb2867	100.0	10	1	/O1 /Oy- /Gy	Scale signed font metric after optional rounded adjustment
+00bb28d1	100.0	5	1	/O1 /Oy- /Gy	Scale alternate metric and use second thickness adjustment
+00424460	100.0	32	9	default	Grouping the three fields at offset 0x68 controls constructor store scheduling
+0043dd80	100.0	0	1	default	already matched, checked
