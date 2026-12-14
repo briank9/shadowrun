@@ -1,0 +1,15 @@
+0047bea0	100.0	7	1	default	Post-increment the shared count and reread it after the first-use setup calls
+004827d0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, rechecked unchanged
+004904b0	100.0	7	1	default	Write a copy of the unsigned length before conditionally writing the string and terminator
+004ac710	100.0	9	1	default	Copy count into a local before passing by reference, then reread it on each loop test
+004b63f0	100.0	26	5	default	Pass capacity by const reference with index by value to an inline helper
+004be170	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Throw bad_alloc in the class allocator and inline the derived request constructor
+004cc9c0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, rechecked unchanged
+004cfcc0	100.0	1	1	default	Already matched, rechecked unchanged
+00531c30	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, rechecked unchanged
+0058a500	100.0	8	1	default	Named finder in a dead argument slot before base deserialization and a 48-byte matrix read
+0058a9f0	100.0	0	1	default	Already matched, rechecked unchanged
+005aa9f0	100.0	7	1	default	Local finder before the action base call and separate field and string reads
+005aaa90	100.0	11	1	default	Switch cases 4 and 5 share a virtual call with a bool argument, then case 3
+005ac8d0	100.0	5	1	default	Same serializer shape as Action_Misc with the condition base and a temporary string reader
+005b55e0	100.0	9	1	default	Two virtual dispatch loops rechecking each end pointer, real size 90 (TSV 83)

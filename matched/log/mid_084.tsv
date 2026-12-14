@@ -1,0 +1,15 @@
+007dbaf0	100.0	10	1	default	Inline Key temporary calls 0048dec0 before base serializer
+007f72f0	100.0	13	1	default	Duplicate event call merges into shared tail after time check
+007fa100	100.0	16	1	default	Cache ring buffer before resolving object transform
+0081c7d0	100.0	18	2	default	Scalar deleting dtor with vector members cleared in ascending order
+0081f380	100.0	60	1	default	Scalar deleting destructor with vector member at +0x48
+00824880	100.0	11	1	default	Wide state names selected by switch and assigned through second argument
+0085f180	88.0	70	15	default	Volatile range bounds recover load order but end and argument swap ebx and ebp
+00863eb0	100.0	1	1	default	already matched
+0086ffe0	100.0	1	1	default	already matched
+00879bf0	100.0	0	1	default	already matched
+0087bdf0	100.0	17	1	default	Resolved handle before v14 call and assigned all four arguments to 0x726830 per ret 0x10
+0088a190	100.0	1	1	default	already matched
+0088d730	100.0	1	1	default	already matched
+0088d790	100.0	1	1	default	already matched
+0088e2b0	100.0	0	1	default	already matched

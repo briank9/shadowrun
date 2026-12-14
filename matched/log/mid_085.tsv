@@ -1,0 +1,15 @@
+0088e380	100.0	3	1	default	Already matched, verified unchanged
+008c12f0	100.0	12	2	default	Animation progress check with optional limit
+008c7320	100.0	7	1	default	Free cached item range then release vector storage
+008d0740	100.0	4	1	default	Already matched, verified unchanged
+008d1120	100.0	1	1	default	Already matched, verified unchanged
+008dafc0	100.0	11	2	default	Polymorphic base and four-float copy before virtual update
+008dcef0	100.0	4	1	default	Already matched, verified unchanged
+00951910	100.0	10	2	default	Resolve key before binding matching entry
+00aa41e0	90.4	110	15	default	Sign flag packing uses a different mask and shift order
+00b0b5a0	9.0	101	15	/O2 /Gy /Os	83-byte listing truncates a 3092-byte simplex switch, frame and branch layout differ
+00b558a0	100.0	10	2	default	Get TLS allocator before pushing arguments
+00b75ade	100.0	17	2	/O1 /Gy	Paged handle lookup with explicit tag narrowing
+00b80627	100.0	5	1	/O1 /Gy	Intrinsic wide string comparison
+00b80a65	100.0	15	5	/O1 /Oy- /Gy	Default slot loaded before handle lookup
+00b88fb5	100.0	17	3	/O1 /Gy	Copy fields and release optional child

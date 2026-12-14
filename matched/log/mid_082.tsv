@@ -1,0 +1,15 @@
+005b8530	100.0	4	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, verified unchanged
+005c0020	74.0	46	15	default	Already partial at 74.0 verified unchanged, SSE register scheduling differs, real size 223 (batch 83)
+005c0b10	100.0	21	5	default	Inline filter selection before virtual callback
+005d6ea0	100.0	3	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, verified unchanged
+0060c720	100.0	6	1	default	Return matching pair or a zero-initialized default
+00645b50	100.0	5	1	default	Already matched, verified unchanged
+00645be0	100.0	0	1	default	Already matched, verified unchanged
+00645c70	100.0	0	1	default	Already matched, verified unchanged
+00645d00	100.0	0	1	default	Already matched, verified unchanged
+00658a30	100.0	1	1	default	Already matched, verified unchanged
+0065e2a0	100.0	21	2	default	Inline user ID copy and flag initialization
+0066afa0	100.0	3	1	default	Already matched, verified unchanged
+00674550	100.0	6	1	default	Grow buffer on success or more-data status
+0067de70	100.0	4	1	default	Already matched, verified unchanged
+0067df60	100.0	1	1	default	Already matched, verified unchanged
