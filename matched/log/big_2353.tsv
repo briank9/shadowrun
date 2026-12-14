@@ -1,0 +1,3 @@
+00640cb0	100.0	1500	9	default	three lazy-log statics share one guard: macro with block statics in the body (not inline helpers); time via 8-byte struct out-param
+006d5a20	95.4	2400	31	default	*target = fn() ? 0.0f : 1.0f (ternary) put data in ebx; dir*inv mulsd operand-role swap left (commutative xmm role)
+005257e0	100.0	900	8	default	LTCG-cached path.s: __declspec(noalias) on WS operator=/+=; 8-byte align comes from ResId (align(8)) not the CacheIter; n in own {} block shares slot with e
