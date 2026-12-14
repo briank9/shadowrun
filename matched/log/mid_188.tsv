@@ -1,0 +1,15 @@
+0041f5a0	100.0	7	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Construct button in heap storage and throw bad_alloc on failure
+00424030	100.0	4	1	default	Two member arrays generate reverse-order EH vector destruction
+0043e370	100.0	0	1	default	already matched, checked
+00457810	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	already matched, checked
+00477350	92.7	35	15	default	Retained existing 92.7% source, string key and walker registers remain swapped
+00480fc0	100.0	11	1	default	Unlink node from global list under lock before clearing storage
+004b6020	100.0	12	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Adjust interface pointer to containing user and read console acknowledgement
+004bf3c0	100.0	5	1	default	Release member in destructor before reference cleanup
+00509f30	100.0	12	1	default	Refresh layout state then read three shorts through chained archive calls
+00594d20	100.0	32	10	default	Inline block subscript and implicit scalar construction match sweep register choices
+00598f40	100.0	84	1	default	Copy range and unwind constructed records on failure
+00599380	100.0	26	1	default	Fill uninitialized records and unwind on construction failure
+0059bd40	100.0	6	1	default	Advance aligned iterator before dispatching to encounter members
+005a3730	100.0	4	1	default	Mark scene active and notify objects using aligned iterator
+005aa2c0	100.0	10	1	default	Initialize action base then assign default console command

@@ -1,0 +1,15 @@
+0086e2c0	100.0	7	1	default	Resolve handle and test both resource key halves before tail-calling the base
+00891ab0	100.0	1	1	default	Already matched, rechecked unchanged
+008e2b30	100.0	57	4	/O2 /Gy /EHsc /arch:SSE2 /MD	Construct the node links and initialize the value slot with an out-of-line helper
+0091e360	100.0	14	1	default	Initialize vector and trailing fields before clearing the base enable flag
+00942760	100.0	9	1	default	Check the selected animation pair and skip the flush when either state equals seven
+00a61e80	100.0	22	1	/O2 /Gy	Read the first triangle into an aligned shape buffer and skip it if degenerate
+00b7ddd9	100.0	8	1	/O1 /Oy- /Gy	Inline wcscmp for the 16-byte key records and return the matching entry address
+00b89dce	100.0	119	5	/O1 /Oy- /Gy	Static child layout helper takes a register mask and four stack arguments, helper body models the calling convention only
+00ba66cf	100.0	15	1	/O1 /Oy- /Gy	Query the stream first and allocate a fallback only when the lookup returned null
+00baf27d	100.0	32	1	/O1 /Oy- /Gy	Store nonzero query status and fill each supplied output on success
+00baf6df	100.0	19	1	/O1 /Oy- /Gy	Try preferred key then fallback, clear the error and scale an integer duration
+00408f40	100.0	17	2	/O2 /Gy	Convert the unsigned delta to double before updating the previous counter
+004156e0	100.0	17	2	/O2 /Gy /EHsc /arch:SSE2 /MD	Initialize source in a novtable base, then set up the derived class and assign the source
+0041c380	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, rechecked unchanged, real size 112 (TSV 109)
+0041f530	100.0	11	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Instantiate the 004156e0 novtable base pattern for a 12-byte object
