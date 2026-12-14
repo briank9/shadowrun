@@ -1,0 +1,3 @@
+00895b70	100.0	120	1	default	copy of sister 00894fc0 + pending field 0x408
+005e12b0	94.3	1500	27	default	(unsigned)(double) gives inline fnstcw/fistp qword; v.pos=p (explicit op=) + v.pos.y+=off fixed blocks; loop x/y scheduling left
+009861a0	100.0	420	3	/O2 /Gy /EHsc /arch:SSE2 /MD	real <string>; find()==-1 literal (not npos); s=find(); s+=tag.size() split

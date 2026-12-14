@@ -1,0 +1,3 @@
+004bb200	49.4	406	19	default	Blender update: inline Vec SetCount + Sample/blend loops; register naming + loop-head spill placement differ
+006ac770	96.6	154	8	default	Sphere merge; static Identity/Zero inlined in branch1, called in branch2 naturally; local copies of g_zero/g_half for CSE; flipped compares
+00bca9d0	40.4	380	18	default	Anim tracker step (slerp, ring buffer, Seg history, clamp); low score mostly from guard mov eax,1 shift + xmm reg naming
