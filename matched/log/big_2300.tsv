@@ -1,0 +1,3 @@
+00b63d90	68.4	557	26	/O2 /Gy	hkpInertiaTensorComputer constraint-tree helper (x87, hkInplaceArray<16>); x87 spill slots + clamp param copy differ
+005b6c80	100.0	218	7	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 vector<Obj*,GameAlloc> clear/push_back; Rand01 as single return expr fixed xmm regs
+006bbcf0	100.0	83	3	default	handle Resolve (mid order) + 4 curve evals with Clamp; fabs test written !(fabsf(x) <= eps)

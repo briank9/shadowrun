@@ -1,0 +1,3 @@
+00432800	100.0	157	8	default	switch cases each call SetFlagAndRefresh; per-branch calls merged; volatile reads of field_2c/field_84 after field_98 store
+00685a70	63.5	224	18	default	lazy log channel x3 (statics, guard bits 1/2/4); rest matches, block-1 register permutation gc/ch/ss unsolved
+008887b0	100.0	60	1	default	forceinline Apply(h,arr) x3: mid-order handle Resolve + explicit 12-float operator= (fld/fstp)
