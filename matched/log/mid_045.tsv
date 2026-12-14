@@ -1,0 +1,15 @@
+0077ed70	100.0	9	1	default	Clear indexed byte then conditionally resolve and call Update
+007982c0	100.0	0	1	default	already matched
+007c5610	100.0	15	1	default	Conditional lookup and virtual call on result
+007d8810	100.0	18	1	default	Inline GetHandler takes key by value, MakeLookup by const reference
+008050a0	100.0	16	1	default	Two 1.0f arguments and conditional base tail call
+0081eef0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+00827d70	100.0	26	2	default	real size 432 (TSV 74), 16-case switch, named player local gives lea
+00865670	100.0	11	1	default	Nested bool tests before shared base call
+00881770	100.0	0	1	default	already matched
+008babd0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+008bfd70	100.0	15	2	default	children[index] after index = 0 keeps initial load after index store
+00a433d0	100.0	15	3	default	Write dirty first in C++ to reverse order of final two stores
+00ade040	100.0	7	1	default	Circular queue, explicit growth branches and 128-byte struct assignment
+00b4f740	100.0	64	8	/O2 /Gy	real size 80 (TSV 74), /O2 /Gy gives static helper count in ebx
+00b75ba6	100.0	36	1	/O1 /Gy	Inline paged handle lookup with volatile page pointer
