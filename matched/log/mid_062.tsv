@@ -1,0 +1,15 @@
+007873c0	100.0	10	2	default	One-byte flag passed as struct by value
+0078cd20	100.0	5	1	default	Already matched, verified unchanged
+007b3e20	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, verified unchanged
+007d8610	100.0	11	1	default	Map lookup with local key and actor handle
+007ecb60	100.0	6	1	default	Tree iterator and pair returned by value
+007ecbb0	100.0	4	1	default	Tree iterator and pair returned by value
+007fe4a0	100.0	11	3	default	Two-part key comparison for 24-byte entries
+008631c0	100.0	14	2	default	Conditional decode then unsigned limit comparison
+008a2720	100.0	5	1	default	Default record passed by value to resize
+008a4d40	100.0	4	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, verified unchanged
+008daeb0	100.0	1	1	default	Already matched, verified unchanged
+0093fca0	100.0	14	1	default	Unsigned byte index check and virtual dispatch to slot 0x94
+00948dd0	100.0	18	1	default	PlayerAbandonedChange initializes and copies the player identifier
+00a4e400	100.0	7	1	default	Thread-local pool allocation and string copy including terminator
+00ac9d70	100.0	6	1	default	Masked capacity check and memberwise assignment
