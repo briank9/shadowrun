@@ -1,0 +1,3 @@
+00b3e490	100.0	300	1	/O2 /Gy /EHsc	hkQsTransform::isApproximatelyEqual from Havok source (equals3 x2, w*w sign flip, equals4)
+00b93212	100.0	900	11	/O1 /Oy- /Gy	XUI child walk + property reads; clamps = template Max(a,b){a>b?a:b} called Max(0.0f,x); while-loop for first-child null test; XUIVALUE 0x14 bytes
+00944610	79.9	2400	57	default	sr::Biped talk/timer update; if/else WS b,c + Format merged via ~WS() throw() and operator= throw(); remaining this/me/x register permutation and shared Say tail-merge (scratch base7 = 43.9% variant that merges)
