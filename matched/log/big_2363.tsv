@@ -1,0 +1,3 @@
+006aa890	100.0	600	4	default	custom Array<Vec3> Resize x3; loop element copy written as field-by-field stores through Vec3& d
+005a7390	100.0	700	5	default	Squad ctor, members from EH unwind map (std::list-like Buynode members, vectors); trailing ints as member struct
+00664ab0	100.0	300	1	default	Sprocket Conn layout from 00663da0 + 3 lazy-log statics (shared guard) + ring Pop loops
