@@ -1,0 +1,3 @@
+0079e2c0	100.0	67	1	default	vector<Rec20>::_Insert_n, twin of 005066b0 (cdecl _Allocate(n,0))
+009589c0	92.4	11833	25	default	volatile-ref copy of t at the end; stuck on t slot/frame size (see big_2220_613.cpp variant 61% with t aliased to param slot)
+00afc8a0	19.5	262	17	default	branch bodies match; loop strength reduction differs (volatile write to counter stops SR but spills masks)

@@ -1,0 +1,3 @@
+006f8c50	100.0	11347	3	default	volatile entry passed to inline Resolve(e,h); element read via Seg::Get accessor fixed reg rotation
+0080faa0	97.4	176	13	default	sr state vf (sister 00840290); volatile alt local gives early ebx zero; this/t ebp/edi swap left
+008d5490	100.0	119	11	default	read-guard local + Vec3 by-value args; __declspec(align(8)) HandleEntry put the volatile entry copies in the right (8-aligned) slot

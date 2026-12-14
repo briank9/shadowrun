@@ -1,0 +1,3 @@
+0053b840	100.0	11560	16	/O2 /Gy /EHsc /arch:SSE2 /MD	implicit Rec::operator= (NodeRef[2] arrays, Array<E16> with inline new[]/bad_alloc); heap read as volatile AllocDesc member to schedule after n*16
+005675f0	100.0	94	5	default	serializer; GetScaleOrDefault defined noinline in-file (removes and esp,-8 for the x87 double spill); const unsigned& index fixes SIB order
+0068b430	100.0	115	2	default	real VS2005 vector::_Insert_n; Rec::operator= throw() drops the state=-1 store before std::fill (whole 710 bytes verified incl. catch funclet)
