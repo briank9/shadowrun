@@ -1,4 +1,4 @@
-// STATUS: 95.0% only the Stream*/log-ptr ebx/edi swap differs (extern/static log ptr, void* param, template Ser, inline helpers, LTCG all same)
+// STATUS: MATCH
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -23,34 +23,33 @@ void __stdcall CritSect_EnterAddRef();
 void __stdcall CritSection_ReleaseRef();
 int __cdecl Log_PrintFormatted(LogSlot*, const char*, ...);
 
-struct Vec3 {
-  float x, y, z;
-  Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
-struct Mat3 { float m[9]; };
+struct Vec3 { float x, y, z; };
+struct Pair { unsigned a, b; };
+struct Mat34 { float m[9]; Vec3 t; };
 struct __declspec(align(16)) Quat {
   float x, y, z, w;
-  Quat() {}
-  explicit Quat(const Mat3* m);
-  Quat& operator=(const Quat& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
+  void FromMatrix(const Mat34* m);
 };
-struct Pair { unsigned a, b; };
-struct Xform { Mat3 rot; Vec3 pos; };
+struct QuatF { float x, y, z, w; };
 
-struct Entity {
+struct Target {
   char pad_0[0x90];
-  Xform xf;
+  Mat34 mat;   // +0x90
 };
-struct EHandle { unsigned h; Entity* Get(); };
-struct Owner {
-  char pad_0[0x60];
-  EHandle ent;
-};
-struct IdRef {
+struct Handle {
   unsigned h;
-  IdRef() : h(0) {}
-  Owner* Find(unsigned short id);
+  Target* Resolve();   // 0x004ce200
 };
+struct Entity {
+  char pad_0[0x60];
+  Handle hOwner;       // +0x60
+};
+struct HandleRef {
+  int h;
+  HandleRef() : h(0) {}
+  Entity* Get(unsigned short id);         // 0x48e550
+};
+inline Entity* Lookup(unsigned short id) { HandleRef r; return r.Get(id); }
 
 struct Stream {
   int pad_0;
@@ -61,12 +60,12 @@ struct Stream {
   void WriteP(Pair* p);
   void Read16(unsigned short* p);
   void Write16(unsigned short* p);
-  void ReadQ(Quat* p);
-  void WriteQ(Quat* p);
+  void ReadQ(QuatF* p);
+  void WriteQ(QuatF* p);
   void Ser(Vec3* p) { if (mode == 2) ReadV3(p); else WriteV3(p); }
   void Ser(Pair* p) { if (mode == 2) ReadP(p); else WriteP(p); }
   void Ser(unsigned short* p) { if (mode == 2) Read16(p); else Write16(p); }
-  void Ser(Quat* p) { if (mode == 2) ReadQ(p); else WriteQ(p); }
+  void Ser(QuatF* p) { if (mode == 2) ReadQ(p); else WriteQ(p); }
 };
 
 namespace sr {
@@ -81,15 +80,13 @@ struct StateOfTheWorldChange {
 struct EntityAddedChange : StateOfTheWorldChange {
   Vec3 pos;           // +0xc
   char pad_18[8];
-  Quat q;             // +0x20
+  QuatF q;            // +0x20
   Pair ids;           // +0x30
   unsigned short id;  // +0x38
   virtual void vf02(Stream* s);
 };
 
-// FUNCTION: 0094cbb0 ?vf02@EntityAddedChange@sr@@UAEXPAUStream@@@Z
-void EntityAddedChange::vf02(Stream* s) {
-  StateOfTheWorldChange::vf02(s);
+__forceinline LogSlot* GetLog() {
   static LogSlot* s_p;
   LogSlot* p = s_p;
   if (p == 0) {
@@ -102,15 +99,26 @@ void EntityAddedChange::vf02(Stream* s) {
     }
     CritSection_ReleaseRef();
   }
+  return p;
+}
+// FUNCTION: 0094cbb0
+void EntityAddedChange::vf02(Stream* s) {
+  StateOfTheWorldChange::vf02(s);
+  LogSlot* p = GetLog();
   if (p->Enabled()) Log_PrintFormatted(p, "EntityAddedChange - Encode: %d", id);
-  IdRef r;
-  Owner* o = r.Find(id);
-  if (o) {
-    Entity* e = o->ent.Get();
-    const Xform& t = e->xf;
-    pos = t.pos;
-    Quat tmp(&t.rot);
-    q = tmp;
+  Entity* e = Lookup(id);
+  if (e != 0) {
+    Target* t = e->hOwner.Resolve();
+    Mat34* m = &t->mat;
+    pos.x = m->t.x;
+    pos.y = m->t.y;
+    pos.z = m->t.z;
+    Quat r;
+    r.FromMatrix(m);
+    q.x = r.x;
+    q.y = r.y;
+    q.z = r.z;
+    q.w = r.w;
   }
   s->Ser(&pos);
   s->Ser(&ids);
