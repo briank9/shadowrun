@@ -1,0 +1,3 @@
+00925f60	100.0	0	0	-	already matched (existing STATUS: MATCH file)
+00694860	87.9	11850	33	default	PartyMgr invite handler: lazy LogSlot statics + Name() + DyconetId; esi/edi swap of inv vs p/g, temp slot order (time includes usage-limit pause)
+009090b0	66.8	376	22	default	HUD hologram distance label: all calls/float math match; only stack-slot packing differs (cam spill vs WS slot, Map temp), +8 on r/pt offsets
