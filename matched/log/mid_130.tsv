@@ -1,0 +1,15 @@
+005a9480	100.0	5	1	default	Implicit member destruction then base cleanup with exception frame
+005ac780	100.0	5	1	default	Implicit string pair and condition base destructors
+005ace90	100.0	1	1	default	already matched, checked
+005b2470	100.0	0	1	default	already matched, checked
+005b2870	100.0	0	1	default	already matched, checked
+005b3480	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched, checked
+005c6db0	100.0	7	1	default	Early-outs before virtual availability call and identifier comparison
+005f8390	100.0	8	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Nothrow placement construction after checked 48-byte allocation
+00611c90	100.0	0	1	default	already matched, checked
+0063a100	100.0	11	2	default	Preserve lookup return value through conditional copies
+0065e0b0	100.0	8	1	default	Unsigned byte count and signed remainder with accumulated error flag
+00684040	100.0	5	1	default	Separate state-local flags enable argument slot reuse on write
+0068d910	100.0	13	1	default	Nonpolymorphic ID base initialized before polymorphic moniker
+006b91c0	100.0	6	1	default	Implicit table reference cleanup before layer base destructor
+0071ea00	100.0	5	1	default	Separate zeroed ID and handle locals followed by guarded feature lookup
