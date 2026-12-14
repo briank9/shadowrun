@@ -1,0 +1,15 @@
+006c97f0	100.0	13	2	default	Buffer member constructor puts vptr before zero stores
+006de0b0	100.0	12	1	default	Scalar deleting dtor with two Buffer members and Fountain base
+0072c460	100.0	16	1	default	Four global byte stores between cdecl reset helpers
+007316e0	100.0	7	1	default	Four virtual deletes, then clear pointer pairs
+00752a20	100.0	15	1	default	Guarded virtual tail call after two global team queries
+0077cd10	100.0	14	1	default	Three [4][2] arrays reproduce different effective address calculations
+0078ada0	100.0	17	1	default	Third argument resolves an indexed entry, final argument is float
+0078ae00	100.0	9	1	default	Ninth argument provides indexed entry and passes through to Build
+0078cc60	100.0	1	1	default	already matched
+0079f570	100.0	9	1	default	Pool 4 placement new followed by unconditional registration
+007bc710	100.0	7	1	default	Inline reference-counted assignment tail calls InterlockedIncrement
+007d4ad0	100.0	9	1	default	Inline Get reads existing value before applying new key
+007d5dd0	100.0	8	1	default	Cache service before by-value Lookup and notify when found
+007d5f50	100.0	8	1	default	Same lookup pattern as 007d5dd0 with map at 0x8ec
+0081e220	100.0	16	1	default	Two-case switch with shared append call and trailing newline

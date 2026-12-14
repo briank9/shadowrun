@@ -1,0 +1,15 @@
+00977580	100.0	61	3	default	Case 35 after 12, timer comparison narrowed from double, real size 1796 (TSV 80)
+00acceb0	100.0	6	1	default	Decrement depth directly in the condition before checking for deferred work
+00b175a0	100.0	8	1	default	Shared cases 2 and 6 select the shorter header, callback table entries have 64-byte stride
+00b34350	100.0	24	1	default	Inline local array constructor and setSize(0) with a masked capacity reload
+00b9742e	100.0	7	1	/O1 /Gy	Stdcall reset and allocation with a signed copy loop and out-of-memory error
+00ba022f	100.0	8	1	/O1 /Gy	Stdcall COM-style virtual releases and an explicit base vtable reset before free
+00ba4b1e	100.0	6	1	/O1 /Oy- /Gy	Validate output pointers first then copy fields and multiply the count under /O1 /Oy-
+00ba750a	100.0	8	1	/O1 /Gy	Clear released node and reuse it in a 100-entry free list with an unsigned count
+00bda8b0	100.0	5	1	default	Use separate growth calls and a 128-byte record assignment followed by two increments
+00418550	92.6	75	12	default	The shared flag value loads into dl just before the vtable store instead of just after it
+00430030	100.0	6	1	default	Typed global slot arrays with distinct strides and common successful selection flag
+00438410	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, rechecked unchanged
+00445ad0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, rechecked unchanged
+0045dd30	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, rechecked unchanged
+00468050	100.0	7	1	default	Preload the wide string before passing twelve matrix element addresses to imported swscanf_s
