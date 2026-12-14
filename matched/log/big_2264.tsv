@@ -1,0 +1,3 @@
+007d3620	100.0	188	7	default	SecureFloat forceinline Get/Set; if/else float select (ternary merges in double)
+00465c20	86.2	559	37	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL map<int,vector<int,GameAlloc>>; vector((size_type)1,val); it->second direct; reg rotation from i=0 placement left
+0080b000	58.8	633	16	default	sister of 0083e6a0; double t + `sum < (float)t` keeps late cast; scoped Color fixes slots; arg-reload/CSE diffs left

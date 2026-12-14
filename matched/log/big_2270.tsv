@@ -1,0 +1,3 @@
+0045bee0	63.5	14875	22	default	WS dtor not auto-inlined; forceinline gives extra callee-saved reg (h enregistered, WS in h slot)
+005e95c0	100.0	258	13	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL vector clear/push_back; Flags member struct with own ctor/op= gives split and-RMW
+0091bee0	100.0	30	1	default	HUD vf02 serializer, copy of 008fdd60 shape with generated layout

@@ -1,0 +1,3 @@
+00bca6d0	97.0	442	20	default	Angle local in its own block; Angle(x).v temp gives x87 sub; cur.r store scheduled late
+0065dab0	100.0	117	5	default	lazy-log macro x3 with function-local statics; inline Enabled() fixed reg rotation
+00525c50	72.9	14832	20	default	list push via inline List::Add(Obj*) (head through list ptr); remaining diff = scratch reg rotation in 2nd push and 2nd Read vcall
