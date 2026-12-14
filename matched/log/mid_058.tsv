@@ -1,0 +1,15 @@
+0082c940	100.0	9	1	default	Base call followed by two mode-specific virtual calls
+00843b90	100.0	1	1	default	already matched
+00844fc0	100.0	16	2	default	Store list result in a local before virtual call
+0085cc30	100.0	15	1	default	Record stream position delta in counter indexed by vf11
+0085cdb0	100.0	15	1	default	Cached clock and unsigned milliseconds divided by 1000.0
+0088e3e0	100.0	1	1	default	already matched
+008dc5d0	100.0	19	1	default	SecureFloat setter with union bit conversion from 008dc670
+008df3d0	100.0	1	1	default	already matched
+008ef530	100.0	12	1	default	Empty virtual dtor with three inline Buffer dtors and base dtor
+0090efd0	94.8	140	15	default	real size 611 (TSV 77), player and flags use ebx/edi in reverse
+009225c0	100.0	20	3	default	Use first == 0 ? 0 : last - first so eax stays zero on empty list
+00922610	100.0	7	1	default	Same as 009225c0 with the list at 0x1b8
+0093bb50	100.0	1	1	default	already matched
+00951970	100.0	13	1	default	Default false and break after match preserves bl on empty path
+00958f20	100.0	22	3	default	Push before a no-argument virtual getter belongs to the following Lookup

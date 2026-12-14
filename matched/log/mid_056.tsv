@@ -1,0 +1,15 @@
+0048b090	100.0	11	1	default	File write with cached seek offset
+0048ced0	100.0	6	1	default	Clear each 16-byte element before releasing storage
+004a33d0	100.0	10	1	default	Separate flag serialization followed by chained field pair
+004aafb0	100.0	4	1	default	Already matched, verified unchanged
+004ae2d0	100.0	5	1	default	Chained serialization of three four-byte fields
+004cd7e0	100.0	14	2	default	Indexed resource bound to const reference before by-value call
+004e1420	100.0	3	1	default	Already matched, verified unchanged
+004eeca0	100.0	12	1	default	Case-insensitive search of twelve-byte entries
+005013d0	100.0	10	1	default	Memberwise copy of three four-float rows to output
+0051d840	100.0	12	1	default	Enum switch with jump table, real size 116 (TSV 77)
+005432c0	100.0	6	1	default	Chained flag and camera state serialization
+0055d250	100.0	26	3	/O2 /Gy /EHsc /arch:SSE2 /MD	std::map erase with custom allocator and owned buffer
+00579130	100.0	7	1	default	Signed binary search over twelve-byte entries
+005e7fa0	100.0	13	2	default	Post-increment index saved before loading output data
+00611cf0	100.0	7	1	default	Already matched, verified unchanged

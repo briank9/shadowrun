@@ -1,0 +1,15 @@
+00674500	100.0	15	1	default	Close owned registry key and free buffer
+00679630	49.4	73	11	default	Counter setup matches, cast uses helper instead of x87 rounding guard; /QIfist also lacks control-word save and restore
+006a54c0	100.0	7	1	default	Color member initializer and memberwise Vec3 assignment
+006dcab0	100.0	20	2	default	Integer argument for curve sample then clamp at zero
+006ec140	100.0	4	1	default	Scale and offset both curve values
+006edc50	100.0	13	1	default	Chained legacy stream writes in reverse field order
+0070bd70	100.0	1	1	default	already matched
+00754630	100.0	1	1	default	already matched
+00760490	100.0	15	2	default	Inline mask constructor schedules vptr before memset argument
+007d3900	57.1	55	15	default	Field conversion and branch body match except load order and eax/edx selection
+007f53a0	100.0	8	1	default	First stream call independent, remaining calls chained
+007f8ae0	100.0	8	1	default	Independent writes of two dwords and one 8-byte field
+00812d30	100.0	6	1	default	Independent writes of 16, 4, 4 bytes in reverse order
+00824400	100.0	6	1	default	Three independent four-byte field writes
+0082bfe0	95.0	87	15	default	Real size 480 (TSV 77), esi and ebx swapped for player and audio
