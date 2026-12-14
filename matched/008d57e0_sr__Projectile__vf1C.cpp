@@ -1,4 +1,4 @@
-// STATUS: 0.0% handle-resolve hand attempt, see hr log
+// STATUS: 98.2% Repaired duplicate member and field offsets, only fallback id passed via ecx instead of eax
 struct Obj { int pad_0; unsigned short id; };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -16,10 +16,10 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
 
 namespace sr {
 struct ProjectileBase {
-  char pad_0[0x3b4];
-  unsigned h;
   int pad_0;
   unsigned short w4;
+  char pad_6[0x3bc - 6];
+  unsigned h;
   void vf1C();
 };
 struct Projectile : ProjectileBase {
@@ -32,7 +32,10 @@ void Projectile::vf1C()
 {
   ProjectileBase::vf1C();
   Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
-  if (o) Set(o->id);
-  else Set(w4);
+  if (o) {
+    Set(o->id);
+    return;
+  }
+  Set(w4);
 }
 }

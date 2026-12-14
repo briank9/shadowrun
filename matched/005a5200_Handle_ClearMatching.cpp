@@ -1,4 +1,4 @@
-// STATUS: 52.9% handle-resolve hand attempt, see hr log
+// STATUS: MATCH
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -16,7 +16,7 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
 
 struct Self {
   char pad_0[0x274];
-  unsigned h;   // +0x274
+  unsigned* begin;
   unsigned* end;
   void Handle_ClearMatching(Obj* x);
 };
@@ -24,7 +24,8 @@ struct Self {
 // FUNCTION: 005a5200
 void Self::Handle_ClearMatching(Obj* x)
 {
-  for (unsigned* p = (unsigned*)h; p != end; ++p) {
+  unsigned* last = end;
+  for (unsigned* p = begin; p != last; ++p) {
     if (Resolve(&g_HandleTable[*p & 0xffff], *p) == x) *p = 0;
   }
 }

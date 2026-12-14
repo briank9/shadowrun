@@ -1,0 +1,15 @@
+008770a0	100.0	5	1	default	Destroy two members in reverse order then base
+009086d0	100.0	10	2	default	Use unchecked vector subscript in legacy stream loop
+00922ac0	100.0	7	1	default	Copy constructor increments two shared string counts
+009476d0	100.0	16	3	default	Set byte fields and copy six floats
+00abd3a0	100.0	22	3	/O2 /Gy	Save vector pointer before advancing to next record
+00b83101	100.0	1	1	/O1 /Oy- /Gy	Already matched, verified unchanged
+00b85da5	100.0	7	1	/O1 /Gy	Allocate and copy wide string with intrinsic length and copy
+00b8cf0d	100.0	22	6	/O1 /Gy	Advance source index before writing saved character
+00b8fb48	100.0	18	1	/O1 /Oy- /Gy	Walk dirty children after initializing local notification message
+00b9c10f	100.0	11	1	/O1 /Oy- /Gy	Compute layout dimensions with clamped margin
+00b9c180	100.0	6	1	/O1 /Oy- /Gy	Compute horizontal layout with clamped margin
+00ba0bbe	100.0	14	2	/O1 /Oy- /Gy	Sweep expired chains with explicit cleanup and free
+00bb0698	100.0	4	1	/O1 /Gy /Gz	Already matched, verified unchanged
+00bb4049	100.0	12	2	/O1 /Gy	Open a wide path with fallback and get buffer size on success
+00422cd0	100.0	29	4	default	Construct two arrays, shared string and tree in member order
