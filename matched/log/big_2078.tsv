@@ -1,0 +1,3 @@
+008d8bd0	100.0	65	9	default	Copy the count before the registration call, aligned sphere and box copies preserve scalar SSE store order
+00bba061	100.0	0	1	/O1 /Gy /Gz	Already matched unchanged, zlib bit stream 568 bytes
+0046a5c0	100.0	332	24	/O2 /Gy /EHsc /arch:SSE2 /MD	Mutable string getter returning char* by value and nested refcount release via Free before both assignments

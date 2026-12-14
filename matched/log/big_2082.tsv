@@ -1,0 +1,3 @@
+00a60290	100.0	24	1	/O2 /Gy	Aligned shape buffer and component-wise accumulation of child AABBs, half extents and center
+006059c0	59.5	167	60	default	576/572 bytes, shifted tile lookup loads, handle spills and final search argument registers
+0080bb90	100.0	32	1	/O2 /Gy /EHsc /arch:SSE2 /fp:fast	Handle table lookup and position-list update with conditional radius and action selection
