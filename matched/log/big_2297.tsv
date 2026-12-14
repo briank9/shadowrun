@@ -1,0 +1,3 @@
+00bae8cd	100.0	0	0	/O1 /Gy /Gz	already matched (00bae8cd_png_build_gamma_table.cpp)
+007dbec0	77.6	247	13	default	RangeSet member w/ forceinline ctor fixes vptr+zero/copy block; float tail: 0.3*pi/4 folded in ours, store scheduling differs
+0081e8b0	54.8	362	21	default	State_Fire::Finish (0x81e8b0, sister of 0081ebb0/0081de90); stack slots fixed by grouping {v,yp} and {d,yp2} in anonymous struct locals; remaining: float lerp register/reload scheduling + cvtss2sd [mem] forms

@@ -1,0 +1,3 @@
+00780dc0	100.0	65	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Obf Get + memset + memberwise copy (float member fld/fstp)
+00853530	100.0	233	11	default	Resolve + group moves; vcall arg named local; i=0 hoisted before if; inline World::Collect wrapper for call order; double via inline getter gives movsd
+00b83afe	46.7	279	16	/O1 /Oy- /GS- /Gy	partial (was 42.1): scoped locals reuse dead param slots, but out2/t miss the name slot (frame 0x4c vs 0x44); hr/ti reg swap

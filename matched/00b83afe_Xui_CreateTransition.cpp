@@ -1,4 +1,4 @@
-// STATUS: 42.1% structure/calls right; register+slot allocation differs: original packs out-var and float temp into the dead name/a/b param homes (here explicit macros for a/b only) and keeps e spilled at [ebp-0x10]
+// STATUS: 46.7% structure/calls/flow right; frame 8 bytes too big: out2 and float temp t do not reuse the dead name slot (/O1 scoped-local param-slot packing), so hr/ti registers (ebx/esi) swap
 // FLAGS: /O1 /Oy- /GS- /Gy
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
@@ -78,7 +78,7 @@ struct Storyboard {
     Storyboard* Init();
 };
 extern const wchar_t g_timelineClass[];
-extern const float g_zeroF;
+extern float g_zeroF;
 int __stdcall Iter_Parent(int h, int* out);
 int __stdcall Xui_GetClass(const wchar_t* name);
 int __stdcall Xui_IsDerived(int h, int cls);
@@ -140,17 +140,20 @@ int __stdcall Xui_CreateTransition(int h, const wchar_t* name, int a, int b)
         e->f40 = a;
         e->f44 = d.f8;
     }
-#define trans (*(TransInfo**)&b)
-    const wchar_t* psz = name;
-    trans = 0;
-    int out2;
-    if (psz != 0 && *psz != 0) {
-        hr = Trans_Find(psz, Lookup_DataByHandleOrZero(h), &trans, &out2);
-        if (hr >= 0 && trans->count1c < 1)
-        #define trans (*(TransInfo**)&b)
-    trans = 0;
+    TransInfo* ti;
+    {
+        TransInfo* trans = 0;
+        if (name == 0 || *name == 0)
+            ti = 0;
+        else {
+            int out2;
+            int r = Trans_Find(name, Lookup_DataByHandleOrZero(h), &trans, &out2);
+            ti = trans;
+            if (r >= 0 && trans->count1c < 1)
+                ti = 0;
+        }
     }
-    if (trans == 0) {
+    if (ti == 0) {
         if ((e->flags & 1) == 0) {
             UI_SetControlState(h, a, d.f8);
             return 1;
@@ -169,30 +172,31 @@ int __stdcall Xui_CreateTransition(int h, const wchar_t* name, int a, int b)
     obj->SetA(a);
     obj->SetB(d.f8);
     if (d.f8 != 2) {
-        hr = obj->Attach(h, trans->f20);
+        hr = obj->Attach(h, ti->f20);
         if (hr < 0)
             goto cleanup;
     }
-    if (trans->keys != 0 && trans->keys->count > 0) {
-#define sx (*(float*)&a)
-#define sy (*(float*)&b)
-        float t;
-        if (Keys_Eval(trans->keys->data, rect, &sx, &sy) >= 0) {
+    if (ti->keys != 0 && ti->keys->count > 0) {
+        float sx, sy;
+        if (Keys_Eval(ti->keys->data, rect, &sx, &sy) >= 0) {
             XuiGetPropertyPair(h, &fx, &fy);
-            if (g_zeroF < sx) {
-                t = rect[0] / sx;
+            if (sx > g_zeroF) {
+                float t = rect[0] / sx;
                 rect[0] = t * fx;
             }
-            if (g_zeroF < sy) {
-                t = rect[1] / sy;
+            if (sy > g_zeroF) {
+                float t = rect[1] / sy;
                 rect[1] = t * fy;
             }
             Xui_SetBounds(h, rect);
         }
     }
     Xui_Lock(1);
-    Iter_Next(h, &a);
-    Xui_InsertTimeline(parent, hTL, h, a);
+    {
+        int next;
+        Iter_Next(h, &next);
+        Xui_InsertTimeline(parent, hTL, h, next);
+    }
     if (hr < 0) {
         Xui_Lock(0);
         goto cleanup;
@@ -202,8 +206,8 @@ int __stdcall Xui_CreateTransition(int h, const wchar_t* name, int a, int b)
     Xui_Lock(0);
     if (hr < 0)
         goto cleanup;
-#define tl (*(TLData**)&a)
     {
+        TLData* tl;
         TLHolder* hp = (TLHolder*)GameAlloc(sizeof(TLHolder));
         if (hp != 0) {
             hp->ref = 1;
@@ -212,26 +216,26 @@ int __stdcall Xui_CreateTransition(int h, const wchar_t* name, int a, int b)
         } else {
             tl = 0;
         }
-    }
-    if (tl == 0) {
-        hr = 0x8007000e;
-        goto cleanup;
-    }
-    hr = Story_Build(h, trans->f20, tl, 0, 0);
-    if (hr >= 0) {
-        Storyboard* sb = (Storyboard*)GameAlloc(0x50);
-        Storyboard* s = sb != 0 ? sb->Init() : 0;
-        if (s != 0) {
-            Story_SetData(s, tl, 1);
-            Xui_AddStory(hTL, s);
-            Xui_Play(hTL, 0, 0, Story_GetLength(s), 1, 0);
-            Story_Release(s, 0);
-            e->flags |= 2;
-            return 0;
+        if (tl == 0) {
+            hr = 0x8007000e;
+            goto cleanup;
         }
-        hr = 0x8007000e;
+        hr = Story_Build(h, ti->f20, tl, 0, 0);
+        if (hr >= 0) {
+            Storyboard* sb = (Storyboard*)GameAlloc(0x50);
+            Storyboard* s = sb != 0 ? sb->Init() : 0;
+            if (s != 0) {
+                Story_SetData(s, tl, 1);
+                Xui_AddStory(hTL, s);
+                Xui_Play(hTL, 0, 0, Story_GetLength(s), 1, 0);
+                Story_Release(s, 0);
+                e->flags |= 2;
+                return 0;
+            }
+            hr = 0x8007000e;
+        }
+        tl->Release(3);
     }
-    tl->Release(3);
 cleanup:
     if (hTL != 0)
         Xui_DestroyObject(hTL);

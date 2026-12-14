@@ -1,0 +1,3 @@
+006bc5e0	100.0	274	9	default	vf01 serializer; ResId != via volatile field reads (field loaded to reg, cmp with global)
+00799850	100.0	89	2	default	stick input; mid-order Resolve x2, fabs intrinsic, !(fabsf(x) >= dz) for comisd fabs,t; jae
+008d6c80	72.3	576	32	default	insertion sort of handle+Xf arrays; frame needed align(8) HandleEntry; final refs[j]=cur scheduling differs

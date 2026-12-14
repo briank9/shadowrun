@@ -1,0 +1,3 @@
+008874a0	81.4	481	22	default	success-path ErrorLog dtor is an out-of-line call in original (inline at early return); pointer params give /GS shadow copies
+008cfb30	78.8	298	20	default	Vec3 transform in double; only xmm register roles differ; user copy ctor gives the movss static copy
+0049bca0	100.0	72	2	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL _Tree::erase(iterator) from template 0049dec0, value with handle-release dtor (layout of 0049bac0)
