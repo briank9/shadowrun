@@ -1,0 +1,3 @@
+006ae7b0	100.0	78	1	default	Vec<NodeRef>::SetCount(0) after Resolve/Reset loop, copy of 00513010
+006c30e0	41.2	478	33	default	WString-param name lookup over handle array; tok.s load sunk + found-block placement differ; /Os worse
+006c4220	100.0	116	5	default	sister of 006c4650; -m[9] written inline per term (a float t local reorders cvtps2pd operands); dllimport memcpy_s

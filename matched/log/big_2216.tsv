@@ -1,0 +1,3 @@
+00723220	100.0	195	9	default	CacheIter with a union double member (natural 8-align) instead of __declspec(align(8)) frees ebp; hkBool-returning operator==; forceinline timetrack log
+00754c70	97.5	275	11	default	srGameType team-slot balance; int used=0 after lock block gives the ebp zero; only lim[i] memory-compare CSE differs
+007c5920	90.0	358	19	default	WS str + noalias FormatWideStringAlloc, align(16) Vec4 with explicit copy; stuck on a one-step eax/ecx/edx rotation (accessors, flags, LTCG, scopes tried)
