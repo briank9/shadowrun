@@ -1,0 +1,3 @@
+005a6d40	100.0	87	2	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 list push_back + vector iterate; one function-scope iterator for the 5 loops
+00605c00	100.0	119	5	/O2 /Gy /EHsc /arch:SSE2 /MD	real vector push_back via forceinline Add(out,int id) by value; flag bits via inline bool Bit(n)
+006738d0	57.2	445	22	/O2 /Gy /EHsc /arch:SSE2 /MD	Window_FitToMonitor (mislabelled): all but the monitor-overlap loop matches; cl strength-reduces the element ptr to the 3rd-accessed field offset, original keeps base 0
