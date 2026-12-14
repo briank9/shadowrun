@@ -1,0 +1,3 @@
+00891e80	100.0	29	1	default	Mid-order volatile handle copies and scoped WS string return values reproduced both link updates
+004aaaf0	100.0	45	5	default	Explicit Vec3 copy constructor forces the clamped coordinates to reload before updating the bounds
+007de080	100.0	29	2	default	Direct field writes preserve register allocation across four three-element loops and two array serializers

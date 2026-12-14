@@ -1,0 +1,3 @@
+00494560	100.0	33	3	/O2 /Gy /EHsc /arch:SSE2 /MD	Inline owner dirty accessor and source-side AddRef through assignment
+0066c730	100.0	84	26	default	Inline network state fields and ordered PortAddress constructor, scoped logger
+00bb1f0c	100.0	55	12	/O1 /Gy	Embedded font header with big-endian reads and range cleanup
