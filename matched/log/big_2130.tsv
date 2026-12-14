@@ -1,0 +1,3 @@
+00812040	35.8	267	60	default	595 vs 606 bytes. ErrorLog cleanup and masked unsigned quotient recovered, stack offsets, branch layout and registers differ.
+004dcde0	100.0	150	54	default	MATCH. A local orientation vector and direct float differences passed to inline Length(x,y,z) reproduce SSE scheduling.
+0077eef0	94.2	174	60	default	Both 607 bytes. Only SSE conversion scheduling and the X component multiply register differ during normalization.
