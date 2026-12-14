@@ -1,0 +1,3 @@
+005cbb30	100.0	600	2	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL vectors; nothrow _Destroy_range specialization; WS Free(Rc())
+00889a50	87.6	1500	19	default	Vec3 user copy ctor keeps rotate in SSE; per-branch division gives merged u2f tail; align(8) HandleEntry fixes frame; final rotate scheduling differs
+00442310	100.0	500	4	default	compiler-generated T::operator= emitted via &T::operator=; S::operator= with null-checked base cast; unsigned char for movzx byte copies

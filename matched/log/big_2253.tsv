@@ -1,0 +1,3 @@
+007608c0	90.9	522	39	default	player ptr edx vs eax after GetFlag (branch-merged load); LogChannel statics + Idx accessor
+0082ffb0	100.0	147	2	default	MATCH; template srEventModel vf01 + nested-if WS release, String op= throw() (no temp EH state)
+009071a0	100.0	50	1	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH; copy of HUDCinema vf01 template (real STL vector push_back), 3 vectors; real size 720 (TSV 714)
