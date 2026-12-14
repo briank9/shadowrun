@@ -1,0 +1,3 @@
+0058a130	100.0	116	34	/O2 /Gy /EHsc /arch:SSE2 /MD	Actual 556 bytes including bad_alloc throw, bind the string before reading it and use const int& for index addressing
+005d0b80	100.0	46	3	default	Cache ActorData before the position choice, declare the Bits return as a real virtual method for its hidden result pointer
+00636250	49.4	143	60	default	Scoped static log initialization and custom delete reproduce both paths, register reuse for 1 and the player pointer differs, 545 vs 543 bytes

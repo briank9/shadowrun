@@ -1,0 +1,3 @@
+00ae5470	100.0	85	9	/O2 /Gy /EHsc	x87 basis volume search, actual 545 bytes including epilogue
+00b7e991	81.4	189	60	/O1 /Oy- /Gy	542 vs 541 bytes, compare operand order and final property dispatch register allocation
+00b86f97	100.0	80	14	/O1 /Oy- /Gy	XUI scheme, path and fragment loading with cached resources and diagnostics

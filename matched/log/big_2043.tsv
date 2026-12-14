@@ -1,0 +1,3 @@
+00be1b60	100.0	36	14	/O2 /Gy	Two inlined 4-column x87 transform products with aligned rotation copy
+00be2df0	99.6	106	60	/O2 /Gy	Same 539 bytes, x87 horizontal sum loads y before x instead of x before y
+005956c0	74.6	133	60	default	Pattern pool growth, second loop ESI vs EBX and indexed ref stores shift code by one byte
