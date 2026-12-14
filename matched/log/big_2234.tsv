@@ -1,0 +1,3 @@
+0089e3e0	100.0	160	7	default	ErrorLog/IoResource load loop; WS full; full = path; (state before addref), Str() accessor
+00944f80	30.3	514	30	default	logic matches; dead-arg-slot packing differs (Handle450 copy + new temp fresh slot instead of param slot) -> all esp offsets +4
+004ed320	99.4	249	13	default	sister of 004ed840; `volatile int type = cond ? 4 : x` fixed slot order (single store); one vptr/arg register swap left on the count Write

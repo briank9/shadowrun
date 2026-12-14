@@ -1,0 +1,3 @@
+0055cf90	100.0	65	1	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 _Tree::erase, template 0046fa60, value 0x14 with owned buf at +0xc
+005dfee0	71.4	289	14	default	3x3x3 cell search; do-while loops with early i++; loop register allocation differs, robust to loop form/nesting/helpers
+00964cb0	100.0	152	8	default	sister of 00964bd0; ResolveMid+Resolve; int-returning forceinline bool helper gives mov eax,1; !(fabsf(v)<=extern C) for comisd C,|v|;jae

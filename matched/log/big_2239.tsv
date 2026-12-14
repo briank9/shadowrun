@@ -1,0 +1,3 @@
+004e7b90	51.5	1500	18	default	LTCG needed; ~all rows equal except 3 reg/schedule diffs + 5-byte shift (push &a not merged)
+0064edf0	100.0	70	6	default	MATCH; lazy-log x3 + msg owning Txn (copy of 0064e850); A log needs int lv = cfg->level local
+00722a20	100.0	308	2	default	MATCH first try; reader twin of 00722600 + 00726990 HandleRef; 4th dead param slot holds HandleRef
