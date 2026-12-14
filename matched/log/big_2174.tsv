@@ -1,0 +1,3 @@
+006ecb50	13.6	389	55	default	loop regalloc: &k[i] kept in ebx vs offset in ebp (frame 0x10 vs 0xc); math/calls identical
+007bb910	37.5	206	21	default	game Array<Elem>::operator= + Resize(0) + Xform vcall; loop dest add order differs (2 bytes short shifts the score)
+00b78615	99.1	250	10	/O1 /Gy	XUIElementPropDef static table (template 00b7a68e); trailing zeros omitted -> rep stosd; one push 6 / store order swap left
