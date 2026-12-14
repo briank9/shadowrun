@@ -1,0 +1,3 @@
+007fbef0	94.2	295	17	default	volatile flag bytes stop tail-merge; this/q ebx<->ebp swap remains
+0047f970	100.0	93	2	/O2 /Gy /EHsc /arch:SSE2 /MD	EventLog ctor: RcStr+CS holder members, bad_alloc alloc, 29 logger Register vcalls
+005cf050	100.0	53	3	default	memberwise Mat34 operator= (fld/fstp), if/else stores keep zero in ebx, Resolve with const unsigned& handle
