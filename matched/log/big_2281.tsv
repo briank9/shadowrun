@@ -1,0 +1,3 @@
+0048dbb0	100.0	240	1	default	File ctor x2 + inline Read + memcmp intrinsic
+00af2690	31.7	384	17	/O2 /Gy	capsule-vs-triangle transformPoints x2 + CapsVsTri; x87 operand load order differs in loops (tried fp:fast, /Op, refs, temp vec)
+00bdfa30	99.3	267	14	/O2 /Gy	Havok 1-lin-2-ang jacobian builder from sister 00be0360; double rhs temp fixed store order + t0.x; t1.x x87 operand order left

@@ -1,0 +1,3 @@
+00982c30	100.0	50	3	default	unrolled 32-group slot loop; else branch written with direct indexed fields
+00be0360	38.7	474	32	/O2 /Gy	Havok 1d linear bilateral jacobian; only bodyA rotated-dir y/z x87 term order differs (2-byte shift kills score)
+0069da20	84.3	409	22	default	Adept::Network start-as-party-client (sister of 0069d900); stuck on GS shadow slot order + vcall/Tag scheduling
