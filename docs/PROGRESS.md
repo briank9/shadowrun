@@ -64,13 +64,14 @@ Recent pace: **0 functions/hour** (at this pace the remaining 7,121 would take ~
 
 ## Who is working on what
 
-_As of 2026-12-14 16:57 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-14 20:38 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
-| FiveDollarBagel | 393: big_1929, big_1931, big_1936, big_1937, big_1938, big_1998, big_1999, big_2000, big_2001, big_2002, big_2003, big_2004 ... | 0 |
-| Bryman360 | 180: big_1974, big_1977, big_1978, big_1979, big_1980, big_1981, big_1982, big_2179, big_2180, big_2181, big_2182, big_2183 ... | 1 |
-| EMERGx | 7: big_2172, big_2173, big_2174, big_2175, big_2176, big_2177, big_2178 | 0 |
+| FiveDollarBagel | - | 393 |
+| Bryman360 | 12: big_2338, big_2340, big_2342, big_2343, big_2344, big_2345, big_2346, big_2347, big_2348, big_2349, big_2350, big_2351 | 169 |
+| EMERGx | - | 7 |
+| briank9 | 3: big_2352, big_2353, big_2354 | 0 |
 
 ## Latest matches
 
