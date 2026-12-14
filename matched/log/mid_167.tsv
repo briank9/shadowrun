@@ -1,0 +1,15 @@
+004b0bb0	100.0	28	3	default	Array member constructors put sentinel assignment in ECX
+004cbe80	100.0	8	1	default	Compare-exchange retry loops bracket the virtual calls and cleanup
+00545780	100.0	14	3	default	Local pixel size selects EAX as the multiplication destination
+00548030	100.0	12	1	default	Double-precision scaling of half angles before cosf
+00570830	100.0	12	1	default	Eight-byte aligned cache iterator with release after each visit
+0057f890	100.0	7	1	default	Walk 12-byte entries from a selected bucket with a cached data pointer
+005a30c0	100.0	10	1	default	Aligned iterator releases before slot 63, real size 109 (TSV 103)
+005a3570	100.0	4	1	default	Aligned iterator releases before slot 106, real size 109 (TSV 103)
+005abd20	100.0	4	1	default	Member timer construction with unwind for the base action
+005c2220	100.0	5	1	default	Two pointer ranges share a successful early return
+005f9970	100.0	13	2	default	Reverse the second float comparison to order the SSE conversions
+005fbd50	100.0	11	2	default	Unconditional pointer, size and capacity resets after each guarded free
+0063ec50	100.0	6	1	default	Inline address comparison with special record handling and two trailing keys
+00653fe0	100.0	23	3	default	Packed key constructors share the byte constant after base initialization
+006599b0	100.0	4	1	default	Reversed address helper and early-out on any unequal key

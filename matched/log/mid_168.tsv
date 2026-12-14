@@ -1,0 +1,15 @@
+0065a560	100.0	0	1	default	already matched, checked
+0065ecf0	100.0	6	1	default	Copy length to loop counter before reading and terminating a string
+00686550	100.0	6	1	default	Pair assignment clears cached moniker names while copying two numeric IDs
+006892e0	100.0	12	1	default	Member constructor order with unwindable state at offset 12
+0069ea80	100.0	0	1	default	already matched, checked
+006ca960	100.0	8	1	default	Temporary key bound to base loader then factory result assigned to handle
+006d63d0	100.0	9	1	default	Optional virtual release before BillboardRenderer destruction
+00714640	100.0	8	1	default	Two default monikers before assignment to first identifier
+00732220	100.0	8	1	default	Pause only if necessary then release both device resources
+00734b70	100.0	8	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Two inlined last-child lookups and a virtual bool converted to int
+007e6650	100.0	10	1	default	Base construction and zeroed array establish both exception cleanup states
+008752b0	100.0	0	1	default	already matched, checked
+008a24f0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched, checked
+008a4e90	100.0	5	1	default	Copy twelve scalar fields before retaining the shared allocation
+008af240	100.0	8	1	default	Fixed 246-slot voice table with optional entries

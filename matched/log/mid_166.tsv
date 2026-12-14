@@ -1,0 +1,15 @@
+009655d0	100.0	1	1	default	already matched
+00984ed0	100.0	1	1	default	already matched
+00aad550	100.0	5	1	default	Use hkLocalArray for 32-byte records allocated from thread memory
+00b5def0	100.0	5	1	default	Use hkLocalArray for 64-byte records allocated from thread memory
+00b89a8c	100.0	11	1	/O1 /Gy	Find named entry using intrinsic wcscmp then look up its handle
+00b9a6c7	100.0	20	4	/O1 /Oy- /Gy	Allocate row headers and variant cells in one block then initialize each
+00ba1c20	100.0	22	2	/O1 /Oy- /Gy	Reuse the XUI message setup chain from 00ba1bc5 with a scalar payload field
+00ba3821	100.0	9	1	/O1 /Gy	Select blend operation and blend factors with a six-case mode switch
+00bb32d5	100.0	1	1	/O1 /Gy /Gz	already matched
+00bd6550	100.0	12	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Instantiate VS2005 map find with unsigned short keys
+00c1d720	100.0	20	1	/O2 /Gy	Return a one-byte result wrapper and use a 16-byte aligned vector for x87 dot3
+004027b0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	already matched
+0041c0c0	100.0	8	1	default	Erase nodes matching the handle then run both cleanup calls
+00441b80	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Allocate CStatsList storage after base initialization and throw on failure
+0046ed10	100.0	7	1	default	Assign fields and transfer the reference with an interlocked counter at data minus four

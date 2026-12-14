@@ -1,0 +1,15 @@
+00940840	100.0	1	1	default	already MATCH in repo
+009408b0	100.0	1	1	default	already MATCH in repo
+00967590	100.0	0	1	default	already MATCH in repo
+00a47a20	100.0	13	1	default	MATCH
+00b41c00	92.2	36	15	/O2 /Gy	x87 load and multiply order differs at +0x20 and +0x24
+00b75505	51.5	48	15	/O1 /Gy	page load folded into add, early pop esi and different placement of shared error block
+00ba0ff4	100.0	18	3	/O1 /Oy- /Gy	MATCH
+00bba899	100.0	1	1	/O1 /Gy /Gz	already MATCH in repo
+00bdbeb0	100.0	15	2	default	MATCH
+00beac00	100.0	15	1	/O2 /Gy	MATCH
+00416250	100.0	18	2	default	MATCH
+00419cb0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already MATCH in repo
+0043ae50	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already MATCH in repo
+00450690	100.0	11	1	default	MATCH
+00456d70	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already MATCH in repo
