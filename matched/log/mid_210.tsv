@@ -1,0 +1,15 @@
+00480840	100.0	18	2	default	Cache the circular list sentinel before checking resolved objects
+0048d3b0	100.0	6	1	default	Resize four channel arrays to zero using three element types
+0049bc20	100.0	19	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Construct an iterator guard with an inline lock and stock 64-bit-key map lookup
+004b8b30	100.0	39	8	default	Zero-capacity buffer constructor folds out allocation while retaining the EH frame
+004bc630	100.0	7	1	default	Write record count then each animation name and payload for a legacy header
+004d99a0	100.0	11	1	default	Reset ring cursor and adjust the event according to prior occupancy under the lock
+0050b7b0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+00522930	100.0	10	1	default	Recompute sentinel bounds before memberwise vector copies
+00530b50	86.2	57	15	default	Vertex declaration loop matches but compiler hoists the elements pointer before the count test
+0053a0f0	100.0	0	1	default	already matched
+0053a170	100.0	0	1	default	already matched
+0057eae0	100.0	38	9	default	Save bool changed across setup calls and restrict state to allow early mode load
+005c8840	100.0	8	1	default	Reset all type-three members and both optional encounter members
+005db430	100.0	12	2	default	Load target and value before resolving the signed record index
+005f6dc0	100.0	11	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Free each pointer and continue at the iterator returned from vector erase
