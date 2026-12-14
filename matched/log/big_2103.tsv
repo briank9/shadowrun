@@ -1,0 +1,3 @@
+007c10e0	100.0	73	2	default	FlyGhost destructor, moving the reference release into the name member destructor restores vptr store order
+008b7540	100.0	84	26	/O2 /Gy /EHsc /arch:SSE2 /MD	The point array reuses a max vector slot, calling Set from vector assignment matches the reverse copy loop
+00a615b0	21.0	275	60	/O2 /Gy	Triangle decode, loop retained but endian conversions and x87 temporaries differ, generated 610 bytes vs 587 through original ret
