@@ -1,0 +1,3 @@
+007cb160	25.9	397	46	default	real size 647 (ret 4, TSV 644); only copy-loop scheduling differs once the unused stack arg is added (no-arg version matches all else)
+00a7b1d0	71.6	427	48	/O2 /Gy (ltcg.py)	hkCapsuleCapsuleAgent getClosestPoints helper (orphan, no callers); LTCG reg ABI but input in edx (orig ecx); x87 product order
+00bd7c50	29.0	202	7	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL map<uint,int>/map<ushort,int> locals (0x14 each, 2 extra zeroed dwords) + out-of-line push_back; stack slots and zero-reg differ

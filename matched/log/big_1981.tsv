@@ -1,0 +1,3 @@
+0048ae10	95.2	407	42	default	small path exact; volatile flags byte + hdr-based big-path header (register priority hdr vs this)
+005a0ea0	100.0	98	3	default	dtor; layout from ctor 005a0d30, WS/Buf inline dtors (Mem_FreeOrRelease throw()), last vector split into its own member for state 0xb
+00662530	100.0	92	7	default	two lazy logs written inline in the body (statics share guard bits 1/2); log pointers declared static globals fix fstp/load order; unsigned n > 0 gives jbe

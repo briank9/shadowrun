@@ -1,0 +1,3 @@
+004d2be0	100.0	17	1	default	virtual deleting dtor release macro x14 + 58 calls
+004aa420	100.0	303	13	default	real size 654 (TSV 644); callee as noinline member of anon-namespace struct so cl IPA keeps ecx/xmm6 live across call; callee body must clobber xmm0-5 only
+00b0b220	94.6	318	24	/O2 /Gy	Havok GSK closest point (x87); all but prologue match: cache dim copies serialized through edx + late ebx load in original; hkSimdReal by const ref gives the store/reload temp
