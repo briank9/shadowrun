@@ -1,0 +1,3 @@
+00690930	100.0	40	1	default	copy of 00684b30 Net_RegisterMessageTypes, 11 Party message classes
+00987d80	75.0	265	17	default	PIX/xlive process scan; /GS buf needs char pad, memcmp intrinsic + forceinline InList helper; only tail-merge/epilogue layout differs
+00b11a30	54.2	561	34	/O2 /Gy	Havok x87 TOI/constraint setup (lerp2Ha x2, setMulInverseMul, inverse-rotate loop, cross); only 2 x87 operand-order spots differ, rest shifted 2 bytes

@@ -1,0 +1,3 @@
+005a5280	100.0	31	4	default	PointSet::FindNearest; MaxVec static, explicit Vec3 copy ctor/operator=, map ptr in local
+004b0d80	100.0	47	3	default	Node::Dispatch; handler ptr cached in local before null test; inline Find helper; real size 683
+0068b700	100.0	165	6	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 vector::_Insert_n; null-checked base copy from user copy ctor HandleBase(*static_cast<const HandleBase*>(&o)), HandleBase declared first
