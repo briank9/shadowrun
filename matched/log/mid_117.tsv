@@ -1,0 +1,15 @@
+004a3ca0	100.0	10	1	/Od /Gy	Unoptimized transition update with local pointer
+004bd830	100.0	10	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Heap allocation with bad_alloc and nonthrowing command constructor
+004be7a0	100.0	6	1	/O2 /Gy	Eight memberwise float copies and six dwords
+004d3070	100.0	20	3	default	Event handles and synchronization flags
+004d9a20	100.0	4	1	/O2 /Gy	Twelve individual float copies and two dwords
+0052eec0	100.0	12	1	default	Read old component identifier and resolve node reference
+00535a60	100.0	21	2	default	D3DX texture creation with data accessor and virtual size
+00536ae0	100.0	11	2	default	Cache byte count before writing the count field
+0053add0	100.0	3	1	default	Already matched, verified unchanged
+00555780	100.0	7	1	default	Virtual release with explicit thiscall field callback
+00565250	100.0	4	1	default	Table reference member then base destructor
+00565b80	100.0	6	1	default	Versioned flags and conditional transform serialization
+00572870	100.0	11	1	default	Use local flag output and pass retained key with dimensions
+00591280	100.0	10	1	default	Transfer count then write elements, real size 94 (TSV 91)
+00598ce0	100.0	3	1	default	Already matched, verified unchanged
