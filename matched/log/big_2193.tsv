@@ -1,0 +1,3 @@
+004281e0	100.0	139	7	default	Lookup/Fallback inline helpers; second null test via int* o=&field local blocks CSE
+00445250	99.8	208	17	default	noalias WS::operator= keeps w.s in esi; nested-if Free() dtor for the temp; 2nd find() ret slot differs
+007639c0	100.0	279	12	default	lazy log + align16 Xform; double literal (not extern const) fixes movsd scheduling; char b=f5b before stores

@@ -1,0 +1,3 @@
+0055ddc0	81.1	339	30	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL map find+operator[]; frame 4 bytes big (find temp not packed with spill) and ebx/ebp swapped
+0047a100	99.2	589	45	/O2 /Gy /EHsc /arch:SSE2 /MD	Def::operator= with placement re-ctor; dead throw blocks recreate LTCG ctor EH states; only loop-head copy order differs
+00b28f10	89.5	320	37	/O2 /Gy	actually 3-plane intersection (Havok x87); hkVector4 n[3] array fixes frame, inline V(i) indexing fixes pointer order; remaining x87 product operand order + index-swap copies

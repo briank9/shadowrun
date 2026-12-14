@@ -1,0 +1,3 @@
+008498a0	100.0	101	5	default	CacheIter walk + unrolled max; explicit align(8)/align(4) structs stop 16-byte stack alignment of the arrays
+00b514d0	100.0	139	3	/O2 /Gy /GS-	hkObjectCopier::writeZero (Havok, built from sister getMemberSize + padUp hkLocalArray); no /arch:SSE2 gives dword zero stores; real size 718 (TSV 655)
+00b8386f	100.0	317	~22	/O1 /Oy- /Gy	XUI timeline load; register-ABI static callee with pointer params LAST (args evaluated first); id store duplicated per branch fixed spill-slot coloring
