@@ -1,0 +1,15 @@
+004f0150	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2 /MD	VS2005 vector erase loop under global lock
+0051f9c0	100.0	8	1	default	Bind temporary table key to base loader before archive reads
+0056d900	100.0	7	1	default	Archive count by address before iterating light entries
+00576250	100.0	7	1	default	Early false exits after base call and two guarded virtual methods
+00592ff0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched, checked
+0059bdb0	100.0	6	1	default	Eight-byte aligned iterator advanced before each item call
+005ab140	100.0	0	1	default	already matched, checked
+005b5490	100.0	10	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Clear both item links before erasing the first matching vector slot
+005bbd50	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2 /MD	VS2005 vector range erase with 36-byte polymorphic element
+005f3300	100.0	14	2	/O2 /Gy /EHsc /arch:SSE2 /MD	Implicit 40-byte assignment makes vector erase call out-of-line copy helper
+00642ea0	100.0	0	1	default	already matched, checked
+00643330	100.0	1	1	default	already matched, checked
+006450a0	100.0	0	1	default	already matched, checked
+006456b0	100.0	1	1	default	already matched, checked
+00645ab0	100.0	0	1	default	already matched, checked

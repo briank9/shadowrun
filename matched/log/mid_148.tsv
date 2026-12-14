@@ -1,0 +1,15 @@
+0081dbf0	100.0	1	1	default	already matched
+0081fde0	100.0	5	1	default	Virtual destructor conditionally releases member before base
+00833030	100.0	13	3	default	Intermediate command base initializes state before derived vtable
+00836410	100.0	1	1	default	already matched
+00837530	100.0	4	1	default	Release member at 0x58 before base destructor
+0083df70	100.0	4	1	default	Release member at 0x48 before base destructor
+0087ce40	100.0	24	3	default	Use explicit delta for floating-point scale calculation
+008a95c0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+008fa8f0	100.0	46	2	default	Guard enters using constructor argument before invoking embedded work
+0090e250	100.0	21	3	default	Local validation result materializes the bool prior to the audio call
+00a3f380	100.0	15	2	default	Inlined pool reserve helper uses an early return for the fast path
+00a90720	100.0	6	1	default	Recursive propagation passes both fields of the matching edge
+00ac2680	100.0	39	11	default	Inline append helper and slot search share the member address
+00ac2760	100.0	4	1	default	Shared vector member helpers with slot array at offset 0x1D0
+00adfda0	100.0	7	1	default	Inline append of opcode 7 and three 48-byte trace advances

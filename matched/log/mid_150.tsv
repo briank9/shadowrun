@@ -1,0 +1,15 @@
+004d4370	100.0	17	3	default	Collect bitmask for active entries after voice check
+004eb5d0	100.0	7	1	default	RAII critical section around queue call
+00506e90	100.0	3	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, verified unchanged
+00511680	100.0	14	2	default	Separate fallback for empty or unflagged entry
+00537350	100.0	10	1	default	Scope local FPStateSaver around COM call
+00552480	89.9	46	15	default	Compiler swaps esi and edi for group and returned entry
+005524f0	89.9	38	12	default	Compiler swaps esi and edi for group and returned entry
+005c5260	100.0	33	11	default	Use iterator at vector end for slow insertion path
+005ce7b0	100.0	12	1	default	Virtual override followed by a seven-case string lookup
+005d5fe0	100.0	10	1	default	Planner result dispatches by queue size
+00639ad0	100.0	15	1	default	Copy nested polymorphic name and two packed addresses
+00663450	100.0	23	6	default	Descending key search and overlapping element move
+00663900	100.0	12	2	default	Overloaded inline field transfers share argument pushes
+0066add0	100.0	7	1	default	Pump task queue until busy or empty
+006823a0	100.0	16	3	default	Abstract novtable message base and key-first moniker inheritance
