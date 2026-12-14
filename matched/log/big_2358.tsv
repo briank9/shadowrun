@@ -1,0 +1,3 @@
+00bae460	100.0	30	0	/O1 /Gy /Gz	already matched (libpng png_do_expand, matched/00bae460_png_do_expand.cpp)
+004d15f0	100.0	1500	24	/O2 /Gy /EHsc /arch:SSE2 /MD	TLS scratch Vec SetCount(0) + 2 query records; volatile reload of space in path B; both records placement-new'd into one align(16) buffer to share the stack slot
+00807360	100.0	155	5	/O2 /Gy /EHsc /arch:SSE2	early 'if(!active) return true' gives the shrink-wrapped pushes; Vec3::Max == in double; out-param Vec3* return used via eax; temp YawPitch inside an inline helper so slots are shared
