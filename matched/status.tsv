@@ -2237,6 +2237,7 @@ matched/004735f0_w_strnlen.cpp	35890870e5f4	004735f0	w_strnlen	100.0	57
 matched/004736b0_Str_BuildFromWideKey.cpp	0cf188da85f0	004736b0	Str_BuildFromWideKey	100.0	146
 matched/00473750_Str_SanitizePathChars.cpp	9f7879d6b87c	00473750	Str_SanitizePathChars	83.1	284
 matched/004738b0_Time_FormatSystemTime.cpp	1dc368d662b9	004738b0	Time_FormatSystemTime	100.0	164
+matched/00473960_Session_StartWithDelay.cpp	31cbf5cf3c8b	00473960	Session_StartWithDelay	59.9	508
 matched/00474380_Session_CreateShadowrunInstance.cpp	db98c84d1aed	00474380	Session_CreateShadowrunInstance	20.1	443
 matched/00474540_String_CopyRange.cpp	88c9f012f460	00474540	String_CopyRange	100.0	167
 matched/004745f0_Path_ReplaceSepsAndAssign.cpp	248558f1f8b4	004745f0	Path_ReplaceSepsAndAssign	100.0	398
@@ -13651,6 +13652,7 @@ matched/0081dbf0_sr__State_Fire__vf04.cpp	66e092794f4b	0081dbf0	sr::State_Fire::
 matched/0081dcc0_sr_State_Fire_vf36.cpp	2becd9c73ff4	0081dcc0	sr::State_Fire::vf36	100.0	453
 matched/0081de90_Ai_CheckDistanceToTarget.cpp	73731f6223d9	0081de90	Ai_CheckDistanceToTarget	100.0	218
 matched/0081df70_Unit_CanActNow.cpp	9264c4987620	0081df70	Unit_CanActNow	100.0	175
+matched/0081e020_sr_State_Fire_vf3B.cpp	5a9b23c36cb4	0081e020	sr::State_Fire::vf3B	100.0	508
 matched/0081e280_Obj_SerializeDwordFields.cpp	1e8c79c80e0c	0081e280	Obj_SerializeDwordFields	100.0	220
 matched/0081e360_Stream_SerializeFields13.cpp	cc6c5f88c778	0081e360	Stream_SerializeFields13	100.0	220
 matched/0081e4a0_Array_CopyBackward56.cpp	260455ff445c	0081e4a0	Array_CopyBackward56	100.0	44
@@ -20496,6 +20498,7 @@ matched/00b9e98b_Xui_DispatchNodeOpByType.cpp	bb86f9d26f31	00b9e98b	Xui_Dispatch
 matched/00b9ed97_Obj_DispatchOpByCode.cpp	1cadce16201e	00b9ed97	Obj_DispatchOpByCode	100.0	61
 matched/00b9edd4_Xui_CandidateListClassLookup.cpp	7a235a7e8308	00b9edd4	Xui_CandidateListClassLookup	100.0	81
 matched/00b9ee5a_Mem_FreeIfNonNull.cpp	c3c931ec4332	00b9ee5a	Mem_FreeIfNonNull	100.0	28
+matched/00b9ee76_Ui_EditControlAttributeTable.cpp	4a48cb9627ba	00b9ee76	Ui_EditControlAttributeTable	100.0	508
 matched/00b9f27b_Xui_LoadTextFile.cpp	86e72256f982	00b9f27b	Xui_LoadTextFile	100.0	310
 matched/00b9f3b1_Reg_ReadStringValues.cpp	e02d568c4116	00b9f3b1	Reg_ReadStringValues	100.0	136
 matched/00b9f439_Input_SendInput.cpp	3f3689c26601	00b9f439	Input_SendInput	100.0	250
