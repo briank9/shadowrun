@@ -1,0 +1,15 @@
+0082ed90	100.0	3	1	default	Already matched, rechecked unchanged
+00851d10	100.0	1	1	default	Already matched, rechecked unchanged
+008af520	100.0	36	3	default	Optional vector reserve at zero capacity preserves the empty EH frame
+0097aee0	100.0	10	2	default	Compare float-cast fabs against the external float tolerance
+009835b0	100.0	7	1	default	Indexed boolean array loop with stream mode dispatch and count reread
+00a4a6e0	100.0	12	2	/O2 /Gy /GS-	Save the writer before counting the formatted characters
+00a999b0	100.0	22	3	/O2 /Gy	Inline key accessor before the child lookup
+00aa5370	20.7	62	10	/O2 /Gy	Extra mov ecx,ebx computing end shifts the loop by two bytes and changes register choices
+00b442e0	100.0	7	1	/O2 /Gy	Use x87 stores so repeated 0.1 and 0.3 constants remain on the FPU stack
+00b76c3b	100.0	28	4	/O1 /Oy- /Gy	Save the resolved pointer within each flag branch so both paths share the mode store
+00b80fbd	100.0	7	1	/O1 /Oy- /Gy	Walk child handles first and let the optimizer share the matching handle return
+00b82c76	100.0	6	1	/O1 /Oy- /Gy	Four-way stdcall switch with shared epilogue
+00b97896	100.0	7	1	/O1 /Oy- /Gy	Indexed initialization of 44-byte records and unsigned pool bounds check
+00b9b33e	100.0	12	2	/O1 /Gy	Force inline handle reset before callback dispatch
+00ba0a9e	100.0	26	4	/O1 /Gy	RAII lock and early allocation failure share the unlock epilogue

@@ -1,0 +1,19 @@
+// STATUS: MATCH
+typedef unsigned long DWORD;
+__declspec(dllimport) long __stdcall RegQueryValueExW(void*, const wchar_t*, DWORD*, DWORD*, unsigned char*, DWORD*);
+struct Registry {
+    void* key;
+    long status;
+    int open;
+    DWORD query(const wchar_t*, DWORD);
+};
+
+// FUNCTION: 00674400
+DWORD Registry::query(const wchar_t* name, DWORD fallback) {
+    DWORD type = 3;
+    DWORD value = 0;
+    DWORD size = 4;
+    if (open)
+        status = RegQueryValueExW(key, name, 0, &type, (unsigned char*)&value, &size);
+    return status ? fallback : value;
+}
