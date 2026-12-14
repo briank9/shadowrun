@@ -1,4 +1,4 @@
-// STATUS: 86.4% handle-resolve hand attempt, see hr log
+// STATUS: MATCH
 struct Obj;
 struct P {
   virtual void v0();
@@ -65,18 +65,20 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
 }
 
 struct Self {
-  char pad_0[0xe4];
+  char pad_0[0x78];
+  float value;
+  char pad_7c[0x68];
   unsigned h;   // +0xe4
   char pad_e8[4];
-  void Handle_DispatchVfunc0xBC(P* p);
+  void Handle_DispatchVfunc0xBC(P* __restrict p);
 };
 
 // FUNCTION: 006bba60
-void Self::Handle_DispatchVfunc0xBC(P* p)
+void Self::Handle_DispatchVfunc0xBC(P* __restrict p)
 {
   Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
   if (o) {
-    (*(float*)((char*)this + 0x78)) = 0.0f;
+    value = 0.0f;
     p->V(this);
   }
 }

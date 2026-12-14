@@ -1,5 +1,4 @@
-// STATUS: 9.0% handle-resolve hand attempt, see hr log
-struct Bits { unsigned b0 : 1; unsigned b1 : 1; unsigned b2 : 1; };
+// STATUS: MATCH
 struct Obj {
   virtual void v0();
   virtual void v1();
@@ -43,7 +42,9 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
 
 namespace gaia {
 struct gaiaWorld {
-  char pad_0[0x9c];
+  char pad_0[0x28];
+  unsigned flags;
+  char pad_2c[0x70];
   unsigned h;   // +0x9c
   int vf2E(int a, int b);
 };
@@ -51,8 +52,8 @@ struct gaiaWorld {
 // FUNCTION: 004f18a0
 int gaiaWorld::vf2E(int a, int b)
 {
-  unsigned& f = *(unsigned*)((char*)this + 0x28);
-  if ((f >> 2) & 1) f &= ~4;
+  unsigned& f = flags;
+  if ((unsigned char)(f >> 2) & 1) f &= ~4;
   Resolve(&g_HandleTable[h & 0xffff], h)->V(b);
   return a;
 }

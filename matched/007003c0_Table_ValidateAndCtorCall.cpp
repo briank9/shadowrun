@@ -1,7 +1,7 @@
-// STATUS: 60.2% handle-resolve hand attempt, see hr log
+// STATUS: MATCH
 struct Rect6 { int a, b, c, d, e, f; };
 struct Obj {
-  void Ext(Rect6 r);
+  void Ext(int, int, int, int, int, int);
 };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -28,5 +28,5 @@ struct Self {
 void Self::Table_ValidateAndCtorCall(Rect6 r)
 {
   Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
-  if (o) o->Ext(r);
+  if (o) o->Ext(r.a, r.b, r.c, r.d, r.e, r.f);
 }
