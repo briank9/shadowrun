@@ -1,0 +1,3 @@
+0096b3f0	100.0	900	13	default	cdecl(Biped*); pre/mid handle Resolve; Vec3 copy ctor + `const Vec3& d = p - q` keeps d on stack; double tm local loads time before Resolve
+00631010	100.0	500	8	default	XNetGetTitleXnAddr + 3 lazy logs (shared guard bits); memcmp via __forceinline Diff(const void*,const void*) fixed byte-load order; pack(2) Named at +0x30
+00badefc	100.0	30	1	/O1 /Gy /Gz	already matched as libpng png_do_gamma (matched/00badefc_png_do_gamma.cpp); verified only
