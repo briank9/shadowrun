@@ -1,0 +1,3 @@
+006fb030	100.0	422	14	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL vector clear + volatile cur; Vec3 by value (user copy ctor) to forceinline SetPos keeps the stack copy
+004dd040	7.9	201	19	/O2 /Gy /EHsc /arch:SSE2	control flow and calls right (780 vs 809 bytes); register allocation and spill choices differ (s ebx vs esi, 64-bit offset spilled), score is positional
+0055ecc0	65.9	302	15	/O2 /Gy /EHsc /arch:SSE2	Array<H> Resize + inline Shrink copy; only loop-var stack slot rotation differs

@@ -1,0 +1,144 @@
+// STATUS: 7.9% control flow and calls right (780 vs 809 bytes); register allocation/spills differ (s ebx vs esi, 64-bit offset spilled), prologue load order
+#include <string.h>
+#pragma intrinsic(memset)
+
+typedef unsigned long DWORD;
+typedef int BOOL;
+typedef void* HANDLE;
+struct OVERLAPPED { DWORD Internal; DWORD InternalHigh; DWORD Offset; DWORD OffsetHigh; HANDLE hEvent; };
+
+extern "C" __declspec(dllimport) HANDLE __stdcall CreateEventA(void*, BOOL, BOOL, const char*);
+extern "C" __declspec(dllimport) BOOL __stdcall CloseHandle(HANDLE);
+extern "C" __declspec(dllimport) BOOL __stdcall ReadFile(HANDLE, void*, DWORD, DWORD*, OVERLAPPED*);
+extern "C" __declspec(dllimport) DWORD __stdcall GetLastError();
+extern "C" __declspec(dllimport) BOOL __stdcall GetOverlappedResult(HANDLE, OVERLAPPED*, DWORD*, BOOL);
+
+struct Hash {
+  int d[8];
+  bool Equals(const Hash* o);   // 0x484bd0
+};
+void __cdecl Crypto_DeriveKey32(const void* p, DWORD n, Hash* out);   // 0x487660
+
+struct Info {
+  int pad_0[2];
+  unsigned __int64 size;   // 0x8
+  unsigned __int64 base;   // 0x10
+  int pad_18;
+  Hash* table;             // 0x1c
+};
+
+struct Stream {
+  bool ReadBlock(void* buf, int pos, DWORD n, DWORD* read);   // 0x52de50
+};
+struct IdTable {
+  Stream* GetValue();   // 0x4dc000
+};
+
+struct Impl {
+  int mode;                 // 0x0
+  union {
+    IdTable ids;            // 0x4
+    HANDLE hFile;
+  };
+  union {
+    int pos;                // 0x8
+    Info* info;
+  };
+  int pad_c;
+  unsigned __int64 cur;     // 0x10
+  void* buf;                // 0x18
+};
+
+struct File {
+  char pad_0[0x14];
+  Impl* impl;
+};
+
+struct Req {
+  OVERLAPPED* ov;
+  DWORD size;
+  DWORD read;
+  char useCurrent;
+  int Result() const { return read < size ? 0x11 : 0x2d; }
+};
+
+__forceinline bool Verify(Impl* s, void* buf, DWORD left, unsigned __int64 off) {
+  unsigned chunks = (left + 0x27fff) / 0x28000;
+  char* p = (char*)buf;
+  for (unsigned i = 0; i < chunks; i++) {
+    DWORD c = left < 0x28000 ? left : 0x28000;
+    Hash h;
+    Crypto_DeriveKey32(p, c, &h);
+    Info* in = s->info;
+    unsigned idx = (unsigned)((off - in->base) / 0x28000);
+    if (!h.Equals(&in->table[idx + i])) return false;
+    left -= 0x28000;
+    p += 0x28000;
+  }
+  return true;
+}
+
+namespace Adept {
+struct WSoundIO {
+  int vf03(File* f, void* buf, Req* r);
+};
+
+// FUNCTION: 004dd040
+int WSoundIO::vf03(File* f, void* buf, Req* r) {
+  Impl* s = f->impl;
+  if (s == 0 || buf == 0 || r->ov == 0) return 0x1f;
+  if (s->mode == 0) {
+    Stream* st = s->ids.GetValue();
+    if (st != 0) {
+      if (!r->useCurrent) s->pos = r->ov->Offset;
+      if (st->ReadBlock(buf, s->pos, r->size, &r->read)) {
+        s->pos += r->read;
+        return r->Result();
+      }
+    }
+    return 2;
+  }
+  HANDLE ev = 0;
+  OVERLAPPED ov;
+  if (r->ov->hEvent != 0) {
+    ov = *r->ov;
+    s->buf = buf;
+  } else {
+    ev = CreateEventA(0, 1, 0, 0);
+    if (ev == 0) return 2;
+    memset(&ov, 0, sizeof ov);
+    ov.hEvent = ev;
+  }
+  unsigned __int64 off;
+  if (r->useCurrent)
+    off = s->cur;
+  else
+    off = ((unsigned __int64)r->ov->OffsetHigh << 32) | r->ov->Offset;
+  if (off >= s->info->size) {
+    if (ev) CloseHandle(ev);
+    return 0x11;
+  }
+  unsigned __int64 remain = s->info->size - off;
+  DWORD n = r->size;
+  if (remain < n) n = ((DWORD)remain + 0x7fff) & 0xffff8000;
+  off += s->info->base;
+  ov.Offset = (DWORD)off;
+  ov.OffsetHigh = (DWORD)(off >> 32);
+  BOOL ok = ReadFile(s->hFile, buf, n, &r->read, &ov);
+  if (r->ov->hEvent != 0) {
+    if (!ok) {
+      DWORD e = GetLastError();
+      if (e == 0x26) return 0x11;
+      return e != 0x3e5 ? 2 : 0x2e;
+    }
+  } else {
+    if (!ok && GetLastError() == 0x3e5) ok = GetOverlappedResult(s->hFile, &ov, &r->read, 1);
+    CloseHandle(ev);
+    if (!ok) return 2;
+  }
+  if (r->read > remain) r->read = (DWORD)remain;
+  if (!Verify(s, buf, r->read, off)) return 2;
+  s->cur = r->read - s->info->base + off;
+  return r->Result();
+}
+}

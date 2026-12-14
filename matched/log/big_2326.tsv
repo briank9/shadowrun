@@ -1,0 +1,3 @@
+00894fc0	100.0	83	2	default	handle Resolve mid + if-chain, cross-jumped tails from duplicated code
+00b98845	45.2	499	33	/O1 /Oy- /Gy	XUIB loader; structure/frame/calls right; count-compare movzx hoisted + chunk-arg bswap scheduling (inline swap fixes it but moves obj to ebx)
+00bdc000	99.6	417	28	/O2 /Gy /arch:SSE2	Havok hkpTypedBroadPhaseDispatcher::removeDuplicates (small n^2 + hkMap large); one commutative add operand order left
