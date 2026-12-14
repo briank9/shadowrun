@@ -1,0 +1,3 @@
+00637540	100.0	313	17	default	lazy-log x3 (one guard), for loop w/ trailing never-log; volatile count + LogCfg* local + volatile level read
+004416a0	100.0	129	2	default	XUI scene vf02 (template 00433540); id local in dead arg slot via forceinline helper by-value param
+0045f060	96.2	600	1	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL vector<{int,int,vector<int[2]>}>::_Insert_n; check.py shows 96.2% (objdump stops at __catch labels), full disasm identical

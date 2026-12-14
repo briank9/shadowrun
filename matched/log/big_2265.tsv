@@ -1,0 +1,3 @@
+00880320	100.0	102	6	default	OrderFormsrEvent spawner (template 00880c00) + float clamps: `x<0.0f` compares in float, `0.0f>x` in double; temp r for unconditional store
+008e9d60	100.0	154	6	default	hkpRigidBody x3 via forceinline Create helper (template 0079feb0); null-id compare must be unsigned __int64 (Pair struct loads g into reg)
+0058dfc0	45.3	347	18	default	same code as original except this/&lists[i] ebx-vs-spill register choice (inner vector loop over 8 lists, top-tested because size() has a branch)

@@ -1,0 +1,3 @@
+008733d0	93.1	550	33	default	volatile self copy for the deep-path done store, out-param volatile Resolve (separate branch stores), volatile first handle read; stuck on Set vcall vptr spill vs fo in ebx
+0087d080	94.2	214	9	default	sister of Ghost vf1F (Sec decode + Ordinal_5021); identity rows before b-a then translation; stuck on commutative xmm swap in normalize
+004b17a0	10.7	14787	13	default	logic and register allocation right; positional score low: block layout (tail placement) and edx zero-register differ; goto/duplicated-tail variants changed register allocation
