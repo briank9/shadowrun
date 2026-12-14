@@ -1,0 +1,3 @@
+00a48a00	98.5	123	60	/O2 /Gy	599/599 bytes, only the x87 scale.w multiply reverses FLD and FMUL operands. Direct v[0] access fixed the translation addition
+00a904b0	81.0	145	59	/O2 /Gy /GS-	Real size 617 (TSV 599). Registration and alias-count load order differ, then LEA builds the wildcard bound instead of MOV
+00b37ab0	77.0	114	60	/O2 /Gy	605/599 bytes. Three-element array and cached vertex pointer match through the face copies, x87 weight loads and final multiply schedule differ

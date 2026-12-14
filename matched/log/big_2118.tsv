@@ -1,0 +1,3 @@
+00593200	100.0	41	5	/O2 /Gy /EHsc /arch:SSE2 /MD	Decode versioned bot name table into VS2005 std::vector<WString> and resize usage bitset
+005bc450	100.0	26	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Release tracked objects and destroy two position vectors, field array and five links
+007062e0	100.0	29	1	default	Real size 602 (TSV 599), classify lights and acquire a free slot under lock before appending
