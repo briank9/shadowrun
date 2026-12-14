@@ -1,0 +1,15 @@
+00705830	100.0	7	1	default	Array delete uses four-byte entries and class deallocation
+007730d0	100.0	0	1	default	already matched, checked
+0078ccc0	100.0	1	1	default	already matched, checked
+007c4640	100.0	0	1	default	already matched, checked
+007c5200	100.0	1	1	default	already matched, checked
+007c55b0	100.0	8	1	default	Preload handle and preserve non-null lookup result
+007c58b0	100.0	1	1	default	already matched, checked
+007dd7f0	100.0	15	1	default	Scalar deleting destructor releases members in reverse order
+007de780	100.0	34	8	default	Inline Vec3 Clear after member pair constructor fixes store order
+007e18b0	100.0	7	1	default	Scalar deleting destructor with reference-counted member
+007e21c0	100.0	5	1	default	Scalar deleting destructor with two eight-byte buffer fields
+007fa2a0	100.0	15	2	default	Interleave float constants and flags before last integer zero
+008317a0	100.0	0	1	default	already matched, checked
+00832ae0	100.0	14	1	default	Two empty lookup temporaries reuse dead argument slots
+00871e50	100.0	9	1	default	Lookup result fed directly to serializer before callback registration

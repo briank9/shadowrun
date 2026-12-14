@@ -1,0 +1,15 @@
+00b49c20	100.0	16	1	default	Static helper with register arguments
+00b7bec3	100.0	3	1	/O1 /Gy	Already matched, verified unchanged
+00b7e4a8	100.0	10	1	/O1 /Gy	Reset shared or owned grid and free buffer
+00b8d1eb	100.0	10	1	/O1 /Gy	Handle cleanup by type and mode
+00b98249	100.0	7	1	/O1 /Gy	Variable-size record and per-item initialization
+00b9b6b2	100.0	7	1	/O1 /Gy	Total size, clipped size or direct size by mode
+00ba8d03	100.0	7	1	/O1 /Gy	Notify listeners before clearing indexed fields
+00bba7c8	100.0	3	1	/O1 /Gy /Gz	Already matched, verified unchanged
+00408d20	100.0	1	1	default	Already matched, verified unchanged
+00415bc0	100.0	11	1	default	Shared XUI scene base with eight controls and final flag reset
+004259c0	100.0	3	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, verified unchanged
+004438b0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, verified unchanged
+0047afc0	100.0	70	14	default	Conditional log entry and separate cleanup
+004847b0	100.0	5	1	default	Log event 0x6a ends even with null sink
+00488ff0	100.0	20	3	default	Scalar deleting destructor with embedded name
