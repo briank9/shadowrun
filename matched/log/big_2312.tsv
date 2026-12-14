@@ -1,0 +1,3 @@
+00aea120	100.0	15062	40	/O2 /Gy /EHsc	x87 Havok aabb-vs-planes; setAdd4/setSub4 members + hkVector4Comparison struct fix x87 operand ranking (time includes usage-limit pause)
+00b10f50	96.4	504	33	/O2 /Gy	Havok hkGskManifold_addPoint; register-arg helpers 0xb10260(ecx)/0xb0e9e0(edx) reproduced by giving static callees bodies that occupy other regs; real size ~797 (TSV 789)
+004bf5e0	100.0	96	2	default	copy of sister 004bf430 (handle Resolve x2 loops); f18 zero loop + p20 as one sub-struct gives the lea edi/[edi+8]
