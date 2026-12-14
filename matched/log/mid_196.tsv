@@ -1,0 +1,15 @@
+00863000	100.0	6	1	default	Sum two masked values with optional decoded reads
+0089e140	100.0	11	2	default	Construct pair of empty vectors
+008d7520	100.0	7	1	default	Copy four three-float vectors with base and tail assignments
+008ff8b0	100.0	8	1	default	Find required entry then copy double arguments and vector
+009094a0	100.0	5	1	default	Construct HUD base and two empty vectors
+00928b90	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, verified unchanged
+0097c970	100.0	6	1	default	Compare state fields in flag priority order
+00ac27d0	100.0	22	6	default	Cache owner before mode check and counter resets
+00b49a80	79.3	40	15	/O2 /Gy	Register allocation differs in previous entry search
+00b77a2b	100.0	13	1	/O1 /Gy	Release linked nodes recursively and unregister under lock
+00b7b9cc	100.0	23	3	/O1 /Oy- /Gy	Resolve through volatile page table and copy optional result
+00b9d06b	100.0	9	1	/O1 /Gy	Handle four navigation controls with shared row refresh
+00bb1d35	100.0	13	1	/O1 /Gy	Remove font entries then release dependent buffers
+00415750	100.0	3	1	default	Already matched, verified unchanged
+00417400	100.0	6	1	default	Clear browser singleton and release shared strings

@@ -1,0 +1,15 @@
+0090b890	100.0	21	3	default	Volatile zero fields preserve the vtable store order
+00979ac0	100.0	10	1	default	Copy the input vector to the stack before the first call and use it for both endpoints
+00985020	100.0	12	1	default	Zero the key pair before resolving the cache handle
+00985720	100.0	19	2	default	Shared failure exit after the invalid socket branch
+00a4e9a0	100.0	12	1	/O2 /Gy	Use the hidden result slot and clamp the allocation to the minimum capacity
+00abe530	100.0	7	1	/O2 /Gy	Copy the five-word context then walk cached entries in reverse order
+00af33c0	100.0	10	1	/O2 /Gy	Use a 16-byte aligned callback record with the original registration order
+00b17860	100.0	21	2	default	Keep the TLS read separate from allocation, use the 00b17ce0 caller for edi input
+00b41b20	100.0	76	9	/O2 /Gy	Use an inline helper on the outer rows and direct additions on the middle one for x87 operand order
+00b41b90	100.0	7	1	/O2 /Gy	Unroll the matrix update using x87 arithmetic
+00b444b0	100.0	26	2	/O2 /Gy	Inline array resize to reuse the work array address
+00b4c860	100.0	21	2	/O2 /Gy	Keep the hit result and the newly assigned index in separate variables
+00b99a64	100.0	23	3	/O1 /Gy	Use the intrinsic byte swap for both length prefix and characters
+00451c40	100.0	1	1	default	Already matched, rechecked unchanged
+004520b0	100.0	1	1	default	Already matched, rechecked unchanged
