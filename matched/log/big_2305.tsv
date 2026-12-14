@@ -1,0 +1,3 @@
+00ba05e6	18.8	871	43	/O1 /Oy- /Gy	structure+slots right; ebx/esi swap and E_OUTOFMEMORY tail-merge placement unsolved (row shift)
+006c6840	100.0	600	1	default	BakedComponent vf12 + ClusterComponent child loop templates; curve handle mid-order Resolve; real size 799
+00950040	100.0	420	3	/O2 /Gy /EHsc /arch:SSE2 /MD	sister 0094f6d0 (PlayerAlignmentChange) with two type loops; ctor needs __forceinline, flag=1 first

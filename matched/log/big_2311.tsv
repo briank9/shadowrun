@@ -1,0 +1,3 @@
+0054d0f0	97.5	205	11	default	reload order of 4 spilled xmm regs after call differs; LTCG build changes frame
+006bc8e0	51.7	14753	24	default	limit pause inside timer; frame/calls/statics match (align(8) handle entry, extern g_zero/g_tol, noinline Track def for LTCG reload form); compare block load forms differ
+0074b650	17.2	277	7	default	structure matches (Array<Param> op= from 00741570, WString ctor 0x467320 out of line); reg alloc differs (orig const 1 in ebx); LTCG worse

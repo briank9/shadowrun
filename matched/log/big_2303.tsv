@@ -1,0 +1,3 @@
+00775350	67.5	1500	25	default	local-space transform + rescale; xmm dest choice in a few products, pre-branch z store missing
+007faf10	99.7	1500	36	default	srEvent range curve; Vec3 d; d=pos; d-=p; noalias Length() kills dead stores; only 2 xmm load regs swapped
+00709ef0	65.3	1200	9	/O2 /Gy /EHsc /arch:SSE2	implicit operator= of {int[4]; Array<WS>; align16 V4; Array<V4>; Array<H>} (Matrix4_CopyFrom template); only V4 copy-loop addressing differs, rest shifted 1 byte
