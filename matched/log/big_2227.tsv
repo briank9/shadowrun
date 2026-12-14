@@ -1,0 +1,3 @@
+008a7770	100.0	120	5	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL _Insert_n, E{int[12];WS} copy ctor out of line, operator= throw(), dtor caches Rc(); real size 759 (TSV 686)
+007de980	100.0	75	5	/O2 /Gy /EHsc	sister of GhostModel vf01; TableFinder in inline wrapper so the scoped dummy read local shares the dead ctx slot
+005bcce0	71.3	457	25	/O2 /Gy /EHsc /arch:SSE2	local 0x6618-byte load Ctx (vptr+Holder{WSE* arr} state0, ResetFlags) per child; key as unsigned* fixed key/table load order; remaining ecx/edx register choices around name build/Load

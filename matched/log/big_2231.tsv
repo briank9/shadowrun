@@ -1,0 +1,3 @@
+004f5a60	100.0	97	5	/O2 /Gy /EHsc /arch:SSE2 /MD	ConnectionTable ctor (list+map, 4x Get(id)->name = String); first 3 via inline Connection::SetName, last via String::operator=
+0057f280	100.0	99	2	/O2 /Gy /EHsc /arch:SSE2 /MD	3x new DXTexture(inline op new, 3rd not inlined by budget)+Reload(color)+Texture wrap; colors as inline-function statics
+0061d180	21.1	288	12	default	hkVector4::setRotatedDir(quat,dir) in double-precision SSE2; ops/order right, xmm scheduling of first 4 adds and cross reloads differ (all variants stuck at 21.1)

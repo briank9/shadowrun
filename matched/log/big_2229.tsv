@@ -1,0 +1,3 @@
+006c12b0	100.0	900	8	/O2 /Gy /EHsc	Specification load from IO::Resource: custom Array<H> resize + ErrorLog loop; no SSE2 to avoid cmov; inline operator= wrappers fix regs
+006e1ca0	98.7	1100	10	default	particle spawn; RandRange(const float&,...) + Transform writing components directly; only time-store vs EH state-0 store order differs
+00bdecc0	100.0	300	1	/O2 /Gy	Havok hk1Lin2Ang jacobian build: forceinline hkVector4 setSub4/setCross/setRotatedDir(identity flag)/invEffMass, x87
