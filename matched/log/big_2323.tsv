@@ -1,0 +1,3 @@
+00ba6dac	99.4	455	11	/O1 /Oy- /Gy /Gz	libpng texture loader (sister of 00ba70cf); C-style COM lpVtbl calls; only push 0 vs lea &tex order differs
+00851270	96.1	450	24	default	layout only: original frame has 16 extra stack bytes (likely an eliminated temp); all code shapes match
+00787c40	20.2	242	11	default	code shape right, scored low on register/stack allocation: byte flags are memory-resident with inits at top in original (address-taken locals); LTCG with non-inlined ref helper reproduces inits
