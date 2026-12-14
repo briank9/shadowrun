@@ -1,0 +1,15 @@
+005f07b0	100.0	10	2	default	Store bitfields using volatile mode selector
+005f9870	100.0	11	2	default	Explicit component assignment for matrix vectors
+00633920	100.0	15	1	default	Tagged temporary buffer and lowercase name registration
+00653770	100.0	10	1	default	Network guard and active search state check
+006542f0	100.0	57	8	default	Keypair copy with validity stored before resets
+006759b0	100.0	14	1	default	Input device reset loop and foreground window check
+00680290	100.0	4	1	default	Already matched, verified unchanged
+006f6e90	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, verified unchanged
+0070d360	100.0	16	2	default	Two in-place double clamps and a float return
+0072a340	100.0	12	1	default	Locked pass list cleanup before pair and base destruction
+0073cba0	99.7	225	15	default	Case 23 uses ecx and edx instead of esi for user lookup, real size 1844 (TSV 127)
+00755650	100.0	15	2	default	Resolve vector source before the guarded return
+00762230	100.0	4	1	default	Already matched, verified unchanged
+00765ae0	100.0	1	1	default	Already matched, verified unchanged
+00768890	100.0	1	1	default	Already matched, verified unchanged

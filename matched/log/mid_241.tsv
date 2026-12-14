@@ -1,0 +1,15 @@
+0084f640	100.0	3	1	default	Already matched, rechecked unchanged
+0085ea50	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, rechecked unchanged
+00863070	100.0	13	1	default	Use the two independently masked fields and choose final state from both input flags
+0087bba0	100.0	23	2	default	Compute actor handle address once, then use through lookup and tag comparison
+00887840	100.0	22	1	default	Clear pending flag before decrement, preserve negative overshoot as carry
+008db7f0	100.0	1	1	default	Already matched, rechecked unchanged
+009857b0	100.0	18	1	default	Keep status exclusion independent of the ordered error tests
+00a55780	100.0	10	1	/O2 /Gy	Preserve local source components across three matrix dot products and write zero w
+00b7af68	100.0	33	2	/O1 /Gy	Declare the nonvirtual deleting destructor as Destroy(1) for the failed copy
+00b8c8dd	100.0	9	1	/O1 /Gy	Clear child count before callbacks and release each owned reference before freeing array
+00b9222e	100.0	86	5	/O1 /Oy- /Gy	Stage the second control point x coordinate before the final point copy
+00b96094	87.3	135	15	/O1 /Gy	CRLF split and temporary buffer lifetime agree, source and delimiter use reversed ESI and EDI
+00b9777e	100.0	23	1	/O1 /Oy- /Gy	Separate output storage for each level and use byte-sized depth and index
+00ba38bf	100.0	38	2	/O1 /Gy	Handle the zero mode before the switch over the two active modes
+00bcda80	100.0	38	2	default	Use local result initialized from input after timer check
