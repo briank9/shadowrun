@@ -1,0 +1,3 @@
+00a7a390	31.1	250	18	/O2 /Gy	Havok capsule-vs-triangle getClosestPoint (transformPoints x2 + CapsVsTri 0xafb2e0 + pick closer point); copies/call/compare/tail match, x87 loop loads column entry before v (fld c;fld v;fmulp vs fld v;fmul [c]) - same stuck family as 00a78a10/00a7a100
+007cebb0	99.8	255	34	default	job: name from type switch, ErrorLog load, cache walk -> mgr vf14c, ResMgr::Load(name copy), Attach; only lea ecx vs lea eax for &it before GetNameRefByMode
+008fb780	95.5	220	38	default	botPlayer::vf38 spawn (0x77b070) + mid-order handle Resolve + PlayerBindBipedChange; only GetPose vcall (0x12c) loads e's vptr before its arg pushes
