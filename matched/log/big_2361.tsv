@@ -1,0 +1,3 @@
+00ace3d0	95.9	1500	11	default	Havok hkpWorldOperationUtil::internalMergeTwoIslands; only island2 storageIndex load placement (after ?: array select vs before) differs
+008dfd60	100.0	500	3	default	MATCH; explicit Vec3 operator= for static-zero copies (movss not movq), handle Resolve mid order, a->ent read before the if
+00a78ca0	21.4	400	3	/O2 /Gy	twin of 00a7a390 (capsule-triangle getClosestPoint, x87); known stuck x87 transformPoints loop (fmul mem form); /fp:fast worse (6.5%)
