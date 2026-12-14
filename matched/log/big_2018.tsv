@@ -1,0 +1,3 @@
+007139c0	100.0	29	1	default	Name entry helper and shared wide string local across players
+00be2be0	99.2	209	60	/O2 /Gy	Two x87 fadd operand pairs reversed at the final Jacobian sum
+00827b60	100.0	66	9	default	Aligned cache iteration and two checked handles with state copy

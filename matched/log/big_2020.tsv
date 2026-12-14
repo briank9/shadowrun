@@ -1,0 +1,3 @@
+0056a110	100.0	40	3	default	524 bytes, explicit Vec2 and Vec3 temporary assignments preserve SSE store order
+005b1eb0	100.0	76	4	default	535 actual bytes (TSV 524), named 64-bit handle comparisons with naturally aligned iterator
+005de560	100.0	43	2	default	524 bytes, GetArea plus direct cell indexing and a noinline vector constructor
