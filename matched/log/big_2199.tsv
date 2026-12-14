@@ -1,0 +1,3 @@
+007308c0	100.0	123	11	default	Array template; Grow() __forceinline gives separate early epilogue (real size 668)
+00816100	100.0	93	2	default	copy of sister 00814ae0 (two branches, own Path each)
+00446a70	100.0	96	2	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL _Insert_n, E44 with copy ctor/dtor, noinline std::allocator<E>::allocate

@@ -1,0 +1,3 @@
+00bc7e80	29.9	1000	36	/O2 /Gy /EHsc /arch:SSE2 /MD	FastHeap::Alloc: real vector insert/push_back + inline HeapTier new; same blocks/EH, regalloc differs (sz/cs/zero register roles)
+00b36550	87.8	900	25	/O2 /Gy /arch:SSE2 /GS-	Havok MOPP terminal walker: switch + scratch query copy-on-write + hkErrStream default; remaining ecx/edx temp swaps and 0x53 shift reassociation
+0078e2d0	100.0	140	5	default	Handle Resolve mid-order + two CacheIter walks; and esp,-8 comes on its own (8-byte volatile entry) - explicit align(8) on the iterators pushed ebp out of use (46%)

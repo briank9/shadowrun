@@ -1,0 +1,3 @@
+005e9320	100.0	194	12	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL vector clear/push_back; bitfield zero needed volatile load + plain store for split mov/and/mov
+00403950	100.0	142	3	default	WndProc switch in layout order; LOWORD/HIWORD via unsigned short casts, HIBYTE of the hi word for the second bool
+00b2c7a0	99.2	180	20	/O2 /Gy	Havok x87 TOI-event merge into hkArray; Ev built as a local then e=n / pushBack(n); one load-order swap left in loop 2
