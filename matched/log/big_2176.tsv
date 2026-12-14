@@ -1,0 +1,3 @@
+008d7080	95.1	279	35	default	ebx/ebp swap across whole fn (key vs entry ptr); ternary-as-condition fixed items?items[idx]:t->f20 test
+00a78a10	4.9	347	17	/O2 /Gy	hkCapsuleTriangle closest-points (2x inlined transformPoints + capsuleTriangle); stuck: VS loop-invariant FP hoisting differs (same as 00a53710); tried fp/Os/LTCG/loop forms
+00a7a100	5.0	46	4	/O2 /Gy	near-twin of 00a78a10 (2 fmul operand roles differ); same stuck x87 invariant-hoisting shape; tried by-value transform/unaligned hkVector4
