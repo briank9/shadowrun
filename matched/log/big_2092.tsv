@@ -1,0 +1,3 @@
+005b9e80	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched unchanged, vector range insertion verified over 602 bytes
+0079caf0	100.0	55	1	default	Inline typed stream writes with block order first third second and ten paired axis values
+007c7830	98.4	484	60	default	578 bytes on both sides, registers differ for mode byte, slot index and last virtual call
