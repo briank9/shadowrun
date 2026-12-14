@@ -1,0 +1,3 @@
+00c08d30	95.0	96	60	/O2 /Gy	621 bytes, seven x87 commutative operation pairs differ in operand order
+005faff0	100.0	110	48	default	Score the two directions in a cell, apply distance penalty, then adjust positive score by tile and height
+0070cb20	100.0	76	1	default	Network guard wraps both session stops and service cleanup before base, audio and 22 four-entry slot arrays

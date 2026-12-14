@@ -1,0 +1,3 @@
+00722090	100.0	23	1	default	Two PlayerIdentifier temporaries, local sender and 0x403c-byte reply message
+00a71190	100.0	48	12	/O2 /Gy	Aligned hkVector4 temporaries and inline dot3/cross products with x87 arithmetic
+00a71400	100.0	11	1	/O2 /Gy	Two scoped cross products and a rounded single-precision Gram determinant
