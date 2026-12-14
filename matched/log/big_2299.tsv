@@ -1,0 +1,3 @@
+00518510	100.0	194	6	/O2 /Gy /EHsc /arch:SSE2 /MD	game Array Resize (op new[] AllocDesc) + second Array with inline TLS-heap new[] throwing bad_alloc; vcall arg via named local
+00789fc0	100.0	57	3	default	sister of 0078a2d0; uv rect from fields, x stores first then y stores
+00b07b90	100.0	112	4	/O2 /Gy /EHsc	Havok-style x87 simplex reduce; explicit Vec4 operator=/setSub4, mod3 char table, bestJ declared first but bestI initialised first
