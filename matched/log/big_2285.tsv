@@ -1,0 +1,3 @@
+00827530	100.0	900	8	default	sister 00827820 template; (unsigned) cast of x87 result = inline fnstcw/fistp; forceinline wrapper param order fixed arg scheduling
+005fe550	30.0	1800	38	default	layout+math match; stuck: info held in ecx not eax (1-byte longer and imm shifts score), dot-product/-x xmm scheduling at the end
+00781980	100.0	2400	22	default	real size 760 (TSV 750); copy loops kept rolled via i += step (step = a bool var), log args precomputed into locals, volatile reads of id globals, pointer-typed params hoisted to ebp/ebx

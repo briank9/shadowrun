@@ -1,0 +1,3 @@
+008aa390	94.6	707	48	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL vector + in-file noinline callee (LTCG-like s cache); tail regs rotated one step
+00423a70	100.0	0	0	-	already matched (STATUS: MATCH file exists)
+004adbb0	72.5	395	30	default	real size 770 (TSV 756); clamp lo/hi xmm role swap + copy-block reg rotation remain
