@@ -1,4 +1,4 @@
-// STATUS: 84.3% handle-resolve hand attempt, see hr log
+// STATUS: MATCH
 struct Obj {
   virtual void v0();
   virtual void v1();
@@ -46,15 +46,15 @@ namespace sr {
 struct srCinemaAI {
   char pad_0[0x188];
   unsigned h;   // +0x188
-  void Other();
-  void vf42();
+  bool Other();
+  bool vf42();
 };
 
 // FUNCTION: 0089cf40
-void srCinemaAI::vf42()
+bool srCinemaAI::vf42()
 {
   Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
-  if (!o->V()) return;
-  Other();
+  if (!o->V()) return false;
+  return Other();
 }
 }

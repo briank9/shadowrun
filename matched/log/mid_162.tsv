@@ -1,0 +1,15 @@
+00ba39ab	100.0	12	2	/O1 /Gy	Guard presentation and try recovery on device loss
+00ba9a91	100.0	29	9	/O1 /Oy- /Gy	Test character then reload at word boundary check
+00bab586	90.1	30	15	/O1 /Oy- /Gy	Final field stores after addRef scheduled differently
+004128c0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, verified unchanged
+00413ac0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, verified unchanged
+00413cc0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, verified unchanged
+0043a3f0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, verified unchanged
+0045be70	100.0	19	3	default	NRVO record with refcounted buffer assignment
+0048b620	100.0	11	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Heap allocation and shared string copy then uppercase tail call
+0049b0e0	100.0	7	1	default	Dynamic cast before querying stream position
+004a9d30	100.0	9	1	default	Read optional blend after indexed base load
+004d4df0	100.0	4	1	default	Already matched, verified unchanged
+0050ad90	100.0	4	1	default	Unregister from active manager before base destruction
+0050b560	100.0	4	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, verified unchanged
+00530d60	100.0	6	1	default	Chain paired shorts and three byte transfers

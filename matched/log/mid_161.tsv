@@ -1,0 +1,15 @@
+008a7270	100.0	15	1	/O2 /Gy /EHsc /arch:SSE2 /MD	VS2005 vector::erase on 52-byte records with nontrivial assignment and string destruction
+009153e0	100.0	13	2	/O2 /Gy /EHsc /arch:SSE2 /MD	VS2005 vector::erase on 68-byte records with a nontrivial member at offset 0x38
+0093e370	97.1	99	14	default	Three early exits use the other identical return sequence, real size 104 (TSV 101)
+00985330	100.0	18	1	default	Construct the base, save the context and initialize the member at offset 0xbc
+00a41a80	100.0	0	1	default	Already matched, rechecked unchanged
+00a49c70	100.0	9	1	default	Pop a node from the size-class list with a virtual allocation fallback
+00a96c10	100.0	16	1	default	Use the static nested variant updater called from 00a96d20
+00a9afd0	100.0	169	12	/O2 /Gy /EHsc	Pass the destination object field directly to the static bridge helper
+00aad370	100.0	10	1	default	Instantiate the thread-local allocator of 00a41a80 for eight-byte elements
+00ac01c0	100.0	10	1	/O2 /Gy	Grow array, postincrement count and assign both four-component vectors
+00ac11e0	100.0	24	2	default	Use bit 31 to exclude unowned storage and mask capacity before reporting sizes
+00b82cd5	100.0	43	4	/O1 /Oy- /Gy	Use separate global and slot values in inline handle checks
+00b82e9b	100.0	42	5	/O1 /Oy- /Gy	Check the child handle for null before testing its type
+00b8aaf6	100.0	8	1	/O1 /Oy- /Gy	Two flag-controlled updates share one property output slot
+00b9cfd8	100.0	11	1	/O1 /Gy	Replace a one-character wide string and propagate the updated state
