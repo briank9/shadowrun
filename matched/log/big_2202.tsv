@@ -1,0 +1,3 @@
+00839cc0	100.0	0	0	-	already matched (existing STATUS: MATCH file)
+0081f470	60.0	243	26	/O2 /Gy /EHsc /arch:SSE2 /MD	structure/EH/vector resize/Rec temp match; xmm reg choice + float store scheduling in init block differ (State_* preload rotation)
+006c33e0	100.0	300	6	default	ErrorLog local + game Array<T>::Resize + handle Resolve pre-order; capacity read into a local for mov/test

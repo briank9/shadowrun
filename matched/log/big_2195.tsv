@@ -1,0 +1,3 @@
+007c9db0	75.8	700	22	default	thiscall returning *this, align16 conj Quat local + inline Mul/NormalizeOrIdentity; xmm reload scheduling/regs differ (commutative operand order is canonicalised, source order has no effect)
+00581b00	100.0	47	3	/O2 /Gy /EHsc /arch:SSE2 /MD	Tree::AddNode: new Node(class op new TLS heap), NS temp->String_AssignFromUtf8 WS, inline Vec<Node*>::PushBack (template 00580ca0)
+00c0a2e0	99.2	523	150	/O2 /Gy	Havok x87 1D clamped-impulse solver: inline hkVector4 setSub4/setMul4/add4 with 3-comp tail ops; /fp:precise rounding gives the fstp/fld chain; 1 commutative x87 operand order left

@@ -1,0 +1,3 @@
+00852cf0	100.0	174	8	default	handle Resolve mid + hand vector w/ inline dtor; named double dt local for xmm roles
+008e3b50	100.0	233	17	default	ObfFloat Get() inline; x87 temp+copy of dt = double dd = (float)clock->dt; float dt = (float)dd;
+00565470	100.0	191	11	default	ctor (returns this): RSBase(p) + ResRef member (EH map) inline Reset via const volatile& h; align(16) Vec4 statics from extern const floats; align(16) float local for and esp
