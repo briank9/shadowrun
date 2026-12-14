@@ -1,0 +1,15 @@
+004c9ad0	100.0	9	1	default	Save both neighboring nodes before unlinking
+004cad20	100.0	9	1	default	Imported InterlockedCompareExchange reused across both retry loops
+004e70e0	100.0	1	1	default	already matched
+004f08d0	100.0	16	1	default	Stock vector with _SECURE_SCL 0 and a virtual base destructor
+005309f0	100.0	9	1	default	Virtual __stdcall calls with 44-byte description output
+00535a00	90.5	41	15	default	84-byte length matches but depth stencil update uses different registers
+00537890	100.0	13	1	default	Refcounted string zero-initialized then assigned in constructor body
+00550d60	100.0	9	1	default	Virtual writes and cdecl string helper after version check
+005790d0	100.0	9	1	default	Signed midpoint over 12-byte records in 16-byte buckets
+0058a700	100.0	7	1	default	Inline refcounted string assignment and matrix copy
+005ab1b0	100.0	0	1	default	already matched
+005c9890	100.0	8	1	default	Initialize both node pointers before testing either string
+005e88f0	100.0	12	1	default	Indexed member arrays give counted loops in 87-byte function
+0065d160	100.0	8	1	default	Unsigned remaining-bit comparison stored through byte overflow flag
+0065d700	100.0	9	1	default	Shift unsigned input to 64 bits then OR in old high and low words separately

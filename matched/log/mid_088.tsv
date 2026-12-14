@@ -1,0 +1,15 @@
+00669fc0	100.0	7	1	default	Direct header stores and three calls to the non-intrinsic memory fill wrapper
+006788e0	100.0	18	1	default	Primitive counts switch with signed division by three, real size 160 (TSV 84)
+0067baa0	100.0	6	1	default	Two inline string destructors with nonthrowing heap release in reverse member order
+006aac30	100.0	15	2	default	Use explicit if-else stores so the zero register is reused across both assignments
+006c91a0	100.0	0	1	default	Already matched, rechecked unchanged
+0072c610	100.0	43	6	default	Owner method with the same index type for the global list and the per-connection index
+0076f800	100.0	63	3	default	Inline string accessor preserves eax after the virtual name lookup, real size 1216 (TSV 84)
+0078cd70	100.0	0	1	default	Already matched, rechecked unchanged
+007a0250	100.0	1	1	default	Already matched, rechecked unchanged
+007a3c60	100.0	6	1	default	Four inline buffer destructors run in reverse order
+007cdb90	100.0	6	1	default	String member destructors at offsets 8 and 12 with nonthrowing release
+007fe4f0	100.0	18	2	default	Treat the pair as a 64-bit key and bind the selected masked value by const reference
+00815420	100.0	82	3	default	Typed constants preserve double scaling and the single-precision clamp after handle snapshot
+00890780	100.0	8	1	default	Reconnect after load via saved handle and vtable slot 158
+0089d9c0	100.0	14	3	default	Return the assigned boolean from the float comparison

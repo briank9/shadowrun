@@ -1,0 +1,15 @@
+00b9c483	100.0	7	1	/O1 /Gy	Reset destination and allocate only for nonempty buffer
+00b9de99	92.8	43	14	/O1 /Oy- /Gy	Final ECX restore scheduled after two pushes and shared by both paths
+00ba97be	100.0	7	1	/O1 /Oy- /Gy	Set or remove by short key under global lock
+00bab6ed	100.0	7	1	/O1 /Gy	Unsigned hash selects bucket before case-insensitive search
+00416940	100.0	52	11	default	Set active and clear slots before second flag
+00418000	100.0	7	1	default	Release string header then conditionally release toast
+004201b0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+00449fa0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+00472330	100.0	27	6	default	Finalize even null events outside guarded write
+00472390	100.0	6	1	default	Send event 0x1E with guarded payload and unconditional close
+00482830	100.0	5	1	default	Member destructor emits unwind frame for initial reserve
+00488c10	100.0	12	3	default	Assign OR expression before bool return
+004891b0	100.0	54	14	default	Reference slot cached before retry loop
+00489260	100.0	12	2	default	Real size 87, signed loop fills 64-bit next links before tail sentinel
+00493bc0	100.0	6	1	default	Try next index then search if key differs
