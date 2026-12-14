@@ -1,0 +1,3 @@
+00722800	100.0	29	3	default	Initialize the optional target ID before the conditional load to keep it in ebx
+0042a5b0	100.0	41	3	default	Separate race branches and a conditional second speaker test match 568 bytes including the aligned jump table
+00710200	100.0	244	44	default	Paired user IDs place the secondary argument below the primary on the stack. Volatile getters preserve the reloads after validation

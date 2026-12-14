@@ -1,0 +1,3 @@
+0069c0f0	100.0	29	1	default	546 bytes, adapted PartyUserTransaction with repeated result checks and force-inlined stream helpers
+007def20	100.0	34	1	default	546 bytes, Vec3 and four Range initializers plus Pair assignment match zeroing and constant load order
+008d0e70	95.6	228	60	default	546 bytes, inlined GetTypeCode returns the extracted type to retain shr/and/cmp. Virtual call register order and second game flag load differ
