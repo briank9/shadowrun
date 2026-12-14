@@ -1,0 +1,29 @@
+// STATUS: MATCH
+extern void* heap;
+extern void __stdcall Free(void*, void*);
+struct Tag { Tag() {} };
+struct Vec;
+extern void ReleaseRange(void*, void*, Vec*, Tag);
+struct Vec {
+    void* allocator;
+    void* first;
+    void* last;
+    void* limit;
+    ~Vec() {
+        if (first) {
+            ReleaseRange(first, last, this, Tag());
+            Free(first, heap);
+        }
+        first = 0;
+        last = 0;
+        limit = 0;
+    }
+};
+struct Container {
+    int reserved[2];
+    Vec entries;
+    void operator delete(void* p) { Free(p, heap); }
+};
+
+// FUNCTION: 004247b0 ??_GContainer@@QAEPAXI@Z
+void Destroy(Container* p) { delete p; }

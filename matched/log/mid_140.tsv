@@ -1,0 +1,15 @@
+00b8be80	100.0	8	1	/O1 /Gy	Switch on paired read and write events with shared result handling
+00bc7a70	100.0	11	2	default	Pass copy to block list so return value survives insertion
+00408350	97.9	34	15	default	Register selection for argument before apply differs
+00416dc0	100.0	14	2	default	Separate zero-initialized group keeps vtable before options
+004246b0	100.0	5	1	default	Clear current scoreboard before destroying list and base
+00428b60	100.0	7	1	default	Gate playback on three flags and start timer only on default branch
+00436ff0	100.0	19	3	default	Named by-value status wrapper loads constant in EAX
+0043c800	100.0	7	1	default	Initialize preferences only once and reject indices outside four slots
+0043cae0	54.5	52	15	default	Output register scheduling and branch offsets differ
+0045c890	100.0	15	1	default	Allocate and copy cached data before releasing request
+004681d0	100.0	10	2	default	Cache input first to keep all output parameter addresses in EDX
+004b0c50	100.0	5	1	default	Four nonthrowing buffer destructors then tail call base destructor
+00520690	100.0	7	1	default	Legacy version writes local count then each eight-byte property
+0052f720	100.0	6	1	default	First reference resets three 64-bit globals and starts subsystems
+00555520	100.0	6	1	default	Fieldwise assignment preserves first word and returns object reference
