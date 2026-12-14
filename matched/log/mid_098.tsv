@@ -1,0 +1,15 @@
+00862ea0	100.0	1	1	default	already matched
+00862f00	100.0	1	1	default	already matched
+00862f60	100.0	1	1	default	already matched
+00866370	100.0	8	1	default	Compute symmetric difference with explicit AND terms then mark dirty
+00880dc0	100.0	0	1	default	already matched
+00891da0	100.0	1	1	default	already matched
+008dd0c0	100.0	6	1	default	Set both handles then cache state unconditionally from first object
+008dd120	100.0	5	1	default	Set 0x314 and 0x31c handles then cache first state
+00b0eb20	100.0	19	2	default	Pass end pointer and table to fastcall cleanup
+00b38340	100.0	7	1	/O2 /Gy	Align 64-byte output and use x87 comparison with threshold
+00b7e5d7	100.0	6	1	/O1 /Gy	Remove first match and update current index under global lock
+00b7f3dc	100.0	9	2	/O1 /Gy /Oi	Use intrinsic wcslen for inline scan under size optimization
+00b977fc	100.0	7	1	/O1 /Gy /Oi	Weighted checksum of ten byte-swapped words
+00b9af5c	100.0	7	1	/O1 /Gy /Oy-	Resolve object through argument slot and invalidate indexed cache
+00b9dc85	100.0	12	3	/O1 /Gy /Oy-	Use coordinate pair to preserve first output for preceding line lookup

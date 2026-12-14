@@ -1,0 +1,15 @@
+00ba8b53	100.0	9	1	/O1 /Gy	Save next pointer only in branch that frees the matching entry
+00bb7137	100.0	16	1	/O1 /Gy	Static noinline helper taking buffer first and rect second gives esi and eax
+00416af0	100.0	20	1	default	Inline scene base constructor with two-field member initialized to four
+00425cf0	100.0	24	1	default	Stock vector of refcounted string pairs with specialized deallocation
+00442090	100.0	20	2	default	Read handle via const volatile reference between stores of object and tag
+00447a60	100.0	7	1	default	Intrinsic strcmp inequality with explicit handling of null strings
+00453210	100.0	13	2	default	KeyPair copy constructor with separate 10-byte and 18-byte key members
+00455f00	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+00455f60	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+0045c9b0	100.0	9	1	default	Scalar deleting destructor with nothrow stream release and two heaps
+0046f330	100.0	8	1	default	Copy constructor initializes eight members then refcounted string and final field
+00491b30	100.0	11	1	default	Both TLS branches wait on the same event before the file flush
+004ad5c0	100.0	29	3	default	Initialize derived fields in address order to keep four in ecx and zero in eax
+0051c4e0	100.0	9	1	default	8-byte aligned CacheIter initialized with member at +0x10
+0051c540	100.0	4	1	default	8-byte aligned CacheIter and virtual slot 0x16
