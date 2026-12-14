@@ -1,0 +1,15 @@
+006b9b50	100.0	17	2	default	Get range into local before passing stream and info
+006c1a10	8.9	43	15	default	Index stays in ecx, missing esi save shifts rest of code
+006e8740	100.0	13	1	default	Empty Finder object and legacy class factory call
+006eead0	100.0	15	2	default	Keep the count address in a local across the ordinal call
+006f4ea0	100.0	9	1	default	Compare rounded width-to-height ratio with 1.5f
+006fb420	100.0	10	1	/O2 /Gy /EHsc /arch:SSE2 /MD	TLS heap class operator new and nothrow manager constructor
+00731930	100.0	4	1	/O2 /Gy /EHsc /arch:SSE2 /MD	TLS heap class operator new with size 0x110
+00736b60	100.0	12	1	default	Real size 82 (TSV 79), destination then source key selection
+007508a0	100.0	7	1	default	Sum selected stat counters
+0077ed20	100.0	12	1	default	Flag update, optional handle resolution, then virtual notification
+007821d0	100.0	10	2	default	Cache end before first for correct load order
+0078cb70	100.0	1	1	default	already matched
+00798b60	100.0	1	1	default	already matched
+0079a080	100.0	1	1	default	already matched
+007c9540	100.0	1	1	default	already matched

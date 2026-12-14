@@ -1,0 +1,15 @@
+006b6b80	100.0	1	1	default	already matched, checked
+006b6bd0	100.0	0	1	default	already matched, checked
+006bef50	100.0	7	1	default	Resolve both resources before visiting either
+00711dc0	100.0	10	1	default	Scoped lock produces exception cleanup around audio render
+00736870	100.0	22	3	default	Secondary base conversion before child access
+00746470	100.0	26	2	default	Inline return helper prevents argument hoisting, nontrivial result adds local
+007464c0	100.0	4	1	default	Return helper with alternate table at offset 0xa8
+0076dd00	100.0	9	1	default	Serialize profile fields followed by one byte at offset 0x40
+00770ca0	100.0	15	2	default	Inline owner accessor produces LEA for reference subobject
+007bc770	100.0	13	1	default	Inline float getter with query and bitwise fallback
+007f72a0	100.0	18	2	default	Integer arguments and float result for delay call
+00829ef0	100.0	7	1	default	Store nullable owner ID before registry update
+00832630	100.0	13	3	default	Duration on left of comparison sets SSE conversion order
+008dc620	100.0	4	1	default	Inline FloatValue getter at offset 0x29c
+0090c970	100.0	4	1	default	Inline FloatValue getter at offset 0x48c

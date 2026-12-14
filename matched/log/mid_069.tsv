@@ -1,0 +1,15 @@
+004ce360	100.0	26	3	default	Mode byte accessor and split fallback to base
+004f3070	100.0	8	1	default	Keep lock and counter addresses across queue operations
+004f6890	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+0050c020	100.0	11	1	default	Zeroing member constructors before writing two global pairs
+00526770	100.0	1	1	default	already matched
+005267c0	100.0	5	1	default	Same handle resolver as vf23 with virtual slot 0x3c
+0052cf50	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+00543510	100.0	7	1	default	Widen byte comparison for renderer argument then submit
+00575e00	100.0	16	1	default	Finder local in dead argument slot followed by cache registration
+005c70a0	100.0	15	1	default	Vec3 copy constructor before Distance call
+0063ef50	100.0	10	1	default	Copy name base, moniker member, and trailing pair
+0064a940	100.0	8	1	default	State and mode checks before eight-field member call
+0065d250	100.0	15	1	default	64-bit shift then OR high and low words separately
+0066b360	100.0	8	1	default	Plain receiver tests and volatile reloads for virtual calls
+006b6b30	100.0	1	1	default	already matched
