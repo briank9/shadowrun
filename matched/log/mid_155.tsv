@@ -1,0 +1,15 @@
+0068f8a0	100.0	7	1	default	Copy 10-byte and 18-byte records separately before the state initializer
+006d7880	100.0	12	1	default	Shard renderer uses the same inline version lookup as 006d6f40 and one class factory call
+006edbe0	100.0	8	1	default	Use inline version lookup and three chained stream reads at descending offsets
+006f8b10	100.0	1	1	default	Already matched, rechecked unchanged
+00734be0	100.0	15	2	/O2 /Gy /EHsc /arch:SSE2 /MD	Two guarded VS2005 vector lookups with empty case first
+0076b110	100.0	10	1	default	Notify global listener, delete a fixed number of entries, then clear backing storage
+007acf70	64.7	86	15	default	Null check loads the object pointer into edx and tests it instead of comparing the stack slot directly with ebx
+007b0500	100.0	7	2	default	Keep a null result initialized across the handle and type checks
+007f5330	100.0	7	1	default	Read one standalone eight-byte field and two more via chained stream reads
+007f73d0	100.0	22	3	default	Store initialized state in order before setting the two flags and time
+00801940	100.0	1	1	default	Already matched, rechecked unchanged
+0081b790	100.0	0	1	default	Already matched, rechecked unchanged
+00824390	100.0	20	1	default	Inline version lookup and three independent 4-byte reads
+0082c7d0	100.0	9	1	default	Three discrete action cases, including two calls through the global service vtable
+00863950	100.0	21	6	default	Resolve handle and combine complementary masks before testing available budget

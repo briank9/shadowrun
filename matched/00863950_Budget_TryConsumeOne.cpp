@@ -1,5 +1,5 @@
-// STATUS: 93.0% handle-resolve hand attempt, see hr log
-static __forceinline int Sec(int k, int v) { return (~k & v) | (~v & k); }
+// STATUS: MATCH
+static __forceinline int Sec(const int& k, const int& v) { return (~v & k) | (~k & v); }
 struct Obj {
   char pad_0[0x10];
   int v;
