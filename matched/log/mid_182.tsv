@@ -1,0 +1,15 @@
+00594b70	100.0	21	2	default	Bind the indexed record before calling its test
+0059c620	100.0	0	1	default	Already matched, rechecked unchanged
+005b8130	100.0	1	1	default	Already matched, rechecked unchanged
+005bdc40	100.0	10	1	default	Test two independent controller objects and dispatch their respective values
+005c50f0	100.0	9	1	/O2 /Gy /EHsc	Resolve candidate, apply optional parameters and release it if attachment chose a different record
+0065c4d0	100.0	8	1	default	Walk the pending list or flush a pair of ranges before signalling closure
+006789f0	100.0	8	1	default	Poll an outstanding query while it reports pending, yielding before each retry
+0067e170	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, rechecked unchanged
+00684d30	100.0	30	2	default	Advance before rejecting invalid pings and average as unsigned, real size 114 (TSV 107)
+00688ef0	100.0	22	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Allocate one 0x150-byte object, throw std::bad_alloc on failure and initialize with five arguments
+006b9220	100.0	9	1	default	Write the first and last items separately with three chained writes between them
+006fffa0	100.0	1	1	default	Already matched, rechecked unchanged
+00710190	100.0	0	1	default	Already matched, rechecked unchanged
+0074f370	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched, rechecked unchanged
+00775100	100.0	7	2	default	Return early if fallback lookup fails and tail-call through the secondary field

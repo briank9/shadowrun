@@ -1,0 +1,15 @@
+00a973d0	100.0	26	2	default	Migrate seven named limb index pairs using the helper from 00a97320
+00aa0630	100.0	22	2	default	Copy source pointer to index 1 and notify the tracker of the destination address
+00aa5400	100.0	8	1	default	Traverse parent types for every entry and collect objects outside type 0x16
+00ad1c00	100.0	7	1	default	Scan the shorter block list and combine membership with the selected body
+00b2c240	100.0	14	3	default	Format index pairs in a thread-allocated scratch buffer
+00b376c0	100.0	10	1	/O2 /Gy	Assign three four-vectors through a shared index and increment the count
+00b41390	96.3	25	8	/O2 /Gy	x87 fld and fmul operand order differs only at the second row x component
+00b44930	100.0	9	1	default	Dispatch two shape types with a by-value hkBool argument
+00b7c970	100.0	8	1	/O1 /Gy	Release buffers and nested entries before member destructors run
+00ba20e6	100.0	9	1	/O1 /Oy- /Gy	Register the handle if needed and invoke the message after validation
+00ba4568	100.0	13	2	/O1 /Oy- /Gy	Update changed scale and submit the selected vertex range
+00427ab0	100.0	7	1	default	Search descendants recursively and return the XUI missing-entry code on failure
+0043d8d0	100.0	7	1	default	Dispatch party states 2 and 4 then forward unhandled events to base
+00451cc0	100.0	16	1	default	Clamp per-player button layout and propagate the chosen control range
+00452130	100.0	9	1	default	Clamp per-player thumbstick layout and propagate the chosen control range

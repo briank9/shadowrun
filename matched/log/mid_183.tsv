@@ -1,0 +1,15 @@
+00789aa0	100.0	6	1	default	Block assignment and optional target ID
+0079c2c0	100.0	8	1	default	Construct two equal arrays with shared fill reference
+007b5330	100.0	6	1	default	Construct two arrays from the same 12-byte fill value
+007b69a0	100.0	11	2	/O2 /Gy /EHsc /arch:SSE2 /MD	Vector erase with scalar copy assignment for timer records
+00805030	100.0	4	1	default	Already matched, verified unchanged
+00807b60	100.0	6	1	default	Serialize derived fields in stream order after base version check
+00833290	100.0	14	2	default	Zero intermediate command flag before installing derived vtable
+0083cc70	100.0	6	1	default	Transfer one flag and four fields after successful base write
+0084fa40	100.0	5	1	default	Destroy two 16-byte members then team command base
+0086e690	100.0	15	2	default	Retain null test after handle lookup with explicit field address
+008f3010	100.0	59	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Allocate list node with placement construction
+00981ea0	100.0	8	1	default	Destroy sample array before position update base
+00982090	100.0	6	1	default	Destroy collidable samples then base
+00984c20	100.0	0	1	default	Already matched, verified unchanged
+00a490b0	52.3	47	15	default	Signed chain index reloads from stack after prepend, shifting branches
