@@ -1,0 +1,3 @@
+00641530	100.0	66	2	default	four lazy log statics in one function (shared guard) via macro; bool/ref locals hoisted
+00820480	100.0	156	7	default	sr::State_Evade::Reset; Vec3::Max static, Set(m.x,m.y,m.z) for y/z/x load order, R returned by hidden ptr, real size 816
+00839190	100.0	59	3	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL _Unguarded_partition, std::sort(vector<E>) with member operator< (pointer/pred versions swap regs); real size 810
