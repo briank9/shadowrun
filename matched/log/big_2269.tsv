@@ -1,0 +1,3 @@
+005990a0	100.0	236	9	default	nested ifs+goto; return double ((double)f2c*s) avoids fstp rounding; const Vec3& + Owner* locals for arg order
+0079b040	100.0	14651	5	default	Array<WS>::Resize + ErrorLog (out-of-line ctor 0x485b10) loop; WS release via inline Free(); &ids[i] via inline accessor Id(i) fixed reg rotation
+00817570	100.0	326	23	default	Bot_Gust template; vptr+double pads to +8; volatile read for mov/test null check; ctl->call via inline Obj::Find; DistTo(a,b) with float dx/dy/dz locals
