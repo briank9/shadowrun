@@ -1,0 +1,3 @@
+00bbafcc	100.0	0	0	default	already matched (STATUS: MATCH file exists)
+007c04f0	94.9	401	19	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 vector<WS> clear/push_back; WS two-phase (default ctor, s=p, AddRef) gives early EH state; only loop scratch regs differ
+00ae5a50	37.4	529	32	/O2 /Gy	Havok x87 sphere from 4 pts, static reg-arg (edi/edx/ecx, out esi) right first try; plain-inline methods give frame+kept w stores; hkSimdReal local gives immediate reload; cross operand ranking + lengthSq double round unsolved

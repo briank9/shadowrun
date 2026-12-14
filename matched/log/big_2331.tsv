@@ -1,0 +1,3 @@
+005f9470	64.7	608	41	default	local Mat3 copy kept by aliasing dir store before use; xmm regalloc differs
+004999d0	24.3	226	20	/O2 /Gy /EHsc /arch:SSE2 /MD	Pool lock/acquire range (sister 004983a0); structure+length match, regalloc of loop index vs i0 differs; ltcg worse
+005378f0	99.8	174	9	/O2 /Gy /EHsc /arch:SSE2 /MD	ID3DXInclude::Open (__stdcall); only order of the two hoisted Interlocked* import loads differs

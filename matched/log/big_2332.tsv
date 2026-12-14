@@ -1,0 +1,3 @@
+005fb5e0	100.0	237	8	default	inlined Polar::ComputeDistance + noinline ToYawPitch defined in file (cvtss2sd reloads)
+007251a0	100.0	278	12	default	ret 8 = two unused params; list ptr reused as end sentinel fixed regs; real size 826 (TSV 817)
+00767220	99.8	546	32	default	Flush(int,Handle) temp in arg slot needs user copy ctor; success path calls the same Flush via reinterpret_cast member ptr (int,int) so the call tails merge; vptr+double pads fields by 4; one ebx/eax coalescing left
