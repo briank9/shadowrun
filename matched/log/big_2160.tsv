@@ -1,0 +1,3 @@
+00872910	100.0	65	10	default	627 bytes, volatile phases keep fmod calls early and local alpha splits SSE and x87 lerps
+00900520	100.0	20	1	default	627 bytes, vectors and local static colors with memberwise assignment
+009233f0	72.4	152	60	default	626 vs 627 bytes, EBX and EDI exchanged, Pair copy and item addressing differ
