@@ -1,0 +1,3 @@
+007d3de0	100.0	44	2	default	609 bytes, forceinline clamp for both decay timers and volatile HandleEntry copy
+007fc340	100.0	40	1	default	609 bytes, branch to second lookup after successful primary table hit
+0083bb30	100.0	43	3	/O2 /Gy /EHsc /arch:SSE2 /MD	609 bytes, State_Investigate ctor assigns 0.3f and 1.0f group last for SSE preload order

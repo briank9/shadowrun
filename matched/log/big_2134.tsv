@@ -1,0 +1,3 @@
+0095b840	99.7	170	60	default	All 608 bytes align, but the shape pointer load and push use ebx instead of eax
+00647690	100.0	18	1	default	Delete Netlib services and inline four class unregister and allocator frees with MemTag(0x39)
+00696c00	100.0	61	15	default	real size 724 (TSV 609) including the switch table, three static party log guards

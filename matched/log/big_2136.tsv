@@ -1,0 +1,3 @@
+008fa440	100.0	104	21	default	Stack-scoped WString and key references, named event key and aligned matrix
+0094afd0	99.3	134	60	/O2 /Gy /EHsc	609/609 bytes, final summary log loads count and entity pointer in opposite order
+00a9b120	100.0	142	38	/O2 /Gy /EHsc	Aligned rotation and scoped member accessors with static Havok helpers
