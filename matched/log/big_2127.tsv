@@ -1,0 +1,3 @@
+008201b0	91.2	153	60	default	604/604 bytes. Lone push edi occurs after the local static guard instead of before Lookup, separate actor ID and position locals match the rest
+008e71a0	100.0	12	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Reuse the real VS2005 std::list specialization from 008e6eb0 and take its parameterless sort member pointer
+009774a0	36.1	62	24	default	Real size 218 (TSV 604). All 218 bytes match with a local profile pointer. The table includes padding and part of 00977580

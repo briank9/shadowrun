@@ -1,0 +1,3 @@
+005f1740	100.0	193	47	default	602 bytes, explicit waypoint byte offset inside loop guard fixed SIB order
+006ba520	98.3	105	60	default	602 bytes, fullStride store and movzx reordered at +0x1b7
+006efe00	100.0	29	1	default	602 bytes, WString operator+ temporary with inline reference counting and nonthrowing free

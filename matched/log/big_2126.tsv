@@ -1,0 +1,3 @@
+0067ed20	100.0	73	5	default	Build an advertised game message using active player name or host name and throttle broadcasts
+004a7630	100.0	77	27	/Od /Gy	Versioned transition fields, chained source and target reads and legacy boolean mode
+007788b0	96.7	142	60	/O2 /Gy /EHsc /arch:SSE2 /MD	Same 604 bytes. Game pointer loads after two selection reset stores instead of before them
