@@ -1,0 +1,3 @@
+00a402a0	40.8	225	12	/O2 /Gy	hkQsTransform setMul in-place loop (x87); body matches, early lea ecx hoist differs
+006a8be0	100.0	86	2	default	Ray copy-in/out, RayCaster + WorldLock guard; operator+ via member stores
+00418f30	45.3	261	12	default	UI mouse->view mapping; only const-1 register hoist, last-call push order and setge differ
