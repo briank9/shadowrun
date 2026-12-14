@@ -1,0 +1,3 @@
+00af9340	100.0	59	1	/O2 /Gy	copy of twin 00afacb0 (cdecl, param order tri,s,m,nout)
+00b8c4e6	99.7	537	29	/O1 /Oy- /Gy	Layout::GetItemRect; x87; a=inline Max(0,x), b=macro ternary inline in expr; case0 f24/f40 order left
+0078a840	98.2	11476	13	default	Vec2 sums as Vec2((double)p->x + offset.x, ...) named temps, V8/M16 to InitFromParams (template 0078bf50); temp slot order left

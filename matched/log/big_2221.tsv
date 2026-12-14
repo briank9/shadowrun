@@ -1,0 +1,3 @@
+0073a020	100.0	65	2	default	copied PassOneFilter sister; __int64 sentinel compare + fabsf
+007a0ad0	100.0	149	7	default	real size 704 (TSV 683); Array Resize+Alloc, handle Resolve, Vec3 copy-then-ctor subtract, len<100.0 double
+00aa8320	100.0	87	1	/O2 /Gy /arch:SSE2	hkpWorld::removePhantomBatch from stock Havok source; removePhantom (00aa4990) + hkLocalArray (00b640a0) templates
