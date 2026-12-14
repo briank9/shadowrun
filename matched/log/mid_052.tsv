@@ -1,0 +1,15 @@
+004b4540	100.0	6	1	default	Clamp holder index and update pose
+004e4e80	100.0	16	3	default	Member constructors keep the vtable write first
+004eeb50	100.0	27	11	default	Local handle before WaitForSingleObject gives target registers
+00505850	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched, checked
+0051b750	100.0	0	1	default	already matched, checked
+0052c9a0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched, checked
+00571850	90.8	52	15	default	Virtual slot loaded before stack teardown instead of after
+00574d50	100.0	5	1	default	Accumulate unsigned short count over 28-byte parts
+00579180	100.0	6	1	default	Signed binary search on 16-byte records
+0057db00	100.0	11	1	default	Volume size and mipmap scale via double constant
+005893d0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched, checked
+00598a20	100.0	45	8	default	Inline Vec3 assignment preserves final x87 store order
+00598aa0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched, checked
+00599460	100.0	5	1	default	Explicit virtual destructor for each 36-byte element
+005b6420	100.0	0	1	default	already matched, checked

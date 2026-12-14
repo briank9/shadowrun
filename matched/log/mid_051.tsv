@@ -1,0 +1,15 @@
+00bb2e8e	100.0	41	9	/O1 /Gy	Forceinline AlignWidth with early return yields sub eax,ecx then add eax,32
+004126f0	100.0	16	3	default	Slot pointer increments before signed countdown for jns
+00420280	100.0	8	1	default	Explicit range destruction with inline string release
+0042ff70	100.0	0	1	default	already matched
+004606a0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+00467ae0	100.0	11	1	default	Wide varargs formatting promotes both floats
+00475750	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+00476bc0	100.0	8	1	default	Inline reference-counted assignment followed by indirect flag write
+004810d0	100.0	8	1	default	Cache next before releasing each node inside lock
+00485bb0	100.0	30	3	default	Scalar deleting destructor: cache volatile array pointer before delete[]
+00487cd0	100.0	11	1	default	Compiler-generated scalar deleting destructor unlinks sibling
+0048a670	100.0	8	1	default	Volatile intermediate fields in chained assignments preserve reloads
+0048ffa0	100.0	14	1	default	Unsigned temporary carries raw bits to interpolation helper
+00493750	100.0	5	1	default	Same assignment as 00476bc0 with string at offset 4
+004a2680	100.0	22	2	default	Constructor body initializes both 4 fields before zero fields

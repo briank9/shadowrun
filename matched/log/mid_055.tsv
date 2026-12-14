@@ -1,0 +1,15 @@
+00b4d580	100.0	6	1	/O2 /Gy	Null-terminated list with local visitor and table
+00b8173a	100.0	3	1	/O1 /Oy- /Gy	Already matched, verified unchanged
+00b84ea7	100.0	9	2	/O1 /Oy- /Gy	Transfer 12-byte record into module array then clear temporary
+00b867fd	100.0	22	7	/O1 /Gy	COM resolver with fallback on E_NOTIMPL
+00b8990f	100.0	27	6	/O1 /Oy- /Gy	XUI message 0x803 with four outputs
+00b9dc39	100.0	6	1	/O1 /Gy	Position clamped against nonnegative maximum
+00ba4037	100.0	8	1	/O1 /Oy- /Gy	COM source AddRef and metadata query
+00bd9800	100.0	13	2	/O2 /Gy	Guard constructor calls Enter on input mutex
+00404230	100.0	9	2	default	Explicit memberwise copies of three four-float rows
+004150b0	100.0	12	1	default	Derived alert command copy constructor retains string
+00434290	100.0	6	1	default	Dispatch settings message unless already handled
+00437da0	100.0	4	1	default	Wide string comparison via wcscmp intrinsic
+00449f00	100.0	3	1	default	Already matched, verified unchanged
+00451bf0	100.0	1	1	default	Already matched, verified unchanged
+0048a8f0	100.0	19	4	default	Separate exponent local for small size adjustment

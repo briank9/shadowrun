@@ -1,0 +1,15 @@
+007d8550	100.0	7	1	default	Copy key into local before map lookup and virtual notification
+00843be0	100.0	18	1	default	Dispatch to resolved owner or qualified Squad method
+00845500	100.0	9	1	default	Platoon uses the next virtual slot for the handle
+0087e730	100.0	23	2	default	Keep pointer to current slot before advancing
+0089ff50	100.0	13	2	/O2 /Gy /EHsc	Compare first with last before backward field copies, no SSE2
+008b8890	100.0	14	2	default	Construct counter and paired fields after installing derived vtable
+008bb6d0	100.0	15	1	default	Save settings before the first virtual method and tail-call rebalance
+008cf690	100.0	8	1	/O2 /Gy /EHsc	Explicit null path and three scalar position stores without SSE2
+008d0350	100.0	8	1	default	Keep the full third argument for forwarding after caching its low byte
+00a128d0	100.0	39	5	/O1 /Oy- /hotpatch /Gy	Share terminator on exact length and overflow
+00a4acd0	100.0	22	2	default	TLS heap local keeps the object pointer in ESI
+00a4c7b0	82.9	155	15	default	Next node selection uses eax before updating esi
+00a4e320	100.0	9	1	default	strlen and strcpy intrinsics, real size 79 (TSV 76)
+00a511c0	100.0	42	3	default	Named temporary for string comparison
+00af3500	96.1	41	3	default	Original takes slots in eax, fastcall uses edx. Body matches after setup.
