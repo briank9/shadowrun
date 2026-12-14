@@ -1,0 +1,15 @@
+00697db0	100.0	29	3	default	delete this, volatile WS pointer reload before heap load
+006a9680	100.0	15	2	default	Memberwise assignment of mixed integer and float fields
+006b9580	100.0	15	2	default	Resource subobject ctor after vptr store, unrolled object pointer loop
+006bea40	100.0	22	1	default	StickMoveTemplate base vf02 then four shape serializations
+006df2f0	100.0	17	1	default	Explosion base vf02 then four shapes at +0x48 through +0x54
+006e9450	100.0	14	2	default	Drag header serialization then four shapes at +0x60 through +0x6c
+0074b970	100.0	21	2	default	Local base with if (base >= index) base = 0 preserves jl
+00752750	100.0	43	8	default	Read volatile id into local before comparing obj->id
+00756a00	100.0	17	1	default	Inline Get on member at +0x440 reuses dead argument slot
+00761750	100.0	19	2	default	DeathMatch base vf58, mode flags and two reset fields
+00764580	100.0	15	1	default	Extraction base vf58, mode flags and two reset fields
+007675c0	100.0	17	1	default	CTF base vf58, mode flags and two reset fields
+00770ed0	100.0	193	8	default	Local canTick bool places the false return before the update
+0077d610	100.0	25	2	default	Transform constructor and explicit if/else for source id
+007af4c0	100.0	17	1	default	Copy position components as floats then rebuild rotation from angles
