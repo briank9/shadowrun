@@ -1,0 +1,3 @@
+0047b680	100.0	168	7	default	Task run + RefPtr queue drain + resource log; volatile flags/result/runs/ref with split reads
+005ccfb0	100.0	229	8	default	serializer; Id version as 20/12 bitfield (keeps unfolded 2<=major<3), Array Realloc(const int& n, const int& keep) puts count copy in dead arg slot
+00692030	99.2	207	12	default	4 lazy party log slots (template 0068d0c0); register-priority swap eax/edx in one vcall + IsLeader arg load left
