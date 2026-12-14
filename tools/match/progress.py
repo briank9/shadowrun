@@ -57,7 +57,7 @@ def main():
     old = load_status()
     files = sorted(glob.glob(os.path.join(ROOT, 'matched/*.cpp')) + glob.glob(os.path.join(ROOT, 'matched/*.c')))
     def one(path):
-        rel = os.path.relpath(path, ROOT)
+        rel = os.path.relpath(path, ROOT).replace(os.sep, '/')   # status.tsv keys use '/', also on Windows
         if only is not None and rel not in only:
             return old.get(rel, [])
         try:
