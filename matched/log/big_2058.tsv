@@ -1,0 +1,3 @@
+00b911f3	100.0	31	2	/O1 /Oy- /Gy	Write r.right > width in both indicator tests for x87 load order and parity branches
+005c4a50	100.0	75	21	default	Plain iterators allow ebp to hold the resolved object. A local copy of the volatile collection pointer gives the eax count test
+00b86254	100.0	60	8	/O1 /Oy- /Gy	Cast ARGB channels to unsigned char and scope the length query. 584 bytes includes two padding bytes and the 32-byte switch table after 550 bytes of code

@@ -1,0 +1,3 @@
+005bc810	100.0	33	1	/O2 /Gy /EHsc /arch:SSE2 /MD	554 bytes, gaia::WorldAI constructor with five List members, two Groups, Vector and Entry array matches EH states
+007d3160	99.5	171	60	default	554 bytes, passing alpha directly to inline Clamp retains redundant comparison. XMM1 and XMM2 interchanged for first color component
+008031c0	100.0	35	2	default	554 bytes, patrol handle resolver variants, by-value range interpolation and null-first Count ternary
