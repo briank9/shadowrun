@@ -1,0 +1,3 @@
+00821450	100.0	52	10	default	A named transform preserves base offsets when copying the position. Volatile flag and handle accesses keep their order before resolving the actor
+0094ac40	100.0	91	33	default	A named unsigned entity index before lookup makes MSVC choose eax for the tech ID after resolving both handles
+005274a0	95.2	170	60	default	Both 599 bytes. MSVC hoists the last row load before the split loop and swaps al and cl in the tail recursion

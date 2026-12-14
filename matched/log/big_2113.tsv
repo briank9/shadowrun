@@ -1,0 +1,3 @@
+0045b810	100.0	34	1	default	Use a reference-based control lookup and static noinline XUI wrappers so the second parameter travels in EAX and the handle on the stack
+004e40a0	100.0	40	5	/O2 /Gy /EHsc /arch:SSE2 /MD	Use delete *it with class-specific operator delete and then it = sounds.erase(it) to reproduce the list unlink registers
+004ed5e0	100.0	30	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Use an aligned 48-byte transform, cache-owned list and two branch-local handle resolutions sharing their table loads
