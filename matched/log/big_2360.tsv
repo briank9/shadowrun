@@ -1,0 +1,3 @@
+0094a0d0	100.0	600	7	default	copy of vf03 sister; byte temp via inline by-value W8(unsigned char v) helper (4-aligned slot)
+00866810	99.7	2400	45	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL list+GameAlloc; HandleEntry align(8); px/py/pz scalars + LenSq(Vec3 by value); only LenSq temp slot +4 off
+00713150	99.3	3000	56	default	template 0067ed20; volatile cmp + Name() accessor split the name-select tail merge; do-while keeps the 4-flag loop rolled; nested-if NS dtor; real size 868 (TSV 863)
