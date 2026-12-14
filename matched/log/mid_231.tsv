@@ -1,0 +1,15 @@
+0055fbf0	100.0	19	3	default	Copy the lookup key before referencing the resolved map and checking its result
+005721e0	100.0	6	1	default	Pass both arguments to the resolved atom and sum results
+0057f540	100.0	19	1	default	Unsigned short switch with grouped multipliers and divisors, real size 165 (TSV 123)
+005ac0c0	100.0	36	3	default	Noalias table lookup enables stack slot reuse for the legacy timer id
+005bf930	100.0	1	1	default	already matched
+005cfe00	100.0	9	1	default	Initialize start time lazily and record the first elapsed timestamp
+005d0b00	100.0	1	1	default	already matched
+005f97a0	100.0	21	3	default	Use nested axis checks and intrinsic fabsf on both float getters
+00636800	100.0	8	1	default	Reset existing state and copy ten- and eighteen-byte records before initialization
+00639030	100.0	12	1	default	Enqueue a stack record with a copied identifier and two referenced values
+0065bb70	100.0	1	1	default	already matched
+00661100	100.0	0	1	default	already matched
+00683860	100.0	1	1	default	already matched
+0068a0b0	100.0	1	1	default	already matched
+0068a130	100.0	0	1	default	already matched

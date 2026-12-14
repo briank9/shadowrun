@@ -1,0 +1,15 @@
+005732c0	100.0	0	1	default	already matched, checked
+00573970	100.0	1	1	default	already matched, checked
+005b24d0	100.0	14	1	default	Improved from 26.0% by resolving handle by reference before storing snapshot
+005f80a0	100.0	37	14	default	Inline accessor for the static maximum vector schedules owner store before guard test
+00633000	100.0	10	2	default	Positive enabled branch keeps false return after packet processing
+00646a00	100.0	27	5	default	Improved from 92.7% using a volatile field at 0x128 to preserve flag store first
+00662c00	45.2	52	15	default	Compiler adds slot base before enabled test and emits redundant null checks
+0067fb50	100.0	7	1	default	Tree erase uses hidden iterator result and fast clear of full range
+006f5300	100.0	7	1	default	Compare float aspect with 1.6 using absolute difference
+00720c70	100.0	7	1	default	Reuse the serializer argument slot for the float header value
+007b0480	100.0	0	1	default	already matched, checked
+007bed40	100.0	1	1	default	already matched, checked
+007bedc0	100.0	8	1	default	Improved from 78.4% by calling an instance method on the resolved handle
+0080a480	100.0	25	6	default	Read volatile state and save actor id before manager call
+0083fb00	100.0	0	1	default	already matched, checked

@@ -1,0 +1,22 @@
+// STATUS: 98.4% first dot product has swapped x87 operands for its x component
+// FLAGS: /O2 /Gy
+struct Vec4 {
+    float x, y, z, w;
+    __forceinline float dot(const Vec4& v) const {
+        const float* p = &x;
+        const float* q = &v.x;
+        return p[0]*q[0] + p[1]*q[1] + p[2]*q[2];
+    }
+};
+extern const int indices[];
+extern float Math_Atan2Approx(float, float);
+
+// FUNCTION: 00abbe40
+float __fastcall Physics_ComputeJointAngleApprox(int axis, const Vec4* rows) {
+    int i = indices[axis];
+    int j = indices[axis + 1];
+    const Vec4& base = rows[i + 5];
+    float y = base.dot(rows[j + 8]);
+    float x = base.dot(rows[i + 8]);
+    return Math_Atan2Approx(y, x);
+}

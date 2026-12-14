@@ -1,0 +1,15 @@
+00abbe40	98.4	43	15	/O2 /Gy	first dot product has swapped x87 operands for its x component
+00acd560	100.0	9	1	default	MATCH
+00b73f9e	100.0	8	1	/O1 /Gy	MATCH
+00b76a26	100.0	16	2	/O1 /Gy	MATCH
+00b91b34	100.0	8	1	/O1 /Gy	MATCH
+00b94ca1	100.0	9	1	/O1 /Gy	MATCH
+00b9c8fd	100.0	19	2	/O1 /Gy	MATCH
+00ba3e90	100.0	41	5	/O1 /Gy	MATCH
+00bdab80	100.0	14	2	default	MATCH
+0044ebc0	100.0	16	1	default	MATCH
+0047a980	100.0	8	1	default	MATCH
+00492bb0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already MATCH in repo
+00497910	100.0	9	1	default	MATCH
+004aaf30	100.0	11	1	default	MATCH
+004ccd60	100.0	23	3	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH
