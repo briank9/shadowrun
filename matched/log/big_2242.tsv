@@ -1,0 +1,3 @@
+00558880	100.0	600	12	default	Vec<E16>/Vec<E8> SetCount; Reserve keep const int&; max as `a < m ? m : a` with m local
+0064a680	100.0	330	27	default	hidden-ret Res struct (user copy ctor); two LAZY_LOG macros share guard; Slots()/InUse()/C() accessors fix reg rotation
+00b061f0	79.6	258	13	/O2 /Gy	Havok capsule plane calc, static reg-ABI (edi/esi) via caller in file; only mul4 x-term x87 order differs (+4 bytes)

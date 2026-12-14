@@ -1,0 +1,3 @@
+00463eb0	100.0	0	0	default	already matched (existing STATUS: MATCH file)
+00601680	100.0	347	17	default	State layout from 00601950; vector clear via erase(begin,end) to dead arg slot; tile row check via forceinline World::CheckAt(s,y,z,k,p) with split TileBlock& local
+007acbe0	100.0	259	12	default	Havok FootPlacementIkSolver setup; forceinline hkReferencedObject op new (deref kills null check); float load hoisted via float local; float copy via forceinline SetScale(float) gives movss

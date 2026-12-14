@@ -1,0 +1,3 @@
+00915a00	100.0	7	1	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL vector<E44>::_Insert_n, copy of 00915d20 template
+006f71c0	100.0	153	4	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL vector<Res> clear/reserve/push_back/sort; vector& locals, dead WS local (EH state), align(8) temp
+00b43750	96.1	230	9	/O2 /Gy	Havok ragdoll: hkQsTransform setMul(world,local[i]) + setPositionAndRotation + zero velocities (sister 00b43340, setRotatedDir from 00b3c7f0); loop setMul4 fixed 2 swaps; qreal*cross y/z x87 order stuck
