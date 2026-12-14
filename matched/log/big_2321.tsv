@@ -1,0 +1,3 @@
+008b4800	90.3	332	16	default	sister of vf1B; frame 8 bytes short (12 dead bytes at frame bottom in original), throw path uses named bad_alloc copy
+00a7ba20	25.9	476	28	/O2 /Gy	hkpCapsuleCapsuleAgent::staticGetClosestPoints; slots/copies match, x87 stack scheduling differs
+004ffb60	56.1	347	22	default	Table::FindPlaneCrossingHit (thiscall, ret 8); only g_One load folding (movss vs cvtss2sd mem, +3 bytes) and p.z register choice differ

@@ -1,0 +1,3 @@
+008db110	9.6	258	22	default	structure/float math right; original hoists 0.0f into xmm7 right after Handle::Get, all xmm regs shifted
+008e34c0	70.5	488	30	default	code shape identical; eax/ecx/edx rotated from g_net load onward; noalias on ChildSrc::Get fixed infinite loop + frame
+00b2bcf0	9.4	380	19	/O2 /Gy	x87 Havok weld; original CSEs p.x/in.x and hoists p.xyz without rounding stores; tried goto/flag/inline-find/fp:fast
