@@ -1,0 +1,3 @@
+004bb530	100.0	300	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Blender::Reset: Vec SetCount(0) x3 incl. Vec<NodeVec> (eh vector new[]), copy of 004ba550 template
+008044e0	100.0	1500	8	default	State_Melee::vf32; float literals (comiss) not extern consts, fabsf operand first, tail in else-block, Pos/YawPitch buffers via forceinline helpers to share stack slot
+00a9c400	100.0	1500	7	/O2 /Gy /EHsc	Havok limited-hinge versioning; static esi-callees in file; ternaries inline in call args; no /arch:SSE2 for x87 fld of ternary floats
