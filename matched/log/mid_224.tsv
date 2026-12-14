@@ -1,0 +1,15 @@
+006536c0	100.0	10	1	default	Network lock guard surrounds the short-circuit status check
+0068cee0	100.0	8	2	default	Cache the user pointer before the RTTI cast under a network guard
+006b99c0	100.0	23	5	default	Conditional threshold capture before comparing with the particle setting
+006c3f10	100.0	1	1	default	already matched
+006f69e0	100.0	6	1	default	Two vector constructors supply the unwind states before singleton registration
+00732760	100.0	23	4	/O2 /Gy /EHsc /arch:SSE2 /MD	Declare nonthrowing base construction to avoid placement cleanup
+00732810	100.0	6	1	default	Reset renderer and release target before unregistering the manager
+007bf2b0	100.0	1	1	default	already matched
+007c7630	100.0	42	14	default	Keep the fallback slot before the twenty indexed entries
+007e4c60	100.0	7	1	default	A nontrivial reference member accounts for the second unwind state before member construction
+007f6050	100.0	5	1	default	Reference member initialization precedes mode-nine effect setup
+00809b10	100.0	14	3	default	Select the state from a cached type and save the active timestamp
+00818350	100.0	11	2	default	Improved from 69.0, both branches return true and only the active case updates the time
+00825b70	100.0	6	1	default	Zero a default pair before state construction then copy both global fields
+00958000	100.0	1	1	default	already matched

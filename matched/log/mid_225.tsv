@@ -1,0 +1,15 @@
+00a49ce0	100.0	10	1	/O2 /Gy	Select pool size class, trim a full bin and return block to chain
+00a4c5e0	100.0	43	9	/O2 /Gy	Traverse parent types to find default data for inherited member index
+00a98a80	100.0	10	1	/O2 /Gy	Append aligned blob data to growing buffer and record its offset
+00b70c10	100.0	8	1	/O2 /Gy	Dispatch seven parameters to each listener then clear lock owner state
+00b8acb1	100.0	11	1	/O1 /Gy	Dispatch control messages including selection and button animation
+00b99833	100.0	30	10	/O1 /Gy	Set previous link first so tail load precedes free node updates
+00ba0c2f	100.0	7	1	/O1 /Gy	Unlink matching wide string key and release node
+00babce5	100.0	9	1	/O1 /Oy- /Gy	Release old unreferenced list entries under lock until recent frames
+00bb2326	99.2	32	7	/O1 /Oy- /Gy	Font initializer expects face in EAX while fastcall supplies EDX
+00bb6ed4	22.1	22	9	/O1 /Gy	Original takes the buffer in ESI, standard thiscall needs an extra move from ECX
+00bb7e25	100.0	1	1	/O1 /Gy /Gz	already matched, checked
+00bc1ff0	100.0	34	12	default	Round double fmod to a volatile float before normalizing the signed angular interval
+00e9b6a0	100.0	15	2	default	Static table of 512 entries with first name initialized explicitly
+0042f800	100.0	0	1	default	already matched, checked
+00456ab0	100.0	25	1	default	Inline existing query implementation in source to reproduce internal EAX index calling convention

@@ -1,0 +1,15 @@
+00ab3760	100.0	8	1	default	Dispatch callbacks for selected state types with a mode guard
+00ad0b20	100.0	18	3	default	Update wide totals and narrow bounds before computing the final peak
+00adfd20	100.0	9	1	default	Append tag six and a value to a capacity-flagged array then update counters
+00b7b4e9	100.0	10	1	/O1 /Oy- /Gy	Set two coordinate pairs and assign a temporary unit scale vector
+00b85f85	100.0	11	1	/O1 /Gy	Use intrinsic wcslen for strings and a switch for the remaining XUI variant sizes, real size 156 (TSV 119)
+00b9b416	100.0	20	3	/O1 /Oy- /Gy	Return the last index at or below the threshold and optionally copy its value
+00bb2281	100.0	29	2	/O1 /Oy- /Gy	A static noinline stdcall helper takes font and face in registers and pops eight argument bytes
+004169a0	100.0	60	15	default	Split race defaults into small value-type members
+0043c700	100.0	22	4	/O2 /Gy /EHsc /arch:SSE2 /MD	Use vector bool subscript and inverted enabled flag with a nested vector lookup
+00456de0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+00470cf0	100.0	7	1	default	Construct a tree with a self-linked sentinel after the resource member
+0047aa00	100.0	19	1	default	Static thread-name helper with structured exception filter, real size 127 (TSV 120)
+00492d10	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+004a1860	100.0	27	4	default	Skip tiny weights and dispatch scaled blends, real size 123 (TSV 120)
+004a49c0	100.0	27	8	default	Read the active slot again after the sentinel test, update and reset once per item
