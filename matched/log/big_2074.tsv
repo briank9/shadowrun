@@ -1,0 +1,3 @@
+0063b320	100.0	35	3	default	Local user constructor with XUID and moniker bases, property and context arrays, guarded logging
+00b29100	100.0	56	10	/O2 /Gy	Aligned four-component endpoints and signed plane indices with x87 dot and distance tests
+00bc9b70	96.2	160	60	default	Real size 572 (TSV 565), 573 compiled. Final square-root estimate uses edx vs eax and restores edi earlier
