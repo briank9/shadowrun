@@ -1,0 +1,3 @@
+00957da0	100.0	44	6	default	Explicit Vec3 copy constructor for the fallback pose preserves SSE moves alongside x87 assignments
+00b115d0	96.5	242	60	/O2 /Gy	x87 operand order differs in the first velocity z sum and second center interpolation (both 520 bytes)
+00bdf280	99.6	142	60	/O2 /Gy	x87 loads y before x in the final horizontal sum, all other instructions match (both 520 bytes)
