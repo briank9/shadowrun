@@ -1,0 +1,15 @@
+007732c0	100.0	1	1	default	already matched
+00797a00	100.0	6	1	default	Inline signed percent clamp applied to both UI fields
+007a4710	100.0	6	1	default	Serialize each 72-byte record with a separate cdecl helper
+007ab4a0	100.0	0	1	default	already matched
+007adb30	100.0	1	1	default	already matched
+007f5520	100.0	5	1	default	Virtual member delete precedes the base destructor
+0080e4c0	100.0	1	1	default	already matched
+00811e50	100.0	18	2	default	Owner local enables LEA for the table inside the resolved owner
+00826f60	100.0	60	3	default	String temporary helpers declared throw(), real size 728 (TSV 101)
+008411f0	100.0	1	1	default	already matched
+00841260	100.0	1	1	default	already matched
+00846cf0	100.0	12	3	default	Sentinel index initialized inside the tree constructor before the unwind state
+0085d4c0	100.0	21	4	default	Nested short-circuit key comparison avoids materializing the final byte comparison
+008726b0	100.0	1	1	default	already matched
+0088e310	100.0	9	1	default	Float zero comparison gates timer reset and duration assignment

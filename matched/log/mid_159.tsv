@@ -1,0 +1,15 @@
+0065eb30	100.0	1	1	default	already MATCH in repo
+00673790	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already MATCH in repo
+0067b2c0	100.0	16	2	default	MATCH
+00688f80	100.0	9	1	default	MATCH
+00689100	100.0	8	1	default	MATCH actual 106 including epilogue (TSV 101)
+0068c200	100.0	8	1	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH
+0068c880	100.0	13	2	default	MATCH
+006a5ad0	100.0	1	1	default	already MATCH in repo
+006b3c50	100.0	9	1	default	MATCH
+006ec9d0	100.0	6	1	default	MATCH
+006fa680	5.9	53	15	default	lock retained in register instead of stack, erase loop rotation and register allocation differ
+00716570	100.0	4	1	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH
+0074a2a0	100.0	13	1	default	MATCH
+0075b2e0	100.0	57	1	default	MATCH
+007677f0	100.0	8	1	default	MATCH

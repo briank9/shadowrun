@@ -1,0 +1,15 @@
+00889980	100.0	3	1	default	Already matched, verified unchanged
+008a0060	100.0	5	1	default	Serialize six fields with aligned 64-bit second transfer
+00ab2eb0	100.0	16	1	/O2 /Gy	Queue a three-float command or activate and forward
+00ab2f20	100.0	3	1	/O2 /Gy	Queue command 19 or forward to motion slot 16
+00ab2f90	100.0	3	1	/O2 /Gy	Queue command 1A or forward to motion slot 17
+00ab3000	100.0	3	1	/O2 /Gy	Queue command 1C or forward to motion slot 19
+00ad1cb0	100.0	38	14	/O2 /Gy	Walk variable-length records in 512-byte pages
+00ae8590	100.0	18	1	default	TLS scratch allocator for 16-byte entries with overflow fallback
+00b70990	100.0	26	7	default	Snapshot count before scan and reload after decrement
+00b7ac66	100.0	10	1	/O1 /Gy	Paged handle validation before conditional resource query
+00b82d3a	100.0	25	9	/O1 /Oy- /Gy	Capture current slot then compare against handle and membership
+00b8a95f	100.0	39	6	/O1 /Oy- /Gy	Validate string and send XUI update message
+00b8bdd9	100.0	9	1	/O1 /Oy- /Gy	Dispatch coordinates twice after handle lookup
+00ba1feb	100.0	18	2	/O1 /Gy	Static index query takes optional output in esi
+00ba2b29	100.0	7	1	/O1 /Gy	Copy four plane equations and update device state mask

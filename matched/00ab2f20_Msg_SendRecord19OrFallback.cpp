@@ -1,0 +1,45 @@
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+struct Vec3 { float x, y, z; };
+struct Object;
+struct Command {
+    unsigned char type;
+    Object* target;
+    Vec3 value;
+};
+struct Queue {
+    char pad[0x80];
+    int enabled;
+    void send(const Command&);
+};
+struct Motion {
+    virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
+    virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
+    virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11();
+    virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15();
+    virtual void apply(const Vec3&);
+};
+struct Object {
+    char pad[8];
+    Queue* queue;
+    char pad2[0x94];
+    Motion motion;
+    void activate();
+    void sendRecord19(const Vec3&);
+};
+
+// FUNCTION: 00ab2f20
+void Object::sendRecord19(const Vec3& v) {
+    if (queue && queue->enabled) {
+        Command cmd;
+        cmd.type = 0x19;
+        cmd.target = this;
+        cmd.value.x = v.x;
+        cmd.value.y = v.y;
+        cmd.value.z = v.z;
+        queue->send(cmd);
+    } else {
+        activate();
+        motion.apply(v);
+    }
+}

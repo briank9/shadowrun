@@ -1,0 +1,15 @@
+004109b0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+00416b90	100.0	12	1	default	Initialize eight controls before constructing settings data at +0x74
+004202d0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+00436b30	100.0	8	1	default	Resolve three named public match buttons and focus Play before base handler
+0044a000	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+004531a0	100.0	7	1	default	Inline empty or byte comparisons for the two key sizes
+00453ee0	100.0	6	1	default	Copy moniker then two flags and 36 address bytes
+0045dfe0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+0047b0b0	100.0	12	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Allocate a RecordCommand from the command heap and throw bad_alloc on failure
+00482ba0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+004895a0	100.0	16	1	default	Emit string and two four-byte values to log 0x67 then close even if disabled
+004b7f90	100.0	7	1	default	Preserve both lock intervals and capture entry value before second lock
+004f0e90	100.0	44	12	default	Compare size with capacity under the global lock and tail-call LeaveCriticalSection
+00506fa0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
+0052cc90	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched
