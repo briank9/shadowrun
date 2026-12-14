@@ -1,0 +1,3 @@
+0041bc50	100.0	36	1	default	stdcall release-ref list + map cleanup
+00535130	98.9	524	22	/O2 /Gy /EHsc /arch:SSE2 /MD	DirectX static init (int[16] zero loops -> pxor+8 movq; Array Resize; map head); throw temps not packed in original (0x24 frame)
+0059b960	90.0	362	27	default	3 CacheIter loops + handle loop with WS name+sep; no align(8) on locals lets ebp be allocated (was 40.9); rest is scratch-reg choice
