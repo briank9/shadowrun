@@ -1,4 +1,4 @@
-// STATUS: 92.0% handle-resolve hand attempt, see hr log
+// STATUS: MATCH
 struct V {
   virtual void v0();
   virtual void v1();
@@ -80,11 +80,12 @@ struct State_Obey {
   char pad_0[0x20];
   unsigned h;   // +0x20
   char pad_24[0x1c];
-  int f40;
+  volatile int f40;
   int f44;
   int pad_48;
   V* p4c;
   V* p50;
+  V* First() const volatile { return p4c; }
   void vf04();
 };
 
@@ -93,11 +94,11 @@ void State_Obey::vf04()
 {
   Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
   f40 = o->f;
-  V* p = p4c;
+  V* p = First();
   f44 = 0;
   if (p) p->F();
   if (p50) p50->F();
-  p4c = 0;
   p50 = 0;
+  p4c = 0;
 }
 }

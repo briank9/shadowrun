@@ -1,0 +1,15 @@
+008de5f0	100.0	7	1	default	Conditional handle assignment on either side of validated table lookup and virtual query
+008f18b0	100.0	1	1	default	Already matched, rechecked unchanged
+008ff990	100.0	15	1	default	Use fieldwise assignment on all three float vectors after inline lookup
+009151e0	100.0	33	2	/O2 /Gy /EHsc /arch:SSE2 /MD	VS2005 std::_Uninit_copy on 68-byte entries with std::_Construct placement helper
+009152b0	100.0	38	1	/O2 /Gy /EHsc /arch:SSE2 /MD	VS2005 std::_Uninit_fill_n with allocator delegating placement to std::_Construct
+00936eb0	98.4	176	14	default	Explicit cache assignment paths keep zero in EDI, last ID load and store use ECX instead of EAX
+00b2fed0	100.0	89	5	/O2 /Gy	Release the temporary from a local array destructor without C++ EH
+00b7def3	100.0	36	1	/O1 /Oy- /Gy	Use a stdcall initializer and step through 68-byte child records
+00b86973	100.0	59	5	/O1 /Oy- /Gy	Guard buffer release using final status
+00b8995b	100.0	34	1	/O1 /Oy- /Gy	Initialize a curve then recursively visit child objects while filtering owner and flags
+00ba52c7	100.0	42	2	/O1 /Oy- /Gy	Force inline both chains of identity matrix assignments under /O1
+00ba681c	100.0	36	1	/O1 /Oy- /Gy	Select texture initialization by device shader version then release on failure
+00ba7650	100.0	23	1	/O1 /Gy	Dword and float defaults, separate scratch zeroing and stdcall owner retention
+00baba1f	100.0	23	1	/O1 /Oy- /Gy	Compute hash outside the critical section then retain and notify under the lock
+00bacbaa	100.0	1	1	/O1 /Gy /Gz	Already matched, rechecked unchanged

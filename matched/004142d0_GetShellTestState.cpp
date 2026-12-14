@@ -1,4 +1,4 @@
-// STATUS: 12.6% handle-resolve hand attempt, see hr log
+// STATUS: MATCH
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -21,12 +21,11 @@ extern const char s_f0cdfc[];
 bool GetShellTestState()
 {
   unsigned* ph = &g_11e18b4;
-  bool r = false;
   if (!Resolve(&g_HandleTable[*ph & 0xffff], *ph) && g_1279030) {
     X* x = g_1279030->Find(s_f0cdfc, 0);
     if (x) g_11e18b4 = x->id;
     else g_11e18b4 = 0;
-    r = true;
+    return true;
   }
-  return r;
+  return false;
 }
