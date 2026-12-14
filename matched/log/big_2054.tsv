@@ -1,0 +1,3 @@
+005c2de0	100.0	11	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched unchanged, std::vector range insertion with extended 572-byte body
+006ba790	100.0	62	11	default	Four inlined channel updates with a read barrier before the fade ratio to reload the stored single-precision time
+00744a30	100.0	290	45	default	Player pointer by reference, named key and nested WS release via inline Free match both wcscmp paths and cleanup

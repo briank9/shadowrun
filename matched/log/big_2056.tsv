@@ -1,0 +1,3 @@
+00909670	100.0	26	2	/O2 /Gy /EHsc /arch:SSE2 /MD	Reuse one loop index across both vector reads to keep its original stack slot through the second loop
+00584180	100.0	23	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Use the VS2005 vector erase return in both destruction loops and inline the TriggeredThread base destructor
+006372e0	100.0	80	24	default	Keep a local pointer to the tail sentinel while linking it and bind the threshold to a local in the error path
