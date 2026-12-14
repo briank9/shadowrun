@@ -1,0 +1,3 @@
+0043fb50	98.5	420	21	default	only float local stack slots differ (t vs w2/h packing); declaration order/scope has no effect
+008c5d70	100.0	161	10	default	MATCH; dead handle-entry copy kept c non-null => bind const unsigned& h = c->hf90 before the if(c) and read it later
+00b7e201	100.0	240	1	/O1 /Oy- /Gy	MATCH first try: stock D3DX inline D3DXCOLOR(DWORD)/operator DWORD/ColorLerp/Vec3Lerp (forceinline) + static stdcall from=eax,to=ecx
