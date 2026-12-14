@@ -1,0 +1,3 @@
+005d4ff0	100.0	4	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Existing exact source rechecked unchanged, 603 bytes (TSV 579)
+005fab50	100.0	153	14	default	Polar conversion defined in same TU and weighted table scores
+005fada0	100.0	5	1	default	005fab50 sibling, opposite distance terms and y,x,z double temporaries

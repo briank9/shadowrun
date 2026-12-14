@@ -1,0 +1,3 @@
+00847bf0	100.0	24	3	/O2 /Gy /EHsc /arch:SSE2 /MD	Real VS2005 vector _Insert_n with a fieldwise copy constructor for two integers and a double. Checker compares all 605 bytes including EH
+009864e0	100.0	48	9	/O2 /Gy /EHsc /arch:SSE2 /MD	VS2005 DLL std::string and a short-circuit success assignment free ebx for the 16-byte threshold. Naming the default agent string selects eax for the suffix
+005a0a80	100.0	17	3	/O2 /Gy /EHsc /arch:SSE2 /MD	VS2005 vector _Insert_n with a 64-bit key, float and specialized allocator. Checker compares all 606 bytes including EH

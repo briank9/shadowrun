@@ -1,0 +1,3 @@
+00739570	100.0	19	1	default	Pass-two ping rejection, rating similarity and weighted mode and latency scores
+007597e0	100.0	51	4	default	Race data writer using version guard and inlined loops for 4-byte and 8-byte records
+00786430	100.0	30	2	/O2 /Gy /EHsc /arch:SSE2 /MD	Four paired player slots and nested array assignment with separate inner allocation and failure handling
