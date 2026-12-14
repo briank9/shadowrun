@@ -1,0 +1,3 @@
+008c8a40	100.0	300	1	default	switch of 50 cases, case blocks in jump-table address order (0-6,15,7,9-14,47,16-46,8,48,49); WS::operator= thiscall
+005d6260	51.8	3600	24	/O2 /Gy /EHsc /arch:SSE2 /MD	structure/frame/EH right; Find this-ptr lands in ecx (orig eax+mov ecx,eax, +2B shifts the rest); volatile flags needed to stop Marker slot sharing/tail merge
+00642670	97.1	3000	30	default	pending test al,al vs cmp al,bl (local copy/bool-param helper give cmp but rotate regs); vptr load scheduled above two stores
