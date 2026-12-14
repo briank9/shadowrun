@@ -1,0 +1,3 @@
+00473960	59.9	214	15	default	structure/EH right; scratch-register rotation from Sanitize call to Create vcall (sister 00474380 also stuck)
+0081e020	89.4	329	26	default	esi/edi swap of this vs Bot* p only; _ReadWriteBarrier keeps duplicated b4d6 test, flipped float compare
+00b9ee76	100.0	50	1	/O1 /Gy	XUI propdef static table, copy of 00b77627 template
