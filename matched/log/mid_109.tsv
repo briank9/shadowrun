@@ -1,0 +1,15 @@
+005e8740	100.0	7	1	default	Two indexed equality loops with a shared base delta and triplet inequality method
+005e8950	100.0	7	1	default	Read trailing field then three words and sixteen triplets, real size 92 (TSV 89)
+0061bea0	100.0	10	1	default	Aligned float zero for all off-diagonal entries before writing the three scale values
+0063a0a0	100.0	32	6	default	Member query and ordered final word before clearing the flag
+00654f70	100.0	1	1	default	Already matched, rechecked unchanged
+00668790	100.0	0	1	default	Already matched, rechecked unchanged
+0067e5a0	100.0	13	1	default	Reuse the 0067e4d0 message layout with explicit owner and 448-byte key fill
+0067e630	100.0	6	1	default	Construct the key member before copying the snapshot and resetting trailing state
+0069d4d0	100.0	8	1	default	Walk under the critical section and copy the matching connection into the second argument
+006e9cc0	100.0	13	2	default	Derived constructor with member initializers and ordered stores
+00731810	100.0	6	1	default	Separate pause and resume branches with unconditional cached state update
+0076b240	100.0	8	1	default	Nested handle lookups with a virtual tail call on the alternate path
+0077bba0	100.0	15	2	/O2 /Gy /EHsc /arch:SSE2 /MD	Placement new with nonthrowing RaceIdentifier constructor and native bad_alloc
+00782240	100.0	6	1	default	Null and type guards with double deadline test on the lookup result
+007a05e0	100.0	1	1	default	Already matched, rechecked unchanged

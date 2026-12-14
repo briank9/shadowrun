@@ -1,0 +1,25 @@
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS-
+void Format(char* buffer, unsigned size, const char* format, ...);
+int Str_CountChars(const char* text);
+
+struct Writer {
+  virtual void v00();
+  virtual void v01();
+  virtual void v02();
+  virtual int Write(const void* buffer, int size);
+};
+struct Log {
+  int pad[2];
+  Writer* writer;
+  Log& Log_FormatAndWrite(short value);
+};
+
+// FUNCTION: 00a4a440
+Log& Log::Log_FormatAndWrite(short value) {
+  char buffer[10024];
+  Format(buffer, sizeof(buffer), "%i", value);
+  Writer* output = writer;
+  output->Write(buffer, Str_CountChars(buffer));
+  return *this;
+}

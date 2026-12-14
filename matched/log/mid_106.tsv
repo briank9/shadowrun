@@ -1,0 +1,15 @@
+00680310	100.0	5	1	default	Postincrement global reference count and initialize on first acquisition
+006a5a70	100.0	0	1	default	already matched, checked
+006fb7e0	14.1	45	15	default	Nine float fields copied in loop, induction pointers and schedule differ
+00709710	100.0	1	1	default	already matched, checked
+00718840	100.0	17	3	/O2 /Gy /EHsc /arch:SSE2 /MD	Checked allocation followed by nonthrowing placement construction
+0071f370	100.0	39	13	default	Ternary zero for invalid kind preserves shift then mask
+007319a0	100.0	10	1	default	Initialize missing resources and share failure cleanup
+007646c0	89.8	38	15	default	Source guard matches, final Update argument register and push order differ
+00764720	100.0	28	7	default	Separate refresh calls merged by compiler fix ESI and EDI choice
+00773190	100.0	1	1	default	already matched, checked
+007a13c0	100.0	7	1	default	Cache owner ID across three body creation calls
+007adea0	100.0	1	1	default	already matched, checked
+007c5550	100.0	4	1	default	Handle check followed by lookup on child field
+008bd940	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Checked allocation followed by inline placement constructor
+0093b390	100.0	4	1	default	Reset in destructor body before bitstream member cleanup
