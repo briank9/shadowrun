@@ -1,0 +1,3 @@
+006b5a00	100.0	600	5	default	serializer chain; pixel loop needs named ptr local per Write (arg before vptr)
+00aa77f0	95.1	2400	30	/O2 /Gy /arch:SSE2	code identical, frame 0x30 vs 0x24 (op local not packed with hkLocalArray; timers in block block it)
+00b3fb80	34.1	1500	22	/O2 /Gy	x87 operand ranking (q.y loaded before q.x in lengthSquared4), sisters 00b3f820/00b40f60 stuck the same
