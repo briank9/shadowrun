@@ -1,0 +1,3 @@
+00a7e9d0	99.6	172	60	/O2 /Gy	Separate aligned column copies and named quad references fix layout, x87 operands for one Y product remain swapped
+00577a00	100.0	29	4	default	Reloading job info once after cache resolution gives EAX for the output assignment and ECX for unlock
+0078bb50	100.0	73	31	default	Copy reference size, scale and dimensions using a Point copy constructor before dividing ratio components in place
