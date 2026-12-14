@@ -1,0 +1,3 @@
+005d1740	100.0	30	3	default	Volatile scale, inline handle resolution and direct translation components
+005eb7a0	94.3	147	60	default	Squared distance instruction order differs for the x and y products
+0061c1d0	33.8	141	60	default	Quaternion scaled sums differ in SSE scheduling and repeated scalar loads
