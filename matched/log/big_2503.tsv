@@ -1,0 +1,3 @@
+00bb9bc7	100.0	30	1	/O1 /Gy /Gz	already matched (zlib send_tree), verified
+005c1c90	96.8	330	48	default	Length() defined noinline in file (LTCG: y=0 const-propagated past call); trans/euler local build scheduling differs
+00c0aae0	96.9	352	38	/O2 /Gy	Havok solver deactivation check; volatile self-compare for x==x double loads; ang scale via hkSimdReal by value; slot shift + x87 y ranking left
