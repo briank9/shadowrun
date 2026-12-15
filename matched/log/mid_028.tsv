@@ -1,0 +1,15 @@
+00acc780	100.0	35	4	default	Static noinline compact takes list in eax. Volatile second read forces cmp and reload.
+00acc7d0	100.0	18	1	default	Same reverse list walk with listener slot 2
+00acc870	100.0	7	1	default	Clear notification field before reverse traversal
+00accce0	100.0	6	1	default	Same list at 0x13c using listener slot 2
+00b41340	100.0	12	1	/O2 /Gy	Padded 3x3 transpose with scalar x87 stores
+00b7dd93	100.0	13	2	/O1 /Gy /Gz	Reverse chained initializers to preserve ascending stores
+00b83225	100.0	14	3	/O1 /Gy /Oy-	Function-local static initialized by stdcall variant factory
+00b88b33	100.0	0	0	/O1 /Gy	Already matched on main
+00b8a76f	100.0	34	2	/O1 /Gy /Oy-	Static noinline XUI initializer with message pointer in eax
+00b9e8a7	100.0	11	1	/O1 /Gy	Propagate negative result before refreshing and setting layout
+00bab540	100.0	8	1	/O1 /Gy /Oy-	COM stream AddRef precedes structure copy of seven words
+00badae7	100.0	0	0	/O1 /Gy /Gz	Already matched on main
+00bb196f	100.0	0	0	/O1 /Gy /Gz	Already matched on main
+00bb30b9	100.0	11	1	/O1 /Gy /Gz	Zero extend argument and arithmetic right shift for signed size
+00bc6470	100.0	38	8	/O2 /Gy	Read pool relative to payload before subtracting header to select ecx

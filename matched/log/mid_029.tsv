@@ -1,0 +1,15 @@
+00bcd300	100.0	14	1	default	Device thiscall and texture stdcall
+00434450	100.0	15	1	default	Thiscall SetIndexedName and shared handled check
+0043e570	100.0	0	0	default	Already matched
+00444630	100.0	13	1	/O2 /Gy /EHsc /arch:SSE2 /MD	std::sort over two vectors of 0x150-byte records
+0044f4d0	100.0	8	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Also std::sort like 00444630
+00450640	100.0	8	1	default	Shared handled check like 00434450
+00469030	100.0	19	1	default	real size 77 (TSV 71) copy-on-write wide trim
+0048fff0	100.0	18	1	default	Quantize then write unsigned local and return this
+004ada40	100.0	11	1	default	Prefer selected child then first valid child
+004ced40	100.0	10	1	default	Memberwise float stores in same order as 004cee30
+0052d040	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	Already matched
+0054b5b0	100.0	13	1	default	Copy position field by field to local Vec3
+0054b6c0	100.0	11	1	default	Zero fallback counterpart of 0054b5b0
+00551430	100.0	12	1	default	Binary search with unsigned short query and signed entry key
+0056b930	100.0	15	1	default	Nothrow Settings constructor and memberwise global pair copy
