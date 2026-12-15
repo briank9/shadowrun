@@ -146,16 +146,33 @@ struct Bitset {
 };
 extern Bitset* g_bitset;
 
-struct Key {
+}
+namespace Generic {
+class Obfuscated {
+public:
     unsigned key;
     unsigned index;
-    virtual ~Key() {}
+    virtual ~Obfuscated() {}
 };
-struct RegisteredKey : Key {
-    virtual ~RegisteredKey() { g_bitset->ClearForKey(index, key); }
+template<class T> class ObfuscatedTypeOf : public Obfuscated {
+public:
+    virtual ~ObfuscatedTypeOf() { sr::g_bitset->ClearForKey(index, key); }
+};
+}
+
+namespace sr {
+template<class T> struct Setting {
+    int extra;
+    bool enabled;
+    Generic::ObfuscatedTypeOf<T> value;
+    int reserved;
+};
+template<class T> struct RecordBuffer {
+    int count, reserved;
+    Array<T> storage;
 };
 
-struct Object;
+class Object;
 struct Manager {
     void Remove(Object*);
 };
@@ -166,7 +183,8 @@ struct Base {
     char pad4[0xac - 4];
 };
 
-struct Object : Base {
+class Object : public Base {
+public:
     HandleQueue queue;
     Link parent;
     char padC8[0xd4 - 0xc8];
@@ -174,23 +192,17 @@ struct Object : Base {
     char padE4[0x140 - 0xe4];
     Array<int> a, b;
     Array<String> names;
-    Array<int> c, d;
-    Array<Target*> targets;
+    Array<unsigned> c;
+    Array<Target*> d, targets;
     char pad170[0x238 - 0x170];
     Hnd owner;
     ArrayOwner* arrays;
     Array<Ref> refs;
-    char pad248[8];
-    Array<Record> records;
-    char pad258[8];
-    Array<int> e;
-    char pad268[8];
-    Array<int> f;
-    char pad278[0x28c - 0x278];
-    RegisteredKey keyA;
-    char pad298[0x2a4 - 0x298];
-    RegisteredKey keyB;
-    int pad2b0;
+    RecordBuffer<Record> records;
+    RecordBuffer<int> e;
+    RecordBuffer<unsigned> f;
+    char pad278[0x284 - 0x278];
+    Setting<float> keyA, keyB;
     List list;
     char pad2c0[0x2d8 - 0x2c0];
     bool active;
