@@ -1,0 +1,3 @@
+00b33e60	100.0	47	9	/O2 /Gy /EHsc	Hull triangle initializer. Compute each squared length immediately after subtract, use if/else in normalize3.
+0094a750	100.0	105	18	default	Plain block log macro avoids early xor edi,edi. Local threshold and owner control scheduling.
+006caae0	100.0	82	21	default	Renderer snapshot. Cache points before zeroing time, reload data through volatile only on Y and Z.

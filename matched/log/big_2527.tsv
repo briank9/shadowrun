@@ -1,0 +1,3 @@
+0051e730	100.0	245	54	default	1274 bytes including epilogue vs 1261 listed, separate log IDs and shared timestamp, round cached in loop
+005535c0	44.0	240	60	default	1276 vs 1261 bytes, aligned affine matrix product and append, SSE2 scheduling and register reuse differ
+008a2c70	100.0	131	18	/O2 /Gy /EHsc /arch:SSE2 /MD	VS2005 vector resize and push_back, Sort(vector&) wrapper, named Handle locals and quad reference
