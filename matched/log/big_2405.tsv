@@ -1,0 +1,3 @@
+008b69c0	100.0	82	22	default	volatile handle snapshot stores then plain obj read, scalar delta components
+00500ff0	100.0	55	13	default	zero before quaternion matrix, extents pointer before plane list
+005c89b0	100.0	60	13	default	separate lower and both branches let compiler merge state entry

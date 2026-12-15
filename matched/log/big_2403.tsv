@@ -1,0 +1,3 @@
+00551b60	100.0	259	13	default	16-byte aligned product, column-first evaluation and volatile output reference for final store order
+00647900	93.9	253	60	default	DyconetConnection ctor, same 938 bytes. Different entry loop base, address and timestamp store order.
+0090f240	100.0	140	43	default	real size 946 (TSV 938). Separate indexed next value and item pointer, repeated slot assignment on both branches

@@ -1,0 +1,3 @@
+007afb30	100.0	36	1	default	Biped bounding sphere, aligned matrix plus Vec3 subtraction and squared length
+0075aa30	98.6	183	60	default	Round-start player logging, argument load order and scratch registers
+0077f9d0	100.0	146	11	default	Player order dispatch, branch-local strings and transform vtable slot pointer

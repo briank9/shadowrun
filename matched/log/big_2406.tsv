@@ -1,0 +1,3 @@
+00606410	100.0	65	14	default	Matched both distance calculations by promoting Y to a local double before squaring
+0080e630	100.0	188	43	default	Separate bounds-center selection from plan setup, list the ordinary cases first
+007ae6e0	96.9	172	60	default	945 bytes, SSE2 register allocation and scheduling differ when scaling direction
