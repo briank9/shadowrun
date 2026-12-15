@@ -1,0 +1,3 @@
+0091bae0	100.0	30	1	default	HUD loader, version-gated layout offsets verified from constants
+00bafc34	100.0	178	13	/O1 /Gy	Shared fallback cleanup and in-place scaling between dimension stores
+005e05f0	100.0	66	11	/O2 /Gy /EHsc /arch:SSE2 /MD	Text record reader, indexed lines and throwing allocation of 0x160-byte tables

@@ -1,0 +1,3 @@
+006005d0	66.6	154	60	default	Frame, loop structure and cleanup match. Register allocation and manager reloads in node loops shift the tail
+00a449c0	76.8	171	60	/O2 /Gy	Havok pose access, correct aligned frame. x87 dot and cross scheduling and final flag loop registers differ
+0071f550	100.0	115	28	default	Caching the type pointer before the switch fixes the switch and logger register allocation, including the full 1211-byte jump table result

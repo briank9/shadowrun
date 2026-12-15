@@ -1,0 +1,3 @@
+007692b0	100.0	51	4	default	CTF round start. Combined Extraction group logic and DeathMatch aligned transform, with the full score difference.
+0085af30	100.0	95	10	default	Area load, real size 1011 (TSV 1010). Local reference-count pointer generates lea eax before InterlockedIncrement.
+008eb490	100.0	58	8	default	Damage save, real size 1013 (TSV 1010). Sharing the count across both handle arrays fixes frame size.

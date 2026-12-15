@@ -1,0 +1,82 @@
+// STATUS: 91.7% real size 1022 (TSV 1014). Loop entry uses movss plus cvtps2pd for delta.y. Alignment, reload order and time output slot differ.
+#include <math.h>
+#pragma intrinsic(fabs)
+
+struct Vec3 {
+    float x, y, z;
+
+    Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
+    Vec3 operator-(const Vec3& rhs) const {
+        Vec3 d = {x - rhs.x, y - rhs.y, z - rhs.z};
+        return d;
+    }
+    float LengthSq() const { return x*x + y*y + z*z; }
+};
+inline float Square(float a) { return a * a; }
+
+struct Position {
+    int id, index, area, cell, direction;
+    Vec3 point;
+    Position(const Position&);
+    Position& operator=(const Position&);
+};
+extern const Position g_invalidPosition;
+
+struct Limits { float nearDistance, farDistance; };
+struct Angles {
+    float pitch, yaw, distance;
+    Angles& FromVector(const Vec3&);
+};
+struct Octant {
+    int value;
+    void Set(const Angles&, Octant*);
+};
+
+struct AIMap {
+    bool Find(const Position&, Position&, bool, bool);
+    bool Step(const Position&, Position&, Octant);
+    bool CheckPath(const Position&, const Position&, int);
+    bool Test(const Position&, const Position&, const Limits&, int, int*, float*, int);
+    bool CanReachPosition(const Position&, const Position&, const Limits&, int);
+};
+
+// FUNCTION: 005e2930
+bool AIMap::CanReachPosition(const Position& from, const Position& to, const Limits& limits, int mode)
+{
+    float distSq = (to.point - from.point).LengthSq();
+    if (distSq < Square(limits.nearDistance) && fabsf(from.point.y - to.point.y) < 2.0f)
+        return false;
+
+    // The angle conversion and the final contact test use disjoint lifetimes.
+    struct Probe {
+        int result;
+        Vec3 delta;
+        union { Angles angles; float time; };
+    } probe;
+    Position start(from);
+    Position candidate(from);
+    Find(candidate, candidate, true, true);
+    if (distSq > Square(limits.farDistance)) {
+        Vec3& delta = probe.delta;
+        delta.x = to.point.x - from.point.x;
+        delta.y = to.point.y - from.point.y;
+        delta.z = to.point.z - from.point.z;
+        Position current(from);
+        while (delta.LengthSq() > Square(limits.farDistance) &&
+               (fabsf(delta.x) > limits.nearDistance * 0.5f ||
+                fabsf(delta.z) > limits.nearDistance * 0.5f)) {
+            if (current.index == -1) return false;
+            Octant dir = {0};
+            probe.angles.FromVector(delta);
+            dir.Set(probe.angles, 0);
+            if (Step(current, current, dir))
+                delta = to.point - current.point;
+            else
+                current = g_invalidPosition;
+        }
+        if (current.index == -1 || !CheckPath(candidate, current, 0)) return false;
+    } else {
+        Find(start, start, true, false);
+    }
+    return Test(start, to, limits, mode, &probe.result, &probe.time, 0);
+}
