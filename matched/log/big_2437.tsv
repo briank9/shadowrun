@@ -1,0 +1,3 @@
+0041b850	100.0	38	1	/O2 /Gy /EHsc	Five local strings, noalias format and x87 float arguments reproduce all 1010 bytes
+00641070	100.0	51	2	default	Returning the connection via an inline getter restores add eax,0x48. Real size 1028 includes jump table
+006a0200	100.0	53	2	/O2 /Gy /EHsc	Explicit Handle copy ctor and inline append from type 10 onward match all 1010 bytes
