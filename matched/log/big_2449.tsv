@@ -1,0 +1,3 @@
+00554760	82.5	135	60	default	1031 bytes and matching frame using two componentwise matrix copies. SSE2 arithmetic scheduling differs
+006807c0	100.0	70	20	default	Full 1038 bytes through ret 0x14. memset teams, separate capped split count and 1.0f < diff recover original comparison
+006c9cc0	100.0	149	14	default	Volatile context until color setup, local params and frame pointers, float reciprocal and intrinsic fmod

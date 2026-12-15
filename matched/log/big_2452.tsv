@@ -1,0 +1,3 @@
+006a6d30	92.9	132	60	default	Frame and length match, first column of affine transform differs in SSE2 operand scheduling
+007f99b0	100.0	75	16	default	Local motion and timer update, round radial sum and force product separately before comparisons
+00b0c430	60.7	154	60	/O2 /Gy	Aligned frame matches, x87 cross products and normal sign mask differ in scheduling

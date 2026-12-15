@@ -1,0 +1,3 @@
+00987800	100.0	142	40	default	String accessor, block index and position locals, noalias queue push preserve job register
+004ebc10	83.5	317	60	default	File-local scratch and flag getter restore loop shape, index spills and registers differ
+00ae35b0	100.0	149	41	/O2 /Gy	x87 scalar column temporaries and references to second column and cross components

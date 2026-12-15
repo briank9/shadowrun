@@ -1,0 +1,3 @@
+00b66aa0	88.0	249	60	/O2 /Gy /GS-	Powered constraint chain. Stack slots and error path merging differ.
+00631930	100.0	161	44	default	Randomized bitstream round trip. Inlined Random64 with separate shifts and ORs. Real size 1124 (TSV 1036).
+00895450	31.6	214	60	default	Event posting and effect selection. Resource ID loads, registers and stack slots differ.
