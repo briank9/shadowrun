@@ -1,0 +1,2 @@
+0043f410	90.1	175	60	default	Correct 1751-byte length, different stack offsets for entry handles and localized text arrays
+005e3f10	89.6	189	60	default	1762 bytes (TSV 1754), floating-point register allocation and instruction scheduling differ in the two traversal loops

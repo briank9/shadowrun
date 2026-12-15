@@ -1,0 +1,3 @@
+006c2500	100.0	121	30	default	MATCH 1727 bytes, PixelStorm::EffectElement::Build, 16-byte aligned Bounds type
+00730b90	100.0	80	14	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH 1728 bytes, two-field handle assignment and implicit Pair copy in Array::Resize
+004d7310	44.7	296	60	/O2 /Gy /EHsc /arch:SSE2 /MD	real size 1733 (TSV 1730), ours 1683, XUID spills in mute loop and frame layout differ
