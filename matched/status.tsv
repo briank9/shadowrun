@@ -8737,6 +8737,7 @@ matched/005e15f0_DebugDraw_RenderGradientLine.cpp	04151224e111	005e15f0	DebugDra
 matched/005e1800_Draw_EmitGradientStrip.cpp	2baf64fb566d	005e1800	Draw_EmitGradientStrip	100.0	546
 matched/005e1b50_Struct_CopyAssignArrays.cpp	c9778c68a586	005e1b50	Struct_CopyAssignArrays	100.0	648
 matched/005e54b0_AIMap_TestBlockedAt.cpp	866e2dafc9e0	005e54b0	AIMap_TestBlockedAt	100.0	800
+matched/005e57d0_Grid_SearchNeighborHits.cpp	978f22652e38	005e57d0	Grid_SearchNeighborHits	40.0	1213
 matched/005e6d50_Key4_Equals.cpp	129728a93c83	005e6d50	Key4_Equals	100.0	55
 matched/005e6d90_Cmp_EqualKey4.cpp	6de7b9212e20	005e6d90	Cmp_EqualKey4	100.0	55
 matched/005e6e10_gaia_AIMap_PositionInfo_ctor_dtor.cpp	e6f4f56512c4	005e6e10	gaia::AIMap_PositionInfo::ctor_dtor	100.0	38
@@ -11562,6 +11563,7 @@ matched/006a5b40_Obj_ShutdownVirt.cpp	8dfa23cd5175	006a5b40	Obj_ShutdownVirt	100
 matched/006a5b70_Obj_SetSourceRefs.cpp	3ad3d36628e0	006a5b70	Obj_SetSourceRefs	30.5	59
 matched/006a5bb0_Obj_SetFlagAndPtrFields.cpp	3178c81ce674	006a5bb0	Obj_SetFlagAndPtrFields	28.6	58
 matched/006a5bf0_Class_SetResourceRefs.cpp	cf2266e600d3	006a5bf0	Class_SetResourceRefs	28.6	58
+matched/006a5c30_PixelStorm_Event_vf4D.cpp	fb0afd9f4302	006a5c30	PixelStorm::Event::vf4D	96.7	1209
 matched/006a65b0_PixelStorm_Event_vf4E.cpp	00aafea3469d	006a65b0	PixelStorm::Event::vf4E	100.0	959
 matched/006a8be0_Physics_RayCastAlongDirection.cpp	17dc3f5b3bef	006a8be0	Physics_RayCastAlongDirection	100.0	711
 matched/006a8eb0_Handle_IsValidAndOpen.cpp	5817f023f3ac	006a8eb0	Handle_IsValidAndOpen	100.0	110
@@ -14294,6 +14296,7 @@ matched/00798b60_Wrap_InitIfLive.cpp	8d063da6daa7	00798b60	Wrap_InitIfLive	100.0
 matched/00798bb0_Obj_ResetWithFlag6.cpp	8254e288eedf	00798bb0	Obj_ResetWithFlag6	100.0	116
 matched/00798c30_Obj_SetFlag6AndReset.cpp	4510ffff1227	00798c30	Obj_SetFlag6AndReset	100.0	118
 matched/00799850_sr_ControlsManager_vf11.cpp	2ca9ae2e809e	00799850	sr::ControlsManager::vf11	100.0	764
+matched/00799b50_sr_ControlsManager_vf0E.cpp	9ea02e79566f	00799b50	sr::ControlsManager::vf0E	92.5	1197
 matched/0079a000_Obj_ClearFlag1ACAndReset.cpp	0647e2951c2a	0079a000	Obj_ClearFlag1ACAndReset	100.0	117
 matched/0079a080_Wrap_CallVirtual38.cpp	25c6ae3dfe7a	0079a080	Wrap_CallVirtual38	100.0	79
 matched/0079a160_Obj_InvokeVirtual1cPairs.cpp	906a4ca8781d	0079a160	Obj_InvokeVirtual1cPairs	100.0	130
@@ -16996,6 +16999,7 @@ matched/00850020_sr_teame_ctfDefend_vf3B.cpp	7dbeda8774f7	00850020	sr::teame_ctf
 matched/00850110_Obj_ResetTo1IfZero.cpp	b08e5f6d8222	00850110	Obj_ResetTo1IfZero	100.0	66
 matched/00850160_Ai_BeginTimedState.cpp	7c34a4310c50	00850160	Ai_BeginTimedState	100.0	185
 matched/00850220_Ai_TryResetAfterTimeout.cpp	d13b97f51661	00850220	Ai_TryResetAfterTimeout	100.0	229
+matched/008507b0_Ai_BuildCandidateSet.cpp	0b96333d7bb8	008507b0	Ai_BuildCandidateSet	89.1	1200
 matched/00850c70_Obj_FillSlotsToLimit.cpp	9008eb88b114	00850c70	Obj_FillSlotsToLimit	100.0	291
 matched/00850da0_Spawn_ComputeMaxCount.cpp	0387971ea936	00850da0	Spawn_ComputeMaxCount	100.0	353
 matched/00850f10_Ai_UpdateTargetLock.cpp	8064b6c4c403	00850f10	Ai_UpdateTargetLock	100.0	433
@@ -17517,6 +17521,7 @@ matched/0086fdd0_Obj_FreeBuffer8.cpp	3ba18e051f15	0086fdd0	Obj_FreeBuffer8	100.0
 matched/0086fdf0_sr_Vision_vf15.cpp	9a79ca816bfc	0086fdf0	sr::Vision::vf15	100.0	481
 matched/0086ffe0_sr__Vision__vf2E.cpp	d117237ec7f7	0086ffe0	sr::Vision::vf2E	100.0	83
 matched/00870040_sr__Vision__vf2F.cpp	381c5f2ee123	00870040	sr::Vision::vf2F	100.0	83
+matched/008700a0_Atlas_ComputeUvRectFrame.cpp	ac287600b45e	008700a0	Atlas_ComputeUvRectFrame	100.0	1197
 matched/008705e0_Class_DestructorFree.cpp	d18f580151c1	008705e0	Class_DestructorFree	100.0	32
 matched/00870600_std_length_error_ctor_dtor.cpp	508878e14232	00870600	std::length_error::ctor_dtor	100.0	138
 matched/00870720_std_bad_alloc_ctor_dtor.cpp	0e3875b093a3	00870720	std::bad_alloc::ctor_dtor	100.0	75
@@ -19271,6 +19276,7 @@ matched/008f20a0_sr_CameraManager_ctor_dtor.cpp	24bff4353dc9	008f20a0	sr::Camera
 matched/008f21d0_Query_IsHandleEqual.cpp	0fe30511db60	008f21d0	Query_IsHandleEqual	100.0	155
 matched/008f2270_Class_CanActivateChild.cpp	cf2fd4bbbfc1	008f2270	Class_CanActivateChild	100.0	179
 matched/008f2330_Obj_ResetCounters.cpp	25c7b8c64e8e	008f2330	Obj_ResetCounters	100.0	97
+matched/008f23a0_Geom_ClosestPointOnRay.cpp	f796c979cac7	008f23a0	Geom_ClosestPointOnRay	15.4	1213
 matched/008f2860_Obj_SetFieldFromNodeOrNull.cpp	2d1a36f84e1e	008f2860	Obj_SetFieldFromNodeOrNull	100.0	27
 matched/008f2880_Obj_SetStateWithDelay.cpp	50f7d8345803	008f2880	Obj_SetStateWithDelay	100.0	301
 matched/008f29b0_Entity_ComputeBoundingSphere.cpp	923655283ef5	008f29b0	Entity_ComputeBoundingSphere	100.0	592
