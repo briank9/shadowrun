@@ -6144,6 +6144,7 @@ matched/0053e390_Elemental_Camera_vf30.cpp	da8189facf64	0053e390	Elemental::Came
 matched/0053f2a0_Geom_TryComputeArcSpan.cpp	13fa449ef135	0053f2a0	Geom_TryComputeArcSpan	100.0	174
 matched/0053f350_Class_SetFieldAndNotifyAll.cpp	ccac397bef0f	0053f350	Class_SetFieldAndNotifyAll	100.0	96
 matched/0053f3b0_Elemental_Camera_vf27.cpp	8f775fed5f1e	0053f3b0	Elemental::Camera::vf27	100.0	255
+matched/005401a0_Matrix_TransformPointHomogeneous.cpp	2c58a3f55406	005401a0	Matrix_TransformPointHomogeneous	100.0	1307
 matched/00540790_Matrix4_GetIdentitySingleton.cpp	1a1ffd7f438a	00540790	Matrix4_GetIdentitySingleton	100.0	168
 matched/00540970_Array_ResizeStruct0x60.cpp	79e164df1b32	00540970	Array_ResizeStruct0x60	100.0	213
 matched/00540a90_Elemental_Camera_vf00.cpp	d97642802bf8	00540a90	Elemental::Camera::vf00	100.0	33
@@ -18837,6 +18838,7 @@ matched/008c4750_Class_RegisterCallbacks.cpp	b79446cc059d	008c4750	Class_Registe
 matched/008c47e0_Obj_SetOwnerAndNotify.cpp	f6a938b06931	008c47e0	Obj_SetOwnerAndNotify	100.0	84
 matched/008c48c0_std_bad_alloc_ctor_dtor.cpp	77e7f54d1ba1	008c48c0	std::bad_alloc::ctor_dtor	100.0	191
 matched/008c4a10_std_bad_alloc_ctor_dtor.cpp	8adbfbedf125	008c4a10	std::bad_alloc::ctor_dtor	100.0	250
+matched/008c4b10_Array_BuildSlotPointers27.cpp	f4a18af84f2c	008c4b10	Array_BuildSlotPointers27	100.0	1307
 matched/008c5030_Global_ReleaseSingleton.cpp	abc18e837a7f	008c5030	Global_ReleaseSingleton	100.0	29
 matched/008c50d0_sr_srBipedAnimStateEngine_vf00.cpp	21c73a9089e2	008c50d0	sr::srBipedAnimStateEngine::vf00	100.0	39
 matched/008c5100_sr_srBipedAnimStateEngine_vf01.cpp	d0448c76df94	008c5100	sr::srBipedAnimStateEngine::vf01	100.0	46
@@ -20365,6 +20367,7 @@ matched/00961480_Obj_HandleStateSwitch.cpp	28cee7ee0a92	00961480	Obj_HandleState
 matched/00961540_Obj_SetSubobjectRefs.cpp	433bd8079319	00961540	Obj_SetSubobjectRefs	100.0	91
 matched/009615a0_Class_PostOrderFormEvent.cpp	c2bced257976	009615a0	Class_PostOrderFormEvent	100.0	382
 matched/00961720_sr_Biped_vf6D.cpp	09b5aefe2900	00961720	sr::Biped::vf6D	100.0	114
+matched/009617a0_Anim_UpdateFloatTimeline.cpp	2a1242b8b6da	009617a0	Anim_UpdateFloatTimeline	100.0	1306
 matched/00964ba0_Calc_SelectBufferAddr.cpp	9183fc994f96	00964ba0	Calc_SelectBufferAddr	100.0	46
 matched/00964bd0_sr_Biped_vf8E.cpp	c1412347a9c2	00964bd0	sr::Biped::vf8E	100.0	219
 matched/00964cb0_sr_Biped_vf8F.cpp	d6990e580faa	00964cb0	sr::Biped::vf8F	100.0	700
