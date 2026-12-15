@@ -1,0 +1,3 @@
+005f4df0	100.0	65	4	default	4-byte packing, ID and handle constructors, aligned local for each matrix identity.
+007b4a70	100.0	260	16	default	8-byte aligned handle scratch and component copies from the aligned frame output match position loads.
+007ca940	100.0	141	8	default	Use a loop in the copy constructor and assign the trailing field afterwards. Default assignment reproduces the swap.

@@ -1,0 +1,2 @@
+005af4c0	96.9	283	60	default	On-screen condition. Vec3 temporaries reuse one slot. Frame 16 bytes smaller, X/Y loads and ray arguments differ.
+00707850	100.0	92	19	/O2 /Gy /EHsc /arch:SSE2 /MD	Light manager. Cache destination before reading the entry key. Real size 1626 (TSV 1617).
