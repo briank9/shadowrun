@@ -1,0 +1,3 @@
+0042bbd0	100.0	101	26	default	Team list refresh, int helper cast to byte before negation, named text local
+00581490	100.0	21	2	/O2 /Gy /EHsc /arch:SSE2 /MD	ParamTable destructor, three pointer vectors with SetCount(0) from 00580ca0
+008522f0	99.6	151	60	default	AI group sizing, eax/ecx/edx rotated only in final plan item lookup
