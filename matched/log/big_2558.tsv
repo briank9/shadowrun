@@ -1,0 +1,3 @@
+006a24d0	100.0	29	1	default	Companion to 006a2a30 using a by-value inline helper for masked writes, reusing the stream argument slot
+006f1a80	100.0	142	22	default	Use the zero length as the missing profile value and a done flag to retain the loop header
+007992e0	100.0	131	32	default	Pair delta and scale Vec3 in one local, copy only X/Y and increment the saved ring index
