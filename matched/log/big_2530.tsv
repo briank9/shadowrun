@@ -1,0 +1,3 @@
+0073ffa0	98.0	306	16	default	byte-local stack slot assignment differs (3-cycle + loop vars); code shape matches; t=fc0 temp kept in ebp
+0077d910	100.0	326	30	default	MATCH; inline Now() for movsd double copy, bool local for tree test, named pid/ns locals and inline Idx() accessor fix register naming
+008befb0	20.6	562	36	default	structure/frame/x87 x-offsets and rolled y-loop match; xmm/reg allocation in loop, early i=0, effect-call scheduling differ
