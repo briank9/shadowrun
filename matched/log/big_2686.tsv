@@ -1,0 +1,3 @@
+00964030	18.9	254	60	default	Transform loops have different SSE spills. Weight loop inline. 2927 vs 2922 bytes including throw, TSV 2908.
+00962950	21.0	218	53	default	Shared transform helper. Different quaternion spills and weight loop placement. 2932 vs 2922 bytes, TSV 2912.
+007452d0	100.0	65	4	default	Null case first in ObjectList::Size preserved all three branch orders. Real size 2930 bytes, TSV 2920.
