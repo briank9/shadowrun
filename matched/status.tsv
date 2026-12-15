@@ -20333,6 +20333,7 @@ matched/00957fb0_sr_srThreat_vf0C.cpp	49edc29cae5d	00957fb0	sr::srThreat::vf0C	1
 matched/00958000_sr__srThreat__vf0B.cpp	1c9d919dc843	00958000	sr::srThreat::vf0B	100.0	120
 matched/00958080_sr_srThreat_vf07.cpp	fc05cb6626c1	00958080	sr::srThreat::vf07	100.0	445
 matched/00958240_sr_srThreat_vf06.cpp	7653efac4e0e	00958240	sr::srThreat::vf06	100.0	556
+matched/00958470_sr_srThreat_vf05.cpp	192366901b9c	00958470	sr::srThreat::vf05	100.0	1348
 matched/009589c0_sr_srThreat_vf01.cpp	ce4bc72cdf7e	009589c0	sr::srThreat::vf01	92.4	682
 matched/00958c70_sr_srThreat_ctor_dtor.cpp	9c6f1a8bfb09	00958c70	sr::srThreat::ctor_dtor	100.0	227
 matched/00958d70_sr_srAIStimulus_vf09.cpp	546d8b0420e8	00958d70	sr::srAIStimulus::vf09	100.0	4
