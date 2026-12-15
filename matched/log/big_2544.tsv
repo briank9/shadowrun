@@ -1,0 +1,3 @@
+004f95b0	90.4	1500	75	default	Plane-vs-OBB distance; Quat_ToMatrix4x3 inline ctor + transposed inv matrix; stuck on SSE2 commutative operand order (l.x sum, final dots)
+00b92879	100.0	320	30	/O1 /Oy- /Gy	XUI list layout; params reused as temps (y0 as anchor out, modf results), volatile-return inline floorf for spill, Xui_ComputeElementLayout static copied in for ebx arg
+004bacc0	99.9	231	22	/O2 /Gy /EHsc /arch:SSE2 /MD	Owner ctor (Vec<Node*>, Vec<E16>, Vec<Node*>, lock guard); game Array/Vec templates, inline throwing operator new[] (cl inlines only some sites); 1 SIB base/index byte left; real size 1337 (TSV 1330)
