@@ -1,0 +1,2 @@
+005ddbe0	98.3	223	60	default	real size 1508 (TSV 1499), failure epilogue verified, offset calculation SSE scheduling at +0x265
+0080bdd0	100.0	171	34	default	MATCH 1502 bytes, noalias FromVector and GetLength, separate XYZ delta stores, indirect collision lookup

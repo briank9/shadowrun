@@ -1,0 +1,3 @@
+0077f3f0	24.7	242	60	default	stack slots and register allocation differ from first handle load, one byte short
+0091c5b0	98.3	194	60	default	2276 code bytes plus 16-byte switch table (TSV 1495), SSE conversion and operand order differ in position math
+006af200	100.0	122	15	default	nonvolatile final matrix element store lets the compiler prepare the handle call early
