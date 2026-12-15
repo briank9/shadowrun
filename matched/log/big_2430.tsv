@@ -1,0 +1,3 @@
+007cbbc0	100.0	61	11	default	ternary range clamps, cast height after flooring width, independent zero stores
+004e77a0	100.0	46	2	/O2 /Gy /EHsc /arch:SSE2 /MD	shared handle count declared before base read keeps it out of dead argument slot
+00675d10	100.0	37	1	default	inline timer interval for static guard, signed axis divisions and float button ternaries

@@ -1,0 +1,3 @@
+00bb61c0	57.3	194	60	/O1 /Oy- /Gy /Gz	TrueType glyph decoder, header loads and repeated flag loop differ
+00554370	96.4	117	60	default	first row dot products scheduled in a different order
+0077e310	50.2	255	60	default	Stack frame, dispatcher paths and countdown match. Extra float to double round trip shifts code by one byte. Initial actor register and ratio comparison differ
