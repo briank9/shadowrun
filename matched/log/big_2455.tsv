@@ -1,0 +1,3 @@
+008a9f70	100.0	94	14	/O2 /Gy /EHsc /arch:SSE2 /MD	Dialogue dispatch with inline slot accessor, aligned team pair and reference-counted text
+00bc5900	97.9	140	60	default	Rotation and final cross product differ only in SSE operand order
+0075ecd0	100.0	178	19	default	Round start with named handle, player list reference and player local before Update

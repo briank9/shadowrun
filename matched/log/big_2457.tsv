@@ -1,0 +1,3 @@
+0083dac0	100.0	99	11	default	Ext pointer local restores position copy, save path before best point and squared distance
+00bc54e0	100.0	176	47	default	Temporary Quat(input) reuses rotation vector slot, b.z times a.y restores conversion order
+007a56d0	100.0	113	18	/O2 /Gy /EHsc /MD	Grid copies inside each branch restore EDI, forceinline array new emits bad_alloc, checker includes final ret
