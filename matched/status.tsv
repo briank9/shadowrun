@@ -12909,6 +12909,7 @@ matched/00726da0_sr_ObjectManager_vf02.cpp	9426bd98c743	00726da0	sr::ObjectManag
 matched/00726e60_sr_ObjectManager_vf23.cpp	dc7d39e7c17b	00726e60	sr::ObjectManager::vf23	100.0	171
 matched/00726f10_sr_ObjectManager_vf03.cpp	17f7c0d0934b	00726f10	sr::ObjectManager::vf03	100.0	169
 matched/00726fc0_sr_ObjectManager_vf01.cpp	d6e9fc480d3e	00726fc0	sr::ObjectManager::vf01	100.0	304
+matched/007270f0_Adept_PlayerIdentifier_ctor_dtor.cpp	25ed871efd15	007270f0	Adept::PlayerIdentifier::ctor_dtor	100.0	1187
 matched/007275b0_std_bad_alloc_ctor_dtor.cpp	99c71d0dfcc0	007275b0	std::bad_alloc::ctor_dtor	90.9	632
 matched/00727840_Net_IsSessionActive.cpp	f90e52f04a28	00727840	Net_IsSessionActive	100.0	36
 matched/007278e0_Static_InitBoundsVector.cpp	0974f8d717ca	007278e0	Static_InitBoundsVector	100.0	65
@@ -13334,6 +13335,7 @@ matched/0074d4e0_Net_CreateUserIdentifierType9.cpp	88274e26ee5a	0074d4e0	Net_Cre
 matched/0074d570_UserIdentifier_Create.cpp	efc7c537bb78	0074d570	UserIdentifier_Create	100.0	92
 matched/0074db80_Sort_CompareSwapThree.cpp	8ca17c2ba4d6	0074db80	Sort_CompareSwapThree	100.0	262
 matched/0074dc90_Heap_SiftDownPairs.cpp	fd3acb5ac8b0	0074dc90	Heap_SiftDownPairs	100.0	234
+matched/0074de10_Worker_Loop.cpp	943e8cf6fc95	0074de10	Worker_Loop	52.6	1187
 matched/0074e2c0_Party_TickAndSendHive.cpp	f8ba0bcf22c0	0074e2c0	Party_TickAndSendHive	38.4	769
 matched/0074e5f0_Array_IndexStride0x10.cpp	8bb874f0bc05	0074e5f0	Array_IndexStride0x10	100.0	55
 matched/0074e660_Sort_MedianPartition.cpp	fef0027d387c	0074e660	Sort_MedianPartition	100.0	152
@@ -19544,6 +19546,7 @@ matched/009134f0_Vec_CountElements44.cpp	3dc77fc1b2f7	009134f0	Vec_CountElements
 matched/00913720_std_length_error_ctor_dtor.cpp	b198fa150391	00913720	std::length_error::ctor_dtor	100.0	95
 matched/009137e0_std_Allocate_Elem44.cpp	d0811f02f4b2	009137e0	std::bad_alloc::ctor_dtor	100.0	143
 matched/00913870_w_memmove_s.cpp	b6c356abfd33	00913870	w_memmove_s	100.0	51
+matched/009138b0_sr_HUDControl_vf02.cpp	14bdab4175a5	009138b0	sr::HUDControl::vf02	100.0	1187
 matched/00914a20_Array_CopyDwordRangeD.cpp	a595b9a4d387	00914a20	Array_CopyDwordRangeD	100.0	37
 matched/00914a50_w_memmove_s.cpp	5027b08aeddf	00914a50	w_memmove_s	100.0	49
 matched/00914a90_Class_FreeMemberIfSet7.cpp	b7c920457dca	00914a90	Class_FreeMemberIfSet7	100.0	46
