@@ -1,0 +1,2 @@
+0064a0c0	71.1	198	60	default	71.0 over 1457 bytes (checker 71.1 over TSV 1454), tick sum, registers and final slot copy differ
+00567040	100.0	125	17	/O2 /Gy /EHsc /arch:SSE2 /MD	single-count ResizeKeep, literal glyph scale, byte at 0x140 and aligned Color assignment

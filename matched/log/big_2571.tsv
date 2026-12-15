@@ -1,0 +1,1 @@
+00723f60	100.0	206	31	/O2 /Gy /EHsc /arch:SSE2 /MD	Real size 1470 (TSV 1463). Naturally aligned handle union and volatile reads with a regular tag store. Inline only the loop allocator.

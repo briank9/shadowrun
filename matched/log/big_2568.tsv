@@ -1,0 +1,3 @@
+007fb320	99.0	195	60	/O2 /Gy /EHsc /arch:SSE2 /MD	Event order setup and two bad_alloc paths, frame register and static guard test order differ
+00891090	91.0	185	60	default	Two ray casts with scoped lock, local stack slots and SSE2 normalization scheduling differ
+004c3d80	93.5	191	60	default	Fourth stream addressing and loop padding differ, real size 1468 (TSV 1453)
