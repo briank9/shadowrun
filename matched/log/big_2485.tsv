@@ -1,0 +1,3 @@
+00b0c840	98.2	130	60	/O2 /Gy	Same length. x87 operand loads differ for two normalization products and two dot products
+00528510	81.2	193	60	default	Same length. Handle path matches. SSE2 row products schedule loads and conversions differently
+004371f0	100.0	203	60	default	Separate help initializer reuses stack. Assigning last data handle after the loop fixes the XuiCreate argument push
