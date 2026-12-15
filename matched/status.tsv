@@ -10618,6 +10618,7 @@ matched/00670be0_Obj_InitNegInfSentinels.cpp	3a576d6426a3	00670be0	Obj_InitNegIn
 matched/00670c00_Buffer_ClearAndZero.cpp	3fc7bb703689	00670c00	Buffer_ClearAndZero	89.6	48
 matched/00670c30_PipeInbound_StopQueue.cpp	3d615ca3e939	00670c30	PipeInbound_StopQueue	100.0	308
 matched/00670d70_Wrap_PipeInboundStop2.cpp	6a7fd1a62099	00670d70	Wrap_PipeInboundStop2	100.0	17
+matched/00670e00_NetQueue_FlushPackedMessages.cpp	5463c93a997a	00670e00	NetQueue_FlushPackedMessages	29.7	1187
 matched/006712b0_InboundFragment_PopFree.cpp	263a3a736d5d	006712b0	InboundFragment_PopFree	100.0	275
 matched/006713f0_Struct_CopyAssign36.cpp	415195b6d422	006713f0	Struct_CopyAssign36	100.0	54
 matched/00671900_Stream_DrainFragmentsLoop.cpp	68be3dfd3dba	00671900	Stream_DrainFragmentsLoop	97.5	162
@@ -18789,6 +18790,7 @@ matched/008c2ec0_Obj_ApplyPointerToChildren.cpp	c0951920068a	008c2ec0	Obj_ApplyP
 matched/008c3080_Anim_SetStateWithOverride.cpp	3798e9364c69	008c3080	Anim_SetStateWithOverride	61.5	187
 matched/008c3490_Ai_UpdateActionState.cpp	bc8fdf515b5a	008c3490	Ai_UpdateActionState	30.7	681
 matched/008c3740_Anim_StateTransition.cpp	7512d48a817c	008c3740	Anim_StateTransition	99.2	712
+matched/008c3a10_Scene_ConfigureObjects.cpp	be6fe1ccb137	008c3a10	Scene_ConfigureObjects	100.0	1182
 matched/008c3eb0_Ai_UpdateSubtasks.cpp	c3707019cd87	008c3eb0	Ai_UpdateSubtasks	100.0	577
 matched/008c4100_sr_WeaponAnimStateEngine_vf11.cpp	aafce45a8a4c	008c4100	sr::WeaponAnimStateEngine::vf11	100.0	148
 matched/008c41a0_sr_WeaponAnimStateEngine_vf10.cpp	c9755f5ee67c	008c41a0	sr::WeaponAnimStateEngine::vf10	100.0	148
@@ -22636,6 +22638,7 @@ matched/00b512a0_FUN_00b512a0.cpp	941d53c79362	00b512a0	FUN_00b512a0	18.8	89
 matched/00b51300_FUN_00b51300.cpp	863681c4d662	00b51300	FUN_00b51300	10.0	146
 matched/00b513a0_Buf_ResizeZeroFillTls.cpp	bd35941fc610	00b513a0	Buf_ResizeZeroFillTls	100.0	304
 matched/00b514d0_Render_DispatchByType.cpp	0a9b700b5bfd	00b514d0	Render_DispatchByType	100.0	718
+matched/00b517a0_FUN_00b517a0.cpp	af6e530c71c7	00b517a0	FUN_00b517a0	99.8	1254
 matched/00b526b0_hkObjectCopier_vf03.cpp	a05a239a69f1	00b526b0	hkObjectCopier::vf03	100.0	7
 matched/00b526c0_hkObjectCopier_vf00.cpp	8c2261bb57c5	00b526c0	hkObjectCopier::vf00	100.0	49
 matched/00b52750_Class_DestroyMember3.cpp	f475fb441a78	00b52750	Class_DestroyMember3	100.0	58
