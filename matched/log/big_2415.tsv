@@ -1,0 +1,3 @@
+0072b080	98.2	207	60	default	Camera pass copy, iterator and guard slots plus EBP/EDI swap in resize, real size 975 (TSV 969)
+00780150	99.8	240	60	default	XMM2/XMM3 swap on two conversions in normalization, 967/969 bytes
+0083aa60	100.0	131	27	default	AI slot selection, scoping first position frees its Color slot for distance math

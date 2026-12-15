@@ -1,0 +1,3 @@
+00bcff90	100.0	34	2	default	Gaussian kernel constructor, inline checked accessors and expf with double scale constant
+0077fd80	100.0	143	24	default	Frame method slot address before transform lookup, nothrow WString destructor and GetSlot accessor
+0070bdc0	100.0	81	7	default	Light manager destructor, aligned element types and named first and head pointers around EraseRange

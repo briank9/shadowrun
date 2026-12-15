@@ -1,0 +1,3 @@
+007fd0e0	100.0	123	25	default	Named packed indices reproduce argument order. Volatile secondary ID halves keep EBX free for the handle.
+00b67c70	100.0	21	1	/O2 /Gy /EHsc	real size 980 (TSV 972). hkArray insertion of two hkVector4 pivot records using memberwise float assignment.
+00607270	97.2	138	60	default	Previous-node distance sums squares in a different XMM order and loads the cost pointer earlier.
