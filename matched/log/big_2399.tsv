@@ -1,0 +1,3 @@
+00ae5d90	100.0	87	15	/O2 /Gy	real size 960 (TSV 929), recursive sphere and jump table
+00837860	100.0	177	21	default	Vec3 copy then += and shared return label
+00ba5778	100.0	82	21	/O1 /Gy	radial gradient, intrinsic sqrt on rounded float length squared
