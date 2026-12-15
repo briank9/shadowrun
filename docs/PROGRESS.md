@@ -1,12 +1,12 @@
 # Matching progress
 
-_Updated 2026-12-14 23:10 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-14 23:11 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
 | **Functions** | 22,150 | 25,918 | `█████████████████░░░` 85.46% |
 | **Code bytes** | 2,896,132 | 5,695,086 | `██████████░░░░░░░░░░` 50.85% |
-| Close (90-99.9%) | 637 | | |
+| Close (90-99.9%) | 639 | | |
 
 ## Over time
 
@@ -64,13 +64,13 @@ Recent pace: **238 functions/hour** (at this pace the remaining 3,768 would take
 
 ## Who is working on what
 
-_As of 2026-12-15 04:10 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-15 04:11 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
 | FiveDollarBagel | 15: big_2493, big_2494, big_2495, big_2496, big_2497, big_2498, big_2499, big_2500, big_2501, big_2502, big_2518, big_2519 ... | 526 |
 | Bryman360 | 12: big_2338, big_2340, big_2342, big_2343, big_2344, big_2345, big_2346, big_2347, big_2348, big_2349, big_2350, big_2351 | 169 |
-| briank9 | 7: big_2505, big_2510, big_2513, big_2514, big_2515, big_2516, big_2517 | 8 |
+| briank9 | 6: big_2505, big_2513, big_2514, big_2515, big_2516, big_2517 | 9 |
 
 ## Latest matches
 
@@ -79,15 +79,15 @@ _As of 2026-12-15 04:10 UTC (updated with every claim, renew and batch commit; a
 | [00a9da40](../matched/00a9da40_Physics_ReadRagdollMotorAttrs.cpp) | `Physics_ReadRagdollMotorAttrs` | 1187 |
 | [00853080](../matched/00853080_sr_teame_ctfAttack_vf38.cpp) | `sr::teame_ctfAttack::vf38` | 1190 |
 | [008700a0](../matched/008700a0_Atlas_ComputeUvRectFrame.cpp) | `Atlas_ComputeUvRectFrame` | 1197 |
-| [00551f10](../matched/00551f10_Mat44_Multiply.cpp) | `Mat44_Multiply` | 1180 |
 | [0049c630](../matched/0049c630_Cache_ReleaseAll.cpp) | `Cache_ReleaseAll` | 1181 |
-| [00687180](../matched/00687180_Balance_CheckTeamRebalance.cpp) | `Balance_CheckTeamRebalance` | 1193 |
+| [00551f10](../matched/00551f10_Mat44_Multiply.cpp) | `Mat44_Multiply` | 1180 |
 | [00841670](../matched/00841670_sr_State_TakeCover_vf32.cpp) | `sr::State_TakeCover::vf32` | 1196 |
+| [00687180](../matched/00687180_Balance_CheckTeamRebalance.cpp) | `Balance_CheckTeamRebalance` | 1193 |
 | [009036c0](../matched/009036c0_sr_HUDGameType_vf02.cpp) | `sr::HUDGameType::vf02` | 1207 |
-| [009138b0](../matched/009138b0_sr_HUDControl_vf02.cpp) | `sr::HUDControl::vf02` | 1187 |
 | [007270f0](../matched/007270f0_Adept_PlayerIdentifier_ctor_dtor.cpp) | `Adept::PlayerIdentifier::ctor_dtor` | 1187 |
+| [009138b0](../matched/009138b0_sr_HUDControl_vf02.cpp) | `sr::HUDControl::vf02` | 1187 |
+| [00aa6d70](../matched/00aa6d70_Physics_UpdateEntityFilter.cpp) | `Physics_UpdateEntityFilter` | 1134 |
 | [008d7590](../matched/008d7590_sr_srAggregateStaticPrimitive_vf13.cpp) | `sr::srAggregateStaticPrimitive::vf13` | 1135 |
-| [008f44a0](../matched/008f44a0_Net_ApplyConnectParams.cpp) | `Net_ApplyConnectParams` | 1132 |
-| [005b7910](../matched/005b7910_gaia_Trigger_vf01.cpp) | `gaia::Trigger::vf01` | 1146 |
-| [00b62bd0](../matched/00b62bd0_FUN_00b62bd0.cpp) | `FUN_00b62bd0` | 1141 |
+| [007a19d0](../matched/007a19d0_sr_srSector_vf33.cpp) | `sr::srSector::vf33` | 1141 |
+| [00ad00d0](../matched/00ad00d0_Physics_UpdateMotionStep.cpp) | `Physics_UpdateMotionStep` | 1133 |
 | [0070e650](../matched/0070e650_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 1145 |

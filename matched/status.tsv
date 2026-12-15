@@ -4722,6 +4722,7 @@ matched/004ed840_Cache_UpdateLocked.cpp	3fe8b4cd0c5e	004ed840	Cache_UpdateLocked
 matched/004ed9f0_sr_ObjectManager_vf05.cpp	14f708398427	004ed9f0	sr::ObjectManager::vf05	55.7	444
 matched/004edbb0_sr_ObjectManager_vf16.cpp	8e7dd9d11390	004edbb0	sr::ObjectManager::vf16	100.0	144
 matched/004edc70_Init_CriticalSectionHolder.cpp	a1c6155663ec	004edc70	Init_CriticalSectionHolder	100.0	39
+matched/004edca0_std_bad_alloc_ctor_dtor.cpp	5642a213f63e	004edca0	std::bad_alloc::ctor_dtor	98.4	1202
 matched/004ee170_NoOp_Stub.cpp	5a0affbf9c51	004ee170	NoOp_Stub	100.0	3
 matched/004ee180_Stub_Empty.cpp	34aa3c24327a	004ee180	Stub_Empty	100.0	1
 matched/004ee1c0_Adept_ManageTextureCacheTask_vf01.cpp	90385eef0b28	004ee1c0	Adept::ManageTextureCacheTask::vf01	100.0	8
@@ -12518,6 +12519,7 @@ matched/006fbf20_Tree_RotateNodeB.cpp	e20385b87638	006fbf20	Tree_RotateNodeB	100
 matched/006fbfe0_Tree_IteratorDecrement.cpp	fc3ee713ac63	006fbfe0	Tree_IteratorDecrement	100.0	75
 matched/006fc1c0_Math_LerpAngleWrapped.cpp	ddfdddb0ea9b	006fc1c0	Math_LerpAngleWrapped	100.0	302
 matched/006fc300_Vec3_LerpAnglesWrapped.cpp	02040803335d	006fc300	Vec3_LerpAnglesWrapped	100.0	111
+matched/006fc4b0_Quat_FromTwoVectors.cpp	a03531f8e831	006fc4b0	Quat_FromTwoVectors	95.5	1202
 matched/006fc970_Vec3_NormalizeAndCross.cpp	cac8d7708b7e	006fc970	Vec3_NormalizeAndCross	100.0	354
 matched/006fcda0_Singleton_GetVec4Default.cpp	efef114f0265	006fcda0	Singleton_GetVec4Default	100.0	68
 matched/006fcea0_Accum_AddVec4.cpp	4e8edf3b414d	006fcea0	Accum_AddVec4	96.0	151
@@ -15915,6 +15917,7 @@ matched/00815970_sr_Bot_Ammo_vf01.cpp	e5862079c862	00815970	sr::Bot_Ammo::vf01	1
 matched/008159b0_Ptr_SetFromParamField4.cpp	316bb7cfed5e	008159b0	Ptr_SetFromParamField4	100.0	27
 matched/008159d0_Handle_GetValueIfValid.cpp	41f079a54880	008159d0	Handle_GetValueIfValid	100.0	69
 matched/00815a20_Handle_GetArrayEntry.cpp	e8aea17bdc45	00815a20	Handle_GetArrayEntry	100.0	91
+matched/00815ad0_sr_Bot_Ammo_vf3B.cpp	4ba279dcf737	00815ad0	sr::Bot_Ammo::vf3B	15.3	1206
 matched/00816000_std_bad_alloc_ctor_dtor.cpp	8e43b7a65c2e	00816000	std::bad_alloc::ctor_dtor	100.0	251
 matched/00816100_Render_DrawWithTransform.cpp	5386f4ed3549	00816100	Render_DrawWithTransform	100.0	662
 matched/008163a0_List_PushBackValueB.cpp	8335ba4d6376	008163a0	List_PushBackValueB	100.0	79
