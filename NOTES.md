@@ -53,6 +53,15 @@ Parked ideas (for later, when playing it matters):
   real App ID impossible (Microsoft's game). Reuse BO1 Steamworks headers ~/bo1z-ios/src/steam. SDK never in public repos.
 - Mac port: reuse BO1 layers (D3D9-on-Metal, Win32, AppKit, CoreAudio, Ptr32 arena for 32-bit pointers incl. Havok .hkx data, SIMD->NEON).
 - Wine/CrossOver/Proton + DXVK quick route.
+- Middleware (decided 2026-12-14): Havok 4.5.0-r1 (exe string `Havok-4.5.0-r1`, paths `G:\dev\external\Havok\4.5\PC\sdk`)
+  and Wwise stay OUT of the decomp (third-party code, VS2003-built x87, not needed). Playable build: link their original
+  bytes extracted at build time from each user's own exe (never committed). Port: replace Wwise with own .bnk/.wem player,
+  Havok with Jolt/Bullet behind the game's Havok_*/Physics_* glue. Do NOT use leaked SDK mirrors (e.g. a "havok-v5.1.0r1"
+  GitHub repo; also wrong version).
+- END OF DECOMP: extract Havok's built-in hkClass/hkClassMember reflection tables (member names, offsets, types) from our
+  own Shadowrun.exe into 4.5 struct headers -> needed for .hkx loading in a replacement physics layer.
+- Scope leak: some Havok functions sit unnamed in the game queue (e.g. 00b4ef60 = hkVersionRegistry::getVersionPath),
+  so they count as game code. Could tag them by Havok call graph / address range like MarkWwise.java.
 
 ## Layout
 | Path | What | In git? |
