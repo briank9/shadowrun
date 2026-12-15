@@ -1,0 +1,3 @@
+0064ae20	100.0	317	22	default	Dyconet leave-request handler; DCI vptr-only ctor + body Init(id, name[0]=0) for store order; name local before c->Name() arg
+006bdcf0	100.0	157	22	default	Actor movement step; outs of Calc and Eval are separate scoped locals sharing slots; compare `time < limit` with no local
+004924a0	99.8	620	29	default	DirListing ctor (FindFirstFileA loop, 2x Vec<WS>::PushBack); WS release via nested if + inline Free(Rc()); stuck on eax/ecx for name-ctor arg; real size 1277 (TSV 1268)
