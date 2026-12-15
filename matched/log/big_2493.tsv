@@ -1,0 +1,3 @@
+005156a0	87.3	133	60	default	same length, SSE operand order and scheduling differ in position and quaternion products
+0090d870	100.0	72	24	default	volatile i228 and f22c before t230 place the two xorps and defer the double store
+005df1b0	87.8	176	60	default	same length, initial register schedule, stack frame 0x3c vs 0x34 and SSE ordering differ

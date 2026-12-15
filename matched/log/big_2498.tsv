@@ -1,0 +1,3 @@
+00b8f693	100.0	70	10	/O1 /Gy	XUI rendering state and clipping. Initialize perspective diagonal in forward order.
+0070ec20	100.0	93	18	default	CmdLine noalias ctor, explicit for loop, forceinline string release. 1170 bytes with ret 4 (TSV 1167).
+007dd850	100.0	97	13	/O2 /Gy /EHsc /arch:SSE2 /MD	ReflexesModel ctor. Float reference operator[] preserves SSE divisions. 1180 bytes including epilogue (TSV 1168).
