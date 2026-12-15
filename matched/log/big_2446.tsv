@@ -1,0 +1,3 @@
+00a7d590	100.0	138	37	/O2 /Gy	Sphere-box contact, hkBool return and const reference reciprocal matched x87 order
+00a9cd90	70.4	166	60	/O2 /Gy	Point-to-plane migration, SP1 uses LEA for axis constants and reorders x87 products
+0091b450	100.0	74	8	/O2 /Gy /EHsc /arch:SSE2 /MD	real size 1033 (TSV 1027), range returned by reference into caller storage

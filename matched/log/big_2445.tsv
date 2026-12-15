@@ -1,0 +1,3 @@
+00ab4630	55.7	151	57	/O2 /Gy	Prismatic constraint, SP1 axis-index branches and x87 matrix scheduling differ
+007b2a30	100.0	178	55	default	Explicit pose branches, call LengthSquared directly on vector subtraction temporary
+00941ac0	94.9	164	60	default	Aligned handle and transforms, angle clamp and vector math scheduling differ
