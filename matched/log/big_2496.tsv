@@ -1,0 +1,3 @@
+00899020	100.0	72	3	default	Destructor, inline typed Deallocate for map heads and string payload fixes load order. Group two buffers to recover unwind state numbering.
+0097eb30	100.0	64	2	default	Shared external interpolation constants avoid a premature x87 load on allocation failure. Save the history pointer before copying the position.
+00649b90	88.3	222	60	default	Named skew difference restores early timestamp loads. Compiler barriers separate sample writes, elapsed time and delta calculations. Some slots and reloads differ.

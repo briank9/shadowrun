@@ -1,0 +1,3 @@
+00b06c60	49.7	244	60	/O2 /Gy	Aligned face vectors and double temporaries reproduce the x87 crosses. Dot products and spills differ.
+00be3b60	98.0	179	60	/O2 /Gy	Register ABI, 0x68 frame and 1158 bytes match. x87 product ordering differs.
+006f0060	100.0	48	7	default	WString assignments and null-checked byte span shifted right by two matched.
