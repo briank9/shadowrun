@@ -1,0 +1,3 @@
+00bb90de	100.0	0	0	/O1 /Gy /Gz	Already matched on main
+006e0470	100.0	131	34	default	Aligned product with left matrix inline getter and direct right fields fixes SSE schedule
+007d7db0	62.5	492	60	default	896 bytes, 8-byte entry alignment helps, vector temporaries and SSE register choices still differ
