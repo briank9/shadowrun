@@ -1,0 +1,2 @@
+008ee680	28.8	300	60	default	Query over 50 entries. Frame and first 10 call offsets align. Different register allocation and segment math, 2598 vs 2600.
+00788200	53.6	353	60	default	Application frame tick. 2700 bytes with switch table, stack over-aligned by 64, different snapshot slots and countdown branch layout.

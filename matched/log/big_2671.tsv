@@ -1,0 +1,3 @@
+0044cd70	100.0	13	1	default	16 image paths and 16 wide URLs including vignette_frame copied into adjacent vectors
+007e84d0	100.0	62	1	default	Chained stream writes for the three adjacent calls. Two reused value slots and serialized arrays
+0075b350	53.0	266	60	default	Player reward grouping. 2533 vs 2534 bytes. ID base offsets, loop registers and EH states differ

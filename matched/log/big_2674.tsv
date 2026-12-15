@@ -1,0 +1,3 @@
+0075e0e0	100.0	132	15	default	Separate vector types, scoped read counts and two corrected version branches
+00765cb0	100.0	306	60	default	Scoped capture team and scalar movement delta components restored stack layout. Reloading final clock pointer matched last register.
+00bbf080	20.3	201	60	default	Frustum constructor. Different SSE scheduling and vector spills in side planes. 2581 vs 2587 bytes.
