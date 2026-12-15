@@ -8253,6 +8253,7 @@ matched/005c1470_Sort_IntrosortRange.cpp	1fa7bd7992c8	005c1470	Sort_IntrosortRan
 matched/005c15b0_Algo_RotateElements4.cpp	a4cc916ff0ec	005c15b0	Algo_RotateElements4	100.0	184
 matched/005c1670_Mat4_SetIdentityWithTranslation.cpp	0c90ffbd363a	005c1670	Mat4_SetIdentityWithTranslation	100.0	86
 matched/005c16d0_Getter_CountDwords.cpp	feb50138757b	005c16d0	Getter_CountDwords	100.0	25
+matched/005c1c90_gaia_MoverAI_vf8A.cpp	2758a038c7e6	005c1c90	gaia::MoverAI::vf8A	96.8	1179
 matched/005c2200_Session_ProcessIfResult.cpp	1ccc937dc524	005c2200	Session_ProcessIfResult	100.0	26
 matched/005c2220_Class_AnyEntryMatches.cpp	70b4d005d22d	005c2220	Class_AnyEntryMatches	100.0	103
 matched/005c2290_Table_ValidateSlotMatch.cpp	ca0547e4a163	005c2290	Table_ValidateSlotMatch	95.9	172
@@ -25414,6 +25415,7 @@ matched/00c0a580_Physics_ApplyClampedImpulseScalar.cpp	77f6e70f5c21	00c0a580	Phy
 matched/00c0a870_Copy_Byte.cpp	fe0cebdc9870	00c0a870	Copy_Byte	84.6	13
 matched/00c0a880_Table_LookupByteFlag.cpp	6d656a468b5a	00c0a880	Table_LookupByteFlag	100.0	15
 matched/00c0a890_Mat3x4_Multiply.cpp	1fd83e59a448	00c0a890	Mat3x4_Multiply	100.0	575
+matched/00c0aae0_Math_ComputeAabbExtents.cpp	c57aca209066	00c0aae0	Math_ComputeAabbExtents	96.9	1179
 matched/00c0b9e0_Math_TransformPoint.cpp	b258f6248cfb	00c0b9e0	Math_TransformPoint	94.8	812
 matched/00c0c220_Anim_EvaluateChannelSet.cpp	7a52fd117be7	00c0c220	Anim_EvaluateChannelSet	8.9	631
 matched/00c17b40_Constraint_ComputeErrorScaled.cpp	511c99f398f9	00c17b40	Constraint_ComputeErrorScaled	100.0	269

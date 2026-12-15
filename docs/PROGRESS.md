@@ -1,12 +1,12 @@
 # Matching progress
 
-_Updated 2026-12-14 22:58 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-14 23:02 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
 | **Functions** | 22,140 | 25,918 | `█████████████████░░░` 85.42% |
 | **Code bytes** | 2,884,227 | 5,695,086 | `██████████░░░░░░░░░░` 50.64% |
-| Close (90-99.9%) | 631 | | |
+| Close (90-99.9%) | 633 | | |
 
 ## Over time
 
@@ -64,30 +64,30 @@ Recent pace: **241 functions/hour** (at this pace the remaining 3,778 would take
 
 ## Who is working on what
 
-_As of 2026-12-15 04:01 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-15 04:03 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
 | FiveDollarBagel | 5: big_2493, big_2495, big_2496, big_2497, big_2498 | 526 |
 | Bryman360 | 12: big_2338, big_2340, big_2342, big_2343, big_2344, big_2345, big_2346, big_2347, big_2348, big_2349, big_2350, big_2351 | 169 |
-| briank9 | 10: big_2503, big_2504, big_2505, big_2506, big_2507, big_2508, big_2509, big_2510, big_2511, big_2512 | 0 |
+| briank9 | 9: big_2504, big_2505, big_2506, big_2507, big_2508, big_2509, big_2510, big_2511, big_2512 | 1 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
-| [00ad00d0](../matched/00ad00d0_Physics_UpdateMotionStep.cpp) | `Physics_UpdateMotionStep` | 1133 |
-| [00b62bd0](../matched/00b62bd0_FUN_00b62bd0.cpp) | `FUN_00b62bd0` | 1141 |
-| [007e7190](../matched/007e7190_sr_ProjectileModel_vf01.cpp) | `sr::ProjectileModel::vf01` | 1144 |
-| [007f4ae0](../matched/007f4ae0_sr_ObjectModel_vf01.cpp) | `sr::ObjectModel::vf01` | 1134 |
-| [005b7910](../matched/005b7910_gaia_Trigger_vf01.cpp) | `gaia::Trigger::vf01` | 1146 |
-| [007a19d0](../matched/007a19d0_sr_srSector_vf33.cpp) | `sr::srSector::vf33` | 1141 |
-| [008d7590](../matched/008d7590_sr_srAggregateStaticPrimitive_vf13.cpp) | `sr::srAggregateStaticPrimitive::vf13` | 1135 |
-| [00aa6d70](../matched/00aa6d70_Physics_UpdateEntityFilter.cpp) | `Physics_UpdateEntityFilter` | 1134 |
 | [008f44a0](../matched/008f44a0_Net_ApplyConnectParams.cpp) | `Net_ApplyConnectParams` | 1132 |
+| [005b7910](../matched/005b7910_gaia_Trigger_vf01.cpp) | `gaia::Trigger::vf01` | 1146 |
+| [00ad00d0](../matched/00ad00d0_Physics_UpdateMotionStep.cpp) | `Physics_UpdateMotionStep` | 1133 |
+| [00aa6d70](../matched/00aa6d70_Physics_UpdateEntityFilter.cpp) | `Physics_UpdateEntityFilter` | 1134 |
+| [00b62bd0](../matched/00b62bd0_FUN_00b62bd0.cpp) | `FUN_00b62bd0` | 1141 |
+| [007f4ae0](../matched/007f4ae0_sr_ObjectModel_vf01.cpp) | `sr::ObjectModel::vf01` | 1134 |
+| [008d7590](../matched/008d7590_sr_srAggregateStaticPrimitive_vf13.cpp) | `sr::srAggregateStaticPrimitive::vf13` | 1135 |
+| [007a19d0](../matched/007a19d0_sr_srSector_vf33.cpp) | `sr::srSector::vf33` | 1141 |
 | [0070e650](../matched/0070e650_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 1145 |
-| [0048d6a0](../matched/0048d6a0_File_OpenWithReadOnlyPrompt.cpp) | `File_OpenWithReadOnlyPrompt` | 1114 |
+| [007e7190](../matched/007e7190_sr_ProjectileModel_vf01.cpp) | `sr::ProjectileModel::vf01` | 1144 |
 | [004371f0](../matched/004371f0_UI_InitGamesFoundLabels.cpp) | `UI_InitGamesFoundLabels` | 1121 |
-| [00698980](../matched/00698980_Network_OnAuthorityChanged.cpp) | `Network_OnAuthorityChanged` | 1114 |
 | [00513690](../matched/00513690_Mat34_TransformBatch.cpp) | `Mat34_TransformBatch` | 1127 |
-| [004b1030](../matched/004b1030_Anim_AnimStateEngine_vf01.cpp) | `Anim::AnimStateEngine::vf01` | 1101 |
+| [00698980](../matched/00698980_Network_OnAuthorityChanged.cpp) | `Network_OnAuthorityChanged` | 1114 |
+| [0048d6a0](../matched/0048d6a0_File_OpenWithReadOnlyPrompt.cpp) | `File_OpenWithReadOnlyPrompt` | 1114 |
+| [00527950](../matched/00527950_Adept_CellBlock_vf26.cpp) | `Adept::CellBlock::vf26` | 1104 |
