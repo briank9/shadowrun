@@ -1,0 +1,3 @@
+006fee80	95.2	184	60	default	Vec4 return, SH lighting and luma. Same length, m[2].x scheduled later.
+008191d0	100.0	40	2	default	Scale Vec3 separately in each distance branch to get merged mulsd tail.
+00809b90	100.0	169	42	default	Explicit null early return in size(), double score outside Positions scope.
