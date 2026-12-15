@@ -1,0 +1,3 @@
+00464e10	100.0	44	1	default	Two forced inline helpers preserve all 18 control entries. Independently verified the 62 resolved labels in order.
+0090e850	100.0	67	2	default	1920 bytes with epilogue (TSV 1913). Null-first size ternary in the shared child serializer matched all fourteen loops.
+0079d730	78.6	342	60	default	1936 bytes with epilogue and jump table (TSV 1914). Part scaling registers and overlay load scheduling differ.

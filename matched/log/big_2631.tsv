@@ -1,0 +1,2 @@
+006dd8d0	90.8	219	60	default	Same size and frame. SSE2 scheduling and temporary registers differ in matrix transforms.
+0046d010	68.7	333	60	/O2 /Gy /EHsc /arch:SSE2 /MD	Real size 1943 (TSV 1937), ours 1946. Extra stack slot in list insertion and differing pool setup registers.

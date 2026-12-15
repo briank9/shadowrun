@@ -1,0 +1,3 @@
+00606a70	42.4	239	60	default	FlyPath neighbor expansion. Loop register, grid pointer reloads and local stack offsets differ, both 1925 bytes.
+005c5930	100.0	235	58	/O2 /Gy /EHsc /arch:SSE2 /MD	Full 1935-byte function (batch 1932). Real VS2005 vectors and explicit erase-before-count branch matched all registers.
+00523600	92.5	189	60	default	Full 1943-byte stream reader (batch 1934). Reverse copy addressing differs during second array growth.
