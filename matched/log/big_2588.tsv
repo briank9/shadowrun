@@ -1,0 +1,3 @@
+00915e40	100.0	172	46	/O2 /Gy /EHsc /arch:SSE2 /MD	declare child count before base load, use stock std::vector resize(count) for 0x44 entries
+008720a0	87.4	215	60	default	same size, lookup stack slots and arc vertex float scheduling differ
+007c8f20	100.0	112	32	default	integer reset loops for 20 and 50 dwords, volatile flag at 0x67c and timer before f688

@@ -1,0 +1,2 @@
+00565c60	97.4	362	49	default	Same size, SSE2 orders the first two terms differently in column 0, includes matrix variant compiles
+006bd6e0	99.4	329	60	default	Same size, swapped final dirty flag store and angle x load, includes grouped variant compiles
