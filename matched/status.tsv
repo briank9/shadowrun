@@ -3206,6 +3206,7 @@ matched/0049c300_Tree_InitSentinelNode.cpp	37288a704821	0049c300	Tree_InitSentin
 matched/0049c330_Map_FindLowerBoundKey.cpp	aa622db4c177	0049c330	Map_FindLowerBoundKey	100.0	211
 matched/0049c410_Map_EraseRange.cpp	2b5c0f883891	0049c410	Map_EraseRange	100.0	180
 matched/0049c4d0_Cache_FindOrCreateLocked.cpp	b50e039c478d	0049c4d0	Cache_FindOrCreateLocked	100.0	350
+matched/0049c630_Cache_ReleaseAll.cpp	54890ee3709e	0049c630	Cache_ReleaseAll	100.0	1192
 matched/0049cae0_HashTable_RehashBuckets.cpp	1ec57b7a6825	0049cae0	HashTable_RehashBuckets	95.4	415
 matched/0049cc80_Map_LowerBoundInsertHint.cpp	f54ec58d7801	0049cc80	Map_LowerBoundInsertHint	100.0	417
 matched/0049ce70_Cache_FindOrCreatePush.cpp	bb966135b805	0049ce70	Cache_FindOrCreatePush	100.0	143
@@ -6305,6 +6306,7 @@ matched/005518d0_Check_ConsumePendingFlag.cpp	99aa5cb1f239	005518d0	Check_Consum
 matched/005518f0_Obj_AnyEntryValid.cpp	3cc84c8a52b4	005518f0	Obj_AnyEntryValid	100.0	85
 matched/00551950_Sphere_IntersectsList.cpp	8a7483ce07e1	00551950	Sphere_IntersectsList	100.0	280
 matched/00551b60_Math_Mat4x3Multiply_00551b60.cpp	4b9a9c94067a	00551b60	Math_Mat4x3Multiply_00551b60	100.0	938
+matched/00551f10_Mat44_Multiply.cpp	62fa5a63462e	00551f10	Mat44_Multiply	100.0	1180
 matched/005523d0_Lookup_IndexByShortId.cpp	4154021b8434	005523d0	Lookup_IndexByShortId	100.0	172
 matched/00552480_Class_AppendIndexCount.cpp	0c06043a07ae	00552480	Class_AppendIndexCount	89.9	99
 matched/005524f0_Counter_AddEntryWithFirst.cpp	6869c3330ac8	005524f0	Counter_AddEntryWithFirst	89.9	99
@@ -25416,6 +25418,7 @@ matched/00bf33b0_NoOp_Stub5.cpp	2e02f1afded3	00bf33b0	NoOp_Stub5	100.0	1
 matched/00bf33d0_Phys_IntegrateStateStep.cpp	0b22aeafe8c4	00bf33d0	Phys_IntegrateStateStep	100.0	508
 matched/00bf5220_Records_ClearByType.cpp	0f99e5f279bd	00bf5220	Records_ClearByType	83.5	267
 matched/00c08270_Constraint_ApplyImpulsePair.cpp	5fa315cd6b14	00c08270	Constraint_ApplyImpulsePair	96.4	591
+matched/00c084c0_Physics_ApplyPairImpulse.cpp	a28766fce8b4	00c084c0	Physics_ApplyPairImpulse	96.9	1181
 matched/00c08960_Physics_ApplyConstraintStep.cpp	f9cb33b849c9	00c08960	Physics_ApplyConstraintStep	95.7	349
 matched/00c08ac0_Physics_ApplyContactImpulse.cpp	8ac907664c70	00c08ac0	Physics_ApplyContactImpulse	97.6	617
 matched/00c08d30_Physics_ApplyScalarImpulsePair.cpp	38c25b3a6fb0	00c08d30	Physics_ApplyScalarImpulsePair	95.0	621
