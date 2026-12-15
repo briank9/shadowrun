@@ -1,0 +1,3 @@
+00714c40	99.0	288	60	default	1637 bytes (TSV 1626), string comparison branches and UTF-8 temporary registers differ
+004bbde0	99.1	183	60	default	1636 bytes (TSV 1627), volume writer differs only in stack slots for row index, row pointers and final padding byte
+00910ff0	100.0	21	1	default	HUDBinding destructor, 14 pointer vectors and seven refcounted strings

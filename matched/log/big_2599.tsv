@@ -1,0 +1,3 @@
+005ee1e0	85.5	208	60	/O2 /Gy /EHsc /arch:SSE2 /MD	Real size 1647 (TSV 1640). Point flags and iterator updates differ, shifting nearby calls. Register differences in path cost loop.
+004bfa50	99.9	191	60	/O2 /Gy /EHsc	One SIB byte differs at +0x61b: fld [esi+eax-0x40] vs [eax+esi-0x40].
+00906b20	100.0	211	58	default	Real size 1657 (TSV 1648). Reusing the previous timestamp local for the double delta matched the XMM allocation.
