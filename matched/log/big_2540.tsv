@@ -1,0 +1,3 @@
+0085dab0	100.0	78	3	default	real size 1317 (TSV 1311), local resource reference orders EAX and EDX
+00878970	48.7	199	60	default	1302 of 1311 bytes, matrix copied via GetMat, vector spills and event virtual calls differ
+00516020	22.1	211	60	default	1316 of 1312 bytes, prefetch guard shifts matrix loop by four bytes
