@@ -1,0 +1,3 @@
+00778be0	100.0	163	22	default	srAI constructor, handle wrappers set EH store order and interleaved doubles reproduce SSE scheduling
+00544ce0	93.0	221	60	default	Named center.x and near corner first restore inverse and branch layout, plane dot-product register choices differ
+005530a0	91.4	203	60	default	Restricted frame pointer and named a02 restore matrix CSE, xmm register order differs

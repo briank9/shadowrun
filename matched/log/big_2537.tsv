@@ -1,0 +1,3 @@
+00b026b0	56.9	264	60	/O2 /Gy	Point first and named squared distance match the duplicate test. Second axis offset, shared normal stores and x87 order differ.
+0053fc80	94.7	254	60	default	Project to a Vec4 and store screen coordinates separately. SSE2 conversion order and first viewport products differ.
+0085c710	100.0	35	2	default	Twelve groups of three vectors with an unused fourth entry. Write z before x and y and use integer pairs for the following ranges.
