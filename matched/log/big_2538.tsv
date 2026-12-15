@@ -1,0 +1,3 @@
+008c4b10	100.0	900	7	default	Array<char> flags local + 27 slot ptrs; Mem_FreeOrRelease throw() drops state=-1 store
+005401a0	100.0	600	7	default	camera ortho-inverse * xform * proj, homogeneous divide; first product via named double temp; Vec3 ctor + explicit memberwise operator= gives x,z,y stores
+009617a0	100.0	1500	22	default	quat->matrix OrderFormsrEvent spawner; extern const float 2.0 read into a local early; pos read into locals after the matrix; per-branch tail; ~WString() throw()
