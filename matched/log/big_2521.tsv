@@ -1,0 +1,3 @@
+0080ab10	98.9	292	60	default	Map and actor info load order before the first plan setup
+0064f0b0	82.3	190	60	default	Address copy register assignment and one-byte index reset difference
+0080d8a0	100.0	157	38	default	Scoped Color, cached z before ground lookup and inline ground getter
