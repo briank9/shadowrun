@@ -1,0 +1,3 @@
+00772cf0	100.0	96	2	default	srAI thiscall; vptr padded to 8 by double member
+0093ae50	32.0	900	6	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL list push_back/erase under lock + stateofworldapply log; tag write via inline WriteTag(m, char) fixed frame size; arg-slot reuse/reg alloc open
+006f4a50	100.0	400	2	default	copy of sister 006f4280 (hash-vs-namelist + Text_ExpandTimeTokens print); names[i] via const-ref operator[] accessor gives lea+mov

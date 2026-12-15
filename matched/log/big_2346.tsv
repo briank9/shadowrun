@@ -1,0 +1,3 @@
+00445b90	100.0	407	30	default	MATCH: XUI handler if/else-if chain + shared `if(*h==0) return Base::vf03` (jump threading puts exit after first block); forceinline PartyOk via local Party* p
+00726070	98.6	104	27	default	p->Id() by-value accessor for the Id64 compare (CSE of v.lo into Cost(v) copy) + local Srm* for Cost call: 60.5->98.6; left: eax/ecx swap on p->id lo/hi
+0072cde0	36.9	247	24	default	near-miss: whole structure/floats/log statics match; only g_193f65c temp gets edx (orig eax) -> vcall eax/edx swap + 1-byte shift kills the byte score. `double sc = tgt;` before `g += dt` fixed the cvtss2sd scheduling

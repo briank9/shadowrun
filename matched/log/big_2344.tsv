@@ -1,0 +1,3 @@
+00853d20	40.5	386	29	default	structure identical; whole-function callee-saved register permutation (b in ebp, orig ebx) unresolved
+00423340	100.0	115	3	default	XUI render frame; Timer* local + (float)g_width repeated instead of a named local fixed xmm2/xmm3
+00bce790	100.0	300	2	default	input replay; Mem_Free is __stdcall (no add esp), node ptr local before data copy gives lea esi,[eax+8]

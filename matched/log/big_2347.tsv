@@ -1,0 +1,2 @@
+00808e80	71.2	220	22	default	forceinline First() + spilled near fixed 38->71%; only diff: return-f2c tail-merge representative (wrap copy vs final copy)
+0058d740	100.0	363	36	default	sister of 0051c0b0; custom Vec{al,first,last,cap}; ushort n count var (no final movzx); Count() casts inside non-null branch; read first then last for loop IV base
