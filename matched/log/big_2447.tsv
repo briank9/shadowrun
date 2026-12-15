@@ -1,0 +1,3 @@
+00970570	100.0	147	36	default	real size 1033 (TSV 1027). Inlined Tick with float reference restores scalar rounding for the secondary timer.
+00bd1cd0	100.0	79	19	/O2 /Gy /EHsc /arch:SSE2 /MD	Separable Gaussian blur. Separate signed offsets for each pass and an alpha plane index before memcpy.
+00678ea0	95.9	267	60	/O2 /Gy /EHsc /arch:SSE2 /MD	Reference and retry device outputs assume g_renderer stays p. Pointer reloads and register allocation differ.
