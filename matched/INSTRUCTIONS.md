@@ -790,3 +790,27 @@ write gets rotated (test moved to the bottom), write it with an hkBool-style fla
 - Store order: set v.color before pos fields in source (+3.7%).
 - ltcg.py build of 00608700 hung >5 min (stopped).
 - Open 00608700: original reads cell->idx before spilling this, table ptr in edx.
+
+## Lessons from 2026-12-15 (big_2546, big_2547, big_2550 resumed)
+### big_2550
+- Game Array<T>::Resize: two-level `Resize(n){ResizeKeep(n,n);}` reassociates the 12-byte element copy address; a single forceinline Resize with `int c = n < capacity ? n : capacity;` gives the original `lea eax,[edi+ecx]; add eax,[data]` (same as 006aa890).
+- By-value Vec3 returned via hidden pointer then copied (`Vec3 tmp; f(&tmp); Vec3 p; p = tmp;`) gives the separate temp slot; `Vec3 p = f();` makes the frame 12 bytes short; `p = f()` loads through eax.
+- Float loop whose entry jmps past spill reloads with its own epilogue after `test bl; je top` = `while (!done) {...}`; `do {} while (!done)` puts reloads at the bottom.
+- Unused-this thiscall (0x722800 Net_SerializeMagicMessage) called as a member of a global object loaded early into a stack slot.
+- Dead int arg slots get reused for float loop variables.
+- `Vec3 operator-(const Vec3& a, Vec3 b)` (b by value) fixed ebx/ebp + push ebp placement (00879d80 37.5 -> 50.6%); eax/ecx/edx rotation still open.
+### big_2547
+- 32-byte sort element with unpadded +0xc gap and fld/fstp float copies: use the 008a1180 element type (sub-struct with __int64 + user copy ctor/operator= at +0x10); then real STL std::sort on vector<T> matches.
+- Hoisted `mov r,[this]; add r,0x1ac` before an arg-producing call disappears when the vcall arg is a named local first (X* st = Create(...); AddState(st);) - 005cbe30 19 -> 49%.
+- `and esp,-16` frames: 12-byte local after an exception object in the aligned area = a 16-byte aligned Vec4; 4-byte gap before an 8-byte entry = __declspec(align(8)) HandleEntry.
+- Dead Vec4 temp whose stores the original keeps: operator* as a loop over (&r.x)[i] stops scalarisation.
+- Unfolded lerp with literal bounds: inline double Lerp(double a, double b, double t) { return t * (b - a) + a; }.
+- Open: SetCount(0) with the zero kept in edx (007286d0).
+### big_2546
+- Havok x87 normalize3 `fld inv; fld st0; fmul [v]`: inverse length from a helper with a named result (hkReal q; if (r != 0) q = 1/sqrt(r); else q = 0; return q;), then a for (i<4) v[i] *= inv loop.
+- Memory down-counter (mov [esp+N],4 ... sub [esp+N],1; jne) in a 4-pass loop using e, e+1, e+2: explicit counter `int e=0; for (int n=4; n; n--, e++)` with (e & 2) as first test.
+- A local reusing an earlier local's aligned slot needs its own {} block after the loop (frame 0x74 -> 0x64).
+- SSE2 3x4 matrix multiply order changes only with leaf read form (a[k], la(k), la.R(k), p.m[k], p(k)) and a (double)(...) cast on one product; choose greedily per element in emission order with an in-file sink (matched/scratch/big_2546_sink2.py, ~1500 variants/compile).
+- Matrices as direct members of this remove aliasing reloads and break the shape; go through const float* a = local.m / const Mat3x4& p.
+- Lazy log Enabled(): `int min = cfg->level; if (level < min) return false;` (return level >= min gives setge).
+- new with inline throwing class operator new and no EH state around the ctor: real class size + ctor throw().
