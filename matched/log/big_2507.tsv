@@ -1,0 +1,3 @@
+00a9da40	100.0	239	16	/O2 /Gy /EHsc	Havok compat ragdoll atoms; slot packing fixed by outer {} block + hkBool declared before it
+00853080	100.0	148	7	default	from sister 00851270; 8-byte volatile HandleEntry copy (not 12) fixed frame; tail-merged Find(0)/Find(1) per branch
+00b38ed0	13.6	632	46	/O2 /Gy	Havok multi-shape penetration (EPA slots on TLS stack); structure+frame right, stuck on global register permutation (ebx/esi) + canonical x87 order
