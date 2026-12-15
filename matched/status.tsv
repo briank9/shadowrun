@@ -11090,6 +11090,7 @@ matched/00686ba0_MirroredSession_RemovePlayer.cpp	6f42684e07ac	00686ba0	Mirrored
 matched/00686d70_Group_ShuffleMembers.cpp	f9ee2a6006f9	00686d70	Group_ShuffleMembers	100.0	98
 matched/00686de0_Netlib_UserIdentifier_ctor_dtor.cpp	d161b5d50ebe	00686de0	Netlib::UserIdentifier::ctor_dtor	0.0	727
 matched/006870c0_PCNetwork_TeamIdentifier_ctor_dtor.cpp	2a078e9e8481	006870c0	PCNetwork::TeamIdentifier::ctor_dtor	100.0	180
+matched/00687180_Balance_CheckTeamRebalance.cpp	6acdca4ed7b7	00687180	Balance_CheckTeamRebalance	100.0	1193
 matched/00687b00_PCNetwork_TeamIdentifier_ctor_dtor.cpp	7ff79c51a1ca	00687b00	PCNetwork::TeamIdentifier::ctor_dtor	100.0	792
 matched/00688930_PCNetwork_GameConnection_vf0C.cpp	b869a1286abd	00688930	PCNetwork::GameConnection::vf0C	55.6	45
 matched/00688960_PCNetwork_GameConnection_vf12.cpp	68d51ff0d2b2	00688960	PCNetwork::GameConnection::vf12	100.0	70
@@ -16691,6 +16692,7 @@ matched/008411f0_sr__State_TakeCover__vf37.cpp	3c02d6d877ca	008411f0	sr::State_T
 matched/00841260_sr__State_TakeCover__vf18.cpp	818a9e12c75f	00841260	sr::State_TakeCover::vf18	100.0	101
 matched/00841300_std_bad_alloc_ctor_dtor.cpp	6636d67d51f6	00841300	std::bad_alloc::ctor_dtor	100.0	248
 matched/00841400_gaia_AIMap_PositionInfo_ctor_dtor.cpp	bb7f8f194420	00841400	gaia::AIMap_PositionInfo::ctor_dtor	100.0	622
+matched/00841670_sr_State_TakeCover_vf32.cpp	cb261f400353	00841670	sr::State_TakeCover::vf32	100.0	1196
 matched/00841b20_sr__State_TakeCover__vf36.cpp	cec961f6d7e6	00841b20	sr::State_TakeCover::vf36	100.0	127
 matched/00841ba0_Global_ReleaseSingletonH.cpp	24316471be6c	00841ba0	Global_ReleaseSingletonH	100.0	29
 matched/00841c20_sr_State_Pursuit_vf17.cpp	f4b4be1be9b7	00841c20	sr::State_Pursuit::vf17	100.0	3
@@ -22265,6 +22267,7 @@ matched/00b117e0_FUN_00b117e0.cpp	4e5746c461a8	00b117e0	FUN_00b117e0	0.0	589
 matched/00b11a30_FUN_00b11a30.cpp	db5f78e561f1	00b11a30	FUN_00b11a30	54.2	666
 matched/00b11cd0_FUN_00b11cd0.cpp	33cce0ae0f9b	00b11cd0	FUN_00b11cd0	93.0	470
 matched/00b11f90_TOI_BisectionSolve.cpp	6a7ee1d1f57b	00b11f90	TOI_BisectionSolve	97.9	470
+matched/00b12170_FUN_00b12170.cpp	06f32c43bf07	00b12170	FUN_00b12170	16.9	1196
 matched/00b15950_Obj_CopyThirteenDwords.cpp	a5e1fa2bf28d	00b15950	Obj_CopyThirteenDwords	100.0	85
 matched/00b159b0_Obj_VirtualReset.cpp	39b4b7732566	00b159b0	Obj_VirtualReset	100.0	202
 matched/00b175a0_Collision_DispatchByShapeType.cpp	6c613a969639	00b175a0	Collision_DispatchByShapeType	100.0	80

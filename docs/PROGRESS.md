@@ -1,22 +1,22 @@
 # Matching progress
 
-_Updated 2026-12-14 23:04 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-14 23:05 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 22,143 | 25,918 | `█████████████████░░░` 85.43% |
-| **Code bytes** | 2,887,808 | 5,695,086 | `██████████░░░░░░░░░░` 50.71% |
+| **Functions** | 22,145 | 25,918 | `█████████████████░░░` 85.44% |
+| **Code bytes** | 2,890,197 | 5,695,086 | `██████████░░░░░░░░░░` 50.75% |
 | Close (90-99.9%) | 634 | | |
 
 ## Over time
 
-![history](history.svg?v=22143)
+![history](history.svg?v=22145)
 
-Recent pace: **240 functions/hour** (at this pace the remaining 3,775 would take ~1 days).
+Recent pace: **239 functions/hour** (at this pace the remaining 3,773 would take ~1 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=22143)
+![by function size](sizes.svg?v=22145)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
@@ -24,12 +24,12 @@ Recent pace: **240 functions/hour** (at this pace the remaining 3,775 would take
 | 16-63 | 7,876 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 4,910 | 5,339 | `██████████████░` 92.0% |
 | 128-511 | 5,994 | 6,924 | `█████████████░░` 86.6% |
-| 512-2047 | 940 | 2,043 | `███████░░░░░░░░` 46.0% |
+| 512-2047 | 942 | 2,043 | `███████░░░░░░░░` 46.1% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
 ## Top contributors
 
-![top contributors](contributors.svg?v=22143)
+![top contributors](contributors.svg?v=22145)
 
 
 ## By game area (largest 25, by name prefix)
@@ -64,30 +64,30 @@ Recent pace: **240 functions/hour** (at this pace the remaining 3,775 would take
 
 ## Who is working on what
 
-_As of 2026-12-15 04:04 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-15 04:05 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
 | FiveDollarBagel | 5: big_2493, big_2495, big_2496, big_2497, big_2498 | 526 |
 | Bryman360 | 12: big_2338, big_2340, big_2342, big_2343, big_2344, big_2345, big_2346, big_2347, big_2348, big_2349, big_2350, big_2351 | 169 |
-| briank9 | 7: big_2504, big_2505, big_2507, big_2508, big_2509, big_2510, big_2512 | 3 |
+| briank9 | 6: big_2504, big_2505, big_2507, big_2509, big_2510, big_2512 | 4 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [00687180](../matched/00687180_Balance_CheckTeamRebalance.cpp) | `Balance_CheckTeamRebalance` | 1193 |
+| [00841670](../matched/00841670_sr_State_TakeCover_vf32.cpp) | `sr::State_TakeCover::vf32` | 1196 |
 | [009036c0](../matched/009036c0_sr_HUDGameType_vf02.cpp) | `sr::HUDGameType::vf02` | 1207 |
 | [009138b0](../matched/009138b0_sr_HUDControl_vf02.cpp) | `sr::HUDControl::vf02` | 1187 |
 | [007270f0](../matched/007270f0_Adept_PlayerIdentifier_ctor_dtor.cpp) | `Adept::PlayerIdentifier::ctor_dtor` | 1187 |
-| [008d7590](../matched/008d7590_sr_srAggregateStaticPrimitive_vf13.cpp) | `sr::srAggregateStaticPrimitive::vf13` | 1135 |
-| [007e7190](../matched/007e7190_sr_ProjectileModel_vf01.cpp) | `sr::ProjectileModel::vf01` | 1144 |
 | [005b7910](../matched/005b7910_gaia_Trigger_vf01.cpp) | `gaia::Trigger::vf01` | 1146 |
-| [00ad00d0](../matched/00ad00d0_Physics_UpdateMotionStep.cpp) | `Physics_UpdateMotionStep` | 1133 |
-| [008f44a0](../matched/008f44a0_Net_ApplyConnectParams.cpp) | `Net_ApplyConnectParams` | 1132 |
 | [007a19d0](../matched/007a19d0_sr_srSector_vf33.cpp) | `sr::srSector::vf33` | 1141 |
 | [0070e650](../matched/0070e650_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 1145 |
-| [00aa6d70](../matched/00aa6d70_Physics_UpdateEntityFilter.cpp) | `Physics_UpdateEntityFilter` | 1134 |
-| [007f4ae0](../matched/007f4ae0_sr_ObjectModel_vf01.cpp) | `sr::ObjectModel::vf01` | 1134 |
+| [008d7590](../matched/008d7590_sr_srAggregateStaticPrimitive_vf13.cpp) | `sr::srAggregateStaticPrimitive::vf13` | 1135 |
+| [008f44a0](../matched/008f44a0_Net_ApplyConnectParams.cpp) | `Net_ApplyConnectParams` | 1132 |
 | [00b62bd0](../matched/00b62bd0_FUN_00b62bd0.cpp) | `FUN_00b62bd0` | 1141 |
-| [004371f0](../matched/004371f0_UI_InitGamesFoundLabels.cpp) | `UI_InitGamesFoundLabels` | 1121 |
-| [0048d6a0](../matched/0048d6a0_File_OpenWithReadOnlyPrompt.cpp) | `File_OpenWithReadOnlyPrompt` | 1114 |
+| [007e7190](../matched/007e7190_sr_ProjectileModel_vf01.cpp) | `sr::ProjectileModel::vf01` | 1144 |
+| [007f4ae0](../matched/007f4ae0_sr_ObjectModel_vf01.cpp) | `sr::ObjectModel::vf01` | 1134 |
+| [00aa6d70](../matched/00aa6d70_Physics_UpdateEntityFilter.cpp) | `Physics_UpdateEntityFilter` | 1134 |
+| [00ad00d0](../matched/00ad00d0_Physics_UpdateMotionStep.cpp) | `Physics_UpdateMotionStep` | 1133 |
