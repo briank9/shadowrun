@@ -13119,6 +13119,7 @@ matched/00735670_w_memmove_s.cpp	ac9e93be7b85	00735670	?	0.0	0
 matched/007356b0_sr_XUIHudManager_ctor_dtor.cpp	162cf148c34b	007356b0	sr::XUIHudManager::ctor_dtor	100.0	129
 matched/00735740_sr_XUIHudManager_ctor_dtor.cpp	a829144c71ee	00735740	sr::XUIHudManager::ctor_dtor	100.0	239
 matched/00735830_w_memmove_s.cpp	a297667c7f13	00735830	w_memmove_s	1.8	56
+matched/00735870_sr_XUIHudManager_vf01.cpp	ab3af3d36a78	00735870	sr::XUIHudManager::vf01	100.0	1332
 matched/00735de0_Vec_ConstructRange.cpp	2a8ad3d82ec4	00735de0	?	0.0	0
 matched/00735e10_Vec_InsertAt2.cpp	5adaaecfe783	00735e10	Vec_InsertAt2	100.0	441
 matched/00735fd0_std_bad_alloc_ctor_dtor.cpp	9371335902ab	00735fd0	std::bad_alloc::ctor_dtor	100.0	253
@@ -20563,6 +20564,7 @@ matched/009808e0_sr_SimpleObjectDamageUpdate_vf03.cpp	ec70776b1dd2	009808e0	sr::
 matched/00980a20_sr_SimpleObjectDamageUpdate_vf08.cpp	0fee68913e6e	00980a20	sr::SimpleObjectDamageUpdate::vf08	100.0	79
 matched/00980a70_sr_SimpleObjectDamageUpdate_vf09.cpp	2db8c50c960a	00980a70	sr::SimpleObjectDamageUpdate::vf09	100.0	156
 matched/00980be0_Obj_FlushStateDefaults.cpp	a0e053666a8e	00980be0	Obj_FlushStateDefaults	100.0	180
+matched/00980ca0_sr_BipedVisualUpdate_vf03.cpp	161a9f91f093	00980ca0	sr::BipedVisualUpdate::vf03	60.6	1334
 matched/009811e0_sr_BipedVisualUpdate_vf08.cpp	055e5d70f950	009811e0	sr::BipedVisualUpdate::vf08	100.0	471
 matched/009813c0_sr_CollidablePositionUpdate_vf03.cpp	c0cad08b671f	009813c0	sr::CollidablePositionUpdate::vf03	100.0	948
 matched/00981780_sr_CollidablePositionUpdate_vf08.cpp	d1e19b3b572e	00981780	sr::CollidablePositionUpdate::vf08	35.4	793
@@ -23798,6 +23800,7 @@ matched/00b8d10c_Xui_UpdateTextBoxParts.cpp	54034341a140	00b8d10c	Xui_UpdateText
 matched/00b8d1eb_Class_ResetHandleState.cpp	d30803af64f4	00b8d1eb	Class_ResetHandleState	100.0	87
 matched/00b8d242_Ctrl_BindTargetObject.cpp	e808ecd3afab	00b8d242	Ctrl_BindTargetObject	100.0	64
 matched/00b8d282_Resource_LoadByExtension.cpp	f5faf68cffe4	00b8d282	Resource_LoadByExtension	100.0	176
+matched/00b8d332_Layout_ComputeFitRect.cpp	2c37110f4c06	00b8d332	Layout_ComputeFitRect	99.8	1330
 matched/00b8d864_Wrap_UiCallWithBuffer.cpp	c7226de0df32	00b8d864	Wrap_UiCallWithBuffer	100.0	43
 matched/00b8d88f_Deferred_FlushPending.cpp	6d590108ce58	00b8d88f	Deferred_FlushPending	100.0	41
 matched/00b8d8b8_Layout_ApplyAnchorScale.cpp	efd3783f43cd	00b8d8b8	Layout_ApplyAnchorScale	100.0	292
