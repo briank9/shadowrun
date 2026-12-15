@@ -1,0 +1,3 @@
+005a7790	100.0	63	7	/O2 /Gy /EHsc /arch:SSE2 /MD	VS2005 vector destructors with heap deallocator, pre-store handle resolve and four-byte aligned lists
+007bacb0	62.0	249	59	default	1316 vs 1325 bytes, saved handle and transition fields, player lookup and event branch allocation differ
+007bb1e0	96.8	195	51	default	1333 bytes including final ret vs 1326 listed, guarded do-while, parameter registers and SSE2 order differ

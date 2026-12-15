@@ -1,0 +1,3 @@
+0074fc00	100.0	149	25	default	Network lobby update. noalias ID check permits stack reuse, explicit session vtable retains indirect limit call.
+007a51a0	80.1	235	60	/O2 /Gy /EHsc /arch:SSE2 /MD	Lighting loader. Original 1327 bytes including epilogue (TSV 1315). Lookup copy pointer arithmetic leaves rebuilt function 2 bytes short.
+00812600	38.7	178	60	default	Bot purchase update. Stack offsets and loop layout differ, extra iterator reloads (1368 vs 1316 bytes).
