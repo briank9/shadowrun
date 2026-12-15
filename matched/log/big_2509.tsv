@@ -1,0 +1,3 @@
+00799b50	92.5	421	55	default	gate null-test via if(DAT){Gate* p=DAT;} CSE fixed edi/eax; ebx/ebp push-sinking (shrink-wrap) vs original full prologue; float f1c+=y scheduling; Apply tail arg order
+008700a0	100.0	279	35	default	Vec4 align16 locals w/ ctor; fmod intrinsic chain x87; id in own {} block so t shares its slot; Vec3 op(o->pos) copy + float z=g_zero local fixed xmm rotation and cvtsd2ss/cvtpd2ps picks
+008507b0	89.1	181	17	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL vector<Item*,GameAlloc> local; separate int v = src->GetAt(i); dst->Add(v) fixed vptr-before-arg order; m<lo for comisd roles; left: this cached in ebx in tail; real size 1202 (TSV 1199)
