@@ -1,0 +1,3 @@
+00648620	84.0	232	60	default	1978 bytes, load initialization, index temporaries and relay scan registers differ, retains original stale i mask read
+0053f4b0	88.6	170	60	default	1989 bytes, transposed view rows and double tx improve SSE2 order, center and projection registers differ
+0058ff50	100.0	163	32	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH 2001 bytes including full epilogue (batch 1995), by-value Id with member copy and volatile handle reload
