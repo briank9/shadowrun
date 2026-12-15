@@ -1,0 +1,3 @@
+00842a90	100.0	455	27	default	State_Wander::vf32; key fixes: int k=GetKind() local (stops hoist), SetSpeed per branch, __declspec(restrict) on GetPlus8 for load scheduling
+008f4950	21.5	315	11	default	logic right; and-esp frame reusing ebp as this (same unsolved shape as 00844260), best spilled; base-class-at-+4 form keeps the if(e) test but not the regs
+005df830	100.0	304	14	/O2 /Gy /EHsc /arch:SSE2 /MD	grid rebuild (Array<Array<short>> resize + per-item append); inline new[] w/ bad_alloc for the append, out-of-line 0x4010e1 elsewhere; explicit byte-offset IV in a guarded do-while fixed SIB order

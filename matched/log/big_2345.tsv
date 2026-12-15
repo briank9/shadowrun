@@ -1,0 +1,2 @@
+007809e0	100.0	146	4	default	stdcall WString by-value switch; case 34 string is L"JIP"
+00772260	100.0	112	6	default	serializer, forceinline SerVec helper for 4 vectors; real size 842 (TSV 835)

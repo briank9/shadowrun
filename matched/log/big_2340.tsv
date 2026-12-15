@@ -1,0 +1,3 @@
+004b1a80	100.0	190	6	default	AnimStateEngine Array<HolderState*>::Grow + TLS create; Id8 user copy/op= fixes store-vs-vptr order; final clamp compares in double
+00907a10	56.6	339	13	default	real size 1304 (TSV 827); full-section diff identical except switch case 1/3 lerp bodies: ours tail-merged into one copy, original keeps two (RA differs slightly)
+0060a6b0	23.5	559	19	default	quat normalize-or-identity + 3x4 rotation in double SSE math; ops/frame right, xmm register allocation off from the identity branch (one/w coalescing); tried in-place/by-value normalize, literal 1.0f, sqrt(double), operand orders
