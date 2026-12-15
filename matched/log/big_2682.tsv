@@ -1,0 +1,3 @@
+00687e20	32.8	427	60	default	Team balance, all eight log and assignment paths. Restored 0x2f4 frame. Identifier slots, count registers and common tails differ.
+009837b0	86.2	195	60	default	Nine-row stream update, 2849 bytes through ret. Row flag test and unrolled merge register order differ.
+006b4740	61.2	347	60	default	Ribbon and regular particle updates. Same 0xb8 frame. Prefetch cursor spills, age math and particle addressing differ.

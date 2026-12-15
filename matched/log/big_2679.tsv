@@ -1,0 +1,3 @@
+008edaa0	68.0	238	60	default	Damage visit. Real size 2780 (TSV 2755), including switch table. Same size with different spills and stack layout.
+005fda70	100.0	223	60	default	Exact. In-file noinline Angles::FromVector and direct Y/X/Z stores on both extended casts.
+006bcc00	21.9	258	60	/O2 /Gy /EHsc /arch:SSE2 /MD	Animation channels. Matching frame, different scalar spills and SSE2 order in both matrix products (2768 vs 2781 bytes).
