@@ -11608,6 +11608,7 @@ matched/006a9cf0_PixelStorm_Event_vf5A.cpp	67fd5abf3d89	006a9cf0	PixelStorm::Eve
 matched/006a9d00_PixelStorm_Event_vf5B.cpp	39603658a69b	006a9d00	PixelStorm::Event::vf5B	100.0	7
 matched/006a9d10_PixelStorm_Event_vf5C.cpp	d4d6e05f795e	006a9d10	PixelStorm::Event::vf5C	100.0	3
 matched/006a9d20_PixelStorm_Event_ctor_dtor.cpp	3f934a310ad7	006a9d20	PixelStorm::Event::ctor_dtor	100.0	427
+matched/006a9ed0_Scene_BuildRegionList.cpp	2c2e8235af27	006a9ed0	Scene_BuildRegionList	100.0	1264
 matched/006aa3c0_PixelStorm_Event_vf2D.cpp	ab1f6d494f18	006aa3c0	PixelStorm::Event::vf2D	100.0	1096
 matched/006aa810_PixelStorm_Event_vf37.cpp	29ee324def30	006aa810	PixelStorm::Event::vf37	100.0	114
 matched/006aa890_Vec_RebuildTriplesBuffer.cpp	817fcf10f93c	006aa890	Vec_RebuildTriplesBuffer	100.0	867
@@ -19568,6 +19569,7 @@ matched/0090ba00_std_bad_alloc_ctor_dtor.cpp	b539fbdde15b	0090ba00	std::bad_allo
 matched/0090bb00_sr_HUDHit_vf00.cpp	a60fd3983a34	0090bb00	sr::HUDHit::vf00	100.0	33
 matched/0090bb40_Global_ReleaseSingletonI.cpp	7ab3c3342d2c	0090bb40	Global_ReleaseSingletonI	100.0	29
 matched/0090bb80_Cond_IsNotDefaultPair.cpp	0de523cae1bc	0090bb80	Cond_IsNotDefaultPair	64.5	31
+matched/0090c1a0_sr_HUDReticle_vf01.cpp	7912ec85e08c	0090c1a0	sr::HUDReticle::vf01	100.0	1263
 matched/0090c690_sr_HUDReticle_vf02.cpp	e25cae7257ed	0090c690	sr::HUDReticle::vf02	100.0	734
 matched/0090c970_Prop_ReadFloat0x48C.cpp	caca1149a348	0090c970	Prop_ReadFloat0x48C	100.0	80
 matched/0090d870_sr_HUDReticle_ctor_dtor.cpp	584eb38115e0	0090d870	sr::HUDReticle::ctor_dtor	100.0	1150
@@ -22291,6 +22293,7 @@ matched/00afc610_Mat4_TransformVec4Array.cpp	78127d88e8b4	00afc610	Mat4_Transfor
 matched/00afc8a0_Bitmask_PackSlotFlags.cpp	c8802543dacf	00afc8a0	Bitmask_PackSlotFlags	19.5	682
 matched/00afcb60_Encode_SignPairBytes.cpp	f448f2d8a5cb	00afcb60	Encode_SignPairBytes	100.0	310
 matched/00afdda0_Constraint_SolveVelocity.cpp	10eef359a689	00afdda0	Constraint_SolveVelocity	71.5	1173
+matched/00afe240_Contact_ProcessPairCheck.cpp	d7e75a529be8	00afe240	Contact_ProcessPairCheck	15.4	1264
 matched/00afe730_Encode_SignMaskPair.cpp	56ddd40a3a54	00afe730	Encode_SignMaskPair	21.8	495
 matched/00b01b20_Math_ComputeAbsDeltaRow4.cpp	c7bcc89bf6a8	00b01b20	Math_ComputeAbsDeltaRow4	100.0	263
 matched/00b01d70_Test_PointInBoundsFlag.cpp	5071d70c39cc	00b01d70	Test_PointInBoundsFlag	100.0	190
