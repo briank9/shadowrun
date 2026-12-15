@@ -12688,6 +12688,7 @@ matched/00710c70_sr_srApplication_vf24.cpp	2d518ef3e7a4	00710c70	sr::srApplicati
 matched/00710e30_sr_srApplication_vf26.cpp	35d9bf7f3de9	00710e30	sr::srApplication::vf26	100.0	305
 matched/00710f70_sr_srApplication_vf22.cpp	5c05149b4b4a	00710f70	sr::srApplication::vf22	100.0	568
 matched/007111b0_VectorArray68_Destroy.cpp	5d9b96d4faae	007111b0	VectorArray68_Destroy	100.0	42
+matched/007111e0_std_bad_alloc_ctor_dtor.cpp	e726f1f28bb8	007111e0	std::bad_alloc::ctor_dtor	92.9	1207
 matched/007116a0_sr_srApplication_ctor_dtor.cpp	772bff747b8d	007116a0	sr::srApplication::ctor_dtor	100.0	894
 matched/00711a20_Obj_AllocWithSizeCheck.cpp	2a09a576e5c3	00711a20	Obj_AllocWithSizeCheck	100.0	40
 matched/00711a50_sr_srApplication_vf00.cpp	9e233f4d562e	00711a50	sr::srApplication::vf00	100.0	33
@@ -19427,6 +19428,7 @@ matched/00902940_Obj_SetTimestampNow.cpp	a9cd1b794bbb	00902940	Obj_SetTimestampN
 matched/00902950_Class_InitTimestamp.cpp	c0837c8b2fce	00902950	Class_InitTimestamp	100.0	15
 matched/00902960_sr_HUDGameType_ctor_dtor.cpp	6234dd16c4b9	00902960	sr::HUDGameType::ctor_dtor	100.0	1104
 matched/00902db0_sr_HUDGameType_vf15.cpp	dc502ad43af8	00902db0	sr::HUDGameType::vf15	100.0	6
+matched/009036c0_sr_HUDGameType_vf02.cpp	7307a507ba81	009036c0	sr::HUDGameType::vf02	100.0	1207
 matched/00903b80_sr_HUDGameType_ctor_dtor.cpp	3c0ff0457022	00903b80	sr::HUDGameType::ctor_dtor	100.0	241
 matched/00903c80_Obj_ResolveDisplayName.cpp	781ed36e183e	00903c80	Obj_ResolveDisplayName	25.6	1239
 matched/009046b0_std_bad_alloc_ctor_dtor.cpp	19754ff7071c	009046b0	std::bad_alloc::ctor_dtor	100.0	253
@@ -22188,6 +22190,7 @@ matched/00af1cd0_Obj_SetupFixedScaleQuery.cpp	ce92a74cc496	00af1cd0	Obj_SetupFix
 matched/00af2490_Havok_ComputeGridBounds.cpp	05575cd11adf	00af2490	Havok_ComputeGridBounds	20.0	225
 matched/00af2630_Slots_FlushThreeEntries.cpp	5a70215e6bbd	00af2630	Slots_FlushThreeEntries	100.0	61
 matched/00af2690_Anim_ComputeBoneMatrices.cpp	78c1773f0ab8	00af2690	Anim_ComputeBoneMatrices	31.7	744
+matched/00af2980_Tri_TransformVerticesProfiled.cpp	085a70ca175f	00af2980	Tri_TransformVerticesProfiled	10.9	1207
 matched/00af2e40_Havok_RegisterContactCallbacks.cpp	7a4a7d1193dd	00af2e40	Havok_RegisterContactCallbacks	100.0	116
 matched/00af2f40_List_InsertShortSlot.cpp	abeb08ae2baa	00af2f40	List_InsertShortSlot	100.0	49
 matched/00af2f90_Accessor_GetOffset40.cpp	80ca5a8a12ad	00af2f90	Accessor_GetOffset40	100.0	21
