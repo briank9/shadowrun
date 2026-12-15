@@ -1,0 +1,2 @@
+008e5f90	16.3	316	60	/O2 /Gy /EHsc /arch:SSE2 /MD	Read fields, child records, asset arrays and channel setup. Stack slots, inlining and register allocation diverge. 3507 vs 3553 bytes including final throws.
+0044d740	100.0	15	1	default	Vignette2 loader pattern. Checked all 23 scene image names and 23 UTF-16 loader URLs in call order.
