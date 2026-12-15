@@ -1,0 +1,3 @@
+00b5ef80	100.0	44	2	/O2 /Gy	Triangle projection integrals for FaceIntegrator, staged float powers and coefficients match x87
+00647e70	88.2	307	60	default	Connection creation from asm. Correct size and guards. Copy order and registers differ.
+00a7f3e0	51.6	212	60	/O2 /Gy	Sphere-capsule contact. Frame and transform copies match, x87 product order and temporary slots differ.

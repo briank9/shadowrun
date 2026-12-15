@@ -1,0 +1,3 @@
+005c9160	100.0	35	1	default	short list count, full int count for names and inline handle resolution
+006f0ad0	100.0	188	43	default	entry compiler barrier keeps this spill before flag test
+006f4280	100.0	99	22	default	static vararg formatter in edx, scoped digest and WS length accessor
