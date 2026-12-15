@@ -3051,6 +3051,7 @@ matched/00492000_Array_DestroyAndFree.cpp	12d2e9850ea1	00492000	Array_DestroyAnd
 matched/00492030_Vec_ResizeRefCounted.cpp	573e107efb68	00492030	Vec_ResizeRefCounted	100.0	416
 matched/004921d0_PtrArray_Destroy.cpp	be1ae0e31470	004921d0	PtrArray_Destroy	100.0	43
 matched/00492200_Obj_DestroyArraysAndString.cpp	ccd46acea294	00492200	Obj_DestroyArraysAndString	100.0	191
+matched/004924a0_Dir_EnumerateFiles.cpp	49000b04b966	004924a0	Dir_EnumerateFiles	99.8	1277
 matched/00492bb0_SegmentedBuffer_CopyRange.cpp	552c28185a37	00492bb0	SegmentedBuffer_CopyRange	100.0	124
 matched/00492c70_Deque_GetElementPtr.cpp	113961f6a70f	00492c70	Deque_GetElementPtr	100.0	32
 matched/00492cb0_Wrap_SegmentCopyRange.cpp	bda4b5031d32	00492cb0	Wrap_SegmentCopyRange	100.0	94
@@ -10053,6 +10054,7 @@ matched/0064a680_Netlib_DyconetConnection_vf15.cpp	b7f33321ef9d	0064a680	Netlib:
 matched/0064a940_Cmd_ForwardWhenState7.cpp	446650270c1a	0064a940	Cmd_ForwardWhenState7	100.0	80
 matched/0064a990_Obj_UpdateChildIfStateSeven.cpp	afa66919f3b2	0064a990	Obj_UpdateChildIfStateSeven	100.0	79
 matched/0064a9e0_Netlib_DyconetConnectionIndex_ctor_dtor.cpp	136e93c431ee	0064a9e0	Netlib::DyconetConnectionIndex::ctor_dtor	87.4	1077
+matched/0064ae20_Netlib_DyconetConnectionIdentifier_ctor_dtor.cpp	3f66ece17372	0064ae20	Netlib::DyconetConnectionIdentifier::ctor_dtor	100.0	1266
 matched/0064b320_Net_HandleMigrationRequest.cpp	15497b214ecc	0064b320	Net_HandleMigrationRequest	100.0	314
 matched/0064b460_Dyconet_AuthorizeTransaction.cpp	bdfcc8d466e2	0064b460	Dyconet_AuthorizeTransaction	100.0	273
 matched/0064b580_Count_ActiveSessionEntries.cpp	33c5709891b0	0064b580	Count_ActiveSessionEntries	100.0	114
@@ -11871,6 +11873,7 @@ matched/006bc4b0_std_bad_alloc_ctor_dtor.cpp	afe51f7cdec9	006bc4b0	std::bad_allo
 matched/006bc5b0_PixelStorm_Feedback_vf00.cpp	43ed2f29e2e2	006bc5b0	PixelStorm::Feedback::vf00	100.0	33
 matched/006bc5e0_PixelStorm_Feedback_vf01.cpp	bb3f84f38f8d	006bc5e0	PixelStorm::Feedback::vf01	100.0	764
 matched/006bc8e0_Pose_ComputeDeltaMatrix.cpp	143d405fb8b9	006bc8e0	Pose_ComputeDeltaMatrix	51.7	789
+matched/006bdcf0_Actor_UpdateMovementStep.cpp	0f7ea473d105	006bdcf0	Actor_UpdateMovementStep	100.0	1266
 matched/006be210_Global_ReleaseSingleton.cpp	ae8855d38166	006be210	Global_ReleaseSingleton	100.0	29
 matched/006be2a0_PixelStorm_RumbleTemplate_ctor_dtor.cpp	073b6506ed04	006be2a0	PixelStorm::RumbleTemplate::ctor_dtor	100.0	106
 matched/006be320_Singleton_Destroy5.cpp	cfccd511058f	006be320	?	0.0	0
