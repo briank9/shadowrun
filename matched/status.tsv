@@ -1518,6 +1518,7 @@ matched/0043e6a0_Wrap_ResetStoreKeyInvoke.cpp	dc1361bbb291	0043e6a0	Wrap_ResetSt
 matched/0043e6d0_Query_ReadMaskedUintViaHandleB.cpp	99f9c866bfe1	0043e6d0	Query_ReadMaskedUintViaHandleB	100.0	55
 matched/0043e760_Obj_HasPendingWork.cpp	f6bfeacae184	0043e760	Obj_HasPendingWork	70.3	37
 matched/0043e790_CBugReport_vf02.cpp	b945746a8e08	0043e790	CBugReport::vf02	100.0	307
+matched/0043e8d0_CBugReport_vf03.cpp	3945c36028b6	0043e8d0	CBugReport::vf03	31.8	1219
 matched/0043eda0_CBugReport_vf04.cpp	f679693d2a24	0043eda0	CBugReport::vf04	100.0	33
 matched/0043edd0_CBugReport_vf07.cpp	92641d24b372	0043edd0	CBugReport::vf07	100.0	72
 matched/0043ee30_Ctor_InitTag14.cpp	a0a0928cae43	0043ee30	Ctor_InitTag14	100.0	30
@@ -13351,6 +13352,7 @@ matched/0074d410_UserIdentifier_CreateAlt.cpp	863e8a1e464c	0074d410	UserIdentifi
 matched/0074d480_Net_CreateUserIdentifierB.cpp	9fac45411114	0074d480	Net_CreateUserIdentifierB	100.0	92
 matched/0074d4e0_Net_CreateUserIdentifierType9.cpp	88274e26ee5a	0074d4e0	Net_CreateUserIdentifierType9	100.0	131
 matched/0074d570_UserIdentifier_Create.cpp	efc7c537bb78	0074d570	UserIdentifier_Create	100.0	92
+matched/0074d5d0_Netlib_DyconetConnectionIdentifier_ctor_dtor.cpp	87e8bbec0e47	0074d5d0	Netlib::DyconetConnectionIdentifier::ctor_dtor	24.4	1219
 matched/0074db80_Sort_CompareSwapThree.cpp	8ca17c2ba4d6	0074db80	Sort_CompareSwapThree	100.0	262
 matched/0074dc90_Heap_SiftDownPairs.cpp	fd3acb5ac8b0	0074dc90	Heap_SiftDownPairs	100.0	234
 matched/0074de10_Worker_Loop.cpp	943e8cf6fc95	0074de10	Worker_Loop	52.6	1187
@@ -22613,6 +22615,7 @@ matched/00b4e6a0_hkResource_vf00.cpp	fb6d69063258	00b4e6a0	hkResource::vf00	100.
 matched/00b4ec50_hkPackfileData_vf00.cpp	188eedce4c92	00b4ec50	hkPackfileData::vf00	100.0	48
 matched/00b4ecc0_FUN_00b4ecc0.cpp	672d385ce6a5	00b4ecc0	FUN_00b4ecc0	100.0	71
 matched/00b4ed10_Havok_GetClassRegistry.cpp	dc8f088f6c22	00b4ed10	Havok_GetClassRegistry	100.0	233
+matched/00b4ef60_FUN_00b4ef60.cpp	956b80ce006e	00b4ef60	FUN_00b4ef60	12.0	1220
 matched/00b4f480_Thunk_CallBdb2f0_00b4f480.cpp	5a40ae4adea4	00b4f480	Thunk_CallBdb2f0_00b4f480	100.0	12
 matched/00b4f610_hkSingleton_hkVersionRegistry__vf00.cpp	4506c16316f9	00b4f610	hkSingleton<hkVersionRegistry>::vf00	100.0	49
 matched/00b4f650_Vec_PushBackDword.cpp	3a5887ce7b23	00b4f650	Vec_PushBackDword	100.0	49
