@@ -8457,6 +8457,7 @@ matched/005cb870_gaia_Encounter_vf6B.cpp	dbd89152764a	005cb870	gaia::Encounter::
 matched/005cb8f0_gaia_AI_ctor_dtor.cpp	54c03f301529	005cb8f0	gaia::AI::ctor_dtor	100.0	571
 matched/005cbb30_gaia_AI_ctor_dtor.cpp	d52fc2ff825b	005cbb30	gaia::AI::ctor_dtor	100.0	716
 matched/005cbe00_gaia_AI_vf00.cpp	635945a75222	005cbe00	gaia::AI::vf00	100.0	33
+matched/005cbe30_gaia_AI_vf01.cpp	e653e491eab7	005cbe30	gaia::AI::vf01	49.2	1340
 matched/005cc370_Global_ReleaseAndNullDB.cpp	79dbac163e6e	005cc370	Global_ReleaseAndNullDB	100.0	29
 matched/005cc390_gaia_Difficulty_ctor_dtor.cpp	bdfb8ec646f1	005cc390	gaia::Difficulty::ctor_dtor	100.0	25
 matched/005cc3b0_gaia_Difficulty_ctor_dtor.cpp	233204597fc1	005cc3b0	gaia::Difficulty::ctor_dtor	100.0	136
@@ -12979,6 +12980,7 @@ matched/00727a80_sr_srLightManager_vf33.cpp	00611954b83b	00727a80	sr::srLightMan
 matched/00728110_Obj_FindIdInSlotList.cpp	d65a793b92b6	00728110	Obj_FindIdInSlotList	100.0	174
 matched/00728280_std_bad_alloc_ctor_dtor.cpp	cd7c0236cc70	00728280	std::bad_alloc::ctor_dtor	97.4	777
 matched/00728590_std_bad_alloc_ctor_dtor.cpp	efd6113e95f4	00728590	std::bad_alloc::ctor_dtor	100.0	306
+matched/007286d0_std_bad_alloc_ctor_dtor.cpp	5713af07b853	007286d0	std::bad_alloc::ctor_dtor	37.6	1340
 matched/00729e50_Singleton_ReleaseD.cpp	c377166ce03b	00729e50	Singleton_ReleaseD	100.0	29
 matched/00729eb0_sr_HUDCamera_ctor_dtor.cpp	999bab692478	00729eb0	sr::HUDCamera::ctor_dtor	100.0	53
 matched/00729ef0_sr_HUDCamera_vf00.cpp	186616c7ed14	00729ef0	sr::HUDCamera::vf00	100.0	39
@@ -18348,6 +18350,7 @@ matched/008a14b0_Field_AssignUintRealloc.cpp	96bcfeadc8df	008a14b0	Field_AssignU
 matched/008a14f0_Algo_CopyPairsToEnd.cpp	f4a81da06ffb	008a14f0	Algo_CopyPairsToEnd	100.0	74
 matched/008a1540_Vec_IndexPointer32.cpp	79625177a56e	008a1540	Vec_IndexPointer32	100.0	55
 matched/008a1580_Wrap_ForwardThreeArgs.cpp	2f0fce3e58a0	008a1580	Wrap_ForwardThreeArgs	100.0	41
+matched/008a15e0_Sort_PartitionRecords.cpp	2d8dee566c11	008a15e0	Sort_PartitionRecords	100.0	1341
 matched/008a1b60_PQueue_MakeHeap.cpp	5cdbbc70a7c6	008a1b60	PQueue_MakeHeap	100.0	110
 matched/008a1bd0_Sort_HeapBuild.cpp	6433541f4744	008a1bd0	Sort_HeapBuild	100.0	87
 matched/008a1cd0_Class_ResetBufferB.cpp	c3191b6d57bd	008a1cd0	Class_ResetBufferB	100.0	46
