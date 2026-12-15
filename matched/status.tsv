@@ -1005,6 +1005,7 @@ matched/0042ae20_CSRBaseLobby_vf03.cpp	82234bde362d	0042ae20	CSRBaseLobby::vf03	
 matched/0042b1e0_CSRBaseLobby_vf02.cpp	cd0da42dfc75	0042b1e0	CSRBaseLobby::vf02	100.0	912
 matched/0042b570_State_TryAdvanceToLoading.cpp	a7f28bf7c2f3	0042b570	State_TryAdvanceToLoading	61.3	351
 matched/0042b6d0_GetActiveSlotFlag0x106.cpp	d091d4a0987d	0042b6d0	GetActiveSlotFlag0x106	100.0	59
+matched/0042b710_CSRBaseLobby_vf12.cpp	ade05fd33892	0042b710	CSRBaseLobby::vf12	40.7	1215
 matched/0042bbd0_FUN_0042bbd0.cpp	d633302fa13c	0042bbd0	FUN_0042bbd0	100.0	899
 matched/0042bf60_Menu_RefreshTransitionState.cpp	06835a685cce	0042bf60	Menu_RefreshTransitionState	97.1	209
 matched/0042c040_CPrivateLobby_vf07.cpp	8f2bbbc5508a	0042c040	CPrivateLobby::vf07	100.0	488
@@ -5304,6 +5305,7 @@ matched/00514f90_Mat4_TransformPoseQuat.cpp	d2512f950f73	00514f90	Mat4_Transform
 matched/00515230_Adept_RootJointElement_ctor_dtor.cpp	b73ad3a89c9d	00515230	Adept::RootJointElement::ctor_dtor	100.0	255
 matched/00515360_Adept_RootJointElement_vf13.cpp	064d61a82856	00515360	Adept::RootJointElement::vf13	51.7	602
 matched/005156a0_Xform_UpdateWorldMatrix.cpp	aa66735c02a3	005156a0	Xform_UpdateWorldMatrix	87.3	1148
+matched/00515b20_Obj_RecomputeWithParentMatrix.cpp	85b9fa7db19b	00515b20	Obj_RecomputeWithParentMatrix	98.3	1214
 matched/00515fe0_Obj_ResetThreeFieldsFlags.cpp	d146cf6d0538	00515fe0	Obj_ResetThreeFieldsFlags	100.0	56
 matched/005170e0_std_bad_alloc_ctor_dtor.cpp	ef67cbdfc587	005170e0	std::bad_alloc::ctor_dtor	100.0	253
 matched/005175e0_Adept_RootJointElement_ctor_dtor.cpp	a4bbc048c282	005175e0	Adept::RootJointElement::ctor_dtor	100.0	457
@@ -23784,6 +23786,7 @@ matched/00b8e3ef_Ui_ReapplyTabs.cpp	fc419d0f694c	00b8e3ef	Ui_ReapplyTabs	100.0	1
 matched/00b8e464_Label_FormatRangeOrDefault.cpp	8acd164fbd64	00b8e464	Label_FormatRangeOrDefault	100.0	77
 matched/00b8e4b1_Msg_HandleXuiEvent.cpp	0409020b0bb9	00b8e4b1	Msg_HandleXuiEvent	100.0	324
 matched/00b8e5f5_Layout_BuildUvMatrix.cpp	3928ff94467b	00b8e5f5	Layout_BuildUvMatrix	100.0	1174
+matched/00b8ea8b_Matrix_BuildFromBounds.cpp	6451a956582c	00b8ea8b	Matrix_BuildFromBounds	100.0	1214
 matched/00b8ef49_Obj_UpdateNameRef.cpp	228ccdc98ed5	00b8ef49	Obj_UpdateNameRef	100.0	77
 matched/00b8ef96_Obj_StateTransition.cpp	e02c483fb5c4	00b8ef96	Obj_StateTransition	100.0	277
 matched/00b8f0ab_Xui_HandleTypeEvent.cpp	821d95117e38	00b8f0ab	Xui_HandleTypeEvent	100.0	28
