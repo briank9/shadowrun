@@ -1,0 +1,3 @@
+00b0cca0	97.5	174	60	/O2 /Gy	Edge clipping, x87 operand order in four dot products
+00586700	56.9	198	60	default	ESI/EDI swap, string truncation not inlined and merged return blocks
+009238f0	100.0	48	3	default	HUD hotkeys, shared special assignment after invalid-slot early return
