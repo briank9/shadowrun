@@ -1,0 +1,3 @@
+0096e560	100.0	218	47	default	MATCH 1846 bytes, inline vector normalization in vf90 and reference to remaining angle
+00810fc0	51.0	325	59	default	1880 vs 1855 bytes, vector differences emit nine movss+cvtps2pd pairs in place of cvtss2sd, final capacity load reused
+00597870	100.0	103	20	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH 1858 bytes, scoped counts, index = cursor++, noinline IndexForType and const int& copy index
