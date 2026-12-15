@@ -1,12 +1,12 @@
 # Matching progress
 
-_Updated 2026-12-14 23:35 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-14 23:36 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
 | **Functions** | 22,186 | 25,918 | `█████████████████░░░` 85.60% |
 | **Code bytes** | 2,939,510 | 5,695,086 | `██████████░░░░░░░░░░` 51.61% |
-| Close (90-99.9%) | 651 | | |
+| Close (90-99.9%) | 653 | | |
 
 ## Over time
 
@@ -70,24 +70,24 @@ _As of 2026-12-15 04:36 UTC (updated with every claim, renew and batch commit; a
 |---|---|---:|
 | FiveDollarBagel | 15: big_2523, big_2524, big_2525, big_2526, big_2527, big_2533, big_2534, big_2535, big_2536, big_2537, big_2539, big_2540 ... | 541 |
 | Bryman360 | 12: big_2338, big_2340, big_2342, big_2343, big_2344, big_2345, big_2346, big_2347, big_2348, big_2349, big_2350, big_2351 | 169 |
-| briank9 | 9: big_2530, big_2531, big_2532, big_2544, big_2545, big_2546, big_2547, big_2548, big_2549 | 18 |
+| briank9 | 8: big_2530, big_2531, big_2544, big_2545, big_2546, big_2547, big_2548, big_2549 | 19 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
-| [005401a0](../matched/005401a0_Matrix_TransformPointHomogeneous.cpp) | `Matrix_TransformPointHomogeneous` | 1307 |
 | [008c4b10](../matched/008c4b10_Array_BuildSlotPointers27.cpp) | `Array_BuildSlotPointers27` | 1307 |
 | [009617a0](../matched/009617a0_Anim_UpdateFloatTimeline.cpp) | `Anim_UpdateFloatTimeline` | 1306 |
-| [0064ae20](../matched/0064ae20_Netlib_DyconetConnectionIdentifier_ctor_dtor.cpp) | `Netlib::DyconetConnectionIdentifier::ctor_dtor` | 1266 |
+| [005401a0](../matched/005401a0_Matrix_TransformPointHomogeneous.cpp) | `Matrix_TransformPointHomogeneous` | 1307 |
 | [006bdcf0](../matched/006bdcf0_Actor_UpdateMovementStep.cpp) | `Actor_UpdateMovementStep` | 1266 |
-| [006a9ed0](../matched/006a9ed0_Scene_BuildRegionList.cpp) | `Scene_BuildRegionList` | 1264 |
+| [0064ae20](../matched/0064ae20_Netlib_DyconetConnectionIdentifier_ctor_dtor.cpp) | `Netlib::DyconetConnectionIdentifier::ctor_dtor` | 1266 |
 | [0090c1a0](../matched/0090c1a0_sr_HUDReticle_vf01.cpp) | `sr::HUDReticle::vf01` | 1263 |
+| [006a9ed0](../matched/006a9ed0_Scene_BuildRegionList.cpp) | `Scene_BuildRegionList` | 1264 |
 | [00b8ea8b](../matched/00b8ea8b_Matrix_BuildFromBounds.cpp) | `Matrix_BuildFromBounds` | 1214 |
 | [004f9ff0](../matched/004f9ff0_Geom_TraverseSweepHulls.cpp) | `Geom_TraverseSweepHulls` | 1224 |
-| [005ceb00](../matched/005ceb00_Voice_InitWithDefaults.cpp) | `Voice_InitWithDefaults` | 1226 |
-| [005963c0](../matched/005963c0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 1226 |
 | [0080d8a0](../matched/0080d8a0_gaia_AIMap_PositionInfo_ctor_dtor.cpp) | `gaia::AIMap_PositionInfo::ctor_dtor` | 1239 |
-| [00b4da10](../matched/00b4da10_ClassRegistry_BuildTable.cpp) | `ClassRegistry_BuildTable` | 1230 |
+| [005963c0](../matched/005963c0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 1226 |
 | [0080caa0](../matched/0080caa0_Actor_UpdateBoundsAndSpeed.cpp) | `Actor_UpdateBoundsAndSpeed` | 1229 |
 | [008089b0](../matched/008089b0_sr_Bot_Tree_vf32.cpp) | `sr::Bot_Tree::vf32` | 1232 |
+| [005ceb00](../matched/005ceb00_Voice_InitWithDefaults.cpp) | `Voice_InitWithDefaults` | 1226 |
+| [00b4da10](../matched/00b4da10_ClassRegistry_BuildTable.cpp) | `ClassRegistry_BuildTable` | 1230 |

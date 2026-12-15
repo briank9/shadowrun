@@ -15074,6 +15074,7 @@ matched/007d9550_Container_ValidateKeyOrThrow.cpp	7eb5fa546603	007d9550	Containe
 matched/007d95e0_Map_FindOrInsertInt.cpp	8ab7ab7db984	007d95e0	Map_FindOrInsertInt	100.0	108
 matched/007d9650_Map_FindOrInsertIntKey.cpp	9d7f98b54e7a	007d9650	Map_FindOrInsertIntKey	100.0	108
 matched/007d96c0_Ai_ResetState.cpp	0dd9e777ca02	007d96c0	Ai_ResetState	100.0	361
+matched/007d9830_Scene_UpdateFrame.cpp	3d9023ff9805	007d9830	Scene_UpdateFrame	98.6	1284
 matched/007d9d40_Class_HandleEventId.cpp	cfe90951ca8a	007d9d40	Class_HandleEventId	97.6	249
 matched/007d9e80_Param_UpdateByKey.cpp	49217450a40f	007d9e80	Param_UpdateByKey	100.0	334
 matched/007d9fd0_Class_ReadBufferedRecord.cpp	b1d2d4cbbf2c	007d9fd0	Class_ReadBufferedRecord	100.0	328
@@ -15975,6 +15976,7 @@ matched/008166e0_sr_Bot_Resurrection_vf00.cpp	2deda6c52e28	008166e0	sr::Bot_Resu
 matched/00816710_sr_Bot_Resurrection_vf01.cpp	2d9c52351091	00816710	sr::Bot_Resurrection::vf01	100.0	46
 matched/00816750_sr__Bot_Resurrection__vf39.cpp	e32cb023c7a6	00816750	sr::Bot_Resurrection::vf39	100.0	99
 matched/008167c0_sr_Bot_Resurrection_vf18.cpp	8eac07aacf48	008167c0	sr::Bot_Resurrection::vf18	100.0	112
+matched/00816c00_sr_Bot_Resurrection_vf3B.cpp	01c6103fb30c	00816c00	sr::Bot_Resurrection::vf3B	65.1	1282
 matched/00817110_Actor_ComputeAimPoint.cpp	62bb553a74ab	00817110	Actor_ComputeAimPoint	100.0	743
 matched/00817400_Ctor_InitHandleMinusOneB.cpp	5d26d10bd818	00817400	Ctor_InitHandleMinusOneB	100.0	29
 matched/00817420_List_InsertAfter.cpp	3d32aa2ae8e8	00817420	List_InsertAfter	100.0	77
@@ -25512,6 +25514,7 @@ matched/00c0a880_Table_LookupByteFlag.cpp	6d656a468b5a	00c0a880	Table_LookupByte
 matched/00c0a890_Mat3x4_Multiply.cpp	1fd83e59a448	00c0a890	Mat3x4_Multiply	100.0	575
 matched/00c0aae0_Math_ComputeAabbExtents.cpp	c57aca209066	00c0aae0	Math_ComputeAabbExtents	96.9	1179
 matched/00c0b9e0_Math_TransformPoint.cpp	b258f6248cfb	00c0b9e0	Math_TransformPoint	94.8	812
+matched/00c0bd10_Physics_SolveContactPair.cpp	f3ba8a7c9008	00c0bd10	Physics_SolveContactPair	94.5	1281
 matched/00c0c220_Anim_EvaluateChannelSet.cpp	7a52fd117be7	00c0c220	Anim_EvaluateChannelSet	8.9	631
 matched/00c17b40_Constraint_ComputeErrorScaled.cpp	511c99f398f9	00c17b40	Constraint_ComputeErrorScaled	100.0	269
 matched/00c17c50_Physics_ComputeConstraintRow.cpp	2432d6d50f35	00c17c50	Physics_ComputeConstraintRow	99.6	531
