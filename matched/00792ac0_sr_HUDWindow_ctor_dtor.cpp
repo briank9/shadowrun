@@ -8,13 +8,18 @@ struct Base {
     Base(int);                                             // 0x46e410
     virtual ~Base();
 };
-struct Buffer {
+template<int Kind> struct Buffer {
     void* data;
     int capacity;
     Buffer() : data(0), capacity(0) {}
     ~Buffer();
-    void Clear() {
-        if (capacity) {
+    void ResizeStorage(int count);
+    void Resize(int count) {
+        if (capacity != count) {
+            if (count) {
+                ResizeStorage(count);
+                return;
+            }
             Mem_FreeOrRelease(data, g_heap);
             data = 0;
             capacity = 0;
@@ -36,7 +41,7 @@ struct List {
     List() : head(BuyNode()), count(0), index(-1) {}
     ~List();
 };
-struct Vector {
+template<int Kind> struct Vector {
     int allocator;
     void** first;
     void** last;
@@ -103,13 +108,14 @@ struct Vec2 {
 
 namespace sr {
 struct HUDWindow : Base {
-    Buffer buffer;
+    Buffer<0> buffer;
     bool flag14;
     char pad15[0x20 - 0x15];
     Layout layout;
     List list;
     int field6c, field70, field74, field78, field7c, field80;
-    Vector vec84, vec94;
+    Vector<0> vec84;
+    Vector<1> vec94;
     // Each handle has its own constructor unwind state in the original.
     Handle h0a4, h0a8, h0ac, h0b0, h0b4, h0b8, h0bc, h0c0;
     Handle h0c4, h0c8, h0cc, h0d0, h0d4, h0d8, h0dc, h0e0;
@@ -138,7 +144,7 @@ struct HUDWindow : Base {
     Tree<int> tree380, tree394, tree3a8, tree3bc, tree3d0, tree3e4; // 0x78dba0
     Tree<float> tree3f8, tree40c, tree420;                       // 0x78df30
     Vec2 position, size;
-    Buffer data;
+    Buffer<1> data;
     int field44c;
     Color color;
     unsigned reference;
@@ -153,7 +159,7 @@ HUDWindow::HUDWindow(int arg)
 {
     flag14 = false;
     color = Color::White();
-    data.Clear();
+    data.Resize(0);
     position = Vec2::Zero();
     size = Vec2::Zero();
     layout.dirty = false;
