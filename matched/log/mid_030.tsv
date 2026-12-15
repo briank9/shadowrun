@@ -1,0 +1,15 @@
+005863a0	100.0	9	1	/O2 /Gy /EHsc /arch:SSE2	wcsnlen import and reverse index loop testing i != -1
+005a46c0	100.0	13	1	/O2 /Gy /EHsc /arch:SSE2	Cached member count and virtual slot 0x69
+005c86b0	100.0	12	1	/O2 /Gy /EHsc /arch:SSE2	Pointer iteration followed by double timestamp
+005d24b0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	existing MATCH
+005d7530	100.0	9	1	/O2 /Gy /EHsc /arch:SSE2	Tree node initialization with three scalar key copies
+005e8c50	100.0	24	4	/O2 /Gy /EHsc /arch:SSE2	Volatile initial flags read preserves first xor directly into memory
+005f9820	100.0	10	1	/O2 /Gy /EHsc /arch:SSE2	Scalar Vec3 field copies generate fld and fstp
+006047b0	100.0	15	3	/O2 /Gy /EHsc /arch:SSE2	Return this, volatile store to value and first flags read preserve order
+006099b0	100.0	8	1	/O2 /Gy /EHsc /arch:SSE2	Node constructor links at head under global semaphore
+006334e0	100.0	16	3	/O2 /Gy /EHsc /arch:SSE2	Prior 81.7%, removed redundant null guard around delete
+00635af0	100.0	22	3	/O2 /Gy /EHsc /arch:SSE2	Base cast on source only, with inline Id constructor and parent flag
+0063a050	100.0	8	1	/O2 /Gy /EHsc /arch:SSE2	Assignment returning this, short array structs of size 10 and 18
+0065d610	100.0	13	1	/O2 /Gy /EHsc /arch:SSE2	Cached bit position, unsigned mask and short output
+0065fee0	100.0	16	3	/O2 /Gy /EHsc /arch:SSE2	Inline kind constructor restores array pointer push after vtable store
+0066bf70	100.0	21	1	/O2 /Gy /EHsc /arch:SSE2	Conduit member layout, multiply buffer byte count by eight

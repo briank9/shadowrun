@@ -1,0 +1,15 @@
+008b28b0	100.0	14	1	default	Two memberwise Vec3 assignments and active flag
+008c5a10	100.0	0	0	default	Already matched
+00914b80	100.0	0	0	default	Already matched
+009196a0	100.0	0	0	default	Already matched
+009196f0	100.0	0	0	default	Already matched
+00959130	100.0	18	1	default	Single-case switch before base call
+00a4a3f0	100.0	13	1	default	Cache writer and return log by reference
+00acc330	100.0	13	1	default	Store owner then notify short-count list and compact
+00acc500	100.0	10	1	default	Notify listeners at 0xf4 via slot 0x4 then compact
+00acc550	100.0	6	1	default	Notify listeners at 0xf4 via slot 0x8 then compact
+00acc5a0	100.0	3	1	default	Notify listeners at 0x100 via slot 0x4 then compact
+00acc5f0	100.0	4	1	default	Notify listeners at 0x100 via slot 0x8 then compact
+00acc690	100.0	3	1	default	Notify listeners at 0x10c via slot 0x4 then compact
+00acc6e0	100.0	2	1	default	Notify listeners at 0x10c via slot 0x8 then compact
+00acc730	100.0	3	1	default	Notify listeners at 0x10c via slot 0xc then compact
