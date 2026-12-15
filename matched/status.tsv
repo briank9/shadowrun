@@ -11104,6 +11104,7 @@ matched/00686d70_Group_ShuffleMembers.cpp	f9ee2a6006f9	00686d70	Group_ShuffleMem
 matched/00686de0_Netlib_UserIdentifier_ctor_dtor.cpp	d161b5d50ebe	00686de0	Netlib::UserIdentifier::ctor_dtor	0.0	727
 matched/006870c0_PCNetwork_TeamIdentifier_ctor_dtor.cpp	2a078e9e8481	006870c0	PCNetwork::TeamIdentifier::ctor_dtor	100.0	180
 matched/00687180_Balance_CheckTeamRebalance.cpp	6acdca4ed7b7	00687180	Balance_CheckTeamRebalance	100.0	1193
+matched/00687630_PCNetwork_TeamIdentifier_ctor_dtor.cpp	f31dcee2bc82	00687630	PCNetwork::TeamIdentifier::ctor_dtor	34.6	1225
 matched/00687b00_PCNetwork_TeamIdentifier_ctor_dtor.cpp	7ff79c51a1ca	00687b00	PCNetwork::TeamIdentifier::ctor_dtor	100.0	792
 matched/00688930_PCNetwork_GameConnection_vf0C.cpp	b869a1286abd	00688930	PCNetwork::GameConnection::vf0C	55.6	45
 matched/00688960_PCNetwork_GameConnection_vf12.cpp	68d51ff0d2b2	00688960	PCNetwork::GameConnection::vf12	100.0	70
@@ -13906,6 +13907,7 @@ matched/007793d0_Global_DestroyLockedInstance.cpp	a226ba462c2f	007793d0	Global_D
 matched/00779470_sr_srAI_vf00.cpp	f3cd3bd19741	00779470	sr::srAI::vf00	100.0	33
 matched/007794a0_Scene_SetActiveNodeList.cpp	1dcbf29f4cde	007794a0	Scene_SetActiveNodeList	99.5	377
 matched/00779620_std_bad_alloc_ctor_dtor.cpp	0770d2057dcb	00779620	std::bad_alloc::ctor_dtor	100.0	334
+matched/0077a8e0_sr_srAI_vf9C.cpp	37a612a4a05e	0077a8e0	sr::srAI::vf9C	57.1	1230
 matched/0077adb0_Class_CollectMatchingLinks.cpp	6fc20f0577fe	0077adb0	Class_CollectMatchingLinks	100.0	702
 matched/0077b6e0_FUN_0077b6e0.cpp	0ba741471633	0077b6e0	FUN_0077b6e0	0.0	27
 matched/0077b7d0_Map_EnumToStringId.cpp	58ae63b4bffd	0077b7d0	Map_EnumToStringId	100.0	532
@@ -19335,6 +19337,7 @@ matched/008f94e0_CollisionFilter_ctor_dtor.cpp	266ebb6f2e29	008f94e0	CollisionFi
 matched/008f9520_Singleton_ReleaseObjVtbl0.cpp	5352d2beeec9	008f9520	Singleton_ReleaseObjVtbl0	100.0	29
 matched/008f9560_Thunk_ReleasePoolNodes.cpp	c7f34ce7ec3b	008f9560	Thunk_ReleasePoolNodes	100.0	12
 matched/008f95b0_Class_DestroyCriticalSection.cpp	764521b1c332	008f95b0	Class_DestroyCriticalSection	100.0	21
+matched/008f9630_sr_srWorld_vf01.cpp	f71152692800	008f9630	sr::srWorld::vf01	99.5	1224
 matched/008f9b00_sr__srWorld__vf4D.cpp	8a68a9633ffc	008f9b00	sr::srWorld::vf4D	100.0	105
 matched/008f9b70_Connect_ForwardIfValidObj.cpp	59d0e335694e	008f9b70	Connect_ForwardIfValidObj	100.0	124
 matched/008f9bf0_sr_srWorld_vf54.cpp	96ff16b069cf	008f9bf0	sr::srWorld::vf54	100.0	252
