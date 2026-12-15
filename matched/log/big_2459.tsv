@@ -1,0 +1,3 @@
+00522310	100.0	140	59	default	Full 1059 bytes (TSV 1056). Same oriented-box test as 00521ab0 at a different member offset. Bind point y, x, z and keep the initial product in double.
+006a87c0	100.0	18	1	default	16-byte aligned matrix product, left accessor, column-major evaluation and componentwise volatile copy back
+006ff1f0	100.0	54	3	default	Full 1063 bytes through ret 4. Scalar XYZ differences reproduce automatic four-way unrolling and SSE2 rounding
