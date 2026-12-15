@@ -1,0 +1,3 @@
+00815ad0	15.3	304	31	default	structure complete; reg alloc esi/edi swap, 0 cached in edx, double time loaded to xmm before compare, slot array overlaps spill
+006fc4b0	95.5	213	36	default	Quat::FromUnitVectors(a,b) returns *this; extern const zero/half/one/eps, int-and Abs for Equal, fabs for axis pick; in-place Normalize; rest is SSE2 commutative/scheduling
+004edca0	98.4	217	16	/O2 /Gy /EHsc /arch:SSE2 /MD	Mgr ctor (dtor 004eccc0): CS/Lock members, std::list<GameAlloc> NodeLists, Vec<E20>.SetCount(0x400/0), new Vec<E12>; only mov eax,0x400 / global-store scheduling in the new GBuf init differs (ltcg.py timed out)
