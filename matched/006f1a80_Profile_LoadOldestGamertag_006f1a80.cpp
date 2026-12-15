@@ -110,9 +110,9 @@ void Profiles::Load(const wchar_t* filename) {
     do {
         if (done) break;
         FormatIndex(key, L"%d", i);
-        n = GetPrivateProfileStringW(L"GAMERTAGS", key, L"", name, 64, file);
+        n = GetPrivateProfileStringW(L"GAMERTAGS", key, L" ", name, 64, file);
         if (n == 0) { done = true; continue; }
-        n = GetPrivateProfileStringW(L"USERDATA", key, L"", data, 64, file);
+        n = GetPrivateProfileStringW(L"USERDATA", key, L" ", data, 64, file);
         if (n == 0) { done = true; continue; }
         {
             Gamertag tag;
