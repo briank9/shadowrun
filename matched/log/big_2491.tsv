@@ -1,0 +1,3 @@
+0075a5b0	95.1	256	60	default	Real size 1147 (TSV 1143). Inline player and team getters fix register allocation, stack slots differ
+007e7190	100.0	50	3	default	Real size 1152 (TSV 1144). Initialize default factor via local before storing pointer to merge branches
+0070e650	100.0	58	5	/O2 /Gy /EHsc /arch:SSE2 /MD	srApplication class and locale init. Save Rc() in a local before free to load string ahead of heap
