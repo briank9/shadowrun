@@ -9148,6 +9148,7 @@ matched/00608470_Cmp_EqualTriplet.cpp	1916b3b051bd	00608470	Cmp_EqualTriplet	37.
 matched/006084b0_Render_DrawTileGlyph.cpp	4b784ba1cc06	006084b0	Render_DrawTileGlyph	67.0	424
 matched/00608660_Parse_ReadIntTriple.cpp	f8afa328ab9d	00608660	Parse_ReadIntTriple	100.0	51
 matched/006086a0_Parse_ThreeIntsFromString.cpp	456ba468f1a2	006086a0	Parse_ThreeIntsFromString	100.0	90
+matched/00608700_Draw_HighlightQuad.cpp	e3f48bf9cf48	00608700	Draw_HighlightQuad	85.1	1341
 matched/00608c40_Angle_QuantizeDirection.cpp	5eb73bf624cc	00608c40	Angle_QuantizeDirection	100.0	134
 matched/00608cd0_Angle_GetPhaseConstant.cpp	cabb88fcfc9c	00608cd0	Angle_GetPhaseConstant	100.0	79
 matched/00608d20_Wrap_AngleQuantizeDirection.cpp	ad3123182738	00608d20	Wrap_AngleQuantizeDirection	100.0	27
@@ -15561,6 +15562,7 @@ matched/007f73d0_sr_srEmitter_ctor_dtor.cpp	c3806468ba39	007f73d0	sr::srEmitter:
 matched/007f7440_std_bad_alloc_ctor_dtor.cpp	c90641467295	007f7440	std::bad_alloc::ctor_dtor	100.0	253
 matched/007f7540_Shutdown_ReleaseGlobal959538.cpp	180b9e0e3fa9	007f7540	Shutdown_ReleaseGlobal959538	100.0	29
 matched/007f7570_sr_SegmentEvent_vf02.cpp	24cbb0226cd1	007f7570	sr::SegmentEvent::vf02	100.0	306
+matched/007f8020_sr_SegmentEvent_vf01.cpp	0aa1f9cb11d1	007f8020	sr::SegmentEvent::vf01	100.0	1346
 matched/007f8570_sr_SegmentEvent_ctor_dtor.cpp	f25fad508508	007f8570	sr::SegmentEvent::ctor_dtor	100.0	138
 matched/007f8600_sr_SegmentEvent_ctor_dtor.cpp	ca3b60aaa922	007f8600	sr::SegmentEvent::ctor_dtor	100.0	179
 matched/007f86f0_std_bad_alloc_ctor_dtor.cpp	e1c2541319d6	007f86f0	std::bad_alloc::ctor_dtor	100.0	253
