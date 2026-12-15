@@ -1,0 +1,3 @@
+005e36f0	96.2	158	60	default	Movement path sampling. SSE2 scheduling and temporary registers differ in the timed position calculation.
+00860050	72.6	255	60	default	World update encoder. Registers and stack slots differ. Checker includes jump table (2092 bytes, body 2075).
+007737f0	33.4	282	60	default	Range scoring. Persistent zero register and different loop addressing shift the comparison code (2085 vs 2076 bytes).
