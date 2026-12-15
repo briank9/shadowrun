@@ -1,0 +1,3 @@
+007c8b30	100.0	66	7	default	humanPlayer LoadGame. Named log threshold, typed state changes and ErrorLog reproduce the EH frame.
+00bea300	93.9	208	60	/O2 /Gy	Pulley Jacobian. Size exact, x87 operand order differs in rotations and diagonal.
+00b3dfe0	25.5	175	60	/O2 /Gy	Havok weighted transform batch. Recovered both loops and quaternion cleanup. x87 ordering and spills shift later code.

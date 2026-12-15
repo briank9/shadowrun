@@ -1,0 +1,3 @@
+00911680	72.0	185	60	default	real size 1003 (TSV 994). Second HUD loop reloads handle after InterlockedIncrement instead of retaining it in esi.
+00af9b00	100.0	41	14	/O2 /Gy	Separate float products in determinant, reversed comparisons on longest sides, distinct zero stores.
+0053eeb0	100.0	50	5	default	Taking references to plane normals before querying defaults preserves ebx across both calls.
