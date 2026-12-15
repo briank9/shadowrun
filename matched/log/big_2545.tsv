@@ -1,0 +1,3 @@
+00b8d332	99.8	228	11	/O1 /Gy	XUI image fit-rect x87; goto to shared tail fixed cross-jump; only dead x87 pop order in flags&1 branch differs
+00735870	100.0	123	4	/O2 /Gy /EHsc /arch:SSE2 /MD	Vec<WS>::PushBack + Array<__int64-rec>/Array<H> resize; 8-byte zero-ctor fill = rep movsd needs __int64 member
+00980ca0	60.6	307	17	default	encoder twin of vf09/BipedCombatUpdate vf03; only an extra xor esi,esi zero reg (2-byte shift) remains
