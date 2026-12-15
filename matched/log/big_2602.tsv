@@ -1,0 +1,2 @@
+004d21c0	99.9	265	60	/O2 /Gy /EHsc /arch:SSE2 /MD	real size 1681 (TSV 1669), two SIB bytes reversed in PortalInfo copy
+006f92e0	97.2	199	60	default	x87 red multiply for vertex 1 uses fld then fmul st instead of fld st then fmul memory, nearby scheduling differs
