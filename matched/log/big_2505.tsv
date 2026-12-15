@@ -1,0 +1,3 @@
+008c3a10	100.0	307	24	default	MATCH; Clamp(float&, const float& lo, const float& hi) keeps the redundant <0 test; (flags&1) written twice for edx
+00b517a0	99.8	572	50	/O2 /Gy /GS-	hkObjectCopier::saveBody; only ecx/edx reg-arg move order differs; static reg-ABI writePodArray/writePointers/getArraySize in file give original conventions; _ReadWriteBarrier pins early type load
+00670e00	29.7	381	40	default	zero-reg dead end: 0 CSE'd into ebx (two zero stores in copy loop push it over the threshold; removing either one drops it), total spilled; layout/calls/EH/static-guard states otherwise right
