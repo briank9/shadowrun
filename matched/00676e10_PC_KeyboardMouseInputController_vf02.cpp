@@ -115,7 +115,7 @@ bool KeyboardMouseInputController::vf02()
     for (int i = 0; i < 8; ++i)
         axes[176 + i] = (state.buttons[i] & 0x80) ? 1.0f : 0.0f;
     for (int i = 176; i < 184; ++i)
-        if (axes[i] > 0.1)
+        if (axes[i] > double(0.1f))
             active = true;
 
     if ((capture && GetFocus() == sys->hwnd) || g_center) {
