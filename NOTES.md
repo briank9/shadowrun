@@ -60,8 +60,13 @@ Parked ideas (for later, when playing it matters):
   GitHub repo; also wrong version).
 - END OF DECOMP: extract Havok's built-in hkClass/hkClassMember reflection tables (member names, offsets, types) from our
   own Shadowrun.exe into 4.5 struct headers -> needed for .hkx loading in a replacement physics layer.
-- Scope leak: some Havok functions sit unnamed in the game queue (e.g. 00b4ef60 = hkVersionRegistry::getVersionPath),
-  so they count as game code. Could tag them by Havok call graph / address range like MarkWwise.java.
+- Scope leak FIXED 2026-12-14: Havok was linked as two blocks, 0x00a3c110-0x00b70990 and 0x00bd82a0-0x00c22cbb;
+  1,675 functions in them had game-style names and counted as game code. tools/match/mark_havok.py (rerun it after
+  any Ghidra re-export) prefixes them Havok:: in src/Shadowrun_exe_functions.tsv and moves their unclaimed queue rows
+  to matched/batches/havok.tsv (187 unmatched left). ~1,900 Havok functions (16.5% of Havok bytes, mostly small) were
+  already matched in matched/; they stay but no longer count. User (2026-12-14): keep the physics as is; thinks Havok
+  needs decompiling to fix the game - the havok queue is kept for that. Public-release caveat: Havok source is
+  third-party code.
 
 ## Layout
 | Path | What | In git? |
