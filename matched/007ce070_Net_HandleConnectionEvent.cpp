@@ -161,13 +161,15 @@ struct Game {
 };
 extern Game* g_game;
 namespace Netlib {
-struct DyconetClient {
+class DyconetClient {
+public:
     virtual void v0(); virtual void v1();
     virtual bool Active();
 };
 }
 namespace PCNetwork {
-struct GameClient : Netlib::DyconetClient {
+class GameClient : public Netlib::DyconetClient {
+public:
     char pad4[0x1b0 - 4];
     bool local, host;
     char pad1b2[0xb28 - 0x1b2];
