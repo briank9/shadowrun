@@ -120,19 +120,19 @@ void Conduit::HandlePacketLoss(const TimeStamp& now, const PacketId& id, const L
     // The rate and its lower bound occupy adjacent stack slots for Max.
     struct Rates { unsigned next; unsigned floor; } rates;
     if (state == 3) {
-        if (!maximum) (volatile unsigned&)rates.next = unsigned(float(bandwidth) * 0.8);
-        else (volatile unsigned&)rates.next = unsigned(float(maximum) * 0.8);
+        if (!maximum) (volatile unsigned&)rates.next = unsigned(float(bandwidth) * double(0.8f));
+        else (volatile unsigned&)rates.next = unsigned(float(maximum) * double(0.8f));
         UpdateLatencyBackoff(1, 5);
     } else if (state == 2) {
-        if (!maximum) (volatile unsigned&)rates.next = unsigned(float(bandwidth) * 0.6);
-        else (volatile unsigned&)rates.next = unsigned(float(maximum) * 0.6);
+        if (!maximum) (volatile unsigned&)rates.next = unsigned(float(bandwidth) * double(0.6f));
+        else (volatile unsigned&)rates.next = unsigned(float(maximum) * double(0.6f));
         UpdateLatencyBackoff(1, 5);
     } else {
         GET_LOG(p, g_reduceLog, 1, "conduit:bandwidth")
         int level = p->cfg->level;
         if (p->level >= level)
             Log_FormatMessage(p, "%s: reducing bandwidth further (congestion)", GetName());
-        rates.next = unsigned(float(bandwidth) * 0.8);
+        rates.next = unsigned(float(bandwidth) * double(0.8f));
         maximum = throughput;
         GET_LOG(q, g_resetLog, 0, "conduit:bandwidth")
         if (q->level >= q->cfg->level)
