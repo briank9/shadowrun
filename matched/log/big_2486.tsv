@@ -1,0 +1,3 @@
+007a7750	27.3	263	58	default	Bounds update, position and lock scoped. Key indexing, SSE registers and cleanup paths differ.
+00513690	100.0	81	25	default	Flat prefetch cursors, ascending index loop and forceinline 4x3 multiply by reference.
+006e6450	29.7	190	60	default	Vec3 copy and in-place scaling. Two missing movaps shift distance tests and later SSE.

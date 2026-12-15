@@ -1,0 +1,3 @@
+00698980	100.0	122	26	default	Explicit user return slots and moniker base, threshold getter orders compare, named current flag
+00adc150	97.9	230	60	/O2 /Gy /EHsc	Havok island integration, only stack slots differ for profiler samples, entity list and temporary pointers
+00ae4580	78.4	261	60	/O2 /Gy /EHsc	x87 first projection and final center and extent scheduling differ, three unrolled vertices match in layout
