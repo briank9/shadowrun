@@ -1,0 +1,3 @@
+00521270	91.2	165	30	default	sister of 00521ab0 (two inline OBB-list tests); remaining: xmm load scheduling at row ends + loop2 product operand order; real size 2110
+006ad0f0	75.4	189	24	default	built from 006c38b0 sister; align(8) HandleEntry fixed frame (24->74%); in-place SetCross/Normalize; remaining SSE2 scheduling/xmm choice
+0072d680	20.4	615	12	default	stdcall Net_JoinPlayer(User*): lock guards, CacheIter walk, 4 class-new Changes, lazy log; layouts from EH map; frame 0x40 short (separate bad_alloc temp slots in orig), offsets/regs differ

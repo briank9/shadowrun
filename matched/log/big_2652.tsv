@@ -1,0 +1,3 @@
+009047e0	84.9	540	36	/O2 /Gy /EHsc /arch:SSE2	sr::HUDGameType::vf0F; Vec4 lerp via inline helper returning local r; timer tests need now-stamp local; remaining: commutative start/dur load order, b924 cmp hoist, tail stack slots
+0045a2e0	26.5	300	13	/O2 /Gy /EHsc /MD	PeerList::Rebuild (Vec<Peer 0x148> + Vec<Peer*>); structure right, min needs no /arch:SSE2 (cmov); ResizeKeep delete[] tails cross-jump in ours (sister 00459c90/004bab60 dead end) so rows shift; const 1 in edx at end
+005e4600	35.8	900	11	/O2 /Gy /EHsc /arch:SSE2	path LOS check (Hits vec + 4 PositionInfo spheres, EH states 0-4); structure/loop/cell math right; prologue float temp order + frame size 0x118 vs 0x120 differ

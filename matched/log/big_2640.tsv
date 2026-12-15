@@ -1,0 +1,3 @@
+004d5f90	100.0	244	32	default	VoiceMgr::ReceiveVoice; 9 lazy log statics, OOL Enabled at 5 sites; in-file noinline IsStateNine keeps edx (g_pool) across call
+007d6dd0	50.0	484	45	default	Obj::ComputeUp (SSE2 float); structure/statics/frame ok, stack-slot sharing and one xmm choice differ
+007d75c0	29.5	473	26	default	Tracer::Sweep; noalias on BuildFrame gives cvtss2sd-mem matrix reads, volatile out param reproduces per-use [ebp+0x10] reloads; frame 0x20 short
