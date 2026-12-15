@@ -1,0 +1,3 @@
+0055ab00	100.0	34	1	default	Last two buffers grouped in one holder as indicated by unwind metadata. Fifteen destructors.
+0072d130	100.0	98	25	default	real size 1012 (TSV 1003). Snapshot reference per loop, named group flag and explicit Add branches.
+008aaff0	100.0	188	29	/O2 /Gy /EHsc /arch:SSE2 /MD	real size 1015 (TSV 1004). Shared handle snapshots, named timestamp, volatile state and vector clear.

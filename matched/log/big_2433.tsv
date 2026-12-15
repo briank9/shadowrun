@@ -1,0 +1,3 @@
+004f89b0	86.3	216	60	default	Same size, register choices and ordering differ around node lookups and leaf calls
+006c1570	51.9	228	60	/O2 /Gy /EHsc	Extra stack slot and different register allocation around cache guards and release
+006e3150	99.9	214	60	default	One-byte difference in Finder stack slot, 0x28 vs 0x24
