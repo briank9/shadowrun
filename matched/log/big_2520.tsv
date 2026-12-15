@@ -1,0 +1,3 @@
+00b4da10	100.0	161	32	/O2 /Gy /arch:SSE2	Havok version update, local copier for EAX argument, capture addFinish slot before resolving name
+008089b0	100.0	109	23	default	Tree destination fallback, cache extension before finder and construct named direction offset
+00964f70	78.5	254	60	default	Biped motion update, SSE scheduling of dt and zero changes timer and smoothing register allocation
