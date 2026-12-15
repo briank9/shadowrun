@@ -1,0 +1,2 @@
+0055f3c0	33.7	480	46	/O2 /Gy /EHsc /arch:SSE2 /MD	byte-near: Array<Elem18>::Resize copy-loop addr form (2B short) + ebx/ebp IV swap in read loop; rest identical
+0091af00	98.0	425	32	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL vector<Obj*>/map<int,T> (_SECURE_SCL 0); only stack-slot order of locals (o/k/m/this-spill) differs; decl order/scopes/inline helpers no help (ltcg.py timed out)
