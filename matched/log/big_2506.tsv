@@ -1,0 +1,3 @@
+007270f0	100.0	900	8	default	BuyAbility net handler: goto-shaped Has() tests, union{bool,int} flag pushed as dword, log field locals order
+0074de10	52.6	2400	30	default (tried /EHa 51.6, ltcg)	Worker shutdown loop; real size 1190; stuck on stack-slot sharing (guards/iters distinct in original), dead int[4] stores, 0 kept in edi
+009138b0	100.0	300	2	default	serializer from HUDPause template; inner count reuses outer n (dead arg slot)
