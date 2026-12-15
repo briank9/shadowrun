@@ -1,0 +1,3 @@
+007bd890	97.7	303	56	default	XMM allocation and scheduling for normalization, rotation and threshold compare. Both 3432 bytes with switch table (3401 through ret, Ghidra 3353).
+0097b520	52.9	238	60	default	Matching frame size, vector offsets and XMM scheduling in transforms and clamps differ. 3369 vs 3354 bytes.
+004a4e00	100.0	185	12	/Od /arch:SSE2	Name-ordered stack slots, scoped clamp arguments and a 30.0f frame rate in the final blend calculation.
