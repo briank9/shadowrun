@@ -1,0 +1,3 @@
+00bef750	53.7	330	33	/O2 /Gy	Havok x87 6x6 effective mass; same length/frame/loops (inner-loop invariant offsets + __restrict out + const ref invMasses); x87 operand order of mass broadcast/inertia mul4 differs
+007134c0	91.2	268	41	default	lobby struct-of-arrays via Lobby* L=&g_lobby gives base+imm addressing; Iter struct for list loop; volatile locked=0; frame one slot too big (profile idx temp not sharing iterator slot); real size 1279 (TSV 1276)
+00a97c00	93.2	237	28	/O2 /Gy	Havok versioning DeltaCompressed (copy of wavelet 00a98100); buffer.data must be read into a named local before the bitWidthIdx call; only diff is preserved-byte stack slot (orig packs it at esp+0x39 in a dead temp)
