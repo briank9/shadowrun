@@ -1,0 +1,2 @@
+00647080	100.0	40	5	default	Forcing the transaction constructor inline with a pure virtual factory retained one EH state per allocation.
+007bc070	100.0	60	4	default	A paired buffer at +0xd3c and inline list, link, key and map destructors matched the EH states.

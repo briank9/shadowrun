@@ -1,0 +1,3 @@
+0052f7d0	100.0	130	19	default	153 HRESULT cases verified. Separate handle error returns. Real size 3580 with jump tables (TSV 1533).
+004f6df0	100.0	187	22	/O2 /Gy /EHsc /arch:SSE2 /MD	Spew initialization. VC8 std::list with GameAlloc and _SECURE_SCL 0, throw() registry constructor.
+004d7ce0	95.7	242	60	/O2 /Gy /EHsc /arch:SSE2 /MD	ProcessMuteList. Map candidate and local talker share a slot. Frame 4 bytes smaller and two reloads reordered. Real size 1550 (TSV 1536).

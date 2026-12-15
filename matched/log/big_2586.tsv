@@ -1,0 +1,3 @@
+0047a370	35.5	233	60	default	Filename temporaries, strchr register reuse and nested cleanup differ (1556 vs 1545 bytes)
+005f38c0	100.0	157	27	default	Sample oriented box into AI map positions. Read node ref, type, map in sequence and initialize count before early return.
+00b7cee2	100.0	46	1	/O1 /Gy	Sixteen XUI descriptors. Zero() first ID and omitted callback tails give exact static initializer.

@@ -1,0 +1,3 @@
+00ea65d0	100.0	20	1	default	18 aggregate slots with WString and aligned Vec4, first id 1 from static data
+005dd5e0	100.0	136	32	default	real size 1536 (TSV 1530), separate table local and pos += speed * time with Vec3 operator+=
+00944970	99.9	242	60	default	real size 1540 (TSV 1531), only x component operand order differs in dot product

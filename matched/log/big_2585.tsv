@@ -1,0 +1,2 @@
+004f8da0	27.6	234	60	default	plane dot SSE order differs, compiler emits extra copies of child descent and leaf returns
+007b91c0	99.7	217	60	/O2 /Gy /EHsc /arch:SSE2 /MD	1544 bytes (TSV 1541), alternate ESI for EAX on WString copy and increment
