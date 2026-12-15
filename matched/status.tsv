@@ -6461,6 +6461,7 @@ matched/0055eff0_Connect_ParamErrorBase_ctor_dtor.cpp	1da3ee09e6ad	0055eff0	Conn
 matched/0055f1c0_Vec18_Destroy.cpp	9e70435765eb	0055f1c0	Vec18_Destroy	100.0	42
 matched/0055f1f0_Vec_Resize0x18.cpp	df94a5552e30	0055f1f0	Vec_Resize0x18	98.8	340
 matched/0055f350_Tree_LowerBoundByInt.cpp	647b0d29fb71	0055f350	Tree_LowerBoundByInt	100.0	98
+matched/0055f3c0_Elemental_ShaderBall_vf01.cpp	9dae13989c29	0055f3c0	Elemental::ShaderBall::vf01	33.7	1356
 matched/0055f910_Elemental_ShaderBall_ctor_dtor.cpp	43d133fce76a	0055f910	Elemental::ShaderBall::ctor_dtor	100.0	73
 matched/0055f960_Elemental_ShaderBall_ctor_dtor.cpp	919a022eea34	0055f960	Elemental::ShaderBall::ctor_dtor	100.0	181
 matched/0055fa20_Factory_CreateShaderBall.cpp	129cca35d4a8	0055fa20	Factory_CreateShaderBall	100.0	40
@@ -19795,6 +19796,7 @@ matched/0091ab90_Map_InitHeadNode.cpp	049bf4a7ce7a	0091ab90	Map_InitHeadNode	100
 matched/0091abc0_Tree_EraseAndFreeHead.cpp	28dd6b6cfbe9	0091abc0	Tree_EraseAndFreeHead	100.0	50
 matched/0091ac20_sr_HUDWeapon_ctor_dtor.cpp	ecdce7cd5515	0091ac20	sr::HUDWeapon::ctor_dtor	100.0	660
 matched/0091aec0_sr_HUDWeapon_vf15.cpp	c41605db5275	0091aec0	sr::HUDWeapon::vf15	100.0	6
+matched/0091af00_sr_HUDWeapon_vf01.cpp	3781244f6d3b	0091af00	sr::HUDWeapon::vf01	98.0	1357
 matched/0091b860_std_bad_alloc_ctor_dtor.cpp	fbe62c7aebbd	0091b860	std::bad_alloc::ctor_dtor	100.0	253
 matched/0091b960_sr_HUDWeapon_vf00.cpp	d9263d2d5b32	0091b960	sr::HUDWeapon::vf00	100.0	33
 matched/0091b990_Shutdown_ReleaseGlobalObj.cpp	0d8dee0e6b0c	0091b990	Shutdown_ReleaseGlobalObj	100.0	29
