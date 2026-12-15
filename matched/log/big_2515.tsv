@@ -1,0 +1,3 @@
+0043e8d0	31.8	330	14	default	CBugReport::vf03 lazy user_error logs; channels 4-7 call out-of-line Enabled (0x43e760); tail/cross-jump layout differs
+0074d5d0	24.4	420	12	default	Dyconet hive tick; sister of 0074e2c0; RaceId/Address data in non-polymorphic base fixes store order; stack slot sharing for 0x3c objects unsolved
+00b4ef60	12.0	380	9	/O2 /Gy /arch:SSE2	hkVersionRegistry::getVersionPath BFS; logic right, arg/this register allocation differs (ebx/ebp args); real size 1227 (TSV 1220)
