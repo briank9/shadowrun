@@ -1,0 +1,3 @@
+00850310	100.0	58	7	default	real size 1173 (TSV 1170) including ret, nested empty checks and explicit Pop temporary
+0074a570	70.7	209	60	default	real size 1174 (TSV 1172), ours 1173, full length scores 70.6%, flag stores and refcount reloads differ
+00577350	100.0	151	20	/O2 /Gy /EHsc /arch:SSE2 /MD	real size 1188 (TSV 1173), function-scope locals and queue pointer after slot assignment
