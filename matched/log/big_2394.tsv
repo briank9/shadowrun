@@ -1,0 +1,3 @@
+0054e8a0	100.0	48	4	default	EH member offsets, ResolveMid and guarded array delete
+005dcf70	100.0	77	25	default	forceinline Kind and GetArea, Vec3 operator+= by value
+0083c6d0	100.0	54	3	default	State_Investigate, explicit copy from Transform keeps position offsets

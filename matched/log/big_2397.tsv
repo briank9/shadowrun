@@ -1,0 +1,3 @@
+0074eb10	100.0	46	10	/O2 /Gy /EHsc /arch:SSE2 /MD	real size 928 (TSV 925). VS2005 std::_Unguarded_partition over vector<pair<double,int> >::iterator.
+0075ca50	100.0	100	23	default	Named active flag and team counts. Start players at zero and add both team sizes separately.
+00adf2f0	100.0	309	59	/O2 /Gy /EHsc	real size 928 (TSV 925). Havok addConstraint. Local UIDs keep priority as the loop pointer base.
