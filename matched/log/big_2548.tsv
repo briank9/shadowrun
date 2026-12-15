@@ -1,0 +1,2 @@
+007f8020	100.0	21	3	default	Array<WS> Resize + WS dtor via Rc()/Free (s before heap), Finder in {} block
+00608700	85.1	669	58	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL push_back + noinline in-file callees (cvtss2sd/cvtsd2ss), dir *= s member; left: eax/ecx/edx naming rotated one step from entry
