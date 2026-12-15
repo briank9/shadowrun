@@ -1,0 +1,3 @@
+0077a8e0	57.1	1500	40	default	sr::srAI::vf9C: real size 1230 (TSV 1224); all structure matches, stuck on this(edi)/out(ebp) register swap + temp rotation
+008f9630	99.5	900	30	default	sr::srWorld::vf01: Id temp in dead arg slot + new hkpGroupFilter-derived (class op new via TLS hkThreadMemory) + 85 enableCollisionsBetween + lock/setCollisionFilter(hkBool)/removeReference; only ebx/edi swap of this vs &sync
+00687630	34.6	2400	55	default	PCNetwork team-balance mover (sister of 00687180/00687b00); real size 1232 (TSV 1225); structure/EH/float shapes right, spilled-scalar stack slot order + xmm loop-carry of sA/sB differ; dead IdLocal t1 stores only reproduced via struct shared with t2
