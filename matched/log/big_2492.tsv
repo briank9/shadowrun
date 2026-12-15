@@ -1,0 +1,3 @@
+005b7910	100.0	149	15	/O2 /Gy /EHsc /arch:SSE2 /MD	GameAlloc vectors with cast pointer temporaries, a shared loop index and separate iterator assignment and advance
+00ac5f50	84.3	205	60	/O2 /Gy	Real size 1150 (TSV 1146). Same length. AABB loop indexes entities relative to handles, reversing the register bases and changing timer slots
+00aaf130	68.4	213	60	/O2 /Gy	Same length. SP1 x87 ordering differs for normalization and cross products, plus axis selection branches
