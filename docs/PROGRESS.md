@@ -1,22 +1,22 @@
 # Matching progress
 
-_Updated 2026-12-14 23:43 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-14 23:45 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 22,189 | 25,918 | `█████████████████░░░` 85.61% |
-| **Code bytes** | 2,943,459 | 5,695,086 | `██████████░░░░░░░░░░` 51.68% |
-| Close (90-99.9%) | 657 | | |
+| **Functions** | 22,214 | 25,918 | `█████████████████░░░` 85.71% |
+| **Code bytes** | 2,975,517 | 5,695,086 | `██████████░░░░░░░░░░` 52.25% |
+| Close (90-99.9%) | 667 | | |
 
 ## Over time
 
-![history](history.svg?v=22189)
+![history](history.svg?v=22214)
 
-Recent pace: **232 functions/hour** (at this pace the remaining 3,729 would take ~1 days).
+Recent pace: **233 functions/hour** (at this pace the remaining 3,704 would take ~1 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=22189)
+![by function size](sizes.svg?v=22214)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
@@ -24,12 +24,12 @@ Recent pace: **232 functions/hour** (at this pace the remaining 3,729 would take
 | 16-63 | 7,876 | 8,811 | `█████████████░░` 89.4% |
 | 64-127 | 4,910 | 5,339 | `██████████████░` 92.0% |
 | 128-511 | 5,994 | 6,924 | `█████████████░░` 86.6% |
-| 512-2047 | 986 | 2,043 | `███████░░░░░░░░` 48.3% |
+| 512-2047 | 1,011 | 2,043 | `███████░░░░░░░░` 49.5% |
 | 2048+ | 0 | 308 | `░░░░░░░░░░░░░░░` 0.0% |
 
 ## Top contributors
 
-![top contributors](contributors.svg?v=22189)
+![top contributors](contributors.svg?v=22214)
 
 
 ## By game area (largest 25, by name prefix)
@@ -37,9 +37,9 @@ Recent pace: **232 functions/hour** (at this pace the remaining 3,729 would take
 | area | done | total | |
 |---|---:|---:|---|
 | `Obj` | 1,389 | 1,596 | `█████████████░░` 87.0% |
-| `std::bad_alloc` | 1,242 | 1,381 | `█████████████░░` 89.9% |
+| `std::bad_alloc` | 1,244 | 1,381 | `██████████████░` 90.1% |
 | `Wrap` | 892 | 983 | `██████████████░` 90.7% |
-| `unnamed (FUN_...)` | 671 | 954 | `███████████░░░░` 70.3% |
+| `unnamed (FUN_...)` | 672 | 954 | `███████████░░░░` 70.4% |
 | `Class` | 582 | 646 | `██████████████░` 90.1% |
 | `Vec` | 532 | 590 | `██████████████░` 90.2% |
 | `List` | 467 | 506 | `██████████████░` 92.3% |
@@ -47,7 +47,7 @@ Recent pace: **232 functions/hour** (at this pace the remaining 3,729 would take
 | `Tree` | 443 | 452 | `███████████████` 98.0% |
 | `w` | 397 | 435 | `██████████████░` 91.3% |
 | `Array` | 331 | 373 | `█████████████░░` 88.7% |
-| `Table` | 246 | 297 | `████████████░░░` 82.8% |
+| `Table` | 247 | 297 | `████████████░░░` 83.2% |
 | `Xui` | 265 | 295 | `█████████████░░` 89.8% |
 | `std::length_error` | 226 | 227 | `███████████████` 99.6% |
 | `Stub` | 218 | 220 | `███████████████` 99.1% |
@@ -64,11 +64,11 @@ Recent pace: **232 functions/hour** (at this pace the remaining 3,729 would take
 
 ## Who is working on what
 
-_As of 2026-12-15 04:43 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-15 04:45 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
-| FiveDollarBagel | 15: big_2523, big_2524, big_2525, big_2526, big_2527, big_2533, big_2534, big_2535, big_2536, big_2537, big_2539, big_2540 ... | 541 |
+| FiveDollarBagel | - | 556 |
 | Bryman360 | 12: big_2338, big_2340, big_2342, big_2343, big_2344, big_2345, big_2346, big_2347, big_2348, big_2349, big_2350, big_2351 | 169 |
 | briank9 | 6: big_2544, big_2546, big_2547, big_2548, big_2550, big_2551 | 23 |
 
@@ -78,16 +78,16 @@ _As of 2026-12-15 04:43 UTC (updated with every claim, renew and batch commit; a
 |---|---|---:|
 | [00735870](../matched/00735870_sr_XUIHudManager_vf01.cpp) | `sr::XUIHudManager::vf01` | 1332 |
 | [00958470](../matched/00958470_sr_srThreat_vf05.cpp) | `sr::srThreat::vf05` | 1348 |
+| [008ca730](../matched/008ca730_sr_BipedGlue_vf27.cpp) | `sr::BipedGlue::vf27` | 1320 |
+| [0085dab0](../matched/0085dab0_Debug_DumpNodeInfo.cpp) | `Debug_DumpNodeInfo` | 1311 |
+| [0074fc00](../matched/0074fc00_Session_UpdateRemotePlayers.cpp) | `Session_UpdateRemotePlayers` | 1313 |
+| [005a7790](../matched/005a7790_gaia_Squad_ctor_dtor.cpp) | `gaia::Squad::ctor_dtor` | 1324 |
+| [005ba870](../matched/005ba870_gaia_MissCineCoreAI_vf01.cpp) | `gaia::MissCineCoreAI::vf01` | 1322 |
 | [0077d910](../matched/0077d910_sr_srPlayer_vf2B.cpp) | `sr::srPlayer::vf2B` | 1269 |
-| [005401a0](../matched/005401a0_Matrix_TransformPointHomogeneous.cpp) | `Matrix_TransformPointHomogeneous` | 1307 |
-| [009617a0](../matched/009617a0_Anim_UpdateFloatTimeline.cpp) | `Anim_UpdateFloatTimeline` | 1306 |
-| [008c4b10](../matched/008c4b10_Array_BuildSlotPointers27.cpp) | `Array_BuildSlotPointers27` | 1307 |
-| [006bdcf0](../matched/006bdcf0_Actor_UpdateMovementStep.cpp) | `Actor_UpdateMovementStep` | 1266 |
-| [0064ae20](../matched/0064ae20_Netlib_DyconetConnectionIdentifier_ctor_dtor.cpp) | `Netlib::DyconetConnectionIdentifier::ctor_dtor` | 1266 |
-| [0090c1a0](../matched/0090c1a0_sr_HUDReticle_vf01.cpp) | `sr::HUDReticle::vf01` | 1263 |
-| [006a9ed0](../matched/006a9ed0_Scene_BuildRegionList.cpp) | `Scene_BuildRegionList` | 1264 |
-| [00b8ea8b](../matched/00b8ea8b_Matrix_BuildFromBounds.cpp) | `Matrix_BuildFromBounds` | 1214 |
-| [004f9ff0](../matched/004f9ff0_Geom_TraverseSweepHulls.cpp) | `Geom_TraverseSweepHulls` | 1224 |
-| [0080caa0](../matched/0080caa0_Actor_UpdateBoundsAndSpeed.cpp) | `Actor_UpdateBoundsAndSpeed` | 1229 |
-| [005ceb00](../matched/005ceb00_Voice_InitWithDefaults.cpp) | `Voice_InitWithDefaults` | 1226 |
-| [0069e5a0](../matched/0069e5a0_Net_ReportStatusFlags.cpp) | `Net_ReportStatusFlags` | 1226 |
+| [0072b780](../matched/0072b780_sr_srMultipassCamera_vf2A.cpp) | `sr::srMultipassCamera::vf2A` | 1301 |
+| [00724b90](../matched/00724b90_Session_HandlePlayerIdentifier.cpp) | `Session_HandlePlayerIdentifier` | 1288 |
+| [00898af0](../matched/00898af0_sr_Weapon_ctor_dtor.cpp) | `sr::Weapon::ctor_dtor` | 1299 |
+| [007cb490](../matched/007cb490_sr_MultipassSnapshot_vf06.cpp) | `sr::MultipassSnapshot::vf06` | 1301 |
+| [0071c360](../matched/0071c360_RenderTarget_NameToId.cpp) | `RenderTarget_NameToId` | 1285 |
+| [00942d00](../matched/00942d00_Camera_ComputeViewTransform.cpp) | `Camera_ComputeViewTransform` | 1286 |
+| [0085c710](../matched/0085c710_Table_InitFloatConsts.cpp) | `Table_InitFloatConsts` | 1306 |
