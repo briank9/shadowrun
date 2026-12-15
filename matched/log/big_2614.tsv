@@ -1,0 +1,3 @@
+006ae9b0	27.9	245	60	/O2 /Gy /EHsc /arch:SSE2 /MD	PixelStorm child spawning. View loop, handle storage and resize registers differ (1782 vs 1773).
+009608a0	97.7	232	60	default	Same size. Temporary stack slots differ for the angles, rates and handles.
+006c87f0	99.7	254	60	default	Real size 1790 (TSV 1775). Green-channel store and fldcw are reversed.

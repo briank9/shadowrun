@@ -1,0 +1,3 @@
+0080f130	99.9	302	60	default	Third area distance spill offset 0x18 instead of 0x24, two bytes differ.
+00b958d8	100.0	97	6	/O1 /Oy- /Gy	XUI message switch. Static Ui_QueryPairOutPtr helper preserves optional ESI argument.
+00867850	34.7	344	60	default	1771 vs 1762 bytes. Initial handle registers differ and three vector reloads use movss + cvtps2pd instead of cvtss2sd.

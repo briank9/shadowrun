@@ -1,0 +1,3 @@
+00691940	94.1	239	59	default	1768 bytes, PartyJoinReserve, checksum failure and out-of-game success blocks reversed
+007cfbb0	59.5	308	60	/O2 /Gy /EHsc /arch:SSE2 /MD	loading state, 1779 bytes through ret, 1796 with switch table (TSV 1769), ours 1800, index spill and user loop
+0095a9f0	61.6	288	59	default	hkaPose descendant update, ours 1733 vs 1770, quaternion SSE spill order and final flag loop
