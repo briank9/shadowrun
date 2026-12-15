@@ -1,0 +1,3 @@
+00630900	100.0	191	40	default	MATCH sign-in loop, separate UserIndex temps, _ReadBarrier for last slot reload
+006ef190	100.0	79	17	default	MATCH guarded session entry listing, WS::Str accessors and Print throw()
+008b07b0	99.8	190	60	default	Job object load and cache walk, only &it in ecx vs eax for GetIterator (as in 007cebb0)
