@@ -1,0 +1,3 @@
+00701a80	99.0	540	45	default	lock guard Enter(arg)+Inc(member), align16 locals, EntryAt() inline for add/lea split, switch 1-4/0; y/z/w float add load order open
+00671430	37.9	289	26	default	same length/branches/6 shared-guard log statics via macro; inline Lead()/Trail() accessors fix arg eval order; this/seq ebx-ebp regalloc + spill choice open
+004d82f0	22.7	303	24	default	voice log macro (shared guard bits), inline/OOL Enabled+Name copies, Id()/Conn() accessors for arg eval order, map find via returned node; regalloc (this/b/rep) + frame 8B short open; LTCG reproduces idx clamp
