@@ -1,0 +1,2 @@
+005e5ca0	32.2	328	60	default	TSV 4193, return at 4262 bytes (32.1 true), emitted 4252. Same frame and calls, cell index reloads, path query slots and cleanup differ
+00979dd0	47.4	368	60	default	Camera update, TSV 4217, 4240 including jump table (47.4 true), checker 4245, emitted 4252. Orbit spills and transform register order differ
