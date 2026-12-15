@@ -106,14 +106,14 @@ void Lock_Enter();
 void Lock_Leave();
 struct NetLock { NetLock() { Lock_Enter(); } ~NetLock() { Lock_Leave(); } };
 namespace Netlib {
-    struct LocalUser { virtual ~LocalUser(); UserIdentifier id; };
+    class LocalUser { public: virtual ~LocalUser(); UserIdentifier id; };
     struct Moniker {
         UserIdentifier id;
         Moniker(const UserIdentifier&);
         bool Equals(const UserIdentifier&);
     };
 }
-namespace sr { struct SrLocalUser : Netlib::LocalUser {}; }
+namespace sr { class SrLocalUser : public Netlib::LocalUser {}; }
 extern Netlib::LocalUser* g_users[];
 inline sr::SrLocalUser* GetLocal(int index) { Netlib::LocalUser* u = g_users[index]; return dynamic_cast<sr::SrLocalUser*>(u); }
 sr::SrLocalUser* GetLocalUser(int*);
