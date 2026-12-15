@@ -68,8 +68,8 @@ _As of 2026-12-15 21:15 UTC (updated with every claim, renew and batch commit; a
 
 | who | working on now | batches finished |
 |---|---|---:|
-| FiveDollarBagel | 85: big_2552, big_2553, big_2554, big_2555, big_2556, big_2557, big_2558, big_2559, big_2560, big_2561, big_2562, big_2563 ... | 556 |
-| Bryman360 | 19: big_2338, big_2340, big_2342, big_2343, big_2344, big_2345, big_2346, big_2347, big_2348, big_2349, big_2350, big_2351 ... | 169 |
+| FiveDollarBagel | 90: big_2552, big_2553, big_2554, big_2555, big_2556, big_2557, big_2558, big_2559, big_2560, big_2561, big_2562, big_2563 ... | 556 |
+| Bryman360 | 18: big_2338, big_2340, big_2342, big_2343, big_2344, big_2345, big_2346, big_2347, big_2348, big_2349, big_2350, big_2351 ... | 169 |
 
 ## Latest matches
 
