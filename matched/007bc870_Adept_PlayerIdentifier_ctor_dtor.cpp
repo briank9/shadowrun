@@ -28,7 +28,7 @@ struct Vec6 {
     Vec6& operator=(const Vec6&);                         // 0xbc4a40
 };
 extern Vec6 g_default6;
-struct Array {
+template<int Kind> struct Array {
     void* data;
     int size;
     Array() : data(0), size(0) {}
@@ -42,10 +42,27 @@ struct Vector {
     Vector() : first(0), last(0), end(0) {}
     ~Vector();
 };
-struct Vec {
+template<int Kind> struct Vec {
     int count, reserved;
-    Array array;
-    Vec() : count(0), reserved(0) {}
+    void* data;
+    int size;
+    Vec() : count(0), reserved(0), data(0), size(0) {}
+    ~Vec();
+};
+struct Pair {
+    unsigned lo, hi;
+    Pair() : lo(0), hi(0) {}
+};
+struct RawId {
+    unsigned value;
+    RawId() : value(0) {}
+};
+struct ObjectRef {
+    bool owned;
+    void* object;
+    unsigned id;
+    ObjectRef() : owned(false), object(0), id(0) {}
+    ~ObjectRef();
 };
 struct Ref { unsigned id; Ref() : id(0) {} ~Ref(); };
 template<int Kind> struct List {
@@ -98,9 +115,10 @@ template<class T> struct Property {
     ~Property();
 };
 template<class T> struct Setting {
-    int extra[2];
+    int extra;
     bool enabled;
     Property<T> value;
+    int reserved;
     Setting() { enabled = true; }
 };
 struct Meter {
@@ -140,46 +158,39 @@ struct Biped : ObjectApplyCallback {
     };
     bool f350;
     char pad351[0x354 - 0x351];
-    Array array354;
-    Array array35c;
+    Array<0> array354;
+    Array<1> array35c;
     char pad364[0x36c - 0x364];
     int f36c;
     char pad370[0x37c - 0x370];
-    Array array37c;
+    Array<2> array37c;
     char pad384[0x3a4 - 0x384];
-    Ref ref3a4;
+    RawId ref3a4;
     char pad3a8[0x4e4 - 0x3a8];
-    Vec vec4e4;
-    Vec vec4f4;
-    Array array504;
+    Pair lo4e4, hi4ec, lo4f4, hi4fc;
+    Array<3> array504;
     char pad50c[0x510 - 0x50c];
-    Array array510;
+    Pair pair510;
     char pad518[0x600 - 0x518];
-    Array array600;
+    Array<4> array600;
     char pad608[0x620 - 0x608];
-    Array array620;
+    Pair pair620;
     char pad628[0x780 - 0x628];
-    unsigned handle780;
-    unsigned handle784;
-    unsigned handle788;
-    unsigned handle78c;
+    Array<5> array780, array788;
     unsigned handle790;
-    unsigned handle794;
-    unsigned handle798;
-    unsigned handle79c;
-    unsigned handle7a0;
-    unsigned handle7a4;
-    unsigned handle7a8;
+    Array<6> array794;
+    Array<7> array79c;
+    Array<2> array7a4;
     unsigned handle7ac;
     Callback<0> firstPersonCallback;
     Callback<1> thirdPersonCallback;
     Callback<2> weaponCallback;
     Callback<3> fpWeaponCallback;
     Callback<4> largeWeaponCallback;
-    Vec vec7d8;
-    Vec vec7e8;
+    Vec<0> vec7d8;
+    Vec<1> vec7e8;
     char pad7f8[0x7fc - 0x7f8];
-    Array array7fc;
+    Array<1> array7fc;
     char pad804[0x810 - 0x804];
     Meter meter810;
     char pad81c[0x838 - 0x81c];
@@ -190,11 +201,11 @@ struct Biped : ObjectApplyCallback {
     char pad848[0x85c - 0x848];
     List<0> list85c;
     char pad868[0x86c - 0x868];
-    Array array86c;
+    Array<8> array86c;
     char pad874[0x878 - 0x874];
     int f878;
     char pad87c[0x888 - 0x87c];
-    Array array888;
+    Array<4> array888;
     char pad890[0x8b0 - 0x890];
     Tree<int> tree8b0;
     char pad8c4[0x8c8 - 0x8c4];
@@ -212,9 +223,10 @@ struct Biped : ObjectApplyCallback {
     char pad919[0x91c - 0x919];
     float f91c;
     unsigned f920;
-    Setting<float> setting924;
-    Setting<int> setting93c, setting954;
-    char pad96c[0x974 - 0x96c];
+    int f924;
+    Setting<float> setting928;
+    Setting<int> setting940, setting958;
+    int f970;
     List<1> list974;
     char pad980[0x988 - 0x980];
     bool f988;
@@ -239,9 +251,7 @@ struct Biped : ObjectApplyCallback {
     char padbb9[0xbbc - 0xbb9];
     float fbbc;
     int fbc0;
-    bool fbc4;
-    char padbc5[0xbc8 - 0xbc5];
-    Array arraybc8;
+    ObjectRef refbc4;
     Vec3 vbd0;
     bool fbdc;
     char padbdd[0xbe0 - 0xbdd];
@@ -308,7 +318,7 @@ struct Biped : ObjectApplyCallback {
     Vec3 vd7c;
     float fd88;
     float fd8c;
-    Array arrayd90;
+    Array<9> arrayd90;
     char padd98[0xd9c - 0xd98];
     Vec3 vd9c;
     float fda8;
@@ -366,15 +376,13 @@ struct Biped : ObjectApplyCallback {
 // FUNCTION: 007bc870
 Biped::Biped(int arg)
     : ObjectApplyCallback(arg),
-      handle780(0), handle784(0), handle788(0), handle78c(0),
-      handle790(0), handle794(0), handle798(0), handle79c(0),
-      handle7a0(0), handle7a4(0), handle7a8(0), handle7ac(0),
+      handle790(0), handle7ac(0),
       firstPersonCallback(this), thirdPersonCallback(this), weaponCallback(this), fpWeaponCallback(this),
       largeWeaponCallback(this),
       slot838(0), slot83c(0), slot840(0), slot844(0),
       f878(0), facing(0.0f, 0.0f, 1.0f),
       f920(0),
-      fbc4(false), fbec(0), samples(5, Vec3::Up()), fd50(3),
+      fbec(0), samples(5, Vec3::Up()), fd50(3),
       fd54(3),
       ffa4(0)
 {
