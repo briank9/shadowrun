@@ -1,0 +1,3 @@
+006aa3c0	100.0	81	9	default	Unsigned region sentinel, extern float epsilon, resolve owner before virtual call
+004f2000	100.0	21	4	default	Quaternion entity creation, ParamRef holds a typed pointer, commit after scene insertion
+00730190	100.0	42	3	default	Default constructors on individual fields and tables avoid memset, explicit null handle assignments

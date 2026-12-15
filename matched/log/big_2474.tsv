@@ -1,0 +1,3 @@
+0093c910	98.1	179	60	default	Serializer matches except compact ID initialization and reload, plus the local quantized Z spill slot
+007329c0	100.0	41	1	default	Direct viewport calls and forced inline SetProjection for the ten slots, shared grid FOV and aspect locals
+005cda60	100.0	33	1	default	Implicit wide string temporaries, assignment frees p - 4 while the destructor frees Rc(), both encounter trees unrolled
