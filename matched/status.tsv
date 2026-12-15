@@ -17025,6 +17025,7 @@ matched/00852680_Ai_CountNearbyAgents.cpp	ce01d6595721	00852680	Ai_CountNearbyAg
 matched/00852b90_Seq_AdvanceTimedStep.cpp	1ba10b66e90b	00852b90	Seq_AdvanceTimedStep	100.0	343
 matched/00852cf0_AI_PickNearestTarget.cpp	477b5e015d76	00852cf0	AI_PickNearestTarget	100.0	671
 matched/00852f90_sr_teame_ctfAttack_ctor_dtor.cpp	95181fba767d	00852f90	sr::teame_ctfAttack::ctor_dtor	100.0	240
+matched/00853080_sr_teame_ctfAttack_vf38.cpp	90e21fc51307	00853080	sr::teame_ctfAttack::vf38	100.0	1190
 matched/00853530_Obj_RebuildSlotsAndCommit.cpp	baa778b6a159	00853530	Obj_RebuildSlotsAndCommit	100.0	773
 matched/00853870_sr_teame_ctfAttack_vf32.cpp	cf09d324a559	00853870	sr::teame_ctfAttack::vf32	100.0	412
 matched/00853a10_std_bad_alloc_ctor_dtor.cpp	51dd5e720777	00853a10	std::bad_alloc::ctor_dtor	100.0	248
@@ -21589,6 +21590,7 @@ matched/00a9bd70_Havok_SerializeConstraintAtoms.cpp	b8b61c2b4b83	00a9bd70	Havok_
 matched/00a9be80_Havok_WriteMotorType.cpp	205f4420c4ce	00a9be80	Havok_WriteMotorType	100.0	217
 matched/00a9c400_Serialize_WriteAngularMotorAtoms.cpp	bc2eeb40d872	00a9c400	Serialize_WriteAngularMotorAtoms	100.0	849
 matched/00a9c760_Motion_TypeFromName.cpp	984e319b222b	00a9c760	Motion_TypeFromName	100.0	211
+matched/00a9da40_Physics_ReadRagdollMotorAttrs.cpp	b9eedf9f55b1	00a9da40	Physics_ReadRagdollMotorAttrs	100.0	1187
 matched/00a9f620_Physics_CopyAttributesByType.cpp	f73a231e2452	00a9f620	Physics_CopyAttributesByType	95.3	341
 matched/00a9f780_Havok_SetupMotionParams.cpp	2056bf786526	00a9f780	Havok_SetupMotionParams	100.0	866
 matched/00a9fba0_Havok_ImportKeyedEntries.cpp	4f40a5832f96	00a9fba0	Havok_ImportKeyedEntries	100.0	297
@@ -22388,6 +22390,7 @@ matched/00b380b0_Vec_LengthSqrtAbs.cpp	beef61e52481	00b380b0	Vec_LengthSqrtAbs	1
 matched/00b38340_FUN_00b38340.cpp	cfa373ff9758	00b38340	FUN_00b38340	100.0	86
 matched/00b38be0_FUN_00b38be0.cpp	f6bdff789b29	00b38be0	FUN_00b38be0	100.0	475
 matched/00b38dc0_Penetration_TestAndProfile.cpp	487d2bf88709	00b38dc0	Penetration_TestAndProfile	100.0	264
+matched/00b38ed0_Anim_SetupTracks.cpp	49c4a81f91d1	00b38ed0	Anim_SetupTracks	13.6	1192
 matched/00b393c0_FUN_00b393c0.cpp	8e14e211c3ce	00b393c0	FUN_00b393c0	100.0	430
 matched/00b39580_Struct_CopyFromDwords.cpp	e14e461558eb	00b39580	Struct_CopyFromDwords	100.0	85
 matched/00b39660_Scan_FindMinDistanceEntry.cpp	43528347b2bb	00b39660	Scan_FindMinDistanceEntry	100.0	292
