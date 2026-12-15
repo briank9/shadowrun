@@ -1,0 +1,3 @@
+00910c50	100.0	81	22	default	HUD label layout, use Vec2 delta then scalar adds, local style before DrawText
+006a2a30	100.0	21	2	default	Explicit signed field widths with overloaded mode-dependent bool and 32-bit serializers
+00b3a7e0	100.0	215	46	/O2 /Gy	Hull face pair minimization, repeated denominator and volatile vector scale reproduce x87 order
