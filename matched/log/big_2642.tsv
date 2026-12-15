@@ -1,0 +1,3 @@
+007188a0	99.9	48	1	/O2 /Gy /EHsc /arch:SSE2 /MD	init-once: counter++ then 3 new (class op new throw bad_alloc) + 330 init calls
+00694050	65.0	391	24	default	lazy-log x10 (one shared guard), Moniker send; only temp-register rotation left in 2 blocks (score hit by 1-byte shift)
+00567f20	10.5	196	22	default	TextPrimitive glyph-quad builder (misnamed); logic/blocks match, but xmm regs live across GetScaleOrDefault calls (LTCG callee info) -> spills/frame shift; ltcg.py gives and esp,-8 frame

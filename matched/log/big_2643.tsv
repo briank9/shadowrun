@@ -1,0 +1,2 @@
+005a1690	100.0	365	18	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL push_back x2 + game Array Resize x3; second Resize slot order fixed by copying the count into a block-scoped local per Resize
+00473b60	99.3	340	42	default	WS temps + 2 FileFinder loops; null-aware strcmp needs `if(!a){if(!b)return false;}else if(b)return strcmp!=0; return true;`; left: eax/ecx rotation after cond-temp copy in loop 2
