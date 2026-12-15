@@ -1,0 +1,3 @@
+00760cf0	43.9	223	60	default	Voice receive and forwarding. Local index reload and index temporary layout differ. Real size 1419 (TSV 1418).
+008a99e0	96.8	290	60	default	Order form, sound and message dispatch. Stack slot overlap differs for sound list and second color.
+00768100	100.0	103	19	default	HUD markers for active players. Named 64-bit tag comparisons and inline WString free helper.

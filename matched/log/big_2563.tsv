@@ -1,0 +1,2 @@
+006ca130	100.0	99	16	default	Exact. Curve pointer locals and Mat3x4 const float reference accessors
+00712220	100.0	193	45	default	Exact. 1420 bytes through ret at 007127ab vs 1412 listed, viewport local and individual input flags
