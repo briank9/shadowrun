@@ -1,0 +1,2 @@
+00607850	93.5	1085	310	/O2 /Gy /EHsc /arch:SSE2	code shape exact (mgr via const& accessor, key copy, Vec3(v,dy) start); stack slot layout differs
+00969100	20.3	463	42	/O2 /Gy /EHsc /arch:SSE2	flow/calls/offsets match; inlined matrix-product SSE2 scheduling differs

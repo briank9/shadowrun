@@ -1,0 +1,2 @@
+006d4940	11.8	600	30	default	ribbon vf14: calls/branches/vertex copies right; SSE2 S*M multiply + projective transform scheduling and frame size (0x74 vs 0x84) differ
+0088a1f0	76.8	300	20	default	same length; handle resolves (pre/mid/IsValid), parent walk, calls match; both 3x4 multiplies swap 1st/2nd product (xmm0/xmm1)
