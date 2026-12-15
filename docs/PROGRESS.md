@@ -70,7 +70,6 @@ _As of 2026-12-15 03:50 UTC (updated with every claim, renew and batch commit; a
 |---|---|---:|
 | FiveDollarBagel | 143: big_2368, big_2369, big_2370, big_2371, big_2372, big_2373, big_2374, big_2375, big_2376, big_2377, big_2378, big_2379 ... | 393 |
 | Bryman360 | 12: big_2338, big_2340, big_2342, big_2343, big_2344, big_2345, big_2346, big_2347, big_2348, big_2349, big_2350, big_2351 | 169 |
-| briank9 | - | 16 |
 
 ## Latest matches
 
