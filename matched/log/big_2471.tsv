@@ -1,0 +1,3 @@
+005e01b0	100.0	34	2	/O2 /Gy /EHsc /arch:SSE2 /MD	Binary counterpart of 005e05f0. First array uses external placement new, second and tables inline their allocation.
+008d09d0	100.0	44	2	default	HUD node reassignment. Scalar Vec3 and quaternion copies plus aligned transform from 00521ab0.
+00941610	100.0	275	44	default	Timed pose and rotation interpolation. Real size 1091 (TSV 1085).
