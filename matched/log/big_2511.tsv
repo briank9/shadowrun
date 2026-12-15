@@ -1,0 +1,3 @@
+009036c0	100.0	60	2	default	HUD vf02 serializer, generated from asm (F(n) offsets + Archive_WriteWString)
+00af2980	10.9	250	5	/O2 /Gy	hkCapsuleTriangleAgent3::process; x87 transformPoints operand order stuck (same as 00af2690), rest structurally right
+007111e0	92.9	368	55	default	sr::srApplication ctor (EH map members, mid-order Resolve x2, class op new + bad_alloc); ref-form {T& q=f; q=v;} stores fixed 2 scheduling spots; constant-hoist (xmm1=1.0) left
