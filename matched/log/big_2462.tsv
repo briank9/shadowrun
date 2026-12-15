@@ -1,0 +1,3 @@
+00ade4b0	27.3	180	60	/O2 /Gy	Recovered contact loop and callbacks, x87 cross products, spills and call scheduling differ
+007c3240	100.0	71	18	default	Aligned player transform, read via matrix reference and write rotation rows directly to preserve SSE2 ordering
+00b60530	92.8	186	60	/O2 /Gy	Mirtich mass integrals, same length with double temporaries, geometry and vertex registers differ

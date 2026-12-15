@@ -1,0 +1,3 @@
+00bd9cb0	84.0	228	60	/O2 /Gy /GF-	real size 1059 (TSV 1056), different stack slots and merged timer tail on no-work path
+00aeec00	100.0	116	30	/O2 /Gy	PlaneData at +0x20 with inlined setPlanes and setRows preserves x87 transpose and reverse pass
+006c2000	100.0	173	60	default	Aligned transform set, 4-byte aligned snapshot and volatile point base reproduce SIB addressing
