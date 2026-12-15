@@ -1,0 +1,3 @@
+00c1c750	66.9	184	60	/O2 /Gy	x87 friction clamp stack order and extra impulse rounding, ours 980 vs 988
+00c07e90	98.0	133	60	/O2 /Gy	Two-sided limit solver, x87 commutative load ordering, size matches
+0051a380	100.0	66	7	default	Shape resource deserialization with inline handle release, real size 1009 (TSV 990)
