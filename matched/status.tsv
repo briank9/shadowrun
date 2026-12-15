@@ -12771,6 +12771,7 @@ matched/00712d50_Audio_PlayUiSoundForMessage.cpp	5401fb14e50e	00712d50	Audio_Pla
 matched/00712e20_Map_EventCodeToSoundId.cpp	edbd3c78ef66	00712e20	Map_EventCodeToSoundId	100.0	348
 matched/00712f80_Format_LookSensitivityEntries.cpp	d18287916c5a	00712f80	Format_LookSensitivityEntries	100.0	449
 matched/00713150_Loader_ProcessPackageList.cpp	ef1b9cad243a	00713150	Loader_ProcessPackageList	99.3	868
+matched/007134c0_Stats_ResetAndRebuild.cpp	2572090cead5	007134c0	Stats_ResetAndRebuild	91.2	1279
 matched/007139c0_UI_BuildNameEntries.cpp	aca1840e0866	007139c0	UI_BuildNameEntries	100.0	522
 matched/00713bd0_State_TransitionCheck.cpp	72bd7c39164b	00713bd0	State_TransitionCheck	100.0	266
 matched/00713d10_Class_DispatchIfReady.cpp	056c766a8564	00713d10	Class_DispatchIfReady	100.0	123
@@ -21614,6 +21615,7 @@ matched/00a976e0_Loop_ForEachPairCallback.cpp	ac4a429ebe02	00a976e0	Loop_ForEach
 matched/00a977b0_Physics_WriteSubpartsSerialize.cpp	e45405272e73	00a977b0	Physics_WriteSubpartsSerialize	100.0	127
 matched/00a979f0_Anim_BindInterleavedAnimation.cpp	19cfa41cf8ea	00a979f0	Anim_BindInterleavedAnimation	100.0	131
 matched/00a97b80_Callback_InvokeScopedLocked.cpp	19e13fb60de2	00a97b80	Callback_InvokeScopedLocked	100.0	119
+matched/00a97c00_Anim_ParseDeltaCompressedHeader.cpp	410e299fe59c	00a97c00	Anim_ParseDeltaCompressedHeader	93.2	1276
 matched/00a98100_HkAnim_SerializeWaveletData.cpp	328cdc6165a5	00a98100	HkAnim_SerializeWaveletData	100.0	1168
 matched/00a986c0_Wrap_00a4d860.cpp	478532845de2	00a986c0	Wrap_00a4d860	100.0	12
 matched/00a98820_Obj_RebuildPairList.cpp	4e31fb751e4a	00a98820	Obj_RebuildPairList	100.0	58
@@ -25481,6 +25483,7 @@ matched/00bed3c0_Skel_ComputeBoneDeltas.cpp	4e1d9fad5594	00bed3c0	Skel_ComputeBo
 matched/00bed4d0_Physics_FindMaxPenetration.cpp	a597db79be33	00bed4d0	Physics_FindMaxPenetration	52.7	536
 matched/00beee20_Matrix_BuildPowerOfTwoCase.cpp	559cfd90af31	00beee20	Matrix_BuildPowerOfTwoCase	20.0	915
 matched/00bef4e0_Mat3_MultiplyBlockStore.cpp	dfb4d4680911	00bef4e0	Mat3_MultiplyBlockStore	94.3	610
+matched/00bef750_Math_AccumulateMatrixRows.cpp	64c81e6097cc	00bef750	Math_AccumulateMatrixRows	53.7	1274
 matched/00befd80_Constraint_ComputeLimitValue.cpp	9a0e97cf07d3	00befd80	Constraint_ComputeLimitValue	100.0	620
 matched/00befff0_Constraint_ComputeEffectiveMass.cpp	c30bcadf1329	00befff0	Constraint_ComputeEffectiveMass	23.9	712
 matched/00bf02c0_Emitter_WriteType9Record.cpp	7d4e21201f54	00bf02c0	Emitter_WriteType9Record	100.0	85
