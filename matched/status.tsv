@@ -3903,6 +3903,7 @@ matched/004ba7d0_Array_GrowAndPush.cpp	e95f10e3c3d4	004ba7d0	Array_GrowAndPush	1
 matched/004ba8b0_Queue_EnqueueType2.cpp	4a9540d575bd	004ba8b0	Queue_EnqueueType2	95.7	47
 matched/004ba990_Vec_CopyAssign.cpp	b102b34c865b	004ba990	Vec_CopyAssign	100.0	177
 matched/004bab60_Vector16_Resize.cpp	12b6e3ebeaab	004bab60	Vector16_Resize	89.6	338
+matched/004bacc0_std_bad_alloc_ctor_dtor.cpp	8a803b073916	004bacc0	std::bad_alloc::ctor_dtor	99.9	1337
 matched/004bb200_Vec_ResizeEhVector.cpp	e00f9c99f102	004bb200	Vec_ResizeEhVector	49.4	811
 matched/004bb530_std_bad_alloc_ctor_dtor.cpp	0b8cab2eeb9f	004bb530	std::bad_alloc::ctor_dtor	100.0	849
 matched/004bba90_Obj_FreeTwoBuffers.cpp	be71544169bf	004bba90	Obj_FreeTwoBuffers	100.0	51
@@ -4928,6 +4929,7 @@ matched/004f8610_Init_ObjWithCriticalSection.cpp	d457f04cc731	004f8610	Init_ObjW
 matched/004f8640_Obj_InitCriticalSection.cpp	4fccdafaf718	004f8640	Obj_InitCriticalSection	100.0	208
 matched/004f8710_Adept_SectorMap_vf25.cpp	d8bb38ff5fc9	004f8710	Adept::SectorMap::vf25	100.0	333
 matched/004f88b0_Vec3_Dot.cpp	ba8fe79f9666	004f88b0	Vec3_Dot	100.0	35
+matched/004f95b0_Math_QuatRotateResidual.cpp	d2d5a6ea1a82	004f95b0	Math_QuatRotateResidual	90.4	1328
 matched/004f9ae0_Tree_TraversePlaneSplit.cpp	3bc48b45771b	004f9ae0	Tree_TraversePlaneSplit	100.0	331
 matched/004f9ff0_Geom_TraverseSweepHulls.cpp	a273b048de89	004f9ff0	Geom_TraverseSweepHulls	100.0	1240
 matched/004fa4d0_Mesh_TraverseEdgeCandidates.cpp	487ad3d11095	004fa4d0	Mesh_TraverseEdgeCandidates	100.0	1080
@@ -23939,6 +23941,7 @@ matched/00b924b4_Wrap_PropApplyByType.cpp	c2e78af04018	00b924b4	Wrap_PropApplyBy
 matched/00b924c5_Wrap_PropApplyByTypeB.cpp	af5731683d37	00b924c5	Wrap_PropApplyByTypeB	100.0	17
 matched/00b924d6_UI_HandleNodeEvent.cpp	abe5fcbacd76	00b924d6	UI_HandleNodeEvent	100.0	227
 matched/00b925b9_Obj_UpdateSequence.cpp	fb132481db17	00b925b9	Obj_UpdateSequence	100.0	704
+matched/00b92879_Xui_UpdateChildLayouts.cpp	9e8446b8ad0f	00b92879	Xui_UpdateChildLayouts	100.0	1329
 matched/00b92daa_Texture_QuerySize.cpp	ca052a43c723	00b92daa	Texture_QuerySize	89.1	1128
 matched/00b93212_Xui_ApplyPropertySet.cpp	98fab4011b55	00b93212	Xui_ApplyPropertySet	100.0	850
 matched/00b9452c_Ctrl_SetFlagAndNotify.cpp	0c16f26d9d2c	00b9452c	Ctrl_SetFlagAndNotify	100.0	110
