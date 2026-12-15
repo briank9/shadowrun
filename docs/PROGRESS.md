@@ -1,12 +1,12 @@
 # Matching progress
 
-_Updated 2026-12-15 06:09 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-15 06:12 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
 | **Functions** | 21,124 | 24,245 | `█████████████████░░░` 87.13% |
 | **Code bytes** | 2,784,250 | 4,943,582 | `███████████░░░░░░░░░` 56.32% |
-| Close (90-99.9%) | 540 | | |
+| Close (90-99.9%) | 542 | | |
 
 ## Over time
 
@@ -64,13 +64,13 @@ Recent pace: **111 functions/hour** (at this pace the remaining 3,121 would take
 
 ## Who is working on what
 
-_As of 2026-12-15 11:09 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-15 11:12 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
 | FiveDollarBagel | - | 556 |
 | Bryman360 | 12: big_2338, big_2340, big_2342, big_2343, big_2344, big_2345, big_2346, big_2347, big_2348, big_2349, big_2350, big_2351 | 169 |
-| briank9 | 1: big_2546 | 2 |
+| briank9 | - | 3 |
 
 ## Latest matches
 
@@ -83,11 +83,11 @@ _As of 2026-12-15 11:09 UTC (updated with every claim, renew and batch commit; a
 | [00735870](../matched/00735870_sr_XUIHudManager_vf01.cpp) | `sr::XUIHudManager::vf01` | 1332 |
 | [00958470](../matched/00958470_sr_srThreat_vf05.cpp) | `sr::srThreat::vf05` | 1348 |
 | [008ca730](../matched/008ca730_sr_BipedGlue_vf27.cpp) | `sr::BipedGlue::vf27` | 1320 |
-| [005ba870](../matched/005ba870_gaia_MissCineCoreAI_vf01.cpp) | `gaia::MissCineCoreAI::vf01` | 1322 |
 | [0085dab0](../matched/0085dab0_Debug_DumpNodeInfo.cpp) | `Debug_DumpNodeInfo` | 1311 |
+| [005ba870](../matched/005ba870_gaia_MissCineCoreAI_vf01.cpp) | `gaia::MissCineCoreAI::vf01` | 1322 |
 | [0074fc00](../matched/0074fc00_Session_UpdateRemotePlayers.cpp) | `Session_UpdateRemotePlayers` | 1313 |
 | [005a7790](../matched/005a7790_gaia_Squad_ctor_dtor.cpp) | `gaia::Squad::ctor_dtor` | 1324 |
 | [0077d910](../matched/0077d910_sr_srPlayer_vf2B.cpp) | `sr::srPlayer::vf2B` | 1269 |
-| [00898af0](../matched/00898af0_sr_Weapon_ctor_dtor.cpp) | `sr::Weapon::ctor_dtor` | 1299 |
-| [00942d00](../matched/00942d00_Camera_ComputeViewTransform.cpp) | `Camera_ComputeViewTransform` | 1286 |
-| [0069c320](../matched/0069c320_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 1287 |
+| [0071c360](../matched/0071c360_RenderTarget_NameToId.cpp) | `RenderTarget_NameToId` | 1285 |
+| [008ddc30](../matched/008ddc30_sr_VTV_vf6D.cpp) | `sr::VTV::vf6D` | 1284 |
+| [00724b90](../matched/00724b90_Session_HandlePlayerIdentifier.cpp) | `Session_HandlePlayerIdentifier` | 1288 |
