@@ -1,0 +1,3 @@
+00551f10	100.0	39	1	default	Mat43*Mat44 column-order dot products in double, return Mat44(const float*) ctor
+0049c630	100.0	577	42	/O2 /Gy /EHsc /arch:SSE2 /MD	real STL map iterator+guard; handle IsValid with non-volatile e.obj read lets 2nd Resolve reuse the reloaded handle (fix for the 00448d10/00515360 pattern); thiscall reg in edx via forceinline key helpers
+00c084c0	96.9	242	52	/O2 /Gy	Havok x87 solver (tau/damping 1d jacobian); structure exact, 6 commutative x87 operand orders differ (known canonicalised family with 0xc07aa0-0xc0a2e0)
