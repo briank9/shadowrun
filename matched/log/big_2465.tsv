@@ -1,0 +1,3 @@
+00943210	100.0	199	57	default	Aligned handle entry. Nonnull world assumption and nullable lock accessor reproduce mov eax then lea ecx in the guard destructor.
+007741e0	100.0	64	17	default	AI property name lookup. Inlined c_str for prefix, length and character tests.
+0042d2e0	53.8	242	60	default	Lobby update. Session-state constant cached, different register choices and HasLevel stays out of line.

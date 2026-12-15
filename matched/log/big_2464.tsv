@@ -1,0 +1,3 @@
+00b9693a	98.7	260	60	/O1 /Oy- /Gy	Full 1813 bytes including switch tables. Equivalent reversed x87 scroll-limit branches at two sites
+008a54f0	99.7	179	60	default	Full 1148 bytes including switch tables. Four bytes differ in first switch index, lea eax instead of add esi
+0090aae0	100.0	35	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Full 1076 bytes. Three scoped GameAlloc vector reads and Vec2 temporaries with a function-local static zero

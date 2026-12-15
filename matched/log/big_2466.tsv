@@ -1,0 +1,3 @@
+007cc240	96.1	209	60	default	Same size. x87 PixelOffset division stores and texture-coordinate address calculation scheduled differently
+004f2630	100.0	37	2	default	ParamRef wrappers for position and quaternion avoid early edi load and extra 16 bytes of stack
+00697ed0	100.0	234	49	/O2 /Gy /EHsc /arch:SSE2 /MD	real size 1077 (TSV 1073). inline_depth(3) keeps the ID constructor iterator out of line. WString::Free fixes release order
