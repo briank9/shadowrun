@@ -4493,6 +4493,7 @@ matched/004e2aa0_Init_LockedContainer.cpp	4389b84a6b39	004e2aa0	Init_LockedConta
 matched/004e2ad0_Tree_FindOrInsertPos.cpp	ad021730c48d	004e2ad0	Tree_FindOrInsertPos	100.0	410
 matched/004e2cb0_Map_FindOrCreateKeyU32.cpp	fc37b51792ee	004e2cb0	Map_FindOrCreateKeyU32	100.0	108
 matched/004e2d20_Tree_InsertOrFind.cpp	ad52b039179e	004e2d20	Tree_InsertOrFind	100.0	410
+matched/004e2f00_std_bad_alloc_ctor_dtor.cpp	819a7d1484d6	004e2f00	std::bad_alloc::ctor_dtor	100.0	1350
 matched/004e3450_Factory_Create0xD8Object.cpp	7e059e5eafc2	004e3450	Factory_Create0xD8Object	100.0	40
 matched/004e3480_Audio_RenderTick.cpp	35fc31af7429	004e3480	Audio_RenderTick	100.0	127
 matched/004e3560_Slots_SetItemOrClear.cpp	b01fd6ed482e	004e3560	Slots_SetItemOrClear	83.0	94
@@ -17728,6 +17729,7 @@ matched/008799e0_Table_GetByHandle.cpp	4932542722bf	008799e0	Table_GetByHandle	1
 matched/00879bf0_sr__MinionDamageAppliedCallback__vf00.cpp	3bec93aef805	00879bf0	sr::MinionDamageAppliedCallback::vf00	100.0	83
 matched/00879c50_sr_Minion_vf1C.cpp	520d733e869b	00879c50	sr::Minion::vf1C	100.0	201
 matched/00879d20_sr_Minion_vf30.cpp	6e05cc5340a3	00879d20	sr::Minion::vf30	100.0	95
+matched/00879d80_sr_Minion_vf2F.cpp	d1346331dd98	00879d80	sr::Minion::vf2F	50.6	1349
 matched/0087a2d0_std_bad_alloc_ctor_dtor.cpp	14d826c99eb8	0087a2d0	std::bad_alloc::ctor_dtor	100.0	559
 matched/0087a520_List_ClearAndFreeHead.cpp	ffde67a19b75	0087a520	List_ClearAndFreeHead	100.0	57
 matched/0087a580_List_ClearAndFreeSentinel.cpp	d83178f8d535	0087a580	List_ClearAndFreeSentinel	100.0	57
@@ -17805,6 +17807,7 @@ matched/0087dc50_sr_Resurrection_vf3A.cpp	1a4e82179a1b	0087dc50	sr::Resurrection
 matched/0087dd00_sr_Resurrection_vf3B.cpp	eb6ca24bb115	0087dd00	sr::Resurrection::vf3B	100.0	144
 matched/0087dde0_Vec_ClearAndFreeC.cpp	59f8131b3e93	0087dde0	Vec_ClearAndFreeC	100.0	46
 matched/0087de10_std_bad_alloc_ctor_dtor.cpp	e4d9f9aa8fe4	0087de10	std::bad_alloc::ctor_dtor	100.0	76
+matched/0087de90_sr_Resurrection_vf2E.cpp	e40379e8c47a	0087de90	sr::Resurrection::vf2E	42.2	1352
 matched/0087e3e0_Vec_ClearAndFree4.cpp	24dbeb7624d1	0087e3e0	Vec_ClearAndFree4	100.0	46
 matched/0087e4a0_Vec_FreeAndResetE.cpp	e027195da1ca	0087e4a0	Vec_FreeAndResetE	100.0	46
 matched/0087e4d0_Iter_InitRange.cpp	45b0f7fdcb85	0087e4d0	Iter_InitRange	100.0	29
