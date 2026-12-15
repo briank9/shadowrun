@@ -1,0 +1,3 @@
+006a5c30	96.7	388	50	default	Mat43 multiply after handle Resolve; each product in a named double temp (float*float); col1/col2 t0/t1 evaluation order canonicalised by content
+005e57d0	40.0	370	28	default (/fp:fast tried: worse)	AIMap step-search; structure right; Vec3 local reloads give movss+cvtps2pd instead of cvtss2sd [mem] (3B each) - struct/array/Ray/operator forms all same
+008f23a0	15.4	166	13	default (ltcg.py same)	closest point on segment + clamp; logic right, register/spill layout differs: original Vec3 locals have memory homes (frame 0x30), ours SRA (0x18)
