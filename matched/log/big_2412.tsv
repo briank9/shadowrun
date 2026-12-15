@@ -1,0 +1,3 @@
+005bfb70	100.0	27	2	default	Mirrored vf01 fields, assign each name after default construction for refcount cleanup
+006c8420	58.4	184	60	default	real size 968 (TSV 963), matrix and ray setup SSE2 scheduling differs
+009346a0	100.0	27	2	default	Reused HUD field layout, force-inlined the list writer for all eight vectors
