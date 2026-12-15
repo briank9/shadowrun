@@ -1,0 +1,3 @@
+00805dc0	100.0	75	18	default	Vec3 assignment and component updates, time local before flag store
+0097f190	100.0	86	22	default	secondary Key base and explicit early return for changed track
+00b2c3e0	44.6	192	60	/O2 /Gy	same 956 bytes, x87 load order in cross products and normalization

@@ -1,0 +1,3 @@
+004782d0	100.0	211	45	default	INI section and value parsing, separate key and scan pointers, inline name accessor
+0042ae20	100.0	128	18	default	Lobby button dispatch, cached right count and distinct selection index expressions
+006a65b0	100.0	55	4	default	Event transform, aligned matrices and column-wise dot products ordered y then x then z

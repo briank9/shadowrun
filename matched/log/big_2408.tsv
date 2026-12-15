@@ -1,0 +1,3 @@
+00bba330	100.0	0	0	/O1 /Gy /Gz	already matched
+009014b0	100.0	28	1	/O2 /Gy /EHsc /arch:SSE2 /MD	HUDResurrection stream and GameAlloc vectors, class operator new
+005b59a0	100.0	53	5	default	real size 967 (TSV 951), preload reference target and copy output index
