@@ -1,0 +1,3 @@
+00687180	100.0	300	7	default	lazy teamBalance log channels (5 statics, one guard); split-found test needs int tv = u->team.v local
+00841670	100.0	1150	25	default	State_TakeCover vf32; Vec3 user copy ctor (movss not movq), (a - b).Length() temp, volatile busyId reads, World*/Flags* locals before Find
+00b12170	16.9	1500	37	/O2 /Gy	x87 Havok TOI point-plane loop; code shape matches but const 1 kept in edx (orig) and t/temp slot swap shift all rows; tried for-up/down, --i, hkSwap, /Ox, /Os, LTCG
