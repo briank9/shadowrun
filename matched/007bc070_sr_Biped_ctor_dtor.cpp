@@ -54,12 +54,12 @@ struct String {
             Deallocate((long*)text - 1);
     }
 };
-struct Buffer {
+template<int Kind> struct Buffer {
     void* data;
     int count;
     ~Buffer() { if (data) Mem_FreeOrRelease(data, g_heap); }
 };
-struct BufferPair { Buffer a, b; };
+struct BufferPair { Buffer<0> a, b; };
 template<int Size> struct Element {
     char payload[Size];
     ~Element();
@@ -103,7 +103,7 @@ struct TargetArray {
     ~TargetArray() { if (entries) Deallocate(entries); }
 };
 struct Node { Node* next; Node* prev; };
-struct List {
+template<int Kind> struct List {
     int alloc;
     Node* head;
     int count;
@@ -123,18 +123,34 @@ struct List {
 };
 struct Bitset { void ClearForKey(unsigned& index, unsigned& key); };
 extern Bitset* g_bits;
-struct KeyBase {
-    virtual ~KeyBase() {}
+}
+namespace Generic {
+class Obfuscated {
+public:
     unsigned key;
     unsigned index;
-    int pad[2];
+    virtual ~Obfuscated() {}
 };
-template<class T> struct Key : KeyBase {
-    __forceinline ~Key() { g_bits->ClearForKey(index, key); }
+template<class T> class ObfuscatedTypeOf : public Obfuscated {
+public:
+    __forceinline ~ObfuscatedTypeOf() { sr::g_bits->ClearForKey(index, key); }
+};
+}
+
+namespace sr {
+template<class T> struct Setting {
+    int extra;
+    bool enabled;
+    Generic::ObfuscatedTypeOf<T> value;
+    int reserved;
+};
+template<class Storage> struct RecordBuffer {
+    int count, reserved;
+    Storage storage;
 };
 struct Resource {
     char pad[0x50];
-    Buffer a, b;
+    Buffer<0> a, b;
     static void operator delete(void* p) { Deallocate(p); }
 };
 struct Base {
@@ -143,42 +159,42 @@ struct Base {
     Hnd owner;
     char pad20[0x354 - 0x20];
 };
-struct Biped : Base {
-    Buffer b354, b35c;
+class Biped : public Base {
+public:
+    Buffer<0> b354;
+    Buffer<1> b35c;
     char pad364[0x37c - 0x364];
     TargetArray targets;
     char pad384[0x504 - 0x384];
-    Buffer b504;
+    Buffer<3> b504;
     char pad50c[0x600 - 0x50c];
-    Buffer b600;
+    Buffer<4> b600;
     char pad608[0x780 - 0x608];
-    Buffer b780, b788;
+    Buffer<5> b780, b788;
     int pad790;
     ElementArray<4> a794;
-    Buffer b79c, b7a4;
-    char pad7ac[0x7e0 - 0x7ac];
-    ElementArray<24> a7e0;
-    int pad7e8[2];
-    Buffer b7f0;
+    Buffer<7> b79c;
+    TargetArray b7a4;
+    char pad7ac[0x7d8 - 0x7ac];
+    RecordBuffer<ElementArray<24> > a7d8;
+    RecordBuffer<Buffer<6> > b7e8;
     int pad7f8;
-    Buffer b7fc;
+    Buffer<1> b7fc;
     char pad804[0x85c - 0x804];
-    List list85c;
+    List<0> list85c;
     int pad868;
     ElementArray<8> a86c;
     char pad874[0x888 - 0x874];
-    Buffer b888;
+    Buffer<4> b888;
     char pad890[0x8b0 - 0x890];
     Map<int> m1;
     char pad8bc[0x8ec - 0x8bc];
     Map<float> m2;
-    char pad8f8[0x930 - 0x8f8];
-    Key<int> k930;
-    int pad944;
-    Key<float> k948;
-    int pad95c;
-    Key<float> k960;
-    List list974;
+    char pad8f8[0x928 - 0x8f8];
+    Setting<float> setting928;
+    Setting<int> setting940, setting958;
+    int pad970;
+    List<1> list974;
     char pad980[0x9a8 - 0x980];
     String text;
     char pad9ac[0xba8 - 0x9ac];
@@ -188,9 +204,9 @@ struct Biped : Base {
     char padbd0[0xd3c - 0xbd0];
     BufferPair d3c;
     char padd4c[0xd90 - 0xd4c];
-    Buffer bd90;
+    Buffer<9> bd90;
     char padd98[0xe7c - 0xd98];
-    List liste7c;
+    List<2> liste7c;
     char pade88[0xfac - 0xe88];
     Resource *left, *right;
     void ReleaseTableEntries();
