@@ -1,0 +1,3 @@
+00912230	100.0	78	15	default	HUDBinding ctor, Vec at +250 and separate zero fields after +28c based on destructor
+005c46a0	100.0	41	3	/O2 /Gy /EHsc /arch:SSE2 /MD	MoverAI destructor, combined AI and threat templates with local for state deletion, real size 943 (TSV 936)
+0076e070	100.0	154	22	default	Controller input, named axis predicate and floats, local noinline IsActive preserves ecx, real size 1092 (TSV 936)
