@@ -4923,6 +4923,7 @@ matched/004f8640_Obj_InitCriticalSection.cpp	4fccdafaf718	004f8640	Obj_InitCriti
 matched/004f8710_Adept_SectorMap_vf25.cpp	d8bb38ff5fc9	004f8710	Adept::SectorMap::vf25	100.0	333
 matched/004f88b0_Vec3_Dot.cpp	ba8fe79f9666	004f88b0	Vec3_Dot	100.0	35
 matched/004f9ae0_Tree_TraversePlaneSplit.cpp	3bc48b45771b	004f9ae0	Tree_TraversePlaneSplit	100.0	331
+matched/004f9ff0_Geom_TraverseSweepHulls.cpp	a273b048de89	004f9ff0	Geom_TraverseSweepHulls	100.0	1240
 matched/004fa4d0_Mesh_TraverseEdgeCandidates.cpp	487ad3d11095	004fa4d0	Mesh_TraverseEdgeCandidates	100.0	1080
 matched/004fa920_Singleton_DestroyB.cpp	645a3f7ff14c	004fa920	Singleton_DestroyB	100.0	29
 matched/004fa960_Global_ConstructStaticA.cpp	04518be49889	004fa960	Global_ConstructStaticA	100.0	17
@@ -13651,6 +13652,7 @@ matched/00763200_w_memmove_s.cpp	56846cf8f36f	00763200	w_memmove_s	100.0	49
 matched/00763240_Array_FillDword.cpp	423c28808f77	00763240	Array_FillDword	100.0	46
 matched/00763270_Vec_InsertRange.cpp	0ee99de6ba7b	00763270	Vec_InsertRange	100.0	441
 matched/00763430_Wrap_00763270.cpp	7702aab4929b	00763430	Wrap_00763270	100.0	68
+matched/007634d0_Scene_CollectChildren.cpp	8afebf9db4c3	007634d0	Scene_CollectChildren	21.5	1224
 matched/007639a0_sr_srGameTypeDeathMatch_vf4E.cpp	00da9c190116	007639a0	sr::srGameTypeDeathMatch::vf4E	100.0	24
 matched/007639c0_sr_srGameTypeDeathMatch_vf56.cpp	3b9aafa32366	007639c0	sr::srGameTypeDeathMatch::vf56	100.0	656
 matched/00764470_Singleton_ReleaseF.cpp	5bb83ef80eb2	00764470	Singleton_ReleaseF	100.0	29
@@ -25489,6 +25491,7 @@ matched/00c1cb60_Havok_CheckComponentsEnabled.cpp	423c0469848d	00c1cb60	Havok_Ch
 matched/00c1ce10_Math_ComputeRelativeDotSum.cpp	fc87571d910a	00c1ce10	Math_ComputeRelativeDotSum	99.2	236
 matched/00c1d630_Sort_BodyPairsByDistance.cpp	34e0de4c011d	00c1d630	Sort_BodyPairsByDistance	100.0	237
 matched/00c1d720_Plane_TestPointBehind.cpp	4f69e0920e59	00c1d720	Plane_TestPointBehind	100.0	102
+matched/00c1d790_Collide_TestSegmentSphere.cpp	cd707fc22192	00c1d790	Collide_TestSegmentSphere	55.9	1220
 matched/00c1e230_Ray_IntersectTriangle.cpp	4c9bac43afa4	00c1e230	Ray_IntersectTriangle	48.7	937
 matched/00c1e5e0_Collide_StepStateMachine.cpp	0ea9451b0244	00c1e5e0	Collide_StepStateMachine	100.0	1116
 matched/00c1edb0_Math_WeightedDot6.cpp	25c55ce4a3e3	00c1edb0	Math_WeightedDot6	100.0	207
