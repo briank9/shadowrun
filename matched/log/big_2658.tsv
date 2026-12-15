@@ -1,0 +1,2 @@
+005ff070	99.6	196	60	default	SSE register order on first X normalize and X addition, both 2290 bytes
+006e9f10	58.4	278	60	default	Stack slots and post-hit SSE scheduling differ, 2288 vs 2293 bytes
