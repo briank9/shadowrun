@@ -1,0 +1,3 @@
+00aa98b0	38.5	246	60	/O2 /Gy	real size 888 (TSV 881), cleanup block layout and timer slots differ
+00429460	97.8	193	60	default	register choices after settings and zero return for downloads differ
+00742680	100.0	39	2	default	Id::version() accessor emits mask tests and the shared shift at version 9

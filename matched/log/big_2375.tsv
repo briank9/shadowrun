@@ -1,0 +1,3 @@
+0097fea0	100.0	89	4	/O2 /Gy /EHsc /arch:SSE2	align(64) local, scoped sync guards, volatile reload of manager in dtor gives lea ecx,[eax+0x130]
+0096de50	100.0	81	15	/O2 /Gy /EHsc /arch:SSE2	real size 897 (TSV 884), volatile names pointer and const volatile Get() in first loop
+00be3070	95.1	183	60	/O2 /Gy	884 bytes, loop setup order and x87 operand choices in first rotation and inverse mass differ
