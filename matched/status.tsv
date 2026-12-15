@@ -4265,6 +4265,7 @@ matched/004d7160_Map_FindOrInsertKey.cpp	eb3ad40dcef3	004d7160	Map_FindOrInsertK
 matched/004d7210_Adept_VoiceManager_ctor_dtor.cpp	be077d79d878	004d7210	Adept::VoiceManager::ctor_dtor	100.0	193
 matched/004d79e0_VoiceMgr_UnregisterRemoteTalker.cpp	1312f8a52a52	004d79e0	VoiceMgr_UnregisterRemoteTalker	100.0	698
 matched/004d7ca0_Obj_DestroyAndFree_004d7ca0.cpp	670422f639e0	004d7ca0	Obj_DestroyAndFree_004d7ca0	100.0	50
+matched/004d82f0_Voice_TryPlayLine.cpp	b57d133640c9	004d82f0	Voice_TryPlayLine	22.7	1218
 matched/004d87c0_List_NotifyAllExcept.cpp	79feda92668a	004d87c0	List_NotifyAllExcept	100.0	94
 matched/004d8820_Obj_AllocDefaults.cpp	5279f3964b41	004d8820	Obj_AllocDefaults	100.0	43
 matched/004d8850_std_bad_alloc_ctor_dtor.cpp	716c3e8d73ec	004d8850	std::bad_alloc::ctor_dtor	100.0	253
@@ -10626,6 +10627,7 @@ matched/00670d70_Wrap_PipeInboundStop2.cpp	6a7fd1a62099	00670d70	Wrap_PipeInboun
 matched/00670e00_NetQueue_FlushPackedMessages.cpp	5463c93a997a	00670e00	NetQueue_FlushPackedMessages	29.7	1187
 matched/006712b0_InboundFragment_PopFree.cpp	263a3a736d5d	006712b0	InboundFragment_PopFree	100.0	275
 matched/006713f0_Struct_CopyAssign36.cpp	415195b6d422	006713f0	Struct_CopyAssign36	100.0	54
+matched/00671430_Netlib_InsertInboundFragment.cpp	b641004c5268	00671430	Netlib_InsertInboundFragment	37.9	1217
 matched/00671900_Stream_DrainFragmentsLoop.cpp	68be3dfd3dba	00671900	Stream_DrainFragmentsLoop	97.5	162
 matched/00671a00_Bitstream_WriteHeaderAndBits.cpp	a46b44d35064	00671a00	Bitstream_WriteHeaderAndBits	100.0	33
 matched/00671a30_Obj_ReleaseMembers.cpp	9a9dad1c0c4b	00671a30	Obj_ReleaseMembers	100.0	33
@@ -12595,6 +12597,7 @@ matched/00701440_Wrap_006fe8e0.cpp	a04c8dcbc1d7	00701440	Wrap_006fe8e0	100.0	52
 matched/00701480_sr_srLightManager_vf15.cpp	93cb45a4e615	00701480	sr::srLightManager::vf15	84.4	442
 matched/00701640_sr_srLightManager_vf2D.cpp	3d3ebdcdbdd3	00701640	sr::srLightManager::vf2D	100.0	269
 matched/00701750_Anim_ComputeWeightArray.cpp	35a4dc24c555	00701750	Anim_ComputeWeightArray	100.0	811
+matched/00701a80_Snapshot_FillBuffer.cpp	988bd9de7db3	00701a80	Snapshot_FillBuffer	99.0	1215
 matched/007045b0_Lookup_FindMatchingByKey.cpp	8a8a1bb00481	007045b0	Lookup_FindMatchingByKey	100.0	353
 matched/00704720_sr_srLightManager_vf1B.cpp	1dff8c938b80	00704720	sr::srLightManager::vf1B	100.0	445
 matched/007048e0_Mesh_BuildGridVertices.cpp	35479ae16d35	007048e0	Mesh_BuildGridVertices	98.7	918
