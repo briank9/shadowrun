@@ -1,0 +1,2 @@
+004622d0	100.0	111	14	default	Real size 3905 (TSV 3282) including jump and index tables. Named vtable pointer for label lookup.
+007066b0	87.7	334	60	default	Real size 3311 (TSV 3300) through ret. Same length and frame size. Local slots and handle lookup differ.
