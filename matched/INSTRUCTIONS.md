@@ -599,3 +599,194 @@ write gets rotated (test moved to the bottom), write it with an hkBool-style fla
 - `Elem& n = data[i+1]` keeps `add eax,1`; binding the Vec3 member instead folds it into +0x38 (005f19a0).
 - Templates: handle Resolve + IoResource + ErrorLog -> 0075a3e0 / 0056d440; ClassData -> 0046c080, with `new Vec3[3]` 006d16f0 (/MD).
 - DEAD END 005f19a0: constant 1 kept in ebx for guard + idx+1. Statement order, lock guards, loop wraps, dead stores and LTCG all fail.
+
+## Lessons from 2026-12-14 (big_2503-big_2551)
+### big_2503
+- Constant (e.g. mulsd [0.0]) where a local field should be after d.Length(): original had LTCG - define callee in same file __declspec(noinline) so constant propagates (005c1c90 77->97%).
+- Dot products: write x,y,z in plain order; cl evaluates the 2nd product first.
+- Function-local static guard order = order statics are first touched (static eps before zero-vector accessor inside one forceinline helper).
+- Havok FPU x==x NaN mask with two fld [mem]: compare through `const volatile hkVector4& v = *this`.
+- Mask ANDs: named locals first (c0=a.f(); c1=b.f(); setAnd(c0,c1)) gives `and eax,ebx`; args evaluate right-to-left.
+- x87 `fld s; fld st0; fmul [x]`: pass scalar as by-value hkSimdReal struct (frame slots shift by 4).
+- Unsolved: field copies into two Vec3 locals with late zero stores (~20 variants).
+### big_2506
+- Flag tested `cmp byte` but pushed as dword w/ own 4-byte slot = union{bool b; int i;}: SerBool(&u.b), pass u.i.
+- Duplicated test/je/jmp blocks = explicit gotos, not ?: or bool temps (those give sete).
+- Fields loaded before a vcall arg of varargs log: named locals; decl order picks spill/callee-saved reg.
+- Two serializer count locals sharing a dead arg slot: reuse same `n`.
+- Unsolved 0074de10: original gives 5 block-scoped lock guards + 3 iterators distinct slots; VS2005 /EHsc shares; /EHa unshares but adds state=-1; LTCG-inlined non-inline RemoveCb also unshares. Scratch big_2506_wl_*/lt*.
+- Dead stores of const int counts[4] kept only when the array is inside an inline member fn.
+- `mov al,[p+0x61]; test al,al` polling loop = volatile bool member.
+### big_2511
+- Long serializer chains: script them from asm (one F(n) per lea/push pair); beware lea/push order flips.
+- Big ctor `mov eax,imm` before vptr store goes away if the int member is a one-field struct with its own ctor.
+- Byte member inits after a later lea/push: make the two bytes one sub-object with inline ctor.
+- Pin a body store cl moves past push/add esp with ref form `{ T& q = field; q = v; }` on ONE chosen store.
+- Ref form on double/float keeps order but not the early xmm1 constant load (open, 007111e0).
+- Member list from the unwind map (FuncInfo) works for big ctors.
+- Dead end: x87 hkVector4Util::transformPoints (0xaf2690/0xaf2980) column load vs fmul [c].
+### big_2508
+- `mov edi,[edi+N]; cmp [esp+X],edi` (field into dead pointer's reg): copy field to a local first (int tv = u->f; if (t.v != tv)).
+- `mov eax,[eax]; test eax,eax` then cmp byte reusing known zero = `*(volatile int*)&p->f == 0`.
+- Vec3 copies as 3x movss (not movq) need a user copy ctor; (a - b).Length() temp instead of named Vec3 d fixes a store order.
+- Load order for nav->Find(..., act->flags->f178, 0): World* w = g; Flags* f = act->flags; Nav* n = *w->nav;
+- x87 /fp:precise: `dist > margin + info->target` no rounding; `info->target + margin` stores/reloads; `a + b < dist` reverses compare.
+- By-value inline hkMin2/hkMax2 reproduces fld a; fld b; fcom st1; fstp st1 + stored rounded param.
+- `for (int i = count; --i >= 0; )` gives sub [i],1; jns. Unsolved: original keeps const 1 in edx (sub [i],edx / add [n],edx) - 00b12170.
+### big_2504
+- SOLVES "double-resolve" near-miss (retry 00448d10, 00515360): in IsValid read obj NON-volatile: `Obj* r = 0; if (a == b) r = ((HandleEntry&)e).obj; return r != 0;` - volatile read blocks CSE; also gives cmp [esp+N],edi vs zero reg.
+- thiscall obj ptr kept in edx + mov ecx,edx at call: load __int64 key halves inside a __forceinline helper (unsigned lo = k.lo; hi = k.hi; r->Find2(lo,hi,0)).
+- Lazy log channel `mov eax,[cfg+0x6c]; cmp [ch+4],eax`: inline accessor `level >= Lvl()`.
+- Map walk under guard: use real VS2005 <map> (_SECURE_SCL 0, /MD) with Guard{Cache* c; Map::iterator it;} ++g.it; hand-written _Inc needs static Min() helper.
+- x87 `s *= d` loading d first = s.setMul4(d, s), not s.mul4(d).
+- Dead end: x87 commutative operand order (Havok solver family 0xc07aa0-0xc0a580); dummy self-stores/setAdd3 vs add3 only toggle some.
+### big_2509
+- cvtsd2ss vs cvtpd2ps and xmm assignment follow xmm allocation order: copy into named locals first (`float z = g_zero;`, `Vec3 op(o->pos);` user copy ctor) - 008700a0 to 100%.
+- p->VirtualFn(q->Get(i)) loads vptr before the arg call; for vptr after: `int v = q->Get(i); p->VirtualFn(v);`.
+- `if (G) { T* p = G; }` merges loads (mov eax,[G]; ...; mov edi,eax); `T* p = G; if (p)` keeps p in edi from start.
+- Out-param local in own {} block lets a later spilled float reuse its slot.
+- `t = (float)fmod(t / k, a)` as one expression drops an x87 temp store/reload.
+- Sunk callee-saved pushes vs full prologue: went away once ebx/ebp also used in the tail (hoist an arg load into ebx). Root cause unknown.
+- int->float compares (cvtss2sd+comisd): `m < lo` vs `lo > m` picks which xmm holds which operand.
+- Unsolved: f1c += y conversion order (00799b50); `this` cached in ebx in tail (008507b0).
+### big_2512
+- SSE2 sums of float products are reordered by content (term order, casts, arrays don't matter). Each product in its own `double dN = a*b;` temp: 006a5c30 62% -> 96.7%. Which product first is still content-fixed.
+- Float vs 0.0f literal can give comiss [zero]; non-representable 0.0001f gives cvtss2sd + comisd vs double const.
+- Original `cvtss2sd xmm,[esp+N]` Vec3 reloads (memory-homed Vec3 locals) vs our SRA'd registers: struct/array/union/operator/out-ptr/fp:fast/ltcg all fail. Hypothesis: Vec3 math from another TU inlined at link time (untested).
+- Vec3 with user dtor blocks by-value operator inlining (memory locals but real calls).
+- `dir.y = k * 0.0` (double literal) reproduces mulsd [0.0] on a previously zeroed component.
+- Table slot index: 3 uses via local `int slot = cell.pad;` (ebx) + last use as cell.pad direct reproduces mixed reg/reload.
+### big_2507
+- Stack slot sharing follows {} scopes: wrap frame/motors[]/index ints in a block, `hkBool motorsActive = false;` before it, assigned inside (= false store dropped) - 00a9da40.
+- Handle-resolve copy: 8-byte `volatile HandleEntry e` (not 12-byte HandleCopy) fixed frame. Retry sister 00851270 (96.1%, frame 16 off; World vtable maybe missing 0x30 slots: GetHandle 0x25c, Find 0x278).
+- check.py did NOT flag vtable-offset diffs in `mov eax,[edx+0x154]` rows; rc_bad.py <file> <hexaddr> did.
+- `if (A) r = f(p->a,0) ?: f(p->a,1); else if (B) ...; if (r) Add(r);` gives tail-merged shared second call.
+- Vector with w in separate slot from xyz: three negated members + separate `float nw`.
+- __forceinline Set(t, A, B) loads params before body stores (array element read twice).
+### big_2510
+- `and esi,0x7fffffff` on spilled float = Abs(float) via int mask; `cvtps2pd; andpd; cvtsd2ss` = (float)fabs(x) with #pragma intrinsic(fabs). Both can coexist.
+- movss float consts (0, 0.5, 1, 1e-4) = extern const float copied into locals; -0.0 load + subss = -one.
+- In-place member Normalize() { inv = 1.0/Length(); x = inv*x; ...} fixed mulsd order; by-value Normalized() swaps it.
+- Two branches sharing a tail of stores: assign float rx,ry,rz per branch, store once (Vec3 r merges into memory).
+- Ctor member zeroed after InitializeCriticalSection at [cs+0x18] = own lock struct { int c[6]; int n; Lock(){Init(c); n=0;} }.
+- Array stores sharing a slot with a loop spill = array declared inside the loop (volatile keeps stores, doesn't fix overlap).
+- Don't move a `Vec3 q = s*c` temp into a ~95% function: 95% -> 11%. Keep component-wise stores.
+### big_2505
+- `if (r >= 0) { if (r < 0) r = 0; else if (r > 1) r = 1; }` keeps the redundant inner <0 test only via forceinline `Clamp(float& v, const float& lo, const float& hi)`.
+- Bit test reloaded+retested (and edx,1; cmp edx,1): write (x & 1) twice in the condition, not a local.
+- Register-ABI static callees: cl picks reg params from the callee BODY; use the real Havok bodies (writePodArray/writePointers/getArraySize) for original eax/edx/ecx/ebx/edi conventions. Retry 00b51300 (10%) with real writePointers body.
+- Rotated loop reg-arg moves issued in fixed order; inline wrapper moves a field load above an earlier call.
+- volatile byte read = mov al + movzx, never single movzx from memory.
+- Two zero stores (byte + dword) in a hot loop make cl keep 0 in ebx function-wide (00670e00 dead end).
+- hkObjectCopier (0xb51xxx) switch case layout = source order: 1-18, 30, 24, 19, 20/21/29, 22/23/26/27, 25, 28, default.
+- 00b517a0 99.8% relies on _ReadWriteBarrier() (not natural source; 83.4% without). matched/scratch/big_2505_view.py = check.py that disassembles past jump-table $LN labels.
+### big_2515
+- 00b4ef60 is Havok hkVersionRegistry::getVersionPath (unnamed Havok fn in big queue). `hkArray<int> parent(n, -1)` as default init + inlined setSize(n, fill) gives the do-while fill with one n>0 test.
+- Data stored before vptr in a polymorphic local = data in a non-polymorphic base with no padding (vptr still at 0); set fields in base ctor body in asm store order.
+- Objects in then/else of one `if` get separate slots; consecutive `if`s share; a full-expression temporary sits at enclosing scope and pushes siblings to new slot.
+- Big inlined tail moved into a non-inlined member reproduced cross-jump merging (0043e8d0); __forceinline duplicates every copy.
+- 0043e8d0: 4 of 7 log channels call out-of-line Enabled (0x43e760) = a second out-of-line Enabled in the same file, not inline budget.
+### big_2516
+- Look for sister files first: 004f9ff0 was a near-copy of 004fa4d0 (inline margin clamp + extern const float g_zero).
+- 00c1d790 (Havok simplex solve1d) = the "Single" callee 00c1e5e0 declares; static noinline decl in same file as caller gives esi/eax/edi + stack ABI.
+- x87 /O2: fstp [tmp]; fld [tmp] on one shared slot = x87 stack-depth spills, not rounding; naming/inlining one float local reshuffles everything (18-56% swings).
+- x87 product operand order (setCross) is canonicalised.
+- Real STL vector::push_back inlined in an `and esp,-16` frame gives 3 iterator-tag byte stores; frame moves in 16-byte steps; reusing one pointer var (t = (Obj*)GetChild(1)) shares a slot.
+- Open: 007634d0 second loop's list pointer in first loop's `m` slot (+0x10).
+### big_2513
+- 00b8ea8b = 28-vertex twin of 00b8e5f5 (Layout::BuildUvMatrix), matched first compile; other x87 /O1 Matrix_Build* near 0xb8e may be twins.
+- SSE2 commutative a*b+c*d+e*f: order fixed by compiler, but leaf FORM changes it (m.m[i][j] vs __forceinline operator()(i,j)). Multi-function sink (one .obj, many variants, per-element scoring) + coordinate search: 00515b20 66.6% -> 98.3%. Scripts: matched/scratch/big_2513_sink.py, big_2513_cd.py, big_2513_cd2.py, big_2513_pair.py.
+- UserIdentifier copy (vptr + null-checked IdKey base copy) needs __forceinline user copy ctor; slot sharing needs copies as by-value params of an inline wrapper (inline bool Has(UserIdentifier u)).
+- Three localized-string branches `const wchar_t* t[11] = {...}; f(h, t[g_lang]);` tail-merge and share one array slot.
+### big_2517
+- Dead stores to a non-escaping by-value local: put it in one struct with a second address-taken object constructed late via placement new into an int buffer (00687630).
+- Polymorphic base vptr store survives; make the base non-virtual so only the leaf vptr is stored.
+- `movzx eax,word [x]; cmp ax,bx` vs `cmp word [x],bx`: read via inline accessor (e->Count()).
+- `float d; if (a > b) d = a - b; else d = b - a;` hoists cvtps2pd above the branch; ?: converts in each branch.
+- `sA -= unsignedVal;` directly gives x87 fild chain; `float s = (float)u;` temp moves it to SSE.
+- Havok new via hkThreadMemory::getInstance() as forceinline static calls TlsGetValue before arg pushes (008f9630 98.4 -> 99.5).
+- Calling lock/world through inline helper drops `mov [esp+N],esp` hkBool temp save; call directly.
+- Dead end: this-vs-other ebx/edi/ebp swaps (008f9630, 0077a8e0).
+### big_2514
+- Separate `add eax,ecx; lea ecx,[eax+0x90]` before thiscall on &table[i].member = inline `Entry* EntryAt(int i) { return &entries[i]; }`; direct entries[i].m folds to one lea.
+- Log-call arg eval order: read fields via tiny inline accessors (Lead(), Id(), Conn()) so they evaluate right-to-left between calls.
+- Several function-local statics sharing one guard (bits 1,2,4..) = one macro expanded several times; guard-bit order = source order. Name()/Enabled() out of line at only some sites = inline budget: declare separate extern XxxOOL() for those sites.
+- Lazy-log `mov eax,[cfg+0x20c]; cmp [p+8],eax` needs `int lv = p->cfg->level; if (p->level >= lv)`; later sites may use plain form (two macro variants).
+- SSE2 float += : `inline void Acc(float* p, const float* q) { *p = *p + *q; }` stops next-field preload (96.8 -> 99.0).
+- `and esp,-16` frames: deduce align(16) locals from offsets; buffers need __declspec(align(16)).
+- 004d82f0: ltcg.py reproduced the idx clamp exactly -> game's /GL regalloc likely explains remaining diffs.
+### big_2528
+- SSE2 float member copy as movss (not fld/fstp): via named local `float t = g->f; m = t;`.
+- One of several identical inlined Array::Resize loops reassociating: change the code AFTER it (`const Vec3& v = arr.data[0];` or `int cnt = n; arr.Resize(cnt);`).
+- Early-exit block right after `cmp cap,0; jne` = `if (arr.capacity == 0) return;`; `if (cap != 0) {...}` puts it at the end.
+- HUD*::vf01 family: Base::vf01(s, Version(key, g_table), ctx) gives lea ecx,[esp+N] w/ Version temp in dead arg slot; function-local static Vec4/Vec2 with memberwise operator=. 0090c1a0 matched first compile from 0079e9a0.
+- Dead end: x87 Havok 00afe240 (6 eager float loads before branch, popped via fstp st(n)).
+- x87 `test ah,0x41; jp` = `if (!(d >= a * 0.999)) return;`.
+### big_2529
+- Inlined msg ctor: member vptr store before data copy and name[0]=0 last = member ctor only sets vptr; id copy + name[0]=0 in Init() from outer ctor body after addr = a.
+- Null-checked base conversion (test; je; add eax,0x48) mid-store-run when ctor param is the derived pointer and conversion happens inside the ctor.
+- name loaded into callee-saved reg before OOL c->Name() log arg: copy to local first (`const char* n = name;`) - fixed whole regalloc incl. 0-in-edi (0064ae20).
+- Out-floats of different calls sharing slots = separate locals in disjoint {} scopes.
+- `if (time < limit)` no local loads time first; `float lim = limit;` loads limit first.
+- WS release in custom Array/Vec (0x4924a0 family): `if (s) { if (InterlockedDecrement(Rc()) == 0) Free(Rc()); }` with inline Free (99.8% vs 30% for tw2_arrhead form).
+### big_2538
+- Missing state=-1 store before a local Array's inline dtor: declare the free function (Mem_FreeOrRelease) throw(); ~Array() throw() alone isn't enough. Same for OOL ~WString() throw() (0x40114f).
+- movss + cvtps2pd constant load = extern const float; read into a local early (float two = g_Two;).
+- Late store run "load z,y,x; push; store x,y,z": read values into locals after the matrix, then assign.
+- Vec3(a,b,c) ctor + explicit memberwise operator= gives x,z,y store order.
+- Commutative SSE p.y*a + p.x*b: named double temp (double t; t = p->y*m;) fixes it.
+- Branch tails pushing literal 0s then jumping into another's vcall pushes: write whole tail in each branch, let cl tail-merge.
+- `mov ecx,[base]; mov eax,[idx]; sub eax,ecx`: copy field to local first (int b = base; int i = m->idx - b;).
+### big_2532
+- Obfuscated PVal 0x18 bytes (key, flag, a@+0xc, b, enc@+0x14); `(~enc & key) | (~key & enc)` loads enc first; Get() must be __forceinline.
+- Kept self-store `movss [x],xmm0` in min/ternary = result into NEW variable (float cap = m==0 ? lim : (lim<m ? lim : m);).
+- pos.y *= 2 stored before diff using old pos.y: Vec3 p0 = pos; build Vec3 t2; pos.y *= 2.0; diff from p0 (00816c00 56->65%).
+- `fstp dword; fld dword` after subtraction = named float local rounding (float d = A - B;) - 00c0bd10 65->93.5%.
+- Local copy only for &-taking call (int u = f; Call(&u)) does not share slot with later locals in our build (original does) - open.
+- 0xc0b region x87 Havok solver = near copy of 00c084c0; commutative order hash-like.
+### big_2531
+- `lea r,[i*K + g]` then [r+0x1343c] etc. = struct of arrays via pointer: `Lobby* const L = &g_lobby; L->arr[i]` (direct g_lobby.arr[i] folds offset into reloc).
+- Loads in inner-loop preheader after the inner guard: put them in the inner loop body (LICM lifts one level).
+- Float loads hoisted despite float stores in loop: __restrict on output pointer param (ignored on references, C4227).
+- Pointer kept in callee-saved reg across a call: copy to named local first (unsigned char* data = buffer.data; p = data + f();) 74 -> 93%.
+- Slot rewritten to 0 each iteration, read in one branch: volatile int x = 0; in loop body.
+- if/else each building own args before one shared call: write full call in both branches (ternary arg gives one call) 53.8 -> 90.1%.
+- List loop with begin/end in stack slots: small Iter struct (ctor, !=, ++, *).
+- Dead ends: x87 mul4 operand order + fld st(1) broadcast copy (00bef750); slot sharing of byte in dead temp / index temp with iterator slot.
+### big_2530
+- Double field copied via inline accessor (Now(){return g->now;}) = movsd; direct x = g->now = fld/fstp.
+- Keep value in callee-saved reg across a call: read field into plain local before call, copy into address-taken local after.
+- `bool b = f(); if (b)`, named temps (unsigned short pid = p->id;) and inline accessors (Idx()) change eax/ecx/edx naming and ebx choice.
+- Byte-local stack slots ignore decl order/names; only {} scopes and inline by-value params change them.
+- VS2005 fully unrolls a top-level 2-iteration small loop; bigger body or nested stays rolled. Hoisted invariants in x87, loop body in SSE.
+- Unfolded (lo - hi) with locals lo=0, hi=1 reproduces fldz; fld st0; fld1; fsub.
+- Loop invariants as named locals before loop; Vec4 vectors[2] array instead of two Vec4s fixed frame offsets.
+- A double member pads the vptr to 8 bytes (all offsets +8).
+### big_2549
+- Whole offset vector computed then subtracted: `Vec3 t = u->pos; t.y = height + t.y;` with user memberwise copy ctor (without it: movq via stack).
+- Base ending on odd byte (flags 0x441..0x448) pads to 4: derived members start at padded size (0x44c).
+- Hoisting a global arg into a named local moves its load above a flag test; inline arg keeps it after.
+- 160-slot vtables: run rc_bad.py and read raw displacement bytes; scored diff hides wrong slots.
+### big_2545
+- 8-byte array element with inline zero ctor `struct R { __int64 v; R():v(0){} }` gives mov [p],0; mov [p+4],0; rep movsd in new R[n]; int a,b gives a store loop; new T[n]() gives memset.
+- /O1 x87: `goto done;` before shared tail decides which branch keeps the tail copy (00b8d332 88 -> 99.8%).
+- /O1 x87: a > b = fld a; fcomp b; test ah,0x41; a < b = test ah,5; jp. Float struct with unused 3rd field reproduces local layout gaps.
+- x87 compare operand order follows inline Div helper sides (left computed/stored first).
+- Handle-table loads before inline ctor zero stores: split resolve (volatile q loads, then Record cur;, then Finish(o,t,h) helper).
+- Field loads ahead of a call result's store: keep call result in a local first.
+- Unsolved: fresh xor esi,esi vs reuse of ebx=0 for u64 high zero (00980ca0) - "0 kept in ebx" family.
+### big_2544
+- x87 /O1 (XUI): temp stored into a dead param's home = source reused the param (y1 = (y1-a)/b; y0 = ModF(y1,&y0);); out-param in a param slot = write through it (unsigned& a2 = *(unsigned*)&y0;).
+- (int)(float)floor(x) with float store+reload before _ftol2: inline (float)floor((double)x) or inline FloorF returning a volatile float r; `cond ? (int)CeilF(t) : (int)FloorF(t)`.
+- Game Array ctor: one inline throwing operator new[](size, AllocDesc&) - cl calls it (0x4010e1) at some sites, inlines (0x4665d0 + throw) at others; write once, let cl decide.
+- eh-vector new[] with no EH state store needs NO placement operator delete[].
+- Reserve `mov eax,[cap]; cmp eax,n` = int cap = arr.capacity; if (n > cap); memory form = if (n > arr.capacity). Same Vec may need both.
+- Dead ends: SSE2 float sum ordering (004f95b0); SIB base/index order in strength-reduced 16-byte copy loop (004bacc0).
+### big_2548
+- 007f8020 = copy of sister 007fd850 (srEvent::vf01); Finder temp lands in dead ctx param slot only inside its own {} block.
+- SSE2 scalar cvtss2sd [mem] / cvtsd2ss (vs our movss+cvtps2pd / cvtpd2ps): __declspec(noinline) in-file definitions of callees taking a local's address (DirVec ctor, push_back) - 72% vs 47%.
+- Mixed cvtsd2ss/cvtpd2ps in one Vec3 scale follows the mulsd destination register; inline member `dir *= s` fixes it. Packed vs scalar narrowing depends on whether the upper half holds a known-valid double.
+- Same inline accessor for a repeated global chain (Tables()->layers[cell->Layer()]) at every use: +5.5%.
+- Store order: set v.color before pos fields in source (+3.7%).
+- ltcg.py build of 00608700 hung >5 min (stopped).
+- Open 00608700: original reads cell->idx before spilling this, table ptr in edx.
