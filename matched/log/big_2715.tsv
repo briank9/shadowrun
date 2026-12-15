@@ -1,0 +1,2 @@
+008f33c0	28.2	273	60	/O2 /Gy /EHsc /arch:SSE2 /MD	4288 vs 4315 bytes, frustum edge and corner stack slots and endpoint stores differ
+0088f550	65.2	315	60	/O2 /Gy /EHsc /arch:SSE2 /MD	4372 vs 4344 bytes (4337 listed), stack slots and second model array resize registers differ
