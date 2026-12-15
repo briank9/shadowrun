@@ -1,0 +1,3 @@
+005e2930	91.7	205	60	default	real size 1022 (TSV 1014). Loop entry uses movss plus cvtps2pd for delta.y. Alignment, reload order and time output slot differ.
+004749c0	100.0	70	14	default	Distinct Slice type and explicit string release on success model the two uninlined destructors. Original compares the http prefix by pointer.
+004acba0	99.6	212	60	default	Only four bytes differ at elapsed += dt (xmm0/xmm1 swapped, cvtsd2ss instead of cvtpd2ps).
