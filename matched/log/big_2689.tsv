@@ -1,0 +1,3 @@
+0076c420	53.4	265	60	default	3712 vs 3768 with jump tables (TSV 2973), merged string cleanup and switch offsets differ
+005f3f00	43.0	316	46	/O2 /Gy /EHsc /arch:SSE2 /MD	2975 vs 2990 bytes (TSV 2978), stack slots, loop alignment and register allocation differ
+007b1a30	92.9	214	60	default	2981 bytes both, XMM operand order and shared multiply tails differ

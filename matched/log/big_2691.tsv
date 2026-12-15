@@ -1,0 +1,2 @@
+007cef10	72.9	282	58	default	Different string stack slots and register choices. Packed job tags use shifts vs high byte moves. 3057 vs 3059 bytes.
+00970dd0	78.5	341	60	default	Empty list dispatch placed earlier and cleanup loop registers differ. 3065 vs 3096 bytes through ret (Ghidra 3085).
