@@ -1,0 +1,57 @@
+// STATUS: 97.9% SSE operand order differs in vector rotation and the last cross product
+#include <math.h>
+struct Vec3 {
+    float x, y, z;
+    Vec3& operator=(const Vec3& v) {
+        x = v.x; y = v.y; z = v.z;
+        return *this;
+    }
+    float Length() const { return sqrtf(x*x + y*y + z*z); }
+    void Normalize() {
+        float s = 1.0f / Length();
+        x *= s;
+        y *= s;
+        z *= s;
+    }
+    void SetNormalized(const Vec3& v) {
+        float s = 1.0f / v.Length();
+        float vx = v.x;
+        x = vx * s;
+        y = v.y * s;
+        z = v.z * s;
+    }
+    void SetCross(const Vec3& a, const Vec3& b) {
+        x = a.y * b.z - a.z * b.y;
+        y = a.z * b.x - a.x * b.z;
+        z = a.x * b.y - a.y * b.x;
+    }
+};
+struct State { Vec3 a, b; };
+struct Basis {
+    Vec3 a, b, c;
+    void Rotate(Vec3& out, const Vec3& v) const {
+        const Vec3 &t = v, &u = a, &w = b;
+        out.x = u.x * t.x + w.x * t.y + c.x * t.z;
+        out.y = u.y * t.x + w.y * t.y + c.y * t.z;
+        out.z = u.z * t.x + w.z * t.y + c.z * t.z;
+    }
+    void Orthonormalize() {
+        a.Normalize();
+        b.SetNormalized(b);
+        c.SetCross(a, b);
+    }
+};
+void Integrator_ExpBlend(float, Basis&, State&, const Basis&, const State&, void*, void*); // 0xbc4cc0
+
+// FUNCTION: 00bc5900
+void Physics_IntegrateFrameState(float dt, State& state, void* p, void* q,
+                                 const Basis& rotation, State& out, Basis& frame)
+{
+    State previous;
+    previous.b = state.b;
+    previous.a = state.a;
+    Integrator_ExpBlend(dt, frame, state, rotation, previous, p, q);
+    rotation.Rotate(out.a, state.a);
+    rotation.Rotate(out.b, state.b);
+    frame.Orthonormalize();
+}
