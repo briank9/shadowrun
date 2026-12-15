@@ -1,0 +1,3 @@
+00698540	99.1	276	60	default	Both messages use 32-wide-character tags for /GS layout, this and name shadow slots exchanged
+00738570	99.1	166	60	default	Reference to array capacity and explicit Slot(4) match both copy loops, eax/ecx differ on final defaults
+0074ad20	90.4	185	60	default	Aligned UserId base matches list sort, first loop differs on add versus lea/test and width of recent flag

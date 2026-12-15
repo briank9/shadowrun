@@ -1,0 +1,3 @@
+00605ef0	50.0	187	60	/O2 /Gy /EHsc /arch:SSE2 /MD	real size 1093 (TSV 1082), link scan and flag copy registers shift vector append paths
+00937430	97.9	158	60	/O2 /Gy /EHsc /arch:SSE2 /MD	real size 1089 (TSV 1082), SSE operand and instruction order for frame position
+00b05b00	100.0	119	39	/O2 /Gy	Local weight vector and named double first product in dot3 matched x87 ordering
