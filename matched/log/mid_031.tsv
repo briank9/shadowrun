@@ -1,0 +1,15 @@
+00674300	100.0	11	1	default	Float result reuses dead name argument
+0068cde0	100.0	11	1	default	Invoke virtual via local pointer to global connection
+006a5320	100.0	0	0	default	Already matched
+0077d7a0	100.0	12	1	default	Virtual target callbacks then qualified base call
+007822f0	100.0	13	1	default	Float product then division and double half
+0079fe60	100.0	6	1	default	Copy eleven floats explicitly
+008a2ba0	100.0	15	2	default	Pair copy ctor permits constructing Entry directly in parameter slot
+00940ce0	100.0	16	1	default	Checked indexed handle then notify before updating state
+0097b050	100.0	10	1	default	Two-case switch plus pointer conditional
+00a4ea10	100.0	23	3	/O2 /Gy	Inline case conversion and return string from header text
+00a4ea60	100.0	7	1	/O2 /Gy	Lowercase copy counterpart of 00a4ea10
+00af7d10	100.0	19	2	/O2 /Gy	Static helper input first output second gives ecx and eax
+00b4ecc0	100.0	13	1	/O2 /Gy	Static class list helper with Layout and ClassMap locals
+00b55a60	100.0	9	1	default	Read name once and return indexed entry after comparison
+00b74098	100.0	18	1	/O1 /Oy- /Gy	Index descriptor by unsigned ID and add byte offset to this

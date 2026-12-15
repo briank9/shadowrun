@@ -1,0 +1,15 @@
+005bca70	100.0	0	0	default	Already MATCH.
+005bcac0	100.0	0	0	default	Already MATCH.
+005bcb10	100.0	0	0	default	Already MATCH.
+005bcb60	100.0	0	0	default	Already MATCH.
+005f0760	100.0	12	1	default	Volatile type selects state, one float return local.
+0060a0b0	100.0	21	2	default	Short refcount, separate decrement and zero test inside inline member.
+0062f8c0	100.0	17	2	default	Mask the high 16 bits again after the 48 bit shift.
+00630061	0.0	13	0	-	Mid-function tail of 0062ffe0, real size 201 (TSV 129), direct jump at 0063005d.
+00637a00	100.0	16	1	default	UserIdentifier copy from pointer with Index and Moniker bases.
+00641480	100.0	17	1	default	Timestamp returned by value with a default constructor.
+00646e20	100.0	24	1	default	Real size 324 (TSV 72), four-case switch with inline mode wrappers.
+00674a10	100.0	8	1	default	Prefix decrement, imported CloseHandle and shutdown calls.
+00678980	100.0	18	1	default	COM stdcall GetBackBuffer and Release around D3DX save.
+00682480	100.0	0	0	default	Already MATCH.
+0068d9a0	100.0	0	0	default	Already MATCH.

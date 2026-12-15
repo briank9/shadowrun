@@ -1,0 +1,15 @@
+00476b70	100.0	9	1	default	MATCH refcounted string assignment, imported increment tail call
+00481dd0	100.0	0	0	-	Already MATCH, unchanged
+0048d650	100.0	14	2	default	MATCH switch with path.Str() for both Win32 calls
+0049bb60	100.0	14	5	default	MATCH base ctor, zeroing members and final volatile count
+004b8410	100.0	7	1	default	MATCH postincrement and float arguments for first reference
+004cf160	100.0	8	1	default	MATCH two float copy loops unrolled in order
+004dd780	100.0	0	0	-	Already MATCH, unchanged
+00534f50	100.0	9	1	default	MATCH virtual dtor, direct vf01 and stdcall releases
+00543400	100.0	22	3	default	MATCH pool allocation, nothrow base and Drawable options
+005434c0	100.0	11	1	default	MATCH renderer SetSurface option converted to int as in Canvas vf11
+005691a0	100.0	15	1	default	MATCH six cube faces and mip adjustment via float(bytes) * 1.333333f
+0058d200	100.0	0	0	-	Already MATCH, unchanged
+005943d0	100.0	8	1	default	MATCH array of 16 slots each containing three constructed items
+00599db0	100.0	12	1	default	MATCH pool allocation and inlined State_nullLower ctor
+00599fe0	100.0	13	1	default	MATCH State_nullLower twin, field_24 initialized to zero

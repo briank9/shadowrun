@@ -1,0 +1,15 @@
+00b755f3	100.0	13	1	/O1 /Gy	Volatile page pointers keep lookup separate from address addition
+00b80be9	100.0	12	1	/O1 /Oy- /Gy	UpdateNormalStates is a member of the resolved element
+00b88416	100.0	11	2	/O1 /Gy	Point on the left of all comparisons fixes x87 load order
+00b945cf	100.0	10	1	/O1 /Gy	Copy one wchar and append terminator
+00b9e021	100.0	8	1	/O1 /Gy	Intrinsic wcslen under /O1 and zero length for null text
+00b9ffd9	100.0	15	2	/O1 /Oy- /Gy	COM virtual slot 8 with missing-table return after success block
+00ba755a	100.0	9	1	/O1 /Gy	Forceinline clear helper takes each entry by reference
+00bcdd60	100.0	16	1	/O2 /Gy /EHsc /arch:SSE2	Empty virtual destructor with buffer and name member destructors
+00419930	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	existing MATCH
+0042eec0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	existing MATCH
+0043a150	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	existing MATCH
+0043edd0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	existing MATCH
+00446150	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	existing MATCH
+004605e0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	existing MATCH
+00473330	100.0	11	1	/O2 /Gy /EHsc /arch:SSE2	Int64 tick local by reference followed by thiscall worker
