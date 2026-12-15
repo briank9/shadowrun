@@ -1,0 +1,3 @@
+007668f0	100.0	140	26	default	Extraction outcome. Cache team before Notify and copy each Pair by value. 2084 bytes with switch (TSV 1176).
+008b4fd0	100.0	85	16	default	Extraction orders. GetValue() takes no args, SetId takes nine. Inline SetColor(const Color&) fixes register order.
+00759e20	100.0	76	7	/O2 /Gy /EHsc /arch:SSE2 /MD	srGameType ctor. Returning int& from counters operator[] preserves store order.

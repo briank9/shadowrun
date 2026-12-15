@@ -1,0 +1,3 @@
+0098a5d0	91.2	303	60	/O2 /Gy	Real size 1498 incl switch tables (TSV 1168). Return-type switch merges variant stores into different byref targets and shifts tables by four bytes
+00a98100	100.0	73	8	/O2 /Gy	Named offset accessor reference fixes the stack lifetime. Passing out.size by value to the allocator reproduces tracker dispatch
+00806730	100.0	74	11	default	Separate frame-position assignment and component updates avoid rounded vector temporaries and preserve SSE2 scheduling
