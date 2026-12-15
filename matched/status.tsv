@@ -13263,6 +13263,7 @@ matched/0073feb0_Wrap_SendCode3Variant.cpp	be147a8d305f	0073feb0	Wrap_SendCode3V
 matched/0073fee0_Wrap_DispatchType3.cpp	41d19103caa8	0073fee0	Wrap_DispatchType3	100.0	34
 matched/0073ff10_Serialize_EntryCountAndFields.cpp	5ad1628b2203	0073ff10	Serialize_EntryCountAndFields	100.0	94
 matched/0073ff70_Getter_CheckSlotFlag0xA3.cpp	1da2a326b656	0073ff70	Getter_CheckSlotFlag0xA3	100.0	46
+matched/0073ffa0_Serialize_FieldsToStream.cpp	3a4cd9e2ab9c	0073ffa0	Serialize_FieldsToStream	98.0	1268
 matched/007404f0_Ptr_CopyAssignRefcounted.cpp	8bc2b6d677ed	007404f0	Ptr_CopyAssignRefcounted	100.0	85
 matched/00740550_Vec8_ResizeCopy.cpp	43f5ed58c7ad	00740550	Vec8_ResizeCopy	100.0	199
 matched/007408c0_Vec_ResizeDropTail16.cpp	485c97ef6e5c	007408c0	Vec_ResizeDropTail16	100.0	335
@@ -13987,6 +13988,7 @@ matched/0077d610_Class_CopyCtor.cpp	53938d8a5f50	0077d610	Class_CopyCtor	100.0	7
 matched/0077d6a0_std_bad_alloc_ctor_dtor.cpp	6b0a5e39e373	0077d6a0	std::bad_alloc::ctor_dtor	100.0	253
 matched/0077d7a0_TestNode_SetFlagAndUpdate.cpp	f22ac8a73af9	0077d7a0	TestNode_SetFlagAndUpdate	100.0	71
 matched/0077d7f0_Actor_SetActiveState.cpp	d9a208778830	0077d7f0	Actor_SetActiveState	77.0	287
+matched/0077d910_sr_srPlayer_vf2B.cpp	ffe72101366a	0077d910	sr::srPlayer::vf2B	100.0	1269
 matched/0077de10_sr_srPlayer_vf33.cpp	f09d401b6da8	0077de10	sr::srPlayer::vf33	100.0	393
 matched/0077dfa0_Obj_IsReadyForUpdate.cpp	29de25d0a5e2	0077dfa0	Obj_IsReadyForUpdate	100.0	73
 matched/0077dff0_sr__srPlayer__vf57.cpp	a55caf8f0a3e	0077dff0	sr::srPlayer::vf57	100.0	92
@@ -18741,6 +18743,7 @@ matched/008bd8e0_Global_ResetAndDestroy.cpp	7e8a2892fe16	008bd8e0	Global_ResetAn
 matched/008bd940_std_bad_alloc_ctor_dtor.cpp	d7cbe374b732	008bd940	std::bad_alloc::ctor_dtor	100.0	88
 matched/008bd9a0_Obj_DeletingDestructorB.cpp	cb78ad6fe185	008bd9a0	Obj_DeletingDestructorB	100.0	33
 matched/008bef80_Singleton_ReleaseGlobal.cpp	19598c78018a	008bef80	Singleton_ReleaseGlobal	100.0	42
+matched/008befb0_Render_BuildViewTransform.cpp	3b3f5807671e	008befb0	Render_BuildViewTransform	20.6	1274
 matched/008bf4b0_Obj_DumpStateToLog.cpp	e822c23ea5b5	008bf4b0	Obj_DumpStateToLog	100.0	144
 matched/008bf540_Singleton_DestroyJ.cpp	1aca92a04e05	008bf540	Singleton_DestroyJ	100.0	29
 matched/008bf570_sr_ReloadComboHolder_vf0D.cpp	078d6d94b741	008bf570	sr::ReloadComboHolder::vf0D	100.0	28
