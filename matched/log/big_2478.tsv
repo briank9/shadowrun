@@ -1,0 +1,3 @@
+008101b0	100.0	150	24	default	Named movement decision keeps branches in order, pending before last matches timer stores
+00ae8890	100.0	42	4	/O2 /Gy /GS-	Stack resident culler with inlined plane query and no stack cookie matches 00aeec00 caller variant
+004b1030	100.0	37	2	default	Declaring count before base load keeps version temporary off argument slots and restores frame size

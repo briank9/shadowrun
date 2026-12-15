@@ -1,0 +1,3 @@
+004a6800	100.0	89	18	/Od /arch:SSE2	Blend weight, real size 1176 (TSV 1106) with switch table. Threshold on the left fixes load order. Local names control the five outer slots.
+00954b50	100.0	259	31	default	Inline blend constructor and handle array reproduce the unwind stores. Set the blend weight after f400 to restore the XMM schedule.
+0080b500	100.0	196	15	default	Inline world accessor restores EBX spill. Keep the frame pointer and take the position reference at the distance call for correct temporary slots.

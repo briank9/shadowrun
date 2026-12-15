@@ -1,0 +1,3 @@
+005de8f0	62.8	199	60	default	Local copies of cell indices recover prologue, SSE spills differ during flight time calculations
+0066d790	93.0	207	60	default	Ring Empty helper restores loop layout, logger preloads recover write order, time slots still differ
+006faae0	100.0	99	21	default	Named Point references before assignment reproduce reordered y writes in first unrolled iteration

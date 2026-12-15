@@ -1,0 +1,3 @@
+00527950	100.0	180	58	default	FromMatrix noalias and double y term in transformed z reproduce inlined inverse and pose, checker includes six-byte epilogue
+0065bca0	76.0	186	60	default	ID base before Moniker reproduces both casts, /GS slots, peer insertion and log index timing differ
+007fd850	100.0	100	24	default	Resource ID pointer local, 64-bit ID checks, volatile handle snapshot, checker includes six-byte epilogue
