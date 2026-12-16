@@ -1,4 +1,4 @@
-// STATUS: 99.4% only diff: commutative addsd role swap in best->next = started + 5.0 + RandUnit() (original adds into the started+5 register)
+// STATUS: MATCH
 int Rand_NextWord();                         // 0x487f60
 extern const float g_randScale;              // 0x126e4b8
 inline float RandUnit() {
@@ -108,25 +108,28 @@ bool srSquad::vf32() {
       } while (p != last);
       if (!best) break;
       Unit* u = Pick(best);
-      if (!u) {
+      if (u) {
+        Color c;
+        c.Set(0xfc);
+        Threat* t = u->TryAdd(best, &c, g_threatRange, 3, 0, 0.0f);
+        if (!t) {
+          double now = g_clock->time;
+          best->next = now + 2.0 + RandUnit() * 2.0;
+          break;
+        }
+        t->active = true;
+        best->engaged = true;
+        best->started = g_clock->time;
+        float delay = RandUnit();
+        best->next = best->started + 5.0;
+        best->next += delay;
+        best->handle = u->handle;
+        *(volatile int*)&best->count += 1;
+      } else {
         double now = g_clock->time;
         best->next = now + 2.0 + RandUnit() * 2.0;
         break;
       }
-      Color c;
-      c.Set(0xfc);
-      Threat* t = u->TryAdd(best, &c, g_threatRange, 3, 0, 0.0f);
-      if (!t) {
-        double now = g_clock->time;
-        best->next = now + 2.0 + RandUnit() * 2.0;
-        break;
-      }
-      t->active = true;
-      best->engaged = true;
-      best->started = g_clock->time;
-      best->next = RandUnit() + (best->started + 5.0);
-      best->handle = u->handle;
-      *(volatile int*)&best->count += 1;
     } while (true);
   }
   return true;

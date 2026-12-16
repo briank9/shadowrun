@@ -1,4 +1,4 @@
-// STATUS: 99.4% AICoreObject class registration, only xorps and handle load reversed at +0x3cd
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 #include <utility>
@@ -41,6 +41,8 @@ namespace Adept {
 struct AIInterface;
 struct Handle {
     int value;
+    Handle() {}
+    Handle(int id) { Set(id); }
     void Set(int id) throw();  // 0x4e8df0
 };
 extern const float g_zero;  // 0xf1b18c
@@ -64,18 +66,17 @@ struct DangerZoneMessageData {
     int value;
     bool active;
     Handle handle;
-    __forceinline DangerZoneMessageData() {
-        Handle h;
-        h.Set(0xfc);
-        const Vec3& v = Vec3::Zero();
+    __forceinline DangerZoneMessageData(float initial = 0.0f, const Vec3& v = Vec3::Zero(),
+                                          float r = 0.0f, int val = 0, bool enabled = false,
+                                          const Handle& h = Handle(0xfc)) {
         handle.Set(0xff);
-        a = 0;
+        a = initial;
         pos.x = v.x;
         pos.y = v.y;
         pos.z = v.z;
-        radius = 0;
-        value = 0;
-        active = false;
+        radius = r;
+        value = val;
+        active = enabled;
         handle = h;
     }
 };

@@ -1,4 +1,4 @@
-// STATUS: 99.3% not-found path unlock uses lea eax,[edi+0xc] (ours add edi,0xc); rest identical
+// STATUS: MATCH
 // Res_Acquire: find id in the locked resource tree; if missing and create, load IoResource with an ErrorLog and register it
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
@@ -73,7 +73,11 @@ struct ScopedLock {
 struct TreeLock {
   ResTree* t;
   TreeLock(ResTree* x) : t(x) { EnterCriticalSection(&x->cs); }
-  TreeLock() {}  ~TreeLock() { LeaveCriticalSection(&t->cs); }
+  TreeLock() {}
+  ~TreeLock() {
+    _CRITICAL_SECTION* cs = &t->cs;
+    LeaveCriticalSection(cs);
+  }
 };
 
 struct LockedIter : TreeLock {
