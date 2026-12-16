@@ -1,15 +1,16 @@
-// STATUS: 22.6% Pose update differs in register allocation, stack slots and inlined matrix math
+// STATUS: 25.6% Pose update with channel allocation and state events. Matrix spills, node loop and stack slots differ
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 #include <math.h>
 
 extern void* g_heap;
-extern void* g_arrayHeap;
+struct ArrayHeap { void* value; };
+extern ArrayHeap g_arrayHeap;
 void* __stdcall Mem_AllocWithTlsHeap(unsigned n, void* heap);
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 
-__forceinline void* operator new[](size_t n, void*& heap) {
-    void* p = Mem_AllocWithTlsHeap(n, heap);
+__forceinline void* operator new[](size_t n, ArrayHeap& heap) {
+    void* p = Mem_AllocWithTlsHeap(n, heap.value);
     if (!p) throw std::bad_alloc();
     return p;
 }
@@ -114,7 +115,7 @@ Quat& Quat::NormalizeInline(float tol)
 struct Matrix {
     float m[9];
     Vec3 position;
-    __forceinline Matrix(const Quat& q, const Vec3& center) {
+    __forceinline Matrix(const Quat& q, const Vec3& center) : position(center) {
         float two = g_two;
         const float xy = q.x * q.y;
         const float yz = q.z * q.y;
@@ -135,9 +136,6 @@ struct Matrix {
         m[2] = (zx - wy) * two;
         m[5] = (wx + yz) * two;
         m[8] = ww - xx - yy + zz;
-        position.x = center.x;
-        position.y = center.y;
-        position.z = center.z;
     }
     Matrix() {}
     Matrix(const Matrix&);
@@ -298,7 +296,7 @@ void Actor::ApplyPose(Frame* frame) {
         __declspec(align(16)) Vec3 pos(positions[i].xyz);
         if (i == r->first) {
             float k = r->scale;
-            pos.x *= k; pos.y *= k; pos.z *= k;
+            pos.x = k * pos.x; pos.y = k * pos.y; pos.z = k * pos.z;
         }
         __declspec(align(16)) Quat q(rotationsIn[i]);
         q.Normalize(g_tolerance);
@@ -322,8 +320,8 @@ void Actor::ApplyPose(Frame* frame) {
     b->SetWeight(weights[r->left]);
     for (int i = 0; i < nodeCount; ++i) {
         Node* n = nodes[i];
-        if (a == n && (n->weight < 1.f || disabled)) continue;
-        if (b == n && (n->weight < 1.f || disabled)) continue;
+        if (n == a && (a->weight < 1.f || disabled)) continue;
+        if (n == b && (b->weight < 1.f || disabled)) continue;
         if (n) {
             __declspec(align(16)) Vec3 pos(positions[boneCount+i].xyz);
             Quat q(rotationsIn[boneCount+i]);
@@ -333,21 +331,21 @@ void Actor::ApplyPose(Frame* frame) {
         }
     }
     Track* track = tracks[current].Resolve();
-    bool rotate = track->rotate, translate = track->translate;
+    bool translate = track->translate, rotate = track->rotate;
     Context* ctx = context.Resolve();
     bool blocked = ctx && ctx->state && ctx->state->Enabled();
     if (mode == 4) {
         if (r->root != -1) {
-            Quat q(rotationsIn[r->root]);
             __declspec(align(16)) Vec3 pos(positions[r->root].xyz);
+            __declspec(align(16)) Quat q(rotationsIn[r->root]);
             position = pos;
             Vec3 e;
             e.Euler(q);
             angles = e;
             dirty = true;
             if (r->extra != -1) {
-                Quat extra(rotationsIn[r->extra]);
-                Vec3 add(positions[r->extra].xyz);
+                __declspec(align(16)) Vec3 add(positions[r->extra].xyz);
+                __declspec(align(16)) Quat extra(rotationsIn[r->extra]);
                 position.y += add.y;
                 Vec3 e2;
                 e2.Euler(extra);
@@ -359,22 +357,22 @@ void Actor::ApplyPose(Frame* frame) {
         moving = false;
         if (translate && !blocked && r->move != -1 && r->root != -1) {
             moving = true;
-            move = offsets[r->move].xyz;
-            float height = positions[r->root].xyz.y;
+            move = Vec3(offsets[r->move].xyz);
+            float height = Vec3(positions[r->root].xyz).y;
             if (r->vertical != -1 && r->extra != -1) {
-                move.y = offsets[r->vertical].xyz.y;
+                move.y = Vec3(offsets[r->vertical].xyz).y;
                 Matrix m(output->entries[pivot]);
                 m.position = Vec3(0.f, height, 0.f);
                 output->Set(pivot, m);
             }
         }
         if (rotate && !blocked && r->turn != -1) {
-            turn = offsets[r->turn].xyz;
+            turn = Vec3(offsets[r->turn].xyz);
             if (r->vertical != -1 && r->extra != -1) {
                 Quat q(Quat::Identity());
                 if (r->extra != -1) q = rotationsIn[r->extra];
                 else if (r->root != -1) q = rotationsIn[r->root];
-                Matrix m(q, Vec3(g_zero,g_zero,g_zero));
+                __declspec(align(16)) Matrix m(q, Vec3(g_zero,g_zero,g_zero));
                 move = m.Rotate(move);
             }
         }
@@ -409,10 +407,18 @@ void Actor::ApplyPose(Frame* frame) {
         if (!d) {
             c->Resize(count);
             float* dest = c->data;
-            for (int i = 0; i < count; ++i) dest[i] = weights[r->channels[i]];
+            int i = 0;
+            do {
+                dest[i] = weights[r->channels[i]];
+                ++i;
+            } while (i < count);
         } else {
             float* dest = (*d->target)->values;
-            for (int i = 0; i < count; ++i) dest[i] = weights[r->channels[i]];
+            int i = 0;
+            do {
+                dest[i] = weights[r->channels[i]];
+                ++i;
+            } while (i < count);
         }
     }
     Record* records = (Record*)(frame->data + frame->records);
@@ -422,8 +428,9 @@ void Actor::ApplyPose(Frame* frame) {
         void* owner = slot->Resolve();
         if (owner) {
             for (int i = 0; i < r->eventCount; ++i) {
-                Node* n = nodes[r->indices[i]-boneCount];
+                int bone = r->indices[i];
                 int index = r->triggers[i];
+                Node* n = nodes[bone-boneCount];
                 if (weights[index] == 1.f)
                     (new Order(owner, n, 0, orderId, this))->Post();
                 n->SetWeight(weights[index]);
@@ -435,16 +442,20 @@ void Actor::ApplyPose(Frame* frame) {
     int prevFirst = first->state, prevSecond = second->state;
     first->SetWeight(weights[r->right2]);
     second->SetWeight(weights[r->left2]);
-    if (prevFirst != 2 && first->state == 2) {
-        rotations[0] = Quat::Unit();
-        w[0] = 0.f; u[0] = 0.f; v[0] = 0.f;
-        PostEvent(first);
-    } else if (prevFirst != 3 && first->state == 3) PostEvent(first);
+    if (prevFirst != 2) {
+        if (first->state == 2) {
+            rotations[0] = Quat::Unit();
+            w[0] = 0.f; u[0] = 0.f; v[0] = 0.f;
+            PostEvent(first);
+        } else if (prevFirst != 3 && first->state == 3) PostEvent(first);
+    }
     if (prevFirst != 3 && first->state == 3) OnRight();
-    if (prevSecond != 2 && second->state == 2) {
-        rotations[1] = Quat::Unit();
-        w[1] = 0.f; u[1] = 0.f; v[1] = 0.f;
-        PostEvent(second);
-    } else if (prevSecond != 3 && second->state == 3) PostEvent(second);
+    if (prevSecond != 2) {
+        if (second->state == 2) {
+            rotations[1] = Quat::Unit();
+            w[1] = 0.f; u[1] = 0.f; v[1] = 0.f;
+            PostEvent(second);
+        } else if (prevSecond != 3 && second->state == 3) PostEvent(second);
+    }
     if (prevSecond != 3 && second->state == 3) OnLeft();
 }

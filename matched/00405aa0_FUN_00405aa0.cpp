@@ -1,4 +1,4 @@
-// STATUS: 34.7% Startup, frame loop and shutdown. Stack slots and unwind code differ
+// STATUS: 59.3% Startup, frame loop and shutdown. Camera loop, stack slots and unwind states differ
 #include <math.h>
 typedef void* Handle;
 typedef void (*Proc)();
@@ -29,9 +29,9 @@ IMPORT void __stdcall CoUninitialize();
 struct SystemInfo { Words<9> data; };
 IMPORT void __stdcall GetSystemInfo(SystemInfo*);
 IMPORT bool __cdecl IsDebugged();
-IMPORT bool __cdecl IsLicensed();
+__declspec(dllimport) bool __cdecl IsLicensed();
 void* __stdcall Mem_AllocWithTlsHeap(unsigned, void*);
-void __stdcall Mem_FreeOrRelease(void*, void*);
+void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 extern void* g_heap;
 
 struct Startup {
@@ -44,9 +44,9 @@ extern Version versions[];
 extern unsigned char language;
 extern Handle window;
 IMPORT Startup* __cdecl F001(Handle, const wchar_t*, const wchar_t*, unsigned,
-                              void* (__stdcall*)(unsigned, void*), void (__stdcall*)(void*, void*), unsigned);
+                              void* (__stdcall*)(unsigned, void*), void (__stdcall*)(void*, void*), char*);
 struct InitContext { void Close(); };
-unsigned InitialTick();
+char* CaptureInitialTick();
 InitContext* Initialize(float, float, const wchar_t*, char*, int, int);
 void InitDisplay();
 void InitSubsystem();
@@ -73,7 +73,8 @@ void LogCallback();
 void StartLog(int);
 void InitParams();
 void InitGame(Handle, Handle, int, const void*, const void*);
-void InitPaths();
+struct Shell;
+extern Shell* currentShell;
 void QueueBegin();
 void RenderAudio();
 void Sync();
@@ -105,12 +106,15 @@ Counter QueryTicks();
 double ScaleTicks(const Counter&);
 inline double Now() { return ScaleTicks(QueryTicks()); }
 
+inline void Free(void* p) { Mem_FreeOrRelease(p, g_heap); }
 struct Shared {
     char* data;
     Shared(const char*);
+    long* Rc() const { return (long*)data - 1; }
     ~Shared() {
-        if (data && !InterlockedDecrement((long*)data-1))
-            Mem_FreeOrRelease((long*)data-1, g_heap);
+        if (data) {
+            if (!InterlockedDecrement(Rc())) Free(Rc());
+        }
     }
 };
 void InitNetwork(int,int,Shared*,int,int,int,int,int,bool);
@@ -126,7 +130,7 @@ extern void* pendingState;
 struct Pending {
     Words<6> pad;
     Proc callback;
-    Words<195> tail;
+    char tail[780];
     Pending();
     void Reset();
     ~Pending() { Reset(); pendingState = 0; }
@@ -175,14 +179,13 @@ struct Background2 : Thread { Words<18> pad; Background2(); ~Background2(); };
 struct ServiceThread : Thread { unsigned data2[0xa02c/4]; ServiceThread(); ~ServiceThread(); };
 struct Render;
 struct MainThread {
-    Words<5> pad;
+    Words<7> pad;
     Pool* simPool;
-    Words<4> unused;
+    Words<2> unused;
     Pool* renderPool;
-    unsigned ignored;
-    Simulation* simulation;
+    Words<2> ignored;
     Render* render;
-    int reserved;
+    Simulation* simulation;
     Loader *loader, *utility;
     DecalPool* decals;
     Decals* decalThread;
@@ -230,11 +233,19 @@ struct Shell {
     Words<38> pad;
     Shell(Handle, Handle, int, InitContext*, bool);
     ~Shell();
+    void LoadProfilePaths();
 };
 struct Resources { Words<20> data; Resources(); ~Resources(); };
 struct Objects { Words<114> data; Objects(int); ~Objects(); };
-struct UserData { Words<82> data; UserData(); ~UserData(); };
-struct User : UserData { ~User() {} };
+namespace PCNetwork {
+struct PCNetworkManager {
+    char state[0xf0];
+    double time;
+    Words<20> data;
+    PCNetworkManager();
+    ~PCNetworkManager();
+};
+}
 
 #define V4(t) virtual void t##0(); virtual void t##1(); virtual void t##2(); virtual void t##3();
 struct Ref {
@@ -262,17 +273,17 @@ struct Link {
         volatile Entry* p = &g_HandleTable[value & 0xffff];
         void* o = p->obj; unsigned t = p->tag;
         __declspec(align(8)) volatile Entry e;
-        e.obj = o; e.tag = t;
-        unsigned __int64 a = e.tag, b = value;
+        e.obj = o; unsigned h = value; e.tag = t;
+        unsigned __int64 a = e.tag, b = h;
         if (a == b) return e.obj;
         return 0;
     }
 };
 struct State { int pad; unsigned id; int unused; long refs; };
 struct StateRef : Link {
-    StateRef(State* p) {
-        if (p) { value = p->id; InterlockedIncrement(&p->refs); }
-        else value = 0;
+    __forceinline StateRef(State* p) {
+        if (!p) { value = 0; return; }
+        value = p->id; InterlockedIncrement(&p->refs);
     }
     ~StateRef();
 };
@@ -292,10 +303,10 @@ struct Camera : Ref {
     void Perspective(float, float, float*, float, int);
     void Ortho(float, float, float, float, int);
     void SetMatrix(const Matrix&);
-    __forceinline void SetViewport(const View& v) {
-        width = v.width;
-        height = v.height;
-        x = y = 0;
+    __forceinline void SetViewport(int w, int h) {
+        x = 0; y = 0;
+        width = w;
+        height = h;
         nearZ = 0.f;
         farZ = 1.f;
         Update();
@@ -402,7 +413,7 @@ void FUN_00405aa0(Handle instance, const char* cmd) {
         if (n > 9) base[n - 9] = 0;
     } else CloseHandle(file);
 
-    unsigned tick = InitialTick();
+    char* initialData = CaptureInitialTick();
     volatile char scratch[256];
     scratch[0] = 0;
     InitContext* context = Initialize(0.f, 0.2f, base, config, 0, 0);
@@ -437,8 +448,9 @@ void FUN_00405aa0(Handle instance, const char* cmd) {
             TerminateProcess(GetCurrentProcess(), 0);
         }
         InitGlobals(0);
-        Startup* startup = F001(window, L"Shadowrun", versions[language].text, 0x4d5307d6,
-                                Mem_AllocWithTlsHeap, Mem_FreeOrRelease, tick);
+        const wchar_t* text = versions[language].text;
+        Startup* startup = F001(window, L"Shadowrun", text, 0x4d5307d6,
+                                Mem_AllocWithTlsHeap, Mem_FreeOrRelease, initialData);
         InitPool(0x20);
         BeginApp();
         startup->callback = ReadyCallback;
@@ -454,7 +466,10 @@ void FUN_00405aa0(Handle instance, const char* cmd) {
                 float ratio = float(display->width) / float(display->height);
                 if (ratio > 1.5f) {
                     render.wide = true;
-                    aspect = fabsf(ratio - 1.7777778f) <= 0.1 && display->aspect;
+                    if (fabsf(ratio - 1.7777778f) <= 0.1) {
+                        aspect = true;
+                        if (!display->aspect) aspect = false;
+                    } else aspect = false;
                 } else {
                     render.wide = false;
                     aspect = false;
@@ -558,25 +573,25 @@ void FUN_00405aa0(Handle instance, const char* cmd) {
                     StartLog(0);
                     pending.callback = LogCallback;
                     currentGame->flag = false;
-                    User user;
+                    PCNetwork::PCNetworkManager networkManager;
                     game->Parse(cmd);
                     InitParams();
                     float value = GetParams()->value;
                     game->value = value;
                     game->changed = true;
+                    Screen* s = screen;
                     Graphics graphics = device->config;
                     int deviceId = device->id;
-                    Screen* s = screen;
                     Mode* mode = &s->modes[s->current];
                     if (!dedicated) InitGame(instance, window, deviceId, &graphics, mode);
-                    else InitPaths();
+                    else currentShell->LoadProfilePaths();
 
                     Camera* views[4];
                     for (int i = 0; i < 4; ++i) {
                         views[i] = CreateCamera(4);
                         views[i]->LinkTo(game->players[i].Resolve());
                         views[i]->layer->mode = 1;
-                        views[i]->SetViewport(s->views[1]);
+                        views[i]->SetViewport(s->views[1].width, s->views[1].height);
                         StateRef state(CreateState(4));
                         views[i]->SetState(state.Resolve());
                         Params* p = GetProjection();
@@ -593,7 +608,7 @@ void FUN_00405aa0(Handle instance, const char* cmd) {
                     hud->LinkTo(game->hud.Resolve());
                     hud->layer->mode = 0;
                     hud->layer->active = false;
-                    hud->SetViewport(s->views[0]);
+                    hud->SetViewport(s->views[0].width, s->views[0].height);
                     hud->Ortho(0.f, 1.f, 2.f, 2.f, 0);
                     __declspec(align(16)) Matrix identity;
                     identity.Identity();
@@ -690,9 +705,12 @@ void FUN_00405aa0(Handle instance, const char* cmd) {
                         background.stop = 1;
                         background2.stop = 1;
                         simulation.stop = 1;
-                        sim1.stop = sim2.stop = sim3.stop = 1;
+                        sim1.stop = 1;
+                        sim2.stop = 1;
+                        sim3.stop = 1;
                         renderHelper.stop = 1;
-                        loader.stop = utility.stop = 1;
+                        loader.stop = 1;
+                        utility.stop = 1;
                         if (!dedicated) {
                             decalThread.stop = 1;
                             main.decals = 0;
