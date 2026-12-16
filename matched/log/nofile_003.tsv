@@ -1,0 +1,5 @@
+00b9d058	100.0	66	20	/O1 /Gy	thiscall member forwarding to stdcall callee; default /O2 tail-jumps (jmp), /O1 keeps push+call+ret 4
+00427740	100.0	19	1	default	wrapper stdcall(2 args) calling a register-ABI static: copied the matched 00427680 body in as static noinline, plain cl gives esi/edi
+00989e71	0.0	16	0	default	no file: hand-written CRT asm (__SEH_epilog4, seh4_common), uses pop/xchg of frame regs, not expressible in C
+009898a0	0.0	16	0	default	no file: hand-written CRT alloca probe (alloca16), lea/sbb/or + jmp into __alloca_probe, no C form
+009898b6	0.0	16	0	default	no file: hand-written CRT alloca probe (alloca8), same shape as alloca_probe_16 with and 7
