@@ -1,4 +1,5 @@
-// STATUS: 97.9% stack slot differences for team, strings and spilled scalars.
+// STATUS: 98.8% spill-slot rotation: m->name/w and selfName want 0x10, session/tick want 0x14 (log arg is team.value,
+// session/tick declared at function top fixed object/names/temp/otherName slots)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;
@@ -106,7 +107,7 @@ struct PlayerIdentifier {
 // Each branch owns a channel and a pair of position slots.
 // Retain the original format at 0xf5d874, including its extra %d.
 #define LOG_EVENT(i,j) do { \
-    Session* session = g_session; \
+    session = g_session; \
     Vec3& otherPos = positions[i]; other->Position(&otherPos); \
     Vec3& selfPos = positions[j]; self->Position(&selfPos); \
     static LogChannel* cache; \
@@ -122,13 +123,13 @@ struct PlayerIdentifier {
         LogUnlock(); \
     } \
     if (log->Enabled()) { \
-        int tick = session->tick; \
+        tick = session->tick; \
         const wchar_t* otherName = other->GetName()->data; \
         const wchar_t* selfName = self->GetName()->data; \
         Log_PrintFormatted(log, "%S,%f,%f,%f,%d,%S,%f,%f,%f,%d%d,%d,%d,%d,%d", \
             selfName, selfPos.x, selfPos.y, selfPos.z, self->GetValue(), \
             otherName, otherPos.x, otherPos.y, otherPos.z, other->GetValue(), \
-            name.data, event, tick, other->Active()); \
+            team.value, event, tick, other->Active()); \
     } \
 } while (0)
 
@@ -137,6 +138,8 @@ void PlayerIdentifier::ctor_dtor(const PlayerId* id, Object* object, bool skip, 
 {
     Vec3 positions[6];
     __declspec(align(64)) PlayerIdentifier* self = 0;
+    Session* session;
+    int tick;
     PlayerId current;
     Category team;
     team.Set(0xff);

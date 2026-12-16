@@ -1,4 +1,4 @@
-// STATUS: 97.9% SSE conversion and addition order differ for the frame position
+// STATUS: MATCH
 // The original epilogue ends at 0x937870 (1089 bytes).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
@@ -39,6 +39,7 @@ struct Sprite {
     void Draw(const Vec2&, const Vec2&, const Col&, int, int, Game*, float);   // 0x789fc0
     void Draw(const Vec2&, const Vec2&, Game*, int, int, float);              // 0x78ad20
 };
+__forceinline void Place(Vec2& out, const Vec2& p, const Vec2& f, const Vec2& o) { Vec2 d = p * f; out.x = d.x + o.x; out.y = d.y + o.y; }
 extern const float g_negOne;   // 0xf0df24
 
 namespace sr {
@@ -103,14 +104,13 @@ void HUDHealth::vf0F()
     last = health;
 
     Vec2 drawPos;
-    Vec2 initial = size * factor;
-    drawPos.x = initial.x + origin.x;
-    drawPos.y = initial.y + origin.y;
+    Place(drawPos, size, factor, origin);
     for (unsigned i = 0; i < background.size(); ++i)
         background[i]->Draw(drawPos, factor, game, 1, 1, g_negOne);
-    Vec2 delta = pos * factor;
-    drawPos.x = delta.x + origin.x;
-    drawPos.y = delta.y + origin.y;
+    Vec2 delta = factor * pos;
+    const Vec2& o2 = origin;
+    drawPos.x = delta.x + o2.x;
+    drawPos.y = delta.y + o2.y;
     for (unsigned i = 0; i < frame.size(); ++i) {
         Sprite* sprite = frame[i];
         Col color = game->GetColor(sprite->color);
