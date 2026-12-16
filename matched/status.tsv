@@ -1608,7 +1608,7 @@ matched/00441b80_std_bad_alloc_ctor_dtor.cpp	ca3794c9446c	00441b80	std::bad_allo
 matched/00441c90_CStatsList_ctor_dtor.cpp	1225d201bf60	00441c90	CStatsList::ctor_dtor	100.0	22
 matched/00441cb0_Reset_ClearTable0x1a70.cpp	963e773982d7	00441cb0	Reset_ClearTable0x1a70	100.0	83
 matched/00441d10_CStatsList_vf02.cpp	992969dbf80a	00441d10	CStatsList::vf02	100.0	11
-matched/00441d20_CStatsList_vf05.cpp	488b8ff56235	00441d20	CStatsList::vf05	97.3	488
+matched/00441d20_CStatsList_vf05.cpp	b6fbad0461e6	00441d20	CStatsList::vf05	99.6	488
 matched/00441f10_CStats_vf15.cpp	b174a822c365	00441f10	CStats::vf15	100.0	8
 matched/00441f20_CStats_vf16.cpp	a904c3b23f07	00441f20	CStats::vf16	100.0	8
 matched/00441f30_IdTable_LookupValue.cpp	d7ac2b1761e3	00441f30	IdTable_LookupValue	100.0	69
@@ -16186,7 +16186,7 @@ matched/00803c60_sr_State_MoveTo_vf33.cpp	94b5fe09ac06	00803c60	sr::State_MoveTo
 matched/00803d10_sr_State_MoveTo_vf17.cpp	e627eda789eb	00803d10	sr::State_MoveTo::vf17	100.0	355
 matched/00803e80_std_bad_alloc_ctor_dtor.cpp	ce68b62562ab	00803e80	std::bad_alloc::ctor_dtor	100.0	248
 matched/00803f80_Entity_SyncPositionFromTable.cpp	c543e5a3918c	00803f80	Entity_SyncPositionFromTable	93.3	330
-matched/008040d0_sr_State_MoveTo_vf32.cpp	37f174e9a95b	008040d0	sr::State_MoveTo::vf32	97.3	110
+matched/008040d0_sr_State_MoveTo_vf32.cpp	cbf111101a6a	008040d0	sr::State_MoveTo::vf32	100.0	110
 matched/00804140_sr_State_MoveTo_vf36.cpp	790bfcb68b2c	00804140	sr::State_MoveTo::vf36	100.0	209
 matched/00804220_Class_IsSlotActive.cpp	1c596ffae5b8	00804220	Class_IsSlotActive	77.3	42
 matched/00804260_Global_ReleaseSingletonF.cpp	04d31b9a9433	00804260	Global_ReleaseSingletonF	100.0	29
