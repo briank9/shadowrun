@@ -1,0 +1,3 @@
+00bd3b10	98.7	321	44	default	Same size, SSE2 operand scheduling in second sweep and plane projection, grouped compiles
+0044a910	100.0	33	3	default	1900 bytes, counted string destructor with inline Free helper
+005d0ec0	100.0	323	45	default	1902 bytes, update bool and _ReadBarrier before confidence reload, grouped compiles
