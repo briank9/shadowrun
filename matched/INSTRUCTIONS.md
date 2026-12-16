@@ -906,3 +906,6 @@ constant-false branch body changes it, so it happens before dead-code removal). 
   ecx, so the assert is NOT the cause. 00780150 scale-by-inverse mulsd roles: only the statement ORDER of x/y/z moves
   it (and then another component breaks). 004e5c50 dest register of a commutative addsd where both operands die.
   Both float cases join the commutative-xmm-role family (005ab770, 0080a8d0, 004c0360).
+- (near_010) Loop-head temp in eax vs ecx: write the guard as an early `if (h == INVALID) return;` before the do-while
+  instead of wrapping the loop in `if (h != INVALID) { ... }` (004924a0). DEAD END: x87 dead-value pop order at a
+  branch entry (00b8d332, same as 00b8b365).
