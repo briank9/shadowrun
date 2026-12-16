@@ -1,0 +1,5 @@
+005f006e	0.0	21	6	default	int3-only 1-byte function: __debugbreak gives int3+ret, original has no ret (not matchable)
+0098873e	0.0	5	0	default	linker thunk: delay-load stub (mov eax,imm; jmp), not written
+00497510	100.0	87	8	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH at real size 198 (TSV 12 is wrong, bogus entry 0049751c); scored with explicit size, check.py shows 6%
+00504a70	0.0	4	0	default	thunk (mov ecx,[g]; add ecx,0x130; jmp) for a global object, not written
+006e0050	0.0	40	0	default	skipped: real size 1049 (0x6e0050-0x6e0466, ret 0xc; TSV says 17 and 0x6e0061 entry is bogus); big x87 function, no file written
