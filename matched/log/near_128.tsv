@@ -1,0 +1,3 @@
+004e7200	100.0	3	1	default	unchanged: already MATCH (handle sweep fix)
+005c2290	100.0	162	12	default	improved from 95.9%: single-exit res var keeps r unfolded (jne), hh = h ? h : h in Resolve fixes h-load scheduling
+009444d0	95.9	103	7	default	unchanged: mov ecx,esi before push eax at Equip vcall; ~130 variants (x?x:x pairs, inline/forceinline wrappers, ptr->ref helper, signatures, ptm) all 95.9 or worse

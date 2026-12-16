@@ -1,4 +1,4 @@
-// STATUS: 95.9% unsigned 'r > 0' early return gives ja (orig jne, but '!= 0' lets cl fold r to 0); entry stores scheduled differently
+// STATUS: MATCH single-exit res variable (keeps r unfolded, jne) + 'unsigned hh = h ? h : h;' in Resolve
 // Table_ValidateSlotMatch: looks the key up in the locked table; if found, resolves the entry's handle and
 // returns 1 when the object's short id equals the entry's, or when the object's slot check accepts vf154().
 struct Slot { bool CheckEntryFlag(int v); };
@@ -11,7 +11,7 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   Obj* o = q->obj; unsigned t = q->tag;
   volatile HandleEntry e;
   e.obj = o;
-  unsigned hh = h;
+  unsigned hh = h ? h : h;
   e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
@@ -19,6 +19,8 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   return 0;
 }
 
+inline bool IsErr(const unsigned& v) { return v != 0; }
+inline bool IsErr2(unsigned v) { if (v) return true; return false; }
 struct Info { int a; unsigned h; short id; unsigned key; Info() : h(0) {} };
 struct Table { unsigned LookupLocked(int key, Info* out); };
 extern Table* DAT_01279c1c;
@@ -50,14 +52,15 @@ int Checker::Table_ValidateSlotMatch(int key)
 {
   Info info;
   unsigned r = DAT_01279c1c->LookupLocked(key, &info);
-  if (r > 0)
-    return r;
-  Obj* o = Resolve(&g_HandleTable[info.h & 0xffff], info.h);
-  if (o) {
-    if (o->id == info.id)
-      return r + 1;
-    if (o->slot.CheckEntryFlag(GetValue()))
-      return 1;
+  int res = r;
+  if (r == 0) {
+    Obj* o = Resolve(&g_HandleTable[info.h & 0xffff], info.h);
+    if (o) {
+      if (o->id == info.id)
+        res = r + 1;
+      else if (o->slot.CheckEntryFlag(GetValue()))
+        res = 1;
+    }
   }
-  return r;
+  return res;
 }

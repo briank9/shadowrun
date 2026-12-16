@@ -1,4 +1,4 @@
-// STATUS: 96.2% Movement path sampling. SSE2 scheduling and temporary registers differ in the timed position calculation.
+// STATUS: MATCH
 #include <math.h>
 
 inline float Abs(float v) {
@@ -7,6 +7,9 @@ inline float Abs(float v) {
     to.bits = from.bits & 0x7fffffff;
     return to.f;
 }
+struct Vec3;
+__forceinline float Pad(float a) { float q = a; return q; }
+float Dot(const Vec3& a, const Vec3& b);
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -17,7 +20,7 @@ struct Vec3 {
     Vec3 operator*(float s) const { return Vec3(x*s, y*s, z*s); }
     Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
     Vec3& operator+=(const Vec3& v) { x += v.x; y += v.y; z += v.z; return *this; }
-    float LengthSq() const { return x*x + y*y + z*z; }
+    float LengthSq() const { double s = x*x; s += y*y; s += z*z; return (float)s; }
     Vec3& operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
     float Length() const { return sqrtf(LengthSq()); }
 };
@@ -105,6 +108,7 @@ struct Grid {
     bool UpdateSteeringVector(const CellRef*, const CellRef*, const CellRef*, float, Array<Vec3>*);
 };
 
+inline float Dot(const Vec3& a, const Vec3& b) { const Vec3* p = &a; const Vec3* q = &b; return p->x*q->x + p->y*q->y + p->z*q->z; }
 // FUNCTION: 005e36f0
 bool Grid::UpdateSteeringVector(const CellRef* prior, const CellRef* src, const CellRef* dst,
                                 float maxDrop, Array<Vec3>* path) {
@@ -115,7 +119,7 @@ bool Grid::UpdateSteeringVector(const CellRef* prior, const CellRef* src, const 
     RowTable* table = *g_world->tables;
     if (height < table->kinds[Kind()].range) return false;
     CellRef ref;
-    Vec3 velocity = target - start;
+    Vec3 velocity = target - start; velocity.y = target.y - start.y; { float& q = velocity.z; q = target.z - start.z; }
     float distance = velocity.Length();
     if (Abs(distance - 0.0f) <= 0.0001f) return false;
     table = *g_world->tables;
@@ -136,7 +140,7 @@ bool Grid::UpdateSteeringVector(const CellRef* prior, const CellRef* src, const 
     while (time < duration - interval) {
         Vec3 pos = src->pos;
         time += interval;
-        pos += velocity * time;
+        { Vec3 vt = velocity * time; pos.x += vt.x; pos.y = pos.y + vt.y; pos.z += vt.z; }
         pos.y -= g_gravity * time * time * 0.5f;
         if (src->pos.y - pos.y > maxDrop) return false;
         QueryPosition(pos, &ref, src->type);

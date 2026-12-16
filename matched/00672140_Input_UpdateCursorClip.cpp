@@ -1,4 +1,4 @@
-// STATUS: 96.1% cursorShow test is cmp [mem],0 (orig mov eax+test); GetWindowRect regs shifted (orig avoids eax)
+// STATUS: MATCH
 struct RECT_ { long left, top, right, bottom; };
 struct PT_ { long x, y; };
 struct CRITSEC_ { int d[6]; };
@@ -22,18 +22,17 @@ struct InputState {
     char active;        // +0x26
     char center;        // +0x27
     int pad_28[4];
-    int cursorShow;     // +0x38
+    volatile int cursorShow;
 };
 extern InputState g_input;      // 0x193da4c
 struct UiState { char pad[0x278]; char modal; };
 extern UiState* g_uiState;      // 0x1279fd8
 
-static inline void ApplyCursor(const int& show)
+static inline bool Vis(int s) { if (s < 0) return false; return true; }
+static inline bool Vis2(int s) { return s >= 0; }
+static inline void ApplyCursor(const volatile int& show)
 {
-    if (show >= 0)
-        SetCursor(LoadCursorA(0, (const char*)0x7f00));
-    else
-        SetCursor(0);
+    if (!(show < 0)) SetCursor(LoadCursorA(0, (const char*)0x7f00)); else SetCursor(0);
 }
 
 // FUNCTION: 00672140
