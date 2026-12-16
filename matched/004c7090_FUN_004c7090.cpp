@@ -1,4 +1,4 @@
-// STATUS: 27.3% 31 variants. Same 7913 bytes (TSV 7886). Register allocation, spill slots and SIMD keyframe conversion differ.
+// STATUS: 39.4% Real size 7913 (TSV 7886). Frame 0x284 matches. Spill locations and keyframe scheduling differ.
 #include <xmmintrin.h>
 
 struct Short4 { short x,y,z,w; };
@@ -114,23 +114,25 @@ Pose* Animator::FUN_004c7090(Pose* out,Pose* tmp,int index,bool apply,unsigned) 
     float current = Select_ByFloatSign(speed,duration-time,time);
     float maximum = (float)frameCount * interval;
     if (current > maximum) current = maximum;
-    float factor = Select_ByFloatSign(speed,-scale,scale);
+    __declspec(align(16)) float factor = Select_ByFloatSign(speed,-scale,scale);
     *out = *reference;
     float hz = frequency;
     float f = w_floor(hz*current);
-    float prev = w_floor(hz*previous[index]);
+    float prev = w_floor(previous[index]*hz);
     previous[index] = current;
     unsigned frame = (unsigned)f;
     unsigned next = (unsigned)(float)(f+1.0);
     unsigned last = (unsigned)prev;
-    unsigned end = frameCount-1;
+    unsigned end = frameCount - 1;
     if (frame > end) frame = end;
     if (next > end) next = end;
     if (last > end) last = end;
-    const char* block = clip->data + clip->stride*frame;
+    const char* data = clip->data;
+    const char* block = data + clip->stride*frame;
     const char* following = clip->data + clip->stride*next;
     _mm_prefetch(following,_MM_HINT_NTA);
-    _mm_prefetch(clip->data+clip->indicesQ,_MM_HINT_NTA);
+    const unsigned short* qindices=(const unsigned short*)(data+clip->indicesQ);
+    _mm_prefetch((const char*)qindices,_MM_HINT_NTA);
     _mm_prefetch(block,_MM_HINT_NTA);
     Vec4* q=(Vec4*)(out->data+out->offsetQ);
     Vec4* t=(Vec4*)(out->data+out->offsetT);
@@ -138,37 +140,36 @@ Pose* Animator::FUN_004c7090(Pose* out,Pose* tmp,int index,bool apply,unsigned) 
     float* s=(float*)(out->data+out->offsetS);
     Event* e=(Event*)(out->data+out->offsetE);
 
-    float weight = (current - interval*f)*frequency;
+    float weight = (current - f*interval)*frequency;
     if (weight < 0.0f) weight=0.0f;
     else if (weight > 1.0f) weight=1.0f;
     Vec4 weights;
-    weights.x=weights.y=weights.z=weights.w=weight;
 
     // Interpolate neighboring keyframes
     {
         const Short4* a=(const Short4*)(block+clip->offsetQ);
         const Short4* b=(const Short4*)(following+clip->offsetQ);
-        const unsigned short* indices=(const unsigned short*)(clip->data+clip->indicesQ);
+        const unsigned short* indices=qindices;
+        weights.x=weights.y=weights.z=weights.w=weight;
         for (int i=0; i<clip->countQ; i+=16) {
-            _mm_prefetch((const char*)(b+16),_MM_HINT_NTA);
-            _mm_prefetch((const char*)(a+16),_MM_HINT_NTA);
-            _mm_prefetch((const char*)(indices+16),_MM_HINT_NTA);
+            _mm_prefetch((const char*)(a+i+16),_MM_HINT_NTA);
+            _mm_prefetch((const char*)(b+i+16),_MM_HINT_NTA);
+            _mm_prefetch((const char*)(indices+i+16),_MM_HINT_NTA);
             for (int j=0; j<16; j+=4) {
-                Vec4 a0=Unpack(a[j]);
-                Vec4 a1=Unpack(a[j+1]);
-                Vec4 a2=Unpack(a[j+2]);
-                Vec4 a3=Unpack(a[j+3]);
-                Vec4 b0=Unpack(b[j]);
-                Vec4 b1=Unpack(b[j+1]);
-                Vec4 b2=Unpack(b[j+2]);
-                Vec4 b3=Unpack(b[j+3]);
-                Quat_LerpNormalize(a0,b0,q[indices[j]],
-                                   a1,b1,q[indices[j+1]],
-                                   a2,b2,q[indices[j+2]],
-                                   a3,b3,q[indices[j+3]],
+                Vec4 a0=Unpack(a[i+j]);
+                Vec4 a1=Unpack(a[i+j+1]);
+                Vec4 a2=Unpack(a[i+j+2]);
+                Vec4 a3=Unpack(a[i+j+3]);
+                Vec4 b0=Unpack(b[i+j]);
+                Vec4 b1=Unpack(b[i+j+1]);
+                Vec4 b2=Unpack(b[i+j+2]);
+                Vec4 b3=Unpack(b[i+j+3]);
+                Quat_LerpNormalize(a0,b0,q[indices[i+j]],
+                                   a1,b1,q[indices[i+j+1]],
+                                   a2,b2,q[indices[i+j+2]],
+                                   a3,b3,q[indices[i+j+3]],
                                    weights);
             }
-            a+=16; b+=16; indices+=16;
         }
     }
     {
@@ -176,24 +177,23 @@ Pose* Animator::FUN_004c7090(Pose* out,Pose* tmp,int index,bool apply,unsigned) 
         const Half4* b=(const Half4*)(following+clip->offsetT);
         const unsigned short* indices=(const unsigned short*)(clip->data+clip->indicesT);
         for (int i=0; i<clip->countT; i+=16) {
-            _mm_prefetch((const char*)(b+16),_MM_HINT_NTA);
-            _mm_prefetch((const char*)(a+16),_MM_HINT_NTA);
-            _mm_prefetch((const char*)(indices+16),_MM_HINT_NTA);
+            _mm_prefetch((const char*)(a+i+16),_MM_HINT_NTA);
+            _mm_prefetch((const char*)(b+i+16),_MM_HINT_NTA);
+            _mm_prefetch((const char*)(indices+i+16),_MM_HINT_NTA);
             for (int j=2; j<18; j+=4) {
-                Vec4 a0=Half_ConvertVec4(a+j-2);
-                Vec4 b0=Half_ConvertVec4(b+j-2);
-                t[indices[j-2]]=Blend(a0,b0,weight);
-                Vec4 a1=Half_ConvertVec4(a+j-1);
-                Vec4 b1=Half_ConvertVec4(b+j-1);
-                t[indices[j-1]]=Blend(a1,b1,weight);
-                Vec4 a2=Half_ConvertVec4(a+j);
-                Vec4 b2=Half_ConvertVec4(b+j);
-                t[indices[j]]=Blend(a2,b2,weight);
-                Vec4 a3=Half_ConvertVec4(a+j+1);
-                Vec4 b3=Half_ConvertVec4(b+j+1);
-                t[indices[j+1]]=Blend(a3,b3,weight);
+                Vec4 a0=Half_ConvertVec4(a+i+j-2);
+                Vec4 b0=Half_ConvertVec4(b+i+j-2);
+                t[indices[i+j-2]]=Blend(a0,b0,weight);
+                Vec4 a1=Half_ConvertVec4(a+i+j-1);
+                Vec4 b1=Half_ConvertVec4(b+i+j-1);
+                t[indices[i+j-1]]=Blend(a1,b1,weight);
+                Vec4 a2=Half_ConvertVec4(a+i+j);
+                Vec4 b2=Half_ConvertVec4(b+i+j);
+                t[indices[i+j]]=Blend(a2,b2,weight);
+                Vec4 a3=Half_ConvertVec4(a+i+j+1);
+                Vec4 b3=Half_ConvertVec4(b+i+j+1);
+                t[indices[i+j+1]]=Blend(a3,b3,weight);
             }
-            a+=16; b+=16; indices+=16;
         }
     }
     {
@@ -201,24 +201,23 @@ Pose* Animator::FUN_004c7090(Pose* out,Pose* tmp,int index,bool apply,unsigned) 
         const Half4* b=(const Half4*)(following+clip->offsetV);
         const unsigned short* indices=(const unsigned short*)(clip->data+clip->indicesV);
         for (int i=0; i<clip->countV; i+=16) {
-            _mm_prefetch((const char*)(b+16),_MM_HINT_NTA);
-            _mm_prefetch((const char*)(a+16),_MM_HINT_NTA);
-            _mm_prefetch((const char*)(indices+16),_MM_HINT_NTA);
+            _mm_prefetch((const char*)(a+i+16),_MM_HINT_NTA);
+            _mm_prefetch((const char*)(b+i+16),_MM_HINT_NTA);
+            _mm_prefetch((const char*)(indices+i+16),_MM_HINT_NTA);
             for (int j=3; j<19; j+=4) {
-                Vec4 a0=Half_ConvertVec4(a+j-3);
-                Vec4 b0=Half_ConvertVec4(b+j-3);
-                v[indices[j-3]]=Blend(a0,b0,weight).Scaled(factor);
-                Vec4 a1=Half_ConvertVec4(a+j-2);
-                Vec4 b1=Half_ConvertVec4(b+j-2);
-                v[indices[j-2]]=Blend(a1,b1,weight).Scaled(factor);
-                Vec4 a2=Half_ConvertVec4(a+j-1);
-                Vec4 b2=Half_ConvertVec4(b+j-1);
-                v[indices[j-1]]=Blend(a2,b2,weight).Scaled(factor);
-                Vec4 a3=Half_ConvertVec4(a+j);
-                Vec4 b3=Half_ConvertVec4(b+j);
-                v[indices[j]]=Blend(a3,b3,weight).Scaled(factor);
+                Vec4 a0=Half_ConvertVec4(a+i+j-3);
+                Vec4 b0=Half_ConvertVec4(b+i+j-3);
+                v[indices[i+j-3]]=Blend(a0,b0,weight).Scaled(factor);
+                Vec4 a1=Half_ConvertVec4(a+i+j-2);
+                Vec4 b1=Half_ConvertVec4(b+i+j-2);
+                v[indices[i+j-2]]=Blend(a1,b1,weight).Scaled(factor);
+                Vec4 a2=Half_ConvertVec4(a+i+j-1);
+                Vec4 b2=Half_ConvertVec4(b+i+j-1);
+                v[indices[i+j-1]]=Blend(a2,b2,weight).Scaled(factor);
+                Vec4 a3=Half_ConvertVec4(a+i+j);
+                Vec4 b3=Half_ConvertVec4(b+i+j);
+                v[indices[i+j]]=Blend(a3,b3,weight).Scaled(factor);
             }
-            a+=16; b+=16; indices+=16;
         }
     }
     {
@@ -239,11 +238,11 @@ Pose* Animator::FUN_004c7090(Pose* out,Pose* tmp,int index,bool apply,unsigned) 
         }
     }
     // Constant tracks
-    _mm_prefetch(clip->data+clip->indicesFixedQ,_MM_HINT_NTA);
-    _mm_prefetch(clip->data+clip->offsetFixedQ,_MM_HINT_NTA);
     {
         const Short4* values=(const Short4*)(clip->data+clip->offsetFixedQ);
         const unsigned short* indices=(const unsigned short*)(clip->data+clip->indicesFixedQ);
+        _mm_prefetch((const char*)indices,_MM_HINT_NTA);
+        _mm_prefetch((const char*)values,_MM_HINT_NTA);
         for (int i=0; i<clip->fixedQ; i+=16) {
             _mm_prefetch((const char*)(indices+16),_MM_HINT_NTA);
             _mm_prefetch((const char*)(values+16),_MM_HINT_NTA);

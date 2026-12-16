@@ -1,4 +1,4 @@
-// STATUS: 16.8% Frame 0x1c8 vs 0x1d8. Register selection and branches diverge across the tree and vector loops.
+// STATUS: 47.5% Stack frame matches (0x1d8). Cursor and handle slots, branches and register choices differ.
 #define _SECURE_SCL 0
 #include <vector>
 #include <math.h>
@@ -6,7 +6,7 @@
 
 typedef unsigned char Byte;
 struct Obj;
-struct HandleEntry { Obj* obj; unsigned tag; };
+struct __declspec(align(8)) HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
 struct Handle {
@@ -83,21 +83,19 @@ struct Node {
 struct Cursor {
     void* tree;
     Node *cur, *end;
+    static Node* Leftmost(Node* n) {
+        while (!n->left->nil) n = n->left;
+        return n;
+    }
     void Next() {
-        Node* n = cur;
-        if (!n->nil) {
-            if (!n->right->nil) {
-                n = n->right;
-                while (!n->left->nil) n = n->left;
-            } else {
-                Node* parent = n->parent;
-                while (!parent->nil && n == parent->right) {
-                    n = parent;
-                    parent = parent->parent;
-                }
-                n = parent;
+        if (!cur->nil) {
+            if (!cur->right->nil) cur = Leftmost(cur->right);
+            else {
+                Node* p;
+                while (!(p = cur->parent)->nil && cur == p->right)
+                    cur = p;
+                cur = p;
             }
-            cur = n;
         }
     }
 };
@@ -214,7 +212,7 @@ struct Obj {
             ReadValue(At<int>(0x498), At<int>(0x49c), &val);
             return val;
         }
-        unsigned a = At<unsigned>(0x48c), b = At<unsigned>(0x4a0);
+        unsigned b = At<unsigned>(0x4a0), a = At<unsigned>(0x48c);
         union { unsigned i; float f; } bits;
         bits.i = (~b & a) | (~a & b);
         return bits.f;
@@ -292,6 +290,12 @@ struct srAIEntity : gaia::AIEntity {
     Vec3 reference, target;
     void vf01();
     bool Find(const int&);
+    __forceinline bool CheckBlend() {
+        double now = owner->At<double>(0x30);
+        Obj* settings = g_settings;
+        float threshold = settings->Call<float>(0x8c, 13, owner->Call<int>(0x154));
+        return blend.Check((float)now, threshold);
+    }
 };
 typedef char CheckLayout[offsetof(srAIEntity, target) == 0x45c ? 1 : -1];
 
@@ -312,8 +316,9 @@ void srAIEntity::vf01()
     direction = obj->At<Vec3>(0xbd0);
     obj->Position(&position);
     f358 = obj->Call<float>(0x210);
-    state = actor->At<int>(0x848);
-    b1e8 = state == 3;
+    int nextState = actor->At<int>(0x848);
+    b1e8 = nextState == 3;
+    state = nextState;
     b16b = actor->At<bool>(0x9ca);
     b16d = obj->Threshold(actor);
     if (!b16d && !owner->Call<bool>(0x150)) owner->Call<void>(0xd8);
@@ -350,7 +355,7 @@ void srAIEntity::vf01()
         f144 = height - origin.position.y + f14c;
         if (f148 == 0.0f) f148 = f14c;
     }
-    for (int i = 0; i < 9; ++i) {
+    for (int i = 0; i != 9; ++i) {
         classes[i] = 0;
         amount[i] = 0.0f;
         status[i] = 5;
@@ -362,7 +367,7 @@ void srAIEntity::vf01()
     f400 = 0.0f;
     b1e6 = true;
     b1e7 = true;
-    for (int i = 0; i < 10; ++i) {
+    for (int i = 0; i != 10; ++i) {
         slots[i] = 0;
         slotFlags[i] = 0;
     }
@@ -372,7 +377,7 @@ void srAIEntity::vf01()
     obj->At<Obj>(0x8b0).FirstTree(&first);
     for (; first.cur != first.end; first.Next()) {
         Obj* entry = first.cur->id.Get();
-        slots[entry->Kind() - 10] = entry->At<Handle>(0x1c).Get();
+        slots[entry->Kind() - 10] = entry->At<Handle>(0x1c).Resolve();
         slotFlags[entry->Kind() - 10] = entry->At<Byte>(0x2c);
     }
 
@@ -385,7 +390,7 @@ void srAIEntity::vf01()
             NodeList list;
             if (entry->Call<int>(0xd4, &list)) b3fd = true;
         } else if (entry->Kind() == 6) {
-            f400 = entry->At<Handle>(0x1c).Get()->At<float>(0x138);
+            f400 = entry->At<Handle>(0x1c).Resolve()->At<float>(0x138);
             b3ff = entry->At<int>(0x28) == 1;
         } else if (entry->Kind() == 3) {
             int* begin = entry->At<int*>(0xe8);
@@ -397,9 +402,11 @@ void srAIEntity::vf01()
             }
             if (entry->At<float>(0xdc) > 0.5f) b1e6 = false;
         }
-        classes[entry->Kind()] = entry->At<Handle>(0x1c).Get();
-        status[entry->Kind()] = obj->Lookup(entry->Kind());
-        amount[entry->Kind()] = obj->Query(entry->Kind());
+        classes[entry->Kind()] = entry->At<Handle>(0x1c).Resolve();
+        int newStatus = obj->Lookup(entry->Kind());
+        status[entry->Kind()] = newStatus;
+        float newAmount = obj->Query(entry->Kind());
+        amount[entry->Kind()] = newAmount;
         if (i204 > 0 && entry->Kind() == 3 && status[entry->Kind()] == 0 &&
                 f358 - entry->Value() < i204)
             status[entry->Kind()] = 1;
@@ -411,7 +418,7 @@ void srAIEntity::vf01()
     obj->Call<void>(0x2b0, &f1f0);
     b405 = false;
     b406 = false;
-    b1e9 = obj->At<bool>(0x988) && !obj->At<Handle>(0x318).Get();
+    b1e9 = obj->At<bool>(0x988) && !obj->At<Handle>(0x318).Resolve();
     action = obj->Classify(0);
     b17d = b17c;
     b17c = obj->Idle();
@@ -442,7 +449,7 @@ void srAIEntity::vf01()
     if (obj->Available(alternate)) {
         Obj* alt = obj->SlotRef(alternate).Get();
         if (alt) {
-            info[1] = alt->At<Handle>(0x1c).Get();
+            info[1] = alt->At<Handle>(0x1c).Resolve();
             counts[1] = alt->Count();
             limits[1] = alt->Limit();
             ids[1] = alt->At<Pair>(0x20);
@@ -472,7 +479,7 @@ void srAIEntity::vf01()
     if (obj->Available(active)) {
         Obj* item = obj->SlotRef(active).Get();
         if (item) {
-            info[0] = item->At<Handle>(0x1c).Get();
+            info[0] = item->At<Handle>(0x1c).Resolve();
             fraction = item->Percent() / 100.0f;
             counts[0] = item->Count();
             limits[0] = item->Limit();
@@ -565,20 +572,20 @@ void srAIEntity::vf01()
             for (int i = 0; i < 2; ++i) {
                 Results& group = bySlot[i];
                 for (Results::iterator it = group.begin(); it != group.end();) {
-                    Obj* entry = it->item.Get();
+                    Obj* entry = it->item.Resolve();
                     if (!entry) it = group.erase(it);
                     else if (entry->Occupied()) it = group.erase(it);
                     else ++it;
                 }
             }
             for (Results::iterator it = entries.begin(); it != entries.end();) {
-                Obj* entry = it->item.Get();
+                Obj* entry = it->item.Resolve();
                 if (!entry) it = entries.erase(it);
                 else if (entry->Occupied()) it = entries.erase(it);
                 else ++it;
             }
             for (Results::iterator it = pending.begin(); it != pending.end();) {
-                Obj* entry = it->other.Get();
+                Obj* entry = it->other.Resolve();
                 if (!entry) it = pending.erase(it);
                 else if (entry->Valid()) it = pending.erase(it);
                 else ++it;
@@ -586,7 +593,7 @@ void srAIEntity::vf01()
         }
     }
 
-    Obj* ref = obj->At<Handle>(0x314).Get();
+    Obj* ref = obj->At<Handle>(0x314).Resolve();
     target = Vec3::Max();
     if (ref) {
         reference = ref->Call<Matrix*>(0x124, 0)->position;
@@ -629,8 +636,7 @@ void srAIEntity::vf01()
         if (Find(11) && !b1e3) flags |= 2;
         else flags &= ~2;
         if (Find(1) && owner->CanUse(1) &&
-                blend.Check((float)owner->At<double>(0x30),
-                    g_settings->Call<float>(0x8c, 13, owner->Call<int>(0x154))) && !b1e3)
+                CheckBlend() && !b1e3)
             flags |= 4;
         else if ((flags >> 2) & 1)
             flags &= ~4;

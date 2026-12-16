@@ -1,4 +1,4 @@
-// STATUS: 15.1% Steering and path selection. Stack slots, vector math, registers and branch layout differ
+// STATUS: 19.0% Steering and path selection. Stack slots, vector math and branch layout differ. Real size 7249 (TSV 7241).
 #include <math.h>
 
 struct Vec3 {
@@ -39,14 +39,14 @@ struct Matrix {
     }
 };
 struct Angles {
-    float yaw, pitch;
+    float pitch, yaw, distance;  // FromVector writes all three components.
     Angles(const Vec3&);                                        // 0x598270
 };
 struct Polar {
-    float yaw, pitch, distance;
+    float pitch, yaw, distance;
     Polar(const Vec3&, const Vec3&);                              // 0x5ea290
     Polar& operator=(const Polar& p) {
-        yaw = p.yaw; pitch = p.pitch; distance = p.distance;
+        pitch = p.pitch; yaw = p.yaw; distance = p.distance;
         return *this;
     }
 };
@@ -56,10 +56,11 @@ struct Sphere {
     Sphere(const Vec3& p, float r) : center(p), radius(r) {}
 };
 struct Ray {
-    Vec3 origin, direction;
-    float distance;
-    Ray(const Vec3&, const Vec3&);
-    float Intersect(const Sphere&, float*);
+    Vec3 direction;
+    float length;
+    Vec3 origin;
+    Ray(const Vec3&, const Vec3&);                              // 0x770660
+    float IntersectSphere(const Sphere&, float&) const;          // 0x770760
 };
 bool AnglesWithinTolerance(const float&, const float&, float);
 const Vec3& ZeroVector();
@@ -68,7 +69,7 @@ struct Array {
     Vec3* data;
     int capacity;
     Array() : data(0), capacity(0) {}
-    ~Array();                                                    // 0x4dc090
+    ~Array() throw();                                           // 0x4dc090
 };
 struct Pair { float lo, hi; };
 struct Bounds {
@@ -101,7 +102,7 @@ struct Slot {
     Bounds Location();                                          // 0x5f16e0
     void Advance();                                             // 0x5f07b0
     void Reset();                                               // 0x5eff40
-    void FindNearest(int);
+    bool FindNearest(bool lastOnly);
 };
 struct Body {
     char pad0[0x40];
@@ -197,7 +198,7 @@ struct Iterator {
     void* next;
     Iterator(int*);
     Object* Get();
-    void Advance();
+    Iterator* Advance();
 };
 struct Timer {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual bool Check(float);
@@ -241,10 +242,11 @@ struct Actor {
     char pad3f9[0x460-0x3f9];
     float lastTurn;
     Vec3 turn;
+    Body* GetBody() const { return body; }
     Slot* GetSlot();                                           // 0x5bdcd0
-    void Tick(int);
-    void Commit(int);
-    bool Follow(const Vec3&, int, bool);
+    bool Tick(unsigned);
+    char Commit(int);
+    bool Follow(const Vec3&, int, int);
     bool FUN_00775e80(Polar*);
 };
 
@@ -258,7 +260,7 @@ bool Actor::FUN_00775e80(Polar* out) {
     Dispatch(pos, bounds, body->type);
     if (bounds.first == -1 ||
         (!GetSlot()->OutOfRange() && !GetMap()->CanMove(bounds, 0xff3, Capabilities())) ||
-        (GetSlot()->IsModeThree() && GetSlot()->Get()->count <= 2 && !body->airborne)) {
+        (GetSlot()->IsModeThree() && GetSlot()->Get()->count <= 2 && !GetBody()->airborne)) {
         if (!enabled) return false;
         Target* other = Lookup(true);
         if (other && other->kind == 6) return false;
@@ -268,7 +270,7 @@ bool Actor::FUN_00775e80(Polar* out) {
             lastTurn = (float)now;
         } else {
             Move(turn);
-            if ((float)now > lastTurn + 1.8f)
+            if ((float)now > lastTurn + 1.8)
                 b->SetVector(turn.Unit()*5.f);
         }
         return false;
@@ -277,17 +279,20 @@ bool Actor::FUN_00775e80(Polar* out) {
     if (!b->airborne && b->flag1e5) {
         if (requested) {
             requested = false;
-            body->request = 4;
+            GetBody()->request = 4;
         } else if (!timer->Check(4.f)) {
             Target* t = GetTarget();
-            if (!t || t->value < 0.85f) body->request = 4;
+            if (!t || t->value < 0.85f) GetBody()->request = 4;
         }
     }
-    if (state->value == 2 || b->transition) state->Set(3);
-    if (body->velocity.y < -12.f && !b->flag1e5 && b->Has(11))
+    State* current = state;
+    int mode = current->value;
+    if (mode == 2 || b->transition) current->Set(3);
+    int action;
+    if (GetBody()->velocity.y < -12.f && !b->flag1e5 && b->Has(action = 11))
         Tick(11);
-    else if (body->velocity.y < -12.f && !b->flag1e5 && now - lastAction >= 1.0 &&
-             !body->flag1e3 && body->speed >= 2.f && body->lock2 == 0) {
+    else if (GetBody()->velocity.y < -12.f && !b->flag1e5 && !(now - lastAction < 1.0) &&
+             !body->flag1e3 && !(body->speed < 2.f) && body->lock2 == 0) {
         Commit(4);
         requested = true;
     } else if (body->flag1e2 && timer->Check(2.5f)) {
@@ -370,13 +375,13 @@ bool Actor::FUN_00775e80(Polar* out) {
                 return false;
             }
             if (!slot->ReadFlags().Test(2) && Capabilities().Test(2) && body->speed >= 6.f && !body->flag1e8)
-                slot->FindNearest(0);
+                slot->FindNearest(false);
             Pair range = GetMap()->Get(body->type)->range;
             range.hi += 1.f;
             if (slot->ReadFlags().Test(2) && b->Has(1) &&
                 (TryStep(pos, target, body->type, range, start, end) ||
                  TryStep(pos, snapshot, body->type, range, start, end))) {
-                if (now - lastAction >= 1.0 && !body->flag1e3 && !body->flag1e5 && body->lock1 == 0) {
+                if (!(now - lastAction < 1.0) && !body->flag1e3 && !body->flag1e5 && body->lock1 == 0) {
                     if ((start.ScaledHeight()-pos.ScaledHeight()).LengthSq() < 1.f) {
                         if (!b->airborne) {
                             float height = GetMap()->Get(body->type)->height;
@@ -384,7 +389,7 @@ bool Actor::FUN_00775e80(Polar* out) {
                                 b->SetVector((target-pos).Unit()*5.f);
                             else if (pos.y-target.y > height*0.5f) state->Set(2);
                         }
-                        if (Follow(end, 0, true)) {
+                        if (Follow(end, 0, 1)) {
                             slot->Advance();
                             if (state->value == 2) state->Set(3);
                         }
@@ -403,9 +408,9 @@ bool Actor::FUN_00775e80(Polar* out) {
                     if ((center-pos).LengthSq() < 9.f) {
                         Ray ray(pos, target);
                         Sphere sphere(center, 3.f);
-                        float distance;
-                        ray.Intersect(sphere, &distance);
-                        if (distance > 0.f) {
+                        float halfChord;
+                        ray.IntersectSphere(sphere, halfChord);
+                        if (halfChord > 0.f) {
                             b->SetVector((target-pos).Unit()*6.f);
                             return true;
                         }

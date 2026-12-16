@@ -1,11 +1,11 @@
-// STATUS: 12.6% HUD item list and details, temporary lifetime and SSE2 scheduling differ
+// STATUS: 16.4% HUD item list and details, stack slots and SSE2 scheduling differ
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();             // 00466680
 void __stdcall Ordinal_5020(int, int, int*);                        // 00bbb572
 extern void* g_heap;                                               // 011e86d8
 extern const float g_negOne;                                       // 00f0df24
-extern bool g_showDetails;                                         // 01268cf8
+extern bool g_suppressItem4Fallback;                                         // 01268cf8
 
 struct WS {
     const wchar_t* data;
@@ -16,9 +16,10 @@ struct WS {
     WS(const WS& s) : data(s.data) { Retain(); }
     long* Count() const { return (long*)data - 1; }
     __forceinline void Retain() { if (data) InterlockedIncrement(Count()); }
+    static __forceinline void Free(long* p) { Mem_FreeOrRelease(p, g_heap); }
     __forceinline void Release() {
         if (data && InterlockedDecrement(Count()) == 0)
-            Mem_FreeOrRelease(Count(), g_heap);
+            Free(Count());
     }
     __forceinline WS& operator=(const WS& s) {
         Release();
@@ -106,14 +107,15 @@ struct Sprites {
     Sprite **first, **last, **end;
     int pad[2];
     struct Iterator {
-        Sprites* owner;
+        Sprites* volatile owner;
         Sprite **node, **end;
-        Iterator() : owner(0), node(0), end(0) {}
+        Iterator() : node(0), end(0) {}
         void operator=(const Iterator& rhs) {
-            owner = rhs.owner;
-            if (owner) {
+            Sprites* source = rhs.owner;
+            owner = source;
+            if (source) {
                 node = rhs.node;
-                end = owner->last;
+                end = source->last;
             }
         }
         __forceinline void Draw(const Vec2& pos, const Vec2& scale, Game*& game, const int& h, const int& v) {
@@ -123,10 +125,9 @@ struct Sprites {
             }
         }
     };
-    Iterator* Begin(Iterator*);                                             // 0091de90
+    Iterator Begin();                                              // 0091de90
     __forceinline void Draw(const Vec2& pos, const Vec2& scale, Game*& game) {
-        Iterator i;
-        Begin(&i);
+        Iterator i = Begin();
         i.Draw(pos, scale, game, 1, 1);
     }
 };
@@ -167,7 +168,10 @@ struct Item {
     char flag;
     bool locked;
 };
-struct Slot { void* object; unsigned check; };
+struct Slot {
+    void* object;
+    unsigned check;
+};
 extern Slot g_handles[];                                          // 011e8cf0
 struct TextStyle {
     Vec2 offset;
@@ -222,8 +226,7 @@ void HUDBuy::FUN_0092cf20(float x, float y, Labels* labels, Player* player, int,
     origin.x = x + origin.x;
     origin.y = y + origin.y;
     Sprites::Iterator cursor;
-    Sprites::Iterator init;
-    cursor = *background.Begin(&init);
+    cursor = background.Begin();
     while (cursor.node != cursor.end) {
         (*cursor.node)->Draw(origin, scale, game, horizontal, vertical, g_negOne);
         ++cursor.node;
@@ -236,7 +239,10 @@ void HUDBuy::FUN_0092cf20(float x, float y, Labels* labels, Player* player, int,
         args.Append(Value());
         args[0].Set(float(player->Balance()));
         text = Text_ExpandTimeTokens(game->balance.Text(), &args, 0);
-        game->DrawText(balance.font, pos, text, game->GetColor(balance.color), 1, 1);
+        {
+            const Color& c = game->GetColor(balance.color);
+            game->DrawText(balance.font, pos, text, c, 1, 1);
+        }
         {
             Arguments args;
             args.Append(Value());
@@ -244,37 +250,44 @@ void HUDBuy::FUN_0092cf20(float x, float y, Labels* labels, Player* player, int,
             pos = selection.offset * scale;
             pos += origin;
             WS value = Text_ExpandTimeTokens(game->selection.Text(), &args, 0);
-            game->DrawText(selection.font, pos, value, game->GetColor(selection.color), 2, 1);
+            const Color& c = game->GetColor(selection.color);
+            game->DrawText(selection.font, pos, value, c, 2, 1);
         }
         pos = item.offset * scale;
         pos += origin;
         {
             WS label = game->item.Text();
-            game->DrawText(item.font, pos, label, game->GetColor(item.color), 0, 1);
+            const Color& c = game->GetColor(item.color);
+            game->DrawText(item.font, pos, label, c, 0, 1);
         }
         pos = title.offset * scale;
         pos += origin;
         {
             WS label = game->title.Text();
-            game->DrawText(title.font, pos, label, game->GetColor(title.color), 0, 1);
+            const Color& c = game->GetColor(title.color);
+            game->DrawText(title.font, pos, label, c, 0, 1);
         }
         pos = previous.offset * scale;
         pos += origin;
         if (prevActive) {
             WS label = game->previous.Text();
-            game->DrawText(previous.font, pos, label, game->GetColor(highlight), 0, 1);
+            const Color& c = game->GetColor(highlight);
+            game->DrawText(previous.font, pos, label, c, 0, 1);
         } else {
             WS label = game->previous.Text();
-            game->DrawText(previous.font, pos, label, game->GetColor(previous.color), 0, 1);
+            const Color& c = game->GetColor(previous.color);
+            game->DrawText(previous.font, pos, label, c, 0, 1);
         }
         pos = next.offset * scale;
         pos += origin;
         if (nextActive) {
             WS label = game->next.Text();
-            game->DrawText(next.font, pos, label, game->GetColor(highlight), 1, 1);
+            const Color& c = game->GetColor(highlight);
+            game->DrawText(next.font, pos, label, c, 1, 1);
         } else {
             WS label = game->next.Text();
-            game->DrawText(next.font, pos, label, game->GetColor(next.color), 1, 1);
+            const Color& c = game->GetColor(next.color);
+            game->DrawText(next.font, pos, label, c, 1, 1);
         }
     }
 
@@ -288,15 +301,19 @@ void HUDBuy::FUN_0092cf20(float x, float y, Labels* labels, Player* player, int,
             Vec2 right = row + headerPrice * scale;
             {
                 WS label = labels->name.Text();
-                game->DrawText(headerFont, left, label, game->GetColor(headerColor), 0, 1);
+                const Color& c = game->GetColor(headerColor);
+                game->DrawText(headerFont, left, label, c, 0, 1);
             }
             {
                 WS label = labels->price.Text();
-                game->DrawText(headerFont, right, label, game->GetColor(headerColor), 1, 1);
+                const Color& c = game->GetColor(headerColor);
+                game->DrawText(headerFont, right, label, c, 1, 1);
             }
         } else {
             if (i == selected) {
-                bool unavailable = player->Balance() < items[i].price || items[i].locked;
+                bool unavailable = false;
+                if (player->Balance() < items[i].price || items[i].locked)
+                    unavailable = true;
                 if (player->Has(items[i].id))
                     selectedPurchased.Draw(row, scale, game);
                 else if (unavailable)
@@ -323,12 +340,16 @@ void HUDBuy::FUN_0092cf20(float x, float y, Labels* labels, Player* player, int,
                 WS name = items[i].name;
                 if (items[i].locked)
                     cost.Set(game->locked.Text());
-                else if (has)
-                    FormatWideStringAlloc(&cost, game->ownedPrice.Text(), items[i].price);
                 else
-                    FormatWideStringAlloc(&cost, L"$%d", items[i].price);
-                game->DrawText(rowFont, left, name, game->GetColor(color), 0, 1);
-                game->DrawText(rowFont, right, cost, game->GetColor(color), 1, 1);
+                    FormatWideStringAlloc(&cost, has ? game->ownedPrice.Text() : L"$%d", items[i].price);
+                {
+                    const Color& c = game->GetColor(color);
+                    game->DrawText(rowFont, left, name, c, 0, 1);
+                }
+                {
+                    const Color& c = game->GetColor(color);
+                    game->DrawText(rowFont, right, cost, c, 1, 1);
+                }
 
                 rect.x = hitOffset.x * scale.x + left.x;
                 rect.y = hitOffset.y * scale.y + left.y;
@@ -340,12 +361,20 @@ void HUDBuy::FUN_0092cf20(float x, float y, Labels* labels, Player* player, int,
         row += step * scale;
     }
 
-    __declspec(align(8)) Slot slot = g_handles[items[selected].handle & 0xffff];
-    if (slot.check != items[selected].handle || !slot.object) return;
+    const Item& entryItem = items[selected];
+    const volatile Slot* entry = &g_handles[entryItem.handle & 0xffff];
+    void* object = entry->object;
+    unsigned tag = entry->check;
+    unsigned check = entryItem.handle;
+    volatile Slot slot;
+    slot.object = object;
+    slot.check = tag;
+    unsigned __int64 stored = slot.check;
+    unsigned __int64 expected = check;
+    if (stored != expected || !slot.object) return;
     Vec2 detail = detailOffset * scale;
     detail += origin;
-    Sprites::Iterator detailStart;
-    cursor = *details.Begin(&detailStart);
+    cursor = details.Begin();
     cursor.Draw(detail, scale, game, 1, 1);
     Vec2 icon = iconOffset * scale;
     icon += detail;
@@ -359,29 +388,36 @@ void HUDBuy::FUN_0092cf20(float x, float y, Labels* labels, Player* player, int,
     second += detail;
     Vec2 third = thirdText * scale;
     third += detail;
-    if (items[selected].id == 4 && !g_showDetails) {
-        WS label = fallback;
-        game->DrawText(detailFont, desc, label, game->GetColor(detailColor), 0, 1);
+    if (items[selected].id == 4) {
+        if (!g_suppressItem4Fallback) {
+            WS label = fallback;
+            const Color& c = game->GetColor(detailColor);
+            game->DrawText(detailFont, desc, label, c, 0, 1);
+        }
     } else {
         WS label = items[selected].description;
-        game->DrawText(detailFont, desc, label, game->GetColor(detailColor), 0, 1);
+        const Color& c = game->GetColor(detailColor);
+        game->DrawText(detailFont, desc, label, c, 0, 1);
     }
     if (items[selected].second != 0) {
         WS label = labels->second.Text();
-        game->DrawText(detailFont, second, label, game->GetColor(detailColor), 0, 1);
+        const Color& c = game->GetColor(detailColor);
+        game->DrawText(detailFont, second, label, c, 0, 1);
     } else if (items[selected].first) {
         WS label = labels->first.Text();
-        game->DrawText(detailFont, first, label, game->GetColor(detailColor), 0, 1);
+        const Color& c = game->GetColor(detailColor);
+        game->DrawText(detailFont, first, label, c, 0, 1);
     }
     {
         WS label = labels->third.Text();
-        game->DrawText(detailFont, third, label, game->GetColor(detailColor), 0, 1);
+        const Color& c = game->GetColor(detailColor);
+        game->DrawText(detailFont, third, label, c, 0, 1);
     }
 
     for (int k = 1; k < 4; ++k) {
         bool standard = true;
         Vec2 pos;
-        int value;
+        int value = 0;
         if (k == 1) {
             if (items[selected].first <= 0) continue;
             pos = row1 * scale;
@@ -392,25 +428,23 @@ void HUDBuy::FUN_0092cf20(float x, float y, Labels* labels, Player* player, int,
             pos = row2 * scale;
             pos += detail;
             value = int(items[selected].second);
-        } else {
+        } else if (k == 3) {
             pos = row3 * scale;
             pos += detail;
             value = items[selected].third;
             standard = false;
         }
-        if (!value) { {
+        if (!value) {
             WS label = game->empty.Text();
-            game->DrawText(detailFont, pos, label, game->GetColor(detailColor), 0, 1);
-        }
+            const Color& c = game->GetColor(detailColor);
+            game->DrawText(detailFont, pos, label, c, 0, 1);
         } else {
             for (int j = 0; j < value; ++j) {
                 if (standard) {
-                    Sprites::Iterator iconStart;
-                    cursor = *icons.Begin(&iconStart);
+                    cursor = icons.Begin();
                     cursor.Draw(pos, scale, game, 1, 1);
                 } else {
-                    Sprites::Iterator otherStart;
-                    cursor = *otherIcons.Begin(&otherStart);
+                    cursor = otherIcons.Begin();
                     cursor.Draw(pos, scale, game, 1, 1);
                 }
                 pos += iconStep * scale;
