@@ -1436,3 +1436,40 @@ TOOLS
   its handle forwarding adds `and esp,-8` (00792500). verify_branch.py is the PR verification tool.
 - matched/scratch/ is git-ignored: rc_bad.py, big_1030_full.py and the generators named above are missing in a fresh
   clone (PR #145, #155).
+
+## LESSONS FROM CONTRIBUTOR PRs #371-#375 (Bryman360, near_129-152: 31 matched)
+- `Tn` helper: `template<class T> inline T Tn(T x){ return x ? x : x; }` - the join inside a small inline works where
+  the in-place form does not (006feba0, 0084b330 accessor `int* Fp(){ int* p = &f; return p ? p : p; }` as a call arg).
+  Join on the FIRST statement fixed a whole-function esi/ebx swap (008f01e0); on loads from memory (`g ? g : g`) where
+  plain locals did nothing (0071fa10); on both args of one call (005f3800); in one switch case only (0045c810);
+  `v == Tn(Wrap(...))` fixed a this/param swap (004355c0, sisters in the 0x43xxxx Find/Select family);
+  /O1 do-while: `p = q ? q : q;` as the loop's last statement (00ba3163); /O1 join in a loop condition stops rotation.
+- SSE2 roles follow how an operand was DEFINED: `__forceinline SubP(Vec3* r, const Vec3* a, const Vec3* b)` (006d5a20),
+  `float s = Tn((float)sqrt(..))` (006fc4b0), cast only the first product to double (007ca050), name the divisor
+  inside the helper `float l = Length(); return *this * (1.0f/l);` (00875820). Accumulator register follows its USE:
+  clamp as one ternary into dst (00bcf960).
+- VCALL TRIO SOLVED (was a dead end): "vptr load after the arg pushes" in 008037a0 was a wrong argument split -
+  check every callee's `ret N`; the vcall was `R MakeR()` (4-byte R with user copy ctor, hidden return pointer)
+  nested as an argument of a 9-arg Start. Retry 00803f80 and 0083ef60 the same way.
+- Handle Resolve push placement: sink volatile/plain per HandleEntry access and store order (007b0bb0, 007c46a0
+  1 of 192; sister 0088d440).
+- Frame too small: 12-byte struct local with one used field (00870da0, 8 bytes); one volatile store in the right place
+  `*(volatile unsigned*)&m[k] = prev` (004d7ce0, 4 bytes); unused 4-byte slot = a named dead-looking temp (0049e8b0).
+- {int,int} copy as load,load,store,store = copy through a temp `{ Pair t = src; dst = t; }`; lazy-log static loaded
+  too early: `*(Log* volatile*)&logger0` (0069fb80); declare a lazy-log global `static`, not extern (00668dd0);
+  lazy log-channel blocks as `__forceinline` getters returning the slot pointer fix esi/edi (00690ee0).
+- Guard bits of function-local statics are per function: a dead `if (lv == 1) { static int d = Zero(); }` with a
+  throw() Zero() takes guard bit 1 without an EH state (00690ee0).
+- SIB order on `tbl + idx*0x40 + off`: a typed element pointer per store (0060c190). `test al,al` vs `mov eax,1;
+  test eax,eax`: `return !IsSent();` with an inline bool helper (00633a50).
+- Split an object chain into named locals so a /GS shadow arg loads before the vptr chain (004d6850).
+- Constant args `(0, 0x80000000)` as one 8-byte struct by value gives `mov ecx,imm; push ecx; push eax` (0068aec0;
+  its old 66.2% header came from an ltcg build, plain check.py says 94.7% - re-check old ltcg scores).
+- `new T(...)` temp slots: one volatile read in the last by-value arg; pass `ConnBase*` to a `const ConnId&` param (0069cab0).
+- Backward copy `add -8`: bitfields in a sub-struct with user operator=, `*--dest = *--last` (005ea200; sister 005d4490).
+- `*(volatile float*)&x` switches SSE2 code to x87. With a switch jump table, check.py/sink.py scores mislead -
+  count differing instructions over a full .obj objdump.
+- Sisters to try: 0087f300/0087f640/0087f7d0 (Make() vcall arg join, 0087f480), 005d4490, 0088d440, 00803f80, 0083ef60.
+- Dead ends: conn/id load order (00659d70/00659e80/0065c380); 004fd1e0 by-value cross; 006ac4f0 SSE2 blend;
+  008fb780 vptr load before pushes; 0082bfe0, 008d7080 callee-saved swaps; `and esp,-0x40` slot order (0075a5b0);
+  x87 float->unsigned fldcw (0065b1b0); 006fee80 dot roles; 005274a0; 00689ef0; 007f6570; 00bc3110.
