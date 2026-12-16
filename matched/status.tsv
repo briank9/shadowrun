@@ -5082,7 +5082,7 @@ matched/00505bc0_Records_CopyRange.cpp	151ea69c2e07	00505bc0	Records_CopyRange	1
 matched/00505c40_Range_CopyRecords48.cpp	a20b70ded8e4	00505c40	Range_CopyRecords48	88.6	105
 matched/00505d70_Class_ResetCountersAt0x24.cpp	fc6a04b43f09	00505d70	Class_ResetCountersAt0x24	100.0	56
 matched/00505ed0_Class_TlsFreeBlock.cpp	5a9b0dce15cb	00505ed0	Class_TlsFreeBlock	100.0	48
-matched/00505f20_Obj_FreeTlsBuffer.cpp	9021f3ad42d3	00505f20	Obj_FreeTlsBuffer	98.1	53
+matched/00505f20_Obj_FreeTlsBuffer.cpp	64883ca2bc4a	00505f20	Obj_FreeTlsBuffer	100.0	53
 matched/00505fe0_Mem_CopyRange12Backward_00505fe0.cpp	8087f1c68f93	00505fe0	Mem_CopyRange12Backward_00505fe0	15.4	51
 matched/00506060_Wrap_MoveElems0x30Backward.cpp	9c251118c934	00506060	Wrap_MoveElems0x30Backward	100.0	43
 matched/005060d0_Copy_12ByteRange.cpp	dcd10949594e	005060d0	Copy_12ByteRange	100.0	47
