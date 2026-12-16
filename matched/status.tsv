@@ -2313,7 +2313,7 @@ matched/004692b0_Str_ExtractAfterBackslash.cpp	a0254d0c5666	004692b0	Str_Extract
 matched/00469300_Path_StripDirectoryPrefix.cpp	6f510ceb090a	00469300	Path_StripDirectoryPrefix	100.0	69
 matched/00469440_String_StripMPrefix.cpp	aa6f6a37c550	00469440	String_StripMPrefix	100.0	73
 matched/00469490_StrWide_StripMPrefix.cpp	f9159f6e9da1	00469490	StrWide_StripMPrefix	100.0	79
-matched/00469600_std_bad_alloc_ctor_dtor.cpp	540514a5b497	00469600	std::bad_alloc::ctor_dtor	97.7	343
+matched/00469600_std_bad_alloc_ctor_dtor.cpp	9d0e0ca8fb32	00469600	std::bad_alloc::ctor_dtor	100.0	343
 matched/00469760_String_AssignFromWide.cpp	2d9c9bfc371a	00469760	String_AssignFromWide	100.0	281
 matched/00469880_String_AssignFromUtf8.cpp	0fee1ddea756	00469880	String_AssignFromUtf8	43.0	270
 matched/00469990_Str_TokenizeNthWide.cpp	ff96c45bc72c	00469990	Str_TokenizeNthWide	27.1	273
@@ -2922,7 +2922,7 @@ matched/00489700_Mapping_EnterAndRemap.cpp	18375d441661	00489700	Mapping_EnterAn
 matched/00489820_IO_Stream_ctor_dtor.cpp	4fcdd44ef397	00489820	IO::Stream::ctor_dtor	100.0	387
 matched/004899b0_IO_Resource_vf01.cpp	176fcb2f033a	004899b0	IO::Resource::vf01	100.0	4
 matched/004899c0_Sync_LockedDispatch.cpp	b067e27020a3	004899c0	Sync_LockedDispatch	100.0	397
-matched/00489b50_Queue_FlushPendingMessages.cpp	150774a29325	00489b50	Queue_FlushPendingMessages	97.7	310
+matched/00489b50_Queue_FlushPendingMessages.cpp	ded54b2f2b48	00489b50	Queue_FlushPendingMessages	100.0	310
 matched/00489c90_IO_Resource_ctor_dtor.cpp	bd8f29b64c3f	00489c90	IO::Resource::ctor_dtor	37.2	347
 matched/00489df0_IO_Resource_vf00.cpp	c5bcfe4bdf9d	00489df0	?	0.0	0
 matched/00489e20_IO_Resource_ctor_dtor.cpp	21fff7e5d966	00489e20	IO::Resource::ctor_dtor	37.0	387
@@ -13277,7 +13277,7 @@ matched/007251a0_sr_ObjectManager_vf19.cpp	5fa6712cdcf1	007251a0	sr::ObjectManag
 matched/007254e0_Biped_AdjustInventoryWeapon.cpp	1aff0d5b442b	007254e0	Biped_AdjustInventoryWeapon	76.6	1154
 matched/00725970_Adept_PlayerIdentifier_ctor_dtor.cpp	26eca2fa5329	00725970	Adept::PlayerIdentifier::ctor_dtor	100.0	1785
 matched/00726070_Adept_PlayerIdentifier_ctor_dtor.cpp	6d19bca4ad91	00726070	Adept::PlayerIdentifier::ctor_dtor	100.0	838
-matched/007263c0_Weapon_QueueAmmoChangeEvents.cpp	7f1885f48412	007263c0	Weapon_QueueAmmoChangeEvents	97.7	431
+matched/007263c0_Weapon_QueueAmmoChangeEvents.cpp	439e5312e8c7	007263c0	Weapon_QueueAmmoChangeEvents	100.0	431
 matched/00726570_std_bad_alloc_ctor_dtor.cpp	c3912193bcfe	00726570	std::bad_alloc::ctor_dtor	100.0	169
 matched/00726620_std_bad_alloc_ctor_dtor.cpp	09a655b4241e	00726620	std::bad_alloc::ctor_dtor	100.0	169
 matched/007266d0_std_bad_alloc_ctor_dtor.cpp	51bcc212b695	007266d0	std::bad_alloc::ctor_dtor	100.0	169

@@ -4,32 +4,32 @@ _Updated 2026-12-16 09:57 by `tools/match/progress.py`. Every number here is re-
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 21,525 | 24,235 | `██████████████████░░` 88.82% |
-| **Code bytes** | 3,326,567 | 4,947,671 | `█████████████░░░░░░░` 67.24% |
-| Close (90-99.9%) | 536 | | |
+| **Functions** | 21,528 | 24,235 | `██████████████████░░` 88.83% |
+| **Code bytes** | 3,327,642 | 4,947,671 | `█████████████░░░░░░░` 67.26% |
+| Close (90-99.9%) | 533 | | |
 
 ## Over time
 
-![history](history.svg?v=21525)
+![history](history.svg?v=21528)
 
-Recent pace: **11 functions/hour** (at this pace the remaining 2,710 would take ~10 days).
+Recent pace: **11 functions/hour** (at this pace the remaining 2,707 would take ~10 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=21525)
+![by function size](sizes.svg?v=21528)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 2,326 | 2,390 | `███████████████` 97.3% |
 | 16-63 | 7,640 | 8,454 | `██████████████░` 90.4% |
 | 64-127 | 4,684 | 5,041 | `██████████████░` 92.9% |
-| 128-511 | 5,614 | 6,358 | `█████████████░░` 88.3% |
+| 128-511 | 5,617 | 6,358 | `█████████████░░` 88.3% |
 | 512-2047 | 1,207 | 1,745 | `██████████░░░░░` 69.2% |
 | 2048+ | 54 | 247 | `███░░░░░░░░░░░░` 21.9% |
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=21525)
+![top contributors](top_contributors.svg?v=21528)
 
 
 ## By game area (largest 25, by name prefix)
@@ -37,7 +37,7 @@ Recent pace: **11 functions/hour** (at this pace the remaining 2,710 would take 
 | area | done | total | |
 |---|---:|---:|---|
 | `Obj` | 1,338 | 1,510 | `█████████████░░` 88.6% |
-| `std::bad_alloc` | 1,280 | 1,380 | `██████████████░` 92.8% |
+| `std::bad_alloc` | 1,281 | 1,380 | `██████████████░` 92.8% |
 | `Wrap` | 885 | 971 | `██████████████░` 91.1% |
 | `unnamed (FUN_...)` | 559 | 684 | `████████████░░░` 81.7% |
 | `Class` | 562 | 617 | `██████████████░` 91.1% |
@@ -70,7 +70,7 @@ _As of 2026-12-16 14:57 UTC (updated with every claim, renew and batch commit; a
 |---|---|---:|
 | FiveDollarBagel | - | 746 |
 | Bryman360 | - | 204 |
-| briank9 | 9: near_075, near_076, near_077, near_080, near_081, near_082, near_083, near_084, near_085 | 1 |
+| briank9 | 8: near_075, near_076, near_077, near_080, near_082, near_083, near_084, near_085 | 2 |
 
 ## Latest matches
 
@@ -89,5 +89,5 @@ _As of 2026-12-16 14:57 UTC (updated with every claim, renew and batch commit; a
 | [00b9a3ec](../matched/00b9a3ec_Wrap_ForEachWithCallback.cpp) | `Wrap_ForEachWithCallback` | 19 |
 | [00497510](../matched/00497510_Stream_InitBuffer.cpp) | `Stream_InitBuffer` | 198 |
 | [00467ed0](../matched/00467ed0_Parse_FloatsDegreesToRad.cpp) | `Parse_FloatsDegreesToRad` | 155 |
-| [00bbd2d0](../matched/00bbd2d0_Mat4_MultiplyAffine.cpp) | `Mat4_MultiplyAffine` | 2284 |
-| [007fea00](../matched/007fea00_sr_BuyMenu_vf01.cpp) | `sr::BuyMenu::vf01` | 2669 |
+| [006491c0](../matched/006491c0_Authority_PickBestServer.cpp) | `Authority_PickBestServer` | 2502 |
+| [00bb58e0](../matched/00bb58e0_FUN_00bb58e0.cpp) | `FUN_00bb58e0` | 2272 |
