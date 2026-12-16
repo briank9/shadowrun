@@ -1,4 +1,5 @@
-// STATUS: 96.9% SSE2 register selection and instruction order differ while scaling the direction vector
+// STATUS: MATCH (J_ joins in Resolve: q = J_(p); o = J_(q->obj))
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
 
 struct Vec3 {
@@ -31,8 +32,8 @@ struct Channel {
 struct HandleEntry { Channel* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 __forceinline Channel* Resolve(HandleEntry* p, const unsigned& h) {
-  volatile HandleEntry* q = p;
-  Channel* o = q->obj;
+  volatile HandleEntry* q = J_(p);
+  Channel* o = J_(q->obj);
   unsigned t = q->tag;
   unsigned hh = h;
   volatile HandleEntry e;

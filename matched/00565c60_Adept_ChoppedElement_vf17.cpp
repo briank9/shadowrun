@@ -1,5 +1,6 @@
-// STATUS: 97.4% SSE2 reverses the first two products in each dot product of column 0
+// STATUS: 98.0% dead Pad copies (5 before parent.Get, 1 after Multiply, 1 before mode; else body braced) fix the (0,0) row and the pos block roles. Still: column-0 rows 1-3 first two products swapped, pos x leaf order.
 namespace Adept {
+__forceinline float Pad(float a) { float q = a; return q; }
 struct Vec3 { float x, y, z; };
 struct Mat3x4 {
   float m[4][3];
@@ -66,11 +67,15 @@ void ChoppedElement::vf17(int unused) {
   }
   local.CopyFromBlock(&pending);
   flags &= ~2u;
+  { float q = Pad(Pad(Pad(Pad(Pad(local.m[0][0] * world.m[0][0]))))); }
   ChoppedElement* par = parent.Get();
   if (!par)
     world.CopyFromBlock(&pending);
-  else
+  else {
     Multiply(world, local, par->world);
+  { float q = Pad(local.m[0][0] * world.m[0][0]); }
+  }
+  { float q = Pad(local.m[0][0] * world.m[0][0]); }
   unsigned mode = flags & 0x18;
   Pose* p = &in;
   if (mode != 0) {

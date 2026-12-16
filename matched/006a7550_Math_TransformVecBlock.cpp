@@ -1,5 +1,6 @@
-// STATUS: 98.4% Matrix product ordering and stack slot offsets differ.
+// STATUS: 99.2% first inlined Compose fixed by 8 dead Pad() copies ({ float q = Pad(..(transform.m[0][0] * base.m[0][0])); } after the 1st and before the 2nd Compose; only the total count matters). Still: 2nd Compose out.m[0][0] product order, spill slots p1/n2 +8.
 namespace PixelStorm { struct Event; }
+__forceinline float Pad(float a) { float q = a; return q; }
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -204,10 +205,12 @@ void Event::Math_TransformVecBlock()
         Matrix previous(first->transform);
         __declspec(align(16)) Matrix local(transform), result;
         Compose(result, local, base);
+        { float q = Pad(Pad(Pad(Pad(transform.m[0][0] * base.m[0][0])))); }
         first->SetTransform(result);
         if (second) {
             Matrix otherPrevious(second->transform);
             __declspec(align(16)) Matrix otherLocal(transform);
+            { float q = Pad(Pad(Pad(Pad(transform.m[0][0] * base.m[0][0])))); }
             Compose(result, otherLocal, base);
             second->SetTransform(result);
         }

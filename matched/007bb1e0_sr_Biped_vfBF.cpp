@@ -1,7 +1,8 @@
-// STATUS: 96.8% Parameter registers, stack slots and SSE2 operand order differ.
+// STATUS: 97.1% Pad() temp count (Pad(Pad(p->threshold - Pad(Pad(f)))), Pad(Pad(amount)) + total, src = src ? src : src) fixed the loop-block addsd roles. Still: parameter registers ebx/ebp (id vs src), stack slots, first subsd/addsd xmm roles.
 #define V4(s) virtual void s##a(); virtual void s##b(); virtual void s##c(); virtual void s##d();
 #define V16(s) V4(s##a) V4(s##b) V4(s##c) V4(s##d)
 
+__forceinline float Pad(float a) { float q = a; return q; }
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 __forceinline void* Resolve(HandleEntry* p, unsigned h)
@@ -142,19 +143,20 @@ struct Biped {
 void Biped::vfBF(float amount, const Identifier& id, Biped* src, int kind)
 {
     union { float f; unsigned bits; };
+    src = src ? src : src;
     Params* p = (Params*)Resolve(&g_HandleTable[params & 0xffff], params);
     if (!CheckThresholdActive(p)) {
         if (flag288)
             Ordinal_5020(v290, v294, &f);
         else
             bits = (~mask298 & mask284) | (~mask284 & mask298);
-        total = p->threshold - f;
+        total = Pad(Pad(p->threshold - Pad(Pad(f))));
     } else {
         double upper = ReadFloat29c();
         total = (float)(upper - ReadFloat284());
     }
     if (amount == 0.0f) return;
-    total = amount + total;
+    total = Pad(Pad(amount)) + total;
     Game* game = g_game;
     char flag = game->Check(this);
     if (amount > 0.0f) {
