@@ -2637,7 +2637,7 @@ matched/0047b0b0_std_bad_alloc_ctor_dtor.cpp	d81152a4b8e9	0047b0b0	std::bad_allo
 matched/0047b120_IO_RecordCommand_vf00.cpp	a0ad76a5ce74	0047b120	IO::RecordCommand::vf00	100.0	45
 matched/0047b150_std_bad_alloc_ctor_dtor.cpp	af257e51c067	0047b150	std::bad_alloc::ctor_dtor	100.0	176
 matched/0047b200_Class_ReleaseOwned0x18.cpp	c7940232d686	0047b200	Class_ReleaseOwned0x18	88.5	52
-matched/0047b240_Resource_ReleaseRefCount.cpp	271cba1912bf	0047b240	Resource_ReleaseRefCount	97.8	325
+matched/0047b240_Resource_ReleaseRefCount.cpp	034cfc8490ef	0047b240	Resource_ReleaseRefCount	100.0	325
 matched/0047b390_Obj_CallVirt18Flag1.cpp	45d7d425a1fe	0047b390	Obj_CallVirt18Flag1	100.0	19
 matched/0047b3f0_IO_RecordCommand_vf01.cpp	5e8c0978eac6	0047b3f0	IO::RecordCommand::vf01	100.0	650
 matched/0047b680_Task_RunWithTlsCounter.cpp	d8276f8a08ed	0047b680	Task_RunWithTlsCounter	100.0	755
@@ -19464,7 +19464,7 @@ matched/008c8040_sr_ObjectAnimStateEngine_vf21.cpp	0a368a3463d8	008c8040	sr::Obj
 matched/008c80c0_std_bad_alloc_ctor_dtor.cpp	058424d9c7a2	008c80c0	std::bad_alloc::ctor_dtor	100.0	253
 matched/008c81c0_Global_ReleaseAndClearM.cpp	93089668b445	008c81c0	Global_ReleaseAndClearM	100.0	29
 matched/008c82f0_sr_PersonDescription_Save.cpp	a74139dcbb5b	008c82f0	sr::PersonDescription::Save	100.0	151
-matched/008c83a0_Vec8_ReserveGrow.cpp	9bbb7abcce0d	008c83a0	Vec8_ReserveGrow	97.8	360
+matched/008c83a0_Vec8_ReserveGrow.cpp	2367e1954aef	008c83a0	Vec8_ReserveGrow	100.0	360
 matched/008c8510_Class_FreeTwoMembers.cpp	85f1bb5ae9ae	008c8510	Class_FreeTwoMembers	100.0	45
 matched/008c8540_sr_PersonDescription_Load.cpp	d721a2e069f2	008c8540	sr::PersonDescription::Load	100.0	182
 matched/008c86c0_sr_PersonDescription_ctor_dtor.cpp	c29a07c39a0d	008c86c0	sr::PersonDescription::ctor_dtor	100.0	145
@@ -19472,7 +19472,7 @@ matched/008c8760_std_bad_alloc_ctor_dtor.cpp	b9a55c2fea16	008c8760	std::bad_allo
 matched/008c8860_sr_PersonDescription_vf00.cpp	293affa9d8c1	008c8860	sr::PersonDescription::vf00	100.0	33
 matched/008c8890_Array_ZeroDwords25.cpp	3e3fc604b40a	008c8890	Array_ZeroDwords25	66.7	18
 matched/008c88b0_Global_ReleaseAndNull_I.cpp	73ee6ac80a08	008c88b0	Global_ReleaseAndNull_I	100.0	29
-matched/008c88e0_sr_Achievements_ctor_dtor.cpp	198d1f868006	008c88e0	sr::Achievements::ctor_dtor	97.8	271
+matched/008c88e0_sr_Achievements_ctor_dtor.cpp	695f8c540822	008c88e0	sr::Achievements::ctor_dtor	100.0	271
 matched/008c8a40_Achievement_GetTitleString.cpp	e7068c2a66a2	008c8a40	Achievement_GetTitleString	100.0	1076
 matched/008c8e80_sr_Achievements_vf00.cpp	8ec724e77105	008c8e80	sr::Achievements::vf00	100.0	49
 matched/008c8ec0_std_bad_alloc_ctor_dtor.cpp	8aba51ebd13e	008c8ec0	std::bad_alloc::ctor_dtor	100.0	263
