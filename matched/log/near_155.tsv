@@ -1,0 +1,3 @@
+00890800	100.0	5	1	default	unchanged: already MATCH on disk (handle sweep), verified with check.py
+0052ec30	100.0	20	3	default	improved from 94.5%: name the current offset first (int cur = pos - base; int len = cur - start - 8;)
+005da3a0	100.0	27	3	default	improved from 94.5%: ref-form store on the second and ({ unsigned short& q = e.f2; q &= mask; }) keeps push 0xfff after it

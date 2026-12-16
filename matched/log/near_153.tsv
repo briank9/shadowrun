@@ -1,0 +1,3 @@
+005dc440	100.0	22	4	default	improved from 94.6%: Lookup.slot non-volatile (cell/value stay volatile) lets indices load first; sink 17 variants
+00836a70	94.7	85	6	default	unchanged: last null test mov+test vs cmp [eax],0 resists ~45 sunk forms (x?x:x, volatile, inline ptr helpers, switch, combined &&, bool/accessor wrappers)
+0053fc80	95.2	356	22	default	improved from 94.7%: viewport product via __forceinline Xf4(const Vec4&,const Mat4&) fixes viewport row x; local-block xmm roles still off (Xf3 helper fixes them but flips viewport rows y-w; ~1500 sunk order/leaf/Pad/helper variants)

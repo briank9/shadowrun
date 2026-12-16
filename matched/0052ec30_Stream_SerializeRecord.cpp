@@ -1,4 +1,4 @@
-// STATUS: 94.5% len computed in ecx (orig eax) with the Seek slot load hoisted above its store; 17 variants tried
+// STATUS: MATCH current offset named first (`int cur = pos - base; int len = cur - start - 8;`)
 struct DynamicStream {
     virtual void v0();
     virtual void v1();
@@ -39,7 +39,8 @@ int Stream_SerializeRecord(DynamicStream* s, int a, int b, int c)
         s = &local;
     int start = s->pos - s->base;
     Resource_LoadAndPublish(a, b)->Serialize(s);
-    int len = (s->pos - s->base) - start - 8;
+    int cur = s->pos - s->base;
+    int len = cur - start - 8;
     s->Seek(start + 4);
     s->Write(&len, 4);
     s->Skip(8);

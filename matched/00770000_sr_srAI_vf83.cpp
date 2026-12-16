@@ -1,4 +1,4 @@
-// STATUS: 94.4% first load goes to eax, original reuses ecx (this) for the pointer load; cmp chain matches
+// STATUS: MATCH
 namespace sr {
 struct srHolder {
     char pad_0[0x1d8];
@@ -13,6 +13,7 @@ struct srAI {
 // FUNCTION: 00770000
 int sr::srAI::vf83() {
     srHolder* h = holder;
+    h = h ? h : h;
     int s = h->state;
     if (s == 2 || s == 4 || s == 1) {
         return 1;

@@ -1,9 +1,10 @@
-// STATUS: 94.4% register rotation only (handle load ecx vs eax, mid stop-check edx vs ecx, vcall regs); volatile stop needed for mov/test
+// STATUS: MATCH
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* h, unsigned long ms);
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* h);
 struct VObj { void** vt; };
 struct Thunk { void Call(); };
 typedef void (Thunk::*Mfn)();
+template<class T> inline T Tn(T x){ return x ? x : x; }
 inline void VCall(VObj* o, int slot) {
   typedef void (__thiscall* F)(VObj*);
   ((F)o->vt[slot / 4])(o);
@@ -33,7 +34,7 @@ struct gaiaThread {
 int gaia::gaiaThread::vf01()
 {
   while (!stop) {
-    if (WaitForSingleObject(wakeEvent, 30) != 0x102) {
+    if (WaitForSingleObject(Tn(wakeEvent), 30) != 0x102) {
       if (stop) break;
       Update();
       g_1279c18->Tick();
