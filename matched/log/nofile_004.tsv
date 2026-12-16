@@ -1,0 +1,5 @@
+006c0046	0.0	93	9	default	no file: entry regs esi=this, edi=ptr, edx=thiscall fn ptr; helper with member-pointer callback + noinline static in-file caller (6 param orders) never got the register ABI. Real size 41 (TSV 27: the tail push esi/call Vec4_Resize is part of it)
+00bc4470	100.0	47	4	default	virtual dtor of a derived class with a CRITICAL_SECTION member at +0x5d4 (dllimport DeleteCriticalSection); emitted via qualified ~ThreadsafeDice call
+00b9a3ff	100.0	36	4	/O1 /Gy	thiscall member: Xui_BuildVisualTreeTemp(a,b,fn) stdcall then this->Qsort(); default /O2 scheduled the arg loads differently, /O1 matches
+0098a1c0	34.2	42	7	/O1 /Gy /GS-	partial: __try/__except filter form (__SEH_prolog4 frame matches with /O1 /Gy /GS-); original has an unexplained movapd xmm0,xmm1 before r=1 and a literal scope-table push
+00989350	0.0	0	0	default	no file, untimed: hand-written CRT __alloca_probe (probe loop with xchg eax,esp and ret); not expressible as C
