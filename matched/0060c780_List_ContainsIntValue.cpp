@@ -1,4 +1,4 @@
-// STATUS: 96.2% out byte kept in ecx; original reuses dead loop counter eax for the out pointer after the loop
+// STATUS: MATCH
 // List_ContainsIntValue: writes 1 to *out if any 16-byte record's first dword equals v, else 0.
 struct ListI {
   int pad_0[0x4c / 4];
@@ -14,7 +14,10 @@ void ListI::ContainsIntValue(unsigned char* out, int v) {
     int* p = arr_4c;
     do {
       if (*p == v) {
-        *out = 1;
+        // `x ? x : x` makes the out pointer a two-definition temp: the
+        // tail load then takes eax (dead loop counter) like the original.
+        unsigned char* o = out ? out : out;
+        *o = 1;
         return;
       }
       i = i + 1;

@@ -1,4 +1,4 @@
-// STATUS: 96.3% vtable-slot load (mov edx,[edx+0x68]) scheduled 2 instrs early; same stuck spot as sister vf1B
+// STATUS: MATCH
 struct Vec3 {
   float x, y, z;
   Vec3() {}
@@ -61,11 +61,11 @@ bool ProjectedParticleSystemInstance::vf1C(int a)
   x.SetFromEuler(&euler);
   Target* o = p;
   float* d = o->m; *d = x.m[0];
-  o->rot.b = x.m[1]; o->rot.c = x.m[2]; o->rot.d = x.m[3]; o->rot.e = x.m[4];
+  Target* o2 = o ? o : o; o2->rot.b = x.m[1]; o->rot.c = x.m[2]; o->rot.d = x.m[3]; o->rot.e = x.m[4];
   o->rot.f = x.m[5]; o->rot.g = x.m[6]; o->rot.h = x.m[7]; o->rot.i = x.m[8];
   o->scale.x = s; o->scale.y = s; o->scale.z = s;
 
-  bool r = p->v26(a);
+  Target* q = p ? p : p; bool r = q->v26(a);
   res[0] = p->out[0]; res[1] = p->out[1]; res[2] = p->out[2]; res[3] = p->out[3];
   res[4] = p->out[4]; res[5] = p->out[5]; res[6] = p->out[6]; res[7] = p->out[7];
   res[8] = p->out[8]; res[9] = p->out[9]; res[10] = p->out[10];

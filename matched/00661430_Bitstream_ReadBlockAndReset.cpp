@@ -1,4 +1,4 @@
-// STATUS: 96.5% esi/edi swapped for entry ptr vs &entry.n in the read loop
+// STATUS: 97.8% vcall vptr vs size-arg load order before Alloc (ours loads the size first: eax/edx swapped); entry/&entry.n esi/edi fixed by the Size() accessor
 #include <string.h>
 namespace Netlib {
 struct Bitstream {
@@ -42,6 +42,7 @@ struct Entry {
     unsigned char* data;     // 0x10
     int f14;                 // 0x14
     ItemB b;                 // 0x18
+    __forceinline unsigned int Size() const { return n; }
 };
 
 struct StateBlock {
@@ -83,7 +84,7 @@ void StateBlock::Read(Message* msg)
                         goto done;
                     }
                     Allocator* al = g_allocator;
-                    e->data = (unsigned char*)al->Alloc(e->n, MemTag(0x66));
+                    e->data = (unsigned char*)al->Alloc(e->Size(), MemTag(0x66));
                     unsigned char* p = e->data;
                     unsigned int k = e->n;
                     while (k != 0) {
