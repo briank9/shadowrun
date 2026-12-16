@@ -1,0 +1,3 @@
+0090efd0	95.4	116	9	default	improved from 94.8%: ref-form slot store in SetMenu fixes store order; player/flags ebx/edi swap unchanged over ~70 sink variants (helpers, x?x:x, refs, forceinline dispatch)
+008493c0	100.0	10	1	default	unchanged: already MATCH (handle sweep fix), verified with check.py
+00847770	100.0	176	10	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 94.8%: real VS2005 std::vector<T*,GameAlloc> push_back puts h in the dead v slot; _ReadWriteBarrier at the end of the inline HandleSet ctor keeps lea ecx,&vec after the ctor stores

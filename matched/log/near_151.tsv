@@ -1,0 +1,3 @@
+00b8bee0	100.0	47	3	default	improved from 94.7%: switch (v) { case 1..4: mode = v; } (also `x?x:x` or const unsigned& r = v) keeps test/jbe + cmp 4/ja
+0052a320	100.0	76	5	default	improved from 94.8%: Distance sums squares in a double accumulator (double s = d.x*d.x; s += ...; sqrtf((float)s)); static Vec3 init from extern const float g_zero (.rdata 0xf1b18c = 0.0, not 1.0)
+008b1580	100.0	79	3	default	improved from 94.8%: copied sister 008b1700 shape - only It::owner volatile (cur/end plain), forceinline Tree::AdvanceAll() with Walk{It it; Range tmp;} local

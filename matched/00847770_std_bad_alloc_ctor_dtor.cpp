@@ -1,25 +1,40 @@
-// STATUS: 94.8% new-temp and pushed value get separate slots (orig shares the arg slot); by-value wrapper fixes slots but hoists lea ecx,[vec]
+// STATUS: MATCH real VS2005 vector push_back (h shares the dead v slot) + _ReadWriteBarrier at the end of HandleSet ctor keeps the ctor stores before the vec loads
 // Owner::Reset(v): vcall 0x1c4 with Obj_GetLazyChildA(1), store v, flush pending, push new HandleSet onto vector at +0x21c.
-namespace std {
-class exception {
-public:
-  __declspec(dllimport) exception(const char* const& msg, int unused);
-  __declspec(dllimport) virtual ~exception();
-private:
-  const char* _m_what;
-  int _m_doFree;
-};
-class bad_alloc : public exception {
-public:
-  bad_alloc() : exception(_Msg(), 1) {}
-  static const char* const& _Msg() { static const char* const m = "bad allocation"; return m; }
-  virtual ~bad_alloc() {}
-};
-}
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <vector>
+#include <new>
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 
-void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);   // 0x4665d0
-void __stdcall Mem_FreeOrRelease(void* p, void* heap);
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
 extern void* DAT_011e86d8;
+
+template<class T> class GameAlloc {
+public:
+  typedef T value_type; typedef T* pointer; typedef T& reference;
+  typedef const T* const_pointer; typedef const T& const_reference;
+  typedef unsigned int size_type; typedef int difference_type;
+  template<class U> struct rebind { typedef GameAlloc<U> other; };
+  GameAlloc() throw() {}
+  GameAlloc(const GameAlloc&) throw() {}
+  template<class U> GameAlloc(const GameAlloc<U>&) throw() {}
+  pointer address(reference x) const { return &x; }
+  const_pointer address(const_reference x) const { return &x; }
+  pointer allocate(size_type n) {
+    void* p = Mem_AllocWithTlsHeap(n * sizeof(T), DAT_011e86d8);
+    if (!p) throw std::bad_alloc();
+    return (pointer)p;
+  }
+  pointer allocate(size_type n, const void*) { return allocate(n); }
+  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+  void construct(pointer p, const T& v) { new ((void*)p) T(v); }
+  void destroy(pointer p) { p->~T(); }
+  size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
+};
+template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
+template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
 
 struct ListNode;
 struct HList {
@@ -39,43 +54,11 @@ struct HandleSet {
   static void operator delete(void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
   HList list;
   int idx;
-  HandleSet() : idx(-1) {}
+  HandleSet() : idx(-1) { _ReadWriteBarrier(); }
 };
 
 typedef HandleSet* Ty;
-struct iterator {
-  Ty* _Myptr;
-  iterator(Ty* p) : _Myptr(p) {}
-};
-struct Vec {
-  int alval;
-  Ty* _Myfirst;
-  Ty* _Mylast;
-  Ty* _Myend;
-  unsigned size() const { return _Myfirst == 0 ? 0 : _Mylast - _Myfirst; }
-  unsigned capacity() const { return _Myfirst == 0 ? 0 : _Myend - _Myfirst; }
-  iterator begin() { return iterator(_Myfirst); }
-  iterator end() { return iterator(_Mylast); }
-  Ty* _Ufill(Ty* _Ptr, unsigned _Count, const Ty& _Val) {
-    Ty* p = _Ptr;
-    for (unsigned n = _Count; 0 < n; --n, ++p)
-      *p = _Val;
-    return _Ptr + _Count;
-  }
-  void _Insert_n(iterator _Where, unsigned _Count, const Ty& _Val);   // 0x846950
-  iterator insert(iterator _Where, const Ty& _Val) {
-    unsigned _Off = size() == 0 ? 0 : _Where._Myptr - begin()._Myptr;
-    _Insert_n(_Where, 1, _Val);
-    return iterator(begin()._Myptr + _Off);
-  }
-  void Push(Ty w) { push_back(w); }
-  void push_back(const Ty& _Val) {
-    if (size() < capacity())
-      _Mylast = _Ufill(_Mylast, 1, _Val);
-    else
-      insert(end(), _Val);
-  }
-};
+typedef std::vector<Ty, GameAlloc<Ty> > Vec;
 
 void* __stdcall Obj_GetLazyChildA(int a);   // 0x5c7c20
 
