@@ -1,4 +1,4 @@
-// STATUS: 99.2% Null sender branch skips the redundant ID store instead of repeating it
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 
@@ -30,6 +30,8 @@ void Sender::Register(void* receiver, Target* target) {
     entry->receiver = receiver;
     if (this)
         entry->id = id;
+    else
+        entry->id = 0;
     target->entries.Add(entry);
 }
 }

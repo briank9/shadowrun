@@ -1,4 +1,4 @@
-// STATUS: 99.3% second loop: copy of the cmp.blog conditional String uses lea ecx (orig eax) and the next few scratch regs rotate; o.Rc() in the copy ctor fixes the rotation but adds mov esi,eax
+// STATUS: 99.5% second loop: copy of the cmp.blog conditional String uses lea ecx (orig eax) and the next few scratch regs (g_heap, lea args) rotate
 #include <string.h>
 #pragma intrinsic(strcmp)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
@@ -19,7 +19,8 @@ struct String {
     if (s) InterlockedIncrement(Rc());
     return *this;
   }
-  bool IsBlankWs() const;                              // 0x466df0
+  bool IsBlankWs() const;
+  const char* Str() const { return s; }                              // 0x466df0
 };
 String operator+(const String& a, const char* b);     // 0x46a300
 String operator+(const String& a, const String& b);   // 0x46a2d0
@@ -83,7 +84,7 @@ void Dump_ProcessPendingSdmp()
         Str_SanitizePathChars(prefix);
         name = prefix + name;
         String file = g_dumpCompressed ? name + "cmp.blog" : name;
-        void* r = up->Upload("Shadowrun", (dir + finder2.Current()).s, file.s, 0, g_dumpCompressed);
+        void* r = up->Upload("Shadowrun", (dir + finder2.Current()).Str(), file.s, 0, g_dumpCompressed);
         up->Release(r);
       }
       finder2.Next();

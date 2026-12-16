@@ -1,0 +1,3 @@
+00bb2326	100.0	120	1	/O1 /Oy- /Gy	improved from 99.2%: register-ABI callee InitFont copied in as static noinline from matched 00bb2281
+004f0fc0	100.0	90	2	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 99.2%: if (this) id = x; else id = 0; (redundant else store gives the tail-merged second store)
+00473b60	99.5	1500	34	default	improved from 99.3%: Upload path arg via inline accessor (dir + cur).Str() fixes the up-vs-.s load order; left: lea ecx/eax in the cmp.blog ternary copy + 4 rotated scratch regs (copy-ctor forms, helpers, accessors, ltcg all unchanged)
