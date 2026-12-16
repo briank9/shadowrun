@@ -1,4 +1,4 @@
-// STATUS: 99.1% stack slots for the list sentinel, by-value identifier and local-user index differ
+// STATUS: 99.7% stack offsets for the user list sentinel and by-value identifier differ
 #pragma strict_gs_check(on)
 struct LogObj {
   char pad_0[9];
@@ -55,6 +55,13 @@ struct Users {
   Node* first;
   char pad58[8];
   Node end;
+};
+struct UserIterator {
+  Node* node;
+  Node* end;
+  explicit UserIterator(Users* users) : node(users->first), end(&users->end) {}
+  bool HasUser() const { return node != end; }
+  void Next() { node = node->next; }
 };
 }
 namespace PCNetwork {
@@ -142,7 +149,6 @@ struct srGameType : Adept::GameTypeRounds {
 
 // FUNCTION: 00757bb0
 void srGameType::vf5C() {
-  int index;
   Adept::GameTypeRounds::vf5C();
   g_pool->counter = 0;
   for (int i = 0; i < TeamCount(); ++i) {
@@ -177,12 +183,10 @@ void srGameType::vf5C() {
           Log_PrintFormatted(p, "Skill> Reporting scores for round %d", Round());
 
         PlayerPool* pool = g_pool;
-        Netlib::Users* users = g_session.GetUsers();
-        Netlib::Node* node = users->first;
-        Netlib::Node* end = &users->end;
-        while (node != end) {
-          PCNetwork::GameUser* user = dynamic_cast<PCNetwork::GameUser*>(node->user);
-          node = node->next;
+        Netlib::UserIterator it(g_session.GetUsers());
+        while (it.HasUser()) {
+          PCNetwork::GameUser* user = dynamic_cast<PCNetwork::GameUser*>(it.node->user);
+          it.Next();
           Player* player = pool->Find(&user->id);
           if (player && !player->IsInactive()) {
             int team = user->GetTeamId();
@@ -199,7 +203,7 @@ void srGameType::vf5C() {
     }
     if (!g_session.skipEnd) g_session.EndRound();
   }
-  for (index = 0; index < 4; ++index) {
+  for (int index = 0; index < 4; ++index) {
     if (g_slots->IsActive(index)) {
       Netlib::LocalUser* u = g_locals[index];
       SrLocalUser* local = dynamic_cast<SrLocalUser*>(u);

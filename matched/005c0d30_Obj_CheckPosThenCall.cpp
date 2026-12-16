@@ -1,4 +1,4 @@
-// STATUS: 99.1% 563/563 bytes. Vec3 copy constructor and operator+= reproduce all but two conversion instructions before the final z addition, with xmm0 and xmm1 swapped.
+// STATUS: 99.6% The two conversions before the final z addition target xmm1 and xmm0 in reverse order.
 extern const float g_epsValue; // 0xf1b174
 
 struct Vec3 {
@@ -10,7 +10,11 @@ struct Vec3 {
         return Vec3(x - v.x, y - v.y, z - v.z);
     }
     Vec3& operator+=(const Vec3& v) {
-        x += v.x; y += v.y; z += v.z;
+        x += v.x;
+        y += v.y;
+        const double& base = z;
+        const double& delta = v.z;
+        z = (float)(base + delta);
         return *this;
     }
 };

@@ -1,4 +1,4 @@
-// STATUS: 99.1% only the 2nd Draw call: original loads owner before fld g_negOne (scheduling); rest incl. jump-table tail identical (848 B)
+// STATUS: MATCH
 struct Vec2 { float x, y; Vec2() {} Vec2(float a, float b) : x(a), y(b) {} };
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
@@ -30,6 +30,7 @@ struct HUDElement {
     bool flag_0c;
     char pad_d[0xb];
     Owner* owner;
+    Owner* GetOwner() const volatile { return owner; }
     void vf0F();                                    // 0x79cee0
     void ComputeLayoutX(Vec2* p);                   // 0x79d120
 };
@@ -127,7 +128,7 @@ void HUDCinema::vf0F()
                 sprites[index]->Draw(&pos, &g_spriteDef, res, 1, 1, owner, g_negOne);
                 if (state == 3) {
                     res->w = 1.0 - res->w;
-                    sprites[index + 1]->Draw(&pos, &g_spriteDef, res, 1, 1, owner, g_negOne);
+                    sprites[index + 1]->Draw(&pos, &g_spriteDef, res, 1, 1, GetOwner(), g_negOne);
                 }
             }
         }

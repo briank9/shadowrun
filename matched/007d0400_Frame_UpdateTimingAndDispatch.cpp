@@ -1,4 +1,4 @@
-// STATUS: 99.1% only stack offsets differ for the handle, end time and x87 control word
+// STATUS: 99.2% stack slots differ for the worker lock and pointer, end time and x87 control word
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -69,14 +69,17 @@ extern HandleEntry g_HandleTable[];
 __forceinline Worker* Resolve(HandleEntry* p, unsigned h) {
   volatile HandleEntry* q = p;
   Worker* o = q->obj; unsigned t = q->tag;
-  Worker* volatile obj;
-  volatile unsigned tag;
-  obj = o;
+  struct Snapshot {
+    volatile unsigned tag;
+    Worker* volatile obj;
+  };
+  Snapshot e;
+  e.obj = o;
   unsigned hh = h;
-  tag = t;
-  unsigned __int64 a = tag;
+  e.tag = t;
+  unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return obj;
+  if (a == b) return e.obj;
   return 0;
 }
 
