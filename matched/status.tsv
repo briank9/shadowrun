@@ -2582,7 +2582,7 @@ matched/00477720_Map_LookupWStrKey.cpp	2908b3b51223	00477720	Map_LookupWStrKey	1
 matched/004777b0_Member_ReleaseRefStrAt0C.cpp	0938cc83418f	004777b0	Member_ReleaseRefStrAt0C	100.0	68
 matched/00477810_std_bad_alloc_ctor_dtor.cpp	54dee4fa23cc	00477810	std::bad_alloc::ctor_dtor	100.0	104
 matched/004778d0_Vector_ResizeObjectArray.cpp	bde642ead9a0	004778d0	Vector_ResizeObjectArray	100.0	537
-matched/00477af0_Vec4_Resize.cpp	e3ad1620e518	00477af0	Vec4_Resize	99.2	487
+matched/00477af0_Vec4_Resize.cpp	44ecc2a8c8d6	00477af0	Vec4_Resize	100.0	493
 matched/00477ce0_Array_SetRefCountedSlot.cpp	812e3b77dc71	00477ce0	Array_SetRefCountedSlot	100.0	111
 matched/00477d50_Class_DestructArrayAndBuffer.cpp	3b85ff00b54e	00477d50	Class_DestructArrayAndBuffer	100.0	126
 matched/00477df0_Str_ExpandMacroRefs.cpp	1840dda7031c	00477df0	Str_ExpandMacroRefs	28.2	370
