@@ -1,0 +1,2 @@
+006e77a0	58.9	254	60	default	Flocking update. Frame, 16 curve evaluations and 3386-byte size match. Particle addressing and SSE arithmetic differ.
+008e8bd0	68.3	326	60	/O2 /Gy /EHsc /arch:SSE2 /MD	Debris aggregate builder. Frame and resize loops match. Transform and quaternion SSE scheduling differ. Real size 3434 (TSV 3427).

@@ -1,0 +1,2 @@
+007467e0	100.0	124	17	default	Real std::vector with GameAlloc and Item** ref = &list[i] for the three release loops.
+0070d760	100.0	33	1	/O2 /Gy /EHsc /arch:SSE2 /MD	Gamepad binding initialization. 22 arrays of four pointers and inherited throwing operator new.
