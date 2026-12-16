@@ -15166,7 +15166,7 @@ matched/007b5540_List_InitSentinelB.cpp	ba5a1eb9d123	007b5540	List_InitSentinelB
 matched/007b5570_List_EraseRange.cpp	6802294700fd	007b5570	List_EraseRange	100.0	180
 matched/007b5630_Tree_InitSentinelHead.cpp	79edd9875045	007b5630	Tree_InitSentinelHead	100.0	41
 matched/007b5660_Wrap_CopyRange8.cpp	2fbc7c769803	007b5660	Wrap_CopyRange8	100.0	41
-matched/007b5850_sr_Biped_vf02.cpp	c981d6fbcde7	007b5850	sr::Biped::vf02	98.9	356
+matched/007b5850_sr_Biped_vf02.cpp	341cc6d69d78	007b5850	sr::Biped::vf02	100.0	356
 matched/007b6800_Handles_CallVtbl64Both.cpp	e1c02653dd34	007b6800	Handles_CallVtbl64Both	66.6	402
 matched/007b69a0_Timers_PruneExpired.cpp	8942af4c2e30	007b69a0	Timers_PruneExpired	100.0	117
 matched/007b8b40_Havok_hk_008f4910_dup.cpp	f914d4744a2a	007b8b40	Havok::hk_008f4910_dup	100.0	50
