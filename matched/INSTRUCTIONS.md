@@ -1202,3 +1202,38 @@ FLOAT CONSTANT REGISTERS (family 5, 11 matches):
 - Plain member stores get reordered; stores through an inline member (`f80.Set(...)`) or `{ T& q = f; q = C; }`
   stay in source order. State_*/Bot_* timer struct: `TA() : a(1.0f), b(0.0f), t(-999999.0f), f(false)` or
   `TC() : b(0.0f) { a = 1.0f; ... }` - the choice decides which constant lands in xmm0/1/2.
+
+## LESSONS FROM CONTRIBUTOR PRs #367-#370 (Bryman360, near_111-128: 31 matched)
+`x ? x : x` (family 3 rule) in practice - sink.py over POSITIONS (and over PAIRS) finds it fast:
+- On a copied local / bound pointer / call argument: `g_users[pl ? pl : pl]` (00432b20), `cf = cf ? cf : cf;`,
+  `(g ? g : g)->lock.leave()` turns `mov ecx,[g]; add ecx,K` into `mov eax,[g]; lea ecx,[eax+K]` (006226b0),
+  inside an inline helper `Wait(h ? h : h, ...)` (00491410), before an inline accessor (008774f0).
+- A value the original always reloads into eax: `{ int k = *pIdx; k = k ? k : k; ... }` on 3 of 4 reads (00630570).
+- Sometimes TWO copies are needed together (007f66c0, 00430860). `unsigned hh = h ? h : h;` inside Resolve moves a
+  handle load between two stores.
+SCHEDULING / STORES:
+- Ref-form stores `{ float& q = x0; q = v; }` fix mis-scheduled stores and early epilogue pops (007a75c0, 006ef700,
+  007788b0 - there with the volatile global read moved first).
+- Misplaced EH state store: make the NEXT store volatile `*(volatile int*)&f = 0` (0079c340).
+- Float constant hoisted above a vptr store: write 4 struct copies as `for (i<4) q[i] = g;` (008ef460).
+- `mov eax,[g]; test eax,eax; jl` vs `cmp [g],0; jl`: read through `const volatile int&`, test `if (!(show < 0))` (00672140).
+SSE2 ROLES (family 1 additions):
+- Inline Cross with MIXED passing `Cross(Vec3 a, const Vec3& b)` (004fc990); D3DX-style `AddTo(&c,&c,&v)` (006fcea0).
+- Roles follow how each component was LAST DEFINED: re-assign components after `Vec3 v = a - b;` (005e36f0);
+  `double s = x*x; s += y*y; s += z*z;`; move `Matrix& product = *out;` above lookup calls (00554370).
+OTHER:
+- SIB order `[ecx+eax]` vs `[eax+ecx]`: a named base pointer `char* en = s->enabled; en[idx]` (00bd3630).
+- if/else swap with wrong regs + layout: two ternaries with opposite tests (00750130).
+- `&param` in eax vs ecx: a 4-byte struct by value passed on as `const Key&` (00770c60).
+- /O1: `if (x<w) { init; do {...} while (x<w); }` (00baf4c2); early `if (ret < 0) return ret;` (00b7aeca);
+  small RAII holder struct fixes an unused frame slot (00b9a152). `while (--count >= 0)` = `sub r,1; js` (00584cc0).
+- After `if (r != 0) return r;` cl folds a later `r + 1`; one result variable + one exit keeps the jne (005c2290).
+- x87 max: `(b > a) ? b : a` = `fcompp; test ah,5; jp`; `b <= a ? b : a` = `test ah,1; jne` (00baf694).
+- Frame +16 family (00851270, matched): one 8-byte volatile HandleEntry AND one 12-byte HandleCopy per inlined
+  Resolve call site - try it on sister 005af4c0.
+- Fix vtable slot counts from the original displacements before trusting check.py's score.
+- Don't trust old header notes: 0045f060's "check.py misreads __catch" was a wrong element type.
+- check.py / sink.py instruction scores break after jump tables (objdump stops at $LN labels).
+- Dead ends: `test` vs `cmp reg,<zero-reg>` (00554220/290/300); `mov ecx,this` before vcall arg pushes (009444d0);
+  x87 float spilled as dword (00812de0, maybe RTM); dxerr jump tables without padding (00a24687); /O1 known-zero
+  eax reuse (00b91fa4, 00ba92f6).
