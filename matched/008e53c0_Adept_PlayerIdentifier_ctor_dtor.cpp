@@ -1,4 +1,4 @@
-// STATUS: 97.3% list find-or-add; only store order of the new value (name byte vs vptr vs hd.b) differs
+// STATUS: 99.4% list find-or-add; only ecx/edx swap between clock ptr and copied hd.b in the new-value block
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <list>
@@ -42,11 +42,14 @@ struct Hd {
 struct FStr {
   char s[0x40];
   FStr() { s[0] = 0; }
+  FStr(int) {}
 };
 struct IdKey { Hd hd; IdKey() {} IdKey(const IdKey& o) { hd.p.a = o.hd.p.a; hd.p.b = o.hd.p.b; } };
-struct IIdent { virtual void v0(); FStr name; void Assign(const void* src); /* 0x412680 */ };
+struct IIdent { IIdent() {} IIdent(int) : name(0) {} virtual void v0(); FStr name; void Assign(const void* src); /* 0x412680 */ };
 namespace Adept {
 struct PlayerIdentifier : IdKey, IIdent {
+  PlayerIdentifier() {}
+  PlayerIdentifier(const IdKey& k) : IIdent(0) { hd.p.b = k.hd.p.b; hd.p.a = k.hd.p.a; name.s[0] = 0; }
   virtual void v0();
 };
 }
@@ -99,6 +102,8 @@ struct Desc {
 static __forceinline void SetFlag(bool& f, int k, int v) { if (k == v) f = true; }
 
 struct Key {
+  Key() {}
+  Key(const IdKey& k) : pid(k) {}
   Adept::PlayerIdentifier pid;   // +0x8 in Value
   unsigned handle;               // +0x58
   bool b14;                      // +0x5c
@@ -108,6 +113,8 @@ struct Key {
   }
 };
 struct Value {
+  Value() {}
+  Value(const IdKey& k) : key(k) {}
   float amount;
   Key key;
   double time;
@@ -155,11 +162,11 @@ Value* Tracker::FindOrAdd(Desc* d)
       return &v;
     }
   }
-  Value nv;
+  Value nv(pid);
   nv.time = g_126deec->time;
-  nv.key.pid.hd = pid.hd;
   nv.amount = d->amount;
   nv.key.handle = obj ? obj->handle : 0;
+
   nv.key.b14 = is14;
   nv.key.b4 = is4;
   list.push_back(nv);

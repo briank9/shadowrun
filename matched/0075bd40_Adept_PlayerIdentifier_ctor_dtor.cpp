@@ -1,4 +1,4 @@
-// STATUS: 97.3% inner scan loop xmm allocation (sum xmm1 vs xmm0, zero xmm2 vs xmm1), e->head temp reg, j/list reload order at loop exit
+// STATUS: 99.8% only the inner loop's e->head temp register (ecx vs eax) differs
 extern void* vt_Identifier;      // 0xf0b568
 
 struct Pair { int lo; int hi; Pair() { lo = 0; hi = 0x80000000; } };
@@ -21,6 +21,7 @@ struct Node {
   Identifier id;
 };
 
+__forceinline void Acc(double& s, double& v) { s = v + s; v = 0.0; }
 struct Hnd { int v; Hnd* Set(int x); };   // 0x4e8df0
 struct TypeCache { bool IsEntryTypeTwo(const Hnd* h); };   // 0x4e9f90
 
@@ -29,6 +30,8 @@ struct Entity {
   TypeCache cache;              // +0x128
   char pad_12c[0x1e8 - 0x12c];
   Node* head;                   // +0x1e8
+  Node* First() { return head->next; }
+  Node* Head() { return head; }
   double SumDoubleField();      // 0x7839d0
 };
 
@@ -94,10 +97,9 @@ void Adept::PlayerIdentifier::Distribute(int* h)
     Group* g = GetGroup(i);
     double total = totals[g->team];
     if (total != 0.0) {
-      NodeList* l = &g->list;
-      int cnt = l->ReleaseInactive();
+      int cnt = g->list.ReleaseInactive();
       for (int j = 0; j < cnt; j++) {
-        Entity* e = l->GetNthValid(j);
+        Entity* e = g->list.GetNthValid(j);
         if (e) {
           Node* head = e->head;
           for (;;) {
@@ -115,9 +117,7 @@ void Adept::PlayerIdentifier::Distribute(int* h)
                 }
                 const Pair* q = AsPair(&nd->id);
                 if (id.lo == q->lo && id.hi == q->hi) {
-                  double v = nd->value;
-                  nd->value = 0.0;
-                  sum = v + sum;
+                  Acc(sum, nd->value);
                 }
               }
             }
