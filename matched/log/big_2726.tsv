@@ -1,0 +1,2 @@
+009719f0	23.9	751	60	/O2 /Gy /EHsc /arch:SSE2 /MD	Node handles, inverse root and attachment arrays. Matrix spills, array resizing and allocator inlining differ. C4291 as in other placement arrays.
+0066df20	18.0	781	60	default	Timeout, bandwidth modes and overflow. Reductions and heartbeat casts use unsigned conversions, but stack layout and register use differ.

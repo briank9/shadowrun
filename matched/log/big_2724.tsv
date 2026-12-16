@@ -1,0 +1,2 @@
+0056e4c0	78.8	441	60	default	Exact size, SSE2 operand order and register allocation in matrix products, stack offsets and cleanup differ
+0064b600	74.0	558	59	default	real size 5021 (TSV 4994), stack slots, mode 0 zero in EBX and final rate loop differ

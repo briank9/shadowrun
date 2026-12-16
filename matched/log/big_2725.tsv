@@ -1,0 +1,2 @@
+0086c630	11.4	558	60	/O2 /Gy /EHsc /arch:SSE2 /MD	0x414 frame and both loops recovered, this/slot registers and SSE2 scheduling differ throughout (5346 vs 5293).
+0090f600	49.7	519	60	default	HUDBinding sector draw, real size 5348 (TSV 5322). Stack offsets, text measurement and icon layout differ.

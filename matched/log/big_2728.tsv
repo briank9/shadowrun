@@ -1,0 +1,2 @@
+008e00d0	12.4	436	33	default	5773 vs 5813 bytes. 60 variants. SSE2 matrix products use different stack slots, spills and operand order.
+0055aef0	29.7	323	14	default	5888 vs 5885 bytes (TSV 5816). 60 variants. Stack slots, copy-loop alignment and shared free calls differ.
