@@ -1,4 +1,4 @@
-// STATUS: 96.7% byte-index operand order [eax+ecx] and first search call's g_world/info load order differ
+// STATUS: MATCH
 struct Vec3 {
     float x, y, z;
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
@@ -97,6 +97,14 @@ struct Transition {
     void Begin(Unit* u, const Vec3* p2, const Vec3* p3, int p4);
 };
 
+__forceinline bool SearchB(const Vec3* p, Unit* u, Bounds* b, bool f) { int t = u->info->type; return g_world->search->s->SearchRank(p, t, b, true, f); }
+__forceinline bool SearchC(Unit* u, const Vec3* p, Bounds* b, bool f) { UnitInfo* i = u->info; World* w = g_world; SearchHolder* h = w->search; Searcher* s = h->s; return s->SearchRank(p, i->type, b, true, f); }
+__forceinline bool SearchD(const Vec3* p, Unit* u, Bounds* b, bool f) { UnitInfo* i = u->info; World* w = g_world; int t = i->type; SearchHolder* h = w->search; Searcher* s = h->s; return s->SearchRank(p, t, b, true, f); }
+__forceinline bool SearchE(const Vec3* p, Unit* u, Bounds* b, bool f) { return g_world->search->s->SearchRank(p, u->info->type, b, true, f); }
+__forceinline bool SearchF(const Vec3* p, Unit* const& u, Bounds* b, bool f) { UnitInfo* i = u->info; World* w = g_world; SearchHolder* h = w->search; Searcher* s = h->s; return s->SearchRank(p, i->type, b, true, f); }
+__forceinline bool En(int off, Searcher* s) { return *(off + s->enabled) != 0; }
+__forceinline bool En2(Searcher* ps, int idx) { Searcher& r = *ps; return r.enabled[idx] != 0; }
+inline World* W() { return g_world; }
 __forceinline bool Search(const Vec3* p, Unit* u, Bounds* b, bool f) { UnitInfo* i = u->info; World* w = g_world; SearchHolder* h = w->search; Searcher* s = h->s; return s->SearchRank(p, i->type, b, true, f); }
 // FUNCTION: 00bd3630
 void Transition::Begin(Unit* u, const Vec3* p2, const Vec3* p3, int p4) {
@@ -104,10 +112,10 @@ void Transition::Begin(Unit* u, const Vec3* p2, const Vec3* p3, int p4) {
     SearchHolder* h = g_world->search;
     if (h == 0) return;
     Searcher* s = h->s;
-    int type = u->info->type;
+    UnitInfo* ui = u->info; int type = ui->type;
     if (s == 0) return;
     int idx = (type == 1 || type == 4 || type == 3) ? 1 : 0;
-    if (!*(s->enabled + idx)) return;
+    char* en = s->enabled; if (!en[idx]) return;
     Bounds b1;
     Search(p2, u, &b1, true);
     if (b1.rank == -1) return;

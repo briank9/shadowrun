@@ -1,4 +1,4 @@
-// STATUS: 96.5% tail log args use ecx/edx/eax instead of eax/ecx/edx (rotation); dead store of st into arg slot via volatile local
+// STATUS: MATCH
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -51,7 +51,7 @@ void Migration::HandleResponse(MigMsg* m)
         volatile int keep = st;
         c->migState = st;
         StatusLog(p);
-        if (p->level >= p->cfg->level) {
+        LogCfg* cf = p->cfg; cf = cf ? cf : cf; if (p->level >= cf->level) {
             Log_FormatMessage(p, "%s: received a migration response from client %s with status %d",
                               name, c->name, m->status);
         }

@@ -1,4 +1,4 @@
-// STATUS: 96.7% register rotation (eax/ecx/edx) from the users[player]+8 Moniker source onward; same stuck shape as 0073e280/0073e380
+// STATUS: MATCH
 void __cdecl Network_EnterLock();          // 0x631550
 void __cdecl Network_CheckLockHoldTime();  // 0x631560
 void __cdecl Audio_RenderFrame();          // 0x631550? (0x631550 is lock; this is 0x631550 caller)
@@ -75,7 +75,7 @@ void CRace::vf12()
     if (f88) {
         if (g_timer->GetSeconds() - f90 > 0.5) {
             LockGuard lock;
-            Moniker m(&g_users[player]->m);
+            int pl = player; User* u = g_users[pl ? pl : pl]; Moniker m(&u->m);
             if (g_session.state == 7) {
                 if (!g_session.HasUser(&m))
                     return;

@@ -1,4 +1,4 @@
-// STATUS: 96.3% code identical; scratch-register naming rotated one step from the log-level check on (orig ecx/edx/eax, ours edx/eax/ecx)
+// STATUS: MATCH
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -15,7 +15,7 @@ struct LogSlot {
   LogSlot(int level, const char* name);
   bool Enabled() const {
     LogObj* o = obj;
-    return (o->f9 != 0 || o->fa != 0 || o->fb != 0) && level >= o->f6c;
+    return (o->f9 != 0 || o->fa != 0 || o->fb != 0) && (level ? level : level) >= o->f6c;
   }
 };
 

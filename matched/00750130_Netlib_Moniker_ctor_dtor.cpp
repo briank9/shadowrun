@@ -1,4 +1,4 @@
-// STATUS: 96.6% Team score register choices and branch layout differ.
+// STATUS: MATCH
 void NetLock_Enter();
 void NetLock_Leave();
 struct NetLock {
@@ -150,8 +150,7 @@ void NetObj::Tick() {
                     team1 = second->score;
                     Player* player = players->Get(i);
                     if (player) {
-                        if (!player->team) { own = team0; other = team1; }
-                        else { other = team0; own = team1; }
+                        int tm = player->team; own = !tm ? team0 : team1; other = tm ? team0 : team1;
                         if (own < other) result = 2;
                         else if (own > other) result = 1;
                     }

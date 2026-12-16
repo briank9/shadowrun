@@ -1,0 +1,3 @@
+00812de0	97.0	1500	23	default	improved from 96.7%: Resolve with non-volatile e and volatile tag store/tag read/obj read (mid order) fixed the push ebx placement; first Length() result still spilled qword (orig dword [esp+0xc]) which shifts Vec3/double slots
+006226b0	99.6	700	9	default	improved from 96.7%: Guard dtor (g_physics ? g_physics : g_physics)->lock.leave() fixed mov eax/lea ecx and the 1-byte size diff; left: add esi vs lea eax for &pose->root, mulsd dest of 4th quaternion normalize component
+00a24687	96.7	300	3	/O1 /Oy- /Gy /hotpatch	unchanged: original jump tables have no alignment padding at all (not 4-aligned relative to function or absolute); our cl pads with 8bff/8d4900; RTM compiler not installed to test
