@@ -1,0 +1,1722 @@
+address	name	old	new	reason
+00403950	MainWindow_HandleMessage	662	1142	SHORT bytetable,jumptable
+00403ef0	Pool_DispatchByOpcode	70	556	SHORT+GAP gap 004041b0-00404200 (60 bytes),jumptable
+00405aa0	FUN_00405aa0	6099	6116	SHORT jumptable
+004083d0	LoaderWindow_ThreadProc	1074	1080	SHORT 
+00414350	Audio_RenderFrameCheck	162	193	SHORT bytetable,jumptable
+00414640	Audio_AdvanceStateCycle	271	308	SHORT jumptable
+0041bf70	HandleWindowInputMessage	305	328	SHORT bytetable,jumptable
+0041c380	VecPtr_ClearAndFree	109	112	SHORT 
+0041efd0	GameState_UpdatePerFrameFlags	272	304	SHORT jumptable
+0041f310	RbTree_EraseRange	177	180	SHORT 
+00422980	Scene_ClearEntryList	224	227	SHORT 
+00423070	GameFlow_UpdateState	643	676	SHORT jumptable
+004252b0	List_EraseRange	177	180	SHORT+GAP gap 00425370-00425400 (136 bytes)
+00425e30	Tree_EraseRange	177	180	SHORT+GAP gap 00425ef0-00425f10 (29 bytes)
+00429800	Ustr_Compare	93	96	SHORT+GAP gap 00429860-00429870 (3 bytes)
+0042a5b0	CTeamListBase::vf05	545	568	SHORT jumptable
+0042da00	CSRBasicTrainingLoading::vf02	770	1156	SHORT jumptable
+0042f280	GameListEntry_UpdateStatus	667	684	SHORT jumptable
+0042f530	Table_FindNameAndSelect	233	236	SHORT 
+00432800	CRace::vf02	775	792	SHORT jumptable
+00434520	Obj_CleanupByModeSwitch	206	249	SHORT bytetable,jumptable
+00434c40	CSettings_Video_Advanced::vf03	357	384	SHORT jumptable
+004365c0	Display_SelectMode	612	636	SHORT jumptable
+0043a8e0	Vector_CopyConstructFrom	179	196	SHORT 
+0043b170	std::bad_alloc::ctor_dtor	180	205	SHORT 
+0043b500	Vector_InsertCopies	617	691	SHORT 
+0043b8b0	Vector_InsertRangeAtEnd	617	691	SHORT 
+0043ddf0	Table_FindWideStringIndex	887	890	SHORT 
+0043e370	Container_FindAndFlag	109	112	SHORT 
+0043fb50	CAsserts::vf12	678	819	SHORT bytetable,jumptable
+0043fe90	Transition_SetupNamedTrack	381	900	SHORT jumptable
+00440440	CAsserts::vf15	92	108	SHORT+GAP gap 004404b0-004404c0 (8 bytes),jumptable
+00441a20	Scene_HandleMessage	161	194	SHORT+GAP bytetable,gap 00441af0-00441b80 (129 bytes),jumptable
+00441d20	CStatsList::vf05	466	488	SHORT jumptable
+00442090	Table_LookupIdValue_00442090	87	93	SHORT 
+004429a0	Ui_BuildEntryStrings	2877	2908	SHORT+GAP gap 00443500-00443560 (87 bytes),jumptable
+004436d0	Array_RotateBlocks0x150	391	397	SHORT 
+00443ef0	Sort_HeapRecords0x150	114	122	SHORT+GAP gap 00443f70-00444010 (153 bytes)
+00445770	Screen_PlayTransitionByState	335	364	SHORT+GAP gap 004458e0-00445930 (65 bytes),jumptable
+004462f0	Array_CopyElems0x2c	122	155	SHORT 
+00446390	VoteKickScene::vf12	430	488	SHORT jumptable
+004466e0	Array_ConstructElemsSEH	122	155	SHORT 
+004469c0	RecordVector_Assign	95	98	SHORT 
+00446a70	Vector44_InsertRange	663	735	SHORT 
+00446e60	VoteKickScene::vf02	2556	3064	SHORT jumptable
+00447a60	Str_CompareBytes	87	90	SHORT+GAP gap 00447ac0-00447b30 (99 bytes)
+00448d10	Vignette1::vf03	292	295	SHORT 
+00449a40	Vector_ReserveElem24	238	262	SHORT 
+00449c30	Vector24_InsertRange	696	720	SHORT 
+0044ee90	Hud_FormatTimerAndCorpLabels	1243	1249	SHORT+GAP gap 0044f380-0044f3e0 (90 bytes)
+00452c70	Netlib::UserIdentifier::ctor_dtor	672	906	SHORT bytetable,jumptable
+00455e10	std::bad_alloc::ctor_dtor	133	143	SHORT+GAP gap 00455ea0-00455f00 (92 bytes)
+00456360	PtrList_FindPairIndex	62	65	SHORT 
+00456550	Item_GetDisplayString	488	512	SHORT jumptable
+00456ab0	Ui_RefreshAliveDeadLabels	121	127	SHORT 
+00458070	Sort_MergeDwords	166	169	SHORT 
+00458270	List_ResetAndFreeBuffer	233	236	SHORT 
+00459ef0	Vec_PushBackKeyPair	346	349	SHORT 
+0045a140	Sort_InsertionByBlocks32	185	188	SHORT 
+0045a2e0	std::bad_alloc::ctor_dtor	2194	2218	SHORT 
+0045ae00	Layout_SetupItemPointers	393	444	SHORT jumptable
+0045dee0	Vec8_CopyAssign	179	196	SHORT 
+0045e050	Vec_InsertStringPair	612	688	SHORT 
+0045e980	Array24_CopyRangeConstruct	139	176	SHORT 
+0045ea30	CopyConstructRange6_0045ea30	139	176	SHORT 
+0045ec00	CopyConstructN6_0045ec00	139	176	SHORT 
+0045eee0	Vec24_Reserve	264	288	SHORT 
+0045f060	Vec_InsertRecord18	730	809	SHORT 
+0045fb70	Slots_ReleaseByIndex	82	184	SHORT jumptable
+0046189e	Table_FindEntryIndex	126	129	SHORT+GAP gap 00461920-00461b50 (548 bytes)
+004622d0	Err_DispatchCodeToMessage	3282	3905	SHORT bytetable,jumptable
+00463620	Vector_CopyConstructFrom	179	196	SHORT 
+004638a0	Vec_InsertRangeDwords	578	602	SHORT 
+00463b00	Vector_ReserveElements40	238	262	SHORT 
+00463c50	Vec_InsertRange	575	599	SHORT 
+00463eb0	Vec_InsertRangeRecords0x28	710	734	SHORT 
+004641f0	std::bad_alloc::ctor_dtor	1797	1868	SHORT jumptable
+00465830	CSettings_Control_PC::vf12	466	1008	SHORT jumptable
+00466dc0	Str_IsBlankWide	37	44	SHORT 
+00466df0	String_IsBlankWs	31	38	SHORT+GAP gap 00466e20-00466f50 (298 bytes)
+00469030	WString_TrimTrailingSpace	71	77	SHORT 
+004690c0	Str_ExtractExtension	74	80	SHORT 
+00469600	std::bad_alloc::ctor_dtor	340	343	SHORT 
+00469760	String_AssignFromWide	275	281	SHORT 
+0046a350	std::bad_alloc::ctor_dtor	610	612	SHORT 
+0046b9c0	Class_InitLockBuckets	257	264	SHORT 
+0046d010	std::bad_alloc::ctor_dtor	1937	1943	SHORT 
+00470460	Tree_EraseRange	177	180	SHORT 
+00470820	RbTree_EraseRange	177	180	SHORT 
+00471440	Buffer_ResetWithDefaults	208	214	SHORT 
+004718f0	FasaAnim::ChannelData::vf02	406	412	SHORT 
+004720a0	Class_DestroyOwnedPtr	41	47	SHORT+GAP gap 004720d0-00472160 (132 bytes)
+004725d0	std::bad_alloc::ctor_dtor	496	499	SHORT 
+00473140	LockFreeList_Push	58	61	SHORT+GAP gap 00473180-004731c0 (51 bytes)
+00473b60	Dump_ProcessPendingSdmp	2065	2071	SHORT 
+00475140	Registry_AnyMatchLocked	173	180	SHORT 
+004756d0	Class_ClearPtrArray	109	112	SHORT+GAP gap 00475740-00475750 (5 bytes)
+00477af0	Vec4_Resize	487	493	SHORT 
+00478d00	Tree_EraseRange	177	180	SHORT 
+004791f0	Config_ParseLine	525	531	SHORT 
+004795b0	std::bad_alloc::ctor_dtor	1658	1661	SHORT+GAP debugbreak,gap 00479c30-00479c70 (50 bytes)
+0047a100	std::bad_alloc::ctor_dtor	494	501	SHORT 
+0047a370	Container_DestroyRefFields	1545	1548	SHORT 
+0047aa00	Debug_SetThreadName	120	127	SHORT 
+0047bce0	ResourceCache_GetOrLoad	412	417	SHORT+GAP debugbreak,gap 0047be90-0047bea0 (6 bytes)
+00480840	Table_FindByHandle16	116	126	SHORT 
+00480980	Queue_EnqueueUnlessFlagged_00480980	149	155	SHORT 
+00480b20	Pool_ReleaseNodeByKey	155	166	SHORT 
+00480bd0	ObjList_FindCached	141	147	SHORT 
+00480d20	Pool_ReleaseNodes	171	177	SHORT 
+00480ed0	Cache_DropInvalidNodes	140	153	SHORT 
+00480fc0	Node_UnlinkAndDelete	109	112	SHORT 
+004811f0	Debug_TestCrashCommand_004811f0	127	129	SHORT+GAP debugbreak,gap 00481280-004815b0 (803 bytes)
+004822b0	Vec_CopyAssignFrom	179	196	SHORT 
+00482420	Vector_Reserve	201	226	SHORT 
+004829d0	Array_CopyRange16	125	162	SHORT 
+00482a80	Array_CopyRecords16	125	162	SHORT 
+00482c10	Array_DestroyStride16	125	162	SHORT 
+00482ff0	Vector_ReserveCapacity16	225	250	SHORT 
+004830f0	Vec16_InsertN	592	665	SHORT 
+00485d70	Map_EraseRange	177	180	SHORT 
+00486050	IO::Stream::ctor_dtor	2882	2891	SHORT 
+00488ca0	Tree_IsAncestorOf	50	53	SHORT 
+00489260	FreeList_InitTable	84	87	SHORT 
+0048c170	std::bad_alloc::ctor_dtor	242	251	SHORT+GAP gap 0048c270-0048c380 (263 bytes)
+0048d200	std::bad_alloc::ctor_dtor	298	301	SHORT 
+0048e820	Dump_ContentStackFiles	379	382	SHORT 
+0048e9a0	Report_WriteContentStack	886	895	SHORT+GAP gap 0048ed20-0048ee80 (339 bytes)
+0048ee80	Debug_FormatAndBreak	119	638	SHORT debugbreak
+0048fe10	BitStream_ReadBits	237	244	SHORT 
+00490670	Queue_PushBytesThreadSafe	209	212	SHORT+GAP gap 00490750-004907b0 (84 bytes)
+004924a0	Dir_EnumerateFiles	1268	1277	SHORT+GAP gap 004929a0-00492bb0 (527 bytes)
+004937d0	Dump_WriteNodeNameAndValues	612	619	SHORT 
+00493f00	Vec_ResizeCapacity	487	493	SHORT 
+00494190	std::bad_alloc::ctor_dtor	431	439	SHORT 
+004977f0	IO::BufferedFile::vf0C	282	285	SHORT 
+00498120	Heap_DecommitRange	222	228	SHORT 
+00498970	VolumeFile_OpenChunked	900	918	SHORT debugbreak
+00498d10	Pool_Destroy	319	327	SHORT+GAP gap 00498e60-00498ee0 (113 bytes)
+004999d0	std::bad_alloc::ctor_dtor	815	835	SHORT 
+00499d20	std::bad_alloc::ctor_dtor	919	930	SHORT 
+0049a0d0	Heap_AllocBlocksForSize	141	148	SHORT 
+0049c410	Map_EraseRange	177	180	SHORT 
+0049c630	Cache_ReleaseAll	1181	1192	SHORT 
+0049e240	Tree_EraseRange	177	180	SHORT+GAP gap 0049e300-0049e400 (242 bytes)
+0049e8b0	std::bad_alloc::ctor_dtor	468	471	SHORT 
+0049f210	std::bad_alloc::ctor_dtor	1106	1121	SHORT 
+0049fc30	Pose_InterpolateAngles	1842	1853	SHORT+GAP gap 004a0370-004a03a0 (40 bytes)
+004a1860	Anim::AnimAimPoseHolderState::vf0D	120	123	SHORT+GAP gap 004a18e0-004a1910 (48 bytes)
+004a1fc0	Anim::AnimAimPoseHolder::vf0D	51	54	SHORT 
+004a22c0	Anim::AnimAimPoseHolder::vf01	261	267	SHORT 
+004a35b0	Anim::AnimMultiHolder::vf02	109	112	SHORT 
+004a45e0	Chain_GetRootValue	50	52	SHORT 
+004a46c0	Obj_GetFlagChained	50	52	SHORT 
+004a4910	Float_WrapToUnitFraction	173	176	SHORT 
+004a4a40	Anim_ComputeWrappedPhase	293	295	SHORT 
+004a6280	Anim::AnimTransition::vf20	80	1396	SHORT jumptable
+004a6800	AnimState_ComputeBlendWeight	1106	1176	SHORT jumptable
+004a7d30	Anim::AnimTransition::vf1B	225	1512	SHORT jumptable
+004a8320	Anim::AnimTransition::vf0D	134	576	SHORT jumptable
+004a96a0	Anim::AnimBlender::vf10	138	149	SHORT 
+004a9740	Anim::AnimBlender::vf11	138	149	SHORT 
+004aa420	Anim::AnimBlender::vf19	644	654	SHORT 
+004ac9b0	Anim_ComputeWrappedFraction	302	304	SHORT 
+004adbb0	Anim::AnimLimitedSpeedBlender::vf1C	756	770	SHORT 
+004adec0	Anim::AnimSpeedBlender::vf10	139	150	SHORT 
+004ae8f0	Anim::AnimSpeedBlender::vf19	2090	2106	SHORT 
+004af130	Anim::AnimSpeedBlender::vf21	592	602	SHORT 
+004af900	Anim::AnimStateEngine::vf20	118	192	SHORT+GAP gap 004af9c0-004afad0 (261 bytes),jumptable
+004afc10	Obj_ResetAndNotifyChildren	305	311	SHORT 
+004b0d80	Node_DispatchToChildren	677	683	SHORT 
+004b4d10	AnimCurve_Evaluate	742	800	SHORT+GAP gap 004b5030-004b5090 (94 bytes),jumptable
+004b5ca0	Hash_RotateSumBytes	65	72	SHORT 
+004b6530	IO::ClientUser::vf08	344	353	SHORT 
+004b7910	List_EraseRange	177	180	SHORT+GAP gap 004b79d0-004b79f0 (30 bytes)
+004b8ad0	IntArray_Serialize	93	96	SHORT 
+004bacc0	std::bad_alloc::ctor_dtor	1330	1337	SHORT 
+004bbde0	FUN_004bbde0	1627	1636	SHORT 
+004be950	Half_ConvertVec4	448	456	SHORT 
+004c0b20	FUN_004c0b20	3785	3799	SHORT 
+004c1a00	FUN_004c1a00	9056	9085	SHORT 
+004c3d80	Mesh_CopyVertexBlocks	1453	1468	SHORT 
+004c4340	Mat4_MultiplyTransforms	6265	6271	SHORT+GAP gap 004c5bc0-004c5bf0 (42 bytes)
+004c5c20	Mesh_ProcessTriangleBatch	4829	4994	SHORT+GAP gap 004c6fb0-004c6fc0 (16 bytes)
+004c7090	FUN_004c7090	7886	7913	SHORT+GAP gap 004c8f80-004c9320 (923 bytes)
+004cb170	Adept::Application::vf15	385	392	SHORT+GAP gap 004cb300-004cb3f0 (227 bytes)
+004cca60	Tree_EraseRange_004cca60	177	180	SHORT+GAP gap 004ccb20-004ccb30 (5 bytes)
+004cf590	Adept::SectorMap::vf17	235	243	SHORT 
+004d0d20	std::bad_alloc::ctor_dtor	353	364	SHORT+GAP gap 004d0e90-004d0eb0 (22 bytes)
+004d2030	Vec_ReserveElements34	384	388	SHORT 
+004d21c0	Adept::SectorMap::vf31	1669	1681	SHORT 
+004d43e0	Adept::VoiceManager::vf10	108	111	SHORT 
+004d4450	Voice_SetAudibility	755	757	SHORT 
+004d57a0	Tree_EraseRange	177	180	SHORT 
+004d6c30	Tree_EraseRange	177	180	SHORT+GAP gap 004d6cf0-004d6d30 (50 bytes)
+004d7310	VoiceMgr_RegisterRemoteTalker	1730	1733	SHORT 
+004d7ce0	Netlib::UserIdentifier::ctor_dtor	1536	1550	SHORT 
+004dbc60	Adept::WSoundIO::vf05	458	461	SHORT 
+004dd040	Adept::WSoundIO::vf03	809	815	SHORT+GAP gap 004dd370-004dd420 (172 bytes)
+004debe0	Tree_EraseRange	177	180	SHORT+GAP gap 004deca0-004decb0 (5 bytes)
+004deec0	Tree_EraseRange2	177	180	SHORT+GAP gap 004def80-004def90 (5 bytes)
+004e0670	Vector_InsertCopies32	600	624	SHORT 
+004e1800	Tree_EraseRange	177	180	SHORT 
+004e1b40	Tree_EraseRange2	177	180	SHORT 
+004e1fd0	Adept::WSoundManager::vf04	256	259	SHORT 
+004e20e0	FUN_004e20e0	1841	1844	SHORT 
+004e35c0	Vec_CopyAndPlaySound	79	85	SHORT 
+004e6750	Vec_Resize8Byte	231	234	SHORT+GAP gap 004e6840-004e6980 (313 bytes)
+004e7200	Pool_FindMaxPriority	142	148	SHORT 
+004e77a0	Adept::GameType::vf01	996	1006	SHORT 
+004e99f0	Map_EraseRange	177	180	SHORT+GAP gap 004e9ab0-004e9ac0 (5 bytes)
+004ec180	sr::ObjectManager::vf0F	257	260	SHORT 
+004ec4e0	Pool_FindMatchingEntry	134	140	SHORT 
+004ec570	Cache_FindMatchingEntry	125	131	SHORT 
+004ec640	List_FindByKeyPair	128	134	SHORT 
+004ec6d0	Queue_FindByOwner	128	134	SHORT 
+004ec760	Cache_FindByKeyPair	128	134	SHORT 
+004ec7f0	List_PruneStaleEntries	143	154	SHORT 
+004eca70	HandleList_RemoveMatching	205	208	SHORT 
+004ed840	Cache_UpdateLocked	417	423	SHORT 
+004f0300	Table_FreeMatchingLocked	283	296	SHORT 
+004f2c50	List_FindEntryById	167	174	SHORT 
+004f2d00	Registry_RemoveByKey	205	208	SHORT 
+004f3580	gaia::gaiaWorld::vf1E	407	413	SHORT 
+004f4da0	Tree_EraseRange	177	180	SHORT+GAP gap 004f4e60-004f4e70 (5 bytes)
+004f7950	Obj_RefreshCachedState	210	219	SHORT 
+004f7a60	List_PopFirstValid	134	145	SHORT 
+004f9ae0	Tree_TraversePlaneSplit	325	331	SHORT+GAP gap 004f9c30-004f9ff0 (956 bytes)
+004f9ff0	Geom_TraverseSweepHulls	1224	1240	SHORT 
+004fa4d0	Mesh_TraverseEdgeCandidates	1074	1080	SHORT+GAP gap 004fa910-004fa920 (14 bytes)
+004fc990	Geom_PointInTetra	442	451	SHORT+GAP gap 004fcb60-004fcc40 (224 bytes)
+004fedb0	Frustum_ComputeClipPlanes	1437	1454	SHORT 
+004ff730	Obj_FindCollidingEntry	791	801	SHORT 
+005002f0	Vector_SerializeInts	93	96	SHORT+GAP gap 00500350-005003a0 (79 bytes)
+00501c30	std::bad_alloc::ctor_dtor	1089	1090	SHORT 
+00502230	sr::srSector::vf32	3830	3836	SHORT 
+00503620	sr::srSector::vf31	2468	2477	SHORT+GAP gap 00503fd0-00504270 (657 bytes)
+005056f0	Adept::DecalManager::vf1D	187	190	SHORT+GAP gap 005057b0-005057f0 (64 bytes)
+005066b0	Vector_InsertCount12Byte	665	689	SHORT 
+00506970	Vec_EmplaceNElements48	718	742	SHORT 
+005070a0	Vec12_Reserve	236	260	SHORT 
+00507270	Vec_ReserveStride48	246	270	SHORT 
+00507630	Havok::hk_00507630	796	805	SHORT 
+00507d60	Frustum_ClipPolygon	1487	1495	SHORT 
+00508340	FUN_00508340	5586	5602	SHORT 
+00509930	Connect::ParamErrorBase::ctor_dtor	886	895	SHORT 
+0050ee10	Class_ReleaseHandleArray	135	146	SHORT 
+0050f410	Vector4_PushBack	208	215	SHORT 
+00510a20	Arrays_ResizeDual	483	489	SHORT 
+005116f0	Adept::WeaponElement::vf1D	82	89	SHORT+GAP gap 00511750-005117f0 (156 bytes)
+00511c00	Adept::WeaponElement::vf27	530	539	SHORT+GAP gap 00511e20-00511ef0 (200 bytes)
+00511ef0	Adept::WeaponElement::vf26	484	496	SHORT+GAP gap 005120e0-005121b0 (201 bytes)
+005128b0	Adept::BipedElement::vf28	185	188	SHORT 
+00512970	Adept::BipedElement::vf1D	276	286	SHORT+GAP gap 00512a90-00512c30 (406 bytes)
+00512c30	Vec4_GrowAndAssign	434	440	SHORT 
+00513690	Mat34_TransformBatch	1127	1128	SHORT 
+00514890	Adept::WeaponElement::vf2A	126	135	SHORT 
+00514a40	Adept::WeaponElement::vf21	148	151	SHORT 
+00514ae0	Adept::WeaponElement::vf22	143	146	SHORT 
+00515360	Adept::RootJointElement::vf13	578	586	SHORT+GAP gap 005155b0-005156a0 (238 bytes)
+00516960	Table_ResizeDualArrays	1685	1708	SHORT+GAP gap 00517010-005170e0 (196 bytes)
+005171e0	Adept::RootJointElement::vf01	1018	1024	SHORT 
+005182a0	Tree_CountNodesRecursive	114	120	SHORT+GAP gap 00518320-00518330 (16 bytes)
+00518510	Adept::JointElement::vf01	770	782	SHORT 
+00518820	Adept::JointElement::vf02	256	259	SHORT 
+00518930	Adept::JointElement::ctor_dtor	278	281	SHORT+GAP gap 00518a50-00518a80 (40 bytes)
+00518a80	Adept::WeaponElement::vf0E	296	299	SHORT 
+00519600	Adept::ChoppedElement::vf01	543	550	SHORT 
+005198f0	Adept::Shape::vf17	173	181	SHORT+GAP gap 005199b0-005199e0 (44 bytes)
+00519db0	Adept::Shape::vf21	148	151	SHORT 
+00519e50	Adept::Shape::vf22	143	146	SHORT 
+0051a070	Adept::Shape::vf24	228	234	SHORT+GAP gap 0051a160-0051a280 (275 bytes)
+0051a380	Adept::Shape::vf01	990	1009	SHORT 
+0051ab60	Vec_ResizeRefcounted	430	437	SHORT 
+0051ad20	Adept::Shape::vf1F	586	589	SHORT 
+0051cc40	Adept::Mission::vf0F	306	309	SHORT 
+0051cd80	Vec8_InsertRange	581	605	SHORT 
+0051d6e0	Adept::GameTypeRounds::vf73	112	148	SHORT jumptable
+0051d840	Lookup_MapEnumToCode	77	116	SHORT jumptable
+0051d960	Adept::GameTypeRounds::vf2B	24	64	SHORT jumptable
+0051d9a0	Adept::GameTypeRounds::vf6D	24	64	SHORT jumptable
+0051d9e0	Adept::GameTypeRounds::vf2A	51	92	SHORT jumptable
+0051da90	Adept::GameTypeRounds::vf4C	246	280	SHORT jumptable
+0051dc60	Adept::GameTypeRounds::vf3F	120	136	SHORT+GAP gap 0051dcf0-0051dd00 (4 bytes),jumptable
+0051dd70	Adept::GameTypeRounds::vf13	158	196	SHORT jumptable
+0051e730	Game_SetClientPhase	1261	1274	SHORT 
+005210f0	Serialize_WriteRecordFormatted	368	371	SHORT 
+00521270	Hull_ContainsPoint	2102	2110	SHORT 
+00521ab0	Geom_TestOrientedBoxList	1056	1059	SHORT 
+00521ee0	Geom_TestOrientedBoxListAlt	1056	1059	SHORT 
+00522310	Geom_TestHitAgainstEdges	1056	1059	SHORT 
+00522e00	std::bad_alloc::ctor_dtor	2039	2048	SHORT 
+00523600	std::bad_alloc::ctor_dtor	1934	1943	SHORT 
+00523da0	std::bad_alloc::ctor_dtor	2000	2009	SHORT 
+00524580	std::bad_alloc::ctor_dtor	4007	4016	SHORT 
+00525c50	Adept::Population::vf01	728	739	SHORT+GAP gap 00525f40-00525f70 (37 bytes)
+00526ae0	Connect::ParamErrorBase::ctor_dtor	513	514	SHORT debugbreak
+00527180	Adept::CellBlock::vf02	220	229	SHORT 
+00527380	Adept::CellBlock::vf25	134	141	SHORT 
+00527950	Adept::CellBlock::vf26	1104	1110	SHORT debugbreak
+0052c760	SoundBank_UnloadNonInit	180	183	SHORT+GAP gap 0052c820-0052c830 (6 bytes)
+0052d430	Vec8_Reserve	221	246	SHORT 
+0052d580	Vec_GrowAndInsertRange	623	699	SHORT 
+0052e1a0	Adept::FData::vf01	440	446	SHORT 
+0052f7d0	DInput_ErrorToString	1533	3580	SHORT+GAP bytetable,gap 005305d0-00530710 (305 bytes),jumptable
+00530710	Map_EnumToCode	229	304	SHORT jumptable
+005313a0	DirectX::Rasterizer::vf25	60	63	SHORT 
+00533440	RBTree_EraseRange	177	180	SHORT 
+00533720	Tree_EraseRange	177	180	SHORT 
+00534840	Map_EraseRange	177	180	SHORT 
+00534d40	DirectX::Rasterizer::vf01	519	522	SHORT 
+00535130	std::bad_alloc::ctor_dtor	800	806	SHORT+GAP gap 00535460-005354b0 (73 bytes)
+00535930	DirectX::Rasterizer::vf3D	64	67	SHORT 
+0053bc10	std::bad_alloc::ctor_dtor	1719	1722	SHORT+GAP gap 0053c2d0-0053c2e0 (11 bytes)
+00541d30	Vec_ConstructFromRange	208	215	SHORT 
+00542100	Elemental::Camera::vf23	262	269	SHORT 
+00542210	Elemental::Camera::vf24	326	335	SHORT+GAP gap 00542360-00542450 (239 bytes)
+00542480	Elemental::Camera::vf25	2813	2822	SHORT+GAP gap 00542f90-00542fd0 (51 bytes)
+00543720	Elemental::Root::vf02	180	188	SHORT+GAP gap 005437e0-00543810 (39 bytes)
+00543b50	Elemental::Root::vf1D	211	218	SHORT 
+00543ec0	Elemental::Root::vf23	376	382	SHORT 
+00544440	Adept::SectorMap::vf15	219	225	SHORT 
+00546600	Registry_NotifyActive	308	311	SHORT 
+0054bab0	Anim_TickTimedState	1937	1940	SHORT+GAP gap 0054c250-0054c420 (460 bytes)
+0054ec40	Handles_ResizeArray8	479	485	SHORT 
+0054f0c0	sr::srLight::vf23	3308	3339	SHORT+GAP gap 0054fdd0-0054fe00 (37 bytes)
+00550880	Elemental::Light::vf02	784	787	SHORT 
+00551950	Sphere_IntersectsList	277	280	SHORT+GAP gap 00551a70-00551b60 (229 bytes)
+00553ab0	Buf_GrowAndCopy	903	909	SHORT 
+00555820	Elemental::Snapshot::vf05	229	236	SHORT+GAP gap 00555910-00555b00 (484 bytes)
+00556e00	std::bad_alloc::ctor_dtor	553	559	SHORT 
+00557120	Render_SetupProjectionMatrices	736	750	SHORT+GAP gap 00557410-00558060 (3142 bytes)
+00558710	Vec_AppendRange12	359	362	SHORT 
+00559a10	Vec_ReserveRecords88	269	275	SHORT+GAP gap 00559b30-00559c50 (279 bytes)
+00559e10	std::bad_alloc::ctor_dtor	3247	3279	SHORT 
+0055aef0	Elemental::Snapshot::vf01	5816	5885	SHORT 
+0055c7c0	Script_BuildParamList	359	367	SHORT 
+0055d380	Vec_AtChecked	177	180	SHORT 
+0055d440	std::bad_alloc::ctor_dtor	200	225	SHORT 
+0055db90	std::bad_alloc::ctor_dtor	283	290	SHORT+GAP gap 0055dcc0-0055dd30 (105 bytes)
+0055ddc0	Buf_ReserveGrow	494	497	SHORT 
+0055e530	Stream_WriteIntArray	93	96	SHORT+GAP gap 0055e590-0055e630 (147 bytes)
+0055eff0	Connect::ParamErrorBase::ctor_dtor	450	457	SHORT 
+00560f00	Map_EraseRangeNamed	177	180	SHORT+GAP gap 00560fc0-00560fd0 (5 bytes)
+00562230	Elemental::Mode::vf01	1500	1503	SHORT 
+00562de0	Dispatch_ForEachTargetCallback	236	239	SHORT+GAP gap 00562ed0-00562f10 (58 bytes)
+00563180	Render_ForEachPass	235	241	SHORT 
+00564030	Tree_EraseRangeB	177	180	SHORT 
+005640f0	Elemental::Style::vf02	295	303	SHORT 
+00564910	Elemental::Style::ctor_dtor	346	349	SHORT+GAP gap 00564a70-00564aa0 (37 bytes)
+005664c0	Input_ParseButtonName	779	849	SHORT+GAP bytetable,gap 00566820-00566950 (304 bytes),jumptable
+005675f0	Elemental::TextPrimitive::vf02	686	689	SHORT 
+0056da30	Elemental::SectorMarkerLight::vf01	471	483	SHORT 
+0056dca0	Elemental::SectorMarkerLight::vf23	513	519	SHORT 
+00570620	Elemental::Group::vf01	126	132	SHORT 
+00570cf0	Elemental::List::vf02	180	188	SHORT+GAP gap 00570db0-00570de0 (39 bytes)
+00571430	Elemental::List::vf23	376	382	SHORT 
+00571c00	Elemental::LOD::vf01	532	536	SHORT+GAP gap 00571e20-00571e50 (33 bytes)
+00572150	Elemental::AtomList::vf0E	126	132	SHORT 
+00572480	Elemental::AtomList::vf01	397	406	SHORT 
+00573820	Elemental::ChunkyPrimitive::vf02	325	328	SHORT 
+00573ad0	Elemental::ChunkyPrimitive::vf10	619	622	SHORT+GAP gap 00573d40-00574280 (1332 bytes)
+005742b0	Vec_CopyAssign0x18	426	431	SHORT+GAP gap 00574460-00574490 (39 bytes)
+00574800	Elemental::ChunkyPrimitive::vf01	1099	1116	SHORT 
+00574e60	Elemental::ProgressiveIndexedPrimitive::vf02	271	278	SHORT 
+00575680	Elemental::ProgressiveIndexedPrimitive::vf01	591	594	SHORT 
+00576790	Elemental::IndexedPrimitive::vf02	469	484	SHORT 
+00577350	Elemental::IndexedPrimitive::vf01	1173	1188	SHORT 
+005786f0	Shader_CheckModelSupport	375	404	SHORT+GAP gap 00578890-00578980 (240 bytes),jumptable
+00579040	Sort_InsertionRecords16	131	139	SHORT 
+0057af10	std::bad_alloc::ctor_dtor	1099	1111	SHORT 
+0057c200	Elemental::ConstantTable::vf02	377	380	SHORT 
+0057cd90	Tree_EraseRange	177	180	SHORT 
+0057e100	Sort_ByKeyInsertion	259	272	SHORT+GAP gap 0057e210-0057e220 (16 bytes)
+0057e3c0	Vec_ResizeDwordArray	150	153	SHORT 
+0057f540	ConstType_ComputeSize	123	165	SHORT+GAP bytetable,debugbreak,gap 0057f5f0-0057f620 (37 bytes),jumptable
+0057f900	Elemental::DrawPrimitiveCommand::vf00	867	874	SHORT 
+00580480	Items_FindByStrAndType	509	513	SHORT+GAP gap 00580690-00580ca0 (1543 bytes)
+00580e50	std::bad_alloc::ctor_dtor	592	595	SHORT 
+005810e0	std::bad_alloc::ctor_dtor	898	905	SHORT+GAP gap 00581470-00581490 (19 bytes)
+00581820	Param_RegisterDescriptor	708	732	SHORT debugbreak,jumptable
+00581b00	std::bad_alloc::ctor_dtor	658	661	SHORT 
+00582740	std::bad_alloc::ctor_dtor	593	596	SHORT 
+005873c0	Query_DispatchByKind	449	494	SHORT bytetable,jumptable
+00587ab0	Value_EvaluateByState	299	349	SHORT bytetable,jumptable
+00587c10	State_Dispatch	258	297	SHORT bytetable,jumptable
+00587d60	Obj_DispatchByTypeTag	1062	1113	SHORT bytetable,jumptable
+005881c0	Class_DispatchStateObjects	559	592	SHORT bytetable,jumptable
+00588470	State_GetOutputForMode	327	404	SHORT jumptable
+00588850	Map_ClearEntries	266	269	SHORT 
+00588f90	Text_ExpandTimeTokens	953	965	SHORT+GAP gap 00589360-005893a0 (57 bytes)
+00589af0	Vec_InsertRefcounted	623	699	SHORT 
+0058a130	gaia::ScriptStringTable::vf01	543	556	SHORT 
+0058d010	gaia::CSoundArea::vf02	426	432	SHORT+GAP gap 0058d1c0-0058d200 (60 bytes)
+0058da90	gaia::CSoundArea::ctor_dtor	235	238	SHORT 
+0058eed0	gaia::CSoundArea::ctor_dtor	576	579	SHORT 
+0058f140	Vec16_Reserve	206	231	SHORT 
+0058f230	Vec_Reserve8	202	227	SHORT 
+0058f370	String_AppendChecked	575	599	SHORT 
+0058f5d0	Vector_InsertFillRange	578	602	SHORT 
+0058f830	Vec_InsertGrow8	581	605	SHORT 
+0058ff50	gaia::gaiaMission::vf01	1995	2001	SHORT+GAP gap 00590730-00590790 (83 bytes)
+00590ef0	Node_FindLowestCost	130	133	SHORT 
+00591280	Archive_WriteIntVector	91	94	SHORT+GAP gap 005912e0-005914c0 (469 bytes)
+00591fe0	List_FindByVtableKey	110	116	SHORT 
+005954d0	std::bad_alloc::ctor_dtor	483	489	SHORT 
+00595e90	Class_SerializeSections	398	404	SHORT 
+005970e0	std::bad_alloc::ctor_dtor	1920	1933	SHORT 
+00598f40	AIMapPosInfo_ConstructRange	109	145	SHORT 
+00599380	AIMap_ConstructPositionInfos	109	145	SHORT 
+005995e0	gaia::AIMap_PositionInfo::ctor_dtor	705	781	SHORT 
+0059ab40	Vector_InsertCopies16	575	599	SHORT 
+0059b810	gaia::Encounter::vf02	318	328	SHORT 
+0059b960	Cache_RefreshRefFields	800	803	SHORT 
+0059bdb0	Container_ForEachApply	98	104	SHORT 
+0059c880	gaia::Encounter::vf01	829	839	SHORT debugbreak
+0059d1d0	gaia::AreaOpFile::ctor_dtor	239	247	SHORT+GAP gap 0059d2d0-0059d300 (37 bytes)
+0059d610	Class_FillArrayWithSelf	45	48	SHORT+GAP gap 0059d640-0059d930 (750 bytes)
+0059ef50	Vec_IsWithinRadius	1066	1075	SHORT 
+005a09c0	RbTree_EraseRange	177	180	SHORT 
+005a0a80	Vec_InsertRange16	582	606	SHORT 
+005a1690	gaia::AreaOfOperation::vf01	2062	2078	SHORT 
+005a2460	Query_CheckRatioThreshold	218	248	SHORT jumptable
+005a30c0	gaia::Platoon::vf3F	103	109	SHORT 
+005a3130	Cache_ForEachApplyScene	98	104	SHORT 
+005a3570	gaia::Platoon::vf6A	103	109	SHORT 
+005a4550	Bounds_ExpandToActiveObjects	362	364	SHORT 
+005a5180	ClearMatchingObjRefs	114	117	SHORT 
+005a5200	Handle_ClearMatching	114	117	SHORT 
+005a5f60	Pick_WeightedRandomEntry	247	250	SHORT 
+005a6290	gaia::Squad::vf3F	103	109	SHORT 
+005a63e0	gaia::Squad::vf5B	129	135	SHORT 
+005a6980	Vec_ReserveDwords	202	227	SHORT 
+005a6ae0	Vec_InsertRangeAtPos	575	599	SHORT 
+005a8160	gaia::Squad::vf01	3212	3248	SHORT debugbreak
+005a98b0	Scene_ProcessModeCommand	445	451	SHORT 
+005aa810	gaia::Action_AI::vf32	230	292	SHORT+GAP gap 005aa940-005aa980 (51 bytes),jumptable
+005ab770	gaia::Action_Counter::vf32	167	328	SHORT jumptable
+005abf10	gaia::Action_Timer::vf32	75	164	SHORT jumptable
+005acf60	Condition_EvaluateCompare	360	388	SHORT jumptable
+005ad9e0	Proximity_CheckPairsRadius	567	580	SHORT 
+005ae220	Vec16_Reserve	206	231	SHORT 
+005ae350	Vec16_InsertRange	582	606	SHORT 
+005b0200	Vector_ReserveDwords	202	227	SHORT 
+005b04c0	std::bad_alloc::ctor_dtor	514	517	SHORT 
+005b14e0	Vec_Reserve16	206	231	SHORT 
+005b1610	Vec_InsertElementsAt	582	606	SHORT 
+005b1990	Actor_UpdateAudioSlots	442	453	SHORT 
+005b1eb0	Entities_UpdateAndDispatch	524	535	SHORT 
+005b20d0	gaia::Condition_IsWithin::vf33	209	238	SHORT bytetable,jumptable
+005b5310	SharedPtr_CopyConstruct	294	300	SHORT 
+005b55e0	gaia::CinemaTrigger::vf30	83	90	SHORT 
+005b59a0	gaia::Trigger::vf02	951	967	SHORT 
+005b66c0	gaia::TriggerList::vf01	438	449	SHORT debugbreak
+005b6aa0	gaia::CinemaTrigger::vf39	88	95	SHORT 
+005b6c80	gaia::Trigger::vf32	771	774	SHORT+GAP gap 005b6f90-005b6fc0 (37 bytes)
+005b7010	Vector_InsertRangeCopy	617	691	SHORT 
+005b8620	gaia::MissCineCoreAI::vf59	242	284	SHORT jumptable
+005b9100	gaia::MissCineCoreAI::vf7E	630	641	SHORT 
+005b9e80	Vec4_InsertRange	578	602	SHORT 
+005ba5a0	RbTree_EraseRange	177	180	SHORT 
+005ba870	gaia::MissCineCoreAI::vf01	1322	1325	SHORT+GAP debugbreak,gap 005bada0-005bade0 (50 bytes)
+005bb510	gaia::WorldAI::vf59	230	268	SHORT jumptable
+005bbb90	gaia::WorldAI::vf02	260	271	SHORT 
+005bbd50	Array_CopyRangeStride36	98	101	SHORT 
+005bbdc0	Connect::ParamErrorBase::ctor_dtor	704	710	SHORT debugbreak
+005bc360	Cache_ContainsEntry	106	112	SHORT+GAP gap 005bc3d0-005bc450 (117 bytes)
+005bcce0	gaia::WorldAI::vf01	687	698	SHORT debugbreak
+005bde50	gaia::MoverAI::vf62	389	420	SHORT jumptable
+005c05c0	Obj_CountNearbyInRadius	484	487	SHORT 
+005c10f0	gaia::MoverAI::vf25	190	208	SHORT jumptable
+005c2ab0	Class_ProcessDispatch	263	266	SHORT 
+005c2bc0	Threats_PruneInactive	267	274	SHORT 
+005c2de0	Vec_InsertRangeDwords	547	572	SHORT 
+005c3160	Threats_ClearLists	329	336	SHORT 
+005c46a0	gaia::MoverAI::ctor_dtor	936	943	SHORT 
+005c5930	gaia::MoverAI::vf8D	1932	1935	SHORT 
+005c60c0	gaia::MoverAI::vf01	756	757	SHORT 
+005c6530	gaia::Encounter::vf59	235	288	SHORT+GAP gap 005c6650-005c6690 (57 bytes),jumptable
+005c99d0	gaia::Encounter::vf30	102	105	SHORT 
+005c9d10	gaia::Encounter::vf53	102	105	SHORT 
+005cac20	Sync_LockedCallUnderCS	293	296	SHORT 
+005caf70	Vec8_ReserveIfLess	202	227	SHORT 
+005cb0b0	Vector_ReserveDword	202	227	SHORT 
+005cb1f0	gaia::Encounter::vf6D	1656	1659	SHORT 
+005cc8a0	Class_GetFloatByIndex	51	76	SHORT+GAP gap 005cc8f0-005cc940 (80 bytes),jumptable
+005ccfb0	gaia::UserConstants::vf01	754	757	SHORT 
+005ce7b0	gaia::Threat::vf02	99	128	SHORT+GAP gap 005ce830-005ce9d0 (406 bytes),jumptable
+005d2310	Array_CopyRecords0x20	112	121	SHORT 
+005d23f0	Loop_ForwardStride20Count	112	121	SHORT 
+005d28c0	Vec_InsertRange0x20	577	601	SHORT 
+005d2be0	gaia::AIMap_PositionInfo::ctor_dtor	3795	3840	SHORT+GAP gap 005d3ae0-005d3b00 (20 bytes),jumptable
+005d48e0	Array_MergeFlagBits36	177	186	SHORT 
+005d4aa0	Struct24_CopyFlags	182	194	SHORT 
+005d4ff0	Vector_InsertRange16	579	603	SHORT 
+005d53d0	Vec_InsertRange0x24	673	697	SHORT 
+005d7aa0	Vec_AssignFromRange	179	196	SHORT 
+005d7bd0	Vector_ReserveDwords	201	226	SHORT 
+005d7f50	Node_CreateWithPayload	153	178	SHORT 
+005d8560	AICache_ProcessPathEntries	286	287	SHORT+GAP gap 005d8680-005d8690 (4 bytes)
+005d8aa0	Mem_CompareBlock16	43	46	SHORT+GAP gap 005d8ad0-005d8af0 (23 bytes)
+005d8b40	Vfunc_InvokeArray16	42	45	SHORT 
+005d8b70	Obj_ForEachSlot16	42	45	SHORT 
+005d8dc0	Input_ReadMappedKeyCode	212	307	SHORT bytetable,jumptable
+005d8f80	Parse_ReadIntArray16	432	439	SHORT 
+005db110	Entity_FindNearestCandidate	236	245	SHORT 
+005db4b0	Serialize_AIMapNodeState	271	274	SHORT 
+005db850	AIMap_PositionInfoCopy	109	145	SHORT 
+005dbd00	Search_BestCandidateRank	845	848	SHORT 
+005dd5e0	Vec_ResizeVec3Stride	1530	1536	SHORT 
+005ddbe0	Array_ResizeFromLength	1499	1508	SHORT 
+005df830	std::bad_alloc::ctor_dtor	825	832	SHORT 
+005dfee0	Path_FindNearestCell	700	706	SHORT 
+005e05f0	std::bad_alloc::ctor_dtor	1014	1020	SHORT+GAP gap 005e09f0-005e0a40 (77 bytes)
+005e0a40	Vector_Reserve36	265	289	SHORT 
+005e0c70	std::bad_alloc::ctor_dtor	977	986	SHORT+GAP gap 005e1050-005e1160 (272 bytes)
+005e1160	Collide_BuildSweepPoints	318	326	SHORT 
+005e1b50	Struct_CopyAssignArrays	641	648	SHORT 
+005e2930	AI_CanReachPosition	1014	1022	SHORT 
+005e2d30	Physics_SweepSegment	2462	2483	SHORT 
+005e3f10	AI_StepAlongPath	1754	1762	SHORT 
+005e4e70	gaia::AIMap_PositionInfo::ctor_dtor	1590	1593	SHORT 
+005e54b0	AIMap_TestBlockedAt	793	800	SHORT 
+005e57d0	Grid_SearchNeighborHits	1213	1221	SHORT 
+005e5ca0	Grid_ProcessAllCellsLoop	4193	4262	SHORT 
+005e7d30	Table_DispatchStatusPair	432	460	SHORT+GAP bytetable,gap 005e7f00-005e7f20 (29 bytes),jumptable
+005e88f0	Obj_SerializeLoops	84	87	SHORT 
+005e8950	Init_ReadBlocksReturnSize	89	92	SHORT 
+005e8eb0	Flags_CopyRangeStride36	177	186	SHORT 
+005e9000	Vec_InsertRange2	696	720	SHORT 
+005e98a0	Scene_UpdateObjects	1094	1099	SHORT 
+005ea660	Score_AverageOverNodes	370	381	SHORT 
+005ec190	Obj_CopyTenEntryRecord	407	414	SHORT 
+005ec690	VectorF32_Reserve	201	226	SHORT 
+005ecbf0	Vector_InsertEightByte	621	645	SHORT 
+005ed0f0	UI_DrawLabelBox	4152	4161	SHORT 
+005ee1e0	AIMap_EvaluateCandidates	1640	1647	SHORT 
+005ee850	FUN_005ee850	4664	4677	SHORT 
+005efc80	Angle_MapToSectorIndex	113	119	SHORT 
+005efd00	Angle_FromEnumRadians	130	168	SHORT jumptable
+005f2ef0	AIMap_DestroyPositionRange	109	142	SHORT 
+005f3110	AIMap_InitPositionArray	109	142	SHORT 
+005f33e0	gaia::AIMap_PositionInfo::ctor_dtor	719	797	SHORT 
+005f3f00	gaia::AIMap_PositionInfo::ctor_dtor	2978	2990	SHORT 
+005f5a20	Scene_ComputeAveragePosition	982	1028	SHORT jumptable
+005f6e60	gaia::AIStimulus::vf01	129	132	SHORT 
+005f6ef0	gaia::AIStimulus::vf1B	317	323	SHORT+GAP gap 005f7040-005f7080 (49 bytes)
+005f7890	gaia::AIEmotion::vf04	125	960	SHORT+GAP gap 005f7c50-005f7ef0 (658 bytes),jumptable
+005f8b30	gaia::AIBlackboard::vf08	131	134	SHORT 
+005fbb70	Obj_ReleaseList	224	230	SHORT+GAP gap 005fbc60-005fbc90 (41 bytes)
+005fbdc0	Vector_ReserveDwords2	202	227	SHORT 
+005fc050	std::bad_alloc::ctor_dtor	1864	1912	SHORT jumptable
+005fd5c0	Search_BestClusterIndex	223	230	SHORT 
+005ff970	Sampler_BuildVisibilityMask	1792	1795	SHORT 
+006005d0	AI_UpdateFlyPaths	1011	1014	SHORT+GAP gap 006009d0-006015e0 (3074 bytes)
+00603350	List_InsertRange	133	181	SHORT 
+00603520	Vec_ResizeInsert	575	599	SHORT 
+00604530	Init_FourSlotsAndRange	484	490	SHORT+GAP gap 00604720-006047b0 (135 bytes)
+006048d0	gaia::AIMap_NodePath::vf02	3950	3957	SHORT+GAP gap 00605850-006058b0 (94 bytes)
+00605ef0	gaia::AIMap_NodePath::vf03	1082	1093	SHORT+GAP gap 00606340-006063a0 (87 bytes)
+00608c40	Angle_QuantizeDirection	128	134	SHORT 
+00609050	Angle_SubmitWithFloats	1133	1134	SHORT 
+006095e0	Havok::hk_006095e0	58	84	SHORT jumptable
+00609640	Havok::hk_00609640	58	84	SHORT jumptable
+006096a0	Havok::hk_006096a0	61	96	SHORT jumptable
+00609700	Havok::hk_00609700	61	96	SHORT+GAP gap 00609760-00609820 (192 bytes),jumptable
+0060ad10	Havok_InitRuntime	606	614	SHORT 
+0060cd10	Havok::hk_0060cd10	1002	1003	SHORT 
+0060dc70	Vector_ResizeEhElems128	370	375	SHORT 
+0060ddf0	Havok::GroupRayCaster::ctor_dtor	449	450	SHORT 
+0060f000	Havok::AdeptWorldRayCaster::ctor_dtor	1044	1054	SHORT 
+006138a0	Havok::SkeletonGlue::vf13	303	306	SHORT 
+00617e20	CollisionFilter::vf00	350	353	SHORT+GAP gap 00617f90-00617fb0 (20 bytes)
+0061fa40	Havok::hk_0061fa40	555	561	SHORT 
+0061fc80	Havok::hk_0061fc80	266	272	SHORT 
+00620b50	std::bad_alloc::ctor_dtor	3197	3204	SHORT 
+00623760	std::bad_alloc::ctor_dtor	1897	1903	SHORT 
+00626070	Havok::RagDoll::ctor_dtor	615	621	SHORT 
+00626710	Havok::hk_00626710	1053	1056	SHORT 
+0062cb60	Havok::CharacterPhantomGlue::vf22	917	920	SHORT 
+00631930	Rand_MutateParams	1036	1124	SHORT jumptable
+00637100	Notify_DispatchById	324	327	SHORT+GAP gap 00637250-00637260 (5 bytes)
+00641070	Dyconet_HandleLeaveResponse	1010	1028	SHORT jumptable
+00645860	Netlib::DyconetConnectionIndex::ctor_dtor	70	73	SHORT+GAP gap 006458b0-006458d0 (28 bytes)
+00646e20	Netlib::DyconetConnectionTransaction::vf01	72	324	SHORT+GAP gap 00646f70-00646fd0 (92 bytes),jumptable
+0064a0c0	Net_ReserveSlotsForClient	1454	1457	SHORT 
+0064b580	Count_ActiveSessionEntries	102	114	SHORT 
+0064b600	Session_UpdateRecoveryState	4994	5021	SHORT 
+0064cdc0	Netlib::DyconetConnection::vf17	311	318	SHORT 
+0064da90	Netlib::PortAddress::ctor_dtor	488	495	SHORT+GAP gap 0064dc80-0064dca0 (21 bytes)
+0064f0b0	Netlib::DyconetConnection::vf18	1238	1241	SHORT 
+006501c0	Netlib::TransferAuthorityResponseMessage::ctor_dtor	4040	4053	SHORT 
+006512c0	Netlib::DyconetConnection::vf06	6169	6181	SHORT 
+00654a70	Packet_CopyFieldsFromSource	211	214	SHORT 
+00655b50	Netlib::CMessageBasedQosManager::vf0C	416	423	SHORT 
+0065a300	List_FreeAllNodes_0065a300	87	96	SHORT 
+0065a9c0	Net_HandleClientStateChange	111	2024	SHORT jumptable
+0065b1b0	Net_UpdateBandwidthTest	101	1108	SHORT jumptable
+00661180	Array_InitTwoSlots	52	55	SHORT 
+00661ed0	Stats_ComputeSlotThreshold	513	516	SHORT 
+00662730	Netlib_HandleHostingReport	477	480	SHORT+GAP gap 00662910-00662930 (23 bytes)
+00662b10	Bitstream_WriteObject	229	232	SHORT 
+00662d30	Netlib::PortAddress::ctor_dtor	76	84	SHORT 
+00662e10	Sprocket_DeregisterMachine	326	334	SHORT 
+00663750	Net_GetWsaErrorString	130	252	SHORT bytetable,jumptable
+00664ec0	Net_ProcessTickQueues	494	500	SHORT 
+00668070	List_FreeAllEntries	87	96	SHORT 
+00669540	Net_AckFragmentsByKey	606	611	SHORT 
+006697b0	Net_HandleFragmentLost	493	494	SHORT 
+006699e0	Net_CheckFragmentsInFlight	406	413	SHORT 
+0066a800	Net_SerializeAndSendBitstream	1044	1046	SHORT 
+0066d1f0	Netlib::PortAddress::ctor_dtor	1432	1438	SHORT 
+0066d790	Conduit_SetConnectionState	1110	1119	SHORT 
+0066df20	Net_UpdateTimedStep	5511	5532	SHORT 
+00673490	Vec20_InsertRange	738	762	SHORT 
+006738d0	std::bad_alloc::ctor_dtor	741	743	SHORT+GAP gap 00673bc0-00673c10 (67 bytes)
+00675390	PC::DXController::vf02	1393	1402	SHORT 
+00675980	PC::DInput::vf0D	37	40	SHORT 
+00675a30	Wnd_HandleInputMessage	244	313	SHORT bytetable,jumptable
+00676580	std::bad_alloc::ctor_dtor	1875	1885	SHORT debugbreak
+006788e0	Obj_ComputeCountByMode	84	160	SHORT jumptable
+00679f50	PCNetwork::PCNetworkManager::vf0C	118	129	SHORT 
+0067f2f0	std::out_of_range::ctor_dtor	819	825	SHORT 
+0067fa20	Tree_EraseRange3	177	180	SHORT+GAP gap 0067fae0-0067fb20 (50 bytes)
+0067fc40	List_EraseNode	177	180	SHORT+GAP gap 0067fd00-0067fe00 (242 bytes)
+006807c0	Balance_ScoreTeamMasks	1031	1038	SHORT 
+00684cc0	Net_CountUsersByTeam	98	104	SHORT 
+00684d30	Net_AveragePingAllUsers	107	114	SHORT 
+00685a70	PCNetwork::GameConnection::vf0A	775	784	SHORT 
+00686550	Entries_CopyRangeBackward	103	111	SHORT 
+00686d70	Group_ShuffleMembers	92	98	SHORT 
+00687630	PCNetwork::TeamIdentifier::ctor_dtor	1225	1232	SHORT 
+00687b00	PCNetwork::TeamIdentifier::ctor_dtor	779	792	SHORT 
+00688db0	Tree_CloneRecursive	157	178	SHORT 
+00689100	Entries_CopyRangeA0	101	106	SHORT+GAP gap 00689170-00689190 (27 bytes)
+00689430	Tree_CopyNodesRecursive	157	178	SHORT 
+0068b430	Vec_InsertRecords0xA0	686	710	SHORT 
+0068b700	Netlib::UserIdentifier::ctor_dtor	677	701	SHORT 
+0068fff0	Netlib::Moniker::ctor_dtor	120	159	SHORT 
+00692930	RefVector_SetElementAt	401	404	SHORT+GAP gap 00692ad0-00692da0 (715 bytes)
+00693370	Netlib::UserIdentifier::ctor_dtor	714	720	SHORT 
+006937e0	Registry_AppendNamedEntry	358	361	SHORT 
+00696c00	Party_HandleDestinationResponse	609	724	SHORT jumptable
+00697ed0	std::bad_alloc::ctor_dtor	1073	1077	SHORT 
+00699150	PCNetwork::PartyConnection::vf06	9637	9640	SHORT 
+0069c320	std::bad_alloc::ctor_dtor	1287	1290	SHORT 
+0069cab0	std::bad_alloc::ctor_dtor	436	1904	SHORT jumptable
+0069d690	Vector_ClearBuffer	58	61	SHORT 
+0069f550	PCNetwork::GameStateTransaction::vf01	79	1356	SHORT jumptable
+0069fb80	Game_HandleStatusChange	104	1524	SHORT+GAP gap 006a0180-006a01c0 (56 bytes),jumptable
+006a1ea0	RbTree_IteratorStepNextC	108	114	SHORT 
+006a2e90	Adept::PlayerIdentifier::ctor_dtor	721	724	SHORT 
+006a9700	PixelStorm::Event::ctor_dtor	1381	1399	SHORT 
+006add80	Obj_InitFromRecord	1041	1054	SHORT 
+006ae7b0	TestNodeList_Clear	499	502	SHORT 
+006b1950	PixelStorm::Function::vf01	214	220	SHORT 
+006b3800	Netlib_RebuildSlotArrays	538	540	SHORT 
+006b3a20	Party_RemoveEntriesByKey	271	274	SHORT+GAP gap 006b3b40-006b3bb0 (101 bytes)
+006b4740	PixelStorm::HighCapacityComponent::vf1A	2846	2847	SHORT+GAP gap 006b5260-006b54e0 (640 bytes)
+006b5d90	PixelStorm::HighCapacityRenderer::vf01	1259	1268	SHORT 
+006ba2f0	PixelStorm::BakedComponent::vf12	465	471	SHORT+GAP gap 006ba4d0-006ba4f0 (19 bytes)
+006baef0	Pool_FourSlotCheck	232	234	SHORT+GAP gap 006bafe0-006baff0 (9 bytes)
+006bf8c0	Packet_FillFromState	741	744	SHORT+GAP gap 006bfbb0-006bfce0 (295 bytes)
+006bfda0	Archive_WriteIntArray	93	96	SHORT+GAP gap 006bfe00-006bfe90 (133 bytes)
+006c0560	Obj_CopyAssignWithArray	284	290	SHORT 
+006c0a20	Vec_ResizeStride48	335	341	SHORT+GAP gap 006c0b80-006c0b90 (5 bytes)
+006c12b0	Connect::ParamErrorBase::ctor_dtor	689	698	SHORT debugbreak
+006c1570	Connect::ParamErrorBase::ctor_dtor	1001	1004	SHORT+GAP debugbreak,gap 006c1960-006c19c0 (84 bytes)
+006c2c90	Class_CheckAllEntriesFlag	136	139	SHORT 
+006c2d20	List_ProbeEntriesVirtual	135	138	SHORT 
+006c2ee0	Scene_CheckAllSubobjectsValid	133	142	SHORT 
+006c38b0	PixelStorm::ProjectionComponent::vf13	1042	1045	SHORT 
+006c4650	PixelStorm::ClusterComponent::vf12	415	422	SHORT 
+006c4c40	PixelStorm::ClusterComponent::vf1A	6659	6669	SHORT 
+006c6840	PixelStorm::TubeComponent::vf12	781	799	SHORT 
+006c6b60	PixelStorm::TubeComponent::vf13	937	941	SHORT 
+006c8420	PixelStorm::AreaGlowRenderer::vf14	963	968	SHORT 
+006c87f0	PixelStorm::AreaGlowRenderer::vf13	1775	1790	SHORT+GAP gap 006c8ef0-006c8f50 (92 bytes)
+006caae0	PixelStorm::ClusterRenderer::vf0F	1252	1255	SHORT+GAP debugbreak,gap 006cafd0-006cb000 (41 bytes)
+006d7250	PixelStorm::BillboardRenderer::vf13	1249	1257	SHORT 
+006da2a0	List_PushNodesN	133	182	SHORT 
+006da6c0	PixelStorm::Renderer::vf01	619	622	SHORT+GAP gap 006da930-006da9b0 (116 bytes)
+006dd5f0	PixelStorm::DebrisEmitter::vf01	555	561	SHORT 
+006e0a20	PixelStorm::HighCapacityEmitterRibbonBone::vf01	651	658	SHORT 
+006e0cc0	IntVec_PushBack	208	215	SHORT 
+006e3000	PixelStorm::HighCapacityEmitterBone::vf02	303	306	SHORT+GAP gap 006e3140-006e3150 (13 bytes)
+006e3150	PixelStorm::HighCapacityEmitterBone::vf01	1001	1011	SHORT+GAP gap 006e3550-006e3610 (185 bytes)
+006e6e40	PixelStorm::Image::vf01	304	310	SHORT 
+006ebc50	PixelStorm::ColorFunction::vf01	343	346	SHORT 
+006ef820	Class_UpdateLocked	583	586	SHORT 
+006f06d0	Obj_CopyStateAndReleaseSlots	878	888	SHORT+GAP gap 006f0a50-006f0ad0 (125 bytes)
+006f0ea0	std::bad_alloc::ctor_dtor	3020	3027	SHORT 
+006f26e0	std::bad_alloc::ctor_dtor	1716	1743	SHORT+GAP gap 006f2db0-006f3010 (593 bytes)
+006f3490	std::bad_alloc::ctor_dtor	1035	1057	SHORT 
+006f47e0	sr::DSManager::vf01	385	619	SHORT bytetable,jumptable
+006f62f0	Sort_PairsQuick	532	535	SHORT+GAP gap 006f6510-006f6550 (60 bytes)
+006f6ab0	Vec8_Reserve	201	226	SHORT 
+006f6bd0	Vector_InsertCount8Byte	581	605	SHORT 
+006f71c0	Display_EnumerateModes	705	708	SHORT 
+006f9260	Class_ReleaseFourHandles	109	115	SHORT 
+006fa850	Vec4_InsertRange	575	599	SHORT 
+006faae0	CriticalSection_Init	1113	1126	SHORT 
+006fb030	Render_ProcessDrawList	808	828	SHORT+GAP gap 006fb370-006fb3d0 (93 bytes),jumptable
+006fd460	SH_BuildBandCoefficients	663	670	SHORT+GAP gap 006fd700-006fd750 (76 bytes)
+006ff1f0	Search_NearestPointIndex	1056	1063	SHORT 
+00700430	sr::srLightManager::vf0F	255	262	SHORT 
+00700b00	Vector_ResizeQwords	176	182	SHORT 
+00701750	Anim_ComputeWeightArray	800	811	SHORT 
+00701f40	Class_UpdateMatrixPipeline	9679	9708	SHORT+GAP gap 00704530-007045b0 (117 bytes),jumptable
+007045b0	Lookup_FindMatchingByKey	344	353	SHORT 
+007048e0	Mesh_BuildGridVertices	904	918	SHORT 
+007062e0	sr::srLightManager::vf14	599	602	SHORT 
+00706540	sr::srLightManager::vf2F	320	330	SHORT 
+007066b0	Mat_UpdateFrameTable	3300	3311	SHORT 
+00707850	sr::srLightManager::vf1A	1617	1626	SHORT+GAP gap 00707eb0-00708290 (987 bytes)
+00708290	List_EraseRange2	177	180	SHORT 
+007086d0	List_DestroyNodes	822	825	SHORT+GAP gap 00708a10-00708a30 (19 bytes)
+00708ad0	std::bad_alloc::ctor_dtor	2804	2837	SHORT 
+007095f0	sr::srLightManager::vf19	267	273	SHORT 
+0070acf0	std::bad_alloc::ctor_dtor	3888	3906	SHORT 
+0070c440	CmdLine_Tokenize	209	215	SHORT 
+0070ec20	CommandLine_ParseArgs	1167	1170	SHORT 
+0070f0c0	sr::srApplication::vf33	2880	2901	SHORT 
+00710f70	sr::srApplication::vf22	458	568	SHORT jumptable
+00712220	Game_FrameUpdate	1412	1420	SHORT 
+00712e20	Map_EventCodeToSoundId	250	348	SHORT jumptable
+00713150	Loader_ProcessPackageList	863	868	SHORT 
+007134c0	Stats_ResetAndRebuild	1276	1279	SHORT 
+00714ae0	Vec_ResizeAndConstruct68	236	239	SHORT 
+00714c40	Game_LoadLevelPath	1626	1637	SHORT+GAP gap 007152b0-00715410 (346 bytes)
+00715510	Game_RefreshLaunchState	1483	1508	SHORT+GAP gap 00715b00-00715b30 (43 bytes),jumptable
+00715b30	Audio_RenderAndUpdateState	1686	1728	SHORT jumptable
+00716220	Vec150_InsertRange	756	838	SHORT 
+00716a50	Debug_PrintTypeNameById	1162	1432	SHORT+GAP gap 00716ff0-00718840 (6221 bytes),jumptable
+0071d830	sr::srResourceManager::ctor_dtor	209	215	SHORT+GAP gap 0071d910-0071d9c0 (172 bytes)
+0071f3d0	Net_SendBitstreamUntilAck	270	273	SHORT 
+0071f550	ObjMgr_AddEntityUpdate	1012	1211	SHORT bytetable,jumptable
+0071fa10	std::bad_alloc::ctor_dtor	1562	1570	SHORT 
+007211d0	sr::ObjectManager::vf21	137	140	SHORT 
+00723220	sr::ObjectManager::vf24	680	683	SHORT 
+00723650	Iter_AnyFlagSet	105	111	SHORT 
+00723f60	sr::ObjectManager::vf13	1463	1470	SHORT 
+007250a0	Entities_ForEachUpdate	238	241	SHORT 
+007251a0	sr::ObjectManager::vf19	817	826	SHORT 
+007263c0	Weapon_QueueAmmoChangeEvents	425	431	SHORT 
+00728280	std::bad_alloc::ctor_dtor	762	777	SHORT 
+00728d80	std::bad_alloc::ctor_dtor	1922	1938	SHORT 
+0072b080	sr::srMultipassCamera::vf25	969	975	SHORT 
+0072d130	GameClient_UpdatePlayerTransforms	1003	1012	SHORT 
+0072e2b0	sr::srVoiceManager::vf10	106	109	SHORT 
+00730610	Vec_ConstructArrayElements	670	676	SHORT 
+007308c0	Ring_ResizeBuffers	662	668	SHORT+GAP gap 00730b60-00730b90 (40 bytes)
+00731c20	Class_InitSlotArray	327	331	SHORT+GAP gap 00731d70-00731d90 (27 bytes)
+007351c0	Connect::ParamErrorBase::ctor_dtor	598	601	SHORT+GAP gap 00735420-00735430 (14 bytes)
+00736b60	Table_RemapKeyBinding	79	82	SHORT+GAP gap 00736bc0-00736c30 (103 bytes)
+007372c0	Video_QueryAdapterSettings	1383	1412	SHORT+GAP gap 00737850-007378e0 (141 bytes),jumptable
+00738230	std::bad_alloc::ctor_dtor	703	822	SHORT bytetable,jumptable
+0073a680	QuickMatch_AdvancePhase	409	452	SHORT jumptable
+0073bdd0	sr::XUIBladeCommand::vf00	58	507	SHORT bytetable,jumptable
+0073cba0	sr::XUISingleIntCommand::vf00	127	1844	SHORT bytetable,jumptable
+0073d2e0	sr::XUIDoubleIntCommand::vf00	123	1548	SHORT jumptable
+0073d8f0	sr::XUISingleVoidPointerCommand::vf00	86	1081	SHORT bytetable,jumptable
+0073e500	Vec_FreeAllBuffers	109	112	SHORT+GAP gap 0073e570-0073e5a0 (33 bytes)
+0073ee50	std::bad_alloc::ctor_dtor	170	196	SHORT bytetable,jumptable
+00740de0	Vec_ResizeCtorDtor16_00740de0	337	340	SHORT 
+00741e10	Obj_ClampFieldsDefaults	1569	1578	SHORT+GAP gap 00742440-00742590 (322 bytes)
+00742c90	std::bad_alloc::ctor_dtor	3173	3176	SHORT+GAP gap 00743900-00743910 (5 bytes)
+00744090	Net_RemoveMatchingPending	795	809	SHORT 
+007443c0	List_FindIndexByFlags	116	122	SHORT 
+00744440	Str_FormatWide	635	642	SHORT 
+007452d0	sr::ShellData::vf02	2920	2930	SHORT 
+007486d0	Vector4_Reserve	202	227	SHORT 
+00748870	sr::ShellData::vf01	6363	6378	SHORT+GAP gap 0074a160-0074a1b0 (68 bytes)
+0074a570	Session_BuildPlayerRoster	1172	1174	SHORT 
+0074aa10	Str_InitCachedNames	633	636	SHORT 
+0074b160	Net_DispatchMessageByType	395	448	SHORT jumptable
+0074c950	Frame_UpdateTimeTrack	1695	1698	SHORT+GAP gap 0074d000-0074d060 (82 bytes)
+0074d210	Array_RotateBlocks16	224	230	SHORT 
+0074de10	Worker_Loop	1187	1190	SHORT 
+0074e2c0	Party_TickAndSendHive	769	776	SHORT+GAP gap 0074e5d0-0074e5f0 (19 bytes)
+0074ea90	Struct_CopyVectors	67	74	SHORT 
+0074eb10	Pairs_IntrosortRange	925	928	SHORT+GAP gap 0074eeb0-0074eee0 (40 bytes)
+0074f0a0	Vector_BuildFromList	579	603	SHORT 
+0074f540	Netlib_ComputeUserScores	1720	1726	SHORT 
+00751eb0	Audio_RenderUpdate	226	232	SHORT 
+00752cc0	Obj_IsKindSet3459	24	64	SHORT jumptable
+00753200	Session_AdjustPlayerTimers	236	239	SHORT 
+00755460	PlayerList_CopyNames	485	491	SHORT 
+00755960	sr::srGameType::vf84	464	467	SHORT 
+00755b40	Adept::PlayerIdentifier::ctor_dtor	242	249	SHORT 
+00756fa0	sr::srGameType::vf92	1813	1820	SHORT 
+00757740	PCNetwork::RaceIdentifier::ctor_dtor	94	100	SHORT 
+00757f50	sr::srGameType::vf21	646	649	SHORT 
+00758370	Adept::PlayerIdentifier::ctor_dtor	3602	3816	SHORT bytetable,jumptable
+0075a5b0	sr::srGameType::vf25	1143	1147	SHORT 
+0075bd40	Adept::PlayerIdentifier::ctor_dtor	804	811	SHORT 
+0075c070	Adept::PlayerIdentifier::ctor_dtor	643	656	SHORT 
+0075d650	Vec_ReserveDwords	201	226	SHORT 
+0075d7e0	Vec_InsertFillDwordN	575	599	SHORT 
+0075de10	Vec_ResizeToCount	201	226	SHORT 
+0075df50	Vec_ReserveDwords	201	226	SHORT 
+0075ecd0	sr::srGameType::vf56	1051	1054	SHORT 
+0075fac0	sr::srGameType::vfA4	1845	1850	SHORT+GAP gap 00760200-00760240 (54 bytes)
+00760cf0	sr::SrVoiceDataPipe::vf08	1418	1419	SHORT+GAP gap 00761280-00761290 (14 bytes)
+00762920	sr::srGameTypeDeathMatch::vf6C	736	1432	SHORT jumptable
+007634d0	Scene_CollectChildren	1224	1232	SHORT 
+007668f0	sr::srGameTypeExtraction::vf6C	1176	2084	SHORT jumptable
+00767220	sr::srGameTypeExtraction::vf56	817	820	SHORT 
+0076c420	Text_UnmappedLabel	2973	3768	SHORT bytetable,jumptable
+0076e020	Vec_RemoveValue	66	69	SHORT 
+0076e070	sr::ControllerProfile::vf10	936	1092	SHORT+GAP gap 0076e4c0-0076e4f0 (38 bytes),jumptable
+0076eda0	Ui_UpdateSlotsByMode	82	2648	SHORT jumptable
+0076f800	Tree_ProcessCommand	84	1216	SHORT+GAP gap 0076fcc0-0076ffd0 (775 bytes),jumptable
+00771570	sr::srAI::vf9E	385	420	SHORT jumptable
+00771720	sr::srAI::vf59	491	612	SHORT jumptable
+00771990	sr::srAI::vf5A	452	538	SHORT bytetable,jumptable
+00772260	sr::srAI::vf02	835	842	SHORT 
+00775660	gaia::AIMap_PositionInfo::ctor_dtor	870	873	SHORT 
+00775e80	FUN_00775e80	7241	7249	SHORT 
+00777f40	std::bad_alloc::ctor_dtor	886	893	SHORT 
+007785e0	Lookup_FloatPairEntry	111	114	SHORT 
+00779770	sr::srAI::vf01	1398	1407	SHORT 
+0077a8e0	sr::srAI::vf9C	1224	1230	SHORT 
+0077adb0	Class_CollectMatchingLinks	685	702	SHORT 
+0077b6e0	FUN_0077b6e0	27	236	SHORT jumptable
+0077b7d0	Map_EnumToStringId	322	532	SHORT jumptable
+0077bfb0	Stats_GetCounterByIndex	334	400	SHORT+GAP gap 0077c140-0077c3d0 (643 bytes),jumptable
+0077cfc0	Wrap_Fwd_00721cc0	53	61	SHORT 
+0077ee60	Lookup_FindPtrByHandle	129	132	SHORT 
+00780520	Adept::PlayerIdentifier::ctor_dtor	218	227	SHORT 
+00780610	Input_AdjustCounterByMode	813	964	SHORT jumptable
+007809e0	ScoreReason_Log	835	980	SHORT jumptable
+00781980	sr::srPlayer::vf31	750	759	SHORT+GAP gap 00781c80-00781d90 (270 bytes)
+00781d90	sr::srPlayer::vf53	469	480	SHORT 
+00782f80	sr::srPlayer::vf43	2629	2639	SHORT 
+00783ff0	Generic::Obfuscated::ctor_dtor	625	628	SHORT 
+00784a30	std::bad_alloc::ctor_dtor	1254	1276	SHORT 
+00784f30	std::bad_alloc::ctor_dtor	1946	1961	SHORT 
+00785710	sr::srPlayer::vf52	1575	1581	SHORT 
+00788200	Netlib::Moniker::ctor_dtor	2623	2700	SHORT jumptable
+0078d4d0	Registry_ReleaseRangeBackward	122	129	SHORT 
+0078e050	Registry_ReleaseEntries	106	113	SHORT+GAP gap 0078e0d0-0078e160 (138 bytes)
+0078e2d0	sr::HUDWindow::vf0F	655	661	SHORT+GAP gap 0078e570-0078e590 (18 bytes)
+0078eb70	Vector_CheckedAt	177	180	SHORT 
+0078ee50	Tree_EraseRange	177	180	SHORT 
+0078f350	sr::HUDWindow::vf02	4428	4440	SHORT 
+00790610	Vec_CopyAssign8_00790610	179	196	SHORT 
+00791340	Vec_Reserve8	201	226	SHORT 
+00791740	Vec_ReserveDwords	228	253	SHORT 
+00791960	Vector_InsertRange4	597	670	SHORT 
+00791c70	Array_ForEachCopyStride16	125	162	SHORT 
+00791d70	Holder_ReleaseIfSet	190	227	SHORT 
+00791e60	Array_SwapRangeStride16	190	227	SHORT 
+00792720	Vec_ReserveElements16_00792720	225	250	SHORT 
+00792820	Vector_InsertCopies16	592	665	SHORT 
+00793ac0	sr::HUDWindow::ctor_dtor	5604	5610	SHORT 
+007952a0	sr::HUDWindow::vf01	9031	9042	SHORT+GAP debugbreak,gap 00797600-00797650 (71 bytes)
+0079a5c0	Class_StepStateMachine	426	472	SHORT jumptable
+0079b530	sr::ControlsManager::vf12	698	3471	SHORT bytetable,jumptable
+0079d730	sr::HUDElement::vf10	1914	1936	SHORT+GAP gap 0079dec0-0079df20 (85 bytes),jumptable
+0079e2c0	Vec20_InsertRange	682	706	SHORT 
+007a0ad0	Mask_OrNearbyEntries	683	704	SHORT 
+007a1530	sr::srSector::vf27	392	395	SHORT 
+007a4780	Matrix_FillVirtual4x27	150	158	SHORT 
+007a51a0	sr::LightingEnv::vf01	1315	1327	SHORT 
+007a56d0	std::bad_alloc::ctor_dtor	1053	1059	SHORT 
+007a5b00	Grid_SetCellEntry	782	788	SHORT+GAP gap 007a5e20-007a5e70 (67 bytes)
+007a7050	Vector_PushBackInt	206	214	SHORT 
+007a7f50	Vec_ResizeThreeArrays	763	782	SHORT 
+007a91e0	sr::srLightManager::vf08	643	654	SHORT+GAP gap 007a9470-007a94c0 (75 bytes)
+007ac360	Havok::hk_007ac360	474	481	SHORT+GAP gap 007ac550-007ac620 (193 bytes)
+007af840	sr::Biped::vf50	318	484	SHORT jumptable
+007b27d0	sr::Biped::vf25	257	268	SHORT 
+007b3500	std::bad_alloc::ctor_dtor	1364	1377	SHORT 
+007b5480	Vec_GetAtChecked	177	180	SHORT 
+007b5570	List_EraseRange	177	180	SHORT 
+007b5850	sr::Biped::vf02	353	356	SHORT 
+007b59c0	Havok::CharacterPhantomCollector::ctor_dtor	3607	3640	SHORT jumptable
+007b6800	Handles_CallVtbl64Both	393	402	SHORT 
+007b69a0	Timers_PruneExpired	107	117	SHORT 
+007b6a20	Havok::CharacterPhantomCollector::ctor_dtor	8398	8469	SHORT bytetable,jumptable
+007b8c60	Vec16_InsertCopies	580	604	SHORT 
+007b91c0	sr::Biped::vf01	1541	1544	SHORT 
+007b97d0	sr::Biped::vf2C	4834	4968	SHORT jumptable
+007bb1e0	sr::Biped::vfBF	1326	1333	SHORT+GAP gap 007bb720-007bb8c0 (402 bytes)
+007bd890	sr::Biped::vf6F	3353	3432	SHORT+GAP gap 007be600-007be630 (40 bytes),jumptable
+007beca0	sr::srSectorMap::vf25	148	151	SHORT 
+007bf100	sr::srSectorMap::vf30	226	233	SHORT 
+007bf580	sr::srSectorMap::vf33	800	812	SHORT 
+007c2870	Gamma_BuildLookupTable	254	260	SHORT+GAP gap 007c2980-007c2ab0 (295 bytes)
+007c41a0	Team_CheckStateFlagsCombined	226	233	SHORT 
+007c5cc0	Render_SetupCameraMatrices	916	919	SHORT 
+007c76b0	Table_FindFloatByKey	68	71	SHORT 
+007ca830	Handles_ApplyScaledValue	263	270	SHORT 
+007cb160	Geo_FillBoxCorners	644	647	SHORT+GAP gap 007cb3f0-007cb490 (148 bytes)
+007ccaa0	std::bad_alloc::ctor_dtor	986	994	SHORT 
+007cdbf0	Frame_DispatchAndSignal	1092	1101	SHORT 
+007ce070	Net_HandleConnectionEvent	2850	2867	SHORT 
+007cfbb0	std::bad_alloc::ctor_dtor	1769	1796	SHORT+GAP gap 007d02c0-007d02e0 (26 bytes),jumptable
+007d5a60	Wrap_007b5230	415	424	SHORT 
+007d61e0	Obj_UpdateTimedEffects	1062	1069	SHORT 
+007d96c0	Ai_ResetState	358	361	SHORT 
+007db520	std::bad_alloc::ctor_dtor	879	884	SHORT 
+007dd740	IntArray_SerializeB	93	96	SHORT 
+007dd850	std::bad_alloc::ctor_dtor	1168	1180	SHORT+GAP gap 007ddcf0-007ddd40 (69 bytes)
+007dde40	sr::ReflexesModel::Load	567	570	SHORT 
+007e4f70	sr::ForcePhenomenaModel::vf02	334	341	SHORT 
+007e5310	Vec_AssignCopyFields	223	226	SHORT+GAP gap 007e5400-007e5510 (266 bytes)
+007e5a40	sr::TransferPhenomenaModel::vf01	511	517	SHORT 
+007e7190	sr::ProjectileModel::vf01	1144	1152	SHORT 
+007e8ff0	sr::WeaponModel::vf01	4691	4694	SHORT 
+007ecd70	Tree_EraseRange2	177	180	SHORT 
+007ed080	Tree_EraseRange	177	180	SHORT 
+007ed500	sr::BipedModel::vf02	6336	6388	SHORT 
+007effe0	Tree_EraseNode	177	180	SHORT 
+007f01c0	sr::BipedModel::vf01	9654	9701	SHORT+GAP gap 007f27b0-007f27f0 (50 bytes)
+007f47c0	sr::ObjectModel::vf02	786	793	SHORT 
+007f8020	sr::SegmentEvent::vf01	1340	1346	SHORT 
+007f8c90	sr::VTVControllerProfile::vf16	363	516	SHORT jumptable
+007fa260	sr::srEvent::vf54	55	62	SHORT 
+007fbef0	sr::OrderFormsrEvent::vf0C	746	754	SHORT+GAP gap 007fc1f0-007fc2e0 (233 bytes)
+007fce50	Timer_ForEachInWindow	170	173	SHORT 
+007fd850	sr::srEvent::vf01	1104	1110	SHORT 
+007fea00	sr::BuyMenu::vf01	2669	2675	SHORT 
+00809f00	Obj_ComputeBoundsFromVtbl	1395	1398	SHORT 
+008145a0	sr::Bot_Weapon::vf3B	844	854	SHORT 
+0081bfe0	sr::Bot_Fire::vf01	251	254	SHORT 
+0081c3e0	Vector_InsertCount28Byte	734	759	SHORT 
+0081ebb0	sr::State_Fire::vf32	422	440	SHORT+GAP gap 0081ed70-0081ee50 (211 bytes),jumptable
+0081efa0	Vector_InsertRange56	713	738	SHORT 
+00820480	Obj_ResetProximityFlags	807	816	SHORT+GAP gap 008207b0-008207e0 (40 bytes)
+008216b0	sr::State_Panic::vf36	527	672	SHORT bytetable,jumptable
+00822470	sr::State_Surprise::vf36	234	304	SHORT jumptable
+00824780	sr::Bot_Smartlink	210	256	SHORT jumptable
+00824d50	sr::Action_Training::vf32	242	640	SHORT+GAP gap 00824fd0-00825010 (51 bytes),jumptable
+00825390	sr::Action_Threat::vf32	305	400	SHORT+GAP gap 00825520-00825560 (51 bytes),jumptable
+00825ee0	sr::Action_Player::vf33	530	1272	SHORT+GAP gap 008263e0-00826420 (51 bytes),jumptable
+00826f60	Effect_DispatchByState	101	728	SHORT jumptable
+00827240	Array_DestroyElemRange2c	122	155	SHORT 
+00827d70	sr::Action_HUD::vf33	74	432	SHORT jumptable
+00827f20	Vec_ReserveRecord2C	263	287	SHORT 
+0082bb00	List_EraseRangeNodes	177	180	SHORT+GAP gap 0082bbc0-0082bbe0 (30 bytes)
+0082bfe0	sr::Action_Sound::vf33	77	480	SHORT+GAP gap 0082c1c0-0082c230 (98 bytes),jumptable
+0082d3b0	Dispatch_ByModeSwitch	131	148	SHORT+GAP gap 0082d450-0082d480 (40 bytes),jumptable
+0082e570	sr::Action_Camera::vf33	335	804	SHORT+GAP gap 0082e8a0-0082e910 (99 bytes),jumptable
+0082ef80	sr::Action_Light::vf33	67	140	SHORT jumptable
+0082f840	sr::Action_Obey::vf32	342	351	SHORT+GAP gap 0082f9a0-0082f9e0 (51 bytes)
+00830fa0	State_DispatchModeHandler	118	160	SHORT jumptable
+00831040	sr::Action_Model::vf33	693	736	SHORT+GAP gap 00831320-00831360 (51 bytes),jumptable
+008319a0	sr::Action_Weapon::vf33	134	244	SHORT jumptable
+00833490	sr::ThreatObeyCommand::vf0E	186	212	SHORT+GAP gap 00833570-008335b0 (53 bytes),jumptable
+00835af0	Vec4_Reserve	202	227	SHORT 
+00838e50	Ai_FindTargetInList	643	680	SHORT+GAP gap 00839100-00839190 (138 bytes),jumptable
+00839190	Sort_FloatPairPartition	807	810	SHORT+GAP gap 008394c0-00839500 (60 bytes)
+00839500	Array_SortByFloatKey	225	234	SHORT 
+00839b90	Vector_ReserveStride12	236	260	SHORT 
+00839cc0	Vec_InsertN12	665	689	SHORT 
+0083ae30	sr::State_MoveToFire::vf32	1356	2584	SHORT jumptable
+00845c00	Ai_FindNearestCandidateScored	424	440	SHORT jumptable
+00845dc0	Queue_PopFiltered	211	228	SHORT jumptable
+00845f30	Scene_HasActiveCandidate	218	224	SHORT 
+00846330	Actor_FindNearestByFilter	481	500	SHORT jumptable
+00847040	Obj_ComputeBoundsMinMax	1433	1439	SHORT 
+00847bf0	Vec_InsertRange16	581	605	SHORT 
+00849bb0	Modifier_ApplyChainedFloat	410	413	SHORT 
+0084a350	sr::srSquad::vf32	681	688	SHORT 
+0084b010	Pool_SelectRoundRobinEntry	383	386	SHORT+GAP gap 0084b1a0-0084b1f0 (77 bytes)
+0084b720	Vector_InsertCount48Byte	718	742	SHORT 
+0084e570	sr::teamp_defend::vf36	360	464	SHORT jumptable
+00850310	Ai_BuildTargetLists	1170	1173	SHORT 
+008507b0	Ai_BuildCandidateSet	1199	1202	SHORT 
+008510d0	sr::teame_ctfDefend::vf32	129	244	SHORT jumptable
+00851ac0	Ai_SelectTargetState	574	580	SHORT 
+00852cf0	AI_PickNearestTarget	664	671	SHORT 
+00853d20	Net_ProcessPendingPairs	832	839	SHORT+GAP gap 00854070-00854160 (230 bytes)
+008562e0	Ai_ComputeDistanceWeight	412	418	SHORT 
+008570d0	Vector_Reserve8	201	226	SHORT 
+008571c0	Vector_ReserveQwordPairs	205	230	SHORT 
+00857350	Vec_InsertFill8Byte	581	605	SHORT 
+008575b0	Vector16_InsertRangeGrow	579	603	SHORT 
+00857970	Vec_ReserveDwords	201	226	SHORT 
+00857ab0	VectorDword_Reserve	201	226	SHORT 
+00857c90	sr::teamMapData::vf01	1521	1533	SHORT 
+008588d0	Ai_FindSiblingCandidates	447	449	SHORT 
+00859090	sr::interestAreaList::Load	407	414	SHORT 
+00859b80	sr::interestingAreaOfOp::Save	401	404	SHORT+GAP gap 00859d20-00859dc0 (155 bytes)
+0085a3e0	Vector12_InsertRange	665	689	SHORT 
+0085a6a0	Vector_InsertStride12	665	689	SHORT 
+0085af30	sr::interestingAreaOfOp::Load	1010	1011	SHORT+GAP gap 0085b330-0085b3f0 (182 bytes)
+0085dab0	Debug_DumpNodeInfo	1311	1317	SHORT+GAP gap 0085dfe0-0085e000 (28 bytes)
+0085e910	Tree_EraseRange	177	180	SHORT+GAP gap 0085e9d0-0085e9e0 (5 bytes)
+0085fde0	Client_UpdateActiveCount	614	620	SHORT 
+00860050	Netlib::DyconetConnectionIndex::ctor_dtor	2075	2092	SHORT jumptable
+00860880	Netlib::DyconetConnectionIndex::ctor_dtor	723	726	SHORT 
+00860b60	Obj_NotifyAllChildren	102	104	SHORT 
+00860bd0	Class_ForEachVcall2c	102	104	SHORT 
+00860c40	Obj_BroadcastToListeners	102	104	SHORT 
+00860dd0	World_LogUpdateBanner	1955	1964	SHORT 
+00862770	List_ClearNodes	108	111	SHORT 
+00866640	Obj_DispatchOnNodeList	312	315	SHORT 
+00866d50	Map_EraseByKey	299	302	SHORT 
+00866f00	List_InsertRangeCopy	133	181	SHORT 
+00867100	sr::Resurrection::ctor_dtor	102	110	SHORT 
+00867f40	FUN_00867f40	2214	2215	SHORT 
+00869140	State_IsReadyStates	69	91	SHORT bytetable,jumptable
+00869580	sr::Ghost::vf17	415	760	SHORT+GAP gap 00869880-00869890 (16 bytes),jumptable
+0086bd80	sr::Strangle::ctor_dtor	271	274	SHORT 
+0086c1e0	Vector_ReserveDwords	201	226	SHORT 
+0086ee10	sr::TreeOfLife::vf35	192	199	SHORT 
+00874de0	sr::Glider::vf17	584	608	SHORT jumptable
+0087b650	List_CopyRangeInsert	133	181	SHORT 
+0087be50	Obj_ProcessPendingEntries	290	293	SHORT 
+0087cdd0	Prop_GetProgressFraction	82	108	SHORT jumptable
+0087de90	sr::Resurrection::vf2E	1352	1358	SHORT 
+0087e980	sr::Gust::vf17	1239	1264	SHORT jumptable
+0087fac0	Vector_ReserveN	202	227	SHORT 
+00881330	Skill_NameLookupMagicTech	366	452	SHORT+GAP gap 00881500-00881550 (69 bytes),jumptable
+00883f00	Tree_EraseRangeByIters	177	180	SHORT+GAP gap 00883fc0-00883fd0 (5 bytes)
+00884ba0	hkAllCdBodyPairCollector::ctor_dtor	3075	3081	SHORT 
+00886960	std::bad_alloc::ctor_dtor	660	667	SHORT 
+008874a0	Connect::ParamErrorBase::ctor_dtor	765	773	SHORT+GAP gap 008877b0-008877f0 (57 bytes)
+008887b0	Obj_CopyBlocksToTargets	775	783	SHORT 
+008894b0	Vec_SumFloatArrayPlusParam	196	202	SHORT+GAP gap 00889580-00889590 (1 bytes)
+0088f550	sr::Weapon::vf01	4337	4344	SHORT 
+008935f0	std::bad_alloc::ctor_dtor	6521	6596	SHORT jumptable
+00895960	Tree_EraseRange	177	180	SHORT 
+00895a50	Tree_InsertEmplace	177	180	SHORT 
+00897b20	Vector_ReserveWithStride	202	227	SHORT 
+00897f20	Motion_UpdateLargeState	2534	2545	SHORT+GAP gap 00898920-008989b0 (130 bytes)
+0089b390	Tree_InsertEmplace2	177	180	SHORT+GAP gap 0089b450-0089b4b0 (82 bytes)
+0089c0a0	sr::Condition_Weapon::vf33	392	508	SHORT+GAP gap 0089c2a0-0089c2f0 (67 bytes),jumptable
+0089c660	sr::Condition_Equipment::vf33	425	808	SHORT jumptable
+0089dee0	Vector_InsertRangeDwordsB	575	599	SHORT 
+0089e3e0	Connect::ParamErrorBase::ctor_dtor	694	697	SHORT 
+008a0ac0	Vec_QuickSortPass	592	603	SHORT+GAP gap 008a0d20-008a0d40 (28 bytes)
+008a14f0	Algo_CopyPairsToEnd	67	74	SHORT 
+008a15e0	Sort_PartitionRecords	1338	1341	SHORT+GAP gap 008a1b20-008a1b60 (53 bytes)
+008a1d30	Vec16_InsertFill	580	604	SHORT 
+008a21f0	Vec_InsertLengthCheck	610	634	SHORT 
+008a4980	Str_ParseFormatAndResolve	443	508	SHORT bytetable,jumptable
+008a54f0	Text_ExpandFormatTokens	1070	1148	SHORT jumptable
+008a6480	Vec_CopyRangeAppend	67	74	SHORT+GAP gap 008a64d0-008a6500 (41 bytes)
+008a6760	Vec4_Reserve2	202	227	SHORT 
+008a6940	Vector24_InsertRangeGrow	684	708	SHORT 
+008a6c10	Vec_InsertRange16	579	603	SHORT 
+008a7770	Vector52_InsertRange	686	759	SHORT 
+008a7c80	FUN_008a7c80	6394	6464	SHORT jumptable
+008aaff0	Pipeline_UpdateEntries	1004	1015	SHORT 
+008ab530	AI_FindNearestTargetDistance	1369	1375	SHORT 
+008ac7a0	sr::ReplyControl::Save	106	109	SHORT+GAP gap 008ac810-008ac880 (98 bytes)
+008ae0b0	sr::DialogueControl::vf01	990	996	SHORT+GAP gap 008ae4a0-008ae4e0 (51 bytes)
+008af800	VectorDword_Reserve	202	227	SHORT 
+008b1580	sr::srCinema::vf18	381	384	SHORT 
+008b1700	sr::srCinema::vf16	759	762	SHORT 
+008b2370	RBTree_EraseRange	177	180	SHORT 
+008b3790	Vec24_GrowAndMoveEntries	417	419	SHORT+GAP gap 008b3940-008b3970 (37 bytes)
+008b3970	sr::CameraPath::vf01	1056	1058	SHORT 
+008b64f0	Vec3Array_ClearNearPoint	293	305	SHORT+GAP gap 008b6630-008b66d0 (150 bytes)
+008b7c30	Vec_Reserve16B	205	230	SHORT 
+008b7d20	Vec_InsertElementsGrow	577	601	SHORT 
+008b8170	sr::srMission::vf01	602	607	SHORT 
+008b98c0	sr::sitAware::Load	326	329	SHORT 
+008b9b30	Scene_FindUniqueMatch	225	232	SHORT 
+008ba010	Class_QueueSlotEvents	523	530	SHORT 
+008baf10	Pool_RebalanceChannels	1477	1486	SHORT+GAP gap 008bb4e0-008bb4f0 (14 bytes)
+008bbaa0	Vec16_CopyFromRange	181	198	SHORT 
+008bbf90	Vec16_Insert	575	599	SHORT 
+008bc2e0	Array_SwapRecords16	190	227	SHORT 
+008bc4e0	Array_ForEachCopyVec16	125	162	SHORT 
+008bc750	Vec_InsertN16	592	665	SHORT 
+008bd450	sr::BurnCamera::ctor_dtor	340	351	SHORT+GAP gap 008bd5b0-008bd600 (72 bytes)
+008bd9d0	FUN_008bd9d0	1938	1957	SHORT 
+008bf7b0	sr::ReloadComboHolder::vf10	135	146	SHORT 
+008bff60	sr::ReloadComboHolder::vf21	235	238	SHORT 
+008c05b0	sr::MeleeComboHolder::vf10	135	146	SHORT 
+008c10c0	sr::MeleeComboHolder::vf21	391	404	SHORT+GAP gap 008c1260-008c1270 (5 bytes)
+008c3740	Anim_StateTransition	663	712	SHORT jumptable
+008c6020	sr::srBipedAnimStateEngine::vf24	533	536	SHORT 
+008c7900	Vec4_Reserve	201	226	SHORT 
+008c8a40	Achievement_GetTitleString	873	1076	SHORT jumptable
+008ced00	sr::Device::vf37	231	260	SHORT jumptable
+008d63a0	sr::srAggregateDebrisPrimitive::vf12	227	230	SHORT 
+008d7080	sr::srAggregateStaticPrimitive::vf12	642	650	SHORT 
+008d7590	sr::srAggregateStaticPrimitive::vf13	1135	1141	SHORT+GAP gap 008d7a10-008d7a70 (87 bytes)
+008d7b60	sr::srAggregateStaticPrimitive::vf19	1001	1012	SHORT 
+008d8930	Frustum_TestEntryOutcodes	663	666	SHORT 
+008d9cb0	Physics_BuildAggregateShapes	1088	1097	SHORT+GAP gap 008da100-008da110 (5 bytes)
+008db540	Color_HsvToRgb	429	456	SHORT jumptable
+008dd1a0	std::bad_alloc::ctor_dtor	2684	2690	SHORT 
+008de140	sr::VTV::vf17	45	78	SHORT bytetable,jumptable
+008dfd60	sr::Object::vf2C	865	875	SHORT 
+008e1790	sr::VTV::vf61	797	814	SHORT 
+008e3a90	List_AppendRange	133	181	SHORT 
+008e4880	sr::VTV::vf5F	2858	2866	SHORT 
+008e5f90	sr::Object::vf01	3539	3553	SHORT 
+008e7400	Ai_SelectBestCandidate	877	899	SHORT 
+008e8bd0	std::bad_alloc::ctor_dtor	3427	3434	SHORT 
+008eb490	sr::Damage::vf02	1010	1013	SHORT 
+008ec5a0	sr::Damage::vf01	1427	1433	SHORT 
+008ecb40	Anim_ComputeMatrixPose	3925	3936	SHORT 
+008edaa0	FUN_008edaa0	2755	2780	SHORT jumptable
+008ef640	Serial_WriteIntArray	93	96	SHORT+GAP gap 008ef6a0-008ef6d0 (37 bytes)
+008f9d10	sr::srWorld::vf5B	99	105	SHORT 
+008fb030	sr::HardcodedProfileList::vf02	96	99	SHORT 
+008fc120	sr::Difficulty::vf0E	539	636	SHORT+GAP gap 008fc3a0-008fc3e0 (53 bytes),jumptable
+008fdd60	sr::HUDNavPoint::vf02	467	468	SHORT 
+008fe360	FUN_008fe360	2354	2359	SHORT 
+009012b0	Vec_ReserveDwords	201	226	SHORT 
+00901c90	sr::HUDSinglePlayer::vf0F	686	980	SHORT jumptable
+00905070	Obj_ProcessStateMessage	798	820	SHORT jumptable
+009066f0	sr::HUDResurrection::ctor_dtor	389	405	SHORT 
+00906b20	sr::HUDResurrection::vf0F	1648	1657	SHORT 
+009071a0	sr::HUDResurrection::vf01	714	720	SHORT+GAP gap 00907470-009074b0 (51 bytes)
+00907a10	sr::HUDTextContainer::vf0F	827	1304	SHORT jumptable
+00908750	sr::HUDCinema::vf0F	500	848	SHORT jumptable
+00908f40	sr::HUDHologram::vf02	361	368	SHORT 
+00909360	sr::HUDHologram::ctor_dtor	292	300	SHORT 
+00909bf0	sr::HUDVision::vf0F	2364	2864	SHORT jumptable
+0090a720	sr::HUDVision::ctor_dtor	389	405	SHORT 
+0090aae0	sr::HUDVision::vf01	1070	1076	SHORT 
+0090c9c0	sr::HUDReticle::vf0F	3122	3748	SHORT jumptable
+0090dfc0	Cleanup_ResetPoolsAndRelease	122	128	SHORT+GAP gap 0090e040-0090e060 (29 bytes)
+0090e2e0	sr::HUDBinding::vf11	740	748	SHORT 
+0090e850	sr::HUDBinding::vf02	1913	1920	SHORT 
+0090efd0	sr::HUDBinding::vf13	77	611	SHORT bytetable,jumptable
+0090f240	sr::HUDBinding::vf12	938	946	SHORT 
+0090f600	Collision_TestSweep	5322	5348	SHORT 
+00911680	Connect::ParamErrorBase::ctor_dtor	994	1003	SHORT 
+00911a70	sr::HUDBinding::vf0F	1953	1970	SHORT 
+00912890	sr::HUDBinding::vf01	3101	3129	SHORT 
+00913d60	sr::HUDControl::vf0F	2782	3084	SHORT+GAP gap 00914970-00914a20 (163 bytes),jumptable
+00914d80	Vec_AssignFromRange	179	196	SHORT 
+009151e0	Array_DestroyRange0x44	125	162	SHORT 
+009152b0	Loop_ProcessRecords44	125	162	SHORT 
+00915660	sr::HUDControl::ctor_dtor	569	572	SHORT 
+00915a00	Vector_InsertRange44	706	787	SHORT 
+00918970	List_EraseRange	177	180	SHORT 
+00918c50	Map_EraseRange	177	180	SHORT 
+00918f30	RBTree_EraseRange2	177	180	SHORT 
+00919230	sr::HUDWeapon::vf02	1133	1136	SHORT 
+0091af00	sr::HUDWeapon::vf01	1355	1357	SHORT 
+0091b450	sr::HUDWeapon::ctor_dtor	1027	1033	SHORT 
+0091c5b0	sr::HUDSitAware::vf0F	1495	2292	SHORT+GAP gap 0091ceb0-0091cee0 (44 bytes),jumptable
+0091e480	Vector_Reserve4	202	227	SHORT 
+0091fb50	sr::HUDBuy::vf02	7262	7268	SHORT 
+00921950	Timer_StepState	232	252	SHORT jumptable
+00923210	Ai_ApplyPathHits	473	480	SHORT 
+00924340	sr::HUDBuy::vf14	102	444	SHORT jumptable
+009245f0	Copy_PairAppend	67	74	SHORT+GAP gap 00924640-009246a0 (90 bytes)
+00924c50	Vec16_InsertRange	580	604	SHORT 
+00925110	sr::HUDBuy::vf13	79	1140	SHORT bytetable,jumptable
+00925590	sr::HUDBuy::vf12	266	288	SHORT+GAP gap 009256b0-009256d0 (20 bytes),jumptable
+00925b60	Vec_InsertRangeAtPosB	575	599	SHORT 
+00925f60	Array_InsertRange0x30Grow	684	759	SHORT 
+00926260	Vec56_Insert	726	811	SHORT 
+00926590	Vec_InsertRangeRefCountedB	617	691	SHORT 
+00926850	sr::HUDBuy::vf01	8510	8588	SHORT+GAP gap 009289e0-00928a00 (20 bytes)
+0092aa20	Class_UpdateMotionStep	8489	9468	SHORT jumptable
+0092cf20	FUN_0092cf20	8449	8472	SHORT 
+0092f040	FUN_0092f040	9108	9115	SHORT+GAP gap 009313e0-009313f0 (5 bytes)
+009316c0	FUN_009316c0	6931	6944	SHORT+GAP gap 009331e0-00933210 (37 bytes)
+00933e40	sr::HUDBuy::vf0F	243	480	SHORT jumptable
+00934c90	sr::HUDEssence::vf0F	4395	4418	SHORT 
+00936530	sr::HUDEssence::vf01	1575	1600	SHORT 
+00937430	sr::HUDHealth::vf0F	1082	1089	SHORT 
+009380d0	sr::HUDHealth::vf01	951	957	SHORT 
+0093ae50	Locked_WriteListStateToBitstream	840	846	SHORT 
+0093e370	sr::WeaponUpdate::vf01	101	104	SHORT 
+0093e780	Vector_Reserve4	202	227	SHORT 
+00940660	Party_CountEligibleMembers	189	197	SHORT 
+00940920	sr::Biped::vfA3	330	338	SHORT 
+00941610	Class_UpdateTimedValues	1085	1091	SHORT 
+00941ed0	Actor_ComputeBlendParams	1687	1704	SHORT+GAP gap 00942580-00942600 (122 bytes),jumptable
+00942690	Class_NotifyHandleSlots	198	208	SHORT 
+00943d50	sr::Biped::vfA4	918	927	SHORT 
+009440f0	Ai_SelectBestTarget	980	992	SHORT 
+00944970	Biped_UpdateStateMachine	1531	1540	SHORT 
+00946000	Obj_FreeTwoMembers	72	75	SHORT 
+00946630	Vec_ReserveDwordCount	202	227	SHORT 
+009467d0	std::bad_alloc::ctor_dtor	751	754	SHORT+GAP gap 00946ad0-00946b10 (49 bytes)
+009484a0	sr::BipedResurrectionChange::vf04	422	429	SHORT 
+00950500	std::bad_alloc::ctor_dtor	454	457	SHORT 
+009509a0	std::bad_alloc::ctor_dtor	988	997	SHORT 
+00950d90	std::bad_alloc::ctor_dtor	915	932	SHORT 
+00951470	std::bad_alloc::ctor_dtor	890	895	SHORT+GAP gap 009517f0-00951800 (11 bytes)
+00952b20	Slots_FindMatchingId	109	112	SHORT+GAP gap 00952b90-00952bb0 (23 bytes)
+00955010	Vector_InsertRange20	690	714	SHORT 
+009553e0	sr::srAIEntity::vf01	7941	8060	SHORT+GAP gap 00957360-00957390 (40 bytes),jumptable
+00959040	sr::srAIEmotion::vf03	217	236	SHORT jumptable
+00959200	sr::srAIEmotion::vf06	68	768	SHORT jumptable
+00961480	Obj_HandleStateSwitch	141	185	SHORT bytetable,jumptable
+00961cc0	std::bad_alloc::ctor_dtor	3183	3208	SHORT 
+00962950	std::bad_alloc::ctor_dtor	2912	2922	SHORT 
+009634c0	std::bad_alloc::ctor_dtor	2908	2922	SHORT 
+00964030	std::bad_alloc::ctor_dtor	2908	2922	SHORT 
+00964f70	sr::Biped::vf8D	1232	1239	SHORT 
+00966090	Action_ClassifyId	286	343	SHORT bytetable,jumptable
+009661f0	Table_SelectMinMaxByMode	536	592	SHORT jumptable
+00966440	AI_UpdateStateMachine	1832	2060	SHORT jumptable
+00966c50	Anim_BlendTowardTargets	1308	1314	SHORT 
+00967180	Floats8_SmoothTowardTarget	763	773	SHORT 
+009678c0	std::bad_alloc::ctor_dtor	3149	3171	SHORT 
+0096ad20	Vec_ResizeTwoIndexArrays	910	920	SHORT+GAP gap 0096b0c0-0096b170 (162 bytes)
+0096b170	Class_CountPrefixMatches	621	629	SHORT 
+0096de50	sr::Biped::vf61	884	897	SHORT 
+0096e1e0	StrTable_FindIndexByKey	208	214	SHORT 
+0096eca0	std::bad_alloc::ctor_dtor	6013	6111	SHORT bytetable,jumptable
+00970570	Timer_AccumulateStates	1027	1033	SHORT 
+00970dd0	Class_ApplyStateTransition	3085	3096	SHORT 
+009719f0	sr::Biped::vf8B	5404	5425	SHORT+GAP gap 00972f30-00973030 (256 bytes)
+00975680	Array_DestructElements	340	346	SHORT+GAP gap 009757e0-009757f0 (5 bytes)
+009757f0	Vec80_Resize	341	347	SHORT 
+00975950	std::bad_alloc::ctor_dtor	1639	1658	SHORT 
+00976990	Net_ParseProfileMessage	345	348	SHORT 
+00977580	Stat_IncCappedByIndex	80	1796	SHORT jumptable
+00977c90	Achievements_PrintReport	787	791	SHORT 
+009781c0	Net_SerializeStateBitstream	315	328	SHORT 
+00978ad0	Camera_SetModeFromType	194	212	SHORT+GAP gap 00978bb0-00978f00 (843 bytes),jumptable
+009797b0	Map_ModeToCodeAndCall	115	160	SHORT+GAP gap 00979850-00979930 (220 bytes),jumptable
+00979930	Map_InputTypeToCode	99	116	SHORT jumptable
+009799b0	Obj_SetModeCodeAndApply	99	116	SHORT+GAP gap 00979a30-00979ac0 (140 bytes),jumptable
+00979cf0	Anim_StartSequenceByType	171	216	SHORT jumptable
+00979dd0	Timer_AdvanceFloatFields	4217	4240	SHORT+GAP gap 0097ae60-0097aee0 (118 bytes),jumptable
+009837b0	Class_BuildDebugInfoRows	2843	2849	SHORT 
+00984620	sr::MagicEffectsUpdate::vf01	209	212	SHORT 
+009856d0	Obj_WaitOrdinalSetFlag	65	71	SHORT 
+00987230	Vec_FreeAndClearK	109	112	SHORT+GAP gap 009872a0-00987330 (129 bytes)
+00987d80	Process_FindByNameSignature	666	673	SHORT 
+0098926a	__ArrayUnwind	50	94	SHORT 
+009893cd	___tmainCRTStartup	425	479	SHORT+GAP gap 009895ac-009896ea (318 bytes)
+0098a0c0	__setdefaultprecision	38	41	SHORT+GAP gap 0098a0ea-0098a0f3 (9 bytes)
+0098a1c0	Stub_ReturnOne	45	80	SHORT 
+0098a5d0	_com_invoke_helper	1168	1498	SHORT+GAP bytetable,gap 0098abb0-0098ac30 (115 bytes),jumptable
+0098b1b0	Cpu_HasSse2	119	181	SHORT 
+0098e0d0	Wwise::AK_AllocWithInit	151	154	SHORT+GAP gap 0098e170-0098e3a0 (559 bytes)
+0098e440	Wwise::Registry_EnumerateAndDispatch	237	248	SHORT 
+0098fd90	Wwise::Pool_InitFixedNodes	151	154	SHORT+GAP gap 0098fe30-0098ffe0 (417 bytes)
+00990b20	Wwise::AK_RemoveEntriesByOwner	317	324	SHORT 
+00991460	Wwise::Audio_ProcessCommandQueue	1210	1288	SHORT jumptable
+00991ed0	Wwise::Audio_SetupObjectAndRemove	262	268	SHORT 
+009927c0	Wwise::Vec8_GrowCapacity	135	141	SHORT 
+00992a30	Wwise::Mem_PreallocPool	133	139	SHORT 
+00993770	Wwise::AK_CopyStringToPacket	76	79	SHORT+GAP gap 009937c0-00993810 (76 bytes)
+00993bb0	Wwise::Pool_InitFreeList	151	154	SHORT+GAP gap 00993c50-00993e10 (447 bytes)
+00993e90	Wwise::Map_LookupPairById	78	81	SHORT 
+00993fa0	Wwise::List_SetValueById	47	50	SHORT 
+00993fe0	Wwise::Class_FindValueById	39	42	SHORT 
+00994010	Wwise::Handles_SetFlagForMatchingOwner	57	60	SHORT 
+00994cf0	Wwise::Table_ClearEntriesById	55	58	SHORT 
+00996630	Wwise::Sound_InitIndexedPool	151	154	SHORT+GAP gap 009966d0-00996820 (321 bytes)
+00996820	Wwise::Pool_InitFreeList36	151	154	SHORT+GAP gap 009968c0-00996d10 (1103 bytes)
+00996d10	Wwise::Vec8_GrowCapacity	135	141	SHORT+GAP gap 00996da0-00996db0 (10 bytes)
+00996db0	Wwise::Vec_GrowQword	135	141	SHORT+GAP gap 00996e40-00996ee0 (145 bytes)
+00997040	Wwise::Table_LockedScanStrHash	161	164	SHORT+GAP gap 009970f0-00997120 (46 bytes)
+00997160	Wwise::IntArray_Grow	126	132	SHORT+GAP gap 009971f0-00997230 (61 bytes)
+00997da0	Wwise::Pool_ReleaseWithLock	96	99	SHORT 
+00998080	Wwise::Table_AcquireEntryRef	147	150	SHORT 
+00998cf0	Wwise::Network_ProcessMessageList	426	464	SHORT jumptable
+00998fc0	Wwise::Bank_ParseChunkRecords	304	332	SHORT jumptable
+0099abb0	Wwise::AK_AllocWithInit2	151	154	SHORT+GAP gap 0099ac50-0099acb0 (81 bytes)
+0099acb0	Wwise::Pool_InitNodes0xC	151	154	SHORT+GAP gap 0099ad50-0099ad80 (33 bytes)
+0099ad80	Wwise::AK_InitBlockPool	151	154	SHORT+GAP gap 0099ae20-0099b100 (733 bytes)
+0099bdb0	Wwise::Sound_ProcessCommandQueue	241	268	SHORT jumptable
+0099c6a0	Wwise::Wwise_Malloc_B	151	154	SHORT+GAP gap 0099c740-0099ca20 (732 bytes)
+0099cde0	Wwise::Array8_Grow	135	141	SHORT+GAP gap 0099ce70-0099cf20 (167 bytes)
+0099cf40	Wwise::Sound_StopAllPlaying	188	191	SHORT+GAP gap 0099d000-0099d050 (72 bytes)
+0099ec30	Wwise::AkArray_Grow	126	132	SHORT+GAP gap 0099ecc0-0099ed70 (163 bytes)
+0099f430	Wwise::Serialize_SwapTypedField	337	380	SHORT+GAP bytetable,gap 0099f5b0-0099f7a0 (487 bytes),jumptable
+0099f7a0	Wwise::Vec_GrowDwords_0099f7a0	126	132	SHORT+GAP gap 0099f830-0099f8c0 (132 bytes)
+0099fa00	Wwise::Param_SetValueTyped	686	848	SHORT bytetable,jumptable
+009a01f0	Wwise::Pool_AcquireEntry	329	332	SHORT 
+009a0ea0	Wwise::Voices_BuildActiveMask	698	701	SHORT 
+009a1750	Wwise::Registry_FindOrCreate	179	182	SHORT 
+009a1cf0	Wwise::Sound_RemoveFromHashList	265	274	SHORT 
+009a2700	Wwise::Audio_InitLinkedPool	151	154	SHORT+GAP gap 009a27a0-009a3070 (2250 bytes)
+009a3070	Wwise::IntArray_Grow_009a3070	126	132	SHORT+GAP gap 009a3100-009a3170 (97 bytes)
+009a3170	Wwise::List_FindPairKey	62	65	SHORT 
+009a3a60	Wwise::Sound_FadeUpdate	257	260	SHORT 
+009a5810	Wwise::Audio_DestroyStreamPools	213	216	SHORT 
+009a58f0	Wwise::Cache_RemoveEntryByKey	296	299	SHORT 
+009a5cd0	Wwise::Audio_RegisterOrUpdateNode	723	729	SHORT 
+009a63d0	Wwise::Curve_EvaluateByMode	493	532	SHORT jumptable
+009a65f0	Wwise::Tween_EvaluateEasing	493	532	SHORT jumptable
+009a74f0	Wwise::Sound_ProcessStreamBlocks	749	755	SHORT 
+009a7d20	Wwise::Vector_GrowDwordArray	126	132	SHORT+GAP gap 009a7db0-009a7e30 (116 bytes)
+009a8dd0	Wwise::Ctx_ProcessPendingCallbacks	511	514	SHORT 
+009a9de0	Wwise::Vec_GrowPairsAlloc	135	141	SHORT 
+009abb50	Wwise::Pool_InitBuckets	151	154	SHORT+GAP gap 009abbf0-009abeb0 (689 bytes)
+009acb80	Wwise::List_NotifyActiveChildren	60	67	SHORT 
+009acbd0	Wwise::Array_NotifyEntries	60	67	SHORT 
+009acd10	Wwise::Pool_PickRandomActiveEntry	879	882	SHORT 
+009ad350	Wwise::Vec_GrowSlots8	135	141	SHORT 
+009adfd0	Wwise::Stream_ParseHeaderChunk	892	898	SHORT 
+009ae7c0	Wwise::Pool_InitFreeList24	151	154	SHORT+GAP gap 009ae860-009ae8d0 (108 bytes)
+009aecb0	Wwise::Vec_GrowDword	126	132	SHORT+GAP gap 009aed40-009aef30 (481 bytes)
+009af810	Wwise::Pool_Init_009af810	159	162	SHORT+GAP gap 009af8c0-009af8f0 (41 bytes)
+009b0510	Wwise::Scene_ApplyStateChange	494	497	SHORT+GAP gap 009b0710-009b09e0 (713 bytes)
+009b0e40	Wwise::Pool_ReleaseChunks	134	137	SHORT+GAP gap 009b0ed0-009b0fb0 (220 bytes)
+009b1200	Wwise::Class_DeserializeState	790	796	SHORT 
+009b1f30	Wwise::MemoryMgr_ReallocBlock	126	132	SHORT+GAP gap 009b1fc0-009b20a0 (221 bytes)
+009b23e0	Wwise::Net_ReadEntryArrayAndRegistry	423	426	SHORT+GAP gap 009b2590-009b2750 (443 bytes)
+009b2800	Wwise::Net_ReadCountedArray	171	177	SHORT+GAP gap 009b28c0-009b28d0 (1 bytes)
+009b3c90	Wwise::Audio_DispatchBankCallback	166	169	SHORT 
+009b4be0	Wwise::Obj_BroadcastVtbl24	61	64	SHORT 
+009b7010	Wwise::Vec_GrowBy8	135	141	SHORT+GAP gap 009b70a0-009b70b0 (10 bytes)
+009b70b0	Wwise::Vector_ResizePairs8	135	141	SHORT+GAP gap 009b7140-009b7220 (213 bytes)
+009b7310	Wwise::Class_BroadcastToEntries	68	74	SHORT+GAP gap 009b7360-009b73e0 (116 bytes)
+009b7440	Wwise::Obj_BroadcastSignal	109	115	SHORT 
+009b74c0	Wwise::Children_ForEachVf94NonZero	109	115	SHORT 
+009b7540	Wwise::Children_ForEachVf9cNonZero	109	115	SHORT+GAP gap 009b75c0-009b76c0 (253 bytes)
+009b7e20	Wwise::FUN_009b7e20	826	829	SHORT 
+009b9f50	Wwise::Param_ApplyTypedUpdate	402	477	SHORT bytetable,jumptable
+009ba130	Wwise::Msg_RouteWhitelistedIds	70	111	SHORT bytetable,jumptable
+009ba620	Wwise::Obj_SetFieldByIndex4	32	100	SHORT jumptable
+009ba690	Wwise::Obj_GetFieldByIndex4	34	92	SHORT jumptable
+009bad10	Wwise::Obj_ResetAndFreeBuffers	339	342	SHORT+GAP gap 009bae70-009baf10 (154 bytes)
+009bb390	Wwise::Obj_CopyUpTo4Records	114	126	SHORT 
+009bba60	Wwise::State_HandleCommand	132	152	SHORT jumptable
+009bc460	Wwise::Audio_SetParamById	70	1004	SHORT bytetable,jumptable
+009bd0c0	Wwise::Obj_DispatchMatchingEntries	221	228	SHORT 
+009bd970	Wwise::Audio_ApplyParamUpdate	47	152	SHORT jumptable
+009be410	Wwise::Buffer_CopyTwoSizedBlocks	115	127	SHORT 
+009be600	Wwise::Queue_DrainPending	501	518	SHORT 
+009bfa60	Wwise::Anim_UpdateFraction	300	336	SHORT+GAP bytetable,gap 009bfbb0-009bfbf0 (49 bytes),jumptable
+009bfca0	Wwise::Param_ReadTypedRangeValue	420	460	SHORT+GAP bytetable,gap 009bfe70-009bff00 (129 bytes),jumptable
+009c0480	Wwise::Vec_GrowElems24	257	260	SHORT+GAP gap 009c0590-009c0660 (206 bytes)
+009c09d0	Wwise::Param_ApplyCurveModeSwitch	284	300	SHORT+GAP gap 009c0b00-009c0bb0 (172 bytes),jumptable
+009c1650	Wwise::Entries_DispatchWithParam	119	122	SHORT 
+009c16d0	Wwise::Global_DispatchMatchingId	118	121	SHORT+GAP gap 009c1750-009c1760 (7 bytes)
+009c20f0	Wwise::Audio_DispatchCommandId	803	818	SHORT+GAP gap 009c2430-009c2470 (59 bytes)
+009c2930	Wwise::Msg_DispatchByType	348	360	SHORT+GAP gap 009c2aa0-009c2b20 (113 bytes)
+009c5910	Wwise::Vec_GrowSlots8B	135	141	SHORT 
+009c59a0	Wwise::Array_GrowDwords	126	132	SHORT 
+009c6aa0	Wwise::Arrays_BroadcastValueField	54	57	SHORT 
+009c7000	Wwise::Dispatch_MessageTypeSwitch	1250	1418	SHORT bytetable,jumptable
+009c85a0	Wwise::Pool_InitNodes24	151	154	SHORT+GAP gap 009c8640-009c8880 (561 bytes)
+009c8880	Wwise::Array_GrowByCount	126	132	SHORT+GAP gap 009c8910-009c8960 (69 bytes)
+009c8e40	Wwise::Audio_CollectVoiceStates	357	363	SHORT 
+009c8fb0	Wwise::Handles_ForEachMatchingNotify	107	114	SHORT 
+009c9030	Wwise::Handles_ForEachMatchingIdApply	107	114	SHORT 
+009c90b0	Wwise::Audio_ForEachMatchingId	107	114	SHORT 
+009c9130	Wwise::Handles_ForEachMatchingIdApplyB	107	114	SHORT 
+009c91b0	Wwise::Handles_ForEachMatchingIdNotify	107	114	SHORT 
+009ca6b0	Wwise::Queue_ProcessJobs	483	516	SHORT jumptable
+009ca8c0	Wwise::FUN_009ca8c0	1150	1161	SHORT 
+009cadf0	Wwise::Net_DispatchResultCode	267	338	SHORT bytetable,jumptable
+009cca20	Wwise::Obj_ReleaseSlotsAndSetState	195	198	SHORT 
+009ccaf0	Wwise::Obj_ProcessSequenceSlots	191	194	SHORT 
+009ce730	Wwise::Grid_ZeroCells	70	73	SHORT 
+009cf080	Wwise::Audio_SetupChannelPointers	638	672	SHORT+GAP gap 009cf320-009cf390 (112 bytes),jumptable
+009d0190	Wwise::FUN_009d0190	897	903	SHORT 
+009d0c40	Wwise::Anim_EvaluatePoseParams	716	748	SHORT jumptable
+009d4a30	Wwise::Filter_ProcessBlock	346	355	SHORT 
+009d4ba0	Wwise::Filter_ProcessSampleBlocks	539	547	SHORT+GAP gap 009d4dd0-009d5050 (637 bytes)
+009d7370	Wwise::Class_ResetBuffer5	128	131	SHORT 
+009d7890	Wwise::Audio_UnpackS16ToFloat	321	328	SHORT 
+009d79e0	Wwise::Decode_Snorm8Row	342	345	SHORT 
+009d7b40	Wwise::Decode_ShortsToFloats	352	360	SHORT 
+009d7cb0	Wwise::Decode_Byte8ToFloat	575	582	SHORT 
+009d7f00	Wwise::Vertex_UnpackShortsToFloats	571	574	SHORT 
+009da0f0	Wwise::Buf_ReallocDwordsGrow	126	132	SHORT+GAP gap 009da180-009da190 (8 bytes)
+009dcbc0	Wwise::Pick_NearestCandidate	481	487	SHORT 
+009de060	Wwise::Array8_GrowByCount	135	141	SHORT+GAP gap 009de0f0-009de130 (54 bytes)
+009de130	Wwise::Vec_GrowSlots4	126	132	SHORT 
+009de1c0	Wwise::Vector_GrowDwordArray2	126	132	SHORT+GAP gap 009de250-009de2a0 (72 bytes)
+009deeb0	Wwise::Envelope_InitParams	1578	1581	SHORT 
+009e1980	Wwise::Codec_SetupChannels	2139	2172	SHORT jumptable
+009e2c10	Wwise::Curve_BuildPowTable	115	121	SHORT+GAP gap 009e2c90-009e2ce0 (78 bytes)
+009e2e00	Wwise::Table_InitPrimeBucketsB	584	587	SHORT 
+009e30e0	Wwise::Class_BuildPowerCurveTable	115	121	SHORT+GAP gap 009e3160-009e31e0 (120 bytes)
+009e31e0	Wwise::Vec_AddScaledArray	120	130	SHORT 
+009e3640	Wwise::Bitmask_ComputeRunsA	139	145	SHORT 
+009e3b90	Wwise::Mix_ApplyGainRamp	833	848	SHORT 
+009e3ee0	Wwise::Mix_AccumulateChannelGain	958	965	SHORT 
+009e4800	Wwise::Mix_ScaleChannelBlend	843	851	SHORT 
+009e4b60	Wwise::Mix_AccumulateChannelGainAdd	962	968	SHORT 
+009e50b0	Wwise::Filter_ProcessDelayLine	545	551	SHORT+GAP gap 009e52e0-009e52f0 (1 bytes)
+009e52f0	Wwise::Mix_BlendFloatArrays	4509	4588	SHORT 
+009e64e0	Wwise::Filter_ProcessDelayLines	5141	5187	SHORT 
+009e7930	Wwise::Filter_ProcessBlocksA	8324	8364	SHORT 
+009e99e0	Wwise::Filter_ProcessBlocksB	11517	11585	SHORT 
+009ec730	Wwise::Math_TransformBlockFloat	16471	16544	SHORT 
+009f07d0	Wwise::Geom_ComputeContactPoints	19323	19419	SHORT 
+009f5660	Wwise::Filter_DesignBiquadCoeffs	1267	1296	SHORT jumptable
+009f5dd0	Wwise::Mesh_TransformVertexBlock	603	611	SHORT 
+009f6520	Wwise::SetParamById	345	388	SHORT+GAP bytetable,gap 009f66b0-009f66f0 (63 bytes),jumptable
+009f6f10	Wwise::Filter_SetupProcessorByMode	2334	2372	SHORT jumptable
+009f8040	Wwise::Filter_ProcessBlocksRampA	8750	8784	SHORT 
+009fa290	Wwise::Filter_ProcessBlocksRampB	12070	12128	SHORT 
+009fd1f0	Wwise::FUN_009fd1f0	17042	17112	SHORT 
+00a014d0	Wwise::FUN_00a014d0	20253	20329	SHORT+GAP gap 00a06440-00a06520 (222 bytes)
+00a07020	Wwise::Filter_ComputeBlockOffsets	6567	6617	SHORT 
+00a08a00	Wwise::Filter_CountBlockBits	6839	6900	SHORT 
+00a0a500	Wwise::FUN_00a0a500	7237	7281	SHORT 
+00a0c180	Wwise::FUN_00a0c180	7464	7534	SHORT+GAP gap 00a0def0-00a0e810 (2322 bytes)
+00a102a0	Wwise::FUN_00a102a0	1305	1313	SHORT+GAP gap 00a107d0-00a10c80 (1193 bytes)
+00a129d9	FUN_00a129d9	20572	72878	SHORT bytetable,jumptable
+00a24687	FUN_00a24687	20826	72450	SHORT+GAP bytetable,gap 00a36189-00a3bb78 (23023 bytes),jumptable
+00a3d7a0	Havok::FUN_00a3d7a0	4497	4500	SHORT 
+00a3f450	Havok::Vec_CopyWithTlsAlloc	745	752	SHORT 
+00a43250	Havok::hk_00a43250	71	74	SHORT 
+00a432a0	Havok::hk_00a432a0	71	74	SHORT+GAP gap 00a432f0-00a433d0 (213 bytes)
+00a43420	Havok::Skel_UpdateFlaggedBones	713	716	SHORT 
+00a436f0	Havok::Anim_ApplyBonePoseBlend	798	806	SHORT 
+00a43a20	Havok::Anim_CopyBoneSet	706	713	SHORT 
+00a44010	Havok::hk_00a44010	657	663	SHORT+GAP gap 00a442b0-00a44390 (214 bytes)
+00a443b0	Havok::Skel_UpdateBoneChain	1537	1543	SHORT 
+00a487d0	Havok::FUN_00a487d0	539	549	SHORT 
+00a49120	Havok::Index_BuildMatchingList	355	362	SHORT+GAP gap 00a49290-00a49340 (169 bytes)
+00a498b0	hkThreadMemory::ctor_dtor	675	684	SHORT debugbreak
+00a49bd0	Havok::FUN_00a49bd0	152	155	SHORT 
+00a4b040	Havok::hk_00a4b040	266	272	SHORT 
+00a4b150	hkDefaultStreambufFactory::ctor_dtor	262	269	SHORT debugbreak
+00a4b260	Havok::Obj_ReleaseListRefs	226	232	SHORT 
+00a4c050	hkDefaultError::vf02	172	188	SHORT jumptable
+00a4e320	Havok::Str_DuplicateToTls	76	79	SHORT+GAP gap 00a4e370-00a4e3d0 (92 bytes)
+00a4e530	Havok::Str_FormatPrintfTls	369	376	SHORT+GAP gap 00a4e6b0-00a4e7d0 (283 bytes)
+00a4f4b0	hkStreamReader::vf04	80	86	SHORT+GAP gap 00a4f510-00a4f530 (31 bytes)
+00a50080	Havok::Type_ComputeElementSize	141	190	SHORT bytetable,jumptable
+00a52560	hkCapsuleShape::vf0C	291	297	SHORT 
+00a53900	hkTriangleShape::vf0C	663	676	SHORT 
+00a58550	hkStorageMeshShape::ctor_dtor	126	132	SHORT 
+00a585e0	Havok::MeshShape::vf08	1338	1344	SHORT+GAP gap 00a58b20-00a58b60 (54 bytes)
+00a59940	hkStorageExtendedMeshShape::ctor_dtor	324	327	SHORT 
+00a59ff0	hkStorageExtendedMeshShape::vf09	919	925	SHORT+GAP gap 00a5a390-00a5a3b0 (20 bytes)
+00a5a430	hkStorageExtendedMeshShape::ctor_dtor	309	318	SHORT+GAP gap 00a5a570-00a5a8f0 (881 bytes)
+00a5b220	hkSimpleMeshShape::vf03	119	126	SHORT 
+00a5d940	Havok::Mesh_ComputeBoundsAndCopyVerts	1799	1809	SHORT+GAP gap 00a5e060-00a5e5e0 (1395 bytes)
+00a5e5e0	Havok::TLS_GetPerThreadPtr	365	368	SHORT+GAP gap 00a5e750-00a5e880 (295 bytes)
+00a5f1a0	Havok::hk_00a5f1a0	646	649	SHORT 
+00a5f480	hkMultiSphereShape::vf03	319	324	SHORT+GAP gap 00a5f5d0-00a5f620 (71 bytes)
+00a60150	hkMoppEmbeddedShape::vf02	65	68	SHORT 
+00a601a0	hkMoppEmbeddedShape::vf03	99	106	SHORT+GAP gap 00a60210-00a60290 (123 bytes)
+00a62150	Havok::MeshShape::vf06	367	376	SHORT+GAP gap 00a622d0-00a622f0 (30 bytes)
+00a63180	hkBaseObject::ctor_dtor	135	138	SHORT+GAP gap 00a63210-00a63370 (340 bytes)
+00a63760	hkGroupFilter::vf00	247	253	SHORT+GAP gap 00a63860-00a63880 (29 bytes)
+00a64620	Havok::Tls_GetFloatAndCompute	464	471	SHORT 
+00a64800	Havok::Obj_InitFromParamBlock	242	248	SHORT 
+00a64900	Havok::Refcount_ReleaseEntries	96	99	SHORT 
+00a64e80	hkShapeContainer::ctor_dtor	138	155	SHORT 
+00a65610	Havok::Util_FindFirstRoundedStep	65	71	SHORT 
+00a677c0	hkConvexVerticesShape::vf0B	719	808	SHORT jumptable
+00a6b260	hkBaseObject::ctor_dtor	133	139	SHORT+GAP gap 00a6b2f0-00a6b410 (278 bytes)
+00a6ba80	Havok::Pool_ResizeTlsArray	146	149	SHORT+GAP gap 00a6bb20-00a6bb60 (53 bytes)
+00a6c1a0	hkBoxShape::vf0C	404	416	SHORT 
+00a6cf80	Havok::Physics_RayCastGroupBounds	899	908	SHORT 
+00a6df20	hkShapeCollection::vf06	540	546	SHORT 
+00a71c00	hkConvexPieceShape::vf0B	267	273	SHORT 
+00a75640	hkMultiRayConvexAgent::vf03	975	976	SHORT 
+00a75a10	Havok::hk_00a75a10	973	974	SHORT 
+00a765b0	hkMultiRayConvexAgent::vf05	944	946	SHORT 
+00a83410	hkHeightFieldAgent::vf06	73	81	SHORT 
+00a86a90	hkMapPointsToSubShapeContactMgr::vf02	303	306	SHORT 
+00a86bd0	hkMapPointsToSubShapeContactMgr::vf06	319	322	SHORT 
+00a8b540	Havok::Havok_CollideBvTreeAgent	2393	2402	SHORT 
+00a8beb0	hkBvTreeAgent::vf05	5316	5323	SHORT 
+00a8e0f0	Havok::Set_MergeSortedRecords	645	648	SHORT 
+00a90180	Havok::hk_00a90180	341	349	SHORT 
+00a904b0	Havok::Collision_FillAgentTable_00a904b0	599	617	SHORT 
+00a940b0	Havok::Debug_HavokShapeTypeName	221	360	SHORT jumptable
+00a997e0	Havok::Simulation_ParseSettings	238	336	SHORT+GAP gap 00a99930-00a999b0 (113 bytes),jumptable
+00a9f620	Havok::Physics_CopyAttributesByType	304	341	SHORT bytetable,jumptable
+00aa2870	Havok::FUN_00aa2870	619	622	SHORT+GAP gap 00aa2ae0-00aa2b40 (82 bytes)
+00aa2b40	Havok::hk_00aa2b40	231	234	SHORT 
+00aa5560	Havok::Anim_FreeUnusedTracks	135	144	SHORT+GAP gap 00aa55f0-00aa5660 (104 bytes)
+00aa5d30	hkWorld::vf01	1213	1221	SHORT 
+00aa6a30	Havok::Havok_CopyOrQueue32Bytes	236	243	SHORT 
+00aa71e0	Havok::Havok_AddEntitiesProfiled	1547	1550	SHORT 
+00aa7cf0	Havok::Obj_UnregisterChild	413	424	SHORT 
+00aa7fc0	Havok::Phys_QueryWithTempArena	848	851	SHORT 
+00aa85d0	hkShapeCollectionFilter::ctor_dtor	3852	3872	SHORT jumptable
+00aa98b0	Havok::World_UpdateFilterTree	881	888	SHORT 
+00aadb10	hkSimpleShapePhantom::vf0E	123	128	SHORT 
+00aadd60	hkSimpleShapePhantom::vf09	358	364	SHORT 
+00aae460	Havok::Array_AssignCopyTls	146	149	SHORT 
+00aae500	Havok::Vec_AssignCopyFromArray	146	149	SHORT+GAP gap 00aae5a0-00aae620 (117 bytes)
+00aae790	Havok::Vec_ResizeCopy16	165	168	SHORT+GAP gap 00aae840-00aae880 (50 bytes)
+00aaece0	Havok::hk_00aaece0	217	256	SHORT jumptable
+00ab29e0	Havok::hk_00ab29e0	489	524	SHORT jumptable
+00ab5250	hkPoweredChainData::vf07	2341	2350	SHORT+GAP gap 00ab5b80-00ab5c60 (211 bytes)
+00ab7cf0	hkPhysicsSystem::ctor_dtor	1159	1162	SHORT+GAP gap 00ab8180-00ab84c0 (820 bytes)
+00ab8700	Havok::Vec_CopyAssign	146	149	SHORT+GAP gap 00ab87a0-00ab87e0 (53 bytes)
+00ab87e0	Havok::Vec_AssignIntArray	146	149	SHORT+GAP gap 00ab8880-00ab88c0 (53 bytes)
+00ab88c0	Havok::Vec4_AssignFromArray	146	149	SHORT 
+00ab8960	Havok::Vec_AssignDwords	146	149	SHORT+GAP gap 00ab8a00-00ab8ab0 (176 bytes)
+00aba0a0	hkLinearParametricCurve::vf0A	342	348	SHORT+GAP gap 00aba200-00aba220 (32 bytes)
+00abc170	Havok::hk_00abc170	129	1720	SHORT jumptable
+00abdf70	Havok::Array_AssignCopyTlsB	146	149	SHORT+GAP gap 00abe010-00abe030 (29 bytes)
+00abecc0	hkConstraintOwner::ctor_dtor	145	152	SHORT 
+00abed60	Havok::CustomCachingShapePhantom::vf09	358	364	SHORT 
+00abf400	hkBreakableConstraintData::vf09	786	789	SHORT 
+00ac0b50	hkAabbPhantom::vf08	103	106	SHORT 
+00ac0fb0	Havok::TthkAabbPhantom::linearCast	475	477	SHORT 
+00ac2970	hkThinBoxMotion::ctor_dtor	368	396	SHORT jumptable
+00ac3b00	Havok::hk_00ac3b00	179	182	SHORT 
+00ac4b00	Havok::Obj_NotifyChildrenNested8	94	100	SHORT 
+00ac5f50	Havok::Phys_BroadPhaseSetupTemps	1146	1150	SHORT 
+00ac6820	hkSimulation::vf0B	360	363	SHORT 
+00ac70a0	Havok::Constraint_RunOpcodeLoop	224	588	SHORT+GAP gap 00ac72f0-00ac7390 (155 bytes),jumptable
+00ac7960	Havok::hk_00ac7960	1308	1314	SHORT 
+00ac83d0	Havok::Sort_QuickRecords8Cmp	246	254	SHORT 
+00ac84d0	Havok::Sort_QuickWithCompare	220	231	SHORT+GAP gap 00ac85c0-00ac8660 (150 bytes)
+00ac8ce0	Havok::Class_AppendTypedRecord	985	1124	SHORT jumptable
+00ac9240	Havok::Sim_RebuildActionList	2331	2480	SHORT+GAP gap 00ac9bf0-00ac9d70 (374 bytes),jumptable
+00aca010	Havok::Sort_QuickPartition	379	385	SHORT+GAP gap 00aca1a0-00aca3c0 (530 bytes)
+00acc130	Havok::Array_CompactRemoveZerosShort	72	78	SHORT 
+00acc4b0	Havok::Array_CompactNullEntries	72	78	SHORT 
+00acc960	Havok::hk_00acc960	64	70	SHORT 
+00acc9b0	Havok::Scene_EndUpdateRef	197	203	SHORT 
+00acca80	Havok::Scene_EndUpdateRefB	197	203	SHORT 
+00accb50	Havok::hk_00accb50	64	70	SHORT 
+00acd5e0	Havok::Phys_CollectBroadPhaseRemovals	379	382	SHORT 
+00acd760	Havok::Anim_MoveEntryToActive	390	395	SHORT 
+00ace0d0	Havok::Skin_BuildWeightTable	743	760	SHORT 
+00acf0f0	Havok::Phys_NotifyContactListeners	346	349	SHORT 
+00acf250	Havok::FUN_00acf250	3349	3390	SHORT 
+00acff90	Havok::Phys_PropagateFlagsToChildren	250	254	SHORT 
+00ad0090	Havok::hk_00ad0090	55	62	SHORT 
+00ad00d0	Havok::Physics_UpdateMotionStep	1133	1136	SHORT+GAP gap 00ad0540-00ad07d0 (655 bytes)
+00ad15d0	Havok::Collide_CheckPairsAny	595	609	SHORT 
+00ad2d20	Havok::hk_00ad2d20	503	612	SHORT+GAP gap 00ad2f90-00ad3210 (630 bytes),jumptable
+00ad36b0	Havok::Script_ScanOpcodeFlags	69	88	SHORT+GAP gap 00ad3710-00ad3780 (101 bytes),jumptable
+00ad3ec0	Havok::hk_00ad3ec0	143	146	SHORT 
+00ad4d00	Havok::Skin_InitBoneRecord	184	187	SHORT+GAP gap 00ad4dc0-00ad4e90 (197 bytes)
+00ad58b0	Havok::Island_CheckAllBodiesSettled	256	262	SHORT 
+00ad7790	Havok::Joints_UpdateTransformsByType	1480	1516	SHORT jumptable
+00ad7d80	Havok::FUN_00ad7d80	4355	4392	SHORT jumptable
+00adab00	Havok::Physics_IntegrateSolveExport	404	415	SHORT+GAP gap 00adaca0-00adad70 (199 bytes)
+00adb280	Havok::Pool_BuildNodeTreeFromAllocs	601	607	SHORT 
+00adb4e0	Havok::Havok_SolveBatchedRows	3166	3172	SHORT 
+00adce90	Havok::Anim_CopyStateSwitch	236	676	SHORT jumptable
+00add340	Havok::Msg_ProcessSwitchState	52	1204	SHORT+GAP gap 00add800-00addf40 (1851 bytes),jumptable
+00ade2f0	hkSimpleContactConstraintData::vf0C	166	169	SHORT 
+00adee90	Havok::Phys_RemoveBroadPhaseEntry	386	393	SHORT 
+00adf2f0	Havok::Render_BuildDrawListEntry	925	928	SHORT+GAP gap 00adf690-00adf810 (384 bytes)
+00adf810	Havok::Vec_InsertGap48	238	243	SHORT+GAP gap 00adf910-00adf990 (127 bytes)
+00adf990	Havok::hk_00adf990	230	305	SHORT bytetable,jumptable
+00ae0d80	Havok::hk_00ae0d80	92	95	SHORT+GAP gap 00ae0de0-00ae0df0 (4 bytes)
+00ae5470	Havok::Phys_IterativeRootSearch	541	545	SHORT 
+00ae5d90	Havok::Havok_ReadVec4Mode	929	960	SHORT jumptable
+00ae6ab0	Havok::Phys_ConvertAndSubmit	295	299	SHORT 
+00aea4c0	Havok::FUN_00aea4c0	4428	4636	SHORT bytetable,jumptable
+00aeb6e0	Havok::FUN_00aeb6e0	5104	5304	SHORT bytetable,jumptable
+00aecba0	Havok::FUN_00aecba0	3897	4100	SHORT bytetable,jumptable
+00aedbb0	Havok::FUN_00aedbb0	3947	4148	SHORT+GAP bytetable,gap 00aeebf0-00aeec00 (3 bytes),jumptable
+00aefae0	Havok::Obj_ProcessOpcodeBytes	1668	1912	SHORT bytetable,jumptable
+00af0870	Havok::FUN_00af0870	4225	4472	SHORT bytetable,jumptable
+00af1e20	Havok::Stream_DecodeOpcodes	1407	1644	SHORT bytetable,jumptable
+00af42b0	Havok::Table_RemoveByShortKey	60	63	SHORT 
+00af6640	Havok::hk_00af6640	157	188	SHORT jumptable
+00af6700	Havok::hk_00af6700	274	304	SHORT+GAP gap 00af6830-00af68b0 (116 bytes),jumptable
+00af6b00	Havok::FUN_00af6b00	2026	2032	SHORT 
+00af72f0	Havok::hk_00af72f0	750	776	SHORT+GAP gap 00af7600-00af7670 (109 bytes),jumptable
+00af7690	Havok::hk_00af7690	361	392	SHORT jumptable
+00af7a00	Havok::hk_00af7a00	85	152	SHORT jumptable
+00af7e00	Havok::FUN_00af7e00	3212	3244	SHORT+GAP gap 00af8ab0-00af8be0 (304 bytes),jumptable
+00aff990	Havok::Havok_ProcessContactManifold	8398	8404	SHORT+GAP gap 00b01a70-00b01b20 (167 bytes)
+00b038d0	Havok::Math_AbsValue	4453	4459	SHORT 
+00b064b0	Havok::Math_ComputeBlendByMode	1906	1953	SHORT bytetable,jumptable
+00b07ea0	Havok::FUN_00b07ea0	5226	5297	SHORT bytetable,jumptable
+00b09360	Havok::FUN_00b09360	1582	1588	SHORT 
+00b09ac0	Havok::Havok_ComputeCollisionPair	5899	5969	SHORT bytetable,jumptable
+00b0b5a0	Havok::FUN_00b0b5a0	83	3161	SHORT+GAP bytetable,gap 00b0c200-00b0c430 (553 bytes),jumptable
+00b0d7c0	Havok::FUN_00b0d7c0	60	4638	SHORT bytetable,jumptable
+00b0e9e0	Havok::Pack_CompactIndexTable	298	305	SHORT 
+00b0eb80	Havok::FUN_00b0eb80	5803	5854	SHORT bytetable,jumptable
+00b10f50	Havok::Stream_ParseCompressedRecord	789	795	SHORT+GAP gap 00b11270-00b113b0 (313 bytes)
+00b12170	Havok::FUN_00b12170	1196	1205	SHORT 
+00b15a80	Havok::FUN_00b15a80	4532	4776	SHORT bytetable,jumptable
+00b17720	Havok::hk_00b17720	70	73	SHORT+GAP gap 00b17770-00b17860 (240 bytes)
+00b1a0d0	Havok::hk_00b1a0d0	368	371	SHORT 
+00b1b160	Havok::hk_00b1b160	502	508	SHORT+GAP gap 00b1b360-00b1b430 (196 bytes)
+00b1bcb0	Havok::hk_00b1bcb0	2974	2980	SHORT 
+00b1cd70	hkMultiThreadedSimulation::vf0E	2057	2060	SHORT+GAP gap 00b1d580-00b1d590 (4 bytes)
+00b1d9f0	Havok::Sort_QuickSortByCallback	220	231	SHORT 
+00b1dae0	Havok::Sort_QuickSortPointers	220	231	SHORT+GAP gap 00b1dbd0-00b1dc30 (86 bytes)
+00b1faf0	hk3AxisSweep::vf0D	368	371	SHORT 
+00b20170	hk3AxisSweep::vf04	1030	1041	SHORT 
+00b20ce0	hk3AxisSweep::vf01	362	368	SHORT 
+00b21c40	hk3AxisSweep::vf10	2675	2710	SHORT 
+00b226e0	hk3AxisSweep::vf14	3081	3084	SHORT 
+00b232f0	hk3AxisSweep::ctor_dtor	1486	1493	SHORT 
+00b238d0	Havok::hk_00b238d0	1054	1060	SHORT 
+00b23f20	hk3AxisSweep::vf08	685	692	SHORT 
+00b24220	hk3AxisSweep::ctor_dtor	261	268	SHORT 
+00b24330	hk3AxisSweep::vf03	1667	1676	SHORT 
+00b29770	Havok::FUN_00b29770	745	748	SHORT 
+00b2a170	Havok::Sort_QuickSort16	368	374	SHORT 
+00b2b6d0	Havok::Geom_HullExtremeWalk	473	481	SHORT 
+00b2bcf0	Havok::Points_DedupeWithinRadius	799	803	SHORT 
+00b2e2f0	Havok::FUN_00b2e2f0	2067	2074	SHORT 
+00b30100	Havok::FUN_00b30100	1105	1115	SHORT 
+00b30850	Havok::Graph_FloodMarkState	355	371	SHORT 
+00b309d0	Havok::FUN_00b309d0	889	893	SHORT 
+00b30e60	Havok::Physics_PairDedup	329	337	SHORT 
+00b30fc0	Havok::FUN_00b30fc0	3104	3111	SHORT 
+00b31bf0	Havok::FUN_00b31bf0	1162	1169	SHORT 
+00b32220	Havok::FUN_00b32220	985	993	SHORT+GAP gap 00b32610-00b329b0 (921 bytes)
+00b329b0	Havok::Sort_QuickSort20	379	385	SHORT 
+00b32b40	Havok::Sort_QuickSortPairsByCallback	270	272	SHORT+GAP gap 00b32c50-00b32d40 (240 bytes)
+00b34720	Havok::FUN_00b34720	1460	1688	SHORT bytetable,jumptable
+00b353f0	Havok::FUN_00b353f0	2920	3148	SHORT bytetable,jumptable
+00b361b0	Havok::Havok_ProcessOpcodeStream	723	920	SHORT bytetable,jumptable
+00b36550	Havok::Mopp_ExecuteCommands	654	860	SHORT bytetable,jumptable
+00b368b0	Havok::Phys_MoppInterpretCommands	631	828	SHORT+GAP bytetable,gap 00b36bf0-00b36c30 (53 bytes),jumptable
+00b36c30	Havok::Opcode_ProcessStream	1960	2204	SHORT bytetable,jumptable
+00b383a0	Havok::FUN_00b383a0	2090	2112	SHORT jumptable
+00b39660	Havok::Scan_FindMinDistanceEntry	285	292	SHORT+GAP gap 00b39790-00b398d0 (314 bytes)
+00b3a010	Havok::FUN_00b3a010	543	549	SHORT+GAP gap 00b3a240-00b3a270 (33 bytes)
+00b3abf0	Havok::FUN_00b3abf0	719	722	SHORT+GAP gap 00b3aed0-00b3af80 (169 bytes)
+00b3b2e0	Havok::FUN_00b3b2e0	642	648	SHORT+GAP gap 00b3b570-00b3b620 (164 bytes)
+00b434c0	Havok::hk_00b434c0	633	643	SHORT 
+00b43750	Havok::FUN_00b43750	705	710	SHORT+GAP gap 00b43a20-00b43a50 (38 bytes)
+00b43a50	hkRagdollInstance::ctor_dtor	384	387	SHORT 
+00b43cb0	hkRagdollInstance::vf02	703	720	SHORT+GAP gap 00b43f80-00b44110 (400 bytes)
+00b46600	Havok::Layout_GetMemberSize	365	434	SHORT bytetable,jumptable
+00b467c0	Havok::Tree_ComputeMaxDepthByType	152	203	SHORT bytetable,jumptable
+00b46890	Havok::FUN_00b46890	557	562	SHORT 
+00b47070	hkClassNameRegistry::ctor_dtor	944	947	SHORT 
+00b47be0	Havok::hk_00b47be0	379	385	SHORT 
+00b47d70	Havok::_anon_859F87D3::PackfileObjectsCollector::vf01	248	251	SHORT 
+00b47f10	Havok::hk_00b47f10	526	537	SHORT+GAP gap 00b48130-00b48180 (76 bytes)
+00b4a1d0	Havok::hk_00b4a1d0	1025	1037	SHORT 
+00b4a6a0	Havok::hk_00b4a6a0	3117	3133	SHORT 
+00b4d5d0	Havok::FUN_00b4d5d0	403	432	SHORT jumptable
+00b4d780	Havok::Serialize_TableOfInts	632	649	SHORT 
+00b4da10	Havok::ClassRegistry_BuildTable	1230	1245	SHORT+GAP gap 00b4def0-00b4e060 (357 bytes)
+00b4e860	hkBaseObject::ctor_dtor	327	334	SHORT 
+00b4ef60	Havok::FUN_00b4ef60	1220	1227	SHORT+GAP gap 00b4f430-00b4f480 (79 bytes)
+00b4f740	Havok::FUN_00b4f740	74	80	SHORT 
+00b4f850	Havok::Render_WalkCommandList	509	566	SHORT+GAP bytetable,gap 00b4fa90-00b4faa0 (5 bytes),jumptable
+00b511d0	hkCopier_WritePlainArray	151	198	SHORT bytetable,jumptable
+00b513a0	Havok::Buf_ResizeZeroFillTls	297	304	SHORT 
+00b514d0	Havok::Render_DispatchByType	655	718	SHORT bytetable,jumptable
+00b517a0	Havok::FUN_00b517a0	1186	1254	SHORT bytetable,jumptable
+00b51c90	Havok::FUN_00b51c90	2246	2338	SHORT bytetable,jumptable
+00b52ca0	Havok::hk_00b52ca0	1316	1339	SHORT+GAP gap 00b531e0-00b53230 (69 bytes)
+00b55050	hkBaseObject::ctor_dtor	280	286	SHORT 
+00b59900	Havok::hk_00b59900	1305	1318	SHORT 
+00b5a910	Havok::hk_00b5a910	4107	4124	SHORT 
+00b5c2e0	Havok::Perf_CheckRdtscSupport	1544	1547	SHORT 
+00b5c8f0	hkCharacterProxy::vf02	2637	2659	SHORT 
+00b5f930	Havok::FUN_00b5f930	1343	1345	SHORT 
+00b60140	Havok::Math_WeightedCentroidMatrix	625	631	SHORT+GAP gap 00b603c0-00b604a0 (222 bytes)
+00b61490	Havok::FUN_00b61490	3439	3448	SHORT 
+00b63050	Havok::Geom_BuildCapsuleOrPrism	1453	1459	SHORT 
+00b63610	Havok::FUN_00b63610	1825	1911	SHORT bytetable,jumptable
+00b64fc0	Havok::Havok_PrepareRagdollConstraint	281	316	SHORT jumptable
+00b67162	Havok::FUN_00b67162	2063	2076	SHORT+GAP gap 00b67980-00b679e0 (87 bytes)
+00b67c70	Havok::Vec_ShiftRecords0x20	972	980	SHORT 
+00b68ca0	hkVehicleRaycastWheelCollide::vf02	736	742	SHORT+GAP gap 00b68f90-00b68fe0 (70 bytes)
+00b69fb0	hkVehicleInstance::vf02	8046	8062	SHORT 
+00b6ca10	Havok::hk_00b6ca10	855	858	SHORT+GAP gap 00b6cd70-00b6cdb0 (61 bytes)
+00b71380	Geom_ComputeBoxPlaneTest	1334	1337	SHORT 
+00b751cb	Xui_SetPropertyByType	236	276	SHORT jumptable
+00b75c9e	Prop_ParseWideValueByType	265	300	SHORT jumptable
+00b75dca	Variant_DeserializeTyped	469	504	SHORT jumptable
+00b85eb9	Variant_SetByKind	165	204	SHORT jumptable
+00b85f85	Xui_GetVariantSize	119	156	SHORT+GAP gap 00b86021-00b861f6 (469 bytes),jumptable
+00b86254	Variant_ToWideString	550	584	SHORT jumptable
+00b8649c	Variant_CopyToByType	310	344	SHORT+GAP gap 00b865f4-00b86608 (20 bytes),jumptable
+00b93564	Msg_HandleRangeEvent	2024	4040	SHORT bytetable,jumptable
+00b9629e	Msg_HandleListEvents	61	1185	SHORT bytetable,jumptable
+00b9693a	Msg_HandleTypedEvent	1068	1813	SHORT bytetable,jumptable
+00b98319	Bin_ParseNode	588	620	SHORT jumptable
+00b9e0ba	Xui_DispatchPropertyGet	114	148	SHORT jumptable
+00bac19c	w_longjmp	29	30	SHORT 
+00bb032c	Inflate_StateStep	817	876	SHORT jumptable
+00bb15e1	Obj_ApplyTimeoutScaled	265	269	SHORT 
+00bb16ee	Png_HandleSRGBChunk	223	227	SHORT 
+00bb17d1	Stream_WriteControlPacket	412	414	SHORT 
+00bb33bb	Inflate_ProcessBlocks	129	1832	SHORT jumptable
+00bbb720	Handles_UnregisterObject	155	166	SHORT+GAP gap 00bbb7d0-00bbb800 (33 bytes)
+00bc1070	RbTree_EraseRangeAlt	177	180	SHORT 
+00bc1af0	Tree_EraseRange	177	180	SHORT 
+00bc2900	Hist_AccumulateByteChannels	286	300	SHORT 
+00bc2a30	Histogram_CountBytes4	286	300	SHORT 
+00bc2b60	Radix_HistogramBytes	283	290	SHORT+GAP gap 00bc2c90-00bc2d20 (144 bytes)
+00bc2da0	Vec_ResizeIdentityPerm	290	300	SHORT 
+00bc2f10	Radix_UpdateHistogramTable	494	497	SHORT 
+00bc3110	Radix_SortIndicesByBytes	695	701	SHORT 
+00bc3690	std::bad_alloc::ctor_dtor	467	470	SHORT 
+00bc3f40	Sample_RandomSortedInts	371	377	SHORT+GAP gap 00bc40c0-00bc4330 (615 bytes)
+00bc4cc0	Integrator_ExpBlend	1739	1750	SHORT+GAP gap 00bc53a0-00bc54e0 (318 bytes)
+00bc9b70	Stats_MedianVariance	565	572	SHORT 
+00bcb390	Adept::SectorMapSnapshot::vf01	431	441	SHORT+GAP gap 00bcb550-00bcb5b0 (91 bytes)
+00bcc1d0	Image_CopyChannelRows	434	443	SHORT 
+00bcc880	Texture_FourCCToBlockSize	118	245	SHORT bytetable,jumptable
+00bcd220	Stream_WriteIndexedRecords	131	134	SHORT 
+00bcd350	Stream_WriteChildRecords	302	305	SHORT 
+00bcf750	Image_ApplyWeightedKernel	507	515	SHORT 
+00bcf960	Image_ConvolveReflect	474	481	SHORT+GAP gap 00bcfb50-00bcfd90 (574 bytes)
+00bd03d0	std::bad_alloc::ctor_dtor	370	376	SHORT 
+00bd0550	std::bad_alloc::ctor_dtor	363	376	SHORT 
+00bd2750	Gfx_DumpCubeFacesToTga_00bd2750	234	236	SHORT 
+00bd74b0	Vec8_InsertRange	581	605	SHORT 
+00bd7880	Vector_InsertCopies4B	575	599	SHORT 
+00bd9740	Havok::CritSec_ResetStateAndLeave	81	181	SHORT bytetable,jumptable
+00bd9cb0	Havok::Job_GetNextFromQueue	1056	1059	SHORT 
+00bda950	Havok::Queue_ProcessRing	238	246	SHORT 
+00bdaa50	Havok::Hash_InitSlots	46	54	SHORT 
+00bdab80	Havok::UnionFind_CompactRoots	123	126	SHORT 
+00bdacf0	Havok::Vec_ScatterPermuteSum	246	249	SHORT+GAP gap 00bdadf0-00bdaea0 (173 bytes)
+00bdaea0	Havok::Array_IsAllMinusOne	29	32	SHORT 
+00bdb9f0	Havok::RayCast_ComputeGroupBounds	899	908	SHORT 
+00be2200	Havok::Tree_InsertLeafRecord	129	132	SHORT 
+00be57a0	Havok::Mesh_ExpandBoundsByScaledVerts	551	559	SHORT 
+00be6010	Havok::FUN_00be6010	16294	16424	SHORT+GAP gap 00bea040-00bea070 (43 bytes),jumptable
+00bed4d0	Havok::Physics_FindMaxPenetration	529	536	SHORT 
+00befd80	Havok::Constraint_ComputeLimitValue	604	620	SHORT jumptable
+00bf06c0	Havok::Anim_EvaluateBoneTracks	6263	6265	SHORT+GAP gap 00bf1f40-00bf1ff0 (168 bytes)
+00bf6bb0	Havok::hk_00bf6bb0	21968	22092	SHORT debugbreak,jumptable
+00bfc200	Havok::Img_BlendPixelRows	25072	25180	SHORT debugbreak,jumptable
+00c02460	Havok::Physics_BuildJacobianRow	21948	22068	SHORT debugbreak,jumptable
+00c0c220	Havok::Anim_EvaluateChannelSet	78	22064	SHORT+GAP debugbreak,gap 00c11850-00c17b40 (25327 bytes),jumptable
+00c18080	Havok::FUN_00c18080	6969	7080	SHORT+GAP gap 00c19c30-00c19c40 (15 bytes),jumptable
+00c19c40	Havok::FUN_00c19c40	245	7084	SHORT+GAP gap 00c1b7f0-00c1b8c0 (194 bytes),jumptable
+00c1bb70	Havok::Physics_BuildJointFrame	1859	1862	SHORT 
+00c1cf20	Havok::hk_00c1cf20	1720	1775	SHORT+GAP bytetable,gap 00c1d610-00c1d630 (25 bytes),jumptable
+00c1e5e0	Havok::Collide_StepStateMachine	1098	1116	SHORT jumptable
+00c1f810	Havok::hk_00c1f810	7027	7029	SHORT+GAP gap 00c21390-00c213b0 (27 bytes)

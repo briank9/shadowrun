@@ -1,0 +1,216 @@
+batch	address	name	size	hint
+near2_001	007c0b60	DirectX::JoystickAxisBinding::Ctor	1368	CODEGEN insn 99%: run knobs.py first
+near2_001	006b7dc0	PixelStorm::TracerInstance::vf1C	1514	FLAGS try default (drop the // FLAGS line); CODEGEN insn 99%: run knobs.py first
+near2_001	004d21c0	Adept::SectorMap::vf31	1669	FLAGS try default (drop the // FLAGS line); CODEGEN insn 100%: run knobs.py first
+near2_002	0080f130	sr::Bot_TakeCover::vf3B	1760	CODEGEN insn 99%: run knobs.py first
+near2_002	00b8b365	Xui_HitTestEntry	1964	FLAGS try /O1 /Oy- /Gy; CODEGEN insn 100%: run knobs.py first
+near2_002	004c0360	Quat_LerpNormalize	1970	CODEGEN insn 100%: run knobs.py first
+near2_003	00913d60	sr::HUDControl::vf0F	2782	SIZE real 3084? (table 2782, info.py shows too little); CALLS ours 4 vs 49: inlining/helpers differ
+near2_003	00559e10	std::bad_alloc::ctor_dtor	3247	FLAGS try default (drop the // FLAGS line); CODEGEN insn 100%: run knobs.py first
+near2_003	00694c30	Server_LogOpenStatus	3631	CODEGEN insn 100%: run knobs.py first
+near2_004	00ba92f6	Table_GetOrCreateEntry	641	FLAGS try /O1 /Gy; CODEGEN insn 100%: run knobs.py first
+near2_004	00445250	CPreLobby::vf12	656	CODEGEN insn 100%: run knobs.py first
+near2_004	0075bd40	Adept::PlayerIdentifier::ctor_dtor	804	CODEGEN insn 99%: run knobs.py first
+near2_005	00780150	Camera_ComputeOffsetPosition	969	CODEGEN insn 98%: run knobs.py first
+near2_005	00648240	Netlib::DyconetConnection::vf00	984	CODEGEN insn 99%: run knobs.py first
+near2_005	006add80	Obj_InitFromRecord	1041	CODEGEN insn 97%: run knobs.py first
+near2_006	004e5c50	Bounds_FromOrientedBox	1240	CODEGEN insn 99%: run knobs.py first
+near2_006	00b8d332	Layout_ComputeFitRect	1330	CODEGEN insn 100%: run knobs.py first
+near2_006	004bbde0	FUN_004bbde0	1627	CODEGEN insn 99%: run knobs.py first
+near2_007	0079c340	std::bad_alloc::ctor_dtor	1954	FLAGS try default (drop the // FLAGS line); CODEGEN insn 99%: run knobs.py first
+near2_007	0066c030	Conduit_AdjustWindowSize	600	CODEGEN insn 99%: run knobs.py first
+near2_007	00757bb0	sr::srGameType::vf5C	927	CODEGEN insn 99%: run knobs.py first
+near2_008	008b4b30	sr::srMissionExtraction::vf1B	1177	SISTER 008b4fd0 96%; CODEGEN insn 98%: run knobs.py first
+near2_008	006c87f0	PixelStorm::AreaGlowRenderer::vf13	1775	CODEGEN insn 100%: run knobs.py first
+near2_008	00441d20	CStatsList::vf05	466	SHAPE +0 bytes, same calls, insn 52%: expression/branch/type shape
+near2_009	005c0d30	Obj_CheckPosThenCall	563	CODEGEN insn 99%: run knobs.py first
+near2_009	006fd460	SH_BuildBandCoefficients	663	CODEGEN insn 98%: run knobs.py first
+near2_009	004e20e0	FUN_004e20e0	1841	CODEGEN insn 96%: run knobs.py first
+near2_010	005fc050	std::bad_alloc::ctor_dtor	1864	CALLS ours 21 vs 26: inlining/helpers differ
+near2_010	006226b0	FUN_006226b0	3763	CODEGEN insn 99%: run knobs.py first
+near2_010	00433760	CSettings::vf12	374	CODEGEN insn 98%: run knobs.py first
+near2_011	00951140	std::bad_alloc::ctor_dtor	418	CODEGEN insn 98%: run knobs.py first
+near2_011	007d0400	Frame_UpdateTimingAndDispatch	883	CODEGEN insn 97%: run knobs.py first
+near2_011	005017f0	std::bad_alloc::ctor_dtor	1082	CODEGEN insn 98%: run knobs.py first
+near2_012	008f9630	sr::srWorld::vf01	1224	CODEGEN insn 99%: run knobs.py first
+near2_012	004d7ce0	Netlib::UserIdentifier::ctor_dtor	1536	FLAGS try default (drop the // FLAGS line); CODEGEN insn 100%: run knobs.py first
+near2_012	0054ff30	Elemental::Light::vf01	2383	CODEGEN insn 99%: run knobs.py first
+near2_013	00476e90	BufferedFile_SaveToPath	345	CODEGEN insn 98%: run knobs.py first
+near2_013	006707e0	Net_UpdateSeqWindow	652	CODEGEN insn 100%: run knobs.py first
+near2_013	008e53c0	Adept::PlayerIdentifier::ctor_dtor	693	CODEGEN insn 97%: run knobs.py first
+near2_014	00ba6dac	Codec_InitVersioned	803	CODEGEN insn 100%: run knobs.py first
+near2_014	00698540	PCNetwork::PartyInformKickMessage::ctor_dtor	1086	CODEGEN insn 98%: run knobs.py first
+near2_014	008be180	Render_DrawFrameCamera	1361	CODEGEN insn 99%: run knobs.py first
+near2_015	00659e80	Netlib::StartReplicationResponseMessage::ctor_dtor	277	SISTER 00659560 78%; CODEGEN insn 97%: run knobs.py first
+near2_015	00746200	Table_ResolveNamedEntry	563	CODEGEN insn 98%: run knobs.py first
+near2_015	0094afd0	sr::BipedResurrectionChange::vf03	609	FLAGS try default (drop the // FLAGS line); CODEGEN insn 100%: run knobs.py first
+near2_016	00713150	Loader_ProcessPackageList	863	CODEGEN insn 98%: run knobs.py first
+near2_016	0042da00	CSRBasicTrainingLoading::vf02	770	SIZE real 1156? (table 770, info.py shows too little); CALLS ours 5 vs 54: inlining/helpers differ
+near2_016	0088d7f0	Ai_UpdateTargetState	1595	CODEGEN insn 97%: run knobs.py first
+near2_017	0064f5d0	Net_UpdateBandwidthControl	1877	CODEGEN insn 97%: run knobs.py first
+near2_017	00875820	sr::Grapple::vf16	4785	CODEGEN insn 96%: run knobs.py first
+near2_017	006697b0	Net_HandleFragmentLost	493	CODEGEN insn 99%: run knobs.py first
+near2_018	008b0b20	sr::srCinema::vf15	617	CODEGEN insn 99%: run knobs.py first
+near2_018	005de1d0	Collide_SphereSweepTest	906	CODEGEN insn 97%: run knobs.py first
+near2_018	0065b1b0	Net_UpdateBandwidthTest	101	SIZE real 1108? (table 101, info.py shows too little); CALLS ours 1 vs 30: inlining/helpers differ
+near2_019	007c8610	sr::humanPlayer::vf2B	1311	CODEGEN insn 95%: run knobs.py first
+near2_019	006f3be0	Server_AllocConsoleAndTitle	1694	CODEGEN insn 97%: run knobs.py first
+near2_019	008c1940	Anim_InitSubObjectSlots	2628	CODEGEN insn 100%: run knobs.py first
+near2_020	006a7550	Math_TransformVecBlock	4708	CODEGEN insn 96%: run knobs.py first
+near2_020	008b9240	Table_CheckThresholdEntry	112	FLAGS try default (drop the // FLAGS line); CODEGEN insn 98%: run knobs.py first
+near2_020	00b71aa0	Quat_TransformAndEmit	434	CODEGEN insn 99%: run knobs.py first
+near2_021	00b95504	Obj_DispatchMessageType	895	CODEGEN insn 97%: run knobs.py first
+near2_021	00738570	Config_CopyWithDefaults	1086	CODEGEN insn 98%: run knobs.py first
+near2_021	006681e0	Netlib_UpdateSkillEntry	1370	CODEGEN insn 96%: run knobs.py first
+near2_022	0094d800	sr::PlayerInventoryChange::vf02	421	CODEGEN insn 97%: run knobs.py first
+near2_022	0077f150	Class_UpdateConnectionState	671	CODEGEN insn 96%: run knobs.py first
+near2_022	00515b20	Obj_RecomputeWithParentMatrix	1214	CODEGEN insn 98%: run knobs.py first
+near2_023	008ab530	AI_FindNearestTargetDistance	1369	CODEGEN insn 97%: run knobs.py first
+near2_023	00714c40	Game_LoadLevelPath	1626	CODEGEN insn 98%: run knobs.py first
+near2_023	00588850	Map_ClearEntries	266	FLAGS try default (drop the // FLAGS line); CODEGEN insn 97%: run knobs.py first
+near2_024	0043e1d0	Net_HandlePendingState	375	CODEGEN insn 95%: run knobs.py first
+near2_024	009467d0	std::bad_alloc::ctor_dtor	751	CODEGEN insn 97%: run knobs.py first
+near2_024	008debe0	Adept::PlayerIdentifier::ctor_dtor	1697	CODEGEN insn 96%: run knobs.py first
+near2_025	006e5730	PixelStorm::HighCapacityEmitterCube::vf0E	1716	CODEGEN insn 96%: run knobs.py first
+near2_025	004c0b20	FUN_004c0b20	3785	CODEGEN insn 100%: run knobs.py first
+near2_025	0073e380	sr::XUISetPlayerMatchSizeCommand::vf00	246	CODEGEN insn 94%: run knobs.py first
+near2_026	0073e280	sr::XUISetPlayerExcludedMapsCommand::vf00	250	CODEGEN insn 94%: run knobs.py first
+near2_026	00b9d2c9	Layout_ClampToClientRect	324	FLAGS try /O1 /Gy; CODEGEN insn 96%: run knobs.py first
+near2_026	00496eb0	Class_SetNameIfChanged	327	CODEGEN insn 96%: run knobs.py first
+near2_027	005da6c0	Grid_TryNeighborCell	329	CODEGEN insn 99%: run knobs.py first
+near2_027	0055f1f0	Vec_Resize0x18	340	SISTER 00571ab0 84%; CODEGEN insn 99%: run knobs.py first
+near2_027	00b79762	Xui_GetPressPathDescriptor	341	CODEGEN insn 99%: run knobs.py first
+near2_028	00846330	Actor_FindNearestByFilter	481	CALLS ours 4 vs 14: inlining/helpers differ
+near2_028	0051cc40	Adept::Mission::vf0F	306	CODEGEN insn 98%: run knobs.py first
+near2_028	007048e0	Mesh_BuildGridVertices	904	CODEGEN insn 99%: run knobs.py first
+near2_029	00bc5900	Physics_IntegrateFrameState	1049	CODEGEN insn 98%: run knobs.py first
+near2_029	00919c50	sr::HUDWeapon::vf0F	1638	CODEGEN insn 97%: run knobs.py first
+near2_029	00bd3b10	Physics_SweepHitTest	1899	CODEGEN insn 98%: run knobs.py first
+near2_030	007a8360	Pairs_RemoveConflicting	294	CODEGEN insn 99%: run knobs.py first
+near2_030	0065e4b0	Netlib::UserIdentifier::ctor_dtor	630	CODEGEN insn 94%: run knobs.py first
+near2_030	0054b710	Color_ComputeModulated	880	CODEGEN insn 98%: run knobs.py first
+near2_031	00429460	CSRMainMenu::vf03	882	CODEGEN insn 98%: run knobs.py first
+near2_031	00466740	MemoryTestThread::vf01	992	CODEGEN insn 95%: run knobs.py first
+near2_031	006a5c30	PixelStorm::Event::vf4D	1209	CODEGEN insn 94%: run knobs.py first
+near2_032	007d9830	Scene_UpdateFrame	1284	CODEGEN insn 94%: run knobs.py first
+near2_032	0043cf70	Scene_FindAndRemoveEntry	259	CODEGEN insn 96%: run knobs.py first
+near2_032	00b98676	Chunk_ReadRecursive	463	FLAGS try /O1 /Gy; CODEGEN insn 99%: run knobs.py first
+near2_033	00664100	Sim_EnqueuePacketWithLoss	795	CODEGEN insn 99%: run knobs.py first
+near2_033	004ff730	Obj_FindCollidingEntry	791	CODEGEN insn 93%: run knobs.py first
+near2_033	0071fa10	std::bad_alloc::ctor_dtor	1562	CODEGEN insn 98%: run knobs.py first
+near2_034	009608a0	Calc_AimCorrectionVector	1773	CODEGEN insn 94%: run knobs.py first
+near2_034	00793ac0	sr::HUDWindow::ctor_dtor	5604	CODEGEN insn 99%: run knobs.py first
+near2_034	00bab301	Display_ResolutionRetry	122	FLAGS try /O1 /Gy; CODEGEN insn 98%: run knobs.py first
+near2_035	004ac610	Anim::LimitedSpeedBlendHolderSlot::vf01	254	CODEGEN insn 96%: run knobs.py first
+near2_035	006c30e0	PixelStorm::EffectElement::vf0D	499	CODEGEN insn 97%: run knobs.py first
+near2_035	00647900	Netlib::KeyPair::ctor_dtor	938	CODEGEN insn 99%: run knobs.py first
+near2_036	004edca0	std::bad_alloc::ctor_dtor	1202	FLAGS try default (drop the // FLAGS line); CODEGEN insn 99%: run knobs.py first
+near2_036	00b71380	Geom_ComputeBoxPlaneTest	1334	FLAGS try default (drop the // FLAGS line); CODEGEN insn 99%: run knobs.py first
+near2_036	0073ffa0	Serialize_FieldsToStream	1268	CODEGEN insn 89%: run knobs.py first
+near2_037	0091c5b0	sr::HUDSitAware::vf0F	1495	SIZE real 2292? (table 1495, info.py shows too little); CALLS ours 11 vs 24: inlining/helpers differ
+near2_037	006f7cc0	Math_SnapAspectToStep	386	CODEGEN insn 99%: run knobs.py first
+near2_037	004725d0	std::bad_alloc::ctor_dtor	496	CODEGEN insn 99%: run knobs.py first
+near2_038	0072b080	sr::srMultipassCamera::vf25	969	CODEGEN insn 94%: run knobs.py first
+near2_038	004a8880	Anim::AnimHolderState	207	CODEGEN insn 93%: run knobs.py first
+near2_038	004a8950	Anim::AnimTransition	207	CODEGEN insn 93%: run knobs.py first
+near2_039	004a8a20	Anim::AnimAction	207	CODEGEN insn 93%: run knobs.py first
+near2_039	00723740	World_CreateUpdate	721	CODEGEN insn 96%: run knobs.py first
+near2_039	006e26f0	PixelStorm::HighCapacityEmitterPointList::vf0E	1827	CODEGEN insn 95%: run knobs.py first
+near2_040	005da810	Map_NavigateNeighborCell	198	CODEGEN insn 99%: run knobs.py first
+near2_040	00baf4c2	Image_BuildAlphaFromBlockSums	305	FLAGS try /O1 /Gy; CODEGEN insn 97%: run knobs.py first
+near2_040	00617e20	CollisionFilter::vf00	350	CODEGEN insn 97%: run knobs.py first
+near2_041	008b2900	sr::srCinema::ctor_dtor	509	FLAGS try default (drop the // FLAGS line); CODEGEN insn 91%: run knobs.py first
+near2_041	005c1c90	gaia::MoverAI::vf8A	1179	CODEGEN insn 96%: run knobs.py first
+near2_041	00565c60	Adept::ChoppedElement::vf17	1549	CODEGEN insn 96%: run knobs.py first
+near2_042	006ef5a0	PCNetwork::RaceIdentifier::ctor_dtor	338	CODEGEN insn 92%: run knobs.py first
+near2_042	0087f480	sr::Resurrection::vf22	435	CODEGEN insn 96%: run knobs.py first
+near2_042	005e12b0	DebugDraw_RenderPathGradient	818	CODEGEN insn 99%: run knobs.py first
+near2_043	00661430	Bitstream_ReadBlockAndReset	451	CODEGEN insn 97%: run knobs.py first
+near2_043	004e3620	std::bad_alloc::ctor_dtor	786	FLAGS try default (drop the // FLAGS line); CODEGEN insn 93%: run knobs.py first
+near2_043	00b97f28	Asset_ParseBigEndianRecords	801	CODEGEN insn 99%: run knobs.py first
+near2_044	0065b7b0	Netlib::DyconetClient::ctor_dtor	398	CODEGEN insn 92%: run knobs.py first
+near2_044	00783a50	Game_ReleaseSoundAndAI	524	CODEGEN insn 93%: run knobs.py first
+near2_044	007bd890	sr::Biped::vf6F	3353	CALLS ours 8 vs 59: inlining/helpers differ
+near2_045	007d9d40	Class_HandleEventId	249	CODEGEN insn 98%: run knobs.py first
+near2_045	0083ef60	Render_SetupJobParams	287	CODEGEN insn 92%: run knobs.py first
+near2_045	00941ed0	Actor_ComputeBlendParams	1687	CALLS ours 6 vs 28: inlining/helpers differ
+near2_046	00754c70	SoundEngine_ProcessCallbacks	680	CODEGEN insn 98%: run knobs.py first
+near2_046	0054d0f0	Light_ComputeFalloff	789	CODEGEN insn 98%: run knobs.py first
+near2_046	004c1a00	FUN_004c1a00	9056	CODEGEN insn 96%: run knobs.py first
+near2_047	009761c0	Vec80_CollectSortDestroy	341	CODEGEN insn 99%: run knobs.py first
+near2_047	00b91fa4	Graph_LinkNodes	392	CODEGEN insn 97%: run knobs.py first
+near2_047	00bca6d0	Anim_AdvanceAngleTrack	726	FLAGS try /O1 /Gy; CODEGEN insn 99%: run knobs.py first
+near2_048	005b6510	Cache_CollectMatchingEntries	301	CODEGEN insn 91%: run knobs.py first
+near2_048	008e4880	sr::VTV::vf5F	2858	CODEGEN insn 94%: run knobs.py first
+near2_048	007cd9f0	LoadingState_Unload	379	CODEGEN insn 92%: run knobs.py first
+near2_049	008cfe30	Vec_ComputeNormalize	1248	CODEGEN insn 95%: run knobs.py first
+near2_049	007bb1e0	sr::Biped::vfBF	1326	CODEGEN insn 89%: run knobs.py first
+near2_049	00b9bec4	Clipboard_CopyTextCRLF	297	CODEGEN insn 92%: run knobs.py first
+near2_050	00805170	Actor_TryStartAction	800	CODEGEN insn 97%: run knobs.py first
+near2_050	00812de0	sr::Bot_Flag::vf3B	2326	CODEGEN insn 96%: run knobs.py first
+near2_050	00b8dcb2	XuiDialog_BuildMessageBox	388	CODEGEN insn 92%: run knobs.py first
+near2_051	008e23d0	sr::Biped::vf83	485	CODEGEN insn 89%: run knobs.py first
+near2_051	007aec50	Transform_ComputeWorldPoints	892	CODEGEN insn 94%: run knobs.py first
+near2_051	005af4c0	Obj_UpdateNearbyFlags	1611	CODEGEN insn 91%: run knobs.py first
+near2_052	007952a0	sr::HUDWindow::vf01	9031	FLAGS try default (drop the // FLAGS line); CODEGEN insn 93%: run knobs.py first
+near2_052	00b794ab	UI_InitTransitionTable	695	CODEGEN insn 99%: run knobs.py first
+near2_052	008a99e0	Order_HandleEventDispatch	1420	CODEGEN insn 87%: run knobs.py first
+near2_053	0065c380	Netlib::StopReplicationRequestMessage::ctor_dtor	335	CODEGEN insn 99%: run knobs.py first
+near2_053	00781d90	sr::srPlayer::vf53	469	FLAGS try default (drop the // FLAGS line); CODEGEN insn 97%: run knobs.py first
+near2_053	0087e980	sr::Gust::vf17	1239	CALLS ours 2 vs 38: inlining/helpers differ
+near2_054	00a24687	FUN_00a24687	20826	SIZE real 72488? (table 20826, info.py shows too little); CALLS ours 0 vs 10: inlining/helpers differ
+near2_054	0056d5c0	Wrap_CopySubobjects	237	CODEGEN insn 92%: run knobs.py first
+near2_054	0049cae0	HashTable_RehashBuckets	415	FLAGS try /O2 /Gy /EHsc /arch:SSE2 /MD; CODEGEN insn 90%: run knobs.py first
+near2_055	006ac770	Interp_BlendSampleWithRadius	812	CODEGEN insn 95%: run knobs.py first
+near2_055	00772940	sr::srAI::vf8B	161	CODEGEN insn 90%: run knobs.py first
+near2_055	00bc9b70	Stats_MedianVariance	565	CODEGEN insn 97%: run knobs.py first
+near2_056	0093ebb0	sr::WeaponUpdate::ctor_dtor	461	FLAGS try default (drop the // FLAGS line); CODEGEN insn 96%: run knobs.py first
+near2_056	004bdd70	Queue_TryDequeueLocked	594	CODEGEN insn 91%: run knobs.py first
+near2_056	007cc240	Curve_BlendSegmentUpdate	1072	CODEGEN insn 98%: run knobs.py first
+near2_057	00554290	Table_GetEntryIfPresent	101	CODEGEN insn 95%: run knobs.py first
+near2_057	00554300	Class_GetSlotValue	101	CODEGEN insn 95%: run knobs.py first
+near2_057	00801530	sr::State_Cover::ctor_dtor	372	CODEGEN insn 99%: run knobs.py first
+near2_058	009444d0	Biped_GrabClosestPickup	246	CODEGEN insn 99%: run knobs.py first
+near2_058	00609050	Angle_SubmitWithFloats	1133	CODEGEN insn 97%: run knobs.py first
+near2_058	00765180	Class_SyncEntityStates	1816	CODEGEN insn 86%: run knobs.py first
+near2_059	00659d70	Netlib::StartReplicationRequestMessage::ctor_dtor	260	SISTER 00652fa0 77%; CODEGEN insn 98%: run knobs.py first
+near2_059	00404ca0	Netlib::UserIdentifier::ctor_dtor	254	CODEGEN insn 98%: run knobs.py first
+near2_059	00bc3110	Radix_SortIndicesByBytes	695	CODEGEN insn 92%: run knobs.py first
+near2_060	008d0e70	Class_TryStartOrderForm	546	CODEGEN insn 95%: run knobs.py first
+near2_060	004fd1e0	Plane_FromThreePoints	564	CODEGEN insn 94%: run knobs.py first
+near2_060	006ac4f0	Sphere_MergeOrCopy	639	CODEGEN insn 95%: run knobs.py first
+near2_061	008fb780	sr::botPlayer::vf38	860	CODEGEN insn 95%: run knobs.py first
+near2_061	00ba6083	Obj_CreateCurveSampleOut	130	FLAGS try /O1 /Gy; CODEGEN insn 98%: run knobs.py first
+near2_061	00ba5b1a	Factory_CreateAndInit	131	FLAGS try /O1 /Gy; CODEGEN insn 98%: run knobs.py first
+near2_062	0090efd0	sr::HUDBinding::vf13	77	SIZE real 611? (table 77, info.py shows too little); CALLS ours 1 vs 15: inlining/helpers differ
+near2_062	0069cab0	std::bad_alloc::ctor_dtor	436	SIZE real 1904? (table 436, info.py shows too little); CALLS ours 5 vs 62: inlining/helpers differ
+near2_062	008929a0	sr::Weapon::vf2C	3142	CODEGEN insn 98%: run knobs.py first
+near2_063	00824450	sr::Action_BuyMenu::vf33	461	SISTER 00823f40 78%; SHAPE +0 bytes, same calls, insn 85%: expression/branch/type shape
+near2_063	0048ae10	Heap_FreeBlock	499	CODEGEN insn 89%: run knobs.py first
+near2_063	005274a0	Quad_RecursiveSplitTest	599	CODEGEN insn 97%: run knobs.py first
+near2_064	006fee80	Color_ApplyMatrixAndLuma	874	CODEGEN insn 99%: run knobs.py first
+near2_064	0053fc80	Camera_ProjectPoint	1303	CODEGEN insn 93%: run knobs.py first
+near2_064	008d7080	sr::srAggregateStaticPrimitive::vf12	642	SHAPE +0 bytes, same calls, insn 84%: expression/branch/type shape
+near2_065	0075a5b0	sr::srGameType::vf25	1143	SHAPE +0 bytes, same calls, insn 84%: expression/branch/type shape
+near2_065	0082bfe0	sr::Action_Sound::vf33	77	SIZE real 480? (table 77, info.py shows too little); CALLS ours 2 vs 22: inlining/helpers differ
+near2_065	00689ef0	Netlib::UserIdentifier::ctor_dtor	297	CODEGEN insn 97%: run knobs.py first
+near2_066	007f6570	sr::ProjectedParticleSystemInstance::vf1B	332	CODEGEN insn 96%: run knobs.py first
+near2_066	007bf9c0	sr::srSectorMap::vf34	352	SISTER 008f04c0 94%; CODEGEN insn 90%: run knobs.py first
+near2_066	00941ac0	sr::Biped::vfA9	1026	CODEGEN insn 98%: run knobs.py first
+near2_067	00836a70	sr::State_Guard::vf32	376	CODEGEN insn 97%: run knobs.py first
+near2_067	006f7490	Display_UpdateAspectFlags	389	CODEGEN insn 95%: run knobs.py first
+near2_067	00581820	Param_RegisterDescriptor	708	FLAGS try /O2 /Gy /EHsc /arch:SSE2 /MD; CALLS ours 2 vs 20: inlining/helpers differ
+near2_068	00b92332	UI_ApplyTransitionRange	386	CODEGEN insn 96%: run knobs.py first
+near2_068	0077eef0	Timer_UpdateSpawnProbe	607	CODEGEN insn 97%: run knobs.py first
+near2_068	0087d080	sr::Resurrection::vf30	722	CODEGEN insn 95%: run knobs.py first
+near2_069	007fbef0	sr::OrderFormsrEvent::vf0C	746	SHAPE +0 bytes, same calls, insn 83%: expression/branch/type shape
+near2_069	00a1288c	_StringCopyWorkerW@12	68	CODEGEN insn 90%: run knobs.py first
+near2_069	00691940	Netlib::KeyPair::ctor_dtor	1768	CODEGEN insn 100%: run knobs.py first
+near2_070	0087f7d0	sr::Resurrection::vf24	370	SISTER 0087f950 92%; CODEGEN insn 93%: run knobs.py first
+near2_070	0087f300	sr::Resurrection::vf21	373	SISTER 0087f950 89%; CODEGEN insn 93%: run knobs.py first
+near2_070	0078ce90	Motion_GetScaledVelocity	360	SHAPE +0 bytes, same calls, insn 81%: expression/branch/type shape
+near2_071	0086e480	sr::TreeOfLife::vf37	516	CODEGEN insn 94%: run knobs.py first
+near2_071	009757f0	Vec80_Resize	341	SHAPE -13 bytes, same calls, insn 96%: expression/branch/type shape
+near2_071	005daad0	Dir_CheckQuantizedAngle	284	CODEGEN insn 99%: run knobs.py first
+near2_072	00459c90	Netlib_KeyPairArrayResize	357	SISTER 00459ef0 79%; SHAPE -21 bytes, same calls, insn 94%: expression/branch/type shape
+near2_072	009753c0	Vector_ResizeStride128	357	SISTER 00975680 79%; SHAPE -21 bytes, same calls, insn 94%: expression/branch/type shape

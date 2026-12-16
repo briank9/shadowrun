@@ -1,0 +1,934 @@
+batch	address	name	size	hint
+far_001	0095bc00	FUN_0095bc00	18967	SHAPE -146 bytes, same calls, insn 39%: expression/branch/type shape
+far_002	00a129d9	FUN_00a129d9	20572	LENGTH ours 72912 vs 20572: missing/extra logic
+far_003	00701f40	Class_UpdateMatrixPipeline	9679	CALLS ours 66 vs 82: inlining/helpers differ
+far_004	0092aa20	Class_UpdateMotionStep	8489	SIZE real 9456? (table 8489, info.py shows too little); CALLS ours 161 vs 166: inlining/helpers differ
+far_005	0092f040	FUN_0092f040	9108	SHAPE +38 bytes, same calls, insn 64%: expression/branch/type shape
+far_006	008d1820	FUN_008d1820	9067	SHAPE -49 bytes, same calls, insn 59%: expression/branch/type shape
+far_007	0047cea0	FasaAnim_SetupChannel	8368	CODEGEN insn 88%: run knobs.py first
+far_008	0092cf20	FUN_0092cf20	8449	CALLS ours 153 vs 152: inlining/helpers differ
+far_009	006c4c40	PixelStorm::ClusterComponent::vf1A	6659	SHAPE +48 bytes, same calls, insn 36%: expression/branch/type shape
+far_010	00775e80	FUN_00775e80	7241	CALLS ours 114 vs 111: inlining/helpers differ
+far_011	009316c0	FUN_009316c0	6931	CALLS ours 145 vs 150: inlining/helpers differ
+far_012	0088aaf0	Mat_ComputeBlendedTransform	6499	SHAPE +118 bytes, same calls, insn 46%: expression/branch/type shape
+far_013	008935f0	std::bad_alloc::ctor_dtor	6521	CALLS ours 11 vs 102: inlining/helpers differ
+far_014	008e00d0	sr::VTV::vf59	5813	SHAPE -40 bytes, same calls, insn 38%: expression/branch/type shape
+far_015	004c4340	Mat4_MultiplyTransforms	6265	SHAPE +0 bytes, same calls, insn 31%: expression/branch/type shape
+far_016	008a7c80	FUN_008a7c80	6394	CALLS ours 36 vs 269: inlining/helpers differ
+far_017	0086c630	sr::Strangle::vf2F	5293	SHAPE +67 bytes, same calls, insn 47%: expression/branch/type shape
+far_018	0096eca0	std::bad_alloc::ctor_dtor	6013	CALLS ours 16 vs 34: inlining/helpers differ
+far_019	0066df20	Net_UpdateTimedStep	5511	CALLS ours 111 vs 110: inlining/helpers differ
+far_020	009553e0	sr::srAIEntity::vf01	7941	CALLS ours 10 vs 124: inlining/helpers differ
+far_021	0055aef0	Elemental::Snapshot::vf01	5816	CALLS ours 76 vs 78: inlining/helpers differ
+far_022	009719f0	sr::Biped::vf8B	5404	FLAGS try default (drop the // FLAGS line); CALLS ours 62 vs 60: inlining/helpers differ
+far_023	00732e60	Obj_InitDefaultTables	4474	SHAPE -2 bytes, same calls, insn 38%: expression/branch/type shape
+far_024	00896190	Calc_LargeFloatPipeline	4710	SHAPE +5 bytes, same calls, insn 67%: expression/branch/type shape
+far_025	006af7e0	PixelStorm::Component::vf1A	7401	SHAPE +15 bytes, same calls, insn 71%: expression/branch/type shape
+far_026	006512c0	Netlib::DyconetConnection::vf06	6169	CALLS ours 198 vs 197: inlining/helpers differ
+far_027	006d1920	PixelStorm::TriTubeRenderer::vf14	4191	SHAPE -57 bytes, same calls, insn 54%: expression/branch/type shape
+far_028	007b97d0	sr::Biped::vf2C	4834	CALLS ours 43 vs 65: inlining/helpers differ
+far_029	005d2be0	gaia::AIMap_PositionInfo::ctor_dtor	3795	CALLS ours 52 vs 61: inlining/helpers differ
+far_030	005ee850	FUN_005ee850	4664	FLAGS try /O2 /Gy /EHsc /arch:SSE2 /MD; CALLS ours 73 vs 72: inlining/helpers differ
+far_031	008f33c0	FUN_008f33c0	4315	FLAGS try default (drop the // FLAGS line); SHAPE -27 bytes, same calls, insn 32%: expression/branch/type shape
+far_032	006654a0	Sprocket_ReaderWriterStart	4257	CALLS ours 157 vs 156: inlining/helpers differ
+far_033	0090f600	Collision_TestSweep	5322	CALLS ours 60 vs 63: inlining/helpers differ
+far_034	00502230	sr::srSector::vf32	3830	FLAGS try default (drop the // FLAGS line); CALLS ours 27 vs 26: inlining/helpers differ
+far_035	00405aa0	FUN_00405aa0	6099	CALLS ours 25 vs 223: inlining/helpers differ
+far_036	00933210	Connect::ParamErrorBase::ctor_dtor	3110	CALLS ours 98 vs 99: inlining/helpers differ
+far_037	009634c0	std::bad_alloc::ctor_dtor	2908	CALLS ours 13 vs 12: inlining/helpers differ
+far_038	00964030	std::bad_alloc::ctor_dtor	2908	CALLS ours 13 vs 12: inlining/helpers differ
+far_039	00bd4340	Light_ComputeCoefficients	3125	SHAPE +0 bytes, same calls, insn 64%: expression/branch/type shape
+far_040	00962950	std::bad_alloc::ctor_dtor	2912	CALLS ours 13 vs 12: inlining/helpers differ
+far_041	008feca0	Physics_ApplyPenetrationResponse	3040	SHAPE +54 bytes, same calls, insn 63%: expression/branch/type shape
+far_042	006bcc00	std::bad_alloc::ctor_dtor	2781	FLAGS try default (drop the // FLAGS line); SHAPE -13 bytes, same calls, insn 31%: expression/branch/type shape
+far_043	00779cf0	sr::srAI::vf9B	3050	CALLS ours 75 vs 71: inlining/helpers differ
+far_044	00953900	sr::srAIEntity::vf02	3182	CODEGEN insn 88%: run knobs.py first
+far_045	004429a0	Ui_BuildEntryStrings	2877	CALLS ours 3 vs 111: inlining/helpers differ
+far_046	0096d3a0	Cam_UpdateFromTargetState	2726	SHAPE +12 bytes, same calls, insn 62%: expression/branch/type shape
+far_047	00bd4f80	Fx_UpdateFadeState	2850	SHAPE -17 bytes, same calls, insn 42%: expression/branch/type shape
+far_048	00bbf080	Geom_BuildPlaneBasis	2587	SHAPE -6 bytes, same calls, insn 47%: expression/branch/type shape
+far_049	00bbfaa0	Basis_BuildFromPoints	2475	SHAPE -12 bytes, same calls, insn 31%: expression/branch/type shape
+far_050	0081aeb0	sr::Bot_Fire::vf32	2265	SHAPE -29 bytes, same calls, insn 75%: expression/branch/type shape
+far_051	006d4940	PixelStorm::RibbonRenderer::vf14	2286	SHAPE +1 bytes, same calls, insn 42%: expression/branch/type shape
+far_052	006cb9b0	PixelStorm::HexTubeRenderer::vf14	8660	SHAPE +0 bytes, same calls, insn 79%: expression/branch/type shape
+far_053	007f76b0	FUN_007f76b0	2405	SHAPE +27 bytes, same calls, insn 64%: expression/branch/type shape
+far_054	006501c0	Netlib::TransferAuthorityResponseMessage::ctor_dtor	4040	SHAPE +0 bytes, same calls, insn 76%: expression/branch/type shape
+far_055	006aad60	Obj_ProcessAndSerialize	2041	LENGTH ours 1202 vs 2041: missing/extra logic; CALLS ours 22 vs 29: inlining/helpers differ
+far_056	0076eda0	Ui_UpdateSlotsByMode	82	SIZE real 2616? (table 82, info.py shows too little); CALLS ours 0 vs 100: inlining/helpers differ
+far_057	009868a0	TnT::UploadManagerBase::vf07	1924	LENGTH ours 175 vs 1924: missing/extra logic; CALLS ours 5 vs 94: inlining/helpers differ
+far_058	009656a0	FUN_009656a0	2470	SHAPE -20 bytes, same calls, insn 73%: expression/branch/type shape
+far_059	00878010	std::bad_alloc::ctor_dtor	2398	FLAGS try default (drop the // FLAGS line); SHAPE +8 bytes, same calls, insn 60%: expression/branch/type shape
+far_060	008ee680	Connect::ParamErrorBase::ctor_dtor	2600	SHAPE -2 bytes, same calls, insn 56%: expression/branch/type shape
+far_061	00567f20	Tile_QueryGridRegion	2057	SHAPE -2 bytes, same calls, insn 35%: expression/branch/type shape
+far_062	0053e3a0	Camera_SetupOrthoViewport	2817	SHAPE +0 bytes, same calls, insn 22%: expression/branch/type shape
+far_063	005cf3a0	Actor_UpdateTargetSelection	1852	LENGTH ours 424 vs 1852: missing/extra logic; CALLS ours 10 vs 28: inlining/helpers differ
+far_063	005970e0	std::bad_alloc::ctor_dtor	1920	LENGTH ours 606 vs 1920: missing/extra logic; CALLS ours 17 vs 47: inlining/helpers differ
+far_064	00b93564	Msg_HandleRangeEvent	2024	SIZE real 2764? (table 2024, info.py shows too little); FLAGS try /O1 /Oy- /Gy; LENGTH ours 4044 vs 2024: missing/extra logic
+far_065	00871160	sr::Vision::vf16	2395	CALLS ours 49 vs 50: inlining/helpers differ
+far_066	00bc9db0	Anim_UpdateInterpolation	2301	SHAPE +9 bytes, same calls, insn 54%: expression/branch/type shape
+far_067	004fe1f0	Frustum_ComputeOutcodes	2374	SHAPE -19 bytes, same calls, insn 83%: expression/branch/type shape
+far_068	0076c420	Text_UnmappedLabel	2973	SIZE real 3712? (table 2973, info.py shows too little); CALLS ours 12 vs 124: inlining/helpers differ
+far_069	0061e1f0	FUN_0061e1f0	1992	SHAPE -24 bytes, same calls, insn 24%: expression/branch/type shape
+far_070	00867f40	FUN_00867f40	2214	SHAPE -9 bytes, same calls, insn 78%: expression/branch/type shape
+far_071	005f3f00	gaia::AIMap_PositionInfo::ctor_dtor	2978	FLAGS try default (drop the // FLAGS line); SHAPE -3 bytes, same calls, insn 49%: expression/branch/type shape
+far_072	00baa3e6	Text_LayoutDraw	1833	FLAGS try /O1 /Oy- /Gy; CALLS ours 27 vs 26: inlining/helpers differ
+far_073	0072d680	std::bad_alloc::ctor_dtor	2098	SHAPE -40 bytes, same calls, insn 60%: expression/branch/type shape
+far_074	006d2cc0	PixelStorm::RibbonCrossRenderer::vf14	6493	SHAPE +0 bytes, same calls, insn 57%: expression/branch/type shape
+far_075	004317d0	Xui_LayoutPopupFrame	2151	SHAPE -24 bytes, same calls, insn 48%: expression/branch/type shape
+far_076	006cdf00	PixelStorm::PentaTubeRenderer::vf14	7311	SHAPE +0 bytes, same calls, insn 82%: expression/branch/type shape
+far_077	0045a2e0	std::bad_alloc::ctor_dtor	2194	FLAGS try /O2 /Gy /EHsc /arch:SSE2 /MD; CODEGEN insn 94%: run knobs.py first
+far_078	008fe360	FUN_008fe360	2354	SHAPE -81 bytes, same calls, insn 77%: expression/branch/type shape
+far_079	008bd9d0	FUN_008bd9d0	1938	SHAPE -13 bytes, same calls, insn 45%: expression/branch/type shape
+far_079	0049ea90	std::bad_alloc::ctor_dtor	1911	LENGTH ours 1467 vs 1911: missing/extra logic; CALLS ours 58 vs 62: inlining/helpers differ
+far_080	0054bab0	Anim_TickTimedState	1937	SHAPE -29 bytes, same calls, insn 27%: expression/branch/type shape
+far_080	006d8170	Basis_BuildFromNormal	1947	SHAPE -9 bytes, same calls, insn 58%: expression/branch/type shape
+far_081	0097b520	Anim_AdvanceFadeProgress	3354	SHAPE +15 bytes, same calls, insn 76%: expression/branch/type shape
+far_082	008aa690	Stream_ProcessPendingLocked	2393	SHAPE -46 bytes, same calls, insn 79%: expression/branch/type shape
+far_083	00742c90	std::bad_alloc::ctor_dtor	3173	SHAPE +3 bytes, same calls, insn 72%: expression/branch/type shape
+far_084	00969100	sr::Biped::vf59	2126	SHAPE +7 bytes, same calls, insn 57%: expression/branch/type shape
+far_085	00695a60	Party_ProcessStateUpdate	2050	CALLS ours 70 vs 71: inlining/helpers differ
+far_086	0096ba50	Orient_ComputeRelativeMatrix	2968	SHAPE +2 bytes, same calls, insn 72%: expression/branch/type shape
+far_087	005f1b70	FUN_005f1b70	3221	SHAPE +4 bytes, same calls, insn 82%: expression/branch/type shape
+far_088	007ed500	sr::BipedModel::vf02	6336	CALLS ours 272 vs 273: inlining/helpers differ
+far_089	007c1570	sr::FlyGhost::vf00	4617	SHAPE -12 bytes, same calls, insn 67%: expression/branch/type shape
+far_090	0054d740	Matrix_ConcatTransform4x4	1667	SHAPE -4 bytes, same calls, insn 68%: expression/branch/type shape
+far_091	007d75c0	Trace_SweepAgainstWorld	2032	SHAPE -31 bytes, same calls, insn 65%: expression/branch/type shape
+far_092	00975950	std::bad_alloc::ctor_dtor	1639	FLAGS try default (drop the // FLAGS line); LENGTH ours 1404 vs 1639: missing/extra logic; CALLS ours 22 vs 21: inlining/helpers differ
+far_093	006e77a0	PixelStorm::Flocking::vf0E	3386	CODEGEN insn 87%: run knobs.py first
+far_094	005e4600	gaia::AIMap_PositionInfo::ctor_dtor	2158	SHAPE +6 bytes, same calls, insn 53%: expression/branch/type shape
+far_095	007737f0	Class_UpdateRangeTarget	2076	SHAPE +9 bytes, same calls, insn 75%: expression/branch/type shape
+far_096	006e3750	PixelStorm::HighCapacityEmitterBone::vf0E	3224	SHAPE -21 bytes, same calls, insn 81%: expression/branch/type shape
+far_097	006b7470	PixelStorm::TracerInstance::vf13	2376	SHAPE -6 bytes, same calls, insn 70%: expression/branch/type shape
+far_098	0066f4c0	Net_ReadTimingStateMsg	4119	CODEGEN insn 86%: run knobs.py first
+far_099	0064b600	Session_UpdateRecoveryState	4994	CALLS ours 84 vs 83: inlining/helpers differ
+far_100	00878e90	std::bad_alloc::ctor_dtor	1427	LENGTH ours 1262 vs 1427: missing/extra logic; CALLS ours 14 vs 16: inlining/helpers differ
+far_101	00882250	sr::TransferPhenomena::vf14	2265	CODEGEN insn 93%: run knobs.py first
+far_102	006ae9b0	std::bad_alloc::ctor_dtor	1773	SHAPE +9 bytes, same calls, insn 69%: expression/branch/type shape
+far_103	00486050	IO::Stream::ctor_dtor	2882	SHAPE -14 bytes, same calls, insn 82%: expression/branch/type shape
+far_104	00562230	Elemental::Mode::vf01	1500	FLAGS try default (drop the // FLAGS line); SHAPE -28 bytes, same calls, insn 69%: expression/branch/type shape
+far_105	006e0f20	PixelStorm::HighCapacityEmitterRibbonBone::vf0E	2632	SHAPE +6 bytes, same calls, insn 75%: expression/branch/type shape
+far_106	00788200	Netlib::Moniker::ctor_dtor	2623	CALLS ours 18 vs 86: inlining/helpers differ
+far_107	004d8d80	Audio_UpdateVoices	1491	SHAPE -1 bytes, same calls, insn 45%: expression/branch/type shape
+far_108	006851c0	GameUser_TryAdd	2212	CODEGEN insn 85%: run knobs.py first
+far_109	008be6e0	FUN_008be6e0	2208	CODEGEN insn 87%: run knobs.py first
+far_110	0075b350	sr::srGameType::vf3D	2534	CODEGEN insn 87%: run knobs.py first
+far_111	004f8da0	Bsp_RaycastRecurse	1541	SIZE real 2011? (table 1541, info.py shows too little); CALLS ours 16 vs 15: inlining/helpers differ
+far_112	004fb030	FUN_004fb030	6267	CODEGEN insn 86%: run knobs.py first
+far_113	006b2ba0	Timing_UpdateFrameDelta	2145	CODEGEN insn 86%: run knobs.py first
+far_114	00507d60	Frustum_ClipPolygon	1487	SHAPE +6 bytes, same calls, insn 45%: expression/branch/type shape
+far_114	00957840	sr::srThreat::vf03	1366	CALLS ours 33 vs 35: inlining/helpers differ
+far_115	00867850	Actor_UpdateBleedOut	1762	CODEGEN insn 95%: run knobs.py first
+far_115	00514380	Anim_BlendTransformKey	1281	SHAPE +13 bytes, same calls, insn 19%: expression/branch/type shape
+far_116	0077f3f0	sr::srPlayer::vf47	1493	SHAPE -1 bytes, same calls, insn 67%: expression/branch/type shape
+far_117	006d8f70	Mat_TransformBoxCorners	4500	SHAPE +0 bytes, same calls, insn 82%: expression/branch/type shape
+far_118	006b4740	PixelStorm::HighCapacityComponent::vf1A	2846	SHAPE +0 bytes, same calls, insn 82%: expression/branch/type shape
+far_119	00606a70	gaia::AIMap_FlyPath::vf01	1925	SHAPE +0 bytes, same calls, insn 57%: expression/branch/type shape
+far_120	008e8bd0	std::bad_alloc::ctor_dtor	3427	FLAGS try default (drop the // FLAGS line); SHAPE +62 bytes, same calls, insn 80%: expression/branch/type shape
+far_121	008d93b0	Connect::ParamErrorBase::ctor_dtor	2219	CODEGEN insn 90%: run knobs.py first
+far_122	006cfed0	PixelStorm::SquareTubeRenderer::vf14	5900	CODEGEN insn 86%: run knobs.py first
+far_123	00960f90	Angle_SmoothStepYaw	1264	SHAPE +7 bytes, same calls, insn 44%: expression/branch/type shape
+far_124	0056e4c0	Elemental::LightShaftElement::vf1D	4993	SHAPE +0 bytes, same calls, insn 61%: expression/branch/type shape
+far_125	0063ba60	Net_UpdateTimers	2004	CODEGEN insn 88%: run knobs.py first
+far_126	005fe840	Phys_ProcessTraceResult	2089	SHAPE +3 bytes, same calls, insn 80%: expression/branch/type shape
+far_127	007d2750	Physics_UpdateBodyPose	2460	SHAPE +15 bytes, same calls, insn 72%: expression/branch/type shape
+far_128	00934060	Transform_ApplyToChildren	1490	SHAPE -5 bytes, same calls, insn 61%: expression/branch/type shape
+far_128	008f23a0	Geom_ClosestPointOnRay	1213	SHAPE +25 bytes, same calls, insn 37%: expression/branch/type shape
+far_129	00516020	Skel_ComposeBoneMatrices	1312	SHAPE +4 bytes, same calls, insn 80%: expression/branch/type shape
+far_129	00815ad0	sr::Bot_Ammo::vf3B	1206	SHAPE -17 bytes, same calls, insn 52%: expression/branch/type shape
+far_130	007d6dd0	Surface_ComputeNormalOrDown	2029	SHAPE -18 bytes, same calls, insn 70%: expression/branch/type shape
+far_131	0049fc30	Pose_InterpolateAngles	1842	SHAPE -5 bytes, same calls, insn 60%: expression/branch/type shape
+far_131	0045ccc0	CSRResourceManager::vf05	1013	LENGTH ours 10 vs 1013: missing/extra logic; CALLS ours 1 vs 42: inlining/helpers differ
+far_132	0047a370	Container_DestroyRefFields	1545	SHAPE +11 bytes, same calls, insn 68%: expression/branch/type shape
+far_132	008642e0	sr::AntiMagicTech::vf17	1256	CALLS ours 46 vs 40: inlining/helpers differ
+far_133	00905630	sr::HUDGameType::vf0F	2560	CALLS ours 109 vs 111: inlining/helpers differ
+far_134	0069f550	PCNetwork::GameStateTransaction::vf01	79	SIZE real 1352? (table 79, info.py shows too little); CALLS ours 3 vs 54: inlining/helpers differ
+far_134	007634d0	Scene_CollectChildren	1224	FLAGS try default (drop the // FLAGS line); SHAPE +31 bytes, same calls, insn 46%: expression/branch/type shape
+far_135	004d7310	VoiceMgr_RegisterRemoteTalker	1730	SHAPE -47 bytes, same calls, insn 75%: expression/branch/type shape
+far_136	00909bf0	sr::HUDVision::vf0F	2364	SIZE real 2864? (table 2364, info.py shows too little); CALLS ours 0 vs 25: inlining/helpers differ
+far_137	006e9f10	PixelStorm::Collider::vf0E	2293	SHAPE -5 bytes, same calls, insn 69%: expression/branch/type shape
+far_138	00708ad0	std::bad_alloc::ctor_dtor	2804	FLAGS try default (drop the // FLAGS line); SHAPE +0 bytes, same calls, insn 80%: expression/branch/type shape
+far_139	00802990	sr::State_Aim::vf32	1166	SHAPE -7 bytes, same calls, insn 77%: expression/branch/type shape
+far_139	004d82f0	Voice_TryPlayLine	1218	SHAPE +11 bytes, same calls, insn 31%: expression/branch/type shape
+far_140	00682830	Net_AuthorizeGameClient	995	LENGTH ours 218 vs 995: missing/extra logic; CALLS ours 10 vs 28: inlining/helpers differ
+far_140	0073d2e0	sr::XUIDoubleIntCommand::vf00	123	SIZE real 1544? (table 123, info.py shows too little); CALLS ours 0 vs 50: inlining/helpers differ
+far_141	006c9290	Basis_BuildOrthonormal	1370	SHAPE +59 bytes, same calls, insn 41%: expression/branch/type shape
+far_141	00903c80	Obj_ResolveDisplayName	1239	CALLS ours 17 vs 16: inlining/helpers differ
+far_142	0074d5d0	Netlib::DyconetConnectionIdentifier::ctor_dtor	1219	SHAPE -10 bytes, same calls, insn 65%: expression/branch/type shape
+far_143	006df570	PixelStorm::Explosion::vf13	2344	SHAPE +4 bytes, same calls, insn 59%: expression/branch/type shape
+far_144	00921a50	Trigger_CheckRegionHit	2848	CALLS ours 3 vs 11: inlining/helpers differ
+far_145	00810fc0	sr::Bot_Aim::vf32	1855	CODEGEN insn 96%: run knobs.py first
+far_146	00968600	FUN_00968600	2814	SHAPE +9 bytes, same calls, insn 75%: expression/branch/type shape
+far_147	0055f3c0	Elemental::ShaderBall::vf01	1356	FLAGS try default (drop the // FLAGS line); CODEGEN insn 95%: run knobs.py first
+far_147	0077b070	Connect_SendMessageOpts	1639	CALLS ours 75 vs 73: inlining/helpers differ
+far_148	009509a0	std::bad_alloc::ctor_dtor	988	FLAGS try /O2 /Gy /EHsc /arch:SSE2 /MD; LENGTH ours 336 vs 988: missing/extra logic; CALLS ours 15 vs 38: inlining/helpers differ
+far_149	008edaa0	FUN_008edaa0	2755	CALLS ours 32 vs 53: inlining/helpers differ
+far_150	00961cc0	std::bad_alloc::ctor_dtor	3183	FLAGS try default (drop the // FLAGS line); SHAPE +0 bytes, same calls, insn 72%: expression/branch/type shape
+far_151	008befb0	Render_BuildViewTransform	1274	SHAPE -4 bytes, same calls, insn 76%: expression/branch/type shape
+far_151	00756c20	sr::srGameType::vf79	884	LENGTH ours 112 vs 884: missing/extra logic; CALLS ours 3 vs 34: inlining/helpers differ
+far_152	00666560	Netlib::PortAddress::ctor_dtor	2555	CODEGEN insn 96%: run knobs.py first
+far_153	007286d0	std::bad_alloc::ctor_dtor	1340	CODEGEN insn 85%: run knobs.py first
+far_153	00727a90	Cam_ComputeFollowPosition	1655	SHAPE +29 bytes, same calls, insn 70%: expression/branch/type shape
+far_154	00670e00	NetQueue_FlushPackedMessages	1187	SHAPE +3 bytes, same calls, insn 46%: expression/branch/type shape
+far_154	0064e270	Session_ConfigureNetState	1490	CALLS ours 49 vs 48: inlining/helpers differ
+far_155	0043e8d0	CBugReport::vf03	1219	CALLS ours 46 vs 44: inlining/helpers differ
+far_156	007cef10	Connect::ParamErrorBase::ctor_dtor	3059	SHAPE -2 bytes, same calls, insn 80%: expression/branch/type shape
+far_157	007c95c0	std::bad_alloc::ctor_dtor	1338	FLAGS try default (drop the // FLAGS line); CODEGEN insn 92%: run knobs.py first
+far_157	005e98a0	Scene_UpdateObjects	1094	CALLS ours 14 vs 15: inlining/helpers differ
+far_158	007a7750	sr::srLightManager::vf05	1123	CALLS ours 7 vs 10: inlining/helpers differ
+far_158	00812600	sr::Bot_Purchase::vf33	1316	CALLS ours 27 vs 26: inlining/helpers differ
+far_159	00524580	std::bad_alloc::ctor_dtor	4007	FLAGS try default (drop the // FLAGS line); CODEGEN insn 95%: run knobs.py first
+far_160	005e1de0	gaia::AIMap_PositionInfo::ctor_dtor	2893	SHAPE +0 bytes, same calls, insn 65%: expression/branch/type shape
+far_161	00687630	PCNetwork::TeamIdentifier::ctor_dtor	1225	SHAPE -14 bytes, same calls, insn 79%: expression/branch/type shape
+far_162	0085f1e0	Packet_ReadWithBitset	2874	CODEGEN insn 94%: run knobs.py first
+far_163	008e8610	Debris_ProcessAtom	1470	SHAPE +0 bytes, same calls, insn 84%: expression/branch/type shape
+far_163	00760cf0	sr::SrVoiceDataPipe::vf08	1418	SHAPE -3 bytes, same calls, insn 49%: expression/branch/type shape
+far_164	006e6450	PixelStorm::Seeker::vf0E	1127	CODEGEN insn 88%: run knobs.py first
+far_164	0087de90	sr::Resurrection::vf2E	1352	SHAPE -12 bytes, same calls, insn 71%: expression/branch/type shape
+far_165	008e7790	sr::VTV::vf6F	2369	CODEGEN insn 98%: run knobs.py first
+far_166	008dd1a0	std::bad_alloc::ctor_dtor	2684	FLAGS try default (drop the // FLAGS line); SHAPE +36 bytes, same calls, insn 76%: expression/branch/type shape
+far_167	00973780	Skin_ComputeWeightedSum	1660	SHAPE +46 bytes, same calls, insn 91%: expression/branch/type shape
+far_167	0095b0e0	Skeleton_BlendBones	1860	SHAPE -27 bytes, same calls, insn 81%: expression/branch/type shape
+far_168	00671430	Netlib_InsertInboundFragment	1217	SHAPE +0 bytes, same calls, insn 78%: expression/branch/type shape
+far_169	0090c9c0	sr::HUDReticle::vf0F	3122	SIZE real 3748? (table 3122, info.py shows too little); CALLS ours 50 vs 58: inlining/helpers differ
+far_170	004dd040	Adept::WSoundIO::vf03	809	SHAPE -29 bytes, same calls, insn 66%: expression/branch/type shape
+far_170	00865100	sr::Hologram::vf17	1140	CALLS ours 22 vs 21: inlining/helpers differ
+far_171	006f26e0	std::bad_alloc::ctor_dtor	1716	FLAGS try default (drop the // FLAGS line); SHAPE +0 bytes, same calls, insn 64%: expression/branch/type shape
+far_171	0090b180	sr::HUDHit::vf0F	1793	SHAPE -6 bytes, same calls, insn 72%: expression/branch/type shape
+far_172	007697e0	sr::srGameTypeCTF::vf13	2548	CODEGEN insn 91%: run knobs.py first
+far_173	005e57d0	Grid_SearchNeighborHits	1213	SHAPE +26 bytes, same calls, insn 74%: expression/branch/type shape
+far_173	007cfbb0	std::bad_alloc::ctor_dtor	1769	FLAGS try default (drop the // FLAGS line); CALLS ours 8 vs 54: inlining/helpers differ
+far_174	00686de0	Netlib::UserIdentifier::ctor_dtor	727	LENGTH ours 1 vs 727: missing/extra logic; CALLS ours 0 vs 11: inlining/helpers differ
+far_174	008db110	sr::Biped::vf5C	799	SHAPE +4 bytes, same calls, insn 50%: expression/branch/type shape
+far_175	00694050	Party_BeginJoinWithLog	2059	CODEGEN insn 96%: run knobs.py first
+far_176	0042b710	CSRBaseLobby::vf12	1215	SHAPE +1 bytes, same calls, insn 75%: expression/branch/type shape
+far_176	004a0bd0	Motion_UpdateTrackingVec	1527	SHAPE +10 bytes, same calls, insn 68%: expression/branch/type shape
+far_177	0044ee90	Hud_FormatTimerAndCorpLabels	1243	FLAGS try default (drop the // FLAGS line); SHAPE +13 bytes, same calls, insn 66%: expression/branch/type shape
+far_177	00895450	Game_SwitchStateEvents	1037	SHAPE -10 bytes, same calls, insn 64%: expression/branch/type shape
+far_178	005535c0	Mat4_TransformAndClip	1261	SHAPE +15 bytes, same calls, insn 38%: expression/branch/type shape
+far_178	005cbe30	gaia::AI::vf01	1340	FLAGS try default (drop the // FLAGS line); CODEGEN insn 89%: run knobs.py first
+far_179	0095a9f0	Skeleton_UpdateBoneTransforms	1770	SHAPE -37 bytes, same calls, insn 75%: expression/branch/type shape
+far_180	00897f20	Motion_UpdateLargeState	2534	CALLS ours 60 vs 59: inlining/helpers differ
+far_181	00656fa0	Netlib::GameSearch::vf03	2081	CODEGEN insn 96%: run knobs.py first
+far_182	00878970	sr::Teleport::vf18	1311	SHAPE -9 bytes, same calls, insn 70%: expression/branch/type shape
+far_183	00638400	Live_SetUserContext	2495	CODEGEN insn 98%: run knobs.py first
+far_184	00879d80	sr::Minion::vf2F	1349	SHAPE +0 bytes, same calls, insn 70%: expression/branch/type shape
+far_185	00970dd0	Class_ApplyStateTransition	3085	CODEGEN insn 92%: run knobs.py first
+far_186	008c3140	Order_DispatchFormEvent	844	SHAPE +4 bytes, same calls, insn 80%: expression/branch/type shape
+far_186	0074b650	Profile_InitGenericDefaults	789	SHAPE -7 bytes, same calls, insn 58%: expression/branch/type shape
+far_187	00569740	Anim_BlendPoseFrames	2498	SHAPE +0 bytes, same calls, insn 80%: expression/branch/type shape
+far_188	008f4950	Ai_FindMatchingTarget	824	CALLS ours 18 vs 20: inlining/helpers differ
+far_188	0079b530	sr::ControlsManager::vf12	698	SIZE real 800? (table 698, info.py shows too little); LENGTH ours 3507 vs 698: missing/extra logic; CALLS ours 7 vs 8: inlining/helpers differ
+far_188	004b17a0	Anim::AnimStateEngine::vf21	723	CALLS ours 25 vs 24: inlining/helpers differ
+far_189	0054d410	SH_AddDirectionalLight	726	FLAGS try default (drop the // FLAGS line); CALLS ours 7 vs 6: inlining/helpers differ
+far_189	006650c0	Netlib::PortAddress::ctor_dtor	978	SHAPE +11 bytes, same calls, insn 71%: expression/branch/type shape
+far_189	00787c40	sr::srApplication::vf2C	803	SHAPE -14 bytes, same calls, insn 63%: expression/branch/type shape
+far_190	007748d0	Actor_TriggerFacingCue	733	CODEGEN insn 92%: run knobs.py first
+far_190	00901c90	sr::HUDSinglePlayer::vf0F	686	FLAGS try default (drop the // FLAGS line); LENGTH ours 134 vs 686: missing/extra logic; CALLS ours 10 vs 9: inlining/helpers differ
+far_190	00774bb0	Ai_TrySpawnProbe	1162	SHAPE +0 bytes, same calls, insn 79%: expression/branch/type shape
+far_191	00822cb0	sr::State_Berserk::vf3B	787	CODEGEN insn 97%: run knobs.py first
+far_191	00ba05e6	Archive_OpenAndValidateHeader	780	CODEGEN insn 87%: run knobs.py first
+far_191	00ba9811	Audio_SetupVoice	640	LENGTH ours 55 vs 640: missing/extra logic; CALLS ours 1 vs 16: inlining/helpers differ
+far_192	0060a6b0	Quat_ToMatrix3x4	826	SHAPE +3 bytes, same calls, insn 38%: expression/branch/type shape
+far_193	005f09c0	Calc_PairDeltaVector	2811	CODEGEN insn 90%: run knobs.py first
+far_194	00741e10	Obj_ClampFieldsDefaults	1569	SHAPE +4 bytes, same calls, insn 80%: expression/branch/type shape
+far_194	004999d0	std::bad_alloc::ctor_dtor	815	SHAPE +0 bytes, same calls, insn 78%: expression/branch/type shape
+far_195	0083f080	sr::State_Close::vf32	1505	CODEGEN insn 89%: run knobs.py first
+far_195	0065c770	Netlib::DyconetClient::vf04	1230	SHAPE -1 bytes, same calls, insn 61%: expression/branch/type shape
+far_196	00684770	Balance_CollectUserStats	690	CALLS ours 10 vs 11: inlining/helpers differ
+far_196	0046d010	std::bad_alloc::ctor_dtor	1937	CODEGEN insn 85%: run knobs.py first
+far_197	0066a800	Net_SerializeAndSendBitstream	1044	CALLS ours 36 vs 38: inlining/helpers differ
+far_197	00959200	sr::srAIEmotion::vf06	68	SIZE real 756? (table 68, info.py shows too little); CALLS ours 1 vs 21: inlining/helpers differ
+far_198	007a8c50	Path_UpdateOpenNodeCost	832	SHAPE +0 bytes, same calls, insn 68%: expression/branch/type shape
+far_199	0087aba0	sr::Minion::vf37	2399	SHAPE +0 bytes, same calls, insn 80%: expression/branch/type shape
+far_200	00bc1790	std::out_of_range::ctor_dtor	716	SISTER 004256f0 82%; LENGTH ours 611 vs 716: missing/extra logic; CALLS ours 13 vs 14: inlining/helpers differ
+far_200	009804e0	sr::ObjectDamageUpdate::vf03	720	SHAPE -5 bytes, same calls, insn 75%: expression/branch/type shape
+far_200	00ba7873	Draw_BlendColorAndSubmit	743	SHAPE -3 bytes, same calls, insn 80%: expression/branch/type shape
+far_201	0082d860	sr::Action_Animation::vf33	1924	SHAPE +0 bytes, same calls, insn 73%: expression/branch/type shape
+far_202	00860050	Netlib::DyconetConnectionIndex::ctor_dtor	2075	CALLS ours 1 vs 34: inlining/helpers differ
+far_203	0093ae50	Locked_WriteListStateToBitstream	840	SHAPE -16 bytes, same calls, insn 76%: expression/branch/type shape
+far_203	0074de10	Worker_Loop	1187	SHAPE -25 bytes, same calls, insn 90%: expression/branch/type shape
+far_204	00941320	Biped_PickupProjectileInternal	750	SHAPE -2 bytes, same calls, insn 79%: expression/branch/type shape
+far_204	007b3500	std::bad_alloc::ctor_dtor	1364	FLAGS try default (drop the // FLAGS line); CODEGEN insn 92%: run knobs.py first
+far_205	006ecb50	PixelStorm::KeyedCurve::vf0C	640	SHAPE +0 bytes, same calls, insn 82%: expression/branch/type shape
+far_205	00710580	Resources_LoadLocaleStrings	596	LENGTH ours 150 vs 596: missing/extra logic; CALLS ours 6 vs 29: inlining/helpers differ
+far_205	00605ef0	gaia::AIMap_NodePath::vf03	1082	SHAPE +3 bytes, same calls, insn 74%: expression/branch/type shape
+far_206	005ff970	Sampler_BuildVisibilityMask	1792	CODEGEN insn 91%: run knobs.py first
+far_206	0061d180	Quat_MulDoubleAndStore	691	SHAPE +2 bytes, same calls, insn 46%: expression/branch/type shape
+far_207	0061d440	Quat_MultiplyTransform	1372	SHAPE -2 bytes, same calls, insn 73%: expression/branch/type shape
+far_208	0088a1f0	Calc_TransformAndTestCandidate	2289	SHAPE +0 bytes, same calls, insn 74%: expression/branch/type shape
+far_209	0072cde0	Cheats_CheckSpeedHack	838	CODEGEN insn 98%: run knobs.py first
+far_209	0077a8e0	sr::srAI::vf9C	1224	SHAPE +0 bytes, same calls, insn 85%: expression/branch/type shape
+far_210	00980ca0	sr::BipedVisualUpdate::vf03	1334	CODEGEN insn 90%: run knobs.py first
+far_210	005fe550	Phys_RaycastTestSurface	750	CODEGEN insn 92%: run knobs.py first
+far_211	006de760	PixelStorm::Fountain::vf13	2439	SHAPE +0 bytes, same calls, insn 77%: expression/branch/type shape
+far_212	00b70e70	Basis_BuildFromVector	975	CODEGEN insn 92%: run knobs.py first
+far_213	006ad0f0	PixelStorm::Component::vf13	2107	SHAPE +0 bytes, same calls, insn 82%: expression/branch/type shape
+far_214	00981780	sr::CollidablePositionUpdate::vf08	793	SHAPE +27 bytes, same calls, insn 78%: expression/branch/type shape
+far_214	0080fd50	Obj_UpdateFromTableEntry	1113	SHAPE +0 bytes, same calls, insn 81%: expression/branch/type shape
+far_215	007bacb0	sr::Biped::vf75	1325	SHAPE -9 bytes, same calls, insn 84%: expression/branch/type shape
+far_215	0076d4d0	sr::ControllerProfile::vf0F	978	FLAGS try default (drop the // FLAGS line); SHAPE +0 bytes, same calls, insn 79%: expression/branch/type shape
+far_216	00853d20	Net_ProcessPendingPairs	832	SHAPE +1 bytes, same calls, insn 72%: expression/branch/type shape
+far_216	0042d2e0	CPublicLobby::vf12	1072	CALLS ours 35 vs 36: inlining/helpers differ
+far_217	00907a10	sr::HUDTextContainer::vf0F	827	SIZE real 1136? (table 827, info.py shows too little); SHAPE +0 bytes, same calls, insn 59%: expression/branch/type shape
+far_217	00bbba80	Geom_ComputeNormalizedLine	923	CODEGEN insn 87%: run knobs.py first
+far_218	0077e310	sr::srPlayer::vf40	997	CODEGEN insn 96%: run knobs.py first
+far_218	006c1570	Connect::ParamErrorBase::ctor_dtor	1001	SHAPE +0 bytes, same calls, insn 80%: expression/branch/type shape
+far_219	00bca9d0	Anim_AdvanceKeyframes	812	FLAGS try /O1 /Gy; CODEGEN insn 85%: run knobs.py first
+far_219	00944f80	Biped_TryCreateProjectileChange	694	CODEGEN insn 85%: run knobs.py first
+far_219	00bc94a0	Track_UpdateAngleRateLimited	527	SHAPE +46 bytes, same calls, insn 36%: expression/branch/type shape
+far_220	0066d1f0	Netlib::PortAddress::ctor_dtor	1432	SHAPE -6 bytes, same calls, insn 70%: expression/branch/type shape
+far_221	0096c5f0	Light_ComputeShadingTerms	3141	CODEGEN insn 89%: run knobs.py first
+far_222	007cb160	Geo_FillBoxCorners	644	CODEGEN insn 97%: run knobs.py first
+far_222	0074e2c0	Party_TickAndSendHive	769	SHAPE -9 bytes, same calls, insn 66%: expression/branch/type shape
+far_222	008c3490	Ai_UpdateActionState	681	CODEGEN insn 97%: run knobs.py first
+far_223	00691400	Netlib::UserIdentifier::ctor_dtor	745	SHAPE -6 bytes, same calls, insn 72%: expression/branch/type shape
+far_223	00959e00	Mat_MultiplyQuatPose	1385	SHAPE -48 bytes, same calls, insn 65%: expression/branch/type shape
+far_224	0083ae30	sr::State_MoveToFire::vf32	1356	SIZE real 2584? (table 1356, info.py shows too little); CALLS ours 21 vs 61: inlining/helpers differ
+far_225	00bc7e80	Generic::FastHeap::vf00	653	SHAPE -1 bytes, same calls, insn 64%: expression/branch/type shape
+far_225	004795b0	std::bad_alloc::ctor_dtor	1658	FLAGS try default (drop the // FLAGS line); CALLS ours 42 vs 43: inlining/helpers differ
+far_226	0074c620	App_StartupInit	810	SHAPE +3 bytes, same calls, insn 73%: expression/branch/type shape
+far_226	0060f9a0	gaia::gaiaWorld::vf55	1583	FLAGS try /O2 /Gy; CODEGEN insn 85%: run knobs.py first
+far_227	00816c00	sr::Bot_Resurrection::vf3B	1282	CODEGEN insn 96%: run knobs.py first
+far_227	007ad000	Ai_ProcessAlertState	650	CODEGEN insn 99%: run knobs.py first
+far_228	00b98845	Loader_ParseBixuChunk	807	FLAGS try /O1 /Gy; SHAPE -10 bytes, same calls, insn 85%: expression/branch/type shape
+far_228	006080b0	AI_ProcessPathRequest	740	SHAPE -1 bytes, same calls, insn 70%: expression/branch/type shape
+far_228	00541010	Bounds_ComputeFromPoints	449	SHAPE -9 bytes, same calls, insn 83%: expression/branch/type shape
+far_229	0070f0c0	sr::srApplication::vf33	2880	CODEGEN insn 96%: run knobs.py first
+far_230	00bb61c0	Table_ParsePackedRecords	996	FLAGS try /O1 /Gy; CODEGEN insn 93%: run knobs.py first
+far_230	008d9cb0	Physics_BuildAggregateShapes	1088	FLAGS try default (drop the // FLAGS line); SHAPE +0 bytes, same calls, insn 84%: expression/branch/type shape
+far_231	00559370	Obj_InitFromParamList	1683	SHAPE +0 bytes, same calls, insn 77%: expression/branch/type shape
+far_231	005d6260	Class_UpdateTimers	874	CODEGEN insn 92%: run knobs.py first
+far_232	0064a0c0	Net_ReserveSlotsForClient	1454	SHAPE -4 bytes, same calls, insn 72%: expression/branch/type shape
+far_232	00951470	std::bad_alloc::ctor_dtor	890	CODEGEN insn 93%: run knobs.py first
+far_233	0065c120	Netlib::ReplicationMessage::ctor_dtor	601	SHAPE +1 bytes, same calls, insn 65%: expression/branch/type shape
+far_233	008de670	Node_UpdateTransformFromParams	1017	CODEGEN insn 98%: run knobs.py first
+far_234	0079d730	sr::HUDElement::vf10	1914	CALLS ours 6 vs 7: inlining/helpers differ
+far_234	005de8f0	Physics_ComputeContactTime	1110	SHAPE +7 bytes, same calls, insn 82%: expression/branch/type shape
+far_235	00b83afe	Xui_CreateTransition	774	SHAPE +16 bytes, same calls, insn 74%: expression/branch/type shape
+far_235	00452c70	Netlib::UserIdentifier::ctor_dtor	672	SIZE real 902? (table 672, info.py shows too little); CALLS ours 2 vs 26: inlining/helpers differ
+far_235	00803510	sr::State_Patrol::vf32	656	CODEGEN insn 97%: run knobs.py first
+far_236	00807bd0	Ai_ComputeAimPoint	842	SHAPE -26 bytes, same calls, insn 93%: expression/branch/type shape
+far_236	0083cce0	Camera_UpdateFollowPosition	842	SHAPE -26 bytes, same calls, insn 93%: expression/branch/type shape
+far_236	004bb200	Vec_ResizeEhVector	811	FLAGS try /O2 /Gy /EHsc /arch:SSE2 /MD; CODEGEN insn 88%: run knobs.py first
+far_237	006db8a0	PixelStorm::Beam::vf13	2439	SHAPE +0 bytes, same calls, insn 82%: expression/branch/type shape
+far_238	007066b0	Mat_UpdateFrameTable	3300	SHAPE +0 bytes, same calls, insn 84%: expression/branch/type shape
+far_239	006c8420	PixelStorm::AreaGlowRenderer::vf14	963	SHAPE +0 bytes, same calls, insn 61%: expression/branch/type shape
+far_239	007bb910	Vec1c_AssignCopy	640	FLAGS try /O2 /Gy /EHsc /arch:SSE2 /MD; CODEGEN insn 93%: run knobs.py first
+far_239	0063a8c0	Net_UnregisterKeyLogged	978	CODEGEN insn 86%: run knobs.py first
+far_240	009837b0	Class_BuildDebugInfoRows	2843	CODEGEN insn 97%: run knobs.py first
+far_241	00586700	Param_ParseKeywordValue	909	CALLS ours 34 vs 37: inlining/helpers differ
+far_241	00418f30	Input_MapMouseToView	713	CODEGEN insn 93%: run knobs.py first
+far_241	00812040	Connect::ParamErrorBase::ctor_dtor	606	SHAPE -11 bytes, same calls, insn 55%: expression/branch/type shape
+far_242	00786780	std::bad_alloc::ctor_dtor	490	FLAGS try default (drop the // FLAGS line); SHAPE +0 bytes, same calls, insn 67%: expression/branch/type shape
+far_242	009774a0	Weapon_CheckBulletBaitMode	604	LENGTH ours 218 vs 604: missing/extra logic; CALLS ours 5 vs 6: inlining/helpers differ
+far_242	0072ae00	sr::srMultipassCamera::vf26	400	SIZE real 475? (table 400, info.py shows too little); CALLS ours 8 vs 9: inlining/helpers differ
+far_243	006bc8e0	Pose_ComputeDeltaMatrix	789	SHAPE -17 bytes, same calls, insn 83%: expression/branch/type shape
+far_243	00499d20	std::bad_alloc::ctor_dtor	919	SHAPE +0 bytes, same calls, insn 81%: expression/branch/type shape
+far_243	00951e80	Net_LogSessionDetails	660	FLAGS try default (drop the // FLAGS line); CODEGEN insn 87%: run knobs.py first
+far_244	004d40a0	VoiceManager_UnregisterLocalTalker	707	CODEGEN insn 94%: run knobs.py first
+far_244	00b7e6c3	Anim_ClampTimeToKeyRange	718	FLAGS try /O1 /Gy; SHAPE +4 bytes, same calls, insn 69%: expression/branch/type shape
+far_244	00a3bc2d	Error_ReportWithDialog	478	CODEGEN insn 97%: run knobs.py first
+far_245	00a3be0b	Error_ReportUnexpectedHResult	476	CODEGEN insn 88%: run knobs.py first
+far_246	0065a9c0	Net_HandleClientStateChange	111	SIZE real 2024? (table 111, info.py shows too little); CALLS ours 0 vs 80: inlining/helpers differ
+far_247	0095a400	Anim_ComputeBoneTransform	1507	SHAPE -36 bytes, same calls, insn 93%: expression/branch/type shape
+far_247	00bd7c50	Render_CollectDrawItems	644	FLAGS try default (drop the // FLAGS line); SHAPE -11 bytes, same calls, insn 83%: expression/branch/type shape
+far_248	005aca70	gaia::Condition_Threat::vf32	483	CODEGEN insn 89%: run knobs.py first
+far_249	007fa350	sr::srEvent::vf5C	2394	SHAPE +0 bytes, same calls, insn 73%: expression/branch/type shape
+far_250	00709ad0	Net_HandleSessionAction	791	SHAPE +4 bytes, same calls, insn 84%: expression/branch/type shape
+far_251	00782f80	sr::srPlayer::vf43	2629	FLAGS try default (drop the // FLAGS line); CODEGEN insn 97%: run knobs.py first
+far_252	00603e70	std::bad_alloc::ctor_dtor	413	SHAPE -3 bytes, same calls, insn 73%: expression/branch/type shape
+far_252	0042f980	CPrivateMatch_ConnectionType::vf03	401	SHAPE +5 bytes, same calls, insn 84%: expression/branch/type shape
+far_252	004ffb60	Geom_FindPlaneCrossingHit	801	CODEGEN insn 90%: run knobs.py first
+far_253	0061bff0	Quat_Multiply	475	SHAPE -3 bytes, same calls, insn 19%: expression/branch/type shape
+far_253	00768cd0	sr::srGameTypeCTF::vf6C	1242	CODEGEN insn 85%: run knobs.py first
+far_254	0081e8b0	Obj_UpdateEntityState	767	CODEGEN insn 90%: run knobs.py first
+far_254	00537c20	DirectX::Rasterizer::vf50	581	FLAGS try /O2 /Gy /EHsc /arch:SSE2 /MD; CODEGEN insn 85%: run knobs.py first
+far_254	0074a570	Session_BuildPlayerRoster	1172	SHAPE +0 bytes, same calls, insn 66%: expression/branch/type shape
+far_255	00891640	Obj_UpdateAttackState	896	SHAPE -8 bytes, same calls, insn 84%: expression/branch/type shape
+far_255	006005d0	AI_UpdateFlyPaths	1011	SHAPE -1 bytes, same calls, insn 75%: expression/branch/type shape
+far_256	00715b30	Audio_RenderAndUpdateState	1686	CALLS ours 37 vs 53: inlining/helpers differ
+far_256	007d7db0	Pool_FindNearestSqrt	896	CODEGEN insn 88%: run knobs.py first
+far_257	00486f50	CriticalList_Destroy	612	FLAGS try default (drop the // FLAGS line); SHAPE -9 bytes, same calls, insn 76%: expression/branch/type shape
+far_257	00745e50	Session_BuildUserList	908	CODEGEN insn 90%: run knobs.py first
+far_257	0052a950	Archive_ReadPolymorphicObject	398	FLAGS try default (drop the // FLAGS line); SISTER 0052aae0 99%; SHAPE +22 bytes, same calls, insn 56%: expression/branch/type shape
+far_258	0064cba0	Net_StartBandwidthTest	461	SHAPE +27 bytes, same calls, insn 84%: expression/branch/type shape
+far_258	00bb2518	Table_ReadCachedEntry	634	FLAGS try /O1 /Gy; SHAPE +8 bytes, same calls, insn 72%: expression/branch/type shape
+far_259	009047e0	Ai_SelectActionByState	2183	CODEGEN insn 91%: run knobs.py first
+far_260	0083fe40	sr::State_Charge::vf3B	845	CODEGEN insn 89%: run knobs.py first
+far_260	00754680	Adept::PlayerIdentifier::ctor_dtor	1129	CODEGEN insn 85%: run knobs.py first
+far_261	004ae8f0	Anim::AnimSpeedBlender::vf19	2090	SHAPE +0 bytes, same calls, insn 84%: expression/branch/type shape
+far_262	00497030	Entry_ParseNameColonValue	446	FLAGS try default (drop the // FLAGS line); SHAPE -10 bytes, same calls, insn 90%: expression/branch/type shape
+far_262	00671c50	std::bad_alloc::ctor_dtor	368	FLAGS try default (drop the // FLAGS line); SHAPE -32 bytes, same calls, insn 80%: expression/branch/type shape
+far_262	005fd010	Ai_CheckFlagsForTarget	426	CODEGEN insn 86%: run knobs.py first
+far_263	008fbd40	Connect::ParamErrorBase::ctor_dtor	584	SHAPE +1 bytes, same calls, insn 83%: expression/branch/type shape
+far_263	00657ba0	Netlib_ProcessPendingSlots	468	SHAPE -14 bytes, same calls, insn 70%: expression/branch/type shape
+far_263	006738d0	std::bad_alloc::ctor_dtor	741	FLAGS try default (drop the // FLAGS line); SHAPE +0 bytes, same calls, insn 83%: expression/branch/type shape
+far_264	00580480	Items_FindByStrAndType	509	SHAPE +5 bytes, same calls, insn 80%: expression/branch/type shape
+far_264	00648620	Netlib::DyconetConnectionIndex::ctor_dtor	1978	CODEGEN insn 93%: run knobs.py first
+far_265	0075fac0	sr::srGameType::vfA4	1845	CODEGEN insn 87%: run knobs.py first
+far_265	00b875c1	Net_ResolveUrlObject	393	FLAGS try /O1 /Oy- /Gy; SHAPE +24 bytes, same calls, insn 40%: expression/branch/type shape
+far_266	0061c1d0	Quat_Multiply	470	SHAPE -13 bytes, same calls, insn 58%: expression/branch/type shape
+far_266	00b86a58	Path_ResolveRelative	457	FLAGS try /O1 /Gy; CODEGEN insn 89%: run knobs.py first
+far_266	008ce490	sr::Device::vf2C	1658	SHAPE +0 bytes, same calls, insn 81%: expression/branch/type shape
+far_267	0066a0a0	Net_UpdateRollingRate	385	CODEGEN insn 89%: run knobs.py first
+far_267	00ba61ea	Geom_BuildPolylineSet	457	SHAPE -2 bytes, same calls, insn 84%: expression/branch/type shape
+far_268	006dcbc0	PixelStorm::EmitterCube::vf13	2445	CODEGEN insn 91%: run knobs.py first
+far_269	00576980	std::bad_alloc::ctor_dtor	364	FLAGS try default (drop the // FLAGS line); CALLS ours 13 vs 12: inlining/helpers differ
+far_269	00bcc1d0	Image_CopyChannelRows	434	SHAPE -10 bytes, same calls, insn 64%: expression/branch/type shape
+far_269	008b1190	sr::srCinema::vf0F	422	SHAPE +1 bytes, same calls, insn 81%: expression/branch/type shape
+far_270	0080b000	sr::Bot_Search::vf32	725	CODEGEN insn 88%: run knobs.py first
+far_270	008b3970	sr::CameraPath::vf01	1056	CODEGEN insn 91%: run knobs.py first
+far_271	00515360	Adept::RootJointElement::vf13	578	CODEGEN insn 88%: run knobs.py first
+far_271	00771390	Target_InRangeCheck	465	SHAPE +12 bytes, same calls, insn 72%: expression/branch/type shape
+far_271	005f9470	Geom_BuildBasisFromPoints	814	SHAPE +0 bytes, same calls, insn 64%: expression/branch/type shape
+far_272	0084b010	Pool_SelectRoundRobinEntry	383	FLAGS try /O2 /Gy /EHsc /arch:SSE2 /MD; SHAPE -11 bytes, same calls, insn 43%: expression/branch/type shape
+far_272	004e7b90	Class_GetHandleData	700	CODEGEN insn 96%: run knobs.py first
+far_272	00685a70	PCNetwork::GameConnection::vf0A	775	CODEGEN insn 92%: run knobs.py first
+far_273	00b9f645	Xui_HandleMessage	391	SHAPE -2 bytes, same calls, insn 74%: expression/branch/type shape
+far_273	00ba6b7f	Image_Downsample2x2Avg	492	SHAPE -11 bytes, same calls, insn 38%: expression/branch/type shape
+far_273	008e2730	sr::VTV::vf4D	353	FLAGS try default (drop the // FLAGS line); CALLS ours 12 vs 10: inlining/helpers differ
+far_274	004174a0	Netlib::KeyPair::ctor_dtor	337	LENGTH ours 284 vs 337: missing/extra logic
+far_274	00911680	Connect::ParamErrorBase::ctor_dtor	994	CALLS ours 29 vs 28: inlining/helpers differ
+far_274	0055ecc0	Elemental::ShaderBall::vf0F	809	CODEGEN insn 93%: run knobs.py first
+far_275	00574800	Elemental::ChunkyPrimitive::vf01	1099	FLAGS try default (drop the // FLAGS line); CODEGEN insn 94%: run knobs.py first
+far_275	004840d0	std::bad_alloc::ctor_dtor	928	CODEGEN insn 87%: run knobs.py first
+far_276	00636250	GameSession_OnPlayerJoinLeave	543	CODEGEN insn 86%: run knobs.py first
+far_276	00bd06d0	std::bad_alloc::ctor_dtor	372	FLAGS try /O2 /Gy /EHsc /arch:SSE2 /MD; SHAPE -15 bytes, same calls, insn 77%: expression/branch/type shape
+far_276	00654690	Netlib::GameSearch::vf05	986	SHAPE -21 bytes, same calls, insn 97%: expression/branch/type shape
+far_277	007254e0	Biped_AdjustInventoryWeapon	1154	CODEGEN insn 98%: run knobs.py first
+far_277	00709ef0	Obj_CopyAssignSharedArray	777	CODEGEN insn 98%: run knobs.py first
+far_278	00b8774a	Config_ParseMemorySectionPath	399	SHAPE +1 bytes, same calls, insn 84%: expression/branch/type shape
+far_278	0045bee0	CDedicatedServerGateway::vf03	731	CALLS ours 23 vs 24: inlining/helpers differ
+far_278	00964f70	sr::Biped::vf8D	1232	SHAPE +0 bytes, same calls, insn 73%: expression/branch/type shape
+far_279	00477df0	Str_ExpandMacroRefs	370	SHAPE +3 bytes, same calls, insn 72%: expression/branch/type shape
+far_279	0065bca0	Netlib::Moniker::ctor_dtor	1104	CODEGEN insn 91%: run knobs.py first
+far_280	0048beb0	Fs_CreateDirectoryRecursive	352	CODEGEN insn 87%: run knobs.py first
+far_280	007a51a0	sr::LightingEnv::vf01	1315	CODEGEN insn 96%: run knobs.py first
+far_281	00b99f33	Parse_SiuxHeaderRecords	330	SHAPE +8 bytes, same calls, insn 76%: expression/branch/type shape
+far_281	00b75dca	Variant_DeserializeTyped	469	SIZE real 500? (table 469, info.py shows too little); CALLS ours 0 vs 8: inlining/helpers differ
+far_281	008e9aa0	Obj_ReleaseThreeOwnedRefs	348	SHAPE +4 bytes, same calls, insn 73%: expression/branch/type shape
+far_282	00656750	Netlib::KeyPair::ctor_dtor	510	CODEGEN insn 98%: run knobs.py first
+far_282	00bd0b10	std::bad_alloc::ctor_dtor	314	SHAPE -24 bytes, same calls, insn 26%: expression/branch/type shape
+far_282	00662ff0	Sprocket_RegisterMachine	543	SHAPE -3 bytes, same calls, insn 69%: expression/branch/type shape
+far_283	00686a40	MirroredSession_AddPlayer	341	SISTER 00686ba0 99%; CODEGEN insn 96%: run knobs.py first
+far_283	005294e0	Matrix_BuildOrthonormalFrame	1823	CODEGEN insn 86%: run knobs.py first
+far_284	00775350	sr::srAI::vf79	776	CODEGEN insn 86%: run knobs.py first
+far_284	007f41f0	StringPool_Intern	437	FLAGS try default (drop the // FLAGS line); SHAPE +4 bytes, same calls, insn 79%: expression/branch/type shape
+far_284	005f55a0	gaia::AIEntity::vf02	434	CODEGEN insn 93%: run knobs.py first
+far_285	00792500	Connect::ParamErrorBase::ctor_dtor	455	SHAPE +4 bytes, same calls, insn 81%: expression/branch/type shape
+far_285	0073a970	std::bad_alloc::ctor_dtor	657	CODEGEN insn 96%: run knobs.py first
+far_285	0093c200	sr::ProjectileArmedUpdate::vf03	353	CODEGEN insn 97%: run knobs.py first
+far_286	007248b0	sr::ObjectManager::ctor_dtor	279	FLAGS try default (drop the // FLAGS line); LENGTH ours 234 vs 279: missing/extra logic
+far_286	005c05c0	Obj_CountNearbyInRadius	484	CODEGEN insn 94%: run knobs.py first
+far_286	00489e20	IO::Resource::ctor_dtor	387	SHAPE -12 bytes, same calls, insn 76%: expression/branch/type shape
+far_287	008b8c10	sr::srGameTypeSP::vf13	339	SHAPE +8 bytes, same calls, insn 90%: expression/branch/type shape
+far_287	00808e80	sr::Bot_Tree::vf3B	838	CODEGEN insn 99%: run knobs.py first
+far_287	00b96112	Table_SyncThreeLists	396	FLAGS try /O1 /Oy- /Gy; SHAPE -1 bytes, same calls, insn 71%: expression/branch/type shape
+far_288	005ee1e0	AIMap_EvaluateCandidates	1640	CODEGEN insn 93%: run knobs.py first
+far_288	007073a0	sr::srLightManager::vf1E	442	CODEGEN insn 98%: run knobs.py first
+far_289	00731e50	Render_SubmitStateBatch	974	SHAPE +0 bytes, same calls, insn 83%: expression/branch/type shape
+far_289	008e34c0	sr::VTV::vf75	799	CODEGEN insn 89%: run knobs.py first
+far_289	0084ddd0	Level_ProcessEntityList	327	SHAPE +1 bytes, same calls, insn 83%: expression/branch/type shape
+far_290	00ba00de	Str_CopyNameWithHashSuffix	337	FLAGS try /O1 /Gy; SHAPE +0 bytes, same calls, insn 54%: expression/branch/type shape
+far_290	005786f0	Shader_CheckModelSupport	375	SIZE real 424? (table 375, info.py shows too little); CALLS ours 6 vs 8: inlining/helpers differ
+far_290	008736b0	Order_FormSrEvent	364	CODEGEN insn 88%: run knobs.py first
+far_291	006059c0	Path_FindRouteToPos	572	CODEGEN insn 87%: run knobs.py first
+far_291	004b80d0	Obj_CopyRefsFromSources	390	SHAPE -5 bytes, same calls, insn 74%: expression/branch/type shape
+far_291	004c9bd0	std::bad_alloc::ctor_dtor	483	SHAPE -10 bytes, same calls, insn 71%: expression/branch/type shape
+far_292	00775660	gaia::AIMap_PositionInfo::ctor_dtor	870	SHAPE +0 bytes, same calls, insn 80%: expression/branch/type shape
+far_292	0058e410	gaia::gaiaMission::vf0F	313	SHAPE +15 bytes, same calls, insn 87%: expression/branch/type shape
+far_292	008ef0b0	Connect::ParamErrorBase::ctor_dtor	448	SHAPE -10 bytes, same calls, insn 87%: expression/branch/type shape
+far_293	009090b0	sr::HUDHologram::vf0F	684	CODEGEN insn 88%: run knobs.py first
+far_293	0045e690	Str_SplitWideTokens	493	FLAGS try default (drop the // FLAGS line); CODEGEN insn 87%: run knobs.py first
+far_293	0053f4b0	Projection_ComputeBounds	1989	CODEGEN insn 87%: run knobs.py first
+far_294	005640f0	Elemental::Style::vf02	295	FLAGS try /O2 /Gy /EHsc /arch:SSE2 /MD; SHAPE +0 bytes, same calls, insn 68%: expression/branch/type shape
+far_294	005f19a0	Vec3_DistanceToNext	450	SHAPE +0 bytes, same calls, insn 73%: expression/branch/type shape
+far_294	0087b8a0	sr::Minion::vf2C	397	SHAPE -6 bytes, same calls, insn 75%: expression/branch/type shape
+far_295	0087efd0	sr::Resurrection::vf1D	395	SHAPE -1 bytes, same calls, insn 83%: expression/branch/type shape
+far_295	0064f0b0	Netlib::DyconetConnection::vf18	1238	CODEGEN insn 86%: run knobs.py first
+far_296	0084e440	Scene_ClearEntryLists	294	SHAPE +5 bytes, same calls, insn 66%: expression/branch/type shape
+far_296	0082c230	std::bad_alloc::ctor_dtor	445	FLAGS try default (drop the // FLAGS line); CODEGEN insn 91%: run knobs.py first
+far_296	00489c90	IO::Resource::ctor_dtor	347	SHAPE -2 bytes, same calls, insn 78%: expression/branch/type shape
+far_297	006eb200	std::bad_alloc::ctor_dtor	305	LENGTH ours 258 vs 305: missing/extra logic; CALLS ours 7 vs 8: inlining/helpers differ
+far_297	00b7f4bf	Table_CopyEntriesSnapshot	330	CALLS ours 9 vs 11: inlining/helpers differ
+far_297	00820e90	sr::State_Panic::vf3B	401	CODEGEN insn 89%: run knobs.py first
+far_298	0089c0a0	sr::Condition_Weapon::vf33	392	SIZE real 508? (table 392, info.py shows too little); CALLS ours 7 vs 15: inlining/helpers differ
+far_298	0075cf20	sr::srGameType::vf6C	605	CODEGEN insn 92%: run knobs.py first
+far_298	00510a20	Arrays_ResizeDual	483	CODEGEN insn 96%: run knobs.py first
+far_299	0052a040	Adept::Entity::vf33	411	CODEGEN insn 87%: run knobs.py first
+far_299	004adbb0	Anim::AnimLimitedSpeedBlender::vf1C	756	SHAPE +0 bytes, same calls, insn 81%: expression/branch/type shape
+far_299	008d6c80	sr::srAggregateDebrisPrimitive::vf19	764	CODEGEN insn 93%: run knobs.py first
+far_300	00528510	Mat4_MultiplyByLookup	1120	SHAPE +0 bytes, same calls, insn 80%: expression/branch/type shape
+far_300	0088cf00	Effect_ResetAndApplyDuration	232	LENGTH ours 200 vs 232: missing/extra logic
+far_301	004a71b0	Anim::AnimHolderState::Load	265	LENGTH ours 182 vs 265: missing/extra logic
+far_301	00671ea0	Timer_UpdateElapsed	235	LENGTH ours 108 vs 235: missing/extra logic
+far_301	008a96c0	Cache_EnsureEntryCapacity	343	CODEGEN insn 88%: run knobs.py first
+far_302	0046a940	Path_ResolveRelativeName	830	FLAGS try /O2 /Gy /EHsc /arch:SSE2 /MD; CODEGEN insn 94%: run knobs.py first
+far_302	00bb4cf2	Stream_AllocChunkRing	512	FLAGS try /O1 /Oy- /Gy; CODEGEN insn 86%: run knobs.py first
+far_302	00825390	sr::Action_Threat::vf32	305	SIZE real 400? (table 305, info.py shows too little); CALLS ours 10 vs 19: inlining/helpers differ
+far_303	00423760	Class_SetCurrentScreen	347	CODEGEN insn 86%: run knobs.py first
+far_303	00473960	Session_StartWithDelay	508	CODEGEN insn 90%: run knobs.py first
+far_303	00499790	IO::MemoryMappedFileReadCommand::ctor_dtor	266	SHAPE +16 bytes, same calls, insn 69%: expression/branch/type shape
+far_304	0058e6b0	Mission_ScanFolderEntries	275	SHAPE -6 bytes, same calls, insn 89%: expression/branch/type shape
+far_304	00babef2	HashTable_InsertOrRef	317	SHAPE +0 bytes, same calls, insn 73%: expression/branch/type shape
+far_304	005dfee0	Path_FindNearestCell	700	SHAPE +0 bytes, same calls, insn 79%: expression/branch/type shape
+far_305	004d1ef0	Vec_ResizeElements34	317	LENGTH ours 365 vs 317: missing/extra logic; CALLS ours 8 vs 7: inlining/helpers differ
+far_305	0049f210	std::bad_alloc::ctor_dtor	1106	CODEGEN insn 92%: run knobs.py first
+far_306	006c6b60	PixelStorm::TubeComponent::vf13	937	SHAPE +9 bytes, same calls, insn 82%: expression/branch/type shape
+far_306	00525c50	Adept::Population::vf01	728	CODEGEN insn 90%: run knobs.py first
+far_306	00608700	Draw_HighlightQuad	1341	FLAGS try default (drop the // FLAGS line); CODEGEN insn 86%: run knobs.py first
+far_307	005a4d40	Obj_FindMatchingIndexed	402	LENGTH ours 445 vs 402: missing/extra logic
+far_307	00469990	Str_TokenizeNthWide	273	CODEGEN insn 95%: run knobs.py first
+far_307	005bcce0	gaia::WorldAI::vf01	687	CODEGEN insn 94%: run knobs.py first
+far_308	0068bba0	Netlib::Moniker::ctor_dtor	231	SHAPE -8 bytes, same calls, insn 54%: expression/branch/type shape
+far_308	0050f9f0	Adept::Decal::ctor_dtor	351	FLAGS try default (drop the // FLAGS line); CODEGEN insn 97%: run knobs.py first
+far_308	00457330	Lookup_WStrOrDefault	268	SHAPE +0 bytes, same calls, insn 66%: expression/branch/type shape
+far_309	0094ee70	sr::EntityAddedChange::vf04	635	FLAGS try default (drop the // FLAGS line); SHAPE -1 bytes, same calls, insn 78%: expression/branch/type shape
+far_309	0068dea0	Party_UpdateLeaveGame	1064	CODEGEN insn 90%: run knobs.py first
+far_310	004ed9f0	sr::ObjectManager::vf05	444	FLAGS try default (drop the // FLAGS line); SHAPE +1 bytes, same calls, insn 68%: expression/branch/type shape
+far_310	00737990	Cache_GetOrCreateEntry	282	CODEGEN insn 85%: run knobs.py first
+far_310	00560770	Curve_ComputeSegmentParam	480	SHAPE +0 bytes, same calls, insn 76%: expression/branch/type shape
+far_311	008720a0	sr::SmartlinkPrimitive::vf13	1551	SHAPE +0 bytes, same calls, insn 75%: expression/branch/type shape
+far_311	008efe30	Trigger_CheckAndActivate	366	LENGTH ours 314 vs 366: missing/extra logic; CALLS ours 8 vs 11: inlining/helpers differ
+far_312	00494190	std::bad_alloc::ctor_dtor	431	CODEGEN insn 94%: run knobs.py first
+far_312	004791f0	Config_ParseLine	525	CODEGEN insn 98%: run knobs.py first
+far_312	007b07c0	sr::Biped::vf88	795	SHAPE +0 bytes, same calls, insn 83%: expression/branch/type shape
+far_313	00491eb0	FindNewestFileInList	332	SHAPE +15 bytes, same calls, insn 70%: expression/branch/type shape
+far_313	00bd2840	std::bad_alloc::ctor_dtor	503	SHAPE -2 bytes, same calls, insn 84%: expression/branch/type shape
+far_313	007d61e0	Obj_UpdateTimedEffects	1062	SHAPE +2 bytes, same calls, insn 84%: expression/branch/type shape
+far_314	00671f90	Timer_GetPerfCounterSeconds	192	LENGTH ours 61 vs 192: missing/extra logic
+far_314	00501420	Vec_ReserveAndAssign	240	FLAGS try default (drop the // FLAGS line); SHAPE -14 bytes, same calls, insn 61%: expression/branch/type shape
+far_314	007d5a60	Wrap_007b5230	415	SHAPE +0 bytes, same calls, insn 81%: expression/branch/type shape
+far_315	00959590	Smooth_AngleTowardTarget	394	SHAPE -1 bytes, same calls, insn 60%: expression/branch/type shape
+far_315	005e3f10	AI_StepAlongPath	1754	CODEGEN insn 86%: run knobs.py first
+far_316	007bf580	sr::srSectorMap::vf33	800	CODEGEN insn 90%: run knobs.py first
+far_316	0074f540	Netlib_ComputeUserScores	1720	CODEGEN insn 94%: run knobs.py first
+far_317	00868bd0	sr::Gust::vf2E	397	SHAPE +0 bytes, same calls, insn 78%: expression/branch/type shape
+far_317	00554760	Mat4_MultiplyTransformPair	1031	CODEGEN insn 86%: run knobs.py first
+far_318	0093dda0	sr::WeaponUpdate::vf0B	211	FLAGS try default (drop the // FLAGS line); LENGTH ours 235 vs 211: missing/extra logic
+far_318	00474380	Session_CreateShadowrunInstance	443	CODEGEN insn 87%: run knobs.py first
+far_318	004cd660	Connect_SetParamValue	370	SHAPE +2 bytes, same calls, insn 49%: expression/branch/type shape
+far_319	00527db0	Adept::CellBlock::vf1D	832	CODEGEN insn 98%: run knobs.py first
+far_319	005750d0	Elemental::ProgressiveIndexedPrimitive::vf13	872	FLAGS try /O2 /Gy /EHsc /arch:SSE2 /MD; CODEGEN insn 96%: run knobs.py first
+far_319	00ba2ef7	Geom_SegmentsIntersect	281	SHAPE -5 bytes, same calls, insn 70%: expression/branch/type shape
+far_320	008b6ef0	Query_FindNearestEntryInRange	685	SHAPE -21 bytes, same calls, insn 91%: expression/branch/type shape
+far_320	008a4980	Str_ParseFormatAndResolve	443	SIZE real 496? (table 443, info.py shows too little); CALLS ours 4 vs 14: inlining/helpers differ
+far_320	0079ffe0	Obj_ReleaseMembers	317	CODEGEN insn 96%: run knobs.py first
+far_321	0086a7f0	sr::Strangle::vf37	694	CODEGEN insn 87%: run knobs.py first
+far_321	0084a9e0	sr::srSquad::ctor_dtor	177	SISTER 0089e140 82%; LENGTH ours 30 vs 177: missing/extra logic; CALLS ours 2 vs 1: inlining/helpers differ
+far_321	004e6750	Vec_Resize8Byte	231	SHAPE +0 bytes, same calls, insn 45%: expression/branch/type shape
+far_322	006f2010	Shell_LoadProfilePaths	642	CODEGEN insn 87%: run knobs.py first
+far_322	0087ba80	Registry_NotifyAndRemove	262	SHAPE -6 bytes, same calls, insn 64%: expression/branch/type shape
+far_322	007fccc0	Order_QueueFormEvent	387	CODEGEN insn 95%: run knobs.py first
+far_323	00944610	Class_UpdateTimersAndState	851	SHAPE -1 bytes, same calls, insn 82%: expression/branch/type shape
+far_323	006b7390	PixelStorm::TracerInstance::vf12	209	FLAGS try default (drop the // FLAGS line); LENGTH ours 172 vs 209: missing/extra logic
+far_323	0086f3d0	sr::Hearing::vf16	1001	CODEGEN insn 87%: run knobs.py first
+far_324	00844260	Ai_SetLevelFromMaxCount	218	SHAPE +9 bytes, same calls, insn 86%: expression/branch/type shape
+far_324	008ced00	sr::Device::vf37	231	LENGTH ours 292 vs 231: missing/extra logic; CALLS ours 0 vs 9: inlining/helpers differ
+far_324	004ebc10	Vec_Resize12Bytes	1029	SHAPE +0 bytes, same calls, insn 82%: expression/branch/type shape
+far_325	00744440	Str_FormatWide	635	SHAPE +0 bytes, same calls, insn 78%: expression/branch/type shape
+far_325	00692da0	PhaseChange_CreateAndLog	465	SHAPE -1 bytes, same calls, insn 73%: expression/branch/type shape
+far_325	0078a5d0	Quad_BuildCornersWithOffset	616	SHAPE +0 bytes, same calls, insn 82%: expression/branch/type shape
+far_326	0069e2a0	PCNetwork::GameClient::ctor_dtor	423	SHAPE +0 bytes, same calls, insn 81%: expression/branch/type shape
+far_326	007234d0	Cache_CleanDynamicEntities	381	FLAGS try default (drop the // FLAGS line); CODEGEN insn 88%: run knobs.py first
+far_326	00987d80	Process_FindByNameSignature	666	CALLS ours 18 vs 19: inlining/helpers differ
+far_327	0042ef40	CPrivateMatchBase::vf03	818	CODEGEN insn 87%: run knobs.py first
+far_327	007bf470	World_UpdateAndDrainEntries	217	SHAPE -9 bytes, same calls, insn 88%: expression/branch/type shape
+far_327	00623570	Scene_UpdateItemsClamp	488	CODEGEN insn 96%: run knobs.py first
+far_328	008f1410	Math_IntersectTwoPlanes	985	SHAPE +0 bytes, same calls, insn 51%: expression/branch/type shape
+far_328	00b866d2	Str16_JoinPathParts	299	CODEGEN insn 94%: run knobs.py first
+far_328	00600080	Ai_SearchGridPaths	1357	SHAPE +0 bytes, same calls, insn 76%: expression/branch/type shape
+far_329	008cfb30	Bone_GetWorldPosition	765	SHAPE +0 bytes, same calls, insn 39%: expression/branch/type shape
+far_329	004af130	Anim::AnimSpeedBlender::vf21	592	SHAPE +0 bytes, same calls, insn 81%: expression/branch/type shape
+far_329	00b94de0	Obj_HandleStateMsg	274	CODEGEN insn 100%: run knobs.py first
+far_330	00ba5d26	Init_ValidateAndApplyConfig	231	SHAPE +6 bytes, same calls, insn 71%: expression/branch/type shape
+far_330	005bff40	gaia::MoverAI::vf7D	216	FLAGS try default (drop the // FLAGS line); SHAPE +0 bytes, same calls, insn 66%: expression/branch/type shape
+far_330	004e5130	std::bad_alloc::ctor_dtor	259	FLAGS try default (drop the // FLAGS line); SHAPE -11 bytes, same calls, insn 74%: expression/branch/type shape
+far_331	007c9db0	Math_QuatMultiply_007c9db0	657	SHAPE +0 bytes, same calls, insn 75%: expression/branch/type shape
+far_331	0046da50	Cache_PushSlotLocked	230	CALLS ours 3 vs 4: inlining/helpers differ
+far_331	00b99534	Xui_CleanupUnusedHandles	202	SIZE real 219? (table 202, info.py shows too little); CALLS ours 11 vs 13: inlining/helpers differ
+far_332	00774070	sr::srAI::vf2E	278	SHAPE -2 bytes, same calls, insn 78%: expression/branch/type shape
+far_332	00659a90	Net_ComputeSendRateBudget	507	CODEGEN insn 96%: run knobs.py first
+far_332	005efb10	Queue_FlushPendingItems	167	LENGTH ours 110 vs 167: missing/extra logic
+far_333	0048a5b0	Pool_ReleaseSlot	176	SHAPE +0 bytes, same calls, insn 63%: expression/branch/type shape
+far_333	009233f0	Class_HandleEvent0x51	627	CODEGEN insn 94%: run knobs.py first
+far_333	00469880	String_AssignFromUtf8	270	SISTER 00469760 82%; SHAPE -5 bytes, same calls, insn 85%: expression/branch/type shape
+far_334	0080ee20	sr::Bot_TakeCover::ctor_dtor	285	SHAPE +0 bytes, same calls, insn 45%: expression/branch/type shape
+far_334	004b7c10	Registry_UnregisterObject	372	SHAPE +4 bytes, same calls, insn 79%: expression/branch/type shape
+far_334	008e8270	Phys_RayCastHitTest	205	FLAGS try default (drop the // FLAGS line); LENGTH ours 240 vs 205: missing/extra logic; CALLS ours 8 vs 6: inlining/helpers differ
+far_335	008874a0	Connect::ParamErrorBase::ctor_dtor	765	SIZE real 807? (table 765, info.py shows too little); CODEGEN insn 88%: run knobs.py first
+far_335	008139f0	gaia::AIMap_PositionInfo::ctor_dtor	1322	CODEGEN insn 88%: run knobs.py first
+far_336	008b3370	Class_AdvanceTimerWrap	254	SHAPE +2 bytes, same calls, insn 51%: expression/branch/type shape
+far_336	0076d8e0	sr::ControllerProfile::vf11	732	CODEGEN insn 98%: run knobs.py first
+far_336	004708e0	Map_LookupAndCopyKey	207	SIZE real 251? (table 207, info.py shows too little); SHAPE +0 bytes, same calls, insn 81%: expression/branch/type shape
+far_337	00923210	Ai_ApplyPathHits	473	CODEGEN insn 89%: run knobs.py first
+far_337	00660c30	Netlib::UserIdentifier::ctor_dtor	296	SHAPE +1 bytes, same calls, insn 80%: expression/branch/type shape
+far_337	0093dcf0	sr::WeaponUpdate::vf05	170	FLAGS try default (drop the // FLAGS line); SHAPE +7 bytes, same calls, insn 77%: expression/branch/type shape
+far_338	007ad6c0	Math_ComputeAngleFromVector	175	SHAPE -1 bytes, same calls, insn 51%: expression/branch/type shape
+far_338	008cb5a0	sr::BipedGlue::vf37	337	SHAPE -10 bytes, same calls, insn 70%: expression/branch/type shape
+far_338	005156a0	Xform_UpdateWorldMatrix	1148	SHAPE +0 bytes, same calls, insn 54%: expression/branch/type shape
+far_339	00bd11a0	Texture_LoadVolumeFromMemory	212	SIZE real 763? (table 212, info.py shows too little); SHAPE +0 bytes, same calls, insn 56%: expression/branch/type shape
+far_339	0089b630	std::bad_alloc::ctor_dtor	359	SISTER 00619dd0 78%; CODEGEN insn 100%: run knobs.py first
+far_339	008e1790	sr::VTV::vf61	797	SISTER 0096de50 76%; CODEGEN insn 87%: run knobs.py first
+far_340	00443a60	Netlib_InitMonikerRange	190	FLAGS try /O2 /Gy /EHsc /arch:SSE2 /MD; SHAPE +0 bytes, same calls, insn 71%: expression/branch/type shape
+far_340	0046dc70	std::bad_alloc::ctor_dtor	298	FLAGS try default (drop the // FLAGS line); CALLS ours 6 vs 7: inlining/helpers differ
+far_340	00b9cbc9	FUN_00b9cbc9	481	FLAGS try /O1 /Gy; CODEGEN insn 93%: run knobs.py first
+far_341	009427d0	Player_UpdateSpeedScale	428	SHAPE +8 bytes, same calls, insn 82%: expression/branch/type shape
+far_341	005df1b0	Collide_ComputeTimeToContact	1153	SHAPE +0 bytes, same calls, insn 82%: expression/branch/type shape
+far_342	006084b0	Render_DrawTileGlyph	424	SHAPE +0 bytes, same calls, insn 72%: expression/branch/type shape
+far_342	00884840	sr::Phenomena::ctor_dtor	229	SHAPE +0 bytes, same calls, insn 79%: expression/branch/type shape
+far_342	0081f470	sr::State_Fire::ctor_dtor	665	SHAPE +0 bytes, same calls, insn 64%: expression/branch/type shape
+far_343	008c9140	Check_AllPlayersMeetThreshold	223	SHAPE +0 bytes, same calls, insn 59%: expression/branch/type shape
+far_343	005956c0	std::bad_alloc::ctor_dtor	540	CODEGEN insn 91%: run knobs.py first
+far_343	004f89b0	Bvh_TraverseRayCallback	1001	CODEGEN insn 93%: run knobs.py first
+far_344	00649b90	Net_UpdateClockSkew	1162	SHAPE +0 bytes, same calls, insn 81%: expression/branch/type shape
+far_344	0042b570	State_TryAdvanceToLoading	351	CODEGEN insn 95%: run knobs.py first
+far_345	0064a9e0	Netlib::DyconetConnectionIndex::ctor_dtor	1077	SHAPE +0 bytes, same calls, insn 65%: expression/branch/type shape
+far_345	00541e10	Elemental::Camera::ctor_dtor	752	CODEGEN insn 97%: run knobs.py first
+far_346	005954d0	std::bad_alloc::ctor_dtor	483	CODEGEN insn 91%: run knobs.py first
+far_346	0046dda0	std::bad_alloc::ctor_dtor	318	FLAGS try default (drop the // FLAGS line); SHAPE +0 bytes, same calls, insn 67%: expression/branch/type shape
+far_346	0045ab90	Netlib_RemapEntryIndices	239	FLAGS try /O2 /Gy /EHsc /arch:SSE2 /MD; SHAPE -10 bytes, same calls, insn 70%: expression/branch/type shape
+far_347	007b6800	Handles_CallVtbl64Both	393	SHAPE +2 bytes, same calls, insn 65%: expression/branch/type shape
+far_347	005d9920	Grid_FindNextCellIndex	215	SHAPE +3 bytes, same calls, insn 72%: expression/branch/type shape
+far_347	006c38b0	PixelStorm::ProjectionComponent::vf13	1042	SHAPE +0 bytes, same calls, insn 84%: expression/branch/type shape
+far_348	008f6910	Obj_ResolveOrCreateLinked	316	SHAPE +0 bytes, same calls, insn 82%: expression/branch/type shape
+far_348	004ba020	NodeList_Append	313	SHAPE +0 bytes, same calls, insn 77%: expression/branch/type shape
+far_348	00b8239a	Path_JoinWideStrings	298	CODEGEN insn 98%: run knobs.py first
+far_349	00431410	CPrivateMatch_Setup_Advanced::vf03	295	CODEGEN insn 88%: run knobs.py first
+far_349	005ab770	gaia::Action_Counter::vf32	167	SIZE real 320? (table 167, info.py shows too little); CALLS ours 5 vs 8: inlining/helpers differ
+far_349	008507b0	Ai_BuildCandidateSet	1199	FLAGS try default (drop the // FLAGS line); SISTER 00850310 79%; CODEGEN insn 98%: run knobs.py first
+far_350	00786fc0	Cfg_ComputeLimitAndApply	468	CODEGEN insn 94%: run knobs.py first
+far_350	00693650	PCNetwork::PartyConnection::ctor_dtor	186	SHAPE +5 bytes, same calls, insn 76%: expression/branch/type shape
+far_350	007a0950	Interact_TryApplyByFlags	369	SHAPE +3 bytes, same calls, insn 84%: expression/branch/type shape
+far_351	00863720	Budget_ConsumeAvailable	289	SHAPE -10 bytes, same calls, insn 79%: expression/branch/type shape
+far_351	0055ebe0	Elemental::ShaderBall::vf02	211	SHAPE -3 bytes, same calls, insn 72%: expression/branch/type shape
+far_351	0046b9c0	Class_InitLockBuckets	257	SHAPE +0 bytes, same calls, insn 62%: expression/branch/type shape
+far_352	0054b280	Geom_SmoothFalloffDistance	419	SHAPE +0 bytes, same calls, insn 79%: expression/branch/type shape
+far_352	00448d10	Vignette1::vf03	292	CODEGEN insn 95%: run knobs.py first
+far_352	00807790	sr::Bot_Melee::vf3B	418	CODEGEN insn 93%: run knobs.py first
+far_353	00978310	Renderer_CopySlotState	259	SHAPE +9 bytes, same calls, insn 94%: expression/branch/type shape
+far_353	004de0e0	Audio_FlushRtpcList	134	FLAGS try /O2 /Gy /EHsc /arch:SSE2 /MD; SHAPE +9 bytes, same calls, insn 85%: expression/branch/type shape
+far_353	00b92daa	Texture_QuerySize	1128	FLAGS try /O1 /Oy- /Gy; SHAPE +0 bytes, same calls, insn 73%: expression/branch/type shape
+far_354	00661820	Netlib_PumpPendingQueue	437	CODEGEN insn 87%: run knobs.py first
+far_354	005a7030	Obj_AttachLookupChild	201	SHAPE +5 bytes, same calls, insn 71%: expression/branch/type shape
+far_354	008372a0	sr::State_Combat::vf36	205	CODEGEN insn 95%: run knobs.py first
+far_355	0064e0d0	Netlib::PortAddress::ctor_dtor	404	CODEGEN insn 86%: run knobs.py first
+far_355	005d5b00	Session_BuildAndSubmitQuery	509	SHAPE +0 bytes, same calls, insn 70%: expression/branch/type shape
+far_355	005678b0	std::bad_alloc::ctor_dtor	793	FLAGS try default (drop the // FLAGS line); CODEGEN insn 96%: run knobs.py first
+far_356	00886960	std::bad_alloc::ctor_dtor	660	FLAGS try default (drop the // FLAGS line); CODEGEN insn 96%: run knobs.py first
+far_356	00579040	Sort_InsertionRecords16	131	LENGTH ours 167 vs 131: missing/extra logic
+far_356	00860cb0	Obj_HashSignature	275	CODEGEN insn 93%: run knobs.py first
+far_357	00976d30	Ordinal_InitResourceLinks	240	CODEGEN insn 96%: run knobs.py first
+far_357	00866780	Obj_SetFieldOnAllNodes	142	SHAPE +1 bytes, same calls, insn 36%: expression/branch/type shape
+far_357	0042eaf0	CPrivateMatchXboxLive::vf12	161	CODEGEN insn 85%: run knobs.py first
+far_358	00691860	PortAddr_DtorCookie	222	SHAPE +0 bytes, same calls, insn 75%: expression/branch/type shape
+far_358	006b6290	PixelStorm::HighCapacityRenderer::ctor_dtor	635	CODEGEN insn 98%: run knobs.py first
+far_358	0052b4a0	Snapshot_BuildAndDispatch	189	SHAPE +0 bytes, same calls, insn 50%: expression/branch/type shape
+far_359	0046189e	Table_FindEntryIndex	126	CALLS ours 1 vs 0: inlining/helpers differ
+far_359	0069da20	Netlib::KeyPair::ctor_dtor	737	CODEGEN insn 87%: run knobs.py first
+far_359	00ba90f7	HashTable_FindOrInsertWord	156	CODEGEN insn 91%: run knobs.py first
+far_360	004d31e0	Pool_FlushSLists	193	SHAPE +6 bytes, same calls, insn 99%: expression/branch/type shape
+far_360	00647e70	Netlib::DyconetConnectionIndex::ctor_dtor	967	CODEGEN insn 92%: run knobs.py first
+far_360	00491800	Pool_TryTakeFreeBlock	230	CODEGEN insn 85%: run knobs.py first
+far_361	0067db50	PCNetwork::WrapperMessage::ctor_dtor	445	CODEGEN insn 89%: run knobs.py first
+far_361	00429190	CSRMainMenu::vf0C	291	SHAPE +2 bytes, same calls, insn 80%: expression/branch/type shape
+far_361	006adb73	Ctx_FindMatchingEntry	119	SHAPE +1 bytes, same calls, insn 85%: expression/branch/type shape
+far_362	00664580	Sprocket_ComputeBandwidthDelay	784	SHAPE +0 bytes, same calls, insn 77%: expression/branch/type shape
+far_362	00585340	Table_LookupLocked	168	SHAPE -1 bytes, same calls, insn 42%: expression/branch/type shape
+far_362	00bb49d0	Table_LookupCodeRange	226	FLAGS try /O1 /Gy; CODEGEN insn 88%: run knobs.py first
+far_363	00822a00	sr::State_Berserk::vf32	439	CODEGEN insn 96%: run knobs.py first
+far_363	00561990	List_ForEachFilteredRemove	206	SHAPE +0 bytes, same calls, insn 62%: expression/branch/type shape
+far_363	00b9c64e	Query_MinMaxInRange	266	CODEGEN insn 98%: run knobs.py first
+far_364	004e0f40	Sound_PostEventWithMaterial	297	CODEGEN insn 92%: run knobs.py first
+far_364	00b85370	Sync_ApplyAllPending	188	SHAPE +5 bytes, same calls, insn 60%: expression/branch/type shape
+far_364	00483ad0	Registry_LockFindEntry	168	CODEGEN insn 90%: run knobs.py first
+far_365	008632d0	Bits_ComputeRangeSet	186	SHAPE +0 bytes, same calls, insn 25%: expression/branch/type shape
+far_365	0087aad0	List_RemoveByHandleId	200	SHAPE +4 bytes, same calls, insn 60%: expression/branch/type shape
+far_365	00b89730	Visibility_TestBoxTransform	199	FLAGS try /O1 /Gy; SHAPE -6 bytes, same calls, insn 81%: expression/branch/type shape
+far_366	00755460	PlayerList_CopyNames	485	CODEGEN insn 89%: run knobs.py first
+far_366	004d12f0	Buf16_ResetResize	237	CODEGEN insn 95%: run knobs.py first
+far_366	005efdb0	Angle_ToOctant	209	SHAPE +5 bytes, same calls, insn 62%: expression/branch/type shape
+far_367	004f4c10	Timer_UpdateRates	107	SHAPE -9 bytes, same calls, insn 71%: expression/branch/type shape
+far_367	00866d50	Map_EraseByKey	299	SHAPE +0 bytes, same calls, insn 57%: expression/branch/type shape
+far_367	00472e20	Str_FormatVarArgsFromRes	129	SHAPE +6 bytes, same calls, insn 75%: expression/branch/type shape
+far_368	00630310	Audio_ResetStateToFour	138	SHAPE +4 bytes, same calls, insn 63%: expression/branch/type shape
+far_368	0046db40	Pool_LinkNodeLocked	242	SHAPE +22 bytes, same calls, insn 78%: expression/branch/type shape
+far_368	00877820	std::bad_alloc::ctor_dtor	752	SHAPE +2 bytes, same calls, insn 70%: expression/branch/type shape
+far_369	0058dfc0	gaia::gaiaMission::vf14	726	CODEGEN insn 93%: run knobs.py first
+far_369	00b7e991	Anim_SelectKeyframeByTime	541	FLAGS try /O1 /Gy; CODEGEN insn 93%: run knobs.py first
+far_369	00465c20	Text_ParseMarkupTokens	725	FLAGS try default (drop the // FLAGS line); SHAPE +0 bytes, same calls, insn 79%: expression/branch/type shape
+far_370	00432700	CRace::vf03	247	CALLS ours 11 vs 10: inlining/helpers differ
+far_370	004994c0	IO::MemoryMappedFileReadCommand::ctor_dtor	211	FLAGS try default (drop the // FLAGS line); SHAPE -3 bytes, same calls, insn 73%: expression/branch/type shape
+far_370	004c6fc0	Init_ZeroAndInvoke	146	CALLS ours 2 vs 1: inlining/helpers differ
+far_371	007696b0	Scan_FindUniqueActiveObj	296	SHAPE +12 bytes, same calls, insn 87%: expression/branch/type shape
+far_371	005ea3d0	gaia::AIMap_PositionInfo::ctor_dtor	643	CODEGEN insn 97%: run knobs.py first
+far_371	00940f80	Slots_CountValidEntries	145	SHAPE +1 bytes, same calls, insn 77%: expression/branch/type shape
+far_372	007c2f30	sr::humanPlayer::vf31	180	SHAPE +1 bytes, same calls, insn 68%: expression/branch/type shape
+far_372	00b84c52	Entry_LockedUpdateChecked	156	SHAPE +1 bytes, same calls, insn 56%: expression/branch/type shape
+far_372	0086e330	sr::TreeOfLife::vf2F	336	CODEGEN insn 89%: run knobs.py first
+far_373	006fa680	Class_RemoveValueLocked	101	CALLS ours 3 vs 2: inlining/helpers differ
+far_373	007c82c0	Actor_ResetStateFields	841	CODEGEN insn 95%: run knobs.py first
+far_373	0066d180	Ring_BuildOccupancyBits	110	SHAPE +8 bytes, same calls, insn 43%: expression/branch/type shape
+far_374	007dfa10	sr::GhostModel::ctor_dtor	671	CODEGEN insn 96%: run knobs.py first
+far_374	00818da0	sr::Bot_Minion::vf32	456	CODEGEN insn 93%: run knobs.py first
+far_374	0055ddc0	Buf_ReserveGrow	494	SHAPE +0 bytes, same calls, insn 75%: expression/branch/type shape
+far_375	00bb6ed4	Buf_ReserveRingSlot	120	CODEGEN insn 88%: run knobs.py first
+far_375	00533a30	DirectX::Rasterizer::vf02	315	CODEGEN insn 97%: run knobs.py first
+far_375	00664490	Timer_UpdateAndCheckDue	234	CODEGEN insn 98%: run knobs.py first
+far_376	007ef5d0	Vector16_CopyAssign	210	FLAGS try /O2 /Gy /EHsc /arch:SSE2 /MD; SHAPE +3 bytes, same calls, insn 72%: expression/branch/type shape
+far_376	0098b1b0	Cpu_HasSse2	119	SIZE real 181? (table 119, info.py shows too little); FLAGS try default (drop the // FLAGS line); LENGTH ours 242 vs 119: missing/extra logic
+far_376	008e5680	Obj_RemoveMatchingFromList	167	SHAPE +8 bytes, same calls, insn 86%: expression/branch/type shape
+far_377	00526ae0	Connect::ParamErrorBase::ctor_dtor	513	CODEGEN insn 89%: run knobs.py first
+far_377	0042d010	CPrivateLobby::vf12	714	CODEGEN insn 90%: run knobs.py first
+far_377	008647d0	std::bad_alloc::ctor_dtor	596	FLAGS try default (drop the // FLAGS line); CODEGEN insn 93%: run knobs.py first
+far_378	0093e4b0	sr::WeaponUpdate::vf06	719	CODEGEN insn 90%: run knobs.py first
+far_378	00895eb0	Lookup_ApplyInstanceAction	735	CODEGEN insn 89%: run knobs.py first
+far_378	00889a50	Orbit_ComputeOffsetFromAngle	716	CODEGEN insn 93%: run knobs.py first
+far_379	00b9ce0c	Obj_CreateRecordAndLink	139	CODEGEN insn 96%: run knobs.py first
+far_379	005dc230	Layout_TryPlaceItem	309	SHAPE +7 bytes, same calls, insn 86%: expression/branch/type shape
+far_379	004bdc80	Pool_AcquireSlotLocked	232	CODEGEN insn 92%: run knobs.py first
+far_380	00b77a9a	Resource_ResolveHandle	165	SHAPE -4 bytes, same calls, insn 50%: expression/branch/type shape
+far_380	00566d40	Text_CountDisplayChars	117	FLAGS try default (drop the // FLAGS line); CODEGEN insn 92%: run knobs.py first
+far_380	00677fc0	Compat_LoadGraphicsSettings	667	CODEGEN insn 98%: run knobs.py first
+far_381	007759d0	Cleanup_CallsAndFree	503	CODEGEN insn 93%: run knobs.py first
+far_381	0072b450	List_FlushExpiredEntries	300	FLAGS try default (drop the // FLAGS line); CODEGEN insn 96%: run knobs.py first
+far_381	00693370	Netlib::UserIdentifier::ctor_dtor	714	CODEGEN insn 99%: run knobs.py first
+far_382	00694860	Netlib::DyconetConnectionIdentifier::ctor_dtor	685	SHAPE +0 bytes, same calls, insn 74%: expression/branch/type shape
+far_382	00519860	Input_SetSlotBitOrValue	108	SHAPE +1 bytes, same calls, insn 75%: expression/branch/type shape
+far_382	007785e0	Lookup_FloatPairEntry	111	SISTER 00778540 81%; SHAPE +0 bytes, same calls, insn 72%: expression/branch/type shape
+far_383	00517ec0	Obj_SetSlotFlagOrValue	108	SHAPE +1 bytes, same calls, insn 75%: expression/branch/type shape
+far_383	00537620	DirectX::Rasterizer::vf40	357	CODEGEN insn 85%: run knobs.py first
+far_383	0066c9a0	Net_OnPacketAcked	363	SHAPE +0 bytes, same calls, insn 66%: expression/branch/type shape
+far_384	008fbae0	Body_UpdateFromSource	237	SHAPE +0 bytes, same calls, insn 62%: expression/branch/type shape
+far_384	00421e70	GameState_Update	189	CODEGEN insn 88%: run knobs.py first
+far_384	0048a0c0	std::bad_alloc::ctor_dtor	487	CODEGEN insn 87%: run knobs.py first
+far_385	008d0830	Hud_UpdatePlayerStatus	405	CODEGEN insn 97%: run knobs.py first
+far_385	005e7ff0	Cfg_ParseIntLine	95	SHAPE -2 bytes, same calls, insn 66%: expression/branch/type shape
+far_385	006511a0	Netlib::PipeMessageClass<Netlib::ReplicationMessage>::CreateMessage	111	SISTER 006430e0 78%; SHAPE -5 bytes, same calls, insn 78%: expression/branch/type shape
+far_386	007fca00	sr::srEvent::vf58	693	CODEGEN insn 95%: run knobs.py first
+far_386	00554220	Lookup_GetValueOrZero	101	SHAPE -5 bytes, same calls, insn 73%: expression/branch/type shape
+far_386	00489fb0	IO::Resource::ctor_dtor	268	CODEGEN insn 85%: run knobs.py first
+far_387	0098a210	__get_sse2_info	96	LENGTH ours 127 vs 96: missing/extra logic
+far_387	00ba8d95	Table_BuildChunkedEntries	332	SHAPE +0 bytes, same calls, insn 82%: expression/branch/type shape
+far_387	0084b4b0	Handle_FindOrAllocate	619	FLAGS try default (drop the // FLAGS line); CODEGEN insn 93%: run knobs.py first
+far_388	006fb7e0	Obj_CopyRecordSpan	88	SHAPE +4 bytes, same calls, insn 16%: expression/branch/type shape
+far_388	00489080	Pool_TryAcquireSlot	107	SHAPE +2 bytes, same calls, insn 43%: expression/branch/type shape
+far_388	008c6400	sr::srBipedAnimStateEngine::vf15	171	CODEGEN insn 94%: run knobs.py first
+far_389	0055dd30	Global_FreeListHead	140	CODEGEN insn 97%: run knobs.py first
+far_389	00b8bb11	Xui_HandleEvent	295	FLAGS try /O1 /Oy- /Gy; CODEGEN insn 98%: run knobs.py first
+far_389	006ff620	AreaCache_QueryAndDispatch	492	SHAPE +1 bytes, same calls, insn 78%: expression/branch/type shape
+far_390	00664e20	Netlib::PortAddress::ctor_dtor	149	SHAPE +0 bytes, same calls, insn 78%: expression/branch/type shape
+far_390	00636b90	Mem_CompareBytesN_00636b90	142	SHAPE -4 bytes, same calls, insn 45%: expression/branch/type shape
+far_390	00604010	Container_RebuildFromList	404	CODEGEN insn 97%: run knobs.py first
+far_391	00b8a5b2	Xui_CommitBinding	304	SHAPE +3 bytes, same calls, insn 82%: expression/branch/type shape
+far_391	00ba2151	Timer_StartTimedFade	89	SHAPE +12 bytes, same calls, insn 47%: expression/branch/type shape
+far_391	005ea290	Vec3_ComputeDistance	191	SHAPE +0 bytes, same calls, insn 85%: expression/branch/type shape
+far_392	0073e1f0	sr::XUIAlertCommand::ctor_dtor	132	CODEGEN insn 96%: run knobs.py first
+far_392	00744790	Players_CollectEligibleNames	426	SHAPE +0 bytes, same calls, insn 72%: expression/branch/type shape
+far_392	008c3080	Anim_SetStateWithOverride	187	CALLS ours 1 vs 2: inlining/helpers differ
+far_393	00632720	Net_ClosePortsAndSockets	91	FLAGS try default (drop the // FLAGS line); SHAPE -10 bytes, same calls, insn 50%: expression/branch/type shape
+far_393	006c1a10	Flags_SetBitOrClearIdx	79	SHAPE -6 bytes, same calls, insn 68%: expression/branch/type shape
+far_393	00b9e169	Obj_SetFieldAndRefresh	125	FLAGS try /O1 /Gy; CODEGEN insn 98%: run knobs.py first
+far_394	00b91c5f	Obj_InitDefaultState	468	SHAPE +0 bytes, same calls, insn 79%: expression/branch/type shape
+far_394	00bb6ca5	Geom_TransformPoints	281	CODEGEN insn 99%: run knobs.py first
+far_394	0062e530	TlsPool_AllocBlock	406	CODEGEN insn 91%: run knobs.py first
+far_395	0073e160	sr::XUIAlertCommand::ctor_dtor	132	CODEGEN insn 96%: run knobs.py first
+far_395	007d93c0	Handler_DispatchById	258	SHAPE +4 bytes, same calls, insn 81%: expression/branch/type shape
+far_395	0069d900	Adept_NetworkInit	287	CODEGEN insn 87%: run knobs.py first
+far_396	0062ffe0	Audio_FindSlotForObject	201	CODEGEN insn 96%: run knobs.py first
+far_396	00490fe0	Generic::TextLogger::vf01	507	FLAGS try default (drop the // FLAGS line); CALLS ours 24 vs 23: inlining/helpers differ
+far_396	007c49f0	sr::humanPlayer::vf48	352	SHAPE +0 bytes, same calls, insn 78%: expression/branch/type shape
+far_397	00641860	NetUser_SetPortAddress	110	SHAPE +1 bytes, same calls, insn 75%: expression/branch/type shape
+far_397	00444680	CStats::vf12	684	CODEGEN insn 86%: run knobs.py first
+far_397	0069d700	CritList_PruneExpired	164	SHAPE +0 bytes, same calls, insn 73%: expression/branch/type shape
+far_398	0064cf00	Netlib::DyconetConnection::vf16	401	CODEGEN insn 87%: run knobs.py first
+far_398	00701480	sr::srLightManager::vf15	442	CODEGEN insn 97%: run knobs.py first
+far_398	00900070	sr::HUDNavPoint::vf0F	434	CODEGEN insn 94%: run knobs.py first
+far_399	00981d40	sr::BipedPositionUpdate::ctor_dtor	273	CODEGEN insn 94%: run knobs.py first
+far_399	00662c00	Session_UpdateSlotState	124	CODEGEN insn 87%: run knobs.py first
+far_399	007731f0	sr::srAI::vf90	198	CODEGEN insn 93%: run knobs.py first
+far_400	00ba32ce	Xui_InitBoundsDefaults	91	SHAPE -2 bytes, same calls, insn 52%: expression/branch/type shape
+far_400	0077d7f0	Actor_SetActiveState	287	SHAPE -7 bytes, same calls, insn 89%: expression/branch/type shape
+far_400	00922570	Table_SetEntryFlagInverted_00922570	70	SHAPE -2 bytes, same calls, insn 36%: expression/branch/type shape
+far_401	006320c0	Net_BuildMachineMoniker	398	SHAPE +1 bytes, same calls, insn 85%: expression/branch/type shape
+far_401	00485b10	Connect::ParamErrorBase::ctor_dtor	85	FLAGS try /O2 /Gy /EHsc /arch:SSE2 /MD; SISTER 00483390 93%; LENGTH ours 61 vs 85: missing/extra logic
+far_401	0066d110	Buffer_SetRangeResize	105	SHAPE -5 bytes, same calls, insn 90%: expression/branch/type shape
+far_402	007d46b0	sr::Biped::vfB0	334	CODEGEN insn 97%: run knobs.py first
+far_402	0084e570	sr::teamp_defend::vf36	360	SIZE real 464? (table 360, info.py shows too little); CALLS ours 4 vs 11: inlining/helpers differ
+far_402	00b7478e	Str16_Compare	65	LENGTH ours 13 vs 65: missing/extra logic
+far_403	0058dde0	Record12_CopyForward	52	FLAGS try default (drop the // FLAGS line); SHAPE +0 bytes, same calls, insn 22%: expression/branch/type shape
+far_403	0046a800	Str_LowerAndTrimBrace	316	CODEGEN insn 98%: run knobs.py first
+far_403	0050d340	Entity_ResolveSourceRef	307	FLAGS try /O2 /Gy /EHsc /arch:SSE2 /MD; CALLS ours 9 vs 8: inlining/helpers differ
+far_404	00667f30	Netlib::UserIdentifier::ctor_dtor	98	SHAPE +1 bytes, same calls, insn 71%: expression/branch/type shape
+far_404	0048fe10	BitStream_ReadBits	237	SHAPE +0 bytes, same calls, insn 82%: expression/branch/type shape
+far_404	0093db00	sr::WeaponUpdate::vf03	485	FLAGS try default (drop the // FLAGS line); CODEGEN insn 95%: run knobs.py first
+far_405	00923100	Obj_DispatchOnMessage53	270	SHAPE +0 bytes, same calls, insn 73%: expression/branch/type shape
+far_405	0096e2c0	StrTable_FindByKey	138	CODEGEN insn 87%: run knobs.py first
+far_405	008c6240	sr::srBipedAnimStateEngine::vf11	146	CODEGEN insn 94%: run knobs.py first
+far_406	00912640	sr::HUDBinding::vf0E	322	CODEGEN insn 98%: run knobs.py first
+far_406	00562f10	Render_SetupFPAndDispatch	227	CODEGEN insn 99%: run knobs.py first
+far_406	006300b0	Sound_FindSlotForSource	194	CODEGEN insn 96%: run knobs.py first
+far_407	005c0020	Unit_CheckDistanceThreshold	223	SHAPE +0 bytes, same calls, insn 67%: expression/branch/type shape
+far_407	00ba808a	List_FindMatchAddRef	66	FLAGS try /O1 /Oy- /Gy; CODEGEN insn 88%: run knobs.py first
+far_407	008b9ea0	Table_UpdateEntryFromQuery	228	CODEGEN insn 98%: run knobs.py first
+far_408	007fd4b0	sr::srEvent::vf15	149	SHAPE +0 bytes, same calls, insn 42%: expression/branch/type shape
+far_408	008c5570	State_IsInActionRange	170	CODEGEN insn 99%: run knobs.py first
+far_408	0065ed60	Str_FormatAppend	66	SHAPE -2 bytes, same calls, insn 64%: expression/branch/type shape
+far_409	007d9550	Container_ValidateKeyOrThrow	142	SHAPE -1 bytes, same calls, insn 58%: expression/branch/type shape
+far_409	008dc3e0	AI_PickNearbyTarget	415	SHAPE -11 bytes, same calls, insn 94%: expression/branch/type shape
+far_409	00485450	Str_LoadResource6bCached	352	SHAPE +0 bytes, same calls, insn 80%: expression/branch/type shape
+far_410	00662e10	Sprocket_DeregisterMachine	326	CODEGEN insn 93%: run knobs.py first
+far_410	0077bcb0	sr::srPlayer::vf11	174	CODEGEN insn 96%: run knobs.py first
+far_410	00b82549	UI_SetControlState	276	CODEGEN insn 92%: run knobs.py first
+far_411	00baac56	Text_SplitRangeChunks	355	SHAPE +0 bytes, same calls, insn 82%: expression/branch/type shape
+far_411	0069d440	Class_FindByName	133	CODEGEN insn 95%: run knobs.py first
+far_411	004e3db0	Class_SetValueLocked	66	SISTER 0049d030 86%; SHAPE -1 bytes, same calls, insn 61%: expression/branch/type shape
+far_412	00b7556c	Handle_ResolveTableEntry	105	SHAPE -2 bytes, same calls, insn 85%: expression/branch/type shape
+far_412	007a7260	sr::srLightManager::vf01	431	CODEGEN insn 93%: run knobs.py first
+far_412	004e6270	Adept::GameType::vf22	66	SHAPE -1 bytes, same calls, insn 62%: expression/branch/type shape
+far_413	00489700	Mapping_EnterAndRemap	255	SHAPE +0 bytes, same calls, insn 83%: expression/branch/type shape
+far_413	00b75505	Resource_GetByHandle	103	SHAPE -2 bytes, same calls, insn 84%: expression/branch/type shape
+far_413	008dc580	Prop_ReadFloat0x284	80	SISTER 0090c970 81%; SHAPE -10 bytes, same calls, insn 96%: expression/branch/type shape
+far_414	00473750	Str_SanitizePathChars	284	CODEGEN insn 88%: run knobs.py first
+far_414	00490670	Queue_PushBytesThreadSafe	209	SHAPE +0 bytes, same calls, insn 85%: expression/branch/type shape
+far_414	00bcaeb0	Obj_InitPairRecord	221	CODEGEN insn 91%: run knobs.py first
+far_415	008eb3d0	sr::Damage::ctor_dtor	182	CODEGEN insn 96%: run knobs.py first
+far_415	00bb4ef2	Stream_ReadRangeIntoBuffer	260	FLAGS try /O1 /Oy- /Gy; CODEGEN insn 86%: run knobs.py first
+far_415	00b7563a	Handle_ResolveSlot	89	CODEGEN insn 92%: run knobs.py first
+far_416	0053a920	Draw_SubmitColoredQuad	438	FLAGS try default (drop the // FLAGS line); CODEGEN insn 97%: run knobs.py first
+far_416	00455100	Class_CopyStateFrom	85	SHAPE -5 bytes, same calls, insn 67%: expression/branch/type shape
+far_416	0042c710	CPublicLobby::vf14	167	CODEGEN insn 92%: run knobs.py first
+far_417	00655830	Netlib::CMessageBasedQosProber::vf06	300	CODEGEN insn 96%: run knobs.py first
+far_417	0063a1a0	List_FindByName	80	SHAPE +2 bytes, same calls, insn 74%: expression/branch/type shape
+far_417	004679f0	Str_LocalizeDecimalSeparator	225	CODEGEN insn 86%: run knobs.py first
+far_418	004b5ca0	Hash_RotateSumBytes	65	SHAPE +0 bytes, same calls, insn 28%: expression/branch/type shape
+far_418	00b75129	Handle_ResolveStatus	88	FLAGS try /O1 /Oy- /Gy; CODEGEN insn 92%: run knobs.py first
+far_418	0043cae0	Lookup_GetEntryCount	97	SHAPE +2 bytes, same calls, insn 54%: expression/branch/type shape
+far_419	00744dc0	Vec_GetEntryField18	68	SHAPE -6 bytes, same calls, insn 31%: expression/branch/type shape
+far_419	0067dd10	PCNetwork::WrapperMessage::ctor_dtor	349	SHAPE +0 bytes, same calls, insn 76%: expression/branch/type shape
+far_419	0060bed0	Vec4_LerpFromTable	247	CODEGEN insn 96%: run knobs.py first
+far_420	00866120	Test_WithinDistanceAndAngle	388	CODEGEN insn 96%: run knobs.py first
+far_420	00953280	sr::srAIEntity::vf06	180	SHAPE +0 bytes, same calls, insn 78%: expression/branch/type shape
+far_420	007a1040	Connect::ParamErrorBase::ctor_dtor	344	CODEGEN insn 93%: run knobs.py first
+far_421	00488d50	Table_LookupHandle	96	SHAPE -4 bytes, same calls, insn 81%: expression/branch/type shape
+far_421	007c27e0	Obj_SetOwnerFromHandleAndReset	109	CODEGEN insn 94%: run knobs.py first
+far_421	0087d360	Actor_GetInteractionState	295	SHAPE +0 bytes, same calls, insn 76%: expression/branch/type shape
+far_422	0051cab0	Connect::ParamErrorBase::ctor_dtor	395	SHAPE +0 bytes, same calls, insn 79%: expression/branch/type shape
+far_422	00b77d8f	Pipeline_CallByNameCode	91	CODEGEN insn 88%: run knobs.py first
+far_422	007d02e0	AppState_LoadPostGame	275	SISTER 00786d00 77%; CODEGEN insn 94%: run knobs.py first
+far_423	007dfec0	sr::StrangleModel::ctor_dtor	166	SHAPE +8 bytes, same calls, insn 95%: expression/branch/type shape
+far_423	00b86f12	List_ReleaseAllLocked	66	SHAPE -2 bytes, same calls, insn 79%: expression/branch/type shape
+far_423	00740f40	Vector_RemoveMatchingPairs	68	CODEGEN insn 85%: run knobs.py first
+far_424	005b1920	gaia::Condition_IsWithin::vf36	106	SHAPE -8 bytes, same calls, insn 97%: expression/branch/type shape
+far_424	0093c0b0	Netlib_SetClientAudioMask	332	CODEGEN insn 98%: run knobs.py first
+far_424	005c7950	gaia::Encounter::vf68	326	CODEGEN insn 96%: run knobs.py first
+far_425	008865e0	RingBuffer_PushSample	271	CODEGEN insn 85%: run knobs.py first
+far_425	00b75b31	FUN_00b75b31	99	CODEGEN insn 90%: run knobs.py first
+far_425	00baabd1	Text_ReadBlockAtOffset	133	CODEGEN insn 92%: run knobs.py first
+far_426	00679630	Timer_GetMilliseconds	77	LENGTH ours 56 vs 77: missing/extra logic; CALLS ours 3 vs 2: inlining/helpers differ
+far_426	00b87a87	Xui_RegisterObjectByName	265	FLAGS try /O1 /Gy; SHAPE +0 bytes, same calls, insn 65%: expression/branch/type shape
+far_426	00bc8190	Interp_LerpVec3ByRatio	263	CODEGEN insn 94%: run knobs.py first
+far_427	00671ab0	Timer_QueryFrequency	93	FLAGS try default (drop the // FLAGS line); CALLS ours 4 vs 1: inlining/helpers differ
+far_427	005d9170	Grid_GetCellIndex	74	CODEGEN insn 95%: run knobs.py first
+far_427	004bee30	Quat_Normalize	299	CODEGEN insn 90%: run knobs.py first
+far_428	00630400	XSession_RebindHandle	207	SHAPE +0 bytes, same calls, insn 82%: expression/branch/type shape
+far_428	008e2f20	sr::VTV::vf2E	236	CODEGEN insn 97%: run knobs.py first
+far_428	008a2470	Sort_HeapifyRecords32	117	SHAPE +0 bytes, same calls, insn 81%: expression/branch/type shape
+far_429	00409df0	CTeamListBase::vf01	68	SHAPE -2 bytes, same calls, insn 27%: expression/branch/type shape
+far_429	004d32b0	Adept::RenderThread::RenderLoop	172	SHAPE +1 bytes, same calls, insn 71%: expression/branch/type shape
+far_429	007acf70	sr::Biped::vf09	100	CODEGEN insn 93%: run knobs.py first
+far_430	004bab60	Vector16_Resize	338	SHAPE -21 bytes, same calls, insn 94%: expression/branch/type shape
+far_430	004f3d50	Timer_ComputeRatePerSecond	68	SHAPE -2 bytes, same calls, insn 67%: expression/branch/type shape
+far_430	00923030	sr::HUDBuy::vf11	203	CODEGEN insn 92%: run knobs.py first
+far_431	005f0700	Slot_ReadSeqWithLock	91	SHAPE -2 bytes, same calls, insn 75%: expression/branch/type shape
+far_431	0079feb0	Physics_CreateRigidBody	298	CODEGEN insn 97%: run knobs.py first
+far_431	00478fa0	Map_FindOrInsertWString	222	CODEGEN insn 92%: run knobs.py first
+far_432	007f00a0	Map_FindOrInsertWStr	223	CODEGEN insn 92%: run knobs.py first
+far_432	008d5740	Obj_SetFieldHighWordChain	153	CODEGEN insn 87%: run knobs.py first
+far_432	0090b940	sr::HUDHit::ctor_dtor	192	FLAGS try default (drop the // FLAGS line); SHAPE +5 bytes, same calls, insn 99%: expression/branch/type shape
+far_433	007d3900	sr::Biped::vfBA	77	SISTER 008dc5d0 78%; SHAPE +0 bytes, same calls, insn 74%: expression/branch/type shape
+far_433	0084bc10	Vector48_PushRecordFlag	96	SHAPE +0 bytes, same calls, insn 83%: expression/branch/type shape
+far_433	0088e080	Obj_SendStateChangeMessage	224	CODEGEN insn 97%: run knobs.py first
+far_434	00455530	WString_FindSubstring	292	CODEGEN insn 89%: run knobs.py first
+far_434	00660d60	Str_CompareBytes8	158	SHAPE +0 bytes, same calls, insn 80%: expression/branch/type shape
+far_434	0085ec70	Factory_CreateByTypeId	230	CODEGEN insn 95%: run knobs.py first
+far_435	00578170	Elemental::VertexDeclaration::Save	225	CODEGEN insn 88%: run knobs.py first
+far_435	0043cc90	CMapListPref::vf03	290	CODEGEN insn 94%: run knobs.py first
+far_435	00751fa0	sr::srGameType::vf89	67	SHAPE +0 bytes, same calls, insn 84%: expression/branch/type shape
+far_436	00761680	Init_Vec4DefaultValues	66	SHAPE +0 bytes, same calls, insn 83%: expression/branch/type shape
+far_436	00731b30	Obj_InitBuffersAndCheck	231	CODEGEN insn 94%: run knobs.py first
+far_436	00584e10	Slots_ClearIfMatchId	90	SHAPE +0 bytes, same calls, insn 76%: expression/branch/type shape
+far_437	008ea040	sr::StaticMesh::vf14	121	CODEGEN insn 94%: run knobs.py first
+far_437	0042edb0	Table_LoadPathEntry	155	FLAGS try default (drop the // FLAGS line); SHAPE +0 bytes, same calls, insn 80%: expression/branch/type shape
+far_437	004af890	Obj_CheckVisibilityState	112	CODEGEN insn 90%: run knobs.py first
+far_438	0045eb00	CCredits::vf12	142	SHAPE +0 bytes, same calls, insn 73%: expression/branch/type shape
+far_438	00551710	Ctor_CopyFromSource	126	SHAPE -2 bytes, same calls, insn 78%: expression/branch/type shape
+far_438	00641d70	Cond_CompareAttrState	220	SHAPE +0 bytes, same calls, insn 84%: expression/branch/type shape
+far_439	008e30f0	sr::Biped::vf1C	190	CODEGEN insn 96%: run knobs.py first
+far_439	008e31b0	sr::Biped::vf1B	190	CODEGEN insn 96%: run knobs.py first
+far_439	0088d090	Value_AdjustClamp150	223	CODEGEN insn 91%: run knobs.py first
+far_440	0076e020	Vec_RemoveValue	66	SHAPE +0 bytes, same calls, insn 74%: expression/branch/type shape
+far_440	00736320	Sound_CancelBankCallbacks	194	SHAPE +0 bytes, same calls, insn 85%: expression/branch/type shape
+far_440	004af5b0	Anim::AnimStateEngine::vf1E	110	FLAGS try /O2 /Gy; SHAPE +0 bytes, same calls, insn 51%: expression/branch/type shape
+far_441	0054d6f0	Wrap_SH_AddDirectionalLight	68	SHAPE +0 bytes, same calls, insn 83%: expression/branch/type shape
+far_441	007c47a0	sr::humanPlayer::vf59	227	SISTER 007c46a0 86%; CODEGEN insn 87%: run knobs.py first
+far_441	00bab883	Queue_PushLockedNode	78	CODEGEN insn 98%: run knobs.py first
+far_442	008b3080	sr::CameraApplyCallback::vf00	82	SHAPE +0 bytes, same calls, insn 83%: expression/branch/type shape
+far_442	006067c0	Obj_InitFromParams	151	FLAGS try default (drop the // FLAGS line); CODEGEN insn 92%: run knobs.py first
+far_442	00417be0	CSRPartyScreen::ctor_dtor	100	SISTER 00416940 90%; CODEGEN insn 94%: run knobs.py first
+far_443	004af900	Anim::AnimStateEngine::vf20	118	SIZE real 192? (table 118, info.py shows too little); CALLS ours 1 vs 2: inlining/helpers differ
+far_443	006eec40	Locale_IsEnUs	109	SHAPE +0 bytes, same calls, insn 75%: expression/branch/type shape
+far_443	0065f000	SortedArr_InsertKeyed	135	SHAPE +0 bytes, same calls, insn 81%: expression/branch/type shape
+far_444	00ba4875	Wrap_NullCheckSetHandler	31	FLAGS try /O1 /Gy; SHAPE +2 bytes, same calls, insn 42%: expression/branch/type shape
+far_444	00487da0	Anim_UpdateDampedValue	123	CODEGEN insn 90%: run knobs.py first
+far_444	006f5550	List_FindNearestEntry	142	SHAPE +0 bytes, same calls, insn 67%: expression/branch/type shape
+far_445	00b77908	Prop_SetFromVariantType5	62	FLAGS try /O1 /Gy; CODEGEN insn 98%: run knobs.py first
+far_445	0080a8d0	sr::Bot_Search::vf17	170	SHAPE +0 bytes, same calls, insn 82%: expression/branch/type shape
+far_445	00519a80	Adept::Shape::vf0E	151	SHAPE +0 bytes, same calls, insn 76%: expression/branch/type shape
+far_446	005adfc0	gaia::Condition_IsNear::ctor_dtor	151	CODEGEN insn 98%: run knobs.py first
+far_446	0065a260	List_FindNodeByKey48	66	SISTER 00639130 89%; SHAPE +0 bytes, same calls, insn 67%: expression/branch/type shape
+far_446	00752550	sr::srGameType::vf8F	132	SISTER 007527a0 79%; CODEGEN insn 86%: run knobs.py first
+far_447	006842f0	PCNetwork::GameJoinReserveMessage::vf03	25	FLAGS try default (drop the // FLAGS line); SISTER 00690860 90%; SHAPE -7 bytes, same calls, insn 78%: expression/branch/type shape
+far_447	00b9547f	ModuleArray_InsertAt	133	SHAPE +0 bytes, same calls, insn 80%: expression/branch/type shape
+far_447	00744c60	RefPtr_AssignFromTable	128	SHAPE +0 bytes, same calls, insn 65%: expression/branch/type shape
+far_448	00989724	`eh_vector_constructor_iterator'	77	LENGTH ours 101 vs 77: missing/extra logic; CALLS ours 3 vs 4: inlining/helpers differ
+far_448	009892c8	`eh_vector_destructor_iterator'	75	LENGTH ours 99 vs 75: missing/extra logic; CALLS ours 3 vs 4: inlining/helpers differ
+far_448	00552e60	Pool_AllocAndCopyBlock	122	SISTER 00552c70 89%; SHAPE +0 bytes, same calls, insn 84%: expression/branch/type shape
+far_449	0064a020	Slots_PurgeExpiredCount	157	SHAPE +0 bytes, same calls, insn 82%: expression/branch/type shape
+far_449	00ba2c35	Class_ResetBoundsToLimits	67	FLAGS try /O1 /Gy; SHAPE +0 bytes, same calls, insn 68%: expression/branch/type shape
+far_449	0042ed30	PlayerState_CopyFrom	125	CODEGEN insn 86%: run knobs.py first
+far_450	0066c3c0	Obj_InitMinMaxArrays	110	CODEGEN insn 92%: run knobs.py first
+far_450	0078e610	Cache_AnyEntryAccepts	139	SISTER 0078e590 87%; CODEGEN insn 91%: run knobs.py first
+far_450	0093bba0	sr::ProjectileArmedUpdate::vf09	81	CODEGEN insn 92%: run knobs.py first
+far_451	0048c0b0	Vec_TruncateReleaseRefs	90	SHAPE +0 bytes, same calls, insn 69%: expression/branch/type shape
+far_451	00b88efa	Tree_InitPairThenVisitAncestors	46	FLAGS try /O1 /Oy- /Gy; CODEGEN insn 97%: run knobs.py first
+far_451	00530b50	Table_SumEnumWidths	116	CODEGEN insn 92%: run knobs.py first
+far_452	008e3870	Lookup_FindByString	138	CODEGEN insn 91%: run knobs.py first
+far_452	00b96094	Text_StripCrLf	126	FLAGS try /O1 /Oy- /Gy; SHAPE +0 bytes, same calls, insn 70%: expression/branch/type shape
+far_452	004e3560	Slots_SetItemOrClear	94	SHAPE +0 bytes, same calls, insn 54%: expression/branch/type shape
+far_453	00831570	sr::Action_Weapon::vf01	109	SISTER 00822280 81%; CODEGEN insn 94%: run knobs.py first
+far_453	005fd9d0	Parse_ReadFourIntRecord	146	CODEGEN insn 96%: run knobs.py first
+far_453	00489100	FreeList_ReleaseSlot	79	CODEGEN insn 91%: run knobs.py first
+far_454	00632520	Gate_CheckPlayerState	128	CODEGEN insn 90%: run knobs.py first
+far_454	006b69e0	PixelStorm::BakedInstance::vf1B	96	SISTER 008317a0 78%; SHAPE +0 bytes, same calls, insn 83%: expression/branch/type shape
+far_454	0076e790	sr::SightCasterHitCollector::ctor_dtor	96	CODEGEN insn 88%: run knobs.py first
+far_455	00744e10	Lookup_GetRangeByIndex	83	SHAPE +0 bytes, same calls, insn 67%: expression/branch/type shape
+far_455	00744e70	Obj_GetPairByFlag	83	SHAPE +0 bytes, same calls, insn 67%: expression/branch/type shape
+far_455	006b86b0	PixelStorm::ParticleSystemInstance::vf1B	96	SISTER 008317a0 78%; SHAPE +0 bytes, same calls, insn 83%: expression/branch/type shape
+far_456	008a6560	Array_ReleaseRangeRefs	67	SISTER 00420280 90%; SHAPE +0 bytes, same calls, insn 72%: expression/branch/type shape
+far_456	00712b40	Wrap_ErrCode0xA	20	FLAGS try default (drop the // FLAGS line); SISTER 00712b00 88%; SHAPE -3 bytes, same calls, insn 67%: expression/branch/type shape
+far_456	00505c40	Range_CopyRecords48	105	SHAPE +0 bytes, same calls, insn 64%: expression/branch/type shape
+far_457	0044f860	Obj_SetActiveIndex	67	CODEGEN insn 93%: run knobs.py first
+far_457	0066b930	Ring_ClearCompletedBits	67	SHAPE +0 bytes, same calls, insn 64%: expression/branch/type shape
+far_457	007a0190	sr::srSector::vf2C	90	SISTER 00960680 80%; CODEGEN insn 89%: run knobs.py first
+far_458	007d8150	Dispatch_VtblSlot74IfChanged	69	CALLS ours 3 vs 2: inlining/helpers differ
+far_458	005511a0	Class_RegisterSlotCounter	93	SHAPE +0 bytes, same calls, insn 80%: expression/branch/type shape
+far_458	00551260	Table_RegisterEntry	93	SHAPE +0 bytes, same calls, insn 80%: expression/branch/type shape
+far_459	005512c0	Table_RegisterEntryB	93	SHAPE +0 bytes, same calls, insn 80%: expression/branch/type shape
+far_459	00552480	Class_AppendIndexCount	99	SHAPE +0 bytes, same calls, insn 80%: expression/branch/type shape
+far_459	005524f0	Counter_AddEntryWithFirst	99	SHAPE +0 bytes, same calls, insn 80%: expression/branch/type shape
+far_460	007a01f0	sr::srSector::vf2B	90	SISTER 00960680 80%; CODEGEN insn 89%: run knobs.py first
+far_460	0085f180	Array_CallVirtualIfNotFlag	83	SISTER 0085f130 88%; SHAPE +0 bytes, same calls, insn 73%: expression/branch/type shape
+far_460	004090e0	CXuiModule::vf02	23	FLAGS try default (drop the // FLAGS line); SISTER 008c12b0 77%; CODEGEN insn 94%: run knobs.py first
+far_461	007646c0	sr::srGameTypeExtraction::vf1E	88	CODEGEN insn 88%: run knobs.py first
+far_461	005f006e	__break	1	SHAPE +2 bytes, same calls, insn 0%: expression/branch/type shape

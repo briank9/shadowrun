@@ -133,7 +133,11 @@ Work is split into **batches** (`matched/batches/<queue>.tsv`; columns: batch, a
 | `mid` | 65-128 bytes, 15 per batch | Opus or Sonnet |
 | `small3` | up to 64 bytes, 20 per batch | Haiku is fine |
 | `near` | existing near-misses (90-99.9%), 3 per batch, best first; see NEAR RULES in INSTRUCTIONS.md | Opus |
+| `near2` | near-misses (90-99.9%) worth a RETRY with the Dec 16 rules (Tn joins, knobs.py, units.py flags); 3 per batch; 5th column `hint` says what to try first | Opus |
+| `far` | partials below 90%, most unmatched bytes first (1 per batch over 2000 bytes, else 2-3); `hint` = SISTER / FLAGS / CALLS / SHAPE / CODEGEN / SIZE? - start there | Opus |
 | `nofile` | the 49 non-thunk functions that had no file yet, 5 per batch, smallest first (001-006 <= 64 bytes) | Haiku for 001-006, Opus after |
+
+Check a batch with `claim.py check <batch>` (by batch NAME: checking an address says DONE for any partial that has a file).
 
 **Claiming is atomic.** `claim.py` pushes the claim to GitHub *before* you start. If someone claimed the same batch
 a moment earlier, the push is rejected and the tool takes the next free batch. So you never start work that is
@@ -179,7 +183,7 @@ Read <REPO>/matched/INSTRUCTIONS.md first and follow it exactly: the BULK RULES 
 the lessons sections, NO INLINE ASSEMBLY, and STAY INSIDE THE REPO (never touch /tmp or anything outside <REPO>,
 not even to read or redirect output; scratch files go in matched/scratch/, prefixed with your batch name).
 Do not run git. Work in <REPO>. Your batch name is <BATCH> (log file matched/log/<BATCH>.tsv).
-Your functions: `grep '^<BATCH>	' matched/batches/<QUEUE>.tsv` (QUEUE = big, small3 or near; the separator is a tab).
+Your functions: `grep '^<BATCH>	' matched/batches/<QUEUE>.tsv` (QUEUE = big, small3, near, near2 or far; the separator is a tab).
 Example matches: matched/00410ae0_List_ClearNodes.cpp, matched/005066b0_Vector_InsertCount12Byte.cpp,
 matched/0070fe40_sr_srApplication_vf23.cpp.
 Final reply: only your log lines plus at most 8 short lines of compiler lessons.
