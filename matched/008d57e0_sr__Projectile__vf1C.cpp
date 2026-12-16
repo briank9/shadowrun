@@ -1,5 +1,5 @@
-// STATUS: 98.2% Repaired duplicate member and field offsets, only fallback id passed via ecx instead of eax
-struct Obj { int pad_0; unsigned short id; };
+// STATUS: MATCH
+struct Obj { int pad_0; unsigned short id; unsigned short Id() const { return id; } };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
@@ -21,6 +21,7 @@ struct ProjectileBase {
   char pad_6[0x3bc - 6];
   unsigned h;
   void vf1C();
+  unsigned short W4() const { return w4; }
 };
 struct Projectile : ProjectileBase {
   void Set(unsigned short id);
@@ -32,10 +33,6 @@ void Projectile::vf1C()
 {
   ProjectileBase::vf1C();
   Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
-  if (o) {
-    Set(o->id);
-    return;
-  }
-  Set(w4);
+  Set(o ? o->id : w4);
 }
 }

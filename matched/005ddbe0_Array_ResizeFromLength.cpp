@@ -1,4 +1,4 @@
-// STATUS: 98.3% SSE2 scheduling differs in the per-frame offset at +0x265
+// STATUS: MATCH
 #include <math.h>
 #pragma warning(disable:4291)
 struct AllocDesc { int x; };
@@ -106,8 +106,8 @@ bool Grid::CheckMotion(const CellRef* start, const Vec3& velocity, Array<Vec3>* 
         Vec3 pos = start->pos;
         Vec3 offset = velocity * time;
         pos.x += offset.x;
-        pos.y += offset.y;
-        pos.z += offset.z;
+        pos.y = pos.y + offset.y;
+        pos.z = pos.z + offset.z;
         pos.y -= gravity * time * time * 0.5f;
         if (points) {
             points->data[count] = pos;

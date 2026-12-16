@@ -1,4 +1,4 @@
-// STATUS: 98.2% string-select branch layout differs (orig: game default, je over party); flipped variant 87.7%
+// STATUS: MATCH
 struct DycInfo {
   char pad_0[4];
   int id;
@@ -23,6 +23,6 @@ void DycSession::FormatDycKey() {
   DycInfo* info = Singleton_GetLazy();
   bool party = holder->flag != 0;
   int id = info->id;
-  const char* kind = party ? "party" : "game";
+  const char* kind = !party ? "game" : "party";
   Str_FormatAppend(buf_6f4, "DYC#%s#%s", kind, id);
 }
