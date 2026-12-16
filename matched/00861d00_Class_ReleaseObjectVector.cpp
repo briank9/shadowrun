@@ -1,13 +1,13 @@
-// STATUS: 93.1% range end loaded via eax then copied to ebx (orig loads begin->esi, end->ebx directly)
+// STATUS: MATCH
 #include <stddef.h>
 extern "C" __declspec(dllimport) int __cdecl memmove_s(void* dst, size_t dstSize, const void* src, size_t count);
-extern void* g_heap;                                   // DAT_011e86d8
+extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 
 struct Obj {
   virtual void Destroy(int flags);
   char pad[0x1d8];
-  int refcount;                                        // +0x1dc
+  int refcount;
   void Release() { if (--refcount == 0) Destroy(1); }
 };
 typedef Obj* Ty;
@@ -30,14 +30,13 @@ struct Range {
   void* owner;
   Ty* first;
   Ty* last;
-  Ty* End() const { return last; }
 };
 
 struct Vec {
-  int alval;                                           // +0x00
-  Ty* _Myfirst;                                        // +0x04
-  Ty* _Mylast;                                         // +0x08
-  Ty* _Myend;                                          // +0x0c
+  int alval;
+  Ty* _Myfirst;
+  Ty* _Mylast;
+  Ty* _Myend;
   iterator begin() { return iterator(_Myfirst); }
   iterator end() { return iterator(_Mylast); }
   iterator erase(iterator _First, iterator _Last) {
@@ -58,21 +57,18 @@ struct Vec {
   void GetRange(Range* r);
 };
 
-__forceinline void ReleaseAll(Range r) {
-  for (Ty* p = r.first; p != r.last; ++p) (*p)->Release();
-}
-
 struct Holder {
   Vec v;
   ~Holder();
 };
 
+template<class T> inline T Tn(T x){ return x ? x : x; }
 // FUNCTION: 00861d00
 Holder::~Holder() {
   Range r;
   v.GetRange(&r);
   Ty* p = r.first;
-  Ty* e = r.End();
+  Ty* e = Tn(r.last);
   for (; p != e; ++p) {
     Obj* o = *p;
     if (--o->refcount == 0) o->Destroy(1);
