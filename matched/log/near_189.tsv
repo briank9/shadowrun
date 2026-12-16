@@ -1,0 +1,3 @@
+0083e6a0	100.0	180	8	default	improved from 92.3%: zero-arg MakeR() nested in 9-arg Start(&a,&b,6,MakeR(),&tmp,f44,0,0,0) fixes vptr-before-pushes
+00543960	92.2	240	18	default	unchanged: else it->owner null-folds to [0x10]; dual-tail then matches; single-tail size-ok but eax/edx swap; pin/Tn/vol/ltcg no gain
+00755230	100.0	300	14	default	improved from 92.2%: goto done (not return) restores EH state=-1 before Leave; Tn(tid) for team eax; {Node*& q=end;q=&list->end;} swaps Handle/end slots

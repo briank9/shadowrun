@@ -1,4 +1,4 @@
-// STATUS: 91.9% only register swaps: len/pB get ecx/edx swapped, start/end after MinMax get eax/ecx swapped
+// STATUS: 95.6% len/&selB still ecx/edx swapped in the clamp block; post-MinMax start/end regs match
 // FLAGS: /O1 /Oy- /Gy
 struct SelRec {
   int start;
@@ -17,8 +17,6 @@ struct TextSel {
   int selB;           // +0xa0
   int hasSel;         // +0xa4
   SelRec* rec;        // +0xa8
-  __forceinline int Len() const { return len; }
-  __forceinline const int* PLen() const { return &len; }
   void MinMax(int* a, int* b);
   int Fn_b9ca9f(int x);
   int GetEntryByIndex(int idx);
@@ -36,9 +34,9 @@ void TextSel::SetClampedInterval(int start, int end) {
   if (start > n) *pa = n;
   if (end > n) *pb = n;
   MinMax(&start, &end);
-  int s = start;
+  int s = start ? start : start;
   int e = end;
-  if (e == s) {
+  if (s == e) {
     hasSel = 0;
   } else {
     rec->start = s;

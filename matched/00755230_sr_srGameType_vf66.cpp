@@ -1,7 +1,8 @@
-// STATUS: 92.2% 544 vs 552 bytes, end and handle stack slots swapped, second team register and final lock EH state differ
+// STATUS: MATCH
 #pragma strict_gs_check(on)
 void NetLock_Enter();
-void NetLock_Leave() throw();
+void NetLock_Leave();
+template<class T> __forceinline T Tn(T x){ return x?x:x; }
 struct NetLock {
     NetLock() { NetLock_Enter(); }
     ~NetLock() { NetLock_Leave(); }
@@ -77,7 +78,8 @@ void srGameType::vf66()
             Pool* pool = g_pool;
             if (list) {
                 Node* node = list->first;
-                Node* end = &list->end;
+                Node* end;
+                { Node*& q = end; q = &list->end; }
                 while (node != end) {
                     PCNetwork::GameUser* user = dynamic_cast<PCNetwork::GameUser*>(node->value);
                     node = node->next;
@@ -95,6 +97,7 @@ void srGameType::vf66()
             }
         }
     }
+    {
     NetLock lock;
     if (g_party.state == 7 && g_game.state == 7 && g_party.Count() > 1) {
         List* list = g_party.GetList();
@@ -103,11 +106,11 @@ void srGameType::vf66()
         bool different = false;
         while (node != end) {
             PCNetwork::PartyUser* party = dynamic_cast<PCNetwork::PartyUser*>(node->value);
-            if (!party) return;
+            if (!party) goto done;
             PCNetwork::GameUser* game = dynamic_cast<PCNetwork::GameUser*>(g_game.Find(&party->key));
-            if (!game) return;
+            if (!game) goto done;
             node = node->next;
-            if (game->player.id != g_team) different = true;
+            int tid = game->player.id; if (Tn(tid) != g_team) different = true;
         }
         if (different) {
             if (!g_different) {
@@ -118,6 +121,8 @@ void srGameType::vf66()
             if (g_different) Notify(0, 61);
             g_different = false;
         }
+    }
+    done:;
     }
 }
 }

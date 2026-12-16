@@ -1,4 +1,4 @@
-// STATUS: 92.3% structure/EH/calls match; MakeR vptr loaded after the arg pushes (orig before, as in 008037a0), and eax/ecx/edx naming in the f1a0==2 reload and the vf154 call
+// STATUS: MATCH
 // sr::State_Search::vf32
 struct Tmp {
   int x;
@@ -6,10 +6,10 @@ struct Tmp {
   Tmp() : a(0), b(0), c(0), d(0), e(0) {}
   ~Tmp();                                        // 0x599460
 };
-struct R { int v; };
+struct R { int v; R(); R(const R& o); };
 struct Info { char pad_0[0x24]; int f24; };
 struct Elem { char pad_0[0x14]; int f14; char pad_18[8]; };
-struct Move { void* volatile f0; void Start(int* a, int* b, int c, R* r); };   // 0x5f0140
+struct Move { void* volatile f0; void Start(int* a, int* b, int c, const R& r, Tmp* t, float f, int x, int y, int z); };   // 0x5f0140
 struct Actor {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
   virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
@@ -27,7 +27,7 @@ struct Actor {
   virtual Info* GetInfo();
   virtual void v116(); virtual void v117(); virtual void v118(); virtual void v119(); virtual void v120(); virtual void v121(); virtual void v122(); virtual void v123(); virtual void v124(); virtual void v125();
   virtual void v126(); virtual void v127(); virtual void v128(); virtual void v129(); virtual void v130(); virtual void v131();
-  virtual R* MakeR(R* out, Tmp* t, float f, int a, int b, int c);
+  virtual R MakeR();
   virtual void v133(); virtual void v134(); virtual void v135(); virtual void v136(); virtual void v137();
   virtual void V228(float f, bool a);
   virtual void v139(); virtual void v140(); virtual void v141(); virtual void v142(); virtual void v143(); virtual void v144(); virtual void v145(); virtual void v146(); virtual void v147(); virtual void v148();
@@ -57,6 +57,7 @@ struct Svc {
 };
 extern Svc* g_svc;
 int Rand_NextWord();                             // 0x487f60
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 
 namespace gaia {
 struct State_nullLower {
@@ -76,16 +77,14 @@ struct State_Search : gaia::State_nullLower {
   Data* data;       // +0x48
   virtual bool vf32();
   void Other();     // 0x83e3d0
-  __forceinline R* MkR(Actor* a, R* o, Tmp* t) { return a->MakeR(o, t, f44, 0, 0, 0); }
   __forceinline void StartMove(Actor* a) {
   Tmp tmp;
-  R out;
   a->Fill(&tmp);
   int n = data->Count();
   int r = Rand_NextWord() % n;
   Elem* el = data->Get(r);
   Info* inf = a->GetInfo();
-  a->GetMove()->Start(&inf->f24, &el->f14, 6, MkR(a, &out, &tmp));
+  a->GetMove()->Start(&inf->f24, &el->f14, 6, a->MakeR(), &tmp, f44, 0, 0, 0);
   }
 };
 
