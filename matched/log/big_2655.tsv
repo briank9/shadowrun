@@ -1,0 +1,2 @@
+00902df0	100.0	20	3	default	HUDReticle template; >=10 branch first in 9/10 version split
+0081aeb0	10.0	629	29	default	full structure matches; ow/target ebx allocation differs (orig spills owner), frame 0x3c vs 0x40 shifts all rows

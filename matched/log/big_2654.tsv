@@ -1,0 +1,3 @@
+006851c0	45.6	476	25	default	structure, 10 shared-guard log statics, inline/OOL Enabled split right; fail block only lands after race with early return (then r leaves its memory slot); gu/from register choice differs
+00867f40	22.7	270	10	default	full structure (6 handle resolves, EH states, list insert, BleedOut/Event news) right; register/slot allocation in loop head and Body base null-check differ, causing shift
+008d93b0	51.6	276	12	default	full structure (recursion, 3 inlined Array::Append, Params/PubInfo locals, EH states) right; cl drops Ref(o) null test after deref (orig keeps it, 0x18-byte shift)
