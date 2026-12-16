@@ -1,4 +1,4 @@
-// STATUS: 98.1% only the register for the name-table index differs (edx vs ecx) and the later lea edx
+// STATUS: MATCH
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -42,15 +42,17 @@ struct Conn {
 struct EntA { int h[4]; Conn c; int t; };       // dtor 0x63b280
 struct EntB { int h[4]; Conn c; int t; };       // dtor 0x63b2a0
 
+struct Slot { int n; operator int() const { return n; } };
+inline const char* NameOf(const Slot& s) { return g_localUserNames[s]; }
 namespace Netlib {
 struct LocalUser {
     char pad_4[0x98];
     EntA a[0x34];                                // +0x9c
     EntB b[2];                                   // +0xb2c
-    int index;                                   // +0xb94
+    Slot index;                                  // +0xb94
     char pad_b98[0x30];
     Conn conn;                                   // +0xbc8
-    const char* Name() const { return g_localUserNames[index]; }
+    const char* Name() const { return g_localUserNames[index.n]; }
     virtual ~LocalUser();
 };
 

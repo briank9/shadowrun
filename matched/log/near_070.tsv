@@ -1,0 +1,3 @@
+0063b560	100.0	64	5	default	improved from 98.1%: index as Slot{int n; operator int} (as ctor 0063b320) + Name() reads index.n directly
+00b8f41f	100.0	25	2	/O1 /Oy- /Gy	improved from 98.1%: swapped operands of one add, l[2] = (l[1] + m) / 2 (fixed both x87 fadd diffs, incl. the r[2] one)
+00723740	98.1	142	9	default	unchanged: ~250 sink variants (Set/Stamp forms, log helper forms per branch, p decl/ref/const, h/Talkers/Clock locals, shared crc test after if/else, ltcg 95.8) all <=98.1; p->edi copy vs arg load order + host-branch edi reuse remain

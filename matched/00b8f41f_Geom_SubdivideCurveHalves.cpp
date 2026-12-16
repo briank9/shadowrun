@@ -1,4 +1,4 @@
-// STATUS: 98.1% x87 fadd operand order differs in two adds (l[2].x, r[2].x); order is chaotic vs source shape
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
 
 struct Pt {
@@ -17,7 +17,7 @@ void __stdcall Geom_SubdivideCurveHalves(const Pt* in, Pt* l, Pt* r)
     r[3] = in[3];
     l[1] = (in[0] + in[1]) / 2.0f;
     Pt m = (in[1] + in[2]) / 2.0f;
-    l[2] = (m + l[1]) / 2.0f;
+    l[2] = (l[1] + m) / 2.0f;
     r[2] = (in[2] + in[3]) / 2.0f;
     r[1] = (m + r[2]) / 2.0f;
     r[0] = (l[2] + r[1]) / 2.0f;
