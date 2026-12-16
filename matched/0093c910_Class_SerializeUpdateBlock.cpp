@@ -1,4 +1,4 @@
-// STATUS: 98.1% Serializer matches except compact ID initialization and reload, plus the local quantized Z spill slot
+// STATUS: MATCH
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -79,7 +79,7 @@ struct Encoder {
 void Encoder::Class_SerializeUpdateBlock(UpdateBlock* b)
 {
   unsigned entityId;
-  struct EncodedFields { unsigned mode, slot, localX, localY, localZ, packed, globalX, globalY, globalZ; } values;
+  struct EncodedFields { unsigned slot, localX, localY, localZ, packed, globalX, globalY, globalZ; } values;
   BitStream* s = &b->stream;
   s->Clear();
   s->Reset(0);
@@ -87,18 +87,19 @@ void Encoder::Class_SerializeUpdateBlock(UpdateBlock* b)
   s->Ser(&b->compact);
   if (b->compact) {
     Object* obj = b->handle.Resolve();
-    unsigned id = 0;
+    unsigned id;
     if (obj) {
       id = obj->id;
-      if (!(id & 0x6000)) id = 0;
-    }
+      unsigned t = obj->id; if (!(t & 0x6000)) id = 0;
+    } else id = 0;
     s->Ser16(id);
-    values.mode = b->mode;
-    s->WriteBits(&values.mode, 3);
+    unsigned m = b->mode;
+    s->WriteBits(&m, 3);
   } else {
     Object* obj = b->handle.Resolve();
     if (obj) {
-      s->Flag(1);
+      char one = 1;
+      s->Ser(&one);
       entityId = obj->id;
       s->Ser16(entityId);
       unsigned ix = b->slot == 0xff ? 31 : b->slot;

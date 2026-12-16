@@ -1,4 +1,4 @@
-// STATUS: 98.0% live=1 byte store and lea of sessData are swapped
+// STATUS: MATCH
 // Finish XSessionCreate: on success record the session, otherwise log.
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
@@ -77,10 +77,9 @@ void GameSession::CreateOrJoin(bool wait)
     if (r == 0) {
         int sessionHandle = handle;
         live = true;
-        char* sd = sessData;
-        handleCopy = sessionHandle;
-        sessPtr = sd;
-        sessCount = r;
+        *(volatile int*)&handleCopy = sessionHandle;
+        sessPtr = sessData;
+        *(volatile int*)&sessCount = r;
         _ReadWriteBarrier();
         if (host) {
             Log_NetworkSessionInfo("created live session", &info);
