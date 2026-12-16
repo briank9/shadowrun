@@ -1,4 +1,4 @@
-// STATUS: 71.3% Function table splits at 006c0046 after 102 bytes, manual 143-byte comparison matched
+// STATUS: MATCH (real size 143; table rows 006c0046/006c0061 merged in)
 struct Archive {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5();

@@ -13109,9 +13109,7 @@ address	name	size	file
 006bfce0	Vec4_Resize	188	Shadowrun_exe_0026.c
 006bfda0	Archive_WriteIntArray	93	Shadowrun_exe_0026.c
 006bfe90	Obj_VectorScalarDelete	144	Shadowrun_exe_0026.c
-006bffe0	Archive_SerializeFields	102	Shadowrun_exe_0026.c
-006c0046	Elemental::Ghost::vf03	27	Shadowrun_exe_0026.c
-006c0061	Wrap_Vec4Resize	14	Shadowrun_exe_0026.c
+006bffe0	Archive_SerializeFields	143	Shadowrun_exe_0026.c
 006c0070	sr::SightCaster::vf05	143	Shadowrun_exe_0026.c
 006c0100	Vec30_Destroy	42	Shadowrun_exe_0026.c
 006c01f0	PixelStorm::EventModel::ctor_dtor	247	Shadowrun_exe_0026.c
