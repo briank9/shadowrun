@@ -46,7 +46,7 @@
 
 <p align="center"><img src="docs/history.svg?v=21379" width="880" alt="Functions matched over time"></p>
 <p align="center"><img src="docs/sizes.svg?v=21379" width="880" alt="Functions matched by function size"></p>
-<p align="center"><img src="docs/contributors.svg?v=21379" width="880" alt="Top contributors"></p>
+<p align="center"><img src="docs/contributors.svg?v=213792" width="880" alt="Top contributors"></p>
 
 More in the **[full dashboard](docs/PROGRESS.md)**: progress by game area, who is working on what, latest matches.
 

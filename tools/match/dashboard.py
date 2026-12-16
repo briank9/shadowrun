@@ -113,7 +113,7 @@ def sizes_svg(stats, path):
 
 # one person, several git author names: credit them all to one name on the page (git history stays as it is).
 # "Steve" and "BumJamas2" commit from the same GitHub account (BumJamas2).
-ALIASES = {'Steve': 'Bryman360', 'BumJamas2': 'Bryman360'}
+ALIASES = {'Steve': 'BumJamas2'}
 
 def contributors(done_files):
     """{author: [functions, bytes]} - each matched function is credited to the author of the last commit that changed

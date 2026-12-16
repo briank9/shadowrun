@@ -1,6 +1,6 @@
 # Matching progress
 
-_Updated 2026-12-15 20:26 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-15 20:28 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
@@ -27,7 +27,7 @@ _Updated 2026-12-15 20:26 by `tools/match/progress.py`. Every number here is re-
 
 ## Top contributors
 
-![top contributors](contributors.svg?v=21379)
+![top contributors](contributors.svg?v=213792)
 
 
 ## By game area (largest 25, by name prefix)
@@ -62,7 +62,7 @@ _Updated 2026-12-15 20:26 by `tools/match/progress.py`. Every number here is re-
 
 ## Who is working on what
 
-_As of 2026-12-16 01:27 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-16 01:28 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
@@ -74,18 +74,18 @@ _As of 2026-12-16 01:27 UTC (updated with every claim, renew and batch commit; a
 
 | address | function | bytes |
 |---|---|---:|
+| [007e8ff0](../matched/007e8ff0_sr_WeaponModel_vf01.cpp) | `sr::WeaponModel::vf01` | 4691 |
 | [007f2dd0](../matched/007f2dd0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 4549 |
 | [00bbbf60](../matched/00bbbf60_Physics_BuildContactBounds.cpp) | `Physics_BuildContactBounds` | 4962 |
 | [00548c50](../matched/00548c50_Elemental_Light_vf17.cpp) | `Elemental::Light::vf17` | 4907 |
-| [007e8ff0](../matched/007e8ff0_sr_WeaponModel_vf01.cpp) | `sr::WeaponModel::vf01` | 4691 |
-| [00934c90](../matched/00934c90_sr_HUDEssence_vf0F.cpp) | `sr::HUDEssence::vf0F` | 4395 |
-| [0078f350](../matched/0078f350_sr_HUDWindow_vf02.cpp) | `sr::HUDWindow::vf02` | 4428 |
-| [004607e0](../matched/004607e0_Input_GetFirstPressedButton.cpp) | `Input_GetFirstPressedButton` | 4248 |
 | [0071b2c0](../matched/0071b2c0_ShaderParam_ResolveKind.cpp) | `ShaderParam_ResolveKind` | 4242 |
-| [007bc870](../matched/007bc870_Adept_PlayerIdentifier_ctor_dtor.cpp) | `Adept::PlayerIdentifier::ctor_dtor` | 4079 |
+| [004607e0](../matched/004607e0_Input_GetFirstPressedButton.cpp) | `Input_GetFirstPressedButton` | 4248 |
+| [0078f350](../matched/0078f350_sr_HUDWindow_vf02.cpp) | `sr::HUDWindow::vf02` | 4428 |
+| [00934c90](../matched/00934c90_sr_HUDEssence_vf0F.cpp) | `sr::HUDEssence::vf0F` | 4395 |
 | [00792ac0](../matched/00792ac0_sr_HUDWindow_ctor_dtor.cpp) | `sr::HUDWindow::ctor_dtor` | 4048 |
+| [007bc870](../matched/007bc870_Adept_PlayerIdentifier_ctor_dtor.cpp) | `Adept::PlayerIdentifier::ctor_dtor` | 4079 |
+| [0070acf0](../matched/0070acf0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 3888 |
 | [0044d740](../matched/0044d740_Vignette6_vf14.cpp) | `Vignette6::vf14` | 3572 |
 | [00929290](../matched/00929290_sr_HUDBuy_ctor_dtor.cpp) | `sr::HUDBuy::ctor_dtor` | 3859 |
-| [0070acf0](../matched/0070acf0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 3888 |
-| [00747730](../matched/00747730_sr_ShellData_ctor_dtor.cpp) | `sr::ShellData::ctor_dtor` | 3517 |
-| [0070d760](../matched/0070d760_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 3343 |
+| [00549f80](../matched/00549f80_Texture_BuildUvMatrix.cpp) | `Texture_BuildUvMatrix` | 3537 |
+| [004a4e00](../matched/004a4e00_Anim_AnimTransition_vf0F.cpp) | `Anim::AnimTransition::vf0F` | 3369 |
