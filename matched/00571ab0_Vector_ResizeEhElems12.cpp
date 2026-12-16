@@ -1,4 +1,5 @@
-// STATUS: 98.8% only the order of the 3 spill reloads (esi/edi/ebp) after the copy loop differs; ~15 shape variants flip between two other orders
+// STATUS: MATCH improved from 98.8% by knobs: J_(nd) L35
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -32,7 +33,7 @@ void Arr::Resize(int n) {
             while (c) { --c; nd[c] = data[c]; }
             delete[] data;
         }
-        data = nd;
+        data = J_(nd);
     } else {
         delete[] data;
         data = 0;

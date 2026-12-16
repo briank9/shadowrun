@@ -1,4 +1,5 @@
-// STATUS: 95.6% only ebx/ebp swapped (zero reg vs cached InterlockedDecrement ptr); all else identical
+// STATUS: MATCH improved from 95.6% by knobs: J_((long*)(s - 4)) L26
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
@@ -23,7 +24,7 @@ struct Key {
     char* s;
     Key(const char* p);                          // 0x467360
     ~Key() throw() {
-        if (s != 0) { if (InterlockedDecrement((long*)(s - 4)) == 0) Free(s - 4); }
+        if (s != 0) { if (InterlockedDecrement(J_((long*)(s - 4))) == 0) Free(s - 4); }
     }
 };
 __declspec(noalias) void String_FormatVarArgs(Str* str, const char* fmt, ...);   // 0x4123b0

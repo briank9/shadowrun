@@ -1,0 +1,40 @@
+00b8b365	99.9	37	16	/O1 /Gy	unchanged: 427 knob variants, base 99.9%
+006b7dc0	99.9	34	16	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: 428 knob variants, base 99.9%
+004c0360	99.9	9	6	default	unchanged: 135 knob variants, base 99.9%
+0075bd40	99.8	9	6	default	unchanged: 119 knob variants, base 99.8%
+008b4b30	99.7	24	14	default	unchanged: 373 knob variants, base 99.7%
+006fd460	99.6	7	5	default	unchanged: 114 knob variants, base 99.6%
+00441d20	99.6	4	4	default	unchanged: 61 knob variants, base 99.6%
+005017f0	99.5	23	10	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: 245 knob variants, base 99.5%
+008be180	99.4	29	16	default	unchanged: 428 knob variants, base 99.4%
+00746200	99.3	4	3	default	unchanged: 49 knob variants, base 99.3%
+008b0b20	99.2	3	3	default	unchanged: 41 knob variants, base 99.2%
+00b71aa0	99.1	5	4	/O2 /Gy	unchanged: 82 knob variants, base 99.1%
+0094d800	99.0	4	4	default	unchanged: 59 knob variants, base 99.0%
+006e5730	98.9	22	13	default	unchanged: 350 knob variants, base 98.9%
+00846330	98.8	499	10	default	unchanged: 246 knob variants, base 98.8%
+00571ab0	100.0	5	4	default	MATCH from 98.8% by knobs (join): J_(nd) L35
+00bc5900	98.7	10	6	default	unchanged: 136 knob variants, base 98.7%
+007d9830	98.6	27	16	default	unchanged: 426 knob variants, base 98.6%
+00466740	98.6	7	4	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: 81 knob variants, base 98.6%
+00664100	98.5	10	7	default	unchanged: 151 knob variants, base 98.5%
+004edca0	98.4	17	5	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: 102 knob variants, base 98.4%
+0072b080	98.2	8	5	default	unchanged: 106 knob variants, base 98.2%
+004a8a20	98.1	2	3	/Od /Ob1 /EHsc	unchanged: 23 knob variants, base 98.1%
+006707e0	99.4	10	8	default	improved from 98.0% by knobs (join): J_(f->seq) L121
+00b97f28	97.8	10	6	/O1 /Oy- /Gy	unchanged: 143 knob variants, base 97.8%
+0065b7b0	97.7	3	4	default	unchanged: 37 knob variants, base 97.7%
+00754c70	97.5	7	5	default	unchanged: 92 knob variants, base 97.5%
+005b6510	97.3	4	4	default	unchanged: 64 knob variants, base 97.3%
+004c1a00	97.5	221	44	default	improved from 97.1% by knobs (join): J_(channel) L92; J_(this) L31
+008e23d0	96.9	4	3	default	unchanged: 55 knob variants, base 96.9%
+0043cf70	98.5	24	14	default	improved from 96.9% by knobs (join): J_(f4) L131; J_(out) L137
+0087e980	96.7	27	15	default	unchanged: 402 knob variants, base 96.7%
+0056d5c0	96.6	5	4	default	unchanged: 76 knob variants, base 96.6%
+007cc240	96.1	20	15	default	unchanged: 415 knob variants, base 96.1%
+00554290	96.0	2	3	default	unchanged: 21 knob variants, base 96.0%
+00659d70	95.8	2	3	default	unchanged: 18 knob variants, base 95.8%
+005386d0	100.0	2	2	default	MATCH from 95.6% by knobs (join): J_((long*)(s - 4)) L26
+00ba5b1a	95.4	3	3	/O1 /Oy- /Gy	unchanged: 54 knob variants, base 95.4%
+005274a0	95.2	21	14	default	unchanged: 369 knob variants, base 95.2%
+0082bfe0	95.0	2	3	default	unchanged: 32 knob variants, base 95.0%
