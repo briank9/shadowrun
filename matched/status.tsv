@@ -2258,7 +2258,7 @@ matched/004665b0_Wrap_HeapGetBlockSize.cpp	e56c0970e5b3	004665b0	Wrap_HeapGetBlo
 matched/004665d0_Mem_AllocWithTlsHeap.cpp	f86990942f55	004665d0	Mem_AllocWithTlsHeap	100.0	165
 matched/00466680_Mem_FreeOrRelease.cpp	f981f7e119f3	00466680	Mem_FreeOrRelease	100.0	85
 matched/00466710_MemoryTestThread_vf00.cpp	cf45d1bd481b	00466710	MemoryTestThread::vf00	100.0	33
-matched/00466740_MemoryTestThread_vf01.cpp	2e71f2d6c24c	00466740	MemoryTestThread::vf01	97.1	992
+matched/00466740_MemoryTestThread_vf01.cpp	da256a609d57	00466740	MemoryTestThread::vf01	98.6	992
 matched/00466c20_Stub_Empty.cpp	85a90e7e7041	00466c20	Stub_Empty	100.0	1
 matched/00466c30_Stub_Noop_A.cpp	73c656c8f3f7	00466c30	Stub_Noop_A	100.0	1
 matched/00466d60_w_wcsncmp.cpp	ac79ffa981f6	00466d60	w_wcsncmp	100.0	39
@@ -10123,7 +10123,7 @@ matched/006422c0_Dyconet_StopBandwidthControl.cpp	bf9e89f1d5f8	006422c0	Dyconet_
 matched/006423a0_Netlib_SetVoiceDestinationsMessage_vf02.cpp	570c54d4b71a	006423a0	Netlib::SetVoiceDestinationsMessage::vf02	100.0	19
 matched/006423c0_Timer_StampNow.cpp	3fd51708abc5	006423c0	Timer_StampNow	100.0	58
 matched/00642400_Netlib_TransferAuthorityResponseMessage_ctor_dtor.cpp	7669ad5a24fb	00642400	Netlib::TransferAuthorityResponseMessage::ctor_dtor	100.0	617
-matched/00642670_Auth_HandleAuthorityChanged.cpp	2fea4663b4e6	00642670	Auth_HandleAuthorityChanged	97.1	874
+matched/00642670_Auth_HandleAuthorityChanged.cpp	abfc6e6fb1c5	00642670	Auth_HandleAuthorityChanged	100.0	874
 matched/006429e0_Net_HandleLeaveRequest.cpp	963b0a14b4f1	006429e0	Net_HandleLeaveRequest	100.0	423
 matched/00642b90_Migration_HandleResponse.cpp	6a327b92a121	00642b90	Migration_HandleResponse	96.5	256
 matched/00642cd0_Netlib_AbstractMessageClass_ctor_dtor.cpp	3918235be764	00642cd0	Netlib::AbstractMessageClass::ctor_dtor	100.0	131
