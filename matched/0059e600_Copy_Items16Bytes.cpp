@@ -1,21 +1,19 @@
-// STATUS: 63.3% register order of the copy (original keeps dst in eax and src in ecx)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
+// ported from sister 008b7320 (_Uninit_copy with placement new + 3-field copy ctor, returns _Dest); third field float
 struct Item {
   int a;
   int b;
   float c;
   int pad;
+  Item(const Item& o) : a(o.a), b(o.b), c(o.c) {}
 };
+inline void* operator new(unsigned int, void* p) { return p; }
+inline void operator delete(void*, void*) {}
 
 // FUNCTION: 0059e600
-void Copy_Items16Bytes(Item* first, Item* last, Item* dst) {
-  while (first != last) {
-    if (dst) {
-      dst->a = first->a;
-      dst->b = first->b;
-      dst->c = first->c;
-    }
-    ++first;
-    ++dst;
-  }
+Item* Copy_Items16Bytes(Item* _First, Item* _Last, Item* _Dest) {
+  for (; _First != _Last; ++_Dest, ++_First)
+    new ((void*)_Dest) Item(*_First);
+  return _Dest;
 }

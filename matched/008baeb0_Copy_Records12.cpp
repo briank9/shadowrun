@@ -1,18 +1,16 @@
-// STATUS: 62.8% a and c swapped between ecx/eax (original keeps source in ecx, dest in eax); pointer-loop variants tried, still differ
-struct Rec12 {
-    double d;
-    int i;
-    int pad_0;
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+// ported from sister 008b7320 (_Uninit_copy: placement new + copy ctor, returns _Dest)
+struct Rec {
+  double d; int c; int pad;
+  Rec(const Rec& o) : d(o.d), c(o.c) {}
 };
+inline void* operator new(unsigned int, void* p) { return p; }
+inline void operator delete(void*, void*) {}
 
 // FUNCTION: 008baeb0
-void Copy_Records12(Rec12* a, Rec12* b, Rec12* c)
-{
-    for (; a != b; a = a + 1) {
-        if (c != 0) {
-            c->d = a->d;
-            c->i = a->i;
-        }
-        c = c + 1;
-    }
+Rec* Copy_Records12(Rec* _First, Rec* _Last, Rec* _Dest) {
+  for (; _First != _Last; ++_Dest, ++_First)
+    new ((void*)_Dest) Rec(*_First);
+  return _Dest;
 }

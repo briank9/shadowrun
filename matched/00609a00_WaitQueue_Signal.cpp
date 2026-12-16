@@ -1,28 +1,28 @@
-// STATUS: 81.2% call-site rows and jump rows still differ; globals are literal addresses, prev != 0 branch first
-
-struct WaitSemaphore {
+// STATUS: MATCH
+// ported from sister 00609aa0 (same unlink under the global semaphore, extern globals instead of literal addresses)
+struct Semaphore {
     void Wait();
     void Release(int count);
 };
-
-struct WaitQueueNode {
-    char pad_0[4];
-    WaitQueueNode* prev;
-    WaitQueueNode* next;
-    // FUNCTION: 00609a00
+struct Node {
+    int pad_0;
+    Node* prev;
+    Node* next;
+    int lock[6];
     void Signal();
 };
+extern Node* g_head;
+extern Semaphore g_semaphore;
 
-void WaitQueueNode::Signal()
+// FUNCTION: 00609a00
+void Node::Signal()
 {
-    ((WaitSemaphore*)0x195b8f0)->Wait();
-    if (prev != 0) {
+    g_semaphore.Wait();
+    if (prev)
         prev->next = next;
-    } else {
-        *(WaitQueueNode**)0x195b8e8 = next;
-    }
-    if (next != 0) {
+    else
+        g_head = next;
+    if (next)
         next->prev = prev;
-    }
-    ((WaitSemaphore*)0x195b8f0)->Release(1);
+    g_semaphore.Release(1);
 }

@@ -1,20 +1,14 @@
-// STATUS: 62.7% register picks differ: original loads all args (src ecx, dst eax) before the je; the x87 fld/fstp loop body interleaves src/dst increments
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
-
-struct Quad {
-    float f0;
-    float f1;
-    float f2;
-    int i3;
+// ported from the copy-loop sisters (008a5c20 / 0079df20): forward copy, memberwise operator=, returns _Dest
+struct Rec {
+  float a, b, c; int d;
+  Rec& operator=(const Rec& o) { a = o.a; b = o.b; c = o.c; d = o.d; return *this; }
 };
 
 // FUNCTION: 005add60
-void Vec_CopyDwordQuads(Quad* src, Quad* end, Quad* dst) {
-    for (; src != end; src++) {
-        dst->f0 = src->f0;
-        dst->f1 = src->f1;
-        dst->f2 = src->f2;
-        dst->i3 = src->i3;
-        dst++;
-    }
+Rec* Vec_CopyDwordQuads(Rec* _First, Rec* _Last, Rec* _Dest) {
+  for (; _First != _Last; ++_Dest, ++_First)
+    *_Dest = *_First;
+  return _Dest;
 }

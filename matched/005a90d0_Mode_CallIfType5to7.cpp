@@ -1,25 +1,28 @@
-// STATUS: 84.0% thiscall-dispatch shape right; original keeps this in edi/o in esi and uses a sub-chain for 5/6/7
-typedef void (__thiscall *VfnPtr)(void* self);
-
-struct Iface {
-    void* vtbl;
+// STATUS: MATCH
+// ported from sister 005a9110 (switch with three identical cases; vtable slot 0x52 instead of 0x53)
+struct Obj {
+  void (__thiscall **vt)(Obj*);
 };
 
-struct Mode {
-    Iface* CheckStateAndDispatch();
-    int LazyHandleFromLookup();
-    bool CallIfType5to7();
+struct State {
+  Obj* CheckStateAndDispatch();
+  int LazyHandleFromLookup();
+  bool CallIfType5to7();
 };
 
 // FUNCTION: 005a90d0
-bool Mode::CallIfType5to7()
-{
-    Iface* o = CheckStateAndDispatch();
-    int t = LazyHandleFromLookup();
-    int u = t - 5;
-    if (u == 0 || u == 1 || u == 2) {
-        VfnPtr f = (VfnPtr)(((void**)o->vtbl)[0x148 / 4]);
-        f(o);
-    }
-    return true;
+bool State::CallIfType5to7() {
+  Obj* o = CheckStateAndDispatch();
+  switch (LazyHandleFromLookup()) {
+  case 5:
+    ((void (__thiscall*)(Obj*))o->vt[0x52])(o);
+    break;
+  case 6:
+    ((void (__thiscall*)(Obj*))o->vt[0x52])(o);
+    break;
+  case 7:
+    ((void (__thiscall*)(Obj*))o->vt[0x52])(o);
+    break;
+  }
+  return true;
 }

@@ -1,23 +1,15 @@
-// STATUS: 63.6% original keeps the loop pointer in ecx and dst in eax; ours swaps those registers
-// FUNCTION: 008a47a0
-struct E24 {
-    int a;
-    int b;
-    int c;
-    int d;
-    int e;
-    int f;
+// STATUS: MATCH
+// ported from sister 008b7320 (_Uninit_copy: placement new + copy ctor, returns _Dest)
+struct Rec {
+  int a, pad4, c, d, e, pad14;
+  Rec(const Rec& o) : a(o.a), c(o.c), d(o.d), e(o.e) {}
 };
+inline void* operator new(unsigned int, void* p) { return p; }
+inline void operator delete(void*, void*) {}
 
-void Array_CopyRange24(E24* p, E24* end, E24* dst)
-{
-    for (; p != end; p = p + 1) {
-        if (dst != 0) {
-            dst->a = p->a;
-            dst->c = p->c;
-            dst->d = p->d;
-            dst->e = p->e;
-        }
-        dst = dst + 1;
-    }
+// FUNCTION: 008a47a0
+Rec* Array_CopyRange24(Rec* _First, Rec* _Last, Rec* _Dest) {
+  for (; _First != _Last; ++_Dest, ++_First)
+    new ((void*)_Dest) Rec(*_First);
+  return _Dest;
 }

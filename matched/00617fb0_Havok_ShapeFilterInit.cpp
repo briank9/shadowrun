@@ -1,12 +1,17 @@
-// STATUS: 59.3% push constant vs xor eax,push eax and the dead reload of [esp] after the call differ
+// STATUS: MATCH
+// ported from sister 00eaa0e0: the ctor flag is a one-int struct passed by value (xor eax,eax; push eax),
+// the object is an align(16) local and its first field is read back (returned)
+struct Flag { int v; };
 struct hkShapeCollectionFilter {
-    char pad_0[0x108];
-    void ctor_dtor(int x);
+    unsigned f0;
+    char pad_4[0xfc];
+    void ctor_dtor(Flag x);
 };
 
 // FUNCTION: 00617fb0
-void Havok_ShapeFilterInit() {
-    __declspec(align(16)) int z = 0;
-    hkShapeCollectionFilter f;
+unsigned Havok_ShapeFilterInit() {
+    __declspec(align(16)) hkShapeCollectionFilter f;
+    Flag z = {0};
     f.ctor_dtor(z);
+    return f.f0;
 }

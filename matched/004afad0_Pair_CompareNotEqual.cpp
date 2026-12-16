@@ -1,12 +1,14 @@
-// STATUS: 64.5% branch layout of the second compare is inverted (original je to the return-0 block, ours jne); tried several source shapes
+// STATUS: MATCH
+// ported from 0062fd10/004eaf00 pattern (sister 00447b30 Equals as inline helper, caller: if (!Eq(o)) return 1;)
 struct Pair {
     int a;
     int b;
     int NotEqual(const Pair* o) const;
+    int Eq(const Pair* o) const { if (a == o->a && b == o->b) return 1; return 0; }
 };
 
 // FUNCTION: 004afad0
 int Pair::NotEqual(const Pair* o) const {
-    if (a == o->a && b == o->b) return 0;
-    return 1;
+    if (!Eq(o)) return 1;
+    return 0;
 }

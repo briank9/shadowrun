@@ -1,4 +1,5 @@
-// STATUS: 60.1% the original keeps the iterator in esi and does not reload it after the virtual call (as if not aliased) and uses esi for the Resolve zero; also sibling 007d6040 has the same shape
+// STATUS: MATCH
+// ported from sister 007d6040 (same Owner registry walk, vcall +0x8c instead of +0xa8)
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -38,6 +39,9 @@ struct Obj {
   virtual void v1c(); virtual void v1d(); virtual void v1e(); virtual void v1f();
   virtual void v20(); virtual void v21(); virtual void v22();
   virtual void v23();                            // +0x8c
+  virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+  virtual void v28(); virtual void v29();
+  virtual void v2a(int);                         // +0xa8
 };
 
 struct Hnd {
@@ -57,25 +61,21 @@ struct Node {
 
 struct Iter {
   Node* p;
-  Node* Inc() {
-    Node* q = p;
-    if (!q->isnil) {
-      if (!q->right->isnil) {
-        q = q->right;
-        while (!q->left->isnil) q = q->left;
-      } else {
-        Node* n;
-        while (!(n = q->parent)->isnil && q == n->right) q = n;
-        q = n;
-      }
-      p = q;
+  static Node* Min(Node* q) { while (!q->left->isnil) q = q->left; return q; }
+  void Inc() {
+    if (p->isnil)
+      ;
+    else if (!p->right->isnil)
+      p = Min(p->right);
+    else {
+      Node* n;
+      while (!(n = p->parent)->isnil && p == n->right) p = n;
+      p = n;
     }
-    return q;
   }
 };
-
 struct Range { void* m; Iter first; Iter last; };
-struct Registry { Range GetRange(); };    // 0x7b5230
+struct Registry { int pad; Node** head; __declspec(noinline) void GetRange(Range* r) { r->first.p = 0; r->last.p = 0; r->m = this; r->first.p = *head; r->last.p = (Node*)head; } };
 
 struct Owner {
   char pad_0[0x8b0];
@@ -85,12 +85,11 @@ struct Owner {
 
 // FUNCTION: 007d6110
 void Owner::ForEach8c() {
-  Range r = reg.GetRange();
-  if (r.first.p != r.last.p) {
-    do {
-      Obj* o = r.first.p->key.Get();
-      r.first.Inc();
-      o->v23();
-    } while (r.first.p != r.last.p);
+  Range r; reg.GetRange(&r);
+  while (r.first.p != r.last.p) {
+    Node* n = r.first.p;
+    Obj* o = ResolveR(n->key.h);
+    r.first.Inc();
+    o->v23();
   }
 }

@@ -1,15 +1,13 @@
-// STATUS: 63.8% x87 float member copies right; register roles of last/dst swapped (orig ecx=last, eax=dst)
-struct E20 { float f0, f1, f2, f3; unsigned last; };
+// STATUS: MATCH
+// ported from the copy-loop sisters (008a5c20 / 0079df20): backward copy, memberwise operator=, returns _Dest
+struct Rec {
+  float a, b, c, d; int e;
+  Rec& operator=(const Rec& o) { a = o.a; b = o.b; c = o.c; d = o.d; e = o.e; return *this; }
+};
 
 // FUNCTION: 0079d4e0
-void Copy_BackwardStride20(E20* first, E20* last, E20* dst) {
-    while (first != last) {
-        last = (E20*)((char*)last - 0x14);
-        dst = (E20*)((char*)dst - 0x14);
-        dst->f0 = last->f0;
-        dst->f1 = last->f1;
-        dst->f2 = last->f2;
-        dst->f3 = last->f3;
-        dst->last = last->last;
-    }
+Rec* Copy_BackwardStride20(Rec* _First, Rec* _Last, Rec* _Dest) {
+  while (_First != _Last)
+    *--_Dest = *--_Last;
+  return _Dest;
 }

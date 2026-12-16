@@ -1,5 +1,6 @@
-// STATUS: 68.6% head/sub pointer registers swapped (orig head edi, sub esi, node ebx); 5 register variants tried
-// Tree_InsertKey: thiscall, one stack arg whose ADDRESS is passed on. node = sub(+4)->Create(head, head->p4, &key); sub->Link(1); head->p4 = node; node->p4->p0 = node.
+// STATUS: MATCH
+// ported from sister 00491220 / 00bceb50: head and the node maker live in one sub-object (sub at +4, head at +8),
+// the insert is a __forceinline member of that sub-object taking the key by reference
 struct Node {
     Node* p0;       // +0
     Node* p4;       // +4
@@ -7,22 +8,26 @@ struct Node {
 
 struct TreeSub {
     int dummy;
+    Node* head;     // +4 (+8 in TreeObj)
     Node* Create(Node* head, Node* next, const int* key);
     void Link(int v);
+    __forceinline void Insert(int& key) {
+        Node* h = head;
+        Node* n = Create(h, h->p4, &key);
+        Link(1);
+        h->p4 = n;
+        Node* q = n->p4;
+        q->p0 = n;
+    }
 };
 
 struct TreeObj {
     int pad_0;
     TreeSub sub_4;  // +4
-    Node* head_8;   // +8
     void InsertKey(int key);
 };
 
-// FUNCTION: 004ee9c0
+// FUNCTION: 004ee9c0 ?InsertKey@TreeObj@@QAEXH@Z
 void TreeObj::InsertKey(int key) {
-    Node* head = head_8;
-    Node* node = sub_4.Create(head, head->p4, &key);
-    sub_4.Link(1);
-    head->p4 = node;
-    node->p4->p0 = node;
+    sub_4.Insert(key);
 }

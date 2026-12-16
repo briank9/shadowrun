@@ -1,18 +1,19 @@
-// STATUS: 77.5% this and b swapped between esi and edi (original keeps this in esi, b in edi); call and tail call match
+// STATUS: MATCH
+// ported from sister 0058b550: the size-word writer is a __thiscall member (ecx = this survives to the call)
+struct Arc;
 struct Blob {
     char pad_0[0xc];
     int count;
 };
-void __stdcall Serialize_WriteSizeWord(int a, Blob* b);
 namespace gaia {
 struct AIMap_Data {
-    void SerializeSections(int a);
-    void vf02(int a, Blob* b);
+    void WriteSizeWord(Arc* a, Blob* b);
+    void SerializeSections(Arc* a);
+    void vf02(Arc* a, Blob* b);
 };
 }
 // FUNCTION: 00596390
-void gaia::AIMap_Data::vf02(int a, Blob* b) {
-    Serialize_WriteSizeWord(a, b);
-    if (b->count > 0) return;
-    SerializeSections(a);
+void gaia::AIMap_Data::vf02(Arc* a, Blob* b) {
+    WriteSizeWord(a, b);
+    if (b->count <= 0) SerializeSections(a);
 }

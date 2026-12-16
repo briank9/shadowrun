@@ -1,12 +1,13 @@
-// STATUS: 73.1% tail of the if-body order: original keeps this in esi and the value in edi; ours swaps them (int-typed variant did not help)
-void __stdcall Serialize_WriteSizeWord(void*, void*);
+// STATUS: MATCH
+// ported from sister vf02 serializers (00832740, 0058b550): size-word writer is a base-class thiscall member
+struct SzBase { void WriteSizeWord(void*, void*); };
 
 struct StreamSub {
     void Stream_WriteLengthPrefixed(void* a, void* b);
 };
 
 namespace PixelStorm {
-struct RumbleTemplate {
+struct RumbleTemplate : SzBase {
     char pad_0[0x40];
     StreamSub* f40;
     StreamSub* f44;
@@ -17,8 +18,8 @@ struct RumbleTemplate {
 // FUNCTION: 006be750
 void PixelStorm::RumbleTemplate::Save(void* a, void* b)
 {
-    Serialize_WriteSizeWord(a, b);
-    if (*(int*)((char*)b + 0xc) < 1) {
+    SzBase::WriteSizeWord(a, b);
+    if (*(int*)((char*)b + 0xc) <= 0) {
         f40->Stream_WriteLengthPrefixed(a, b);
         f44->Stream_WriteLengthPrefixed(a, b);
     }

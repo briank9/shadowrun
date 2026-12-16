@@ -1,6 +1,6 @@
-// STATUS: 42.9% register order: original keeps this in esi and the stream in edi (ours swapped); the cmp byte of the global flag is kept via volatile read but as mov cl
-// FUNCTION: 0052eb90
-void __stdcall Serialize_WriteSizeWord(void* s, void* b);
+// STATUS: MATCH
+// ported from sister serializers (base-class thiscall WriteSizeWord); the dead flag test is an if/else with two identical bodies
+struct SzBase { void WriteSizeWord(void* s, void* b); };
 
 struct Stream {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
@@ -16,18 +16,17 @@ struct Blob {
 struct GlobalObj { char pad_0[0x20]; char flag; };
 extern GlobalObj* g_126de9c;
 
-struct Comp {
+struct Comp : SzBase {
     char pad_0[0x20];
     char field_20[8];
     void vf02(Stream* s, Blob* b);
 };
 
+// FUNCTION: 0052eb90
 void Comp::vf02(Stream* s, Blob* b)
 {
-    Serialize_WriteSizeWord(s, b);
+    SzBase::WriteSizeWord(s, b);
     if (b->n_c <= 0) {
-        volatile char* gf = &g_126de9c->flag;
-        (void)(*gf == 0);
-        s->Write(field_20, 8);
+        if (g_126de9c->flag) s->Write(field_20, 8); else s->Write(field_20, 8);
     }
 }

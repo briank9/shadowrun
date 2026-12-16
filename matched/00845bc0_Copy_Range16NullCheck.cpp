@@ -1,14 +1,17 @@
-// STATUS: 63.3% copy loop: original has src in ecx, dst in eax (ours swapped); flag/hoist variants do not fix the allocation
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// ported from sister 008b7320 (_Uninit_copy with placement new + copy ctor, returns _Dest); last field a double
+struct Rec {
+  unsigned int a, b;
+  double d;
+  Rec(const Rec& o) : a(o.a), b(o.b), d(o.d) {}
+};
+inline void* operator new(unsigned int, void* p) { return p; }
+inline void operator delete(void*, void*) {}
+
 // FUNCTION: 00845bc0
-void Copy_Range16NullCheck(unsigned int* a, unsigned int* end, unsigned int* d) {
-    unsigned int* src = a;
-    for (; src != end; src += 4) {
-        if (d != 0) {
-            d[0] = src[0];
-            d[1] = src[1];
-            *(double*)(d + 2) = *(double*)(src + 2);
-        }
-        d += 4;
-    }
+Rec* Copy_Range16NullCheck(Rec* _First, Rec* _Last, Rec* _Dest) {
+  for (; _First != _Last; ++_Dest, ++_First)
+    new ((void*)_Dest) Rec(*_First);
+  return _Dest;
 }

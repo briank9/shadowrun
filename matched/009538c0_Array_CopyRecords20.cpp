@@ -1,22 +1,16 @@
-// STATUS: 63.9% original keeps the source cursor in ecx and the destination in eax (register swap only)
-struct Elem14 {
-    int a;
-    int b;
-    int c;
-    int d;
-    float e;
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+// ported from sister 008b7320 (_Uninit_copy: placement new + copy ctor, returns _Dest)
+struct Rec {
+  int a, b, c, d; float e;
+  Rec(const Rec& o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e) {}
 };
+inline void* operator new(unsigned int, void* p) { return p; }
+inline void operator delete(void*, void*) {}
 
 // FUNCTION: 009538c0
-void Array_CopyRecords20(Elem14* first, Elem14* last, Elem14* dst) {
-    for (; first != last; first = first + 1) {
-        if (dst != 0) {
-            dst->a = first->a;
-            dst->b = first->b;
-            dst->c = first->c;
-            dst->d = first->d;
-            dst->e = first->e;
-        }
-        dst = dst + 1;
-    }
+Rec* Array_CopyRecords20(Rec* _First, Rec* _Last, Rec* _Dest) {
+  for (; _First != _Last; ++_Dest, ++_First)
+    new ((void*)_Dest) Rec(*_First);
+  return _Dest;
 }

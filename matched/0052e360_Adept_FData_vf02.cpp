@@ -1,4 +1,5 @@
-// STATUS: 78.6% ar/this registers swapped (ours ar=esi, this=edi); everything else identical
+// STATUS: MATCH
+// ported from sister vf02 serializers (e.g. 00832740): the size-word writer is the BASE class vf02 (thiscall), not a stdcall
 struct Archive {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
     virtual void s4(); virtual void s5(); virtual void s6();
@@ -6,16 +7,14 @@ struct Archive {
 };
 struct SerialCtx { int pad[3]; int version; };
 struct Buf { int a, b; };
-void __stdcall Serialize_WriteSizeWord(Archive* ar, SerialCtx* ctx);
+struct BaseState { void vf02x(Archive* ar, SerialCtx* ctx); };
 void Stream_WritePairArray(Archive* ar, Buf* b);
 void Vector_SerializeInts(Archive* ar, Buf* b);
 
 namespace Adept {
-struct FData {
-    virtual void vf00();
-    virtual void vf01();
-    virtual void vf02(Archive* ar, SerialCtx* ctx);
-    char pad_4[9];
+struct FData : BaseState {
+    void vf02(Archive* ar, SerialCtx* ctx);
+    char pad_0[0xd];
     char field_0xd;
     char pad_e[2];
     Buf buf_10;
@@ -25,7 +24,7 @@ struct FData {
 // FUNCTION: 0052e360
 void FData::vf02(Archive* ar, SerialCtx* ctx)
 {
-    Serialize_WriteSizeWord(ar, ctx);
+    BaseState::vf02x(ar, ctx);
     if (ctx->version <= 0) {
         ar->Serialize(&field_0xd, 1);
         Stream_WritePairArray(ar, &buf_10);

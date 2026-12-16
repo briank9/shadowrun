@@ -1,17 +1,16 @@
-// STATUS: 20.0% ours loads first into eax (original ecx); 53 vs 55 bytes, struct field copy, movq not reproduced
-struct R8 { int a; int b; };
-struct R16 { R8 p; int b; int c; };
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// ported from sister 008b7320 (_Uninit_copy: placement new + copy ctor; a 12-byte member struct copy = movq + mov under SSE2, returns _Dest)
+struct Rec {
+  struct R12 { int a, b, c; } x; int d;
+  Rec(const Rec& o) : x(o.x), d(o.d) {}
+};
+inline void* operator new(unsigned int, void* p) { return p; }
+inline void operator delete(void*, void*) {}
+
 // FUNCTION: 005ad6b0
-void Array16_CopyRange(R16* first, R16* last, R16* dest) {
-  if (first != last) {
-    do {
-      if (dest != 0) {
-        dest->p = first->p;
-        dest->b = first->b;
-        dest->c = first->c;
-      }
-      first++;
-      dest++;
-    } while (first != last);
-  }
+Rec* Array16_CopyRange(Rec* _First, Rec* _Last, Rec* _Dest) {
+  for (; _First != _Last; ++_Dest, ++_First)
+    new ((void*)_Dest) Rec(*_First);
+  return _Dest;
 }
