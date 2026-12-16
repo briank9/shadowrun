@@ -1,0 +1,3 @@
+0096eca0	22.6	512	31	/O2 /Gy /EHsc /arch:SSE2 /MD	Pose update differs in register allocation, stack slots and inlined matrix math
+00405aa0	34.7	526	31	default	Startup, frame loop and shutdown. Stack slots and unwind code differ
+006512c0	42.4	708	60	default	Frame matches. Session timing, log guards and client iteration differ

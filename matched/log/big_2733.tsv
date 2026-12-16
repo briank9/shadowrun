@@ -1,0 +1,3 @@
+006d2cc0	26.6	870	13	default	Matrix SSE2 schedule and stack spills differ, first run of vertex copies aligned
+0088aaf0	15.7	421	12	default	Full transform and parent chain, handle reloads and matrix SSE2 order differ
+008935f0	16.8	719	12	/O2 /Gy /EHsc /arch:SSE2 /MD	FireShell from debug string, event and order layouts checked, frame 0x30 short and registers differ

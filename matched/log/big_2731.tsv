@@ -1,0 +1,2 @@
+004c4340	23.6	585	60	default	Eight quaternion products and both vec4 loops, real size 6271 (TSV 6265). Spills and array registers differ.
+004fb030	81.1	521	60	default	15-axis oriented-box separation, exact frame and length. SSE2 operand order and spills differ after inversion.
