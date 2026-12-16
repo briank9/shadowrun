@@ -1,0 +1,3 @@
+006f0ea0	100.0	316	57	/O2 /Gy /EHsc /arch:SSE2 /MD	Server INI loader. Scoped strings, Free wrapper and a named refcount pointer. Real size 3027 (TSV 3020).
+008feca0	27.0	243	60	default	HUD marker and arrow renderer. Projection and tint flow recovered, vector temporaries and SSE scheduling differ (3094 vs 3040).
+00779cf0	29.4	277	60	default	AI position collection with 11 EH states. Constructor inlining, iterator storage and register allocation differ (3155 vs 3050).

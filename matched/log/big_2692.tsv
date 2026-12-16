@@ -1,0 +1,2 @@
+00912890	100.0	43	2	/O2 /Gy /EHsc /arch:SSE2 /MD	3129 bytes both vs 3101 listed, VS2005 vector with game allocator and one shared count
+00933210	22.7	307	60	default	3143 vs 3110 bytes, three HUD item loops, string slots and EH states differ
