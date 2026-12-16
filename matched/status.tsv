@@ -24638,7 +24638,7 @@ matched/00b9673f_WStr_AppendBuffer.cpp	152b38925145	00b9673f	WStr_AppendBuffer	1
 matched/00b96848_TextBuf_InsertWide.cpp	80ea87c35c95	00b96848	TextBuf_InsertWide	100.0	155
 matched/00b968e3_Xui_GetLastItemIndex.cpp	c9f9b3fb138d	00b968e3	Xui_GetLastItemIndex	100.0	48
 matched/00b96913_Obj_NotifyIfEnabled.cpp	33598074e1bf	00b96913	Obj_NotifyIfEnabled	100.0	39
-matched/00b9693a_Msg_HandleTypedEvent.cpp	cd15dc2eaf93	00b9693a	Msg_HandleTypedEvent	98.7	1813
+matched/00b9693a_Msg_HandleTypedEvent.cpp	3ad668cdd402	00b9693a	Msg_HandleTypedEvent	100.0	1813
 matched/00b9704f_Obj_FreeTwoMembersIfSet.cpp	2dfe56bdf8a9	00b9704f	Obj_FreeTwoMembersIfSet	100.0	31
 matched/00b97088_Xui_CleanupNode.cpp	1801a4a41291	00b97088	Xui_CleanupNode	100.0	35
 matched/00b970ab_Obj_ReleaseAndFreeIfOwned.cpp	47644f7d1419	00b970ab	Obj_ReleaseAndFreeIfOwned	100.0	27
