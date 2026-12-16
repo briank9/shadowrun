@@ -1,0 +1,3 @@
+007c7830	100.0	98	7	default	improved from 98.4%: sink.py; reading the slot test through an inline accessor, g_slots[Index()], fixed all three register rotations (mode byte, index, last vcall) -> MATCH
+008b0b20	99.2	163	15	default	improved from 98.4%: first Load uses inline NodeHandle::operator=(Node*) (lea ecx before push eax); same form at the 2nd site fixes its order but loses the ErrorLog vtable hoist into ebp (const 2 hoisted instead, +3 bytes); ~120 sink variants + ltcg.py tried
+004edca0	98.4	143	13	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: mov eax,0x400 / g_1279078 store scheduling after new GBuf; ~130 sink variants (store order/volatile/barrier, init-list, GBuf ctor storing this, restrict/noalias alloc, const& n) all 98.4 or worse

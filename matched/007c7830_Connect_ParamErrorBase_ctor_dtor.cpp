@@ -1,4 +1,4 @@
-// STATUS: 98.4% 578 bytes on both sides, registers differ for mode byte, slot index and last virtual call
+// STATUS: MATCH
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 extern void* DAT_011e86d8;
 
@@ -83,6 +83,7 @@ struct Profile {
     char pad104[0x1dc];
     unsigned handle;
     void LoadControls();
+    int Index() const { return index; }
 };
 
 // FUNCTION: 007c7830
@@ -107,7 +108,7 @@ void Profile::LoadControls() {
     unsigned __int64 b = current;
     Controls* c = a == b ? entry.obj : 0;
     c->Bind(this);
-    if (g_slots[index]) {
+    if (g_slots[Index()]) {
         Settings* s = g_cache.Get(&index);
         c->Sign0(s->GetSign(0));
         c->Sign1(s->GetSign(1));
