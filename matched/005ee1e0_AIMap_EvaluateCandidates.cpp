@@ -1,0 +1,174 @@
+// STATUS: 85.5% Real size 1647 (TSV 1640). Point flags and iterator updates differ, shifting nearby calls. Register differences in path cost loop.
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <vector>
+#include <new>
+
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
+extern void* DAT_011e86d8;
+
+template<class T> class GameAlloc {
+public:
+  typedef T value_type; typedef T* pointer; typedef T& reference;
+  typedef const T* const_pointer; typedef const T& const_reference;
+  typedef unsigned int size_type; typedef int difference_type;
+  template<class U> struct rebind { typedef GameAlloc<U> other; };
+  GameAlloc() throw() {}
+  GameAlloc(const GameAlloc&) throw() {}
+  template<class U> GameAlloc(const GameAlloc<U>&) throw() {}
+  pointer address(reference x) const { return &x; }
+  const_pointer address(const_reference x) const { return &x; }
+  pointer allocate(size_type n) {
+    void* p = Mem_AllocWithTlsHeap(n * sizeof(T), DAT_011e86d8);
+    if (!p) throw std::bad_alloc();
+    return (pointer)p;
+  }
+  pointer allocate(size_type n, const void*) { return allocate(n); }
+  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+  void construct(pointer p, const T& v) { new ((void*)p) T(v); }
+  void destroy(pointer p) { p->~T(); }
+  size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
+};
+template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
+template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
+
+#include <math.h>
+
+struct Vec3 {
+  float x, y, z;
+  Vec3() {}
+  Vec3(float x, float y, float z) : x(x), y(y), z(z) {}
+  Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
+  Vec3 operator-(const Vec3& v) const {
+    return Vec3(x - v.x, y - v.y, z - v.z);
+  }
+  Vec3 operator+(const Vec3& v) const {
+    Vec3 r(*this);
+    r.x += v.x; r.y += v.y; r.z += v.z;
+    return r;
+  }
+  Vec3 operator*(float f) const {
+    Vec3 r(*this);
+    r.x *= f; r.y *= f; r.z *= f;
+    return r;
+  }
+  float Length() const { return sqrtf(x*x + y*y + z*z); }
+};
+struct Bounds {
+  int type, group, page, row, column;
+  Vec3 pos;
+  Bounds();
+  Bounds(const Bounds&);
+  Bounds& operator=(const Bounds&);
+};
+struct Point : Bounds {
+  unsigned flags : 4;
+  unsigned reserved : 28;
+  Point() { flags = 0; }
+  void Set(const Bounds&, const unsigned&);
+};
+struct Tile {
+  unsigned short masks[4];
+  unsigned short slots[24];
+  bool Check(int slot, unsigned id, const unsigned& flags);
+};
+struct Grid {
+  char pad[0x18];
+  unsigned short* indices;
+};
+struct World {
+  char pad[0x3c0];
+  Grid** grids;
+};
+extern World* g_world;
+extern unsigned g_flags;
+struct AIMap {
+  int group, pad;
+  float step, threshold;
+  char pad10[0x10];
+  short* blocks;
+  void Query(const Vec3&, Bounds&, int);
+  bool CheckPath(const Bounds&, const Bounds&, int);
+  __forceinline bool Passable(const Bounds& b) const {
+    char* base = (char*)(*g_world->grids)->indices + blocks[b.page] * 900;
+    return ((Tile*)base)[b.row].Check(b.column, 0xff3, g_flags);
+  }
+  unsigned short Value(const Bounds& b) const {
+    int i = blocks[b.page] * 450 + b.column + 28 * b.row;
+    return (*g_world->grids)->indices[4+i] & 0xfff;
+  }
+};
+struct Points : std::vector<Point, GameAlloc<Point> > {
+  iterator Insert(iterator where, const Point& item);
+};
+unsigned Hash_Combine5Fields(const Bounds&);
+struct Path {
+  unsigned id;
+  float length;
+  std::vector<unsigned, GameAlloc<unsigned> > nodes;
+  void AIMap_EvaluateCandidates(AIMap*, unsigned, const Points&);
+};
+
+// FUNCTION: 005ee1e0
+void Path::AIMap_EvaluateCandidates(AIMap* map, unsigned key, const Points& input)
+{
+  id = key;
+  length = 0.0f;
+  unsigned n = input.size();
+  Points path;
+  path.insert(path.end(), input.begin(), input.end());
+  while (n <= 6 && !(path[n - 1].flags & 1)) {
+    float longest = 0.0f;
+    unsigned split = 6;
+    for (unsigned i = 0; i < n - 1; ++i) {
+      float dist = (path[i].pos - path[i+1].pos).Length();
+      if (dist > longest) {
+        longest = dist;
+        split = i;
+      }
+    }
+    if (longest * 0.5f <= map->threshold) break;
+    Point* segment = &path[0];
+    Bounds mid;
+    Point& a = segment[split];
+    Vec3 end = segment[split + 1].pos;
+    end.x -= a.pos.x;
+    end.y -= a.pos.y;
+    end.z -= a.pos.z;
+    Vec3 p = a.pos + end * 0.5f;
+    map->Query(p, mid, 0);
+    if (mid.group == -1) {
+      p.y -= map->step;
+      map->Query(p, mid, 0);
+      if (mid.group == -1) break;
+    }
+    if (mid.group != map->group) break;
+    if (!map->Passable(mid)) {
+      p.y -= map->step;
+      map->Query(p, mid, 0);
+      if (mid.group == -1 || mid.group != map->group || !map->Passable(mid)) break;
+    }
+    if (!map->CheckPath(a, mid, 0) || !map->CheckPath(mid, *(&a + 1), 0)) break;
+    Points::iterator where = path.begin();
+    if (split) where = Points::iterator(&a);
+    ++where;
+    Point point;
+    point.Set(mid, g_flags);
+    path.Insert(where, point);
+    n = path.size();
+  }
+
+  nodes.clear();
+  Point* points = &path[0];
+  for (unsigned i = 1; i < n; ++i) {
+    Point& curPoint = points[i];
+    Vec3 delta = curPoint.pos;
+    delta.x -= points[i-1].pos.x; delta.y -= points[i-1].pos.y; delta.z -= points[i-1].pos.z;
+    float dist = delta.Length();
+    length += dist;
+    Bounds cur(curPoint);
+    if (map->Value(cur) == 0xff1) length += dist;
+    nodes.push_back(Hash_Combine5Fields(curPoint));
+  }
+}

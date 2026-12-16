@@ -1,0 +1,2 @@
+00919c50	98.7	218	60	/O2 /Gy /EHsc /arch:SSE2 /MD	Shared map lookup and scoped text measurement. Some stack slots and text offset loads still differ.
+0077b070	45.2	331	60	default	Agent creation, generated names and squad assignment. Register choices and extra EH stores differ (1671 vs 1639 bytes).

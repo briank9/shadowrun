@@ -1,0 +1,3 @@
+0091cee0	100.0	29	2	default	MATCH 1651 bytes, static zero pair with implicit copy, scalar color and offset assignments
+00727a90	49.5	252	59	default	ours 1684 vs 1655, stack slots and SSE2 conversion order after the clamp
+005cb1f0	100.0	124	21	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH real size 1659 (TSV 1656), GameAlloc vectors, uncached size() loop bounds
