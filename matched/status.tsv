@@ -4907,7 +4907,7 @@ matched/004f3550_Obj_ProcessIfNotFlagged.cpp	553b678d11ce	004f3550	Obj_ProcessIf
 matched/004f3580_gaia_gaiaWorld_vf1E.cpp	2e3197cc5f31	004f3580	gaia::gaiaWorld::vf1E	100.0	413
 matched/004f3720_gaia_gaiaWorld_vf4C.cpp	ec1d0a96b5a6	004f3720	gaia::gaiaWorld::vf4C	100.0	504
 matched/004f3920_gaia_gaiaWorld_vf4D.cpp	b5386eda3ea9	004f3920	gaia::gaiaWorld::vf4D	100.0	283
-matched/004f3a40_gaia_gaiaWorld_vf4E.cpp	c8bee3e5049f	004f3a40	gaia::gaiaWorld::vf4E	97.8	407
+matched/004f3a40_gaia_gaiaWorld_vf4E.cpp	c8d5b876bda8	004f3a40	gaia::gaiaWorld::vf4E	100.0	407
 matched/004f3d50_Timer_ComputeRatePerSecond.cpp	3695e32da4c2	004f3d50	Timer_ComputeRatePerSecond	48.5	68
 matched/004f3da0_Getter_GlobalValue_004f3da0.cpp	0f1ebf07a7c1	004f3da0	Getter_GlobalValue_004f3da0	100.0	6
 matched/004f4070_List_WalkToSentinel_004f4070.cpp	1f65d1c851ba	004f4070	List_WalkToSentinel_004f4070	100.0	28
@@ -12521,7 +12521,7 @@ matched/006e2160_PixelStorm_HighCapacityEmitterPointList_vf0F.cpp	03124422d815	0
 matched/006e22a0_PixelStorm_HighCapacityEmitterPointList_vf00.cpp	adb72242374f	006e22a0	PixelStorm::HighCapacityEmitterPointList::vf00	100.0	69
 matched/006e22f0_PixelStorm_HighCapacityEmitterPointList_vf01.cpp	fb070d2cddc4	006e22f0	PixelStorm::HighCapacityEmitterPointList::vf01	100.0	555
 matched/006e2520_PixelStorm_HighCapacityEmitterPointList_vf02.cpp	5e083ef40c83	006e2520	PixelStorm::HighCapacityEmitterPointList::vf02	100.0	449
-matched/006e26f0_PixelStorm_HighCapacityEmitterPointList_vf0E.cpp	e7cff775bb07	006e26f0	PixelStorm::HighCapacityEmitterPointList::vf0E	97.8	1827
+matched/006e26f0_PixelStorm_HighCapacityEmitterPointList_vf0E.cpp	18b4ecc7cedb	006e26f0	PixelStorm::HighCapacityEmitterPointList::vf0E	98.1	1827
 matched/006e2e20_std_bad_alloc_ctor_dtor.cpp	1201a403624c	006e2e20	std::bad_alloc::ctor_dtor	100.0	253
 matched/006e2f20_Singleton_Release_E.cpp	bb7a92963c4c	006e2f20	Singleton_Release_E	100.0	29
 matched/006e2f50_PixelStorm_HighCapacityEmitterBone_vf0F.cpp	dd6c8b9e6fe6	006e2f50	PixelStorm::HighCapacityEmitterBone::vf0F	100.0	166
