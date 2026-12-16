@@ -1,4 +1,4 @@
-// STATUS: 97.6% Initial prefetch and stores, vector load scheduling and three address register pairs differ.
+// STATUS: 97.6% Blend as a rolled k<4 loop fixed one SIB pair (1 byte); still prologue prefetch/weight store scheduling, old.x/in.x load order in the 4 Blend blocks, one prefetch SIB pair (dead end: ~700 sink variants)
 #include <xmmintrin.h>
 extern const float g_one;
 
@@ -13,10 +13,9 @@ struct __declspec(align(16)) Vec4 {
     void Blend(const Vec4& v, float t) {
         Vec4 old(*this);
         Vec4 in(v);
-        *this = Vec4(in.x * t + old.x * (g_one - t),
-                     in.y * t + old.y * (g_one - t),
-                     in.z * t + old.z * (g_one - t),
-                     in.w * t + old.w * (g_one - t));
+        float r[4];
+        for (int k = 0; k < 4; k++) r[k] = (&in.x)[k] * t + (&old.x)[k] * (g_one - t);
+        *this = Vec4(r[0], r[1], r[2], r[3]);
     }
 };
 

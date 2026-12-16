@@ -1,4 +1,4 @@
-// STATUS: 97.6% eax/ecx/edx naming in the counts/Reserve/push loops (operator[] on the new-Node loop fixes those but breaks the new int[] block)
+// STATUS: 98.9% operator[] on nodes + heap-local operator new[] fixed the loops; still eax/edx in the new int[] throw, eax/ecx in the memset size and ecx/edx in the counts loop
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -19,7 +19,8 @@ inline void* operator new(size_t n) {
 }
 inline void operator delete(void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
 inline void* operator new[](size_t n) {
-  void* p = Mem_AllocWithTlsHeap(n, DAT_011e86d8);
+  void* h = DAT_011e86d8;
+  void* p = Mem_AllocWithTlsHeap(n, h);
   if (!p) throw std::bad_alloc();
   return p;
 }
@@ -53,6 +54,8 @@ template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<
 template<class T> struct Array {
   T* data;
   int capacity;
+  T& At(int i) { return data[i]; }
+  T& operator[](unsigned i) { return data[i]; }
   __forceinline void Resize(int n)
   {
     if (n == capacity) return;
@@ -118,17 +121,17 @@ Graph* Src::Build(Factory* f)
   g->arr2.Resize(NI());
   if (NI() != 0 && NN() != 0) {
     for (unsigned i = 0; i < NN(); i++)
-      g->nodes.data[i] = new Node(i);
-    int* counts = new int[NN()];
+      g->nodes[i] = new Node(i);
+    int* counts = new int[nNodes];
     memset(counts, 0, NN() * 4);
     for (unsigned i = 0; i < NI(); i++)
       ++counts[It(i)->Idx()];
     for (unsigned i = 0; i < NN(); i++)
-      g->nodes.data[i]->Reserve(counts[i]);
+      g->nodes[i]->Reserve(counts[i]);
     delete[] counts;
     for (unsigned i = 0; i < NI(); i++) {
       Item* it = It(i);
-      g->nodes.data[it->Idx()]->v.push_back(it->v);
+      g->nodes[it->Idx()]->v.push_back(it->v);
     }
   }
   return g;

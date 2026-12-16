@@ -1,4 +1,4 @@
-// STATUS: 97.6% Both 1024 bytes. Register choices differ in formatting and temporary string handling.
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -108,6 +108,8 @@ struct CDedicatedServerGateway {
     void vf12();
 };
 
+inline void Fmt(int v, wchar_t* b) { _itow_s(v, b, 12, 10); }
+inline void SetT(int c, const wchar_t* s) { Xui_SetText(c, s); }
 // FUNCTION: 0045ba70
 void CDedicatedServerGateway::vf12()
 {
@@ -120,16 +122,15 @@ void CDedicatedServerGateway::vf12()
         wchar_t buf[12];
         int box = gold;
         SetChecked(box, isGold);
-        int ping = latency;
-        _itow_s(ping, buf, 12, 10);
-        const wchar_t* pingText = latencyKnown ? buf : L"???";
-        Xui_SetText(info[0], pingText);
+        Fmt(latency, buf);
+        SetT(info[0], latencyKnown ? buf : L"???");
         int playerCount = players;
         _itow_s(playerCount, buf, 12, 10);
         text = buf + WStr(L" / ");
-        _itow_s(capacity, buf, 12, 10);
+        int cap = capacity;
+        _itow_s(cap, buf, 12, 10);
         text.Append(buf);
-        Xui_SetText(info[1], text.s);
+        { int c1 = info[1]; Xui_SetText(c1, text.s); }
         text = map + WStr(L" - ") + mode;
         Xui_SetText(info[2], text.s);
         for (int i = 0; i < 7; ++i)
