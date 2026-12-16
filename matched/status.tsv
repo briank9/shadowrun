@@ -21429,6 +21429,7 @@ matched/00989fd0___IsNonwritableInCurrentImage.cpp	df825de2a98e	00989fd0	__IsNon
 matched/0098a0c0___setdefaultprecision.cpp	1dc57a44d746	0098a0c0	__setdefaultprecision	100.0	41
 matched/0098a0f3_Stub_ReturnZero.cpp	3cdb08e9e68e	0098a0f3	Stub_ReturnZero	100.0	3
 matched/0098a10e____security_init_cookie.cpp	d729ca6404be	0098a10e	___security_init_cookie	100.0	148
+matched/0098a1c0_Stub_ReturnOne.cpp	58bda22eed8f	0098a1c0	Stub_ReturnOne	34.2	73
 matched/0098a210___get_sse2_info.cpp	5bef989a681b	0098a210	__get_sse2_info	19.7	96
 matched/0098a310__com_issue_errorex.cpp	46725f757c19	0098a310	_com_issue_errorex	100.0	116
 matched/0098a410__com_dispatch_propput.cpp	4c76fa0ac771	0098a410	_com_dispatch_propput	100.0	104
@@ -24740,6 +24741,7 @@ matched/00b9a152_Tree_ForEachChildRecursive.cpp	751b0337f486	00b9a152	Tree_ForEa
 matched/00b9a201_Xui_BuildVisualTree.cpp	149d759132db	00b9a201	Xui_BuildVisualTree	100.0	438
 matched/00b9a3b7_Xui_BuildVisualTreeTemp.cpp	3ef88816d18a	00b9a3b7	Xui_BuildVisualTreeTemp	100.0	53
 matched/00b9a3ec_Wrap_ForEachWithCallback.cpp	412b213e0777	00b9a3ec	Wrap_ForEachWithCallback	100.0	19
+matched/00b9a3ff_Sort_QSortWithKeyFunc.cpp	7ffd15967257	00b9a3ff	Sort_QSortWithKeyFunc	100.0	38
 matched/00b9a425_Table_BuildFromNodes.cpp	29e9b0d24f8c	00b9a425	Table_BuildFromNodes	100.0	169
 matched/00b9a4ce_UI_TraverseNodes.cpp	803d984de26e	00b9a4ce	UI_TraverseNodes	100.0	226
 matched/00b9a5b0_Wrap_TraverseNodesWithCopy.cpp	24cc1c3e9dc9	00b9a5b0	Wrap_TraverseNodesWithCopy	100.0	62
@@ -25750,6 +25752,7 @@ matched/00bc3f40_Sample_RandomSortedInts.cpp	461eb5109e89	00bc3f40	Sample_Random
 matched/00bc4330_Dice_vf02.cpp	cd628c06e95c	00bc4330	Dice::vf02	100.0	82
 matched/00bc43a0_Dice_vf00.cpp	7998ff8c4484	00bc43a0	Dice::vf00	100.0	34
 matched/00bc43d0_Dice_vf01.cpp	25f6ee12a376	00bc43d0	Dice::vf01	100.0	154
+matched/00bc4470_Dice_ctor_dtor.cpp	9d074e5cfdb5	00bc4470	Dice::ctor_dtor	100.0	30
 matched/00bc4490_ThreadsafeDice_vf01.cpp	90fcd5091266	00bc4490	ThreadsafeDice::vf01	100.0	41
 matched/00bc44c0_ThreadsafeDice_vf02.cpp	1c3822b29297	00bc44c0	ThreadsafeDice::vf02	100.0	38
 matched/00bc44f0_Dice_ctor_dtor.cpp	2112c50c7f77	00bc44f0	Dice::ctor_dtor	100.0	20
