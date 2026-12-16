@@ -1,0 +1,2 @@
+00656fa0	67.5	280	60	default	Session search. Existing peer logging, new peer register lifetimes and cleanup differ, 2078 versus 2081 bytes.
+005fe840	49.9	315	60	default	Ray tests. Hit flag spills and steep pointer stays in EDI, changing register use and stack offsets, 2092 versus 2089 bytes.
