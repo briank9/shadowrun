@@ -1,0 +1,5 @@
+00b73d85	55.6	39	3	/O2 /Oy- /Gy	slot pointer comes in esi (register input), stdcall 3 stack args; static helper cannot put 3 args on stack plus slot in esi
+00673890	100.0	54	2	/O2 /Gy /EHsc	struct copy of 16-byte Pair16 (movq) + c field in pack(4) 20-byte local, thiscall on global
+00671b90	25.0	6	1	default	x87 control word fnstcw/fldcw around the import call has no C form; left at 25%
+00b74a59	18.5	5	1	/O2 /Gy	eax=this, ebx=dest register inputs with stdcall float args; static helper picks a different convention, not reached
+00b74a22	14.5	0	1	/O2 /Gy	same register-ABI shape as 00b74a59 (eax=this, ebx=dest, stdcall floats); static helper not reached, arg 8 for InitTag14
