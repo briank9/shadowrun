@@ -1,0 +1,3 @@
+007a7410	100.0	141	27	-	improved from 99.0%: f90 as two ints, hi (-1) volatile int, next non-volatile; Clear sets f0,f90,f94 in order
+0094d800	99.0	135	34	-	unchanged: b local still takes dead arg slot; tried decl order/scopes, temps via Write32, forceinline self-ref wrapper (body and writes), log temps as locals, stream copy
+0077f150	99.0	103	16	default	unchanged: spill slot of h always lands below Vec3 v; tried v/tail in own block, early-return restructure, forceinline tail helper (ptr+self ref, by-value Vec3), v declared first + Set, h via struct/ref/addr, Pick/GM forceinline helpers

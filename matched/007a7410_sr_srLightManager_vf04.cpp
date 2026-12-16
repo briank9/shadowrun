@@ -1,4 +1,4 @@
-// STATUS: 99.0% only the order of the f90-hi (-1) store vs the volatile next store differs
+// STATUS: MATCH
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
@@ -28,14 +28,14 @@ struct Light {
 struct LightRec {
   int f0;
   char pad_4[0x8c];
-  __int64 f90;
-  volatile unsigned next;
+  int f90; volatile int f94;
+  unsigned next;
   char pad_9c[0xc];
   __int64 fa8;
   char pad_b0[0x18];
   int fc8;
   char pad_cc[0x24];
-  void Clear() { f0 = 0; f90 = 0xffffffff00000000ULL; }
+  void Clear() { f0 = 0; f90 = 0; f94 = -1; }
   void Release(unsigned n) { Clear(); next = n; fa8 = -1; fc8 = 0; }
 };
 
