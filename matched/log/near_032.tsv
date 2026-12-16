@@ -1,0 +1,3 @@
+006c9ae0	99.2	146	27	default	unchanged: n of the modulo stays in ebx (orig esi); helper/accessor/forceinline body/AtomicIdx/shared var/ltcg/callee attrs all no effect
+00477af0	100.0	58	10	default	improved from 99.2%: real size 493 (TSV 487); SetCount-family early-exit tail duplication = if (n < cap) {...; count2 = n; return;} count2 = n; _ReadWriteBarrier(); (004778d0 shape)
+006697b0	99.2	100	22	default	unchanged: spill reload order after the fragment log (orig this/edi before i/ebx); self ptr before/after i, forceinline body/log helpers (ptr+ref), Handle::Reset, for-loop, owner/name locals, ltcg (57.9%), _ReadWriteBarrier all no effect

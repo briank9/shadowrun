@@ -1,4 +1,6 @@
-// STATUS: 99.2% only the early-exit tail: original duplicates "count2 = n; ret" block, ours cross-jumps into the main tail (also with LTCG)
+// STATUS: MATCH (real size 493, TSV 487); early-exit tail kept separate by _ReadWriteBarrier() after the else-path store (as in 004778d0)
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 #define ARR_DTOR
 #define MFR_THROW throw()
 struct AllocDesc { int x; };
@@ -105,4 +107,4 @@ template<class T> struct Vec {
 };
 struct SA { int count; int count2; Array<int> a; Array<WS> b; ~SA(); void Resize(int n); };
 // FUNCTION: 00477af0
-void SA::Resize(int n) { if (count > n) count = n; if (n >= a.capacity) { count2 = n; return; } a.Resize(n); b.Resize(n); count2 = n; }
+void SA::Resize(int n) { if (count > n) count = n; if (n < a.capacity) { a.Resize(n); b.Resize(n); count2 = n; return; } count2 = n; _ReadWriteBarrier(); }
