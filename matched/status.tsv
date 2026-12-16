@@ -2318,7 +2318,7 @@ matched/00469760_String_AssignFromWide.cpp	2d9c9bfc371a	00469760	String_AssignFr
 matched/00469880_String_AssignFromUtf8.cpp	0fee1ddea756	00469880	String_AssignFromUtf8	43.0	270
 matched/00469990_Str_TokenizeNthWide.cpp	ff96c45bc72c	00469990	Str_TokenizeNthWide	27.1	273
 matched/00469bd0_Str_FindNullTokenIndex.cpp	d297b04f5d34	00469bd0	Str_FindNullTokenIndex	100.0	198
-matched/00469d70_Table_FindStringEntry_00469d70.cpp	0235143f74cd	00469d70	Table_FindStringEntry_00469d70	97.5	198
+matched/00469d70_Table_FindStringEntry_00469d70.cpp	8f78222a619a	00469d70	Table_FindStringEntry_00469d70	100.0	198
 matched/00469e40_Wrap_FindStringEntry.cpp	e895d19aced1	00469e40	Wrap_FindStringEntry	35.3	34
 matched/00469e70_WStrList_FindByPrefix.cpp	e60a66e4f129	00469e70	WStrList_FindByPrefix	100.0	193
 matched/00469f70_Path_NormalizeSlashes.cpp	c3b797faee2b	00469f70	Path_NormalizeSlashes	100.0	52
@@ -2840,7 +2840,7 @@ matched/00487400_Map_FindOrInsertKey64.cpp	8bc0347c0beb	00487400	Map_FindOrInser
 matched/00487460_Rng_Init.cpp	608a3e246bfb	00487460	Rng_Init	100.0	308
 matched/004875a0_Heap_AllocTracked16.cpp	a882783dc44c	004875a0	Heap_AllocTracked16	100.0	99
 matched/00487630_Crypto_ReleaseKeyAndContext.cpp	cad3f3d7d8da	00487630	Crypto_ReleaseKeyAndContext	100.0	28
-matched/00487660_Crypto_DeriveKey32.cpp	857ed90bb3b6	00487660	Crypto_DeriveKey32	97.5	204
+matched/00487660_Crypto_DeriveKey32.cpp	779ef6ba9f03	00487660	Crypto_DeriveKey32	100.0	204
 matched/00487730_Crypto_VerifySignature.cpp	be1c93e3768e	00487730	Crypto_VerifySignature	100.0	114
 matched/00487830_ErrorCode_FormatLastError.cpp	2a068a2fd11e	00487830	ErrorCode_FormatLastError	100.0	138
 matched/004878c0_Mem_AllocRandomPadding.cpp	91372e5a1362	004878c0	Mem_AllocRandomPadding	100.0	203
