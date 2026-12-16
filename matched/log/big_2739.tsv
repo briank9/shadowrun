@@ -1,3 +1,3 @@
-006cb9b0	20.5	393	8	default	60 variants. 8677 vs 8660 bytes. Projection spills and SSE scheduling differ. Preserves UV writes to vertex 22, skipping 28.
+006cb9b0	77.3	1160	60	default	Same 8660 bytes. Transform scheduling, SSE registers and projection spills differ. Preserves UV writes to vertex 22, skipping 28.
 007952a0	96.9	950	60	/O2 /Gy /EHsc /arch:SSE2 /MD	9042 bytes. Stack slots and array copies differ. Exact from +0xea5 through all 181 property bindings and return.
 004c1a00	97.1	813	60	default	Weighted pose blend with inlined channel prefetch. Real size 9085 (TSV 9056). Initial prefetch, vector load order and registers differ.
