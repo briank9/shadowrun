@@ -10875,6 +10875,7 @@ matched/00671a30_Obj_ReleaseMembers.cpp	9a9dad1c0c4b	00671a30	Obj_ReleaseMembers
 matched/00671a90_w_QueryPerformanceCounter.cpp	0c9dcae6c8b2	00671a90	w_QueryPerformanceCounter	100.0	24
 matched/00671ab0_Timer_QueryFrequency.cpp	45993bed5463	00671ab0	Timer_QueryFrequency	59.1	93
 matched/00671b50_Generic_Clock_ctor_dtor.cpp	ecd74ac55350	00671b50	Generic::Clock::ctor_dtor	100.0	58
+matched/00671b90_w_QueryPerformanceCounter.cpp	a26507695b80	00671b90	w_QueryPerformanceCounter	25.0	56
 matched/00671bd0_Math_ScaleInt64ToFloat.cpp	1ce262121330	00671bd0	Math_ScaleInt64ToFloat	5.3	57
 matched/00671c50_std_bad_alloc_ctor_dtor.cpp	0bd4df568d1f	00671c50	std::bad_alloc::ctor_dtor	11.7	368
 matched/00671ea0_Timer_UpdateElapsed.cpp	3a98c4839c49	00671ea0	Timer_UpdateElapsed	11.9	235
@@ -10905,6 +10906,7 @@ matched/00673460_Struct20_CopyRangeWrap.cpp	2fed4db19aa2	00673460	Struct20_CopyR
 matched/00673490_Vec20_InsertRange.cpp	4eb23125dacd	00673490	Vec20_InsertRange	100.0	762
 matched/00673790_Vec20_GetIterAtPos.cpp	7262297ff703	00673790	Vec20_GetIterAtPos	100.0	101
 matched/00673800_Vec20_PushOrReserve.cpp	9642ee909bfe	00673800	Vec20_PushOrReserve	100.0	142
+matched/00673890_Vec20_PushPairCopy.cpp	02d16786e396	00673890	Vec20_PushPairCopy	100.0	61
 matched/006738d0_std_bad_alloc_ctor_dtor.cpp	33a05555e737	006738d0	std::bad_alloc::ctor_dtor	57.2	741
 matched/00673c10_Shell_LaunchEhShell.cpp	a8ec492ade88	00673c10	Shell_LaunchEhShell	100.0	150
 matched/00673d50_Dtor_ReleaseHandleAndBuffer.cpp	9964299af4a4	00673d50	Dtor_ReleaseHandleAndBuffer	100.0	37
@@ -23582,6 +23584,7 @@ matched/00b720b0_hkDebugDisplay_vf00.cpp	c37656cc5b58	00b720b0	hkDebugDisplay::v
 matched/00b73c80_List_FreeAllNodes.cpp	01402821c421	00b73c80	List_FreeAllNodes	100.0	31
 matched/00b73d1c_Xui_SetTypedValueOrInvalid.cpp	3711b2044364	00b73d1c	Xui_SetTypedValueOrInvalid	100.0	52
 matched/00b73d70_Class_ReleaseTwoMembers.cpp	6a1ff436280e	00b73d70	Class_ReleaseTwoMembers	100.0	21
+matched/00b73d85_Slot_ReplaceWithRelease.cpp	e0e779364ec0	00b73d85	Slot_ReplaceWithRelease	55.6	54
 matched/00b73dcf_Holder_ReleaseTwoFields.cpp	a48d77e5d03b	00b73dcf	Holder_ReleaseTwoFields	100.0	26
 matched/00b73dec_Obj_SetFieldWithReplace.cpp	25c0bd43fcfc	00b73dec	Obj_SetFieldWithReplace	10.2	49
 matched/00b73e1d_Obj_ValidateFlagTransition.cpp	6a6d7218b001	00b73e1d	Obj_ValidateFlagTransition	14.0	57
@@ -23604,6 +23607,8 @@ matched/00b74850_Setter_IndexValidated.cpp	d6220d15faf7	00b74850	Setter_IndexVal
 matched/00b7486c_Obj_InitTag14WithParam.cpp	d4b160c595d3	00b7486c	Obj_InitTag14WithParam	100.0	27
 matched/00b74887_w_memset.cpp	e45c479e4ea7	00b74887	w_memset	100.0	19
 matched/00b748bb_Field_SetIndex0To3.cpp	62717d5081fe	00b748bb	Field_SetIndex0To3	57.1	28
+matched/00b74a22_Obj_InitFourFields.cpp	449783a1d3b6	00b74a22	Obj_InitFourFields	14.5	55
+matched/00b74a59_Obj_InitFourDwords.cpp	8174e90ff5cd	00b74a59	Obj_InitFourDwords	18.5	54
 matched/00b74a8f_Alloc_ZeroTaggedStore.cpp	30c6e02e92b7	00b74a8f	Alloc_ZeroTaggedStore	100.0	34
 matched/00b74ab1_Init_Alloc0x18.cpp	f26349c139a4	00b74ab1	Init_Alloc0x18	100.0	29
 matched/00b74ace_Alloc_ZeroedBlock0x19.cpp	88663e95aad4	00b74ace	Alloc_ZeroedBlock0x19	100.0	29
