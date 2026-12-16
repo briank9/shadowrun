@@ -6,8 +6,9 @@ Usage:
   python3 -I tools/match/classify.py [--no-compile] [--per 30] [--min-sim 75]
          [--out matched/scratch/queue_classes.tsv] [--make-queues [--near-retry]]
 
-Scope: best file per address from matched/status.tsv with score < 100; skips Havok/Wwise/library names (progress.py
-LIB/GENERATED prefixes), the Havok address ranges, linker thunks and non-first copies of src/dup_groups.tsv groups.
+Scope: best file per address from matched/status.tsv with score < 100, Havok and Wwise INCLUDED (they are matched like
+everything else; their hint starts with "Havok" / "Wwise"); skips compiler-generated rows (progress.py GENERATED
+prefixes: EH funclets, imports), linker thunks and non-first copies of src/dup_groups.tsv groups.
 
 Signals per partial:
   orig    = function-table size (src/Shadowrun_exe_functions.tsv), or status.tsv's extended length if larger
@@ -37,13 +38,17 @@ units_flags, real, category, hint, busy (= the active claim / unfinished batch t
 matched/batches/far.tsv (< 90%, unmatched bytes desc, 3 per batch, 2 if one is > 1000 bytes, alone if > 2000
 bytes); columns batch, address, name, size, hint. Rows with `busy` set are left out. --near-retry: near2 also takes
 near.tsv functions whose near batch is finished but still partial (second attempt).
+--append: keep every existing near2_/far_ batch (name and functions) exactly as it is and only append NEW batches,
+numbered after the current last one, for partials not yet in that queue (safe while batches are claimed).
+--lib-only (with --append): append only Havok/Wwise partials. A library function in a CLAIMED unfinished batch of
+another queue (e.g. havok.tsv) is skipped; one in an unclaimed (open) batch is still taken.
 """
 import argparse, csv, datetime as dt, glob, hashlib, os, re, shutil, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
-from progress import in_scope, is_thunk, ASM                 # noqa: E402
+from progress import GENERATED, is_thunk, ASM                 # noqa: E402
 from check import parse, DEFAULT_FLAGS, next_start, wants_rtm  # noqa: E402
 from compare import load_funcs                               # noqa: E402
 from pecoff import PE                                        # noqa: E402
@@ -54,6 +59,15 @@ SCR = os.path.join(ROOT, 'matched', 'scratch')
 CACHE = os.path.join(SCR, 'queue_cls_cache.tsv')
 CFIELDS = ['address', 'hash', 'score', 'ours', 'elen', 'calls_ours', 'calls_orig', 'insn']
 OWN_QUEUES = ('near2', 'far')
+
+
+def libname(va, name):
+    """'Havok' / 'Wwise' / '' (game code)"""
+    if name.startswith(('Havok::', 'hk', 'Havok_FUN_')) or any(lo <= va <= hi for lo, hi in HAVOK):
+        return 'Havok'
+    if name.startswith(('Wwise::', 'AK::', 'Wwise_FUN_')):
+        return 'Wwise'
+    return ''
 
 
 def rel(p):
@@ -76,13 +90,10 @@ def load_partials():
     out = []
     for a, (s, r) in best.items():
         t = table.get(a)
-        if s >= 100 or t is None or a in nonfirst or not in_scope(t['name']) or is_thunk(t):
-            continue
-        va = int(a, 16)
-        if any(lo <= va <= hi for lo, hi in HAVOK):
+        if s >= 100 or t is None or a in nonfirst or t['name'].startswith(GENERATED) or is_thunk(t):
             continue
         out.append({'address': a, 'name': t['name'], 'file': r['file'], 'score': s, 'tsize': int(t['size']),
-                    'elen': int(r['bytes'] or 0)})
+                    'elen': int(r['bytes'] or 0), 'lib': libname(int(a, 16), t['name'])})
     return out
 
 
@@ -224,6 +235,8 @@ def run_units():
 
 def sisters(parts, min_sim):
     import similar
+    similar.HAVOK = []                     # library functions get sisters too; own cache (the shared one skips Havok)
+    similar.CACHE = os.path.join(SCR, 'similar_cache_all.pkl')
     c = similar.build()
     idx = similar.Index(c, 4)
     st = similar.load_status()
@@ -278,7 +291,7 @@ def categorize(r, units):
     if not sig:
         sig.append(('OTHER', 'OTHER not compiled'))
     r['category'] = sig[0][0]
-    r['hint'] = '; '.join(h for _, h in sig[:3])
+    r['hint'] = '; '.join(([r['lib']] if r.get('lib') else []) + [h for _, h in sig[:3]])
 
 
 def main():
@@ -289,6 +302,8 @@ def main():
     ap.add_argument('--out', default=os.path.join(SCR, 'queue_classes.tsv'))
     ap.add_argument('--make-queues', action='store_true')
     ap.add_argument('--near-retry', action='store_true', help='near2 also takes near.tsv functions whose batch is done')
+    ap.add_argument('--append', action='store_true', help='keep existing near2/far batches, append new ones')
+    ap.add_argument('--lib-only', action='store_true', help='with --append: append only Havok/Wwise partials')
     a = ap.parse_args()
     a.per = min(a.per, 30)
     parts = load_partials()
@@ -300,6 +315,8 @@ def main():
         if r['elen'] > r['tsize']:                  # check.py already read past the table end (our code is longer)
             r['real'] = max(r['real'], r['elen'])
         r['busy'] = busy.get(r['address'], '')
+        if r['lib'] and r['busy'].startswith('open '):   # library rows: only a claimed batch blocks them
+            r['busy'] = ''
     print(f'[classify] {len(parts)} partials, {sum(1 for r in parts if r["busy"])} busy', file=sys.stderr)
     units = run_units()
     sisters(parts, a.min_sim)
@@ -325,27 +342,44 @@ def main():
             f.write('\t'.join(str(v[k]) for k in cols) + '\n')
     print(f'[classify] wrote {len(parts)} rows -> {rel(a.out)}', file=sys.stderr)
     if a.make_queues:
-        make_queues(parts, a.near_retry)
+        make_queues(parts, a.near_retry, a.append, a.lib_only)
 
 
-def write_queue(name, batches):
+def write_queue(name, batches, append=False):
+    """append=True: the existing file's rows stay exactly as they are; `batches` are added after its last number"""
     path = os.path.join(ROOT, 'matched/batches', f'{name}.tsv')
+    keep, start = '', 0
+    if append and os.path.exists(path):
+        keep = open(path).read()
+        nums = [int(r['batch'].rsplit('_', 1)[1]) for r in csv.DictReader(open(path), delimiter='\t')]
+        start = max(nums, default=0)
     with open(path, 'w') as f:
-        f.write('batch\taddress\tname\tsize\thint\n')
+        f.write(keep if keep else 'batch\taddress\tname\tsize\thint\n')
         for i, b in enumerate(batches):
             for r in b:
-                f.write(f"{name}_{i + 1:03d}\t{r['address']}\t{r['name']}\t{r['tsize']}\t{r['hint']}\n")
-    print(f'[classify] {name}: {sum(map(len, batches))} functions in {len(batches)} batches -> {rel(path)}',
-          file=sys.stderr)
+                f.write(f"{name}_{start + i + 1:03d}\t{r['address']}\t{r['name']}\t{r['tsize']}\t{r['hint']}\n")
+    print(f'[classify] {name}: {"appended " if append else ""}{sum(map(len, batches))} functions in {len(batches)} '
+          f'batches{f" ({name}_{start + 1:03d}-{name}_{start + len(batches):03d})" if append and batches else ""}'
+          f' -> {rel(path)}', file=sys.stderr)
 
 
-def make_queues(parts, retry=False):
+def queued(name):
+    path = os.path.join(ROOT, 'matched/batches', f'{name}.tsv')
+    if not os.path.exists(path):
+        return set()
+    return {r['address'].lower() for r in csv.DictReader(open(path), delimiter='\t')}
+
+
+def make_queues(parts, retry=False, append=False, lib_only=False):
     near = {r['address'].lower() for r in
             csv.DictReader(open(os.path.join(ROOT, 'matched/batches/near.tsv')), delimiter='\t')}
-    free = [r for r in parts if not r['busy']]
+    free = [r for r in parts if not r['busy'] and (r['lib'] or not lib_only)]
+    if append:                          # neither queue may list a function twice
+        old = queued('near2') | queued('far')
+        free = [r for r in free if r['address'] not in old]
     n2 = sorted((r for r in free if r['score'] >= 90 and (retry or r['address'] not in near)),
                 key=lambda r: (-r['score'], r['size'], r['address']))
-    write_queue('near2', [n2[i:i + 3] for i in range(0, len(n2), 3)])
+    write_queue('near2', [n2[i:i + 3] for i in range(0, len(n2), 3)], append)
     far = sorted((r for r in free if r['score'] < 90), key=lambda r: (-r['unmatched'], r['address']))
     batches, cur = [], []
     for r in far:                      # 1 per batch > 2000 bytes; 2 when one is > 1000 bytes; else 3
@@ -358,7 +392,7 @@ def make_queues(parts, retry=False):
             batches.append(cur); cur = []
     if cur:
         batches.append(cur)
-    write_queue('far', batches)
+    write_queue('far', batches, append)
 
 
 if __name__ == '__main__':

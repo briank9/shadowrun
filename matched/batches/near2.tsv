@@ -214,3 +214,122 @@ near2_071	009757f0	Vec80_Resize	341	SHAPE -13 bytes, same calls, insn 96%: expre
 near2_071	005daad0	Dir_CheckQuantizedAngle	284	CODEGEN insn 99%: run knobs.py first
 near2_072	00459c90	Netlib_KeyPairArrayResize	357	SISTER 00459ef0 79%; SHAPE -21 bytes, same calls, insn 94%: expression/branch/type shape
 near2_072	009753c0	Vector_ResizeStride128	357	SISTER 00975680 79%; SHAPE -21 bytes, same calls, insn 94%: expression/branch/type shape
+near2_073	00b517a0	Havok::FUN_00b517a0	1186	Havok; SIZE real 1254? (table 1186, info.py shows too little); CALLS ours 6 vs 51: inlining/helpers differ
+near2_073	00af4c80	Havok::Tt_SortList3Profiled	615	Havok; CODEGEN insn 99%: run knobs.py first
+near2_073	00ac7680	Havok::Sim_AdvanceTimeStep	726	Havok; CODEGEN insn 99%: run knobs.py first
+near2_074	00b29770	Havok::FUN_00b29770	745	Havok; CODEGEN insn 99%: run knobs.py first
+near2_074	00af95f0	Havok::Geom_TriangleSideTest	1289	Havok; CODEGEN insn 99%: run knobs.py first
+near2_074	00bd82a0	Havok::Quat_Slerp	458	Havok; CODEGEN insn 99%: run knobs.py first
+near2_075	00ac0fb0	Havok::TthkAabbPhantom::linearCast	475	Havok; CODEGEN insn 99%: run knobs.py first
+near2_075	00a81400	Havok::Sphere_SphereContactResult	503	Havok; CODEGEN insn 99%: run knobs.py first
+near2_075	00a7e9d0	Havok::FUN_00a7e9d0	513	Havok; CODEGEN insn 99%: run knobs.py first
+near2_076	00bdf280	Havok::Physics_ComputeEffectiveMass	520	Havok; SISTER 00be2df0 78%; CODEGEN insn 99%: run knobs.py first
+near2_076	00be2be0	Havok::Physics_ComputeInverseMass	522	Havok; SISTER 00be2df0 76%; CODEGEN insn 99%: run knobs.py first
+near2_076	00a48c60	Havok::FUN_00a48c60	546	Havok; CODEGEN insn 99%: run knobs.py first
+near2_077	00bdc000	Havok::Sort_MergeRangeRecords	807	Havok; CODEGEN insn 99%: run knobs.py first
+near2_077	00b3c670	Havok::Quat_MultiplyStore	379	Havok; CODEGEN insn 98%: run knobs.py first
+near2_077	00aafc80	Havok::Obj_UpdateOrientationFromAngle	420	Havok; CODEGEN insn 98%: run knobs.py first
+near2_078	00b114a0	Havok::FUN_00b114a0	303	Havok; CODEGEN insn 98%: run knobs.py first
+near2_078	00a487d0	Havok::FUN_00a487d0	539	Havok; CODEGEN insn 99%: run knobs.py first
+near2_078	00a482c0	Havok::FUN_00a482c0	570	Havok; CODEGEN insn 99%: run knobs.py first
+near2_079	00bdfa30	Havok::Phys_BuildJointMatrices	743	Havok; CODEGEN insn 99%: run knobs.py first
+near2_079	00ae4c70	Havok::Physics_NumericJacobianColumn	487	Havok; CODEGEN insn 99%: run knobs.py first
+near2_079	00c1c550	Havok::Math_ComputeJacobianRow	505	Havok; CODEGEN insn 98%: run knobs.py first
+near2_080	00be3700	Havok::Physics_BuildBodyInertia	599	Havok; CODEGEN insn 99%: run knobs.py first
+near2_080	00c0a2e0	Havok::Physics_ApplyClampedImpulsePair	658	Havok; CODEGEN insn 99%: run knobs.py first
+near2_080	00b2c7a0	Havok::FUN_00b2c7a0	661	Havok; CODEGEN insn 100%: run knobs.py first
+near2_081	00af8ec0	Havok::Geo_ClosestPointOnSegment	350	Havok; CODEGEN insn 98%: run knobs.py first
+near2_081	00c07e90	Havok::Constraint_ApplyLimitImpulse	989	Havok; CODEGEN insn 99%: run knobs.py first
+near2_081	00bdcd20	Havok::Math_BilinearMatrixDot	396	Havok; SISTER 00bdcb90 93%; CODEGEN insn 97%: run knobs.py first
+near2_082	00a43a20	Havok::Anim_CopyBoneSet	706	Havok; CODEGEN insn 98%: run knobs.py first
+near2_082	00bf2950	Havok::Physics_ApplyImpulsePair	354	Havok; CODEGEN insn 98%: run knobs.py first
+near2_082	00a6dda0	Havok::MeshShape::vf07	371	Havok; CODEGEN insn 97%: run knobs.py first
+near2_083	00b04e30	Havok::Plane_ComputeFromLocal	378	Havok; CODEGEN insn 98%: run knobs.py first
+near2_083	00b417e0	Havok::Math_InvertMatrix4x4	461	Havok; CODEGEN insn 99%: run knobs.py first
+near2_083	00abcd90	Havok::Geom_ComputeFaceNormal	467	Havok; CODEGEN insn 99%: run knobs.py first
+near2_084	00a70c40	Havok::Vec_NormalizeHelper	402	Havok; CODEGEN insn 99%: run knobs.py first
+near2_084	00a7df90	Havok::FUN_00a7df90	513	Havok; CODEGEN insn 98%: run knobs.py first
+near2_084	00c0bd10	Havok::Physics_SolveContactPair	1281	Havok; CODEGEN insn 98%: run knobs.py first
+near2_085	00c17fa0	Havok::Constraint_ComputeResidualTerm	156	Havok; CODEGEN insn 96%: run knobs.py first
+near2_085	00b265f0	Havok::Broadphase_CollectBitPairs	308	Havok; CODEGEN insn 99%: run knobs.py first
+near2_085	00a3eb40	Havok::Quat_FromVectorPair	288	Havok; CODEGEN insn 98%: run knobs.py first
+near2_086	00aa6b30	Havok::Phys_UpdatePhantomFilter	569	Havok; CODEGEN insn 100%: run knobs.py first
+near2_086	00bda0e0	Havok::JobQueue_GetNextEntry	900	Havok; CODEGEN insn 96%: run knobs.py first
+near2_086	00b0c840	Havok::FUN_00b0c840	1118	Havok; CODEGEN insn 98%: run knobs.py first
+near2_087	00b4c8d0	Havok::Types_ResolveOrReport	273	Havok; CODEGEN insn 98%: run knobs.py first
+near2_087	00a405e0	Havok::Xform_SlerpBlend	388	Havok; CODEGEN insn 99%: run knobs.py first
+near2_087	00c1ee80	Havok::Math_WeightedDot12	397	Havok; SISTER 00bdcb90 83%; CODEGEN insn 95%: run knobs.py first
+near2_088	00ab6400	Havok::Math_BuildBasisFromVector	534	Havok; CODEGEN insn 98%: run knobs.py first
+near2_088	00a48a00	Havok::FUN_00a48a00	599	Havok; CODEGEN insn 99%: run knobs.py first
+near2_088	00be3b60	Havok::Constraint_WriteAngleRow	1158	Havok; CODEGEN insn 98%: run knobs.py first
+near2_089	00be1a40	Havok::Math_TransformFourVec3AddOffset	278	Havok; CODEGEN insn 98%: run knobs.py first
+near2_089	00bf32b0	Havok::Havok_IntegrateVelocity	211	Havok; SISTER 00bf2c30 97%; CODEGEN insn 97%: run knobs.py first
+near2_089	00be2960	Havok::Physics_BuildContactJacobian	625	Havok; SISTER 00bea710 94%; CODEGEN insn 95%: run knobs.py first
+near2_090	00ae49e0	Havok::Mat_OrthonormalizeBasis	642	Havok; CODEGEN insn 97%: run knobs.py first
+near2_090	00a8e630	Havok::Sorted_MergeWithTlsBuffer	984	Havok; CODEGEN insn 98%: run knobs.py first
+near2_090	00be5c00	Havok::Constraint_BuildLinkRecord	555	Havok; CODEGEN insn 98%: run knobs.py first
+near2_091	00b11f90	Havok::TOI_BisectionSolve	470	Havok; CODEGEN insn 98%: run knobs.py first
+near2_091	00c21ce0	Havok::Mat4x4_MultiplyPair	574	Havok; SISTER 00c0a890 89%; CODEGEN insn 98%: run knobs.py first
+near2_091	00adc150	Havok::Anim_IntegrateActions	1114	Havok; CODEGEN insn 94%: run knobs.py first
+near2_092	00ab35f0	Havok::Obj_DispatchOrQueue	180	Havok; CODEGEN insn 98%: run knobs.py first
+near2_092	00aa41e0	Havok::Bits_SetPackedSignFlags	83	Havok; CODEGEN insn 93%: run knobs.py first
+near2_092	00b3a270	Havok::Geom_ComputeTrianglePlane	371	Havok; CODEGEN insn 94%: run knobs.py first
+near2_093	00c08ac0	Havok::Physics_ApplyContactImpulse	617	Havok; CODEGEN insn 97%: run knobs.py first
+near2_093	00c084c0	Havok::Physics_ApplyPairImpulse	1181	Havok; CODEGEN insn 97%: run knobs.py first
+near2_093	00ab36b0	Havok::Obj_QueueDeferredCommand	163	Havok; CODEGEN insn 98%: run knobs.py first
+near2_094	00bf2ac0	Havok::Anim_AccumulateBoneWeight	355	Havok; CODEGEN insn 97%: run knobs.py first
+near2_094	00b05910	Havok::Geom_ClipPlanesToPoint	482	Havok; CODEGEN insn 90%: run knobs.py first
+near2_094	00b43750	Havok::FUN_00b43750	705	Havok; CODEGEN insn 97%: run knobs.py first
+near2_095	00b0cca0	Havok::FUN_00b0cca0	908	Havok; CODEGEN insn 94%: run knobs.py first
+near2_095	00a8e0f0	Havok::Set_MergeSortedRecords	645	Havok; CODEGEN insn 98%: run knobs.py first
+near2_095	00c08270	Havok::Constraint_ApplyImpulsePair	591	Havok; CODEGEN insn 97%: run knobs.py first
+near2_096	00aa2870	Havok::FUN_00aa2870	619	Havok; CODEGEN insn 99%: run knobs.py first
+near2_096	00bf2d10	Havok::Physics_ApplyImpulsePair	354	Havok; CODEGEN insn 97%: run knobs.py first
+near2_096	00c0b9e0	Havok::Math_TransformPoint	812	Havok; CODEGEN insn 97%: run knobs.py first
+near2_097	00a4cd40	Havok::HashTable_FindValue	68	Havok; SISTER 00a4cd00 83%; CODEGEN insn 93%: run knobs.py first
+near2_097	00b39b50	Havok::Str_BuildMessage	277	Havok; CODEGEN insn 93%: run knobs.py first
+near2_097	00aa96d0	Havok::LthkWorld::getPenetrations	480	Havok; CODEGEN insn 91%: run knobs.py first
+near2_098	00aa94f0	Havok::LthkWorld::getClosestPoints	471	Havok; CODEGEN insn 91%: run knobs.py first
+near2_098	00c08960	Havok::Physics_ApplyConstraintStep	349	Havok; CODEGEN insn 96%: run knobs.py first
+near2_098	00acd760	Havok::Anim_MoveEntryToActive	390	Havok; CODEGEN insn 89%: run knobs.py first
+near2_099	00a48e90	Havok::Skel_ApplyWeightedTransforms	541	Havok; CODEGEN insn 95%: run knobs.py first
+near2_099	00b3b620	Havok::Collision_UpdateBestContact	465	Havok; CODEGEN insn 95%: run knobs.py first
+near2_099	00b37780	Havok::Math_TransformPairByMatrix	340	Havok; CODEGEN insn 95%: run knobs.py first
+near2_100	00ae2e20	Havok::Xform_BuildFromAngles	519	Havok; CODEGEN insn 95%: run knobs.py first
+near2_100	00b115d0	Havok::FUN_00b115d0	520	Havok; CODEGEN insn 96%: run knobs.py first
+near2_100	00c07aa0	Havok::Constraint_ApplyContactImpulse	1006	Havok; CODEGEN insn 96%: run knobs.py first
+near2_101	00aba9e0	Havok::Obj_SetFlagAndClearBuf	55	Havok; CODEGEN insn 89%: run knobs.py first
+near2_101	00b10f50	Havok::Stream_ParseCompressedRecord	789	Havok; CODEGEN insn 94%: run knobs.py first
+near2_101	00b41390	Havok::Mat3x4_ScaleCopy	107	Havok; CODEGEN insn 95%: run knobs.py first
+near2_102	00bef4e0	Havok::Mat3_MultiplyBlockStore	610	Havok; CODEGEN insn 94%: run knobs.py first
+near2_102	00af3500	Havok::Obj_ReplaceSlots	76	Havok; CODEGEN insn 94%: run knobs.py first
+near2_102	00b0d2e0	Havok::Havok_ClipSegmentToEdge	638	Havok; SISTER 00b0d560 81%; CODEGEN insn 96%: run knobs.py first
+near2_103	00a43420	Havok::Skel_UpdateFlaggedBones	713	Havok; CODEGEN insn 94%: run knobs.py first
+near2_103	00ace3d0	Havok::Graph_MergeNodeLists	864	Havok; CODEGEN insn 96%: run knobs.py first
+near2_103	00c08d30	Havok::Physics_ApplyScalarImpulsePair	621	Havok; CODEGEN insn 94%: run knobs.py first
+near2_104	00ab6200	Havok::Math_BuildOrthonormalBasis	502	Havok; OTHER not compiled
+near2_104	00b05fa0	Havok::Geom_PlaneDistanceFromTriangle	467	Havok; CODEGEN insn 93%: run knobs.py first
+near2_104	00a95c30	Havok::Phys_ComputeContactResponseA	647	Havok; CODEGEN insn 98%: run knobs.py first
+near2_105	00adee90	Havok::Phys_RemoveBroadPhaseEntry	386	Havok; CODEGEN insn 90%: run knobs.py first
+near2_105	00a9fce0	Havok::Iter_FindMatchingString	64	Havok; CODEGEN insn 89%: run knobs.py first
+near2_105	00a4c400	Havok::Table_FindEntryByName	122	Havok; SISTER 00a4c520 89%; CODEGEN insn 95%: run knobs.py first
+near2_106	00aa77f0	Havok::Havok_ProfiledStepBroadPhase	872	Havok; CODEGEN insn 85%: run knobs.py first
+near2_106	00be3070	Havok::Constraint_ComputeFrames	884	Havok; CODEGEN insn 94%: run knobs.py first
+near2_106	00bd9220	Havok::Xml_FindChildOffsetPair	58	Havok; CODEGEN insn 86%: run knobs.py first
+near2_107	00c1b8c0	Havok::Mat4_Invert	375	Havok; CODEGEN insn 88%: run knobs.py first
+near2_107	00b0b220	Havok::Physics_ProjectPointAlongEdge	643	Havok; CODEGEN insn 98%: run knobs.py first
+near2_107	00ae8720	Havok::Query_ProcessBoolResult	52	Havok; CODEGEN insn 87%: run knobs.py first
+near2_108	00bea300	Havok::Body_BuildPairJacobianBlock	997	Havok; CODEGEN insn 94%: run knobs.py first
+near2_108	00bf1ff0	Havok::Quat_NormalizeBlendAngle	449	Havok; CODEGEN insn 85%: run knobs.py first
+near2_108	00a962e0	Havok::Havok_ComputeContactPairResult	491	Havok; CODEGEN insn 97%: run knobs.py first
+near2_109	00af4450	Havok::Physics_ComputeBoneTransform	280	Havok; CODEGEN insn 94%: run knobs.py first
+near2_109	00a97c00	Havok::Anim_ParseDeltaCompressedHeader	1276	Havok; SHAPE +0 bytes, same calls, insn 79%: expression/branch/type shape
+near2_109	00b11cd0	Havok::FUN_00b11cd0	470	Havok; CODEGEN insn 97%: run knobs.py first
+near2_110	00b60530	Havok::Geom_ComputeTriangleNormals	1063	Havok; CODEGEN insn 89%: run knobs.py first
+near2_110	00bd98b0	Havok::CritSec_ReleaseWithCounter	67	Havok; CODEGEN insn 91%: run knobs.py first
+near2_110	00b41c00	Havok::Mat3x4_ScaleAll	103	Havok; CODEGEN insn 90%: run knobs.py first
+near2_111	00b05700	Havok::Havok_UpdateContactCache	473	Havok; SHAPE +0 bytes, same calls, insn 78%: expression/branch/type shape
+near2_111	00bea070	Havok::Quat_ComputeTwistAngle	469	Havok; SHAPE +0 bytes, same calls, insn 77%: expression/branch/type shape
+near2_111	00b3d020	Havok::FUN_00b3d020	371	Havok; SHAPE +0 bytes, same calls, insn 77%: expression/branch/type shape
+near2_112	00be57a0	Havok::Mesh_ExpandBoundsByScaledVerts	551	Havok; CODEGEN insn 96%: run knobs.py first
+near2_112	00b3a550	Havok::Grid_InitCells	282	Havok; CODEGEN insn 98%: run knobs.py first

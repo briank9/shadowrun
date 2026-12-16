@@ -932,3 +932,246 @@ far_460	0085f180	Array_CallVirtualIfNotFlag	83	SISTER 0085f130 88%; SHAPE +0 byt
 far_460	004090e0	CXuiModule::vf02	23	FLAGS try default (drop the // FLAGS line); SISTER 008c12b0 77%; CODEGEN insn 94%: run knobs.py first
 far_461	007646c0	sr::srGameTypeExtraction::vf1E	88	CODEGEN insn 88%: run knobs.py first
 far_461	005f006e	__break	1	SHAPE +2 bytes, same calls, insn 0%: expression/branch/type shape
+far_462	00b0b5a0	Havok::FUN_00b0b5a0	83	Havok; SIZE real 2276? (table 83, info.py shows too little); CALLS ours 5 vs 2: inlining/helpers differ
+far_463	00b064b0	Havok::Math_ComputeBlendByMode	1906	Havok; CALLS ours 0 vs 4: inlining/helpers differ
+far_463	00b07330	Havok::Geom_ClipSegmentWithPlanes	1707	Havok; LENGTH ours 1489 vs 1707: missing/extra logic
+far_464	00a585e0	Havok::MeshShape::vf08	1338	Havok; SHAPE -24 bytes, same calls, insn 30%: expression/branch/type shape
+far_464	00af2980	Havok::Tri_TransformVerticesProfiled	1207	Havok; SHAPE +36 bytes, same calls, insn 56%: expression/branch/type shape
+far_465	00b4ef60	Havok::FUN_00b4ef60	1220	Havok; CALLS ours 27 vs 29: inlining/helpers differ
+far_465	00afe240	Havok::Contact_ProcessPairCheck	1264	Havok; SHAPE -88 bytes, same calls, insn 61%: expression/branch/type shape
+far_466	00b38ed0	Havok::Anim_SetupTracks	1192	Havok; CALLS ours 12 vs 14: inlining/helpers differ
+far_466	00b12170	Havok::FUN_00b12170	1196	Havok; CODEGEN insn 90%: run knobs.py first
+far_467	00be0c60	Havok::Constraint_ComputeJacobianFrame	826	Havok; LENGTH ours 615 vs 826: missing/extra logic
+far_467	00ade4b0	Havok::Constraint_ComputeJacobianTerms	1062	Havok; SHAPE -14 bytes, same calls, insn 70%: expression/branch/type shape
+far_468	00b3dfe0	Havok::Mat_ScaleColumnsByReciprocal	998	Havok; SHAPE +34 bytes, same calls, insn 76%: expression/branch/type shape
+far_468	00aef7c0	Havok::Grid_ComputeCellBounds	785	Havok; SHAPE -2 bytes, same calls, insn 76%: expression/branch/type shape
+far_468	00beee20	Havok::Matrix_BuildPowerOfTwoCase	915	Havok; CODEGEN insn 98%: run knobs.py first
+far_469	00b2bcf0	Havok::Points_DedupeWithinRadius	799	Havok; SHAPE -21 bytes, same calls, insn 69%: expression/branch/type shape
+far_469	00c09dc0	Havok::Contact_ResolvePenetration	1310	Havok; CODEGEN insn 89%: run knobs.py first
+far_470	00af8be0	Havok::Math_ClosestPointsSegments	736	Havok; SHAPE -4 bytes, same calls, insn 55%: expression/branch/type shape
+far_470	00ace0d0	Havok::Skin_BuildWeightTable	743	Havok; CALLS ours 9 vs 8: inlining/helpers differ
+far_470	00aa7fc0	Havok::Phys_QueryWithTempArena	848	Havok; LENGTH ours 682 vs 848: missing/extra logic; CALLS ours 19 vs 28: inlining/helpers differ
+far_471	00abe7b0	Havok::CustomCachingShapePhantom::vf0C	710	Havok; SHAPE -1 bytes, same calls, insn 17%: expression/branch/type shape
+far_471	00a78ca0	Havok::FUN_00a78ca0	865	Havok; CODEGEN insn 89%: run knobs.py first
+far_471	00be0920	Havok::Constraint_ComputeJacobianData	821	Havok; CODEGEN insn 97%: run knobs.py first
+far_472	00be2290	Havok::Physics_BuildJointJacobianRows	872	Havok; SHAPE +6 bytes, same calls, insn 85%: expression/branch/type shape
+far_472	00b2b8c0	Havok::Collision_EdgeDistance	983	Havok; CODEGEN insn 93%: run knobs.py first
+far_472	00a7ba20	Havok::Skin_ComputeBoneMatrices	800	Havok; SHAPE +14 bytes, same calls, insn 81%: expression/branch/type shape
+far_473	00a7a390	Havok::FUN_00a7a390	859	Havok; SHAPE +20 bytes, same calls, insn 90%: expression/branch/type shape
+far_473	00bef750	Havok::Math_AccumulateMatrixRows	1274	Havok; SHAPE +0 bytes, same calls, insn 82%: expression/branch/type shape
+far_474	00b117e0	Havok::FUN_00b117e0	589	Havok; LENGTH ours 3 vs 589: missing/extra logic
+far_474	00a7a100	Havok::Matrix_MultiplyTransformed	642	Havok; LENGTH ours 708 vs 642: missing/extra logic
+far_474	00a78a10	Havok::FUN_00a78a10	642	Havok; LENGTH ours 708 vs 642: missing/extra logic
+far_475	00b06c60	Havok::Geom_TriangleSweepTest	1157	Havok; SHAPE +75 bytes, same calls, insn 76%: expression/branch/type shape
+far_475	00a803a0	Havok::FUN_00a803a0	980	Havok; CODEGEN insn 88%: run knobs.py first
+far_476	00b3f820	Havok::Quat_SlerpPose	853	Havok; CODEGEN insn 88%: run knobs.py first
+far_476	00c0c220	Havok::Anim_EvaluateChannelSet	78	Havok; SIZE real 631? (table 78, info.py shows too little); SHAPE +0 bytes, same calls, insn 8%: expression/branch/type shape
+far_476	00b3fb80	Havok::Blend_DualQuaternion	872	Havok; CODEGEN insn 89%: run knobs.py first
+far_477	00b25b20	Havok::Quantize_AabbToU16	650	Havok; SHAPE +0 bytes, same calls, insn 81%: expression/branch/type shape
+far_477	00b026b0	Havok::Collide_TestHitSpheres	1302	Havok; SHAPE +40 bytes, same calls, insn 93%: expression/branch/type shape
+far_478	00afc8a0	Havok::Bitmask_PackSlotFlags	682	Havok; SHAPE -1 bytes, same calls, insn 77%: expression/branch/type shape
+far_478	00aa98b0	Havok::World_UpdateFilterTree	881	Havok; SHAPE +5 bytes, same calls, insn 72%: expression/branch/type shape
+far_478	00ae4e60	Havok::Mat_OrthonormalizeBasis	696	Havok; SHAPE -2 bytes, same calls, insn 80%: expression/branch/type shape
+far_479	00befff0	Havok::Constraint_ComputeEffectiveMass	712	Havok; SISTER 00bdecc0 82%; SHAPE -23 bytes, same calls, insn 38%: expression/branch/type shape
+far_479	00c1d790	Havok::Collide_TestSegmentSphere	1220	Havok; SHAPE +0 bytes, same calls, insn 74%: expression/branch/type shape
+far_480	00b39d60	Havok::Geom_CompareVertexPairs	675	Havok; SHAPE -38 bytes, same calls, insn 77%: expression/branch/type shape
+far_480	00b2c3e0	Havok::Calc_ContactFrameBasis	956	Havok; SHAPE +0 bytes, same calls, insn 81%: expression/branch/type shape
+far_480	00b380b0	Havok::Vec_LengthSqrtAbs	646	Havok; CODEGEN insn 99%: run knobs.py first
+far_481	00ae5a50	Havok::Geom_SphereFromFourPoints	819	Havok; SHAPE -16 bytes, same calls, insn 77%: expression/branch/type shape
+far_481	00af2690	Havok::Anim_ComputeBoneMatrices	744	Havok; SHAPE +20 bytes, same calls, insn 88%: expression/branch/type shape
+far_481	00a82800	Havok::FUN_00a82800	767	Havok; CALLS ours 2 vs 3: inlining/helpers differ
+far_482	00a615b0	Havok::FUN_00a615b0	587	Havok; SHAPE +0 bytes, same calls, insn 34%: expression/branch/type shape
+far_482	00c1e230	Havok::Ray_IntersectTriangle	937	Havok; SHAPE +8 bytes, same calls, insn 82%: expression/branch/type shape
+far_482	00b60e79	Havok::FUN_00b60e79	623	Havok; CODEGEN insn 98%: run knobs.py first
+far_483	00bde420	Havok::Phys_ComputeMassMatrixRow	635	Havok; SHAPE -4 bytes, same calls, insn 82%: expression/branch/type shape
+far_483	00a7f3e0	Havok::FUN_00a7f3e0	967	Havok; SHAPE +6 bytes, same calls, insn 84%: expression/branch/type shape
+far_483	00ab4630	Havok::Basis_BuildFromNormal	1025	Havok; SHAPE -26 bytes, same calls, insn 87%: expression/branch/type shape
+far_484	00be0360	Havok::Constraint_ComputeEffectiveMass	736	Havok; CODEGEN insn 97%: run knobs.py first
+far_484	00bdf7a0	Havok::Vertex_TransformBatch	644	Havok; CODEGEN insn 89%: run knobs.py first
+far_484	00a402a0	Havok::Particles_IntegrateStep	710	Havok; SHAPE -3 bytes, same calls, insn 73%: expression/branch/type shape
+far_485	00c1c2c0	Havok::Physics_ApplyTransformAccumulate	644	Havok; CODEGEN insn 95%: run knobs.py first
+far_485	00c0a580	Havok::Physics_ApplyClampedImpulseScalar	416	Havok; SIZE real 747? (table 416, info.py shows too little); SHAPE +10 bytes, same calls, insn 24%: expression/branch/type shape
+far_485	00a57c90	Havok::Heightfield_SampleGradient	915	Havok; CODEGEN insn 85%: run knobs.py first
+far_486	00b0c430	Havok::Tri_ComputePlaneEquation	1040	Havok; CODEGEN insn 89%: run knobs.py first
+far_486	00b2b3f0	Havok::Vec3_BuildOrthoBasis	726	Havok; CODEGEN insn 86%: run knobs.py first
+far_487	00ae5790	Havok::Geom_ComputeCircumsphere	695	Havok; CODEGEN insn 95%: run knobs.py first
+far_487	00afe730	Havok::Encode_SignMaskPair	495	Havok; SHAPE -1 bytes, same calls, insn 74%: expression/branch/type shape
+far_487	00aba4d0	Havok::Math_BuildBasisTransformPoints	483	Havok; SISTER 00abaf40 92%; CODEGEN insn 97%: run knobs.py first
+far_488	00b40f60	Havok::Quat_SlerpTransform	842	Havok; CODEGEN insn 90%: run knobs.py first
+far_488	00b25db0	Havok::Pack_ClampedFloat4ToWord	387	Havok; SHAPE -16 bytes, same calls, insn 28%: expression/branch/type shape
+far_488	00aaf130	Havok::Physics_BuildContactBasis	1147	Havok; CODEGEN insn 87%: run knobs.py first
+far_489	00bdfd20	Havok::Physics_ComputeConstraintJacobianC	872	Havok; CODEGEN insn 92%: run knobs.py first
+far_489	00a62150	Havok::MeshShape::vf06	367	Havok; LENGTH ours 224 vs 367: missing/extra logic
+far_489	00b32220	Havok::FUN_00b32220	985	Havok; CODEGEN insn 86%: run knobs.py first
+far_490	00aa7cf0	Havok::Obj_UnregisterChild	413	Havok; SHAPE +0 bytes, same calls, insn 54%: expression/branch/type shape
+far_490	00afdda0	Havok::Constraint_SolveVelocity	1173	Havok; SHAPE +8 bytes, same calls, insn 82%: expression/branch/type shape
+far_491	00b2a620	Havok::Topo_CompareEdgePairs	531	Havok; SIZE real 694? (table 531, info.py shows too little); SHAPE +0 bytes, same calls, insn 84%: expression/branch/type shape
+far_491	00c1c750	Havok::Physics_ContactImpulseSolve	988	Havok; CODEGEN insn 91%: run knobs.py first
+far_491	00bdef80	Havok::Physics_ComputeConstraintJacobianB	762	Havok; SISTER 00bdecc0 76%; CODEGEN insn 96%: run knobs.py first
+far_492	00acf0f0	Havok::Phys_NotifyContactListeners	346	Havok; SHAPE -24 bytes, same calls, insn 60%: expression/branch/type shape
+far_492	00a554b0	Havok::FUN_00a554b0	713	Havok; CODEGEN insn 94%: run knobs.py first
+far_492	00b11a30	Havok::FUN_00b11a30	666	Havok; CODEGEN insn 96%: run knobs.py first
+far_493	00a9cd90	Havok::Joint_ParseAttributes	1026	Havok; CODEGEN insn 93%: run knobs.py first
+far_493	00b4f850	Havok::Render_WalkCommandList	509	Havok; SIZE real 566? (table 509, info.py shows too little); CALLS ours 2 vs 22: inlining/helpers differ
+far_494	00afaf50	Havok::Math_SweepSpheresTime	898	Havok; CODEGEN insn 97%: run knobs.py first
+far_494	00adce90	Havok::Anim_CopyStateSwitch	236	Havok; SIZE real 672? (table 236, info.py shows too little); CALLS ours 0 vs 1: inlining/helpers differ
+far_494	00b59380	Havok::Class_AddRayHit	319	Havok; SHAPE -8 bytes, same calls, insn 80%: expression/branch/type shape
+far_495	00bf2ff0	Havok::Physics_ApplyImpulseRowPair	689	Havok; CODEGEN insn 91%: run knobs.py first
+far_495	00b3efd0	Havok::FUN_00b3efd0	265	Havok; ASM inline asm: rewrite in C++
+far_495	00bed4d0	Havok::Physics_FindMaxPenetration	529	Havok; CODEGEN insn 90%: run knobs.py first
+far_496	00b26730	Havok::Mask_UpdateEntryList	331	Havok; SHAPE -5 bytes, same calls, insn 66%: expression/branch/type shape
+far_496	00afc610	Havok::Mat4_TransformVec4Array	333	Havok; SHAPE +0 bytes, same calls, insn 78%: expression/branch/type shape
+far_496	00b63d90	Havok::Calc_SubtreeBoundsRecursive	770	Havok; CODEGEN insn 92%: run knobs.py first
+far_497	00ae4580	Havok::Bounds_ComputeTransformedAABB	1118	Havok; CODEGEN insn 91%: run knobs.py first
+far_497	00b3d9b0	Havok::Vec3_OrthoBasis	306	Havok; CODEGEN insn 97%: run knobs.py first
+far_498	00bf0370	Havok::Solver_ComputeImpulseScalar	489	Havok; CODEGEN insn 87%: run knobs.py first
+far_498	00a449c0	Havok::FUN_00a449c0	1011	Havok; SHAPE -2 bytes, same calls, insn 82%: expression/branch/type shape
+far_499	00b3a670	Havok::Mesh_WalkNeighborTriangles	359	Havok; CODEGEN insn 86%: run knobs.py first
+far_499	00b0d030	Havok::Table_FindAndMoveToFront	370	Havok; SHAPE +0 bytes, same calls, insn 65%: expression/branch/type shape
+far_499	00a65660	Havok::Math_BuildOrthoBasis	546	Havok; CODEGEN insn 92%: run knobs.py first
+far_500	00a53710	Havok::Mat4_TransformRange	309	Havok; SHAPE +0 bytes, same calls, insn 76%: expression/branch/type shape
+far_500	00a7b460	Havok::Mat4_MultiplyTransform	652	Havok; SHAPE -14 bytes, same calls, insn 81%: expression/branch/type shape
+far_500	00af3550	Havok::Physics_CreateCapsuleShapes	225	Havok; SHAPE +2 bytes, same calls, insn 62%: expression/branch/type shape
+far_501	00acd8f0	Havok::Havok_InsertBodyIntoSlotList	260	Havok; SHAPE +1 bytes, same calls, insn 85%: expression/branch/type shape
+far_501	00a4eb10	Havok::String_ReplaceAllInPlace	416	Havok; CODEGEN insn 88%: run knobs.py first
+far_501	00a67340	Havok::Math_OctantToVec	456	Havok; CODEGEN insn 90%: run knobs.py first
+far_502	00ae23c0	Havok::Math_Mat4MultiplyPair	877	Havok; SHAPE +0 bytes, same calls, insn 49%: expression/branch/type shape
+far_502	00a436f0	Havok::Anim_ApplyBonePoseBlend	798	Havok; SHAPE +0 bytes, same calls, insn 81%: expression/branch/type shape
+far_502	00b34dc0	Havok::AABB_ComputeGridBounds	947	Havok; SHAPE +0 bytes, same calls, insn 75%: expression/branch/type shape
+far_503	00ac5f50	Havok::Phys_BroadPhaseSetupTemps	1146	Havok; CODEGEN insn 87%: run knobs.py first
+far_503	00af2490	Havok::Havok_ComputeGridBounds	225	Havok; SHAPE +0 bytes, same calls, insn 43%: expression/branch/type shape
+far_504	00a7b1d0	Havok::FUN_00a7b1d0	644	Havok; SHAPE +10 bytes, same calls, insn 85%: expression/branch/type shape
+far_504	00b4a5e0	Havok::Buffer_AllocFillBytes	192	Havok; LENGTH ours 123 vs 192: missing/extra logic; CALLS ours 3 vs 5: inlining/helpers differ
+far_504	00b3f500	Havok::Math_SlerpQuaternion	570	Havok; SHAPE +4 bytes, same calls, insn 80%: expression/branch/type shape
+far_505	00b3b2e0	Havok::FUN_00b3b2e0	642	Havok; CODEGEN insn 94%: run knobs.py first
+far_505	00b419b0	Havok::Matrix4_Invert	357	Havok; CODEGEN insn 88%: run knobs.py first
+far_505	00bd9cb0	Havok::Job_GetNextFromQueue	1056	Havok; CODEGEN insn 96%: run knobs.py first
+far_506	00b610f0	Havok::Buffer_CopyStridedVec4	918	Havok; CODEGEN insn 93%: run knobs.py first
+far_506	00b37e20	Havok::FUN_00b37e20	343	Havok; CODEGEN insn 91%: run knobs.py first
+far_506	00b39c70	Havok::FUN_00b39c70	226	Havok; SHAPE -1 bytes, same calls, insn 68%: expression/branch/type shape
+far_507	00b061f0	Havok::Tri_ComputeNormalAndSign	702	Havok; CODEGEN insn 99%: run knobs.py first
+far_507	00a69f30	Havok::Vertex_TransformStream4x4	342	Havok; SHAPE +0 bytes, same calls, insn 80%: expression/branch/type shape
+far_507	00b3abf0	Havok::FUN_00b3abf0	719	Havok; CODEGEN insn 95%: run knobs.py first
+far_508	00b37ab0	Havok::FUN_00b37ab0	599	Havok; CODEGEN insn 94%: run knobs.py first
+far_508	00b35310	Havok::Class_RegisterChildEntry	209	Havok; CODEGEN insn 92%: run knobs.py first
+far_508	00b51300	Havok::FUN_00b51300	146	Havok; SHAPE +14 bytes, same calls, insn 91%: expression/branch/type shape
+far_509	00b3f260	Havok::FUN_00b3f260	209	Havok; SHAPE +0 bytes, same calls, insn 41%: expression/branch/type shape
+far_509	00b66aa0	Havok::Havok_BuildConstraintChain	1035	Havok; CALLS ours 30 vs 31: inlining/helpers differ
+far_510	00b0e9e0	Havok::Pack_CompactIndexTable	298	Havok; SHAPE +0 bytes, same calls, insn 83%: expression/branch/type shape
+far_510	00b5ec80	Havok::Physics_ComputeSphereInertia	168	Havok; SHAPE -11 bytes, same calls, insn 84%: expression/branch/type shape
+far_510	00a904b0	Havok::Collision_FillAgentTable_00a904b0	599	Havok; CODEGEN insn 96%: run knobs.py first
+far_511	00a672a0	Havok::Vec3_ComputePerpendicular	159	Havok; SHAPE -6 bytes, same calls, insn 94%: expression/branch/type shape
+far_511	00be3960	Havok::Geom_BuildTangentFrame	386	Havok; SHAPE -8 bytes, same calls, insn 84%: expression/branch/type shape
+far_511	00b40600	Havok::Math_QuatIntegrateNormalize	949	Havok; CODEGEN insn 90%: run knobs.py first
+far_512	00b36550	Havok::Mopp_ExecuteCommands	654	Havok; SIZE real 860? (table 654, info.py shows too little); CALLS ours 0 vs 5: inlining/helpers differ
+far_512	00b26970	Havok::Broadphase_CollectBitmaskPairs	573	Havok; CODEGEN insn 90%: run knobs.py first
+far_512	00b41d70	Havok::FUN_00b41d70	235	Havok; SHAPE +4 bytes, same calls, insn 83%: expression/branch/type shape
+far_513	00ad3a70	Havok::Pool_InitBlockHeader	226	Havok; SHAPE +0 bytes, same calls, insn 47%: expression/branch/type shape
+far_513	00b41e60	Havok::Mat4_TransformVec4Block	305	Havok; CODEGEN insn 85%: run knobs.py first
+far_513	00b361b0	Havok::Havok_ProcessOpcodeStream	723	Havok; SIZE real 920? (table 723, info.py shows too little); CALLS ours 0 vs 8: inlining/helpers differ
+far_514	00b3b000	Havok::Plane_FromThreePoints	376	Havok; CODEGEN insn 96%: run knobs.py first
+far_514	00b368b0	Havok::Phys_MoppInterpretCommands	631	Havok; SIZE real 828? (table 631, info.py shows too little); CALLS ours 0 vs 5: inlining/helpers differ
+far_514	00b41c70	Havok::FUN_00b41c70	236	Havok; CODEGEN insn 86%: run knobs.py first
+far_515	00a60da0	Havok::Bounds_ComputeTransformed	492	Havok; CODEGEN insn 92%: run knobs.py first
+far_515	00be1e80	Havok::Mat34_TransformPair	449	Havok; CODEGEN insn 92%: run knobs.py first
+far_515	00b4f790	Havok::Vec_AppendFillPairs	89	Havok; SHAPE +16 bytes, same calls, insn 63%: expression/branch/type shape
+far_516	00b3ec30	Havok::Vec4_ScaledSum	197	Havok; SHAPE +0 bytes, same calls, insn 71%: expression/branch/type shape
+far_516	00aa1960	Havok::Havok_ExportNamedVariants	226	Havok; SHAPE +5 bytes, same calls, insn 74%: expression/branch/type shape
+far_516	00af05b0	Havok::Grid_ComputeCellRange	328	Havok; SHAPE +0 bytes, same calls, insn 72%: expression/branch/type shape
+far_517	00ab4ac0	Havok::Mat3_TransformArrayBackward	254	Havok; SISTER 00b3d2e0 80%; SHAPE -6 bytes, same calls, insn 80%: expression/branch/type shape
+far_517	00b512a0	Havok::FUN_00b512a0	89	Havok; SHAPE +7 bytes, same calls, insn 80%: expression/branch/type shape
+far_517	00bebcd0	Havok::Pack_SelectTwoBitValue	85	Havok; SHAPE -8 bytes, same calls, insn 43%: expression/branch/type shape
+far_518	00aa5370	Havok::Obj_PushChildrenSetFlag	90	Havok; SHAPE +2 bytes, same calls, insn 68%: expression/branch/type shape
+far_518	00b4f7f0	Havok::Vec_InsertPairs	91	Havok; SHAPE +1 bytes, same calls, insn 68%: expression/branch/type shape
+far_518	00b360b0	Havok::Spatial_InitGridBounds	235	Havok; CODEGEN insn 96%: run knobs.py first
+far_519	00be3af0	Havok::Stream_WriteRecordType3	109	Havok; SHAPE +8 bytes, same calls, insn 77%: expression/branch/type shape
+far_519	00a65610	Havok::Util_FindFirstRoundedStep	65	Havok; LENGTH ours 84 vs 65: missing/extra logic
+far_519	00a63570	Havok::Bitset_ClearMutualFlags	62	Havok; CODEGEN insn 94%: run knobs.py first
+far_520	00acd2f0	Havok::Island_AddBodyOrCreate	370	Havok; SHAPE +0 bytes, same calls, insn 72%: expression/branch/type shape
+far_520	00a523a0	Havok::Struct32_CopyFields	55	Havok; SISTER 005f4bd0 86%; SHAPE -2 bytes, same calls, insn 5%: expression/branch/type shape
+far_520	00bdab40	Havok::UnionFind_Compress	61	Havok; SHAPE -4 bytes, same calls, insn 38%: expression/branch/type shape
+far_521	00b28f10	Havok::Geom_RayTriangleIntersect	493	Havok; CODEGEN insn 90%: run knobs.py first
+far_521	00a490b0	Havok::FUN_00a490b0	107	Havok; CODEGEN insn 93%: run knobs.py first
+far_521	00aa18f0	Havok::Iter_RegisterClassNames	67	Havok; SHAPE +8 bytes, same calls, insn 73%: expression/branch/type shape
+far_522	00b4be30	Havok::Vector_PushBackPair8	59	Havok; SISTER 00b569a0 76%; SHAPE +0 bytes, same calls, insn 54%: expression/branch/type shape
+far_522	00a502d0	Havok::Read_SignedByWidth	61	Havok; SHAPE -7 bytes, same calls, insn 48%: expression/branch/type shape
+far_522	00b4c100	Havok::Bounds_ResetMinMax	48	Havok; SHAPE -2 bytes, same calls, insn 12%: expression/branch/type shape
+far_523	00bd9310	Havok::Bitmap_SetBitIndex	59	Havok; SHAPE +0 bytes, same calls, insn 52%: expression/branch/type shape
+far_523	00aa00e0	Havok::Tls_ResetBuffer	60	Havok; SISTER 00a583d0 77%; SHAPE -2 bytes, same calls, insn 53%: expression/branch/type shape
+far_523	00bf5220	Havok::Records_ClearByType	267	Havok; CODEGEN insn 88%: run knobs.py first
+far_524	00ad36b0	Havok::Script_ScanOpcodeFlags	69	Havok; SIZE real 88? (table 69, info.py shows too little); SHAPE +0 bytes, same calls, insn 39%: expression/branch/type shape
+far_524	00aa0ba0	Havok::FUN_00aa0ba0	54	Havok; CALLS ours 2 vs 3: inlining/helpers differ
+far_524	009977c0	Wwise::Wrap_IntArrayAppend	67	Wwise; FLAGS try default (drop the // FLAGS line); SHAPE -7 bytes, same calls, insn 46%: expression/branch/type shape
+far_525	00a50140	Havok::Type_ComputeSizeRecursive	170	Havok; CODEGEN insn 96%: run knobs.py first
+far_525	00abdbd0	Havok::FUN_00abdbd0	61	Havok; CODEGEN insn 86%: run knobs.py first
+far_525	00a62400	Havok::MeshShape::vf05	377	Havok; SHAPE +0 bytes, same calls, insn 77%: expression/branch/type shape
+far_526	00ae56a0	Havok::Vec4_MidpointAndLength	228	Havok; CODEGEN insn 93%: run knobs.py first
+far_526	00adad70	Havok::Anim_CopyEntriesToState	213	Havok; CODEGEN insn 93%: run knobs.py first
+far_526	00ac3e30	Havok::Obj_ReleaseAllItems	55	Havok; CALLS ours 2 vs 1: inlining/helpers differ
+far_527	00ac3e70	Havok::Obj_DestroyChildrenAndBase	55	Havok; CALLS ours 2 vs 1: inlining/helpers differ
+far_527	00ac3eb0	Havok::Obj_DestroyChildrenAndClear	55	Havok; CALLS ours 2 vs 1: inlining/helpers differ
+far_527	00be5760	Havok::Emitter_WriteFloatRecord	51	Havok; CODEGEN insn 94%: run knobs.py first
+far_528	00a4de70	Havok::Str_CompareOrdinal	45	Havok; LENGTH ours 69 vs 45: missing/extra logic
+far_528	00bdb0f0	Havok::Hash_LookupStringKeyOrDefault	47	Havok; SHAPE -6 bytes, same calls, insn 56%: expression/branch/type shape
+far_528	00bdb0b0	Havok::Table_GetIndexedValue	51	Havok; SHAPE -1 bytes, same calls, insn 63%: expression/branch/type shape
+far_529	00b2a8e0	Havok::Vec4_Subtract	38	Havok; SHAPE +8 bytes, same calls, insn 33%: expression/branch/type shape
+far_529	00ad1250	Havok::Stats_Accumulate	42	Havok; SHAPE -1 bytes, same calls, insn 26%: expression/branch/type shape
+far_529	00b42640	Havok::Quat_FromAxisAngleToMatrix	51	Havok; SHAPE -1 bytes, same calls, insn 73%: expression/branch/type shape
+far_530	00a44ef0	Havok::FUN_00a44ef0	206	Havok; CODEGEN insn 93%: run knobs.py first
+far_530	00a5fe80	Havok::Arena_FreeIndexed	48	Havok; SISTER 00b68070 95%; SHAPE -6 bytes, same calls, insn 92%: expression/branch/type shape
+far_530	00be2200	Havok::Tree_InsertLeafRecord	129	Havok; CODEGEN insn 96%: run knobs.py first
+far_531	00a3ecf0	Havok::Class_ReleaseTlsBlock	48	Havok; SISTER 00b68070 95%; SHAPE -6 bytes, same calls, insn 92%: expression/branch/type shape
+far_531	00a99a50	Havok::HkConstraint_WriteBridgeType	188	Havok; SHAPE +0 bytes, same calls, insn 77%: expression/branch/type shape
+far_531	00a4a160	Havok::Ref_SwapSharedBuffer	52	Havok; SHAPE -4 bytes, same calls, insn 81%: expression/branch/type shape
+far_532	00b60e60	Havok::FUN_00b60e60	25	Havok; LENGTH ours 626 vs 25: missing/extra logic; CALLS ours 11 vs 0: inlining/helpers differ
+far_532	00a4e2c0	Havok::Str_MatchPrefixAt	85	Havok; SHAPE +0 bytes, same calls, insn 62%: expression/branch/type shape
+far_532	00bdaea0	Havok::Array_IsAllMinusOne	29	Havok; SHAPE +0 bytes, same calls, insn 43%: expression/branch/type shape
+far_533	00b49a80	Havok::FUN_00b49a80	111	Havok; SISTER 00b499f0 84%; SHAPE +0 bytes, same calls, insn 84%: expression/branch/type shape
+far_533	00bd9080	Havok::Xml_FindChildNode	51	Havok; SHAPE +0 bytes, same calls, insn 65%: expression/branch/type shape
+far_533	00b2bca0	Havok::Sort3_UshortKeys	73	Havok; SHAPE +0 bytes, same calls, insn 31%: expression/branch/type shape
+far_534	00ab5eb0	Havok::Buffer_SetCountReserve	48	Havok; SISTER 00a59160 95%; CODEGEN insn 93%: run knobs.py first
+far_534	00b5dea0	Havok::Vec_SetSize	48	Havok; SISTER 00a59160 95%; CODEGEN insn 93%: run knobs.py first
+far_534	00ae9460	Havok::Obj_StoreValueAndProcess	42	Havok; SHAPE +0 bytes, same calls, insn 64%: expression/branch/type shape
+far_535	00b3d700	Havok::Thunk_MatToQuatNormalize_00b3d700	29	Havok; SHAPE -6 bytes, same calls, insn 57%: expression/branch/type shape
+far_535	00b529d0	Havok::Array_ForEachCallCallback	61	Havok; SHAPE +0 bytes, same calls, insn 59%: expression/branch/type shape
+far_535	00b6c970	Havok::FUN_00b6c970	159	Havok; SHAPE +0 bytes, same calls, insn 84%: expression/branch/type shape
+far_536	00b1e1a0	Havok::Thunk_DispatchConstraintType	154	Havok; SHAPE +0 bytes, same calls, insn 71%: expression/branch/type shape
+far_536	00a59040	Havok::Vec_AllocNext34Entry	45	Havok; SISTER 00b32d40 89%; CODEGEN insn 86%: run knobs.py first
+far_536	00a5a930	Havok::Pool_Alloc70	45	Havok; SISTER 00b32d40 89%; CODEGEN insn 86%: run knobs.py first
+far_537	00ac0710	Havok::Pool_NextElement32	45	Havok; SISTER 00b32d40 89%; CODEGEN insn 86%: run knobs.py first
+far_537	00b5d8a0	Havok::Pool_AllocElem64	45	Havok; SISTER 00b32d40 89%; SHAPE -2 bytes, same calls, insn 80%: expression/branch/type shape
+far_537	00a58d10	Havok::Physics_CreateStorageMeshShape	28	Havok; SISTER 00b57a70 92%; CODEGEN insn 87%: run knobs.py first
+far_538	00a6b6c0	Havok::Havok_CreateShapeFilter	28	Havok; SISTER 00b57a70 92%; CODEGEN insn 87%: run knobs.py first
+far_538	00a5a3b0	Havok::Havok_CreateExtMeshShape	31	Havok; SISTER 00b57a70 92%; SHAPE -1 bytes, same calls, insn 78%: expression/branch/type shape
+far_538	00a635d0	Havok::Havok_ConstructShapeFilter	31	Havok; SISTER 00b57a70 92%; SHAPE -1 bytes, same calls, insn 78%: expression/branch/type shape
+far_539	00bdbf20	Havok::Obj_DispatchEntriesVirtual	59	Havok; SHAPE +0 bytes, same calls, insn 68%: expression/branch/type shape
+far_539	00abe5a0	Havok::CustomCachingShapePhantom::vf0E	117	Havok; CODEGEN insn 98%: run knobs.py first
+far_539	00b3d6e0	Havok::Thunk_MatToQuaternion_00b3d6e0	18	Havok; SHAPE -8 bytes, same calls, insn 54%: expression/branch/type shape
+far_540	00a5a8f0	Havok::Pool_BumpAllocate0x38	52	Havok; SISTER 00b554a0 81%; SHAPE +0 bytes, same calls, insn 79%: expression/branch/type shape
+far_540	00a4c7b0	Havok::Havok_Crc32SerializeTree	76	Havok; CODEGEN insn 87%: run knobs.py first
+far_540	00bd92a0	Havok::Obj_CopyPairFromCall	28	Havok; SHAPE -2 bytes, same calls, insn 67%: expression/branch/type shape
+far_541	00b48ad0	Havok::_anon_859F87D3::PackfileObjectsCollector::vf00	39	Havok; SISTER 00656d30 88%; CODEGEN insn 92%: run knobs.py first
+far_541	00af42b0	Havok::Table_RemoveByShortKey	60	Havok; CODEGEN insn 89%: run knobs.py first
+far_541	00b3ab80	Havok::FUN_00b3ab80	106	Havok; CODEGEN insn 98%: run knobs.py first
+far_542	0062e930	Havok::CharacterListener::vf01	77	Havok; SISTER 00881770 88%; CODEGEN insn 88%: run knobs.py first
+far_542	0062e980	Havok::CharacterListener::vf02	77	Havok; SISTER 00881770 88%; CODEGEN insn 88%: run knobs.py first
+far_542	0062e9d0	Havok::CharacterListener::vf03	77	Havok; SISTER 00881770 88%; CODEGEN insn 88%: run knobs.py first
+far_543	0062ea20	Havok::CharacterListener::vf04	77	Havok; SISTER 00881770 88%; CODEGEN insn 88%: run knobs.py first
+far_543	0062ea70	Havok::CharacterListener::vf05	77	Havok; SISTER 00881770 88%; CODEGEN insn 88%: run knobs.py first
+far_543	00a51480	Havok::w_Ordinal_23	36	Havok; CODEGEN insn 88%: run knobs.py first
+far_544	00b49ed0	Havok::Havok_LoadVersioned	78	Havok; CALLS ours 3 vs 4: inlining/helpers differ
+far_544	00a94d60	Havok::Array_RemoveSlotSwapLast	26	Havok; CODEGEN insn 86%: run knobs.py first
+far_544	00bda520	Havok::Wrap_JobGetNextFromQueue	27	Havok; SHAPE +0 bytes, same calls, insn 60%: expression/branch/type shape
+far_545	00ae0050	Havok::Buf_PushOpcode0x0A	60	Havok; CODEGEN insn 86%: run knobs.py first
+far_545	00ae0090	Havok::Buf_PushOpcode0x0B	60	Havok; CODEGEN insn 86%: run knobs.py first
+far_545	00a82610	Havok::Obj_IsObbSeparated	37	Havok; SHAPE +0 bytes, same calls, insn 85%: expression/branch/type shape
+far_546	00aa9e30	Havok::Obj_DispatchMessageB	51	Havok; CALLS ours 2 vs 1: inlining/helpers differ
+far_546	00ae87d0	Havok::Havok_ProcessOpcodeStreamZero	46	Havok; SHAPE +0 bytes, same calls, insn 67%: expression/branch/type shape
+far_546	00a49f00	Havok::Heap_FreeWithPoison	37	Havok; SHAPE +0 bytes, same calls, insn 62%: expression/branch/type shape
+far_547	00a4b970	Havok::w_ftell	14	Havok; SHAPE -2 bytes, same calls, insn 80%: expression/branch/type shape
+far_547	00a4c5c0	Havok::List_GetLastNodeFlag	32	Havok; SHAPE +0 bytes, same calls, insn 67%: expression/branch/type shape
+far_547	00bd90f0	Havok::Ptr_WriteNonNullFlag	15	Havok; SHAPE +0 bytes, same calls, insn 40%: expression/branch/type shape
+far_548	00ab2750	Havok::Obj_CallVtbl18Member	17	Havok; SHAPE +0 bytes, same calls, insn 75%: expression/branch/type shape
+far_548	00ab2770	Havok::Thunk_InnerVtbl1CCall	17	Havok; SHAPE +0 bytes, same calls, insn 75%: expression/branch/type shape
+far_548	00c0a870	Havok::Copy_Byte	13	Havok; SHAPE +0 bytes, same calls, insn 60%: expression/branch/type shape
+far_549	00bdaf40	Havok::Obj_StoreLessEqualLimit	19	Havok; SHAPE +0 bytes, same calls, insn 67%: expression/branch/type shape

@@ -4,8 +4,8 @@
 Usage: python3 -I tools/match/progress.py [--all]     (--all: recompile every file, not only changed ones)
        python3 -I tools/match/progress.py --files matched/a.cpp ...   (commit-time update: only these files)
 
-Scope ("game code") = every function in src/Shadowrun_exe_functions.tsv except the middleware libraries we do not
-decompile: Havok (Havok::*, hk*) and Wwise (Wwise::*, AK::*), and compiler-generated EH funclets (Unwind@/Catch@,
+Scope = every function in src/Shadowrun_exe_functions.tsv, including the Havok and Wwise libraries (in scope since
+Dec 16: the port needs them; LIB below only labels them), except compiler-generated EH funclets (Unwind@/Catch@,
 they are emitted with their parent function) and XLIVE imports, and linker stubs (5-byte jmp thunks, 6-byte jmp [IAT] import stubs). Matched = a 100% byte match from tools/match/check.py.
 Results are cached in matched/status.tsv by file hash, so only changed files are recompiled.
 """
@@ -20,13 +20,13 @@ from check import check           # noqa: E402
 STATUS = os.path.join(ROOT, 'matched/status.tsv')
 SVG = os.path.join(ROOT, 'docs/progress.svg')
 README = os.path.join(ROOT, 'README.md')
-LIB = ('Havok::', 'hk', 'Wwise::', 'AK::')
+LIB = ('Havok::', 'hk', 'Wwise::', 'AK::', 'Havok_FUN_', 'Wwise_FUN_')   # labels only; counted since Dec 16
 import re
 ASM = re.compile(r'__declspec\s*\(\s*naked\s*\)|\b_?_asm\b')
 GENERATED = ('Unwind@', 'Catch@', 'Catch_All@', 'XLIVE.DLL::')   # EH funclets come with their parent; imports
 
 def in_scope(name):
-    return not name.startswith(LIB + GENERATED)
+    return not name.startswith(GENERATED)
 
 _PE = None
 def is_thunk(r):
@@ -254,10 +254,10 @@ def write_readme(pf, pb, nf, tf, nb, tb, near):
     block = (f'{start}\n<p align="center"><a href="docs/PROGRESS.md"><img src="docs/progress.svg?v={nf}" width="880" '
              f'alt="{pf:.2f}% of functions and {pb:.2f}% of code bytes matched"></a></p>\n\n'
              f'<p align="center">{badges}</p>\n\n'
-             f'<p align="center"><code>{"█" * filled}{"░" * (20 - filled)}</code> <b>{pb:.2f}%</b> of game code bytes '
+             f'<p align="center"><code>{"█" * filled}{"░" * (20 - filled)}</code> <b>{pb:.2f}%</b> of code bytes '
              f'({nf:,} / {tf:,} functions = {pf:.2f}%) byte-identical with VS2005. '
              f'{near:,} more within 90-99.9%.<br>\n'
-             f'<sub>Game code = all functions except the Havok and Wwise libraries and compiler-generated exception funclets. '
+             f'<sub>Code = all functions of the exe, including the Havok and Wwise libraries, except compiler-generated exception funclets and linker stubs. '
              f'Updated by <code>python3 -I tools/match/progress.py</code> on every commit.</sub></p>\n{end}')
     txt = open(README).read()
     if start in txt:

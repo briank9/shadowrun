@@ -8,6 +8,9 @@
                                                         each function's hint from tools/match/classify.py
 near2 = more near-misses (90-99.9%): NEAR RULES, like near. far = partials below 90%, biggest unmatched bytes first:
 NEAR RULES' "never make a file worse" plus big-rewrite guidance (sisters, flags, then knobs for the last percent).
+unlisted = functions that were in no row of the old function table (added from Shadowrun_exe_functions.new.tsv):
+BULK RULES like nofile (no file exists yet, start from scratch); hint = Havok / Wwise / StaticInit and/or the best
+MATCHED sister from similar.py (>= 60%). StaticInit rows get a note on dynamic initializers (??__E).
 """
 import csv, sys, os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -34,11 +37,18 @@ if queue.startswith(('near', 'far')):
     rules = 'NEAR RULES (they apply to near2_* and far_* batches too: every function already has a file to beat)'
 elif queue.startswith('sample'):
     rules = 'TIMED SAMPLE RULES'
-elif queue.startswith(('small', 's3', 'nofile')):
+elif queue.startswith(('small', 's3', 'nofile', 'unlisted')):
     rules = 'BULK RULES'
 else:
     rules = 'PILOT RULES'
 
+if queue == 'unlisted':                    # these rows exist only in the new table until the maintainer swaps it in
+    live = {r['address'].lower() for r in csv.DictReader(
+        open(os.path.join(ROOT, 'src/Shadowrun_exe_functions.tsv')), delimiter='\t')}
+    missing = [r['address'] for r in rows if r['address'].lower() not in live]
+    if missing:
+        print(f'NOT READY: {len(missing)} of these addresses are not in src/Shadowrun_exe_functions.tsv yet (the '
+              f'maintainer still has to swap in Shadowrun_exe_functions.new.tsv); info.py/check.py cannot see them.')
 print(f"""You are matching decompiled functions of a game the user owns, byte for byte, with the original compiler (VS2005).
 Read {repo}/matched/INSTRUCTIONS.md first and follow it exactly: the {rules},
 the lessons sections, NO INLINE ASSEMBLY, and STAY INSIDE THE REPO (never touch /tmp or anything outside {repo},
@@ -48,7 +58,24 @@ Your functions: `grep '^{batch}	' matched/batches/{queue}.tsv` (the separator is
 for r in rows:
     hint = r.get('hint') or ''
     print(f"  {r['address']}  {r['name']}  ({r['size']} bytes)" + (f'   hint: {hint}' if hint else ''))
-if queue == 'far':
+if queue == 'unlisted':
+    print("""These functions were in NO row of the old function table (Ghidra never found them: most have no caller, the
+linker kept them anyway). No file exists yet: start each one from scratch like the nofile queue - info.py <address>,
+write matched/<address>_<name>.cpp, check.py. Tiny ones (a bare `ret`, `ret N`, `mov eax,ecx; ret`) take one compile.
+Hint `SISTER <addr> N% <file>` = a MATCHED function with similar code: open that file and adapt it first.
+Hint `Havok` / `Wwise` = library code (statically linked Havok / Wwise): decompile it like game code all the same.""")
+    if any('StaticInit' in (r.get('hint') or '') for r in rows):
+        print("""Hint `StaticInit` = from the static-initializer area after the EH funclets (0x00e6cd80+): mostly compiler-generated
+DYNAMIC INITIALIZERS of global objects (??__E<name>@@YAXXZ, called by the CRT before main; one that ends in
+`push offset <dtor>; call _atexit` also registers the global's destructor ??__F). Some have no caller at all (e.g. the
+85-byte bit-field setters): treat those as ordinary static functions of that .cpp.
+You do not write the function itself: write the GLOBAL's definition with its constructor / initializer, e.g.
+`Foo g_foo(1, 2);` or `static T x = f();` or `static const float k = sqrtf(2.0f);`, and claim the generated function:
+`// FUNCTION: <address>` right before the definition (check.py scores every symbol of the .obj and keeps the best, so
+the ??__E symbol is found by itself). `StaticInit; Havok` = it constructs a Havok global (e.g. an hkClass reflection
+object via the hkClass constructor). Several identical initializers in a row = the same header global included by many
+.cpp files: one file per address, same source.""")
+elif queue == 'far':
     print("""These are partials BELOW 90%: expect a real rewrite, not a tweak. Budget up to 60 compiles per function.
 Order of attack:
 1. Read the hint. SIZE? = the function is longer than the table says: run info.py, then `check.py --lines 60` and

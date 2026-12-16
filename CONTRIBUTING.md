@@ -133,9 +133,10 @@ Work is split into **batches** (`matched/batches/<queue>.tsv`; columns: batch, a
 | `mid` | 65-128 bytes, 15 per batch | Opus or Sonnet |
 | `small3` | up to 64 bytes, 20 per batch | Haiku is fine |
 | `near` | existing near-misses (90-99.9%), 3 per batch, best first; see NEAR RULES in INSTRUCTIONS.md | Opus |
-| `near2` | near-misses (90-99.9%) worth a RETRY with the Dec 16 rules (Tn joins, knobs.py, units.py flags); 3 per batch; 5th column `hint` says what to try first | Opus |
-| `far` | partials below 90%, most unmatched bytes first (1 per batch over 2000 bytes, else 2-3); `hint` = SISTER / FLAGS / CALLS / SHAPE / CODEGEN / SIZE? - start there | Opus |
+| `near2` | near-misses (90-99.9%) worth a RETRY with the Dec 16 rules (Tn joins, knobs.py, units.py flags); 3 per batch; 5th column `hint` says what to try first; Havok/Wwise near-misses appended from near2_073 (hint starts `Havok`/`Wwise`) | Opus |
+| `far` | partials below 90%, most unmatched bytes first (1 per batch over 2000 bytes, else 2-3); `hint` = SISTER / FLAGS / CALLS / SHAPE / CODEGEN / SIZE? - start there; Havok/Wwise partials appended from far_462 (hint starts `Havok`/`Wwise`) | Opus |
 | `nofile` | the 49 non-thunk functions that had no file yet, 5 per batch, smallest first (001-006 <= 64 bytes) | Haiku for 001-006, Opus after |
+| `unlisted` | 40,864 functions that were in NO row of the old function table (found by walking the gaps; needs `src/Shadowrun_exe_functions.new.tsv` swapped in first): smallest first, 5 per batch up to 128 bytes, 3 above; names `FUN_` / `StaticInit_` (dynamic initializers of globals) / `Havok_FUN_` / `Wwise_FUN_`; `hint` = Havok / Wwise / StaticInit and the best MATCHED `SISTER` (>= 60%) | Haiku for the tiny ones (<= 16 bytes), Sonnet/Opus after |
 
 Check a batch with `claim.py check <batch>` (by batch NAME: checking an address says DONE for any partial that has a file).
 
@@ -183,7 +184,7 @@ Read <REPO>/matched/INSTRUCTIONS.md first and follow it exactly: the BULK RULES 
 the lessons sections, NO INLINE ASSEMBLY, and STAY INSIDE THE REPO (never touch /tmp or anything outside <REPO>,
 not even to read or redirect output; scratch files go in matched/scratch/, prefixed with your batch name).
 Do not run git. Work in <REPO>. Your batch name is <BATCH> (log file matched/log/<BATCH>.tsv).
-Your functions: `grep '^<BATCH>	' matched/batches/<QUEUE>.tsv` (QUEUE = big, small3, near, near2 or far; the separator is a tab).
+Your functions: `grep '^<BATCH>	' matched/batches/<QUEUE>.tsv` (QUEUE = big, small3, near, near2, far or unlisted; the separator is a tab).
 Example matches: matched/00410ae0_List_ClearNodes.cpp, matched/005066b0_Vector_InsertCount12Byte.cpp,
 matched/0070fe40_sr_srApplication_vf23.cpp.
 Final reply: only your log lines plus at most 8 short lines of compiler lessons.
@@ -284,8 +285,12 @@ None of them is a reason to stop, to edit `tools/`, or to worry that your work w
 - Default flags `/O2 /Gy /EHsc /arch:SSE2` fit most game code. Exceptions found so far: 0x004a3000-0x004abfff
   is built `/Od`; the library at 0x00b4xxxx-0x00bexxxx (odd addresses) mostly `/O1 /Gy` (+`/Oy-`, `/GS-`); zlib 1.1.4
   at 0x00bac000-0x00bbc000 is `/O1 /Oy- /Gy /Gz` and matches when written from the original zlib source.
-- Out of scope (not counted): Havok and Wwise library classes (`Havok::`, `hk*`, `Wwise::`, `AK::`),
-  compiler-made exception funclets, linker thunks and import stubs.
+- Havok and Wwise ARE in scope (since Dec 16; the port needs them) and count like everything else. Their names say
+  where they come from (`Havok::`, `hk*`, `Havok_FUN_`, `Wwise::`, `AK::`, `Wwise_FUN_`). Not counted: compiler-made
+  exception funclets, linker thunks and import stubs.
+- The function table (src/Shadowrun_exe_functions.tsv) was extended on Dec 16 with ~41k functions Ghidra missed
+  (`FUN_`, `StaticInit_` = dynamic initializers of globals, `Havok_FUN_`, `Wwise_FUN_`) and 1,721 corrected sizes
+  (tools/match/fix_sizes.py). Their boundaries come from a code walker: if one looks wrong while you match it, say so.
 - `tools/match/ltcg.py <file>` builds with link-time code generation, rarely needed.
 - Loop whose test stays at the top (`cmp; jae exit; ...; jmp top`) but every C loop you write gets rotated: use the
   hkBool done-flag do-loop in INSTRUCTIONS.md "UNROTATED TOP-TEST LOOPS" (took 00646030 from 36% to 98%).

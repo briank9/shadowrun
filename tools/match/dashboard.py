@@ -28,7 +28,7 @@ def bar(pct, width=20):
     return '█' * f + '░' * (width - f)
 
 def history_svg(rows, path):
-    """dark neon area chart of functions matched (% of game code) over time, labelled axes"""
+    """dark neon area chart of functions matched (% of all functions in the table) over time, labelled axes"""
     W, H, L, R, T, B = 880, 340, 66, 30, 84, 56
     if len(rows) < 2:
         rows = rows * 2
@@ -41,7 +41,7 @@ def history_svg(rows, path):
     def y(v): return H - B - (H - B - T) * v / ymax
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
          f'aria-label="Functions matched over time, now {rows[-1][1]:.2f}%">', card_style(H), card_defs(W, H),
-         card_header(W, 'PROGRESS OVER TIME', f'FUNCTIONS MATCHED  ·  % OF GAME CODE  ·  {len(rows)} RUNS')]
+         card_header(W, 'PROGRESS OVER TIME', f'FUNCTIONS MATCHED  ·  % OF ALL FUNCTIONS  ·  {len(rows)} RUNS')]
     # y axis: gridlines every ymax/5
     for i in range(int(round(ymax / ys)) + 1):
         v = min(ys * i, 100); yy = y(v)
