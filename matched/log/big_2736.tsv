@@ -1,3 +1,3 @@
-006cdf00	16.6	190	9	default	60 variants. 7690 vs 7311 bytes. Projection spills and duplicated SSE2 calculations shift both vertex paths.
-006af7e0	30.7	482	11	default	59 variants. 7295 vs 7401 bytes. Matrix operands, stack spills and handle cleanup differ.
-004c7090	39.4	967	35	default	60 variants. Real size 7913 (TSV 7886). Aligned scale and indexed vector tracks recover frame 0x284. Spill slots and keyframe scheduling differ.
+006cdf00	77.8	940	60	default	Same 7311 bytes. Corrected widened float UV fractions. Vec4 conversion and aligned middle points restore the frame and call offsets. SSE2 scheduling and stack slots differ.
+006af7e0	51.3	1151	57	default	7416 vs 7401 bytes. Matrix spills, normalization and release-list reserve differ.
+004c7090	93.5	1723	59	default	Real size 7913 (TSV 7886). Frame 0x284 and keyframe call offsets match. SSE2 scheduling, prefetch and loop increments differ.
