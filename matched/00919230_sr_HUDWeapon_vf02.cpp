@@ -1,5 +1,5 @@
-// STATUS: 98.8% Map counts and sentinel slots differ, as does the initial node load order.
-// Begin writes owner, node and end. Keep the full iterator even though the loops reload the sentinel.
+// STATUS: MATCH
+// Loops over groupsA/B write the sentinel into the iterator (tmp.end = owner->head); counts share two block-external ints.
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void v4(); virtual void v5(); virtual void v6();
@@ -105,6 +105,8 @@ void HUDWeapon::vf02(Stream* s, Info* info)
 {
     HUDElement::vf02(s, info);
     if (info->version <= 0) {
+        int count1;
+        int count2;
         s->Serialize(offset, 8);
         s->Serialize(size, 8);
         s->Serialize(anchor, 8);
@@ -115,32 +117,32 @@ void HUDWeapon::vf02(Stream* s, Info* info)
         s->Serialize(&flags, 4);
         WriteElements(s, info, elements);
         {
-            int count = groupsA.count;
-            s->Serialize(&count, 4);
+            count1 = groupsA.count;
+            s->Serialize(&count1, 4);
             Map<Group>::Iterator tmp;
             Map<Group>::Iterator const& it = *groupsA.Begin(&tmp);
             if (it.owner) {
                 Node<Group>* p = it.node;
-                Node<Group>* end = it.owner->head;
-                for (; p != end; Node<Group>::Advance(p))
+                tmp.end = it.owner->head;
+                for (; p != tmp.end; Node<Group>::Advance(p))
                     WriteGroup(s, info, p);
             }
         }
         {
-            int count = groupsB.count;
-            s->Serialize(&count, 4);
+            count1 = groupsB.count;
+            s->Serialize(&count1, 4);
             Map<Single>::Iterator tmp;
             Map<Single>::Iterator const& it = *groupsB.Begin(&tmp);
             if (it.owner) {
                 Node<Single>* p = it.node;
-                Node<Single>* end = it.owner->head;
-                for (; p != end; Node<Single>::Advance(p))
+                tmp.end = it.owner->head;
+                for (; p != tmp.end; Node<Single>::Advance(p))
                     WriteGroup(s, info, p);
             }
         }
         {
-            int count = labelsA.count;
-            s->Serialize(&count, 4);
+            count2 = labelsA.count;
+            s->Serialize(&count2, 4);
             Map<Elem>::Iterator tmp;
             Map<Elem>::Iterator const& it = *labelsA.Begin(&tmp);
             if (it.owner) {
@@ -151,8 +153,8 @@ void HUDWeapon::vf02(Stream* s, Info* info)
             }
         }
         {
-            int count = labelsB.count;
-            s->Serialize(&count, 4);
+            count2 = labelsB.count;
+            s->Serialize(&count2, 4);
             Map<Elem>::Iterator tmp;
             Map<Elem>::Iterator const& it = *labelsB.Begin(&tmp);
             if (it.owner) {
