@@ -70,6 +70,7 @@ _As of 2026-12-16 14:14 UTC (updated with every claim, renew and batch commit; a
 |---|---|---:|
 | FiveDollarBagel | - | 746 |
 | Bryman360 | - | 204 |
+| briank9 | 4: near_051, near_052, near_053, near_054 | 0 |
 
 ## Latest matches
 
