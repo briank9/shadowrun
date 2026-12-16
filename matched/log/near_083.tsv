@@ -1,0 +1,3 @@
+00648240	97.7	1500	14	default	unchanged: src/statusLog edi-ebp swap + pair.hi eax/edx; ~150 sink variants (shared log var, src locals/accessors/helpers, pair copy forms, log helpers, branch inversion, param order) all <=97.7
+00936f60	100.0	900	10	default	improved from 97.7%: MATCH - Blend helper param order (color, target, t) + active switch cases written 3,2,1
+009608a0	98.5	1200	12	default	improved from 97.7%: Step() takes pitchDiff/yawDiff (not pitch/yaw), align(8) handle entry, diff temps in {} blocks, plain float Step results; remaining stack-slot order of yawStart/yawEnd and dp/velocity spills

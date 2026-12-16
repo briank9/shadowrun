@@ -1,4 +1,4 @@
-// STATUS: 97.7% Same size. Temporary stack slots differ for the angles, rates and handles.
+// STATUS: 98.5% Same size. Step() takes the angle diffs; e is align(8). Remaining: slots of yawStart/yawEnd vs diffs, dp and velocity spills.
 #include <math.h>
 #pragma intrinsic(fabs, sqrt)
 extern "C" __declspec(dllimport) int _finite(double);
@@ -66,7 +66,7 @@ __forceinline Smoother* Resolve(volatile HandleEntry* p, unsigned h)
 {
     Smoother* obj = p->obj;
     unsigned tag = p->tag;
-    volatile HandleEntry e;
+    __declspec(align(8)) volatile HandleEntry e;
     e.obj = obj;
     unsigned key = h;
     e.tag = tag;
@@ -121,17 +121,18 @@ void Anim::Calc_AimCorrectionVector(Settings* settings, float dt)
     if (!sm || desired == Angles::Zero()) return;
 
     Vec3 velocity = Vec3::Zero();
-    float yawEnd = desired.yaw, yawStart = current.yaw, yawDiff;
-    Math_AngleDiffWrap(&yawDiff, &yawStart, &yawEnd);
-    float pitchEnd = desired.pitch, pitchStart = current.pitch, pitchDiff;
-    Math_AngleDiffWrap(&pitchDiff, &pitchStart, &pitchEnd);
+    float yawDiff, pitchDiff;
+    { float yawEnd = desired.yaw, yawStart = current.yaw;
+    Math_AngleDiffWrap(&yawDiff, &yawStart, &yawEnd); }
+    { float pitchEnd = desired.pitch, pitchStart = current.pitch;
+    Math_AngleDiffWrap(&pitchDiff, &pitchStart, &pitchEnd); }
     float pitch, yaw;
     ComputeScaleFactors(&pitch, &yaw);
     float yawRate = g_rates->Get(4, &id) * 4.0f;
     float pitchRate = g_rates->Get(4, &id) * 2.0f;
-    const float& p = sm->Step(pitch, &pitchTime, &pitchDir, sm->pitchMax, sm->pitchScale, 0.99f, dt);
+    float p = sm->Step(pitchDiff, &pitchTime, &pitchDir, sm->pitchMax, sm->pitchScale, 0.99f, dt);
     float dp = ClampDelta(pitchDiff * pitchRate * p, pitch);
-    const float& y = sm->Step(yaw, &yawTime, &yawDir, sm->yawMax, sm->yawScale, 0.99f, dt);
+    float y = sm->Step(yawDiff, &yawTime, &yawDir, sm->yawMax, sm->yawScale, 0.99f, dt);
     float dy = ClampDelta(yawDiff * yawRate * y, yaw);
     velocity.x = dy;
     velocity.y = dp;

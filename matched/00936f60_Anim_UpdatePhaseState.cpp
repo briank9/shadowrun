@@ -1,4 +1,4 @@
-// STATUS: 97.7% Same length, first tint red-channel load and multiply order differ
+// STATUS: MATCH
 extern const float g_speedEps;    // 0xf1e3fc
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
@@ -33,7 +33,8 @@ struct PhaseState {
   }
 };
 
-__forceinline void Blend(float* color, float t, const float* target) {
+
+__forceinline void Blend(float* color, const float* target, float t) {
     __declspec(align(16)) float s = 1.0f - t;
     color[0] = target[0] * t + color[0] * s;
     color[1] = target[1] * t + color[1] * s;
@@ -97,16 +98,16 @@ void PhaseState::UpdatePhaseState(float* color) {
   case 3: t = 0.0f; break;
   }
   switch (active) {
-  case 1: {
-    Blend(color, t, first.target);
+  case 3: {
+    Blend(color, third.target, t);
     break;
   }
   case 2: {
-    Blend(color, t, second.target);
+    Blend(color, second.target, t);
     break;
   }
-  case 3: {
-    Blend(color, t, third.target);
+  case 1: {
+    Blend(color, first.target, t);
     break;
   }
   }
