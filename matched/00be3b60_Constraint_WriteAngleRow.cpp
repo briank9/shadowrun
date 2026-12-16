@@ -1,4 +1,5 @@
-// STATUS: 98.0% x87 operand order differs in cross and dot products and inverse mass
+// STATUS: 98.5% J_(a.w * w) in mul4 (float join) moved x87 regs; left: axis-offset movzx order and later fld base regs
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy
 typedef float hkReal;
 
@@ -18,7 +19,7 @@ struct __declspec(align(16)) hkVector4 {
         set(nx, ny, nz, 0.0f);
     }
     __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
-    __forceinline void mul4(const hkVector4& a) { x = a.x * x; y = a.y * y; z = a.z * z; w = a.w * w; }
+    __forceinline void mul4(const hkVector4& a) { x = a.x * x; y = a.y * y; z = a.z * z; w = J_(a.w * w); }
     __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
 };
 

@@ -1,10 +1,11 @@
-// STATUS: 96.9% only x87 commutative operand order differs (6 ops: dAa.x*jac.ang0.x, a.lin.x/z add, ib.x*jac.ang1.x, a.ang.x add, b.ang.x add); dummy self-assigns / setAdd3 only toggle it, hash-like
+// STATUS: 97.6% identity joins J_ on: a.w + b.w, a.w * b.w, tau * jac.lin.w - hs; left: 0b6 fld dword ptr [edx + 0x10] | 576 fld dword ptr [esp + 0x40]
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
-    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
-    __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = J_(a.w + b.w); }
+    __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = J_(a.w * b.w); }
     __forceinline void setMul4(float r, const hkVector4& a) { x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
     __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
     __forceinline void mul4(float r) { x *= r; y *= r; z *= r; w *= r; }
@@ -71,7 +72,7 @@ void Physics_ApplyPairImpulse(const Info& info, int a2, const Jac& jac, Accum& a
     s1.setMul4(jac.damping, s1);
     hkVector4 t; t.setAdd4(s2, s1);
     float hs = t.horizontalAdd3();
-    float r = tau * jac.lin.w - hs;
+    float r = J_(tau * jac.lin.w - hs);
     float imp = r * jac.ang0.w;
 
     hkVector4 ia; ia.setMul4(imp, a.invMass);

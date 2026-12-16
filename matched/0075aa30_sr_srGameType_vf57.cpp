@@ -1,4 +1,4 @@
-// STATUS: 98.6% argument load order and scratch registers at the player round-start log
+// STATUS: MATCH (J_ joins on the Log_FormatMessage args id.a, id.b, round: three round-robin shifts)
 struct LogCfg { char pad_0[9]; char a, b, c; char pad_c[0x6c - 0xc]; int level; };
 struct LogChannel {
   LogCfg* cfg;
@@ -124,6 +124,7 @@ struct srGameType : gaia::gaiaGameType {
   virtual void vf57();
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 0075aa30
 void srGameType::vf57() {
   gaia::gaiaGameType::vf57();
@@ -161,7 +162,7 @@ void srGameType::vf57() {
       }
       if (ch->PlayerEnabled()) {
         const wchar_t* name = player->name;
-        Log_FormatMessage(ch, "%S,%d,%0I64x%0I64x,%d", name, player->GetCounter(0), id.a, id.b, round);
+        Log_FormatMessage(ch, "%S,%d,%0I64x%0I64x,%d", name, player->GetCounter(0), J_(id.a), J_(id.b), J_(round));
       }
     }
   }

@@ -1,4 +1,4 @@
-// STATUS: 94.8% x87 Havok-style hkVector4 solver step; only fld/fmul|fadd operand order of 8 commutative ops differs (shuffles chaotically with ref bindings)
+// STATUS: 97.2% identity joins J_ on: J_(c->f28 * i2->dt + out[2]), x, x + c->b.w; left: 126 fld dword ptr [ecx + 0x8] | b06 fld dword ptr [esp + 0x18]
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
@@ -36,13 +36,14 @@ struct Body {
     hkVector4 v50;     // 0x50
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00c0b9e0
 void Math_TransformPoint(Info1* i1, Info2* i2, Jac* c, Body* A, Body* B, float* out)
 {
     hkVector4& velA = A->vel;
     hkVector4& velB = B->vel;
-    float x = c->f28 * i2->dt + out[2];
-    out[2] = x;
+    float x = J_(J_(c->f28 * i2->dt + out[2]));
+    out[2] = J_(x);
     float c11 = c->f2c;
     hkVector4 dA; dA.setSub4(velA, A->v50);
     hkVector4 dB; dB.setSub4(velB, B->v50);
@@ -59,7 +60,7 @@ void Math_TransformPoint(Info1* i1, Info2* i2, Jac* c, Body* A, Body* B, float* 
     t1.mul4(k1);
     dB.mul4(c->f30);
     hkVector4 sum; sum.setAdd4(t1, dB);
-    float t = x + c->b.w;
+    float t = J_(x + c->b.w);
     float d = c11 * t - sum.horizontalAdd3();
     float v = d * c->a.w;
     if (v > c->maxImpulse) {

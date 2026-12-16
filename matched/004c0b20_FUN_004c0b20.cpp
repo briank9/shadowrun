@@ -1,4 +1,5 @@
-// STATUS: 97.6% Blend as a rolled k<4 loop fixed one SIB pair (1 byte); still prologue prefetch/weight store scheduling, old.x/in.x load order in the 4 Blend blocks, one prefetch SIB pair (dead end: ~700 sink variants)
+// STATUS: 98.9% *J_(this) = Vec4(...) join fixed the register rotation; left: prefetcht0 scheduled earlier than the original
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <xmmintrin.h>
 extern const float g_one;
 
@@ -15,7 +16,7 @@ struct __declspec(align(16)) Vec4 {
         Vec4 in(v);
         float r[4];
         for (int k = 0; k < 4; k++) r[k] = (&in.x)[k] * t + (&old.x)[k] * (g_one - t);
-        *this = Vec4(r[0], r[1], r[2], r[3]);
+        *J_(this) = Vec4(r[0], r[1], r[2], r[3]);
     }
 };
 

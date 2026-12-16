@@ -1,4 +1,4 @@
-// STATUS: 95.5% x87 fadd operand order (acc vs temp first) differs in 3 of 12 adds; sensitive to ref-binding order
+// STATUS: 97.5% identity joins J_ on: s; left: 11d fld dword ptr [eax + 0x20] | bdd fld dword ptr [esp]
 // FLAGS: /O2 /Gy
 
 struct __declspec(align(16)) V4 {
@@ -13,6 +13,7 @@ struct __declspec(align(16)) V4 {
 struct Jac { V4 linA; V4 linB; V4 angA; V4 angB; };
 struct Acc { int pad[4]; V4 lin; V4 ang; V4 invMass; };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00bf2ac0
 void Anim_AccumulateBoneWeight(float s, const Jac* j, Acc* a, Acc* b, float* out)
 {
@@ -20,7 +21,7 @@ void Anim_AccumulateBoneWeight(float s, const Jac* j, Acc* a, Acc* b, float* out
     const V4& invB = b->invMass;
     V4& linA = a->lin; V4& linB = b->lin; V4& angA = a->ang; V4& angB = b->ang;
     V4 ma, mb, la, lb;
-    ma.setMul4(invA, s);
+    ma.setMul4(invA, J_(s));
     mb.setMul4(invB, s);
     la.setMul3(j->linA, ma.w);
     lb.setMul3(j->linB, mb.w);

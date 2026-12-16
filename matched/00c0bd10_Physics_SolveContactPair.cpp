@@ -1,4 +1,4 @@
-// STATUS: 94.5% only x87 commutative operand order differs (d/e.y,z mul, la.y fld st0, a.lin.y/z, ia.x, a.ang.y/z, b.ang.y); source flips are canonicalised
+// STATUS: 98.8% identity joins J_ on: jac.velScale * step.vel + out[2], t, f, ib.w; left: 0d1 fld dword ptr [esp + 0x40] | de1 fld dword ptr [ecx + 0x10]
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
@@ -44,11 +44,12 @@ struct Info {
     float invDt;        // +0x40
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00c0bd10
 void Physics_SolveContactPair(const Info& info, const Step& step, const Jac& jac, Accum& a, Accum& b, float* out)
 {
-    float t = jac.velScale * step.vel + out[2];
-    out[2] = t;
+    float t = J_(jac.velScale * step.vel + out[2]);
+    out[2] = J_(t);
     float tau = jac.tau;
     hkVector4 dAl; dAl.setSub4(a.lin, a.sumLin);
     hkVector4 dAa; dAa.setSub4(a.ang, a.sumAng);
@@ -73,7 +74,7 @@ void Physics_SolveContactPair(const Info& info, const Step& step, const Jac& jac
     hkVector4 s2; s2.setAdd4(p, e);
 
     float f = info.invDt * tau;
-    s2.mul4(f);
+    s2.mul4(J_(f));
     s1.setMul4(jac.damping, s1);
     hkVector4 u; u.setAdd4(s2, s1);
     float hs = u.horizontalAdd3();
@@ -93,7 +94,7 @@ void Physics_SolveContactPair(const Info& info, const Step& step, const Jac& jac
     hkVector4 ia; ia.setMul4(imp, a.invMass);
     hkVector4 ib; ib.setMul4(imp, b.invMass);
     hkVector4 la; la.setMul3(ia.w, jac.lin);
-    hkVector4 lb; lb.setMul3(ib.w, jac.lin);
+    hkVector4 lb; lb.setMul3(J_(ib.w), jac.lin);
     a.lin.add3(la);
     b.lin.sub3(lb);
     ia.mul3(jac.ang0);

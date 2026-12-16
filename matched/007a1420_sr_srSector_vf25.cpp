@@ -1,4 +1,4 @@
-// STATUS: 99.6% only base/index swapped in movzx [elems+off+0x70] (ours [edx+esi], orig [esi+edx]; same as 004ffa60)
+// STATUS: MATCH (J_ identity joins on &g_world->h and count: family 3 round-robin rule)
 struct Obj {
   void AdjustCounterAndNotify(unsigned short k, int a);
 };
@@ -53,14 +53,15 @@ struct srSector : Adept::SectorMap {
   void vf25(int a);
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 007a1420
 void srSector::vf25(int a)
 {
   if (((unsigned)(a * 4) | flags) == 0xc0)
     CreateRigidBodies();
-  unsigned* ph = &g_world->h;
+  unsigned* ph = J_(&g_world->h);
   World* w = (World*)Resolve(&g_HandleTable[*ph & 0xffff], *ph);
-  int c = count;
+  int c = J_(count);
   for (int i = 0; i < c; i++) {
     const Elem& e = elems[i];
     unsigned* p = &w->handles[e.idx];

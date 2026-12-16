@@ -1,4 +1,4 @@
-// STATUS: 96.6% loop exit path: original keeps the out pointer in eax (ours loads it into ecx)
+// STATUS: MATCH (*J_(out) = ...: identity join on the out-pointer store moves its reload out of the scratch round robin, as 00b3be40)
 struct CustomAabbPhantom {
   char pad_0[0x90];
   int* items;
@@ -6,6 +6,7 @@ struct CustomAabbPhantom {
   void vf07(char* out, int key);
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00ac0b10
 void CustomAabbPhantom::vf07(char* out, int key) {
   int n = count;
@@ -14,7 +15,7 @@ void CustomAabbPhantom::vf07(char* out, int key) {
     int* p = items;
     do {
       if (*p == key) {
-        *out = 1;
+        *J_(out) = 1;
         return;
       }
       i = i + 1;

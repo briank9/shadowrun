@@ -1,4 +1,4 @@
-// STATUS: 95.7% x87 commutative operand order differs in 3 ops (z of jac.lin*A.vel, x of jac.ang*imp, y of A.vel+imp); order looks hash-driven, follows ref-declaration order
+// STATUS: 96.8% J_(d * jl.w) float join; left: x87 fmul operand order
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) V4 {
   float x, y, z, w;
@@ -19,6 +19,7 @@ struct Body {
   V4 inv;      // +0x30
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00c08960
 void Physics_ApplyConstraintStep(int a1, int a2, const Jac* jac, Body* A, Body* B, float* out) {
   const V4& jl = jac->lin;
@@ -30,7 +31,7 @@ void Physics_ApplyConstraintStep(int a1, int a2, const Jac* jac, Body* A, Body* 
   a.setAdd3(b, a);
   float s = a.hadd3();
   float d = ja.w - s;
-  float t = d * jl.w;
+  float t = J_(d * jl.w);
   a.setMul(A->inv, t);
   b.setMul(B->inv, t);
   a.mul3(jl);

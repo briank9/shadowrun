@@ -1,4 +1,4 @@
-// STATUS: 98.0% The x87 load order differs in commutative component products and sums.
+// STATUS: 99.1% identity joins J_ on: k1; left: 0f6 fld dword ptr [ecx + 0x4] | f86 fld dword ptr [esp + 0x14]
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
@@ -28,6 +28,7 @@ struct Body {
     hkVector4 v50;     // 0x50
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00c07e90
 void Constraint_ApplyLimitImpulse(Info1* i1, Info2* i2, Jac* c, Body* A, Body* B, float* out)
 {
@@ -46,7 +47,7 @@ void Constraint_ApplyLimitImpulse(Info1* i1, Info2* i2, Jac* c, Body* A, Body* B
     hkVector4 n2; n2.setMul4(c->b, b50);
     t1.setAdd4(n2, n1);
     float k1 = factor * i1->tau;
-    t1.mul4(k1);
+    t1.mul4(J_(k1));
     dB.mul4(i1->damping);
     hkVector4 sum; sum.setAdd4(t1, dB);
     float d = factor * c->b.w - sum.horizontalAdd3();

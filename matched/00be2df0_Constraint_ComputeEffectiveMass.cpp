@@ -1,4 +1,5 @@
-// STATUS: 99.6% Same 539 bytes, x87 horizontal sum loads y before x instead of x before y
+// STATUS: MATCH (identity joins J_(x) = x ? x : x on: t0.horizontalAdd3())
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
@@ -46,7 +47,7 @@ struct AngularJacobian {
         t0.mul4(a->invMasses);
         t1.mul4(b->invMasses);
         t0.add4(t1);
-        float s = t0.horizontalAdd3();
+        float s = J_(t0.horizontalAdd3());
         return float(s + 1.1920929e-07);
     }
 };

@@ -1,4 +1,4 @@
-// STATUS: 99.8% only lea ecx vs lea eax for &it before GetNameRefByMode
+// STATUS: MATCH (J_(ji->cls) identity join on the Serial_CreateObjectFromClass arg)
 // Job: build a name from the job type, load the job's object with an ErrorLog local (see 004f8330),
 // hand every cache-walk entry to the manager (vf 0x14c), resolve its resource, attach it, release the job.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
@@ -124,6 +124,7 @@ struct Job {
   SerObj* Load(ErrorLog* log) { return Serial_CreateObjectFromClass(info->cls, log, 4, DAT_012793f0); }
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 007cebb0
 int __cdecl Job_LoadLevelObjects(Job* job) {
   JobInfo* info = job->info;
@@ -151,7 +152,7 @@ int __cdecl Job_LoadLevelObjects(Job* job) {
   }
   ErrorLog log;
   JobInfo* ji = job->info;
-  SerObj* obj = Serial_CreateObjectFromClass(ji->cls, &log, 4, DAT_012793f0);
+  SerObj* obj = Serial_CreateObjectFromClass(J_(ji->cls), &log, 4, DAT_012793f0);
   if (log.count > 0) {
     log.Spew();
     if (Debug_Assert(L"failed load, check spew log")) __debugbreak();

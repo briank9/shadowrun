@@ -1,4 +1,4 @@
-// STATUS: 95.7% 635/635 bytes. Keeping the count with hkLocalArray gives the matching frame. Register choices differ around the agent, contact and TOI calls
+// STATUS: MATCH (J_(input.quality->continuous) identity join)
 // FLAGS: /O2 /Gy
 #include <string.h>
 
@@ -143,6 +143,7 @@ struct hkpContinuousSimulation {
     void checkPairs(hkpEntity**, int, hkpProcessCollisionInput&);
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00b1e660
 void hkpContinuousSimulation::checkPairs(hkpEntity** entities, int count, hkpProcessCollisionInput& input)
 {
@@ -169,7 +170,7 @@ void hkpContinuousSimulation::checkPairs(hkpEntity** entities, int count, hkpPro
             hkpAgentNnEntry* agent = pair.agent;
             output.reset();
             input.quality = &input.dispatcher->quality[agent->qualityIndex];
-            input.continuous = input.quality->continuous;
+            input.continuous = J_(input.quality->continuous);
             ProcessAgent(agent, input, output, agent->contactMgr);
             if (!g_memory->available())
                 g_memory->state = 1;

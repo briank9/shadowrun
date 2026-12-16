@@ -1,4 +1,4 @@
-// STATUS: 99.2% stack slots differ for the worker lock and pointer, end time and x87 control word
+// STATUS: 99.5% VOL_(previous) = now (packing off) fixed lock/end-time/control-word slots; left: Resolve e.obj/e.tag slots 0x1c/0x20 swapped
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -137,6 +137,7 @@ struct PostGameState {
 };
 
 #pragma pack(pop)
+template<class T> __forceinline volatile T& VOL_(T& x) { return (volatile T&)x; }
 // FUNCTION: 007d0400
 void PostGameState::Frame_UpdateTimingAndDispatch()
 {
@@ -181,7 +182,7 @@ void PostGameState::Frame_UpdateTimingAndDispatch()
   double remaining = 0.016666 - (end - start);
   if (remaining > 0.0)
     Sleep((unsigned long)(remaining * 1000.0));
-  previous = now;
+  VOL_(previous) = now;
   if (last == first) {
     LogSlot* p = g_appLog;
     if (!p) {

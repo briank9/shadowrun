@@ -1,4 +1,4 @@
-// STATUS: 97.1% 555/555 bytes. Static noinline helper takes link in eax. Mixed dot product operand order fixes x87 spills except z multiply, x add and one scheduled move.
+// STATUS: 98.0% identity joins J_ on: axis.x * offset.x + offset.y * axis.y + axis.z * offset.z; left: 0f8 mov edx, dword ptr [esi + 0x4c] | cf8 mov dword ptr [esp + 0x48], ecx
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
@@ -48,6 +48,7 @@ struct Flag { bool value; };
 void Stream_WriteRecordType16(hkVector4* v, int flip, QueryOut* out);
 void Anim_EvaluateBoneTracks(Atom* atom, const QueryIn* in, Flag flag, QueryOut* out);
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00be5c00
 static __declspec(noinline) void Constraint_BuildLinkRecord(const Link* link, QueryIn* in, QueryOut* out)
 {
@@ -81,7 +82,7 @@ static __declspec(noinline) void Constraint_BuildLinkRecord(const Link* link, Qu
 
     hkVector4 axis = atom->axis;
     hkVector4 delta;
-    float projection = axis.x * offset.x + offset.y * axis.y + axis.z * offset.z;
+    float projection = J_(axis.x * offset.x + offset.y * axis.y + axis.z * offset.z);
     delta.x = offset.x - projection * axis.x;
     delta.y = offset.y - projection * axis.y;
     delta.z = offset.z - projection * axis.z;

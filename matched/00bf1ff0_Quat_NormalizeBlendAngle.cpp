@@ -1,4 +1,5 @@
-// STATUS: 90.4% frame 16 bytes short (orig has an extra aligned slot; e kept as scalar temps), so stack offsets differ; mul4 y uses fld [y] not fld st0;fmul [y]
+// STATUS: 93.8% identity joins J_ on: v1.z * v2.x - v1.x * v2.z, c.dot3(e); left: 006 sub esp, 0x2c | ff6 sub esp, 0x4c
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy
 #include <math.h>
 
@@ -20,7 +21,7 @@ struct __declspec(align(16)) hkVector4 {
   hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
   void setCross(const hkVector4& v1, const hkVector4& v2) {
     const hkReal nx = v1.y * v2.z - v1.z * v2.y;
-    const hkReal ny = v1.z * v2.x - v1.x * v2.z;
+    const hkReal ny = J_(v1.z * v2.x - v1.x * v2.z);
     const hkReal nz = v1.x * v2.y - v1.y * v2.x;
     set(nx, ny, nz, 0.0f);
   }
@@ -43,7 +44,7 @@ void Quat_NormalizeBlendAngle(const hkVector4& a, const hkVector4& b, const hkVe
   hkVector4 e;
   e.setCross(cr, t);
   hkReal sn = c.dot3(cr);
-  hkReal cs = c.dot3(e);
+  hkReal cs = J_(c.dot3(e));
   angle = Math_Atan2Approx(sn, cs);
   out = t;
 }

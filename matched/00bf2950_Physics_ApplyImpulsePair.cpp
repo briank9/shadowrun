@@ -1,4 +1,4 @@
-// STATUS: 97.5% x87 operand orientation of ta.x*ja.x and angB.y add swapped; orientation is chaotic (helper shape anywhere flips other rows)
+// STATUS: 98.9% identity joins J_ on: s; left: 0dc fld dword ptr [edx + 0x10] | a2c fld dword ptr [esp]
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) V4 {
   float x, y, z, w;
@@ -23,6 +23,7 @@ struct Jac {
   V4 b;          // +0x20
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00bf2950
 void Physics_ApplyImpulsePair(float s, const Jac* j, Body* ba, Body* bb, float* acc)
 {
@@ -36,7 +37,7 @@ void Physics_ApplyImpulsePair(float s, const Jac* j, Body* ba, Body* bb, float* 
   V4& angA = ba->ang;
   V4& angB = bb->ang;
   V4 ta, tb, la, lb;
-  ta.setMul4(imA, s);
+  ta.setMul4(imA, J_(s));
   tb.setMul4(imB, s);
   la.setMul3(jl, ta.w);
   lb.setMul3(jl, tb.w);

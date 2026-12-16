@@ -1,4 +1,4 @@
-// STATUS: 98.1% SIB base/index swap ([ebx+eax] vs [eax+ebx]) in list branch + reload order of this/bits at loop merge
+// STATUS: 98.7% getEntry(J_(v)) join fixed the rotation; left: two stack reloads swapped
 void hkArrayUtil_reserveMore(void* arr, int elemSize);
 struct Pair { int key; unsigned val; };
 template<class T> struct hkArray {
@@ -25,6 +25,7 @@ struct Broadphase {
     void collect(int key, unsigned short id, const unsigned* bits, const int* aabb, hkArray<Pair>* out);
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00b265f0
 void Broadphase::collect(int key, unsigned short id, const unsigned* bits, const int* aabb, hkArray<Pair>* out)
 {
@@ -44,7 +45,7 @@ void Broadphase::collect(int key, unsigned short id, const unsigned* bits, const
                     Pair p; p.key = key; p.val = v;
                     out->pushBack(p);
                 } else {
-                    getEntry(v)->m_ids.pushBack(id);
+                    getEntry(J_(v))->m_ids.pushBack(id);
                 }
             }
             c++;

@@ -1,4 +1,4 @@
-// STATUS: 91.9% x87 math matches, argument registers rotate at ProcessList and final timer uses another stack slot, 614 vs 615 bytes
+// STATUS: 99.7% J_(data + in.offset) join fixed the register rotation; left: one spill slot 0x1c vs 0x18
 // FLAGS: /O2 /Gy
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
@@ -110,6 +110,7 @@ struct AgentData : ProcessInput {
 };
 void ProcessList(char*, char*, const AgentData&, const ShapeContainer&, int*, int, void*);
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00af4c80
 char* Tt_SortList3Profiled(const ProcessInput& in, void*, char* data, void*, void* output)
 {
@@ -136,7 +137,7 @@ char* Tt_SortList3Profiled(const ProcessInput& in, void*, char* data, void*, voi
     int* keys = (int*)hkThreadMemory::getInstance().allocateStack((count + 1) * sizeof(int));
     for (int i = 0; i < count; i++) keys[i] = i;
     keys[count] = -1;
-    ProcessList(data, data + in.offset, local, shape->container, keys, count, output);
+    ProcessList(data, J_(data + in.offset), local, shape->container, keys, count, output);
     TimerBegin("Et");
     data += 16;
     hkThreadMemory::getInstance().deallocateStack(keys);

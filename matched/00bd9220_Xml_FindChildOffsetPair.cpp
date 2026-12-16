@@ -1,4 +1,4 @@
-// STATUS: 91.4% call order fine; ours reads the base field (this->f0) before the name arg, the original reads name into ecx first
+// STATUS: 94.8% identity joins J_ on: name, (unsigned)e->off + base; left: 02b movzx eax, word ptr [eax + 0x12] | 24b movzx edx, word ptr [eax + 0x12]
 // FLAGS: /O2 /Gy
 struct Entry {
   char pad_0[0x12];
@@ -15,14 +15,15 @@ struct Xml {
   Holder* f4;
   int* FindChildOffsetPair(int* out, int name);
 };
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00bd9220
 int* Xml::FindChildOffsetPair(int* out, int name) {
   Table* t = f4->GetField4();
-  int nm = name;
+  int nm = J_(name);
   int base = f0;
   out[0] = 0;
   Entry* e = t->FindEntryByNameB(nm);
   out[1] = (int)e;
-  if (e != 0) out[0] = (unsigned)e->off + base;
+  if (e != 0) out[0] = J_((unsigned)e->off + base);
   return out;
 }

@@ -1,4 +1,4 @@
-// STATUS: 99.8% only diff: hash-clear copy tag byte stored at [esp+0x13] (orig 0x12); the vector tag at 0x13 matches
+// STATUS: MATCH (VOL_(start) = s: one volatile store turns off stack packing, tag bytes get own slots)
 // gaia::AIUtil_AStar search init. The original keeps the dead STL iterator-tag byte stores; any volatile local (here the
 // vector-clear tag) makes cl keep the STL's own tag stores too.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
@@ -98,13 +98,14 @@ struct AIUtil_AStar {
   int Init(unsigned s, unsigned g, int a);
 };
 
+template<class T> __forceinline volatile T& VOL_(T& x) { return (volatile T&)x; }
 // FUNCTION: 00604530 ?Init@AIUtil_AStar@gaia@@QAEHIIH@Z
 int AIUtil_AStar::Init(unsigned s, unsigned g, int a)
 {
   for (int i = 0; i < 4; i++)
     maps[i].Clear();
   path.Clear();
-  start = s;
+  VOL_(start) = s;
   goal = g;
   arg = a;
   steps = 0;

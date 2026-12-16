@@ -1,4 +1,4 @@
-// STATUS: 98.7% Real size 1375 (TSV 1369). Second loop reloads and final handle tag/ID scheduling differ.
+// STATUS: 99.0% int count = J_(manager->Count()) join; left: handle store/reload vs [ebp+0xf90] load order
 #include <float.h>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;
@@ -91,11 +91,12 @@ struct Dispatcher {
     void AI_FindNearestTargetDistance(Entity* source, Entity* target, bool alternate);
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 008ab530
 void Dispatcher::AI_FindNearestTargetDistance(Entity* source, Entity* target, bool alternate)
 {
     Manager* manager = g_manager;
-    int count = manager->Count();
+    int count = J_(manager->Count());
     Entity* nearest = 0;
     float bestDistance = FLT_MAX;
     if (!g_settings)

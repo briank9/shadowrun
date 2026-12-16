@@ -1,4 +1,4 @@
-// STATUS: 99.8% Only the register holding &it for GetIterator differs (ecx vs eax).
+// STATUS: MATCH (J_(job->Info()->stream) identity join on the Serial_CreateObjectFromClass arg)
 // Load the object list, qualify child names with the owner name, and attach matching entities.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
@@ -134,6 +134,7 @@ struct Job {
   void Release();
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 008b07b0
 int __cdecl Job_LoadObjects(Job* job) {
   Factory* factory = g_factory;
@@ -141,7 +142,7 @@ int __cdecl Job_LoadObjects(Job* job) {
   ++t->count;
   Object* owner = t->owner.Get();
   ErrorLog log;
-  Loaded* loaded = Serial_CreateObjectFromClass(job->Info()->stream, &log, 4, g_listType);
+  Loaded* loaded = Serial_CreateObjectFromClass(J_(job->Info()->stream), &log, 4, g_listType);
   if (log.count > 0) {
     log.Dump();
     if (Stub_ReturnZero_004811c0(L"failed load, check spew log"))

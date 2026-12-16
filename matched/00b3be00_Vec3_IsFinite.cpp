@@ -1,4 +1,4 @@
-// STATUS: 96.4% x87 float copy; out ptr loaded to ecx not eax
+// STATUS: MATCH (join `*(out ? out : out) = true` on the out store, as 00b3be40)
 // FLAGS: /O2 /Gy
 struct Vec3 {
     float v[3];
@@ -15,5 +15,5 @@ void Vec3::IsFinite(bool* out) {
             return;
         }
     }
-    *out = true;
+    *(out ? out : out) = true;
 }

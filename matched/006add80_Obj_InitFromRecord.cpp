@@ -1,4 +1,4 @@
-// STATUS: 97.4% real size 1054 (TSV 1041). Capacity loads later into edi instead of edx before the stride multiply
+// STATUS: 99.8% record.AssignNodeRef(J_(r)) join fixed the rotation; left: movzx eax/ecx swap near the end (+ tail past table size)
 extern const float g_zero;    // 0xf1b18c
 extern const float g_one;     // 0xf1b190
 struct AllocDesc;
@@ -139,6 +139,7 @@ struct Component {
   void InitFromRecord(Record* r, int);
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 006add80
 void Component::InitFromRecord(Record* r, int) {
   fd0 = r->f4c;
@@ -150,7 +151,7 @@ void Component::InitFromRecord(Record* r, int) {
   height = r->height;
   area = height * width;
   node.AssignNodeRef(r->node);
-  record.AssignNodeRef(r);
+  record.AssignNodeRef(J_(r));
   capacity = r->count;
   used = 0;
   flags = 1;

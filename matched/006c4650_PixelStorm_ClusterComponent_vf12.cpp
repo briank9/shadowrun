@@ -1,4 +1,4 @@
-// STATUS: 99.5% only eax/edx swapped for the two movzx feeding the row imul (stride vs j); 15 index shapes tried
+// STATUS: MATCH (J_ identity joins on children[i].Get() and the vf12 arg c: family 3 round-robin rule)
 // PixelStorm::ClusterComponent::vf12: forwards vf12 to every child handle, then walks the particle grid
 // (ushort rows from start to end, wrapping at rowCount) and fires vf12 on each live cell's handle object.
 struct Ctx;
@@ -58,12 +58,13 @@ struct ClusterComponent {
   unsigned short end;       // +0x218
   void vf12(Ctx* c, int a);
 };
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 006c4650
 void ClusterComponent::vf12(Ctx* c, int a)
 {
   for (int i = 0; i < count; i++) {
-    Elem* e = children[i].Get();
-    if (e) e->vf12(c, (void*)a);
+    Elem* e = J_(children[i].Get());
+    if (e) e->vf12(J_(c), (void*)a);
   }
   if (active == 0) return;
   Slot* s = c->AllocNextSlot(a);

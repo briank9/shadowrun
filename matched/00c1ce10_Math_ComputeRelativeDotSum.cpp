@@ -1,8 +1,9 @@
-// STATUS: 99.2% x lane of t2 = b.ang*j.ang1 has fld/fmul operands swapped (commutative x87 operand order)
+// STATUS: MATCH (w = J_(a.w * b.w) in inline setMul3: float join)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;
-  void setMul3(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
+  void setMul3(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = J_(a.w * b.w); }
   void setSub3(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
   void mul3(const hkVector4& a) { x = a.x * x; y = a.y * y; z = a.z * z; }
   void setAdd3(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; }

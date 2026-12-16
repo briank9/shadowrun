@@ -1,4 +1,4 @@
-// STATUS: 96.4% Same 591 bytes. Four x87 operand pairs reversed in angular updates (A y multiply, A y/z adds and B z add)
+// STATUS: 97.3% identity joins J_ on: d * ja.w; left: 1d1 fld dword ptr [esp + 0x14] | 441 fld dword ptr [eax + 0x14]
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) V4 {
   float x, y, z, w;
@@ -23,6 +23,7 @@ struct Body {
   V4 inv;         // xyz = inverse inertia, w = inverse mass
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00c08270
 void Constraint_ApplyImpulsePair(int a1, int a2, const Jac* jac, Body* A, Body* B, float* out)
 {
@@ -38,7 +39,7 @@ void Constraint_ApplyImpulsePair(int a1, int a2, const Jac* jac, Body* A, Body* 
   a.add3(delta);
   float s = a.hadd3();
   float d = jac->linear.w - s;
-  float t = d * ja.w;
+  float t = J_(d * ja.w);
   V4 ia; ia.setMul(A->inv, t);
   V4 ib; ib.setMul(B->inv, t);
   V4 da; da.setMul(jac->linear, ia.w);

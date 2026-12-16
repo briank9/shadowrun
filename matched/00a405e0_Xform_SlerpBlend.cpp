@@ -1,4 +1,4 @@
-// STATUS: 96.4% x87 operand ranking: dot4 computes x before y term, setMul4/addMul4 y term uses fld st0;fmul mem
+// STATUS: 98.5% J_(t) identity join on the float arg fixed the register rotation; left: x87 product operand order (esi/edi +0x10/+0x14)
 // hkQsTransform::setInterpolate4 (Havok FPU build, x87)
 // FLAGS: /O2 /Gy
 struct hkSimdReal {
@@ -34,6 +34,7 @@ struct hkQsTransform {
     void setInterpolate4(const hkQsTransform& a, const hkQsTransform& b, float t);
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00a405e0
 void hkQsTransform::setInterpolate4(const hkQsTransform& a, const hkQsTransform& b, float t)
 {
@@ -41,7 +42,7 @@ void hkQsTransform::setInterpolate4(const hkQsTransform& a, const hkQsTransform&
     const hkVector4& sB = b.m_scale;
     const hkVector4& rA = a.m_rotation.m_vec;
     const hkVector4& rB = b.m_rotation.m_vec;
-    m_translation.setInterpolate4(a.m_translation, b.m_translation, t);
+    m_translation.setInterpolate4(a.m_translation, b.m_translation, J_(t));
     {
         const float oneMinusT = 1.0f - t;
         const hkSimdReal signedT = (rB.dot4(rA) < 0.0f) ? -t : t;

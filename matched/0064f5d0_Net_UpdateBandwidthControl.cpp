@@ -1,4 +1,5 @@
-// STATUS: 99.2% only temp register naming differs (stable=now copy eax/ecx, target cmp edx, begin-block copy+log level regs rotated one step)
+// STATUS: 99.3% J_(t.lo) join in Time::operator= fixed one rotation; left: scratch regs in later blocks (edx/eax/ecx rotated), second-round joins no gain
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -33,7 +34,7 @@ struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };
 
 struct Time {
     union { __int64 value; struct { unsigned lo, hi; }; };
-    Time& operator=(const Time& t) { lo = t.lo; hi = t.hi; return *this; }
+    Time& operator=(const Time& t) { lo = J_(t.lo); hi = t.hi; return *this; }
     Time() : value(0x8000000000000000i64) {}
     Time(const Time& t) : lo(t.lo), hi(t.hi) {}
     Time Since(const Time& t) const { Time d; d.value = (unsigned)(value - t.value); return d; }

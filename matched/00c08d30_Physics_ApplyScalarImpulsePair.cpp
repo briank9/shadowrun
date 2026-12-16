@@ -1,4 +1,4 @@
-// STATUS: 95.0% 621 bytes, seven x87 commutative operation pairs differ in operand order
+// STATUS: 95.7% identity joins J_ on: accumulated; left: 02f fld dword ptr [edx + 0x10] | d5f fld dword ptr [eax + 0x10]
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) V4 {
     float x, y, z, w;
@@ -25,6 +25,7 @@ struct Body {
     V4 linear, angular, invMass;
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00c08d30
 void Physics_ApplyScalarImpulsePair(int, const Jacobian* j, Body* a, Body* b, float* accumulated)
 {
@@ -59,5 +60,5 @@ void Physics_ApplyScalarImpulsePair(int, const Jacobian* j, Body* a, Body* b, fl
     massB.mul3(jaB);
     wA.add3(massA);
     wB.add3(massB);
-    *accumulated += impulse;
+    *J_(accumulated) += impulse;
 }

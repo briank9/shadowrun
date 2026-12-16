@@ -1,4 +1,4 @@
-// STATUS: 92.3% only ebx(this)/ebp(klass) swapped; tried nesting, inline helpers, ptr param, ltcg, /O2 /Gy, base-class report
+// STATUS: 98.5% J_(&klass) join; left: mov esi,ebp / push edi / mov ecx order
 // Havok: check a class (or one of its parents) is registered, else report
 struct hkClass {
     const char* getName() const;
@@ -22,11 +22,12 @@ struct Checker {
     void check(const void* obj, const hkClass& klass, const char* msg);
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00b4c8d0
 void Checker::check(const void* obj, const hkClass& klass, const char* msg)
 {
     if (m_done.getWithDefault(obj, -1) != -1) return;
-    const hkClass* c = &klass;
+    const hkClass* c = J_(&klass);
     while (!isKnown(c->getName())) {
         c = c->getParent();
         if (!c) {

@@ -1,4 +1,5 @@
-// STATUS: 99.2% Two x87 fadd operand pairs reversed at the final Jacobian sum
+// STATUS: 99.6% identity joins J_ on: t0.horizontalAdd3(); left: 1c4 fld dword ptr [esp + 0x28] | da4 fld dword ptr [esp + 0x18]
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
@@ -46,7 +47,7 @@ struct AngularJacobian {
         t0.mul4(a->invMasses);
         t1.mul4(b->invMasses);
         t0.add4(t1);
-        float s = t0.horizontalAdd3();
+        float s = J_(t0.horizontalAdd3());
         return float(s + 1.1920929e-07);
     }
 };

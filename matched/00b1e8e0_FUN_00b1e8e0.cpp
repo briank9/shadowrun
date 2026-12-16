@@ -1,4 +1,4 @@
-// STATUS: 97.3% reset: lea of m_contactPoints scheduled before the time fstp (orig after); cl/ecx vs al/eax temps in the quality-info byte copy, ProcessAgent args and hasContactPoints
+// STATUS: MATCH (J_(input.m_collisionQualityInfo->m_useContinuousPhysics) store-rhs join, sister of 00b1e660)
 // FLAGS: /O2 /Gy
 // Havok hkpContinuousSimulation::collideEntitiesNarrowPhaseContinuous.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -159,6 +159,7 @@ struct hkpContinuousSimulation {
   void collideEntitiesNarrowPhaseContinuous(hkpEntity** entities, int numEntities, const hkStepInfo& stepInfo, hkpProcessCollisionInput& input);
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00b1e8e0
 void hkpContinuousSimulation::collideEntitiesNarrowPhaseContinuous(hkpEntity** entities, int numEntities, const hkStepInfo& stepInfo, hkpProcessCollisionInput& input)
 {
@@ -185,7 +186,7 @@ void hkpContinuousSimulation::collideEntitiesNarrowPhaseContinuous(hkpEntity** e
       hkpAgentNnEntry* entry = ce.m_agentEntry;
       processOutput.reset();
       input.m_collisionQualityInfo = input.m_dispatcher->getCollisionQualityInfo(entry->m_collisionQualityIndex);
-      input.m_createPredictiveAgents = input.m_collisionQualityInfo->m_useContinuousPhysics;
+      input.m_createPredictiveAgents = J_(input.m_collisionQualityInfo->m_useContinuousPhysics);
 
       hkAgentNnMachine_ProcessAgent(entry, input, processOutput, entry->m_contactMgr);
 

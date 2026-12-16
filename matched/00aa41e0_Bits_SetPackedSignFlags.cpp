@@ -1,4 +1,4 @@
-// STATUS: 90.4% Sign flag packing uses a different mask and shift order
+// STATUS: 97.6% J_(reference) + a = J_(~a) joins; left: or ax,dx operand roles (dx in orig)
 struct Packed {
     char pad[9];
     unsigned char reference;
@@ -6,13 +6,14 @@ struct Packed {
     void SetPackedSignFlags(unsigned a, unsigned b, int index);
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00aa41e0
 void Packed::SetPackedSignFlags(unsigned a, unsigned b, int index) {
-    int ref = reference;
+    int ref = J_(reference);
     int v = index & 3;
     int w = ref & 3;
     if ((unsigned)v < (unsigned)w)
-        a = ~a;
+        a = J_(~a);
     a <<= 14;
     if (index < ref)
         b = ~b;

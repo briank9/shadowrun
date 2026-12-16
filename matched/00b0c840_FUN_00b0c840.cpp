@@ -1,4 +1,4 @@
-// STATUS: 98.2% Same length. x87 operand loads differ for two normalization products and two dot products
+// STATUS: 98.6% J_ on the three vertex(t->iN) indices; left: x87 fld st(0)/fmul [mem] operand forms
 // FLAGS: /O2 /Gy
 #include <math.h>
 
@@ -39,11 +39,12 @@ struct Shape {
 };
 struct Result { Vec4 position, difference, normal; };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00b0c840
 static __declspec(noinline) int Tri_ProjectPoint(const Shape* s, const Triangle* t, Result* out) {
-    const Vec4& a = s->vertex(t->i0);
-    const Vec4& b = s->vertex(t->i1);
-    const Vec4& c = s->vertex(t->i2);
+    const Vec4& a = s->vertex(J_(t->i0));
+    const Vec4& b = s->vertex(J_(t->i1));
+    const Vec4& c = s->vertex(J_(t->i2));
     const Vec4& p = s->vertex(t->point);
     out->position = p;
     out->difference.setSub4(a, p);

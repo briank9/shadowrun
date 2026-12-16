@@ -1,12 +1,13 @@
-// STATUS: 94.3% 610 bytes, x87 multiply operand order and loop pointer registers differ
+// STATUS: 96.2% identity joins J_ on: a.w * b.w, s * b.w; left: 054 mov eax, dword ptr [esp + 0x14] | 534 mov ecx, dword ptr [esp + 0x14]
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     __forceinline void setMul4(const hkVector4& a, const hkVector4& b) {
-        x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w;
+        x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = J_(a.w * b.w);
     }
     __forceinline void setMul4(float s, const hkVector4& b) {
-        x = s * b.x; y = s * b.y; z = s * b.z; w = s * b.w;
+        x = s * b.x; y = s * b.y; z = s * b.z; w = J_(s * b.w);
     }
     __forceinline void mul4(const hkVector4& a) {
         x *= a.x; y *= a.y; z *= a.z; w *= a.w;

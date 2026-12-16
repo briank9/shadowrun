@@ -1,4 +1,4 @@
-// STATUS: 93.4% register choice for the child-size sum (original uses edx, ours ecx); rest matches
+// STATUS: 95.1% J_(e->name) join fixed the first rotation; left: edx/ecx in the size computation and sub/mov order
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // Table_FindEntryByName: thiscall (ecx = table), one stack arg (name), ret 4. Walks the table's child chain
 // (+4) to size the index space, then for each index i compares the name of the entry at that position using
@@ -21,6 +21,7 @@ struct Table {
   Entry* FindEntryByName(void* name);
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00a4c400
 Entry* Table::FindEntryByName(void* name) {
   int i = 0;
@@ -43,7 +44,7 @@ Entry* Table::FindEntryByName(void* name) {
       } while (p != 0);
       e = entries;
     found:
-      if (Str_CompareOrdinal(e->name, name) == 0) {
+      if (Str_CompareOrdinal(J_(e->name), name) == 0) {
         return e;
       }
       i++;

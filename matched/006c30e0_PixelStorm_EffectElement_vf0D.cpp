@@ -1,4 +1,5 @@
-// STATUS: 97.2% loop/compare structure right; tok.s load is sunk (orig loads edi before 2nd resolve stores), found block inline (orig after loop latch), loop alignment pad (ltcg.py removes it) | improved from 41.2% by Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
+// STATUS: 98.4% J_ join on the WString release ptr (InterlockedDecrement) fixed the rotation; left: Resolve handle-copy store/reload order (edi load scheduled earlier in orig)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 extern void* g_heap;                                     // 0x11e86d8
@@ -9,7 +10,7 @@ struct WString {
   wchar_t* s;
   WString Token(int n, const wchar_t* delim) const;       // 0x469990
   ~WString() {
-    if (s != 0 && InterlockedDecrement((long volatile*)((char*)s - 4)) == 0)
+    if (s != 0 && InterlockedDecrement(J_((long volatile*)((char*)s - 4))) == 0)
       Mem_FreeOrRelease((char*)s - 4, g_heap);
   }
 };

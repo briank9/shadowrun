@@ -1,9 +1,10 @@
-// STATUS: 99.6% second row angular B x product loads the Jacobian before the velocity.
+// STATUS: MATCH (w = J_(a.w * b.w) in inline setMul4: float join moves the x87 register choice)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy
 struct hkSimdReal { float r; hkSimdReal(float f) : r(f) {} operator float() const { return r; } };
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;
-  void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
+  void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = J_(a.w * b.w); }
   void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
   void mul4(const hkVector4& a) { x = a.x * x; y = a.y * y; z = a.z * z; w = a.w * w; }
   void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }

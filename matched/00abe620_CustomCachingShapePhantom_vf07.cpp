@@ -1,4 +1,4 @@
-// STATUS: 97.1% only out-ptr register (ecx vs eax) at the exit store differs
+// STATUS: MATCH (*J_(out) = ...: identity join on the out-pointer store moves its reload out of the scratch round robin, as 00b3be40)
 struct Pair { int a; int key; };
 struct Phantom {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -8,6 +8,7 @@ struct Phantom {
   Pair* items;
   int count;
 };
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00abe620
 void Phantom::vf07(bool* out, int key) {
   int n = count;
@@ -15,7 +16,7 @@ void Phantom::vf07(bool* out, int key) {
   if (n > 0) {
     int* p = &items->key;
     do {
-      if (*p == key) { *out = true; return; }
+      if (*p == key) { *J_(out) = true; return; }
       ++i;
       p += 2;
     } while (i < n);

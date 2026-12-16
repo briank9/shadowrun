@@ -1,0 +1,283 @@
+00b3be40	100.0	120	2	/O2 /Gy	improved from 96.4%: MATCH, *(out ? out : out) = true; (join on the store pointer; family 3 rule)
+00b3be00	100.0	60	1	/O2 /Gy	improved from 96.4%: MATCH, *(out ? out : out) = true; (sister of 00b3be40)
+00604530	100.0	60	1	default	improved from 99.8%: MATCH, VOL_(start) = s; (one volatile store turns off stack packing; family 2 rule)
+007d0400	99.5	60	1	default	improved from 99.2%: VOL_(previous) = now; (packing off); left Resolve e.obj/e.tag slot swap
+00473b60	100.0	60	1	default	improved from 99.5%: MATCH, InterlockedIncrement(J_(Rc())) in String copy ctor (identity join, family 3 rule; found by lead_3_autojoin --all)
+00476e90	99.4	300	3	default	improved from 96.8%: J1_(p2) (x ? x : x join on BufferedFile ctor arg); left lea ecx/eax for String temp, 83 second-join variants no change
+006c4650	100.0	120	1	default	improved from 99.5%: MATCH, J_(children[i].Get()) + J_(c) identity joins (lead_3_autojoin pair)
+006c30e0	98.4	120	1	default	improved from 97.2%: J_ join on WString dtor InterlockedDecrement ptr; left Resolve copy scheduling
+00429460	98.6	300	3	default	improved from 97.8%: J_(msg) + J_(g_netState->profileId) identity joins (greedy autojoin)
+0064f5d0	99.3	200	2	default	improved from 99.2%: J_(t.lo) in Time operator= (identity join); greedy round 2 no gain
+007a1420	100.0	120	1	default	improved from 99.6%: MATCH, J_(&g_world->h) + J_(count) (lead_3_autojoin pair)
+007cebb0	100.0	120	1	default	improved from 99.8%: MATCH, J_(ji->cls) arg join
+008b07b0	100.0	120	1	default	improved from 99.8%: MATCH, J_(job->Info()->stream) arg join (sister of 007cebb0)
+00a405e0	98.5	200	2	/O2 /Gy	improved from 96.4%: J_(t) float arg join; left x87 product order
+007c8610	99.2	200	2	default	improved from 98.9%: J_(g_game->count1) join; left one load scheduling
+00a94ca0	100.0	60	1	default	improved from 96.7%: MATCH, *J_(out) = ... store-pointer join (Havok out-param family)
+00abe620	100.0	60	1	default	improved from 97.1%: MATCH, *J_(out) = ... store-pointer join (Havok out-param family)
+00ac0b10	100.0	60	1	default	improved from 96.6%: MATCH, *J_(out) = ... store-pointer join (Havok out-param family)
+00abbe40	100.0	60	1	/O2 /Gy	improved from 98.4%: MATCH, J_(indices[axis]) + J_(indices[axis + 1])
+00af4c80	99.7	200	2	/O2 /Gy	improved from 91.9%: J_(data + in.offset) arg join; left one spill slot
+00a4c400	95.1	200	2	/O2 /Gy /EHsc /arch:SSE2	improved from 93.4%: J_(e->name) arg join
+004c0b20	98.9	200	2	default	improved from 97.6%: *J_(this) = Vec4(...) store-pointer join; left prefetch scheduling
+00b1e660	100.0	120	1	/O2 /Gy	improved from 95.7%: MATCH, J_(input.quality->continuous) store-rhs join
+00b265f0	98.7	200	2	default	improved from 98.1%: getEntry(J_(v)) arg join; left reload order
+00b30e60	100.0	200	2	default	improved from 97.0%: MATCH, J_(bodyB->shape) then J_(bodyA->shape) (greedy 2 rounds)
+00b3a550	90.8	200	2	/O2 /Gy	improved from 90.1%: J_(f->e) loop-init join
+00b4c8d0	98.5	200	2	default	improved from 92.3%: J_(&klass) join
+00be3b60	98.5	200	2	/O2 /Gy	improved from 98.0%: J_(a.w * w) float join in inline mul4
+00c08960	96.8	200	2	/O2 /Gy	improved from 95.7%: J_(d * jl.w) float join
+00c17c50	100.0	120	1	/O2 /Gy	improved from 99.6%: MATCH, w = J_(a.w * b.w) in setMul4 (float join)
+00c1ce10	100.0	120	1	/O2 /Gy	improved from 99.2%: MATCH, w = J_(a.w * b.w) in setMul3 (float join)
+00c1f0e0	100.0	60	1	/O2 /Gy	improved from 99.2%: MATCH, w = J_(a.w * b.w) in setMul3 (float join)
+006add80	99.8	200	2	default	improved from 97.4%: AssignNodeRef(J_(r)) arg join
+006f7cc0	98.2	200	2	default	improved from 96.9%: J_(out)->x store-pointer join; left one fstp/movss order
+0075aa30	100.0	300	3	default	improved from 98.6%: MATCH, J_(id.a), J_(id.b), J_(round) args of Log_FormatMessage (greedy 3 rounds; was a sink-confirmed dead end)
+007ae6e0	100.0	300	2	default	improved from 96.9%: MATCH, Resolve q = J_(p) + o = J_(q->obj) (greedy 2 rounds; was a dead end)
+008ab530	99.0	200	2	default	improved from 98.7%: J_(manager->Count()) join; left load order
+00a9f620	100.0	120	1	default	improved from 95.3%: MATCH, getMemberByName(J_(toMem.m_name)) arg join
+00b1e8e0	100.0	120	1	/O2 /Gy	improved from 97.3%: MATCH, store-rhs join (sister 00b1e660)
+00aa41e0	97.6	200	2	default	improved from 90.4%: J_(reference) + J_(~a) joins; left or ax/dx roles
+00b0c840	98.6	300	3	/O2 /Gy	improved from 98.2%: J_(t->i0/i1/i2) vertex-index joins; left x87 operand form
+00b43750	97.5	300	3	/O2 /Gy	improved from 96.1%: J_(qreal) + J_(i) joins; left constant load regs
+00bd9220	94.8	240	2	/O2 /Gy	improved from 91.4%: J_ joins on name, (unsigned)e->off + base; left x87/order diffs
+00be2be0	99.6	150	1	/O2 /Gy	improved from 99.2%: J_ joins on t0.horizontalAdd3(); left x87/order diffs
+00be2df0	100.0	150	1	/O2 /Gy	improved from 99.6%: MATCH, J_ joins on t0.horizontalAdd3()
+00be5c00	98.0	150	1	/O2 /Gy	improved from 97.1%: J_ joins on axis.x * offset.x + offset.y * axis.y + axis.z * offset.z; left x87/order diffs
+00bef4e0	96.2	240	2	/O2 /Gy	improved from 94.3%: J_ joins on a.w * b.w, s * b.w; left x87/order diffs
+00bf1ff0	93.8	240	2	/O2 /Gy	improved from 90.4%: J_ joins on v1.z * v2.x - v1.x * v2.z, c.dot3(e); left x87/order diffs
+00bf2950	98.9	150	1	/O2 /Gy	improved from 97.5%: J_ joins on s; left x87/order diffs
+00bf2ac0	97.5	150	1	/O2 /Gy	improved from 95.5%: J_ joins on s; left x87/order diffs
+00bf2d10	97.2	150	1	/O2 /Gy	improved from 95.8%: J_ joins on s; left x87/order diffs
+00c07aa0	96.5	150	1	/O2 /Gy	improved from 95.6%: J_ joins on total; left x87/order diffs
+00c07e90	99.1	150	1	/O2 /Gy	improved from 98.0%: J_ joins on k1; left x87/order diffs
+00c08270	97.3	150	1	/O2 /Gy	improved from 96.4%: J_ joins on d * ja.w; left x87/order diffs
+00c084c0	97.6	330	3	/O2 /Gy	improved from 96.9%: J_ joins on a.w + b.w, a.w * b.w, tau * jac.lin.w - hs; left x87/order diffs
+00c08d30	95.7	150	1	/O2 /Gy	improved from 95.0%: J_ joins on accumulated; left x87/order diffs
+00c0aae0	100.0	150	1	/O2 /Gy	improved from 96.9%: MATCH, J_ joins on d.slowMultiplier
+00c0b9e0	97.2	330	3	/O2 /Gy	improved from 94.8%: J_ joins on J_(c->f28 * i2->dt + out[2]), x, x + c->b.w; left x87/order diffs
+00c0bd10	98.8	420	4	/O2 /Gy	improved from 94.5%: J_ joins on jac.velScale * step.vel + out[2], t, f, ib.w; left x87/order diffs
+00c17e70	100.0	150	1	/O2 /Gy	improved from 99.3%: MATCH, J_ joins on j->linA.w * x
+0042da00	99.3	15	4	default	unchanged: 112 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00433760	99.5	15	2	default	unchanged: 58 J_ identity-join variants (singles+pairs, all function bodies) no gain
+0043cf70	96.9	15	3	default	unchanged: 67 J_ identity-join variants (singles+pairs, all function bodies) no gain
+0043e1d0	98.9	15	2	default	unchanged: 59 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00441d20	99.6	15	3	default	unchanged: 62 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00445250	99.8	15	4	default	unchanged: 90 J_ identity-join variants (singles+pairs, all function bodies), 1 one-volatile variants no gain
+00466740	98.6	15	3	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: 72 J_ identity-join variants (singles+pairs, all function bodies) no gain
+004725d0	98.2	15	3	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: 73 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00496eb0	98.8	15	1	default	unchanged: 27 J_ identity-join variants (singles+pairs, all function bodies) no gain
+004a8880	98.1	15	1	/Od /Ob1 /EHsc	unchanged: 15 J_ identity-join variants (singles+pairs, all function bodies) no gain
+004a8950	98.1	15	1	/Od /Ob1 /EHsc	unchanged: 15 J_ identity-join variants (singles+pairs, all function bodies) no gain
+004a8a20	98.1	15	1	/Od /Ob1 /EHsc	unchanged: 15 J_ identity-join variants (singles+pairs, all function bodies) no gain
+004ac610	98.4	15	2	default	unchanged: 57 J_ identity-join variants (singles+pairs, all function bodies) no gain
+004bbde0	99.8	15	6	default	unchanged: 130 J_ identity-join variants (singles+pairs, all function bodies), 2 one-volatile variants no gain
+004c0360	99.9	15	3	default	unchanged: 77 J_ identity-join variants (singles+pairs, all function bodies) no gain
+004c1a00	97.1	15	7	default	unchanged: 183 J_ identity-join variants (singles+pairs, all function bodies) no gain
+004d21c0	99.9	15	3	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: 75 J_ identity-join variants (singles+pairs, all function bodies) no gain
+004e20e0	99.6	15	4	default	unchanged: 110 J_ identity-join variants (singles+pairs, all function bodies) no gain
+004e3620	97.8	15	4	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: 76 J_ identity-join variants (singles+pairs, all function bodies), 19 one-volatile variants no gain
+004e5c50	99.8	15	4	default	unchanged: 105 J_ identity-join variants (singles+pairs, all function bodies) no gain
+004edca0	98.4	15	2	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: 47 J_ identity-join variants (singles+pairs, all function bodies) no gain
+004ff730	98.5	15	3	default	unchanged: 85 J_ identity-join variants (singles+pairs, all function bodies) no gain
+005017f0	99.5	15	5	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: 92 J_ identity-join variants (singles+pairs, all function bodies), 11 one-volatile variants no gain
+00515b20	98.3	15	2	default	unchanged: 37 J_ identity-join variants (singles+pairs, all function bodies) no gain
+0051cc40	98.7	15	2	default	unchanged: 42 J_ identity-join variants (singles+pairs, all function bodies) no gain
+0054b710	98.6	15	2	default	unchanged: 36 J_ identity-join variants (singles+pairs, all function bodies) no gain
+0054d0f0	97.5	15	3	default	unchanged: 67 J_ identity-join variants (singles+pairs, all function bodies) no gain
+0054ff30	99.5	15	4	default	unchanged: 92 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00559e10	99.9	15	4	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: 101 J_ identity-join variants (singles+pairs, all function bodies) no gain
+0055f1f0	98.8	15	0	default	unchanged: 0 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00565c60	97.4	15	3	default	unchanged: 82 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00571ab0	98.8	15	2	default	unchanged: 31 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00588850	98.9	15	1	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: 24 J_ identity-join variants (singles+pairs, all function bodies) no gain
+005af4c0	96.9	15	3	default	unchanged: 88 J_ identity-join variants (singles+pairs, all function bodies) no gain
+005b6510	97.3	15	2	default	unchanged: 58 J_ identity-join variants (singles+pairs, all function bodies) no gain
+005c0d30	99.6	15	3	default	unchanged: 68 J_ identity-join variants (singles+pairs, all function bodies) no gain
+005c1c90	98.0	15	3	default	unchanged: 84 J_ identity-join variants (singles+pairs, all function bodies) no gain
+005da6c0	98.8	15	3	default	unchanged: 72 J_ identity-join variants (singles+pairs, all function bodies) no gain
+005da810	98.0	15	2	default	unchanged: 60 J_ identity-join variants (singles+pairs, all function bodies) no gain
+005de1d0	99.2	15	3	default	unchanged: 48 J_ identity-join variants (singles+pairs, all function bodies), 6 one-volatile variants no gain
+005fc050	99.6	15	4	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: 114 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00648240	99.8	15	4	default	unchanged: 94 J_ identity-join variants (singles+pairs, all function bodies) no gain
+0065b7b0	97.7	15	3	default	unchanged: 69 J_ identity-join variants (singles+pairs, all function bodies) no gain
+0065e4b0	98.6	15	3	default	unchanged: 78 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00664100	98.5	15	3	default	unchanged: 70 J_ identity-join variants (singles+pairs, all function bodies) no gain
+006681e0	99.1	15	3	default	unchanged: 81 J_ identity-join variants (singles+pairs, all function bodies) no gain
+006697b0	99.2	15	3	default	unchanged: 66 J_ identity-join variants (singles+pairs, all function bodies) no gain
+0066c030	99.7	15	4	default	unchanged: 63 J_ identity-join variants (singles+pairs, all function bodies), 12 one-volatile variants no gain
+006707e0	98.0	15	2	default	unchanged: 32 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00694c30	99.9	15	5	default	unchanged: 111 J_ identity-join variants (singles+pairs, all function bodies), 17 one-volatile variants no gain
+00696ee0	97.2	15	2	default	unchanged: 50 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00698540	99.4	15	4	default	unchanged: 67 J_ identity-join variants (singles+pairs, all function bodies), 1 one-volatile variants no gain
+006a7550	98.4	15	6	default	unchanged: 123 J_ identity-join variants (singles+pairs, all function bodies), 8 one-volatile variants no gain
+006b7dc0	99.9	15	6	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: 127 J_ identity-join variants (singles+pairs, all function bodies), 25 one-volatile variants no gain
+006c87f0	99.7	15	3	default	unchanged: 86 J_ identity-join variants (singles+pairs, all function bodies) no gain
+006e26f0	98.1	15	4	default	unchanged: 104 J_ identity-join variants (singles+pairs, all function bodies) no gain
+006e5730	98.9	15	4	default	unchanged: 102 J_ identity-join variants (singles+pairs, all function bodies) no gain
+006ef5a0	97.9	15	2	default	unchanged: 60 J_ identity-join variants (singles+pairs, all function bodies) no gain
+006fd460	99.6	15	3	default	unchanged: 70 J_ identity-join variants (singles+pairs, all function bodies) no gain
+007048e0	98.7	15	4	default	unchanged: 94 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00713150	99.3	15	3	default	unchanged: 75 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00714c40	99.0	15	4	default	unchanged: 110 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00723740	98.1	15	3	default	unchanged: 84 J_ identity-join variants (singles+pairs, all function bodies) no gain
+0072b080	98.2	15	4	default	unchanged: 79 J_ identity-join variants (singles+pairs, all function bodies), 5 one-volatile variants no gain
+00738570	99.1	15	4	default	unchanged: 99 J_ identity-join variants (singles+pairs, all function bodies) no gain
+0073e280	98.8	15	2	default	unchanged: 55 J_ identity-join variants (singles+pairs, all function bodies) no gain
+0073e380	98.8	15	2	default	unchanged: 54 J_ identity-join variants (singles+pairs, all function bodies) no gain
+0073ffa0	98.3	15	3	default	unchanged: 76 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00754c70	97.5	15	3	default	unchanged: 75 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00757bb0	99.7	15	4	default	unchanged: 82 J_ identity-join variants (singles+pairs, all function bodies), 4 one-volatile variants no gain
+0075bd40	99.8	15	3	default	unchanged: 83 J_ identity-join variants (singles+pairs, all function bodies) no gain
+0077f150	99.0	15	4	default	unchanged: 61 J_ identity-join variants (singles+pairs, all function bodies), 7 one-volatile variants no gain
+00780150	99.8	15	4	default	unchanged: 93 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00783a50	97.7	15	3	default	unchanged: 62 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00793ac0	98.5	15	3	default	unchanged: 74 J_ identity-join variants (singles+pairs, all function bodies) no gain
+007952a0	96.9	15	4	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: 111 J_ identity-join variants (singles+pairs, all function bodies) no gain
+007a8360	98.6	15	3	default	unchanged: 80 J_ identity-join variants (singles+pairs, all function bodies) no gain
+007aec50	96.9	15	4	default	unchanged: 65 J_ identity-join variants (singles+pairs, all function bodies), 7 one-volatile variants no gain
+007bb1e0	96.8	15	4	default	unchanged: 100 J_ identity-join variants (singles+pairs, all function bodies) no gain
+007bd890	97.7	15	4	default	unchanged: 107 J_ identity-join variants (singles+pairs, all function bodies) no gain
+007c0b60	99.9	15	1	default	unchanged: 12 J_ identity-join variants (singles+pairs, all function bodies) no gain
+007cd9f0	97.1	15	1	default	unchanged: 14 J_ identity-join variants (singles+pairs, all function bodies) no gain
+007d9830	98.6	15	3	default	unchanged: 86 J_ identity-join variants (singles+pairs, all function bodies) no gain
+007d9d40	97.6	15	2	default	unchanged: 48 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00805170	97.0	15	3	default	unchanged: 83 J_ identity-join variants (singles+pairs, all function bodies) no gain
+0080f130	99.9	15	5	default	unchanged: 93 J_ identity-join variants (singles+pairs, all function bodies), 1 one-volatile variants no gain
+0083ef60	97.6	15	2	default	unchanged: 42 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00846330	98.8	15	2	default	unchanged: 59 J_ identity-join variants (singles+pairs, all function bodies) no gain
+0088d7f0	99.3	15	4	default	unchanged: 103 J_ identity-join variants (singles+pairs, all function bodies) no gain
+008a99e0	96.8	15	4	default	unchanged: 94 J_ identity-join variants (singles+pairs, all function bodies) no gain
+008b0b20	99.2	15	2	default	unchanged: 36 J_ identity-join variants (singles+pairs, all function bodies) no gain
+008b2900	98.0	15	3	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: 84 J_ identity-join variants (singles+pairs, all function bodies) no gain
+008b4b30	99.7	15	3	default	unchanged: 82 J_ identity-join variants (singles+pairs, all function bodies) no gain
+008b9240	99.1	15	1	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: 3 J_ identity-join variants (singles+pairs, all function bodies) no gain
+008be180	99.4	15	5	default	unchanged: 122 J_ identity-join variants (singles+pairs, all function bodies) no gain
+008c1940	99.2	15	4	default	unchanged: 99 J_ identity-join variants (singles+pairs, all function bodies) no gain
+008cfe30	97.1	15	3	default	unchanged: 78 J_ identity-join variants (singles+pairs, all function bodies) no gain
+008debe0	98.9	15	4	default	unchanged: 91 J_ identity-join variants (singles+pairs, all function bodies) no gain
+008e23d0	96.9	15	2	default	unchanged: 45 J_ identity-join variants (singles+pairs, all function bodies) no gain
+008e53c0	99.4	15	4	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: 97 J_ identity-join variants (singles+pairs, all function bodies) no gain
+008f9630	99.5	15	2	default	unchanged: 35 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00913d60	99.9	15	5	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: 146 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00919c50	98.7	15	5	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: 105 J_ identity-join variants (singles+pairs, all function bodies), 16 one-volatile variants no gain
+0091c5b0	98.3	15	4	default	unchanged: 97 J_ identity-join variants (singles+pairs, all function bodies) no gain
+0093ebb0	96.1	15	3	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: 76 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00941ed0	97.6	15	4	default	unchanged: 113 J_ identity-join variants (singles+pairs, all function bodies) no gain
+009467d0	98.9	15	3	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: 81 J_ identity-join variants (singles+pairs, all function bodies) no gain
+0094afd0	99.3	15	3	/O2 /Gy /EHsc	unchanged: 71 J_ identity-join variants (singles+pairs, all function bodies) no gain
+0094d800	99.0	15	4	default	unchanged: 65 J_ identity-join variants (singles+pairs, all function bodies), 4 one-volatile variants no gain
+00951140	99.5	15	4	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: 63 J_ identity-join variants (singles+pairs, all function bodies), 1 one-volatile variants no gain
+009608a0	98.5	15	5	default	unchanged: 116 J_ identity-join variants (singles+pairs, all function bodies), 11 one-volatile variants no gain
+009761c0	97.4	15	3	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: 65 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00a3eb40	98.6	15	3	/O2 /Gy	unchanged: 62 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00a43420	95.9	15	4	/O2 /Gy	unchanged: 118 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00a43a20	99.0	15	4	/O2 /Gy	unchanged: 110 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00a482c0	99.3	15	2	/O2 /Gy	unchanged: 47 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00a487d0	99.3	15	2	/O2 /Gy	unchanged: 40 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00a48a00	98.5	15	2	/O2 /Gy	unchanged: 44 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00a48c60	99.6	15	3	/O2 /Gy	unchanged: 88 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00a48e90	96.7	15	3	/O2 /Gy	unchanged: 68 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00a4cd40	97.1	15	2	default	unchanged: 35 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00a6dda0	98.9	15	3	/O2 /Gy	unchanged: 70 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00a70c40	98.8	15	3	/O2 /Gy	unchanged: 80 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00a7df90	98.8	15	4	/O2 /Gy	unchanged: 91 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00a7e9d0	99.6	15	3	/O2 /Gy	unchanged: 90 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00a81400	99.6	15	3	/O2 /Gy	unchanged: 78 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00a8e0f0	97.4	15	4	/O2 /Gy	unchanged: 95 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00a8e630	98.1	15	4	/O2 /Gy	unchanged: 116 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00a95c30	95.5	15	4	/O2 /Gy	unchanged: 91 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00a962e0	93.7	15	3	/O2 /Gy	unchanged: 88 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00a97c00	93.2	15	5	/O2 /Gy	unchanged: 93 J_ identity-join variants (singles+pairs, all function bodies), 8 one-volatile variants no gain
+00a9fce0	95.3	15	2	default	unchanged: 34 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00aa2870	97.3	15	3	/O2 /Gy	unchanged: 84 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00aa6b30	98.6	15	3	/O2 /Gy /arch:SSE2	unchanged: 90 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00aa77f0	95.1	15	5	/O2 /Gy /arch:SSE2	unchanged: 92 J_ identity-join variants (singles+pairs, all function bodies), 6 one-volatile variants no gain
+00aa94f0	97.0	15	4	/O2 /Gy	unchanged: 87 J_ identity-join variants (singles+pairs, all function bodies), 1 one-volatile variants no gain
+00aa96d0	97.1	15	4	/O2 /Gy	unchanged: 89 J_ identity-join variants (singles+pairs, all function bodies), 1 one-volatile variants no gain
+00aafc80	99.5	15	3	/O2 /Gy /EHsc	unchanged: 77 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00ab35f0	97.8	15	2	default	unchanged: 48 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00ab36b0	97.5	15	2	default	unchanged: 48 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00ab6200	95.6	15	4	/O2 /Gy	unchanged: 93 J_ identity-join variants (singles+pairs, all function bodies) no gain (sink scores this file 46% vs check.py 95.6%: symbol pick differs, not trusted)
+00ab6400	98.5	15	4	/O2 /Gy	unchanged: 91 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00aba9e0	96.4	15	1	/O1 /Gy	unchanged: 25 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00abcd90	98.9	15	3	/O2 /Gy	unchanged: 75 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00ac0fb0	99.6	15	4	/O2 /Gy	unchanged: 86 J_ identity-join variants (singles+pairs, all function bodies), 6 one-volatile variants no gain
+00ac7680	99.7	15	4	/O2 /Gy	unchanged: 83 J_ identity-join variants (singles+pairs, all function bodies), 15 one-volatile variants no gain
+00acd760	96.7	15	3	/O2 /Gy	unchanged: 73 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00ace3d0	95.9	15	4	default	unchanged: 96 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00adc150	97.9	15	6	/O2 /Gy /EHsc	unchanged: 104 J_ identity-join variants (singles+pairs, all function bodies), 37 one-volatile variants no gain
+00adee90	95.4	15	3	/O2 /Gy /EHsc	unchanged: 82 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00ae2e20	96.5	15	3	/O2 /Gy	unchanged: 64 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00ae49e0	98.1	15	4	/O2 /Gy /EHsc	unchanged: 102 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00ae4c70	99.2	15	3	/O2 /Gy /EHsc	unchanged: 74 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00ae8720	94.2	15	3	/O2 /Gy /EHsc /GS-	unchanged: 40 J_ identity-join variants (singles+pairs, all function bodies), 4 one-volatile variants no gain
+00af3500	96.1	15	1	default	unchanged: 1 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00af4450	93.2	15	3	/O2 /Gy /EHsc	unchanged: 73 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00af8ec0	99.1	15	3	/O2 /Gy	unchanged: 65 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00af95f0	99.7	15	4	/O2 /Gy	unchanged: 118 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b04e30	98.9	15	3	/O2 /Gy	unchanged: 88 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b05700	92.0	15	3	/O2 /Gy	unchanged: 77 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b05910	97.5	15	3	/O2 /Gy	unchanged: 69 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b05fa0	95.5	15	3	/O2 /Gy	unchanged: 87 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b0b220	94.6	15	3	/O2 /Gy	unchanged: 82 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b0cca0	97.5	15	4	/O2 /Gy	unchanged: 93 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b0d2e0	96.1	15	4	/O2 /Gy	unchanged: 95 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b10f50	96.4	15	4	/O2 /Gy	unchanged: 102 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b114a0	99.3	15	3	/O2 /Gy	unchanged: 73 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b115d0	96.5	15	3	/O2 /Gy	unchanged: 82 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b11cd0	93.0	15	3	/O2 /Gy	unchanged: 75 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b11f90	97.9	15	4	/O2 /Gy	unchanged: 63 J_ identity-join variants (singles+pairs, all function bodies), 23 one-volatile variants no gain
+00b29770	99.7	15	4	/O2 /Gy	unchanged: 90 J_ identity-join variants (singles+pairs, all function bodies), 10 one-volatile variants no gain
+00b2c7a0	99.2	15	3	/O2 /Gy	unchanged: 67 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b37780	96.5	15	3	/O2 /Gy	unchanged: 65 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b39b50	97.1	15	2	/O2 /Gy /EHsc	unchanged: 34 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b3a270	97.6	15	3	/O2 /Gy	unchanged: 73 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b3b620	96.6	15	3	/O2 /Gy	unchanged: 80 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b3c670	99.5	15	3	/O2 /Gy	unchanged: 72 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b3d020	91.1	15	3	/O2 /Gy	unchanged: 67 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b41390	96.3	15	1	/O2 /Gy	unchanged: 23 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b417e0	98.9	15	3	/O2 /Gy	unchanged: 86 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b41c00	92.2	15	1	/O2 /Gy	unchanged: 1 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b517a0	99.8	15	5	/O2 /Gy /GS-	unchanged: 121 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b60530	92.8	15	5	/O2 /Gy	unchanged: 137 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b71380	98.4	15	4	/O2 /Gy	unchanged: 94 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b71aa0	99.1	15	2	/O2 /Gy	unchanged: 60 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b794ab	96.8	15	1	/O1 /Gy	unchanged: 3 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b79762	98.8	15	1	/O1 /Gy	unchanged: 3 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b8b365	99.9	15	4	/O1 /Gy	unchanged: 114 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b8d332	99.8	15	4	/O1 /Gy	unchanged: 104 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b8dcb2	96.9	15	3	/O1 /Oy- /Gy	unchanged: 69 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b95504	99.1	15	3	/O1 /Oy- /Gy	unchanged: 82 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b9693a	98.7	15	4	/O1 /Oy- /Gy	unchanged: 108 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b97f28	97.8	15	3	/O1 /Oy- /Gy	unchanged: 76 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b98676	98.5	15	3	/O1 /Oy- /Gy	unchanged: 69 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00b9bec4	97.0	15	3	/O1 /Gy	unchanged: 68 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00ba6dac	99.4	15	3	/O1 /Oy- /Gy /Gz	unchanged: 83 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00ba92f6	99.8	15	4	/O1 /Oy- /Gy	unchanged: 93 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00bab301	98.4	15	1	/O1 /Oy- /Gy	unchanged: 19 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00bc5900	98.7	15	4	default	unchanged: 91 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00bca6d0	97.4	15	3	default	unchanged: 87 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00bd3b10	98.7	15	4	default	unchanged: 103 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00bd82a0	99.6	15	3	/O2 /Gy	unchanged: 76 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00bd98b0	92.5	15	1	/O2 /Gy	unchanged: 14 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00bda0e0	98.6	15	3	/O2 /Gy	unchanged: 51 J_ identity-join variants (singles+pairs, all function bodies), 5 one-volatile variants no gain
+00bdc000	99.6	15	3	/O2 /Gy /arch:SSE2	unchanged: 69 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00bdcd20	99.0	15	3	/O2 /Gy	unchanged: 73 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00bdf280	99.6	15	4	/O2 /Gy	unchanged: 74 J_ identity-join variants (singles+pairs, all function bodies), 3 one-volatile variants no gain
+00bdfa30	99.3	15	4	/O2 /Gy	unchanged: 116 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00be1a40	98.2	15	2	/O2 /Gy	unchanged: 42 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00be2960	98.1	15	5	/O2 /Gy	unchanged: 98 J_ identity-join variants (singles+pairs, all function bodies), 15 one-volatile variants no gain
+00be3070	95.1	15	4	/O2 /Gy	unchanged: 115 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00be3700	99.2	15	4	/O2 /Gy	unchanged: 103 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00be57a0	90.9	15	3	/O2 /Gy	unchanged: 67 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00bea070	91.9	15	3	/O2 /Gy	unchanged: 84 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00bea300	93.9	15	4	/O2 /Gy	unchanged: 100 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00bf32b0	98.1	15	3	/O2 /Gy	unchanged: 68 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00c08ac0	97.6	15	3	/O2 /Gy	unchanged: 81 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00c0a2e0	99.2	15	3	/O2 /Gy	unchanged: 89 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00c17fa0	98.7	15	3	/O2 /Gy	unchanged: 50 J_ identity-join variants (singles+pairs, all function bodies), 5 one-volatile variants no gain
+00c1b8c0	94.7	15	3	/O2 /Gy	unchanged: 62 J_ identity-join variants (singles+pairs, all function bodies) no gain
+00c1c550	99.2	15	4	/O2 /Gy	unchanged: 72 J_ identity-join variants (singles+pairs, all function bodies), 12 one-volatile variants no gain
+00c1ee80	98.5	15	4	/O2 /Gy	unchanged: 77 J_ identity-join variants (singles+pairs, all function bodies), 4 one-volatile variants no gain
+00c21ce0	97.9	15	3	/O2 /Gy	unchanged: 64 J_ identity-join variants (singles+pairs, all function bodies) no gain

@@ -1,4 +1,4 @@
-// STATUS: 98.9% register choice for normal count and virtual calls
+// STATUS: 99.2% J_(g_game->count1) join fixed the edx/eax rotation; left: count1 load scheduled after the movss (orig ecx first)
 // Only low 64-bit stores are used. Avoid requiring a 16-byte aligned stack.
 typedef union __declspec(intrin_type) __m128i {
     unsigned __int64 words[2];
@@ -185,6 +185,7 @@ struct humanPlayer : srPlayer {
 };
 void __cdecl SpawnPlatoonForPlayer(humanPlayer*); // 0x89ebc0
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 007c8610
 void humanPlayer::vf2B(Biped* biped, bool flag)
 {
@@ -217,7 +218,7 @@ void humanPlayer::vf2B(Biped* biped, bool flag)
         biped->Process();
         if (g_game) {
             time = g_game->time1;
-            count = g_game->count1;
+            count = J_(g_game->count1);
         } else {
             count = 1;
             time = 2.0f;

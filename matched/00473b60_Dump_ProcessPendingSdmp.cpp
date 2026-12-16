@@ -1,4 +1,5 @@
-// STATUS: 99.5% second loop: copy of the cmp.blog conditional String uses lea ecx (orig eax) and the next few scratch regs (g_heap, lea args) rotate
+// STATUS: MATCH (InterlockedIncrement(J_(Rc())) in the String copy ctor: identity join `x ? x : x` moves the scratch round robin)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <string.h>
 #pragma intrinsic(strcmp)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
@@ -10,7 +11,7 @@ struct String {
   char* s;
   long* Rc() const { return (long*)(s - 4); }
   String() : s(0) {}
-  String(const String& o) : s(o.s) { if (s) InterlockedIncrement(Rc()); }
+  String(const String& o) : s(o.s) { if (s) InterlockedIncrement(J_(Rc())); }
   static void Free(void* p) { Mem_FreeOrRelease(p, g_heap); }
   ~String() { if (s != 0) { if (InterlockedDecrement(Rc()) == 0) Free(Rc()); } }
   String& operator=(const String& o) {

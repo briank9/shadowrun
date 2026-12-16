@@ -1,4 +1,4 @@
-// STATUS: 90.1% f0/f3 face pointers get edi/ebx swapped (ebx/edi), rest identical
+// STATUS: 90.8% J_(f->e) join on the loop start; left: mov ecx,ebx / lea eax order and later reg choices
 // FLAGS: /O2 /Gy
 // Builds the initial tetrahedron: 4 faces x 3 half-edges linked from a static offset table, then orients it.
 struct __declspec(align(16)) Vec4 {
@@ -31,6 +31,7 @@ struct Hull {
   void InitTetra();
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00b3a550
 void Hull::InitTetra() {
   numVerts = 4;
@@ -42,7 +43,7 @@ void Hull::InitTetra() {
     f->e[1].next = &f->e[2];
     f->x44 = 0;
     f->e[2].next = &f->e[0];
-    for (Edge* e = f->e; e < f->e + 3; ++e) {
+    for (Edge* e = J_(f->e); e < f->e + 3; ++e) {
       e->face = f;
       e->v = (Vec4*)((char*)verts + t->v);
       e->twin = (Edge*)((char*)faces[0].e + t->f + t->e);

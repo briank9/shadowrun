@@ -1,4 +1,4 @@
-// STATUS: 95.3% structure/stack/calls exact; scratch registers rotated by one everywhere (ours ecx/edx where original uses eax/ecx); names, if/continue, enum types, flags, temporaries tried
+// STATUS: MATCH (getMemberByName(J_(toMem.m_name)) identity join)
 // Havok hkVersionUtil-style recursive object copy: copies every member of one hkVariant into the matching member
 // (same name, type, subtype and size) of another.
 #include <string.h>
@@ -41,6 +41,7 @@ public:
     const hkClassMember* m_member;
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00a9f620
 void Physics_CopyAttributesByType(const hkVariant& to, const hkVariant& from)
 {
@@ -48,7 +49,7 @@ void Physics_CopyAttributesByType(const hkVariant& to, const hkVariant& from)
     const hkClass& fromClass = *from.m_class;
     for (int i = 0; i < toClass.getNumMembers(); ++i) {
         const hkClassMember& toMem = toClass.getMember(i);
-        if (const hkClassMember* fromMemPtr = fromClass.getMemberByName(toMem.m_name)) {
+        if (const hkClassMember* fromMemPtr = fromClass.getMemberByName(J_(toMem.m_name))) {
             const hkClassMember& fromMem = *fromMemPtr;
             if (toMem.getType() == fromMem.getType() && toMem.getSubType() == fromMem.getSubType()
                 && toMem.getSizeInBytes() == fromMem.getSizeInBytes()) {

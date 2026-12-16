@@ -1,4 +1,4 @@
-// STATUS: 96.8% only scratch-register choices differ (sret lea eax, heap edx, first vcall slot in eax; likely LTCG)
+// STATUS: 99.4% J1_(p2) identity join on the ctor arg fixed the arg-register rotation; left: lea ecx vs eax for the String temp
 #include <stddef.h>
 extern "C" __declspec(dllimport) size_t __cdecl strnlen(const char* s, size_t maxlen);
 extern "C" __declspec(dllimport) void __stdcall SetLastError(unsigned long e);
@@ -53,6 +53,7 @@ struct Dumper {
     }
 };
 
+template<class T> __forceinline T J1_(T x) { return x ? x : x; }
 // FUNCTION: 00476e90
 bool Dumper::SaveToPath(int mode, void* p2)
 {
@@ -60,7 +61,7 @@ bool Dumper::SaveToPath(int mode, void* p2)
     if (dirty) {
         if (strnlen(name.s, 0x7fffffff) > 0) {
             SetLastError(0);
-            BufferedFile f(String_AssignFromUtf8(name), 0x40000000, 0, 2, 0x80, p2, 0);
+            BufferedFile f(String_AssignFromUtf8(name), 0x40000000, 0, 2, 0x80, J1_(p2), 0);
             if (f.isOpen) {
                 if (mode == 0)
                     mode = defMode;

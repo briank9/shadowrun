@@ -1,4 +1,4 @@
-// STATUS: 96.4% twin of Vec3_IsFinite, out ptr reg differs
+// STATUS: MATCH (join `*(out ? out : out) = true` moves the out reload from the scratch round robin)
 // FLAGS: /O2 /Gy
 struct Float4 {
     float v[4];
@@ -15,5 +15,5 @@ void Float4::IsFinite(bool* out) {
             return;
         }
     }
-    *out = true;
+    *(out ? out : out) = true;
 }

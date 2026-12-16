@@ -1,4 +1,4 @@
-// STATUS: 98.4% first dot product has swapped x87 operands for its x component
+// STATUS: MATCH (J_ identity joins on both indices[] loads)
 // FLAGS: /O2 /Gy
 struct Vec4 {
     float x, y, z, w;
@@ -11,10 +11,11 @@ struct Vec4 {
 extern const int indices[];
 extern float Math_Atan2Approx(float, float);
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00abbe40
 float __fastcall Physics_ComputeJointAngleApprox(int axis, const Vec4* rows) {
-    int i = indices[axis];
-    int j = indices[axis + 1];
+    int i = J_(indices[axis]);
+    int j = J_(indices[axis + 1]);
     const Vec4& base = rows[i + 5];
     float y = base.dot(rows[j + 8]);
     float x = base.dot(rows[i + 8]);

@@ -1,14 +1,15 @@
-// STATUS: 96.9% only the prologue copy order differs (out ptr load and in->w load scheduled after the fld of in->x)
+// STATUS: 98.2% J_(out)->x = in->x store-pointer join fixed the register choice; left: fstp scheduled before the movss load
 #include <math.h>
 
 struct Rect {
     float x, y, w, h;
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 006f7cc0
 Rect* __stdcall Math_SnapAspectToStep(Rect* out, const Rect* in, float aspect)
 {
-    out->x = in->x;
+    J_(out)->x = in->x;
     float w = in->w;
     float h = in->h;
     out->y = in->y;

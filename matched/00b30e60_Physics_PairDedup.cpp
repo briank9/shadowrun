@@ -1,4 +1,4 @@
-// STATUS: 97.0% eax/ecx/edx rotation differs around the two hkBool calls and the second copy (real size 337, TSV 329)
+// STATUS: MATCH (J_ joins on bodyB->shape and bodyA->shape args: two round-robin shifts)
 struct hkArrayUtil { static void __cdecl _reserve(void* array, int numElem, int sizeElem); };
 
 struct hkBool {
@@ -37,6 +37,7 @@ struct Body { int pad0; void* shape; };
 
 hkBool Physics_CheckPair(Body* a, void* shapeB, hkBool flip, PairArray* out);
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00b30e60
 void Physics_PairDedup(Body* bodyA, Body* bodyB, PairInArray* in, PairArray* out)
 {
@@ -48,8 +49,8 @@ void Physics_PairDedup(Body* bodyA, Body* bodyB, PairInArray* in, PairArray* out
     o->b = e->b;
     for (PairNode* n = e->next; n; n = n->next) {
       if (n->a == e->a && n->b == e->b && n->key == e->key) {
-        hkBool r1 = Physics_CheckPair(bodyA, bodyB->shape, hkBool(true), out);
-        hkBool r2 = Physics_CheckPair(bodyB, bodyA->shape, hkBool(false), out);
+        hkBool r1 = Physics_CheckPair(bodyA, J_(bodyB->shape), hkBool(true), out);
+        hkBool r2 = Physics_CheckPair(bodyB, J_(bodyA->shape), hkBool(false), out);
         if (r1 && r2)
           return;
       }

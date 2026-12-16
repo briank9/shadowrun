@@ -1,4 +1,4 @@
-// STATUS: 96.9% (Havok solver deactivation check) stack slots 4 below the original (hkSimdReal temp of the ang scale) + x87 y-component operand ranking in both scale blocks
+// STATUS: MATCH (identity joins J_(x) = x ? x : x on: d.slowMultiplier)
 // FLAGS: /O2 /Gy
 #include <math.h>
 
@@ -81,6 +81,7 @@ struct VelAccum {
     hkVector4 ang;              // +0x20
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00c0aae0
 void Math_ComputeAabbExtents(const SolverInfo* info, VelAccum* a)
 {
@@ -111,7 +112,7 @@ void Math_ComputeAabbExtents(const SolverInfo* info, VelAccum* a)
             a->lin.setZero4();
             return;
         }
-        a->ang.mulX(d.slowMultiplier);
+        a->ang.mulX(J_(d.slowMultiplier));
         a->lin.mul4(d.slowMultiplier);
     }
     a->counter = d.steps;

@@ -1,4 +1,4 @@
-// STATUS: 95.6% Same 1006-byte length, x87 operand load order differs in velocity updates and Jacobian products.
+// STATUS: 96.5% identity joins J_ on: total; left: 0dc fld dword ptr [esp + 0x14] | b7c fld dword ptr [esp + 0x10]
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) V4 {
     float x, y, z, w;
@@ -23,6 +23,7 @@ struct Body {
     V4 invMass;
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00c07aa0
 void Constraint_ApplyContactImpulse(int arg1, int arg2, const Jacobian* jac, Body* a, Body* b, float* total)
 {
@@ -55,7 +56,7 @@ void Constraint_ApplyContactImpulse(int arg1, int arg2, const Jacobian* jac, Bod
         massB.mul(axisB);
         angularA.add(massA);
         angularB.add(massB);
-        *total += impulse;
+        *J_(total) += impulse;
     }
     float low = delta - jac->lower;
     if (low < 0.0f) {
