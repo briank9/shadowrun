@@ -1,0 +1,3 @@
+00940730	100.0	420	5	-	improved from 97.0%: ResolveMid with NON-volatile e, volatile only on tag store, tag read and obj read (sink 164 variants, 2 hit)
+00b9bec4	97.0	1200	10	/O1 /Gy	unchanged: start/end slot order; sink ~210 variants (decl perms, types, struct/array, counter forms, use counts, accessors, wrappers) no flip; aggregates go below hr, separate counter puts end on top but grows frame
+0047f480	100.0	600	9	-	improved from 97.0%: PutStr(WS* w) reading w->Str() via inline accessor for both strnlen arg and src (fixes eax/esi regs + buf load order)

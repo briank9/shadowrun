@@ -1,4 +1,4 @@
-// STATUS: 97.0% only push ebp scheduled after the first entry store (one instruction early in original)
+// STATUS: MATCH
 struct Obj {
     char pad_0[0x59c];
     int limit;
@@ -9,11 +9,11 @@ extern HandleEntry g_HandleTable[];
 __forceinline Obj* ResolveMid(HandleEntry* p, unsigned h) {
     volatile HandleEntry* q = p;
     Obj* o = q->obj; unsigned t = q->tag;
-    volatile HandleEntry e;
-    e.obj = o; unsigned hh = h; e.tag = t;
-    unsigned __int64 a = e.tag;
+    HandleEntry e;
+    e.obj = o; unsigned hh = h; *(volatile unsigned*)&e.tag = t;
+    unsigned __int64 a = *(volatile unsigned*)&e.tag;
     unsigned __int64 b = hh;
-    if (a == b) return e.obj;
+    if (a == b) return *(Obj* volatile*)&e.obj;
     return 0;
 }
 __forceinline Obj* ResolvePre(HandleEntry* p, unsigned h) {

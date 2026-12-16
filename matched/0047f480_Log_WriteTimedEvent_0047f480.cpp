@@ -1,4 +1,4 @@
-// STATUS: 97.0% string writes: strnlen arg in ecx and s reload in edx (original eax / esi), buf load order
+// STATUS: MATCH
 extern "C" __declspec(dllimport) unsigned __cdecl strnlen(const char*, unsigned);
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned);
 #pragma intrinsic(memcpy)
@@ -9,6 +9,7 @@ struct Stamp {
     Stamp(const Stamp& o) : lo(o.lo), hi(o.hi) {}
 };
 
+struct WS { char* s; char* Str() const { return s; } char* const& Ref() const { return s; } };
 struct CritSecExt {
     void CritSec_EnterWithTimestamp();
     void Leave();
@@ -29,6 +30,9 @@ struct LogBuf {
     unsigned len;
     bool enabled;
     bool Ok() const { return enabled && buf != 0; }
+    char* Buf() const { return buf; }
+    unsigned* Used() { return &len; }
+    LogBuf* Self() { return this; }
     double Elapsed() { __int64 c = w_QueryPerformanceCounter(); return Math_ScaleInt64ToFloat(&c) - start; }
 };
 
@@ -37,12 +41,11 @@ struct ClockObj { char pad[0x30]; double now; };
 extern LogBuf* g_log;
 extern ClockObj* g_clock;
 
-struct WS { char* s; };
 
-__forceinline bool PutStr(char* const& s)
+__forceinline bool PutStr(WS* w)
 {
-    unsigned n = strnlen(s, 0x7fffffff) + 1;
-    return w_memcpy((int)g_log->buf, &g_log->len, s, n);
+    unsigned n = strnlen(w->Str(), 0x7fffffff) + 1;
+    return w_memcpy((int)g_log->buf, &g_log->len, w->Str(), n);
 }
 
 __forceinline bool Put(int base, unsigned* used, const void* src, int n)
@@ -76,8 +79,8 @@ void Log_WriteTimedEvent_0047f480(WS* a, WS* b)
         || !Put((int)g_log->buf, &g_log->len, &t, 4)
         || !Put((int)g_log->buf, &g_log->len, &n, 4)
         || !Put((int)g_log->buf, &g_log->len, &now, 8)
-        || !PutStr(a->s)
-        || !PutStr(b->s))
+        || !PutStr(a)
+        || !PutStr(b))
         g_log->len = saved;
     g_log->cs.Leave();
 }
