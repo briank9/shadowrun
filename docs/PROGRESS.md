@@ -1,33 +1,33 @@
 # Matching progress
 
-_Updated 2026-12-15 23:20 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-15 23:21 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 21,389 | 24,245 | `██████████████████░░` 88.22% |
-| **Code bytes** | 3,237,405 | 4,943,582 | `█████████████░░░░░░░` 65.49% |
-| Close (90-99.9%) | 655 | | |
+| **Functions** | 21,390 | 24,245 | `██████████████████░░` 88.22% |
+| **Code bytes** | 3,237,838 | 4,943,582 | `█████████████░░░░░░░` 65.50% |
+| Close (90-99.9%) | 654 | | |
 
 ## Over time
 
-![history](history.svg?v=21389)
+![history](history.svg?v=21390)
 
 ## By function size
 
-![by function size](sizes.svg?v=21389)
+![by function size](sizes.svg?v=21390)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 2,326 | 2,393 | `███████████████` 97.2% |
 | 16-63 | 7,625 | 8,459 | `██████████████░` 90.1% |
 | 64-127 | 4,674 | 5,043 | `██████████████░` 92.7% |
-| 128-511 | 5,564 | 6,359 | `█████████████░░` 87.5% |
+| 128-511 | 5,565 | 6,359 | `█████████████░░` 87.5% |
 | 512-2047 | 1,149 | 1,745 | `██████████░░░░░` 65.8% |
 | 2048+ | 51 | 246 | `███░░░░░░░░░░░░` 20.7% |
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=21389)
+![top contributors](top_contributors.svg?v=21390)
 
 
 ## By game area (largest 25, by name prefix)
@@ -62,30 +62,30 @@ _Updated 2026-12-15 23:20 by `tools/match/progress.py`. Every number here is re-
 
 ## Who is working on what
 
-_As of 2026-12-16 04:20 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-16 04:22 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
-| FiveDollarBagel | - | 721 |
+| FiveDollarBagel | 5: near_011, near_012, near_013, near_014, near_015 | 721 |
 | Bryman360 | - | 204 |
-| briank9 | 4: near_006, near_008, near_009, near_010 | 6 |
+| briank9 | 3: near_008, near_009, near_010 | 7 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
-| [00bbd2d0](../matched/00bbd2d0_Mat4_MultiplyAffine.cpp) | `Mat4_MultiplyAffine` | 2284 |
-| [00bb58e0](../matched/00bb58e0_FUN_00bb58e0.cpp) | `FUN_00bb58e0` | 2272 |
-| [007fea00](../matched/007fea00_sr_BuyMenu_vf01.cpp) | `sr::BuyMenu::vf01` | 2669 |
 | [006491c0](../matched/006491c0_Authority_PickBestServer.cpp) | `Authority_PickBestServer` | 2502 |
-| [0091fb50](../matched/0091fb50_sr_HUDBuy_vf02.cpp) | `sr::HUDBuy::vf02` | 7262 |
+| [00bb58e0](../matched/00bb58e0_FUN_00bb58e0.cpp) | `FUN_00bb58e0` | 2272 |
+| [00bbd2d0](../matched/00bbd2d0_Mat4_MultiplyAffine.cpp) | `Mat4_MultiplyAffine` | 2284 |
+| [007fea00](../matched/007fea00_sr_BuyMenu_vf01.cpp) | `sr::BuyMenu::vf01` | 2669 |
 | [00926850](../matched/00926850_sr_HUDBuy_vf01.cpp) | `sr::HUDBuy::vf01` | 8510 |
+| [0091fb50](../matched/0091fb50_sr_HUDBuy_vf02.cpp) | `sr::HUDBuy::vf02` | 7262 |
 | [00748870](../matched/00748870_sr_ShellData_vf01.cpp) | `sr::ShellData::vf01` | 6363 |
-| [00bbbf60](../matched/00bbbf60_Physics_BuildContactBounds.cpp) | `Physics_BuildContactBounds` | 4962 |
-| [007e8ff0](../matched/007e8ff0_sr_WeaponModel_vf01.cpp) | `sr::WeaponModel::vf01` | 4691 |
-| [00548c50](../matched/00548c50_Elemental_Light_vf17.cpp) | `Elemental::Light::vf17` | 4907 |
 | [007f2dd0](../matched/007f2dd0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 4549 |
-| [00934c90](../matched/00934c90_sr_HUDEssence_vf0F.cpp) | `sr::HUDEssence::vf0F` | 4395 |
+| [00bbbf60](../matched/00bbbf60_Physics_BuildContactBounds.cpp) | `Physics_BuildContactBounds` | 4962 |
+| [00548c50](../matched/00548c50_Elemental_Light_vf17.cpp) | `Elemental::Light::vf17` | 4907 |
+| [007e8ff0](../matched/007e8ff0_sr_WeaponModel_vf01.cpp) | `sr::WeaponModel::vf01` | 4691 |
 | [004607e0](../matched/004607e0_Input_GetFirstPressedButton.cpp) | `Input_GetFirstPressedButton` | 4248 |
-| [0071b2c0](../matched/0071b2c0_ShaderParam_ResolveKind.cpp) | `ShaderParam_ResolveKind` | 4242 |
+| [00934c90](../matched/00934c90_sr_HUDEssence_vf0F.cpp) | `sr::HUDEssence::vf0F` | 4395 |
 | [0078f350](../matched/0078f350_sr_HUDWindow_vf02.cpp) | `sr::HUDWindow::vf02` | 4428 |
+| [0071b2c0](../matched/0071b2c0_ShaderParam_ResolveKind.cpp) | `ShaderParam_ResolveKind` | 4242 |

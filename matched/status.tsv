@@ -927,7 +927,7 @@ matched/00428470_CSRMainMenu_vf07.cpp	e4db5b1fa083	00428470	CSRMainMenu::vf07	10
 matched/00428510_CSRBaseButton_vf02_dup.cpp	38fb6b6f2e55	00428510	CSRBaseButton::vf02_dup	100.0	24
 matched/00428530_Class_ResetState.cpp	047b25ada6bf	00428530	Class_ResetState	100.0	86
 matched/00428590_CSRBaseButton_vf02.cpp	554b144bfce8	00428590	CSRBaseButton::vf02	100.0	24
-matched/004285b0_CSRLogo_vf03.cpp	016317ae7309	004285b0	CSRLogo::vf03	99.8	433
+matched/004285b0_CSRLogo_vf03.cpp	82b154c5ff54	004285b0	CSRLogo::vf03	100.0	433
 matched/00428770_Ctor_SetTypeTag14_00428770.cpp	c8ae35354a36	00428770	Ctor_SetTypeTag14_00428770	100.0	30
 matched/00428790_w_memset.cpp	ade2464b75cf	00428790	w_memset	100.0	19
 matched/004287b0_Obj_InitZeroAndSet_004287b0.cpp	758334099a6c	004287b0	Obj_InitZeroAndSet_004287b0	100.0	39
