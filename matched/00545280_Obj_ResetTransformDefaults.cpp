@@ -1,4 +1,4 @@
-// STATUS: 97.1% only the +0xc/+0x10 zero stores: orig stores +0x10 before the vptr load, ours after
+// STATUS: MATCH
 struct Table;
 extern Table* DAT_012799bc;
 extern const float g_zero;
@@ -59,7 +59,7 @@ void Obj::Load(Stream* s, const Id& id, Ctx* c)
 {
     Base01(s, Id(id, DAT_012799bc), c);
     if (c->count <= 0) {
-        f10 = 0;
+        { int& q = f10; q = 0; }
         f0c = 0;
         SetTransform(AMat());
         unsigned* fl = &f84;

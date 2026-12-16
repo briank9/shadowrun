@@ -1,0 +1,3 @@
+0042bf60	100.0	43	3	-	improved from 97.1%: Lookup calls through inline wrapper Rd(h,&tmp) (sink, 113 variants)
+00545280	100.0	29	3	-	improved from 97.1%: ref-form store { int& q = f10; q = 0; } pins it before the vptr load (barrier also works; sink 131 variants)
+00448bf0	100.0	97	4	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 97.1%: forceinline helper takes (a,b) and does the base call itself on each path (99.6), then NameEntry*& n = obj->names fixes SIB order (sink 175 variants)

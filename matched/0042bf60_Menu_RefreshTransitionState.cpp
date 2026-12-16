@@ -1,4 +1,4 @@
-// STATUS: 97.1% one register (eax vs edx) for the f35148 load before the first lookup
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -57,6 +57,7 @@ static __declspec(noinline) int Wrap_ObjResetInvoke_00429cf0(int h, int v) {
 int __stdcall XuiSetData(int h, void* p);
 extern char g_d1[], g_d2[], g_d3[];
 inline int Read2(int h) { int tmp; return Lookup_ReadOutByHandle_00429cb0(h, &tmp); }
+inline int Rd(int h, int* t) { return Lookup_ReadOutByHandle_00429cb0(h, t); }
 struct Info { void f42bbd0(bool b); };
 struct Menu { char pad[0x3512c]; int f3512c; int f35130; int f35134; int f35138; char pad3513c[0x35148 - 0x3513c]; int f35148; int f3514c; Info* f35150; Info* f35154;
     int Menu_RefreshTransitionState(bool b); };
@@ -70,8 +71,8 @@ int Menu::Menu_RefreshTransitionState(bool b) {
     XuiSetData(f35134, g_d2);
     XuiSetData(f35138, g_d3);
     int tmp;
-    int x = Lookup_ReadOutByHandle_00429cb0(f35148, &tmp);
-    int y = Lookup_ReadOutByHandle_00429cb0(f3514c, &tmp);
+    int x = Rd(f35148, &tmp);
+    int y = Rd(f3514c, &tmp);
     if (f35150) f35150->f42bbd0(b);
     if (f35154) f35154->f42bbd0(b);
     Wrap_ObjResetInvoke_00429cf0(f35148, x);

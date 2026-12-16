@@ -1,4 +1,4 @@
-// STATUS: 97.1% register choice only: f_60-path base-call args (ecx/edx vs edx/eax) and Xui_Query args (ecx/eax vs edx/ecx)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -35,16 +35,17 @@ struct Vignette1 : CSRMainMenu {
     char pad_94[0xb4 - 0x94];
     int f_b4;
     void Update();
+    int Update2(int a, int b);
     int vf07(int a, int b);
 };
 
-__forceinline void Vignette1::Update()
+__forceinline int Vignette1::Update2(int a, int b)
 {
     if (f_60) {
         int v = startValue;
         Xui_PropagateToChildrenChecked(xuiScene, v, v, f_58, 0, 1);
         f_60 = false;
-        return;
+        return CSRMainMenu::vf07(a, b);
     }
     ItemObj* obj;
     Xui_QueryStringPropertyChecked(xuiScene, &obj);
@@ -54,13 +55,15 @@ __forceinline void Vignette1::Update()
     } else if (idx != f_5c) {
         f_5c = idx;
         if (g_audio) {
-            AudioEvt* r = g_audio->Audio_PostPlayEventName(obj->names[idx - 1].name, 0);
+            NameEntry*& n = obj->names;
+            AudioEvt* r = g_audio->Audio_PostPlayEventName(n[idx - 1].name, 0);
             if (r)
                 f_b4 = r->id;
             else
                 f_b4 = 0;
         }
     }
+    return CSRMainMenu::vf07(a, b);
 }
 
 // FUNCTION: 00448bf0 ?vf07@Vignette1@@QAEHHH@Z
@@ -68,6 +71,5 @@ int Vignette1::vf07(int a, int b)
 {
     if ((unsigned)std::count_if(first, last, IsOn()) < 3u)
         return CSRMainMenu::vf07(a, b);
-    Update();
-    return CSRMainMenu::vf07(a, b);
+    return Update2(a, b);
 }
