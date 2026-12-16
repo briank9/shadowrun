@@ -1,0 +1,3 @@
+007d3160	100.0	89	6	default	improved from 99.5%: bind decay, Clamp input and scale as const float& to fix the first color mulsd register ordering
+0075c070	100.0	74	4	default	improved from 99.5%: Node& item = *n before the weight test fixes addsd destination and cvtpd2ps, real size 656 (TSV 643)
+005017f0	99.5	298	14	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: camera V3 and bad_alloc temporary need shared esp+0x24. Disjoint scopes, helper parameters, class allocator, /GS- and dropping /EHsc leave a 16-byte larger frame
