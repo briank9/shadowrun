@@ -1,0 +1,3 @@
+0046a940	75.2	140	13	/O2 /Gy /EHsc /arch:SSE2	resumed partial (74.8); named tail ptr local +0.4; rest is register naming only (arg lea regs, heap reg)
+005c4240	100.0	420	8	/O2 /Gy /EHsc /arch:SSE2 /MD	gaia::MoverAI ctor; members from unwind map; new-result store pinned with ref form
+008122c0	90.7	900	17	/O2 /Gy /EHsc /arch:SSE2	sr::Bot_Purchase pair picker (mislabelled); remaining: frame 0x8c vs 0x9c slot layout, market esi/edi

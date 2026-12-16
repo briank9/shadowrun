@@ -1,0 +1,3 @@
+00b90eb4	100.0	589	29	/O1 /Oy- /Gy	XUI slider ProcessMessage switch; tail-merge copy choice set by source order of cases + explicit return vs break
+00527db0	78.8	1500	20	default	quad corners computed IN PLACE (c[1]=c[0]; c[1]+=v ...) fixed frame/size 9.8->70.6; Vec3 u=axisU; ... u*=a fixed preloads; u.x/ds.y late narrowing open
+007a8c50	28.6	2400	30	default	map find/operator[]/lookup + float fraction; by-value-return temps read via eax only when used unnamed (find(k)._Ptr, MakeLookup(k).Get()); frame slot sharing open
