@@ -1,4 +1,6 @@
-// STATUS: 98.1% real size 276 (TSV 269); only the early-exit tail: original duplicates the "count = n; ret" block, ours cross-jumps into the shared tail (same as 00477af0)
+// STATUS: MATCH (real size 275, TSV 269); early-exit tail kept separate by _ReadWriteBarrier() after the else-path count store (00477af0 shape)
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -98,7 +100,7 @@ template<class T> struct Vec {
     int reserved;
     Array<T> arr;
     __forceinline void Reserve(int n, const int& keep) { if (n > reserved) reserved = n; if (n > arr.capacity) arr.ResizeKeep(reserved, keep); }
-    void SetCount(int n) { Reserve(n, count); count = n; }
+    void SetCount(int n) { if (n > reserved) reserved = n; if (n > arr.capacity) { arr.ResizeKeep(reserved, count); count = n; return; } count = n; _ReadWriteBarrier(); }
     void Grow(int i) { if (i >= count) SetCount(i + 1); }
     __forceinline int PushBack(const T& v) { int n = count; Reserve(n + 1, n); count = n + 1; arr.data[n] = v; return n; }
 };
