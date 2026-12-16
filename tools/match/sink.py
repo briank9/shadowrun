@@ -151,12 +151,20 @@ def main():
             built.append((n, path))
         pe, table = PE(EXE), load_funcs()
         timeout = max(cl2005.TIMEOUT, 20 * min(a.per, max(len(built), 1)) + 60)
-        for i in range(0, len(built), a.per):
-            chunk = built[i:i + a.per]
-            objs = compile_many([p for _, p in chunk], flags, timeout)
-            for n, p in chunk:
-                results[n] = score_obj(objs[p], targets, pe, table) if objs[p] else ('COMPILE FAILED', '')
-            print(f'compiled {min(i + a.per, len(built))}/{len(built)} variants', file=sys.stderr)
+        # a variant may edit the // FLAGS: line (unless --flags overrides): compile each with its own flags
+        groups = {}
+        for n, p in built:
+            f2 = flags if a.flags else (parse(p)[1] or DEFAULT_FLAGS).split()
+            groups.setdefault(tuple(f2), []).append((n, p))
+        done = 0
+        for f2, items in groups.items():
+            for i in range(0, len(items), a.per):
+                chunk = items[i:i + a.per]
+                objs = compile_many([p for _, p in chunk], list(f2), timeout)
+                for n, p in chunk:
+                    results[n] = score_obj(objs[p], targets, pe, table) if objs[p] else ('COMPILE FAILED', '')
+                done += len(chunk)
+                print(f'compiled {done}/{len(built)} variants', file=sys.stderr)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

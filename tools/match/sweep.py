@@ -94,6 +94,13 @@ def main():
         funcs, fl = parse(f)
         if not funcs: continue
         cands.append((f, s, vs, fl or DEFAULT_FLAGS, [va for va, _ in funcs]))
+
+    def flags_of(src, default):
+        # a fix may change the // FLAGS: line, so every source compiles with its own flags
+        for line in src.split('\n'):
+            m = re.match(r'\s*//\s*FLAGS:\s*(.+)', line)
+            if m: return m.group(1).strip()
+        return default
     if a.limit: cands = cands[:a.limit]
     n_comp = sum(1 + len(c[2]) for c in cands)
     print(f'{len(cands)} candidate files, {n_comp} compiles', file=sys.stderr, flush=True)
@@ -103,15 +110,14 @@ def main():
     pe, table = PE(EXE), load_funcs()
     results = []      # (file, base, best, fix index or None)
     try:
-        groups = {}
-        for c in cands: groups.setdefault(c[3], []).append(c)
-        for fl, lst in groups.items():
-            # one unit = one source to compile; keep a file's base and fixes in the same cl run when possible
-            units = []
-            for ci, (f, s, vs, _, tg) in enumerate(lst):
-                units.append((ci, None, s))
-                units += [(ci, i, v) for i, v in vs]
-            scores = {}
+        lst = cands
+        units_by_flags = {}     # one unit = one source to compile, grouped by the flags it compiles with
+        for ci, (f, s, vs, fl0, tg) in enumerate(lst):
+            units_by_flags.setdefault(flags_of(s, fl0), []).append((ci, None, s))
+            for i, v in vs:
+                units_by_flags.setdefault(flags_of(v, fl0), []).append((ci, i, v))
+        scores = {}
+        for fl, units in units_by_flags.items():
             for k in range(0, len(units), a.per):
                 chunk = units[k:k + a.per]
                 paths = []
@@ -125,6 +131,7 @@ def main():
                         scores[(ci, i)] = sum(x[1] for x in r) / len(r)
                 for p in os.listdir(tmp): os.remove(os.path.join(tmp, p))
                 print(f'  {fl}: {min(k + a.per, len(units))}/{len(units)} compiled', file=sys.stderr, flush=True)
+        if True:
             for ci, (f, s, vs, _, tg) in enumerate(lst):
                 base = scores.get((ci, None))
                 if base is None:
