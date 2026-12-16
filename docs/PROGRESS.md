@@ -62,13 +62,13 @@ _Updated 2026-12-15 21:00 by `tools/match/progress.py`. Every number here is re-
 
 ## Who is working on what
 
-_As of 2026-12-16 02:00 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-16 02:01 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
 | FiveDollarBagel | 10: big_2729, big_2730, big_2731, big_2732, big_2733, big_2734, big_2735, big_2736, big_2737, big_2738 | 710 |
 | Bryman360 | 7: big_2656, big_2663, big_2669, big_2670, big_2676, big_2677, big_2678 | 197 |
-| briank9 | 1: big_2739 | 3 |
+| briank9 | - | 3 |
 
 ## Latest matches
 
