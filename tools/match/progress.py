@@ -67,8 +67,9 @@ def main():
         if not force and rel in old and old[rel][0]['hash'] == h:
             return old[rel]
         asm = bool(ASM.search(open(path, errors='replace').read()))   # inline asm is not decompilation: never counts
+        # a near miss must never round up to 100.0 (99.97% of a 4 KB function is one wrong byte, not a match)
         return [{'file': rel, 'hash': h, 'address': f'{va:08x}', 'name': name,
-                 'score': '0.0' if asm else f'{sc:.1f}', 'bytes': str(el)}
+                 'score': '0.0' if asm else f'{sc if sc == 100.0 else min(sc, 99.9):.1f}', 'bytes': str(el)}
                 for va, name, _, sc, _, el in check(path, quiet=True)]
     with ThreadPoolExecutor(int(os.environ.get('SR_JOBS', '10'))) as ex:
         rows = [r for rs in ex.map(one, files) for r in rs]
