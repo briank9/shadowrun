@@ -1,4 +1,4 @@
-// STATUS: 92.9% sr::srApplication ctor; only diff: block after s_168= (orig hoists 1.0 into xmm1 above the int stores, ours loads it after the movsd zeros)
+// STATUS: 99.5% sr::srApplication ctor; xmm regs right (family 5 RA rule: f_260=1.0f before d_278); left: `or edi,-1` is scheduled before the b_224 store but the f_214 store comes after it (ours: or; 214; 224)
 // sr::srApplication::srApplication(int) (0x7111e0). Members with dtors from the unwind map (FuncInfo 0x1071128, 18 states):
 // WS at f4,104,108,114,118,120,12c,130,168, array 194, WS 1a4,1a8,1ac, CS 1f8, WS2 23c,240, Buf 4e8.
 namespace std {
@@ -234,12 +234,12 @@ srApplication::srApplication(int a)
   f_160 = 0;
   { double& q = d_1e0; q = 0.0; }
   { double& q = d_268; q = 0.0; }
-  { double& q = d_278; q = 0.0; }
   f_234 = 1;
-  b_224 = 0;
   f_214 = -1;
-  { float& q = f_260; q = 1.0f; }
-  f_270 = 0;
+  b_224 = 0;
+  f_260 = 1.0f;
+  d_278 = 0.0;
+  { int& q = f_270; q = 0; }
   { float& q = f_218; q = 1.0471976f; }
   b_21c = 0;
   LoadLocaleStrings();

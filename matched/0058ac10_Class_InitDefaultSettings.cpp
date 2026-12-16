@@ -1,4 +1,4 @@
-// STATUS: 61.9% original alternates xmm0/xmm1 for constant loads (pipelined); ours reuses xmm0
+// STATUS: MATCH
 extern float g_f10f41b0;
 struct Settings {
     float z[10];
@@ -8,18 +8,27 @@ struct Settings {
 // FUNCTION: 0058ac10
 Settings::Settings()
 {
+    z[0] = 0.0f;
     f40 = 1.9f;
     f44 = 8.0f;
     f48 = 64.0f;
-    for (int i = 0; i < 10; i++) z[i] = 0.0f;
-    f4c = 6.5f;
+    z[1] = 0.0f;
+    z[2] = 0.0f;
+    z[3] = 0.0f;
+    z[4] = 0.0f;
+    z[5] = 0.0f;
+    z[6] = 0.0f;
+    z[7] = 0.0f;
+    z[8] = 0.0f;
+    z[9] = 0.0f;
     f38 = 2.0f;
-    f54 = 7.0f;
     f3c = 12.0f;
+    f4c = 6.5f;
+    f54 = 7.0f;
     f58 = 9.0f;
+    f50 = g_f10f41b0 / 10.0;
     f28 = 12.0f;
     f2c = 0.1f;
     f30 = 10.0f;
-    f50 = g_f10f41b0 / 10.0;
     f34 = 3.0f;
 }

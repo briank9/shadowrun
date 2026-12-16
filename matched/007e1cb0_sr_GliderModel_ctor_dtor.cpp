@@ -1,4 +1,4 @@
-// STATUS: 98.7% float stores: original loads 0.8f into xmm1 and -5.0f into xmm0 (ours swapped); body order found by search
+// STATUS: MATCH
 struct Range;
 extern Range g_01277b08;
 struct Range {
@@ -26,15 +26,15 @@ sr::GliderModel::GliderModel(int a) : ::PhenomenaModel(a)
 {
     f_bc = 8.0f;
     f_c0 = 1.0f;
-    f_b8 = 8.0f;
     f_c4 = 0.8f;
-    f_e0 = -5.0f;
+    f_c8 = 0.8f;
     f_cc = 6.0f;
     f_d0 = 0.15f;
     f_d4 = 0.015f;
-    f_d8 = 0.15f;
-    f_c8 = 0.8f;
+    f_b8 = 8.0f;
+    f_e0 = -5.0f;
     f_dc = 0.0f;
+    f_d8 = 0.15f;
     f_e4 = 2;
     f_e8 = 0.2f;
     range = g_01277b08;

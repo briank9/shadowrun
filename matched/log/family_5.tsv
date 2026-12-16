@@ -1,0 +1,17 @@
+007e0d20	100.0	300	82	default	improved from 77.1%: family-5 RA rule - fc8=15.2f moved between the two 76.0f stores (forward lowest-free xmm in source order), MATCH
+007e1cb0	100.0	400	300	default	improved from 98.7%: RA-solver order (family_5_ra.py) bc,c0,c4,c8,cc,d0,d4,b8,e0,dc,d8,e4,e8, MATCH
+00820b80	100.0	400	864	default	improved from 97.1%: RA-solver order: 3.0f stores (f58 ... f80.b) bracket 8/10/5/0.8 so they take xmm1, 1010/FLT_MAX outside; ints first, MATCH
+00840c50	100.0	600	600	default	improved from 42.6%: TC ctor b(0) { a = 1.0f; t; f } (0 then 1.0 then -999999 -> xmm0/1/2) + RA-solver body order, MATCH
+0083f7a0	100.0	900	1400	default	improved from 80.4%: RA-solver order + f80 zeroed by 3 direct member stores instead of inline V3::Set (Set's stores act as a scheduling barrier), MATCH
+00822720	100.0	300	2112	default	improved from 76.3%: RA-solver order (bytes/ints first, 2c,70,74,78,5c.a,6c,5c.b), MATCH
+00812c30	100.0	300	198	default	improved from 37.8%: fields 4c..58 are the TA{a,b,t,f} struct (ctor a(1),b(0),t(-999999),f(false)) + RA-solver order, MATCH
+005cc9f0	100.0	240	152	default	improved from 70.0%: RA-solver order + zero members as sub-structs with zeroing ctors (fixes vptr placement), MATCH
+0058af10	100.0	180	150	default	improved from 63.0%: RA-solver order inside Props() (g_mapScale load counted as a constant), MATCH
+0058ac10	100.0	120	151	default	improved from 61.9%: same Props body as 0058af10 (offsets -0xc), loop unrolled into z[i] stores, MATCH
+00bd3ad0	100.0	180	71	default	improved from 18.2%: it is a ctor (mov eax,ecx) + { char& q = b60; q = 1; } pins the byte store, MATCH
+007111e0	99.5	900	1450	default	improved from 92.9%: f_260=1.0f before d_278 (plain) gives xmm1 for 1.0; left: or edi,-1 vs b_224/f_214 store order
+00801530	88.4	300	203	default	unchanged: registers follow the rule when 1000/1.0 come first, but the original's store order (10 before 1000) needs ref-pinned stores, which then lose the load interleave; prefix 0/1.0 across the two member ctor calls may be the missing piece
+0080ee20	46.0	300	0	default	unchanged: longest-first RA model + Range ctor forms (a(1),b(0)/c,d) found no order giving -999999 xmm2 / 0.2 xmm1 / 1.0 xmm0; struct form of r0..r3 still unknown
+008ef460	96.0	120	66	default	unchanged: 10.0f load scheduled above the vptr store in ours; 66 order/Set-vs-direct variants no change
+00b71380	98.4	0	6	/O2 /Gy	unchanged: x87 (not the SSE2 RA rule); RTM compiler tried: worse
+00b9693a	98.7	0	0	/O1 /Oy- /Gy	unchanged: x87 /O1 ternary arm layout, not studied (different mechanism)

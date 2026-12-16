@@ -1,4 +1,4 @@
-// STATUS: 97.1% only the post-call constant loads differ: original alternates xmm1/xmm0 and loads each constant one store early (State_* ctor rotation, as 00840c50); /fp:fast, /Ox, forceinline Setup() no change
+// STATUS: MATCH
 namespace gaia {
 struct State {
     State(int a);   // 0x5b7f20
@@ -39,11 +39,6 @@ struct State_Panic : gaia::State {
 
 // FUNCTION: 00820b80
 State_Panic::State_Panic(int a) : gaia::State(a), f58(0.0f), f5c(0.0f) {
-    f5c = 8.0f;
-    field_2c = 1010.0f;
-    fa8 = 10.0;
-    f48 = 3.402823466e+38F;
-    fb0 = 5.0;
     field_24 = 2;
     field_34 = 3;
     f40 = 0;
@@ -51,8 +46,13 @@ State_Panic::State_Panic(int a) : gaia::State(a), f58(0.0f), f5c(0.0f) {
     f98 = false;
     f9a = false;
     f9b = false;
+    field_2c = 1010.0f;
+    f48 = 3.402823466e+38F;
     f58 = 3.0f;
     f96 = false;
+    f5c = 8.0f;
+    fa8 = 10.0;
+    fb0 = 5.0;
     f80.a = 0.8f;
     f80.b = 3.0f;
 }

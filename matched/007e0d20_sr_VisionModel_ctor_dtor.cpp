@@ -1,4 +1,4 @@
-// STATUS: 77.1% only float-constant scheduling differs: original preloads 15.2f into xmm1 inside the zero run (and 1.0f before the c8 store); ours loads 15.2f into xmm0 just before its store
+// STATUS: MATCH
 struct Pair {
     int a, b;
     Pair() : a(0), b(0) {}
@@ -39,9 +39,9 @@ VisionModel::VisionModel(int a) : TechModel(a)
 {
     fb8 = 75.0f;
     fbc = 76.0f;
+    fc8 = 15.2f;
     fcc = 76.0f;
     fd0 = 228.0f;
-    fc8 = 15.2f;
     p0 = g_pair;
     f160 = 1.0f;
     f164 = 0.1f;

@@ -1,4 +1,4 @@
-// STATUS: 80.4% layout/stores right; scheduler moves the +0x60 zero store above the +0x70 store and puts 3.0 (+0x54) in xmm0 early instead of xmm2
+// STATUS: MATCH
 namespace gaia {
 struct State {
     State(int a);   // 0x5b7f20
@@ -31,11 +31,13 @@ State_Charge::State_Charge(int a) : gaia::State(a) {
     f48 = 8.0f;
     f70 = 2.0f;
     f60.a = 0.0f;
-    f80.Set(0.0f, 0.0f, 0.0f);
+    f80.x = 0.0f;
+    f80.y = 0.0f;
     f98 = false;
     f40 = 1.0f;
     f50.a = 1.0f;
     f50.b = 3.0f;
+    f80.z = 0.0f;
     f7c = 1.0f;
     field_24 = 1;
     field_34 = 2;
