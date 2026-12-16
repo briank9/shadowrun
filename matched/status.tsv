@@ -4217,7 +4217,7 @@ matched/004cf1b0_Adept_SectorMap_vf02.cpp	ca1533329cce	004cf1b0	Adept::SectorMap
 matched/004cf2f0_Class_OnEventIfUnhandled.cpp	6dfbca09e056	004cf2f0	Class_OnEventIfUnhandled	90.9	208
 matched/004cf3c0_Adept_SectorMap_vf27.cpp	520aee9b9468	004cf3c0	Adept::SectorMap::vf27	100.0	204
 matched/004cf490_Adept_SectorMap_vf28.cpp	f8e999331130	004cf490	Adept::SectorMap::vf28	100.0	39
-matched/004cf4c0_Adept_SectorMap_vf2C.cpp	15d38e8cac50	004cf4c0	Adept::SectorMap::vf2C	98.6	208
+matched/004cf4c0_Adept_SectorMap_vf2C.cpp	0b35de9f05c3	004cf4c0	Adept::SectorMap::vf2C	100.0	208
 matched/004cf590_Adept_SectorMap_vf17.cpp	33ef950af955	004cf590	Adept::SectorMap::vf17	100.0	243
 matched/004cf690_Adept_SectorMap_vf1D.cpp	b47020751175	004cf690	Adept::SectorMap::vf1D	100.0	1486
 matched/004cfc60_Param_ReportIfMismatch.cpp	542735cc7c68	004cfc60	Param_ReportIfMismatch	100.0	85
@@ -18548,7 +18548,7 @@ matched/0088cff0_Actor_SetActiveFlag.cpp	9dab749a347d	0088cff0	Actor_SetActiveFl
 matched/0088d090_Value_AdjustClamp150.cpp	2f01926ab474	0088d090	Value_AdjustClamp150	87.9	223
 matched/0088d170_Wrap_AdjustClamp410.cpp	badd57c89c71	0088d170	Wrap_AdjustClamp410	100.0	85
 matched/0088d1d0_Lerp_Vec2Pair.cpp	1dc63483a0ea	0088d1d0	Lerp_Vec2Pair	100.0	328
-matched/0088d320_Scale_PercentToVec2Pair.cpp	936844afadd0	0088d320	Scale_PercentToVec2Pair	98.6	281
+matched/0088d320_Scale_PercentToVec2Pair.cpp	aa5bfe137322	0088d320	Scale_PercentToVec2Pair	100.0	281
 matched/0088d440_Geom_ApplyOffsetClamp.cpp	3c7197ecfa6c	0088d440	Geom_ApplyOffsetClamp	97.2	360
 matched/0088d5b0_Wrap_Lerp_Vec2PairZero.cpp	f4b2980b0309	0088d5b0	Wrap_Lerp_Vec2PairZero	88.2	34
 matched/0088d5e0_Obj_ShouldTriggerTimed.cpp	e35440768571	0088d5e0	Obj_ShouldTriggerTimed	100.0	227
