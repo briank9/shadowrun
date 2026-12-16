@@ -1010,3 +1010,21 @@ constant-false branch body changes it, so it happens before dead-code removal). 
 - DEAD ENDS: /Od frames with 6 unused temps (004a8950, 004a8a20, 004a8700/87f0/8880 family); temp register naming
   that shifts as a whole (00496eb0); oy+row operand load order (005da6c0, 005da810); XUI /O1 constant push/pop
   scheduling before rep stosd (00b79762, 00b794ab) - and do NOT write trailing zero fields out.
+
+## LESSONS FROM NEAR 051-054 (Dec 16; 6 of 13 fixed)
+- EH state-0 store placed before the first body store: make the NEXT store volatile, `p->time = t;
+  *(volatile int*)&p->age = 0;` (006e1ca0). _ReadWriteBarrier made it worse there.
+- Handle Resolve register swap (ecx/edx): return `((HandleEntry&)e).obj` (non-volatile read) (00967180). The
+  handle reload is reused by the next lookup only if it comes AFTER the volatile tag read in source (008ab530).
+- Param load vs field load before a thiscall follows statement order: write `index = key - 1;` before
+  `Table* t = &context->table;` (00924340).
+- An empty helper used only for the base call's argument goes in its own `{}` block, so its dead slot is reusable
+  by a later local (00564510). A call result passed straight to a const int& param shares its slot with a later
+  spill; a named `int key` does not (00919c50).
+- BATCH-COMPILE ("sink") TRICK: put many renamed copies of the function (e.g. `struct Sweep { void V1(); ...
+  V60(); }`) in ONE .cpp, compile once, and score each symbol against the original with compare.score - same
+  numbers as check.py, 30-1500 variants per VM compile. Use it for order/permutation searches.
+- DEAD ENDS: x87 ternary min arm layout under /O1 (00b9693a); ctor float-constant preload register (007e1cb0, ~25k
+  variants; family 007e0d20/007111e0); SSE2 Vec2 product operand order (00919c50, 00bd3b10); store-vs-push
+  scheduling inside call argument setup (007048e0). Lead: 0051cc40/004ed840 - building the 2nd CacheIter via a
+  temporary copy gives the right `lea eax` but stores pos first from a fresh xor.
