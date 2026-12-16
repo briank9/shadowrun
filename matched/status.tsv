@@ -3948,7 +3948,7 @@ matched/004ba7d0_Array_GrowAndPush.cpp	e95f10e3c3d4	004ba7d0	Array_GrowAndPush	1
 matched/004ba8b0_Queue_EnqueueType2.cpp	4a9540d575bd	004ba8b0	Queue_EnqueueType2	95.7	47
 matched/004ba990_Vec_CopyAssign.cpp	b102b34c865b	004ba990	Vec_CopyAssign	100.0	177
 matched/004bab60_Vector16_Resize.cpp	12b6e3ebeaab	004bab60	Vector16_Resize	89.6	338
-matched/004bacc0_std_bad_alloc_ctor_dtor.cpp	8a803b073916	004bacc0	std::bad_alloc::ctor_dtor	99.9	1337
+matched/004bacc0_std_bad_alloc_ctor_dtor.cpp	b8b0c08dd370	004bacc0	std::bad_alloc::ctor_dtor	100.0	1337
 matched/004bb200_Vec_ResizeEhVector.cpp	e00f9c99f102	004bb200	Vec_ResizeEhVector	49.4	811
 matched/004bb530_std_bad_alloc_ctor_dtor.cpp	0b8cab2eeb9f	004bb530	std::bad_alloc::ctor_dtor	100.0	849
 matched/004bba90_Obj_FreeTwoBuffers.cpp	be71544169bf	004bba90	Obj_FreeTwoBuffers	100.0	51
@@ -4024,7 +4024,7 @@ matched/004bf900_Anim_ReleaseEntriesByType.cpp	fb28d90640dc	004bf900	Anim_Releas
 matched/004bf990_Init_ResetStateDefaults.cpp	06470d0c3407	004bf990	Init_ResetStateDefaults	100.0	33
 matched/004bf9c0_Ctor_InitFieldsThenCall.cpp	8fb622c143e9	004bf9c0	Ctor_InitFieldsThenCall	59.0	61
 matched/004bfa00_Init_ObjectDefaults.cpp	e7e396f129eb	004bfa00	Init_ObjectDefaults	100.0	66
-matched/004bfa50_Skin_BlendVertexTransforms.cpp	26daa78cab03	004bfa50	Skin_BlendVertexTransforms	99.9	1644
+matched/004bfa50_Skin_BlendVertexTransforms.cpp	9c13441842f0	004bfa50	Skin_BlendVertexTransforms	100.0	1644
 matched/004c00c0_Quat_UnpackShort4.cpp	bb90fb9788fb	004c00c0	Quat_UnpackShort4	100.0	105
 matched/004c0220_Mat4_LoadFourVec4.cpp	3ddce32a65a3	004c0220	Mat4_LoadFourVec4	100.0	306
 matched/004c0360_Quat_LerpNormalize.cpp	a86d961bbb0d	004c0360	Quat_LerpNormalize	99.9	1970
