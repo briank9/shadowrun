@@ -2520,7 +2520,7 @@ matched/004736b0_Str_BuildFromWideKey.cpp	0cf188da85f0	004736b0	Str_BuildFromWid
 matched/00473750_Str_SanitizePathChars.cpp	9f7879d6b87c	00473750	Str_SanitizePathChars	83.1	284
 matched/004738b0_Time_FormatSystemTime.cpp	1dc368d662b9	004738b0	Time_FormatSystemTime	100.0	164
 matched/00473960_Session_StartWithDelay.cpp	31cbf5cf3c8b	00473960	Session_StartWithDelay	59.9	508
-matched/00473b60_Dump_ProcessPendingSdmp.cpp	9d88358cf72c	00473b60	Dump_ProcessPendingSdmp	99.3	2071
+matched/00473b60_Dump_ProcessPendingSdmp.cpp	cae3d15a51c0	00473b60	Dump_ProcessPendingSdmp	99.5	2071
 matched/00474380_Session_CreateShadowrunInstance.cpp	fb3d2e8700de	00474380	Session_CreateShadowrunInstance	59.5	443
 matched/00474540_String_CopyRange.cpp	88c9f012f460	00474540	String_CopyRange	100.0	167
 matched/004745f0_Path_ReplaceSepsAndAssign.cpp	248558f1f8b4	004745f0	Path_ReplaceSepsAndAssign	100.0	398
@@ -4865,7 +4865,7 @@ matched/004f0cc0_std_bad_alloc_ctor_dtor.cpp	b774fd6ad0ed	004f0cc0	std::bad_allo
 matched/004f0dc0_Adept_Receiver_vf00.cpp	36a789d8b358	004f0dc0	Adept::Receiver::vf00	100.0	33
 matched/004f0e90_SyncVec_PushBack.cpp	4ef179ff4df1	004f0e90	SyncVec_PushBack	100.0	101
 matched/004f0f70_Adept_Application_vf12.cpp	f2f41ba6cb05	004f0f70	Adept::Application::vf12	100.0	34
-matched/004f0fc0_std_bad_alloc_ctor_dtor.cpp	c7b664ccd7a9	004f0fc0	std::bad_alloc::ctor_dtor	99.2	119
+matched/004f0fc0_std_bad_alloc_ctor_dtor.cpp	3ed102e12c92	004f0fc0	std::bad_alloc::ctor_dtor	100.0	119
 matched/004f1090_Global_ReleaseInstance.cpp	499025748b35	004f1090	Global_ReleaseInstance	100.0	29
 matched/004f11a0_Mat3_SetFromEulerAngles.cpp	3873f0384237	004f11a0	Mat3_SetFromEulerAngles	100.0	411
 matched/004f13f0_gaia_gaiaWorld_vf2B.cpp	a72fd8352da2	004f13f0	gaia::gaiaWorld::vf2B	100.0	32
@@ -25500,7 +25500,7 @@ matched/00bb21e8_Get_ValueOrError10.cpp	022f7883c579	00bb21e8	Get_ValueOrError10
 matched/00bb220c_Obj_CopyBlock64.cpp	16d0ff98bf31	00bb220c	Obj_CopyBlock64	100.0	50
 matched/00bb223e_Obj_CopyHeaderBlock64.cpp	e7f76aaf70ee	00bb223e	Obj_CopyHeaderBlock64	100.0	53
 matched/00bb2281_Obj_InitFromParentConfig.cpp	e9261a378334	00bb2281	Obj_InitFromParentConfig	100.0	119
-matched/00bb2326_Font_CreatePoints.cpp	6469544a7098	00bb2326	Font_CreatePoints	99.2	120
+matched/00bb2326_Font_CreatePoints.cpp	5db486182868	00bb2326	Font_CreatePoints	100.0	120
 matched/00bb239e_Layout_ComputeScreenRect.cpp	5447f7f8f658	00bb239e	Layout_ComputeScreenRect	100.0	323
 matched/00bb24e1_Obj_ReleaseRefcounted.cpp	f34fe114a15d	00bb24e1	Obj_ReleaseRefcounted	100.0	55
 matched/00bb2518_Table_ReadCachedEntry.cpp	2628576d8927	00bb2518	Table_ReadCachedEntry	47.8	634
