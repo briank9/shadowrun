@@ -1,0 +1,2 @@
+008f6a50	100.0	86	19	default	Local double offset per branch merges final Z addition, with XMM0 as destination.
+008cc4e0	91.9	215	60	default	Cross and dot product SSE scheduling, list insertion order. Both 1804 bytes.

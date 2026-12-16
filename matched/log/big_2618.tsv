@@ -1,0 +1,3 @@
+008d3b90	100.0	423	46	default	1807 bytes, noinline FillRecord and returning a normalized Vec4, grouped compiles
+00756fa0	100.0	174	28	default	1820 actual bytes (1813 listed), folded split path accounts for EH gaps, grouped compiles
+00765180	95.9	465	36	default	Same size, inner HUD loop register choices and this reload differ, grouped compiles
