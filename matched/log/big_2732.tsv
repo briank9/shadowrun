@@ -1,0 +1,3 @@
+007ed500	76.5	683	56	default	real size 6388 (TSV 6336), tree iterators, handle branches and loop padding differ
+00748870	99.98	756	60	/O2 /Gy /EHsc /arch:SSE2 /MD	real size 6378 (TSV 6363), one byte differs at +0x181a despite rounded DIFF 100.0%
+008a7c80	27.6	660	60	default	eleven text arguments, two switches, register spills and temporary storage differ

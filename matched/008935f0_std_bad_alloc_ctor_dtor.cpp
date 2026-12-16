@@ -1,0 +1,611 @@
+// STATUS: 16.8% FireShell event dispatch, smaller stack frame and different register allocation.
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// The bad_alloc in the symbol database comes from an inlined allocation failure path.
+#include <math.h>
+#include <new>
+
+extern const float g_zero, g_one, g_epsilon;    // 00f1b18c, 00f1b190, 00f1e414
+extern const float g_randomScale;                 // 0126e4b8
+extern void* g_heap;                            // 011e86d8
+extern void* g_orderHeap;                       // 01942e4c
+void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);
+void __stdcall Mem_FreeOrRelease(void* p, void* heap);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+
+struct StrBuf {
+    wchar_t* text;
+    ~StrBuf();                                   // 0040114f
+    static void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
+};
+struct MsgArray {
+    StrBuf* p;
+    int cap;
+    ~MsgArray() { if (p) delete[] p; }
+};
+struct ErrorLog {
+    MsgArray messages;
+    int count;
+    char buf[0x6608];
+    ErrorLog();                                  // 00485b10
+    virtual ~ErrorLog() {}
+};
+struct InlineString {
+    wchar_t* text;
+    InlineString(const wchar_t*);
+    __forceinline ~InlineString() {
+        if (text && InterlockedDecrement((long*)text - 1) == 0)
+            Mem_FreeOrRelease((long*)text - 1, g_heap);
+    }
+};
+struct Message {
+    wchar_t* text;
+    Message(const wchar_t*);                     // 00467320
+    ~Message();                                  // 0040114f
+};
+struct Orders {
+    void Send(int, void*, void*, int, int, int, int, int, int, const void*, int);
+};
+Orders* GetOrders();                             // 008a3160
+
+struct Pair {
+    unsigned lo, hi;
+    bool operator!=(const Pair& p) const { return lo != p.lo || hi != p.hi; }
+    bool Valid() const { return lo != 0 || hi != 0x80000000; }
+};
+extern Pair g_nullKey, g_currentTime;             // 01277b08, 0153b260
+struct Vec2 {
+    float x,y;
+    void Scale(float n) { x *= n; y *= n; }
+};
+struct Vec3 {
+    float x,y,z;
+    Vec3() {}
+    Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+    Vec3(const Vec3& p) : x(p.x), y(p.y), z(p.z) {}
+    Vec3& operator=(const Vec3& p) { x=p.x; y=p.y; z=p.z; return *this; }
+    Vec3 operator+(const Vec3& p) const { return Vec3(x+p.x, y+p.y, z+p.z); }
+    Vec3 operator-(const Vec3& p) const { return Vec3(x-p.x, y-p.y, z-p.z); }
+    Vec3 operator*(float s) const { return Vec3(x*s, y*s, z*s); }
+    float LengthSq() const { return x*x + y*y + z*z; }
+    __forceinline void Normalize() {
+        float sq = LengthSq();
+        if ((float)fabs((double)sq) > g_epsilon) {
+            float scale = 1.0f / (float)sqrt((double)sq);
+            x *= scale; y *= scale; z *= scale;
+        } else {
+            static Vec3 forward(0.0f, 1.0f, 0.0f);
+            *this = forward;
+        }
+    }
+};
+const Vec3& DefaultVector();                     // 0053d3b0
+struct Angles {
+    float yaw, pitch;
+    Angles(const Vec3&);                         // 00598270
+};
+struct Mat {
+    Vec3 a,b,c,pos;
+    void Identity() {
+        float zero=g_zero, one=g_one;
+        a.x=one; a.y=zero; a.z=zero;
+        b.x=zero; b.y=one; b.z=zero;
+        c.x=zero; c.y=zero; c.z=one;
+    }
+    __forceinline Vec3 Rotate(const Vec3& p) const {
+        return Vec3(a.x*p.x + b.x*p.y + c.x*p.z,
+                    a.y*p.x + b.y*p.y + c.y*p.z,
+                    a.z*p.x + b.z*p.y + c.z*p.z);
+    }
+    __forceinline void Apply(const Vec3& p, Vec3& out) const {
+        out.x = a.x*p.x + b.x*p.y + c.x*p.z + pos.x;
+        out.y = a.y*p.x + b.y*p.y + c.y*p.z + pos.y;
+        out.z = a.z*p.x + b.z*p.y + c.z*p.z + pos.z;
+    }
+    void SetAngles(const Vec3&);                 // 004f11a0
+    void BuildFrame(Vec3*, int, int, int);       // 005294e0
+};
+
+struct Entry { void* ptr; unsigned tag; };
+extern Entry g_HandleTable[];                     // 011e8cf0
+template<class T> struct Handle {
+    unsigned h;
+    __forceinline T* Get() const {
+        volatile Entry* q = &g_HandleTable[h & 0xffff];
+        void* p=q->ptr;
+        unsigned tag=q->tag;
+        volatile Entry e;
+        e.ptr=p;
+        unsigned hh=h;
+        e.tag=tag;
+        unsigned __int64 a=e.tag;
+        unsigned __int64 b=hh;
+        if (a == b) return (T*)e.ptr;
+        return 0;
+    }
+    // Resolve specializations are emitted separately in the original executable.
+    // Actor 004dbf00, Action 0071eac0, Owner 006fd750, Transform 004ce200,
+    // PoseMap 005bb620, Site 006a4fd0.
+    T* Resolve();
+};
+struct Type { bool IsAncestorOf(Type*); };
+extern Type *g_poseType, *g_objectType;          // 019579e8, 01279f44
+struct Transform {
+    char pad0[0x90];
+    Mat world;
+    char padC0[0x250-0xc0];
+    Mat* poses;
+};
+struct PoseMap { char pad0[0x34]; int* ids; };
+struct Owner { char pad0[0x338]; int id; };
+struct Site { Mat* GetMatrix(Mat*); };
+struct Kind {
+    int id;
+    Kind(const Kind&);
+};
+
+#define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
+#define V16(n) V4(n##a) V4(n##b) V4(n##c) V4(n##d)
+struct Actor;
+struct Action {
+    V16(v0) V16(v1) V16(v2) V4(v3) V4(v4)
+    virtual void v56(); virtual void v57(); virtual void v58();
+    virtual bool Active();                       // +ec
+    V4(v5) V4(v6) V4(v7)
+    virtual void v72(); virtual void v73();
+    virtual bool Test(Actor*);                   // +128
+    bool GetState();                             // 0077e230
+};
+struct Actor {
+    V16(v0) V16(v1)
+    virtual void v32(); virtual void v33(); virtual void v34();
+    virtual Mat* GetMatrix(Mat*);                // +8c
+    char pad4[4];
+    Type* type;
+    char padC[0x1c-0xc];
+    Handle<Owner> owner;
+    char pad20[0x60-0x20];
+    Handle<Transform> transform;
+    char pad64[0x80-0x64];
+    int color;
+    char pad84[0xa0-0x84];
+    Handle<PoseMap> poses;
+    char padA4[0xf90-0xa4];
+    Handle<Action> action;
+    Kind GetKind();                              // 00611c90
+    float Scalar(int);                           // 00940b80
+    bool Excluded(Owner*);                       // 007ab1a0
+};
+struct Listener {
+    V16(v0) V4(v1) V4(v2) V4(v3)
+    virtual void v28(); virtual void v29(); virtual void v30();
+    virtual void Select(Action*, int);           // +7c
+    virtual void Notify(Action*, int);           // +80
+};
+struct GameMode { char pad0[0x60]; int mode; };
+struct State { char pad0[0x10d]; bool enabled; };
+extern Listener* g_listener;                     // 0127905c
+extern State* g_state;                           // 01279074
+extern GameMode* g_gameMode;                     // 01277b7c
+struct Curve {
+    V4(v0) V4(v1)
+    virtual void v8(); virtual void v9(); virtual void v10();
+    virtual float Eval(float);
+};
+struct Settings {
+    char pad0[0x345];
+    bool clamp;
+    char pad346[0x34d-0x346];
+    bool local;
+    bool remote;
+    char pad34f;
+    bool usePoint;
+    char pad351[0x380-0x351];
+    float duration;
+    int pad384;
+    unsigned count;
+    int pad38c;
+    unsigned interval;
+    float value;
+    char pad398[0x3cc-0x398];
+    Vec2 axis1, axis2;
+    char pad3dc[0x418-0x3dc];
+    Curve *curve, *altCurve;
+    char pad420[0x438-0x420];
+    int kind;
+    char pad43c[0x458-0x43c];
+    Pair event, timedEvent, altEvent;
+    char pad470[0x4b0-0x470];
+    Pair order, altOrder, extraOrder;
+    __forceinline int Code() const {
+        switch (kind) {
+        case 1: case 2: case 8: return 8;
+        case 3: return 12;
+        case 4: return 19;
+        case 5: return 11;
+        case 6: return 6;
+        case 7: return 7;
+        case 9: return 9;
+        default: return 17;
+        }
+    }
+};
+struct Request {
+    bool usePoint, relative;
+    char pad2;
+    bool hasValue;
+    char pad4;
+    unsigned char pose;
+    bool adjust, overrideValue;
+    unsigned pad8;
+    Handle<Actor> target;
+    int value;
+    Vec3 point, offset;
+    int pad2C;
+    Pair time;
+};
+struct Pending { unsigned id; void* Lookup(); };
+struct Controller;
+struct Event {
+    virtual void v0(); virtual void v1();
+    virtual void Post();
+    virtual void v3(); virtual void v4(); virtual void v5();
+    virtual void SetTarget(int, Actor*, Actor*, Site*, int, Site*, int, int, int);
+    char pad4[0x80];
+    int color;
+    char pad88[0x78];
+    Event(const Pair&, const Kind&, int, int, int, Pending*, int, void(*)());
+    static void* operator new(unsigned);         // 0071e280
+    static void operator delete(void*);
+};
+void EventCallback();                            // 007fc340
+void SnapshotCallback();                         // 008d5e60
+struct Order {
+    virtual void v0(); virtual void v1();
+    virtual void Post();
+    char pad4[0x60-4];
+    Pair time;
+    char pad68[0x78-0x68];
+    float value;
+    char pad7c[0x9e - 0x7c];
+    bool extra, first, randomize;
+    float weight;
+    unsigned fieldA8;
+    bool hasValue;
+    int param;
+    char padB4[0xc0-0xb4];
+    Order(const Pair&, int, int, Mat*, bool, int, int, void(*)()) throw();
+    static void* operator new(unsigned size, void** heap);  // 00401401
+    static void operator delete(void*, void**);
+    static void* operator new(unsigned size) {
+        void* p = Mem_AllocWithTlsHeap(size, g_orderHeap);
+        if (!p) throw std::bad_alloc();
+        return p;
+    }
+    void Load(Controller*, bool, bool, bool, Actor*);   // 008d1370
+    void SetPoint(const Vec3&);                         // 008cf730
+    void SetObject(Actor*, const Vec3&);                // 008cf6e0
+    void SetPose(Actor*, int, const Vec3&);             // 008cf690
+    __forceinline void CopyValue(const Request& request) {
+        if (request.hasValue) {
+            hasValue = true;
+            param = request.value;
+        }
+    }
+};
+unsigned RandomWord();
+void __stdcall ReadValue(unsigned, unsigned, float*);
+void EnterLock();
+void LeaveLock();
+struct Log {
+    char data[12];
+    Log(int, const char*);
+    bool Enabled();
+};
+extern Log* g_recent;
+extern Log* g_late;
+void Print(Log*, const char*, ...);
+template<int N> __forceinline Log* GetLog(Log*& slot) {
+    Log* p=slot;
+    if (!p) {
+        EnterLock();
+        p=slot;
+        if (!p) {
+            static Log channel(N, "weapon:debug");
+            p=slot=&channel;
+        }
+        LeaveLock();
+    }
+    return p;
+}
+
+struct Controller {
+    V16(v0) V16(v1) V16(v2) V4(v3)
+    virtual void v52(); virtual void v53(); virtual void v54();
+    virtual void Finish(int, int);               // +dc
+    char pad4[0x18];
+    Handle<Settings> settings;
+    char pad20[0x360-0x20];
+    Handle<Site> standard;
+    char pad364[0x374-0x364];
+    Handle<Site> secondary;
+    char pad378[0x384-0x378];
+    Handle<Site> alternate;
+    char pad388[0x39c-0x388];
+    float scale;
+    int channel;
+    char pad3a4[0x404-0x3a4];
+    int mode;
+    char pad408[0x427-0x408];
+    bool alt;
+    char pad428[5];
+    bool active;
+    char pad42e[0x438-0x42e];
+    float previous;
+    char pad43c[0x44c-0x43c];
+    Handle<Actor> actor;
+    char pad450[8];
+    float current;
+    unsigned remaining;
+    char pad460[0x48c-0x460];
+    unsigned mask;
+    bool external;
+    char pad491[7];
+    unsigned key1, key2, encoded;
+    char pad4a4[0x504-0x4a4];
+    int index;
+    char pad508[0x514-0x508];
+    Pending pending;
+    char pad518[8];
+    float timer;
+    void ScalePair(Vec2*, Vec2*);                 // 0088d320
+    void Ellipse(Vec2*, Vec2*, Vec3*);            // 00889d20
+    void Orbit(Vec3*);                            // 00889a50
+    void Adjust(float);                           // 0088d090
+    void FireShell(Request* request);
+};
+#undef V4
+#undef V16
+
+// FUNCTION: 008935f0
+void Controller::FireShell(Request* request)
+{
+    Settings* config = settings.Get();
+    Actor* source = actor.Get();
+    if (!source) return;
+
+    Listener* listener = g_listener;
+    listener->Select(source->action.Resolve(), 1);
+    Transform* placement = source->transform.Resolve();
+    Vec3 base(placement->world.pos.x, placement->world.pos.y, placement->world.pos.z);
+    Site* mainSite = mode == 2 ? alternate.Resolve() : standard.Resolve();
+    Site* secondSite = secondary.Resolve();
+    Action* action = source->action.Resolve();
+    Site* site = action && action->Active() && g_gameMode->mode == 1 ? secondSite : mainSite;
+    Vec3 origin;
+    if (request->relative) {
+        origin = request->offset + base;
+    } else {
+        __declspec(align(16)) Mat a, b;
+        origin = (site ? site->GetMatrix(&a) : source->GetMatrix(&b))->pos;
+    }
+    if (action) {
+        int id = source->owner.Resolve()->id;
+        int code = config->Code();
+        InlineString text(L"");
+        GetOrders()->Send(17,source,0,-1,id,-1,0,code,0,&text,0);
+    }
+
+    bool initial = true;
+    bool point = false;
+    bool adjust = request->relative && request->adjust;
+    Actor* target = request->target.Resolve();
+    Actor* posed = 0;
+    Actor* object = 0;
+    // Preserve the local point for the first order before converting it to world space.
+    Vec3 local;
+    if (target) {
+        if (config->local) point = true;
+        if (target->type->IsAncestorOf(g_poseType) && request->pose != 0xff) {
+            posed = target;
+            Transform* transform = target->transform.Resolve();
+            PoseMap* map = target->poses.Resolve();
+            local = request->point;
+            transform->poses[map->ids[request->pose]].Apply(local, request->point);
+        } else if (target->type->IsAncestorOf(g_objectType)) {
+            local = request->point;
+            object = target;
+            target->transform.Resolve()->world.Apply(local, request->point);
+        }
+    } else if (config->local) {
+        initial = false;
+        if (request->usePoint || config->usePoint) {
+            point = true;
+        } else {
+            float amount = source->Scalar(channel);
+            Vec2 p = {0,0}, q = {0,0};
+            ScalePair(&p, &q);
+            p.Scale(amount);
+            q.Scale(amount);
+            Vec2 r = {config->axis1.x*scale*amount, config->axis1.y*scale*amount};
+            Vec2 s = {config->axis2.x*scale*amount, config->axis2.y*scale*amount};
+            __declspec(align(16)) Mat a, b;
+            Mat* m = site ? site->GetMatrix(&a) : source->GetMatrix(&b);
+            Vec3 offset = m->Rotate(DefaultVector());
+            Ellipse(&p, &q, &offset);
+            Ellipse(&r, &s, &offset);
+            request->point = offset + origin;
+        }
+    }
+
+    Vec3 direction = request->point - origin;
+    direction.Normalize();
+    if (adjust) {
+        Vec3 delta = base - origin;
+        delta.y = 0.0f;
+        float d = (float)sqrt((double)delta.LengthSq()) - 0.25f;
+        origin = direction * -d + origin;
+    }
+
+    // The timed and per-request events share their target setup.
+    if (site) {
+        if (config->timedEvent != g_nullKey && (config->duration == 0.0f || !(unsigned char)pending.id)
+            && !pending.Lookup()) {
+            Event* event = new Event(config->timedEvent, source->GetKind(), 3, 0, 0,
+                                     config->duration != 0.0f ? &pending : 0, 0, EventCallback);
+            event->SetTarget(0, source, source, mainSite, 0, secondSite, 0, 1, 0);
+            event->color = source->color;
+            event->Post();
+            active = false;
+            timer = config->duration;
+        }
+        if (channel && config->altEvent != g_nullKey) {
+            Event* event = new Event(config->altEvent, source->GetKind(), 3, 0, 0, 0, 0, EventCallback);
+            event->SetTarget(0, source, source, site, 0, secondSite, 0, 1, 0);
+            event->color = source->color;
+            event->Post();
+        } else if (config->event != g_nullKey) {
+            Event* event = new Event(config->event, source->GetKind(), 3, 0, 0, 0, 0, EventCallback);
+            event->SetTarget(0, source, source, mainSite, 0, secondSite, 0, 1, 0);
+            event->color = source->color;
+            event->Post();
+        }
+    }
+
+    if (config->order != g_nullKey && !source->Excluded(source->owner.Resolve())) {
+        ErrorLog errors;
+        State* state = g_state;
+        if (!config->remote || state->enabled) {
+            unsigned count = config->count;
+            if (count > 1) ++count;
+            index = 0;
+            Actor* associated = posed ? posed : object;
+            for (unsigned i=0; i<count; ++i) {
+                bool mark;
+                if (!remaining) {
+                    remaining = config->interval;
+                    mark = true;
+                } else {
+                    --remaining;
+                    mark = false;
+                }
+                if (adjust) mark = false;
+                Mat matrix;
+                matrix.Identity();
+                Vec3 v = direction;
+                matrix.pos = origin;
+                if (!config->local && state->enabled)
+                    Ellipse(&config->axis1, &config->axis2, &v);
+                if (i) {
+                    Orbit(&v);
+                    Ellipse(&config->axis1, &config->axis2, &v);
+                }
+                Angles angles(v);
+                Vec3 euler(angles.yaw, angles.pitch, 0.0f);
+                matrix.SetAngles(euler);
+                Order* order;
+                if (channel && config->altOrder != g_nullKey) {
+                    order = new (&g_orderHeap) Order(config->altOrder, config->remote ? 1 : 3,
+                                                     0, &matrix, config->kind == 6, 0, 0, SnapshotCallback);
+                } else {
+                    order = new Order(config->order, config->remote ? 1 : 3,
+                                      0, &matrix, config->kind == 6, 0, 0, SnapshotCallback);
+                }
+                order->Load(this, mark, initial, point, associated);
+                order->first = i == 0;
+                if (state->enabled) {
+                    float random = (float)(RandomWord() & 0xffffff)*g_randomScale;
+                    order->randomize = true;
+                    order->weight = random;
+                    if (request->relative && request->overrideValue)
+                        order->value = config->value;
+                }
+
+                Pair now = g_currentTime;
+                if (request->time.Valid() && now.Valid()) {
+                    unsigned latency = now.lo - request->time.lo;
+                    Log* log = latency < 300 ? GetLog<1>(g_recent) : GetLog<2>(g_late);
+                    if (log->Enabled())
+                        Print(log, "FireShell(): genesis time = %08x, current time = %08x, latency = %08x",
+                              request->time.lo, now.lo, latency);
+                    order->time = request->time;
+                }
+                if (posed) {
+                    order->CopyValue(*request);
+                    order->SetPose(posed, request->pose, local);
+                    if (action) {
+                        Action* other = posed->action.Resolve();
+                        int from = source->owner.Resolve()->id;
+                        if (other) {
+                            int to = posed->owner.Resolve()->id;
+                            int code = config->Code();
+                            if (other->GetState() && !other->Test(source)) {
+                                Message text(L"");
+                                GetOrders()->Send(7,posed,source,-1,from,-1,0,code,0,&text,0);
+                            }
+                            {
+                                Message text(L"");
+                                GetOrders()->Send(4,source,posed,-1,to,-1,0,code,0,&text,0);
+                            }
+                            if (other->GetState()) {
+                                Message text(L"");
+                                GetOrders()->Send(3,posed,source,-1,from,-1,0,code,0,&text,0);
+                            }
+                            listener->Notify(action, 1);
+                        }
+                    }
+                } else if (object) {
+                    order->CopyValue(*request);
+                    order->SetObject(object, local);
+                } else if (point) {
+                    order->SetPoint(request->point);
+                }
+                order->Post();
+                posed = 0;
+                object = 0;
+                point = false;
+                initial = false;
+            }
+        }
+
+        if (config->extraOrder != g_nullKey) {
+            Mat matrix;
+            matrix.Identity();
+            Vec3 v = direction;
+            matrix.pos = origin;
+            matrix.BuildFrame(&v,2,1,0);
+            Order* order = new (&g_orderHeap) Order(config->extraOrder, 3, 0, &matrix,
+                                                   config->kind == 6, 0, 0, SnapshotCallback);
+            order->Load(this, true, false, false, 0);
+            order->SetPoint(request->point);
+            order->hasValue = true;
+            order->param = request->value;
+            order->extra = true;
+            order->first = true;
+            order->Post();
+        }
+
+        // Decode the stored float when no external value is in use.
+        float change = 0.0f;
+        float amount;
+        if (external) {
+            ReadValue(key1, key2, &amount);
+        } else {
+            union { unsigned bits; float number; } u;
+            u.bits = (~mask & encoded) | (~encoded & mask);
+            amount = u.number;
+        }
+        if (alt) {
+            if (config->altCurve)
+                change = config->altCurve->Eval((amount < 0.0f ? 0.0f : amount) / 100.0f);
+        } else if (config->curve) {
+            change = config->curve->Eval((amount < 0.0f ? 0.0f : amount) / 100.0f);
+        }
+        if (config->clamp && amount + change < 0.0f) {
+            change = -amount;
+            if (change > 0.0f) change = 0.0f;
+        }
+        Adjust(change);
+        previous = current;
+    }
+    Finish(2,0);
+}

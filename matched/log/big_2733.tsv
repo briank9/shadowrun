@@ -1,0 +1,3 @@
+006d2cc0	74.9	1357	58	default	Projection register allocation, spill offsets and instruction order differ. Both vertex blocks aligned.
+0088aaf0	15.7	974	58	default	Corrected three matrix helper signatures and site layout. First-site reload, stack slots and SSE2 scheduling differ.
+008935f0	16.8	719	12	/O2 /Gy /EHsc /arch:SSE2 /MD	FireShell from debug string, event and order layouts checked, frame 0x30 short and registers differ
