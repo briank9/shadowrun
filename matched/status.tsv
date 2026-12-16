@@ -6414,7 +6414,7 @@ matched/0054f090_Light_Create.cpp	8de559ade00d	0054f090	Light_Create	100.0	40
 matched/0054f0c0_sr_srLight_vf23.cpp	5a8444eee749	0054f0c0	sr::srLight::vf23	100.0	3339
 matched/0054fe00_std_bad_alloc_ctor_dtor.cpp	ca15601b0758	0054fe00	std::bad_alloc::ctor_dtor	100.0	250
 matched/0054ff00_Elemental_Light_vf00.cpp	98ee215ccc44	0054ff00	Elemental::Light::vf00	100.0	33
-matched/0054ff30_Elemental_Light_vf01.cpp	67b131f7f95e	0054ff30	Elemental::Light::vf01	97.4	2383
+matched/0054ff30_Elemental_Light_vf01.cpp	da3778ced33a	0054ff30	Elemental::Light::vf01	99.5	2383
 matched/00550880_Elemental_Light_vf02.cpp	057da368f731	00550880	Elemental::Light::vf02	100.0	787
 matched/00550ba0_Cleanup_DeleteGlobalObj_1279ac4.cpp	094a819ab6e6	00550ba0	Cleanup_DeleteGlobalObj_1279ac4	100.0	29
 matched/00550bd0_Elemental_EnvMap_vf0E.cpp	ea3d1137bc4a	00550bd0	Elemental::EnvMap::vf0E	100.0	3
