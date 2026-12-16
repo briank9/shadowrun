@@ -1,0 +1,5 @@
+00989ac0	0.0	20	0	-	CRT __aullrem, hand-written MASM (ullrem.asm: or eax,eax; div pairs), not compiled C, skipped
+00467ed0	100.0	60	2	default	MATCH: Quat parse via swscanf_s, switch(n){case 3: Euler deg->rad; case 4}; string ptr copied to local first
+00989c10	0.0	10	0	-	CRT __alldiv, hand-written MASM (lldiv.asm), not compiled C, skipped
+00bd8100	0.0	10	0	-	CRT __allrem, hand-written MASM (llrem.asm), not compiled C, skipped
+0049751c	0.0	30	0	-	BOGUS TABLE ENTRY mid-function (inside 00497510 Stream_InitBuffer, real size 196, ends ret 4 at 0x4975d3); not scoreable, skipped
