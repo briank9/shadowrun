@@ -69,7 +69,7 @@ _As of 2026-12-16 19:20 UTC (updated with every claim, renew and batch commit; a
 | who | working on now | batches finished |
 |---|---|---:|
 | FiveDollarBagel | - | 746 |
-| Bryman360 | 1: near_111 | 204 |
+| Bryman360 | 2: havok_001, near_111 | 204 |
 
 ## Latest matches
 
