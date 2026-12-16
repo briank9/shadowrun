@@ -1,0 +1,5 @@
+00b8fe22	100.0	72	3	/O1 /Gy	XUI element transform by mode; min/max on the params (not the locals) keeps both on the x87 stack
+0072005f	0.0	60	0	-	BOGUS TSV ENTRY (mid-instruction-stream body of 00720040, already 100% in matched/00720040_NetMsg_SendConnectRequest.cpp); no file created
+006e0061	0.0	0	0	-	skipped: bogus table entry inside 006e0050 (merged)
+006e0050	62.4	573	55	default	full function (1049 B, merged with bogus 006e0061); i spilled only when Shape() call is duplicated per branch; remaining: slot offsets +4, Shape tail merge/vtable hoist, Sample copy scheduling
+00969950	0.0	60	0	-	skipped: real size 4432 (TSV 346, function runs to 0x96aa10 + jump tables 0x96aa28/0x96aa4c); 3 nested state->anim-id switches + handle resolve, far beyond the ~1 KB batch scope; no file created
