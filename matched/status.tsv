@@ -20448,7 +20448,7 @@ matched/00924170_Class_ReleaseStringRef.cpp	765cff3e535e	00924170	Class_ReleaseS
 matched/00924270_Array_ResetRange0x30.cpp	3ae88bfce328	00924270	Array_ResetRange0x30	100.0	54
 matched/009242b0_Array_CopyRange56.cpp	530c1c33e5d3	009242b0	Array_CopyRange56	100.0	54
 matched/009242f0_RefArray_CopyRetain.cpp	e2f0b3e18492	009242f0	RefArray_CopyRetain	100.0	74
-matched/00924340_sr_HUDBuy_vf14.cpp	38371073a688	00924340	sr::HUDBuy::vf14	98.6	444
+matched/00924340_sr_HUDBuy_vf14.cpp	920b8fc3c2a0	00924340	sr::HUDBuy::vf14	100.0	444
 matched/00924500_Obj_CopyBasicFieldsA.cpp	f7ed6519835c	00924500	Obj_CopyBasicFieldsA	100.0	29
 matched/00924520_Obj_CopyBasicFieldsB.cpp	2e1048f66343	00924520	Obj_CopyBasicFieldsB	100.0	29
 matched/00924590_Vec_ClearAndFree5.cpp	882417a70b07	00924590	Vec_ClearAndFree5	100.0	46
