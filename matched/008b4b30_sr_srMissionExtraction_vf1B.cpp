@@ -1,4 +1,4 @@
-// STATUS: 99.2% only register rotation in the first block's color/done/owner stores and two stack-slot choices in the second block (new temp 0x2c vs 0x28, vtable spill 0x18 vs 0x38) differ
+// STATUS: 99.7% only the first block SetId vcall: ours mov edx,[ebx]; push eax; call edx, original push eax; mov eax,[ebx]; call eax (forms that fix it rotate the following store registers)
 // sr::srMissionExtraction::vf1B(team): for the given team and for the other team, when the team's extraction
 // object is gone, no order is pending and the team id pair is set, creates an OrderFormsrEvent at the team's
 // extraction point; then clears the handles whose objects reached state 6.
@@ -13,7 +13,7 @@ extern float g_Zero;                               // 0xf1b18c
 extern float g_One;                                // 0xf1b190
 struct Color { int v; Color(int c); };             // 0x4e8df0
 
-struct IdTable { int GetValue(int, int, int, int, int, int, int, int); };   // 0x4eb140
+struct IdTable { int GetValue(); };   // 0x4eb140
 struct Game { char pad_0[0x9c]; IdTable ids; };
 extern Game* g_Game;                               // 0x12790c4
 
@@ -25,7 +25,7 @@ struct OrderFormsrEvent {
   virtual void v0(); virtual void v1();
   virtual void Post();
   virtual void v3(); virtual void v4(); virtual void v5();
-  virtual void SetId(int id);
+  virtual void SetId(int id, int, int, int, int, int, int, int, int);
   char pad_4[0x14];
   sr::srMissionCTF* owner;                         // +0x18
   void (__cdecl* done)();                          // +0x1c
@@ -91,12 +91,13 @@ void srMissionExtraction::vf1B(unsigned* which) {
     Vec3* pt = &point[i];
     m.pos.x = pt->x; m.pos.y = pt->y; m.pos.z = pt->z;
     order[i] = new OrderFormsrEvent(&team[i], 3, 3, 0, &m, 0, 0, CTF_OrderCallback);
-    order[i]->SetId(g_Game->ids.GetValue(0, 0, 0, 0, 0, 0, 1, 0));
+    OrderFormsrEvent*& o = order[i];
+    o->SetId(g_Game->ids.GetValue(), 0, 0, 0, 0, 0, 0, 1, 0);
     Color c(0xfe);
-    order[i]->color = c.v;
-    order[i]->done = Extraction_EventDone;
-    order[i]->owner = (sr::srMissionCTF*)this;
-    order[i]->Post();
+    o->color = c.v;
+    o->done = Extraction_EventDone;
+    o->owner = (sr::srMissionCTF*)this;
+    o->Post();
   }
   if (((HRef*)&obj2[1 - i])->Get() == 0 && order2[1 - i] == 0 && !(team2[1 - i] == g_NoTeam)) {
     Mat34 m;
@@ -106,9 +107,9 @@ void srMissionExtraction::vf1B(unsigned* which) {
     Vec3* pt = &point[1 - i];
     m.pos.x = pt->x; m.pos.y = pt->y; m.pos.z = pt->z;
     order2[1 - i] = new OrderFormsrEvent(&team2[1 - i], 3, 3, 0, &m, 0, 0, CTF_OrderCallback);
-    order2[1 - i]->SetId(g_Game->ids.GetValue(0, 0, 0, 0, 0, 0, 1, 0));
-    Color c(0xfe);
-    order2[1 - i]->color = c.v;
+    order2[1 - i]->SetId(g_Game->ids.GetValue(), 0, 0, 0, 0, 0, 0, 1, 0);
+    { Color c(0xfe);
+    order2[1 - i]->color = c.v; }
     order2[1 - i]->done = Extraction_EventDone;
     order2[1 - i]->owner = (sr::srMissionCTF*)this;
     order2[1 - i]->Post();

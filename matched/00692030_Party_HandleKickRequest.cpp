@@ -1,4 +1,4 @@
-// STATUS: 99.2% only regs: 2nd Name() vcall in first log uses edx/eax (orig eax/edx) and IsLeader arg load uses ecx/edx (orig eax); accessors/locals/ref params rotate log2 instead
+// STATUS: MATCH
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -53,6 +53,9 @@ struct Party {
   void HandleKickRequest(KickMsg* m);
 };
 
+
+__forceinline const char* NameOf(Conn* c) { UserId& u = *c->user; return u.Name(); }
+__forceinline UserId& UserOf(Conn* c) { return *c->user; }
 // FUNCTION: 00692030
 void Party::HandleKickRequest(KickMsg* m)
 {
@@ -71,11 +74,11 @@ void Party::HandleKickRequest(KickMsg* m)
     }
     if (p->Enabled1()) {
       const char* t = m->target.Name();
-      const char* f = m->conn->user->Name();
+      const char* f = NameOf(m->conn);
       Log_PrintFormatted(p, "Received PartyRequestKickMessage message from %s, requesting we kick %s", f, t);
     }
   }
-  if (IsLeader(*m->conn->user)) {
+  if (IsLeader(UserOf(m->conn))) {
     if (IsAuthority()) {
       SendLeaveRequest(&m->target);
       static LogSlot* s_p2;

@@ -1,0 +1,3 @@
+00692030	100.0	600	17	default	improved from 99.2%: first-log user name via __forceinline NameOf(Conn* c){UserId& u=*c->user; return u.Name();} + IsLeader(UserOf(m->conn)) forceinline returning UserId&
+005de1d0	99.2	900	30	default	unchanged: len/abs-temp dead-arg-slot swap (0x3c/0x40) ignores Abs form (union order/one union/ptr cast/in-place), Normalize forceinline/hand/ptr-helper, param refs/void*, scopes; ltcg build 5%
+008b4b30	99.7	1500	36	default	improved from 99.2%: GetValue is a no-arg thiscall (ret) and SetId takes 9 args (fixes vtable spill slot); OrderFormsrEvent*& o = order[i] after new fixes block-1 store regs; block-2 Color c in its own {} fixes new-temp slot; left: block-1 SetId vcall target edx vs eax
