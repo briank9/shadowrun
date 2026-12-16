@@ -1,4 +1,4 @@
-// STATUS: 97.4% only the owner-handle store block differs: value/target regs rotated (ours ecx/edx/eax, orig eax/ecx/edx); tried ternary, HRef temp, template SetOwner, reference, inline helpers
+// STATUS: MATCH
 // Adept::Hell::vf0E: under the object lock, appends the target's handle to the owned handle list (std::list
 // push_back) and gives the target this owner's handle; then refreshes the target's mesh and switches its
 // mode (vf6C / vf68) when the stored mode (+0x10c) differs from the mesh's 0x30 flag bits.
@@ -44,6 +44,7 @@ struct Target {
   char pad_8[4];
   Mesh* mesh;                                             // +0xc
   unsigned ownerHandle;                                   // +0x10
+  unsigned Handle() const { return handle; }
 };
 
 inline HRef::HRef(Target* t) { if (t != 0) h = t->handle; else h = 0; }
@@ -55,13 +56,19 @@ struct HList {
   int size;
   ListNode* _Buynode(ListNode* next, ListNode* prev, const HRef& v);   // 0x46c7b0
   void _Incsize(unsigned n);                              // 0x46c390
-  void push_back(const HRef& v) {
-    ListNode* where = head;
-    ListNode* n = _Buynode(where, where->prev, v);
+  static ListNode*& _Prevnode(ListNode* p) { return p->prev; }
+  static ListNode*& _Nextnode(ListNode* p) { return p->next; }
+  struct iterator { ListNode* _Ptr; iterator(ListNode* p) : _Ptr(p) {} ListNode* _Mynode() const { return _Ptr; } };
+  iterator end() { return iterator(head); }
+  iterator insert(iterator _Where, const HRef& _Val) {
+    ListNode* _Pnode = _Where._Mynode();
+    ListNode* _Newnode = _Buynode(_Pnode, _Prevnode(_Pnode), _Val);
     _Incsize(1);
-    where->prev = n;
-    n->prev->next = n;
+    _Prevnode(_Pnode) = _Newnode;
+    _Nextnode(_Prevnode(_Newnode)) = _Newnode;
+    return iterator(_Newnode);
   }
+  void push_back(const HRef& v) { insert(end(), v); }
 };
 
 namespace Adept {

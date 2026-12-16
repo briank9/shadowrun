@@ -1,4 +1,4 @@
-// STATUS: 97.4% temp registers rotated in both log blocks (vcall eax/edx, movzx, second level test); structure exact
+// STATUS: MATCH
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -6,6 +6,8 @@ struct LogObj {
   char fb;
   char pad_c[0x60];
   int f6c;
+  int Th() const { return f6c; }
+  bool On(int lvl) const { return (f9 != 0 || fa != 0 || fb != 0) && lvl >= Th(); }
 };
 
 struct LogSlot {
@@ -17,6 +19,8 @@ struct LogSlot {
     LogObj* o = obj;
     return (o->f9 != 0 || o->fa != 0 || o->fb != 0) && level >= o->f6c;
   }
+  bool Enabled3() const { return obj->On(level); }
+  bool Enabled4() const { LogObj* o = obj; return (o->f9 != 0 || o->fa != 0 || o->fb != 0) && level >= o->Th(); }
   bool Enabled2() const {
     LogObj* o = obj;
     return (o->f9 != 0 || o->fa != 0 || o->fb != 0) && level >= *(volatile int*)&o->f6c;
@@ -82,7 +86,7 @@ void PlayerSpectatorChange::vf02(Stream* s) {
     }
     CritSection_ReleaseRef();
   }
-  if (p->Enabled2()) Log_PrintFormatted(p, "PlayerSpectatorChange - Encode: %s: isSpectator:%d", key.Get(), isSpectator);
+  if (p->Enabled3()) Log_PrintFormatted(p, "PlayerSpectatorChange - Encode: %s: isSpectator:%d", key.Get(), isSpectator);
   s->Ser(&key);
   s->Ser(&isSpectator);
   Player* e = g_players->Find(&key);
