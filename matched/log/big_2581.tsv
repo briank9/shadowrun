@@ -1,0 +1,3 @@
+006d5d70	100.0	42	6	default	Local color source before the intensity reference plus inline ARGB packing fixed the load schedule.
+00857c90	100.0	61	10	default	Real size 1533 (TSV 1521). GameAlloc vectors with _SECURE_SCL=0 and typed legacy pair locals.
+004a0bd0	53.2	249	60	default	Axis loop pointer setup, acceleration branches and SSE scheduling differ (1537 vs 1527 bytes).

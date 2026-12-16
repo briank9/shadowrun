@@ -1,0 +1,3 @@
+00676e10	100.0	47	3	default	Four-byte packing and inline clamp with DirectInput GetDeviceState, unrolled mouse buttons
+0083f080	59.0	233	60	default	Same movement logic, stack slots and SSE2 distance conversions shift path checks, 1509 vs 1505
+0095a400	75.6	248	60	default	Inline inverse multiply with qreal by const reference, dead quaternion w intermediate removed and spills differ, 1471 vs 1507

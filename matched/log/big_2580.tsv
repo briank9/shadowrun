@@ -1,0 +1,2 @@
+00928c50	100.0	62	2	default	Unwind map gives 9 strings and 42 separate bindings. Reverse the chained assignments within each field pair.
+006b7dc0	98.9	294	60	/O2 /Gy /EHsc /arch:SSE2 /MD	Equal 1514 bytes, normalize multiply order and center Z spill. Group endpoints, copy origin, reference direction.
