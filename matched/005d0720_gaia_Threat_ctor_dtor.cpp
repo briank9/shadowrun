@@ -1,4 +1,4 @@
-// STATUS: 97.2% scheduling only: push 0xff vs lea ecx order before first Set, one c0 store placed after the d load
+// STATUS: MATCH
 // gaia::Threat::Threat(int, const Vec3*, int, float)
 extern const float g_zero;
 extern const float g_one;
@@ -10,6 +10,9 @@ struct Vec3 {
 
 struct Mat43 {
   float r[9]; float t[3];
+  __forceinline void Set2(float z, float o, const Vec3& p) {
+    r[0] = o; r[1] = z; r[2] = z; r[3] = z; r[5] = z; { float& q = r[4]; q = o; } r[6] = z; r[7] = z; r[8] = o; t[0] = p.x; t[1] = p.y; t[2] = p.z;
+  }
   __forceinline void Set(float z, float o, const Vec3& p) {
     r[0] = o; r[1] = z; r[2] = z;
     r[3] = z; r[4] = o; r[5] = z;
@@ -24,7 +27,7 @@ struct Hnd {
   int value;
   Hnd* Set(int v);
   Hnd() {}
-  Hnd(int v) { Set(v); }
+  Hnd(int v);
 };
 
 struct Xform {
@@ -93,7 +96,7 @@ Threat::Threat(int a, const Vec3* pos, int c, float d)
   me0.Set(z, o, p);
   m80.Set(z, o, p);
   m110.Set(z, o, p);
-  mb0.Set(z, o, p);
+  mb0.Set2(z, o, p);
   b444 = true;
   b442 = true;
   b443 = true;

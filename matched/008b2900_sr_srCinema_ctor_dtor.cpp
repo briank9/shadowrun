@@ -1,7 +1,37 @@
-// STATUS: 97.2% Volatile iterator reference gives the correct initial stores, handle stack offsets and two test versus cmp instructions differ
+// STATUS: 98.0% real std::set (erase 0x8b2370) + unsigned refcount compare; only stack slots differ: Erase result temp and Resolve copy swapped (orig temp 0x14, this 0x18, copy 0x1c)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <set>
+#include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
+template<class T> class GameAlloc {
+public:
+  typedef T value_type; typedef T* pointer; typedef T& reference;
+  typedef const T* const_pointer; typedef const T& const_reference;
+  typedef unsigned int size_type; typedef int difference_type;
+  template<class U> struct rebind { typedef GameAlloc<U> other; };
+  GameAlloc() throw() {}
+  GameAlloc(const GameAlloc&) throw() {}
+  template<class U> GameAlloc(const GameAlloc<U>&) throw() {}
+  pointer address(reference x) const { return &x; }
+  const_pointer address(const_reference x) const { return &x; }
+  pointer allocate(size_type n) {
+    void* p = Mem_AllocWithTlsHeap(n * sizeof(T), g_heap);
+    if (!p) throw std::bad_alloc();
+    return (pointer)p;
+  }
+  pointer allocate(size_type n, const void*) { return allocate(n); }
+  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, g_heap); }
+  void construct(pointer p, const T& v) { new ((void*)p) T(v); }
+  void destroy(pointer p) { p->~T(); }
+  size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
+};
+template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
+template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
+
 
 struct Object {
   int fields[3];
@@ -30,8 +60,7 @@ struct Handle {
 
   __forceinline ~Handle() {
     Object* obj = Resolve();
-    if (obj && InterlockedDecrement(&obj->refs) == 0)
-      obj->Release();
+    if (obj) { unsigned r = InterlockedDecrement(&obj->refs); if (r == 0) obj->Release(); }
   }
 };
 
@@ -63,21 +92,19 @@ struct IteratorState {
   IteratorState() : cur(0), end(0) {}
 };
 
-struct Tree {
-  int alloc;
-  Node* head;
-  unsigned size;
-  Range* Begin(Range*);
-  struct Iterator { Node* ptr; };
-  Iterator Erase(Iterator, Iterator);
-  __forceinline ~Tree() {
-    Iterator begin = {head->left};
-    Iterator end = {head};
-    Erase(begin, end);
-    Mem_FreeOrRelease(head, g_heap);
-    head = 0;
-    size = 0;
+struct V {
+  char* str;
+  Item* item;
+  long* Rc() const { return (long*)(str - 4); }
+  ~V() {
+    if (str != 0 && InterlockedDecrement(Rc()) == 0)
+      Mem_FreeOrRelease(str - 4, g_heap);
   }
+};
+struct VLess { bool operator()(const V&, const V&) const { return false; } };
+struct Tree : std::set<V, VLess, GameAlloc<V> > {
+  Range* Begin(Range*);
+  Node* Head() { return (Node*)_Myhead; }
 };
 
 struct Pair {
@@ -112,7 +139,7 @@ srCinema::~srCinema() {
   it.owner = owner;
   if (owner) {
     Node* cur = r.cur;
-    Node* end = owner->head;
+    Node* end = owner->Head();
     it.cur = cur;
     it.end = end;
     while (cur != end) {

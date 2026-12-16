@@ -1,0 +1,3 @@
+008b2900	98.0	1500	9	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 97.2%: unsigned r = InterlockedDecrement(); if (r == 0) gives cmp eax,ebx; tree is real std::set (erase 0x8b2370); left: Erase result temp vs Resolve copy stack slots swapped (~170 sink variants)
+005d0720	100.0	500	4	default	improved from 97.2%: r[4] store via ref form after r[5] in last Mat43::Set; Hnd(int) ctor is OUT-OF-LINE (0x4e8df0, as 005f4df0) fixes push/lea order
+00607270	100.0	400	3	default	improved from 97.2%: Vec3 operator- as Vec3 r; r.x=..; return r; (ctor-form return gave swapped xmm square order)

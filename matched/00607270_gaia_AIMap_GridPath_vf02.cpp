@@ -1,10 +1,10 @@
-// STATUS: 97.2% Previous-node distance sums squares in a different XMM order and loads the cost pointer earlier.
+// STATUS: MATCH
 #include <math.h>
 struct Vec3 {
   float x, y, z;
   Vec3() {}
   Vec3 operator-(const Vec3& v) const {
-    return Vec3(x - v.x, y - v.y, z - v.z);
+    Vec3 r; r.x = x - v.x; r.y = y - v.y; r.z = z - v.z; return r;
   }
   float length() const {
     const double height = y;
