@@ -8683,7 +8683,7 @@ matched/005cffb0_gaia_Threat_vf0C.cpp	b9aa55d939c0	005cffb0	gaia::Threat::vf0C	1
 matched/005d0150_gaia_Threat_vf0B.cpp	0dc53882eef4	005d0150	gaia::Threat::vf0B	100.0	39
 matched/005d0380_gaia_Threat_ctor_dtor.cpp	477b50d1a1b5	005d0380	gaia::Threat::ctor_dtor	100.0	212
 matched/005d0460_gaia_Threat_ctor_dtor.cpp	72bfb0678cb3	005d0460	gaia::Threat::ctor_dtor	100.0	699
-matched/005d0720_gaia_Threat_ctor_dtor.cpp	aedf6800696e	005d0720	gaia::Threat::ctor_dtor	97.2	798
+matched/005d0720_gaia_Threat_ctor_dtor.cpp	7dc624ab4501	005d0720	gaia::Threat::ctor_dtor	100.0	798
 matched/005d0a40_Struct_CopyAssign21.cpp	28d6916d31e0	005d0a40	Struct_CopyAssign21	100.0	182
 matched/005d0b00_gaia__Threat__vf00.cpp	1df983a899c6	005d0b00	gaia::Threat::vf00	100.0	123
 matched/005d0b80_gaia_Threat_vf07.cpp	4e53ac7d16e5	005d0b80	gaia::Threat::vf07	100.0	543
@@ -9315,7 +9315,7 @@ matched/006069a0_gaia_AIMap_FlyPath_ctor_dtor.cpp	3b804f7a289b	006069a0	gaia::AI
 matched/00606a40_gaia_AIMap_FlyPath_vf00.cpp	d1791422bb17	00606a40	gaia::AIMap_FlyPath::vf00	100.0	33
 matched/00606a70_gaia_AIMap_FlyPath_vf01.cpp	d80a71de93a0	00606a70	gaia::AIMap_FlyPath::vf01	42.4	1925
 matched/00607200_gaia_AIMap_GridPath_vf03.cpp	bc28fd113d60	00607200	gaia::AIMap_GridPath::vf03	100.0	28
-matched/00607270_gaia_AIMap_GridPath_vf02.cpp	b2e7ba755ab5	00607270	gaia::AIMap_GridPath::vf02	97.2	974
+matched/00607270_gaia_AIMap_GridPath_vf02.cpp	8f5103791f21	00607270	gaia::AIMap_GridPath::vf02	100.0	974
 matched/00607690_Obj_ResetBuffers.cpp	c011833a3463	00607690	Obj_ResetBuffers	100.0	86
 matched/006076f0_gaia_AIMap_GridPath_ctor_dtor.cpp	8e06e913d36e	006076f0	gaia::AIMap_GridPath::ctor_dtor	100.0	129
 matched/00607780_gaia_AIMap_GridPath_ctor_dtor.cpp	bebe88f4e74e	00607780	gaia::AIMap_GridPath::ctor_dtor	100.0	150
@@ -19075,7 +19075,7 @@ matched/008b2740_List_InitSentinel15c.cpp	a91fb0eee7b8	008b2740	List_InitSentine
 matched/008b2770_List_DestroyHead.cpp	493bce7ad538	008b2770	List_DestroyHead	100.0	50
 matched/008b27b0_sr_srCinema_ctor_dtor.cpp	689e11d4071e	008b27b0	sr::srCinema::ctor_dtor	100.0	241
 matched/008b28b0_sr_srCinema_vf19.cpp	b290f817bf1c	008b28b0	sr::srCinema::vf19	100.0	70
-matched/008b2900_sr_srCinema_ctor_dtor.cpp	31a5e619e14b	008b2900	sr::srCinema::ctor_dtor	97.2	509
+matched/008b2900_sr_srCinema_ctor_dtor.cpp	057e6ddee8a3	008b2900	sr::srCinema::ctor_dtor	98.0	509
 matched/008b2b30_sr_srCinema_vf00.cpp	a42c60fd5049	008b2b30	sr::srCinema::vf00	100.0	33
 matched/008b2b60_std_bad_alloc_ctor_dtor.cpp	22cec138ed2c	008b2b60	std::bad_alloc::ctor_dtor	100.0	253
 matched/008b2c60_Global_ReleaseSingletonH.cpp	f09782ba6e59	008b2c60	Global_ReleaseSingletonH	100.0	29
