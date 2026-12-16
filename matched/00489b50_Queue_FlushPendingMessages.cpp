@@ -1,4 +1,4 @@
-// STATUS: 97.7% only `mov ebp,ecx` (copy of log slot for the calls) scheduled before `lea ebx,[edi+0xb0]` instead of after
+// STATUS: MATCH
 struct LogObj {
     char pad_0[9];
     bool f9;
@@ -56,9 +56,8 @@ struct Mgr {
 };
 extern Mgr* g_mgr;          // 0x126de9c
 
-__forceinline void Emit(LogSlot* q, Item* it, LogObj* o)
+__forceinline void Emit(LogSlot* q, const char** nm, Item* it, LogObj* o)
 {
-    const char** nm = &it->name;
     Stream* s = 0;
     if (o->f9 || o->fa || o->fb) {
         s = q->Begin(0x6a);
@@ -74,7 +73,7 @@ __forceinline void LogItem(int i)
 {
     LogObj* o = g_resLog->obj;
     if ((o->f9 || o->fa || o->fb) && g_resLog->level >= o->f6c) {
-        Emit(g_resLog, g_mgr->items[i], o);
+        Emit(g_resLog, &g_mgr->items[i]->name, g_mgr->items[i], o);
     }
 }
 

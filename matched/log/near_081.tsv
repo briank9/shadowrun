@@ -1,0 +1,3 @@
+00489b50	100.0	44	4	-	improved from 97.7%: &it->name passed as an extra Emit param computed at the call site (nmparam), via sink.py
+00469600	100.0	101	5	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 97.7%: 2nd loop as for(;*src;src++) with the copy duplicated in if/else branches (sink.py); real size 343 (TSV 340)
+007263c0	100.0	22	2	-	improved from 97.7%: Resolve returns ((HandleEntry&)e).obj (non-volatile obj read; 00967180 fix) found by 64-variant sink; real size 431 (TSV 425)

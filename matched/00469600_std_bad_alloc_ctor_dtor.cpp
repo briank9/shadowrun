@@ -1,4 +1,4 @@
-// STATUS: 97.7% second loop: original reloads *src right after the ' ' store, ours does add edx,2 first (scheduling)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 extern "C" __declspec(dllimport) int __cdecl wcsncmp(const wchar_t* a, const wchar_t* b, unsigned int n);
@@ -54,10 +54,12 @@ RcWStr* RcWStr::MakeDisplayName()
         const wchar_t* src = s + skip;
         wchar_t* d = buf;
         *d++ = *src++;
-        while (*src != 0) {
-            if ((*src >= L'A' && *src <= L'Z') || (*src >= L'0' && *src <= L'9'))
+        for (; *src != 0; src++) {
+            if ((*src >= L'A' && *src <= L'Z') || (*src >= L'0' && *src <= L'9')) {
                 *d++ = L' ';
-            *d++ = *src++;
+                *d++ = *src;
+            } else
+                *d++ = *src;
         }
         *d = 0;
         *this = buf;

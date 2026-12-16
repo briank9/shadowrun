@@ -1,4 +1,4 @@
-// STATUS: 97.7% loop regs: original keeps resolved obj in edi (test edi,edi) and Ordinal in esi; ours esi/edi with cmp esi,edi (zero reg)
+// STATUS: MATCH
 struct Bitstream {
   void ReadBits(unsigned* v, int n);   // 0x65d610
   void ReadSigned(int* v, int n);      // 0x65da30
@@ -16,7 +16,7 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   e.obj = o; e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == b) return ((HandleEntry&)e).obj;
   return 0;
 }
 
