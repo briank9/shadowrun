@@ -1,0 +1,3 @@
+0073e380	98.8	1500	45	default	unchanged: named User* u = g_users[idx] puts the Moniker src in esi (fixes it) but then flips the two lea &m temps (eax/ecx -> edx/eax), 98.4; ~45 shapes (helpers, ptr->ref wrap, ref ctor, NRVO getter, session helpers) never fix both
+0073e280	98.8	200	3	default	unchanged: same trade-off as 0073e380 (User* u local -> esi src but lea &m regs flip, 98.4)
+00571ab0	98.8	1500	52	default	unchanged: spill-reload order after copy loop only ever (esi,ebp,edi) or, with inline H::operator= / implicit E copy, (edi,esi,ebp); original (esi,edi,ebp) not reached (ptr->ref helper, ResizeKeep, loop forms, nd/c/data locals tried)
