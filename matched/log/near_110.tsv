@@ -1,0 +1,3 @@
+00638130	100.0	10	2	default	improved from 96.7%: returns the out pointer (Node** return, eax reload)
+008c08b0	100.0	18	2	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 96.7%: f34 as member sub-object with zeroing ctor (stored before body); sink.py 4/7 variants matched
+008a99e0	96.8	258	32	default	unchanged: sounds WVec must share the 2nd Vec4 aligned slot (0x64). align(16) WVec fixes every other local but frame +0x10 and sounds lands at 0x34; 20-byte WVec goes to top (frame +0x20); scope/inline-helper/Vec4 array/pair/decl-order variants no effect (sink+idiff)

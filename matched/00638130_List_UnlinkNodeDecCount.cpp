@@ -1,4 +1,4 @@
-// STATUS: 96.7% out-pointer register: original reloads the out slot into eax after the Free call, ours uses ecx
+// STATUS: MATCH
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {
   virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
@@ -15,11 +15,11 @@ struct Node {
 struct List {
   char pad_0[0xc0];
   int count;
-  void List_UnlinkNodeDecCount(Node** out, Node* node);
+  Node** List_UnlinkNodeDecCount(Node** out, Node* node);
 };
 
 // FUNCTION: 00638130
-void List::List_UnlinkNodeDecCount(Node** out, Node* node) {
+Node** List::List_UnlinkNodeDecCount(Node** out, Node* node) {
   Node* next = node->next;
   Node* prev = node->prev;
   prev->next = next;
@@ -28,4 +28,5 @@ void List::List_UnlinkNodeDecCount(Node** out, Node* node) {
   a->Free(node, MemTag(0x18));
   count = count - 1;
   *out = next;
+  return out;
 }

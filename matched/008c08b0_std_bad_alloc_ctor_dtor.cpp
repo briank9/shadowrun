@@ -1,4 +1,4 @@
-// STATUS: 96.7% new MeleeComboHolder: 'or eax,-1' scheduled one store early (before [esi+0x34] store)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
@@ -24,10 +24,10 @@ struct MeleeComboHolder : Anim::BlenderNodeBase {
     char b24, b25;
     struct Pair { int a, b; void Set(int v) { a = v; b = v; } } f28;
     char b30;
-    int f34;
+    struct I { int v; I() : v(0) {} } f34;
     int f38;
     MeleeComboHolder(int a) : Anim::BlenderNodeBase(a) {
-        f34 = 0; f28.Set(-1); b24 = 0; b25 = 0; b30 = 0; f38 = 0;
+        f28.Set(-1); b24 = 0; b25 = 0; b30 = 0; f38 = 0;
     }
     virtual ~MeleeComboHolder();
 };
