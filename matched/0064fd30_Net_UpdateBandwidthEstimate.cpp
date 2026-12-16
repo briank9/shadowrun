@@ -1,5 +1,4 @@
-// STATUS: 73.1% (check.py compares only the 819 bytes in the table; real size 1120, full 1120 bytes verified byte-exact)
-// Net_UpdateBandwidthEstimate: __thiscall on the Net object; four lazily-created bandwidth-test log objects (one guard word).
+// STATUS: MATCH (real size 1120; table rows 00650063/00650075 merged in)
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

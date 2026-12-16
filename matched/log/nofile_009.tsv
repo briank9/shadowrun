@@ -1,0 +1,8 @@
+00671dc0	0.0	40	0	-	inline-asm FPU guard (wait;fnstcw [g] / fldcw around QueryPerformanceCounter and the fild*fmul): same family as 00671bd0/00671c50/00671f90, needs __asm, skipped
+00989d20	0.0	30	0	-	CRT gs_report.c __report_gsfailure: register/segment/pushfd capture is inline __asm in the CRT source, skipped
+00650075	0.0	40	0	-	table fragment inside 0064fd30 (real size 1120, already verified byte-exact in matched/0064fd30_*.cpp); nothing to match here
+0053109a	0.0	200	17	-	table fragment; REAL function 00531090 DirectX::Rasterizer::vf09 (real size 345 = 10+332+3) written in this file and BYTE-EXACT over 345 bytes (matched/scratch/nofile_009_full.py); table fix: merge 0053109a into 00531090. Key: zero loops for(k<16) a[k]=0 -> inline memset pxor+8 movq
+00680054	0.0	160	6	-	table fragment; REAL function 00680020 GameStateTransaction ctor (real size 378) written in this file and BYTE-EXACT over 378 bytes (matched/scratch/nofile_009_full.py); beats matched/00680020_* (18.6%) once the table merges 0x680054 into 0x680020. Template 0067cb80
+00531090	100.0	0	0	-	MATCH at real size 345 (code from the 0053109a fragment; table rows merged)
+00680020	100.0	0	0	-	MATCH at real size 378 (code from the 00680054 fragment; table rows merged)
+0064fd30	100.0	0	0	-	MATCH at real size 1120 (existing file; table rows 00650063/00650075 merged)
