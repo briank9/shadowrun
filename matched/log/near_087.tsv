@@ -1,0 +1,3 @@
+00671900	97.5	1500	11	default	unchanged: lea eax/ecx vs ecx/edx for &frag; sink-confirmed dead end (~200 variants: accessors, ctor/Init forms, wrappers, loop forms, in-file noinline callees, dtors, flags)
+00469d70	100.0	600	8	default	improved from 97.5%: n = strnlen(S(), ...) through inline accessor const char* S() const { return s; } (only at that site)
+00487660	100.0	600	8	default	improved from 97.5%: memset call is the zero-loop idiom: for (int i = n; i < 0x20; i++) ((BYTE*)&key)[i] = 0;

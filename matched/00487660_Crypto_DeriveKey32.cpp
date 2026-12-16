@@ -1,4 +1,4 @@
-// STATUS: 97.5% memset args: size in ecx / ptr in edx, original swaps (edx/ecx); 15 source shapes tried, likely LTCG
+// STATUS: MATCH
 typedef unsigned long DWORD;
 typedef unsigned long ULONG_PTR;
 typedef ULONG_PTR HCRYPTPROV;
@@ -33,8 +33,7 @@ void Crypto_DeriveKey32(const BYTE* data, DWORD len, Key32* out)
   CryptHashData(h, data, len, 0);
   n = 0x20;
   CryptGetHashParam(h, 2, (BYTE*)&key, (DWORD*)&n, 0);
-  if (n < 0x20)
-    memset((BYTE*)&key + n, 0, 0x20 - n);
+  for (int i = n; i < 0x20; i++) ((BYTE*)&key)[i] = 0;
   CryptDestroyHash(h);
   *out = key;
 }
