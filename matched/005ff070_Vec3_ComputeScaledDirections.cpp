@@ -1,4 +1,4 @@
-// STATUS: 99.6% SSE register order on first X normalize and X addition, both 2290 bytes
+// STATUS: MATCH
 #include <math.h>
 
 struct Angles { float pitch, yaw, radius; };
@@ -46,7 +46,7 @@ bool Vec3_ComputeScaledDirections(const Vec3& point, int type, int unused, bool*
         Vec3 step(angle);
         angle.pitch = 0.7853981634f;
         Vec3 slope(angle);
-        step.Normalize();
+        step *= 1.0f / sqrtf(step.LengthSquared());
         slope.Normalize();
         RowTable* rt = *g_world->tables;
         step *= rt->kinds[Index(type)].offset + 1.5f * rt->kinds[Index(type)].range;

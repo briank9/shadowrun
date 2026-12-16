@@ -1,4 +1,4 @@
-// STATUS: 99.6% 530/530 bytes, only final InterlockedDecrement address and push use ecx instead of eax
+// STATUS: MATCH
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
@@ -90,7 +90,7 @@ extern unsigned short g_serial;
 struct Target { unsigned handle; void Assign(Obj* obj); };
 struct JobInfo { int pad0; int pad4; Res* res; int rest[4]; Target* target; };
 struct Job {
-  JobInfo* info;
+  JobInfo* volatile info;
   void Release();               // 0x489100
 };
 
@@ -118,7 +118,8 @@ int __cdecl Job_LoadResource(Job* job) {
     }
     o->serial = ++g_serial;
   }
-  Target* t = job->info->target;
+  ji = job->info;
+  Target* t = ji->target;
   if (t && t->handle == 0) t->Assign(o);
   job->Release();
   return 0;

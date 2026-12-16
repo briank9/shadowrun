@@ -1,4 +1,4 @@
-// STATUS: 99.6% Normalization register pair and final dot-product operand order differ.
+// STATUS: MATCH
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
@@ -29,7 +29,7 @@ struct Vec3 {
         return Vec3((x - o.x), (y - o.y), (z - o.z));
     }
     void Normalize() {
-        float len = Sqrt(x * x + y * y + z * z);
+        const float& len = Sqrt(Dot(*this));
         float inv = (float)(1.0 / len);
         x *= inv;
         y *= inv;

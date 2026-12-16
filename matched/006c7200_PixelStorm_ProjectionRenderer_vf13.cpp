@@ -1,4 +1,4 @@
-// STATUS: 99.6% cursor advance and final triangle U store are reversed at +0x5ac
+// STATUS: MATCH
 #include <math.h>
 #pragma intrinsic(fmod)
 struct Particle {
@@ -29,7 +29,6 @@ struct Vec3 {
 struct Vec2 {
     float u, v;
     Vec2& operator=(const Vec2& a) { u = a.u; v = a.v; return *this; }
-    void Set(float x, float y) { u = x; v = y; }
 };
 struct Vertex {
     Vec3 pos;
@@ -98,9 +97,9 @@ void ProjectionRenderer::vf13(Particle* p, unsigned int color, Params* prm, Vert
     v[2].uv.u = u1;
     v[2].uv.v = v1;
     v[3].uv = v[2].uv;
-    v[4].uv.Set(u0, v1);
-    v[5].uv.u = v[0].uv.u;
+    v[4].uv.u = u0;
+    v[4].uv.v = v1;
+    v[5].uv = v[0].uv;
     *cursor += 6;
-    v[5].uv.v = v[0].uv.v;
 }
 }

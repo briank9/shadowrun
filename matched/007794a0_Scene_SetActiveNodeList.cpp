@@ -1,5 +1,4 @@
-// STATUS: 99.5% one reg choice: original loads *it into ecx (reused for this), ours edx
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -84,7 +83,8 @@ void Scene::SetActiveNodeList(NodeList* l)
     hnd.a = l->hnd.a; hnd.b = l->hnd.b;
     for (NodeVec::iterator it = list->nodes.begin(); it != list->nodes.end(); ++it) {
         for (NodeVec::iterator a = active.begin(); a != active.end(); ++a) {
-            if ((*it)->GetTree()->IsAncestorOf((*a)->GetTree())) {
+            Node* volatile& candidate = *it;
+            if (candidate->GetTree()->IsAncestorOf((*a)->GetTree())) {
                 Node* n = *a;
                 active.erase(a);
                 n->Release();

@@ -1,4 +1,4 @@
-// STATUS: 99.6% eax/ecx/edx rotated in final plan item lookup
+// STATUS: MATCH
 #define V1(n) virtual void n();
 #define V4(n) V1(n##0) V1(n##1) V1(n##2) V1(n##3)
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
@@ -179,7 +179,8 @@ void Ai::Layout_ApplyAdaptiveSize()
     } else {
         started = g_clock->time;
         first->SetState(6);
-        first->Start(plan->items[selection]);
+        int index = selection;
+        first->Start(plan->items[index]);
     }
     mode = 1;
     Ai_SelectTargetState();

@@ -1,4 +1,4 @@
-// STATUS: 99.6% Only four bytes differ at elapsed += dt (xmm0/xmm1 swapped, cvtsd2ss instead of cvtpd2ps).
+// STATUS: MATCH
 #include <math.h>
 
 namespace Anim {
@@ -30,12 +30,13 @@ struct AnimLimitedSpeedBlender : Clip {
     int target, mode;
 
     void UpdateTimedState(bool forward);
-    int vf19(float dt, float* outRate);
+    int vf19(float timeStep, float* outRate);
 };
 
 // FUNCTION: 004acba0
-int AnimLimitedSpeedBlender::vf19(float dt, float* outRate)
+int AnimLimitedSpeedBlender::vf19(float timeStep, float* outRate)
 {
+    const float& dt = timeStep;
     float rate = 0.0f;
     if (!frozen) {
         float v = *input;

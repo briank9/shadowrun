@@ -1,4 +1,4 @@
-// STATUS: 99.6% 3631/3631 bytes. EBX/EBP swapped on the member path and saved ESP slot differs in Join.
+// STATUS: 99.9% One byte differs in Join, where ESP is saved at +0x6c instead of +0x70.
 struct LogObj {
     char pad[9];
     char f9, fa, fb;
@@ -64,7 +64,9 @@ struct Key : Named {
     char b[18];
     void Copy(const Key&);                           // 454dd0
     bool IsEmpty() const;                            // 4089b0
-    bool IsEmptyInline() const { return a[0] || b[0]; }
+    char First() const { return a[0]; }
+    char Second() const { return b[0]; }
+    bool IsEmptyInline() const { return First() || Second(); }
     bool Equals(const Key&) const;                   // 68c880
 };
 struct Address : Named {
