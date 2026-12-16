@@ -1,0 +1,3 @@
+0092cf20	12.6	362	20	default	HUDBuy item list, selection details and price labels, SSE2 scheduling and temporary slots (8148 vs 8472 bytes)
+0092aa20	13.1	269	18	default	HUDBuy menu, two price paths and five rating rows through 0092cf05, SSE2 scheduling and stack slots
+00926850	100.0	499	29	/O2 /Gy /EHsc /arch:SSE2 /MD	HUDBuy versioned layout reader, 9 inlined and 23 out-of-line vector appends, last six share Obj*

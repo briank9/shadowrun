@@ -1,0 +1,2 @@
+009553e0	16.8	528	27	default	AI state, trees and nearby-object lists. Real size 8060 (TSV 7941). Frame 0x1c8 vs 0x1d8, branches and registers differ.
+0047cea0	10.1	365	41	default	Mapped quaternion products and scale ratios. Frame 0x284 vs 0x224, SSE2 spills and scheduling differ.

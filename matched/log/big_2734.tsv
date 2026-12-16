@@ -1,0 +1,2 @@
+006c4c40	10.3	1148	60	default	Particle and nested child updates, frame math and handle release. SSE2 order and stack layout differ
+009316c0	16.0	592	59	default	Eight roster rows, four headers and two icon lists. Original ret ends at 009331e0. Stack slots and SSE2 scheduling differ
