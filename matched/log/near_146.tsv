@@ -1,0 +1,3 @@
+0082bfe0	95.0	1500	11	default	unchanged: esi/ebx swap of player vs audio; ~110 sink variants (x?x:x on player/audio/sound, shared audio var, forceinline Play/Name helpers, scope/if-decl, named name/alt locals) all identical code
+00801b90	100.0	120	2	default	improved from 95.0%: ref-form store on the last zeroed float in inline V2::Zero ({ float& q = y; q = 0.0f; }) moves pop edi after the first store
+004d6850	100.0	300	2	default	improved from 95.0%: named Conn* c = it->first; VoiceSink* sk = c->sink; makes the /GS-shadowed arg load before the vptr chain (eax/edx right)

@@ -1,4 +1,4 @@
-// STATUS: 95.2% only regs swapped: a.m_shapeKey lands in edx and a.m_parent in ebp (original: key ebp, parent edx)
+// STATUS: 98.0% only the first 4 insns: bKey lands in eax and the container vptr in edx (original: bKey edx, vptr eax); Tn(bKey)+Tn(&bContainer) fixed the key/parent ebp/edx swap
 class hkBool {
 public:
     hkBool() {}
@@ -91,10 +91,11 @@ public:
     }
 };
 
+template<class T> inline T Tn(T x){ return x ? x : x; }
 // FUNCTION: 00617e20
 hkBool CollisionFilter::isCollisionEnabled(const hkCollisionInput& input, const hkCdBody& a, const hkCdBody& b, const hkShapeContainer& bContainer, hkShapeKey bKey) const
 {
-    unsigned int infoB = bContainer.getCollisionFilterInfo(bKey);
+    unsigned int infoB = Tn(&bContainer)->getCollisionFilterInfo(Tn(bKey));
     unsigned int infoA;
     if (a.getShapeKey() == (hkShapeKey)-1) {
         infoA = a.getRootCollidable()->m_collisionFilterInfo;

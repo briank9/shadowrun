@@ -1,4 +1,4 @@
-// STATUS: 95.1% Real size 1593 (TSV 1590). Initial zeroing, grid lookup and path check registers differ. Used a compiler barrier to reload width.
+// STATUS: MATCH
 #include <intrin.h>
 #include <float.h>
 
@@ -64,7 +64,7 @@ struct World {
   Grid** grids;
   Grid* GetGrid() { return *grids; }
 };
-extern World* volatile g_world;
+extern World* g_world;
 
 struct Candidate {
   int id;
@@ -92,7 +92,7 @@ inline int Neighbor(int i) { return i == 0 ? 0 : i == 1 ? -1 : 1; }
 // FUNCTION: 005e4e70
 int AIMap::FindCandidate(const Bounds& src, void* context, const PositionList* list, bool* valid, bool all)
 {
-  if (!cellCount) BuildCells();
+  int cc = cellCount; if (cc == 0) BuildCells();
   float best = 0.0f;
   int result = -1;
   if (valid) *valid = false;
@@ -124,8 +124,8 @@ int AIMap::FindCandidate(const Bounds& src, void* context, const PositionList* l
           Candidate* c = &candidates[cells[cell].indices[i]];
           if (!QueryTargetIfEnabled(c, context, pos) && !all) continue;
           if (c->assigned != -1) continue;
-          if (!static_cast<const volatile bool&>(all)) {
-            Grid* grid = g_world->GetGrid();
+          if (!all) {
+            Grid** gp = g_world->grids; Grid* grid = *(gp ? gp : gp);
             if (grid->GetIndexValue(pos) == 0xff1) continue;
           }
           Vec3 diff = src.pos - pos.pos;

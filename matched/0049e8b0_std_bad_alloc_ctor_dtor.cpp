@@ -1,4 +1,4 @@
-﻿// STATUS: 95.3% only the frame is 4 bytes short (orig sub esp,0x3c: an unused 4-byte slot at esp+0x18 below the exception temps); code otherwise identical. Stream dtor removed by LTCG (unwind funclet calls 0x484c20).
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 
@@ -46,8 +46,8 @@ bool BitStreamTest(int n)
     int i;
     for (i = 0; i < n; i++)
         a[i] = Rand_NextWord() % 10 > 4;
-    int bytes = (int)((float)n * 0.125);
-    if (n - bytes * 8 != 0)
+    int bytes = (int)((float)n * 0.125); int rem = n - bytes * 8;
+    if (rem != 0)
         bytes++;
     void* buf = GameNew(bytes);
     IO::Stream s(buf, bytes, 0);

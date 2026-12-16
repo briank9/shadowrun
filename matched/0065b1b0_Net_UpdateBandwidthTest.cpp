@@ -1,4 +1,4 @@
-// STATUS: 95.3% 1108-byte switch, residual register and scheduling differences in logging cases
+// STATUS: 99.2% only case 3: the restoring fldcw is scheduled before the format-string push (orig: after it)
 struct StatusConfig {
     char reserved[0x20c];
     int threshold;
@@ -97,8 +97,8 @@ void Network::UpdateBandwidthTest(const Update& update) {
         }
         client->mask = update.mask;
         client->peers = CountBits(client->mask);
-        __int64 latency = update.latency;
-        client->latency = latency;
+        __int64 latency = update.latency; latency = latency ? latency : latency;
+        { __int64& q = client->latency; q = latency; }
         client->nat = update.nat;
         client->owner->changed = true;
         break;
@@ -109,7 +109,7 @@ void Network::UpdateBandwidthTest(const Update& update) {
             Log(channel, "%s outbound reliable bandwidth = %d",
                     client->Name(), static_cast<int>(bandwidth));
         }
-        __int64 bandwidth = update.bandwidth;
+        __int64 bandwidth = update.bandwidth; bandwidth = bandwidth ? bandwidth : bandwidth;
         client->bandwidth = bandwidth;
         break;
     }
