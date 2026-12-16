@@ -171,7 +171,7 @@ matched/00408270_Wrap_TwoStepCleanup.cpp	06d5d227fff7	00408270	Wrap_TwoStepClean
 matched/004082b0_srPCRenderThread_ctor_dtor.cpp	a9b3493d894d	004082b0	srPCRenderThread::ctor_dtor	100.0	61
 matched/00408300_srPCRenderThread_ctor_dtor.cpp	c96611ad43d0	00408300	srPCRenderThread::ctor_dtor	100.0	11
 matched/00408320_srPCRenderThread_ctor_dtor.cpp	44c8ffac5dd4	00408320	srPCRenderThread::ctor_dtor	100.0	39
-matched/00408350_Scene_ApplyModeFlags.cpp	3b0d309c95f7	00408350	Scene_ApplyModeFlags	97.9	97
+matched/00408350_Scene_ApplyModeFlags.cpp	80fd7adb5a17	00408350	Scene_ApplyModeFlags	100.0	97
 matched/004083d0_LoaderWindow_ThreadProc.cpp	c0e3ec231087	004083d0	LoaderWindow_ThreadProc	100.0	1080
 matched/00408940_Netlib_UserIdentifier_ctor_dtor.cpp	e8dabe4fe2d4	00408940	Netlib::UserIdentifier::ctor_dtor	27.0	37
 matched/004089b0_FUN_004089b0.cpp	290463e5371f	004089b0	FUN_004089b0	100.0	21
@@ -8995,11 +8995,11 @@ matched/005eb980_gaia_AIMap_PositionInfo_ctor_dtor.cpp	4793ea9e4ee7	005eb980	gai
 matched/005ebb90_Score_ComputeByPathCost.cpp	cc874611a6b6	005ebb90	Score_ComputeByPathCost	100.0	210
 matched/005ebc70_w_memmove_s.cpp	880fa6c880e2	005ebc70	w_memmove_s	100.0	56
 matched/005ebcd0_Wrap_Entry8CopyBackward.cpp	34fb519c03e2	005ebcd0	Wrap_Entry8CopyBackward	100.0	43
-matched/005ebd90_Records_CopyFlagBits.cpp	0811b2351e74	005ebd90	Records_CopyFlagBits	97.9	97
+matched/005ebd90_Records_CopyFlagBits.cpp	2b8783a1f48d	005ebd90	Records_CopyFlagBits	100.0	97
 matched/005ebe20_Vec_AssignFromOther.cpp	27cafc15caed	005ebe20	Vec_AssignFromOther	100.0	297
 matched/005ebf50_w_memmove_s.cpp	5bd3a911a612	005ebf50	w_memmove_s	100.0	56
 matched/005ebfa0_Wrap_Forward_005d48e0.cpp	6d7a38b040af	005ebfa0	Wrap_Forward_005d48e0	100.0	41
-matched/005ebfd0_Entry8_CopyForward.cpp	fa7886f30a2e	005ebfd0	Entry8_CopyForward	97.9	97
+matched/005ebfd0_Entry8_CopyForward.cpp	cc5fd407d976	005ebfd0	Entry8_CopyForward	100.0	97
 matched/005ec0c0_Obj_InitIndexTable.cpp	dc6af37b0929	005ec0c0	Obj_InitIndexTable	100.0	195
 matched/005ec190_Obj_CopyTenEntryRecord.cpp	0e0ca0518840	005ec190	Obj_CopyTenEntryRecord	100.0	414
 matched/005ec330_Vector36_Assign.cpp	4bbc7742517d	005ec330	Vector36_Assign	100.0	408

@@ -1,35 +1,35 @@
 # Matching progress
 
-_Updated 2026-12-16 09:50 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-16 09:57 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 21,522 | 24,235 | `██████████████████░░` 88.81% |
-| **Code bytes** | 3,326,276 | 4,947,671 | `█████████████░░░░░░░` 67.23% |
-| Close (90-99.9%) | 539 | | |
+| **Functions** | 21,525 | 24,235 | `██████████████████░░` 88.82% |
+| **Code bytes** | 3,326,567 | 4,947,671 | `█████████████░░░░░░░` 67.24% |
+| Close (90-99.9%) | 536 | | |
 
 ## Over time
 
-![history](history.svg?v=21522)
+![history](history.svg?v=21525)
 
-Recent pace: **11 functions/hour** (at this pace the remaining 2,713 would take ~11 days).
+Recent pace: **11 functions/hour** (at this pace the remaining 2,710 would take ~10 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=21522)
+![by function size](sizes.svg?v=21525)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 2,326 | 2,390 | `███████████████` 97.3% |
 | 16-63 | 7,640 | 8,454 | `██████████████░` 90.4% |
-| 64-127 | 4,681 | 5,041 | `██████████████░` 92.9% |
+| 64-127 | 4,684 | 5,041 | `██████████████░` 92.9% |
 | 128-511 | 5,614 | 6,358 | `█████████████░░` 88.3% |
 | 512-2047 | 1,207 | 1,745 | `██████████░░░░░` 69.2% |
 | 2048+ | 54 | 247 | `███░░░░░░░░░░░░` 21.9% |
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=21522)
+![top contributors](top_contributors.svg?v=21525)
 
 
 ## By game area (largest 25, by name prefix)
@@ -39,7 +39,7 @@ Recent pace: **11 functions/hour** (at this pace the remaining 2,713 would take 
 | `Obj` | 1,338 | 1,510 | `█████████████░░` 88.6% |
 | `std::bad_alloc` | 1,280 | 1,380 | `██████████████░` 92.8% |
 | `Wrap` | 885 | 971 | `██████████████░` 91.1% |
-| `unnamed (FUN_...)` | 558 | 684 | `████████████░░░` 81.6% |
+| `unnamed (FUN_...)` | 559 | 684 | `████████████░░░` 81.7% |
 | `Class` | 562 | 617 | `██████████████░` 91.1% |
 | `Vec` | 455 | 495 | `██████████████░` 91.9% |
 | `List` | 452 | 490 | `██████████████░` 92.2% |
@@ -64,13 +64,13 @@ Recent pace: **11 functions/hour** (at this pace the remaining 2,713 would take 
 
 ## Who is working on what
 
-_As of 2026-12-16 14:54 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-16 14:57 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
 | FiveDollarBagel | - | 746 |
 | Bryman360 | - | 204 |
-| briank9 | 10: near_074, near_075, near_076, near_077, near_080, near_081, near_082, near_083, near_084, near_085 | 0 |
+| briank9 | 9: near_075, near_076, near_077, near_080, near_081, near_082, near_083, near_084, near_085 | 1 |
 
 ## Latest matches
 
@@ -85,8 +85,8 @@ _As of 2026-12-16 14:54 UTC (updated with every claim, renew and batch commit; a
 | [00b9d058](../matched/00b9d058_Stream_AdvancePosition.cpp) | `Stream_AdvancePosition` | 19 |
 | [00427740](../matched/00427740_Wrap_Unk_00427680.cpp) | `Wrap_Unk_00427680` | 20 |
 | [00b9629e](../matched/00b9629e_Msg_HandleListEvents.cpp) | `Msg_HandleListEvents` | 61 |
-| [00b9a3ec](../matched/00b9a3ec_Wrap_ForEachWithCallback.cpp) | `Wrap_ForEachWithCallback` | 19 |
 | [00b86eff](../matched/00b86eff_Wrap_WStringAppendByte.cpp) | `Wrap_WStringAppendByte` | 19 |
+| [00b9a3ec](../matched/00b9a3ec_Wrap_ForEachWithCallback.cpp) | `Wrap_ForEachWithCallback` | 19 |
 | [00497510](../matched/00497510_Stream_InitBuffer.cpp) | `Stream_InitBuffer` | 198 |
 | [00467ed0](../matched/00467ed0_Parse_FloatsDegreesToRad.cpp) | `Parse_FloatsDegreesToRad` | 155 |
 | [00bbd2d0](../matched/00bbd2d0_Mat4_MultiplyAffine.cpp) | `Mat4_MultiplyAffine` | 2284 |
