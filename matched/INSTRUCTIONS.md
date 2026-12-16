@@ -13,6 +13,14 @@ as the function in the game's Shadowrun.exe. Work from the repo root `<repo root
     python3 -I tools/match/info.py <address>            # Ghidra's C guess + the ORIGINAL assembly (the truth)
     python3 -I tools/match/check.py matched/<file>.cpp  # compiles with VS2005 in the VM (~1-3 s), scores it,
                                                         # shows OUR asm vs ORIGINAL asm side by side ('*' = differs)
+    python3 -I tools/match/sink.py matched/<file>.cpp --variants matched/scratch/<batch>_vars.json
+                                                        # scores MANY variants with ONE compile (~40 per VM call,
+                                                        # 432 variants in ~20 s). Variants = JSON list of
+                                                        # {"name": ..., "edits": [["old text", "new text"], ...]};
+                                                        # write a tiny script that generates all permutations /
+                                                        # volatile on-off / operand orders you want to test.
+                                                        # Same scores as check.py. --best-out <path> saves the best.
+                                                        # Use it for any order/form search with more than ~5 tries.
 
 STAY INSIDE THE REPO: never read, write, copy or move anything outside `<repo root>` (no /tmp,
 no home folder, no `cp` to other places). Write only your own files `matched/<address>_<name>.cpp` and your log file. For scratch copies and experiments use
@@ -1021,9 +1029,7 @@ constant-false branch body changes it, so it happens before dead-code removal). 
 - An empty helper used only for the base call's argument goes in its own `{}` block, so its dead slot is reusable
   by a later local (00564510). A call result passed straight to a const int& param shares its slot with a later
   spill; a named `int key` does not (00919c50).
-- BATCH-COMPILE ("sink") TRICK: put many renamed copies of the function (e.g. `struct Sweep { void V1(); ...
-  V60(); }`) in ONE .cpp, compile once, and score each symbol against the original with compare.score - same
-  numbers as check.py, 30-1500 variants per VM compile. Use it for order/permutation searches.
+- BATCH-COMPILE: use tools/match/sink.py (see Tools at the top) for order/permutation searches.
 - DEAD ENDS: x87 ternary min arm layout under /O1 (00b9693a); ctor float-constant preload register (007e1cb0, ~25k
   variants; family 007e0d20/007111e0); SSE2 Vec2 product operand order (00919c50, 00bd3b10); store-vs-push
   scheduling inside call argument setup (007048e0). Lead: 0051cc40/004ed840 - building the 2nd CacheIter via a
