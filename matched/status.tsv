@@ -9890,7 +9890,7 @@ matched/00637e50_Obj_ResetDefaults.cpp	b07119137aa8	00637e50	Obj_ResetDefaults	1
 matched/00637eb0_Obj_CopyStateFromSource.cpp	b82cc904eaf7	00637eb0	Obj_CopyStateFromSource	100.0	49
 matched/00637fb0_File_ProcessNameCheck.cpp	5ef91020ab31	00637fb0	File_ProcessNameCheck	100.0	66
 matched/006380d0_Netlib_CreateMonikerSlot.cpp	e9fc3f9063b2	006380d0	Netlib_CreateMonikerSlot	100.0	96
-matched/00638130_List_UnlinkNodeDecCount.cpp	bb7311cc2cf8	00638130	List_UnlinkNodeDecCount	96.7	61
+matched/00638130_List_UnlinkNodeDecCount.cpp	8faa3c81b175	00638130	List_UnlinkNodeDecCount	100.0	61
 matched/00638170_List_FreeAllNodes_00638170.cpp	3003ca44e083	00638170	List_FreeAllNodes_00638170	100.0	68
 matched/006382c0_NetState_CopyFromPair.cpp	fa4c7b2debae	006382c0	NetState_CopyFromPair	100.0	172
 matched/00638370_Netlib_UserIdentifier_ctor_dtor.cpp	13b6d0e64845	00638370	Netlib::UserIdentifier::ctor_dtor	100.0	138
@@ -19331,7 +19331,7 @@ matched/008c0680_sr_MeleeComboHolder_vf17.cpp	904e00c9ca23	008c0680	sr::MeleeCom
 matched/008c06d0_std_bad_alloc_ctor_dtor.cpp	a72bc2798475	008c06d0	std::bad_alloc::ctor_dtor	100.0	253
 matched/008c07d0_sr_ComboSlot_vf01.cpp	e33c98adba7e	008c07d0	sr::ComboSlot::vf01	100.0	119
 matched/008c0850_sr_ComboSlot_vf02.cpp	cf33bd40a659	008c0850	sr::ComboSlot::vf02	100.0	87
-matched/008c08b0_std_bad_alloc_ctor_dtor.cpp	05e0e63bc4bc	008c08b0	std::bad_alloc::ctor_dtor	96.7	180
+matched/008c08b0_std_bad_alloc_ctor_dtor.cpp	3e1058cc2a2b	008c08b0	std::bad_alloc::ctor_dtor	100.0	180
 matched/008c0970_sr_MeleeComboHolder_vf00.cpp	2e4589c017c6	008c0970	sr::MeleeComboHolder::vf00	100.0	33
 matched/008c09a0_sr_MeleeComboHolder_vf01.cpp	705ecfe58ced	008c09a0	sr::MeleeComboHolder::vf01	100.0	176
 matched/008c0a50_sr_MeleeComboHolder_vf02.cpp	1f4e3edb3edd	008c0a50	sr::MeleeComboHolder::vf02	100.0	128
