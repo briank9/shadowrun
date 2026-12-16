@@ -8422,7 +8422,7 @@ matched/005c15b0_Algo_RotateElements4.cpp	a4cc916ff0ec	005c15b0	Algo_RotateEleme
 matched/005c1670_Mat4_SetIdentityWithTranslation.cpp	0c90ffbd363a	005c1670	Mat4_SetIdentityWithTranslation	100.0	86
 matched/005c16d0_Getter_CountDwords.cpp	feb50138757b	005c16d0	Getter_CountDwords	100.0	25
 matched/005c16f0_gaia_MoverAI_vf89.cpp	ca90e26a0f89	005c16f0	gaia::MoverAI::vf89	100.0	1439
-matched/005c1c90_gaia_MoverAI_vf8A.cpp	2758a038c7e6	005c1c90	gaia::MoverAI::vf8A	96.8	1179
+matched/005c1c90_gaia_MoverAI_vf8A.cpp	dca7021c5f52	005c1c90	gaia::MoverAI::vf8A	98.0	1179
 matched/005c2200_Session_ProcessIfResult.cpp	1ccc937dc524	005c2200	Session_ProcessIfResult	100.0	26
 matched/005c2220_Class_AnyEntryMatches.cpp	70b4d005d22d	005c2220	Class_AnyEntryMatches	100.0	103
 matched/005c2290_Table_ValidateSlotMatch.cpp	ca0547e4a163	005c2290	Table_ValidateSlotMatch	95.9	172
