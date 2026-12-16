@@ -19365,7 +19365,7 @@ matched/008c23d0_Objs_SetWeightOne.cpp	6127688cf09a	008c23d0	Objs_SetWeightOne	1
 matched/008c24b0_sr_WeaponAnimStateEngine_vf1E.cpp	be9687e9883e	008c24b0	sr::WeaponAnimStateEngine::vf1E	100.0	49
 matched/008c24f0_sr_WeaponAnimStateEngine_vf21.cpp	57b5db09eb7d	008c24f0	sr::WeaponAnimStateEngine::vf21	100.0	165
 matched/008c25a0_Obj_FindParentTypeAndGetValue.cpp	c61884ad18a8	008c25a0	Obj_FindParentTypeAndGetValue	100.0	102
-matched/008c2610_Obj_PropagateOwnerField.cpp	b5c98748eb5d	008c2610	Obj_PropagateOwnerField	97.6	368
+matched/008c2610_Obj_PropagateOwnerField.cpp	1f375f389ccb	008c2610	Obj_PropagateOwnerField	100.0	368
 matched/008c2780_sr_WeaponAnimStateEngine_vf20.cpp	e63efa14e80e	008c2780	sr::WeaponAnimStateEngine::vf20	100.0	248
 matched/008c2880_Table_LookupIdValue_7.cpp	95f1d58857a5	008c2880	Table_LookupIdValue_7	100.0	69
 matched/008c28f0_std_bad_alloc_ctor_dtor.cpp	f6807fee0ce5	008c28f0	std::bad_alloc::ctor_dtor	100.0	166
@@ -19409,7 +19409,7 @@ matched/008c54a0_sr_BipedAnimStateEngine_vf00.cpp	1fdeb297f064	008c54a0	sr::Bipe
 matched/008c54d0_sr_srBipedAnimStateEngine_vf1E.cpp	8657cd376906	008c54d0	sr::srBipedAnimStateEngine::vf1E	100.0	49
 matched/008c5510_Wrap_004a4620.cpp	1c49878f5f64	008c5510	Wrap_004a4620	100.0	94
 matched/008c5570_State_IsInActionRange.cpp	32e70999dc4b	008c5570	State_IsInActionRange	67.4	170
-matched/008c5620_Scene_SetOwnerForChildren.cpp	4529b840b3fb	008c5620	Scene_SetOwnerForChildren	97.6	368
+matched/008c5620_Scene_SetOwnerForChildren.cpp	11ccae6908a8	008c5620	Scene_SetOwnerForChildren	100.0	368
 matched/008c57c0_std_bad_alloc_ctor_dtor.cpp	a213c499567f	008c57c0	std::bad_alloc::ctor_dtor	100.0	159
 matched/008c58a0_sr_BipedAnimTransitionState_vf21.cpp	c33a773ead3a	008c58a0	sr::BipedAnimTransitionState::vf21	100.0	131
 matched/008c5930_std_bad_alloc_ctor_dtor.cpp	3d461b3414f4	008c5930	std::bad_alloc::ctor_dtor	100.0	218
