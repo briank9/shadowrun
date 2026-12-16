@@ -13681,7 +13681,7 @@ matched/007452a0_Array_CopyDwordRangeB.cpp	7341f48fc8e0	007452a0	Array_CopyDword
 matched/007452d0_sr_ShellData_vf02.cpp	325149858df6	007452d0	sr::ShellData::vf02	100.0	2930
 matched/00745e50_Session_BuildUserList.cpp	5b4251465bd1	00745e50	Session_BuildUserList	63.1	908
 matched/007461e0_Wrap_Fwd_00745e50.cpp	f33f95a3c62a	007461e0	Wrap_Fwd_00745e50	50.0	32
-matched/00746200_Table_ResolveNamedEntry.cpp	8c560eced013	00746200	Table_ResolveNamedEntry	90.5	563
+matched/00746200_Table_ResolveNamedEntry.cpp	908a1c820b16	00746200	Table_ResolveNamedEntry	99.3	563
 matched/00746440_Class_ForwardToSubobject90.cpp	5d244bf9759c	00746440	Class_ForwardToSubobject90	93.2	44
 matched/00746470_Obj_SelectAndForward.cpp	d77674faf7a1	00746470	Obj_SelectAndForward	100.0	80
 matched/007464c0_Class_SelectAndForwardArray.cpp	949fa20b491f	007464c0	Class_SelectAndForwardArray	100.0	80
