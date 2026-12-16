@@ -1,4 +1,4 @@
-// STATUS: 50.2% Stack frame, dispatcher paths and countdown match. Extra float to double round trip shifts code by one byte. Initial actor register and ratio comparison differ
+// STATUS: 50.8% Stack frame, dispatcher paths and countdown match. Extra float to double round trip shifts code by one byte. Initial actor register and ratio comparison differ | improved from 50.2% by Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;                          // 0x11e86d8
@@ -47,7 +47,7 @@ __forceinline Biped* Resolve(HandleEntry* p, const unsigned& h)
     e.tag = t;
     unsigned __int64 a = e.tag;
     unsigned __int64 b = hh;
-    if (a == b) return e.obj;
+    if (a == b) return ((HandleEntry&)e).obj;
     return 0;
 }
 

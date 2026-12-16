@@ -1,4 +1,4 @@
-// STATUS: 94.5% handle-resolve hand attempt, see hr log
+// STATUS: MATCH Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
 struct Obj {
   char pad_0[0x28];
   bool f;
@@ -13,7 +13,7 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   e.obj = o; unsigned hh = h; e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == b) return ((HandleEntry&)e).obj;
   return 0;
 }
 

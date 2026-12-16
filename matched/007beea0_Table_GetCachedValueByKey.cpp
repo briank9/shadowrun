@@ -1,4 +1,4 @@
-// STATUS: 42.1% only register choice differs: original tests e.obj in eax then copies to ebp (early return via eax); every early-return form const-folds the tail to 0
+// STATUS: MATCH Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
 // Table_GetCachedValueByKey
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
@@ -13,7 +13,7 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == b) return ((HandleEntry&)e).obj;
   return 0;
 }
 

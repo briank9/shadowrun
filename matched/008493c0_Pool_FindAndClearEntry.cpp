@@ -1,4 +1,4 @@
-// STATUS: 94.8% only the resolved pointer lands in ebx directly (original: ecx then mov ebx,ecx before the null test)
+// STATUS: MATCH Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
 struct Obj {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
   virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
@@ -26,7 +26,7 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   e.obj = o; e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == b) return ((HandleEntry&)e).obj;
   return 0;
 }
 

@@ -1,4 +1,4 @@
-// STATUS: 99.2% count for the modulo lands in ebx (o dead) instead of esi (this dead)
+// STATUS: MATCH Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* dst, long exch, long comp);
 
 struct TreeNode { bool IsAncestorOf(void* other); };   // 0x488ca0
@@ -23,7 +23,7 @@ __forceinline Obj* Resolve(HandleEntry* p, const unsigned& h) {
   e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == b) return ((HandleEntry&)e).obj;
   return 0;
 }
 

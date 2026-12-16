@@ -1,4 +1,4 @@
-// STATUS: 68.3% EH state-0 store comes before the member zero stores (original: after); Resolve result in ecx (original: eax then mov ecx,eax)
+// STATUS: 96.1% EH state-0 store comes before the member zero stores (original: after); Resolve result in ecx (original: eax then mov ecx,eax) | improved from 68.3% by Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <new>
@@ -46,7 +46,7 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == b) return ((HandleEntry&)e).obj;
   return 0;
 }
 __forceinline Obj* Resolve2(HandleEntry* p, unsigned h) {

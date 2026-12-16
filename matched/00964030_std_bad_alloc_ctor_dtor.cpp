@@ -1,4 +1,4 @@
-// STATUS: 18.9% different frame register and SSE spills in both transform loops, weight loop stays inline
+// STATUS: 19.0% different frame register and SSE spills in both transform loops, weight loop stays inline | improved from 18.9% by Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
 // Real size 2922 bytes including the bad_alloc throw, TSV 2908.
 #include <math.h>
 #pragma intrinsic(sqrt)
@@ -134,7 +134,7 @@ __forceinline T* Resolve(HandleEntry* p, const unsigned& h)
     e.tag = tag;
     unsigned __int64 a = e.tag;
     unsigned __int64 b = key;
-    if (a == b) return static_cast<T*>(e.obj);
+    if (a == b) return static_cast<T*>(((HandleEntry&)e).obj);
     return 0;
 }
 

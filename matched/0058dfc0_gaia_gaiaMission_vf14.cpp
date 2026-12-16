@@ -1,4 +1,4 @@
-// STATUS: 45.3% structure/calls/EH/stack identical; register allocation differs: original keeps this in ebx and spills the &lists[i] pointer, ours spills this and keeps &lists[i] in ebx (cascades through the inner loop)
+// STATUS: 86.1% structure/calls/EH/stack identical; register allocation differs: original keeps this in ebx and spills the &lists[i] pointer, ours spills this and keeps &lists[i] in ebx (cascades through the inner loop) | improved from 45.3% by Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
@@ -65,7 +65,7 @@ __forceinline Item* Resolve(HandleEntry* p, unsigned h) {
   e.obj = o; e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == b) return ((HandleEntry&)e).obj;
   return 0;
 }
 

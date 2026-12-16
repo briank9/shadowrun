@@ -1,4 +1,4 @@
-// STATUS: 37.4% only diff: original uses a separate xor edi,edi zero for the 64-bit handle compare (known LTCG handle-table shape), so out vector lands in ebp instead of edi
+// STATUS: MATCH Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -16,7 +16,7 @@ __forceinline Obj* Resolve(HandleEntry* p, const unsigned& h) {
   e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == b) return ((HandleEntry&)e).obj;
   return 0;
 }
 

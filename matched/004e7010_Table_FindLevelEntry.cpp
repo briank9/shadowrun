@@ -1,4 +1,4 @@
-// STATUS: 54.6% only diff: original reloads the level param into ebp after the IsTypeTwo call (mov ebp,[esp+0x20]); rest identical
+// STATUS: MATCH Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
 struct Sub {
   int kind;   // +0x2c
   bool IsTypeTwo(unsigned* level);
@@ -23,7 +23,7 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   e.obj = o; e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == b) return ((HandleEntry&)e).obj;
   return 0;
 }
 

@@ -1,4 +1,4 @@
-// STATUS: 74.5% only diff: original loads the resolved parent into eax, tests it there and copies it to ecx (mov ecx,eax); ours keeps it in ecx (tried ~20 shapes: out-params, Active() helpers, Hnd::Get, explicit resolve, LTCG)
+// STATUS: MATCH Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
 // Adept::Entity::vf1B: unregister from the manager (twice if owned by the local owner), clear flags 0x30, then
 // tell the parent (resolved through the handle table) if it has flag 0x300 set.
 struct Entity;
@@ -34,7 +34,7 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   e.obj = o; unsigned hh = h; e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == b) return ((HandleEntry&)e).obj;
   return 0;
 }
 

@@ -1,4 +1,4 @@
-// STATUS: 41.2% loop/compare structure right; tok.s load is sunk (orig loads edi before 2nd resolve stores), found block inline (orig after loop latch), loop alignment pad (ltcg.py removes it)
+// STATUS: 97.2% loop/compare structure right; tok.s load is sunk (orig loads edi before 2nd resolve stores), found block inline (orig after loop latch), loop alignment pad (ltcg.py removes it) | improved from 41.2% by Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 extern void* g_heap;                                     // 0x11e86d8
@@ -32,7 +32,7 @@ __forceinline Shape* Resolve(HandleEntry* p, unsigned h) {
   e.obj = o; e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == b) return ((HandleEntry&)e).obj;
   return 0;
 }
 struct Hnd {

@@ -1,4 +1,4 @@
-// STATUS: 95.9% only esi/edx swapped for the resolved object vs its priority inside the loop
+// STATUS: MATCH Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
 // Pool_FindMaxPriority: walks the handle array (+0x44, count +0x48), resolves each handle through the
 // global handle table and returns the object with the largest priority (+0x54).
 struct Obj { char pad[0x54]; int priority; };
@@ -14,7 +14,7 @@ __forceinline Obj* Resolve(const unsigned& h) {
   e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == b) return ((HandleEntry&)e).obj;
   return 0;
 }
 

@@ -1,4 +1,4 @@
-// STATUS: 60.0% structure, EH states, GS log local, list push_back and handle lookup in place; zero lives in ebp and the resolved object in ebx (orig: ebx zero, ebp object), plus small prologue load order
+// STATUS: 82.2% structure, EH states, GS log local, list push_back and handle lookup in place; zero lives in ebp and the resolved object in ebx (orig: ebx zero, ebp object), plus small prologue load order | improved from 60.0% by Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
 // Connect::ParamErrorBase::ctor_dtor (0x526ae0): loads polymorphic objects from the archive reader while it has
 // data; each object gets the global world (+0x5c), the object behind its handle (+0x60) is appended to the
 // owner's handle list (std::list push_back) and gets the owner's handle (+0x10). A big error log local (GS
@@ -51,7 +51,7 @@ __forceinline Target* ResolveH(HandleEntry* p, unsigned h) {
   e.obj = o; e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == b) return ((HandleEntry&)e).obj;
   return 0;
 }
 

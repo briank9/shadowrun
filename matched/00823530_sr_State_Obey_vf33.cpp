@@ -1,4 +1,4 @@
-// STATUS: 67.7% o/r get edi/ebx swapped (orig o=ebx pushed before the e.obj load, r=edi, ebx kept to the end); 40 shape variants tried
+// STATUS: MATCH Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
 struct HandleEntry { struct HObj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
@@ -20,7 +20,7 @@ __forceinline HObj* Resolve(HandleEntry* p, unsigned h) {
   e.obj = o; unsigned hh = h; e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == b) return ((HandleEntry&)e).obj;
   return 0;
 }
 

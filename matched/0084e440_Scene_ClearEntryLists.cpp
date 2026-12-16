@@ -1,4 +1,4 @@
-// STATUS: 23.6% structure/calls/layout right; l (Lists*) spilled to the stack instead of living in ebp (frame 0x14 vs 0x10), shifting all offsets
+// STATUS: 25.4% structure/calls/layout right; l (Lists*) spilled to the stack instead of living in ebp (frame 0x14 vs 0x10), shifting all offsets | improved from 23.6% by Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -12,7 +12,7 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == b) return ((HandleEntry&)e).obj;
   return 0;
 }
 

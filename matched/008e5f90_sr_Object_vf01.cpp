@@ -1,4 +1,4 @@
-// STATUS: 16.3% stack frame, reserve inlining and register allocation differ across child and channel loops
+// STATUS: 16.3% stack frame, reserve inlining and register allocation differ across child and channel loops | improved from 16.3% by Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <new>
@@ -49,7 +49,7 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   e.obj = o; e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == b) return ((HandleEntry&)e).obj;
   return 0;
 }
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);

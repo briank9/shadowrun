@@ -1,4 +1,4 @@
-// STATUS: 20.3% control flow, calls and field offsets match; SSE2 scheduling of the two inlined 3x4 matrix products differs (original stores each element immediately)
+// STATUS: 28.6% control flow, calls and field offsets match; SSE2 scheduling of the two inlined 3x4 matrix products differs (original stores each element immediately) | improved from 20.3% by Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
 struct Vec3 { float x, y, z; };
 struct Mat {
   Vec3 r0, r1, r2, pos;
@@ -69,7 +69,7 @@ struct HRef {
     if (a == b) r = ((HandleEntry&)e).obj;
     return r != 0;
   }
-  __forceinline Obj* Get() { return e.obj; }
+  __forceinline Obj* Get() { return ((HandleEntry&)e).obj; }
 };
 struct Arg { int a, b, c; };
 

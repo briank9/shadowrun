@@ -1,4 +1,4 @@
-// STATUS: 20.6% structure, frame layout, x87 x-offsets and rolled y-loop match; register/xmm allocation in the loop (0.5 kept in xmm6, x2 reloaded), early i=0, src reload after Get() and effect-call scheduling differ
+// STATUS: 30.9% structure, frame layout, x87 x-offsets and rolled y-loop match; register/xmm allocation in the loop (0.5 kept in xmm6, x2 reloaded), early i=0, src reload after Get() and effect-call scheduling differ | improved from 20.6% by Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
 struct Vec2 { float x, y; };
 struct Effect {
@@ -27,7 +27,7 @@ __forceinline void* Resolve(HandleEntry* p, unsigned h) {
   e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == b) return ((HandleEntry&)e).obj;
   return 0;
 }
 

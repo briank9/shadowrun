@@ -1,4 +1,4 @@
-// STATUS: 99.2% esi and edx exchanged while indexing target list. Real size 1314 bytes (TSV 1308).
+// STATUS: MATCH Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
 #include <math.h>
 #pragma intrinsic(fabs)
 
@@ -82,7 +82,7 @@ __forceinline T* Resolve(HandleEntry* p, const unsigned& h)
     e.tag = tag;
     unsigned __int64 a = e.tag;
     unsigned __int64 b = key;
-    if (a == b) return static_cast<T*>(e.obj);
+    if (a == b) return static_cast<T*>(((HandleEntry&)e).obj);
     return 0;
 }
 
