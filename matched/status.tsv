@@ -21134,7 +21134,7 @@ matched/00978f00_Registry_GetFromHandle.cpp	f85f6281793c	00978f00	Registry_GetFr
 matched/00978f50_Obj_InitRefcountOne.cpp	27db5f1cacb5	00978f50	Obj_InitRefcountOne	100.0	31
 matched/00978f70_Obj_InitWithBounds.cpp	ac7a4cbbcc59	00978f70	Obj_InitWithBounds	100.0	129
 matched/00979000_FUN_00979000.cpp	65fcff926b1d	00979000	FUN_00979000	100.0	1479
-matched/009795d0_Obj_ResetSubsystemArrays.cpp	9b3e883a5b54	009795d0	Obj_ResetSubsystemArrays	97.1	413
+matched/009795d0_Obj_ResetSubsystemArrays.cpp	791d8442dab6	009795d0	Obj_ResetSubsystemArrays	100.0	413
 matched/00979770_Obj_InitFromRefAndFlags.cpp	9e249e9e36bc	00979770	Obj_InitFromRefAndFlags	11.5	61
 matched/009797b0_Map_ModeToCodeAndCall.cpp	8b8d49db8347	009797b0	Map_ModeToCodeAndCall	100.0	160
 matched/00979930_Map_InputTypeToCode.cpp	42357e7f53d2	00979930	Map_InputTypeToCode	100.0	116
