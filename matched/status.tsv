@@ -17522,7 +17522,7 @@ matched/0084efd0_sr_teamp_flag_vf00.cpp	8277b518d38a	0084efd0	sr::teamp_flag::vf
 matched/0084f000_sr_teamp_flag_vf01.cpp	0ea12d17c53a	0084f000	sr::teamp_flag::vf01	100.0	46
 matched/0084f040_std_bad_alloc_ctor_dtor.cpp	45cb059e1c8e	0084f040	std::bad_alloc::ctor_dtor	100.0	248
 matched/0084f140_sr_teamp_flag_vf3B.cpp	047a57a03ffd	0084f140	sr::teamp_flag::vf3B	100.0	133
-matched/0084f1d0_sr_teamp_flag_vf32.cpp	90dba1b8d409	0084f1d0	sr::teamp_flag::vf32	98.6	586
+matched/0084f1d0_sr_teamp_flag_vf32.cpp	39e9daa31dd0	0084f1d0	sr::teamp_flag::vf32	100.0	586
 matched/0084f420_Singleton_DestroyH.cpp	d5ca44c35a52	0084f420	Singleton_DestroyH	100.0	29
 matched/0084f4d0_sr_teamp_cowboy_vf00.cpp	a1c1e12f0fb9	0084f4d0	sr::teamp_cowboy::vf00	100.0	39
 matched/0084f500_sr_teamp_cowboy_vf01.cpp	34a95297afeb	0084f500	sr::teamp_cowboy::vf01	100.0	46
@@ -19663,7 +19663,7 @@ matched/008d8530_sr_srAggregateShape_ctor_dtor.cpp	1ae738c5d0c4	008d8530	sr::srA
 matched/008d8570_sr_srAggregateShape_ctor_dtor.cpp	6cf587c913a3	008d8570	sr::srAggregateShape::ctor_dtor	100.0	82
 matched/008d87d0_std_bad_alloc_ctor_dtor.cpp	f82f3758c75c	008d87d0	std::bad_alloc::ctor_dtor	100.0	253
 matched/008d88d0_sr_srAggregateShape_vf00.cpp	5a2092a6838a	008d88d0	sr::srAggregateShape::vf00	100.0	87
-matched/008d8930_Frustum_TestEntryOutcodes.cpp	d37480496586	008d8930	Frustum_TestEntryOutcodes	98.6	666
+matched/008d8930_Frustum_TestEntryOutcodes.cpp	de33e123efd4	008d8930	Frustum_TestEntryOutcodes	100.0	666
 matched/008d8bd0_Frustum_FilterEntryList.cpp	36d41bae6105	008d8bd0	Frustum_FilterEntryList	100.0	568
 matched/008d93b0_Connect_ParamErrorBase_ctor_dtor.cpp	5b177cb3bc3b	008d93b0	Connect::ParamErrorBase::ctor_dtor	51.6	2219
 matched/008d9c60_List_InsertAfter.cpp	922a4324e06d	008d9c60	List_InsertAfter	100.0	77
