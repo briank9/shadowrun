@@ -148,7 +148,7 @@ int Session::TryEnterState2()
         } while (true);
     }
     if (g_netEnabled && f348 - f340 > 100.0) {
-        Console_WriteLineW(this, L"profile %d", p->name.Decode());
+        Console_WriteLineW(this, L"%s", p->name.Decode());
         f340 = f348;
         f320 = 0xc;
     }

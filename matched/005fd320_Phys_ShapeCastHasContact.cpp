@@ -20,7 +20,7 @@ bool Phys_ShapeCastHasContact(const Vec3* pos, int type)
     v.x = pos->x;
     v.y = pos->y;
     v.z = pos->z;
-    v.y = b * 0.5 + a + 0.05 + v.y;
+    v.y = b * 0.5 + a + 0.05000000074505806 + v.y;
     PhysWorld* w2 = *g_physMgr->world;
     if (w2->CastHasContact(&v)) return true;
     return false;

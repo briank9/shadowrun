@@ -21,7 +21,7 @@ __forceinline LogObj* FragLog()
         GetCS()->Enter();
         p = g_fragLog;
         if (p == 0) {
-            static LogObj s(3, "inbound-fragment");
+            static LogObj s(3, "inbound-fragment-queue");
             p = &s;
             g_fragLog = p;
         }
@@ -66,7 +66,7 @@ InboundFragment* FragOwner::PopFree()
     } else {
         LogObj* p = FragLog();
         if (p->level >= p->cfg->level) {
-            Log_FormatMessage(p, "%s: out of inbound fragments", named->Name());
+            Log_FormatMessage(p, "%s: Out of free InboundFragments!", named->Name());
         }
     }
     return f;

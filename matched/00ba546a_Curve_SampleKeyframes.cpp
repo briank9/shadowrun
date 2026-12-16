@@ -96,7 +96,7 @@ HRESULT __stdcall Curve_SampleKeyframes(IDev* dev, ITex* tex, int nKeys, const K
                 next++;
         }
         float s;
-        if (next == cur || keys[next].pos - keys[cur].pos < 0.0001)
+        if (next == cur || keys[next].pos - keys[cur].pos < 9.999999747378752e-05)
             s = 1.0f;
         else if (t < keys[cur].pos)
             s = 0.0f;

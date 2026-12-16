@@ -10,7 +10,7 @@ struct Vec3 {
 struct Range {
     float a, b, c;
     bool d;
-    Range() : a(1.0f), b(0.0f), c(2.0f), d(false) {}
+    Range() : a(1.0f), b(0.0f), c(-999999.0f), d(false) {}
 };
 
 namespace gaia {
@@ -40,7 +40,7 @@ Bot_Tree::Bot_Tree(int a) : gaia::State(a) {
     field_34 = 1;
     field_40 = Vec3::Max();
     field_2c = 1000.0f;
-    field_4c.b = 0.5f;
+    field_4c.b = 5.0f;
     field_4c.a = 1.0f;
     field_5c = 0.0f;
 }

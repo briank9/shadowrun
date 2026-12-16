@@ -8,7 +8,7 @@ struct JointElement {
 // FUNCTION: 005190e0
 void Adept::JointElement::vf17(int unused)
 {
-    if (Stub_ReturnZero_004811c0(L"no longer supported, RootJointElement should call this functionality directly, without function calls") != 0) {
+    if (Stub_ReturnZero_004811c0(L"ChoppedElements can not have children") != 0) {
         __debugbreak();
     }
 }

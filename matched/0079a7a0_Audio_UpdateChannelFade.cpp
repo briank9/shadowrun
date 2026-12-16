@@ -61,7 +61,7 @@ void Self::UpdateChannelFade()
     if (!t) return;
     Activ* x = o->h2e4.Get();
     if (f1a4 != 0) return;
-    if (t->f984 > 0.05) return;
+    if (t->f984 > 0.05000000074505806) return;
     int i = f1ac + 1;
     float v = 0.0f;
     if (i < 4) {

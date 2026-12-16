@@ -42,7 +42,7 @@ struct Resurrection {
 void Resurrection::vf18() {
   if (enabled) {
     Actor* actor = handle.Get();
-    if (!actor->Check(actor->ref.Get()) || actor->disabled || actor->amount > 0.05) {
+    if (!actor->Check(actor->ref.Get()) || actor->disabled || actor->amount > 0.05000000074505806) {
       active = false;
       Stop();
       return;

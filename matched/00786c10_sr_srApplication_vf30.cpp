@@ -60,6 +60,6 @@ void sr::srApplication::vf30() {
       CritSection_ReleaseRef();
     }
     LogObj* o = p->obj;
-    if ((o->f9 != 0 || o->fa != 0 || o->fb != 0) && p->level >= o->f6c) Log_PrintFormatted(p, "x");
+    if ((o->f9 != 0 || o->fa != 0 || o->fb != 0) && p->level >= o->f6c) Log_PrintFormatted(p, "");
   }
 }

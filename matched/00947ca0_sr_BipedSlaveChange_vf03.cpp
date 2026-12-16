@@ -76,8 +76,8 @@ void BipedSlaveChange::vf03(Stream* s) {
     CritSection_ReleaseRef();
   }
   if (p->Enabled())
-    Log_PrintFormatted(p, "BipedSlaveChange - Decode: entity:%d: slave:%d %s %s :%d",
-                       id, slave, !attach ? L"detach" : L"attach", kind == 1 ? L"tech" : L"magic",
+    Log_PrintFormatted(p, "BipedSlaveChange - Decode: entity:%d: slave:%d transaction:%s inventory:%s :%d",
+                       id, slave, !attach ? L"add" : L"remove", kind == 1 ? L"tech" : L"magic",
                        kind == 1 ? tech : magic);
 }
 }

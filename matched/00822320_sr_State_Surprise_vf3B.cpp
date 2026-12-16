@@ -67,14 +67,14 @@ float State_Surprise::vf3B()
     if (active && al->level > 2)
         return value;
     float dt = (float)o->time - startTime;
-    if (active && dt >= 1.5f && dt < maxDt)
+    if (active && dt >= 0.0f && dt < maxDt)
         return value;
-    if (o->time - lastTime < 2.0)
+    if (o->time - lastTime < 5.0)
         return 0.0f;
     Ctrl* c = o->ctrl;
     if (c->mode == 5 || c->mode == 4)
         return 0.0f;
-    if (!active && (al->level >= 5 || o->time - lastTime < 2.0))
+    if (!active && (al->level >= 5 || o->time - lastTime < 5.0))
         return 0.0f;
     if (c->f18 < minF18)
         return 0.0f;

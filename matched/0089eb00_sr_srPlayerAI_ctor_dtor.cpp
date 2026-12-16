@@ -52,7 +52,7 @@ sr::srPlayerAI* CreatePlayerAI(const PlayerIdentifier* pid, sr::srPlayerAI* p) {
     p->f2e0 = e->v;
   else
     p->f2e0 = 0;
-  Str_Format(&p->name, L"%d", p->id.lo);
+  Str_Format(&p->name, L"playerai%I64x", p->id.lo);
   g_1277b18->Load(p, p->name);
   return p;
 }

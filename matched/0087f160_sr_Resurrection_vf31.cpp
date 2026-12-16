@@ -9,7 +9,7 @@ struct Vec3 {
 inline Vec3 operator*(const Vec3& v, double s) { return Vec3((float)(v.x * s), (float)(v.y * s), (float)(v.z * s)); }
 inline Vec3 operator+(const Vec3& a, const Vec3& b) { return Vec3(a.x + b.x, a.y + b.y, a.z + b.z); }
 
-inline bool IsMax(const Vec3& v) { return v.x == 3.402823466e+38 && v.y == 3.402823466e+38 && v.z == 3.402823466e+38; }
+inline bool IsMax(const Vec3& v) { return v.x == 3.4028234663852886e+38 && v.y == 3.4028234663852886e+38 && v.z == 3.4028234663852886e+38; }
 
 struct Ent {
   void GetPositionWithOffset(Vec3* out);   // 0x7ab420

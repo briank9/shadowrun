@@ -71,7 +71,7 @@ void botPlayer::vf2C(int a)
   if (o) {
     o->v35();
     {
-      RefStr name(L"x");
+      RefStr name(L"");
       g_01277b18->Load(o, name);
     }
     handle = 0;

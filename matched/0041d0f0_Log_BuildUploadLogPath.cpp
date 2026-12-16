@@ -9,8 +9,8 @@ int Ui_SetSmartlinkHudPath()
 {
     wchar_t buf[260];
     Xui_HasSceneClass();
-    wcscpy_s(buf, 260, L"");
-    wcscat_s(buf, 260, L"SmartlinkHUD");
+    wcscpy_s(buf, 260, L"UI_beta\\");
+    wcscat_s(buf, 260, L"SRUploadingLog");
     wcscat_s(buf, 260, L".xur");
     wcscpy_s(g_smartlinkHudPath, 260, buf);
     return 0;

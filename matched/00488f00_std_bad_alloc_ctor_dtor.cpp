@@ -35,5 +35,5 @@ extern ClassData* g_0126e4c4;
 // FUNCTION: 00488f00
 void Init_ClassData_00488f00()
 {
-    g_0126e4c4 = new ClassData(WString(L"ClassData"), 0, 4, 0x1b, 0, 0);
+    g_0126e4c4 = new ClassData(WString(L"Connect::ClassData"), 0, 4, 0x1b, 0, 0);
 }

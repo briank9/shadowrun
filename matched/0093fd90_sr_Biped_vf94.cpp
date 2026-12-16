@@ -50,7 +50,7 @@ void Biped::vf94(int p)
     if (f833 >= 4) return;
     Actor* a = hnds[f833].Get();
     if (IsBelow(p)) return;
-    if (ratio > 0.05) { Notify(4); return; }
+    if (ratio > 0.05000000074505806) { Notify(4); return; }
     if (a != 0 && f832 == 0) {
         SetBit(1, 1);
         a->SetActive(true);

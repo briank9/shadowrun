@@ -68,7 +68,7 @@ void Spew_OpenFile(const String& path)
     String num;
     String name;
     for (int i = 0; i < 0x100; i++) {
-        num.Format("%d", i);
+        num.Format("_%d", i);
         name = base;
         name += num.p;
         name += ext.p;

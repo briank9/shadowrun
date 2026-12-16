@@ -26,7 +26,7 @@ void Layout::BindNamedChildren() {
     Xui_GetValueByName(scene, L"movement", &movement);
     Xui_GetValueByName(scene, L"camera", &camera);
     Xui_GetValueByName(scene, L"actions", &actions);
-    Xui_GetValueByName(scene, L"menu", &other);
+    Xui_GetValueByName(scene, L"hud", &other);
     dst.a = src.a; dst.b = src.b; dst.c = src.c; dst.d = src.d;
     Xui_PropagateToChildrenChecked(scene, movement, movement, movement + 1, 0, 0);
 }

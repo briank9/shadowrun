@@ -52,7 +52,7 @@ void PartyConnection::vf1C(int a1, int a2, int a3, int a4, int a5, NameStr* a6, 
         LogUnlock();
     }
     if (ch->Enabled())
-        Log_FormatMessage(ch, "party connect %s %s %d %s", a6->CStr(), a7->CStr(), a8, a9->CStr());
+        Log_FormatMessage(ch, "Directly joining party at %s, key %s, using %u slots keyed by %s", a6->CStr(), a7->CStr(), a8, a9->CStr());
     UserId* p = a9;
     id = *p;
     f1584 = false;

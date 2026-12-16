@@ -63,7 +63,7 @@ void BipedPositionUpdate::vf05(int a, int b, Ctx* c)
   if ((!f6b0 || !w->paused) && e->active) {
     float r = g_rateTable[rateRow][c->kind].x;
     if (r < c->minRate) r = c->minRate;
-    float rate = r * 1.1;
+    float rate = r * 1.100000023841858;
     e->a->Update(c->time, c->time, (Track*)t28c, rate, 1, 0.0f);
     e->b->Advance(c->time, c->time, (Track*)t29c, rate, 1, 0.0f);
     e->c->Advance(c->time, c->time, (Track*)t2a4, rate, 1, 0.0f);

@@ -43,7 +43,7 @@ void sr::Resurrection::vf3B(char a) {
     if (a != 0) {
         int v = table.LookupValueById();
         Obj* o = ref.ResolvePtr();
-        if (!(o->f984 > 0.05)) {
+        if (!(o->f984 > 0.05000000074505806)) {
             Anim* p = o->arr35c[o->idx].Lookup();
             p->StateTransition(0);
             p = o->arr7fc[o->idx].Lookup();

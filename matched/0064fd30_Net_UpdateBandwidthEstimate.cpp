@@ -102,7 +102,7 @@ void Net::UpdateBandwidthEstimate()
         if (kb != 0) {
             unsigned kg = good;
             if (kg != 0) {
-                if (kb > (unsigned)((float)kg * 0.9)) {
+                if (kb > (unsigned)((float)kg * 0.8999999761581421)) {
                     if (kg > kb)
                         good = kb;
                     if (mode == 2) {

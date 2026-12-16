@@ -68,7 +68,7 @@ void GameConn::Net_HandleRequestVote(VoteMsg* m) {
       }
       CritSection_ReleaseRef();
     }
-    if (p->Enabled()) Log_PrintFormatted(p, "received request vote %d", id);
+    if (p->Enabled()) Log_PrintFormatted(p, "%s: received request vote", id);
   }
   if ((mode == 0 || mode == 1) && IsReady() && !busy) {
     list.Clear();

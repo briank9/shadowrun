@@ -137,16 +137,16 @@ int __cdecl Job_LoadLevelObjects(Job* job) {
     Game* g = g_game;
     if (g->cls->IsA(g_class1)) {
       target = g->player.Get();
-      name = L"a";
+      name = L"mission\\";
       if (target && !target->Name()->IsBlank()) {
         name += *target->Name();
-        name += L"b";
+        name += L"\\";
       }
     }
     break;
   }
   case 0:
-    name = L"c";
+    name = L"worldai\\";
     target = g_target0;
     break;
   }

@@ -14,7 +14,7 @@ bool Anim::IsDoneWithinThreshold() {
     float r = 0.0f;
     float t = 1.0 - fcd0 / (double)fcd4;
     if (t > 0.33f)
-      r = (t - 0.33) / 0.67;
+      r = (t - 0.33000001311302185) / 0.6699999868869781;
     if (fabs(r) <= g_eps)
       return true;
   }

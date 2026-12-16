@@ -42,6 +42,6 @@ const wchar_t* DInput_ErrorToString(long hr);
 void Input_ResolveErrorNameRef(long hr) {
     WOwn w;
     w.Init(FromUtf8(CStr(DXGetErrorStringA(hr))));
-    w.Assign(L"xx");
+    w.Assign(L" : ");
     w.Assign(DInput_ErrorToString(hr));
 }

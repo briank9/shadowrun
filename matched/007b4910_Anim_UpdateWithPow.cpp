@@ -60,7 +60,7 @@ void Anim::Update(float dt) {
     blend = Clamp(blend, 0.0f, 1.0f);
   }
   if (e->curve == 0)
-    curved = 1.0f - (float)pow((double)blend, 2.0);
+    curved = 1.0f - (float)pow((double)blend, 0.75);
   else
     curved = e->curve->Eval(blend);
   curved = Clamp(curved, 0.0f, 1.0f);

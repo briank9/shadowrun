@@ -83,5 +83,5 @@ sr::srResourceManager::srResourceManager()
 {
     f48 = 0.0f;
     g_srResourceManager = this;
-    entries.PushBack(new ResEntry(String("a"), String("b"), 0));
+    entries.PushBack(new ResEntry(String("game"), String("resources"), 0));
 }

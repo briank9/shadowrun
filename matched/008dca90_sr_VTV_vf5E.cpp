@@ -81,7 +81,7 @@ void VTV::vf5E()
         float f = Fraction(v, limit, model->threshold);
         float h, s, light, a;
         Color_RgbToHsv(*(Color*)color, &h, &s, &light, &a);
-        light = (1.0 - f) * 0.2 + f;
+        light = (1.0 - f) * 0.20000000298023224 + f;
         Color out;
         out = Color_HsvToRgb(h, 1.0f, light, a);
         SetColor(out);

@@ -39,7 +39,7 @@ struct Layout {
 void Layout::ProjectRotatedPoints(float x, float y, float w, float h) {
   if (m_flags & 2) {
     D3DXMATRIX scale;
-    float a = m_angle * 3.14159265358979 / 180.0;
+    float a = m_angle * 3.1415927410125732 / 180.0;
     D3DXMatrixRotationZ(&m_xform, a);
     D3DXMatrixScaling(&scale, m_width / w, m_height / h, 0.0f);
     D3DXMatrixMultiply(&m_xform, &m_xform, &scale);

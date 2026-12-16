@@ -34,7 +34,7 @@ void Camera::Anim_StartRotationMode(float angle, float time, int type)
   b232 = true;
   Euler e;
   e.FromMatrix(&mat);
-  float rad = angle * 0.017453292;
+  float rad = angle * 0.01745329238474369;
   int mode;
   switch (type) {
   case 4: mode = 1; break;

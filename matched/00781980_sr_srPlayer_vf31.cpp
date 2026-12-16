@@ -24,7 +24,7 @@ __forceinline LogObj* PlayerLog()
     Log_Lock();
     p = g_playerLog;
     if (p == 0) {
-      static LogObj s(1, "player");
+      static LogObj s(1, "srPlayer:Recovered");
       p = &s;
       g_playerLog = p;
     }
@@ -164,7 +164,7 @@ void srPlayer::vf31(UserId id, int team, void* b8, void* bc, int key, bool fc, U
     const char* c = m_id3.Get();
     const char* t = g_teamNames[m_team];
     int f = f224;
-    Log_Printf(p, "player %s %s %d %s %s", m_id.Get(), m_id2.Get(), f, t, c);
+    Log_Printf(p, "recovered player: %s %s GTAG#%S %s %s", m_id.Get(), m_id2.Get(), f, t, c);
   }
   Registry* r = g_registry;
   if (r && r->Count() > 0) {

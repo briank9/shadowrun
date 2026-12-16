@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // sr::srAI::vf32: runs the MoverAI update, refreshes a timestamp, then (when not busy) updates the range target
-// and ticks timer 0xe when the slot list has id 0xe and the current target is not over the 0.2 threshold.
+// and ticks timer 0xe when the slot list has id 0xe and the current target is not over the 0.20000000298023224 threshold.
 struct Slots { bool Slots_FindMatchingId(const int* id); };   // 0x952b20
 struct Obj1d8 { char pad_0[0x29e]; char flag_29e; };
 struct State184 { int pad_0[2]; int mode; };
@@ -64,7 +64,7 @@ bool srAI::vf32() {
     int id = 0xe;
     if (slots_1d8->Slots_FindMatchingId(&id)) {
       Target* tg = (*(VT**)this)->GetTarget(this, 1);
-      if (tg != 0 && tg->active_4d4 != 0 && !tg->Getter_Flag0x442() && tg->value_460 <= 0.2) {
+      if (tg != 0 && tg->active_4d4 != 0 && !tg->Getter_Flag0x442() && tg->value_460 <= 0.20000000298023224) {
         if (Timer_ShouldRefreshNow(0xe))
           Timer_TryTickInterval(0xe);
       }

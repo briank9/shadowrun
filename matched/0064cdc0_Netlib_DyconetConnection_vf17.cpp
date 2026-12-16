@@ -21,7 +21,7 @@ __forceinline LogObj* DcLog()
         GetCS()->Enter();
         p = g_dcLog;
         if (p == 0) {
-            static LogObj s(1, "dyconet");
+            static LogObj s(1, "dyconet:hive");
             p = &s;
             g_dcLog = p;
         }
@@ -74,7 +74,7 @@ void DyconetConnection::vf17()
 {
     LogObj* p = DcLog();
     if (p->level >= p->cfg->level) {
-        Log_FormatMessage(p, "close %d", id);
+        Log_FormatMessage(p, "%s: initializing distributed state", id);
     }
     List1* a = &holder->owner->l1;
     for (N1* n = a->first; n != a->End(); ) {

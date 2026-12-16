@@ -66,7 +66,7 @@ extern V3Array* g_dirs;
 // FUNCTION: 006cfca0
 void Init_ClassData_006cfca0()
 {
-    g_classData = new TheClassData(WString(L"PixelStorm::Thing"), g_parentClassData, 0xb, 0x1a, 8, (int)g_00f406a0);
+    g_classData = new TheClassData(WString(L"PixelStorm::SquareTubeRenderer"), g_parentClassData, 0xb, 0x1a, 8, (int)g_00f406a0);
     g_dirs = new V3Array(4);
     g_dirs->data[0].Set(0.0f, 0.0f, 1.0f);
     g_dirs->data[1].Set(1.0f, 0.0f, 0.0f);

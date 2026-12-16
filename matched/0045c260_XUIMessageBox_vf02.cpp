@@ -39,9 +39,9 @@ void XUIMessageBox::vf02(int param_2, int param_3) {
     g_currentMsgBox = this;
     g_sceneMgr->SetActiveView(this, 1, 0);
     field_7c = 0;
-    ResolveNamedEntryAndWalk(L"Title", &field_58);
-    ResolveNamedEntryAndWalk(L"Text", &field_5c);
-    ResolveNamedEntryAndWalk(L"Buttons", &field_60);
+    ResolveNamedEntryAndWalk(L"btn_yes", &field_58);
+    ResolveNamedEntryAndWalk(L"btn_no", &field_5c);
+    ResolveNamedEntryAndWalk(L"txt_popup", &field_60);
     if (field_5c != 0) {
         unsigned v = field_5c;
         field_4c = v;

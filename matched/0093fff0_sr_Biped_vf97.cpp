@@ -62,7 +62,7 @@ struct Biped {
 void Biped::vf97(int v)
 {
   if (slot >= 4) return;
-  if (ratio > 0.05) return;
+  if (ratio > 0.05000000074505806) return;
   if (CheckHandleCode33()) return;
   if (!TestBitClear(4)) return;
   SetBitWithTime(4, 1);

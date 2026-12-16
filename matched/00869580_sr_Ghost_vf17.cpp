@@ -147,6 +147,6 @@ void sr::Ghost::vf17(float dt)
     e->py = p->y;
     e->pz = p->z;
   }
-  if ((double)u->timer > 0.05) u->Expire(0);
+  if ((double)u->timer > 0.05000000074505806) u->Expire(0);
   Resurrection::vf17(dt);
 }

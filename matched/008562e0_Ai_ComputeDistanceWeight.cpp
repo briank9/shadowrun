@@ -36,7 +36,7 @@ float __stdcall Ai_ComputeDistanceWeight(Ai* ai, int b, int c, int list, Vec3 po
   if (m > 200.0) w = w * 0.5;
   else if (m > 100.0) w = w * 0.75;
   else if (m < 25.0) w = w * 1.25;
-  else if (m < 50.0) w = w * 1.15;
+  else if (m < 50.0) w = w * 1.149999976158142;
   switch (ai->AverageOverList(list)) {
   case 0: w = w * 0.5; break;
   case 1: w = w * 0.75; break;

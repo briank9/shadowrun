@@ -58,7 +58,7 @@ bool AnimLimitedSpeedBlender::vf21(float t, int wrap, bool skip)
     float rate = 0.0f;
     int idx = Pick(t, &rate);
     float scale = 1.0f;
-    if (!(fabsf(rate) <= 0.0001)) {
+    if (!(fabsf(rate) <= 9.999999747378752e-05)) {
         scale = speed / rate;
         if (scale < 0.25f) scale = 0.25f;
     }
@@ -70,7 +70,7 @@ bool AnimLimitedSpeedBlender::vf21(float t, int wrap, bool skip)
         float phase = clip->GetPhase();
         for (int i = 0; i < count; ++i) {
             Slot* s = items[i];
-            if (idx != i && !(fabsf(s->weight) <= 0.0001))
+            if (idx != i && !(fabsf(s->weight) <= 9.999999747378752e-05))
                 s->clip->SetPhase(phase, 1);
         }
     } else if (mode == 1) {

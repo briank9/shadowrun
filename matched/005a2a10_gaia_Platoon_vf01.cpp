@@ -108,7 +108,7 @@ void Platoon::vf01(Stream* s, unsigned* key, ErrorLog* log) {
     Member* member = Serial_CreateObjectFromClass(s, &errors, 4, g_memberClass);
     if (errors.count > 0) {
       errors.Dump();
-      if (Assert_Fail(L"failed load or save, check spew log")) __debugbreak();
+      if (Assert_Fail(L"failed load, check spew log")) __debugbreak();
     }
     AddMember(member);
     member->SetPlatoon(this);

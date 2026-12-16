@@ -15,9 +15,9 @@ bool Quat_ParseEulerDegrees(const WStr& str, Quat& q)
   switch (swscanf_s(s, L"%g %g %g %g", &q.x, &q.y, &q.z, &q.w)) {
   case 3: {
     Vec3 e;
-    e.x = q.y * 0.017453292519943295;
-    e.y = q.x * 0.017453292519943295;
-    e.z = q.z * 0.017453292519943295;
+    e.x = q.y * 0.01745329238474369;
+    e.y = q.x * 0.01745329238474369;
+    e.z = q.z * 0.01745329238474369;
     Quat r;
     r.FromEuler(e);
     q.x = r.x;

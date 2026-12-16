@@ -93,6 +93,6 @@ void NetConn::HandleBootRequest(BootReq* req)
     } else {
         LAZYLOG(p, g_log4, 2, "dyconet:status")
         if (p->level >= p->cfg->level)
-            Log_FormatMessage(p, "boot request while not connected");
+            Log_FormatMessage(p, "someone is booting us but we are not connected ... ignoring");
     }
 }

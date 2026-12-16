@@ -47,14 +47,14 @@ __forceinline void StartHost(void* a0, void* a1, void* a2, void* a3, const Netli
         LogLock();
         ch = g_hostCh;
         if (!ch) {
-            static LogChannel s_ch(1, "network:host");
+            static LogChannel s_ch(1, "network:status");
             ch = &s_ch;
             g_hostCh = ch;
         }
         LogUnlock();
     }
     if (ch->Enabled())
-        Log_FormatMessage(ch, "hosting %d", GetSession()->id);
+        Log_FormatMessage(ch, "connected to game, %s starting up game as server", GetSession()->id);
     g_netMgr.Start(a0, a1, a2, a3, Tag(0), m);
 }
 

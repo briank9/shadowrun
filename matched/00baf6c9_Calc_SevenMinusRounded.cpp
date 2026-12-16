@@ -8,5 +8,5 @@ struct CalcObj {
 
 // FUNCTION: 00baf6c9
 int CalcObj::Calc_SevenMinusRounded() {
-    return 7 - (int)(f14 * 0.5);
+    return 7 - (int)(f14 * -8.0);
 }

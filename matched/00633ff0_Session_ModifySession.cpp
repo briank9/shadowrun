@@ -83,7 +83,7 @@ void LiveSession::ModifySession(unsigned f)
     if (r != 0x3e5) {
         LogObj* p = GameSessionLog();
         if (p->level >= p->cfg->level) {
-            Log_FormatMessage(p, "XSessionModify failed with error= %08x, extended error= %08x, flags= %08x", r, ov.GetExtendedError(), lastFlags);
+            Log_FormatMessage(p, "Unable to modify session, error = %08x, extended error = %08x, flags = %08x", r, ov.GetExtendedError(), lastFlags);
         }
         ov.Reset();
         flags = reqFlags;

@@ -46,13 +46,13 @@ void Grid::QueryPointTile(const Vec3* pos, Cell* out, bool apply)
         p.y = p.y - mn.y;
         p.z = p.z - mn.z;
         float h = cellH;
-        int iz = (int)((p.z + 0.001) / cellW);
-        int ix = (int)((p.x + 0.001) / cellW);
+        int iz = (int)((p.z + 0.0010000000474974513) / cellW);
+        int ix = (int)((p.x + 0.0010000000474974513) / cellW);
         int t2 = Table_Lookup2DDword(ix % 4, iz % 4);
         int t4 = Table_Get4x4Entry((ix / 4) % 4, (iz / 4) % 4);
         int cx = ix / 16;
         int cz = iz / 16;
-        int iy = (int)((p.y + 0.001) / h);
+        int iy = (int)((p.y + 0.0010000000474974513) / h);
         if (flat == 1)
             iy = 0;
         int idx = GetCellIndex(cx, iy, cz);

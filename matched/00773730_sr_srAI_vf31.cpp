@@ -332,7 +332,7 @@ void sr::srAI::vf31()
   vf31_base();
   Update();
   Target* t = GetTarget();
-  if (t != 0 && t->value > 0.1) {
+  if (t != 0 && t->value > 0.800000011920929) {
     flag = true;
     return;
   }

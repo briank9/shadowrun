@@ -50,7 +50,7 @@ void Biped::vf98(int v)
 {
   if (slot >= 4) return;
   if (IsBelow(v)) return;
-  if (ratio > 0.05) {
+  if (ratio > 0.05000000074505806) {
     Notify(4);
     return;
   }

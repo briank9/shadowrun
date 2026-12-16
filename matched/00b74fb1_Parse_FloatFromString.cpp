@@ -11,7 +11,7 @@ union FloatArg {
 
 // FUNCTION: 00b74fb1
 HRESULT __stdcall Parse_FloatFromString(FloatArg a, void* out) {
-    int n = sscanf(a.s, "%f", &a.f);
+    int n = sscanf(a.s, "%", &a.f);
     if (n < 1) return 0x80300003;
     Store_FloatOut(out, a.f);
     return 0;

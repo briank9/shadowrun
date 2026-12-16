@@ -28,7 +28,7 @@ struct Obj {
   float wfc;
 };
 extern const float g_eps;
-__forceinline int IsReady(Obj* s) { return s->GetType() == 0xe && s->GetValue() > 0.85; }
+__forceinline int IsReady(Obj* s) { return s->GetType() == 0xe && s->GetValue() > 0.8500000238418579; }
 struct Owner {
   char pad_0[0x9ca];
   char b9ca;

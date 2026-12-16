@@ -148,7 +148,7 @@ Actor* Biped::Ai_SelectBestTarget(void* ctx, int exclude) {
         r.cur.Inc();
         if (!restricted) restricted = a->group < 5;
     }
-    if (IsBusy(ctx) || delay > 0.05 || CheckHandle() || cooldown > 0.0f)
+    if (IsBusy(ctx) || delay > 0.05000000074505806 || CheckHandle() || cooldown > 0.0f)
         return 0;
 
     Item* it = head->next;

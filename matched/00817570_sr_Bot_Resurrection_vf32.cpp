@@ -109,7 +109,7 @@ bool sr::Bot_Resurrection::vf32() {
   static Vec3 kInvalid(k_FloatMax, k_FloatMax, k_FloatMax);
   if (dest != kInvalid) {
     float d = Dist_WeightedSquared(&p, &dest);
-    float r = o->owner->f400 * 0.5;
+    float r = o->owner->f400 * 0.699999988079071;
     float r2 = (float)Sq(r);
     if (d > r2) {
       if (o->Fn5bdcd0()->First() == 0) {
@@ -125,7 +125,7 @@ bool sr::Bot_Resurrection::vf32() {
       bool b;
       if ((o->Target() && o->Target()->b440) || o->Find(&p, &b)) {
         t50 = o->time;
-        o->ctl->Start(0.5f, 0, 8);
+        o->ctl->Start(5e+01f, 0, 8);
       }
     }
   }

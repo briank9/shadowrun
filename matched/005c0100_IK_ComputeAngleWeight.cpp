@@ -53,9 +53,9 @@ float Mover::ComputeAngleWeight(bool facing)
     if (yp.dist <= 0.01f)
         yp.pitch = b->heading;
     if (facing) {
-        if (fabsf(AngleDiff(yp.pitch, cur.pitch)) > 2.356194490192345)
+        if (fabsf(AngleDiff(yp.pitch, cur.pitch)) > 2.35619455575943)
             { r = 0.0f; goto out; }
-        if (fabsf(AngleDiff(yp.pitch, cur.pitch)) > 1.5707963267948966)
+        if (fabsf(AngleDiff(yp.pitch, cur.pitch)) > 1.5707963705062866)
             { r = 0.3f; goto out; }
     }
     if (cur.dist < 2.0f) {
@@ -67,22 +67,22 @@ float Mover::ComputeAngleWeight(bool facing)
                 { r = (float)w; goto out; }
             } else {
                 double w = cur.dist / 3.0;
-                if (0.3 > w) w = 0.3;
+                if (0.30000001192092896 > w) w = 0.30000001192092896;
                 { r = (float)w; goto out; }
             }
         }
         if (info->b6d && !info->b6c)
             { r = 0.5f; goto out; }
         float d = fabsf(AngleDiff(yp.pitch, pt.pitch));
-        if (d > 1.5707963267948966) {
+        if (d > 1.5707963705062866) {
             if (d > 2.0943952f)
                 { r = 0.3f; goto out; }
             { r = 0.6f; goto out; }
         }
-        { r = (float)((3.141592653589793 - d) / 3.141592653589793); goto out; }
+        { r = (float)((3.1415927410125732 - d) / 3.1415927410125732); goto out; }
     }
     if (facing) {
-        if (fabsf(AngleDiff(yp.pitch, cur.pitch)) > 0.7853981633974483)
+        if (fabsf(AngleDiff(yp.pitch, cur.pitch)) > 0.7853981852531433)
             r = 0.8f;
     }
 

@@ -94,7 +94,7 @@ humanPlayer::~humanPlayer()
         LogLock();
         ch = g_humanLog;
         if (!ch) {
-            static LogChannel s_ch(1, "human-player");
+            static LogChannel s_ch(1, "humanPlayer:delete");
             ch = &s_ch;
             g_humanLog = ch;
         }
@@ -103,7 +103,7 @@ humanPlayer::~humanPlayer()
     if (ch->Enabled()) {
         const char* sn = g_slotNames[pad100];
         int f = f224;
-        Log_FormatMessage(ch, "destroy %s %s %d %s", name10.Str(), name60.Str(), f, sn);
+        Log_FormatMessage(ch, "created player: %s %s gamerTag %S: %s", name10.Str(), name60.Str(), f, sn);
     }
     Delete(p54c);
     if (HObj* o = Resolve(&g_HandleTable[h2e0 & 0xffff], h2e0)) o->Release();

@@ -33,8 +33,8 @@ void CollidablePositionUpdate::vf05(int a, Src* s, Key* k) {
   Entry* e = &entries[k->idx];
   float m = g_speedTable[row][k->col].s;
   if (m < k->speed) m = k->speed;
-  float t = m * 1.1;
-  t = t + 0.0666;
+  float t = m * 1.100000023841858;
+  t = t + 0.066600002348423;
   e->a->UpdateInterpolation(k->t, k->t, f28c, t, 1, 0.0f);
   e->b->AdvanceKeyframes(k->t, k->t, f2a0, t, 1, 0.0f);
   e->val = val;

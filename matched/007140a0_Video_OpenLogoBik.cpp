@@ -18,6 +18,6 @@ void Init_ConfigureSession(const String& name, int a, int b, int c, int d);
 
 // FUNCTION: 007140a0
 void Credits_PlayMovie(int a) {
-  String s("credits.bik");
+  String s("logo_pc.bik");
   Init_ConfigureSession(s, a, 1, 0x258, 0);
 }

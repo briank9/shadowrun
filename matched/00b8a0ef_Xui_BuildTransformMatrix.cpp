@@ -20,7 +20,7 @@ struct Transform {
 void Transform::Build(float w, float h) {
   if (flags & 2) {
     D3DXMATRIX rot, inv, scale, trans;
-    float a = angle * 3.141592653589793 / 180.0;
+    float a = angle * 3.1415927410125732 / 180.0;
     D3DXMatrixRotationZ(&rot, a);
     D3DXMatrixScaling(&inv, 1.0f / w, 1.0f / h, 1.0f);
     D3DXMatrixScaling(&scale, sx, sy, sz);

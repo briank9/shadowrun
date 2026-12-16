@@ -129,7 +129,7 @@ void Owner::Load() {
   Loaded* l = IO_ConstructStreamAndCall(&id, &log, 4, g_ctx);
   if (log.count > 0) {
     log.Dump();
-    if (Stub_ReturnZero_004811c0(L"load failed"))
+    if (Stub_ReturnZero_004811c0(L"failed load or save, check spew log"))
       __debugbreak();
   }
   list.Clear();
@@ -143,7 +143,7 @@ void Owner::Load() {
     if (!e->Name()->IsBlank()) {
       WS msg;
       msg = *Name();
-      msg.Append("sep");
+      msg.Append("\\");
       msg.Append(e->Name()->Str());
       g_reporter->Report(e, msg);
     }

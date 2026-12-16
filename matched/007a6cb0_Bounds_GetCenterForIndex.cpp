@@ -36,7 +36,7 @@ void Bounds::GetCenter(int i, Vec3& out)
         return;
     }
     int j = i + i;
-    if (rx.data[j] == 3.402823466e+38) {
+    if (rx.data[j] == 3.4028234663852886e+38) {
         out.x = 3.402823466e+38F;
         out.y = 3.402823466e+38F;
         out.z = 3.402823466e+38F;

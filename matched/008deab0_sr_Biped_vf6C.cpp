@@ -128,10 +128,10 @@ struct Biped {
 // FUNCTION: 008deab0
 void Biped::vf6C(Str name, int* outA, int* outB)
 {
-  if (name.FindByPrefix("a").s) {
+  if (name.FindByPrefix("j_").s) {
     Rec* r = FindA(&name);
     if (r) *outA = r->v;
-  } else if (name.FindByPrefix("b").s) {
+  } else if (name.FindByPrefix("s_").s) {
     Rec* r = FindB(&name);
     if (r) *outB = r->v;
   }

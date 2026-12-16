@@ -53,7 +53,7 @@ void AnimStateEngine::vf1D(float dt)
         if (t->state == 6) {
             dt = t->GetTime();
             float a = (float)fabs(dt);
-            if (a <= 0.0001)
+            if (a <= 9.999999747378752e-05)
                 dt = 0.0f;
             cur = t->GetNext();
             t->SetNext(cur);

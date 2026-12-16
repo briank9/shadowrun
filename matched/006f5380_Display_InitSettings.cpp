@@ -28,8 +28,8 @@ struct Display {
         float w = (float)GetSystemMetrics(0);
         float h = (float)GetSystemMetrics(1);
         float r = w / h;
-        float d = (float)(r - 1.6);
-        if (fabsf(d) <= 0.1)
+        float d = (float)(r - 1.600000023841858);
+        if (fabsf(d) <= 0.10000000149011612)
             return 1;
         return 0;
     }

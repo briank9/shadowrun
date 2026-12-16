@@ -33,8 +33,8 @@ static __declspec(noinline) int __stdcall InitFont(Font* f, Face* face, float sc
   f->factor = 3.0f;
   f->flags = flags;
   short* units = &face->units;
-  f->sizeX = (float)(*units * 0.0122);
-  f->sizeY = (float)(*units * 0.0122);
+  f->sizeX = (float)(*units * 0.012199999764561653);
+  f->sizeY = (float)(*units * 0.012199999764561653);
   f->field1c = 0;
   f->c = 0;
   f->a = 0;

@@ -49,14 +49,14 @@ struct AiAgent {
 // FUNCTION: 007d90e0
 void AiAgent::UpdateAlertState(bool on)
 {
-    if (on && f984 > 0.05)
+    if (on && f984 > 0.05000000074505806)
         return;
     alerted = false;
     int key = 0xb;
     Range r = alerts.EqualRange(key);
     if (r.first == r.second)
         return;
-    if (f984 > 0.05)
+    if (f984 > 0.05000000074505806)
         return;
     if (on && f8c8 > 0.0f)
         return;

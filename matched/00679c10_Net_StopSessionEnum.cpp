@@ -39,12 +39,12 @@ void NetSess::StopEnum() {
     CritSect_EnterAddRef();
     p = g_sessLog;
     if (p == 0) {
-      static LogSlot s_slot(1, "network:session");
+      static LogSlot s_slot(1, "network");
       p = &s_slot;
       g_sessLog = p;
     }
     CritSection_ReleaseRef();
   }
-  if (p->Enabled()) Log_PrintFormatted(p, "stop session enum");
+  if (p->Enabled()) Log_PrintFormatted(p, "stoping and clearing session enumeration");
   en.Stop();
 }

@@ -113,7 +113,7 @@ void Ai_StepTowardTarget(AiObj* ai, Actor* actor, Vec3* out) {
   const Vec3& t = ai->Target()->pos;
   Vec3 d(t.x - out->x, 0.0f, t.z - out->z);
   Vec3 step = d.Normalized() * 3.0;
-  step.y += 0.3;
+  step.y += 0.30000001192092896;
   *out += step;
   Brain* br = ai->brain;
   if (Eval(out, br->f178, 0xff3, ai->GetHandle(), *g_game->coll) && actor->Getter_Flag0x442())

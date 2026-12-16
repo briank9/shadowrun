@@ -129,7 +129,7 @@ void HighCapacityEmitterSphere::vf0E(const Frame* f, float t, const Params* prm,
 {
   float radius = RandRange(radiusMin, radiusMax);
   float pitch = RandRange(pitchMin, pitchMax);
-  Angles ang(pitch, Rand01() * 6.2831855, radius);
+  Angles ang(pitch, Rand01() * 6.2831854820251465, radius);
   Vec3 dir(ang);
   Vec3 lp = center + dir;
   if (prm->worldSpace) {

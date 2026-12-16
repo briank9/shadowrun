@@ -68,7 +68,7 @@ unsigned char Culler::TestCandidateScore(Candidate* c) {
     mg->units[unit].GetPos(&b, &a);
     float s = a.y + w;
     s = s + distW * q;
-    if (s - c->base > 0.1)
+    if (s - c->base > 0.10000000149011612)
         return 0;
     return e->IsActive(c->bit);
 }

@@ -8,7 +8,7 @@ struct CellBlock {
 // FUNCTION: 00609cd0
 void Adept::CellBlock::vf29(int a, int b)
 {
-    if (Stub_ReturnZero_004811e0(L"[bhouse] Not Implemented") != 0) {
+    if (Stub_ReturnZero_004811e0(L"Not Implemented") != 0) {
         __debugbreak();
     }
 }

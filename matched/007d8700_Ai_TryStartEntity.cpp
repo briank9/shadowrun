@@ -42,7 +42,7 @@ bool Ai::TryStart(int a, int kind, int arg)
 {
   if (fcd0 > 0.0f) return false;
   if (IsBelow(a)) return false;
-  if (f984 > 0.05) {
+  if (f984 > 0.05000000074505806) {
     Dispatch();
     return false;
   }

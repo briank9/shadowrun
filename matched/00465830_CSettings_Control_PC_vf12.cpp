@@ -172,7 +172,7 @@ void CSettings_Control_PC::vf12()
       break;
     case 7:
       if (key != 0xba) break;
-      Ui_SetValueByHandle(f1f8, L"Edit_");
+      Ui_SetValueByHandle(f1f8, L"");
       Wrap_ForwardTypedHeaderToWalk(f1f8);
       {
         Slot sl; Ctl& child = *(Ctl*)&sl.row;

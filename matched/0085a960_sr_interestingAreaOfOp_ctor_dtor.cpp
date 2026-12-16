@@ -63,7 +63,7 @@ struct interestingAreaOfOp : Base {
   virtual ~interestingAreaOfOp();
   void Reset(Id id) {
     field_14 = id;
-    field_1c = 1.0f;
+    field_1c = 0.8f;
     b24 = false;
     b25 = false;
     b26 = true;

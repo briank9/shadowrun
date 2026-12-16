@@ -54,6 +54,6 @@ void NetBw::SetDynamic()
         GetCS()->Leave();
     }
     if (p->level >= p->cfg->level) {
-        Log_FormatMessage(p, "%s: Bandwidth control set to be dynamic", name);
+        Log_FormatMessage(p, "%s: Bandwidth control set to be dynmanic", name);
     }
 }

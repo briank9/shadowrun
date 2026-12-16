@@ -47,7 +47,7 @@ struct AIMap_PositionInfo {
 // FUNCTION: 005e70c0
 AIMap_PositionInfo::AIMap_PositionInfo(const Block& p, int e_, const Id* pid, short s_) : id(0xff) {
     pos = p;
-    pos.y = (float)(pos.y - p.f9) + 0.15;
+    pos.y = (float)(pos.y - p.f9) + 0.15000000596046448;
     d = p.f3;
     e = e_;
     id = *pid;

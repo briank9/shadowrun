@@ -22,7 +22,7 @@ struct Slope {
 bool Slope::CheckSlopeLimit(int modeA, int modeB)
 {
     if (modeA != 0) {
-        if (y <= 0.0001)
+        if (y <= 9.999999747378752e-05)
             return false;
         if (modeA == 3 && fabsf(a / y) > 0.41421)
             return false;

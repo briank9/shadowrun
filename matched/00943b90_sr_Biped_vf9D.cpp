@@ -59,7 +59,7 @@ struct Biped {
 // FUNCTION: 00943b90
 void Biped::vf9D(unsigned char s, bool force)
 {
-  if (!force && ratio > 0.05) return;
+  if (!force && ratio > 0.05000000074505806) return;
   if (s > 4 && s != 6) return;
   if (s != 7 && s != 6) {
     if (s >= 4) return;

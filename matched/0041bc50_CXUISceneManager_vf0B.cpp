@@ -65,7 +65,7 @@ int CXUISceneManager::vf0B()
     Xui_ReleaseElementRef(L"Vignette4");
     Xui_ReleaseElementRef(L"Vignette5");
     Xui_ReleaseElementRef(L"Vignette6");
-    Xui_ReleaseElementRef(L"SceneUnknown54");
+    Xui_ReleaseElementRef(L"Party");
     Xui_ReleaseElementRef(L"SRNullScreen");
     Xui_ReleaseElementRef(L"Team3ColumnList1");
     Xui_ReleaseElementRef(L"Team3ColumnList2");

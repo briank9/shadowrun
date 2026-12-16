@@ -85,7 +85,7 @@ float Bot_Gust::vf3B()
         float v = (float)o->time;
         if (rnd.Check(&v, 1.0f)) {
             if ((!t->IsAlive() && (!t->b4d6 || ow->b29c) && (!t->b4da || !(25.0 > t->f29c)))
-                || !(0.3926991 > fabsf(t->dir.Get().y))) {
+                || !(0.39269909262657166 > fabsf(t->dir.Get().y))) {
                 if (!t->IsBusy() && !t->b4d9) {
                     if (!MapLookup(*g_world->map, t->Select(), t->i168, t->Facing().Angle()))
                         return 0.0f;

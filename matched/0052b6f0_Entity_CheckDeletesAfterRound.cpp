@@ -24,7 +24,7 @@ __forceinline LogObj* EntityLog()
         Log_Lock();
         p = g_entityLog;
         if (p == 0) {
-            static LogObj s(1, "entity");
+            static LogObj s(1, "cacheclean");
             p = &s;
             g_entityLog = p;
         }
@@ -69,7 +69,7 @@ bool Entity::CheckDeletesAfterRound()
     Target* t = Resolve(&g_HandleTable[h & 0xffff], h);
     LogObj* p = EntityLog();
     if ((p->cfg->on9 || p->cfg->onA || p->cfg->onB) && p->level >= p->cfg->level)
-        Log_Printf(p, "entity %d %d %p %d", a20, a24, t, (unsigned short)(h >> 16));
+        Log_Printf(p, "Entity::DeletesAfterRound %016I64X, %08x : %08x", a20, a24, t, (unsigned short)(h >> 16));
     if (t == 0)
         return true;
     return ((flags & 8) ? flags >> 3 : t->flags) & 1;

@@ -20,7 +20,7 @@ __forceinline LogChannel* GetPartyChannel(LogChannel* ch)
         LogLock();
         ch = g_partyCh;
         if (!ch) {
-            static LogChannel s_ch(1, "party");
+            static LogChannel s_ch(1, "PartyClient");
             ch = &s_ch;
             g_partyCh = ch;
         }

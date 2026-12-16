@@ -64,6 +64,6 @@ void EntityAlignmentChange::vf03(Stream* s) {
     }
     CritSection_ReleaseRef();
   }
-  if (p->Enabled()) Log_PrintFormatted(p, "EntityAlignmentChange Decode: %d %s", id, name);
+  if (p->Enabled()) Log_PrintFormatted(p, "EntityAlignmentChange Decode: %d:%d", id, name);
 }
 }

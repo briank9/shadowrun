@@ -31,7 +31,7 @@ void Camera::Camera_SetEulerAndMode(float angle, float time, int type)
   b230 = true;
   Euler e;
   e.FromMatrix(&mat);
-  float rad = angle * 0.017453292;
+  float rad = angle * 0.01745329238474369;
   int mode;
   switch (type) {
   case 4: mode = 1; break;

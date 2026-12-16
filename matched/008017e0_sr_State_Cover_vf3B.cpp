@@ -79,7 +79,7 @@ float State_Cover::vf3B()
     if (b28 && f94 > o->d30 && t->w16c == wfc)
       return f2c;
     if (t != 0 && t->i4c8 == 0) {
-      if ((t->ft.Check(o->Key()) && t->f460 < 0.8) || !t->b148) {
+      if ((t->ft.Check(o->Key()) && t->f460 < 0.800000011920929) || !t->b148) {
         if (!o->CheckDist(t->Select() + 0x24))
           return f2c;
       }

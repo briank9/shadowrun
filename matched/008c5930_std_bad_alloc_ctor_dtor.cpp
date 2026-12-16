@@ -50,7 +50,7 @@ struct StateEngine : StateBase {
   float f70;
   bool b74;
   int x78;
-  StateEngine(int a) : StateBase(a) { x78 = 0; f70 = 1.0f; b74 = false; }
+  StateEngine(int a) : StateBase(a) { x78 = 0; f70 = 1.5707964f; b74 = false; }
 };
 
 // FUNCTION: 008c5930

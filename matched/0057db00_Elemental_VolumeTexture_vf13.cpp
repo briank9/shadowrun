@@ -16,7 +16,7 @@ int VolumeTexture::vf13() {
     int bits = Texture_FourCCToBlockSize(fourcc);
     int bytes = depth * height * width * bits / 8;
     if (levels != 1)
-        bytes = int(float(bytes) * 1.142853);
+        bytes = int(float(bytes) * 1.142853021621704);
     return bytes;
 }
 }

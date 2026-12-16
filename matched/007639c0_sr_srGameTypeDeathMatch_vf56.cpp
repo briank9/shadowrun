@@ -20,7 +20,7 @@ __forceinline LogChannel* GetGtChannel(LogChannel* ch)
         LogLock();
         ch = g_gtCh;
         if (!ch) {
-            static LogChannel s_ch(1, "gametype:deathmatch");
+            static LogChannel s_ch(1, "srm:roundstart");
             ch = &s_ch;
             g_gtCh = ch;
         }
@@ -187,6 +187,6 @@ void srGameTypeDeathMatch::vf56() {
     GetStats(&s);
     LogChannel* ch = GetGtChannel(g_gtCh);
     if (ch->Enabled())
-        Log_FormatMessage(ch, "%d %d %d %d %d", s.a, s.b, s.c, s.d, fc8);
+        Log_FormatMessage(ch, "%0I64x%0I64x,%d", s.a, s.b, s.c, s.d, fc8);
 }
 }

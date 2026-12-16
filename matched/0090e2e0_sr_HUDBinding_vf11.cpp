@@ -47,7 +47,7 @@ bool HUDBinding::Update(float x, float y, bool force) {
     int tab = tabIdx;
     double now = DAT_0126deec->now;
     int cur = slotIdx;
-    float step = 6.283185307179586 / (float)DAT_011062c0[tab].count;
+    float step = 6.2831854820251465 / (float)DAT_011062c0[tab].count;
     if (c3) c4 = 0.0f;
     else c4 = (float)DAT_0126deec->dt + c4;
     double lt = lastTime;
@@ -58,11 +58,11 @@ bool HUDBinding::Update(float x, float y, bool force) {
       x = 0.0f;
       y = 0.0f;
     }
-    if (fabsf(x) > 0.1 || fabsf(y) > 0.1) {
+    if (fabsf(x) > 0.10000000149011612 || fabsf(y) > 0.10000000149011612) {
       float a = atan2(y, x) + DAT_011062c8[tab].offset;
       float ang = a + step * 0.5;
-      while (ang > 6.283185307179586) ang = ang - 6.283185307179586;
-      while (ang < 0.0f) ang = ang + 6.283185307179586;
+      while (ang > 6.2831854820251465) ang = ang - 6.2831854820251465;
+      while (ang < 0.0f) ang = ang + 6.2831854820251465;
       int i = 0;
       while (ang > step) { ang = ang - step; i++; }
       if (i != cur) {

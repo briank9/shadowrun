@@ -21,7 +21,7 @@ __forceinline LogObj* FgsLog()
         GetCS()->Enter();
         p = g_fgsLog;
         if (p == 0) {
-            static LogObj s(1, "network:FriendGameSearch");
+            static LogObj s(1, "network:GameSearch");
             p = &s;
             g_fgsLog = p;
         }
@@ -81,7 +81,7 @@ void FriendGameSearch::vf04()
     ClearResults();
     LogObj* p = FgsLog();
     if (p->level >= p->cfg->level) {
-        Log_FormatMessage(p, "Search stopped");
+        Log_FormatMessage(p, "FriendGameSearch stopped");
     }
 }
 }

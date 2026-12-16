@@ -22,7 +22,7 @@ extern LogObj* g_xnLog3;                         // 0x153b28c
         GetCS()->Enter();                            \
         p = g;                                       \
         if (p == 0) {                                \
-            static LogObj s(lv, "network:xnaddr");   \
+            static LogObj s(lv, "network:status");   \
             p = &s;                                  \
             g = p;                                   \
         }                                            \
@@ -73,18 +73,18 @@ Named* Entry::SetIfDiffer()
             if (valid) {
                 XN_LOG(p, g_xnLog1, 1)
                 int lv = p->cfg->level; if (p->level >= lv)
-                    Log_FormatMessage(p, "local address changed: %s", name.Str());
+                    Log_FormatMessage(p, "local network address changed= %s", name.Str());
             } else {
                 XN_LOG(p, g_xnLog2, 1)
                 int lv = p->cfg->level; if (p->level >= lv)
-                    Log_FormatMessage(p, "local address acquired: %s", name.Str());
+                    Log_FormatMessage(p, "local network address= %s", name.Str());
             }
             valid = true;
             addr = xa;
             if (r & 0x8000) {
                 XN_LOG(p, g_xnLog3, 2)
                 if (p->level >= p->cfg->level)
-                    Log_FormatMessage(p, "troubleshoot %s 0x%x", name.Str(), r);
+                    Log_FormatMessage(p, "Need to troubleshoot ethernet connection, XNetGetTiltleXnAddr returned 0x%x", name.Str(), r);
             }
         }
     }

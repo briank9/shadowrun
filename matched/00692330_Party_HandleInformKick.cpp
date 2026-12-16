@@ -74,7 +74,7 @@ void Party::HandleInformKick(KickMsg* m)
       CritSect_EnterAddRef();
       p = s_p;
       if (p == 0) {
-        static LogSlot s_slot(1, "party");
+        static LogSlot s_slot(1, "party-connection");
         p = &s_slot;
         s_p = p;
       }

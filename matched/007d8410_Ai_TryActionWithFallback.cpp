@@ -51,7 +51,7 @@ struct Ai {
 bool Ai::TryActionWithFallback(ThrObj* o, int key) {
     if (fcd0 > 0.0f) return false;
     if (Obj_IsValueBelowThreshold(o)) return false;
-    if (f984 > 0.05) {
+    if (f984 > 0.05000000074505806) {
         Dispatch();
         return false;
     }

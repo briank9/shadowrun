@@ -38,7 +38,7 @@ Quat& Quat::Slerp(const Quat& a, const Quat& b, float t)
         q.z = b.z;
         q.w = b.w;
     }
-    if (dot < 0.95) {
+    if (dot < 0.949999988079071) {
         float one = g_one;
         float theta = acosf(dot);
         float inv = one / sinf(theta);

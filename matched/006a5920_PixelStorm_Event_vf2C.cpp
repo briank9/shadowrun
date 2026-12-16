@@ -146,7 +146,7 @@ void PixelStorm::Event::vf2C(int a)
         if (snd != 0 && !name.IsBlank() && f165) {
             int h = vf59();
             if (h != 0)
-                snd->SetRtpcIfEnabled(L"rtpc", vf5B(h));
+                snd->SetRtpcIfEnabled(L"scale", vf5B(h));
             StrBuf s;
             Debug_PrintTypeNameById(&s, (f174 >> 2) & 0xffff);
             char* nm = s.p;

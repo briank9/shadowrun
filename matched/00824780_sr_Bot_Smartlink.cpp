@@ -16,7 +16,7 @@ void __stdcall Bot_GetStateName(int id, WString& out)
     case 6: out.Assign(L"sr::Bot_Melee"); return;
     case 8: out.Assign(L"sr::Bot_Smartlink"); return;
     case 9: out.Assign(L"sr::State_Look"); return;
-    case 10: out.Assign(L"sr::Bot_Unknown10"); return;
+    case 10: out.Assign(L"sr::State Melee"); return;
     case 11: out.Assign(L"sr::Bot_Gust"); return;
     default: out.Assign(L""); return;
     }

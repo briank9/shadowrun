@@ -158,7 +158,7 @@ bool Sched::Enqueue(const Id8* id, int a, int b, int c, int d, float t0, float t
         else
             f10 = t1 / Cur()->Duration();
         float v = f10, lo = fc;
-        f10 = (double)v < (double)lo ? lo : ((double)v > 0.99 ? 0.99f : v);
+        f10 = (double)v < (double)lo ? lo : ((double)v > 0.9900000095367432 ? 0.99f : v);
     }
     Cur()->SetTime(fc, 1);
     Update(0);

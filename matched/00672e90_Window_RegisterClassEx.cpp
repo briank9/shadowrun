@@ -72,7 +72,7 @@ void Window_RegisterClassEx(void* hInstance, const char* icon, void* wndProc, co
     wc.hIconSm = 0;
     if (!RegisterClassExA(&wc)) {
         WStr err = Error_FormatSystemMessage(GetLastError());
-        WStr msg = L"RegisterClassEx failed: " + err;
+        WStr msg = L"RegisterClassEx Failure: " + err;
     }
     g_windowStyle = style;
     int w = 400;
@@ -98,7 +98,7 @@ void Window_RegisterClassEx(void* hInstance, const char* icon, void* wndProc, co
     g_hwnd = CreateWindowExA(exStyle, className, windowName, style, px, py, w, h, parent, 0, hInstance, 0);
     if (!g_hwnd) {
         WStr err = Error_FormatSystemMessage(GetLastError());
-        WStr msg = L"CreateWindowEx failed: " + err;
+        WStr msg = L"CreateWindowEx Failure: " + err;
     }
     if (fullscreen)
         ShowWindow(g_hwnd, 0);

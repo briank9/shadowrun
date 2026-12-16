@@ -64,7 +64,7 @@ struct Unit {
 bool Unit::TryFindTargetEntry(int idx)
 {
   Obj* o = Resolve(&g_HandleTable[handle & 0xffff], handle);
-  if (!(fcd0 > 0.0f) && !Obj_IsValueBelowThreshold(o) && !(f984 > 0.05) && !Obj_CheckHandleCode33()) {
+  if (!(fcd0 > 0.0f) && !Obj_IsValueBelowThreshold(o) && !(f984 > 0.05000000074505806) && !Obj_CheckHandleCode33()) {
     Obj_UpdateStateSlot();
     Entry* e = Calc_SelectBufferAddr()->Handle_LookupEntry();
     if (e && e->Class_IsStateSeven()) return false;

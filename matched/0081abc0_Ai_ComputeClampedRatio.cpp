@@ -1,4 +1,4 @@
-// STATUS: MATCH (pre-order handle Resolve; float temps d,q,r each rounded; double 1.0 and 0.9 compare)
+// STATUS: MATCH (pre-order handle Resolve; float temps d,q,r each rounded; double 1.0 and 0.8999999761581421 compare)
 struct Cfg { char pad_0[0x580]; float lo; float hi; };
 struct Stats { char pad_0[0x254]; Cfg* cfg; char pad_258[0x260 - 0x258]; int cur; int pad_264; int max; };
 struct Obj { char pad_0[0x1d8]; Stats* st; };
@@ -34,6 +34,6 @@ float Self::Ratio() {
   float q = d / (c->hi - c->lo);
   float r = 1.0 - q;
   if (r < 0.0f) r = 0.0f;
-  else if (r > 0.9) r = 0.9f;
+  else if (r > 0.8999999761581421) r = 0.9f;
   return r;
 }

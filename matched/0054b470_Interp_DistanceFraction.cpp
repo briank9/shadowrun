@@ -33,7 +33,7 @@ float Obj::DistanceFraction(const Vec3& p)
     float dz = pos.z - p.z;
     float dist = sqrtf(dx * dx + dy * dy + dz * dz);
     float range = outer - inner;
-    if (range <= 0.0001)
+    if (range <= 9.999999747378752e-05)
         range = 0.0001f;
     float t = (outer - dist) / range;
     if (t < 0.0f)

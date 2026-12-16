@@ -65,14 +65,14 @@ void Conn::AddPeer(Msg* m)
         LogLock();
         ch = g_netCh;
         if (!ch) {
-            static LogChannel s_ch(1, "party-connection");
+            static LogChannel s_ch(1, "game-connection");
             ch = &s_ch;
             g_netCh = ch;
         }
         LogUnlock();
     }
     if (ch->Enabled())
-        Log_FormatMessage(ch, "add peer %d", id);
+        Log_FormatMessage(ch, "%s: received cast vote", id);
     if ((mode == 0 || mode == 1) && GetFlag() && enabled) {
         Peer* p = &m->peer;
         std::vector<E>::iterator end = peers.end();

@@ -68,5 +68,5 @@ void Party::ApplyClientState(State* s)
         LogUnlock();
     }
     if (ch->Enabled())
-        Log_FormatMessage(ch, "client quality %d", q);
+        Log_FormatMessage(ch, "Client State %d applied", q);
 }

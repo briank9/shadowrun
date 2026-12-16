@@ -16,5 +16,5 @@ String operator+(const String& a, const char* b);
 extern WString* g_pw;
 // FUNCTION: 004736b0
 String Str_BuildFromWideKey() {
-    return FromWide(*g_pw) + "xxx";
+    return FromWide(*g_pw) + "Logs";
 }

@@ -91,8 +91,8 @@ bool Bot_Strangle::vf32()
         }
         if (destination == Vec3_GetFloatMaxStatic()) {
             Target* t = a->GetTarget(1);
-            if (t && fabsf(t->aim.Obj_GetCachedAngleAtan2()) < 0.2 &&
-                    fabsf(t->aim.Angle_ComputeCachedAtan2()) < 0.4)
+            if (t && fabsf(t->aim.Obj_GetCachedAngleAtan2()) < 0.20000000298023224 &&
+                    fabsf(t->aim.Angle_ComputeCachedAtan2()) < 0.4000000059604645)
                 Commit(a);
         } else if (lastUpdate + 1.0 < a->Time()) {
             Commit(a);

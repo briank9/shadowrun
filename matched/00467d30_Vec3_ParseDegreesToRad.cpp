@@ -6,7 +6,7 @@ struct Text { const wchar_t *data; const wchar_t *Get() const { return data; } }
 // FUNCTION: 00467d30
 bool Vec3_ParseDegreesToRad(const Text *text, Angles *v) {
     int n = swscanf_s(text->Get(), L"%g %g %g", &v->y, &v->x, &v->z);
-    const double factor = 0.017453292519943295;
+    const double factor = 0.01745329238474369;
     v->y *= factor;
     v->x *= factor;
     v->z *= factor;

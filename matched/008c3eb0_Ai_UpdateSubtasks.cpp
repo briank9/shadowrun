@@ -100,7 +100,7 @@ void Ai::Ai_UpdateSubtasks(float dt)
         else
             primary = 0;
     }
-    bool reset = IsReservedKey() && !(actor->level > 0.05) && !actor->CheckHandleCode33();
+    bool reset = IsReservedKey() && !(actor->level > 0.05000000074505806) && !actor->CheckHandleCode33();
     if (((state == -1 || state == -2) && !pending &&
          (!current || (!current->looping && current->Finished()))) || reset)
         Transition(0);

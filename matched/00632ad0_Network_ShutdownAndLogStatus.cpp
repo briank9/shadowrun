@@ -24,7 +24,7 @@ __forceinline LogObj* NetLog()
         GetCS()->Enter();
         p = g_netLog;
         if (p == 0) {
-            static LogObj s(1, "dyconet");
+            static LogObj s(1, "network:status");
             p = &s;
             g_netLog = p;
         }
@@ -110,6 +110,6 @@ void Network::ShutdownAndLogStatus()
     bA = false;
     LogObj* l = NetLog();
     if (l->level >= l->cfg->level) {
-        Log_FormatMessage(l, "network shut down");
+        Log_FormatMessage(l, "networking shutdown");
     }
 }

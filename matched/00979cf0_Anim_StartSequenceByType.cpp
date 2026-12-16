@@ -34,7 +34,7 @@ void AnimObj::StartSequence(float deg, float duration, int type)
     dirty = 1;
     Euler e;
     e.FromMatrix(mat);
-    float rad = deg * 0.017453292;
+    float rad = deg * 0.01745329238474369;
     int id;
     switch (type) {
     case 4: id = 1; break;

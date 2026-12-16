@@ -47,7 +47,7 @@ long PointPath::AddPoint(float x, float y) {
       d2 = D3DXVECTOR2(-d2.y, d2.x);
       D3DXVec2Normalize(&d2, &d2);
       float dot = d1.x * d2.x + d1.y * d2.y;
-      if ((float)fabs((double)dot) >= 0.0001) {
+      if ((float)fabs((double)dot) >= 9.999999747378752e-05) {
         if (!m_hasSign) {
           m_hasSign = 1;
           m_sign = dot;

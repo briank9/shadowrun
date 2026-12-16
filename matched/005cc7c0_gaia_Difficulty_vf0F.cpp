@@ -20,11 +20,11 @@ struct Difficulty : Adept::Difficulty {
 
 // FUNCTION: 005cc7c0
 int Difficulty::vf0F(const WString& name, int* out) {
-  if (!(name != L"Curve0")) *out = 0;
-  if (!(name != L"Curve1")) { *out = 1; return 0; }
-  if (!(name != L"Curve2")) { *out = 2; return 0; }
-  if (!(name != L"Curve3")) { *out = 3; return 0; }
-  if (!(name != L"Curve4")) { *out = 4; return 0; }
+  if (!(name != L"bot vs bot damage scale")) *out = 0;
+  if (!(name != L"bot vs player damage scale")) { *out = 1; return 0; }
+  if (!(name != L"bot health scale")) { *out = 2; return 0; }
+  if (!(name != L"speed scale")) { *out = 3; return 0; }
+  if (!(name != L"turn scale")) { *out = 4; return 0; }
   return Adept::Difficulty::vf0F(name, out);
 }
 }

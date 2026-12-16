@@ -111,7 +111,7 @@ bool sr::Bot_Gust::vf32() {
   }
   Actor* a = o->GetActor();
   if (a != 0) {
-    if (fabs(a->sub.Obj_GetCachedAngleAtan2()) < 0.39269908169872414) {
+    if (fabs(a->sub.Obj_GetCachedAngleAtan2()) < 0.39269909262657166) {
       o->Action_TryCommitIfUsable(5);
       return true;
     }

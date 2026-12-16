@@ -25,7 +25,7 @@ float Noise::Eval(const float* p, float a, float b, float c)
         int i = (int)fv;
         int lo = (unsigned char)i;
         float t = fv - lo;
-        float cs = cosf(t * 3.141592653589793);
+        float cs = cosf(t * 3.1415927410125732);
         float f = (1.0 - cs) * 0.5;
         x *= 2.0;
         sum += (f * g_noiseTable[(unsigned char)(i + 1)] + g_noiseTable[lo] * (1.0f - f)) * amp;

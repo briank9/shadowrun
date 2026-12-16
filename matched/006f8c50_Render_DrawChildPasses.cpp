@@ -112,7 +112,7 @@ void Renderer::DrawChildPasses(Layer* a1, Params* p, Item* it)
     float y = (h - (p->y - 0.5)) / (h * 0.5) - 1.0;
     float z = (g_aspect * 2.0) / w;
     float ww = 2.0 / h;
-    if (g_flagA && g_flagB) ww = ww * 0.9;
+    if (g_flagA && g_flagB) ww = ww * 0.8999999761581421;
     __declspec(align(16)) Vec4 c = p->col;
     __declspec(align(16)) Vec4 v;
     v.x = x; v.y = y; v.z = z; v.w = ww;

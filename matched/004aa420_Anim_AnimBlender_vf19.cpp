@@ -61,7 +61,7 @@ int AnimBlender::vf19(float dt, int unused) {
     float dy = Fabs(v.y - it->pos.y);
     float dz = Fabs(v.z - it->pos.z);
     float w;
-    if (!(Fabs(dx * dx + dy * dy + dz * dz) <= 0.0001)) {
+    if (!(Fabs(dx * dx + dy * dy + dz * dz) <= 9.999999747378752e-05)) {
       float r = it->radius;
       float a = 1.0 - dx / r;
       float b = 1.0 - dy / r;

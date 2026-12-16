@@ -10,7 +10,7 @@ int Ui_SetSmartlinkHudPath()
     wchar_t buf[260];
     Xui_HasSceneClass();
     wcscpy_s(buf, 260, L"");
-    wcscat_s(buf, 260, L"SmartlinkHUD");
+    wcscat_s(buf, 260, L"PublicMatch_Lobby");
     wcscat_s(buf, 260, L".xur");
     wcscpy_s(g_smartlinkHudPath, 260, buf);
     return 0;

@@ -96,7 +96,7 @@ void Conn::CloseDebugThread()
         LAZYLOG(g_dbgLogA, l)
         int lv = l->cfg->level;
         if (l->level >= lv)
-            Log_FormatMessage(l, "closing debug thread %s (%d)", name, fa869);
+            Log_FormatMessage(l, "%s: closing (%d)", name, fa869);
     }
     fa868 = true;
     while (!fa869) {
@@ -107,7 +107,7 @@ void Conn::CloseDebugThread()
         LAZYLOG(g_dbgLogB, l)
         int lv = l->cfg->level;
         if (l->level >= lv)
-            Log_FormatMessage(l, "waiting for debug thread %s (%d)", name, fa869);
+            Log_FormatMessage(l, "%s: waiting for thread (%d)", name, fa869);
         WaitForSingleObject(thread, 0xffffffff);
         CloseHandle(thread);
         thread = 0;
@@ -115,7 +115,7 @@ void Conn::CloseDebugThread()
     {
         LAZYLOG(g_dbgLogC, l)
         if (l->level >= l->cfg->level)
-            Log_FormatMessage(l, "closed debug thread %s (%d)", name, fa869);
+            Log_FormatMessage(l, "%s: finishing up close (%d)", name, fa869);
     }
     fa7f4 = 0;
     fa869 = false;

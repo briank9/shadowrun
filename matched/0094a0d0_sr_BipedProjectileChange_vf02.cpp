@@ -80,7 +80,7 @@ void BipedProjectileChange::vf02(Stream* s) {
       CritSection_ReleaseRef();
     }
     if (p->Enabled())
-      Log_PrintFormatted(p, "BipedProjectileChange - Encode: Projectile %d Entity %d Type %d Slot %d throw %d", f0c, f0e, f10, f14, f30);
+      Log_PrintFormatted(p, "BipedProjectileChange - Encode: Projectile:%d Entity:%d Type:%d Slot:%d Purchased:%d", f0c, f0e, f10, f14, f30);
   } else {
     static LogSlot* s_p;
     LogSlot* p = s_p;

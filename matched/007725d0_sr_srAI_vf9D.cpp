@@ -111,7 +111,7 @@ bool srAI::vf9D()
             float s = d / 5.0 + 1.0;
             float m = s > 1.0f ? s : 1.0f;
             float a = (float)fabs(e->GetLen()->GetAngle());
-            if (a < (float)(0.78539816339744828 / m))
+            if (a < (float)(0.7853981852531433 / m))
                 return false;
         }
     }

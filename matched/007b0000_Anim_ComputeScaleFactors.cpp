@@ -81,7 +81,7 @@ void Anim::Anim_ComputeScaleFactors(float* outX, float* outY)
 {
   Obj* o = R1(&g_HandleTable[h.h & 0xffff], h.h);
   float s = 1.0f;
-  if (!(f > 0.05))
+  if (!(f > 0.05000000074505806))
     s = (1.0 - blend) * o->a + o->b * blend;
   float x = 1.0f;
   float y = 1.0f;

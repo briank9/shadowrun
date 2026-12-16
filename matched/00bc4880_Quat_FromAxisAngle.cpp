@@ -6,7 +6,7 @@ struct Vec3 { float x, y, z; };
 static __forceinline float WrapTau(float a)
 {
     unsigned u = (*(unsigned*)&a & 0xc0490fdb) | 0x40490fdb; float s = *(float*)&u;
-    return a - (float)(int)((s + a) / 6.283185307179586) * 6.283185307179586;
+    return a - (float)(int)((s + a) / 6.2831854820251465) * 6.2831854820251465;
 }
 
 static __forceinline float Fabs(float a)

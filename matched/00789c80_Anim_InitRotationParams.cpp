@@ -27,8 +27,8 @@ void AnimRot::Init(const Pair8* pid, float fa, float fb, float fc, float fd, con
   kind = 4;
   id = *pid;
   q = *pq;
-  a = fa * 3.1415927 * 2.0;
-  b = fb * 3.1415927 * 2.0;
+  a = fa * 3.1415927410125732 * 2.0;
+  b = fb * 3.1415927410125732 * 2.0;
   c = fc;
   d = fd;
   node.Assign(h);

@@ -113,7 +113,7 @@ double State_Migrate::vf3B()
         if (o->ctl->Check(5.0f) && o->Fn5bdcd0()->Fn5f0500() && e && e->f32c < 100.0) {
             float yaw = e->rot.Get().y;
             float my = o->Fn5bdcd0()->f64;
-            if (Math_AnglesWithinTolerance(&my, &yaw, 0.785398f))
+            if (Math_AnglesWithinTolerance(&my, &yaw, 0.7853982f))
                 goto zero;
         }
         if (o->owner->b17f) {

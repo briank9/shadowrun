@@ -63,7 +63,7 @@ void AiAgent::Toggle(void* obj, bool on)
         alerted = false;
         int key = 0xb;
         Range r = alerts.EqualRange(key);
-        if (r.first != r.second && !(f984 > 0.05)) {
+        if (r.first != r.second && !(f984 > 0.05000000074505806)) {
             GetHandler(0xb)->SetAlert(false, 0);
             SetBitAndValue(0xb, false);
         }

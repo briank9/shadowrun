@@ -434,9 +434,9 @@ float Bot_Fire::vf3B()
             if (w->b31f && !(w->GetRange().a * w->GetRange().a < t->f32c))
                 return 0.0f;
             if ((t->Fn5ce750() && t->Fn5ce760()) || t->i46c == 6 ||
-                (ow->b321 && t->f460 > 1.0f && b28 && !ow->b2a0) || ow->b44e) {
+                (ow->b321 && t->f460 > 0.7f && b28 && !ow->b2a0) || ow->b44e) {
                 Dist* x = t->GetRef().Get();
-                if (!(x->d < (float)(o->owner->GetRange().b * 0.5)))
+                if (!(x->d < (float)(o->owner->GetRange().b * 2.0)))
                     return 0.0f;
                 if (!t->b4d6) {
                     Val* v = o->FindVal(g_valKey);

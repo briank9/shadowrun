@@ -112,7 +112,7 @@ float Bot_AMGrenade::vf3B()
     if (o->owner->Blocked())
         return 0.0f;
     Ent* t = o->Target();
-    if (t && t->IsAlive() && t->Fn5ce760() && 0.5 > t->f32c && t->b440 && !t->b4cf) {
+    if (t && t->IsAlive() && t->Fn5ce760() && 400.0 > t->f32c && t->b440 && !t->b4cf) {
         PosInfo* pi = o->GetPos();
         int r = g_query->Find(&pi->pos, 0.0f, 0);
         if (g_checker->Test(r))

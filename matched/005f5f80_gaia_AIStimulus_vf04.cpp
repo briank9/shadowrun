@@ -7,7 +7,7 @@ struct AIStimulus {
 
 // FUNCTION: 005f5f80
 bool AIStimulus::vf04(float a, float b) {
-    if (b > 0.1) {
+    if (b > 0.10000000149011612) {
         double q = (double)f10 / (double)b;
         if (q >= (double)a) {
             return true;

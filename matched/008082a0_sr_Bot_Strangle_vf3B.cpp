@@ -121,7 +121,7 @@ float Bot_Strangle::vf3B() {
   Target* t = o->GetTarget(1);
   if (t && t->state < 9 && useTarget) {
     float d = t->Select()->distSq;
-    if (d < range * 0.9 * range * 0.9 &&
+    if (d < range * 0.8999999761581421 * range * 0.8999999761581421 &&
       t->Select()->distSq > 25.0 && t->Flag443()) {
       goal = Vec3_GetFloatMaxStatic();
       return weight;
@@ -135,7 +135,7 @@ float Bot_Strangle::vf3B() {
       if (e) {
         if (!e->HasGroup() && world->SameTeam(o->GetTeam())) {
           goal = e->GetFrame().pos;
-          goal.y += 0.3;
+          goal.y += 0.30000001192092896;
           if (!g_navigation->CheckFew(goal))
             goal = Vec3_GetFloatMaxStatic();
         } else if (e->HasGroup()) {

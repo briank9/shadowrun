@@ -41,7 +41,7 @@ struct VTVModel : ::ObjectModel {
 sr::VTVModel::VTVModel(int a) : ::ObjectModel(a)
 {
     f378 = g_01101258;
-    f37c = g_01101258 * 0.9;
+    f37c = g_01101258 * 0.8999999761581421;
     f380 = g_01101258;
     f384 = f378 / 20.0;
     f388 = 0.3f;
@@ -61,7 +61,7 @@ sr::VTVModel::VTVModel(int a) : ::ObjectModel(a)
     f3c0 = 0.1f;
     f3c4 = 0.8f;
     { float& q = f3c8; q = 0.78539819f; }
-    f3cc = f3c8 * 0.3;
+    f3cc = f3c8 * 0.30000001192092896;
     { float& q = f3d0; q = 0.78539819f; }
     i3d4 = -1;
     { int& q = i3e0; q = -1; }

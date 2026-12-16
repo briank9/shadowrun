@@ -23,7 +23,7 @@ struct Lanczos3 : Filter {
 float Lanczos3::Weight(float x)
 {
     if (x < 0.0f) x = -x;
-    if (x < m_width) { float a = sincf(x * 3.1415926535897932); float t = x / m_width; return sincf(t * 3.1415926535897932) * a; }
+    if (x < m_width) { float a = sincf(x * 3.1415927410125732); float t = x / m_width; return sincf(t * 3.1415927410125732) * a; }
     return 0.0f;
 }
 

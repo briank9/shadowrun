@@ -46,7 +46,7 @@ struct Bot_Resurrection : gaia::State {
 // FUNCTION: 00817470
 Bot_Resurrection::Bot_Resurrection(int a) : gaia::State(a) {
     field_24 = 1;
-    field_2c = 3000.0f;
+    field_2c = 2.5e+03f;
     field_34 = 2;
     field_50 = 0.0;
     field_40 = Vec3::Max();

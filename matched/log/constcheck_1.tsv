@@ -1,0 +1,219 @@
+00418780	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"PauseMenu"
+0041bc50	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SceneUnknown54" -> L"Party"
+0041caa0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"SplashScreen"
+0041cba0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"MainMenu"
+0041cca0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"PrivateMatch_Lobby"
+0041cda0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"PublicMatch_Lobby"
+0041cea0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"SRNullScreen"
+0041cfa0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"TrainingLoading"
+0041d0f0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"" -> L"UI_beta\\"; L"SmartlinkHUD" -> L"SRUploadingLog"
+0041d240	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"PrivateMatch_SysLink"
+0041d340	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"PrivateMatch_Local"
+0041d440	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"PrivateMatch_ConnectionType"
+0041d540	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"PrivateMatch_Setup"
+0041d640	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"PrivateMatch_Setup_Ad"
+0041d740	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"Bots"
+0041d840	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"Race"
+0041d940	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"Settings"
+0041da40	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"Settings_Audio"
+0041db40	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"Settings_Control_Xbox"
+0041dc40	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"Settings_Control_Xbox_Advanced"
+0041dd40	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"Settings_Control_Xbox_Buttons"
+0041de40	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"Settings_Control_Xbox_Thumbsticks"
+0041df40	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"Settings_Video"
+0041e040	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"Settings_Video_Advanced"
+0041e140	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"StartHere"
+0041e240	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"PublicMatch"
+0041e340	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"PublicMatch_Connecting"
+0041e440	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"DedicatedServer"
+0041e540	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"DedicatedServerGateway"
+0041e690	100.0	4	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"Party"
+0041e790	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"BetaEnd"
+0041e890	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"BetaBugs"
+0041ea60	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"MatchLoading"
+0041eb60	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"PreLobby"
+0041ec60	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"VoteKick"
+0041ed60	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"PreBotMatch"
+0041ee60	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"Training_BotDifficulty"
+0041f6f0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"" -> L"UI_beta\\"; L"SmartlinkHUD" -> L"SRConnecting"
+0041f7f0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"PrivateMatch_Xbox"
+0041f9a0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"Asserts"
+0041faa0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"Notification"
+00421880	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"Popup"
+00424c90	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"Vignette1"
+00424d90	100.0	3	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"Vignette2"
+00424e90	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"Vignette3"
+00424f90	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"Vignette4"
+00425090	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"Vignette5"
+00425190	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"Vignette6"
+00425620	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"" -> L"UI_beta\\"; L"SmartlinkHUD" -> L"SRScoreBoard"
+00425bf0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"Stats"
+00426960	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"Settings_Preferences"
+00426ec0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"Credits"
+00426fc0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"SmartlinkHUD" -> L"Settings_Control_PC"
+0045c260	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"Title" -> L"btn_yes"; L"Text" -> L"btn_no"; L"Buttons" -> L"txt_popup"
+0045fcb0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"Control0" -> L"btn_Controls_Movement"; L"Control1" -> L"btn_Controls_Camera"; L"Control2" -> L"btn_Controls_Actions"; L"Control3" -> L"btn_Controls_HUD"; L"Control4" -> L"XboxRestoreButton"; L"Control5" -> L"XboxDoneButton"; L"Control6" -> L"Spinner_Thumbsticks"; L"Control7" -> L"Spinner_Thumbsticks4"; L"Control8" -> L"Spinner_Thumbsticks1"; L"Control9" -> L"Spinner_Thumbsticks2"; L"Control10" -> L"Slider_SensitivityV"; L"Control11" -> L"Slider_SensitivityV1"; L"Control12" -> L"Spinner_Thumbsticks3"
+0045fdb0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"menu" -> L"hud"
+00465830	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"Edit_" -> L""
+00467d30	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.017453292519943295 -> 0.01745329238474369
+00467ed0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.017453292519943295 -> 0.01745329238474369
+0046a1f0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.017453292519943295 -> 0.01745329238474369
+004736b0	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "xxx" -> "Logs"
+00488f00	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2 /MD	const fix: L"ClassData" -> L"Connect::ClassData"
+004a4910	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.0001 -> 9.999999747378752e-05
+004aa420	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.0001 -> 9.999999747378752e-05
+004acfa0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.0001 -> 9.999999747378752e-05
+004b04f0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.0001 -> 9.999999747378752e-05
+004b1a80	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.99 -> 0.9900000095367432
+004f61f0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "" -> "??"
+004f65c0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "%d" -> "_%d"
+005190e0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"no longer supported, RootJointElement should call this functionality directly, without function calls" -> L"ChoppedElements can not have children"
+00519100	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"no longer supported, RootJointElement should call this functionality directly, without function calls" -> L"ChoppedElements can not have children"
+00526d20	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"no longer supported, RootJointElement should call this functionality directly, without function calls" -> L"[bhouse] Not Implemented"
+00526d40	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"no longer supported, RootJointElement should call this functionality directly, without function calls" -> L"[bhouse] Not Implemented"
+0052b6f0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "entity" -> "cacheclean"; "entity %d %d %p %d" -> "Entity::DeletesAfterRound %016I64X, %08x : %08x"
+00530ef0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"xx" -> L" : "
+0053d3b0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 2.0f -> 1.0f
+0053d440	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 2.0f -> 1.0f
+005488f0	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 2.0f -> 1.0f
+0054b470	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.0001 -> 9.999999747378752e-05
+0057db00	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 1.142853 -> 1.142853021621704
+0058b2b0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"%f %f %f %f %f %f %f %f %f %f %f %f %f %f %f %f %f %f %f %f %f %f %f" -> L"%f %f %f %f \t\t\t\t\t\t\t\t\t%f %f \t\t\t\t\t\t\t\t\t%f %f \t\t\t\t\t\t\t\t\t%f %f \t\t\t\t\t\t\t\t\t%f %f %f \t\t\t\t\t\t\t\t\t%f %f %f %f \t\t\t\t\t\t\t\t\t%f %f \t\t\t\t\t\t\t\t\t%f %f %f %f"
+005990a0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.785398f -> 0.7853982f
+005a2a10	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"failed load or save, check spew log" -> L"failed load, check spew log"
+005bbdc0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"load failed" -> L"failed load or save, check spew log"; "sep" -> "\\"
+005c0100	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 2.356194490192345 -> 2.35619455575943; 1.5707963267948966 -> 1.5707963705062866; 0.3 -> 0.30000001192092896; 3.141592653589793 -> 3.1415927410125732; 0.7853981633974483 -> 0.7853981852531433
+005cc7c0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"Curve0" -> L"bot vs bot damage scale"; L"Curve1" -> L"bot vs player damage scale"; L"Curve2" -> L"bot health scale"; L"Curve3" -> L"speed scale"; L"Curve4" -> L"turn scale"
+005d5e00	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.2 -> 0.20000000298023224; 0.4 -> 0.4000000059604645
+005d8a30	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.99 -> 0.9900000095367432
+005da8e0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.1 -> 0.10000000149011612
+005db8f0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.001 -> 0.0010000000474974513
+005e70c0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2 /MD	const fix: 0.15 -> 0.15000000596046448
+005f5f80	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.1 -> 0.10000000149011612
+005f8eb0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.0001 -> 9.999999747378752e-05
+005fd320	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.05 -> 0.05000000074505806
+00609cd0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"[bhouse] Not Implemented" -> L"Not Implemented"
+00631010	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "network:xnaddr" -> "network:status"; "local address changed: %s" -> "local network address changed= %s"; "local address acquired: %s" -> "local network address= %s"; "troubleshoot %s 0x%x" -> "Need to troubleshoot ethernet connection, XNetGetTiltleXnAddr returned 0x%x"
+00632ad0	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "dyconet" -> "network:status"; "network shut down" -> "networking shutdown"
+00633ff0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "XSessionModify failed with error= %08x, extended error= %08x, flags= %08x" -> "Unable to modify session, error = %08x, extended error = %08x, flags = %08x"
+0063d570	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "%s: Bandwidth control set to be dynamic" -> "%s: Bandwidth control set to be dynmanic"
+00641530	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "boot request while not connected" -> "someone is booting us but we are not connected ... ignoring"
+0064cdc0	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "dyconet" -> "dyconet:hive"; "close %d" -> "%s: initializing distributed state"
+0064fd30	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.9 -> 0.8999999761581421
+00658520	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "network:FriendGameSearch" -> "network:GameSearch"; "Search stopped" -> "FriendGameSearch stopped"
+00663980	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "sprocket:readerWriter:receive" -> "sprocket:readerWriter:read"
+00664ab0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "closing debug thread %s (%d)" -> "%s: closing (%d)"; "waiting for debug thread %s (%d)" -> "%s: waiting for thread (%d)"; "closed debug thread %s (%d)" -> "%s: finishing up close (%d)"
+006712b0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "inbound-fragment" -> "inbound-fragment-queue"; "%s: out of inbound fragments" -> "%s: Out of free InboundFragments!"
+00672e90	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"RegisterClassEx failed: " -> L"RegisterClassEx Failure: "; L"CreateWindowEx failed: " -> L"CreateWindowEx Failure: "
+00679c10	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "network:session" -> "network"; "stop session enum" -> "stoping and clearing session enumeration"
+0067bb30	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "network:host" -> "network:status"; "hosting %d" -> "connected to game, %s starting up game as server"
+0068b280	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "received request vote %d" -> "%s: received request vote"
+0068c6c0	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2 /MD	const fix: "party-connection" -> "game-connection"; "add peer %d" -> "%s: received cast vote"
+006916f0	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "party connect %s %s %d %s" -> "Directly joining party at %s, key %s, using %u slots keyed by %s"
+00692330	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "party" -> "party-connection"
+006a0d80	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "party" -> "PartyClient"
+006a0eb0	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "party" -> "PartyClient"; "party client %s destroyed" -> "Party client removed: trunk %s"
+006a0fa0	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "client quality %d" -> "Client State %d applied"
+006a5920	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"rtpc" -> L"scale"
+006bb880	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.94 -> 0.9399999976158142
+006cfca0	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2 /MD	const fix: L"PixelStorm::Thing" -> L"PixelStorm::SquareTubeRenderer"
+006e4a00	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 6.2831855 -> 6.2831854820251465
+006eb080	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 3.141592653589793 -> 3.1415927410125732
+006f22a0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"profile %d" -> L"%s"
+006f5380	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 1.6 -> 1.600000023841858; 0.1 -> 0.10000000149011612
+006f8c50	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.9 -> 0.8999999761581421
+006fc1c0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 6.283185307179586 -> 6.2831854820251465
+006fcda0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 2.0f -> 1.0f
+007140a0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "credits.bik" -> "logo_pc.bik"
+0071d660	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2 /MD	const fix: "b" -> "resources"; "a" -> "game"
+007278e0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 2.0f -> -0.0f; 3.0f -> -1.0f
+00751cf0	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "game-type" -> "game:status"; "info %d %d %d %d" -> "GAMEID#%0I64x%0I64x client going to post game cleanup when still inround "
+007639c0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "gametype:deathmatch" -> "srm:roundstart"; "%d %d %d %d %d" -> "%0I64x%0I64x,%d"
+007725d0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.78539816339744828 -> 0.7853981852531433
+00773730	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.1 -> 0.800000011920929
+00775c50	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.2 -> 0.20000000298023224
+00781980	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "player" -> "srPlayer:Recovered"; "player %s %s %d %s %s" -> "recovered player: %s %s GTAG#%S %s %s"
+00786c10	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "x" -> ""
+00789c80	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 3.1415927 -> 3.1415927410125732
+00797810	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.05 -> 0.05000000074505806
+0079a7a0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.05 -> 0.05000000074505806
+0079f7e0	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"no longer supported, RootJointElement should call this functionality directly, without function calls" -> L"[bhouse] Should not be called"
+0079f800	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"[bhouse] Not Implemented" -> L"[bhouse] Should not be called"
+007a6cb0	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 3.402823466e+38 -> 3.4028234663852886e+38
+007aae00	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.33 -> 0.33000001311302185; 0.67 -> 0.6699999868869781
+007b0000	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.05 -> 0.05000000074505806
+007b4910	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 2.0 -> 0.75
+007c08b0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 3.0f -> -1.0f; 2.0f -> -0.0f
+007c0900	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 6.283185307179586 -> 6.2831854820251465
+007c3a50	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 2.0f -> 1.0f
+007c3c70	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "human-player" -> "humanPlayer:delete"; "destroy %s %s %d %s" -> "created player: %s %s gamerTag %S: %s"
+007cebb0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"a" -> L"mission\\"; L"b" -> L"\\"; L"c" -> L"worldai\\"
+007d1eb0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.95 -> 0.949999988079071
+007d8410	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.05 -> 0.05000000074505806
+007d8700	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.05 -> 0.05000000074505806
+007d90e0	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.05 -> 0.05000000074505806
+007d9270	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.05 -> 0.05000000074505806
+007d96c0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.05 -> 0.05000000074505806
+007dbec0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.9 -> 0.8999999761581421; 0.3 -> 0.30000001192092896
+007f6010	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 2.0f -> 1.0f
+008017e0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.8 -> 0.800000011920929
+00806180	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.5 -> 400.0
+00807f20	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.2 -> 0.20000000298023224; 0.4 -> 0.4000000059604645
+008082a0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.9 -> 0.8999999761581421; 0.3 -> 0.30000001192092896
+008088e0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 2.0f -> -999999.0f; 0.5f -> 5.0f
+00817470	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 3000.0f -> 2.5e+03f
+00817570	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.5 -> 0.699999988079071; 0.5f -> 5e+01f
+00817c50	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.39269908169872414 -> 0.39269909262657166
+00817ed0	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.3926991 -> 0.39269909262657166
+0081abc0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.9 -> 0.8999999761581421
+0081b9a0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 1.0f -> 0.7f; 0.5 -> 2.0
+00822320	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 1.5f -> 0.0f; 2.0 -> 5.0
+00824780	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"sr::Bot_Unknown10" -> L"sr::State Melee"
+0083fb80	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.3 -> 0.30000001192092896
+008562e0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 1.15 -> 1.149999976158142
+0085a960	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 1.0f -> 0.8f
+008687f0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.05 -> 0.05000000074505806
+00869580	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.05 -> 0.05000000074505806
+0087dd00	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.05 -> 0.05000000074505806
+0087f160	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 3.402823466e+38 -> 3.4028234663852886e+38
+008817c0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"spell0" -> L"noEquipment"; L"spell1" -> L"minionMagic"; L"spell2" -> L"teleportMagic"; L"spell3" -> L"strangleMagic"; L"spell4" -> L"treeOfLifeMagic"; L"spell5" -> L"ghostMagic"; L"spell6" -> L"gustMagic"; L"spell7" -> L"resurrectionMagic"; L"spell8" -> L"mageBlastMagic"; L"spell9" -> L"transformMagic"; L"spell10" -> L"geckoTech"; L"spell11" -> L"gliderTech"; L"spell12" -> L"zoomTech"; L"spell13" -> L"hologramTech"; L"spell14" -> L"visionTech"; L"spell15" -> L"hearingTech"; L"spell16" -> L"smartlinkTech"; L"spell17" -> L"grappleTech"; L"spell18" -> L"antiMagicTech"; L"spell19" -> L"reflexesTech"; L"spell20" -> L"ressurectionMagic"
+0089eb00	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"%d" -> L"playerai%I64x"
+008c3eb0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.05 -> 0.05000000074505806
+008c5930	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 1.0f -> 1.5707964f
+008dca90	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.2 -> 0.20000000298023224
+008deab0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "a" -> "j_"; "b" -> "s_"
+008e8190	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"[bhouse] Not Implemented" -> L"aluedke - Cannot call Teleport on a Debris Mesh"
+008efa80	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"no longer supported, RootJointElement should call this functionality directly, without function calls" -> L"[bhouse] Not Implemented"
+008efaa0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"no longer supported, RootJointElement should call this functionality directly, without function calls" -> L"[bhouse] Not Implemented"
+008fb610	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"x" -> L""
+008fc970	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "s05" -> "b"; "s06" -> "f"; "s07" -> "s"; "s08" -> "m"; "s09" -> "m"; "s0a" -> "g"; "s0b" -> "g"; "s0c" -> "t"; "s0d" -> "t"; "s0e" -> "t"; "s0f" -> "p"; "s10" -> "p"; "s11" -> "c"; "s12" -> "c"; "s13" -> "p"; "s14" -> "p"; "s15" -> "p"; "s16" -> "p"; "s17" -> "p"; "s18" -> "g"; "s19" -> "k"; "s1a" -> "m"; "s1b" -> "p"; "s1c" -> "m"
+0090e2e0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 6.283185307179586 -> 6.2831854820251465; 0.1 -> 0.10000000149011612
+0090f240	100.0	2	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 6.283185307179586 -> 6.2831854820251465; 0.05 -> 0.05000000074505806; 0.1 -> 0.10000000149011612
+0093f810	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.05 -> 0.05000000074505806
+0093fd90	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.05 -> 0.05000000074505806
+0093fff0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.05 -> 0.05000000074505806
+00942bc0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.05 -> 0.05000000074505806
+00943b90	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.05 -> 0.05000000074505806
+009440f0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.05 -> 0.05000000074505806
+00946b50	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"no longer supported, RootJointElement should call this functionality directly, without function calls" -> L"ClientObserveChangeMessageHandler - Depricated"
+00946b70	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"no longer supported, RootJointElement should call this functionality directly, without function calls" -> L"ClientObserveChangeMessageHandler - Depricated"
+00947ca0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: L"detach" -> L"add"; L"attach" -> L"remove"; "BipedSlaveChange - Decode: entity:%d: slave:%d %s %s :%d" -> "BipedSlaveChange - Decode: entity:%d: slave:%d transaction:%s inventory:%s :%d"
+0094a0d0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "BipedProjectileChange - Encode: Projectile %d Entity %d Type %d Slot %d throw %d" -> "BipedProjectileChange - Encode: Projectile:%d Entity:%d Type:%d Slot:%d Purchased:%d"
+0094d190	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: "EntityAlignmentChange Decode: %d %s" -> "EntityAlignmentChange Decode: %d:%d"
+00964cb0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.85 -> 0.8500000238418579
+00978ad0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.017453292 -> 0.01745329238474369
+00979b30	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.017453292 -> 0.01745329238474369
+00979c10	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.017453292 -> 0.01745329238474369
+00979cf0	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 0.017453292 -> 0.01745329238474369
+0097f020	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 1.1 -> 1.100000023841858
+00980220	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 1.1 -> 1.100000023841858; 0.0666 -> 0.066600002348423
+00b74fb1	100.0	1	2	/O1 /Oy- /Gy	const fix: "%f" -> "%"
+00b89ea0	100.0	1	2	/O1 /Gy	const fix: 3.14159265358979 -> 3.1415927410125732
+00b89fea	100.0	1	2	/O1 /Gy	const fix: 3.141592653589793 -> 3.1415927410125732
+00b8a0ef	100.0	1	2	/O1 /Gy	const fix: 3.141592653589793 -> 3.1415927410125732
+00ba33da	100.0	1	2	/O1 /Oy- /Gy	const fix: 0.0001 -> 9.999999747378752e-05
+00ba546a	100.0	1	2	/O1 /Oy- /Gy	const fix: 0.0001 -> 9.999999747378752e-05
+00baf6c9	100.0	1	2	/O1 /Gy	const fix: 0.5 -> -8.0
+00bb2281	100.0	1	2	/O1 /Oy- /Gy	const fix: 0.0122 -> 0.012199999764561653
+00bc4880	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 6.283185307179586 -> 6.2831854820251465
+00bcfd90	100.0	1	2	/O2 /Gy /EHsc /arch:SSE2	const fix: 3.1415926535897932 -> 3.1415927410125732

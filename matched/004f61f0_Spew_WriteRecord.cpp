@@ -43,7 +43,7 @@ void __cdecl Spew_WriteRecord(int cat, SpewSource* src, int unused, const char* 
   _vsnprintf_s(msg, 0x400, 0x400, fmt, ap);
   msg[0x3ff] = 0;
   double t = g_timer->GetSeconds() - g_spewStartTime;
-  Str s("");
+  Str s("??");
   char head[0x200];
   Spew_Format(head, 0x200, "%s\t%s\t%f\t%s\t", g_spewCategoryNames[cat], src->name, t, s.s);
   head[0x1ff] = 0;

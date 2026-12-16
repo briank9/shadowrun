@@ -5,7 +5,7 @@ static __forceinline float WrapTau(float a)
 {
     float s = a;
     *(unsigned*)&s = (*(unsigned*)&s & 0xc0490fdb) | 0x40490fdb;
-    return a - (float)(int)((s + a) / 6.283185307179586) * 6.283185307179586;
+    return a - (float)(int)((s + a) / 6.2831854820251465) * 6.2831854820251465;
 }
 
 // FUNCTION: 007c0900

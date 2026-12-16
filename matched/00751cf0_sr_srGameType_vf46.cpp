@@ -53,14 +53,14 @@ void sr::srGameType::vf46()
             LogLock();
             ch = g_ch;
             if (!ch) {
-                static LogChannel s_ch(1, "game-type");
+                static LogChannel s_ch(1, "game:status");
                 ch = &s_ch;
                 g_ch = ch;
             }
             LogUnlock();
         }
         if (ch->Enabled())
-            Log_FormatMessage(ch, "info %d %d %d %d", info.a, info.b, info.c, info.d);
+            Log_FormatMessage(ch, "GAMEID#%0I64x%0I64x client going to post game cleanup when still inround ", info.a, info.b, info.c, info.d);
         g_gameConn.ResetRoundState();
     }
     BaseVf46();

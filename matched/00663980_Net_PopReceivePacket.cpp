@@ -25,7 +25,7 @@ __forceinline LogObj* RqLog()
         GetCS()->Enter();
         p = g_rqLog;
         if (p == 0) {
-            static LogObj s(0, "sprocket:readerWriter:receive");
+            static LogObj s(0, "sprocket:readerWriter:read");
             p = &s;
             g_rqLog = p;
         }

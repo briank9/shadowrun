@@ -42,7 +42,7 @@ void Self::Physics_ApplyGroundForce(int a, const Vec3* n, int c)
 {
   Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
   if (o) {
-    if (-n->z >= 0.94) return;
+    if (-n->z >= 0.9399999976158142) return;
     float fy = -n->y;
     float fx = -n->x;
     if (n->z >= 0.86) {

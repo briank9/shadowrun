@@ -20,7 +20,7 @@ __forceinline LogChannel* GetPartyChannel(LogChannel* ch)
         LogLock();
         ch = g_partyCh;
         if (!ch) {
-            static LogChannel s_ch(1, "party");
+            static LogChannel s_ch(1, "PartyClient");
             ch = &s_ch;
             g_partyCh = ch;
         }
@@ -50,6 +50,6 @@ PartyClient::~PartyClient()
 {
     LogChannel* ch = GetPartyChannel(g_partyCh);
     if (ch->Enabled())
-        Log_FormatMessage(ch, "party client %s destroyed", name.Str());
+        Log_FormatMessage(ch, "Party client removed: trunk %s", name.Str());
 }
 }

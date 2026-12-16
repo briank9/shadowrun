@@ -33,7 +33,7 @@ struct Camera {
 
 // FUNCTION: 00978ad0
 void Camera::SetModeFromType(float deg, float b, int type) {
-  deg = deg * 0.017453292;
+  deg = deg * 0.01745329238474369;
   int mode;
   switch (type) {
   case 4: mode = 1; break;
