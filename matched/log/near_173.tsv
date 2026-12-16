@@ -1,0 +1,3 @@
+0050b500	100.0	300	3	default	improved from 93.3%: ref-form store { float& q = pos.z; q = p.z; } pins the fstp before the mode store
+00404ca0	95.7	600	7	default	improved from 93.3%: w_memset(Tn((char*)a24),0,0x10) fixes lea eax/ecx/edx rotation; push 0x100 still scheduled after m2 flag/vptr stores
+005daad0	93.3	600	7	default	unchanged: q->pos.x movss still scheduled after g_lvl chain (~70 variants: accessors, Sub helpers, Tn, order, locals)

@@ -1,0 +1,3 @@
+0086e480	93.6	900	9	default	unchanged: Resolve a==b form fixes branch order (insn 97.2%) but 2 bytes short - original re-zeroes ebx inside the dispatch block; ltcg/volatile/Set()/Tn did not
+007d0780	100.0	300	4	default	improved from 93.6%: Tn(GCfg()) for eax load, n->user direct (no accessor), _ReadWriteBarrier after g->f54 = 0
+008e4880	97.2	1500	17	default	improved from 93.6%: Invert translation rows as s[3]*n9 with float n9 = -s[9] (93.7->97.0), Tn(OpenResourceStream(...)) moved config to ebx, named copy index in Resize loop fixed SIB; Multiply product order/res reg/lea left

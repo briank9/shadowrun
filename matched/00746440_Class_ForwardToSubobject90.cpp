@@ -1,14 +1,21 @@
-// STATUS: 93.2% lea-vs-add: ours adds ecx,0x90 and pushes ecx; original does lea eax,[ecx+0x90]; push eax (tried &member and char* local, same result)
-void __stdcall Table_ResolveNamedEntry(int a, void* b, int c, int d);
+// STATUS: MATCH
+struct String {
+    char* s;
+    String(const String& o);
+    ~String();
+};
+struct Key { unsigned index, tag; };
+struct Table { int pad; void* begin; void* end; };
+String __stdcall Table_ResolveNamedEntry(Table* table, Key key);
 
 struct Obj {
     char pad_0[0x90];
-    int ForwardToSubobject90(int p1, int p2, int p3);
+    Table table;
+    String Resolve(Table* t, Key k) { return Table_ResolveNamedEntry(t, k); }
+    String ForwardToSubobject90(Key key);
 };
 
 // FUNCTION: 00746440
-int Obj::ForwardToSubobject90(int p1, int p2, int p3) {
-    volatile int z = 0;
-    Table_ResolveNamedEntry(p1, (char*)this + 0x90, p2, p3);
-    return p1;
+String Obj::ForwardToSubobject90(Key key) {
+    return Resolve(&table, key);
 }
