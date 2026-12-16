@@ -1,0 +1,2 @@
+004fedb0	100.0	116	45	default	Exact. 1454 bytes through ret 8 at 004ff35b vs 1437 listed, componentwise normalization
+005c16f0	100.0	111	20	default	Exact. Forced inline XZ transform and YZX angle stores with reused direction vector
