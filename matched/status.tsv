@@ -9955,7 +9955,7 @@ matched/0063b2b0_Obj_SetSlotValueDirty.cpp	90f0c88c4352	0063b2b0	Obj_SetSlotValu
 matched/0063b2d0_Table_SetEntryDirty.cpp	c68eb6c273bc	0063b2d0	Table_SetEntryDirty	100.0	28
 matched/0063b2f0_Flag_SetPendingTrue.cpp	b66eb1595967	0063b2f0	Flag_SetPendingTrue	100.0	8
 matched/0063b320_Netlib_Moniker_ctor_dtor.cpp	8f86436d5cff	0063b320	Netlib::Moniker::ctor_dtor	100.0	565
-matched/0063b560_Netlib_LocalUser_ctor_dtor.cpp	f12043410572	0063b560	Netlib::LocalUser::ctor_dtor	98.1	315
+matched/0063b560_Netlib_LocalUser_ctor_dtor.cpp	36c25d1ed414	0063b560	Netlib::LocalUser::ctor_dtor	100.0	315
 matched/0063b6a0_LiveUser_SetProperty.cpp	36a998109ba9	0063b6a0	LiveUser_SetProperty	100.0	454
 matched/0063b870_UserCtx_SetLiveContext.cpp	dfb6ba837d36	0063b870	UserCtx_SetLiveContext	100.0	452
 matched/0063ba40_Netlib_LocalUser_ScalarDeletingDtor.cpp	cf082c0bae49	0063ba40	Netlib::LocalUser::ScalarDeletingDtor	100.0	30
@@ -24535,7 +24535,7 @@ matched/00b8f250_Class_FreeOwnedPtrB.cpp	1724475740db	00b8f250	Class_FreeOwnedPt
 matched/00b8f26c_Struct_CopySevenDwords.cpp	728c1e73f278	00b8f26c	Struct_CopySevenDwords	75.0	20
 matched/00b8f2e7_Geom_PointToLineDistSq.cpp	0edf3cce0f1c	00b8f2e7	Geom_PointToLineDistSq	100.0	155
 matched/00b8f382_Geom_IsDistantFromSegment.cpp	91ff8fd135d4	00b8f382	Geom_IsDistantFromSegment	100.0	157
-matched/00b8f41f_Geom_SubdivideCurveHalves.cpp	deac481982dd	00b8f41f	Geom_SubdivideCurveHalves	98.1	317
+matched/00b8f41f_Geom_SubdivideCurveHalves.cpp	e5c19f2d9f16	00b8f41f	Geom_SubdivideCurveHalves	100.0	317
 matched/00b8f55c_Geom_FlattenCurveRecursive.cpp	9ce8ca933d60	00b8f55c	Geom_FlattenCurveRecursive	100.0	142
 matched/00b8f5ea_Obj_ConstructBasic.cpp	bab58e10fbbd	00b8f5ea	Obj_ConstructBasic	15.6	45
 matched/00b8f617_Bounds_Accumulate2D.cpp	d2c4ff8e21d9	00b8f617	Bounds_Accumulate2D	100.0	117
