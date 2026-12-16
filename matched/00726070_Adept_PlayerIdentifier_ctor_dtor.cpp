@@ -1,4 +1,4 @@
-// STATUS: 98.6% p->id.lo/hi loaded into eax/ecx instead of ecx/eax in the Id64 compare (register swap only)
+// STATUS: MATCH
 namespace Adept {
 struct Hd {
   unsigned a; unsigned b;
@@ -19,6 +19,7 @@ struct Id64 {
   unsigned lo, hi;
   Id64() : lo(0), hi(0) {}
   Id64(const Id64& o) : lo(o.lo), hi(o.hi) {}
+  unsigned Lo() const { return lo; } unsigned Hi() const { return hi; }
   bool operator==(const Id64& o) const { return lo == o.lo && hi == o.hi; }
 };
 
@@ -43,6 +44,7 @@ struct NetMessage : Stream {
 struct Player {
   char pad_0[0x20];
   Id64 id;               // +0x20
+  unsigned Lo() const { return *(volatile unsigned*)&id.lo; } unsigned Hi() const { return id.hi; }
   Id64 Id() const { return id; }
   int GetAmmo();         // 0x890bf0
 };
@@ -269,7 +271,7 @@ void PlayerIdentifier_Buy(void* a0, void* a1, Stream* s)
       i.v = 0;
       do {
         Player* p = ((TeamX*)t)->GetSlot(i)->Get();
-        if (p && p->Id() == v) {
+        if (p && p->Lo() == v.lo && p->Hi() == v.hi) {
           if (!g_freeMode)
             { Srm* s2 = g_srm; amount = s2->Cost(v); }
           g->ReceiveMoney(&pid, -amount, 0, false, 2, PlayerIdentifier(), 0, 0);

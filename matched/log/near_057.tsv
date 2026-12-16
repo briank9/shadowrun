@@ -1,0 +1,3 @@
+005c5400	100.0	128	9	default	improved from 98.6%: Evaluate via inline accessors g_world->N()->S()->Evaluate(&pos, *(volatile int*)&h1d8->f178) (sink v4, 197 variants total)
+00726070	100.0	53	5	default	improved from 98.6%: Id compare via inline accessors p->Lo()==v.lo && p->Hi()==v.hi, Lo() reads *(volatile unsigned*)&id.lo (sink v5-v7, 143 variants)
+0054b710	98.6	80	0	/O2 /Gy /EHsc /arch:SSE2	unchanged: blue-channel mulsd dest xmm6 vs xmm4 in 2nd inlined Compute (commutative xmm role family); 5 sink runs/~320 variants (per-component op forms, Mul helpers loop/ref/double, tail shapes, align/copy-ctor/init forms) all 98.6 or worse

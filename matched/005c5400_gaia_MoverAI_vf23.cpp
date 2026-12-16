@@ -1,4 +1,4 @@
-// STATUS: 98.6% only the Evaluate arg loads differ (original: g_world, h1d8, nodes, key into eax/edx/ecx/eax)
+// STATUS: MATCH
 #include <math.h>
 struct Vec3 { float x, y, z; Vec3() {} Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; } };
 __forceinline Vec3 operator-(const Vec3& a, const Vec3& b) { Vec3 r; r.x = a.x - b.x; r.y = a.y - b.y; r.z = a.z - b.z; return r; }
@@ -25,10 +25,14 @@ struct Searcher {
     bool Evaluate(Vec3* p, int key);                                   // 0x595cf0
     void SearchRank(Vec3* p, int key, Bounds* out, int a, int b);      // 0x594c20
 };
-struct NodeRef { Searcher* s; bool GetFlagByType(int type);
+struct NodeRef { Searcher* s; bool GetFlagByType(int type); bool EvR(Vec3* p, const int& k) { return s->Evaluate(p, k); } bool EvK(int k, Vec3* p) { return s->Evaluate(p, k); } Searcher* S() { return s; }
     bool Evaluate(Vec3* p, int key) { return s->Evaluate(p, key); }
     void SearchRank(Vec3* p, int key, Bounds* out, int a, int b) { s->SearchRank(p, key, out, a, b); } };
-struct World { char pad[0x3c0]; NodeRef* nodes; };
+struct World { char pad[0x3c0]; NodeRef* nodes; bool Ev(Vec3* p, int k) { return nodes->s->Evaluate(p, k); }
+ bool EvR(Vec3* p, const int& k) { return nodes->s->Evaluate(p, k); }
+ bool EvK(int k, Vec3* p) { return nodes->s->Evaluate(p, k); }
+ bool EvN(Vec3* p, int k) { NodeRef* n = nodes; return n->s->Evaluate(p, k); }
+ NodeRef* N() { return nodes; } };
 __forceinline bool Eval(int key, Vec3* p, NodeRef* n) { return n->s->Evaluate(p, key); }
 extern World* g_world;   // 0x01279d80
 
@@ -64,7 +68,7 @@ __forceinline void MoverAI::Fire(B& b, Sub s2) {
     pos = b.v;
     if (g_world->nodes->GetFlagByType(h1d8->f178)) {
         Bounds bd;
-        if (!Eval(h1d8->f178, &pos, (*(World* volatile*)&g_world)->nodes))
+        if (!g_world->N()->S()->Evaluate(&pos, *(volatile int*)&h1d8->f178))
             g_world->nodes->SearchRank(&pos, h1d8->f178, &bd, 1, 0);
         if (bd.idx != -1) {
             pos = bd.v;
