@@ -10,7 +10,7 @@ for a in $(cut -f1 "$log"); do
   f=$(ls matched/${a}_*.cpp 2>/dev/null | head -1)
   if [ -z "$f" ]; then
     # a logged skip (not compiled C, bogus table entry, ...) has no file: allowed when its notes say "skipped"
-    if grep -P "^$a\t" "$log" | grep -qi 'skipped'; then echo "SKIPPED $a (no file, logged as skipped)"; continue; fi
+    if awk -F'\t' -v a="$a" '$1 == a' "$log" | grep -qi 'skipped'; then echo "SKIPPED $a (no file, logged as skipped)"; continue; fi
     echo "MISSING file for $a"; bad=1; continue
   fi
   files+=("$f"); hdr=$(head -1 "$f")
