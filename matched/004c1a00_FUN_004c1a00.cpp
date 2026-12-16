@@ -1,4 +1,4 @@
-// STATUS: 96.6% Initial prefetch, vector load scheduling and some register choices differ. Real size 9085 (TSV 9056).
+// STATUS: 97.1% Initial prefetch, vector load scheduling and some register choices differ. Real size 9085 (TSV 9056).
 #include <xmmintrin.h>
 #include <math.h>
 extern const float g_zero, g_one, g_eps;
@@ -86,6 +86,12 @@ struct Pose {
     unsigned pad2, rot, pos, scale, floats, events;
 };
 
+template<typename T>
+__forceinline T* PrefetchChannel(T* channel) {
+    _mm_prefetch((const char*)channel, _MM_HINT_T0);
+    return channel;
+}
+
 inline void Prefetch(const void *p) {
     _mm_prefetch((const char*)p, _MM_HINT_T0);
 }
@@ -95,19 +101,17 @@ void FUN_004c1a00(float t, Pose* dst, const Pose* src) {
     Vec4 weight(t);
     Quat identity = Quat::Identity();
     const char* rbase = src->base;
-    const Quat* r = (const Quat*)(rbase + src->rot);
+    const Quat* r = PrefetchChannel((const Quat*)(rbase + src->rot));
     const Vec4* p = (const Vec4*)(rbase + src->pos);
     const Vec4* s = (const Vec4*)(rbase + src->scale);
     const float* f = (const float*)(rbase + src->floats);
     const Event* e = (const Event*)(rbase + src->events);
-    Prefetch(r);
 
     char* wbase = dst->base;
-    Quat* dr = (Quat*)(wbase + dst->rot);
+    Quat* dr = PrefetchChannel((Quat*)(wbase + dst->rot));
     Vec4* dp = (Vec4*)(wbase + dst->pos);
     Vec4* ds = (Vec4*)(wbase + dst->scale);
     float* df = (float*)(wbase + dst->floats);
-    Prefetch(dr);
     Event* de = (Event*)(wbase + dst->events);
 
     // Each of the first four channels is padded to a multiple of 128 bytes.
