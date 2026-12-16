@@ -3938,7 +3938,7 @@ matched/004b98b0_Obj_ScalarDeletingDtor_004b98b0.cpp	b1228fc38a59	004b98b0	Obj_S
 matched/004b98f0_Obj_DestroyScalarDeleting.cpp	fe7da498d112	004b98f0	Obj_DestroyScalarDeleting	100.0	33
 matched/004b9b90_String_ResetToSmallBuffer.cpp	d143a91cc366	004b9b90	String_ResetToSmallBuffer	100.0	202
 matched/004b9c80_Vec_PushBackPointer.cpp	ec78bc7759b3	004b9c80	Vec_PushBackPointer	100.0	191
-matched/004b9d40_Vector_ReserveLocked.cpp	4369db035422	004b9d40	Vector_ReserveLocked	99.0	732
+matched/004b9d40_Vector_ReserveLocked.cpp	851ecb4dab4d	004b9d40	Vector_ReserveLocked	100.0	732
 matched/004ba020_NodeList_Append.cpp	3b9f44646a09	004ba020	NodeList_Append	57.5	313
 matched/004ba160_Tree_AccumulateWeights.cpp	29edee0d21f8	004ba160	Tree_AccumulateWeights	100.0	357
 matched/004ba550_std_bad_alloc_ctor_dtor.cpp	e101cd42ab13	004ba550	std::bad_alloc::ctor_dtor	100.0	291
@@ -12921,7 +12921,7 @@ matched/00701440_Wrap_006fe8e0.cpp	a04c8dcbc1d7	00701440	Wrap_006fe8e0	100.0	52
 matched/00701480_sr_srLightManager_vf15.cpp	93cb45a4e615	00701480	sr::srLightManager::vf15	84.4	442
 matched/00701640_sr_srLightManager_vf2D.cpp	3d3ebdcdbdd3	00701640	sr::srLightManager::vf2D	100.0	269
 matched/00701750_Anim_ComputeWeightArray.cpp	35a4dc24c555	00701750	Anim_ComputeWeightArray	100.0	811
-matched/00701a80_Snapshot_FillBuffer.cpp	988bd9de7db3	00701a80	Snapshot_FillBuffer	99.0	1215
+matched/00701a80_Snapshot_FillBuffer.cpp	e4bdb72e2747	00701a80	Snapshot_FillBuffer	100.0	1215
 matched/00701f40_Class_UpdateMatrixPipeline.cpp	4a1fc5597e88	00701f40	Class_UpdateMatrixPipeline	15.3	9692
 matched/007045b0_Lookup_FindMatchingByKey.cpp	8a8a1bb00481	007045b0	Lookup_FindMatchingByKey	100.0	353
 matched/00704720_sr_srLightManager_vf1B.cpp	1dff8c938b80	00704720	sr::srLightManager::vf1B	100.0	445
@@ -16451,7 +16451,7 @@ matched/008166e0_sr_Bot_Resurrection_vf00.cpp	2deda6c52e28	008166e0	sr::Bot_Resu
 matched/00816710_sr_Bot_Resurrection_vf01.cpp	2d9c52351091	00816710	sr::Bot_Resurrection::vf01	100.0	46
 matched/00816750_sr__Bot_Resurrection__vf39.cpp	e32cb023c7a6	00816750	sr::Bot_Resurrection::vf39	100.0	99
 matched/008167c0_sr_Bot_Resurrection_vf18.cpp	8eac07aacf48	008167c0	sr::Bot_Resurrection::vf18	100.0	112
-matched/00816830_Search_NearestTargetInRadius.cpp	727e24a1413d	00816830	Search_NearestTargetInRadius	99.0	975
+matched/00816830_Search_NearestTargetInRadius.cpp	57408c2193e2	00816830	Search_NearestTargetInRadius	100.0	975
 matched/00816c00_sr_Bot_Resurrection_vf3B.cpp	01c6103fb30c	00816c00	sr::Bot_Resurrection::vf3B	65.1	1282
 matched/00817110_Actor_ComputeAimPoint.cpp	62bb553a74ab	00817110	Actor_ComputeAimPoint	100.0	743
 matched/00817400_Ctor_InitHandleMinusOneB.cpp	5d26d10bd818	00817400	Ctor_InitHandleMinusOneB	100.0	29
