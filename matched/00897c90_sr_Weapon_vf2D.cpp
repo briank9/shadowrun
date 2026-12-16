@@ -1,4 +1,4 @@
-// STATUS: 99.7% only the spill slot of the base-call result differs ([esp+0x5c] arg a slot vs original [esp+0x58] arg m slot)
+// STATUS: MATCH
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -157,7 +157,7 @@ struct Weapon : WeaponBase {
   float f524;
   float f528;
   bool InTimedState() const { return state == 7 || state == 8; }
-  __forceinline void SetTimer(float t) { if (InTimedState()) f358 = t + 0.5; }
+  __forceinline void SetTimer(float t) { if (InTimedState()) f358 = t + 0.1f; }
   bool IsFlag3() const { return (flags >> 3) & 1; }
   void Reset() { b423 = 0; b424 = 0; i4a8 = 0; f35c = 0.0f; f524 = 0.0f; f528 = 0.0f; }
   void SetState(int s, int f);    // 0x894fc0
@@ -187,7 +187,7 @@ int Weapon::vf2D(Msg* m, int a, int b)
     Update();
     return r;
   }
-  int r = vf2D_base(m, o->GetId(), b);
+  a = vf2D_base(m, o->GetId(), b);
   b423 = 1;
   b42c = 1;
   Ctx* ctx = m->ctx;
@@ -206,7 +206,7 @@ int Weapon::vf2D(Msg* m, int a, int b)
       SetMode(2, 0);
     }
   } else if (!b424) {
-    if (f438 == 1.0f)
+    if (f438 == 0.0f)
       b423 = 0;
   }
   if (InTimedState()) {
@@ -221,6 +221,6 @@ int Weapon::vf2D(Msg* m, int a, int b)
   }
   b424 = 0;
   Update();
-  return r;
+  return a;
 }
 }

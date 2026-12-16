@@ -1,4 +1,4 @@
-// STATUS: 99.7% world(0,1) element: first two products emitted in swapped order (commutative SSE2 canonicalisation); accessor mix per element found by sink search matched/scratch/big_2546_sink2.py
+// STATUS: MATCH
 // Elemental::Camera::vf17(flags): refresh the local matrix from the pending one, then world = local * parent world
 // (or world = local without a parent), then forward vf17 to every child.
 struct Mat3x4 {
@@ -80,10 +80,10 @@ void Camera::vf17(unsigned f)
     r[0] = a[0] * p.m[0] + a[1] * p.m[3] + a[2] * p.m[6];
     r[3] = la(4) * p.m[3] + a[3] * p.m[0] + p(6) * a[5];
     r[6] = la(7) * p.R(3) + a[6] * p.m[0] + p(6) * a[8];
-    r[9] = la.R(10) * p.m[3] + a[9] * p.m[0] + p(6) * a[11] + p.m[9];
-    r[1] = a[0] * p(1) + (double)(p(4) * la(1)) + la.R(2) * p.R(7);
-    r[4] = p.m[4] * a[4] + a[3] * p.m[1] + p.m[7] * a[5];
-    r[7] = (double)(p(4) * a[7]) + la(6) * p(1) + p(7) * a[8];
+    r[9] = la.R(10) * p.m[3] + a[9] * p.m[0] + p(6) * a[11] + p(9);
+    r[1] = (double)(a[0] * p.R(1)) + p(4) * a[1] + la.R(2) * p.R(7);
+    r[4] = p(4) * a[4] + a[3] * p.m[1] + p(7) * a[5];
+    r[7] = (double)(p(4) * a[7]) + la(6) * p.m[1] + p(7) * a[8];
     r[10] = (double)(p.R(4) * a[10]) + la(9) * p.R(1) + p(7) * a[11] + p.m[10];
     r[2] = a[1] * p.m[5] + a[0] * p.m[2] + p.m[8] * a[2];
     r[5] = a[4] * p.m[5] + a[3] * p.m[2] + p.m[8] * a[5];

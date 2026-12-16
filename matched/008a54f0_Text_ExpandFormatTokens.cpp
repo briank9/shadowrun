@@ -1,4 +1,4 @@
-// STATUS: 99.7% Full 1148 bytes including switch tables. Four bytes differ in first switch index, lea eax instead of add esi
+// STATUS: MATCH
 extern "C" __declspec(dllimport) unsigned int __cdecl wcsnlen(const wchar_t*, unsigned int);
 
 struct WS {
@@ -86,6 +86,20 @@ extern World* g_world;   // 0x127905c
 
 struct Tokens { int alloc; WS* first; WS* last; WS* end; };
 
+static __forceinline void ExpandName(WS* token, Query* q, Obj* obj)
+{
+    if (obj) {
+        Pos* p = obj->GetPos(obj->ref.Get());
+        Entry* e = q->Find(&p->pos, 0.0f, 0);
+        if (!e) {
+            p = obj->GetPos(obj->ref.Get());
+            e = q->Find(&p->pos, 1.0f, 0);
+        }
+        if (e && !e->name.IsBlank()) *token = e->name;
+        else *token = L"";
+    } else *token = L"";
+}
+
 // FUNCTION: 008a54f0
 void __stdcall Text_ExpandFormatTokens(Tokens* tokens, Ent* ent, int number, int race,
                                       Obj* o5, Entry* e8, Obj* o9)
@@ -102,18 +116,9 @@ void __stdcall Text_ExpandFormatTokens(Tokens* tokens, Ent* ent, int number, int
         for (int i = 1; i < len; ++i)
             code = code * 10 + it->s[i] - L'0';
         switch (code) {
-        case 1: {
-            if (!o1) break;
-            Pos* p = o1->GetPos(o1->ref.Get());
-            Entry* e = q->Find(&p->pos, 0.0f, 0);
-            if (!e) {
-                p = o1->GetPos(o1->ref.Get());
-                e = q->Find(&p->pos, 1.0f, 0);
-            }
-            if (!e || e->name.IsBlank()) break;
-            *it = e->name;
-            continue;
-        }
+        case 1:
+            ExpandName(it, q, o1);
+            break;
         case 3: case 4:
             switch (number) {
             case 1: *it = L"one_"; break;
@@ -139,51 +144,22 @@ void __stdcall Text_ExpandFormatTokens(Tokens* tokens, Ent* ent, int number, int
                 else *it += L"trolls";
                 break;
             }
-            continue;
-        case 5: {
-            if (!o5) break;
-            Pos* p = o5->GetPos(o5->ref.Get());
-            Entry* e = q->Find(&p->pos, 0.0f, 0);
-            if (!e) {
-                p = o5->GetPos(o5->ref.Get());
-                e = q->Find(&p->pos, 1.0f, 0);
-            }
-            if (!e || e->name.IsBlank()) break;
-            *it = e->name;
-            continue;
-        }
+            break;
+        case 5:
+            ExpandName(it, q, o5);
+            break;
         case 7: {
             Obj* obj = w->GetTable(0)->Lookup();
-            if (!obj) break;
-            Pos* p = obj->GetPos(obj->ref.Get());
-            Entry* e = q->Find(&p->pos, 0.0f, 0);
-            if (!e) {
-                p = obj->GetPos(obj->ref.Get());
-                e = q->Find(&p->pos, 1.0f, 0);
-            }
-            if (!e || e->name.IsBlank()) break;
-            *it = e->name;
-            continue;
+            ExpandName(it, q, obj);
+            break;
         }
         case 8:
             if (e8 && !e8->name.IsBlank()) *it = e8->name;
             else *it = L"";
-            continue;
-        case 9: {
-            if (!o9) break;
-            Pos* p = o9->GetPos(o9->ref.Get());
-            Entry* e = q->Find(&p->pos, 0.0f, 0);
-            if (!e) {
-                p = o9->GetPos(o9->ref.Get());
-                e = q->Find(&p->pos, 1.0f, 0);
-            }
-            if (!e || e->name.IsBlank()) break;
-            *it = e->name;
-            continue;
+            break;
+        case 9:
+            ExpandName(it, q, o9);
+            break;
         }
-        default:
-            continue;
-        }
-        *it = L"";
     }
 }

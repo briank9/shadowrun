@@ -1,8 +1,9 @@
-// STATUS: 99.7% path-1 length: d.x/d.y loads land in swapped xmm registers (sum order y*y+x*x)
+// STATUS: MATCH
 #include <math.h>
 #pragma intrinsic(sqrt)
 struct Vec3 {
     float x, y, z;
+
     Vec3() {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
@@ -79,7 +80,10 @@ float srEvent::vf57(unsigned id)
                     d = xf.Get()->pos;
                     d -= p;
                     Range* g = rng.Get();
-                    float dist = sqrtf(d.y * d.y + d.x * d.x + d.z * d.z);
+                    const double y = d.y;
+                    const double x = d.x;
+                    const double z = d.z;
+                    float dist = sqrtf(x * x + y * y + z * z);
                     float range = g->range;
                     if (range != 0.0f && !(dist > range))
                         r = g->curve->Eval(dist / range);

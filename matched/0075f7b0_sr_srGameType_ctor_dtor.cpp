@@ -1,4 +1,4 @@
-// STATUS: 99.7% one diff: original compares the InterlockedDecrement result of the +0x37c node handle with cmp eax,ebp (ours test eax,eax)
+// STATUS: MATCH
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x00466680
@@ -48,7 +48,10 @@ struct NodeHandle {
   unsigned h;
   ~NodeHandle() {
     Node* n = ResolveN(&g_NodeTable[h & 0xffff], h);
-    if (n) { if (InterlockedDecrement(&n->rc) == 0) n->Destroy(); }
+    if (n) {
+      unsigned refs = InterlockedDecrement(&n->rc);
+      if (refs == 0) n->Destroy();
+    }
   }
 };
 

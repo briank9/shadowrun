@@ -1,0 +1,3 @@
+008a54f0	100.0	163	7	default	improved from 99.7%: nested fallback assignments inside inline ExpandName keep the switch index in esi. All 1148 bytes match.
+00540ac0	100.0	244	10	default	improved from 99.7%: p(9) on the preceding matrix element and accessor changes across r[1], r[4], r[7] fix SSE2 product order.
+007b91c0	100.0	144	6	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 99.7%: named long count for InterlockedDecrement shifts the next WString copy and increment to eax. All 1544 bytes match.

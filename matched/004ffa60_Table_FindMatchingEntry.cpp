@@ -1,4 +1,4 @@
-// STATUS: 99.6% only base/index swapped in movzx [slots+off+0x70] (ours [ebx+eax], orig [eax+ebx])
+// STATUS: MATCH
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
@@ -36,8 +36,9 @@ bool Table::FindMatchingEntry(unsigned key) {
   unsigned* ph = &g_game->h;
   Owner* own = Resolve<Owner>(&g_HandleTable[*ph & 0xffff], *ph);
   int n = count;
+  Slot* volatile& entries = slots;
   for (int i = 0; i < n; i++) {
-    unsigned* pe = &own->handles[slots[i].idx];
+    unsigned* pe = &own->handles[entries[i].idx];
     Player* p = Resolve<Player>(&g_HandleTable[*pe & 0xffff], *pe);
     if ((unsigned)(p->id ^ mask) == key) return true;
   }

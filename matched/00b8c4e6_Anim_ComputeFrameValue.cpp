@@ -1,4 +1,4 @@
-// STATUS: 99.7% only case 0 fld f24/fadd f40 operand order differs (compiler normalizes to f40+f24)
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
 #include <math.h>
 static __forceinline float Floorf(float x) { volatile float r = (float)floor((double)x); return r; }
@@ -48,21 +48,23 @@ void Layout::GetItemRect(int i, XUIVec2* size, XUIVec3* p)
             idx = -1;
     }
     switch (orient) {
-    case 0:
+    case 0: {
         *p = pos;
+        const float& height = f24;
         if (i > idx && idx >= 0 && (fc != 0 || f8 != 0))
-            p->y += (f24 + f40) * (i - 1) + (f38 + f40);
+            p->y += (height + f40) * (i - 1) + (f38 + f40);
         else
-            p->y += (f40 + f24) * i;
+            p->y += (f40 + height) * i;
         if (i == idx && (fc != 0 || f8 != 0)) {
             p->x = Floorf(pos.x - (f3c - f28) * 0.5 + 0.5);
             size->x = f3c;
             size->y = f38;
         } else {
             size->x = f28;
-            size->y = f24;
+            size->y = height;
         }
         break;
+    }
     case 1:
         *p = pos;
         if (i > idx && idx >= 0 && (fc != 0 || f8 != 0))

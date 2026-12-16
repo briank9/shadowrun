@@ -1,4 +1,4 @@
-// STATUS: 99.7% only the e32 zero loop store differs: original [edx+eax+4] (base first), ours [eax+edx+4]
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 typedef void(__stdcall* ElemFn)(void*);
 struct VArray {
@@ -18,10 +18,9 @@ struct E16 {
   int d;
   ~E16();
 };
-struct Hd { int p; void Reset() { p = 0; } };
 struct E32 {
   int a;
-  Hd h;
+  void* buffer;
   int pad[6];
   ~E32();
 };
@@ -47,7 +46,6 @@ struct Node {
   E32* e32;           // +0x20
   unsigned flags;     // +0x24
   Pool* pool;         // +0x28
-  __forceinline void ClearE32() { for (int i = 0; i < n32; i++) e32[i].h.Reset(); }
 };
 
 static inline int Count(VArray* a) { if (!a) return 0; return a->count; }
@@ -79,7 +77,9 @@ void __stdcall Node_DestroyRecursive(Node* n) {
       n->e16[i].a = 0;
       n->e16[i].d = 0;
     }
-    n->ClearE32();
+    E32* volatile& entries = n->e32;
+    for (i = 0; i < n->n32; ++i)
+      entries[i].buffer = 0;
     n->pool->Release();
   } else {
     SafeFree_Object(n->mem);
