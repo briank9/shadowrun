@@ -1,0 +1,3 @@
+00503130	100.0	134	19	default	improved from 99.0%: separate running source index `unsigned s = first; ... ++s;` instead of first+i fixed dead-arg-slot rotation
+007fb320	100.0	156	27	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 99.0%: dropped the volatile savedTransform copy; reload in the actor branch as `transform = *(const Matrix* volatile*)&transform;` gives join in eax + lea ebx and the spill slot
+00714c40	99.0	305	37	default	unchanged: operator!= as `if(!s){if(!o.s)return false;}else{if(o.s)return strcmp!=0;}return true;` reproduces the original compare blocks exactly but moves key.s to ebx/i to esi (70%); WS Str() accessor on the Utf8 temp fixes the first eax/edx diffs but rotates eax/ecx/edx in the mode block (98.5%)

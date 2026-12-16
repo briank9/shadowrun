@@ -1,4 +1,4 @@
-// STATUS: 99.0% first copy loop uses different dead argument slots for the index and two source offsets
+// STATUS: MATCH
 struct Camera;
 struct Scene;
 struct Context;
@@ -60,13 +60,15 @@ void Frustum::ReserveAndFill(Camera* camera, Scene* scene, const Node* node,
     unsigned first = src.start;
     unsigned count = src.queue.records.count - first;
     queue.SetCount(dst + count + n);
+    unsigned s = first;
     for (unsigned i = 0; i < count; ++i) {
         Link& link = queue.links[dst];
-        link = src.queue.links[first + i];
+        link = src.queue.links[s];
         if (link.first == 0)
             link.first = count - i;
-        queue.records.data[dst] = src.queue.records.data[first + i];
+        queue.records.data[dst] = src.queue.records.data[s];
         ++dst;
+        ++s;
     }
     for (unsigned i = 0; i < n; ++i) {
         Link& link = queue.links[dst];

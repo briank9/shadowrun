@@ -1,4 +1,4 @@
-// STATUS: 99.0% Frame handle resolved in EBX instead of EAX before the first static initialization
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);
@@ -114,7 +114,6 @@ void srEvent::ApplyOrders()
   int n = count;
   OrderFormObject* order = 0;
   const Matrix* transform = &((Frame*)ResolveMid(&g_HandleTable[frame & 0xffff], frame))->transform;
-  const Matrix* volatile savedTransform = transform; // reloaded after the actor callback
   Vec3 local;
   local = Vec3::Zero();
   Actor* a = (Actor*)ResolveMid(&g_HandleTable[actor & 0xffff], actor);
@@ -125,7 +124,7 @@ void srEvent::ApplyOrders()
         a = parent;
     }
     Vector v = a->GetVector();
-    transform = savedTransform;
+    transform = *(const Matrix* volatile*)&transform;
     local.x = v.x * transform->rows[0].x + v.y * transform->rows[0].y + v.z * transform->rows[0].z;
     local.y = v.x * transform->rows[1].x + v.y * transform->rows[1].y + v.z * transform->rows[1].z;
     local.z = v.x * transform->rows[2].x + v.y * transform->rows[2].y + v.z * transform->rows[2].z;
