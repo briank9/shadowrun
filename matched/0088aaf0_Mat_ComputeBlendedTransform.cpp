@@ -35,7 +35,7 @@ struct Mat43 {
         v[11] = -(double)a.v[9]*a.v[6] - (double)a.v[10]*a.v[7] - (double)a.v[11]*a.v[8];
     }
 };
-Mat43* Mat34_InvertRigid(Mat43*, const Mat43*); // 004cdf60
+float* Mat34_InvertRigid(float*, const float*); // 004cdf60
 
 extern const float g_two; // 00f1b194
 struct Owner {
@@ -97,16 +97,21 @@ struct Node {
     Type* type;
     unsigned fieldC;
     Handle<Node> parent;
-    char pad14[0xf0-0x14];
+    char pad14[0x84-0x14];
+    unsigned flags;
+    char pad88[0xc0-0x88];
+    Mat43 matrix;
     Mat43 local;
-    void SetMatrix(const Mat43&); // 00401636
+    void SetMatrix(const float*); // 00401636 -> 00404a10
 };
 struct Site {
     char pad0[0x10];
     Mat43 local;
-    char pad40[0x10];
+    unsigned handle;
+    int index;
+    char pad48[8];
     float weight;
-    void GetMatrix(Mat43&); // 00528510
+    Mat43* Mat4_MultiplyByLookup(Mat43*); // 00528510
     Node* GetNode(); // 00528970
 };
 struct Input {
@@ -149,11 +154,11 @@ void TransformController::Mat_ComputeBlendedTransform(Input* input)
     __declspec(align(16)) Mat43 frames[2];
     Mat43& chain = frames[0];
     Mat43& transform = frames[1];
-    source->GetMatrix(transform);
+    source->Mat4_MultiplyByLookup(&transform);
     Owner* current = input->owner.Resolve();
     __declspec(align(16)) Mat43 local, inverse, basis;
     local = source->local;
-    Mat34_InvertRigid(&inverse, &local);
+    Mat34_InvertRigid(inverse.v, local.v);
     basis.Multiply(inverse, transform);
     __declspec(align(16)) Mat43 pose, world;
     current->GetTransform(pose);
@@ -172,6 +177,6 @@ void TransformController::Mat_ComputeBlendedTransform(Input* input)
     __declspec(align(16)) Mat43 invChain, result;
     invChain.SetInverse(chain);
     result.Multiply(invChain, transform);
-    if (firstNode) firstNode->SetMatrix(result);
-    if (secondNode) secondNode->SetMatrix(result);
+    if (firstNode) firstNode->SetMatrix(result.v);
+    if (secondNode) secondNode->SetMatrix(result.v);
 }

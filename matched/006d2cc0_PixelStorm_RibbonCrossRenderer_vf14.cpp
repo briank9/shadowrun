@@ -1,8 +1,13 @@
-// STATUS: 26.6% Matrix and projection spills differ, shifting the second vertex block.
+// STATUS: 74.9% Projection register allocation, spill offsets and instruction order differ.
 extern const float g_zero, g_one; // 00f1b18c, 00f1b190
 
 struct Vec3 {
     float x, y, z;
+
+    float X() const { return x; }
+    float Y() const { return y; }
+    float Z() const { return z; }
+
     Vec3() {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
@@ -23,6 +28,7 @@ struct Vtx {
         return *this;
     }
 };
+struct __declspec(align(16)) Vec4 : Vec3 { float w; };
 struct Mat43 { float m[4][3]; };
 struct __declspec(align(16)) Mat44 {
     float m[4][4];
@@ -46,13 +52,23 @@ struct __declspec(align(16)) Mat44 {
         m[0][3] = zero; m[1][3] = zero; m[2][3] = zero; m[3][3] = one;
     }
 
-    __forceinline Vec3 Project(const Vec3& p) const {
-        float x = m[0][0]*p.x + m[1][0]*p.y + m[2][0]*p.z + m[3][0];
-        float y = m[0][1]*p.x + m[1][1]*p.y + m[2][1]*p.z + m[3][1];
-        float z = m[0][2]*p.x + m[1][2]*p.y + m[2][2]*p.z + m[3][2];
-        float w = p.x*m[0][3] + p.y*m[1][3] + p.z*m[2][3] + m[3][3];
-        float inv = m[3][3] / w;
-        return Vec3(x * inv, y * inv, z * inv);
+    float operator()(int i, int j) const { return m[i][j]; }
+
+    // The first point converts the translation row to doubles one component
+    // at a time. The four outer points reuse those values.
+    template<bool first>
+    __forceinline Vec3 Project(const Vec3& p, double& tx, double& ty, double& tz, double& tw) const {
+        Vec4 q;
+        if (first) tx = (*this)(3, 0);
+        q.x = (*this)(0, 0) * p.X() + (*this)(1, 0) * p.Y() + (*this)(2, 0) * p.Z() + tx;
+        if (first) ty = (*this)(3, 1);
+        q.y = (*this)(0, 1) * p.X() + (*this)(1, 1) * p.Y() + (*this)(2, 1) * p.Z() + ty;
+        if (first) tz = (*this)(3, 2);
+        q.z = (*this)(0, 2) * p.X() + (*this)(1, 2) * p.Y() + (*this)(2, 2) * p.Z() + tz;
+        if (first) tw = (*this)(3, 3);
+        q.w = p.X() * (*this)(0, 3) + p.Y() * (*this)(1, 3) + p.Z() * (*this)(2, 3) + tw;
+        float inv = g_one / q.w;
+        return Vec3(q.x * inv, q.y * inv, q.z * inv);
     }
 };
 
@@ -88,13 +104,15 @@ void RibbonCrossRenderer::vf14(const float* sample, float scale, unsigned short 
     __declspec(align(16)) Vec3 p2 = points[2];
     __declspec(align(16)) Vec3 p3 = points[3];
     __declspec(align(16)) Vec3 p4 = points[4];
+
+    double tx, ty, tz, tw;
     ColorSource* colors = color;
     if (index > 0) {
-        out[0].pos = transform.Project(p0);
-        out[4].pos = transform.Project(p1);
-        out[10].pos = transform.Project(p2);
-        out[16].pos = transform.Project(p3);
-        out[22].pos = transform.Project(p4);
+        out[0].pos = transform.Project<true>(p0, tx, ty, tz, tw);
+        out[4].pos = transform.Project<false>(p1, tx, ty, tz, tw);
+        out[10].pos = transform.Project<false>(p2, tx, ty, tz, tw);
+        out[16].pos = transform.Project<false>(p3, tx, ty, tz, tw);
+        out[22].pos = transform.Project<false>(p4, tx, ty, tz, tw);
         out[0].color = colors->Sample(sample);
         out[4].color = out[0].color;
         out[10].color = out[0].color;
@@ -137,11 +155,11 @@ void RibbonCrossRenderer::vf14(const float* sample, float scale, unsigned short 
             out[-3] = out[22];
         }
     } else {
-        out[-23].pos = transform.Project(p0);
-        out[-22].pos = transform.Project(p1);
-        out[-16].pos = transform.Project(p2);
-        out[-10].pos = transform.Project(p3);
-        out[-4].pos = transform.Project(p4);
+        out[-23].pos = transform.Project<true>(p0, tx, ty, tz, tw);
+        out[-22].pos = transform.Project<false>(p1, tx, ty, tz, tw);
+        out[-16].pos = transform.Project<false>(p2, tx, ty, tz, tw);
+        out[-10].pos = transform.Project<false>(p3, tx, ty, tz, tw);
+        out[-4].pos = transform.Project<false>(p4, tx, ty, tz, tw);
         out[-23].color = colors->Sample(sample);
         if (clearAlpha)
             ((unsigned char*)&out[-23].color)[3] = 0;
