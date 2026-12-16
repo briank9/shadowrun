@@ -6329,8 +6329,7 @@ address	name	size	file
 00530dd0	Check_FourByFourAndLoad	287	Shadowrun_exe_0012.c
 00530ef0	Input_ResolveErrorNameRef	284	Shadowrun_exe_0012.c
 00531050	Shutdown_ResetFPStateSaver	60	Shadowrun_exe_0012.c
-00531090	DirectX::Rasterizer::vf09	10	Shadowrun_exe_0012.c
-0053109a	Obj_ResetVirtualSlots	332	Shadowrun_exe_0012.c
+00531090	DirectX::Rasterizer::vf09	345	Shadowrun_exe_0012.c
 005311f0	DirectX::Rasterizer::vf19	15	Shadowrun_exe_0012.c
 00531200	DirectX::Rasterizer::vf1A	78	Shadowrun_exe_0012.c
 00531250	DirectX::Rasterizer::vf1C	160	Shadowrun_exe_0012.c
@@ -11156,9 +11155,7 @@ address	name	size	file
 0064f0b0	Netlib::DyconetConnection::vf18	1238	Shadowrun_exe_0022.c
 0064f590	Timer_ComputeTimeout	55	Shadowrun_exe_0022.c
 0064f5d0	Net_UpdateBandwidthControl	1877	Shadowrun_exe_0022.c
-0064fd30	Net_UpdateBandwidthEstimate	819	Shadowrun_exe_0022.c
-00650063	Dyconet_CancelBandwidthTest	18	Shadowrun_exe_0022.c
-00650075	Dyconet_SendHiveRequestIfChanged	283	Shadowrun_exe_0022.c
+0064fd30	Net_UpdateBandwidthEstimate	1120	Shadowrun_exe_0022.c
 00650190	Netlib::SetVoiceDestinationsMessage::vf02_dup	19	Shadowrun_exe_0022.c
 006501b0	Net_UpdateMigrationState	5	Shadowrun_exe_0022.c
 006501c0	Netlib::TransferAuthorityResponseMessage::ctor_dtor	4040	Shadowrun_exe_0022.c
@@ -12107,8 +12104,7 @@ address	name	size	file
 0067fef0	List_InitSentinelB	46	Shadowrun_exe_0024.c
 0067ff20	Tree_InitHeadNodeAlt	43	Shadowrun_exe_0024.c
 0067ff50	Tree_InitThreeSentinels	200	Shadowrun_exe_0024.c
-00680020	GameStateTransaction_Init	52	Shadowrun_exe_0024.c
-00680054	Adept::ComponentClassData::vf02	326	Shadowrun_exe_0024.c
+00680020	GameStateTransaction_Init	378	Shadowrun_exe_0024.c
 006801a0	Netlib::Transaction::ctor_dtor	179	Shadowrun_exe_0024.c
 00680260	PCNetwork::GameStateTransaction::vf00	44	Shadowrun_exe_0024.c
 00680290	Netlib::TransactionClass<PCNetwork::GameStateTransaction>::vf00	127	Shadowrun_exe_0024.c
