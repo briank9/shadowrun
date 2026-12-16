@@ -1,0 +1,3 @@
+004c0360	99.9	160	12	default	unchanged: q0 x*inv cvtss2sd xmm2/xmm3 swap is canonical; tried inv*x, double temps, ptr/this aliases, split Normalize, operator*= (dead end)
+007188a0	100.0	20	1	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 99.9%: early `if (g_initCount++ != 0) return g_initCount;` reuses eax and jumps past the reload
+0070acf0	99.97	120	9	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: LightRecord copy loop lea [edi+edx] vs [edx+edi] SIB order; specialized CopyElem with ptr/ref/byte-offset/int-index forms all identical (dead end)

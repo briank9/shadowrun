@@ -1,4 +1,4 @@
-// STATUS: 99.9% one byte: the early-exit jne at +0x34 targets +0x7f6, the original +0x7fb (5 bytes later in the epilogue)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 
@@ -373,7 +373,8 @@ void F_718840();
 
 // FUNCTION: 007188a0
 int Init_All() {
-    if (g_initCount++ == 0) {
+    if (g_initCount++ != 0) return g_initCount;
+    {
         Init_First();
         g_dice = new Dice;
         g_s0 = 1;
