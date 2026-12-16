@@ -1,4 +1,4 @@
-// STATUS: 98.6% XMM register allocation and multiplication order differ in direction normalization.
+// STATUS: 99.3% XMM register allocation (xmm3/xmm4, mulsd dest) in direction normalization.
 #include <math.h>
 
 struct Vec3 {
@@ -179,6 +179,6 @@ void Lookup::Ai_UpdateTargetState(Action* action) {
   else { dir.x = 0; dir.y = 1; dir.z = 0; }
   ev->SetDirection(dir);
   ev->SetPosition(pos);
-  if (blend) { ev->blend = blend; ev->weight = weight; }
+  if (blend) { float w = weight; ev->blend = blend; ev->weight = w; }
   ev->Post();
 }
