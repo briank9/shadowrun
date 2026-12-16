@@ -1,12 +1,11 @@
-// STATUS: 96.2% only stack slots swapped: orig keeps len in the dead arg slot [esp+0x18] and the fabs/wrap temps + h at [esp+8]
+// STATUS: MATCH
 #include <math.h>
 
 struct Vec3 { float x, y, z; };
 
 static __forceinline float WrapTau(float a)
 {
-    float s = a;
-    *(unsigned*)&s = (*(unsigned*)&s & 0xc0490fdb) | 0x40490fdb;
+    unsigned u = (*(unsigned*)&a & 0xc0490fdb) | 0x40490fdb; float s = *(float*)&u;
     return a - (float)(int)((s + a) / 6.283185307179586) * 6.283185307179586;
 }
 

@@ -1,0 +1,3 @@
+00491410	100.0	120	2	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 96.1%: x?x:x on hThread copy in Join (WaitForSingleObject arg) fixed eax/ecx/edx rotation
+004bdd70	96.1	160	9	default	unchanged: slot order (this spill/cs spill/result vs next/last) immune to decl order, loop form, x?x:x, list/self refs, inline helpers (~90 sink variants)
+00851270	100.0	53	5	default	improved from 96.1%: World vtable +0x30 slots, Unit +1 slot (GetTeam 0x154), ResolveMid 8-byte volatile HandleEntry + ResolvePre 12-byte HandleCopy (its pad = the missing frame bytes)

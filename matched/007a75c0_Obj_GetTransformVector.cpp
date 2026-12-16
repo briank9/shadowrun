@@ -1,4 +1,4 @@
-// STATUS: 96.2% only the pop esi in the zero-fill branch is scheduled 3 stores too early
+// STATUS: MATCH
 struct TreeNode { bool IsAncestorOf(TreeNode* other); };   // 0x488ca0
 extern TreeNode* g_nodeA;   // 0x1279a78
 extern TreeNode* g_nodeB;   // 0x1279218
@@ -10,7 +10,7 @@ struct Sphere { Vec3 c; float r; };
 struct Bounds {
   void SetMin(float a, float b, float c) { x0 = a; y0 = b; z0 = c; }
   void SetMax(float a, float b, float c) { x1 = a; y1 = b; z1 = c; }
-  void Fill(float v) { SetMin(v, v, v); SetMax(v, v, v); }
+  void Fill(float v) { { float& q = x0; q = v; } { float& q = y0; q = v; } { float& q = z0; q = v; } x1 = v; y1 = v; z1 = v; }
   __forceinline void FromSphere(float x, float y, float z, const Sphere& s) {
     x0 = x - s.r;
     x1 = s.r + x;
@@ -51,7 +51,8 @@ __forceinline void Obj::GetBounds(Bounds* out)
   if (t != 0) {
     if (t != 8) {
       if (t != 0x10) {
-        out->Fill(g_zero);
+        Bounds* b = out;
+        b->Fill(g_zero);
         return;
       }
       if (!o->node->IsAncestorOf(g_nodeB)) {

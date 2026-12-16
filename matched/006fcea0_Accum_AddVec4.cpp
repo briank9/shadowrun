@@ -1,5 +1,6 @@
-// STATUS: 96.0% xmm0/xmm1 swapped on the loads of components 2-4 (first component right); float& helper keeps the store-before-load order
+// STATUS: MATCH
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
+inline Vec4* AddTo(Vec4* o, const Vec4* pa, const Vec4* pb) { o->x = pa->x + pb->x; o->y = pa->y + pb->y; o->z = pa->z + pb->z; o->w = pa->w + pb->w; return o; }
 
 struct ColorSrc {
     Vec4* Compute(Vec4* out, int arg);
@@ -7,14 +8,13 @@ struct ColorSrc {
 
 struct Accum {
     char pad_0[0x60];
-    float x, y, z, w;
+    Vec4 c;
     void Add(ColorSrc* src, int arg);
 };
-inline void Acc(float& a, const float& b) { a = (float)((double)a + (double)b); }
 // FUNCTION: 006fcea0
 void Accum::Add(ColorSrc* src, int arg)
 {
     Vec4 tmp;
     const Vec4& v = *src->Compute(&tmp, arg);
-    Acc(x, v.x); Acc(y, v.y); Acc(z, v.z); Acc(w, v.w);
+    AddTo(&c, &c, &v);
 }

@@ -1,0 +1,3 @@
+00baf694	100.0	21	3	/O1 /Gy	improved from 96.2%: max as (b > a) ? b : a gives test ah,5/jp (sink over 32 cond forms)
+006ef700	100.0	20	4	default	improved from 96.2%: ref-form store { int& q = handle; q = K; } in inline Reset() pins it before push ecx
+00b91fa4	97.4	192	13	/O1 /Oy- /Gy	improved from 96.2%: a = 0 moved between ContainsKey and parent tests; known-zero eax reuse (and [ebp-4],eax) still not reached, ~200 sink variants (init positions, x?x:x, refs, volatile)

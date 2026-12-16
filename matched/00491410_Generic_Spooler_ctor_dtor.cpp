@@ -1,4 +1,4 @@
-// STATUS: 96.1% temp-register rotation one step off (eax/ecx/edx) from the WaitForSingleObject arg onward
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <list>
@@ -80,7 +80,7 @@ struct Thread {
   volatile int stop;
   int pad_18;
   virtual ~Thread();
-  void Join() { TlsGetValue(g_tlsIndex); WaitForSingleObject(hThread, 0xffffffff); }
+  void Join() { TlsGetValue(g_tlsIndex); void* h = hThread; WaitForSingleObject(h ? h : h, 0xffffffff); }
 };
 struct TriggeredThread : Thread {
   void* event;

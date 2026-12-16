@@ -1,0 +1,3 @@
+00554300	96.0	900	13	default	unchanged: cmp reg,edi(zero) vs test on both null checks; ~150 sink variants (x?x:x, volatile, bool/inline tests, value struct, early returns, flags) no change
+006fcea0	100.0	300	2	default	improved from 96.0%: D3DX-style inline AddTo(Vec4* o, const Vec4* a, const Vec4* b) called AddTo(&c,&c,&v) on a Vec4 member
+00b9a152	100.0	400	4	/O1 /Oy- /Gy	improved from 96.0%: oldLen kept in a Saver{WStrBuf* s; int len;} struct with inline Restore() (adds the unused frame slot and fixes slot choice)
