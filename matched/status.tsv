@@ -6354,7 +6354,7 @@ matched/00546be0_Elemental_Light_vf0F.cpp	e93eda6e8957	00546be0	Elemental::Light
 matched/00546bf0_Elemental_SectorMarkerLight_vf1D.cpp	6727a08fd8eb	00546bf0	Elemental::SectorMarkerLight::vf1D	100.0	3
 matched/00546c20_Class_InitDefaultFloat.cpp	00d8f58d625e	00546c20	Class_InitDefaultFloat	100.0	34
 matched/00546dd0_Singleton_InitZeroPair.cpp	d779ae461eb7	00546dd0	Singleton_InitZeroPair	100.0	49
-matched/00547b10_Basis_Orthonormalize.cpp	fa9105631ae3	00547b10	Basis_Orthonormalize	97.4	463
+matched/00547b10_Basis_Orthonormalize.cpp	b85ad2e94283	00547b10	Basis_Orthonormalize	99.1	463
 matched/00547d60_Obj_SetFlagBitsAndRefresh.cpp	6422a943f98f	00547d60	Obj_SetFlagBitsAndRefresh	100.0	29
 matched/00547d80_Wrap_CacheFindOrCreatePush.cpp	eed13c26fe85	00547d80	Wrap_CacheFindOrCreatePush	100.0	39
 matched/00548030_Vec4_SetCosAngles.cpp	b718beaa3160	00548030	Vec4_SetCosAngles	100.0	103
@@ -13300,7 +13300,7 @@ matched/007279f0_Table_LookupByHandle_D.cpp	4364abb7eb5e	007279f0	Table_LookupBy
 matched/00727a80_sr_srLightManager_vf33.cpp	00611954b83b	00727a80	sr::srLightManager::vf33	100.0	16
 matched/00727a90_Cam_ComputeFollowPosition.cpp	cbd0b4546a34	00727a90	Cam_ComputeFollowPosition	49.5	1655
 matched/00728110_Obj_FindIdInSlotList.cpp	d65a793b92b6	00728110	Obj_FindIdInSlotList	100.0	174
-matched/00728280_std_bad_alloc_ctor_dtor.cpp	cd7c0236cc70	00728280	std::bad_alloc::ctor_dtor	97.4	777
+matched/00728280_std_bad_alloc_ctor_dtor.cpp	8c1cdb510474	00728280	std::bad_alloc::ctor_dtor	100.0	777
 matched/00728590_std_bad_alloc_ctor_dtor.cpp	efd6113e95f4	00728590	std::bad_alloc::ctor_dtor	100.0	306
 matched/007286d0_std_bad_alloc_ctor_dtor.cpp	5713af07b853	007286d0	std::bad_alloc::ctor_dtor	37.6	1340
 matched/00728d80_std_bad_alloc_ctor_dtor.cpp	e5f6f16a1936	00728d80	std::bad_alloc::ctor_dtor	100.0	1938
@@ -16352,7 +16352,7 @@ matched/0080f810_sr_Bot_TakeCover_vf37.cpp	80550b6f0409	0080f810	sr::Bot_TakeCov
 matched/0080f8a0_sr__Bot_TakeCover__vf17.cpp	9478db14f50a	0080f8a0	sr::Bot_TakeCover::vf17	100.0	109
 matched/0080f910_sr__Bot_TakeCover__vf18.cpp	62d796f1db2b	0080f910	sr::Bot_TakeCover::vf18	100.0	89
 matched/0080f9a0_std_bad_alloc_ctor_dtor.cpp	d6bede362c16	0080f9a0	std::bad_alloc::ctor_dtor	100.0	251
-matched/0080faa0_gaia_AIMap_PositionInfo_ctor_dtor.cpp	142d8404e377	0080faa0	gaia::AIMap_PositionInfo::ctor_dtor	97.4	688
+matched/0080faa0_gaia_AIMap_PositionInfo_ctor_dtor.cpp	32575b08c60a	0080faa0	gaia::AIMap_PositionInfo::ctor_dtor	100.0	688
 matched/0080fd50_Obj_UpdateFromTableEntry.cpp	4a82cee02898	0080fd50	Obj_UpdateFromTableEntry	54.7	1113
 matched/008101b0_sr_Bot_TakeCover_vf32.cpp	ad8419d6a40f	008101b0	sr::Bot_TakeCover::vf32	100.0	1099
 matched/00810600_sr_Bot_TakeCover_vf36.cpp	1a08dab7c9a2	00810600	sr::Bot_TakeCover::vf36	100.0	193
