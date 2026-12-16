@@ -1,0 +1,3 @@
+00547b10	99.1	900	12	/O2 /Gy /EHsc /arch:SSE2	improved from 97.4%: mixed per-leaf forms (a.Gy(), (&b.x)[2], pa->y) in SetCross fix 2 of 3 cross loads (sink ~1500 variants); b.z*inv dest reg + z-cross b.x hoist left
+0080faa0	100.0	700	8	default	improved from 97.4%: named Ground* g local for b.y fixed Fill vcall eax/edx; inline accessor t->B440() fixed this/t ebp/edi swap (sink)
+00728280	100.0	400	3	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 97.4%: scissor block written plainly (sc.l, sc.r, sc.t, sc.b from the vp fields, no x/y locals), found by sink over 216 store orders/forms; real size 777 (TSV 762)

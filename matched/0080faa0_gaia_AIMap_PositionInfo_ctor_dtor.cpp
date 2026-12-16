@@ -1,4 +1,4 @@
-// STATUS: 97.4% this in edi/t in ebp (orig swapped) and eax/edx naming at the first Fill vcall; rest matches
+// STATUS: MATCH
 // sr state vf (mislabelled gaia::AIMap_PositionInfo::ctor_dtor)
 #define V10(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3(); virtual void a##4(); \
   virtual void a##5(); virtual void a##6(); virtual void a##7(); virtual void a##8(); virtual void a##9();
@@ -46,6 +46,7 @@ struct Target {
   char pad_441[3];
   bool b444;                               // +0x444
   bool Flag0x442();                        // 0x5ce750
+  bool B440() { return b440; }
 };
 struct Sense {
   virtual void v0(); virtual void v1(); virtual void v2();
@@ -120,11 +121,11 @@ void Self::Run() {
     Vec3 a = s->pos;
     Sub* sb = act->GetSub();
     Vec3 b; b.x = sb->pos.x; b.y = sb->pos.y; b.z = sb->pos.z;
-    b.y = b.y - act->ground->f14c;
+    Ground* g = act->ground; b.y = b.y - g->f14c;
     Tmp tmp;
     act->Fill(&tmp);
     act->Fill2(&tmp);
-    if (act->sense->Test(g_OneHalf) || t->b440) {
+    if (act->sense->Test(g_OneHalf) || t->B440()) {
       Color c; c.Set(0xfe);
       tmp.PushBack(gaia::AIMap_PositionInfo(b));
     }

@@ -1,4 +1,4 @@
-// STATUS: 97.4% only the scissor-inset block differs (original keeps h in edx, computes x+1 into ebx before x+w-2; ours hoists y and puts h in ebx)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 extern void* g_allocHeap;                             // 0x011e86e0
@@ -91,14 +91,10 @@ struct ShadowCamera {
         UpdateViewport();
         hasScissor = false;
         if (vpW >= 2 && vpH >= 2) {
-            int x = vpX;
-            int l = x + 1;
-            int r = x + vpW - 2;
-            int y = vpY;
-            sc.r = r;
-            sc.l = l;
-            sc.t = y + 1;
-            sc.b = y + vpH - 2;
+            sc.l = vpX + 1;
+            sc.r = vpX + vpW - 2;
+            sc.t = vpY + 1;
+            sc.b = vpY + vpH - 2;
             hasScissor = true;
         } else {
             hasScissor = false;
