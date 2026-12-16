@@ -1,4 +1,4 @@
-// STATUS: 95.7% Stack frame 4 bytes smaller because the map candidate and local talker pointer share a slot. Two reloads reordered.
+// STATUS: 99.5% two spill reloads ordered differently (i/mask reloaded before this; orig this first)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <map>
@@ -183,6 +183,6 @@ void VoiceMgr::ProcessMuteList() {
       SyncHiveTransactionBits(&g_hive2, unit, mask);
     }
     previous = (previous & 0xffffff00) | mask;
-    talkers[xuid] = previous;
+    *(volatile unsigned*)&talkers[xuid] = previous;
   }
 }

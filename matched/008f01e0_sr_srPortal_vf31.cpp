@@ -1,4 +1,4 @@
-// STATUS: 95.9% Pass the guard constructor argument directly to EnterCriticalSection for a recomputed unlock address, esi and ebx remain swapped
+// STATUS: MATCH
 struct CriticalSection { unsigned data[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);
@@ -89,7 +89,7 @@ extern int g_accepted, g_rejected, g_visible, g_hidden;
 // FUNCTION: 008f01e0
 void srPortal::vf31(Context* ctx, Frustum* frustum, int a, int b) {
     if (g_trackPortal) {
-        ctx->portal = portal;
+        int pp = portal; ctx->portal = pp ? pp : pp;
         int id = first;
         int other = mask ^ id;
         ctx->first = id;

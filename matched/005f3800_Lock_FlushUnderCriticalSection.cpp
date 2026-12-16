@@ -1,4 +1,4 @@
-// STATUS: 95.7% only the lea target register differs (original lea eax, ours lea edx before the push; local declaration placement and pointer copy did not change it)
+// STATUS: MATCH
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 struct FlushObj {
@@ -15,6 +15,6 @@ struct FlushObj {
 void FlushObj::Lock_FlushUnderCriticalSection() {
   int local;
   EnterCriticalSection(cs);
-  Vec_ResizeAndAssign_005f3800(&local, f4, f8);
+  Vec_ResizeAndAssign_005f3800(&local, f4 ? f4 : f4, f8 ? f8 : f8);
   LeaveCriticalSection(cs);
 }

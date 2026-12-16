@@ -1,0 +1,3 @@
+00923670	100.0	15	1	default	unchanged: already MATCH (another agent), verified with check.py
+00bc3110	95.7	206	9	default	unchanged: radix signed-pass loop k in ecx (orig eax) + swap tail ecx/edx; ~420 sink variants (x?x:x singles/pairs, loop forms, shared loop vars, forceinline helpers, Swap forms) all <=95.7
+004d7ce0	99.5	132	8	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 95.7%: volatile store *(volatile unsigned*)&talkers[xuid] = previous turns off slot packing (frame +4 fixed); left: two spill reloads (this vs i/mask) in swapped order

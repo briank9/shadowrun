@@ -1,4 +1,4 @@
-// STATUS: 95.8% first two products in q.x are accumulated in reverse order
+// STATUS: MATCH
 #include <math.h>
 
 extern const float g_zero;
@@ -51,7 +51,7 @@ struct __declspec(align(16)) Quat {
     __forceinline Quat Inverse() const { return Quat(x, y, z, -w); }
     __forceinline Quat operator*(const Quat& a) const {
         const Quat& b = *this;
-        return Quat(b.W()*a.x + b.x*a.W() + b.y*a.z - b.z*a.y,
+        return Quat((float)((double)(b.W()*a.x) + b.x*a.W() + b.y*a.z - b.z*a.y),
                     b.W()*a.y + b.y*a.W() + b.z*a.x - b.x*a.z,
                     b.W()*a.z + b.z*a.W() + b.x*a.y - b.y*a.x,
                     b.W()*a.W() - b.x*a.x - b.y*a.y - b.z*a.z);

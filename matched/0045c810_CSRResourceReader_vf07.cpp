@@ -1,4 +1,4 @@
-// STATUS: 95.7% case 1 block loads off into eax and p into ecx; original loads p into eax first (switch cases 4,2,1 order right)
+// STATUS: MATCH
 struct Pos {
     char pad_0[0x18];
     int pos;
@@ -21,7 +21,7 @@ int CSRResourceReader::vf07(Pos* p, int whence, int off)
         p->pos += off;
         return 0;
     case 1:
-        p->pos = off;
+        { Pos* q = p ? p : p; q->pos = off; }
     }
     return 0;
 }

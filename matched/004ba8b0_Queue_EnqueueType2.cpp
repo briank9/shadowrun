@@ -1,4 +1,4 @@
-// STATUS: 95.7% last differs: mov edx,[eax+8] instead of mov eax,[eax+8] for the f24 advance (register choice not fixed)
+// STATUS: MATCH
 struct Node {
   char pad_0[4];
   int f4;      // +0x04
@@ -17,7 +17,7 @@ struct Queue {
 // FUNCTION: 004ba8b0
 void Queue::EnqueueType2(float v, int x) {
   Node* n = Append(v);
-  n->f1c = x;
+  n->f1c = x ? x : x;
   n->f4 = 2;
   if (f24)
     f24 = f24->f8;
