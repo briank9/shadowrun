@@ -3153,6 +3153,7 @@ matched/00497320_std_bad_alloc_ctor_dtor.cpp	22d047588569	00497320	std::bad_allo
 matched/004973d0_IO_BufferedFile_ctor_dtor.cpp	5c7c5e0eda70	004973d0	IO::BufferedFile::ctor_dtor	100.0	39
 matched/00497400_IO_BufferedFile_vf0B.cpp	2aa4f2d0b214	00497400	IO::BufferedFile::vf0B	100.0	95
 matched/00497470_IO_BufferedFile_FlushBuffer.cpp	730a10edc514	00497470	IO::BufferedFile::FlushBuffer	100.0	148
+matched/00497510_Stream_InitBuffer.cpp	54b8cd969e42	00497510	Stream_InitBuffer	100.0	198
 matched/004975e0_IO_BufferedFile_vf06.cpp	b50e78eb903f	004975e0	IO::BufferedFile::vf06	100.0	195
 matched/004976b0_IO_BufferedFile_vf07.cpp	44af3dbb5cff	004976b0	IO::BufferedFile::vf07	100.0	315
 matched/004977f0_IO_BufferedFile_vf0C.cpp	6059412f3ee5	004977f0	IO::BufferedFile::vf0C	100.0	285
@@ -9027,6 +9028,7 @@ matched/005eff70_Accessor_GetPlus8.cpp	b2de61291fc1	005eff70	Accessor_GetPlus8	1
 matched/005eff90_Flags_Match4Bits.cpp	c3b7eae50c1e	005eff90	Flags_Match4Bits	14.5	55
 matched/005effd0_Flags_CompareLow4Bits.cpp	6d388e6f8000	005effd0	Flags_CompareLow4Bits	100.0	73
 matched/005f0020_Flags_CopyBits0To3.cpp	8f0b95e1b3b8	005f0020	Flags_CopyBits0To3	13.3	59
+matched/005f006e___break.cpp	6d5becc166f0	005f006e	__break	0.0	0
 matched/005f0080_Accessor_GetFloatA64.cpp	91b973b29a4c	005f0080	Accessor_GetFloatA64	100.0	16
 matched/005f0090_Accessor_GetSubobjA48.cpp	93a53dc6568e	005f0090	Accessor_GetSubobjA48	100.0	16
 matched/005f00e0_Wrap_GetSubobject_005f00e0.cpp	687bcc93c158	005f00e0	Wrap_GetSubobject_005f00e0	100.0	16
