@@ -961,3 +961,32 @@ constant-false branch body changes it, so it happens before dead-code removal). 
 - DEAD ENDS: register spill slot is always placed below the named/address-taken locals (00588850, 0077f150,
   0094d800); `lea` for &temp after a ctor call reuses the ctor's this register (0043e1d0); `throw bad_alloc()` temps
   from different inline instances always share one slot (00535130). ltcg.py can hang >5 min: stop it.
+
+## LESSONS FROM NEAR 046-048 AND THE NOFILE QUEUE (Dec 16)
+- TABLE SIZES CAN BE WRONG. Ghidra split several functions into 2-3 rows (00497510, 00531090, 00680020, 0064fd30,
+  0062ffe0, 006e0050, 00720040; now merged in src/Shadowrun_exe_functions.tsv) and listed others far too short
+  (00b9629e 1185 not 61, 00969950 4432 not 346). check.py reads past the listed size only up to the NEXT row, so a
+  bogus row inside your function caps the score. If the original falls through into the next row with no ret/jmp,
+  or check.py's score collapses while the instruction diff looks right, report it in your log ("table: merge X into
+  Y, real size N") - the maintainer fixes the table; do not edit it yourself.
+- Not source code (log as skipped, no file): linker/delay-load thunks, MI adjustor thunks (this -= N; jmp [vt+M]),
+  hand-written CRT asm (__alldiv, __aullrem, __allrem, __allmul, __aulldiv, _ftol2, __SEH_prolog4/epilog4,
+  __alloca_probe*), a bare int3 (__debugbreak always adds ret), __report_gsfailure, x87 control-word fnstcw/fldcw
+  guards (need __asm).
+- Wrapper/forwarder functions in the 0xb8xxxx-0xb9xxxx (XUI) region want `/O1 /Gy`; /O2 tail-jumps or reorders args.
+- Register-ABI callee (args in eax/esi/...): copy its matched body into your file as `static __declspec(noinline)`
+  (00427740 from 00427680). A function that itself RECEIVES args in registers cannot be reached from a static helper.
+- A plain zero loop `for (k = 0; k < 16; k++) a[k] = 0;` gives one pxor + 8 movq (inline memset with no size limit);
+  memset() inlines only up to 40 bytes.
+- Ctor ordering: EH state store too late after inline member stores -> make the run of members an array with an inline
+  ctor (`Hd h[3]`); ints that must be set early are member sub-objects with ctors (`I f(10)`), not body assignments.
+- XUI /O1 rollback chains: nested positive `if (ok) {...} else {...}` with `hr = E_OUTOFMEMORY;` written in EVERY
+  failure branch (00b9629e); two const int& zero temps share one slot only if the first lives in its own {} block.
+- /O1 x87 min/max on PARAMS keeps both on the x87 stack (`fw = fh = (w < h) ? w : h;`) (00b8fe22).
+- `imul reg,[mem]` operand order: read the register operand as `*(volatile int*)&g->nx` in that one product (005d9870).
+  Volatile on an SSE float copy turns it into x87 - don't.
+- Load order of a global chain vs another load: split the chain through a named middle pointer,
+  `MapRef* m = g_world->map; Nav* nav = m->nav;` (0080ab10). Scale-by-inverse: inline `operator/(float s){ float
+  inv = 1.0f/s; ... }` called as `delta / limit` (006b7dc0).
+- DEAD ENDS: two-diff trade-offs where fixing one register flips another (0073e380/0073e280 XUISet*Command family);
+  spill-reload order after a copy loop (00571ab0); first-branch-gets-ecx vcall naming (007c8610).
