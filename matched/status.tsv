@@ -12188,8 +12188,7 @@ matched/006bf8c0_Packet_FillFromState.cpp	5820b81c6cb6	006bf8c0	Packet_FillFromS
 matched/006bfce0_Vec4_Resize.cpp	db339420af28	006bfce0	Vec4_Resize	100.0	188
 matched/006bfda0_Archive_WriteIntArray.cpp	01bdd87f667f	006bfda0	Archive_WriteIntArray	100.0	96
 matched/006bfe90_Obj_VectorScalarDelete.cpp	b7417a8f9a3e	006bfe90	Obj_VectorScalarDelete	100.0	144
-matched/006bffe0_Archive_SerializeFields.cpp	f135ca0b0540	006bffe0	Archive_SerializeFields	71.3	102
-matched/006c0061_Wrap_Vec4Resize.cpp	eab1d93e00c5	006c0061	Wrap_Vec4Resize	28.6	14
+matched/006bffe0_Archive_SerializeFields.cpp	6d5ed7327256	006bffe0	Archive_SerializeFields	100.0	143
 matched/006c0070_sr_SightCaster_vf05.cpp	a9e98f8a666e	006c0070	sr::SightCaster::vf05	100.0	143
 matched/006c0100_Vec30_Destroy.cpp	57d1dce9a3a3	006c0100	Vec30_Destroy	100.0	42
 matched/006c01f0_PixelStorm_EventModel_ctor_dtor.cpp	b9cb7f4d200f	006c01f0	PixelStorm::EventModel::ctor_dtor	100.0	247
