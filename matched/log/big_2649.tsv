@@ -1,0 +1,3 @@
+006e4a00	100.0	396	69	default	sphere emitter spawn; const Vec3& r = Rotate(lp) temp keeps stack slot; rows via const Vec3& a=Row(0) fixes SSE product order
+00677760	100.0	80	1	default	PC::DInput ctor (keymap table, 5x new NullController w/ class op new + bad_alloc), first compile from 00677590 sister
+0088c460	90.4	340	188	default	Obj_ComputeAimTransform; structure/frame/2nd multiply match (006a65b0 form); loop multiply a/b product order stuck (leaf-form sweeps in scratch big_2649_gen*.py)
