@@ -1,4 +1,4 @@
-// STATUS: 99.8% second read of g_session->fc must be a non-CSE dword cmp; plain dword reads get CSE'd (and shift regs), so a byte compare stands in
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -91,7 +91,7 @@ int CSRLogo::vf03(int hObj, int* a2, int* pHandled) {
             else if (g_netState->f1c >= 4) Err_Report(0, 0x3f);
             else {
                 NetLock lock;
-                if (g_session->fc < 3 && *(char*)&g_session->fc == 2 /* original: cmp dword [eax+0xc],2 */) Err_Report(0, 0xe);
+if (g_session->Valid()) { const unsigned& st = g_session->fc; if (st == 2) Err_Report(0, 0xe); }
             }
             Wrap_IfAudioEnabled(L"XuiSoundBack");
         }

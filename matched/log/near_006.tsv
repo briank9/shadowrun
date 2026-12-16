@@ -1,0 +1,3 @@
+004285b0	100.0	600	12	-	improved from 99.8%: second fc read via `const unsigned& st = g_session->fc; if (st == 2)` (ref binding blocks CSE, gives cmp dword mem,2)
+008a7570	99.8	700	10	default	unchanged: SIB base/index order of the count store ([eax+ecx+0x10] vs [ecx+eax+0x10]); byte-offset forms, unsigned idx, Entry* const& data, const int& idx ref, ltcg.py all fail (known dead-end family)
+00604530	99.8	1500	24	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: hash/vector tag bytes always share one packed slot; real hash_set::clear() gives the same 99.8; a stored by-value Tag temp pushes the hash tag to 0x12 but adds a store (b12/b19); by-value/2-byte/address-taken tags move both together
