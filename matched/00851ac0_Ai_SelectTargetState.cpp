@@ -1,4 +1,4 @@
-// STATUS: 98.3% final plan and item index loads differ in order and registers
+// STATUS: MATCH
 #define V1(n) virtual void n();
 #define V4(n) V1(n##0) V1(n##1) V1(n##2) V1(n##3)
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
@@ -114,6 +114,8 @@ void Ai::Ai_SelectTargetState()
         else
             plan = config->plans->FindAt40(key);
         if (plan) {
+            const int& cur = current;
+            Plan* const& pl = plan;
             int count = team->CountByFlags(1, 1);
             size = (int)Clamp(plan->fraction * count, (float)plan->minimum, (float)plan->maximum);
             size = Clamp(size, 0, reserve->CountNotMatching(1));
@@ -126,7 +128,7 @@ void Ai::Ai_SelectTargetState()
                 active->Add(item);
             }
             active->SetState(6);
-            active->Start(plan->items[current]);
+            active->Start(pl->items[cur]);
             return;
         }
     }
