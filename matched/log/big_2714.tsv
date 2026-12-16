@@ -1,0 +1,3 @@
+0071b2c0	100.0	50	3	default	131 sequential early returns avoid C1061. Explicit final true and false branches share the success epilogue.
+004607e0	100.0	27	1	default	112 priority-ordered virtual button probes. Float comparisons against zero and direct returns match.
+006654a0	35.0	307	60	default	4257 bytes on both sides. Packet pointer spills instead of this, shifting logger and overlapped call sequences.

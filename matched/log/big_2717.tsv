@@ -1,0 +1,1 @@
+00732e60	13.9	364	60	default	Render-target setup and D3D format checks. Frame 0x98 vs 0x88, table offsets and register allocation differ. Ours 4472 vs 4474 bytes.
