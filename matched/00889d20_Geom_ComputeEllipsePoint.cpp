@@ -1,4 +1,5 @@
-// STATUS: 91.8% matches length, stack slots, cos reload order and final 3x3 matrix SSE scheduling differ
+// STATUS: 98.4% stack slots xmin/ymin/e still +4 (esp+8 vs +4); cos fld/movss order tied to e slot
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
 extern const float g_zero;
 extern const float g_one;
@@ -14,8 +15,8 @@ struct Mat {
   float m[12];
   Mat() {
     m[0] = g_one; m[1] = g_zero; m[2] = g_zero; m[3] = g_zero;
-    m[4] = g_one; m[5] = g_zero; m[6] = g_zero; m[7] = g_zero;
-    m[8] = g_one; m[9] = g_zero; m[10] = g_zero; m[11] = g_zero;
+    m[4] = g_one; m[5] = g_zero; J_(m)[6] = g_zero; J_(m)[7] = g_zero;
+    J_(m)[8] = g_one; m[9] = g_zero; m[10] = g_zero; m[11] = g_zero;
   }
   void BuildFrame(Vec3* v, int a, int b, int c);   // 0x5294e0
   __forceinline void Rotate(Vec3* out, const Vec3& v) const {

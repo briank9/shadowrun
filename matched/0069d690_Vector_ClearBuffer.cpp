@@ -1,4 +1,4 @@
-// STATUS: 91.8% (final stores: original writes [this+4] before [this]; ours writes [this] first)
+// STATUS: reverse source store order (MSVC may emit reverse)
 extern int g_heapTag;
 void __stdcall Mem_FreeOrRelease(void* p, int tag);
 
@@ -24,6 +24,6 @@ void VecBuf::ClearBuffer()
         c->FreeSelf();
         Mem_FreeOrRelease(c, g_heapTag);
     }
-    count = 0;
     head = 0;
+    count = 0;
 }

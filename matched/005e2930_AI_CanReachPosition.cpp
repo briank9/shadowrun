@@ -1,4 +1,4 @@
-// STATUS: 91.7% real size 1022 (TSV 1014). Loop entry uses movss plus cvtps2pd for delta.y. Alignment, reload order and time output slot differ.
+// STATUS: 99.5% dword noinline Position copy -> cvtss2sd[mem]; time out-param slot and continue xmm4/xmm5 order remain
 #include <math.h>
 #pragma intrinsic(fabs)
 
@@ -17,7 +17,18 @@ inline float Square(float a) { return a * a; }
 struct Position {
     int id, index, area, cell, direction;
     Vec3 point;
-    Position(const Position&);
+    __declspec(noinline) Position(const Position& o) throw() {
+        const unsigned* s = (const unsigned*)&o;
+        unsigned* d = (unsigned*)this;
+        d[0] = s[0];
+        d[4] = s[4];
+        d[3] = s[3];
+        d[2] = s[2];
+        d[1] = s[1];
+        d[5] = s[5];
+        d[6] = s[6];
+        d[7] = s[7];
+    }
     Position& operator=(const Position&);
 };
 extern const Position g_invalidPosition;
@@ -47,7 +58,6 @@ bool AIMap::CanReachPosition(const Position& from, const Position& to, const Lim
     if (distSq < Square(limits.nearDistance) && fabsf(from.point.y - to.point.y) < 2.0f)
         return false;
 
-    // The angle conversion and the final contact test use disjoint lifetimes.
     struct Probe {
         int result;
         Vec3 delta;

@@ -1,4 +1,4 @@
-// STATUS: 91.7% esi/edi swapped (this vs log ptr); extern log global gives right regs but vptr store before the load
+// STATUS: MATCH
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -25,6 +25,7 @@ struct LogSlot {
 void __stdcall CritSect_EnterAddRef();
 void __stdcall CritSection_ReleaseRef();
 
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 
 namespace Adept {
 #pragma pack(push, 4)
@@ -47,7 +48,7 @@ struct ComponentModel : Object {
 // FUNCTION: 0050ca50
 ComponentModel::ComponentModel(int a) : Object(a) {
   static LogSlot* g_cacheLog;
-  LogSlot* p = g_cacheLog;
+  LogSlot* p = Tn(g_cacheLog);
   flag_40 = true;
   if (p == 0) {
     CritSect_EnterAddRef();
