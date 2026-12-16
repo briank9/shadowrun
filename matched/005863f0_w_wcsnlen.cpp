@@ -1,17 +1,18 @@
-// STATUS: 91.2% loop reg alloc differs (orig reuses esi for ptr, cx for c); tried wchar_t* and do-while variants, no gain
-__declspec(dllimport) size_t __cdecl wcsnlen(const wchar_t* s, size_t maxlen);
+// STATUS: MATCH
+__declspec(dllimport) unsigned __cdecl wcsnlen(const wchar_t* s, unsigned maxlen);
 
 struct WStrHolder {
   wchar_t* s;
+  wchar_t* Str() { return s; }
   int w_wcsnlen(short c);
 };
 
 // FUNCTION: 005863f0
 int WStrHolder::w_wcsnlen(short c) {
   int n = 0;
-  size_t len = wcsnlen(s, 0x7fffffff);
-  if (len != 0) {
-    short* p = (short*)s;
+  unsigned len = wcsnlen(Str(), 0x7fffffff);
+  if (len > 0) {
+    short* p = (short*)Str();
     do {
       if (*p == c) {
         n = n + 1;

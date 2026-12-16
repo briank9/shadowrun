@@ -1,0 +1,3 @@
+008201b0	91.2	900	12	default	unchanged: insn 99.4% (1 differ) = push edi after Max static vs before Lookup; dest*/Tn/decl/Max-order/LTCG all keep or worsen; lea edi still after guard
+0098a5d0	91.2	600	4	/O2 /Gy	unchanged: VS2005 comsupp.lib ReleaseX86\invkprxy.obj scores 100% vs game (1498B); BYREF fallthrough switch worsened (70.8%); need stock invkprxy.cpp (f:\sp\vctools\...\invkprxy.cpp)
+007134c0	91.2	1200	18	default	unchanged: union{idx,node}+Tn(g_profile) fixes frame 0x30->0x2c and Obj_IsStateTwo spill (insn 95.2%) but length 1277 vs 1279 (list eax/ecx swap + missing cont reload); volatile locked blocks packing; byte score collapses if length off

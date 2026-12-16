@@ -1,11 +1,11 @@
-// STATUS: 91.4% color copy load/store scheduling (orig loads y,z,x,w and stores y first); rest identical
+// STATUS: 93.3% color op= y,x,z,w gives y-first stores + y,z,x,w loads; still xmm0/xmm1 swap vs orig (y should be xmm1, x xmm0) — sister 00789fc0 gets that via UV float pressure on xmm0
 struct Vec2 {
     float x, y;
     Vec2() {}
     Vec2(float a, float b) : x(a), y(b) {}
     Vec2 operator+(const Vec2& o) const { return Vec2(x + o.x, y + o.y); }
 };
-struct Vec4 { float x, y, z, w; Vec4& operator=(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
+struct Vec4 { float x, y, z, w; Vec4& operator=(const Vec4& o) { y = o.y; x = o.x; z = o.z; w = o.w; return *this; } };
 struct V8 { Vec2 v[4]; };
 struct __declspec(align(16)) M16 { Vec4 c[4]; };
 
