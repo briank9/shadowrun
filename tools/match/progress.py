@@ -53,7 +53,7 @@ def main():
     # left out. This keeps a commit-time update fast and counts only committed work.
     only = None
     if '--files' in sys.argv:
-        only = {os.path.normpath(f) for f in sys.argv[sys.argv.index('--files') + 1:]}
+        only = {os.path.normpath(f).replace(os.sep, '/') for f in sys.argv[sys.argv.index('--files') + 1:]}
     old = load_status()
     files = sorted(glob.glob(os.path.join(ROOT, 'matched/*.cpp')) + glob.glob(os.path.join(ROOT, 'matched/*.c')))
     def one(path):
