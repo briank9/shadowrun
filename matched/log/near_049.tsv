@@ -1,0 +1,3 @@
+00496eb0	98.8	150	36	-	unchanged: Holder-struct/operator-> owner deref gives original eax,eax but rotates every later temp (80.1%); accessor/ref/ctor/by-value-param variants no effect
+005da6c0	98.8	102	38	-	unchanged: row/oy load order for oy+row; all 24 CellAt param orders, y+oy, refs, named sums, decl order of dx/dy/ox/oy, forceinline, ptr->ref no effect (sister 005da810 same diff)
+0055f1f0	98.8	66	11	-	unchanged: post-copy-loop spill reload order esi(nd)/edi(n) (dead-end family of 00571ab0); copy helpers, ref-bound data, CopyOne(T&,const T&), nd/c decl moves, for-loop, min form tried
