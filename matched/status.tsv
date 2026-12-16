@@ -2680,7 +2680,7 @@ matched/0047f330_Flush_IfPending.cpp	8e6bd0318890	0047f330	Flush_IfPending	100.0
 matched/0047f350_w_memcpy.cpp	92cf39ebaf21	0047f350	w_memcpy	100.0	61
 matched/0047f3f0_Generic_TextLogger_vf00.cpp	54b220a8c92a	0047f3f0	Generic::TextLogger::vf00	100.0	33
 matched/0047f420_Log_WriteLineCRLF.cpp	281a94d41e9f	0047f420	Log_WriteLineCRLF	100.0	89
-matched/0047f480_Log_WriteTimedEvent_0047f480.cpp	4bea391b7b73	0047f480	Log_WriteTimedEvent_0047f480	97.0	496
+matched/0047f480_Log_WriteTimedEvent_0047f480.cpp	57b1592dc151	0047f480	Log_WriteTimedEvent_0047f480	100.0	496
 matched/0047f670_Log_AppendLineLocked.cpp	8506c8ae744b	0047f670	Log_AppendLineLocked	100.0	171
 matched/0047f720_Generic_TextLogger_vf02.cpp	1e59e7a881c0	0047f720	Generic::TextLogger::vf02	100.0	39
 matched/0047f750_std_bad_alloc_ctor_dtor.cpp	547575c76a85	0047f750	std::bad_alloc::ctor_dtor	100.0	531
@@ -20733,7 +20733,7 @@ matched/009404a0_sr_Biped_vfA7.cpp	22672d68272b	009404a0	sr::Biped::vfA7	100.0	1
 matched/00940530_sr_Biped_vf9C.cpp	56563253a7c3	00940530	sr::Biped::vf9C	100.0	135
 matched/009405c0_Find_HandleSlotIndex.cpp	6f82572688f9	009405c0	Find_HandleSlotIndex	100.0	151
 matched/00940660_Party_CountEligibleMembers.cpp	3bba256303b2	00940660	Party_CountEligibleMembers	100.0	197
-matched/00940730_FUN_00940730.cpp	e007f18b99f3	00940730	FUN_00940730	97.0	267
+matched/00940730_FUN_00940730.cpp	cb34f81220a9	00940730	FUN_00940730	100.0	267
 matched/00940840_sr__Biped__vfA0.cpp	af332cddfcc8	00940840	sr::Biped::vfA0	100.0	103
 matched/009408b0_sr__Biped__vfA2.cpp	b5a198fdb68b	009408b0	sr::Biped::vfA2	100.0	103
 matched/00940920_sr_Biped_vfA3.cpp	9227c37e0574	00940920	sr::Biped::vfA3	100.0	338
