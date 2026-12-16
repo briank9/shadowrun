@@ -15340,7 +15340,7 @@ matched/007c60f0_sr_humanPlayer_vf0F.cpp	ecc80c3cd9c1	007c60f0	sr::humanPlayer::
 matched/007c7630_Class_InsertAtIndex.cpp	89c16bd62a3d	007c7630	Class_InsertAtIndex	100.0	120
 matched/007c76b0_Table_FindFloatByKey.cpp	a5216c7043fe	007c76b0	Table_FindFloatByKey	100.0	71
 matched/007c7700_Connect_ParamErrorBase_ctor_dtor.cpp	e006d552e415	007c7700	Connect::ParamErrorBase::ctor_dtor	100.0	296
-matched/007c7830_Connect_ParamErrorBase_ctor_dtor.cpp	412acd171eea	007c7830	Connect::ParamErrorBase::ctor_dtor	98.4	578
+matched/007c7830_Connect_ParamErrorBase_ctor_dtor.cpp	8abc07d9527d	007c7830	Connect::ParamErrorBase::ctor_dtor	100.0	578
 matched/007c7a80_sr_humanPlayer_vf40.cpp	c50429ebf047	007c7a80	sr::humanPlayer::vf40	100.0	1596
 matched/007c80c0_Connect_ParamErrorBase_ctor_dtor.cpp	2ff74f67f501	007c80c0	Connect::ParamErrorBase::ctor_dtor	100.0	506
 matched/007c82c0_Actor_ResetStateFields.cpp	0d1dd559d321	007c82c0	Actor_ResetStateFields	88.8	841
@@ -19046,7 +19046,7 @@ matched/008b05f0_WStrMap_FindLowerBound.cpp	0181f8ac3f1d	008b05f0	WStrMap_FindLo
 matched/008b0680_std_bad_alloc_ctor_dtor.cpp	5e1d81e69326	008b0680	std::bad_alloc::ctor_dtor	100.0	104
 matched/008b0760_Obj_ReleaseRefAndDelete.cpp	f9bfdcf83a06	008b0760	Obj_ReleaseRefAndDelete	100.0	68
 matched/008b07b0_Connect_ParamErrorBase_ctor_dtor.cpp	b6cb01536ea4	008b07b0	Connect::ParamErrorBase::ctor_dtor	99.8	877
-matched/008b0b20_sr_srCinema_vf15.cpp	2cc7e46a0de3	008b0b20	sr::srCinema::vf15	98.4	617
+matched/008b0b20_sr_srCinema_vf15.cpp	15104a2eefd1	008b0b20	sr::srCinema::vf15	99.2	617
 matched/008b0d90_Set_EntityGroupState.cpp	a1a1bba31b2b	008b0d90	Set_EntityGroupState	100.0	574
 matched/008b0fd0_Obj_ResetFlagsForList.cpp	af5229d9a9d9	008b0fd0	Obj_ResetFlagsForList	100.0	296
 matched/008b1100_sr_srCinema_vf0E.cpp	3adccf6a1585	008b1100	sr::srCinema::vf0E	100.0	141
