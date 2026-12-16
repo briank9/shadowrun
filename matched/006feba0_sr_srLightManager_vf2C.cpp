@@ -1,4 +1,4 @@
-// STATUS: 95.8% outer index i lands in ecx instead of ebp (spilled to [esp+0x24]); rest identical
+// STATUS: MATCH
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);
@@ -27,6 +27,7 @@ struct Scene {
   Layer* layers;
   int count;
 };
+template<class T> inline T Tn(T x) { return x ? x : x; }
 struct HandleEntry { Scene* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];                 // 0x011e8cf0
 
@@ -63,12 +64,12 @@ struct srLightManager {
 
 // FUNCTION: 006feba0
 void srLightManager::vf2C(int idx) {
-  const int& ri = idx;
+  int ri = Tn(idx);
   bool all = ri == -1;
   Scene* s = Resolve(&g_HandleTable[hScene & 0xffff], hScene);
+  int i = 0;
   int n = s->count;
   if (n > 0) {
-    int i = 0;
     do {
       if (all || i == ri) {
         Layer* l = &s->layers[i];

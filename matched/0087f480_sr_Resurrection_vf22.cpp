@@ -1,4 +1,4 @@
-// STATUS: 95.6% only the register naming around the Make() vcall differs (orig arg->ecx, slot->eax, SetTarget->edx, color->eax); same dead end as sisters 0087f300/0087f7d0 (temp/const-ref/void*/unsigned/int-local variants no better)
+// STATUS: 97.9% `arg ? arg : arg` as the Make() arg fixes the SetTarget/color registers; left: arg in eax (orig ecx) and the Make slot load scheduled after push 0 (orig before)
 namespace std {
 class exception {
 public:
@@ -145,7 +145,7 @@ void Resurrection::vf22(int arg) {
     if (!*f) {
       h44 = 0;
       OrderFormsrEvent* ev = new OrderFormsrEvent(*team, p->GetKind(), 3, 0, m, f, 0, Order_Callback);
-      ev->SetTarget(p->Make(p, p, 0, 0, 0, 0, arg, 0));
+      ev->SetTarget(p->Make(p, p, 0, 0, 0, 0, arg ? arg : arg, 0));
       ev->color = p->color;
       ev->Post();
     }

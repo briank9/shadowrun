@@ -1,4 +1,4 @@
-// STATUS: 95.7% Same 4785 bytes. Stack slots, velocity math and registers for the second raycast differ.
+// STATUS: 99.3% only stack slots differ: owner vs state-3 delta, contact vs otherPos, ray info vs two GetKind temps (scope/use-count tweaks did nothing)
 #include <math.h>
 
 struct Vec3 {
@@ -12,7 +12,8 @@ struct Vec3 {
     Vec3 operator+(const Vec3& v) const { Vec3 r; r.x=x+v.x; r.y=y+v.y; r.z=z+v.z; return r; }
     Vec3 operator*(float s) const { Vec3 r; r.x=x*s; r.y=y*s; r.z=z*s; return r; }
     __forceinline float Length() const { return sqrtf(x*x+y*y+z*z); }
-    __forceinline Vec3 Normalized() const { return *this * (1.0f / Length()); }
+    __forceinline Vec3 operator/(float d) const { float l = d; return *this * (1.0f / l); }
+    __forceinline Vec3 Normalized() const { float l = Length(); return *this * (1.0f / l); }
     void Normalize() { float inv=1.0f/Length(); x=inv*x; y=inv*y; z=inv*z; }
     float LengthSquared() const { return x*x+y*y+z*z; }
     static const Vec3& Epsilon();
@@ -158,7 +159,7 @@ void Grapple::vf16(float dt) {
 
     // Advance the tip and test the segment traveled this frame.
     if (state == 1 && tip) {
-        timer = 0;
+        { float& q = timer; q = 0; }
         float step = cfg->speed * dt;
         traveled += step;
         if (traveled < cfg->range) {
@@ -167,7 +168,7 @@ void Grapple::vf16(float dt) {
             Float4 from,to;
             Struct_CopyWithZeroTail(&from,&point);
             Struct_CopyWithZeroTail(&to,&end);
-            RayCaster ray(2,(unsigned short)player->id,from,to);
+            int pid = (unsigned short)player->id; RayCaster ray(2,pid,from,to);
             if (g_world->CastRay(&ray)) {
                 ray.GetPoint(&point);
                 unsigned info;
@@ -234,7 +235,7 @@ void Grapple::vf16(float dt) {
         distance = 0;
         if (!delta.Near(Vec3::Zero(),Vec3::Epsilon()))
             distance = delta.Length();
-        Vec3 velocity = (position - previous) * (1.0f / dt);
+        Vec3 velocity = (position - previous) / dt;
         if (velocity.LengthSquared() <= 10.0f) elapsed += dt;
         else elapsed = 0;
         previous = position;
@@ -282,7 +283,7 @@ void Grapple::vf16(float dt) {
         Float4 from,to;
         Struct_CopyWithZeroTail(&from,&point);
         Struct_CopyWithZeroTail(&to,&position);
-        RayCaster ray(2,(unsigned short)player->id,to,from);
+        int pid = (unsigned short)player->id; RayCaster ray(2,pid,to,from);
         if (g_world->CastRay(&ray)) {
             ray.Object();
             Vec3 contact;

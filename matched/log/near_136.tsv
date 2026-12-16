@@ -1,0 +1,3 @@
+0087f480	97.9	133	8	default	improved from 95.6%: `arg ? arg : arg` as the Make() vcall arg fixes SetTarget/color regs; arg still eax (orig ecx), slot load late; ~300 sink variants
+008d0e70	95.6	194	12	default	unchanged: ~600 sink variants; plain g_game->flag fixes the 2nd flag load shape but rotates tail regs (545 B); Tt(GetId()) ternary fixes tail regs but drops the early ev vptr load (543 B); GetId vcall eax/edx swap unsolved
+004fd1e0	95.6	160	9	default	unchanged: ~1000 sink variants (cross term order/Pad on leaves+products/double temps/casts/ref vs value/param-order swaps/Length forms) never moved the y-term mulsd dest (ab.z vs bc.x); only ab/bc input restructures change code and they are far worse

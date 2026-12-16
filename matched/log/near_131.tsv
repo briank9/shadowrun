@@ -1,0 +1,3 @@
+00659d70	95.8	208	20	default	unchanged: conn->ecx/id->eax load order in inlined msg ctor; ~700 sink variants (x?x:x, Tn() accessor, by-value/const&, id in derived, temp msg) all give id-first or conn-in-eax
+006feba0	100.0	299	23	default	improved from 95.8%: MATCH via int ri = Tn(idx) (inline template x?x:x accessor) + int i = 0 before int n / if (n > 0)
+0084b330	100.0	55	6	default	improved from 95.8%: MATCH via inline accessor Fp() { int* p = &f370; return p ? p : p; } as the &f370 arg (vptr load hoisted, ecx for lea)
