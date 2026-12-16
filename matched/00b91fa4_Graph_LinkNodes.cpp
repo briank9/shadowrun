@@ -1,4 +1,4 @@
-// STATUS: 96.2% zero for parent test/a-init: ours xor ebx (b) early, original reuses eax==0 from the ContainsKey test
+// STATUS: 97.4% a=0 before parent test; zero still CSEd into ebx (b) for parent cmp + a store, original uses eax==0 from ContainsKey test (and [ebp-4],eax)
 // FLAGS: /O1 /Oy- /Gy
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
@@ -73,9 +73,9 @@ int Elem::Insert(int hChild, int hAfter, int hBefore)
         return 0x8030000a;
     if (List_ContainsKey(h) != 0)
         return 0x80070057;
+    a = 0;
     if (c->parent != 0)
         return 0x80070057;
-    a = 0;
     b = 0;
     if (hAfter != 0) {
         int ha = Handle_Lookup(hAfter, g_19871c4);

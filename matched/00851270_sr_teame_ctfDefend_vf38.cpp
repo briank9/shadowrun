@@ -1,4 +1,4 @@
-// STATUS: 96.1% code identical except stack slots: original frame has 16 more bytes below the handle copy (e at esp+0x18 shared with u); 12-byte handle copy only gets the frame size right
+// STATUS: MATCH
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -14,7 +14,7 @@ extern HandleEntry g_HandleTable[];
 __forceinline void* ResolveMid(HandleEntry* p, const unsigned& h) {
     volatile HandleEntry* q = p;
     void* o = q->obj; unsigned t = q->tag;
-    volatile HandleCopy e;
+    volatile HandleEntry e;
     e.obj = o;
     unsigned hh = h;
     e.tag = t;
@@ -78,6 +78,7 @@ struct Unit {
     virtual void u40(); virtual void u41(); virtual void u42(); virtual void u43(); virtual void u44(); virtual void u45(); virtual void u46(); virtual void u47();
     virtual void u48(); virtual void u49(); virtual void u4a(); virtual void u4b(); virtual void u4c(); virtual void u4d(); virtual void u4e(); virtual void u4f();
     virtual void u50(); virtual void u51(); virtual void u52(); virtual void u53();
+    virtual void u54();
     virtual int* GetTeam();   // 0x154
     bool IsFlagged();         // 0x88e160
 };
@@ -92,6 +93,7 @@ struct World {
     virtual void w30(); virtual void w31(); virtual void w32(); virtual void w33(); virtual void w34(); virtual void w35(); virtual void w36(); virtual void w37();
     virtual void w38(); virtual void w39(); virtual void w3a(); virtual void w3b(); virtual void w3c(); virtual void w3d(); virtual void w3e(); virtual void w3f();
     virtual Player* GetPlayer();   // 0x100
+    virtual void x00(); virtual void x01(); virtual void x02(); virtual void x03(); virtual void x04(); virtual void x05(); virtual void x06(); virtual void x07(); virtual void x08(); virtual void x09(); virtual void x0a(); virtual void x0b(); virtual void x0c(); virtual void x0d(); virtual void x0e(); virtual void x0f(); virtual void x10(); virtual void x11(); virtual void x12(); virtual void x13(); virtual void x14(); virtual void x15(); virtual void x16(); virtual void x17(); virtual void x18(); virtual void x19(); virtual void x1a(); virtual void x1b(); virtual void x1c(); virtual void x1d(); virtual void x1e(); virtual void x1f(); virtual void x20(); virtual void x21(); virtual void x22(); virtual void x23(); virtual void x24(); virtual void x25(); virtual void x26(); virtual void x27(); virtual void x28(); virtual void x29(); virtual void x2a(); virtual void x2b(); virtual void x2c(); virtual void x2d(); virtual void x2e(); virtual void x2f();
     virtual void w41(); virtual void w42(); virtual void w43(); virtual void w44(); virtual void w45(); virtual void w46(); virtual void w47();
     virtual void w48(); virtual void w49(); virtual void w4a(); virtual void w4b(); virtual void w4c(); virtual void w4d(); virtual void w4e(); virtual void w4f();
     virtual void w50(); virtual void w51(); virtual void w52(); virtual void w53(); virtual void w54(); virtual void w55(); virtual void w56(); virtual void w57();

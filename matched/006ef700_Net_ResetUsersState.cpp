@@ -1,4 +1,4 @@
-// STATUS: 96.2% loop now unrotated via hkBool done-flag do-loop (matches); only the Reset store vs push ecx order inside the loop body differs
+// STATUS: MATCH
 struct hkBool { char m_bool; hkBool(bool b) { m_bool = (char)b; } operator bool() const { return m_bool != 0; } };
 struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };
 
@@ -22,7 +22,7 @@ struct HiveRec {
   char pending;                                    // +0x4
   char pad_5[0x44 - 5];
   int handle;                                      // +0x44
-  void Reset() { handle = 0x80000000; pending = 0; }
+  void Reset() { { int& q = handle; q = 0x80000000; } pending = 0; }
 };
 
 namespace sr {

@@ -1,0 +1,3 @@
+00bc4880	100.0	112	9	-	improved from 96.2%: WrapTau mask written as unsigned u = (*(unsigned*)&a & m) | k; float s = *(float*)&u; fixed slot swap
+007a75c0	100.0	23	3	-	improved from 96.2%: Fill() with ref-form stores for the first three fields plus Bounds* b = out; local (pop esi now after 3 stores)
+00bc9b70	96.2	194	19	-	unchanged: final FastSqrt temp edx vs eax (add eax,imm 1 byte shorter) + early pop edi; reusing dead params (*(float*)&trimEnd = fabs; *(int*)&start = bits) fixes the slot but not the register; x?x:x positions, volatile, union/unsigned forms, ltcg all no change

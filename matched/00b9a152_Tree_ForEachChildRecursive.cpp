@@ -1,4 +1,4 @@
-// STATUS: 96.0% frame 0x10 vs 0x14 (orig has one unused 4-byte local) and stack-slot choice: orig keeps depth<<8 in depth slot, oldLen at -0x10, cb result in str slot
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
 // Walks the parent chain first (recursively, depth-1), then calls cb for every child entry with the path
 // string extended by the entry name; the string is truncated back after each callback.
@@ -25,6 +25,7 @@ struct Tree {
   int Walk(int node, int depth, WStrBuf* str, WalkCb cb);
 };
 
+struct Saver { WStrBuf* s; int len; Saver(WStrBuf* b) : s(b), len(b->len) {} void Restore() { s->Truncate(len); } };
 // FUNCTION: 00b9a152
 int Tree::Walk(int node, int depth, WStrBuf* str, WalkCb cb) {
   int parent;
@@ -38,14 +39,11 @@ int Tree::Walk(int node, int depth, WStrBuf* str, WalkCb cb) {
   Entry* e = Handle_ResolveSlot(node, &count);
   if (e) {
     for (unsigned i = 0; i < count; i++, e++) {
-      int oldLen = str->len;
+      Saver sv(str);
       Wrap_WStringAppendByte(str, g_fmtStr, e->name);
       int r = cb(node, (depth << 8) + i, e, str, this);
-      if (r < 0) {
-        str->Truncate(oldLen);
-        return r;
-      }
-      str->Truncate(oldLen);
+      if (r < 0) { sv.Restore(); return r; }
+      sv.Restore();
     }
   }
   return 0;
