@@ -1,0 +1,2 @@
+009553e0	47.5	974	60	default	AI state, trees and nearby-object lists. Real size 8060 (TSV 7941), compiled 8052. Frame matches 0x1d8, cursor slots and branches differ.
+0047cea0	15.5	586	60	default	Mapped quaternion products and scale ratios. Size and 0x224 frame match, SSE2 scheduling and stack slots differ.
