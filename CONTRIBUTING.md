@@ -133,6 +133,7 @@ Work is split into **batches** (`matched/batches/<queue>.tsv`; columns: batch, a
 | `mid` | 65-128 bytes, 15 per batch | Opus or Sonnet |
 | `small3` | up to 64 bytes, 20 per batch | Haiku is fine |
 | `near` | existing near-misses (90-99.9%), 3 per batch, best first; see NEAR RULES in INSTRUCTIONS.md | Opus |
+| `nofile` | the 49 non-thunk functions that had no file yet, 5 per batch, smallest first (001-006 <= 64 bytes) | Haiku for 001-006, Opus after |
 
 **Claiming is atomic.** `claim.py` pushes the claim to GitHub *before* you start. If someone claimed the same batch
 a moment earlier, the push is rejected and the tool takes the next free batch. So you never start work that is
