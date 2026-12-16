@@ -1,4 +1,4 @@
-// STATUS: 97.7% Both option switches use different index registers and shift subsequent argument registers
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -74,17 +74,15 @@ int CSettings_Control_Xbox_Advanced::vf03(int id, void* eventData, int* handled)
 
     int backID = back;
     if ((id == backID || id == firstButton || id == secondButton) && g_game->f20 < 4) {
-        bool* firstFlags = settings.primary;
         switch (Query_GetValueWithOptOut(firstChoice, 0)) {
-        case 0: firstFlags[player] = true; break;
-        case 1: firstFlags[player] = false; break;
+        case 0: { unsigned pl = player; settings.primary[pl] = true; } break;
+        case 1: { unsigned pl = player; settings.primary[pl] = false; } break;
         }
-        bool* secondFlags = settings.secondary;
         switch (Query_GetValueWithOptOut(secondChoice, 0)) {
-        case 0: secondFlags[player] = true; break;
-        case 1: secondFlags[player] = false; break;
+        case 0: { unsigned pl = player; settings.secondary[pl] = true; } break;
+        case 1: { unsigned pl = player; settings.secondary[pl] = false; } break;
         }
-        Ui_Report(0xd, &settings, sizeof(settings), g_game->f20);
+        { unsigned pl = g_game->f20; Ui_Report(0xd, &settings, sizeof(settings), pl); }
     }
     if (id == reset) {
         ControllerProfile defaults;

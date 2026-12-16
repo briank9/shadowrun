@@ -1,4 +1,4 @@
-// STATUS: 97.7% x87 commutative operand order: setMul4 z-term and dot3 y-term load the other operand first
+// STATUS: 99.1% x87 commutative operand order: only setCross y-term second product (imag.x*dir.z) loads dir first; dot3 leaf forms fixed the other two
 // FLAGS: /O2 /Gy
 // hkDebugDisplay::displayArrow(const hkQsTransform&, from, dir, color, tag): transform the start point,
 // rotate the direction by the transform's quaternion (inline setRotatedDir, x87), then draw.
@@ -11,7 +11,7 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { for (int i = 0; i < 4; i++) v[i] = a.v[i] * b.v[i]; }
   __forceinline void addMul4(hkReal r, const hkVector4& a) { for (int i = 0; i < 4; i++) v[i] += r * a(i); }
   __forceinline void addMul4b(hkReal r, const hkVector4& a) { for (int i = 0; i < 4; i++) v[i] = v[i] + r * a(i); }
-  __forceinline hkReal dot3(const hkVector4& a) const { const hkReal* p = v; const hkReal* q = a.v; return p[0] * q[0] + p[1] * q[1] + p[2] * q[2]; }
+  __forceinline hkReal dot3(const hkVector4& a) const { const hkReal* p = v; const hkReal* q = a.v; return p[0] * q[0] + p[1] * a.v[1] + p[2] * q[2]; }
   __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
     for (int i = 0; i < 3; i++) v[i] = v1((i + 1) % 3) * v2((i + 2) % 3) - v1((i + 2) % 3) * v2((i + 1) % 3);
     v[3] = 0.0f;
