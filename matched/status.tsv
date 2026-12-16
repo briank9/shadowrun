@@ -24621,6 +24621,7 @@ matched/00b95fb8_Xui_SeekToPosition.cpp	5794da730301	00b95fb8	Xui_SeekToPosition
 matched/00b96062_Wrap_CallWithLocalPair.cpp	94e749b9cd64	00b96062	Wrap_CallWithLocalPair	100.0	50
 matched/00b96094_Text_StripCrLf.cpp	45fed9a20eb5	00b96094	Text_StripCrLf	87.3	126
 matched/00b96112_Table_SyncThreeLists.cpp	2ed80a285339	00b96112	Table_SyncThreeLists	39.1	396
+matched/00b9629e_Msg_HandleListEvents.cpp	055aba2e4040	00b9629e	Msg_HandleListEvents	100.0	1185
 matched/00b9673f_WStr_AppendBuffer.cpp	152b38925145	00b9673f	WStr_AppendBuffer	100.0	265
 matched/00b96848_TextBuf_InsertWide.cpp	80ea87c35c95	00b96848	TextBuf_InsertWide	100.0	155
 matched/00b968e3_Xui_GetLastItemIndex.cpp	c9f9b3fb138d	00b968e3	Xui_GetLastItemIndex	100.0	48
