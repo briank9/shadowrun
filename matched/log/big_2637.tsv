@@ -1,0 +1,3 @@
+005bcfa0	100.0	241	46	default	Positions Clear wrapper fixes loop order, body-array getter fixes final registers
+007dad50	100.0	110	28	/O2 /Gy /EHsc /arch:SSE2 /MD	BlockedAreas defaults, scoped transform pointer and noalias insertion
+00523da0	92.2	203	60	/O2 /Gy /EHsc /arch:SSE2 /MD	Two stack slots and second transform copy differ, both 2009 bytes (TSV 2000)

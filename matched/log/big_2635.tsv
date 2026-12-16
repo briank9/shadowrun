@@ -1,0 +1,3 @@
+007e7b60	100.0	88	14	default	Model constructor. Interleaved equal float assignments recover the XMM schedule, with volatile flag updates.
+004c0360	99.9	172	60	default	Four aligned quaternion results. XMM2 and XMM3 swapped on first scale conversion pair at +0x188 and +0x18c.
+00660410	100.0	159	28	default	StorageFile::Pump. Timestamp assignment, explicit duration high word and a copied reference to the retry user index recover all registers.
