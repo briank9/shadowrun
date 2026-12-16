@@ -4,24 +4,24 @@ _Updated 2026-12-16 00:32 by `tools/match/progress.py`. Every number here is re-
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 21,465 | 24,243 | `██████████████████░░` 88.54% |
-| **Code bytes** | 3,303,143 | 4,943,582 | `█████████████░░░░░░░` 66.82% |
+| **Functions** | 21,467 | 24,243 | `██████████████████░░` 88.55% |
+| **Code bytes** | 3,303,181 | 4,943,582 | `█████████████░░░░░░░` 66.82% |
 | Close (90-99.9%) | 581 | | |
 
 ## Over time
 
-![history](history.svg?v=21465)
+![history](history.svg?v=21467)
 
-Recent pace: **19 functions/hour** (at this pace the remaining 2,778 would take ~6 days).
+Recent pace: **19 functions/hour** (at this pace the remaining 2,776 would take ~6 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=21465)
+![by function size](sizes.svg?v=21467)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 2,326 | 2,392 | `███████████████` 97.2% |
-| 16-63 | 7,625 | 8,458 | `██████████████░` 90.2% |
+| 16-63 | 7,627 | 8,458 | `██████████████░` 90.2% |
 | 64-127 | 4,679 | 5,043 | `██████████████░` 92.8% |
 | 128-511 | 5,592 | 6,359 | `█████████████░░` 87.9% |
 | 512-2047 | 1,189 | 1,745 | `██████████░░░░░` 68.1% |
@@ -29,7 +29,7 @@ Recent pace: **19 functions/hour** (at this pace the remaining 2,778 would take 
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=21465)
+![top contributors](top_contributors.svg?v=21467)
 
 
 ## By game area (largest 25, by name prefix)
@@ -38,7 +38,7 @@ Recent pace: **19 functions/hour** (at this pace the remaining 2,778 would take 
 |---|---:|---:|---|
 | `Obj` | 1,336 | 1,511 | `█████████████░░` 88.4% |
 | `std::bad_alloc` | 1,279 | 1,380 | `██████████████░` 92.7% |
-| `Wrap` | 882 | 972 | `██████████████░` 90.7% |
+| `Wrap` | 884 | 972 | `██████████████░` 90.9% |
 | `unnamed (FUN_...)` | 555 | 684 | `████████████░░░` 81.1% |
 | `Class` | 561 | 617 | `██████████████░` 90.9% |
 | `Vec` | 454 | 495 | `██████████████░` 91.7% |
@@ -64,30 +64,30 @@ Recent pace: **19 functions/hour** (at this pace the remaining 2,778 would take 
 
 ## Who is working on what
 
-_As of 2026-12-16 05:32 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-16 05:33 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
 | FiveDollarBagel | 5: near_036, near_037, near_038, near_039, near_040 | 741 |
 | Bryman360 | - | 204 |
-| briank9 | 8: nofile_002, nofile_003, nofile_004, nofile_005, nofile_006, nofile_007, nofile_009, nofile_010 | 10 |
+| briank9 | 7: nofile_003, nofile_004, nofile_005, nofile_006, nofile_007, nofile_009, nofile_010 | 11 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
+| [00b9a3ec](../matched/00b9a3ec_Wrap_ForEachWithCallback.cpp) | `Wrap_ForEachWithCallback` | 19 |
+| [00b86eff](../matched/00b86eff_Wrap_WStringAppendByte.cpp) | `Wrap_WStringAppendByte` | 19 |
 | [00497510](../matched/00497510_Stream_InitBuffer.cpp) | `Stream_InitBuffer` | 198 |
 | [00467ed0](../matched/00467ed0_Parse_FloatsDegreesToRad.cpp) | `Parse_FloatsDegreesToRad` | 155 |
+| [00bbd2d0](../matched/00bbd2d0_Mat4_MultiplyAffine.cpp) | `Mat4_MultiplyAffine` | 2284 |
+| [007fea00](../matched/007fea00_sr_BuyMenu_vf01.cpp) | `sr::BuyMenu::vf01` | 2669 |
 | [006491c0](../matched/006491c0_Authority_PickBestServer.cpp) | `Authority_PickBestServer` | 2502 |
 | [00bb58e0](../matched/00bb58e0_FUN_00bb58e0.cpp) | `FUN_00bb58e0` | 2272 |
-| [007fea00](../matched/007fea00_sr_BuyMenu_vf01.cpp) | `sr::BuyMenu::vf01` | 2669 |
-| [00bbd2d0](../matched/00bbd2d0_Mat4_MultiplyAffine.cpp) | `Mat4_MultiplyAffine` | 2284 |
 | [007f01c0](../matched/007f01c0_sr_BipedModel_vf01.cpp) | `sr::BipedModel::vf01` | 9654 |
-| [0091fb50](../matched/0091fb50_sr_HUDBuy_vf02.cpp) | `sr::HUDBuy::vf02` | 7262 |
 | [00926850](../matched/00926850_sr_HUDBuy_vf01.cpp) | `sr::HUDBuy::vf01` | 8510 |
+| [0091fb50](../matched/0091fb50_sr_HUDBuy_vf02.cpp) | `sr::HUDBuy::vf02` | 7262 |
 | [00748870](../matched/00748870_sr_ShellData_vf01.cpp) | `sr::ShellData::vf01` | 6363 |
-| [007e8ff0](../matched/007e8ff0_sr_WeaponModel_vf01.cpp) | `sr::WeaponModel::vf01` | 4691 |
-| [00bbbf60](../matched/00bbbf60_Physics_BuildContactBounds.cpp) | `Physics_BuildContactBounds` | 4962 |
 | [007f2dd0](../matched/007f2dd0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 4549 |
+| [00bbbf60](../matched/00bbbf60_Physics_BuildContactBounds.cpp) | `Physics_BuildContactBounds` | 4962 |
 | [00548c50](../matched/00548c50_Elemental_Light_vf17.cpp) | `Elemental::Light::vf17` | 4907 |
-| [0078f350](../matched/0078f350_sr_HUDWindow_vf02.cpp) | `sr::HUDWindow::vf02` | 4428 |

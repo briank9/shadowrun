@@ -24247,6 +24247,7 @@ matched/00b86d81_WString_AppendFormat.cpp	b8a9ec428ab1	00b86d81	WString_AppendFo
 matched/00b86dc9_Xui_FindValueByKey.cpp	82c89443181d	00b86dc9	Xui_FindValueByKey	100.0	31
 matched/00b86ea2_Vec_ReleaseBuffers.cpp	b8f185a0b073	00b86ea2	Vec_ReleaseBuffers	100.0	75
 matched/00b86eed_Vec12_Assign.cpp	7d55faa01a7c	00b86eed	Vec12_Assign	100.0	18
+matched/00b86eff_Wrap_WStringAppendByte.cpp	9cc6c194335e	00b86eff	Wrap_WStringAppendByte	100.0	19
 matched/00b86f12_List_ReleaseAllLocked.cpp	cd25a51385b5	00b86f12	List_ReleaseAllLocked	39.4	66
 matched/00b86f54_Table_GetRefLocked.cpp	376a9a3a6df0	00b86f54	Table_GetRefLocked	100.0	67
 matched/00b86f97_Xui_LoadOrCreateObject.cpp	dadeef3566a4	00b86f97	Xui_LoadOrCreateObject	100.0	541
@@ -24736,6 +24737,7 @@ matched/00b9a07d_Obj_ParseAndPushString.cpp	00d27e27b8c4	00b9a07d	Obj_ParseAndPu
 matched/00b9a152_Tree_ForEachChildRecursive.cpp	751b0337f486	00b9a152	Tree_ForEachChildRecursive	96.0	175
 matched/00b9a201_Xui_BuildVisualTree.cpp	149d759132db	00b9a201	Xui_BuildVisualTree	100.0	438
 matched/00b9a3b7_Xui_BuildVisualTreeTemp.cpp	3ef88816d18a	00b9a3b7	Xui_BuildVisualTreeTemp	100.0	53
+matched/00b9a3ec_Wrap_ForEachWithCallback.cpp	412b213e0777	00b9a3ec	Wrap_ForEachWithCallback	100.0	19
 matched/00b9a425_Table_BuildFromNodes.cpp	29e9b0d24f8c	00b9a425	Table_BuildFromNodes	100.0	169
 matched/00b9a4ce_UI_TraverseNodes.cpp	803d984de26e	00b9a4ce	UI_TraverseNodes	100.0	226
 matched/00b9a5b0_Wrap_TraverseNodesWithCopy.cpp	24cc1c3e9dc9	00b9a5b0	Wrap_TraverseNodesWithCopy	100.0	62
