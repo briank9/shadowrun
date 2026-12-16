@@ -1,4 +1,4 @@
-// STATUS: 98.7% Full 1813 bytes including switch tables. Equivalent reversed x87 scroll-limit branches at two sites
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
 #include <string.h>
 #pragma intrinsic(memset)
@@ -82,8 +82,8 @@ struct TextBox {
         target = ((unsigned)scroll / lineHeight) * lineHeight;
     }
     __forceinline void ScrollDown() {
-        float next = ((unsigned)scroll / lineHeight + 1) * lineHeight;
-        target = !(limit < next) ? next : limit;
+        unsigned next = ((unsigned)scroll / lineHeight + 1) * lineHeight;
+        target = (limit < next) ? limit : next;
     }
     int Msg_HandleTypedEvent(Message*);
 };
