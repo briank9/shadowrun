@@ -20,6 +20,9 @@ as the function in the game's Shadowrun.exe. Work from the repo root `<repo root
                                                         # write a tiny script that generates all permutations /
                                                         # volatile on-off / operand orders you want to test.
                                                         # Same scores as check.py. --best-out <path> saves the best.
+                                                        # Each line also shows "insn N% K differ" (instructions
+                                                        # aligned, addresses masked): it does NOT collapse when a
+                                                        # variant changes the length. --rank insn sorts by it.
                                                         # Use it for any order/form search with more than ~5 tries.
 
 STAY INSIDE THE REPO: never read, write, copy or move anything outside `<repo root>` (no /tmp,

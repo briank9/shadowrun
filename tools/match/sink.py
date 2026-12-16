@@ -17,9 +17,12 @@ How: each variant is written as its own .cpp, up to --per of them go to ONE `cl 
 round trip instead of one per variant; on native Windows one cl.exe process), and every .obj is scored exactly like
 check.py scores it (best-scoring symbol; the original is read past a too-short table size up to the next function).
 A variant that does not compile is reported as COMPILE FAILED; the others are still scored.
+Each result also shows an instruction-aligned score ("insn N% K differ": normalized instructions lined up with
+difflib, branch/call targets and absolute addresses masked). The byte score collapses when a variant changes the
+length by a few bytes; the insn score does not - use --rank insn to sort by it in that case.
 The base file is never modified; --best-out writes the best variant as a normal source you can check with check.py.
 """
-import argparse, json, os, shutil, subprocess, sys, uuid
+import argparse, difflib, json, os, re, shutil, subprocess, sys, uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -27,6 +30,7 @@ sys.path.insert(0, HERE)
 from check import parse, next_start, DEFAULT_FLAGS, EXE      # noqa: E402
 from compare import load_funcs, find_orig, trim, score        # noqa: E402
 from pecoff import PE, COFF                                  # noqa: E402
+from info import disasm_exe, disasm_obj                       # noqa: E402
 import cl2005                                                # noqa: E402
 
 
@@ -110,6 +114,45 @@ def score_obj(obj, targets, pe, table):
     return res
 
 
+_EXE_INSNS = {}
+
+def _insns(txt, obj):
+    """objdump text -> normalized instruction list. Addresses are masked the same way on both sides: a line that holds
+    an absolute address (obj: it has a relocation; exe: a value inside the image) gets all its hex values replaced,
+    and branch/call targets are dropped. Stack and field displacements and other constants are kept."""
+    rows = []
+    for l in txt.splitlines():
+        m = re.match(r'\s*([0-9a-f]+):\s*(.*)', l)
+        if not m: continue
+        if m.group(2).startswith('IMAGE_REL'):
+            if rows: rows[-1][1] = True
+            continue
+        t = re.sub(r'\s+', ' ', m.group(2).split(' <')[0]).strip()
+        if t: rows.append([t, False])
+    out = []
+    for t, rel in rows:
+        t = re.sub(r'^(j[a-z]+|call|loop[a-z]*) .*', r'\1', t)
+        if not obj:
+            rel = any(0x400000 <= int(h, 16) < 0x2000000 for h in re.findall(r'0x([0-9a-f]+)', t))
+        if rel: t = re.sub(r'0x[0-9a-f]+', 'A', t)
+        out.append(t)
+    return out
+
+
+def insn_score(obj, sym, va, elen):
+    """instruction-aligned similarity in % (difflib ratio over normalized instructions) and the number of
+    instructions that differ. Unlike the byte score it does not collapse when a variant is a few bytes longer or
+    shorter, so it ranks near-misses of a different length sensibly."""
+    if not sym: return 0.0, 0
+    key = (va, elen)
+    if key not in _EXE_INSNS: _EXE_INSNS[key] = _insns(disasm_exe(va, elen), False)
+    b = _EXE_INSNS[key]
+    a = _insns(disasm_obj(obj, sym), True)
+    sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    same = sum(blk.size for blk in sm.get_matching_blocks())
+    return 100.0 * sm.ratio(), max(len(a), len(b)) - same
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('base')
@@ -119,6 +162,9 @@ def main():
     ap.add_argument('--flags', help="override the file's // FLAGS line")
     ap.add_argument('--addr', help='score only this address (default: every // FUNCTION line of the base file)')
     ap.add_argument('--best-out', help="write the best variant's full source here")
+    ap.add_argument('--rank', choices=['bytes', 'insn'], default='bytes',
+                    help='sort by the byte score (default) or by instruction similarity (use insn when variants change '
+                         'the length: the byte score then drops to ~15%% even for a near match)')
     ap.add_argument('--emit', nargs=2, metavar=('VARIANT', 'OUT'), help='write one variant (name or number) and exit')
     a = ap.parse_args()
 
@@ -139,7 +185,7 @@ def main():
 
     tmp = os.path.join(ROOT, 'matched', 'scratch', 'srsink_' + uuid.uuid4().hex[:8])
     os.makedirs(tmp)
-    results, built = {}, []
+    results, built, insn = {}, [], {}
     try:
         for n, v in enumerate(variants):
             src, missing = apply_edits(base, v.get('edits', []))
@@ -162,18 +208,25 @@ def main():
                 chunk = items[i:i + a.per]
                 objs = compile_many([p for _, p in chunk], list(f2), timeout)
                 for n, p in chunk:
-                    results[n] = score_obj(objs[p], targets, pe, table) if objs[p] else ('COMPILE FAILED', '')
+                    if not objs[p]:
+                        results[n] = ('COMPILE FAILED', ''); continue
+                    r = score_obj(objs[p], targets, pe, table)
+                    results[n] = r
+                    insn[n] = [insn_score(objs[p], sym, va, el) for va, sc, sym, ol, el in r]
                 done += len(chunk)
                 print(f'compiled {done}/{len(built)} variants', file=sys.stderr)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
     ok = [n for n in results if isinstance(results[n], list)]
-    ok.sort(key=lambda n: -sum(x[1] for x in results[n]) / len(results[n]))
+    bsc = lambda n: sum(x[1] for x in results[n]) / len(results[n])
+    isc = lambda n: sum(x[0] for x in insn.get(n, [(0, 0)])) / max(len(insn.get(n, [])), 1)
+    ok.sort(key=(lambda n: (-isc(n), -bsc(n))) if a.rank == 'insn' else (lambda n: (-bsc(n), -isc(n))))
     b = results.get(0)
     print('base: ' + (', '.join(f'{va:08x} {sc:.1f}%' for va, sc, *_ in b) if isinstance(b, list) else str(b)))
     for n in ok[:a.top]:
-        txt = ', '.join(f'{va:08x} {sc:.1f}% ({ol}/{el} B)' for va, sc, _, ol, el in results[n])
+        txt = ', '.join(f'{va:08x} {sc:.1f}% ({ol}/{el} B) insn {ii[0]:.1f}% {ii[1]} differ'
+                        for (va, sc, _, ol, el), ii in zip(results[n], insn.get(n, [(0, 0)] * len(results[n]))))
         print(f'{n:5} {txt}  {variants[n]["name"]}')
     bad = [n for n in results if not isinstance(results[n], list)]
     for n in bad[:10]:
