@@ -1,0 +1,2 @@
+0090b180	59.1	688	60	default	HUD indicator. Vec3 copies and separate scales fix most of the prefix. Stack slots and SSE2 scheduling differ for the rotated corners.
+004641f0	50.9	298	60	/O2 /Gy /EHsc /arch:SSE2 /MD	Binding serialization. Full size 1868 including switch table (TSV 1797). Iterator spills, stack offsets and paired axis loop differ.
