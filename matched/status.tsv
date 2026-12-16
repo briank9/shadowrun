@@ -6671,7 +6671,7 @@ matched/005640f0_Elemental_Style_vf02.cpp	adf264f4c93c	005640f0	Elemental::Style
 matched/00564220_List_FindRangeIterator.cpp	b6255990dec7	00564220	List_FindRangeIterator	100.0	354
 matched/005643d0_Map_FindOrInsertI32.cpp	195b570dba4c	005643d0	Map_FindOrInsertI32	100.0	108
 matched/005644e0_Tree_InitSentinel.cpp	e4040d688ba6	005644e0	Tree_InitSentinel	100.0	43
-matched/00564510_Elemental_Style_vf01.cpp	75539b5c3d32	00564510	Elemental::Style::vf01	98.7	230
+matched/00564510_Elemental_Style_vf01.cpp	76990cd57413	00564510	Elemental::Style::vf01	100.0	230
 matched/00564810_List_InitSentinel.cpp	9ed484036e47	00564810	List_InitSentinel	100.0	47
 matched/00564840_Tree_EraseRangeFree.cpp	e15135a86e00	00564840	Tree_EraseRangeFree	100.0	50
 matched/00564880_Elemental_Style_ctor_dtor.cpp	f641d9dcd9e2	00564880	Elemental::Style::ctor_dtor	100.0	144
@@ -19470,7 +19470,7 @@ matched/008c8540_sr_PersonDescription_Load.cpp	d721a2e069f2	008c8540	sr::PersonD
 matched/008c86c0_sr_PersonDescription_ctor_dtor.cpp	c29a07c39a0d	008c86c0	sr::PersonDescription::ctor_dtor	100.0	145
 matched/008c8760_std_bad_alloc_ctor_dtor.cpp	b9a55c2fea16	008c8760	std::bad_alloc::ctor_dtor	100.0	252
 matched/008c8860_sr_PersonDescription_vf00.cpp	293affa9d8c1	008c8860	sr::PersonDescription::vf00	100.0	33
-matched/008c8890_Array_ZeroDwords25.cpp	3e3fc604b40a	008c8890	Array_ZeroDwords25	66.7	18
+matched/008c8890_Array_ZeroDwords25.cpp	c7f39e1d7711	008c8890	Array_ZeroDwords25	100.0	18
 matched/008c88b0_Global_ReleaseAndNull_I.cpp	73ee6ac80a08	008c88b0	Global_ReleaseAndNull_I	100.0	29
 matched/008c88e0_sr_Achievements_ctor_dtor.cpp	695f8c540822	008c88e0	sr::Achievements::ctor_dtor	100.0	271
 matched/008c8a40_Achievement_GetTitleString.cpp	e7068c2a66a2	008c8a40	Achievement_GetTitleString	100.0	1076
