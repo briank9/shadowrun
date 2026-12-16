@@ -1,4 +1,4 @@
-// STATUS: 99.6% one push/mov ecx scheduling swap in the f18 float Ser call
+// STATUS: MATCH
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -62,6 +62,7 @@ struct BipedProjectileChange : StateOfTheWorldChange {
 
 // FUNCTION: 0094a430
 void BipedProjectileChange::vf03(Stream* s) {
+  Vec3& ori = f18;
   StateOfTheWorldChange::vf03(s);
   s->Ser(&f32);
   unsigned short* pc = &f0c;
@@ -75,12 +76,12 @@ void BipedProjectileChange::vf03(Stream* s) {
     s->Ser(&f30);
   } else {
     s->Ser(&f31);
-    s->Ser(&f18.y);
-    s->Ser(&f18.x);
+    s->Ser(&ori.y);
+    s->Ser(&ori.x);
     s->Ser(&pos.x);
     s->Ser(&pos.y);
     s->Ser(&pos.z);
-    f18.z = 0.0f;
+    ori.z = 0.0f;
   }
   if (f32) {
     static LogSlot* s_p;
@@ -95,8 +96,9 @@ void BipedProjectileChange::vf03(Stream* s) {
       }
       CritSection_ReleaseRef();
     }
+    // The original decoder also uses the "Encode" string at 0xf605d8.
     if (p->Enabled())
-      Log_PrintFormatted(p, "BipedProjectileChange - Decode: Projectile %d Entity %d Type %d Slot %d throw %d", *pc, f0e, f10, f14, f30);
+      Log_PrintFormatted(p, "BipedProjectileChange - Encode: Projectile:%d Entity:%d Type:%d Slot:%d Purchased:%d", *pc, f0e, f10, f14, f30);
   } else {
     static LogSlot* s_p;
     LogSlot* p = s_p;
@@ -112,7 +114,7 @@ void BipedProjectileChange::vf03(Stream* s) {
     }
     if (p->Enabled())
       Log_PrintFormatted(p, "BipedProjectileChange - Decode: Detach Projectile %d throw: %d orientation %f %f position %f %f %f",
-                         *pc, f31, f18.y * 57.295780181884766, f18.x * 57.295780181884766, pos.x, pos.y, pos.z);
+                         *pc, f31, ori.y * 57.295780181884766, ori.x * 57.295780181884766, pos.x, pos.y, pos.z);
   }
 }
 }

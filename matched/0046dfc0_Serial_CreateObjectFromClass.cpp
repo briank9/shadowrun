@@ -1,4 +1,4 @@
-// STATUS: 99.5% only the order of the two shr 0x14 in the version check differs (cls shifted second instead of first)
+// STATUS: MATCH
 struct Archive {
     virtual void vf0();
     virtual void vf1();
@@ -51,9 +51,11 @@ Node* Serial_CreateObjectFromClass(Archive* s, Ctx* ctx, void* arg, ClassData* c
             Debug_SetByteFormatted(ctx, L"Cannot find class %d:%d (version=%d), should be derived from %s",
                                    (cls >> 12) & 0xff, cls & 0xfff, cls >> 20, cd->name);
     } else {
-        if ((cls >> 20) > (e->version >> 20)) {
+        unsigned int requested = cls >> 20;
+        unsigned int supported = e->version >> 20;
+        if (requested > supported) {
             Debug_SetByteFormatted(ctx, L"Class %s cannot read version %d, must be <= %d)!",
-                                   e->name, cls >> 20, e->version >> 20);
+                                   e->name, requested, supported);
         } else if (e->factory == 0) {
             Debug_SetByteFormatted(ctx, L"Class %s need to set its node factory", e->name);
         } else {

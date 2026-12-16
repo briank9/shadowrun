@@ -1,0 +1,3 @@
+00433760	99.5	98	5	default	unchanged: !f70 keeps zero in ebx even with a const bool reference, inline help method, typed XUI handles, switch or no SSE2. Original uses cmp byte [esi+0x70],0 and zeros edi later.
+007794a0	100.0	77	4	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 99.5%: binding Node* volatile& candidate = *it in the inner loop makes cl load both candidate and its tree through ecx.
+0046dfc0	100.0	44	3	default	improved from 99.5%: name the requested and supported versions in that order and reuse them in the diagnostic to emit shr eax before shr ecx.

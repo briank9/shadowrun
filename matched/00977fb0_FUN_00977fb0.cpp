@@ -1,4 +1,4 @@
-// STATUS: 99.6% 516/516 bytes, only final ShiftWordsBack argument load and push use edx instead of ecx
+// STATUS: MATCH
 static __forceinline void SatInc(unsigned short& v)
 {
     if (v < 65000) v = v + 1;
@@ -97,7 +97,8 @@ void Stats::UpdateThresholdCounters()
             if (s1c != 0xffff && s1c >= 6) {
                 Player* first = m->HandleTable_ResolveIndexed(0);
                 EntryList* list;
-                if (first->key == m->key) list = &m->HandleTable_ResolveIndexed(1)->list;
+                int currentKey = m->key;
+                if (first->key == currentKey) list = &m->HandleTable_ResolveIndexed(1)->list;
                 else list = &m->HandleTable_ResolveIndexed(0)->list;
                 if (s1c >= (unsigned short)list->ReleaseInactiveNodes())
                     reached = true;

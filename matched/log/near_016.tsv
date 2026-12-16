@@ -1,0 +1,3 @@
+007a1420	99.6	126	10	default	unchanged: movzx [edx+esi+0x70] SIB order persisted with volatile pointer reference, inline loop and per-element helpers, explicit offset and expanded Resolve
+00977fb0	100.0	61	5	default	improved from 99.6%: int currentKey = m->key before the player comparison restored ecx for the later ShiftWordsBack argument
+00546840	100.0	61	5	default	improved from 99.6%: reload volatile job->info into ji before reading the target to leave eax for the final InterlockedDecrement argument
