@@ -887,6 +887,14 @@ constant-false branch body changes it, so it happens before dead-code removal). 
   it (004bfa50).
 - A local `T*& arr = p->field;` declared BEFORE the loop, `arr[k]` everywhere, flips every SIB in that loop and keeps
   the block layout (00b97f28). A second ref declared inside the loop flips that store back. `T**`, `T* const&` same.
+- STRONGEST FORM (sib_2, 3 of 3 MATCH): pass a POINTER to the object into a `__forceinline` free helper and bind a
+  local reference inside: `__forceinline R FindOrLoad(X* ps, int id) { X& self = *ps; ...whole body... }`, caller
+  `return FindOrLoad(this, id);` (008a7570); `ReadRow(Stream*, Array<..>* pa, int i) { Array<..>& a = *pa; ... }`
+  called `ReadRow(s, &f874, i)` (007f01c0); in a template copy loop `T** pn = &next; T*& nx = *pn; nx[i] = ...`
+  (0070acf0, with a full specialization keeping the plain loop for one type). A plain `X&` param, a forceinline
+  member, or an `Elem&` helper do nothing. Wrap the WHOLE body / whole outer-loop body: wrapping only the stores
+  moves the order but puts the base in the wrong register. A named pointer copy (`Entry* f = v._Myfirst`) flips the
+  order too but lands in this's register.
 - Name the index: `int k = --keep; next[k] = src[k];` (00559e10 rep-movs lea). A full `template<> X<T>::Resize`
   specialization lets one element type keep its own body while the generic one changes (00559e10).
 - Still open: base is a LOCAL pointer held in a register (not re-read from memory) - 0079c340 ignored everything;
