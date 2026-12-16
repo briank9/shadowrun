@@ -10118,7 +10118,7 @@ matched/00641b30_State_MatchesSnapshot.cpp	e3b5a473917f	00641b30	State_MatchesSn
 matched/00641d70_Cond_CompareAttrState.cpp	8749489110ca	00641d70	Cond_CompareAttrState	87.3	220
 matched/00641e50_Netlib_DyconetConnection_vf01.cpp	1fad8681813e	00641e50	Netlib::DyconetConnection::vf01	100.0	531
 matched/00642070_Netlib_DyconetConnection_vf05.cpp	44061ee91b0a	00642070	Netlib::DyconetConnection::vf05	100.0	277
-matched/00642190_Net_SetRecoveryState.cpp	1a4242645c20	00642190	Net_SetRecoveryState	97.9	285
+matched/00642190_Net_SetRecoveryState.cpp	1b121ad86ebc	00642190	Net_SetRecoveryState	100.0	285
 matched/006422c0_Dyconet_StopBandwidthControl.cpp	bf9e89f1d5f8	006422c0	Dyconet_StopBandwidthControl	100.0	219
 matched/006423a0_Netlib_SetVoiceDestinationsMessage_vf02.cpp	570c54d4b71a	006423a0	Netlib::SetVoiceDestinationsMessage::vf02	100.0	19
 matched/006423c0_Timer_StampNow.cpp	3fd51708abc5	006423c0	Timer_StampNow	100.0	58
@@ -10231,7 +10231,7 @@ matched/00645e20_Msg_ReadFlagOrResetBuf.cpp	e6ddc7ca5276	00645e20	Msg_ReadFlagOr
 matched/00645e90_List_PushNodeBack.cpp	17df6232fd25	00645e90	List_PushNodeBack	100.0	87
 matched/00645ef0_List_DrainAndFreeNodes.cpp	e9018d4b431e	00645ef0	List_DrainAndFreeNodes	100.0	65
 matched/00645ff0_Netlib_DyconetConnectionIndex_ctor_dtor.cpp	fe7cf8903e0b	00645ff0	Netlib::DyconetConnectionIndex::ctor_dtor	100.0	51
-matched/00646030_Replication_AddTransactionLogged.cpp	edf979d3070f	00646030	Replication_AddTransactionLogged	97.9	336
+matched/00646030_Replication_AddTransactionLogged.cpp	fd590f87998b	00646030	Replication_AddTransactionLogged	100.0	336
 matched/00646180_Netlib_HandleMessageForward.cpp	06c7b02d72bd	00646180	Netlib_HandleMessageForward	100.0	30
 matched/006461d0_Netlib_DyconetConnectionIdentifier_ctor_dtor.cpp	6d69c82f2c5a	006461d0	Netlib::DyconetConnectionIdentifier::ctor_dtor	100.0	88
 matched/00646230_Obj_CopyHeaderFields.cpp	06ed874cc134	00646230	Obj_CopyHeaderFields	100.0	62
