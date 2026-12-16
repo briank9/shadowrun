@@ -14021,7 +14021,7 @@ matched/00761720_sr_srGameTypeDeathMatch_vf00.cpp	c867caf56130	00761720	sr::srGa
 matched/00761750_sr_srGameTypeDeathMatch_vf58.cpp	e1087a896606	00761750	sr::srGameTypeDeathMatch::vf58	100.0	72
 matched/007617a0_Wrap_004808c0.cpp	bd56a48cce2b	007617a0	Wrap_004808c0	100.0	113
 matched/00761820_sr_srGameTypeDeathMatch_vf1C.cpp	b9f60f4cf66a	00761820	sr::srGameTypeDeathMatch::vf1C	93.5	154
-matched/007618c0_sr_srGameTypeDeathMatch_vf1A.cpp	8b89201a886f	007618c0	sr::srGameTypeDeathMatch::vf1A	97.8	137
+matched/007618c0_sr_srGameTypeDeathMatch_vf1A.cpp	1fa527657c28	007618c0	sr::srGameTypeDeathMatch::vf1A	100.0	137
 matched/00761950_sr_srGameTypeDeathMatch_vf37.cpp	2d1f051df9be	00761950	sr::srGameTypeDeathMatch::vf37	100.0	61
 matched/00761a60_Mem_FillDwordRange_00761a60.cpp	c87272657d98	00761a60	Mem_FillDwordRange_00761a60	100.0	30
 matched/00761a80_std_Allocate_Elem4.cpp	d471e017ce89	00761a80	std::bad_alloc::ctor_dtor	100.0	139
@@ -25301,7 +25301,7 @@ matched/00ba8d95_Table_BuildChunkedEntries.cpp	ae8334b651ca	00ba8d95	Table_Build
 matched/00ba8ee1_Obj_AllocSlotAndLink.cpp	bf9975c09240	00ba8ee1	Obj_AllocSlotAndLink	100.0	534
 matched/00ba90f7_HashTable_FindOrInsertWord.cpp	dd50bb581695	00ba90f7	HashTable_FindOrInsertWord	26.3	156
 matched/00ba9193_Dtor_ScalarDelete.cpp	ea6aa140b8d6	00ba9193	Dtor_ScalarDelete	100.0	27
-matched/00ba91ae_Map_InsertOrUpdateShortKey.cpp	0284df0ff37c	00ba91ae	Map_InsertOrUpdateShortKey	97.8	227
+matched/00ba91ae_Map_InsertOrUpdateShortKey.cpp	ec70d45740ab	00ba91ae	Map_InsertOrUpdateShortKey	100.0	227
 matched/00ba9291_Slots_RemoveByKey.cpp	4c5810670b19	00ba9291	Slots_RemoveByKey	18.4	44
 matched/00ba92bd_Vec_ReleaseNonzeroEntries.cpp	a55ba486a711	00ba92bd	Vec_ReleaseNonzeroEntries	100.0	57
 matched/00ba92f6_Table_GetOrCreateEntry.cpp	2c3090322abb	00ba92f6	Table_GetOrCreateEntry	99.8	641
