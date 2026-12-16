@@ -1,5 +1,5 @@
-// STATUS: 15.3% original keeps flag in edi (xor edi,edi; inc edi before call; mov eax,edi at end); ours uses eax constant; unresolved
-// FLAGS: /O2 /Gy
+// STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
+// FLAGS: /O1 /Gy
 int __cdecl FUN_00ba42d8();
 extern int DAT_01988be0;
 

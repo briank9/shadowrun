@@ -1,5 +1,5 @@
-// STATUS: 15.0% frame and logic match; ours preloads the handle into ecx before the lea/push, original pushes [ebp+0xc] from memory and the fail block layout differs
-// FLAGS: /O2 /Oy- /Gy
+// STATUS: 19.3% frame and logic match; ours preloads the handle into ecx before the lea/push, original pushes [ebp+0xc] from memory and the fail block layout differs | improved from 15.0% by flags /O1 /Gy (units.py: compilation-unit flags)
+// FLAGS: /O1 /Gy
 // FUNCTION: 00b775c9
 int __stdcall Resource_GetByHandle(int h, int* out);
 struct Rec { char pad_0[8]; int v8; unsigned char f0c; };

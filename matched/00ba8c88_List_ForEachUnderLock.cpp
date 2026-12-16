@@ -1,4 +1,5 @@
-// STATUS: 49.0% loop shape ok; lock address not kept in edi (original pushes edi twice), esi loop var
+// FLAGS: /O1 /Gy
+// STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 

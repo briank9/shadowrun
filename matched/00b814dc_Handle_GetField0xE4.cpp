@@ -1,4 +1,5 @@
-// STATUS: 34.4% stdcall XUI getter: original shares one epilogue via jmp, ours duplicates ret
+// FLAGS: /O1 /Gy
+// STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
 typedef long HRESULT;
 extern int g_lookupHeap;
 void* __stdcall Lookup_ResolveHandle(void* h, int heap);

@@ -1,5 +1,5 @@
-// STATUS: 0.0% not attempted beyond a stub; x87 float code (fld/fstp/fcompp) throughout, odd address (0x00ba.... library)
-// FLAGS: /O1 /Gy
+// STATUS: 1.1% not attempted beyond a stub; x87 float code (fld/fstp/fcompp) throughout, odd address (0x00ba.... library) | improved from 0.6% by flags /O1 /Oy- /Gy (units.py: compilation-unit flags)
+// FLAGS: /O1 /Oy- /Gy
 struct Voice {
   char pad_0[0x1c];
   int field_1c;

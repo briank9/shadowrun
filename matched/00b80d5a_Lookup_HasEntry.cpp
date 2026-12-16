@@ -1,4 +1,5 @@
-// STATUS: 28.0% original pushes the global straight from memory (push [DAT]) instead of loading it into eax first
+// FLAGS: /O1 /Gy
+// STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
 extern int DAT_019871e0;
 int __stdcall FUN_00b75b31(int a, int b);
 // FUNCTION: 00b80d5a

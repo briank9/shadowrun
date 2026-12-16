@@ -1,5 +1,5 @@
-// STATUS: 15.4% frame and volatile locals; original keeps 2 stack slots (this at ebp-8), tail jmp avoided only partly; arg read via al
-// FLAGS: /O1 /Oy- /Gy
+// STATUS: 20.3% frame and volatile locals; original keeps 2 stack slots (this at ebp-8), tail jmp avoided only partly; arg read via al | improved from 15.4% by flags /Od /Gy (units.py: compilation-unit flags)
+// FLAGS: /Od /Gy
 struct TransObj {
   virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
   virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();

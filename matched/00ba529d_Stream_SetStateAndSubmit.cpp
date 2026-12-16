@@ -1,5 +1,5 @@
-// FLAGS: /O2 /Gy /EHsc
-// STATUS: 17.4% thiscall-on-flag shape (flag used as this, this pushed); our flag kept in edi, original re-reads [esp+8] after the call and uses only esi
+// FLAGS: /O1 /Gy
+// STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
 struct Stream;
 int __stdcall Obj_SetModeState(int mode);
 struct Ctr { int Submit(Stream* s); };

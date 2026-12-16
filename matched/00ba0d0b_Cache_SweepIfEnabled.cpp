@@ -1,4 +1,5 @@
-// STATUS: 48.8% original keeps the lock address in esi (mov esi,imm; push esi twice); ours rematerialises the global address as a push each time
+// FLAGS: /O1 /Gy
+// STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
 // FUNCTION: 00ba0d0b
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

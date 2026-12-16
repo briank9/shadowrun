@@ -1,4 +1,5 @@
-// STATUS: 41.2% original adds ecx,0x1f8 and uses [ecx]; compiler always folds offset into the addressing mode
+// FLAGS: /O1 /Gy
+// STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
 // FUNCTION: 0x00bab2f2
 struct Flag {
     int pad_0[126];

@@ -1,4 +1,5 @@
-// STATUS: 31.4% register allocation: ours keeps the loop index in edi and the next node in esi (original: index esi, next edi), and adds a 2-byte mov edi,edi
+// FLAGS: /O1 /Gy
+// STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
 struct Node {
     char pad_0[0xc];
     Node* next;

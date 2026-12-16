@@ -1,5 +1,5 @@
-// STATUS: 20.6% stdcall ok; ecx/eax register order for h and p3 differs (h loaded into eax, original uses ecx)
-// FLAGS: /O2 /Oy- /Gy
+// STATUS: MATCH flags /O1 /Gy /Oy- (units.py: compilation-unit flags)
+// FLAGS: /O1 /Gy /Oy-
 // FUNCTION: 00b767d8
 int __stdcall Resource_GetByHandle(int handle, int* out);
 struct FieldTarget { int SetField(float v); };

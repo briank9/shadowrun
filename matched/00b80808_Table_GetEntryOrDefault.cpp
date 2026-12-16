@@ -1,5 +1,5 @@
-// STATUS: 57.9% stdcall; the arg byte is loaded into al (original compares it in memory: cmp byte [esp+4],-1), and the default/flag layout differs
-// FLAGS: /O2 /Gy
+// STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
+// FLAGS: /O1 /Gy
 extern int g_tableFlag;
 extern unsigned int g_slots[];
 extern unsigned int g_defaultSlot;

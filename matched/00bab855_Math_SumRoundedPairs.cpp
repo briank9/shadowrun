@@ -1,5 +1,5 @@
-// FLAGS: /O2 /Gy
-// STATUS: 8.8% helper takes its float in ST0 (fld then call, no stack arg, no cleanup); C cannot express that convention
+// FLAGS: /O1 /Gy
+// STATUS: 47.1% helper takes its float in ST0 (fld then call, no stack arg, no cleanup); C cannot express that convention | improved from 8.8% by flags /O1 /Gy (units.py: compilation-unit flags)
 struct FPair {
   int a;
   float b;

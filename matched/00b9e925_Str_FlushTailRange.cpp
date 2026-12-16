@@ -1,4 +1,5 @@
-// STATUS: 74.0% last call loads i20 into edx before ecx (original pushes it straight from memory)
+// FLAGS: /O1 /Gy
+// STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
 struct Pool {
   void Flush();
   void DestroyB(int a, int b);

@@ -1,4 +1,5 @@
-// STATUS: 40.7% struct/order guess; original keeps ecx (this) in edi and loads *p directly as push operands
+// FLAGS: /O1 /Gy
+// STATUS: 79.6% struct/order guess; original keeps ecx (this) in edi and loads *p directly as push operands | improved from 40.7% by flags /O1 /Gy (units.py: compilation-unit flags)
 struct Obj {
     char pad_0[8];
     int state_8;

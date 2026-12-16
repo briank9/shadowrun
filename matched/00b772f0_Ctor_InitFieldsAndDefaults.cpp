@@ -1,5 +1,5 @@
-// STATUS: 16.2% only diff: our build caches the bool true of the 4 Sub{int,int,int,bool} members in al (mov al,1 / mov [x],al); original stores immediate 0x1 each time. Rest identical after the 2-byte shift.
-// FLAGS: /O2 /Gy /EHsc
+// STATUS: MATCH flags /O1 /Oy- /Gy (units.py: compilation-unit flags)
+// FLAGS: /O1 /Oy- /Gy
 struct Params {
   float f[7];
   int i1c;

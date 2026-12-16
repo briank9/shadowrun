@@ -1,4 +1,5 @@
-// STATUS: 57.1% same loads and compares as the original; the original shares one ret after a xor eax,eax/jmp, ours returns early
+// FLAGS: /O1 /Gy
+// STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
 unsigned int* __stdcall Table_GetByteSlot(unsigned int id);
 
 // FUNCTION: 00b809a0

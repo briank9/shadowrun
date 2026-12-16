@@ -1,4 +1,5 @@
-// STATUS: 15.2% virtual call loads slot into edx (original: call [eax+4]); not fixed
+// FLAGS: /O1 /Gy
+// STATUS: 39.1% virtual call loads slot into edx (original: call [eax+4]); not fixed | improved from 15.2% by flags /O1 /Gy (units.py: compilation-unit flags)
 struct ListNode {
   virtual void s0();
   virtual int Check();

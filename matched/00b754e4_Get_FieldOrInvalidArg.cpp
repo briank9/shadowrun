@@ -1,5 +1,5 @@
-// STATUS: 61.8% register use matches; ours returns the error via an inline ret, the original jumps to a shared ret at the end
-// FLAGS: /O2 /Gy /EHsc
+// STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
+// FLAGS: /O1 /Gy
 // FUNCTION: 00b754e4
 struct FieldSource {
     char pad_0[0x20];

@@ -1,5 +1,5 @@
-// FLAGS: /O2 /Gy /EHsc
-// STATUS: 66.7% returns via mov eax,1 / shared xor eax,eax; the original uses xor+inc for the true result and jumps NaN to the false path
+// FLAGS: /O1 /Gy
+// STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
 
 struct Vec2 {
     float x;

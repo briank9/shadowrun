@@ -1,4 +1,5 @@
-// STATUS: 30.6% vtable call (slot +8) pushes this (stdcall virtual) but compiler loads the slot into a register; ref_10 zero store placed after the test
+// FLAGS: /O1 /Oy- /Gy
+// STATUS: MATCH flags /O1 /Oy- /Gy (units.py: compilation-unit flags)
 // FUNCTION: 00ba5418
 // FUNCTION: 00ba5418
 struct Ref {

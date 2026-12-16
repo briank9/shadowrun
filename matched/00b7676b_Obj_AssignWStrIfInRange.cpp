@@ -1,4 +1,5 @@
-// STATUS: 28.3% Obj_WStr: original keeps this+0x10 in esi, call order differs
+// FLAGS: /O1 /Oy- /Gy
+// STATUS: 35.8% Obj_WStr: original keeps this+0x10 in esi, call order differs | improved from 28.3% by flags /O1 /Oy- /Gy (units.py: compilation-unit flags)
 int __stdcall Slot_ReplaceWithRelease(int p, float f, int c);
 void __stdcall WStr_AssignAlloc(void* dst, int p);
 

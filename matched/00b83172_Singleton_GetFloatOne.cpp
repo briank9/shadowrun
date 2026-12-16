@@ -1,5 +1,5 @@
-// STATUS: 27.8% object address is kept in esi and the guard test uses immediates in the original; ours reloads the address
-// FLAGS: /O2 /Gy /EHsc
+// STATUS: MATCH flags /O1 /Oy- /Gy (units.py: compilation-unit flags)
+// FLAGS: /O1 /Oy- /Gy
 extern unsigned int g_lazy_guard_19885ec;
 extern char g_lazy_obj_19885d8;
 void __stdcall Variant_SetTypeFourValue(void* obj, float v);

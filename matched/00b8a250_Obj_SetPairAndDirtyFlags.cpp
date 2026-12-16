@@ -1,5 +1,5 @@
-// STATUS: 21.3% the two float stores are kept in order but the first flag OR is hoisted and loaded via mov eax,2 (original: immediate OR after the stores, and the second OR kept)
-// FLAGS: /O2 /Gy /EHsc
+// STATUS: 27.3% the two float stores are kept in order but the first flag OR is hoisted and loaded via mov eax,2 (original: immediate OR after the stores, and the second OR kept) | improved from 21.3% by flags /O1 /Gy (units.py: compilation-unit flags)
+// FLAGS: /O1 /Gy
 struct Obj {
     char pad_0[0x98];
     unsigned f98;

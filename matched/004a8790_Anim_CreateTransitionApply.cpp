@@ -1,5 +1,5 @@
-// FLAGS: /O2 /Oy- /Gy
-// STATUS: 74.3% frame ebp + volatile local spill match; original loads [ebp+8] after the store of the result, ours hoists it before
+// FLAGS: /Od /Ob1 /EHsc
+// STATUS: MATCH flags /Od /Ob1 /EHsc (units.py: compilation-unit flags)
 struct AnimTransition;
 AnimTransition* Anim_CreateAnimTransition();
 

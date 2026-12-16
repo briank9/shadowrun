@@ -1,4 +1,5 @@
-// STATUS: 61.9% original pushes [esi+0x14] straight from memory and the calls are the same; ours loads it into eax first (arg push form not reproduced)
+// FLAGS: /O1 /Gy
+// STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
 void __stdcall SafeFree_Object(void* p);
 
 struct DtorA { void DestructFree(int flags); };

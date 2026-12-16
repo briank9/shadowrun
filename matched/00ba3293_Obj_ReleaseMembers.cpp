@@ -1,4 +1,5 @@
-// STATUS: 38.7% stdcall free of three members; original reads f[1] into the push after saving edi, ours hoists the loads and saves edi before the first call
+// FLAGS: /O1 /Gy
+// STATUS: 59.3% stdcall free of three members; original reads f[1] into the push after saving edi, ours hoists the loads and saves edi before the first call | improved from 38.7% by flags /O1 /Gy (units.py: compilation-unit flags)
 void __stdcall SafeFree_Object(int p);
 
 struct Obj {

@@ -1,4 +1,5 @@
-// STATUS: 16.7% compiler keeps the param in eax before the or; original pushes the param straight after the or
+// FLAGS: /O1 /Gy
+// STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
 struct WStrOwner {
   char pad_0[0x10];
 };

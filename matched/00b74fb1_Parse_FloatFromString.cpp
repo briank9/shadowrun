@@ -1,5 +1,5 @@
-// STATUS: 39.0% sscanf into the union param slot; push ebp frame needs /Oy- but then 21.7
-// FLAGS: /O2 /Gy
+// STATUS: MATCH flags /O1 /Oy- /Gy (units.py: compilation-unit flags)
+// FLAGS: /O1 /Oy- /Gy
 typedef long HRESULT;
 extern "C" int __cdecl sscanf(const char* s, const char* fmt, ...);
 void __stdcall Store_FloatOut(void* out, float v);

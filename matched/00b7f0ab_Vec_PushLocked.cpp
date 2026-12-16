@@ -1,4 +1,5 @@
-// STATUS: 31.0% esi holds the cs address across calls in the original (mov esi,imm; push esi twice); ours rematerializes the constant
+// FLAGS: /O1 /Gy
+// STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
 struct CSLockObj { char data[0x18]; };
 extern CSLockObj g_csLock;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);

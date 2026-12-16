@@ -1,5 +1,5 @@
-// STATUS: 10.0% same shape as Xui_SetFieldByName, field at +0x18, global 0x19871f4
-// FLAGS: /O2 /Gy
+// STATUS: 42.1% same shape as Xui_SetFieldByName, field at +0x18, global 0x19871f4 | improved from 10.0% by flags /O1 /Gy (units.py: compilation-unit flags)
+// FLAGS: /O1 /Gy
 struct XuiField2 { char pad_0[0x18]; int value_18; };
 XuiField2* __stdcall Xui_Lookup2(int key, int table);
 // FUNCTION: 00b80ccd ?Class_SetFieldViaLookup@@YGHHH@Z

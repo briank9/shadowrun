@@ -1,5 +1,5 @@
-// STATUS: 0% CRT int64 arithmetic-shift helper: its ABI (value in edx:eax, count in cl, no stack args) cannot be written as a plain C prototype
-// FLAGS: /O2 /Gy /EHsc
+// STATUS: 6.9% CRT int64 arithmetic-shift helper: its ABI (value in edx:eax, count in cl, no stack args) cannot be written as a plain C prototype | improved from 3.1% by flags /O1 /Gy (units.py: compilation-unit flags)
+// FLAGS: /O1 /Gy
 // FUNCTION: 00989b50
 static __int64 __allshr_body(__int64 a, unsigned int n) {
     if (n >= 64) return (a < 0) ? -1 : 0;

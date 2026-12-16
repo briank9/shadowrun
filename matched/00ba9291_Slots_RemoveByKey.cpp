@@ -1,4 +1,5 @@
-// STATUS: 18.4% loop shape is right but the compiler keeps the count in esi and the index in eax; the original loads count into eax, keeps index in esi, and makes a real call (push esi; call; pop; ret 4) where ours tail-jumps
+// FLAGS: /O1 /Gy
+// STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
 struct Slots {
     short* entries;
     int count;

@@ -1,4 +1,5 @@
-// STATUS: 24.5% the original pushes the global and the stack params straight from memory (push [mem]); ours loads them into registers first, and lays out the error return as a separate block
+// FLAGS: /O1 /Gy
+// STATUS: 50.0% the original pushes the global and the stack params straight from memory (push [mem]); ours loads them into registers first, and lays out the error return as a separate block | improved from 24.5% by flags /O1 /Gy (units.py: compilation-unit flags)
 struct GraphNode {
     unsigned int LinkNodes(unsigned int a, unsigned int b, unsigned int c);
 };

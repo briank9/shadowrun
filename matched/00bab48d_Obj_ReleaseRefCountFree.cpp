@@ -1,4 +1,5 @@
-// STATUS: 95.7% jne/je land 2 bytes past the eax copy: original keeps r in edi and returns it via mov eax,edi on the early path
+// FLAGS: /O1 /Gy
+// STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
 void __stdcall SafeFree_Object(void* p);
 void __stdcall Dtor_Helper(void* p);

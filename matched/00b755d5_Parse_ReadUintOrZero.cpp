@@ -1,5 +1,5 @@
-// STATUS: 24.2% original calls with [ebp+8] pushed directly (no ecx copy) and merges the returns; ours branches differently
-// FLAGS: /O2 /Oy- /Gy
+// STATUS: 26.7% original calls with [ebp+8] pushed directly (no ecx copy) and merges the returns; ours branches differently | improved from 24.2% by flags /O1 /Gy (units.py: compilation-unit flags)
+// FLAGS: /O1 /Gy
 // Parse_ReadUintOrZero: value = Handle_ResolveStatus(arg, &arg); if result < 0 return 0 else return arg
 int __stdcall Handle_ResolveStatus(int h, int* out);
 

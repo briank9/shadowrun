@@ -1,4 +1,5 @@
-// STATUS: 32.2% original pushes [esi+0x14],[esi+0x10],[esi+0x20] from memory; ours preloads registers
+// FLAGS: /O1 /Gy
+// STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
 struct Sub {
     int Insert(int a, int b, int c);
 };

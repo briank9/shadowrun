@@ -1,5 +1,5 @@
-// STATUS: 42.5% member StartOnce(float): init call + float store + flag; original's error path jumps to a shared pop/ret, ours returns early
-// FLAGS: /O2 /Gy
+// STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
+// FLAGS: /O1 /Gy
 struct StartObj {
   char pad_0[4];
   unsigned char started;  // +4

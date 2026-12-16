@@ -1,5 +1,5 @@
-// STATUS: 23.9% Xui_PropagateToChildrenChecked: frame/flags ok; global load order and return path differ
-// FLAGS: /O2 /Gy /Oy-
+// STATUS: 25.9% Xui_PropagateToChildrenChecked: frame/flags ok; global load order and return path differ | improved from 23.9% by flags /O1 /Gy (units.py: compilation-unit flags)
+// FLAGS: /O1 /Gy
 extern int g_xuiGlobalHandle;
 int __stdcall Xui_FindObject(int h, int g);
 struct XuiObj {

@@ -1,5 +1,5 @@
-// STATUS: 14.5% eax=this and ebx=dest register inputs, stdcall 4 floats (ret 0x10); same shape as 00b74a59 (InitTag14 arg 8 instead of 0x10)
-// FLAGS: /O2 /Gy
+// STATUS: 18.2% eax=this and ebx=dest register inputs, stdcall 4 floats (ret 0x10); same shape as 00b74a59 (InitTag14 arg 8 instead of 0x10) | improved from 14.5% by flags /O1 /Gy (units.py: compilation-unit flags)
+// FLAGS: /O1 /Gy
 // FUNCTION: 00b74a22
 void __stdcall w_memset_unused_decl(void);
 struct Obj { void InitTag14WithParam(int n); };

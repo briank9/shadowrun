@@ -1,4 +1,5 @@
-// STATUS: 30.4% original keeps the lock address in esi and pushes the arg straight from the stack (push [esp+0xc]) before loading ecx=g_arr; ours copies the arg via eax and pushes the g_cs address as an immediate
+// FLAGS: /O1 /Gy
+// STATUS: MATCH flags /O1 /Gy (units.py: compilation-unit flags)
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 
