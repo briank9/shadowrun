@@ -19,6 +19,8 @@ sweep.py (maintainers): try a fix on a whole family of partial files at once - e
 source and fixed versions compile side by side, the best fix is kept only if it beats the unchanged compile
 (`--variants fix.json --grep REGEX --skip-batches <in-progress batches> [--apply]`, see its docstring).
 
+audit_headers.py: matched files whose STATUS header disagrees with matched/status.tsv (no compiling; see docstring to rescore).
+
 units.py: compilation units = runs of matched functions sharing // FLAGS + partials whose flags differ from their neighbours -> matched/scratch/units_suspects.tsv (see docstring).
 
 sink.py: score many variants of one matched file with one compiler run (`--variants vars.json`, see its docstring).
