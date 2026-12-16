@@ -1,0 +1,5 @@
+00b9629e	100.0	900	17	/O1 /Oy- /Gy	MATCH; real size 1185 (TSV 61), XUI list message switch, scored with matched/scratch/nofile_007_view.py
+00989e2c	0.0	30	0	-	CRT __SEH_prolog4 hand-written asm (fs:[0], ret into caller), not C
+00630061	0.0	30	0	-	mid-function tail of 0062ffe0 (no prologue, uses caller frame), not a function
+00989ba0	0.0	30	0	-	CRT __aulldiv hand-written asm (shr/rcr loop), not C
+009899f6	0.0	30	0	-	CRT _ftol2-style hand-written asm (x87 st0 input, fistp), not C
