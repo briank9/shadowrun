@@ -1,9 +1,10 @@
-// STATUS: 93.9% entry loop pointer and store ordering for addresses and timestamp differ
+// STATUS: 98.4% only the entry loop: hi/name store order (lo,hi,name order moves the loop base to hi) and the preheader mov [+0x78] vs lea edx
 // The member offsets and timer destructors agree with DyconetConnection::~DyconetConnection at 0063d080.
 namespace Netlib {
 struct Pair {
     unsigned lo, hi;
     Pair() : lo(0), hi(0x80000000) {}
+    Pair(int) {}
 };
 Pair __cdecl w_timeGetTime();
 struct Name {
@@ -20,16 +21,18 @@ struct Moniker : Name {
 struct DyconetConnectionIdentifier : Pair, Moniker {
     DyconetConnectionIdentifier() {}
     DyconetConnectionIdentifier(int tag) : Moniker(tag) {}
+    DyconetConnectionIdentifier(int, int) : Pair(0), Moniker(0) {}
+    void Init() { lo = 0; name[0] = 0; hi = 0x80000000; }
     virtual void Build();
 };
 struct ConnectionEntry {
     int current, previous;
     DyconetConnectionIdentifier connection;
     int low, high;
-    ConnectionEntry() : connection(0) {
+    ConnectionEntry() : connection(0, 0) {
         current = 0;
         previous = 0;
-        connection.name[0] = 0;
+        connection.Init();
         low = 0;
         high = 0;
     }
@@ -42,22 +45,26 @@ struct KeyPair : Name {
     char tail[0x60 - 0x4f];
     KeyPair() : valid(true), enabled(true) {}
 };
-struct Tag : Name { virtual void Build(); };
+struct Tag : Name { Tag() {} Tag(int t) : Name(t) {} virtual void Build(); };
 struct AddressFields {
     bool enabled;
     char reserved[0x6c - 0x45];
     AddressFields() : enabled(true) {}
+    AddressFields(int) {}
 };
 struct Address : AddressFields, Tag {
     virtual void Build();
     volatile int mode;
     volatile unsigned value;
     Address() : mode(4), value(0x80000000) {}
+    Address(int) : AddressFields(0), Tag(0) { enabled = true; name[0] = 0; mode = 4; value = 0x80000000; }
 };
 struct NetworkTrunkPortAddress : Name {
     virtual void Build();
     Address address;
     int reserved;
+    NetworkTrunkPortAddress() {}
+    NetworkTrunkPortAddress(int) : address(0) {}
 };
 struct PortAddress : Name {
     virtual void Build();
@@ -72,6 +79,8 @@ struct Value {
     Value() : value(0x80000000) {}
 };
 struct UserIdentifier : Value, Tag {
+    UserIdentifier() {}
+    UserIdentifier(int) : Tag(0) { name[0] = 0; }
     virtual void Build();
 };
 struct String {
@@ -153,11 +162,11 @@ struct DyconetConnection {
 
 // FUNCTION: 00647900
 DyconetConnection::DyconetConnection(bool f, bool g)
-    : a(4), b(4), c(3), mode(22), kind(5), otherMode(22), recovery(7)
+    : a(4), b(4), c(3), mode(22), kind(5), otherMode(22), recovery(7), owner(0), otherTrunk(0)
 {
     volatile Pair now = w_timeGetTime();
     start.lo = now.lo;
-    start.hi = now.hi;
+    { unsigned& q = start.hi; q = now.hi; }
     flagA = f;
     initial = 0;
     hiveSlot = 0;

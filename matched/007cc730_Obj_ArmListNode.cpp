@@ -1,6 +1,8 @@
-// STATUS: 93.5% ternary store blocks jump threading (orig re-tests r after per-branch stores with ebx=0); ours stores once after the join (xor ecx). if/else store gets threaded (69%)
+// STATUS: MATCH
 // Obj_ArmListNode: resolves the list-node handle at +0x3b8; when stale, re-resolves it through Connect and arms
 // a 0x3c timeout callback, then runs the blend-segment update.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct HandleRec { int pad0; unsigned value; };
 struct Connect { HandleRec* ResolveAndCacheParam(); };
 Connect* Connect_EnsureInitAndGet();
@@ -34,7 +36,8 @@ struct Obj {
 
 __forceinline void* Acquire(unsigned* p) {
   HandleRec* r = Connect_EnsureInitAndGet()->ResolveAndCacheParam();
-  *p = r ? r->value : 0;
+  if (r) *p = r->value; else *p = 0;
+  _ReadWriteBarrier();
   return r;
 }
 // FUNCTION: 007cc730

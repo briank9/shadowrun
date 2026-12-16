@@ -1,4 +1,4 @@
-// STATUS: 93.5% else-branch value uses ecx (ours) instead of edx (original)
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 struct Node_00babc5d {
   char pad_0[0x4];
@@ -7,11 +7,12 @@ struct Node_00babc5d {
   Node_00babc5d* next;
   Node_00babc5d* prev;
 };
-void __stdcall List_UnlinkNode_00babc5d(Node_00babc5d* n);
+
 struct HashTable_00babc5d {
   char pad_0[0x4];
   Node_00babc5d* buckets[0x11];
   void UnlinkNode(Node_00babc5d* n);
+  void ListUnlink(Node_00babc5d* n);
 };
 // FUNCTION: 00babc5d
 void HashTable_00babc5d::UnlinkNode(Node_00babc5d* n) {
@@ -21,5 +22,5 @@ void HashTable_00babc5d::UnlinkNode(Node_00babc5d* n) {
     n->prev->next = n->next;
   if (n->next != 0)
     n->next->prev = n->prev;
-  List_UnlinkNode_00babc5d(n);
+  ListUnlink(n);
 }

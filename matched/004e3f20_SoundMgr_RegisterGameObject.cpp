@@ -1,8 +1,9 @@
-// STATUS: 93.7% callee-saved register permutation (obj/this/lock: ours ebp/ebx/edi, original ebx/edi/ebp)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <map>
 #include <new>
+template<class T> inline T Tn(T x){ return x ? x : x; }
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
@@ -80,7 +81,7 @@ struct SoundMgr {
 void SoundMgr::RegisterGameObject(unsigned long p) {
   unsigned long id = p;
   GameObj* obj = (GameObj*)p;
-  MapGuard g(&objs, id);
+  MapGuard g(Tn(&objs), id);
   if (g.it == g.c->m.end()) {
     if (active) {
       char buf[128];

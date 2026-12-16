@@ -1,0 +1,3 @@
+00babc5d	100.0	120	2	/O1 /Gy	improved from 93.5%: List_UnlinkNode is a thiscall member of the same table (ecx kept live -> edx temps)
+007cc6a0	100.0	30	3	default	improved from 93.5%: if/else store + _ReadWriteBarrier() before the re-test of r stops jump threading (sister 007cc800 should take the same fix)
+00699150	100.0	240	3	default	improved from 93.6%: Tn join on the log-slot read (LogSlot* log = Tn((LogSlot*)slot)) in the "Sent party join reserve" log only; 1 sink run of 36 variants

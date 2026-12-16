@@ -1,4 +1,4 @@
-// STATUS: 93.5% only regs differ: original loads field_2c4 into eax (cmp + Flush args eax/ecx), ours ecx/edx
+// STATUS: MATCH
 struct TreeNode { bool IsAncestorOf(void* other); };  // 0x488ca0
 extern void* g_01957a30;
 struct Player {
@@ -92,6 +92,7 @@ struct Player {
   int team;                 // 0x128
   char pad_12c[0x239 - 0x12c];
   bool done;                // 0x239
+  bool IsTeam(int t) { return team == t; }
 };
 namespace sr {
 struct srGameTypeDeathMatch {
@@ -214,6 +215,7 @@ struct srGameTypeDeathMatch {
 };
 
 // FUNCTION: 00761820
+template<class T> inline T Tn(T x){ return x ? x : x; }
 void srGameTypeDeathMatch::vf1C(Player* p) {
   if (!IsActive()) return;
   if (p->node->IsAncestorOf(g_01957a30) && field_29a) {
@@ -226,9 +228,9 @@ void srGameTypeDeathMatch::vf1C(Player* p) {
     p->done = true;
     return;
   }
-  if (field_2c0 > 0 && field_2c4 == p->team) {
+  if (field_2c0 > 0 && p->IsTeam(*(volatile int*)&field_2c4)) {
     p->Respawn();
-    Flush(field_2c0 - 1, field_2c4);
+    Flush(field_2c0 - 1, Tn(field_2c4));
   }
   p->done = true;
 }

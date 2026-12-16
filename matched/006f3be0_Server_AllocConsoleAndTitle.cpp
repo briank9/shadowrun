@@ -1,4 +1,4 @@
-// STATUS: 93.7% String temporary slots, localized error argument registers and cleanup scheduling differ (1693 of 1694 bytes)
+// STATUS: 99.2% WS temporary stack slots differ (decode temp vs name temp, message vs path+ temp)
 extern "C" void __cdecl _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 extern "C" void* __cdecl memset(void*, int, unsigned);
@@ -14,6 +14,7 @@ __declspec(dllimport) int __stdcall CreateDirectoryW(const wchar_t*, void*);
 __declspec(dllimport) int __stdcall WritePrivateProfileStringW(
     const wchar_t*, const wchar_t*, const wchar_t*, const wchar_t*);
 }
+template<class T> inline T Tn(T x){ return x ? x : x; }
 int __stdcall ConsoleControl(unsigned);
 extern bool g_consoleOn;
 extern unsigned char g_language;
@@ -146,7 +147,8 @@ void Server::Server_AllocConsoleAndTitle()
             path = path + L"\\Microsoft\\Shadowrun";
             CreateDirectoryW(path.s, 0);
             path = path + L"\\DedicatedServer.ini";
-            WritePrivateProfileStringW(L"Config", L"Login", ses->name, path.s);
+            const wchar_t* login = ses->name;
+            WritePrivateProfileStringW(L"Config", L"Login", login, path.s);
         }
     } else {
         unsigned lang = g_language;

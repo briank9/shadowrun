@@ -1,4 +1,4 @@
-// STATUS: 93.5% only the handle store differs: orig stores per branch (ecx / ebx=0) then re-tests r unthreaded; ternary gives one merged store with xor ecx, if/else gets jump-threaded
+// STATUS: MATCH
 // Lookup_RefreshCachedEntry: resolves the handle at +0x3a4 through the handle table; when stale, re-resolves it
 // through Connect (RefreshHandle194), sets mode 0x39 and the four-tap kernel filter, then runs the blend update.
 struct HandleRec { int pad0; int value; };
@@ -23,6 +23,8 @@ __forceinline void* Resolve(HandleEntry* p, unsigned h) {
 
 
 
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct Lookup {
   char pad_0[0x3a4];
   unsigned handle;                                     // +0x3a4
@@ -38,7 +40,8 @@ void Lookup::RefreshCachedEntry() {
   unsigned* p = &handle;
   if (Resolve(&g_HandleTable[*p & 0xffff], *p) == 0) {
     HandleRec* r = Connect_EnsureInitAndGet()->RefreshHandle194();
-    *p = r ? r->value : 0;
+    if (r) *p = r->value; else *p = 0;
+    _ReadWriteBarrier();
     if (!r) return;
     mode = 0x39;
     filter = Filter_BuildFourTapKernel;

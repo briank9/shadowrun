@@ -1,4 +1,4 @@
-// STATUS: 93.7% ebx/edi: original keeps this in ebx and 2 in edi (ours: this+0xc in edi, 2 in ebx)
+// STATUS: MATCH
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -50,9 +50,8 @@ struct MinionSealChange : StateOfTheWorldChange {
   virtual void vf02(Stream* s);
 };
 
-// FUNCTION: 0094e960
-void MinionSealChange::vf02(Stream* s) {
-  StateOfTheWorldChange::vf02(s);
+__forceinline void Enc(MinionSealChange* ps, Stream* s) {
+  MinionSealChange& self = *ps;
   static LogSlot* s_p;
   LogSlot* p = s_p;
   if (p == 0) {
@@ -65,11 +64,15 @@ void MinionSealChange::vf02(Stream* s) {
     }
     CritSection_ReleaseRef();
   }
-  if (p->Enabled()) Log_PrintFormatted(p, "MinionSealChange Encode: %d:%d,%d", d.a, d.b, d.c);
-  D& r = d;
-  s->Ser16(&r.a);
-  s->Ser16(&r.b);
-  s->Ser16(&r.c);
-  s->Ser3(&r.t);
+  if (p->Enabled()) Log_PrintFormatted(p, "MinionSealChange Encode: %d:%d,%d", self.d.a, self.d.b, self.d.c);
+  s->Ser16(&self.d.a);
+  s->Ser16(&self.d.b);
+  s->Ser16(&self.d.c);
+  s->Ser3(&self.d.t);
+}
+// FUNCTION: 0094e960
+void MinionSealChange::vf02(Stream* s) {
+  StateOfTheWorldChange::vf02(s);
+  Enc(this, s);
 }
 }

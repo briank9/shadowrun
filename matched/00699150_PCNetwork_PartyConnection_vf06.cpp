@@ -1,4 +1,4 @@
-// STATUS: 93.6% one ebp/edi swap in the party reserve block (lastAuthority address in ebp, original edi); rest identical, 2327 instructions both
+// STATUS: MATCH
 struct LogObj;
 struct LogSlot {
     LogObj* obj;
@@ -28,6 +28,23 @@ int __cdecl Log_PrintFormatted(LogSlot*, const char*, ...);
     if (log->Enabled()) Log_PrintFormatted(log, __VA_ARGS__); \
 }
 
+template<class T> inline T Tn(T x){ return x ? x : x; }
+// same as PARTY_LOG, but the slot read goes through a join (Tn): gives the original's ebp/edi choice
+#define PARTY_LOG2(level, ...) { \
+    static LogSlot* volatile slot; \
+    LogSlot* log = Tn((LogSlot*)slot); \
+    if (!log) { \
+        CritSect_EnterAddRef(); \
+        log = slot; \
+        if (!log) { \
+            static LogSlot channel(level, "party"); \
+            log = &channel; \
+            slot = log; \
+        } \
+        CritSection_ReleaseRef(); \
+    } \
+    if (log->Enabled()) Log_PrintFormatted(log, __VA_ARGS__); \
+}
 void Network_EnterLock();                               // 631550
 void Network_CheckLockHoldTime();                       // 631560
 struct LockGuard {
@@ -577,7 +594,7 @@ PortAddress addr(authority->pipe->trunk.port, authority->pipe->trunk.id);
                 PartyJoinReserveMessage msg(lastAuthority, slots, invited, partySequence, g_net->GetPort());
                 PortAddress addr(trunk.port, trunk.id);
                 g_messenger.SendAndLog(msg, addr);
-                PARTY_LOG(1, "Sent party join reserve to %s, key %s, reserving %u slots keyed by %s, sequence number %u",
+                PARTY_LOG2(1, "Sent party join reserve to %s, key %s, reserving %u slots keyed by %s, sequence number %u",
                           partyAddress.GetName(), partyKey.GetName(), slots, lastAuthority.GetName(), partySequence)
             }
         }
