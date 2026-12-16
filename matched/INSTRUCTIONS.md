@@ -1129,3 +1129,26 @@ constant-false branch body changes it, so it happens before dead-code removal). 
 - Early-return block kept unmerged with stores in order: _ReadWriteBarrier between them (00441d20, not natural).
 - DEAD ENDS: 00754c70 (CSE of two compares), 0054d0f0 (spill reload order), 00671900, 006add80, 00565c60 (+00515b20),
   005b6510, 00ba9c1f, 009761c0, 004c0b20 Blend load order. Real sizes: 006add80 1054, 00728280 777, 004c0b20 3799.
+
+## LESSONS FROM NEAR 096-105 (15 of 30 matched, 5 improved)
+- "/Od unused frame temps" SOLVED for the Anim module: build `/Od /Ob1 /EHsc` with the class operator new as a plain
+  `inline` throwing function (Mem_AllocWithTlsHeap, `throw std::bad_alloc()` on null). /Ob1 does not expand it but
+  the failed inline still leaves the dead temps (004a8700, 004a87f0). Sisters to try: 004a8680, 004a8880, 004a8950,
+  004a8a20 (inline WString parts may add the last 2 temps).
+- Early exits sharing the wrong epilogue: write the miss test first, `if (*p != item) { ++p; continue; }` (0093e370).
+- Zero register set too late (xor after push): make only the LAST of the zero stores volatile (009795d0).
+- A store scheduled after a vptr load: `{ int& q = f10; q = 0; }` pins it (00545280, 00642670).
+- Register-ABI callee through a one-line inline wrapper changes the arg register before it (0042bf60).
+- Base-call arg registers differ only on the early-return path: an inline helper that makes the base call itself on
+  every path (00448bf0). `NameEntry*& n = obj->names;` fixes SIB order where a pointer copy does not.
+- `cmp al,bl` on a volatile bool: copy it to a local first, `bool pd = pending;` (00642670).
+- `f(x, y, g->Get(), 0)` pushes 0 before the call; `void* z = g->Get(); f(x, y, z, 0);` pushes it after (00941ed0).
+- x87 Sq() sum: accumulate `double s = Sq(a); s += Sq(b); s += Sq(c);` (005cd700); colour-pack helper as one nested
+  expression stored to a named local before neighbouring stores (006f92e0).
+- Two float join locals with swapped xmm regs: declaration order AND the first switch case's assignment order
+  together (00575af0). Struct assign store order: a __forceinline Assign() with sink-searched order (00bca6d0).
+- Whole body in a `__forceinline` free helper `(Party* ps, m){ Party& s = *ps; ... }` fixed a 3-register rotation
+  (00696ee0, as 004501f0).
+- DEAD ENDS: 00820b80 (State_* ctor const-load rotation, whole family), 007cd9f0, 00b9bec4 (/O1 slot order), 008cfe30,
+  0043cf70 (lead: load f8 early without a named local), 006f7cc0, 00805170, 004c1a00, 00b8dcb2 (/O1 /GS slot order
+  looks use-count based), 008e23d0, 007aec50. Real sizes: 0093e370 104, 00941ed0 1704, 004c1a00 9085.
