@@ -1,0 +1,2 @@
+0083a410	100.0	194	5	default	Compare bounds on the left and put the fallback before the distance test to match the EH states.
+00840480	100.0	139	13	default	Materialize yaw copies right to left, then scale a separate copy of the normalized offset for the final store.

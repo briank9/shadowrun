@@ -1,0 +1,2 @@
+0060f9a0	71.9	290	60	default	StepInfo and camera stack slots, provider call scheduling and vector addition differ (1612 vs 1583 bytes).
+005e4e70	95.1	270	60	default	Real size 1593 (TSV 1590). Initial zeroing, grid lookup and path check registers differ. Used a compiler barrier to reload width.
