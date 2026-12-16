@@ -1,0 +1,3 @@
+00720700	100.0	10	1	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: sib_3 had already matched this function. Reverified all 222 bytes.
+004ed840	100.0	39	3	default	improved from 99.1%: ListNode* prev in push_back restores eax for the second iterator after LeaveCriticalSection. All 423 bytes match.
+0052e1a0	100.0	79	3	default	improved from 99.1%: use the just-assigned cur field as the array index to get edx/eax on the final 64-bit comparison. All 446 bytes match.

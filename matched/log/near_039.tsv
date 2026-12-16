@@ -1,0 +1,3 @@
+00698540	99.4	195	9	default	improved from 99.1%: GetAuthority()->GetConnection() corrected scratch registers for Send and loop exit. Six /GS shadow-slot bytes remain.
+00738570	99.1	125	7	default	unchanged: inline setters, source getters, typed locals and reordered stores did not fix EAX/ECX for the final defaults.
+006681e0	99.1	120	7	default	unchanged: accessor chains, earlier submit-log load and named view references leave EBX/EDI reversed on Submit.
