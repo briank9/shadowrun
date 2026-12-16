@@ -1034,3 +1034,25 @@ constant-false branch body changes it, so it happens before dead-code removal). 
   variants; family 007e0d20/007111e0); SSE2 Vec2 product operand order (00919c50, 00bd3b10); store-vs-push
   scheduling inside call argument setup (007048e0). Lead: 0051cc40/004ed840 - building the 2nd CacheIter via a
   temporary copy gives the right `lea eax` but stores pos first from a fresh xor.
+
+## LESSONS FROM NEAR 055-062 (first round with sink.py: 10 of 21 matched)
+- USE sink.py EARLY: most wins came from ONE generated batch of 12-300 variants. Equal scores can be different
+  code: `sink.py ... --emit <name|number> out.cpp` writes one variant for check.py.
+- Register swap AFTER a call can come from the call's ARGUMENT: `void* r = tree->root; q.Find(r);` (004cf4c0).
+- Function-pointer field call: copy it to a named local first, `fn = info->factory; fn(a3);` (0052aae0).
+- `this` in the wrong callee-saved reg around a varargs call inside a forceinline wrapper: call the varargs
+  function directly (006f4650).
+- Arg/field load order before a thiscall: go through tiny inline accessors, `g->N()->S()->Eval(&pos, ...)`
+  (005c5400); a 64-bit id compare field by field through accessors, one volatile read for the last swap (00726070).
+- Two switch cases with swapped movzx/load order: route BOTH through the same kind of inline bool wrapper (008d8930).
+- Handle Resolve with `push ebx` after the handle copies: non-volatile e, volatile only on the tag store/read and
+  the obj read, keep __declspec(align(8)) (0084f1d0).
+- Bitfield copy in operator= hoisted: write that one copy through `{ Obj& d = *this; d.bit0 = o.bit0; }` (005fc7d0).
+- `a = x; b = y;` where the original loads y first: `float w = y; a = x; b = w;` (0088d7f0, partial).
+- Aligned local (`and esp,-16`): the original's `sub esp` gives the local's real size (00b71300: 16 not 28 bytes).
+- COMMUTATIVE-XMM CRACK: an SSE2 mul with the wrong load order was fixed by a rolled 2-iteration loop
+  `for (int i=0;i<2;i++) a[i] *= scale;` (fully unrolled by cl) - try it on the commutative-xmm dead ends (0088d320).
+- Dead-arg slots: order is "outer scope first, then declaration order"; named function-scope locals never go into
+  dead arg slots, temporaries and block-scope ints do; an address-taken local never shares (004ac610, 007d9830).
+- DEAD ENDS (sink-confirmed, 100-300 variants each): 0065e4b0, 007a8360, 0054b710, 00b98676, 00793ac0 (nested
+  vector dtor IV), 0075aa30, 00bab301, 00936eb0, 004ac610.

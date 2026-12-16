@@ -4,6 +4,9 @@
 Usage:
   python3 -I tools/match/sink.py matched/<file>.cpp --variants matched/scratch/<batch>_vars.json [--per 40] [--top 15]
          [--best-out matched/scratch/<batch>_best.cpp] [--flags "/O2 /Gy"] [--addr 00bd3b10]
+  python3 -I tools/match/sink.py matched/<file>.cpp --variants vars.json --emit "<variant name or number>" out.cpp
+         (no compile: just write that variant's source, e.g. to look at it with check.py - equal scores can
+          still be different code)
 
 The variants file is JSON: a list of {"name": "...", "edits": [["old text", "new text"], ...]}. Each variant is the
 base file with its edits applied in order (every "old text" must occur in the file at that point, else the variant
@@ -116,6 +119,7 @@ def main():
     ap.add_argument('--flags', help="override the file's // FLAGS line")
     ap.add_argument('--addr', help='score only this address (default: every // FUNCTION line of the base file)')
     ap.add_argument('--best-out', help="write the best variant's full source here")
+    ap.add_argument('--emit', nargs=2, metavar=('VARIANT', 'OUT'), help='write one variant (name or number) and exit')
     a = ap.parse_args()
 
     base = open(a.base, errors='replace').read()
@@ -125,6 +129,13 @@ def main():
     if not targets:
         sys.exit(f'{a.base}: no "// FUNCTION: <address>" lines (or pass --addr)')
     variants = [{'name': 'base (unchanged)', 'edits': []}] + json.load(open(a.variants))
+    if a.emit:
+        want, out = a.emit
+        hit = [v for i, v in enumerate(variants) if v['name'] == want or str(i) == want]
+        if not hit: sys.exit(f'no variant named or numbered {want!r}')
+        src, missing = apply_edits(base, hit[0].get('edits', []))
+        if src is None: sys.exit(f'BAD EDIT: old text not found: {missing[:60]!r}')
+        open(out, 'w').write(src); print(f'{hit[0]["name"]} -> {out}'); return 0
 
     tmp = os.path.join(ROOT, 'matched', 'scratch', 'srsink_' + uuid.uuid4().hex[:8])
     os.makedirs(tmp)
