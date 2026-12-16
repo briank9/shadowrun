@@ -1,0 +1,3 @@
+005e7760	100.0	27	2	default	Repeated rule fields via macro keep direct this-relative checks and reverse return-block layout.
+008baf10	99.5	274	60	default	Real size 1486 (TSV 1477). First speaker label concatenation and dispatch use different scratch registers.
+007fb920	99.6	144	60	default	Normalization register pair and final dot-product operand order differ.

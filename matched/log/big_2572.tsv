@@ -1,0 +1,3 @@
+0066cb50	100.0	154	35	default	Conduit loss handling. Adjacent rate and floor locals, float casts and volatile reset log pointer.
+00805560	100.0	215	46	default	Look state update. Local noinline transition and inequality definitions yield scalar double reloads. Includes two failed variants.
+008e8610	45.8	241	60	default	Debris atom grouping and transform append. Frame four bytes larger, reference checks and resize register allocation differ. Includes two failed trials.

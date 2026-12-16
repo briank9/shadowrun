@@ -1,0 +1,3 @@
+006c7200	99.6	190	60	default	Equal 1482 bytes, final U store and cursor advance swapped at +0x5ac
+00715510	100.0	207	31	default	MATCH 1508 including alignment and six switch entries, 1483 code bytes
+004cf690	100.0	119	21	default	MATCH 1486 bytes, 8-byte aligned handle entries and separate Locate result
