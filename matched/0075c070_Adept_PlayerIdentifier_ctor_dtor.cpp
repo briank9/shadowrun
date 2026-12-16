@@ -1,4 +1,4 @@
-// STATUS: 99.5% inner sum add: original addsd into the w register + cvtpd2ps (ours adds into sum, cvtsd2ss)
+// STATUS: MATCH
 #include <math.h>
 #pragma intrinsic(fabs)
 struct Pair { int lo; int hi; Pair() { lo = 0; hi = 0x80000000; } };
@@ -92,14 +92,15 @@ void Srm::Distribute()
           bool found = false;
           float sum = 0.0f;
           for (Node* n = p->head->next; n != end; n = n->next) {
-            if (n->w != 0.0f) {
+            Node& item = *n;
+            if (item.w != 0.0f) {
               if (!found) {
                 found = true;
-                id.Set(n->id);
+                id.Set(item.id);
               }
-              if (id.Same(n->id)) {
-                sum = n->w + sum;
-                n->w = 0.0f;
+              if (id.Same(item.id)) {
+                sum = item.w + sum;
+                item.w = 0.0f;
               }
             }
           }

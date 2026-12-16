@@ -1,4 +1,4 @@
-// STATUS: 99.4% only the stack slot of the empty Finder differs (ours h slot +0xc, original id slot +8)
+// STATUS: MATCH
 // Elemental::ScrollFramePrimitive::vf01: serialization. Maps the type id through the binary table, runs the base
 // FramePrimitive::vf01, then for old records (h->version <= 0) reads the scroll fields.
 struct Stream {
@@ -7,14 +7,16 @@ struct Stream {
   virtual void Read(void* dst, int n);
 };
 struct Header { char pad_0[0xc]; int version; };
-struct Finder { int Table_FindIndexBinary(int key, void* table); };
-extern void* DAT_01279ba4;
-
-inline int MapId(int id) { Finder f; return f.Table_FindIndexBinary(id, DAT_01279ba4); }
+struct Table;
+struct Version {
+  unsigned int id;
+  Version(const Version& src, Table* table);  // 0x0048dec0
+};
+extern Table* DAT_01279ba4;
 
 namespace Elemental {
 struct FramePrimitive {
-  void vf01(Stream* s, int id, Header* h);
+  void vf01(Stream* s, const Version& id, Header* h);
   char pad_0[0x150];
 };
 struct ScrollFramePrimitive : FramePrimitive {
@@ -24,14 +26,14 @@ struct ScrollFramePrimitive : FramePrimitive {
   float field_15c;
   __int64 field_160;
   int field_168;
-  void vf01(Stream* s, int id, Header* h);
+  void vf01(Stream* s, const Version& id, Header* h);
 };
 
 // FUNCTION: 00575970
-void ScrollFramePrimitive::vf01(Stream* s, int id, Header* h) {
-  FramePrimitive::vf01(s, MapId(id), h);
+void ScrollFramePrimitive::vf01(Stream* s, const Version& id, Header* h) {
+  int t;
+  FramePrimitive::vf01(s, Version(id, DAT_01279ba4), h);
   if (h->version <= 0) {
-    int t;
     s->Read(&t, 4);
     field_150 = t;
     s->Read(&t, 4);

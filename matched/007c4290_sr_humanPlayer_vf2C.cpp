@@ -1,4 +1,4 @@
-// STATUS: 99.5% only the uid temp slot differs ([esp+0x14] shared with the WS vs original [esp+0x18] shared with the handle entry)
+// STATUS: MATCH
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
@@ -56,10 +56,6 @@ struct Registry {
 };
 extern Registry* DAT_01277b18;
 
-__forceinline void Rebind(Target* t) {
-    WS s(DAT_00f0d35c);
-    DAT_01277b18->Replace(t, &s);
-}
 struct HandleEntry { Target* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
@@ -84,8 +80,6 @@ struct Id {
 
 struct Msg { int pad_0; unsigned short uid; };
 
-__forceinline unsigned short Uid(Msg* const& m) { return m->uid; }
-
 namespace sr {
 struct srPlayer {
     virtual void vf00();
@@ -99,9 +93,6 @@ struct srPlayer {
 };
 struct humanPlayer : srPlayer {
     void vf2C(Msg* m);
-    __forceinline void LogRemove(LogObj* p, const unsigned short& uid) {
-        Log_Printf(p, "remove bind %s %s biped UID#%d", id.Name(), userId.Name(), uid);
-    }
 };
 
 // FUNCTION: 007c4290
@@ -111,10 +102,12 @@ void humanPlayer::vf2C(Msg* m)
     LogObj* p = BindLog();
     if (p->cfg->on9 || p->cfg->onA || p->cfg->onB) {
         int lv = p->cfg->level;
-        if (p->level >= lv)
-        {
-        unsigned short uid = rm->uid;
-        Log_Printf(p, "remove bind %s %s biped UID#%d", id.Name(), userId.Name(), uid);
+        if (p->level >= lv) {
+            struct BindInfo { unsigned uid; const char* user; } bind;
+            bind.uid = rm->uid;
+            bind.user = userId.Name();
+            Log_Printf(p, "remove bind %s %s biped UID#%d",
+                       id.Name(), bind.user, (unsigned short)bind.uid);
         }
     }
     srPlayer::vf2C(m);

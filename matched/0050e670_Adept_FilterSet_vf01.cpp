@@ -1,4 +1,4 @@
-// STATUS: 99.4% only the stack slot of the Resize count copy differs (ours local slot [esp+0x10], original dead arg slot [esp+0x18])
+// STATUS: MATCH
 struct Table;
 extern Table* DAT_012792c8;
 extern int DAT_012792c4;
@@ -31,13 +31,12 @@ struct Handle {
 template<class T> struct Array {
     T* data;
     int capacity;
-    __forceinline void Resize(int n) { Realloc(n, n); }
-    __forceinline void Realloc(int n, const int& keep) {
+    __forceinline void Resize(int n) {
         if (n == capacity) return;
         if (n > 0) {
             T* nd = new (g_allocDesc) T[n];
             if (data) {
-                int c = keep < capacity ? keep : capacity;
+                int c = n < capacity ? n : capacity;
                 while (c) { --c; nd[c] = data[c]; }
                 delete[] data;
             }

@@ -1,4 +1,4 @@
-// STATUS: 99.5% Three transform copy loops reassociate source address adds, real size 1938 (TSV 1922)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
 #include <new>
 
@@ -24,10 +24,11 @@ template<class T> struct Array {
         if (n != capacity) {
             if (n > 0) {
                 T* nd = new (g_allocDesc) T[n];
-                if (data) {
-                    int c = keep < capacity ? keep : capacity;
-                    while (c) { --c; nd[c] = data[c]; }
-                    delete[] data;
+                Array& old = *this;
+                if (old.data) {
+                    int c = keep < old.capacity ? keep : old.capacity;
+                    while (c) { --c; nd[c] = old.data[c]; }
+                    delete[] old.data;
                 }
                 data = nd;
             } else {
@@ -138,8 +139,10 @@ void LightManager::UpdateSectors()
     for (int i = 0; i < count && i < table->lights.count; ++i) {
         const Transform& t = table->lights.arr.data[i]->light->transform;
         int n = scene->CollectSectors(sectors, t);
-        if (n > 0)
-            scene->transforms.PushBack(t);
+        if (n > 0) {
+            Vec<Transform>& dst = scene->transforms;
+            dst.PushBack(t);
+        }
         for (int j = 0; j < n; ++j)
             scene->GetSector(sectors.arr.data[j])->transforms.PushBack(t);
     }
