@@ -1,4 +1,4 @@
-// STATUS: 92.9% - same size, XMM operand order and shared multiply tails differ
+// STATUS: MATCH
 // Five float outputs plus one unused stack argument. Mode and field names are inferred.
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -120,16 +120,17 @@ void Ctrl::Ctrl_ComputeAimParams(float& a, float& b, float& c, float& dx, float&
             a = alt->ground.a;
             c = alt->ground.c;
             b = alt->ground.b;
-            bool active = Table_IsEntryActive();
-            float value = dx;
-            if (active) {
+            if (Table_IsEntryActive()) {
+                float value = dx;
                 dx = alt->ground.scale.active * value;
                 if (reverse) dy *= alt->ground.scale.reverse;
                 else dy *= alt->ground.scale.normal;
             } else if (reverse) {
+                float value = dx;
                 dx = alt->ground.scale.reverse * value;
                 dy *= alt->ground.scale.reverse;
             } else {
+                float value = dx;
                 dx = alt->ground.scale.normal * value;
                 dy *= alt->ground.scale.normal;
             }

@@ -1,4 +1,4 @@
-// STATUS: 92.6% same flag-store reorder problem as ThreadCtx_BeginSection
+// STATUS: MATCH
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_tls_index;
@@ -16,7 +16,8 @@ struct ThreadCtx {
 // FUNCTION: 005d4060
 void ThreadCtx::EnterLocked() {
     EnterCriticalSection((void*)(cs_a80));
-    flag_a60 = 1;
+    unsigned char* pf = &flag_a60;
+    *pf = 1;
     count_ab0 = count_ab0 + 1;
     tls_ab4 = TlsGetValue(g_tls_index);
 }

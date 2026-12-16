@@ -1,0 +1,3 @@
+007b1a30	100.0	420	18	default	improved from 92.9%: value=dx inside each scale branch (fixes xmm1 value + shared dy tails)
+00b9de99	100.0	180	12	/O1 /Oy- /Gy	improved from 92.8%: CallSelect(this,...) puts mov ecx before pushes; end path skips -1
+006f88f0	95.6	510	38	default	improved from 92.8%: Tn(arr)/J_(arr) gets arr in edx+null lo in esi; start/null-hi still edi/ebp vs eax/ebp+edi

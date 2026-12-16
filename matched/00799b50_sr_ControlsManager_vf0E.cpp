@@ -1,4 +1,4 @@
-// STATUS: 92.5% f1c+=y float scheduling (y loaded first) and Apply() tail arg scheduling (fac hoisted into ebx to keep ebx saved; original sete early + ebx temp)
+// STATUS: 94.4% improved: double a=f1c; Gate*g; V*v0=in[0]; then add — float block matches. Left: Apply() fac hoisted before Get (sete/vfunc/ebx); 1196 vs 1197. Hoist needed vs shrink-wrap.
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -152,9 +152,11 @@ void ControlsManager::vf0E(float x, float y) {
   Obj* o = Resolve(&g_HandleTable[handle & 0xffff], handle);
   unsigned user = o->user;
   if (g_players[user] != 0) g_cache.GetOrCreate(&user);
+  double a = f1c;
   Gate* g = DAT_0127905c;
-  double a; a = f1c; f1c = (float)(a + y); fdc = y; fe0 = x;
-  int s0 = in[0]->State();
+  V* v0 = in[0];
+  f1c = (float)(a + y); fdc = y; fe0 = x;
+  int s0 = v0->State();
   int s1 = in[1]->State();
   int s2 = in[2]->State();
   int s3 = in[3]->State();

@@ -1,4 +1,4 @@
-// STATUS: 92.5% Full 1943-byte stream reader (batch 1934). Reverse copy addressing differs during second array growth.
+// STATUS: 99.8% ref_assign `T& d=nd[c]; d=data[c]` flips second+ copies to mov/add/fld form; only second array add eax,ebx vs add eax,ecx (SIB 08 vs 18). Sister 00522e00.
 namespace std {
 class exception {
 public:
@@ -38,7 +38,7 @@ template<class T> struct Buffer {
       T* nd = new (g_allocDesc) T[n];
       if (data) {
         int c = oldCount < capacity ? oldCount : capacity;
-        while (c) { --c; nd[c] = data[c]; }
+        while (c) { --c; T& d = nd[c]; d = data[c]; }
         delete[] data;
       }
       data = nd;
