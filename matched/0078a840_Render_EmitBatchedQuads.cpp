@@ -1,4 +1,4 @@
-// STATUS: 98.2% only the stack slots of the four Vec2 sum temporaries differ (spill slot order)
+// STATUS: MATCH
 struct Vec2 {
     float x, y;
     Vec2() {}
@@ -44,7 +44,7 @@ void Batch::EmitQuads(const Vec2* p0, const Vec2* p1, const Vec2* p2, const Vec2
 {
     if (enabled && f10.Lookup()) {
         Item* it = g_queue->Alloc();
-        Vec2 a, b, c, d;
+        V8 q;
         V8 uv;
         uv.v[0] = *t0;
         uv.v[1] = *t1;
@@ -55,11 +55,11 @@ void Batch::EmitQuads(const Vec2* p0, const Vec2* p1, const Vec2* p2, const Vec2
         pm.c[1] = *c1;
         pm.c[2] = *c2;
         pm.c[3] = *c3;
-        a = Vec2((double)p0->x + offset.x, (double)p0->y + offset.y);
-        b = Vec2((double)p1->x + offset.x, (double)p1->y + offset.y);
-        c = Vec2((double)p2->x + offset.x, (double)p2->y + offset.y);
-        d = Vec2((double)p3->x + offset.x, (double)p3->y + offset.y);
-        V8 pa(a, b, c, d);
+        q.v[0].x = (double)p0->x + offset.x; q.v[0].y = (double)p0->y + offset.y;
+        q.v[1].x = (double)p1->x + offset.x; q.v[1].y = (double)p1->y + offset.y;
+        q.v[2].x = (double)p2->x + offset.x; q.v[2].y = (double)p2->y + offset.y;
+        q.v[3].x = (double)p3->x + offset.x; q.v[3].y = (double)p3->y + offset.y;
+        V8 pa(q.v[0], q.v[1], q.v[2], q.v[3]);
         it->InitFromParams(pa, pm, uv, f, &f10, s);
         g_queue->Push(it);
     }

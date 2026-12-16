@@ -1,0 +1,3 @@
+0052c2a0	98.2	900	6	-	unchanged: ~280 sink variants (Notify via helper/local/direct, Ref copy ctor, Link inline/hand-written, 64 handle-Resolve volatile/order combos, cond nesting) all 98.2; vcall eax/edx + &r ecx/eax rotation dead end
+004725d0	98.2	700	6	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: ~260 sink variants (store order/volatile/barrier perms, FS dtor forms, flag types, scope splits, in-file noinline Node ctor) + ltcg (50%) none moved the full.s load before the flag store; table: real size 499 (TSV 496, final ret 8 cut)
+0078a840	100.0	900	5	default	improved from 98.2%: the four sums are fields of ONE V8 q (q.v[i].x = ...; q.v[i].y = ...) then V8 pa(q.v[0],..,q.v[3]) - contiguous temp gives the a,b,c,d slot order (sink.py)
