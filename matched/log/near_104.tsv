@@ -1,0 +1,3 @@
+0043cf70	96.9	222	9	-	unchanged: f4-load rotation after inlined Count; ~1000 sink variants (H()/volatile/accessor per use, Count shapes, call-site if/else). Call-site if/else n fixes rotation but loads f8 late (91.5%)
+00575af0	100.0	28	3	-	improved from 96.9%: width declared first (width=0; height=width) + mode0/type2 case assigns width=f168 before height (sink, 160 variants)
+006f7cc0	96.9	169	9	-	unchanged: prologue copy schedule (out ptr + in->w load before fstp x); ~1300 sink variants (all load/store orders, named x/y, restrict, ref/helper wrappers, Copy member, *out=*in) - none better

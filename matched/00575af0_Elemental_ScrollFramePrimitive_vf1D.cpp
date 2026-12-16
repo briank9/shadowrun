@@ -1,4 +1,4 @@
-// STATUS: 96.9% xmm2/xmm3 swapped between width and height locals (register choice only)
+// STATUS: MATCH
 extern const float g_zero;
 extern const float g_one;
 
@@ -19,6 +19,7 @@ struct Mat43 {
         t.Set(z, z, z);
     }
     __forceinline void Scale(float a, float b) { r0.x = a; r1.y = b; }
+    __forceinline void Scale2(float b, float a) { r0.x = a; r1.y = b; }
     __forceinline void Identity() { Set(g_zero, g_one); }
 };
 
@@ -40,14 +41,14 @@ struct ScrollFramePrimitive {
 // FUNCTION: 00575af0
 void ScrollFramePrimitive::vf1D(Mat43* out)
 {
-    float height = 0.0f;
-    float width = height;
+    float width = 0.0f;
+    float height = width;
     switch (mode) {
     case 0:
         switch (type) {
         case 2:
-            height = (float)((double)f15c * f158);
             width = f168;
+            height = (float)((double)f15c * f158);
             break;
         case 3:
         case 4:
