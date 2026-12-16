@@ -1,0 +1,3 @@
+00617e20	98.0	900	8	default	improved from 95.2%: Tn(bKey) + Tn(&bContainer) on the first vcall fixed the key/parent ebp/edx swap; left: bKey eax vs edx / vptr edx vs eax in the first 4 insns (~700 sink variants)
+00824450	95.2	176	26	default	unchanged: mode eax/edx vs kind+index swap; x?x:x on mode/kind/index/bool (~330 sink variants, all subsets), forceinline Apply(this,cap) helper, switch on mode, bool/index locals, unsigned types all no gain
+0048ae10	95.2	212	28	default	unchanged: big path via p-5 + CS* volatile c fixes the frame and big-path addressing but hdr/this land in ebp/ebx (orig ebx/ebp) and c is a volatile store+reload instead of a spill (44% byte / 25 insn diffs); x?x:x positions, guard struct, forceinline body helper, use-count edits no gain

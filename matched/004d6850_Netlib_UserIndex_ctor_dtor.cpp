@@ -1,4 +1,4 @@
-// STATUS: 95.0% vcall loads the shadowed arg into edx before the vptr chain (ours: vptr chain first, eax/edx swapped)
+// STATUS: MATCH
 #define _SECURE_SCL 0
 #include <map>
 
@@ -68,7 +68,8 @@ void UserIndex::AddVoiceData(const ConnMap& m, User* u, void* a, unsigned n) {
   msg.Init(AsId(&u->h)->id);
   ConnMap::const_iterator e = m.end();
   for (ConnMap::const_iterator it = m.begin(); it != e; ++it) {
-    VoiceSink* sk = it->first->sink;
+    Conn* c = it->first;
+    VoiceSink* sk = c->sink;
     sk->AddVoiceData(it->second, &msg, a, n);
     static LogSlot* s_p;
     LogSlot* p = s_p;

@@ -1,4 +1,4 @@
-// STATUS: 95.0% only the epilogue pop edi is scheduled one store earlier than the original
+// STATUS: MATCH
 // sr::State_Cover::vf36: base enter, resolve the owner handle, tell its controller (slot 6) to start state 6,
 // sync the transform, and reset the cover timers.
 struct P {
@@ -37,7 +37,7 @@ struct State_Cover : State_CoverBase {
   bool b78;
   char pad_79[0x100 - 0x79];
   double t100;
-  struct V2 { float x, y; void Zero() { x = 0.0f; y = 0.0f; } } v108;
+  struct V2 { float x, y; void Zero() { x = 0.0f; { float& q = y; q = 0.0f; } } } v108;
   void Sync();                                         // 0x8019b0
   void ResetTimers() { f74 = -999999.0f; b78 = false; v108.Zero(); }
   void vf36();
