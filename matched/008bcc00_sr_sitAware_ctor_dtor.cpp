@@ -1,97 +1,66 @@
-// STATUS: 19.0% constructor shape; vptr/EH frame and base ctor match, but field order, float constant CSE and the vector temp loop differ
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct Base {
   virtual ~Base();
   char pad_4[0xc];
   Base(int a);
 };
-
-struct Vec16 {
-  int head;
-  void* arr;
-  int n8;
-  int nc;
-  void Resize(int n, double d);
-  void ResizeElem(int n);
+struct Obj30 { char pad_0[0x30]; double d30; };
+struct Src { virtual void v0(); };
+struct Elem16 { int a, b, c, d; Elem16() : c(0) {} Elem16(const Elem16& o) : a(o.a), b(o.b), c(o.c), d(o.d) {} };
+struct ElemVec {
+  int al; Elem16* first; Elem16* last; Elem16* end;
+  ElemVec() : first(0), last(0), end(0) {}
+  ElemVec(const ElemVec&);
+  ~ElemVec();
+  void resize(int n, Elem16 v);   // 0x8bc3d0
+  void resize(int n) { resize(n, Elem16()); }
 };
-
-struct Elem16 {
-  void Fill(int v);
+struct DVec {
+  int al; double* first; double* last; double* end;
+  DVec() : first(0), last(0), end(0) {}
+  ~DVec();
+  void resize(int n, double v);   // 0x8bbe00
 };
-
-struct Obj30 {
-  char pad_0[0x30];
-  double d30;
+struct VVec {
+  int al; ElemVec* first; ElemVec* last; ElemVec* end;
+  VVec() : first(0), last(0), end(0) {}
+  ~VVec();
+  void resize(int n, ElemVec v);  // 0x8bca40
+  void resize(int n) { resize(n, ElemVec()); }
+  ElemVec& operator[](int i) { return first[i]; }
 };
-
-struct Src {
-  char pad_0[0];
-};
-
+struct Trip { int a, b, c; Trip() : a(0), b(0), c(0) {} ~Trip(); };
+struct ZI2 { int a, b; ZI2() : a(0), b(0) {} };
+struct ZI1 { int a; ZI1() : a(0) {} };
+struct ZF4 { float a, b, c, d; ZF4() : a(0.0f), b(0.0f), c(0.0f), d(0.0f) {} };
+struct ZF4b { float a, b, c, d; ZF4b() { a = 0.0f; b = 0.0f; c = 0.0f; d = 0.0f; } };
+struct ZI2b { int a, b; ZI2b() { a = 0; b = 0; } };
 struct sitAware;
 extern Src* g_src;
 extern Obj30* g_obj30;
 extern sitAware* g_sitAwareSelf;
 
 struct sitAware : Base {
-  int field_10;
-  int field_14;
+  ZI2 p10;
   char field_18;
   int field_1c;
   double field_20;
   int field_28;
-  float field_2c;
-  float field_30;
-  float field_34;
-  float field_38;
-  float field_3c;
-  float field_40;
-  float field_44;
-  float field_48;
-  float field_4c;
-  float field_50;
-  int field_54;
-  int field_58;
-  void* field_5c;
-  int field_60;
-  int field_64;
-  int field_68;
-  void* field_6c;
-  int field_70;
+  float field_2c, field_30, field_34; ZF4 f38; float field_48, field_4c, field_50;
+  ZI2 p54;
+  Trip t5c;
+  Trip t68;
   int count_74;
-  Vec16 vecA_78;
-  Vec16 vecB_88;
-  Vec16 vecC_98;
+  DVec vecA_78;
+  DVec vecB_88;
+  VVec vecC_98;
   sitAware(int a);
   virtual ~sitAware();
 };
 
 // FUNCTION: 008bcc00
-sitAware::sitAware(int a) : Base(a) {
-  field_10 = 0;
-  field_14 = 0;
-  field_1c = 0;
-  field_38 = 0.0f;
-  field_3c = 0.0f;
-  field_40 = 0.0f;
-  field_44 = 0.0f;
-  field_54 = 0;
-  field_58 = 0;
-  field_5c = 0;
-  field_60 = 0;
-  field_64 = 0;
-  field_68 = 0;
-  field_6c = 0;
-  field_70 = 0;
-  vecA_78.arr = 0;
-  vecA_78.n8 = 0;
-  vecA_78.nc = 0;
-  vecB_88.arr = 0;
-  vecB_88.n8 = 0;
-  vecB_88.nc = 0;
-  vecC_98.arr = 0;
-  vecC_98.n8 = 0;
-  vecC_98.nc = 0;
+sitAware::sitAware(int a) : Base(a), field_1c(0) {
   g_sitAwareSelf = this;
   field_20 = 3.0;
   field_2c = 400.0f;
@@ -99,23 +68,20 @@ sitAware::sitAware(int a) : Base(a) {
   field_18 = 0;
   field_28 = 3;
   field_30 = 900.0f;
-  vecA_78.Resize(6, 3.0);
-  field_3c = 25.0f;
-  field_40 = 25.0f;
+  vecA_78.resize(6, 3.0);
+  f38.b = 25.0f;
+  f38.a = 10.0f;
+  f38.c = 25.0f;
+  f38.d = 1000.0f;
   field_4c = 25.0f;
-  field_38 = 10.0f;
-  field_44 = 1000.0f;
   field_48 = 10.0f;
   field_50 = 5.0f;
   if (g_src != 0) {
     count_74 = ((int (__thiscall*)(void*))((*(void***)g_src)[0x34]))(g_src);
-    vecB_88.Resize(count_74, g_obj30->d30);
-    vecC_98.ResizeElem(count_74);
+    vecB_88.resize(count_74, g_obj30->d30);
+    vecC_98.resize(count_74);
     for (int i = 0; i < count_74; i++) {
-      ((Elem16*)((char*)vecC_98.arr + i * 0x10))->Fill(6);
+      vecC_98[i].resize(6);
     }
   }
-}
-
-sitAware::~sitAware() {
 }

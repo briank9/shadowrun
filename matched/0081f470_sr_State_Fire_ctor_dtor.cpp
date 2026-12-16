@@ -1,4 +1,4 @@
-// STATUS: 60.0% structure/calls/EH match; xmm register choice and float-store scheduling in the init block differ
+// STATUS: 79.2% store schedule now matches (zeros after the Rec temp, local Rec r(1.0f)); every float constant sits one xmm register off (orig: zero xmm0 across pi/8, 2.0, 1.0 in xmm1); zero-first orders, ref pins, named zero locals, zeroing sub-structs did not move it
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -44,32 +44,47 @@ struct State_Fire : gaia::State {
     float field_108;
     float field_10c, field_110;
     State_Fire(int a);
+    void SetLast() {
+        recs[6].f[0] = 0.0f; recs[6].f[1] = 0.0f; recs[6].f[2] = 0.0f; recs[6].f[3] = 0.0f; recs[6].f[4] = 1.0f; recs[6].f[5] = 1.0f; recs[6].f[6] = 1.0f;
+        recs[6].f[7] = 0.0f; recs[6].f[8] = 0.0f; recs[6].f[9] = 0.0f; recs[6].f[10] = 0.0f; recs[6].f[11] = 0.0f; recs[6].f[12] = 1.0f; recs[6].f[13] = 1.0f;
+    }
 };
 
 // FUNCTION: 0081f470
-State_Fire::State_Fire(int a) : gaia::State(a), field_a8(0), field_ac(0.3926991f), field_b0(0.3926991f), field_b4(0.3926991f), field_b8(0.3926991f), field_bc(0), field_c0(0), field_c4(0), field_c8(0), field_cc(2.0f), field_d0(2.0f), field_d4(2.0f), field_d8(2.0f), field_dc(2.0f), field_e0(2.0f), field_e4(0), field_e8(0), field_ec(2.0f), field_f0(2.0f), field_f4(2.0f), field_f8(2.0f), field_100(0), field_104(0) {
+State_Fire::State_Fire(int a) : gaia::State(a) {
+    { int& q = field_a8; q = 0; }
+    field_bc = 0.0f;
+    field_c0 = 0.0f;
+    field_c4 = 0.0f;
+    field_c8 = 0.0f;
+    field_ac = 0.3926991f;
+    field_b0 = 0.3926991f;
+    field_b4 = 0.3926991f;
+    field_b8 = 0.3926991f;
     field_8a = 0;
     field_24 = 0;
+    field_cc = 2.0f;
+    field_d0 = 2.0f;
+    field_d4 = 2.0f;
+    field_d8 = 2.0f;
+    field_dc = 2.0f;
+    field_e0 = 2.0f;
+    field_108 = 0.9f;
+    field_ec = 2.0f;
+    field_f0 = 2.0f;
+    field_f4 = 2.0f;
+    field_f8 = 2.0f;
+    Rec r(1.0f);
+    field_e4 = 0.0f;
+    field_e8 = 0.0f;
+    field_100 = 0.0f;
+    field_104 = 0.0f;
     field_110 = 0.0f;
     field_10c = 0.0f;
     field_fc = 1.0f;
-    field_108 = 0.9f;
     field_34 = 2;
     field_2c = 1000.0f;
-    recs.resize(7, Rec(1.0f));
-    recs[6].f[0] = 0.0f;
-    recs[6].f[1] = 0.0f;
-    recs[6].f[2] = 0.0f;
-    recs[6].f[3] = 0.0f;
-    recs[6].f[4] = 1.0f;
-    recs[6].f[5] = 1.0f;
-    recs[6].f[6] = 1.0f;
-    recs[6].f[7] = 0.0f;
-    recs[6].f[8] = 0.0f;
-    recs[6].f[9] = 0.0f;
-    recs[6].f[10] = 0.0f;
-    recs[6].f[11] = 0.0f;
-    recs[6].f[12] = 1.0f;
-    recs[6].f[13] = 1.0f;
+    recs.resize(7, r);
+    SetLast();
 }
 }

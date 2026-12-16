@@ -1,4 +1,6 @@
-// STATUS: 75.1% (score via tools/match/ltcg.py; plain check.py lower) - only the FLT_MAX constant load is scheduled before the int zero stores instead of after the guard load
+// STATUS: MATCH (via tools/match/ltcg.py; _ReadWriteBarrier after the int zero stores keeps the FLT_MAX load below them)
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct Vec3 { float x, y, z; Vec3() {} Vec3(float a, float b, float c) : x(a), y(b), z(c) {} Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {} Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; } };
 inline const Vec3& Big() { static Vec3 v(1e30f,1e30f,1e30f); return v; }
 struct Box { Vec3 a, b; float c, d; Box() {} Box(const Vec3& p, const Vec3& q) : c(0.0f), d(0.0f) { b = q; a = p; } Box& operator=(const Box& o) { a = o.a; b = o.b; c = o.c; d = o.d; return *this; } };
@@ -9,4 +11,4 @@ struct Obj : Base {
     Obj(int a);
 };
 // FUNCTION: 004ff460 ??0Obj@@QAE@H@Z
-Obj::Obj(int a) : Base(a) { f120 = 0; f124 = 0; f128 = 0; f12c = 0; f130 = 0; f134 = 0; f138 = 0; f13c = 0; f144 = 0; f148 = Box(Big(), Big()); }
+Obj::Obj(int a) : Base(a) { f120 = 0; f124 = 0; f128 = 0; f12c = 0; f130 = 0; f134 = 0; f138 = 0; f13c = 0; f144 = 0; _ReadWriteBarrier(); f148 = Box(Big(), Big()); }

@@ -1,4 +1,4 @@
-// STATUS: 86.7% Shared flag constant is loaded four stores too early
+// STATUS: MATCH
 struct CXuiBase {
     void* xuiScene; void* pcGuideButton; void* xboxBackButton; void* xboxSelectButton;
     void* xboxPartyButton; void* xboxXButton; void* txtHelp; void* txtHelp1;
@@ -12,7 +12,7 @@ struct CXUIBaseScene : CXuiBase {
     virtual ~CXUIBaseScene();
     CXUIBaseScene() {
         field_2c = 4; field_30 = 4;
-        field_38 = 0; field_34 = 0; field_25 = 0; field_4c = 0; field_50 = false; field_24 = 1;
+        field_38 = 0; field_34 = 0; field_25 = 0; { int& q = field_4c; q = 0; } { bool& q = field_50; q = false; } field_24 = 1;
     }
 };
 struct AssertBase : CXUIBaseScene {

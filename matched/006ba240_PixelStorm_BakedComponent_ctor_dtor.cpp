@@ -1,4 +1,4 @@
-// STATUS: 92.6% memset args ok; the vptr store lands after "push ecx" in ours, before it in the original (scheduling not fixed)
+// STATUS: MATCH
 #include <string.h>
 namespace Elemental {
 struct SortedPrimitive {
@@ -18,6 +18,6 @@ struct BakedComponent : Elemental::SortedPrimitive {
 }
 // FUNCTION: 006ba240
 PixelStorm::BakedComponent::BakedComponent(int a) : Elemental::SortedPrimitive(a) {
-  field_138 = 0;
+  { int& q = field_138; q = 0; }
   memset(field_f0, 0, 0x40);
 }

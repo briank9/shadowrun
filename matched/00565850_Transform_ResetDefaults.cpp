@@ -1,65 +1,38 @@
-// STATUS: 12.9% prologue differs (original has push ebp / and esp,-16 aligned frame, not reproduced: an unused align(16) local is dropped); body stores are right but the zero/one constant register reuse and the g_defA reload registers differ
-// Transform_ResetDefaults: __thiscall, one stdcall-style int arg, returns this (ret 4); floats set from globals
-struct Transform {
-  char pad_0[0x120];
-  Transform* ResetDefaults(int p);
-  void InitTransformDefaults(int p);            // 0x5453a0 (thiscall, callee cleans)
-};
-
+// STATUS: MATCH
 extern const float g_zeroF;                      // 0xf1b18c
 extern const float g_oneF;                       // 0xf1b190
-extern int g_defFlags;                           // DAT_01277a04
-extern float g_defA;                             // DAT_012779f8
-extern float g_defB;                             // DAT_012779fc
-extern float g_defC;                             // DAT_01277a00
+struct Vec3 { float x, y, z; Vec3() {} Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+  Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; } };
+inline const Vec3& ZeroV() { static Vec3 v(g_zeroF, g_zeroF, g_zeroF); return v; }
+struct Vec4 { float x, y, z, w; Vec4() {} Vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+  Vec4& operator=(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
+struct __declspec(align(16)) Mat43A { Vec3 r0, r1, r2, r3; };
+struct Mat43 {
+    Vec3 r0, r1, r2, r3;
+    Mat43& operator=(const Mat43A& o) { r0 = o.r0; r1 = o.r1; r2 = o.r2; r3 = o.r3; return *this; }
+};
+inline Mat43A IdentityA() {
+    Mat43A t; float z = g_zeroF, o = g_oneF;
+    t.r0 = Vec3(o, z, z); t.r1 = Vec3(z, o, z); t.r2 = Vec3(z, z, o); t.r3 = Vec3(z, z, z);
+    return t;
+}
+struct Transform {
+    char pad_0[0xc0];
+    Mat43 m0, m1;     // 0xc0, 0xf0
+    Vec4 v120;        // 0x120
+    Vec4 q130;        // 0x130
+    Vec3 v140;        // 0x140
+    Transform* ResetDefaults(int p);
+    void InitTransformDefaults(int p);            // 0x5453a0 (thiscall, callee cleans)
+};
 
 // FUNCTION: 00565850
 Transform* Transform::ResetDefaults(int p) {
-#define TF(off) (*(float*)((char*)this + (off)))
-  InitTransformDefaults(p);
-  float z = g_zeroF;
-  TF(0x120) = z;
-  TF(0x124) = z;
-  TF(0x128) = z;
-  TF(0x12c) = z;
-  if ((g_defFlags & 1) == 0) {
-    g_defFlags |= 1;
-    g_defA = z;
-    g_defB = z;
-    g_defC = z;
-  }
-  TF(0x140) = g_defA;
-  TF(0x144) = g_defB;
-  TF(0x148) = g_defC;
-  TF(0x130) = g_zeroF;
-  TF(0x134) = g_zeroF;
-  float o = g_oneF;
-  TF(0x13c) = o;
-  TF(0x138) = g_zeroF;
-  TF(0xc0) = o;
-  TF(0xc4) = z;
-  TF(0xc8) = z;
-  TF(0xcc) = z;
-  TF(0xd0) = o;
-  TF(0xd4) = z;
-  TF(0xd8) = z;
-  TF(0xdc) = z;
-  TF(0xe0) = o;
-  TF(0xe4) = z;
-  TF(0xe8) = z;
-  TF(0xec) = z;
-  TF(0xf0) = o;
-  TF(0xf4) = z;
-  TF(0xf8) = z;
-  TF(0xfc) = z;
-  TF(0x100) = o;
-  TF(0x104) = z;
-  TF(0x108) = z;
-  TF(0x10c) = z;
-  TF(0x110) = o;
-  TF(0x114) = z;
-  TF(0x118) = z;
-  TF(0x11c) = z;
-#undef TF
-  return this;
+    InitTransformDefaults(p);
+    v120 = Vec4(g_zeroF, g_zeroF, g_zeroF, g_zeroF);
+    v140 = ZeroV();
+    q130 = Vec4(g_zeroF, g_zeroF, g_zeroF, g_oneF);
+    m0 = IdentityA();
+    m1 = IdentityA();
+    return this;
 }

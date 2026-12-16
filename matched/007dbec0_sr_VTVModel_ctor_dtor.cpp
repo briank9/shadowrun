@@ -1,4 +1,4 @@
-// STATUS: 77.6% f3c8*0.3 is constant-folded in ours (original multiplies pi/4 at runtime); literal stores 0x398-0x3bc scheduled differently (xmm0/xmm1 interleave)
+// STATUS: MATCH
 struct Range;
 extern Range g_01277b08;
 struct Range {
@@ -51,22 +51,22 @@ sr::VTVModel::VTVModel(int a) : ::ObjectModel(a)
     f398 = f38c * 987.0 - f380;
     f39c = 8.0f;
     f3a0 = 0.14f;
-    f3a8 = 17.5f;
     f3a4 = 0.1f;
-    f3c0 = 0.1f;
+    f3a8 = 17.5f;
+    f3ac = 0.2f;
     f3b0 = 907.0295f;
-    f3c4 = 0.8f;
     f3b4 = 36281.18f;
     f3b8 = 33089886.0f;
-    f3ac = 0.2f;
     f3bc = 132359.55f;
-    f3c8 = 0.78539819f;
-    f3cc = f394 * 0.3;
-    f3d0 = 0.78539819f;
+    f3c0 = 0.1f;
+    f3c4 = 0.8f;
+    { float& q = f3c8; q = 0.78539819f; }
+    f3cc = f3c8 * 0.3;
+    { float& q = f3d0; q = 0.78539819f; }
     i3d4 = -1;
-    i3e0 = -1;
-    i3e8 = -1;
+    { int& q = i3e0; q = -1; }
+    { int& q = i3e8; q = -1; }
     i3d8 = 2;
     i3dc = 6;
-    i3e4 = 3;
+    { int& q = i3e4; q = 3; }
 }
