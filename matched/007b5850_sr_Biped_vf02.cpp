@@ -1,4 +1,4 @@
-// STATUS: 98.9% only the dead-arg-slot choice for the loop key temps differs (orig arg1 slot, ours arg2)
+// STATUS: MATCH
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void v4(); virtual void v5(); virtual void v6();
@@ -92,21 +92,22 @@ void Biped::vf02(Stream* s, Info* info) {
   if (info->version <= 0) {
     Archive_WriteWString(s, &name);
     if (g_net->active) {
+      int n; int k;
       Range1 r;
-      s->WriteInt(m1.size);
+      n = m1.size; s->Serialize(&n, 4);
       r = m1.Iter();
       if (r.owner) {
         while (r.cur.p != r.end.p) {
-          s->WriteInt(r.cur.p->key);
+          k = r.cur.p->key; s->Serialize(&k, 4);
           r.cur.Inc();
         }
       }
-      s->WriteInt(m2.size);
+      n = m2.size; s->Serialize(&n, 4);
       Range2 r2;
       r2 = m2.Iter();
       if (r2.owner) {
         while (r2.cur.p != r2.end.p) {
-          s->WriteInt(r2.cur.p->key);
+          k = r2.cur.p->key; s->Serialize(&k, 4);
           r2.cur.Inc();
         }
       }
