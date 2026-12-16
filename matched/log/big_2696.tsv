@@ -1,0 +1,2 @@
+00620b50	100.0	248	57	/O2 /Gy /EHsc /arch:SSE2 /MD	Havok-to-Adept joint maps. Independent humerus cases and reading count in the loop condition restored the shared spill. 3204 bytes through ret, TSV 3197.
+005a8160	100.0	366	59	/O2 /Gy /EHsc /arch:SSE2 /MD	Squad stream reader. VS2005 vectors with game allocator. Sharing the 16-bit handle count slot with 32-bit token lengths fixed the last offsets. 3248 bytes through ret.
