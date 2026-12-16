@@ -1,0 +1,3 @@
+005d9870	100.0	60	16	default	improved from 98.8%: MATCH - *(volatile int*)&g->nx in the first nx*ny product (forced mov of nx, ny as imul memory operand)
+007001f0	100.0	0	0	default	unchanged: already MATCH
+006e5730	98.9	142	34	default	unchanged: vel rotation head schedules the v.x load before m[0] (orig after first mulsd); copy/permutation/double-temp/volatile/pointer-ref/in-place variants all <= 98.9; locals-then-store (w3) fixes the head but sinks the stores (75%)
