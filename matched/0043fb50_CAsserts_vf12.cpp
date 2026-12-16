@@ -1,4 +1,4 @@
-// STATUS: 98.5% only stack slots of the float locals differ (t gets 0x24, original 0x1c below w2/h)
+// STATUS: MATCH
 struct WString {
   wchar_t* s;
   void Assign(const wchar_t* p);   // 0x467320
@@ -83,22 +83,22 @@ void CAsserts::vf12() {
         Xui_FindNamedEntryChecked(child, L"text_help", &text);
         WString str(Obj_ReleaseLookupEntry(text));
         if (!str.IsBlank()) {
-          float t;
-          float w1 = 0.0f, w2;
-          Query_GetPairOrError(f60, &w1, &w2);
-          w2 = 0.0f;
-          float h2;
-          Query_GetPairOrError(text, &w2, &h2);
-          XRect r;
+          float w1 = 0.0f;
+          { float h1; Query_GetPairOrError(f60, &w1, &h1); }
+          { float w2 = 0.0f;
+          { float hq; Query_GetPairOrError(text, &w2, &hq); }
+          float d;
+          { XRect r;
           Xui_InitAndQueryIfValid(text, str.s, &r);
-          float d = r.y1 - r.y0;
-          h2 = d + 8.0;
+          d = r.y1 - r.y0; }
+          float h2 = d + 8.0;
           if (h2 < 200.0) h2 = 200.0f;
-          t = h2 + 100.0;
+          float t = h2 + 100.0;
           if (t < 300.0f) t = 300.0f;
           else if (t > 500.0) t = 500.0f;
           Handle_LookupAndSetSize(text, w2, h2);
           Handle_LookupAndSetSize(f60, w1, t);
+          }
         }
       }
     }
