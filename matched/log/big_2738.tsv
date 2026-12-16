@@ -1,3 +1,3 @@
-0092cf20	12.6	362	20	default	HUDBuy item list, selection details and price labels, SSE2 scheduling and temporary slots (8148 vs 8472 bytes)
-0092aa20	13.1	269	18	default	HUDBuy menu, two price paths and five rating rows through 0092cf05, SSE2 scheduling and stack slots
+0092cf20	16.4	727	59	default	Item 4 skips both descriptions when the flag is set. Real size 8472 (TSV 8449). Stack slots and SSE2 scheduling differ.
+0092aa20	15.9	609	60	default	Secondary price tests lock byte == 1, five ratings and full handle lookup. Stack and SSE2 differ (9456 vs 9468 incl table).
 00926850	100.0	499	29	/O2 /Gy /EHsc /arch:SSE2 /MD	HUDBuy versioned layout reader, 9 inlined and 23 out-of-line vector appends, last six share Obj*

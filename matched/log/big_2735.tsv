@@ -1,2 +1,2 @@
-00775e80	15.1	481	28	default	Steering and path selection. Stack slots, vector math, registers and branch layout differ
+00775e80	19.0	939	60	default	Steering and path selection. Corrected angle and ray layouts and 1.8 double threshold. Real size 7249 (TSV 7241). Stack slots, vector math and branches differ.
 0091fb50	100.0	60	1	default	HUD buy panel writer. All 32 sprite lists use one inlined serializer
