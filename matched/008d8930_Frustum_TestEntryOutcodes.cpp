@@ -1,4 +1,4 @@
-// STATUS: 98.6% case-8 store in the detail loop: movzx/load order and registers swapped (int wrapper only used to stop tail merge)
+// STATUS: MATCH
 #include <string.h>
 
 struct __declspec(align(16)) Sphere {
@@ -36,8 +36,6 @@ struct Context {
   bool OBBDetail(const Entry* e);      // 0x5518f0
   bool SD(const Entry* e) { return SphereDetail(e); }
   bool OD(const Entry* e) { return OBBDetail(e); }
-  int SDi(const Entry* e) { return SphereDetail(e); }
-  int ODi(const Entry* e) { return OBBDetail(e); }
 };
 
 struct VolumeSet {
@@ -79,8 +77,8 @@ bool VolumeSet::TestEntryOutcodes(int unused, void* alloc, Context* ctx, Frustum
     for (i = 0; i < n; i++) {
       if (res[i]) {
         switch (types[i]) {
-        case 0: detail[i] = ctx->SphereDetail(&entries[i]); break;
-        case 8: detail[i] = ctx->ODi(&entries[i]); break;
+        case 0: detail[i] = ctx->SD(&entries[i]); break;
+        case 8: detail[i] = ctx->OD(&entries[i]); break;
         case 0x10: detail[i] = 1; break;
         }
       }

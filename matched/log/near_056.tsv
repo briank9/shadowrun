@@ -1,0 +1,3 @@
+0084f1d0	100.0	39	2	default	improved from 98.6%: Resolve with non-volatile e, volatile only on tag store/read and obj read (sink.py 288 variants, 2 matched)
+0065e4b0	98.6	172	13	default	unchanged: dead-slot packing (self+iterator never shared with log temps); 75 variants via sink.py (self/iterator {} blocks, inline Reg/LogAdded wrappers, out-param iterator, named temps, Add(id,this)) - none moved a slot
+008d8930	100.0	45	5	default	improved from 98.6%: both detail cases through inline bool wrappers ctx->SD()/ctx->OD() (sink.py, 76 variants); table: real size 666 (TSV 663, final ret 0x1c cut off)

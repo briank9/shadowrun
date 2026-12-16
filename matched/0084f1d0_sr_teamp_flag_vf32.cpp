@@ -1,4 +1,4 @@
-// STATUS: 98.6% Same size, push ebx follows two handle-copy instructions instead of preceding them. Tried /Oy-, /GS-, /MD, /Os, /Ob1 and /fp:fast
+// STATUS: MATCH
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 struct Vec3 {
@@ -48,13 +48,13 @@ extern HandleEntry g_HandleTable[];
 __forceinline Team* Resolve(HandleEntry* p, const unsigned& h) {
     volatile HandleEntry* q = p;
     Team* o = q->obj; unsigned t = q->tag;
-    __declspec(align(8)) volatile HandleEntry e;
+    __declspec(align(8)) HandleEntry e;
     e.obj = o;
     unsigned hh = h;
-    e.tag = t;
-    unsigned __int64 a = e.tag;
+    *(volatile unsigned*)&e.tag = t;
+    unsigned __int64 a = *(volatile unsigned*)&e.tag;
     unsigned __int64 b = hh;
-    if (a == b) return e.obj;
+    if (a == b) return *(Team* volatile*)&e.obj;
     return 0;
 }
 
