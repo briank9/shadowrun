@@ -13689,7 +13689,7 @@ matched/007484f0_sr_ShellData_vf00.cpp	c547d0342dec	007484f0	sr::ShellData::vf00
 matched/00748550_Vec_GetIteratorAt.cpp	df365bacf859	00748550	Vec_GetIteratorAt	100.0	68
 matched/007485d0_std_bad_alloc_ctor_dtor.cpp	6435b90a5524	007485d0	std::bad_alloc::ctor_dtor	100.0	253
 matched/007486d0_Vector4_Reserve.cpp	7799a3852edf	007486d0	Vector4_Reserve	100.0	227
-matched/00748870_sr_ShellData_vf01.cpp	7d55c230de00	00748870	sr::ShellData::vf01	99.9	6378
+matched/00748870_sr_ShellData_vf01.cpp	457a80c24e4d	00748870	sr::ShellData::vf01	100.0	6378
 matched/0074a1b0_Array_ZeroSlot.cpp	014569a58949	0074a1b0	Array_ZeroSlot	100.0	15
 matched/0074a1c0_Array_GetDwordAt.cpp	2969c54fb24f	0074a1c0	Array_GetDwordAt	100.0	11
 matched/0074a1d0_Table_CountFreeSlots.cpp	c2bb8c1398ac	0074a1d0	Table_CountFreeSlots	100.0	53
@@ -15797,7 +15797,7 @@ matched/007e7b30_sr_WeaponModel_vf00.cpp	d00222f44654	007e7b30	sr::WeaponModel::
 matched/007e7b60_sr_WeaponModel_ctor_dtor.cpp	0c7b6a566afd	007e7b60	sr::WeaponModel::ctor_dtor	100.0	1965
 matched/007e83d0_std_bad_alloc_ctor_dtor.cpp	a05c82889c8b	007e83d0	std::bad_alloc::ctor_dtor	100.0	247
 matched/007e84d0_sr_WeaponModel_vf02.cpp	5733260a365d	007e84d0	sr::WeaponModel::vf02	100.0	2516
-matched/007e8ff0_sr_WeaponModel_vf01.cpp	9e4968eb3ba6	007e8ff0	sr::WeaponModel::vf01	99.9	4694
+matched/007e8ff0_sr_WeaponModel_vf01.cpp	cc861f06c9fa	007e8ff0	sr::WeaponModel::vf01	100.0	4694
 matched/007ea250_Global_ReleasePtr_01957cd8.cpp	23c786affdd9	007ea250	Global_ReleasePtr_01957cd8	100.0	29
 matched/007ea2f0_sr_srBipedModel_DeletingDtor.cpp	2a2db09d93c3	007ea2f0	sr::srBipedModel::DeletingDtor	100.0	39
 matched/007ea320_sr_srBipedModel_vf01.cpp	75afa2c7f1ae	007ea320	sr::srBipedModel::vf01	100.0	46
