@@ -1,4 +1,4 @@
-// STATUS: 97.7% source pointer and status logger use EDI and EBP in reverse
+// STATUS: 99.8% family_3: slow-path reload `log = g_statusLog ? g_statusLog : g_statusLog` (join) fixed the src/status-log edi/ebp swap; left: identity.hi load reuses eax (orig edx)
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -142,7 +142,7 @@ void DyconetConnection::vf00(int* a, int* b, int* c, int mode, int trunk,
         local.text[0] = 0;
         if (!log) {
             GetCS()->Enter();
-            log = g_statusLog;
+            log = g_statusLog ? g_statusLog : g_statusLog;
             if (!log) {
                 static LogObj s(1, "dyconet:status");
                 log = &s;

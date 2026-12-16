@@ -1,4 +1,4 @@
-// STATUS: 97.2% only the FindMatch result: ours test eax/store eax/mov edi,eax, original mov edi,eax first then test/store edi
+// STATUS: MATCH (family_3: FindMatch result copied through a join `tmp = f ? f : f` - join temps are allocated outside the scratch round robin)
 // FLAGS: /O1 /Oy- /Gy
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
@@ -44,8 +44,9 @@ long __stdcall Audio_AcquireVoiceSlot(const wchar_t* name, float size, unsigned 
     size = 0.0f;
   }
   EnterCriticalSection(g_fontCs);
-  Font* tmp = Family_FindMatch(fam, size, style);
-  Font* f = tmp;
+  Font* f = Family_FindMatch(fam, size, style);
+  Font* tmp = f ? f : f;
+  f = tmp;
   if (f == 0) {
     long hr = Family_Create(fam, size, style, &tmp);
     if (hr < 0) {

@@ -1,4 +1,4 @@
-// STATUS: 98.4% Explicit cache assignment paths keep zero in EDI, last ID load and store use ECX instead of EAX
+// STATUS: MATCH (family_3: id routed through a join `v ? v : v` so its temp leaves the eax/ecx/edx round robin)
 struct Obj;
 struct X { int pad; unsigned id; };
 struct Mgr { X* Find(int k, int z); };
@@ -31,7 +31,7 @@ void Self::Obj_UpdateAudioEventAndCache()
   Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
   if (!o && g_1279030) {
     X* x = g_1279030->Find(k15c, 0);
-    if (x) h = x->id;
+    if (x) { unsigned v = x->id; h = v ? v : v; }
     else h = 0;
   }
 }

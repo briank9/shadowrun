@@ -1,0 +1,12 @@
+00671900	100.0	1500	500	default	improved from 97.5%: MATCH, r.Open(src ? src : src) - join temp leaves the scratch round robin
+00936eb0	100.0	300	64	default	improved from 98.4%: MATCH, { unsigned v = x->id; h = v ? v : v; } (join temp out of scratch round robin)
+00ba9c1f	100.0	400	35	/O1 /Oy- /Gy	improved from 97.2%: MATCH, Font* f = FindMatch(); Font* tmp = f ? f : f; f = tmp; (join temp)
+0052c2a0	100.0	200	9	default	improved from 98.2%: MATCH, IsLocal(){ int o = owner; return (o ? o : o) == g_localOwner; } (-1 round-robin shift)
+00648240	99.8	900	80	default	improved from 97.7%: status-log slow-path reload through a join (log = g_statusLog ? g_statusLog : g_statusLog) fixed edi/ebp swap; left identity.hi eax vs edx (struct copy gives edx but moves joinLog load)
+00803f80	93.3	1200	250	default	unchanged: vf210 slot load needs ecx busy (this pre-loaded) + eax busy (inf) so it gets edx and is hoisted; ~230 join variants (args, this, inf, &out/&tmp joins, wrappers) no change
+0083ef60	97.6	300	15	default	unchanged: same vcall shape as 00803f80 (slot edx + both arg leas eax = ecx reserved for this during arg setup); 15 join variants no change
+008037a0	95.0	0	0	default	unchanged: not tried separately, same stuck vcall shape as 00803f80/0083ef60
+007cd9f0	97.1	900	70	default	unchanged: this needs ebp while edi/ebx are free = phantom callee-saved variables; join on next (whole-function var) gives this=ebp but keeps next in edi (31%); lazy-log/sv/b/ce joins no change
+008e23d0	96.9	300	45	default	unchanged: e (Resolve join) vs &state ebx/edi; joins on e/state/ev/handle and Resolve return forms no change
+005b6510	97.3	400	135	default	unchanged: push_back(const HRef&) fixes where/node regs but stores the temp early (89.7); joins on where/n/handle/out no change
+00723740	98.1	400	200	default	unchanged: arg join fixes `mov edi,eax` order (arg in eax) but swaps p/ch esi<->edi (93.6, best combo 97.4)

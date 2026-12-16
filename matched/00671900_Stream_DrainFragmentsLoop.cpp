@@ -1,4 +1,4 @@
-// STATUS: 97.5% only the register for the &frag temp differs (orig lea eax / lea ecx, ours ecx / edx)
+// STATUS: MATCH (family_3: src routed through a join `src ? src : src` so its temp leaves the eax/ecx/edx round robin)
 // Stream_DrainFragmentsLoop: opens a reader on the given source, then reads fragments until it is drained;
 // each fragment is inserted unless the connection is closing (+0x400c), finally the reader is closed.
 struct BitBuf {
@@ -33,7 +33,7 @@ struct Conn {
 void Conn::Drain(int a, int b, int src)
 {
   Reader r;
-  r.Open(src);
+  r.Open(src ? src : src);
   while (!r.IsDone(0)) {
     Frag f;
     r.Read(f);

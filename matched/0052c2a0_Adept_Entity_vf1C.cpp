@@ -1,4 +1,4 @@
-// STATUS: 98.2% register choice only: first vcall loads vptr into edx/slot into eax (orig eax/edx) and &r for the call is ecx (orig eax); tried accessors, bool helpers, Hnd, inline Link, out-param
+// STATUS: MATCH (family_3: owner read through a join `o ? o : o` takes it out of the eax/ecx/edx round robin, shifting the later vcall/lea registers by one)
 struct RefObj { int f0; int f4; };
 struct Ref {
   RefObj* p;
@@ -83,7 +83,7 @@ struct Entity : EntityV {
   Hnd hParent;   // +0x60
   int pad_64[5];
   int state;          // +0x78
-  bool IsLocal() const { return owner == g_localOwner; }
+  bool IsLocal() const { int o = owner; return (o ? o : o) == g_localOwner; }
   bool IsStateOne() { if (state == 1) return true; return false; }
   __forceinline void Link(Parent* p) {
     Ref r(Obj_AllocInitFourFields(0, Entity_Callback, this, 0, 0));
