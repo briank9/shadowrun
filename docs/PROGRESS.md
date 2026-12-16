@@ -1,35 +1,35 @@
 # Matching progress
 
-_Updated 2026-12-16 14:15 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-16 14:25 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 21,591 | 24,235 | `██████████████████░░` 89.09% |
-| **Code bytes** | 3,355,987 | 4,947,671 | `██████████████░░░░░░` 67.83% |
-| Close (90-99.9%) | 477 | | |
+| **Functions** | 21,602 | 24,235 | `██████████████████░░` 89.14% |
+| **Code bytes** | 3,358,491 | 4,947,671 | `██████████████░░░░░░` 67.88% |
+| Close (90-99.9%) | 475 | | |
 
 ## Over time
 
-![history](history.svg?v=21591)
+![history](history.svg?v=21602)
 
-Recent pace: **12 functions/hour** (at this pace the remaining 2,644 would take ~9 days).
+Recent pace: **12 functions/hour** (at this pace the remaining 2,633 would take ~9 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=21591)
+![by function size](sizes.svg?v=21602)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 2,326 | 2,390 | `███████████████` 97.3% |
-| 16-63 | 7,641 | 8,454 | `██████████████░` 90.4% |
-| 64-127 | 4,689 | 5,041 | `██████████████░` 93.0% |
-| 128-511 | 5,659 | 6,358 | `█████████████░░` 89.0% |
+| 16-63 | 7,642 | 8,454 | `██████████████░` 90.4% |
+| 64-127 | 4,690 | 5,041 | `██████████████░` 93.0% |
+| 128-511 | 5,668 | 6,358 | `█████████████░░` 89.1% |
 | 512-2047 | 1,221 | 1,745 | `██████████░░░░░` 70.0% |
 | 2048+ | 55 | 247 | `███░░░░░░░░░░░░` 22.3% |
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=21591)
+![top contributors](top_contributors.svg?v=21602)
 
 
 ## By game area (largest 25, by name prefix)
@@ -40,7 +40,7 @@ Recent pace: **12 functions/hour** (at this pace the remaining 2,644 would take 
 | `std::bad_alloc` | 1,288 | 1,380 | `██████████████░` 93.3% |
 | `Wrap` | 885 | 971 | `██████████████░` 91.1% |
 | `unnamed (FUN_...)` | 560 | 684 | `████████████░░░` 81.9% |
-| `Class` | 562 | 617 | `██████████████░` 91.1% |
+| `Class` | 563 | 617 | `██████████████░` 91.2% |
 | `Vec` | 455 | 495 | `██████████████░` 91.9% |
 | `List` | 453 | 490 | `██████████████░` 92.4% |
 | `Global` | 434 | 455 | `██████████████░` 95.4% |
@@ -64,7 +64,7 @@ Recent pace: **12 functions/hour** (at this pace the remaining 2,644 would take 
 
 ## Who is working on what
 
-_As of 2026-12-16 19:20 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-16 19:25 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
@@ -79,8 +79,8 @@ _As of 2026-12-16 19:20 UTC (updated with every claim, renew and batch commit; a
 | [00673890](../matched/00673890_Vec20_PushPairCopy.cpp) | `Vec20_PushPairCopy` | 61 |
 | [00416ca0](../matched/00416ca0_CSettings_Control_Xbox_Buttons_ctor_dtor.cpp) | `CSettings_Control_Xbox_Buttons::ctor_dtor` | 51 |
 | [00680020](../matched/00680020_GameStateTransaction_Init.cpp) | `GameStateTransaction_Init` | 378 |
-| [00bc4470](../matched/00bc4470_Dice_ctor_dtor.cpp) | `Dice::ctor_dtor` | 30 |
 | [00b9a3ff](../matched/00b9a3ff_Sort_QSortWithKeyFunc.cpp) | `Sort_QSortWithKeyFunc` | 38 |
+| [00bc4470](../matched/00bc4470_Dice_ctor_dtor.cpp) | `Dice::ctor_dtor` | 30 |
 | [00427740](../matched/00427740_Wrap_Unk_00427680.cpp) | `Wrap_Unk_00427680` | 20 |
 | [00b9d058](../matched/00b9d058_Stream_AdvancePosition.cpp) | `Stream_AdvancePosition` | 19 |
 | [00b9629e](../matched/00b9629e_Msg_HandleListEvents.cpp) | `Msg_HandleListEvents` | 61 |
@@ -89,4 +89,4 @@ _As of 2026-12-16 19:20 UTC (updated with every claim, renew and batch commit; a
 | [00497510](../matched/00497510_Stream_InitBuffer.cpp) | `Stream_InitBuffer` | 198 |
 | [00467ed0](../matched/00467ed0_Parse_FloatsDegreesToRad.cpp) | `Parse_FloatsDegreesToRad` | 155 |
 | [00bbd2d0](../matched/00bbd2d0_Mat4_MultiplyAffine.cpp) | `Mat4_MultiplyAffine` | 2284 |
-| [007fea00](../matched/007fea00_sr_BuyMenu_vf01.cpp) | `sr::BuyMenu::vf01` | 2669 |
+| [00bb58e0](../matched/00bb58e0_FUN_00bb58e0.cpp) | `FUN_00bb58e0` | 2272 |

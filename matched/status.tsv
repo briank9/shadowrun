@@ -7287,8 +7287,8 @@ matched/0058a880_std_bad_alloc_ctor_dtor.cpp	a29e99cee2a6	0058a880	std::bad_allo
 matched/0058a980_gaia_gaiaWorldModel_vf01.cpp	b1baff260b31	0058a980	gaia::gaiaWorldModel::vf01	100.0	106
 matched/0058a9f0_gaia_gaiaWorldModel_vf02.cpp	ffeeb1a1e78f	0058a9f0	gaia::gaiaWorldModel::vf02	100.0	83
 matched/0058ab80_Global_ReleaseSingleton_D.cpp	f17871c4c8d7	0058ab80	Global_ReleaseSingleton_D	100.0	29
-matched/0058ac10_Class_InitDefaultSettings.cpp	edb1f141637d	0058ac10	Class_InitDefaultSettings	61.9	231
-matched/0058af10_gaia_gaiaMapProperties_ctor_dtor.cpp	64a79c4d938f	0058af10	gaia::gaiaMapProperties::ctor_dtor	63.0	254
+matched/0058ac10_Class_InitDefaultSettings.cpp	e45a58201cb1	0058ac10	Class_InitDefaultSettings	100.0	231
+matched/0058af10_gaia_gaiaMapProperties_ctor_dtor.cpp	fbc0b690829e	0058af10	gaia::gaiaMapProperties::ctor_dtor	100.0	254
 matched/0058b010_gaia_gaiaMapProperties_vf00.cpp	b991002c7690	0058b010	gaia::gaiaMapProperties::vf00	100.0	39
 matched/0058b040_Obj_SerializeFields.cpp	f8a6803cc1b0	0058b040	Obj_SerializeFields	100.0	310
 matched/0058b180_Serialize_WriteFieldsObj.cpp	045acfee52f9	0058b180	Serialize_WriteFieldsObj	100.0	304
@@ -8614,7 +8614,7 @@ matched/005cc880_Global_ReleaseHandleC.cpp	c8a194acb356	005cc880	Global_ReleaseH
 matched/005cc8a0_Class_GetFloatByIndex.cpp	133e9933ecdc	005cc8a0	Class_GetFloatByIndex	100.0	76
 matched/005cc940_Obj_FreeMemberPtr_005cc940.cpp	1a81bce8004f	005cc940	Obj_FreeMemberPtr_005cc940	100.0	20
 matched/005cc980_Handle_ResolveSelfE.cpp	997c1d961108	005cc980	Handle_ResolveSelfE	100.0	69
-matched/005cc9f0_gaia_UserConstants_ctor_dtor.cpp	7aa25b774ec8	005cc9f0	gaia::UserConstants::ctor_dtor	70.0	220
+matched/005cc9f0_gaia_UserConstants_ctor_dtor.cpp	83b39a8dc7cb	005cc9f0	gaia::UserConstants::ctor_dtor	100.0	220
 matched/005ccb00_gaia_UserConstants_vf02.cpp	76158a4a0ab9	005ccb00	gaia::UserConstants::vf02	100.0	500
 matched/005ccdb0_std_bad_alloc_ctor_dtor.cpp	c5936ff80848	005ccdb0	std::bad_alloc::ctor_dtor	100.0	250
 matched/005cceb0_gaia_UserConstants_ctor_dtor.cpp	7f845c6e63f6	005cceb0	gaia::UserConstants::ctor_dtor	100.0	241
@@ -13050,7 +13050,7 @@ matched/00710c70_sr_srApplication_vf24.cpp	2d518ef3e7a4	00710c70	sr::srApplicati
 matched/00710e30_sr_srApplication_vf26.cpp	35d9bf7f3de9	00710e30	sr::srApplication::vf26	100.0	305
 matched/00710f70_sr_srApplication_vf22.cpp	5c05149b4b4a	00710f70	sr::srApplication::vf22	100.0	568
 matched/007111b0_VectorArray68_Destroy.cpp	5d9b96d4faae	007111b0	VectorArray68_Destroy	100.0	42
-matched/007111e0_std_bad_alloc_ctor_dtor.cpp	e726f1f28bb8	007111e0	std::bad_alloc::ctor_dtor	92.9	1207
+matched/007111e0_std_bad_alloc_ctor_dtor.cpp	2e011f323809	007111e0	std::bad_alloc::ctor_dtor	99.5	1207
 matched/007116a0_sr_srApplication_ctor_dtor.cpp	772bff747b8d	007116a0	sr::srApplication::ctor_dtor	100.0	894
 matched/00711a20_Obj_AllocWithSizeCheck.cpp	2a09a576e5c3	00711a20	Obj_AllocWithSizeCheck	100.0	40
 matched/00711a50_sr_srApplication_vf00.cpp	9e233f4d562e	00711a50	sr::srApplication::vf00	100.0	33
@@ -15663,7 +15663,7 @@ matched/007e0a30_sr_VisionModel_vf02.cpp	71e10bdac35e	007e0a30	sr::VisionModel::
 matched/007e0be0_sr_VisionModel_ctor_dtor.cpp	f50ef18d228c	007e0be0	sr::VisionModel::ctor_dtor	100.0	241
 matched/007e0ce0_sr_VisionModel_vf11.cpp	15616def7150	007e0ce0	sr::VisionModel::vf11	100.0	6
 matched/007e0cf0_sr_VisionModel_vf00.cpp	115d4e778b78	007e0cf0	sr::VisionModel::vf00	100.0	33
-matched/007e0d20_sr_VisionModel_ctor_dtor.cpp	20b3d46b60d2	007e0d20	sr::VisionModel::ctor_dtor	77.1	411
+matched/007e0d20_sr_VisionModel_ctor_dtor.cpp	fe6e1b2a3836	007e0d20	sr::VisionModel::ctor_dtor	100.0	411
 matched/007e0ef0_Table_GetOrLoadEntry.cpp	5ce158611f53	007e0ef0	Table_GetOrLoadEntry	100.0	139
 matched/007e0f80_Wrap_CallWithFields.cpp	55711bcdb951	007e0f80	Wrap_CallWithFields	100.0	35
 matched/007e0fb0_Dispatch_ByIndexThreeSlots.cpp	a063537cdb5e	007e0fb0	Dispatch_ByIndexThreeSlots	100.0	135
@@ -15688,7 +15688,7 @@ matched/007e1c10_Global_ReleaseSingleton_007e1c10.cpp	05c136bbd15c	007e1c10	Glob
 matched/007e1c50_sr_GliderModel_vf11.cpp	09ff62e12b91	007e1c50	sr::GliderModel::vf11	100.0	6
 matched/007e1c60_sr_GliderModel_vf10.cpp	136d452663c8	007e1c60	sr::GliderModel::vf10	100.0	17
 matched/007e1c80_sr_GliderModel_vf00.cpp	22e4df724e53	007e1c80	sr::GliderModel::vf00	100.0	39
-matched/007e1cb0_sr_GliderModel_ctor_dtor.cpp	a6974f8f4cee	007e1cb0	sr::GliderModel::ctor_dtor	98.7	236
+matched/007e1cb0_sr_GliderModel_ctor_dtor.cpp	2af16fedd9b7	007e1cb0	sr::GliderModel::ctor_dtor	100.0	236
 matched/007e1dd0_std_bad_alloc_ctor_dtor.cpp	9d41b35a4e46	007e1dd0	std::bad_alloc::ctor_dtor	100.0	247
 matched/007e1ed0_sr_GliderModel_Load.cpp	cf7fa192de6e	007e1ed0	sr::GliderModel::Load	100.0	348
 matched/007e2030_sr_GliderModel_vf02.cpp	3fa64e703952	007e2030	sr::GliderModel::vf02	100.0	271
@@ -16395,7 +16395,7 @@ matched/00812b80_sr_Bot_Flag_vf04.cpp	04868e682b32	00812b80	sr::Bot_Flag::vf04	1
 matched/00812b90_sr_Bot_Flag_vf17.cpp	cb4c0bf0548c	00812b90	sr::Bot_Flag::vf17	100.0	3
 matched/00812ba0_sr_Bot_Flag_vf41.cpp	5b61745557d6	00812ba0	sr::Bot_Flag::vf41	100.0	3
 matched/00812c00_sr_Bot_Flag_vf00.cpp	edca8d771ab4	00812c00	sr::Bot_Flag::vf00	100.0	39
-matched/00812c30_sr_Bot_Flag_ctor_dtor.cpp	32262d6f8333	00812c30	sr::Bot_Flag::ctor_dtor	37.8	127
+matched/00812c30_sr_Bot_Flag_ctor_dtor.cpp	f88b27c1e90f	00812c30	sr::Bot_Flag::ctor_dtor	100.0	127
 matched/00812cb0_sr_Bot_Flag_vf01.cpp	c7f24d2e14f7	00812cb0	sr::Bot_Flag::vf01	100.0	119
 matched/00812d30_sr_Bot_Flag_vf02.cpp	52f645fef81b	00812d30	sr::Bot_Flag::vf02	100.0	77
 matched/00812d80_sr_Bot_Flag_vf3A.cpp	abe3a28af2d0	00812d80	sr::Bot_Flag::vf3A	100.0	94
@@ -16631,7 +16631,7 @@ matched/00820a40_sr_State_Panic_vf39.cpp	56d4f94a29c9	00820a40	sr::State_Panic::
 matched/00820a50_sr_State_Panic_vf17.cpp	ba7fba503331	00820a50	sr::State_Panic::vf17	100.0	3
 matched/00820a60_sr_State_Panic_vf18.cpp	e6db30f30f25	00820a60	sr::State_Panic::vf18	100.0	10
 matched/00820b10_sr_State_Panic_vf00.cpp	c58940daedba	00820b10	sr::State_Panic::vf00	100.0	33
-matched/00820b80_sr_State_Panic_ctor_dtor.cpp	e4cb8148aede	00820b80	sr::State_Panic::ctor_dtor	97.1	346
+matched/00820b80_sr_State_Panic_ctor_dtor.cpp	77ad967459f5	00820b80	sr::State_Panic::ctor_dtor	100.0	346
 matched/00820ce0_sr_State_Panic_vf01.cpp	c9ec3926cbba	00820ce0	sr::State_Panic::vf01	100.0	249
 matched/00820de0_sr_State_Panic_vf02.cpp	3ed1d13344a9	00820de0	sr::State_Panic::vf02	100.0	166
 matched/00820e90_sr_State_Panic_vf3B.cpp	39c445e220d8	00820e90	sr::State_Panic::vf3B	46.4	401
@@ -16656,7 +16656,7 @@ matched/00822470_sr_State_Surprise_vf36.cpp	1df2327b2a7d	00822470	sr::State_Surp
 matched/008225a0_std_bad_alloc_ctor_dtor.cpp	98037c3bf96d	008225a0	std::bad_alloc::ctor_dtor	100.0	248
 matched/008226a0_Global_ReleaseHandleF.cpp	f1eb7f9b85e0	008226a0	Global_ReleaseHandleF	100.0	29
 matched/008226f0_sr_State_Berserk_vf00.cpp	8aabce6debd5	008226f0	sr::State_Berserk::vf00	100.0	39
-matched/00822720_sr_State_Berserk_ctor_dtor.cpp	d809175b3f12	00822720	sr::State_Berserk::ctor_dtor	76.3	173
+matched/00822720_sr_State_Berserk_ctor_dtor.cpp	d774a5f60f1f	00822720	sr::State_Berserk::ctor_dtor	100.0	173
 matched/008227d0_sr_State_Berserk_vf01.cpp	4d9521ef3ca7	008227d0	sr::State_Berserk::vf01	100.0	327
 matched/00822920_sr_State_Berserk_vf02.cpp	fefdcea9eaec	00822920	sr::State_Berserk::vf02	100.0	216
 matched/00822a00_sr_State_Berserk_vf32.cpp	dcae80e74e36	00822a00	sr::State_Berserk::vf32	74.8	439
@@ -17219,7 +17219,7 @@ matched/0083f6f0_sr_State_Charge_vf17.cpp	b61a911df7bb	0083f6f0	sr::State_Charge
 matched/0083f700_sr_State_Charge_vf18.cpp	001b18cf13e0	0083f700	sr::State_Charge::vf18	100.0	3
 matched/0083f710_sr_State_Charge_vf41.cpp	c1448185a71f	0083f710	sr::State_Charge::vf41	100.0	3
 matched/0083f770_sr_State_Charge_vf00.cpp	0da0b1f41da2	0083f770	sr::State_Charge::vf00	100.0	39
-matched/0083f7a0_sr_State_Charge_ctor_dtor.cpp	51c831c64e35	0083f7a0	sr::State_Charge::ctor_dtor	80.4	209
+matched/0083f7a0_sr_State_Charge_ctor_dtor.cpp	ba4f1b8de95d	0083f7a0	sr::State_Charge::ctor_dtor	100.0	209
 matched/0083f880_sr_State_Charge_vf01.cpp	35c3126f9b11	0083f880	sr::State_Charge::vf01	100.0	456
 matched/0083fa50_sr_State_Charge_vf02.cpp	f1a1ab68b5b7	0083fa50	sr::State_Charge::vf02	100.0	167
 matched/0083fb00_sr__State_Charge__vf37.cpp	ca971a3f306c	0083fb00	sr::State_Charge::vf37	100.0	124
@@ -17233,7 +17233,7 @@ matched/00840b80_Global_ReleaseSingletonG.cpp	621cd986e97d	00840b80	Global_Relea
 matched/00840bb0_sr_State_TakeCover_vf17.cpp	a5403e366bb2	00840bb0	sr::State_TakeCover::vf17	100.0	3
 matched/00840bc0_sr_State_TakeCover_vf41.cpp	56a335ccd46b	00840bc0	sr::State_TakeCover::vf41	100.0	3
 matched/00840c20_sr_State_TakeCover_vf00.cpp	014db393e19c	00840c20	sr::State_TakeCover::vf00	100.0	39
-matched/00840c50_sr_State_TakeCover_ctor_dtor.cpp	a2179618ffee	00840c50	sr::State_TakeCover::ctor_dtor	42.6	242
+matched/00840c50_sr_State_TakeCover_ctor_dtor.cpp	453122169c88	00840c50	sr::State_TakeCover::ctor_dtor	100.0	242
 matched/00840d50_sr_State_TakeCover_vf01.cpp	6b80bbf32cc3	00840d50	sr::State_TakeCover::vf01	100.0	343
 matched/00840eb0_sr_State_TakeCover_vf02.cpp	25f8eccae462	00840eb0	sr::State_TakeCover::vf02	100.0	229
 matched/00840fa0_sr_State_TakeCover_vf3B.cpp	da465ffb6270	00840fa0	sr::State_TakeCover::vf3B	100.0	583
@@ -26021,7 +26021,7 @@ matched/00bd31a0_std_bad_alloc_ctor_dtor.cpp	f9a06ad82610	00bd31a0	std::bad_allo
 matched/00bd32f0_Track_ComputeDirectionToTarget.cpp	c6ca7b8b622a	00bd32f0	Track_ComputeDirectionToTarget	100.0	827
 matched/00bd3630_Obj_BeginStateTransitionFromBounds.cpp	ba3932a1c263	00bd3630	Obj_BeginStateTransitionFromBounds	96.7	491
 matched/00bd3980_Params_InitDefaults.cpp	67ddc5ee0387	00bd3980	Params_InitDefaults	100.0	328
-matched/00bd3ad0_Params_SetDefaultFloats.cpp	445e49e2e123	00bd3ad0	Params_SetDefaultFloats	18.2	55
+matched/00bd3ad0_Params_SetDefaultFloats.cpp	cae64c8d98eb	00bd3ad0	Params_SetDefaultFloats	100.0	55
 matched/00bd3b10_Physics_SweepHitTest.cpp	57611f8fc015	00bd3b10	Physics_SweepHitTest	98.7	1899
 matched/00bd4300_Havok_hkFootPlacementIkSolver_vf00.cpp	361db479d5a2	00bd4300	Havok::hkFootPlacementIkSolver::vf00	100.0	49
 matched/00bd4340_Light_ComputeCoefficients.cpp	364bb371c531	00bd4340	Light_ComputeCoefficients	25.7	3125
