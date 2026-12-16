@@ -1154,7 +1154,7 @@ matched/00430390_Screen_BeginTransition.cpp	76bf9e8beec4	00430390	Screen_BeginTr
 matched/00430530_CPrivateMatch_Setup_vf02.cpp	c72cf3629665	00430530	CPrivateMatch_Setup::vf02	100.0	355
 matched/004306b0_PrivateMatch_AddGameTypeHelp.cpp	dc88d2f2f610	004306b0	PrivateMatch_AddGameTypeHelp	100.0	278
 matched/004307d0_Menu_ActivateSelection.cpp	93413575dbf1	004307d0	Menu_ActivateSelection	92.3	142
-matched/00430860_Selector_FindAndActivate.cpp	c39d08b0717d	00430860	Selector_FindAndActivate	96.0	327
+matched/00430860_Selector_FindAndActivate.cpp	d78a3439c0a6	00430860	Selector_FindAndActivate	100.0	327
 matched/004309b0_CGameTypeList_vf03.cpp	0518d7f90b5f	004309b0	CGameTypeList::vf03	100.0	52
 matched/004309f0_CPrivateMatch_Setup_vf03.cpp	e92037eec026	004309f0	CPrivateMatch_Setup::vf03	100.0	299
 matched/00430b50_Ctor_TaggedStruct0x14.cpp	734c8f762ac2	00430b50	Ctor_TaggedStruct0x14	100.0	30
@@ -2151,7 +2151,7 @@ matched/0045ecb0_Wrap_Array24CopyRangeConstruct.cpp	69c22d5f0dae	0045ecb0	Wrap_A
 matched/0045ed80_Array24_FillAndAdvance.cpp	b7d9650ac7e0	0045ed80	Array24_FillAndAdvance	100.0	54
 matched/0045eeb0_Wrap_CopyConstructRange6.cpp	b3881796643b	0045eeb0	Wrap_CopyConstructRange6	100.0	41
 matched/0045eee0_Vec24_Reserve.cpp	cf8464984240	0045eee0	Vec24_Reserve	100.0	288
-matched/0045f060_Vec_InsertRecord18.cpp	873235403de3	0045f060	Vec_InsertRecord18	96.2	789
+matched/0045f060_Vec_InsertRecord18.cpp	b8bb9617363d	0045f060	Vec_InsertRecord18	100.0	809
 matched/0045f390_Vec24_EmplaceIndex.cpp	0fb4c82480f1	0045f390	Vec24_EmplaceIndex	100.0	101
 matched/0045f400_Vec18_PushBack.cpp	e486a86aed88	0045f400	Vec18_PushBack	100.0	142
 matched/0045f490_CCredits_vf02.cpp	118a03baea63	0045f490	CCredits::vf02	100.0	457
@@ -8426,7 +8426,7 @@ matched/005c16f0_gaia_MoverAI_vf89.cpp	ca90e26a0f89	005c16f0	gaia::MoverAI::vf89
 matched/005c1c90_gaia_MoverAI_vf8A.cpp	dca7021c5f52	005c1c90	gaia::MoverAI::vf8A	98.0	1179
 matched/005c2200_Session_ProcessIfResult.cpp	1ccc937dc524	005c2200	Session_ProcessIfResult	100.0	26
 matched/005c2220_Class_AnyEntryMatches.cpp	70b4d005d22d	005c2220	Class_AnyEntryMatches	100.0	103
-matched/005c2290_Table_ValidateSlotMatch.cpp	ca0547e4a163	005c2290	Table_ValidateSlotMatch	95.9	172
+matched/005c2290_Table_ValidateSlotMatch.cpp	6e2e0e721efd	005c2290	Table_ValidateSlotMatch	100.0	172
 matched/005c2340_Vec_ResetAndFree.cpp	5f092ebbcacd	005c2340	Vec_ResetAndFree	100.0	46
 matched/005c2400_Adept_ReceiverDataMessageOf_gaia_MoverAI_HitData_Clone.cpp	968ea65599cc	005c2400	Adept::ReceiverDataMessageOf<gaia::MoverAI::HitData>::Clone	100.0	134
 matched/005c27b0_Thunk_Array_CopyDwords.cpp	fc11eaeaf87e	005c27b0	Thunk_Array_CopyDwords	100.0	41
@@ -8921,7 +8921,7 @@ matched/005e1b50_Struct_CopyAssignArrays.cpp	c9778c68a586	005e1b50	Struct_CopyAs
 matched/005e1de0_gaia_AIMap_PositionInfo_ctor_dtor.cpp	2a1ce02025dd	005e1de0	gaia::AIMap_PositionInfo::ctor_dtor	72.2	2893
 matched/005e2930_AI_CanReachPosition.cpp	1605e1fae5af	005e2930	AI_CanReachPosition	91.7	1022
 matched/005e2d30_Physics_SweepSegment.cpp	9a4194522edb	005e2d30	Physics_SweepSegment	100.0	2483
-matched/005e36f0_Ai_UpdateSteeringVector.cpp	fb26f4d01eaf	005e36f0	Ai_UpdateSteeringVector	96.2	2073
+matched/005e36f0_Ai_UpdateSteeringVector.cpp	26b5710a0c45	005e36f0	Ai_UpdateSteeringVector	100.0	2073
 matched/005e3f10_AI_StepAlongPath.cpp	00dc6b0ce96b	005e3f10	AI_StepAlongPath	89.6	1762
 matched/005e4600_gaia_AIMap_PositionInfo_ctor_dtor.cpp	d02fa6a8f1f7	005e4600	gaia::AIMap_PositionInfo::ctor_dtor	35.8	2158
 matched/005e4e70_gaia_AIMap_PositionInfo_ctor_dtor.cpp	a7eb2c24e630	005e4e70	gaia::AIMap_PositionInfo::ctor_dtor	95.1	1593
@@ -10885,7 +10885,7 @@ matched/00672050_Global_SetHandleValue.cpp	5357d29ddd07	00672050	Global_SetHandl
 matched/00672060_Global_ClearHandleValue.cpp	471e070f2b59	00672060	Global_ClearHandleValue	100.0	11
 matched/006720b0_Window_ComputeOuterRect.cpp	0871b4d3886d	006720b0	Window_ComputeOuterRect	100.0	78
 matched/00672100_w_DeleteCriticalSection.cpp	12bbdba1c4bf	00672100	w_DeleteCriticalSection	100.0	12
-matched/00672140_Input_UpdateCursorClip.cpp	1a709a29180f	00672140	Input_UpdateCursorClip	96.1	206
+matched/00672140_Input_UpdateCursorClip.cpp	6c1e909b4a80	00672140	Input_UpdateCursorClip	100.0	206
 matched/00672210_Cursor_SetVisibleState.cpp	c7f7dd650d51	00672210	Cursor_SetVisibleState	100.0	269
 matched/00672320_Window_SavePlacementToRegistry.cpp	33e795e74dc5	00672320	Window_SavePlacementToRegistry	100.0	69
 matched/00672410_Vec20_GetCount.cpp	d826a3e40400	00672410	Vec20_GetCount	100.0	31
@@ -14203,7 +14203,7 @@ matched/00770660_Ray_SetFromPoints.cpp	a7c09a65d002	00770660	Ray_SetFromPoints	1
 matched/00770760_Ray_IntersectSphere.cpp	f721151d9964	00770760	Ray_IntersectSphere	100.0	616
 matched/00770ab0_Obj_SelectSubobject.cpp	632ee5ce8967	00770ab0	Obj_SelectSubobject	100.0	34
 matched/00770c00_Obj_CheckModeIsThree.cpp	42513b5175b3	00770c00	Obj_CheckModeIsThree	38.5	39
-matched/00770c60_sr_srAI_vf44.cpp	09d05cda44b0	00770c60	sr::srAI::vf44	95.9	49
+matched/00770c60_sr_srAI_vf44.cpp	5cc5cc338957	00770c60	sr::srAI::vf44	100.0	49
 matched/00770ca0_sr_srAI_vf42.cpp	0c982d03a736	00770ca0	sr::srAI::vf42	100.0	80
 matched/00770cf0_Class_UpdateIfEnabled.cpp	6e014f528a77	00770cf0	Class_UpdateIfEnabled	100.0	86
 matched/00770d50_sr_srAI_vf84.cpp	2beec600e084	00770d50	sr::srAI::vf84	63.4	41
@@ -19872,7 +19872,7 @@ matched/008ef0b0_Connect_ParamErrorBase_ctor_dtor.cpp	82166f3fc9bb	008ef0b0	Conn
 matched/008ef270_Global_ReleaseObjectN.cpp	e46adfe8d076	008ef270	Global_ReleaseObjectN	100.0	29
 matched/008ef310_Array_ContainsDword.cpp	51efe785771d	008ef310	Array_ContainsDword	100.0	43
 matched/008ef340_Array_FindPairValue.cpp	1a620dadb8ff	008ef340	Array_FindPairValue	100.0	58
-matched/008ef460_sr_MaterialDamage_ctor_dtor.cpp	a615aa3d0fb2	008ef460	sr::MaterialDamage::ctor_dtor	96.0	198
+matched/008ef460_sr_MaterialDamage_ctor_dtor.cpp	b033941343c6	008ef460	sr::MaterialDamage::ctor_dtor	100.0	198
 matched/008ef530_sr_MaterialDamage_ctor_dtor.cpp	71df965ee043	008ef530	sr::MaterialDamage::ctor_dtor	100.0	77
 matched/008ef580_Vec_ResizeTo4ByteItems.cpp	a35d24328755	008ef580	Vec_ResizeTo4ByteItems	100.0	188
 matched/008ef640_Serial_WriteIntArray.cpp	382e9de00645	008ef640	Serial_WriteIntArray	100.0	96
