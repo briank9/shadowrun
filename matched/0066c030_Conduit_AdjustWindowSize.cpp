@@ -1,4 +1,4 @@
-// STATUS: 99.2% 600 bytes, two outgoing state arguments use a different spill slot on the growth path. Trial count includes 12 invalid scratch filenames
+// STATUS: 99.7% only the growth-path UpdateLatencyBackoff(3,4) esp-save slots differ (ours reuse the dead `bits` arg slot, original uses the 0x18 temp slot; a later memory read of bits fixes it but breaks regs)
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -50,7 +50,7 @@ void Conduit::AdjustWindowSize(unsigned bits, unsigned increment)
         target = 1000.0f;
         interval = 2000;
         UpdateLatencyBackoff(2, 4);
-        unsigned initial = unsigned(requested * 0.8);
+        unsigned initial = unsigned(requested * 0.8f);
         unsigned first = Max(initial, 16 * DefaultPacketSize());
         (volatile unsigned&)initial = first;
         RecomputeBandwidth(first);
@@ -75,5 +75,5 @@ void Conduit::AdjustWindowSize(unsigned bits, unsigned increment)
     }
     if (p->level >= p->cfg->level)
         Log_FormatMessage(p, "%s: desired bandwidth set to %fkbps, growth step=%fkbps",
-                          Name(), desired / 1000.0, step / 1000.0);
+                          Name(), desired / 1000.0f, step / 1000.0f);
 }

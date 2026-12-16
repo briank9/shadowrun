@@ -1,0 +1,3 @@
+008c3740	100.0	0	10	default	improved from 99.2%: pending path falls into one shared f18=v tail (if/else, not early return); one TryPlay helper for all cases
+0066c030	99.7	0	19	default	improved from 99.2%: unsigned->float conversions use float math (requested * 0.8f, desired / 1000.0f -> fadd dword 2^32, double(0.8f) const); esp-save slot of 2nd State temp pair still reuses dead bits slot
+0047a100	100.0	0	14	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 99.2%: loop test through __forceinline accessor o.list.Count() fixed the loop-head xor ebx/mov edi copy order

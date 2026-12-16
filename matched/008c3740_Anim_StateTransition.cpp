@@ -1,4 +1,4 @@
-// STATUS: 99.2% pending path uses al instead of cl for the f18 store; final block stores f18 before pop ebx
+// STATUS: MATCH
 extern int g_ancestorType;
 
 struct TypeInfo { bool IsAncestorOf(int t); };   // 0x488ca0
@@ -50,28 +50,6 @@ struct AnimStateEngine {
       Fallback(key);
     }
   }
-  __forceinline void TryPlayB(int key) {
-    AnimItem* it; AnimData* d;
-    if (!enabled || (it = Find(key)) == 0 || (d = it->data) == 0 ||
-        !d->type->IsAncestorOf(g_ancestorType) || !d->ready) {
-      Fallback(key);
-    } else {
-      it->Play(it->time, 0);
-      cur = it;
-    }
-  }
-  __forceinline void TryPlayC(int key) {
-    AnimItem* it; AnimData* d;
-    if (enabled && (it = Find(key)) != 0 && (d = it->data) != 0) {
-      int t = g_ancestorType;
-      if (d->type->IsAncestorOf(t) && d->ready) {
-        it->Play(it->time, 0);
-        cur = it;
-        return;
-      }
-    }
-    Fallback(key);
-  }
   void StateTransition(char v);
 };
 
@@ -83,9 +61,7 @@ void AnimStateEngine::StateTransition(char v)
   if (pending != -1) {
     Dispatch(pending);
     pending = -1;
-    f18 = v;
-    return;
-  }
+  } else {
   int sub = o->sub;
   switch (o->mode) {
   case 5:
@@ -102,15 +78,16 @@ void AnimStateEngine::StateTransition(char v)
     case 4: Dispatch(0x26); break;
     case 1: Dispatch(0x13); break;
     case 3: case 5: TryPlay(2); break;
-    case 2: TryPlayB(2); break;
+    case 2: TryPlay(2); break;
     }
     break;
   case 7:
     if (Find(0x16))
       Dispatch(0x16);
     else
-      TryPlayC(1);
+      TryPlay(1);
     break;
+  }
   }
   f18 = v;
   }

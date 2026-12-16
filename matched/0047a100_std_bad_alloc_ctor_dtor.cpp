@@ -1,4 +1,4 @@
-// STATUS: 99.2% only the two loop-head copies are swapped (xor ebx,ebx / mov edi,edx); the dead if(false){WS t; throw} blocks stand in for an LTCG-inlined, potentially-throwing Def ctor (keeps its EH states 0-5 and the trailing -1 store)
+// STATUS: MATCH (dead if(false){WS t; throw} blocks in Def() stand in for an LTCG-inlined, potentially-throwing Def ctor: EH states 0-5 + trailing -1 store)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Def::operator=: reset (dtor + placement re-ctor) when non-empty, copy the two WS, the ints, then deep-copy the child list.
 #include <new>
@@ -31,7 +31,7 @@ struct SA { int count; int count2; Array<Owner*> a; Array<WS> b;
   SA() : count(0), count2(0) {}
   ~SA();
   void Grow(int n);
-  int Count() const { return count; }        // 0x4778d0
+  __forceinline int Count() const { return count; }        // 0x4778d0
 };
 struct Def {
   char flag;
@@ -60,7 +60,7 @@ Def& Def::operator=(const Def& o)
   f8 = o.f8;
   int n = o.list.count;
   list.Grow(n);
-  for (int i = 0; i < o.list.count; i++) {
+  for (int i = 0; i < o.list.Count(); i++) {
     Owner* src = o.list.a.data[i];
     list.a.data[i] = new Owner((char*)this, *src);
     list.b.data[i] = list.a.data[i]->name;
