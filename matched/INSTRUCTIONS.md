@@ -990,3 +990,23 @@ constant-false branch body changes it, so it happens before dead-code removal). 
   inv = 1.0f/s; ... }` called as `delta / limit` (006b7dc0).
 - DEAD ENDS: two-diff trade-offs where fixing one register flips another (0073e380/0073e280 XUISet*Command family);
   spill-reload order after a copy loop (00571ab0); first-branch-gets-ecx vcall naming (007c8610).
+
+## LESSONS FROM NEAR 049/050/069/078/079/212 (Dec 16; sister fixes 4 of 5 first-try; 9 of 19 fixed)
+- Sister fixes work: when a matched file's header/lessons name a "family", try its exact fix first on the siblings
+  (007618c0 from 00764600; 008c83a0 and 00559a10 from 00477af0 - all first or second compile).
+- SetCount family: the 00477af0 barrier shape fixes element types WITHOUT a dtor. With ctor/dtor elements
+  (004bab60, 00459c90, 009753c0) it splits the tails but moves n from esi to ebp and scores lower - still open.
+- `rep stosd` setup order `xor eax; mov ecx,N; mov edi,dst`: a plain zero loop over a short array,
+  `for (int i=0;i<50;i++) v[i]=0;` (008c88e0); __stosd swaps ecx/edi, memset/int loops differ. Sister 008c8890.
+- Volatile store scheduled after an inline lock's `push imm`: `_ReadWriteBarrier()` right after the store (0047b240).
+- Global loaded before an unrelated pointer store: declare it `static` (00ba91ae). A strength-reduced walk pointer
+  spilled to [ebp-4] under /O1 comes from a plain index loop - do not hand-write a volatile walk pointer.
+- Write a shared final store in BOTH paths and let tail merging combine them (00ba91ae).
+- Loop end value spilled into the iterator local passed to Begin(&tmp): `tmp.end = it.owner->head; for (; p !=
+  tmp.end; ...)` (00919230). Count locals passed by address: one shared int per group, declared at the top of the
+  enclosing if body; block-scope ints go into dead param slots.
+- One refcounted-string release that caches s-4 in a callee-saved reg across InterlockedDecrement: give ONLY that
+  local a second string type whose dtor does `if (s) { long* p = (long*)s - 1; ... }` (00746200 90.5 -> 99.3).
+- DEAD ENDS: /Od frames with 6 unused temps (004a8950, 004a8a20, 004a8700/87f0/8880 family); temp register naming
+  that shifts as a whole (00496eb0); oy+row operand load order (005da6c0, 005da810); XUI /O1 constant push/pop
+  scheduling before rep stosd (00b79762, 00b794ab) - and do NOT write trailing zero fields out.
