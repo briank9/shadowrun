@@ -14183,8 +14183,7 @@ address	name	size	file
 0071f4f0	Wrap_00897480	93	Shadowrun_exe_0028.c
 0071f550	ObjMgr_AddEntityUpdate	1012	Shadowrun_exe_0028.c
 0071fa10	std::bad_alloc::ctor_dtor	1562	Shadowrun_exe_0028.c
-00720040	NetMsg_SendConnectRequest	31	Shadowrun_exe_0028.c
-0072005f	Net_BuildAndSendMessage	435	Shadowrun_exe_0028.c
+00720040	NetMsg_SendConnectRequest	466	Shadowrun_exe_0028.c
 00720220	Net_HandleMessage	475	Shadowrun_exe_0028.c
 00720400	Net_SendTechSyncMessage	375	Shadowrun_exe_0028.c
 00720580	Net_SendMagicHandshake	371	Shadowrun_exe_0028.c
@@ -22495,7 +22494,7 @@ address	name	size	file
 009685c0	Obj_TryNotifyOnCondition	50	Shadowrun_exe_0045.c
 00968600	FUN_00968600	2814	Shadowrun_exe_0045.c
 00969100	sr::Biped::vf59	2126	Shadowrun_exe_0045.c
-00969950	sr::Biped::vf37	346	Shadowrun_exe_0045.c
+00969950	sr::Biped::vf37	4432	Shadowrun_exe_0045.c
 0096aaa0	Ctrl_UpdateHeadingSpring	632	Shadowrun_exe_0045.c
 0096ad20	Vec_ResizeTwoIndexArrays	910	Shadowrun_exe_0045.c
 0096b170	Class_CountPrefixMatches	621	Shadowrun_exe_0045.c
