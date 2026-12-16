@@ -1,0 +1,3 @@
+006681e0	99.1	181	52	default	Submit log and view use ebx/edi reversed, all 1370 bytes aligned
+006c9290	31.8	183	60	default	Cross products and fallback axes reconstructed, SSE2 spills and scheduling differ
+0061d440	60.9	247	60	default	Havok hkQsTransform::setMul, translation close, quaternion SSE regs and stores differ. Reject alias-unsafe 61.4 variant
