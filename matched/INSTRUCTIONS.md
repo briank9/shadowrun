@@ -830,3 +830,22 @@ write gets rotated (test moved to the bottom), write it with an hkBool-style fla
 - Matrices as direct members of this remove aliasing reloads and break the shape; go through const float* a = local.m / const Mat3x4& p.
 - Lazy log Enabled(): `int min = cfg->level; if (level < min) return false;` (return level >= min gives setge).
 - new with inline throwing class operator new and no EH state around the ctor: real class size + ctor throw().
+
+## LESSONS FROM NEAR 001-003 (Dec 16, Fable; 3 of 9 at 99.9% fixed)
+- SSE2 dot product with ONE product's two loads swapped: write the inline Dot through two local pointers,
+  `const Vec3* a = this; const Vec3* b = &v; return a->x*b->x + a->y*b->y + a->z*b->z;` (00944970). Swapping
+  operands, casts, accessors, named/double temps did nothing; swapping this/arg flips the other products too.
+- /Od game code is really `/Od /Ob1` (inlines are expanded). A float constant arg that shows as
+  `movss xmm0,[__real]; push ecx; movss [esp],xmm0` instead of `fld1`/`fld [c]; fstp [esp]` is a constant passed
+  through an inline conversion helper: `inline float ToFloat(double d){return (float)d;}` called as `ToFloat(1.0)`
+  (004a7d30). Plain literals, consts, casts, ternaries, default args and an inline `return 1.0f;` all give fld1.
+- Temp and address-taken local sharing a dead param slot: declare the local at function top (before the base call)
+  and use the 4-byte `Version(key, g_table)` temp with a `const Version&` param; the temp takes the key slot, the
+  local the info slot (006e3150). With the empty Finder helper the same move got worse.
+- DEAD ENDS (do not retry with source-shape changes): SIB base/index order in strength-reduced element copy loops
+  (`[esi+ecx]` vs `[ecx+esi]`: 004bacc0, 004bfa50, 004d21c0, 004ffa60); which trailing float constant gets the early
+  xmm load (007c0b60); x87 rounding temp slot reuse (0080f130; `volatile float` gives identical code);
+  x87 `fstp st(N)` pop order for 3 live constants (00b8b365).
+- Don't route `x == 0` through a forceinline `unsigned` param: adds `mov eax,ecx; push eax`.
+- check.py's side-by-side view misaligns after a jump table and its score collapses (~38%) on a 4-byte length
+  change: when that happens, compare an instruction-level diff with addresses masked instead of trusting the score.
