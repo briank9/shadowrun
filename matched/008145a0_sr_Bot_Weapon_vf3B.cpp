@@ -1,4 +1,4 @@
-// STATUS: 94.5% only `this` spill/reload placement differs: original reloads ebx=this once at loop-2 exit (slot 0x20, n at 0x1c); ours reloads at each later use (slots swapped)
+// STATUS: MATCH
 #include <math.h>
 struct Pair {
     int a, b;
@@ -161,7 +161,8 @@ float Bot_Weapon::vf3B()
     float ratio[2];
     float scores[2];
     bool low[2];
-    Ent* bestEnt = 0;
+    Ent* bestEnt;
+    *(Ent* volatile*)&bestEnt = 0;
     float best = 0.0f;
     scores[1] = 0.0f;
     scores[0] = 0.0f;

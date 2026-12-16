@@ -1,4 +1,4 @@
-// STATUS: 94.3% Event handle and shutdown loads rotate through different registers
+// STATUS: MATCH
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void*, unsigned long);
 namespace Adept {
 struct Worker { void process(void*); };
@@ -19,7 +19,8 @@ int DecalThread::vf01() {
     while (!stop) {
         if (++counter == 6)
             counter = 0;
-        if (WaitForSingleObject(event, 33) != 0x102) {
+        void* ev = event;
+        if (WaitForSingleObject(ev, 33) != 0x102) {
             if (stop) break;
             if (pending) w->process(pending);
         }

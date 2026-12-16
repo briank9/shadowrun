@@ -1,4 +1,5 @@
-// STATUS: 94.4% case-1 copy temps use ecx/edx/eax rotation instead of eax/ecx/edx (likely LTCG-inlined CopyFrom)
+// STATUS: MATCH
+template<class T> inline T Tn(T x){ return x ? x : x; }
 struct S10 { short s[5]; };
 struct S18 { short s[9]; };
 struct State { char d[0xb8]; State& operator=(const State& o); };
@@ -41,7 +42,7 @@ void Obj::Apply(Src* s)
         CopyFromPeer(&s->rec);
         break;
     case 1:
-        v1c0 = s->v250;
+        v1c0 = Tn(s->v250);
         b1c8 = 0;
         a = s->a;
         b = s->b;
