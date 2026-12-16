@@ -1,0 +1,2 @@
+008be180	99.4	330	60	default	Equal 1361 bytes, fld and cvtss2sd swapped at +0x29a
+004abaf0	100.0	230	31	/Od /arch:SSE2	Exact. Scoped clamp copies and local names recovered stack slots

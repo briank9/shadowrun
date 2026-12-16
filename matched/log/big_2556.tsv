@@ -1,0 +1,2 @@
+008ab530	98.7	268	60	default	Real size 1375 (TSV 1369). Second loop reloads and final handle tag/ID scheduling differ.
+008e4320	100.0	97	15	default	Object destructor. Force-inline Link dtor, noalias iterator getter and inline Deallocate(head) restore register choices.

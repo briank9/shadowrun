@@ -1,0 +1,3 @@
+007b3500	59.4	296	60	/O2 /Gy /EHsc /arch:SSE2 /MD	Biped weighted variants, indexed handle LEA shifts transform, register and branch differences. Real size 1377 (TSV 1364).
+007c0b60	99.9	194	60	default	FlyGhost ctor, two XMM operand bytes differ at near-plane store and next constant load. Also tried /fp:fast.
+00952180	100.0	134	38	default	Session property decode and diagnostics. Distinct lookup temporaries, named slot counts and maxPlayers reference.
