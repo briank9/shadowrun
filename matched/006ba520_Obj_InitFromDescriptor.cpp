@@ -1,4 +1,4 @@
-// STATUS: 98.3% fullStride store and zero-extension scheduled in opposite order
+// STATUS: MATCH
 typedef unsigned char byte;
 typedef unsigned short word;
 extern const float g_zero, g_one;
@@ -41,13 +41,37 @@ struct Orientation {
         c.SetIdentity(one, zero);
     }
 };
+struct Buf {
+    byte* data;
+    int size;
+    __forceinline void Resize(int bytes) {
+    if (bytes == size)
+        return;
+    byte* replacement;
+    if (bytes > 0) {
+        replacement = Allocate(bytes, &g_allocator);
+        if (data) {
+            int n = bytes < size ? bytes : size;
+            while (n) {
+                --n;
+                replacement[n] = data[n];
+            }
+            Mem_FreeOrRelease(data, g_arena);
+        }
+    } else {
+        replacement = 0;
+        Mem_FreeOrRelease(data, g_arena);
+    }
+    data = replacement;
+    size = bytes;
+    }
+};
 struct Obj {
     byte pad0[0xd0];
     int id;
     Handle node;
     byte padd8[8];
-    byte* data;
-    int size;
+    Buf buf;
     int pade8;
     byte width, mode;
     byte padee[0x130 - 0xee];
@@ -91,23 +115,5 @@ void Obj::Obj_InitFromDescriptor(const Descriptor& desc, int)
     fullStride = desc.stride + stride;
 
     int bytes = (fullStride * count + extra) * 4;
-    if (bytes == size)
-        return;
-    byte* replacement;
-    if (bytes > 0) {
-        replacement = Allocate(bytes, &g_allocator);
-        if (data) {
-            int n = bytes < size ? bytes : size;
-            while (n) {
-                --n;
-                replacement[n] = data[n];
-            }
-            Mem_FreeOrRelease(data, g_arena);
-        }
-    } else {
-        replacement = 0;
-        Mem_FreeOrRelease(data, g_arena);
-    }
-    data = replacement;
-    size = bytes;
+    buf.Resize(bytes);
 }
