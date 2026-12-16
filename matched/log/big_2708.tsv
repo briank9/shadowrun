@@ -1,0 +1,2 @@
+00929290	100.0	81	8	default	Buy menu destructor, allocator deallocate with element count reproduces cleanup registers
+0070acf0	99.97	419	60	/O2 /Gy /EHsc /arch:SSE2 /MD	srLightManager ctor, 3906 bytes (TSV 3888), checker DIFF rounds to 100.0, one SIB byte at +0x3ca swaps edi and edx in LEA

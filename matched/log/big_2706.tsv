@@ -1,0 +1,2 @@
+006226b0	96.7	602	33	default	Ragdoll pose mapping. Matrix math matches. LEA, quaternion normalization and guard cleanup differ. Includes multi-variant builds.
+004c0b20	97.6	357	23	default	real size 3799 (TSV 3785). Pose blend. Prefetch, store and vector load order and SIB pairs differ. Includes multi-variant builds.

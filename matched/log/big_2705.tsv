@@ -1,0 +1,2 @@
+00758370	90.4	350	60	default	Death notification with 20 event temporaries and award switches. Local order, actor reload and x87 spill differ. Real size 3816 (TSV 3602).
+00694c30	99.6	300	60	default	Party join response. 3631/3631 bytes, EBX/EBP swapped on member path and Join saves ESP one slot lower.
