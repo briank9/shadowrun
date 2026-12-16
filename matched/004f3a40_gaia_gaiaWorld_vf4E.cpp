@@ -1,5 +1,5 @@
-// STATUS: 97.8% only stack-slot packing differs: LiveIter at esp+0x14 shares with loop counter i (orig: i 0x14, LiveIter 0x18 shared with r/pool spills)
-// Template 004f3580/004f3920 (ScopedLock + LiveIter).
+// STATUS: MATCH
+// Template 004f3580/004f3920 (ScopedLock + LiveIter). FindHandle(h, 0) takes 2 args; GetHandle() none.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <list>
@@ -142,12 +142,12 @@ struct SerObj {
   virtual void v05();
   virtual void v06();
   virtual void v07();
-  virtual unsigned GetHandle(int k);   // 0x20
+  virtual unsigned GetHandle();   // 0x20
 };
 SerObj* Serial_CreateObjectFromClass(Stream* s, int ctx, int n, void* cls);   // 0x46dfc0
 extern void* g_serClass;   // 0x1268cf0
 struct Registry {
-  int FindHandle(unsigned h);   // 0x4b7160
+  int FindHandle(unsigned h, int k);   // 0x4b7160
   void Insert(SerObj* o);       // 0x4b7f90
 };
 extern Registry* g_registry;   // 0x1277b18
@@ -292,7 +292,7 @@ void gaiaWorld::vf4E(Stream* s, int ctx)
   for (int i = 0; i < n; i++) {
     SerObj* o = Serial_CreateObjectFromClass(s, ctx, 4, g_serClass);
     Registry* r = g_registry;
-    if (!r->FindHandle(o->GetHandle(0)))
+    if (!r->FindHandle(o->GetHandle(), 0))
       g_registry->Insert(o);
   }
   g_world->Load(s, ctx);
@@ -311,5 +311,7 @@ void gaiaWorld::vf4E(Stream* s, int ctx)
       }
     }
   }
+  // A dead 8-byte local declared after the walk takes the 8-aligned slot first (frame packing), as in the original.
+  if (0) { LiveIter x(&live); x.First(); }
 }
 }

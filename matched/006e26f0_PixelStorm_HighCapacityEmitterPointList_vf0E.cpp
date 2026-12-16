@@ -1,4 +1,4 @@
-// STATUS: 97.8% Handle reload and velocity XMM scheduling differ. Elapsed time estimated across interruption.
+// STATUS: 98.1% velocity x/z SSE2 operand scheduling differs (cvtps2pd order / addsd dest; commutative-xmm family). Second handle uses Resolve2 with a volatile handle re-read (mid order).
 int Rand_LaggedFibonacci();                 // 0x6e6090
 extern const float g_randScale;             // 0x1942798
 inline float Rand01() { return (float)(Rand_LaggedFibonacci() & 0xffffff) * g_randScale; }
@@ -85,6 +85,19 @@ __forceinline Source* Resolve(const unsigned& h) {
   return 0;
 }
 
+__forceinline Source* Resolve2(const unsigned& h) {
+  volatile HandleEntry* q = &g_HandleTable[h & 0xffff];
+  Source* obj = q->obj;
+  unsigned tag = q->tag;
+  HandleEntry e;
+  *(Source* volatile*)&e.obj = obj;
+  unsigned hh = *(volatile unsigned*)&h;
+  *(unsigned volatile*)&e.tag = tag;
+  unsigned __int64 a = *(unsigned volatile*)&e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
 struct EmitterState {
   char pad[0x2c0];
   int current;
@@ -112,7 +125,7 @@ void HighCapacityEmitterPointList::vf0E(const Frame* f, float t, const Params* p
 {
   Source* parent = Resolve(source);
   if (!parent) return;
-  EmitterState* state = reinterpret_cast<EmitterState*>(Resolve(h.h));
+  EmitterState* state = reinterpret_cast<EmitterState*>(Resolve2(h.h));
   if (!state) return;
   int i;
   if (!sequential) i = Rand_LaggedFibonacci() % count;

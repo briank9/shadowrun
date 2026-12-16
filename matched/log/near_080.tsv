@@ -1,0 +1,3 @@
+004f3a40	100.0	199	14	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 97.8%: FindHandle(h,0) 2 args (push 0 was its arg) + dead if(0){LiveIter} after the walk takes the 8-aligned slot (sink.py)
+00429460	97.8	140	8	default	unchanged: settings/credits/final-call scratch regs (edx vs ecx) + downloads mov eax,ebp vs xor; sink-tested ~60 variants (field accessors/locals, downloads return forms, per-case returns, int& handled, void* params, final-call forms) - none beat it; fallthrough downloads gets cross-jumped into the Back tail (88.8)
+006e26f0	98.1	144	9	default	improved from 97.8%: second Resolve with volatile handle re-read between the entry stores (sink 64 volatile combos); velocity x/z xmm order still open (~570 sink variants: operand/leaf/helper/loop forms, none moved it)
