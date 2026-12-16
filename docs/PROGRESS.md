@@ -1,22 +1,22 @@
 # Matching progress
 
-_Updated 2026-12-16 00:19 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-16 00:20 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 21,459 | 24,245 | `██████████████████░░` 88.51% |
-| **Code bytes** | 3,298,683 | 4,943,582 | `█████████████░░░░░░░` 66.73% |
-| Close (90-99.9%) | 585 | | |
+| **Functions** | 21,461 | 24,245 | `██████████████████░░` 88.52% |
+| **Code bytes** | 3,301,381 | 4,943,582 | `█████████████░░░░░░░` 66.78% |
+| Close (90-99.9%) | 583 | | |
 
 ## Over time
 
-![history](history.svg?v=21459)
+![history](history.svg?v=21461)
 
-Recent pace: **18 functions/hour** (at this pace the remaining 2,786 would take ~6 days).
+Recent pace: **19 functions/hour** (at this pace the remaining 2,784 would take ~6 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=21459)
+![by function size](sizes.svg?v=21461)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
@@ -24,12 +24,12 @@ Recent pace: **18 functions/hour** (at this pace the remaining 2,786 would take 
 | 16-63 | 7,625 | 8,459 | `██████████████░` 90.1% |
 | 64-127 | 4,679 | 5,043 | `██████████████░` 92.8% |
 | 128-511 | 5,589 | 6,359 | `█████████████░░` 87.9% |
-| 512-2047 | 1,186 | 1,745 | `██████████░░░░░` 68.0% |
+| 512-2047 | 1,188 | 1,745 | `██████████░░░░░` 68.1% |
 | 2048+ | 54 | 246 | `███░░░░░░░░░░░░` 22.0% |
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=21459)
+![top contributors](top_contributors.svg?v=21461)
 
 
 ## By game area (largest 25, by name prefix)
@@ -37,7 +37,7 @@ Recent pace: **18 functions/hour** (at this pace the remaining 2,786 would take 
 | area | done | total | |
 |---|---:|---:|---|
 | `Obj` | 1,336 | 1,511 | `█████████████░░` 88.4% |
-| `std::bad_alloc` | 1,278 | 1,381 | `██████████████░` 92.5% |
+| `std::bad_alloc` | 1,279 | 1,381 | `██████████████░` 92.6% |
 | `Wrap` | 882 | 972 | `██████████████░` 90.7% |
 | `unnamed (FUN_...)` | 555 | 684 | `████████████░░░` 81.1% |
 | `Class` | 561 | 617 | `██████████████░` 90.9% |
@@ -70,24 +70,24 @@ _As of 2026-12-16 05:20 UTC (updated with every claim, renew and batch commit; a
 |---|---|---:|
 | FiveDollarBagel | 5: near_036, near_037, near_038, near_039, near_040 | 741 |
 | Bryman360 | - | 204 |
-| briank9 | 3: near_043, near_046, near_047 | 4 |
+| briank9 | 2: near_046, near_047 | 5 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
-| [006491c0](../matched/006491c0_Authority_PickBestServer.cpp) | `Authority_PickBestServer` | 2502 |
-| [00bbd2d0](../matched/00bbd2d0_Mat4_MultiplyAffine.cpp) | `Mat4_MultiplyAffine` | 2284 |
 | [00bb58e0](../matched/00bb58e0_FUN_00bb58e0.cpp) | `FUN_00bb58e0` | 2272 |
 | [007fea00](../matched/007fea00_sr_BuyMenu_vf01.cpp) | `sr::BuyMenu::vf01` | 2669 |
+| [006491c0](../matched/006491c0_Authority_PickBestServer.cpp) | `Authority_PickBestServer` | 2502 |
+| [00bbd2d0](../matched/00bbd2d0_Mat4_MultiplyAffine.cpp) | `Mat4_MultiplyAffine` | 2284 |
 | [007f01c0](../matched/007f01c0_sr_BipedModel_vf01.cpp) | `sr::BipedModel::vf01` | 9654 |
-| [0091fb50](../matched/0091fb50_sr_HUDBuy_vf02.cpp) | `sr::HUDBuy::vf02` | 7262 |
 | [00926850](../matched/00926850_sr_HUDBuy_vf01.cpp) | `sr::HUDBuy::vf01` | 8510 |
+| [0091fb50](../matched/0091fb50_sr_HUDBuy_vf02.cpp) | `sr::HUDBuy::vf02` | 7262 |
 | [00748870](../matched/00748870_sr_ShellData_vf01.cpp) | `sr::ShellData::vf01` | 6363 |
 | [00bbbf60](../matched/00bbbf60_Physics_BuildContactBounds.cpp) | `Physics_BuildContactBounds` | 4962 |
-| [007f2dd0](../matched/007f2dd0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 4549 |
 | [007e8ff0](../matched/007e8ff0_sr_WeaponModel_vf01.cpp) | `sr::WeaponModel::vf01` | 4691 |
+| [007f2dd0](../matched/007f2dd0_std_bad_alloc_ctor_dtor.cpp) | `std::bad_alloc::ctor_dtor` | 4549 |
 | [00548c50](../matched/00548c50_Elemental_Light_vf17.cpp) | `Elemental::Light::vf17` | 4907 |
 | [0078f350](../matched/0078f350_sr_HUDWindow_vf02.cpp) | `sr::HUDWindow::vf02` | 4428 |
-| [00934c90](../matched/00934c90_sr_HUDEssence_vf0F.cpp) | `sr::HUDEssence::vf0F` | 4395 |
+| [004607e0](../matched/004607e0_Input_GetFirstPressedButton.cpp) | `Input_GetFirstPressedButton` | 4248 |
 | [0071b2c0](../matched/0071b2c0_ShaderParam_ResolveKind.cpp) | `ShaderParam_ResolveKind` | 4242 |

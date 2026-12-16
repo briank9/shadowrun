@@ -5038,7 +5038,7 @@ matched/005017f0_std_bad_alloc_ctor_dtor.cpp	426f5df9e0d1	005017f0	std::bad_allo
 matched/00501c30_std_bad_alloc_ctor_dtor.cpp	9382b8babe9c	00501c30	std::bad_alloc::ctor_dtor	100.0	1090
 matched/00502080_Stream_SerializeChannelRecords.cpp	8e649358a2a3	00502080	Stream_SerializeChannelRecords	100.0	422
 matched/00502230_sr_srSector_vf32.cpp	0710b3499bd0	00502230	sr::srSector::vf32	31.6	3830
-matched/00503130_Pool_ReserveAndFill.cpp	ef7d73ed9c70	00503130	Pool_ReserveAndFill	99.0	1255
+matched/00503130_Pool_ReserveAndFill.cpp	68cc476735de	00503130	Pool_ReserveAndFill	100.0	1255
 matched/00503620_sr_srSector_vf31.cpp	a13051ad20ef	00503620	sr::srSector::vf31	96.1	2477
 matched/00504370_Struct48_Assign.cpp	c1527eb1e1b2	00504370	Struct48_Assign	100.0	79
 matched/005047c0_hkCdBodyPairCollector_ctor_dtor.cpp	3c211e744a7b	005047c0	hkCdBodyPairCollector::ctor_dtor	100.0	7
@@ -16055,7 +16055,7 @@ matched/007fadf0_HandleTable_GetObjectByHandle5.cpp	7327c357a3aa	007fadf0	Handle
 matched/007fae80_Handle_LookupValue2.cpp	51c0c05e3197	007fae80	Handle_LookupValue2	100.0	69
 matched/007faf10_sr_srEvent_vf57.cpp	52b6a9ad4e99	007faf10	sr::srEvent::vf57	100.0	776
 matched/007fb220_sr_srEvent_vf4C.cpp	bd7535953c22	007fb220	sr::srEvent::vf4C	100.0	251
-matched/007fb320_std_bad_alloc_ctor_dtor.cpp	3470233b9d0d	007fb320	std::bad_alloc::ctor_dtor	99.0	1443
+matched/007fb320_std_bad_alloc_ctor_dtor.cpp	8204539172bd	007fb320	std::bad_alloc::ctor_dtor	100.0	1443
 matched/007fb8d0_Class_ResetStateFlags.cpp	c694a13a467d	007fb8d0	Class_ResetStateFlags	100.0	70
 matched/007fb920_Vec3_ComputeOffsetDot.cpp	db49dd1c8a83	007fb920	Vec3_ComputeOffsetDot	100.0	1478
 matched/007fbef0_sr_OrderFormsrEvent_vf0C.cpp	d9aed4c8d045	007fbef0	sr::OrderFormsrEvent::vf0C	94.2	754
