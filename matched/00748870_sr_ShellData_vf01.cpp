@@ -1,4 +1,4 @@
-// STATUS: 99.98% One byte differs at +0x181a. Real size 6378 (TSV 6363).
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -77,7 +77,7 @@ struct WString {
     WString() : text(0) {}
     void Assign(const wchar_t*);
     bool operator!=(const WString& other) const {
-        if (!text) return other.text != 0;
+        if (!text) { if (other.text) return true; return false; }
         if (!other.text) return true;
         return wcscmp(text, other.text) != 0;
     }

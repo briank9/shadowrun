@@ -1,0 +1,3 @@
+007e8ff0	100.0	600	17	default	improved from 99.96%: second fallback check as 64-bit compare *(__int64*)&field4a8 == *(__int64*)&g_invalid (cmp instead of xor); MATCH
+00748870	100.0	300	9	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 99.98%: null-text branch of inline WString::operator!= written as if (other.text) return true; return false; (jump threading); MATCH
+007f01c0	99.99	250	10	default	unchanged: SIB base/index swap in f874 loop (known dead-end family); tried *(p+i), i[p], const int& k, row ptr, (unsigned)i, fresh loop var, ->, forceinline operator[]; none moved it

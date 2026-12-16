@@ -1,4 +1,4 @@
-// STATUS: 99.96% Two XOR opcodes instead of CMP in the second fallback check at +0xdb9 and +0xdcb.
+// STATUS: MATCH
 struct Table;
 extern Table* g_1957cd4;
 struct Id {
@@ -338,7 +338,7 @@ void WeaponModel::vf01(Stream* s, const Id& id, Ctx* c)
         field514 = field50c;
         field5ec = field5a8;
     }
-    if ((field4a8.a ^ g_invalid.a) == 0 && (field4a8.b ^ g_invalid.b) == 0) {
+    if (*(__int64*)&field4a8 == *(__int64*)&g_invalid) {
         field4a8 = field48;
         field5ac = field588;
         field5b4 = field590;
