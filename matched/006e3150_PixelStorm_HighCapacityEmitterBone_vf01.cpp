@@ -1,4 +1,4 @@
-// STATUS: 99.9% temporary Finder uses [esp + 0x28] instead of [esp + 0x24] at offset 0x16
+// STATUS: MATCH
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -36,8 +36,7 @@ template<class T> struct Array {
 };
 
 extern int g_table;                                    // 0x19421bc
-struct Finder { int Find(int key, int table); };       // 0x48dec0
-inline int Lookup(int key) { Finder f; return f.Find(key, g_table); }
+struct Version { unsigned id; Version(const Version& src, int table); };   // 0x48dec0
 struct Info { char pad_0[0xc]; int version; };
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -48,7 +47,7 @@ Stream* ReadStr(Stream* s, WS& str);                  // 0x490350
 
 namespace PixelStorm {
 struct EmitterBoneBase {
-  void vf01(Stream* s, int idx, Info* info);          // 0x6e5f50
+  void vf01(Stream* s, const Version& ver, Info* info);          // 0x6e5f50
 };
 struct HighCapacityEmitterBone : EmitterBoneBase {
   char pad_0[0x40];
@@ -57,18 +56,18 @@ struct HighCapacityEmitterBone : EmitterBoneBase {
   float f50, f54, f58, f5c, f60, f64;
   char pad_68[0xc];
   float f74, f78, f7c, f80, f84, f88;
-  void vf01(Stream* s, int key, Info* info);
+  void vf01(Stream* s, const Version& key, Info* info);
 };
 
 // FUNCTION: 006e3150
-void HighCapacityEmitterBone::vf01(Stream* s, int key, Info* info) {
-  EmitterBoneBase::vf01(s, Lookup(key), info);
+void HighCapacityEmitterBone::vf01(Stream* s, const Version& key, Info* info) {
+  int count;
+  EmitterBoneBase::vf01(s, Version(key, g_table), info);
   if (info->version <= 0) {
     s->Serialize(&f5c, 4)->Serialize(&f60, 4)->Serialize(&f64, 4)
      ->Serialize(&f50, 4)->Serialize(&f54, 4)->Serialize(&f58, 4)
      ->Serialize(&f74, 4)->Serialize(&f78, 4)->Serialize(&f7c, 4)
      ->Serialize(&f80, 4)->Serialize(&f84, 4)->Serialize(&f88, 4);
-    int count;
     s->Serialize(&count, 4);
     f40.Resize(count);
     f48.Resize(count);

@@ -1,10 +1,10 @@
-// STATUS: 99.9% only the clamp upper bound differs: original loads a float 1.0f with movss before push ecx/movss [esp] (literal 1.0f gives fld1; (float)kOneD gives cvtsd2ss)
-// Real size 1504 (TSV 225); /Od: local names chosen for their stack slots.
-// FLAGS: /Od /arch:SSE2
+// STATUS: MATCH
+// Real size 1512 (TSV 225); /Od /Ob1: local names chosen for their stack slots; clamp upper bound 1.0f comes through an inline double->float helper (movss load instead of fld1).
+// FLAGS: /Od /Ob1 /arch:SSE2
 bool FloatNearlyEqual(float a, float b, float eps);
 float Float_ClampToRange(float v, float lo, float hi);
 extern const float kBlendEps;
-static const double kOneD = 1.0;
+inline float ToFloat(double d) { return (float)d; }
 namespace Anim {
 struct AnimNode {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -68,7 +68,7 @@ void Anim::AnimTransition::vf1B(int a, int b, int c, int d, float f, float g) {
                 float fWeight = 0.5f;
                 if (!FloatNearlyEqual(rangeHi, rangeLo, kBlendEps))
                     fWeight = (fTime - rangeLo) / (rangeHi - rangeLo);
-                fWeight = Float_ClampToRange(fWeight, 0.0f, (float)kOneD);
+                fWeight = Float_ClampToRange(fWeight, 0.0f, ToFloat(1.0));
                 if (pFrom != 0) pFrom->vf1B(a, b, c, d, f * (1.0f - fWeight), g);
                 pTo->vf1B(a, b, c, d, f * fWeight, g);
             }
