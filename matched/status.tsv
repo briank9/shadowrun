@@ -5917,7 +5917,7 @@ matched/00530d60_Serializer_ReadFourFields.cpp	64335d4e3508	00530d60	Serializer_
 matched/00530dd0_Check_FourByFourAndLoad.cpp	5841f800af17	00530dd0	Check_FourByFourAndLoad	100.0	287
 matched/00530ef0_Input_ResolveErrorNameRef.cpp	2f65c1cf2977	00530ef0	Input_ResolveErrorNameRef	100.0	284
 matched/00531050_Shutdown_ResetFPStateSaver.cpp	a064efab7a87	00531050	Shutdown_ResetFPStateSaver	100.0	60
-matched/00531090_DirectX_Rasterizer_vf09.cpp	9dab79fcded0	00531090	DirectX::Rasterizer::vf09	0.0	10
+matched/00531090_DirectX_Rasterizer_vf09.cpp	3306b55c7440	00531090	DirectX::Rasterizer::vf09	100.0	345
 matched/005311f0_DirectX_Rasterizer_vf19.cpp	b74f5872e032	005311f0	DirectX::Rasterizer::vf19	100.0	15
 matched/00531200_DirectX_Rasterizer_vf1A.cpp	ba3bfaa8c370	00531200	DirectX::Rasterizer::vf1A	100.0	78
 matched/00531250_DirectX_Rasterizer_vf1C.cpp	0dc5064de82f	00531250	DirectX::Rasterizer::vf1C	100.0	160
@@ -10311,8 +10311,7 @@ matched/0064edf0_Netlib_DyconetHiveTransactionRequestMessage_ctor_dtor.cpp	98501
 matched/0064f0b0_Netlib_DyconetConnection_vf18.cpp	996c63a4c5cb	0064f0b0	Netlib::DyconetConnection::vf18	82.3	1241
 matched/0064f590_Timer_ComputeTimeout.cpp	aa13d6278e5b	0064f590	Timer_ComputeTimeout	69.1	55
 matched/0064f5d0_Net_UpdateBandwidthControl.cpp	53f53e28e725	0064f5d0	Net_UpdateBandwidthControl	98.0	1877
-matched/0064fd30_Net_UpdateBandwidthEstimate.cpp	1255017ff3c7	0064fd30	Net_UpdateBandwidthEstimate	73.1	819
-matched/00650063_Dyconet_CancelBandwidthTest.cpp	3ef9c405696c	00650063	Dyconet_CancelBandwidthTest	0.0	18
+matched/0064fd30_Net_UpdateBandwidthEstimate.cpp	639502ede0aa	0064fd30	Net_UpdateBandwidthEstimate	100.0	1120
 matched/00650190_Netlib_SetVoiceDestinationsMessage_vf02_dup.cpp	85c93f1ff4f5	00650190	Netlib::SetVoiceDestinationsMessage::vf02_dup	100.0	19
 matched/006501c0_Netlib_TransferAuthorityResponseMessage_ctor_dtor.cpp	6ae892b671b7	006501c0	Netlib::TransferAuthorityResponseMessage::ctor_dtor	52.4	4053
 matched/006511a0_Netlib_PipeMessageClass_CreateMessage.cpp	bf9a0342e235	006511a0	Netlib::PipeMessageClass<Netlib::ReplicationMessage>::CreateMessage	28.8	111
@@ -11219,6 +11218,7 @@ matched/0067fec0_List_InitSentinelFlagged.cpp	0d3daa364a65	0067fec0	List_InitSen
 matched/0067fef0_List_InitSentinelB.cpp	576def078621	0067fef0	List_InitSentinelB	100.0	46
 matched/0067ff20_Tree_InitHeadNodeAlt.cpp	4703fbde15ab	0067ff20	Tree_InitHeadNodeAlt	100.0	43
 matched/0067ff50_Tree_InitThreeSentinels.cpp	4df1f23194bb	0067ff50	Tree_InitThreeSentinels	100.0	200
+matched/00680020_GameStateTransaction_Init.cpp	a37b9bbe0217	00680020	GameStateTransaction_Init	100.0	378
 matched/006801a0_Netlib_Transaction_ctor_dtor.cpp	89fc87b747ad	006801a0	Netlib::Transaction::ctor_dtor	100.0	179
 matched/00680260_PCNetwork_GameStateTransaction_vf00.cpp	9ebf21781c94	00680260	PCNetwork::GameStateTransaction::vf00	100.0	44
 matched/00680290_Netlib_TransactionClass_GameStateTransaction_vf00.cpp	86ba5a157fc5	00680290	Netlib::TransactionClass<PCNetwork::GameStateTransaction>::vf00	100.0	127
