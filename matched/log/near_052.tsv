@@ -1,0 +1,3 @@
+006e1ca0	100.0	23	6	default	improved from 98.7%: *(volatile int*)&p->age = 0 after p->time = t puts time store before EH state-0 store
+00967180	100.0	41	13	default	improved from 98.7%: Resolve returns ((HandleEntry&)e).obj (non-volatile read) fixes ecx/edx swap
+007048e0	98.7	108	33	default	unchanged: stream offset=0 store scheduled before 6n lea instead of after push 8; tried stmt perms, volatile/barrier/ref/helper forms, int types; table size wrong: real 918 (TSV 904), last call+epilogue cut

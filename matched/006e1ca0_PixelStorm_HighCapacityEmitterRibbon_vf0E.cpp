@@ -1,4 +1,4 @@
-// STATUS: 98.7% only the prologue order differs: original stores p->time before the EH state-0 store
+// STATUS: MATCH (age store through *(volatile int*) pins time store before the EH state-0 store)
 // PixelStorm::HighCapacityEmitterRibbon::vf0E (0x6e1ca0): spawns a particle: random life/size ranges from the
 // emitter params, position = the emitter frame's origin, zero velocity, then inits the trail sub-object.
 int Rand_LaggedFibonacci();                 // 0x6e6090
@@ -60,7 +60,7 @@ struct HighCapacityEmitterRibbon {
 void HighCapacityEmitterRibbon::vf0E(const Frame* f, float t, const Params* prm, Particle* p, float* out, int unused, Hnd h)
 {
   p->time = t;
-  p->age = 0;
+  *(volatile int*)&p->age = 0;
   float r = Rand01();
   float life = (prm->lifeMax - prm->lifeMin) * r + prm->lifeMin;
   out[1] = 1.0f / life;

@@ -1,4 +1,4 @@
-// STATUS: 98.7% only ecx/edx swap for the resolved table ptr vs its vector begin at the top
+// STATUS: MATCH (Resolve returns ((HandleEntry&)e).obj - non-volatile obj read)
 #include <math.h>
 #pragma intrinsic(fabs)
 struct AllocDesc { int x; };
@@ -40,7 +40,7 @@ __forceinline HObj* Resolve(HandleEntry* p, unsigned h) {
   e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == b) return ((HandleEntry&)e).obj;
   return 0;
 }
 
