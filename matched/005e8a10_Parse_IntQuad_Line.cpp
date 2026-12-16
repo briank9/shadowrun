@@ -1,4 +1,4 @@
-// STATUS: 93.9% only "add esp,0x18" scheduled 2 stores earlier than original
+// STATUS: MATCH
 extern "C" __declspec(dllimport) int swscanf_s(const wchar_t*, const wchar_t*, ...);
 
 struct Lines {
@@ -28,7 +28,7 @@ bool IntQuad::Parse(Lines* src, int* idx)
     swscanf_s(src->lines[line], L"%d %d %d %d", &w, &a, &b, &c);
     head.x = a;
     head.y = b;
-    head.z = c;
+    { int& q = head.z; q = c; }
     for (int i = 0; i < 16; i++)
         ok &= items[i].Parse(src, idx);
     return ok;

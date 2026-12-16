@@ -1,0 +1,3 @@
+005e8a10	100.0	300	4	default	improved from 93.9%: MATCH via ref-form store { int& q = head.z; q = c; } pinning the last store before add esp (sink 47 variants)
+0073f230	100.0	600	8	default	improved from 93.9%: MATCH - a assigned in the derived ctor BODY (Val b default-zeroed first) + base XUICommand ctor `size = s; { int& q = type; q = t; }` (sink 130 variants)
+00659e80	99.3	900	10	default	improved from 93.9%: MsgId reads g_replRespId via *(volatile int*)& + Tn(conn) arg + Tn(q.b) fixes conn/id load order and regs; only q.a copy reg ecx vs edx left (~550 sink variants)

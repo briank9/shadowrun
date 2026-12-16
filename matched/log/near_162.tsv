@@ -1,0 +1,3 @@
+00a1288c	94.1	90	4	/O1 /Oy- /hotpatch /Gy	unchanged: real strsafe == 0 test reuses known-zero eax (dead end); mov cx vs movzx persists with RTM/flags/types (likely older compiler lib)
+009482b0	100.0	120	3	default	improved from 94.1%: body after base call moved into __forceinline Enc(Self* ps, Stream* s){ Self& self = *ps; ... } fixed whole-function this/log esi/edi swap
+00691940	94.1	600	7	default	unchanged: only block layout (checksum-fail vs not-in-game) differs; layout is CFG-driven - lexical goto placement, inverted tests, else-if chains, inline bool helpers, result-store placement (~30 variants) all keep or worsen it

@@ -1,4 +1,4 @@
-// STATUS: 94.2% register choice only: original loads *pIdx into eax (bool param in cl), ours edx/ecx (bool in al)
+// STATUS: MATCH
 // Under the net lock: set up player slot *pIdx (state, id from src+0x48, 64-byte blob, local flag via XNet ordinal), fire callback, create overlapped event once.
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560
@@ -45,27 +45,28 @@ struct AudioObj {
   void Init(const unsigned* pIdx, int st, Src* src, const Blob* data, unsigned long isLocal);
 };
 
+template<class T> inline T Tn(T x){ return x ? x : x; }
 // FUNCTION: 00630620
 void AudioObj::Init(const unsigned* pIdx, int st, Src* src, const Blob* data, unsigned long isLocal)
 {
   NetLock lock;
-  state[*pIdx] = st;
-  Slot* s = &slots[*pIdx];
+  state[Tn(*pIdx)] = st;
+  Slot* s = &slots[Tn(*pIdx)];
   const Id* id = src;
   s->id = *id;
   s->busy = 0;
-  blobs[*pIdx] = *data;
+  blobs[Tn(*pIdx)] = *data;
   char l = (char)isLocal;
-  used[*pIdx] = 0;
-  local[*pIdx] = !l;
+  used[Tn(*pIdx)] = 0;
+  local[Tn(*pIdx)] = !l;
   if (!l) {
-    if (Ordinal_5265(*pIdx, 0xfe, &isLocal) == 0) {
+    if (Ordinal_5265(Tn(*pIdx), 0xfe, &isLocal) == 0) {
       bool b = isLocal == 1;
-      used[*pIdx] = b;
-      local[*pIdx] = b;
+      used[Tn(*pIdx)] = b;
+      local[Tn(*pIdx)] = b;
     }
   }
-  if (state[*pIdx] == 2) {
+  if (state[Tn(*pIdx)] == 2) {
     active++;
     if (!fired && cb) {
       cb();
@@ -76,7 +77,7 @@ void AudioObj::Init(const unsigned* pIdx, int st, Src* src, const Blob* data, un
   if (!evInit) {
     w_memset(&ov, 0, 0x1c);
     ov.hEvent = CreateEventA(0, 0, 0, 0);
-    Ordinal_5274(*pIdx, 0x33, 0, &ov);
+    Ordinal_5274(Tn(*pIdx), 0x33, 0, &ov);
     evInit = 1;
   }
   Audio_Update_6320c0();

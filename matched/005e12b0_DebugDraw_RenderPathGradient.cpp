@@ -1,4 +1,4 @@
-// STATUS: 94.3% loop body: x store / y load / t spill scheduled differently (xmm0/xmm1 roles in t*0.5+y)
+// STATUS: 97.9% loop: z/x loads swapped and x store vs t spill order; Tn(p.y) fixed the xmm roles of t*0.5+y
 struct Vec3 {
   float x, y, z;
   Vec3() {}
@@ -27,6 +27,7 @@ struct DebugDraw {
   void RenderPathGradient(PathNode* from, PathNode* to, Path* path, VertexVec* out, Vec3* a, Vec3* b);
 };
 
+template<class T> inline T Tn(T x){ return x ? x : x; }
 // FUNCTION: 005e12b0
 void DebugDraw::RenderPathGradient(PathNode* from, PathNode* to, Path* path, VertexVec* out, Vec3* a, Vec3* b) {
   Entry* e = *g_1279d80->entries;
@@ -49,7 +50,7 @@ void DebugDraw::RenderPathGradient(PathNode* from, PathNode* to, Path* path, Ver
     v.pos.z = z;
     t = (float)i / (float)path->count;
     v.pos.x = x;
-    v.pos.y = t * 0.5 + p.y;
+    v.pos.y = t * 0.5 + Tn(p.y);
     out->PushBack(v);
     v.color = ARGB(0xff, 0x7f - (unsigned)(t * 100.0), 0xff - (unsigned)(t * 200.0), 0xd4 - (unsigned)(t * 150.0));
     out->PushBack(v);

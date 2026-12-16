@@ -1,0 +1,3 @@
+00630620	100.0	44	5	default	improved from 94.2%: MATCH, every *pIdx read wrapped in Tn(x ? x : x) (sink over subsets; needed 2..9)
+005e12b0	97.9	280	12	default	improved from 94.3%: Tn(p.y) in t*0.5+p.y fixed the xmm roles; left z/x load order and x-store vs t-spill order (~1000 sink variants of order/ref/Pad/Tn)
+0077eef0	94.2	560	9	default	unchanged: SSE2 roles in Normalized (x*inv dest, early z cvtps2pd); ~700 sink variants (Pad/Tn subsets, operator*/Normalize/Length/Div forms, per-component helpers, rolled loop) all <=94.2%
