@@ -1,4 +1,4 @@
-// STATUS: 95.5% final pos.y + out->y add: commutative xmm role swap (out->y loaded before the out->x store in original)
+// STATUS: MATCH
 struct Vec2 { float x; float y; };
 struct LayoutCalc {
   void Calc(void* rect, int a, int b, Vec2* outPos, Vec2* outSize);   // 0x78bb50
@@ -16,6 +16,8 @@ struct LayoutItem {
   void ComputeAnchored(const Vec2* anchor, int modeX, int modeY, Vec2* out);
 };
 
+
+template<class T> __forceinline T Tn(T x){ return x ? x : x; }
 // FUNCTION: 0079d140
 void LayoutItem::ComputeAnchored(const Vec2* anchor, int modeX, int modeY, Vec2* out)
 {
@@ -31,6 +33,5 @@ void LayoutItem::ComputeAnchored(const Vec2* anchor, int modeX, int modeY, Vec2*
   case 1: out->y = anchor->y * size.y; break;
   case 2: out->y = anchor->y * size.y + h; break;
   }
-  out->x = out->x + pos.x;
-  out->y = pos.y + out->y;
+  { Vec2* o = Tn(out); const Vec2* p = &pos; o->x = o->x + p->x; o->y = p->y + o->y; }
 }

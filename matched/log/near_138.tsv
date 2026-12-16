@@ -1,0 +1,3 @@
+0079d140	100.0	111	9	default	improved from 95.5%: tail adds via { Vec2* o = Tn(out); const Vec2* p = &pos; ... } (x?x:x on out + pointer to pos) fixed out->y hoist/xmm roles
+008fb780	95.5	450	9	default	unchanged: GetPose vcall vptr load still before arg pushes; ~140 sink variants (x?x:x on e/g/key/args, forceinline helpers incl. ptr->ref body, ret/param types, decl order) no change
+006fc4b0	100.0	155	11	default	improved from 95.5%: Tn(x?x:x) on s = Tn((float)sqrt(..)) and inline normalize in 180 branch: inv = Tn((float)(1.0/r.Length())); rx = inv*r.x... (fixed mulsd dest + product order)

@@ -1,4 +1,4 @@
-// STATUS: 95.5% Full 1524-byte switch recovered, paired loads and log registers differ
+// STATUS: MATCH
 struct Log {
     int data[3];
     Log(int, const char*);
@@ -152,11 +152,11 @@ void Game::handleStatusChange(Change* event) {
     case 1: {
         file = event->file;
         reference = event->reference;
-        map = event->map;
-        resource = event->resource;
+        { Pair t = event->map; map = t; }
+        { Pair t = event->resource; resource = t; }
         changed = true;
         static Log* logger0;
-        Log* p = logger0;
+        Log* p = *(Log* volatile*)&logger0;
         if (!p) {
             lockLog();
             p = logger0;
@@ -172,12 +172,12 @@ void Game::handleStatusChange(Change* event) {
         break;
     }
     case 5:
-        current = event->resource;
+        { Pair t = event->resource; current = t; }
         break;
     case 14:
-        ids[0] = event->ids[0];
-        ids[1] = event->ids[1];
-        ids[2] = event->ids[2];
+        { Pair t = event->ids[0]; ids[0] = t; }
+        { Pair t = event->ids[1]; ids[1] = t; }
+        { Pair t = event->ids[2]; ids[2] = t; }
         break;
     case 2: {
         state = event->state;

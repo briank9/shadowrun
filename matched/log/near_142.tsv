@@ -1,0 +1,3 @@
+0060c190	100.0	23	2	default	improved from 95.2%: Node* n = (Node*)tbl + idx; per store in its own block flips SIB order
+00633a50	100.0	15	2	default	improved from 95.2%: return !IsSent(); with inline bool IsSent() { return a == 0 && b == K; }
+00668dd0	100.0	27	3	default	improved from 95.2%: lazy-log global declared static (and read after Set) lets the param load go first

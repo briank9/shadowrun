@@ -1,8 +1,12 @@
-// STATUS: 95.4% only the three dir*inv mulsd pick inv's xmm copy as dest (original: the dir component); all orders/forms tried
+// STATUS: MATCH
 #include <math.h>
 extern "C" __declspec(dllimport) void* __stdcall DecodePointer(void* p);
 
-struct Vec3 { float x, y, z; };
+extern const float g_one;
+struct Vec3 { float x, y, z;
+  float Length() const { return (float)sqrt(x * x + y * y + z * z); }
+};
+__forceinline void SubP(Vec3* r, const Vec3* a, const Vec3* b) { r->x = a->x - b->x; r->y = a->y - b->y; r->z = a->z - b->z; }
 struct Mat34 { float m[12]; };
 struct __declspec(align(16)) Ray { Vec3 dir; float len; Vec3 origin; };
 struct HitInfo { int a, b; };
@@ -38,10 +42,8 @@ void PixelStorm::GlowRenderer::vf14(Particle* part, float* data, UpdateCtx* ctx,
         o.y = m->m[1] * p->x + m->m[4] * p->y + m->m[7] * p->z + m->m[10];
         o.z = m->m[2] * p->x + m->m[5] * p->y + m->m[8] * p->z + m->m[11];
         Vec3 d;
-        d.x = eye->x - o.x;
-        d.y = eye->y - o.y;
-        d.z = eye->z - o.z;
-        float len = (float)sqrt(d.x * d.x + d.y * d.y + d.z * d.z);
+        SubP(&d, eye, &o);
+        float len = d.Length();
         float inv = g_one / len;
         Vec3 n;
         n.x = d.x * inv;

@@ -1,4 +1,4 @@
-// STATUS: 95.4% only scheduling: original loads o->id halves before push 0 and stores o to its slot after the pushes (likely LTCG)
+// STATUS: 96.6% named 64-bit id + late o store fixes the scheduling, but scratch regs after it rotate one step (hi/lo ecx/edx swapped)
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
@@ -87,6 +87,8 @@ struct ObjList {
   }
 };
 
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 // FUNCTION: 0049cae0
 bool HashTable_RehashBuckets(int* counter, ObjList* out) {
   Obj* o;
@@ -95,8 +97,10 @@ bool HashTable_RehashBuckets(int* counter, ObjList* out) {
   Guard g(g_cache);
   while (g.it != g.c->head) {
     unsigned& h = g.Next();
-    o = Resolve(&g_HandleTable[h & 0xffff], h);
-    if (o->id % 0x133 == old)
+    Obj* r = Resolve(&g_HandleTable[h & 0xffff], h);
+    unsigned __int64 id = r->id;
+    o = r;
+    if (id % 0x133 == old)
       out->push_back(o);
   }
   return out->size != 0;

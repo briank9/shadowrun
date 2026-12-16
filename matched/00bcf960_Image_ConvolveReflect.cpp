@@ -1,4 +1,4 @@
-// STATUS: 95.4% XMM registers and conversion order differ in the accumulation, real size 481 (TSV 474)
+// STATUS: MATCH
 struct Kernel {
   float* data;
   int width, height;
@@ -38,11 +38,7 @@ void Image_ConvolveReflect(float* dst, const float* src, int height, int width,
             sum += src[(layer * height + row) * width + col] * weight;
           }
         }
-        if (sum < 0.0f)
-          sum = 0.0f;
-        else if (sum > 1.0f)
-          sum = 1.0f;
-        dst[(layer * height + y) * width + x] = sum;
+        dst[(layer * height + y) * width + x] = sum < 0.0f ? 0.0f : (sum > 1.0f ? 1.0f : sum);
       }
     }
   }
