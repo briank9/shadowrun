@@ -10571,8 +10571,7 @@ address	name	size	file
 0062fea0	Callback_RunOnce	24	Shadowrun_exe_0021.c
 0062ff00	Str_CopyWideName32	44	Shadowrun_exe_0021.c
 0062ff40	Class_ResetPendingState	146	Shadowrun_exe_0021.c
-0062ffe0	Audio_FindSlotForObject	129	Shadowrun_exe_0021.c
-00630061	sr::MultipassSnapshot::vf07	72	Shadowrun_exe_0021.c
+0062ffe0	Audio_FindSlotForObject	201	Shadowrun_exe_0021.c
 006300b0	Sound_FindSlotForSource	194	Shadowrun_exe_0021.c
 00630180	Netlib::UserIdentifier::ctor_dtor	203	Shadowrun_exe_0021.c
 00630250	Netlib::UserIdentifier::ctor_dtor	187	Shadowrun_exe_0021.c
