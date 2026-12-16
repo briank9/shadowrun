@@ -1,4 +1,4 @@
-// STATUS: MATCH
+// STATUS: 33.3% (partial; header was wrongly MATCH)
 // FLAGS: /O2 /Oy- /Gy /GS-
 // Thunk_ForwardVCall18A: forwards two cdecl arguments to Wrap_VCall18B (not a real thunk: it has a frame).
 void __cdecl Wrap_VCall18B(int a, int b);

@@ -1,4 +1,4 @@
-// STATUS: MATCH
+// STATUS: 82.4% (partial; header was wrongly MATCH)
 int __stdcall FindMatching_8588d0(void* self, int key);
 
 struct Holder {

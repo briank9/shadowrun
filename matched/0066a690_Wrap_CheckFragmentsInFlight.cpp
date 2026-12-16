@@ -1,4 +1,4 @@
-// STATUS: MATCH
+// STATUS: 15.4% (partial; header was wrongly MATCH)
 struct NetSub { void CheckFragmentsInFlight(int a, int b, int c); };
 struct NetWrap { char pad_0[0x48]; void CheckFragmentsInFlight_Fwd(int a, int b, int c); };
 

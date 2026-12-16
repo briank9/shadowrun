@@ -1,4 +1,4 @@
-// STATUS: MATCH
+// STATUS: 41.1% (partial; header was wrongly MATCH)
 void __stdcall Obj_SetParamsAndEnable(int a, int b, int c, float d, float e);
 
 struct St {

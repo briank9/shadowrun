@@ -1,4 +1,4 @@
-// STATUS: MATCH
+// STATUS: 70.0% (partial; header was wrongly MATCH)
 void Pool_AllocAndCopyRecords(int a, int b, int lo, int hi);
 
 // FUNCTION: 00553f60

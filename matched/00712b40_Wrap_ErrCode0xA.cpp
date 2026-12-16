@@ -1,4 +1,4 @@
-// STATUS: MATCH
+// STATUS: 35.0% (partial; header was wrongly MATCH)
 // FLAGS: /O1 /Gy
 void bad_alloc_ctor_dtor(int a, int b, int c, int d);
 

@@ -1,4 +1,4 @@
-// STATUS: MATCH
+// STATUS: 91.2% (partial; header was wrongly MATCH)
 void __stdcall BitStream_ReadBitsChecked(int v, int nbits);
 void __stdcall Bitstream_WriteBits(int v, int nbits);
 

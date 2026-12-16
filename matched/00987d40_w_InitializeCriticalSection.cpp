@@ -1,4 +1,4 @@
-// STATUS: MATCH
+// STATUS: 8.1% (partial; header was wrongly MATCH)
 // FUNCTION: 00987d40
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
 

@@ -1,4 +1,4 @@
-// STATUS: MATCH
+// STATUS: 75.9% (partial; header was wrongly MATCH)
 struct HashTableFind {
     int FindValue(void* key, int zero);
 };

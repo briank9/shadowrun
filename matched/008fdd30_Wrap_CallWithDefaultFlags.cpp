@@ -1,4 +1,4 @@
-// STATUS: MATCH
+// STATUS: 77.5% (partial; header was wrongly MATCH)
 // FLAGS: /O2 /Gy /EHsc
 extern int g_01102150;
 void __stdcall Geom_BuildSpriteQuad(int a, void* b, int c, int d, int e, int f, float g);

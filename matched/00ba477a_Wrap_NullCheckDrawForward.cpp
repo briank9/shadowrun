@@ -1,4 +1,4 @@
-// STATUS: MATCH
+// STATUS: 17.1% (partial; header was wrongly MATCH)
 // FLAGS: /O1 /Gy
 int __stdcall Gfx_ForwardWithDeviceRetry(int a, int b, int c);
 

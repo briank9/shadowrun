@@ -1,4 +1,4 @@
-// STATUS: MATCH
+// STATUS: 8.7% (partial; header was wrongly MATCH)
 struct SrVoiceDataPipe {
     char pad_0[4];
     char* table;       // +0x4

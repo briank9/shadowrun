@@ -1,4 +1,4 @@
-// STATUS: MATCH
+// STATUS: 35.7% (partial; header was wrongly MATCH)
 // FUNCTION: 004af720
 struct Inner {
     char pad_0[0x34];

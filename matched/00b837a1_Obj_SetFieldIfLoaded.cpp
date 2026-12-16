@@ -1,4 +1,4 @@
-// STATUS: MATCH
+// STATUS: 22.2% (partial; header was wrongly MATCH)
 // FUNCTION: 00b837a1
 int __stdcall WideString_AssignCopy(int s);
 struct Obj {

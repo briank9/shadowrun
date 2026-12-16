@@ -1,4 +1,4 @@
-// STATUS: MATCH
+// STATUS: 64.5% (partial; header was wrongly MATCH)
 extern int g_default_a;
 extern int g_default_b;
 struct Cond {

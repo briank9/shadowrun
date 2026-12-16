@@ -1,4 +1,4 @@
-// STATUS: MATCH
+// STATUS: 20.0% (partial; header was wrongly MATCH)
 // FLAGS: /O2 /Gy
 struct MsgTarget {
   virtual void f0();
