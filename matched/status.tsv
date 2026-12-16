@@ -5397,7 +5397,7 @@ matched/00514f90_Mat4_TransformPoseQuat.cpp	d2512f950f73	00514f90	Mat4_Transform
 matched/00515230_Adept_RootJointElement_ctor_dtor.cpp	b73ad3a89c9d	00515230	Adept::RootJointElement::ctor_dtor	100.0	255
 matched/00515360_Adept_RootJointElement_vf13.cpp	064d61a82856	00515360	Adept::RootJointElement::vf13	51.7	602
 matched/005156a0_Xform_UpdateWorldMatrix.cpp	aa66735c02a3	005156a0	Xform_UpdateWorldMatrix	87.3	1148
-matched/00515b20_Obj_RecomputeWithParentMatrix.cpp	85b9fa7db19b	00515b20	Obj_RecomputeWithParentMatrix	98.3	1214
+matched/00515b20_Obj_RecomputeWithParentMatrix.cpp	0104e029d0bf	00515b20	Obj_RecomputeWithParentMatrix	99.0	1214
 matched/00515fe0_Obj_ResetThreeFieldsFlags.cpp	d146cf6d0538	00515fe0	Obj_ResetThreeFieldsFlags	100.0	56
 matched/00516020_Skel_ComposeBoneMatrices.cpp	3c216dbe5843	00516020	Skel_ComposeBoneMatrices	22.1	1312
 matched/00516540_Skeleton_ComposeBoneTransform.cpp	188e49764074	00516540	Skeleton_ComposeBoneTransform	100.0	1042
@@ -6698,7 +6698,7 @@ matched/00565a20_Obj_CopyStateBlock.cpp	b19042001d29	00565a20	Obj_CopyStateBlock
 matched/00565ae0_Class_ReleaseTableEntry.cpp	3e38da9fc602	00565ae0	Class_ReleaseTableEntry	100.0	148
 matched/00565b80_Obj_SerializeState.cpp	5859bc9ada49	00565b80	Obj_SerializeState	100.0	91
 matched/00565be0_Adept_WeaponElement_vf16.cpp	dc550ff1a13b	00565be0	Adept::WeaponElement::vf16	100.0	120
-matched/00565c60_Adept_ChoppedElement_vf17.cpp	679ae1e1af12	00565c60	Adept::ChoppedElement::vf17	97.4	1549
+matched/00565c60_Adept_ChoppedElement_vf17.cpp	5058ea7ab58c	00565c60	Adept::ChoppedElement::vf17	98.0	1549
 matched/00566270_Adept_JointElement_vf18.cpp	23d7495ab81d	00566270	Adept::JointElement::vf18	100.0	455
 matched/00566440_Global_ReleaseObj01279b38.cpp	392d21c23df7	00566440	Global_ReleaseObj01279b38	100.0	29
 matched/00566470_GetScaleOrDefault.cpp	ba42f14c3656	00566470	GetScaleOrDefault	100.0	25
@@ -11848,7 +11848,7 @@ matched/006a5bf0_Class_SetResourceRefs.cpp	cf2266e600d3	006a5bf0	Class_SetResour
 matched/006a5c30_PixelStorm_Event_vf4D.cpp	b5945eff45a5	006a5c30	PixelStorm::Event::vf4D	98.6	1209
 matched/006a65b0_PixelStorm_Event_vf4E.cpp	00aafea3469d	006a65b0	PixelStorm::Event::vf4E	100.0	959
 matched/006a6d30_PixelStorm_Event_vf4F.cpp	9d772668e214	006a6d30	PixelStorm::Event::vf4F	92.9	1038
-matched/006a7550_Math_TransformVecBlock.cpp	6f886ff781aa	006a7550	Math_TransformVecBlock	98.4	4708
+matched/006a7550_Math_TransformVecBlock.cpp	9699b1679e81	006a7550	Math_TransformVecBlock	99.2	4708
 matched/006a87c0_Transform_MultiplyAffine3x4.cpp	e59788525704	006a87c0	Transform_MultiplyAffine3x4	100.0	1056
 matched/006a8be0_Physics_RayCastAlongDirection.cpp	17dc3f5b3bef	006a8be0	Physics_RayCastAlongDirection	100.0	711
 matched/006a8eb0_Handle_IsValidAndOpen.cpp	5817f023f3ac	006a8eb0	Handle_IsValidAndOpen	100.0	110
@@ -15073,7 +15073,7 @@ matched/007ae3d0_sr_Biped_vf77.cpp	89f41831535f	007ae3d0	sr::Biped::vf77	100.0	1
 matched/007ae460_Obj_IsTypeEligible.cpp	4a8b81c32056	007ae460	Obj_IsTypeEligible	100.0	102
 matched/007ae4d0_Order_TickAndSpawnEvent.cpp	08ccf10434ae	007ae4d0	Order_TickAndSpawnEvent	100.0	365
 matched/007ae640_sr_Biped_vf6E.cpp	8992e5535b73	007ae640	sr::Biped::vf6E	100.0	160
-matched/007ae6e0_sr_Biped_vfBB.cpp	4e101dc0ce71	007ae6e0	sr::Biped::vfBB	96.9	945
+matched/007ae6e0_sr_Biped_vfBB.cpp	eb1f389cb962	007ae6e0	sr::Biped::vfBB	100.0	945
 matched/007aeaa0_Sum_ListFloatField8.cpp	923a9f7e723d	007aeaa0	Sum_ListFloatField8	100.0	69
 matched/007aeaf0_sr__Biped__vf44.cpp	04b8a7a2cb59	007aeaf0	sr::Biped::vf44	100.0	253
 matched/007aebf0_sr__Biped__vf4B.cpp	4ae49aaebc5a	007aebf0	sr::Biped::vf4B	100.0	83
@@ -15186,7 +15186,7 @@ matched/007b91c0_sr_Biped_vf01.cpp	9e8461f361e4	007b91c0	sr::Biped::vf01	100.0	1
 matched/007b97d0_sr_Biped_vf2C.cpp	90a04c8bf0b7	007b97d0	sr::Biped::vf2C	28.9	4834
 matched/007bab40_sr_Biped_vf15.cpp	256a1f57b504	007bab40	sr::Biped::vf15	100.0	359
 matched/007bacb0_sr_Biped_vf75.cpp	de7cc14b95e7	007bacb0	sr::Biped::vf75	62.0	1325
-matched/007bb1e0_sr_Biped_vfBF.cpp	a87c9f02a099	007bb1e0	sr::Biped::vfBF	96.8	1333
+matched/007bb1e0_sr_Biped_vfBF.cpp	9395fc639451	007bb1e0	sr::Biped::vfBF	97.1	1333
 matched/007bb8c0_Vector_IndexOfPointer16.cpp	bdd072adb7af	007bb8c0	Vector_IndexOfPointer16	100.0	68
 matched/007bb910_Vec1c_AssignCopy.cpp	27fb3f9971f0	007bb910	Vec1c_AssignCopy	37.5	640
 matched/007bbe00_Vec16_PushBack.cpp	3598c9601db2	007bbe00	Vec16_PushBack	100.0	110
