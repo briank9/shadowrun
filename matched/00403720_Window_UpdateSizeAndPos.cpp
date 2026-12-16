@@ -1,4 +1,4 @@
-// STATUS: 99.5% only the load order of g_pos.x/y before the final compare differs (x,y vs original y,x; same regs)
+// STATUS: MATCH
 #include <windows.h>
 
 struct Window {
@@ -68,8 +68,10 @@ void Window_UpdateSizeAndPos() {
     ComputeSize(&g_win.h, &g_pos.x, &g_pos.y, &g_win.w, g_b2);
     if (w) {
       Sz ns = g_win;
-      Pt np = g_pos;
-      if (os.h != ns.h || os.w != ns.w || op.x != np.x || op.y != np.y)
+      Pt np;
+      np.y = g_pos.y;
+      np.x = g_pos.x;
+      if (os.h != ns.h || os.w != ns.w || op.x != np.x || op.y != g_pos.y)
         w->Window_SetClipAndFullscreen(np.x, np.y, ns.w, ns.h, 0, g_b1, g_b2, 0);
     }
   } else {

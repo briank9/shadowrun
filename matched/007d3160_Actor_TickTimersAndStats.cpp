@@ -1,4 +1,4 @@
-// STATUS: 99.5% XMM1 and XMM2 assignments differ for the first color component.
+// STATUS: MATCH
 struct Pair {
     int a, b;
     bool operator==(const Pair& o) const { return a == o.a && b == o.b; }
@@ -34,7 +34,8 @@ struct OverlayRef { int id; Overlay* Lookup(); };
 struct State { char pad[0x34]; int type; };
 struct StateInfo { char pad[0x64]; State* state; };
 
-inline float Clamp(float value, float low, float high) {
+inline float Clamp(const float& input, float low, float high) {
+    float value = input;
     if (value < low) value = low;
     else if (value > high) value = high;
     return value;
@@ -86,7 +87,8 @@ void Actor::Actor_TickTimersAndStats(Target* target, float dt)
 {
     if (!enabled || target->handle == g_none)
         return;
-    float level = alpha - target->decay * dt;
+    const float& decay = target->decay;
+    float level = alpha - decay * dt;
     alpha = level;
     if (level < 0.0f)
         level = 0.0f;
@@ -109,7 +111,7 @@ void Actor::Actor_TickTimersAndStats(Target* target, float dt)
     Overlay* ov = overlay.Lookup();
     if (ov) {
         if (alpha > 0.0f) {
-            float scale = Clamp(alpha, 0.0f, 1.0f);
+            const float& scale = Clamp(alpha, 0.0f, 1.0f);
             __declspec(align(16)) Vec4 color = target->color * scale;
             ov->SetColor(color);
             ov->SetFlags(0x400);

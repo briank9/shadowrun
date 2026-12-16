@@ -1,4 +1,4 @@
-// STATUS: 99.4% only diff: original loads m->repl into eax, ours into edx (tried nested if, helper, iterator class, next-local, continue form)
+// STATUS: MATCH
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -23,6 +23,7 @@ struct Msg {
     char done;                                   // +0x1b0
     char pad_1b1[0xb04 - 0x1b1];
     Repl* repl;                                  // +0xb04
+    Repl* GetReplication() const { return repl; }
     void Start();                                // 0x659d70
 };
 struct Node {
@@ -52,6 +53,7 @@ struct NetMig {
     int state;                                   // +0xf60
     int pad_f64;
     TimeStamp stateTime;                         // +0xf68
+    MigInfo* GetMigration() const { return mig; }
     void StepStopWait();
 };
 
@@ -63,10 +65,10 @@ void NetMig::StepStopWait()
     while (n != (Node*)&s->endMark) {
         Msg* m = n->msg;
         n = n->next;
-        if (!m->done && m->repl->started == 0)
+        if (!m->done && m->GetReplication()->started == 0)
             m->Start();
     }
-    mig->active = 0;
+    GetMigration()->active = 0;
     state = 6;
     TimeStamp t;
     w_timeGetTime(&t);

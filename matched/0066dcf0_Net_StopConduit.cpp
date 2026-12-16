@@ -1,4 +1,4 @@
-// STATUS: 99.5% state reload for the sp: log goes to eax, original uses ecx (register choice only)
+// STATUS: MATCH
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -9,8 +9,6 @@ struct LogObj {
     int level;                                   // +8
     void Assign(int, const char*);               // 0x633920
     LogObj(int a, const char* n) { Assign(a, n); }
-    LogCfg* Cfg() const { return cfg; }
-    bool On() const { return level >= cfg->level; }
 };
 void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);
 
@@ -18,32 +16,15 @@ extern LogObj* g_srmLog;                         // 0x17b7950
 extern LogObj* g_conduitLog;                     // 0x17b793c
 extern const char* g_stopReasons[];              // 0x10fc9e0
 
-__forceinline LogObj* SrmLog()
-{
-    LogObj* p = g_srmLog;
-    if (p == 0) {
-        GetCS()->Enter();
-        p = g_srmLog;
-        if (p == 0) {
-            static LogObj s(1, "srm:conduit");
-            p = &s;
-            g_srmLog = p;
-        }
-        GetCS()->Leave();
-    }
-    return p;
-}
-
-__forceinline void LogSp(LogObj* p, int st, int why)
-{
-    Log_FormatMessage(p, "sp:%d,%d", why, st);
-}
-
 struct Buffer16K { void Reset(); };              // 0x66a600
 
 struct Session;
 struct Owner { char pad_0[0xca8]; Session* active; };
-struct Session { char pad_0[0x44]; Owner* owner; };
+struct Session {
+    char pad_0[0x44];
+    Owner* owner;
+    Owner* GetOwner() const { return owner; }
+};
 
 struct Conduit {
     virtual void BuildName();
@@ -69,7 +50,8 @@ void Conduit::Stop(int why)
         if (state == 1)
             drops++;
         SetConnectionState(0);
-        if (session->owner->active != 0 && session->owner->active == session) {
+        Session* current = session->GetOwner()->active;
+        if (current && current == session) {
             p = g_srmLog;
             if (p == 0) {
                 GetCS()->Enter();
@@ -81,9 +63,9 @@ void Conduit::Stop(int why)
                 }
                 GetCS()->Leave();
             }
-            int lv = p->Cfg()->level;
+            int lv = p->cfg->level;
             if (p->level >= lv)
-                LogSp(p, state, why);
+                Log_FormatMessage(p, "sp:%d,%d", why, state);
         }
     }
     p = g_conduitLog;

@@ -1,4 +1,4 @@
-// STATUS: 99.5% Real size 1486 (TSV 1477). First speaker label concatenation and dispatch use different scratch registers.
+// STATUS: MATCH
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
@@ -31,6 +31,7 @@ template<class T> struct Array {
 template<class T> struct Vec {
     int count, reserved;
     Array<T> items;
+    unsigned Count() const { return count; }
     T& operator[](int i) { return items.data[i]; }
     __forceinline void SetSize(int n) {
         if (n > reserved) reserved = n;
@@ -81,6 +82,7 @@ struct Speaker {
     char pad21b[6];
     bool hidden;
     WStr name;
+    const WStr& Name() const { return name; }
 };
 #pragma pack(pop)
 struct Cache {};
@@ -123,7 +125,7 @@ void Pool::RebalanceChannels() {
                     speakers.RemoveAt(index);
                     slots.RemoveAt(index);
                     if (index == 0 && slot == 0) {
-                        WStr label = WStr(L"%[speaker]") + speaker->name;
+                        WStr label = WStr(L"%[speaker]") + speaker->Name();
                         Dispatch(speaker, 3, label, 0, -1.0);
                     }
                 }
@@ -144,7 +146,7 @@ void Pool::RebalanceChannels() {
                     }
                     WStr label = WStr(L"%[speaker]") + p->name;
                     Dispatch(p, 3, label, 1, -1.0);
-                    if (i != speakers.count - 1) --cur;
+                    if (i != speakers.Count() - 1) --cur;
                 } else {
                     speakers.RemoveAt(i);
                     --i;

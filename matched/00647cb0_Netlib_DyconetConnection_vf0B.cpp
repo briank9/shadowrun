@@ -1,4 +1,4 @@
-// STATUS: 99.5% only `lea ecx,[ecx+g_hives]` vs our `add ecx,g_hives` differs (LTCG-only shape)
+// STATUS: MATCH
 struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };
 struct IAlloc { virtual void f0(); virtual void f1(); virtual void f2(); virtual void* Alloc(unsigned sz, Tag t); virtual void Free(void* p, Tag t); };
 extern IAlloc* g_alloc;
@@ -16,11 +16,16 @@ struct DyconetHive {
   static void* operator new(unsigned sz) { IAlloc* al = g_alloc; return al->Alloc(sz, Tag(0x43)); }
   static void operator delete(void* p) { IAlloc* al = g_alloc; al->Free(p, Tag(0x43)); }
 };
-struct HiveSlot { char d[0xab020]; };
-struct HiveTab { HiveSlot s[1]; };
+struct HiveSlot {
+  char d[0xab020];
+  void SetPendingParam(DyconetConnection* c); // 0x667200
+};
+struct NetworkAddress {
+  char pad_0[0x15198];
+  HiveSlot slots[4]; // 0x128f1d8, see 0x631e90
+};
 struct NetSlot { char d[0x4c8]; };
-extern HiveTab g_hiveTab;
-__forceinline HiveSlot* GetHive(const int& i) { return &g_hiveTab.s[i]; }
+extern NetworkAddress g_networkAddress;  // 0x127a040
 extern NetSlot g_netSlots[];
 struct Ref { DyconetConnection* p; Ref(DyconetConnection* x) : p(x) {} };
 struct ConnList { __declspec(noalias) void PushBack(const Ref& c); };
@@ -28,7 +33,6 @@ extern ConnList* g_connList;
 struct Timer { int d; void SetFrequency(int hz); };
 __forceinline DyconetHive* CreateHive() { return new DyconetHive(); }
 __forceinline void Register(DyconetConnection* c) { g_connList->PushBack(Ref(c)); }
-void __stdcall Obj_SetPendingParam(DyconetConnection* c);
 
 struct DyconetConnection {
   void* vt;
@@ -79,8 +83,8 @@ void DyconetConnection::vf0B(int* a, int* b, int* c, int d, int slot)
   f_c = *b;
   f_10 = *c;
   f_718 = d;
-  hiveSlot = GetHive(slot);
-  Obj_SetPendingParam(this);
+  hiveSlot = &g_networkAddress.slots[slot];
+  hiveSlot->SetPendingParam(this);
   netSlot = &g_netSlots[slot];
   Register(this);
   DyconetHive* h = CreateHive();
