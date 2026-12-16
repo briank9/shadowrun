@@ -1,18 +1,19 @@
-// STATUS: 97.9% first flag xor interchanges source and destination operands
+// STATUS: MATCH
 #include <new>
+#include <intrin.h>
+#pragma intrinsic(_ReadWriteBarrier)
 struct Record {
-    volatile int value;
+    int value;
     unsigned a : 1;
     unsigned b : 1;
     unsigned c : 1;
     unsigned d : 1;
+    static __forceinline void Copy(Record* pd, const Record* ps) { Record& dd = *pd; const Record& s = *ps; dd.a = s.a; dd.b = s.b; dd.c = s.c; dd.d = s.d; }
     Record(const Record& rhs) {
         a = b = c = d = 0;
         value = rhs.value;
-        a = rhs.a;
-        b = rhs.b;
-        c = rhs.c;
-        d = rhs.d;
+        _ReadWriteBarrier();
+        Copy(this, &rhs);
     }
 };
 

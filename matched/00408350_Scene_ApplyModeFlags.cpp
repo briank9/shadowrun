@@ -1,4 +1,4 @@
-// STATUS: 97.9% Register choice differs for argument loaded before apply
+// STATUS: MATCH
 struct Scene;
 struct Methods {
     void* pad[10];
@@ -7,14 +7,13 @@ struct Methods {
 struct Scene {
     Methods* methods;
     char pad[0x30];
-    volatile int a, b;
+    int a, b;
 };
-struct Options { char pad[0x3C]; bool value; };
+struct Options { char pad[0x3C]; bool value; void InitTables(int, int, int, int); };
 extern Scene* scene;
-extern Options* volatile options;
+extern Options* options;
 extern volatile bool first, second;
 extern bool enabled, pending;
-extern void __stdcall apply(int, int, int, int);
 
 // FUNCTION: 00408350
 bool Scene_ApplyModeFlags(bool a, bool b, int arg, int, int, bool enable, bool ready, bool flag) {
@@ -28,6 +27,6 @@ bool Scene_ApplyModeFlags(bool a, bool b, int arg, int, int, bool enable, bool r
     int y = current->b;
     Options* opts = options;
     opts->value = flag;
-    apply(0, x, y, arg);
+    opts->InitTables(0, x, y, arg);
     return pending = !ready;
 }
