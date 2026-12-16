@@ -12495,6 +12495,7 @@ matched/006dfea0_Global_ReleaseInstance_006dfea0.cpp	ff10e9ab5fec	006dfea0	Globa
 matched/006dfed0_Obj_ResetStateFour.cpp	966314ae5123	006dfed0	Obj_ResetStateFour	100.0	30
 matched/006dff00_BotPlayer_InitFromParams.cpp	9c4d7f8ac762	006dff00	BotPlayer_InitFromParams	100.0	57
 matched/006dff50_std_bad_alloc_ctor_dtor.cpp	24f146d75f81	006dff50	std::bad_alloc::ctor_dtor	100.0	250
+matched/006e0050_PixelStorm_Trail_vf11.cpp	56111b7dc55a	006e0050	PixelStorm::Trail::vf11	62.4	1049
 matched/006e0470_Skin_ApplyBoneTransform.cpp	e62c01a56caa	006e0470	Skin_ApplyBoneTransform	100.0	896
 matched/006e07f0_Singleton_Release019421b0.cpp	3f3182f844c2	006e07f0	Singleton_Release019421b0	100.0	29
 matched/006e0820_PixelStorm_HighCapacityEmitterRibbonBone_vf0F.cpp	7fe95e16c447	006e0820	PixelStorm::HighCapacityEmitterRibbonBone::vf0F	100.0	29
@@ -24551,6 +24552,7 @@ matched/00b8fd72_Ring_PrevIndex.cpp	0c2638622ae1	00b8fd72	Ring_PrevIndex	100.0	2
 matched/00b8fd8f_Array_NextIndexOrMinusOne.cpp	17e54aa25be7	00b8fd8f	Array_NextIndexOrMinusOne	40.6	30
 matched/00b8fdad_Obj_FindContainingRectIndex.cpp	9ca9fef43001	00b8fdad	Obj_FindContainingRectIndex	100.0	92
 matched/00b8fe09_Thunk_BuildTransformMatrix.cpp	b501a97ae711	00b8fe09	Thunk_BuildTransformMatrix	100.0	25
+matched/00b8fe22_Xui_ApplyTransformMode.cpp	6b293e89b34d	00b8fe22	Xui_ApplyTransformMode	100.0	491
 matched/00b9000d_Stream_ResolveBufferState.cpp	d1b577c7f2d9	00b9000d	Stream_ResolveBufferState	100.0	274
 matched/00b9011f_Obj_HandleMessageWithTls.cpp	f89a9b1f7087	00b9011f	Obj_HandleMessageWithTls	91.2	1712
 matched/00b907cf_Singleton_GetDataBlock.cpp	6d512e58a0b8	00b907cf	Singleton_GetDataBlock	100.0	48
