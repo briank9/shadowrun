@@ -1,4 +1,4 @@
-// STATUS: 98.5% Obj::operator= deep copy; only the first bitfield copy differs: ours hoists the dst [+0x64] load above the f61/f68 stores (xor order dst^src vs src^dst)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -89,7 +89,7 @@ Obj& Obj::operator=(const Obj& o)
   f60 = o.f60;
   f61 = o.f61;
   f68 = o.f68;
-  bit0 = o.bit0;
+  { Obj& d = *this; d.bit0 = o.bit0; }
   bit1 = o.bit1;
   bit2 = o.bit2;
   bit3 = o.bit3;

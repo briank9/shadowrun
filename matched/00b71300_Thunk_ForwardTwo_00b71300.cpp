@@ -1,6 +1,6 @@
-// STATUS: 98.4% frame is 0x2c bytes (original sub esp,0x1c): the aligned local is padded to 32 bytes
+// STATUS: MATCH
 struct Sweep {
-  int v[7];
+  int v[4];
   void Apply(int a, int b);
 };
 

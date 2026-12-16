@@ -1,0 +1,3 @@
+00b71300	100.0	120	2	default	improved from 98.4%: aligned local is 16 bytes (int v[4]), not 28 - frame 0x1c
+005fc7d0	100.0	300	2	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 98.5%: first bitfield copy through a ref to this ({ Obj& d = *this; d.bit0 = o.bit0; }) - sink.py found it
+00793ac0	98.5	1500	8	default	unchanged: only diff is the inlined vec94 (vector<vector<int>>) dtor loop - original strength-reduces the IV to &v->first (lea edi,[eax+4] ... lea eax,[edi-4]; cmp eax,ebp) plus g_heap reg naming after it; ~90 sink variants (loop forms, ref/ptr helpers, member sub-object, IntStore at +4, free-arg locals) and ltcg.py all give identical code - dead end
