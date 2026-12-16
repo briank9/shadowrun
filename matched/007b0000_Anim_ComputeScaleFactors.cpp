@@ -1,4 +1,4 @@
-// STATUS: 97.9% only the prologue push ebx is scheduled after the first e.obj store/handle reload instead of before
+// STATUS: MATCH
 struct Obj {
   char pad_0[0x5b8];
   float sy;          // +0x5b8
@@ -64,10 +64,22 @@ struct Anim {
   void Anim_ComputeScaleFactors(float* outX, float* outY);
 };
 
+__forceinline Obj* R1(HandleEntry<Obj>* p, const unsigned& h) {
+  volatile HandleEntry<Obj>* q = p;
+  Obj* o = q->obj; unsigned t = q->tag;
+  HandleEntry<Obj> e;
+  e.obj = o;
+  unsigned hh = h;
+  *(volatile unsigned*)&e.tag = t;
+  unsigned __int64 a = *(volatile unsigned*)&e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return *(Obj* volatile*)&e.obj;
+  return 0;
+}
 // FUNCTION: 007b0000
 void Anim::Anim_ComputeScaleFactors(float* outX, float* outY)
 {
-  Obj* o = Resolve(&g_HandleTable[h.h & 0xffff], h.h);
+  Obj* o = R1(&g_HandleTable[h.h & 0xffff], h.h);
   float s = 1.0f;
   if (!(f > 0.05))
     s = (1.0 - blend) * o->a + o->b * blend;

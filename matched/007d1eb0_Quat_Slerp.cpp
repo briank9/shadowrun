@@ -1,4 +1,4 @@
-// STATUS: 97.9% Dot product schedule and XMM registers differ for z and w. Slerp and normalization match.
+// STATUS: MATCH
 #include <math.h>
 
 extern const float g_zero;
@@ -20,9 +20,12 @@ struct __declspec(align(16)) Quat {
 Quat& Quat::Slerp(const Quat& a, const Quat& b, float t)
 {
     Quat q;
-    double first = (double)b.x * a.x;
-    double xy = first + b.y * a.y;
-    float dot = xy + b.z * a.z + b.w * a.w;
+    const Quat* pa = &a; const Quat* pb = &b;
+    double d = (double)b.x * a.x;
+    d += b.y * pa->y;
+    d += pb->z * pa->z;
+    d += b.w * a.w;
+    float dot = d;
     if (dot < g_zero) {
         dot = -dot;
         q.x = -b.x;
