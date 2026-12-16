@@ -15,6 +15,10 @@ Self-test 2026-12-05 (clang -target i386-pc-windows-msvc as a stand-in compiler,
   00408300 srPCRenderThread::ctor_dtor (mov [ecx],vftable; jmp base)  -> 100.0%, exit 0  (REL32 masked)
   wrong body (*self = 0)                                              -> 42.9%, exit 1   (reloc-site mismatch caught)
 
+sweep.py (maintainers): try a fix on a whole family of partial files at once - every file's unchanged
+source and fixed versions compile side by side, the best fix is kept only if it beats the unchanged compile
+(`--variants fix.json --grep REGEX --skip-batches <in-progress batches> [--apply]`, see its docstring).
+
 sink.py: score many variants of one matched file with one compiler run (`--variants vars.json`, see its docstring).
 
 cl2005.py: `python3 -I tools/match/cl2005.py src.cpp /O2 /Gy` -> src.obj (real VS2005 RTM cl in the Parallels VM).
