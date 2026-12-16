@@ -1,0 +1,3 @@
+00ba92f6	99.8	600	10	/O1 /Oy- /Gy	unchanged: fail-path ne=e store still takes known-zero ebx not esi; tried ne=e=0, separate zero, join store (gets esi but moves block), forceinline Drop helpers
+00445250	99.8	700	14	default	unchanged: 2nd find() ret temp slot [esp+0x1c] vs 0x20; tried reused/named iterators in blocks, if-condition temps, MIter dtor/copy ctor, forceinline FindIn on one/both finds
+00744090	100.0	500	12	default	improved from 99.8%: blocks a and c hand-written, block b via __forceinline Fix(ItemVec&) flips its lea to [ebx+eax]; real size 809 (TSV 795)

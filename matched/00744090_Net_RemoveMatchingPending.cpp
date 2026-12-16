@@ -1,4 +1,4 @@
-// STATUS: 99.8% only lea base/index order in block b (vector at +0xa8) differs: [eax+ebx] vs original [ebx+eax]; real size 809 (TSV 795)
+// STATUS: MATCH (real size 809, TSV 795)
 struct ObfField { int v; const wchar_t* Decode(); };          // 0x4ea990
 
 struct WS {
@@ -48,6 +48,27 @@ struct Pending {
     void RemoveMatching();
 };
 
+__forceinline void Pending::Fix(ItemVec& v)
+    {
+    int n = v.size();
+    for (int i = 0; i < n; ++i) {
+        if (v[i]->name.IsBlank()) {
+            for (int j = 0; j < count1; ++j) {
+                if (v[i]->key == keys1[j]) {
+                    v[i]->name = vals1[j].Decode();
+                    break;
+                }
+            }
+            for (int j = 0; j < count2; ++j) {
+                if (v[i]->key == keys2[j]) {
+                    v[i]->name = vals2[j].Decode();
+                    break;
+                }
+            }
+        }
+    }
+}
+
 // FUNCTION: 00744090
 void Pending::RemoveMatching()
 {
@@ -70,25 +91,7 @@ void Pending::RemoveMatching()
             }
         }
     }
-    {
-        int n = b.size();
-        for (int i = 0; i < n; ++i) {
-            if (b[i]->name.IsBlank()) {
-                for (int j = 0; j < count1; ++j) {
-                    if (b[i]->key == keys1[j]) {
-                        b[i]->name = vals1[j].Decode();
-                        break;
-                    }
-                }
-                for (int j = 0; j < count2; ++j) {
-                    if (b[i]->key == keys2[j]) {
-                        b[i]->name = vals2[j].Decode();
-                        break;
-                    }
-                }
-            }
-        }
-    }
+    Fix(b);
     {
         int n = c.size();
         for (int i = 0; i < n; ++i) {
