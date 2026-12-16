@@ -1,0 +1,3 @@
+0079c340	96.6	400	22	/O2 /Gy /EHsc /arch:SSE2 /MD	sr::ControlsManager ctor; angle tables as Aim sub-struct with forceinline Init interleaving a[i]/b[i] (91->96.6); EH state-8 store placement + Curve copy SIB swap remain
+00911a70	91.4	311	50	/O2 /Gy /EHsc /arch:SSE2 /MD	sr::HUDBinding::vf0F radial menu draw; std::vector<Sprite*> loops + Draw 0x78ad20 (from HUDHealth sister), DrawSlot(Ang by-value w/ copy ctor); Now() accessor for movsd; literal -1.0f fixes fld scheduling; remaining: loop guard/ebx-edi swap, ws slot, one mul operand order
+006d8170	18.7	174	12	/O2 /Gy /EHsc /arch:SSE2	Basis::BuildFromNormal(const Vec3&,int a,int b,int c) thiscall on Vec3[3]; control flow/branches/stores match, SSE regalloc + early movss g_zero load differ; ltcg.py made it worse (5%)

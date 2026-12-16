@@ -1,0 +1,3 @@
+00522e00	92.9	521	400	/O2 /Gy /EHsc /arch:SSE2 /MD	Adept serializer: 5 Vec<48-byte float elem> reads with version gates; elem = {V4,V4,V3,int pad} with memberwise op=; only Vec#2 copy-loop address reassociation differs
+00695a60	26.2	428	32	/O2 /Gy /EHsc /arch:SSE2	Party GameJoinResponse handler, 9 lazy party log channels (5 OOL Enabled 0x43e760); structure right, frame packing + reg roles differ (score low from misalignment)
+0044bc20	100.0	222	12	/O2 /Gy /EHsc /arch:SSE2	block-scoped String/WString locals pushed to vectors at +0x64 (narrow) and +0x74 (wide); WS dtor nested-if + inline Free form

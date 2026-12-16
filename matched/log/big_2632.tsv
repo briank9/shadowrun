@@ -1,0 +1,3 @@
+00784f30	100.0	430	17	/O2 /Gy /EHsc /arch:SSE2 /MD	sr::srPlayer ctor; inline body like Reset 00784a30; slots = __int64 Handle with v(0) ctor array; 0x2e0/0x2e4 = two 1-int structs with ctors
+008bd9d0	16.9	330	13	/O2 /Gy /EHsc /arch:SSE2	Renderer blur passes (sister of 008befb0); structure matches, D3D vcall vptr/fn register naming eax/edx vs ours edx/ecx everywhere (types/return/flags/ltcg no help)
+0054bab0	17.2	500	9	/O2 /Gy /EHsc /arch:SSE2	quat axis-angle rotate of 3x4 xform + re-orthonormalize; SSE2 product order/slots differ; tick byte counter register-promoted (orig mem RMW)
