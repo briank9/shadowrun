@@ -11639,6 +11639,7 @@ matched/00698540_PCNetwork_PartyInformKickMessage_ctor_dtor.cpp	59c2c055ee83	006
 matched/00698980_Network_OnAuthorityChanged.cpp	b8157ed01400	00698980	Network_OnAuthorityChanged	100.0	1114
 matched/00698ec0_Party_OnLeaderLeft.cpp	b60758efaf5d	00698ec0	Party_OnLeaderLeft	100.0	477
 matched/006990a0_Vector_CopyStride44.cpp	6358fa6f60c9	006990a0	Vector_CopyStride44	100.0	169
+matched/00699150_PCNetwork_PartyConnection_vf06.cpp	ff415ed5e715	00699150	PCNetwork::PartyConnection::vf06	93.6	9639
 matched/0069b760_Netlib_SerializeBitsByState.cpp	838562dbcf99	0069b760	Netlib_SerializeBitsByState	28.6	35
 matched/0069b8a0_PCNetwork_GameUser_ctor_dtor.cpp	172a03c75920	0069b8a0	PCNetwork::GameUser::ctor_dtor	100.0	275
 matched/0069b9c0_Obj_ClearFlags1F1.cpp	5e960fb50d71	0069b9c0	Obj_ClearFlags1F1	100.0	21
@@ -19566,6 +19567,7 @@ matched/008d17e0_sr_Projectile_vf42.cpp	c433a5601b88	008d17e0	sr::Projectile::vf
 matched/008d17f0_sr_Projectile_vf43.cpp	aa06537c91f0	008d17f0	sr::Projectile::vf43	100.0	7
 matched/008d1800_sr_Projectile_vf46.cpp	cefec7c2a6fc	008d1800	sr::Projectile::vf46	100.0	7
 matched/008d1810_sr_Projectile_vf47.cpp	a619b3d7270e	008d1810	sr::Projectile::vf47	100.0	7
+matched/008d1820_Weapon_TestForHit.cpp	e303feaeec6c	008d1820	FUN_008d1820	18.5	9067
 matched/008d3b90_sr_Projectile_vf4C.cpp	c3f030403062	008d3b90	sr::Projectile::vf4C	100.0	1807
 matched/008d42a0_Obj_UpdateStateAndNotify.cpp	413ad30a624a	008d42a0	Obj_UpdateStateAndNotify	100.0	311
 matched/008d43e0_Actor_RefreshStateIfActive.cpp	f4363b84162b	008d43e0	Actor_RefreshStateIfActive	100.0	125
@@ -20459,6 +20461,7 @@ matched/00929240_sr_HUDBuy_vf15.cpp	d3191c4e295f	00929240	sr::HUDBuy::vf15	100.0
 matched/00929250_sr_HUDBuy_vf16.cpp	8ae77813c5f6	00929250	sr::HUDBuy::vf16	100.0	7
 matched/00929290_sr_HUDBuy_ctor_dtor.cpp	8ea3bddee965	00929290	sr::HUDBuy::ctor_dtor	100.0	3859
 matched/0092a1b0_Anim_UpdateRigPositions.cpp	ea240f4efba2	0092a1b0	Anim_UpdateRigPositions	35.7	2154
+matched/0092f040_FUN_0092f040.cpp	5116c36a2a62	0092f040	FUN_0092f040	15.1	9108
 matched/009313f0_Vec_PushBack0x30.cpp	172b60478e8a	009313f0	Vec_PushBack0x30	100.0	142
 matched/00931480_Vec_PushBackStride56.cpp	53ca8333f2c9	00931480	Vec_PushBackStride56	100.0	149
 matched/00931520_Vec_PushBack4.cpp	775195246d70	00931520	Vec_PushBack4	100.0	110

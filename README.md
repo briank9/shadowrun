@@ -5,9 +5,9 @@
 <!-- PROGRESS:START -->
 <p align="center"><a href="docs/PROGRESS.md"><img src="docs/progress.svg?v=21376" width="880" alt="88.17% of functions and 64.63% of code bytes matched"></a></p>
 
-<p align="center"><img alt="functions: 88.17%" src="https://img.shields.io/badge/functions-88.17%25-00e5ff?style=for-the-badge&labelColor=0d1328"> <img alt="code bytes: 64.63%" src="https://img.shields.io/badge/code%20bytes-64.63%25-ff2bd6?style=for-the-badge&labelColor=0d1328"> <img alt="near: 654 at 90-99.9%" src="https://img.shields.io/badge/near-654%20at%2090--99.9%25-ffb02e?style=for-the-badge&labelColor=0d1328"> <img alt="compiler: VS2005 cl.exe" src="https://img.shields.io/badge/compiler-VS2005%20cl.exe-3d7bff?style=for-the-badge&labelColor=0d1328"> <img alt="match: 100% or nothing" src="https://img.shields.io/badge/match-100%25%20or%20nothing-b6ff3b?style=for-the-badge&labelColor=0d1328"></p>
+<p align="center"><img alt="functions: 88.17%" src="https://img.shields.io/badge/functions-88.17%25-00e5ff?style=for-the-badge&labelColor=0d1328"> <img alt="code bytes: 64.63%" src="https://img.shields.io/badge/code%20bytes-64.63%25-ff2bd6?style=for-the-badge&labelColor=0d1328"> <img alt="near: 655 at 90-99.9%" src="https://img.shields.io/badge/near-655%20at%2090--99.9%25-ffb02e?style=for-the-badge&labelColor=0d1328"> <img alt="compiler: VS2005 cl.exe" src="https://img.shields.io/badge/compiler-VS2005%20cl.exe-3d7bff?style=for-the-badge&labelColor=0d1328"> <img alt="match: 100% or nothing" src="https://img.shields.io/badge/match-100%25%20or%20nothing-b6ff3b?style=for-the-badge&labelColor=0d1328"></p>
 
-<p align="center"><code>█████████████░░░░░░░</code> <b>64.63%</b> of game code bytes (21,376 / 24,245 functions = 88.17%) byte-identical with VS2005. 654 more within 90-99.9%.<br>
+<p align="center"><code>█████████████░░░░░░░</code> <b>64.63%</b> of game code bytes (21,376 / 24,245 functions = 88.17%) byte-identical with VS2005. 655 more within 90-99.9%.<br>
 <sub>Game code = all functions except the Havok and Wwise libraries and compiler-generated exception funclets. Updated by <code>python3 -I tools/match/progress.py</code> on every commit.</sub></p>
 <!-- PROGRESS:END -->
 
