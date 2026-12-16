@@ -1,0 +1,7 @@
+00bcfd90	100.0	300	1	default	improved from 96.8%: removed named local w (use m_width directly); spill reload after sin follows symbol order
+0054d0f0	97.5	1500	7	default	unchanged: ~230 sink variants (c/r named-vs-direct, separate floats x24 orders, copy-ctor/init forms, Dist/Tail/Smooth forceinline helpers by value+ref). Reload order after the call is always register order cx,cy,cz,r (zero placed by scheduler); slots follow field-init order; never the original cz,cy,cx,r,zero
+00b98676	98.5	300	1	/O1 /Oy- /Gy	unchanged: 11 variants (ref pin, volatile hr/first/last ctor store, ctor body form, hr in member struct, RWB) - hr store stays after TreeBuf zero stores
+009761c0	97.4	700	3	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: 28 variants. Counter declared INSIDE the if (any form) puts its def in the preheader as wanted but then n wins ebp and this is spilled (40.5%); reusing n as the 2nd-loop index changes nothing; n before ptrs hoists the count load
+00805170	97.0	700	3	default	unchanged: 20 variants. Original = a NON-volatile 2nd o->anim load placed after the Fl copy store; every volatile/_ReadWriteBarrier/this-expr/comma-arg form still loads it at the top of the block, non-volatile forms CSE it with src (82-85%)
+0043cf70	96.9	300	1	-	unchanged: 13 variants (Count inline/named n/k/o locals, Count shapes) - rotation unchanged
+00754c70	97.5	300	1	default	unchanged: 12 Open() shapes (value+ref params, ptr, nested if, split helpers) - by-ref forms keep the single load, by-value forms change the whole function (24%)
