@@ -1,0 +1,3 @@
+006f4650	100.0	150	2	-	improved from 98.5%: call Console_WriteLineW(this, L"%s", ...) directly instead of a forceinline Print member - fixed this(ebp)/import-ptr(edi) swap (sink.py, 13 variants)
+0052aae0	100.0	25	2	-	improved from 98.5%: factory fn-ptr copied to a named local (fn = info->factory; fn(a3)) - fixed eax/edx and null-block rotation (sink.py, 12 variants)
+00b98676	98.5	420	8	/O1 /Oy- /Gy	unchanged: hr=0 store still after the 4 TreeBuf zero stores; ~45 variants via sink.py (decl order, hr placement, ctor forms, hr set inside ctor, volatile, barrier, forceinline Impl wrapper, /GS-, /Gz) - none moved it

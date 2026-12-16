@@ -1,4 +1,4 @@
-// STATUS: 98.5% factory fn-ptr loaded into edx (orig eax) and null-alloc Debug block regs rotated (eax/ecx vs edx/eax)
+// STATUS: MATCH
 struct Ctx { char pad_0[0xc]; int errors; };       // +0xc
 void __cdecl Debug_SetByteFormatted(Ctx* ctx, const wchar_t* fmt, ...);   // 0x48f100
 
@@ -53,7 +53,8 @@ Obj* Archive_ReadClassObject(Stream* s, Ctx* ctx, void* a3, int a4, ClassInfo* b
     } else if (!info->factorySet) {
       Debug_SetByteFormatted(ctx, L"Class %s need to set its ent factory", info->name);
     } else {
-      Obj* o = info->factory(a3);
+      Obj* (__cdecl* fn)(void*) = info->factory;
+      Obj* o = fn(a3);
       if (!o) {
         Debug_SetByteFormatted(ctx, L"%s: Couldn't allocate a ent!", info->name);
         return 0;

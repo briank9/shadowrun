@@ -1,4 +1,4 @@
-// STATUS: 98.5% only this(ebp)/InterlockedDecrement ptr(edi) register swap differs (ours edi/ebp)
+// STATUS: MATCH
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
@@ -53,7 +53,6 @@ void __cdecl Console_WriteLineW(void* c, const wchar_t* fmt, ...) throw();   // 
 
 struct Console {
   void Refresh(const WS* name);
-  __forceinline void Print(const wchar_t* s) { Console_WriteLineW(this, L"%s", s); }
 };
 
 // FUNCTION: 006f4650
@@ -64,5 +63,5 @@ void Console::Refresh(const WS* name)
   ObjVec v;
   v.push_back(Obj());
   v.first->Set(WS(name->s));
-  Print(Text_ExpandTimeTokens(WS(p->name.Decode()), v, 0).s);
+  Console_WriteLineW(this, L"%s", Text_ExpandTimeTokens(WS(p->name.Decode()), v, 0).s);
 }
