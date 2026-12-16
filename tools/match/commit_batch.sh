@@ -7,7 +7,12 @@ b=$1; log=matched/log/$b.tsv
 [ -f "$log" ] || { echo "no log $log"; exit 1; }
 cat "$log"; files=(); bad=0
 for a in $(cut -f1 "$log"); do
-  f=$(ls matched/${a}_*.cpp 2>/dev/null | head -1); [ -n "$f" ] || { echo "MISSING file for $a"; bad=1; continue; }
+  f=$(ls matched/${a}_*.cpp 2>/dev/null | head -1)
+  if [ -z "$f" ]; then
+    # a logged skip (not compiled C, bogus table entry, ...) has no file: allowed when its notes say "skipped"
+    if grep -P "^$a\t" "$log" | grep -qi 'skipped'; then echo "SKIPPED $a (no file, logged as skipped)"; continue; fi
+    echo "MISSING file for $a"; bad=1; continue
+  fi
   files+=("$f"); hdr=$(head -1 "$f")
   res=$(python3 -I tools/match/check.py "$f" 2>&1 | grep -E "^[A-Z]+ $a" | head -1)
   echo "$f | ${hdr:0:60} | $res"
