@@ -8632,7 +8632,7 @@ matched/005cd450_Calc_RemainingTimeDelta.cpp	176923e33c48	005cd450	Calc_Remainin
 matched/005cd4a0_Init_EntityFields.cpp	1bd0f137e9b6	005cd4a0	Init_EntityFields	100.0	127
 matched/005cd520_Mat3_ToEulerAngles.cpp	9140d3364fca	005cd520	Mat3_ToEulerAngles	100.0	323
 matched/005cd670_Class_SetSharedPtr16c.cpp	7f953a236342	005cd670	Class_SetSharedPtr16c	100.0	81
-matched/005cd700_Dist_WeightedSquared.cpp	edbbb854d148	005cd700	Dist_WeightedSquared	97.0	201
+matched/005cd700_Dist_WeightedSquared.cpp	96490d5a7c9a	005cd700	Dist_WeightedSquared	100.0	201
 matched/005cd7d0_Vec3_DistanceAbsY.cpp	7cfbe7b1e90b	005cd7d0	Vec3_DistanceAbsY	100.0	214
 matched/005cd8b0_Serialize_Fields.cpp	70f2ee40c66b	005cd8b0	Serialize_Fields	100.0	115
 matched/005cd930_Obj_SerializeFields.cpp	6b0b0bd7ae0d	005cd930	Obj_SerializeFields	100.0	115
@@ -11637,7 +11637,7 @@ matched/00694b10_Session_CheckReadyState.cpp	d813e28b89cf	00694b10	Session_Check
 matched/00694b80_Netlib_CreateKeyPairTxn.cpp	f0b31742565a	00694b80	Netlib_CreateKeyPairTxn	100.0	161
 matched/00694c30_Server_LogOpenStatus.cpp	d3c3a6c02c73	00694c30	Server_LogOpenStatus	99.9	3631
 matched/00695a60_Party_ProcessStateUpdate.cpp	c429d7bfc837	00695a60	Party_ProcessStateUpdate	26.2	2050
-matched/00696270_Party_HandleDestinationRequest.cpp	bc3b004e0cf8	00696270	Party_HandleDestinationRequest	97.1	2446
+matched/00696270_Party_HandleDestinationRequest.cpp	7a7377c94c06	00696270	Party_HandleDestinationRequest	100.0	2446
 matched/00696c00_Party_HandleDestinationResponse.cpp	f80088ff9e6f	00696c00	Party_HandleDestinationResponse	100.0	724
 matched/00696ee0_Netlib_KeyPair_ctor_dtor.cpp	078bb3bd95f1	00696ee0	Netlib::KeyPair::ctor_dtor	97.2	2439
 matched/00697870_Party_SendCreateRequest.cpp	3875edba4242	00697870	Party_SendCreateRequest	100.0	319
