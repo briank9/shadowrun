@@ -1,0 +1,32 @@
+00534900	100.0	1500	3	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 97.6%: `volatile int a` param (any volatile access disables stack packing -> bad_alloc temps unshared)
+00535130	100.0	900	4	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 98.9%: `*(volatile int*)&g.arr->data[3] = -1;` (volatile access disables stack packing) + tail call Shader_BuildFloat2Strings(); table: real size 806 not 800
+0057d6a0	100.0	300	1	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 96.8%: `volatile int a` ctor param (volatile disables stack packing)
+005f0830	100.0	400	3	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 91.0%: `*(volatile int*)&f0 = 0;` (volatile disables stack packing; 12-store sink)
+0094d9b0	100.0	300	2	default	improved from 97.9%: `*(volatile int*)&remove = s->ReadInt();` (volatile turns off frame stack packing)
+00583fe0	100.0	200	2	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 96.6%: `*(V* volatile*)&listA = new (t0) V;` (volatile disables stack packing, 4 bad_alloc temps unshared)
+00bd7c50	43.0	900	5	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 29.0%: volatile e.val read + volatile (*a)[key]=0 store turn off stack packing (frame 0x5c right, insn 38->83%); left: offset counter in dead ids arg slot
+008debe0	98.9	300	2	default	improved from 98.8%: `Object* volatile object` param (one volatile access; remaining spill-slot rotation 0x10/0x14)
+0065e4b0	98.6	200	2	default	unchanged: has volatile Resolve (packing already off); 10 one-volatile variants identical
+004ac610	98.4	200	2	default	unchanged: dead-arg-slot choice; volatile params/stores only worse (34-44%); arg slots are not affected by the packing switch
+007d9830	98.6	200	2	default	unchanged: original shares MORE than ours (no volatile in file); 17 one-volatile variants identical or worse
+006ef5a0	97.9	200	2	default	unchanged: a/b slot order swap; removing the volatile f1cc store gives identical code (packing irrelevant); order follows post-opt use counts, code identical so no lever found
+00783a50	97.7	200	2	default	unchanged: volatile param/stores only worse or fail to compile
+008a99e0	96.8	200	2	default	unchanged: frame size already equal (slot arrangement only); volatile params/stores much worse
+00b9bec4	97.0	200	2	/O1 /Gy	unchanged: /O1 ebp frame: volatile stores give identical code
+00b8dcb2	96.9	200	2	/O1 /Oy- /Gy	unchanged: /O1 /Oy- frame: volatile params give identical code
+008b2900	98.0	200	2	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: has volatile Resolve (packing off already); 8 variants identical
+0073ffa0	98.3	200	2	default	unchanged: only volatile param variant (18%)
+005af4c0	96.9	200	2	default	unchanged: has volatile Resolve; our sharing is of SSE scalar-replaced Vec3 temp (spill slots, not affected by volatile)
+00851270	96.1	200	2	default	unchanged: has volatile Resolve; 14 variants identical
+004a8880	98.1	200	2	/Od /Ob1 /EHsc	unchanged: /Od: volatile has no effect (no packing under /Od)
+009506d0	93.1	200	2	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: volatile read of globals no effect; volatile store unpacks everything (frame 0x34, orig 0x30) - original packs some slots: worse
+0072d680	20.4	200	2	default	unchanged: volatile on locals = no effect; Object* volatile user param 22.1% but adds reloads (not applied)
+0049e8b0	95.3	200	2	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: 3 variants identical
+00870da0	95.7	200	2	default	unchanged: variants identical or worse
+008afa90	90.1	200	2	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: orig shares (other direction); variants worse
+00b3d020	91.1	200	2	/O2 /Gy	unchanged: Havok /O2 no EH: volatile stores worse (24%)
+00bea070	91.9	200	2	/O2 /Gy	unchanged: variants identical (frame diff is SSE scalar spill slots)
+00bf1ff0	90.4	200	2	/O2 /Gy	unchanged: variants identical (scalar spill slots)
+00847770	94.8	200	2	default	unchanged: orig shares (other direction); variants identical
+007d93c0	72.5	200	2	default	unchanged: dead-arg-slot issue; volatile params worse
+0055f3c0	33.7	200	2	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: bad_alloc DIST in orig but volatile stores identical; other diffs dominate

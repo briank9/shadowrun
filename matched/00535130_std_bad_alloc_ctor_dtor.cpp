@@ -1,4 +1,4 @@
-// STATUS: 98.9% only the frame differs: original gives each of the 3 bad_alloc throw temps its own slot (sub esp,0x24), ours shares one (0xc)
+// STATUS: MATCH (one volatile store turns off stack packing so the 3 bad_alloc temps get own slots; real size 806 with tail call)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 #include <string.h>
@@ -96,6 +96,7 @@ struct Globals {
 };
 extern Globals g;
 
+void Shader_BuildFloat2Strings();
 // FUNCTION: 00535130
 void Globals_Init()
 {
@@ -115,7 +116,7 @@ void Globals_Init()
     g.arr->data[0] = -1;
     g.arr->data[1] = -1;
     g.arr->data[2] = -1;
-    g.arr->data[3] = -1;
+    *(volatile int*)&g.arr->data[3] = -1;
     g.v[0] = 0x7fffffff;
     g.v[1] = 0; g.v[2] = 0; g.v[3] = 0; g.v[4] = 0; g.v[5] = 0; g.v[6] = 0;
     g.v[7] = 0; g.v[8] = 0; g.v[9] = 0; g.v[10] = 0; g.v[11] = 0;
@@ -129,4 +130,5 @@ void Globals_Init()
     void* p2 = Mem_AllocWithTlsHeap(0x14, g_heap2);
     if (!p2) throw std::bad_alloc();
     g.map = ::new (p2, 0) MapObj;
+    Shader_BuildFloat2Strings();
 }

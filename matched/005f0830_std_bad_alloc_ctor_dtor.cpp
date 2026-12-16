@@ -1,4 +1,4 @@
-// STATUS: 91.0% Owner ctor; orig gives the 3 bad_alloc throw temps separate slots (sub esp,0x24, likely LTCG-inlined op new) and pushes CopyFrom arg after the tail stores
+// STATUS: MATCH (volatile f0 store: volatile turns off stack packing, bad_alloc temps unshared, and pins the tail stores)
 namespace std {
 class exception {
 public:
@@ -85,7 +85,7 @@ Owner::Owner(int p)
   f58 = 0;
   f70 = 0.0f;
   b6e = 0;
-  f0 = 0;
+  *(volatile int*)&f0 = 0;
   f48 = 0;
   a.CopyFrom(&g_defBlk);
 }

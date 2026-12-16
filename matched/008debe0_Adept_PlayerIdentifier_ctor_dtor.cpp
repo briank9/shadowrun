@@ -1,4 +1,4 @@
-// STATUS: 98.8% spill-slot rotation: m->name/w and selfName want 0x10, session/tick want 0x14 (log arg is team.value,
+// STATUS: 98.9% (Object* volatile object param fixed one slot) spill-slot rotation: m->name/w and selfName want 0x10, session/tick want 0x14 (log arg is team.value,
 // session/tick declared at function top fixed object/names/temp/otherName slots)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
@@ -134,7 +134,7 @@ struct PlayerIdentifier {
 } while (0)
 
 // FUNCTION: 008debe0
-void PlayerIdentifier::ctor_dtor(const PlayerId* id, Object* object, bool skip, int unused, int event)
+void PlayerIdentifier::ctor_dtor(const PlayerId* id, Object* volatile object, bool skip, int unused, int event)
 {
     Vec3 positions[6];
     __declspec(align(64)) PlayerIdentifier* self = 0;

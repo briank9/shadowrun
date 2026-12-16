@@ -1,4 +1,4 @@
-// STATUS: 29.0% structure/calls/EH right; frame 0x10 short (orig has separate temp slots, key at esp+0x14, offset counter in dead arg slot), zero kept in ebx, cmp al,bl bool test
+// STATUS: 43.0% frame now right (volatile e.val read + volatile (*a)[key]=0 store turn off stack packing, temps unshared); left: loop offset counter should live in the dead ids arg slot, key at esp+0x14, zero register esi vs ebx
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <map>
@@ -65,14 +65,14 @@ void Collector::Collect(IdVec* ids, KVVec* pairs, SetA* a, SetB* b)
   for (int i = 0; i < count; i++) {
     const Elem& e = elems[i];
     unsigned key = e.key;
-    unsigned val = e.val;
+    unsigned val = *(volatile unsigned*)&e.val;
     Thing* t = Check_MatchTypeAndDispatch(key);
     bool found = a->find(key) != a->end();
     if (found != false || (t && b->find((unsigned short)t->id) != b->end())) {
       (*a)[key] = 1;
       if (t) (*b)[(unsigned short)t->id] = 1;
     } else {
-      (*a)[key] = 0;
+      *(volatile int*)&(*a)[key] = 0;
       if (t) {
         ids->push_back(t->id);
         (*b)[(unsigned short)t->id] = 0;

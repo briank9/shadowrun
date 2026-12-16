@@ -1,4 +1,4 @@
-// STATUS: 97.9% stack slots only: orig t=arg slot, k=[esp+14], m=[esp+18], log spill reuses k's slot; ours puts k in arg slot too
+// STATUS: MATCH (one volatile store: volatile turns off frame stack packing, k/m get their own slots)
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -65,7 +65,7 @@ struct PlayerInventoryChange : StateOfTheWorldChange {
 void PlayerInventoryChange::vf03(Stream* s) {
   StateOfTheWorldChange::vf03(s);
   s->SerMoniker(&player);
-  remove = s->ReadInt();
+  *(volatile int*)&remove = s->ReadInt();
   kind = s->ReadInt();
   if (kind == 1)
     s->ReadU32Checked(L"tech", &tech);

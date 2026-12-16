@@ -1,4 +1,4 @@
-// STATUS: 96.8% frame 0x10 vs 0x1c: original gives each inlined bad_alloc temp its own slot (likely LTCG inlining)
+// STATUS: MATCH (volatile param a turns off stack packing: each bad_alloc temp gets its own slot)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Elemental::ConstantTable::ConstantTable(arg): base ctor 0x49bb60, Vec member +0x44 (StrArray at +0x4c, EH state 1),
 // two `new Map` (0x14 bytes: tree head + 3 ints) at +0x40/+0x54. Dtor = 0x57d960.
@@ -65,7 +65,7 @@ struct ConstantTable : Base {
 };
 
 // FUNCTION: 0057d6a0
-ConstantTable::ConstantTable(int a) : Base(a)
+ConstantTable::ConstantTable(volatile int a) : Base(a)
 {
     map40 = new Map<0>;
     map54 = new Map<1>;

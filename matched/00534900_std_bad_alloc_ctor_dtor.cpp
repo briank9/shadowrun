@@ -1,4 +1,4 @@
-// STATUS: 97.6% only the second bad_alloc temp gets its own 12-byte slot in the original (frame 0x18 vs 0xc)
+// STATUS: MATCH (volatile param a: any volatile access in the function turns off stack packing, so each bad_alloc temp gets its own slot)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // DirectX::Rasterizer ctor: two `new` tree holders (head node via _Buynode) + D3D create/AddRef.
 #include <new>
@@ -75,7 +75,7 @@ struct Rasterizer {
 };
 
 // FUNCTION: 00534900
-Rasterizer::Rasterizer(int a, bool create)
+Rasterizer::Rasterizer(volatile int a, bool create)
 {
     if (create) {
         if (g_d3d == 0)

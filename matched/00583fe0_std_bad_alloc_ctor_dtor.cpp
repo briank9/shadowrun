@@ -1,4 +1,4 @@
-// STATUS: 96.6% only the frame: original gives each of the 4 inlined bad_alloc temporaries its own slot (sub esp,0x34; likely LTCG inlining), ours shares one
+// STATUS: MATCH (one volatile store turns off stack packing: each of the 4 bad_alloc temps gets its own slot)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // gaia::PathManager constructor: TriggeredThread("Path Manager") base, singleton store, two critical sections,
 // four heap-allocated vector<void*> members, two flag bytes.
@@ -84,7 +84,7 @@ PathManager::PathManager() : Generic::TriggeredThread("Path Manager") {
   InitializeCriticalSection(&csB);
   InitializeCriticalSection(&csA);
   Tag<0> t0; Tag<1> t1; Tag<2> t2; Tag<3> t3;
-  listA = new (t0) V;
+  *(V* volatile*)&listA = new (t0) V;
   listC = new (t1) V;
   listB = new (t2) V;
   listD = new (t3) V;
