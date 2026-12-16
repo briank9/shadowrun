@@ -15090,7 +15090,7 @@ matched/007afac0_Obj_UpdateIfAvailable.cpp	e01e870bc57e	007afac0	Obj_UpdateIfAva
 matched/007afb30_sr_Biped_vf2E.cpp	87530ec8dd63	007afb30	sr::Biped::vf2E	100.0	940
 matched/007afee0_Slots_NotifyFourSlots.cpp	1ebab38216bd	007afee0	Slots_NotifyFourSlots	100.0	123
 matched/007aff60_Class_GetSharedVec4.cpp	2107481e0177	007aff60	Class_GetSharedVec4	100.0	148
-matched/007b0000_Anim_ComputeScaleFactors.cpp	ae130d41f344	007b0000	Anim_ComputeScaleFactors	97.9	387
+matched/007b0000_Anim_ComputeScaleFactors.cpp	96e7be6dc2e2	007b0000	Anim_ComputeScaleFactors	100.0	387
 matched/007b0190_std_bad_alloc_ctor_dtor.cpp	d1edd64e50cd	007b0190	std::bad_alloc::ctor_dtor	100.0	438
 matched/007b0350_Chain_GetSlotField0x438.cpp	2804ed12d586	007b0350	Chain_GetSlotField0x438	36.2	47
 matched/007b0380_Chain_CheckReadyThenQuery.cpp	83e0f35d7671	007b0380	Chain_CheckReadyThenQuery	100.0	90
@@ -15417,7 +15417,7 @@ matched/007d1940_Handle_ResolveObjectB.cpp	bdd84d1acec3	007d1940	Handle_ResolveO
 matched/007d1b10_Wrap_TreeIterPrev.cpp	289a5071278d	007d1b10	Wrap_TreeIterPrev	100.0	12
 matched/007d1b20_Wrap_TreeIteratorNext.cpp	c79265f22766	007d1b20	Wrap_TreeIteratorNext	100.0	12
 matched/007d1b70_Rand_DirectionInCone.cpp	4e1ab5287c19	007d1b70	Rand_DirectionInCone	100.0	825
-matched/007d1eb0_Quat_Slerp.cpp	49402fc1afff	007d1eb0	Quat_Slerp	97.9	936
+matched/007d1eb0_Quat_Slerp.cpp	1d7c9a00551c	007d1eb0	Quat_Slerp	100.0	936
 matched/007d22a0_Obj_CopyStateSnapshotPair.cpp	1e1ae88281b4	007d22a0	Obj_CopyStateSnapshotPair	100.0	42
 matched/007d22d0_Ai_PickNearbyTarget.cpp	0adc90223f2f	007d22d0	Ai_PickNearbyTarget	100.0	548
 matched/007d2500_Physics_ApplyRandomizedImpact.cpp	2cb540edd718	007d2500	Physics_ApplyRandomizedImpact	100.0	580
