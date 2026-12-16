@@ -1,0 +1,2 @@
+009656a0	24.8	420	42	default	two-bone IK solve (Vec3 float math, statics Zero/Epsilon, 2x BuildOrthonormalFrame); structure matches, stack slot layout and xmm allocation differ
+00bbfaa0	17.5	216	17	default	ortho frustum 6 planes from w,h,zn,zf (thiscall returns this); structure matches, frame 0x18 short, -h hoisted, xmm allocation differs

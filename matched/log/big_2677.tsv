@@ -1,0 +1,2 @@
+007a2b50	90.7	12795	27	default	trilinear SH/normal blend; Vec3 operator* + += for normals (77%), Vec4 m[7] at function scope (90.7%); rest is spill-slot layout
+007fea00	100.0	240	24	/O2 /Gy /EHsc /arch:SSE2 /MD	GameType/ControllerProfile vf01 template; Array (0x4010e1) + ArrayH (inline new) of E12/E24; vptr padded to 8 by __int64 members -> int pairs; per-loop index decls fix dead-arg slots; E24 op= via I2 sub-struct copy fixes loop base

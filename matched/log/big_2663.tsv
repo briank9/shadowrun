@@ -1,0 +1,2 @@
+0054ff30	97.4	370	27	default	Load serializer; inlined WS Array resize + Mat4_TransformPoseQuat; only in->qx load scheduling in quat compose differs
+008aa690	35.3	13060	29	/O2 /Gy /EHsc /arch:SSE2 /MD	sister of 008aa390; loops/frame/EH match, slot assignment + main-loop block layout differ

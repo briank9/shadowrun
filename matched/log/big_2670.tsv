@@ -1,0 +1,3 @@
+00638400	73.2	331	22	default	lazy-log chain; all matches except natType CSE (cmp reg,[mem]+cmp [mem],3) and resulting 1-byte shift; static ptr for Qos2 log
+00569740	74.0	900	15	default	TonemapEvent lerp blend; Vec3(s,s,s) temps + loop-form Lerp3 w/ const float& w; SSE2 operand order dead end
+006491c0	100.0	77	3	default	lazy-log macro w/ function-local static ptrs; (float)u/1000.0 gives fadd dword 2^32
