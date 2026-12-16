@@ -878,6 +878,7 @@ matched/00427560_Wrap_ForwardFiveToMember.cpp	7c13e5f5ee2d	00427560	Wrap_Forward
 matched/00427680_Wrap_ReallocCopy_00427680.cpp	5cd895d9e136	00427680	Wrap_ReallocCopy_00427680	100.0	89
 matched/00427700_Mem_AllocWithFloatConst.cpp	bad5d3580921	00427700	Mem_AllocWithFloatConst	100.0	18
 matched/00427720_SafeFree_Object.cpp	885027fefeaa	00427720	SafeFree_Object	100.0	22
+matched/00427740_Wrap_Unk_00427680.cpp	869a01faf9d4	00427740	Wrap_Unk_00427680	100.0	20
 matched/00427760_Release_IfNotNull.cpp	d9da66247038	00427760	Release_IfNotNull	100.0	24
 matched/00427780_Class_ResetField38.cpp	94c197f3b462	00427780	Class_ResetField38	100.0	35
 matched/004277b0_Ui_PlayHighlightSoundIfEnabled.cpp	f117931b4734	004277b0	Ui_PlayHighlightSoundIfEnabled	100.0	21
@@ -24863,6 +24864,7 @@ matched/00b9ce97_Obj_CreateRecordFromRange.cpp	2564f0459fe7	00b9ce97	Obj_CreateR
 matched/00b9cf0b_Obj_InsertNodeChecked.cpp	a23d8722d825	00b9cf0b	Obj_InsertNodeChecked	100.0	205
 matched/00b9cfd8_Class_SetWordValueCopy.cpp	8693cd7272d2	00b9cfd8	Class_SetWordValueCopy	100.0	101
 matched/00b9d03d_Flags_SetBit1AndRefresh.cpp	b65eb3c903d0	00b9d03d	Flags_SetBit1AndRefresh	100.0	27
+matched/00b9d058_Stream_AdvancePosition.cpp	5cf9444e6b4f	00b9d058	Stream_AdvancePosition	100.0	19
 matched/00b9d06b_Selector_StepIndex.cpp	22a877f2cc18	00b9d06b	Selector_StepIndex	100.0	111
 matched/00b9d0da_Clip_CopyRangeIfNonEmpty.cpp	96c1a2a10bf8	00b9d0da	Clip_CopyRangeIfNonEmpty	100.0	39
 matched/00b9d101_Clipboard_ReadUnicodeText.cpp	f7fa523c43f7	00b9d101	Clipboard_ReadUnicodeText	100.0	147
