@@ -2055,7 +2055,7 @@ matched/0045b720_Wrap_ZeroAndInvokeHandle.cpp	99369d734ad6	0045b720	Wrap_ZeroAnd
 matched/0045b750_Wrap_ZeroedValueInvokeC.cpp	0a2b9ddbdac2	0045b750	Wrap_ZeroedValueInvokeC	100.0	40
 matched/0045b7b0_RefBuf_ReleaseAt8C.cpp	9f3ac89504f8	0045b7b0	RefBuf_ReleaseAt8C	100.0	44
 matched/0045b810_CDedicatedServerGateway_vf02.cpp	4f1c083148c6	0045b810	CDedicatedServerGateway::vf02	100.0	595
-matched/0045ba70_CDedicatedServerGateway_vf12.cpp	70e609a48043	0045ba70	CDedicatedServerGateway::vf12	97.6	1024
+matched/0045ba70_CDedicatedServerGateway_vf12.cpp	c788ab9cd403	0045ba70	CDedicatedServerGateway::vf12	100.0	1024
 matched/0045be70_RefBuf_AssignFromPtr.cpp	d4dcbafd2cfe	0045be70	RefBuf_AssignFromPtr	100.0	102
 matched/0045bee0_CDedicatedServerGateway_vf03.cpp	6937ecb4356d	0045bee0	CDedicatedServerGateway::vf03	63.5	731
 matched/0045c1c0_Init_Tag14Entry.cpp	cf862fad5ca9	0045c1c0	Init_Tag14Entry	100.0	30
@@ -4032,7 +4032,7 @@ matched/004bfa50_Skin_BlendVertexTransforms.cpp	9c13441842f0	004bfa50	Skin_Blend
 matched/004c00c0_Quat_UnpackShort4.cpp	bb90fb9788fb	004c00c0	Quat_UnpackShort4	100.0	105
 matched/004c0220_Mat4_LoadFourVec4.cpp	3ddce32a65a3	004c0220	Mat4_LoadFourVec4	100.0	306
 matched/004c0360_Quat_LerpNormalize.cpp	a86d961bbb0d	004c0360	Quat_LerpNormalize	99.9	1970
-matched/004c0b20_FUN_004c0b20.cpp	89357b7aaea5	004c0b20	FUN_004c0b20	97.6	3799
+matched/004c0b20_FUN_004c0b20.cpp	7eb70cff8f0a	004c0b20	FUN_004c0b20	97.6	3799
 matched/004c1a00_FUN_004c1a00.cpp	7ab1f5225491	004c1a00	FUN_004c1a00	97.1	9085
 matched/004c3d80_Mesh_CopyVertexBlocks.cpp	b68933962624	004c3d80	Mesh_CopyVertexBlocks	93.5	1468
 matched/004c4340_Mat4_MultiplyTransforms.cpp	8d83db847e4a	004c4340	Mat4_MultiplyTransforms	23.6	6271
@@ -20791,7 +20791,7 @@ matched/00946390_Array_FillDwords.cpp	7fb934b7b138	00946390	Array_FillDwords	100
 matched/009463c0_Vec_InsertDwords.cpp	e37459612435	009463c0	Vec_InsertDwords	100.0	439
 matched/009465b0_Vec_EmplaceAtIndex_009465b0.cpp	39a1f30615cb	009465b0	Vec_EmplaceAtIndex_009465b0	100.0	68
 matched/00946630_Vec_ReserveDwordCount.cpp	1b1ad2be2cb4	00946630	Vec_ReserveDwordCount	100.0	227
-matched/009467d0_std_bad_alloc_ctor_dtor.cpp	1ef667513721	009467d0	std::bad_alloc::ctor_dtor	97.6	754
+matched/009467d0_std_bad_alloc_ctor_dtor.cpp	1c672b11fd50	009467d0	std::bad_alloc::ctor_dtor	98.9	754
 matched/00946b10_sr_WorldResetChange_ctor_dtor.cpp	a896deae3f52	00946b10	sr::WorldResetChange::ctor_dtor	100.0	24
 matched/00946b50_sr_PlayerObserveBipedChange_vf02.cpp	98adabad8d96	00946b50	sr::PlayerObserveBipedChange::vf02	100.0	21
 matched/00946b70_sr_PlayerObserveBipedChange_vf03.cpp	281991096122	00946b70	sr::PlayerObserveBipedChange::vf03	100.0	21
