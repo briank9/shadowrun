@@ -71,6 +71,7 @@ _As of 2026-12-16 23:13 UTC (updated with every claim, renew and batch commit; a
 | FiveDollarBagel | - | 746 |
 | Bryman360 | 5: near_171, near_172, near_175, near_176, near_177 | 266 |
 | jar311 | 4: near_178, near_179, near_180, near_181 | 0 |
+| BumJamas2 | 4: near2_001, near2_002, near2_003, near2_004 | 0 |
 
 ## Latest matches
 
