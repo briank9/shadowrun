@@ -12118,7 +12118,7 @@ matched/006ba240_PixelStorm_BakedComponent_ctor_dtor.cpp	ee7bf8693d9a	006ba240	P
 matched/006ba280_PixelStorm_BakedComponent_ctor_dtor.cpp	cae394dd6e8c	006ba280	PixelStorm::BakedComponent::ctor_dtor	100.0	97
 matched/006ba2f0_PixelStorm_BakedComponent_vf12.cpp	f2d99b1c3d18	006ba2f0	PixelStorm::BakedComponent::vf12	100.0	471
 matched/006ba4f0_PixelStorm_BakedComponent_vf00.cpp	b0a98e6ee410	006ba4f0	PixelStorm::BakedComponent::vf00	100.0	33
-matched/006ba520_Obj_InitFromDescriptor.cpp	c81569b7ade5	006ba520	Obj_InitFromDescriptor	98.3	602
+matched/006ba520_Obj_InitFromDescriptor.cpp	bd1de0258f92	006ba520	Obj_InitFromDescriptor	100.0	602
 matched/006ba790_Blend_DecayChannelTimers.cpp	e1fcc71ee4be	006ba790	Blend_DecayChannelTimers	100.0	547
 matched/006ba9c0_Table_GetEntryAddr.cpp	e9947fa2b2e2	006ba9c0	Table_GetEntryAddr	100.0	23
 matched/006ba9f0_Obj_ClampScaleFactors.cpp	5e738be70ac6	006ba9f0	Obj_ClampScaleFactors	100.0	237
