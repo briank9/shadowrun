@@ -1,0 +1,3 @@
+0056ba30	90.3	175	60	default	Frame and 3981-byte code length match. Floating-point operand order and scheduling differ.
+00524580	79.9	183	60	/O2 /Gy /EHsc /MD	Five transform arrays. Spill slots, copy indexing and loop alignment differ. Real size 4016 (TSV 4007), ours 4006.
+006501c0	52.4	292	60	default	Migration state update. Full 4053-byte length (TSV 4040). Frame short by 4 bytes, differing registers and loop branches.

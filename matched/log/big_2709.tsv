@@ -1,0 +1,2 @@
+008ecb40	16.7	239	60	default	Two five-ray tests. Both paths unrolled for filter and endpoint setup. Stack reuse and scalar SSE scheduling differ. 4000 vs 3936 bytes through final jump.
+006048d0	24.5	513	60	default	Direct and fallback links plus three weighted movement types. First block aligns through key compare. Angle conversions, step costs and loop scheduling diverge. 3882 vs 3950 bytes.

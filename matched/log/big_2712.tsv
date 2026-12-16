@@ -1,0 +1,2 @@
+005ed0f0	58.5	236	60	/O2 /Gy /EHsc /arch:SSE2 /MD	4153 vs 4161 bytes (4152 listed), repeated map lookup and sweep loop registers differ
+006d1920	17.6	209	60	default	4134 vs 4191 bytes, transform scheduling, stack temporaries and register choices differ
