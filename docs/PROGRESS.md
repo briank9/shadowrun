@@ -62,13 +62,13 @@ _Updated 2026-12-15 23:22 by `tools/match/progress.py`. Every number here is re-
 
 ## Who is working on what
 
-_As of 2026-12-16 04:23 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-16 04:25 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
 | FiveDollarBagel | 5: near_011, near_012, near_013, near_014, near_015 | 721 |
 | Bryman360 | - | 204 |
-| briank9 | 2: near_009, near_010 | 8 |
+| briank9 | - | 8 |
 
 ## Latest matches
 
