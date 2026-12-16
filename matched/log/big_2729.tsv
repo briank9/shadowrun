@@ -1,1 +1,1 @@
-006cfed0	27.4	289	10	default	Same 5900 bytes. 60 variants. SSE2 transform scheduling, stack spills and UV calculations differ.
+006cfed0	81.9	1035	34	default	5900 bytes. Both paths and all channel calls aligned. Projection scheduling, spill slots and register choices differ.
