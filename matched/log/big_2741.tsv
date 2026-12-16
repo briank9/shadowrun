@@ -1,0 +1,2 @@
+007f01c0	99.99	383	87	default	One instruction differs: SIB base/index order in the nested array loop (mov ebp,[eax+ecx] vs [ecx+eax]). Ours 9701 vs real 9701 bytes (TSV 9654).
+00701f40	15.3	688	75	default	Aligned diff 71.5% of instructions. Frame 0x1D8 vs 0x1F8, this kept in ebx instead of on the stack, xmm scheduling of quaternion products differs. Ours 9692 vs real 9679 bytes.
