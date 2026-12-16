@@ -1,0 +1,3 @@
+0064f5d0	99.2	1500	13	default	improved from 98.0%: stable=now direct copy, unsigned tg=target local, begin block reads now.lo via volatile before g_begin; left: temp register rotation in 3 spots (6 sink runs, ~870 variants, plateau 99.2)
+005d8d40	100.0	60	2	default	improved from 97.9%: loop counter int not unsigned (jl vs jb); file had already moved past the SIB note
+0066ae40	100.0	120	3	default	improved from 97.9%: ternary written as field==0 ? "game" : "party"

@@ -1,4 +1,4 @@
-// STATUS: 98.0% Timestamp copy scheduling and initial report registers differ
+// STATUS: 99.2% only temp register naming differs (stable=now copy eax/ecx, target cmp edx, begin-block copy+log level regs rotated one step)
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -108,12 +108,12 @@ void Net::Net_UpdateBandwidthControl()
         if (mode == 3) {
             Time period = stable;
             if (!period.Valid()) {
-                Time t = now;
-                stable = t;
+                stable = now;
             } else if (now.Since(period).lo > 120000) {
                 if (recoveries == 0) {
                     Report report;
-                    if (target >= rate) {
+                    unsigned tg = target;
+                    if (tg >= rate) {
                         __int64 stamp;
                         report.stamp.value = *w__time64(&stamp);
                         report.success = true;
@@ -185,9 +185,11 @@ void Net::Net_UpdateBandwidthControl()
                 if (requested > capacity) requested = capacity;
                 SetTargetBandwidth(requested);
                 const Time& time = now;
+                unsigned lo = *(volatile unsigned*)&time.lo;
                 LogObj* log = g_begin;
                 stable.Reset();
-                started = time;
+                started.lo = lo;
+                started.hi = time.hi;
                 BW_LOG(log, g_begin)
                     Log_FormatMessage(log, "%s: dynamic bandwidth control period started", name);
             }

@@ -1,4 +1,4 @@
-// STATUS: 97.9% only the string choice layout differs (pcVar in eax, original stores via je); 4 variants
+// STATUS: MATCH
 void w__vsnprintf_s(void* dst, const char* fmt, const char* a, int b);
 
 namespace Netlib {
@@ -25,6 +25,6 @@ struct MessagePipe {
 void Netlib::MessagePipe::vf00()
 {
     int v = conduit_8078->field_16c;
-    const char* pcVar1 = (conduit_8078->field_4c->field_04 != 0) ? "party" : "game";
+    const char* pcVar1 = (conduit_8078->field_4c->field_04 == 0) ? "game" : "party";
     w__vsnprintf_s(this, "PIPE#%s#%s", pcVar1, v);
 }
