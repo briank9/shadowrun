@@ -1,4 +1,4 @@
-// STATUS: 95.9% same length, stack slots and saved registers differ across the serialization branch
+// STATUS: 98.5% Send loads network before its pushes; client log level compare loads level into ecx (cmp form vs reg rotation trade-off)
 // ObjectManager::CreateWorldUpdate, including the server notification.
 namespace std {
 class exception {
@@ -51,7 +51,7 @@ struct LogChannel {
     int level;
     int f8;
     LogChannel(int on, const char* name);   // 0x473140
-    int Lvl() const { return cfg->level; } bool Enabled() { return (cfg->a || cfg->b || cfg->c) && level >= Lvl(); }
+    int Lvl() const { return cfg->level; } bool Enabled() { return (cfg->a || cfg->b || cfg->c) && level >= Lvl(); } bool Enabled2() { LogCfg* c = cfg ? cfg : cfg; return (c->a || c->b || c->c) && level >= c->level; }
 };
 void Log_FormatMessage(LogChannel* ch, const char* fmt, ...);   // 0x472900
 extern LogChannel* g_chHost;    // 0x1942ec0
@@ -175,12 +175,12 @@ struct ObjectManager {
     void CreateWorldUpdate(Client*, unsigned char, unsigned char, unsigned, int);
 };
 
-// FUNCTION: 0071fa10
-void ObjectManager::CreateWorldUpdate(Client* client, unsigned char debug, unsigned char bandwidth,
-                                      volatile unsigned magic, int expectedCrc)
+__forceinline void CWU(ObjectManager* ps, Client* client, unsigned char debug, unsigned char bandwidth,
+                                      volatile unsigned& magic, int expectedCrc)
 {
+    ObjectManager& s = *ps;
     unsigned char a = debug;
-    bool isHost = host;
+    bool isHost = s.host;
     unsigned char b = bandwidth;
     Network* network = g_network;
     if (isHost) {
@@ -196,7 +196,7 @@ void ObjectManager::CreateWorldUpdate(Client* client, unsigned char debug, unsig
         node = node->next;
         ClientId* id = client->GetKey();
         if (user->clientId != id->id) continue;
-        Player* player = Find(&user->key);
+        Player* player = s.Find(&user->key);
         if (!player) continue;
         Table* table = static_cast<Table*>(ResolveSlot(&g_HandleTable[player->handle & 0xffff], player->handle));
         if (!table) continue;
@@ -227,11 +227,11 @@ void ObjectManager::CreateWorldUpdate(Client* client, unsigned char debug, unsig
     Packet* p = u.Finish(clientClock);
     p->magic = ~magic;
     p->crc = p->ComputeCrc();
-    if (host) {
+    if (s.host) {
         if (!client->local) {
             Adept::NetMessage msg(0x3a);
-            Packet* server = clock->Current();
-            LogChannel* ch = g_chHost;
+            Packet* server = s.clock->Current();
+            LogChannel* ch = g_chHost ? g_chHost : g_chHost;
             if (!ch) {
                 LogLock();
                 ch = g_chHost;
@@ -271,9 +271,16 @@ void ObjectManager::CreateWorldUpdate(Client* client, unsigned char debug, unsig
             }
             LogUnlock();
         }
-        if (ch->Enabled())
+        if (ch->Enabled2())
             Log_FormatMessage(ch, "ObjectManager::CreateWorldUpdate: Client has created client world update for client %u with debug=%d, bandwidth=%d, magic_number=%d, client version=%d",
                               client->Id(), a, b, p->magic, p->frame);
         if (p->crc != expectedCrc) g_updateMismatch = 1;
     }
+}
+
+// FUNCTION: 0071fa10
+void ObjectManager::CreateWorldUpdate(Client* client, unsigned char debug, unsigned char bandwidth,
+                                      volatile unsigned magic, int expectedCrc)
+{
+    CWU(this, client, debug, bandwidth, magic, expectedCrc);
 }

@@ -1,4 +1,4 @@
-// STATUS: 95.8% vptr load of the 2nd Now() vcall scheduled after the constant pushes (orig before; edx/ecx swap)
+// STATUS: MATCH
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;                                  // 0x011e86d8
@@ -75,8 +75,9 @@ struct srSquad : gaia::Squad {
   char pad_36b[0x370 - 0x36b];
   int f370;                // +0x370
   void vf7F(bool b);
+  int* Fp() { int* p = &f370; return p ? p : p; }
   __forceinline Order* Make(Map* m, Key* k, Vec3* pos, Vec3* euler) {
-    return OrderFormAI_Create(this, srSquad_Callback, k, pos, euler, 0, m->Now(), 1, &f370, 0, 0, 0, 1);
+    return OrderFormAI_Create(this, srSquad_Callback, k, pos, euler, 0, m->Now(), 1, Fp(), 0, 0, 0, 1);
   }
 };
 
