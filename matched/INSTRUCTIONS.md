@@ -1168,3 +1168,28 @@ constant-false branch body changes it, so it happens before dead-code removal). 
   shares a slot it should not.
 - DEAD ENDS: 00bcfd90, 0057d6a0 (+00535130 bad_alloc temps), 008a99e0, 00476e90, 00b794ab, 00b97f28 (/O1),
   007bb1e0, 007ae6e0, 007952a0 (inline Resize address reassociation). Real size: 007bb1e0 1333.
+
+## RULES FROM THE DEAD-END FAMILY STUDIES (Dec 16; full reports: matched/family_N_report.md)
+REGISTERS (family 3, 4 matches):
+- Single-use temps that can take any scratch register get the NEXT one in a per-function round robin
+  eax -> ecx -> edx (skipping busy ones), in code order. One extra temp early shifts every later register by one.
+- Multi-use temps and two-definition temps (a ?: result) stay out of the round robin (first-fit, usually eax).
+- Callee-saved: first-fit esi, edi, ebx, ebp; more uses go first, ties to the earlier definition.
+- TRICK `x ? x : x`: no code, but makes x a two-definition temp - shifts every LATER scratch register back one step
+  and can swap callee-saved registers. Only on a new value (argument, initializer, store): `r.Open(src ? src : src)`,
+  `Font* tmp = f ? f : f`. For "registers rotated by one step" diffs, sink the position of one `x ? x : x`.
+STACK SLOTS (family 2, 6 matches):
+- ONE volatile access (a param read once, or one store to a global/member) turns OFF VS2005 stack packing for the
+  whole function: every local/temp gets its own slot. Fixes "two temps share a slot the original keeps separate"
+  (the bad_alloc family). Not for /Od or /O1; a volatile cast on an ordinary local does nothing.
+- Slot order: esp+0 upward, most-used first (uses left after optimisation; reads/address-takes count, stores barely);
+  ties to the earlier last use. Declaration order and names do not matter.
+- Two objects share a slot only if neither's scope contains the other (inlined bodies are child scopes).
+SPILL RELOADS (family 4, 1 match): after a call that cannot write memory (sinf etc.), spilled values reload in
+  internal symbol order: named locals/params first, compiler temps later in creation order (00bcfd90).
+SSE2 OPERAND ROLES (family 1, 1 match):
+- Same base: the load at the HIGHER displacement becomes the mulsd/addsd destination. Different pointer params: the
+  earlier param ranks ~16 bytes higher per position; `this` after params. Computed-in-statement > memory > register.
+  Names and written operand order do not matter (except exact ties).
+- KNOB: `__forceinline float Pad(float a){ float q = a; return q; }` around a computed float adds no code but the
+  NUMBER of Pads in a block flips roles elsewhere in it - sink the counts (00547b10: counts (1,1,4)).
