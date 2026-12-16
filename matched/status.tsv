@@ -12903,6 +12903,7 @@ matched/00701480_sr_srLightManager_vf15.cpp	93cb45a4e615	00701480	sr::srLightMan
 matched/00701640_sr_srLightManager_vf2D.cpp	3d3ebdcdbdd3	00701640	sr::srLightManager::vf2D	100.0	269
 matched/00701750_Anim_ComputeWeightArray.cpp	35a4dc24c555	00701750	Anim_ComputeWeightArray	100.0	811
 matched/00701a80_Snapshot_FillBuffer.cpp	988bd9de7db3	00701a80	Snapshot_FillBuffer	99.0	1215
+matched/00701f40_Class_UpdateMatrixPipeline.cpp	4a1fc5597e88	00701f40	Class_UpdateMatrixPipeline	15.3	9692
 matched/007045b0_Lookup_FindMatchingByKey.cpp	8a8a1bb00481	007045b0	Lookup_FindMatchingByKey	100.0	353
 matched/00704720_sr_srLightManager_vf1B.cpp	1dff8c938b80	00704720	sr::srLightManager::vf1B	100.0	445
 matched/007048e0_Mesh_BuildGridVertices.cpp	35479ae16d35	007048e0	Mesh_BuildGridVertices	98.7	918
@@ -12944,7 +12945,7 @@ matched/0070a710_sr_srLightManager_vf2B.cpp	98b5dea40aca	0070a710	sr::srLightMan
 matched/0070aaf0_Pool_SetEntryAtIndex.cpp	d57b8adb4640	0070aaf0	Pool_SetEntryAtIndex	100.0	392
 matched/0070ac80_List_InitSentinelCounted.cpp	aef21a97ec20	0070ac80	List_InitSentinelCounted	100.0	47
 matched/0070acb0_Wrap_DestroyListHeadB.cpp	7d7e1752aac8	0070acb0	Wrap_DestroyListHeadB	100.0	50
-matched/0070acf0_std_bad_alloc_ctor_dtor.cpp	0b611e169fdf	0070acf0	std::bad_alloc::ctor_dtor	100.0	3906
+matched/0070acf0_std_bad_alloc_ctor_dtor.cpp	0b611e169fdf	0070acf0	std::bad_alloc::ctor_dtor	99.9	3906
 matched/0070bc40_sr_srLightManager_vf26.cpp	d40367cb0dd9	0070bc40	sr::srLightManager::vf26	100.0	3
 matched/0070bc50_sr_srLightManager_vf27.cpp	b189d4fcf910	0070bc50	sr::srLightManager::vf27	100.0	1
 matched/0070bc60_sr_srLightManager_vf28.cpp	1ac26365a96d	0070bc60	sr::srLightManager::vf28	100.0	3
@@ -13109,7 +13110,7 @@ matched/007165e0_Vec0x150_PushBack.cpp	a1300802334f	007165e0	Vec0x150_PushBack	1
 matched/00716680_Adept_PlayerIdentifier_ctor_dtor.cpp	ad6708c970e1	00716680	Adept::PlayerIdentifier::ctor_dtor	100.0	903
 matched/00716a50_Debug_PrintTypeNameById.cpp	4804ac0d6b9e	00716a50	Debug_PrintTypeNameById	100.0	1432
 matched/00718840_std_bad_alloc_ctor_dtor.cpp	c594803bda90	00718840	std::bad_alloc::ctor_dtor	100.0	88
-matched/007188a0_std_bad_alloc_ctor_dtor.cpp	14d29df04dec	007188a0	std::bad_alloc::ctor_dtor	100.0	2059
+matched/007188a0_std_bad_alloc_ctor_dtor.cpp	14d29df04dec	007188a0	std::bad_alloc::ctor_dtor	99.9	2059
 matched/007190b0_Obj_ScalarDelete.cpp	171e25286d0a	007190b0	Obj_ScalarDelete	100.0	33
 matched/007190e0_Class_CleanupAndDelete.cpp	4b7c34282b42	007190e0	Class_CleanupAndDelete	100.0	33
 matched/00719ba0_Render_ParseRenderPassName.cpp	09065ef658bc	00719ba0	Render_ParseRenderPassName	100.0	987
@@ -15772,7 +15773,7 @@ matched/007e7b30_sr_WeaponModel_vf00.cpp	d00222f44654	007e7b30	sr::WeaponModel::
 matched/007e7b60_sr_WeaponModel_ctor_dtor.cpp	0c7b6a566afd	007e7b60	sr::WeaponModel::ctor_dtor	100.0	1965
 matched/007e83d0_std_bad_alloc_ctor_dtor.cpp	a05c82889c8b	007e83d0	std::bad_alloc::ctor_dtor	100.0	247
 matched/007e84d0_sr_WeaponModel_vf02.cpp	5733260a365d	007e84d0	sr::WeaponModel::vf02	100.0	2516
-matched/007e8ff0_sr_WeaponModel_vf01.cpp	9e4968eb3ba6	007e8ff0	sr::WeaponModel::vf01	100.0	4694
+matched/007e8ff0_sr_WeaponModel_vf01.cpp	9e4968eb3ba6	007e8ff0	sr::WeaponModel::vf01	99.9	4694
 matched/007ea250_Global_ReleasePtr_01957cd8.cpp	23c786affdd9	007ea250	Global_ReleasePtr_01957cd8	100.0	29
 matched/007ea2f0_sr_srBipedModel_DeletingDtor.cpp	2a2db09d93c3	007ea2f0	sr::srBipedModel::DeletingDtor	100.0	39
 matched/007ea320_sr_srBipedModel_vf01.cpp	75afa2c7f1ae	007ea320	sr::srBipedModel::vf01	100.0	46
@@ -15863,6 +15864,7 @@ matched/007efd90_Node_InitSentinel_007efd90.cpp	eac55c4f50e9	007efd90	Node_InitS
 matched/007efe40_Map_InsertWString.cpp	2247964270c2	007efe40	Map_InsertWString	100.0	410
 matched/007effe0_Tree_EraseNode.cpp	ac0e95d6bc3e	007effe0	Tree_EraseNode	100.0	180
 matched/007f00a0_Map_FindOrInsertWStr.cpp	65c86c2dbe01	007f00a0	Map_FindOrInsertWStr	84.8	223
+matched/007f01c0_sr_BipedModel_vf01.cpp	14377e6d8253	007f01c0	sr::BipedModel::vf01	99.9	9701
 matched/007f27f0_Obj_DestroyAndFree.cpp	c26c60ecbfa9	007f27f0	Obj_DestroyAndFree	100.0	50
 matched/007f2830_sr_BipedModel_ctor_dtor.cpp	355fe3847116	007f2830	sr::BipedModel::ctor_dtor	100.0	1386
 matched/007f2da0_List_InitSentinel.cpp	8880ad1d8589	007f2da0	List_InitSentinel	100.0	43
