@@ -1,4 +1,4 @@
-// STATUS: 97.0% only the cur.r store is scheduled two stores later than the original
+// STATUS: 97.4% cur assigned via inline Assign (r,dt,a,time,seq); only the cur.time store vs dt load/store order still differs
 #include <math.h>
 #pragma intrinsic(fabs)
 
@@ -17,6 +17,7 @@ struct Sample {
     double time;
     int seq;
     Sample() {}
+    __forceinline void Assign(const Sample& o) { r = o.r; dt = o.dt; a = o.a; time = o.time; seq = o.seq; }
     Sample(float a_, float r_, float d, double t, int s) : a(a_), r(r_), dt(d), time(t), seq(s) {}
     Sample& operator=(const Sample& o) { a = o.a; r = o.r; time = o.time; dt = o.dt; seq = o.seq; return *this; }
 };
@@ -74,7 +75,7 @@ void Track::Advance(double now, double t, const Angle* val, float limit, bool fl
     if (!(fabsf(dn) <= g_eps))
         rate = Math_ModFloat(Angle(val->v - cur.a).v) / dn;
     prev = cur;
-    cur = Sample(val->v, rate, d, now, count++);
+    cur.Assign(Sample(val->v, rate, d, now, count++));
     var = v;
     if (!flag) var = hist.MedianVariance(7, 0x11);
     float m = (float)(var * 2.8);

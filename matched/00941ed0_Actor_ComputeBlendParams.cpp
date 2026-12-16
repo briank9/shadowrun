@@ -1,4 +1,4 @@
-// STATUS: 97.0% Origin, center and hit use different stack slots. Normalization uses different XMM registers.
+// STATUS: 97.6% Check arg z = refs[index].Get() named first (push 0 order fixed). Still: origin/center/hit stack slots rotated; normalize xmm3/xmm4 swapped.
 #include <math.h>
 
 struct Vec3 {
@@ -157,7 +157,8 @@ void Actor::ComputeBlendParams(Target* target, bool alternate, int* kind, float*
   }
   void* x = first[index].Lookup();
   void* y = second[index].Lookup();
-  if (!Check(x, y, refs[index].Get(), 0)) {
+  void* z = refs[index].Get();
+  if (!Check(x, y, z, 0)) {
     *kind = mode;
     *weight = scale;
     *result = id;
