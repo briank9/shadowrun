@@ -1,4 +1,4 @@
-// STATUS: 98.6% after Find: original handles->ecx, index movsx in place (eax); ours handles->edx, movsx ecx (reg swap only)
+// STATUS: MATCH
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -64,5 +64,6 @@ struct SectorMap {
 Obj* Adept::SectorMap::vf2C(const Vec3* p)
 {
     NearestQuery q(p, tree);
-    return GetById(q.Find(tree->root));
+    void* r = tree->root;
+    return GetById(q.Find(r));
 }
