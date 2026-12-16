@@ -11593,7 +11593,7 @@ matched/00691400_Netlib_UserIdentifier_ctor_dtor.cpp	65d4cbd2eea8	00691400	Netli
 matched/006916f0_PCNetwork_PartyConnection_vf1C.cpp	9e980768994f	006916f0	PCNetwork::PartyConnection::vf1C	100.0	356
 matched/00691860_PortAddr_DtorCookie.cpp	cd98c4030123	00691860	PortAddr_DtorCookie	47.3	222
 matched/00691940_Netlib_KeyPair_ctor_dtor.cpp	bbc343389d1b	00691940	Netlib::KeyPair::ctor_dtor	94.1	1768
-matched/00692030_Party_HandleKickRequest.cpp	0c13adb9c279	00692030	Party_HandleKickRequest	99.2	753
+matched/00692030_Party_HandleKickRequest.cpp	c6c10540c9e7	00692030	Party_HandleKickRequest	100.0	753
 matched/00692330_Party_HandleInformKick.cpp	24d794513680	00692330	Party_HandleInformKick	100.0	346
 matched/00692490_Netlib_MessengerMessageClass_PCNetwork_PartyStatusRequestMessage_CreateMessage.cpp	ecc8de6026b4	00692490	Netlib::MessengerMessageClass<PCNetwork::PartyStatusRequestMessage>::CreateMessage	100.0	144
 matched/00692520_Netlib_MessengerMessageClass_PartyJoinReserveMessage_CreateMessage.cpp	2830c5d3f54c	00692520	Netlib::MessengerMessageClass<PCNetwork::PartyJoinReserveMessage>::CreateMessage	100.0	169
@@ -19104,7 +19104,7 @@ matched/008b4490_sr_srMissionExtraction_vf01.cpp	c52525acac06	008b4490	sr::srMis
 matched/008b4600_sr_srMissionExtraction_vf02.cpp	502721e930c0	008b4600	sr::srMissionExtraction::vf02	100.0	255
 matched/008b4700_Obj_ClearMatchingSlots.cpp	ac319cfca80d	008b4700	Obj_ClearMatchingSlots	100.0	250
 matched/008b4800_sr_srMissionExtraction_vf1A.cpp	eba641a4f2a5	008b4800	sr::srMissionExtraction::vf1A	90.3	800
-matched/008b4b30_sr_srMissionExtraction_vf1B.cpp	1600c8d1116d	008b4b30	sr::srMissionExtraction::vf1B	99.2	1177
+matched/008b4b30_sr_srMissionExtraction_vf1B.cpp	16a12302e11c	008b4b30	sr::srMissionExtraction::vf1B	99.7	1177
 matched/008b4fd0_sr_srMissionExtraction_vf1C.cpp	985b26702e5d	008b4fd0	sr::srMissionExtraction::vf1C	100.0	1177
 matched/008b54a0_std_bad_alloc_ctor_dtor.cpp	b785352d274b	008b54a0	std::bad_alloc::ctor_dtor	100.0	253
 matched/008b55a0_Global_ReleasePtr_01959e14.cpp	67904cd4d876	008b55a0	Global_ReleasePtr_01959e14	100.0	29
