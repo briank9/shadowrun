@@ -122,7 +122,7 @@ def side_by_side(ours, orig, width=58):
     for i in range(max(len(a), len(b))):
         x = a[i] if i < len(a) else ''
         y = b[i] if i < len(b) else ''
-        norm = lambda t: re.sub(r'0x[0-9a-f]{3,}', 'N', re.sub(r'^[0-9a-f]{3} ', '', t).split('   ;')[0].split(' <')[0])
+        norm = lambda t: re.sub(r'0x[0-9a-f]{6,}', 'N', re.sub(r'^[0-9a-f]{3} ', '', t).split('   ;')[0].split(' <')[0])
         mark = ' ' if norm(x) == norm(y) else '*'
         rows.append(f'  {mark} {x[:width]:<{width}} | {y}')
     if MAX_LINES and len(rows) > MAX_LINES:

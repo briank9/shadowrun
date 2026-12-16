@@ -1056,3 +1056,26 @@ constant-false branch body changes it, so it happens before dead-code removal). 
   dead arg slots, temporaries and block-scope ints do; an address-taken local never shares (004ac610, 007d9830).
 - DEAD ENDS (sink-confirmed, 100-300 variants each): 0065e4b0, 007a8360, 0054b710, 00b98676, 00793ac0 (nested
   vector dtor IV), 0075aa30, 00bab301, 00936eb0, 004ac610.
+
+## LESSONS FROM NEAR 060-073 (14 of 30 matched, 4 improved; sink.py in every win)
+- check.py now stars rows that differ only in a small displacement ([esp+0x148] vs [esp+0x154]); before, any hex
+  of 3+ digits was masked, so stack-slot diffs were invisible in the side-by-side (the score was always right).
+- STACK SLOTS: float/temp slots follow {} scopes, not declaration order - put each dead out-param in its own block
+  (`{ float h1; Query(a,&w1,&h1); }`) (0043fb50). Contiguous ordered temps = ONE struct filled field by field
+  (0078a840). Loop temps sharing one slot = one function-scope local reused by every loop (0091af00).
+- COPY A MATCHED SIBLING'S MEMBER TYPES: 0063b560 matched once the index was the ctor's `Slot{int n; operator int}`.
+- SSE2 `a += b` vs `a = a + b` schedule differently: sink per component over {+=, a+b, b+a} (005ddbe0).
+- x87: swap the operands of single adds with sink before calling x87 order chaotic (00b8f41f).
+- ?: string select: the string loaded first is the arm taken when the condition is FALSE; `!f ? A : B` flips
+  je/jne (00640c70, 0066ae40). `js` = `if (!(x & 0x80000000))`; `x >= 0` gives jl (00505f20).
+  `jl` vs `jb` loop test = counter int vs unsigned (005d8d40).
+- Two calls in an if/return tail: one call with a ternary arg, `Set(o ? o->id : w4)` (008d57e0).
+- Register rotation in LATER blocks can come from an EARLIER read: `g_slots[Index()]` via inline accessor (007c7830).
+- Late call arg `obj->vec[member]`: bind `const int& cur = current; Plan* const& pl = plan;` at the TOP of the block
+  (00851ac0). Volatile on a SUBSET of stores fixes lea/store scheduling (00635610: 2 of 4).
+- Store then reload+movzx test: `id = o->id; unsigned t = o->id; if (!(t & 0x6000)) id = 0;` (0093c910).
+- Store order around an inlined resize: move data/size into a member struct with __forceinline Resize (006ba520).
+- Struct copy interleaved lo/hi: assign directly `stable = now;` (a `Time t = now;` temp loads both first).
+- DEAD ENDS (sink-confirmed): 004ff730, 00664100, 00723740, 0052c2a0, 004725d0, 005da810 (+005da6c0), 00515b20,
+  0091c5b0, 004edca0, 00b71380, 004a8880, 0072b080, 006707e0. Partial: 008b0b20 99.2, 0064f5d0 99.2, 0073ffa0 98.3.
+- Real sizes > table: 004725d0 499, 005ddbe0 1508, 00851ac0 580, 004ff730 801, 0091c5b0 2292 (with switch table).
