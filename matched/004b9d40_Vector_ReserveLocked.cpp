@@ -1,4 +1,4 @@
-// STATUS: 99.0% only reserved+10 load: original mov eax,[30];lea edi,[eax+10] vs ours mov edi,[30];add edi,10
+// STATUS: MATCH
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 
@@ -75,7 +75,7 @@ Str* StrCache::Acquire()
         return r;
     }
     Guard g(g_poolCs);
-    free.GrowTo(free.reserved + 10);
+    int r0 = free.reserved; free.GrowTo(r0 + 10);
     free.Reserve(9, free.count);
     free.count = 9;
     for (int i = 0; i < 9; i++)

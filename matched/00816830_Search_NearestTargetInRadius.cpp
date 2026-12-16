@@ -1,4 +1,4 @@
-// STATUS: 99.0% radius conversion scheduled before the first handle store and reload
+// STATUS: MATCH
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 
@@ -50,9 +50,9 @@ __forceinline Owner* Resolve(HandleEntry* p, unsigned h) {
     volatile HandleEntry* q = p;
     Owner* o = q->obj; unsigned t = q->tag;
     HandleEntry e;
-    ((volatile HandleEntry*)&e)->obj = o;
+    e.obj = o;
     unsigned hh = h;
-    e.tag = t;
+    ((volatile HandleEntry*)&e)->tag = t;
     unsigned __int64 a = ((volatile HandleEntry*)&e)->tag;
     unsigned __int64 b = hh;
     if (a == b) return ((volatile HandleEntry*)&e)->obj;

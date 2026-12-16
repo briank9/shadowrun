@@ -1,4 +1,4 @@
-// STATUS: 99.0% only the y/z/w float-add load order differs (orig loads buf field before the returned color field; ours color first)
+// STATUS: MATCH
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
@@ -31,6 +31,8 @@ inline void Acc(float* p, const float* q) { *p = *p + *q; }
 inline void AddTo(Vec4& d, const Vec4& o) {
   Acc(&d.x, &o.x); Acc(&d.y, &o.y); Acc(&d.z, &o.z); Acc(&d.w, &o.w);
 }
+inline Vec4* Vec4Add(Vec4* pOut, const Vec4* pV1, const Vec4* pV2) {
+  pOut->x = pV1->x + pV2->x; pOut->y = pV1->y + pV2->y; pOut->z = pV1->z + pV2->z; pOut->w = pV1->w + pV2->w; return pOut; }
 struct Obj {
   char pad_0[0x74];
   int idx;                 // +0x74
@@ -162,7 +164,7 @@ bool Manager::FillBuffer(Obj* p, int unused, Snapshot* buf) {
           break;
         case 0: {
           Vec4 tmp;
-          AddTo(buf->c60, *Color_ComputeModulated(&tmp, src));
+          Vec4* r = Color_ComputeModulated(&tmp, src); Vec4Add(&buf->c60, &buf->c60, r);
           break;
         }
         }
