@@ -72,7 +72,7 @@ _As of 2026-12-16 23:20 UTC (updated with every claim, renew and batch commit; a
 | Bryman360 | 5: near_171, near_172, near_175, near_176, near_177 | 266 |
 | Steve | 36: far_001, far_002, far_003, far_004, far_005, small2_016, small2_017, small2_018, small2_019, small_066, small_067, small_068 ... | 0 |
 | jar311 | 8: near_178, near_179, near_180, near_181, near_182, near_183, near_184, near_185 | 0 |
-| BumJamas2 | 5: near2_001, near2_002, near2_003, near2_004, near2_005 | 0 |
+| BumJamas2 | 6: near2_001, near2_002, near2_003, near2_004, near2_005, near2_006 | 0 |
 
 ## Latest matches
 
