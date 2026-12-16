@@ -9222,7 +9222,7 @@ matched/005fbdc0_Vector_ReserveDwords2.cpp	04ebb3dde3fe	005fbdc0	Vector_ReserveD
 matched/005fbec0_AIMap_ResizePositions.cpp	732f911e2c2b	005fbec0	AIMap_ResizePositions	100.0	221
 matched/005fbfd0_AIMap_InitPositionInfo.cpp	0aed45e93a21	005fbfd0	AIMap_InitPositionInfo	100.0	128
 matched/005fc050_std_bad_alloc_ctor_dtor.cpp	5c04ffcb5d12	005fc050	std::bad_alloc::ctor_dtor	99.6	1912
-matched/005fc7d0_std_bad_alloc_ctor_dtor.cpp	acaf86b3cbf8	005fc7d0	std::bad_alloc::ctor_dtor	98.5	802
+matched/005fc7d0_std_bad_alloc_ctor_dtor.cpp	98f5759d36a5	005fc7d0	std::bad_alloc::ctor_dtor	100.0	802
 matched/005fcb00_Stub_ReturnFalse_005fcb00.cpp	ad72da05b32a	005fcb00	Stub_ReturnFalse_005fcb00	100.0	5
 matched/005fcb10_FUN_005fcb10.cpp	8dbdc49c45ac	005fcb10	FUN_005fcb10	100.0	64
 matched/005fcc50_Table_LookupPairByIndex.cpp	d7090c499a1f	005fcc50	Table_LookupPairByIndex	100.0	31
@@ -23567,7 +23567,7 @@ matched/00b70da0_FUN_00b70da0.cpp	34ec2cc7a412	00b70da0	FUN_00b70da0	100.0	93
 matched/00b70e00_Node_ForEachChildUpdate.cpp	06af5c1c184e	00b70e00	Node_ForEachChildUpdate	100.0	109
 matched/00b70e70_Basis_BuildFromVector.cpp	0d8490491f29	00b70e70	Basis_BuildFromVector	46.8	975
 matched/00b71240_Axis_ProcessThreeSweeps.cpp	c84caeb0636d	00b71240	Axis_ProcessThreeSweeps	100.0	188
-matched/00b71300_Thunk_ForwardTwo_00b71300.cpp	2dfb14908135	00b71300	Thunk_ForwardTwo_00b71300	98.4	63
+matched/00b71300_Thunk_ForwardTwo_00b71300.cpp	3e0961bff377	00b71300	Thunk_ForwardTwo_00b71300	100.0	63
 matched/00b71380_Geom_ComputeBoxPlaneTest.cpp	2b08cbca2258	00b71380	Geom_ComputeBoxPlaneTest	98.4	1337
 matched/00b718c0_Class_NotifyChildrenPhaseA.cpp	30744229206d	00b718c0	Class_NotifyChildrenPhaseA	100.0	89
 matched/00b71920_Class_ForEachChildCall28.cpp	5b735d62229b	00b71920	Class_ForEachChildCall28	100.0	94

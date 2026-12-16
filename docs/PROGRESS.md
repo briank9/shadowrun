@@ -1,35 +1,35 @@
 # Matching progress
 
-_Updated 2026-12-16 09:34 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-16 09:36 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 21,498 | 24,235 | `██████████████████░░` 88.71% |
-| **Code bytes** | 3,313,637 | 4,947,671 | `█████████████░░░░░░░` 66.97% |
-| Close (90-99.9%) | 563 | | |
+| **Functions** | 21,500 | 24,235 | `██████████████████░░` 88.71% |
+| **Code bytes** | 3,314,502 | 4,947,671 | `█████████████░░░░░░░` 66.99% |
+| Close (90-99.9%) | 561 | | |
 
 ## Over time
 
-![history](history.svg?v=21498)
+![history](history.svg?v=21500)
 
-Recent pace: **9 functions/hour** (at this pace the remaining 2,737 would take ~13 days).
+Recent pace: **9 functions/hour** (at this pace the remaining 2,735 would take ~12 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=21498)
+![by function size](sizes.svg?v=21500)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 2,326 | 2,390 | `███████████████` 97.3% |
-| 16-63 | 7,635 | 8,454 | `██████████████░` 90.3% |
+| 16-63 | 7,636 | 8,454 | `██████████████░` 90.3% |
 | 64-127 | 4,680 | 5,041 | `██████████████░` 92.8% |
 | 128-511 | 5,609 | 6,358 | `█████████████░░` 88.2% |
-| 512-2047 | 1,194 | 1,745 | `██████████░░░░░` 68.4% |
+| 512-2047 | 1,195 | 1,745 | `██████████░░░░░` 68.5% |
 | 2048+ | 54 | 247 | `███░░░░░░░░░░░░` 21.9% |
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=21498)
+![top contributors](top_contributors.svg?v=21500)
 
 
 ## By game area (largest 25, by name prefix)
@@ -37,7 +37,7 @@ Recent pace: **9 functions/hour** (at this pace the remaining 2,737 would take ~
 | area | done | total | |
 |---|---:|---:|---|
 | `Obj` | 1,336 | 1,510 | `█████████████░░` 88.5% |
-| `std::bad_alloc` | 1,279 | 1,380 | `██████████████░` 92.7% |
+| `std::bad_alloc` | 1,280 | 1,380 | `██████████████░` 92.8% |
 | `Wrap` | 885 | 971 | `██████████████░` 91.1% |
 | `unnamed (FUN_...)` | 558 | 684 | `████████████░░░` 81.6% |
 | `Class` | 561 | 617 | `██████████████░` 90.9% |
@@ -55,7 +55,7 @@ Recent pace: **9 functions/hour** (at this pace the remaining 2,737 would take ~
 | `Vector` | 189 | 198 | `██████████████░` 95.5% |
 | `Map` | 174 | 198 | `█████████████░░` 87.9% |
 | `Init` | 173 | 181 | `██████████████░` 95.6% |
-| `Thunk` | 152 | 165 | `██████████████░` 92.1% |
+| `Thunk` | 153 | 165 | `██████████████░` 92.7% |
 | `Handle` | 146 | 159 | `██████████████░` 91.8% |
 | `sr::Biped` | 131 | 154 | `█████████████░░` 85.1% |
 | `Singleton` | 142 | 150 | `██████████████░` 94.7% |
@@ -64,13 +64,13 @@ Recent pace: **9 functions/hour** (at this pace the remaining 2,737 would take ~
 
 ## Who is working on what
 
-_As of 2026-12-16 14:34 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-16 14:36 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
 | FiveDollarBagel | - | 746 |
 | Bryman360 | - | 204 |
-| briank9 | 7: near_055, near_056, near_057, near_058, near_060, near_061, near_062 | 1 |
+| briank9 | 6: near_055, near_056, near_057, near_058, near_060, near_062 | 2 |
 
 ## Latest matches
 
@@ -89,5 +89,5 @@ _As of 2026-12-16 14:34 UTC (updated with every claim, renew and batch commit; a
 | [00b86eff](../matched/00b86eff_Wrap_WStringAppendByte.cpp) | `Wrap_WStringAppendByte` | 19 |
 | [00497510](../matched/00497510_Stream_InitBuffer.cpp) | `Stream_InitBuffer` | 198 |
 | [00467ed0](../matched/00467ed0_Parse_FloatsDegreesToRad.cpp) | `Parse_FloatsDegreesToRad` | 155 |
-| [007fea00](../matched/007fea00_sr_BuyMenu_vf01.cpp) | `sr::BuyMenu::vf01` | 2669 |
-| [00bbd2d0](../matched/00bbd2d0_Mat4_MultiplyAffine.cpp) | `Mat4_MultiplyAffine` | 2284 |
+| [00bb58e0](../matched/00bb58e0_FUN_00bb58e0.cpp) | `FUN_00bb58e0` | 2272 |
+| [006491c0](../matched/006491c0_Authority_PickBestServer.cpp) | `Authority_PickBestServer` | 2502 |
