@@ -1,4 +1,4 @@
-// STATUS: 96.0% mode==1 block: original loads g_3168 (ecx) before pushing g_cfg->f2d0 (eax) and uses eax for out; ours ecx/edx
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -109,8 +109,8 @@ int Selector::Selector_FindAndActivate(int v, int a, int* out) {
                 if (md == 1) {
                     Game_SetMode(g_ids[i]);
                     g_mgr->fb4 = 1;
-                    g_3168->f427780(g_cfg->f2d0);
-                    *out = 1;
+                    int c = g_cfg->f2d0; g_3168->f427780(c ? c : c);
+                    { int* o = out; *(o ? o : o) = 1; }
                     return 0;
                 }
                 int* ph = &g_3170->f4;

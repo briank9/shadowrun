@@ -1,0 +1,3 @@
+007cc240	96.1	240	12	default	unchanged: x store early via volatile/ref or late y store via named coords ref both reproduce half the x87 schedule but rotate later regs (94.3); ~900 order/form variants
+00503620	96.1	108	6	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: inner-loop x-term mulsd role ignores Distance leaf form, Pad, free-fn param order; x?x:x on 13 locals and volatile accesses move no slots
+00554290	96.0	205	13	default	unchanged: cmp reg,edi vs test survives every value/result type, init form, helper, ternary-trick and LTCG; same family as 00554220/00554300

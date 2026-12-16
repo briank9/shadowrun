@@ -1,0 +1,3 @@
+0045f060	100.0	90	4	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 96.2%: inner vector element is {WS a; WS b;} (refcounted strings, out-of-line _Destroy_range 0x4202d0 for the _Tmp copy), not int[2]
+00672140	100.0	89	6	default	improved from 96.1%: cursorShow is a volatile member read through const volatile int& with if (!(show < 0)) -> mov eax/test eax,jl; GetWindowRect regs fixed with it
+005e36f0	100.0	335	16	default	improved from 96.2%: LengthSq as double chain (s=x*x; s+=y*y; s+=z*z), per-component pos adds (x +=, y = y + v, z +=), velocity = target - start then re-assign y and z via { float& q = velocity.z; q = ...; } (redefined components flip mulsd roles in later blocks)

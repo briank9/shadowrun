@@ -1,4 +1,4 @@
-// STATUS: 96.0% only the 10.0f constant load is scheduled before the vptr store (original: after)
+// STATUS: MATCH
 extern void* g_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 
@@ -50,8 +50,5 @@ sr::MaterialDamage::MaterialDamage(int a) : ::DamageBase(a)
     f1c.Set(0.0f, 0.0f);
     f24 = 0.1f;
     f28 = 0.0f;
-    q[0] = g_01277b08;
-    q[1] = g_01277b08;
-    q[2] = g_01277b08;
-    q[3] = g_01277b08;
+    for (int i = 0; i < 4; i++) q[i] = g_01277b08;
 }
