@@ -1,0 +1,3 @@
+00948ee0	100.0	46	3	default	improved from 99.3%: replace volatile log threshold with named local and explicit true/false returns to fix the Key::Fill vcall registers
+0061a110	100.0	44	3	default	improved from 99.3%: local _CRITICAL_SECTION* cs = &t->cs in ~TreeLock generates lea on miss and add on hit
+0094afd0	99.3	271	14	/O2 /Gy /EHsc	unchanged: final entity pointer and count loads reversed. Local pointer restores order but swaps eax/ecx. Inline logging helpers, accessors and /arch:SSE2 did not improve
