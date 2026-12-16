@@ -1,0 +1,3 @@
+004acba0	100.0	91	7	default	improved from 99.6%: bind dt as const float& to the timeStep argument at function entry to flip addsd operands and recover cvtpd2ps
+007fb920	100.0	141	9	default	improved from 99.6%: const float& len = Sqrt(Dot(*this)) fixes normalize and last rotation dot-product ordering
+006c7200	100.0	71	4	default	improved from 99.6%: direct v[4] UV stores and Vec2 assignment to v[5] before cursor advance interleave add with fld/fstp
