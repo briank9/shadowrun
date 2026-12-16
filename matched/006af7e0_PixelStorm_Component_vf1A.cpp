@@ -1,15 +1,15 @@
-// STATUS: 30.7% 59 variants. 7295 vs 7401 bytes. Matrix operands, stack spills and handle cleanup differ.
+// STATUS: 51.3% 7416 vs 7401 bytes. Matrix spills, normalization and release-list reserve differ.
 #include <math.h>
 #pragma intrinsic(sqrt)
 struct AllocDesc {};
 struct CriticalSection;
 extern AllocDesc g_allocDesc;                   // 0x11e86e0
 extern CriticalSection g_releaseLock;           // 0x1941a38
-extern void* g_heap;
+extern void* g_heap;                           // 0x11e86d8
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
-void* operator new[](unsigned,AllocDesc&);
+void* operator new[](unsigned,AllocDesc&);     // 0x4010e1
 void __stdcall Mem_FreeOrRelease(void*,void*) throw();
 __forceinline void operator delete[](void* p) { Mem_FreeOrRelease(p,g_heap); }
 
@@ -20,26 +20,27 @@ struct RefObject {
 };
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
-template<bool early> __forceinline void* Resolve(HandleEntry* p, unsigned h) {
+template<bool early> __forceinline void* Resolve(HandleEntry* p, const unsigned& h) {
     volatile HandleEntry* q = p;
     void* o = q->obj;
     unsigned t = q->tag;
     unsigned v;
     if (early) v = h;
-    volatile HandleEntry e;
+    HandleEntry snapshot;
+    volatile HandleEntry& e = snapshot;
     e.obj = o;
     if (!early) v = h;
     e.tag = t;
     unsigned __int64 a = e.tag;
     unsigned __int64 b = v;
-    if (a == b) return e.obj;
+    if (a == b) return snapshot.obj;
     return 0;
 }
 struct Handle {
     unsigned id;
-    Handle();                                    // 0x6acdb0
+    Handle() throw();                           // 0x6acdb0, only clears id
     ~Handle();                                   // 0x6accc0
-    Handle& operator=(const Handle&);            // 0x49b540
+    void Assign(const Handle&);                 // 0x49b540
     __forceinline void* Get() const {
         return Resolve<true>(&g_HandleTable[id & 0xffff],id);
     }
@@ -61,7 +62,7 @@ struct HandleList {
                 int k = keep < capacity ? keep : capacity;
                 while (k) {
                     --k;
-                    tmp[k] = data[k];
+                    tmp[k].Assign(data[k]);
                 }
                 delete[] data;
             }
@@ -80,7 +81,7 @@ struct HandleList {
         int i = count;
         Reserve(i+1,count);
         count = i+1;
-        data[i] = h;
+        data[i].Assign(h);
         return i;
     }
 };
@@ -90,6 +91,16 @@ extern const float g_zero, g_one;
 struct Vec {
     float x,y,z;
     __forceinline Vec() {}
+    __forceinline void Set(float a,float b,float c) {
+        float& vx=x; vx=a;
+        float& vy=y; vy=b;
+        float& vz=z; vz=c;
+    }
+    __forceinline void Set(const Vec& v) {
+        float& vx=x; vx=v.x;
+        float& vy=y; vy=v.y;
+        float& vz=z; vz=v.z;
+    }
     __forceinline Vec(float a,float b,float c) : x(a),y(b),z(c) {}
     __forceinline Vec(const Vec& v) : x(v.x),y(v.y),z(v.z) {}
     __forceinline Vec& operator=(const Vec& v) { x=v.x; y=v.y; z=v.z; return *this; }
@@ -104,18 +115,18 @@ struct Mat {
     __forceinline Mat(const Mat& v) : a(v.a),b(v.b),c(v.c),t(v.t) {}
     __forceinline Mat& operator=(const Mat& m) { a=m.a; b=m.b; c=m.c; t=m.t; return *this; }
     __forceinline void multiply(const Mat& l, const Mat& r) {
-        a.x = (double)l.b.x*r.a.y + l.a.x*r.a.x + l.c.x*r.a.z;
-        b.x = (double)l.b.x*r.b.y + l.a.x*r.b.x + l.c.x*r.b.z;
-        c.x = (double)l.b.x*r.c.y + l.a.x*r.c.x + l.c.x*r.c.z;
-        t.x = (double)l.b.x*r.t.y + l.a.x*r.t.x + l.c.x*r.t.z + l.t.x;
-        a.y = l.a.y*r.a.x + l.b.y*r.a.y + l.c.y*r.a.z;
-        b.y = l.a.y*r.b.x + l.b.y*r.b.y + l.c.y*r.b.z;
-        c.y = l.a.y*r.c.x + l.b.y*r.c.y + l.c.y*r.c.z;
-        t.y = l.a.y*r.t.x + l.b.y*r.t.y + l.c.y*r.t.z + l.t.y;
-        a.z = (double)l.b.z*r.a.y + l.a.z*r.a.x + l.c.z*r.a.z;
-        b.z = (double)l.b.z*r.b.y + l.a.z*r.b.x + l.c.z*r.b.z;
-        c.z = (double)l.b.z*r.c.y + l.a.z*r.c.x + l.c.z*r.c.z;
-        t.z = (double)l.b.z*r.t.y + l.a.z*r.t.x + l.c.z*r.t.z + l.t.z;
+        a.x = l.a.x*r.a.x + l.b.x*r.a.y + l.c.x*r.a.z;
+        b.x = l.a.x*r.b.x + l.b.x*r.b.y + l.c.x*r.b.z;
+        c.x = l.a.x*r.c.x + l.b.x*r.c.y + l.c.x*r.c.z;
+        t.x = l.a.x*r.t.x + l.b.x*r.t.y + l.c.x*r.t.z + l.t.x;
+        a.y = l.b.y*r.a.y + l.a.y*r.a.x + l.c.y*r.a.z;
+        b.y = l.b.y*r.b.y + l.a.y*r.b.x + l.c.y*r.b.z;
+        c.y = l.b.y*r.c.y + l.a.y*r.c.x + l.c.y*r.c.z;
+        t.y = l.b.y*r.t.y + l.a.y*r.t.x + l.c.y*r.t.z + l.t.y;
+        a.z = l.a.z*r.a.x + l.b.z*r.a.y + l.c.z*r.a.z;
+        b.z = l.a.z*r.b.x + l.b.z*r.b.y + l.c.z*r.b.z;
+        c.z = l.a.z*r.c.x + l.b.z*r.c.y + l.c.z*r.c.z;
+        t.z = l.a.z*r.t.x + l.b.z*r.t.y + l.c.z*r.t.z + l.t.z;
     }
 };
 struct Quat {
@@ -126,6 +137,7 @@ struct Quat {
     __forceinline Quat& operator=(const Quat& q) { x=q.x; y=q.y; z=q.z; w=q.w; return *this; }
     __forceinline static const Quat& Identity() { static Quat q(g_zero,g_zero,g_zero,g_one); return q; }
 };
+struct Sphere { Vec pos; float radius; };
 struct Bounds {
     Vec pos;
     float radius;
@@ -142,12 +154,13 @@ struct Bounds {
     }
     void Copy(const Bounds&);                  // 0x5f4da0
     void Combine(const Bounds&,const Bounds&); // 0x6ac4f0
-    void Include(const Bounds&,const Bounds&);    // 0x6ac770
+    void Include(const Bounds&,const Sphere&);    // 0x6ac770
 };
+struct ViewList;
 struct Params {
     Mat* matrix;
     Mat* object;
-    void* user;
+    ViewList* views;
     struct { float x,y,z; } velocity;
     float* channels;
     float dt;
@@ -157,7 +170,6 @@ struct Params {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*,unsigned,const void*,unsigned);
 struct Clock { char pad[0x30]; double time; };
 extern Clock* g_clock;
-
 
 struct Particle {
     float age, rate;
@@ -208,9 +220,9 @@ struct Definition {
 struct DefinitionRef { unsigned h; Definition* Get(); };  // 0x6acb40
 
 __forceinline void Inverse(Mat& inv,const Mat& m) {
-    inv.a.x=m.a.x; inv.a.y=m.b.x; inv.a.z=m.c.x;
-    inv.b.x=m.a.y; inv.b.y=m.b.y; inv.b.z=m.c.y;
-    inv.c.x=m.a.z; inv.c.y=m.b.z; inv.c.z=m.c.z;
+    inv.a.Set(m.a.x,m.b.x,m.c.x);
+    inv.b.Set(m.a.y,m.b.y,m.c.y);
+    inv.c.Set(m.a.z,m.b.z,m.c.z);
     float x=-m.t.x;
     inv.t.x=x*m.a.x - m.t.y*m.a.y - m.t.z*m.a.z;
     inv.t.y=x*m.b.x - m.t.y*m.b.y - m.t.z*m.b.z;
@@ -223,9 +235,9 @@ __forceinline void Rotate(Vec& v,const Mat& m,const Vec& p) {
 }
 __forceinline void Normalize(Vec& v) {
     float f = 1.0 / (float)sqrt(v.x*v.x + v.y*v.y + v.z*v.z);
-    v.x *= f;
-    v.y *= f;
-    v.z *= f;
+    float& x = v.x; x *= f;
+    float& y = v.y; y *= f;
+    float& z = v.z; z *= f;
 }
 #pragma pack(push,4)
 namespace PixelStorm {
@@ -265,6 +277,7 @@ struct Component {
     double last;
     float age, rate, scale;
     unsigned short active, first, lastIndex;
+    __forceinline bool Has(unsigned i) const { return (flags >> i) & 1; }
     void Spawn(Params*);                        // 0x6ae9b0
 };
 
@@ -288,7 +301,7 @@ bool Component::vf1A(Params* params) {
     Params sub;
     sub.matrix = &world;
     sub.object = params->object;
-    sub.user = params->user;
+    sub.views = params->views;
     sub.velocity = params->velocity;
     sub.channels = params->channels;
     sub.dt = params->dt;
@@ -297,7 +310,7 @@ bool Component::vf1A(Params* params) {
     controller->Begin(channels,this,&sub);
     Simulation* sim = def->simulation.Get();
     unsigned short begin = limit, end = limit;
-    if (active) {
+    if (active > 0) {
         unsigned short i = first;
         Particle* particle = (Particle*)(data + i*stride + offset);
         active = 0;
@@ -312,14 +325,18 @@ bool Component::vf1A(Params* params) {
                 if (begin == limit) begin = i;
                 end = i;
                 ++active;
-                if (flags & 4) {
-                    __declspec(align(16)) Mat inverse, relative, reference(*params->object);
-                    Inverse(inverse,reference);
+                Vec& speed = particle->velocity;
+                if (Has(2)) {
+                    __declspec(align(16)) Mat inverse, relative;
+                    Inverse(inverse,*params->object);
                     relative.multiply(inverse,particle->frame);
+                    // Step receives its own position, separate from the relative transform.
+                    Vec pos(relative.t);
                     Vec velocity;
-                    Rotate(velocity,inverse,particle->velocity);
-                    sim->Step(values,this,particle,relative.t,velocity,0,params->dt,params->rest[0]);
-                    Rotate(particle->velocity,parent,velocity);
+                    Rotate(velocity,inverse,speed);
+                    sim->Step(values,this,particle,pos,velocity,0,params->dt,params->rest[0]);
+                    Rotate(speed,parent,velocity);
+                    relative.t.Set(pos);
                     particle->frame.multiply(parent,relative);
                     Vec& a=particle->frame.a;
                     Vec& b=particle->frame.b;
@@ -331,18 +348,19 @@ bool Component::vf1A(Params* params) {
                     c.z=a.x*b.y - a.y*b.x;
                 } else {
                     Vec pos(particle->frame.t);
-                    Vec velocity(particle->velocity);
+                    Vec velocity(speed);
                     sim->Step(values,this,particle,pos,velocity,0,params->dt,params->rest[0]);
                     particle->frame.t = pos;
-                    particle->velocity = velocity;
+                    speed = velocity;
                 }
                 def->Animate(values,this,particle,params,parent,particle->frame.t);
-                if (sim->align) particle->frame.MakeBasis(particle->velocity,1,2,0);
+                if (sim->align) particle->frame.MakeBasis(speed,1,2,0);
                 particle->age += delta;
-                if (particle->age > 1.0f) particle->age = 1.0f;
+                particle->age = particle->age > 1.0f ? 1.0f : particle->age;
                 if (tree->IsAncestorOf(g_tree)) particle->radius = 0.1f;
                 else particle->radius = def->size->Eval(values);
-                __declspec(align(16)) Bounds sphere, expanded;
+                __declspec(align(16)) Sphere sphere;
+                __declspec(align(16)) Bounds expanded;
                 sphere.pos = particle->frame.t;
                 sphere.radius = particle->radius;
                 expanded.Include(bounds,sphere);
@@ -387,7 +405,7 @@ bool Component::vf1A(Params* params) {
     age = rate*params->dt + age;
     if (age >= 1.0f) {
         age = 1.0f;
-        if (flags & 2) Restart(params);
+        if (Has(1)) Restart(params);
         else if (CanStop()) Stop();
     }
     return (flags & 1) != 0;
