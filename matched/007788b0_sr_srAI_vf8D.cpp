@@ -1,4 +1,4 @@
-// STATUS: 96.7% Same 604 bytes. Game pointer loads after two selection reset stores instead of before them
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -18,6 +18,8 @@ struct Game {
     virtual bool Contains(const Id&);                        // +0x270
 };
 extern Game* volatile g_game;
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct TeamRef { Team* Get(); };                             // 0x71eac0
 struct Player { char pad0[0xf90]; TeamRef team; };
 struct PlayerRef { Player* Get(); };                         // 0x4dbf00
@@ -108,9 +110,9 @@ void srAI::vf8D()
 
     EnterCriticalSection(&g_lock);
     players.Clear();
-    found = false;
-    selected.h = 0;
     Game* game = g_game;
+    { bool& q = found; q = false; }
+    { unsigned& q = selected.h; q = 0; }
     Entries::iterator end = primary.end();
     for (Entries::iterator it = primary.begin(); it != end; ++it) {
         Entry* e = *it;

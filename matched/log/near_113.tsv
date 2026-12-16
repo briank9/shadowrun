@@ -1,0 +1,3 @@
+007788b0	100.0	300	2	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 96.7%: g_game read before stores pinned with { T& q = field; q = v; } ref-form stores
+006a5c30	98.6	1500	16	default	improved from 96.7%: leaf form per product (pb->m / a.E(i,k) accessor) via greedy sink; col1 row0 xmm role + col2 row0 order left
+0087e980	96.7	2400	29	default	unchanged: Decode(rate,key) by-value + Decode(amount,key) by-ref helpers stop the ~key CSE (insn diff 38->32) but drop the rate reload (1-byte shift, bytes 41.6%); Tick result slots (0x28 vs 0x20/0x1c) unmoved by Tick forms/scopes/locals

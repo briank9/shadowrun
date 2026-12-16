@@ -1,4 +1,4 @@
-// STATUS: 96.3% only the r->Apply(Val2) block (ebp vptr vs value order) and eax/edx vptr regs in the Finish/Abort calls differ
+// STATUS: MATCH
 #define V1(p) virtual void p();
 #define V4(p) V1(p##0) V1(p##1) V1(p##2) V1(p##3)
 #define V16(p) V4(p##0) V4(p##1) V4(p##2) V4(p##3)
@@ -139,8 +139,10 @@ void Teleport::vf1C(const Vec3& p)
         enc.Set(i->f88);
       } else {
         Recv* r = t->tbl.GetEntryIfValid();
-        if (r)
-          r->Apply(i->Val2());
+        if (r) {
+          Info* ii = i ? i : i;
+          r->Apply(ii->Val2());
+        }
         Abort(1);
       }
     } else if (state == 4) {

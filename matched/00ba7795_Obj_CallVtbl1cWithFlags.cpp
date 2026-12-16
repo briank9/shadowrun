@@ -1,10 +1,10 @@
-// STATUS: 96.3% movzx of the two short args reads [esp+0x14]/[esp+0x18] in ours, original [esp+0x24]/[esp+0x28]
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
-unsigned __stdcall Global_GetNotFlagBit0(unsigned v, int zero);
-unsigned __stdcall Global_GetFlagBit9(int bit, unsigned v);
+unsigned Global_GetNotFlagBit0();
+unsigned Global_GetFlagBit9();
 
 struct Inner;
-typedef void (__stdcall *VFn1c)(void* self, int a, int b, int c, unsigned d);
+typedef void (__stdcall *VFn1c)(Inner* self, int a, int b, int c, unsigned flag9, int k, unsigned flag0, unsigned v, int zero);
 
 struct Obj {
     char pad_0[0x3c];
@@ -17,7 +17,5 @@ struct Obj {
 void Obj::Call(unsigned short p1, unsigned short p2, unsigned p3)
 {
     void** vt = *(void***)inner_3c;
-    unsigned uVar2 = Global_GetNotFlagBit0(p3, 0);
-    uVar2 = Global_GetFlagBit9(0x15, uVar2);
-    ((VFn1c)vt[7])(inner_3c, p1, p2, 1, uVar2);
+    ((VFn1c)vt[7])(inner_3c, p1, p2, 1, Global_GetFlagBit9(), 0x15, Global_GetNotFlagBit0(), p3, 0);
 }

@@ -1,5 +1,5 @@
-// STATUS: 96.7% products are evaluated in a content-canonical order: col1 does t1 before t0 and col2 t0 before t1 (original the reverse); source order/temps/names cannot flip it
-struct Mat43 { float m[4][3]; };
+// STATUS: 98.6% per-leaf forms (b ptr / a.E() accessor) fix most product orders; col1 row0 a00 xmm role and col2 row0 product order still differ (greedy + pair sinks stuck)
+struct Mat43 { float m[4][3]; __forceinline const float& E(int i,int j) const { return m[i][j]; } };
 struct __declspec(align(16)) AMat43 { float m[4][3]; };
 
 struct Obj {
@@ -49,6 +49,7 @@ void Event::vf4D(Sink* s, Owner* o)
   Obj* p = Resolve(&g_HandleTable[o->h & 0xffff], o->h);
   const Mat43& a = xf;
   const Mat43& b = p->xf;
+  const Mat43* pa = &xf; const Mat43* pb = &p->xf; const float* fa = &xf.m[0][0]; const float* fb = &p->xf.m[0][0];
   AMat43 r;
   double d0 = a.m[0][1] * b.m[1][0];
   double d1 = a.m[0][0] * b.m[0][0];
@@ -64,10 +65,10 @@ void Event::vf4D(Sink* s, Owner* o)
   r.m[2][0] = (float)(d6 + d7 + d8);
   double d9 = a.m[3][1] * b.m[1][0];
   double d10 = a.m[3][0] * b.m[0][0];
-  double d11 = a.m[3][2] * b.m[2][0];
+  double d11 = a.E(3,2) * b.m[2][0];
   r.m[3][0] = (float)(d9 + d10 + d11 + b.m[3][0]);
-  double d12 = a.m[0][0] * b.m[0][1];
-  double d13 = a.m[0][1] * b.m[1][1];
+  double d12 = a.m[0][0] * pb->m[0][1];
+  double d13 = a.m[0][1] * pb->m[1][1];
   double d14 = a.m[0][2] * b.m[2][1];
   r.m[0][1] = (float)(d12 + d13 + d14);
   double d15 = a.m[1][0] * b.m[0][1];
@@ -86,11 +87,11 @@ void Event::vf4D(Sink* s, Owner* o)
   double d25 = a.m[0][0] * b.m[0][2];
   double d26 = a.m[0][2] * b.m[2][2];
   r.m[0][2] = (float)(d24 + d25 + d26);
-  double d27 = a.m[1][1] * b.m[1][2];
+  double d27 = a.m[1][1] * pb->m[1][2];
   double d28 = a.m[1][0] * b.m[0][2];
   double d29 = a.m[1][2] * b.m[2][2];
   r.m[1][2] = (float)(d27 + d28 + d29);
-  double d30 = a.m[2][1] * b.m[1][2];
+  double d30 = pa->m[2][1] * b.m[1][2];
   double d31 = a.m[2][0] * b.m[0][2];
   double d32 = a.m[2][2] * b.m[2][2];
   r.m[2][2] = (float)(d30 + d31 + d32);

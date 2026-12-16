@@ -1,0 +1,3 @@
+00ba7795	100.0	240	2	/O1 /Gy	improved from 96.3%: callees take no args; the pushes are a 9-arg stdcall vcall (inner,p1,p2,1,GetFlagBit9(),0x15,GetNotFlagBit0(),p3,0)
+00b7aeca	100.0	150	3	/O1 /Oy-	improved from 96.3%: early `if (ret < 0) return ret;` after the first call (jump threads past mov eax,ebx)
+00554370	100.0	1500	10	default	improved from 96.4%: declare `Matrix& product = *out` BEFORE the two lookup calls (or the left result via a pointer); term order/leaf forms/Pad had no effect

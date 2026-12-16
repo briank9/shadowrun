@@ -1,4 +1,4 @@
-// STATUS: 96.4% first row dot products scheduled in a different order
+// STATUS: MATCH
 struct Matrix {
     float m[4][3];
 };
@@ -12,9 +12,9 @@ struct Table {
 // FUNCTION: 00554370
 Matrix* Table::Mat4x3_Multiply(Matrix* out, int key)
 {
+    __declspec(align(16)) Matrix& product = *out;
     const Matrix& left = Lookup_GetValueOrZero(key);
     const Matrix& right = Table_GetEntryIfPresent(key);
-    __declspec(align(16)) Matrix& product = *out;
     product.m[0][0] = left.m[0][0] * right.m[0][0] +
                       left.m[0][1] * right.m[1][0] +
                       left.m[0][2] * right.m[2][0];
