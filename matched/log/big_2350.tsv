@@ -1,0 +1,2 @@
+00807bd0	51.2	170	22	default	only scale branches differ: original duplicates cvtss2sd d.x/s into each if-branch, no shared cvtpd2ps; ~20 source shapes (ternary, per-branch scale, inline helpers, double s, loop, /fp:fast, ltcg) unchanged
+0083cce0	51.2	60	4	default	twin of 00807bd0 (aim field +0x64), same open branch-duplication diff
