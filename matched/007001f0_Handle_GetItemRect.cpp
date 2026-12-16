@@ -1,4 +1,4 @@
-// STATUS: 98.8% only the lea/fld SIB base/index order (ecx+eax vs eax+ecx) differs; ~20 index/accessor/Array variants tried
+// STATUS: MATCH (whole body in __forceinline GetRect(Self* ps,...) binding Self& s = *ps - pointer->reference form flips the SIB order)
 struct Rect4 { float x, y, z, w; };
 struct Item { char pad_0[0x20]; Rect4 r; char pad_30[0x10]; };
 struct Obj {
@@ -28,14 +28,19 @@ struct Self {
   void Handle_GetItemRect(int i, Rect4* out);
 };
 
-// FUNCTION: 007001f0
-void Self::Handle_GetItemRect(int i, Rect4* out)
-{
-  Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
+__forceinline void GetRect(Self* ps, int i, Rect4* out) {
+  Self& s = *ps;
+  Obj* o = Resolve(&g_HandleTable[s.h & 0xffff], s.h);
   if (o && i < o->n) {
     Item* it = o->items; Rect4* r = &it[i].r;
     out->x = r->x; out->y = r->y; out->z = r->z; out->w = r->w;
     return;
   }
   out->x = 0.0f; out->y = 0.0f; out->z = 1.0f; out->w = 1.0f;
+}
+
+// FUNCTION: 007001f0
+void Self::Handle_GetItemRect(int i, Rect4* out)
+{
+  GetRect(this, i, out);
 }
