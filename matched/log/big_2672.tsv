@@ -1,0 +1,2 @@
+00897f20	73.8	364	60	default	2589 vs 2545 through ret, extra vector cleanup plus different spills and normalization order
+007697e0	71.4	298	60	default	2547 vs 2548 bytes, stack slot order plus pickup reward spills and SSE load scheduling

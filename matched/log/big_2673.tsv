@@ -1,0 +1,3 @@
+00666560	66.6	281	60	default	2557 vs 2555 bytes. Register reuse, retry loop alignment and address cache updates differ.
+00446e60	100.0	282	53	default	3064 bytes including jump table vs listed 2556. Pointer parameters and named index and refcount locals matched.
+00905630	61.4	274	60	default	2527 vs 2560 bytes. Frame matches. Branch merging and temporary registers differ across display modes.
