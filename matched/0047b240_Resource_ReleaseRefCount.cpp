@@ -1,7 +1,9 @@
-// STATUS: 97.8% only the push of the global CS is scheduled before the volatile flags store (original stores flags first)
+// STATUS: MATCH _ReadWriteBarrier() right after the volatile flags store keeps it ahead of the push of g_resourceCS (a barrier at the top of the inline ScopedLock ctor works too)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <deque>
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
@@ -70,6 +72,7 @@ void Resource::ReleaseRefCount(Manager* m)
   }
   f |= 0x40000;
   flags = f;
+  _ReadWriteBarrier();
   {
     ScopedLock lock(&g_resourceCS);
     queue.Clear();

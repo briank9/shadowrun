@@ -1,4 +1,6 @@
-// STATUS: 97.8% Vec<E8>+idx SetCount; only diff: original keeps a separate `mov [esi],edi; pop; pop; ret` exit for n<=capacity, ours cross-jumps into the shared tail. A return in arr ResizeKeep else-branch splits it (scratch/big_1661_c3i.cpp, 95.0%) but reloads n into ecx
+// STATUS: MATCH Vec<E8>+idx SetCount; early-exit tail kept separate by count=n;return in the grow block + _ReadWriteBarrier() after the else-path store (as 00477af0/004778d0)
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -46,6 +48,9 @@ void Vec8::SetCount(int n) {
     if (n > arr.capacity) {
         idx.ResizeKeep(reserved, count);
         arr.ResizeKeep(reserved, count);
+        count = n;
+        return;
     }
     count = n;
+    _ReadWriteBarrier();
 }

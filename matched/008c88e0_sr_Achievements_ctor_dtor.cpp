@@ -1,4 +1,4 @@
-// STATUS: 97.8% only rep stosd setup order differs (__stosd gives mov edi before mov ecx,25; same as 008c8890)
+// STATUS: MATCH zeroing member ctor written as a plain loop over short v[50] (cl turns it into xor eax/mov ecx,25/mov edi/rep stosd); __stosd intrinsic gave the wrong ecx/edi order
 extern "C" void __stosd(unsigned long*, unsigned long, unsigned int);
 #pragma intrinsic(__stosd)
 struct __declspec(novtable) Base {
@@ -9,7 +9,7 @@ struct __declspec(novtable) Base {
 };
 struct Stats {
   short v[50];
-  Stats() { __stosd((unsigned long*)this, 0, 25); }
+  Stats() { for (int i = 0; i < 50; i++) v[i] = 0; }
 };
 namespace sr {
 struct Achievements;

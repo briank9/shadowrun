@@ -1,0 +1,3 @@
+008c88e0	100.0	300	5	default	improved from 97.8%: zeroing member ctor as plain `for (i<50) v[i]=0` loop over short[50] -> exact rep stosd setup (xor eax; mov ecx,25; mov edi); __stosd intrinsic had ecx/edi swapped
+0047b240	100.0	600	14	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 97.8%: _ReadWriteBarrier() after the volatile flags store stops the push of g_resourceCS being scheduled above it
+008c83a0	100.0	120	1	default	improved from 97.8%: SetCount-family fix: count=n;return inside grow block + count=n;_ReadWriteBarrier() at the end (as 00477af0)
