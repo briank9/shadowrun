@@ -3433,8 +3433,7 @@ address	name	size	file
 004973d0	IO::BufferedFile::ctor_dtor	39	Shadowrun_exe_0006.c
 00497400	IO::BufferedFile::vf0B	95	Shadowrun_exe_0006.c
 00497470	IO::BufferedFile::FlushBuffer	148	Shadowrun_exe_0006.c
-00497510	Stream_InitBuffer	12	Shadowrun_exe_0006.c
-0049751c	std::bad_alloc::ctor_dtor	186	Shadowrun_exe_0006.c
+00497510	Stream_InitBuffer	198	Shadowrun_exe_0006.c
 004975e0	IO::BufferedFile::vf06	195	Shadowrun_exe_0006.c
 004976b0	IO::BufferedFile::vf07	315	Shadowrun_exe_0006.c
 004977f0	IO::BufferedFile::vf0C	282	Shadowrun_exe_0006.c
@@ -13453,8 +13452,7 @@ address	name	size	file
 006dff00	BotPlayer_InitFromParams	57	Shadowrun_exe_0026.c
 006dff40	Serialize_WriteSizeWord	5	Shadowrun_exe_0026.c
 006dff50	std::bad_alloc::ctor_dtor	250	Shadowrun_exe_0026.c
-006e0050	PixelStorm::Trail::vf11	17	Shadowrun_exe_0026.c
-006e0061	Net_ProcessPacketQueue	1032	Shadowrun_exe_0026.c
+006e0050	PixelStorm::Trail::vf11	1049	Shadowrun_exe_0026.c
 006e0470	Skin_ApplyBoneTransform	896	Shadowrun_exe_0026.c
 006e07f0	Singleton_Release019421b0	29	Shadowrun_exe_0026.c
 006e0820	PixelStorm::HighCapacityEmitterRibbonBone::vf0F	29	Shadowrun_exe_0026.c

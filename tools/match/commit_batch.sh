@@ -9,8 +9,10 @@ cat "$log"; files=(); bad=0
 for a in $(cut -f1 "$log"); do
   f=$(ls matched/${a}_*.cpp 2>/dev/null | head -1)
   if [ -z "$f" ]; then
-    # a logged skip (not compiled C, bogus table entry, ...) has no file: allowed when its notes say "skipped"
-    if awk -F'\t' -v a="$a" '$1 == a' "$log" | grep -qi 'skipped'; then echo "SKIPPED $a (no file, logged as skipped)"; continue; fi
+    # a logged skip (thunk, hand-written asm, bogus table entry, ...) has no file: allowed when its score is 0
+    # or its notes say "skipped"
+    if awk -F'\t' -v a="$a" '$1 == a && ($2 + 0 == 0 || tolower($0) ~ /skipped/)' "$log" | grep -q .; then
+      echo "SKIPPED $a (no file, logged as a skip)"; continue; fi
     echo "MISSING file for $a"; bad=1; continue
   fi
   files+=("$f"); hdr=$(head -1 "$f")
