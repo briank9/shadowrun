@@ -1,0 +1,3 @@
+0080ab10	100.0	27	7	default	improved from 98.9%: info read first, then MapRef* m = g_world->map; Nav* nav = m->nav;
+007c8610	98.9	267	30	default	unchanged: whole-function eax/edx vcall swap after the flag if/else; tried cast fn-ptr calls, forceinline ptr->ref body wrapper, Pair struct, ternaries, helpers, memset/value-init zeroing, flags (/Ox,/fp:fast,/MD,/GR-), stmt order - none move it
+006b7dc0	99.9	206	36	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 98.9%: direction = delta / limit with inline operator/(s){inv=1.0f/s; Vec3(inv*x,..)} fixes x mulsd/cvt order; left: center.z spill at esp+30 vs esp+3c (struct/order/scope variants no effect)

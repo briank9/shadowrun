@@ -1,4 +1,4 @@
-// STATUS: 98.9% actor info and navigation map loads scheduled in a different order
+// STATUS: MATCH
 struct Vec3 {
     float x, y, z;
 };
@@ -171,8 +171,9 @@ void State::Actor_UpdateTargetTick()
     Player* player = !game->Count() ? 0 : game->GetPlayer(0)->Get();
     if (!path->TestRadius(pos, 0.0f)) {
         Plan plan;
-        Nav* nav = g_world->map->nav;
         Info* info = actor->info;
+        MapRef* m = g_world->map;
+        Nav* nav = m->nav;
         plan.Setup(pos, nav->Convert(path, pos, info->type), info->type, 12,
                    actor->GetTeam(), actor->MakeRequest(), path, 0, 0, 10.0f, 0);
         controller->Notify(&plan, actor->info->f20, actor->info->f14c);

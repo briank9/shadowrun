@@ -1,4 +1,4 @@
-// STATUS: 98.9% X normalization multiply and conversion order, center Z spill at esp+30 instead of esp+3c.
+// STATUS: 99.9% center Z spill slot at esp+30 (shares the handle-entry slot) instead of esp+3c.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <math.h>
 #include <string.h>
@@ -15,6 +15,8 @@ struct Vec3 {
     Vec3 operator-(const Vec3& v) const { return Vec3(x-v.x, y-v.y, z-v.z); }
     Vec3 operator+(const Vec3& v) const { return Vec3(x+v.x, y+v.y, z+v.z); }
     Vec3 operator*(float s) const { return Vec3(s*x, y*s, z*s); }
+    Vec3 operator/(float s) const { float inv = 1.0f / s; return Vec3(inv*x, inv*y, inv*z); }
+    Vec3& Div(float s) { float inv = 1.0f / s; x = inv*x; y = inv*y; z = inv*z; return *this; }
     float Length() const { float len = y*y+x*x+z*z; return sqrtf(len); }
     static __forceinline const Vec3& Origin() { static Vec3 v(g_zero,g_zero,g_zero); return v; }
 };
@@ -98,8 +100,7 @@ bool TracerInstance::vf1C(Input* input) {
         Vec3 delta = pos - start;
         limit = delta.Length();
         if (limit > g_eps) {
-            float inv = 1.0f / limit;
-            direction = delta * inv;
+            direction = delta / limit;
         }
     }
     if (!first) {
