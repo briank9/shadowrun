@@ -12903,7 +12903,7 @@ matched/006fffa0_Obj_SetModeFromHandle9.cpp	f05cdd69e6e5	006fffa0	Obj_SetModeFro
 matched/00700010_Wrap_DispatchWithFallback.cpp	3487345d8d45	00700010	Wrap_DispatchWithFallback	100.0	82
 matched/00700070_Table_ResolveEntryFromIndex.cpp	9b628b2c9f6c	00700070	Table_ResolveEntryFromIndex	100.0	253
 matched/00700170_Obj_QueryHandleValue.cpp	3d7bf6dc2b82	00700170	Obj_QueryHandleValue	100.0	115
-matched/007001f0_Handle_GetItemRect.cpp	f26d595b57b1	007001f0	Handle_GetItemRect	98.8	164
+matched/007001f0_Handle_GetItemRect.cpp	26fb984fba5d	007001f0	Handle_GetItemRect	100.0	164
 matched/007002a0_HandleTable_QueryOrZero.cpp	d4f976945b62	007002a0	HandleTable_QueryOrZero	100.0	144
 matched/00700330_Handle_DispatchTableOp.cpp	5a39e49c555f	00700330	Handle_DispatchTableOp	100.0	144
 matched/007003c0_Table_ValidateAndCtorCall.cpp	4c9bbb914df9	007003c0	Table_ValidateAndCtorCall	100.0	111

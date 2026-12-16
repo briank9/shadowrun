@@ -1,35 +1,35 @@
 # Matching progress
 
-_Updated 2026-12-16 00:05 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-16 00:06 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 21,406 | 24,245 | `██████████████████░░` 88.29% |
-| **Code bytes** | 3,259,970 | 4,943,582 | `█████████████░░░░░░░` 65.94% |
-| Close (90-99.9%) | 638 | | |
+| **Functions** | 21,407 | 24,245 | `██████████████████░░` 88.29% |
+| **Code bytes** | 3,260,134 | 4,943,582 | `█████████████░░░░░░░` 65.95% |
+| Close (90-99.9%) | 637 | | |
 
 ## Over time
 
-![history](history.svg?v=21406)
+![history](history.svg?v=21407)
 
-Recent pace: **16 functions/hour** (at this pace the remaining 2,839 would take ~7 days).
+Recent pace: **16 functions/hour** (at this pace the remaining 2,838 would take ~7 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=21406)
+![by function size](sizes.svg?v=21407)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 2,326 | 2,393 | `███████████████` 97.2% |
 | 16-63 | 7,625 | 8,459 | `██████████████░` 90.1% |
 | 64-127 | 4,678 | 5,043 | `██████████████░` 92.8% |
-| 128-511 | 5,569 | 6,359 | `█████████████░░` 87.6% |
+| 128-511 | 5,570 | 6,359 | `█████████████░░` 87.6% |
 | 512-2047 | 1,155 | 1,745 | `██████████░░░░░` 66.2% |
 | 2048+ | 53 | 246 | `███░░░░░░░░░░░░` 21.5% |
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=21406)
+![top contributors](top_contributors.svg?v=21407)
 
 
 ## By game area (largest 25, by name prefix)
@@ -56,7 +56,7 @@ Recent pace: **16 functions/hour** (at this pace the remaining 2,839 would take 
 | `Map` | 173 | 198 | `█████████████░░` 87.4% |
 | `Init` | 173 | 181 | `██████████████░` 95.6% |
 | `Thunk` | 152 | 165 | `██████████████░` 92.1% |
-| `Handle` | 145 | 159 | `██████████████░` 91.2% |
+| `Handle` | 146 | 159 | `██████████████░` 91.8% |
 | `sr::Biped` | 128 | 154 | `████████████░░░` 83.1% |
 | `Singleton` | 142 | 150 | `██████████████░` 94.7% |
 | `Dtor` | 93 | 102 | `██████████████░` 91.2% |
@@ -64,11 +64,11 @@ Recent pace: **16 functions/hour** (at this pace the remaining 2,839 would take 
 
 ## Who is working on what
 
-_As of 2026-12-16 05:05 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-16 05:06 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
-| FiveDollarBagel | 20: near_011, near_012, near_013, near_014, near_015, near_016, near_017, near_018, near_019, near_020, near_021, near_022 ... | 721 |
+| FiveDollarBagel | 25: near_011, near_012, near_013, near_014, near_015, near_016, near_017, near_018, near_019, near_020, near_021, near_022 ... | 721 |
 | Bryman360 | - | 204 |
 | briank9 | 1: near_034 | 4 |
 
@@ -77,9 +77,9 @@ _As of 2026-12-16 05:05 UTC (updated with every claim, renew and batch commit; a
 | address | function | bytes |
 |---|---|---:|
 | [006491c0](../matched/006491c0_Authority_PickBestServer.cpp) | `Authority_PickBestServer` | 2502 |
+| [00bb58e0](../matched/00bb58e0_FUN_00bb58e0.cpp) | `FUN_00bb58e0` | 2272 |
 | [00bbd2d0](../matched/00bbd2d0_Mat4_MultiplyAffine.cpp) | `Mat4_MultiplyAffine` | 2284 |
 | [007fea00](../matched/007fea00_sr_BuyMenu_vf01.cpp) | `sr::BuyMenu::vf01` | 2669 |
-| [00bb58e0](../matched/00bb58e0_FUN_00bb58e0.cpp) | `FUN_00bb58e0` | 2272 |
 | [007f01c0](../matched/007f01c0_sr_BipedModel_vf01.cpp) | `sr::BipedModel::vf01` | 9654 |
 | [0091fb50](../matched/0091fb50_sr_HUDBuy_vf02.cpp) | `sr::HUDBuy::vf02` | 7262 |
 | [00926850](../matched/00926850_sr_HUDBuy_vf01.cpp) | `sr::HUDBuy::vf01` | 8510 |
