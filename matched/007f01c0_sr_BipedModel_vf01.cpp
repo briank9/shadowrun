@@ -1,4 +1,4 @@
-// STATUS: 99.99% one instruction: SIB base and index swapped (ours mov ebp,[eax+ecx], original mov ebp,[ecx+eax]) in the f874 inner loop; same length
+// STATUS: MATCH (f874 rows read through a __forceinline ReadRow(Stream*, Array<OwnArray<Rec16> >* pa, int i) with a local ref a = *pa; this flipped the SIB order)
 struct Table;
 extern Table* g_1957cdc;
 struct Id {
@@ -156,6 +156,17 @@ void ReadIntArray(Stream*, Array<int>*);              // 0x4b8a10
 void ReadIndexArray(Stream*, Array<Index>*);          // 0x591a90
 extern Pair g_invalid;                                // 0x1277b08
 
+__forceinline void ReadRow(Stream* s, Array<OwnArray<Rec16> >* pa, int i) {
+        Array<OwnArray<Rec16> >& a = *pa;
+        int cntIn;
+        s->Read(&cntIn, 4);
+        a.data[i].Resize(cntIn);
+        for (int j = 0; j < cntIn; j++) {
+            Rec16& r = a.data[i].data[j];
+            s->Read(&r.f, 4);
+            s->Read(&r.id, 8);
+        }
+}
 namespace sr {
 struct ObjectModel {
     char pad0[0x338];
@@ -669,14 +680,7 @@ void BipedModel::vf01(Stream* s, const Id& id, Ctx* c)
     s->Read(&cnt874, 4);
     f874.Resize(cnt874);
     for (i = 0; i < cnt874; i++) {
-        int cntIn;
-        s->Read(&cntIn, 4);
-        f874.data[i].Resize(cntIn);
-        for (int j = 0; j < cntIn; j++) {
-            Rec16& r = f874.data[i].data[j];
-            s->Read(&r.f, 4);
-            s->Read(&r.id, 8);
-        }
+        ReadRow(s, &f874, i);
     }
     if ((id.v & 0xfff00000) < 0x2b00000) {
         OwnArray<Handle> objs;

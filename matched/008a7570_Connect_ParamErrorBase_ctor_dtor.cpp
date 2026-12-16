@@ -1,4 +1,4 @@
-// STATUS: 99.8% only the count store differs: [eax+ecx+0x10] vs original [ecx+eax+0x10] (SIB base/index order; operator[], const int&, helpers, offsets, volatile all tried)
+// STATUS: MATCH (whole body in __forceinline FindOrLoad(ParamErrorBase* ps, ...) with a local ref self = *ps; this flipped the SIB order of the count store)
 // Connect::ParamErrorBase::ctor_dtor (0x8a7570): find-or-load a resource by 64-bit id in the owner's 24-byte entry
 // vector; found -> bump its refcount and return the index; new -> push an entry, load the object with an ErrorLog
 // local (see 0058e2a0) and store it with count 1.
@@ -59,24 +59,26 @@ struct ParamErrorBase {
   int ctor_dtor(unsigned __int64* id);
 };
 
-// FUNCTION: 008a7570
-int ParamErrorBase::ctor_dtor(unsigned __int64* id) {
+__forceinline int FindOrLoad(ParamErrorBase* ps, unsigned __int64* id) {
+  ParamErrorBase& self = *ps;
   int i = 0;
   if (*id == g_nullId) return -1;
-  for (Entry* p = entries._Myfirst; p != entries._Mylast; ++p) {
+  for (Entry* p = self.entries._Myfirst; p != self.entries._Mylast; ++p) {
     if (p->id == *id) {
       p->count++;
       return i;
     }
     i++;
   }
-  int idx = entries.size();
-  entries.push_back(Entry(*id));
+  int idx = self.entries.size();
+  self.entries.push_back(Entry(*id));
   ErrorLog log;
   IoResource res(id, 1, 1);
   Obj* o = Serial_CreateObjectFromClass(&res, &log, 4, g_classInfo);
-  entries._Myfirst[idx].obj = o;
-  entries._Myfirst[idx].count = 1;
+  self.entries._Myfirst[idx].obj = o;
+  self.entries._Myfirst[idx].count = 1;
   return idx;
 }
+// FUNCTION: 008a7570 ?ctor_dtor@ParamErrorBase@Connect@@QAEHPA_K@Z
+int ParamErrorBase::ctor_dtor(unsigned __int64* id) { return FindOrLoad(this, id); }
 }

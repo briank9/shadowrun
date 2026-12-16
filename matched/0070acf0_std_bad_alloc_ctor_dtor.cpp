@@ -1,4 +1,4 @@
-// STATUS: 99.97% srLightManager ctor, 3906 bytes (TSV 3888), checker DIFF rounds to 100.0, one SIB byte at +0x3ca swaps edi and edx in LEA
+// STATUS: MATCH (generic Array::Resize copies through T** pn = &next; T*& nx = *pn; Array<LightRecord> gets a full specialization with the plain next[i] loop; this per-type mix fixed the SIB order and the slot layout)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // srLightManager constructor. The inlined allocation failure paths account
 // for the table name. The return at 0070bc31 makes this 3906 bytes (3888 in big.tsv).
@@ -33,10 +33,12 @@ template<class T> struct Array {
             T* next = new (alloc) T[n];
             if (data) {
                 int k = n < capacity ? n : capacity;
+                T** pn = &next;
+                T*& nx = *pn;
                 while (k) {
                     --k;
                     const unsigned& i = k;
-                    next[i] = Source()[i];
+                    nx[i] = Source()[i];
                 }
                 delete[] data;
             }
@@ -101,6 +103,26 @@ struct __declspec(align(16)) LightRecord {
     LightRecord& operator=(const LightRecord&);               // 00709810
     void Reset(int next);                                    // 007a6640
 };
+template<> __forceinline void Array<LightRecord>::Resize(int n, AllocDesc& alloc) {
+        if (n == capacity) return;
+        if (n > 0) {
+            LightRecord* next = new (alloc) LightRecord[n];
+            if (data) {
+                int k = n < capacity ? n : capacity;
+                while (k) {
+                    --k;
+                    const unsigned& i = k;
+                    next[i] = Source()[i];
+                }
+                delete[] data;
+            }
+            data = next;
+        } else {
+            delete[] data;
+            data = 0;
+        }
+        capacity = n;
+}
 struct Queue {
     int type,a,b,c,d;
     Queue() : a(0),b(0),c(0),d(0) {}
