@@ -1155,3 +1155,16 @@ constant-false branch body changes it, so it happens before dead-code removal). 
 - DEAD ENDS: 00820b80 (State_* ctor const-load rotation, whole family), 007cd9f0, 00b9bec4 (/O1 slot order), 008cfe30,
   0043cf70 (lead: load f8 early without a named local), 006f7cc0, 00805170, 004c1a00, 00b8dcb2 (/O1 /GS slot order
   looks use-count based), 008e23d0, 007aec50. Real sizes: 0093e370 104, 00941ed0 1704, 004c1a00 9085.
+
+## LESSONS FROM NEAR 106-110 (~96.8% start: 2 of 15 matched, 3 improved - mostly known dead ends now)
+- sink.py prints an instruction score next to the byte score; when a variant changes the length, rank with
+  `--rank insn` instead of writing your own idiff script.
+- A function whose out slot is reloaded into eax before ret RETURNS the out pointer (00638130).
+- A zero store scheduled before the rest of an inlined ctor = a member sub-object with a zeroing ctor,
+  `struct I { int v; I() : v(0) {} } f34;` (008c08b0).
+- One extra read of a spilled local flips register colouring AND slot sharing together (004e3620: use counts).
+- Store order of 6 fields: sink all 720 orders, only 1 scored best (005c1c90).
+- 005af4c0 / 00851270 lead: original frame +16; a 12-byte volatile handle copy fixes the frame and Vec3 slots but
+  shares a slot it should not.
+- DEAD ENDS: 00bcfd90, 0057d6a0 (+00535130 bad_alloc temps), 008a99e0, 00476e90, 00b794ab, 00b97f28 (/O1),
+  007bb1e0, 007ae6e0, 007952a0 (inline Resize address reassociation). Real size: 007bb1e0 1333.
