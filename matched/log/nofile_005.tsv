@@ -1,0 +1,5 @@
+00566d00	16.3	51	9	default	store/push order of zero locals and early param load differ (fstp after push 0 in orig)
+0098926a	58.6	63	7	/O1 /Gy /GS-	SEH __except frame: orig push 0x14 + __SEH_prolog4 with ExceptionRecord code filter; ours push 8 (no extra locals), file is 94 bytes in reality (TSV 50)
+00416ca0	100.0	5	1	default	vtable as extern char array, member Clear via cast at +0x58, Mem_FreeOrRelease throw()
+00680020	18.6	103	12	/O2 /Gy /EHsc	real size 378 (TSV 52); EH frame with placement-new member ctors; prologue local slot and placement null test differ
+00bd80c0	4.2	36	3	default	CRT __allmul hand-written asm style; C formulations (or-test + 3 muls) compile to different register/mul order
