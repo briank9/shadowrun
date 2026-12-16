@@ -1,14 +1,15 @@
-// STATUS: 94.8% only the two iterator zero-init stores are scheduled before push/lea instead of after (volatile it members; likely LTCG)
+// STATUS: MATCH
 struct Timer { void Advance(); };                // 0x979dd0
 struct Node { Node* left; Node* parent; Node* right; int key; Timer* val; char color; char isnil; };
 struct Tree;
 struct Range { Tree* owner; Node* cur; Node* end; };
-struct Tree { int alloc; Node* head; int size; __declspec(noalias) Range* InitRange(Range* r); };   // 0x8b1340   // 0x8b1340
+struct Tree { int alloc; Node* head; int size; Range* InitRange(Range* r);
+  __forceinline void AdvanceAll(); };   // 0x8b1340   // 0x8b1340
 
 struct It {
     Tree* volatile owner;
-    Node* volatile cur;
-    Node* volatile end;
+    Node* cur;
+    Node* end;
     It() : cur(0), end(0) {}
 };
 
@@ -61,22 +62,11 @@ struct Cinema {
 };
 }
 
-namespace sr {
-struct srCinema : Adept::Cinema {
-    char pad_4[0x70 - 4];
-    Tree tree;                                   // +0x70
-    char pad_7c[0x84 - 0x7c];
-    Shot* shot;                                  // +0x84
-    void vf18();
-};
-
-// FUNCTION: 008b1580
-void srCinema::vf18()
-{
-    Range tmp;
-    It it;
-    volatile HandleEntry he;
-    Range* r = tree.InitRange(&tmp);
+struct Walk { It it; Range tmp; };
+__forceinline void Tree::AdvanceAll() {
+    Walk w;
+    It& it = w.it;
+    Range* r = InitRange(&w.tmp);
     Tree* o = r->owner;
     it.owner = o;
     if (o) {
@@ -100,9 +90,25 @@ void srCinema::vf18()
             }
         }
     }
+}
+
+namespace sr {
+struct srCinema : Adept::Cinema {
+    char pad_4[0x70 - 4];
+    Tree tree;                                   // +0x70
+    char pad_7c[0x84 - 0x7c];
+    Shot* shot;                                  // +0x84
+    void vf18();
+};
+
+// FUNCTION: 008b1580
+void srCinema::vf18()
+{
+    tree.AdvanceAll();
     if (shot) {
         Game* g = g_game;
         if (!g->Check()) {
+            volatile HandleEntry he;
             float a, b;
             int x, y;
             const void* m = shot->mat;

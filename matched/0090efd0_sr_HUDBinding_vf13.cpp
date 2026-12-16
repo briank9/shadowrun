@@ -1,4 +1,4 @@
-// STATUS: 94.8% Player in ebx instead of edi, register choices in nested switch
+// STATUS: 95.4% player in ebx and flags in edi (original: reversed); slot store order fixed with ref form
 struct EventSink {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
   virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
@@ -54,7 +54,7 @@ struct HUDBinding {
   char pad_c0[0x10];
   float x, y;
   __forceinline void SetMenu(int index) {
-    slot = -1;
+    { int& q = slot; q = -1; }
     menu = index;
     timer = 0.0;
   }

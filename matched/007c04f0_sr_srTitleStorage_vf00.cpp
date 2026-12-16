@@ -1,4 +1,4 @@
-// STATUS: 94.9% only scratch regs in the BotNames loop differ (eax vs ecx/edx for AddRef/push_back arg, heap load)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -35,13 +35,14 @@ public:
 template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
 template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
 
+template<class T> inline T Tn(T x){ return x ? x : x; }
 struct WS {
   wchar_t* s;
   void Assign(const wchar_t* p);                       // 0x467320
   WS() {}
   WS& operator=(wchar_t* p) { s = p; AddRef(); return *this; }
   WS(wchar_t* p, int) : s(p) {}
-  void AddRef() { if (s) InterlockedIncrement((long*)s - 1); }
+  void AddRef() { if (s) InterlockedIncrement(Tn((long*)s - 1)); }
   WS(const wchar_t* p) { Assign(p); }
   WS(const WS& o) : s(o.s) { if (s) InterlockedIncrement(Rc()); }
   WS& operator=(const WS& o) {
@@ -136,7 +137,7 @@ void srTitleStorage::vf00(Config* cfg)
     int c = n->count;
     for (int i = 0; i < c; i++) {
       WS s;
-      s = n->items[i]->str.s;
+      s = Tn(n->items[i])->str.s;
       names.push_back(s);
     }
   }

@@ -1,4 +1,4 @@
-// STATUS: 94.8% only SSE conversion scheduling in the subtraction block differs (cvtps2pd order, one cvtss2sd dest reg)
+// STATUS: MATCH
 #include <math.h>
 struct Vec3 {
   float x, y, z;
@@ -30,9 +30,11 @@ __forceinline Obj* Resolve(HandleEntry* p, const unsigned& h) {
 
 __forceinline float Distance(const Vec3& b, Vec3 a) {
   Vec3 d = b - a;
-  return sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
+  double s = d.x * d.x; s += d.y * d.y; s += d.z * d.z;
+  return sqrtf((float)s);
 }
 
+extern const float g_zero;                       // 0xf1b18c = 0.0f
 namespace Adept {
 struct Entity {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -52,7 +54,7 @@ struct Entity {
 
 // FUNCTION: 0052a320
 float Entity::vf34(Entity* other) {
-  static Vec3 s(1.0f, 1.0f, 1.0f);
+  static Vec3 s(g_zero, g_zero, g_zero);
   return Distance(other->Pos(), Pos());
 }
 }
