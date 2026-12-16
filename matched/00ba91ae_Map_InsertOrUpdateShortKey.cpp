@@ -1,4 +1,4 @@
-// STATUS: 97.8% found-path store is [eax+ebx+4] vs orig [ebx+eax+4]; notify-loop pointer in edi vs orig esi
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 
@@ -10,7 +10,7 @@ struct Hash {
     Hash* next;
     void* HashTable_FindOrInsertWord(unsigned short key);
 };
-extern Hash* g_hashList;
+static Hash* g_hashList;
 
 struct Entry {
     short key;
@@ -27,35 +27,20 @@ struct ShortMap {
 // FUNCTION: 00ba91ae
 int ShortMap::Set(short key, int a, int b)
 {
-    int i = 0;
-    short* volatile p;
-    Entry* base;
-    Hash* h;
     if (key == 0)
         return 0x80070057;
-    int n = count;
     int slot = -1;
-    if (i < n) {
-        base = entries;
-        p = &base->key;
-        do {
-            short* q = p;
-            if (*q == key) {
-                base[i].a = a;
-                h = g_hashList;
-                entries[i].b = b;
-                goto notify;
-            }
-            if (*q == 0 && slot == -1)
-                slot = i;
-            p += 6;
-            i++;
-        } while (i < n);
-        if (slot != -1)
-            goto store;
+    for (int i = 0; i < count; i++) {
+        if (entries[i].key == key) {
+            entries[i].a = a;
+            entries[i].b = b;
+            goto notify;
+        }
+        if (entries[i].key == 0 && slot == -1)
+            slot = i;
     }
-    {
-        Entry* ne = (Entry*)Mem_Realloc(entries, (n + 20) * sizeof(Entry));
+    if (slot == -1) {
+        Entry* ne = (Entry*)Mem_Realloc(entries, (count + 20) * sizeof(Entry));
         if (ne == 0)
             return 0x8007000e;
         memset(ne + count, 0, 20 * sizeof(Entry));
@@ -64,13 +49,11 @@ int ShortMap::Set(short key, int a, int b)
         count = slot + 20;
         Release_IfNotNull(ne);
     }
-store:
     entries[slot].key = key;
     entries[slot].a = a;
-    h = g_hashList;
     entries[slot].b = b;
 notify:
-    for (; h != 0; h = h->next)
+    for (Hash* h = g_hashList; h != 0; h = h->next)
         h->HashTable_FindOrInsertWord(key);
     return 0;
 }

@@ -1,4 +1,4 @@
-// STATUS: 97.8% team compare loads [esi+0x2c4] into ecx instead of eax (register choice only)
+// STATUS: MATCH
 // sr::srGameTypeDeathMatch::vf1A: true if the killer may be credited (team/target checks), else the base rule.
 struct TreeNode { bool IsAncestorOf(void* other); };   // 0x488ca0
 extern void* DAT_01957a30;
@@ -8,6 +8,7 @@ struct Player {
   TreeNode* node;      // +0x8
   char pad_c[0x128 - 0xc];
   int team;            // +0x128
+  bool IsTeam(int t) { return team == t; }
 };
 
 namespace Adept {
@@ -141,7 +142,7 @@ bool srGameTypeDeathMatch::vf1A(Player* p)
   if (p != 0) {
     if (p->node->IsAncestorOf(DAT_01957a30) && flag29a && Check(&p->team) != 0)
       return true;
-    if (count2c0 > 0 && v6a() && team2c4 == p->team && GetElapsed() > 5.0)
+    if (count2c0 > 0 && v6a() && p->IsTeam(*(volatile int*)&team2c4) && GetElapsed() > 5.0)
       return true;
   }
   return Adept::GameType::vf1A(p);
