@@ -1,4 +1,4 @@
-// STATUS: 95.9% tree iterator uses eax instead of ecx, extra move in parent walk
+// STATUS: MATCH
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 struct Vec3 {
@@ -58,8 +58,8 @@ struct Iter {
       if (!p->right->isnil) {
         p = Min(p->right);
       } else {
+        Node* q = p->parent;
         Node* n = p;
-        Node* q = n->parent;
         while (!q->isnil && n == q->right) {
           n = q;
           q = q->parent;

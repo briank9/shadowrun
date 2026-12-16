@@ -1,4 +1,4 @@
-// STATUS: 95.9% Reference and retry device outputs assume g_renderer stays p. Pointer reloads and register allocation differ.
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 #include <string.h>
@@ -163,7 +163,8 @@ bool CompareBytes(const String&, const char*);
 Renderer* Renderer::Create(void* window, bool flag, bool fullscreen) {
   Renderer* p = new Renderer(window);
   LoadGraphicsSettings(window);
-  if (g_d3d->GetAdapterCount() <= 0 && AssertFail(L"No adapters present in system, DX9 cannot start."))
+  int na = g_d3d->GetAdapterCount();
+  if (na <= 0 && AssertFail(L"No adapters present in system, DX9 cannot start."))
     __debugbreak();
   p->SetNvidiaSetting();
   g_renderer0 = p;
@@ -189,9 +190,9 @@ Renderer* Renderer::Create(void* window, bool flag, bool fullscreen) {
   g_renderer->pp.PresentationInterval = g_vsync ? 1 : 0x80000000;
   g_renderThread = GetCurrentThreadId();
 
-  // The published renderer is assumed to remain p throughout device creation.
+  // The device out-pointer is &p->device; settings are read through g_renderer.
   if (g_useReference) {
-    if (g_d3d->CreateDevice(0, 2, g_renderer->pp.hDeviceWindow, 0x22, &g_renderer->pp, &g_renderer->device) < 0) {
+    if (g_d3d->CreateDevice(0, 2, g_renderer->pp.hDeviceWindow, 0x22, &g_renderer->pp, &p->device) < 0) {
       p->Destroy(1);
       g_renderer = 0;
       g_renderer0 = 0;
@@ -207,7 +208,7 @@ Renderer* Renderer::Create(void* window, bool flag, bool fullscreen) {
         ok = false;
       }
     }
-    if (!ok && g_d3d->CreateDevice(0, 1, g_renderer->pp.hDeviceWindow, g_bfA, &g_renderer->pp, &g_renderer->device) < 0) {
+    if (!ok && g_d3d->CreateDevice(0, 1, g_renderer->pp.hDeviceWindow, g_bfA, &g_renderer->pp, &p->device) < 0) {
       p->Destroy(1);
       g_renderer = 0;
       g_renderer0 = 0;

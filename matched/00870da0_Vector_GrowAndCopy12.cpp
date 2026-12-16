@@ -1,4 +1,4 @@
-// STATUS: 95.7% frame is 8 bytes short and the id/old-count stack slots are swapped (original keeps id in a 12-byte E12 temp at -0xc; an E12(B*,int,float) ctor gives that frame but perturbs the copy loop, 68.4%)
+// STATUS: MATCH
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -60,6 +60,6 @@ void Owner::Add(A* a, B* b, int unused, float w) {
     if (a->t.IsFlag(&b->k)) type = 1;
     else if (a->t.IsTypeTwo(&b->k)) type = 0;
     else { a->t.IsEmpty(&b->k); type = 2; }
-    int id = b ? b->id : 0;
-    list->PushBack(E12(id, type, w));
+    E12 h(0,0,0); h.a = b ? b->id : 0;
+    list->PushBack(E12(h.a, type, w));
 }
