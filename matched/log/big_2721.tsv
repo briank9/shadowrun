@@ -1,0 +1,3 @@
+00896190	22.5	370	60	default	4715 vs 4710 bytes. Stack slot assignments and SSE2 vector scheduling shift raycast and transform blocks.
+00875820	95.7	301	60	default	Same 4785 bytes. Stack slots, velocity math and registers for the second raycast differ.
+004c5c20	90.5	569	45	default	Real size 4994 (TSV 4829). 60 variants. SSE2 scheduling and store order for scaled vectors differ.
