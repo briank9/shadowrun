@@ -12807,7 +12807,7 @@ matched/006f9100_Class_ResetHandleRef.cpp	616904fbc1bb	006f9100	Class_ResetHandl
 matched/006f91a0_ReleaseObjThunk.cpp	2dfcadd745bc	006f91a0	ReleaseObjThunk	100.0	141
 matched/006f9230_Obj_DestructAndFreeIfFlag.cpp	e101651f79d2	006f9230	Obj_DestructAndFreeIfFlag	100.0	33
 matched/006f9260_Class_ReleaseFourHandles.cpp	1fbe2ac1b922	006f9260	Class_ReleaseFourHandles	100.0	115
-matched/006f92e0_Render_DrawChildPassesColored.cpp	5a7730a5fb44	006f92e0	Render_DrawChildPassesColored	97.2	1674
+matched/006f92e0_Render_DrawChildPassesColored.cpp	d679df397d3a	006f92e0	Render_DrawChildPassesColored	100.0	1674
 matched/006f99e0_Vec_AssignRangeMove.cpp	167921397ef1	006f99e0	Vec_AssignRangeMove	100.0	67
 matched/006f9a80_Obj_FreeAndClearThree5.cpp	6980ca75ee2d	006f9a80	Obj_FreeAndClearThree5	100.0	46
 matched/006f9b70_Obj_ClearThreeFields.cpp	9fe4cf270f61	006f9b70	Obj_ClearThreeFields	100.0	93
@@ -20665,7 +20665,7 @@ matched/0093df60_Mem_FillDwordsRepeatB.cpp	5756f0bfea78	0093df60	Mem_FillDwordsR
 matched/0093df90_Array_CopyDwordCount.cpp	c601a15d88c4	0093df90	Array_CopyDwordCount	100.0	46
 matched/0093dfc0_Vec_InsertDwordsAt.cpp	64ddb43543bd	0093dfc0	Vec_InsertDwordsAt	100.0	439
 matched/0093e180_Vec_ReserveAndMove.cpp	6a8b37189aa5	0093e180	Vec_ReserveAndMove	100.0	439
-matched/0093e370_sr_WeaponUpdate_vf01.cpp	895a6830b087	0093e370	sr::WeaponUpdate::vf01	97.1	104
+matched/0093e370_sr_WeaponUpdate_vf01.cpp	cee5052ce5d6	0093e370	sr::WeaponUpdate::vf01	100.0	104
 matched/0093e3e0_Bitstreams_ClearAll.cpp	f2ac9cadfd53	0093e3e0	Bitstreams_ClearAll	100.0	197
 matched/0093e4b0_sr_WeaponUpdate_vf06.cpp	2f7f8f112b05	0093e4b0	sr::WeaponUpdate::vf06	87.6	719
 matched/0093e780_Vector_Reserve4.cpp	ddd8d66632c1	0093e780	Vector_Reserve4	100.0	227
