@@ -27,3 +27,4 @@ cl2005.py: `python3 -I tools/match/cl2005.py src.cpp /O2 /Gy` -> src.obj (real V
 Not done yet: S3 = flag search (RTM vs SP1, /O1 /O2 /Oy /Ob /GS /EHsc) on ~20 small functions. Note: with __thiscall MSVC
 names are like ?vf02@CSRResourceManager@@... - use --list to find them. MSVC pads with int3 between functions;
 compile with /Gy so each function gets its own COMDAT section.
+similar.py: find SISTER functions by normalized-instruction similarity (objdump once, cached; 4-gram index + difflib): `similar.py <addr> [-k N] [--contain]` lists the nearest functions with status, `--batch` writes every 50-99.9% partial with its best MATCHED sister to matched/scratch/similar_pairs.tsv (see its docstring).
