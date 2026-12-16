@@ -1,0 +1,3 @@
+005cd700	100.0	300	2	default	improved from 97.0%: sum accumulated as `double s = Sq(d.x); s += Sq(d.y); s += Sq(d.z);` (sink.py, 150 variants)
+00696270	100.0	900	3	default	improved from 97.1%: m->Conn() inline accessor on both sender reads, visibility read direct + FromInvite() accessor, deadline 6000 update via `{ TimeStamp& q = deadline; ... }` (sink.py, 432 variants)
+004c1a00	97.1	2400	24	default	unchanged: ~480 sink variants (prefetch placement/decl order/inline kinds, identity position, Blend forms, quat-mul pointer leaf forms) - none beat it; prefetch scheduling, xmm roles in quat mul and Blend in.y/old.x load order are rigid. table: real size 9085 (TSV 9056)

@@ -1,4 +1,4 @@
-// STATUS: 97.0% only the cvtsd2ss(h)/cvtss2sd(dx) pair is scheduled in the other order (LTCG-inlined x87 Sq?)
+// STATUS: MATCH
 #include <math.h>
 struct Vec3 {
   float x, y, z;
@@ -12,5 +12,5 @@ inline double Sq(double x) { return x * x; }
 float Dist_WeightedSquared(const Vec3* a, const Vec3* b) {
   Vec3 d = *b - *a;
   d.y = fabs(a->y - b->y) * 0.5 + d.y;
-  return (float)(Sq(d.x) + Sq(d.y) + Sq(d.z));
+  double s = Sq(d.x); s += Sq(d.y); s += Sq(d.z); return (float)s;
 }

@@ -1,4 +1,4 @@
-// STATUS: 97.1% Same size and stack frame. Register choices and scheduling differ in logging and the deadline update.
+// STATUS: MATCH
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -78,6 +78,8 @@ struct DestinationRequest {
     bool fromInvite;
     bool gameOption;
     int Visibility() const { return visibility; }
+    Connection* Conn() { return connection; }
+    bool FromInvite() const { return fromInvite; }
     bool Option() const { return gameOption; }
 };
 extern const char* g_destinations[];             // 0x10ff940
@@ -138,12 +140,12 @@ void Party::HandleDestinationRequest(DestinationRequest* m)
             const char* key = m->key.Name();
             const char* address = m->address.Name();
             const char* dest = g_destinations[m->destination];
-            const char* sender = m->connection->Sender()->Name();
+            const char* sender = m->Conn()->Sender()->Name();
             Log_PrintFormatted(log, "Received PartyDestinationRequestMessage message from %s, destination is %s at %s, key %s, %s",
                                sender, dest, address, key, source);
         }
     }
-    if (IsLeader(*m->connection->Sender())) {
+    if (IsLeader(*m->Conn()->Sender())) {
         if (IsAuthority()) {
             if (leaving || (flags & 4)) {
                 if (leaving) {
@@ -174,9 +176,9 @@ void Party::HandleDestinationRequest(DestinationRequest* m)
                 }
                 flags = 0;
                 destination = m->destination;
-                visibility = m->Visibility();
+                visibility = m->visibility;
                 if (destination == 0) {
-                    fromInvite = m->fromInvite;
+                    fromInvite = m->FromInvite();
                     partyKey.Copy(m->key);
                     partyAddress.Copy(m->address);
                     if (g_registry.Register(partyKey)) {
@@ -210,8 +212,7 @@ void Party::HandleDestinationRequest(DestinationRequest* m)
                         }
                         pendingMembers = MemberCount() - 1;
                         responses = 0;
-                        deadline.lo = w_timeGetTime(&startTime)->lo + 6000;
-                        deadline.hi = 0;
+                        { TimeStamp& q = deadline; q.lo = w_timeGetTime(&startTime)->lo + 6000; q.hi = 0; }
                         phaseVisibility = 3;
                         Authorize(PhaseChange_CreateAndLog(2, gameKey, gameAddress, &phaseVisibility, gameOption));
                         accepted = 0;
