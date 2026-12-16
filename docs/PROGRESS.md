@@ -70,7 +70,7 @@ _As of 2026-12-16 23:15 UTC (updated with every claim, renew and batch commit; a
 |---|---|---:|
 | FiveDollarBagel | - | 746 |
 | Bryman360 | 5: near_171, near_172, near_175, near_176, near_177 | 266 |
-| jar311 | 5: near_178, near_179, near_180, near_181, near_182 | 0 |
+| jar311 | 6: near_178, near_179, near_180, near_181, near_182, near_183 | 0 |
 | BumJamas2 | 4: near2_001, near2_002, near2_003, near2_004 | 0 |
 | Steve | 4: small2_016, small2_017, small2_018, small2_019 | 0 |
 
