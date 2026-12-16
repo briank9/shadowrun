@@ -871,3 +871,30 @@ write gets rotated (test moved to the bottom), write it with an hkBool-style fla
   known-zero register reused for a store (00ba92f6); two find() return temps never share a slot (00445250);
   STL dead tag bytes share one packed slot with a volatile tag (00604530); lea ecx vs eax for &it right after an
   int3 assert block (007cebb0, 008b07b0); which trailing float constant gets the early xmm load (007c0b60).
+
+## SIB BASE/INDEX ORDER - SOLVED FOR MOST CASES (Dec 16, sib_1..5 retry; 6 of 11 old "dead ends" now MATCH)
+The `[eax+ebx]` vs `[ebx+eax]` order does NOT follow how the index/accessor is written. It follows the inline
+NESTING around the access, and it is numbered across the whole function (changing one loop can flip another; even a
+constant-false branch body changes it, so it happens before dead-code removal). Try, in this order:
+- Hand-write the OUTER forceinline helper at its call site, keeping the inner one (copy loop stays in ResizeKeep,
+  SetCount2 body written out in the ctor: 004bacc0).
+- Route the access through a `__forceinline` free helper. Parameter order matters: offset FIRST,
+  `ClearOff(int off, char* base)` using `off + base` (00663ad0); container by reference + int index, `v[i]->...`
+  inside (00720700). A helper that only returns `v[i]` does nothing.
+- Per-element helpers in unrolled loops: `__forceinline void AddOne(int& a, const int& b){a+=b;}` (0072c350);
+  row-level helpers got worse.
+- Use the SAME helper in neighbouring loops: tail-loop alone or pair-loop alone did nothing, both together flipped
+  it (004bfa50).
+- A local `T*& arr = p->field;` declared BEFORE the loop, `arr[k]` everywhere, flips every SIB in that loop and keeps
+  the block layout (00b97f28). A second ref declared inside the loop flips that store back. `T**`, `T* const&` same.
+- Name the index: `int k = --keep; next[k] = src[k];` (00559e10 rep-movs lea). A full `template<> X<T>::Resize`
+  specialization lets one element type keep its own body while the generic one changes (00559e10).
+- Still open: base is a LOCAL pointer held in a register (not re-read from memory) - 0079c340 ignored everything;
+  007001f0 (index computed before the base load), 007a1420 and 004ffa60 (only a by-value key helper flipped it, but
+  hoists the key load), 004d21c0 (only flipped when operator new[] stopped inlining).
+
+## LESSONS FROM NEAR 009 (Dec 16)
+- DEAD ENDS: 008b07b0 / 007cebb0 `lea ecx` vs `lea eax` for &it - removing the int3 assert entirely still gives
+  ecx, so the assert is NOT the cause. 00780150 scale-by-inverse mulsd roles: only the statement ORDER of x/y/z moves
+  it (and then another component breaks). 004e5c50 dest register of a commutative addsd where both operands die.
+  Both float cases join the commutative-xmm-role family (005ab770, 0080a8d0, 004c0360).
