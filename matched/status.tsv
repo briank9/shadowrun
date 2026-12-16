@@ -2609,7 +2609,7 @@ matched/004795b0_std_bad_alloc_ctor_dtor.cpp	844d4d938fa3	004795b0	std::bad_allo
 matched/00479c70_IO_StreamInit.cpp	9fb4517208f3	00479c70	IO_StreamInit	100.0	303
 matched/00479da0_IOStream_InitFromSource.cpp	eb60e7aa3d3e	00479da0	IOStream_InitFromSource	100.0	296
 matched/00479ed0_Str_ComposeTagged.cpp	5bd0a4e7c5cc	00479ed0	Str_ComposeTagged	100.0	552
-matched/0047a100_std_bad_alloc_ctor_dtor.cpp	0ad10f042813	0047a100	std::bad_alloc::ctor_dtor	99.2	501
+matched/0047a100_std_bad_alloc_ctor_dtor.cpp	283219701c59	0047a100	std::bad_alloc::ctor_dtor	100.0	501
 matched/0047a300_Obj_ResetFields0C.cpp	5b5e146c6dc3	0047a300	Obj_ResetFields0C	100.0	106
 matched/0047a370_Container_DestroyRefFields.cpp	87cff030c83e	0047a370	Container_DestroyRefFields	35.5	1545
 matched/0047a980_Obj_InitStateAndStart.cpp	66ded9516cdc	0047a980	Obj_InitStateAndStart	100.0	124
@@ -10828,7 +10828,7 @@ matched/0066baf0_Net_UpdateLatencyBackoff.cpp	89abf16ecdc9	0066baf0	Net_UpdateLa
 matched/0066bf40_Netlib_Conduit_vf00.cpp	60a169c30af8	0066bf40	Netlib::Conduit::vf00	64.3	42
 matched/0066bf70_Init_BufferSizes.cpp	997c81116763	0066bf70	Init_BufferSizes	100.0	71
 matched/0066bfc0_Class_InitDefaultBounds.cpp	0849b8f133d5	0066bfc0	Class_InitDefaultBounds	100.0	108
-matched/0066c030_Conduit_AdjustWindowSize.cpp	82c7e8ac740d	0066c030	Conduit_AdjustWindowSize	99.2	600
+matched/0066c030_Conduit_AdjustWindowSize.cpp	174b184fae98	0066c030	Conduit_AdjustWindowSize	99.7	600
 matched/0066c290_Conduit_KeepAlive.cpp	850d23da0fbb	0066c290	Conduit_KeepAlive	100.0	258
 matched/0066c3c0_Obj_InitMinMaxArrays.cpp	ffcd79ad42e3	0066c3c0	Obj_InitMinMaxArrays	84.5	110
 matched/0066c430_Ring_AdvanceClearSlots.cpp	1e51a788dec6	0066c430	Ring_AdvanceClearSlots	20.7	58
@@ -19371,7 +19371,7 @@ matched/008c2ec0_Obj_ApplyPointerToChildren.cpp	c0951920068a	008c2ec0	Obj_ApplyP
 matched/008c3080_Anim_SetStateWithOverride.cpp	3798e9364c69	008c3080	Anim_SetStateWithOverride	61.5	187
 matched/008c3140_Order_DispatchFormEvent.cpp	914e72d793ec	008c3140	Order_DispatchFormEvent	22.1	844
 matched/008c3490_Ai_UpdateActionState.cpp	bc8fdf515b5a	008c3490	Ai_UpdateActionState	30.7	681
-matched/008c3740_Anim_StateTransition.cpp	7512d48a817c	008c3740	Anim_StateTransition	99.2	712
+matched/008c3740_Anim_StateTransition.cpp	0797165af468	008c3740	Anim_StateTransition	100.0	712
 matched/008c3a10_Scene_ConfigureObjects.cpp	be6fe1ccb137	008c3a10	Scene_ConfigureObjects	100.0	1182
 matched/008c3eb0_Ai_UpdateSubtasks.cpp	c3707019cd87	008c3eb0	Ai_UpdateSubtasks	100.0	577
 matched/008c4100_sr_WeaponAnimStateEngine_vf11.cpp	aafce45a8a4c	008c4100	sr::WeaponAnimStateEngine::vf11	100.0	148
