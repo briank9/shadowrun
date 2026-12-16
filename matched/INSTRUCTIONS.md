@@ -937,3 +937,27 @@ constant-false branch body changes it, so it happens before dead-code removal). 
   rounding temp vs Abs temp takes (005de1d0); 0079c340 (only a change to a DIFFERENT loop flipped its SIB);
   004d21c0 (pointer->ref for all r-> accesses flips the target SIB but reassociates another copy: scratch
   sib_6_004d21c0_q2.cpp is the closest variant).
+
+## LESSONS FROM NEAR 041-045 (Dec 16, Opus; 9 of 15 fixed)
+- `mov eax,[f]; lea edi,[eax+K]` instead of `mov edi,[f]; add edi,K`: copy the field into a named local first,
+  `int r0 = f; Use(r0 + K);` (004b9d40).
+- Handle-Resolve with nearby scheduling diffs: write a script that generates all 16 volatile/plain combinations of the
+  4 entry accesses (obj store, tag store, tag read, obj read); one matched (00816830).
+- Two float loads in the wrong order around a call result: D3DX-style `Vec4Add(pOut, pV1, pV2)` with pOut == pV1 and
+  the call result in a named local first, `Vec4* r = Color(...); Vec4Add(&c, &c, r);` (00701a80).
+- One store out of place in a run: split an `__int64` into two ints, make only the late one `volatile`, its neighbour
+  NOT volatile, all stores in source order in one inline Clear() (007a7410). Store order also decides which constant
+  (0 or -1) is kept in a register.
+- Dead-arg-slot choice for inline by-value temps: declare plain block-scope locals together before the loop
+  (`int n; int k;`) (007b5850); a running source index `unsigned s = first; ... ++s;` instead of `first + i`
+  (00503130); an empty helper made a real local `{int d;}` inside a `__forceinline Lookup(int id)` plus `int n;` at
+  function top before the base call (008b25b0).
+- `mov ecx,[this+N]; cmp [p+M],ecx` wanted with eax: inline member on the OTHER object, `bool IsTeam(int t){return
+  team==t;}`, called `p->IsTeam(*(volatile int*)&team2c4)` (00764600; sister 007618c0 should take the same fix).
+- Pointer spilled and reloaded after a handle-resolve join: keep one plain variable and reload it with
+  `p = *(T* volatile*)&p;` at the reload point; a separate volatile copy makes the join coalesce wrongly (007fb320).
+- Null-safe string != keeping both strcmp tails separate and one shared `mov al,1`:
+  `if(!a){if(!b)return false;}else{if(b)return strcmp(a,b)!=0;}return true;` (00714c40 blocks).
+- DEAD ENDS: register spill slot is always placed below the named/address-taken locals (00588850, 0077f150,
+  0094d800); `lea` for &temp after a ctor call reuses the ctor's this register (0043e1d0); `throw bad_alloc()` temps
+  from different inline instances always share one slot (00535130). ltcg.py can hang >5 min: stop it.
