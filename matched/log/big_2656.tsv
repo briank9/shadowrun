@@ -1,0 +1,3 @@
+00bbd2d0	100.0	300	1	default	unrolled 8-corner loop of inline Vec3 affine xform
+00bb58e0	100.0	1500	12	/O1 /Gy	XUI glyph-outline embolden: inlined xnamath Normalize/Orthogonal/IntersectLine; for(i<end;i++) loop gave right frame
+00882250	43.5	4200	28	default	SSE2 spawn loop; by-value Vec3 operator= fixed frame to 0x9c; extern NearEqual; remaining cvtss2sd-mem and scheduling diffs
