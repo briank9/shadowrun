@@ -1,4 +1,4 @@
-// STATUS: 97.5% xmm0/xmm1 swapped for now/elapsed vs the fps division (commutative xmm role swap)
+// STATUS: MATCH
 struct Clock { char pad_0[0x30]; double now; };
 extern Clock* g_clock;               // 0x126deec
 static int g_frameCount;             // 0x1942e20
@@ -24,7 +24,8 @@ void FrameStats::Update()
     double now = g_clock->now;
     double elapsed = now - g_lastFpsTime;
     if (elapsed > 1.0) {
-        int f = Math_RoundFloatToInt((float)(g_frameCount / elapsed));
+        double cnt = g_frameCount;
+        int f = Math_RoundFloatToInt((float)(cnt / elapsed));
         frameMs = elapsed / g_frameCount * 1000.0;
         fps = f;
         g_lastFpsTime = now;
