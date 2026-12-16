@@ -1852,7 +1852,7 @@ matched/00451240_CSettings_Control_Xbox_Advanced_vf04.cpp	ba2eebd0c1b9	00451240	
 matched/00451280_Scene_LoadShellAndTransition.cpp	8d0d53d9e535	00451280	Scene_LoadShellAndTransition	100.0	409
 matched/00451420_Shell_GoToScreen.cpp	a40db3afc57e	00451420	Shell_GoToScreen	100.0	409
 matched/004515c0_CSettings_Control_Xbox_Advanced_vf12.cpp	163f8e877a21	004515c0	CSettings_Control_Xbox_Advanced::vf12	100.0	238
-matched/004516b0_CSettings_Control_Xbox_Advanced_vf03.cpp	62d9b231d2fc	004516b0	CSettings_Control_Xbox_Advanced::vf03	97.7	525
+matched/004516b0_CSettings_Control_Xbox_Advanced_vf03.cpp	eea968e954bf	004516b0	CSettings_Control_Xbox_Advanced::vf03	100.0	525
 matched/004518c0_Init_Tag14StoreOwnerD.cpp	8be4c1e2475f	004518c0	Init_Tag14StoreOwnerD	100.0	30
 matched/004518e0_w_memset.cpp	5d7a671f242b	004518e0	w_memset	100.0	19
 matched/00451900_Wrap_ZeroAfterTag14Init.cpp	1574549b2500	00451900	Wrap_ZeroAfterTag14Init	100.0	31
@@ -23574,7 +23574,7 @@ matched/00b71920_Class_ForEachChildCall28.cpp	5b735d62229b	00b71920	Class_ForEac
 matched/00b71980_Dispatch_ForEachChildUpdate.cpp	0621a80cca6a	00b71980	Dispatch_ForEachChildUpdate	100.0	94
 matched/00b719e0_Class_NotifyChildrenPhaseB.cpp	36b7e287f428	00b719e0	Class_NotifyChildrenPhaseB	100.0	89
 matched/00b71a40_Queue_PushBackLocked.cpp	ef2ed8a7b4ba	00b71a40	Queue_PushBackLocked	100.0	82
-matched/00b71aa0_Quat_TransformAndEmit.cpp	20557453261e	00b71aa0	Quat_TransformAndEmit	97.7	434
+matched/00b71aa0_Quat_TransformAndEmit.cpp	ac13c954e35c	00b71aa0	Quat_TransformAndEmit	99.1	434
 matched/00b71c60_FUN_00b71c60.cpp	244cf9cb5b96	00b71c60	FUN_00b71c60	22.2	60
 matched/00b71ca0_Debug_DrawAxes.cpp	04ba53c43165	00b71ca0	Debug_DrawAxes	100.0	410
 matched/00b71e40_Thunk_CallB3ebd0AndB71ca0.cpp	05a0b4b8b137	00b71e40	Thunk_CallB3ebd0AndB71ca0	100.0	55
