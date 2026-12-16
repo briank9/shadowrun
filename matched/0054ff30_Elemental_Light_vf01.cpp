@@ -1,4 +1,4 @@
-// STATUS: 97.4% only scheduling of the in->qx loads in the inlined quaternion compose (xmm order) differs
+// STATUS: 99.5% qw row of the inlined quat compose: in->qx*r.x mulsd dest register (orig qx in xmm1) and one subsd scheduled earlier
 // Elemental::Light::vf01: serialization (Load).
 #define MFR_THROW throw()
 struct AllocDesc { int x; };
@@ -87,10 +87,10 @@ __forceinline void TransformPose(Pose* out, const Pose* in, const Mat3* m)
     Quat r;
     r.FromMatrix(m);
     const Pose& P = *in;
-    out->qx = P.qw * r.x + P.qx * r.w + P.qz * r.y - P.qy * r.z;
-    out->qy = P.qw * r.y + P.qy * r.w + P.qx * r.z - P.qz * r.x;
-    out->qz = P.qw * r.z + P.qz * r.w + P.qy * r.x - P.qx * r.y;
-    out->qw = P.qw * r.w - P.qx * r.x - P.qy * r.y - P.qz * r.z;
+    out->qx = in->qx * r.w + in->qw * r.x + P.qz * r.y - P.qy * r.z;
+    out->qy = P.qy * r.w + in->qw * r.y + in->qx * r.z - P.qz * r.x;
+    out->qz = P.qz * r.w + in->qw * r.z + P.qy * r.x - in->qx * r.y;
+    out->qw = in->qw * r.w - in->qx * r.x - P.qy * r.y - P.qz * r.z;
     out->scale.x = in->scale.x;
     out->scale.y = in->scale.y;
     out->scale.z = in->scale.z;
