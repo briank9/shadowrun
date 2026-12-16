@@ -1,4 +1,4 @@
-// STATUS: 90.5% 570/563 bytes. Inline size and indexed reference match lookup. Value and concatenation result exchange stack slots and final release reloads the pointer.
+// STATUS: 99.3% value is a second string type (Str2) whose dtor caches p=s-4 (fixes value/concat slot swap + final release); left: final release loads s into eax and does lea esi,[eax-4] where the original loads esi and does add esi,-4
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
@@ -23,12 +23,18 @@ struct String {
     const char* Data() const { return s; }
     void Append(const char* text);
 };
+struct Str2 {
+    char* s;
+    Str2(const Str2& o) : s(o.s) { if (s) InterlockedIncrement((long*)s - 1); }
+    ~Str2() { if (s) { long* p = (long*)s - 1; if (InterlockedDecrement(p) == 0) Free(p); } }
+};
+String operator+(const String& a, const Str2& b);
 String operator+(const String& a, const String& b);
 
 struct Entry {
     char pad[0x2c];
     String name;
-    String value;
+    Str2 value;
     String suffix;
 };
 
@@ -61,7 +67,7 @@ String __stdcall Table_ResolveNamedEntry(Table* table, Key key)
 {
     Entry* entry = table->Resolve(key);
     String result = entry->name;
-    String value = entry->value;
+    Str2 value = entry->value;
     result.Append((String(g_separator) + value).Data());
     String suffix = entry->suffix;
     if (!suffix.IsBlank())
