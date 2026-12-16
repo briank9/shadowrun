@@ -129,6 +129,22 @@ original compiler behaves (patterns that always differ, flags that changed somet
 - Time each function (`date +%s`) and log as usual to matched/log/<batch>.tsv. Aim for 100%.
 - Final reply: the log lines plus up to 8 lines of concrete compiler lessons (what source shape produced what code).
 
+## NEAR RULES (batches named near_NNN: existing near-misses at 90-99.9%, Opus)
+
+- Your functions: `grep "^near_NNN	" matched/batches/near.tsv`. Every one ALREADY has a file matched/<address>_*.cpp
+  (header says what still differs). It is the work to beat, not a blank page.
+- Before the first compile, collect everything known about the address: the file header,
+  `grep -rn <address> NOTES.md matched/INSTRUCTIONS.md matched/log/`, and `ls matched/scratch/*<address>*`
+  (earlier variants). If it is listed as a dead end, try only ideas that are genuinely new (a trick from a later
+  lessons section, or one that solved the same family elsewhere): max 10 compiles for it, then move on.
+- Never make a file worse. First copy it to matched/scratch/near_NNN_<address>_orig.cpp, then work on copies in
+  matched/scratch/. Overwrite the file in matched/ only with a variant that check.py scores HIGHER (keep its file
+  name). If nothing beats it, leave the file byte-for-byte unchanged.
+- Budget: up to 40 compiles per function. Same method as PILOT RULES.
+- Log one line per function to matched/log/near_NNN.tsv in the usual format, also when unchanged (score = the file's
+  score after your work, notes start with `unchanged:` or `improved from X%:`). A batch counts as done only with a log.
+- Final reply: the log lines plus up to 8 lines of concrete compiler lessons; say which trick moved which address.
+
 ## Learned from the Opus pilot (big functions, 2026-12-06)
 
 - `lea ecx,[esp+X]` pointing at a parameter's slot before a thiscall = an empty local helper object
