@@ -6,6 +6,7 @@ claim counts. GitHub accepts only one push on top of a given commit, so if two p
 push is rejected; that claimer re-reads the claims and takes the next free range. You never start work you do not own.
 
   python3 -I tools/match/claim.py next <queue> [N]     claim the next N free batches of a queue (big, small3, mid...)
+  python3 -I tools/match/claim.py take <batch>...      claim specific batches by name (e.g. take near_010)
   python3 -I tools/match/claim.py check <batch|addr>   exit 0 = yours or free, 1 = someone else has it / already done
   python3 -I tools/match/claim.py mine [--all]         your active claims still to work on (--all: also finished ones)
   python3 -I tools/match/claim.py renew                refresh your claims (do this at least daily while working)
@@ -145,6 +146,36 @@ def cmd_next(argv):
         print(f'someone claimed at the same moment, retrying ({attempt + 1})', file=sys.stderr)
     sys.exit('could not claim after 10 tries')
 
+def cmd_take(argv):
+    """claim specific batches by name (e.g. take near_010); refuses any that are done or claimed by someone else"""
+    who = me(argv)
+    want = [a for a in argv if not a.startswith('--') and a != who]
+    if not want:
+        sys.exit('usage: claim.py take <batch>...')
+    for attempt in range(10):
+        fetch()
+        rows = active(load_claims(remote_text(CLAIMS)))
+        done = done_batches()
+        owner = {r['batch']: r['who'] for r in rows}
+        for b in want:
+            q = b.rsplit('_', 1)[0]
+            if b not in queue_batches(q):
+                sys.exit(f'no batch {b} in queue {q}')
+            if b in done:
+                sys.exit(f'DONE {b}: its log is already on GitHub')
+            if owner.get(b, who) != who:
+                sys.exit(f'TAKEN {b}: claimed by {owner[b]}')
+        pick = [b for b in want if b not in owner]
+        if not pick:
+            print('ALREADY YOURS', ' '.join(want)); return 0
+        t = iso(now())
+        rows += [{'queue': b.rsplit('_', 1)[0], 'batch': b, 'who': who, 'claimed': t, 'renewed': t} for b in pick]
+        if write_and_push(rows, f'claim: {who} takes {", ".join(pick)}'):
+            print('CLAIMED', ' '.join(pick))
+            return 0
+        print(f'someone claimed at the same moment, retrying ({attempt + 1})', file=sys.stderr)
+    sys.exit('could not claim after 10 tries')
+
 def batch_of(addr):
     addr = addr.lower()
     for f in os.listdir(os.path.join(ROOT, 'matched/batches')):
@@ -218,7 +249,7 @@ def main():
     a = sys.argv[1:]
     if not a or a[0] in ('-h', '--help'):
         print(__doc__); return 2
-    cmds = {'next': cmd_next, 'check': cmd_check, 'mine': cmd_mine, 'list': cmd_list, 'renew': cmd_renew,
+    cmds = {'next': cmd_next, 'take': cmd_take, 'check': cmd_check, 'mine': cmd_mine, 'list': cmd_list, 'renew': cmd_renew,
             'release': cmd_release}
     if a[0] not in cmds:
         print(__doc__); return 2
