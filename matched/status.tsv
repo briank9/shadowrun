@@ -6128,7 +6128,7 @@ matched/00537620_DirectX_Rasterizer_vf40.cpp	82e194f11c59	00537620	DirectX::Rast
 matched/00537790_Class_ReleaseStr_0x4.cpp	f00a0e1538cd	00537790	Class_ReleaseStr_0x4	100.0	44
 matched/00537840_Wrap_MapIterAdvance_A.cpp	9ce3eeb5adb8	00537840	Wrap_MapIterAdvance_A	100.0	12
 matched/00537890_DirectX_EffectIncludeManager_ctor_dtor.cpp	a9d834c7a034	00537890	DirectX::EffectIncludeManager::ctor_dtor	100.0	84
-matched/005378f0_DirectX_EffectIncludeManager_vf00.cpp	63828ae9d1db	005378f0	DirectX::EffectIncludeManager::vf00	99.8	816
+matched/005378f0_DirectX_EffectIncludeManager_vf00.cpp	0326634504fc	005378f0	DirectX::EffectIncludeManager::vf00	100.0	816
 matched/00537c20_DirectX_Rasterizer_vf50.cpp	072872cd29c1	00537c20	DirectX::Rasterizer::vf50	40.8	581
 matched/00537ea0_Wrap_TreeIterIncrement_B.cpp	ab6f454bd83a	00537ea0	Wrap_TreeIterIncrement_B	100.0	15
 matched/00537eb0_Wrap_MapIterAdvance_B.cpp	6fcc92ac7ef2	00537eb0	Wrap_MapIterAdvance_B	100.0	12
@@ -14081,7 +14081,7 @@ matched/007666d0_Render_ApplyDefaultColors.cpp	3f7daaed2e42	007666d0	Render_Appl
 matched/007667c0_sr_srGameTypeExtraction_vf5A.cpp	70fb78f665da	007667c0	sr::srGameTypeExtraction::vf5A	100.0	302
 matched/007668f0_sr_srGameTypeExtraction_vf6C.cpp	166381493ffd	007668f0	sr::srGameTypeExtraction::vf6C	100.0	2084
 matched/00767120_std_bad_alloc_ctor_dtor.cpp	c12c02e96bba	00767120	std::bad_alloc::ctor_dtor	100.0	248
-matched/00767220_sr_srGameTypeExtraction_vf56.cpp	b22c34d922e1	00767220	sr::srGameTypeExtraction::vf56	99.8	820
+matched/00767220_sr_srGameTypeExtraction_vf56.cpp	63a7fe969fde	00767220	sr::srGameTypeExtraction::vf56	100.0	820
 matched/00767560_Global_ReleaseObj_0195417c.cpp	b6074a0068d7	00767560	Global_ReleaseObj_0195417c	100.0	29
 matched/007675c0_sr_srGameTypeCTF_vf58.cpp	cadeed43172d	007675c0	sr::srGameTypeCTF::vf58	100.0	72
 matched/007677c0_sr_srGameTypeCTF_vf38.cpp	c15d7f3b42a2	007677c0	sr::srGameTypeCTF::vf38	100.0	35
