@@ -5808,7 +5808,7 @@ matched/0052bfd0_Adept_Entity_ctor_dtor.cpp	8383250cbd93	0052bfd0	Adept::Entity:
 matched/0052c090_Adept_Entity_vf14.cpp	e1dfa08243ff	0052c090	Adept::Entity::vf14	100.0	154
 matched/0052c130_Adept_Entity_vf15.cpp	0ece37f433c4	0052c130	Adept::Entity::vf15	100.0	189
 matched/0052c1f0_Adept_Entity_vf21.cpp	2e48b4d55edb	0052c1f0	Adept::Entity::vf21	100.0	163
-matched/0052c2a0_Adept_Entity_vf1C.cpp	edcb335f42d2	0052c2a0	Adept::Entity::vf1C	98.2	271
+matched/0052c2a0_Adept_Entity_vf1C.cpp	5b5360d5fd4d	0052c2a0	Adept::Entity::vf1C	100.0	271
 matched/0052c410_std_bad_alloc_ctor_dtor.cpp	37f38b3b0f08	0052c410	std::bad_alloc::ctor_dtor	100.0	250
 matched/0052c520_Global_ReleaseObj_01279640.cpp	be37683d7c77	0052c520	Global_ReleaseObj_01279640	100.0	29
 matched/0052c690_Audio_LoadInitBankFirst.cpp	72421eb4f624	0052c690	Audio_LoadInitBankFirst	100.0	203
@@ -10257,7 +10257,7 @@ matched/00647690_Netlib_TransactionClass_Netlib_InitializeDyconetHiveTransaction
 matched/00647900_Netlib_KeyPair_ctor_dtor.cpp	6d7dd79c6a1c	00647900	Netlib::KeyPair::ctor_dtor	93.9	938
 matched/00647cb0_Netlib_DyconetConnection_vf0B.cpp	45f507f89060	00647cb0	Netlib::DyconetConnection::vf0B	100.0	434
 matched/00647e70_Netlib_DyconetConnectionIndex_ctor_dtor.cpp	d0712828302b	00647e70	Netlib::DyconetConnectionIndex::ctor_dtor	88.2	967
-matched/00648240_Netlib_DyconetConnection_vf00.cpp	5d5e9c339ac3	00648240	Netlib::DyconetConnection::vf00	97.7	984
+matched/00648240_Netlib_DyconetConnection_vf00.cpp	6ce55ad3ea21	00648240	Netlib::DyconetConnection::vf00	99.8	984
 matched/00648620_Netlib_DyconetConnectionIndex_ctor_dtor.cpp	27ba69f4a7bc	00648620	Netlib::DyconetConnectionIndex::ctor_dtor	84.0	1978
 matched/00648de0_Slot_GetIfReady.cpp	8a00c096a82d	00648de0	Slot_GetIfReady	100.0	87
 matched/00648e40_Netlib_PortAddress_ctor_dtor.cpp	46703e008172	00648e40	Netlib::PortAddress::ctor_dtor	93.2	385
@@ -10869,7 +10869,7 @@ matched/00670e00_NetQueue_FlushPackedMessages.cpp	5463c93a997a	00670e00	NetQueue
 matched/006712b0_InboundFragment_PopFree.cpp	263a3a736d5d	006712b0	InboundFragment_PopFree	100.0	275
 matched/006713f0_Struct_CopyAssign36.cpp	415195b6d422	006713f0	Struct_CopyAssign36	100.0	54
 matched/00671430_Netlib_InsertInboundFragment.cpp	b641004c5268	00671430	Netlib_InsertInboundFragment	37.9	1217
-matched/00671900_Stream_DrainFragmentsLoop.cpp	68be3dfd3dba	00671900	Stream_DrainFragmentsLoop	97.5	162
+matched/00671900_Stream_DrainFragmentsLoop.cpp	2df2860534f0	00671900	Stream_DrainFragmentsLoop	100.0	162
 matched/00671a00_Bitstream_WriteHeaderAndBits.cpp	a46b44d35064	00671a00	Bitstream_WriteHeaderAndBits	100.0	33
 matched/00671a30_Obj_ReleaseMembers.cpp	9a9dad1c0c4b	00671a30	Obj_ReleaseMembers	100.0	33
 matched/00671a90_w_QueryPerformanceCounter.cpp	0c9dcae6c8b2	00671a90	w_QueryPerformanceCounter	100.0	24
@@ -20528,7 +20528,7 @@ matched/00936530_sr_HUDEssence_vf01.cpp	10d9e0c2073e	00936530	sr::HUDEssence::vf
 matched/00936b70_Shutdown_ReleaseGlobalObj8.cpp	0533cc04184f	00936b70	Shutdown_ReleaseGlobalObj8	100.0	29
 matched/00936bb0_Obj_NotifyIfEnabled.cpp	7dd1b5cf5cba	00936bb0	Obj_NotifyIfEnabled	100.0	26
 matched/00936c20_sr_HUDHealth_vf02.cpp	67c7f42da6b3	00936c20	sr::HUDHealth::vf02	100.0	651
-matched/00936eb0_Obj_UpdateAudioEventAndCache.cpp	82923702fd62	00936eb0	Obj_UpdateAudioEventAndCache	98.4	125
+matched/00936eb0_Obj_UpdateAudioEventAndCache.cpp	5ca14c16e682	00936eb0	Obj_UpdateAudioEventAndCache	100.0	125
 matched/00936f30_Obj_ResetFieldIfActive.cpp	b2d23a040bb8	00936f30	Obj_ResetFieldIfActive	100.0	42
 matched/00936f60_Anim_UpdatePhaseState.cpp	6bbb0addeb84	00936f60	Anim_UpdatePhaseState	100.0	1227
 matched/00937430_sr_HUDHealth_vf0F.cpp	d554c0d4632d	00937430	sr::HUDHealth::vf0F	100.0	1089
@@ -25316,7 +25316,7 @@ matched/00ba9b12_Shutdown_ResetSubsystem.cpp	2e14545e1e75	00ba9b12	Shutdown_Rese
 matched/00ba9b73_Wrap_00ba9b12.cpp	7c8bb6a2f9c8	00ba9b73	Wrap_00ba9b12	100.0	8
 matched/00ba9b7b_Subsystem_TryInitOnce.cpp	f88ba46e7e97	00ba9b7b	Subsystem_TryInitOnce	100.0	40
 matched/00ba9ba3_Audio_CreateVoice.cpp	eadbe000ec2f	00ba9ba3	Audio_CreateVoice	100.0	124
-matched/00ba9c1f_Audio_AcquireVoiceSlot.cpp	ce2a021db72f	00ba9c1f	Audio_AcquireVoiceSlot	97.2	249
+matched/00ba9c1f_Audio_AcquireVoiceSlot.cpp	39d64a995eba	00ba9c1f	Audio_AcquireVoiceSlot	100.0	249
 matched/00ba9d18_Text_SplitLines.cpp	944b4673c8f9	00ba9d18	Text_SplitLines	93.2	1155
 matched/00baa19b_Text_LayoutRunsLoop.cpp	b2f440f94590	00baa19b	Text_LayoutRunsLoop	100.0	333
 matched/00baa2e8_Text_TokenizeLimited.cpp	b9c21b89bd3e	00baa2e8	Text_TokenizeLimited	100.0	254

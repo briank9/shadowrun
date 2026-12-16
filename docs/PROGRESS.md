@@ -1,42 +1,42 @@
 # Matching progress
 
-_Updated 2026-12-16 14:08 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-16 14:09 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 21,586 | 24,235 | `██████████████████░░` 89.07% |
-| **Code bytes** | 3,354,717 | 4,947,671 | `██████████████░░░░░░` 67.80% |
-| Close (90-99.9%) | 482 | | |
+| **Functions** | 21,590 | 24,235 | `██████████████████░░` 89.09% |
+| **Code bytes** | 3,355,524 | 4,947,671 | `██████████████░░░░░░` 67.82% |
+| Close (90-99.9%) | 478 | | |
 
 ## Over time
 
-![history](history.svg?v=21586)
+![history](history.svg?v=21590)
 
-Recent pace: **12 functions/hour** (at this pace the remaining 2,649 would take ~9 days).
+Recent pace: **12 functions/hour** (at this pace the remaining 2,645 would take ~9 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=21586)
+![by function size](sizes.svg?v=21590)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 2,326 | 2,390 | `███████████████` 97.3% |
 | 16-63 | 7,641 | 8,454 | `██████████████░` 90.4% |
-| 64-127 | 4,688 | 5,041 | `██████████████░` 93.0% |
-| 128-511 | 5,655 | 6,358 | `█████████████░░` 88.9% |
+| 64-127 | 4,689 | 5,041 | `██████████████░` 93.0% |
+| 128-511 | 5,658 | 6,358 | `█████████████░░` 89.0% |
 | 512-2047 | 1,221 | 1,745 | `██████████░░░░░` 70.0% |
 | 2048+ | 55 | 247 | `███░░░░░░░░░░░░` 22.3% |
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=21586)
+![top contributors](top_contributors.svg?v=21590)
 
 
 ## By game area (largest 25, by name prefix)
 
 | area | done | total | |
 |---|---:|---:|---|
-| `Obj` | 1,342 | 1,510 | `█████████████░░` 88.9% |
+| `Obj` | 1,343 | 1,510 | `█████████████░░` 88.9% |
 | `std::bad_alloc` | 1,288 | 1,380 | `██████████████░` 93.3% |
 | `Wrap` | 885 | 971 | `██████████████░` 91.1% |
 | `unnamed (FUN_...)` | 560 | 684 | `████████████░░░` 81.9% |
@@ -64,7 +64,7 @@ Recent pace: **12 functions/hour** (at this pace the remaining 2,649 would take 
 
 ## Who is working on what
 
-_As of 2026-12-16 19:08 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-16 19:10 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
