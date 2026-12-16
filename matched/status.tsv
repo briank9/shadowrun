@@ -492,6 +492,7 @@ matched/00416b50_CSettings_Control_Xbox_ctor_dtor.cpp	5859a87f7497	00416b50	CSet
 matched/00416b90_CSettings_Control_Xbox_ctor_dtor.cpp	00fc97f023c9	00416b90	CSettings_Control_Xbox::ctor_dtor	100.0	101
 matched/00416c00_CSettings_Control_Xbox_Advanced_ctor_dtor.cpp	737ca970c481	00416c00	CSettings_Control_Xbox_Advanced::ctor_dtor	100.0	51
 matched/00416c40_CSettings_Control_Xbox_Advanced_Ctor.cpp	99259bbb3914	00416c40	CSettings_Control_Xbox_Advanced::Ctor	100.0	95
+matched/00416ca0_CSettings_Control_Xbox_Buttons_ctor_dtor.cpp	38eb496fb898	00416ca0	CSettings_Control_Xbox_Buttons::ctor_dtor	100.0	51
 matched/00416ce0_CSettings_Control_Xbox_Buttons_Ctor.cpp	3eafd0d2ffeb	00416ce0	CSettings_Control_Xbox_Buttons::Ctor	100.0	80
 matched/00416dc0_CSettings_Video_Ctor.cpp	ae7bd4dc04e3	00416dc0	CSettings_Video::Ctor	100.0	97
 matched/00416ef0_Xui_RegisterListClass.cpp	34f2dc6ad3cf	00416ef0	Xui_RegisterListClass	100.0	112
@@ -6705,6 +6706,7 @@ matched/005664b0_Elemental_TextPrimitive_vf18.cpp	dcf1d53aee0e	005664b0	Elementa
 matched/005664c0_Input_ParseButtonName.cpp	74f067f4fec5	005664c0	Input_ParseButtonName	100.0	849
 matched/00566950_Vertex_RescaleToScreen.cpp	c8148830ede0	00566950	Vertex_RescaleToScreen	100.0	405
 matched/00566af0_Text_MeasureLayoutTokens.cpp	620dff0bd177	00566af0	Text_MeasureLayoutTokens	100.0	519
+matched/00566d00_Wrap_MeasureTextWidth.cpp	1e4059e7b48e	00566d00	Wrap_MeasureTextWidth	16.3	49
 matched/00566d40_Text_CountDisplayChars.cpp	532f5283cf80	00566d40	Text_CountDisplayChars	25.8	117
 matched/00566ef0_Elemental_TextPrimitive_ctor_dtor.cpp	e52d71f03238	00566ef0	Elemental::TextPrimitive::ctor_dtor	100.0	297
 matched/00567020_Elemental_TextPrimitive_vf0E.cpp	209b88ab90ff	00567020	Elemental::TextPrimitive::vf0E	100.0	7
@@ -21409,6 +21411,7 @@ matched/00989074_Module_UnloadPluginByName.cpp	12e598301ffe	00989074	Module_Unlo
 matched/0098919d_FID_conflict__vector_deleting_destructor_.cpp	3da367f3df99	0098919d	FID_conflict:`vector_deleting_destructor'	100.0	73
 matched/009891ec_MSVCR80_DLL_std_exception_what.cpp	213731e6116d	009891ec	MSVCR80.DLL::std::exception::what	100.0	6
 matched/0098921c___security_check_cookie.cpp	0d0db206da33	0098921c	__security_check_cookie	66.7	15
+matched/0098926a___ArrayUnwind.cpp	af3784e398e6	0098926a	__ArrayUnwind	58.6	70
 matched/009892c8__eh_vector_destructor_iterator_.cpp	41ce121d4106	009892c8	`eh_vector_destructor_iterator'	75.8	75
 matched/00989313_Unwind_ArrayCleanup.cpp	c5759e69ad6e	00989313	Unwind_ArrayCleanup	16.7	36
 matched/009893cd___tmainCRTStartup.cpp	4b31bcb77b3c	009893cd	___tmainCRTStartup	100.0	479
@@ -26062,6 +26065,7 @@ matched/00bd7ee0_Netlib_Console_ctor_dtor.cpp	55f1258def1a	00bd7ee0	Netlib::Cons
 matched/00bd7ef0_Netlib_Console_ctor_dtor.cpp	55efb8cf831a	00bd7ef0	Netlib::Console::ctor_dtor	100.0	17
 matched/00bd7f10_Get_GlobalDword01989784.cpp	54d3c945029e	00bd7f10	Get_GlobalDword01989784	100.0	6
 matched/00bd7f50_Netlib_Console_vf00.cpp	88ba9fd7dc99	00bd7f50	Netlib::Console::vf00	100.0	41
+matched/00bd80c0___allmul.cpp	f11473b3b220	00bd80c0	__allmul	4.2	52
 matched/00bd82a0_Quat_Slerp.cpp	0e1d87154f12	00bd82a0	Quat_Slerp	99.6	458
 matched/00bd8ea0_hkSingleton_hkTraceStream__vf00.cpp	ef5157bd150b	00bd8ea0	hkSingleton<hkTraceStream>::vf00	100.0	49
 matched/00bd9060_Record_SetOffsetFromHeader.cpp	538fd0e48383	00bd9060	Record_SetOffsetFromHeader	100.0	22
