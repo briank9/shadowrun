@@ -1,0 +1,3 @@
+00642190	100.0	51	4	default	improved from 97.9%: drop Stamp user operator=, bind Stamp& rt = recoveryTime before the state store (sink 74 variants)
+00646030	100.0	107	6	default	improved from 97.9%: next/id as 8-byte Id struct with Id operator++(int){Id r=*this; ++*(u64*)this; return r;}, Id id = next++; next.hi = 0; t->id = id; (sink ~520 variants)
+006ef5a0	97.9	238	14	default	unchanged: a/b stack slot swap survives ~110 sink variants (decl order, names, types, {} scopes, struct/array pack, refs, inline by-value param wrappers, decl at top, dummy uses); block-scoped b0 fixes a/b0 but the Init b=2 then takes a new slot

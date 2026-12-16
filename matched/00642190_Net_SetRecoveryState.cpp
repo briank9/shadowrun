@@ -1,4 +1,4 @@
-// STATUS: 97.9% only the +0xed0 load is scheduled after the +0xe80 store instead of before it
+// STATUS: MATCH (implicit Stamp copy through a `Stamp& rt = recoveryTime;` ref bound before the state store)
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -32,7 +32,7 @@ __forceinline LogObj* BwLog()
 
 extern const char* g_recoveryNames[];            // 0x10f5924
 extern const char* g_recoveredNames[];           // 0x10f5944
-struct Stamp { unsigned lo; unsigned hi; Stamp& operator=(const Stamp& o){ lo=o.lo; hi=o.hi; return *this; } };
+struct Stamp { unsigned lo; unsigned hi; };
 
 struct Dyconet {
     char pad_0[0x6f8];
@@ -57,8 +57,9 @@ void Dyconet::SetRecoveryState(int state, int reason)
             Log_FormatMessage(p, "%s: %s -> %s (%s)", name, g_recoveryNames[recoveryState],
                               g_recoveryNames[state], g_recoveredNames[reason]);
         }
+        Stamp& rt = recoveryTime;
         recoveryState = state;
-        recoveryTime = now;
+        rt = now;
         if (state == 0)
             recoveryCount++;
     }

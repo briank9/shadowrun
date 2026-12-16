@@ -1,4 +1,4 @@
-// STATUS: 97.9% loop unrotated via hkBool done-flag do-loop + volatile tail read in PopFront (both match); left: next++ order (mov ecx,[+24] before add [+20],1)
+// STATUS: MATCH (hkBool done-flag loop + volatile tail read in PopFront; 8-byte Id struct with post-increment operator, `Id id = next++; next.hi = 0; t->id = id;`)
 struct hkBool { char m_bool; hkBool(bool b) { m_bool = (char)b; } operator bool() const { return m_bool != 0; } };
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
@@ -31,6 +31,7 @@ __forceinline LogObj* ReplLog()
     return p;
 }
 
+struct Id { unsigned lo, hi; Id operator++(int){ Id r = *this; ++*(unsigned __int64*)this; return r; } };
 struct TxType { int pad_0[2]; const char* name; };
 struct Replicator;
 struct Transaction {
@@ -41,8 +42,7 @@ struct Transaction {
     int pad_4;
     TxType* type;          // +8
     int pad_c;
-    unsigned idLo;         // +0x10
-    unsigned idHi;         // +0x14
+    Id id;                 // +0x10
 };
 
 struct Replicator {
@@ -53,7 +53,7 @@ struct Replicator {
     unsigned head;         // +0x14
     unsigned tail;         // +0x18
     Transaction** data;    // +0x1c
-    union { volatile unsigned __int64 next; struct { unsigned nextLo; unsigned nextHi; }; }; // +0x20
+    Id next;               // +0x20
     bool Full() const { return !empty && head == tail; }
     void PopFront() { Transaction* o = data[*(volatile unsigned*)&tail]; if (o) o->Destroy(1); tail = (tail + 1) % cap; empty = head == tail; }
     void AddTransaction(Transaction* t);
@@ -68,16 +68,15 @@ void Replicator::AddTransaction(Transaction* t)
         if (empty || head != tail) { done = true; continue; }
         PopFront();
     } while (true);
-    unsigned __int64 id = next++;
-    nextHi = 0;
-    t->idLo = (unsigned)id;
-    t->idHi = (unsigned)(id >> 32);
+    Id id = next++;
+    next.hi = 0;
+    t->id = id;
     data[head] = t;
     empty = false;
     head = (head + 1) % cap;
     LogObj* p = ReplLog();
     if (p->level >= p->cfg->level) {
-        Log_FormatMessage(p, "adding transaction number %d of type %s", t->idLo, t->idHi, t->type->name);
+        Log_FormatMessage(p, "adding transaction number %d of type %s", ((unsigned*)&t->id)[0], ((unsigned*)&t->id)[1], t->type->name);
     }
     int c = ctx;
     t->Apply(c);
