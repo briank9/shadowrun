@@ -1,0 +1,5 @@
+00547b10	100.0	2400	80	default	improved from 99.1%: MATCH via temp-count padding - copy chains of inv in Vec3::Normalize (1,1,4 copies = __forceinline Pad()) fix the z-normalize mulsd dest; x-cross leaf forms a.y*b.Gz()-a.z*b.y fix the cross rows (scratch family_1_c8.json n114_x0300)
+0054b710	98.6	600	30	default	unchanged: Pad() count on fade/r flips the blue-channel role in the fade/r blocks (pad0020 fixes 182-187) but never the first (c*=f) block; per-component *= / s*c / copies canonicalised (137 variants)
+00780150	99.8	300	16	default	unchanged: Normalize copies (t=x; x=t*inv), inv copies, Pad() on inv/sq/distance: identical code (not count-sensitive here)
+0088d7f0	99.3	300	30	default	unchanged: copy placement/order, Pad() on inv/sq/dir components (255+624 variants) all identical in 383-397
+0054ff30	99.5	400	31	default	unchanged: Pad() count in the qw row moves other rows (count-dependent, position-independent) but 469/471 stay; 206/647/658 are masking artifacts (cmp imm in image range)

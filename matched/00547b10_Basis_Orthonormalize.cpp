@@ -1,4 +1,4 @@
-// STATUS: 99.1% left: b.z*inv dest register (inv vs field) and z-cross b.x/a.y load order; cross leaves fixed via mixed leaf forms (sink)
+// STATUS: MATCH (family_1: temp-count padding - copy chains of inv in Normalize (1,1,4) shift the commutative xmm roles; plus x-cross leaf forms)
 #include <math.h>
 
 struct Vec3 {
@@ -7,9 +7,9 @@ struct Vec3 {
     float Length() const { return sqrtf(x * x + y * y + z * z); }
     void Normalize() {
         float inv = 1.0f / Length();
-        x *= inv;
-        y *= inv;
-        z *= inv;
+        { float q0 = inv;  x *= q0; }
+        { float q0 = inv;  y *= q0; }
+        { float q0 = inv; float q1 = q0; float q2 = q1; float q3 = q2; z *= q3; }
     }
     void SetNormalized(const Vec3& v) {
         float inv = 1.0f / v.Length();
@@ -20,7 +20,7 @@ struct Vec3 {
     }
     void SetCross(const Vec3& a, const Vec3& b) {
         const Vec3* pa = &a; const Vec3* pb = &b;
-        x = a.Gy() * (&b.x)[2] - a.z * b.y;
+        x = a.y * b.Gz() - a.z * b.y;
         y = (&b.x)[0] * (&a.x)[2] - b.Gz() * (&a.x)[0];
         z = (&a.x)[0] * b.Gy() - pa->y * (&b.x)[0];
     }
