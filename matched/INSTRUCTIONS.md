@@ -1104,3 +1104,28 @@ constant-false branch body changes it, so it happens before dead-code removal). 
   name.data where the original pushes team.value. Spill slots moved only when a declaration moved SCOPE.
 - DEAD ENDS: 006ef5a0, 0094d9b0, 00429460, 00783a50, 00648240, 007bd890, 007d9d40, 0083ef60 (+008037a0/00803f80),
   00534900 (+00535130).
+
+## LESSONS FROM NEAR 086-095 + FAMILY SWEEPS (13 of 30 matched, 11 improved)
+- MAINTAINERS: tools/match/sweep.py tries a fix on a whole family at once. It pays off for a fix that just worked on
+  2-3 sisters and was never applied elsewhere (handle Resolve fix: 11 MATCH). Broad mechanical rewrites (js sign
+  tests, loop counter signedness) gave 1 MATCH in 569 files - agents had already fixed most of those by hand.
+- `call memset` with ptr/size registers swapped = cl's loop-to-memset idiom: write the byte-zero loop
+  `for (int i = n; i < 0x20; i++) p[i] = 0;` (00487660; 182 memset-call variants did nothing).
+- After InterlockedDecrement, `cmp eax,ebx` (not test) = `unsigned r = InterlockedDecrement(&o->rc); if (r == 0)`.
+- int -> double then divide with swapped xmm roles: named `double cnt = g; cnt / elapsed` (0070d540).
+- SSE2 accumulate with a delayed zero store: `__forceinline Acc(double& s, double& v){ s = v + s; v = 0.0; }` (0075bd40).
+- Whole-function esi/edi swap (this vs a global): move the second half into a `static __forceinline` free helper
+  taking (this, g_ptr) as pointer params (004501f0).
+- Register rotation through a block follows the NUMBER of named locals; drop/add locals, block-scope one, then route
+  single calls through tiny inline wrappers (0045ba70). The real VS2005 list::_Insert shape (static _Prevnode /
+  _Nextnode returning Node*&) fixed a rotation after an inlined push_back (005269d0).
+- A vcall's vptr/slot eax/edx swap came from the test before it: `if (*(volatile unsigned*)p() == 0)` (008040d0).
+- Matrix/quat SSE2: the LEAF form per operand (`P.qy` vs `in->qx`, `a.Gy()`, `(&b.x)[2]`) moves product order;
+  operand swaps and term order are canonicalised (0054ff30, 00547b10). Length() square order followed the inline
+  operator- SHAPE: `Vec3 r; r.x = ...; return r;` (00607270).
+- Out-of-line ctor at a call address (0x4e8df0 Hnd(int)) turns `lea ecx; push` into `push; lea ecx` (005d0720).
+- Ctor store order vptr / copied field / name[0]=0: copy-from-key ctor writing the name in its BODY, member init
+  skipped via a no-op `FStr(int){}` ctor (008e53c0).
+- Early-return block kept unmerged with stores in order: _ReadWriteBarrier between them (00441d20, not natural).
+- DEAD ENDS: 00754c70 (CSE of two compares), 0054d0f0 (spill reload order), 00671900, 006add80, 00565c60 (+00515b20),
+  005b6510, 00ba9c1f, 009761c0, 004c0b20 Blend load order. Real sizes: 006add80 1054, 00728280 777, 004c0b20 3799.
