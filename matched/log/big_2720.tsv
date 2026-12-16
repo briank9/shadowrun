@@ -1,0 +1,3 @@
+005ee850	30.6	501	49	default	AI path selection, differing spills and cleanup. Real size 4677 (TSV 4664)
+007e8ff0	99.96	401	60	default	DIFF two XOR vs CMP opcodes at +0xdb9 and +0xdcb. Real size 4694 (TSV 4691)
+006a7550	98.4	449	60	default	SSE2 operand order in affine composition and some local stack offsets

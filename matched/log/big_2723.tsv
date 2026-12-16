@@ -1,0 +1,3 @@
+00548c50	100.0	160	8	default	Light texture transform, inline matrix products with Y term cast to double
+00719f80	94.5	596	56	default	Tried /Os /Ob0 /Og-, all 165 name-to-slot checks verified, identical size, different shared exits and register rotation
+00bbbf60	100.0	512	26	default	Frustum corners and edges, origin-first line constructor and named side and far planes

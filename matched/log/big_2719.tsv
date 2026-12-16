@@ -1,0 +1,2 @@
+007f2dd0	100.0	396	41	/O2 /Gy /EHsc /arch:SSE2 /MD	sr::BipedModel ctor, 26 unwind states and separate string/timer arrays, reference stores
+007c1570	67.7	557	60	default	FlyGhost free flight and orbit, stack slots and SSE2 matrix scheduling (4605 vs 4617 bytes)
