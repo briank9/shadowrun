@@ -1,6 +1,8 @@
-// STATUS: 93.0% volatile Resolve helper matches the handle part; only the r==0 store differs (orig stores per branch with ebx=0 and re-tests r without jump threading, ours merges into one store)
+// STATUS: MATCH
 // Obj_RefreshTableEntry: resolves this object's handle through the handle table; when stale, re-resolves it
 // through Connect (RefreshHandle164) and marks state 0xe, then runs the blend-segment update.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct HandleRec { int pad0; int value; };
 struct Connect { HandleRec* RefreshHandle164(); };
 Connect* Connect_EnsureInitAndGet();
@@ -22,7 +24,8 @@ __forceinline void* Resolve(HandleEntry* p, unsigned h) {
 
 __forceinline bool Reacquire(unsigned* p) {
   HandleRec* r = Connect_EnsureInitAndGet()->RefreshHandle164();
-  *p = r ? r->value : 0;
+  if (r) *p = r->value; else *p = 0;
+  _ReadWriteBarrier();
   return r != 0;
 }
 

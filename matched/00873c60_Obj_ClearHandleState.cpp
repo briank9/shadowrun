@@ -1,4 +1,4 @@
-// STATUS: 93.0% only the lea ecx,[&local.h] is scheduled before the this->b60/i64 stores instead of after them
+// STATUS: MATCH
 struct Target {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
   virtual void v04(); virtual void v05(); virtual void v06();
@@ -51,7 +51,7 @@ void Obj::ClearHandleState(bool mode)
     state.b = false;
     state.i = 0;
     State s;
-    state.h = s.h;
+    { Handle& q = state.h; q = s.h; }
     Target* p = s.h.Get();
     if (p != 0)
       p->V1c();

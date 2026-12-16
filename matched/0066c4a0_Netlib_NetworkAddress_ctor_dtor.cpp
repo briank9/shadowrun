@@ -1,4 +1,4 @@
-// STATUS: 93.0% Netlib::Conduit ctor; only store scheduling differs: 0x4 vs 0x80000000 constant load order (+0x104/+0x108) and the inline Str (+0x168) n/p/buf store order
+// STATUS: 95.5% Five{f1e0=5} between Part and Q fixed EH-state/f1e0 scheduling; left: T4 4-vs-0x80000000 load order, Str n/p store order, lea q1 vs h1d0
 #include <string.h>
 struct Hd { int lo, hi; Hd() : lo(0), hi((int)0x80000000) {} };
 struct NameBuf { int name[0x10]; NameBuf() { *(char*)name = 0; } };
@@ -30,15 +30,11 @@ struct Part {                                           // +0x168
     int f1b8, f1bc;
     Hd h1c0;
     int f1c8, f1cc;
-    Hd h1d0;
-    int f1d8;
-    int f1dc;
-    int f1e0;
-    int f1e4;
-    Part() { f1e0 = 5; }
     ~Part();                                            // 0x65eb00
 };
-struct T4 { int a, b; T4() : a(4), b((int)0x80000000) {} };
+struct Tail { Hd h1d0; int f1d8, f1dc; };
+struct Five { int f1e0, f1e4; Five() : f1e0(5) {} };
+struct T4 { int a, b; T4() { a = 4; b = (int)0x80000000 + (a - 4); } };
 struct Q {                                              // 0x198 bytes
     int pad[0x64];
     int f190;
@@ -79,6 +75,8 @@ struct Conduit {
     int f160;
     int f164;
     Part part;              // +0x168
+    Tail tail;
+    Five five;
     Q q1;                   // +0x1e8
     Q q2;                   // +0x380
     int f518;
@@ -120,13 +118,13 @@ Conduit::Conduit() : f154(4), f158(0), f15c((int)0x80000000), f160((int)0x800000
     q2.f190 = 0;
     b97f9 = false;
     part.f198 = 0;
-    part.f1e0 = 0;
+    five.f1e0 = 0;
     f530 = FUN_006632f0();
     f52c = f530 * 8;
     f528 = f530 - Const_Return0x2C();
     f524 <<= 3;
     b51c = false;
-    part.f1dc = 0x1e;
+    tail.f1dc = 0x1e;
     f44 = 0;
     b48 = false;
 }
