@@ -1,4 +1,4 @@
-// STATUS: 97.6% only eax/ecx/edx naming in the 2nd inner child loop (orig loads item into eax, global into ecx); ~25 source variants + LTCG identical
+// STATUS: MATCH
 extern int DAT_01959e5c;
 extern int DAT_012779cc;
 
@@ -15,6 +15,7 @@ struct Obj {
   char pad_28[0xc];
   int kind;            // +0x34
   Obj* f38;            // +0x38
+  Obj* F38() { return f38; }
 };
 struct Owner {
   char pad_0[0x2c];
@@ -48,11 +49,11 @@ void Owner::Propagate(Obj* v)
   }
   for (int i = 0; i < nb; i++) {
     Obj* e = b[i];
-    if (e != 0 && e->kind == 0x12 && e->f38 != 0) {
-      if (e->f38->type->IsA(DAT_01959e5c)) {
-        e->f38->f38 = v;
-      } else if (e->f38->type->IsA(DAT_012779cc)) {
-        Obj* o = e->f38;
+    if (e != 0 && e->kind == 0x12 && e->F38() != 0) {
+      if (e->F38()->type->IsA(DAT_01959e5c)) {
+        e->F38()->f38 = v;
+      } else if (e->F38()->type->IsA(DAT_012779cc)) {
+        Obj* o = e->F38();
         for (int j = 0; j < o->count; j++) {
           Obj* c = o->items[j]->obj;
           if (c != 0 && c->type->IsA(DAT_01959e5c))
