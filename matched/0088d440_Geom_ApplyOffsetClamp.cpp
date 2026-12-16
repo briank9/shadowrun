@@ -1,4 +1,4 @@
-// STATUS: 97.2% "post" resolve order; "mid" order (e.obj; hh=h; e.tag) gives exact code except push ebx scheduled after the first store (1-byte shift, 12.5%), same as 007c46a0/007c47a0
+// STATUS: MATCH
 struct Owner {
     char pad_0[0x38c];
     int mode;                   // +0x38c
@@ -13,11 +13,11 @@ extern HandleEntry g_HandleTable[];
 __forceinline Owner* Resolve(HandleEntry* p, unsigned h) {
   volatile HandleEntry* q = p;
   Owner* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
-  e.obj = o; e.tag = t; unsigned hh = h;
-  unsigned __int64 a = e.tag;
+  HandleEntry e;
+  e.obj = o; unsigned hh = h; *(volatile unsigned*)&e.tag = t;
+  unsigned __int64 a = *(volatile unsigned*)&e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == b) return *(Owner* volatile*)&e.obj;
   return 0;
 }
 

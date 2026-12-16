@@ -1,4 +1,4 @@
-// STATUS: 97.2% frame 0xc vs 0x8 (Tag esp-save gets its own slot instead of the dead `it` slot); conduit compare in ecx vs eax
+// STATUS: 97.7% frame 0xc vs 0x8 only (Tag esp-save gets its own slot instead of the dead `it` slot; blocks, RemoveKey helpers, by-value iterator returns, Tag local all tried). Conduit eax fixed by `Conduit* c = conduit; if (c->active == 0)`
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -111,7 +111,8 @@ DyconetClient::~DyconetClient()
     Peer* it = list->FindPeer(key);
     if (it != list->End())
         list->Remove(it);
-    if (conduit->active == 0)
+    Conduit* c = conduit;
+    if (c->active == 0)
         conduit->Stop(Tag(2));
     mgr->RemoveClient(this);
     conduit->Release();
