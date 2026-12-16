@@ -1,4 +1,4 @@
-// STATUS: 92.8% ECX restore moved into shared select call after argument pushes
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
 struct Range {
     char pad0[0x20];
@@ -13,15 +13,15 @@ struct Range {
     int neighbor(unsigned flags);
 };
 
+__forceinline int CallSelect(Range* p, int index, unsigned option) {
+    return p->select(index, option);
+}
 // FUNCTION: 00b9de99
 int Range::neighbor(unsigned flags) {
     unsigned option = (flags >> 1) & 1;
-    int index;
-    if (flags & 4) {
-        index = end;
-    } else {
-        int i = lookup(position, &flags);
-        index = (i >= count - 1 ? end : offsets[i + 1]) - 1;
-    }
-    return select(index, option);
+    if (flags & 4)
+        return CallSelect(this, end, option);
+    int i = lookup(position, &flags);
+    int index = (i >= count - 1) ? end : (offsets[i + 1] - 1);
+    return CallSelect(this, index, option);
 }

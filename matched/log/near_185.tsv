@@ -1,0 +1,3 @@
+00443b20	98.7	204	40	default	improved from 92.7%: Tn(text.s) on both Appends + wchar_t* ps=str.s before SetTextV fixes size/dtors/SetTextV; left IntToWString eax/ecx/edx rotation (7 insn)
+00476e50	100.0	52	3	default	improved from 92.6%: Stream&/bool/int signature (not 3 ints) fixes ebp/eax arg load order
+005d1ee0	100.0	40	2	default	improved from 92.6%: unsigned char* pf=&flag_558; *pf=1 before count+= pins flag store before add

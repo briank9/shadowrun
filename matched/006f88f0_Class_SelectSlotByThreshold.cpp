@@ -1,4 +1,5 @@
-// STATUS: 92.8% loop regs rotated (arr esi vs edx, start edx vs ebp, null lo/hi edi/ebp vs esi/edi)
+// STATUS: 95.6% start/null-hi in edi/ebp vs eax/ebp+edi; Tn(arr) fixed arr->edx
+template<class T> inline T Tn(T x){ return x ? x : x; }
 typedef unsigned __int64 Handle8;
 extern Handle8 g_nullHandle;
 
@@ -45,5 +46,5 @@ int SlotPicker::SelectSlotByThreshold(SlotArray* arr, SlotOwner* owner)
     if (dist <= 650.0f) { start = 5; flag = true; }
     else start = 0;
   }
-  return FindFrom(arr, start, g_nullHandle);
+  return FindFrom(Tn(arr), start, g_nullHandle);
 }

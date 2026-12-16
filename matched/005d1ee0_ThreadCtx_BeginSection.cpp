@@ -1,4 +1,4 @@
-// STATUS: 92.6% compiler moves the byte flag store after the count add; tried reorders, bool, volatile, int one
+// STATUS: MATCH
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_tls_index;
@@ -15,7 +15,8 @@ struct ThreadCtx {
 // FUNCTION: 005d1ee0
 void ThreadCtx::BeginSection() {
     EnterCriticalSection((void*)(cs_520));
-    flag_558 = 1;
+    unsigned char* pf = &flag_558;
+    *pf = 1;
     count_550 = count_550 + 1;
     tls_554 = TlsGetValue(g_tls_index);
 }

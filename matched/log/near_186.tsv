@@ -1,0 +1,3 @@
+005d4060	100.0	15	1	default	improved from 92.6%: sister near_185 BeginSection fix — unsigned char* pf=&flag_a60; *pf=1 before count+= pins flag store before add, MATCH
+006ba240	100.0	5	1	default	unchanged: already MATCH ({ int& q = field_138; q = 0; } before memset)
+0048e550	97.1	900	28	default	improved from 92.6%: Hi() builds u64 with tag in HIGH dword so zero-test is mov edx,tag; xor eax,eax; or eax,edx; success path still mov eax,[eax+4] vs orig edx (comma e.obj,e.tag,e.obj gets edx but +3B reload)

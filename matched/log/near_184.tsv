@@ -1,0 +1,3 @@
+﻿0093d100	92.8	96	22	default	unchanged: this/p ebp-edi swap; Tn/Enc/void*/self-local/ltcg/~50 variants all identical 92.8
+008519b0	92.8	70	18	default	unchanged: this/g_table ebx-ebp swap; Tn/qq/Enc/knobs join+pin/~40 variants no move
+00477350	92.7	172	28	default	unchanged: ebx/edi string vs walker; s==data[i] fixes regs but flips cmp order; ptr_inc 89% insn-better

@@ -1,4 +1,4 @@
-// STATUS: 92.7% temp registers rotated one step (eax/ecx/edx) from the myTeam reload after ShowTeam to the end
+// STATUS: 98.7% IntToWString arg regs after ShowTeam: myTeam/score/&text edx/eax/ecx vs eax/ecx/edx (7 insn)
 // HUD_UpdateTimerDisplay: layout the score/timer widgets, format "%d:%02d" and build the team score string.
 #include <string.h>
 #pragma intrinsic(memset)
@@ -107,6 +107,7 @@ struct HUD {
     int hTimer;            // 0x15b8
     int hName;             // 0x15bc
     int hScore;            // 0x15c0
+    template<class T> inline T Tn(T x){ return x ? x : x; }
     int& Score(int i) { return ((TeamScore*)&f84)[i].score; }
     void ShowTeam(int i);  // 0x443860
     void UpdateTimer();
@@ -150,15 +151,16 @@ void HUD::UpdateTimer() {
     if (myTeam == 0 || myTeam == 1) {
         ShowTeam(myTeam);
         IntToWString(&text, Score(myTeam));
-        str.Append(text.s);
+        str.Append(Tn(text.s));
         for (int i = 0; i < 2; i++) {
             if (i != myTeam) {
                 ShowTeam(i);
                 str.Append(L" - ");
                 IntToWString(&text, Score(i));
-                str.Append(text.s);
+                str.Append(Tn(text.s));
             }
         }
-        Xui_SetTextV(hScore, str.s);
+        wchar_t* ps = str.s;
+        Xui_SetTextV(hScore, ps);
     }
 }
