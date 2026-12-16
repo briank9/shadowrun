@@ -1,22 +1,22 @@
 # Matching progress
 
-_Updated 2026-12-16 09:11 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-16 09:12 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 21,490 | 24,235 | `██████████████████░░` 88.67% |
-| **Code bytes** | 3,309,914 | 4,947,671 | `█████████████░░░░░░░` 66.90% |
-| Close (90-99.9%) | 570 | | |
+| **Functions** | 21,491 | 24,235 | `██████████████████░░` 88.68% |
+| **Code bytes** | 3,311,047 | 4,947,671 | `█████████████░░░░░░░` 66.92% |
+| Close (90-99.9%) | 569 | | |
 
 ## Over time
 
-![history](history.svg?v=21490)
+![history](history.svg?v=21491)
 
-Recent pace: **9 functions/hour** (at this pace the remaining 2,745 would take ~13 days).
+Recent pace: **9 functions/hour** (at this pace the remaining 2,744 would take ~13 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=21490)
+![by function size](sizes.svg?v=21491)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
@@ -24,12 +24,12 @@ Recent pace: **9 functions/hour** (at this pace the remaining 2,745 would take ~
 | 16-63 | 7,634 | 8,454 | `██████████████░` 90.3% |
 | 64-127 | 4,679 | 5,041 | `██████████████░` 92.8% |
 | 128-511 | 5,606 | 6,358 | `█████████████░░` 88.2% |
-| 512-2047 | 1,191 | 1,745 | `██████████░░░░░` 68.3% |
+| 512-2047 | 1,192 | 1,745 | `██████████░░░░░` 68.3% |
 | 2048+ | 54 | 247 | `███░░░░░░░░░░░░` 21.9% |
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=21490)
+![top contributors](top_contributors.svg?v=21491)
 
 
 ## By game area (largest 25, by name prefix)
@@ -70,7 +70,7 @@ _As of 2026-12-16 14:12 UTC (updated with every claim, renew and batch commit; a
 |---|---|---:|
 | FiveDollarBagel | - | 746 |
 | Bryman360 | - | 204 |
-| briank9 | 2: near_050, near_212 | 4 |
+| briank9 | 1: near_212 | 5 |
 
 ## Latest matches
 
@@ -85,8 +85,8 @@ _As of 2026-12-16 14:12 UTC (updated with every claim, renew and batch commit; a
 | [00427740](../matched/00427740_Wrap_Unk_00427680.cpp) | `Wrap_Unk_00427680` | 20 |
 | [00b9d058](../matched/00b9d058_Stream_AdvancePosition.cpp) | `Stream_AdvancePosition` | 19 |
 | [00b9629e](../matched/00b9629e_Msg_HandleListEvents.cpp) | `Msg_HandleListEvents` | 61 |
-| [00b86eff](../matched/00b86eff_Wrap_WStringAppendByte.cpp) | `Wrap_WStringAppendByte` | 19 |
 | [00b9a3ec](../matched/00b9a3ec_Wrap_ForEachWithCallback.cpp) | `Wrap_ForEachWithCallback` | 19 |
+| [00b86eff](../matched/00b86eff_Wrap_WStringAppendByte.cpp) | `Wrap_WStringAppendByte` | 19 |
 | [00497510](../matched/00497510_Stream_InitBuffer.cpp) | `Stream_InitBuffer` | 198 |
 | [00467ed0](../matched/00467ed0_Parse_FloatsDegreesToRad.cpp) | `Parse_FloatsDegreesToRad` | 155 |
 | [00bbd2d0](../matched/00bbd2d0_Mat4_MultiplyAffine.cpp) | `Mat4_MultiplyAffine` | 2284 |

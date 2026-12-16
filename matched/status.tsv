@@ -20320,7 +20320,7 @@ matched/00918d40_std_length_error_ctor_dtor.cpp	f5bcacdf1843	00918d40	std::lengt
 matched/00918f30_RBTree_EraseRange2.cpp	96dba31fe24e	00918f30	RBTree_EraseRange2	100.0	180
 matched/00918ff0_List_InitSentinelB.cpp	4bbbed2b98a7	00918ff0	List_InitSentinelB	100.0	41
 matched/00919020_std_length_error_ctor_dtor.cpp	e876b9c30f56	00919020	std::length_error::ctor_dtor	100.0	490
-matched/00919230_sr_HUDWeapon_vf02.cpp	3237453d97b2	00919230	sr::HUDWeapon::vf02	98.8	1136
+matched/00919230_sr_HUDWeapon_vf02.cpp	0d907e887ffa	00919230	sr::HUDWeapon::vf02	100.0	1136
 matched/009196a0_Vec_FreeAndZeroThreeDelete.cpp	03da9453e01e	009196a0	Vec_FreeAndZeroThreeDelete	100.0	70
 matched/009196f0_Buf_FreeAndResetDelete.cpp	a959529cab7a	009196f0	Buf_FreeAndResetDelete	100.0	70
 matched/00919740_Iter_InitFromLowerBound.cpp	78ba7d3716ab	00919740	Iter_InitFromLowerBound	100.0	53
