@@ -1,4 +1,4 @@
-// STATUS: 93.6% g_1279074 loaded into ecx (orig eax), user-loop temp eax vs ecx, f54 store vs lea ecx order
+// STATUS: MATCH
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -82,6 +82,9 @@ extern Session g_193e520;
 extern int g_193e588;
 extern GameClient* g_193f658;
 
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> inline T Tn(T x){ return x ? x : x; }
 struct Cfg { char pad_0[0x19c]; NodeClearer* nc; NodeClearer* NC() const { return nc; } };
 extern Cfg* g_1279074;
 inline Cfg* GCfg() { return g_1279074; }
@@ -142,12 +145,12 @@ bool AppState::UnloadPostGame(void* arg)
   }
   LockGuard lock;
   if (g_193e588 == 7) {
-    GCfg()->NC()->ClearNodes();
+    Tn(GCfg())->NC()->ClearNodes();
     if (g_193e520.GetFlagAF8()) {
       UserList* ul = g_193e520.GetUsers();
       UNode* n = ul->head;
       while (n != &ul->sentinel) {
-        GameUser* u = dynamic_cast<GameUser*>(n->User());
+        GameUser* u = dynamic_cast<GameUser*>(n->user);
         n = n->next;
         u->ClearFlags1F1();
       }
@@ -169,6 +172,7 @@ bool AppState::UnloadPostGame(void* arg)
       NodeList* l = &g->list;
       if (l->ReleaseInactive()) {
         g->f54 = 0;
+        _ReadWriteBarrier();
         CacheIter it((Cache*)l);
         it.Reset();
         for (Entry* e = it.Next(); e != 0; e = it.Next()) {

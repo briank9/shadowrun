@@ -1,0 +1,3 @@
+00746440	100.0	300	3	default	improved from 93.2%: returns String by value (hidden ptr = p1), Key by value; call through inline member Resolve(&table,key) like sister 00746470 gives lea eax
+0048e500	100.0	420	4	default	improved from 93.2%: returns the Obj* (eax live at ret); tag test is the 64-bit entry masked to its high dword, *(unsigned __int64*)&entry & 0xFFFFFFFF00000000 (gives xor eax / or eax,edx roles)
+00803f80	100.0	360	2	default	improved from 93.3%: wrong arg split, as sister 008037a0: vf132 is R MakeR() (hidden ret ptr only, R has user copy ctor) nested as 4th arg of 9-arg Mover::Start(int*,Vec3*,6,const R&,PatrolTmp*,float,0,0,0)

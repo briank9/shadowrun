@@ -1,6 +1,6 @@
-// STATUS: 93.3% all code matches except the MakeR (vf 0x210) call: original loads its vtable slot into edx before the arg pushes, ours into eax after them (same stuck shape as 008037a0)
+// STATUS: MATCH
 // State vf: resolve the actor (handle +0x20); if it can trigger in this state's mode copy its position (+0x7c)
-// into +0x40, then build a PatrolTmp through the actor and run the actor's mover (+0x1d0) towards the stored position.
+// into +0x40, then build a PatrolTmp through the actor and start the mover (0x5f0140, 9 args, R from actor vf132 by value).
 #define V10(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3(); virtual void a##4(); \
   virtual void a##5(); virtual void a##6(); virtual void a##7(); virtual void a##8(); virtual void a##9();
 struct PatrolTmp {
@@ -9,13 +9,13 @@ struct PatrolTmp {
   PatrolTmp() : a(0), b(0), c(0), d(0), e(0) {}
   ~PatrolTmp();                                  // 0x599460
 };
-struct R { int v; };
+struct R { int v; R() {} R(const R& o) : v(o.v) {} };
 struct Info { char pad_0[0x24]; int f24; };
 struct Vec3 {
   float x, y, z;
   Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
-struct Mover { void TryExecute(int* a, Vec3* b, int c, R* r); };   // 0x5f0140
+struct Mover { void TryExecute(int* a, Vec3* b, int c, const R& r, PatrolTmp* t, float f, int x, int y, int z); };   // 0x5f0140
 struct Actor {
   V10(v0) V10(v1) V10(v2) V10(v3) V10(v4) V10(v5) V10(v6) V10(v7) V10(v8) V10(v9)
   V10(v10)
@@ -24,7 +24,7 @@ struct Actor {
   virtual void v116(); virtual void v117(); virtual void v118(); virtual void v119();
   V10(v12)
   virtual void v130(); virtual void v131();
-  virtual R* MakeR(R* out, PatrolTmp* t, float f, int a, int b, int c);   // 132 (+0x210)
+  virtual R MakeR();   // 132 (+0x210)
   virtual void v133(); virtual void v134(); virtual void v135(); virtual void v136(); virtual void v137();
   virtual void v138(); virtual void v139();
   V10(v14)
@@ -73,8 +73,7 @@ void State::Sync() {
     pos = v;
   }
   PatrolTmp tmp;
-  R out;
   act->Fill(&tmp);
   Info* inf = act->GetInfo();
-  act->GetMover()->TryExecute(&inf->f24, &pos, 6, act->MakeR(&out, &tmp, f4c, 0, 0, 0));
+  act->GetMover()->TryExecute(&inf->f24, &pos, 6, act->MakeR(), &tmp, f4c, 0, 0, 0);
 }

@@ -1,4 +1,4 @@
-// STATUS: 93.3% Last position component and mode stores scheduled in opposite order
+// STATUS: MATCH
 struct Vec { float x, y, z; };
 struct Color {
     unsigned packed;
@@ -20,7 +20,7 @@ Params::Params(float a, const Vec& p, float b, int m, unsigned char f, const Col
     start = a;
     pos.x = p.x;
     pos.y = p.y;
-    pos.z = p.z;
+    { float& q = pos.z; q = p.z; }
     end = b;
     mode = m;
     flags = f;

@@ -1,4 +1,4 @@
-// STATUS: 93.5% 573/573 bytes. Aggregate DelayLoadInfo with explicit trailing zero fields and validation via info.pidd retained frame size. Early descriptor setup differs.
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /hotpatch /Gy
 // VS2005 delayimp.lib, delay-loaded import resolution.
 #include <windows.h>
@@ -30,7 +30,7 @@ struct InternalDescriptor {
 // FUNCTION: 00988d7d
 extern "C" FARPROC WINAPI __delayLoadHelper2(PCImgDelayDescr desc, FARPROC* slot)
 {
-    const InternalDescriptor d = {
+    InternalDescriptor d = {
         desc->grAttrs,
         FromRva<LPCSTR>(desc->rvaDLLName),
         FromRva<HMODULE*>(desc->rvaHmod),
@@ -41,9 +41,9 @@ extern "C" FARPROC WINAPI __delayLoadHelper2(PCImgDelayDescr desc, FARPROC* slot
         desc->dwTimeStamp
     };
     DelayLoadInfo info = {sizeof(info), desc, slot, d.name, {0}, 0, 0, 0};
-    if ((dlattrRva & info.pidd->grAttrs) == 0) {
-        PDelayLoadInfo err = &info;
-        RaiseException(VcppException(ERROR_SEVERITY_ERROR, ERROR_INVALID_PARAMETER), 0, 1, (ULONG_PTR*)&err);
+    if (0 == (d.attributes & dlattrRva)) {
+        PDelayLoadInfo err[1] = { &info };
+        RaiseException(VcppException(ERROR_SEVERITY_ERROR, ERROR_INVALID_PARAMETER), 0, 1, (ULONG_PTR*)err);
         return 0;
     }
 
@@ -72,8 +72,8 @@ extern "C" FARPROC WINAPI __delayLoadHelper2(PCImgDelayDescr desc, FARPROC* slot
             if (__pfnDliFailureHook2)
                 module = (HMODULE)__pfnDliFailureHook2(dliFailLoadLib, &info);
             if (!module) {
-                PDelayLoadInfo err = &info;
-                RaiseException(VcppException(ERROR_SEVERITY_ERROR, ERROR_MOD_NOT_FOUND), 0, 1, (ULONG_PTR*)&err);
+                PDelayLoadInfo err[1] = { &info };
+                RaiseException(VcppException(ERROR_SEVERITY_ERROR, ERROR_MOD_NOT_FOUND), 0, 1, (ULONG_PTR*)err);
                 return info.pfnCur;
             }
         }
@@ -110,8 +110,8 @@ extern "C" FARPROC WINAPI __delayLoadHelper2(PCImgDelayDescr desc, FARPROC* slot
             if (__pfnDliFailureHook2)
                 fn = __pfnDliFailureHook2(dliFailGetProc, &info);
             if (!fn) {
-                PDelayLoadInfo err = &info;
-                RaiseException(VcppException(ERROR_SEVERITY_ERROR, ERROR_PROC_NOT_FOUND), 0, 1, (ULONG_PTR*)&err);
+                PDelayLoadInfo err[1] = { &info };
+                RaiseException(VcppException(ERROR_SEVERITY_ERROR, ERROR_PROC_NOT_FOUND), 0, 1, (ULONG_PTR*)err);
                 fn = info.pfnCur;
             }
         }

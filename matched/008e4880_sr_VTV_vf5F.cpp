@@ -1,4 +1,5 @@
-// STATUS: 93.6% - matched size through ret, matrix scheduling, array indexing and final register choices differ
+// STATUS: 97.2% Name operator= addref lea vs add, Invert load scheduling, Multiply product order (k=1 first in original), res register esi vs ebx in tail
+template<class T> inline T Tn(T x){ return x ? x : x; }
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;
@@ -21,6 +22,8 @@ struct Name {
         return *this;
     }
 };
+template<class T> __forceinline void CopyEl(T* a, T* b, int k) { a[k] = b[k]; }
+template<class T> __forceinline void CopyEl2(int k, T* a, T* b) { a[k] = b[k]; }
 template<class T> struct Array {
     T* data;
     int capacity;
@@ -31,7 +34,7 @@ template<class T> struct Array {
             T* nd = new (g_allocDesc) T[n];
             if (data) {
                 int c = n < capacity ? n : capacity;
-                while (c) { --c; nd[c] = data[c]; }
+                while (c) { int k = --c; nd[k] = data[k]; }
                 delete[] data;
             }
             data = nd;
@@ -104,9 +107,10 @@ struct Matrix {
         d[6] = s[2];
         d[7] = s[5];
         d[8] = s[8];
-        d[9] = -s[9] * s[0] - s[10] * s[1] - s[11] * s[2];
-        d[10] = s[3] * -s[9] - s[10] * s[4] - s[11] * s[5];
-        d[11] = s[6] * -s[9] - s[10] * s[7] - s[11] * s[8];
+        float n9 = -s[9];
+        d[9] = s[0] * -s[9] - s[10] * s[1] - s[11] * s[2];
+        d[10] = s[3] * n9 - s[10] * s[4] - s[11] * s[5];
+        d[11] = s[6] * n9 - s[10] * s[7] - s[11] * s[8];
     }
 };
 void Mat34_InvertRigid(Matrix* d, const Matrix* s);
@@ -275,7 +279,7 @@ void VTV::vf5F(void* context)
     }
     if (!(config->resource == g_empty) && enabled) {
         controller = new Controller(settings);
-        Resource* res = OpenResourceStream(config->resource, context);
+        Resource* res = Tn(OpenResourceStream(config->resource, context));
         if (res) resourceHandle = res->handle;
         else resourceHandle = 0;
         res->owner = handle;

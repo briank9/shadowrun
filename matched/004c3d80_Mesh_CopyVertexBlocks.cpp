@@ -1,4 +1,4 @@
-// STATUS: 93.5% Fourth stream addressing and loop padding differ, real size 1468 (TSV 1453)
+// STATUS: MATCH (real size 1468, TSV 1453)
 #include <xmmintrin.h>
 
 struct __declspec(align(16)) Vec4 {
@@ -76,11 +76,12 @@ void Mesh_CopyVertexBlocks(Mesh* dst, const Mesh* src)
     for (int i = 0; i < src->countD; i += 32) {
         _mm_prefetch((const char*)(dD + i + 32), _MM_HINT_T0);
         _mm_prefetch((const char*)(sD + i + 32), _MM_HINT_T0);
-        for (int j = 1; j < 33; j += 4) {
-            dD[i + j - 1] = sD[i + j - 1];
-            dD[i + j] = sD[i + j];
-            dD[i + j + 1] = sD[i + j + 1];
-            dD[i + j + 2] = sD[i + j + 2];
+        for (int j = 3; j < 35; j += 4) {
+            int k = i + j;
+            dD[k - 3] = sD[k - 3];
+            dD[k - 2] = sD[k - 2];
+            dD[k - 1] = sD[k - 1];
+            dD[k] = sD[k];
         }
     }
 

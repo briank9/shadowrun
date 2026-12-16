@@ -1,4 +1,5 @@
-// STATUS: 93.3% only push 0x100 placement and the lea eax/ecx/edx rotation of the 3 w_memset args differ
+// STATUS: 95.7% only push 0x100 scheduled after (not before) the m2 flag/vptr stores
+template<class T> inline T Tn(T x){ return x ? x : x; }
 extern "C" void* __cdecl Crt_memset(void* p, int v, unsigned n);
 void __cdecl w_memset(void* p, int v, unsigned n);
 
@@ -49,7 +50,7 @@ extern UserIdentifier* g_userIdentifier;
 UserIdentifier::UserIdentifier() : p1c(4), p20(4), t(4)
 {
     g_userIdentifier = this;
-    w_memset(a24, 0, 0x10);
+    w_memset(Tn((char*)a24), 0, 0x10);
     w_memset(a1, 0, 4);
     w_memset(a5, 0, 4);
     b278 = 0;
