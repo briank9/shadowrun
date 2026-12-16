@@ -1,0 +1,2 @@
+0076b830	100.0	54	4	default	Verified all 99 UTF-16 names against the executable. Separate movement and look aliases produced short branches.
+0044b080	100.0	28	2	default	Adapted Vignette5::vf14. Verified the 19 file names and 19 loader URLs in their original order.

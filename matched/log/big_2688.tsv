@@ -1,0 +1,2 @@
+00873cf0	24.3	265	60	default	Smartlink update. Same frame with different handle spill, virtual call loads and vector scheduling (2944 vs 2965 bytes).
+0096ba50	49.3	200	60	default	Quaternion bone alignment. Stack frame matches, normalization and both SSE2 matrix products differ (2970 vs 2968 bytes).

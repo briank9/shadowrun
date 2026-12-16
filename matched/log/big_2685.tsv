@@ -1,0 +1,3 @@
+00486050	56.2	243	60	default	2868 vs 2882 bytes, stream stack reuse and cleanup order
+005e1de0	72.2	194	60	default	2893 bytes both, local bounds and vector stack allocation
+009634c0	18.9	192	60	default	2927 vs 2922 bytes (2908 listed), SSE spills and weight loop layout. Rejected cached count across event call
