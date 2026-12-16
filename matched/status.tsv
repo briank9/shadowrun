@@ -4563,7 +4563,7 @@ matched/004e3450_Factory_Create0xD8Object.cpp	7e059e5eafc2	004e3450	Factory_Crea
 matched/004e3480_Audio_RenderTick.cpp	35fc31af7429	004e3480	Audio_RenderTick	100.0	127
 matched/004e3560_Slots_SetItemOrClear.cpp	b01fd6ed482e	004e3560	Slots_SetItemOrClear	83.0	94
 matched/004e35c0_Vec_CopyAndPlaySound.cpp	e9049920843f	004e35c0	Vec_CopyAndPlaySound	100.0	85
-matched/004e3620_std_bad_alloc_ctor_dtor.cpp	d22e0bf14dc7	004e3620	std::bad_alloc::ctor_dtor	96.8	786
+matched/004e3620_std_bad_alloc_ctor_dtor.cpp	752eb4b52944	004e3620	std::bad_alloc::ctor_dtor	97.8	786
 matched/004e3940_Pws_OpenLocalized.cpp	d25161a922f6	004e3940	Pws_OpenLocalized	100.0	843
 matched/004e3db0_Class_SetValueLocked.cpp	a432b90c9948	004e3db0	Class_SetValueLocked	21.2	66
 matched/004e3f20_SoundMgr_RegisterGameObject.cpp	571c040741fe	004e3f20	SoundMgr_RegisterGameObject	93.7	315
