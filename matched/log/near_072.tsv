@@ -1,0 +1,3 @@
+006707e0	98.0	1500	30	default	unchanged: sink ~300 variants (SerBits param order/ternary/Frag* helper/member forms, log ternary/accessors/named temps/wrappers) none beat it; push n vs lea &f->data order + log eax/ecx naming remain
+0073ffa0	98.3	1100	12	default	improved from 98.0%: vb4 declared before vb8 (fixes b4/b8 load order); byte-slot 3-cycle v3c/vb8/z1 + loop n/a/b slots unchanged by ~560 sink variants (blocks, decl-at-top, by-value inline helpers, shared loop locals)
+0091af00	100.0	500	4	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 98.0%: function-scope `int n; int m; Obj* o; int i; int k;` with o = Create(); push_back(o); reused in all loops (key stays block-scope); found by sink 48-variant scope toggle

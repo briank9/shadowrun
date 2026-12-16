@@ -1,4 +1,4 @@
-// STATUS: 98.0% code identical; only stack-slot assignment of locals differs (orig n,o,k,m,this,key = 1c..30; ours n,m,this,o/k,...)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -116,53 +116,55 @@ void HUDWeapon::vf01(Stream* s, const Id& id, Ctx* c)
     s->Read(f100, 16);
     s->Read(&f110, 4);
   }
-  int n;
+  int n; int m; Obj* o; int i; int k;
   s->Read(&n, 4);
   objs.reserve(n);
-  for (int i = 0; i < n; i++) {
-    objs.push_back(Serial_CreateObjectFromClass(s, c, 4, DAT_01957920));
+  for (i = 0; i < n; i++) {
+    o = Serial_CreateObjectFromClass(s, c, 4, DAT_01957920);
+    objs.push_back(o);
   }
-  int m;
   s->Read(&m, 4);
-  for (int k = 0; k < m; k++) {
+  for (k = 0; k < m; k++) {
     Entry* e = new Entry;
     int key;
     s->Read(&key, 4);
     s->Read(e->key, 8);
     s->Read(&n, 4);
     e->objs.reserve(n);
-    for (int i = 0; i < n; i++) {
-      e->objs.push_back(Serial_CreateObjectFromClass(s, c, 4, DAT_01957920));
+    for (i = 0; i < n; i++) {
+      o = Serial_CreateObjectFromClass(s, c, 4, DAT_01957920);
+      e->objs.push_back(o);
     }
     map124[key] = e;
   }
   s->Read(&m, 4);
-  for (int k = 0; k < m; k++) {
+  for (k = 0; k < m; k++) {
     Entry2* e = new Entry2;
     int key;
     s->Read(&key, 4);
     s->Read(&e->key, 4);
     s->Read(&n, 4);
     e->objs.reserve(n);
-    for (int i = 0; i < n; i++) {
-      e->objs.push_back(Serial_CreateObjectFromClass(s, c, 4, DAT_01957920));
+    for (i = 0; i < n; i++) {
+      o = Serial_CreateObjectFromClass(s, c, 4, DAT_01957920);
+      e->objs.push_back(o);
     }
     map138[key] = e;
   }
   if ((id.v & 0xfff00000) >= 0x500000) {
     int cnt;
     s->Read(&cnt, 4);
-    for (int i = 0; i < cnt; i++) {
+    for (i = 0; i < cnt; i++) {
       int key;
       s->Read(&key, 4);
-      Obj* o = Serial_CreateObjectFromClass(s, c, 4, DAT_01957920);
+      o = Serial_CreateObjectFromClass(s, c, 4, DAT_01957920);
       map14c[key] = o;
     }
     s->Read(&cnt, 4);
-    for (int i = 0; i < cnt; i++) {
+    for (i = 0; i < cnt; i++) {
       int key;
       s->Read(&key, 4);
-      Obj* o = Serial_CreateObjectFromClass(s, c, 4, DAT_01957920);
+      o = Serial_CreateObjectFromClass(s, c, 4, DAT_01957920);
       map160[key] = o;
     }
   }

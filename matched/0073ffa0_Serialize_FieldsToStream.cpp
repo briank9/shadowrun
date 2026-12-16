@@ -1,4 +1,4 @@
-// STATUS: 98.0% only stack-slot assignment of a few byte locals differs (v3c/vb8/z1 cycle, loop n/a/b), code shape matches
+// STATUS: 98.3% only stack-slot assignment of byte locals differs (v3c/vb8/z1 3-cycle, loop n/a/b); vb4 declared before vb8 fixed the b4/b8 load order
 struct Stream {
     virtual void v0();
     virtual void v1();
@@ -84,7 +84,7 @@ void Config::Serialize(Stream* s)
     unsigned wec = fec; s->Write16((unsigned short*)&wec);
     unsigned char vf0 = (unsigned char)ff0; s->WriteByte(&vf0);
     unsigned char v40 = (unsigned char)f40; s->WriteByte(&v40);
-    unsigned char vb8 = (unsigned char)fb8, vb4 = (unsigned char)fb4; s->WriteByte(&vb4); s->WriteByte(&vb8);
+    unsigned char vb4 = (unsigned char)fb4, vb8 = (unsigned char)fb8; s->WriteByte(&vb4); s->WriteByte(&vb8);
     unsigned char z1 = 0, z2 = 0, z3 = 0; s->WriteByte(&z1); s->WriteByte(&z2); s->WriteByte(&z3);
     unsigned char d0 = (unsigned char)fd0, d4 = (unsigned char)fd4, d8 = (unsigned char)fd8, dc = (unsigned char)fdc;
     unsigned char e0 = (unsigned char)fe0, e4 = (unsigned char)fe4, e8 = (unsigned char)fe8;
