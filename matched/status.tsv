@@ -20752,7 +20752,7 @@ matched/00941320_Biped_PickupProjectileInternal.cpp	bbcf31134892	00941320	Biped_
 matched/00941610_Class_UpdateTimedValues.cpp	caf051876c76	00941610	Class_UpdateTimedValues	100.0	1091
 matched/00941a60_HandleTable_ResolveIndexed2.cpp	c1c91c81a9b8	00941a60	HandleTable_ResolveIndexed2	100.0	95
 matched/00941ac0_sr_Biped_vfA9.cpp	ab2a70f078cb	00941ac0	sr::Biped::vfA9	94.9	1026
-matched/00941ed0_Actor_ComputeBlendParams.cpp	cce281cb2a8d	00941ed0	Actor_ComputeBlendParams	97.0	1704
+matched/00941ed0_Actor_ComputeBlendParams.cpp	09222fa42ae9	00941ed0	Actor_ComputeBlendParams	97.6	1704
 matched/00942600_std_length_error_ctor_dtor.cpp	867c09be201b	00942600	std::length_error::ctor_dtor	100.0	138
 matched/00942690_Class_NotifyHandleSlots.cpp	aa0447d9e141	00942690	Class_NotifyHandleSlots	100.0	208
 matched/00942760_Anim_CheckAndFlushState.cpp	42e53fc1ddd4	00942760	Anim_CheckAndFlushState	100.0	108
@@ -25844,7 +25844,7 @@ matched/00bc9930_Anim_RecordPoseSample.cpp	9b090982805b	00bc9930	Anim_RecordPose
 matched/00bc9b70_Stats_MedianVariance.cpp	80a3b5fe8061	00bc9b70	Stats_MedianVariance	96.2	572
 matched/00bc9db0_Anim_UpdateInterpolation.cpp	d03e3382b7cf	00bc9db0	Anim_UpdateInterpolation	23.4	2301
 matched/00bca6b0_Wrap_RecordTransformHist.cpp	01927612cb59	00bca6b0	Wrap_RecordTransformHist	100.0	29
-matched/00bca6d0_Anim_AdvanceAngleTrack.cpp	82e679c0a915	00bca6d0	Anim_AdvanceAngleTrack	97.0	726
+matched/00bca6d0_Anim_AdvanceAngleTrack.cpp	13b327489815	00bca6d0	Anim_AdvanceAngleTrack	97.4	726
 matched/00bca9b0_Wrap_StartAnimSegment.cpp	3b00757363d6	00bca9b0	Wrap_StartAnimSegment	100.0	26
 matched/00bca9d0_Anim_AdvanceKeyframes.cpp	c8cd149a5f1a	00bca9d0	Anim_AdvanceKeyframes	40.4	812
 matched/00bcad00_Wrap_Unk_00bc9930.cpp	0d59ffe5ca0e	00bcad00	Wrap_Unk_00bc9930	100.0	29
