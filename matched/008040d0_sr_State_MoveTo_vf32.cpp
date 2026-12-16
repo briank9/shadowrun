@@ -1,6 +1,4 @@
-// STATUS: 97.3% Key dispatch through 0x154 uses eax and edx in the opposite order, other instructions match
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
+// STATUS: MATCH
 struct Entity {
     struct Methods {
         void *pad[0x154 / 4];
@@ -36,9 +34,7 @@ bool State_MoveTo::vf32() {
     Base::vf32();
     if (active) {
         Entity *e = handle.Resolve();
-        unsigned state = *e->State();
-        _ReadWriteBarrier();
-        if (!state) SyncPosition();
+        if (*(volatile unsigned*)e->State() == 0) SyncPosition();
         int key = e->Key();
         float value = manager->methods->Query(manager, 3, key) * scale;
         e->methods->Apply(e, value);

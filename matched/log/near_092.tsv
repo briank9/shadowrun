@@ -1,0 +1,3 @@
+008040d0	100.0	72	8	default	improved from 97.3%: barrier+local state -> if (*(volatile unsigned*)e->State() == 0) (mov eax,[eax]; test eax,eax); fixed vcall eax/edx swap
+005b6510	97.3	149	10 sink runs (~190 variants)	default	unchanged: handle-load-first gives right regs (where=esi) only with an early temp store (95.7%); temp in call args always loads where first. Tried push_back(unsigned/HRef/const HRef&), iterator _Insert, HRef ctor forms, volatile, _ReadWriteBarrier
+00441d20	99.6	92	5 sink runs (~35 variants)	default	improved from 97.3%: !ready block `it->image = 0; _ReadWriteBarrier(); *handled = 1; return 0;` keeps it unmerged with image store first; only eax vs ecx for handled remains

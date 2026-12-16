@@ -1,4 +1,6 @@
-// STATUS: 97.3% only the !ready block differs: handled ptr in eax (original ecx), swapped store order
+// STATUS: 99.6% !ready block: handled ptr loaded into eax (original ecx); store order fixed by _ReadWriteBarrier
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct Player { char pad[0xa8]; int race; int lineage; bool talking; bool speaker; char pad2[0x9e]; };
 struct GameP { char pad0[0xa0]; Player players[(0x15a0-0xa0)/0x150]; bool ready; };
 extern GameP* g_game;
@@ -17,7 +19,7 @@ int CStatsList::vf05(Item* it, int* handled)
         GameP* g = GetGame();
         if (g != 0) {
             if (!g->ready) {
-*handled = 1; it->image = 0; return 0;
+it->image = 0; _ReadWriteBarrier(); *handled = 1; return 0;
             }
             Player* p = &g->players[it->index];
             if (it->column == 2) {
