@@ -1,0 +1,3 @@
+00582080	100.0	60	3	default	improved from 94.1%: f20 copied to a local with h = h ? h : h reuses esi
+007fbef0	94.2	1100	18	default	unchanged: ebx/ebp swap; Tn on the 2nd ResolveMid result (or on count) fixes all regs but adds a test (insn 36->13 differ, same byte score); loop forms, helpers, volatile subsets, early returns no effect
+0087d080	94.2	420	9	default	unchanged: y/z *inv mulsd dest role (commutative-xmm family); sink of 66 per-component forms, 255 Pad subsets, Normalize members, operator*/*= by value/ref, 215 statement orders all no gain

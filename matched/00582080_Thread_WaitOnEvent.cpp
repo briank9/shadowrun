@@ -1,4 +1,4 @@
-// STATUS: 94.1% load of this->f20 goes to edx instead of reusing esi (original reuses esi as the dead this)
+// STATUS: MATCH
 extern void* g_1268dec;
 struct ThreadObj {
     char pad_0[0x20];
@@ -11,5 +11,7 @@ extern "C" __declspec(dllimport) void __stdcall Thread_ImpB(void*, int);
 void ThreadObj::WaitOnEvent(int a, int b)
 {
     Thread_ImpA(g_1268dec);
-    Thread_ImpB(f20, a);
+    void* h = f20;
+    h = h ? h : h;
+    Thread_ImpB(h, a);
 }

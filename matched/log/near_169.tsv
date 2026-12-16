@@ -1,0 +1,3 @@
+007cc730	100.0	120	2	default	improved from 93.5%: if/else store + _ReadWriteBarrier() before the re-test of r (sister 007cc6a0 fix)
+00761820	100.0	240	2	default	improved from 93.5%: p->IsTeam(*(volatile int*)&field_2c4) (sister 007618c0) + Flush(field_2c0 - 1, Tn(field_2c4))
+0050f070	100.0	240	2	default	improved from 93.5%: ref-form store { int& q = b; q = 0; } on the 2nd Buf ctor store pins the EH state-0 store after it

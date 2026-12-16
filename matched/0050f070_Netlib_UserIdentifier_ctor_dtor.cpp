@@ -1,4 +1,4 @@
-// STATUS: 93.5% EH state-0 store lands before the +0x108/+0x10c zero stores (original: after them); all else matches
+// STATUS: MATCH
 // Constructor of an object holding three Netlib identifiers (IdData {b4, lo, hi=0x80000000} + vptr) at
 // +0x10/+0x60/+0xb0, a buffer member at +0x108 (dtor 0x50eb10), a handle at +0x128 (ctor 0x4e8df0) and a double.
 namespace Netlib {
@@ -24,7 +24,7 @@ struct Buf {
   int a, b;
   void* p;                     // +8
   int c, d;
-  Buf() { a = 0; b = 0; p = 0; c = 0; d = 0; }
+  Buf() { a = 0; { int& q = b; q = 0; } p = 0; c = 0; d = 0; }
   ~Buf();                      // 0x50eb10
 };
 

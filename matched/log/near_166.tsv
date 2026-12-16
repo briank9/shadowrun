@@ -1,0 +1,3 @@
+0094e960	100.0	300	3	default	improved from 93.7%: MATCH via __forceinline Enc(Self* ps, Stream*) { Self& self = *ps; ... } after the base call (009482b0 recipe)
+0078ce90	93.6	900	6	default	unchanged: this/out esi/edi swap; ~70 sink variants (Tn on this/out, Enc(Self*) forms, ref/void*/float* out, accessors, size() forms, zero helpers, tail forms) all identical or worse
+006f3be0	99.2	1500	12	default	improved from 93.7%: ses->name copied to a named local before WritePrivateProfileStringW (loads into esi, fixes round-robin shift of all later scratch regs); remaining: permuted WS temp slots (decode/name temps, message/path+ temp), ~200 block/helper/named-temp variants did not move them

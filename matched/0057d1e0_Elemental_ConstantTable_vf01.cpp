@@ -1,4 +1,5 @@
-// STATUS: 93.8% Array resize uses ecx for length vs eax. Register allocation and load order differ until string read loop.
+// STATUS: MATCH
+template<class T> inline T Tn(T x){ return x ? x : x; }
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -18,7 +19,7 @@ struct WS {
         if (s && !InterlockedDecrement(Rc()))
             Free(Rc());
         s = o.s;
-        if (s) InterlockedIncrement(Rc());
+        if (s) InterlockedIncrement(Tn(Rc()));
         return *this;
     }
     ~WS() {
@@ -51,11 +52,8 @@ template<class T> struct Array {
 struct StringList {
     int count, reserved;
     Array<WS> strings;
-    __forceinline void SetCount(int n) {
-        if (n > reserved) reserved = n;
-        if (n > strings.capacity) strings.ResizeKeep(reserved, count);
-        count = n;
-    }
+    __forceinline void Reserve(int n, const int& keep) { if (n > reserved) reserved = n; int cap = strings.capacity; if (n > cap) strings.ResizeKeep(reserved, keep); }
+    __forceinline void SetCount(int n) { Reserve(n, count); count = n; }
 };
 struct Map {
     int& operator[](const WS& key); // 0x57ce50
@@ -102,8 +100,10 @@ void ConstantTable::vf01(Archive* ar, const Key& key, Context* ctx) {
         if ((key.value & 0xfff00000) >= 0x200000) {
             ar->Read(&count, 4);
             list.SetCount(count);
-            for (int i = 0; i < count; ++i)
-                ReadString(ar, list.strings.data[i]);
+            for (int i = 0; i < count; ++i) {
+                WS& d = list.strings.data[i];
+                ReadString(ar, d);
+            }
         }
         ar->Read(&count, 4);
         WS other;

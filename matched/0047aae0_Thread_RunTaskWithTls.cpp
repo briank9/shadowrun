@@ -1,23 +1,41 @@
-// STATUS: 93.8% only helper arg reg differs: original callee takes ecx+stack arg cdecl cleanup; ours eax+stack
+// STATUS: MATCH
+typedef unsigned long DWORD;
 extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned, void*);
+extern "C" __declspec(dllimport) void __stdcall RaiseException(DWORD code, DWORD flags, DWORD n, const DWORD* args);
 extern unsigned g_tls;
-extern int g_x;
-struct Dbg { int a; };
-static __declspec(noinline) void SetName(Dbg* d, int n) { g_x = d->a + n; }
+struct THREADNAME_INFO {
+  DWORD dwType;
+  const char* szName;
+  DWORD dwThreadID;
+  DWORD dwFlags;
+};
+
+// 0047aa00 (matched in 0047aa00_Debug_SetThreadName.cpp)
+static __declspec(noinline) void SetThreadName(DWORD tid, const char* name) {
+  THREADNAME_INFO info;
+  info.dwType = 0x1000;
+  info.szName = name;
+  info.dwThreadID = tid;
+  info.dwFlags = 0;
+  __try {
+    RaiseException(0x406D1388, 0, sizeof(info) / sizeof(DWORD), (DWORD*)&info);
+  } __except (-1) {
+  }
+}
+
 struct Task {
     virtual int v0();
     virtual int Run();
-    int name;
+    const char* name;
     int pad[2];
-    Dbg* dbg;
+    DWORD tid;
 };
 // FUNCTION: 0047aae0
 int __stdcall Thread_RunTaskWithTls(Task* t)
 {
     TlsSetValue(g_tls, t);
-    SetName(t->dbg, t->name);
+    SetThreadName(t->tid, t->name);
     int r = t->Run();
     TlsSetValue(g_tls, 0);
     return r;
 }
-
