@@ -8488,7 +8488,7 @@ matched/005c5160_Threat_TryAdd.cpp	2d5f1c18364e	005c5160	Threat_TryAdd	100.0	129
 matched/005c51f0_Threat_LookupAndWrap.cpp	089c9d22f905	005c51f0	Threat_LookupAndWrap	100.0	105
 matched/005c5260_Vec_AppendPtrGrow.cpp	85dfaad7012a	005c5260	Vec_AppendPtrGrow	100.0	99
 matched/005c52d0_gaia_MoverAI_vf21.cpp	55eef2cbd49f	005c52d0	gaia::MoverAI::vf21	100.0	291
-matched/005c5400_gaia_MoverAI_vf23.cpp	107431744eb4	005c5400	gaia::MoverAI::vf23	98.6	732
+matched/005c5400_gaia_MoverAI_vf23.cpp	431db651d815	005c5400	gaia::MoverAI::vf23	100.0	732
 matched/005c5700_gaia_MoverAI_vf00.cpp	6dd5550e1be6	005c5700	gaia::MoverAI::vf00	100.0	33
 matched/005c5730_Ai_GetActiveTarget.cpp	c0a8dbbe35b2	005c5730	Ai_GetActiveTarget	100.0	202
 matched/005c5800_Obj_GetActiveChild.cpp	2a0059d8421e	005c5800	Obj_GetActiveChild	100.0	145
@@ -13276,7 +13276,7 @@ matched/007250a0_Entities_ForEachUpdate.cpp	8372ba8b9abc	007250a0	Entities_ForEa
 matched/007251a0_sr_ObjectManager_vf19.cpp	5fa6712cdcf1	007251a0	sr::ObjectManager::vf19	100.0	826
 matched/007254e0_Biped_AdjustInventoryWeapon.cpp	1aff0d5b442b	007254e0	Biped_AdjustInventoryWeapon	76.6	1154
 matched/00725970_Adept_PlayerIdentifier_ctor_dtor.cpp	26eca2fa5329	00725970	Adept::PlayerIdentifier::ctor_dtor	100.0	1785
-matched/00726070_Adept_PlayerIdentifier_ctor_dtor.cpp	7efff6e72c03	00726070	Adept::PlayerIdentifier::ctor_dtor	98.6	838
+matched/00726070_Adept_PlayerIdentifier_ctor_dtor.cpp	6d19bca4ad91	00726070	Adept::PlayerIdentifier::ctor_dtor	100.0	838
 matched/007263c0_Weapon_QueueAmmoChangeEvents.cpp	7f1885f48412	007263c0	Weapon_QueueAmmoChangeEvents	97.7	431
 matched/00726570_std_bad_alloc_ctor_dtor.cpp	c3912193bcfe	00726570	std::bad_alloc::ctor_dtor	100.0	169
 matched/00726620_std_bad_alloc_ctor_dtor.cpp	09a655b4241e	00726620	std::bad_alloc::ctor_dtor	100.0	169
