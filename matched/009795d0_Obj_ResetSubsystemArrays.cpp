@@ -1,4 +1,4 @@
-// STATUS: 97.1% only prologue scheduling differs (original does xor eax,eax before push esi)
+// STATUS: MATCH (volatile store on i10 moves the xor eax,eax before push esi)
 struct Bounds {
   int i0;
   float f4, f8, fc, f10;
@@ -46,7 +46,7 @@ Obj* Obj::ResetSubsystemArrays()
 {
   i8 = 0;
   ic = 0;
-  i10 = 0;
+  *(volatile int*)&i10 = 0;
   a1[0].Reset();
   a1[1].Reset();
   a1[2].Reset();

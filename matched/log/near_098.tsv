@@ -1,0 +1,3 @@
+009795d0	100.0	300	2	-	improved from 97.1%: *(volatile int*)&i10 = 0 (last of 3 zero stores volatile) moves xor eax,eax before push esi; found by sink.py
+00820b80	97.1	600	4	-	unchanged: State_* ctor const-load rotation dead end; sink.py 49 new variants (float& refs, extern consts, locals, forceinline/static Init, volatile per store/pairs/all, TA::Set, p-> form) + ltcg.py all identical or worse
+007cd9f0	97.1	900	8	-	unchanged: this edi vs ebp (whole-function callee-saved choice); sink.py ~180 variants (forceinline Impl ptr/ref/param order, sister 0074e7e0 static-slot log + LogObj Enabled, block scopes, named locals for sv/timer/retry/ce, ret var, NetLock member) + ltcg.py: no change
