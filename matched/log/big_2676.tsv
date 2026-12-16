@@ -1,0 +1,3 @@
+008c1940	99.2	1500	15	default	slot init; inline Lookup x21 + OOL for id 0x10; xmm const order in 2nd ramp differs
+00782f80	86.4	543	34	/O2 /Gy /EHsc /arch:SSE2 /MD	real size 2639 (TSV 2629); real STL vector erase + handle resolves; Enqueue arg scheduling differs
+006e0f20	52.2	610	43	default	ribbon bone spawn; aligned handle entry + memory r via out-param rotate; stack slots and dot-term order differ

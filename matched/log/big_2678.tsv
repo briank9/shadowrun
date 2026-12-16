@@ -1,0 +1,2 @@
+008dd1a0	71.1	12906	48	/O2 /Gy /EHsc /arch:SSE2 /MD	Anim apply quat->mat loops + Array<float> resize; stack slot order differs
+0096d3a0	23.0	301	46	default	Cam update quat slerp/matrix; callees all known; regalloc + stack slot order differ
