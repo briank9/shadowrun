@@ -1,4 +1,4 @@
-// STATUS: 99.9% dot product loads the two x coordinates in reverse order (0xbd0 and 0xbe0)
+// STATUS: MATCH
 #include <math.h>
 
 #define V1(n) virtual void n();
@@ -29,7 +29,7 @@ struct Vec3 {
     float x, y, z;
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
-    float Dot(const Vec3& v) const { return x * v.x + y * v.y + z * v.z; }
+    float Dot(const Vec3& v) const { const Vec3* a = this; const Vec3* b = &v; return a->x * b->x + a->y * b->y + a->z * b->z; }
 };
 
 struct Projection { char pad0[0x40]; float aspect; };
