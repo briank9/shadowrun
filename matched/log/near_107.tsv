@@ -1,0 +1,3 @@
+004a8680	100.0	0	0	/Od /Ob1 /EHsc /Gy	unchanged: already STATUS: MATCH
+00bcfd90	96.8	900	9	default	unchanged: xorps xmm2 / movss xmm3 reload order after first sin; ~560 sink variants (sinc forms, statement/operand order, head forms, pi-inside-helper) + /Ox,/fp:fast,/Oi- all same or worse - dead end
+0057d6a0	96.8	700	5	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: frame 0x10 vs 0x1c (two bad_alloc temps share a slot); ltcg.py same frame; forceinline op new, named e, {} scopes, explicit alloc+throw in ctor (33-40%) all fail - dead end
