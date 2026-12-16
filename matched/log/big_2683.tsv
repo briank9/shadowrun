@@ -1,0 +1,3 @@
+007ce070	100.0	271	53	default	2867 bytes through ret, align(8) handle entries and restrict tick destination
+00bd4f80	27.4	271	47	default	2833 vs 2850 bytes, joint setup matches, SSE allocation and spills differ in rotation and blend
+008e4880	93.6	288	60	default	2866 bytes through ret, matrix scheduling, array indexing and final register allocation differ
