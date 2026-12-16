@@ -13020,7 +13020,7 @@ matched/0070d1c0_Device_RecoverAfterError.cpp	64dd753fbf77	0070d1c0	Device_Recov
 matched/0070d2f0_Dialog_ResetIfDone.cpp	af127eec7f73	0070d2f0	Dialog_ResetIfDone	100.0	108
 matched/0070d360_Math_FalloffOver75.cpp	cb7ff8ae361c	0070d360	Math_FalloffOver75	100.0	127
 matched/0070d3e0_std_bad_alloc_ctor_dtor.cpp	9f38ffaf14a3	0070d3e0	std::bad_alloc::ctor_dtor	100.0	350
-matched/0070d540_Timer_UpdateFrameStats_0070d540.cpp	15b51f2da74e	0070d540	Timer_UpdateFrameStats_0070d540	97.5	324
+matched/0070d540_Timer_UpdateFrameStats_0070d540.cpp	5c704eff8d9a	0070d540	Timer_UpdateFrameStats_0070d540	100.0	324
 matched/0070d690_Wrap_GlobalVtbl0x1c.cpp	59c27ee361e2	0070d690	Wrap_GlobalVtbl0x1c	100.0	18
 matched/0070d6b0_Class_ReleaseOwnedObject.cpp	2871daa6a8e3	0070d6b0	Class_ReleaseOwnedObject	100.0	156
 matched/0070d760_std_bad_alloc_ctor_dtor.cpp	940918b3c65b	0070d760	std::bad_alloc::ctor_dtor	100.0	3343
