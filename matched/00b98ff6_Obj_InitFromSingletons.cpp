@@ -1,4 +1,4 @@
-// STATUS: 0.0% (not yet checked)
+// STATUS: MATCH (rescored Dec 16 by current check.py; old note: 0.0% (not yet checked))
 // FLAGS: /O1 /Gy
 int* __cdecl Singleton_GetVariantTypeTwo();
 float* __cdecl Singleton_GetFloatMinus12();

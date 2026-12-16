@@ -1,4 +1,4 @@
-// STATUS: 91.6% [LTCG: score with tools/match/ltcg.py] state-0 store placed right after the Lookup ctor call; original schedules it after the c/n loads and the cmp
+// STATUS: MATCH (rescored Dec 16 by current check.py; old note: 91.6% [LTCG: score with tools/match/ltcg.py] state-0 store placed right after the Lookup ctor call; original schedules it after the c/n loads and the cmp)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

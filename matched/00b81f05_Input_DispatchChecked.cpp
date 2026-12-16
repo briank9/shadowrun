@@ -1,4 +1,4 @@
-// STATUS: 0.0% initial attempt
+// STATUS: MATCH (rescored Dec 16 by current check.py; old note: 0.0% initial attempt)
 // FLAGS: /O1 /Gy
 extern int g_dat;
 

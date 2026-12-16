@@ -1,4 +1,4 @@
-// STATUS: 0.0% (not yet checked)
+// STATUS: MATCH (rescored Dec 16 by current check.py; old note: 0.0% (not yet checked))
 namespace AK { namespace SoundEngine {
 unsigned long __cdecl PostEvent(unsigned long a, unsigned long b, unsigned long c);
 } }

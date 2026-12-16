@@ -1,4 +1,4 @@
-// STATUS: 0% not tried yet
+// STATUS: MATCH (rescored Dec 16 by current check.py; old note: 0% not tried yet)
 struct Condition_OnScreen {
     char pad_0[0x20];
     char f20;

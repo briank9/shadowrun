@@ -1,4 +1,4 @@
-// STATUS: 0.0% first try
+// STATUS: MATCH (rescored Dec 16 by current check.py; old note: 0.0% first try)
 // Thunk: adjusts this by 0x48 and tail-jumps to 006699a0 (named Ring_FindFreeSlot here).
 struct Ring {
   void FindFreeSlot();

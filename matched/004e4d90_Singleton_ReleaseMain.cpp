@@ -1,4 +1,4 @@
-// STATUS: 0.0% (not yet checked)
+// STATUS: MATCH (rescored Dec 16 by current check.py; old note: 0.0% (not yet checked))
 struct SingletonObj { virtual void Release(int flags); virtual void s1(); };
 extern SingletonObj* g_singletonMain;
 void __cdecl Singleton_ReleaseHelper();

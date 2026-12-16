@@ -1,4 +1,4 @@
-// STATUS: 0.0% first try
+// STATUS: MATCH (rescored Dec 16 by current check.py; old note: 0.0% first try)
 // Thunk: adjusts this by 0x70 and tail-jumps to the Handle assign routine (0047c770).
 struct Handle {
   void AssignNodeRef();
