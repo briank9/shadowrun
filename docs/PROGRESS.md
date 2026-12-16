@@ -1,35 +1,35 @@
 # Matching progress
 
-_Updated 2026-12-16 00:39 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-16 08:57 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 21,478 | 24,237 | `██████████████████░░` 88.62% |
-| **Code bytes** | 3,305,795 | 4,947,671 | `█████████████░░░░░░░` 66.82% |
-| Close (90-99.9%) | 581 | | |
+| **Functions** | 21,483 | 24,237 | `██████████████████░░` 88.64% |
+| **Code bytes** | 3,308,182 | 4,947,671 | `█████████████░░░░░░░` 66.86% |
+| Close (90-99.9%) | 576 | | |
 
 ## Over time
 
-![history](history.svg?v=21478)
+![history](history.svg?v=21483)
 
-Recent pace: **19 functions/hour** (at this pace the remaining 2,759 would take ~6 days).
+Recent pace: **8 functions/hour** (at this pace the remaining 2,754 would take ~14 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=21478)
+![by function size](sizes.svg?v=21483)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 2,326 | 2,391 | `███████████████` 97.3% |
 | 16-63 | 7,634 | 8,455 | `██████████████░` 90.3% |
 | 64-127 | 4,679 | 5,042 | `██████████████░` 92.8% |
-| 128-511 | 5,595 | 6,357 | `█████████████░░` 88.0% |
-| 512-2047 | 1,190 | 1,745 | `██████████░░░░░` 68.2% |
+| 128-511 | 5,599 | 6,357 | `█████████████░░` 88.1% |
+| 512-2047 | 1,191 | 1,745 | `██████████░░░░░` 68.3% |
 | 2048+ | 54 | 247 | `███░░░░░░░░░░░░` 21.9% |
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=21478)
+![top contributors](top_contributors.svg?v=21483)
 
 
 ## By game area (largest 25, by name prefix)
@@ -64,11 +64,11 @@ Recent pace: **19 functions/hour** (at this pace the remaining 2,759 would take 
 
 ## Who is working on what
 
-_As of 2026-12-16 05:40 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-16 13:57 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
-| FiveDollarBagel | 5: near_036, near_037, near_038, near_039, near_040 | 741 |
+| FiveDollarBagel | - | 746 |
 | Bryman360 | - | 204 |
 
 ## Latest matches
