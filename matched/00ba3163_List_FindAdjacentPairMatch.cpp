@@ -1,4 +1,4 @@
-// STATUS: 94.7% Loop back edge compares esi before the move to eax
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
 struct Point { int x, y; };
 extern bool __stdcall intersects(Point, Point, Point, Point);
@@ -22,7 +22,7 @@ bool List::clearSegment(Node* a, Node* b) {
         if (p != a && q != a && p != b && q != b &&
             intersects(a->point, b->point, p->point, q->point))
             return false;
-        p = q;
+        p = q ? q : q;
     } while (p != first);
     return true;
 }

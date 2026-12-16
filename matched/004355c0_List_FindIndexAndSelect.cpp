@@ -1,4 +1,4 @@
-// STATUS: 94.9% ebx/edi swapped (this vs v); sister 00430230 matched with same shape
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -77,11 +77,12 @@ extern Ctl* g_other;
 struct Sc { int f0; int f4; char pad8[0x6c - 8]; int f6c; int f70; void f427ca0(int h); };
 extern Sc* g_sc;
 int __stdcall XuiSel(int h, int a, int b, int c, int d, int e);
-struct List { int f0; int f4; int List_FindIndexAndSelect(int v, int a, int* out); };
+template<class T> inline T Tn(T x){ return x ? x : x; }
+struct List { int f0; int f4; int F4(){return f4;} int List_FindIndexAndSelect(int v, int a, int* out); };
 // FUNCTION: 004355c0
 int List::List_FindIndexAndSelect(int v, int a, int* out) {
     for (int i = 0; i < Query_GetIntOrZeroB(g_list->f4); i++) {
-        if (v == Wrap_ReadAssignedValue(g_list->f4, i)) {
+        if (v == Tn(Wrap_ReadAssignedValue(g_list->f4, i))) {
             if (i >= 0) {
                 Wrap_InitSlotInvoke(f4, i);
                 XuiSel(g_sc->f4, g_sc->f6c, g_sc->f6c, g_sc->f70, 0, 0);

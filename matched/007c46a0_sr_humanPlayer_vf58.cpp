@@ -1,4 +1,4 @@
-// STATUS: 94.7% first resolve "post" order gets push ebx right but loads handle after tag store (eax/edx swapped); "mid" order gives exact code except push ebx scheduled later (24%)
+// STATUS: MATCH
 struct Obj2 {
   char pad_0[0x1a4];
   int v1a4;     // +0x1a4
@@ -29,9 +29,9 @@ __forceinline void* ResolveP(HandleEntry* p, unsigned h) {
   volatile HandleEntry* q = p;
   void* o = q->obj; unsigned t = q->tag;
   volatile HandleEntry e;
-  e.obj = o;
-  e.tag = t;
+  ((HandleEntry&)e).obj = o;
   unsigned hh = h;
+  e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
   if (a == b) return e.obj;

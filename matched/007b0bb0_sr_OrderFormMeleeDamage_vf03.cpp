@@ -1,4 +1,4 @@
-// STATUS: 94.9% only the first resolve's 'push ebp' is scheduled one store later than the original (mid/pre orders, Hnd getter, ph pointer, return types tried)
+// STATUS: MATCH
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -14,6 +14,16 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   return 0;
 }
 
+__forceinline Obj* Resolve1(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  Obj* o = q->obj; unsigned t = q->tag;
+  HandleEntry e;
+  e.obj = o; unsigned hh = h; ((volatile HandleEntry&)e).tag = t;
+  unsigned __int64 a = ((volatile HandleEntry&)e).tag;
+  unsigned __int64 b = hh;
+  if (a == b) return ((volatile HandleEntry&)e).obj;
+  return 0;
+}
 struct Obj {
   void ApplyMeleeDamage(int amount, Obj* src, bool flag);
 };
@@ -31,7 +41,7 @@ struct OrderFormMeleeDamage {
 // FUNCTION: 007b0bb0
 void OrderFormMeleeDamage::vf03()
 {
-  Obj* t = Resolve(&g_HandleTable[target & 0xffff], target);
+  Obj* t = Resolve1(&g_HandleTable[target & 0xffff], target);
   Obj* s = Resolve(&g_HandleTable[source & 0xffff], source);
   t->ApplyMeleeDamage(amount, s, flag);
 }
