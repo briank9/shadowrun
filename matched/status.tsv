@@ -20953,6 +20953,7 @@ matched/0095a9f0_Skeleton_UpdateBoneTransforms.cpp	0745523fee14	0095a9f0	Skeleto
 matched/0095b0e0_Skeleton_BlendBones.cpp	5c3086f4758b	0095b0e0	Skeleton_BlendBones	58.9	1860
 matched/0095b840_sr_Biped_FootIkRaycastInterface_vf01.cpp	1d0ff3d9b253	0095b840	sr::Biped::FootIkRaycastInterface::vf01	99.7	608
 matched/0095baa0_Obj_ReleaseTableEntries.cpp	ce6f18bd0c90	0095baa0	Obj_ReleaseTableEntries	100.0	343
+matched/0095bc00_FUN_0095bc00.cpp	bc28963ff996	0095bc00	FUN_0095bc00	17.1	18967
 matched/00960620_Wrap_Unk_008C5330.cpp	6d3281d723ea	00960620	Wrap_Unk_008C5330	100.0	93
 matched/00960680_Obj_DispatchStateTransitionIfHandle.cpp	cad236001057	00960680	Obj_DispatchStateTransitionIfHandle	100.0	93
 matched/009606e0_sr__Biped__vf69.cpp	88fc210364a9	009606e0	sr::Biped::vf69	100.0	85
@@ -21576,6 +21577,8 @@ matched/00a128d0__StringVPrintfWorkerA_16.cpp	07db1407a951	00a128d0	_StringVPrin
 matched/00a1291c__StringVPrintfWorkerW_16.cpp	1ed3b53d3077	00a1291c	_StringVPrintfWorkerW@16	100.0	77
 matched/00a12969_Str_NulLengthChecked.cpp	3a1cc6629191	00a12969	Str_NulLengthChecked	16.1	55
 matched/00a129a0_Str_LengthBounded.cpp	49aafdb259d6	00a129a0	Str_LengthBounded	15.5	57
+matched/00a129d9_FUN_00a129d9.cpp	310d83965b63	00a129d9	FUN_00a129d9	28.2	20572
+matched/00a24687_FUN_00a24687.cpp	7079acbd7593	00a24687	FUN_00a24687	96.7	72488
 matched/00a3bb78__StringCchCopyW_12.cpp	9a58665bddd2	00a3bb78	_StringCchCopyW@12	19.0	29
 matched/00a3bb95_FID_conflict_StringCbPrintfA.cpp	7ae695f29377	00a3bb95	FID_conflict:_StringCbPrintfA	31.0	41
 matched/00a3bbe7_Mem_ValidateSizeThenAlloc.cpp	a2ece6e05beb	00a3bbe7	Mem_ValidateSizeThenAlloc	100.0	35
