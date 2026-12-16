@@ -909,3 +909,31 @@ constant-false branch body changes it, so it happens before dead-code removal). 
 - (near_010) Loop-head temp in eax vs ecx: write the guard as an early `if (h == INVALID) return;` before the do-while
   instead of wrapping the loop in `if (h != INVALID) { ... }` (004924a0). DEAD END: x87 dead-value pop order at a
   branch entry (00b8d332, same as 00b8b365).
+
+## LESSONS FROM NEAR 031-035 + SIB_6 (Dec 16, Opus; 8 of 18 fixed)
+- Pointer->reference form confirmed again: whole method body in `__forceinline GetRect(Self* ps, ...)` with
+  `Self& s = *ps;` (007001f0 MATCH). Same idea fixed a vcall register rotation: `NameOf(Conn* c){ UserId& u = *c->user;
+  return u.Name(); }` plus a forceinline accessor returning `UserId&` for the next block (00692030).
+- Callee with a register argument (value in eax): copy its already-matched body into the caller's file as
+  `static __declspec(noinline)`; the compiler gives it the same custom convention (00bb2326, from 00bb2281).
+- Null-test branch jumping into a second store of a known-zero register: redundant else, `if (p) x = p->id; else
+  x = 0;` (004f0fc0). A ternary is different.
+- vcall `this` reloaded before a temporary's field load: read the field through a tiny inline accessor (00473b60).
+- SetCount-family duplicated early-exit tail (ours jumps to the shared epilogue): `if (n < cap) { ...; count2 = n;
+  return; } count2 = n; _ReadWriteBarrier();` - barrier exactly there (00477af0, as 004778d0). Same family: 00559a10,
+  008c83a0, 004bab60, 00459c90.
+- Store using al on an early-return path while the duplicated copies use cl: the source had ONE shared tail - if/else
+  falling into `f18 = v;` (008c3740).
+- Parallel copies at a rotated loop head in the wrong order: read the loop bound through a forceinline accessor
+  `o.list.Count()` (0047a100).
+- `fadd dword [2^32]` after fild/jge of an unsigned = conversion to FLOAT: write `u * 0.8f`; a qword constant
+  0x3fe99999a0000000 is double(0.8f) (0066c030). check.py hides constants under relocation stars.
+- Spill read back from a different [esp+N] than written: the callee is caller-cleanup and the pushes belong to the
+  NEXT call; check each callee's ret before trusting the arg split (008b4b30). `T*& o = order[i];` after the `new`
+  fixed the store registers; a later local in its own {} stops it sharing a slot with a new-expression temp.
+- A real `std::vector<T*>` (/MD, _SECURE_SCL 0) reproduces `_Myfirst` reloads without a volatile hack (00966c50).
+- DEAD ENDS: value kept across a call lands in the register freed by the object pointer (006c9ae0); order of two spill
+  reloads after a call (006697b0); constant load vs xorps order (008c1940, family 007c0b60); which dead arg slot a
+  rounding temp vs Abs temp takes (005de1d0); 0079c340 (only a change to a DIFFERENT loop flipped its SIB);
+  004d21c0 (pointer->ref for all r-> accesses flips the target SIB but reassociates another copy: scratch
+  sib_6_004d21c0_q2.cpp is the closest variant).
