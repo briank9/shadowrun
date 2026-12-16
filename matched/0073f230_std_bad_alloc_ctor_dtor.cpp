@@ -1,4 +1,4 @@
-// STATUS: 93.9% only the +0x10=0 (Val ctor) and +0xc=a stores are swapped; ecx-held 4 reproduced (virtual dtor + a(x) init)
+// STATUS: MATCH
 // Allocates a 0x14-byte sr::XUISetPlayerMatchSizeCommand(a, b) and pushes it on the global command queue.
 namespace std {
 class exception {
@@ -28,12 +28,12 @@ extern void* DAT_011e86d8;
 namespace sr {
 struct XUICommandData { int type; int size; XUICommandData() { size = 4; } };
 struct Val { int v; Val() : v(0) {} };
-struct XUICommand : XUICommandData { XUICommand(int t, int s) { type = t; size = s; } virtual ~XUICommand(); };
+struct XUICommand : XUICommandData { XUICommand(int t, int s) { size = s; { int& q = type; q = t; } } virtual ~XUICommand(); };
 struct XUISetPlayerMatchSizeCommand : XUICommand {
   virtual ~XUISetPlayerMatchSizeCommand();
   int a;
   Val b;
-  XUISetPlayerMatchSizeCommand(int x, const Val& y) : XUICommand(0x10, 4), a(x) { b = y; }
+  XUISetPlayerMatchSizeCommand(int x, const Val& y) : XUICommand(0x10, 4) { a = x; b = y; }
 };
 }
 

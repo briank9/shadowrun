@@ -1,4 +1,4 @@
-// STATUS: 94.1% this/log-slot esi/edi swap across the whole function (structure exact)
+// STATUS: MATCH
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -52,11 +52,10 @@ struct BipedResurrectionChange : StateOfTheWorldChange {
   virtual void vf02(Stream* s);
 };
 
-// FUNCTION: 009482b0
-void BipedResurrectionChange::vf02(Stream* s) {
-  StateOfTheWorldChange::vf02(s);
+__forceinline void Enc(BipedResurrectionChange* ps, Stream* s) {
+  BipedResurrectionChange& self = *ps;
   static LogSlot* s_p;
-  int n = ids.Count();
+  int n = self.ids.Count();
   {
   LogSlot* p = s_p;
   if (p == 0) {
@@ -70,13 +69,13 @@ void BipedResurrectionChange::vf02(Stream* s) {
     CritSection_ReleaseRef();
   }
   if (p->Enabled2())
-    Log_PrintFormatted(p, "BipedResurrectionChange - Encode: Entity:%d, Resd %d: Investment ID %d", entity, n, f18);
+    Log_PrintFormatted(p, "BipedResurrectionChange - Encode: Entity:%d, Resd %d: Investment ID %d", self.entity, n, self.f18);
   }
-  int a = entity;
+  int a = self.entity;
   s->WriteBits16(&a, 0x10);
-  int b = f18;
+  int b = self.f18;
   s->WriteBits(&b, 0x20);
-  int c = f1c;
+  int c = self.f1c;
   s->WriteBits(&c, 0x20);
   int d = n;
   s->WriteBits(&d, 0x20);
@@ -94,9 +93,14 @@ void BipedResurrectionChange::vf02(Stream* s) {
       CritSection_ReleaseRef();
     }
     if (q->Enabled())
-      Log_PrintFormatted(q, "BipedResurrectionChange - Encode: ResdID %d", ids.data[i]);
-    unsigned e = ids.data[i];
+      Log_PrintFormatted(q, "BipedResurrectionChange - Encode: ResdID %d", self.ids.data[i]);
+    unsigned e = self.ids.data[i];
     s->WriteBits16(&e, 0x10);
   }
+}
+// FUNCTION: 009482b0
+void BipedResurrectionChange::vf02(Stream* s) {
+  StateOfTheWorldChange::vf02(s);
+  Enc(this, s);
 }
 }
