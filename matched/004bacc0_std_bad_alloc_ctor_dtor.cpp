@@ -1,4 +1,4 @@
-// STATUS: 99.9% one SIB byte: E16 copy loop lea ecx,[ebx+edi] vs original [edi+ebx] (index forms/const-ref/pointer variants all canonicalise). Real size 1337 (TSV 1330)
+// STATUS: MATCH (real size 1337, TSV 1330) - SetCount2 hand-written in the ctor (calls forceinline ResizeKeep) flips the E16 copy-loop SIB order
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 
@@ -94,7 +94,7 @@ Owner::Owner(int arg)
 {
     f24 = 0;
     a.GrowTo(10);
-    b.SetCount2(10);
+    { if (10 > b.reserved) b.reserved = 10; int cap = b.arr.capacity; if (10 > cap) b.arr.ResizeKeep(b.reserved, b.count); b.count = 10; }
     for (int i = 0; i < 10; i++)
         b.arr.data[i].GrowTo(30);
     b.SetCount(0);

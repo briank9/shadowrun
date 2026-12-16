@@ -1,4 +1,4 @@
-// STATUS: 99.9% One SIB byte differs at +0x61b: fld [esi+eax-0x40] vs [eax+esi-0x40].
+// STATUS: MATCH - pair AND tail Extra copies via __forceinline CopyExtra(Extra&, const Extra&, idx) flips the tail SIB order (either alone does not)
 // FLAGS: /O2 /Gy /EHsc
 #include <xmmintrin.h>
 
@@ -65,6 +65,7 @@ struct Skin {
 
 inline void Prefetch(const void* p) { _mm_prefetch((const char*)p, _MM_HINT_NTA); }
 
+__forceinline void CopyExtra(Extra& d, const Extra& s, const Index* idx) { d = s; d.index = idx[s.index]; }
 // FUNCTION: 004bfa50
 void Skin::BlendVertexTransforms(unsigned slot, const Buffer* src, Buffer* dst)
 {
@@ -151,13 +152,9 @@ void Skin::BlendVertexTransforms(unsigned slot, const Buffer* src, Buffer* dst)
   int i = 0;
   for (; i < src->extraCount - 2; i += 2) {
     Prefetch(src4 + i + 2);
-    dst4[i] = src4[i];
-    dst4[i].index = idx0[src4[i].index];
-    dst4[i+1] = src4[i+1];
-    dst4[i+1].index = idx0[src4[i+1].index];
+    CopyExtra(dst4[i], src4[i], idx0);
+    CopyExtra(dst4[i+1], src4[i+1], idx0);
   }
-  for (; i < src->extraCount; ++i) {
-    dst4[i] = src4[i];
-    dst4[i].index = idx0[src4[i].index];
-  }
+  for (; i < src->extraCount; ++i)
+    CopyExtra(dst4[i], src4[i], idx0);
 }
