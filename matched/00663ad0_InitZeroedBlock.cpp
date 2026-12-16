@@ -1,6 +1,12 @@
-// STATUS: 97.1% only [esi+eax+0x30] vs [eax+esi+0x30] base/index order
+// STATUS: MATCH
 void* w_memset(void* p, int v, unsigned n);
 struct Obj { virtual void v0(int flag); };
+// offset as the FIRST parameter, base second: gives [eax+esi+0x30] (base-first gave [esi+eax+0x30])
+__forceinline void ClearOff(int off, char* base) {
+  Obj* o = *(Obj**)(off + base);
+  w_memset(off + base, 0, 0x10);
+  if (o) o->v0(1);
+}
 struct Blk {
   char pad_0[0x28]; int count;
   void Init();
@@ -9,9 +15,6 @@ struct Blk {
 void Blk::Init() {
   while (count != 0) {
     count--;
-    int off = count * 0x10;
-    Obj* o = *(Obj**)(off + (char*)this + 0x30);
-    w_memset(off + (char*)this + 0x30, 0, 0x10);
-    if (o) o->v0(1);
+    ClearOff(count * 0x10, (char*)this + 0x30);
   }
 }

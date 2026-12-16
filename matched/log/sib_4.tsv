@@ -1,0 +1,3 @@
+00663ad0	100.0	0	9	default	improved from 97.1%: forceinline ClearOff(int off, char* base) with off FIRST param flips to [eax+esi+0x30]
+0072c350	100.0	0	6	default	improved from 98.6%: per-element forceinline AddOne(int&, const int&) in the 5x6 loop flips [edx+edi] to [edi+edx]
+007001f0	98.8	0	23	default	unchanged: lea/fld [eax+ecx+0x20] vs [ecx+eax+0x20]; 23 forceinline variants (base/off param order, accessors, whole-body helpers, Rect4 operator=) all identical
