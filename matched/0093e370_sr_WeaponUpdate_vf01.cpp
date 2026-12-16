@@ -1,4 +1,4 @@
-// STATUS: 97.1% Three early exits use the other identical return sequence, real size 104 (TSV 101)
+// STATUS: MATCH (loop test `if (*p != item) { ++p; continue; }` puts the found path last, sharing the early-exit epilogue; real size 104, TSV 101)
 namespace sr {
 struct WeaponUpdate;
 struct List {
@@ -30,12 +30,10 @@ static __forceinline void Remove(List& list, WeaponUpdate* item)
     Iterator it = { &list, p };
     if (p != list.last) {
         do {
-            if (*p == item) {
-                it.pos = p;
-                Erase(&it);
-                return;
-            }
-            ++p;
+            if (*p != item) { ++p; continue; }
+            it.pos = p;
+            Erase(&it);
+            return;
         } while (p != it.list->last);
         it.pos = p;
     }

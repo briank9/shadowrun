@@ -1,0 +1,3 @@
+006f92e0	100.0	900	4	default	improved from 97.2%: sink (39 vars) - Pack written as ONE expression + `unsigned col = Pack(...)` before the pos store fixes vertex-1 x87 fld st(0)/fmul [mem] scheduling
+00663ad0	100.0	0	1	default	unchanged: already STATUS MATCH
+0093e370	100.0	300	3	default	improved from 97.1%: sink (17 vars) - loop test `if (*p != item) { ++p; continue; }` puts the found/Erase path last so early exits share its epilogue; table size: real 104 (TSV 101)

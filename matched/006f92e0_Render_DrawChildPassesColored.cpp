@@ -1,4 +1,4 @@
-// STATUS: 97.2% x87 red channel multiply for vertex 1 and adjacent instruction scheduling differ.
+// STATUS: MATCH (Pack as ONE expression + color packed into a named local before the pos store fixed the vertex-1 x87 fld st(0); fmul [mem] scheduling)
 // Render_DrawChildPassesColored
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
@@ -61,11 +61,7 @@ struct Params {
 
 extern const float g_colorScale; // 0x00f1b184, 255.0f
 __forceinline unsigned Pack(const Vec4& c) {
-  unsigned a = (unsigned)(c.w * g_colorScale);
-  unsigned r = (unsigned)(c.x * g_colorScale);
-  unsigned g = (unsigned)(c.y * g_colorScale);
-  unsigned b = (unsigned)(c.z * g_colorScale);
-  return (((a << 8 | (r & 255)) << 8 | (g & 255)) << 8 | (b & 255));
+  return ((((unsigned)(c.w * g_colorScale) << 8 | ((unsigned)(c.x * g_colorScale) & 255)) << 8 | ((unsigned)(c.y * g_colorScale) & 255)) << 8 | ((unsigned)(c.z * g_colorScale) & 255));
 }
 
 struct Device {
@@ -107,8 +103,9 @@ struct Renderer {
     p3.x = x;
     p3.y = y;
     p3.z = 1.0f;
+    unsigned col = Pack(p->color[i]);
     v.pos = p3;
-    v.color = Pack(p->color[i]);
+    v.color = col;
     v.uv = p->uv[i];
   }
   void DrawChildPassesColored(Layer* a1, Params* p, Item* it);
