@@ -7,9 +7,9 @@ push is rejected; that claimer re-reads the claims and takes the next free range
 
   python3 -I tools/match/claim.py next <queue> [N]     claim the next N free batches of a queue (big, small3, mid...)
   python3 -I tools/match/claim.py check <batch|addr>   exit 0 = yours or free, 1 = someone else has it / already done
-  python3 -I tools/match/claim.py mine                 your active claims (batches to work on)
+  python3 -I tools/match/claim.py mine [--all]         your active claims still to work on (--all: also finished ones)
   python3 -I tools/match/claim.py renew                refresh your claims (do this at least daily while working)
-  python3 -I tools/match/claim.py release <batch>...   give batches back (or 'all')
+  python3 -I tools/match/claim.py release <batch>...   give batches back ('all', or 'done' = your finished ones)
   python3 -I tools/match/claim.py list                 everybody's active claims
 
 A claim expires EXPIRE_H hours after its last renew; a batch counts as done once its log file
@@ -173,8 +173,9 @@ def cmd_check(argv):
 
 def cmd_mine(argv):
     who = me(argv); fetch()
+    done = set() if '--all' in argv else done_batches()
     for r in active(load_claims(remote_text(CLAIMS))):
-        if r['who'] == who:
+        if r['who'] == who and r['batch'] not in done:
             print(r['batch'])
     return 0
 
@@ -207,7 +208,9 @@ def cmd_renew(argv):
 def cmd_release(argv):
     names = [a for a in argv if not a.startswith('--') and a != me(argv)]
     def fn(rows, who):
-        keep = [r for r in rows if not (r['who'] == who and ('all' in names or r['batch'] in names))]
+        done = done_batches() if 'done' in names else set()
+        keep = [r for r in rows if not (r['who'] == who and ('all' in names or r['batch'] in names
+                                                             or r['batch'] in done))]
         return keep if len(keep) != len(rows) else None
     return update_mine(argv, fn, 'claim: {who} releases ' + ' '.join(names))
 
