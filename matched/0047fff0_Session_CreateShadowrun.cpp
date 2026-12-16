@@ -1,4 +1,4 @@
-// STATUS: 99.3% only the WS addref `lea ecx,[edi-4]; push ecx` vs original eax
+// STATUS: MATCH
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* addend);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
@@ -9,7 +9,7 @@ struct WS {
     char* s;
     long* Rc() const { return (long*)(s - 4); }
     WS(const WS& o) : s(o.s) { AddRef(); }
-    void AddRef() const { if (s) InterlockedIncrement(Rc()); }
+    void AddRef() const { if (s) { long* refs = Rc(); InterlockedIncrement(refs); } }
     ~WS() { if (s != 0) { long r = InterlockedDecrement((long volatile*)(s - 4)); if (r == 0) Mem_FreeOrRelease(s - 4, g_heap); } }
 };
 

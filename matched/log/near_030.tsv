@@ -1,0 +1,3 @@
+0042da00	99.3	105	4	default	unchanged: result and InterlockedDecrement use esi/edi in reverse despite changing return locals, nested string release helpers and base-call wrappers. Real size 1156 (TSV 770).
+007d6690	100.0	68	3	default	improved from 99.3%: a const double height = t->h local directly before a.z orders cvtss2sd before cvtsi2sd.
+00713150	99.3	148	5	default	unchanged: loop-top reloads of three counters stay in different order with split helpers, reference locals, explicit indices and the 007134c0 Lobby layout. Real size 868 (TSV 863).

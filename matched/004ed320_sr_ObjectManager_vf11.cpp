@@ -1,4 +1,4 @@
-// STATUS: 99.4% only the count Write after loop 1 uses edx for the vptr and eax for &count (orig eax/ecx); volatile/helper/pointer-first/sizeof variants all identical
+// STATUS: MATCH
 // sr::ObjectManager::vf11: collects the handles of all cached objects whose owner is not busy and that want to be
 // saved (sister of 004ed840), writes the count, then for each one writes its kind byte, its handle type, its
 // transform and its serialized range.
@@ -87,7 +87,8 @@ struct HList {
         ListNode* n = _Buynode(where, where->prev, v);
         _Incsize(1);
         where->prev = n;
-        n->prev->next = n;
+        ListNode* prev = n->prev;
+        prev->next = n;
     }
 };
 struct CacheIter {

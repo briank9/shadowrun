@@ -1,4 +1,4 @@
-// STATUS: 99.3% vcall Key::Fill uses edx for vptr/eax for slot (original eax/edx); first log level test needs volatile f6c read
+// STATUS: MATCH
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -19,7 +19,11 @@ struct LogSlot {
   }
   bool Enabled2() const {
     LogObj* o = obj;
-    return (o->f9 != 0 || o->fa != 0 || o->fb != 0) && level >= *(volatile int*)&o->f6c;
+    if (o->f9 || o->fa || o->fb) {
+      int threshold = o->f6c;
+      if (level >= threshold) return true;
+    }
+    return false;
   }
 };
 

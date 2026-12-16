@@ -1,0 +1,3 @@
+0084a350	100.0	99	4	default	improved from 99.4%: next = started + 5.0 then next += delay keeps xmm1, and positive if (u) restores both failure branches. All 688 bytes match.
+004ed320	100.0	184	6	default	improved from 99.4%: named ListNode* prev in HList::push_back restores eax/ecx for the count Write after the loop.
+00858370	100.0	196	7	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 99.4%: bind Flags14& before Check and use real VS2005 vectors with allocator deallocation override, replacing the placeholder RNG with a Rand_NextWord declaration.

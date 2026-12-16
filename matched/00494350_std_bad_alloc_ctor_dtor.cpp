@@ -1,4 +1,4 @@
-// STATUS: 99.3% only the first compare differs (orig: mov eax,[count]; cmp eax,[count2]; then reloads count2)
+// STATUS: MATCH
 namespace std {
 class exception {
 public:
@@ -33,7 +33,6 @@ struct Node;
 struct SA { int count; int count2; Array<Node*> a; Array<WS> b;
   void Resize(int n);      // 0x493f00
   void Grow(int n);        // 0x493ce0
-  __forceinline void EnsureRoom() { if (count == *(volatile int*)&count2) Resize(count2 * 2); }
   __forceinline int Add(const WS& s, Node* const& v) { int n = count; Grow(n + 1); b.data[n] = s; a.data[n] = v; return n; }
 };
 struct Owner;
@@ -63,7 +62,10 @@ __forceinline Node::Node(Owner* o, const WS& n) : owner(o), a(0), b(0) { name = 
 // FUNCTION: 00494350
 Node* Owner::Add(const WS& name)
 {
-  if (*(volatile int*)&list.count2 == list.count) list.Resize(list.count2 * 2);
+  if (list.count == list.count2) {
+    const volatile int& capacity = list.count2;
+    list.Resize(capacity * 2);
+  }
   MarkDirty();
   Node* n = new Node(this, name);
   list.Add(n->name, n);

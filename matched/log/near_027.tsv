@@ -1,0 +1,3 @@
+00ba6dac	99.4	118	7	/O1 /Oy- /Gy /Gz	unchanged: lea &tex precedes push 0 even with a stdcall COM interface, output references, inline texture helpers, typed shared handles and /arch:SSE2.
+0050b8a0	100.0	136	7	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 99.4%: defaulted DangerZoneMessageData arguments, including float initial = 0.0f and const Handle& h = Handle(0xfc), schedule the handle load before xorps.
+008be180	99.4	128	6	default	unchanged: fld width still precedes cvtss2sd at +0x29a with named floor intermediates, fmod wrappers, grid references and separate frame UV helpers.

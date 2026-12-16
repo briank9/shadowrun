@@ -1,4 +1,4 @@
-// STATUS: 99.3% only the operand order of h*r in a.z = 800/(h*r) differs (cvtss2sd r vs cvtsi2sd h); commutative xmm swap
+// STATUS: MATCH
 #include <math.h>
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
 struct Ctx {
@@ -89,7 +89,8 @@ skip:
                 float r = (float)t->w / (float)t->h;
                 a.x = (float)(0.5 / t->w);
                 a.y = (float)(0.5 / t->h);
-                a.z = (float)(800.0 / (t->h * (double)r));
+                const double height = t->h;
+                a.z = (float)(800.0 / (height * r));
                 a.w = (float)(450.0 / t->h);
                 b.x = floorf(fmodf(s / fx->f158, r)) / r;
                 b.y = (float)(1.0 / r);

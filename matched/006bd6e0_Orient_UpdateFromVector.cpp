@@ -1,4 +1,4 @@
-// STATUS: 99.4% Same size, residual instruction ordering differences.
+// STATUS: MATCH
 #include <math.h>
 #pragma intrinsic(sqrt)
 
@@ -66,6 +66,13 @@ struct Channel {
   char pad61[0x70 - 0x61];
   Vec3 value;
   void Set(const Vec3& v) { dirty = true; value = v; }
+  void Set(const Angles& v) {
+    float x = v.x;
+    dirty = true;
+    value.x = x;
+    value.y = v.y;
+    value.z = v.z;
+  }
 };
 struct Target {
   char pad0[0xc];

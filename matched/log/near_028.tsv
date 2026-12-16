@@ -1,0 +1,3 @@
+006bd6e0	100.0	42	2	default	improved from 99.4%: Channel::Set(const Angles&) takes x into a local before dirty = true, then writes x/y/z separately. This puts movss before the dirty store only in the final block.
+0047fff0	100.0	21	2	default	improved from 99.3%: Name long* refs = Rc() in WS::AddRef before InterlockedIncrement to put lea [edi-4] in eax instead of ecx.
+00494350	100.0	34	4	default	improved from 99.3%: Use plain count == count2 and bind a const volatile int& only inside the resize branch. This reloads capacity via edi after the compare.
