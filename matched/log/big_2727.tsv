@@ -1,0 +1,2 @@
+00508340	12.6	493	60	default	Decal clipping and UV projection, SSE2 scheduling and slots, supplied executable ends at 00509922 (5602 bytes vs 5586)
+00793ac0	98.5	803	60	default	HUDWindow dtor, grouped map iterators and 181 handle dtors, nested vector cleanup differs (5610 bytes)
