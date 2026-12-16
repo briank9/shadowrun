@@ -3088,7 +3088,7 @@ matched/00492000_Array_DestroyAndFree.cpp	12d2e9850ea1	00492000	Array_DestroyAnd
 matched/00492030_Vec_ResizeRefCounted.cpp	573e107efb68	00492030	Vec_ResizeRefCounted	100.0	416
 matched/004921d0_PtrArray_Destroy.cpp	be1ae0e31470	004921d0	PtrArray_Destroy	100.0	43
 matched/00492200_Obj_DestroyArraysAndString.cpp	ccd46acea294	00492200	Obj_DestroyArraysAndString	100.0	191
-matched/004924a0_Dir_EnumerateFiles.cpp	49000b04b966	004924a0	Dir_EnumerateFiles	99.8	1277
+matched/004924a0_Dir_EnumerateFiles.cpp	06c5054833b0	004924a0	Dir_EnumerateFiles	100.0	1277
 matched/00492bb0_SegmentedBuffer_CopyRange.cpp	552c28185a37	00492bb0	SegmentedBuffer_CopyRange	100.0	124
 matched/00492c70_Deque_GetElementPtr.cpp	113961f6a70f	00492c70	Deque_GetElementPtr	100.0	32
 matched/00492cb0_Wrap_SegmentCopyRange.cpp	bda4b5031d32	00492cb0	Wrap_SegmentCopyRange	100.0	94
