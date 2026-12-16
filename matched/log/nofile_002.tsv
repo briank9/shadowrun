@@ -1,0 +1,5 @@
+00988748	0.0	8	0	default	linker/CRT delay-load helper thunk (push regs; call __delayLoadHelper2; jmp eax), not written
+004b5ff0	0.0	15	0	default	compiler thunk (this-=8 then jmp [vt+8], MI secondary base), not written
+004b60d0	0.0	10	0	default	compiler thunk (this-=4 then jmp [vt+8], MI secondary base), not written
+00b86eff	100.0	25	4	/O1 /Gy	MATCH (ws loaded into ecx first; the default /O2 flags give 60 percent)
+00b9a3ec	100.0	25	4	/O1 /Gy	MATCH (stdcall wrapper, push cb / push 0 / push param; default /O2 gives 20 percent)
