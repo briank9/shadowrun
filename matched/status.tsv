@@ -20530,7 +20530,7 @@ matched/00936bb0_Obj_NotifyIfEnabled.cpp	7dd1b5cf5cba	00936bb0	Obj_NotifyIfEnabl
 matched/00936c20_sr_HUDHealth_vf02.cpp	67c7f42da6b3	00936c20	sr::HUDHealth::vf02	100.0	651
 matched/00936eb0_Obj_UpdateAudioEventAndCache.cpp	82923702fd62	00936eb0	Obj_UpdateAudioEventAndCache	98.4	125
 matched/00936f30_Obj_ResetFieldIfActive.cpp	b2d23a040bb8	00936f30	Obj_ResetFieldIfActive	100.0	42
-matched/00936f60_Anim_UpdatePhaseState.cpp	27917e1179ff	00936f60	Anim_UpdatePhaseState	97.7	1227
+matched/00936f60_Anim_UpdatePhaseState.cpp	6bbb0addeb84	00936f60	Anim_UpdatePhaseState	100.0	1227
 matched/00937430_sr_HUDHealth_vf0F.cpp	3ed6b0971d54	00937430	sr::HUDHealth::vf0F	97.9	1089
 matched/00937880_sr_HUDHealth_vf0E.cpp	5d79b51007a2	00937880	sr::HUDHealth::vf0E	100.0	247
 matched/00937980_sr_HUDHealth_ctor_dtor.cpp	402feee4a92a	00937980	sr::HUDHealth::ctor_dtor	100.0	447
@@ -21008,7 +21008,7 @@ matched/00960680_Obj_DispatchStateTransitionIfHandle.cpp	cad236001057	00960680	O
 matched/009606e0_sr__Biped__vf69.cpp	88fc210364a9	009606e0	sr::Biped::vf69	100.0	85
 matched/00960740_Item_ClassifyPickupType.cpp	ffb55da1e77c	00960740	Item_ClassifyPickupType	100.0	202
 matched/00960810_Obj_CopyPositionsAndNotify.cpp	35a362427e3b	00960810	Obj_CopyPositionsAndNotify	100.0	134
-matched/009608a0_Calc_AimCorrectionVector.cpp	9d786af894ef	009608a0	Calc_AimCorrectionVector	97.7	1773
+matched/009608a0_Calc_AimCorrectionVector.cpp	74b3d8d1396a	009608a0	Calc_AimCorrectionVector	98.5	1773
 matched/00960f90_Angle_SmoothStepYaw.cpp	4738285f248e	00960f90	Angle_SmoothStepYaw	16.2	1264
 matched/00961480_Obj_HandleStateSwitch.cpp	28cee7ee0a92	00961480	Obj_HandleStateSwitch	100.0	185
 matched/00961540_Obj_SetSubobjectRefs.cpp	433bd8079319	00961540	Obj_SetSubobjectRefs	100.0	91

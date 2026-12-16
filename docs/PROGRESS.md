@@ -1,22 +1,22 @@
 # Matching progress
 
-_Updated 2026-12-16 10:04 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-16 10:05 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 21,536 | 24,235 | `██████████████████░░` 88.86% |
-| **Code bytes** | 3,331,254 | 4,947,671 | `█████████████░░░░░░░` 67.33% |
-| Close (90-99.9%) | 525 | | |
+| **Functions** | 21,537 | 24,235 | `██████████████████░░` 88.87% |
+| **Code bytes** | 3,332,481 | 4,947,671 | `█████████████░░░░░░░` 67.35% |
+| Close (90-99.9%) | 524 | | |
 
 ## Over time
 
-![history](history.svg?v=21536)
+![history](history.svg?v=21537)
 
-Recent pace: **12 functions/hour** (at this pace the remaining 2,699 would take ~10 days).
+Recent pace: **12 functions/hour** (at this pace the remaining 2,698 would take ~10 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=21536)
+![by function size](sizes.svg?v=21537)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
@@ -24,12 +24,12 @@ Recent pace: **12 functions/hour** (at this pace the remaining 2,699 would take 
 | 16-63 | 7,640 | 8,454 | `██████████████░` 90.4% |
 | 64-127 | 4,684 | 5,041 | `██████████████░` 92.9% |
 | 128-511 | 5,623 | 6,358 | `█████████████░░` 88.4% |
-| 512-2047 | 1,209 | 1,745 | `██████████░░░░░` 69.3% |
+| 512-2047 | 1,210 | 1,745 | `██████████░░░░░` 69.3% |
 | 2048+ | 54 | 247 | `███░░░░░░░░░░░░` 21.9% |
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=21536)
+![top contributors](top_contributors.svg?v=21537)
 
 
 ## By game area (largest 25, by name prefix)
@@ -64,13 +64,13 @@ Recent pace: **12 functions/hour** (at this pace the remaining 2,699 would take 
 
 ## Who is working on what
 
-_As of 2026-12-16 15:04 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-16 15:05 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
 | FiveDollarBagel | - | 746 |
 | Bryman360 | - | 204 |
-| briank9 | 2: near_077, near_083 | 8 |
+| briank9 | 1: near_077 | 9 |
 
 ## Latest matches
 
@@ -89,5 +89,5 @@ _As of 2026-12-16 15:04 UTC (updated with every claim, renew and batch commit; a
 | [00b86eff](../matched/00b86eff_Wrap_WStringAppendByte.cpp) | `Wrap_WStringAppendByte` | 19 |
 | [00497510](../matched/00497510_Stream_InitBuffer.cpp) | `Stream_InitBuffer` | 198 |
 | [00467ed0](../matched/00467ed0_Parse_FloatsDegreesToRad.cpp) | `Parse_FloatsDegreesToRad` | 155 |
-| [007fea00](../matched/007fea00_sr_BuyMenu_vf01.cpp) | `sr::BuyMenu::vf01` | 2669 |
-| [00bb58e0](../matched/00bb58e0_FUN_00bb58e0.cpp) | `FUN_00bb58e0` | 2272 |
+| [00bbd2d0](../matched/00bbd2d0_Mat4_MultiplyAffine.cpp) | `Mat4_MultiplyAffine` | 2284 |
+| [006491c0](../matched/006491c0_Authority_PickBestServer.cpp) | `Authority_PickBestServer` | 2502 |
