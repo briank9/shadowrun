@@ -1,4 +1,4 @@
-// STATUS: 94.5% only `push 0xfff` is scheduled above the not/and pair (original keeps it after the two ands)
+// STATUS: MATCH ref-form store on the 2nd and (`{ unsigned short& q = e.f2; q &= mask; }`) pins push 0xfff after it
 struct TileSub {
     void SetWord(int idx, int v);     // 0x5d8ce0
     void SetFlag15(int idx);          // 0x5d8cf0
@@ -51,7 +51,7 @@ void MapObj::ClearTileBits(TileMsg* m) {
     TileEntry& e = t.e[m->entry];
     int mask = ~(1 << bit);
     e.f0 &= mask;
-    e.f2 &= mask;
+    { unsigned short& q = e.f2; q &= mask; }
     e.Reset(bit);
     e.f4 &= mask;
     e.f6 &= mask;

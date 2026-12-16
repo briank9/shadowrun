@@ -1,0 +1,3 @@
+00770000	100.0	60	2	default	improved from 94.4%: h = h ? h : h; after loading holder puts the pointer in ecx (sink 10 forms)
+00baf247	100.0	20	2	/O1 /Gy	improved from 94.4%: function returns the result int (eax kept live, so the out store uses ecx/edx)
+005829a0	100.0	40	3	default	improved from 94.4%: WaitForSingleObject(Tn(wakeEvent), 30) (x ? x : x on the event arg) fixes the whole eax/ecx/edx rotation; sink 53 position/pair variants

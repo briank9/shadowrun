@@ -1,4 +1,5 @@
-// STATUS: 94.3% scheduling only: original loads g_simLog before fsubp and stores sub/fstp after it
+// STATUS: MATCH
+// stores through a __restrict copy of this: the original loads g_simLog before them (no alias with the global).
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -54,8 +55,9 @@ Packet* SimQueue::Pop()
     Packet* p = e->pkt;
     w_memset(e, 0, 0x10);
     unsigned n = (unsigned)(p->bits + 7) >> 3;
-    bytesF -= n;
-    bytes -= n;
+    SimQueue* __restrict q = this;
+    q->bytesF -= n;
+    q->bytes -= n;
     LogObj* l = SimLog();
     if (l->level >= l->cfg->level) {
         Log_FormatMessage(l, "packet #%d poped from simulation %s queue", p->id, receive == 0 ? "send" : "receive");

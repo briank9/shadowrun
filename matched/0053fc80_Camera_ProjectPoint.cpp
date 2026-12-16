@@ -1,4 +1,4 @@
-// STATUS: 94.7% Same length, SSE2 conversion order and first viewport products differ
+// STATUS: 95.2% viewport via inline Xf4(const Vec4&, const Mat4&); local block p.x/p.y xmm roles + InvertRigid scheduling differ (Xf3 helper fixes those but flips viewport rows y-w)
 struct Vec3 { float x, y, z; };
 struct Vec4 { float x, y, z, w; };
 struct __declspec(align(16)) Mat3 { Vec3 r[3], t; };
@@ -21,6 +21,15 @@ __forceinline void InvertRigid(Mat3& d, const Mat3& s)
     d.t.z = -s.t.x * s.r[2].x - s.t.y * s.r[2].y - s.t.z * s.r[2].z;
 }
 
+__forceinline float Pad(float a){ float q = a; return q; }
+__forceinline Vec4 Xf4(const Vec4& c, const Mat4& m) {
+    Vec4 o;
+    o.x = m.r[0].x * c.x + m.r[1].x * c.y + m.r[2].x * c.z + m.r[3].x * c.w;
+    o.y = m.r[0].y * c.x + m.r[1].y * c.y + m.r[2].y * c.z + m.r[3].y * c.w;
+    o.z = m.r[0].z * c.x + m.r[1].z * c.y + m.r[2].z * c.z + m.r[3].z * c.w;
+    o.w = m.r[0].w * c.x + m.r[1].w * c.y + m.r[2].w * c.z + m.r[3].w * c.w;
+    return o;
+}
 __forceinline Vec4 Transform(const Vec3& local, const Mat4& proj) {
     Vec4 clip;
     clip.x = proj.r[1].x * local.y + proj.r[0].x * local.x + proj.r[2].x * local.z + proj.r[3].x;
@@ -53,11 +62,7 @@ bool Camera::ProjectPoint(const Vec3& p, Vec3& screen) const
     if (local.z < projection->nearZ) return false;
     const Mat4& proj = projection->matrix;
     Vec4 clip = Transform(local, proj);
-    Vec4 projected;
-    projected.x = viewport.r[0].x * clip.x + viewport.r[1].x * clip.y + viewport.r[2].x * clip.z + viewport.r[3].x * clip.w;
-    projected.y = viewport.r[0].y * clip.x + viewport.r[1].y * clip.y + viewport.r[2].y * clip.z + viewport.r[3].y * clip.w;
-    projected.z = viewport.r[0].z * clip.x + viewport.r[1].z * clip.y + viewport.r[2].z * clip.z + viewport.r[3].z * clip.w;
-    projected.w = viewport.r[0].w * clip.x + viewport.r[1].w * clip.y + viewport.r[2].w * clip.z + viewport.r[3].w * clip.w;
+    Vec4 projected = Xf4(clip, viewport);
     Vec3 result;
     result.x = projected.x / projected.w;
     result.y = projected.y / projected.w;

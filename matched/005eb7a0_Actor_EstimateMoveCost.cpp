@@ -1,4 +1,5 @@
-// STATUS: 94.3% Squared distance instruction order differs for the x and y products
+// STATUS: MATCH
+// squared length accumulated as double s = y*y; s += x*x; s += z*z; (the original sums y*y first).
 #include <math.h>
 #pragma intrinsic(sqrt)
 
@@ -12,7 +13,8 @@ struct Vec3 {
         return result;
     }
     float length() const {
-        float squared = (float)((double)x * x + (double)y * y + (double)z * z);
+        double s = (double)y * y; s += (double)x * x; s += (double)z * z;
+        float squared = (float)s;
         return (float)sqrt((double)squared);
     }
 };

@@ -1,4 +1,4 @@
-// STATUS: 94.6% post-init loads scheduled in a different order before block lookup
+// STATUS: MATCH
 struct Cell {
     char pad[56];
     void Dispatch(int, int, int);
@@ -12,7 +12,7 @@ struct Manager { char pad[0x3c0]; Data** data; };
 extern Manager* g_manager;
 struct Lookup {
     int pad[2];
-    volatile int slot, cell, value;
+    int slot; volatile int cell, value;
     int pad2[3];
     Lookup();
 };
