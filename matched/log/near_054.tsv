@@ -1,0 +1,3 @@
+0072c350	100.0	0	0	default	unchanged: already STATUS: MATCH
+00924340	100.0	34	10	default	improved from 98.6%: write index = key-1 BEFORE Table* t = &context->table (key load scheduled first); real size 444 with jump tables (TSV 102)
+00bd3b10	98.7	195	27	default	unchanged: commutative xmm-role family; 2 spots (1st endpoint Offset x: t vs axis.x as mulsd dest + cvtsd2ss/cvtpd2ps; 2nd plane dot: plane cvt scheduled late, y/z product roles). In-file sinks (~300 variants: per-site Offset leaf forms/swaps/const float&, Dot leaf forms/swaps/pointer-locals, distance/plane/slope reshapes, Shift, /fp:fast) never beat 98.7; every change elsewhere flips another block. Sinks: matched/scratch/near_054_sink.py, near_054_run1-5.py

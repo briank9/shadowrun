@@ -1,4 +1,4 @@
-// STATUS: 98.6% first two loads reversed, actual size 444 with jump tables (TSV 102)
+// STATUS: MATCH (store index before taking &context->table: key load moves first)
 struct Item {
     struct Dispatch {
         void* pad[0xe8 / 4];
@@ -31,8 +31,8 @@ struct HUDBuy {
 bool HUDBuy::vf14(int key) {
     if (!enabled) return false;
     int old = index;
-    Table* t = &context->table;
     index = key - 1;
+    Table* t = &context->table;
     Item* item = t->Lookup();
     if (!Step(item)) return false;
     Audio* audio = g_audio;
