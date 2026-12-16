@@ -1,4 +1,4 @@
-// STATUS: 99.8% only the loop-head temp for &fd.cFileName (ctor arg 0x467360) is eax instead of ecx; real size 1277 (TSV 1268)
+// STATUS: MATCH
 #define ARR_DTOR
 #define MFR_THROW throw()
 struct AllocDesc { int x; };
@@ -144,7 +144,8 @@ DirListing::DirListing(const WS& p, bool withDirs)
     void* h = FindFirstFileA(pattern.s, &fd);
     cur2 = 0;
     cur = 0;
-    if (h != (void*)-1) {
+    if (h == (void*)-1) return;
+    {
         do {
             Str name(fd.cFileName);
             if (fd.attributes & 0x10) {
