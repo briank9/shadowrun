@@ -1,4 +1,4 @@
-// STATUS: 96.8% second loop: SIB base/index order of t->r32[k].field stores (ours [off+base], original [base+off]) and v=0 store scheduled 3 pushes early
+// STATUS: 97.8% SIB order fixed (Rec32*& arr = t->r32 local ref); remaining: cls vs k-offset load order in first r32 store, v=0 store scheduled 5 pushes early
 // FLAGS: /O1 /Oy- /Gy
 #include <stdlib.h>
 #pragma intrinsic(_byteswap_ulong, _byteswap_ushort)
@@ -115,6 +115,7 @@ long __stdcall Asset_ParseBigEndianRecords(Target* t, XuiObj* parent, const unsi
         if (t->r32 == 0)
             return 0x8007000e;
         t->nr32 = n2;
+        Rec32*& arr = t->r32;
         for (int k = 0; k < n2; k++) {
             unsigned short id = _byteswap_ushort(*(const unsigned short*)*pp);
             *pp += 2;
@@ -122,33 +123,33 @@ long __stdcall Asset_ParseBigEndianRecords(Target* t, XuiObj* parent, const unsi
             int cls;
             if (!parent->LookupClass(id, &cls))
                 return 0x8030000e;
-            t->r32[k].cls = cls;
+            arr[k].cls = cls;
             int cnt = _byteswap_ulong(*(const unsigned long*)*pp);
             *pp += 4;
             *pcb -= 4;
-            t->r32[k].count = cnt;
-            t->r32[k].flags |= 1;
-            t->r32[k].items = pool->AllocDwords(cnt);
-            t->r32[k].strs = pool->AllocStrOuts(cnt);
-            Rec32* r = &t->r32[k];
+            arr[k].count = cnt;
+            arr[k].flags |= 1;
+            arr[k].items = pool->AllocDwords(cnt);
+            arr[k].strs = pool->AllocStrOuts(cnt);
+            Rec32* r = &arr[k];
             if (r->strs == 0 || r->items == 0)
                 return 0x8007000e;
             for (int j = 0; j < cnt; j++) {
                 unsigned v = 0;
-                long hr = Parse_CompressedStringTable(&t->r32[k].strs[j], t, t->r32[k].cls, &v, pp, pcb, pool);
-                t->r32[k].items[j] = v;
+                long hr = Parse_CompressedStringTable(&arr[k].strs[j], t, arr[k].cls, &v, pp, pcb, pool);
+                arr[k].items[j] = v;
                 if (hr < 0)
                     return hr;
             }
             int nh = _byteswap_ulong(*(const unsigned long*)*pp);
             *pp += 4;
             *pcb -= 4;
-            t->r32[k].nhdr = nh;
-            t->r32[k].hdrs = pool->AllocHdrs(nh);
-            if (t->r32[k].hdrs == 0)
+            arr[k].nhdr = nh;
+            arr[k].hdrs = pool->AllocHdrs(nh);
+            if (arr[k].hdrs == 0)
                 return 0x8007000e;
             for (int h = 0; h < nh; h++) {
-                long hr = Chunk_ReadHeaderBigEndian(&t->r32[k], &t->r32[k].hdrs[h], parent, pp, pcb, pool);
+                long hr = Chunk_ReadHeaderBigEndian(&arr[k], &arr[k].hdrs[h], parent, pp, pcb, pool);
                 if (hr < 0)
                     return hr;
             }
