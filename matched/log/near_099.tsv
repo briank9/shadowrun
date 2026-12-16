@@ -1,0 +1,3 @@
+00642670	100.0	600	5	default	improved from 97.1%: bool pd = pending local + Flag* f = flag local (cmp al,bl), { bool& q = fc5c; q = false; } pins store before vptr load; sink.py
+00466740	98.6	900	9	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 97.1%: Release declares MemFlags flags at function scope (assigned in the if) -> frame +4 and loop flag slots right; ebx/ebp swap and final flag slots still open (~230 sink variants)
+008cfe30	97.1	700	7	default	unchanged: ~200 sink variants (normalize sq/mul/sqrt forms, Normalized by-value, TransformPoint param/operand/leaf forms for site 2) never moved the xmm3/xmm4 swap or point-first loads

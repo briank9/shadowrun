@@ -1,4 +1,4 @@
-// STATUS: 97.1% pending test gives test al,al (orig cmp al,bl; forms that give cmp al,bl rotate later regs); vptr load hoisted above ca4/c5c stores
+// STATUS: MATCH
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -138,8 +138,9 @@ struct NetSession {
 // FUNCTION: 00642670
 void NetSession::HandleAuthorityChanged(AuthMsg* msg)
 {
-    if (pending != false) {
-        flag->b = false;
+    bool pd = pending;
+    if (pd != false) {
+        Flag* f = flag; f->b = false;
         pending = false;
         if (leaving) {
             TimeStamp t;
@@ -170,7 +171,7 @@ void NetSession::HandleAuthorityChanged(AuthMsg* msg)
     const P8* pp = AsP(&peer->m48);
     fca0 = pp->a;
     fca4 = pp->b;
-    fc5c = false;
+    { bool& q = fc5c; q = false; }
     host = peer;
     OnAuthorityChanged();
     f8f8 = client->B();

@@ -1,4 +1,4 @@
-// STATUS: 97.1% EBX/EBP swapped for slot counters, compiler shares release flag locals and frame is four bytes shorter
+// STATUS: 98.6% EBX/EBP swapped for freeCount/used (decl order, scopes, loop forms tried by sink); final two Release flags use flag slots, orig reuses pass/i slots
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 #include <malloc.h>
@@ -25,8 +25,9 @@ __forceinline void* Allocate(unsigned size) {
 // A heap callback can replace the active manager. The CRT fallback leaves it alone.
 __forceinline Manager* Release(void* p, Manager* manager = g_manager) {
     if (!p) return manager;
+    MemFlags flags;
     if (manager && !g_fallback) {
-        MemFlags flags = g_flags;
+        flags = g_flags;
         unsigned char* bytes = static_cast<unsigned char*>(p);
         if ((bytes[-1] & 0x7f) == 0x7f) {
             Heap* owner = *reinterpret_cast<Heap**>(bytes - 8);
