@@ -1473,3 +1473,41 @@ TOOLS
 - Dead ends: conn/id load order (00659d70/00659e80/0065c380); 004fd1e0 by-value cross; 006ac4f0 SSE2 blend;
   008fb780 vptr load before pushes; 0082bfe0, 008d7080 callee-saved swaps; `and esp,-0x40` slot order (0075a5b0);
   x87 float->unsigned fldcw (0065b1b0); 006fee80 dot roles; 005274a0; 00689ef0; 007f6570; 00bc3110.
+
+## LESSONS FROM CONTRIBUTOR PRs #376-#381 (Bryman360, near_149-174: 42 matched)
+- SUBSETS of Tn sites: many fixes need 2+ joins at once (007c04f0; 00630620 needed Tn on reads 2-9 of `*pIdx`;
+  004e3f20 a 9-site subset sink fixed a whole-function callee-saved permutation - Tn on POINTERS moves callee-saved
+  registers, Tn on scalars did not). knobs.py does pairs; widen to subsets when singles/pairs stall.
+- Former dead ends cracked: 008f04c0 64-bit handle-compare "high-zero xor" = round-robin shift from an earlier inline
+  (`ListNode* np = n->prev; np = np ? np : np; np->next = n;` - sister 007bf9c0); conn/id load order 00659e80 93.9 ->
+  99.3 with `*(volatile int*)&g_replRespId` in the inline MsgId ctor + Tn(conn) + Tn(q.b) (sisters 00659d70, 0065c380);
+  vcall trio: 00803f80 also `R MakeR()` nested as 4th arg of the 9-arg Mover::Start - 0083ef60 next.
+- sr::*Change::vf02 encoders: base call outside, rest in `__forceinline void Enc(Self* ps, Stream* s) { Self& self =
+  *ps; ... }` fixes esi/edi/ebx swaps (009482b0, 0094e960).
+- CONSTANT FROM MEMORY: a 0.0 the original loads from .rdata (not xorps) = `extern const float g_zero` (0052a320) -
+  try this on the constcheck leftovers (matched/scratch/constcheck_report.tsv "0.0 from a global").
+- Jump threading: cl skips a re-test when it knows the value; a volatile init store `*(Ent* volatile*)&best = 0;`
+  stops it (008145a0); per-branch stores then re-test: `_ReadWriteBarrier()` after the if/else (007cc6a0, 007cc730;
+  sister 007cc800). `v != 0 && v <= 4` folds to `lea v-1; cmp 3` - use a switch or Tn(v) to keep two compares (00b8bee0).
+- Volatile pins a read EARLY: the field read before the volatile ones must stay plain (005dc440).
+- Stores: give a sub-expression its own named local to move it past a vptr load (0052ec30); ref-form on the LAST of
+  several stores (005da3a0, 005e8a10, 0050b500 x87 fstp); ctor: int member assigned in the BODY, not the init list, to be
+  stored after a sibling's zeroing ctor (0073f230; XUISet*Command sisters); vptr store before base field stores =
+  fields set in the ctor body (0050f070, 00647900).
+- Long `*slot = K; return true;` chains: each store block takes the next eax/ecx/edx in source order and cl merges
+  identical blocks itself; copy the original's `||` grouping (00719f80).
+- Real STL beats hand-written: `std::vector<T*,GameAlloc>` push_back (_SECURE_SCL 0, /MD) put a local in the dead
+  param slot (00847770). Inlined game Vec Reserve: `int cap = v.capacity; if (n > cap)` (0057d1e0).
+- Signatures from asm: object loaded into eax before ret = returns it (0048e500); stored 0 local + `mov eax,<p1>` = by-
+  value String return via hidden pointer (00746440); final `push n; call` without `mov ecx` whose callee reads ecx =
+  thiscall member of the same object (00babc5d); /O1 eax untouched with out store in ecx/edx = returns int (00baf247).
+- SSE2: squared length order = accumulator shape `double s = y*y; s += x*x; s += z*z;` (005eb7a0, 0052a320); a negated
+  term shared by rows takes the dest role - name it `float n9 = -s[9];` (008e4880); moving a block into/out of a
+  forceinline helper flips other blocks' roles (0053fc80); Tn on one float leaf swaps mulsd/addsd (005e12b0).
+- Unrolled copy loops: strength-reduced base follows the named index `int k = i + j;` (004c3d80); `int k = --c;
+  nd[k] = data[k];` fixes SIB order (008e4880). delayhlp code follows delayhlp.cpp (00988d7d).
+- Old "ltcg" scores in headers are unreliable - 00581820 92.2 (ltcg) vs 94.4 plain; check matched sisters before
+  believing an LTCG theory (008b1580 took 008b1700's shape).
+- Dead ends: 00581820 callee-saved after CSE; 006f7490 if-converted diamond; 00836a70 `mov ecx,[eax]; test` vs `cmp`;
+  00b92332 /O1 epilogue placement; 00a1288c strsafe (older lib?); 00691940 CFG layout; 0077eef0, 0087d080, 00941ac0 SSE2;
+  0078ce90, 0090efd0 swaps; 0087f300/0087f7d0 Make() arg vs vptr; 009757f0 SetCount(0) family; 005daad0; 0086e480.
