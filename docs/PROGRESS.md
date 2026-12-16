@@ -64,12 +64,12 @@ Recent pace: **20 functions/hour** (at this pace the remaining 2,482 would take 
 
 ## Who is working on what
 
-_As of 2026-12-16 20:31 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-16 20:32 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
 | FiveDollarBagel | - | 746 |
-| Bryman360 | 18: near_149, near_150, near_151, near_153, near_154, near_155, near_156, near_157, near_158, near_159, near_160, near_161 ... | 243 |
+| Bryman360 | 19: near_149, near_150, near_151, near_153, near_154, near_155, near_156, near_157, near_158, near_159, near_160, near_161 ... | 243 |
 
 ## Latest matches
 
