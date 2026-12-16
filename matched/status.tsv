@@ -1013,7 +1013,7 @@ matched/0042b570_State_TryAdvanceToLoading.cpp	a7f28bf7c2f3	0042b570	State_TryAd
 matched/0042b6d0_GetActiveSlotFlag0x106.cpp	d091d4a0987d	0042b6d0	GetActiveSlotFlag0x106	100.0	59
 matched/0042b710_CSRBaseLobby_vf12.cpp	ade05fd33892	0042b710	CSRBaseLobby::vf12	40.7	1215
 matched/0042bbd0_FUN_0042bbd0.cpp	d633302fa13c	0042bbd0	FUN_0042bbd0	100.0	899
-matched/0042bf60_Menu_RefreshTransitionState.cpp	06835a685cce	0042bf60	Menu_RefreshTransitionState	97.1	209
+matched/0042bf60_Menu_RefreshTransitionState.cpp	c250f4fe8eaa	0042bf60	Menu_RefreshTransitionState	100.0	209
 matched/0042c040_CPrivateLobby_vf07.cpp	8f2bbbc5508a	0042c040	CPrivateLobby::vf07	100.0	488
 matched/0042c240_Ctor_SetTypeTag14_0042c240.cpp	ca1eac0aa5b7	0042c240	Ctor_SetTypeTag14_0042c240	100.0	30
 matched/0042c260_w_memset.cpp	d7147c232209	0042c260	w_memset	100.0	19
@@ -1699,7 +1699,7 @@ matched/004489f0_Wrap_CopyRecordBackward.cpp	ad9fa40d3da1	004489f0	Wrap_CopyReco
 matched/00448a20_w_memmove_s.cpp	caa33f403b0a	00448a20	w_memmove_s	100.0	48
 matched/00448a50_w_memmove_s.cpp	6cd5343d001e	00448a50	w_memmove_s	100.0	48
 matched/00448a80_Copy_Records24Bytes.cpp	d888a8647a7a	00448a80	Copy_Records24Bytes	100.0	67
-matched/00448bf0_Vignette1_vf07.cpp	62efa7a6d628	00448bf0	Vignette1::vf07	97.1	279
+matched/00448bf0_Vignette1_vf07.cpp	4d180af653c8	00448bf0	Vignette1::vf07	100.0	279
 matched/00448d10_Vignette1_vf03.cpp	5fa75cd5c006	00448d10	Vignette1::vf03	57.9	295
 matched/00448e40_StrMap_FindValueAt8.cpp	2f19b98f71ae	00448e40	StrMap_FindValueAt8	100.0	254
 matched/00448f40_StrMap_FindValueAt0xC.cpp	76ddec36cd16	00448f40	StrMap_FindValueAt0xC	100.0	254
@@ -6323,7 +6323,7 @@ matched/00544c20_Class_SerializeFlagsBlocks.cpp	3cd36bb33965	00544c20	Class_Seri
 matched/00544c80_Adept__SectorMap__vf10.cpp	4d161b613dbc	00544c80	Adept::SectorMap::vf10	100.0	94
 matched/00544ce0_Geom_RotateBoxCorners.cpp	c26cb3811daa	00544ce0	Geom_RotateBoxCorners	93.0	1295
 matched/005451f0_Mat3x4_GetIdentitySingleton.cpp	4ac46518276b	005451f0	Mat3x4_GetIdentitySingleton	100.0	132
-matched/00545280_Obj_ResetTransformDefaults.cpp	17d0142d7b11	00545280	Obj_ResetTransformDefaults	97.1	273
+matched/00545280_Obj_ResetTransformDefaults.cpp	a7b31829e5a4	00545280	Obj_ResetTransformDefaults	100.0	273
 matched/005453a0_Ctor_InitTransformDefaults.cpp	071f0fb014d3	005453a0	Ctor_InitTransformDefaults	100.0	557
 matched/005455d0_Adept_EntityCleanup.cpp	68ae151a8a46	005455d0	Adept_EntityCleanup	100.0	185
 matched/00545690_Adept_SectorMap_vf12.cpp	81f8591b3371	00545690	Adept::SectorMap::vf12	100.0	188
