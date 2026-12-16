@@ -14542,7 +14542,7 @@ matched/00789d50_Geom_BuildQuadBounds.cpp	95c2bbe98930	00789d50	Geom_BuildQuadBo
 matched/00789fc0_Geom_BuildSpriteQuad.cpp	fef011bc4dde	00789fc0	Geom_BuildSpriteQuad	100.0	770
 matched/0078a2d0_Quad_BuildFromParams.cpp	ed4cfea3f590	0078a2d0	Quad_BuildFromParams	91.4	756
 matched/0078a5d0_Quad_BuildCornersWithOffset.cpp	8285c922566d	0078a5d0	Quad_BuildCornersWithOffset	72.6	616
-matched/0078a840_Render_EmitBatchedQuads.cpp	5ce596826296	0078a840	Render_EmitBatchedQuads	98.2	682
+matched/0078a840_Render_EmitBatchedQuads.cpp	b6da70d28ff9	0078a840	Render_EmitBatchedQuads	100.0	682
 matched/0078aaf0_Connect_ParamErrorBase_ctor_dtor.cpp	3f0c02f3a02d	0078aaf0	Connect::ParamErrorBase::ctor_dtor	100.0	556
 matched/0078ad20_Wrap_ForwardWithLookup.cpp	908c95396b3f	0078ad20	Wrap_ForwardWithLookup	100.0	61
 matched/0078ad60_Wrap_ResolveAndForward.cpp	acd1c9bcbd20	0078ad60	Wrap_ResolveAndForward	100.0	61
