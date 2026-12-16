@@ -1,4 +1,4 @@
-// STATUS: 96.7% Same size. Handle push order, stack slots and loose flag transform scheduling differ.
+// STATUS: 97.0% Same size. First Length() spilled as qword (orig dword at [esp+0xc]) which shifts Vec3/double stack slots; else-branch vptr load scheduling; this reg eax vs ecx.
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 struct Vec3 {
@@ -121,13 +121,13 @@ __forceinline Actor* Resolve(HandleEntry* p, unsigned h)
     volatile HandleEntry* q = p;
     Actor* o = q->obj;
     unsigned t = q->tag;
-    volatile HandleEntry e;
+    HandleEntry e;
     e.obj = o;
     unsigned hh = h;
-    e.tag = t;
-    unsigned __int64 a = e.tag;
+    ((volatile HandleEntry&)e).tag = t;
+    unsigned __int64 a = ((volatile HandleEntry&)e).tag;
     unsigned __int64 b = hh;
-    if (a == b) return e.obj;
+    if (a == b) return ((volatile HandleEntry&)e).obj;
     return 0;
 }
 

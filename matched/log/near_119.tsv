@@ -1,0 +1,3 @@
+00772940	96.3	700	10	default	unchanged: tail-call h/g_mgr regs (orig edx/ecx + early push); ~60 sink variants (locals, x?x:x, volatile, helpers, ptr->ref, int handle) all identical or worse; +72 x?x:x position pairs, no change
+00630570	100.0	240	3	default	improved from 96.3%: each *pIdx read as block-local `int k = *pIdx; k = k ? k : k;` (two-def temp -> first-fit eax)
+0093d5a0	100.0	30	3	default	improved from 96.3%: `(level ? level : level) >= o->f6c` in inline LogSlot::Enabled (x?x:x shifts later scratch round robin back one step); sink of 54 positions

@@ -1,4 +1,4 @@
-// STATUS: 96.7% Pose pointer LEA, final normalization instructions and guard cleanup differ (3764 vs 3763 bytes).
+// STATUS: 99.6% Pose root pointer add esi vs lea eax before the Matrix copy ctor; mulsd dest role of the 4th quaternion normalize component.
 #include <math.h>
 
 typedef float hkReal;
@@ -213,7 +213,7 @@ struct Physics {
 extern Physics* g_physics;
 struct Guard {
   Guard() { g_physics->lock.enter(); }
-  ~Guard() { g_physics->lock.leave(); }
+  ~Guard() { (g_physics ? g_physics : g_physics)->lock.leave(); }
 };
 void MapPose(void* mapper, const hkQsTransform*, const hkQsTransform*, hkQsTransform*, int); // 00a3d7a0
 struct Ragdoll {

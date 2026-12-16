@@ -1,4 +1,4 @@
-// STATUS: 96.7% only the q=p copy in the block-sum loop uses ecx (scheduled before xor cl,cl) where the original uses ebx
+// STATUS: 98.0% only the q=p copy in the block-sum loop uses ecx (scheduled before xor cl,cl) where the original uses ebx; x loop is if+do-while (fixed mov ecx,edi placement)
 // FLAGS: /O1 /Oy- /Gy
 #include <string.h>
 
@@ -32,8 +32,9 @@ void Image::BuildAlphaFromBlockSums()
         w = stride;
     for (int y = 0; y <= height - 8; y += 8) {
         unsigned char* row = src + stride * y;
-        unsigned* out = (unsigned*)d;
-        for (int x = 0; x < w; x += 16) {
+        int x = 0;
+        if (x < w) { unsigned* out = (unsigned*)d;
+        do {
             unsigned char* p = row + x;
             unsigned* o = out;
             for (int k = 16; k != 0; k--) {
@@ -51,7 +52,8 @@ void Image::BuildAlphaFromBlockSums()
                 p++;
             }
             out = o;
-        }
+            x += 16;
+        } while (x < w); }
         d += pitch;
     }
     int n = rows - (height >> 3) - top;

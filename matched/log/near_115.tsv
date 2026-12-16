@@ -1,0 +1,3 @@
+0056d5c0	96.6	900	6	default	unchanged: push ebx scheduled after e.obj stack store; ~120 sink variants (Resolve volatile mixes/orders, body orders, x?x:x, Pad, ltcg) all <=96.6
+00583fe0	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: already MATCH (family_2 volatile stack-packing fix), re-verified
+006ac770	96.6	1500	11	default	unchanged: blend block s-rounding/load scheduling + z mulsd role; ~1500 sink variants (blend forms, Pad counts, x?x:x, double chains, ref/ptr sigs, literals) never beat 96.6

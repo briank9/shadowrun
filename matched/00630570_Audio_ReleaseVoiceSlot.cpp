@@ -1,4 +1,4 @@
-// STATUS: 96.3% only regs differ: original loads every *pIdx into eax (last into edi); ours uses ecx/edx/eax
+// STATUS: MATCH
 // Under the net lock: release voice slot *pIdx (reset if it is the current one), update the counts.
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560
@@ -33,11 +33,10 @@ void AudioObj::ReleaseVoiceSlot(const int* pIdx)
   NetLock lock;
   if (current == *pIdx)
     ResetStateToFour();
-  if (state[*pIdx] == 2)
-    active--;
-  state[*pIdx] = 0;
-  slots[*pIdx].id = 0x8000000000000000ui64;
-  used[*pIdx] = 0;
+  { int k = *pIdx; k = k ? k : k; if (state[k] == 2) active--; }
+  { int k = *pIdx; k = k ? k : k; state[k] = 0; }
+  { int k = *pIdx; k = k ? k : k; slots[k].id = 0x8000000000000000ui64; }
+  { int k = *pIdx; k = k ? k : k; used[k] = 0; }
   count--;
   Audio_Update_6320c0();
 }

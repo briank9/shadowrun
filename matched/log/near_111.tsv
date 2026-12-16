@@ -1,0 +1,3 @@
+00baf4c2	98.0	700	8	/O1 /Oy- /Gy	improved from 96.7%: x loop as if(x<w){out=d; do{...}while(x<w);} moves mov ecx,edi after the guard; q=p copy still ecx vs ebx (~90 variants)
+0065c380	96.7	600	8	default	unchanged: conn/id load order; by-value conn flips order but swaps eax/ecx; ~300 sink variants (x?x:x, Init, sub-object id, ptr/ref params) all binary 96.7/49.4
+004fc990	100.0	400	6	default	MATCH improved from 96.7%: Cross(Vec3 a, const Vec3& b) mixed by-value/const& params fixes SSE2 mulsd roles

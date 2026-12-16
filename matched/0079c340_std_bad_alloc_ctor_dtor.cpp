@@ -1,4 +1,4 @@
-// STATUS: 96.6% EH state-8 store scheduled before the first body stores (original after f60 run); SIB base/index swap in the 32-byte Curve copy loop
+// STATUS: 99.8% SIB base/index swap in the 32-byte Curve copy loop ([ecx+edi] vs [edi+ecx]); EH state-8 fixed by volatile i1b4 store
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // sr::ControlsManager constructor (0x79c340): base ctor, zeroed members, two Pair members, then default tuning values
 // (aim angle tables, sensitivity curves) and three game Array resizes.
@@ -145,7 +145,7 @@ ControlsManager::ControlsManager(int x)
     f60[9] = 1.0f;
     f60[10] = 1.0f;
     f60[11] = 1.0f;
-    i1b4 = 0;
+    *(volatile int*)&i1b4 = 0;
     b90 = true;
     b91 = false;
     b92 = false;
