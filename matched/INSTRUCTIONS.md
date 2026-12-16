@@ -1193,3 +1193,12 @@ SSE2 OPERAND ROLES (family 1, 1 match):
   Names and written operand order do not matter (except exact ties).
 - KNOB: `__forceinline float Pad(float a){ float q = a; return q; }` around a computed float adds no code but the
   NUMBER of Pads in a block flips roles elsewhere in it - sink the counts (00547b10: counts (1,1,4)).
+FLOAT CONSTANT REGISTERS (family 5, 11 matches):
+- Each distinct float constant is one value living from its first to its last use in SOURCE order; it takes the
+  lowest free xmm register; a scheduler then hoists each load as early as that register allows (the "alternating
+  xmm0/xmm1, one store early" pattern). So the original's registers tell you the statement order:
+  tools/match/family/family_5_ra.py lists the orders that reproduce them; family_5_auto.py <file> <addr> "<first stmt>"
+  writes a sink.py variants file. A constant in an inline member ctor counts even if that store is later dead.
+- Plain member stores get reordered; stores through an inline member (`f80.Set(...)`) or `{ T& q = f; q = C; }`
+  stay in source order. State_*/Bot_* timer struct: `TA() : a(1.0f), b(0.0f), t(-999999.0f), f(false)` or
+  `TC() : b(0.0f) { a = 1.0f; ... }` - the choice decides which constant lands in xmm0/1/2.
