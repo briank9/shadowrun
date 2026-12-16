@@ -19,6 +19,8 @@ sweep.py (maintainers): try a fix on a whole family of partial files at once - e
 source and fixed versions compile side by side, the best fix is kept only if it beats the unchanged compile
 (`--variants fix.json --grep REGEX --skip-batches <in-progress batches> [--apply]`, see its docstring).
 
+check_many.py: check.py for many files at once - same scoring code, ~30 files per compiler call (`--from list.txt`); verified identical verdicts and scores to check.py.
+
 audit_headers.py: matched files whose STATUS header disagrees with matched/status.tsv (no compiling; see docstring to rescore).
 
 units.py: compilation units = runs of matched functions sharing // FLAGS + partials whose flags differ from their neighbours -> matched/scratch/units_suspects.tsv (see docstring).
@@ -34,3 +36,4 @@ constcheck.py: check.py masks addresses, so a match can still load a WRONG liter
 fix_sizes.py (maintainers): recomputes every function's real size by walking its code from the entry (branches, jump/byte tables, inline catch blocks) up to the next table entry; writes src/Shadowrun_exe_functions.fixed.tsv (original untouched) + matched/scratch/sizes_{changes,gaps,unlisted}.tsv; `--validate` checks it against every MATCH length in matched/status.tsv.
 knobs.py (maintainers): greedy search over the no-code knobs (J_ joins, dead/live Pad, `{ T& q = x; q = v; }` pins, one volatile) for partial files: `knobs.py --files a.cpp b.cpp --apply --log matched/log/knobs_N.tsv --budget-secs 600`; applies only when check.py confirms a higher score (helpers: autojoin.py, volgen.py; see its docstring).
 classify.py (maintainers): every in-scope partial -> category (ASM/BROKEN/SIZE?/FLAGS/SISTER/LENGTH/CALLS/CODEGEN/SHAPE) + hint + unmatched bytes from cheap signals (one cached compile per file, <= 30 files per cl call) -> matched/scratch/queue_classes.tsv; `--make-queues` writes matched/batches/near2.tsv and far.tsv (5th column `hint`; see docstring).
+automatch.py (maintainers): matches the unlisted queue without agents - twin clones of byte-identical MATCHED sisters, tiny-shape templates generated from the disassembly, StaticInit initializer generators; every written file is re-verified with check.py, fully matched batches get matched/log/<batch>.tsv: `automatch.py --stage s8|s32|s64|static [--limit N] [--retry]`, report in matched/scratch/auto_report.md (see docstring).
