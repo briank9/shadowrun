@@ -1,0 +1,3 @@
+00476e90	96.8	156	5	default	unchanged: sret lea eax/p2 ecx/heap edx/vcall edx-eax regs; 292 sink variants (NString sig ref/ptr/val, Write chain/split, WString dtor forms, named locals, void*/int p2) + ltcg (33%) + cast fn-ptr vcall + inline Put(c) - none moved
+00b794ab	96.8	44	2	/O1 /Gy	unchanged: known dead end (push 6 scheduling); 72-variant sink (Six()/Id(6) inline id, Zero() flags, explicit trailing 0s, [7], int dwId) all 96.8
+004e3620	97.8	193	9	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 96.8%: ResetEvent(ev) instead of ov.hEvent fixes ebp/edi coloring but swaps stack slots (cur/ev, read/len); ~540 sink variants (grow-branch forms, decl orders, ReadOv helper, buf/cur uses) found nothing better

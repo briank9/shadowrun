@@ -1,4 +1,4 @@
-// STATUS: 96.8% only ebp/edi swapped between len/extra and the realloc buffer in the grow branch
+// STATUS: 97.8% ResetEvent(ev) (orig really reads ov.hEvent [esp+0x44]) fixes the ebp/edi regs; left: that load slot + slots swapped cur<->ev, read<->len/i. ov.hEvent form = 96.8% with right slots
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 #include <string.h>
@@ -85,7 +85,7 @@ void __stdcall LoadArchiveIndex(void* file, EntryMap* map)
                     cur = nb;
                     p = nb;
                     ov.Offset = read;
-                    ResetEvent(ov.hEvent);
+                    ResetEvent(ev);
                     if (ReadFile(file, p + size, extra, &read, &ov) == 0) {
                         if (GetLastError() != 0x3e5 || GetOverlappedResult(file, &ov, &read, 1) == 0)
                             goto done;
