@@ -14049,7 +14049,7 @@ matched/00764470_Singleton_ReleaseF.cpp	5bb83ef80eb2	00764470	Singleton_ReleaseF
 matched/007644a0_sr_srGameTypeExtraction_vfA2.cpp	d9e4e0930b8e	007644a0	sr::srGameTypeExtraction::vfA2	100.0	7
 matched/00764580_sr_srGameTypeExtraction_vf58.cpp	afd0c8ae43e2	00764580	sr::srGameTypeExtraction::vf58	100.0	72
 matched/007645d0_sr_srGameTypeExtraction_vf51.cpp	0e6e6f332fbd	007645d0	sr::srGameTypeExtraction::vf51	81.2	48
-matched/00764600_sr_srGameTypeExtraction_vf1A.cpp	8a159f13a747	00764600	sr::srGameTypeExtraction::vf1A	98.9	182
+matched/00764600_sr_srGameTypeExtraction_vf1A.cpp	7f577dc084f6	00764600	sr::srGameTypeExtraction::vf1A	100.0	182
 matched/007646c0_sr_srGameTypeExtraction_vf1E.cpp	423467b6cac6	007646c0	sr::srGameTypeExtraction::vf1E	89.8	88
 matched/00764720_sr_srGameTypeExtraction_vf1C.cpp	401f38204211	00764720	sr::srGameTypeExtraction::vf1C	100.0	88
 matched/00764780_sr_srGameTypeExtraction_vf38.cpp	56691f990050	00764780	sr::srGameTypeExtraction::vf38	100.0	35
@@ -19061,7 +19061,7 @@ matched/008b2090_Map_InsertWideString.cpp	7425ff30e0bc	008b2090	Map_InsertWideSt
 matched/008b21a0_List_ClearAndResetSentinel.cpp	591eb976d34e	008b21a0	List_ClearAndResetSentinel	100.0	43
 matched/008b21d0_WStrMap_Insert.cpp	90552c0c0ff8	008b21d0	WStrMap_Insert	100.0	410
 matched/008b2370_RBTree_EraseRange.cpp	56e2a9756775	008b2370	RBTree_EraseRange	100.0	180
-matched/008b25b0_sr_srCinema_vf01.cpp	f9b18ee851d5	008b25b0	sr::srCinema::vf01	98.9	278
+matched/008b25b0_sr_srCinema_vf01.cpp	e8fa68048eb7	008b25b0	sr::srCinema::vf01	100.0	278
 matched/008b2710_List_InitSentinelC.cpp	ee45c5ead348	008b2710	List_InitSentinelC	100.0	43
 matched/008b2740_List_InitSentinel15c.cpp	a91fb0eee7b8	008b2740	List_InitSentinel15c	100.0	47
 matched/008b2770_List_DestroyHead.cpp	493bce7ad538	008b2770	List_DestroyHead	100.0	50
