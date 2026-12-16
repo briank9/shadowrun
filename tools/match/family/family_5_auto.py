@@ -8,7 +8,7 @@ slots, ranks by distance to the current order and writes matched/scratch/family_
 the same with ref-form stores turned into plain stores). --pre: constant keys live before the block (prefix, in order)
 --skip K: ignore the first K constant loads of the original (e.g. member-ctor part before a call)."""
 import json, os, re, struct, sys
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, 'tools', 'match'))
 import family_5_ra as ra
 from info import disasm_exe
