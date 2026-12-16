@@ -12964,7 +12964,7 @@ matched/0070a710_sr_srLightManager_vf2B.cpp	98b5dea40aca	0070a710	sr::srLightMan
 matched/0070aaf0_Pool_SetEntryAtIndex.cpp	d57b8adb4640	0070aaf0	Pool_SetEntryAtIndex	100.0	392
 matched/0070ac80_List_InitSentinelCounted.cpp	aef21a97ec20	0070ac80	List_InitSentinelCounted	100.0	47
 matched/0070acb0_Wrap_DestroyListHeadB.cpp	7d7e1752aac8	0070acb0	Wrap_DestroyListHeadB	100.0	50
-matched/0070acf0_std_bad_alloc_ctor_dtor.cpp	0b611e169fdf	0070acf0	std::bad_alloc::ctor_dtor	99.9	3906
+matched/0070acf0_std_bad_alloc_ctor_dtor.cpp	432894823e3f	0070acf0	std::bad_alloc::ctor_dtor	100.0	3906
 matched/0070bc40_sr_srLightManager_vf26.cpp	d40367cb0dd9	0070bc40	sr::srLightManager::vf26	100.0	3
 matched/0070bc50_sr_srLightManager_vf27.cpp	b189d4fcf910	0070bc50	sr::srLightManager::vf27	100.0	1
 matched/0070bc60_sr_srLightManager_vf28.cpp	1ac26365a96d	0070bc60	sr::srLightManager::vf28	100.0	3
@@ -15889,7 +15889,7 @@ matched/007efd90_Node_InitSentinel_007efd90.cpp	eac55c4f50e9	007efd90	Node_InitS
 matched/007efe40_Map_InsertWString.cpp	2247964270c2	007efe40	Map_InsertWString	100.0	410
 matched/007effe0_Tree_EraseNode.cpp	ac0e95d6bc3e	007effe0	Tree_EraseNode	100.0	180
 matched/007f00a0_Map_FindOrInsertWStr.cpp	65c86c2dbe01	007f00a0	Map_FindOrInsertWStr	84.8	223
-matched/007f01c0_sr_BipedModel_vf01.cpp	14377e6d8253	007f01c0	sr::BipedModel::vf01	99.9	9701
+matched/007f01c0_sr_BipedModel_vf01.cpp	9b2ded1f63b5	007f01c0	sr::BipedModel::vf01	100.0	9701
 matched/007f27f0_Obj_DestroyAndFree.cpp	c26c60ecbfa9	007f27f0	Obj_DestroyAndFree	100.0	50
 matched/007f2830_sr_BipedModel_ctor_dtor.cpp	355fe3847116	007f2830	sr::BipedModel::ctor_dtor	100.0	1386
 matched/007f2da0_List_InitSentinel.cpp	8880ad1d8589	007f2da0	List_InitSentinel	100.0	43
@@ -18934,7 +18934,7 @@ matched/008a7270_Vector_AssignRange34.cpp	1aa9c634ffea	008a7270	Vector_AssignRan
 matched/008a72e0_Thunk_MoveRangeElements.cpp	6aa2f3a1ecf3	008a72e0	Thunk_MoveRangeElements	100.0	41
 matched/008a7310_sr_Dialogue_ctor_dtor.cpp	ce762dfd25f1	008a7310	sr::Dialogue::ctor_dtor	100.0	215
 matched/008a73f0_sr_Dialogue_ctor_dtor.cpp	89ef027a1c1b	008a73f0	sr::Dialogue::ctor_dtor	100.0	371
-matched/008a7570_Connect_ParamErrorBase_ctor_dtor.cpp	ff79fdded05e	008a7570	Connect::ParamErrorBase::ctor_dtor	99.8	467
+matched/008a7570_Connect_ParamErrorBase_ctor_dtor.cpp	fb196e7b6f26	008a7570	Connect::ParamErrorBase::ctor_dtor	100.0	467
 matched/008a7770_Vector52_InsertRange.cpp	9f80b48dbeb7	008a7770	Vector52_InsertRange	100.0	759
 matched/008a7a70_Factory_CreateDialogue600.cpp	2af74a6fc3bc	008a7a70	Factory_CreateDialogue600	100.0	40
 matched/008a7aa0_sr_Dialogue_vf00.cpp	3ab5013f60ba	008a7aa0	sr::Dialogue::vf00	100.0	33
