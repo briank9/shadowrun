@@ -1,4 +1,4 @@
-// STATUS: 94.5% register choice only: original computes entry addr in eax and uses ecx for later lea/push (ours ecx/edx/eax)
+// STATUS: MATCH
 struct __declspec(align(16)) Mat34 {
     float m[12];
     Mat34() {}
@@ -38,6 +38,7 @@ struct Obj {
     bool LoadRecordEntry(Ctx* c, const Mat34* src, int idx);
 };
 
+template<class T> inline T Tn(T x){ return x ? x : x; }
 // FUNCTION: 00554020
 bool Obj::LoadRecordEntry(Ctx* c, const Mat34* src, int idx)
 {
@@ -49,7 +50,7 @@ bool Obj::LoadRecordEntry(Ctx* c, const Mat34* src, int idx)
     f10 = r;
     if (r == 0) return false;
     if (idx != 0) {
-        Mat44 m = c->entries[idx].m;
+        Entry* e = Tn(&c->entries[idx]); Mat44 m = e->m;
         m = c->m60.Get() * m;
         r = AddEntryWithFirst(c, 3, &m);
         f18 = r;

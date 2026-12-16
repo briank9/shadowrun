@@ -1,0 +1,3 @@
+008f04c0	100.0	600	7	default	improved from 94.6%: x?x:x on n->prev in inline list push_back (np = np ? np : np) shifts round-robin regs; fixes high-zero xor order
+006f7490	94.6	1500	20	default	unchanged: tail is if(F && wide169) g71=1 else 0 (if-converted); positive r>1.5 test cross-jumps then-false/else g71=0, negated early-return gives exact code but else block laid out first (scratch near_154_006f7490_p7.cpp 77.4%)
+008aa390	100.0	420	3	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 94.6%: x?x:x on the InterlockedIncrement arg in the inline WS copy ctor (q ? q : q) shifted the rotated scratch regs back one step

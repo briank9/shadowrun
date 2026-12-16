@@ -1,0 +1,3 @@
+004da0b0	100.0	22	4	default	improved from 94.3%: event handle copied to a named local before WaitForSingleObject (sink found it; Tn on the arg also works)
+006a08d0	100.0	34	4	default	improved from 94.4%: v1c0 = Tn(s->v250) (x?x:x) shifts the case-1 scratch round robin by one (case order irrelevant)
+00581820	94.4	245	23	default	unchanged: plain check.py now 94.4 (header 92.2 was ltcg); only remaining diff is a whole-function esi/edi swap (this vs new ParamDesc/zero web); ~300 variants (x?x:x singles/pairs, PushBack/Reserve forms, ref-param helpers, param types) never flipped it except PushBack re-reading count (wrong code)

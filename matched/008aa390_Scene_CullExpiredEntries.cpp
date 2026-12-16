@@ -1,4 +1,4 @@
-// STATUS: 94.6% only the scratch registers after InterlockedIncrement are rotated one step (eax/ecx/edx); everything else identical
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -46,7 +46,7 @@ struct ScopedLock {
 struct WS {
   char* s;
   long* Rc() const { return (long*)(s - 4); }
-  WS(const WS& o) : s(o.s) { if (s) InterlockedIncrement((long*)(s - 4)); }
+  WS(const WS& o) : s(o.s) { if (s) { long* q = (long*)(s - 4); InterlockedIncrement(q ? q : q); } }
   ~WS() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, DAT_011e86d8); }
 };
 
