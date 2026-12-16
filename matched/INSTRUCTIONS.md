@@ -849,3 +849,25 @@ write gets rotated (test moved to the bottom), write it with an hkBool-style fla
 - Don't route `x == 0` through a forceinline `unsigned` param: adds `mov eax,ecx; push eax`.
 - check.py's side-by-side view misaligns after a jump table and its score collapses (~38%) on a 4-byte length
   change: when that happens, compare an instruction-level diff with addresses masked instead of trusting the score.
+
+## LESSONS FROM NEAR 004-008 (Dec 16, Opus; 7 of 15 fixed)
+- SIB BASE/INDEX ORDER (`[eax+ebx]` vs `[ebx+eax]`) - first real lead (00744090, 3 identical loop blocks): the order
+  does NOT react to how the index/accessor is written, but it DOES flip between a hand-written loop body and the same
+  body through a `__forceinline` helper (e.g. `__forceinline void Fix(ItemVec& v)`). Choose per block/loop which
+  form to use until every block matches. Retry this on the SIB dead ends before calling them dead.
+- Early-exit jne that skips the final reload of a global: `if (g++ != 0) return g; {...} return g;` (007188a0).
+- 8-byte pair == global giving `mov reg,[g]; cmp [field],reg` instead of `cmp reg,[g]`: compare as
+  `*(__int64*)&field == *(__int64*)&g`, field on the left (007e8ff0).
+- Inline bool operator: `if (p) return true; return false;` threads the jump straight to the caller's jne;
+  `return p != 0;` leaves jmp/setne/test (00748870).
+- Second read of a field that must stay a memory compare (`cmp dword [eax+0xc],2`): bind it as
+  `const unsigned& st = p->fc; if (st == 2)` (004285b0). volatile gives mov+cmp; volatile in a big function also
+  grows the frame (slots stop being shared).
+- Hoisted import-pointer loads (`mov ebx,[__imp_X]; mov ebp,[__imp_Y]`) follow the order the inline bodies are
+  expanded: a call written directly in the outer inline expands before one in a nested helper (005378f0).
+- Join variable coalesced with its copy source's register: update it in place, `a -= b; d = a / 2;` instead of
+  `d = (a - b) / 2` (00767220).
+- DEAD ENDS: x87/SSE multiply operand-to-register choice when one operand is already in a register (004c0360);
+  known-zero register reused for a store (00ba92f6); two find() return temps never share a slot (00445250);
+  STL dead tag bytes share one packed slot with a volatile tag (00604530); lea ecx vs eax for &it right after an
+  int3 assert block (007cebb0, 008b07b0); which trailing float constant gets the early xmm load (007c0b60).
