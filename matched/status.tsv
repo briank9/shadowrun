@@ -13622,7 +13622,7 @@ matched/0073feb0_Wrap_SendCode3Variant.cpp	be147a8d305f	0073feb0	Wrap_SendCode3V
 matched/0073fee0_Wrap_DispatchType3.cpp	41d19103caa8	0073fee0	Wrap_DispatchType3	100.0	34
 matched/0073ff10_Serialize_EntryCountAndFields.cpp	5ad1628b2203	0073ff10	Serialize_EntryCountAndFields	100.0	94
 matched/0073ff70_Getter_CheckSlotFlag0xA3.cpp	1da2a326b656	0073ff70	Getter_CheckSlotFlag0xA3	100.0	46
-matched/0073ffa0_Serialize_FieldsToStream.cpp	3a4cd9e2ab9c	0073ffa0	Serialize_FieldsToStream	98.0	1268
+matched/0073ffa0_Serialize_FieldsToStream.cpp	6097bd8dc586	0073ffa0	Serialize_FieldsToStream	98.3	1268
 matched/007404f0_Ptr_CopyAssignRefcounted.cpp	8bc2b6d677ed	007404f0	Ptr_CopyAssignRefcounted	100.0	85
 matched/00740550_Vec8_ResizeCopy.cpp	43f5ed58c7ad	00740550	Vec8_ResizeCopy	100.0	199
 matched/007408c0_Vec_ResizeDropTail16.cpp	485c97ef6e5c	007408c0	Vec_ResizeDropTail16	100.0	335
@@ -20353,7 +20353,7 @@ matched/0091ab90_Map_InitHeadNode.cpp	049bf4a7ce7a	0091ab90	Map_InitHeadNode	100
 matched/0091abc0_Tree_EraseAndFreeHead.cpp	28dd6b6cfbe9	0091abc0	Tree_EraseAndFreeHead	100.0	50
 matched/0091ac20_sr_HUDWeapon_ctor_dtor.cpp	ecdce7cd5515	0091ac20	sr::HUDWeapon::ctor_dtor	100.0	660
 matched/0091aec0_sr_HUDWeapon_vf15.cpp	c41605db5275	0091aec0	sr::HUDWeapon::vf15	100.0	6
-matched/0091af00_sr_HUDWeapon_vf01.cpp	3781244f6d3b	0091af00	sr::HUDWeapon::vf01	98.0	1357
+matched/0091af00_sr_HUDWeapon_vf01.cpp	97a1951e7a9e	0091af00	sr::HUDWeapon::vf01	100.0	1357
 matched/0091b450_sr_HUDWeapon_ctor_dtor.cpp	17f236f5d9cf	0091b450	sr::HUDWeapon::ctor_dtor	100.0	1033
 matched/0091b860_std_bad_alloc_ctor_dtor.cpp	fbe62c7aebbd	0091b860	std::bad_alloc::ctor_dtor	100.0	253
 matched/0091b960_sr_HUDWeapon_vf00.cpp	d9263d2d5b32	0091b960	sr::HUDWeapon::vf00	100.0	33
