@@ -1,4 +1,4 @@
-// STATUS: 98.7% loop key lands in the dead s arg slot (+0x18), original uses the dead h slot (+0x20)
+// STATUS: MATCH Finder f in its own {} block so the loop key shares its dead h arg slot
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void v4(); virtual void v5();
@@ -33,8 +33,8 @@ struct Style : StyleBase {
 
 // FUNCTION: 00564510
 void Style::vf01(Stream* s, int id, Header* h) {
-  Finder f;
-  StyleBase::vf01(s, f.Table_FindIndexBinary(id, DAT_01279b10), h);
+  { Finder f;
+  StyleBase::vf01(s, f.Table_FindIndexBinary(id, DAT_01279b10), h); }
   if (h->version > 0) return;
   Handle64* p = &res;
   s->Read(p, 8);

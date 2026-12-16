@@ -1,12 +1,11 @@
-// STATUS: 66.7% __stosd gives rep stosd; original sets ecx=25 before edi=this (ours the other way round)
+// STATUS: MATCH plain zero loop over short v[50] returning this (sister of 008c88e0)
 // FUNCTION: 008c8890
-extern "C" void __stosd(unsigned long*, unsigned long, unsigned int);
-#pragma intrinsic(__stosd)
 struct Array_ZeroDwords25_Obj {
-    unsigned int* Array_ZeroDwords25();
+    short v[50];
+    Array_ZeroDwords25_Obj* Array_ZeroDwords25();
 };
-unsigned int* Array_ZeroDwords25_Obj::Array_ZeroDwords25()
+Array_ZeroDwords25_Obj* Array_ZeroDwords25_Obj::Array_ZeroDwords25()
 {
-    __stosd((unsigned long*)this, 0, 25);
-    return (unsigned int*)this;
+    for (int i = 0; i < 50; i++) v[i] = 0;
+    return this;
 }

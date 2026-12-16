@@ -1,0 +1,4 @@
+008c8890	100.0	60	1	default	improved from 66.7%: plain for-loop zeroing short v[50], return this
+00564510	100.0	240	5	default	improved from 98.7%: empty Finder helper in its own {} block around the base call -> loop key reuses its dead h slot
+007e1cb0	98.7	900	14	default	unchanged: in-file sink (~25k variants: all 1- and 2-statement moves, ref-form subsets, volatile-member subsets, c8=c4/double-literal forms, float sub-struct ctor) never swaps the 0.8f/-5.0f xmm0/xmm1 choice; scripts matched/scratch/near_051_glider_*.py
+0051cc40	98.7	700	20	default	unchanged: 2nd CacheIter &l still in ecx (orig eax); tried named ptr, HList* ctor, forceinline walk helper (ptr/ref), whole-body ptr->ref helper, one reused iterator, temp copy/assign forms (these give lea eax but then store pos first from a fresh xor ecx), user copy ctor/op=; table: real size 309 (TSV 306, final pop ebp/ret cut)
