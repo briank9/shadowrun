@@ -8896,7 +8896,7 @@ matched/005dc540_Event_DispatchIfListening.cpp	9c16f102be50	005dc540	Event_Dispa
 matched/005dcf70_Search_NeighbourRayHit.cpp	97cfa61c86c5	005dcf70	Search_NeighbourRayHit	100.0	919
 matched/005dd310_Ai_PickRandomCandidate.cpp	ca0082f34e16	005dd310	Ai_PickRandomCandidate	100.0	527
 matched/005dd5e0_Vec_ResizeVec3Stride.cpp	206879a97035	005dd5e0	Vec_ResizeVec3Stride	100.0	1536
-matched/005ddbe0_Array_ResizeFromLength.cpp	333cf5531495	005ddbe0	Array_ResizeFromLength	98.3	1508
+matched/005ddbe0_Array_ResizeFromLength.cpp	205c70bbb79b	005ddbe0	Array_ResizeFromLength	100.0	1508
 matched/005de1d0_Collide_SphereSweepTest.cpp	4a5d91f065a0	005de1d0	Collide_SphereSweepTest	99.2	906
 matched/005de560_Motion_SweepStepsCheck.cpp	250d51614020	005de560	Motion_SweepStepsCheck	100.0	524
 matched/005de8f0_Physics_ComputeContactTime.cpp	efe46858e6bb	005de8f0	Physics_ComputeContactTime	62.8	1110
@@ -10097,7 +10097,7 @@ matched/00640b50_Netlib_TransactionClass_Netlib_DyconetConnectionTransaction__ct
 matched/00640ba0_Netlib_TransactionClass_Netlib_DyconetClientTransaction__ctor_dtor.cpp	8094a3b48936	00640ba0	Netlib::TransactionClass<Netlib::DyconetClientTransaction>::ctor_dtor	100.0	66
 matched/00640bf0_Netlib_TransactionClass_Netlib_UserTransaction__ctor_dtor.cpp	3156fa4b4c8a	00640bf0	Netlib::TransactionClass<Netlib::UserTransaction>::ctor_dtor	100.0	66
 matched/00640c40_Netlib_DyconetConnection_vf03.cpp	0b557ff8c392	00640c40	Netlib::DyconetConnection::vf03	100.0	44
-matched/00640c70_Session_FormatDycKey.cpp	fe6deeb9a519	00640c70	Session_FormatDycKey	98.2	57
+matched/00640c70_Session_FormatDycKey.cpp	d49e154b8472	00640c70	Session_FormatDycKey	100.0	57
 matched/00640cb0_Net_SkewAdjust.cpp	291d6fcdcc5d	00640cb0	Net_SkewAdjust	100.0	846
 matched/00641000_Timer_CaptureTimestamp.cpp	3c4ea65ae221	00641000	Timer_CaptureTimestamp	100.0	49
 matched/00641070_Dyconet_HandleLeaveResponse.cpp	635cad56181f	00641070	Dyconet_HandleLeaveResponse	100.0	1028
@@ -19616,7 +19616,7 @@ matched/008d4530_sr_Projectile_vf00.cpp	446b2f1795d0	008d4530	sr::Projectile::vf
 matched/008d4590_sr_Projectile_vf2C.cpp	c3f9a0186eb2	008d4590	sr::Projectile::vf2C	91.1	3840
 matched/008d5490_sr_Projectile_vf2D.cpp	2897e44ee9ba	008d5490	sr::Projectile::vf2D	100.0	688
 matched/008d5740_Obj_SetFieldHighWordChain.cpp	71259873307e	008d5740	Obj_SetFieldHighWordChain	77.9	153
-matched/008d57e0_sr__Projectile__vf1C.cpp	d3d4b6bf50ef	008d57e0	sr::Projectile::vf1C	98.2	114
+matched/008d57e0_sr__Projectile__vf1C.cpp	9d583b3a3230	008d57e0	sr::Projectile::vf1C	100.0	114
 matched/008d5860_sr_Projectile_vf1B.cpp	e492bf539ef9	008d5860	sr::Projectile::vf1B	100.0	22
 matched/008d58b0_Class_UpdateTransformFromParent.cpp	38c3987ffb04	008d58b0	Class_UpdateTransformFromParent	93.4	1455
 matched/008d5e60_Snapshot_CopyObjectState.cpp	e48522a19724	008d5e60	Snapshot_CopyObjectState	100.0	607

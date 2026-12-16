@@ -1,35 +1,35 @@
 # Matching progress
 
-_Updated 2026-12-16 09:42 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-16 09:43 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 21,507 | 24,235 | `██████████████████░░` 88.74% |
-| **Code bytes** | 3,318,488 | 4,947,671 | `█████████████░░░░░░░` 67.07% |
-| Close (90-99.9%) | 554 | | |
+| **Functions** | 21,510 | 24,235 | `██████████████████░░` 88.76% |
+| **Code bytes** | 3,320,158 | 4,947,671 | `█████████████░░░░░░░` 67.11% |
+| Close (90-99.9%) | 551 | | |
 
 ## Over time
 
-![history](history.svg?v=21507)
+![history](history.svg?v=21510)
 
-Recent pace: **10 functions/hour** (at this pace the remaining 2,728 would take ~12 days).
+Recent pace: **10 functions/hour** (at this pace the remaining 2,725 would take ~12 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=21507)
+![by function size](sizes.svg?v=21510)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 2,326 | 2,390 | `███████████████` 97.3% |
-| 16-63 | 7,636 | 8,454 | `██████████████░` 90.3% |
-| 64-127 | 4,680 | 5,041 | `██████████████░` 92.8% |
+| 16-63 | 7,637 | 8,454 | `██████████████░` 90.3% |
+| 64-127 | 4,681 | 5,041 | `██████████████░` 92.9% |
 | 128-511 | 5,611 | 6,358 | `█████████████░░` 88.3% |
-| 512-2047 | 1,200 | 1,745 | `██████████░░░░░` 68.8% |
+| 512-2047 | 1,201 | 1,745 | `██████████░░░░░` 68.8% |
 | 2048+ | 54 | 247 | `███░░░░░░░░░░░░` 21.9% |
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=21507)
+![top contributors](top_contributors.svg?v=21510)
 
 
 ## By game area (largest 25, by name prefix)
@@ -46,7 +46,7 @@ Recent pace: **10 functions/hour** (at this pace the remaining 2,728 would take 
 | `Global` | 434 | 455 | `██████████████░` 95.4% |
 | `Tree` | 440 | 448 | `███████████████` 98.2% |
 | `w` | 375 | 411 | `██████████████░` 91.2% |
-| `Array` | 294 | 328 | `█████████████░░` 89.6% |
+| `Array` | 295 | 328 | `█████████████░░` 89.9% |
 | `Xui` | 268 | 295 | `██████████████░` 90.8% |
 | `Table` | 235 | 278 | `█████████████░░` 84.5% |
 | `std::length_error` | 226 | 227 | `███████████████` 99.6% |
@@ -70,7 +70,7 @@ _As of 2026-12-16 14:43 UTC (updated with every claim, renew and batch commit; a
 |---|---|---:|
 | FiveDollarBagel | - | 746 |
 | Bryman360 | - | 204 |
-| briank9 | 10: near_063, near_064, near_065, near_066, near_067, near_068, near_070, near_071, near_072, near_073 | 0 |
+| briank9 | 9: near_063, near_064, near_065, near_067, near_068, near_070, near_071, near_072, near_073 | 1 |
 
 ## Latest matches
 
@@ -82,12 +82,12 @@ _As of 2026-12-16 14:43 UTC (updated with every claim, renew and batch commit; a
 | [00680020](../matched/00680020_GameStateTransaction_Init.cpp) | `GameStateTransaction_Init` | 378 |
 | [00bc4470](../matched/00bc4470_Dice_ctor_dtor.cpp) | `Dice::ctor_dtor` | 30 |
 | [00b9a3ff](../matched/00b9a3ff_Sort_QSortWithKeyFunc.cpp) | `Sort_QSortWithKeyFunc` | 38 |
-| [00427740](../matched/00427740_Wrap_Unk_00427680.cpp) | `Wrap_Unk_00427680` | 20 |
 | [00b9d058](../matched/00b9d058_Stream_AdvancePosition.cpp) | `Stream_AdvancePosition` | 19 |
+| [00427740](../matched/00427740_Wrap_Unk_00427680.cpp) | `Wrap_Unk_00427680` | 20 |
 | [00b9629e](../matched/00b9629e_Msg_HandleListEvents.cpp) | `Msg_HandleListEvents` | 61 |
-| [00b9a3ec](../matched/00b9a3ec_Wrap_ForEachWithCallback.cpp) | `Wrap_ForEachWithCallback` | 19 |
 | [00b86eff](../matched/00b86eff_Wrap_WStringAppendByte.cpp) | `Wrap_WStringAppendByte` | 19 |
+| [00b9a3ec](../matched/00b9a3ec_Wrap_ForEachWithCallback.cpp) | `Wrap_ForEachWithCallback` | 19 |
 | [00497510](../matched/00497510_Stream_InitBuffer.cpp) | `Stream_InitBuffer` | 198 |
 | [00467ed0](../matched/00467ed0_Parse_FloatsDegreesToRad.cpp) | `Parse_FloatsDegreesToRad` | 155 |
-| [00bbd2d0](../matched/00bbd2d0_Mat4_MultiplyAffine.cpp) | `Mat4_MultiplyAffine` | 2284 |
-| [006491c0](../matched/006491c0_Authority_PickBestServer.cpp) | `Authority_PickBestServer` | 2502 |
+| [007fea00](../matched/007fea00_sr_BuyMenu_vf01.cpp) | `sr::BuyMenu::vf01` | 2669 |
+| [00bb58e0](../matched/00bb58e0_FUN_00bb58e0.cpp) | `FUN_00bb58e0` | 2272 |
