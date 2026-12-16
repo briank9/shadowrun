@@ -1,4 +1,4 @@
-// STATUS: 99.7% only the LenSq by-value temp sits at esp+50 instead of esp+54 (stack slot order)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <list>
@@ -72,7 +72,6 @@ struct Vec3 {
   float LengthSq() const { return x * x + y * y + z * z; }
 };
 
-inline float LenSq(Vec3 v) { return v.x * v.x + v.y * v.y + v.z * v.z; }
 struct __declspec(align(16)) Xform {
   Vec3 r0, r1, r2, pos;
 };
@@ -131,7 +130,8 @@ void Target::FindFarthestEntity(int count) {
         list.erase(it);
         goto next;
       }
-      float l = LenSq(Vec3(px, py, pz) - o->GetTransform().pos);
+      const Vec3& d = Vec3(px, py, pz) - o->GetTransform().pos;
+      float l = d.LengthSq();
       if (l > best) {
         best = l;
         found = o;

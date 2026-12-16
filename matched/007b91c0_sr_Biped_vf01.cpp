@@ -1,4 +1,4 @@
-// STATUS: 99.7% 1544 bytes (TSV 1541), alternate ESI for EAX on WString copy and increment
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
@@ -22,7 +22,10 @@ struct WS {
   long* Rc() const { return (long*)(s - 4); }
   WS() : s(0) {}
   WS& operator=(const WS& o) {
-    if (s != 0) { if (InterlockedDecrement(Rc()) == 0) Free(Rc()); }
+    if (s != 0) {
+      long count = InterlockedDecrement(Rc());
+      if (count == 0) Free(Rc());
+    }
     s = o.s;
     if (s) InterlockedIncrement(Rc());
     return *this;

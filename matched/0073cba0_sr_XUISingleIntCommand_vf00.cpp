@@ -1,4 +1,4 @@
-// STATUS: 99.7% Case 23 uses ecx and edx instead of esi for user lookup, real size 1844 (TSV 127)
+// STATUS: MATCH
 struct Channel {
     int fields[3];
     Channel(int, const char*);
@@ -40,6 +40,7 @@ struct User {
     void setRace(const RaceIdentifier&);
 };
 extern User* g_users[];
+inline User* LocalUser(int index) { return g_users[index]; }
 User* GetUser(const int& index);
 struct GameUser {
     char pad00[0xa8];
@@ -171,6 +172,7 @@ namespace sr {
 struct XUISingleIntCommand {
     virtual void vf00();
     int command, index, value;
+    int Index() const { return index; }
 };
 }
 
@@ -208,9 +210,9 @@ void sr::XUISingleIntCommand::vf00() {
         break;
     }
     case 23:
-        if (g_users[index]) {
+        if (g_users[Index()]) {
             NetworkGuard guard;
-            Moniker id(g_users[index]->id);
+            Moniker id(LocalUser(Index())->id);
             if (g_network.state == 7 && g_network.contains(id)) {
                 GameUser* user = g_network.user(id);
                 user->ready = false;

@@ -1,4 +1,4 @@
-// STATUS: 99.7% All 608 bytes align, but the shape pointer load and push use ebx instead of eax
+// STATUS: MATCH
 #include <math.h>
 #pragma intrinsic(fabs)
 struct Vec3 { float x, y, z; };
@@ -74,13 +74,13 @@ hkBool FootIkRaycastInterface::vf01(const Vec4& from, const Vec4& to, float& fra
     Settings* settings = Resolve<Settings>(&g_HandleTable[owner->config & 0xffff], owner->config);
     float threshold = settings->threshold;
     Body* body = c->GetBody();
-    RayCaster ray(5, c->filter, from, to);
+    int filter = c->filter;
+    RayCaster ray(5, filter, from, to);
     int material = 0x3b;
     bool hit;
     {
         ReadLock lock;
-        void* shape = body->shape;
-        hit = world->CastRay(&ray, shape);
+        hit = world->CastRay(&ray, body->shape);
         if (hit) {
             int info;
             material = *ray.HitInfo(&info);

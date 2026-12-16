@@ -1,4 +1,4 @@
-// STATUS: 99.7% real size 3084 (TSV 2782) with two jump tables, SSE clock and origin registers differ
+// STATUS: 99.9% 3084 bytes including both jump tables. Origin X add and conversion use different SSE registers.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -80,7 +80,7 @@ struct Game {
     void DrawBar(const Vec2&, const Vec2&, const Color&); // 0078bf50
     void DrawLabel(int, const Vec2&, const String&, const Color&, int, float); // 0078d000
 };
-struct Clock { char pad[0x30]; double time; };
+struct Clock { char pad[0x30]; double time; double GetTime() const { return time; } };
 extern Clock* g_clock;
 extern const float g_negOne;
 
@@ -131,7 +131,7 @@ void HUDControl::vf0F()
     Vec2 factor = scale;
     Vec2 origin;
     ComputeLayout(origin);
-    float dt = previous == 0.0 ? 0.0f : (float)(g_clock->time - previous);
+    float dt = previous == 0.0 ? 0.0f : (float)(g_clock->GetTime() - previous);
     previous = g_clock->time;
     if (remaining > 0.0f) {
         remaining -= dt;
