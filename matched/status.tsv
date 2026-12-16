@@ -1461,7 +1461,7 @@ matched/0043cb50_CGameTypeListPref_vf03.cpp	84f1fd27615f	0043cb50	CGameTypeListP
 matched/0043cb70_Xui_FindAndActivateItem.cpp	5c1ba2cdd729	0043cb70	Xui_FindAndActivateItem	100.0	287
 matched/0043cc90_CMapListPref_vf03.cpp	4ce9c208e579	0043cc90	CMapListPref::vf03	89.3	290
 matched/0043cdc0_Class_SelectAndLoadEntry.cpp	57b5dde703d9	0043cdc0	Class_SelectAndLoadEntry	100.0	420
-matched/0043cf70_Scene_FindAndRemoveEntry.cpp	443d2eea41b6	0043cf70	Scene_FindAndRemoveEntry	96.9	259
+matched/0043cf70_Scene_FindAndRemoveEntry.cpp	1f555eb70a7a	0043cf70	Scene_FindAndRemoveEntry	98.5	259
 matched/0043d090_Obj_InitTypeTag14.cpp	aad83b103349	0043d090	Obj_InitTypeTag14	100.0	30
 matched/0043d0b0_w_memset.cpp	670b337c4338	0043d0b0	w_memset	100.0	19
 matched/0043d0d0_Reset_ClearState.cpp	7be375f12e82	0043d0d0	Reset_ClearState	100.0	29
@@ -4033,7 +4033,7 @@ matched/004c00c0_Quat_UnpackShort4.cpp	bb90fb9788fb	004c00c0	Quat_UnpackShort4	1
 matched/004c0220_Mat4_LoadFourVec4.cpp	3ddce32a65a3	004c0220	Mat4_LoadFourVec4	100.0	306
 matched/004c0360_Quat_LerpNormalize.cpp	a86d961bbb0d	004c0360	Quat_LerpNormalize	99.9	1970
 matched/004c0b20_FUN_004c0b20.cpp	c218bd3c25be	004c0b20	FUN_004c0b20	98.9	3799
-matched/004c1a00_FUN_004c1a00.cpp	7ab1f5225491	004c1a00	FUN_004c1a00	97.1	9085
+matched/004c1a00_FUN_004c1a00.cpp	f0e799678e99	004c1a00	FUN_004c1a00	97.5	9085
 matched/004c3d80_Mesh_CopyVertexBlocks.cpp	b68933962624	004c3d80	Mesh_CopyVertexBlocks	93.5	1468
 matched/004c4340_Mat4_MultiplyTransforms.cpp	8d83db847e4a	004c4340	Mat4_MultiplyTransforms	23.6	6271
 matched/004c5bf0_Vector24_Destroy.cpp	5cbc9f687a03	004c5bf0	Vector24_Destroy	100.0	43
@@ -6143,7 +6143,7 @@ matched/005380e0_std_length_error_ctor_dtor.cpp	601b18034358	005380e0	std::lengt
 matched/005382d0_Map_FindStringKey.cpp	98767dd0b7fe	005382d0	Map_FindStringKey	100.0	263
 matched/005383e0_RbTree_InsertHintStrKey.cpp	94388957c54a	005383e0	RbTree_InsertHintStrKey	100.0	410
 matched/00538580_StrMap_GetOrInsertValue.cpp	4e57373c1792	00538580	StrMap_GetOrInsertValue	100.0	209
-matched/005386d0_Shader_BuildFloat2Strings.cpp	c54e766b415a	005386d0	Shader_BuildFloat2Strings	95.6	686
+matched/005386d0_Shader_BuildFloat2Strings.cpp	f74a5a7b2ccf	005386d0	Shader_BuildFloat2Strings	100.0	686
 matched/00538980_DirectX_DynamicVB_ctor_dtor.cpp	73d319d7085a	00538980	DirectX::DynamicVB::ctor_dtor	100.0	43
 matched/005389c0_Dispatch_WithModeFlags.cpp	b0d132649070	005389c0	Dispatch_WithModeFlags	100.0	66
 matched/00538a10_DirectX_DynamicVB_vf01.cpp	3db98cac18b3	00538a10	DirectX::DynamicVB::vf01	100.0	12
@@ -6847,7 +6847,7 @@ matched/00571730_Elemental_LOD_vf0F.cpp	df7fb9880404	00571730	Elemental::LOD::vf
 matched/005717c0_Elemental_LOD_vf10.cpp	45553ea8df00	005717c0	Elemental::LOD::vf10	100.0	130
 matched/00571850_Elemental_LOD_vf11.cpp	725db9ea5ef1	00571850	Elemental::LOD::vf11	90.8	76
 matched/005718a0_Elemental_LOD_vf12.cpp	82ee83088493	005718a0	Elemental::LOD::vf12	100.0	302
-matched/00571ab0_Vector_ResizeEhElems12.cpp	61a20a0d0964	00571ab0	Vector_ResizeEhElems12	98.8	326
+matched/00571ab0_Vector_ResizeEhElems12.cpp	f469a666d24e	00571ab0	Vector_ResizeEhElems12	100.0	326
 matched/00571c00_Elemental_LOD_vf01.cpp	a1d415d50479	00571c00	Elemental::LOD::vf01	100.0	536
 matched/00571e50_Elemental_LOD_vf0E.cpp	c185b9ea1354	00571e50	Elemental::LOD::vf0E	100.0	3
 matched/00571e60_Elemental_LOD_ctor_dtor.cpp	d5f1b75552d2	00571e60	Elemental::LOD::ctor_dtor	100.0	128
@@ -10859,7 +10859,7 @@ matched/006706f0_w_memmove.cpp	e05569426fac	006706f0	w_memmove	100.0	50
 matched/00670730_Field_InitValueSentinel.cpp	33d66b8294aa	00670730	Field_InitValueSentinel	100.0	16
 matched/00670740_Net_ResetConnectionType.cpp	3153be74fe35	00670740	Net_ResetConnectionType	93.1	58
 matched/00670780_Net_ClassifySequenceDelta.cpp	34736b64598a	00670780	Net_ClassifySequenceDelta	100.0	87
-matched/006707e0_Net_UpdateSeqWindow.cpp	136bc5cfc843	006707e0	Net_UpdateSeqWindow	98.0	652
+matched/006707e0_Net_UpdateSeqWindow.cpp	b95e7d2d760f	006707e0	Net_UpdateSeqWindow	99.4	652
 matched/00670a70_Buffer_HasRoomFor.cpp	141f60dfe735	00670a70	Buffer_HasRoomFor	100.0	66
 matched/00670af0_Obj_GetSharedPtrRef.cpp	35a6fc326483	00670af0	Obj_GetSharedPtrRef	100.0	22
 matched/00670be0_Obj_InitNegInfSentinels.cpp	3a576d6426a3	00670be0	Obj_InitNegInfSentinels	100.0	24
