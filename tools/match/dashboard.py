@@ -111,6 +111,10 @@ def sizes_svg(stats, path):
              'bar = share of the functions in each size bucket that match 100%.</text></svg>\n')
     open(path, 'w').write(''.join(o))
 
+# one person, several git author names: credit them all to one name on the page (git history stays as it is).
+# "Steve" and "BumJamas2" commit from the same GitHub account (BumJamas2).
+ALIASES = {'Steve': 'Bryman360', 'BumJamas2': 'Bryman360'}
+
 def contributors(done_files):
     """{author: [functions, bytes]} - each matched function is credited to the author of the last commit that changed
     its file (MATCH files are read-only afterwards, so that is the commit that made it match). Git author names only."""
@@ -121,7 +125,7 @@ def contributors(done_files):
         return {}
     last, who = {}, None
     for l in log.splitlines():
-        if l.startswith('@'): who = l[1:].strip()
+        if l.startswith('@'): who = ALIASES.get(l[1:].strip(), l[1:].strip())
         elif l and who and l not in last: last[l] = who
     out = {}
     for f, size in done_files:
