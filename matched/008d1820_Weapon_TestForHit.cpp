@@ -1,0 +1,539 @@
+// STATUS: 18.5% control flow, calls and EH rebuilt (2018 vs 2019 instructions, 85% aligned ignoring stack offsets); frame 0x458 vs 0x478 (missing part not identified), null-id compares, vector scale code and register choice differ
+// Weapon::TestForHit: casts the shot ray, applies the hit (or the locked target's hit) and returns the hit point and normal.
+struct Type { bool IsA(Type*); };                                  // 488ca0
+extern Type *g_characterType, *g_actorType, *g_hitTargetType, *g_playerType;   // 19579e8 1959f38 1279f44 1959d38
+extern const float kZero, kOne, kEpsilon;                          // f1b18c f1b190 f1b174
+
+struct LogObj { char pad_0[9]; bool f9, fa, fb; char pad_c[0x6c - 0xc]; int threshold; };
+struct LogSlot {
+    LogObj* obj;
+    int level;
+    int pad8;
+    LogSlot(int level, const char* name);                          // 473140
+    bool Enabled() const;                                          // 43e760
+    bool IsOn() const { LogObj* o = obj; return (o->f9 || o->fa || o->fb) && level >= o->threshold; }
+};
+void __stdcall CritSect_EnterAddRef();                             // 471d60
+void __stdcall CritSection_ReleaseRef();                           // 471d80
+int __cdecl Log_PrintFormatted(LogSlot*, const char*, ...);        // 472900
+#define WEAPON_LOG(test, ...) { \
+    static LogSlot* slot; \
+    LogSlot* log = slot; \
+    if (!log) { \
+        CritSect_EnterAddRef(); \
+        log = slot; \
+        if (!log) { \
+            static LogSlot channel(1, "weapon:debug"); \
+            log = &channel; \
+            slot = log; \
+        } \
+        CritSection_ReleaseRef(); \
+    } \
+    if (log->test()) Log_PrintFormatted(log, __VA_ARGS__); \
+}
+
+struct Vec3 {
+    float x, y, z;
+    Vec3() {}
+    Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+    Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
+    Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
+    Vec3 operator-(const Vec3& v) const { Vec3 r; r.x = x - v.x; r.y = y - v.y; r.z = z - v.z; return r; }
+    Vec3& operator*=(float s) { float* p = &x; for (int i = 0; i < 3; ++i) p[i] *= s; return *this; }
+    float Length() const;                                          // 4a9050
+    __forceinline void Normalize() {
+        float len = Length();
+        if (kEpsilon >= len) {
+            x = 0.0f;
+            y = -1.0f;
+            z = 0.0f;
+        } else {
+            *this *= (float)(1.0 / len);
+        }
+    }
+};
+struct Mat34 {
+    Vec3 r0, r1, r2, pos;
+    Mat34() {}
+    Mat34(int) { SetIdentity(); }
+    __forceinline void SetIdentity() {
+        r0.x = kOne; r0.y = kZero; r0.z = kZero;
+        r1.x = kZero; r1.y = kOne; r1.z = kZero;
+        r2.x = kZero; r2.y = kZero; r2.z = kOne;
+        pos.x = kZero; pos.y = kZero; pos.z = kZero;
+    }
+    void BuildFrame(const Vec3& v, int a, int b, int c);           // 5294e0
+    void SetProduct(const Mat34& a, const Mat34& b) {
+        r0.x = b.r1.x * a.r0.y + b.r0.x * a.r0.x + b.r2.x * a.r0.z;
+        r1.x = b.r1.x * a.r1.y + b.r0.x * a.r1.x + b.r2.x * a.r1.z;
+        r2.x = b.r1.x * a.r2.y + b.r0.x * a.r2.x + b.r2.x * a.r2.z;
+        pos.x = b.r1.x * a.pos.y + b.r0.x * a.pos.x + b.r2.x * a.pos.z + b.pos.x;
+        r0.y = b.r1.y * a.r0.y + b.r0.y * a.r0.x + b.r2.y * a.r0.z;
+        r1.y = b.r1.y * a.r1.y + b.r0.y * a.r1.x + b.r2.y * a.r1.z;
+        r2.y = b.r1.y * a.r2.y + b.r0.y * a.r2.x + b.r2.y * a.r2.z;
+        pos.y = b.r1.y * a.pos.y + b.r0.y * a.pos.x + b.r2.y * a.pos.z + b.pos.y;
+        r0.z = b.r1.z * a.r0.y + b.r0.z * a.r0.x + b.r2.z * a.r0.z;
+        r1.z = b.r1.z * a.r1.y + b.r0.z * a.r1.x + b.r2.z * a.r1.z;
+        r2.z = b.r1.z * a.r2.y + b.r0.z * a.r2.x + b.r2.z * a.r2.z;
+        pos.z = b.r1.z * a.pos.y + b.r0.z * a.pos.x + b.r2.z * a.pos.z + b.pos.z;
+    }
+};
+Mat34* __cdecl InvertRigid(Mat34* out, const Mat34* m);            // 4cdf60
+struct __declspec(align(16)) Vec4 { float x, y, z, w; };
+void __cdecl ToVec4(Vec4* out, const Vec3* v);                     // 609fd0
+
+struct Object;
+struct HandleEntry { Object* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];                                // 11e8cf0
+struct Handle {
+    unsigned h;
+    __forceinline Object* Resolve() const {
+        volatile HandleEntry* q = &g_HandleTable[h & 0xffff];
+        Object* o = q->obj;
+        unsigned t = q->tag;
+        volatile HandleEntry en;
+        en.obj = o;
+        unsigned hh = h;
+        en.tag = t;
+        unsigned __int64 a = en.tag;
+        unsigned __int64 b = hh;
+        if (a == b) return en.obj;
+        return 0;
+    }
+    Object* ResolveA();                                            // 71ea70
+    Object* ResolveB();                                            // 4807b0
+    Object* ResolveC();                                            // 4dbf00
+    Object* ResolveD();                                            // 5bf270
+    Object* ResolveE();                                            // 6fd750
+    void Set(Object*);                                             // 4dbac0
+};
+struct Id8 {
+    int lo, hi;
+    Id8() {}
+    Id8(const Id8& o) : lo(o.lo), hi(o.hi) {}
+    __forceinline bool Is(const Id8& o) const { return lo == o.lo && hi == o.hi; }
+    bool Differs(const Id8& o) const;                              // 4afad0
+};
+__forceinline bool operator==(Id8 a, Id8 b) { return a.lo == b.lo && a.hi == b.hi; }
+extern Id8 g_nullId;                                               // 1277b08
+struct TeamId { int v; TeamId() {} TeamId(int); };                 // 4e8df0
+
+struct Bone { Mat34* Row(); };                                     // 518210
+struct Skeleton { char pad_0[0x90]; Mat34 mat; };
+struct SkeletonRef { int d; Skeleton* Get(); };                    // 4ce200
+struct Entry { char pad_0[0x10]; unsigned short part; };
+struct EntryRef { int d; Entry* Get(); };                          // 5bb620
+struct Cached { int d; bool SameAs(const Cached&); };              // 4e9f90
+double Random();                                                   // 4662a0
+struct Curve {
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v0a();
+    virtual float Eval(float);                                     // 2c
+};
+struct Object {
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v0a();
+    virtual void v0b();
+    virtual void v0c();
+    virtual void v0d();
+    virtual void v0e();
+    virtual void v0f();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual bool IsStatic();                                       // 60
+    virtual void v19();
+    virtual void v1a();
+    virtual void v1b();
+    virtual void v1c();
+    virtual void v1d();
+    virtual void v1e();
+    virtual void v1f();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void GetMatrix(Mat34*);                                // 8c
+    int f4;
+    Type* type;                                                    // 8
+    char pad_c[0x1c - 0xc];
+    Handle h1c;
+    char pad_20[0x60 - 0x20];
+    SkeletonRef skel;                                              // 60
+    int f64;
+    Id8 id68;
+    Id8 id70;
+    char pad_78[0x80 - 0x78];
+    union { int team; Cached cached; };                            // 80
+    char pad_84[0xa0 - 0x84];
+    EntryRef entry;                                                // a0
+    char pad_a4[0x158 - 0xa4];
+    Bone** bones;                                                  // 158
+    char pad_15c[0x340 - 0x15c];
+    Id8 id340, id348, id350;
+    char pad_358[0x3d8 - 0x358];
+    float range;                                                   // 3d8
+    char pad_3dc[0x3e4 - 0x3dc];
+    float f3e4;
+    char pad_3e8[0x3f0 - 0x3e8];
+    Curve* curve;                                                  // 3f0
+    unsigned short mask;                                           // 3f4
+    char pad_3f6[0x400 - 0x3f6];
+    bool b400, b401, b402, b403;
+    char pad_404[0x44c - 0x404];
+    Handle h44c;
+    Id8 GetOwnerId() const { return id350; }
+    bool CanMiss(Object*);                                         // 8dc7e0
+    void GetBlend(Object*, int, int*, float*, int*);               // 941ed0
+    bool HasSmartLink();                                           // 940b20
+};
+struct Pair { int a, b; Pair(); };
+struct Found { bool b; Found(); Found(const Found&); };
+struct Shape {
+    Found Contains(int);                                           // 60c780, result through a pointer
+    Pair Find(int) const;                                          // 60c720
+};
+struct Surface { int v; };
+struct __declspec(align(16)) RayCast {
+    int pad_0[0x10];
+    Id8 ignore;                                                    // 40
+    TeamId team;                                                   // 48
+    int pad_4c[(0xd0 - 0x4c) / 4];
+    RayCast(int mask, int part, const Vec4* from, const Vec4* to); // 60ba20
+    __forceinline void SetIgnore(Id8 id, TeamId t) { ignore.lo = id.lo; ignore.hi = id.hi; team.v = t.v; }
+    ~RayCast();                                                    // 60bae0
+    void GetPoint(Vec4*);                                          // 60bbb0
+    Object* GetObject();                                           // 60bdf0
+    Surface* GetSurface(Surface*);                                 // 60d130
+    void GetNormal(Vec3*);                                         // 60bca0
+    Shape* GetShape();                                             // 60be00
+};
+struct World { bool Cast(RayCast*); };                             // 60e6d0
+extern World* g_world;                                             // 12790c4
+void __cdecl HitCallback();                                        // 7fc340
+struct HitInfo;
+void* __cdecl PoolAlloc(unsigned);                                 // 71e280
+void __cdecl PoolFree(void*);
+struct HitEvent {
+    HitEvent(const Id8*, const unsigned*, int, int, const Mat34*, int, int, void (__cdecl*)());   // 7f9f50
+    void* operator new(unsigned n) { return PoolAlloc(n); }
+    void operator delete(void* p) { PoolFree(p); }
+    virtual void v00(); virtual void v01();
+    virtual void Submit();                                         // 8
+    virtual void v03(); virtual void v04(); virtual void v05();
+    virtual void SetInfo(HitInfo*);                                // 18
+    virtual void v07(); virtual void v08();
+    virtual void SetDirection(const Vec3&);                        // 24
+    virtual void v0a();
+    virtual void SetDamage(float);                                 // 2c
+    char pad_4[0x84 - 4];
+    TeamId team;                                                   // 84
+    char pad_88[0xe5 - 0x88];
+    bool b_e5, b_e6;
+    float f_e8, f_ec;
+    int blend;                                                     // f0
+    float blendScale;                                              // f4
+    char pad_f8[0x100 - 0xf8];
+    __forceinline void SetBlend(int b, float s) { blend = b; blendScale = s; }
+    __forceinline void SetScale(float s) { b_e5 = true; f_e8 = s; }
+};
+
+struct Weapon {
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v0a();
+    virtual void v0b();
+    virtual void v0c();
+    virtual void v0d();
+    virtual void v0e();
+    virtual void v0f();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v1a();
+    virtual void v1b();
+    virtual void v1c();
+    virtual void v1d();
+    virtual void v1e();
+    virtual void v1f();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual HitInfo* MakeInfo(Object*, Object*, int, Bone*, int, Bone*, int, const Mat34*);   // 98
+    char pad_4[0x1c - 4];
+    Handle owner;                                                  // 1c
+    char pad_20[0x3a0 - 0x20];
+    Vec3 start;                                                    // 3a0
+    char pad_3ac[0x3b8 - 0x3ac];
+    Handle h3b8, user;                                             // 3b8 3bc
+    char pad_3c0[0x3cc - 0x3c0];
+    bool damaging, b3cd, hasScale;                                 // 3cc
+    float damage;                                                  // 3d0
+    int f3d4;
+    unsigned surface;                                              // 3d8
+    int f3dc;
+    float scale;                                                   // 3e0
+    int f3e4;
+    bool penetrate, ignoreOwn;                                     // 3e8
+    char pad_3ea[0x426 - 0x3ea];
+    bool b426, b427;
+    Handle h428, h42c;
+    char pad_430[0x43c - 0x430];
+    int lockSurface;                                               // 43c
+    Handle h440;
+    char b444;
+    bool locked;                                                   // 445
+    Vec3 BonePosition(Bone**);                                     // 8cfb30
+    void Impact(const Vec3*, const Vec3*, int, Object*);           // 8d0350
+    void SetCooldown(float);                                       // 8cf580
+    bool TestForHit(Vec3 from, Vec3 to, Vec3* outPos, Vec3* outNormal);
+};
+
+// FUNCTION: 008d1820 ?TestForHit@Weapon@@QAE_NUVec3@@0PAU2@1@Z
+bool Weapon::TestForHit(Vec3 from, Vec3 to, Vec3* outPos, Vec3* outNormal)
+{
+    Object* gun = owner.Resolve();
+    Object* shooter = user.Resolve();
+    Bone* part = 0;
+    TeamId team(0xff);
+    Mat34 frame(1);
+    Vec3 hitPos = to;
+    bool result = false;
+    Vec3 hitNormal(0.0f, 1.0f, 0.0f);
+    WEAPON_LOG(IsOn, "TestForHit: m_fDamaging=%d", damaging);
+    int blend = 0;
+    float blendScale = 1.0f;
+    int blendSurface = 0;
+    if (shooter && shooter->type->IsA(g_characterType)) {
+        team.v = shooter->team;
+        Entry* entry = shooter->entry.Get();
+        if (entry) part = (Bone*)entry->part;
+        if (gun->b400) {
+            if (shooter->CanMiss(shooter->h1c.ResolveE()) && Random() < 0.1f) {
+                WEAPON_LOG(Enabled, "Weapon allowed a simu-kill on purpose (One in Ten chance)");
+                return false;
+            }
+        }
+    }
+    Id8 gunId = gun->id70;
+    Object* target;
+    if (locked) {
+        if (b426) target = h428.ResolveA();
+        else if (b427) target = h42c.ResolveD();
+        else target = 0;
+    } else {
+        target = 0;
+    }
+    bool same = false;
+    if (gun->id68 == g_nullId) {
+        if (penetrate && ignoreOwn) {
+            Vec4 a, b;
+            ToVec4(&a, &from);
+            ToVec4(&b, &to);
+            RayCast ray(2, (int)part, &a, &b);
+            Id8 id(gun->id350);
+            TeamId none(0xfc);
+            ray.SetIgnore(id, none);
+            g_world->Cast(&ray);
+        }
+        Vec4 a, b;
+        ToVec4(&a, &from);
+        ToVec4(&b, &to);
+        RayCast ray(gun->mask, (int)part, &a, &b);
+        if (ignoreOwn) {
+            Id8 id(gun->id350);
+            ray.SetIgnore(id, team);
+        }
+        if (g_world->Cast(&ray)) {
+            part = 0;
+            Vec4 point;
+            ray.GetPoint(&point);
+            Object* hit = ray.GetObject();
+            to.x = point.x;
+            to.y = point.y;
+            to.z = point.z;
+            Surface tmp;
+            surface = ray.GetSurface(&tmp)->v;
+            if (target == hit) same = true;
+            if (hit && !hit->IsStatic() && !target && hit->type->IsA(g_hitTargetType)) {
+                target = hit;
+                h440.Set(hit);
+                same = true;
+                damaging = true;
+            }
+            if (!(gunId == g_nullId) || !(gun->id340 == g_nullId) || !(gun->id348 == g_nullId)) {
+                frame.pos = to;
+                Vec3 normal;
+                ray.GetNormal(&normal);
+                frame.BuildFrame(normal, 1, 2, 0);
+                Mat34 local;
+                if (hit) {
+                    if (!damaging && hit != h440.ResolveC()) {
+                        WEAPON_LOG(Enabled, "TestForHit: early exit");
+                        goto done;
+                    }
+                    if (hit->type->IsA(g_actorType)) {
+                        Shape* shape = ray.GetShape();
+                        if (shape->Contains(2).b) {
+                            part = hit->bones[shape->Find(2).a];
+                            Mat34 inv;
+                            InvertRigid(&inv, part->Row());
+                            local.SetProduct(frame, inv);
+                        }
+                        if (hit->type->IsA(g_characterType)) {
+                            if (gun->b403) hit->GetBlend(shooter, 1, &blend, &blendScale, &blendSurface);
+                            Object* player = h3b8.ResolveB();
+                            if (player && player->type->IsA(g_playerType)) {
+                                player = player->h44c.ResolveA();
+                                if (player && player->HasSmartLink() && player->cached.SameAs(hit->cached)) {
+                                    WEAPON_LOG(Enabled, "TestForHit: early exit - smart link activated save");
+                                    goto done;
+                                }
+                            }
+                        }
+                        if (part) goto ready;
+                    }
+                    Mat34 world, inv;
+                    hit->GetMatrix(&world);
+                    InvertRigid(&inv, &world);
+                    local.SetProduct(frame, inv);
+                }
+            ready:
+                if (!locked || same) {
+                    if (!(gunId == g_nullId)) {
+                        Vec3 dir = to - from;
+                        dir.Normalize();
+                        if (locked) surface = lockSurface;
+                        if (blend) surface = (surface & 0xfffc0003) | (blendSurface << 2);
+                        HitEvent* ev = new HitEvent(&gunId, &surface, 3, 0, &frame, 0, 0, HitCallback);
+                        ev->SetInfo(MakeInfo(hit, shooter, 0, part, 0, part, 1, hit ? &local : 0));
+                        ev->team = team;
+                        ev->SetDirection(dir);
+                        if (blend) {
+                            ev->SetBlend(blend, blendScale);
+                        }
+                        if (hasScale) {
+                            ev->SetScale(scale);
+                        }
+                        Vec3 delta = frame.pos - start;
+                        float t = delta.Length() / gun->range;
+                        if (t > 1.0f) t = 1.0f;
+                        ev->SetDamage((float)(damaging ? (double)gun->curve->Eval(t) * damage : 0.0));
+                        ev->b_e6 = damaging;
+                        ev->Submit();
+                        WEAPON_LOG(Enabled, "TestForHit: impact submitted");
+                    }
+                    unsigned kind = (surface >> 2) & 0xffff;
+                    result = true;
+                    if (kind != 13 && kind != 14) Impact(&to, &normal, 1, hit);
+                    else Impact(&to, &normal, 0, 0);
+                    SetCooldown(gun->f3e4);
+                    hitPos = to;
+                    hitNormal = normal;
+                }
+            }
+        }
+    }
+    if (locked && gun->b400 && target && !same) {
+        Object* player = h3b8.ResolveB();
+        if (player && player->type->IsA(g_playerType)) {
+            player = player->h44c.ResolveA();
+            if (player && player->HasSmartLink() && player->cached.SameAs(target->cached)) {
+                *outPos = to;
+                WEAPON_LOG(Enabled, "TestForHit: authenticated early exit - smart link activated save");
+                return false;
+            }
+        }
+        if (target->type->IsA(g_characterType) && gun->b403)
+            target->GetBlend(shooter, 1, &blend, &blendScale, &blendSurface);
+        Bone* bone = 0;
+        result = true;
+        hitPos = BonePosition(&bone);
+        Mat34 local;
+        if (bone) {
+            Mat34* mat = bone->Row();
+            frame.SetIdentity();
+            frame.pos = mat->pos;
+            Vec3 d = to - from;
+            frame.BuildFrame(d, 1, 2, 0);
+            Mat34 inv;
+            InvertRigid(&inv, mat);
+            local.SetProduct(frame, inv);
+        } else {
+            Mat34* mat = &target->skel.Get()->mat;
+            frame.SetIdentity();
+            frame.pos = mat->pos;
+            Vec3 d = to - from;
+            frame.BuildFrame(d, 1, 2, 0);
+            Mat34 inv;
+            InvertRigid(&inv, mat);
+            local.SetProduct(frame, inv);
+        }
+        if (shooter && gunId.Differs(g_nullId)) {
+            Vec3 dir = to - from;
+            dir.Normalize();
+            if (locked) surface = lockSurface;
+            if (blend) surface = (surface & 0xfffc0003) | (blendSurface << 2);
+            HitEvent* ev = new HitEvent(&gunId, &surface, 3, 0, &frame, 0, 0, HitCallback);
+            ev->SetInfo(MakeInfo(target, shooter, 0, bone, 0, bone, 1, &local));
+            ev->team = team;
+            ev->SetDirection(dir);
+            if (blend) {
+                ev->SetBlend(blend, blendScale);
+            }
+            if (hasScale) {
+                ev->SetScale(scale);
+            }
+            Vec3 delta = frame.pos - start;
+            float t = delta.Length() / gun->range;
+            if (t > 1.0f) t = 1.0f;
+            ev->SetDamage(gun->curve->Eval(t) * damage);
+            ev->Submit();
+            WEAPON_LOG(Enabled, "TestForHit: authenticated impact submitted");
+        }
+    }
+done:
+    *outPos = hitPos;
+    if (outNormal) *outNormal = hitNormal;
+    return result;
+}
