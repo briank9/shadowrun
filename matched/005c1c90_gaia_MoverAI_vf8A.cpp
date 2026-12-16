@@ -1,4 +1,4 @@
-// STATUS: 96.8% only the trans/euler local build differs (load/store scheduling of b->f94/f9c/f154/f158 and the two zero stores); 20+ ctor/assignment orders tried
+// STATUS: 98.0% trans/euler build: f154 preloaded into a named local (ry) + store order Tx,Tz,Ty,Ez,Ex,Ey; left: xmm0/xmm1 roles of f94 vs f154 and the 3 late stores
 #include <math.h>
 extern const float g_initValue;                       // 0xf1b18c
 
@@ -84,8 +84,15 @@ void MoverAI::vf8A(float speed, bool full)
     Vec3 target = actor->LookupDynamicPos();
     if (!(target != *Static_GetInitBlock()))
         return;
-    Vec3 trans(body->f94, 0.0f, body->f9c);
-    Vec3 euler(0.0f, body->f154, body->f158);
+    float ry = body->f154;
+    Vec3 trans;
+    Vec3 euler;
+    trans.x = body->f94;
+    trans.z = body->f9c;
+    trans.y = 0.0f;
+    euler.z = body->f158;
+    euler.x = 0.0f;
+    euler.y = ry;
     Mat4 m(trans);
     ((Mat3*)&m)->SetFromEulerAngles(euler);
     const Vec3& r0 = m.rows[0];
