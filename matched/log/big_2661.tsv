@@ -1,0 +1,3 @@
+008fe360	31.4	339	58	default	HUD labels and icon pulse. Focus registers, bounds copy and cleanup differ. 2273 vs 2359 bytes (Ghidra omits 5-byte epilogue)
+0044c430	100.0	20	1	default	15 narrow and 15 wide temporary strings pushed into adjacent vectors
+00909bf0	66.6	236	60	default	HUDVision fade and distance labels. Register allocation, vector slots and icon loops differ. 2864 bytes including jump table vs Ghidra 2364

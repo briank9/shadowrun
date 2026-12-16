@@ -1,0 +1,3 @@
+008e7790	67.1	262	60	default	Two inline notice sends keep the settings pointer in EBP, omitting a reload and shifting the tail. 2365 versus 2369 bytes.
+004fe1f0	25.9	224	60	default	Sphere culling. Plane loads, mask spills and XMM scheduling differ. 2355 versus 2374 bytes.
+006b7470	43.6	253	60	default	Handle lookup stack slots and SSE2 geometry differ. 2370 versus 2376 bytes.
