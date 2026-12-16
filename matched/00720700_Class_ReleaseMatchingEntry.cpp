@@ -1,4 +1,4 @@
-// STATUS: 99.1% base/index operand order swapped in the last two [first+i*4] loads after the loop
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -33,6 +33,10 @@ struct Owner {
   void Class_ReleaseMatchingEntry(Target* t, Other* o);
 };
 
+__forceinline void Release(std::vector<Slot*>& v, int i, Target* t) {
+  v[i]->Pool_ReleaseNodeByKey(t);
+  --v[i]->count;
+}
 // FUNCTION: 00720700
 void Owner::Class_ReleaseMatchingEntry(Target* t, Other* o)
 {
@@ -42,8 +46,7 @@ void Owner::Class_ReleaseMatchingEntry(Target* t, Other* o)
     Slot* s = slots[i];
     if (s->key == o->key) {
       if (slots[i]->Table_FindByHandle16(t)) {
-        slots[i]->Pool_ReleaseNodeByKey(t);
-        --slots[i]->count;
+        Release(slots, i, t);
       }
       break;
     }

@@ -1,4 +1,4 @@
-// STATUS: 99.8% Elemental::Snapshot constructor, six reversed SIB bytes in three array copy loops plus a repeated loop. TSV 3247, real 3279, checker and real score 99.8
+// STATUS: 99.9% Elemental::Snapshot constructor; only the Triple (a24c) copy-loop store keeps reversed SIB [ecx+edi] vs [edi+ecx] (2 bytes). TSV 3247, real 3279
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Elemental::Snapshot constructor. The table name comes from the inlined
 // allocation failure path. The constructor returns at 0055aadc (ret 18h).
@@ -28,8 +28,8 @@ template<class T> struct Buffer {
             if (data) {
                 int keep = n < capacity ? n : capacity;
                 while (keep) {
-                    --keep;
-                    next[keep] = Source()[keep];
+                    const int& k = --keep;
+                    next[k] = Source()[k];
                 }
                 delete[] data;
             }
@@ -80,6 +80,25 @@ struct Rect {
 // The short-coordinate copy reloads the source pointer on each iteration.
 template<> __forceinline Rect* Buffer<Rect>::Source() const {
     return ((const volatile Buffer<Rect>*)this)->data;
+}
+template<> __forceinline void Buffer<Rect>::Resize(int n, AllocDesc& heap) {
+    if (n == capacity) return;
+    if (n > 0) {
+        Rect* next = new (heap) Rect[n];
+        if (data) {
+            int keep = n < capacity ? n : capacity;
+            while (keep) {
+                int k = --keep;
+                next[k] = Source()[k];
+            }
+            delete[] data;
+        }
+        data = next;
+    } else {
+        delete[] data;
+        data = 0;
+    }
+    capacity = n;
 }
 struct Block { int words[36]; };
 extern const float g_zero,g_one;
