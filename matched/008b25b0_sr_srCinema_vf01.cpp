@@ -1,4 +1,4 @@
-// STATUS: 98.9% only the loop counter's stack slot differs (ours arg1 slot, original arg2/id slot)
+// STATUS: MATCH
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
@@ -16,10 +16,11 @@ struct Stream {
   virtual void Read(void* dst, int n);
 };
 struct Header { char pad_0[0xc]; int version; };
-struct Finder { int Table_FindIndexBinary(int key, void* table); };
+struct Finder { int d; int Table_FindIndexBinary(int key, void* table); };
 void __cdecl Stream_ReadWString(Stream* s, WS* dst);   // 0x490460
 struct WSMap { int a, b, c; int& operator[](const WS& k); };   // 0x8b2430
 
+__forceinline int Lookup(int id) { Finder f; return f.Table_FindIndexBinary(id, g_table); }
 namespace gaia {
 struct gaiaCinema {
   virtual void vf00();
@@ -40,9 +41,9 @@ struct srCinema : gaia::gaiaCinema {
 // FUNCTION: 008b25b0
 void srCinema::vf01(Stream* s, int id, Header* h)
 {
-  gaia::gaiaCinema::vf01(s, ((Finder*)&id)->Table_FindIndexBinary(id, g_table), h);
+  int n;
+  gaia::gaiaCinema::vf01(s, Lookup(id), h);
   if (h->version <= 0) {
-    int n;
     s->Read(&n, 4);
     for (int i = 0; i < n; i++) {
       WS key;

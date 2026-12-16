@@ -1,4 +1,4 @@
-// STATUS: 98.9% only the team compare register differs (ecx vs eax for [esi+0x2c4]), same as sister 007618c0
+// STATUS: MATCH
 // sr::srGameTypeExtraction::vf1A (sister of 007618c0)
 struct TreeNode { bool IsAncestorOf(void* other); };   // 0x488ca0
 extern void* DAT_01957a30;
@@ -74,6 +74,7 @@ struct Player {
   char pad_12c[0x234 - 0x12c];
   int target;          // +0x234
   bool flag238;        // +0x238
+  bool IsTeam(int t) { return team == t; }
 };
 
 namespace Adept {
@@ -211,7 +212,7 @@ bool srGameTypeExtraction::vf1A(Player* p)
       return true;
     if (p->node->IsAncestorOf(DAT_01957a30) && flag29a && Check(&p->team) != 0)
       return true;
-    if (count2c0 > 0 && v6a() && p->team == *(volatile int*)&team2c4 && GetElapsed() > 5.0 && p->target == 0)
+    if (count2c0 > 0 && v6a() && p->IsTeam(*(volatile int*)&team2c4) && GetElapsed() > 5.0 && p->target == 0)
       return true;
   }
   return Adept::GameType::vf1A(p);

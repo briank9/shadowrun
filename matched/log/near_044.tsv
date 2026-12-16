@@ -1,0 +1,3 @@
+00764600	100.0	600	19	default	improved from 98.9%: team compare via inline Player::IsTeam(int t){return team==t;} called with *(volatile int*)&team2c4 (memory cmp with eax)
+008b25b0	100.0	700	21	default	improved from 98.9%: Finder {int d;} as a local in __forceinline Lookup(int id) + `int n;` declared at function top (before the base call) puts i in the id slot
+00588850	98.9	1500	31	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: end-iterator spill always lands below the 8-byte range buffer (decl order, {} scopes, forceinline wrappers, buffer types, by-value helper params all same); real store into int tmp[3] gets layout right but edx vs ecx (63%); ltcg.py hung >5 min (stopped)
