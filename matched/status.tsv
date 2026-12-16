@@ -2285,6 +2285,7 @@ matched/00467cc0_Vec3_FormatDegreesString.cpp	7786486b7408	00467cc0	Vec3_FormatD
 matched/00467d30_Vec3_ParseDegreesToRad.cpp	6f6fa912729c	00467d30	Vec3_ParseDegreesToRad	100.0	116
 matched/00467db0_Format_Vec4ToString.cpp	a8829f37c3c3	00467db0	Format_Vec4ToString	100.0	104
 matched/00467e20_w_swscanf_s.cpp	2506f748ed27	00467e20	w_swscanf_s	100.0	49
+matched/00467ed0_Parse_FloatsDegreesToRad.cpp	38eecaf1d25d	00467ed0	Parse_FloatsDegreesToRad	100.0	155
 matched/00467f70_Matrix12_FormatToString.cpp	19aa315e9aac	00467f70	Matrix12_FormatToString	100.0	216
 matched/00468050_Matrix4x3_ParseString.cpp	279e154ad296	00468050	Matrix4x3_ParseString	100.0	81
 matched/004680b0_Matrix4_FormatToString.cpp	e0d6efe37c46	004680b0	Matrix4_FormatToString	100.0	278
