@@ -1,0 +1,3 @@
+00757f50	100.0	55	3	default	improved from 99.7%: used 8-byte aligned 0x50-byte player identifier as the map key, Find(&it->first) fixes eax temp. Real size 649 (TSV 646).
+00897c90	100.0	100	4	default	improved from 99.7%: returning the base result through parameter a like 008d5490 gives the correct spill. PE constants verified as 0.0f and 0.1f.
+00b8c4e6	100.0	64	4	/O1 /Oy- /Gy	improved from 99.7%: const float& height = f24 before the case 0 branch fixes x87 fld/fadd order.

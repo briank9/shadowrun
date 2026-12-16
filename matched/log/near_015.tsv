@@ -1,0 +1,3 @@
+006c87f0	99.7	696	9	default	unchanged: the green spill and fldcw are reversed. ARGB packing, channel accessors, and passing the result by reference left the two instructions in the same order.
+00913d60	99.9	682	12	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 99.7%: a by-value GetTime() for the subtraction fixes the clock registers. Three bytes still differ in the origin X addition and conversion.
+004ffa60	100.0	229	6	default	improved from 99.6%: Slot* volatile& entries = slots before the loop restores movzx [eax+ebx+0x70] with the correct base and index.

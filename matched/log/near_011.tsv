@@ -1,0 +1,3 @@
+0073cba0	100.0	119	5	default	improved from 99.7%: inline Index() before and after NetworkGuard plus LocalUser(Index()) restored esi for case 23 (real size 1844, TSV 127)
+00b97288	100.0	96	7	/O1 /Gy	improved from 99.7%: E32* volatile& entries = n->e32 only for the clear loop reversed SIB order to [edx+eax+4]
+0095b840	100.0	73	7	default	improved from 99.7%: int filter local before RayCaster plus direct body->shape argument made cl use eax for the shape load and push
