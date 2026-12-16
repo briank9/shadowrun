@@ -1,0 +1,315 @@
+addr	score	rule	source	havok
+004023e0	91.7	Block order/padding: shared fail block placed BEFORE the success call (004023e0)	(mined part 1)	
+00404ca0	93.3	sink position of one `x ? x : x` (scratch rotation by one step)	PR#367-370 family 3, 00432b20	
+0042f980	12.3	sink position of one `x ? x : x`	PR#367-370, 00432b20	
+004355c0	94.9	`x ? x : x` / callee-saved tie rule: move the winning initialiser earlier	PR#367-370, 00430860	
+0043cf70	96.9	sink position of one `x ? x : x` (scratch rotation by one step)	PR#367-370 family 3, 00432b20	
+00443a60	24.7	00443a60 from 00443910/004435e0 (`_RanIt` = vector iterator class)	00443910, 004435e0 (mined part 1)	
+0044a4d0	91.9	DEAD END: original shares temp slot ours keeps separate - try block scopes / one reused variable (0091af00)	0091af00	
+004509b0	93.2	sink position of one `x ? x : x`	PR#367-370, 00432b20	
+00453150	54.4	8-byte copies need movq xmm0, __m64 gives mm0 (00453150)	(mined part 1)	
+00459c90	90.5	004bab60, 00459c90, 009753c0, 009757f0 (SetCount via `Reserve(n, const int& keep)` + ResizeKeep as `if (n != capacity) {...}` from 00492030 - natural alternative to the _ReadWriteBarrier shape)	004bab60, 009753c0, 009757f0 (mined part 2)	
+0045a2e0	26.5	tail-merge representative: case/return order, `goto done`, volatile flag bytes	00b90eb4, 00418c20, 007fbef0	
+0045e690	54.0	one volatile access to turn off stack packing (frame too small / temps share)	family 2, bad_alloc family	
+004679f0	80.0	sink position of one `x ? x : x` (scratch rotation by one step)	PR#367-370 family 3, 00432b20	
+00469880	43.0	same-file `__declspec(noinline)` read-only callee (no LTCG needed)	006a3a00 (PR#70-131)	
+0046a940	75.2	sink position of one `x ? x : x`	PR#367-370, 00b1e660 (identity join)	
+0046b9c0	52.3	loop index CSE (0046b9c0)	(mined part 1)	
+0046dc70	52.0	same-file `__declspec(noinline)` read-only callee (no LTCG needed)	006a3a00 (PR#70-131)	
+0046dda0	57.5	one volatile access to turn off stack packing	family 2	
+004708e0	41.4	Other new leads: 004708e0 (noinline in-file callee taking the temp's address, 0055dab0)	0055dab0 (mined part 1)	
+00474380	59.5	sink position of one `x ? x : x`	PR#367-370, 00b1e660 (identity join)	
+00478fa0	84.7	sink position of one `x ? x : x` (scratch rotation by one step)	PR#367-370 family 3, 00432b20	
+0047aae0	93.8	0047aae0 (93.8) callee taking ecx + stack arg with cdecl cleanup	(mined part 3)	
+00485450	84.9	sink position of one `x ? x : x`	PR#367-370, 00b1e660 (identity join)	
+00489700	80.4	`field & 0xffff` -> movzx word (00489700)	(mined part 1)	
+00489c90	37.2	const/zero in callee-saved reg: zero-store order after if-block, single `f = 0;` after chain, volatile tested field, forceinline accessor	0042a200, 0066aed0, 00897c90	
+00489fb0	71.0	sink position of one `x ? x : x`	PR#367-370, 00432b20	
+0048a0c0	83.6	sink position of one `x ? x : x`	PR#367-370, 00b1e660 (identity join)	
+0048beb0	25.0	const/zero in callee-saved reg: zero-store order after if-block, single `f = 0;` after chain, volatile tested field, forceinline accessor	0042a200, 0066aed0, 00897c90	
+00490670	77.4	`x ? x : x` / callee-saved tie rule: move the winning initialiser earlier	PR#367-370, 00430860	
+00491eb0	42.4	same-file `__declspec(noinline)` read-only callee (no LTCG needed)	006a3a00 (PR#70-131)	
+00494190	55.7	sink position of one `x ? x : x`	PR#367-370, 00b1e660 (identity join)	
+00496eb0	98.8	sink position of one `x ? x : x`	PR#367-370, 00432b20	
+00498120	93.0	00498120, 00499790 (EH frame, no state store: `throw()` on the following callees)	00499790 (mined part 1)	
+00499790	23.8	00498120, 00499790 (EH frame, no state store: `throw()` on the following callees)	00498120 (mined part 1)	
+004a44d0	54.5	004a44d0, 004a4690 from 004a4310 (/Od)	004a4690, 004a4310 (mined part 1)	
+004a4690	46.2	004a44d0, 004a4690 from 004a4310 (/Od)	004a44d0, 004a4310 (mined part 1)	
+004b80d0	41.0	same-file `__declspec(noinline)` read-only callee (no LTCG needed)	006a3a00 (PR#70-131)	
+004ba020	57.5	sink position of one `x ? x : x`	PR#367-370, 00432b20	
+004bab60	89.6	004bab60, 00459c90, 009753c0, 009757f0 (SetCount via `Reserve(n, const int& keep)` + ResizeKeep as `if (n != capacity) {...}` from 00492030 - natural alternative to the _ReadWriteBarrier shape)	00459c90, 009753c0, 009757f0 (mined part 2)	
+004bdc80	62.5	004bdc80 (CAS loop from 004bdb30)	004bdb30 (mined part 2)	
+004bdd70	96.1	one volatile access to turn off stack packing (frame too small / temps share)	family 2, bad_alloc family	
+004bee30	87.6	sink Pad() counts	family 1, 00547b10	
+004cf010	71.9	004cf010 (vptr store position -> explicit dtor-call / sub-object rules)	(mined part 1)	
+004d1ef0	36.4	004d1ef0 (VecDelDtor from 004d2030)	004d2030 (mined part 2)	
+004d32b0	79.2	sink position of one `x ? x : x` (scratch rotation by one step)	PR#367-370 family 3, 00432b20	
+004d6850	95.0	named local for vcall arg / R MakeR() hidden-return vcall as 00840290	00840290, PR#367-370	
+004d9820	91.8	sink position of one `x ? x : x` (scratch rotation by one step)	PR#367-370 family 3, 00432b20	
+004e3f20	93.7	sink position of one `x ? x : x`	PR#367-370, 00432b20	
+004e5130	38.6	`x ? x : x` / callee-saved tie rule: move the winning initialiser earlier	PR#367-370, 00430860	
+004e6270	24.2	per-unit flags (units.py)	PR#132+	
+00503620	96.1	one volatile access to turn off stack packing (frame too small / temps share)	family 2, bad_alloc family	
+0050ca50	91.7	`x ? x : x` / callee-saved tie rule: move the winning initialiser earlier	PR#367-370, 00430860	
+0051cc40	98.7	sink position of one `x ? x : x`	PR#367-370, 00432b20	
+0052a320	94.8	sink Pad() counts	family 1, 00547b10	
+0052a950	16.2	0052a950 (separate `unsigned id;` local, big_1750 hint)	(mined part 2)	
+00533a30	70.5	same-file `__declspec(noinline)` read-only callee (no LTCG needed)	006a3a00 (PR#70-131)	
+00541010	7.8	per-unit flags (units.py)	PR#132+	
+0054b280	70.2	sink Pad() counts	family 1, 00547b10	
+00554220	22.8	const 1/zero in callee-saved reg: single result var `int r = 1;...return r;` / zero-store order / forceinline accessor (00bc8720, 004339d0, 0066aed0, 00897c90)	PR#1-69/PR#132+, 004339d0	
+00554290	96.0	const 1/zero in callee-saved reg: single result var `int r = 1;...return r;` / zero-store order / forceinline accessor (00bc8720, 004339d0, 0066aed0, 00897c90)	PR#1-69/PR#132+, 004339d0	
+00554300	96.0	const 1/zero in callee-saved reg: single result var `int r = 1;...return r;` / zero-store order / forceinline accessor (00bc8720, 004339d0, 0066aed0, 00897c90)	PR#1-69/PR#132+, 004339d0	
+0055ebe0	40.3	`x ? x : x` / callee-saved tie rule: move the winning initialiser earlier	PR#367-370, 00430860	
+00562f10	74.4	missing 2-byte `mov edi,edi` pad before a branch target (00562f10 - only lead: a `volatile bool` member once fixed loop-alignment padding, 005849a0)	005849a0 (mined part 1)	
+00567f20	10.5	LTCG-only shape: try same-file noinline callee, else ltcg.py	006a3a00	
+00569740	74.0	sink Pad() counts	family 1, 00547b10	
+00573820	91.2	sink position of one `x ? x : x`	PR#367-370, 00432b20	
+00578170	86.2	`x ? x : x` / callee-saved tie rule: move the winning initialiser earlier	PR#367-370, 00430860	
+005829a0	94.4	sink position of one `x ? x : x` (scratch rotation by one step)	PR#367-370 family 3, 00432b20	
+0058dee0	12.1	Sisters now MATCH (similar.py): 0058dee0, 0059fab0, 005ad8e0, 00846210 from 005ad6b0 (Array16_CopyRange)	0059fab0, 005ad8e0, 00846210 (mined part 1)	
+0058e410	27.4	const/zero in callee-saved reg: zero-store order after if-block, single `f = 0;` after chain, volatile tested field, forceinline accessor	0042a200, 0066aed0, 00897c90	
+0059b960	90.0	sink position of one `x ? x : x`	PR#367-370, 00b1e660 (identity join)	
+0059fab0	5.2	Sisters now MATCH (similar.py): 0058dee0, 0059fab0, 005ad8e0, 00846210 from 005ad6b0 (Array16_CopyRange)	0058dee0, 005ad8e0, 00846210 (mined part 1)	
+005a4d40	50.3	same-file `__declspec(noinline)` read-only callee (no LTCG needed)	006a3a00 (PR#70-131)	
+005aca70	24.6	007234d0 (56.0), 00844260 (22.0), 008f4950 (21.5), 007cd9f0 (97.1), 005aca70 (24.6) - __int64/double union instead of align(8) for the ebp-reusing `and esp,-8` frame	007234d0, 00844260, 008f4950 (mined part 3)	
+005ad8e0	32.7	Sisters now MATCH (similar.py): 0058dee0, 0059fab0, 005ad8e0, 00846210 from 005ad6b0 (Array16_CopyRange)	0058dee0, 0059fab0, 00846210 (mined part 1)	
+005af4c0	96.9	one volatile access to turn off stack packing	family 2	
+005beee0	91.3	sink Pad() counts	family 1, 00547b10	
+005c05c0	49.5	sink Pad() counts	family 1, 00547b10	
+005c7950	88.0	same-file `__declspec(noinline)` read-only callee (no LTCG needed)	006a3a00 (PR#70-131)	
+005d40a0	45.7	005d40a0 (45.7) - `volatile int& rc = count; rc = rc - 1; if (rc == 0)` from PR157	(mined part 3)	
+005d9920	37.6	`x ? x : x` / callee-saved tie rule: move the winning initialiser earlier	PR#367-370, 00430860	
+005dc230	71.5	one volatile access to turn off stack packing	family 2	
+005e4600	35.8	one volatile access to turn off stack packing (frame too small / temps share)	family 2, bad_alloc family	
+005f19a0	50.0	const 1/zero in callee-saved reg: single result var `int r = 1;...return r;` / zero-store order / forceinline accessor (00bc8720, 004339d0, 0066aed0, 00897c90)	PR#1-69/PR#132+, 004339d0	
+005fd010	24.2	sink position of one `x ? x : x`	PR#367-370, 00b1e660 (identity join)	
+00603e70	13.8	sink position of one `x ? x : x`	PR#367-370, 00432b20	
+00607850	93.5	one volatile access to turn off stack packing (frame too small / temps share)	family 2, bad_alloc family	
+006084b0	67.0	sink Pad() counts	family 1, 00547b10	
+0060a6b0	23.5	sink Pad() counts	family 1, 00547b10	
+0060c2c0	91.5	sink Pad() counts (family 1 SSE2 roles)	family 1, 00547b10	
+0060e5b0	47.1	`(g ? g : g)->lock.leave()` for the lock-release lea form (+ `int r = 1` single-result for const 1)	PR#367-370, 006226b0	
+00617e20	95.2	sink position of one `x ? x : x`	PR#367-370, 00432b20	
+006226b0	99.6	`(g ? g : g)->lock.leave()` for the lock-release lea form (+ `int r = 1` single-result for const 1)	PR#367-370, 006226b0	
+00623570	66.4	sink Pad() counts	family 1, 00547b10	
+006300b0	70.1	006300b0 (`const unsigned& st = p->fc;` memory compare twice, 004285b0)	004285b0 (mined part 1)	
+00630620	94.2	sink position of one `x ? x : x`	PR#367-370, 00432b20	
+006320c0	83.5	sink position of one `x ? x : x`	PR#367-370, 00432b20	
+00636b00	22.6	00636b00 (`do {} while (++i < 3)` / hkBool top test)	(mined part 1)	
+00638400	73.2	DEAD END: field read twice; try `const unsigned& st = p->fc;` (004285b0)	004285b0	
+00648e40	93.2	Sister / named fixes never applied: 0064e0d0 (70.0) + 00648e40 (93.2) KeepAlive - reversed int ctor args (PR164)	0064e0d0 (mined part 3)	
+0064e0d0	70.0	Sister / named fixes never applied: 0064e0d0 (70.0) + 00648e40 (93.2) KeepAlive - reversed int ctor args (PR164)	00648e40 (mined part 3)	
+00659d70	95.8	sink position of one `x ? x : x` (scratch rotation by one step)	PR#367-370 family 3, 00432b20	
+0065b7b0	97.7	DEAD END: original shares temp slot ours keeps separate - try block scopes / one reused variable (0091af00)	0091af00	
+0065e4b0	98.6	slot order = most-used first (family 2); else first-use grouping in an anonymous struct (0081e8b0)	family 2, PR279	
+006621d0	91.5	sink position of one `x ? x : x` (scratch rotation by one step)	PR#367-370 family 3, 00432b20	
+00662b10	90.1	sink position of one `x ? x : x` (scratch rotation by one step)	PR#367-370 family 3, 00432b20	
+0066c4a0	93.0	family_5_ra.py / family_5_auto.py constant order	family 5	
+00670e00	29.7	const 1/zero in callee-saved reg: single result var `int r = 1;...return r;` / zero-store order / forceinline accessor (00bc8720, 004339d0, 0066aed0, 00897c90)	PR#1-69/PR#132+, 004339d0	
+0067dd10	87.4	sink position of one `x ? x : x`	PR#367-370, 00432b20	
+00684770	11.6	00684770 (11.6) - only the /GS cookie is missing: needs a char-array local	(mined part 3)	
+006865c0	10.8	0x58-record copy dst biased by +0x4c (006865c0, 00689020)	00689020 (mined part 1)	
+00686a40	25.4	00686a40 (from twin 00686ba0)	00686ba0 (mined part 2)	
+00689020	7.7	0x58-record copy dst biased by +0x4c (006865c0, 00689020)	006865c0 (mined part 1)	
+00692da0	63.7	sink position of one `x ? x : x`	PR#367-370, 00b1e660 (identity join)	
+00694050	65.0	sink position of one `x ? x : x`	PR#367-370, 00b1e660 (identity join)	
+00695a60	26.2	one volatile access to turn off stack packing (frame too small / temps share)	family 2, bad_alloc family	
+0069cab0	94.9	one volatile access to turn off stack packing (frame too small / temps share)	family 2, bad_alloc family	
+006a08d0	94.4	sink position of one `x ? x : x` (scratch rotation by one step)	PR#367-370 family 3, 00432b20	
+006ac770	96.6	sink Pad() counts	family 1, 00547b10	
+006ad0f0	75.4	006c38b0 (87.2) + 006c6b60 (78.6) - align(8) HandleEntry as 006ad0f0	006c38b0, 006c6b60 (mined part 3)	
+006b2ba0	44.8	one volatile access to turn off stack packing (frame too small / temps share)	family 2, bad_alloc family	
+006c38b0	87.2	006c38b0 (87.2) + 006c6b60 (78.6) - align(8) HandleEntry as 006ad0f0	006c6b60, 006ad0f0 (mined part 3)	
+006c6b60	78.6	006c38b0 (87.2) + 006c6b60 (78.6) - align(8) HandleEntry as 006ad0f0	006c38b0, 006ad0f0 (mined part 3)	
+006d8170	18.7	family_5_ra.py / family_5_auto.py constant order	family 5	
+006e0f20	52.2	one volatile access to turn off stack packing (frame too small / temps share)	family 2, bad_alloc family	
+006ecb50	13.6	DEAD END: strength-reduced i*12; ~25 variants tried	PR#132+	
+006ef5a0	97.9	slot order = most-used first (family 2); else first-use grouping in an anonymous struct (0081e8b0)	family 2, PR279	
+006feba0	95.8	sink position of one `x ? x : x`	PR#367-370, 00432b20	
+007234d0	56.0	007234d0 (56.0), 00844260 (22.0), 008f4950 (21.5), 007cd9f0 (97.1), 005aca70 (24.6) - __int64/double union instead of align(8) for the ebp-reusing `and esp,-8` frame	00844260, 008f4950, 007cd9f0 (mined part 3)	
+0072b080	98.2	slot order = most-used first (family 2); else first-use grouping in an anonymous struct (0081e8b0)	family 2, PR279	
+0072b450	71.9	same-file `__declspec(noinline)` read-only callee (no LTCG needed)	006a3a00 (PR#70-131)	
+0072cde0	36.9	sink position of one `x ? x : x`	PR#367-370, 00b1e660 (identity join)	
+0072d680	20.4	one volatile access to turn off stack packing (frame too small / temps share)	family 2, bad_alloc family	
+0073bdd0	50.5	0073bdd0 (TSV 58 vs real 457, likely capped)	(mined part 1)	
+0073e280	98.8	sink position of one `x ? x : x`	PR#367-370, 00b1e660 (identity join)	
+007731f0	65.7	sink position of one `x ? x : x` (scratch rotation by one step)	PR#367-370 family 3, 00432b20	
+00781d90	96.7	sink position of one `x ? x : x`	PR#367-370, 00b1e660 (identity join)	
+0079d140	95.5	sink Pad() counts	family 1, 00547b10	
+0079feb0	88.6	`(g ? g : g)->lock.leave()`	006226b0	
+0079ffe0	45.1	`(g ? g : g)->lock.leave()`	006226b0	
+007a1040	87.5	sink position of one `x ? x : x`	PR#367-370, 00432b20	
+007a2b50	90.7	one volatile access to turn off stack packing (frame too small / temps share)	family 2, bad_alloc family	
+007a5e70	16.4	DEAD END: hkToIntFast inline-asm fistp dword (not source; /QIfist gives qword) - skip	PR#1-69 dead end, 00b3ec30	
+007a7260	88.3	LTCG-only shape: try same-file noinline callee, else ltcg.py	006a3a00	
+007b6800	66.6	same-file `__declspec(noinline)` read-only callee (no LTCG needed)	006a3a00 (PR#70-131)	
+007bf470	23.5	const 1/zero in callee-saved reg: single result var `int r = 1;...return r;` / zero-store order / forceinline accessor (00bc8720, 004339d0, 0066aed0, 00897c90)	PR#1-69/PR#132+, 004339d0	
+007c46a0	94.7	007c47a0, 007c46a0, 0087d360 from 0088d440	007c47a0, 0087d360, 0088d440 (mined part 1)	
+007c47a0	89.0	007c47a0, 007c46a0, 0087d360 from 0088d440	007c46a0, 0087d360, 0088d440 (mined part 1)	
+007cd9f0	97.1	007234d0 (56.0), 00844260 (22.0), 008f4950 (21.5), 007cd9f0 (97.1), 005aca70 (24.6) - __int64/double union instead of align(8) for the ebp-reusing `and esp,-8` frame	007234d0, 00844260, 008f4950 (mined part 3)	
+007d0780	93.6	sink position of one `x ? x : x`	PR#367-370, 00b1e660 (identity join)	
+007d6dd0	50.0	one volatile access to turn off stack packing (frame too small / temps share)	family 2, bad_alloc family	
+007d75c0	29.5	one volatile access to turn off stack packing (frame too small / temps share)	family 2, bad_alloc family	
+007d93c0	72.5	one volatile access to turn off stack packing (family 2)	family 2, bad_alloc family	
+007d9830	98.6	slot order = most-used first (family 2); else first-use grouping in an anonymous struct (0081e8b0)	family 2, PR279	
+007dfa10	86.0	family_5_ra.py / family_5_auto.py constant order	family 5	
+007f00a0	84.8	sink position of one `x ? x : x` (scratch rotation by one step)	PR#367-370 family 3, 00432b20	
+007f6570	94.9	007f6570 (94.9) - two `x?x:x` copies like 007f66c0	007f66c0 (mined part 3)	
+007fccc0	55.8	named local for vcall arg / R MakeR() hidden-return vcall as 00840290	00840290, PR#367-370	
+008037a0	95.0	0083ef60 (97.6) + 008037a0 (95.0) - `R MakeR()` hidden-return vcall + trailing args of the later 9-arg call, as matched 00840290	0083ef60, 00840290 (mined part 3)	
+00803f80	93.3	named local for vcall arg / R MakeR() hidden-return vcall as 00840290	00840290, PR#367-370	
+00807790	70.3	sink position of one `x ? x : x`	PR#367-370, 00b1e660 (identity join)	
+00807bd0	51.2	DEAD END: per-branch cvtpd2ps; try if/else vs ?: per branch (007d3620)	007d3620	
+00808e80	71.2	tail-merge representative: case/return order, `goto done`, volatile flag bytes	00b90eb4, 00418c20, 007fbef0	
+008122c0	90.7	one volatile access to turn off stack packing (frame too small / temps share)	family 2, bad_alloc family	
+00812de0	97.0	`// COMPILER: RTM`	00abaf40	
+00825390	48.8	const/zero in callee-saved reg: zero-store order after if-block, single `f = 0;` after chain, volatile tested field, forceinline accessor	0042a200, 0066aed0, 00897c90	
+008372a0	40.5	const 1/zero in callee-saved reg: single result var `int r = 1;...return r;` / zero-store order / forceinline accessor (00bc8720, 004339d0, 0066aed0, 00897c90)	PR#1-69/PR#132+, 004339d0	
+00839500	93.2	`x ? x : x` / callee-saved tie rule: move the winning initialiser earlier	PR#367-370, 00430860	
+0083cce0	51.2	DEAD END: per-branch cvtpd2ps; try if/else vs ?: per branch (007d3620)	007d3620	
+0083e6a0	92.3	named local for vcall arg / R MakeR() hidden-return vcall as 00840290	00840290, PR#367-370	
+0083ef60	97.6	0083ef60 (97.6) + 008037a0 (95.0) - `R MakeR()` hidden-return vcall + trailing args of the later 9-arg call, as matched 00840290	008037a0, 00840290 (mined part 3)	
+00844260	22.0	007234d0 (56.0), 00844260 (22.0), 008f4950 (21.5), 007cd9f0 (97.1), 005aca70 (24.6) - __int64/double union instead of align(8) for the ebp-reusing `and esp,-8` frame	007234d0, 008f4950, 007cd9f0 (mined part 3)	
+00845dc0	90.8	00845dc0 (merged switch tail lives in the case written first - reorder cases)	(mined part 1)	
+00846210	4.8	Sisters now MATCH (similar.py): 0058dee0, 0059fab0, 005ad8e0, 00846210 from 005ad6b0 (Array16_CopyRange)	0058dee0, 0059fab0, 005ad8e0 (mined part 1)	
+00846330	98.8	sink Pad() counts	family 1, 00547b10	
+0084b010	25.1	sink position of one `x ? x : x`	PR#367-370, 00432b20	
+0084b330	95.8	named local for vcall arg / R MakeR() hidden-return vcall as 00840290	00840290, PR#367-370	
+0084ddd0	28.0	const/zero in callee-saved reg: zero-store order after if-block, single `f = 0;` after chain, volatile tested field, forceinline accessor	0042a200, 0066aed0, 00897c90	
+008519b0	92.8	`x ? x : x` / callee-saved tie rule: move the winning initialiser earlier	PR#367-370, 00430860	
+00853d20	40.5	sink position of one `x ? x : x`	PR#367-370, 00b1e660 (identity join)	
+00861d00	93.1	sink position of one `x ? x : x` (scratch rotation by one step)	PR#367-370 family 3, 00432b20	
+00866120	88.9	sink Pad() counts	family 1, 00547b10	
+00866d50	65.9	sink position of one `x ? x : x`	PR#367-370, 00432b20	
+00868bd0	55.2	same-file `__declspec(noinline)` read-only callee (no LTCG needed)	006a3a00 (PR#70-131)	
+0086a7f0	75.0	sink position of one `x ? x : x`	PR#367-370, 00b1e660 (identity join)	
+00870da0	95.7	one volatile access to turn off stack packing	family 2	
+0087b8a0	43.8	sink position of one `x ? x : x`	PR#367-370, 00432b20	
+0087c160	91.3	sink position of one `x ? x : x` (scratch rotation by one step)	PR#367-370 family 3, 00432b20	
+0087d360	85.8	007c47a0, 007c46a0, 0087d360 from 0088d440	007c47a0, 007c46a0, 0088d440 (mined part 1)	
+0087efd0	44.1	sink position of one `x ? x : x`	PR#367-370, 00432b20	
+0087f480	95.6	sink position of one `x ? x : x`	PR#367-370, 00b1e660 (identity join)	
+0087f640	90.1	named local for vcall arg / R MakeR() hidden-return vcall as 00840290	00840290, PR#367-370	
+0087f7d0	93.8	named local for vcall arg / R MakeR() hidden-return vcall as 00840290	00840290, PR#367-370	
+00882250	43.5	sink Pad() counts	family 1, 00547b10	
+00884840	39.3	`(g ? g : g)->lock.leave()` for the lock-release lea form (+ `int r = 1` single-result for const 1)	PR#367-370, 006226b0	
+008865e0	85.6	sink position of one `x ? x : x`	PR#367-370, 00432b20	
+0088a1f0	76.8	sink Pad() counts	family 1, 00547b10	
+0088c460	90.4	sink Pad() counts	family 1, 00547b10	
+0088d090	87.9	sink Pad() counts (family 1 SSE2 roles)	family 1, 00547b10	
+0088e080	85.3	`(g ? g : g)->lock.leave()` for the lock-release lea form (+ `int r = 1` single-result for const 1)	PR#367-370, 006226b0	
+00897620	32.7	one volatile access to turn off stack packing (family 2)	family 2, bad_alloc family	
+0089c0a0	57.8	const/zero in callee-saved reg: zero-store order after if-block, single `f = 0;` after chain, volatile tested field, forceinline accessor	0042a200, 0066aed0, 00897c90	
+008a96c0	39.7	sink position of one `x ? x : x`	PR#367-370, 00432b20	
+008b8c10	28.8	const/zero in callee-saved reg: zero-store order after if-block, single `f = 0;` after chain, volatile tested field, forceinline accessor	0042a200, 0066aed0, 00897c90	
+008b9ea0	75.0	`lea eax,[eax+ebx+8]; mov [eax],ecx` (008b9ea0)	(mined part 1)	
+008bd9d0	16.9	sink position of one `x ? x : x`	PR#367-370, 00b1e660 (identity join)	
+008c1940	99.2	family_5_ra.py / family_5_auto.py constant order	family 5	
+008c9140	38.1	`x ? x : x` / callee-saved tie rule: move the winning initialiser earlier	PR#367-370, 00430860	
+008c9b10	90.7	`(g ? g : g)->lock.leave()`	006226b0	
+008cf580	43.3	shr+and -> `and 0x6000` (008cf580)	(mined part 1)	
+008d0830	80.3	`(g ? g : g)->lock.leave()`	006226b0	
+008d7080	95.1	sink position of one `x ? x : x`	PR#367-370, 00b1e660 (identity join)	
+008dc3e0	87.0	tail-merge representative: case/return order, `goto done`, volatile flag bytes	00b90eb4, 00418c20, 007fbef0	
+008dc580	40.0	008dc580 (SecureFloat temp from 008dc670)	008dc670 (mined part 2)	
+008dd1a0	71.1	one volatile access to turn off stack packing (frame too small / temps share)	family 2, bad_alloc family	
+008e30f0	85.3	`(g ? g : g)->lock.leave()` for the lock-release lea form (+ `int r = 1` single-result for const 1)	PR#367-370, 006226b0	
+008e31b0	85.3	`(g ? g : g)->lock.leave()` for the lock-release lea form (+ `int r = 1` single-result for const 1)	PR#367-370, 006226b0	
+008e5680	45.1	vector erase loop keeping it+1 spilled (0093dda0, same family as 008e5680/0093dcf0)	0093dda0, 0093dcf0 (mined part 1)	
+008e9aa0	25.6	`(g ? g : g)->lock.leave()`	006226b0	
+008f4950	21.5	007234d0 (56.0), 00844260 (22.0), 008f4950 (21.5), 007cd9f0 (97.1), 005aca70 (24.6) - __int64/double union instead of align(8) for the ebp-reusing `and esp,-8` frame	007234d0, 00844260, 007cd9f0 (mined part 3)	
+00900070	84.3	tail-merge representative: case/return order, `goto done`, volatile flag bytes	00b90eb4, 00418c20, 007fbef0	
+009047e0	84.9	sink Pad() counts	family 1, 00547b10	
+00907a10	56.6	tail-merge representative: case/return order, `goto done`, volatile flag bytes	00b90eb4, 00418c20, 007fbef0	
+00911a70	91.4	sink position of one `x ? x : x`	PR#367-370, 00b1e660 (identity join)	
+00923030	82.8	sink position of one `x ? x : x` (scratch rotation by one step)	PR#367-370 family 3, 00432b20	
+00923100	78.1	sink position of one `x ? x : x`	PR#367-370, 00432b20	
+0093dcf0	14.1	vector erase loop keeping it+1 spilled (0093dda0, same family as 008e5680/0093dcf0)	0093dda0, 008e5680 (mined part 1)	
+0093dda0	14.9	vector erase loop keeping it+1 spilled (0093dda0, same family as 008e5680/0093dcf0)	008e5680, 0093dcf0 (mined part 1)	
+009482b0	94.1	sink position of one `x ? x : x`	PR#367-370, 00b1e660 (identity join)	
+0094e960	93.7	sink position of one `x ? x : x`	PR#367-370, 00432b20	
+009656a0	24.8	one volatile access to turn off stack packing (frame too small / temps share)	family 2, bad_alloc family	
+00969100	28.6	sink Pad() counts	family 1, 00547b10	
+0096d3a0	23.0	one volatile access to turn off stack packing (frame too small / temps share)	family 2, bad_alloc family	
+009753c0	90.5	004bab60, 00459c90, 009753c0, 009757f0 (SetCount via `Reserve(n, const int& keep)` + ResizeKeep as `if (n != capacity) {...}` from 00492030 - natural alternative to the _ReadWriteBarrier shape)	004bab60, 00459c90, 009757f0 (mined part 2)	
+009757f0	93.5	004bab60, 00459c90, 009753c0, 009757f0 (SetCount via `Reserve(n, const int& keep)` + ResizeKeep as `if (n != capacity) {...}` from 00492030 - natural alternative to the _ReadWriteBarrier shape)	004bab60, 00459c90, 009753c0 (mined part 2)	
+00980ca0	60.6	const 1/zero in callee-saved reg: single result var `int r = 1;...return r;` / zero-store order / forceinline accessor (00bc8720, 004339d0, 0066aed0, 00897c90)	PR#1-69/PR#132+, 004339d0	
+00a24687	96.7	DEAD END: not VS2005-SP1 (dxerr VS2003 /GS, inline-asm fistp, PGO?) - skip	PR#132+ dead end	
+00a3bc2d	22.2	DEAD END: not VS2005-SP1 (dxerr VS2003 /GS, inline-asm fistp, PGO?) - skip	PR#132+ dead end	
+00a3be0b	22.1	DEAD END: not VS2005-SP1 (dxerr VS2003 /GS, inline-asm fistp, PGO?) - skip	PR#132+ dead end	
+00a405e0	98.5	x87 knobs: self-assignment `t.x = t.x;`, a.dot3(b) vs b.dot3(a), getSimdAt, by-value hkSimdReal	00a55310, 00bdcd20, 00c1ee80	havok
+00a44ef0	84.5	x87 operand orders that ignore source form: lengthSquared3 x,y,z (00ae56a0), `k*n - d - c` (00a44ef0), roles in rotateInversePoints (00ab4ac0), register choice 00acd8f0, single fadd order 00bf32b0 (twin 00bf2c30 is MATCH	00ae56a0, 00ab4ac0, 00acd8f0 (mined part 1)	havok
+00a4eb10	55.6	same-file `__declspec(noinline)` read-only callee (no LTCG needed)	006a3a00 (PR#70-131)	havok
+00a60da0	82.1	per-unit flags (units.py)	PR#132+	havok
+00a62400	89.4	sink position of one `x ? x : x`	PR#367-370, 00432b20	havok
+00a65610	14	DEAD END: not VS2005-SP1 (dxerr VS2003 /GS, inline-asm fistp, PGO?) - skip	PR#132+ dead end	havok
+00a70c40	98.8	x87 knobs: self-assignment `t.x = t.x;`, a.dot3(b) vs b.dot3(a), getSimdAt, by-value hkSimdReal	00a55310, 00bdcd20, 00c1ee80	havok
+00aa1960	65.8	LTCG register convention: try same-file `static __declspec(noinline)` callee with real body (rule 006a3a00/00b7e6c3), else ltcg.py	006a3a00	havok
+00aa94f0	97.0	one volatile access to turn off stack packing (frame too small / temps share)	family 2, bad_alloc family	havok
+00aa96d0	97.1	one volatile access to turn off stack packing (frame too small / temps share)	family 2, bad_alloc family	havok
+00ab4ac0	69.7	x87 operand orders that ignore source form: lengthSquared3 x,y,z (00ae56a0), `k*n - d - c` (00a44ef0), roles in rotateInversePoints (00ab4ac0), register choice 00acd8f0, single fadd order 00bf32b0 (twin 00bf2c30 is MATCH	00ae56a0, 00a44ef0, 00acd8f0 (mined part 1)	havok
+00aba4d0	20.1	`// COMPILER: RTM`	00abaf40	havok
+00ac3e30	18.2	LTCG register convention: try same-file `static __declspec(noinline)` callee with real body (rule 006a3a00/00b7e6c3), else ltcg.py	006a3a00	havok
+00acd760	96.7	sink position of one `x ? x : x`	PR#367-370, 00432b20	havok
+00acd8f0	26.8	sink position of one `x ? x : x` (scratch rotation by one step)	PR#367-370 family 3, 00432b20	havok
+00acf0f0	10.1	same-file `__declspec(noinline)` read-only callee (no LTCG needed)	006a3a00 (PR#70-131)	havok
+00ad3a70	56.6	Folding cl will not undo: `k*16+0x10` -> `(k+1)<<4` (00ad3a70)	(mined part 1)	havok
+00ae4e60	21.7	`// COMPILER: RTM`	00abaf40	havok
+00ae56a0	82.5	x87 operand orders that ignore source form: lengthSquared3 x,y,z (00ae56a0), `k*n - d - c` (00a44ef0), roles in rotateInversePoints (00ab4ac0), register choice 00acd8f0, single fadd order 00bf32b0 (twin 00bf2c30 is MATCH	00a44ef0, 00ab4ac0, 00acd8f0 (mined part 1)	havok
+00aef7c0	5.6	DEAD END: not VS2005-SP1 (dxerr VS2003 /GS, inline-asm fistp, PGO?) - skip	PR#132+ dead end	havok
+00af05b0	76.5	DEAD END: hkToIntFast inline asm / LTCG static convention - try in-file noinline callee	00b25940 twin	havok
+00af2490	20.0	DEAD END: hkToIntFast inline-asm fistp dword (not source; /QIfist gives qword) - skip	PR#1-69 dead end, 00b3ec30	havok
+00af3550	12.8	LTCG register convention: try same-file `static __declspec(noinline)` callee with real body (rule 006a3a00/00b7e6c3), else ltcg.py	006a3a00	havok
+00afe730	21.8	sink position of one `x ? x : x`	PR#367-370, 00b1e660 (identity join)	havok
+00b04e30	98.9	x87 knobs: self-assignment `t.x = t.x;`, a.dot3(b) vs b.dot3(a), getSimdAt, by-value hkSimdReal	00a55310, 00bdcd20, 00c1ee80	havok
+00b05700	92.0	sink position of one `x ? x : x`	PR#367-370, 00b1e660 (identity join)	havok
+00b05910	97.5	one volatile access to turn off stack packing (frame too small / temps share)	family 2, bad_alloc family	havok
+00b114a0	99.3	x87 knobs: self-assignment `t.x = t.x;`, a.dot3(b) vs b.dot3(a), getSimdAt, by-value hkSimdReal	00a55310, 00bdcd20, 00c1ee80	havok
+00b12170	16.9	const 1/zero in callee-saved reg: single result var `int r = 1;...return r;` / zero-store order / forceinline accessor (00bc8720, 004339d0, 0066aed0, 00897c90)	PR#1-69/PR#132+, 004339d0	havok
+00b25db0	3.1	DEAD END: hkToIntFast inline asm / LTCG static convention - try in-file noinline callee	00b25940 twin	havok
+00b2b3f0	45.1	`// COMPILER: RTM`	00abaf40	havok
+00b35310	35.9	DEAD END shrink-wrapped callee-saved pushes; only lead: use ebx/ebp in tail (big_2509)	big_2509	havok
+00b37780	96.5	x87 knobs: self-assignment `t.x = t.x;`, a.dot3(b) vs b.dot3(a), getSimdAt, by-value hkSimdReal	00a55310, 00bdcd20, 00c1ee80	havok
+00b380b0	19.2	`// COMPILER: RTM`	00abaf40	havok
+00b39c70	33.6	redundant inner `n>0` guard kept (00b39c70)	(mined part 1)	havok
+00b3b000	74.7	x87 knobs: self-assignment `t.x = t.x;`, a.dot3(b) vs b.dot3(a), getSimdAt, by-value hkSimdReal	00a55310, 00bdcd20, 00c1ee80	havok
+00b3c670	99.5	00b3c670 (99.5) - setRotatedDir q2minus1 as a 4-iteration loop (PR160)	(mined part 3)	havok
+00b3d6e0	22.2	00b3d6e0, 00b3d700 (callers of 00b3d540)	00b3d700, 00b3d540 (mined part 2)	havok
+00b3d700	34.5	00b3d6e0, 00b3d700 (callers of 00b3d540)	00b3d6e0, 00b3d540 (mined part 2)	havok
+00b3d9b0	21.6	`// COMPILER: RTM`	00abaf40	havok
+00b3ec30	59.4	DEAD END: hkToIntFast inline-asm fistp dword (not source; /QIfist gives qword) - skip	PR#1-69 dead end, 00b3ec30	havok
+00b3efd0	20.8	DEAD END: hkToIntFast inline-asm fistp dword (not source; /QIfist gives qword) - skip	PR#1-69 dead end, 00b3ec30	havok
+00b59380	14.1	DEAD END: hkToIntFast inline asm / LTCG static convention - try in-file noinline callee	00b25940 twin	havok
+00b7478e	5	00b7478e (5) register-ABI wcscmp `sbb eax,eax; sbb eax,-1`	(mined part 3)	
+00b75dca	48.2	00b75dca (48.2) 16-bit `shr cx; je` then movzx	(mined part 3)	
+00b8551d	60.3	00b8551d (`goto Error/Cleanup` labels)	(mined part 1)	
+00b86f12	39.4	per-unit flags (units.py)	PR#132+	
+00b87a87	85.3	`x ? x : x` / callee-saved tie rule: move the winning initialiser earlier	PR#367-370, 00430860	
+00b91fa4	97.4	const/zero in callee-saved reg: zero-store order after if-block, single `f = 0;` after chain, volatile tested field, forceinline accessor	0042a200, 0066aed0, 00897c90	
+00b93564	12.7	LTCG-only shape: try same-file noinline callee, else ltcg.py	006a3a00	
+00b99534	27.9	const 1/zero in callee-saved reg: single result var `int r = 1;...return r;` / zero-store order / forceinline accessor (00bc8720, 004339d0, 0066aed0, 00897c90)	PR#1-69/PR#132+, 004339d0	
+00b99f33	21.0	const/zero in callee-saved reg: zero-store order after if-block, single `f = 0;` after chain, volatile tested field, forceinline accessor	0042a200, 0066aed0, 00897c90	
+00b9e169	42.9	00b9e169 from 00b9df66 (XUIMessage::Init body in file)	00b9df66 (mined part 1)	
+00b9f645	26.9	const/zero in callee-saved reg: zero-store order after if-block, single `f = 0;` after chain, volatile tested field, forceinline accessor	0042a200, 0066aed0, 00897c90	
+00ba5d26	30.0	DEAD END shrink-wrapped callee-saved pushes; only lead: use ebx/ebp in tail (big_2509)	big_2509	
+00ba808a	13.6	per-unit flags (units.py)	PR#132+	
+00bb4ef2	82.3	`x ? x : x` / callee-saved tie rule: move the winning initialiser earlier	PR#367-370, 00430860	
+00bbf080	20.3	00bbfaa0 (17.5) <-> 00bbf080 (20.3) ortho/perspective twins - match one, copy to the other	00bbfaa0 (mined part 3)	
+00bbfaa0	17.5	00bbfaa0 (17.5) <-> 00bbf080 (20.3) ortho/perspective twins - match one, copy to the other	00bbf080 (mined part 3)	
+00bc8190	85.2	sink Pad() counts (family 1 SSE2 roles)	family 1, 00547b10	
+00bcaeb0	78.7	00bcaeb0 (from 4D sister 00bcaf90)	00bcaf90 (mined part 2)	
+00bcc1d0	30.4	DEAD END: fill branch order vs induction variable	PR#132+	
+00bd11a0	37.0	D3DX `xor ebp,ebp` zero without the {0} stores (00bd11a0)	(mined part 1)	
+00bdcd20	99.0	x87 knobs: self-assignment `t.x = t.x;`, a.dot3(b) vs b.dot3(a), getSimdAt, by-value hkSimdReal	00a55310, 00bdcd20, 00c1ee80	havok
+00be1a40	98.2	00be1a40 (98.2) - 00b3d2e0 9-element copy	00b3d2e0 (mined part 3)	havok
+00be3960	71.2	x87 knobs: self-assignment `t.x = t.x;`, a.dot3(b) vs b.dot3(a), getSimdAt, by-value hkSimdReal	00a55310, 00bdcd20, 00c1ee80	havok
+00bea070	91.9	one volatile access to turn off stack packing (frame too small / temps share)	family 2, bad_alloc family	havok
+00bf2950	97.5	x87 knobs: self-assignment `t.x = t.x;`, a.dot3(b) vs b.dot3(a), getSimdAt, by-value hkSimdReal	00a55310, 00bdcd20, 00c1ee80	havok
+00bf2ac0	95.5	x87 knobs: self-assignment `t.x = t.x;`, a.dot3(b) vs b.dot3(a), getSimdAt, by-value hkSimdReal	00a55310, 00bdcd20, 00c1ee80	havok
+00bf2d10	95.8	x87 knobs: self-assignment `t.x = t.x;`, a.dot3(b) vs b.dot3(a), getSimdAt, by-value hkSimdReal	00a55310, 00bdcd20, 00c1ee80	havok
+00bf32b0	98.1	x87 operand orders that ignore source form: lengthSquared3 x,y,z (00ae56a0), `k*n - d - c` (00a44ef0), roles in rotateInversePoints (00ab4ac0), register choice 00acd8f0, single fadd order 00bf32b0 (twin 00bf2c30 is MATCH	00ae56a0, 00a44ef0, 00ab4ac0 (mined part 1)	havok
+00c08960	96.8	x87 knobs: self-assignment `t.x = t.x;`, a.dot3(b) vs b.dot3(a), getSimdAt, by-value hkSimdReal	00a55310, 00bdcd20, 00c1ee80	havok
+00c17e70	99.3	Sister fixes not yet applied: 00c17e70 + 00c17fa0 (hkSimdReal horizontalAdd3 from 00c17b40)	00c17fa0, 00c17b40 (mined part 2)	havok
+00c17fa0	98.7	Sister fixes not yet applied: 00c17e70 + 00c17fa0 (hkSimdReal horizontalAdd3 from 00c17b40)	00c17e70, 00c17b40 (mined part 2)	havok
+00c1ee80	98.5	x87 knobs: self-assignment `t.x = t.x;`, a.dot3(b) vs b.dot3(a), getSimdAt, by-value hkSimdReal	00a55310, 00bdcd20, 00c1ee80	havok

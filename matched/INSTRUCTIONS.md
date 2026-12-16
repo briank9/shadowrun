@@ -242,14 +242,18 @@ original compiler behaves (patterns that always differ, flags that changed somet
   return p; }` (`->right` at +4 for _Max; the isnil byte offset varies). See matched/005318e0_*.cpp.
 - tools/match/ltcg.py now links functions with EH frames (EH symbols are no longer exported; stubs the code generator
   also emits are dropped).
-- Register-convention static helper: if the registers come out wrong, ROTATE the parameter order (plain cl picks which
-  params go to ecx/eax/edx by position).
+- Register-convention static helper: which params land in which registers is decided mostly by the callee's BODY,
+  not by position - write the real body first (00b7e6c3, 00b10f50, Havok writePointers). Reordering params did nothing
+  in PR #252; "pointer params last" worked once (00b8386f) and changing one param type (`const float*` ->
+  `const void*`) swapped esi/edi - try those after the body (corrected Dec 16, PR #252).
 - Dead store kept in a ctor (+8=4 then +8=v): split the class: a base data struct WITHOUT a vtable sets the first value,
   the first polymorphic level sets the second (see matched/0073f2d0_*.cpp). One class always drops the dead store.
 - A class with a vptr and a `double` member pads the vptr to 8: the first field is at +8, not +4.
 - `new T` with an EH frame (state 0 store, null check, ctor call): T's ctor must be able to throw (not throw()) and T
   needs a class-level operator delete next to its operator new (see matched/0068a8a0_*.cpp).
-- Unwind map lists locals with dtors but no dtor call on the normal path: LTCG removed them; build with ltcg.py.
+- Unwind map lists locals with dtors but no dtor call on the normal path: first define the callee that takes the
+  temp's address IN THE FILE as `__declspec(noinline)` with a real body (0055dab0, real map::operator[]) - plain cl
+  then knows it as well as LTCG did; ltcg.py only if that fails (corrected Dec 16, PRs #1-#69).
 - `mov ecx,imm; push ecx` for a constant arg: a 4-byte struct by value without a copy ctor.
 - `bool r=false; if(...) r=true; return r;` gives the `xor al,al` form. A char[] pad in a by-value struct adds /GS: use int[].
 - 0x00b4-0x00be functions with `push [esp+8]` (push from memory) need `// FLAGS: /O1 /Gy`.
@@ -321,7 +325,10 @@ original compiler behaves (patterns that always differ, flags that changed somet
 ## LESSONS FROM BIG 216-237 (Dec 7)
 - Real virtual call = `mov edx,[vt+N]; call edx`; a cast function-pointer call loads the slot into eax.
 - EH frame with only the pushed `cookie^esp` (no second /GS cookie): local buffers must be `int[]`, not `char[]`. Conversely, a /GS cookie with no visible buffer: add a member struct with `char d[N]`.
-- `and esp,-8`/-16 frame with int-only locals: `__declspec(align(8))` / `align(16)` local struct.
+- `and esp,-8`/-16 frame with int-only locals: `__declspec(align(8))` / `align(16)` local struct - BUT if the original
+  also uses ebp as a general register in that frame, the 8-alignment must come from the local's TYPE (a union/struct
+  with an `__int64` or `double` member, `union { struct { Cache* c; int pos; }; __int64 all; }`): align(8) keeps ebp
+  reserved as frame pointer (007d0780 56->84, 00723220, 008b1700 MATCH) (corrected Dec 16, PRs #132-#370).
 - `pxor xmm0,xmm0; movq [x],xmm0` = `#pragma intrinsic(memset)` + `memset(p,0,8)`.
 - `x <= 0` gives `cmp 0; jg`; `x < 1` gives `cmp 1; jge`. `id>=10 && id<=19` gives `lea; cmp 9; ja`. `!(f > c)` gives `comisd x,[c]; ja`.
 - `x -= k<<3` gives `lea ecx,[8*k]; sub`; `k*8` gives neg/lea.
@@ -381,6 +388,10 @@ original compiler behaves (patterns that always differ, flags that changed somet
 Templates to copy first (most new matches were a copy of a sister file plus new offsets):
 - Handle-table Resolve, "mid order": 0072f160, 00800b70, 004b2e50; "pre order": 007c5200, 00519a80. Most game logic that touches handles is one of these.
 - CacheIter walk (an `__declspec(align(8))` iterator local gives `and esp,-8`): 004ec440, 0059bc90, 005ca2d0. Two iterators at function scope get separate slots (0058e550).
+  Leave the align(8) OFF when something else already forces 8-alignment (volatile 8-byte HandleEntry, `unsigned
+  __int64` Resolve locals, Vec3 by value, a double in a local struct) - it makes the frame 8 too big or costs ebp as a
+  general register (00827820 58->100, 0082f840, 0078e2d0); use the __int64/double union when ebp must stay free
+  (corrected Dec 16, PRs #70-#370).
 - Factories `g = new T(g_classData)` (class op new = TLS heap + bad_alloc, class op delete): 004b4460, 004b2280, 004a2430.
 - Serializers (chained Read/Write returning Stream*): 006dab70, 008347e0, 006be8e0. Stream Read/Write are THISCALL members of the stream (`mov ecx,[stream]; cmp [ecx+4],2; push; call`, no add esp), even when their bodies never touch ecx. Declaring them stdcall gives a stuck 95.3%.
 - Havok: hkpWorld add/remove (queue the op when locked, otherwise lock/work/unlock inline): 00aa9d80, 00aa4990. hkArray: removeAt is `m_data[i] = m_data[--m_size]` (`add [size],-1` then reload); indexOf is inline, ending in `or eax,-1`. hkArrayUtil helpers are in 00bd9550; _reduce needs a separate newCapacity local for the imul operand order.
@@ -392,6 +403,9 @@ Compiler / source lessons:
 - XUI commands: an XUICommandData{size=4} base from 0073dfe0 (00415260, 004227e0). This should fix 0073e160 and 0073e1f0 ("original loads the 4 into eax"). The inline dtor needs Mem_FreeOrRelease `throw()` plus novtable to drop the vptr store.
 - 00979cf0 is a third twin of 00979b30/00979c10 (Camera/Anim rotation mode, 216 bytes with the jump table).
 - Switch case blocks come out in SOURCE order: write the cases in the layout order you see (e.g. 1,2,3,4,6,5,7,8,9). rc_bad only flags the jump-table relocs.
+  Not under /O1: /O1 compare-chain cases come out in descending value order / split at the pivot (00b9e98b,
+  big_1752); and an /O2 2-case switch lays out the higher case first while EH states follow source order - put case
+  1's code above the switch with gotos (0050d340 34->80%) (corrected Dec 16, PRs #70-#131).
 - A vcall arg loaded before the vptr: compute the arg into a named local first (`int p = s->f(); o->v(a,p);`).
 - An index reloaded from `this` at every store: pass it to a `__forceinline` helper as `const int&` (a plain `inline` helper was not inlined).
 - Game Vec<T>::SetCount(0) = `if(reserved<0)..; if(capacity<0) Resize`. Reserve takes `keep` as `const int&` and ResizeKeep takes it by value; any other combination changes the load order or the registers.
@@ -435,8 +449,10 @@ Compiler/source shapes:
 - A store run in a ctor: real member sub-objects with ctors, then volatile body stores, then plain trailing stores. A byte zeroed before the vptr store: data in a non-polymorphic base, vptr class derives from it.
 - A field zeroed right after an inlined member ctor = its own member struct with a zeroing ctor.
 - Vector delete count at [data-0x10] = element type is align(16). `and esp,-16` with no stack use = one align(16) float local held in a register.
-- /GS shadow copies of params appear only for POINTER params (declare void*, not int).
-- Register-arg callees (esi/eax, ecx/esi/edx/edi): `static __declspec(noinline)` in the same file; LTCG-preserved edx across a call: noinline callee in file + tools/match/ltcg.py. ltcg.py needs the mangled symbol for EH functions.
+- /GS shadow copies of params appear mainly for POINTER params (declare void*, not int: 004d6850 22->95, 0067bb30
+  18.8->100), but follow how a param is USED, not only its type: a GS copy shared with a float out value =
+  `Get(h, (float*)&h, &y)` (00a405e0); an opaque `int` context param drops its copy (corrected Dec 16, PRs #70-#370).
+- Register-arg callees (esi/eax, ecx/esi/edx/edi): `static __declspec(noinline)` in the same file; LTCG-preserved edx across a call: a same-file `__declspec(noinline)` callee with a real (read-only) body is usually enough WITHOUT ltcg.py - cl knows its exact clobber set / mod-ref (004d5f90 edx, 004aa420 ecx, 006a3a00 41.8->100, 0077adb0 20->100); keep the callee extern when the original spills xmm around the call (PR #359) (corrected Dec 16, PRs #70-#370). CONFLICT, unresolved: PR #255 put the noinline callee in an anonymous-namespace struct and it worked; PR #340 reports an anonymous namespace LOSES the effect (use a normal exported noinline member). Try the exported form first, then anonymous. ltcg.py needs the mangled symbol for EH functions.
 - Dead-arg-slot reuse depends on the other dead-slot locals' sizes and scopes (give an empty helper an `int d;` and its own {} block).
 - Mis-labelled "std::bad_alloc::ctor_dtor" is often a member that inlines `new T(...)` (put the mangled symbol on the FUNCTION line).
 - Code that reuses WS::operator=(const wchar_t*) (0x467860) results: `a = (b = L"");`.
@@ -504,8 +520,9 @@ Table size note: 00c19c40 is really 6975 bytes (x87 solver interpreter, skip).
 - Intrusive list PushBack: `Node* tail = head.prev; Node* h = &head;` (that order) gives the original register use;
   `h` first swaps ebx/esi.
 - Reading ctor push order: replay the `[esp+N]` loads with the running push count to recover permuted ctor args.
-- Function-static vectors: `inline const V& Get(){ static V v(a,b,c); return v; }`; any non-zero literal works
-  (constants are relocations); equal literals share one register like the original. Use 0.0f where it uses xorps.
+- Function-static vectors: `inline const V& Get(){ static V v(a,b,c); return v; }`; any non-zero literal
+  byte-matches (constants are relocations) BUT write the value the original's .rdata holds - a wrong constant is a
+  wrong decompilation check.py cannot see (corrected Dec 16, 00566ef0); equal literals share one register like the original. Use 0.0f where it uses xorps.
   A static initialised from a call needs the callee `throw()` to drop the EH frame.
 - sr::State_* float code: `x *= 0.95; if (x > 0.1f)` only matches with `/fp:fast` (default compares in double).
   Worth retrying other float partials in sr::State_* / Bot_* with /fp:fast.
@@ -516,7 +533,8 @@ Table size note: 00c19c40 is really 6975 bytes (x87 solver interpreter, skip).
   tw2_gendd.py (deleting dtors with class delete), tw2_genlist.py (intrusive list PushBack), tw2_genser.py
   (Serialize: Base::Serialize + mode==2 ? Read : Write).
 - Unsolved shapes: WS member release that loads s BEFORE g_heap (00692ff0, 00697af0), zero kept in ebx
-  (0066aed0), deleting dtor without vptr store, AkArray::AddLast fail-block placement (009977c0).
+  (0066aed0 - solved, corrected Dec 16 PRs #1-#69: zero stores after an `if (buf == 0) {...}` block run on every path
+  and pin 0 in ebx; an early `return` inside the block gives immediates), deleting dtor without vptr store, AkArray::AddLast fail-block placement (009977c0).
 
 ## UNROTATED TOP-TEST LOOPS (Dec 9, verified on 006ef700 70.8->96.2%, 00646030 36.4->97.9%, 00660c30, 00b3a670)
 If the original keeps a loop's test at the TOP (`cmp i,N; jae exit; ...body...; jmp top`) and every C loop form you
@@ -571,7 +589,9 @@ write gets rotated (test moved to the bottom), write it with an hkBool-style fla
 - Havok rdtsc timer slot reused later: plain local with volatile accesses, not a volatile local (00a6dda0).
 - Hand-written vector _Tidy: free through an inline `alval.deallocate(p,n)` (008a73f0).
 - Lock guard whose EH state store follows find(): the guard holds the iterator and calls find in its ctor (004b7c10).
-- Locals in dead param slots follow the order of their initialising statements (006eb080).
+- Locals in dead param slots follow the order of their initialising statements (006eb080). CONFLICT (Dec 16): big_839
+  found the local that takes a dead param slot depends on its SIZE, not declaration order (006b1950); family 2
+  measured use counts (see RULES FROM THE DEAD-END FAMILY STUDIES). Sink all three orderings.
 - `cosf()` under /arch:SSE2 forces the whole chain to x87; write plain float code with double constants (006eb080).
 - Mis-labelled "std::bad_alloc::ctor_dtor" near 0xbd0xxx: `new float[n]` image transposes, no /arch:SSE2, /MD (00bd03d0, 00bd0550).
 - Templates: Pool_AllocNextSlot family -> 0055c5f0; Quat_Multiply family -> 0047cb20; sr::*Model::vf02 -> 007e2030;
@@ -626,6 +646,8 @@ write gets rotated (test moved to the bottom), write it with an hkBool-style fla
 - `Elem& n = data[i+1]` keeps `add eax,1`; binding the Vec3 member instead folds it into +0x38 (005f19a0).
 - Templates: handle Resolve + IoResource + ErrorLog -> 0075a3e0 / 0056d440; ClassData -> 0046c080, with `new Vec3[3]` 006d16f0 (/MD).
 - DEAD END 005f19a0: constant 1 kept in ebx for guard + idx+1. Statement order, lock guards, loop wraps, dead stores and LTCG all fail.
+  (corrected Dec 16, PRs #1-#69: constant 1 in a callee-saved reg IS source - one result variable initialised to 1 and
+  cleared on the other paths with a single `return r;` (00bc8720, 004339d0); retry 005f19a0/00b12170 with it.)
 
 ## Lessons from 2026-12-14 (big_2503-big_2551)
 ### big_2503
@@ -846,7 +868,8 @@ write gets rotated (test moved to the bottom), write it with an hkBool-style fla
 - SSE2 dot product with ONE product's two loads swapped: write the inline Dot through two local pointers,
   `const Vec3* a = this; const Vec3* b = &v; return a->x*b->x + a->y*b->y + a->z*b->z;` (00944970). Swapping
   operands, casts, accessors, named/double temps did nothing; swapping this/arg flips the other products too.
-- /Od game code is really `/Od /Ob1` (inlines are expanded). A float constant arg that shows as
+- /Od game code is usually `/Od /Ob1` (inlines are expanded); 004a4c30 matched with `/Od /arch:SSE2` and no /Ob1,
+  so try both (corrected Dec 16, PRs #70-#131). A float constant arg that shows as
   `movss xmm0,[__real]; push ecx; movss [esp],xmm0` instead of `fld1`/`fld [c]; fstp [esp]` is a constant passed
   through an inline conversion helper: `inline float ToFloat(double d){return (float)d;}` called as `ToFloat(1.0)`
   (004a7d30). Plain literals, consts, casts, ternaries, default args and an inline `return 1.0f;` all give fld1.
@@ -1055,8 +1078,11 @@ constant-false branch body changes it, so it happens before dead-code removal). 
 - Aligned local (`and esp,-16`): the original's `sub esp` gives the local's real size (00b71300: 16 not 28 bytes).
 - COMMUTATIVE-XMM CRACK: an SSE2 mul with the wrong load order was fixed by a rolled 2-iteration loop
   `for (int i=0;i<2;i++) a[i] *= scale;` (fully unrolled by cl) - try it on the commutative-xmm dead ends (0088d320).
-- Dead-arg slots: order is "outer scope first, then declaration order"; named function-scope locals never go into
-  dead arg slots, temporaries and block-scope ints do; an address-taken local never shares (004ac610, 007d9830).
+- Dead-arg slots: order is "outer scope first, then declaration order"; temporaries and block-scope ints go into dead
+  arg slots; an address-taken local never shares (004ac610, 007d9830). Named function-scope locals CAN go there at
+  /O2 when they are address-taken scalars only written by a call: `unsigned v;` out-arg (00427860), a local in a dead
+  bool param slot (0048fc00), `unsigned char b; s->Read(&b,1)` (008c8fd0), one shared `int n` for all counts
+  (005eae30, 007f7570) (corrected Dec 16, PRs #70-#131; was "named function-scope locals never go there").
 - DEAD ENDS (sink-confirmed, 100-300 variants each): 0065e4b0, 007a8360, 0054b710, 00b98676, 00793ac0 (nested
   vector dtor IV), 0075aa30, 00bab301, 00936eb0, 004ac610.
 
@@ -1184,6 +1210,15 @@ STACK SLOTS (family 2, 6 matches):
   (the bad_alloc family). Not for /Od or /O1; a volatile cast on an ordinary local does nothing.
 - Slot order: esp+0 upward, most-used first (uses left after optimisation; reads/address-takes count, stores barely);
   ties to the earlier last use. Declaration order and names do not matter.
+  CONFLICT (Dec 16, contributor PRs - evidence on both sides, not resolved): PR #8 says float local DECLARATION order
+  set their slots (005ca110); big_839 says SIZE decides the dead-param-slot local (006b1950); PR #279 saw FIRST-USE
+  order and fixed it by grouping adjacent locals into one anonymous struct (0081e8b0); spill-slot order followed
+  zero-init STATEMENT order (`int bestJ; int bestI = 0; bestJ = 0;`, 00b07b90 MATCH). Family 2's use-count rule is
+  the measured one (6 matches); treat the others as tie-breaks to sink.
+  /O1 (corrected Dec 16, PRs #132-#370; was "unresolved"): address-taken function-scope locals always own a slot,
+  address-taken locals in disjoint blocks share, spills are packed by lifetime, the address-taken local with the MOST
+  uses gets the dead param slot (00ba05e6); fewer named variables fixed a whole frame (00bb58e0 17->100). Earlier
+  /O1 reports still disagree: declaration order (00b8732f, 00b8599a), use counts (00b8069e), neither (00b9bec4).
 - Two objects share a slot only if neither's scope contains the other (inlined bodies are child scopes).
 SPILL RELOADS (family 4, 1 match): after a call that cannot write memory (sinf etc.), spilled values reload in
   internal symbol order: named locals/params first, compiler temps later in creation order (00bcfd90).
@@ -1234,6 +1269,170 @@ OTHER:
 - Fix vtable slot counts from the original displacements before trusting check.py's score.
 - Don't trust old header notes: 0045f060's "check.py misreads __catch" was a wrong element type.
 - check.py / sink.py instruction scores break after jump tables (objdump stops at $LN labels).
-- Dead ends: `test` vs `cmp reg,<zero-reg>` (00554220/290/300); `mov ecx,this` before vcall arg pushes (009444d0);
+- Dead ends: `test` vs `cmp reg,<zero-reg>` (00554220/290/300 - lead, corrected Dec 16 PRs #1-#69: one result
+  variable reused by both calls, 00b9c9d4; a field copy `unsigned c = list.count; if (c > 0)`, 00655760); `mov ecx,this` before vcall arg pushes (009444d0);
   x87 float spilled as dword (00812de0, maybe RTM); dxerr jump tables without padding (00a24687); /O1 known-zero
   eax reuse (00b91fa4, 00ba92f6).
+
+## CONTRIBUTOR LESSONS (PRs #1-#370, consolidated Dec 16)
+Mined from 215 contributor PR descriptions; only what the sections above did not already say. Contradictions with
+older lines were fixed in place (search "corrected Dec 16"). Open retries: matched/scratch/pr_retry.tsv.
+- CAUTION: float literals/constants are relocations, so a WRONG constant value still byte-matches (00566ef0 matched
+  with 1.00000012f, 004ff460 with 1e30f). check.py cannot catch it: write the value the original's .rdata holds
+  (read it with pecoff.py), and reviewers should check literals.
+REGISTERS
+- Constant 1 in a callee-saved reg = ONE result variable set to 1 and cleared on the other paths, single `return r;`
+  (`bool r = true; ... else r = false; return r;` 00bc8720; `int r = 1; if (x) {...; *h = r; r = 0;}` 004339d0).
+- Zero in a callee-saved reg is often CONTROL FLOW: zero stores after an `if (buf == 0) {...}` run on every path and pin
+  ebx; an early return inside gives immediates (0066aed0). `count = 0; mask = n-1;` gives `mov [x],0`, the other order
+  caches `xor ebx,ebx` (00bdb400). Other fixes: one `f = 0;` after an if/else chain (0042a200 49->100), the tested
+  field volatile (0083e6a0), late byte tests in a `__forceinline` accessor (00897c90 14->99.7), param copied to a
+  local before a log call (0069c830 23->100), call result as `T* volatile` read once (0080faa0). To KEEP 0 in edi:
+  `Msg* m = 0; if (!stopped) m = ...; return m;` (0066ac20).
+- `cmp eax,<zero-reg>` instead of `test`: one result var reused by both calls (00b9c9d4); `unsigned c = list.count;
+  if (c > 0)` (00655760). Bool arg as `sete bl; push ebx` when unwanted: write `i == 0` in each call's arg list (004bb200).
+- Name call args right before the call (`int sz = g->f50; void* d = g->f0;` 0047fff0 77->99; `wchar_t* buf = *str;`
+  0046a070) or copy a field to a local (`int n = o.list.count; f(n);`); the opposite - an accessor called twice gets
+  CSE'd and spills: read the field directly (004995e0). Byte field in bl = read it directly twice (0097fa70).
+- Callee-saved ties follow definition order of plain locals: move the winner's initialiser earlier (0046a1f0,
+  00b30560, 007a23c0); base-pointer locals `base + a->off` - sink all permutations (008dd1a0).
+- Nested calls in arg lists are evaluated AFTER later args are pushed: `f(g(), &local)` hoists the lea (00456b30); split
+  into named results to reorder (00404f50, 00b46f90), nest to get p pushed before g() (00a9fce0).
+- In-file `__declspec(noinline)` callee: cl knows its exact clobber set - values stay live across the call (this in ecx
+  004aa420, edx 004d5f90, vector first/last in esi/edi 00858370). Register-arg statics: an extra param of a `static
+  noinline __stdcall` helper lands in EBX (00b858ef), the pointer as FIRST param in EDI (00403400); eax+ecx params only
+  without /arch:SSE2 (00a976e0). `mov ecx,[ebp+argN]; push n; call` + `ret 4` = thiscall member of that arg's type.
+- Register-ABI callee whose eax arg is an earlier global load: pass that global as the eax arg (00430860 71->96).
+  `mov ecx,[g]; test ecx,ecx` with ecx live at a later call = g is that call's `this` (00712d50).
+STACK
+- Frame N bytes short with every slot right: the local struct is bigger than the code touches - add an unused tail
+  (`int extra[2]` 00578090; 12-byte out-param 0081de90); local at the wrong offset but right frame: its size is wrong
+  (004f2490); frame 8 short with a misplaced by-value return temp: the returned struct is bigger (PR #266).
+- `new T(x)` / `list.push_back(new T)` result in a dead arg slot: pass it to an inline wrapper taking the pointer BY
+  VALUE (`Add(T* p)`, `__forceinline Push(L& l, T* e)`); a named local adds 4 bytes (00847950, 0087c160 62->91).
+  WS/class by-value param of an inline wrapper needs `__forceinline` (plain inline is refused, 0067b590).
+- Out-param in a dead arg slot later held in a callee-saved reg: `Node* nn; Acquire(&nn); n = nn;` (00ba8ba9); read
+  back only on one path: separate temp `unsigned t; F(&t); k = t;` (00984ac0). A vcall result spilled to a slot later
+  used as out param = ONE variable `r = 0; vf(&r);` (00910af0). Gap under an out-param: `int l[2]`, pass `&l[1]` (008755a0).
+- Slot sharing: an aggregate never shares with a spilled scalar - a slot holding a count and later a Set() target is
+  one struct (00762920); separate slots per switch case = pass a TEMPORARY (`Spawn(p, &Xform())`), named locals in each
+  case share (PR #275/#277); frame too big: block-scope the tail section / one out-param (PR #343), or pass the local as
+  a temporary so it shares a big array's slot (PR #359). Two address-taken Vec3s for two calls are two variables.
+- /GS layout: only a local whose TYPE holds a char array sits next to the cookie (union a key with a char array);
+  `lea ebp,[esp-N]` + cookie at [ebp+N-4] = big local with a char buffer (00716220); frame 4 short = one more trailing
+  int in the buffer object (00667610).
+SCHEDULING / STORES
+- Store order without volatile: write through a separate pointer `Box* bx = &e->box; bx->a = ...` (00ba92f6); dtor
+  `p = 0` sinking: `*(T* volatile*)&p = 0;` inside inline `SafeDelete(T*& p)` (0075f7b0); every store of a macro run
+  volatile stopped /O2 hoisting a shared reg (006407e0); two bool stores keep order only if BOTH are volatile (00a64120).
+- `__declspec(noalias)` more: on a guard ctor + callees keeps a guard member in a register (0049c4d0), restores a tail
+  jmp (big_1724); NOT on callees returning via hidden pointer (0043fe90). `T** __restrict out` lets a global load move
+  above the store through it (00663980).
+- Getter the original calls BEFORE the arg pushes: named local first (`Finder* f = h.Get(); f->Find(key)` 007d9fd0).
+  Iterator advanced before use: bind `unsigned& v = it->val;` first (0049cae0 45->95). Head pop re-reading data[idx]:
+  reassign the same local (005f8c70); a member the original reloads in a loop: `const Vec3& v = pos;` INSIDE the loop.
+- Rolled loops: `int i = 0; do {...} while (++i < 3);` (for-forms unroll, 00787b60); big body: `do{}while(i<8)` with a
+  forceinline body (00967180); 9 iterations unrolled 3x = nested `j += 3`; constant 8-trip `a[i]=..; b[i]=..;` gives
+  interleaved [0],[8],[1],[9] copies (007086d0). Count re-read each pass: `c = o.count;` at the loop end (00574490).
+- Loop shapes: `while (cnt != 0) { --cnt; ...}` = mid-body `sub ebx,1` (00557120); find loop that returns on a hit:
+  `if (x->id != id) continue; ...; return;` (004afd50 72->100); `test; jle; xor; test; jle` = `if (n>0) for(...)`.
+- Tail merging: identical case bodies merge into the case WRITTEN FIRST (00b8c41c, 00b90eb4); an inline `int` wrapper on
+  one case or a forceinline `SetFlag()` stops merging/threading (008d8930); volatile bool members stop merged flag
+  stores (007fbef0 38->94); `while (status == 0) { switch }` keeps case tails separate, do-while merges (00ac70a0).
+- Branch layout: an identical extra store in both arms keeps branches instead of sete/lea (006f2010 25->73); `if (A||B)
+  return E;` moves E to the end, two ifs keep it inline (00b8cd71); `mov eax,esi` before the last ctor store: write
+  that store in both branches (00582640).
+- HRESULT chains: `long hr = A(); if (hr >= 0) { B(); hr = C(); } if (hr >= 0)` = `cmp eax,ebx; jl` (00677fc0);
+  success-last /O1 init = `goto Error/Cleanup` labels (00b87b90); two identical `return HRESULT_FROM_WIN32(
+  GetLastError());` for a shared fall-through error block (00ba193b); `goto done` instead of duplicated tails (00bb2d7e).
+SSE2 / x87
+- Float ARGS go through x87 even under /arch:SSE2 (`fld; push ecx; fstp [esp]`, 00495360); `movss; movss [esp];
+  mov ecx; push ecx` = by-value `struct {float f;}` from an `extern const float` (0087c330). x87 value left on the FPU at
+  every `ret` = returns float (00b11f90 14->98); `fld; fmul; ret` unrounded = returns double (005990a0).
+- `/arch:SSE` (not SSE2): x87 fcomi/fcomip with no SSE ops (005c0470, 007a9050). `(unsigned)` of float/double under SSE2
+  = inline `fnstcw; or 0xc00; fldcw; fistp qword` (0057e510, 006b6fd0); __int64 cast calls _ftol2; /O1 XUI `(DWORD)`
+  calls _ftol2, `(int)` _ftol2_sse (00b7e201). `_CIfmod; fstp; fld; fstp` = C++ `fmod(float,float)` (00bc22f0).
+- Compare forms: `x < 0.0f` = comiss, the literal on the LEFT `0.0f > x` goes through double (00880320, 0087da10);
+  `!(fabs(x) <= eps)` = `comisd eps,|x|` (007c3670); `extern const double` keeps comisd after earlier stores, a literal
+  schedules before them (009082d0); /O2 rewrites `x*-1.0*x` unless constants are extern const double (004b4d10).
+- Narrowing: `return expr;` = cvtsd2ss, `float f = expr; return f;` = cvtpd2ps (0081d190 vs 007f7130); a float literal
+  loads before the prologue push, an extern const does not (006ae1a0). Convert-all-then-store = build a temp with a
+  float ctor and assign once (006e8bc0, 0047cb20). `flag ? v + d : v` keeps one cvtsd2ss, if/else converts per branch.
+- By-value vs const& per param of inline math helpers moves roles (00572a10 84->100, 008dd1a0); operator SHAPE decides
+  rounding: by-value `operator*(float)` + `operator+=` rounds each product (007a2b50), `Vec3 d; d = pos; d -= p;` loads
+  all before stores (007faf10 71->99.7). 3x4 multiplies IN PLACE; bind rows first (006e4a00); Quat->matrix as forceinline
+  `Mat43::Set(q,p)` (008f9d80 77->100). Two float params in wrong roles = one Vec2 by value + inline `+=` (0091e040).
+- SSE2 select: `float a = i==0 ? f : K;` (00566950); `if (c) x *= a; else x *= b;` hoists the shared load (005481f0).
+  pxor + many `movq [x],xmm0` = `_mm_setzero_si128()` + `_mm_storel_epi64` per store (007c82c0 18->86).
+- x87 NO-CODE KNOBS: self-assign `t.x = t.x;` / `out[1] = out[1];` flips commutative operand order (00a55310, 00c0a2e0);
+  `a.dot3(b)` vs `b.dot3(a)` (big_1783); `v.getSimdAt(3)` for `v.w` (00bdcd20 58->99); by-value hkSimdReal params,
+  mB before mA (00c1ee80); dead `w` in mul4 (00be0920); plain-inline hkVector4 methods keep dead w stores (00ae5a50).
+- x87 forms: `x = i * x` = `fld st0; fmul [x]`, `x *= i` = `fld [x]; fmul st,st1` (big_1495); `x = y = z = 0.0f` =
+  reverse `fldz; fst` chain; `const hkSimdReal&` scalar = `fstp; fld` temp (00ac7680); hkVector4 temp slots follow
+  dot-statement / block order (00ae5790); `(float)sqrt((double)x)` = one fstp, sqrtf adds a round trip (big_1738).
+EH / CTORS / TEMPLATES
+- EH frame with NO state stores: ctor with members whose inline dtors + a dead call (00422ee0) or real vector members
+  (00915560); dtor with missing in-between states = declare the next callees `throw()` (0093e910); stray state=0/-1
+  around std::fill/_Rotate = element operator= `throw()` (008a6940, 004436d0); `_Destroy_range` nothrow (005cbb30).
+- Class operator new tells: `push 0x18; call new` with no cleanup = class `static __stdcall operator new` + non-usual
+  `operator delete(void*,int)` (00ba187a); XUI `new T[n]` with cookie + `dec ebx; jns` = T has a dtor (00ba2820); `mul
+  edx; seto cl` = inline global `operator new[]` (00576f10); Havok new without null check = forceinline class op new.
+- Ctor store order: global stored before the vptr = polymorphic base `Base(){ g = this; }` (big_735); derived field
+  before the vptr = intermediate `__declspec(novtable)` base (PR #158); base storing NO vptr = novtable base with a
+  virtual dtor (big_1346); inlined ctor loading all fields first = separate int ctor args in reversed order (PR #164).
+- `??_G` is only emitted with the vtable: add a global instance (006e22a0, 006ed500); recipe `~D() throw(){}` + class
+  `operator delete` + `void Use(T* p){ delete p; }` with `??_G` on the FUNCTION line (007e5830). One out-of-line `push 3;
+  call ??_E` = member `VecDelDtor(unsigned)` called directly (004d2030). Compiler copy ctor: `#pragma inline_depth(0)`
+  + `void Make(T* d, const T& s){ new (d) T(s); }` (004426d0).
+- Function-local statics: init constant reloaded inside each guard = initialise from `extern const float` (0082fa80);
+  a static with a dtor adds an EH frame - write the guard by hand (00b78530); brace-init folds, a ctor keeps the guard.
+- Hidden-pointer returns: 8-byte POD comes back in edx:eax; with user ctor/copy ctor via hidden pointer (CONFLICT: PR
+  #340 says the copy ctor is needed, PR #275/#283 a user default ctor is enough); 4-byte iterator hidden-pointer only
+  with a user ctor and NO user copy ctor (0049cf00); returning `Quat&` (`mov eax,ecx` at entry, 007c9db0 6->75).
+- Real STL: ~800-byte "ctor_dtor" with 0x66666667 = `vector<T,GameAlloc>::_Insert_n` (005f33e0); `IV((size_type)1,val)`
+  for _Construct_n (00465c20); find() vs literal `-1`, not npos (009861a0); `_Median` 3 args = std::sort with member
+  operator< (00839190); dynamic_cast via `__RTDynamicCast` needs a dummy virtual at slot 1 (006a0fa0).
+- Jump table where `case 0` and the default share a block: write `case 0:` with its OWN copy of the default (00414640);
+  `this->Virtual()` in a dtor is devirtualised: call it from an inline member (big_1771); VS2005 never inlines a function
+  taking/returning WString by value inside an EH function (big_1326); `extern "C"` XUI calls are nothrow (0042f280).
+/O1 & FLAGS & COMPILER (RTM)
+- A `// FLAGS:` line REPLACES the defaults: keep `/arch:SSE2` or double math silently becomes x87 (00487ba0).
+- RTM SIGNATURE: SP1 builds small index constants as `lea reg,[reg+1]`, the original `mov reg,imm` = VS2005 RTM: add
+  `// COMPILER: RTM` (00abaf40 MATCH; Havok). dxerr.lib (0xa3bxxx) is VS2003 (/GS without `xor eax,ebp`): unmatchable.
+- Unoptimised `push ebp; mov ebp,esp` frame with this reloaded at every use = `/Od /Gy` (+ /arch:SSE2 for SSE2 math,
+  + /Ob1 when inline locals take slots) (004ab730, AnimTransition vf15-17). `lea ebp,[esp-N]` = `/O1 /Gy` WITHOUT /Oy-
+  (00bb6977); /Oy- gives `mov ebp,esp`. `/O1` taking `&param` needs /Oy-, register-light XUI ones must not (00b8a9ea).
+- Without /arch:SSE2: struct copies become dword movs/rep movsd instead of movq (00a90fe0, 00a910c0), XUI functions
+  passing floats as `fld; push ecx; fstp [esp]` (00b8649c), 0xbc3xxx radix x87 twin (00bc3be0); 0xbc3xxx Sample_* NEED
+  /arch:SSE2 added. `add [mem],1` instead of inc in the 0xbxxxxx /O1 region = that function is /O2 (00bccd10).
+- /O1 tells: `pop ecx` for 8-byte cleanup, `push [mem]`, `push imm; pop reg`, `abs()` as a call without `#pragma
+  intrinsic(abs)` (00ad14f0); a union/address-taken local adds an ebp frame - use `_byteswap_ulong` intrinsics; `/O1 /Gz`
+  makes static helpers callee-cleaned (00bb775a); `local RegFn f[31] = {...}` = 31 stores + /GS- (00b7db4e).
+- /O1 switch: `case 2: case 3:` sharing a body gives a cmp/jle tree, separate bodies `sub; dec; je` (00b8c4e6);
+  `BOOL b = (flags & 2) == 2;` = `and al,2; sub al,2; neg; sbb; inc` (00b891eb); 28-byte struct copy = rep movsd,
+  7 assignments = mov run (00ba6951). `call memset` with constant size: `#pragma function(memset)` after the declaration.
+TYPES / LAYOUT
+- 8-byte fields at 4-aligned offsets are `int[2]`/`struct{unsigned lo,hi;}`, not `__int64` (any __int64 or double in a
+  polymorphic class pads the vptr to 8) - or `#pragma pack(push,4)` (00527180, 0064dfc0, 0083d830); Netlib session
+  `pack(push,2)` (006f04f0). Only the class DECLARING the vptr is padded: move doubles into a derived class (0066c290).
+- `__declspec(align(16))` TYPE as a member shifts offsets: unaligned type for members, align only the local (00564d70).
+  Base call as `mov ecx,esi` needs the vptr declared in the BASE; virtuals only in the derived give `lea ecx,[esi+4]`
+  (005a37a0). MSVC puts the polymorphic base at 0 even if a non-virtual base is declared first.
+- `mov cl,1` reused for flag stores = `char` fields; plain `mov al,[x]` return = `bool` (006f5480); `movzx` byte copies
+  = `unsigned char` (00442310); `mov; sar 24` instead of movsx = volatile field (00498210).
+- Bitfields: `and 0xc0; cmp cl,0x80` = SIGNED `int st:2; == -2` (004f1940); `and 0xfff00000`/`shr 0x14` = `minor:20,
+  major:12` (005ccfb0); `shr r,N; test r8,1` = `(f >> N) & 1` via inline bool accessor, a bitfield gives `test byte`
+  (0071e7a0); one plain `f = f & 0xdf | 0x10` = mov/and/or/mov, bitfields give separate memory ops (big_909).
+- `new T` pushes sizeof(T): give T its real size (007f7000); `ret 8` reading one arg = unused trailing int param
+  (0058b040); table walks `[edi+tbl+4]` = one extern array per field with the struct stride (0090e2e0).
+TOOLS
+- TSV sizes: many "real size N (TSV M)" notes in PRs are still unfixed and cap scores - see
+  matched/scratch/pr_tool_issues.md. A 98.6-99.6% with only relocation stars can be a FIELD OFFSET shift (1-byte empty
+  struct, 007397c0): run rc_bad.py first. Frame-slot tuning: compile once with `/FAs /Fa"<abs path>"` to read offsets.
+- Jump tables: read the dword table, then the byte index table right after the last dword entry; write cases in asm
+  block order (00587c10). Big vtables: `#define V4/V16` dummy-virtual macros (00823760). FuncInfo: find the `B8`
+  `mov eax,imm` in the EH handler stub (a cookie check may come first).
+- ltcg.py cannot link the real STL (unresolved basic_string imports) and `::sqrt(float)`/`fabsf` (use `sqrt((double)r)`);
+  its handle forwarding adds `and esp,-8` (00792500). verify_branch.py is the PR verification tool.
+- matched/scratch/ is git-ignored: rc_bad.py, big_1030_full.py and the generators named above are missing in a fresh
+  clone (PR #145, #155).
