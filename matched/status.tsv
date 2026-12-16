@@ -25994,7 +25994,7 @@ matched/00bcf480_DirectX_JoystickRepeatingSwitchBinding_vf00.cpp	00d2249801e2	00
 matched/00bcf500_ImageProcessing_Filter_vf00.cpp	9e6748f55905	00bcf500	ImageProcessing::Filter::vf00	100.0	5
 matched/00bcf750_Image_ApplyWeightedKernel.cpp	9de582fca0f4	00bcf750	Image_ApplyWeightedKernel	100.0	515
 matched/00bcf960_Image_ConvolveReflect.cpp	3cb6988077e0	00bcf960	Image_ConvolveReflect	95.4	481
-matched/00bcfd90_ImageProcessing_Lanczos3_Weight.cpp	0336372ee36f	00bcfd90	ImageProcessing::Lanczos3::Weight	96.8	280
+matched/00bcfd90_ImageProcessing_Lanczos3_Weight.cpp	6e431e0dfb75	00bcfd90	ImageProcessing::Lanczos3::Weight	100.0	280
 matched/00bcfeb0_Buf_FreeAndResetFields.cpp	5af6e71440b7	00bcfeb0	Buf_FreeAndResetFields	100.0	44
 matched/00bcfee0_std_bad_alloc_ctor_dtor.cpp	548623ff57c8	00bcfee0	std::bad_alloc::ctor_dtor	100.0	105
 matched/00bcff90_Math_Exp.cpp	b41547ab95d2	00bcff90	Math_Exp	100.0	969
