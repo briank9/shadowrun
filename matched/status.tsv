@@ -12513,7 +12513,7 @@ matched/006e1b30_PixelStorm_HighCapacityEmitterRibbon_ctor_dtor.cpp	c07f7f741862
 matched/006e1bf0_PixelStorm_HighCapacityEmitterRibbon_vf00.cpp	2b53baa2d10c	006e1bf0	PixelStorm::HighCapacityEmitterRibbon::vf00	100.0	39
 matched/006e1c20_PixelStorm_HighCapacityEmitterRibbon_vf01.cpp	ff53681758cb	006e1c20	PixelStorm::HighCapacityEmitterRibbon::vf01	100.0	70
 matched/006e1c70_PixelStorm_HighCapacityEmitterRibbon_vf02.cpp	cd56c1cb3212	006e1c70	PixelStorm::HighCapacityEmitterRibbon::vf02	100.0	47
-matched/006e1ca0_PixelStorm_HighCapacityEmitterRibbon_vf0E.cpp	d55a95f05157	006e1ca0	PixelStorm::HighCapacityEmitterRibbon::vf0E	98.7	689
+matched/006e1ca0_PixelStorm_HighCapacityEmitterRibbon_vf0E.cpp	e5032416ed0d	006e1ca0	PixelStorm::HighCapacityEmitterRibbon::vf0E	100.0	689
 matched/006e1f90_std_bad_alloc_ctor_dtor.cpp	50fcd4a8df1a	006e1f90	std::bad_alloc::ctor_dtor	100.0	253
 matched/006e2090_Global_ReleaseSingleton_019421B8.cpp	4fc34cbebd51	006e2090	Global_ReleaseSingleton_019421B8	100.0	29
 matched/006e2130_PixelStorm_HighCapacityEmitterPointList_ctor_dtor.cpp	8434afe68216	006e2130	PixelStorm::HighCapacityEmitterPointList::ctor_dtor	100.0	44
@@ -21032,7 +21032,7 @@ matched/00966090_Action_ClassifyId.cpp	38c8f8b57e4b	00966090	Action_ClassifyId	1
 matched/009661f0_Table_SelectMinMaxByMode.cpp	7926a1222497	009661f0	Table_SelectMinMaxByMode	100.0	592
 matched/00966440_AI_UpdateStateMachine.cpp	c4dd1b54ca96	00966440	AI_UpdateStateMachine	100.0	2060
 matched/00966c50_Anim_BlendTowardTargets.cpp	8bf02d3e403f	00966c50	Anim_BlendTowardTargets	99.2	1314
-matched/00967180_Floats8_SmoothTowardTarget.cpp	17f1aea736ee	00967180	Floats8_SmoothTowardTarget	98.7	773
+matched/00967180_Floats8_SmoothTowardTarget.cpp	24ba2adc69b1	00967180	Floats8_SmoothTowardTarget	100.0	773
 matched/00967490_sr_Biped_vf4D.cpp	40d236e9ab67	00967490	sr::Biped::vf4D	100.0	158
 matched/00967530_Biped_vf64.cpp	30bd927ded2f	00967530	sr::Biped::vf64	100.0	93
 matched/00967590_Obj_SignalSlotEvent16.cpp	bfcd7f278997	00967590	Obj_SignalSlotEvent16	100.0	103
