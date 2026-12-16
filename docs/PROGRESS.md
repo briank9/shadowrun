@@ -69,7 +69,7 @@ _As of 2026-12-16 19:48 UTC (updated with every claim, renew and batch commit; a
 | who | working on now | batches finished |
 |---|---|---:|
 | FiveDollarBagel | - | 746 |
-| Bryman360 | 10: near_123, near_125, near_127, near_128, near_129, near_130, near_131, near_132, near_133, near_134 | 218 |
+| Bryman360 | 11: near_123, near_125, near_127, near_128, near_129, near_130, near_131, near_132, near_133, near_134, near_135 | 218 |
 
 ## Latest matches
 
