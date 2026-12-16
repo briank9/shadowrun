@@ -1,4 +1,4 @@
-// STATUS: 92.1% switch value in edx (orig) vs eax and mov ecx,eax placement; real size 140
+// STATUS: MATCH
 struct R { void Set(int f); void Clear(int f); void Init(); void G(void* v); };
 struct Svc {
   virtual void d0();
@@ -43,13 +43,15 @@ void Light::vf33() {
       if (g_svc == 0) return;
       R* r = g_svc->Get(f58);
       switch (mode) {
-      case 1: r->Set(0x400); done = true; return;
-      case 2: r->Clear(0x400); done = true; return;
-      case 3: r->Init(); done = true; return;
-      case 5: r->G(v60);
+      case 1: r->Set(0x400); break;
+      case 2: r->Clear(0x400); break;
+      case 3: r->Init(); break;
+      case 5: r->G(v60); break;
+      default: break;
       }
+      done = true;
+      return;
     }
     done = true;
   }
 }
-

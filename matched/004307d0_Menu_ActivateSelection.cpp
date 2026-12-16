@@ -1,4 +1,4 @@
-// STATUS: 92.3% register/scheduling detail left (see diff), structure matches
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -37,6 +37,8 @@ struct Gm { char pad[0x2d0]; int f2d0; };
 extern Gm* g_gm;
 struct Sc { int f0; int f4; char pad8[0x5c - 8]; int f5c; int f60; void f427780(int v); void f427ca0(int h); };
 extern Sc* g_sc;
+template<class T> inline T Tn(T x){ return x ? x : x; }
+__forceinline void CallReset(Sc* sc, int v) { sc->f427780(v); }
 inline int Level() { return g_gm->f2d0; }
 struct Lobby { int f0; int f4; int Class_RefreshLobbyPanels(); };
 extern Lobby* g_lobby;
@@ -49,7 +51,7 @@ void Menu::Menu_ActivateSelection() {
     if (g_mode == 1) {
         Ui_Apply(g_tbl[i]);
         g_mgr->fb4 = 1;
-        g_sc->f427780(Level());
+        CallReset(Tn(g_sc), Tn(g_gm->f2d0));
         return;
     }
     g_lobby->Class_RefreshLobbyPanels();

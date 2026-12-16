@@ -1,4 +1,4 @@
-// STATUS: 91.9% frame 0xc too big: original shares the bad_alloc throw temp slot with the Elem temp (ours keeps them apart; tried named/blocked/aggregate/inline-helper/placement variants), plus vcall eax/edx swap
+// STATUS: 94.2% improved: CallV1(res) for both v1 sites; still frame 0xc (sub 0x30 vs 0x24), lea edx vs ecx for Ref out, vcall eax/edx
 namespace std {
 class exception {
 public:
@@ -74,6 +74,8 @@ struct Loader {
   void LoadAll();
 };
 
+__forceinline Slot* CallV1(IO::Resource* res) { return res->v1(); }
+
 // FUNCTION: 0044a4d0
 void Loader::LoadAll()
 {
@@ -82,7 +84,8 @@ void Loader::LoadAll()
   for (int* p = keys.first; p != e; ++p) {
     IO::Resource* res = new IO::Resource(*p, 0, 1);
     Ref r = Obj_AllocInitFourFields(0x7e, Loader_Callback, this, 0, 0);
-    elems.PushBack(Elem(*res->v1(), res));
-    Slot_Assign(res->v1(), r);
+    Slot* s = CallV1(res);
+    elems.PushBack(Elem(*s, res));
+    Slot_Assign(CallV1(res), r);
   }
 }

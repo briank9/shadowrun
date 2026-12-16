@@ -1,0 +1,3 @@
+009589c0	92.4	169	40	default	unchanged: frame-8+Tail needs volatile param reload without stealing ebp-zero; +2B spill order left (vpa)
+004307d0	100.0	12	27	default	improved from 92.3%: CallReset(Tn(g_sc), Tn(g_gm->f2d0)) fixes ecx/eax + deferred add esp
+00b7ad4b	92.3	98	40	/O1 /Gy	unchanged: non-volatile pages gives edx/esi but folds page into add; volatile unfolds but swaps regs
