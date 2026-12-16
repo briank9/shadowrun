@@ -1,4 +1,4 @@
-// STATUS: 33.0% inline Finish() body matches; only the Init/AddPoint fail path differs (original: one fail block after AddPoint with hr in ebx; '||' gives ebx but moves the block to the end, 'if(hr>=0) hr=AddPoint' gives the layout but hr in esi)
+// STATUS: 33.3% inline Finish() body matches; only the Init/AddPoint fail path differs (original: one fail block after AddPoint with hr in ebx; '||' gives ebx but moves the block to the end, 'if(hr>=0) hr=AddPoint' gives the layout but hr in esi) | improved from 33.0% by loop counter int -> unsigned (family sweep)
 // FLAGS: /O1 /Oy- /Gy
 void* __stdcall Mem_AllocWithFloatConst(unsigned size);   // 0x427700
 void* __cdecl memcpy(void* dst, const void* src, unsigned int n);
@@ -74,7 +74,7 @@ __forceinline long PolylineSet::Finish(PointPath& path, const D3DXVECTOR2* pts)
 {
     long hr;
     CurveFlattener f;
-    for (int i = 0; i < m_numPoints - 3; i += 3) {
+    for (unsigned i = 0; i < m_numPoints - 3; i += 3) {
         m_start = path.m_count;
         f.sink = &path;
         int cnt;
@@ -98,7 +98,7 @@ __forceinline long PolylineSet::Finish(PointPath& path, const D3DXVECTOR2* pts)
         return 0;
     Poly poly;
     const D3DXVECTOR2* pp = path.m_points;
-    for (int j = 0; j < m_count; j++) {
+    for (unsigned j = 0; j < m_count; j++) {
         hr = poly.AddPoint(pp[j].x, pp[j].y);
         if (hr < 0)
             return hr;

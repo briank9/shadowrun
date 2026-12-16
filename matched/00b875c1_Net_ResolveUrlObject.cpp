@@ -1,4 +1,4 @@
-// STATUS: 17.6% frame and calls match; locals/register layout, out pointer in ebx, and branch order still differ
+// STATUS: 20.1% frame and calls match; locals/register layout, out pointer in ebx, and branch order still differ | improved from 17.6% by sign test as & 0x80000000 (js) (family sweep)
 // FLAGS: /O1 /Oy- /Gy /GS-
 
 extern int g_netCritSec;
@@ -62,10 +62,10 @@ int __stdcall Net_ResolveUrlObject(int scheme, int host, int* out)
   }
   {
     hr = Table_GetRefLocked(scheme, &ref);
-    if (hr >= 0) {
+    if (!(hr & 0x80000000)) {
       hr = ref->Slot5(host, &obj);
       ref->Release();
-      if (hr >= 0) {
+      if (!(hr & 0x80000000)) {
         void* mem = Mem_AllocWithFloatConst(0x24);
         if (mem != 0)
           node = ((RawMem*)mem)->Init();
@@ -75,21 +75,21 @@ int __stdcall Net_ResolveUrlObject(int scheme, int host, int* out)
           hr = 0x8007000e;
         } else {
           hr = node->Slot4(obj);
-          if (hr >= 0) {
+          if (!(hr & 0x80000000)) {
             ref = 0;
             hr = Str16_JoinPathParts(&ref, scheme, host, 0);
-            if (hr >= 0) {
+            if (!(hr & 0x80000000)) {
               hr = node->Assign(ref);
-              if (hr >= 0) {
+              if (!(hr & 0x80000000)) {
                 hr = Map_AddNodeLocked(ref, node);
-                if (hr >= 0) {
+                if (!(hr & 0x80000000)) {
                   *out = (int)node;
                   node = 0;
                 }
               }
             }
             SafeFree_Object(ref);
-            if (hr >= 0)
+            if (!(hr & 0x80000000))
               goto cleanup;
           }
         }

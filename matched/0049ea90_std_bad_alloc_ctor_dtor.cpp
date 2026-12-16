@@ -1,4 +1,4 @@
-// STATUS: 15.6% first draft: large (1911 byte) routine, not a ctor/dtor despite the Ghidra name. Allocates arrays (n, 4n, 12n bytes) with a throw on null, fills them with Rand_NextWord values, writes and reads an IO stream, frees everything. Missing: the state-based exception frame (local objects with dtors, local_4 states 0/1/2/-1) and the exact call/float helper shapes.
+// STATUS: 16.0% first draft: large (1911 byte) routine, not a ctor/dtor despite the Ghidra name. Allocates arrays (n, 4n, 12n bytes) with a throw on null, fills them with Rand_NextWord values, writes and reads an IO stream, frees everything. Missing: the state-based exception frame (local objects with dtors, local_4 states 0/1/2/-1) and the exact call/float helper shapes. | improved from 15.6% by sign test as & 0x80000000 (js) (family sweep)
 // 4n and 12n byte blocks, each checked against null with a std::exception throw), fills them with Rand_NextWord values,
 // builds an IO stream, writes and reads bits back, then frees everything. Calls and float helpers are guessed.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
@@ -93,12 +93,12 @@ bool std_bad_alloc_ctor_dtor(unsigned int param_1) {
       int r = Rand_NextWord();
       flags[i] = (4 < r % 10);
       r = Rand_NextWord() & 0x8000001f;
-      if (r < 0) {
+      if (r & 0x80000000) {
         r = (r - 1 | 0xffffffe0) + 1;
       }
       *p = r + 1;
       r = Rand_NextWord() & 0x8000001f;
-      if (r < 0) {
+      if (r & 0x80000000) {
         r = (r - 1 | 0xffffffe0) + 1;
       }
       *(int*)((char*)p + ((char*)e4 - (char*)a4)) = r + 1;

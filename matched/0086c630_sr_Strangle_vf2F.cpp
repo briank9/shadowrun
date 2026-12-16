@@ -1,4 +1,4 @@
-// STATUS: 11.4% Same 0x414 frame size. Register and slot assignments diverge before handle resolution, then the SSE2 transforms shift.
+// STATUS: 13.7% Same 0x414 frame size. Register and slot assignments diverge before handle resolution, then the SSE2 transforms shift. | improved from 11.3% by loop counter int -> unsigned (family sweep)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -199,7 +199,7 @@ void Strangle::vf2F(const Vec3& position, const Vec3& normal)
     int slotIndex;
     Slot* slot = 0;
     int n = slots.size();
-    for (int i = 0; i < n; ++i) {
+    for (unsigned i = 0; i < n; ++i) {
         Slot* s = slots[i];
         if (!s) {
             slotIndex = i;
@@ -278,7 +278,7 @@ void Strangle::vf2F(const Vec3& position, const Vec3& normal)
 
     // A chained ray starts at the previous world-space hit.
     bool local = true;
-    for (int i = 0; count < data->maxCount && i < 11 && count < 12; ++i) {
+    for (unsigned i = 0; count < data->maxCount && i < 11 && count < 12; ++i) {
         Vec3 start;
         if (local)
             start = world.Transform(starts[i]);
@@ -303,7 +303,7 @@ void Strangle::vf2F(const Vec3& position, const Vec3& normal)
 
     // Each point consumes its random offset even when the send limit has been reached.
     int sent = 0;
-    for (int i = 0; i < count; ++i) {
+    for (unsigned i = 0; i < count; ++i) {
         Vec3 offset;
         offset.x = RandomRange(-spread, spread);
         offset.z = RandomRange(-spread, spread);

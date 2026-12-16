@@ -1,4 +1,4 @@
-// STATUS: 13.9% Render-target setup and D3D format checks. Frame 0x98 vs 0x88, table offsets and register allocation differ. Ours 4472 vs 4474 bytes.
+// STATUS: 14.1% Render-target setup and D3D format checks. Frame 0x98 vs 0x88, table offsets and register allocation differ. Ours 4472 vs 4474 bytes. | improved from 13.9% by loop counter unsigned -> int (family sweep)
 #include <math.h>
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -189,7 +189,7 @@ void Layout::InitDefaultTables(bool reset, int width, int height, bool fullscree
     int required[] = {21, 75};
     for (int n = g_samples; n > 1; --n) {
         bool ok = true;
-        for (unsigned i = 0; i < 2; ++i) {
+        for (int i = 0; i < 2; ++i) {
             if (g_d3d->CheckSamples(0, 1, required[i], !fullscreen, n, 0) < 0)
                 ok = false;
         }
@@ -199,7 +199,7 @@ void Layout::InitDefaultTables(bool reset, int width, int height, bool fullscree
         }
     }
     int type = g_referenceDevice ? 2 : 1;
-    for (unsigned i = hdr ? 0 : 1; i < 2; ++i) {
+    for (int i = hdr ? 0 : 1; i < 2; ++i) {
         if (!colorMS) {
             int fmt = colors[i];
             if (g_d3d->CheckFormat(0, type, 22, 0x80001, 3, fmt) >= 0 &&
@@ -207,14 +207,14 @@ void Layout::InitDefaultTables(bool reset, int width, int height, bool fullscree
                 colorMS = fmt;
         }
     }
-    for (unsigned i = hdr ? 0 : 1; i < 2; ++i) {
+    for (int i = hdr ? 0 : 1; i < 2; ++i) {
         if (!color) {
             int fmt = colors[i];
             if (g_d3d->CheckFormat(0, type, 22, 1, 3, fmt) >= 0)
                 color = fmt;
         }
     }
-    for (unsigned i = 0; i < 2; ++i) {
+    for (int i = 0; i < 2; ++i) {
         if (!normalMS) {
             int fmt = normals[i];
             if (g_d3d->CheckFormat(0, type, 22, 0x80001, 3, fmt) >= 0 &&
@@ -222,21 +222,21 @@ void Layout::InitDefaultTables(bool reset, int width, int height, bool fullscree
                 normalMS = fmt;
         }
     }
-    for (unsigned i = 0; i < 2; ++i) {
+    for (int i = 0; i < 2; ++i) {
         if (!normal) {
             int fmt = normals[i];
             if (g_d3d->CheckFormat(0, type, 22, 1, 3, fmt) >= 0)
                 normal = fmt;
         }
     }
-    for (unsigned i = 0; i < 3; ++i) {
+    for (int i = 0; i < 3; ++i) {
         if (!shadow) {
             int fmt = shadows[i];
             if (g_d3d->CheckFormat(0, type, 22, 1, 3, fmt) >= 0)
                 shadow = fmt;
         }
     }
-    for (unsigned i = 0; i < 4; ++i) {
+    for (int i = 0; i < 4; ++i) {
         if (!depth) {
             int fmt = depths[i];
             if (g_d3d->CheckFormat(0, type, 22, 2, 1, fmt) >= 0 &&
@@ -244,7 +244,7 @@ void Layout::InitDefaultTables(bool reset, int width, int height, bool fullscree
                 depth = fmt;
         }
     }
-    for (unsigned i = 0; i < 3; ++i) {
+    for (int i = 0; i < 3; ++i) {
         if (!luminance) {
             int fmt = lights[i];
             if (g_d3d->CheckFormat(0, type, 22, 1, 3, fmt) >= 0)

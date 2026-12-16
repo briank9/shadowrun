@@ -1,4 +1,4 @@
-// STATUS: 72.4% player and actor registers exchanged, Pair copy and next item address differ (626 vs 627 bytes)
+// STATUS: 75.3% player and actor registers exchanged, Pair copy and next item address differ (626 vs 627 bytes) | improved from 72.4% by handle: nonvolatile entry/copy obj read (family sweep)
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 #define _SECURE_SCL 0
@@ -54,7 +54,7 @@ __forceinline Player* Resolve(HandleEntry* p, const unsigned& h)
     entry.tag = tag;
     unsigned __int64 a = entry.tag;
     unsigned __int64 b = handle;
-    if (a == b) return entry.obj;
+    if (a == b) return ((HandleEntry&)entry).obj;
     return 0;
 }
 

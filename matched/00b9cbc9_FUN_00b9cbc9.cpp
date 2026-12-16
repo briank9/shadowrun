@@ -1,4 +1,4 @@
-// STATUS: 68.8% loop 3: original caches i<<3 in edi across GetEntry (no scaled index), i/offset slot roles differ
+// STATUS: 70.5% loop 3: original caches i<<3 in edi across GetEntry (no scaled index), i/offset slot roles differ | improved from 68.8% by loop counter int -> unsigned (family sweep)
 // FLAGS: /O1 /Oy- /Gy
 typedef void* HXUIOBJ;
 typedef long HRESULT;
@@ -109,7 +109,7 @@ HRESULT EditCtl::OnGetSourceText(XUIMessage* pMsg)
   if (m_multi) {
     if (m_cntC > 0) {
       int boff = 0;
-      for (int j = 0; j < m_cntC; j++) {
+      for (unsigned j = 0; j < m_cntC; j++) {
         ((Run*)((char*)m_runsB + boff))->d = GetEntry(m_src[j].a);
         Run* r = (Run*)((char*)m_runsB + boff);
         r->c = GetSizeByKind(m_src[j].b);

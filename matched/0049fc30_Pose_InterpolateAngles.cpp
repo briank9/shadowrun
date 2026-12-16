@@ -1,4 +1,4 @@
-// STATUS: 44.9% Loop base and SSE register allocation differ. 1837 bytes, executable returns after 1853 bytes (batch lists 1842).
+// STATUS: 45.1% Loop base and SSE register allocation differ. 1837 bytes, executable returns after 1853 bytes (batch lists 1842). | improved from 44.9% by loop counter int -> unsigned (family sweep)
 #include <math.h>
 #pragma intrinsic(fabs, exp)
 
@@ -61,7 +61,7 @@ void FollowRotation::InterpolateAngles(Vec3& out, float dt, const Vec3& input, f
     float* p_speedLimit = &speedLimit.x;
     float* p_friction = &friction.x;
     float* p_snapThreshold = &snapThreshold.x;
-    for (int i = 0; i < 3; ++i) {
+    for (unsigned i = 0; i < 3; ++i) {
         float step = WrapAngle(input[i] - p_previous[i]);
         targetSpeed[i] = step;
         if (!(Abs(step) <= threshold))

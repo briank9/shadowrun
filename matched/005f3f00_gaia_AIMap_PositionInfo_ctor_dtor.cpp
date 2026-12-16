@@ -1,4 +1,4 @@
-// STATUS: 43.0% - STL and nested lock structure, stack slots and loop alignment differ
+// STATUS: 43.1% - STL and nested lock structure, stack slots and loop alignment differ | improved from 43.0% by loop counter int -> unsigned (family sweep)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -183,22 +183,22 @@ void AIMap_PositionInfo::ctor_dtor(const int& team, Vec3& pos, Vec3& angles, Spa
     std::vector<Spawn*, GameAlloc<Spawn*> > sources;
     int count = spawns.count;
     if (count > 0 || count < 0) {
-        for (int i = 0; i < count; ++i) {
+        for (unsigned i = 0; i < count; ++i) {
             Spawn* spawn = spawns.Get(i);
             if (team == 0xff || spawn->team == team) {
                 int before = candidates.Size();
                 Gather(spawn->box, candidates, mode);
                 int added = candidates.Size() - before;
-                for (int j = 0; j < added; ++j) sources.push_back(spawn);
+                for (unsigned j = 0; j < added; ++j) sources.push_back(spawn);
             }
         }
         if (candidates.Size() == 0) {
-            for (int i = 0; i < count; ++i) {
+            for (unsigned i = 0; i < count; ++i) {
                 Spawn* spawn = spawns.Get(i);
                 int before = candidates.Size();
                 Gather(spawn->box, candidates, mode);
                 int added = candidates.Size() - before;
-                for (int j = 0; j < added; ++j) sources.push_back(spawn);
+                for (unsigned j = 0; j < added; ++j) sources.push_back(spawn);
             }
         }
         if (candidates.Size() == 0) return;

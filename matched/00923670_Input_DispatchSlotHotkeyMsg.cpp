@@ -1,4 +1,4 @@
-// STATUS: 95.7% 629 bytes, only EBX and EBP swapped for player and feedback or price in the HUD purchase and slot assignment branches
+// STATUS: MATCH handle: nonvolatile entry/copy obj read (family sweep)
 // The buy menu tries to purchase an unowned entry, or assign an owned one to a slot.
 struct Pair { int lo, hi; };
 struct Actor {
@@ -29,7 +29,7 @@ __forceinline Player* Resolve(HandleEntry* p, const unsigned& h)
     entry.tag = tag;
     unsigned __int64 a = entry.tag;
     unsigned __int64 b = handle;
-    if (a == b) return entry.obj;
+    if (a == b) return ((HandleEntry&)entry).obj;
     return 0;
 }
 

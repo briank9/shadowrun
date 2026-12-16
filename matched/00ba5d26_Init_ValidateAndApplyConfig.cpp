@@ -1,4 +1,4 @@
-// STATUS: 11.3% logic/registers equal; original sinks push ebx/edi below the null/cbSize check (push esi first, pop order edi/ebx/esi) and lays the fail block inside the p14 branch - block layout/shrink-wrap not reproducible with cl flags tried (/O1, /O2 /Os)
+// STATUS: 30.0% logic/registers equal; original sinks push ebx/edi below the null/cbSize check (push esi first, pop order edi/ebx/esi) and lays the fail block inside the p14 branch - block layout/shrink-wrap not reproducible with cl flags tried (/O1, /O2 /Os) | improved from 11.3% by sign test as & 0x80000000 (js) (family sweep)
 // FLAGS: /O1 /Gy
 struct IRef {
   virtual unsigned long __stdcall AddRef() = 0;
@@ -41,7 +41,7 @@ long __stdcall Init_ValidateAndApplyConfig(Config* c)
       return hr;
     }
     long r = e->Setup(c->p8, c->p14);
-    if (r < 0) { hr = r; goto fail; }
+    if (r & 0x80000000) { hr = r; goto fail; }
     g_useEngine = 1;
   } else {
     if (!c->pc) return 0x80070057;
@@ -53,7 +53,7 @@ long __stdcall Init_ValidateAndApplyConfig(Config* c)
   if (!c->p10) goto invalid;
   g_bufParam = c->p10;
   long r2 = Init_AllocBuffer();
-  if (r2 < 0) { g_bufParam = 0; hr = r2; goto fail; }
+  if (r2 & 0x80000000) { g_bufParam = 0; hr = r2; goto fail; }
   if (g_current) g_current->Release();
   g_current = o;
   g_cfgP4 = c->p4;

@@ -1,4 +1,4 @@
-// STATUS: 31.2% stack/frame layout differs (original keeps cs and idx in ebp-8/ebp-4, base reuses the arg slot, zero in ecx); structure and calls match, not finished
+// STATUS: 36.3% stack/frame layout differs (original keeps cs and idx in ebp-8/ebp-4, base reuses the arg slot, zero in ecx); structure and calls match, not finished | improved from 31.2% by sign test as & 0x80000000 (js) (family sweep)
 // FLAGS: /O1 /Gy
 // HashTable_InsertOrRef: stdcall(5 args). Lock, find entry by key; if found bump its refcount,
 // otherwise allocate a 0x4c entry, insert it into bucket (h % 17), call the vtable hooks.
@@ -62,7 +62,7 @@ int __stdcall HashTable_InsertOrRef(HashTable* t, int a2, int a3, int a4, Entry*
             ret = 0x8007000e;
         } else {
             ret = e->CopyArrayInit(a2, a3, h, a4, base);
-            if (ret < 0) {
+            if (ret & 0x80000000) {
                 e->ReleaseTwoMembers();
                 SafeFree_Object(e);
             } else {
