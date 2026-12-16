@@ -1,4 +1,4 @@
-// STATUS: 99.8% only the hoisted import loads are swapped (orig loads InterlockedIncrement into ebx before InterlockedDecrement into ebp; same registers)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 #include <string.h>
@@ -23,7 +23,7 @@ struct NS {
   NS& operator=(const NS& o) {
     Release();
     s = o.s;
-    AddRef();
+    if (s != 0) InterlockedIncrement(Rc());
     return *this;
   }
   void Assign(const char* p);                         // 0x467930

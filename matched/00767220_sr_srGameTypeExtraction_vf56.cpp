@@ -1,4 +1,4 @@
-// STATUS: 99.8% one register: original keeps the f270-branch value a in eax (mov eax,ebx only in the else path); ours coalesces a with bv in ebx
+// STATUS: MATCH
 namespace std {
 class exception {
 public:
@@ -281,7 +281,8 @@ void srGameTypeExtraction::vf56()
             a = bv;
             b = g->f54;
           }
-          int d = (a - b) / 2;
+          a -= b;
+          int d = a / 2;
           if (f28c != 0)
             Notify(d, g);
           if (d <= 0)

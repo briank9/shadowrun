@@ -1,0 +1,3 @@
+005378f0	100.0	60	6	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 99.8%: hoisted import-load order = order inline bodies are expanded; operator= with Increment written directly (not via nested AddRef()) loads it first
+00767220	100.0	89	17	default	improved from 99.8%: `a -= b; d = a / 2;` (in-place update) stops a coalescing with bv in ebx; keeps a in eax
+007cebb0	99.8	219	25	default	unchanged: lea ecx vs eax for &it before GetNameRefByMode; tried by-value return (non-POD), void/void*/ref/base-class param, pmf call, ctor/inline wrappers, Self(), separate tmp, block scopes, loop forms, inline Report(), noalias, ltcg.py (worse); sister 008b07b0 same shape
