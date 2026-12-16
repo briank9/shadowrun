@@ -1,0 +1,3 @@
+0069cab0	95.4	314	29	default	improved from 95.0%: ctor takes const ConnId& (implicit temp from ConnBase*), MkB1(*(volatile bool*)) fever, Tn(x?x:x) on map/size/spect args; spect temp still loaded late and in slot 0x1b, size slot 0x24 (orig 0x20)
+007b0bb0	100.0	28	4	default	improved from 94.9%: MATCH - first Resolve with plain e, mid order, volatile only on the tag store/tag read/obj read (16-combo volatile sink)
+008037a0	100.0	41	3	default	improved from 95.0%: MATCH - re-split args by callee ret N: 0x5bdcd0 is a no-arg getter, Start (0x5f0140) takes 9 args incl. the vf210 result; vf210 is `R MakeR()` (hidden return, 4-byte R with user copy ctor)

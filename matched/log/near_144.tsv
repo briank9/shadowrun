@@ -1,0 +1,3 @@
+005274a0	95.2	108	6	default	unchanged: tail-recursion al/cl (c1/r1) coalescing vs loop-head reload; ~90 sink variants (Tn on args/stores/diffs, loop forms, refs, volatile) no change
+00690ee0	100.0	338	22	default	improved from 95.2%: MATCH - lazy log channels as __forceinline getters returning p (fixes esi/edi), 2nd getter with a dead guarded static int to keep shared guard bit 2 + EH state 1, Tn(slot) on first read in 2nd getter
+006fee80	95.2	124	11	default	unchanged: 3rd dot m[2].x early load/mulsd role swap; ~250 sink variants (leaf/pointer/Pad/double/loop Dot forms, row loops, statement order, v/q/color shapes) all identical

@@ -1,4 +1,4 @@
-// STATUS: 95.0% all handle lookups, EH frame and calls match; only the vf210 call schedules the vtable load after the arg pushes (orig: before)
+// STATUS: MATCH
 // sr::State_Patrol::vf36: base vf36, resolves the patrol actor (handle +0x20) and its path object (actor vf103
 // handle), stores the path point count, builds a PatrolTmp through the actor and starts a move to the current point.
 struct PatrolTmp {
@@ -7,7 +7,7 @@ struct PatrolTmp {
   PatrolTmp() : a(0), b(0), c(0), d(0), e(0) {}
   ~PatrolTmp();                                  // 0x599460
 };
-struct R { int v; };
+struct R { int v; R() {} R(const R& o) : v(o.v) {} };
 struct Info { char pad_0[0x24]; int f24; };
 struct Elem { char pad_0[0xc]; int f_c; };
 struct Path {
@@ -16,7 +16,8 @@ struct Path {
   Elem** last;                                   // +0x1cc
   int Count() { return first == 0 ? 0 : last - first; }
 };
-struct Move { void Start(); };                   // 0x5f0140
+struct PatrolTmp;
+struct Move { void Start(int* a, int* b, int c, const R& r, PatrolTmp* t, float f, int x, int y, int z); };  // 0x5f0140
 struct Info;
 struct Actor {
   virtual void v0();
@@ -151,7 +152,7 @@ struct Actor {
   virtual void v129();
   virtual void v130();
   virtual void v131();
-  virtual R* MakeR(R* out, PatrolTmp* t, float f, int a, int b, int c);
+  virtual R MakeR();
   virtual void v133();
   virtual void v134();
   virtual void v135();
@@ -175,7 +176,7 @@ struct Actor {
   virtual void v153();
   virtual void v154();
   virtual void Fill(PatrolTmp* t);
-  void* Run(Info* a, int* b, int c, R* r);  // 0x5bdcd0
+  Move* GetMoveOOL();  // 0x5bdcd0
 };
 
 struct HandleEntry { void* obj; unsigned tag; };
@@ -226,12 +227,11 @@ void State_Patrol::vf36() {
   field54 = path->Count();
   Anim_UpdateRandomizedValue();
   PatrolTmp tmp;
-  R out;
   act->Fill(&tmp);
   hp = act->GetHandlePtr();
   path = (Path*)ResolveH(&g_HandleTable[*hp & 0xffff], *hp);
   Elem* el = path->first[field54];
   Info* inf = act->GetInfo();
-  ((Move*)act->Run((Info*)&inf->f24, &el->f_c, 10, act->MakeR(&out, &tmp, g_Half, 0, 0, 0)))->Start();
+  act->GetMoveOOL()->Start(&inf->f24, &el->f_c, 10, act->MakeR(), &tmp, g_Half, 0, 0, 0);
 }
 }

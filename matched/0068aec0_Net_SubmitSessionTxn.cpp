@@ -1,38 +1,70 @@
-// STATUS: 66.2% (built with tools/match/ltcg.py; LTCG proves the callee only reads the two RcStrings, so their dtors vanish) only scheduling differs: original loads id.lo into edx early and 0x80000000 into ecx, zero in eax; ours zero in ecx, state store before the id copy
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
-extern void* DAT_011e86d8;
-void __stdcall Mem_FreeOrRelease(void* p, void* dealloc);
+// STATUS: MATCH
+// Session_CreateWithRefs (0068a1b0, real matched body) is defined in-file as noinline so cl knows it only reads the strings (their dtors vanish, as under LTCG); its last two int params are passed here as one 8-byte struct by value (same ABI).
+struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
+struct Allocator {
+  virtual void f0();
+  virtual void f1();
+  virtual void f2();
+  virtual void* Alloc(unsigned int size, MemTag tag);
+};
+extern Allocator* DAT_0153caa8;
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
+void __stdcall Mem_FreeOrRelease(void* p, void* pool) throw();
+extern void* g_strPool;
 
-struct RcString {
+struct Handle { int a; int b; Handle(const Handle& o) : a(o.a), b(o.b) {} Handle& operator=(const Handle& o) { a = o.a; b = o.b; return *this; } };
+struct Str {
   char* p;
-  RcString() : p(0) {}
-  ~RcString() {
-    if (p != 0 && InterlockedDecrement((long*)(p - 4)) == 0)
-      Mem_FreeOrRelease(p - 4, DAT_011e86d8);
+  Str() : p(0) {}
+  ~Str() { Release(); }
+  long* Rc() const { return (long*)(p - 4); }
+  void Release() { if (p && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(Rc(), g_strPool); }
+  void AddRef() { if (p) InterlockedIncrement(Rc()); }
+  Str& operator=(const Str& o) {
+    Release();
+    p = o.p;
+    AddRef();
+    return *this;
   }
 };
-struct Id64 {
-  unsigned int lo, hi;
-  Id64(const Id64& o) : lo(o.lo), hi(o.hi) {}
-};
-extern Id64 DAT_01277b08;
 
-struct GameStateTransaction;
-struct Flags { unsigned int v; Flags(unsigned int a) : v(a) {} };
-extern int g_sink[8];
-__declspec(noinline) GameStateTransaction* Session_CreateWithRefs(Id64 id, const RcString& a, const RcString& b, int c, Flags d) { g_sink[0] = (int)a.p; g_sink[1] = (int)b.p; g_sink[2] = c; g_sink[3] = d.v; g_sink[4] = id.lo; return (GameStateTransaction*)g_sink[5]; }
+struct Pr { int a; unsigned int b; Pr(int x, unsigned int y) : a(x), b(y) {} };
+struct Txn {
+  char pad0[0xd0];
+  int type;
+  char pad1[0xe0 - 0xd4];
+  Handle h;
+  Str fe8;
+  Str fec;
+  int ff0;
+  int ff4;
+  char pad3[0x238 - 0xf8];
+  Txn();
+  void operator delete(void* p);
+  void* operator new(unsigned int sz) { Allocator* a = DAT_0153caa8; return a->Alloc(sz, MemTag(0x38)); }
+};
+
+__declspec(noinline) Txn* Session_CreateWithRefs(Handle h, const Str& s1, const Str& s2, Pr pr) {
+  Txn* t = new Txn;
+  t->type = 1;
+  t->fe8 = s1;
+  t->fec = s2;
+  t->h = h;
+  t->ff0 = pr.a;
+  t->ff4 = pr.b;
+  return t;
+}
+extern Handle DAT_01277b08;
 
 struct Dyconet {
-  void AuthorizeTransaction(GameStateTransaction* t);
+  void AuthorizeTransaction(Txn* t);
   void Net_SubmitSessionTxn();
 };
 
 // FUNCTION: 0068aec0
 void Dyconet::Net_SubmitSessionTxn() {
-  RcString a;
-  RcString b;
-
-
-
-  AuthorizeTransaction(Session_CreateWithRefs(DAT_01277b08, a, b, 0, Flags(0x80000000)));
+  Str a;
+  Str b;
+  AuthorizeTransaction(Session_CreateWithRefs(DAT_01277b08, a, b, Pr(0, 0x80000000)));
 }

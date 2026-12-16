@@ -1,4 +1,5 @@
-// STATUS: 95.2% 608/608 bytes. Base message constructor reproduces vtable store timing, only ESI and EDI swap for the key and log slots
+// STATUS: MATCH
+template<class T> inline T Tn(T x){ return x ? x : x; }
 namespace Netlib { struct User { virtual void f0(); }; }
 struct Id8 { int lo; int hi; };
 struct SrcA { char pad_0[0x48]; };
@@ -71,6 +72,40 @@ struct Connection {
         return name;
     }
 };
+// Lazy log channels as forceinline getters (p = the getter's return value gives the original esi/edi choice).
+// PartySlotB's dead guarded static keeps the shared guard bit 2 and EH state 1 of the original.
+__forceinline LogSlot* PartySlotA() {
+        static LogSlot* slot;
+        LogSlot* p = slot;
+        if (!p) {
+            CritSect_EnterAddRef();
+            p = slot;
+            if (!p) {
+                static LogSlot channel(1, "party");
+                p = &channel;
+                slot = p;
+            }
+            CritSection_ReleaseRef();
+        }
+        return p;
+}
+int Zero() throw();
+__forceinline LogSlot* PartySlotB(int lv) {
+    if (lv == 1) { static int d = Zero(); (void)d; }
+        static LogSlot* slot;
+        LogSlot* p = Tn(slot);
+        if (!p) {
+            CritSect_EnterAddRef();
+            p = slot;
+            if (!p) {
+                static LogSlot channel(2, "party");
+                p = &channel;
+                slot = p;
+            }
+            CritSection_ReleaseRef();
+        }
+        return p;
+}
 struct Party {
     char pad[0x10e8];
     Id8 id;
@@ -97,36 +132,14 @@ void Party::SendDestinationResponse(const int* response)
         return;
     MessagePipe* pipe = GetConnection(k)->pipe;
     if (!pipe->Stopped()) {
-        static LogSlot* slot;
-        LogSlot* p = slot;
-        if (!p) {
-            CritSect_EnterAddRef();
-            p = slot;
-            if (!p) {
-                static LogSlot channel(1, "party");
-                p = &channel;
-                slot = p;
-            }
-            CritSection_ReleaseRef();
-        }
+        LogSlot* p = PartySlotA();
         if (p->Enabled())
             Log_PrintFormatted(p, "Authority sending party destination response of %s to leader at %s",
                                g_responses[*response], GetConnection(k)->Name());
         PCNetwork::PartyDestinationResponseMessage msg(pipe, *response);
         pipe->Send(msg);
     } else {
-        static LogSlot* slot;
-        LogSlot* p = slot;
-        if (!p) {
-            CritSect_EnterAddRef();
-            p = slot;
-            if (!p) {
-                static LogSlot channel(2, "party");
-                p = &channel;
-                slot = p;
-            }
-            CritSection_ReleaseRef();
-        }
+        LogSlot* p = PartySlotB(2);
         if (p->Enabled())
             Log_PrintFormatted(p, "Message pipe to leader is stopped; unable to send party destination response of %s to leader at %s",
                                g_responses[*response], GetConnection(k)->Name());

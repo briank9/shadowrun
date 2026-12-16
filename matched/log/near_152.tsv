@@ -1,0 +1,3 @@
+00ba3163	100.0	240	2	/O1 /Oy- /Gy	improved from 94.7%: p = q ? q : q at loop end moves the back-edge compare onto eax
+0068aec0	100.0	900	6	default	improved from 94.7%: real callee body in-file noinline; last two args (0, 0x80000000) as one 8-byte struct by value gives mov ecx,imm/push ecx with zero in eax
+007c46a0	100.0	420	3	default	improved from 94.7%: first Resolve mid order with only the obj store non-volatile ((HandleEntry&)e).obj = o (192-variant volatile/order sink)

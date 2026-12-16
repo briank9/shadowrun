@@ -1,4 +1,4 @@
-// STATUS: 94.9% switch part exact; create path: stack-slot order of the B1/map/size temps and bad_alloc/new-ptr slots differ
+// STATUS: 95.4% switch part exact; create path: spect temp loaded after the ConnId id copy (orig before, stored after the EH state store) and in slot 0x1b; size temp in 0x24 (orig 0x20)
 // Game user list: apply a GameUserTransaction (create / delete / field change + "game-user" log).
 namespace std {
 class exception {
@@ -94,7 +94,7 @@ struct GameUser {
   static void operator delete(void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
   GameUser(int owner, Ident* idx, Ident* uid, Ident* conn, Blob* a, Blob* b, Blob* c, int d,
            void* e, void* f, const int& map, const int& size, const char& spect, char loaded, char bound,
-           ConnId* cid, B1 fever);   // 0x69c830
+           const ConnId& cid, B1 fever);   // 0x69c830
   virtual ~GameUser();
   char pad_4[0x58 - 4];
   Named name;          // +0x58
@@ -147,6 +147,7 @@ struct GameUserList {
   void OnTransaction(GameUserTransaction* t);
 };
 
+template<class T> inline T Tn(T x){ return x ? x : x; }
 // FUNCTION: 0069cab0
 void GameUserList::OnTransaction(GameUserTransaction* t)
 {
@@ -156,8 +157,8 @@ void GameUserList::OnTransaction(GameUserTransaction* t)
   if (t->state == 0) {
     new GameUser(owner, (Ident*)(p + 0x128), &t->uid, (Ident*)(p + 0x170), (Blob*)(p + 0x1b8),
                  (Blob*)(p + 0x1bc), (Blob*)(p + 0x1fc), *(int*)(p + 0x200), p + 0x20c, p + 0x254,
-                 t->MapPref(), t->SizePref(), *(bool*)(p + 0x29e), p[0x29c], p[0x29d],
-                 &ConnId((ConnBase*)(p + 0x2a0)), MkB1(*(bool*)(p + 0x29f)));
+                 Tn(t->MapPref()), Tn(t->SizePref()), Tn(*(bool*)(p + 0x29e)), p[0x29c], p[0x29d],
+                 (ConnBase*)(p + 0x2a0), MkB1(*(volatile bool*)(p + 0x29f)));
     return;
   }
   GameUser* u = n->user;
