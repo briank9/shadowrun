@@ -1,35 +1,35 @@
 # Matching progress
 
-_Updated 2026-12-16 14:38 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-16 14:44 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 21,636 | 24,235 | `██████████████████░░` 89.28% |
-| **Code bytes** | 3,360,075 | 4,947,671 | `██████████████░░░░░░` 67.91% |
+| **Functions** | 21,671 | 24,235 | `██████████████████░░` 89.42% |
+| **Code bytes** | 3,362,215 | 4,947,671 | `██████████████░░░░░░` 67.96% |
 | Close (90-99.9%) | 476 | | |
 
 ## Over time
 
-![history](history.svg?v=21636)
+![history](history.svg?v=21671)
 
-Recent pace: **14 functions/hour** (at this pace the remaining 2,599 would take ~8 days).
+Recent pace: **16 functions/hour** (at this pace the remaining 2,564 would take ~7 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=21636)
+![by function size](sizes.svg?v=21671)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 2,327 | 2,390 | `███████████████` 97.4% |
-| 16-63 | 7,674 | 8,454 | `██████████████░` 90.8% |
-| 64-127 | 4,690 | 5,041 | `██████████████░` 93.0% |
-| 128-511 | 5,669 | 6,358 | `█████████████░░` 89.2% |
+| 16-63 | 7,703 | 8,454 | `██████████████░` 91.1% |
+| 64-127 | 4,695 | 5,041 | `██████████████░` 93.1% |
+| 128-511 | 5,670 | 6,358 | `█████████████░░` 89.2% |
 | 512-2047 | 1,221 | 1,745 | `██████████░░░░░` 70.0% |
 | 2048+ | 55 | 247 | `███░░░░░░░░░░░░` 22.3% |
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=21636)
+![top contributors](top_contributors.svg?v=21671)
 
 
 ## By game area (largest 25, by name prefix)
@@ -39,21 +39,21 @@ Recent pace: **14 functions/hour** (at this pace the remaining 2,599 would take 
 | `Obj` | 1,349 | 1,510 | `█████████████░░` 89.3% |
 | `std::bad_alloc` | 1,288 | 1,380 | `██████████████░` 93.3% |
 | `Wrap` | 886 | 971 | `██████████████░` 91.2% |
-| `unnamed (FUN_...)` | 561 | 684 | `████████████░░░` 82.0% |
+| `unnamed (FUN_...)` | 562 | 684 | `████████████░░░` 82.2% |
 | `Class` | 563 | 617 | `██████████████░` 91.2% |
-| `Vec` | 456 | 495 | `██████████████░` 92.1% |
-| `List` | 454 | 490 | `██████████████░` 92.7% |
+| `Vec` | 457 | 495 | `██████████████░` 92.3% |
+| `List` | 455 | 490 | `██████████████░` 92.9% |
 | `Global` | 434 | 455 | `██████████████░` 95.4% |
-| `Tree` | 441 | 448 | `███████████████` 98.4% |
+| `Tree` | 442 | 448 | `███████████████` 98.7% |
 | `w` | 375 | 411 | `██████████████░` 91.2% |
-| `Array` | 295 | 328 | `█████████████░░` 89.9% |
+| `Array` | 299 | 328 | `██████████████░` 91.2% |
 | `Xui` | 269 | 295 | `██████████████░` 91.2% |
 | `Table` | 240 | 278 | `█████████████░░` 86.3% |
 | `std::length_error` | 226 | 227 | `███████████████` 99.6% |
 | `Stub` | 215 | 217 | `███████████████` 99.1% |
 | `Net` | 164 | 199 | `████████████░░░` 82.4% |
 | `Vector` | 189 | 198 | `██████████████░` 95.5% |
-| `Map` | 175 | 198 | `█████████████░░` 88.4% |
+| `Map` | 176 | 198 | `█████████████░░` 88.9% |
 | `Init` | 173 | 181 | `██████████████░` 95.6% |
 | `Thunk` | 153 | 165 | `██████████████░` 92.7% |
 | `Handle` | 147 | 159 | `██████████████░` 92.5% |
@@ -69,7 +69,7 @@ _As of 2026-12-16 19:44 UTC (updated with every claim, renew and batch commit; a
 | who | working on now | batches finished |
 |---|---|---:|
 | FiveDollarBagel | - | 746 |
-| Bryman360 | 20: near_111, near_112, near_113, near_114, near_115, near_116, near_117, near_118, near_119, near_120, near_121, near_122 ... | 204 |
+| Bryman360 | 19: near_111, near_112, near_113, near_114, near_115, near_116, near_117, near_118, near_119, near_120, near_121, near_122 ... | 204 |
 
 ## Latest matches
 
@@ -79,10 +79,10 @@ _As of 2026-12-16 19:44 UTC (updated with every claim, renew and batch commit; a
 | [00673890](../matched/00673890_Vec20_PushPairCopy.cpp) | `Vec20_PushPairCopy` | 61 |
 | [00416ca0](../matched/00416ca0_CSettings_Control_Xbox_Buttons_ctor_dtor.cpp) | `CSettings_Control_Xbox_Buttons::ctor_dtor` | 51 |
 | [00680020](../matched/00680020_GameStateTransaction_Init.cpp) | `GameStateTransaction_Init` | 378 |
-| [00b9a3ff](../matched/00b9a3ff_Sort_QSortWithKeyFunc.cpp) | `Sort_QSortWithKeyFunc` | 38 |
 | [00bc4470](../matched/00bc4470_Dice_ctor_dtor.cpp) | `Dice::ctor_dtor` | 30 |
-| [00427740](../matched/00427740_Wrap_Unk_00427680.cpp) | `Wrap_Unk_00427680` | 20 |
+| [00b9a3ff](../matched/00b9a3ff_Sort_QSortWithKeyFunc.cpp) | `Sort_QSortWithKeyFunc` | 38 |
 | [00b9d058](../matched/00b9d058_Stream_AdvancePosition.cpp) | `Stream_AdvancePosition` | 19 |
+| [00427740](../matched/00427740_Wrap_Unk_00427680.cpp) | `Wrap_Unk_00427680` | 20 |
 | [00b9629e](../matched/00b9629e_Msg_HandleListEvents.cpp) | `Msg_HandleListEvents` | 61 |
 | [00b86eff](../matched/00b86eff_Wrap_WStringAppendByte.cpp) | `Wrap_WStringAppendByte` | 19 |
 | [00b9a3ec](../matched/00b9a3ec_Wrap_ForEachWithCallback.cpp) | `Wrap_ForEachWithCallback` | 19 |
