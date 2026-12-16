@@ -1,4 +1,5 @@
-// STATUS: 95.2% operand order of the two address modes differs ([eax+edx] / [eax+ecx] in the original, ours [edx+eax] / [ecx+eax]); the other 10 lines match
+// STATUS: MATCH
+struct Node { char pad[0x20]; char flag; char p2[3]; unsigned v; char p3[0x18]; };
 struct AIMap {
     char pad_0[8];
     char* tbl;
@@ -6,6 +7,6 @@ struct AIMap {
 };
 // FUNCTION: 0060c190
 void AIMap::AIMap_SetNodeEntry(int idx, unsigned short a, unsigned short b) {
-    tbl[idx * 0x40 + 0x20] = 1;
-    *(unsigned*)(tbl + idx * 0x40 + 0x24) = ((unsigned)b << 16) | (unsigned)a;
+    { Node* n = (Node*)tbl + idx; n->flag = 1; }
+    { Node* n = (Node*)tbl + idx; n->v = ((unsigned)b << 16) | (unsigned)a; }
 }

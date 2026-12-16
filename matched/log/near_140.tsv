@@ -1,0 +1,3 @@
+0049cae0	96.6	210	15	default	improved from 95.4%: Obj* r = Resolve(); unsigned __int64 id = r->id; o = r; moves the o store after the aullrem pushes; scratch regs after it now rotate one step (x?x:x positions/pairs had no effect)
+00bcf960	100.0	60	4	default	improved from 95.4%: clamp written as one ternary into the dst store (sum < 0 ? 0 : (sum > 1 ? 1 : sum)) moved sum to xmm1 and fixed the cvtss2sd order; real size 481
+006d5a20	100.0	50	3	default	improved from 95.4%: d built by __forceinline SubP(&d, eye, &o) (pointer params) + inline Vec3::Length() fixed the dir*inv mulsd roles (commutative-xmm crack)

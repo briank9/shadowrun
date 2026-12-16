@@ -1,4 +1,4 @@
-// STATUS: 95.4% x/hParent stack slots swapped (-4/-8) once GetFullXForm is if/else (ternary form gets slots right but loads to eax); x87 fadd operand order pos/v canonicalised
+// STATUS: 98.8% only the x87 fadd operand order pos/v in the two clamp tests differs (canonicalised; forms, refs, Fi, temps all same)
 // FLAGS: /O1 /Oy- /Gy
 struct RECT { long left, top, right, bottom; };
 extern "C" __declspec(dllimport) int __stdcall GetClientRect(void* hWnd, RECT* rc);
@@ -37,7 +37,7 @@ void TextEdit::PlacePopup()
         return;
     RECT rc;
     GetClientRect(hWnd, &rc);
-    int x, y;
+    int y;
     int hParent;
     XuiElementGetParent(hPopup, &hParent);
     M44 mat;
@@ -50,16 +50,19 @@ void TextEdit::PlacePopup()
     D3DXVec3TransformCoord(&pos, &pos, &mat);
     float w, h;
     XuiElementGetBounds(hPopup, &w, &h);
-    if (!GetCharPos(caret, &x, &y))
-        return;
     V3 v;
-    v.x = (float)x;
-    v.y = lineHeight + y;
-    v.z = 0.0f;
+    {
+        int x;
+        if (!GetCharPos(caret, &x, &y))
+            return;
+        v.x = (float)x;
+        v.y = lineHeight + y;
+        v.z = 0.0f;
+    }
     if (hParent) {
-        for (x = hObj; x != hParent; XuiElementGetParent(x, &x)) {
+        for (int e = hObj; e != hParent; XuiElementGetParent(e, &e)) {
             M44 m2;
-            XuiElementGetXForm(x, &m2);
+            XuiElementGetXForm(e, &m2);
             D3DXVec3TransformCoord(&v, &v, &m2);
         }
     }

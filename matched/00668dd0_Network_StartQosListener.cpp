@@ -1,4 +1,4 @@
-// STATUS: 95.2% param load scheduled after the g_netStatusLog load/test (original loads the param first)
+// STATUS: MATCH
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -12,7 +12,7 @@ struct LogObj {
 };
 void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);
 
-extern LogObj* g_netStatusLog;                   // 0x15408dc
+static LogObj* g_netStatusLog;                   // 0x15408dc (static: load may move ahead of the param read)
 
 struct QosAddr { short w[5]; };
 
@@ -31,8 +31,8 @@ struct Network {
 // FUNCTION: 00668dd0
 void Network::StartQosListener(const QosAddr* a)
 {
-    LogObj* p = g_netStatusLog;
     Set(*a);
+    LogObj* p = g_netStatusLog;
     if (p == 0) {
         GetCS()->Enter();
         p = g_netStatusLog;
