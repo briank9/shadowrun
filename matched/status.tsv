@@ -8849,7 +8849,7 @@ matched/005d8ce0_Table_SetWordEntry.cpp	397bb32b3699	005d8ce0	Table_SetWordEntry
 matched/005d8cf0_Table_SetFlagBit15_005d8cf0.cpp	97f9fbf192e5	005d8cf0	Table_SetFlagBit15_005d8cf0	100.0	13
 matched/005d8d00_Flags_SetBit14AtIndex.cpp	5fe20dcda8c2	005d8d00	Flags_SetBit14AtIndex	100.0	13
 matched/005d8d10_Mem_Copy32Bytes.cpp	ed0818a0c30d	005d8d10	Mem_Copy32Bytes	2.7	37
-matched/005d8d40_Wstr_CompareFixed16.cpp	ed68fa9f02b7	005d8d40	Wstr_CompareFixed16	97.9	48
+matched/005d8d40_Wstr_CompareFixed16.cpp	5ea82f263708	005d8d40	Wstr_CompareFixed16	100.0	48
 matched/005d8d90_Vfunc_InvokeArray16B.cpp	16a140faa943	005d8d90	Vfunc_InvokeArray16B	100.0	42
 matched/005d8dc0_Input_ReadMappedKeyCode.cpp	d5c0892d148c	005d8dc0	Input_ReadMappedKeyCode	100.0	307
 matched/005d8f00_Str_FormatWord18List.cpp	ca844c265d9d	005d8f00	Str_FormatWord18List	100.0	119
@@ -10312,7 +10312,7 @@ matched/0064ea40_Session_HandleBootRequest.cpp	7decbd8f7d15	0064ea40	Session_Han
 matched/0064edf0_Netlib_DyconetHiveTransactionRequestMessage_ctor_dtor.cpp	98501f0cb735	0064edf0	Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor	100.0	699
 matched/0064f0b0_Netlib_DyconetConnection_vf18.cpp	996c63a4c5cb	0064f0b0	Netlib::DyconetConnection::vf18	82.3	1241
 matched/0064f590_Timer_ComputeTimeout.cpp	aa13d6278e5b	0064f590	Timer_ComputeTimeout	69.1	55
-matched/0064f5d0_Net_UpdateBandwidthControl.cpp	53f53e28e725	0064f5d0	Net_UpdateBandwidthControl	98.0	1877
+matched/0064f5d0_Net_UpdateBandwidthControl.cpp	1a4b73e411e0	0064f5d0	Net_UpdateBandwidthControl	99.2	1877
 matched/0064fd30_Net_UpdateBandwidthEstimate.cpp	639502ede0aa	0064fd30	Net_UpdateBandwidthEstimate	100.0	1120
 matched/00650190_Netlib_SetVoiceDestinationsMessage_vf02_dup.cpp	85c93f1ff4f5	00650190	Netlib::SetVoiceDestinationsMessage::vf02_dup	100.0	19
 matched/006501c0_Netlib_TransferAuthorityResponseMessage_ctor_dtor.cpp	6ae892b671b7	006501c0	Netlib::TransferAuthorityResponseMessage::ctor_dtor	52.4	4053
@@ -10816,7 +10816,7 @@ matched/0066a7e0_Alloc_FreeBlock0x68.cpp	3b16cf6e186c	0066a7e0	Alloc_FreeBlock0x
 matched/0066a800_Net_SerializeAndSendBitstream.cpp	6403e1da7b76	0066a800	Net_SerializeAndSendBitstream	41.9	1044
 matched/0066ac20_Msg_TakeNextLogged.cpp	19522f427809	0066ac20	Msg_TakeNextLogged	100.0	429
 matched/0066add0_Class_PumpQueueUntilIdle.cpp	0fabdad52320	0066add0	Class_PumpQueueUntilIdle	100.0	99
-matched/0066ae40_Netlib_MessagePipe_vf00.cpp	8ed9ef63260f	0066ae40	Netlib::MessagePipe::vf00	97.9	48
+matched/0066ae40_Netlib_MessagePipe_vf00.cpp	237a8cc97e61	0066ae40	Netlib::MessagePipe::vf00	100.0	48
 matched/0066ae70_Obj_HasActiveSubobjFlag.cpp	9fc547d4a0cf	0066ae70	Obj_HasActiveSubobjFlag	100.0	20
 matched/0066ae90_Netlib_VoiceDataPipe_ctor_dtor.cpp	8a8f406bd565	0066ae90	Netlib::VoiceDataPipe::ctor_dtor	100.0	63
 matched/0066aed0_Netlib_VoiceDataPipe_vf0A.cpp	e76c2532c8cb	0066aed0	Netlib::VoiceDataPipe::vf0A	100.0	200
