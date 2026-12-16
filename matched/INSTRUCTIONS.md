@@ -1079,3 +1079,28 @@ constant-false branch body changes it, so it happens before dead-code removal). 
 - DEAD ENDS (sink-confirmed): 004ff730, 00664100, 00723740, 0052c2a0, 004725d0, 005da810 (+005da6c0), 00515b20,
   0091c5b0, 004edca0, 00b71380, 004a8880, 0072b080, 006707e0. Partial: 008b0b20 99.2, 0064f5d0 99.2, 0073ffa0 98.3.
 - Real sizes > table: 004725d0 499, 005ddbe0 1508, 00851ac0 580, 004ff730 801, 0091c5b0 2292 (with switch table).
+
+## LESSONS FROM NEAR 074-085 + THE HANDLE SWEEP (Dec 16)
+- FAMILY SWEEP WORKS: the 00967180 Resolve fix (`return ((HandleEntry&)e).obj;` = non-volatile obj read on return)
+  applied blindly to all 256 partials with a `volatile HandleEntry e` Resolve gave 11 MATCH (some from 37-68%) and
+  10 improvements; 12 got worse (kept as they were). When a fix matches 2-3 sisters, sweep the whole family.
+- Handle Resolve volatile mix is per call site: if only the 2nd of two inlined Resolves needs the "mid" handle
+  reload, give it its own Resolve2 (006e26f0); 16-combination volatile/plain search fixed 007b0000.
+- Ghidra free function that is really a thiscall member of the object just written (ecx stays live, arg in edx)
+  (00408350). A `push 0` before a vcall can be the NEXT call's 2nd argument (004f3a40).
+- Bitfield XOR operand order: copy bits in a __forceinline static helper taking pointers, bind refs inside, then
+  _ReadWriteBarrier after the value copy (005ebd90, sister 005ebfd0 first try).
+- 64-bit post-increment `mov lo; add [lo],1; mov hi; adc [hi]`: struct Id{lo,hi} with
+  `Id operator++(int){ Id r=*this; ++*(unsigned __int64*)this; return r; }` (00646030).
+- SSE2 dot product roles: a `double d = ...; d += ...` chain, then per-leaf `a.y` vs `pa->y` (const Quat* pa = &a)
+  chosen per product (007d1eb0). x87 Havok helpers: the LEAF form of each term (p[i] / v[i] / (*this)(i)) moves the
+  operand order; changing one helper flips products in others (00b71aa0). Unused ref declarations
+  (`const Vec2& o2 = origin;`) can flip SSE2 product order (00bc5900, 00937430).
+- Forceinline helper PARAMETER ORDER plus switch case order together fixed one SSE2 block (00936f60).
+- Register rotation in one block: inline accessors on the reads BEFORE that block (008c2610/008c5620); per-case
+  `{ unsigned pl = player; arr[pl] = v; }` blocks (004516b0); `&it->name` computed at the call site as an extra
+  helper param (00489b50); `for (; *src; src++)` with the copy duplicated in both branches (00469600).
+- "Slots only" diffs: map which slot each call really reads - 009608a0 had a wrong argument, 008debe0 passed
+  name.data where the original pushes team.value. Spill slots moved only when a declaration moved SCOPE.
+- DEAD ENDS: 006ef5a0, 0094d9b0, 00429460, 00783a50, 00648240, 007bd890, 007d9d40, 0083ef60 (+008037a0/00803f80),
+  00534900 (+00535130).
