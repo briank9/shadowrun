@@ -1,0 +1,3 @@
+008ec5a0	100.0	73	2	default	Two handle arrays use separate placement allocations, real size 1433 (TSV 1427)
+0066d1f0	66.4	296	60	default	Stack layout, timer registers and loss loop differ, real size 1438 (TSV 1432)
+00847040	100.0	166	47	default	Group lookup by value and named actor pointers before Position, real size 1439 (TSV 1433)
