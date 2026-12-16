@@ -27,7 +27,7 @@ _Updated 2026-12-15 20:28 by `tools/match/progress.py`. Every number here is re-
 
 ## Top contributors
 
-![top contributors](contributors.svg?v=213792)
+![top contributors](top_contributors.svg?v=21379)
 
 
 ## By game area (largest 25, by name prefix)

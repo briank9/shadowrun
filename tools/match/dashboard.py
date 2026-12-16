@@ -222,8 +222,8 @@ def main():
 
     cs = contributors([(files[a], scope[a][0]) for a in done if a in files])
     if cs:
-        contributors_svg(cs, os.path.join(DOCS, 'contributors.svg'))
-        out += ['\n## Top contributors\n', f'![top contributors](contributors.svg?v={nf})\n']
+        contributors_svg(cs, os.path.join(DOCS, 'top_contributors.svg'))
+        out += ['\n## Top contributors\n', f'![top contributors](top_contributors.svg?v={nf})\n']
 
     by = {}
     for a, (s, n) in scope.items():

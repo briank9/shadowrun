@@ -266,7 +266,7 @@ def write_readme(pf, pb, nf, tf, nb, tb, near):
         lines = txt.split('\n', 1)
         txt = lines[0] + '\n\n' + block + '\n' + (lines[1] if len(lines) > 1 else '')
     # ?v=<count>: GitHub lets browsers cache repo images, so without a changing URL the page shows old charts
-    txt = re.sub(r'docs/(history|sizes|contributors)\.svg(\?v=\d+)?', lambda m: f'docs/{m.group(1)}.svg?v={nf}', txt)
+    txt = re.sub(r'docs/(history|sizes|top_contributors)\.svg(\?v=\d+)?', lambda m: f'docs/{m.group(1)}.svg?v={nf}', txt)
     open(README, 'w').write(txt)
 
 if __name__ == '__main__':
