@@ -1,4 +1,4 @@
-// STATUS: 99.1% only the /GS shadow slots for this and the gamertag are exchanged
+// STATUS: 99.4% only the /GS shadow slots for this and the gamertag are exchanged
 #include <string.h>
 #pragma intrinsic(wcscmp)
 
@@ -52,7 +52,11 @@ struct Connection {
     bool Disconnected();
     void Send(const Message&);
 };
-struct Peer { char pad[0xb08]; Connection* connection; };
+struct Peer {
+    char pad[0xb08];
+    Connection* connection;
+    Connection* GetConnection() const { return connection; }
+};
 
 extern int g_messageType;
 struct Message {
@@ -102,6 +106,7 @@ struct Party {
     ListOwner* GetNested();
     bool HasPeer(const Identifier&);
     Peer* GetPeer(const Identifier&);
+    Peer* GetAuthority() const { return authority; }
     bool IsAuthority();
     void RequestLeave(const Identifier&);
     void Kick(const GamerTag& name);
@@ -134,7 +139,7 @@ void Party::Kick(const GamerTag& name) {
                 RequestLeave(id);
                 PARTY_LOG(1, "%s has been asked to leave", name.s);
             } else {
-                Connection* host = authority->connection;
+                Connection* host = GetAuthority()->GetConnection();
                 if (!host->Disconnected()) {
                     PartyKickRequestMessage request(host, id);
                     host->Send(request);

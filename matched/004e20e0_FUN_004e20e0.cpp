@@ -1,4 +1,4 @@
-// STATUS: 99.1% Velocity multiply order differs. Full length 1844, batch 1841 omits 3 epilogue bytes
+// STATUS: 99.6% Velocity conversion and multiply order differ. Full length 1844, TSV 1841 omits three epilogue bytes.
 #include <string.h>
 #pragma intrinsic(wcscmp)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -34,8 +34,8 @@ struct Vec3 {
     Vec3 operator/(float t) const {
         float f = 1.0f / t;
         Vec3 v;
-        v.y = f * y;
         v.x = f * x;
+        v.y = f * y;
         v.z = f * z;
         return v;
     }
@@ -142,10 +142,12 @@ void Audio::UpdateListeners()
         state.listener.front = m.front;
         state.up = m.up;
         state.listener.top = m.up;
-        if (elapsed != 0.0)
-            state.velocity = (pos - previous[i]) / (float)elapsed;
-        else
+        if (elapsed != 0.0) {
+            Vec3 delta = pos - previous[i];
+            state.velocity = delta / (float)elapsed;
+        } else {
             state.velocity = Vec3(0.0f, 0.0f, 0.0f);
+        }
         previous[i] = pos;
         if (callback) {
             callback->SetPosition(i, pos);

@@ -1,0 +1,3 @@
+00908750	100.0	33	3	default	improved from 99.1%: GetOwner() const volatile only in the second Draw places the owner load before fld (real size 848, TSV 500)
+005c0d30	99.6	186	10	default	improved from 99.1%: two const double& locals in operator+= restore z conversion order, with only the xmm0/xmm1 destination bytes swapped
+00b78615	100.0	59	4	/O1 /Gy /Gz	improved from 99.1%: /Gz schedules push 6 before dwId store. Typed callbacks and corrected FontPicker and TextStyleFlagsEditor strings from the executable

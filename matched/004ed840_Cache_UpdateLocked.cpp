@@ -1,4 +1,4 @@
-// STATUS: 99.1% only the 2nd CacheIter init uses ecx for &l where the original uses eax (same stuck shape as 0051cc40); real size 423
+// STATUS: MATCH
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 
@@ -55,7 +55,6 @@ struct HList {
     int size;
     int fc;
     HList() { head = _Buynode(); size = 0; fc = -1; }
-    Cache* AsCache() { return (Cache*)this; }
     ~HList();                                                            // 0x480fc0
     ListNode* _Buynode();                                                // 0x46c750
     ListNode* _Buynode(ListNode* next, ListNode* prev, const HRef& v);   // 0x46c7b0
@@ -65,7 +64,8 @@ struct HList {
         ListNode* n = _Buynode(where, where->prev, v);
         _Incsize(1);
         where->prev = n;
-        n->prev->next = n;
+        ListNode* prev = n->prev;
+        prev->next = n;
     }
 };
 struct CacheIter {
@@ -77,15 +77,6 @@ struct CacheIter {
     Target* Next();        // 0x480de0
     void Release();        // 0x480d20
 };
-
-__forceinline void CallAll(HList* l) {
-    CacheIter it2((Cache*)l);
-    it2.Reset();
-    for (Target* e = it2.Next(); e != 0; e = it2.Next()) {
-        it2.Release();
-        e->v15();
-    }
-}
 
 struct Mgr {
     char pad_0[0x24];
@@ -99,7 +90,6 @@ struct Mgr {
 void Mgr::UpdateLocked()
 {
     HList l;
-    HList* pl = &l;
     {
         ScopedLock lock(cs);
         CacheIter it((Cache*)cache);
@@ -113,7 +103,7 @@ void Mgr::UpdateLocked()
         }
     }
     {
-        CacheIter it2(pl);
+        CacheIter it2(&l);
         it2.Reset();
         for (Target* e = it2.Next(); e != 0; e = it2.Next()) {
             it2.Release();

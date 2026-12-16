@@ -1,4 +1,4 @@
-// STATUS: 99.1% only the final u64 compare uses ecx/edx where the original uses edx/eax
+// STATUS: MATCH
 struct Table;
 struct Elem;
 extern Table* DAT_01279644;
@@ -50,7 +50,6 @@ template<class T> struct Array {
     }
 };
 
-inline bool Eq(const Elem& e) { return *(const unsigned __int64*)&e == DAT_01277b08; }
 void ReadArr8(Stream* s, Array<Elem>* a);                    // 0x004e6750
 void ReadArr4(Stream* s, Array<int>* a);                     // 0x00500230
 
@@ -84,9 +83,8 @@ void FData::vf01(Stream* s, const Id& id, Ctx* c)
       ReadArr8(s, &a);
       ReadArr4(s, &b);
     }
-    int k = DAT_01268cf8;
     cur = DAT_01268cf8;
-    if (a.Is(k))
+    if (a.Is(cur))
       cur = 0;
   }
 }

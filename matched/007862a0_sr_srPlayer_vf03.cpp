@@ -1,4 +1,4 @@
-// STATUS: 99.0% third new: heap/lea regs edx/eax vs original ecx/edx (register rotation)
+// STATUS: MATCH
 namespace std {
 class exception {
 public:
@@ -65,6 +65,7 @@ struct srPlayer {
   int f128;
   char pad_12c[0x220 - 0x12c];
   unsigned char f220;
+  int Alignment() const { return f128; }
   virtual void vf03(int);
 };
 
@@ -75,7 +76,7 @@ void srPlayer::vf03(int)
   bool a = w->active; if (a != false) {
     w->players.Insert(this);
     w->QueueApply(new Netlib::UserIdentifier(this));
-    w->QueueApply(new Adept::PlayerIdentifier(this, f128));
+    w->QueueApply(new Adept::PlayerIdentifier(this, Alignment()));
     w->QueueApply(new Adept::PlayerIdentifier2(this, f220));
   }
 }
