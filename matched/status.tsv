@@ -14924,7 +14924,7 @@ matched/007a6e70_Thunk_FUN_007a61f0.cpp	e4801d1a37ec	007a6e70	Thunk_FUN_007a61f0
 matched/007a7050_Vector_PushBackInt.cpp	db0b5ef15bd5	007a7050	Vector_PushBackInt	100.0	214
 matched/007a7130_std_bad_alloc_ctor_dtor.cpp	7665d1669c63	007a7130	std::bad_alloc::ctor_dtor	100.0	294
 matched/007a7260_sr_srLightManager_vf01.cpp	83a21a5b63e1	007a7260	sr::srLightManager::vf01	88.3	431
-matched/007a7410_sr_srLightManager_vf04.cpp	ad932861bc45	007a7410	sr::srLightManager::vf04	99.0	417
+matched/007a7410_sr_srLightManager_vf04.cpp	02f67faa18c4	007a7410	sr::srLightManager::vf04	100.0	417
 matched/007a75c0_Obj_GetTransformVector.cpp	4699bf617972	007a75c0	Obj_GetTransformVector	96.2	393
 matched/007a7750_sr_srLightManager_vf05.cpp	1117cdd69309	007a7750	sr::srLightManager::vf05	27.3	1123
 matched/007a7bc0_Entity_AppendIndexList.cpp	f756e5b5e32f	007a7bc0	Entity_AppendIndexList	100.0	485
