@@ -1,4 +1,4 @@
-// STATUS: 97.0% First log scheduling, stack slots and EBX/EDI register use differ.
+// STATUS: 97.2% Only the 4 lazy-log cache loads in the response branches are scheduled after the counter store (orig loads cached first). Whole body in __forceinline HandleImpl(Party*, m) with Party& s = *ps fixed the ebx/ebp/edi roles; user name read before the response name.
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -113,9 +113,11 @@ struct Party {
   if (log->check()) Log_PrintFormatted(log, __VA_ARGS__); \
 } while (0)
 
-// FUNCTION: 00696ee0
-void Party::HandleMemberResponse(ResponseMessage* m)
-{
+__forceinline const char* NameOf(Conn* c) { UserId& u = *c->user; return u.Name(); }
+__forceinline UserId& UserOf(Conn* c) { return *c->user; }
+__forceinline void HandleImpl(Party* ps, ResponseMessage* m) {
+  Party& s = *ps;
+
   {
     extern LogSlot* g_responseLog;
     LogSlot* log = g_responseLog;
@@ -130,64 +132,69 @@ void Party::HandleMemberResponse(ResponseMessage* m)
       CritSection_ReleaseRef();
     }
     if (log->Enabled1()) {
-      const char* response = g_responseNames[m->response];
       const char* user = m->user.Name();
-      Log_PrintFormatted(log, "Received PartyMemberResponseMessage message from %s, response is %s from user %s",
-                         m->conn->user->Name(), response, user);
+      const char* response = g_responseNames[m->response];
+      const char* from = NameOf(m->conn);
+      Log_PrintFormatted(log, "Received PartyMemberResponseMessage message from %s, response is %s from user %s", from, response, user);
     }
   }
-  Leader* partyLeader = &leader;
+  Leader* partyLeader = &s.leader;
   int current = partyLeader->phase;
   int partyVisibility;
   int gameVisibility;
-  Iter end = Members()->End();
-  if (Members()->Find(m->user).n != end.n) {
-    if (IsAuthority() && responded < expected && (current == 1 || current == 2 || current == 4)) {
+  Iter end = s.Members()->End();
+  if (s.Members()->Find(m->user).n != end.n) {
+    if (s.IsAuthority() && s.responded < s.expected && (current == 1 || current == 2 || current == 4)) {
       int result = m->response;
       if (result == 5) {
-        --expected;
-        PARTY_LOG(1, CheckEnabled, "Now expecting one less response for the remainder of the process; after this is considered, %u of %u have responded", responded, expected);
+        --s.expected;
+        PARTY_LOG(1, CheckEnabled, "Now expecting one less response for the remainder of the process; after this is considered, %u of %u have responded", s.responded, s.expected);
       } else if (current == 1) {
         if (result == 0) {
-          ++responded;
-          PARTY_LOG(1, CheckEnabled, "Received positive response for party connectivity; %u of %u have responded", responded, expected);
+          ++s.responded;
+          PARTY_LOG(1, CheckEnabled, "Received positive response for party connectivity; %u of %u have responded", s.responded, s.expected);
         } else if (result == 1) {
           PortAddress port;
           NetworkAddress addr;
           partyVisibility = 3;
-          AuthorizeTransaction(PhaseChange_CreateAndLog(0, &port, &addr, &partyVisibility, false));
-          PARTY_LOG(1, CheckEnabled, "Received negative response for party connectivity, stopping the move; %u of %u have responded", responded, expected);
+          s.AuthorizeTransaction(PhaseChange_CreateAndLog(0, &port, &addr, &partyVisibility, false));
+          PARTY_LOG(1, CheckEnabled, "Received negative response for party connectivity, stopping the move; %u of %u have responded", s.responded, s.expected);
         } else {
           PARTY_LOG(2, CheckEnabled, "Unexpected response during phase %s", g_phaseNames[1]);
         }
       } else if (current == 2) {
         if (result == 2) {
-          ++responded;
-          PARTY_LOG(1, CheckEnabled, "Received positive response for game connectivity; %u of %u have responded", responded, expected);
+          ++s.responded;
+          PARTY_LOG(1, CheckEnabled, "Received positive response for game connectivity; %u of %u have responded", s.responded, s.expected);
         } else if (result == 3) {
           PortAddress port;
           NetworkAddress addr;
           gameVisibility = 3;
-          AuthorizeTransaction(PhaseChange_CreateAndLog(0, &port, &addr, &gameVisibility, false));
-          PARTY_LOG(1, CheckEnabled, "Received negative response for game connectivity, stopping the move; %u of %u have responded", responded, expected);
+          s.AuthorizeTransaction(PhaseChange_CreateAndLog(0, &port, &addr, &gameVisibility, false));
+          PARTY_LOG(1, CheckEnabled, "Received negative response for game connectivity, stopping the move; %u of %u have responded", s.responded, s.expected);
         } else {
           PARTY_LOG(2, CheckEnabled, "Unexpected response during phase %s", g_phaseNames[2]);
         }
       } else if (current == 4) {
         if (partyLeader->Matches(m->user)) {
-          responded = 1;
+          s.responded = 1;
           PARTY_LOG(1, CheckEnabled, "Received affirmitive game join response from leader");
         } else {
           PARTY_LOG(2, CheckEnabled, "Received game join response from someone other than the leader");
         }
       }
-    } else if (IsAuthority()) {
+    } else if (s.IsAuthority()) {
       PARTY_LOG(2, Enabled, "Authority received PartyMemberResponseMessage at an unexpected time, phase %s, %u of %u responded",
-                g_phaseNames[current], responded, expected);
+                g_phaseNames[current], s.responded, s.expected);
     } else {
       PARTY_LOG(2, Enabled, "Non-authority received PartyMemberResponseMessage");
     }
   } else {
     PARTY_LOG(2, Enabled, "Received a PartyMemberResponseMessage from someone who is not a party member");
   }
+}
+// FUNCTION: 00696ee0
+void Party::HandleMemberResponse(ResponseMessage* m)
+{
+  HandleImpl(this, m);
 }

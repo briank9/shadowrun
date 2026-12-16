@@ -1,0 +1,3 @@
+004a8700	100.0	600	5	/Od /Ob1 /EHsc	improved from 96.9%: frame temps come from /Ob1 + plain inline throwing class operator new (Mem_AllocWithTlsHeap/bad_alloc) that is not expanded
+004a87f0	100.0	60	1	/Od /Ob1 /EHsc	improved from 96.9%: same fix as 004a8700
+00696ee0	97.2	2400	27	default	improved from 97.0%: user Name() read before the response name + whole body in __forceinline HandleImpl(Party* ps, m){Party& s=*ps;...} fixes this/m/leader ebx/ebp/edi; left: 4 lazy-log cache loads scheduled after the counter store (volatile/ref/postfix/inline forms tried)
