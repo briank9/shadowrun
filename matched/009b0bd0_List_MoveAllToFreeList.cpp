@@ -1,0 +1,22 @@
+// STATUS: MATCH
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+struct Node { Node* next; };
+struct List {
+    Node* head; Node* tail; Node* free_head; int count;
+    int RemoveFirst() {
+        if (head == 0) return 2;
+        Node* n = head;
+        head = n->next;
+        if (n == tail) tail = 0;
+        n->next = free_head;
+        free_head = n;
+        count--;
+        return 1;
+    }
+    void fn();
+};
+// FUNCTION: 009b0bd0
+void List::fn() {
+    while (RemoveFirst() == 1) {}
+}
