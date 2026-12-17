@@ -1,0 +1,20 @@
+005ce680	100.0	1	1	default	Threat::vf0A bool false (xor al,al; ret)
+005f5e30	100.0	1	1	default	Get_FloatValue thiscall return float at +0 (fld dword ptr [ecx]; ret)
+005f5fc0	100.0	1	1	default	AIStimulus::vf07 int 0 (xor eax,eax; ret)
+005f6e50	100.0	1	1	default	AIStimulus::vf09 int 0 (xor eax,eax; ret)
+00609cf0	100.0	1	1	default	CustomMemory::vf0A thiscall void(int) ret 4
+00609d80	100.0	1	1	default	CustomMemory::vf0C bool false (xor al,al; ret)
+00609da0	100.0	1	1	default	CustomMemory::vf0F thiscall void(int) ret 4
+00609db0	100.0	1	1	default	CustomMemory::vf10 thiscall void(int) ret 4
+006392d0	100.0	1	1	default	LiveConnection::vf01 thiscall void(int) ret 4
+0063d110	100.0	1	1	default	DyconetConnection::vf07 int 0 (xor eax,eax; ret)
+0063d120	100.0	1	1	default	DyconetConnection::vf08 bool false (xor al,al; ret)
+0063d180	100.0	1	1	default	DyconetConnection::vf1B bool false (xor al,al; ret)
+0063d220	100.0	1	1	default	Noop_Void_4 thiscall void(int) ret 4
+0063d230	100.0	1	1	default	FUN_0063d230 thiscall void(int) ret 4
+0063d400	100.0	1	1	default	FUN_0063d400 thiscall void(int) ret 4
+0063d410	100.0	1	1	default	Stub_Empty_0063d410 thiscall void(int) ret 4
+0063eb80	100.0	1	1	default	MessengerMessage::vf01 thiscall void(int) ret 4
+00640061	0.0	1	1	default	not in function table; ret 4 is epilogue of 00640040 (already MATCH). left existing autostub
+006533a0	100.0	1	1	default	CMessageBasedQosManager::vf0A int 0 (xor eax,eax; ret)
+006533b0	100.0	1	1	default	CMessageBasedQosManager::vf0B thiscall void(int) ret 4

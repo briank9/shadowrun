@@ -1,0 +1,20 @@
+0059c3b0	100.0	1	1	default	Encounter::vf45 bool false (xor al,al; ret)
+0059c3c0	100.0	1	1	default	Encounter::vf46 bool false (xor al,al; ret)
+0059c3f0	100.0	0	1	default	Encounter::vf49 float 0 (fldz; ret)
+0059c400	100.0	1	1	default	Encounter::vf4A bool false (xor al,al; ret)
+0059c470	100.0	0	1	default	Encounter::vf57 float 0 (fldz; ret)
+0059c480	100.0	1	1	default	Encounter::vf5A thiscall void(3) ret 0xc
+0059c4b0	100.0	1	1	default	Encounter::vf64 thiscall void(int) ret 4
+0059c4f0	100.0	0	1	default	Encounter::vf69 thiscall void(int) ret 4
+0059c500	100.0	1	1	default	Encounter::vf6A thiscall void(int) ret 4
+0059c510	100.0	0	1	default	Encounter::vf77 float 0 (fldz; ret)
+0059c520	100.0	1	1	default	Encounter::vf78 float 0 (fldz; ret)
+0059c530	100.0	0	1	default	Encounter::vf79 thiscall void(int) ret 4
+0059c540	100.0	1	1	default	Encounter::vf7A thiscall void(int) ret 4
+0059c550	100.0	1	1	default	Encounter::vf7B thiscall void(int) ret 4
+0059c590	100.0	0	1	default	Encounter::vf41 thiscall void(int,int) ret 8
+005a2250	100.0	1	1	default	Platoon::vf3D bool false (xor al,al; ret)
+005a2260	100.0	1	1	default	Platoon::vf7E thiscall void(int) ret 4
+005a2270	100.0	0	1	default	Platoon::vf7F thiscall void(int) ret 4
+005a2280	100.0	1	1	default	Platoon::vf80 bool false (xor al,al; ret)
+005a2290	100.0	0	1	default	Platoon::vf81 thiscall void(3) ret 0xc
