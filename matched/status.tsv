@@ -8187,6 +8187,7 @@ matched/004d1400_std_bad_alloc_ctor_dtor.cpp	4458f409ae92	004d1400	std::bad_allo
 matched/004d1560_Tls_FreeSlot.cpp	d5370f5ff839	004d1560	Tls_FreeSlot	100.0	94
 matched/004d15c0_Adept_SectorMap_vf00.cpp	b68af321ef2f	004d15c0	Adept::SectorMap::vf00	100.0	33
 matched/004d15f0_Adept_SectorMap_vf2B.cpp	ed41bc429ace	004d15f0	Adept::SectorMap::vf2B	100.0	857
+matched/004d1950_Array_CopyAssignV4.cpp	4e7ed8c5aecc	004d1950	FUN_004d1950	100.0	198
 matched/004d1b30_FUN_004d1b30.cpp	e107129304aa	004d1b30	FUN_004d1b30	100.0	160
 matched/004d1bd0_FUN_004d1bd0.cpp	593770ad013c	004d1bd0	FUN_004d1bd0	100.0	47
 matched/004d1c00_Vec16_CopyAssign.cpp	de8eb4e31c1e	004d1c00	Vec16_CopyAssign	100.0	217
@@ -27267,6 +27268,7 @@ matched/00708290_List_EraseRange2.cpp	a3d8c6e07ea7	00708290	List_EraseRange2	100
 matched/00708350_List_InitSentinel3.cpp	d2dcd27cf10a	00708350	List_InitSentinel3	100.0	41
 matched/00708380_FUN_00708380.cpp	1925cd4b02ab	00708380	FUN_00708380	22.7	185
 matched/00708440_FUN_00708440.cpp	d574ebe7934a	00708440	FUN_00708440	100.0	90
+matched/007084a0_Array_CopyAssignV4.cpp	4f71e970be9a	007084a0	FUN_007084a0	100.0	198
 matched/00708570_FUN_00708570.cpp	ae90057586c8	00708570	FUN_00708570	100.0	180
 matched/00708630_FUN_00708630.cpp	a27f24344d8f	00708630	FUN_00708630	100.0	160
 matched/007086d0_List_DestroyNodes.cpp	4b153f63e77c	007086d0	List_DestroyNodes	100.0	825
@@ -28030,6 +28032,7 @@ matched/0072a8b0_FUN_0072a8b0.cpp	5d3c9777b3f4	0072a8b0	FUN_0072a8b0	65.0	160
 matched/0072aa30_FUN_0072aa30.cpp	c40c4bea086c	0072aa30	FUN_0072aa30	100.0	157
 matched/0072aad0_FUN_0072aad0.cpp	230a5e311a59	0072aad0	FUN_0072aad0	100.0	178
 matched/0072ab90_Vec_CopyAssign16B.cpp	ac587c33e510	0072ab90	FUN_0072ab90	9.1	161
+matched/0072ac40_Array_CopyAssignV4.cpp	6ec223d26a2b	0072ac40	FUN_0072ac40	100.0	198
 matched/0072ae00_sr_srMultipassCamera_vf26.cpp	21726aa46325	0072ae00	sr::srMultipassCamera::vf26	15.9	454
 matched/0072ae00_sr_srMultipassCamera_vf26.cpp	21726aa46325	0072ae00	sr::srMultipassCamera::vf26	15.9	454
 matched/0072af90_FUN_0072af90.cpp	7be24fece48f	0072af90	FUN_0072af90	100.0	19
