@@ -1,0 +1,5 @@
+009b9d90	100.0	2	1	/O2 /Gy (1310)	vtable tail-jump wrapper (vf+0x40)
+009c6c10	100.0	2	1	/O2 /Gy (1310)	tail-jump wrapper (jmp 0x9c65b0)
+009bbb80	100.0	2	1	/O2 /Gy (1310)	nested field getter ([this+0x60]->+0xc)
+009c8e00	100.0	2	1	/O2 /Gy (1310)	global counter increment (++g_counter)
+0098f180	0.0	10	4	/O2 /Gy (1310)	compiler thunk: MI adjustor (sub ecx, 4; jmp 0x98f800), not source; skipped
