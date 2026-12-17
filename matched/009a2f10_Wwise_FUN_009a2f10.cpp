@@ -1,16 +1,16 @@
-// STATUS: 25.0% partial (cl 13.10.3077, /O2 /Gy; was 8.5%)
+// FUNCTION: 0x009a2f10
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-struct Pool {
-    char pad_0[0x14];
-    int f14;
-    unsigned f18;
-    int Check(unsigned x);
-};
 
-// FUNCTION: 009a2f10
-int Pool::Check(unsigned x) {
-    if (x < f18) return 1;
-    if (x >= f18 + f14 * 0x38) return 1;
-    return 0;
-}
+struct Block { char pad[0x38]; };
+struct Pool {
+    int pad[5];
+    unsigned int count;
+    Block* base;
+    int Check(Block* p) {
+        if (p >= base && p < base + count)
+            return 0;
+        return 1;
+    }
+};
+int (Pool::*p_keep)(Block*) = &Pool::Check;

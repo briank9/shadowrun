@@ -1,0 +1,5 @@
+009905c0	Wwise::Stub_Noop_J	MATCH	100.0	matched/009905c0_Wwise_Stub_Noop_J.cpp
+00998ba0	Wwise::List_MoveAllToFreeList	MATCH	100.0	matched/00998ba0_Wwise_List_MoveAllToFreeList.cpp
+0099d560	Wwise::Obj_InitVtableAndCounters	SKIP	83.3	vtable store scheduling (xor ecx,ecx before mov [eax],vtbl)
+009a2f10	Wwise_FUN_009a2f10	MATCH	100.0	matched/009a2f10_Wwise_FUN_009a2f10.cpp
+009a4370	Wwise::FreeList_DrainToPool	MATCH	100.0	matched/009a4370_Wwise_FreeList_DrainToPool.cpp
