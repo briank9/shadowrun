@@ -1,7 +1,11 @@
-// STATUS: MATCH (gen_clusters: F02)
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
-// stdcall forwarder to a COM-style (__stdcall) virtual, vtable slot 1: return p->v1(a).
-struct I { virtual int __stdcall v0(int); virtual int __stdcall v1(int); };
+struct Iface {
+    virtual void __stdcall s0() = 0;
+    virtual int __stdcall Call(int a) = 0;
+};
 
 // FUNCTION: 00b87d07
-int __stdcall F_00b87d07(I* p, int a) { return p->v1(a); }
+int __stdcall FUN_00b87d07(Iface* p, int a) {
+    return p->Call(a);
+}
