@@ -1,0 +1,20 @@
+00410290	100.0	1	1	default	this+0x70 = arg, ret 4
+00417d50	100.0	1	1	default	this+0x54 = arg, ret 4
+0042f620	100.0	1	1	default	call then return 0, ret 0xc
+0045c780	100.0	1	1	default	return *(arg+0xc), ret 4
+00484c30	100.0	1	1	default	(field_18-field_10)+field_0c
+004a3850	100.0	1	1	default	return field_24==6
+004a9a60	100.0	1	1	default	this+0x38 = first arg, ret 0xc
+004ab420	100.0	1	1	default	this+0x24 = arg, ret 4
+004af570	100.0	1	1	default	this+0x58 = arg, ret 4
+004cd880	100.0	1	1	default	cdecl call then tail jmp
+004da1a0	100.0	1	1	default	this+0x1c = arg, ret 4
+00531090	100.0	1	1	default	rasterizer vf09, real body 345 bytes
+005556d0	100.0	1	1	default	stdcall callee(0,0)
+0055fee0	100.0	1	1	default	(inner+0xc)->method tail jmp
+005784b0	100.0	1	1	default	return arg==0
+005bdaa0	100.0	1	1	default	return field_1d8+0x70
+005bdab0	100.0	1	1	default	return field_1d8+0x40
+005bdb80	100.0	1	1	default	fld float at field_1d8+0x2c
+005bdb90	100.0	1	1	default	fld float at field_1d8+0x30
+005c45b0	100.0	1	1	default	vtable slot 0x174 tail jmp

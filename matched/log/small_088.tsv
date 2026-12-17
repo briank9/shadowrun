@@ -1,0 +1,20 @@
+005c45c0	100.0	1	1	default	vtable+0x17c tail jmp edx
+005cd330	100.0	1	1	default	cdecl store arg to global
+005f64d0	100.0	1	1	default	fld copy double ptr+0x30 to this+0x60
+005f7760	100.0	1	1	default	or dword this+0x20 with arg
+0063d480	100.0	1	1	default	return this+0xe28 -> +8
+00653130	100.0	1	1	default	vcall slot 0xc then return true
+0065ce30	100.0	1	1	default	store int arg at this+0x14
+00668f90	100.0	1	1	default	stdcall(this+4) via add ecx,4; push ecx
+00682d00	100.0	1	1	default	return dword this+0x10 == 1
+0069e260	100.0	1	1	default	return dword this+0xb28 & 1
+0076acb0	100.0	1	1	default	vcall slot 8 then ret 8
+0078af60	100.0	1	1	default	byte this+0x14 = char arg
+0079cea0	100.0	1	1	default	byte this+0xc = bool arg
+0079f8a0	100.0	1	1	default	fastcall tail vslot 0xe0 into eax
+00820a60	100.0	1	1	default	byte this+0x9c = 1, ret 4
+008320c0	100.0	1	1	default	return byte at arg2+0x49
+008380a0	100.0	1	1	default	byte this+0x80 = 1, ret 4
+008da150	100.0	1	1	default	thiscall tail vslot 0x178 into edx
+0091d6f0	100.0	1	1	default	byte this+0xc != 0, setne al, ret 0xc
+00945a10	100.0	1	1	default	return post-increment dword this+0x14

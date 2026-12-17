@@ -1,0 +1,20 @@
+0065d1c0	100.0	1	1	default	this+4 = 1
+00661a00	100.0	1	1	default	this+0x10 tail call
+0066a670	100.0	1	1	default	this+0x48 tail call
+00674d70	100.0	1	1	default	byte this+0x91 = 1
+0068acc0	100.0	1	1	default	return byte this+0x1140
+0068cf60	100.0	1	1	default	byte this+0x15fd = 0
+0071da20	100.0	1	1	default	byte this+0x10c = 0
+00723f50	100.0	1	1	default	byte this+0x170 = 1
+00779100	100.0	1	1	default	byte this+0x2e4 = 1
+00779130	100.0	1	1	default	byte this+0x2e5 = 1
+0077bf90	100.0	1	1	default	inc dword this+0x398
+0077bfa0	100.0	1	1	default	dec dword this+0x398
+00784320	100.0	1	1	default	byte this+0x208 = 0
+00797670	100.0	1	1	default	byte this+0x1a8 = 1
+00797680	100.0	1	1	default	byte this+0x1a8 = 0
+008034f0	100.0	1	1	default	same-this tail call, unused int arg
+00887830	100.0	1	1	default	byte this+0x40c = 1
+008879e0	100.0	1	1	default	byte this+0x42a = 1
+008d7070	100.0	1	1	default	this+0x64 tail call
+009853c0	100.0	1	1	default	byte this+0xb5 = 0
