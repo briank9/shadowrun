@@ -1,0 +1,20 @@
+0059c4d0	100.0	1	1	default	lea this+0xc0
+0059c4e0	100.0	1	1	default	lea this+0xc4
+0059c580	100.0	1	1	default	lea this+0x168
+005a7750	100.0	1	1	default	lea this+0x344
+005a7760	100.0	1	1	default	lea this+0x354
+005a7770	100.0	1	1	default	lea this+0x35c
+005ac1e0	100.0	1	1	default	byte copy 0x20 to 0x21
+005b22d0	100.0	1	1	default	byte copy 0x48 to 0x50
+005bdcd0	100.0	1	1	default	dword getter 0x1d0
+005c4580	100.0	1	1	default	lea this+0x178
+005c4600	100.0	1	1	default	return 9999.0f
+005ce750	100.0	1	1	default	byte getter 0x442
+005ce760	100.0	1	1	default	byte getter 0x443
+005f4ab0	100.0	1	1	default	vtable store extern symbol
+0063c330	100.0	1	1	default	double deref field+0xc
+0063d190	100.0	1	1	default	byte getter 0xaf8
+0063d490	100.0	1	1	default	dword getter 0xe28
+0063d850	100.0	1	1	default	byte getter 0xef0
+0063d860	100.0	1	1	default	byte getter 0xef1
+00656550	100.0	1	1	default	dword getter 0x2730

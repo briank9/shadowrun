@@ -1,0 +1,20 @@
+0050ec60	100.0	1	1	default	Player::vf14 return byte at +0x105
+005111c0	100.0	1	1	default	DecalSet::vf0E return float at +0xc8
+00511520	100.0	1	1	default	WeaponElement::vf23 return int at +0x1d8
+00511530	100.0	1	1	default	WeaponElement::vf24 return int at +0x1cc
+00511540	100.0	1	1	default	WeaponElement::vf25 return int at +0x1f4
+00519f40	100.0	2	1	default	Shape::vf23 return int at +0x15c
+00519f50	100.0	1	1	default	Shape::vf25 return int at +0x154
+0051b150	100.0	1	1	default	Cinema::vf15 call vftable slot 0x38
+00531ed0	100.0	1	1	default	FPStateSaver stores vftable
+00536650	100.0	2	1	default	DeferredDeleteable stores vftable
+00543820	100.0	1	1	default	Root::vf24 return int at +0xc4
+00567020	100.0	1	1	default	TextPrimitive::vf0E return float at +0xc8
+0056e1c0	100.0	1	1	default	LightShaftPrimitive::vf0E return float at +0xc8
+00570de0	100.0	2	1	default	List::vf24 return int at +0xc4
+005728e0	100.0	1	1	default	PatchPrimitive::vf0E return float at +0xc8
+00573160	100.0	1	1	default	SortedPrimitive::vf0E return float at +0xc8
+00575ed0	100.0	1	1	default	ScrollFramePrimitive::vf1C return this+0x120
+0059c380	100.0	1	1	default	Encounter::vf55 return this+0x17c
+0059c440	100.0	1	1	default	Encounter::vf54 return byte at +0xae
+0059c4c0	100.0	1	1	default	Encounter::vf65 return this+0xbc

@@ -1,0 +1,20 @@
+0073b620	100.0	0	1	/O2 /Gy /EHsc	XUICommand ctor stores extern vftable
+00750990	100.0	1	1	/O2 /Gy /EHsc	srGameType::vf4B returns double at +0x200
+0075a300	100.0	0	1	default	srGameType::vf3B returns this+0x218
+0075a310	100.0	1	1	/O2 /Gy /EHsc	srGameType::vf2E returns float at +0x2a0
+0075a320	100.0	1	1	default	srGameType::vf2F returns int at +0x2a4
+0075a330	100.0	0	1	/O2 /Gy /EHsc	srGameType::vf30 returns float at +0x2a8
+0075a340	100.0	1	1	/O2 /Gy /EHsc	srGameType::vf31 returns float at +0x2ac
+0075a350	100.0	1	1	default	srGameType::vf94 returns byte at +0x2b0
+007644a0	100.0	1	1	default	srGameTypeExtraction::vfA2 returns int at +0x428
+00764ae0	100.0	0	1	default	srGameTypeExtraction::vf9D returns byte at +0x40c
+00764af0	100.0	1	1	default	srGameTypeExtraction::vf85 returns int at +0x170
+00767b10	100.0	1	1	default	srGameTypeCTF::vf9D returns byte at +0x3f1
+00767b20	100.0	1	1	default	srGameTypeCTF::vf85 returns int at +0x170
+007790f0	100.0	0	1	default	srAI::vf38 returns byte at +0x2e4
+00779110	100.0	1	1	default	srAI::vf46 returns byte at +0x2e7
+00779120	100.0	1	1	default	srAI::vf45 returns byte at +0x2e5
+00779140	100.0	1	1	default	srAI::vf9F returns this+0x2f8
+00779150	100.0	1	1	default	srAI::vfA0 returns this+0x2fc
+00779160	100.0	0	1	default	srAI::vfA1 returns this+0x300
+0077c6f0	100.0	1	1	/O2 /Gy /EHsc	Obfuscated ctor stores extern vftable
