@@ -1,0 +1,34 @@
+// STATUS: MATCH (cl 13.10)
+// FUNCTION: 0x009a24f0
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+
+struct Node {
+    Node* pNext;
+};
+
+struct IterEx {
+    Node** pTable;
+    unsigned int uiTable;
+    Node* pItem;
+    Node* pPrevItem;
+};
+
+struct HashList {
+    int pad0;
+    Node* table[31];
+
+    IterEx BeginEx();
+};
+
+IterEx HashList::BeginEx() {
+    IterEx it;
+    it.pTable = table;
+    it.uiTable = 0;
+    it.pItem = table[0];
+    it.pPrevItem = 0;
+    while (it.pItem == 0 && ++it.uiTable < 31) {
+        it.pItem = table[it.uiTable];
+    }
+    return it;
+}
