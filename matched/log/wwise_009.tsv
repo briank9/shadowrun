@@ -1,0 +1,5 @@
+009de260	100.0	2	1	/O2 /Gy (1310)	MI adjustor{8} thunk
+009de290	100.0	2	1	/O2 /Gy (1310)	MI adjustor{4} thunk
+009de330	100.0	2	1	/O2 /Gy (1310)	MI adjustor{8} thunk
+009aab70	100.0	2	1	/O2 /Gy (1310)	clear dword +0x24 and byte +0x28
+009c5f50	100.0	2	1	/O2 /Gy (1310)	vtable-only constructor
