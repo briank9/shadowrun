@@ -1,0 +1,5 @@
+00f00d30	100.0	0	1	default	if (g) { if (InterlockedDecrement(g-4)==0) Mem_FreeOrRelease(g-4, heap); } on a global (string release)
+00f00d60	100.0	0	1	default	same string-release shape on another global
+00f00f60	100.0	0	1	default	same string-release shape on another global
+0041c890	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched in repo (0041c890_FUN_0041c890.cpp), not re-compiled by this agent
+0041c8c0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched in repo (0041c8c0_FUN_0041c8c0.cpp), not re-compiled by this agent

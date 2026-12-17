@@ -1,0 +1,5 @@
+00aca5f0	100.0	120	2		Havok 6-arg stdcall-looking ctor-setter returns this; plain field stores (ret 0x18 means thiscall with 6 args)
+00acc0d0	83.3	420	8		Havok array RemoveShift: count-- then loop; 83.3 - count (movzx edx) reload order and i arg load order still differ
+00adddd0	100.0	200	3		Havok copy: dst(this) returned, src in arg; tag 0xe; w2 stored twice
+00af7890	100.0	0	0		existing matched file (hkArray setSize sister), verified
+00b26010	100.0	0	0		existing matched file (hkArray setSize sister), verified

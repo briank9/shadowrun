@@ -1,0 +1,5 @@
+00873a40	100.0	180	1	default	ctor-like init returning this from src field v4
+008a1fc0	100.0	60	1	default	range check (b-a)&-0x20 then cdecl helper with 0,0
+008a1ff0	100.0	60	1	default	same as 008a1fc0 with &-0x10
+008bcbd0	0.0	600	3	default	unsolved: stdcall with 16-byte local + pointer in ecx-slot; frame layout not matched, no file
+008bd640	100.0	5	0	default	already matched (existing file)

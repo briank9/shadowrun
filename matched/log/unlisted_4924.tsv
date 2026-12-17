@@ -1,0 +1,5 @@
+00bb6eb9	100.0	0	3	/O1 /Gy	Wwise reverse of a 2-pointer list via register-ABI static (this in eax); the rotated loop needs /O1
+00bbb7d0	100.0	0	1	default	if (Stub_ReturnZero(msg) != 0) __debugbreak(); return this (sister 008efac0 shape)
+00bc28d0	100.0	0	1	default	swap two 8-byte pairs inside the object
+00bd9a60	100.0	0	2	default	six byte stores with repeated constants 1 and 2 held in locals
+004033d0	100.0	0	3	default	register-ABI static (eax,ecx) calling a cdecl import; returns 1 when nonzero

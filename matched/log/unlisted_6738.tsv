@@ -1,0 +1,5 @@
+00498900	100.0	0	0	default	already matched in repo (00498900_FUN_00498900.cpp), not re-compiled by this agent
+00499010	100.0	0	0	default	already matched in repo (00499010_FUN_00499010.cpp), not re-compiled by this agent
+004a8e60	100.0	0	2	default	x87 float min-like return: if (a > b) r = b; else r = a
+004a8e90	100.0	0	3	default	x87 float min-like return: if (a < b) r = b; else r = a (found by condition/arm search)
+004a90b0	100.0	0	2	default	same as 004a8e60

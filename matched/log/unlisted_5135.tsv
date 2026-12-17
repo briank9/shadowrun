@@ -1,0 +1,5 @@
+00b0b4b0	100.0	na	1	/O2 /Gy	x87 V3::Sub: x -= o->x for 3 floats (Havok, no SSE2)
+00b1d720	0.0	na	0	n/a	not attempted: fld arg, add 0xb0/0x40 to pointers, cdecl call to 0xb3f820 with float arg; no file
+00b1d9a0	100.0	na	0	default	already at 100
+00b1d9c0	100.0	na	0	default	already at 100
+00b1f280	0.0	na	0	n/a	x87 zero-fill loop (fst x4, sar 4 count); not attempted, no file

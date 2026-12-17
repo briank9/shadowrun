@@ -1,0 +1,5 @@
+00652b50	100.0	120	2		Owner::Fn: H1(&it->f48); H2(&it->f44); it->b4=0 (thiscall helpers)
+00660c00	100.0	120	2		loop over 3 elements of 0x458 bytes calling Reset() (sister 006083f0 pattern)
+0066b8a0	2.1	300	8		Range::Less(a,b) lexicographic compare with 3 fields; original keeps a in eax and loads b late, ours keeps b in esi (2.1)
+00671c20	37.8	250	6		void: if ((g1 & g2) == -1) FUN_00671ab0(); original reloads globals after the call; volatile globals partly (37.8)
+00672620	100.0	0	0		existing matched file, verified

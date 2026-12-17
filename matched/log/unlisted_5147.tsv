@@ -1,0 +1,5 @@
+005b45e0	100.0	30	1		written: cdecl forwarder F(a,b,(b-a)>>2,c)
+005c56e0	100.0	10	1		written: sister of 005b45e0
+005e8d60	100.0	60	2		written: *out += b-a, 36-byte elements (sar 3 after /9 magic)
+005e8e00	100.0	10	1		written: twin of 005e8d60
+00609990	100.0	0	0		already matched (file existed)

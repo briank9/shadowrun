@@ -1,0 +1,5 @@
+00c1d610	100.0	600	5	default	Havok map: (x-f48)>>6 then <<4 needs a named temp (else folded to sar 2 and); + qb->f24
+00f01534	0.0	600	3	default	atexit-style loop over 6 elements of 0x14: element pushed on the stack, no ecx; not reproduced, no file
+00401cf0	84.6	300	3	default	no-arg ctor: base ctor inline calls import Imp(0x109a000,1), vptr after the call; remaining diff at the IAT call/vptr reloc
+00401f20	100.0	600	4	default	ctor(int): base ctor inline calls stdcall import(a), vptr stored after call
+00402980	100.0	600	3	default	/O2 /Gy /EHsc; copy of 3 floats at +0x24 returning *this (returns reference)

@@ -1,0 +1,5 @@
+005d9450	100.0	300	2	/O2 /Gy /EHsc	thiscall index form (this=index), x87 fild*fmul (no SSE2)
+005d94c0	100.0	240	2	default	flag clear (word) + thiscall sub-object call; sub at +8
+0060b6d0	100.0	300	4	default	ctor-style zero/-1/float stores; float local for constant first
+00617780	100.0	120	1	default	bit test in int table, bool out param
+0062a130	100.0	5	0	default	already matched (existing file)

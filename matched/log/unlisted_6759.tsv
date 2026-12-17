@@ -1,0 +1,5 @@
+00b9d4be	100.0	240	2	/O1 /Gy	Stdcall wrapper: X(p1,G) then thiscall Y; error-first layout
+00ba2675	100.0	90	1	default	copy 16-byte struct then zero source
+00baccbb	100.0	240	3	/O1 /Gy	stdcall guarded byte copy; int return with m=0x800 kept in reg
+00bc54b0	100.0	5	0	default	already matched (existing file)
+00ea9890	100.0	5	0	default	already matched (existing file, StaticInit)

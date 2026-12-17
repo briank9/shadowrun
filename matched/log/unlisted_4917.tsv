@@ -1,0 +1,5 @@
+00a06be0	100.0	0	0	/O1 /Gy	already matched in repo (00a06be0_Wwise_FUN_00a06be0.cpp), not re-compiled by this agent
+00a0e920	100.0	0	0	/O1 /Gy	already matched in repo (00a0e920_Wwise_FUN_00a0e920.cpp), not re-compiled by this agent
+00a11210	100.0	0	1	/O2 /Gy /fp:fast	inline x87 exp (fldl2e; fmulp; frndint; f2xm1; fscale); expf with /fp:fast
+00a4c340	100.0	0	2	default	Havok list sum over next-chain, count at +0xc (sister 00a4c480 shape)
+00a4d5f0	100.0	0	1	default	TlsGetValue(g_tls)->Pool_Release(a,0x1a), stdcall/cdecl callee pops

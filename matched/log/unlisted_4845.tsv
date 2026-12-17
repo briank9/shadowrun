@@ -1,0 +1,5 @@
+0060c170	100.0	200	1		thiscall Get: tbl[idx].p + (signed char)p[0x10]
+00614e80	100.0	120	1		Havok: walk +0xc next chain to last node
+00618250	100.0	200	2		Init(x,y): a,b, then d (+0xc) before c (+8), return this
+0061c790	100.0	300	2		Init: float constant loaded first into a local, then int zero, two float stores
+00632880	100.0	120	1		cdecl: out->x = a->x - b->x; out->y = 0

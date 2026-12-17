@@ -1,0 +1,5 @@
+00ad9ae0	100.0	0	1	default	stdcall init {a=p-this; b=0; c=q} returning this
+00ae83f0	100.0	0	1	default	TLS pool call, arg 9 (sister of 00a4d5f0)
+00b1ebb0	100.0	0	1	default	thiscall pick: k==0 this+8, k==1 this, else this+2
+00b4e210	100.0	0	2	default	novtable derived dtor: two member dtors then base vptr store; global instance forces emission
+00b6c6f0	100.0	0	2	default	return this after six plain dword stores {0,0,0x80000000,0,0,0x80000000}

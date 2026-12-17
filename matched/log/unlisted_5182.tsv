@@ -1,0 +1,5 @@
+00b3bda0	100.0	400	6	/O2 /Gy /EHsc	bool* return out; x87 float roundtrip not reproduced by sink (40%) until return out
+00b3d3f0	100.0	200	3	/O2 /Gy /EHsc	Vec4 setter returning this (eax=this)
+00b440f0	100.0	0	0		already matched (file existed)
+00b46f40	100.0	400	8		virtual slot 12 call; combined a<0||b<0 test (sink)
+00b48b90	100.0	300	8		first non-zero index loop, do-while form

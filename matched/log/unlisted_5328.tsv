@@ -1,0 +1,5 @@
+00946e10	100.0	0	0	default	already matched in repo (00946e10_FUN_00946e10.cpp), not re-compiled by this agent
+0095a3d0	100.0	0	3	default	thiscall Get(idx): arr+idx*48 unless flags[idx]&2 (tail call Other); branch order matters
+0097ae70	100.0	0	1	default	f8=1; if (p) fc=p[1] else fc=0
+0097af40	100.0	0	2	default	f8=2; if (p) f10=p[1] else f10=0
+0097d530	100.0	0	3	default	stdcall: int r=0; Callee(&r,2); *out=r

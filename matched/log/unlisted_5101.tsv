@@ -1,0 +1,5 @@
+00531e90	100.0	na	6	/O2 /Gy /EHsc	void thiscall fwd: vf slot 11 with __stdcall fn-ptr (this pushed as arg), 4 args; tail jmp removed by stdcall type
+00536580	100.0	na	1	/O2 /Gy /EHsc	twin of 00531e90 (same forwarder)
+00546f50	100.0	na	0	default	already at 100
+00547ff0	100.0	na	1	/O2 /Gy	partial: Vec4 copy twin of 0047c980 (register roles)
+00548bc0	100.0	na	0	default	already at 100

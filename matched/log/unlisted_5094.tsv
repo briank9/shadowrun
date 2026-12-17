@@ -1,0 +1,5 @@
+00492a00	100.0	na	0	default	already at 100 (pair equals sister)
+0047c980	100.0	na	8	/O2 /Gy	partial: cdecl Vec4 copy; orig keeps src in ecx and dst in eax; ref/local/order variants did not flip roles
+00494470	100.0	na	1	/O2 /Gy /EHsc	thiscall Baz(int): if(!Check(a)) Bar(a) on this
+004b93c0	100.0	na	1	/O2 /Gy /EHsc	thiscall F(a,b,c): G(a,b,c); return this
+004be370	100.0	na	0	default	already at 100 (Vec4 copy sister)

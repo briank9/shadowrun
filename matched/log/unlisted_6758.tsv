@@ -1,0 +1,5 @@
+00b15400	100.0	120	2	default	Havok 7-arg cdecl DestroyPool forwarder
+00b485f0	100.0	5	0	default	already matched (existing file)
+00b4c160	100.0	5	0	default	already matched (existing file, TLSCtx ctor)
+00b4c610	100.0	300	4	default	static register-ABI helper (edi/esi) + in-file caller; branch layout fixed by return-m-last
+00b6c470	100.0	300	5	default	thiscall vcall slot 2 (cast fn ptr); z>=0 branch shape

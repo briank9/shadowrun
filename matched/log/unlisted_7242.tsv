@@ -1,0 +1,5 @@
+00a978a0	47.7	900	3		partial: loop shape right; the first call is a cdecl with node in ecx and arg left on stack (not thiscall); kept 47.7% file
+00a99a10	0.0	300	0		not written: eax-input register convention with a temp object ctor (0xbd90c0) and unknown classes
+00aab350	100.0	0	0		already matched (file existed)
+00ac2000	100.0	0	0		already matched (file existed)
+00ac8850	100.0	0	0		already matched (file existed)

@@ -1,0 +1,5 @@
+00b2a5d0	100.0	600	9	/O2 /Gy /EHsc	x87 helper: shared tail via r = b; if (...) r = C2-b (w2 form); constants extern const double
+00b6f9e0	0.0	600	6		not matched: vcall with 5 stack args; a1/a2 are read late in the original and sink (16 variants) did not reproduce it; no file kept
+00af6600	100.0	0	0		already matched (file existed)
+00b32d00	100.0	0	0		already matched (file existed)
+00b33a10	100.0	0	0		already matched (file existed)

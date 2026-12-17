@@ -1,0 +1,5 @@
+00af6260	100.0	150	3		Havok 3-vptr-ish init: extern vtable symbols for the literal vtable stores (literals do not match), data zeros, returns nothing
+00b28e10	100.0	0	0		existing matched file, verified
+00b2a090	100.0	0	0		existing matched file, verified
+00b55790	51.0	300	6		Havok init: short 1 at +6, vtable 0xfeca98, zeros and 0x80000000 words; zero register hoisted above vptr store (51%)
+00b6c780	100.0	60	1		Havok struct copy: a4,a6 words then 4 dwords, returns this

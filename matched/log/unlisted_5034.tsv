@@ -1,0 +1,5 @@
+0065da10	100.0	90	2		Reader::Fn: ReadBits(a,0x40) then if(!b31) f14-=0x40 (BitReader_ReadBits64 callee)
+0065e050	100.0	90	2		same shape as 0065da10 with 0x20
+00661010	100.0	120	2		Init: b0=1, 8 zero bytes via memset at +1, f18=0, f1c=0x80000000, returns this
+00671a60	0.0	0	0		skipped: x87 control word fnstcw/fldcw guard needs __asm (not source)
+006eebc0	100.0	300	6		switch(reason){case 2: Imp_Put(Imp_Get(0));} return 1 (plain if-form gives add -2 instead of sub 2)

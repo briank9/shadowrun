@@ -1,0 +1,5 @@
+00b88264	79.3	300	6	/O1 /Gy	x87 float scale: out[0]/out[1] = in*s; only operand register roles differ (out in eax vs ecx)
+00ba299a	79.3	300	6	/O1 /Gy	same as 00b88264 with arg order (out,in,s)
+00ba2a56	100.0	90	2	/O1 /Gy	Acc::Add: a0+=x; a4+=y; cnt++ (inc mem)
+00ba47b8	31.0	400	6	/O1 /Gy	stdcall p? E_POINTER : Callee(global); ecx holds arg in original, not reproduced
+00ba4e4b	100.0	200	4	/O1 /Gy	Holder::Get: *out=p; if(p) p->s1(); return 0; with s1 declared __stdcall virtual (push eax; call [ecx+4])

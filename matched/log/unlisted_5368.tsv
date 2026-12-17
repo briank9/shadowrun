@@ -1,0 +1,5 @@
+0055cf60	100.0	5	0	default	already matched (existing file)
+00584c60	100.0	120	1	default	table slot (byte idx*0x80) with compare-and-reset, returns slot
+005ad680	0.0	600	8	default	unsolved: 16-byte conditional copy (movq 8 + two dword); no file (best scratch 54.3)
+005af490	100.0	60	1	default	loop clearing byte at +0x41 through pointer list
+005b0c90	0.0	60	0	default	unsolved, same shape as 005ad680 (copy of 005ad680 attempt not written)

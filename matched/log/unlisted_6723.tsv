@@ -1,0 +1,5 @@
+007b1520	100.0	0	0	default	already matched in repo (007b1520_FUN_007b1520.cpp), not re-compiled by this agent
+00819e60	100.0	0	1	default	seven float stores of 1.0f (0xf0b038) via return-this method
+008336b0	100.0	0	2	default	derived ctor: base ctor call, z=0 in a novtable middle class, derived vptr, then ten=10.0f (0xf0df2c)
+00845aa0	100.0	0	5	/O2 /Gy /EHsc /MD	std::copy over 16-byte {unsigned,unsigned,double} with explicit memberwise operator= (x87 double copy)
+0089f550	100.0	0	0	default	already matched in repo (0089f550_FUN_0089f550.cpp), not re-compiled by this agent

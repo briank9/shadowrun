@@ -1,0 +1,5 @@
+00983780	100.0	na	0	default	already at 100 (memmove_s family)
+00985f80	100.0	na	0	default	already at 100
+00986830	100.0	na	0	default	already at 100
+009a2cf0	100.0	na	1	/O2 /Gy /EHsc	Wwise: Tbl::Find(k1,k2,idx): walk list at this+4+4*idx, return e+0xc on match
+009a2d60	100.0	na	1	/O2 /Gy /EHsc	twin of 009a2cf0 (same list-find body)

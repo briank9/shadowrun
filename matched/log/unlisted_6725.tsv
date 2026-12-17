@@ -1,0 +1,5 @@
+008bbdd0	100.0	0	3	default	swap 3 dword fields with this via forceinline Swap helper (this-field first)
+0091f0d0	100.0	0	0	default	already matched in repo (0091f0d0_FUN_0091f0d0.cpp), not re-compiled by this agent
+0091f910	100.0	0	0	default	already matched in repo (0091f910_FUN_0091f910.cpp), not re-compiled by this agent
+0098c8d0	77.8	0	14	default	PARTIAL Wwise find over 8-byte {key,val} entries: key/p register roles (orig p=edx key=eax) not fixed; /O1 /Gy worse (15.6)
+009903d0	58.7	0	10	default	PARTIAL Wwise intrusive pool pop: store order (head, tail compare, freeList before count dec) and dec form not reproduced; /O1 /Gy worse (24.4)

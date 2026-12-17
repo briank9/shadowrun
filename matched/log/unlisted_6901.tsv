@@ -1,0 +1,5 @@
+008c0170	100.0	120	2		switch(this->f38){case 1: case 3: return a->b616; case 2: return a->b614;} return 0
+008c01f0	100.0	120	2		same as 008c0170 with b617/b615
+008c97f0	100.0	0	0		existing matched file, verified
+0093b9c0	40.8	300	5		member object vcall tail: f1d4=f1ac; b272=1; ip->v4(); ip->v5(); vptr load order unsolved (40.8)
+0097d4a0	100.0	0	0		existing matched file, verified

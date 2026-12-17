@@ -1,0 +1,5 @@
+009c75d0	100.0	na	1	/O2 /Gy /EHsc	Wwise: void* F(unsigned p1, long p2) { return Malloc(p2, p1); } (cdecl Malloc, 2 args)
+00a0f000	0.0	na	3	/O2 /Gy	x87 lerp a+(b-a)*t stdcall: default flags 31 bytes, best 4%; no file kept
+00a0f050	0.0	na	0	n/a	float->int via fistp (rounding) with extern const subtract; not attempted, no file
+00a4a7e0	100.0	na	1	/O2 /Gy /EHsc	Havok: Hold* F(Hold* p) { p->in->v4(); return p; } (virtual slot 4)
+00a4c8f0	31.6	na	4	/O2 /Gy /EHsc	partial: *out = (flags & 0x80000000)==0; original tests memory directly (test [ecx+4]); 31.6 best

@@ -1,0 +1,5 @@
+005f98f0	100.0	250	4	/O2 /Gy	x87 float: (50a+1000)+20b+2d-e; d*2.0 form matches (d+d and t+(d+d) do not); consts read from exe .rdata
+005f9930	100.0	150	3	/O2 /Gy	x87 float: (50a+1000)+20b-2d+e
+00667120	100.0	150	4		Key::Same: four field compares with && form (not early returns)
+006598f0	100.0	0	0		existing matched file, verified
+006a4b60	100.0	0	0		existing matched file, verified

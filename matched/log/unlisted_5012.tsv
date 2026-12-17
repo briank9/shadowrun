@@ -1,0 +1,5 @@
+00a71670	100.0	5	0	default	already matched (existing file)
+00aaa2c0	100.0	60	1	default	thiscall ring: --n then data[idx]=data[n]
+00ab2730	100.0	60	1	default	thiscall vcall on embedded member at +0xa0, float arg
+00ac6ad0	100.0	240	2	/O2 /Gy /EHsc	float store from extern const via x87 (no SSE2)
+00af3450	0.0	600	5	default	unsolved: esi register arg + stdcall callee 0xb0d1b0 + two dead pushes; no file (best scratch 27.6)

@@ -1,0 +1,5 @@
+0093ba00	7.7	na	4	/O2 /Gy	partial: 4 zero qwords at +0x70..+0x88 (pxor+movq); array loop, memset, _mm_storel forms did not match
+009459f0	67.7	na	4	/O2 /Gy /EHsc	partial: cmp of two (*p)->v unsigned; orig compares second vs first with jbe; load order tweaks not enough
+0093c470	100.0	na	0	default	already at 100
+0097cc50	100.0	na	1	/O2 /Gy /EHsc	int P2::Eq(const P2* o): two byte compares, 0 if equal else 1
+00952cf0	100.0	na	0	default	already at 100

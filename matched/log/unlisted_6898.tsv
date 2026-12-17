@@ -1,0 +1,5 @@
+006a5510	100.0	0	0		existing matched file, verified
+006fa310	100.0	300	5		Vec::Erase(pos): copy loop q[-1]=*q with pos kept in edi (loop variable d form matches); hidden-ret 4-byte iterator with user ctor
+006fb930	100.0	60	1		Pair::Get(bool): float r = b ? f1c0 : f1c4 (named result)
+006fce60	100.0	0	0		existing matched file, verified
+0073c850	28.6	600	6		ctor-like Init(x,y): m8=4,m4=0xc, vptr, m10=0, mc=x, m10=*y; 4 kept in ecx in orig (plain forms 18-29%)

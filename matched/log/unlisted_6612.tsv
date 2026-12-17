@@ -1,0 +1,5 @@
+00824140	100.0	300	1		placement new (this) of derived class: base ctor out of line, novtable middle stores before vptr
+00838210	100.0	600	8		partial: 12-byte copy loop; cl puts src in eax, original in ecx; x?x:x and named locals did not swap
+00838530	100.0	60	1		partial: twin of 00838210 (same shape, same register-role problem)
+008356a0	100.0	0	0		already matched (file existed)
+008397a0	100.0	0	0		already matched (file existed)

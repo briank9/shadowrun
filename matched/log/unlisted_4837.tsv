@@ -1,0 +1,5 @@
+00408a60	100.0	600	5		ctor: polymorphic dllimport base ctor (thiscall import, int by ref), leaf vptr after; by-value int param
+00419510	100.0	400	4		unsigned lo/hi, if (l<=h) arr[h-l] else arr[h] (ja vs jg needs unsigned)
+004275e0	77.8	300	4		partial: forwarder to Do(a,b,c); cl tail-jumps when void and adds an extra byte when int; callee pop convention unresolved
+0042a0f0	100.0	400	4		struct copy via local Pair v = items[idx] then field stores (sink)
+00438b70	100.0	120	1		counter: if (idx < 0x1f) idx++ else base+=4, idx=0

@@ -1,0 +1,5 @@
+00566860	100.0	0	0		existing matched file, verified
+005871d0	100.0	200	3		Map::FindValue(unsigned key): find(tmp,key) with key by value; sister 00919c10 used a ref key (wrong)
+00591320	100.0	0	0		existing matched file, verified
+005adda0	100.0	200	2		range copy of 16-byte E16 {3 floats,int}; loop p!=end
+005b1140	100.0	100	1		identical to 005adda0

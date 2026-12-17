@@ -1,0 +1,5 @@
+00532770	100.0	na	0	default	already at 100 (Tree lower_bound family)
+005486f0	100.0	na	4	/O2 /Gy /arch:SSE2	float Max(float a, int i): b=(float)i; if ((double)a<(double)b) r=b else r=a
+005518a0	100.0	na	3	/O2 /Gy /EHsc	int Obj::Q(Ctx*, int): if (count>0) return G(arr+8*idx, p2, count); return -1 (if-form, not early return)
+00558090	100.0	na	0	default	already at 100 (Tree lower_bound)
+0055ebb0	100.0	na	0	default	already at 100 (Tree lower_bound)

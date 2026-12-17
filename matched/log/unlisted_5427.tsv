@@ -1,0 +1,5 @@
+009c7c70	100.0	5	0	default	already matched (existing file)
+009cbc10	0.0	600	6	/O1 /Gy	unsolved Wwise: imul 0x78 table index + mov eax,0x1f shape; no file (best scratch 30.6)
+009dabb0	0.0	600	6	default	unsolved Wwise: flag byte test then jns; no file (best scratch 44.4)
+009de690	0.0	600	4	default	unsolved Wwise: memory-operand vcalls + int-copied float local; no file (best scratch 28.3)
+00a3eb00	100.0	300	3	default	16-bit copy loop with src-dst index (dst read first)

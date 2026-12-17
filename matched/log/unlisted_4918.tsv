@@ -1,0 +1,5 @@
+00a4d7f0	100.0	0	1	default	same shape as 00a4d5f0 (TLS pool call, arg 0x1a)
+00a4f460	100.0	0	1	default	TlsGetValue pool, vcall slot 1 (mov edx,[eax+4]; call edx)
+00a4f8a0	100.0	0	1	default	thiscall reads this->v then TLS pool, cast fn-pointer call slot 1 (loads slot into eax)
+00a71110	100.0	0	1	default	forwards two float params to a cdecl callee (x87 arg copies)
+00a73690	100.0	0	2	/O2 /Gy /EHsc	Havok ctor: x87 float store to base at +4, then vptr, then v; return this

@@ -1,0 +1,5 @@
+0065ba50	100.0	240	1	default	same shape as 006394a0 (lookup via thiscall ptr, compare sentinel)
+00670d90	0.0	900	6	default	unsolved: unsigned range test; cl merges the false tails into a 40-byte layout vs 36; no file
+00674660	100.0	120	2	default	two stdcall calls with g reloaded each time, members at +0xc,+0x10
+00680dd0	0.0	600	4	default	unsolved: cdecl 5-arg call result passed to stdcall; cl tail-jumps, original keeps add esp 0x14 after; no file (best scratch 77.8)
+00682070	100.0	5	0	default	already matched (existing file)

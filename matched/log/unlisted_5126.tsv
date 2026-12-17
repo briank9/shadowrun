@@ -1,0 +1,5 @@
+009c6040	100.0	na	0	default	already at 100 (Wwise twin of hkPhantomListener-style vf00)
+009d5890	0.0	na	3	/O1 /Gy	Wwise Init-like (null test, this+0x24 = +0x34, word copy from ctx+0xcc); best scratch 12.9, no file kept
+009d5f20	0.0	na	0	n/a	same body as 009d5890 (twin); not attempted separately
+009e12e0	0.0	na	3	/O2 /Gy	rep stosd+stosb of count*4 bytes; memset intrinsic gives 12.9 (26 bytes); unsolved, no file kept
+00a4b4c0	100.0	na	0	default	already at 100 (Havok hkArray ctor)

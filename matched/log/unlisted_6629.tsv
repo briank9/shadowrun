@@ -1,0 +1,5 @@
+00bd7160	100.0	0	0		already matched (file existed)
+00bd9a90	100.0	300	3		Havok thiscall: count/a+b guards, count-1, this+0x80 sub-object Fn(1); first stack arg unused
+00bda780	100.0	60	1		twin of 00bd9a90 (identical code)
+00e90890	100.0	0	0		already matched (file existed)
+00e91420	100.0	200	2		StaticInit: stdcall 5-arg register call, flag byte clear, cdecl 1-arg call

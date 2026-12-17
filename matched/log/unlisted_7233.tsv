@@ -1,0 +1,5 @@
+0055e280	100.0	600	5		thiscall loop with cached count in ebp; sink found plain for-loop with local n
+005825d0	100.0	300	2		cdecl F(3) then global vcall slot 118, then items[i]->vf50 loop
+00520700	100.0	0	0		already matched (file existed)
+00520c00	100.0	0	0		already matched (file existed)
+005aab80	100.0	0	0		already matched (file existed)

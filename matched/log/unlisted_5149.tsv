@@ -1,0 +1,5 @@
+0062eae0	100.0	60	1		thiscall Run: Pair(a,b) then Single(b), written from scratch
+0062fc70	100.0	60	1		thiscall Init: lo=0, hi=0x80000000, Reset(p), return this
+0062fee0	100.0	0	0		already matched (file existed)
+0063c280	100.0	60	1		thiscall Init: w2=0 at +2, Sub(p,q), return this
+0063c340	100.0	120	2		Leaf ctor with novtable middle class storing arg a before vptr

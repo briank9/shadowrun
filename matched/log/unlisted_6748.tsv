@@ -1,0 +1,5 @@
+0073c4f0	100.0	na	3	/O2 /Gy /EHsc /arch:SSE2	new: thiscall ctor 4 args, vt store before c/d stores; volatile dead b=4 store
+0074bd20	100.0	na	0	default	valid file already at 100 (CopyBack_0074bd20)
+0074c2e0	100.0	na	0	default	already at 100 (matched twin, check.py MATCH)
+0079d590	58.7	na	4	/O2 /Gy /EHsc /arch:SSE2	partial: stdcall W(6 args) calls F_789fc0 with 7 pushes; arg load order differs (orig loads P6,P5,P3,P2,P4); /O1 gives 8.7
+008458f0	100.0	na	0	default	already at 100 (CopyBack_008458f0)

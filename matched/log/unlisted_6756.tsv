@@ -1,0 +1,5 @@
+00a49700	100.0	na	0	default	already at 100 (Havok twin of 006205a0)
+00a59200	100.0	na	0	default	already at 100
+00a59430	100.0	na	0	default	already at 100
+00a5b610	100.0	na	3	/O2 /Gy /EHsc /arch:SSE2	thiscall F(p1,p2,Rec*) with virtual call slot 2 via cast fn-ptr; sign test must be `& 0x80000000` (js), not `< 0`
+00aaefc0	100.0	na	4	/O2 /Gy	x87 float compare vs extern const double 0 (fld/fcomp); vt store between compare and conditional store

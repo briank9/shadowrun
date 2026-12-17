@@ -1,0 +1,5 @@
+00492af0	100.0	0	0	default	already matched in repo (00492af0_FUN_00492af0.cpp), not re-compiled by this agent
+0049b5a0	100.0	0	2	default	thiscall: volatile zeroed local, Init(a, this+0x10), returns a
+004b5e10	100.0	0	1	default	stdcall import forwarder (a1, 0, a2, a3, a4, a5)
+004cca30	100.0	0	1	default	copy two 8-byte pairs into this, returns this
+004d96f0	100.0	0	1	default	TlsGetValue entry; if (e) e->Fn(0.01f)

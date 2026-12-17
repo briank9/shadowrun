@@ -1,0 +1,5 @@
+007a9530	100.0	na	1	/O2 /Gy /EHsc	stdcall bool: r=o->in->Q(); return r==0||r==3
+0079fe40	100.0	na	1	/O2 /Gy	partial: Vec4 copy twin of 0047c980 (register roles)
+007a5ef0	6.5	na	3	/O2 /Gy	partial: float/int reset; return-this and store-order variants did not match
+0079cf40	100.0	na	0	default	already at 100
+0079fa00	100.0	na	0	default	already at 100
