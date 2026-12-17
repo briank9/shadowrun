@@ -1,0 +1,20 @@
+0063d150	100.0	1	1	default	bool thiscall xor al,al; ret 4
+00678300	100.0	1	1	default	int stdcall xor eax,eax; ret 4
+006798d0	100.0	1	1	default	mov byte [ecx+4],0
+00680cf0	100.0	1	1	default	bool stdcall mov al,1; ret 4
+0069d3b0	100.0	1	1	default	add dword [ecx+0xc],1
+006a9cc0	100.0	1	1	default	int thiscall xor eax,eax; ret 4
+006a9cd0	100.0	1	1	default	float thiscall fldz; ret 4
+006b68c0	100.0	1	1	default	int thiscall xor eax,eax; ret 8
+006b8c20	100.0	1	1	default	bool thiscall mov al,1; ret 4
+006b9de0	100.0	1	1	default	int thiscall xor eax,eax; ret 0xc
+0071e510	100.0	1	1	default	mov byte [ecx+8],1
+0071e520	100.0	1	1	default	mov byte [ecx+9],1
+00723f00	100.0	1	1	default	mov byte [ecx+0x7c],1
+00723f10	100.0	1	1	default	mov byte [ecx+0x7c],0
+0075a2e0	100.0	1	1	default	bool thiscall xor al,al; ret 4
+0075a390	100.0	1	1	default	bool thiscall xor al,al; ret 4
+00761380	100.0	1	1	default	int thiscall xor eax,eax; ret 4
+007842d0	100.0	1	1	default	bool thiscall xor al,al; ret 4
+0079e620	100.0	1	1	default	bool thiscall xor al,al; ret 0xc
+0079e630	100.0	1	1	default	bool thiscall xor al,al; ret 0xc

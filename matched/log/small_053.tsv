@@ -1,0 +1,20 @@
+004e6ec0	100.0	1	1	default	GameType::vf3A mov al,1; ret 4
+004ef7d0	100.0	1	1	default	ReceiverTapEntry::vf00 mov al,1; ret 4
+00504b00	100.0	1	1	default	DecalManager::vf24 mov al,1; ret 4
+00504b10	100.0	1	1	default	DecalManager::vf23 mov al,1; ret 4
+0050e8e0	100.0	1	1	default	Stub_ReturnFalse xor al,al; ret 4
+005101f0	100.0	1	1	default	DecalSet::vf0F xor eax,eax; ret 8
+0051b160	100.0	1	1	default	Cinema::vf16 mov byte [ecx+0x28],1; ret
+00526640	100.0	1	1	default	Hell::vf2C mov eax,ecx; ret 4
+00526650	100.0	1	1	default	Hell::vf2B mov eax,ecx; ret 8
+00529430	100.0	1	1	default	Entity::vf1D or dword [ecx+0x28],0x30; ret
+0052bd40	100.0	1	1	default	Entity::vf17 mov al,1; ret 8
+0052bdc0	100.0	1	1	default	Entity::vf2F xor al,al; ret 4
+0052bde0	100.0	1	1	default	Entity::vf36 fldz; ret 4
+0052e410	100.0	1	1	default	Difficulty::vf0E fldz; ret 4
+00534a50	100.0	1	1	default	Rasterizer::vf5B xor eax,eax; ret 0x24
+00567030	100.0	1	1	default	TextPrimitive::vf0F xor eax,eax; ret 8
+0056e0d0	100.0	1	1	default	LightShaftPrimitive::vf0F xor eax,eax; ret 8
+0059c560	100.0	1	1	default	Encounter::vf7D xor al,al; ret 0xc
+0059c570	100.0	1	1	default	Encounter::vf7C xor al,al; ret 0xc
+005a8ef0	100.0	1	1	default	Action_Encounter::vf3A mov al,1; ret 4
