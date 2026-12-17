@@ -1,4 +1,4 @@
-// STATUS: 90.4% EBX/EBP swapped for event and index; actual length 104 incl ret
+// STATUS: MATCH
 struct Child {
     virtual void vf00() = 0;
     virtual void vf01() = 0;
@@ -13,7 +13,7 @@ struct Child {
     virtual void Notify(int);
 };
 struct Group {
-    struct Range { Group* owner; Child** first; Child** last; };
+    struct Range { Group* owner; Child** volatile first; Child** volatile last; };
     Range Children();
 };
 struct Obj {

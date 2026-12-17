@@ -1,0 +1,3 @@
+﻿0074ad20	90.4	420	18	default	unchanged: al via ?:true:false + lea need NameSlot& (edi+4) which tanks byte score; pa-0x414 keeps edi+418 but add vs lea
+004f95b0	91.5	180	8	default	improved from 90.4%: J_((wz+xy)*two) on Matrix4x3 m[0].y; further Pad/J_ sites flat
+0088c460	91.3	240	12	default	improved from 90.4%: decl order float bx=..,ax=.. then bz=..,az=..; y-row b-first helps insn not bytes

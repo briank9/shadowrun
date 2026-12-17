@@ -1,0 +1,3 @@
+00758370	90.4	900	28	default	unchanged: frame 0x144 vs 0x140; damageType slot 0x14 vs 0x18; IdData/IdentifierData layouts and local-order/Tn/case sinks no gain
+00678da0	90.3	400	25	/O2 /Gy /arch:SSE2	unchanged: known D3D9 ebx/ebp stuck (zero vs device vtable); Tn/ref/SAFE_RELEASE/forceinline sinks identical or worse
+008b4800	90.5	1200	35	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 90.3%: #include <new>+/MD+named bad_alloc e;throw e (frame 0x78). Left: EH state 1 vs 0, locals +8 low, throw 831 vs 800; throw_temp+volpad gets EH0+frame but pad loads tank score
