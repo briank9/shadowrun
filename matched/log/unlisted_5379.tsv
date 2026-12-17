@@ -1,0 +1,5 @@
+009a05a0	100.0	10	1	/O2 /Gy (1310)	new MATCH (Wwise End() iterator by-value struct return)
+009a23c0	100.0	10	1	/O2 /Gy (1310)	new MATCH (Wwise End() iterator by-value struct return)
+009a7cf0	100.0	10	1	/O2 /Gy (1310)	new MATCH (Wwise hash table insert (% 31 + count++))
+009add30	100.0	10	1	/O2 /Gy (1310)	new MATCH (Wwise vcall slot 6 + notify + return 1)
+009ade60	100.0	10	1	/O2 /Gy (1310)	new MATCH (Wwise 4-bit bitfield setter + notify)
