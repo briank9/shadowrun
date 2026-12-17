@@ -1,4 +1,5 @@
-// STATUS: 90.4% commutative SSE2 sum/product operand order (l.x terms, d-t.l, final dots) canonicalised differently
+// STATUS: 91.5% improved from 90.4% by J_((wz+xy)*two); remaining SSE2 operand roles
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Vec3 { float x, y, z;
     Vec3() {}
     Vec3(const Vec3& b) { x = b.x; y = b.y; z = b.z; }
@@ -28,7 +29,7 @@ __forceinline Matrix4x3::Matrix4x3(const Quat& q) {
     m[0].x = xx + ww - yy - zz;
     m[1].x = (xy - wz) * two;
     m[2].x = (wy + zx) * two;
-    m[0].y = (wz + xy) * two;
+    m[0].y = J_((wz + xy) * two);
     m[1].y = ww - xx + yy - zz;
     m[2].y = (yz - wx) * two;
     m[0].z = (zx - wy) * two;

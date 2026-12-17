@@ -1,4 +1,4 @@
-// STATUS: 90.3% Initial table lookup and arc height and gravity register allocation differ.
+// STATUS: 92.5% second IsSet pushes edx not ecx (dir); rest mostly reloc/jmp display
 #include <math.h>
 
 struct Vec3 {
@@ -15,7 +15,7 @@ struct CellRef {
     Vec3 pos;
     int Group() const { return type == 1 || type == 4 || type == 3 ? 1 : 0; }
 };
-struct Flags { unsigned char data[16]; bool IsTopBitSet(int); }; // 0x5d8af0
+struct Flags { unsigned char data[16]; bool IsTopBitSet(int); };
 struct Cell {
     unsigned short mask, pad[3];
     unsigned short tile[16];
@@ -38,7 +38,7 @@ struct RowTable {
 };
 struct World { char pad[0x3c0]; RowTable** tables; };
 extern World* g_world;
-extern float g_gravity;  // 0x10f41b0
+extern float g_gravity;
 inline float Max(float a, float b) { return a > b ? a : b; }
 struct Range { float min, max; };
 struct Probe {
@@ -52,10 +52,13 @@ bool Probe::Hit_CheckBoxSweep(const CellRef& from, const CellRef& to, const Rang
                               const float& height, float maxDrop, void* context)
 {
     if (from.index != to.index) return false;
-    RowTable* table = *g_world->tables;
+    World* w = g_world;
+    int typ = to.type;
     float adjustment = 0.0f;
-    Slot& slot = table->groups[to.Group()].slots[to.index];
-    Area& endArea = table->areas[slot.areaMap[to.area]];
+    RowTable* table = *w->tables;
+    Slot& slot = table->groups[typ == 1 || typ == 4 || typ == 3 ? 1 : 0].slots[to.index];
+    int areaTo = to.area;
+    Area& endArea = table->areas[slot.areaMap[areaTo]];
     if (endArea.IsSet(to.tile, to.dir))
         adjustment -= 0.05f;
     Area& startArea = (*g_world->tables)->areas[slot.areaMap[from.area]];

@@ -1,4 +1,4 @@
-// STATUS: 90.4% loop's node*parent 3x4 multiply: compiler puts the r1-column product (b*t1) before the r0 one (a*t0), so xmm names/loads differ; rest matches
+// STATUS: 91.3% improved from 90.4% by bx/bz-before-a decl; remaining multiply roles
 // Obj_ComputeAimTransform (0x88c460): sets the owner's transform from the bone the aim info points at: the root
 // site's local matrix is pushed up the parent chain while the parents stay inside one subtree, inverted, then
 // composed with the bone's world matrix. Falls back to the actor's own site world matrix.
@@ -106,7 +106,7 @@ void Owner::ComputeAimTransform(Actor* a, Skel* s, AimInfo* info)
           t = m;
           const Matrix& l = n->local;
           const float* tp = &t.r0.x;
-          float ax = l.r0.x, bx = l.r1.x, cx = l.r2.x;
+          float bx = l.r1.x, ax = l.r0.x, cx = l.r2.x;
           { double d0 = ax * tp[0]; double d1 = bx * tp[1]; m.r0.x = d0 + d1 + cx * tp[2]; }
           { double d0 = ax * tp[3]; double d1 = bx * tp[4]; m.r1.x = d0 + d1 + cx * tp[5]; }
           { double d0 = ax * tp[6]; double d1 = bx * tp[7]; m.r2.x = d0 + d1 + cx * tp[8]; }
@@ -116,7 +116,7 @@ void Owner::ComputeAimTransform(Actor* a, Skel* s, AimInfo* info)
           { double d0 = ay * tp[3]; double d1 = by * tp[4]; m.r1.y = d0 + d1 + cy * tp[5]; }
           { double d0 = ay * tp[6]; double d1 = by * tp[7]; m.r2.y = d0 + d1 + cy * tp[8]; }
           { double d0 = ay * tp[9]; double d1 = by * tp[10]; m.pos.y = d0 + d1 + cy * tp[11] + l.pos.y; }
-          float az = l.r0.z, bz = l.r1.z, cz = l.r2.z;
+          float bz = l.r1.z, az = l.r0.z, cz = l.r2.z;
           { double d0 = az * tp[0]; double d1 = bz * tp[1]; m.r0.z = d0 + d1 + cz * tp[2]; }
           { double d0 = az * tp[3]; double d1 = bz * tp[4]; m.r1.z = d0 + d1 + cz * tp[5]; }
           { double d0 = az * tp[6]; double d1 = bz * tp[7]; m.r2.z = d0 + d1 + cz * tp[8]; }
