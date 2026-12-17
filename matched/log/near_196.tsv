@@ -1,0 +1,3 @@
+005cd3d0	100.0	45	3	default	improved from 91.6%: AddD(delta,partial)+AddD(delta,total)+Now() forces movapd then addsd mem
+005e2930	99.5	280	28	default	improved from 91.7%: noinline dword Position copy -> cvtss2sd[mem] for delta.y; time out-param still angles slot; continue xmm4/xmm5 order
+00542480	91.7	90	10	default	unchanged: TransformPlane SSE2 m[3]/m[0] and n.y/n.x load order; Array add ebx ecx/eax; Rotate reorder variants flat

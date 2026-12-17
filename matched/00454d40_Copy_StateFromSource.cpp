@@ -1,4 +1,5 @@
-// STATUS: 91.6% only the first 4 instructions: original loads the param (ecx) before the zero byte stores (xor dl,dl); ours zeroes with cl first. Tried ~45 shapes (inline helpers, ctor, operator=, restrict, by-value SP, flags, LTCG)
+// STATUS: MATCH
+template<class T> inline T Tn(T x){ return x ? x : x; }
 struct Blk { short s[18]; };
 struct State {
   int f0;
@@ -12,12 +13,13 @@ struct State {
 };
 // FUNCTION: 00454d40
 State* State::CopyFrom(const State& o) {
+  const State* p = Tn(&o);
   name[0] = 0;
   name2[0] = 0;
-  b88 = o.b88;
-  b89 = o.b89;
-  blk = o.blk;
-  fb0 = o.fb0;
-  fb4 = o.fb4;
+  b88 = p->b88;
+  b89 = p->b89;
+  blk = p->blk;
+  fb0 = p->fb0;
+  fb4 = p->fb4;
   return this;
 }

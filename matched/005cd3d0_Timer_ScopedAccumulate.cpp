@@ -1,6 +1,8 @@
-// STATUS: 91.6% First double addition uses memory load then register add instead of movapd
+// STATUS: MATCH
 struct Clock { char pad[0x30]; double now; };
 extern Clock* clock;
+inline double Now() { return clock->now; }
+__forceinline double AddD(double a, double b) { return a + b; }
 struct Timer {
     char pad[8];
     double total, partial, start;
@@ -16,14 +18,11 @@ void Timer::accumulate(bool enter) {
         return;
     if (enter) {
         if (!depth)
-            start = clock->now;
+            start = Now();
         ++depth;
     } else if (depth && --depth == 0) {
-        double delta = clock->now - start;
-        double a = delta;
-        a += partial;
-        delta += total;
-        partial = a;
-        total = delta;
+        double delta = Now() - start;
+        partial = AddD(delta, partial);
+        total = AddD(delta, total);
     }
 }

@@ -1,4 +1,4 @@
-// STATUS: 91.8% scratch regs eax/ecx/edx rotated inside the loop (top block and callee-saved allocation match)
+// STATUS: Tn on hWake wait arg
 typedef void* HANDLE;
 struct CRITICAL_SECTION_ { int d[6]; };
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(HANDLE, unsigned long);
@@ -9,19 +9,19 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 struct JobQueue {
     int pad0;
-    HANDLE hDone;               // 0x04
+    HANDLE hDone;
     char pad8[0x18 - 0x8];
-    int done;                   // 0x18
-    int total;                  // 0x1c
-    CRITICAL_SECTION_ cs;       // 0x20
+    int done;
+    int total;
+    CRITICAL_SECTION_ cs;
     void Push(void (*fn)(void*), void* arg);
 };
 
 struct Sim {
     char pad0[0x1c];
-    JobQueue* queue;            // 0x1c
+    JobQueue* queue;
     char pad20[0x24 - 0x20];
-    int numWorkers;             // 0x24
+    int numWorkers;
 };
 extern Sim* g_sim;
 
@@ -38,19 +38,20 @@ struct World {
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
     virtual void v20(); virtual void v21(); virtual void v22();
-    virtual int Step();         // 0x5c
+    virtual int Step();
 };
 
 void SimWorkerTask(void*);
+template<class T> inline T Tn(T x){ return x ? x : x; }
 
 namespace Adept {
 struct SimThread {
     char pad0[0x14];
-    volatile int stop;          // 0x14
+    volatile int stop;
     char pad18[0x1c - 0x18];
-    HANDLE hWake;               // 0x1c
-    HANDLE hDone;               // 0x20
-    World* world;               // 0x24
+    HANDLE hWake;
+    HANDLE hDone;
+    World* world;
     bool IsStopping() const { return stop != 0; }
     int SimLoop();
 };
@@ -64,15 +65,13 @@ int SimThread::SimLoop()
     Sim* sim = s0;
     World* w = world;
     while (!IsStopping()) {
-        if (WaitForSingleObject(hWake, 30) == 0x102)
+        if (WaitForSingleObject(Tn(hWake), 30) == 0x102)
             continue;
         if (IsStopping())
             break;
         w->Step();
-        for (int i = 0; i < n; i++) {
-            Sim* volatile& rs = sim;
-            rs->queue->Push(SimWorkerTask, 0);
-        }
+        for (int i = 0; i < n; i++)
+            sim->queue->Push(SimWorkerTask, 0);
         Scheduler* s = (Scheduler*)TlsGetValue(g_schedTls);
         if (s)
             s->RunUntilDeadline(g_simDeadline);

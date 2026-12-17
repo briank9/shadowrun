@@ -1,4 +1,4 @@
-// STATUS: 91.5% eax/ecx/edx temp-register rotation for arg pointers + Assign arg scheduling; same as sister 00662b10 (likely LTCG)
+// STATUS: MATCH
 struct Rec8 { int a; int b; };
 struct Bitstream {
     int pad_0[2];
@@ -35,7 +35,8 @@ struct Obj {
 // FUNCTION: 006621d0
 void Obj::Serialize(Buffer* out)
 {
-    Bitstream bs((count * 0x60 + 0x48) >> 3, 0, 0);
+    unsigned sz = (count * 0x60 + 0x48) >> 3;
+    Bitstream bs(sz, 0, 0);
     bs.BeginWrite(0);
     unsigned magic = 0x2020;
     bs.Write(magic);

@@ -1,4 +1,4 @@
-// STATUS: 91.8% only xmm scheduling in the final random-range float math differs (orig loads hi and d30 earlier)
+﻿// STATUS: MATCH
 #define V10(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3(); virtual void a##4(); \
   virtual void a##5(); virtual void a##6(); virtual void a##7(); virtual void a##8(); virtual void a##9();
 struct Vec3 { float x, y, z; };
@@ -79,6 +79,10 @@ struct Ctl {
   void Leave();                                // 0x5d1f20
 };
 struct Range { float lo, hi; };
+__forceinline float RandIn(Range r) {
+  float t = (float)(int)(Rand_Next() & 0xffffff) * g_RandScale;
+  return (r.hi - r.lo) * t + r.lo;
+}
 struct M48 { int d; void Tick(); };            // 0xbd3190
 
 struct HandleEntry { Actor* obj; unsigned tag; };
@@ -127,10 +131,7 @@ void Self::Run() {
     Sub* s2 = act->GetSub();
     plan.Setup(&s2->pos, &s1->pos, inf->f178, 7, &c, &g_SetupData, 0, 0, &tmp, g_SetupF, 0);
     ctl->Notify(&plan, act->info->f20, act->info->f14c);
-    Range r = range;
-    float t = (float)(int)(Rand_Next() & 0xffffff) * g_RandScale;
-    float v = (r.hi - r.lo) * t + r.lo;
-    next = v + act->Time();
+    next = (double)RandIn(range) + act->Time();
   } else {
     if (*(volatile int*)&ctl->mode == 3 && ctl->TryEnter()) {
       Ctl* c = ctl;
@@ -140,3 +141,4 @@ void Self::Run() {
     }
   }
 }
+

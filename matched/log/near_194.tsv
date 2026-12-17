@@ -1,0 +1,3 @@
+00810cc0	100.0	61	3	default	improved from 91.8%: RandIn(range) by-value helper + (double) before Time()
+00889d20	98.4	310	35	default	improved from 91.8%: J_(m) on Mat ctor m[6..8] fixed rotate SSE; slots/cos order remain
+00680ca0	100.0	15	1	default	improved from 91.7%: stdcall + extern C __RTDynamicCast decl

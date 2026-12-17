@@ -1,0 +1,3 @@
+008cc4e0	92.6	1200	18	default	improved from 91.9%: horiz memberwise set; empty ctor + c->material=3 lets lea ecx sink between vptr and material; Cross mulsd roles + BuyNode late const-ref temp store remain
+0069d690	100.0	90	4	default	improved from 91.8%: head=0; count=0 (MSVC emits stores reverse of source order)
+004d9820	100.0	60	2	default	improved from 91.8%: WaitForSingleObject(Tn(hWake), 30) fixes eax/edx scratch rotation; drop volatile& sim reload

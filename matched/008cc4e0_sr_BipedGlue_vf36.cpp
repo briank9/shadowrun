@@ -1,4 +1,4 @@
-// STATUS: 91.9% Same size. Cross product and dot product SSE scheduling and contact insertion instruction order differ.
+// STATUS: 92.6% Cross SSE mulsd roles + BuyNode const-ref temp store still after/before pushes; horiz memberwise + empty ctor/material=3 interleaved with lea.
 namespace std {
 class exception {
 public:
@@ -26,6 +26,8 @@ extern void* g_arrayHeap;                            // 0x11e86d8
 extern const float kZero;                            // 0xf1b18c
 extern const float kEpsilon;                         // 0xf1b174
 inline float Abs(float f) { int i = *(int*)&f & 0x7fffffff; return *(float*)&i; }
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -103,7 +105,7 @@ struct ClimbableContact {
     virtual ~ClimbableContact() {}
     Vec3 normal, velocity;
     int material;
-    ClimbableContact() : material(3) {}
+    ClimbableContact() {}
     static void* operator new(unsigned size) {
         void* p = Mem_AllocWithTlsHeap(size, g_heap);
         if (!p) throw std::bad_alloc();
@@ -183,6 +185,7 @@ void BipedGlue::vf36(ContactArray* array, Biped* biped, Vec3 input)
                 Body* body = hit.object->GetBody();
                 if (body) body->PointVelocity(hit.point, velocity);
                 ClimbableContact* c = new ClimbableContact;
+                c->material = 3;
                 contacts.PushBack(c);
                 ++count;
                 Vec3_Copy(&c->normal, &normal);
@@ -194,7 +197,8 @@ void BipedGlue::vf36(ContactArray* array, Biped* biped, Vec3 input)
         if (mode != 3 && mode != 5 && moving) {
             Vec4 up(0, 1, 0, 0);
             if (normal.Dot3(up) < 0.707106781) {
-                Vec4 horizontal(normal.x, 0, normal.z, 0);
+                Vec4 horizontal;
+                horizontal.x = normal.x; horizontal.y = 0; horizontal.z = normal.z; horizontal.w = 0;
                 float sum = horizontal.x + horizontal.z;
                 if ((float)fabs(sum) <= kEpsilon) continue;
                 horizontal.Normalize3();

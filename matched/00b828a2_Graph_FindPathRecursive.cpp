@@ -1,4 +1,4 @@
-// STATUS: 91.7% zero/hResult in ebx set after first call (orig before); cmp edi,ebx vs test; mov vs and for hParent=0
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
 typedef void* HXUIOBJ;
 typedef void* HXUICLASS;
@@ -21,10 +21,13 @@ HXUIOBJ __stdcall XuiGetRoot(HXUIOBJ h);                                    // 0
 int __stdcall XuiIsEnabled(HXUIOBJ h);                                      // 0xb8027c
 int __stdcall XuiIsVisible(HXUIOBJ h);                                      // 0xb802ca
 
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
+
 // FUNCTION: 00b828a2
 HXUIOBJ __stdcall Graph_FindPathRecursive(HXUIOBJ hRoot, HXUIOBJ hObj, int dir, int checkVisible, int checkEnabled)
 {
-    NavData* d = XuiGetObjectData(hObj, g_xuiNavClass);
+    HXUIOBJ hResult = 0;
+    NavData* d = XuiGetObjectData(hObj, Tn(hResult) ? g_xuiNavClass : g_xuiNavClass);
     if (!d)
         return 0;
     if (d->flags & 0x10) {
@@ -33,7 +36,6 @@ HXUIOBJ __stdcall Graph_FindPathRecursive(HXUIOBJ hRoot, HXUIOBJ hObj, int dir, 
         return 0;
     }
     d->flags |= 0x10;
-    HXUIOBJ hResult = 0;
     const wchar_t* path;
     switch (dir) {
     case 0: path = d->navLeft; break;
