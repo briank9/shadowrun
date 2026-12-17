@@ -1,4 +1,14 @@
-// STATUS: 46.2% same Wwise bool-field shape at +8 (unsolved)
-struct W { char pad[8]; volatile int f; bool __thiscall Wwise_FUN_009c83c0() const; };
-// FUNCTION: 009c83c0
-bool __thiscall W::Wwise_FUN_009c83c0() const { return f == 0; }
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+// FUNCTION: 0x009c83c0
+// STATUS: MATCH
+
+struct Obj {
+    unsigned char pad[8];
+    int field;
+    bool IsZero() {
+        return field == 0;
+    }
+};
+
+bool (Obj::*g_keep)() = &Obj::IsZero;

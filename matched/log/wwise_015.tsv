@@ -1,0 +1,5 @@
+009da840	100.0	2	1	/O2 /Gy (1310)	MI adjustor{0x98} thunk
+009de270	100.0	2	1	/O2 /Gy (1310)	MI adjustor{0x98} thunk
+009de340	100.0	2	1	/O2 /Gy (1310)	MI adjustor{0x98} thunk
+00a11230	100.0	2	1	/O2 /Gy /Oi (1310)	intrinsic log10(float)
+0098fd80	100.0	2	1	/O2 /Gy (1310)	int unsigned field +0x10 > 0
