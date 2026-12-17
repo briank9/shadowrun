@@ -1,0 +1,20 @@
+00bb0900	100.0	1	1	/O1 /Oy- /Gy	confirmed stdcall handler then crc flush
+00bcd9e0	100.0	1	1	default	confirmed field_2c[a]->data[b]
+00409420	100.0	1	1	default	confirmed sentinel fields 0 and 0x80000000
+00412510	100.0	1	1	default	confirmed QPC frequency then counter, returns this
+00427760	100.0	1	1	default	confirmed null returns 0 else heap block size
+00428510	100.0	1	1	default	confirmed store field_08 and 1, return 0
+0042c500	100.0	1	1	default	confirmed inactive when field_f60 is 0 or 1
+00449b2e	0.0	8	0	-	skip: catch funclet (ebp-0x14 free then _CxxThrowException)
+0047bf70	100.0	1	1	default	confirmed GetSystemTimeAsFileTime returned by value
+0048f120	100.0	40	2	default	extern wchar format; push imm was the DIR32 mismatch
+004a9af0	100.0	1	1	default	confirmed three pointer stores at +0x38
+004ab590	100.0	45	1	/Od /Gy	/Od data+index*4; /O1 swapped ecx/edx
+004d4750	100.0	1	1	default	confirmed global set and state_a8 == 9
+004e5080	100.0	1	1	default	confirmed items[pos++] while pos < count
+004e55d0	100.0	1	1	default	confirmed vslot 0x100 then tail slot 0x4c
+004f5e50	100.0	1	1	default	confirmed memset of global block, count 0xff
+00504a50	100.0	1	1	default	confirmed wait on global+0x130 then return this
+0051d960	100.0	1	1	default	confirmed cases 3-5 return 1; real size 64 (TSV 24)
+0052bf30	100.0	1	1	default	confirmed null arg resolved at +0x60 then +0x90
+00535700	100.0	1	1	default	confirmed non-null tail-calls stdcall vslot 2

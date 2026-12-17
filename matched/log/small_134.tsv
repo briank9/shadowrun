@@ -1,0 +1,20 @@
+00582f60	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed field_c branch then SetEvent or vcall slot 1
+0059b220	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed base vf32 then vcall slot 0x108 return 1
+005d8690	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed release vcall slot 0x1c then null the pointer
+005f4af0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed flag byte 1 then store float at +0x184
+005f4b40	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed store float at +0x1c0 then flag byte 1
+00602eb0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed alloc helper store, zero count, return this
+00609ed0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed free first arg via Mem_FreeOrRelease if non-null
+0060c280	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed entry dword at table+index*0x80+0x60
+0062fea0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed run callback once then set done
+00634c90	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed three int stores at +0x1c +0x50 +0x54
+0063d050	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed int r=0 then sub->vf1 if non-null
+006693a0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed lo/hi 0x80000000 flag 1 return this
+00670be0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed sentinel twin of bounds reset return this
+006ba090	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed clear bit 1 then store extern float
+00712a60	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed err helper code 1 with tag by value
+00712b90	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed err helper code 6 with tag by value
+0074a310	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed size 0x10 and two flags 1 one flag 0
+007639a0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed two steps then clear byte at +0x407
+007658a0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed two steps then clear byte at +0x441
+00768690	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed two steps then clear byte at +0x405

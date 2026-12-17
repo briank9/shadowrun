@@ -1,0 +1,17 @@
+00982430	100.0	1	1	default	thiscall forwards OrFlags with (unsigned char)(1<<idx)
+00989313	0.0	2	0	-	skip: EH unwind funclet of eh_vector_destructor_iterator (cmp [ebp-0x1c]; call __ArrayUnwind)
+00989771	0.0	2	0	-	skip: EH unwind funclet of eh_vector_constructor_iterator (cmp [ebp-0x20]; call __ArrayUnwind)
+00b7e632	100.0	2	1	/O1 /Gy	placement new of int at base[index]
+00b80d5a	100.0	2	1	/O1 /Gy	stdcall lookup against global DAT_019871e0
+00b868c7	100.0	2	1	/O1 /Gy	null returns 0x80070057 else stdcall vcall +0x24
+00b8857b	100.0	2	1	/O1 /Gy	XUI message Init(0) then pvData and cbData 0x10
+00b88d76	100.0	2	1	/O1 /Gy	free buffers at +4 and +0x11c
+00b89af2	100.0	2	1	/O1 /Gy	subobject at +0x28 flag bit 0x10
+00b8e0d2	100.0	2	1	/O1 /Oy- /Gy	named lookup writes through the name parameter slot
+00b99efe	100.0	2	1	/O1 /Gy	store value, set owned string, return this
+00b9c56e	100.0	2	1	/O1 /Gy	flag bit 0 else query handle, nonzero returns 1
+00ba3246	100.0	2	1	/O1 /Gy	post-increment global id, wrap 0 to 1
+00ba4b06	100.0	2	1	/O1 /Gy	global outer stdcall slot 3 then inner slot 0x30
+00bb3ef5	100.0	2	1	/O1 /Gy	free ptr unless null or equal to sentinel at +0x10
+00bcb760	100.0	2	1	default	child at +4 stdcall vcall slot 0x44
+00411960	100.0	2	1	default	wcscpy_s import with count 0x104
