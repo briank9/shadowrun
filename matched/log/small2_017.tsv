@@ -1,0 +1,20 @@
+00407f40	100.0	1	1	default	vf02_dup returns &global, ret 4; file already MATCH, verified
+0041f100	100.0	1	1	default	compiler thunk (add ecx,0x74; jmp); file already MATCH, verified
+0042c4e0	100.0	1	1	default	global byte = 1; file already MATCH, verified
+00441f10	100.0	1	1	default	vf15 dword +0x54 = 2; file already MATCH, verified
+00441f20	100.0	1	1	default	vf16 dword +0x54 = 3; file already MATCH, verified
+0046b7d0	100.0	1	1	default	push ecx; call IAT DeleteCriticalSection; file already MATCH, verified
+0046d9e0	100.0	1	1	default	count at +0xc > 0 via if/return form; file already MATCH, verified
+0049b210	100.0	1	1	default	compiler thunk (add ecx,8; jmp); file already MATCH, verified
+004a1210	100.0	1	1	default	tail jmp after load of this+4 (thunk-like); file already MATCH, verified
+004a4840	100.0	1	1	/O2 /Oy- /Gy	Identity_Return push ebp frame needs /Oy-; file already MATCH, verified
+004b2f40	100.0	1	1	default	flag byte +0xa0 = true; file already MATCH, verified
+004b2f50	100.0	1	1	default	flag byte +0xa1 = true; file already MATCH, verified
+004b9450	100.0	1	1	default	dword +0x24 = 0; file already MATCH, verified
+004ee1c0	100.0	1	1	default	call helper on this then return false; file already MATCH, verified
+0051b3a0	100.0	1	1	default	compiler thunk (add ecx,0x18; jmp); file already MATCH, verified
+0051dc00	100.0	1	1	default	flag byte +0xc4 = false; file already MATCH, verified
+0051dc30	100.0	1	1	default	dword +0xc8 += 1; file already MATCH, verified
+0051dc50	100.0	1	1	default	flag byte +0xe0 = false; file already MATCH, verified
+0051fbe0	100.0	1	1	default	dword +0x54 = 0; file already MATCH, verified
+0052a620	100.0	1	1	default	bool state(+0x78)==1 via if/return form; file already MATCH, verified

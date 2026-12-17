@@ -1,0 +1,17 @@
+00887980	100.0	0	1	/O2 /Gy /EHsc (default)	byte getter at +0x426
+00887ac0	100.0	0	1	/O2 /Gy /EHsc (default)	dword getter at +0x3a0
+00887ad0	100.0	0	2	/O2 /Gy /EHsc (default)	lea this+0x374; first try used this+K pointer arithmetic (57%), fixed with (int)this+K
+00887ae0	100.0	0	2	/O2 /Gy /EHsc (default)	lea this+0x378; same fix as 00887ad0
+008afde0	100.0	0	1	/O2 /Gy /EHsc (default)	virtual tail jmp slot 0x3c, sister of 00877140
+008d6310	100.0	0	1	/O2 /Gy /EHsc (default)	float getter at +0xc8 (fld)
+008d7a70	100.0	0	1	/O2 /Gy /EHsc (default)	float getter at +0xc8 (fld), twin of 008d6310
+00938e20	100.0	0	1	/O2 /Gy /EHsc (default)	vptr-only ctor, extern vftable symbol
+00938e40	100.0	0	1	/O2 /Gy /EHsc (default)	byte flag at +4 = 1, unused int arg (ret 4)
+0093f4a0	100.0	0	1	/O2 /Gy /EHsc (default)	dword getter at +0x870
+00985680	100.0	0	1	/O2 /Gy /EHsc (default)	vptr-only ctor, extern vftable symbol
+00988200	100.0	0	1	/O2 /Gy /EHsc (default)	vptr-only ctor, extern vftable symbol
+00b99ad7	100.0	0	1	/O2 /Gy /EHsc (default)	__stdcall identity int(int), ret 4
+00ba42e7	100.0	0	1	/O2 /Gy /EHsc (default)	__stdcall identity int(int), ret 4
+00ba42ee	100.0	0	1	/O2 /Gy /EHsc (default)	__stdcall identity int(int), ret 4
+00bc84d0	100.0	0	1	/O2 /Gy /EHsc (default)	vptr-only ctor, extern vftable symbol
+00bccad0	100.0	0	1	/O2 /Gy /EHsc (default)	vptr-only ctor, extern vftable symbol

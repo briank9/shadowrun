@@ -1,0 +1,20 @@
+00989b36	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b5cc]) MSVCR80.DLL::_CIexp; out of scope, nothing to write
+00989b3c	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b5d0]) MSVCR80.DLL::_CIfmod; out of scope, nothing to write
+00989b90	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b5e8]) MSVCR80.DLL::memmove; out of scope, nothing to write
+00989cba	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b5ec]) MSVCR80.DLL::_CIatan2; out of scope, nothing to write
+00989cc0	100.0	0	0	-	already MATCH on main (verified via status.tsv), nothing to do
+00989cc6	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b5f4]) MSVCR80.DLL::_CIasin; out of scope, nothing to write
+00989ccc	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b5f8]) MSVCR80.DLL::_CItan; out of scope, nothing to write
+00989cd2	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b5fc]) MSVCR80.DLL::_CIacos; out of scope, nothing to write
+00989cd8	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b600]) MSVCR80.DLL::_CIpow; out of scope, nothing to write
+00989cde	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b604]) MSVCR80.DLL::wcsstr; out of scope, nothing to write
+00989d0e	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b624]) MSVCR80.DLL::_CIatan; out of scope, nothing to write
+00989d1a	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b62c]) MSVCR80.DLL::_finite; out of scope, nothing to write
+00989ed0	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b634]) MSVCR80.DLL::_amsg_exit; out of scope, nothing to write
+0098a08c	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b654]) MSVCR80.DLL::initterm; out of scope, nothing to write
+0098a092	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b658]) MSVCR80.DLL::initterm_e; out of scope, nothing to write
+0098a1a2	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b678]) MSVCR80.DLL::_unlock; out of scope, nothing to write
+0098a1a8	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b67c]) MSVCR80.DLL::__dllonexit; out of scope, nothing to write
+0098a1ae	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b45c]) MSVCR80.DLL::_lock; out of scope, nothing to write
+0098a1ba	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b450]) MSVCR80.DLL::except_handler4_common; out of scope, nothing to write
+0098a27e	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b44c]) MSVCR80.DLL::type_info::_type_info_dtor_internal_method; out of scope, nothing to write
