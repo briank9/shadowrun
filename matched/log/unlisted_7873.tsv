@@ -1,0 +1,5 @@
+0083a0a0	100.0	120	1	/O2 /Gy /EHsc /arch:SSE2 /MD	twin of matched 00506e90 (vector<E>::insert); copied, address only
+00864f60	100.0	300	2	default	placement new (0x90) + base ctor + vtable + sub-object ctor
+00939710	93.9	900	14	/O2 /Gy /EHsc /arch:SSE2 /MD	alloc 0x40 + throw bad_alloc + counter init; 1 insn differs (add hoisted above byte store)
+0093a8b0	93.9	400	5	/O2 /Gy /EHsc /arch:SSE2 /MD	same shape as 00939710 with size 0x20; same 1-insn diff
+009d8750	74.7	900	10	default	Wwise 16-bit clamp of ADPCM-like sum; clamp tail register allocation differs

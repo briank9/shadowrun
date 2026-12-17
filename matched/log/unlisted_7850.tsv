@@ -1,0 +1,5 @@
+008cd380	91.3	0	1	default	DifficultyEntry-style factory from sister 0052e6e0; vptr order not matched (91.3)
+009397f0	56.5	0	1	default	placement-new factory with counter; throw path not matched (56.5)
+009398c0	56.5	0	1	default	same family (56.5)
+00939990	56.5	0	1	default	same family (56.5)
+00939c80	57.6	0	1	default	same family (57.6)

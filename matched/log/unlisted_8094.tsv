@@ -1,0 +1,3 @@
+0054de00	100.0	0	2	default	Resize(int n) 128-byte elem family (same template as 005015c0)
+00557f00	0.0	0	0	default	inspected only: byte-array count/capacity variant with inline copy loop; not attempted
+0061b8a0	100.0	0	1	default	Vec4::MulAdd(a,b): this[i] = a[i]*b[i] + this[i] in double

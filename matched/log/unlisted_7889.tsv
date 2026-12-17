@@ -1,0 +1,5 @@
+009adcc0	0.0	0	0	default	Wwise/SoundEngine init-like: vtable calls + global flags, no sister; not attempted beyond triage
+009b3ba0	0.0	0	0	default	Wwise: vtable loop over a 8-byte-stride array with flag byte; no struct layout recovered
+00a6a630	0.0	0	0	default	Havok/MemoryMgr pool stat accumulator with x87 fild/fidiv tail; not solved
+00ada240	0.0	0	0	default	Havok ctor-like copy into 0x30+ offsets with word moves; not solved
+00af8af0	0.0	0	0	default	Havok x87 reciprocal of 4 floats via call 0x9898fc; not solved

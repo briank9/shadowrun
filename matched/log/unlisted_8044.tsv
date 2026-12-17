@@ -1,0 +1,3 @@
+00705220	100.0	0	1	default	Array<E108> Assign (element 0x6c, out-of-line elem operator=); twin-style copy of the Array operator= body (seconds not recorded)
+0072aa30	100.0	0	2	default	twin of 00705220 with element size 0x40 (sister 004d1e00 was the wrong template) (seconds not recorded)
+00797e80	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	Array<__int64>::Resize, thiscall ret 4 (seconds not recorded)

@@ -1,0 +1,5 @@
+00a98e10	0.0	0	0	default	Havok: not attempted, no file
+00b4dfd0	0.0	0	0	default	Havok: not attempted, no file
+00bd0c80	0.0	0	0	default	two-vcall forwarder with out-params and many pushes: not attempted, no file
+00530cf0	100.0	300	3	default	Serializer chain of 6 transfer() calls (virtual slot 6, 6 f-slots before transfer); copy of 00530d60 with address changed
+005526b0	100.0	300	3	/O2 /Gy	Pool::AllocCopy16 (ReserveAppend + float Vec3 copy, ret 0xc); copy of 00552640 sister

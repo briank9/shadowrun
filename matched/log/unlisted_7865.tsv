@@ -1,0 +1,5 @@
+005f32a0	0.0	0	0	default	not matched: vector erase-style loop over 0x28-byte elements with 5-arg helper call; not attempted further (seconds not recorded)
+006a1cb0	0.0	0	0	default	not matched: timer-gated loop with 0x190 frame and vcall-free calls; not attempted further (seconds not recorded)
+006f6f10	100.0	0	6	/O2 /Gy /EHsc /arch:SSE2	scalar-deleting dtor shape: free a0/b0 with zeroing, ref-form stores pin the order (seconds not recorded)
+0081ff10	100.0	0	2	default	static Vec3 guard (bit 1) returned via hidden pointer, stdcall ret 0x14 (seconds not recorded)
+009a1920	0.0	0	5	/O1 /Gy	not matched: Wwise bucket lookup (div by 31, rep movsd copy); best 7.2% at /O2, 5.2% at /O1 (no file kept) (seconds not recorded)

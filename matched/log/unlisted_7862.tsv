@@ -1,0 +1,5 @@
+00a82790	100.0	300	3	default	Havok Cls::Init: byte fields copy, two vcalls with index 12
+00a8b4e0	22.5	600	5	/O2 /Gy /EHsc	Havok factory 0x40 alloc; float constant store fan-out; x87 spill differs
+00a8d990	27.5	600	5	/O2 /Gy /EHsc	Havok factory 0x40 alloc without params; float load and vtable store order differ
+00ad4c60	92.6	600	2	/O2 /Gy /EHsc	Havok zero-fill of 28 float fields; byte store to +1 placed after first float store in original
+00b6c710	100.0	600	4	default	Havok Release: two conditional pool frees via GetTlsPool; sign-bit tests

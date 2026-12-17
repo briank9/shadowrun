@@ -1,0 +1,3 @@
+00579600	0.0	0	3	default	Array<Q4>::Assign with element ctor (vector ctor iterator) and copy loop; ecx/ebp/edi register choice differs (best 17%); no file kept
+009d3a90	0.0	0	0	-	Wwise; not attempted (time budget)
+00bc0450	0.0	0	0	-	not attempted (time budget)

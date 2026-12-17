@@ -1,0 +1,3 @@
+009d58b0	0.0	60	0	default	not attempted (x87 float conversions with fild/fimul); no file
+009d67e0	0.0	60	0	default	not attempted (x87 float conversions with fild/fimul); no file
+004523a0	0.0	60	0	default	not attempted (string alloc with IAT call and nested frees); no file

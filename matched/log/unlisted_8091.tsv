@@ -1,0 +1,3 @@
+004fab70	100.0	0	1	default	Vec3::Lerp(a,b,t) thiscall ret 0xc: double-precision weights A*(1-t)+B*t
+005564f0	100.0	0	2	default	ResizeKeep(n,keep) Vec12 family (copy of 00454620 template, 12-byte elem)
+00578b30	100.0	0	2	default	ResizeKeep(n,keep) Vec12 family, same template as 005564f0

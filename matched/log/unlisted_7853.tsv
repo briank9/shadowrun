@@ -1,0 +1,5 @@
+00a4e370	0.0	0	1	default	not attempted (Havok string/pool loop)
+00a6bff0	0.0	0	1	default	x87 vector min tail; first candidate 6.5, not matched
+00a76f60	0.0	0	1	default	not attempted (factory 0x2c object)
+00ab3ed0	69.6	0	1	default	Havok matrix ctor; vptr vs zero fst-chain order (69.6)
+00aca550	0.0	0	1	default	not attempted (ctor storing 10 args)

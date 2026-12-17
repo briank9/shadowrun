@@ -1,0 +1,3 @@
+0060c090	100.0	300	2	default	indexed 96-byte element pointer, byte-offset call, shared constant store; Vec3 local
+008f0b30	0.0	60	0	default	not attempted (double-precision math with 3 float args); no file
+00959c20	100.0	300	4	default	once-init flag (dword global) then copy 4 floats into object; stores after

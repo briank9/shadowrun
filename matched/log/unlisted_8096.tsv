@@ -1,0 +1,3 @@
+00556650	100.0	0	2	default	ResizeKeep(n,keep) with 16-byte element (two movq copies), copy of 00454620 template
+00556940	100.0	0	2	default	Resize(n) with 144-byte POD element (rep movsd copy, no SSE2)
+00578be0	100.0	0	2	default	twin of 00556650 (ResizeKeep 16-byte element)

@@ -1,0 +1,5 @@
+004e3500	60.6	900	9	default	Mgr::Set(idx,p) slot setter; this/idx register assignment differs
+0050c720	80.9	900	10	default	factory alloc 0x60 + base ctor(global) + vptr + field stores; store order (vptr after field stores) differs
+00574ce0	100.0	400	6	/O2 /Gy /EHsc /arch:SSE2 /MD	Owner::Release int return remaining; alloc(8,heap), bad_alloc throw, InterlockedPushEntrySList
+006c3050	80.9	900	10	default	factory alloc 0xe0 + base ctor + vptr; vptr store order differs (same class as 0050c720)
+006d6eb0	100.0	300	3	default	factory alloc 0xa8 + base ctor(global) + field zero stores + vptr last

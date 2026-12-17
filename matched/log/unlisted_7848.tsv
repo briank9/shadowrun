@@ -1,0 +1,5 @@
+00575070	100.0	200	1	default	same pattern as 0080d430 (alloc 0x130 + sub ctor + zero stores)
+00577020	100.0	300	2	default	sister 00bc33d0 with 16-byte element new(pool)
+005aaef0	87.0	500	5	default	alloc 0x68 + ctor; vtable store position differs
+00646f70	100.0	400	2	default	sister 0074d570 adapted: tag 0x47, null-safe id load
+006c8ef0	100.0	200	1	default	sister 00bc33d0 with 12-byte element

@@ -1,0 +1,3 @@
+0061b950	100.0	0	1	default	SSE2 double mul-sub Vec4, MATCH
+00682250	0.0	0	1	default	Netlib message ctor (rep movsd); sister 006824e0 gives 34%, not matched
+00700fa0	48.1	0	1	default	Array<12-byte> Alloc (SetCount); push/esi frame differs (48.1)

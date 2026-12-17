@@ -1,0 +1,5 @@
+00ba800d	0.0	0	0	default	inspected only: MemoryMgr pool-destroy shape (globals + virtual call); not attempted
+004549d0	100.0	0	1	default	Array Resize(int n) template, 8-byte elem
+0046bf80	100.0	0	1	default	Array Resize(int n) template, 4-byte elem
+0046c270	100.0	0	4	default	vector deleting dtor ??_E of 8-byte elem with Buf member at +0 (eh vector dtor iterator)
+0046c2e0	100.0	0	1	default	vector deleting dtor ??_E template (8-byte elem), same as 0046c270

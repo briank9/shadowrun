@@ -1,0 +1,3 @@
+00ac72f0	100.0	300	5	default	Havok relptr compare; if(kA==kC) return kB<kD; return false; layout
+00ae9a40	100.0	500	6	/O2 /Gy /EHsc	x87 affine setTransformedPos (4 rows, translation col); no SSE2
+00552860	100.0	400	5	/O2 /Gy /EHsc	Range::add, element stride 16 but copies 12 floats; explicit 12 assignments

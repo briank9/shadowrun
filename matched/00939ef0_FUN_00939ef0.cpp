@@ -1,0 +1,19 @@
+// FUNCTION: 00939ef0
+#include <new>
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
+extern void* g_heap;
+extern int g_objCounter;
+struct DataObj00939ef0 {
+    unsigned char f4;
+    int id;
+    DataObj00939ef0() { int c = g_objCounter; id = c; f4 = 0; g_objCounter = c + 1; }
+};
+struct Obj00939ef0 : DataObj00939ef0 {
+    virtual void vf();
+    char pad[20];
+};
+Obj00939ef0* __cdecl Obj00939ef0_Create() {
+    void* p = Mem_AllocWithTlsHeap(0x20, g_heap);
+    if (p == 0) throw std::bad_alloc();
+    return new (p) Obj00939ef0();
+}

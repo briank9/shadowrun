@@ -1,0 +1,5 @@
+007e4ec0	100.0	0	1	default	vector/scalar deleting dtor, 0x30-byte element with Buf at +0x28; matched/007e4ec0_Obj_VecDtor30.cpp MATCH
+008df6a0	100.0	0	6	default	list erase(first,last) with hidden return ptr; matched/008df6a0_List_EraseRange.cpp MATCH (n->next->prev reload)
+008efb00	100.0	0	2	default	TryApply stdcall 7 args (Select/Apply/Notify vcalls); matched/008efb00_TryApplyAndNotify.cpp MATCH
+009b2000	0.0	0	0	-	Wwise; asm read only, no file (not attempted)
+009c2f10	0.0	0	0	-	Wwise x87 (fild/fmul/fadd with rand); asm read only, no file (not attempted)

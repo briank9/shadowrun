@@ -1,0 +1,3 @@
+00705940	100.0	150	2	default	Resize(n) for 64-byte elements with out-of-line element operator= (0x5406c0); Elem64Vec template
+0072a770	100.0	90	1	default	ResizeKeep int-array family with element ctor (0x6a5300); copy of 00540870 shape
+007a3850	100.0	150	2	default	Resize(n) for 108-byte elements with out-of-line operator= (0x6fb7e0); Elem108Vec template

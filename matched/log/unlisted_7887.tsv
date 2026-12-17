@@ -1,0 +1,5 @@
+0072ec00	100.0	0	1	default	vector deleting dtor ??_E template (8-byte elem), same as 0046c270
+0072ec70	100.0	0	1	default	vector deleting dtor ??_E template (8-byte elem), same as 0046c270
+00736bc0	100.0	0	1	default	Array Resize(int n) template, 8-byte elem
+0079fdd0	100.0	0	1	default	Array Resize(int n) template, 4-byte elem
+007a41c0	100.0	0	1	default	vector deleting dtor ??_E template (8-byte elem), same as 0046c270

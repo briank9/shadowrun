@@ -1,0 +1,5 @@
+005a7320	100.0	0	1	default	vector<E>::resize(n, E) copy of sister 00901440 (4-byte E); matched/005a7320_Vec_Resize4Byte.cpp MATCH
+007a3fd0	100.0	0	2	default	SerializeTransform: sister 007a4040 with Stream vtable Write at slot 6 (one fewer vf); matched/007a3fd0_Stream_SerializeTransform.cpp MATCH
+0080b400	33.3	0	8	default	sr Bot ctor (gaia::State base): vptr store placed last in ours, original stores it right after the base call; 400 store-order permutations and base/dtor/vfn forms did not move it; matched/0080b400_Bot_B_ctor.cpp
+0083bdd0	0.0	0	0	-	bool check on float/double with DestroyPool call tail; asm read only, not attempted
+008b2fe0	96.2	0	3	default	Obj::Step(float) bool: first-branch compare orientation (comisd v,lim; jb) and second-branch jump form still differ; matched/008b2fe0_Obj_Step.cpp

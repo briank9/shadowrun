@@ -1,0 +1,5 @@
+00ba6899	100.0	0	1	default	CreateChecked from sister 00ba68f5 with Init(second, first, flags), MATCH
+00bb739b	0.0	0	1	default	MemoryMgr DestroyPool loop; not attempted
+0041c2a0	0.0	0	1	default	EH vector deleting dtor (0x148); sister gives 31%, not matched
+004442f0	0.0	0	1	default	sort-like with 0x150 stack temp; not attempted
+0053b5c0	0.0	0	1	default	deleting dtor family; sister gives 31%, not matched

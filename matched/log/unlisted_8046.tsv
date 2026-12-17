@@ -1,0 +1,3 @@
+005dc680	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	Array<short> push-back: Resize(i+1) then data[i]=v (ret 4) (seconds not recorded)
+005dc720	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	twin of 005dc5e0 (Array<short> Assign) (seconds not recorded)
+00628440	100.0	0	1	default	Havok V4 mul-add: out = a*s + b in double, args (p,q,float) (seconds not recorded)

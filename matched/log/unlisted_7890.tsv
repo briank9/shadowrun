@@ -1,0 +1,5 @@
+00b55ab0	0.0	0	0	default	Havok loop over hkArray of pointers with calls into 0xa4deb0; not solved
+00b56760	0.0	0	0	default	Havok ctor with several vtable stores (literal vtable addresses, need extern vtable symbols); not solved
+00b57e60	0.0	0	0	default	Havok ctor with several vtable stores (literal vtable addresses); not solved
+00b9ff72	0.0	0	0	default	operator new + ctor + field copy with virtual calls; not solved
+004686b0	100.0	0	2	default	copy of 00467db0 Format_Vec4ToString (byte twin)

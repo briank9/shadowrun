@@ -1,0 +1,3 @@
+00bbbe20	100.0	120	1	/O2 /Gy /EHsc	copy-assign of 24 floats via x87, returns this
+00bbbec0	100.0	120	1	/O2 /Gy /EHsc	same as 00bbbe20
+0048be10	0.0	60	0	default	not attempted (static-init guard with IAT interlocked calls); no file

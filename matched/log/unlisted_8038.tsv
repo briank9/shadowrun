@@ -1,0 +1,3 @@
+00701190	100.0	400	9	default	thiscall SetFrom(src,n) array resize; nd==0 path must store edi (data=nd in else), not literal 0
+0072ed90	100.0	30	1	default	byte copy of 00701190 with new FUNCTION address (ctor-loop string differs, masked)
+007b1550	100.0	30	1	default	byte copy of 00701190 with new FUNCTION address

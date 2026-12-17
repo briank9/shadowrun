@@ -1,0 +1,5 @@
+00552970	100.0	300	3	/O2 /Gy	Pool::AllocCopy16 twin of 00552640 with address changed
+00a552a0	0.0	0	0	default	Havok x87 dot/scale: not attempted, no file
+00a87830	0.0	0	0	default	Havok ctor with two vtable stores and out-of-line call at +0xc: not attempted, no file
+00ad5750	0.0	0	0	default	Havok x87: not attempted, no file
+00af6460	0.0	0	0	default	Havok x87 dot product: not attempted, no file

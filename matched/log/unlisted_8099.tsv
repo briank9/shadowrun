@@ -1,0 +1,3 @@
+008e8560	100.0	0	2	default	Resize(n) with 192-byte element, out-of-line element operator=
+00953730	100.0	0	2	default	twin of 00705170 (Array<V3> operator=)
+00a8d9f0	0.0	0	0	default	Havok 172-byte function, no sister; not attempted beyond triage

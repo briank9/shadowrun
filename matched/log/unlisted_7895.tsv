@@ -1,0 +1,5 @@
+00b5d970	0.0	0	0	-	Havok; not attempted (time budget)
+00b7e65b	0.0	0	0	-	memory pool copy (rep movsd of 6 dwords, DestroyPool calls); not attempted
+00546ed0	88.6	0	6	default	Vec4::Scale(float) returning this; matched/00546ed0_Vec4_Scale.cpp: z product operand order and early z load still differ
+005727a0	100.0	0	2	default	Obj::Calc: f120=f13c, f124=1/(f13c-f138) in double, f128=f130, f12c=f134-f130; matched/005727a0_Obj_Calc.cpp MATCH
+00596a80	0.0	0	0	-	scalar/vector deleting dtor, 0x160 elements; sister 004d1000 not adapted (not attempted)

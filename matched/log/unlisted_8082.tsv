@@ -1,0 +1,3 @@
+00540870	100.0	240	2	default	ResizeKeep int-array with element struct whose default ctor (0x5191a0) gives eh vector ctor 0x401186; sister 00454620 copied with DwordElem element
+00609760	100.0	120	1	default	switch on unsigned id (cases 0/1 share body) + WString::operator=(const wchar_t*) 0x467860; string literals are placeholders (relocs masked)
+006b5330	100.0	90	1	default	same ResizeKeep family as 00540870 (ctor 0x6a5020)

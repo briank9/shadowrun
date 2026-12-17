@@ -1,0 +1,3 @@
+00866ca0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	twin of 005dc680 (Array<short> push) (seconds not recorded)
+00a501f0	0.0	0	0	default	not matched: region starts with a jne out of the function and a bogus-looking tail; table size likely wrong, not attempted further (seconds not recorded)
+00b3f1c0	0.0	0	0	x87	not matched: float bit-manipulation (floor-like) with x87 fld/fstp; not attempted further (seconds not recorded)

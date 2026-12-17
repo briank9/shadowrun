@@ -1,0 +1,5 @@
+00551200	0.0	0	1	default	not attempted (call 0x558880, out-param)
+0055ea00	0.0	0	1	default	EH vector deleting dtor (0x18); sister gives 31%
+0056e120	100.0	0	1	default	Vec3 operator+= (returns *this), MATCH
+005d9310	100.0	0	1	default	Vec3 operator-= (returns *this), MATCH
+00604740	100.0	0	1	default	Vec3 operator-= twin, MATCH

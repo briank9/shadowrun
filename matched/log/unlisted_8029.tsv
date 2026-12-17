@@ -1,0 +1,3 @@
+00959cc0	100.0	120	1	default	same shape as 00959c20 with other offsets
+009b4b40	0.0	60	0	default	not attempted (long Wwise routine with loops); no file
+009b8790	0.0	60	0	default	not attempted (calls 9b9370 then table update); no file

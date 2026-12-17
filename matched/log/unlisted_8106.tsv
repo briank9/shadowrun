@@ -1,0 +1,3 @@
+0061b9f0	0.0	0	1	default	Vec4 MulAdd (sister 004bec70): hidden out pointer in ecx and a/b in eax/edx; sister copy scored 8.6%; no file kept
+007ebf30	0.0	0	0	-	Array<E16> Alloc with element ctor and copy; not attempted (time budget)
+008c8210	0.0	0	0	-	Array<E8> Alloc with element ctor and copy; not attempted (time budget)

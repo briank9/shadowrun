@@ -1,0 +1,5 @@
+009be210	100.0	420	8	default	Wwise SE::Init(const Pair*, int flag); result in var ret, single Unlock
+009c4b00	96.8	900	12	default	Wwise list walk; range-scan + Process call; push edi/mov ecx,esi order before Process still differs
+00a6b600	12.9	900	10	default	Havok remove-by-value + refcount tail vcall; find-loop shape and register use still differ
+0046b290	100.0	300	4	default	RNG (MT-like table, EnterCriticalSection); store then idx update, wrap at 0x172
+004b5030	100.0	300	3	default	Gather9 IAT call with 9 args; declare localB before localA

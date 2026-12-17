@@ -1,0 +1,3 @@
+007cc9c0	59.1	0	4	default	partial: AK-style function with vcall, guard flags and member calls; branch layout differs (seconds not recorded)
+009babd0	0.0	0	0	default	not matched: Wwise memory-operand vcall shape with many args; not attempted further (seconds not recorded)
+0046c9f0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	Array<int> operator= (out-of-line, returns this, if this != &o) (seconds not recorded)

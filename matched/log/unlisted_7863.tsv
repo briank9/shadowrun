@@ -1,0 +1,5 @@
+00408a00	100.0	0	1	default	struct of 16 floats zeroed in descending order, constants k_f24 at 0,0x14,0x28,0x3c (seconds not recorded)
+00467c60	85.3	0	6	default	partial: indirect cdecl call via global fn pointer + double-constant float update; load order of first product still off (seconds not recorded)
+00468560	85.3	0	1	default	partial: twin of 00467c60 (same score) (seconds not recorded)
+00471e50	100.0	0	4	default	virtual slot 7 called twice with a float temp in a dead arg slot (stdcall, ret 8) (seconds not recorded)
+004b8000	100.0	0	1	default	critical-section wrapper: Enter/Leave, Alloc, member Add (stdcall ret 8) (seconds not recorded)

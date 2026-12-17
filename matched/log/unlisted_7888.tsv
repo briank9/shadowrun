@@ -1,0 +1,5 @@
+007ac570	100.0	0	2	default	Arr12 Alloc: vector alloc-if-changed, 12-byte POD element, thiscall ret 4
+007ca7a0	100.0	0	2	default	Arr4 Alloc: same template, 4-byte element
+00973520	100.0	0	2	default	Arr12 Alloc: twin of 007ac570
+007b0d60	100.0	0	2	default	vector deleting dtor (??_E), 8-byte element with Buf at +0, novtable-free class
+007ec0a0	100.0	0	2	default	vector deleting dtor (??_E), 8-byte element with Buf at +0

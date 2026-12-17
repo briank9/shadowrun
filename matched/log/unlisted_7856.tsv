@@ -1,0 +1,5 @@
+006f0a70	0.0	0	1	default	EH vector deleting dtor (0x280); sister gives 31%, not matched
+0071e400	100.0	0	1	default	Vec3 equality (two pointer args), MATCH
+007a97f0	100.0	0	1	default	Vec3 equality twin, MATCH
+007aa420	100.0	0	1	default	Vec3 operator+= twin of 0056e120, MATCH
+008cd770	91.4	0	1	default	Base ctor(int) + vptr + 12 float stores; vptr order not matched (91.4)

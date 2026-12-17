@@ -1,0 +1,5 @@
+00bc2440	100.0	300	3	default	bool thiscall 4 floats-and-byte compare; order x,y,f,z matters
+00552780	89.9	900	14	default	Range::add via Array_ReserveAppend; this/entry regs swapped (esi/edi) - no order variant fixed it
+006cb5b0	100.0	240	4	default	Mat4 diagonal from float[4]; v[0] store must come first in source
+006fd3c0	100.0	600	8	default	loop with Elem** p = arr + i; out zeroing then loop
+00814970	64.6	900	20	default	placement-new emitter-like ctor; vtable/const-load store order not reproducible

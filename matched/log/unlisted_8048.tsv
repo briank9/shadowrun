@@ -1,0 +1,3 @@
+0048f490	100.0	0	1	default	Archive serialize header, sister 0048f3f0 with Serialize at vtable slot 6 (seconds not recorded)
+004a8b50	100.0	0	4	default	bounds expand: three min and three max float updates; compare form (x < mn) for the min arms (seconds not recorded)
+004b99f0	96.9	0	5	/O2 /Gy /EHsc /arch:SSE2	partial: SetCount with capacity grow; remaining diffs are loop rotation and data/capacity store order (seconds not recorded)

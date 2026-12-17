@@ -1,0 +1,5 @@
+00712c40	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 (default)	matched first try
+00836ca0	100.0	240	3	default	float temp load before vtable store
+008d8220	100.0	120	1	default	vector/scalar deleting dtor with cookie
+008df5d0	100.0	60	1	default	copy of 008d8220 with other dtor address
+008dbe90	31.1	600	12	default	ctor, load/store order differs; 400 random statement permutations swept

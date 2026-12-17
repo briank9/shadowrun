@@ -1,0 +1,5 @@
+00669cd0	37.6	600	6	default	pool Build: 0x946f element init loop (Init(0,0) + flag/0x80000000 stores) plus 0x9470 pointer table; register roles of this/zero/base still differ
+007f5670	100.0	600	6	default	factory: alloc 0x58, base Init(g_1959510), constant loaded before vptr store, zero stores volatile
+00815f90	93.1	600	6	default	factory 0x54 with base Init(g_19595c8); mov eax,1 hoisted above the volatile 0x44 zero store
+009db120	0.0	0	0	default	Wwise DestroyPool-family: not attempted, no file
+009db8f0	0.0	0	0	default	Wwise: not attempted, no file

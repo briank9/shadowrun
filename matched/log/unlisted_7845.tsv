@@ -1,0 +1,5 @@
+00499910	0.0	300	0	default	EH list-insert with try frame (push 0x497b30): not attempted, no file
+00499970	0.0	300	0	default	throw/alloc path with local exception object: no file, not attempted
+005043c0	89.0	240	8	default	ctor zeroing; constant load must follow first xorps; no better order found
+006be380	100.0	200	2	default	alloc 0x70 + sub ctor + vtable store
+00731680	0.0	600	9	default	vcall slot in eax vs edx and idx-after-push order differ; not solved

@@ -1,0 +1,5 @@
+00579230	100.0	0	2	default	vector deleting dtor (??_E), 16-byte element, Buf at +8
+00579750	100.0	0	2	default	vector deleting dtor (??_E), 32-byte element, Buf at +0x18
+005b6b90	0.0	0	0	default	std _Allocate-like with SyncQueue sister at 68%: best try 10.6% (scratch only)
+00602ed0	0.0	0	0	default	list erase-style loop with count decrement; not solved
+006330a0	0.0	0	0	default	stack-cookie function with a 0x21c frame and a 0x104 buffer call; not solved

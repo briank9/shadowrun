@@ -1,0 +1,3 @@
+00405340	100.0	0	2	default	Push(const int&): Resize(capacity+1) then store; 4-byte elem
+0046c8c0	100.0	0	2	default	Array<E4> operator= (void; ctor-element new[] with eh ctor call; else-branch under if(data))
+004d0010	100.0	0	2	default	ResizeKeep(n,keep) with 64-byte element, out-of-line element operator=

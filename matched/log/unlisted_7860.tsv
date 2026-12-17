@@ -1,0 +1,5 @@
+007c4c90	28.7	900	10	default	table[(x&0xffff)] 8-byte entry predicate; struct copy and zero compares order differs
+008070e0	100.0	300	4	default	factory alloc 0x50 + base ctor(global) + float/double consts; const loads before vtable store
+00809790	100.0	400	6	default	Init member returning this; float constant load hoisted before byte stores
+00823840	91.5	600	7	default	factory alloc 0x58; vtable store after float const load; compiler sinks vtable store
+0085c4d0	100.0	200	2	/O2 /Gy /EHsc /arch:SSE2 /MD	new BigObj(a,b,c,d) with heap alloc; same shape as sister 004bd830
