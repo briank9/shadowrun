@@ -1,0 +1,12 @@
+// STATUS: MATCH (automatch: twin of 0043b2e0)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <vector>
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+extern void* DAT_011e86d8;
+struct E { int a[1]; };
+template<> inline void std::allocator<E>::deallocate(E* p, size_t) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+typedef std::vector<E> M;
+
+// FUNCTION: 005d7960
+void Use(M& v, M::iterator w, unsigned int n, const E& r) { v.insert(w, n, r); }

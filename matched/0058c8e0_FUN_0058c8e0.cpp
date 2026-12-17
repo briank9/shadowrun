@@ -1,0 +1,13 @@
+// STATUS: MATCH (automatch: twin of 00608420)
+struct Vec3i {
+  int x, y, z;
+  Vec3i* CopyFrom(const Vec3i* p);
+};
+
+// FUNCTION: 0058c8e0
+Vec3i* Vec3i::CopyFrom(const Vec3i* p) {
+  x = p->x;
+  y = p->y;
+  z = p->z;
+  return this;
+}

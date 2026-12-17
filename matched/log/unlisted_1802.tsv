@@ -1,0 +1,5 @@
+00b9fc4c	100.0	0	1	default	automatch: template bswap
+00b9fc63	100.0	0	1	default	automatch: template bswap
+00ba0ee4	100.0	0	3	/O1 /Gy /EHsc /arch:SSE2	automatch: template ret1
+00ba145c	100.0	0	3	/O1 /Gy /EHsc /arch:SSE2	automatch: template ret1
+00ba16f5	100.0	0	3	/O1 /Gy /EHsc /arch:SSE2	automatch: template ret1

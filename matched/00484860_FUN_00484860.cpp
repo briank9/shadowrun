@@ -1,0 +1,14 @@
+// STATUS: MATCH (automatch: template stores)
+struct S {
+    int f_0;
+    int f_4;
+    S* FUN_00484860();
+};
+
+// FUNCTION: 00484860
+S* S::FUN_00484860()
+{
+    f_0 = 0;
+    f_4 = 0;
+    return this;
+}

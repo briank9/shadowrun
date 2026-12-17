@@ -1,0 +1,13 @@
+// STATUS: MATCH (automatch: template stores)
+extern char g_ref_0_0;
+struct S {
+    void* f_0;
+    S* FUN_00988230();
+};
+
+// FUNCTION: 00988230
+S* S::FUN_00988230()
+{
+    f_0 = &g_ref_0_0;
+    return this;
+}

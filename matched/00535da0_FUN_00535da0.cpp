@@ -1,0 +1,14 @@
+// STATUS: MATCH (automatch: twin of 004ec080)
+struct InitObj {
+  void* a;
+  void* b;
+  void Reset();
+  InitObj* InitWithParam(void* p);
+};
+// FUNCTION: 00535da0
+InitObj* InitObj::InitWithParam(void* p) {
+  a = p;
+  b = 0;
+  Reset();
+  return this;
+}

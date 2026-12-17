@@ -1,0 +1,9 @@
+// STATUS: MATCH (automatch: template fwdstd)
+// FLAGS: /O1 /Gy /EHsc /arch:SSE2
+void __stdcall Callee(int);
+
+// FUNCTION: 00ba1418
+void FUN_00ba1418(int a)
+{
+    Callee(a);
+}

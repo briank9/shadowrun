@@ -1,0 +1,12 @@
+// STATUS: MATCH (automatch: template setter)
+struct S {
+    char pad_0[0x18];
+    int f_18;
+    void FUN_0070c250(int);
+};
+
+// FUNCTION: 0070c250
+void S::FUN_0070c250(int a0)
+{
+    f_18 = a0;
+}

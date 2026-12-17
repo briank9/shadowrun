@@ -1,0 +1,24 @@
+// STATUS: MATCH (automatch: template stores)
+struct S {
+    char pad_0[0x18];
+    int f_18;
+    int f_1c;
+    int f_20;
+    int f_24;
+    char pad_28[0x4];
+    char f_2c;
+    char f_2d;
+    S* Havok_FUN_00a91540();
+};
+
+// FUNCTION: 00a91540
+S* S::Havok_FUN_00a91540()
+{
+    f_2c = 0;
+    f_2d = 0;
+    f_18 = 0;
+    f_1c = 0;
+    f_20 = 0;
+    f_24 = 0;
+    return this;
+}

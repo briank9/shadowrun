@@ -1,0 +1,11 @@
+// STATUS: MATCH (automatch: template iteq)
+struct S {
+    int* f_0;
+    bool FUN_00938e90(const S&) const;
+};
+
+// FUNCTION: 00938e90
+bool S::FUN_00938e90(const S& r) const
+{
+    return f_0 == r.f_0;
+}

@@ -1,0 +1,11 @@
+// STATUS: MATCH (automatch: twin of 00bd9280)
+struct Vec2 {
+    unsigned int x, y;
+    Vec2* FUN_004cc580(const Vec2* src);
+};
+// FUNCTION: 004cc580
+Vec2* Vec2::FUN_004cc580(const Vec2* src) {
+    x = src->x;
+    y = src->y;
+    return this;
+}

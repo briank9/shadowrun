@@ -1,0 +1,5 @@
+00ee1db0	100.0	0	1	default	automatch: staticinit ctor
+00ee2800	100.0	0	1	default	automatch: staticinit ctor
+00ee2fe0	100.0	0	1	default	automatch: staticinit ctor
+00412180	100.0	0	1	default	automatch: template uninit_copy
+00415030	100.0	0	1	default	automatch: template uninit_copy

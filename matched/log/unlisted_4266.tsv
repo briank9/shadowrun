@@ -1,0 +1,5 @@
+005a3c40	100.0	0	1	default	automatch: template vecsize
+005a3d20	100.0	0	1	default	automatch: template vcallwrap
+005a3e90	100.0	0	1	default	automatch: template construct
+005a40a0	100.0	0	1	default	automatch: template vcallwrap
+005a40c0	100.0	0	1	default	automatch: template vcallwrap

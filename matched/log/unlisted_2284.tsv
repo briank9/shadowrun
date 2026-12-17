@@ -1,0 +1,5 @@
+009d2310	100.0	0	1	default	automatch: twin of 00407db0
+009d2e50	100.0	0	2	/O1 /Gy /EHsc /arch:SSE2	automatch: template memvforward
+009d2e60	100.0	0	2	/O1 /Gy /EHsc /arch:SSE2	automatch: template memvforward
+009d3490	100.0	0	2	/O1 /Gy /EHsc /arch:SSE2	automatch: template memvforward
+009d3720	100.0	0	1	default	automatch: template retconst

@@ -1,0 +1,5 @@
+007703e0	100.0	0	1	default	automatch: template itdiff
+00771ec0	100.0	0	1	default	automatch: template fieldeq
+00771f80	100.0	0	1	default	automatch: twin of 00609ec0
+00771f90	100.0	0	1	default	automatch: template itdiff
+007782e0	100.0	0	1	default	automatch: template stores

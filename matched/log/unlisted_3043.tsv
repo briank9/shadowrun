@@ -1,0 +1,5 @@
+0066a440	100.0	0	1	default	automatch: template testzero
+0066b2c0	100.0	0	1	default	automatch: template testzero
+00670630	100.0	0	1	default	automatch: template cmpconst
+00672070	100.0	0	1	default	automatch: twin of 004ef2d0
+00672d70	100.0	0	1	default	automatch: template retstruct

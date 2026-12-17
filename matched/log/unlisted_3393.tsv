@@ -1,0 +1,5 @@
+00586070	100.0	0	1	default	automatch: template fieldeq
+00586090	100.0	0	1	default	automatch: template fieldeq
+00586190	100.0	0	1	default	automatch: twin of 00609ec0
+00586b20	100.0	0	1	default	automatch: template retstruct2
+00588da0	100.0	0	1	default	automatch: twin of 00609ec0

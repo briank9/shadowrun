@@ -1511,3 +1511,26 @@ TOOLS
 - Dead ends: 00581820 callee-saved after CSE; 006f7490 if-converted diamond; 00836a70 `mov ecx,[eax]; test` vs `cmp`;
   00b92332 /O1 epilogue placement; 00a1288c strsafe (older lib?); 00691940 CFG layout; 0077eef0, 0087d080, 00941ac0 SSE2;
   0078ce90, 0090efd0 swaps; 0087f300/0087f7d0 Make() arg vs vptr; 009757f0 SetCount(0) family; 005daad0; 0086e480.
+
+## LESSONS FROM CONTRIBUTOR PRs #382-#384 (jar311, near_178-192: 18 matched)
+- /O1 WString append: Tn(...) / load the length early, before `_vscwprintf`.
+- `{ Handle& q = state.h; q = s.h; }` delays a lea until after the field stores. Split an EH member (a separate
+  sub-object) so a body store lands after the `state = 0` EH store.
+- Nested call as argument `ev->Set(t->Make(...))` plus a named copy `void* pfo = fo` fixed SyncWorldState scheduling.
+- A byte flag stored before an add: `unsigned char* pf = &flag; *pf = 1;` before `count += ...`.
+- A nested `slots.clear()` between two bool stores fixes vptr load order. Resize copy form: `T& d = nd[c]; d = data[c];`.
+- A u64 with the tag in the high dword: read it with a Hi() accessor.
+
+## LESSONS FROM CONTRIBUTOR PR #391 (Bryman360, near_171-177)
+- 2-bit state bitfield test `and ecx,0xc0; cmp cl,0x80` = a signed `int state:2` compared with -2 (004f7580).
+- /O1 strength reduction takes the IV base from the last address in the FIRST statement of the loop body: put an
+  anchor first (`Data s = rec + 11;`); sink subsets of which fields use a BE16 read macro (00bb5018).
+- Inlined temp stores scheduled before an unrelated load: `__declspec(noalias)` on the out-of-line callee that gets the
+  temp's address (List::Buynode, 00785eb0).
+- /O1: Tn must be __forceinline; `*clipped = Tn((int)((flags & 0x10) != 0));` (the int cast matters);
+  `wchar_t c = *p; _ReadWriteBarrier(); if (!c || ...)` keeps `movzx; test ax,ax` + a fresh reload (00ba9d18).
+- `push <addr>` of an atexit dtor thunk in an XUI singleton = a real function-local `static T s;` with inline
+  ctor/dtor (00b77e62).
+- Copy matched sisters first (008e20e0 from 008dc5d0); `*Tn(next1) = next1[-1];` fixed a hand-written insertion sort
+  (00839500 - not std::_Insertion_sort).
+- Dead ends: 004feb40 SSE2 cross roles; 004509b0; 00648e40; 00bc4cc0, 008d58b0 SSE2 matrix roles.

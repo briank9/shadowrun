@@ -1,0 +1,5 @@
+00959a10	100.0	0	1	default	automatch: template cmpconst
+0097d500	100.0	0	1	default	automatch: template stores
+0098b190	100.0	0	1	default	automatch: template setter
+0098bc80	100.0	0	1	default	automatch: twin of 005cd330
+0098bf00	100.0	0	1	default	automatch: twin of 004025b0

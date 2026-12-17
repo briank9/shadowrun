@@ -1,0 +1,5 @@
+00bcdf20	100.0	0	1	default	automatch: template retstruct2
+00bcdf30	100.0	0	1	default	automatch: template retstruct2
+00bd5c30	100.0	0	1	default	automatch: template itdiff
+00bd5c40	100.0	0	1	default	automatch: template itdiff
+00bd5ef0	100.0	0	1	default	automatch: template fieldeq

@@ -1,0 +1,5 @@
+0086a180	100.0	0	1	default	automatch: template iteq
+0086a300	100.0	0	1	default	automatch: template iteq
+0086a3c0	100.0	0	1	default	automatch: template itadd
+0086a430	100.0	0	1	default	automatch: template itadd
+0086ac20	100.0	0	1	default	automatch: template stdcdecl2

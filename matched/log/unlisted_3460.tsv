@@ -1,0 +1,5 @@
+007d1990	100.0	0	1	default	automatch: template fieldeq
+007d19a0	100.0	0	1	default	automatch: template fieldeq
+007d4b30	100.0	0	1	default	automatch: template retstruct2
+007da200	100.0	0	1	default	automatch: template itdiff
+007da460	100.0	0	1	default	automatch: twin of 00609ec0

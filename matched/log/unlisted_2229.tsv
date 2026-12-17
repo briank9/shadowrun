@@ -1,0 +1,5 @@
+00658990	100.0	0	1	default	automatch: template advance
+00658e30	100.0	0	1	default	automatch: template memberjmp
+006591d0	100.0	0	1	default	automatch: template stores
+00659330	100.0	0	1	default	automatch: template ptrjmp
+00659340	100.0	0	1	default	automatch: template ptrjmp

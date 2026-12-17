@@ -1,0 +1,5 @@
+007fff10	100.0	0	1	default	automatch: twin of 00471360
+007fff60	100.0	0	1	default	automatch: twin of 0046d800
+007fff80	100.0	0	1	default	automatch: twin of 00471360
+008014d0	100.0	0	1	default	automatch: template floatcopy
+0080d3f0	100.0	0	1	default	automatch: template vcallwrap

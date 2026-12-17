@@ -1,0 +1,5 @@
+00476820	100.0	0	1	default	automatch: twin of 00489070
+00476b30	100.0	0	1	default	automatch: template testzero
+0047c140	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	automatch: twin of 00b41d60
+00480760	100.0	0	1	default	automatch: template testzero
+00480830	100.0	0	1	default	automatch: template listnext

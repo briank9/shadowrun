@@ -1,0 +1,5 @@
+00bd8e20	100.0	0	1	default	automatch: template getteradd
+00bd96e0	100.0	0	1	default	automatch: template cmpconst
+00bda560	100.0	0	1	default	automatch: template setter
+00bdd030	100.0	0	1	default	automatch: twin of 00bd9140
+00bef3c0	100.0	0	1	default	automatch: twin of 00bd9140

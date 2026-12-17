@@ -1,0 +1,12 @@
+// STATUS: MATCH (automatch: twin of 0060ebf0)
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+extern unsigned long g_tls_index_595050;
+struct PoolOwner {
+    void FreeBlock(int p, unsigned short code_len, int code);
+};
+// FUNCTION: 00ab8a90
+void Havok_FUN_00ab8a90(int param_1)
+{
+    PoolOwner* o = (PoolOwner*)TlsGetValue(g_tls_index_595050);
+    o->FreeBlock(param_1, *(unsigned short*)(param_1 + 4), 0x2d);
+}

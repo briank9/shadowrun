@@ -1,0 +1,12 @@
+// STATUS: MATCH (automatch: template indexbig)
+struct E { int b[8]; };
+struct S {
+    E* f_0;
+    E* FUN_00484730(int);
+};
+
+// FUNCTION: 00484730
+E* S::FUN_00484730(int i)
+{
+    return &f_0[i];
+}

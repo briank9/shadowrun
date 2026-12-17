@@ -1,0 +1,24 @@
+// STATUS: MATCH (automatch: twin of 00408c10)
+#include <string.h>
+#pragma intrinsic(memset)
+struct TaggedRec {
+    int kind; int tag; int z8; int count; void* ptr;
+};
+extern void __cdecl Rec_Fill(void* p, int zero, int n);
+static __declspec(noinline) void Rec_Init(TaggedRec* r, int t) { memset(r, 0, 0x14); r->kind = 0x14; r->tag = t; }
+// FUNCTION: 0042f8a0
+static __declspec(noinline) void FUN_0042f8a0(TaggedRec* r, void* p, int n) {
+    r->ptr = p;
+    Rec_Fill(p, 0, n);
+    r->count = n;
+}
+
+struct Data {
+    int f0;
+};
+static void Helper(TaggedRec* self, Data* p) {
+    Rec_Init(self, 0x22);
+    FUN_0042f8a0(self, p, 0x4);
+    p->f0 = 0;
+}
+void Caller(TaggedRec* s, Data* p) { Helper(s, p); }

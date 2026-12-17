@@ -1,0 +1,5 @@
+005d65d0	100.0	0	1	default	automatch: template vecsize
+005d65f0	100.0	0	1	default	automatch: twin of 0058be40
+005d7130	100.0	0	1	default	automatch: template construct
+005d93e0	100.0	0	1	default	automatch: template vcallwrap
+005d9400	100.0	0	1	default	automatch: template vcallwrap

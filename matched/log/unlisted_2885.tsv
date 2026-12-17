@@ -1,0 +1,5 @@
+00b76d2e	100.0	0	4	/O1 /Gy /EHsc /arch:SSE2	automatch: template stores
+00b78a54	100.0	0	1	default	automatch: twin of 00408300
+00b7beb8	100.0	0	1	default	automatch: template pushaddr
+00b7bf1a	100.0	0	1	default	automatch: template pushaddr
+00b7bf76	100.0	0	1	default	automatch: template pushaddr

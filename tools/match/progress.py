@@ -3,6 +3,7 @@
 
 Usage: python3 -I tools/match/progress.py [--all]     (--all: recompile every file, not only changed ones)
        python3 -I tools/match/progress.py --files matched/a.cpp ...   (commit-time update: only these files)
+       python3 -I tools/match/progress.py --files-from list.txt       (same, for long lists)
 
 Scope = every function in src/Shadowrun_exe_functions.tsv, including the Havok and Wwise libraries (in scope since
 Dec 16: the port needs them; LIB below only labels them), except compiler-generated EH funclets (Unwind@/Catch@,
@@ -54,8 +55,31 @@ def main():
     only = None
     if '--files' in sys.argv:
         only = {os.path.normpath(f).replace(os.sep, '/') for f in sys.argv[sys.argv.index('--files') + 1:]}
+    if '--files-from' in sys.argv:            # same as --files, list read from a file (one path per line)
+        lst = sys.argv[sys.argv.index('--files-from') + 1]
+        only = {os.path.normpath(l.strip()).replace(os.sep, '/') for l in open(lst) if l.strip()}
     old = load_status()
     files = sorted(glob.glob(os.path.join(ROOT, 'matched/*.cpp')) + glob.glob(os.path.join(ROOT, 'matched/*.c')))
+    # many files to (re)score: compile them ~30 per cl call with check_many (check.py's own scoring, verified
+    # identical to check.py); SR_BATCH=0 turns this off
+    def _rel(p):
+        return os.path.relpath(p, ROOT).replace(os.sep, '/')
+    def _stale(p):
+        r = _rel(p)
+        if only is not None and r not in only:
+            return False
+        if force or r not in old:
+            return True
+        try:
+            return old[r][0]['hash'] != hashlib.sha1(open(p, 'rb').read()).hexdigest()[:12]
+        except FileNotFoundError:
+            return False
+    need = [p for p in files if _stale(p)]
+    pre = {}
+    if len(need) > 40 and os.environ.get('SR_BATCH', '1') != '0':
+        import check_many
+        need = [p for p in need if not ASM.search(open(p, errors='replace').read())]
+        pre = check_many.run(need)
     def one(path):
         rel = os.path.relpath(path, ROOT).replace(os.sep, '/')   # status.tsv keys use '/', also on Windows
         if only is not None and rel not in only:
@@ -70,7 +94,7 @@ def main():
         # a near miss must never round up to 100.0 (99.97% of a 4 KB function is one wrong byte, not a match)
         return [{'file': rel, 'hash': h, 'address': f'{va:08x}', 'name': name,
                  'score': '0.0' if asm else f'{sc if sc == 100.0 else min(sc, 99.9):.1f}', 'bytes': str(el)}
-                for va, name, _, sc, _, el in check(path, quiet=True)]
+                for va, name, _, sc, _, el in (pre[path] if path in pre else check(path, quiet=True))]
     with ThreadPoolExecutor(int(os.environ.get('SR_JOBS', '10'))) as ex:
         rows = [r for rs in ex.map(one, files) for r in rs]
     with open(STATUS, 'w', newline='') as f:

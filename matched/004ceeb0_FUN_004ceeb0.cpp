@@ -1,0 +1,17 @@
+// STATUS: MATCH (automatch: twin of 00404920)
+// FUN_004ceeb0: frees the pointer at this+0x08 when it is non-null.
+void __stdcall Mem_FreeOrRelease(void* ptr, void* owner);
+extern void* DAT_011e86d8;
+
+struct Obj {
+  char pad_0[0x8];
+  void* field_08;
+  void FUN_004ceeb0();
+};
+
+// FUNCTION: 004ceeb0
+void Obj::FUN_004ceeb0() {
+  if (field_08 != 0) {
+    Mem_FreeOrRelease(field_08, DAT_011e86d8);
+  }
+}

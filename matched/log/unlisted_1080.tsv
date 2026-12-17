@@ -1,0 +1,5 @@
+00b8f206	100.0	0	1	default	automatch: twin of 00a50040
+00b976e8	100.0	0	2	/O1 /Gy /EHsc /arch:SSE2	automatch: template incfield
+00b98e77	100.0	0	1	default	automatch: twin of 005851c0
+00b99901	100.0	0	1	default	automatch: twin of 007c10d0
+00b99905	100.0	0	1	default	automatch: template getter

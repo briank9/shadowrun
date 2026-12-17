@@ -1,0 +1,5 @@
+006f77f0	100.0	0	1	default	automatch: template vecsize
+006f7c80	100.0	0	1	default	automatch: template floatcopy
+006f8550	100.0	0	1	default	automatch: template construct
+006fb840	100.0	0	1	default	automatch: twin of 00509de0
+006fb8e0	100.0	0	1	default	automatch: twin of 00509de0

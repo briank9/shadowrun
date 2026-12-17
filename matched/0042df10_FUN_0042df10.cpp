@@ -1,0 +1,15 @@
+// STATUS: MATCH (automatch: twin of 00409420)
+struct Obj {
+  char pad_0[0x48];
+  int field_48;
+  int field_4c;
+  int FUN_0042df10();
+};
+
+// FUNCTION: 0042df10
+int Obj::FUN_0042df10() {
+  if (field_48 == 0 && field_4c == (int)0x80000000) {
+    return 1;
+  }
+  return 0;
+}

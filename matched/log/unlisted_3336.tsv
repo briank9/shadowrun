@@ -1,0 +1,5 @@
+00b6f0b0	100.0	0	1	default	automatch: template vcallarg
+00b6fb70	100.0	0	1	default	automatch: template vcallarg
+00b6fb80	100.0	0	1	default	automatch: template vcallarg
+00b745ff	100.0	0	4	/O1 /Gy /EHsc /arch:SSE2	automatch: template stores
+00b74969	100.0	0	3	/O1 /Gy /EHsc /arch:SSE2	automatch: template thisstd

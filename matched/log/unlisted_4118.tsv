@@ -1,0 +1,5 @@
+008485d0	100.0	0	1	default	automatch: template itadd
+00848930	100.0	0	1	default	automatch: template iteq
+00848990	100.0	0	1	default	automatch: template iteq
+00848ab0	100.0	0	1	default	automatch: template itadd
+00849090	100.0	0	1	default	automatch: template stdcdecl2

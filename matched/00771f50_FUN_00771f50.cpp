@@ -1,0 +1,10 @@
+// STATUS: MATCH (automatch: twin of 004e8df0)
+struct Class_SetHandle_Obj {
+    int value;
+    Class_SetHandle_Obj* FUN_00771f50(int v);
+};
+// FUNCTION: 00771f50
+Class_SetHandle_Obj* Class_SetHandle_Obj::FUN_00771f50(int v) {
+    value = v;
+    return this;
+}

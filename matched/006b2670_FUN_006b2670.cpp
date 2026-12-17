@@ -1,0 +1,16 @@
+// STATUS: MATCH (automatch: template retstruct2)
+struct R { int v; R(const R& o) : v(o.v) {} };
+struct T {
+    R f_0;
+};
+struct S {
+    char pad_0[0x4];
+    T* f_4;
+    R FUN_006b2670() const;
+};
+
+// FUNCTION: 006b2670
+R S::FUN_006b2670() const
+{
+    return f_4->f_0;
+}

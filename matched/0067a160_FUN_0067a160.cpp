@@ -1,0 +1,14 @@
+// STATUS: MATCH (automatch: twin of 0067a1a0)
+struct FlushHost {
+    void BitWriter_Flush32(int);
+    void FUN_0067a160(int p);
+};
+
+// FUNCTION: 0067a160
+void FlushHost::FUN_0067a160(int p)
+{
+    BitWriter_Flush32(p);
+    BitWriter_Flush32(p + 4);
+    BitWriter_Flush32(p + 8);
+    BitWriter_Flush32(p + 0xc);
+}
