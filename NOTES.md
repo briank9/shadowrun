@@ -443,7 +443,9 @@ bool, while(!done) and for(;;) all rotate. Adapt the idea (a memory-resident str
   - "One register off" with the out pointer in eax = by-value struct return via hidden pointer (hkBool, 1-/4-byte structs).
   - `test ah,0x44; jnp` = source used `!=`; swapped first compare operands = `x < 0` vs `x > 0`.
 - Twin search 2026-12-17: `similar.py --batch --lo 30 --min-sim 90` finds only 10 partial/sister pairs; cloning gave
-  1 MATCH (0051e120) + 4 big improvements. Partial twins are nearly exhausted; automatch --methods twin --retry run after.
+  4 big improvements, no new MATCH. GOTCHA: sister files may write `// FUNCTION: 0x<addr>`; replace that form too, or
+  check.py silently scores the sister (a fake MATCH on 0051e120 was reverted). automatch --methods twin --retry found
+  no new exact twins. Partial twins are nearly exhausted.
 
 ### Research backlog (not started; ranked by expected payoff)
 1. **Wwise build fingerprint.** Wwise operator!= and memory-operand vcalls are the largest blocked group (agents log 0.0).
