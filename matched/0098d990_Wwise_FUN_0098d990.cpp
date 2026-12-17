@@ -1,13 +1,12 @@
-// STATUS: 37.0% partial (cl 13.10.3077, /O2 /Gy; was 3.7%)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-typedef int (__stdcall *FnW)(int, unsigned, unsigned, int, int);
-extern FnW g_198b14c;
-struct Out98 { int v; };
-
+extern "C" __declspec(dllimport) void* __stdcall CreateThread(
+    void* attr, unsigned long stackSize, void* startAddr, void* param,
+    unsigned long flags, unsigned long* threadId);
 // FUNCTION: 0098d990
-int __cdecl Wwise_FUN_0098d990(unsigned a, unsigned b, int c, Out98* out) {
-  int r = g_198b14c(0, a, b, c ? 4 : 0, 0);
-  out->v = r;
-  return (r == 0) ? 2 : 1;
+int __cdecl Wwise_CreateThread(void* startAddr, void* param, unsigned long stackSize, bool suspended, void** outHandle) {
+    void* h = CreateThread(0, stackSize, startAddr, param, suspended ? 4UL : 0UL, 0);
+    *outHandle = h;
+    return h ? 1 : 2;
 }
