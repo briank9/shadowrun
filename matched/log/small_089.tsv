@@ -1,0 +1,18 @@
+00959560	100.0	2	1	default	__fastcall dummy edx; vtable slot 0x22c loaded into eax then jmp
+0098873e	0.0	0	0	-	linker delay-load thunk (mov eax,imm; jmp helper); nothing written
+00b7df70	100.0	1	1	default	stdcall dword at +0x34
+00b8da11	100.0	1	1	/O1 /Gy	push 1; push [ecx]; call; ret
+00b9fa8b	100.0	1	1	default	stdcall dword at +4
+00408300	100.0	1	1	default	store vftable then tail jmp base
+0042ffd0	100.0	1	1	default	store this to global; xor eax,eax; ret 8
+00441d10	100.0	1	1	default	store this to global then tail jmp
+0045c750	100.0	1	1	default	stdcall add dword [p+8],1
+0045cb60	100.0	1	1	default	stdcall add dword [p+4],1
+00480720	100.0	1	1	default	global dword = 0
+004a3b10	100.0	1	1	/Od	empty thiscall keeps ebp frame and this slot
+004e8df0	100.0	1	1	default	mov eax,ecx; store arg; ret 4
+0051de40	100.0	1	1	default	dword at +0xa8 = 0
+00541000	100.0	1	1	default	add ecx,0x440; jmp member
+00565710	100.0	1	1	default	add ecx,0xd4; jmp member
+00582070	100.0	1	1	default	dllimport SetEvent([ecx+0x1c])
+00590e20	100.0	1	1	default	dword at +0x118 = 0

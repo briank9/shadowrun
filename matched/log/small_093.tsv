@@ -1,0 +1,13 @@
+007506d0	100.0	1	1	default	byte at this+0xe2 = 0 then tail base
+0077bc40	100.0	1	1	default	byte at this+0x218 = 1 then tail helper
+0079cee0	100.0	90	3	default	thiscall virtual slot 0x40 with args (0, 0)
+00802480	100.0	1	1	default	if byte+0x28 != 0 tail base else ret
+0090e1f0	100.0	1	1	default	return dword at this+0xb0 == 0
+0093f180	100.0	1	1	default	stdcall loads this from stack then helper
+00959570	100.0	1	1	default	return byte at this+0xcfc == 0
+00b8098e	100.0	1	1	default	return global count > 0
+00b98c52	100.0	1	1	/O1 /Gy	if hook nonzero jmp hook
+00bab604	100.0	1	1	default	store arg at this+0x60 return 0
+00bb2f1b	100.0	1	1	/O1 /Gy	inc dword at arg+0x10 return 0
+00bb3e7b	100.0	1	1	default	stdcall circular list next=prev=self
+00428ce0	100.0	1	1	default	stdcall InitCS(this) return this
