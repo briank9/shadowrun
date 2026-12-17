@@ -1,0 +1,13 @@
+00b73bf0	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b08c]) DINPUT8.DLL::DirectInput8Create; out of scope, nothing to write
+00b73bf6	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198ba10]) XINPUT1_3.DLL::Ordinal_3; out of scope, nothing to write
+00b73bfc	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198ba0c]) XINPUT1_3.DLL::Ordinal_2; out of scope, nothing to write
+00b73c02	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b984]) WSOCK32.DLL::Ordinal_9; out of scope, nothing to write
+00b73c08	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b988]) WSOCK32.DLL::Ordinal_111; out of scope, nothing to write
+00b73c0e	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b98c]) WSOCK32.DLL::Ordinal_3; out of scope, nothing to write
+00b73c14	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b990]) WSOCK32.DLL::Ordinal_23; out of scope, nothing to write
+00b73c1a	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b994]) WSOCK32.DLL::Ordinal_16; out of scope, nothing to write
+00b73c20	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b998]) WSOCK32.DLL::Ordinal_19; out of scope, nothing to write
+00b73c26	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b9cc]) WSOCK32.DLL::Ordinal_4; out of scope, nothing to write
+00b73c2c	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b9c8]) WSOCK32.DLL::Ordinal_52; out of scope, nothing to write
+00b73c32	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b980]) WSOCK32.DLL::Ordinal_10; out of scope, nothing to write
+00b73c38	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b9c0]) WSOCK32.DLL::Ordinal_101; out of scope, nothing to write

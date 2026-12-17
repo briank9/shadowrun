@@ -1,0 +1,17 @@
+00a3c006	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198bb40]) D3DX9_31.DLL::D3DXGetPixelShaderProfile; out of scope, nothing to write
+00a3c00c	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198bb3c]) D3DX9_31.DLL::D3DXCreateEffect; out of scope, nothing to write
+00a3c012	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198bb38]) D3DX9_31.DLL::D3DXCreateEffectCompilerFromFileA; out of scope, nothing to write
+00a3c018	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198bb34]) D3DX9_31.DLL::D3DXMatrixPerspectiveLH; out of scope, nothing to write
+00a3c024	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198bb2c]) D3DX9_31.DLL::D3DXMatrixOrthoLH; out of scope, nothing to write
+00a3c02a	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198bb28]) D3DX9_31.DLL::D3DXMatrixTranslation; out of scope, nothing to write
+00a3c030	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198bb24]) D3DX9_31.DLL::D3DXMatrixScaling; out of scope, nothing to write
+00a3c036	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198bb20]) D3DX9_31.DLL::D3DXMatrixTransformation2D; out of scope, nothing to write
+00a3c03c	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198bb1c]) D3DX9_31.DLL::D3DXSHAdd; out of scope, nothing to write
+00a3c042	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198bb18]) D3DX9_31.DLL::D3DXSHEvalDirectionalLight; out of scope, nothing to write
+00a3c048	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198bb10]) D3DX9_31.DLL::D3DXMatrixTranspose; out of scope, nothing to write
+00a3c04e	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198bb0c]) D3DX9_31.DLL::D3DXMatrixMultiply; out of scope, nothing to write
+00a3c054	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198bb08]) D3DX9_31.DLL::D3DXPlaneTransform; out of scope, nothing to write
+00a3c060	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198bb00]) D3DX9_31.DLL::D3DXGetShaderVersion; out of scope, nothing to write
+00a3c066	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198bafc]) D3DX9_31.DLL::D3DXSaveSurfaceToFileA; out of scope, nothing to write
+00a3c06c	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198baf8]) D3DX9_31.DLL::D3DXFloat32To16Array; out of scope, nothing to write
+00a3c072	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198baf4]) D3DX9_31.DLL::D3DXPlaneIntersectLine; out of scope, nothing to write

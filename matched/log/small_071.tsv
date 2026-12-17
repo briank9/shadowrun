@@ -1,0 +1,20 @@
+00b73c3e	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b9bc]) WSOCK32.DLL::Ordinal_115; out of scope, nothing to write
+00b73c44	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b9b8]) WSOCK32.DLL::Ordinal_57; out of scope, nothing to write
+00b73c4a	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b9b4]) WSOCK32.DLL::Ordinal_13; out of scope, nothing to write
+00b73c50	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b9b0]) WSOCK32.DLL::Ordinal_2; out of scope, nothing to write
+00b73c56	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b9ac]) WSOCK32.DLL::Ordinal_21; out of scope, nothing to write
+00b73c5c	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b9a8]) WSOCK32.DLL::Ordinal_11; out of scope, nothing to write
+00b73c62	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b9c4]) WSOCK32.DLL::Ordinal_15; out of scope, nothing to write
+00b73c68	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b9a4]) WSOCK32.DLL::Ordinal_1; out of scope, nothing to write
+00b73c6e	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b9a0]) WSOCK32.DLL::Ordinal_151; out of scope, nothing to write
+00b73c74	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b99c]) WSOCK32.DLL::Ordinal_18; out of scope, nothing to write
+00b75c98	100.0	0	0	-	already MATCH on main (verified via status.tsv), nothing to do
+00b75fc2	100.0	0	0	-	already MATCH on main (verified via status.tsv), nothing to do
+00b8099a	100.0	0	0	-	already MATCH on main (verified via status.tsv), nothing to do
+00b80e1d	100.0	0	0	-	already MATCH on main (verified via status.tsv), nothing to do
+00b85b0d	100.0	0	0	-	already MATCH on main (verified via status.tsv), nothing to do
+00b88d8e	100.0	0	0	-	already MATCH on main (verified via status.tsv), nothing to do
+00ba42d8	100.0	0	0	-	already MATCH on main (verified via status.tsv), nothing to do
+00bd7f10	100.0	0	0	-	already MATCH on main (verified via status.tsv), nothing to do
+00bd80a6	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b404]) MSVCR80.DLL::wcsncpy; out of scope, nothing to write
+00bd80f4	0.0	0	0	-	linker/IAT import thunk (jmp dword ptr [0x198b414]) MSVCR80.DLL::ceil; out of scope, nothing to write
