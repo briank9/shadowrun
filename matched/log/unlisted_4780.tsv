@@ -1,0 +1,5 @@
+00b777e6	100.0	300	3	/O1 /Gy	thiscall: zero/one fields, returns this (eax kept)
+00b8266f	100.0	120	2	/O1 /Gy	out=0; if (f4) Callee(f4,out) stdcall callee
+00b881f4	100.0	200	3	/O2 /Gy /arch:IA32	float add into this from o, returns this (x87)
+00bc6450	28.6	600	4	default	vtable ctor with 5 zeros: orig keeps this in ecx, zero in eax; compiler copies this; not reproduced
+00bc6be0	100.0	10	0	default	existing file, verified

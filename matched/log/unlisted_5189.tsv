@@ -1,0 +1,5 @@
+00b71f70	100.0	0	0	default	pre-matched twin of 0060a270 (already 100)
+00b72090	100.0	0	0	default	pre-matched Havok (already 100)
+00b7faf1	100.0	0	1	/O2 /Gy /EHsc	x87 4-float setter F4::Set(a,b,c,d) returning *this; no SSE2 needed; MATCH
+00b883e5	100.0	0	0	/O2 /Gy /EHsc	same shape as 00b7faf1 (identical asm); MATCH
+00ba6ac8	100.0	0	5	/O1 /Gy	int 4-field setter I4::Set returning *this; /O1 gives the register order; MATCH

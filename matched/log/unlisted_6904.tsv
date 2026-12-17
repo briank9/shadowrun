@@ -1,0 +1,5 @@
+00a3ed50	100.0	0	0	default	pre-existing match, not touched
+00a3efa0	100.0	0	0	default	pre-existing match, not touched
+00a4cc20	100.0	0	0	default	
+00a50d50	75.5	0	0	default	Thing ctor; vtable store must come after flag/word stores (novtable middle class needed)
+00a59190	100.0	0	0	default	pre-existing match, not touched

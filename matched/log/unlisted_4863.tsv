@@ -1,0 +1,5 @@
+00bc3490	38.5	0	0	default	stdcall forwarder (P2*, int); original keeps x in esi across call
+00bc34b0	38.5	0	0	default	same shape as 00bc3490, other callee; same partial
+00bc3f20	38.5	0	0	default	same shape as 00bc3490, other callee; same partial
+00bc5ea0	100.0	0	0	default	already matched (automatch); verified by check.py
+00bcf4b0	100.0	0	0	default	thiscall vcall slot 18 with stdcall-style this push via function pointer; MATCH

@@ -1,0 +1,5 @@
+00490c30	100.0	0	2	default	from scratch: VirtualAlloc(0,0x10000,0x3000,4) wrapper with 3 zero stores (c,a,b) and explicit return 0 on null; MATCH
+0049de90	100.0	0	0	default	pre-matched twin of 0090e820 (already 100)
+004b70a0	100.0	0	0	default	pre-matched twin of 008fdf40 (already 100)
+004b93e0	100.0	0	1	default	from scratch: stdcall-import GetQuad(g) then 4 out-pointer stores; MATCH
+004be340	100.0	0	0	default	pre-matched (already 100)

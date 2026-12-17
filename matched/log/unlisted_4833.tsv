@@ -1,0 +1,5 @@
+00b87ef1	56.0	0	0	/O1 /Gy	stdcall vtable wrapper slot 15; float arg order differs under /O1
+00b87f30	56.0	0	0	/O1 /Gy	stdcall vtable wrapper slot 18; float arg order differs under /O1
+00b8fd59	57.1	0	0	default	range check then thiscall; shared return layout differs
+00b90e9b	30.8	0	0	default	setter; original pushes helper arg before the two stores
+00b9a746	100.0	0	0	default	pre-existing match, not touched

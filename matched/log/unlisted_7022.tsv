@@ -1,0 +1,5 @@
+00a63330	100.0	0	0	default	already matched (automatch); verified by check.py
+00a634d0	100.0	0	0	default	thiscall bit-merge loop over 32 bits into member array at +0x34; MATCH
+00a65270	0.0	0	0	default	not matched: stdcall callback via field +8 with 5 pushed args; arg layout not resolved
+00a68870	100.0	0	0	default	already matched (automatch); verified by check.py
+00a688b0	100.0	0	0	default	already matched (automatch); verified by check.py

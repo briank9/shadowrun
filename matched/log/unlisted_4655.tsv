@@ -1,0 +1,5 @@
+009b3800	0.0	1	0	default	Wwise operator!= family (mov esi,[edx]; xor ecx,ecx; cmp eax,esi; setne): unsolved, 154 sink variants max 27.3 - no file
+009b3a40	0.0	1	0	default	Wwise operator!= family (mov esi,[edx]; xor ecx,ecx; cmp eax,esi; setne): unsolved, 154 sink variants max 27.3 - no file
+009b3f50	0.0	2	0	default	not a leaf: cmp [ecx+0x48],-1 / cmp ecx,[g] tests then mov eax,ecx; ret, jmp into SoundEngine::Init range; table size/bogus row suspected - no file
+009b6f20	0.0	1	0	default	Wwise operator!= family (mov esi,[edx]; xor ecx,ecx; cmp eax,esi; setne): unsolved, 154 sink variants max 27.3 - no file
+009b6fd0	0.0	1	0	default	Wwise operator!= family (mov esi,[edx]; xor ecx,ecx; cmp eax,esi; setne): unsolved, 154 sink variants max 27.3 - no file

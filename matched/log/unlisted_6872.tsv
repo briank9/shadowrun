@@ -1,0 +1,5 @@
+008aed30	100.0	0	0	default	pre-matched twin of 00bc6df0 (already 100)
+008b1470	100.0	0	0	default	pre-matched twin of 008fdf40 (already 100)
+008b2d40	44.2	0	6	default	float accumulate Acc::Add (movss/cvtps2pd/addsd/cvtpd2ps); original zero is an xorps register, ours compares with a memory zero and has an extra 4 bytes
+008bbf60	100.0	0	1	default	from scratch: same free-and-zero shape as 00791220 (cdecl, ret plain); MATCH
+008c6950	100.0	0	0	default	pre-matched twin of 00bc6df0 (already 100)

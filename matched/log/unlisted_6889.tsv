@@ -1,0 +1,5 @@
+00b6c350	100.0	0	0	default	pre-matched Havok (already 100)
+00b70700	100.0	0	0	default	pre-matched Havok (already 100)
+00b81f69	100.0	0	3	/O1 /Gy	stdcall: Callee(p1, global) then null test with the failure block first and shared exit; push of global from memory needs /O1; MATCH
+00b8839f	68.8	0	5	/O2 /Gy /EHsc	x87 Vec4 multiply (stdcall, out in eax, a in ecx, b in edx); ours takes a in eax; param order, temps and ref forms did not fix the register roles
+00bc06d0	100.0	0	0	default	pre-matched twin of 00bc6df0 (already 100)

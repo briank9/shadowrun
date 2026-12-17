@@ -1,0 +1,5 @@
+00aa4670	50.0	0	0	default	inner pointer field compare; bool return form not matched
+00aa5840	100.0	0	0	default	Reset: two -1 stores then dllimport call on sub-object; MATCH
+00aab9f0	100.0	0	0	default	linked-list walk while tag>=0x17; MATCH
+00abbc90	100.0	0	0	default	already matched (automatch); verified by check.py
+00ad3060	88.5	0	0	default	byte field scaled by 3*16 added to three fields; temp register edx vs ecx

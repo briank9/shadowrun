@@ -1,0 +1,5 @@
+009c4130	100.0	0	0	default	pre-matched Wwise (already 100)
+009c4750	100.0	0	0	default	pre-matched Wwise (already 100)
+009c4c70	100.0	0	1	default	Wwise list walk: head at +0xa0, next at +0x10, Release() thiscall; MATCH
+009e1340	17.1	0	6	default	Wwise MemPool clear: original inlines rep stosd + rep stosb (no call); memset and __stosd forms did not match
+00a0efa0	100.0	0	5	default	Wwise LCG: returns double unrounded (fild; fmul dword [2^-31 extern const float]); MATCH

@@ -1,0 +1,8 @@
+// STATUS: MATCH
+extern "C" __declspec(dllimport) int __stdcall Import3(void* g, int a, int b);
+extern void* g_unlisted4746_h;
+
+// FUNCTION: 00487ff0
+int FUN_00487ff0(int a, int b) {
+    return Import3(g_unlisted4746_h, a, b);
+}

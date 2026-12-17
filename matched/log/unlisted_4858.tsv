@@ -1,0 +1,5 @@
+00a124c0	100.0	0	0	default	already matched (automatch); verified by check.py
+00a4ca60	100.0	0	0	default	bucket size loop (sister Pool_ComputeBucketSize), returns b<<4; MATCH
+00a4e040	100.0	0	0	default	cdecl float-returning dllimport wrapper with volatile float local; MATCH
+00a61220	88.5	0	0	default	stdcall bool-out compare; out pointer register role swapped vs original (many store forms tried)
+00a99360	100.0	0	0	default	thiscall forwarder Holder::Wrap(Obj*, int); MATCH

@@ -1,0 +1,5 @@
+0045ade0	100.0	120	1	default	if (a!=b) cdecl call (a,b,0,0,c) 5 args
+00452440	100.0	10	0	default	existing file, verified
+0048f1f0	100.0	10	0	default	existing file, verified
+00490750	100.0	200	1	default	ctor: base init with vtable arg, sets +0x1c and vptr, returns this
+004b9c60	100.0	120	1	default	global release helper (no g=0 store) calling dtor and Mem_FreeOrRelease

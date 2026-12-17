@@ -1,0 +1,5 @@
+00bce530	100.0	0	0	default	already matched (automatch); verified by check.py
+00bd5db0	100.0	0	0	default	already matched (automatch); verified by check.py
+00bd5df0	100.0	0	0	default	already matched (automatch); verified by check.py
+00bda590	100.0	0	0	default	ring buffer pop of 128-byte record (rep movsd) with head wrap; MATCH
+00be5e30	9.8	0	0	default	register-ABI static callee attempt; caller/callee symbol selection; double const unknown

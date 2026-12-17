@@ -1,0 +1,5 @@
+00620330	100.0	0	0	default	already matched (automatch); verified by check.py
+006539a0	100.0	0	0	default	ring push of 10-byte element (pack 2), head=(head+1)%cap; MATCH
+00667160	50.0	0	0	default	ctor with vptr and 0x80000000 init stores; vptr/zero store order not matched
+0067a120	100.0	0	0	default	already matched (automatch); verified by check.py
+0067a160	100.0	0	0	default	already matched (automatch); verified by check.py

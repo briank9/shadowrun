@@ -1,0 +1,5 @@
+009ab540	90.9	30	5	default	PARTIAL: cl emits movzx eax,word; original mov ax,word (return type/volatile variants tried); matched/009ab540_Wwise_FUN_009ab540.cpp
+009abc10	0.0	1	0	default	Wwise operator!= family (mov esi,[edx]; xor ecx,ecx; cmp eax,esi; setne): unsolved, 154 sink variants max 27.3 - no file
+009abc50	0.0	1	0	default	Wwise operator!= family (mov esi,[edx]; xor ecx,ecx; cmp eax,esi; setne): unsolved, 154 sink variants max 27.3 - no file
+009abd90	0.0	1	0	default	Wwise operator!= family (mov esi,[edx]; xor ecx,ecx; cmp eax,esi; setne): unsolved, 154 sink variants max 27.3 - no file
+009ae9d0	0.0	1	0	default	Wwise operator!= family (mov esi,[edx]; xor ecx,ecx; cmp eax,esi; setne): unsolved, 154 sink variants max 27.3 - no file

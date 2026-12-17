@@ -1,0 +1,5 @@
+005bf5a0	100.0	0	0	default	already matched (automatch); verified by check.py
+005c6a40	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	std::copy of __int64 range (_Copy_opt 8-byte elements, memmove_s); MATCH
+005c7450	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	same as 005c6a40; MATCH
+005d4e50	100.0	0	0	default	already matched (automatch); verified by check.py
+005f6270	100.0	0	0	default	already matched (automatch); verified by check.py

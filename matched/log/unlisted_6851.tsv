@@ -1,0 +1,5 @@
+005048a0	100.0	0	0	default	pre-matched (already 100)
+0050a0a0	100.0	0	0	default	pre-matched (already 100)
+0050f7b0	100.0	0	0	default	pre-matched (already 100)
+0053d680	100.0	0	1	default	from scratch: cdecl forwarder reading Ob_Get() float/int fields into Callee53d610; MATCH
+0053d7d0	100.0	0	1	default	same shape as 0053d680 (other callee); MATCH

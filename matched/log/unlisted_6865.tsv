@@ -1,0 +1,5 @@
+0077d490	100.0	0	0	default	pre-matched twin of 00bc6df0 (already 100)
+0077d5d0	0.0	0	0	default	not matched: ret 0x54 ctor-like with float store and 0x80000000 flag; not attempted further
+00791220	100.0	0	3	default	from scratch: cdecl Buf_Reset(Buf*) frees p via Mem_FreeOrRelease(p, DAT_011e86d8) then zeroes b, c; MATCH
+007da2d0	100.0	0	0	default	pre-matched twin of 00bc6df0 (already 100)
+007da5a0	100.0	0	0	default	pre-matched twin of 00bc6df0 (already 100)

@@ -1,0 +1,5 @@
+0045dc00	100.0	300	10	default	struct return: R r={base-idx*8}; return r (out ptr left in eax)
+00462020	100.0	10	0	default	existing file (It::operator-), verified
+00487ff0	100.0	60	1	default	cdecl tail-ret of stdcall IAT import with (global,a,b)
+004ce120	100.0	120	3	default	float copy from +0x40, out restrict (order fix)
+004dba40	100.0	40	1	default	float copy from +0x18

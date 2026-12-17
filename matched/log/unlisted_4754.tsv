@@ -1,0 +1,5 @@
+00819f50	100.0	300	6	default	thiscall returns this (eax kept): Acc* Add28(n) { v += n*28; return this; }
+0081a190	100.0	30	1	default	same body as 00819f50
+0081cdd0	100.0	60	1	default	struct copy of 14 dwords guarded by dst != 0 (rep movsd)
+00838c50	100.0	300	4	default	struct return R r={base-idx*12} (same lesson as 0045dc00)
+00848820	100.0	10	0	default	existing file, verified

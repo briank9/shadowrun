@@ -1,0 +1,5 @@
+00645460	0.0	0	0	default	not matched: ctor with two vptrs (0xf33fac, 0xf0cc38, multiple inheritance) and a byte store before the vptr; not attempted further
+00666f80	0.0	0	0	default	not matched: thiscall ctor-like (returns this, vptr 0xf0f4e4, byte at +4 stored before vptr); needs polymorphic layout; not attempted further
+006820c0	100.0	0	0	default	pre-matched twin of 00bc6df0 (already 100)
+00684180	100.0	0	0	default	pre-matched twin of 00bc6df0 (already 100)
+006ac240	100.0	0	0	default	pre-matched twin of 006ac210 (already 100)

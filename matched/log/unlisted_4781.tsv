@@ -1,0 +1,5 @@
+00bcf710	0.0	60	0	default	register-ABI: eax is an input (imul/add chain of 4 stack args, xmm0 value): needs a same-file static caller; not attempted, no file
+00bcf730	0.0	60	0	default	register-ABI: eax input, float load from [ecx+4*eax]; needs same-file caller; no file
+00bd5b90	100.0	120	2	default	thiscall copies word from arg1 and dword from arg2; returns this (eax kept)
+00bcd160	100.0	10	0	default	existing file, verified
+00bd7f30	100.0	200	3	default	virtual slot 1 on global object; (a, &b) stdcall-style thiscall virtual, ret plain

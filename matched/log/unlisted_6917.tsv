@@ -1,0 +1,5 @@
+00486cf0	100.0	0	0	default	pre-existing match, not touched
+004911e0	100.0	0	0	default	pre-existing match, not touched
+00491c80	48.0	0	0	/O2 /Gy /GS-	bool query via imported fn; handle register differs
+00492ab0	100.0	0	0	default	pre-existing match, not touched
+00493220	16.0	0	0	default	stdcall helper with two 8-byte struct args built in memory temps; not matched

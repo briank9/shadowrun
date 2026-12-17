@@ -1,0 +1,5 @@
+0073e4e0	100.0	10	0	default	existing file, verified
+0073e5f0	100.0	10	0	default	existing file, verified
+0074f520	100.0	200	2	default	cdecl forwarder: Callee(a,b,(b-a)>>4,c) with int args
+007603c0	100.0	300	3	default	deleting dtor; operator delete via dllimport cdecl import (call dword ptr IAT)
+0076fe00	100.0	200	2	default	struct return by value from table at +0x280, stride 8

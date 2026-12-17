@@ -1,0 +1,5 @@
+00c1cb30	29.4	0	0	default	strchr-like; orig takes c from [esp+4] with s in eax; static reg-ABI puts c in dl
+00e7ea00	100.0	0	0	default	guess: copy ctor of 0x62-dword struct from global + two int globals cleared; MATCH
+00e91450	100.0	0	0	default	200-element array of 16-byte {0,0x80000000} elements, ctor loop; MATCH
+00ea92c0	100.0	0	0	default	already matched (automatch); verified by check.py
+00ea93a0	100.0	0	0	default	already matched (automatch); verified by check.py

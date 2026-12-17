@@ -1,0 +1,5 @@
+00bac543	100.0	60	3	/O1 /Gy	new: stdcall 1-arg, jne over push/call; default /O2 tail-jumps
+00baf080	100.0	40	1	/O1 /Gy	new: cdecl call with (a,0,0x40), stdcall ret 4
+00baf459	100.0	30	1	default	new: if (p) *p=2; return 0
+00bb3c69	100.0	120	4	/O1 /Gy	new: literal 0xff3f80 base differs; extern base symbol matches
+00bb6e58	100.0	60	2	/O1 /Gy	new: a->fn(a,b,c) stdcall fn pointer at +4

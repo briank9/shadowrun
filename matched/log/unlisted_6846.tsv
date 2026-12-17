@@ -1,0 +1,5 @@
+00466c80	100.0	0	3	default	from scratch: bool StrWalk::Check over a char*; call through a local copy of the global fn pointer loaded inside the if; MATCH
+0046b300	100.0	0	0	default	pre-matched (already 100)
+0046f760	100.0	0	0	default	pre-matched twin of 008a4b80 (already 100)
+0046fa30	100.0	0	2	default	from scratch: thiscall Owner::Test; Sub* s = &sub; if (n != s->end) {...} return false; MATCH
+0046fda0	100.0	0	0	default	pre-matched twin of 008fdf40 (already 100)

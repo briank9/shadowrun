@@ -1,0 +1,5 @@
+007da250	100.0	0	0	default	already matched (automatch); verified by check.py
+007da4a0	100.0	0	0	default	already matched (automatch); verified by check.py
+007fe5e0	100.0	0	0	default	Archive vcall chain: 3 Put calls, Put at vtable slot 6; MATCH
+007fe620	100.0	0	0	default	Archive vcall chain: 3 Put calls, Put at vtable slot 7; MATCH
+00832470	100.0	0	0	default	already matched (automatch); verified by check.py

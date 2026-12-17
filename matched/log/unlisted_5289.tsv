@@ -1,0 +1,5 @@
+00a55f80	12.1	0	0	default	null-this ctor vtable pair; placement-new style, not matched
+00a56840	25.7	0	0	default	x87 splat of a[i] into 4 floats; temp slot differs
+00a57010	100.0	0	0	default	
+00a59010	100.0	0	0	default	pre-existing match, not touched
+00a5a890	100.0	0	0	default	pre-existing match, not touched

@@ -1,0 +1,5 @@
+00a0ece0	100.0	0	0	default	Wwise ctor: base (CS at +4 via dllimport) then derived vptr and 17-dword copy; MATCH (semantics guessed)
+00a3d2c0	12.3	0	0	default	TLS log record write with rdtsc; placement new vptr store; frame/register order differs
+00a3ec80	100.0	0	0	default	already matched (automatch); verified by check.py
+00a4d5b0	100.0	0	0	default	already matched (automatch); verified by check.py
+00a4d7b0	100.0	0	0	default	already matched (automatch); verified by check.py

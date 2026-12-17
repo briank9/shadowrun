@@ -1,0 +1,5 @@
+009b9e40	0.0	40	6	default	bit-flag xor-mask (shl 2; xor; and 4; xor; store byte): best 25.0 in 6 forms, cl adds a byte copy - no file
+009b9e70	0.0	20	4	default	same shape with shl 3 / and 8: best 27.3 - no file
+009ba410	0.0	1	0	default	Wwise operator!= family (mov esi,[edx]; xor ecx,ecx; cmp eax,esi; setne): unsolved, 154 sink variants max 27.3 - no file
+009bc0d0	0.0	1	0	default	Wwise operator!= family (mov esi,[edx]; xor ecx,ecx; cmp eax,esi; setne): unsolved, 154 sink variants max 27.3 - no file
+009bfff0	0.0	1	0	default	Wwise operator!= family (mov esi,[edx]; xor ecx,ecx; cmp eax,esi; setne): unsolved, 154 sink variants max 27.3 - no file

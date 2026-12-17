@@ -1,0 +1,5 @@
+00bc6a20	100.0	0	0	default	pre-matched twin of 00bc6df0 (already 100)
+00bdc410	100.0	0	0	default	pre-matched Havok (already 100)
+00bea250	77.1	0	6	/O2 /Gy /EHsc	x87 setter with a union{float; flag bytes} at +0: original loads the word param dx before the fadd; ours after it; order sink did not fix
+00e913b0	100.0	0	2	default	StaticInit: 20-entry {0, 0x80000000} loop (do-while with --i >= 0) plus two byte globals set to 1 and 0; MATCH
+00410730	100.0	0	0	default	pre-matched twin of 00447b30 (already 100)

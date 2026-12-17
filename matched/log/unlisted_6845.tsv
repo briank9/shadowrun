@@ -1,0 +1,5 @@
+004486e0	100.0	0	0	default	pre-matched twin of 00bc6df0 (already 100)
+00454cd0	100.0	0	0	default	pre-matched twin of 00bc6df0 (already 100)
+00456000	100.0	0	0	default	pre-matched twin of 00bc6df0 (already 100)
+00457e90	100.0	0	1	default	from scratch: 6-arg cdecl forwarder adding a union{char;int} zero flag as 7th arg; MATCH
+00458fa0	100.0	0	1	default	same forwarder shape as 00457e90 (other callee); MATCH
