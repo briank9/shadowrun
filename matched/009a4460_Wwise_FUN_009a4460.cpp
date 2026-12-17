@@ -1,28 +1,29 @@
-// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// FUNCTION: 0x009a4460
+// STATUS: MATCH
+
 struct Node {
     Node* next;
 };
+
 struct List {
-    Node* head;
-    Node* tail;
+    Node* first;
+    Node* last;
     Node* freeList;
     unsigned int count;
-    int Wwise_FUN_009a4460();
+    int RemoveFirst() {
+        if (first != 0) {
+            Node* p = first;
+            first = p->next;
+            if (p == last) last = 0;
+            p->next = freeList;
+            freeList = p;
+            count--;
+            return 1;
+        }
+        return 2;
+    }
 };
 
-// FUNCTION: 009a4460
-int List::Wwise_FUN_009a4460() {
-    Node* n = head;
-    if (n) {
-        head = n->next;
-        if (n == tail)
-            tail = 0;
-        n->next = freeList;
-        freeList = n;
-        count--;
-        return 1;
-    }
-    return 2;
-}
+int (List::*g_keep)() = &List::RemoveFirst;
