@@ -1,0 +1,5 @@
+006125d0	100.0	20	1	default	new: thiscall S& from int (cdq 64-bit store), returns this
+00617750	100.0	0	0	default	pre-existing automatch file; check.py MATCH
+0061a310	100.0	0	0	default	pre-existing automatch file; check.py MATCH
+0061a3e0	100.0	0	0	default	pre-existing automatch file; check.py MATCH
+0061ae80	100.0	0	0	default	pre-existing automatch file; check.py MATCH

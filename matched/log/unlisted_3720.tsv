@@ -1,0 +1,5 @@
+00510a10	100.0	0	0	default	already matched (00510a10_FUN_00510a10.cpp), verified by check.py 100.0; not re-worked
+00512180	100.0	0	6	default	written from scratch: *(unsigned __int64*)this == 0 (plain lo/hi compare gave branches)
+00512360	100.0	0	0	default	already matched (00512360_FUN_00512360.cpp), verified by check.py 100.0; not re-worked
+00512370	100.0	0	0	default	already matched (00512370_FUN_00512370.cpp), verified by check.py 100.0; not re-worked
+00512700	100.0	0	0	default	already matched (00512700_FUN_00512700.cpp), verified by check.py 100.0; not re-worked

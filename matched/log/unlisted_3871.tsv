@@ -1,0 +1,5 @@
+00eda290	100.0	1	1	default	pre-existing MATCH (automatch), verified
+00edc3a0	100.0	1	1	default	pre-existing MATCH (automatch), verified
+00edcfa0	100.0	1	1	default	pre-existing MATCH (automatch), verified
+00edee40	100.0	1	1	default	pre-existing MATCH (automatch), verified
+00ee3be0	100.0	2	1	default	static bool store from a compare (absolute globals masked)

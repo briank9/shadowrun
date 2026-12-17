@@ -1,0 +1,5 @@
+00455670	100.0	0	0	default	already matched (00455670_FUN_00455670.cpp), verified by check.py 100.0; not re-worked
+004558e0	100.0	0	0	default	already matched (004558e0_FUN_004558e0.cpp), verified by check.py 100.0; not re-worked
+00456ce0	100.0	0	0	default	already matched (00456ce0_FUN_00456ce0.cpp), verified by check.py 100.0; not re-worked
+0045d3e0	100.0	0	1	default	written from scratch: f4 + i (24-byte elements) thiscall member
+0045e3a0	100.0	0	0	default	already matched (0045e3a0_FUN_0045e3a0.cpp), verified by check.py 100.0; not re-worked

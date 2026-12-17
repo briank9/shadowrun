@@ -1,0 +1,5 @@
+00735420	100.0	0	0	default	pre-matched (automatch/earlier file); check.py MATCH
+0073b1d0	100.0	0	2	default	rebuilt: virtual dtor of Obj, member IList at +0x44 tail-calls Clear (0x654fd0)
+0073c1b0	100.0	0	0	default	pre-matched (automatch/earlier file); check.py MATCH
+0073c1f0	100.0	0	0	default	pre-matched (automatch/earlier file); check.py MATCH
+00743a90	100.0	0	0	default	pre-matched (automatch/earlier file); check.py MATCH

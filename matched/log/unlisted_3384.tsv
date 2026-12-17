@@ -1,0 +1,5 @@
+004f63f0	100.0	0	0	default	pre-matched (automatch/earlier file); check.py MATCH
+004fa910	100.0	0	1	default	rebuilt: return u16 field ^ arg (thiscall, ret 4)
+00504d10	100.0	0	0	default	pre-matched (automatch/earlier file); check.py MATCH
+00504de0	100.0	0	0	default	pre-matched (automatch/earlier file); check.py MATCH
+00506190	100.0	0	0	default	pre-matched (automatch/earlier file); check.py MATCH

@@ -1,0 +1,5 @@
+00480500	100.0	0	0	default	already matched (00480500_FUN_00480500.cpp), verified by check.py 100.0; not re-worked
+00481180	100.0	0	1	default	written from scratch: stdcall import call on global then [eax+8]
+00483650	100.0	0	0	default	already matched (00483650_FUN_00483650.cpp), verified by check.py 100.0; not re-worked
+00483750	100.0	0	0	default	already matched (00483750_FUN_00483750.cpp), verified by check.py 100.0; not re-worked
+00483b80	100.0	0	0	default	already matched (00483b80_FUN_00483b80.cpp), verified by check.py 100.0; not re-worked

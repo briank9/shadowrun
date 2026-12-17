@@ -1,0 +1,5 @@
+004758a0	100.0	1	1	default	pre-existing MATCH (automatch), verified
+0047ba40	100.0	1	1	default	pre-existing MATCH (automatch), verified
+004814a0	100.0	2	1	default	void, if (p) *p = *q, cdecl
+00484580	100.0	1	1	default	pre-existing MATCH (automatch), verified
+00484dc0	100.0	1	1	default	pre-existing MATCH (automatch), verified

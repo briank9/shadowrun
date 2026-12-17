@@ -1,0 +1,5 @@
+00883b70	100.0	2	1	default	const bool compare: f_4 == f_0->f_4 (copy of 007a84b0)
+00885d50	100.0	1	1	default	pre-existing MATCH (automatch), verified
+00885d60	100.0	1	1	default	pre-existing MATCH (automatch), verified
+00886240	100.0	1	1	default	pre-existing MATCH (automatch), verified
+00886270	100.0	1	1	default	pre-existing MATCH (automatch), verified

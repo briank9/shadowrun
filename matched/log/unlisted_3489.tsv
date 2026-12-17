@@ -1,0 +1,5 @@
+008a37e0	100.0	60	1		new file: this+=n*0x34, returns this (eax kept), ret 4
+0089fb90	100.0	0	0		automatch: already MATCH (checked)
+008a1430	100.0	0	0		automatch: already MATCH (checked)
+008a1440	100.0	0	0		automatch: already MATCH (checked)
+008a37b0	100.0	0	0		automatch: already MATCH (checked)

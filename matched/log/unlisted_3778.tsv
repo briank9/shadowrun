@@ -1,0 +1,5 @@
+006706e0	100.0	0	1	default	MATCH (automatch: template cmpjmp)
+00674710	100.0	0	1	/O2 /Gy	MATCH
+00679680	100.0	0	1	default	MATCH (automatch: template stores)
+0067b010	100.0	0	1	default	MATCH (automatch: template cmpjmp)
+0067caf0	100.0	0	1	default	MATCH (automatch: template cmpjmp)

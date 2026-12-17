@@ -1,0 +1,5 @@
+005485b0	100.0	0	1	default	MATCH (automatch: template stores)
+005487a0	100.0	0	1	default	MATCH (automatch: template stores)
+005516c0	100.0	0	1	default	MATCH
+005523b0	100.0	0	1	default	MATCH (automatch: template index)
+005523c0	100.0	0	1	default	MATCH (automatch: template indexbig)

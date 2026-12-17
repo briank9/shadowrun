@@ -1,0 +1,5 @@
+005b4b40	100.0	0	0	default	pre-existing automatch file; check.py MATCH
+005b4b80	100.0	0	0	default	pre-existing automatch file; check.py MATCH
+005b7e10	100.0	0	0	default	pre-existing automatch file; check.py MATCH
+005b8600	100.0	0	0	default	pre-existing automatch file; check.py MATCH
+005b9630	100.0	30	1	default	new: stdcall, p->sub.Call() at +0xc

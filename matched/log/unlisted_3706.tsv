@@ -1,0 +1,5 @@
+004d2fe0	100.0	0	0	default	already matched (004d2fe0_FUN_004d2fe0.cpp), verified by check.py 100.0; not re-worked
+004d2ff0	100.0	0	0	default	already matched (004d2ff0_FUN_004d2ff0.cpp), verified by check.py 100.0; not re-worked
+004d3060	100.0	0	4	default	written from scratch: local q = p; if (q) q->Fn(1) virtual call (local needed for single load)
+004d4cd0	100.0	0	0	default	already matched (004d4cd0_FUN_004d4cd0.cpp), verified by check.py 100.0; not re-worked
+004d4ce0	100.0	0	0	default	already matched (004d4ce0_FUN_004d4ce0.cpp), verified by check.py 100.0; not re-worked

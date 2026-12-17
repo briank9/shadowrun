@@ -1,0 +1,5 @@
+005f8210	100.0	0	0	default	pre-matched (automatch/earlier file); check.py MATCH
+005f8650	100.0	0	0	default	pre-matched (automatch/earlier file); check.py MATCH
+005fd5a0	100.0	0	0	default	pre-matched (automatch/earlier file); check.py MATCH
+00602260	100.0	0	0	default	pre-matched (automatch/earlier file); check.py MATCH
+00602280	100.0	0	1	default	rebuilt: stdcall *p ^ 0xdeadbeef

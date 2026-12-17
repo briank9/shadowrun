@@ -1,0 +1,5 @@
+00404510	100.0	0	0	default	already matched (00404510_FUN_00404510.cpp), verified by check.py 100.0; not re-worked
+00404530	100.0	0	0	default	already matched (00404530_FUN_00404530.cpp), verified by check.py 100.0; not re-worked
+00404940	100.0	0	0	default	already matched (00404940_FUN_00404940.cpp), verified by check.py 100.0; not re-worked
+00404c70	100.0	0	1	default	written from scratch: f8 + i*160 thiscall member (Obj404c70::Calc)
+00405090	100.0	0	0	default	already matched (00405090_FUN_00405090.cpp), verified by check.py 100.0; not re-worked

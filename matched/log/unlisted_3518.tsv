@@ -1,0 +1,5 @@
+009a3530	100.0	0	0	default	pre-existing automatch file; check.py MATCH
+009a3540	100.0	0	0	default	pre-existing automatch file; check.py MATCH
+009ac290	100.0	0	0	default	pre-existing automatch file; check.py MATCH
+009af8c0	100.0	0	0	default	pre-existing automatch file; check.py MATCH
+009b57b0	100.0	20	1	default	new: add ecx,0x78 + thiscall Call on subobject, return 1

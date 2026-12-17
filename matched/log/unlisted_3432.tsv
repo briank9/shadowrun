@@ -1,0 +1,5 @@
+00688d50	100.0	0	0	default	pre-matched (automatch/earlier file); check.py MATCH
+00688d60	100.0	0	0	default	pre-matched (automatch/earlier file); check.py MATCH
+00688d70	100.0	0	0	default	pre-matched (automatch/earlier file); check.py MATCH
+0069d320	100.0	0	1	default	rebuilt: if (head) head = head->next
+006adc10	100.0	0	0	default	pre-matched (automatch/earlier file); check.py MATCH

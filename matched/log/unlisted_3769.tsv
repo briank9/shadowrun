@@ -1,0 +1,5 @@
+00630df0	100.0	0	1	default	MATCH (automatch: template cmpjmp)
+00630e60	100.0	0	1	default	MATCH
+00631720	100.0	0	1	default	MATCH (automatch: template cmpjmp)
+00631730	100.0	0	1	default	MATCH (automatch: template cmpjmp)
+00631740	100.0	0	1	default	MATCH (automatch: template cmpjmp)

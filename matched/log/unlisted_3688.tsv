@@ -1,0 +1,5 @@
+0046bf40	100.0	0	0	default	already matched (0046bf40_FUN_0046bf40.cpp), verified by check.py 100.0; not re-worked
+0046bf50	100.0	0	0	default	already matched (0046bf50_FUN_0046bf50.cpp), verified by check.py 100.0; not re-worked
+0046e5b0	100.0	0	0	default	already matched (0046e5b0_FUN_0046e5b0.cpp), verified by check.py 100.0; not re-worked
+00473390	100.0	0	1	default	written from scratch: if (g) g->Fn() tail call, void
+00474e90	100.0	0	0	default	already matched (00474e90_FUN_00474e90.cpp), verified by check.py 100.0; not re-worked

@@ -1,0 +1,5 @@
+00ad4b90	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	already matched (00ad4b90_Havok_FUN_00ad4b90.cpp), re-verified with check.py
+00ad4c20	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	already matched (00ad4c20_Havok_FUN_00ad4c20.cpp), re-verified with check.py
+00ad4c50	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	already matched (00ad4c50_Havok_FUN_00ad4c50.cpp), re-verified with check.py
+00adafd0	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2	new file (est. seconds): byte index into int array at +4 via char* cast
+00adc650	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2	new file (est. seconds): twin of 00ac8380

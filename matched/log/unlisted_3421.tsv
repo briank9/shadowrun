@@ -1,0 +1,5 @@
+00602350	100.0	0	0	default	pre-matched (automatch/earlier file); check.py MATCH
+00602520	100.0	0	0	default	pre-matched (automatch/earlier file); check.py MATCH
+00602760	100.0	0	0	default	pre-matched (automatch/earlier file); check.py MATCH
+006027c0	100.0	0	0	default	pre-matched (automatch/earlier file); check.py MATCH
+00604800	100.0	0	2	default	rebuilt: Elem stride 24 at +8, return &arr[i]

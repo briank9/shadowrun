@@ -1,0 +1,5 @@
+0061c800	100.0	20	1	default	new: this + ((i+2)<<4), ret 4
+0061cb60	100.0	0	0	default	pre-existing automatch file; check.py MATCH
+0061cbc0	100.0	0	0	default	pre-existing automatch file; check.py MATCH
+00628700	100.0	0	0	default	pre-existing automatch file; check.py MATCH
+00628770	100.0	0	0	default	pre-existing automatch file; check.py MATCH

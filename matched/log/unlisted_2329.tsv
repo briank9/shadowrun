@@ -1,0 +1,5 @@
+00480af0	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	already matched (00480af0_FUN_00480af0.cpp), re-verified with check.py
+00480e80	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2	new file (est. seconds): getter: *(q)->v + 8
+00484a60	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	already matched (00484a60_FUN_00484a60.cpp), re-verified with check.py
+00485150	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	already matched (00485150_FUN_00485150.cpp), re-verified with check.py
+0048b230	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2	new file (est. seconds): bool-ish getter: field > 0 as int

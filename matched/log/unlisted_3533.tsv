@@ -1,0 +1,5 @@
+00ba493d	100.0	0	0	default	pre-existing automatch file; check.py MATCH
+00bad723	100.0	0	0	default	pre-existing automatch file; check.py MATCH
+00bad731	100.0	0	0	default	pre-existing automatch file; check.py MATCH
+00bb2273	100.0	0	0	default	pre-existing automatch file; check.py MATCH
+00bb2ed9	100.0	120	3	/O1 /Gy	new: eax-input body as static fn + same-file caller (register ABI); callee 0x427720 stdcall

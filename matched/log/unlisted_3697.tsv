@@ -1,0 +1,5 @@
+004afa40	100.0	0	0	default	already matched (004afa40_FUN_004afa40.cpp), verified by check.py 100.0; not re-worked
+004b0870	100.0	0	1	default	written from scratch: tbl[idx]->Run() virtual tail jump (Table4b0870::Dispatch)
+004b08a0	100.0	0	0	default	already matched (004b08a0_FUN_004b08a0.cpp), verified by check.py 100.0; not re-worked
+004b08d0	100.0	0	0	default	already matched (004b08d0_FUN_004b08d0.cpp), verified by check.py 100.0; not re-worked
+004b0900	100.0	0	0	default	already matched (004b0900_FUN_004b0900.cpp), verified by check.py 100.0; not re-worked

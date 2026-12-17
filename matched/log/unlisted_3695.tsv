@@ -1,0 +1,5 @@
+00497ce0	100.0	0	0	default	already matched (00497ce0_FUN_00497ce0.cpp), verified by check.py 100.0; not re-worked
+00497cf0	100.0	0	0	default	already matched (00497cf0_FUN_00497cf0.cpp), verified by check.py 100.0; not re-worked
+00498580	100.0	0	0	default	already matched (00498580_FUN_00498580.cpp), verified by check.py 100.0; not re-worked
+004985b0	100.0	0	0	default	already matched (004985b0_FUN_004985b0.cpp), verified by check.py 100.0; not re-worked
+0049b8c0	100.0	0	1	default	written from scratch: b == a->v bool member (same shape as 004de520)

@@ -1,0 +1,5 @@
+00628270	100.0	0	0	default	pre-matched (automatch/earlier file); check.py MATCH
+00628280	100.0	0	0	default	pre-matched (automatch/earlier file); check.py MATCH
+0062fcd0	100.0	0	0	default	pre-matched (automatch/earlier file); check.py MATCH
+00631650	100.0	0	0	default	pre-matched (automatch/earlier file); check.py MATCH
+00631690	100.0	0	1	default	rebuilt: *out = ++v (twin of 0067a570)

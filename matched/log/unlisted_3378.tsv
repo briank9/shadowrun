@@ -1,0 +1,5 @@
+004df290	100.0	0	0	default	pre-matched (automatch/earlier file); check.py MATCH
+004e0ea0	100.0	0	0	default	pre-matched (automatch/earlier file); check.py MATCH
+004e5730	100.0	0	0	default	pre-matched (automatch/earlier file); check.py MATCH
+004e61c0	100.0	0	1	default	rebuilt: call Clear(0) then return this (thiscall, eax=this)
+004e6550	100.0	0	0	default	pre-matched (automatch/earlier file); check.py MATCH

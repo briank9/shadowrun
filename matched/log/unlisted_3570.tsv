@@ -1,0 +1,5 @@
+0061b300	100.0	0	0	default	pre-existing automatch file; check.py MATCH
+0061b370	100.0	0	0	default	pre-existing automatch file; check.py MATCH
+0061b390	100.0	0	0	default	pre-existing automatch file; check.py MATCH
+0061b590	100.0	0	0	default	pre-existing automatch file; check.py MATCH
+0061b5e0	100.0	30	1	default	new: (float)fabs((double)x) cdecl

@@ -1,0 +1,5 @@
+00555c70	100.0	0	1	default	MATCH (automatch: template indexbig)
+00555ce0	100.0	0	1	default	MATCH (automatch: template indexbig)
+00555d70	100.0	0	1	default	MATCH
+00555db0	100.0	0	1	default	MATCH (automatch: template stores)
+00555de0	100.0	0	1	default	MATCH (automatch: template stores)

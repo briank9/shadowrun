@@ -1,0 +1,5 @@
+00bdcf90	100.0	0	0	default	already matched (00bdcf90_Havok_FUN_00bdcf90.cpp), verified by check.py 100.0; not re-worked
+00be14b0	100.0	0	0	default	already matched (00be14b0_Havok_FUN_00be14b0.cpp), verified by check.py 100.0; not re-worked
+00c18040	100.0	0	4	/O1 /Gy	register-ABI float store (this in eax, float on stack) as static noinline body; /O1 /Gy and /O2 /Gy both match; /O2 /Oy- does not
+00c1ce00	100.0	0	1	default	written from scratch: global counter += 1 (add [g],1)
+00c22c94	100.0	0	0	default	already matched (00c22c94_Havok_FUN_00c22c94.cpp), verified by check.py 100.0; not re-worked

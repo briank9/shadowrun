@@ -1,0 +1,5 @@
+005860e0	100.0	0	0	default	already matched (005860e0_FUN_005860e0.cpp), verified by check.py 100.0; not re-worked
+0058b750	100.0	0	0	default	already matched (0058b750_FUN_0058b750.cpp), verified by check.py 100.0; not re-worked
+00590b90	100.0	0	2	default	written from scratch: this->f4*4 (thiscall member, Obj590b90::Get4x)
+00590c40	100.0	0	0	default	already matched (00590c40_FUN_00590c40.cpp), verified by check.py 100.0; not re-worked
+005940e0	100.0	0	2	default	written from scratch: bool of byte at this (Obj5940e0::NonZero)

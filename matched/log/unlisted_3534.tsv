@@ -1,0 +1,5 @@
+00bb403b	100.0	60	2	/O1 /Gy	new: stdcall void wrapper, stdcall call then tail jmp to 0x427720
+00bc0580	100.0	0	0	default	pre-existing automatch file; check.py MATCH
+00bc07b0	100.0	0	0	default	pre-existing automatch file; check.py MATCH
+00bc6170	100.0	0	0	default	pre-existing automatch file; check.py MATCH
+00bc61d0	100.0	0	0	default	pre-existing automatch file; check.py MATCH

@@ -1,0 +1,5 @@
+00ac4590	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2	new file (est. seconds): Havok: f_c - f_0 - 0x10
+00ac6a50	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	already matched (00ac6a50_Havok_FUN_00ac6a50.cpp), re-verified with check.py
+00ac6a70	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	already matched (00ac6a70_Havok_FUN_00ac6a70.cpp), re-verified with check.py
+00ac8380	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2	new file (est. seconds): Havok: data + count (8-byte elem)
+00ac83c0	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	already matched (00ac83c0_Havok_FUN_00ac83c0.cpp), re-verified with check.py

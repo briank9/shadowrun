@@ -1,0 +1,5 @@
+00a5a6c0	100.0	0	0	default	already matched (00a5a6c0_Havok_FUN_00a5a6c0.cpp), verified by check.py 100.0; not re-worked
+00a5c9b0	100.0	0	3	default	register-ABI body (x in eax) as static noinline Hk_a5c9b0_body, marker on it
+00a67580	100.0	0	2	default	register-ABI body (x in eax) as static noinline Hk_a67580_body, marker on it
+00a692f0	100.0	0	0	default	already matched (00a692f0_Havok_FUN_00a692f0.cpp), verified by check.py 100.0; not re-worked
+00aa3fd0	100.0	0	0	default	already matched (00aa3fd0_Havok_FUN_00aa3fd0.cpp), verified by check.py 100.0; not re-worked

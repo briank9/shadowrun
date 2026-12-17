@@ -1,0 +1,5 @@
+009b9d60	100.0	60	9	/O2 /Gy /EHsc /arch:SSE2	new file (est. seconds): Wwise: unsigned char bitfield bit4 of byte at 0x5c (plain shifts gave movzx)
+009bb7a0	100.0	60	2	/O2 /Gy /EHsc /arch:SSE2	new file (est. seconds): Wwise: unsigned field, shr 1 and 1 (signed gave sar)
+009bb7c0	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	already matched (009bb7c0_Wwise_FUN_009bb7c0.cpp), re-verified with check.py
+009c5160	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	already matched (009c5160_Wwise_FUN_009c5160.cpp), re-verified with check.py
+009c56a0	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	already matched (009c56a0_Wwise_FUN_009c56a0.cpp), re-verified with check.py

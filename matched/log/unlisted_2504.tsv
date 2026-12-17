@@ -1,0 +1,5 @@
+00adc6a0	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	already matched (00adc6a0_Havok_FUN_00adc6a0.cpp), re-verified with check.py
+00adcdb0	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2	new file (est. seconds): twin of 00503fd0
+00ae0cd0	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2	new file (est. seconds): Havok: int* data + count
+00ae2740	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	already matched (00ae2740_Havok_FUN_00ae2740.cpp), re-verified with check.py
+00ae82c0	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	already matched (00ae82c0_Havok_FUN_00ae82c0.cpp), re-verified with check.py
