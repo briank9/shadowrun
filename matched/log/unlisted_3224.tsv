@@ -1,0 +1,5 @@
+00609980	100.0	0	1	default	already matched (verify only); check.py MATCH
+0060a130	100.0	0	1	default	already matched (verify only); check.py MATCH
+0060e170	100.0	12	1	default	from scratch (no file existed); MATCH on first compile
+0060e5d0	100.0	0	1	default	already matched (verify only); check.py MATCH
+006125b0	100.0	12	1	default	from scratch (no file existed); MATCH on first compile

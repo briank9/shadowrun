@@ -1,0 +1,5 @@
+007d0a10	100.0	120	1	default	vcall tail: struct with 52 virtuals, FUN = v51() (mov edx,[vt+0xcc]; jmp edx)
+007e4b90	100.0	0	0	-	already matched, logged
+007ebf00	100.0	0	0	-	already matched, logged
+00801480	100.0	0	0	-	already matched, logged
+0080b3b0	100.0	0	0	-	already matched, logged

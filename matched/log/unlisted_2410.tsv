@@ -1,0 +1,5 @@
+00734180	100.0	0	0	-	already matched (FUN_00734180), check.py MATCH
+00734780	100.0	0	0	-	already matched (FUN_00734780), check.py MATCH
+0073b660	100.0	0	0	-	already matched (FUN_0073b660), check.py MATCH
+00743dd0	100.0	0	0	-	already matched (FUN_00743dd0), check.py MATCH
+0074be60	100.0	0	1	default	from scratch: thiscall return 0 < field_1c (sister 0069d250 shape)

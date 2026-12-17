@@ -1,0 +1,5 @@
+00685f60	100.0	0	0	-	already matched
+00685f70	100.0	0	0	-	already matched
+0069bb10	100.0	0	0	-	already matched (Havok Array64::GetElement0x40)
+0069e270	100.0	0	1	-	new: thiscall `unsigned f(){return (field_b28 >> 1) & 1;}`
+006a50f0	100.0	0	0	-	already matched (Index::GetDwordPtr)

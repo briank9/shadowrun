@@ -1,0 +1,5 @@
+00683b50	100.0	0	1	-	new: thiscall `void f(char** out){*out = (char*)this + 0x58;}`
+00685f20	100.0	0	0	-	already matched
+00685f30	100.0	0	0	-	already matched
+00685f40	100.0	0	0	-	already matched
+00685f50	100.0	0	0	-	already matched

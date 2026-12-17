@@ -1,0 +1,5 @@
+00414b70	100.0	0	1	default	already matched (twin of 004e8df0)
+00414e90	100.0	0	1	default	already matched (twin of 004e8df0)
+00414ea0	100.0	0	1	default	already matched (twin of 004e8df0)
+00414f60	100.0	0	1	default	already matched (twin of 004e8df0)
+004275b0	100.0	15	1	default	new file: cdecl wrapper, arg pushed to a stdcall callee (no add esp)

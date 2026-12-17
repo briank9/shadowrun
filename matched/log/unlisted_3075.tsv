@@ -1,0 +1,5 @@
+007eb8e0	100.0	0	0	default	already matched (file on disk, check.py MATCH)
+007f4170	100.0	0	2	default	new file: int return of cdecl call (void return gave a tail jmp, 66.7%)
+007fa020	100.0	0	0	default	already matched (file on disk, check.py MATCH)
+00811fc0	100.0	0	0	default	already matched (file on disk, check.py MATCH)
+00811fd0	100.0	0	0	default	already matched (file on disk, check.py MATCH)

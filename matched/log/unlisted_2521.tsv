@@ -1,0 +1,5 @@
+00b75190	100.0	0	0	-	already matched (FUN_00b75190), check.py MATCH
+00b753ed	100.0	0	0	-	already matched (FUN_00b753ed), check.py MATCH
+00b76452	100.0	0	3	/O1 /Gy	from scratch: thiscall, push [ecx+4] (needs /O1) then call thiscall member of same object; ret with no cleanup
+00b76896	100.0	0	0	-	already matched (FUN_00b76896), check.py MATCH
+00b8061e	100.0	0	0	-	already matched (FUN_00b8061e), check.py MATCH

@@ -1,0 +1,5 @@
+00594610	100.0	0	0	-	already matched
+00598020	16.7	0	33	-	partial: thiscall bool (`return f!=0`); original keeps loaded field in eax, builds bool in ecx (xor ecx; setne cl; mov al,cl); ~30 forms tried, none moved above 16.7
+0059b7d0	100.0	0	0	-	already matched
+0059e040	100.0	0	0	-	already matched
+0059e050	100.0	0	0	-	already matched

@@ -1,0 +1,5 @@
+006126a0	100.0	0	1	default	already matched (verify only); check.py MATCH
+006126b0	100.0	0	1	default	already matched (verify only); check.py MATCH
+00617710	100.0	0	1	default	already matched (verify only); check.py MATCH
+00617ff0	100.0	0	1	default	already matched (verify only); check.py MATCH
+0061dbd0	100.0	12	1	default	from scratch (no file existed); MATCH on first compile

@@ -1,0 +1,5 @@
+00431380	100.0	0	1	default	already matched (twin of 004e8df0)
+00431390	100.0	0	1	default	already matched (twin of 004e8df0)
+004313a0	100.0	0	1	default	already matched (twin of 004e8df0)
+004326e0	100.0	0	1	default	already matched (twin of 004e8df0)
+00438500	100.0	15	1	default	new file: thiscall return 1 << [this+4]

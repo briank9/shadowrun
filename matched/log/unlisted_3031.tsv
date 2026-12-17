@@ -1,0 +1,5 @@
+00601cb0	100.0	0	0	-	already matched
+00601f90	100.0	0	1	-	new: `unsigned f(unsigned* p){return *p ^ 0xdeadbeef;}` cdecl
+00602770	100.0	0	0	-	already matched
+006027d0	100.0	0	0	-	already matched
+00602ad0	100.0	0	0	-	already matched

@@ -1,0 +1,5 @@
+00bc0770	100.0	0	1	default	already MATCH in repo (file present); re-verified with check.py; not timed
+00bc5f40	100.0	0	1	default	already MATCH in repo (file present); re-verified with check.py; not timed
+00bc6040	100.0	0	1	default	already MATCH in repo (file present); re-verified with check.py; not timed
+00bc64c0	100.0	0	1	default	already MATCH in repo (file present); re-verified with check.py; not timed
+00bc6ee0	100.0	0	2	default	NEW: written from scratch: int f() { return node->v + 8; } (2 compiles); not timed

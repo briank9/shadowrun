@@ -1,0 +1,5 @@
+005be8f0	100.0	0	1	-	new: `bool f(){return 0 < field_b0;}` (xor eax; cmp; setg al)
+005bf320	100.0	0	0	-	already matched
+005bf330	100.0	0	0	-	already matched
+005bfa80	100.0	0	0	-	already matched
+005c1220	100.0	0	0	-	already matched

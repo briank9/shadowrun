@@ -1,0 +1,5 @@
+005834b0	100.0	0	0	-	already matched
+00584be0	100.0	0	3	-	new: `int __stdcall f(int a0){return a0 & 0xff;}` (signed int arg; unsigned form gives movzx)
+00584bf0	100.0	0	0	-	already matched
+005851b0	100.0	0	0	-	already matched (Havok Array64::GetElement0x40)
+005860a0	100.0	0	0	-	already matched

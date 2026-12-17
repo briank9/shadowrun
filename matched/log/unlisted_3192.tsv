@@ -1,0 +1,5 @@
+0042c570	100.0	0	1	default	already matched (verify only); check.py MATCH
+0042d8a0	100.0	12	1	default	from scratch (no file existed); MATCH on first compile
+0042ec00	100.0	0	1	default	already matched (verify only); check.py MATCH
+0042ec80	100.0	0	1	default	already matched (verify only); check.py MATCH
+004326f0	100.0	0	1	default	already matched (verify only); check.py MATCH

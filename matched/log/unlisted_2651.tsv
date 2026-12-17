@@ -1,0 +1,5 @@
+00bb1d07	100.0	20	6	/O1 /Gy	new file: stdcall inc [eax+8]; /O1 gives inc, /O2 gives add 1 (11 bytes)
+00bd9540	100.0	15	1	default	new file: Havok movzx word + and 0x3fff, thiscall
+00bdc4c0	100.0	0	1	default	already matched (Havok automatch file)
+00bde9c0	100.0	0	1	/O2 /Gy /EHsc	already matched (automatch twin of 00b65a40)
+00bde9d0	100.0	0	1	/O2 /Gy /EHsc	already matched (automatch twin of 00b65a40)

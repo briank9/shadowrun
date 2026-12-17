@@ -1,0 +1,5 @@
+00576350	100.0	0	2	default	hand-written: returns int from this[off+0x40] (int return gives movzx)
+00576360	100.0	0	1	default	automatch file already MATCH (check.py re-verified 100)
+00577cc0	100.0	0	1	default	automatch file already MATCH (check.py re-verified 100)
+00578530	100.0	0	1	default	automatch file already MATCH (check.py re-verified 100)
+00578540	100.0	0	1	default	automatch file already MATCH (check.py re-verified 100)

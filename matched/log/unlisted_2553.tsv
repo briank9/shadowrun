@@ -1,0 +1,5 @@
+0063dc90	100.0	60	2	default	thiscall return f_10 + f_c (int* arr+count*4)
+0063dea0	100.0	0	0	-	already matched (template gtable), logged
+0063dec0	100.0	0	0	-	already matched (template gtable), logged
+0063df60	100.0	0	0	-	already matched, logged
+0063e150	100.0	0	0	-	already matched, logged

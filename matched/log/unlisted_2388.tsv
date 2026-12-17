@@ -1,0 +1,5 @@
+0063e140	100.0	0	1	default	from scratch: cmp [ecx],7; sbb; add 1 = return f_0 >= 7 (unsigned), thiscall
+0063e1b0	100.0	0	0	-	already matched (FUN_0063e1b0), check.py MATCH
+0063e5e0	100.0	0	0	-	already matched (FUN_0063e5e0), check.py MATCH
+0063e680	100.0	0	0	-	already matched (FUN_0063e680), check.py MATCH
+0063e730	100.0	0	0	-	already matched (FUN_0063e730), check.py MATCH

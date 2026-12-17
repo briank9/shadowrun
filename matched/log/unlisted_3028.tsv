@@ -1,0 +1,5 @@
+005e7730	100.0	0	1	-	new: `bool f(){return word_4 == 0xffff;}` (xor eax; cmp word; sete al)
+005e9e60	100.0	0	0	-	already matched
+005e9fb0	100.0	0	0	-	already matched
+005e9fc0	100.0	0	0	-	already matched
+005eac80	100.0	0	0	-	already matched

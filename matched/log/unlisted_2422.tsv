@@ -1,0 +1,5 @@
+007a5ec0	100.0	0	1	default	from scratch: thiscall, stdcall-style 1 arg, or [ecx],eax; ret 4
+007a6150	100.0	0	0	-	already matched (FUN_007a6150), check.py MATCH
+007a6e00	100.0	0	0	-	already matched (FUN_007a6e00), check.py MATCH
+007a9a10	100.0	0	0	-	already matched (FUN_007a9a10), check.py MATCH
+007a9cc0	100.0	0	0	-	already matched (FUN_007a9cc0), check.py MATCH

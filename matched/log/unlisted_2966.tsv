@@ -1,0 +1,5 @@
+00439bf0	100.0	0	1	default	automatch file already MATCH (check.py re-verified 100)
+0043d810	100.0	0	25	default	hand-written: returns int result of cdecl callee 0x43d640 (void return gives pop ecx, not add esp,4)
+00443500	100.0	0	1	default	automatch file already MATCH (check.py re-verified 100)
+00443510	100.0	0	1	default	automatch file already MATCH (check.py re-verified 100)
+00445110	100.0	0	1	default	automatch file already MATCH (check.py re-verified 100)

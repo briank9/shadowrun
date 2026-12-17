@@ -1,0 +1,5 @@
+0046b2f0	100.0	30	4	/O2 /Gy	new file: static register-ABI helper (arg in eax) returning int from dllimport cdecl call, plus caller; void/pop-ecx variants gave 63.6%
+0046b530	100.0	0	1	default	already matched (srPCRenderThread ctor_dtor twin)
+0046b740	100.0	0	1	default	already matched (twin of 004e8df0)
+0046bd90	100.0	0	1	default	already matched (twin of 004e8df0)
+0046d9c0	100.0	0	1	default	already matched (automatch file)

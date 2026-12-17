@@ -1,0 +1,5 @@
+0059d600	100.0	30	2	default (/O2 /Gy /EHsc /arch:SSE2)	from scratch: thiscall forwarder Class_SetHandle(0xff) (004e8df0)
+0059d880	100.0	0	0	default (/O2 /Gy /EHsc /arch:SSE2)	already MATCH: twin of 004e8df0 (automatch)
+0059dd10	100.0	0	0	default (/O2 /Gy /EHsc /arch:SSE2)	already MATCH: twin of 004e8df0 (automatch)
+0059dd90	100.0	0	0	default (/O2 /Gy /EHsc /arch:SSE2)	already MATCH: twin of 004e8df0 (automatch)
+0059e100	100.0	0	0	default (/O2 /Gy /EHsc /arch:SSE2)	already MATCH: twin of 004e8df0 (automatch)

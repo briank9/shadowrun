@@ -1,0 +1,5 @@
+006acb20	100.0	0	0	-	already matched (FUN_006acb20), check.py MATCH
+006acb90	100.0	0	0	-	already matched (FUN_006acb90), check.py MATCH
+006acba0	100.0	0	0	-	already matched (FUN_006acba0), check.py MATCH
+006acdb0	100.0	0	0	-	already matched (FUN_006acdb0), check.py MATCH
+006b1690	100.0	0	1	default	from scratch: cdecl unsigned char arg, movzx + and 0x1f

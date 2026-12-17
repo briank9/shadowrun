@@ -1,0 +1,5 @@
+006f8120	100.0	0	0	-	already matched (FUN_006f8120), check.py MATCH
+006fbc50	100.0	0	0	-	already matched (FUN_006fbc50), check.py MATCH
+006fd800	100.0	0	0	-	already matched (FUN_006fd800), check.py MATCH
+006fd890	100.0	0	0	-	already matched (FUN_006fd890), check.py MATCH
+0070c780	100.0	0	1	default	from scratch: cmp [ecx],4; sbb; add 1 = return f_0 >= 4 (unsigned), thiscall

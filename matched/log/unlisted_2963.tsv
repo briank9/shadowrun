@@ -1,0 +1,5 @@
+0042a030	100.0	0	1	default	automatch file already MATCH (check.py re-verified 100)
+0042a3b0	100.0	0	1	default	automatch file already MATCH (check.py re-verified 100)
+0042cfe0	100.0	0	1	default	automatch file already MATCH (check.py re-verified 100)
+0042cff0	100.0	0	1	default	hand-written: *out = this+0x60 (thiscall, ret 4)
+0042e5f0	100.0	0	1	default	automatch file already MATCH (check.py re-verified 100)

@@ -1,0 +1,5 @@
+00f01559	100.0	0	1	default	already matched (StaticInit global)
+00402c70	100.0	20	1	default	new file: LeaveCriticalSection(this+0xc) thiscall wrapper (dllimport stdcall); sister 009a9980 pattern
+00402dd0	100.0	0	1	default	already matched (twin of 00582070)
+00407990	100.0	0	1	default	already matched (twin of 00668fc0)
+00407ae0	100.0	0	1	default	already matched (twin of 00408300)

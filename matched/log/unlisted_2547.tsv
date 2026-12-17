@@ -1,0 +1,5 @@
+00601eb0	100.0	0	1	default	already MATCH in repo (file present); re-verified with check.py; not timed
+00602120	100.0	0	2	default	NEW: written from scratch: f_0 = 0.0f; return this; not timed
+006022d0	100.0	0	1	default	already MATCH in repo (file present); re-verified with check.py; not timed
+00602300	100.0	0	1	default	already MATCH in repo (file present); re-verified with check.py; not timed
+00609b30	100.0	0	1	default	already MATCH in repo (file present); re-verified with check.py; not timed

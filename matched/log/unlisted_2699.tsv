@@ -1,0 +1,5 @@
+004ca340	100.0	0	0	default (/O2 /Gy /EHsc /arch:SSE2)	already MATCH (matched/004ca340_FUN_004ca340.cpp), check.py re-run
+004cc170	100.0	0	0	default (/O2 /Gy /EHsc /arch:SSE2)	already MATCH: twin of 004e8df0 (automatch)
+004cc400	100.0	0	0	default (/O2 /Gy /EHsc /arch:SSE2)	already MATCH: twin of 004e8df0 (automatch)
+004ce180	100.0	20	1	default (/O2 /Gy /EHsc /arch:SSE2)	from scratch: three zero dword stores, thiscall struct Triple_Obj
+004d34d0	100.0	0	0	default (/O2 /Gy /EHsc /arch:SSE2)	already MATCH: twin of 004e8df0 (automatch)

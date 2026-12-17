@@ -1,0 +1,5 @@
+004bba40	100.0	0	1	default	already MATCH in repo (file present); re-verified with check.py; not timed
+004bc9b0	100.0	0	4	default	NEW: written from scratch; plain (f_1c>>16)&7 compiled to byte load, volatile dword read matched; not timed
+004bcdb0	100.0	0	1	default	already MATCH in repo (file present); re-verified with check.py; not timed
+004bcf80	100.0	0	1	default	already MATCH in repo (file present); re-verified with check.py; not timed
+004be220	100.0	0	1	default	already MATCH in repo (file present); re-verified with check.py; not timed

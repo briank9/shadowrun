@@ -1,0 +1,5 @@
+00ba75b5	100.0	0	1	default	already matched (automatch file, check.py MATCH)
+00ba772e	100.0	0	1	default	already matched (automatch file, check.py MATCH)
+00bab074	100.0	0	1	default	already matched (automatch twin of 0045c780)
+00bab37b	100.0	25	6	/O1 /Gy	new file: COM-style __stdcall virtual (object pushed as arg); /O2 gives 12 bytes with a different slot form
+00bab3cb	100.0	0	1	default	already matched (automatch file, check.py MATCH)

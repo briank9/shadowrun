@@ -1,0 +1,5 @@
+00bcf470	100.0	0	1	default	automatch file already MATCH (check.py re-verified 100)
+00bcf510	100.0	0	1	default	hand-written: 3 dword zero stores (+4,+8,+0) in a thiscall
+00bdcfe0	100.0	0	1	default	hand-written: cdecl int add (Havok)
+00bdcff0	100.0	0	1	default	hand-written: cdecl int add (Havok), twin of 00bdcfe0
+00bdd000	100.0	0	1	default	hand-written: cdecl int add (Havok), twin of 00bdcfe0

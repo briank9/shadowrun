@@ -1,0 +1,5 @@
+00985690	100.0	0	0	-	already matched (FUN_00985690), check.py MATCH
+00985cd0	100.0	0	0	-	already matched (FUN_00985cd0), check.py MATCH
+00986730	100.0	0	0	-	already matched (FUN_00986730), check.py MATCH
+00988230	100.0	0	0	-	already matched (FUN_00988230), check.py MATCH
+00988cfb	100.0	0	1	default	from scratch: __fastcall (ecx value, edx object) return v == s->f_34 (xor eax; cmp; sete)

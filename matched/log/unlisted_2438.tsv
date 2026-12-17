@@ -1,0 +1,5 @@
+0085e3a0	100.0	0	1	default	from scratch: thiscall return inner->head + 8 (two loads then add 8)
+00863f80	100.0	0	0	-	already matched (FUN_00863f80), check.py MATCH
+00864ae0	100.0	0	0	-	already matched (FUN_00864ae0), check.py MATCH
+00865960	100.0	0	0	-	already matched (FUN_00865960), check.py MATCH
+00865970	100.0	0	0	-	already matched (FUN_00865970), check.py MATCH

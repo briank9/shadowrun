@@ -1,0 +1,5 @@
+005e7710	100.0	40	3	default (/O2 /Gy /EHsc /arch:SSE2)	from scratch: bool return id == 0xffff (sete)
+005e9dd0	100.0	0	0	default (/O2 /Gy /EHsc /arch:SSE2)	already MATCH: twin of 004e8df0 (automatch)
+005ea020	100.0	0	0	default (/O2 /Gy /EHsc /arch:SSE2)	already MATCH: twin of 004e8df0 (automatch)
+005f2980	100.0	0	0	default (/O2 /Gy /EHsc /arch:SSE2)	already MATCH: twin of 004e8df0 (automatch)
+005f2b60	100.0	0	0	default (/O2 /Gy /EHsc /arch:SSE2)	already MATCH: twin of 004e8df0 (automatch)

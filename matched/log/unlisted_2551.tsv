@@ -1,0 +1,5 @@
+00630ec0	100.0	0	1	default	already MATCH in repo (file present); re-verified with check.py; not timed
+00632f90	100.0	0	1	default	already MATCH in repo (file present); re-verified with check.py; not timed
+00634920	100.0	0	3	default	NEW: __stdcall wrapper tail-jumping to thiscall 0x668800 on global 0x10fc8e0; plain cdecl wrapper did not tail-jump; not timed
+00637b70	100.0	0	1	default	already MATCH in repo (file present); re-verified with check.py; not timed
+0063b1f0	100.0	0	1	default	already MATCH in repo (file present); re-verified with check.py; not timed
