@@ -1,4 +1,4 @@
-// STATUS: 90.1% eax/ecx/edx temp-register choice for arg pointers and Assign args, push-0/shr order; invariant over 8 source variants (likely LTCG)
+// STATUS: MATCH
 struct Bitstream {
     int pad_0[2];
     void* data;
@@ -27,7 +27,8 @@ struct Obj {
 // FUNCTION: 00662b10
 void Obj::Serialize(Buffer* out)
 {
-    Bitstream bs((count + 0x48) >> 3, 0, 0);
+    unsigned sz = (count + 0x48) >> 3;
+    Bitstream bs(sz, 0, 0);
     bs.BeginWrite(0);
     unsigned magic = 0x4040;
     bs.Write(magic);
