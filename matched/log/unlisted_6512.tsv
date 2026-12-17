@@ -1,0 +1,5 @@
+00995010	100.0	10	1	COMPILER:1310 /O2 /Gy	Wwise AkListBare FindEx by key
+0099aaf0	100.0	10	1	COMPILER:1310 /O2 /Gy	Wwise AkListBare AddLast
+0099b4b0	100.0	10	1	COMPILER:1310 /O2 /Gy	Wwise AkListBare FindEx by ptr (+0xc)
+0099c820	100.0	10	1	COMPILER:1310 /O2 /Gy	Wwise AkHashList Iterator operator++ (+0x8)
+0099d2d0	100.0	10	1	COMPILER:1310 /O2 /Gy	Wwise AkListBare FindEx by key
