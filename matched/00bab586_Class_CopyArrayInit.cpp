@@ -1,4 +1,4 @@
-// STATUS: 90.1% Final field stores after addRef scheduled differently
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
 #include <string.h>
 extern void* __stdcall allocate(unsigned);
@@ -31,8 +31,8 @@ int Object::init(unsigned n, const Pair* source, int key, Resource* owner, int o
     resource = owner;
     owner->vtable->addRef(owner);
     ready = 1;
+    limit = 0x80;
     flags = options;
     active = 1;
-    limit = 0x80;
     return 0;
 }

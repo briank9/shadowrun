@@ -1,4 +1,4 @@
-// STATUS: 90.0% structure/stack/EH identical; scratch registers rotated one step (eax/ecx/edx) throughout, and the Res return temp is at esp+0x20 instead of sharing esp+0x1c
+// STATUS: 90.3% (was 90.0): old=team before nt=*(unsigned*)t fixed entry ecx load; remaining: Res Get out-slot at +0x20 vs shared +0x1c (lea after push), later eax/ecx/edx rotation on &str/IsLocal/FindLevelEntry; size 679 vs 680
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;                          // 0x11e86d8
@@ -96,8 +96,8 @@ struct humanPlayer : Adept::Player {
 // FUNCTION: 007c5920
 void humanPlayer::vf22(Team* t)
 {
-    unsigned nt = *(unsigned*)t;
     unsigned old = team;
+    unsigned nt = *(unsigned*)t;
     if (old != nt && (old == 0 || old == 1) && (nt == 0 || nt == 1)) {
         LevelTable* lt = g_levelTable;
         if (lt != 0)

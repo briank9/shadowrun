@@ -1,4 +1,4 @@
-// STATUS: 90.1% Pointer parameters and paired peer layout fix prologue, final manager call still differs in register order and tag copy
+// STATUS: 93.1% volatile pack-pin on Tag + Tag(1) by-value; left: mov ecx,1/push ecx vs push 1/imm Tag stores
 void LogLock();
 void LogUnlock();
 
@@ -26,7 +26,7 @@ struct Session { int key; const char* name; };
 Session* Singleton_GetLazy();
 
 struct Tag {
-  volatile int value;
+  int value;
   Tag(int v) : value(v) {}
   Tag(const Tag& t) : value(t.value) {}
 };
@@ -120,7 +120,10 @@ int Network::StartPartyClient(void* a, void* b, void* c, const NetworkAddress& a
   DyconetConnectionIdentifier connection;
   connection.Generate();
   Tag trunk(1);
-  g_manager.vtable->Start(&g_manager, a, b, trunk, c, trunk, endpoint, d, 1, connection);
+  *(volatile int*)&trunk.value = trunk.value;
+  g_manager.vtable->Start(&g_manager, a, b, trunk, c, Tag(1), endpoint, d, 1, connection);
   return 0x3ec;
 }
 }
+
+

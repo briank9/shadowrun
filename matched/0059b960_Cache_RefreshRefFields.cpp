@@ -1,4 +1,4 @@
-// STATUS: 90.0% scratch-register choices only (Assign arg ecx/edx vs eax, registry-vs-&s load order, WS dtor heap/s regs); structure, frame and ebp use match
+// STATUS: 92.2% (was 90.0): named const char* before Assign on first loop + RefreshB entry loop fixes Assign eax + Replace lea/this order; handle loop still edx vs eax for t->name and lea eax vs edx for &s (named/An/PutNamed either no-ops or swaps this to ebx → 70%)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
@@ -83,7 +83,7 @@ __forceinline void Owner::RefreshB()
       WS s;
       s.Init(name);
       s.Assign(g_sep);
-      s.Assign(e->name);
+      const char* pn = e->name; s.Assign(pn);
       Put(g_registry, e, &s);
     }
   }
@@ -117,7 +117,7 @@ void Owner::RefreshRefFields()
         WS s;
         s.Init(name);
         s.Assign(g_sep);
-        s.Assign(e->RefName()->s);
+        const char* p = e->RefName()->s; s.Assign(p);
         g_registry->Replace(e, &s);
       }
     }

@@ -1,4 +1,4 @@
-// STATUS: 90.0% tail: original loads Holder::flag late (dl) with t in ecx/eax per path; ours loads flag early
+// STATUS: MATCH
 struct Obj { int f0; int id; };
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -69,8 +69,8 @@ struct Finder { Provider* Find(Obj* o, int flag); };   // 0x5887e0
 
 struct Holder;
 struct Target { char pad[0x100]; int a; int b; char pad108[0x332 - 0x108]; char flag;
-  inline void SetA(int id, char f);
-  inline void SetB(int id, char f); };
+  inline void SetA(int id, char& f);
+  inline void SetB(int id, char& f); };
 struct World { char pad[0x70]; unsigned handle; };
 
 struct Holder {
@@ -86,8 +86,9 @@ struct Holder {
 
 };
 
-void Target::SetA(int id, char f) { a = id; b = 0; flag = f; }
-void Target::SetB(int id, char f) { b = id; a = 0; flag = f; }
+template<class T> __forceinline T Tn(T x){ return x ? x : x; }
+void Target::SetA(int id, char& f) { a = id; b = 0; flag = f; }
+void Target::SetB(int id, char& f) { b = id; a = 0; flag = f; }
 
 // FUNCTION: 00830730
 void Holder::ResolveFields(Target* t)
@@ -104,9 +105,9 @@ void Holder::ResolveFields(Target* t)
     r2 = ResolveMid(&g_HandleTable[hi & 0xffff], hi);
   }
   if (r1) {
-    t->SetA(r1->id, flag);
+    Tn(t)->SetA(r1->id, flag);
     return;
   }
   if (r2)
-    t->SetB(r2->id, flag);
+    Tn(t)->SetB(r2->id, flag);
 }
