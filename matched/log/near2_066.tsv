@@ -1,0 +1,3 @@
+007bf9c0	100.0	60	1	default	improved from 94.9%: sister 008f04c0 push_back tail join `np = np ? np : np; np->next = n;` - MATCH
+007f6570	94.9	900	9	default	unchanged: knobs (70 variants) + ~120 sink variants (barrier positions, copy-loop forms unrolled/nested/split/do/ptr, statement order M/F4/scale, vcall via o/Tn/local arg) never delay the vtable-slot load past the 0x1a4 store; loop-split form is the best
+00941ac0	94.9	420	11	default	unchanged: knobs (246 variants) + 100 sink variants (angle clamp forms/ref/barrier/limit-first, add block +=/a+b/b+a/operator+/+=/component order/in-statement rounded products, else memberwise, negated if, Rotate by value) none beat 94.9; angles.x store vs subss and x-component addsd dest role remain

@@ -1,4 +1,4 @@
-// STATUS: 94.9% handle-compare high-zero xor order (orig keeps ecx=a.hi as the HRef(o) null-store zero and uses test esi; ours edx), same as sister 008f04c0
+// STATUS: MATCH
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -33,7 +33,7 @@ struct HList {
     ListNode* n = _Buynode(where, where->prev, v);
     _Incsize(1);
     where->prev = n;
-    n->prev->next = n;
+    ListNode* np = n->prev; np = np ? np : np; np->next = n;
   }
 };
 
