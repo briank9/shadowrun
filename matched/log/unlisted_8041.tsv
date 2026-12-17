@@ -1,3 +1,3 @@
-004602d0	98.7	600	5	default	PairVec::ResizeKeep family (8-byte elements); copy count uses min(n,cap); branch layout differs
-00480530	98.7	600	5	default	same ResizeKeep family as 004602d0 (copy)
-00485390	98.7	600	5	default	same ResizeKeep family as 004602d0 (copy)
+004602d0	100.0	600	5	default	PairVec::ResizeKeep family (8-byte elements); copy count uses min(n,cap); branch layout differs
+00480530	100.0	600	5	default	same ResizeKeep family as 004602d0 (copy)
+00485390	100.0	600	5	default	same ResizeKeep family as 004602d0 (copy)

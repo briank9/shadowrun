@@ -1,4 +1,4 @@
-// STATUS: 98.7% ResizeKeep (8-byte elements); copy count and branch layout differ slightly
+// STATUS: MATCH (single param ResizeKeep(int n): original is ret 4, keep param removed)
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -10,11 +10,11 @@ struct Pair8 { int a; int b; };
 struct PairVec {
     Pair8* data;
     int capacity;
-    void ResizeKeep(int n, int keep);
+    void ResizeKeep(int n);
 };
 
 // FUNCTION: 004602d0
-void PairVec::ResizeKeep(int n, int keep) {
+void PairVec::ResizeKeep(int n) {
     if (n == capacity) return;
     if (n > 0) {
         Pair8* nd = new (g_allocDesc) Pair8[n];
