@@ -1,0 +1,5 @@
+009b3b10	100.0	47	0	/O2 /Gy	COMPILER 1310, #pragma pack(push,1)
+009bb430	100.0	47	0	/O2 /Gy	COMPILER 1310, flipped if >= 8
+009bf320	100.0	47	0	/O2 /Gy	already MATCH on main
+009c5420	100.0	47	0	/O2 /Gy	COMPILER 1310, inline Base::~Base()
+009c7f70	70.2	47	14	/O2 /Gy	COMPILER 1310, eax/ecx swap + pool load
