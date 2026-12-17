@@ -1,4 +1,4 @@
-// STATUS: 98.7% only the 2nd CacheIter init picks ecx for &l where the original uses eax (lea eax; lea ecx; mov)
+// STATUS: MATCH
 struct Cache;
 struct Target {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -30,7 +30,7 @@ struct HList {
         ListNode* n = _Buynode(where, where->prev, v);
         _Incsize(1);
         where->prev = n;
-        n->prev->next = n;
+        { ListNode*& q = n->prev->next; q = n; }
     }
 };
 struct CacheIter {

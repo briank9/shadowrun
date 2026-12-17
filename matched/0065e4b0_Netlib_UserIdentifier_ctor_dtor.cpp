@@ -1,4 +1,4 @@
-// STATUS: 98.6% 630/630 bytes, only stack offsets for registration iterator and logging temporaries differ.
+// STATUS: MATCH
 struct CS { void Enter(); void Leave(); };
 CS* __cdecl GetCS(void);
 struct LogCfg { char pad_0[0x20c]; int level; };
@@ -52,7 +52,7 @@ struct Gamertag {
     Gamertag() { memset(text, 0, sizeof(text)); }
 };
 struct Iterator { void* ptr; Iterator(void* p) : ptr(p) {} };
-struct UserList { Iterator Add(const UserIdentifier&, User* const&); };
+struct UserList { __declspec(noalias) Iterator Add(const UserIdentifier&, User* const&); };
 struct Registry { int pad[2]; UserList users; };
 struct Owner {
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
@@ -89,11 +89,11 @@ User::User(Owner* parent, const UserIndex& ix, const UserIdentifier& key, const 
     connection.Set(conn);
     localIndex = local;
     gamertag = tag;
-    static_cast<volatile int&>(skill.value) = rating;
+    { int& q = skill.value; q = rating; }
     muteMask = mask;
     timestamp = -1.0;
     User* self = this;
-    Registry* registry = static_cast<Owner* volatile&>(owner)->GetRegistry();
+    Registry* registry = owner->GetRegistry();
     registry->users.Add(id, self);
     LogObj* p = g_netStatusLog;
     if (p == 0) {

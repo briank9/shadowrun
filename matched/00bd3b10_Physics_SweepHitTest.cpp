@@ -1,4 +1,6 @@
-// STATUS: 98.7% Same size. SSE2 operand scheduling differs in the second sweep and plane projection.
+// STATUS: 98.9% Same size. Only the n2.Dot(top) in `distance` differs: original makes n2.x/n2.z the mulsd dest
+// (dead Pad x8 block from knobs fixed the second sweep; Pad/leaf/swap sinks on that Dot did not help).
+__forceinline float Pad(float a) { float q = a; return q; }
 #include <math.h>
 #pragma intrinsic(fabs)
 struct hkBool {
@@ -63,7 +65,7 @@ hkBool Sweep::Physics_SweepHitTest(Caster* caster, const Vec& first, const Vec& 
   float above = up;
   float below = down;
   float length = above + below;
-  normal.Set(0, 1, 0, 0);
+  normal.Set(0, 1, 0, 0); { float q = Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(up * down)))))))); }
   float fraction = 3.40282e38f;
   Vec n1, n2;
   hkBool hit1;

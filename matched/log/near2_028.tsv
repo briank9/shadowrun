@@ -1,0 +1,3 @@
+00846330	100.0	1500	16	default	improved from 98.8%: MATCH - 2nd walk as inline FirstAlive() + `if (!best) { r = FirstAlive(); if (r != 0) return r; return 0; } return best;` (shares best/0 epilogue), and weighted distance computed twice (`float s = E; float d2 = E;` CSE) instead of `s = d2` copy
+0051cc40	100.0	120	3	default	improved from 98.7%: MATCH by knobs pin, push_back tail store as { ListNode*& q = n->prev->next; q = n; }
+007048e0	98.7	900	20	default	unchanged: knobs 150 variants + 433 sink variants (offset store forms plain/ref/volatile/Tn/zero local/Stream ptr, Tn on 6*n and indices, all 3-statement orders, assignment-in-arg) - offset=0 store still issued before the 6n lea/push 8

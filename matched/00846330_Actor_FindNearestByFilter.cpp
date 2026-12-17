@@ -1,4 +1,4 @@
-// STATUS: 98.8% one xmm source reg (cvtss2sd xmm1,xmm0 vs xmm1,xmm1) in the *3.0 branch; return-0 block placed after the pops instead of before the best epilogue
+// STATUS: MATCH
 struct Vec3 { float x, y, z; };
 inline Vec3 operator-(const Vec3& a, const Vec3& b) {
     Vec3 r;
@@ -41,6 +41,17 @@ struct CacheIter {
     void Release();        // 0x480d20
 };
 
+__forceinline Entry* FirstAlive(Cache* c) {
+    CacheIter it2(c);
+    it2.Reset();
+    Entry* e;
+    do {
+        e = it2.Next();
+        if (!e) return 0;
+        it2.Release();
+    } while (e->IsDead());
+    return e;
+}
 struct Queue {
     char pad_0[0x1f8];
     char cache[1];
@@ -64,24 +75,14 @@ Entry* Queue::FindNearestByFilter(const Vec3* p, int mode) {
         case 4: if (!e->Flag340()) full = false; break;
         }
         Vec3 d = *p - e->GetXform()->pos;
+        float s = d.y * d.y + d.x * d.x + d.z * d.z;
         float d2 = d.y * d.y + d.x * d.x + d.z * d.z;
-        float s = d2;
         if (!full) s *= 3.0;
         if (bestD > s) {
             bestD = d2;
             best = e;
         }
     }
-    if (best) return best;
-    {
-    CacheIter it2((Cache*)cache);
-    it2.Reset();
-    Entry* e;
-    do {
-        e = it2.Next();
-        if (!e) return 0;
-        it2.Release();
-    } while (e->IsDead());
-    return e;
-    }
+    if (!best) { Entry* r = FirstAlive((Cache*)cache); if (r != 0) return r; return 0; }
+    return best;
 }
