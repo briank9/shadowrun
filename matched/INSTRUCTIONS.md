@@ -1565,3 +1565,14 @@ Lbound iterators, float vector ctors, `if (p) *p = v;`. Lessons:
 - Scalar deleting dtor: the marker goes on an out-of-line `X::~X() {}`; the pushed size is sizeof(X) rounded up to 4.
 - Unsolved: Wwise virtual calls `call dword ptr [eax+N]` under /O2-style scheduling (cl 14 /O2 always gives
   `mov edx,[eax+N]; call edx`; /O1 adds a frame). Wwise may have been built with a different compiler.
+
+## BOOL RETURNS (tools/match/gen_bool.py, B01-B18)
+- A field loaded into its own register before the compare (`mov eax,[ecx+N]; cmp eax,K`) instead of folded
+  (`cmp dword ptr [ecx+N],K`) means the field is `volatile`.
+- `return a OP b;` builds the bool in a free register and copies it (`xor ecx,ecx; cmp; setcc cl; mov al,cl`) whenever
+  eax still holds an operand; `return E ? true : false;` (or if/return true/false, or `bool r = E; return r;`) puts the
+  setcc straight into al with no xor.
+- `cmp [m],K; sbb eax,eax; add eax,1; test al,al; sete` = inline `int H() { if (f >= K) return 1; return 0; }` with
+  `return !(char)H();`.
+- Unsolved: Wwise `mov edx,[ecx+N]; xor eax,eax; test edx,edx; setcc al` (15 functions) - cl 14 always picks ecx.
+  With C05 and D17 this suggests Wwise was built by a different compiler version.

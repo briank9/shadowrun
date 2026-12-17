@@ -1,0 +1,17 @@
+// STATUS: MATCH (gen: bool B01)
+// FUN_0059f630 (16 bytes), see tools/match/gen_bool.py
+struct T {
+    char pad_0[0x8];
+    int x;                                   // +0x8
+};
+struct S {
+    T* p;                                    // +0x0
+    int v;                                   // +0x4
+    bool FUN_0059f630();
+};
+
+// FUNCTION: 0059f630
+bool S::FUN_0059f630()
+{
+    return v == p->x;
+}
