@@ -1,23 +1,47 @@
-// STATUS: 31.2% find-or-add: loop and alloc call layout differ (original keeps key in edi and tests the head before the loop)
-struct Node { Node* next; char pad_4[4]; unsigned int key; char pad_c[4]; unsigned int value; };
-struct Pool {
-  Node* head;
-  Node* __thiscall Alloc();
-  // FUNCTION: 009cecf0
-  void* __thiscall FindOrAdd(unsigned int key);
+// STATUS: MATCH
+// FUNCTION: 0x009cecf0
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+
+namespace Wwise {
+
+struct PairItem {
+    unsigned int key;
+    unsigned int pad;
+    unsigned int value;
 };
-void* Pool::FindOrAdd(unsigned int key) {
-  Node* n = head;
-  void* found = 0;
-  if (n) {
-    do {
-      if (n->key == key) { found = (char*)n + 0x10; break; }
-      n = n->next;
-    } while (n);
-  }
-  if (found) return found;
-  Node* a = Alloc();
-  if (!a) return 0;
-  *(unsigned int*)a = key;
-  return (char*)a + 8;
+
+struct WwNode2 {
+    WwNode2* next;
+    unsigned int pad0;
+    PairItem item;
+};
+
+struct WwOwner2 {
+    WwNode2* head;
+    PairItem* Grow();
+
+    unsigned int* Exists(unsigned int key) {
+        for (WwNode2* p = head; p != 0; p = p->next) {
+            if (p->item.key == key)
+                return &p->item.value;
+        }
+        return 0;
+    }
+
+    unsigned int* Wwise_FUN_009cecf0(unsigned int key);
+};
+
+unsigned int* WwOwner2::Wwise_FUN_009cecf0(unsigned int key) {
+    unsigned int* p = Exists(key);
+    if (p == 0) {
+        PairItem* n = Grow();
+        if (n != 0) {
+            n->key = key;
+            return &n->value;
+        }
+    }
+    return p;
+}
+
 }
