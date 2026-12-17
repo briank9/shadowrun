@@ -1,0 +1,3 @@
+009a0130	100.0	67	1	/O2 /Gy	COMPILER 1310, new file
+009a3290	0.0	67	6	/O2 /Gy	skipped, prologue/LEA vs ADD regalloc diff on 2-key hash lookup
+009a33f0	0.0	67	2	/O2 /Gy	skipped, identical 2-key hash lookup pattern as 009a3290
