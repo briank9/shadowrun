@@ -1,4 +1,4 @@
-// STATUS: 96.9% The two Vec3 temporaries share a slot, reducing the frame by 16 bytes. Some X/Y loads and ray arguments are scheduled differently.
+// STATUS: 98.6% improved from 96.9%: frame now right (LD struct local/d + align(8) handle copy + FT from/to struct); left: d x/y load roles in the first loop, RayCaster ctor arg registers (filter in edx vs eax)
 #define _SECURE_SCL 0
 #include <vector>
 #include <math.h>
@@ -12,7 +12,7 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   volatile HandleEntry* q = p;
   Obj* o = q->obj; unsigned t = q->tag;
   unsigned hh = h;
-  volatile HandleEntry e;
+  __declspec(align(8)) volatile HandleEntry e;
   e.obj = o; e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
@@ -94,8 +94,10 @@ struct Condition_OnScreen {
   bool UpdateNearbyFlags();
 };
 
+__forceinline void Sub(Vec3* r, const Vec3& a, const Vec3& b) { r->y = a.y-b.y; r->x = a.x-b.x; r->z = a.z-b.z; }
 // FUNCTION: 005af4c0
 bool Condition_OnScreen::UpdateNearbyFlags() {
+  struct LD { Vec3 local; Vec3 d; } ld;
   double now = g_clock->now;
   updated = now;
   float r2 = radius * radius;
@@ -104,7 +106,8 @@ bool Condition_OnScreen::UpdateNearbyFlags() {
   for (Entries::iterator it = entries.begin(); it != entries.end(); ++it) {
     unsigned* ph = &(*it)->handle.h;
     if (Resolve(&g_HandleTable[*ph & 0xffff], *ph)) {
-      const Vec3& d = (*it)->matrix.pos - point;
+      Sub(&ld.d, (*it)->matrix.pos, point);
+      const Vec3& d = ld.d;
       if (d.LengthSquared() <= r2) {
         ++count;
         (*it)->nearby = true;
@@ -121,7 +124,7 @@ bool Condition_OnScreen::UpdateNearbyFlags() {
     bool inX = false;
     bool inY = false;
     bool visible = false;
-    Vec3 local;
+    Vec3& local = ld.local;
     local = (*it)->matrix.InversePoint(point);
     if (fabsf(local.y) <= kEpsilon) inY = true;
     if (fabsf(local.x) <= kEpsilon) inX = true;
@@ -138,7 +141,7 @@ bool Condition_OnScreen::UpdateNearbyFlags() {
         Group* group = o->group;
         o = group->member.Get();
       }
-      F4 to, from;
+      struct FT { F4 from; F4 to; } ft; F4& from = ft.from; F4& to = ft.to;
       Entry* e = *it;
       Struct_CopyWithZeroTail(&from, &e->matrix.pos);
       Struct_CopyWithZeroTail(&to, &point);

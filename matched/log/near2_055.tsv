@@ -1,0 +1,3 @@
+00772940	100.0	900	9	default	improved from 96.3%: MATCH - Sys holds the table pointer directly (g_mgr->sys->t->Get) + volatile read of g_mgr; knobs found nothing
+00bc9b70	100.0	700	6	default	improved from 96.2%: MATCH - knobs join on the bits (J_) fixed eax, _ReadWriteBarrier after the reload keeps pop edi late, and writing |v|/bits into the dead trimEnd/start param slots fixed the slots
+006ac770	99.1	1500	40	default	improved from 96.6%: knobs joins J_(b.x - a.x) and J_(b.z - a.z) on dx/dz; left: y-blend cvt pair order + z mulsd role; ~1500 sink variants (join subsets, barriers, Blend forms, rolled loops) no further change

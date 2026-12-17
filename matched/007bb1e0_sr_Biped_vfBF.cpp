@@ -1,4 +1,4 @@
-// STATUS: 97.1% Pad() temp count (Pad(Pad(p->threshold - Pad(Pad(f)))), Pad(Pad(amount)) + total, src = src ? src : src) fixed the loop-block addsd roles. Still: parameter registers ebx/ebp (id vs src), stack slots, first subsd/addsd xmm roles.
+// STATUS: 98.1% flag/upper/owner moved into the f/bits union (fixes all stack slots); masks read into locals a_(298) then b_(284). Still: id/src ebx/ebp swap (whole function), first subsd/addsd xmm roles (threshold-f, amount+total).
 #define V4(s) virtual void s##a(); virtual void s##b(); virtual void s##c(); virtual void s##d();
 #define V16(s) V4(s##a) V4(s##b) V4(s##c) V4(s##d)
 
@@ -142,23 +142,23 @@ struct Biped {
 // FUNCTION: 007bb1e0
 void Biped::vfBF(float amount, const Identifier& id, Biped* src, int kind)
 {
-    union { float f; unsigned bits; };
+    union { float f; unsigned bits; char flag; double upper; Tracker* owner; };
     src = src ? src : src;
     Params* p = (Params*)Resolve(&g_HandleTable[params & 0xffff], params);
     if (!CheckThresholdActive(p)) {
         if (flag288)
             Ordinal_5020(v290, v294, &f);
         else
-            bits = (~mask298 & mask284) | (~mask284 & mask298);
+            { unsigned a_ = mask298; unsigned b_ = mask284; bits = (~a_ & b_) | (~b_ & a_); }
         total = Pad(Pad(p->threshold - Pad(Pad(f))));
     } else {
-        double upper = ReadFloat29c();
+        upper = ReadFloat29c();
         total = (float)(upper - ReadFloat284());
     }
     if (amount == 0.0f) return;
     total = Pad(Pad(amount)) + total;
     Game* game = g_game;
-    char flag = game->Check(this);
+    flag = game->Check(this);
     if (amount > 0.0f) {
         last.Assign(id);
         stamp = g_clock->now;
@@ -193,7 +193,7 @@ void Biped::vfBF(float amount, const Identifier& id, Biped* src, int kind)
     } else if (!src) {
         Node* it = history.head->next;
         Tracker* tracker = g_pool->Find(id);
-        Tracker* owner = self.Get();
+        owner = self.Get();
         if (amount < 0.0f) do {
             if (it == history.head) break;
             bool credit = false;

@@ -1,0 +1,3 @@
+00a24687	96.7	20	0	/O1 /Oy- /Gy /hotpatch	unchanged: known dead end - dxerr.lib is VS2003 (jump tables without alignment padding), code and tables already equal; no compiles spent
+0056d5c0	96.6	150	10	default	unchanged: push ebx one insn late vs first e.obj stack store; knobs 76 variants + ~150 sink variants (body/arg orders, Resolve volatile/return forms, Get() handle forms, a/b compare orders, Ratio shapes, Tn on hh/a, barriers) all <=96.6
+0049cae0	100.0	441	18	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 96.6%: real VS2005 std::map<u64,Val,GameAlloc> walk under the Guard (copied from sister 0049c630) + real std::list<Obj*>::push_back (_SECURE_SCL 0, /MD), Obj* o as a loop local -> MATCH first compile (knobs on the hand-written form only reached 99.0)

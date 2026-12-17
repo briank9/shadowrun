@@ -1,4 +1,8 @@
-// STATUS: 96.8% Sound list occupies a different stack slot and shifts earlier locals by eight bytes.
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <vector>
+#include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 extern void* g_heap;
@@ -13,14 +17,25 @@ struct WString {
             Mem_FreeOrRelease((long*)p - 1, g_heap);
     }
 };
-struct WVec {
-    int reserved;
-    WString* first;
-    WString* end;
-    WString* limit;
-    WVec() : first(0), end(0), limit(0) {}
-    ~WVec();
+template<class T> class GameAlloc {
+public:
+  typedef T value_type; typedef T* pointer; typedef T& reference;
+  typedef const T* const_pointer; typedef const T& const_reference;
+  typedef unsigned int size_type; typedef int difference_type;
+  template<class U> struct rebind { typedef GameAlloc<U> other; };
+  GameAlloc() throw() {}
+  GameAlloc(const GameAlloc&) throw() {}
+  template<class U> GameAlloc(const GameAlloc<U>&) throw() {}
+  pointer address(reference x) const { return &x; }
+  const_pointer address(const_reference x) const { return &x; }
+  pointer allocate(size_type n);
+  pointer allocate(size_type n, const void*) { return allocate(n); }
+  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, g_heap); }
+  void construct(pointer p, const T& v) { new ((void*)p) T(v); }
+  void destroy(pointer p) { p->~T(); }
+  size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
 };
+typedef std::vector<WString, GameAlloc<WString> > WVec;
 struct SoundManager { void Play(const WVec&); };
 extern SoundManager* g_sound;
 struct Vec3 {

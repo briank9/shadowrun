@@ -1,4 +1,5 @@
-// STATUS: 96.6% only SSE scheduling of the s/t cvt in the x/y/z blend and one mulsd operand order differ
+// STATUS: 99.1% y-blend: one cvtss2sd/cvtps2pd pair swapped; z-blend mulsd dest is b.z instead of t (joins J_ on dx/dz fixed the rest)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
 extern const float g_zero;   // 0xf1b18c
 extern const float g_one;    // 0xf1b190
@@ -31,9 +32,9 @@ struct Sphere {
 // FUNCTION: 006ac770
 void Sphere::Merge(const Sphere& a, const Sphere& b)
 {
-    float dx = b.x - a.x;
+    float dx = J_(b.x - a.x);
     float dy = b.y - a.y;
-    float dz = b.z - a.z;
+    float dz = J_(b.z - a.z);
     float d = (float)sqrt((float)(dx * dx + dy * dy + dz * dz));
     float zero = g_zero;
     if (a.r + d <= b.r || a.r <= zero) {

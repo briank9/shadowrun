@@ -1,8 +1,17 @@
-// STATUS: 96.6% named 64-bit id + late o store fixes the scheduling, but scratch regs after it rotate one step (hi/lo ecx/edx swapped)
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
+// STATUS: MATCH
+// Real VS2005 std::map (map<u64,Val,GameAlloc>, as 0049c630) + std::list<Obj*> push_back (_SECURE_SCL 0, /MD).
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <map>
+#include <list>
+#include <new>
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
+extern void* DAT_011e86d8;
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 
 struct Obj { char pad_0[0x10]; unsigned __int64 id; };
 struct HandleEntry { Obj* obj; unsigned tag; };
@@ -21,87 +30,67 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   return 0;
 }
 
-struct Node {
-  Node* left; Node* parent; Node* right;
-  int key[3];
-  unsigned val;     // +0x18
-  int f1c;
-  char color; char isnil;
+struct TableRef { unsigned h; };
+struct Val { TableRef ref; int d; };
+template<class T> class GameAlloc {
+public:
+  typedef T value_type; typedef T* pointer; typedef T& reference;
+  typedef const T* const_pointer; typedef const T& const_reference;
+  typedef unsigned int size_type; typedef int difference_type;
+  template<class U> struct rebind { typedef GameAlloc<U> other; };
+  GameAlloc() throw() {}
+  GameAlloc(const GameAlloc&) throw() {}
+  template<class U> GameAlloc(const GameAlloc<U>&) throw() {}
+  pointer address(reference x) const { return &x; }
+  const_pointer address(const_reference x) const { return &x; }
+  pointer allocate(size_type n) {
+    void* p = Mem_AllocWithTlsHeap(n * sizeof(T), DAT_011e86d8);
+    if (!p) throw std::bad_alloc();
+    return (pointer)p;
+  }
+  pointer allocate(size_type n, const void*) { return allocate(n); }
+  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+  void construct(pointer p, const T& v) { new ((void*)p) T(v); }
+  void destroy(pointer p) { p->~T(); }
+  size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
 };
-
+template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
+template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
+typedef std::map<unsigned __int64, Val, std::less<unsigned __int64>, GameAlloc<std::pair<const unsigned __int64, Val> > > Map;
+typedef std::list<Obj*> ObjList;
+struct Lock {
+    char cs[0x18];
+    long count;                 // +0x18
+    void Acquire() { EnterCriticalSection(cs); InterlockedIncrement(&count); }
+    void Release() { InterlockedDecrement(&count); LeaveCriticalSection(cs); }
+};
 struct Cache {
-  int f0;
-  Node* head;       // +4
-  int f8;
-  char cs[0x18];    // +0xc
-  long count;       // +0x24
+    Map items;
+    Lock lock;                  // +0xc
 };
-extern Cache* g_cache;
-
 struct Guard {
-  Cache* c;
-  Node* it;
-  Guard(Cache* cc) {
-    c = cc;
-    char* b = (char*)cc + 0xc;
-    EnterCriticalSection(b);
-    InterlockedIncrement((long*)(b + 0x18));
-    Node* h = cc->head;
-    it = h->left;
-  }
-  ~Guard() {
-    char* b = (char*)c + 0xc;
-    InterlockedDecrement((long*)(b + 0x18));
-    LeaveCriticalSection(b);
-  }
-  unsigned& Next() {
-    unsigned& n = it->val;
-    if (!it->isnil) {
-      if (!it->right->isnil) {
-        Node* p = it->right;
-        while (!p->left->isnil) p = p->left;
-        it = p;
-      } else {
-        Node* p;
-        while (!(p = it->parent)->isnil && it == p->right) it = p;
-        it = p;
-      }
+    Cache* c;
+    Map::iterator it;
+    Guard(Cache* cache) {
+        c = cache;
+        cache->lock.Acquire();
+        it = cache->items.begin();
     }
-    return n;
-  }
+    ~Guard() { c->lock.Release(); }
 };
+extern Cache* g_cache;          // 0x127795c
 
-struct LNode { LNode* next; LNode* prev; Obj* val; };
-struct ObjList {
-  void* alval;
-  LNode* head;
-  unsigned size;
-  LNode* _Buynode(LNode* next, LNode* prev, Obj* const& v);   // 0049b970
-  void _Incsize(unsigned n);                                   // 0049b6c0
-  void push_back(Obj* const& v) {
-    LNode* pn = head;
-    LNode* nn = _Buynode(pn, pn->prev, v);
-    _Incsize(1);
-    pn->prev = nn;
-    nn->prev->next = nn;
-  }
-};
-
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
 // FUNCTION: 0049cae0
 bool HashTable_RehashBuckets(int* counter, ObjList* out) {
-  Obj* o;
   int old = *counter;
   if (++*counter == 0x133) *counter = 0;
   Guard g(g_cache);
-  while (g.it != g.c->head) {
-    unsigned& h = g.Next();
-    Obj* r = Resolve(&g_HandleTable[h & 0xffff], h);
-    unsigned __int64 id = r->id;
-    o = r;
-    if (id % 0x133 == old)
+  while (g.it != g.c->items.end()) {
+    TableRef& r = g.it->second.ref;
+    ++g.it;
+    Obj* o = Resolve(&g_HandleTable[r.h & 0xffff], r.h);
+    if (o->id % 0x133 == old)
       out->push_back(o);
   }
-  return out->size != 0;
+  return !out->empty();
 }
