@@ -1,0 +1,5 @@
+009d8720	100.0	15	2	COMPILER:1310 /O2 /Gy	Wwise table lookup + clamp [0, 0x58]
+009da7c0	100.0	10	1	COMPILER:1310 /O2 /Gy	Wwise GetData(&size) + conditional Process
+009da9f0	100.0	10	1	COMPILER:1310 /O2 /Gy	Wwise GetData(&size) + conditional Process
+009e3610	0.0	5	0	COMPILER:1310 /O2 /Gy /arch:SSE	custom LTCG eax+ecx regcall DSP helper
+009f8000	0.0	5	0	COMPILER:1310 /O2 /Gy /arch:SSE	custom LTCG eax+ecx regcall DSP helper
