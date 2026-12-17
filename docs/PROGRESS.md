@@ -1,27 +1,27 @@
 # Matching progress
 
-_Updated 2026-12-17 01:07 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-17 01:12 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 55,868 | 71,469 | `████████████████░░░░` 78.17% |
-| **Code bytes** | 4,419,188 | 8,337,827 | `███████████░░░░░░░░░` 53.00% |
-| Close (90-99.9%) | 427 | | |
+| **Functions** | 55,943 | 71,469 | `████████████████░░░░` 78.28% |
+| **Code bytes** | 4,420,414 | 8,337,827 | `███████████░░░░░░░░░` 53.02% |
+| Close (90-99.9%) | 428 | | |
 
 ## Over time
 
-![history](history.svg?v=55868)
+![history](history.svg?v=55943)
 
-Recent pace: **2,126 functions/hour** (at this pace the remaining 15,601 would take ~0 days).
+Recent pace: **2,120 functions/hour** (at this pace the remaining 15,526 would take ~0 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=55868)
+![by function size](sizes.svg?v=55943)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
-| 0-15 | 20,341 | 21,393 | `██████████████░` 95.1% |
-| 16-63 | 21,121 | 28,155 | `███████████░░░░` 75.0% |
+| 0-15 | 20,355 | 21,393 | `██████████████░` 95.1% |
+| 16-63 | 21,182 | 28,155 | `███████████░░░░` 75.2% |
 | 64-127 | 6,730 | 9,991 | `██████████░░░░░` 67.4% |
 | 128-511 | 6,242 | 9,061 | `██████████░░░░░` 68.9% |
 | 512-2047 | 1,371 | 2,480 | `████████░░░░░░░` 55.3% |
@@ -29,15 +29,15 @@ Recent pace: **2,126 functions/hour** (at this pace the remaining 15,601 would t
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=55868)
+![top contributors](top_contributors.svg?v=55943)
 
 
 ## By game area (largest 25, by name prefix)
 
 | area | done | total | |
 |---|---:|---:|---|
-| `unnamed (FUN_...)` | 20,621 | 26,741 | `████████████░░░` 77.1% |
-| `Havok` | 4,487 | 7,343 | `█████████░░░░░░` 61.1% |
+| `unnamed (FUN_...)` | 20,689 | 26,741 | `████████████░░░` 77.4% |
+| `Havok` | 4,494 | 7,343 | `█████████░░░░░░` 61.2% |
 | `StaticInit` | 7,210 | 7,289 | `███████████████` 98.9% |
 | `Wwise` | 1,275 | 4,262 | `████░░░░░░░░░░░` 29.9% |
 | `Obj` | 1,381 | 1,510 | `██████████████░` 91.5% |
@@ -64,11 +64,11 @@ Recent pace: **2,126 functions/hour** (at this pace the remaining 15,601 would t
 
 ## Who is working on what
 
-_As of 2026-12-17 06:11 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-17 06:13 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 340: unlisted_2288, unlisted_2315, unlisted_2318, unlisted_2398, unlisted_2471, unlisted_2520, unlisted_2522, unlisted_2523, unlisted_2532, unlisted_2536, unlisted_2537, unlisted_2542 ... | 411 |
+| briank9 | 260: unlisted_2288, unlisted_2398, unlisted_2471, unlisted_2523, unlisted_2532, unlisted_2536, unlisted_2537, unlisted_2542, unlisted_2543, unlisted_2544, unlisted_2550, unlisted_2557 ... | 491 |
 | FiveDollarBagel | - | 746 |
 | Bryman360 | 19: near2_028, near2_029, near2_030, near2_031, near2_032, near2_033, near2_034, near2_035, near2_036, near2_037, near2_038, near2_039 ... | 288 |
 | jar311 | 62: small_056, small_057, small_058, small_059, small_060, small_073, small_079, small_080, small_081, small_082, small_083, small_084 ... | 100 |
@@ -79,18 +79,18 @@ _As of 2026-12-17 06:11 UTC (updated with every claim, renew and batch commit; a
 
 | address | function | bytes |
 |---|---|---:|
-| [005638a0](../matched/005638a0_FUN_005638a0.cpp) | `FUN_005638a0` | 33 |
-| [00af6370](../matched/00af6370_Havok_FUN_00af6370.cpp) | `Havok_FUN_00af6370` | 11 |
-| [004ee300](../matched/004ee300_FUN_004ee300.cpp) | `FUN_004ee300` | 17 |
-| [009c5170](../matched/009c5170_Wwise_FUN_009c5170.cpp) | `Wwise_FUN_009c5170` | 33 |
-| [00aab350](../matched/00aab350_Havok_FUN_00aab350.cpp) | `Havok_FUN_00aab350` | 64 |
-| [00e82700](../matched/00e82700_StaticInit_00e82700.cpp) | `StaticInit_00e82700` | 35 |
-| [00b7627b](../matched/00b7627b_FUN_00b7627b.cpp) | `FUN_00b7627b` | 16 |
-| [00a68800](../matched/00a68800_Havok_FUN_00a68800.cpp) | `Havok_FUN_00a68800` | 48 |
-| [00b44810](../matched/00b44810_Havok_FUN_00b44810.cpp) | `Havok_FUN_00b44810` | 48 |
-| [009166f0](../matched/009166f0_FUN_009166f0.cpp) | `FUN_009166f0` | 22 |
-| [008b05a0](../matched/008b05a0_FUN_008b05a0.cpp) | `FUN_008b05a0` | 33 |
-| [008b0420](../matched/008b0420_FUN_008b0420.cpp) | `FUN_008b0420` | 21 |
-| [00653ca0](../matched/00653ca0_FUN_00653ca0.cpp) | `FUN_00653ca0` | 27 |
-| [00e85eb0](../matched/00e85eb0_StaticInit_00e85eb0.cpp) | `StaticInit_00e85eb0` | 35 |
-| [00b32980](../matched/00b32980_Havok_FUN_00b32980.cpp) | `Havok_FUN_00b32980` | 31 |
+| [00baf158](../matched/00baf158_FUN_00baf158.cpp) | `FUN_00baf158` | 9 |
+| [0071e250](../matched/0071e250_FUN_0071e250.cpp) | `FUN_0071e250` | 11 |
+| [00959960](../matched/00959960_FUN_00959960.cpp) | `FUN_00959960` | 11 |
+| [005c8340](../matched/005c8340_FUN_005c8340.cpp) | `FUN_005c8340` | 18 |
+| [00504f30](../matched/00504f30_FUN_00504f30.cpp) | `FUN_00504f30` | 18 |
+| [00984990](../matched/00984990_FUN_00984990.cpp) | `FUN_00984990` | 18 |
+| [00481c30](../matched/00481c30_FUN_00481c30.cpp) | `FUN_00481c30` | 18 |
+| [00414b50](../matched/00414b50_FUN_00414b50.cpp) | `FUN_00414b50` | 18 |
+| [00505970](../matched/00505970_FUN_00505970.cpp) | `FUN_00505970` | 18 |
+| [00ab2660](../matched/00ab2660_Havok_FUN_00ab2660.cpp) | `Havok_FUN_00ab2660` | 17 |
+| [00826a70](../matched/00826a70_FUN_00826a70.cpp) | `FUN_00826a70` | 18 |
+| [00589420](../matched/00589420_FUN_00589420.cpp) | `FUN_00589420` | 18 |
+| [0043e1b0](../matched/0043e1b0_FUN_0043e1b0.cpp) | `FUN_0043e1b0` | 18 |
+| [0066a450](../matched/0066a450_FUN_0066a450.cpp) | `FUN_0066a450` | 11 |
+| [00672840](../matched/00672840_FUN_00672840.cpp) | `FUN_00672840` | 18 |
