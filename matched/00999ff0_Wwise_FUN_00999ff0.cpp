@@ -1,4 +1,12 @@
-// STATUS: 88.5% - sub/imul register: original hi load is edx, ours ecx (O2 magic-divide); join/volatile/temp-order variants tried, best 88.5
-struct Rg { int pad0; int lo; int hi; int Count() const; };
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+// STATUS: MATCH
+struct E40 { char d[40]; };
+struct S {
+    int pad;
+    E40* b;
+    E40* e;
+    int Wwise_FUN_00999ff0() const;
+};
 // FUNCTION: 00999ff0
-int Rg::Count() const { int l = lo ? lo : lo; int h = hi; return (h - l) / 40; }
+int S::Wwise_FUN_00999ff0() const { return (int)(e - b); }

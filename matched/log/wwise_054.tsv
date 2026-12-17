@@ -1,0 +1,5 @@
+009c0020	100.0	0	0	1310:/O2 /Gy	MATCH
+009c6f00	100.0	0	0	1310:/O2 /Gy	MATCH
+009d2230	100.0	0	0	1310:/O2 /Gy	MATCH
+009dae40	18.5	0	0	1310:/O2 /Gy	existing partial; push esi placement differs under cl 13.10 (19.2%)
+0098bcf0	100.0	0	0	1310:/O2 /Gy	MATCH
