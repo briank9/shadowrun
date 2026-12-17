@@ -1,0 +1,5 @@
+00e934b0	100.0	0	1	default	automatch: gen_bitfield_init (bitfield id ctor + _ReadWriteBarrier)
+00e93510	100.0	0	1	default	automatch: gen_bitfield_init (bitfield id ctor + _ReadWriteBarrier)
+00e93570	100.0	0	1	default	automatch: gen_bitfield_init (bitfield id ctor + _ReadWriteBarrier)
+00e935d0	100.0	0	1	default	automatch: gen_bitfield_init (bitfield id ctor + _ReadWriteBarrier)
+00e93630	100.0	0	1	default	automatch: gen_bitfield_init (bitfield id ctor + _ReadWriteBarrier)

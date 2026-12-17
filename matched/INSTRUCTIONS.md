@@ -1534,3 +1534,8 @@ TOOLS
 - Copy matched sisters first (008e20e0 from 008dc5d0); `*Tn(next1) = next1[-1];` fixed a hand-written insertion sort
   (00839500 - not std::_Insertion_sort).
 - Dead ends: 004feb40 SSE2 cross roles; 004509b0; 00648e40; 00bc4cc0, 008d58b0 SSE2 matrix roles.
+
+## STATIC BITFIELD INITIALIZERS (2026-12-16)
+- A RMW of a global (`mov eax,[A]; and; or; mov [A],eax`) followed by byte stores into the same dword: plain cl drops
+  the RMW as a dead store. A `_ReadWriteBarrier()` between them keeps it - it is NOT LTCG. 1,748 StaticInit rows
+  matched this way (tools/match/gen_bitfield_init.py). Try the barrier before blaming LTCG for a missing dead store.
