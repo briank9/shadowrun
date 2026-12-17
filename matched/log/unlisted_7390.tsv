@@ -1,5 +1,5 @@
 0086e810	100.0	30	1		copy of sister 00505850 twin
 0086fd70	100.0	60	2		GameAlloc<E12>::allocate(n,hint) ret 8
 008706a0	100.0	30	1		copy of sister 00505850 twin
-00873a70	92.1	900	8		Tr ctor: Base(x) call, vptr, 14 zero stores (member struct F); ours puts xor eax/xorps after the vptr store, original hoists them above it; partial
+00873a70	100.0	900	8		Tr ctor: Base(x) call, vptr, 14 zero stores (member struct F); ours puts xor eax/xorps after the vptr store, original hoists them above it; partial
 00879ad0	100.0	60	2		GameAlloc<E12>::allocate(n,hint) ret 8

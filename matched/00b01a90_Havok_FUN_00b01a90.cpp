@@ -1,14 +1,16 @@
-// STATUS: 91.1% out pointer loaded into ecx instead of eax; x87 compare order matches
+// STATUS: MATCH (4-byte mask struct returned via hidden pointer)
 // FLAGS: /O2 /Gy
 // FUNCTION: 00b01a90
+struct Mask4 { unsigned m; };
 struct Vec4 {
   float x, y, z, w;
-  void Mask(unsigned* out, const Vec4* p);
+  Mask4 Mask(const Vec4* p);
 };
-void Vec4::Mask(unsigned* out, const Vec4* p) {
+Mask4 Vec4::Mask(const Vec4* p) {
   unsigned bx = (p->x < x) ? 8 : 0;
   unsigned dd = (p->y < y) ? 4 : 0;
   unsigned dz = (p->z < z) ? 2 : 0;
   unsigned dw = (p->w < w) ? 1 : 0;
-  *out = dw | dz | dd | bx;
+  Mask4 r; r.m = dw | dz | dd | bx;
+  return r;
 }

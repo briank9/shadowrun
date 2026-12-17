@@ -1,4 +1,4 @@
-// STATUS: 96.5% copy of sister 006ec5a0 (not yet a MATCH)
+// STATUS: MATCH (fields are 2-byte shorts at +0xe/+0xc, transfer size 2)
 extern int g_table;
 struct Finder { int lookup(int key, int table); };
 struct Stream {
@@ -13,7 +13,7 @@ struct Info {
 struct Base { void vf01(Stream*, int, Info*); };
 struct BinaryCurve : Base {
     char pad[8];
-    int first, second;
+    char pad2[4]; short second; short first;
     void vf01(Stream*, int, Info*);
 };
 
@@ -22,5 +22,5 @@ void BinaryCurve::vf01(Stream* stream, int key, Info* info) {
     Finder finder;
     Base::vf01(stream, finder.lookup(key, g_table), info);
     if (info->version <= 0)
-        stream->transfer(&first, 4)->transfer(&second, 4);
+        stream->transfer(&first, 2)->transfer(&second, 2);
 }

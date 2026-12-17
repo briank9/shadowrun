@@ -2,4 +2,4 @@
 009cf350	40.6	400	5	/O2 /Gy /EHsc	Wwise: x87 scaled copy of a 10-float record into a 6-float record (k by const ref); fmul/fstp order differs
 009da1c0	100.0	300	4	default	Wwise: ctor storing vtables (dead intermediate store needs volatile), flag bit 1 selects a base init call
 00a671b0	18.6	400	5	/O2 /Gy /EHsc	Havok: x87 tick with fldz/fcomp against a global; call and store order not reproduced
-00a6a0c0	95.3	300	5	default	Havok: bit test in a 31-bit bucket set (divide by 31 by magic multiply); out pointer register differs
+00a6a0c0	100.0	300	5	default	Havok: bit test in a 31-bit bucket set (divide by 31 by magic multiply); out pointer register differs

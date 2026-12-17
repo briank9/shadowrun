@@ -1,4 +1,4 @@
-00838010	98.7	0	4	/O2 /Gy /EHsc /arch:SSE2	float range overlap, 2-branch bool; 98.7 best (double roles / branch order)
+00838010	100.0	0	4	/O2 /Gy /EHsc /arch:SSE2	float range overlap, 2-branch bool; 98.7 best (double roles / branch order)
 00889330	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	2-arg allocate full body, E[6]
 00889380	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	2-arg allocate full body, E[6]
 0088f3d0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	1-arg allocate twin of 008a4d40

@@ -1,4 +1,5 @@
-// STATUS: 90.7% null-checked init; the je encoding differs in one instruction
+// STATUS: MATCH (extern vtable symbol instead of literal vptr)
+extern char g_hk_vt_fcd454;
 // FLAGS: /O2 /Gy /EHsc /c /nologo
 struct Hk5d900 {
     void* vptr;           // +0x00
@@ -16,7 +17,7 @@ struct Hk5d900 {
 void Fn_a5d900(Hk5d900* p) {
     if (p) {
         p->s6 = 1;
-        p->vptr = (void*)0xfcd454;
+        p->vptr = (void*)&g_hk_vt_fcd454;
         p->f14 = 0;
         p->f18 = 0;
         p->f1c = (int)0x80000000;

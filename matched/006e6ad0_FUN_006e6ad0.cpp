@@ -1,4 +1,5 @@
-// STATUS: 92.6% only the call to the base ctor target differs
+// STATUS: MATCH (extern vtable symbol instead of literal vptr)
+extern char g_vt_f4168c;
 struct Base6e6ad0 { void Fn6eaf90(int a); };
 struct Obj6e6ad0 : Base6e6ad0 {
     void* vptr;           // +0x00
@@ -22,7 +23,7 @@ Obj6e6ad0* Obj6e6ad0::Fn6e6ad0(int a) {
     f68 = zi;
     f74 = zi;
     f78 = zi;
-    vptr = (void*)0xf4168c;
+    vptr = (void*)&g_vt_f4168c;
     f60 = z;
     f6c = -1;
     return this;

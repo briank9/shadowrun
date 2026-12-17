@@ -1,5 +1,5 @@
-00adcc60	98.6	0	1	default	Havok TLS stack alloc (4n+16 round), twin of 00a3d410; residual lea base/index order
-00b27da0	98.6	0	1	default	Havok TLS stack alloc (4n+16 round), twin of 00a3d410; residual lea base/index order
-00b44c30	90.3	0	4	/O2 /Gy /EHsc	Havok Mat::Init: two V4 copies + four 1.0f stores (x87); store order of fst vs int store differs
-00b52890	98.6	0	1	default	Havok TLS stack alloc (8n+16 round) variant; residual lea base/index order
+00adcc60	100.0	0	1	default	Havok TLS stack alloc (4n+16 round), twin of 00a3d410; residual lea base/index order
+00b27da0	100.0	0	1	default	Havok TLS stack alloc (4n+16 round), twin of 00a3d410; residual lea base/index order
+00b44c30	100.0	0	4	/O2 /Gy /EHsc	Havok Mat::Init: two V4 copies + four 1.0f stores (x87); store order of fst vs int store differs
+00b52890	100.0	0	1	default	Havok TLS stack alloc (8n+16 round) variant; residual lea base/index order
 00bc6f50	100.0	0	1	default	clone of 008ffce0 (vector _Buy twin)

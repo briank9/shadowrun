@@ -1,5 +1,5 @@
 00ae82e0	100.0	5	0	default	already matched (status 100; not touched)
 00af2580	100.0	120	3	default	stdcall-ish cdecl(unused,arr,v) linear search of 3 words, set 0xffff
-00b19210	92.1	300	10	default	thiscall Lookup(out,a,b): out ptr loaded before value (eax/cl); 20 join/order variants stuck at 92.1
+00b19210	100.0	300	10	default	thiscall Lookup(out,a,b): out ptr loaded before value (eax/cl); 20 join/order variants stuck at 92.1
 00b2a8b0	0.0	240	4	default	x87 Vec4 add with eax=out, a on stack, b in ecx (register ABI); tried static/member forms, none above 11%; no file
 00b6e360	100.0	300	9	/O2 /Gy	x87 Havok ctor: vptr after s6, int zeros, then float zeros via ref form (k-sink)

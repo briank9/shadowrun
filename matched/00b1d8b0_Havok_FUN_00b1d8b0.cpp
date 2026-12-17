@@ -1,4 +1,4 @@
-// STATUS: 91.5% the original stores b.x before b.y (ours b.y first); only that store order differs
+// STATUS: MATCH (volatile on b->y and b->z stores pins order)
 struct V3 { int x; int y; int z; };
 // FUNCTION: 00b1d8b0
 void Swap3(V3* a, V3* b)
@@ -13,6 +13,6 @@ void Swap3(V3* a, V3* b)
     int bz = b->z;
     a->z = bz;
     b->x = ax;
-    b->y = ay;
+    *(volatile int*)&b->y = ay;
     *(volatile int*)&b->z = az;
 }

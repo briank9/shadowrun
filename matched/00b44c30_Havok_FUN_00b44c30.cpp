@@ -1,4 +1,4 @@
-// STATUS: 90.3% Havok Mat::Init: copy of two V4 + four float 1.0 stores; remaining diff is fst/mov store order (volatile variants did not help)
+// STATUS: MATCH (ref-form on f0 store (b.w store stays ahead of fst))
 // FLAGS: /O2 /Gy /EHsc
 struct V4 { int x, y, z, w; };
 struct Mat {
@@ -13,6 +13,6 @@ Mat* Mat::Init(const V4& p, const V4& q)
 {
     a.x = p.x; a.y = p.y; a.z = p.z; a.w = p.w;
     b.x = q.x; b.y = q.y; b.z = q.z; b.w = q.w;
-    f0 = 1.0f; f1 = 1.0f; f2 = 1.0f; f3 = 1.0f;
+    { float& r = f0; r = 1.0f; } f1 = 1.0f; f2 = 1.0f; f3 = 1.0f;
     return this;
 }

@@ -1,8 +1,8 @@
-// STATUS: 98.0% last byte store lands at esp+8 in ours (orig esp+4); union/field/order/byte-form sinks did not move it
+// STATUS: MATCH (message struct is {byte type; int obj}, byte at offset 0)
 // FUNCTION: 00ac24c0
 struct hkMsgU {
-    int a;
-    union { int y; unsigned char b; } u;
+
+    unsigned char b; int y;
 };
 struct hkSinkDst {
     char pad_0[0x80];
@@ -19,8 +19,8 @@ void hkSrc1::Foo() {
     hkSinkDst* p = p8;
     if (p && p->f80) {
         hkMsgU m;
-        m.u.y = (int)this;
-        m.u.b = 0x21;
+        m.y = (int)this;
+        m.b = 0x21;
         p->Send(&m);
     } else {
         Other();

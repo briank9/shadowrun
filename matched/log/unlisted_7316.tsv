@@ -1,4 +1,4 @@
-007ec930	91.5	0	4	default	Init with WS addref and float field; the float load/store order against the addref block is off
+007ec930	100.0	0	4	default	Init with WS addref and float field; the float load/store order against the addref block is off
 007f88e0	100.0	0	1	default	factory alloc 0x58 + base ctor + vptr + three zeros (decal sister pattern)
 00811a20	100.0	0	3	default	ctor: out-of-line base ctor, float constant, byte zeros before vptr, int stores after vptr
 00814550	70.4	0	3	default	same family as 00811a20; zero register and constant 1 order differ

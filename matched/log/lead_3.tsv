@@ -211,7 +211,7 @@
 00ae2e20	96.5	15	3	/O2 /Gy	unchanged: 64 J_ identity-join variants (singles+pairs, all function bodies) no gain
 00ae49e0	98.1	15	4	/O2 /Gy /EHsc	unchanged: 102 J_ identity-join variants (singles+pairs, all function bodies) no gain
 00ae4c70	99.2	15	3	/O2 /Gy /EHsc	unchanged: 74 J_ identity-join variants (singles+pairs, all function bodies) no gain
-00ae8720	94.2	15	3	/O2 /Gy /EHsc /GS-	unchanged: 40 J_ identity-join variants (singles+pairs, all function bodies), 4 one-volatile variants no gain
+00ae8720	100.0	15	3	/O2 /Gy /EHsc /GS-	unchanged: 40 J_ identity-join variants (singles+pairs, all function bodies), 4 one-volatile variants no gain
 00af3500	96.1	15	1	default	unchanged: 1 J_ identity-join variants (singles+pairs, all function bodies) no gain
 00af4450	93.2	15	3	/O2 /Gy /EHsc	unchanged: 73 J_ identity-join variants (singles+pairs, all function bodies) no gain
 00af8ec0	99.1	15	3	/O2 /Gy	unchanged: 65 J_ identity-join variants (singles+pairs, all function bodies) no gain

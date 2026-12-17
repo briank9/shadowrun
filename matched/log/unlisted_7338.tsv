@@ -1,5 +1,5 @@
-00a3d410	98.6	0	8	default	Havok TLS stack alloc (Ptr::Init): branch order fixed; only lea edi base/index order differs (sink tried 11 + 5 forms)
+00a3d410	100.0	0	8	default	Havok TLS stack alloc (Ptr::Init): branch order fixed; only lea edi base/index order differs (sink tried 11 + 5 forms)
 00a4da10	100.0	0	1	default	Table ctor 0x100 clone of 00a4d860 (AllocZero)
-00a86ee0	98.6	0	1	default	twin of 00a3d410 stack alloc, same residual lea order
-00ad0c00	98.6	0	1	default	twin of 00a3d410 stack alloc, same residual lea order
-00ad0d20	98.6	0	1	default	twin of 00a3d410 stack alloc, same residual lea order
+00a86ee0	100.0	0	1	default	twin of 00a3d410 stack alloc, same residual lea order
+00ad0c00	100.0	0	1	default	twin of 00a3d410 stack alloc, same residual lea order
+00ad0d20	100.0	0	1	default	twin of 00a3d410 stack alloc, same residual lea order

@@ -1,8 +1,8 @@
-// STATUS: 98.0% same as 00ac24c0 (byte store offset of the 8-byte message local)
+// STATUS: MATCH (message struct is {byte type; int obj}, byte at offset 0)
 // FUNCTION: 00ac2840
 struct hkMsgU2 {
-    int a;
-    union { int y; unsigned char b; } u;
+
+    unsigned char b; int y;
 };
 struct hkSinkDst2 {
     char pad_0[0x80];
@@ -19,8 +19,8 @@ void hkSrc2::Foo() {
     hkSinkDst2* p = p8;
     if (p && p->f80) {
         hkMsgU2 m;
-        m.u.y = (int)this;
-        m.u.b = 0x20;
+        m.y = (int)this;
+        m.b = 0x20;
         p->Send(&m);
     } else {
         Other();

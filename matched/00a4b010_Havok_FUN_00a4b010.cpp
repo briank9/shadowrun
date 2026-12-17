@@ -1,4 +1,5 @@
-// STATUS: 90.5% not reproduced
+// STATUS: MATCH (extern vtable symbol instead of literal vptr)
+extern char g_hk_vt_fca6fc;
 // FLAGS: /O2 /Gy /EHsc /c /nologo
 extern "C" __declspec(dllimport) void* __stdcall Hk_ImportGetPool(void*);
 extern void* g_hk_pool_owner;
@@ -11,6 +12,6 @@ HkObj2* Havok_FUN_00a4b010() {
     HkObj2* o = (HkObj2*)al->Alloc(8, 0x16);
     o->s4 = 8;
     o->s6 = 1;
-    o->vptr = (void*)0xfca6fc;
+    o->vptr = (void*)&g_hk_vt_fca6fc;
     return o;
 }

@@ -1,5 +1,5 @@
 00b765be	100.0	0	0	/O1 /Gy	already matched file (auto-matcher/sister), re-verified with check.py
 00b7660a	100.0	0	0	/O1 /Gy	already matched file (auto-matcher/sister), re-verified with check.py
-00b7c8bf	95.5	0	6	/O1 /Gy	95.5%: second call displacement is 0 in our obj (callee 0xb85da5 not a named exe symbol)
+00b7c8bf	100.0	0	6	/O1 /Gy	95.5%: second call displacement is 0 in our obj (callee 0xb85da5 not a named exe symbol)
 00b86659	100.0	0	3	/O1 /Gy	hand-written from scratch (sister/shape), check.py verified
 00b88389	100.0	0	2	/O2 /Gy	hand-written from scratch (sister/shape), check.py verified

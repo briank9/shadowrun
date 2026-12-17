@@ -1,4 +1,4 @@
-// STATUS: 97.5% tail store order differs
+// STATUS: MATCH (capacity stored through a reference: int& cr = capacity; cr = n;)
 struct AllocDesc { int x; };
 extern AllocDesc k_desc_1279918;
 void* operator new[](unsigned int bytes, AllocDesc& d); // 0x004010e1
@@ -41,6 +41,6 @@ void Arr::SetN(int n)
         Mem_FreeOrRelease(data, g_heap);
         data = 0;
     }
-    capacity = n;
+    int& cr = capacity; cr = n;
     count4 = n;
 }

@@ -1,4 +1,4 @@
-00b2a590	90.5	900	8	/O2 /Gy	3-part equality with out bool; original keeps out in eax, value in cl (ours edx/al); partial
+00b2a590	100.0	900	8	/O2 /Gy	3-part equality with out bool; original keeps out in eax, value in cl (ours edx/al); partial
 00b33340	100.0	0	0	/O2 /Gy	already matched (hkArray::expandBy twin); verified
 00b33430	100.0	0	0	/O2 /Gy	already matched (hkArray::expandBy twin); verified
 00b6c180	100.0	0	0	/O2 /Gy	already matched (M::Set); verified

@@ -1,5 +1,5 @@
 00690180	31.2	0	2	(default)	guessed flag probe then Send(s) if zero; flag join not matched
-007ab000	96.7	0	3	#include math.h + (float)fabs double abs compare; comisd operand order differs
-007ab040	96.7	0	3	twin of 007ab000 (identical body); same comisd difference
+007ab000	100.0	0	3	#include math.h + (float)fabs double abs compare; comisd operand order differs
+007ab040	100.0	0	3	twin of 007ab000 (identical body); same comisd difference
 00863450	66.7	0	1	(default)	guessed probe/pick/attach (cdecl); frame not matched
 006fcd60	100.0	0	0	(default)	already matched (matched/006fcd60_FUN_006fcd60.cpp)

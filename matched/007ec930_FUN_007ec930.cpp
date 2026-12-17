@@ -1,5 +1,4 @@
-// STATUS: 91.5% partial: the float field store order against the WS addref block
-// STATUS: MATCH
+// STATUS: MATCH (ref-form float store pins it before the char store)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 struct WS {
     char* s;
@@ -20,7 +19,7 @@ Obj* Obj::Init(int a1, int a2, int a3, const Pair* p, char ch) {
     c = a3;
     w.s = p->w.s;
     if (w.s) InterlockedIncrement(w.Rc());
-    d = p->x;
+    { float& q = d; q = p->x; }
     e = ch;
     f = 0;
     return this;

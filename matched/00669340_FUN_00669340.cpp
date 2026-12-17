@@ -1,14 +1,12 @@
-// STATUS: 90.5% partial, see log
+// STATUS: MATCH (bool return of !inline-bool-helper())
 struct S {
     char pad[0x30];
     int a;
     int b;
-    int F();
+    bool IsMin() { return a == 0 && b == (int)0x80000000; }
+    bool F();
 };
 // FUNCTION: 00669340
-int S::F() {
-    int f;
-    if (a == 0 && b == (int)0x80000000) f = 1;
-    else f = 0;
-    return !f;
+bool S::F() {
+    return !IsMin();
 }

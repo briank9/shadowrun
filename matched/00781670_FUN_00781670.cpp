@@ -1,4 +1,4 @@
-// STATUS: copy of sister 00922960, not yet MATCH
+// STATUS: MATCH (element size fixed from shl (96/192-byte E))
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -33,7 +33,7 @@ public:
 template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
 template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
 
-struct E { int a[12]; };
+struct E { int a[24]; };
 typedef std::vector<E, GameAlloc<E> > M;
 
 

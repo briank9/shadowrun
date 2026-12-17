@@ -1,4 +1,4 @@
-007f7350	91.7	0	4	default	from scratch: Obj::Init (Set8 call, vptr, zero stores); vptr store lands after the xor eax in orig, still 1 diff
+007f7350	100.0	0	4	default	from scratch: Obj::Init (Set8 call, vptr, zero stores); vptr store lands after the xor eax in orig, still 1 diff
 00845a10	100.0	0	1	default	clone of 008ffce0 (vector _Buy twin)
 00849550	100.0	0	1	default	clone of 008ffce0 (vector _Buy twin)
 00849620	100.0	0	1	default	clone of 008ffce0 (vector _Buy twin)

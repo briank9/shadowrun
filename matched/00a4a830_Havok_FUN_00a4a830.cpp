@@ -1,4 +1,5 @@
-// STATUS: 90.5% not reproduced
+// STATUS: MATCH (extern vtable symbol instead of literal vptr)
+extern char g_hk_vt_fca5a0;
 // FLAGS: /O2 /Gy /EHsc /c /nologo
 struct HkFactory { virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual int vf3(int); };
 extern HkFactory* g_hk_factory;
@@ -14,7 +15,7 @@ struct HkSub {
 // FUNCTION: 00a4a830
 HkSub* HkSub::Hk_FUN_00a4a830(int a) {
     s6 = 1;
-    vptr = (void*)0xfca5a0;
+    vptr = (void*)&g_hk_vt_fca5a0;
     f8 = g_hk_factory->vf3(a);
     return this;
 }

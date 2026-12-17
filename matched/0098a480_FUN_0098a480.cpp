@@ -1,4 +1,5 @@
-// STATUS: 92.7% not reproduced
+// STATUS: MATCH (extern vtable symbol instead of literal vptr)
+extern char g_vt_f62dcc;
 // FLAGS: /O2 /Gy /EHsc /c /nologo
 struct Obj98a480 {
     void* vptr;           // +0x00
@@ -11,7 +12,7 @@ struct Obj98a480 {
 // FUNCTION: 0098a480
 Obj98a480* Obj98a480::Fn98a480(int a1, void* a2, unsigned char a3) {
     f4 = a1;
-    vptr = (void*)0xf62dcc;
+    vptr = (void*)&g_vt_f62dcc;
     f8 = a2;
     fc = 0;
     if (a2 != 0 && a3 != 0) {

@@ -1,4 +1,4 @@
-// STATUS: 98.7% sister 004188b0 copy, FUNCTION address changed
+// STATUS: MATCH (skin state constant is 1, not 2)
 struct ResourceManager {
     int LoadXuiScenePath(const wchar_t*, const wchar_t*, wchar_t**);
 };
@@ -14,8 +14,8 @@ struct Shell {
 
 // FUNCTION: 00418860
 void Shell::LoadShadowrunSkin() {
-    if (skinState != 2) {
-        skinState = 2;
+    if (skinState != 1) {
+        skinState = 1;
         UnloadSkin(0);
         wchar_t* path;
         if (g_manager->LoadXuiScenePath(L"srshell.xzp", L"_skin_shadowrun_game.xur", &path) >= 0) {

@@ -1,4 +1,4 @@
-// STATUS: 94.4% partial: fieldC/field8 store order (original stores arg3 to +0xc before arg2 to +0x8)
+// STATUS: MATCH (source store order field8 then fieldC)
 struct Fields {
     int id;
     float x, y, z;
@@ -23,8 +23,8 @@ struct Record {
 // FUNCTION: 006a9570
 Record* Record::Init(int t, int a, int b, const Fields& src) {
     type = t;
-    fieldC = b;
     field8 = a;
+    fieldC = b;
     fields = src;
     return this;
 }

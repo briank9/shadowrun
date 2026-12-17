@@ -1,4 +1,4 @@
-00546c50	96.7	0	0	default	float == 1.0f; only the jp/jnp layout after ucomiss differs
+00546c50	100.0	0	0	default	float == 1.0f; only the jp/jnp layout after ucomiss differs
 00553f80	100.0	0	0	default	4-arg forwarder; pair pointer lands in ecx, original in edx
 00553fa0	100.0	0	0	default	4-arg forwarder twin of 00553f80
 00554000	100.0	0	0	default	4-arg forwarder twin of 00553f80

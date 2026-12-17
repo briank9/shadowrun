@@ -1,4 +1,4 @@
-// STATUS: copy of sister 00922960, not yet MATCH
+// STATUS: MATCH (2-arg allocate overload with own body (ret 8) + element size)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -24,7 +24,7 @@ public:
     if (!p) throw std::bad_alloc();
     return (pointer)p;
   }
-  pointer allocate(size_type n, const void*) { return allocate(n); }
+  pointer allocate(size_type n, const void*) { void* p = Mem_AllocWithTlsHeap(n * sizeof(T), DAT_011e86d8); if (!p) throw std::bad_alloc(); return (pointer)p; }
   void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, DAT_011e86d8); }
   void construct(pointer p, const T& v) { new ((void*)p) T(v); }
   void destroy(pointer p) { p->~T(); }
@@ -33,7 +33,7 @@ public:
 template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
 template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
 
-struct E { int a[12]; };
+struct E { int a[24]; };
 typedef std::vector<E, GameAlloc<E> > M;
 
 
@@ -52,5 +52,5 @@ void U12(M* d) { d->~M(); }
 typedef void (M::*PF8)(unsigned int); PF8 U13() { return &M::resize; }
 void U14(M& v, M::const_iterator a, M::const_iterator b) { v.insert(v.end(), a, b); }
 
-// FUNCTION: 0077d280 ?allocate@?$GameAlloc@UE@@@@QAEPAUE@@I@Z
-void stl_anchor_005058c0() {}
+// FUNCTION: 0077d280 ?allocate@?$GameAlloc@UE@@@@QAEPAUE@@IPBX@Z
+typedef E* (GameAlloc<E>::*PAuse)(unsigned int, const void*); PAuse U_pa() { return &GameAlloc<E>::allocate; }

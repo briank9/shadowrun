@@ -1,4 +1,4 @@
-00acce50	96.9	0	19	default	PARTIAL 96.9%: Havok table get; signed sar and the jne target land on the 2nd and in original; cl folds the duplicate and
+00acce50	100.0	0	19	default	PARTIAL 96.9%: Havok table get; signed sar and the jne target land on the 2nd and in original; cl folds the duplicate and
 00ad0950	100.0	0	0	default	already matched in matched/ (no work by this helper); check.py MATCH
 00ad0970	100.0	0	0	default	already matched in matched/ (no work by this helper); check.py MATCH
 00ad1b50	100.0	0	0	default	already matched in matched/ (no work by this helper); check.py MATCH

@@ -1,5 +1,5 @@
 00983710	100.0	5	0	default	already matched (pre-existing file)
-0098a480	92.7	400	4	/O2 /Gy /EHsc	thiscall 3 args returning this; vptr store and null test order; only the test placement differs
+0098a480	100.0	400	4	/O2 /Gy /EHsc	thiscall 3 args returning this; vptr store and null test order; only the test placement differs
 009ae660	47.3	400	5	/O2 /Gy /EHsc	Wwise flag setter; 1-byte length gap from the al-based flag load
 009b6970	0.0	100	0	none	6-arg thiscall with a by-value 3-dword temp on the stack; not attempted, no file written
 009db970	6.2	400	3	/O2 /Gy /EHsc	64-bit pair compare and return; original branch layout (65 vs 55 bytes) not reproduced

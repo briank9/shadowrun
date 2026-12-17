@@ -1,9 +1,11 @@
-// STATUS: 92.1% orig loads the table value into cl and the out pointer into eax after the compare; ours uses al and ecx
+// STATUS: MATCH (1-byte struct returned via hidden pointer)
 // FUNCTION: 00b19210
+struct hkB { unsigned char v; };
 struct hkTbl2 {
-    void Lookup(unsigned char* out, int a, int b);
+    hkB Lookup(int a, int b);
 };
-void hkTbl2::Lookup(unsigned char* out, int a, int b) {
+hkB hkTbl2::Lookup(int a, int b) {
     unsigned char v = *(unsigned char*)((char*)this + 0x194 + ((a << 5) + b));
-    *out = *(unsigned char*)((char*)this + 0x9a4 + 20 * v);
+    hkB r; r.v = *(unsigned char*)((char*)this + 0x9a4 + 20 * v);
+    return r;
 }

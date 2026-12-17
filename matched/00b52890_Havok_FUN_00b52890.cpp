@@ -1,4 +1,4 @@
-// STATUS: 98.6% Havok TLS stack alloc family, 8n variant (same residual lea order)
+// STATUS: MATCH (compute sz before loading s->cur (lea base/index order))
 extern unsigned g_tlsIndex;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
 
@@ -19,8 +19,8 @@ struct Ptr {
 Ptr* Ptr::Init(int n, int tag)
 {
     TlsStack* s = (TlsStack*)TlsGetValue(g_tlsIndex);
-    char* c = s->cur;
     unsigned sz = (8 * n + 16) & ~15u;
+    char* c = s->cur;
     char* e = c + sz;
     if (e <= s->limit) {
         s->cur = e;
