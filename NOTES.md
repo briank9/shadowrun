@@ -473,6 +473,43 @@ bool, while(!done) and for(;;) all rotate. Adapt the idea (a memory-resident str
 - Use it to understand layouts, names and inline helpers. Write your own minimal declarations in matched files: never paste
   Havok header text or banners into the repo.
 
+## Gemini helper run (2026-12-17): setup, results, lessons
+Ran 3 sandboxed Gemini agents (g1-g3) alongside Claude for one day until Gemini ran out of tokens.
+
+**Setup (local, not in the repo):**
+- Gemini works in a git worktree `/Users/serdalkocak/shadowrun-decomp-gemini` (branch work/gemini/nearmiss) and never
+  runs git/gh or the VM itself. Its rules and auto-start loop are in that worktree's `GEMINI.md` (git-excluded).
+- It asks for tools by writing JSON into `.broker/in/`. `/Users/serdalkocak/gemini-broker/broker.py` (run outside the
+  sandbox: `python3 -I /Users/serdalkocak/gemini-broker/broker.py`) checks each request against an allowlist (check,
+  check_many, similar, claim, submit), runs the main checkout's tools, and writes `.broker/out/`. Up to 10 compiles
+  at once; claims and submits are serialized.
+- `submit` copies `outbox/<agent>/` (matched files + batch logs) onto a fresh branch from main, runs
+  verify_branch.py, and only if it passes pushes and opens a PR. It now also normalizes log addresses (strips `0x`).
+- Claims are made as the bot account `briank10` from its own clone `/Users/serdalkocak/gemini-broker/repo`.
+
+**Results (all merged after the usual audit):** 92 PRs, 440 matched files (439 MATCH; 236 of them Wwise), 324 batch
+logs (289 unlisted, 33 wwise). The R1 research report (g3) independently confirmed the VS .NET 2003 build of Wwise from
+the Rich header and instruction habits, which led to `// COMPILER: 1310`. On the new `wwise` queue Gemini matched
+162 of 165 functions (98%): small Wwise functions are easy with the right compiler.
+Progress at the end of the run: 62,986 / 71,469 functions (88.13%), 57.37% of bytes.
+
+**Problems and fixes:**
+- GitHub's spam filter flagged the new `briank10` account after ~80 PRs and ~115 claim commits on its first day.
+  Its PRs became invisible to everyone else (404 to the main account; visible only when logged in as briank10).
+  Already-merged commits stay in main. Fix: the broker now pushes and opens PRs as the main account `briank9`
+  (branches `work/gemini/<agent>-<topic>`); hidden PRs were audited from their branches and merged through the bot's
+  own login. To get briank10 back: open a GitHub Support ticket while logged in as it.
+- Logs with `0x00681720` addresses (fixed in main by hand several times): now stripped by the broker on submit, and
+  GEMINI.md shows the exact log format with examples.
+- g2 rewrote files that already printed MATCH (byte-identical, harmless). GEMINI.md: never rewrite a MATCH file.
+- A clone of a sister file kept the sister's `// FUNCTION: 0x...` line and scored the sister (fake MATCH on
+  0051e120, reverted). The audit's "unbacked 100" check catches log claims without a file.
+- `refs/pull/N/head` can lag right after a PR opens: audit from the PR's branch instead
+  (matched/scratch/audit_bot.sh takes number/branch/sha rows). gh can fail with a transient GraphQL error: retry.
+
+**To resume:** start the broker, have each Gemini agent read GEMINI.md (it picks a name g1-g5 and starts claiming,
+`wwise` queue first), then audit + merge PRs with matched/scratch/audit_prs.sh (or audit_bot.sh) and merge_prs.sh.
+
 ## Research backlog (not started; ranked by expected payoff)
 1. **Wwise build fingerprint.** Wwise operator!= and memory-operand vcalls are the largest blocked group (agents log 0.0).
    Check Wwise code for /GS cookies, frame-pointer use, stack-check calls, inlining style; try flag sets on 2-3 samples to

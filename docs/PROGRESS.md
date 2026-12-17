@@ -1,27 +1,27 @@
 # Matching progress
 
-_Updated 2026-12-17 13:07 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-17 13:17 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 62,860 | 71,469 | `██████████████████░░` 87.95% |
-| **Code bytes** | 4,781,643 | 8,337,827 | `███████████░░░░░░░░░` 57.35% |
+| **Functions** | 62,986 | 71,469 | `██████████████████░░` 88.13% |
+| **Code bytes** | 4,783,443 | 8,337,827 | `███████████░░░░░░░░░` 57.37% |
 | Close (90-99.9%) | 414 | | |
 
 ## Over time
 
-![history](history.svg?v=62860)
+![history](history.svg?v=62986)
 
-Recent pace: **1,787 functions/hour** (at this pace the remaining 8,609 would take ~0 days).
+Recent pace: **1,778 functions/hour** (at this pace the remaining 8,483 would take ~0 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=62860)
+![by function size](sizes.svg?v=62986)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
-| 0-15 | 21,085 | 21,393 | `███████████████` 98.6% |
-| 16-63 | 25,848 | 28,155 | `██████████████░` 91.8% |
+| 0-15 | 21,163 | 21,393 | `███████████████` 98.9% |
+| 16-63 | 25,896 | 28,155 | `██████████████░` 92.0% |
 | 64-127 | 7,808 | 9,991 | `████████████░░░` 78.2% |
 | 128-511 | 6,651 | 9,061 | `███████████░░░░` 73.4% |
 | 512-2047 | 1,402 | 2,480 | `████████░░░░░░░` 56.5% |
@@ -29,7 +29,7 @@ Recent pace: **1,787 functions/hour** (at this pace the remaining 8,609 would ta
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=62860)
+![top contributors](top_contributors.svg?v=62986)
 
 
 ## By game area (largest 25, by name prefix)
@@ -39,7 +39,7 @@ Recent pace: **1,787 functions/hour** (at this pace the remaining 8,609 would ta
 | `unnamed (FUN_...)` | 25,459 | 26,741 | `██████████████░` 95.2% |
 | `Havok` | 5,845 | 7,343 | `████████████░░░` 79.6% |
 | `StaticInit` | 7,283 | 7,289 | `███████████████` 99.9% |
-| `Wwise` | 1,857 | 4,262 | `███████░░░░░░░░` 43.6% |
+| `Wwise` | 1,982 | 4,262 | `███████░░░░░░░░` 46.5% |
 | `Obj` | 1,389 | 1,510 | `██████████████░` 92.0% |
 | `std::bad_alloc` | 1,297 | 1,380 | `██████████████░` 94.0% |
 | `Wrap` | 923 | 971 | `██████████████░` 95.1% |
@@ -64,7 +64,7 @@ Recent pace: **1,787 functions/hour** (at this pace the remaining 8,609 would ta
 
 ## Who is working on what
 
-_As of 2026-12-17 18:12 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-17 18:18 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
@@ -79,18 +79,18 @@ _As of 2026-12-17 18:12 UTC (updated with every claim, renew and batch commit; a
 
 | address | function | bytes |
 |---|---|---:|
-| [009daa20](../matched/009daa20_Wwise_FUN_009daa20.cpp) | `Wwise_FUN_009daa20` | 8 |
-| [009d2ef0](../matched/009d2ef0_Wwise_Wrap_StubReturnOneB.cpp) | `Wwise::Wrap_StubReturnOneB` | 8 |
-| [009da850](../matched/009da850_Wwise_FUN_009da850.cpp) | `Wwise_FUN_009da850` | 8 |
-| [009d5340](../matched/009d5340_Wwise_FUN_009d5340.cpp) | `Wwise_FUN_009d5340` | 8 |
-| [009da180](../matched/009da180_Wwise_FUN_009da180.cpp) | `Wwise_FUN_009da180` | 8 |
-| [009de260](../matched/009de260_Wwise_FUN_009de260.cpp) | `Wwise_FUN_009de260` | 8 |
-| [009de290](../matched/009de290_Wwise_FUN_009de290.cpp) | `Wwise_FUN_009de290` | 8 |
-| [009da830](../matched/009da830_Wwise_Wrap_DestroyLockedObject.cpp) | `Wwise::Wrap_DestroyLockedObject` | 8 |
-| [009c6470](../matched/009c6470_Wwise_FUN_009c6470.cpp) | `Wwise_FUN_009c6470` | 8 |
-| [009aab70](../matched/009aab70_Wwise_Obj_ClearCounterAndFlag.cpp) | `Wwise::Obj_ClearCounterAndFlag` | 9 |
-| [009c5f50](../matched/009c5f50_Wwise_Obj_SetVtableOnly.cpp) | `Wwise::Obj_SetVtableOnly` | 9 |
-| [009de330](../matched/009de330_Wwise_FUN_009de330.cpp) | `Wwise_FUN_009de330` | 8 |
-| [009d5350](../matched/009d5350_Wwise_FUN_009d5350.cpp) | `Wwise_FUN_009d5350` | 8 |
-| [009da810](../matched/009da810_Wwise_Wrap_CallCleanup.cpp) | `Wwise::Wrap_CallCleanup` | 8 |
-| [009d5330](../matched/009d5330_Wwise_FUN_009d5330.cpp) | `Wwise_FUN_009d5330` | 8 |
+| [0099e970](../matched/0099e970_Counter_IncrementByte0x30.cpp) | `Wwise::Counter_IncrementByte0x30` | 10 |
+| [0099f3b0](../matched/0099f3b0_Obj_IncrementByte3A.cpp) | `Wwise::Obj_IncrementByte3A` | 10 |
+| [009ce560](../matched/009ce560_SetFlagOne4B.cpp) | `Wwise::SetFlagOne4B` | 9 |
+| [009aadb0](../matched/009aadb0_Obj_GetFieldBits0x20.cpp) | `Wwise::Obj_GetFieldBits0x20` | 10 |
+| [009d39f0](../matched/009d39f0_Obj_ZeroFields10And14.cpp) | `Wwise::Obj_ZeroFields10And14` | 9 |
+| [009ce590](../matched/009ce590_Unk_SetStateField4To1.cpp) | `Wwise::Unk_SetStateField4To1` | 9 |
+| [009aad00](../matched/009aad00_GetFieldBits0x20.cpp) | `Wwise::GetFieldBits0x20` | 10 |
+| [009aae60](../matched/009aae60_Obj_GetFieldNibble20.cpp) | `Wwise::Obj_GetFieldNibble20` | 10 |
+| [009c5810](../matched/009c5810_Obj_InitVtblZeroThree.cpp) | `Wwise::Obj_InitVtblZeroThree` | 20 |
+| [009b9db0](../matched/009b9db0_Flags_ToggleBit1.cpp) | `Wwise::Flags_ToggleBit1` | 21 |
+| [00996560](../matched/00996560_Id_AllocNextTagged.cpp) | `Wwise::Id_AllocNextTagged` | 21 |
+| [00996540](../matched/00996540_NextIdWithHighBit.cpp) | `Wwise::NextIdWithHighBit` | 21 |
+| [00a0f000](../matched/00a0f000_Wwise_FUN_00a0f000.cpp) | `Wwise_FUN_00a0f000` | 19 |
+| [009a8b60](../matched/009a8b60_Stream_RewindCursor.cpp) | `Wwise::Stream_RewindCursor` | 20 |
+| [009b9dd0](../matched/009b9dd0_Flags_SetBit0.cpp) | `Wwise::Flags_SetBit0` | 20 |
