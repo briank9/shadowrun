@@ -1,0 +1,19 @@
+00b80696	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+00b8542c	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+00ba9b73	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+00bd3190	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+00408b20	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+0042a7f0	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+0042a800	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+00449e13	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+0045cbe0	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+00489070	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+005a8f20	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+005b7df0	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+005d236c	55.6	0	10	-	not matched: best 55.6 kept, file unchanged. Original zeroes ebx (xor ebx,ebx; push ebx x2) and has no ret; built-in _CxxThrowException(void*,_ThrowInfo*) with a local or literal zero gives 50.0 (adds ret)
+00618070	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+00661b30	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+0066a750	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+0067e530	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+00682cf0	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+0069d250	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
