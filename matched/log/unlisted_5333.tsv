@@ -1,0 +1,5 @@
+009ade90	100.0	10	1	COMPILER:1310 /O2 /Gy	Wwise 2-bit bitfield setter + callee
+009b3200	100.0	10	1	COMPILER:1310 /O2 /Gy	Wwise conditional vcall slot 33 (0x84)
+009b32d0	100.0	10	1	COMPILER:1310 /O2 /Gy	Wwise conditional vcall slot 35 (0x8c)
+009b33a0	100.0	10	1	COMPILER:1310 /O2 /Gy	Wwise conditional vcall slot 37 (0x94)
+009b3460	100.0	10	1	COMPILER:1310 /O2 /Gy	Wwise conditional vcall slot 39 (0x9c)
