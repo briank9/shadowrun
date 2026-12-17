@@ -1,0 +1,20 @@
+007e0560	100.0	1	1	default	HearingModel::vf11 return 15
+007e0ce0	100.0	1	1	default	VisionModel::vf11 return 14
+007e12a0	100.0	1	1	default	ZoomModel::vf11 return 12
+007e18a0	100.0	1	1	default	SmartlinkModel::vf11 return 16
+007e1c50	100.0	1	1	default	GliderModel::vf11 return 11
+007e21b0	100.0	1	1	default	GrappleModel::vf11 return 17
+007e2970	100.0	1	1	default	GeckoModel::vf11 return 10
+007e2f60	100.0	1	1	default	TeleportModel::vf11 return 1
+007fd820	100.0	1	1	default	srEvent::vf5A return 11
+00820a40	100.0	1	1	default	State_Panic::vf39 return 2
+00832210	100.0	1	1	default	DieObeyCommand::vf10 char thiscall mov al,[ecx+0x10]; ret 8
+0083d3a0	100.0	1	1	default	State_Tree::vf39 return 2
+0085b590	100.0	1	1	default	qsort jmp [IAT] via dllimport tail call (twin of 00a3c05a)
+008a3160	100.0	1	1	default	mov eax,[0x1959de8]; ret
+008fb2f0	100.0	1	1	default	botPlayer::vf44 return 1
+009007a0	100.0	1	1	default	HUDNavPoint::vf15 return 10
+00902130	100.0	1	1	default	HUDSinglePlayer::vf15 return 13
+00902db0	100.0	1	1	default	HUDGameType::vf15 return 6
+009061f0	100.0	1	1	default	HUDElemental::vf15 return 4
+00906890	100.0	1	1	default	HUDResurrection::vf15 return 11

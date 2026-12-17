@@ -1,0 +1,20 @@
+00981e80	100.0	0	1	default	BipedPositionUpdate::vf13 mov eax,0xd; ret
+00981e90	100.0	1	1	default	BipedPositionUpdate::vf14 mov eax,0xac; ret
+00982050	100.0	1	1	default	CollidablePositionUpdate::vf10 returns "CollidablePositionUpdate"
+00982060	100.0	1	1	default	CollidablePositionUpdate::vf11 mov eax,4; ret
+00982070	100.0	0	1	default	CollidablePositionUpdate::vf13 mov eax,0x11; ret
+00982080	100.0	0	1	default	CollidablePositionUpdate::vf14 mov eax,0xfc; ret
+00982580	100.0	1	1	default	TechUpdate::vf10 returns "TechUpdate"
+00982590	100.0	1	1	default	TechUpdate::vf11 mov eax,9; ret
+009825a0	100.0	0	1	default	TechUpdate::vf13 mov eax,0x14; ret
+009825b0	100.0	1	1	default	TechUpdate::vf14 mov eax,0x14; ret
+00983410	100.0	1	1	default	MagicEffectsUpdate::vf10 returns "MagicEffects"
+00983420	100.0	0	1	default	MagicEffectsUpdate::vf11 mov eax,5; ret
+00983430	100.0	1	1	default	MagicEffectsUpdate::vf13 mov eax,0x13; ret
+009849c0	100.0	1	1	default	PlayerUpdate::vf10 returns "PlayerUpdate"
+009849d0	100.0	1	1	default	PlayerUpdate::vf11 mov eax,0xa; ret
+009849e0	100.0	0	1	default	PlayerUpdate::vf13 mov eax,0x12; ret
+009849f0	100.0	1	1	default	PlayerUpdate::vf14 mov eax,0x60; ret
+00984ce0	100.0	1	1	default	TeamUpdate::vf10 returns "TeamUpdate"
+00984cf0	100.0	0	1	default	TeamUpdate::vf11 mov eax,0xb; ret
+00984d00	100.0	1	1	default	TeamUpdate::vf13 mov eax,0x18; ret
