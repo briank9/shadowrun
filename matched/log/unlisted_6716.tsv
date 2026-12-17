@@ -1,0 +1,5 @@
+00b81329	100.0	240	1	/O1 /Gy	stdcall(h, float f): r=Lookup(h,g); if !r return 0x80300016; return r->Method(f)
+00b819c7	100.0	0	0	-	already matched (status 100, no change)
+00b81c2d	100.0	240	1	/O1 /Gy	stdcall(h, out*): r=Lookup(h,g); if !r return 0x80300016; *out = r->Get(); return 0
+00b81fe1	100.0	0	0	-	already matched (status 100, no change)
+00bacc8f	59.6	600	4	/O2 /Gy (x87)	stdcall(a,b,c*): checks a,b,flags&1,c then *c=b->f28 (double), return 1; orig shares xor/ret tail, ours 47 bytes vs 44

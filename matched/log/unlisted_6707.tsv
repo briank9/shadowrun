@@ -1,0 +1,4 @@
+0067d3d0	100.0	300	3	default	thiscall Init(a,b): sub-object at +0x10 Start(a), f1d4=b, f1e0=0, f1dc=0 (offsets 0x1d4/0x1dc/0x1e0)
+006acc90	100.0	0	0	-	already matched (status 100, no change)
+006c0e20	100.0	0	0	-	already matched (status 100, no change)
+006e9bb0	0.0	420	3	default	Vec4 Set(s, w) returning this (hidden-return-like via ecx); x87 x store + movss y/z; best attempt 6.8

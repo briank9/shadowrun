@@ -1,0 +1,5 @@
+006a1d10	100.0	0	0	default	flag-guarded tail call
+006ac4a0	100.0	0	0	/O2 /Gy /EHsc	x87 copy of three float fields to out
+006f5ac0	58.3	0	0	default	this-value vs out pointer registers swapped
+0072a0d0	100.0	0	0	default	flag byte store + conditional clear
+0074bf60	100.0	0	0	default	cdecl double+int forwarder

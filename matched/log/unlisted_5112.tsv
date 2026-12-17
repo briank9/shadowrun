@@ -1,0 +1,5 @@
+00711ab0	100.0	90	1	default	thiscall setter: bool store + int out
+00711ee0	100.0	5	0	default	already matched (sister file, log only)
+00711f40	100.0	120	2	default	thiscall compare-two-fields returning 1/0
+00732e10	100.0	120	1	default	stdcall 3-arg forwarder: cdecl call (b,a,c) then void call
+0073fdc0	29.0	600	8	default	fastcall-like dispatch: original copies this to eax and loads p into ecx; ours loads p into eax; fastcall, Tn, volatile, early-return, /O1 /Gy tried

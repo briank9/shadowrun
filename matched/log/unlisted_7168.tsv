@@ -1,0 +1,5 @@
+00562ed0	100.0	0	2	default	loop calling cdecl 537350(ctx, arr[i].b, 0); ctx hoisted to local before loop
+00574e20	100.0	0	2	default	ctor-like Init(int) returning this: base ctor(int) at +0, float zero pair as member struct with zeroing ctor, int stores in body
+004f6470	100.0	0	0	default	already matched (verified MATCH)
+00504420	100.0	0	0	default	already matched (verified MATCH)
+00528c20	100.0	0	0	default	already matched (verified MATCH)

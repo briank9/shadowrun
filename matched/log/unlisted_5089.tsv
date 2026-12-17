@@ -1,0 +1,5 @@
+00bdeba0	100.0	200	4	/O2 /Gy /EHsc (no SSE2)	EvKind::Init(unused int, float, float): x87 float copies, union tag byte; const 2^-23 read from .rdata
+00bdec10	100.0	60	1	/O2 /Gy /EHsc (no SSE2)	same shape as 00bdeba0, kind byte 7
+00410710	100.0	0	0	default	already MATCH (existing file, checked)
+0040df70	100.0	150	1	default	vptr store, global=0, Pool_FreeTagged(p,0x3ef) stdcall; extern vtable symbol
+004164b0	100.0	200	3	default	same as 0040df70 but vptr store moved after the pushes, before the call

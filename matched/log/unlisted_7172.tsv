@@ -1,0 +1,5 @@
+006fcae0	100.0	0	3	/O2 /Gy /EHsc /arch:SSE2 /fp:fast	v = k - v for 4 floats; this returned in eax (return this) keeps the mov eax,ecx
+007a4130	100.0	0	3	default	three virtual Xfer calls (slot 6) with 0x10/0xc/4 bytes; returns this; temp int is uninitialised
+007b53e0	100.0	0	0	default	already matched (verified MATCH)
+007d4b80	100.0	0	0	default	already matched (verified MATCH)
+0085e0c0	100.0	0	0	default	already matched (verified MATCH)

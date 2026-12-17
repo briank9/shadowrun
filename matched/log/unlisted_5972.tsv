@@ -1,0 +1,5 @@
+005efbc0	100.0	0	0	default	counter step n times, wrap 7->0; store only when n>0
+005f3060	100.0	0	0	default	already matched (automatch/earlier)
+0060ffd0	54.8	0	0	default	ctor: float constant hoisted to entry in original; ours reloads late
+006100c0	0.0	0	0	default	Havok ctor with vptr stored last: not expressible (twin of 0060ffd0)
+00610710	100.0	0	0	default	already matched (automatch/earlier)

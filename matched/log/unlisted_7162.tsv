@@ -1,0 +1,5 @@
+00ac36a0	100.0	0	0	default	already matched (status 100, not touched)
+00ac3740	100.0	0	0	default	already matched (status 100, not touched)
+00ac3930	100.0	0	0	default	already matched (status 100, not touched)
+00addae0	100.0	0	0	default	already matched (status 100, not touched)
+00b28c00	89.5	0	11	default	Havok pair equality; out in eax vs ecx and bool register al vs cl differ; 11 sink variants, no fix

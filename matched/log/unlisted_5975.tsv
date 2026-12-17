@@ -1,0 +1,5 @@
+00672080	100.0	0	0	default	imported lock then forward of args 2,4,5
+00681940	100.0	0	0	default	already matched (automatch/earlier)
+006a0190	80.0	0	0	default	helper call then tail call on result+0xfb8; immediates rows differ
+006a0b70	80.0	0	0	default	twin of 006a0190 with other constants
+006ab560	100.0	0	0	default	already matched (automatch/earlier)

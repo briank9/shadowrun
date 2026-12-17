@@ -1,0 +1,5 @@
+00b80086	100.0	900	6	/O1 /Gy	thiscall forwarder: 4 stack args re-pushed plus this into stdcall G; default flags tail-jumped
+00b8200d	100.0	600	4	/O1 /Gy	stdcall: G(a, global) then null-safe load of f8 via join local
+00b87d36	100.0	300	2	/O1 /Gy	stdcall stdcall-vcall slot 4 forwarder (4 args)
+00b87d82	100.0	120	1	/O1 /Gy	same as 00b87d36 with slot 8
+00b87dac	100.0	300	2	/O1 /Gy	stdcall vcall slot 10 with float arg pushed first

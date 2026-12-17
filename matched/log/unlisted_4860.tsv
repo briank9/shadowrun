@@ -1,0 +1,5 @@
+00ae86b0	100.0	60	1	default	cdecl unsigned: big-endian 3 byte read (p0<<16 | p1<<8 | p2)
+00b25900	92.3	600	9	default	stdcall bool out = a<b (unsigned short); setb cl vs al and out reg (join trick helps some)
+00b25920	92.3	60	1	default	twin of 00b25900, same code, same residual
+00b397b0	100.0	420	3	default	Pool::Grow returns Elem* (eax kept = return value), count read before +1
+00b8820c	100.0	360	3	/O2 /Gy (x87, no SSE2)	thiscall Add(out,a) out[i]=a[i]+this[i]; out = out?out:out join fixes reg roles

@@ -1,0 +1,5 @@
+00a4aed0	100.0	0	2	default	Havok thread status: if h==0 return 2; GetExitCodeThread(h,&code); return code==0x103
+00a4c310	100.0	0	4	default	stdcall-out list walk: while(p){ if (p==this) {*out=true; return;} p=p->next;} *out=false; out via tn-join
+00a4fe40	100.0	0	1	default	Make: Mgr from global via imp, Alloc(0x24,0x13), w4=0x24, Init(-1)
+00a56810	100.0	0	0	default	already matched (verified MATCH)
+00a58f90	100.0	0	0	default	already matched (verified MATCH)

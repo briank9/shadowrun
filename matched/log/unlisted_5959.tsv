@@ -1,0 +1,5 @@
+00b88355	69.2	0	0	/O2 /Gy /EHsc	x87 Vec3 add; register roles of params not reproduced
+00b8a9c3	100.0	0	0	default	already matched (automatch/earlier)
+00b9b856	100.0	0	0	/O1 /Gy	fastcall counting loop (edx = wide string)
+00bc24c0	100.0	0	0	default	thiscall init, -999999 constant from rdata
+00bdc380	100.0	0	0	default	already matched (automatch/earlier)

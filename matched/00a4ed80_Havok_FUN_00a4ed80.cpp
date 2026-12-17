@@ -1,0 +1,12 @@
+// STATUS: MATCH
+// Fetches the global manager through an imported getter, then forwards two arguments to its method.
+extern void* g_mgr_handle;
+__declspec(dllimport) void* __stdcall GetMgrImport(void* h);
+struct Mgr { void Forward(int a, int b); };
+
+// FUNCTION: 00a4ed80
+void __cdecl FUN_00a4ed80(int a, int b)
+{
+    Mgr* m = (Mgr*)GetMgrImport(g_mgr_handle);
+    m->Forward(a, b);
+}

@@ -1,0 +1,5 @@
+00b705f0	100.0	0	0	default	already matched (automatch/earlier)
+00b70920	100.0	0	0	default	already matched (automatch/earlier)
+00b74157	50.0	0	0	/O2 /Gy /EHsc	stdcall HRESULT helper; fld/or/fstp order and shared ret block differ
+00b7417e	67.5	0	0	/O2 /Gy /EHsc	stdcall int copy twin; success path ret layout differs
+00b74e24	100.0	0	0	/O1 /Gy	pool release, dec + forward to 0x427720

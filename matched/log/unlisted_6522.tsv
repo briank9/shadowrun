@@ -1,0 +1,5 @@
+00bdb1e0	100.0	300	2	default	Q1e::Fn: Get(a) thiscall, if (r <= lim) {Put(r); return 0;} return 1 (branch order matters)
+00e90a40	100.0	200	1	default	static init: call, then vtable/function-pointer/result stores into a global
+00ee2b50	100.0	200	1	default	static init: same shape as 00e90a40
+00412a30	100.0	0	0	default	already MATCH (existing file, checked)
+00412a70	100.0	0	0	default	already MATCH (existing file, checked)

@@ -1,0 +1,5 @@
+00bcf6f0	100.0	60	1	default	cdecl int* base + (b*d+a)*c
+00bcfcd0	0.0	30	0	-	bogus-ish: selector stub, stores fn address into param [esp+0x20] then jmp 0xbcfbd0 (another function body); needs that function signature first; no file
+00bcfcf0	0.0	30	0	-	same shape as 00bcfcd0 (selector stub tail-jumping to 0xbcfc50 region); no file
+00be19f0	80.8	480	8	/O2 /Gy (x87)	Havok __fastcall(Rec** self, byte b): fld [eax] must precede byte store at +4; ours stores byte first
+00beac70	100.0	120	1	/O2 /Gy (x87)	Havok Vec8 Zero: fldz+fst chain, stores in order 3,2,1,0,7,6,5,4

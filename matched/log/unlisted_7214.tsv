@@ -1,0 +1,5 @@
+0050d300	100.0	300	1	default	thiscall helper call then vcall slot 7 chain with lea this+0xe/+0xc
+00538da0	100.0	300	1	default	thiscall stdcall-virtual call (COM style, slot 11) with word args times byte count, returns out local
+005541a0	100.0	0	0	default	already matched (log only)
+005541e0	100.0	0	0	default	already matched (log only)
+00554bd0	100.0	0	0	default	already matched (log only)

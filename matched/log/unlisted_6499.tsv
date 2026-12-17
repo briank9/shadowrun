@@ -1,0 +1,5 @@
+00659930	100.0	200	1	default	Ev40b::Init(byte, int): same shape as 006403a0 with other global/vtable
+00662d00	100.0	300	5	default	Key44::Same: short-circuit && chain of three field compares returning 1/0
+006692e0	100.0	200	1	default	Hd6::Make: base call Set2(0,0) then byte/int stores, returns this
+0067a0c0	100.0	0	0	default	already MATCH (existing file, checked)
+0067a0f0	100.0	0	0	default	already MATCH (existing file, checked)

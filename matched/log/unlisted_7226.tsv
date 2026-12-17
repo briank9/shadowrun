@@ -1,0 +1,5 @@
+0084ef90	100.0	5	0	default	already matched (log only)
+0084f490	100.0	5	0	default	already matched (log only)
+008bf650	85.7	1500	14	default	derived ctor(int) over out-of-line base ctor; base needs virtual dtor; field store order via ref-form helps, vptr still late
+008c0080	100.0	600	2	default	derived ctor(int): base polymorphic (virtual dtor) then float/int stores
+008c8620	100.0	5	0	default	already matched (log only)

@@ -1,0 +1,5 @@
+0053c320	100.0	0	4	default	static register-ABI string hash: h ^= (h<<5)+(h>>2)+c; char loaded before ++s
+00546f70	100.0	0	2	/O2 /Gy /EHsc	x87 luminance: y*0.59 + x*0.30 + z*0.11 (constants read from .rdata), float return
+005556a0	100.0	0	2	default	4-short struct operator=, store order s2,s0,s3,s1, returns this
+005437e0	100.0	0	0	default	already matched (verified MATCH)
+0055e110	100.0	0	0	default	already matched (verified MATCH)

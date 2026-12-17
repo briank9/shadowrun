@@ -1,0 +1,5 @@
+00ade0c0	100.0	120	1	default	Havok reset: a=0 (u16), b=3 (u16), 7 dwords zero
+00adf1c0	100.0	240	3	default	cdecl Node* walk from Owner+0x10 while next kind>=0x17; early returns needed
+00ae8430	100.0	0	0	-	already matched (status 100, no change)
+00af25b0	100.0	120	1	default	cdecl find first 0xffff among 3 u16 slots, store v
+00b0c2c0	100.0	120	1	default	cdecl swap two 8-byte pairs (a<->b)

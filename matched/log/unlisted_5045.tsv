@@ -1,0 +1,5 @@
+009e35f0	100.0	0	3	/O2 /Gy /EHsc /arch:SSE2 /fp:fast	float mix: out in eax, a/b on stack, plain ret; static noinline Mix(self,out,a,b) with a caller in the file gives the register ABI
+009f7fe0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /fp:fast	same as 009e35f0
+00a06fd0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /fp:fast	same as 009e35f0
+00a3bb5b	100.0	0	2	/O1 /Oy- /hotpatch /Gy	HRESULT wrapper: n>0x7fffffff -> 0x80070057 else tail-jump to callee (stdcall 3 args, n is 2nd arg)
+00a473f0	100.0	0	0	default	already matched (verified MATCH)

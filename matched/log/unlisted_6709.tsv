@@ -1,0 +1,5 @@
+0081cd30	100.0	240	1	/O2 /Gy /EHsc /arch:SSE2 /MD (real VS2005 <algorithm>, _SECURE_SCL 0)	forward _Copy_opt for 56-byte E (14 ints), std::copy
+0081cda0	100.0	0	0	-	already matched (status 100, no change)
+0081cf10	100.0	240	1	same as 0081cd30	forward _Copy_opt twin of 0081cd30
+0081d010	100.0	0	0	-	already matched (status 100, no change)
+00838280	100.0	240	1	/O2 /Gy /EHsc /arch:SSE2 /MD	_Copy_backward_opt for 12-byte E (3 ints), std::copy_backward

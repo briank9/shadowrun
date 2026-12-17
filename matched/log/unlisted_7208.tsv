@@ -1,0 +1,5 @@
+00834740	100.0	0	0	default	already MATCH (existing file, checked)
+00849150	27.9	600	9	default /arch:SSE2 /O2 /pack4	Partial: original 8-byte head copy is movq, then dword/byte copies, x87 fld/fstp for doubles; implicit and explicit operator= shapes tried, not matched
+008c0400	70.5	600	10	default	Partial: base ctor call then vptr/zero stores; zero register (xor eax) stored before vptr store in original; volatile stores help, order still off
+0089b970	100.0	0	0	default	already MATCH (existing file, checked)
+0089ca20	100.0	0	0	default	already MATCH (existing file, checked)

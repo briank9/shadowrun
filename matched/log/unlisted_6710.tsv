@@ -1,0 +1,5 @@
+00838620	100.0	0	0	-	already matched (status 100, no change)
+0083a3e0	0.0	420	0	-	calls 0x83a2b0 with (first,last,count=(last-first)/12 via 0x2aaaaaab); STL-style helper family, arg mapping not resolved; no file
+008468c0	100.0	0	0	-	already matched (status 100, no change)
+008597a0	32.6	300	3	/O2 /Gy (x87)	real VS2005 std::copy_backward, 3-float struct; ours 46 bytes vs 44
+008597d0	32.6	120	1	/O2 /Gy (x87)	twin of 008597a0 (same score, same residual)

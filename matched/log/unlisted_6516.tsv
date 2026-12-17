@@ -1,0 +1,5 @@
+00a7ad20	100.0	300	3	default	Ct7::Init: vptr, word fields (unsigned short 0xffff constant), d8 from 4th arg
+00a96760	100.0	300	1	default	vcall s5 (slot 5) with 3 struct fields and pass-through x, returns 3rd arg
+00ac0880	100.0	200	1	default	Pair80::Fn: two member calls on fields at +0x20 and +0x30, 3 stack args
+00aad6b0	100.0	0	0	default	already MATCH (existing file, checked)
+00ac9c90	100.0	0	0	default	already MATCH (existing file, checked)

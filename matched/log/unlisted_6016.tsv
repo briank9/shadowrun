@@ -1,0 +1,5 @@
+00addec0	100.0	120	3	/O2 /Gy /EHsc (default)	Tls_Free: count test, TlsGetValue, Pool_FreeBlock(p, count<<7, 0x15)
+00adf730	100.0	150	4	/O2 /Gy /EHsc	HkArr::Grow: cap=cnt&0x3fff, nc=max(2cap,n) via if/else, Havok_ArrReserve(this,nc,0x30); no-SSE2 flags remove cmov
+00ae44a0	100.0	240	9	/O2 /Gy /EHsc	static noinline float near-compare (register ABI, caller in file), fabsf via x87, bool via if/return true/false
+00af6380	100.0	0	0	default	already MATCH (existing file, checked)
+00b191e0	100.0	0	0	default	already MATCH (existing file, checked)

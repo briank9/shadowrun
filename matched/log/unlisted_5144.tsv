@@ -1,0 +1,5 @@
+004ca430	100.0	5	0	default	already matched (log only)
+004d3f80	100.0	400	2	default	vptr ctor(int): vptr then f8=a, f10=0, f14=0x80000000 (layout fixed to put f10 at 0x10)
+004da280	100.0	300	1	default	thiscall void: if (byte flag at +0xd) SetSwitch cdecl(a,b,c)
+00504490	100.0	300	1	default	ctor(int,int): f0=a, f8=b, fc=0, f4=-1
+0050b230	100.0	300	1	default	ctor(int,byte,int,int): four field stores in arg order

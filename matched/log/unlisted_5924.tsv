@@ -1,0 +1,5 @@
+005d1dd0	100.0	0	4	default	thiscall bool-like compare this->f20 < o->f20, int result (mov eax,1 / xor)
+005e6ef0	100.0	0	3	default	cdecl two-pointer float compare b->f20 < a->f20, int result; param order matters
+00612450	100.0	0	2	default	Havok linear find over int array: guard, key loaded after guard, data pointer at +0x10, -1 on miss
+0061b2d0	100.0	0	0	default	already matched (verified MATCH)
+0061b330	100.0	0	0	default	already matched (verified MATCH)

@@ -1,0 +1,5 @@
+00631e70	100.0	120	1	default	for loop 1000 cdecl helper calls
+0063eb90	100.0	240	1	default	ctor: vptr + two fields; struct with virtual dtor slot
+006588b0	24.0	900	6	default	thiscall setter: original loads a into edx, copies this to eax before b; tried orders and this-alias
+00656e10	100.0	240	2	default	stdcall: null check then tail call with p+0x1f0 (stdcall, not cdecl)
+00669cb0	100.0	120	1	default	cdecl: out = (*p - *q) & 0xfff

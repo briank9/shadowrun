@@ -1,0 +1,5 @@
+0065f0d0	100.0	0	4	default	Reset: 20 x {lo=0, hi=0x80000000} forward do-while with --i>=0, returns this
+00667e80	100.0	0	2	default	thiscall 3 stack args: BaseInit(a) then two dword stores, returns this
+00682120	100.0	0	4	default	cdecl fill: dst, n, src (src is the 3rd param); loop is n>0 do-while, src not advanced
+00672920	100.0	0	0	default	already matched (verified MATCH)
+0067cb50	100.0	0	0	default	already matched (verified MATCH)

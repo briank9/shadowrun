@@ -1,0 +1,5 @@
+00a4cb40	100.0	400	4	/O2 /Gy /EHsc (default)	Tab8c::ScanFrom: first nonzero 8-byte entry scan; unsigned long long read of the entry (lo|hi folded differently otherwise)
+00a55fb0	100.0	200	2	/O2 /Gy /EHsc	Arr4f::SetAt: copy 4 floats into items[idx+2] (x87 float copies)
+00a5e270	100.0	200	2	/O2 /Gy /EHsc	V4r::Recip: x=1/s.x etc. (x87), 4 components
+00a6d480	100.0	0	0	default	already MATCH (existing file, checked)
+00a6da10	100.0	0	0	default	already MATCH (existing file, checked)

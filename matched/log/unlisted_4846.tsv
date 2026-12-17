@@ -1,0 +1,5 @@
+0063c360	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 (default)	thiscall ctor-like: f4=arg, vptr, f8=fc=0, returns this
+00642c90	100.0	60	1	default	cdecl out=u64 sum of two dwords, high zero
+00646270	100.0	60	1	default	Init: volatile first store 0x80000000 at +0xc then zeros (dead store kept)
+00669fa0	100.0	90	2	default	AddAssign u64 add into this, hi=0, returns this (needed return this)
+0066b1a0	100.0	60	1	default	void Update: if (f14 < v) { f1c = v-f14; f14 = v; }

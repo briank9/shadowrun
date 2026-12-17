@@ -1,0 +1,5 @@
+008abdb0	100.0	0	3	default	ctor-like Init(int) returning this: base ctor(int) at +0, int zeros in an intermediate non-virtual base, vptr, then float zeros via pointer in body
+00951ab0	32.8	0	9	/O2 default	stdcall wrapper: Helper(a,b,&b) then out = (b==0x80000000?0x80000000:b); arg load order (b into edx before &b, a after the push) not matched
+0093a9c0	100.0	0	0	default	already matched (verified MATCH)
+0093abe0	100.0	0	0	default	already matched (verified MATCH)
+009425c0	100.0	0	0	default	already matched (verified MATCH)

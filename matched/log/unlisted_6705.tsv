@@ -1,0 +1,5 @@
+005b3df0	0.0	600	0	-	STL _Pop_heap-family (1-arg form: --last; val=*last; *last=*first; _Adjust_heap(first,0,last-first,val,pred) via callee 0x5b3c00 = Heap_SiftDown matched); arg mapping with the unused [esp+4]/[esp+0xc] params unresolved; no file
+005c2880	0.0	600	0	-	same _Pop_heap family: *dst=*first then _Adjust_heap callee 0x5c27e0 (Heap_SiftDownWithCompare matched); args (dst,val,pred) mapping unresolved; no file
+005c3090	0.0	300	0	-	twin of 005b3df0 (callee 0x5c27e0); no file
+005f2a50	100.0	0	0	-	already matched (status 100, no change)
+0060b500	100.0	0	0	-	already matched (status 100, no change)

@@ -1,0 +1,5 @@
+0044f820	100.0	0	1	default	forwarder: Xui_PropagateToChildrenChecked(scene,a,a,b,0,0), thiscall, ret
+0044f840	100.0	0	1	default	same as 0044f820 with fields 0x6c/0x70
+00453920	100.0	0	2	default	two dllimport stdcalls (DeleteCriticalSection/CloseHandle) on this+0x30 and this+0x18; local char* a = csA
+00466400	100.0	0	6	default	placement-new Init(): polymorphic base ctor(const char*) at +0, vptr store after, returns this
+0046b580	100.0	0	1	default	same shape as 00466400 with another literal/vtable

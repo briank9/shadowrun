@@ -1,0 +1,5 @@
+00770f50	100.0	0	2	/O2 /Gy /EHsc	stdcall: g = global; t = Find(g); if (t) copy 3 floats (x87) to t+0x54
+00772090	100.0	0	0	default	already matched (verified MATCH)
+0079d4a0	100.0	0	0	default	already matched (verified MATCH)
+0079fa30	100.0	0	4	default	thiscall bit test: mask=1<<(id&31); if (bits[id>>5]&mask) return true; return false
+007c5bd0	100.0	0	1	default	thiscall: p = s ? s+0x48 : 0; copy two ints, byte at +0x64 = 0

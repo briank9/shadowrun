@@ -1,0 +1,5 @@
+00416700	100.0	200	1	default	Release: global=0, vptr, Pool_FreeTagged(p,0x3ef); same shape as 0040df70 with other global
+0041a650	100.0	200	1	default	Release: same shape as 00416700 with another global
+0041f150	100.0	200	2	default	cdecl flag dispatch: Reg_672050(&Cb) if flag else Reg_672060(); return 0
+004317b0	80.6	600	6	default	Partial: stdcall wrapper Target(a1, const, &a2) with volatile store-back of a2; a1/pb register roles (ecx/edx) differ from original (edx/eax)
+00438b30	100.0	0	0	default	already MATCH (existing file, checked)

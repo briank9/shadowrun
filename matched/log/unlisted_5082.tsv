@@ -1,0 +1,5 @@
+00a10bf0	0.0	0	0	/O1 /Gy	Wwise vcall forwarder: one try, 9.4%, not kept
+00a3ec60	100.0	0	0	default	already matched (automatch/earlier)
+00a4ed80	100.0	0	0	default	imported getter then Forward on the result
+00a50a60	93.3	0	0	default	(helper(first,k) == 0) store; sete uses dl instead of cl
+00a568b0	100.0	0	0	default	ctor: vptr, ref store, 16-bit increment

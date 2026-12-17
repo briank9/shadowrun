@@ -1,0 +1,5 @@
+0062f6e0	100.0	120	1	default	Thing62::Fn: zero out pair, Sub_65d760(out,0x3f) stdcall, then member Reset(0x3f)
+0063aff0	100.0	300	2	default	Mgr63::Setup(Rec63*): byte store, Init stdcall on &b45, member Add on &b46, trailing byte zero
+006403a0	100.0	200	1	default	Ev40::Init: global load, a, zero, vtable, byte; returns this
+0063fda0	100.0	0	0	default	already MATCH (existing file, checked)
+0063fef0	100.0	0	0	default	already MATCH (existing file, checked)

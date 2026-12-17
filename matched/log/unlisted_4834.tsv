@@ -1,0 +1,5 @@
+00b9c2d4	100.0	300	2	/O1 /Gy	stdcall: G(a, global) then null-safe load of +0x24 via local join
+00b9fa25	76.0	900	8	default	stdcall min(n,m) and store m-k; default flags; ternary best of ~15 forms
+00ba5ec7	100.0	300	2	/O1 /Gy	stdcall: null check returns 0x80070057 else thiscall call Go(), return 0
+00bacc5d	100.0	600	3	/O1 /Gy	stdcall: byte field of second arg when both non-null, else 0 (&& form)
+00bacc76	100.0	300	3	/O1 /Gy	stdcall: pointer +0x20 when both non-null, else 0
