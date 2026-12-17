@@ -1,0 +1,3 @@
+009de410	100.0	53	3	/O2 /Gy	AkArray::AddLast (4B, grow 8) cl 13.10
+009de450	100.0	53	3	/O2 /Gy	AkArray::AddLast (4B, grow 8) cl 13.10
+00a0dfd0	100.0	53	1	/O2 /Gy /arch:SSE	DSP Reset (3x sub) cl 13.10

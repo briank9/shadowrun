@@ -1,0 +1,3 @@
+009d5960	100.0	53	1	/O2 /Gy	Obj_InitDerivedDefaults cl 13.10
+009da2a0	100.0	53	3	/O2 /Gy	AkArray::AddLast (4B, grow 1) cl 13.10
+009de3d0	100.0	53	3	/O2 /Gy	AkArray::AddLast (8B, grow 4) cl 13.10
