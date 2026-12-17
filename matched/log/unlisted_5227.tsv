@@ -1,0 +1,5 @@
+00629d90	100.0	0	0	-	already matched (auto-matcher, file untouched)
+00629de0	100.0	0	0	-	already matched (auto-matcher, file untouched)
+00629e30	100.0	0	0	-	already matched (auto-matcher, file untouched)
+00629e80	100.0	0	0	-	already matched (auto-matcher, file untouched)
+0063afc0	100.0	0	1	-	stdcall helper(a+0x45) then member Other(a+0x46)

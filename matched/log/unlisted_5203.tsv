@@ -1,0 +1,5 @@
+004e8440	100.0	0	0	-	already matched (auto-matcher, file untouched)
+004e86b0	100.0	0	0	-	already matched (auto-matcher, file untouched)
+004e8e00	100.0	0	2	-	return o->tag==0xfe || tag==0xfe (short-circuit gives shared return block)
+004ef110	100.0	0	0	-	already matched (auto-matcher, file untouched)
+004ef140	100.0	0	0	-	already matched (auto-matcher, file untouched)

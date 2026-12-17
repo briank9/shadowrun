@@ -1,0 +1,5 @@
+007aab30	100.0	120	2	/O2 /Gy /EHsc /arch:SSE2	ctor S(int): vptr + field store (template 008b2dd0)
+007abb30	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 007abb30 FUN_007abb30: 100.0%  sym ?FUN_007abb30@S@@QBE_NABU1@@Z  (ours 18 bytes, original 18)
+007abb70	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 007abb70 FUN_007abb70: 100.0%  sym ?FUN_007abb70@S@@QBE_NABU1@@Z  (ours 18 bytes, original 18)
+007b1140	100.0	240	4	/O2 /Gy /EHsc /arch:SSE2	out-ptr store: `int* o = out ? out : out;` two-definition temp moves out into eax
+007bfc90	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 007bfc90 FUN_007bfc90: 100.0%  sym ?FUN_007bfc90@S@@QBE_NABU1@@Z  (ours 18 bytes, original 18)

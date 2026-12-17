@@ -1,0 +1,5 @@
+00887020	100.0	0	0	default	already matched (earlier file, check.py MATCH re-verified); untimed
+00887110	100.0	0	0	default	already matched (earlier file, check.py MATCH re-verified); untimed
+0089ae00	100.0	0	0	default	already matched (earlier file, check.py MATCH re-verified); untimed
+0089fd00	68.8	0	2	default	PARTIAL: out-pointer cursor advance (+0x20), same register-order gap as 005bf650
+0089fd20	68.8	0	2	default	PARTIAL: out-pointer cursor advance (+0x10), same register-order gap as 005bf650

@@ -1,0 +1,5 @@
+00987d00	100.0	0	0		pre-existing matched file (automatch/sister); re-verified with check.py
+00987d30	100.0	0	0		pre-existing matched file (automatch/sister); re-verified with check.py
+0098a2f0	100.0	0	1		stdcall int global store
+0098aef0	100.0	0	1		stdcall import forwarder (dllimport int __stdcall), cdecl ret
+0098af50	100.0	0	1		stdcall import forwarder (dllimport int __stdcall), cdecl ret

@@ -1,0 +1,5 @@
+0060abb0	100.0	0	0	-	already matched (auto-matcher, file untouched)
+0060b620	100.0	0	3	-	Havok init, returns this; float const 1.0f (checked in .rdata)
+0060ebc0	100.0	0	0	-	already matched (auto-matcher, file untouched)
+00612830	100.0	0	0	-	already matched (auto-matcher, file untouched)
+00614d60	100.0	0	0	-	already matched (auto-matcher, file untouched)

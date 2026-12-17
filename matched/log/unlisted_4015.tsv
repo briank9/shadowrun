@@ -1,0 +1,5 @@
+0053adb0	50.0	375	25	default	new: p44 path + p40 path; best 50.0 (shared ret tail merged); ideas left: p40 path must use ecx
+0053c3c0	100.0	15	1	default	new: cdecl memset-like call (0x98924c, target masked); 3 args 0x40/0/global
+0053d0b0	100.0	0	0	default	already matched (earlier batch/agent); score re-checked
+0053d0d0	100.0	0	0	default	already matched (earlier batch/agent); score re-checked
+0053d4c0	100.0	0	0	default	already matched (earlier batch/agent); score re-checked

@@ -1,0 +1,5 @@
+0061d9a0	76.5	600	14	default	ctor: vptr + i30=0, f2c/f4 = const float; const load scheduled after vptr store, original loads first (new file, partial)
+0062f140	100.0	0	0	default	already matched (existing file, verified)
+0062f170	100.0	0	0	default	already matched (existing file, verified)
+0062f1a0	100.0	0	0	default	already matched (existing file, verified)
+0062f1d0	100.0	0	0	default	already matched (existing file, verified)

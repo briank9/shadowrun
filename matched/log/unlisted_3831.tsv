@@ -1,0 +1,5 @@
+0093d260	100.0	0	0	default	already matched (auto/earlier); check.py re-run
+0093efd0	100.0	0	0	default	already matched (auto/earlier); check.py re-run
+0093f2a0	100.0	0	1	default	from scratch: min(int, unsigned char), cdecl
+0093f5b0	100.0	0	4	default	from scratch: *out = count > 0; out pointer via x ? x : x (sink 10 variants, 1 win)
+00945a30	100.0	0	0	default	already matched (auto/earlier); check.py re-run

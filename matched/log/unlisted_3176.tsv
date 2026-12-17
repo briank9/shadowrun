@@ -1,0 +1,5 @@
+00b9c356	100.0	0	0		pre-existing matched file (automatch/sister); re-verified with check.py
+00b9c373	100.0	0	0		pre-existing matched file (automatch/sister); re-verified with check.py
+00b9c3de	100.0	0	2	/O1 /Gy	and [out],0; return 0 (stdcall)
+00b9c3fd	100.0	0	2	/O1 /Gy	and [out],0; return 0 (stdcall)
+00b9fc52	30.8	0	8		30.8 partial: 16-bit byte swap; union / shifts all produce movzx or stack temps; original keeps word in ax/cx

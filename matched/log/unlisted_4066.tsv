@@ -1,0 +1,5 @@
+0066b260	72.2	120	8	default	new: returns out; 72.2 (b load order)
+0066b700	100.0	0	0	default	already matched (earlier batch/agent); score re-checked
+006723b0	100.0	0	0	default	already matched (earlier batch/agent); score re-checked
+006723d0	100.0	0	0	default	already matched (earlier batch/agent); score re-checked
+00672520	100.0	15	1	default	new: thiscall v += n*20, returns this

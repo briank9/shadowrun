@@ -1,0 +1,5 @@
+0063e6a0	100.0	0	0	default	already matched (earlier batch/agent); score re-checked
+0063e830	100.0	0	0	default	already matched (earlier batch/agent); score re-checked
+0063ebb0	100.0	15	1	default	new: thiscall copy 2 ints to +0x10/+0x14
+0063ebd0	100.0	15	1	default	new: thiscall copy 2 ints to +0x20/+0x24
+00643670	100.0	0	0	default	already matched (earlier batch/agent); score re-checked

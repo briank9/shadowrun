@@ -1,0 +1,5 @@
+00aab8c0	100.0	0	0	default	already matched before this batch (status.tsv); not touched
+00aab920	100.0	0	0	default	already matched before this batch (status.tsv); not touched
+00aab970	100.0	0	0	default	already matched before this batch (status.tsv); not touched
+00aab9c0	100.0	0	0	default	already matched before this batch (status.tsv); not touched
+00aac360	100.0	0	3	default	import call first, then param loads; MATCH (seconds not timed)

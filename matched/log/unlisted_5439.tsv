@@ -1,0 +1,5 @@
+0057d830	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 0057d830 FUN_0057d830: 100.0%  sym ?FUN_0057d830@@YAPAUT@@H@Z  (ours 37 bytes, original 37)
+00589fb0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 00589fb0 FUN_00589fb0: 100.0%  sym ?FUN_00589fb0@@YAPAUT@@H@Z  (ours 37 bytes, original 37)
+0058b4d0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 0058b4d0 FUN_0058b4d0: 100.0%  sym ?FUN_0058b4d0@@YAPAUT@@H@Z  (ours 37 bytes, original 37)
+00591d10	100.0	300	3	/O2 /Gy /EHsc /arch:SSE2	out-ptr init + `if (n > 0) o->Init(n)` (n > 0 gives jbe)
+00593060	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 00593060 FUN_00593060: 100.0%  sym ?FUN_00593060@@YAPAUT@@H@Z  (ours 37 bytes, original 37)

@@ -1,0 +1,5 @@
+00bb1d11	45.9	900	12	/O2 /Gy /EHsc /arch:SSE2	36-byte init with stosd zeroing and stdcall call; register-ABI (this=ecx, arg=eax) still swapped - 45.9% PARTIAL
+00bd5e50	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 00bd5e50 FUN_00bd5e50: 100.0%  sym ?FUN_00bd5e50@@YAXPAH00@Z  (ours 36 bytes, original 36)
+00bd8f40	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 00bd8f40 Havok_FUN_00bd8f40: 100.0%  sym ?Havok_FUN_00bd8f40@S@@QAEPAU1@XZ  (ours 36 bytes, original 36)
+00402600	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 00402600 FUN_00402600: 100.0%  sym ??0V@@QAE@MMM@Z  (ours 37 bytes, original 37)
+00402660	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 00402660 FUN_00402660: 100.0%  sym ??0V@@QAE@MMM@Z  (ours 37 bytes, original 37)

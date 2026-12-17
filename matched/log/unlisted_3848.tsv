@@ -1,0 +1,5 @@
+00b74c4f	100.0	0	1	default	from scratch: store arg and flag, return 0
+00b74fe9	100.0	0	2	/O1 /Gy	from scratch: stdcall forwarder with args swapped; needs /O1 /Gy (push [mem])
+00b760dc	100.0	0	0	/O1 /Gy	already matched (auto/earlier); check.py re-run
+00b760ec	100.0	0	0	/O1 /Gy	already matched (auto/earlier); check.py re-run
+00b76108	100.0	0	0	/O1 /Gy	already matched (auto/earlier); check.py re-run

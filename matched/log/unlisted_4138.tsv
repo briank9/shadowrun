@@ -1,0 +1,5 @@
+0089fad0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 0089fad0 FUN_0089fad0: 100.0%  sym ?FUN_0089fad0@S@@QBE_NABU1@@Z  (ours 18 bytes, original 18)
+0089fb00	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 0089fb00 FUN_0089fb00: 100.0%  sym ?FUN_0089fb00@S@@QBE_NABU1@@Z  (ours 18 bytes, original 18)
+008a0220	100.0	120	2	/O2 /Gy /EHsc /arch:SSE2	out ? out : out template (shl 5)
+008a0240	100.0	100	1	/O2 /Gy /EHsc /arch:SSE2	out ? out : out template (shl 4)
+008a3380	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 008a3380 FUN_008a3380: 100.0%  sym ?FUN_008a3380@S@@QBE_NABU1@@Z  (ours 18 bytes, original 18)

@@ -1,0 +1,5 @@
+009ab910	100.0	0	4		return type unsigned char: int return gave movzx; (flags & 0x10) != 0 gives mov al/shr al,4 shape
+009abc70	100.0	0	0		pre-existing matched file (automatch/sister); re-verified with check.py
+009abc80	100.0	0	0		pre-existing matched file (automatch/sister); re-verified with check.py
+009ae750	83.3	0	12		83.3 partial: original loads count into edx (xor eax; cmp eax,edx; sbb; neg); ours loads into ecx. ~25 variants tried (sink)
+009ae8c0	83.3	0	3		83.3 partial: same shape as 009ae750, edx vs ecx load

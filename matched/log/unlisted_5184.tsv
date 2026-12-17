@@ -1,0 +1,5 @@
+00b50260	100.0	0	0	default	already matched (auto/earlier); check.py re-run
+00b508e0	100.0	0	0	default	already matched (auto/earlier); check.py re-run
+00b50ef0	100.0	0	0	default	already matched (auto/earlier); check.py re-run
+00b52a90	100.0	0	2	default	from scratch: first nonzero index search over int array (size at +0x8)
+00b53980	100.0	0	0	default	already matched (auto/earlier); check.py re-run

@@ -1,0 +1,5 @@
+004b8bf0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 004b8bf0 FUN_004b8bf0: 100.0%  sym ?ControllerProfile_Create@@YAHH@Z  (ours 37 bytes, original 37)
+004b8f90	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 004b8f90 FUN_004b8f90: 100.0%  sym ?FUN_004b8f90@@YAPAUT@@H@Z  (ours 37 bytes, original 37)
+004cd490	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 004cd490 FUN_004cd490: 100.0%  sym ?ControllerProfile_Create@@YAHH@Z  (ours 37 bytes, original 37)
+004da370	100.0	200	1	/O2 /Gy /EHsc /arch:SSE2	float set with dirty flag: `if ((double)v != (double)x) dirty = 1; v = x;`
+004db950	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 004db950 FUN_004db950: 100.0%  sym ??0V@@QAE@MMM@Z  (ours 37 bytes, original 37)

@@ -1,0 +1,5 @@
+009b5e90	100.0	0	0	default	already matched (earlier file, check.py MATCH re-verified); untimed
+009b5ea0	100.0	0	0	default	already matched (earlier file, check.py MATCH re-verified); untimed
+009c12f0	100.0	0	1	default	Wwise tail jump: return pow(a, K) (x87 fld a; fld K; jmp _CIpow)
+009c5780	100.0	0	1	default	thiscall byte table read: f_8[i].f_4, 8-byte entries
+009c8910	100.0	0	0	default	already matched (earlier file, check.py MATCH re-verified); untimed

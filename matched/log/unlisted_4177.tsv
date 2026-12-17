@@ -1,0 +1,5 @@
+00b4ec80	100.0	300	2	/O2 /Gy /EHsc /arch:SSE2	pointer-array count loop: this is the array (int* p = (int*)this)
+00b4eca0	100.0	300	2	/O2 /Gy /EHsc /arch:SSE2	static register-ABI helper (a,b in eax/ecx) calling cdecl callee and returning ==0; `static` + caller in same file
+00b50560	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 00b50560 Havok_FUN_00b50560: 100.0%  sym ??0P@@QAE@HH@Z  (ours 18 bytes, original 18)
+00b51120	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 00b51120 Havok_FUN_00b51120: 100.0%  sym ??0P@@QAE@HH@Z  (ours 18 bytes, original 18)
+00b6c690	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 00b6c690 Havok_FUN_00b6c690: 100.0%  sym ?Havok_FUN_00b6c690@S@@QAEPAU1@XZ  (ours 18 bytes, original 18)

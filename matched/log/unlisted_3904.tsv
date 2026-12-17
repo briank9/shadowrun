@@ -1,0 +1,5 @@
+004af4f0	100.0	30	1	default	thiscall float store to +0x80, ret 8 (unused trailing int param) (new file)
+004be250	100.0	0	0	default	already matched (existing file, verified)
+004d3410	100.0	30	1	default	thiscall double store to +0x140, ret 8 (new file)
+004ee2c0	100.0	0	0	default	already matched (existing file, verified)
+004ee300	100.0	0	0	default	already matched (existing file, verified)

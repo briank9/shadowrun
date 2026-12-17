@@ -1,0 +1,5 @@
+007c5c70	100.0	0	0	default	already matched (earlier file, check.py MATCH re-verified); untimed
+00812020	100.0	0	0	default	already matched (earlier file, check.py MATCH re-verified); untimed
+00845ba0	100.0	0	1	default	stdcall copy of {int,int,double} if dst != 0
+00848290	100.0	0	0	default	already matched (earlier file, check.py MATCH re-verified); untimed
+00854860	100.0	0	0	default	already matched (earlier file, check.py MATCH re-verified); untimed

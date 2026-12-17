@@ -1,0 +1,5 @@
+00833fe0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 00833fe0 FUN_00833fe0: 100.0%  sym ?At@Vec@@QAE?AUIt@@H@Z  (ours 18 bytes, original 18)
+00838120	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 00838120 FUN_00838120: 100.0%  sym ?FUN_00838120@S@@QBE_NABU1@@Z  (ours 18 bytes, original 18)
+008381b0	100.0	200	3	/O2 /Gy /EHsc /arch:SSE2	this += n*12 returning this (eax=this); lea/add chain
+008383f0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 008383f0 FUN_008383f0: 100.0%  sym ?FUN_008383f0@S@@QBE_NABU1@@Z  (ours 18 bytes, original 18)
+00838510	100.0	120	1	/O2 /Gy /EHsc /arch:SSE2	twin of 008381b0 (n*12, returns this)

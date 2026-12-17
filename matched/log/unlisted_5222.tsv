@@ -1,0 +1,5 @@
+005c9010	100.0	0	0	-	already matched (auto-matcher, file untouched)
+005c9130	100.0	0	1	-	stdcall IAT call on &p->cs, then copy p->link->first
+005ca430	100.0	0	0	-	already matched (auto-matcher, file untouched)
+005ca480	100.0	0	0	-	already matched (auto-matcher, file untouched)
+005d4520	100.0	0	0	-	already matched (auto-matcher, file untouched)

@@ -1,0 +1,5 @@
+006125e0	100.0	30	2	default	new: Havok twin of 00590a70 (returns this)
+00615880	88.9	120	8	default	new: byte cmp -> sete store; 88.9 (out ptr in edx vs eax)
+00618320	100.0	0	0	default	already matched (earlier batch/agent); score re-checked
+00618580	100.0	0	0	default	already matched (earlier batch/agent); score re-checked
+0061ad20	100.0	0	0	default	already matched (earlier batch/agent); score re-checked

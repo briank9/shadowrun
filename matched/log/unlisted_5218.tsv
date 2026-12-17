@@ -1,0 +1,5 @@
+005b3d10	100.0	0	0	-	already matched (auto-matcher, file untouched)
+005b4a40	100.0	0	0	-	already matched (auto-matcher, file untouched)
+005b4f70	100.0	0	2	-	stdcall WS assign; ImpRelease is a guessed IAT import name
+005b4fa0	100.0	0	0	-	already matched (auto-matcher, file untouched)
+005b52b0	100.0	0	0	-	already matched (auto-matcher, file untouched)

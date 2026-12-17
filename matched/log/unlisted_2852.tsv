@@ -1,0 +1,5 @@
+0099ac70	100.0	0	0	default	already matched before this run; verified by check.py
+0099ae20	46.2	0	5	default	partial: Wwise bool field shape (mov edx,[ecx+N]; xor eax; test; sete al) not reproduced by cl 14
+0099af00	100.0	0	1	default	new: stub/template written from asm (1-5 compiles), MATCH
+0099b450	100.0	0	2	default	new: stub/template written from asm (1-5 compiles), MATCH
+0099c4f0	100.0	0	0	default	already matched before this run; verified by check.py

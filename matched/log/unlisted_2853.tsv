@@ -1,0 +1,5 @@
+0099c5d0	46.2	0	1	default	partial: same Wwise bool field shape as 0099ae20
+0099c660	100.0	0	0	default	already matched before this run; verified by check.py
+009a0480	100.0	0	0	default	already matched before this run; verified by check.py
+009a0650	46.2	0	4	default	partial: Wwise cmp -1 setne, same register shape as bool family
+009a1f60	81.8	0	9	default	partial: cdecl a+b, ours loads b into eax first (original loads a); 9 forms tried incl. flags

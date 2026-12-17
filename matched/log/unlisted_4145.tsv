@@ -1,0 +1,5 @@
+008b2dd0	100.0	90	1	/O2 /Gy /EHsc /arch:SSE2	ctor S(int) twin of 007aab30 with other vptr
+008b6400	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 008b6400 FUN_008b6400: 100.0%  sym ?FUN_008b6400@S@@QBE_NABU1@@Z  (ours 18 bytes, original 18)
+008b6680	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 008b6680 FUN_008b6680: 100.0%  sym ?FUN_008b6680@S@@QBE_NABU1@@Z  (ours 18 bytes, original 18)
+008b71a0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 008b71a0 FUN_008b71a0: 100.0%  sym ?FUN_008b71a0@@YGXH@Z  (ours 18 bytes, original 18)
+008b71c0	100.0	100	1	/O2 /Gy /EHsc /arch:SSE2	out ? out : out template (shl 4)

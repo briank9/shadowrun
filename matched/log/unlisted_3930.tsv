@@ -1,0 +1,5 @@
+009c1320	100.0	120	3	/O2 /Gy /fp:fast	Wwise log10(x)*K via fyl2x; needs /fp:fast (default gives __CIlog10 call); K = 20.0 (.rdata 0xf1bd40) (new file)
+009c7b00	100.0	0	0	default	already matched (existing file, verified)
+009c7b20	100.0	150	6	/O1 /Gy	null-guarded vcall slot 4 tail; default /O2 gives mov/jmp eax, /O1 matches (new file)
+009c7c20	100.0	0	0	default	already matched (existing file, verified)
+009cccd0	100.0	0	0	default	already matched (existing file, verified)

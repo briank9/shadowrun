@@ -1,0 +1,5 @@
+005f30a0	100.0	0	0	default	already matched (earlier file, check.py MATCH re-verified); untimed
+0060a000	100.0	0	0	default	already matched (earlier file, check.py MATCH re-verified); untimed
+0060b220	100.0	0	0	default	already matched (earlier file, check.py MATCH re-verified); untimed
+0060b600	100.0	0	3	default	Havok member init: float from extern const via local; zero/-1 stores
+0060e0f0	100.0	0	0	default	already matched (earlier file, check.py MATCH re-verified); untimed

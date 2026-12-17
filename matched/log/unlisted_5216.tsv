@@ -1,0 +1,5 @@
+005ac170	27.3	0	6	-	partial: ctor-like (base ctor call, vptr store, 2 flag bytes, returns this); base-call form not matched
+005aed20	100.0	0	0	-	already matched (auto-matcher, file untouched)
+005af090	100.0	0	0	-	already matched (auto-matcher, file untouched)
+005af400	100.0	0	0	-	already matched (auto-matcher, file untouched)
+005afc20	100.0	0	0	-	already matched (auto-matcher, file untouched)

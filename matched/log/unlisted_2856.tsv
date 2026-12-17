@@ -1,0 +1,5 @@
+009a8520	100.0	0	0	default	already matched before this run; verified by check.py
+009a86b0	100.0	0	2	default	new: stub/template written from asm (1-5 compiles), MATCH
+009a8760	100.0	0	2	default	new: stub/template written from asm (1-5 compiles), MATCH
+009aa9e0	100.0	0	2	default	new: stub/template written from asm (1-5 compiles), MATCH
+009aaa20	100.0	0	0	default	already matched before this run; verified by check.py

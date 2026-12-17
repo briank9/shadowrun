@@ -1,0 +1,5 @@
+009b3710	46.2	0	1	default	partial: same Wwise bool field shape as 0099ae20
+009b3760	100.0	0	0	default	already matched before this run; verified by check.py
+009bb7d0	30.8	0	4	default	partial: original is call [eax] slot form, cl emits mov edx,[eax]; call edx (unsolved)
+009bde10	100.0	0	0	default	already matched before this run; verified by check.py
+009c1fe0	100.0	0	2	default	new: stub/template written from asm (1-5 compiles), MATCH

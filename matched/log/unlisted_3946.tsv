@@ -1,0 +1,5 @@
+00ada110	100.0	60	2	default	cdecl wrapper: tail stdcall dllimport via IAT slot (new file)
+00adb230	100.0	0	0	default	already matched (existing file, verified)
+00adf6c0	100.0	60	1	default	thiscall: base0 + count4*48 - 0x30 (new file)
+00ae27e0	100.0	0	0	default	already matched (existing file, verified)
+00ae3a80	100.0	0	0	default	already matched (existing file, verified)

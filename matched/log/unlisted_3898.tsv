@@ -1,0 +1,5 @@
+004426b0	100.0	8	1	default	thiscall Add: v += n*-336, returns this (new file)
+004525e0	100.0	20	2	default	thiscall forwarder to stdcall DestroyPool(pool,id); arg order: last param pushed first (new file)
+00453340	100.0	0	0	default	already matched (existing file, verified)
+00454a50	100.0	0	0	default	already matched (existing file, verified)
+00454d00	100.0	0	0	default	already matched (existing file, verified)

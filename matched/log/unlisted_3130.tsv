@@ -1,0 +1,5 @@
+009c55b0	100.0	0	0		pre-existing matched file (automatch/sister); re-verified with check.py
+009c6b20	100.0	0	0		pre-existing matched file (automatch/sister); re-verified with check.py
+009c8090	0.0	0	0		compiler thunk (mov ecx,[esp+4]; add ecx,0x14; jmp): nothing written
+009c80a0	0.0	0	0		compiler thunk (mov ecx,[esp+4]; add ecx,0x14; jmp): nothing written
+009c80b0	0.0	0	0		compiler thunk (mov ecx,[esp+4]; add ecx,0x14; jmp): nothing written

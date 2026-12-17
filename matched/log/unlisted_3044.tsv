@@ -1,0 +1,5 @@
+00672d80	100.0	0	0		pre-existing matched file (automatch/sister); re-verified with check.py
+00673cf0	100.0	0	1		early-return pointer deref (if q!=0 return *q; return 0)
+006751b0	100.0	0	0		pre-existing matched file (automatch/sister); re-verified with check.py
+00679570	100.0	0	1		stdcall byte global store
+0067a580	100.0	0	1		unsigned compare >=0x80 via early returns

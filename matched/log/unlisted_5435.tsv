@@ -1,0 +1,5 @@
+004dba90	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 004dba90 FUN_004dba90: 100.0%  sym ??0V@@QAE@MMM@Z  (ours 37 bytes, original 37)
+004e64a0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 004e64a0 FUN_004e64a0: 100.0%  sym ??0V@@QAE@MMM@Z  (ours 37 bytes, original 37)
+004ef7a0	20.5	900	8	/O2 /Gy /EHsc /arch:SSE2	ctor with vptr, zero-store and r?r->f: vptr store order (ours later) - 20.5% PARTIAL
+0050a810	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 0050a810 FUN_0050a810: 100.0%  sym ?FUN_0050a810@@YAPAUT@@H@Z  (ours 37 bytes, original 37)
+0050c070	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 0050c070 FUN_0050c070: 100.0%  sym ?FUN_0050c070@@YAPAUT@@H@Z  (ours 37 bytes, original 37)

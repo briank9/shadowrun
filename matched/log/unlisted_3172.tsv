@@ -1,0 +1,5 @@
+00b7635b	100.0	0	2	/O1 /Gy	and [out],0; return 0 (stdcall)
+00b7be5b	100.0	0	2		return Step2(Step1()): call without args then push eax
+00b7dfea	100.0	0	0		pre-existing matched file (automatch/sister); re-verified with check.py
+00b7ffc2	100.0	0	1		thiscall copy of dword at +4 to *out
+00b82072	100.0	0	0		pre-existing matched file (automatch/sister); re-verified with check.py

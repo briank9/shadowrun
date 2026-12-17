@@ -1,0 +1,5 @@
+0091e980	100.0	0	1	default	from scratch: base + i*48 (thiscall, ret 4)
+0091f360	100.0	0	1	default	from scratch: twin of 0091e980
+0093abc0	100.0	0	0	default	already matched (auto/earlier); check.py re-run
+0093ba70	100.0	0	0	default	already matched (auto/earlier); check.py re-run
+0093d230	100.0	0	0	default	already matched (auto/earlier); check.py re-run

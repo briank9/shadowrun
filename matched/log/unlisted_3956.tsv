@@ -1,0 +1,5 @@
+00b74aff	100.0	0	0	default	already matched (existing file, verified)
+00b75107	100.0	60	1	/O1 /Gy	stdcall(p): IAT import on p+0x10; import name guessed (Decrement), slot 0x198b288 (new file)
+00b75118	100.0	60	1	/O1 /Gy	stdcall(p): IAT import on p+0x10; import name guessed (Increment), slot 0x198b28c (new file)
+00b76ca3	100.0	0	0	default	already matched (existing file, verified)
+00b76f01	100.0	0	0	default	already matched (existing file, verified)

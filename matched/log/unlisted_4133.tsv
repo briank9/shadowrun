@@ -1,0 +1,5 @@
+0087c570	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 0087c570 FUN_0087c570: 100.0%  sym ?FUN_0087c570@S@@QBE_NABU1@@Z  (ours 18 bytes, original 18)
+0087c720	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 0087c720 FUN_0087c720: 100.0%  sym ?FUN_0087c720@S@@QBE_NABU1@@Z  (ours 18 bytes, original 18)
+00881500	88.9	600	12	/O2 /Gy /EHsc /arch:SSE2	stdcall wrapper calling FUN_0065d700(&b,c): original temp in edx, ours ecx - 88.9% PARTIAL
+00881520	88.9	300	4	/O2 /Gy /EHsc /arch:SSE2	stdcall wrapper calling FUN_0065d6a0(b,c): same edx/ecx temp issue - 88.9% PARTIAL
+00882c60	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in repo; verified: MATCH 00882c60 FUN_00882c60: 100.0%  sym ?FUN_00882c60@S@@QBE_NABU1@@Z  (ours 18 bytes, original 18)

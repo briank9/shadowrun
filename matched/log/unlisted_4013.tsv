@@ -1,0 +1,5 @@
+0052c8f0	100.0	0	0	default	already matched (earlier batch/agent); score re-checked
+0052cb70	100.0	0	0	default	already matched (earlier batch/agent); score re-checked
+0052cb90	100.0	15	1	default	new: stdcall-free thiscall out=base+idx*8 (sister 0052cb70 style); shares 0052c8f0 shape
+00530870	100.0	30	2	default	new: thiscall Wrap vcall slot 0x24 (sister 00530890 with slot shift)
+00531540	100.0	0	0	default	already matched (earlier batch/agent); score re-checked

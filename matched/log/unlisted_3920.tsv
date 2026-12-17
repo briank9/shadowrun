@@ -1,0 +1,5 @@
+0077c6d0	100.0	0	0	default	already matched (existing file, verified)
+007aa9d0	100.0	0	0	default	already matched (existing file, verified)
+007c2ec0	100.0	0	0	default	already matched (existing file, verified)
+007ca3e0	100.0	40	1	default	thiscall returns base+count*80+0x30 (new file)
+007cb9b0	100.0	40	1	default	cdecl bool wrapper: thiscall Apply(v) on arg0, return true (new file)

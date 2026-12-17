@@ -1,0 +1,5 @@
+006a49a0	100.0	0	0	default	already matched (existing file, verified)
+006a49c0	100.0	0	0	default	already matched (existing file, verified)
+006a4c10	100.0	40	1	default	cdecl float return from double global field, float temp (new file)
+006f7be0	100.0	0	0	default	already matched (existing file, verified)
+0070c3b0	100.0	40	1	default	thiscall byte store, zero of +0x8a first (new file)

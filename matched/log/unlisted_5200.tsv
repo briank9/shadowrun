@@ -1,0 +1,5 @@
+00481a90	100.0	0	0	-	already matched (auto-matcher, file untouched)
+00481ce0	100.0	0	0	-	already matched (auto-matcher, file untouched)
+00481f10	100.0	0	0	-	already matched (auto-matcher, file untouched)
+00482090	100.0	0	0	-	already matched (auto-matcher, file untouched)
+0049afb0	6.8	0	14	-	partial: thiscall U64 compare; ours pushes esi for 2nd pointer, original keeps it in eax (12+ variants tried)

@@ -1,0 +1,5 @@
+0058d330	100.0	90	6	default	new: thiscall out-ptr returned in eax (returns out)
+005908f0	100.0	0	0	default	already matched (earlier batch/agent); score re-checked
+00590a70	100.0	30	2	default	new: thiscall setter returns this
+00590ac0	100.0	0	0	default	already matched (earlier batch/agent); score re-checked
+00590ae0	100.0	0	0	default	already matched (earlier batch/agent); score re-checked

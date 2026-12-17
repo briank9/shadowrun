@@ -1,0 +1,5 @@
+005bbce0	100.0	0	0	default	already matched (earlier file, check.py MATCH re-verified); untimed
+005bf650	68.8	0	18	default	PARTIAL: out-pointer cursor advance; cl loads cursor into eax, original into edx (sink sweeps of 40+ forms did not move it)
+005c6410	100.0	0	1	default	thiscall post-increment of int field: return f++
+005c8130	100.0	0	0	default	already matched (earlier file, check.py MATCH re-verified); untimed
+005cc910	100.0	0	0	default	already matched (earlier file, check.py MATCH re-verified); untimed

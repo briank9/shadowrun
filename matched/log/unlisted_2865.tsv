@@ -1,0 +1,5 @@
+009c82d0	100.0	0	0	default	already matched before this run; verified by check.py
+009c83c0	46.2	0	1	default	partial: same Wwise bool field shape at +8
+009c8470	100.0	0	0	default	already matched before this run; verified by check.py
+009c8790	100.0	0	2	default	new: stub/template written from asm (1-5 compiles), MATCH
+009c95f0	100.0	0	2	default	new: stub/template written from asm (1-5 compiles), MATCH

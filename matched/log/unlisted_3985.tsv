@@ -1,0 +1,5 @@
+00455da0	100.0	0	1		*acc += (b-a)>>2 (cdecl)
+00455dc0	100.0	0	1		*p += x*4 (cdecl)
+0045d480	100.0	0	0		pre-existing matched file (automatch/sister); re-verified with check.py
+0045d4f0	100.0	0	0		pre-existing matched file (automatch/sister); re-verified with check.py
+0045d550	100.0	0	0		pre-existing matched file (automatch/sister); re-verified with check.py
