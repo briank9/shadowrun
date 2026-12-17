@@ -1,33 +1,44 @@
-// STATUS: 29.3% partial (cl 13.10.3077, /O2 /Gy; was 10.3%)
+// STATUS: MATCH (cl 13.10)
+// FUNCTION: 0x00990580
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-struct Node990 {
-    Node990* next;
-};
-struct Pair990 {
-    Node990* first;
-    Node990* second;
-};
-struct List990 {
-    Node990* head;
-    Node990* tail;
-    Node990* free;
-    int count;
-    void Remove(Pair990* out, Pair990* in);
+
+struct Node {
+    Node* pNext;
 };
 
-// FUNCTION: 00990580
-void List990::Remove(Pair990* out, Pair990* in) {
-    Node990* a = in->first;
-    Node990* b = in->second;
-    Node990* nx = a->next;
-    Node990* nn = nx;
-    if (a == head) head = nn;
-    else b->next = nn;
-    if (a == tail) tail = b;
-    a->next = free;
-    free = a;
-    --count;
-    out->first = nx;
-    out->second = b;
+struct IteratorEx {
+    Node* pItem;
+    Node* pPrevItem;
+};
+
+struct AkList {
+    Node* m_pFirst;
+    Node* m_pLast;
+    Node* m_pFree;
+    unsigned int m_uNumItems;
+
+    void RemoveItem(Node* in_pItem, Node* in_pPrevItem) {
+        if (in_pItem == m_pFirst)
+            m_pFirst = in_pItem->pNext;
+        else
+            in_pPrevItem->pNext = in_pItem->pNext;
+
+        if (in_pItem == m_pLast)
+            m_pLast = in_pPrevItem;
+
+        in_pItem->pNext = m_pFree;
+        m_pFree = in_pItem;
+        --m_uNumItems;
+    }
+
+    IteratorEx Erase(IteratorEx& in_rIter);
+};
+
+IteratorEx AkList::Erase(IteratorEx& in_rIter) {
+    IteratorEx returnedIt;
+    returnedIt.pItem = in_rIter.pItem->pNext;
+    returnedIt.pPrevItem = in_rIter.pPrevItem;
+    RemoveItem(in_rIter.pItem, in_rIter.pPrevItem);
+    return returnedIt;
 }
