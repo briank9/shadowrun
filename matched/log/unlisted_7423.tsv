@@ -1,0 +1,5 @@
+0049dc70	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of sister 005f2d90 (GameAlloc<E>::allocate), 1-arg allocate(n) (ret 4), element E=40 bytes; size sweep via sink.py
+004b31a0	26.9	0	2	default	partial: ctor shape (base call 0x4b2b90, 4 field stores, vptr 0xf1e024) with unknown base class; 2 compiles
+004b6bb0	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of sister 008a4d40 (GameAlloc<E>::allocate), 2-arg overload allocate(n,const void*) with own body (ret 8), element E=24 bytes; size sweep via sink.py
+004b6d70	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of sister 008a4d40 (GameAlloc<E>::allocate), 1-arg allocate(n) (ret 4), element E=24 bytes; size sweep via sink.py
+004cc520	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of sister 005f2d90 (GameAlloc<E>::allocate), 2-arg overload allocate(n,const void*) with own body (ret 8), element E=40 bytes; size sweep via sink.py

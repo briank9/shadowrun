@@ -1,0 +1,3 @@
+00441af0	0.0	900	8	default	comparator on object flags (+0x14a, +0x14c) and value (+0xb4) with inner compare call: branch shape not reproduced, best 20.9% scratch only, no file
+00a88170	0.0	120	0	default	Havok two-chain walk with vcall; not solved, no file
+0057c4b0	100.0	5	1	default	twin of 0057c380 (Owner::LookupValueByKey) with map pointer at +0x54 instead of +0x40, MATCH

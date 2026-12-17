@@ -1,0 +1,5 @@
+00bc7ad0	100.0	0	1	default	copy of sister 00bc7a20 (Vec::push_back), address changed; 1 compile
+00402830	100.0	0	3	default	3 compiles: 12 float stores of 1.0/0.0 (zero loaded first), return *this; sister 005c1670 used only as a shape reference
+004545d0	100.0	0	3	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of sister 005f2d90 (GameAlloc<E>::allocate), 2-arg overload allocate(n,const void*) with own body (ret 8), element E=40 bytes; 2-arg own body (Find of sister not enough)
+00455a10	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of sister 005f2d90 (GameAlloc<E>::allocate), 1-arg allocate(n) (ret 4), element E=40 bytes; exact sister copy, no sweep needed
+004587f0	20.5	0	8	/O2 /Gy /EHsc /arch:SSE2 /MD	partial: map Find = _Lbound call (0x455990, matched) + key compare + &value; ours is 51 bytes vs 78, the original keeps lb/end in arg/local stack slots; 8 compiles

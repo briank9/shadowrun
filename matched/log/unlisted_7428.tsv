@@ -1,0 +1,5 @@
+005325e0	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of sister 008a4d40 (GameAlloc<E>::allocate), 2-arg overload allocate(n,const void*) with own body (ret 8), element E=24 bytes; size sweep via sink.py
+00532860	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of sister 008a4d40 (GameAlloc<E>::allocate), 1-arg allocate(n) (ret 4), element E=24 bytes; size sweep via sink.py
+005328b0	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of sister 005f2d90 (GameAlloc<E>::allocate), 1-arg allocate(n) (ret 4), element E=40 bytes; size sweep via sink.py
+00532900	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of sister 008a4d40 (GameAlloc<E>::allocate), 1-arg allocate(n) (ret 4), element E=24 bytes; size sweep via sink.py
+005604d0	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of sister 005f2d90 (GameAlloc<E>::allocate), 2-arg overload allocate(n,const void*) with own body (ret 8), element E=40 bytes; size sweep via sink.py

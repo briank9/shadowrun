@@ -1,0 +1,5 @@
+007ac1c0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	2-arg allocate full body, E[6]
+007ac210	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	2-arg allocate full body, E[6]
+007b1200	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	1-arg allocate twin of 008a4d40
+007b1250	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	1-arg allocate twin of 008a4d40
+007eb660	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	2-arg allocate full body, E[10]

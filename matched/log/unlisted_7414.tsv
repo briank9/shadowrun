@@ -1,0 +1,5 @@
+00a3e980	0.0	120	0	default	Havok ctor-like: vptr + 0x80000000 triples at +0x10.. then call (0xa3f840); not solved, no file
+00a44e00	0.0	180	0	default	Havok loop over 16-bit index table with bit test and call; not solved, no file
+00a47ed0	0.0	180	0	default	Havok float loop with two calls (fld/fstp arg, 0xa49340); not solved, no file
+00a4cea0	0.0	180	0	default	Havok hash-probe check loop (imul 0x9e3779b1, linear probe); not solved, no file
+00a61c20	0.0	120	0	default	Havok two-vptr ctor with conditional refcount bumps on args; not solved, no file

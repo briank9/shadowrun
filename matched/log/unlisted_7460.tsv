@@ -1,0 +1,5 @@
+00b5e030	69.5	1200	4	/O2 /Gy /EHsc /arch:SSE2	Havok Pool::Do-like: call via global fn ptr, vcall slot 6, Free; `and esi` before 2nd call not placed (barrier did not help)
+00e91340	0.0	120	0	-	StaticInit: global object ctor + self-linked list sentinels + atexit(0xf01000); owner type unknown, no file
+00457930	100.0	30	1	/O2 /Gy /EHsc /arch:SSE2 /MD	sister 00bc0b00 twin (Map FindLowerBoundNode), byte-identical copy with own FUNCTION line
+004856c0	100.0	30	1	/O2 /Gy /EHsc /arch:SSE2 /MD	sister 00bc0b00 twin, copy
+00490510	100.0	30	1	default	sister 004904b0 twin (Archive_WriteWString), copy

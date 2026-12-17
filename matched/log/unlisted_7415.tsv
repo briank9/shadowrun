@@ -1,0 +1,5 @@
+00a85850	0.0	120	0	default	Havok ctor-like with call 0xb0d1b0 and byte flag at +0x84; not solved, no file
+00a869a0	0.0	180	0	default	Havok ctor with float init, two member ctor calls; not solved, no file
+00a96a20	0.0	180	0	default	Havok string-temp family (two temps via 0xbd9080, final call 0xbd91f0); not solved, no file
+00a96e50	0.0	180	0	default	Havok string-temp family (sister of 00a96a20); not solved, no file
+00a98dc0	0.0	180	0	default	Havok string-temp family (sister of 00a96a20); not solved, no file

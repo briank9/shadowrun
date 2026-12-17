@@ -1,0 +1,5 @@
+008a4200	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	2-arg allocate full body, E[6]
+008b0350	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	2-arg allocate full body, E[6]
+008b04a0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	1-arg allocate twin of 008a4d40
+008ea400	20.5	0	4	default	sister 00885a50 adapted; 20.5 best, not fixed
+00917530	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	2-arg allocate full body, E[6]

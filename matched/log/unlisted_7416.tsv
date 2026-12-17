@@ -1,0 +1,5 @@
+00a9fe20	62.3	900	4	default	Havok pair-array remove-by-key (key at +0, value at +4, count at +0x10, data at +0xc): 62.3%, count-decrement and reload order open
+00aa08a0	0.0	120	0	default	Havok static-guard family (guard bit + byte guard with cdecl init call, 3 args); not solved, no file
+00aa08f0	0.0	120	0	default	Havok static-guard family (same shape as 00aa08a0); not solved, no file
+00aa0a80	0.0	120	0	default	Havok static-guard family (same shape as 00aa08a0); not solved, no file
+00aa0b50	0.0	120	0	default	Havok static-guard family (same shape as 00aa08a0); not solved, no file

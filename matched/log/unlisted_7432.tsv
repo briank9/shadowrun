@@ -1,0 +1,5 @@
+00637940	53.8	0	4	default	Netlib 3-arg ctor (layout partly read); 53.8 best
+00637e00	53.8	0	4	default	Netlib sister 00637a00 substitution; shape differs, 53.8 best
+0063a350	0.0	0	0	-	two-subobject ctor (+0 and +0x7c), not attempted, no file
+006449f0	70.5	0	4	default	Dyconet leave-response ctor: sister 006447c0 adapted; vptr/connection layout differs
+0067aec0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	2-arg GameAlloc::allocate(n,const void*) full body (ret 8), sister 008a4d40 layout E[6]

@@ -1,0 +1,5 @@
+00aa4d50	100.0	5	1	default	same template as 00aa4a80, entries at +0x160, MATCH
+00aa4da0	100.0	5	1	default	same template as 00aa4a80, entries at +0x178, MATCH
+00ac9d00	100.0	240	2	/O2 /Gy	Havok reverse copy of 20-byte elements (dst[i]=src[i], i from n-1 down); needs /O2 /Gy (no SSE2, no EHsc), MATCH
+00ae84c0	100.0	5	1	default	twin of 00404230 (Matrix::Assign), MATCH
+00ba8cb6	0.0	120	0	default	Havok/Wwise lookup under critical section (list walk with 0x18 link); not solved, no file

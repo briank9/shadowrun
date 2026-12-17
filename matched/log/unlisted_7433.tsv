@@ -1,0 +1,5 @@
+0067ca70	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	1-arg allocate twin of 008a4d40 (byte-identical)
+006842a0	58.5	0	4	default	sister 00644c50 adapted; 58.5 best
+0068fee0	58.5	0	4	default	sister 00644c50 adapted; 58.5 best
+006fdb20	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	2-arg allocate full body, E[10] (sister 005f2d90)
+007009f0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	1-arg allocate twin of 005f2d90

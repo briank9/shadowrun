@@ -1,0 +1,5 @@
+0093eb10	100.0	1	1	default	twin of 00bc7a20 (Vec::push_back), MATCH
+00975530	100.0	1	1	default	twin of 00bc7a20 (Vec::push_back), MATCH
+00984770	100.0	1	1	default	twin of 00bc7a20 (Vec::push_back), MATCH
+009847f0	100.0	1	1	default	twin of 00bc7a20 (Vec::push_back), MATCH
+0099ba00	0.0	240	6	default	Wwise SoundEngine list Remove (head/tail/count, loop with early return 2): loop shapes and /O1 /Gy tried, stuck near 2-5%, no file

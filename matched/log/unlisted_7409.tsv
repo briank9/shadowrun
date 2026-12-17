@@ -1,0 +1,5 @@
+0082b950	100.0	1	1	default	SISTER 008fa6c0 twin: copy, FUNCTION address changed, MATCH
+00834430	100.0	300	3	default	sr::Obj placement-new ctor: base call, a0 plain init, sub-object (vptr between) MATCH
+00835d30	100.0	1	1	default	twin of 00bc7a20 (Vec::push_back), MATCH
+00844850	100.0	1	1	default	twin of 00bc7a20 (Vec::push_back), MATCH
+008494b0	100.0	120	1	/O2 /Gy /EHsc /arch:SSE2 /MD	vector _Buy with 48-byte element (sister 008ffce0, E = 12 ints), MATCH

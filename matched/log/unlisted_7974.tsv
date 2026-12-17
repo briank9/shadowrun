@@ -1,0 +1,3 @@
+006e4580	76.6	900	6	/O2 /Gy /EHsc /arch:SSE2	ctor Derived(int) with base call + novtable mid; zero register order (xorps first, consts in xmm1) still differs
+009b0950	0.0	30	0	-	bogus table entry: mid-function block of SoundEngine::Init (Wwise), no file
+00404960	100.0	60	2	/O2 /Gy /EHsc /arch:SSE2	DwordArray::Resize family (sister 0057e3c0 layout differs: data +0, capacity +4), template matched

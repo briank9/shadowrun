@@ -1,0 +1,5 @@
+00829130	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	2-arg allocate full body, E[6]
+00829540	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	1-arg allocate twin of 008a4d40
+0082ac50	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	2-arg allocate full body, E[6]
+0082ae90	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	1-arg allocate twin of 008a4d40
+008342d0	50.0	0	4	default	sister 0052e6e0 adapted; 50.0 best (Adept DifficultyEntry ctor shape differs)

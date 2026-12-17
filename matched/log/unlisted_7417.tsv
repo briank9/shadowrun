@@ -1,0 +1,5 @@
+00aa0d90	0.0	120	0	default	Havok static-guard family (same shape as 00aa08a0); not solved, no file
+00aa4a80	100.0	300	1	default	Havok hkArray-style indexOf + null the entry (entries +0xf4, count +0xf8); own source, MATCH
+00aa4ad0	100.0	5	1	default	same template as 00aa4a80, entries at +0x118 count +0x11c, MATCH
+00aa4b20	100.0	5	1	default	same template as 00aa4a80, entries at +0x100, MATCH
+00aa4b70	100.0	5	1	default	same template as 00aa4a80, entries at +0x10c, MATCH

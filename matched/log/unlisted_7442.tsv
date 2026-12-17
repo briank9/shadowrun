@@ -1,0 +1,5 @@
+009f6a40	85.9	0	1	/O2 /Gy /fp:fast	IsPrime twin of 009e11d0 (same bytes)
+00a65220	0.0	0	0	-	Havok flags/handle-like function; not attempted, no file
+00acd140	0.0	0	0	-	Havok loop over array (cmp [esi+4],0 ...); not attempted, no file
+00ae2320	100.0	0	4	/O2 /Gy	Havok: 12-float memberwise copy from this+0x20 via x87, unrolled operator=, /O2 /Gy
+00ae2370	100.0	0	1	/O2 /Gy	Havok: 12-float memberwise copy from this+0x50, twin of 00ae2320

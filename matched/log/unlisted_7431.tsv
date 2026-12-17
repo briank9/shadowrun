@@ -1,0 +1,5 @@
+005f2c00	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of sister 005f2d90 (GameAlloc<E>::allocate), 2-arg overload allocate(n,const void*) with own body (ret 8), element E=40 bytes; size sweep via sink.py
+00614b30	100.0	0	1	default	three `if (p) delete p; p = 0;` in sequence (vtable slots 0 and 4); 1 compile
+00617ba0	0.0	0	0	default	not attempted in a compile: Havok ctor with 4 base vptr stores at +8/+c/+10/+14 and a final vptr at +0; no compile made
+00618940	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of sister 005f2d90 (GameAlloc<E>::allocate), 2-arg overload allocate(n,const void*) with own body (ret 8), element E=40 bytes; size sweep via sink.py
+00618cb0	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of sister 005f2d90 (GameAlloc<E>::allocate), 1-arg allocate(n) (ret 4), element E=40 bytes; size sweep via sink.py
