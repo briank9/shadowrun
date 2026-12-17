@@ -1,0 +1,20 @@
+004a2ec0	100.0	0	0	default	already matched (not touched)
+004a3a60	100.0	0	0	default	already matched (not touched)
+004a3a80	100.0	0	0	default	already matched (not touched)
+004af700	100.0	0	0	default	already matched (not touched)
+004b5fb0	100.0	0	2	default	fixed: `char*& r = p; r = p - 8;` (ref-form store before the vtable load); volatile local was 57.7
+004b6090	100.0	0	1	default	fixed: same ref-form as 004b5fb0 with p - 4
+004bca60	100.0	0	0	default	already matched (not touched)
+004c9dc0	88.9	0	8	default	partial: original keeps next in edx (h dead -> next takes eax); 21 variants (tn, ref, volatile, direct, cast) all 88.9
+004ca350	100.0	0	0	default	already matched (not touched)
+004cd890	100.0	0	0	default	already matched (not touched)
+004e5490	100.0	0	0	default	already matched (not touched)
+004e54b0	100.0	0	0	default	already matched (not touched)
+004ea990	50.0	0	10	__fastcall	partial: original loads v into ecx (the arg reg); ours edx; expression/param-type/convention/member forms all 50.0
+004ee1d0	100.0	0	0	default	already matched (not touched)
+00530890	100.0	0	0	default	already matched (not touched)
+0053d580	100.0	0	0	default	already matched (not touched)
+00593520	100.0	0	0	default	already matched (not touched)
+0059c490	100.0	0	0	default	already matched (not touched)
+005a3940	100.0	0	0	default	already matched (not touched)
+006283f0	100.0	0	0	default	already matched (not touched)
