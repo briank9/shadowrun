@@ -456,8 +456,11 @@ bool, while(!done) and for(;;) all rotate. Adapt the idea (a memory-resident str
   base calling InitializeCriticalSection, WwiseIncludes 2016.1 used as a map) reaches the same 95.7% as the hand version;
   the last diff is lea eax vs lea ecx, and NO flag set changes it (/O1 best; /O2,/Ox,/Os,/Oy-,/Gr much worse;
   /EHsc,/GS-,/Ob1,/arch:SSE2,/GX identical). Register choice that no source/flag moves = a different compiler build.
-- Next step: get cl 13.10.3077 (Visual C++ Toolkit 2003 or VS .NET 2003) into the VM, add a `// COMPILER: 1310` line
-  to check.py/cl2005.py, and re-score the Wwise/Havok partials. Map which address ranges are 13.10 by trying both.
+- DONE 2026-12-17: cl 13.10.3077 extracted (admin install of VCToolkitSetup's MSI with the IS custom actions removed)
+  to `C:\Program Files (x86)\Microsoft Visual C++ Toolkit 2003 (3077)`; `// COMPILER: 1310` in check.py uses it.
+  Rescore: 28 matches (13.10.3052 pass) + 27 (3077, `/O2 /Gy`) = 55 Wwise partials to MATCH. Gemini R1 report:
+  Wwise = VS2003 /O2, no /EHsc, no /GS, FPO; core 0x0098b270-0x009c7fff pure x87, DSP 0x009e0000-0x00a12820 /arch:SSE.
+  ~2,500 Wwise functions still have no file: now a real target for agents.
 - WwiseIncludes (github.com/audiokinetic/WwiseIncludes, Apache-2.0 dual license) starts at 2016.1: layouts differ from
   the 2007 SDK (e.g. IAkPluginMemAlloc::Malloc is vtable slot 0 in the exe, slot 1 in 2016), but class names, CAkLock,
   AK_PLUGIN_NEW, AkArray etc. are a good map. Clone at /Users/serdalkocak/WwiseIncludes-2016.1 (not in the repo).
