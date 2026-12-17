@@ -1,4 +1,4 @@
-// STATUS: 97.7% Pair assignment loads both fields before stores and a by-value team accessor matches comparison, local offsets and pair high register differ
+// STATUS: 99.2% expected+it in one align(8) Locals struct fixed slot order; left: Team(side) temp and Find esp-save sit at +0x2c instead of sharing the expected slot, Pair high loaded into eax not edx
 void Net_LockEnter();
 void Network_CheckLockHoldTime();
 struct LockGuard {
@@ -128,6 +128,7 @@ struct CacheIter {
   Cache* cache;
   void* current;
   CacheIter(Cache*);
+  CacheIter() {}
   Player* FindNext();
   void Advance();
 };
@@ -136,6 +137,8 @@ struct PlayerList {
   Cache cache;
 };
 
+inline void* operator new(unsigned int, void* p) { return p; }
+struct __declspec(align(8)) Locals { Pair expected; CacheIter it; };
 struct Message;
 struct NetManager {
   bool IsActive();
@@ -167,9 +170,11 @@ void Game_ReleaseSoundAndAI(GameUser* user) {
     return;
 
   team = Team(side);
-  Pair expected;
-  expected = races->Get(race)->ForTeam(team);
-  CacheIter it(&players->cache);
+  Locals l;
+  l.expected = races->Get(race)->ForTeam(team);
+  new (&l.it) CacheIter(&players->cache);
+  Pair& expected = l.expected;
+  CacheIter& it = l.it;
   while (Player* player = it.FindNext()) {
     it.Advance();
     UserId* uid = &user->user;

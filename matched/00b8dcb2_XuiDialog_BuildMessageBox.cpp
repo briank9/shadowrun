@@ -1,4 +1,4 @@
-// STATUS: 96.9% stack slots swapped: hParent-copy/hText (-0x20/-0x24) and hChild/ph (-0x34/-0x2c)
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
 #include <string.h>
 #pragma intrinsic(wcslen)
@@ -28,40 +28,40 @@ struct XuiDialog {
 long XuiDialog::BuildMessageBox(HXUIOBJ hParent, void* key, unsigned long title, unsigned long text,
                                 int nButtons, int buttons, int focus, unsigned char flags)
 {
-    HXUIOBJ hScene = 0;
-    HXUIOBJ hText = 0;
-    HXUIOBJ hButton = 0;
-    HXUIOBJ hFocus = 0;
+    struct { float ph; HXUIOBJ hFocus; HXUIOBJ hText; } t;   // locals grouped in the original slot order
+    struct { HXUIOBJ hButton; HXUIOBJ hScene; } u;
+    u.hScene = 0;
+    t.hText = 0;
+    u.hButton = 0;
+    t.hFocus = 0;
     wchar_t name[] = L"Button ";
-    HXUIOBJ hChild;
-    long hr = Xui_GetChildHandleChecked(m_hObj, &hChild);
+    struct { Vec3 pos; float ch; float cw; HXUIOBJ hChild; } v;
+    long hr = Xui_GetChildHandleChecked(m_hObj, &v.hChild);
     if (hr < 0)
         return hr;
-    Handle_GetChildValue(hChild, &hScene);
-    if (hScene == 0)
+    Handle_GetChildValue(v.hChild, &u.hScene);
+    if (u.hScene == 0)
         return 0x80300028;
     for (int i = 0; i < nButtons; i++) {
         name[wcslen(name) - 1] = (wchar_t)(L'0' + i);
-        Xui_FindNamedEntryChecked(hScene, name, &hButton);
-        if (hButton == 0)
+        Xui_FindNamedEntryChecked(u.hScene, name, &u.hButton);
+        if (u.hButton == 0)
             return 0x80300028;
-        Xui_BindChildByHandle(hButton, *(unsigned long*)(buttons + i * 4));
+        Xui_BindChildByHandle(u.hButton, *(unsigned long*)(buttons + i * 4));
         if (i == focus)
-            hFocus = hButton;
+            t.hFocus = u.hButton;
     }
-    Xui_FindNamedEntryChecked(hScene, L"MessageText", &hText);
-    if (hText != 0)
-        Xui_BindChildByHandle(hText, text);
-    Xui_BindChildByHandle(hScene, title);
+    Xui_FindNamedEntryChecked(u.hScene, L"MessageText", &t.hText);
+    if (t.hText != 0)
+        Xui_BindChildByHandle(t.hText, text);
+    Xui_BindChildByHandle(u.hScene, title);
     if (flags & 1) {
-        float cw, ch, ph;
-        Class_GetPairOrFail(hScene, &cw, &ch);
-        Class_GetPairOrFail(hParent, (float*)&hParent, &ph);
-        Vec3 pos;
-        pos.x = (float)((*(float*)&hParent - cw) * 0.5);
-        pos.y = (float)((ph - ch) * 0.5);
-        pos.z = 0.0f;
-        Xui_SetPropertyChecked(m_hObj, &pos);
+        Class_GetPairOrFail(u.hScene, &v.cw, &v.ch);
+        Class_GetPairOrFail(hParent, (float*)&hParent, &t.ph);
+        v.pos.x = (float)((*(float*)&hParent - v.cw) * 0.5);
+        v.pos.y = (float)((t.ph - v.ch) * 0.5);
+        v.pos.z = 0.0f;
+        Xui_SetPropertyChecked(m_hObj, &v.pos);
     }
     m_key = key;
     m_slot = Table_FindMatchingSlot(key);
@@ -69,5 +69,5 @@ long XuiDialog::BuildMessageBox(HXUIOBJ hParent, void* key, unsigned long title,
         m_user = Slot_FindIndexForHandle(m_slot);
     else
         m_user = 0xff;
-    return Tree_EnumerateChildrenRecursive(hFocus, m_user, 1);
+    return Tree_EnumerateChildrenRecursive(t.hFocus, m_user, 1);
 }
