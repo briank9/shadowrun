@@ -1,0 +1,5 @@
+00a74840	100.0	1	1	default	already matched (Havok quickSort), check.py MATCH
+00aa06a0	0.0	60	0	default	not matched: forwarder calling a register-ABI (eax=const) callee with stack args; no file
+00aa06d0	0.0	60	0	default	not matched: twin of 00aa06a0 (different const); no file
+00aa1e30	100.0	1	1	default	already matched (Havok quickSort), check.py MATCH
+00aa2b10	0.0	60	0	default	not matched: byte scan with eax as register input (dl = stack arg); no file

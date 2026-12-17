@@ -1,0 +1,5 @@
+00ab0630	100.0	0	3	/O2 /Gy	Havok class with vptr: word at +6 stored before vptr store (void* vt field, extern vtable symbol), byte copy from arg
+00abb3e0	100.0	0	0	-	already matched
+00ac45e0	100.0	0	1	/O2 /Gy	thiscall Wrap(int, float) returns this, forwards to stdcall Dummy(a,b)
+00ac85c0	100.0	0	1	/O2 /Gy	Q::Init(ushort, int unused) returns this, ret 8
+00ac85e0	100.0	0	2	/O2 /Gy	R::Clear(unsigned): zero store order a,c,d,b then e at +0x10 (pad field needed)

@@ -1,0 +1,5 @@
+00636de0	100.0	0	0	-	already matched (check.py MATCH)
+0063b1d0	100.0	0	1	/O2 /Gy	struct {x,y,z; flag at +0x30}: Init(a,b,c) stores x,y,z then byte 0
+0063b220	100.0	0	1	/O2 /Gy	same shape as 0063b1d0
+0063c4d0	100.0	0	1	/O2 /Gy	bool-ish: if (a || b) return 1; return 0
+0063c860	100.0	0	2	/O2 /Gy	cdecl dllimport 4-arg call (Imp(a,b,12,Cb)), IAT call + add esp,0x10

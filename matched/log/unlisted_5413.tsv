@@ -1,0 +1,5 @@
+0051bd30	100.0	0	0	-	already matched
+0056fd90	100.0	0	0	-	already matched
+005910c0	16.7	0	13	/O2 /Gy	BitRef::Set(bool): original keeps mask in esi (push esi) with this in eax; variants of mask/order stuck, best 16.7
+00598940	100.0	0	1	/O2 /Gy	cdecl loop over 0x24-byte elements calling vtbl slot 0 with 0 (mov edi,edi in loop is reproduced)
+00598b40	100.0	0	1	/O2 /Gy	same as 00598940 (twin)

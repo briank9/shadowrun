@@ -1,0 +1,5 @@
+006ac4c0	100.0	0	1	-	Vec4::SetFrom(const Vec3*, float w): x,y,z copied, w from arg, returns this (default flags)
+006e7430	100.0	0	0	-	already matched
+006e8610	100.0	0	1	/O2 /Gy	Derived init: base thiscall Init(a) then vptr store, +0x60=0, byte +0x59=0x18, returns this (vptr via extern symbol)
+006e8a40	100.0	0	1	/O2 /Gy	same shape as 006e8610 (other vtable symbol, masked)
+006e8de0	100.0	0	0	-	already matched

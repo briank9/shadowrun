@@ -1,0 +1,5 @@
+00b6c380	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	pre-existing auto-match (file not written this run)
+00b6c430	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	pre-existing auto-match (file not written this run)
+00b6c6b0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	pre-existing auto-match (file not written this run)
+00b7805b	100.0	0	6	/O1 /Gy	alloc 12 bytes, and/mov zero stores, E_OUTOFMEMORY on null; /O1 needed for and [m],0
+00b7b07d	100.0	0	1	/O1 /Gy	twin of 00b7805b with the two stores swapped

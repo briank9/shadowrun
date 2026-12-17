@@ -1,0 +1,5 @@
+00bc88d0	100.0	60	1	default	double compare: (x - this->d80) > K ? true : false, thiscall
+00bc8900	100.0	60	1	default	twin of 00bc88d0 with field at +0xe0
+00bd1170	100.0	120	1	default	cdecl forwarder pushing constants 0/1 around args into an 8-arg stdcall callee
+00bd60f0	100.0	1	1	default	already matched (Array_CopyBackwardDword2 sister), check.py MATCH
+00bd6430	100.0	1	1	default	already matched (Array_CopyBackwardDword2), check.py MATCH

@@ -1,0 +1,5 @@
+00a736c0	100.0	0	2	/O2 /Gy /EHsc	ctor-like: x87 float const to +4, vptr literal, copy 4 dwords from Src, store arg; no SSE2
+00a739e0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	pre-existing auto-match (file not written this run)
+00a84390	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	pool allocator fast path with IAT mgr; slow path vcall slot 5
+00aa5a30	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	pre-existing auto-match (file not written this run)
+00aa5a70	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	pre-existing auto-match (file not written this run)

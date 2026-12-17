@@ -1,0 +1,5 @@
+005be9b0	100.0	0	0	default	already matched, check.py MATCH
+005be9e0	100.0	0	0	default	already matched, check.py MATCH
+005c6e10	100.0	0	2	default	new file: switch(x){case 0: f0; case 1,default: ec}; the plain ?: form gave 11%
+005ce4e0	100.0	0	3	default	new file: smart-ptr assign with refcount at +0x4b4; return this
+005ec090	100.0	0	1	default	new file: thiscall init from Src (float copy via fld/fstp), returns this

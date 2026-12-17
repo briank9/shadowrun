@@ -1,0 +1,5 @@
+0074d130	100.0	0	6	default	new file: double+int swap; volatile int/double stores pin the order (74.3 without)
+0074db50	100.0	0	1	default	new file: twin of 0074d130, same file
+0075af40	100.0	0	0	default	already matched (sister 0075b210), check.py MATCH
+0075b2b0	100.0	0	0	default	already matched (sister 0075b210), check.py MATCH
+00772150	100.0	0	3	default	new file: returns Vec3 by hidden pointer (p ? p : &v); needs user copy ctor for fld/fstp copies

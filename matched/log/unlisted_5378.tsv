@@ -1,0 +1,5 @@
+0098a3e0	100.0	0	0	default	already matched (sister 00a8daf0), check.py MATCH
+0098ac00	100.0	0	0	default	already matched (sister 00a8daf0), check.py MATCH
+0098dff0	0.0	0	0	-	no file: reads [esp+4],[esp+8] after sub esp,0xc with no writes (reads below esp); no source shape found
+0098e1c0	0.0	0	0	-	no file: same shape as 0098dff0 (reads below esp after sub esp,0xc)
+0099c770	0.0	0	0	-	no file: same shape as 0098dff0 (reads below esp after sub esp,0xc)

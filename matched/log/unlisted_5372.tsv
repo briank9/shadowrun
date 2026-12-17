@@ -1,0 +1,5 @@
+0066b600	100.0	0	1	default	new file: cdecl 64-bit compare (unsigned __int64 *p < (int64)v); signed-int hi was 94.3
+0069d2d0	100.0	0	2	default	new file: thiscall list push-back, null-tail branch first, returns this
+006a53d0	100.0	0	2	default	new file: thiscall optional-value setter; volatile ok byte pins store order
+006b6840	100.0	0	0	default	already matched (sister 00959010), check.py MATCH
+006b8540	100.0	0	0	default	already matched (sister 00959010), check.py MATCH

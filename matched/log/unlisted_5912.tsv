@@ -1,0 +1,5 @@
+00ac9fa0	100.0	0	0	-	already matched (file exists, check.py MATCH); not touched
+00adde30	100.0	0	0	-	already matched (file exists, check.py MATCH); not touched
+00a96660	100.0	0	1	-	stdcall-like cdecl forwarder: o->m->V9(f2,f1,i) with 9 dummy virtuals
+00abe250	100.0	0	1	/O2 /Gy	ctor returning this: zero fields, word tag, extern vtable, +0x18 = arg
+00ac2540	100.0	0	1	-	table lookup: entries[i*48] if i<count else idx[i-count]

@@ -1,0 +1,5 @@
+009aeb90	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	same Check shape as 009a2e10 with stride 0x70 (imul) - form C
+009c1ff0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	pre-existing auto-match (file not written this run)
+009c4530	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	pre-existing auto-match (file not written this run)
+009c4d50	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	linked-list walk: call Apply(arg) on each node via next pointer at +0x10
+009c4dc0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	same as 009c4d50 with a different callee

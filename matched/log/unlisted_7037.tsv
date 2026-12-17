@@ -1,0 +1,5 @@
+005368a0	100.0	0	1	default	new file: thiscall, COM-style vcall slot 11 on this->obj, stdcall self first, 0x800 arg
+00537850	100.0	0	0	default	already matched (sister 00537ec0), check.py MATCH
+00575ab0	100.0	0	0	default	already matched (sister 00885a50), check.py MATCH
+00586f30	100.0	0	0	default	already matched (sister 009197c0), check.py MATCH
+0058d5d0	13.2	0	3	default	partial 13.2%: backward 16-byte-stride copy of 3 dwords; original addresses the 3rd read as [edx+eax+8] (offset register), not reproduced

@@ -1,0 +1,5 @@
+008c53d0	100.0	0	0	default	already matched (sister 00959010), check.py MATCH
+0090e210	60.0	0	8	default	partial 60%: stdcall wrapper F(P1,P2,P3,1,1,P4); arg/register order of the float 6th arg still differs (push ecx slot), type sweeps did nothing
+00915e10	0.0	0	0	-	no file: local 0x44-byte temp with self pointer stored at +0x44, call 0x915d20; not matched
+00976170	100.0	0	0	default	already matched (sister 005308f0), check.py MATCH
+00989998	100.0	0	1	/O1 /Gy	new file: cdecl wrapper, push-from-memory needs /O1

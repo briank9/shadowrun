@@ -1,0 +1,5 @@
+0082cb90	100.0	0	1	/O2 /Gy	same shape as 006e8610 (+0x58 byte=1, +0x5c=0)
+00854110	100.0	0	2	-	S::Init(int p1, float p2, int p3, int p4): stores in order a,b,c(+0xc),d(+8), returns this
+0085b840	100.0	0	2	-	S20 = {P16 pr; int c;} operator=: 16-byte movq copy then c = *p
+008546d0	100.0	0	0	-	already matched
+0086a730	100.0	0	0	-	already matched

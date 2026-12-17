@@ -1,0 +1,15 @@
+// STATUS: MATCH
+struct S74 { double d; int i; };
+
+// FUNCTION: 0074db50
+void __cdecl FUN_0074db50(S74* a, S74* b)
+{
+    double x = b->d;
+    double y = a->d;
+    a->d = x;
+    b->d = y;
+    int u = *(volatile int*)&a->i;
+    int v = b->i;
+    a->i = v;
+    b->i = u;
+}

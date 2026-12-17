@@ -1,0 +1,5 @@
+00b9adf5	100.0	0	0	-	already matched (file exists, check.py MATCH); not touched
+00b1ebd0	100.0	0	1	-	pointer-offset selector (this+0xa/+4/+6) by int arg
+00b6d680	100.0	0	2	/O2 /Gy	ctor-like Init: vptr is an extern symbol (literal would not be a reloc), float 0/1 stores, word tag=1
+00b6fb90	100.0	0	2	/O2 /Gy	zero 8 floats, return this (fst chain)
+00b86c26	100.0	0	2	/O1 /Gy	null-checked p->Arm(1) then stdcall virtual slot 1 with p as arg

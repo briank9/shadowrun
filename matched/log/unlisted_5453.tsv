@@ -1,0 +1,5 @@
+008a2800	100.0	0	0	-	already matched (file exists, check.py MATCH); not touched
+008a4620	100.0	0	0	-	already matched (file exists, check.py MATCH); not touched
+00888ed0	40.5	0	6	-	partial: vector begin/end empty test; null-path zero folds to mov al,1 (original keeps xor/sete on both returns)
+0089f2d0	100.0	0	2	-	float > *p returning int 1/0 (thiscall)
+0089f300	100.0	0	1	-	twin of 0089f2d0, same source

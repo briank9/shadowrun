@@ -1,0 +1,5 @@
+008e9960	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	pre-existing auto-match (file not written this run)
+0093b990	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	thiscall on embedded sub-object at +0x198, vcall slot 3 with arg 0, two member calls
+009732b0	100.0	0	6	/O2 /Gy /EHsc /arch:SSE2	range test add -1/cmp 3/ja written as switch case 1..4 (cl gives add -1 form)
+00974c30	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	pre-existing auto-match (file not written this run)
+0097c910	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	returns this; zero stores incl. double at +0x10 (xorps)

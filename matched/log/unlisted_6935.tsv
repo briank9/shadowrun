@@ -1,0 +1,5 @@
+00640490	48.0	300	14	default	copy 16 dwords (memcpy) + extra field + vtable store; null-checked base add/je form and extra-load order not matched (sinks of 40 forms)
+00672580	100.0	60	1	default	std::fill-like loop of 20-byte element (int[5]) with const ref value
+0067fae0	100.0	1	1	default	already matched (Tree _Tidy), check.py MATCH
+0067fbd0	100.0	1	1	default	already matched (Tree _Tidy), check.py MATCH
+0067fd00	100.0	1	1	default	already matched (Tree _Tidy), check.py MATCH

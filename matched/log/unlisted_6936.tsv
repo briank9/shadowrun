@@ -1,0 +1,5 @@
+0067fd40	100.0	1	1	default	already matched (Tree _Tidy), check.py MATCH
+0067fd80	100.0	1	1	default	already matched (Tree _Tidy), check.py MATCH
+0067fdc0	100.0	1	1	default	already matched (Tree _Tidy), check.py MATCH
+00683970	100.0	90	1	default	ctor-like init: two vtables (primary at 0, second base at +0x10), handle pair 0,0x80000000
+0069f410	100.0	120	1	default	bool out-param via member call, then conditional member Destroy

@@ -1,0 +1,5 @@
+004fac20	100.0	0	0	default	already matched (sister 004f88b0), check.py MATCH
+00504860	100.0	0	0	default	already matched (sister 004f88b0), check.py MATCH
+004be410	100.0	0	1	default	new file: x87 lerp a*(K-t)+b*t, K extern const float
+00534cd0	0.0	0	0	-	no file: thiscall with temp out-pointer via call 0x534670 (not matched, not analysed to source)
+005457f0	100.0	0	1	default	new file: g_arr[i]=0 then COM-style vcall slot 51 on global object

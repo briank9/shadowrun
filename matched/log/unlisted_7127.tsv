@@ -1,0 +1,5 @@
+005f6cd0	100.0	0	0	-	already matched (file exists, check.py MATCH); not touched
+006203e0	100.0	0	0	-	already matched (file exists, check.py MATCH); not touched
+006204c0	100.0	0	0	-	already matched (file exists, check.py MATCH); not touched
+00614cf0	100.0	0	1	-	Havok negated copy (x,y,z = -v via -0.0 subss, w copied); written from scratch
+006370c0	100.0	0	6	-	push 8 game new (null-checked), 2-int record stored, pointer pushed to list at +4 via PushBack; ptr local in dead param slot needed an inline wrapper

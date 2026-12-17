@@ -1,0 +1,5 @@
+009b7b30	100.0	0	0	Wwise	already matched (sister 00ba113a), check.py MATCH
+009b91f0	100.0	0	0	Wwise	already matched (sister 00ba113a), check.py MATCH
+009c25d0	100.0	0	3	default	new file: thiscall; calls global engine Init(x24, x28, s->x34), returns 1
+009c7ad0	19.0	0	3	default	partial 19%: 16-byte return by hidden pointer; original does add ecx,0xb4 and loads through ecx, not reproduced
+009d24e0	100.0	0	1	default	new file: thiscall; Init(&this->v) == 1 then *out = v >> 10

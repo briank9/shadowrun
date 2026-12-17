@@ -1,0 +1,5 @@
+006da540	100.0	1	1	default	already matched (List push_back), check.py MATCH
+006dad90	100.0	1	1	default	already matched (Obj_Create), check.py MATCH
+006db370	100.0	60	1	default	x87 CRT sinf/cosf pair storing sin to y and cos to x via pointer arg
+006db590	100.0	5	1	default	twin of 006db370 (identical bytes)
+006dc2a0	100.0	1	1	default	already matched (Obj_Create), check.py MATCH

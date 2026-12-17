@@ -1,0 +1,5 @@
+0085cf90	100.0	0	2	/O2 /Gy	switch(t){case 0: case 1: return 1; case 2: return 9;} then Chk(assert string) + __debugbreak, return 0
+008629f0	100.0	0	1	/O2 /Gy	SecureFloat::Set(unsigned bits) out of line; float arg read as dword (no union fld/fstp)
+008688b0	100.0	0	0	-	already matched (check.py MATCH)
+0086b5f0	100.0	0	0	-	already matched (check.py MATCH)
+00881ad0	100.0	0	0	-	already matched (check.py MATCH)

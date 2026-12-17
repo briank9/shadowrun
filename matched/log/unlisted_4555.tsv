@@ -1,0 +1,5 @@
+0063cc60	100.0	0	1	default	new file: thiscall bool return of field == 2 through pointer at +0xb04
+00660f90	100.0	0	1	default	new file: thiscall byte table read, index from stack int*
+00663270	100.0	0	1	default	new file: thiscall two-field store (float then int)
+006692a0	100.0	0	2	default	new file: cdecl min of two double pointers, returns ptr (b if b<=a else a)
+00672dc0	100.0	0	1	default	new file: thiscall out-pointer = base + 20*i

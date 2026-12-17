@@ -1,0 +1,5 @@
+00ea8cd0	100.0	0	0	-	already matched (file exists, check.py MATCH); not touched
+00ea8d00	100.0	0	0	-	already matched (file exists, check.py MATCH); not touched
+00bc8c90	100.0	0	1	-	struct copy returning this, fld/fstp float copies and double at +0x10
+00bea2d0	100.0	0	1	/O2 /Gy	Set(unused,a,b,c): x87 stores, f0 += 2^-23 double, tag byte 0xc
+00bf1f80	100.0	0	1	/O2 /Gy	Set(unused,a,b,int c) twin family of 00bea2d0, tag 0x13

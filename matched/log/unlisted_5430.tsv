@@ -1,0 +1,5 @@
+00b48e70	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	IAT import returns mgr, cdecl 2 args, Free(a*48, b) via mul 48
+00b4f430	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	IAT import, Alloc(0x20,0x16), word store, tail jmp Finish
+00b4ffa0	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	same as 00b4f430 with 0x14
+00b68660	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	pre-existing auto-match (file not written this run)
+00b70250	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	pre-existing auto-match (file not written this run)

@@ -1,0 +1,5 @@
+006a0780	100.0	0	0	-	already matched (file exists, check.py MATCH); not touched
+006fa6f0	100.0	0	0	-	already matched (file exists, check.py MATCH); not touched
+006cb0a0	57.1	0	3	-	partial: copy xyz with w=1.0 via extern const; z x87 load must straddle the movss w store (38 vs 42 bytes)
+006cb6f0	57.1	0	1	-	partial: twin of 006cb0a0, same shape
+006f4f90	38.1	0	4	-	partial: lexicographic unsigned pair less; layout of the a!=a' branch differs

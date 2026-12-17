@@ -1,0 +1,5 @@
+0077bf50	100.0	0	0	default	already matched (sister 0077bf20), check.py MATCH
+007ac660	100.0	0	0	default	already matched (sister 007b14f0), check.py MATCH
+007c2a00	100.0	0	1	default	new file: thiscall float/int/float stores at +0x558..0x560
+008730a0	100.0	0	3	default	new file: optional-value setter returns this; volatile ok byte pins order
+00873850	100.0	0	0	default	twin of 008730a0, same file

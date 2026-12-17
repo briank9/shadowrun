@@ -1,0 +1,5 @@
+009d3900	100.0	0	1	/O2 /Gy	MXCSR set/clear via _mm_getcsr/_mm_setcsr intrinsics (no inline asm)
+009d5470	100.0	0	0	-	already matched
+009db9b0	29.6	0	6	/O2 /Gy	bool W::Check: original loads byte into dl and keeps bool 1 in eax (Wwise style); best variant 29.6, unresolved
+009e2490	100.0	0	0	-	already matched (my candidate also MATCH with /O1 /Gy: virtual Create(0xf4) then tail Finish)
+009f7b30	100.0	0	0	-	already matched (twin of 009e2490 with arg 0x124)

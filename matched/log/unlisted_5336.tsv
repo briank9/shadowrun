@@ -1,0 +1,5 @@
+00a06ff0	0.0	0	0	default	not attempted: float lerp with register inputs (ecx float*, eax struct*), needs register-ABI helper
+00a44dd0	100.0	240	3	default	loop clearing bits: flags[i] &= 0xe3 for i < count (Havok)
+00a48770	100.0	1	1	default	already matched (cdecl forwarder with literal-address arg via reloc), check.py MATCH
+00a487a0	100.0	1	1	default	already matched (twin of 00a48770), check.py MATCH
+00a60050	0.0	0	0	default	not attempted: table index math through two arg pointers (cdecl, byte result)

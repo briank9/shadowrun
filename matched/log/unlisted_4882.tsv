@@ -1,0 +1,5 @@
+00591bc0	100.0	0	2	/O2 /Gy	Cur::Step returns this; branch order: if (n!=0) n-=1 else {p-=4; n=31}
+00591cd0	100.0	0	0	-	already matched (008d4460 sister)
+00594270	100.0	0	1	/O2 /Gy	bool Flags::Test(int i): (bits & (1<<i)) != 0, out-of-line member
+00594440	100.0	0	1	/O2 /Gy	A::Tick(bool reset): if (reset) cnt=0; cnt+=1; thiscall ret 4
+005944f0	100.0	0	1	/O2 /Gy	same shape as 00594440 with field at +0x380

@@ -1,0 +1,5 @@
+004ea690	100.0	0	1	default	already matched (matched/004ea690_FUN_004ea690.cpp, Tree _Tidy); check.py MATCH
+004eafd0	14.0	0	0	default	bit set/clear helper; sink over 209 order/flag/index variants stuck at 14%; original loads field after bit math, flag byte read from [esp+8]
+004ee950	100.0	0	1	default	already matched (matched/004ee950_FUN_004ee950.cpp, List push_back); check.py MATCH
+004eea00	100.0	0	0	default	ctor-like Evt::Make: base call, vtable+global extern stores, CreateEventA(0,0,0,0); order from sink; no vtable literal
+004f5090	100.0	0	1	default	already matched (matched/004f5090_FUN_004f5090.cpp, Tree _Tidy); check.py MATCH

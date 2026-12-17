@@ -1,0 +1,5 @@
+0058e860	100.0	0	0	-	already matched (006031f0 sister file), check.py MATCH
+0059a820	100.0	0	0	-	already matched, check.py MATCH
+0059ec80	41.5	0	26	/O2 /Gy /EHsc /arch:SSE2	user memberwise operator= on align(16) 12-byte struct; loop shape partial, original keeps first in esi and float copy addressed as src-dst difference
+005a65b0	100.0	0	0	-	already matched, check.py MATCH
+005f9aa0	100.0	0	3	/O2 /Gy	x87 float: (a*10+1000)+b*5+5*d-c via double temp, float return

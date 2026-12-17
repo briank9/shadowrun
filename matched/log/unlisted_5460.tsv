@@ -1,0 +1,5 @@
+00a4d3c0	100.0	0	0	-	already matched (file exists, check.py MATCH); not touched
+00a651f0	100.0	0	0	-	already matched (file exists, check.py MATCH); not touched
+00a4d420	100.0	0	1	-	TlsGetValue(g_tls) then thiscall DestroyRange(8*a, b)
+00a6d420	53.7	0	13	/O2 /Gy	partial: x87 compare order matches; bool result via cl register and out pointer reload differ (41 vs 37 bytes)
+00a6d540	0.0	0	0	-	not attempted: bool local pushed as dword through cdecl call with 4 args (union-style local), time budget

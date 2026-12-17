@@ -1,0 +1,5 @@
+00620500	100.0	0	0	default	already matched (sister 00bc85d0), check.py MATCH
+0062e330	100.0	0	0	default	already matched (sister 00bc85d0), check.py MATCH
+006534d0	100.0	0	1	default	new file: returns &global chosen by two byte flags at +0xd8/+0xd9
+00658b30	100.0	0	2	default	new file: list sentinel init; the 'Node* pb = &b' local was needed for lea-first order
+00667d20	51.4	0	3	default	partial: init stores; the 0xf0afe0 pointer in the original is a literal, the 0x80000000 is kept in edx (not reproduced)

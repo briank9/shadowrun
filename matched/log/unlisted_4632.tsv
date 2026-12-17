@@ -1,0 +1,5 @@
+0070c740	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	stdcall one float arg forwarded to global object method via x87 fld/fstp
+0070c7b0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	store arg then three zeros into Quad*
+0070c7d0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	copy of 0070c7b0 (identical bytes)
+0070c7f0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	copy of 0070c7b0 (identical bytes)
+00712bb0	100.0	0	2	/O1 /Gy	int (double*const) cast; plain (int)(x*c) under /O1 gives the tail jump to the CRT helper form

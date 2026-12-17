@@ -1,0 +1,5 @@
+006fee50	100.0	60	1	default	thiscall indexed element call: if (i < count) return slots[i].Value(); else 0
+00705800	100.0	1	1	default	already matched (Struct_ResetFields twin), check.py MATCH
+00712d20	100.0	120	3	default	local out-param stored only on the slow path: `if (e2d0 >= 4) return e10; unsigned v = e2d0; return Check(&v);` (stdcall helper)
+00713ce0	100.0	60	1	default	global ctx check: ptr non-null, kind==9, mode<3 and mode!=2
+007145b0	100.0	1	1	default	already matched, check.py MATCH

@@ -1,0 +1,5 @@
+00b6dfa0	100.0	0	0	default	already matched (automatch twin of 006205d0), check.py MATCH
+00b6e020	100.0	0	0	default	already matched (automatch twin of 006205d0), check.py MATCH
+00b70580	100.0	0	0	default	already matched, check.py MATCH
+00b9a890	100.0	240	2	/O1 /Gy	new file: thiscall member Fetch on this+0x18 (sub-object), 4x movsd copy under /O1
+00ba6d78	100.0	300	3	/O1 /Gy	new file: buffer advance with assert; msg pointer as extern address (literal push gave 92.3)

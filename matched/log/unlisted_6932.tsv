@@ -1,0 +1,5 @@
+005a1460	100.0	1	1	default	already matched (Tree _Tidy twin), check.py MATCH
+005ad490	100.0	120	3	default	Vec3 copy + zero store + null-check tail; `else t = 0;` form gives the zero-reg layout
+005b0aa0	100.0	5	1	default	twin of 005ad490 (identical bytes)
+005ba790	100.0	1	1	default	already matched (Tree _Tidy), check.py MATCH
+005ba830	100.0	1	1	default	already matched (Tree _Tidy), check.py MATCH
