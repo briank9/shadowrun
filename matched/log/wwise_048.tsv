@@ -1,0 +1,5 @@
+009e0ca0	100.0	23	1	/O2 /Gy	COMPILER 1310, ctor vtable + CAkLock member
+00a06610	100.0	23	1	/O2 /Gy	COMPILER 1310, ctor(int) vtable + sub(+0xc).Cleanup()
+009a4610	100.0	24	1	/O2 /Gy	COMPILER 1310, sub(+0x16c).Call(b, &a)
+009a4630	100.0	24	1	/O2 /Gy	COMPILER 1310, sub(+0x16c).Call(b, &a)
+009a8db0	100.0	24	1	/O2 /Gy	COMPILER 1310, if sub10 release + clear

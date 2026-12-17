@@ -1,0 +1,5 @@
+009aaae0	100.0	23	3	/O2 /Gy	COMPILER 1310, bitfield clear 16b + zero 4 dwords
+009c6520	100.0	23	3	/O2 /Gy	COMPILER 1310, f8=0 handle=h fc=0 return 1
+009d0b30	100.0	23	1	/O2 /Gy	COMPILER 1310, if child94 tail-call V1 else 1
+009d3000	100.0	23	1	/O2 /Gy	COMPILER 1310, if !flag18 tail-call sub8->V5(a) else 1
+009d3940	100.0	23	1	/O2 /Gy	COMPILER 1310, _mm_cvtss_si32(_mm_load_ss(&f))
