@@ -1,0 +1,20 @@
+0081cbb0	100.0	1	1	default	State_Fire::vf41 thiscall void(2) ret 8
+0081f8b0	100.0	1	1	default	State_AMGrenade::vf3B thiscall float 0 (fldz; ret)
+0081fb70	100.0	0	1	default	State_Grenade::vf3B thiscall float 0 (fldz; ret)
+0081fe50	100.0	1	1	default	State_Evade::vf3B thiscall float 0 (fldz; ret)
+0081fe80	100.0	1	1	default	State_Evade::vf41 thiscall void(2) ret 8
+00820a50	100.0	0	1	default	State_Panic::vf17 thiscall void(1) ret 4
+00824770	100.0	1	1	default	Action_Training::vf3B thiscall void(1) ret 4
+008250a0	100.0	1	1	default	Action_Threat::vf3B thiscall void(1) ret 4
+008255b0	100.0	0	1	default	Action_Tech::vf3B thiscall void(1) ret 4
+00825af0	100.0	1	1	default	Action_Player::vf3B thiscall void(1) ret 4
+008264b0	100.0	1	1	default	Action_Magic::vf3B thiscall void(1) ret 4
+00827460	100.0	0	1	default	Action_HUD::vf3B thiscall void(1) ret 4
+008284d0	100.0	1	1	default	Action_Vocalization::vf3B thiscall void(1) ret 4
+00828960	100.0	1	1	default	Action_File::vf3B thiscall void(1) ret 4
+00829220	100.0	0	1	default	Action_Effect::vf3B thiscall void(1) ret 4
+0082ace0	100.0	1	1	default	Action_Sound::vf3B thiscall void(1) ret 4
+0082c560	100.0	0	1	default	Action_Multiplayer::vf3B thiscall void(1) ret 4
+0082c890	100.0	0	1	default	Action_Device::vf3B thiscall void(1) ret 4
+0082cbd0	100.0	1	1	default	Action_Control::vf3B thiscall void(1) ret 4
+0082d150	100.0	0	1	default	Action_Animation::vf3B thiscall void(1) ret 4
