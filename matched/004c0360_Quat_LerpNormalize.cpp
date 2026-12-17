@@ -1,4 +1,4 @@
-// STATUS: 99.9% two cvtss2sd destinations swapped for the first normalized x component
+// STATUS: MATCH
 #include <math.h>
 
 extern const float g_zero;
@@ -10,6 +10,8 @@ inline float AbsF(float f)
     unsigned bits = *(unsigned*)&f & 0x7fffffff;
     return *(float*)&bits;
 }
+
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 
 struct __declspec(align(16)) Quat {
     float x, y, z, w;
@@ -38,6 +40,28 @@ struct __declspec(align(16)) Quat {
             w *= inv;
         }
     }
+    // Same as LerpNormalize; the identity join on inv only in the first copy sets its xmm roles.
+    __forceinline void LerpNormalizeA(const Quat& a, const Quat& b, float t) {
+        x = (b.x - a.x) * t + a.x;
+        y = (b.y - a.y) * t + a.y;
+        z = (b.z - a.z) * t + a.z;
+        w = (b.w - a.w) * t + a.w;
+        float length = sqrtf(x * x + y * y + z * z + w * w);
+        float zero = g_zero;
+        float one = g_one;
+        if (AbsF(length - zero) <= g_eps) {
+            w = one;
+            x = zero;
+            z = zero;
+            y = zero;
+        } else {
+            float inv = Tn(one / length);
+            x *= inv;
+            y *= inv;
+            z *= inv;
+            w *= inv;
+        }
+    }
 };
 
 // FUNCTION: 004c0360
@@ -48,7 +72,7 @@ void Quat_LerpNormalize(const Quat& a0, const Quat& b0, Quat& out0,
                         const float& t)
 {
     Quat q0, q1, q2, q3;
-    q0.LerpNormalize(a0, b0, t);
+    q0.LerpNormalizeA(a0, b0, t);
     q1.LerpNormalize(a1, b1, t);
     q2.LerpNormalize(a2, b2, t);
     q3.LerpNormalize(a3, b3, t);

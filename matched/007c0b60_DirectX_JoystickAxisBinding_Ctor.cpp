@@ -1,4 +1,4 @@
-// STATUS: 99.9% Two XMM operand bytes differ at the near plane store and the next constant load.
+// STATUS: MATCH
 // The binding constructors are inlined into sr::FlyGhost (see its destructor at 007c10e0).
 namespace DirectX {
 struct DeviceAxisBinding {
@@ -77,9 +77,9 @@ FlyGhost::FlyGhost(bool flag)
     targetEuler = Vec3(0.0f, 0.35f, 0.0f);
     handle.value = 0;
     transform.Identity();
-    nearPlane = 0.1f;
     reverse = false;
     scale = 1.0f;
+    nearPlane = 0.1f;
     fov = 40.0f;
     speed = 1.0f;
     active = true;

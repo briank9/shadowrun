@@ -1,0 +1,3 @@
+0080f130	99.9	110	5	default	unchanged: knobs 428 variants + 44 sink variants (d declared at outer/function scope or reused, Team in own block, forceinline TooClose/Gap helpers for block 2/3, cast/reversed/split distance forms) - x87 rounding temp slot never moves (dead end)
+00b8b365	99.9	140	7	/O1 /Gy	unchanged: knobs 427 variants + 176 sink variants (/O1 /Oy- /Gy, D3DX ctor form f*x, (blue<<0), decl/modulate/SetColor temps, per-site ToDwordA copy with Tn joins on every leaf, compare/product operand forms) - x87 pop order unchanged (dead end)
+004c0360	100.0	100	6	default	improved from 99.9%: MATCH - q0 gets its own LerpNormalizeA copy with float inv = Tn(one / length); (x ? x : x join only at that call site; joining the shared helper changed all four)

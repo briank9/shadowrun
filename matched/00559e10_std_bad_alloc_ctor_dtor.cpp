@@ -1,4 +1,4 @@
-// STATUS: 99.9% Elemental::Snapshot constructor; only the Triple (a24c) copy-loop store keeps reversed SIB [ecx+edi] vs [edi+ecx] (2 bytes). TSV 3247, real 3279
+// STATUS: MATCH Elemental::Snapshot constructor; whole body in a __forceinline Construct(Snapshot* ps, ...) { Snapshot& s = *ps; ... } fixed the Triple copy-loop SIB. TSV 3247, real 3279
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Elemental::Snapshot constructor. The table name comes from the inlined
 // allocation failure path. The constructor returns at 0055aadc (ret 18h).
@@ -214,42 +214,46 @@ struct Snapshot {
     void Setup(int);                                         // 00555b00
 };
 
-// FUNCTION: 00559e10
-Snapshot::Snapshot(int triples, int large, int small, int quads, int parts, int blocks)
-    : pair(g_initial,0)
-{
-    m0 = Matrix::Identity();
-    m1 = Matrix::Identity();
-    m2 = Matrix::Identity();
-    m3 = Matrix::Identity();
-    projection = Matrix4::Identity();
-    index = -3;
-    a24c.Limit(triples,g_defaultHeap);
-    a22c.Limit(large);
-    a23c.Limit(small);
-    a27c.Limit(parts);
-    a25c.Limit(quads);
-    a26c.Limit(parts);
-    a28c.Limit(blocks);
-    a29c.Limit(blocks);
-    InitBuckets();
-    Setup(g_group);
-    state[0] = 0; state[1] = 0; state[2] = 0; state[3] = 0;
-    state[6] = 0;
-    state[4] = 0; state[5] = 0;
-    enabled = true;
-    active = false;
-    ids[0] = -1; ids[1] = -1; ids[2] = -1; ids[3] = -1;
-    countA = 0; countB = 0;
-    storage = new Storage;
+__forceinline void Construct(Snapshot* ps, int triples, int large, int small, int quads, int parts, int blocks) {
+    Snapshot& s = *ps;
+    s.m0 = Matrix::Identity();
+    s.m1 = Matrix::Identity();
+    s.m2 = Matrix::Identity();
+    s.m3 = Matrix::Identity();
+    s.projection = Matrix4::Identity();
+    s.index = -3;
+    s.a24c.Limit(triples,g_defaultHeap);
+    s.a22c.Limit(large);
+    s.a23c.Limit(small);
+    s.a27c.Limit(parts);
+    s.a25c.Limit(quads);
+    s.a26c.Limit(parts);
+    s.a28c.Limit(blocks);
+    s.a29c.Limit(blocks);
+    s.InitBuckets();
+    s.Setup(g_group);
+    s.state[0] = 0; s.state[1] = 0; s.state[2] = 0; s.state[3] = 0;
+    s.state[6] = 0;
+    s.state[4] = 0; s.state[5] = 0;
+    s.enabled = true;
+    s.active = false;
+    s.ids[0] = -1; s.ids[1] = -1; s.ids[2] = -1; s.ids[3] = -1;
+    s.countA = 0; s.countB = 0;
+    s.storage = new Storage;
     // Both lights start with an identity transform.
     __declspec(align(16)) Matrix frame;
     Light* key = g_factory->Create(1,0);
     key->Init(L"fake_key",true,frame);
     key->bias = -2.0f;
-    storage->key = key;
+    s.storage->key = key;
     Light* fill = g_factory->Create(1,0);
     fill->Init(L"fill_light",false,frame);
-    storage->fill = fill;
+    s.storage->fill = fill;
+}
+// FUNCTION: 00559e10
+Snapshot::Snapshot(int triples, int large, int small, int quads, int parts, int blocks)
+    : pair(g_initial,0)
+{
+    Construct(this, triples, large, small, quads, parts, blocks);
 }
 }
