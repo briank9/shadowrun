@@ -45795,7 +45795,7 @@ matched/00b7dd3a_Bezier_EvalCubic.cpp	07370de40168	00b7dd3a	Bezier_EvalCubic	100
 matched/00b7dd89_FUN_00b7dd89.cpp	290d97e9698a	00b7dd89	FUN_00b7dd89	100.0	10
 matched/00b7dd93_Obj_InitDefaults0xFF.cpp	59a9595afb61	00b7dd93	Obj_InitDefaults0xFF	100.0	70
 matched/00b7ddd9_Table_FindWStringKeyEntry.cpp	f69be94deeff	00b7ddd9	Table_FindWStringKeyEntry	100.0	108
-matched/00b7de78_Math_AbsFloat.cpp	335a3d7697b2	00b7de78	Math_AbsFloat	55.6	18
+matched/00b7de78_Math_AbsFloat.cpp	21902381cfb2	00b7de78	Math_AbsFloat	100.0	18
 matched/00b7de8a_Timeline_FindKeyAtTime.cpp	ef3bbe1d030f	00b7de8a	Timeline_FindKeyAtTime	100.0	91
 matched/00b7dee5_Class_MarkReady.cpp	02983dd3cdb9	00b7dee5	Class_MarkReady	100.0	14
 matched/00b7def3_Anim_InitCurveKeys.cpp	4b15388d78c7	00b7def3	Anim_InitCurveKeys	100.0	125
