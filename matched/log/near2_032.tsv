@@ -1,0 +1,3 @@
+007d9830	100.0	130	8	default	improved from 98.6%: PVal Get reads enc/key into named locals (e first); u passed through __forceinline NeedToggle(int v) by value as NeedToggle(J_(u)) so its slot is shared
+0043cf70	100.0	150	16	default	improved from 98.5%: XuiB(Wrap_ReadStoredValueViaHandleC(f4, 0)) plain f4 instead of H() accessor (sink of 560 J_/H()/f4 combos on the last 4 calls)
+00b98676	100.0	200	16	/O1 /Oy- /Gy	improved from 98.5%: one local struct L{TreeBuf tmp; unsigned cnt; long hr;} with ctor body hr=0 then tmp.Zero(); both count locals are l.cnt; v != *(volatile unsigned*)&l.cnt for the cmp operand order (/O1 /Gy alone changed nothing)

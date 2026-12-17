@@ -1,4 +1,5 @@
-// STATUS: 98.6% only stack slot: Get result/lim/s1/t at esp+0x14, original shares the IsStandardType copy slot at +0x18
+// STATUS: MATCH
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 
@@ -13,7 +14,7 @@ struct PVal {
     __forceinline float Get() {
         float r;
         if (flag != 0) { float v; Ordinal_5020(a, b, &v); r = v; }
-        else *(unsigned int*)&r = (~enc & key) | (~key & enc);
+        else { unsigned e = enc; unsigned k = key; *(unsigned int*)&r = (~e & k) | (~k & e); }
         return r;
     }
 };
@@ -117,6 +118,7 @@ struct Scene {
     const Vec3* FindFreeSlot3();            // 0x940d30
     void NotifyFourSlots(Vec4* c);          // 0x7afee0
     void UpdateFrame(Ctx* ctx, float dt);
+    __forceinline bool NeedToggle(int v) { return b8d0 && !IsStandardType(&v); }
 };
 
 // FUNCTION: 007d9830
@@ -125,7 +127,7 @@ void Scene::UpdateFrame(Ctx* ctx, float dt)
     int u = id50;
     f8d4 = f8d4 - dt;
     Actor* a = ctx->actor;
-    if (b8d0 && !IsStandardType(&u)) Toggle(a, 0);
+    if (NeedToggle(J_(u))) Toggle(a, 0);
     UpdateTimedEffects(dt);
     UpdateDecayTimers(dt);
     if (!IsBelowThreshold(a)) RenderUpdate(a);

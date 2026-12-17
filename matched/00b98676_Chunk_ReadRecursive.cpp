@@ -1,4 +1,4 @@
-// STATUS: 98.5% only the hr=0 store is scheduled after the 4 TreeBuf zero stores (original stores hr first); slots/code identical
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
 #include <stdlib.h>
 #pragma intrinsic(_byteswap_ulong, _byteswap_ushort)
@@ -8,7 +8,8 @@ struct TreeBuf {
     int count;
     int cap;
     bool owned;
-    __forceinline TreeBuf() : data(0), count(0), cap(0), owned(false) {}
+    __forceinline TreeBuf() {}
+    __forceinline void Zero() { data = 0; count = 0; cap = 0; owned = false; }
     ~TreeBuf() { Clear(); }
     void Clear();
 };
@@ -48,9 +49,10 @@ long __stdcall Asset_ParseBigEndianRecords(Elem* out, XuiObj* parent, const unsi
 // FUNCTION: 00b98676
 long __stdcall Chunk_ReadRecursive(const unsigned char** pp, unsigned* pcb, XuiObj* parent, Elem* out, Pool* pool)
 {
-    long hr = 0;
+    struct L { TreeBuf tmp; unsigned cnt; long hr; __forceinline L() { hr = 0; tmp.Zero(); } } l;
+    long& hr = l.hr;
     {
-    TreeBuf tmp;
+    TreeBuf& tmp = l.tmp;
     unsigned short id = _byteswap_ushort(*(const unsigned short*)*pp);
     *pp += 2;
     *pcb -= 2;
@@ -75,7 +77,8 @@ long __stdcall Chunk_ReadRecursive(const unsigned char** pp, unsigned* pcb, XuiO
         unsigned short n16 = _byteswap_ushort(*(const unsigned short*)*pp);
         *pp += 2;
         *pcb -= 2;
-        unsigned count = n16;
+        l.cnt = n16;
+        unsigned& count = l.cnt;
         out->records = pool->AllocRecords(count);
         if (out->records == 0)
             return 0x8007000e;
@@ -83,13 +86,14 @@ long __stdcall Chunk_ReadRecursive(const unsigned char** pp, unsigned* pcb, XuiO
         hr = List_CountRecursive(info, (char*)out->records + 8, parent, pp, pcb, &v, pool);
         if (hr < 0)
             return hr;
-        if (v != count)
+        if (v != *(volatile unsigned*)&l.cnt)
             return 0x8030000d;
     }
     if (flags & 2) {
         if (*pcb < 4)
             return 0x8030000d;
-        unsigned count = _byteswap_ulong(*(const unsigned long*)*pp);
+        l.cnt = _byteswap_ulong(*(const unsigned long*)*pp);
+        unsigned& count = l.cnt;
         *pp += 4;
         *pcb -= 4;
         if (count > 0) {

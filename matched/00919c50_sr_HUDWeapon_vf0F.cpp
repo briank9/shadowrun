@@ -1,5 +1,7 @@
-// STATUS: 98.7% Player, icon and text stack slots differ, plus two loads in the text position calculation.
+// STATUS: 99.3% Only stack slots differ: original shares one slot for key/icon/text, spills player/item above it and
+// leaves 8 unused bytes at esp+0x14 (text in its own {} block shares but shrinks the frame by 8).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+__forceinline float Pad(float a) { float q = a; return q; }
 #define _SECURE_SCL 0
 #include <vector>
 
@@ -110,7 +112,7 @@ struct HUDWeapon : HUDElement {
 // FUNCTION: 00919c50
 void HUDWeapon::vf0F()
 {
-    HUDElement::vf0F();
+    HUDElement::vf0F(); { float q = Pad(Pad(scale.x * framePos.x)); }
     if (!enabled) return;
     Owner* owner = game->h460.Lookup();
     if (!owner) return;

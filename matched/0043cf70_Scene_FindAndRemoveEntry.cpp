@@ -1,4 +1,4 @@
-// STATUS: 98.5% improved from 96.9% by knobs: J_(f4) L131; J_(out) L137. Was: register rotation of the f4 loads after the inlined vector size() (H() accessor on the last two calls helps)
+// STATUS: MATCH
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <string.h>
 #pragma intrinsic(memset)
@@ -132,7 +132,7 @@ int Scene::Scene_FindAndRemoveEntry(int v, int a, int* out) {
                 Wrap_InitPairInvoke(J_(f4), 0, n);
                 Wrap_StoreDwordInvokeD(f4, 0);
                 Wrap_StoreDwordInvokeE(f4, 0);
-                XuiB(Wrap_ReadStoredValueViaHandleC(H(), 0));
+                XuiB(Wrap_ReadStoredValueViaHandleC(f4, 0));
                 Wrap_StoreDwordInvokeD(H(), i);
                 *J_(out) = 1;
             }
