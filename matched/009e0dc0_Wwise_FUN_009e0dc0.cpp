@@ -1,26 +1,31 @@
-// STATUS: MATCH
-// ADDRESS: 0x009e0dc0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void*);
-inline void* __cdecl operator new(unsigned int, void* p) { return p; }
-struct IAlloc {
-    virtual void* Malloc(unsigned int sz) = 0;
+// FUNCTION: 0x009e0dc0
+// STATUS: MATCH
+
+extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
+inline void* operator new(unsigned int, void* p) { return p; }
+
+struct Alloc {
+    virtual void* Malloc(unsigned int sz);
 };
+
 struct Base {
-    virtual void v0();
-    unsigned char cs[0x18];
+    unsigned char cs[24];
     Base() { InitializeCriticalSection(cs); }
+    virtual void V0();
 };
+
 struct Derived : Base {
     unsigned char pad[20];
-    virtual void v0();
     Derived() {}
+    virtual void V0();
 };
-// FUNCTION: 0x009e0dc0
-void* __cdecl Wwise_FUN_009e0dc0(IAlloc* pAlloc) {
-    void* p = pAlloc->Malloc(sizeof(Derived));
-    if (p)
+
+Derived* __cdecl Create(Alloc* alloc) {
+    void* p = alloc->Malloc(sizeof(Derived));
+    if (p) {
         return new (p) Derived();
+    }
     return 0;
 }
