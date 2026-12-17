@@ -297,6 +297,50 @@ The next 60 groups (matched/scratch/clusters_top6.tsv, ids H01-H60, 5-7 members 
   H57/H60  deleting-dtor bodies `if (flags & 1) Free(this); return this;` as plain members.
   Not matched: H34/H42 (Havok one-off bodies, no common shape), H55/H58 (Wwise register choice: `push esi` for o.p,
   `mov eax,[ecx+4]; mov edx,[ecx+8]; sub edx,eax` - cl 14 folds them), H18/H45 (all members already had files).
+The next 80 groups (matched/scratch/clusters_top7.tsv, ids I01-I80, 3-5 members each; Dec 17 run: 250 written,
+250 MATCH, plus 1 partial upgraded):
+  I01  `D(int a) : B(a) { f = v; }` (polymorphic base, out-of-line ctor, one byte member).
+  I02  hkArray reserveExactly `if (cap < n) _reserve(this, n, sizeof(T))`.
+  I03/I09  hkAllocateChunk<T>(n, cls); I07/I15 hkDeallocateChunk<T>(p, n, cls) (getInstance() into a reference
+       local, else the args load before the TLS call; mangled symbol on the FUNCTION line).
+  I04  `if (a > v) G1(a); else if (a < v) G2(a);` (thiscall tail calls).   I05 copy ctor with an out-of-line member.
+  I08  `for (++i; i <= last; ++i) if (data[i]) break; return i;`.   I10 x87 plane distance / dot4 (no SSE2).
+  I11  `WS Get() const { return s; }` - WS with an out-of-line dtor gives the zeroed EH flag (push ecx) slot.
+  I12  Wwise lock / member call / unlock: the member arg read into a local before the lock, lock object = pointer
+       to a {cs; list} struct (else cl computes the cs address with lea and keeps the base).
+  I14/I56  ctor with `v = 0` stored FIRST: ref form `{ int& r = v; r = 0; }` before `o = q;`.
+  I16  real VS2005 vector<T>::erase(first, last): T needs a user operator= (int,int,double) so unchecked_copy stays
+       out of line; explicit instantiation `template V::iterator V::erase(V::iterator, V::iterator);`.
+  I17  copy_backward of struct {double, double} (implicit copy = movq).   I18/I33 counter decrement + reset.
+  I19  Havok agent factory `create(a, b, input, mgr) { return new D(mgr); }` (class operator new, m_s = -1 in the
+       base or the derived ctor decides whether it is stored before or after the vptr).
+  I20  novtable middle class with {0, 0x80000000} member structs (own inline ctors) and an embedded polymorphic
+       member whose byte is set in ITS novtable base (byte stored before its vptr); c68 in M when stored pre-vptr.
+  I21/I67/I70  E15 hkThreadMemory stack alloc with 3<<k / 1 / 1<<k element sizes.
+  I22  StaticInit `g_node.next = g_head; g_head = &g_node;`.   I23 `return a[i];` char array.
+  I24/I26/I76  `return &m[b][a]` / `&m[a][b]` on int[4][4] / int[4][3].
+  I25  dtor of D : B1, B2 where B2 has an IMPLICIT dtor (an inline user dtor adds a B2 vptr store).
+  I27  member array dtor -> `eh vector destructor iterator'.   I28 /O1 `G(this, a); return this;`.
+  I29  `It Add(const It&, int) { return It((v + n) & mask); }` (user ctor -> hidden pointer; arg order from loads).
+  I30  At(i) for 12-byte elements.  I31 `return G(m4, m8, k)`.  I32 two out-params.  I34 vector<bool> iterator -.
+  I35  /O1 `x->m->vN(a)` COM call.  I36 `if (p->w) G(p);`.  I38 `return G(a, b) ? 0 : 1;`.  I39 += 0x38-byte.
+  I41  `V Get() const { V r; r.x = x; ...; return r; }` (V user ctor, hidden pointer: eax loaded first).
+  I42  `p = G(); p->Init(a, b); return p;`.  I43 memberwise Set.  I44 hkBool `Find(k) <= m`.  I46 /O1 E_UNEXPECTED.
+  I47  hkArray removeAt for 8-byte T.  I48 flag-selected float getter.  I49 global message block fill.
+  I50  `if (m == 2) G1(a, K); else G2(a, K);`.  I53 `X(short a, const X& o)` ctor (either arg order).
+  I54  hkBool float comparator (x87: no SSE2), functor or cdecl.  I55 /O1 `return G2(G1(a2, p->v))` / `; return 0`.
+  I57  novtable middle class body stores, the non-zero immediate in the ref form; D init list maps args swapped.
+  I58  `x->vN(y, K); G(x, y + K); return x;`.  I59 ushort-size indexOf.  I60 indexed backward int copy.
+  I61  novtable `M(x) : a(g), b(x), c(0)` + `d(y)` (int by value or 4/8-byte struct by const ref).
+  I63  Wwise keyed list lookup (`V* p = &n->v; if (!p) return 0; return p->f;`).
+  I64  VS2005 bidirectional _Advance loops on a list iterator.  I66 /O1 bit-field forwarder.
+  I69  copy ctor of two refcounted strings (optionally a float between them).  I72 Find + `?:` + Init.
+  I73  `p->m.G()` tail jmp.  I74 float setter returning *this.  I75 `G(this, v)` float.  I77 double setter.
+  I78  /O1 `return InterlockedIncrement(&p->r)`.  I79 setter + flag.  I80 `e->f = 0; arr[--n] = e;`.
+  Not matched (Wwise compiler differences): I06 (uninitialized struct copied through esi, E02 family), I13/I62/
+  I65/I71 (`inc`/`dec` reg), I37 (bitfield insert: original loads the arg before the field; plain, manual and
+  volatile forms tried), I40/I51/I68 (`call dword ptr [reg+N]`, D17), I45 (`push esi` for the second field, H55).
+  I52 (stdcall `if (G(a, b, &b)) *out = b;`: original loads b before a, 7 forms tried; members differ in shape).
   --out-dir <dir> --include-partial: regenerate members whose matched file is not `// STATUS: MATCH` into <dir>
        (check_many it, then copy only MATCH results over the partials).
 """
@@ -342,7 +386,8 @@ def fixed(b, pattern):
 
 def members(cid):
     tsv = {'C': 'clusters_top.tsv', 'D': 'clusters_top2.tsv', 'E': 'clusters_top3.tsv',
-           'F': 'clusters_top4.tsv', 'G': 'clusters_top5.tsv', 'H': 'clusters_top6.tsv'}[cid[0]]  # D-H: next groups
+           'F': 'clusters_top4.tsv', 'G': 'clusters_top5.tsv', 'H': 'clusters_top6.tsv',
+           'I': 'clusters_top7.tsv'}[cid[0]]  # D-I: next groups
     for r in csv.reader(open(os.path.join(ROOT, 'matched/scratch', tsv)), delimiter='\t'):
         if r[0] == cid:
             return r[2].split()
@@ -5145,6 +5190,1124 @@ X* X::Delete(unsigned int flags) {{ if (flags & 1) Mem_FreeOrRelease(this, g_hea
 
 GENS_H = {f'H{i:02d}': globals().get(f'gen_H{i:02d}', gen_none) for i in range(1, 61)}
 GENS.update(GENS_H)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Round 7 (I01-I80, matched/scratch/clusters_top7.tsv)
+HK_TLS_VA, TLS_IMP = 0x195b754, 'TlsGetValue'
+
+
+def hk_tls_ok(m):
+    return m['tls'] == HK_TLS_VA and iat_name(m['imp']) == TLS_IMP
+
+
+def gen_I01(a):
+    b = fbytes(a)
+    m = grab(b, '8b442404 56 50 8bf1 e8{t:x} c706{vt:x} c646{o:b}{v:b} 8bc6 5e c20400')
+    if m is not None and m['o'] >= 0x80: return None
+    if m is None:
+        m = grab(b, '8b442404 56 50 8bf1 e8{t:x} c706{vt:x} c686{o:d}{v:b} 8bc6 5e c20400')
+        if m is None or m['o'] < 0x80: return None
+    if m['o'] < 4: return None
+    pad = f'char pad[0x{m["o"] - 4:x}]; ' if m['o'] > 4 else ''
+    return f'''// STATUS: MATCH (gen_clusters: I01)
+// derived ctor `D(int a) : B(a) {{ f = {value_src('byte', m['v'])}; }}`: base ctor out of line, then the vptr and one byte member.
+struct B {{ virtual ~B(); B(int a); }};
+struct D : B {{ {pad}char f; D(int a); virtual ~D(); }};
+
+// FUNCTION: {a}
+D::D(int a) : B(a) {{ f = {value_src('byte', m['v'])}; }}
+'''
+
+
+def gen_I02(a):
+    m = grab(fbytes(a), '8b5108 8b442404 81e2ffffff3f 3bd0 7d0c 6a{s:b} 50 51 e8{t:x} 83c40c c20400')
+    if m is None or m['s'] == 0 or m['s'] >= 0x80: return None
+    return f'''// STATUS: MATCH (gen_clusters: I02)
+// hkArray<T>::reserveExactly(n) for a 0x{m['s']:x}-byte T: `if (capacity < n) hkArrayUtil::_reserve(this, n, sizeof(T));`.
+struct hkArrayUtil {{ static void __cdecl _reserve(void* array, int reqElem, int sizeElem); }};
+{elem_decl(m['s'])}
+struct hkArray {{ Elem* m_data; int m_size; int m_capacityAndFlags; void reserveExactly(int n); }};
+
+// FUNCTION: {a}
+void hkArray::reserveExactly(int n) {{ if ((m_capacityAndFlags & 0x3fffffff) < n) hkArrayUtil::_reserve(this, n, sizeof(Elem)); }}
+'''
+
+
+HK_TLS_CHUNK = '''extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
+struct hkThreadMemory {
+    void* allocateChunk(int nbytes, int cls);
+    void deallocateChunk(void* p, int nbytes, int cls);
+    static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+};'''
+
+
+def hk_alloc_src(a, cid, sz):
+    return f'''// STATUS: MATCH (gen_clusters: {cid})
+// hkAllocateChunk<T>(n, cls) for a 0x{sz:x}-byte T: hkThreadMemory::getInstance().allocateChunk(n * sizeof(T), cls).
+{HK_TLS_CHUNK}
+{elem_decl(sz)}
+
+// FUNCTION: {a}
+Elem* AllocChunk_{a}(int n, int cls) {{ return (Elem*)hkThreadMemory::getInstance().allocateChunk(n * sizeof(Elem), cls); }}
+'''
+
+
+def hk_dealloc_src(a, cid, sz):
+    mang = f'?DeallocChunk_{a}@@YAXPAUElem@@HH@Z'
+    return f'''// STATUS: MATCH (gen_clusters: {cid})
+// hkDeallocateChunk<T>(p, n, cls) for a 0x{sz:x}-byte T (the hkThreadMemory reference is a local, else cl loads the
+// args before the TLS call).
+{HK_TLS_CHUNK}
+{elem_decl(sz)}
+
+// FUNCTION: {a} {mang}
+void DeallocChunk_{a}(Elem* p, int n, int cls) {{ hkThreadMemory& m = hkThreadMemory::getInstance(); m.deallocateChunk(p, n * sizeof(Elem), cls); }}
+'''
+
+
+def gen_I03(a):
+    m = grab(fbytes(a), 'a1{tls:x} 50 ff15{imp:x} 8b4c2408 8b542404 51 c1e2{k:b} 52 8bc8 e8{t:x} c3')
+    if m is None or not hk_tls_ok(m) or not 3 <= m['k'] <= 12: return None
+    return hk_alloc_src(a, 'I03', 1 << m['k'])
+
+
+def gen_I09(a):
+    m = grab(fbytes(a), 'a1{tls:x} 50 ff15{imp:x} 8b4c2408 8b542404 51 8d0c9500000000 51 8bc8 e8{t:x} c3')
+    if m is None or not hk_tls_ok(m): return None
+    return hk_alloc_src(a, 'I09', 4)
+
+
+def gen_I07(a):
+    b = fbytes(a)
+    m = grab(b, 'a1{tls:x} 50 ff15{imp:x} 8b4c240c 8b542408 51 8b4c2408 52 51 8bc8 e8{t:x} c3')
+    if m is not None: sz = 1
+    else:
+        m = grab(b, 'a1{tls:x} 50 ff15{imp:x} 8b4c240c 8b542408 51 8b4c2408 c1e2{k:b} 52 51 8bc8 e8{t:x} c3')
+        if m is None or not 3 <= m['k'] <= 12: return None
+        sz = 1 << m['k']
+    if not hk_tls_ok(m): return None
+    return hk_dealloc_src(a, 'I07', sz)
+
+
+def gen_I15(a):
+    m = grab(fbytes(a), 'a1{tls:x} 50 ff15{imp:x} 8b4c240c 8b542408 51 8d0c9500000000 8b542408 51 52 8bc8 e8{t:x} c3')
+    if m is None or not hk_tls_ok(m): return None
+    return hk_dealloc_src(a, 'I15', 4)
+
+
+def gen_I04(a):
+    if not fixed(fbytes(a), '8b5104 8b442404 3bc2 7e09 89442404 e9........ 7d09 89442404 e9........ c20400'): return None
+    return f'''// STATUS: MATCH (gen_clusters: I04)
+// `if (a > v) G1(a); else if (a < v) G2(a);` - both thiscall tail calls (cl rewrites the arg slot before the jmp).
+struct X {{ int f0; int v; void G1(int a); void G2(int a); void F(int a); }};
+
+// FUNCTION: {a}
+void X::F(int a) {{ if (a > v) G1(a); else if (a < v) G2(a); }}
+'''
+
+
+def gen_I05(a):
+    if not fixed(fbytes(a), '8b442404568bf18b08890e8b500483c008508d4e08895604e8........8bc65ec20400'): return None
+    return f'''// STATUS: MATCH (gen_clusters: I05)
+// user copy ctor `X(const X& o) : a(o.a), b(o.b), m(o.m) {{}}` with an out-of-line copy ctor for the member at +8.
+struct M {{ int x; M(const M& o); }};
+struct X {{ int a; int b; M m; X(const X& o); }};
+
+// FUNCTION: {a}
+X::X(const X& o) : a(o.a), b(o.b), m(o.m) {{}}
+'''
+
+
+def gen_I08(a):
+    if not fixed(fbytes(a), '8b4424048b510883c0013bc27f148b098d0c81833900750a83c00183c1043bc27ef1c20400'): return None
+    return f'''// STATUS: MATCH (gen_clusters: I08)
+// Havok: next non-null slot after i: `for (++i; i <= m_last; ++i) if (m_data[i]) break; return i;`.
+struct A {{ int* m_data; int m_size; int m_last; int Next(int i); }};
+
+// FUNCTION: {a}
+int A::Next(int i) {{ for (++i; i <= m_last; ++i) if (m_data[i] != 0) break; return i; }}
+'''
+
+
+def gen_I10(a):
+    b = fbytes(a)
+    head = '8b442404d94004d84904d900d809dec1d94008d84908dec1'
+    if fixed(b, head + 'd8410cd95c2404d9442404c20400'):
+        expr, what = 'x * p.x + y * p.y + z * p.z + w', 'plane distance n.p + d'
+    elif fixed(b, head + 'd9400cd8490cdec1d95c2404d9442404c20400'):
+        expr, what = 'x * p.x + y * p.y + z * p.z + w * p.w', '4-component dot product'
+    else: return None
+    return f'''// STATUS: MATCH (gen_clusters: I10)
+// FLAGS: /O2 /Gy /EHsc
+// x87 {what} (no /arch:SSE2: the result is rounded through a float slot).
+struct V {{ float x, y, z, w; float Dot(const V& p) const; }};
+
+// FUNCTION: {a}
+float V::Dot(const V& p) const {{ return {expr}; }}
+'''
+
+
+def gen_I11(a):
+    b = fbytes(a)
+    pre = '518b0185c0568b74240cc7442404000000008906740a83c0fc50ff15{imp:x}8bc65e59'
+    m = grab(b, pre + 'c20400')
+    arg, mang = '', 'XZ'
+    if m is None:
+        m = grab(b, pre + 'c20800'); arg, mang = 'int', 'H@Z'
+    if m is None or iat_name(m['imp']) != 'InterlockedIncrement': return None
+    return f'''// STATUS: MATCH (gen_clusters: I11)
+// `WS Get({arg}) const {{ return s; }}`: refcounted string returned by value (copy = pointer + InterlockedIncrement(s-4));
+// WS has an out-of-line dtor, which gives the zeroed EH flag slot (push ecx).
+{WS_INC.replace('WS(const WS& o)', '~WS(); WS(const WS& o)')}
+struct X {{ WS s; WS Get({arg}) const; }};
+
+// FUNCTION: {a} ?Get@X@@QBE?AUWS@@{mang}
+WS X::Get({arg}) const {{ return s; }}
+'''
+
+
+def gen_I12(a):
+    b = fbytes(a)
+    m = grab(b, '56 8b35{g:x} 57 8b790c 81c6{o:d} 56 ff15{e:x} 57 8d4e18 e8{t:x} 56 ff15{l:x} 5f5e c3')
+    if m is not None and m['o'] < 0x80: return None
+    if m is None:
+        m = grab(b, '56 8b35{g:x} 57 8b790c 83c6{o:b} 56 ff15{e:x} 57 8d4e18 e8{t:x} 56 ff15{l:x} 5f5e c3')
+        if m is None or m['o'] >= 0x80 or m['o'] == 0: return None
+    if iat_name(m['e']) != 'EnterCriticalSection' or iat_name(m['l']) != 'LeaveCriticalSection': return None
+    return f'''// STATUS: MATCH (gen_clusters: I12)
+// Wwise: lock the manager's section at g_mgr+0x{m['o']:x}, call a member of the object after it with m_c, unlock;
+// m_c is read into a local before the lock (cl keeps it in edi).
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
+struct L {{ void Do(int k); }};
+struct Lk {{ int cs[6]; L l; }};
+struct G {{ char pad[0x{m['o']:x}]; Lk lk; }};
+extern G* g_{m['g']:x};
+struct X {{ int a, b, c, k; void F(); }};
+
+// FUNCTION: {a}
+void X::F() {{ Lk* p = &g_{m['g']:x}->lk; int kk = k; EnterCriticalSection(p->cs); p->l.Do(kk); LeaveCriticalSection(p->cs); }}
+'''
+
+
+def gen_I14(a):
+    if not fixed(fbytes(a), '8b442408568bf18b4c2408508d54240cc746040000000052890ee8........8b008946048bc65ec20800'):
+        return None
+    return f'''// STATUS: MATCH (gen_clusters: I14)
+// ctor `{{ v = 0 (ref form, stored first); o = q; v = q->Find(k).p; }}` - Find returns a 4-byte iterator with a user
+// copy ctor through the hidden pointer (the temp lands in the dead argument slot).
+struct It {{ int p; It(const It& o) : p(o.p) {{}} It() {{}} }};
+struct O {{ It Find(int k); }};
+struct X {{ O* o; int v; X(O* o, int k); }};
+
+// FUNCTION: {a}
+X::X(O* q, int k) {{ {{ int& r = v; r = 0; }} o = q; v = q->Find(k).p; }}
+'''
+
+
+def gen_I16(a):
+    if not fixed(fbytes(a), '8b44240c568b74240c3bf0578bf974118b4f08565150e8........83c40c8947088b44240c5f89305ec20c00'):
+        return None
+    return f'''// STATUS: MATCH (gen_clusters: I16)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// VS2005 std::vector<T>::erase(first, last) (real STL, _SECURE_SCL 0): the element has a user operator= so
+// unchecked_copy stays out of line (3 args) and the trivial destroy vanishes.
+#define _SECURE_SCL 0
+#include <vector>
+struct E {{ int a, b; double d; E& operator=(const E& o) {{ a = o.a; b = o.b; d = o.d; return *this; }} }};
+typedef std::vector<E> V;
+
+// FUNCTION: {a} ?erase@?$vector@UE@@V?$allocator@UE@@@std@@@std@@QAE?AV?$_Vector_iterator@UE@@V?$allocator@UE@@@std@@@2@V32@0@Z
+template V::iterator V::erase(V::iterator, V::iterator);
+'''
+
+
+def gen_I17(a):
+    if not fixed(fbytes(a), '8b5424048b4c24083bd18b44240c741df30f7e41f083e91083e8103bca660fd600f30f7e4108660fd6400875e3c3'):
+        return None
+    return f'''// STATUS: MATCH (gen_clusters: I17)
+// copy_backward of a 16-byte struct of two doubles (implicit copy = two movq pairs).
+struct T {{ double a, b; }};
+
+// FUNCTION: {a}
+T* CopyBack_{a}(T* first, T* last, T* dest) {{ while (first != last) *--dest = *--last; return dest; }}
+'''
+
+
+def gen_I18(a):
+    if not fixed(fbytes(a), '8b411085c0742a83410c018b510c578b790803ff03ff3bfa5f7707c7410c0000000083c0ff8941107507'
+                            'c7410c00000000c3'):
+        return None
+    return f'''// STATUS: MATCH (gen_clusters: I18)
+// `if (c) {{ i++; if (n * 4 <= i) i = 0; if (--c == 0) i = 0; }}` (unsigned compare; cl writes n*4 as add+add).
+struct X {{ int a, b; unsigned n; unsigned i; int c; void F(); }};
+
+// FUNCTION: {a}
+void X::F() {{ if (c) {{ i++; if (n * 4 <= i) i = 0; if (--c == 0) i = 0; }} }}
+'''
+
+
+def gen_I19(a):
+    b = fbytes(a)
+    pre = 'a1{tls:x} 50 ff15{imp:x} 6a{c:b} 6a{n:b} 8bc8 e8{t:x} 8b4c2410 66c74004{n2:w} 66c740060100 894808'
+    m = grab(b, pre + '66c7400cffff c700{vt:x} c3')
+    late = False
+    if m is None:
+        m = grab(b, pre + 'c700{vt:x} 66c7400cffff c3'); late = True
+    if m is None or not hk_tls_ok(m) or m['n'] != m['n2'] or m['n'] != 0x10: return None
+    a_init, d_body = ('{}', '{ m_s = -1; }') if late else ('{ m_s = -1; }', '{}')
+    return f'''// STATUS: MATCH (gen_clusters: I19)
+// Havok collision-agent factory `create(bodyA, bodyB, input, mgr) {{ return new D(mgr); }}`: class operator new =
+// allocateChunk(0x10, 0x{m['c']:x}) + m_memSizeAndFlags, refcount 1, m_mgr, m_s = -1 set in the {'derived' if late else 'base'} ctor.
+{HK_TLS_CHUNK}
+struct hkBaseObject {{ virtual ~hkBaseObject() {{}} }};
+struct hkReferencedObject : hkBaseObject {{
+    unsigned short m_memSizeAndFlags;
+    short m_referenceCount;
+    hkReferencedObject() : m_referenceCount(1) {{}}
+    void* operator new(unsigned int nbytes)
+    {{
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(hkThreadMemory::getInstance().allocateChunk(nbytes, 0x{m['c']:x}));
+        b->m_memSizeAndFlags = static_cast<unsigned short>(nbytes);
+        return b;
+    }}
+}};
+struct A : hkReferencedObject {{ void* m_mgr; short m_s; A(void* m) : m_mgr(m) {a_init} }};
+struct D : A {{ D(void* m) : A(m) {d_body} virtual ~D(); }};
+
+// FUNCTION: {a}
+A* Create_{a}(const void* a, const void* b, const void* c, void* mgr) {{ return new D(mgr); }}
+'''
+
+
+def gen_I20(a):
+    b = fbytes(a)
+    pre = '8bc18b4c240489480433d2895008b90000008089480c89501089481488501cc74018{v2:x}89485c895060894864'
+    tail, m = None, None
+    for t, kind in (('c700{vt:x} c64068{v:b} c20400', 'byte'), ('c64068{v:b} c700{vt:x} c20400', 'mid'),
+                    ('c700{vt:x} c74068{v:d} c20400', 'dword'), ('c700{vt:x} c20400', 'none')):
+        m = grab(b, pre + t)
+        if m is not None: tail = kind; break
+    if m is None: return None
+    v = m.get('v', 0)
+    mid_decl, mid_init, d_decl, d_body = '', '', '', '{}'
+    if tail == 'mid': mid_decl, mid_init = ' char c68;', f', c68({value_src("byte", v)})'
+    elif tail == 'byte': d_decl, d_body = ' char c68;', f'{{ c68 = {value_src("byte", v)}; }}'
+    elif tail == 'dword': d_decl, d_body = ' int c68;', f'{{ c68 = {value_src("dword", v)}; }}'
+    return f'''// STATUS: MATCH (gen_clusters: I20)
+// derived ctor over a __declspec(novtable) middle class: {{0, 0x80000000}} pair members with inline ctors, an
+// embedded polymorphic member at +0x18 whose byte is set in its own novtable base, then the vptr store.
+struct R {{ int a; int b; R() : a(0), b(0x80000000) {{}} }};
+struct __declspec(novtable) SB {{ virtual void g(); char b; SB() {{ b = 0; }} }};
+struct S : SB {{ S() {{}} virtual void g(); }};
+struct __declspec(novtable) M {{
+    virtual void f();
+    int a4; R r8; R r10; S s; char pad[0x5c - 0x20]; int a5c; R r60;{mid_decl}
+    M(int x) : a4(x), a5c(0x80000000){mid_init} {{}}
+}};
+struct D : M {{{d_decl} D(int x); }};
+
+// FUNCTION: {a}
+D::D(int x) : M(x) {d_body}
+'''
+
+
+HK_STACK = '''extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
+struct hkThreadMemory {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void* onStackOverflow(int nbytes);
+    char pad[0x1c];
+    char* m_cur;                                       // +0x20
+    char pad2[8];
+    char* m_end;                                       // +0x2c
+    static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+    void* allocateStack(int nbytes) {
+        nbytes = (nbytes + 16) & ~15;
+        char* cur = m_cur;
+        char* next = cur + nbytes;
+        if (next <= m_end) { m_cur = next; return cur; }
+        return onStackOverflow(nbytes);
+    }
+};'''
+STACK_TAIL = '83e2f08d34103b712c77058971205ec38b01528b5014ffd25ec3'
+
+
+def hk_stack_src(a, cid, sz):
+    return f'''// STATUS: MATCH (gen_clusters: {cid})
+// hkThreadMemory stack allocation of n 0x{sz:x}-byte elements (E15 with other element sizes).
+{HK_STACK}
+{elem_decl(sz)}
+
+// FUNCTION: {a}
+Elem* AllocStack_{a}(int n) {{ return (Elem*)hkThreadMemory::getInstance().allocateStack(n * sizeof(Elem)); }}
+'''
+
+
+def gen_I21(a):
+    b = fbytes(a)
+    pre = 'a1{tls:x} 56 50 ff15{imp:x} 8bc8 8b442408 8d1440 8b4120 '
+    m = grab(b, pre + 'c1e2{k:b} 83c210 ' + STACK_TAIL)
+    if m is not None:
+        if not 2 <= m['k'] <= 10: return None
+        sz = 3 << m['k']
+    else:
+        m = grab(b, pre + '8d149510000000 ' + STACK_TAIL); sz = 12
+    if m is None or not hk_tls_ok(m): return None
+    return hk_stack_src(a, 'I21', sz)
+
+
+def gen_I67(a):
+    m = grab(fbytes(a), 'a1{tls:x} 56 50 ff15{imp:x} 8b542408 8bc8 8b4120 83c210 ' + STACK_TAIL)
+    if m is None or not hk_tls_ok(m): return None
+    return hk_stack_src(a, 'I67', 1)
+
+
+def gen_I70(a):
+    m = grab(fbytes(a), 'a1{tls:x} 56 50 ff15{imp:x} 8b542408 c1e2{k:b} 8bc8 8b4120 83c210 ' + STACK_TAIL)
+    if m is None or not hk_tls_ok(m) or not 3 <= m['k'] <= 12: return None
+    return hk_stack_src(a, 'I70', 1 << m['k'])
+
+
+def gen_I22(a):
+    m = grab(fbytes(a), 'a1{h:x} a3{n4:x} c705{h2:x}{n:x} c3')
+    if m is None or m['h'] != m['h2'] or m['n4'] != m['n'] + 4: return None
+    return f'''// STATUS: MATCH (gen_clusters: I22)
+// StaticInit: link a static node into a global list: `g_node.next = g_head; g_head = &g_node;`.
+struct N {{ int a; N* next; }};
+extern N* g_head_{m['h']:x};
+extern N g_node_{m['n']:x};
+
+// FUNCTION: {a}
+void StaticInit_{a}() {{ g_node_{m['n']:x}.next = g_head_{m['h']:x}; g_head_{m['h']:x} = &g_node_{m['n']:x}; }}
+'''
+
+
+def gen_I23(a):
+    m = grab(fbytes(a), '8b442404 8a8408{o:d} c20400')
+    if m is None or m['o'] < 0x80 or m['o'] > 0x100000: return None
+    return f'''// STATUS: MATCH (gen_clusters: I23)
+// `char Get(int i) {{ return a[i]; }}` (char array at +0x{m['o']:x}).
+struct X {{ char pad[0x{m['o']:x}]; char a[16]; char Get(int i); }};
+
+// FUNCTION: {a}
+char X::Get(int i) {{ return a[i]; }}
+'''
+
+
+def gen_I24(a):
+    b = fbytes(a)
+    if fixed(b, '8b4424088b5424048d04828d0481c20800'): cid, dims, idx = 'I24', '[4][4]', '[b][a]'
+    elif fixed(b, '8b4424048b5424088d144203d08d0491c20800'): cid, dims, idx = 'I26', '[4][3]', '[a][b]'
+    elif fixed(b, '8b4424088b5424048d04908d0481c20800'): cid, dims, idx = 'I76', '[4][4]', '[a][b]'
+    else: return None
+    return f'''// STATUS: MATCH (gen_clusters: {cid})
+// `int* Get(int a, int b) {{ return &m{idx}; }}` on an int{dims} member at +0.
+struct X {{ int m{dims}; int* Get(int a, int b); }};
+
+// FUNCTION: {a}
+int* X::Get(int a, int b) {{ return &m{idx}; }}
+'''
+
+
+def gen_I26(a): return gen_I24(a) if fixed(fbytes(a), '8b4424048b5424088d144203d08d0491c20800') else None
+def gen_I76(a): return gen_I24(a) if fixed(fbytes(a), '8b4424088b5424048d04908d0481c20800') else None
+
+
+def gen_I25(a):
+    m = grab(fbytes(a), 'c701{v1:x} c741{o:b}{v2:x} e9{t:x}')
+    if m is None or m['o'] < 4 or m['o'] % 4 or m['o'] >= 0x80: return None
+    pad = f' char pad[0x{m["o"] - 4:x}];' if m['o'] > 4 else ''
+    return f'''// STATUS: MATCH (gen_clusters: I25)
+// dtor of `D : B1, B2` (B2 polymorphic at +0x{m['o']:x} with an implicit dtor): both vptr stores, then the tail jmp
+// into B1's out-of-line dtor.
+struct B1 {{ virtual ~B1();{pad} }};
+struct B2 {{ virtual void f(); }};
+struct D : B1, B2 {{ virtual ~D(); }};
+
+// FUNCTION: {a}
+D::~D() {{}}
+'''
+
+
+def gen_I27(a):
+    b = fbytes(a)
+    m = None
+    for p in ('68{d:x} 6a{n:b} 6a{s:b}', '68{d:x} 6a{n:b} 68{s:d}', '68{d:x} 68{n:d} 6a{s:b}', '68{d:x} 68{n:d} 68{s:d}'):
+        m = grab(b, p + ' 83c1{o:b} 51 e8{t:x} c3')
+        if m: break
+    if m is None: return None
+    tgt = int(a, 16) + len(b) - 1 + m['t'] & 0xffffffff
+    if tgt != 0x9892c8 or m['o'] >= 0x80 or m['o'] % 4 or m['s'] % 4 or m['n'] < 1: return None
+    pad = f'char pad[0x{m["o"]:x}]; '
+    return f'''// STATUS: MATCH (gen_clusters: I27)
+// dtor of a class whose member array `E arr[{m['n']}]` (E 0x{m['s']:x} bytes, out-of-line ~E) sits at +0x{m['o']:x}:
+// `eh vector destructor iterator'(arr, size, n, ~E) (0x9892c8).
+struct E {{ char d[0x{m['s']:x}]; ~E(); }};
+struct X {{ {pad}E arr[{m['n']}]; ~X(); }};
+
+// FUNCTION: {a}
+X::~X() {{}}
+'''
+
+
+def gen_I28(a):
+    if not fixed(fbytes(a), '56ff7424088bf156e8........8bc65ec20400') or not lib_flags(a): return None
+    return f'''// STATUS: MATCH (gen_clusters: I28)
+{lib_flags(a)}// /O1 `X* X::F(int a) {{ G(this, a); return this; }}` (stdcall G).
+void __stdcall G(void* p, int a);
+struct X {{ X* F(int a); }};
+
+// FUNCTION: {a}
+X* X::F(int a) {{ G(this, a); return this; }}
+'''
+
+
+def gen_I29(a):
+    b = fbytes(a)
+    m = None
+    for p, sig, big in (('8b442408 8b08 034c240c 8b442404 81e1{k:d} 8908 c3', 'const It& a, int n', True),
+                        ('8b442408 8b08 034c240c 8b442404 83e1{k:b} 8908 c3', 'const It& a, int n', False),
+                        ('8b44240c 8b08 034c2408 8b442404 81e1{k:d} 8908 c3', 'int n, const It& a', True),
+                        ('8b44240c 8b08 034c2408 8b442404 83e1{k:b} 8908 c3', 'int n, const It& a', False)):
+        m = grab(b, p)
+        if m is not None:
+            if (m['k'] >= 0x80) != big: return None
+            break
+    if m is None or m['k'] & (m['k'] + 1): return None
+    return f'''// STATUS: MATCH (gen_clusters: I29)
+// wrapping index iterator `It Add({sig}) {{ return It((a.v + n) & 0x{m['k']:x}); }}` (user ctor -> hidden pointer).
+struct It {{ unsigned v; It(unsigned x) : v(x) {{}} }};
+
+// FUNCTION: {a}
+It Add_{a}({sig}) {{ return It((a.v + n) & 0x{m['k']:x}); }}
+'''
+
+
+def gen_I30(a):
+    if not fixed(fbytes(a), '8b4424088b098d04408d14818b4424048910c20800'): return None
+    return f'''// STATUS: MATCH (gen_clusters: I30)
+// `It V::At(int i) {{ return It(first + i); }}` for 12-byte elements (4-byte iterator, user copy ctor, hidden pointer).
+struct E {{ int a, b, c; }};
+struct It {{ E* p; It(E* q) : p(q) {{}} It(const It& o) : p(o.p) {{}} }};
+struct Vec {{ E* first; It At(int i); }};
+
+// FUNCTION: {a}
+It Vec::At(int i) {{ return It(first + i); }}
+'''
+
+
+def gen_I31(a):
+    if not fixed(fbytes(a), '8b4424048b5108508b41045250e8........c20400'): return None
+    return f'''// STATUS: MATCH (gen_clusters: I31)
+// `int X::F(int k) {{ return G(m4, m8, k); }}` (stdcall G).
+int __stdcall G(int a, int b, int c);
+struct X {{ int f0, m4, m8; int F(int k); }};
+
+// FUNCTION: {a}
+int X::F(int k) {{ return G(m4, m8, k); }}
+'''
+
+
+def gen_I32(a):
+    b = fbytes(a)
+    m = grab(b, '8b81{o1:d} 8b542404 8902 8b81{o2:d} 8b4c2408 8901 c20800')
+    if m is None:
+        m = grab(b, '8b41{o1:b} 8b542404 8902 8b41{o2:b} 8b4c2408 8901 c20800')
+        if m is None or m['o1'] >= 0x80 or m['o2'] >= 0x80: return None
+    elif m['o1'] < 0x80 or m['o2'] < 0x80: return None
+    lay = pad_struct([(m['o1'], 4, 'int a;'), (m['o2'], 4, 'int b;')])
+    if lay is None or m['o1'] % 4 or m['o2'] % 4: return None
+    return f'''// STATUS: MATCH (gen_clusters: I32)
+{lib_flags(a)}// `void Get(int* x, int* y) {{ *x = a; *y = b; }}`.
+struct X {{
+{lay}
+    void Get(int* x, int* y);
+}};
+
+// FUNCTION: {a}
+void X::Get(int* x, int* y) {{ *x = a; *y = b; }}
+'''
+
+
+def gen_I33(a):
+    if not fixed(fbytes(a), '8b411085c0740f83c0ff8941107507c7410c00000000c3'): return None
+    return f'''// STATUS: MATCH (gen_clusters: I33)
+// `if (n != 0 && --n == 0) p = 0;`.
+struct X {{ int a, b, c; int p; int n; void F(); }};
+
+// FUNCTION: {a}
+void X::F() {{ if (n != 0 && --n == 0) p = 0; }}
+'''
+
+
+def gen_I34(a):
+    if not fixed(fbytes(a), '8b5424048b012b02c1f802c1e0052b4204034104c20400'): return None
+    return f'''// STATUS: MATCH (gen_clusters: I34)
+// vector<bool>-style bit iterator difference: `32 * (p - o.p) + (int)off - (int)o.off`.
+struct It {{ unsigned* p; unsigned off; int operator-(const It& o) const; }};
+
+// FUNCTION: {a}
+int It::operator-(const It& o) const {{ return 32 * (p - o.p) + (int)off - (int)o.off; }}
+'''
+
+
+def gen_I35(a):
+    m = grab(fbytes(a), '8b442404 8b400c ff742408 8b08 50 ff91{o:d} c20800')
+    if m is None or m['o'] % 4 or m['o'] < 0x80 or not lib_flags(a): return None
+    n = m['o'] // 4
+    return f'''// STATUS: MATCH (gen_clusters: I35)
+{lib_flags(a)}// /O1 COM forwarder through a member: return x->m->v{n}(a) (__stdcall virtual, slot {n}).
+struct I {{ {std_vslots(n, 'int a')} }};
+struct X {{ char pad[0xc]; I* m; }};
+
+// FUNCTION: {a}
+long __stdcall F_{a}(X* x, int a) {{ return x->m->v{n}(a); }}
+'''
+
+
+def gen_I36(a):
+    if not fixed(fbytes(a), '8b4424046683b8d401000000740989442404e9........c3'): return None
+    return f'''// STATUS: MATCH (gen_clusters: I36)
+// cdecl `if (p->w != 0) G(p);` (tail jmp into a cdecl G, the arg slot is rewritten).
+struct X {{ char pad[0x1d4]; short w; }};
+void G(X* p);
+
+// FUNCTION: {a}
+void F_{a}(X* p) {{ if (p->w != 0) G(p); }}
+'''
+
+
+def gen_I38(a):
+    if not fixed(fbytes(a), '8b4424088b4c24045051e8........83c408f6d81bc083c001c3'): return None
+    return f'''// STATUS: MATCH (gen_clusters: I38)
+// `int F(a, b) {{ return G(a, b) ? 0 : 1; }}` (bool G, neg/sbb/add).
+bool G(int a, int b);
+
+// FUNCTION: {a}
+int F_{a}(int a, int b) {{ return G(a, b) ? 0 : 1; }}
+'''
+
+
+def gen_I39(a):
+    if not fixed(fbytes(a), '8bc18b4c24048d14cd000000002bd103d203d203d20110c20400'): return None
+    return f'''// STATUS: MATCH (gen_clusters: I39)
+// iterator `It& operator+=(int n) {{ p += n; return *this; }}`, sizeof(T) = 0x38.
+struct E {{ int d[14]; }};
+struct It {{ E* p; It& operator+=(int n); }};
+
+// FUNCTION: {a}
+It& It::operator+=(int n) {{ p += n; return *this; }}
+'''
+
+
+def gen_I41(a):
+    if not fixed(fbytes(a), '8b442404d901d918d94104d95804d94108d95808d9410cd9580cc20400'): return None
+    return f'''// STATUS: MATCH (gen_clusters: I41)
+// `V Get() const {{ V r; r.x = x; ...; return r; }}` - V has a user ctor (hidden pointer), x87 float copies.
+struct V {{ float x, y, z, w; V() {{}} }};
+struct X {{ float x, y, z, w; V Get() const; }};
+
+// FUNCTION: {a}
+V X::Get() const {{ V r; r.x = x; r.y = y; r.z = z; r.w = w; return r; }}
+'''
+
+
+def gen_I42(a):
+    if not fixed(fbytes(a), '56e8........8b4c24088bf08b44240c50518bcee8........8bc65ec3'): return None
+    return f'''// STATUS: MATCH (gen_clusters: I42)
+// `X* F(a, b) {{ X* p = G(); p->Init(a, b); return p; }}`.
+struct X {{ void Init(int a, int b); }};
+X* G();
+
+// FUNCTION: {a}
+X* F_{a}(int a, int b) {{ X* p = G(); p->Init(a, b); return p; }}
+'''
+
+
+def gen_I43(a):
+    b = fbytes(a); c = Bytes(b)
+    if not c.eat('8b442404 8b10 8911'): return None
+    offs = [0]
+    while True:
+        if c.eat('8b50'):
+            d = c.byte()
+            if not c.eat(f'8951{d:02x}'): return None
+            offs.append(d); continue
+        break
+    if not c.eat('8b40'): return None
+    d = c.byte()
+    if not (c.eat(f'8941{d:02x}') and c.eat('c20400') and c.done()): return None
+    offs.append(d)
+    if any(o % 4 or o >= 0x80 for o in offs) or offs != sorted(set(offs)): return None
+    lay = pad_struct([(o, 4, f'int f_{o:x};') for o in offs])
+    asg = ' '.join(f'f_{o:x} = o.f_{o:x};' for o in offs)
+    return f'''// STATUS: MATCH (gen_clusters: I43)
+// member-by-member assignment `void Set(const X& o) {{ ... }}` (dword copies through edx, the last through eax).
+struct X {{
+{lay}
+    void Set(const X& o);
+}};
+
+// FUNCTION: {a}
+void X::Set(const X& o) {{ {asg} }}
+'''
+
+
+def gen_I44(a):
+    if not fixed(fbytes(a), '8b44240856508bf1e8........3b46088b4424080f9ec188085ec20800'): return None
+    return f'''// STATUS: MATCH (gen_clusters: I44)
+// Havok `hkBool F(int k) {{ return Find(k) <= m; }}` (hkBool with a user ctor -> hidden pointer).
+struct hkBool {{ char m_bool; hkBool(bool b) {{ m_bool = (char)b; }} }};
+struct X {{ int a, b, m; int Find(int k); hkBool F(int k); }};
+
+// FUNCTION: {a}
+hkBool X::F(int k) {{ return Find(k) <= m; }}
+'''
+
+
+def gen_I46(a):
+    if not fixed(fbytes(a), '8b410485c07507b8ffff0080eb0eff742408ff74240850e8........c20800') or not lib_flags(a):
+        return None
+    return f'''// STATUS: MATCH (gen_clusters: I46)
+{lib_flags(a)}// /O1 `if (!p) return E_UNEXPECTED; return G(p, a, b);` (stdcall G).
+long __stdcall G(void* p, int a, int b);
+struct X {{ int f0; void* p; long F(int a, int b); }};
+
+// FUNCTION: {a}
+long X::F(int a, int b) {{ if (!p) return 0x8000ffff; return G(p, a, b); }}
+'''
+
+
+def gen_I47(a):
+    if not fixed(fbytes(a), '834104ff8b41048b098b542404568b34c18934d18b44c1048944d1045ec20400'): return None
+    return f'''// STATUS: MATCH (gen_clusters: I47)
+// hkArray<T>::removeAt(i) for an 8-byte T: `m_data[i] = m_data[--m_size];`.
+struct E {{ int a, b; }};
+struct hkArray {{ E* m_data; int m_size; int m_capacityAndFlags; void removeAt(int i); }};
+
+// FUNCTION: {a}
+void hkArray::removeAt(int i) {{ m_data[i] = m_data[--m_size]; }}
+'''
+
+
+def gen_I48(a):
+    m = grab(fbytes(a), '807940007407 d981{f1:d} c3 807941007407 d981{f2:d} c3 d981{f0:d} c3')
+    if m is None: return None
+    offs = {m['f0'], m['f1'], m['f2']}
+    if len(offs) != 3 or any(o % 4 or o < 0x80 for o in offs): return None
+    lay = pad_struct([(0x40, 1, 'char a;'), (0x41, 1, 'char b;'), (m['f0'], 4, 'float f0;'),
+                      (m['f1'], 4, 'float f1;'), (m['f2'], 4, 'float f2;')])
+    if lay is None: return None
+    return f'''// STATUS: MATCH (gen_clusters: I48)
+// `float Get() {{ if (a) return f1; if (b) return f2; return f0; }}`.
+struct X {{
+{lay}
+    float Get();
+}};
+
+// FUNCTION: {a}
+float X::Get() {{ if (a) return f1; if (b) return f2; return f0; }}
+'''
+
+
+def gen_I49(a):
+    m = grab(fbytes(a), 'a1{g:x} 8b4c2408 8b54240c 894808 8b4c2404 c74004{k:d} 89500c 894810 c3')
+    if m is None: return None
+    return f'''// STATUS: MATCH (gen_clusters: I49)
+// fill the global message block: s = g_s; s->f8 = b; s->f4 = {hx(m['k'])}; s->fc = c; s->f10 = a.
+struct S {{ int f0; int f4; int f8; int fc; int f10; }};
+extern S* g_s_{m['g']:x};
+
+// FUNCTION: {a}
+void F_{a}(int a, int b, int c) {{ S* s = g_s_{m['g']:x}; s->f8 = b; s->f4 = {value_src('dword', m['k'])}; s->fc = c; s->f10 = a; }}
+'''
+
+
+def gen_I50(a):
+    b = fbytes(a)
+    m = grab(b, '837904026a{k:b}750d8b44240850e8{t1:x}c204008b54240852e8{t2:x}c20400')
+    sig, call = 'int a', 'a'
+    if m is None:
+        m = grab(b, '837904026a{k:b}750d8b44240c50e8{t1:x}c208008b54240c52e8{t2:x}c20800')
+        sig = 'int u, int a'
+    if m is None or m['k'] >= 0x80: return None
+    return f'''// STATUS: MATCH (gen_clusters: I50)
+// `if (m == 2) G1(a, {m['k']}); else G2(a, {m['k']});` (thiscall callees, the constant push is hoisted above the jne).
+struct X {{ int f0; int m; void G1(int a, int b); void G2(int a, int b); void F({sig}); }};
+
+// FUNCTION: {a}
+void X::F({sig}) {{ if (m == 2) G1(a, {m['k']}); else G2(a, {m['k']}); }}
+'''
+
+
+def gen_I53(a):
+    b = fbytes(a)
+    tail = '6689088b4c24{o:b}668b5102668950028b51048950048b4908894808c20800'
+    m = grab(b, '8bc1668b4c2404' + tail)
+    if m is not None and m['o'] == 8: sig = 'short a, const X& o'
+    else:
+        m = grab(b, '8bc1668b4c2408' + tail)
+        if m is None or m['o'] != 4: return None
+        sig = 'const X& o, short a'
+    return f'''// STATUS: MATCH (gen_clusters: I53)
+// `X({sig}) : w0(a), w2(o.w2), d4(o.d4), d8(o.d8) {{}}`.
+struct X {{ short w0; short w2; int d4; int d8; X({sig}); }};
+
+// FUNCTION: {a}
+X::X({sig}) : w0(a), w2(o.w2), d4(o.d4), d8(o.d8) {{}}
+'''
+
+
+def gen_I54(a):
+    b = fbytes(a)
+    m = grab(b, '8b442408 d940{o:b} 8b4c240c d941{o2:b} ded9dfe0f6c4418b4424047507b1018808c20c0032c98808c20c00')
+    cdecl = False
+    if m is None:
+        m = grab(b, '8b442408 d940{o:b} 8b4c240c d941{o2:b} ded9dfe0f6c4418b4424047505b1018808c332c98808c3')
+        cdecl = True
+    if m is None or m['o'] != m['o2'] or m['o'] % 4 or m['o'] >= 0x80: return None
+    pad = f'char pad[0x{m["o"]:x}]; ' if m['o'] else ''
+    if cdecl:
+        decl, defn = '', f'hkBool Less_{a}(const T& a, const T& b)'
+    else:
+        decl, defn = 'struct C { hkBool operator()(const T& a, const T& b) const; };\n', \
+            'hkBool C::operator()(const T& a, const T& b) const'
+    return f'''// STATUS: MATCH (gen_clusters: I54)
+// FLAGS: /O2 /Gy /EHsc
+// Havok sort comparator `return a.f < b.f;` returning hkBool (user ctor -> hidden pointer), x87 compare.
+struct hkBool {{ char m_bool; hkBool(bool b) {{ m_bool = (char)b; }} }};
+struct T {{ {pad}float f; }};
+{decl}
+// FUNCTION: {a}
+{defn} {{ return a.f < b.f; }}
+'''
+
+
+def gen_I55(a):
+    b = fbytes(a)
+    m = grab(b, '8b44240c 8338{k:b} 7407 b857000780 eb12 ff7004 ff74240c e8{t1:x} 50 e8{t2:x} c20c00')
+    ret0 = False
+    if m is None:
+        m = grab(b, '8b44240c 8338{k:b} 7407 b857000780 eb14 ff7004 ff74240c e8{t1:x} 50 e8{t2:x} 33c0 c20c00')
+        ret0 = True
+    if m is None or m['k'] >= 0x80 or not lib_flags(a): return None
+    body = 'G2(G1(a2, p->v)); return 0;' if ret0 else 'return G2(G1(a2, p->v));'
+    return f'''// STATUS: MATCH (gen_clusters: I55)
+{lib_flags(a)}// /O1 stdcall `if (p->type != {m['k']}) return E_INVALIDARG; {body}`.
+struct P {{ int type; int v; }};
+long __stdcall G1(int a, int b);
+long __stdcall G2(long r);
+
+// FUNCTION: {a}
+long __stdcall F_{a}(int a1, int a2, P* p) {{ if (p->type != {m['k']}) return 0x80070057; {body} }}
+'''
+
+
+def gen_I56(a):
+    b = fbytes(a)
+    pre = '56578b7c240c8bf18d47{cs:b}c746040000000050893eff15{imp:x}8b4f04'
+    m = grab(b, pre + '8b115f8956048bc65ec20400')
+    deref = True
+    if m is None:
+        m = grab(b, pre + '5f894e048bc65ec20400'); deref = False
+    if m is None or iat_name(m['imp']) != 'EnterCriticalSection' or m['cs'] < 8 or m['cs'] % 4 or m['cs'] >= 0x80:
+        return None
+    pad = f' int pad[{(m["cs"] - 8) // 4}];' if m['cs'] > 8 else ''
+    ptype, val = ('int*', '*q->p') if deref else ('int', 'q->p')
+    return f'''// STATUS: MATCH (gen_clusters: I56)
+// lock guard / iterator ctor: `{{ v = 0 (ref form, stored first); y = q; EnterCriticalSection(&q->cs); v = {val}; }}`.
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
+struct Y {{ int a; {ptype} p;{pad} int cs[6]; }};
+struct X {{ Y* y; int v; X(Y* y); }};
+
+// FUNCTION: {a}
+X::X(Y* q) {{ {{ int& r = v; r = 0; }} y = q; EnterCriticalSection(q->cs); v = {val}; }}
+'''
+
+
+def gen_I57(a):
+    """stores before the vptr: dword zero (ecx), dword imm, byte zero (cl); then the two args after the vptr"""
+    b = fbytes(a); c = Bytes(b)
+    if not c.eat('8b542404 8bc1 33c9'): return None
+    st = []
+    while True:
+        if c.eat('8948'): st.append((c.byte(), 'int', '0', False)); continue
+        if c.eat('8848'): st.append((c.byte(), 'char', '0', False)); continue
+        if c.eat('c740'):
+            o = c.byte(); st.append((o, 'int', value_src('dword', c.dword()), True)); continue
+        break
+    if not c.eat('8b4c2408 c700'): return None
+    c.dword()
+    if not c.eat('8948'): return None
+    o1 = c.byte()
+    if not c.eat('8950'): return None
+    o2 = c.byte()
+    if not (c.eat('c20800') and c.done()) or not st or o2 != o1 + 4: return None
+    offs = [s[0] for s in st] + [o1, o2]
+    if len(set(offs)) != len(offs) or min(offs) < 4 or max(offs) >= 0x80: return None
+    fields = [(o, 1 if t == 'char' else 4, f'{t} f_{o:x};') for o, t, _, _ in st]
+    if any(o % 4 for o, t, _, _ in st if t == 'int') or o1 % 4: return None
+    mid = pad_struct([(o - 4, s, d) for o, s, d in fields], indent='    ')
+    if mid is None or o1 < max(o + (1 if t == 'char' else 4) for o, t, _, _ in st): return None
+    end_m = max(o + (1 if t == 'char' else 4) for o, t, _, _ in st)
+    gap = o1 - ((end_m + 3) // 4 * 4)
+    dpad = f' char dpad[0x{gap:x}];' if gap else ''
+    body = ' '.join((f'{{ {t}& r = f_{o:x}; r = {v}; }}' if ref else f'f_{o:x} = {v};') for o, t, v, ref in st)
+    return f'''// STATUS: MATCH (gen_clusters: I57)
+// derived ctor `D(int x, int y) : d0(y), d1(x)` over a __declspec(novtable) middle class whose ctor body sets the
+// members stored before the vptr (asm order; the non-zero immediate in the ref form keeps the xor on top).
+struct __declspec(novtable) M {{
+    virtual void f();
+{mid}
+    M() {{ {body} }}
+}};
+struct D : M {{{dpad} int d0; int d1; D(int x, int y); }};
+
+// FUNCTION: {a}
+D::D(int x, int y) : d0(y), d1(x) {{}}
+'''
+
+
+def gen_I58(a):
+    m = grab(fbytes(a), '568b7424088b068b50{o:b}578b7c24106a{n:b}578bceffd283c7{n2:b}5756e8{t:x}83c4085f8bc65ec3')
+    if m is None or m['o'] % 4 or m['n'] != m['n2'] or m['n'] >= 0x80: return None
+    k = m['o'] // 4
+    return f'''// STATUS: MATCH (gen_clusters: I58)
+// `X* F(X* x, int y) {{ x->v{k}(y, {m['n']}); G(x, y + {m['n']}); return x; }}`.
+struct X {{ {vslots(k, 'int a, int n')} }};
+void G(X* x, int y);
+
+// FUNCTION: {a}
+X* F_{a}(X* x, int y) {{ x->v{k}(y, {m['n']}); G(x, y + {m['n']}); return x; }}
+'''
+
+
+def gen_I59(a):
+    if not fixed(fbytes(a), '0fb7510433c085d2567e168b7424088b368b093931740d83c00183c1043bc27cf283c8ff5ec20400'):
+        return None
+    return f'''// STATUS: MATCH (gen_clusters: I59)
+// indexOf with an unsigned short size: `for (i = 0; i < m_size; i++) if (m_data[i] == k) return i; return -1;`.
+struct A {{ int* m_data; unsigned short m_size; int indexOf(const int& k) const; }};
+
+// FUNCTION: {a}
+int A::indexOf(const int& k) const {{ for (int i = 0; i < m_size; i++) if (m_data[i] == k) return i; return -1; }}
+'''
+
+
+def gen_I60(a):
+    if not fixed(fbytes(a), '8b4c240c83c1ff781e8b542408568b7424088d048e2bd68b3402893083e90183e80485c97df15ec3'):
+        return None
+    return f'''// STATUS: MATCH (gen_clusters: I60)
+// backward int copy by index: `for (int i = n - 1; i >= 0; i--) dst[i] = src[i];`.
+// FUNCTION: {a}
+void Copy_{a}(int* dst, const int* src, int n) {{ for (int i = n - 1; i >= 0; i--) dst[i] = src[i]; }}
+'''
+
+
+def gen_I61(a):
+    b = fbytes(a)
+    pre = '8b5424048bc18b0d{g:x}8948048b4c2408895008c7400c00000000c700{vt:x}'
+    for t, decl, arg in (('894810c20800', '', 'int y'),
+                         ('8b11895010c20800', 'struct P { int a; };\n', 'const P& y'),
+                         ('8b118950108b4904894814c20800', 'struct P { int a, b; };\n', 'const P& y')):
+        m = grab(b, pre + t)
+        if m is not None: break
+    if m is None: return None
+    dt = 'int' if arg == 'int y' else 'P'
+    return f'''// STATUS: MATCH (gen_clusters: I61)
+// derived ctor over a __declspec(novtable) middle class `M(x) : a(g), b(x), c(0)` (stores before the vptr), then
+// `d(y)` after it.
+extern int g_{m['g']:x};
+{decl}struct __declspec(novtable) M {{ virtual void f(); int a; int b; int c; M(int x) : a(g_{m['g']:x}), b(x), c(0) {{}} }};
+struct D : M {{ {dt} d; D(int x, {arg}); }};
+
+// FUNCTION: {a}
+D::D(int x, {arg}) : M(x), d(y) {{}}
+'''
+
+
+def gen_I63(a):
+    b = fbytes(a)
+    pre = '8b81e000000085c074118b4c24048bff394804740b8b0085c075f5'
+    m = grab(b, pre + '32c0c2040083c00874f68a4001c20400')
+    if m is not None: vt, rt, fld = 'char', 'char', 'a[1]'
+    else:
+        m = grab(b, pre + '33c0c2040083c00874f68b40{o:b}c20400')
+        if m is None or m['o'] % 4 or m['o'] >= 0x40: return None
+        vt, rt, fld = 'int', 'int', f'a[{m["o"] // 4}]'
+    return f'''// STATUS: MATCH (gen_clusters: I63)
+// Wwise list lookup: walk from m_head (+0xe0) for key k; `V* p = &n->v; if (!p) return 0; return p->{fld};`.
+struct V {{ {vt} a[16]; }};
+struct N {{ N* next; int key; V v; }};
+struct X {{ char pad[0xe0]; N* head; {rt} Get(int k); }};
+
+// FUNCTION: {a}
+{rt} X::Get(int k) {{ for (N* n = head; n; n = n->next) if (n->key == k) {{ V* p = &n->v; if (!p) return 0; return p->{fld}; }} return 0; }}
+'''
+
+
+def gen_I64(a):
+    if not fixed(fbytes(a), '8b44240885c08b4c24047e118d6424008b118b1283e80185c089117ff37d0ef7d883e8018b118b5204891175f4c3'):
+        return None
+    return f'''// STATUS: MATCH (gen_clusters: I64)
+// VS2005 bidirectional _Advance: `for (; 0 < off; --off) ++w; for (; off < 0; ++off) --w;` on a list iterator.
+struct Node {{ Node* next; Node* prev; }};
+struct It {{ Node* p; It& operator++() {{ p = p->next; return *this; }} It& operator--() {{ p = p->prev; return *this; }} }};
+
+// FUNCTION: {a}
+void Advance_{a}(It& w, int off) {{ for (; 0 < off; --off) ++w; for (; off < 0; ++off) --w; }}
+'''
+
+
+def gen_I66(a):
+    m = grab(fbytes(a), '8b44240885c07421837c240c00741a8b8084000000c1e8{s:b}83e0{k:b}50ff742410e8{t:x}33c0eb05b857000780c20c00')
+    if m is None or m['k'] >= 0x80 or not lib_flags(a): return None
+    return f'''// STATUS: MATCH (gen_clusters: I66)
+{lib_flags(a)}// /O1 `if (!p || !q) return E_INVALIDARG; G(q, (p->f >> {m['s']}) & 0x{m['k']:x}); return 0;`.
+struct P {{ char pad[0x84]; unsigned f; }};
+void __stdcall G(int q, unsigned v);
+
+// FUNCTION: {a}
+long __stdcall F_{a}(int a, P* p, int q) {{ if (!p || !q) return 0x80070057; G(q, (p->f >> {m['s']}) & 0x{m['k']:x}); return 0; }}
+'''
+
+
+def gen_I69(a):
+    b = fbytes(a)
+    head = '538b1d{imp:x}56578b7c24108b0785c08bf18906740683c0fc50ffd3'
+    tail = '740683c0fc50ffd35f8bc65e5bc20400'
+    m = grab(b, head + '8b470485c0894604' + tail)
+    mid = ''
+    if m is None:
+        m = grab(b, head + 'd94704d95e048b470885c0894608' + tail); mid = 'f'
+    if m is None or iat_name(m['imp']) != 'InterlockedIncrement': return None
+    decl = 'WS a; float f; WS b;' if mid else 'WS a; WS b;'
+    init = 'a(o.a), f(o.f), b(o.b)' if mid else 'a(o.a), b(o.b)'
+    return f'''// STATUS: MATCH (gen_clusters: I69)
+// user copy ctor of a struct with two refcounted strings{' and a float' if mid else ''} (InterlockedIncrement kept in ebx).
+{WS_INC}
+struct X {{ {decl} X(const X& o); }};
+
+// FUNCTION: {a}
+X::X(const X& o) : {init} {{}}
+'''
+
+
+def gen_I72(a):
+    if not fixed(fbytes(a), '8b44240856578b7c240c5057e8........83f8ff740d8b8f740200008d34c185f675075f33c05ec20c00'
+                            '8b54241452578bcee8........5f8bc65ec20c00'):
+        return None
+    return f'''// STATUS: MATCH (gen_clusters: I72)
+// `int i = Find(c, k); E* p = (i == -1) ? 0 : &c->arr[i]; if (!p) return 0; p->Init(c, z); return p;` (stdcall).
+struct E {{ int a, b; void Init(void* c, int z); }};
+struct C {{ char pad[0x274]; E* arr; }};
+int __stdcall Find(C* c, int k);
+
+// FUNCTION: {a}
+E* __stdcall F_{a}(C* c, int k, int z) {{ int i = Find(c, k); E* p = (i == -1) ? 0 : &c->arr[i]; if (!p) return 0; p->Init(c, z); return p; }}
+'''
+
+
+def gen_I73(a):
+    m = grab(fbytes(a), '8b4c2404 83c1{o:b} e9{t:x}')
+    if m is None or m['o'] >= 0x80 or m['o'] == 0: return None
+    return f'''// STATUS: MATCH (gen_clusters: I73)
+// cdecl `void F(X* p) {{ p->m.G(); }}` (member at +0x{m['o']:x}, thiscall tail jmp).
+struct M {{ void G(); }};
+struct X {{ char pad[0x{m['o']:x}]; M m; }};
+
+// FUNCTION: {a}
+void F_{a}(X* p) {{ p->m.G(); }}
+'''
+
+
+def gen_I74(a):
+    if not fixed(fbytes(a), 'f30f104424048bc1f30f1100c20400'): return None
+    return f'''// STATUS: MATCH (gen_clusters: I74)
+// `X& Set(float v) {{ x = v; return *this; }}` (float parameter -> movss).
+struct X {{ float x; X& Set(float v); }};
+
+// FUNCTION: {a}
+X& X::Set(float v) {{ x = v; return *this; }}
+'''
+
+
+def gen_I75(a):
+    if not fixed(fbytes(a), 'd944240451d91c2451e8........c20400'): return None
+    return f'''// STATUS: MATCH (gen_clusters: I75)
+{lib_flags(a)}// thiscall `void F(float v) {{ G(this, v); }}` (stdcall G; the float is pushed with fld/fstp).
+void __stdcall G(void* p, float v);
+struct X {{ void F(float v); }};
+
+// FUNCTION: {a}
+void X::F(float v) {{ G(this, v); }}
+'''
+
+
+def gen_I77(a):
+    m = grab(fbytes(a), 'f20f10442404 f20f1181{o:d} c20800')
+    if m is None or m['o'] < 0x80 or m['o'] % 4: return None
+    return f'''// STATUS: MATCH (gen_clusters: I77)
+// `void Set(double v) {{ d = v; }}` (double parameter -> movsd).
+struct X {{ char pad[0x{m['o']:x}]; double d; void Set(double v); }};
+
+// FUNCTION: {a}
+void X::Set(double v) {{ d = v; }}
+'''
+
+
+def gen_I78(a):
+    m = grab(fbytes(a), '8b442404 83c0{o:b} 50 ff15{imp:x} c20400')
+    if m is None or m['o'] >= 0x80 or m['o'] % 4 or not lib_flags(a): return None
+    name = iat_name(m['imp'])
+    if name not in ('InterlockedIncrement', 'InterlockedDecrement'): return None
+    return f'''// STATUS: MATCH (gen_clusters: I78)
+{lib_flags(a)}// /O1 stdcall `return {name}(&p->r);` (count at +0x{m['o']:x}).
+extern "C" __declspec(dllimport) long __stdcall {name}(long volatile*);
+struct X {{ char pad[0x{m['o']:x}]; long r; }};
+
+// FUNCTION: {a}
+long __stdcall F_{a}(X* p) {{ return {name}(&p->r); }}
+'''
+
+
+def gen_I79(a):
+    m = grab(fbytes(a), '8b442404 8981{d:d} c681{f:d}{v:b} c20400')
+    if m is None or m['d'] < 0x80 or m['f'] < 0x80 or m['d'] % 4: return None
+    lay = pad_struct([(m['d'], 4, 'int v;'), (m['f'], 1, 'char f;')])
+    if lay is None: return None
+    return f'''// STATUS: MATCH (gen_clusters: I79)
+// setter `v = a; f = {value_src('byte', m['v'])};` (dirty-flag style).
+struct X {{
+{lay}
+    void Set(int a);
+}};
+
+// FUNCTION: {a}
+void X::Set(int a) {{ v = a; f = {value_src('byte', m['v'])}; }}
+'''
+
+
+def gen_I80(a):
+    m = grab(fbytes(a), '8b442404 c640{o:b}00 8301ff 8b11 89449104 c20400')
+    if m is None or m['o'] >= 0x80: return None
+    pad = f'char pad[0x{m["o"]:x}]; ' if m['o'] else ''
+    return f'''// STATUS: MATCH (gen_clusters: I80)
+// free-list push from the top: `e->f = 0; arr[--n] = e;`.
+struct E {{ {pad}char f; }};
+struct X {{ int n; E* arr[8]; void Push(E* e); }};
+
+// FUNCTION: {a}
+void X::Push(E* e) {{ e->f = 0; arr[--n] = e; }}
+'''
+
+
+GENS_I = {f'I{i:02d}': globals().get(f'gen_I{i:02d}', gen_none) for i in range(1, 81)}
+GENS.update(GENS_I)
+
 
 
 def main():

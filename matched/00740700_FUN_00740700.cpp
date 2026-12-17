@@ -1,0 +1,7 @@
+// STATUS: MATCH (gen_clusters: I58)
+// `X* F(X* x, int y) { x->v7(y, 8); G(x, y + 8); return x; }`.
+struct X { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(int a, int n); };
+void G(X* x, int y);
+
+// FUNCTION: 00740700
+X* F_00740700(X* x, int y) { x->v7(y, 8); G(x, y + 8); return x; }

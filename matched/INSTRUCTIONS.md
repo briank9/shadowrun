@@ -1620,3 +1620,11 @@ Round 6 (H01-H60, 306 more + 4 partial upgrades). Lessons:
 - A pointer argument loaded before the loop-count test: the source copied it to a local first (`double* q = p;`).
 - Ctor with a 2-arg base and vptr first: `xor eax,eax` stays above the vptr store only if one body store is plain.
 - Havok class with a second polymorphic base: hkBaseObject's inline vptr store is dropped, the second base's kept.
+Round 7 (I01-I80, 250 more + 1 upgrade). Lessons:
+- A member stored first, before an earlier member and a call: ref form `{ int& r = v; r = 0; }` ahead of the rest.
+- `T Get() const` loading the out pointer before the first member load = by-value return of a type with a user
+  ctor (hidden pointer); a `V& out` param loads it after.
+- `push ecx; mov [esp+4],0` in a function returning a copy = the returned class has a non-trivial dtor (EH flag).
+- Dtor of `D : B1, B2`: a B2 vptr store appears only if B2 has a user inline dtor.
+- `{0, 0x80000000}` store pairs are member structs with inline ctors.
+- VS2005 vector::erase(first,last) calls a 3-arg copy only when the element has a user operator=.
