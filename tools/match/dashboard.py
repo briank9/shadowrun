@@ -72,10 +72,10 @@ def history_svg(rows, path):
     pts = [(x(t), y(v)) for t, v, _ in rows]
     line = ' '.join(f'{a:.1f},{b:.1f}' for a, b in pts)
     o.append('<linearGradient id="area" x1="0" y1="0" x2="0" y2="1">'
-             f'<stop offset="0" stop-color="{C["cyan"]}" stop-opacity=".5"/><stop offset=".7" stop-color="{C["violet"]}" stop-opacity=".12"/>'
-             f'<stop offset="1" stop-color="{C["violet"]}" stop-opacity="0"/></linearGradient>'
-             '<linearGradient id="stroke" x1="0" x2="1"><stop offset="0" stop-color="#8b3dff"/>'
-             f'<stop offset=".5" stop-color="{C["blue"]}"/><stop offset="1" stop-color="{C["cyan"]}"/></linearGradient>'
+             f'<stop offset="0" stop-color="{C["cyan"]}" stop-opacity=".45"/><stop offset=".7" stop-color="{C["cyan"]}" stop-opacity=".08"/>'
+             f'<stop offset="1" stop-color="{C["cyan"]}" stop-opacity="0"/></linearGradient>'
+             f'<linearGradient id="stroke" x1="0" x2="1"><stop offset="0" stop-color="{C["pink"]}"/>'
+             f'<stop offset=".5" stop-color="{C["amber"]}"/><stop offset="1" stop-color="{C["cyan"]}"/></linearGradient>'
              f'<polygon points="{pts[0][0]:.1f},{H - B} {line} {pts[-1][0]:.1f},{H - B}" fill="url(#area)"/>'
              f'<polyline points="{line}" fill="none" stroke="url(#stroke)" stroke-width="2.5" stroke-linejoin="round" filter="url(#glow)"/>')
     ex, ey = pts[-1]
@@ -107,7 +107,7 @@ def sizes_svg(stats, path):
                  + neon_bar(bx, yy + 3, bw, 14, pct, grad, shine=False) +
                  f'<text x="{bx + bw + 20}" y="{yy + 15}" font-size="16" font-weight="800" fill="{col}">{pct:.1f}%</text>'
                  f'<text x="{W - 30}" y="{yy + 15}" class="dim" font-size="11" text-anchor="end">{d:,} / {t:,}</text>')
-    o.append(f'<text x="30" y="{H - 22}" class="dim" font-size="10" letter-spacing=".5"><tspan fill="{C["cyan"]}">$</tspan> '
+    o.append(f'<text x="30" y="{H - 22}" class="dim" font-size="10" letter-spacing=".5"><tspan fill="{C["cyan"]}">//</tspan> '
              'bar = share of the functions in each size bucket that match 100%.</text></svg>\n')
     open(path, 'w').write(''.join(o))
 
@@ -134,32 +134,43 @@ def contributors(done_files):
             e = out.setdefault(w, [0, 0]); e[0] += 1; e[1] += size
     return out
 
+def health_bar(x, y, w, h, pct):
+    """the in-game HUD health bar: a tall dark frame with a rust outline, filled green from the bottom"""
+    fh = max(h * pct / 100.0, 3)
+    return (f'<rect x="{x - 3}" y="{y - 3}" width="{w + 6}" height="{h + 6}" rx="2" fill="{C["rust"]}" stroke="{C["orange"]}" stroke-width="1.2"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#081008"/>'
+            f'<rect x="{x}" y="{y + h - fh:.1f}" width="{w}" height="{fh:.1f}" fill="url(#hp)" filter="url(#glow)"/>'
+            f'<rect x="{x}" y="{y + h - fh:.1f}" width="{w}" height="{fh:.1f}" fill="url(#hpseg)"/>'
+            f'<rect x="{x + 2}" y="{y + h - fh:.1f}" width="3" height="{fh:.1f}" fill="#fff" opacity=".18"/>')
+
 def contributors_svg(stats, path, top=10):
-    """ranked neon bars: stats = {name: [functions, bytes]}"""
+    """top contributors as a row of HUD health bars: stats = {name: [functions, bytes]}"""
     rows = sorted(stats.items(), key=lambda kv: -kv[1][0])[:top]
     if not rows: return
-    W, rh = 880, 40
-    H = 84 + rh * len(rows) + 30
+    W, H = 880, 330
     mx = rows[0][1][0]
     tot = sum(v[0] for v in stats.values())
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
          'aria-label="Biggest contributors">', card_style(H), card_defs(W, H),
+         '<defs><linearGradient id="hp" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1f6b22"/>'
+         f'<stop offset="1" stop-color="{C["lime"]}"/></linearGradient>'
+         '<pattern id="hpseg" width="10" height="7" patternUnits="userSpaceOnUse"><rect y="6" width="10" height="1" fill="#000" opacity=".45"/></pattern></defs>',
          card_header(W, 'TOP CONTRIBUTORS', 'FUNCTIONS MATCHED  ·  CODE BYTES')]
-    bx, bw = 200, 360
-    medal = [C['amber'] if 'amber' in C else '#ffb02e', C['cyan'], C['pink']]
+    medal = [C['amber'], C['cyan'], C['pink']]
+    step = (W - 60) / len(rows)
+    by, bh = 112, 136
     for i, (name, (nfun, nby)) in enumerate(rows):
-        yy = 84 + i * rh
-        grad = 'gf' if i % 2 == 0 else 'gb'
-        col = medal[i] if i < 3 else C['cyan'] if grad == 'gf' else C['pink']
-        nm = name if len(name) <= 16 else name[:15] + '…'
+        cx = 30 + step * (i + .5)
+        col = medal[i] if i < 3 else C['txt']
+        nm = name if len(name) <= 11 else name[:10] + '…'
         nm = nm.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
-        o.append(f'<text x="30" y="{yy + 15}" font-size="14" font-weight="800" fill="{col}">#{i + 1}</text>'
-                 f'<text x="70" y="{yy + 15}" class="txt" font-size="14" font-weight="700">{nm}</text>'
-                 + neon_bar(bx, yy + 3, bw, 14, max(100.0 * nfun / mx, 2.0), grad, shine=False) +
-                 f'<text x="{bx + bw + 16}" y="{yy + 16}" font-size="16" font-weight="800" fill="{col}">{nfun:,}</text>'
-                 f'<text x="{W - 30}" y="{yy + 15}" class="dim" font-size="11" text-anchor="end">{nby:,} B · {100.0 * nfun / tot:.1f}%</text>')
-    o.append(f'<text x="30" y="{H - 22}" class="dim" font-size="10" letter-spacing=".5"><tspan fill="{C["cyan"]}">$</tspan> '
-             'each matched function is credited to the git author of the commit that made it match.</text></svg>\n')
+        o.append(f'<text x="{cx:.1f}" y="94" font-size="13" fill="{col}" text-anchor="middle">#{i + 1}  '
+                 f'<tspan class="txt">{nfun:,}</tspan></text>'
+                 + health_bar(cx - 11, by, 22, bh, max(100.0 * (nfun / mx) ** .5, 3.0)) +
+                 f'<text x="{cx:.1f}" y="{by + bh + 26}" class="txt" font-size="12" text-anchor="middle">{nm}</text>'
+                 f'<text x="{cx:.1f}" y="{by + bh + 42}" class="dim" font-size="10" text-anchor="middle">{100.0 * nfun / tot:.1f}%  ·  {nby / 1024:,.0f} KB</text>')
+    o.append(f'<text x="30" y="{H - 22}" class="dim" font-size="10" letter-spacing=".5"><tspan fill="{C["cyan"]}">//</tspan> '
+             'each matched function is credited to the git author of the commit that made it match. bar fill: square root of the share of #1.</text></svg>\n')
     open(path, 'w').write(''.join(o))
 
 def main():
