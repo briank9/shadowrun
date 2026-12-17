@@ -1,4 +1,4 @@
-// STATUS: 98.2% only scheduling: original loads full.s for its dtor test before the c->flag and first stores
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
@@ -29,7 +29,7 @@ struct WS {
 struct FS {
     char* s;
     FS() : s(0) {}
-    FS& operator=(const WS& o);
+    __declspec(noalias) FS& operator=(const WS& o);
     ~FS() {
         char* t = s;
         if (t) {
@@ -39,7 +39,7 @@ struct FS {
         }
     }
 };
-void String_FormatVarArgs(FS* str, const char* fmt, ...);
+__declspec(noalias) void String_FormatVarArgs(FS* str, const char* fmt, ...);
 
 struct CSLock {
     int cs[6];
@@ -56,7 +56,7 @@ struct Node {
     char pad_9[3];
     char name[0x20];
     char path[0x48];
-    Node(const FS& path, const WS& name) throw();
+    __declspec(noalias) Node(const FS& path, const WS& name) throw();
     static void* operator new(unsigned int size) {
         void* p = Mem_AllocWithTlsHeap(size, DAT_011e86e8);
         if (p == 0) throw std::bad_alloc();

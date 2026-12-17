@@ -1,0 +1,3 @@
+004a8a20	100.0	300	2	/Od /Ob1 /EHsc	improved from 98.1%: MATCH - class operator new with two named locals (unsigned n = size; void* h = g_heap;) adds the 2 missing dead /Ob1 temps (sister 004a8880 fix)
+00723740	100.0	900	9	default	improved from 98.1%: MATCH - J_(arg) join in p->Set(frame, J_(arg)) plus the log calls written directly (Log_FormatMessage(ch, fmt, la, lb, p->arg, p->frame)) instead of the forceinline LogUpd(const Packet&) wrapper; knobs alone no gain
+006e26f0	99.0	1500	24	default	improved from 98.1%: knobs pin on the random index store `{ int& q = i; q = Rand_LaggedFibonacci() % count; }`; vel.x row SSE2 cvt order/addsd dest still differs (~145 sink variants: leaf Pads, operand orders, pin/named/volatile/barrier, inherited store order)

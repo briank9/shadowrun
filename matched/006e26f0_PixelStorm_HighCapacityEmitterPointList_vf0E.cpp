@@ -1,4 +1,4 @@
-// STATUS: 98.1% velocity x/z SSE2 operand scheduling differs (cvtps2pd order / addsd dest; commutative-xmm family). Second handle uses Resolve2 with a volatile handle re-read (mid order).
+// STATUS: 99.0% only the vel.x row (first block after the local/else join) differs: cvtps2pd order + addsd dest (commutative-xmm family; leaf Pads, operand orders, pin/named/volatile/barrier forms, inherited store order all tried). Pinned `i` store `{ int& q = i; q = ...; }` (knobs) fixed the handle-load rows. Second handle uses Resolve2 with a volatile handle re-read (mid order).
 int Rand_LaggedFibonacci();                 // 0x6e6090
 extern const float g_randScale;             // 0x1942798
 inline float Rand01() { return (float)(Rand_LaggedFibonacci() & 0xffffff) * g_randScale; }
@@ -128,7 +128,7 @@ void HighCapacityEmitterPointList::vf0E(const Frame* f, float t, const Params* p
   EmitterState* state = reinterpret_cast<EmitterState*>(Resolve2(h.h));
   if (!state) return;
   int i;
-  if (!sequential) i = Rand_LaggedFibonacci() % count;
+  if (!sequential) { int& q = i; q = Rand_LaggedFibonacci() % count; }
   else {
     if (++state->current == count) state->current = 0;
     i = state->current;

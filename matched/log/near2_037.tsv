@@ -1,0 +1,3 @@
+006f7cc0	100.0	457	12	default	improved from 98.2%: Rect* o = J_(out) first + in->w read before the x copy (sink over load/store orders x join sites)
+004725d0	100.0	117	8	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 98.2%: __declspec(noalias) on the Node ctor + String_FormatVarArgs + FS::operator= (all 3 callees taking &full) lets the full.s dtor load pass the c->flag store
+0091c5b0	98.3	439	3	default	unchanged: knobs (406 variants: join/pad/pin/vol singles+pairs) and a 4096-variant sink over the 4 pos.Offset calls (4 Offset body forms x arg swap each) all stay 98.3; later 3 Offsets still swap cvtps2pd/addsd xmm roles vs the first; real size 2292 incl. switch table

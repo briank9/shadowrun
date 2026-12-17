@@ -1,4 +1,4 @@
-// STATUS: 98.0% only the load order of x (edx) and tx (ecx) before the GetCellIndex call is swapped
+// STATUS: 99.0% x/tx in one local struct {tx,x} + named yy/xx sums: load order now right, only x (ecx) / tx (edx) register names swapped
 struct Cell {
     int f0, f4;
     int index;   // +0x08
@@ -22,10 +22,11 @@ struct Map {
 // FUNCTION: 005da810
 bool Map::NavigateNeighborCell(const Cell* from, Cell* to, int off, int dir)
 {
-    int tx, ty;
+    int ty;
+    struct { int tx; int x; } s;
     to->CopyFrom(from);
     int idx = from->index;
-    int x = idx % width;
+    s.x = idx % width;
     int layer = height * width;
     int z = idx / layer;
     int y = (idx % layer) / width;
@@ -35,9 +36,10 @@ bool Map::NavigateNeighborCell(const Cell* from, Cell* to, int off, int dir)
         z++;
     if (z >= 0 && z < depth) {
         int m = from->map;
-        tx = 0; ty = 0;
-        int tile = Grid_LookupTileFromOffset(m, off, &tx, &ty);
-        int cell = GetCellIndex(tx + x, z, ty + y);
+        s.tx = 0; ty = 0;
+        int tile = Grid_LookupTileFromOffset(m, off, &s.tx, &ty);
+        int yy = ty + y; int xx = s.tx + s.x;
+        int cell = GetCellIndex(xx, z, yy);
         if (cell != -1) {
             ApplyCommand(cell, tile, 0, to);
             return true;

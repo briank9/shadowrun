@@ -1,4 +1,4 @@
-// STATUS: 98.2% Lock and iterator stack offsets differ, and EBP/EDI are swapped during pass array growth.
+// STATUS: MATCH game Vec shape (Reserve(n, const int& keep) + int cap = arr.capacity; ResizeKeep(n, int keep) with early return) fixed EBP/EDI; lock+iterator in one local struct LG fixed the slots, the lock ctor also stores the CS pointer into the iterator slot (original dead store)
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -13,6 +13,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_S
 struct ScopedLock {
   _CRITICAL_SECTION* cs;
   ScopedLock(_CRITICAL_SECTION* c) { cs = c; EnterCriticalSection(c); }
+  ScopedLock(_CRITICAL_SECTION* c, _CRITICAL_SECTION** x) { cs = c; *x = c; EnterCriticalSection(c); }
   ~ScopedLock() { LeaveCriticalSection(cs); }
 };
 
@@ -27,6 +28,8 @@ struct IdIter {
     PassList* list;
     void* it;
     IdIter(PassList* l) : list(l), it(0) {}
+    IdIter() {}
+    __forceinline void Init(PassList* l) { list = l; it = 0; }
     void First();          // 0x4f78a0
     void Next();           // 0x4f7b00
     Pass* AdvanceValid();  // 0x4f7bb0
@@ -41,33 +44,31 @@ struct PassId {
         return *this;
     }
 };
-struct PassBuffer {
-    int size, reserved;
+struct PassArr {
     PassId* data;
     int capacity;
-    __forceinline void Resize(int n) {
-        if (n > reserved) reserved = n;
-        if (n > capacity) {
-            int newCap = reserved;
-            int oldSize = size;
-            if (newCap != capacity) {
-                if (newCap > 0) {
-                    PassId* nd = new (g_allocDesc) PassId[newCap];
-                    if (data) {
-                        int count = oldSize < capacity ? oldSize : capacity;
-                        while (count) { --count; nd[count] = data[count]; }
-                        delete[] data;
-                    }
-                    data = nd;
-                } else {
-                    delete[] data;
-                    data = 0;
-                }
-                capacity = newCap;
+    __forceinline void ResizeKeep(int n, int keep) {
+        if (n == capacity) return;
+        if (n > 0) {
+            PassId* nd = new (g_allocDesc) PassId[n];
+            if (data) {
+                int c = keep < capacity ? keep : capacity;
+                while (c) { --c; nd[c] = data[c]; }
+                delete[] data;
             }
+            data = nd;
+        } else {
+            delete[] data;
+            data = 0;
         }
-        size = n;
+        capacity = n;
     }
+};
+struct PassBuffer {
+    int size, reserved;
+    PassArr arr;
+    __forceinline void Reserve(int n, const int& keep) { if (n > reserved) reserved = n; int cap = arr.capacity; if (n > cap) arr.ResizeKeep(reserved, keep); }
+    __forceinline void Resize(int n) { Reserve(n, size); size = n; }
 };
 struct Record {
     int data[16];
@@ -129,20 +130,21 @@ struct Camera {
     void vf25(Output* out);                    // 0x542480
 };
 }
+struct LG { ScopedLock guard; IdIter it; LG(_CRITICAL_SECTION* c) : guard(c, (_CRITICAL_SECTION**)&it.list) {} };
 namespace sr {
 struct srMultipassCamera : Elemental::Camera {
     Params params;
     bool flags[8];
     PassList passes;
     void vf25(Output* out);
-    __forceinline void Gather(Output* out, PassList* list) {
-        IdIter it(list);
+    __forceinline void Gather(Output* out, PassList* list, IdIter& it) {
+        it.Init(list);
         it.First();
         int n = 0;
         Pass* p;
         while ((p = it.AdvanceValid()) != 0) {
             it.Next();
-            out->passes.data[n++] = p;
+            out->passes.arr.data[n++] = p;
         }
     }
 };
@@ -153,10 +155,10 @@ void srMultipassCamera::vf25(Output* out) {
     out->params = params;
     for (int i = 0; i < 8; ++i) out->flags[i] = flags[i];
     {
-        ScopedLock guard(&passes.cs);
+        LG lg(&passes.cs);
         PassList* list = &passes;
         out->passes.Resize(list->Count());
-        Gather(out, list);
+        Gather(out, list, lg.it);
     }
     out->value = g_config->value;
     out->records = g_config->records;
