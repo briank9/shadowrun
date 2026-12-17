@@ -1,0 +1,5 @@
+009a03b0	100.0	4	2	/O2 /Gy (1310)	call helper on two 12-byte member slots +0x8 and +0x14 (cl 13.10)
+009a8fe0	100.0	4	2	/O2 /Gy (1310)	sized scalar deleting dtor (size 0xac, cl 13.10)
+009ab2d0	100.0	4	2	/O2 /Gy (1310)	MI derived dtor resetting 2 vtables, destroying +0xac member, tail-calling Base::~Base (cl 13.10)
+009b23b0	100.0	4	2	/O2 /Gy (1310)	sized scalar deleting dtor (size 0xb8, cl 13.10)
+009a0b00	0.0	15	9	/O2 /Gy (1310)	best 68.6% (vtable store scheduled after xor/or); skipped

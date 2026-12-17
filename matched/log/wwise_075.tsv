@@ -1,0 +1,5 @@
+009bb760	100.0	4	2	/O2 /Gy (1310)	sized scalar deleting dtor (size 0xd8, cl 13.10)
+009be270	100.0	4	2	/O2 /Gy (1310)	sized scalar deleting dtor (size 0x148, cl 13.10)
+009bf220	100.0	4	2	/O2 /Gy (1310)	sized scalar deleting dtor (size 0x1a0, cl 13.10)
+009c7ad0	100.0	4	2	/O2 /Gy (1310)	copy 16-byte struct at +0xb4 into out reference (cl 13.10)
+009d9060	100.0	4	2	/O2 /Gy (1310)	non-virtual scalar deleting dtor calling DeleteCriticalSection at +0x24 (cl 13.10)

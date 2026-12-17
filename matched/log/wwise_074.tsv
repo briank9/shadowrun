@@ -1,0 +1,5 @@
+009b2990	100.0	4	2	/O2 /Gy (1310)	sized scalar deleting dtor (size 0xac, cl 13.10)
+009b5cc0	100.0	4	2	/O2 /Gy (1310)	sized scalar deleting dtor (size 0xbc, cl 13.10)
+009b7250	100.0	4	2	/O2 /Gy (1310)	sized scalar deleting dtor (size 0x88, cl 13.10)
+009b8dd0	100.0	4	2	/O2 /Gy (1310)	sized scalar deleting dtor (size 0xa0, cl 13.10)
+009b7220	0.0	15	9	/O2 /Gy (1310)	best 54.3% (vtable store scheduled after 3 zero stores); skipped
