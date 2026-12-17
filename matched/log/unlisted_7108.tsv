@@ -1,0 +1,5 @@
+007acb80	100.0	0	1	default	float: flag ? Helper(c,d,&out) : bit-xor of a,e via union
+007cc200	100.0	0	2	default	virtual calls on two globals (Call4 thiscall, Call76 with 76 dummy slots) then member call on arg
+00831490	100.0	0	2	default	ctor: base ctor, vptr, ref-form zero stores then two global copies
+0086f180	100.0	0	0	default	already matched (existing file); verified
+0089a9b0	100.0	0	0	default	already matched (existing file); verified

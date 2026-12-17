@@ -1,0 +1,5 @@
+0093d9b0	100.0	5	0	default	already matched (pre-existing file)
+00952140	100.0	200	1	/O2 /Gy /EHsc	bool local passed by address to thiscall, then conditional thiscall with the int ptr
+00959a20	84.9	600	6	/O2 /Gy /EHsc	3 float stores then vcall slot 55 with 2 int args; vtable load order vs last store not matched
+0096e350	100.0	400	4	/O2 /Gy /EHsc	bool from int-returning chain: `return f() ? true : false;` gives test/setne
+00978740	100.0	300	3	default (SSE2)	float cmp: write `if ((double)f4 < (double)f8)` for comisd operand order

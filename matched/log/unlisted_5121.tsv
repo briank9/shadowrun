@@ -1,0 +1,5 @@
+00939de0	100.0	60	2	default	placement new of Ent (vptr last, returns this)
+00939eb0	100.0	10	1	default	sister of 00939de0 (own class)
+00939f80	100.0	10	1	default	sister of 00939de0 (own class)
+0093a250	100.0	10	1	default	sister of 00939de0 (own class)
+0093a430	100.0	10	1	default	sister of 00939de0 (own class)

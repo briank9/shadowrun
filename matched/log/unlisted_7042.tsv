@@ -1,0 +1,5 @@
+006fa350	100.0	5	0	default	already matched (pre-existing file)
+0072a250	22.4	500	6	default (SSE2)	float a=f74; if a<=K1 a=K0; return f78/a: compare order and K1 literal (rodata float) not reproduced
+00737010	100.0	300	1	/O2 /Gy /EHsc	thiscall 2 args ret 8: slot table indexed by *ip, stdcall helper, member call with ip
+00745010	100.0	300	1	/O2 /Gy /EHsc	flag-selected vector size (end-begin)>>2 with zero-begin check
+00745050	100.0	200	1	/O2 /Gy /EHsc	same as 00745010 with fields at +0xac/+0xb0

@@ -1,0 +1,5 @@
+0093a840	43.9	300	6	default	id-allocating base ctor; orig keeps zero in edx shared by flag and f0c/f10 and vptr before global store; 24 ctor-form variants, best 43.9
+00951a30	100.0	5	0	default	already matched (status 100; not touched)
+0097c940	100.0	60	2	default	15-byte zeroing in original store order (d0 after b5)
+0098b000	100.0	120	3	default	Wwise: if(a) {e=g; e->sub64.Init(a,b); fp(e->f0c);} stdcall fp
+0098b970	100.0	120	3	default	Wwise: cdecl void(unused,a,b,out); out->a/b; if(*out->ptr) stdcall fp

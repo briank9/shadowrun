@@ -1,0 +1,5 @@
+00978870	100.0	200	1	/O2 /Gy /EHsc	same as 00978740 (float compare order f4<f8)
+00984340	100.0	5	0	default	already matched (pre-existing file)
+0098e340	77.4	600	8	/O2 /Gy /EHsc	list push-front: `if (b4==0) a0=c8; else *b4=c8;` gives 50/53 bytes; original keeps n++ as load/inc/store (3 bytes)
+00993d50	77.4	60	0	/O2 /Gy /EHsc	identical shape to 0098e340 (copied; same 3-byte n++ gap)
+00994af0	77.4	60	0	/O2 /Gy /EHsc	identical shape to 0098e340 (copied; same 3-byte n++ gap)

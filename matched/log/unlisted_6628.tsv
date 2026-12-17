@@ -1,0 +1,5 @@
+00ac1f70	25.6	600	4	/O2 /Gy	O::Init: conditional byte store (this - (this+0x14)) then 3 field stores; original keeps this in eax (partial)
+00b82043	46.0	600	4	/O2 /Gy	Get: stdcall lookup via global handle; null path shares the return block; global push from memory not matched (partial)
+00bcb580	100.0	600	4	default	Arr::Free: VecDtor(p,0x34,count,dtor) + Mem_FreeOrRelease(p-4, heap); dtor passed as extern symbol
+00bd5fc0	100.0	300	1	default	TTree::Lbound: VS2005 _Tree lower-bound walk on a u16 key, reloads *k each step
+00bd6c70	100.0	5	0	default	already matched (00bd6c70_FUN_00bd6c70.cpp), logged

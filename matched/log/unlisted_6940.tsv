@@ -1,0 +1,5 @@
+0072c2f0	100.0	200	6	default	double clamp(d,a,b): r declared before if/else chain (1 compile after sink of 8 forms)
+0073ddc0	100.0	5	0	default	already matched (status 100; not touched)
+0073e480	100.0	5	0	default	already matched (status 100; not touched)
+00781910	100.0	90	2	default	thiscall CopyFrom: pair at p+0x48 (null -> address 0 read), flag at +0x14
+00787480	100.0	60	1	default	sister of 00781910 (offsets 0x50/0x54/0xc)

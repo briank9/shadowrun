@@ -1,0 +1,17 @@
+// STATUS: MATCH
+// FUNCTION: 0067c0b0
+struct Obj {
+    char pad_0[0x130];
+    int state;
+    char pad_134[8];
+    unsigned char flag;
+    void Flush();
+    void Stop();
+};
+void Obj::Stop()
+{
+    if (flag == 0 && state != 0) {
+        state = 0;
+        Flush();
+    }
+}

@@ -1,0 +1,5 @@
+0082c8d0	100.0	5	0	default	already matched (status 100; not touched)
+00838850	100.0	240	8	default	copy_backward 12-byte elements, returns It by value (hidden ptr); FLAGS line must not drop /arch:SSE2 (movq)
+00838d70	98.0	300	12	default	twin of 00838850 but orig loads last into eax first; 98.0 best (while(last!=first) join variant); cmp operand order left
+008399f0	100.0	90	2	default	void split: if ((b-a) > 1) Recurse(a,b,0) (12-byte elements)
+008433a0	100.0	5	0	default	already matched (status 100; not touched)

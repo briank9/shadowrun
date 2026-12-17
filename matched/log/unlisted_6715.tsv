@@ -1,0 +1,5 @@
+00a3f260	100.0	300	2	/O2 /Gy /EHsc	cdecl (Elem*,char*,int): loop calls member with last+offset; args order matters
+00a4a2c0	0.0	60	0	none	register-ABI inputs (esi/edi) with no caller in file; not attempted, no file written
+00a4aea0	100.0	300	1	/O2 /Gy /EHsc	stdcall-free thiscall 2 args: import call with 6 args, &p8 as last arg, bool from zero test
+00b3df10	100.0	200	1	/O2 /Gy /EHsc	thiscall 2 args ret 8: member call then 4-float copy
+00b4b530	100.0	200	1	/O2 /Gy /EHsc	thiscall 1 arg: dec count then copy 12-byte element to index

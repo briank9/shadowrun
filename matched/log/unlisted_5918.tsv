@@ -1,0 +1,5 @@
+004877b0	100.0	120	3	default	assert-style if(Chk(obj)) int3 then memset(p,0,0x80); cdecl 3 args (first two unused)
+0048a940	100.0	120	3	default	bitfield-style RMW on dword; second RMW needs volatile read (else merged into byte store)
+0048b280	100.0	240	9	default	cdecl wrapper over two stdcall imports; reload register via `unsigned w = *p; w ? w : w` trick
+004a1a30	100.0	0	0	default	already matched in matched/004a1a30_FUN_004a1a30.cpp (status 100.0), not touched
+004b27d0	100.0	60	1	default	thiscall setter: b ? extern const g_fA : g_fB into member float at +0x30, symbol via member pointer

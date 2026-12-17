@@ -1,0 +1,5 @@
+00bb2ee7	0.0	600	4	default	register-ABI family (ebx out ptr, edi width, eax arg into helper 0xbb2e8e with esi=obj); not matched within budget, no file
+00bcf5d0	100.0	120	1	default	void forwarder: stdcall virtual slots 18 (&a1 out), 12 (a3), 2 on the same object
+00bcf650	100.0	60	1	default	sister of 00bcf5d0 with slot 8 for the middle call
+00bd62a0	100.0	0	0	default	already matched in matched/00bd62a0_FUN_00bd62a0.cpp, not touched
+00bda730	100.0	0	0	default	already matched in matched/00bda730_Havok_FUN_00bda730.cpp, not touched

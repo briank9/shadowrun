@@ -1,0 +1,5 @@
+00a6d960	53.7	600	12	/O2 /Gy	x87 bool compare: original shares one out-store with cl value; ours stores per branch
+00a826c0	97.3	300	4	default	base ctor_dtor(a,c,d) + vptr store; 3rd arg load off by one (ecx from [esp+0x10])
+00a8dd70	0.0	600	3	default	no file: vcall slot5 pair return; scratch best 7.7 (register choice for x differs)
+00aa1810	0.0	300	0		no file: import-call + heap helper shape not worked out
+00ac89d0	43.6	600	4	/O2 /Gy	x87 fcomp vs double FLT_MAX constant (exe value 3.402820018375656e+38); original shares out store

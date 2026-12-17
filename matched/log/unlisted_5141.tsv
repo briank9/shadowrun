@@ -1,0 +1,5 @@
+00bab0ea	100.0	120	3	/O1 /Gy	stdcall virtual forwarder (vtable slot 0x178, 94 dummy virtuals)
+00bab109	100.0	60	1	/O1 /Gy	sister, slot 0x1b4
+00bab16f	100.0	60	1	/O1 /Gy	sister, slot 0x114
+00bc2420	100.0	120	2	default	memberwise operator= (float x3 + byte), symbol kept via member pointer
+00bc28b0	100.0	120	2	default	swap member with ref arg, symbol kept via member pointer

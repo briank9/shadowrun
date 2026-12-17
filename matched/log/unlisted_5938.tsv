@@ -1,0 +1,5 @@
+00951850	100.0	120	1	default	cdecl gate: o->Check(0x17) > 0 then virtual slot 76 Stop(0) on global, returns bool
+00972f30	100.0	60	1	default	cdecl float compare a->f40 > b->f40 (bool)
+0097cc10	100.0	120	1	default	memberwise operator= returning this; field order b,c,a,d,e (symbol via member pointer)
+009a8bf0	100.0	120	1	default	SoundEngine-style Init(p): if(p) p->Apply(); if(cur) cur->Release(); cur=p; return this
+009aa9f0	100.0	0	0	default	already matched in matched/009aa9f0_Wwise_FUN_009aa9f0.cpp, not touched

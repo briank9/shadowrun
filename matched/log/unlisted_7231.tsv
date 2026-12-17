@@ -1,0 +1,5 @@
+00bd8da0	100.0	900	7	/O2 /Gy	Havok factory: dllimport heap alloc, Init returns this, stores with extern vtable symbol (literal vptr not masked)
+004102d0	18.8	900	6	/O2 /Gy	flag test then 2 stdcall forwarders; original loads flag into ecx before the pushes; partial
+004495c0	100.0	0	0	default	already matched (vector erase); verified
+0047c800	100.0	0	0	default	already matched (Obj_Create factory); verified
+00491d20	0.0	600	3	/O2 /Gy	no file: array-take with release call; scratch 1.6% (extra stack local shape not found)

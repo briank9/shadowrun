@@ -1,0 +1,5 @@
+00a4dbc0	100.0	120	2	default	Hash reserve: pow2 >= 3n then tail call ResizeAndReinsert (thiscall)
+00a4f510	100.0	90	2	default	virtual slot 3 call through cast fn ptr, byte result
+00a52200	100.0	90	2	default	ctor-like Init: vptr stored between fields (placement new in middle)
+00a52220	100.0	60	1	default	ctor-like Init: vptr stored last (placement new at end)
+00a56e50	100.0	60	1	default	sister of 00a52220 (own vtable)

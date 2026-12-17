@@ -1,0 +1,5 @@
+009e17b0	0.0	240	6	/O2 /Gy; default	Wwise thiscall Set(x): x87 fmul/fild/fdivp mixed with xorps zeros; best 5.6% (default flags 2.7%); no file kept
+00a3d330	100.0	5	0	default	already matched (status 100; not touched)
+00a492f0	100.0	90	2	default	cdecl backward copy of 16-bit elements d[i]=s[i] for i=n-1..0
+00a49550	100.0	5	0	default	already matched (status 100; not touched)
+00a4e1e0	100.0	240	6	/O2 /Gy /EHsc	thiscall RFind(c,lo,pos) on string data; no-SSE2 flags for cmov; *(d+i) index form

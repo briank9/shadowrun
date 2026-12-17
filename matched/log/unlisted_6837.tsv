@@ -1,0 +1,5 @@
+00a50950	100.0	600	6	/O2 /Gy	Z::Init: cdecl alloc helper then store, cdecl fill, ptr[p2]=0, return this
+00a51630	100.0	300	2	/O2 /Gy	thiscall: bit-field index v from p3, stdcall 4-arg probe, return != 0
+00a611d0	100.0	300	3	/O2 /Gy	reverse 8-byte element copy: temp struct copy in down loop, guard n-1<0
+00a61540	100.0	0	0	/O2 /Gy	already matched (gen_clusters F16); verified
+00a63540	100.0	300	2	/O2 /Gy	two bit clears: bits[i] &= ~(1<<j); bits[j] &= ~(1<<i)

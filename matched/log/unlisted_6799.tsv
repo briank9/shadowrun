@@ -1,0 +1,5 @@
+006fc0c0	100.0	900	2	default	RemoveAtIndex: if(index<count-1) do-while loop with volatile count, then --count
+006fce30	100.0	300	1	/O2 /Gy	7-float struct copy as x87 fld/fstp in source order f[4..6] then f[0..3]
+006fe0b0	100.0	120	0	default	same shape as 006fc0c0 (twin); file copied
+0071d140	100.0	120	0	default	same shape as 006fc0c0 (twin); file copied
+0071e0f0	100.0	0	0	default	already matched (memmove_s range copy); verified MATCH

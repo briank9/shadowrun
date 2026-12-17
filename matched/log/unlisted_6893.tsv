@@ -1,0 +1,5 @@
+0048a550	100.0	900	4	/O2 /Gy	word index: (x-base-1)/div, element pointer, out=0, return movzx of field b (unsigned int return)
+004e10e0	0.0	600	0		no file: map-style find/insert call chain not worked out
+004ea2b0	0.0	600	0		no file: sentinel-list init after call; not worked out
+004fd540	100.0	600	4	/O2 /Gy	x87 dot3 rounded to float, then + w + a.w, float return
+00492b30	100.0	0	0	default	already matched (operator> on P); verified

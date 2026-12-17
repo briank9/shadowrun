@@ -1,0 +1,5 @@
+00b32fa0	100.0	300	1	default	Havok stack alloc n*0x14c from 00b464f0 template (struct Elem 332 bytes), virtual onStackOverflow
+00b395f0	100.0	300	1	default	same template, n*0x3000
+00b464f0	100.0	5	0	default	already matched (00b464f0_Havok_FUN_00b464f0.cpp), logged
+00b5dcc0	100.0	5	0	default	already matched (00b5dcc0_Havok_FUN_00b5dcc0.cpp), logged
+00b68720	100.0	900	9	default	Obj::Init multi-vptr ctor via raw stores; all stores volatile except the one at +0x14 (sink sweep over volatility)

@@ -1,0 +1,5 @@
+00a7d350	100.0	15	2	default	Havok hkAlpha ctor: base data {pad,s6,i8,s12} + vptr last; ret 4
+00a7f0a0	100.0	15	2	default	Havok 4-arg ctor, vptr between i8 and s12 (s12 in derived body)
+00a80160	100.0	15	2	default	Havok 4-arg ctor, same shape as 00a7d350
+00a80e10	100.0	15	2	default	Havok 1-arg ctor, vptr between i8 and s12
+00a97880	100.0	15	1	default	thiscall Fn(p,x): p->Put(a,b,x); return p

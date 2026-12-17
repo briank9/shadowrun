@@ -1,0 +1,5 @@
+006598c0	100.0	120	1	default	Msg::ctor: global at 0x153dcb0 to +4, arg to +8, 0 to +0xc, vtable extern; returns this
+00659960	100.0	120	1	default	twin of 006598c0 (other global and vtable)
+00672110	100.0	300	3	default	Rec::Init: 16-byte sub-struct copy (movq) then int store; returns this
+0067c0b0	100.0	240	2	default	Obj::Stop: if (!flag && state!=0) {state=0; tail Flush}
+0067c0e0	100.0	120	1	default	Obj::Start: twin of Stop with state=1

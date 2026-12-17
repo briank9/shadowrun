@@ -1,0 +1,5 @@
+0043a4c0	100.0	300	6	default	stdcall-ish cdecl 5-arg wrapper; two 8-byte by-value structs need user copy ctor
+004445f0	100.0	240	5	default	count=(a2-a1)/336 (element 0x150); ints not pointers
+004462b0	100.0	5	0	default	already matched (status 100, file existed; not touched)
+00446610	100.0	5	0	default	already matched (status 100, file existed; not touched)
+00456a20	100.0	300	6	default	returns int (eax), Find(sub,0) arg order

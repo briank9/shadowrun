@@ -1,0 +1,5 @@
+00bdae30	46.3	600	4	/O2 /Gy /EHsc	union-find style update via in->arr; branch layout and first load order not reproduced
+0045d970	100.0	500	4	/O2 /Gy /EHsc	local copy of global free pointer (f = g) then two conditional frees
+0048b050	100.0	400	4	/O2 /Gy /EHsc	stdcall import call with local out-param; bool computed before the store to *out
+004d1eb0	100.0	300	1	/O2 /Gy /EHsc	copy-ctor: two member calls at +4 and +0x14 with pointers into the source
+004efbc0	100.0	5	0	default	already matched (pre-existing file)

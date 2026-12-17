@@ -1,0 +1,5 @@
+00466d30	100.0	0	4	default	thiscall bool: field0 test, then cdecl import == 0 (return E ? true : false)
+00466d90	100.0	0	1	default	sister of 00466d30 with the other import
+00468430	100.0	0	0	default	already matched (existing file); verified
+00476c30	100.0	0	1	default	thiscall string init: p=0; p=*src; if(p) free(p-4); b=false; return this
+0047f3c0	100.0	0	1	default	if (g) { cdecl call(*g,0,0x80000); g->f50 = 0 } with g reloaded

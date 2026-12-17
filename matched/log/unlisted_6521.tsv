@@ -1,0 +1,5 @@
+00b8d0b4	21.8	0	4	default	partial: x87 float select passed to unknown helper 0x9899f6 then unsigned div; not matched
+00bb65fa	47.8	0	9	default	partial: alloc+store out+Init or hr=-8; push -8/pop esi register form and success layout differ
+00bcf530	100.0	0	1	default	thiscall bool: 0<=r<rows, 0<=c<cols, data!=0
+00bcf5a0	100.0	0	1	default	thiscall store data[i]=v when data and 0<=i<rows*cols
+00bd5f90	100.0	0	0	default	already matched (existing file); verified

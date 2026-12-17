@@ -1,0 +1,5 @@
+00aadf60	100.0	0	0	default	already matched (existing file); verified
+00ab4490	100.0	0	3	/O2 /Gy	thiscall: a2=flag, b2=!flag; if p: q=p->sub->p1c, zero q[0..3] via x87 (no sub null check)
+00aca310	100.0	0	1	default	cdecl relink: skip when byte 0xa8 is 7 or f90 equal; else notify(a->f8,a,b)
+00ad08d0	100.0	0	3	default	cdecl heap-top swap with unsigned count variable
+00ad09d0	100.0	0	0	default	already matched (existing file); verified

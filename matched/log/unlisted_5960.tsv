@@ -1,0 +1,5 @@
+00e912f0	100.0	120	2	default	StaticInit: E g[4] with 0x4c8-byte element (ehvec ctor + atexit)
+00e913f0	100.0	60	1	default	sister of 00e912f0 with 0xd68-byte element
+00477230	100.0	0	0	default	already matched in matched/00477230_FUN_00477230.cpp, not touched
+0047f390	100.0	180	3	default	thiscall bool: flag/ptr guards then (0x7ffff - m50) > arg (unsigned)
+004877e0	100.0	60	1	default	cdecl: if(Chk(obj)) int3; *p = 0

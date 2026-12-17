@@ -1,0 +1,5 @@
+009cbba0	44.7	600	7	/O2 /Gy /EHsc	x87 fld/fdiv on table: /O1 and /Os change the shape, imul+[eax+ABS] form not reached; logged partial
+009d2900	37.2	600	7	/O2 /Gy /EHsc	thiscall with vcall tail jmp [edx+0x14] (original uses memory jmp, ours mov eax + jmp eax); byte test order not matched
+009d2fd0	44.4	300	5	/O2 /Gy /EHsc	memory-operand vcall call [eax+4] not reproduced at /O2 or /O1; tried branch/call variants
+00a4a830	90.5	300	6	/O2 /Gy /EHsc	ctor-like Havok fn with literal vtable 0xfca5a0: only the global load of factory differs
+00a4b010	90.5	300	2	/O2 /Gy /EHsc	import call + allocator call + literal vtable; only the external call/global reloc form differs

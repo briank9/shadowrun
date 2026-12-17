@@ -1,0 +1,5 @@
+00b704d0	100.0	5	0	default	already matched (pre-existing file)
+00b742dd	37.3	400	3	/O2 /Gy /EHsc	HRESULT bit setter (stdcall, 3 args); original single-exit layout not reproduced
+00b74314	46.6	400	3	/O2 /Gy /EHsc	HRESULT bit setter (bits 4..5); original single-exit layout not reproduced
+00b7434b	50.0	400	3	/O2 /Gy /EHsc	HRESULT bit setter (mask and shift of val); original single-exit layout not reproduced
+00b74382	35.6	500	4	/O2 /Gy /EHsc	HRESULT bit setter (shift 8, bit 1 set); original jumps to a shared ret for the error path

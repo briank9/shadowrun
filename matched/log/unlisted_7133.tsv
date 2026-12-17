@@ -1,0 +1,5 @@
+00a3c0d0	87.9	0	9	/O2 /Gy	partial: x87 ctor with global float constants; fldz/word store order and shared fld of g_f0b03c still differ
+00a3d3a0	100.0	0	0	default	already matched (existing file); verified
+00a55af0	74.5	0	4	/O2 /Gy	partial: two vtables, f1c must be stored before the vptr in asm; ours stores it after
+00a56d40	100.0	0	0	default	already matched (existing file); verified
+00a58510	100.0	0	7	/O2 /Gy	derived ctor: poly first base (ctor with float,int), second vptr at +0x10, ref-form zero stores after vptr

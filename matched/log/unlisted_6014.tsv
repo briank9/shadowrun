@@ -1,0 +1,5 @@
+00a473c0	100.0	0	6	/O2 /Gy	x87 squared length x*x+y*y+z*z+w*w (FLAGS /O2 /Gy, no SSE2)
+00a476b0	100.0	0	2	/O2 /Gy	x87 chained stores: zeros f3,f2,f1,f0,f4,f5,f6 then ones f7..f11
+00aa0700	100.0	0	3	default (/O2 /Gy /EHsc /arch:SSE2)	index-based search of 8-byte entries; static noinline with caller in file gives register ABI
+00aaa2e0	100.0	0	1	default	already matched (gen_clusters I59); verified
+00aab750	100.0	0	2	default	guarded tail call: if(!a80 && a7c && !b88){a7c=0; c78->Go();}

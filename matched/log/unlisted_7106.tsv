@@ -1,0 +1,5 @@
+006590b0	100.0	0	1	default	already matched (existing file); verified
+00670dc0	100.0	0	1	default	already matched (existing file); verified
+00672370	100.0	0	1	default	cdecl: local out via Find(a2,&v), then import call when v != 0
+006833e0	100.0	0	1	default	thiscall bool local in dead arg slot passed to Ref(&ok); Other(t) if !ok
+006912a0	100.0	0	4	default	thiscall: a=GetP8(); Find(&local,arg1) on GetP8() object; return *r != a+0x60

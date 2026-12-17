@@ -1,0 +1,5 @@
+00415380	67.9	400	6	/O2 /Gy /EHsc	ctor with two vptrs and 0x80000000 fields; ctor form beats Init member; 0x80000000 constant hoisted before vptr store
+0043b080	100.0	300	4	/O2 /Gy /EHsc	member returning this, 5 args (ret 0x14), sub-object call at +0xc; 1-byte sub pad to 0x20
+0045d850	100.0	10	0	/O2 /Gy /EHsc /arch:SSE2	already matched (pre-existing file)
+0046e4a0	100.0	400	5	/O2 /Gy /EHsc	cdecl 1-arg fn: load [s+8] into a local before the pointer field reads
+0046f690	100.0	300	4	/O2 /Gy /EHsc	same shape as 0043b080 with sub at +0x10 and flags at +0x38

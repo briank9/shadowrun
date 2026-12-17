@@ -1,0 +1,5 @@
+009397b0	77.4	300	8	default	Wwise-style id ctor (vptr last): base body id=g, flag=0, g=id+1; orig adds before the flag store
+00939880	77.4	60	1	default	sister of 009397b0 (vptr 0xf5f5e4), same 77.4 shape
+00939950	77.4	60	1	default	sister of 009397b0 (vptr 0xf5f5fc)
+00939c40	77.4	60	1	default	sister of 009397b0 (vptr 0xf5f644)
+00939d10	77.4	60	1	default	sister of 009397b0 (vptr 0xf5f65c)

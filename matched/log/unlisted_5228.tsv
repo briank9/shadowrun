@@ -1,0 +1,5 @@
+0063db40	100.0	0	1	default	cdecl: unsigned 64-bit less-than of two pointers
+00644dd0	100.0	0	1	default	ctor: base M stores args and zero before vptr, body zeroes f_10
+00652b20	100.0	0	1	default	thiscall forwarder: M1(a+0x48) then M2(a+0x44)
+0065ee80	100.0	0	1	default	sister of 0063db40 (unsigned 64-bit less-than)
+00661210	100.0	0	1	default	ctor: 5-arg stdcall init on cs at +8, flag = 0

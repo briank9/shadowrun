@@ -1,0 +1,5 @@
+00b7ec8b	100.0	0	13	/O1 /Gy	stdcall 3-arg: idx range check, Helper1(arg2, items+idx*0x44), Helper2(o); char* items so imul form appears
+00b9ee25	100.0	0	0	default	already matched (existing file); verified
+00bcf560	100.0	0	1	default	thiscall grid lookup data[c*rows+r] with bounds, else 0.0f
+0041f4e0	100.0	0	0	default	already matched (existing file); verified
+00453060	24.1	0	11	default	partial: compare path matches; flag path layout (cl puts flag block last, uses cmp [mem],al) open

@@ -1,0 +1,5 @@
+00b6cf50	100.0	90	4	/O2 /Gy	x87 Havok ctor: fst zeros; derived body f10 before vptr needs ordering (z2 variant)
+00b882db	100.0	90	2	default	thiscall Set: x?x:x on the stored values
+00b88337	100.0	120	4	/O2 /Gy	stdcall sub2 x87; x?x:x on out pointer in first statement (64-variant sweep)
+00b995fe	100.0	30	1	default	3 thiscall dtors via globals; tail jmp
+00bb3eb6	100.0	30	1	default	stdcall init 6 dwords, x in f3

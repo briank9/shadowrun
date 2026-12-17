@@ -1,0 +1,5 @@
+0063ecc0	100.0	0	0	default	already matched (existing file); verified
+006a1ff0	100.0	0	1	default	Less: 64-bit compare of fields at +0x48 of two optional records
+006f6600	100.0	0	2	default	copy pair to out then cdecl sift-down call (64-bit param blocks tail jmp)
+0071e6b0	100.0	0	4	default	flag guard, clear flag, global object Run(Tg(3)) via cast pointer (devirt guard)
+00722fa0	100.0	0	0	default	already matched (existing file); verified

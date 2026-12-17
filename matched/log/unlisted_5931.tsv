@@ -1,0 +1,5 @@
+00737050	100.0	0	0	default	already matched in matched/00737050_FUN_00737050.cpp, not touched
+00739910	100.0	120	1	default	thiscall, p ? &p->pr : 0 then two int copies and flag=0
+0073c410	100.0	240	4	default	placement-new ctor: sz=4 kept by volatile-free ref store, b stored after vptr
+0073c480	100.0	120	1	default	sister of 0073c410 with unsigned char field
+00750f70	100.0	90	1	default	thiscall bool: Helper() if set, else zero 4 ints, return this

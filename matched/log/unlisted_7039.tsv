@@ -1,0 +1,5 @@
+0060b870	100.0	600	8	default	Havok ctor-like Init: zero stores, float const, -1 stores, vptr between (placement new), arg read via volatile
+0061a460	100.0	0	0	default	already matched in matched/0061a460_Havok_FUN_0061a460.cpp, not touched
+00620530	100.0	0	0	default	already matched in matched/00620530_FUN_00620530.cpp, not touched
+0063e8c0	100.0	300	4	default	cdecl min/max-style pointer compare: a<b ? a=b : (a>c ? a=c) (double compare forms)
+0063ede0	100.0	240	3	default	stdcall-5 ctor: dead zero stores to +8/+0xc kept via volatile, then fields (volatile order)

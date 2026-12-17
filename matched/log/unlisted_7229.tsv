@@ -1,0 +1,5 @@
+00ad19d0	100.0	600	4	/O2 /Gy	virtual slot-2 forwarder, 5 stdcall-ish args; (w&0x3fff)*48 and w4*48
+00adf950	100.0	900	9	/O2 /Gy	ctor-like init: store order, ref-form store on f17 keeps pop edi after the stores
+00ae83b0	100.0	0	0	/O2 /Gy	already matched (hkArray::expandBy); verified
+00b26110	100.0	0	0	/O2 /Gy	already matched (hkArray::expandBy twin); verified
+00b2a3b0	100.0	600	4	/O2 /Gy	PushCopy: count read, count+1 stored, address from old count, 4 int + 4 float copies

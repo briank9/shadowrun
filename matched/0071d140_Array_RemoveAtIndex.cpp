@@ -1,0 +1,15 @@
+// STATUS: MATCH (same shape as 006fc0c0; RemoveAtIndex with do-while loop)
+struct Arr { int count; int reserved; int* data; void RemoveAtIndex(int index); };
+
+// FUNCTION: 0071d140
+void Arr::RemoveAtIndex(int index)
+{
+    if (index < count - 1) {
+        int i = index;
+        do {
+            data[i] = data[i + 1];
+            ++i;
+        } while (i < *(volatile int*)&count - 1);
+    }
+    --count;
+}

@@ -1,0 +1,5 @@
+00472fe0	100.0	240	3	default	void Fn(Obj** pp, byte b): Get(*pp) result, byte store then m70 = cond?1:0; needs x?x:x on the loaded pointer
+0048c2a0	100.0	0	0	default	already matched in matched/0048c2a0_FUN_0048c2a0.cpp, not touched
+004a90e0	100.0	600	5	default	derived ctor: base ctor call, then vptr between stores: novtable intermediate class holds the f24/m8 stores, D body stores f20 through a raw pointer
+004d4db0	100.0	180	2	default	thiscall: bool out param in dead arg slot, Helper1(&r) then if(!r) Helper2(p)
+004db860	100.0	0	0	default	already matched in matched/004db860_FUN_004db860.cpp, not touched

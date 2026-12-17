@@ -1,0 +1,5 @@
+00643050	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	non-polymorphic base M holds stores before vptr; ctor body sets rest
+00654cd0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	from scratch; sister 006561f0 shape (no c0==1 test)
+00659750	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	already matched (gen_clusters I57); verified
+006634c0	100.0	0	5	/O2 /Gy /EHsc /arch:SSE2	p=this+count*16; r=[p-8]; if(out) copy 2 dwords via p (p+=count*16 form)
+0066b1e0	100.0	0	3	/O2 /Gy /EHsc /arch:SSE2	bitset test (1<<(i&7)) on bits[i>>3]

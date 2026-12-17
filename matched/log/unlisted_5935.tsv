@@ -1,0 +1,5 @@
+00833980	100.0	900	13	default	ctor-like init: base init call, vptr stored after c=0 (ref form), then d10..d18 zeroed (ref form on d10)
+00833d20	100.0	300	1	default	ctor-like init: base call, c=0, vptr, d10=1; returns this
+00838340	33.3	900	3	default	12-byte __int64+int swap via temp; original loads a.lo first, ours loads b first (partial)
+008386c0	33.3	900	3	default	twin of 00838340 (same asm shape); same partial
+0085bf10	100.0	300	1	default	5-arg thiscall setter (bytes and dword fields) returning this

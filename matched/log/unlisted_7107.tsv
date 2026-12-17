@@ -1,0 +1,5 @@
+0069b840	100.0	5	0	default	already matched (pre-existing file)
+0069be30	100.0	200	1	/O2 /Gy /EHsc	bool local passed by address to thiscall, then conditional thiscall (same shape as 00952140)
+006e6ad0	92.6	500	3	default	ctor-like: base call then zero fields and vtable; only the base call target differs
+00797bf0	81.5	400	4	default (SSE2)	float scale via double, then optional store through two globals; original stores via x87 fld/fstp
+007aada0	100.0	200	2	default	zeroing struct: matched as a constructor (member-function form keeps this in ecx)

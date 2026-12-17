@@ -1,0 +1,5 @@
+00ada190	100.0	0	0	see file	already matched (Free); verified
+00adad00	100.0	600	3	default	Rec::Init copies word/dword fields from src, owner fields, zero tail; returns this
+00add930	100.0	0	0	see file	already matched (Free); verified
+00af3380	100.0	600	2	default	init of 7 vtable pointers via extern vtable symbols plus zero fields; order from asm
+00af4b70	100.0	600	2	default	init of 8 vtable pointers via extern symbols; byte flag = 1

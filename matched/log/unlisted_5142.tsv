@@ -1,0 +1,5 @@
+00bc8930	100.0	60	1	default	cdecl float diff: (int)((double)*a - (double)*b)
+00bd1cb0	100.0	90	1	default	cdecl: stdcall helper(a,b) then code 0x14 -> 0x16
+00412660	100.0	120	2	default	ctor(int,int): vptr then +8=4 dead store kept via ref form, then fields
+004297e0	100.0	120	2	default	ctor(const Blob&): vptr then 16-dword struct copy (rep movsd)
+0043c920	100.0	90	1	default	thiscall: g->Method(m8, a, !flag) with global object in ecx

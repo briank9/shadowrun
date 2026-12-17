@@ -1,0 +1,5 @@
+004eac20	100.0	120	1	default	Wrap::Init: store p, InitializeCriticalSection(a), DeleteCriticalSection(a+0x18) stdcall IAT calls, return this
+00526f90	100.0	120	1	default	Grid::At: base + (w*a + b) with unsigned char params, returns int*
+0054ba80	100.0	240	2	default	Zero4 stdcall: 4 float stores of extern const float g_zero (value 0.0); a member version did not match
+00584c00	100.0	300	5	default	Tab::Has: (key&0xff)<<7 + 0xb8 int compare; `unsigned i` local, direct return ==
+00584c30	100.0	120	1	default	Tab::Has sister of 00584c00: (key&0x1ff)<<4 + 0x804c

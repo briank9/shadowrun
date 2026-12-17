@@ -1,0 +1,5 @@
+00a4a7a0	100.0	0	3	default	cached vptr; cast fn-ptr slot 3 call with getter in between; vcall slot 4 after
+00a5e500	100.0	0	3	default	bump allocator via TLS import; fast path before virtual Slow(size) (slot 5)
+00a61570	1.9	0	4	default	partial: union byte-swap store; temp slot and lea folding differ
+00a6a810	100.0	0	0	default	already matched (existing file); verified
+00a6b3a0	100.0	0	0	default	already matched (existing file); verified

@@ -1,0 +1,5 @@
+004a1370	100.0	900	5	default	three-way float select; compare a<b with r local; else-if a>c; comisd order follows a<b
+004b2f00	100.0	900	1	default	ctor-like init: base init call, byte zeros, int zero, vptr store, float zeros in that order
+004f8900	100.0	300	2	default	V4 negate: x = -s->x per component, return this (-0.0 via unary minus)
+00506400	100.0	0	0	/O2 /Gy	already matched (Free); verified
+0050e600	100.0	0	0	default	already matched (Obj_Create factory); verified

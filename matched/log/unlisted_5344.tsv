@@ -1,0 +1,5 @@
+00b9c2b2	29.4	600	8	/O2 /Gy	stdcall Check: Lookup(a, g_handle) bool; orig pushes global straight from memory, cl loads it to eax (partial)
+00ba4a00	41.2	600	10	/O1 /Gy	HRESULT guard + stdcall Qcall(q); orig tests p via ecx and pushes q from memory (partial)
+00bb22f8	100.0	600	4	/O1 /Gy	static register-ABI Tear(o): Free(o->p0), if(o->p44) Free(o->p44), Free(&o->+0x5c)
+00bb4ff6	26.5	600	8	/O2 /Gy	BE16 read of d[0..1] compared to 0 and 4 storing d into o+0x138; register convention wrong (partial)
+00bc2590	100.0	120	1	default	V3f::Set: x=a, y=0, z=b, return true

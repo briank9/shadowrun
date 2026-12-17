@@ -1,0 +1,5 @@
+00b19410	90.0	240	14	default	Havok bool less of +0x98 fields: orig out ptr in eax, bool in cl; ours ecx/al. Sink of 24 forms did not move it
+00b1bc90	56.7	240	13	default	stdcall wrapper calling 5-arg stdcall; orig loads a1 late into eax (after push a3); 11 arg/ordering variants tried
+00b25af0	100.0	60	2	default	thiscall Set: store ushort at this + table[a2+2*a1]
+00b56370	100.0	120	3	default	Havok Order(a,b): returns *this (eax=this kept); plain void gave 30%
+00b58d80	56.7	300	14	/O2 /Gy	x87 fld1/fcomp float compare matches; out ptr load before branch and cl value still differ, 40 forms

@@ -1,0 +1,5 @@
+0047c3c0	100.0	120	1	default	thiscall init: CreateChannelData x2 + S2::Both + PB::Assign tail jmp
+004979f0	100.0	5	0	default	already matched (004979f0_FUN_004979f0.cpp), logged
+0049db30	64.3	900	14	/O2 /Gy	stdcall Cmp(Q*,lo,hi): calls w_GetFileAttributesExA (64-bit ret); prefix/tail found; hi param reloaded to ecx (orig cmp [esp+0xc] directly)
+004b7030	50.0	900	12	/O2 /Gy /EHsc /arch:SSE2	thiscall Holder::Init: InitializeCriticalSection(o+0xc) + Map Find; obj store order and this reg still differ
+005055e0	100.0	5	0	default	already matched (005055e0_FUN_005055e0.cpp), logged
