@@ -1613,3 +1613,10 @@ Round 5 (G01-G50, 393 more, plus 16 partials upgraded with `gen_clusters.py --in
 - hkThreadMemory::getInstance() result must be a reference local, or cl loads the arg before the TLS call.
 - A novtable class never emits ??_G: write that deleting-dtor body as a plain member function.
 - Open: `id = s_next++` scheduled before a later store (G11, G27); Wwise begin-in-esi swap-erase (G46).
+Round 6 (H01-H60, 306 more + 4 partial upgrades). Lessons:
+- StaticInit that pushes (dtor, count, size, array) and calls 0x9892c8 (`eh vector destructor iterator`) is an atexit
+  destructor: source is `E g_arr[n];` with out-of-line ~E(), symbol ??__Fg_arr@@YAXXZ.
+- Havok quickSort(p, n) with a `push ecx` frame = the inline wrapper quickSort(p, n, less<T>()).
+- A pointer argument loaded before the loop-count test: the source copied it to a local first (`double* q = p;`).
+- Ctor with a 2-arg base and vptr first: `xor eax,eax` stays above the vptr store only if one body store is plain.
+- Havok class with a second polymorphic base: hkBaseObject's inline vptr store is dropped, the second base's kept.

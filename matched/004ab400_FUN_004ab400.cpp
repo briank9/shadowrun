@@ -1,0 +1,7 @@
+// STATUS: MATCH (gen_clusters: H19)
+// FLAGS: /O2 /Gy /EHsc
+// x87 <math.h> fabsf (no /arch:SSE2): fabs into the arg slot and reload.
+#include <math.h>
+
+// FUNCTION: 004ab400
+float F_004ab400(float x) { return fabsf(x); }

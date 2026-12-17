@@ -1,0 +1,7 @@
+// STATUS: MATCH (gen_clusters: H03)
+// ctor `v = 0; p = q; v = q->b;` (the zero store stays: q->b may alias this->v).
+struct Y { int a; int b; };
+struct X { Y* p; int v; X(Y* q); };
+
+// FUNCTION: 008e29d0
+X::X(Y* q) { v = 0; p = q; v = q->b; }

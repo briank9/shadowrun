@@ -1,0 +1,6 @@
+// STATUS: MATCH (gen_clusters: H49)
+// thiscall forwarder, ecx passes through (args via eax/edx): return G(a, b, 1) (G a member).
+struct X { int G(int a, int b, int c); int F(int a, int b); };
+
+// FUNCTION: 00b1e240
+int X::F(int a, int b) { return G(a, b, 1); }
