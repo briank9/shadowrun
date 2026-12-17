@@ -1,5 +1,6 @@
-// STATUS: 98.1% register naming only: arg load before mov edi,eax after Finish, and host-branch log args reuse edi (p dead)
+// STATUS: MATCH join on the Set arg (p->Set(frame, J_(arg))) + direct Log_FormatMessage calls with field reads in both branches
 // World_CreateUpdate: builds a world update packet from the entity cache and the talker table, then logs it.
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
 struct LogCfg { char pad_0[9]; char a, b, c; char pad_c[0x6c - 0xc]; int level;
@@ -39,10 +40,6 @@ struct Packet {
     void Set(int f, int a) { frame = f; arg = a; }
     int Frame() const { return frame; }
 };
-
-__forceinline void LogUpd(LogChannel* ch, const char* fmt, unsigned char a, unsigned char b, const Packet& p) {
-    Log_FormatMessage(ch, fmt, a, b, p.Arg(), p.Frame());
-}
 
 struct Clock { int Frame(); };   // 0x85ed60
 
@@ -114,7 +111,7 @@ void World::CreateUpdate(unsigned char a, unsigned char b, int arg, int crc, int
         upd.Add(o, 0xb, n, upd.b, 0, 0, 0);
     }
     Packet* p = upd.Finish(clock);
-    p->Set(frame, arg);
+    p->Set(frame, J_(arg));
     p->crc = p->ComputeCrc();
     if (host) {
         LogChannel* ch = g_chHost;
@@ -129,7 +126,7 @@ void World::CreateUpdate(unsigned char a, unsigned char b, int arg, int crc, int
             LogUnlock();
         }
         if (ch->Enabled())
-            LogUpd(ch, "host update %d %d %d %d", la, lb, *p);
+            Log_FormatMessage(ch, "host update %d %d %d %d", la, lb, p->arg, p->frame);
     } else {
         LogChannel* ch = g_chClient;
         if (!ch) {
@@ -143,7 +140,7 @@ void World::CreateUpdate(unsigned char a, unsigned char b, int arg, int crc, int
             LogUnlock();
         }
         if (ch->Enabled())
-            LogUpd(ch, "client update %d %d %d %d", la, lb, *p);
+            Log_FormatMessage(ch, "client update %d %d %d %d", la, lb, p->arg, p->frame);
         if (p->crc != crc) g_updateMismatch = 1;
     }
 }

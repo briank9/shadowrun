@@ -1,0 +1,3 @@
+005da810	99.0	224	13	default	improved from 98.0%: x/tx in one local struct {int tx; int x;} + named sums `int yy = ty + y; int xx = s.tx + s.x;` fix the load order; left: x ecx vs tx edx (knobs x3, 120 CellAt param orders, Tn/volatile/ref forms no gain)
+00baf4c2	98.0	105	8	/O1 /Oy- /Gy	unchanged: /O1 /Gy (hint) gives identical code; knobs 49 variants, q/s/j scope (26), q=p forms, Tn, Sum helper, indexed k-loops - q=p copy still ecx (before xor cl,cl) vs original ebx
+00617e20	98.0	146	9	default	unchanged: knobs x2 (72+84 variants), 108 container/key/helper/result-join forms, 84 key/parent join subsets, volatile key reads; plain bKey + Tn(&bContainer) fixes the first 4 insns but brings back the key/parent ebp/edx swap (95.2), only Tn(bKey) fixes that
