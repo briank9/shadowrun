@@ -1,0 +1,5 @@
+009e1030	0.0	0	0	default	VS2003-built Wwise locked float getter (memory-operand vcall; cl 14.00 /O2 splits vcall, /O1 adds ebp frame), no file
+009e1050	0.0	0	0	default	VS2003-built Wwise locked float getter (memory-operand vcall; cl 14.00 /O2 splits vcall, /O1 adds ebp frame), no file
+009f6870	0.0	0	0	default	VS2003-built Wwise locked float getter (memory-operand vcall; cl 14.00 /O2 splits vcall, /O1 adds ebp frame), no file
+009f6970	0.0	0	0	default	VS2003-built Wwise locked float getter (memory-operand vcall; cl 14.00 /O2 splits vcall, /O1 adds ebp frame), no file
+009f6990	0.0	0	0	default	VS2003-built Wwise locked float getter (memory-operand vcall; cl 14.00 /O2 splits vcall, /O1 adds ebp frame), no file
