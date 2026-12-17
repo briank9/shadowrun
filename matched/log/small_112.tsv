@@ -1,0 +1,20 @@
+004e5490	100.0	1	1	default	already MATCH, tail-call vslot 0x38 if global set
+004e54b0	100.0	1	1	default	already MATCH, tail-call vslot 0x3c if global set
+004ea990	50.0	480	8	default	SP1 CSEs both nots; original rematerializes not ecx. optimize s gets mov ecx,[ecx] but keeps ~x in edx
+004ee1d0	100.0	1	1	default	already MATCH, bool from byte field
+00530890	100.0	1	1	default	already MATCH, vcall slot 0x20
+0053d580	100.0	1	1	default	already MATCH, init two fields
+00593520	100.0	1	1	default	already MATCH, call if active
+0059c490	100.0	1	1	default	already MATCH, bool from field
+005a3940	100.0	1	1	default	already MATCH, set flag and zero counter
+006283f0	100.0	1	1	default	already MATCH, call if handle set
+0062f950	100.0	1	1	default	already MATCH, stdcall reset subobject
+00633080	100.0	1	1	default	already MATCH, ordinal wrapper
+00650063	0.0	15	0	default	skip: odd address is mid-function (test byte; mov edi,imm), not an entry
+006537f0	100.0	1	1	default	already MATCH, virtual tail
+00656410	100.0	1	1	default	already MATCH, bool virtual
+0065df80	100.0	1	1	default	already MATCH, bitstream ctor/dtor
+00667ce0	100.0	1	1	default	already MATCH, reset global handle
+0067bcd0	100.0	1	1	default	already MATCH, wrap call
+0067c160	100.0	1	1	default	already MATCH, set field and render
+006810a0	100.0	1	1	default	already MATCH, virtual tail
