@@ -16267,7 +16267,7 @@ matched/005d8a20_Class_ClearPair.cpp	0b73543fc075	005d8a20	Class_ClearPair	100.0
 matched/005d8a30_Pack_NormalizedByte.cpp	dad2af9ad5ad	005d8a30	Pack_NormalizedByte	100.0	64
 matched/005d8a70_Mem_CopyBlock16.cpp	fa0080bcbf45	005d8a70	Mem_CopyBlock16	5.7	35
 matched/005d8aa0_Mem_CompareBlock16.cpp	89dfeb5a96c6	005d8aa0	Mem_CompareBlock16	100.0	46
-matched/005d8af0_Bitmask_IsTopBitSet.cpp	ae0135c8b5e3	005d8af0	Bitmask_IsTopBitSet	28.6	13
+matched/005d8af0_Bitmask_IsTopBitSet.cpp	4309ec8d274c	005d8af0	Bitmask_IsTopBitSet	100.0	13
 matched/005d8b00_Thunk_VirtCall1C.cpp	69b3d557e3ec	005d8b00	Thunk_VirtCall1C	100.0	19
 matched/005d8b20_Obj_CallVirtual18.cpp	460471c82222	005d8b20	Obj_CallVirtual18	100.0	19
 matched/005d8b40_Vfunc_InvokeArray16.cpp	c8c247513082	005d8b40	Vfunc_InvokeArray16	100.0	45
