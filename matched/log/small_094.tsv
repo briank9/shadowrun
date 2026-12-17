@@ -1,0 +1,20 @@
+0045c7a0	100.0	1	1	default	stdcall return f1c - f18
+0045c7b0	100.0	1	1	default	stdcall return inner->f18
+004663d0	100.0	1	1	default	TlsGetValue(g_tlsIndex) dllimport
+0046d8c0	100.0	1	1	default	if (this) vf00(1)
+00474e10	100.0	1	1	default	1 + (g_flag != 0 ? -1 : 0)
+004b31f0	100.0	1	1	default	thiscall store int at +0x80
+004b6990	100.0	1	1	default	LeaveCriticalSection(inner+0xc)
+004ca380	100.0	1	1	default	global->vf09()
+004ee340	100.0	1	1	default	global->vf05()
+0050ad80	100.0	2	1	default	g->Process(this): push ecx; mov ecx,[g]; call; ret
+0050ec90	100.0	1	1	default	byte at +0x104 = arg
+0050eca0	100.0	1	1	default	byte at +0x105 = arg
+0051d580	100.0	1	1	default	return dword at +0xa8 == 9
+0052be30	100.0	1	1	default	vcall slot 0x124 with arg 0
+0055e760	100.0	1	1	default	stdcall forward first arg, drop second
+00590e70	100.0	1	1	default	vcall slot 23 on global
+00590e80	100.0	1	1	default	vcall slot 24 on global
+005aadb0	100.0	1	1	default	if field+0x58==1 return float+0x5c else 0
+005b22c0	100.0	1	1	default	base vf32 then return byte+0x50
+005bdad0	100.0	1	1	default	vcall slot 5 on ptr at +0x1d8

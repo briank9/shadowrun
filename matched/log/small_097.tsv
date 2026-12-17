@@ -1,0 +1,15 @@
+00887a70	100.0	1	1	default	thiscall store int at +0x408
+008ae940	100.0	1	1	default	thiscall return dword array[idx] at +0x10
+008b8430	100.0	1	1	default	thiscall store bool at +0x3a8
+008da1e0	100.0	1	1	default	stdcall return float at +0xac
+008da1f0	100.0	1	1	default	thiscall store int at +0x324
+0090e1e0	100.0	0	1	default	thiscall store byte at +0xc3
+0093f050	100.0	1	1	default	thiscall byte at +0x834 != 7
+009853a0	100.0	1	1	default	thiscall store uint at +0xa8
+00b89e54	100.0	0	1	default	(flags>>8)&0xf
+00ba00d1	100.0	1	1	default	null-checked inner->value else 0
+00ba76eb	100.0	1	1	default	field+0x10 = FUN_00ba42d8()
+00bb663e	100.0	0	1	default	stdcall byte at +0x14 = 0; return 0
+00bbb600	100.0	1	1	default	InterlockedExchangeAdd(&count, -1)
+00bcb1a0	100.0	1	1	default	((bits+7)>>3)+1
+00bcb7c0	100.0	0	1	default	(ptr != 0)*2-1
