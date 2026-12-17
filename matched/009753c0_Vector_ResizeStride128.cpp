@@ -1,4 +1,4 @@
-// STATUS: 90.5% Vec<E128>::SetCount; original keeps 3 separate early-exit epilogues; return-in-else variant (scratch/big_1650_c1.cpp, 76.5%) gets that layout but swaps esi/edi for this/n (known 004bab60 shape)
+// STATUS: MATCH
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -15,7 +15,7 @@ template<class T> struct Array {
     T* data;
     int capacity;
     __forceinline void ResizeKeep(int n, int keep) {
-        if (n == capacity) return;
+        if (n != capacity) {
         if (n > 0) {
             T* nd = new (g_allocDesc) T[n];
             if (data) {
@@ -29,6 +29,7 @@ template<class T> struct Array {
             data = 0;
         }
         capacity = n;
+        }
     }
 };
 template<class T> struct Vec {

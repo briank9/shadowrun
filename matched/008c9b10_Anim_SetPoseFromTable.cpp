@@ -1,4 +1,4 @@
-// STATUS: 90.7% only the lock release differs: orig mov eax,[g]; lea ecx,[eax+0x130] vs ours mov ecx,[g]; add ecx (known LTCG shape)
+// MATCH: 100% (g_mgr ? g_mgr : g_mgr)->sync.Leave() for lea vs add
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
 
 struct RefObj {
@@ -16,7 +16,7 @@ struct Mgr { char pad_0[0x130]; Sync sync; char pad_134[0x154 - 0x134]; hkpWorld
 extern Mgr* g_mgr;                              // 0x12790c4
 struct Lock {
   Lock() { g_mgr->sync.Enter(); }
-  ~Lock() { g_mgr->sync.Leave(); }
+  ~Lock() { (g_mgr ? g_mgr : g_mgr)->sync.Leave(); }
 };
 
 struct Body {

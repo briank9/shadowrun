@@ -1,7 +1,4 @@
-// STATUS: 90.5% store order: player (+0xc) is stored before the vptr; original stores vptr, mask zero, then player (size dup-4 in ecx reproduced)
-// Allocates a 0x14-byte sr::XUISetPlayerExcludedMapsCommand(player, maps) (throws bad_alloc on failure) and
-// pushes it onto the global command queue under its critical section. The mask member is zeroed by its own
-// ctor, then assigned from the reference (may alias, so the zero store stays).
+// STATUS: MATCH
 namespace std {
 class exception {
 public:
@@ -24,25 +21,31 @@ struct CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION*);
 
-void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);   // 0x4665d0
+void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);
 extern void* DAT_011e86d8;
 
 namespace sr {
 struct XUICommandData { int type; int size; XUICommandData() { size = 4; } };
 struct Mask { int v; Mask() : v(0) {} };
-struct XUICommand : XUICommandData { virtual void vf0(); XUICommand(int t) { type = t; } };
-struct XUIPlayerCommand : XUICommand { virtual void vf0(); int player; XUIPlayerCommand(int t, int p) : XUICommand(t) { size = 4; player = p; } };
-struct XUISetPlayerExcludedMapsCommand : XUIPlayerCommand { virtual void vf0(); Mask maps;
-  XUISetPlayerExcludedMapsCommand(int p, const Mask& m) : XUIPlayerCommand(0xc, p) { maps = m; } };
+struct XUICommand : XUICommandData {
+  XUICommand(int t, int s) { size = s; { int& q = type; q = t; } }
+  virtual ~XUICommand();
+};
+struct XUISetPlayerExcludedMapsCommand : XUICommand {
+  virtual ~XUISetPlayerExcludedMapsCommand();
+  int player;
+  Mask maps;
+  XUISetPlayerExcludedMapsCommand(int p, const Mask& m) : XUICommand(0xc, 4) { player = p; maps = m; }
+};
 }
 
-struct ChunkArray { void Push4(void* const& item); };   // 0x73e9a0
+struct ChunkArray { void Push4(void* const& item); };
 
 struct CommandQueue {
-  CRITICAL_SECTION cs;   // +0
-  ChunkArray arr;        // +0x18
+  CRITICAL_SECTION cs;
+  ChunkArray arr;
 };
-extern CommandQueue* g_commandQueue;   // 0x1953f58
+extern CommandQueue* g_commandQueue;
 
 // FUNCTION: 0073f190
 void PostSetPlayerExcludedMaps(int player, const sr::Mask& maps)

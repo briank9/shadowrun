@@ -1,4 +1,4 @@
-// STATUS: 90.7% store b=0 scheduled after the push of the cs arg in ours (original stores before the push)
+// STATUS: MATCH
 struct IterSrc
 {
     char pad_0[4];
@@ -22,7 +22,8 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volati
 IterLocked* IterLocked::Init(IterSrc* src)
 {
     char* p = (char*)src + 0xc;
-    b = 0;
+    int& rb = b;
+    rb = 0;
     a = (int)src;
     EnterCriticalSection(p);
     InterlockedIncrement((long*)(p + 0x18));

@@ -1,4 +1,4 @@
-// STATUS: 90.5% Vec<KeyPair 0x148>::SetCount; known early-exit tail-duplication family (004bab60): a return in ResizeKeep gives the separate exits (scratch/big_1649_c.cpp, 76.5%) but swaps esi/edi for this/n
+// STATUS: MATCH
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -9,7 +9,7 @@ template<class T> struct Array {
     T* data;
     int capacity;
     __forceinline void ResizeKeep(int n, int keep) {
-        if (n == capacity) return;
+        if (n != capacity) {
         if (n > 0) {
             T* nd = new (g_allocDesc) T[n];
             if (data) {
@@ -23,6 +23,7 @@ template<class T> struct Array {
             data = 0;
         }
         capacity = n;
+        }
     }
 };
 template<class T> struct Vec {

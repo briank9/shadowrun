@@ -1,4 +1,4 @@
-// STATUS: 90.8% switch tail-merge differs: case 3 merges into case 1 and default into case 1 return; original merges case 2 into case 4
+// STATUS: 98.7% case order 1,3,2,4: neg-pair merge+default@case1; want case2->case4 pos merge
 struct Entry {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
@@ -54,11 +54,11 @@ Entry* Queue::PopFiltered(int mode) {
         case 1:
             if (!e->Flag5D()) return e;
             break;
-        case 2:
-            if (e->Flag5D()) return e;
-            break;
         case 3:
             if (!e->Flag340()) return e;
+            break;
+        case 2:
+            if (e->Flag5D()) return e;
             break;
         case 4:
             if (e->Flag340()) return e;

@@ -1,0 +1,3 @@
+006dd8d0	90.8	420	9	default	unchanged: SSE2 origin/delta offset-load schedule + Rotate spill slots; early dy / y-first / float* pin / leaf m[] / reuse t all ≤90.8
+0049b880	100.0	45	3	default	improved from 90.7%: int& rb=b; rb=0; pins b=0 store before push ebx of CS arg
+00752830	100.0	180	14	default	improved from 90.7%: mid=id?id:id into edi + if(item->id==mid) gives cmp mem,reg; if/else flag239 keeps xor dl
