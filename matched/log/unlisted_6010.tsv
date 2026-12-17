@@ -1,0 +1,5 @@
+0099b040	100.0	10	1	/O2 /Gy (1310)	new MATCH (Wwise pointer-in-range check (20-byte items))
+0099cb50	100.0	5	1	default	pre-existing MATCH verified
+0099f110	100.0	10	1	/O2 /Gy (1310)	new MATCH (Wwise linear search in pointer range)
+0099fdc0	100.0	10	1	/O2 /Gy (1310)	new MATCH (Wwise linear search in pointer range)
+009a2e90	100.0	5	1	default	pre-existing MATCH verified
