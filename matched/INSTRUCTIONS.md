@@ -1554,3 +1554,14 @@ std::_Uninit_move, vector At, _Tree iterator operator++(int), pair<iterator,bool
   derived ctor `__forceinline`, or cl calls it out of line.
 - hkInplaceArray storage at +0x10 (not +0xc) means a 16-byte-aligned element type.
 - Unsolved: Wwise `operator!=` (68 identical copies): original loads o.p into esi, cl always folds it into cmp eax,[edx].
+Round 2 (D01-D20, 651 more): StaticInit bitfield without the top-bit step, hkArray ctor/setSize, pair ctors,
+hkThreadMemory setter + deallocateChunk, std::list _Insert / iterator ++, push-front, Wwise scalar deleting dtors,
+Lbound iterators, float vector ctors, `if (p) *p = v;`. Lessons:
+- Init lists always follow declaration order; when the stores run in another order, assign in the ctor body in asm order.
+  An arg going to a member out of argument order: map it in the init list (`b(z), c(y)`).
+- A member struct copied dword by dword with holes (not movq): a member struct with a user copy ctor and an __int64
+  field (its alignment makes the holes).
+- Inlined free-list push: write `count++` before `e->next = head; head = e;`.
+- Scalar deleting dtor: the marker goes on an out-of-line `X::~X() {}`; the pushed size is sizeof(X) rounded up to 4.
+- Unsolved: Wwise virtual calls `call dword ptr [eax+N]` under /O2-style scheduling (cl 14 /O2 always gives
+  `mov edx,[eax+N]; call edx`; /O1 adds a frame). Wwise may have been built with a different compiler.

@@ -44,6 +44,37 @@ Shapes and the source forms that matched:
        (zero from eax/al, -1 from ecx, imm). Ctor-body stores in asm order; all-ref form for zero-only runs,
        a run with non-zero immediates needs some plain stores (--form 1/2) or cl moves the `xor eax,eax` after the
        vptr store. Not matched: 008bf650, 008c0400 (`or ecx,-1` scheduled before the byte stores).
+
+The next 20 groups (matched/scratch/clusters_top2.tsv, ids D01-D20; Dec 17 run: 651 written, 651 MATCH):
+  D01  35-byte StaticInit bitfield id (gen_bitfield_init without the top-bit step): RMW of the global,
+       _ReadWriteBarrier, byte stores +2/+3.
+  D02  hkArray(T* buf, int size, int cap) ctor: init list, cap | 0x80000000.
+  D03  pair-like ctors from const refs (4 layouts). Stores whose order differs from the args: the init list maps
+       the later arg to the earlier member (`b(z), c(y)`), cl then keeps the asm order.
+  D04  hkArray<T>::setSize(n) = the C07 reserve inlined + `m_size = n`; sizeof(T) from the push.
+  D05  `int Add(int a, int b) { return a + b; }` (cdecl). Wwise 009a1f60 loads [esp+4] into eax first: not matched.
+  D06  hkThreadMemory setter `m.m_x = v; if (v == m.m_y) m.virt6(v);` (the cmp is scheduled above the store).
+  D07  std::list::_Insert with out-of-line _Buynode / _Incsize (iterator = node pointer).
+  D08  field-wise ctors (10 layouts). A struct member copied with holes / dword moves instead of movq = a member
+       struct with a user copy ctor holding an __int64 (alignment gives the holes). Store order != member order:
+       assignments in the ctor BODY in asm order (init lists follow declaration order).
+  D09  `int It::operator-(const It& o) const { return p - o.p; }`; sizeof(T) = round(2^(32+sar) / magic).
+  D10  ctor `: x(0), y(0) { c = p; x = ...; y = ...; }` - the zero stores survive because loads through p may alias.
+  D11  /O1 library stdcall forwarder `int __stdcall F(a, b, Obj* o) { return o->M(b); }`.
+  D12  list iterator postfix ++ (user copy ctor, inline p = p->next).
+  D13  intrusive push-front `n->next = head; head = n;`.
+  D14  Wwise scalar deleting dtor: out-of-line empty `virtual ~X() {}` (marker on it, symbol ??_G), class-level
+       `operator delete(void*, unsigned)`; sizeof(X) from the push.
+  D15  `It Tree::lower_bound(const K& k) { return It(Lbound(k)); }` (ecx passes through to the thiscall callee).
+  D16  float vector ctors (3 layouts, one with x/y args swapped).
+  D17  Wwise `Lock(); float r = m_f; Unlock(); return r;` NOT solved: the original calls `call dword ptr [eax+N]`
+       under /O2 scheduling; cl 14 /O2 always gives `mov edx,[eax+N]; call edx`, /O1 /Os give the memory call but
+       an ebp frame. No matched Wwise function contains a [reg+N] virtual call (Wwise looks like another compiler).
+       The value copy as an int register matched with `*(int*)&r = *(int*)&m_f`.
+  D18  `*out = 0; A(out, N); B(N);`.
+  D19  inlined hkThreadMemory::deallocateChunk for a fixed row: `count++` must come BEFORE `e->next = head;
+       head = e;` (cl keeps the add above the link stores). Rows at +0x38 + 8 * row.
+  D20  `void Construct(int* p, const int& v) { if (p) *p = v; }`.
 """
 import argparse, csv, glob, os, struct, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -80,7 +111,8 @@ def fixed(b, pattern):
 
 
 def members(cid):
-    for r in csv.reader(open(os.path.join(ROOT, 'matched/scratch/clusters_top.tsv')), delimiter='\t'):
+    tsv = 'clusters_top.tsv' if cid.startswith('C') else 'clusters_top2.tsv'    # D01-D20: the next 20 groups
+    for r in csv.reader(open(os.path.join(ROOT, 'matched/scratch', tsv)), delimiter='\t'):
         if r[0] == cid:
             return r[2].split()
     return []
@@ -607,8 +639,536 @@ def gen_C05(a):
     return None     # not solved: see the docstring
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# D01-D20: the next 20 clusters (matched/scratch/clusters_top2.tsv)
+
+def gen_D01(a):
+    """35-byte StaticInit bitfield id: RMW of the low half, then bytes +2/+3 (no top-bit check: byte 3 < 0x80)"""
+    b = fbytes(a)
+    if not fixed(b, 'a1........ 25........ 0d........ a3........ c605.......... c605.......... c3'): return None
+    g = u32(b, 1)
+    if u32(b, 16) != g or u32(b, 22) != g + 2 or u32(b, 29) != g + 3 or b[33] & 0x80: return None
+    andm, orv, b2, b3 = u32(b, 6), u32(b, 11), b[26], b[33]
+    return f'''// STATUS: MATCH (gen_clusters: D01)
+// Static bitfield id initialised by an inlined ctor: low 16 bits by AND/OR, bytes +2/+3 stored as bytes.
+// _ReadWriteBarrier keeps the RMW store (plain cl drops it as dead); byte 3 has no top bit, so no f24++ step.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+struct Id {{
+    unsigned int raw;
+    __forceinline Id()
+    {{
+        raw = (raw & 0x{andm:08x}) | 0x{orv:x};
+        _ReadWriteBarrier();
+        ((unsigned char*)this)[2] = 0x{b2:x};
+        ((unsigned char*)this)[3] = 0x{b3:x};
+    }}
+}};
+
+// FUNCTION: {a}
+Id g_StaticInit_{a};
+'''
+
+
+def gen_D02(a):
+    if not fixed(fbytes(a), '8b542408 8bc1 8b4c2404 8908 8b4c240c 81c900000080 895004 894808 c20c00'): return None
+    return f'''// STATUS: MATCH (gen_clusters: D02)
+// hkArray<T>(T* buffer, int size, int capacity) ctor over external storage: capacity | DONT_DEALLOCATE_FLAG.
+struct Elem {{ int v; }};
+struct hkArray {{
+    Elem* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+    hkArray(Elem* p, int size, int cap);
+}};
+
+// FUNCTION: {a}
+hkArray::hkArray(Elem* p, int size, int cap) : m_data(p), m_size(size), m_capacityAndFlags(cap | 0x80000000) {{}}
+'''
+
+
+D03_FORMS = {
+    '8bc1 8b4c2404 8b11 8b4c2408 8910 8b11 895004 c20800': '''struct S {
+    int first;
+    int second;
+    S(const int& a, const int& b);
+};
+
+// FUNCTION: {a}
+S::S(const int& a, const int& b) : first(a), second(b) {{}}''',
+    '8bc1 8b4c2404 8b11 8b4c240c 8910 8b542408 894804 895008 c20c00': '''struct S {
+    int a;
+    int b;
+    int c;
+    S(const int& x, int y, int z);
+};
+
+// FUNCTION: {a}
+S::S(const int& x, int y, int z) : a(x), b(z), c(y) {{}}''',
+    '8bc1 8b4c2404 8b11 8b4c2408 8910 8b11 895008 8b4904 89480c c20800': '''struct P8 {{ __int64 v; }};                         // 8-aligned, copied as two dwords
+struct S {
+    int first;
+    P8 second;                                         // +0x08
+    S(const int& a, const P8& b);
+};
+
+// FUNCTION: {a}
+S::S(const int& a, const P8& b) : first(a), second(b) {{}}''',
+    '8bc1 8b4c2404 8b11 8b4c2408 8910 8b11 8b4c2410 895004 8b54240c 894808 89500c c21000': '''struct S {
+    int a; int b; int c; int d;
+    S(const int& x, const int& y, int z, int w);
+};
+
+// FUNCTION: {a}
+S::S(const int& x, const int& y, int z, int w) : a(x), b(y), c(w), d(z) {{}}''',
+}
+
+
+def gen_D03(a):
+    b = fbytes(a)
+    for pat, src in D03_FORMS.items():
+        if fixed(b, pat):
+            return '// STATUS: MATCH (gen_clusters: D03)\n// pair-like ctor copying from const refs / values.\n' + \
+                src.replace('{{', '{').replace('}}', '}').replace('{a}', a) + '\n'
+    return None
+
+
+def gen_D04(a):
+    b = fbytes(a)
+    head = '56 8b742408 57 8bf9 8b4708 25ffffff3f 3bc6'
+    tail = '50 57 e8........ 83c40c 897704 5f 5e c20400'
+    if fixed(b, head + ' 7d14 03c0 3bf0 7c02 8bc6 6a.. ' + tail): esz = b[29]
+    elif fixed(b, head + ' 7d17 03c0 3bf0 7c02 8bc6 68........ ' + tail): esz = u32(b, 29)
+    else: return None
+    return f'''// STATUS: MATCH (gen_clusters: D04)
+// hkArray<T>::setSize(n) for a 0x{esz:x}-byte T: inline reserve (grow to max(n, 2 * capacity)), then m_size = n.
+struct hkArrayUtil {{ static void __cdecl _reserve(void* array, int reqElem, int sizeElem); }};
+{elem_decl(esz)}
+struct hkArray {{
+    Elem* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+    int getCapacity() const {{ return m_capacityAndFlags & 0x3fffffff; }}
+    void reserve(int n)
+    {{
+        if (getCapacity() < n) {{
+            int cap2 = 2 * getCapacity();
+            int newSize = (n < cap2) ? cap2 : n;
+            hkArrayUtil::_reserve(this, newSize, sizeof(Elem));
+        }}
+    }}
+    void setSize(int n);
+}};
+
+// FUNCTION: {a}
+void hkArray::setSize(int n) {{ reserve(n); m_size = n; }}
+'''
+
+
+def gen_D05(a):
+    # the one Wwise member (009a1f60) loads [esp+4] into eax: not reproduced (int/unsigned/pointer/local forms all
+    # load [esp+8] first)
+    if not fixed(fbytes(a), '8b442408 8b4c2404 03c1 c3'): return None
+    return f'''// STATUS: MATCH (gen_clusters: D05)
+// cdecl int add of two arguments.
+
+// FUNCTION: {a}
+int Add(int a, int b) {{ return a + b; }}
+'''
+
+
+def gen_D06(a):
+    if not fixed(fbytes(a), 'a1........ 50 ff15........ 8b4c2404 3b4828 894820 750a 8b10 51 8bc8 8b4218 ffd0 c3'):
+        return None
+    return f'''// STATUS: MATCH (gen_clusters: D06)
+// hkThreadMemory setter: store the value at +0x20, and when it equals the field at +0x28 call virtual slot 6.
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
+struct hkThreadMemory {{
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+    virtual void setStackSize(int n);                  // slot 6 (+0x18)
+    char pad[0x1c];
+    int m_x;                                           // +0x20
+    int pad24;
+    int m_y;                                           // +0x28
+    static hkThreadMemory& getInstance() {{ return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }}
+}};
+
+// FUNCTION: {a}
+void Set(int v)
+{{
+    hkThreadMemory& m = hkThreadMemory::getInstance();
+    m.m_x = v;
+    if (v == m.m_y) m.setStackSize(v);
+}}
+'''
+
+
+def gen_D07(a):
+    if not fixed(fbytes(a), '8b442408 53 8b5c2408 56 57 8bf9 8b4b04 50 51 53 8bcf e8........ 6a01 8bcf 8bf0 '
+                            'e8........ 897304 8b5604 5f 8932 5e 5b c20800'): return None
+    return f'''// STATUS: MATCH (gen_clusters: D07)
+// std::list<T>::_Insert(where, val) (_SECURE_SCL 0: the iterator is the node pointer): _Buynode and _Incsize
+// out of line, then link the new node before `where`.
+struct Node {{ Node* next; Node* prev; int val; }};
+struct List {{
+    int pad;
+    Node* BuyNode(Node* next, Node* prev, const int& v);
+    void IncSize(int n);
+    void Insert(Node* where, const int& v);
+}};
+
+// FUNCTION: {a}
+void List::Insert(Node* where, const int& v)
+{{
+    Node* n = BuyNode(where, where->prev, v);
+    IncSize(1);
+    where->prev = n;
+    n->prev->next = n;
+}}
+'''
+
+
+D08_FORMS = [
+    # (pattern, struct + ctor source)
+    ('8b542408 8bc1 8b4c2404 8908 8b4c240c 894808 8b4c2410 895004 8b11 89500c 8b4904 8a542414 894810 885014 '
+     'c6401500 c21400', 'struct P {{ int x, y; }};', 'int a; int b; int c;\n    P d;'),
+    ('8b542408 8bc1 8b4c2404 8908 8b4c240c 894808 8b4c2410 895004 f30f7e01 8a542414 660fd64010 f30f7e4108 '
+     '660fd64018 885020 c6402100 c21400', 'struct P {{ double x, y; }};', 'int a; int b; int c;\n    P d;'),
+    ('8b542408 8bc1 8b4c2404 8908 8b4c240c 894808 8b4c2410 895004 8b11 895010 8b5104 895014 8b4908 8a542414 '
+     '894818 885020 c6402100 c21400', 'struct P {{ __int64 x; int y; P(const P& o) : x(o.x), y(o.y) {{}} }};',
+     'int a; int b; int c;\n    P d;'),
+    ('8b542408 8bc1 8b4c2404 8908 8b4c240c 894808 8b4c2410 895004 8b11 895010 8b5108 895018 8b490c 8a542414 '
+     '89481c 885020 c6402100 c21400', 'struct P {{ int x; __int64 y; P(const P& o) : x(o.x), y(o.y) {{}} }};',
+     'int a; int b; int c;\n    P d;'),
+    ('8b542408 8bc1 8b4c2404 8908 8b4c240c 894808 8b4c2410 895004 8b11 895010 8b5104 895014 8b5108 895018 '
+     '8b490c 8a542414 89481c 885020 c6402100 c21400',
+     'struct P {{ int x; int y; __int64 z; P(const P& o) : x(o.x), y(o.y), z(o.z) {{}} }};',
+     'int a; int b; int c;\n    P d;'),
+]
+D08_PLAIN = {
+    '8b542408 8bc1 8b4c2404 8908 8b4c240c 895004 894808 c20c00':
+        ('int a; int b; int c;', 'int a_, int b_, int c_', ': a(a_), b(b_), c(c_) {{}}'),
+    '8b542408 8bc1 8b4c2404 8908 8b4c240c 895004 8b542410 894808 89500c c21000':
+        ('int a; int b; int c; int d;', 'int a_, int b_, int c_, int d_', ': a(a_), b(b_), c(c_), d(d_) {{}}'),
+    '8b542408 8bc1 8b4c2404 8908 8b4c240c 895004 8b542410 894808 8b4c2414 89500c 894810 c21800':
+        ('int a; int b; int c; int d; int e;', 'int a_, int b_, int c_, int d_, int e_, int unused',
+         ': a(a_), b(b_), c(c_), d(d_), e(e_) {{}}'),
+    '8b54240c 8bc1 8b4c2404 8908 8b4c2408 895008 894804 c20c00':
+        ('int a; int b; int c;', 'int a_, int b_, int c_', '{{ a = a_; c = c_; b = b_; }}   // body order = store order'),
+    '8b54240c 8bc1 8b4c2408 8908 8b4c2410 895004 8b542404 89480c 899010040000 c21000':
+        ('int a; int b; int pad8; int c; char buf[0x400]; int d;', 'int d_, int a_, int b_, int c_',
+         ': a(a_), b(b_), c(c_), d(d_) {{}}'),
+}
+
+
+def gen_D08(a):
+    b = fbytes(a)
+    for pat, pdecl, fields in D08_FORMS:
+        if fixed(b, pat):
+            body = f'''{pdecl}
+struct S {{
+    {fields}
+    bool e; bool f;
+    S(int a_, int b_, int c_, const P& d_, bool e_);
+}};
+
+// FUNCTION: {a}
+S::S(int a_, int b_, int c_, const P& d_, bool e_) : a(a_), b(b_), c(c_), d(d_), e(e_), f(false) {{{{}}}}'''
+            break
+    else:
+        for pat, (fields, params, init) in D08_PLAIN.items():
+            if fixed(b, pat):
+                body = f'''struct S {{{{
+    {fields}
+    S({params});
+}}}};
+
+// FUNCTION: {a}
+S::S({params}) {init}'''
+                break
+        else:
+            if not fixed(b, '8b542408 8bc1 8b4c2404 8908 8b4c240c 895004 894808 8d5018 89500c c7401000000000 '
+                            'c74014........ c20c00'): return None
+            flags = u32(b, 0x26)
+            if flags & 0xc0000000 != 0x80000000: return None
+            n = flags & 0x3fffffff
+            body = f'''struct Elem {{{{ int v; }}}};
+struct hkArray {{{{
+    Elem* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+    hkArray(Elem* p, int size, int cap) : m_data(p), m_size(size), m_capacityAndFlags(cap | 0x80000000) {{{{}}}}
+}}}};
+struct hkInplaceArray : hkArray {{{{
+    Elem m_storage[{n}];
+    hkInplaceArray() : hkArray(m_storage, 0, {n}) {{{{}}}}
+}}}};
+struct S {{{{
+    int a; int b; int c;
+    hkInplaceArray arr;                                // +0x0c, storage at +0x18
+    S(int a_, int b_, int c_);
+}}}};
+
+// FUNCTION: {a}
+S::S(int a_, int b_, int c_) : a(a_), b(b_), c(c_) {{{{}}}}'''
+    body = body.replace('{{', '{').replace('}}', '}')
+    return f'''// STATUS: MATCH (gen_clusters: D08)
+// Field-wise ctor of a small struct from its arguments (init list in member order; struct copies memberwise).
+{body}
+'''
+
+
+def gen_D09(a):
+    b = fbytes(a)
+    if not fixed(b, '8b442404 8b09 2b08 b8........ f7e9 c1fa.. 8bc2 c1e81f 03c2 c20400'): return None
+    magic, sh = u32(b, 9), b[17]
+    d = round(2 ** (32 + sh) / magic)
+    if d < 2 or (2 ** (32 + sh) + d - 1) // d != magic: return None    # cl's magic is ceil(2^(32+s) / d)
+    return f'''// STATUS: MATCH (gen_clusters: D09)
+// iterator difference `this->p - o.p` for a 0x{d:x}-byte element (signed magic divide).
+{elem_decl(d)}
+struct It {{
+    Elem* p;
+    int operator-(const It& o) const;
+}};
+
+// FUNCTION: {a}
+int It::operator-(const It& o) const {{ return (int)(p - o.p); }}
+'''
+
+
+def gen_D10(a):
+    b = fbytes(a)
+    head = '8bc1 33c9 894804 894808 8b4c2404 8908'
+    if fixed(b, head + ' 8b5104 8b12 895004 8b4904 894808 c20400'):
+        return f'''// STATUS: MATCH (gen_clusters: D10)
+// iterator ctor: members zeroed in the init list, then set in the body (the zero stores stay: the loads through
+// the argument may alias this).
+struct Node {{ Node* next; }};
+struct C {{ int a; Node* head; }};
+struct It {{
+    C* c;
+    Node* node;
+    Node* head;
+    It(C* p);
+}};
+
+// FUNCTION: {a}
+It::It(C* p) : node(0), head(0) {{ c = p; node = p->head->next; head = p->head; }}
+'''
+    if fixed(b, head + ' 8b5104 895004 8b4908 894808 c20400'):
+        return f'''// STATUS: MATCH (gen_clusters: D10)
+// ctor: members zeroed in the init list, then copied in the body (the zero stores stay: the argument may alias).
+struct C {{ int a; int x; int y; }};
+struct It {{
+    C* c;
+    int x;
+    int y;
+    It(C* p);
+}};
+
+// FUNCTION: {a}
+It::It(C* p) : x(0), y(0) {{ c = p; x = p->x; y = p->y; }}
+'''
+    return None
+
+
+def gen_D11(a):
+    if not fixed(fbytes(a), 'ff742408 8b4c2410 e8........ c20c00'): return None
+    return f'''// FLAGS: /O1 /Gy
+// STATUS: MATCH (gen_clusters: D11)
+// /O1 library stdcall forwarder: (a, b, obj) -> obj->M(b).
+struct Obj {{ int M(int x); }};
+
+// FUNCTION: {a}
+int __stdcall F(int a, int b, Obj* o) {{ return o->M(b); }}
+'''
+
+
+def gen_D12(a):
+    if not fixed(fbytes(a), '8b11 8b442404 8910 8b12 8911 c20800'): return None
+    return f'''// STATUS: MATCH (gen_clusters: D12)
+// list iterator postfix operator++(int): copy (user copy ctor -> hidden return pointer), p = p->next.
+struct Node {{ Node* next; }};
+struct It {{
+    Node* p;
+    It(const It& o) : p(o.p) {{}}
+    It operator++(int);
+}};
+
+// FUNCTION: {a}
+It It::operator++(int) {{ It t = *this; p = p->next; return t; }}
+'''
+
+
+def gen_D13(a):
+    if not fixed(fbytes(a), '8b5108 8b442404 8910 894108 c20400'): return None
+    return f'''// STATUS: MATCH (gen_clusters: D13)
+// intrusive singly linked list push-front: n->next = head; head = n (head at +8).
+struct Node {{ Node* next; }};
+struct L {{
+    int a, b;
+    Node* head;                                        // +0x08
+    void Push(Node* n);
+}};
+
+// FUNCTION: {a}
+void L::Push(Node* n) {{ n->next = head; head = n; }}
+'''
+
+
+def gen_D14(a):
+    b = fbytes(a)
+    head, tail = 'f644240401 56 8bf1 c706........', '56 e8........ 83c408 8bc6 5e c20400'
+    if fixed(b, head + ' 740b 6a.. ' + tail): size = b[0x11]
+    elif fixed(b, head + ' 740e 68........ ' + tail): size = u32(b, 0x11)
+    else: return None
+    if size < 4 or size % 4: return None
+    pad = f'\n    char pad[0x{size - 4:x}];' if size > 4 else ''
+    return f'''// STATUS: MATCH (gen_clusters: D14)
+// Wwise scalar deleting destructor: empty virtual dtor (vptr store), then the class operator delete(p, size 0x{size:x}).
+struct X {{
+    static void operator delete(void* p, unsigned int n);
+    virtual ~X();{pad}
+}};
+
+// FUNCTION: {a}
+X::~X() {{}}
+'''
+
+
+def gen_D15(a):
+    if not fixed(fbytes(a), '8b442408 50 e8........ 8b4c2404 8901 8bc1 c20800'): return None
+    return f'''// STATUS: MATCH (gen_clusters: D15)
+// std::_Tree lower_bound-style wrapper: iterator(_Lbound(key)); this passes through in ecx, the iterator (user
+// copy ctor) is returned through the hidden pointer.
+struct Node;
+struct It {{ Node* p; It(Node* q) : p(q) {{}} It(const It& o) : p(o.p) {{}} }};
+struct Tree {{
+    Node* Lbound(const int& k);
+    It lower_bound(const int& k);
+}};
+
+// FUNCTION: {a}
+It Tree::lower_bound(const int& k) {{ return It(Lbound(k)); }}
+'''
+
+
+D16_FORMS = {
+    'f30f10442404 8bc1 f30f1100 f30f10442408 f30f114004 f30f1044240c f30f114008 f30f10442410 f30f11400c c21000':
+        ('float x, y, z, w;', 'float a, float b, float c, float d', 'x(a), y(b), z(c), w(d)'),
+    'f30f10442404 8bc1 f30f1100 f30f10442408 f30f114004 f30f1044240c f30f114008 c20c00':
+        ('float x, y, z;', 'float a, float b, float c', 'x(a), y(b), z(c)'),
+    'f30f10442408 8bc1 f30f1100 f30f10442404 f30f114004 f30f1044240c f30f114008 c20c00':
+        ('float x, y, z;', 'float a, float b, float c', 'x(b), y(a), z(c)'),
+}
+
+
+def gen_D16(a):
+    b = fbytes(a)
+    for pat, (fields, params, init) in D16_FORMS.items():
+        if fixed(b, pat):
+            return f'''// STATUS: MATCH (gen_clusters: D16)
+// float vector ctor from its components.
+struct V {{
+    {fields}
+    V({params});
+}};
+
+// FUNCTION: {a}
+V::V({params}) : {init} {{}}
+'''
+    return None
+
+
+def gen_D17(a):
+    return None     # not solved: see the docstring
+
+
+def gen_D18(a):
+    b = fbytes(a)
+    if not fixed(b, '8b442404 56 6a.. 50 8bf1 c70000000000 e8........ 6a.. 8bce e8........ 5e c20400'): return None
+    if b[6] != b[0x16]: return None
+    n = b[6]
+    return f'''// STATUS: MATCH (gen_clusters: D18)
+// *out = 0; this->A(out, {n}); this->B({n}).
+struct X {{
+    void A(int* out, int n);
+    void B(int n);
+    void F(int* out);
+}};
+
+// FUNCTION: {a}
+void X::F(int* out) {{ *out = 0; A(out, 0x{n:x}); B(0x{n:x}); }}
+'''
+
+
+def gen_D19(a):
+    b = fbytes(a); c = Bytes(b)
+    if not (c.eat('a1') and c.dword() is not None and c.eat('5650ff15') and c.dword() is not None and c.eat('8bf0')):
+        return None
+    if c.eat('8b4e'): cnt = c.byte()
+    elif c.eat('8b8e'): cnt = c.dword()
+    else: return None
+    if not c.eat('3b4e347c0b6a006a'): return None
+    row = c.byte()
+    if not c.eat('8bcee8'): return None
+    c.dword()
+    if c.eat('8b56'): head = c.byte()
+    elif c.eat('8b96'): head = c.dword()
+    else: return None
+    if not c.eat('8b442408'): return None
+    if c.eat('8346'): cnt2 = c.byte()
+    elif c.eat('8386'): cnt2 = c.dword()
+    else: return None
+    if not c.eat('01 8910'.replace(' ', '')): return None
+    if c.eat('8946'): head2 = c.byte()
+    elif c.eat('8986'): head2 = c.dword()
+    else: return None
+    if not (c.eat('5ec3') and c.done()): return None
+    if head != 0x38 + 8 * row or cnt != head + 4 or cnt2 != cnt or head2 != head or row >= 32: return None
+    return f'''// STATUS: MATCH (gen_clusters: D19)
+// inlined hkThreadMemory::deallocateChunk for a fixed size (free-list row {row}): flush the row when full, then
+// push the block (count++ is written before the link stores).
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
+struct FreeList {{ void* head; int count; }};
+struct Elem {{ void* next; }};
+struct hkThreadMemory {{
+    char pad[0x34];
+    int m_maxNumElemsOnFreeList;                       // +0x34
+    FreeList m_free[32];                               // +0x38
+    void clearRow(int row, int x);
+    static hkThreadMemory& getInstance() {{ return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }}
+}};
+
+// FUNCTION: {a}
+void Free(void* p)
+{{
+    hkThreadMemory& m = hkThreadMemory::getInstance();
+    if (m.m_free[{row}].count >= m.m_maxNumElemsOnFreeList) m.clearRow({row}, 0);
+    Elem* e = (Elem*)p;
+    m.m_free[{row}].count++;
+    e->next = m.m_free[{row}].head;
+    m.m_free[{row}].head = e;
+}}
+'''
+
+
+def gen_D20(a):
+    if not fixed(fbytes(a), '8b442404 85c0 7408 8b4c2408 8b11 8910 c3'): return None
+    return f'''// STATUS: MATCH (gen_clusters: D20)
+// placement construct: if (p) *p = v (allocator::construct of a 4-byte T).
+
+// FUNCTION: {a}
+void Construct(int* p, const int& v) {{ if (p) *p = v; }}
+'''
+
+
 GENS = {'C01': gen_C01, 'C02': gen_C02, 'C03': gen_C03, 'C04': gen_C04, 'C05': gen_C05, 'C06': gen_C06,
         'C07': gen_C07, 'C08': gen_C08, 'C09': gen_C09, 'C10': gen_C10, 'C11': gen_C11, 'C12': gen_C12}
+GENS.update({f'D{i:02d}': globals()[f'gen_D{i:02d}'] for i in range(1, 21)})
 
 
 def main():

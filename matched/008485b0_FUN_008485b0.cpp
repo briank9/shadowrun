@@ -1,0 +1,10 @@
+// STATUS: MATCH (gen_clusters: D09)
+// iterator difference `this->p - o.p` for a 0x30-byte element (signed magic divide).
+struct Elem { int v[12]; };               // sizeof 0x30
+struct It {
+    Elem* p;
+    int operator-(const It& o) const;
+};
+
+// FUNCTION: 008485b0
+int It::operator-(const It& o) const { return (int)(p - o.p); }
