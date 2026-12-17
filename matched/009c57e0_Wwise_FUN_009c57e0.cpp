@@ -1,20 +1,22 @@
-// STATUS: MATCH (cl 13.10)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// FUNCTION: 0x009c57e0
-
-struct Item_009c57e0 { int id; int pad; };
-struct Arr_009c57e0 {
-    int pad[2];
-    Item_009c57e0* m_pBegin;
-    Item_009c57e0* m_pEnd;
-    bool FindIdx(int id, unsigned short& outIdx);
+struct Entry {
+    int id;
+    int val;
 };
-bool Arr_009c57e0::FindIdx(int id, unsigned short& outIdx) {
-    unsigned int idx = 0;
-    for (Item_009c57e0* it = m_pBegin; it != m_pEnd; ++it, ++idx) {
-        if (it->id == id) {
-            outIdx = (unsigned short)idx;
+struct Obj {
+    char pad[8];
+    Entry* begin;
+    Entry* end;
+    bool FindIndex(int id, unsigned short* out);
+};
+// FUNCTION: 009c57e0
+bool Obj::FindIndex(int id, unsigned short* out) {
+    unsigned short i = 0;
+    for (Entry* p = begin; p != end; ++p, ++i) {
+        if (p->id == id) {
+            *out = i;
             return true;
         }
     }

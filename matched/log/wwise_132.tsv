@@ -1,0 +1,5 @@
+009c0fd0	62.5	48	18	/O2 /Gy	COMPILER 1310, pop esi / end reload
+009c1520	12.5	48	42	/O2 /Gy	COMPILER 1310, _Pow_int(x,2)
+009c1550	12.5	48	42	/O2 /Gy	COMPILER 1310, _Pow_int(x,3)
+009c57e0	100.0	48	0	/O2 /Gy	COMPILER 1310, new file
+009c6a70	100.0	48	0	/O2 /Gy	COMPILER 1310, new file
