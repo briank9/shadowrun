@@ -1,0 +1,5 @@
+00bb6e46	100.0	0	1	/O1 /Gy	from scratch: call fn ptr in arg object with 3 args, stdcall, no tail jump
+00bc0500	100.0	0	1	default	already matched file; check.py MATCH verified
+00bc0590	100.0	0	1	default	already matched file; check.py MATCH verified
+00bc05b0	100.0	0	1	default	already matched file; check.py MATCH verified
+00bc07c0	100.0	0	1	default	already matched file; check.py MATCH verified

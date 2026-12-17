@@ -1,0 +1,5 @@
+004458f0	100.0	0	0	default	already matched (matched/004458f0_FUN_004458f0.cpp), check.py MATCH
+00445a70	100.0	0	0	default	already matched (matched/00445a70_FUN_00445a70.cpp), check.py MATCH
+004461c0	100.0	0	0	default	already matched (matched/004461c0_FUN_004461c0.cpp), check.py MATCH
+004465f0	100.0	0	6	default	from scratch: base+idx*44 through out ptr; plain store order stuck at 38.9 pct; Tn(out) join on the store target fixed the eax/edx register choice
+00447d60	100.0	0	0	default	already matched (matched/00447d60_FUN_00447d60.cpp), check.py MATCH

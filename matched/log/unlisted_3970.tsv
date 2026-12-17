@@ -1,0 +1,5 @@
+00414b50	100.0	0	1	default	from scratch: two-int setter returning this (ret 8)
+00414bb0	100.0	0	0	default	already matched (matched/00414bb0_FUN_00414bb0.cpp), check.py MATCH
+00414c30	100.0	0	0	default	already matched (matched/00414c30_FUN_00414c30.cpp), check.py MATCH
+00414cd0	100.0	0	0	default	already matched (matched/00414cd0_FUN_00414cd0.cpp), check.py MATCH
+00414d10	100.0	0	0	default	already matched (matched/00414d10_FUN_00414d10.cpp), check.py MATCH

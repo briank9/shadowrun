@@ -1,0 +1,5 @@
+0068d480	100.0	0	0	default	already matched (0068d480_FUN_0068d480.cpp); not timed
+0068d680	100.0	0	0	default	already matched (0068d680_FUN_0068d680.cpp); not timed
+0068d7b0	100.0	0	0	default	already matched (0068d7b0_FUN_0068d7b0.cpp); not timed
+006a0d60	100.0	0	0	default	already matched (006a0d60_FUN_006a0d60.cpp); not timed
+006a1fb0	88.9	0	9	default	partial: 88.9%; lea ecx vs original lea edx for &arg2 (register choice); join/temp/flag variants (/O1 /Gy, /Od, /O2 /Oy-, /O1 /Oy- /Gy, /O2 /EHsc) did not change it; callee 0x65d700 stdcall, args (&b,c)

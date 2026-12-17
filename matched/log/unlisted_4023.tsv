@@ -1,0 +1,5 @@
+0058c5d0	100.0	0	0	default	matched before this batch (not worked on); score re-checked
+0058c950	100.0	0	0	default	matched before this batch (not worked on); score re-checked
+0058c970	100.0	0	0	default	matched before this batch (not worked on); score re-checked
+0058d2f0	100.0	0	0	default	matched before this batch (not worked on); score re-checked
+0058d310	100.0	0	1	default	At(i) 8-byte element pointer, hidden ret ptr (sister 0058d2f0 shape)

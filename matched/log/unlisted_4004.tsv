@@ -1,0 +1,5 @@
+004e7350	100.0	0	1	default	verified by check.py; automatch
+004e7370	100.0	0	1	default	verified by check.py
+004e8f00	100.0	0	1	default	verified by check.py; automatch
+004e90a0	100.0	0	1	default	verified by check.py; automatch
+004ea970	94.4	0	1	default	partial: x kept in edx; second not goes to eax (orig: not ecx in place). Tried ~40 forms

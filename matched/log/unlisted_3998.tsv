@@ -1,0 +1,5 @@
+004b66b0	100.0	0	0	default	already matched (matched/004b66b0_FUN_004b66b0.cpp), check.py MATCH
+004b6870	100.0	0	0	default	already matched (matched/004b6870_FUN_004b6870.cpp), check.py MATCH
+004bcd40	100.0	0	0	default	already matched (matched/004bcd40_FUN_004bcd40.cpp), check.py MATCH
+004bcf20	100.0	0	0	default	already matched (matched/004bcf20_FUN_004bcf20.cpp), check.py MATCH
+004be3f0	100.0	0	1	default	from scratch: float wrapper around sqrtf (CRT _CIsqrt), first try

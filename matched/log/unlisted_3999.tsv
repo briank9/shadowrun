@@ -1,0 +1,5 @@
+004ca8d0	100.0	0	1	default	from scratch: sets byte at +0x64 and copies double from global +0x30 to +0x70, first try
+004cbf60	100.0	0	0	default	already matched (matched/004cbf60_FUN_004cbf60.cpp), check.py MATCH
+004cbf80	100.0	0	0	default	already matched (matched/004cbf80_FUN_004cbf80.cpp), check.py MATCH
+004d3660	100.0	0	0	default	already matched (matched/004d3660_FUN_004d3660.cpp), check.py MATCH
+004d36c0	100.0	0	0	default	already matched (matched/004d36c0_FUN_004d36c0.cpp), check.py MATCH

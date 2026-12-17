@@ -1,0 +1,5 @@
+0043e1b0	100.0	0	1	default	from scratch: if (g) g->Run(); return 0 (free function, global)
+00441fb0	100.0	0	0	default	already matched (matched/00441fb0_FUN_00441fb0.cpp), check.py MATCH
+00442610	100.0	0	0	default	already matched (matched/00442610_FUN_00442610.cpp), check.py MATCH
+00444b90	100.0	0	0	default	already matched (matched/00444b90_FUN_00444b90.cpp), check.py MATCH
+00445120	100.0	0	0	default	already matched (matched/00445120_FUN_00445120.cpp), check.py MATCH

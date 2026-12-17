@@ -1,0 +1,5 @@
+00438900	100.0	0	0	default	already matched (matched/00438900_FUN_00438900.cpp), check.py MATCH
+00438d90	100.0	0	0	default	already matched (matched/00438d90_FUN_00438d90.cpp), check.py MATCH
+00439310	100.0	0	0	default	already matched (matched/00439310_FUN_00439310.cpp), check.py MATCH
+00439330	100.0	0	0	default	already matched (matched/00439330_FUN_00439330.cpp), check.py MATCH
+00439350	100.0	0	1	default	from scratch: pair setter (first field = arg, second = 0), sister of 004387c0

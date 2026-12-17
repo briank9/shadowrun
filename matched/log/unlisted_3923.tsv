@@ -1,0 +1,5 @@
+00868ec0	100.0	0	0	default	already matched (status 100), not touched
+00868ee0	100.0	0	0	default	already matched (status 100), not touched
+0086a010	100.0	0	1	default	new: if (dst) *dst = *src; (sister 00752730 shape)
+0086fab0	100.0	0	0	default	already matched (status 100), not touched
+00872e50	100.0	0	0	default	already matched (status 100), not touched

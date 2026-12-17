@@ -1,0 +1,5 @@
+008cef60	100.0	0	0	default	already matched (status 100), not touched
+008cef80	100.0	0	0	default	already matched (status 100), not touched
+008cefa0	100.0	0	0	default	already matched (status 100), not touched
+008cf010	100.0	0	0	default	already matched (status 100), not touched
+008efa00	100.0	0	1	default	new: thiscall, u16 field xor (+0x124 ^ +0x122)

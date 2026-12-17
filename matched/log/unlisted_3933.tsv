@@ -1,0 +1,5 @@
+00a3c0a0	100.0	0	0	default	already matched (status 100), not touched
+00a3c1a0	100.0	0	2	default	new: register-ABI static helper with same-file caller (eax = dividend)
+00a3d1a0	100.0	0	0	default	already matched (status 100), not touched
+00a3d2a0	100.0	0	0	default	already matched (status 100), not touched
+00a3f7e0	100.0	0	0	default	already matched (status 100), not touched

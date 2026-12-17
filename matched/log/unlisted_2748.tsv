@@ -1,0 +1,5 @@
+006690d0	100.0	0	0		already matched (automatch template retstruct)
+006691e0	100.0	0	0		already matched (sister 004e8df0 pattern)
+00669290	100.0	0	0		already matched (sister 004e8df0 pattern)
+0066a450	100.0	300	2	default + dllimport	from scratch: thiscall add ecx,4 + push + IAT call; needs extern dllimport for call [IAT] form
+0066a760	100.0	0	0		already matched (sister 004e8df0 pattern)

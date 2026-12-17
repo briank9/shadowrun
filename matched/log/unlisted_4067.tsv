@@ -1,0 +1,5 @@
+00672840	100.0	0	2	default	returns *this (eax=this kept); f_0 += n*20
+00672da0	100.0	0	0	default	matched before this batch (not worked on); score re-checked
+0067a420	100.0	0	0	default	matched before this batch (not worked on); score re-checked
+0067aca0	100.0	0	0	default	matched before this batch (not worked on); score re-checked
+0067acc0	100.0	0	0	default	matched before this batch (not worked on); score re-checked

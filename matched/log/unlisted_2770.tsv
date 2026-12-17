@@ -1,0 +1,5 @@
+0070ca60	100.0	0	0		already matched
+0071dde0	100.0	0	0		already matched
+0071ddf0	100.0	0	0		already matched
+0071df00	100.0	0	0		already matched
+0071e250	100.0	300	3	default	from scratch: cmp [global],0; bool via if(...) return true; return false;

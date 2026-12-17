@@ -1,0 +1,5 @@
+0045d780	100.0	0	0	default	already matched (matched/0045d780_FUN_0045d780.cpp), check.py MATCH
+0045d830	100.0	0	0	default	already matched (matched/0045d830_FUN_0045d830.cpp), check.py MATCH
+0045d8b0	100.0	0	0	default	already matched (matched/0045d8b0_FUN_0045d8b0.cpp), check.py MATCH
+0045da30	100.0	0	1	default	from scratch: base + idx*8 (8-byte elements) through out ptr, first try
+0045ffc0	100.0	0	0	default	already matched (matched/0045ffc0_FUN_0045ffc0.cpp), check.py MATCH

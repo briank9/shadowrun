@@ -1,0 +1,5 @@
+00410920	100.0	0	0	default	already matched (matched/00410920_FUN_00410920.cpp), check.py MATCH
+00411020	100.0	0	1	default	from scratch: two-int setter returning this (ret 8), sister of 00414b50
+00411270	100.0	0	0	default	already matched (matched/00411270_FUN_00411270.cpp), check.py MATCH
+00411290	100.0	0	0	default	already matched (matched/00411290_FUN_00411290.cpp), check.py MATCH
+004112b0	100.0	0	0	default	already matched (matched/004112b0_FUN_004112b0.cpp), check.py MATCH

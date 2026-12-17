@@ -1,0 +1,5 @@
+004149f0	100.0	0	0	default	already matched (status 100), not touched
+004153c0	100.0	0	0	default	already matched (status 100), not touched
+0041c930	100.0	0	0	default	already matched (status 100), not touched
+004275c0	100.0	0	3	/O2 /Gy /EHsc	new: thiscall pass this->dword to stdcall pool destroy, return result (extern callee, default flags)
+00427630	100.0	0	1	/O2 /Gy /EHsc	new: twin of 004275c0

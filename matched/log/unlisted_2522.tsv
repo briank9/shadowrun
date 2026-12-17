@@ -1,0 +1,5 @@
+00b8816a	100.0	0	0	default	already matched (matched/00b8816a_FUN_00b8816a.cpp), check.py MATCH
+00b976a4	100.0	0	0	default	already matched (matched/00b976a4_FUN_00b976a4.cpp), check.py MATCH
+00b9fa82	100.0	0	0	default	already matched (matched/00b9fa82_FUN_00b9fa82.cpp), check.py MATCH
+00baf158	100.0	0	2	/O1 /Gy	from scratch: push [ecx+4] + call stdcall DestroyPool, result ignored
+00baf1e6	100.0	0	2	/O1 /Gy	from scratch: same shape as 00baf158

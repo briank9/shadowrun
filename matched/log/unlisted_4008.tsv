@@ -1,0 +1,5 @@
+004ef9d0	100.0	0	0	default	matched before this batch (not worked on); score re-checked
+004f1380	100.0	0	1	default	bitfield-style or into field at +0x28 (thiscall, ret 4)
+004f3e80	100.0	0	0	default	matched before this batch (not worked on); score re-checked
+004f3ea0	100.0	0	0	default	matched before this batch (not worked on); score re-checked
+004f4020	100.0	0	0	default	matched before this batch (not worked on); score re-checked

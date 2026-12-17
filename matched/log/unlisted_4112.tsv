@@ -1,0 +1,5 @@
+0082fc20	100.0	0	1	default	MATCH: __stdcall wrapper, p->Method(1.0f) (fld1 arg)
+00832340	100.0	0	0	default	already matched (00832340_FUN_00832340.cpp); not timed
+008323a0	100.0	0	0	default	already matched (008323a0_FUN_008323a0.cpp); not timed
+00832c60	100.0	0	0	default	already matched (00832c60_FUN_00832c60.cpp); not timed
+00832d30	100.0	0	0	default	already matched (00832d30_FUN_00832d30.cpp); not timed

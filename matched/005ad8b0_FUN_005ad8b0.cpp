@@ -1,0 +1,10 @@
+// STATUS: MATCH (scratch: 16-byte element pointer At)
+struct E16 { int v[4]; };
+struct It16 { E16* p; It16(E16* q) : p(q) {} It16(const It16& o) : p(o.p) {} };
+struct Vec16 {
+    E16* first;
+    It16 At(int i);
+};
+
+// FUNCTION: 005ad8b0
+It16 Vec16::At(int i) { return It16(first + i); }

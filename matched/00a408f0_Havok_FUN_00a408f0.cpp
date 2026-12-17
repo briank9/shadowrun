@@ -1,0 +1,17 @@
+// STATUS: MATCH (unlisted_3934) register-ABI static helper (eax = dividend, ecx = this): this + (x / f_24) * (f_10 + 1)
+// The same-file caller below makes cl use the eax/ecx convention for the static helper.
+struct S {
+    char pad_0[0x10];
+    unsigned f_10;
+    char pad_14[0x10];
+    unsigned f_24;
+};
+
+static __declspec(noinline) char* Havok_FUN_00a408f0(S* self, unsigned x);
+char* CallerHook_3934(S* self, unsigned x) { return Havok_FUN_00a408f0(self, x); }
+
+// FUNCTION: 00a408f0
+static __declspec(noinline) char* Havok_FUN_00a408f0(S* self, unsigned x)
+{
+    return (char*)self + (x / self->f_24) * (self->f_10 + 1);
+}

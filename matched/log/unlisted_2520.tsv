@@ -1,0 +1,5 @@
+00b704a0	100.0	0	0	default	already matched (matched/00b704a0_Havok_FUN_00b704a0.cpp), check.py MATCH
+00b704c0	100.0	0	0	default	already matched (matched/00b704c0_Havok_FUN_00b704c0.cpp), check.py MATCH
+00b70950	100.0	0	0	default	already matched (matched/00b70950_Havok_FUN_00b70950.cpp), check.py MATCH
+00b74473	100.0	0	2	/O1 /Gy	from scratch: push [ecx+4] + call stdcall SafeFree_Object; push-from-memory is /O1
+00b7456b	100.0	0	2	/O1 /Gy	from scratch: same shape as 00b74473

@@ -1,0 +1,5 @@
+00761a30	100.0	0	0	default	already matched (00761a30_FUN_00761a30.cpp); not timed
+00762530	100.0	0	0	default	already matched (00762530_FUN_00762530.cpp); not timed
+00762550	100.0	0	0	default	already matched (00762550_FUN_00762550.cpp); not timed
+0076a270	100.0	0	1	default	MATCH: float local t = f_188*f_10 (x87 return)
+00770280	100.0	0	0	default	already matched (00770280_FUN_00770280.cpp); not timed

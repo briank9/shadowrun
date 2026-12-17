@@ -1,0 +1,5 @@
+005eacc0	100.0	0	0	default	matched before this batch (not worked on); score re-checked
+005f2870	100.0	0	3	default	stdcall wrapper, bool r = callee(p) != 0; return r (plain return tail-jumps)
+005f28b0	100.0	0	0	default	matched before this batch (not worked on); score re-checked
+005f2990	100.0	0	0	default	matched before this batch (not worked on); score re-checked
+005f61e0	100.0	0	0	default	matched before this batch (not worked on); score re-checked
