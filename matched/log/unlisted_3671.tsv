@@ -1,0 +1,5 @@
+00c17b30	100.0	0	1	default	new: thiscall *out = this+0x8c
+00c19c30	100.0	0	1	default	already matched (verified)
+00402a90	100.0	0	1	default	new: thiscall stores two stack args to +0 and +4 (stdcall ret 8)
+00402e70	100.0	0	1	default	already matched (verified)
+004044f0	100.0	0	1	default	already matched (verified)

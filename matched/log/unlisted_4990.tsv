@@ -1,0 +1,5 @@
+0068f660	100.0	0	0	default	MATCH (automatch: template gvcallref)
+0068f800	100.0	0	0	default	MATCH (automatch: template gvcallref)
+006c1ab0	100.0	0	0	default	MATCH (unlisted_4994: bit test of byte flags at +0xd4 against (1 << arg), returns bool as int)
+006f6510	100.0	0	0	default	MATCH (gen_clusters: C03)
+006f6530	100.0	0	0	default	MATCH (gen_clusters: C03)

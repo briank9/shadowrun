@@ -1,0 +1,5 @@
+004dbfe0	100.0	0	0		automatch twin, already MATCH (checked, not touched)
+004dcc70	100.0	0	40		NEW: tail-forwarding wrapper, 4 ptr args + 2 zero int args (union char/int temp read twice) to 0x4db8b0; ~40 variants tried, family of 5 (0052cd00 0589560 0079dfb0 0081a2b0 same bytes)
+004e6350	100.0	0	0		automatch twin, already MATCH (checked, not touched)
+004e63c0	100.0	0	0		automatch twin, already MATCH (checked, not touched)
+004ec060	100.0	0	0		automatch twin, already MATCH (checked, not touched)

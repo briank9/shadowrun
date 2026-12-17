@@ -1,0 +1,5 @@
+0087a870	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in 0087a870_FUN_0087a870.cpp (no compile by this helper)
+00888500	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	new from scratch, two bool flags set (0x9e, 0x9f); untimed
+00899ad0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in 00899ad0_FUN_00899ad0.cpp (no compile by this helper)
+00899f80	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in 00899f80_FUN_00899f80.cpp (no compile by this helper)
+0089a460	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in 0089a460_FUN_0089a460.cpp (no compile by this helper)

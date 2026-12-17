@@ -1,0 +1,5 @@
+00abd8e0	100.0	0	0	default	already matched, not touched
+00abd9e0	100.0	0	0	default	already matched, not touched
+00abdc70	100.0	40	1	default	from scratch: cdecl a^b^c
+00abdcf0	100.0	50	1	default	from scratch: thiscall f_18 ^ f_14 ^ arg
+00abdd20	100.0	0	0	default	already matched, not touched

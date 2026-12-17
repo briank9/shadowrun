@@ -1,0 +1,5 @@
+00bd5f00	100.0	0	0	default	MATCH (automatch: template fieldeq)
+00bd5f70	100.0	0	0	default	MATCH (automatch: template itdiff)
+00bd5f80	100.0	0	0	default	MATCH (automatch: template itdiff)
+00bf2220	100.0	0	0	default	MATCH (unlisted_3538: Havok (word at +4) << 7 + arg)
+00bf2230	100.0	0	0	default	MATCH (unlisted_3538: Havok (word at +6) << 7 + arg)

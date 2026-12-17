@@ -1,0 +1,5 @@
+0068f360	100.0	0	0	default	already matched, not touched
+0069f340	100.0	50	2	default	from scratch: if (unsigned[this] >= 10) return 1; return 0;
+0069f350	100.0	30	1	default	from scratch: same form, constant 6
+006a07b0	100.0	30	1	default	from scratch: same form, constant 3
+006a1d50	100.0	0	0	default	already matched, not touched

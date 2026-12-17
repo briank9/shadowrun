@@ -1,0 +1,5 @@
+005941f0	100.0	0	3	default	new file, byte copy to out ptr; out ptr returned (keeps it in eax)
+00594420	100.0	0	0	default	already matched (automatch/earlier); not touched
+005944d0	100.0	0	0	default	already matched (automatch/earlier); not touched
+005945c0	100.0	0	0	default	already matched (automatch/earlier); not touched
+005945f0	100.0	0	0	default	already matched (automatch/earlier); not touched

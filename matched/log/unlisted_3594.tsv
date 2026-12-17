@@ -1,0 +1,5 @@
+00751b00	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in 00751b00_FUN_00751b00.cpp (no compile by this helper)
+00759e10	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in 00759e10_FUN_00759e10.cpp (no compile by this helper)
+007602c0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	new from scratch, unsigned a < *b as int (cdecl); untimed
+00770c50	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in 00770c50_FUN_00770c50.cpp (no compile by this helper)
+0077c730	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	new from scratch, store *p into field 0x100; untimed

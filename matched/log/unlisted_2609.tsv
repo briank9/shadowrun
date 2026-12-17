@@ -1,0 +1,5 @@
+00b32820	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	new from scratch, sub field from arg (thiscall setter, ret 4); untimed
+00b32880	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in 00b32880_Havok_FUN_00b32880.cpp (no compile by this helper)
+00b32920	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in 00b32920_Havok_FUN_00b32920.cpp (no compile by this helper)
+00b33bc0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	new from scratch, data + count - 1 pointer return (lea 4*eax-4); untimed
+00b35210	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	new from scratch, float read, 8-byte element stride; untimed

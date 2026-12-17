@@ -1,0 +1,5 @@
+0089db30	100.0	0	1	default	already matched (verified)
+008a3920	100.0	0	1	default	already matched (verified)
+008a3bd0	18.8	0	8	default	partial: thiscall returns this; 3 args stored to +0,+8,+0xc and zero to +0x10; original arg load order and zero register differ (tried 6 variants, by-value struct too)
+008abfc0	100.0	0	1	default	already matched (verified)
+008ae740	100.0	0	1	default	already matched (verified)

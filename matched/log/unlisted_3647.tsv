@@ -1,0 +1,5 @@
+00a535f0	100.0	0	1	default	new: thiscall store of arg|0x3f000000 into +0xc
+00a53860	100.0	0	1	default	new: thiscall returns this+(i+2)*16
+00a5afc0	100.0	0	1	default	already matched (verified)
+00a5b960	100.0	0	1	default	already matched (verified)
+00a5e230	100.0	0	1	default	already matched (verified)

@@ -1,0 +1,5 @@
+0067a8d0	100.0	0	0	default	MATCH (unlisted_4978: dtor sets vptr, unregisters this with a global manager, clears a global)
+0067a900	100.0	0	0	default	MATCH (automatch: template gvcallref)
+0067a950	100.0	0	0	default	MATCH (automatch: template gvcallref)
+0067a9a0	100.0	0	0	default	MATCH (automatch: template gvcallref)
+0067b0e0	100.0	0	0	default	MATCH (automatch: template gvcallref)

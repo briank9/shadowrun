@@ -1,0 +1,5 @@
+004be390	100.0	0	1	default	already matched (verified)
+004be6b0	100.0	0	1	default	already matched (verified)
+004be750	100.0	0	1	default	already matched (verified)
+004c9370	100.0	0	1	default	new: thiscall, calls 0x4118c0 with arg, *first=0, +4=arg, +8=1
+004cc6f0	100.0	0	1	default	already matched (verified)

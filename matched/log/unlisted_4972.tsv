@@ -1,0 +1,5 @@
+00653da0	100.0	0	0	default	MATCH (automatch: template gvcallref)
+006589d0	100.0	0	0	default	MATCH (automatch: template gvcallref)
+006589f0	100.0	0	0	default	MATCH (automatch: template gvcallref)
+006596a0	100.0	0	0	default	MATCH (unlisted_4972: ring index (m8 - a + m0 - 1) % m0, returns m10 + index)
+006597e0	100.0	0	0	default	MATCH (automatch: template gvcallref)

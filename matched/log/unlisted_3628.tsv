@@ -1,0 +1,5 @@
+008b6840	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in 008b6840_FUN_008b6840.cpp (no compile by this helper)
+008bf620	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	new from scratch, store arg if not above field 0x10 (unsigned); untimed
+008c02f0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	new from scratch, store arg if not above field 0x18 (unsigned); untimed
+008c9410	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in 008c9410_FUN_008c9410.cpp (no compile by this helper)
+008c9420	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in 008c9420_FUN_008c9420.cpp (no compile by this helper)

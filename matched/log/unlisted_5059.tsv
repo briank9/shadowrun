@@ -1,0 +1,5 @@
+00582d90	100.0	0	1	default	already matched (verified)
+0058a010	5.3	0	1	default	partial: stdcall; original passes a by-value dword pair plus &local on the stack, not matched
+0058ca80	100.0	0	1	default	already matched (verified)
+005940f0	100.0	0	1	default	already matched (verified)
+0059a5a0	100.0	0	1	default	already matched (verified)

@@ -1,0 +1,5 @@
+00baf1ef	100.0	90	3	/O1 /Gy	from scratch: void, push [this+4] then stdcall call; needs /O1 /Gy
+00baf216	100.0	30	1	/O1 /Gy	from scratch: same shape
+00baf34c	100.0	30	1	/O1 /Gy	from scratch: same shape
+00baf423	100.0	0	0	default	already matched, not touched
+00bc0540	100.0	0	0	default	already matched, not touched

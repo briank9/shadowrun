@@ -1,0 +1,5 @@
+009ab940	100.0	60	1	default	from scratch: bitfield (x<<26)>>30 on field at +0xe4 (struct pad 0x39 ints)
+009ab960	100.0	40	1	default	from scratch: bitfield (x<<23)>>29 at +0xe4
+009abaa0	100.0	0	0	default	already matched (automatch template setarg), not touched
+009abb00	100.0	0	0	default	already matched, not touched
+009ae4a0	100.0	0	0	default	already matched, not touched

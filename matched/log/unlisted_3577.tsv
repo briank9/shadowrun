@@ -1,0 +1,5 @@
+0062fd40	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in 0062fd40_FUN_0062fd40.cpp (no compile by this helper)
+00631760	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	new from scratch, flag byte + zeroed 8 bytes at +1 (packed), returns this; untimed
+0063c850	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	new from scratch, cdecl field difference b->v - a->v; untimed
+0063cc90	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in 0063cc90_FUN_0063cc90.cpp (no compile by this helper)
+0063cd60	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in 0063cd60_FUN_0063cd60.cpp (no compile by this helper)

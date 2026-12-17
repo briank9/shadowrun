@@ -1,0 +1,5 @@
+00864af0	100.0	0	0		automatch twin, already MATCH (checked, not touched)
+00872fb0	100.0	0	0		automatch twin, already MATCH (checked, not touched)
+00872fe0	100.0	0	0		automatch twin, already MATCH (checked, not touched)
+008798c0	100.0	0	0		automatch twin, already MATCH (checked, not touched)
+00888490	100.0	0	1		NEW: thiscall store int+float at +0xf0/+0xf4, ret 8

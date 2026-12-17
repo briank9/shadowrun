@@ -1,0 +1,5 @@
+0063e960	100.0	0	0	default	MATCH (automatch: template gvcallref)
+0063e980	100.0	0	0	default	MATCH (automatch: template gvcallref)
+0063e9c0	100.0	0	0	default	MATCH (automatch: template gvcallref)
+0063e9e0	100.0	0	0	default	MATCH (automatch: template gvcallref)
+0063eae0	100.0	0	0	default	MATCH (unlisted_4959: vptr at +0, byte at +4, 12-byte {0x80000000,0,0x80000000} sub-object at +0x44, returns this)

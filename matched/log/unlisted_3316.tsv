@@ -1,0 +1,5 @@
+00aaf0c0	100.0	0	0	default	already matched (automatch vcallarg), not touched
+00ab0220	100.0	40	1	default	from scratch: short store to this, return this (mov eax,ecx first)
+00ab02d0	100.0	30	1	default	from scratch: same shape as 00ab0220
+00ab0590	100.0	0	0	default	already matched, not touched
+00ab08a0	100.0	0	0	default	already matched, not touched

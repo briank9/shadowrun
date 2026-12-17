@@ -1,0 +1,5 @@
+00ae2890	100.0	0	0	default	already matched, not touched
+00ae3ae0	100.0	0	0	default	already matched, not touched
+00ae3c20	100.0	0	0	default	already matched, not touched
+00b25b10	100.0	45	1	default	from scratch: (f_c & -2) + arg
+00b2a530	100.0	45	1	default	from scratch: (u16 at +0) << 4 + arg

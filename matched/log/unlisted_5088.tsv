@@ -1,0 +1,5 @@
+00bc06b0	100.0	0	1	default	already matched (verified)
+00bc6250	100.0	0	1	default	already matched (verified)
+00bc62d0	100.0	0	1	default	already matched (verified)
+00bc8c60	76.7	0	5	default	partial: x87 copy of 4 floats to out pointer; original loads out (eax) before the first fld, ours fld first (tried 3 layouts)
+00bd6410	100.0	0	1	default	already matched (verified)

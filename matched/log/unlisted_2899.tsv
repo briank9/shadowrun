@@ -1,0 +1,5 @@
+00bef3b0	100.0	0	0	default	already matched (automatch/earlier); not touched
+00c0a860	100.0	0	0	default	already matched (automatch/earlier); not touched
+00c0aad0	100.0	0	0	default	already matched (automatch/earlier); not touched
+00c213a0	100.0	0	3	default	new file, import call; static noinline helper + same-file caller gives eax arg
+00ea8c90	100.0	0	0	default	already matched (automatch/earlier); not touched

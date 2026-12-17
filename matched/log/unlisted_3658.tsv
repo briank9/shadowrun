@@ -1,0 +1,5 @@
+00b44ab0	100.0	0	2	default	new: thiscall base+i*0x60 (sister 00bd91e0 stride 0x30 was wrong)
+00b46da0	100.0	0	1	default	already matched (verified)
+00b4b450	100.0	0	1	default	new: thiscall base+i*0x18
+00b4b500	100.0	0	1	default	already matched (verified)
+00b4b510	100.0	0	1	default	already matched (verified)

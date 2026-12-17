@@ -1,0 +1,5 @@
+00645a90	100.0	0	0	default	MATCH (automatch: template gvcallref)
+00653870	100.0	0	0	default	MATCH (unlisted_4970: pop-from-slot-array with count bump, returns the popped pointer)
+00653980	100.0	0	0	default	MATCH (automatch: twin of 00658880)
+00653c60	100.0	0	0	default	MATCH (automatch: template gvcallref)
+00653c80	100.0	0	0	default	MATCH (automatch: template gvcallref)

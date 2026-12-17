@@ -1,0 +1,5 @@
+004f6150	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in 004f6150_FUN_004f6150.cpp (no compile by this helper)
+00510210	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in 00510210_FUN_00510210.cpp (no compile by this helper)
+00513440	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in 00513440_FUN_00513440.cpp (no compile by this helper)
+00513490	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	new from scratch, element address, stride 40 (lea 5x, 8x); untimed
+00520db0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched in 00520db0_FUN_00520db0.cpp (no compile by this helper)

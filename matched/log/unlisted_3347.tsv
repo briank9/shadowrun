@@ -1,0 +1,5 @@
+00b8f2a1	100.0	120	4	default	from scratch: copy f_0 from *o, return this; `f_0 = (o ? o : o)->f_0` needed (register ecx kept)
+00b8f2ae	100.0	40	1	default	from scratch: twin of 00b8f2a1 (same form)
+00b974f9	100.0	0	0	default	already matched, not touched
+00b97852	100.0	0	0	default	already matched, not touched
+00b97aa5	100.0	0	0	default	already matched, not touched
