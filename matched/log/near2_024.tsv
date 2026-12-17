@@ -1,0 +1,3 @@
+0043e1d0	98.9	90	10	default	unchanged: knobs 32 variants + ~90 sink variants (J_ on f4/&s/state, Notify by-ref/by-value/ptr/named local, out-of-line ctor, implicit conversion); &temp lea always reuses ctor this register (ecx), dead end
+009467d0	100	85	12	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 98.9%: knobs pair J_(NN() * 4) in memset size + J_(items[i]) in It() gave 99.7, then inline operator new[] passing DAT_011e86d8 directly (no heap local) -> MATCH
+008debe0	98.9	80	10	default	unchanged: knobs 99 variants + ~120 sink variants (J_ subsets on session/tick/names/m, decl scope of session/tick/selfName/otherName/w, EncodedName ref); 2-slot spill swap {w,selfName} vs {session,tick} at 0x10/0x14 persists

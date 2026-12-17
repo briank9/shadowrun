@@ -1,4 +1,4 @@
-// STATUS: 99.0% first write local (remove) lands in the dead arg slot instead of [esp+0x18]; only stack slots differ
+// STATUS: MATCH
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -40,6 +40,7 @@ struct Stream {
 };
 inline void Stream::Ser(Key* k) { if (mode == 2) Read(k); else Write(k); }
 
+struct L3 { union { unsigned v; int c; }; union { const wchar_t* s; int b; }; int d; };
 extern LogSlot* s_p;
 namespace sr {
 struct StateOfTheWorldChange {
@@ -65,6 +66,7 @@ struct PlayerInventoryChange : StateOfTheWorldChange {
 // FUNCTION: 0094d800
 void PlayerInventoryChange::vf02(Stream* s) {
   StateOfTheWorldChange::vf02(s);
+  L3 l;
   LogSlot* p = s_p;
   if (p == 0) {
     CritSect_EnterAddRef();
@@ -76,15 +78,18 @@ void PlayerInventoryChange::vf02(Stream* s) {
     }
     CritSection_ReleaseRef();
   }
-  if (p->Enabled())
+  if (p->Enabled()) {
+    l.v = kind == 1 ? f6c : f68;
+    l.s = kind == 1 ? L"tech" : L"magic";
     Log_PrintFormatted(p, "PlayerInventoryChange - Encode: %s: transaction:%s inventory:%s :%d mapping:%d",
-      key.Get(), !remove ? L"add" : L"remove", kind == 1 ? L"tech" : L"magic", kind == 1 ? f6c : f68, f70);
+      key.Get(), !remove ? L"add" : L"remove", l.s, l.v, f70);
+  }
   s->Ser(&key);
-  { int b = remove; s->WriteBits(&b, 0x20); }
-  { int c = kind; s->WriteBits(&c, 0x20); }
+  l.b = remove; s->WriteBits(&l.b, 0x20);
+  l.c = kind; s->WriteBits(&l.c, 0x20);
   if (kind == 1) s->WriteNamed(L"tech", f6c);
   else s->WriteNamed(L"magic", f68);
-  int d = f70;
-  s->WriteBits(&d, 0x20);
+  l.d = f70;
+  s->WriteBits(&l.d, 0x20);
 }
 }

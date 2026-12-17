@@ -1,5 +1,6 @@
-// STATUS: 98.9% operator[] on nodes + heap-local operator new[] fixed the loops; still eax/edx in the new int[] throw, eax/ecx in the memset size and ecx/edx in the counts loop
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>
@@ -19,8 +20,7 @@ inline void* operator new(size_t n) {
 }
 inline void operator delete(void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
 inline void* operator new[](size_t n) {
-  void* h = DAT_011e86d8;
-  void* p = Mem_AllocWithTlsHeap(n, h);
+  void* p = Mem_AllocWithTlsHeap(n, DAT_011e86d8);
   if (!p) throw std::bad_alloc();
   return p;
 }
@@ -107,7 +107,7 @@ struct Src {
   unsigned nItems;
   unsigned nNodes;
   Graph* Build(Factory* f);
-  Item* It(unsigned i) const { return items[i]; }
+  Item* It(unsigned i) const { return J_(items[i]); }
   unsigned NI() const { return nItems; }
   unsigned NN() const { return nNodes; }
 };
@@ -123,7 +123,7 @@ Graph* Src::Build(Factory* f)
     for (unsigned i = 0; i < NN(); i++)
       g->nodes[i] = new Node(i);
     int* counts = new int[nNodes];
-    memset(counts, 0, NN() * 4);
+    memset(counts, 0, J_(NN() * 4));
     for (unsigned i = 0; i < NI(); i++)
       ++counts[It(i)->Idx()];
     for (unsigned i = 0; i < NN(); i++)
