@@ -1,0 +1,20 @@
+00bb219f	100.0	5	1	/O1 /Gy	reset two global list sentinels
+00408f20	100.0	5	1	/O1 /Gy	QueryPerformanceFrequency then counter
+0041f170	100.0	5	1	/O2 /Gy	returns this after two field stores
+00422fb0	100.0	5	1	/O2 /Gy	base dtor, vptr, flag
+00427720	100.0	5	1	/O2 /Gy	null-check then Mem_FreeOrRelease
+0042c620	100.0	5	1	/O2 /Gy	flag test then advance
+00441c90	100.0	5	1	/O2 /Gy	vptr then free buffer
+004532c0	100.0	5	1	/O2 /Gy	EnterCriticalSection then incref
+004547a0	100.0	5	1	/O2 /Gy	wcscpy_s with count 0x18
+0047f110	100.0	5	1	/O2 /Gy	DecodePointer then call if non-null
+004892e0	100.0	5	1	default	set field to -0x8000 and vf00(1)
+004907b0	100.0	5	1	default	CloseHandle and store 0
+00497c10	100.0	5	1	default	CloseHandle and store -1
+004a9580	100.0	5	1	default	count 0 returns 0 else virtual
+004ab550	100.0	90	2	/Od /Gy	unoptimized thiscall returns this+i*4
+004da3d0	100.0	5	1	default	VirtualFree forwarder
+004eac50	100.0	5	1	default	decref then LeaveCriticalSection
+005293e0	90.9	420	5	default	second virtual tail uses eax; original overwrites edx
+005308f0	100.0	5	1	default	stdcall slot 3 then return this
+005313e0	100.0	5	1	default	stdcall slot 0x12c on field_4

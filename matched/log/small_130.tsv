@@ -1,0 +1,19 @@
+00baf6c9	100.0	1	1	/O1 /Gy	confirmed 7-(int)(f14*-8)
+00bb0316	100.0	1	1	/O1 /Gy	confirmed stdcall wrap callee(a,15,b,c)
+00bb3e65	100.0	1	1	/O1 /Gy	confirmed circular sentinel init
+00bbb640	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed two import calls on handle then this
+00bcb7a0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed null then stdcall Query slot 0x34
+00bcec90	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed clear flag if value24 is 0
+00410260	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed QPC init at +0x20 and +0x28
+00423320	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed three subsystem releases
+0042a820	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed lo==0 and hi==0x80000000
+00431000	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed close handle then zero if >=0
+00484c40	100.0	8	4	/O2 /Gy /EHsc /arch:SSE2	field=base; field+=arg forces mov edx,[esp+4]
+00484c80	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed sub field and return this
+00489210	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed forward *p and return this
+004a39d0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed vf0B into field_10 if byte_0e is 0
+004e6e30	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed helper(0xff) and return object
+004ea9e0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed pool release then poison 0xAAAAAAAA
+00526d80	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed Not Implemented stub then 0
+00526da0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed Not Implemented stub then 0
+00529450	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed vcall slot 0x2b if field_5c set

@@ -1,0 +1,20 @@
+0052f6f0	100.0	1	1	default	already MATCH; thiscall g_engine vslot 0x128(field_4)
+00530b30	100.0	1	1	default	already MATCH; thiscall g_engine vslot 0x13c(field_4)
+00544070	100.0	1	1	default	already MATCH; field_84 = (field_84 & ~0x200) | 0x100
+005440b0	100.0	1	1	default	already MATCH; field_70 = table[(field_84 >> 3) & 3]
+00544120	100.0	1	1	default	already MATCH; a->Callee(b, this, c) ret 0xc
+00555b40	100.0	1	1	default	already MATCH; (field_2e0 + idx)->Get()
+00585c50	100.0	1	1	default	already MATCH; cdecl WriteWString then return ar
+0058bd50	100.0	1	1	default	already MATCH; field_4c=0; Helper(); tail Other()
+005946b0	100.0	1	1	default	already MATCH; *(field_18 + idx*0x384 + 0x380) += -1
+0059c450	100.0	1	1	default	already MATCH; if flag call A else call B
+0063d030	100.0	1	1	default	already MATCH; r=0; if (sub) r=sub->f0(); return r
+006593b0	100.0	1	1	default	already MATCH; inner->v22(a); return true
+00659510	100.0	1	1	default	already MATCH; if sub->flag Helper(a, b)
+0066a3b0	100.0	1	1	default	already MATCH; dllimport _time64(0) stored through out ptr
+0066a5e0	100.0	1	1	default	already MATCH; member at +0x48 then tail member at +0x4068
+00674fe0	100.0	1	1	default	already MATCH; timer double to +0x28, byte 0 at +0x1c
+00675140	100.0	1	1	default	already MATCH; same shape, offsets +0x20 and +0x1e
+006ba9c0	100.0	1	1	default	already MATCH; table + (b + a*4)*0x60
+00711bb0	100.0	90	1	default	Audio* m = g_audio; if (m) m->PostPlayEventName(arg, 0) — thiscall, ecx load+test
+007a96b0	100.0	1	1	default	already MATCH; g_net->Send((int)this, float)
