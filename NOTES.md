@@ -474,7 +474,8 @@ bool, while(!done) and for(;;) all rotate. Adapt the idea (a memory-resident str
   Havok header text or banners into the repo.
 
 ## Gemini helper run (2026-12-17): setup, results, lessons
-Ran 3 sandboxed Gemini agents (g1-g3) alongside Claude for one day until Gemini ran out of tokens.
+Ran 3-4 sandboxed Gemini agents (g1-g4) alongside Claude in two stints on 2026-12-17 (stopped when Gemini ran out of
+tokens, then again at the end of the day).
 
 **Setup (local, not in the repo):**
 - Gemini works in a git worktree `/Users/serdalkocak/shadowrun-decomp-gemini` (branch work/gemini/nearmiss) and never
@@ -485,13 +486,22 @@ Ran 3 sandboxed Gemini agents (g1-g3) alongside Claude for one day until Gemini 
   at once; claims and submits are serialized.
 - `submit` copies `outbox/<agent>/` (matched files + batch logs) onto a fresh branch from main, runs
   verify_branch.py, and only if it passes pushes and opens a PR. It now also normalizes log addresses (strips `0x`).
-- Claims are made as the bot account `briank10` from its own clone `/Users/serdalkocak/gemini-broker/repo`.
+- Claims run claim.py in the bot clone `/Users/serdalkocak/gemini-broker/repo` under the claim NAME `briank10` (keeps
+  Gemini's batches apart from the maintainer's own agents, which claim as briank9), but are committed and pushed with
+  the main account's credentials. PRs: branch `work/gemini/<agent>-<topic>`, opened by briank9, title "Gemini helper (...)".
+- Merging: `matched/scratch/merge_loop.sh` (one round; `--loop` = every 10 minutes) lists open PRs from trusted
+  authors, audits each from its branch (audit_bot.sh: verify_branch, only matched/, every 100.0 log row backed by a
+  file), squash-merges the clean ones and holds the rest. Verified rewrites of already-MATCH files are merged with a
+  note. Progress commits happen in a separate checkout `/Users/serdalkocak/shadowrun-decomp-merge` (detached HEAD at
+  origin/main, own bin/ copy and local cl2005.py), so the loop never collides with work in the main checkout, and the
+  loop copies the fresh matched/status.tsv into the Gemini worktree after every round.
 
-**Results (all merged after the usual audit):** 92 PRs, 440 matched files (439 MATCH; 236 of them Wwise), 324 batch
-logs (289 unlisted, 33 wwise). The R1 research report (g3) independently confirmed the VS .NET 2003 build of Wwise from
+**Results (all merged after the usual audit):** 171 PRs over the day, 1,279 files (1,255 MATCH; 850 of them Wwise).
+First stint alone: 92 PRs, 439 MATCH, 324 batch logs (289 unlisted, 33 wwise). The R1 research report (g3) independently confirmed the VS .NET 2003 build of Wwise from
 the Rich header and instruction habits, which led to `// COMPILER: 1310`. On the new `wwise` queue Gemini matched
 162 of 165 functions (98%): small Wwise functions are easy with the right compiler.
-Progress at the end of the run: 62,986 / 71,469 functions (88.13%), 57.37% of bytes.
+Progress: 62,986 functions (88.13%) after the first stint; 63,807 / 71,469 (89.28%), 57.84% of bytes at the end of the
+day. Wwise: 2,833 of 4,354 functions MATCH, but only 71 KB of its 520 KB (the big DSP/mixer functions remain).
 
 **Problems and fixes:**
 - GitHub's spam filter flagged the new `briank10` account after ~80 PRs and ~115 claim commits on its first day.
@@ -504,11 +514,23 @@ Progress at the end of the run: 62,986 / 71,469 functions (88.13%), 57.37% of by
 - g2 rewrote files that already printed MATCH (byte-identical, harmless). GEMINI.md: never rewrite a MATCH file.
 - A clone of a sister file kept the sister's `// FUNCTION: 0x...` line and scored the sister (fake MATCH on
   0051e120, reverted). The audit's "unbacked 100" check catches log claims without a file.
+- Gemini's worktree had a stale matched/status.tsv, and the `wwise` queue was built before Gemini's hidden unlisted PRs
+  merged, so agents redid ~30 already-matched Wwise functions. Fix: the merge loop refreshes the worktree's
+  status.tsv after each round and GEMINI.md says to look every address up there first (score 100.0 = skip).
+- Outbox files named just `<address>.cpp` are ignored by submit ("nothing to submit"): the broker only accepts
+  `<address>_<Name>.cpp`.
+- The merge loop and a manual commit once ran git in the same checkout at the same moment and left a half-done rebase
+  (recovered; nothing lost). Hence the separate merge checkout. Don't run git in the main checkout while an old-style
+  loop is running there.
 - `refs/pull/N/head` can lag right after a PR opens: audit from the PR's branch instead
   (matched/scratch/audit_bot.sh takes number/branch/sha rows). gh can fail with a transient GraphQL error: retry.
 
-**To resume:** start the broker, have each Gemini agent read GEMINI.md (it picks a name g1-g5 and starts claiming,
-`wwise` queue first), then audit + merge PRs with matched/scratch/audit_prs.sh (or audit_bot.sh) and merge_prs.sh.
+**To resume:** start the broker (`python3 -I /Users/serdalkocak/gemini-broker/broker.py`), have each Gemini agent read
+GEMINI.md (it picks a name g1-g5 and starts claiming, `wwise` queue first), and run
+`bash matched/scratch/merge_loop.sh --loop` to audit + merge. At the end: stop the broker once no claim/submit is in
+.broker/running, run one last merge round, and release Gemini's claims
+(`claim.py release <batches> --who briank10`; claim.py takes at most 12 batches per call).
+State at the end of 2026-12-17: broker and merge loop off, no open PRs, no Gemini claims held.
 
 ## Research backlog (not started; ranked by expected payoff)
 1. **Wwise build fingerprint.** Wwise operator!= and memory-operand vcalls are the largest blocked group (agents log 0.0).
@@ -534,3 +556,8 @@ Progress at the end of the run: 62,986 / 71,469 functions (88.13%), 57.37% of by
    c. Mixed build that runs, 1-3 weeks after b: our functions at their original addresses + original bytes for the
       rest; launch and debug until it plays (needs an xlive.dll, GFWL is dead).
    d. Full source build: months, moves with matching. Later: replace the ~110 XLIVE.DLL calls (GFWL) with stubs.
+7. **Other VS .NET 2003 code.** The Rich header lists 133 Utc1310_CPP objects + 5 at build 4035; not all are Wwise:
+   00b8de36, 00ba4f52, 00ba4ecc matched only with COMPILER 1310. Scan the whole exe for 2003 habits (inc/dec under /O2,
+   `call dword ptr [reg+N]`, no /GS cookie), map the 2003 ranges, rescore partials there with 1310.
+8. **libpng 1.0.5** (version string in the exe; a few functions already matched near zlib with `/O1 /Gy /Gz`): match the
+   rest from the original libpng 1.0.5 source like zlib. zlib 1.1.4 is now complete (last 5 functions 2026-12-17).

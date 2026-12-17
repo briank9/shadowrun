@@ -205,7 +205,8 @@ original compiler behaves (patterns that always differ, flags that changed somet
 - Ghidra sizes are often too short (jump tables, trailing code): trust the "original N bytes" check.py prints.
 
 - Third-party libraries in the exe, matched from their ORIGINAL source: zlib 1.1.4 (0x00bac000-0x00bbc000, all of it
-  done) and libpng (png_create_read_struct 0x00bac237, png_read_init 0x00bac31e, png_malloc 0x00bb0846), flags
+  done; deflate_stored/fast/slow, deflateParams and _tr_tally were added 2026-12-17 by pointing `// FUNCTION:` at
+  bodies already present in the shared deflate.c/trees.c files 00bb7fe4/00bb983c) and libpng (png_create_read_struct 0x00bac237, png_read_init 0x00bac31e, png_malloc 0x00bb0846), flags
   `/O1 /Gy /Gz`. Constant-table lookups only fold to immediates if the table is DEFINED with its real values in the
   file. Fixed-size memcpy -> rep movsd under /O1 needs `#pragma intrinsic(memcpy)`.
 - Finding a constructor's/destructor's members: read the original EH data instead of guessing. The handler pushed in
