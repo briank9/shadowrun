@@ -69,7 +69,7 @@ _As of 2026-12-17 05:23 UTC (updated with every claim, renew and batch commit; a
 | who | working on now | batches finished |
 |---|---|---:|
 | FiveDollarBagel | - | 746 |
-| Bryman360 | 10: far_007, far_008, near2_013, near2_014, near2_015, near2_016, near2_017, near2_018, near2_019, near2_020 | 271 |
+| Bryman360 | 11: far_007, far_008, near2_013, near2_014, near2_015, near2_016, near2_017, near2_018, near2_019, near2_020, near2_021 | 271 |
 | jar311 | 63: small_056, small_057, small_058, small_059, small_060, small_073, small_079, small_080, small_081, small_082, small_083, small_084 ... | 99 |
 | briank9 | 120: small2_032, small2_033, small2_034, small2_038, small2_039, small2_040, small2_041, small2_042, small2_043, small2_050, small2_051, small2_052 ... | 21 |
 | Steve | 57: far_001, far_002, far_003, far_004, far_005, far_006, small2_016, small2_017, small2_018, small2_019, small_066, small_067 ... | 0 |
