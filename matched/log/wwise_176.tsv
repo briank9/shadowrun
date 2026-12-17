@@ -1,0 +1,3 @@
+009a1cb0	100.0	53	0	/O2 /Gy	stdcall; if(h) FindOrInsert ? 1 : 2
+009a2c30	100.0	53	0	/O2 /Gy	AkListBare::AddLast
+009a2d90	75.5	53	13	/O2 /Gy	FindEx; eax/edx swap
