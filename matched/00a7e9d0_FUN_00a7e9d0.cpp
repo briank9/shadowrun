@@ -1,4 +1,4 @@
-// STATUS: 99.6% Separate aligned column copies and named quad references fix layout, x87 operands for one Y product remain swapped
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 struct Quad { float x, y, z, w; };
 
@@ -46,7 +46,7 @@ static __forceinline void TransformPoint(Vec4& out, const Vec4& c0, const Vec4& 
   float y = vertex.y;
   float z = vertex.z;
   dst.x = x * a.x + y * b.x + z * c.x + translation.v.x;
-  dst.y = x * a.y + y * b.y + z * c.y + translation.v.y;
+  dst.y = x * c0.v.y + y * b.y + z * c.y + translation.v.y;
   dst.z = x * a.z + y * b.z + z * c.z + translation.v.z;
   dst.w = 0.0f;
 }

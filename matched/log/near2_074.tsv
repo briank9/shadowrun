@@ -1,0 +1,3 @@
+00b29770	100.0	300	10	/O2 /Gy	improved from 99.7%: knobs pin on the first setCross store { float& q = m_quad.v[0]; q = ...; } fixed the n.x*diff.x fmul order -> MATCH
+00af95f0	100.0	151	24	/O2 /Gy	improved from 99.7%: no-op self-assigns a.y = a.y; / b.y = b.y; inside each branch just before setMul4 flipped the x/y load order of both earlier squared-length dots -> MATCH
+00bd82a0	100.0	420	35	/O2 /Gy	improved from 99.6%: natural lengthSquared4 (x,y,z,w) + mul4 as a 4-iteration (&x)[i] *= r loop, then knobs pin on the first setCross store { hkReal& q = x; ... } -> MATCH

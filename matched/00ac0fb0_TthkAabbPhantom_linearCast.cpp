@@ -1,4 +1,4 @@
-// STATUS: 99.6% Only end timer rdtsc temporary uses esp+0x1c instead of esp+0x10
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
@@ -18,12 +18,12 @@ struct MonitorStream {
     char* end;
     static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
 };
-__forceinline void TimerBegin(const char* n) {
+__forceinline void TM_R(const char* n, unsigned& lo) {
     MonitorStream& s = MonitorStream::getInstance();
     TimerCommand* h = (TimerCommand*)s.cur;
     if (h < (TimerCommand*)s.end) {
         h->name = n;
-        h->setTime();
+        _ReadWriteBarrier(); *(volatile unsigned*)&lo = (unsigned)__rdtsc(); h->time = *(volatile unsigned*)&lo;
         s.cur = (char*)(h + 1);
     }
 }
@@ -127,7 +127,9 @@ struct TthkAabbPhantom {
 void TthkAabbPhantom::linearCast(const Collidable* body, const LinearCastInput& input,
     Collector& collector, Collector* startCollector) const
 {
-    TimerBegin("TthkAabbPhantom::linearCast");
+    // one slot shared by both timer rdtsc temps and the loop index (original slot packing)
+    union { unsigned lo; int i; } u;
+    TM_R("TthkAabbPhantom::linearCast", u.lo);
     Vector path;
     path.setSub4(input.to, body->transform->position);
     CastInput cast;
@@ -140,13 +142,13 @@ void TthkAabbPhantom::linearCast(const Collidable* body, const LinearCastInput& 
     Dispatcher* dispatcher = world->dispatcher;
     const FilterOwner& filterOwner = *world->filter;
     int size = count;
-    for (int i = 0; i < size; ++i) {
-        Collidable* other = overlaps[i];
+    for (u.i = 0; u.i < size; ++u.i) {
+        Collidable* other = overlaps[u.i];
         bool enabled = filterOwner.filter.enabled(*body, *other);
         if (other->shape && enabled && other != body) {
             unsigned index = dispatcher->table[body->shape->type][other->shape->type];
             dispatcher->agents[index].cast(*body, *other, cast, collector, startCollector);
         }
     }
-    TimerBegin("Et");
+    TM_R("Et", u.lo);
 }

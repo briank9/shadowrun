@@ -1,4 +1,4 @@
-// STATUS: 99.5% hkVector4::setRotatedDir (x87); only dot3 y-term operand load order differs (fld d.y vs imag.y)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
@@ -8,7 +8,7 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { v[0] = a(0) + b(0); v[1] = a(1) + b(1); v[2] = a(2) + b(2); v[3] = a(3) + b(3); }
   __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { for (int i = 0; i < 4; i++) v[i] = a(i) * b(i); }
   __forceinline void addMul4(hkReal r, const hkVector4& a) { for (int i = 0; i < 4; i++) v[i] += r * a(i); }
-  __forceinline hkReal dot3(const hkVector4& a) const { const hkReal* p = v; const hkReal* q = a.v; return p[0] * q[0] + p[1] * q[1] + p[2] * q[2]; }
+  __forceinline hkReal dot3(const hkVector4& a) const { const hkReal* p = v; const hkReal* q = a.v; return p[0] * q[0] + v[1] * q[1] + p[2] * q[2]; }
   __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
     for (int i = 0; i < 3; i++) v[i] = v1((i + 1) % 3) * v2((i + 2) % 3) - v1((i + 2) % 3) * v2((i + 1) % 3);
     v[3] = 0.0f;

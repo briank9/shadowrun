@@ -1,4 +1,4 @@
-// STATUS: 99.6% only the 2nd rdtsc temp slot differs ([esp+0x1c] vs [esp+0x10], stack-slot sharing)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // hkpSphereSphereAgent static getClosestPoints-style query: timer "SphereSphere" begin/end around a sphere-sphere
 // distance test that reports one hkpCdPoint to the collector (vf 0x4).
@@ -21,12 +21,12 @@ struct MonitorStream {
     char* end;
     static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
 };
-__forceinline void TimerMark(const char* n) {
+__forceinline void TM_R(const char* n, unsigned& lo) {
     MonitorStream& s = MonitorStream::getInstance();
     TimerCommand* h = (TimerCommand*)s.cur;
     if (h < (TimerCommand*)s.end) {
         h->name = n;
-        h->setTime();
+        _ReadWriteBarrier(); *(volatile unsigned*)&lo = (unsigned)__rdtsc(); h->time = *(volatile unsigned*)&lo;
         s.cur = (char*)(h + 1);
     }
 }
@@ -74,17 +74,16 @@ struct hkpCdPointCollector {
 
 struct hkBool { char m_bool; hkBool(bool b) : m_bool(b) {} operator bool() const { return m_bool != 0; } };
 
-__forceinline bool getClosestPointInl(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkpCollisionInput& input, hkContactPoint& point)
+__forceinline bool getClosestPointInl(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkpCollisionInput& input, hkContactPoint& point, hkReal& distSquared, hkReal& dist)
 {
-    const hkpSphereShape* sB = bodyB.getShape();
     const hkpSphereShape* sA = bodyA.getShape();
+    const hkpSphereShape* sB = bodyB.getShape();
     const hkVector4& posA = bodyA.getTransform().getTranslation();
     const hkVector4& posB = bodyB.getTransform().getTranslation();
     hkVector4 vec; vec.setSub4(posA, posB);
-    hkReal distSquared = vec.dot3(vec);
+    distSquared = vec.dot3(vec);
     hkReal radiusSum = sA->getRadius() + sB->getRadius() + input.m_tolerance;
     if (distSquared < radiusSum * radiusSum) {
-        hkReal dist;
         if (distSquared > 0.0f) {
             hkReal invDist = hkMath::sqrtInverse(distSquared);
             point.getSeparatingNormal().setMul4(invDist, vec);
@@ -107,10 +106,12 @@ __forceinline bool getClosestPointInl(const hkCdBody& bodyA, const hkCdBody& bod
 // FUNCTION: 00a81400
 void Sphere_SphereContactResult(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkpCollisionInput& input, hkpCdPointCollector& collector)
 {
-    TimerMark("TtSphereSphere");
+    // one slot shared by both timer rdtsc temps and distSquared/dist (original slot packing)
+    union { unsigned lo; hkReal ds; hkReal d; } u;
+    TM_R("TtSphereSphere", u.lo);
     hkpCdPoint event(bodyA, bodyB);
-    if (getClosestPointInl(bodyA, bodyB, input, event.m_contact)) {
+    if (getClosestPointInl(bodyA, bodyB, input, event.m_contact, u.ds, u.d)) {
         collector.addCdPoint(event);
     }
-    TimerMark("Et");
+    TM_R("Et", u.lo);
 }

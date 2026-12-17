@@ -1,4 +1,4 @@
-// STATUS: 99.5% hkWheelConstraintData::setSteeringAngle; only perp.z first product loads axis.x before axle.y (orig axle.y first); source order/member/pointer forms all canonicalise the same
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
 #include <math.h>
 #pragma intrinsic(sqrt, sin)
@@ -12,10 +12,10 @@ struct __declspec(align(16)) hkVector4 {
     float& operator()(int i) { return v[i]; }
     const float& operator()(int i) const { return v[i]; }
     void set(float a, float b, float c, float d) { v[0] = a; v[1] = b; v[2] = c; v[3] = d; }
-    void setCross(const hkVector4& v1, const hkVector4& v2) {
-        const float nx = v1(1) * v2(2) - v1(2) * v2(1);
-        const float ny = v1(2) * v2(0) - v1(0) * v2(2);
-        const float nz = v2(1) * v1(0) - v1(1) * v2(0);
+    void setCross(const hkVector4& v1, const hkVector4& v2) { const float* p = v1.v; const float* q = v2.v;
+        const float nx = v2(2) * v1.v[1] - q[1] * p[2];
+        const float ny = v1(2) * q[0] - q[2] * p[0];
+        const float nz = q[1] * v1(0) - v2(0) * p[1];
         set(nx, ny, nz, 0.0f);
     }
     void setMul4(hkReal s, const hkVector4& a) { v[0] = a(0) * s; v[1] = a(1) * s; v[2] = a(2) * s; v[3] = a(3) * s; }
