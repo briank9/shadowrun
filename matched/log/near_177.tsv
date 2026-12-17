@@ -1,0 +1,3 @@
+00670740	100.0	43	3	default	improved from 93.1%: callees are thiscall Stream::ReadType/WriteType (0x62ed10/0x62eb10) on the held stream, mode==2 test
+00b77e62	100.0	53	2	/O1 /Gy	improved from 93.1%: real function-local static XUIElementPropVal (inline ctor -> extern C Construct 0xb85c4f, dtor -> atexit thunk reloc), then type=1,bVal=1
+00bc4cc0	96.4	13246	14	default	improved from 93.2%: m[0] = rotation.Get(0)*axis0.Get(0) + rotation.m[1]*axis0.v[1] + rotation.m[2]*base.m[6] (leaf forms) via 1343-variant sink; r1 role in m[0]/m[1], m[4]/m[7] loads, angular-loop spill slots unchanged (refs order/Tn/leaf-form/Pad/double-cast sinks all flat)

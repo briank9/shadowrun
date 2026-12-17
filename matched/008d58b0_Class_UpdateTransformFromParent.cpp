@@ -1,4 +1,4 @@
-// STATUS: 93.4% SSE2 vector products differ in operand and instruction order. Low-word ID argument uses edx for eax.
+// STATUS: 93.8% SSE2 product operand roles in Local row 0, the += block and World rows differ; Update arg edx vs eax. Product forms, Pad counts, double temps, operator shapes sinked without effect
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -27,12 +27,17 @@ struct Transform {
                     r1.x * p.x + r1.y * p.y + r1.z * p.z,
                     r2.x * p.x + r2.y * p.y + r2.z * p.z);
     }
-    __forceinline void World(Vec3& d, const Vec3& v) const {
+    __forceinline void World2(Vec3& d, const Vec3& v) const {
         d.x = r0.x * v.x + r1.x * v.y + r2.x * v.z;
         d.y = r0.y * v.x + r1.y * v.y + r2.y * v.z;
         d.z = r0.z * v.x + r1.z * v.y + r2.z * v.z;
     }
 };
+static __forceinline void World1(Vec3& d, const Vec3& v, const Transform* t) {
+        d.x = t->r0.x * v.x + t->r1.x * v.y + t->r2.x * v.z;
+        d.y = t->r0.y * v.x + t->r1.y * v.y + t->r2.y * v.z;
+        d.z = t->r0.z * v.x + t->r1.z * v.y + t->r2.z * v.z;
+}
 struct Source {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -126,8 +131,8 @@ void Object::UpdateTransformFromParent(Source* a, Source* b, bool flag)
             local.a += o->scale * v;
         Update((unsigned short)b->id);
     }
-    t->World(worldA, local.a);
-    t->World(worldB, local.b);
+    World1(worldA, local.a, t);
+    t->World2(worldB, local.b);
     Body* target = body.Get();
     if (target) {
         Guard guard;

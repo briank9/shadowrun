@@ -1,4 +1,4 @@
-// STATUS: 93.2% Same size, two stack slots swapped and SSE2 matrix operand scheduling differs.
+// STATUS: 96.4% m[0] fixed via axis0/Get leaf forms; left: r1 dest role in m[0]/m[1] (xmm4 vs xmm1), m[4]/m[7] load order, angular-loop spill slots 0x28/0x2c swapped
 #include <math.h>
 #pragma intrinsic(exp, fabs)
 
@@ -60,7 +60,7 @@ void Integrator_ExpBlend(float dt, Matrix& result, Motion& velocity, const Matri
   rotation.SetFromEulerAngles(angles);
   // Compose one column at a time. The accessor calls affect SSE2 operand scheduling.
   Vec3 axis0(base.m[0], base.m[3], base.m[6]);
-  result.m[0] = rotation.Get(0) * axis0.Get(0) + rotation.m[1] * axis0.v[1] + rotation.m[2] * axis0.v[2];
+  result.m[0] = rotation.Get(0) * axis0.Get(0) + rotation.m[1] * axis0.v[1] + rotation.m[2] * base.m[6];
   result.m[3] = rotation.m[4] * base.Get(3) + rotation.m[3] * base.Get(0) + rotation.m[5] * base.Get(6);
   result.m[6] = rotation.m[7] * base.Get(3) + rotation.m[6] * base.Get(0) + rotation.m[8] * base.Get(6);
   result.m[9] = offset.v[1] * base.Get(3) + offset.v[0] * base.Get(0) + offset.v[2] * base.Get(6) + base.m[9];

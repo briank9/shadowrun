@@ -1,0 +1,3 @@
+00785eb0	100.0	600	5	default	improved from 93.2%: __declspec(noalias) on List::Buynode lets the inlined push_back Value temp stores sink past the head->prev load
+004feb40	93.2	900	8	default	unchanged: SSE2 cross-product mulsd roles + one cvtps2pd schedule; ~1500 sink variants (free/by-value Cross, operand swaps, Pad/Tn knobs, pointer/index/accessor leaves, SubP, named/double temps, in-place forms) never beat 93.2 (sister 004fd1e0 same family)
+00ba9d18	100.0	1500	14	/O1 /Oy- /Gy	improved from 93.2%: flags in edx via *next = 0; *clipped = Tn((int)((flags & 0x10) != 0)); post-loop movzx test via wchar_t c = *p; _ReadWriteBarrier(); if (!c || ...)
