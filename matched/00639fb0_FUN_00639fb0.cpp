@@ -1,10 +1,10 @@
-// STATUS: 75.0% (vtable slot value must sit in edx while the out pointer is loaded late into eax)
-struct S { void* f_0; void FUN_00639fb0(void** out); };
+// STATUS: MATCH (gen_clusters: F07)
+// iterator step returned by value (hidden pointer): p = p->next (link at +0x74); return *this.
+struct Node {
+    char pad_0[0x74];
+    Node* next;                                        // +0x74
+};
+struct It { Node* p; It(const It& o) : p(o.p) {} It Next(); };
 
 // FUNCTION: 00639fb0
-void S::FUN_00639fb0(void** out)
-{
-    void* v = ((void**)f_0)[29];
-    *out = v;
-    f_0 = v;
-}
+It It::Next() { p = p->next; return *this; }

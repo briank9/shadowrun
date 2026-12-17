@@ -1,0 +1,6 @@
+// STATUS: MATCH (gen_clusters: G24)
+// swap of a 3-int struct with another, field by field through a temp.
+struct V { int a, b, c; void Swap(V& o); };
+
+// FUNCTION: 00b4f580
+void V::Swap(V& o) { int t = a; a = o.a; o.a = t; t = b; b = o.b; o.b = t; t = c; c = o.c; o.c = t; }

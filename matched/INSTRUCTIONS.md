@@ -1602,3 +1602,14 @@ ctors, string-function forwarders. Lessons:
   (hkFinishLoadedObjectFlag).
 - 3-arg std::_Destroy_range stays out of line only when the element dtor has its real inline body.
 - An iterator step storing into both this and an out pointer = `It Next() { p = p->next; return *this; }`.
+Round 5 (G01-G50, 393 more, plus 16 partials upgraded with `gen_clusters.py --include-partial --out-dir`):
+- Partial detection: look for `STATUS: MATCH` in the first 5 lines, never only line 1 (`// FLAGS:` may come first).
+- A forwarder passing args in eax/edx (not ecx) is thiscall calling another member: ecx passes through. Same for
+  hidden-pointer returns and calls with a local out-pointer.
+- The same stack arg loaded twice for two pushes = a volatile parameter.
+- Tail call with one arg in eax plus one pushed: the callee is a static function in the same file.
+- `if (o) m = o->v; else m = 0;` keeps the separate immediate-zero store; `?:` merges through xor eax,eax.
+- cl 14 /O2 does not merge `if (c) f++; else f++;`.
+- hkThreadMemory::getInstance() result must be a reference local, or cl loads the arg before the TLS call.
+- A novtable class never emits ??_G: write that deleting-dtor body as a plain member function.
+- Open: `id = s_next++` scheduled before a later store (G11, G27); Wwise begin-in-esi swap-erase (G46).

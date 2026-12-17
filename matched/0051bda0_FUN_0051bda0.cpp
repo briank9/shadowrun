@@ -1,0 +1,7 @@
+// STATUS: MATCH (gen_clusters: G21)
+// cdecl construct-in-place of an 8-byte POD: if (p) { p->a = v.a; p->b = v.b; }
+// (member-wise: a whole-struct copy would be movq under /arch:SSE2).
+struct T { int a, b; };
+
+// FUNCTION: 0051bda0
+void F_0051bda0(T* p, const T& v) { if (p) { p->a = v.a; p->b = v.b; } }

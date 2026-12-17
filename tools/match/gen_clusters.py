@@ -9,6 +9,7 @@ The written files are NOT trusted: validate them with check_many.py and delete e
 
   python3 -I tools/match/gen_clusters.py [--cluster C01 [--cluster C04 ...]] [--dry] [--stats]
                                           [--form N] [--only <file of addresses or paths>]
+                                          [--out-dir <dir> [--include-partial]]
       -> prints the written paths (one per line; --dry writes nothing and prints what it would write)
 
   C02/C12 store scheduling differs per member: run --form 0, check_many, delete the DIFF files, then rerun the
@@ -178,6 +179,76 @@ The next 40 groups (matched/scratch/clusters_top4.tsv, ids F01-F40; Dec 17 run: 
   F39  /O1 `long __stdcall F(void** pp) { *pp = 0; return 0; }` (`and [eax],0`).
   F40  `strnlen(s, N)` / `wcsnlen` / `_strlwr_s` / `_strupr_s` forwarders (declare the import dllimport, no header),
        or a call through a global function pointer.
+
+The next 50 groups (matched/scratch/clusters_top5.tsv, ids G01-G50):
+  G01  thiscall forwarder `int X::F(int a, int b) { return G(a, N, b); }`, G a member: ecx passes through, so the
+       args go through eax/edx (a stdcall F/G gives ecx - that is why 0048fad0 sat at 90%).
+  G02  stream read `unsigned* p = *pp; v = *p; *pp = p + 1; *q -= 4; return v;` (cdecl).
+  G03  Wwise `R X::F(const In& in) { p = in.p; q = in.q; v = p->next; G(p, q); return R(v, q); }`: R 8 bytes with a
+       user copy ctor (hidden pointer), G a thiscall member (ecx passes through, so the arg pointer goes to edx).
+  G04  StaticInit `if (g_p) G(g_p, g_q);` (stdcall G).
+  G05  stdcall `void F(O* o, int a) { if (o) o->M(a); }` (thiscall M).
+  G06  stdcall `int F(I* p) { if (p) p->vN(k); return 0; }` (thiscall virtual; `mov edx,[eax+N]; call edx` is cl's).
+  G07  Havok statistics add `s->bytes += K; s->n1 += n; s->n2 += n;` (thiscall, this unused; cl loads n into ecx).
+  G08  ctor `Sub* q = &s; p = q; n = 0; q->f4 = 0; q->owner = this; f18 = 0;` (the stores through the local
+       pointer give the `[ecx+N]` stores).
+  G09  /O1 library scalar deleting dtor: empty `virtual ~X() {}` + class `static void __stdcall operator delete(void*)`.
+  G10  `if (p) { p->f = v->f; ... }` member by member (dword via edx, last int via ecx, float/double x87), cdecl
+       or stdcall.
+  G11  ctor `id = s_next++; flag(+4) = 0; vptr` NOT matched (best 77.4% with `int n = g_next; id = n; f = false;
+       g_next = n + 1;`): the original schedules `add ecx,1` before the byte store, cl 14 after it (volatile, ref,
+       init list, polymorphic/novtable base, member-object and D-body forms tried).
+  G12  `dynamic_cast<D*>(m_p)->M();` -> __RTDynamicCast(p, 0, &B, &D, 0), then a tail jmp into the member.
+  G13  derived ctor, inline base `B(int a) : f4(0x80000000), f8(a)`, then `g_inst = this; g_reg.Add(this);`.
+  G14  hkSmallArray<T>::releaseMemory (16-bit capacity at +6, 0x8000 flag, 0x3fff mask): the C01 form with
+       `int n = m_capacityAndFlags & 0x3fff;` and `hkThreadMemory& mem = getInstance();` as separate statements
+       (one expression folds the test into `test word ptr`); element size 4 or 0x30 from the lea/shl chain.
+  G15  `int X::Get(int i) { return v[i]; }` (int array member at +N).
+  G16  Wwise non-deleting virtual dtor `~X() { DeleteCriticalSection(&cs); }` (cs offset decoded).
+  G17  `int X::F(int v) { return Wrap(m_h, v); }` with Wrap a static __declspec(noinline) helper in the SAME file:
+       cl gives it its own convention (v in eax, h pushed); a stand-in helper body gives the same caller bytes.
+  G18  `void Set(char a) { v = a; dirty = K; }` (32-bit offsets).
+  G19  `float F(float x, float y) { return atan2f(x, y); }` (<math.h> x87 intrinsic, 2-arg; the target is masked).
+  G20  /O1 library `if (flags & 1) Free_427720(this); return this;` (stdcall free, no vptr store) as a plain member:
+       a novtable class's ??_G is never emitted.
+  G21  `if (p) { p->a = v.a; p->b = v.b; }` 8-byte POD construct, cdecl or stdcall (a struct copy would be movq).
+  G22  singleton dtor, polymorphic class, non-virtual dtor: vptr reset, `g_reg.Remove(this); s_inst = 0;`.
+  G23  `if (Y* p = g_mgr->Find(&key)) p->G(a);` -> tail jmp, the stack arg passes through.
+  G24  3-int struct `Swap(V& o)` field by field through one temp.
+  G25  copy_backward `while (first != last) *--dest = *--last;` with an out-of-line operator= (element size from sub).
+  G26  std::copy-style `for (; first != last; ++dest, ++first) *dest = *first; return dest;` with an out-of-line
+       operator= (a placement-new copy ctor adds a null test).
+  G27  ctor `vptr; id = s_next++; b4 = 0; [+0x58] = 0; [+0x5c] = 0x80000000; member at +0x10`. NOT matched (best 48%):
+       the original stores s_next+1 AFTER the vptr and the +0x58/+0x5c stores (same scheduling problem as G11).
+  G28  115-byte StaticInit bitfield id (gen_bitfield_init + _ReadWriteBarrier) whose top-bit test increments bits
+       24-27 in BOTH branches: `if ((raw & 0x80000000) == 0x80000000) f24++; else f24++;` keeps both copies.
+  G29  /O1 `int __stdcall F(void* a) { Callee(a); return 0; }`.   G34  same with `if (a)` first.
+  G30  `E* Cur() { return &e[n]; }` - unsigned short index, element size from the imul, array offset from the lea.
+  G31  Havok `hkBool X::Le(int o) const { return o <= m; }` (hkBool with a user ctor -> hidden pointer).
+  G32  singleton dtor `s_inst = 0;` with the base dtor out of line -> tail jmp.
+  G33  `void X::M() { int t; G(&t, f4, f8); }`, G a thiscall member: ecx stays live, so f4 goes to edx.
+  G35  cdecl `hkThreadMemory& m = getInstance(); m.M(p);` (the reference local keeps the arg load after TlsGetValue).
+  G36  Wwise stdcall `p->a = K; p->b = true; p->c = false; return 1;`.
+  G37  `if (o) m = o->v; else m = 0;` (if/else keeps `mov [ecx+N],0`; `?:` gives xor eax,eax + one store).
+  G38  thiscall forwarders: `G(this, a, b, c, d)` (stdcall G); `G(a, b, c, c)` with c loaded twice = `volatile int c`
+       param; `G(a, b, 0, c, d, e, f, g)`; the member forms keep ecx live (args via eax/edx).
+  G39  `D(a, b) : B(a, b) { [w = imm;] }`, B an inline polymorphic base `x(a), y(b), z(0)` (its vptr store is dead).
+  G40  cdecl `bool F(O* o) { g_obj->vN(x); o->M(y); return true; }`.
+  G41  derived ctor `D(int x) : B(x) { f = <float literal>; }`, polymorphic base out of line; literal read from the exe.
+  G42  vector<4-byte>::clear() = erase(begin(), end()): `if (f != l) { last = Copy(l, last, f); }` with an inline
+       copy loop (cl emits the self-compare `cmp edx,edx`).
+  G43  Wwise list find `for (p = first; p; p = p->next) if (p->key == key) return &p->val; return 0;`.
+  G44  16-byte POD copy loop `for (; f != l; ++d, ++f) *d = *f; return d;` (two movq per element).
+  G45  copy_backward of 12/16-byte elements with a memberwise operator=: the `[edx+eax+N]` read = the loop in an
+       inline template taking the pointers BY VALUE. Not matched: 0058d5d0, 0059ec80 (84.9%).
+  G46  Wwise array swap-erase `if (Length() > 1) *it.p = m_end[-1]; m_end--; return it;` NOT matched (best 65.2% with
+       `int* volatile m_begin`): the original keeps begin in esi and the difference in edx (Wwise register problem).
+  G47  Wwise placement-new factory `p = alloc->Malloc(n)` via `call dword ptr [eax]`: NOT matched (D17 vcall problem).
+  G48  delayhlp PFromRva: `void* __stdcall F(int rva) { return &__ImageBase + rva; }`.
+  G49  `void Set(unsigned v) { if (v <= max) cur = v; }` (ja = unsigned; offsets decoded).
+  G50  `void Set(const P& p) { m.a = p.a; m.b = p.b; }` (8-byte member, edx/eax).
+  --out-dir <dir> --include-partial: regenerate members whose matched file is not `// STATUS: MATCH` into <dir>
+       (check_many it, then copy only MATCH results over the partials).
 """
 import argparse, csv, glob, os, struct, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -221,7 +292,7 @@ def fixed(b, pattern):
 
 def members(cid):
     tsv = {'C': 'clusters_top.tsv', 'D': 'clusters_top2.tsv', 'E': 'clusters_top3.tsv',
-           'F': 'clusters_top4.tsv'}[cid[0]]  # D/E/F: next groups
+           'F': 'clusters_top4.tsv', 'G': 'clusters_top5.tsv'}[cid[0]]  # D/E/F/G: next groups
     for r in csv.reader(open(os.path.join(ROOT, 'matched/scratch', tsv)), delimiter='\t'):
         if r[0] == cid:
             return r[2].split()
@@ -3099,6 +3170,999 @@ GENS_F = {f'F{i:02d}': globals().get(f'gen_F{i:02d}', gen_none) for i in range(1
 GENS.update(GENS_F)
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Round 5 (G01-G50, matched/scratch/clusters_top5.tsv)
+def vslots(n, last, ret='void'):
+    return ' '.join(f'virtual void v{i}();' for i in range(n)) + f' virtual {ret} v{n}({last});'
+
+
+def pad_struct(fields, indent='    '):
+    """[(offset, size, 'decl;')] -> struct body with char pads in between (offset order)"""
+    out, cur = [], 0
+    for off, size, decl in sorted(fields):
+        if off < cur: return None
+        if off > cur: out.append(f'{indent}char pad_{cur:x}[0x{off - cur:x}];')
+        out.append(f'{indent}{decl}  // +0x{off:x}'); cur = off + size
+    return '\n'.join(out)
+
+
+def push_i(c):
+    if c.eat('6a'): v = c.byte(); return v - 256 if v >= 0x80 else v
+    if c.eat('68'): return c.dword()
+    return None
+
+
+def gen_G01(a):
+    b = fbytes(a); c = Bytes(b)
+    if not c.eat('8b442408 8b542404 50 6a'): return None
+    n = c.byte()
+    if not c.eat('52e8'): return None
+    c.dword()
+    if not (c.eat('c20800') and c.done()): return None
+    return f'''// STATUS: MATCH (gen_clusters: G01)
+// thiscall forwarder, ecx passes through: return G(a, {n}, b) (that is why the args go through eax/edx).
+struct X {{ int G(int a, int n, int b); int F(int a, int b); }};
+
+// FUNCTION: {a}
+int X::F(int a, int b) {{ return G(a, {n}, b); }}
+'''
+
+
+def gen_G02(a):
+    if not fixed(fbytes(a), '8b542404 8b0a 8b01 83c104 890a 8b4c2408 8301fc c3'): return None
+    return f'''// STATUS: MATCH (gen_clusters: G02)
+// stream read of one dword: v = *(*pp)++; *left -= 4; return v.
+// FUNCTION: {a}
+unsigned int F_{a}(unsigned int** pp, int* q)
+{{
+    unsigned int* p = *pp;
+    unsigned int v = *p;
+    *pp = p + 1;
+    *q -= 4;
+    return v;
+}}
+'''
+
+
+def gen_G03(a):
+    if not fixed(fbytes(a), '8b542408 8b02 56 8b7204 57 8b38 56 50 e8........ 8b44240c 8938 5f 897004 5e c20800'):
+        return None
+    return f'''// STATUS: MATCH (gen_clusters: G03)
+// Wwise: thiscall returning an 8-byte struct (user copy ctor -> hidden pointer); ecx passes through to G, which is
+// why the arg pointer lives in edx: v = p->next; G(p, q); return R(v, q).
+struct Node {{ Node* next; }};
+struct R {{ Node* a; int b; R() {{}} R(const R& o) : a(o.a), b(o.b) {{}} }};
+struct In {{ Node* p; int q; }};
+struct X {{ void G(Node* p, int q); R F(const In& in); }};
+
+// FUNCTION: {a}
+R X::F(const In& in) {{ Node* p = in.p; int q = in.q; Node* v = p->next; G(p, q); R r; r.a = v; r.b = q; return r; }}
+'''
+
+
+def gen_G04(a):
+    if not fixed(fbytes(a), 'a1........ 85c0 740d 8b0d........ 51 50 e8........ c3'): return None
+    return f'''// STATUS: MATCH (gen_clusters: G04)
+// static cleanup: if (g_p) G(g_p, g_q); (stdcall G).
+void __stdcall G(void* p, void* q);
+extern void* g_p;
+extern void* g_q;
+
+// FUNCTION: {a}
+void StaticInit_{a}() {{ if (g_p) G(g_p, g_q); }}
+'''
+
+
+def gen_G05(a):
+    b = fbytes(a)
+    if not fixed(b, '8b4c2404 85c9 740a 8b442408 50 e8........ c20800'): return None
+    return f'''// STATUS: MATCH (gen_clusters: G05)
+// stdcall null-checked member call: if (o) o->M(a).
+struct O {{ void M(int a); }};
+
+// FUNCTION: {a}
+void __stdcall F_{a}(O* o, int a) {{ if (o) o->M(a); }}
+'''
+
+
+def gen_G06(a):
+    b = fbytes(a); c = Bytes(b)
+    if not c.eat('8b4c2404 85c9 7409 8b01 8b50'): return None
+    off = c.byte()
+    if not c.eat('6a'): return None
+    k = s8(b, c.i); c.i += 1
+    if not (c.eat('ffd2 33c0 c20400') and c.done()) or off % 4: return None
+    s = off // 4
+    return f'''// STATUS: MATCH (gen_clusters: G06)
+// stdcall callback: if (p) p->v{s}({k}); return 0;  (thiscall virtual, slot {s}).
+struct I {{ {vslots(s, 'int')} }};
+
+// FUNCTION: {a}
+int __stdcall F_{a}(I* p) {{ if (p) p->v{s}({k}); return 0; }}
+'''
+
+
+def gen_G07(a):
+    b = fbytes(a); c = Bytes(b)
+    if not c.eat('8b442404'): return None
+    if c.eat('834004'): sz = c.byte()
+    elif c.eat('814004'): sz = c.dword()
+    else: return None
+    if not c.eat('b9'): return None
+    n = c.dword()
+    if not (c.eat('014808 01480c c20400') and c.done()): return None
+    if sz < 0x80 and b[4] == 0x81: return None
+    return f'''// STATUS: MATCH (gen_clusters: G07)
+// Havok statistics add: s->bytes += 0x{sz:x}; s->n1 += {n}; s->n2 += {n} (thiscall, this unused).
+struct Stats {{ int pad; int bytes; int n1; int n2; }};
+struct X {{ void Add(Stats* s) const; }};
+
+// FUNCTION: {a}
+void X::Add(Stats* s) const {{ s->bytes += 0x{sz:x}; s->n1 += {n}; s->n2 += {n}; }}
+'''
+
+
+def gen_G08(a):
+    if not fixed(fbytes(a), '8bc1 8d480c 33d2 894804 895008 895104 894108 895018 c3'): return None
+    return f'''// STATUS: MATCH (gen_clusters: G08)
+// ctor: p = &s (through a local pointer, so the s stores go through ecx); n = 0; s.f4 = 0; s.owner = this; f18 = 0.
+struct X;
+struct Sub {{ int f0; int f4; X* owner; }};
+struct X {{ int f0; Sub* p; int n; Sub s; int f18; X(); }};
+
+// FUNCTION: {a}
+X::X() {{ Sub* q = &s; p = q; n = 0; q->f4 = 0; q->owner = this; f18 = 0; }}
+'''
+
+
+def gen_G09(a):
+    if not fixed(fbytes(a), 'f644240401 56 8bf1 c706........ 7406 56 e8........ 8bc6 5e c20400'): return None
+    return f'''// STATUS: MATCH (gen_clusters: G09)
+// FLAGS: /O1 /Gy
+// /O1 library scalar deleting destructor: empty virtual dtor (vptr store), class stdcall operator delete(p).
+struct X {{
+    static void __stdcall operator delete(void* p);
+    virtual ~X();
+}};
+
+// FUNCTION: {a}
+X::~X() {{}}
+'''
+
+
+G14_MUL = {'8d0cb500000000': 4, '8d0c76c1e104': 0x30}
+
+
+def gen_G10(a):
+    """if (p) { p->f = v->f; ... } field by field (dword via edx, last int via ecx, float/double via x87)"""
+    b = fbytes(a); c = Bytes(b)
+    if not c.eat('8b44240485c074'): return None
+    c.byte()
+    if not c.eat('8b4c2408'): return None
+    fl = copy_fields(c, 1, 0)
+    if c.eat('c3'): cc = ''
+    elif c.eat('c20800'): cc = '__stdcall '
+    else: return None
+    if not c.done() or len(fl) < 2: return None
+    offs = [o for _, o, _ in fl]
+    if offs != sorted(set(offs)): return None
+    ints = [i for i, (k, _, _) in enumerate(fl) if k not in ('float', 'double')]
+    for i in ints:
+        if fl[i][2] != (1 if i == len(fl) - 1 else 2): return None
+    fields = [(k, o) for k, o, _ in fl]
+    body = field_struct(fields)
+    if body is None: return None
+    nl = '\n'
+    stm = '\n'.join(f'        p->f_{o:x} = v->f_{o:x};' for _, o in fields)
+    return f'''// STATUS: MATCH (gen_clusters: G10)
+// `if (p) copy {len(fields)} fields of *v into *p` member by member (x87 fld/fstp for float/double).
+struct T {{
+{nl.join(body)}
+}};
+
+// FUNCTION: {a}
+void {cc}Copy_{a}(T* p, const T* v)
+{{
+    if (p) {{
+{stm}
+    }}
+}}
+'''
+
+
+def gen_G12(a):
+    b = fbytes(a); c = Bytes(b)
+    if not c.eat('8b41'): return None
+    off = c.byte()
+    if off % 4 or off >= 0x80: return None
+    if not fixed(b[3:], '6a00 68........ 68........ 6a00 50 e8........ 83c414 8bc8 e9........'): return None
+    pad = f'char pad_0[0x{off:x}]; ' if off else ''
+    return f'''// STATUS: MATCH (gen_clusters: G12)
+// dynamic_cast<D*>(m_p)->M() - __RTDynamicCast(p, 0, &B_RTTI, &D_RTTI, 0) then a tail jmp into the member.
+struct B {{ virtual ~B(); }};
+struct D : B {{ void M(); }};
+struct X {{ {pad}B* m_p; void F(); }};                // m_p at +0x{off:x}
+
+// FUNCTION: {a}
+void X::F() {{ dynamic_cast<D*>(m_p)->M(); }}
+'''
+
+
+def gen_G13(a):
+    if not fixed(fbytes(a), '8b442404 56 8bf1 c7460400000080 894608 c706........ 56 b9........ 8935........ '
+                            'e8........ 8bc6 5e c20400'):
+        return None
+    return f'''// STATUS: MATCH (gen_clusters: G13)
+// derived ctor with an inline base `B(int a) : f4(0x80000000), f8(a)`, then g_inst = this; g_reg.Add(this).
+struct Reg {{ void Add(void* p); }};
+extern Reg g_reg;
+struct B {{ int f4; int f8; B(int a) : f4(0x80000000), f8(a) {{}} virtual void v0(); }};
+struct D : B {{ D(int a); virtual void v0(); }};
+extern D* g_inst;
+
+// FUNCTION: {a}
+D::D(int a) : B(a) {{ g_inst = this; g_reg.Add(this); }}
+'''
+
+
+def gen_G14(a):
+    b = fbytes(a); c = Bytes(b)
+    if not c.eat('578bf90fb747'): return None
+    capoff = c.byte()
+    if not c.eat('a90080000075'): return None
+    c.byte()
+    if not c.eat('25ff3f0000568bf0a1'): return None
+    c.dword()
+    if not c.eat('50ff15'): return None
+    c.dword()
+    if c.eat('8b17'): dataoff = 0
+    elif c.eat('8b57'): dataoff = c.byte()
+    else: return None
+    if not c.eat('6a'): return None
+    cls = c.byte()
+    size = None
+    for hx, sz in G14_MUL.items():
+        if c.eat(hx): size = sz; break
+    if size is None or not c.eat('51528bc8e8'): return None
+    c.dword()
+    if not (c.eat('5e5fc3') and c.done()) or dataoff != 0 or capoff != 6: return None
+    return f'''// STATUS: MATCH (gen_clusters: G14)
+// hkSmallArray<T>::releaseMemory for a 0x{size:x}-byte T: 16-bit capacity at +6, unless DONT_DEALLOCATE (0x8000)
+// return the buffer to the thread's hkThreadMemory, memory class 0x{cls:x}. Stock C01 form (n in a local first).
+{HK_TLS}
+{elem_decl(size)}
+
+struct hkSmallArray {{
+    Elem* m_data;                                      // +0x00
+    unsigned short m_size;                             // +0x04
+    unsigned short m_capacityAndFlags;                 // +0x06
+    void releaseMemory();
+}};
+
+// FUNCTION: {a}
+void hkSmallArray::releaseMemory()
+{{
+    if ((m_capacityAndFlags & 0x8000) == 0)
+    {{
+        int n = m_capacityAndFlags & 0x3fff;
+        hkThreadMemory& mem = hkThreadMemory::getInstance();
+        mem.deallocateChunk(m_data, n * sizeof(Elem), 0x{cls:x});
+    }}
+}}
+'''
+
+
+G19_FN = {}
+
+
+def gen_G15(a):
+    b = fbytes(a); c = Bytes(b)
+    if not c.eat('8b4424048b8481'): return None
+    off = c.dword()
+    if not (c.eat('c20400') and c.done()) or off % 4 or off > 0x100000: return None
+    return f'''// STATUS: MATCH (gen_clusters: G15)
+// indexed int member array getter: return v[i] (array at +0x{off:x}).
+struct X {{
+    char pad_0[0x{off:x}];
+    int v[1];                                          // +0x{off:x}
+    int Get(int i);
+}};
+
+// FUNCTION: {a}
+int X::Get(int i) {{ return v[i]; }}
+'''
+
+
+def gen_G16(a):
+    b = fbytes(a); c = Bytes(b)
+    if not c.eat('c701'): return None
+    c.dword()
+    if c.eat('83c1'): off = c.byte()
+    elif c.eat('81c1'): off = c.dword()
+    else: return None
+    if not c.eat('51ff15') or iat_name(c.dword()) != 'DeleteCriticalSection': return None
+    if not (c.eat('c3') and c.done()) or off < 4 or off % 4: return None
+    pad = f'    char pad_4[0x{off - 4:x}];\n' if off > 4 else ''
+    return f'''// STATUS: MATCH (gen_clusters: G16)
+// non-deleting virtual dtor: vptr reset, DeleteCriticalSection(&cs at +0x{off:x}).
+extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* p);
+struct X {{
+{pad}    int cs[6];                                         // +0x{off:x}
+    virtual ~X();
+}};
+
+// FUNCTION: {a}
+X::~X() {{ DeleteCriticalSection(&cs); }}
+'''
+
+
+def gen_G17(a):
+    if not fixed(fbytes(a), '8b01 50 8b442408 e8........ 83c404 c20400'): return None
+    return f'''// STATUS: MATCH (gen_clusters: G17)
+// member forwarder `return Wrap(m_h, v)` into a static noinline helper compiled in the same file: cl gives the
+// static callee its own convention (v in eax, h on the stack). The helper body is a stand-in with the same
+// shape as the real callees (Wrap_* message builders): it only has to make cl pick that convention.
+#include <string.h>
+#pragma intrinsic(memset)
+struct TaggedRec {{ int kind; int tag; int z8; int count; void* ptr; }};
+extern void __cdecl Rec_Fill(void* p, int zero, int n);
+static __declspec(noinline) void Rec_Init(TaggedRec* r, int t) {{ memset(r, 0, 0x14); r->kind = 0x14; r->tag = t; }}
+static __declspec(noinline) void SetPtr(TaggedRec* r, void* p, int n) {{ r->ptr = p; Rec_Fill(p, 0, n); r->count = n; }}
+struct Data {{ int f0; }};
+static __declspec(noinline) void Helper(TaggedRec* self, Data* p, int a0) {{ Rec_Init(self, 0x12); SetPtr(self, p, 0x4); p->f0 = a0; }}
+int __stdcall Send(int h, TaggedRec* m);
+static __declspec(noinline) int Wrap(int h, int v) {{ TaggedRec m; Data d; Helper(&m, &d, v); return Send(h, &m); }}
+struct X {{ int h; int F(int v); }};
+
+// FUNCTION: {a}
+int X::F(int v) {{ return Wrap(h, v); }}
+'''
+
+
+def gen_G18(a):
+    b = fbytes(a); c = Bytes(b)
+    if not c.eat('8a442404 8881'): return None
+    vo = c.dword()
+    if not c.eat('c681'): return None
+    do = c.dword(); k = c.byte()
+    if not (c.eat('c20400') and c.done()) or vo == do: return None
+    body = pad_struct([(vo, 1, 'char v;'), (do, 1, 'char dirty;')])
+    return f'''// STATUS: MATCH (gen_clusters: G18)
+// byte setter with a dirty flag: v = a; dirty = {k}.
+struct X {{
+{body}
+    void Set(char a);
+}};
+
+// FUNCTION: {a}
+void X::Set(char a) {{ v = a; dirty = {k}; }}
+'''
+
+
+def gen_G19(a):
+    if not fixed(fbytes(a), 'd9442404 d9442408 e8........ d95c2404 d9442404 c3'): return None
+    return f'''// STATUS: MATCH (gen_clusters: G19)
+// <math.h> inline float wrapper of a two-argument x87 intrinsic (_CIatan2/_CIpow/_CIfmod, all the same shape).
+#include <math.h>
+
+// FUNCTION: {a}
+float F_{a}(float x, float y) {{ return atan2f(x, y); }}
+'''
+
+
+def gen_G20(a):
+    b = fbytes(a)
+    if not fixed(b, 'f644240401 56 8bf1 7406 56 e8........ 8bc6 5e c20400') or not lib_flags(a): return None
+    return f'''// STATUS: MATCH (gen_clusters: G20)
+{lib_flags(a)}// /O1 library scalar-deleting-dtor body for a class with a trivial dtor: if (flags & 1) free(this);
+// return this. Written as a plain member (a real ??_G of a novtable class is never emitted); the free is the
+// stdcall 0x427720.
+void __stdcall Free_427720(void* p);
+struct X {{ X* Delete(unsigned int flags); }};
+
+// FUNCTION: {a}
+X* X::Delete(unsigned int flags) {{ if (flags & 1) Free_427720(this); return this; }}
+'''
+
+
+def gen_G21(a):
+    b = fbytes(a)
+    body = '8b442404 85c0 740e 8b4c2408 8b11 8910 8b4904 894804'
+    if fixed(b, body + 'c3'): cc = ''
+    elif fixed(b, body + 'c20800'): cc = '__stdcall '
+    else: return None
+    return f'''// STATUS: MATCH (gen_clusters: G21)
+// {'stdcall' if cc else 'cdecl'} construct-in-place of an 8-byte POD: if (p) {{ p->a = v.a; p->b = v.b; }}
+// (member-wise: a whole-struct copy would be movq under /arch:SSE2).
+struct T {{ int a, b; }};
+
+// FUNCTION: {a}
+void {cc}F_{a}(T* p, const T& v) {{ if (p) {{ p->a = v.a; p->b = v.b; }} }}
+'''
+
+
+def gen_G22(a):
+    if not fixed(fbytes(a), 'c701........ 51 b9........ e8........ c705........00000000 c3'): return None
+    return f'''// STATUS: MATCH (gen_clusters: G22)
+// singleton dtor (non-virtual, class polymorphic): vptr reset, g_reg.Remove(this), s_inst = 0.
+struct Reg {{ void Remove(void* p); }};
+extern Reg g_reg;
+struct X {{ virtual void f(); ~X(); static X* s_inst; }};
+
+// FUNCTION: {a}
+X::~X() {{ g_reg.Remove(this); s_inst = 0; }}
+'''
+
+
+def gen_G23(a):
+    b = fbytes(a); c = Bytes(b)
+    if not c.eat('83c1'): return None
+    off = c.byte()
+    if off >= 0x80 or not c.eat('518b0d'): return None
+    c.dword()
+    if not c.eat('e8'): return None
+    c.dword()
+    if not c.eat('85c074078bc8e9'): return None
+    c.dword()
+    if not (c.eat('c20400') and c.done()): return None
+    return f'''// STATUS: MATCH (gen_clusters: G23)
+// lookup + forward: if (Y* p = g_mgr->Find(&key)) p->G(a); (tail jmp, the stack arg passes through).
+struct Y {{ void G(int a); }};
+struct Mgr {{ Y* Find(void* key); }};
+extern Mgr* g_mgr;
+struct X {{ char pad_0[0x{off:x}]; int key; void F(int a); }};
+
+// FUNCTION: {a}
+void X::F(int a) {{ Y* p = g_mgr->Find(&key); if (p) p->G(a); }}
+'''
+
+
+def gen_G24(a):
+    b = fbytes(a)
+    if not fixed(b, '8b442404 8b11 56 8b30 8931 8b7004 8910 8b5104 897104 8b7008 895004 8b5108 897108 895008 5e c20400'):
+        return None
+    return f'''// STATUS: MATCH (gen_clusters: G24)
+// swap of a 3-int struct with another, field by field through a temp.
+struct V {{ int a, b, c; void Swap(V& o); }};
+
+// FUNCTION: {a}
+void V::Swap(V& o) {{ int t = a; a = o.a; o.a = t; t = b; b = o.b; o.b = t; t = c; c = o.c; o.c = t; }}
+'''
+
+
+def gen_G25(a):
+    b = fbytes(a); c = Bytes(b)
+    if not c.eat('53 8b5c2408 56 8b742410 3bde 741d 57 8b7c2418'.replace(' ', '')): return None
+    if c.eat('83ee'):
+        sz = c.byte()
+        if not c.eat('83ef') or c.byte() != sz: return None
+        jne = 'ee'
+    elif c.eat('81ee'):
+        sz = c.dword()
+        if not c.eat('81ef') or c.dword() != sz: return None
+        jne = 'e8'
+    else: return None
+    rest = f'56 8bcf e8........ 3bf3 75{jne} 8bc7 5f 5e 5b c3 8b442414 5e 5b c3'
+    if not fixed(b[c.i:], rest) or sz % 4 or not sz: return None
+    if jne == 'e8' and b[0xa] != 0x23: return None
+    return f'''// STATUS: MATCH (gen_clusters: G25)
+// copy_backward of 0x{sz:x}-byte elements with an out-of-line operator= (returns the new dest).
+struct T {{ char d[0x{sz:x}]; T& operator=(const T& o); }};
+
+// FUNCTION: {a}
+T* CopyBack_{a}(T* first, T* last, T* dest) {{ while (first != last) *--dest = *--last; return dest; }}
+'''
+
+
+def gen_G26(a):
+    b = fbytes(a); c = Bytes(b)
+    if not c.eat('538b5c240c568b74240c3bf374'): return None
+    c.byte()
+    if not c.eat('578b7c2418568bcfe8'): return None
+    c.dword()
+    if c.eat('83c6'):
+        n = c.byte()
+        if not c.eat('83c7') or c.byte() != n: return None
+    elif c.eat('81c6'):
+        n = c.dword()
+        if not c.eat('81c7') or c.dword() != n: return None
+    else: return None
+    if not (c.eat('3bf375') and c.byte() and c.eat('8bc75f5e5bc38b4424145e5bc3') and c.done()) or n % 4: return None
+    return f'''// STATUS: MATCH (gen_clusters: G26)
+// std::copy-style loop with an out-of-line user operator= (element 0x{n:x} bytes): returns dest.
+struct T {{ int d[{n // 4}]; T& operator=(const T& o); }};
+
+// FUNCTION: {a}
+T* Copy_{a}(T* first, T* last, T* dest) {{ for (; first != last; ++dest, ++first) *dest = *first; return dest; }}
+'''
+
+
+def gen_G27(a):
+    return None      # not solved (see docstring)
+
+
+def gen_G28(a):
+    b = fbytes(a)
+    if not fixed(b, 'a1........ 25........ 0d........ a3........ c605.......... c605.......... a1........ '
+                    '8bc8 81e100000080 81f900000080 751e 8bd0 81e2000000ff 81c200000001 33d0 81e20000000f 33c2 '
+                    'a3........ c3 8bc8 81e1000000ff 81c100000001 33c8 81e10000000f 33c1 a3........ c3'):
+        return None
+    g = u32(b, 1)
+    if (u32(b, 16) != g or u32(b, 22) != g + 2 or u32(b, 29) != g + 3 or u32(b, 35) != g or u32(b, 80) != g
+            or u32(b, 110) != g): return None
+    andm, orv, b2, b3 = u32(b, 6), u32(b, 11), b[26], b[33]
+    return f'''// STATUS: MATCH (gen_clusters: G28)
+// Static bitfield id (gen_bitfield_init shape) with the bits 24-27 increment in BOTH branches of the top-bit test:
+// `if (top) f24++; else f24++;` keeps the two copies.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+struct Id {{
+    union {{
+        unsigned int raw;
+        struct {{ unsigned int lo : 24; unsigned int f24 : 4; unsigned int f28 : 4; }};
+    }};
+    __forceinline Id()
+    {{
+        raw = (raw & 0x{andm:08x}) | 0x{orv:x};
+        _ReadWriteBarrier();
+        ((unsigned char*)this)[2] = 0x{b2:x};
+        ((unsigned char*)this)[3] = 0x{b3:x};
+        if ((raw & 0x80000000) == 0x80000000) f24++; else f24++;
+    }}
+}};
+
+// FUNCTION: {a}
+Id g_StaticInit_{a};
+'''
+
+
+def gen_G29(a):
+    if not fixed(fbytes(a), 'ff742404 e8........ 33c0 c20400'): return None
+    return f'''// STATUS: MATCH (gen_clusters: G29)
+// FLAGS: /O1 /Gy
+// /O1 library stdcall callback: Callee(a); return 0; (push [esp+4] = /O1).
+void __stdcall Callee(void* a);
+
+// FUNCTION: {a}
+int __stdcall F_{a}(void* a) {{ Callee(a); return 0; }}
+'''
+
+
+def gen_G30(a):
+    b = fbytes(a); c = Bytes(b)
+    if not c.eat('0fb741'): return None
+    o1 = c.byte()
+    if c.eat('69c0'): sz = c.dword()
+    elif c.eat('6bc0'): sz = c.byte()
+    else: return None
+    if c.eat('8d4408'): o2 = c.byte()
+    elif c.eat('8d8408'): o2 = c.dword()
+    else: return None
+    if not (c.eat('c3') and c.done()) or o2 < o1 + 2 or o1 % 2 or sz == 0 or sz >= 0x10000: return None
+    al = ''
+    pad1 = f'    char pad_0[0x{o1:x}];\n' if o1 else ''
+    pad2 = f'    char pad_{o1 + 2:x}[0x{o2 - o1 - 2:x}];\n' if o2 > o1 + 2 else ''
+    return f'''// STATUS: MATCH (gen_clusters: G30)
+// `E* Cur() {{ return &e[n]; }}`: unsigned short index at +0x{o1:x}, 0x{sz:x}-byte elements at +0x{o2:x}.
+struct E {{ char d[0x{sz:x}]; }};
+struct X {{
+{pad1}    unsigned short n;                                  // +0x{o1:x}
+{pad2}    E e[1];                                            // +0x{o2:x}
+    E* Cur();
+}};
+
+// FUNCTION: {a}
+E* X::Cur() {{ return &e[n]; }}
+'''
+
+
+def gen_G31(a):
+    b = fbytes(a)
+    if not fixed(b, '8b442408 3b41.. 8b442404 0f9ec1 8808 c20800'): return None
+    off = b[6]
+    if off % 4: return None
+    pad = f'int pad_0[{off // 4}]; ' if off else ''
+    return f'''// STATUS: MATCH (gen_clusters: G31)
+{lib_flags(a)}// hkBool comparison returned through the hidden pointer (hkBool has a user ctor): return o <= m.
+struct hkBool {{ char m_bool; hkBool(bool b) {{ m_bool = b; }} }};
+struct X {{ {pad}int m; hkBool Le(int o) const; }};
+
+// FUNCTION: {a}
+hkBool X::Le(int o) const {{ return o <= m; }}
+'''
+
+
+def gen_G32(a):
+    if not fixed(fbytes(a), 'c701........ c705........00000000 e9........'): return None
+    return f'''// STATUS: MATCH (gen_clusters: G32)
+// singleton dtor: vptr reset, s_inst = 0, then the out-of-line base dtor as a tail jmp.
+struct Base {{ virtual void f(); ~Base(); }};
+struct X : Base {{ virtual void f(); ~X(); static X* s_inst; }};
+
+// FUNCTION: {a}
+X::~X() {{ s_inst = 0; }}
+'''
+
+
+def gen_G33(a):
+    if not fixed(fbytes(a), '51 8b4108 8b5104 50 52 8d442408 50 e8........ 59 c3'): return None
+    return f'''// STATUS: MATCH (gen_clusters: G33)
+// member call with an out local in the pushed-ecx slot: int t; G(&t, f4, f8) (G thiscall, so f4 goes to edx).
+struct X {{ int pad_0; int f4; int f8; void G(int* out, int a, int b); void M(); }};
+
+// FUNCTION: {a}
+void X::M() {{ int t; G(&t, f4, f8); }}
+'''
+
+
+def gen_G34(a):
+    if not fixed(fbytes(a), '837c240400 7409 ff742404 e8........ 33c0 c20400'): return None
+    return f'''// STATUS: MATCH (gen_clusters: G34)
+// FLAGS: /O1 /Gy
+// /O1 library stdcall callback: if (a) Callee(a); return 0;
+void __stdcall Callee(void* a);
+
+// FUNCTION: {a}
+int __stdcall F_{a}(void* a) {{ if (a) Callee(a); return 0; }}
+'''
+
+
+def gen_G35(a):
+    if not fixed(fbytes(a), 'a1........ 50 ff15........ 8b4c2404 51 8bc8 e8........ c3'): return None
+    if iat_name(u32(fbytes(a), 8)) != 'TlsGetValue': return None
+    return f'''// STATUS: MATCH (gen_clusters: G35)
+// cdecl `hkThreadMemory::getInstance().M(p)` (TLS instance held in a reference local, thiscall M out of line).
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
+struct hkThreadMemory {{
+    void M(void* p);
+    static hkThreadMemory& getInstance() {{ return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }}
+}};
+
+// FUNCTION: {a}
+void F_{a}(void* p) {{ hkThreadMemory& m = hkThreadMemory::getInstance(); m.M(p); }}
+'''
+
+
+def gen_G36(a):
+    b = fbytes(a); c = Bytes(b)
+    if not c.eat('8b442404c700'): return None
+    k = c.dword()
+    if not c.eat('c64004'): return None
+    x = c.byte()
+    if not c.eat('c64005'): return None
+    y = c.byte()
+    if not c.eat('b8'): return None
+    r = c.dword()
+    if not (c.eat('c20400') and c.done()) or x > 1 or y > 1 or k >= 0x80000000 or r >= 0x80000000: return None
+    tf = ['false', 'true']
+    return f'''// STATUS: MATCH (gen_clusters: G36)
+// Wwise stdcall info filler: p->a = {k}; p->b = {tf[x]}; p->c = {tf[y]}; return {r};
+struct Info {{ int a; bool b; bool c; }};
+
+// FUNCTION: {a}
+int __stdcall F_{a}(Info* p) {{ p->a = {k}; p->b = {tf[x]}; p->c = {tf[y]}; return {r}; }}
+'''
+
+
+def gen_G37(a):
+    b = fbytes(a); c = Bytes(b)
+    if not c.eat('8b44240485c074'): return None
+    j = c.byte()
+    if not c.eat('8b40'): return None
+    src = c.byte()
+    if c.eat('8941'): off = c.byte(); w = 1
+    elif c.eat('8981'): off = c.dword(); w = 4
+    else: return None
+    if (w == 4) != (off >= 0x80) or not c.eat('c20400'): return None
+    if c.i != 6 + 2 + j: return None
+    if w == 1:
+        if not (c.eat('c741') and c.byte() == off and c.eat('00000000')): return None
+    else:
+        if not (c.eat('c781') and c.dword() == off and c.eat('00000000')): return None
+    if not (c.eat('c20400') and c.done()) or src >= 0x80 or src % 4 or off % 4: return None
+    spad = f'char pad_0[0x{src:x}]; ' if src else ''
+    pad = f'char pad_0[0x{off:x}]; ' if off else ''
+    return f'''// STATUS: MATCH (gen_clusters: G37)
+// `if (o) m = o->v; else m = 0;` (if/else keeps the immediate-zero store; `?:` gives xor eax,eax).
+struct O {{ {spad}int v; }};                           // v at +0x{src:x}
+struct X {{ {pad}int m; void Set(O* o); }};           // m at +0x{off:x}
+
+// FUNCTION: {a}
+void X::Set(O* o) {{ if (o) m = o->v; else m = 0; }}
+'''
+
+
+def gen_G38(a):
+    b = fbytes(a)
+    if fixed(b, '8b442410 8b54240c 50 8b44240c 52 8b54240c 50 52 51 e8........ c21000'):
+        return f'''// STATUS: MATCH (gen_clusters: G38)
+// thiscall forwarder passing this as the first stdcall arg: return G(this, a, b, c, d).
+int __stdcall G(void* p, int a, int b, int c, int d);
+struct X {{ int F(int a, int b, int c, int d); }};
+
+// FUNCTION: {a}
+int X::F(int a, int b, int c, int d) {{ return G(this, a, b, c, d); }}
+'''
+    if fixed(b, '8b44240c 8b54240c 50 8b44240c 52 8b54240c 50 52 e8........ c20c00'):
+        return f'''// STATUS: MATCH (gen_clusters: G38)
+// thiscall forwarder (ecx passes through): return G(a, b, c, c) with c loaded twice = a volatile param.
+struct X {{ int G(int a, int b, int c, int d); int F(int a, int b, volatile int c); }};
+
+// FUNCTION: {a}
+int X::F(int a, int b, volatile int c) {{ return G(a, b, c, c); }}
+'''
+    if fixed(b, '8b44241c 8b542418 50 8b442418 52 8b542418 50 8b442418 52 8b542418 50 8b442418 6a00 52 50 '
+                'e8........ c21c00'):
+        return f'''// STATUS: MATCH (gen_clusters: G38)
+// thiscall forwarder (ecx passes through) inserting a 0: return G(a, b, 0, c, d, e, f, g).
+struct X {{ int G(int a, int b, int z, int c, int d, int e, int f, int g);
+           int F(int a, int b, int c, int d, int e, int f, int g); }};
+
+// FUNCTION: {a}
+int X::F(int a, int b, int c, int d, int e, int f, int g) {{ return G(a, b, 0, c, d, e, f, g); }}
+'''
+    return None
+
+
+def gen_G39(a):
+    b = fbytes(a)
+    head = '8b542408 8bc1 8b4c2404 894804 895008 c7400c00000000 c700........'
+    if fixed(b, head + ' c20800'): w = None
+    elif fixed(b, head + ' c74010........ c20800'): w = u32(b, 0x20)
+    else: return None
+    body = f' w = {w:#x}; ' if w is not None else ' '
+    wdecl = ' int w;' if w is not None else ''
+    return f'''// STATUS: MATCH (gen_clusters: G39)
+// derived ctor D(a, b) : B(a, b) with an inline polymorphic base (x(a), y(b), z(0); its vptr store is dead),
+// then the derived vptr{' and w = imm' if w is not None else ''}.
+struct B {{ virtual void f(); int x, y, z; B(int a, int b) : x(a), y(b), z(0) {{}} }};
+struct D : B {{{wdecl} D(int a, int b); virtual void f(); }};
+
+// FUNCTION: {a}
+D::D(int a, int b) : B(a, b) {{{body}}}
+'''
+
+
+def gen_G40(a):
+    b = fbytes(a); c = Bytes(b)
+    if not c.eat('8b0d'): return None
+    c.dword()
+    if not c.eat('8b01'): return None
+    if c.eat('8b50'): slot = c.byte()
+    elif c.eat('8b90'): slot = c.dword()
+    else: return None
+    x = push_i(c)
+    if x is None or not c.eat('ffd28b4c2404'): return None
+    y = push_i(c)
+    if y is None or not c.eat('e8'): return None
+    c.dword()
+    if not (c.eat('b001c3') and c.done()) or slot % 4 or slot > 0x400: return None
+    virt = ' '.join(f'virtual void v{i}(int);' for i in range(slot // 4 + 1))
+    return f'''// STATUS: MATCH (gen_clusters: G40)
+// cdecl `g->v{slot // 4}({x}); o->M({y}); return true;` (virtual on a global object, then a thiscall on the arg).
+struct G {{ {virt} }};
+extern G* g_obj;
+struct O {{ void M(int a); }};
+
+// FUNCTION: {a}
+bool F_{a}(O* o) {{ g_obj->v{slot // 4}({x}); o->M({y}); return true; }}
+'''
+
+
+def gen_G41(a):
+    b = fbytes(a); c = Bytes(b)
+    if not c.eat('8b442404 56 50 8bf1 e8'): return None
+    c.dword()
+    if not c.eat('f30f1005'): return None
+    fva = c.dword()
+    if not c.eat('c706'): return None
+    c.dword()
+    if not c.eat('f30f1146'): return None
+    off = c.byte()
+    if not (c.eat('8bc6 5e c20400') and c.done()) or off % 4 or off < 8: return None
+    v = struct.unpack('<f', bytes(pe().func_bytes(fva, 4)[0]))[0]
+    if v != v or v in (float('inf'), float('-inf')): return None
+    return f'''// STATUS: MATCH (gen_clusters: G41)
+// derived ctor `D(int x) : B(x) {{ f = {float_lit(v)}; }}`, polymorphic base out of line (vptr at +0), float at +0x{off:x}.
+struct B {{ int pad[{off // 4 - 1}]; virtual void v0(); B(int x); }};
+struct D : B {{ float f; D(int x); }};
+
+// FUNCTION: {a}
+D::D(int x) : B(x) {{ f = {float_lit(v)}; }}
+'''
+
+
+def gen_G42(a):
+    b = fbytes(a); c = Bytes(b)
+    if not c.eat('8b51'): return None
+    lo = c.byte()
+    if not c.eat('568b71'): return None
+    fo = c.byte()
+    if not (fixed(b[7:], '3bf2 7419 3bd2 8bc2 7410 57 8b38 893e 83c004 83c604 3bc2 75f2 5f 8971.. 5e c3') and b[-3] == lo):
+        return None
+    if fo % 4 or lo != fo + 4: return None
+    pad = f'char pad_0[0x{fo:x}]; ' if fo else ''
+    return f'''// STATUS: MATCH (gen_clusters: G42)
+// vector<4-byte>::clear() = erase(begin(), end()): copy [last, _Mylast) down to first, _Mylast = the copy end.
+template<class T> static inline T* Copy(T* f, T* l, T* d) {{ for (; f != l; ++d, ++f) *d = *f; return d; }}
+struct V {{
+    {pad}int* first; int* last;                         // +0x{fo:x}, +0x{lo:x}
+    void Erase(int* f, int* l) {{ if (f != l) {{ int* p = Copy(l, last, f); last = p; }} }}
+    void clear();
+}};
+
+// FUNCTION: {a}
+void V::clear() {{ Erase(first, last); }}
+'''
+
+
+def gen_G43(a):
+    b = fbytes(a); c = Bytes(b)
+    if not c.eat('8b0185c074158b4c24048d9b00000000 3948'): return None
+    ko = c.byte()
+    if not c.eat('740b8b0085c075f533c0c20400 83c0'): return None
+    vo = c.byte()
+    if not (c.eat('c20400') and c.done()) or ko < 4 or vo < 4 or ko % 4 or vo % 4 or vo >= 0x80: return None
+    if vo == ko:
+        fields, ret = [(0, 4, 'Item* next;'), (ko, 4, 'int key;')], '&p->key'
+    else:
+        fields, ret = [(0, 4, 'Item* next;'), (ko, 4, 'int key;'), (vo, 4, 'int val;')], '&p->val'
+    body = pad_struct(fields)
+    if body is None: return None
+    return f'''// STATUS: MATCH (gen_clusters: G43)
+// Wwise singly linked list find: for (p = first; p; p = p->next) if (p->key == key) return {ret}; return 0;
+struct Item {{
+{body}
+}};
+struct L {{ Item* first; int* Find(int key); }};
+
+// FUNCTION: {a}
+int* L::Find(int key) {{ for (Item* p = first; p; p = p->next) if (p->key == key) return {ret}; return 0; }}
+'''
+
+
+def gen_G44(a):
+    if not fixed(fbytes(a), '8b4c2404 8b542408 3bca 8b44240c 741c f30f7e01 660fd600 f30f7e4108 660fd64008 '
+                            '83c110 83c010 3bca 75e4 c3'): return None
+    return f'''// STATUS: MATCH (gen_clusters: G44)
+// copy loop of 16-byte POD elements (two movq per element), returns the dest end.
+struct T {{ int a, b, c, d; }};
+
+// FUNCTION: {a}
+T* Copy_{a}(T* f, T* l, T* d) {{ for (; f != l; ++d, ++f) *d = *f; return d; }}
+'''
+
+
+def gen_G45(a):
+    """copy_backward loop with 2-4 field copies; the middle reads go through edx = last - dest"""
+    b = fbytes(a); c = Bytes(b)
+    if not c.eat('8b4c24088b44240c568b7424083bf174'): return None
+    c.byte()
+    if not c.eat('8bd12bd0'): return None
+    edi = c.eat('57')
+    op = b[c.i:c.i + 1].hex()
+    if op not in G45_LD: return None
+    kind0 = G45_LD[op]
+    if not c.eat(op + ('79' if op == '8b' else '41')): return None
+    d = c.byte()
+    sz = 256 - d
+    if not (c.eat(f'83e9{sz:02x}83e8{sz:02x}3bce') and c.eat({'d9': 'd918', 'dd': 'dd18', '8b': '8938'}[op])): return None
+    fields = [(kind0, 0)]
+    via_edx = []                     # which field reads go through [edx+eax+N]
+    while True:
+        op = b[c.i:c.i + 1].hex()
+        if op not in G45_LD: break
+        r = '7c' if op == '8b' else '44'
+        if c.eat(op + r + '02'): o = c.byte(); via_edx.append(len(fields))
+        elif c.eat(op + ('79' if op == '8b' else '41')): o = c.byte()
+        else: return None
+        if not (c.eat({'d9': 'd958', 'dd': 'dd58', '8b': '8978'}[op]) and c.byte() == o): return None
+        fields.append((G45_LD[op], o))
+    if not c.eat('75'): return None
+    c.byte()
+    if not (c.eat('5f5ec3' if edi else '5ec3') and c.done()): return None
+    if edi != any(k == 'dword' for k, _ in fields): return None
+    if len(fields) < 2 or not 4 <= sz <= 0x40: return None
+    if via_edx != [1]: return None   # 0058d5d0/0059ec80: the edx read on the LAST field (84.9%, not reproduced)
+    FT = {'float': 'float', 'double': 'double', 'dword': 'int'}
+    FS = {'float': 4, 'double': 8, 'dword': 4}
+    lines, pos = [], 0
+    for k, o in fields:
+        if o < pos or o % FS[k]: return None
+        if o > pos: lines.append(f'    char pad_{pos:x}[0x{o - pos:x}];')
+        lines.append(f'    {FT[k]} f_{o:x};'); pos = o + FS[k]
+    if pos > sz: return None
+    if pos < sz: lines.append(f'    char pad_{pos:x}[0x{sz - pos:x}];')
+    asg = ' '.join(f'f_{o:x} = o.f_{o:x};' for _, o in fields)
+    nl = '\n'
+    return f'''// STATUS: MATCH (gen_clusters: G45)
+// copy_backward of 0x{sz:x}-byte elements (memberwise operator=, x87 for float/double), the loop in an inline
+// template taking the pointers BY VALUE, called from the function (gives the edx = last - dest induction).
+struct T {{
+{nl.join(lines)}
+    T& operator=(const T& o) {{ {asg} return *this; }}
+}};
+template<class B1, class B2> B2 CopyBackT(B1 f, B1 l, B2 d) {{ while (f != l) *--d = *--l; return d; }}
+
+// FUNCTION: {a}
+T* CopyBack_{a}(T* first, T* last, T* dest) {{ return CopyBackT(first, last, dest); }}
+'''
+
+
+def gen_G47(a):
+    return None      # Wwise `call dword ptr [eax]` (D17), skipped
+
+
+def gen_G48(a):
+    if not fixed(fbytes(a), '8b442404 8d8000004000 c20400'): return None
+    return f'''// STATUS: MATCH (gen_clusters: G48)
+// delay-load helper PFromRva: return &__ImageBase + rva (the image base is a relocated lea constant).
+extern "C" char __ImageBase;
+
+// FUNCTION: {a}
+void* __stdcall PFromRva_{a}(int rva) {{ return &__ImageBase + rva; }}
+'''
+
+
+def gen_G49(a):
+    b = fbytes(a); c = Bytes(b)
+    if not c.eat('8b442404'): return None
+    if c.eat('3b41'): mx = c.byte(); short = True
+    elif c.eat('3b81'): mx = c.dword(); short = False
+    else: return None
+    if short:
+        if not c.eat('770389 41'.replace(' ', '')): return None
+        cur = c.byte()
+    else:
+        if not c.eat('77068981'): return None
+        cur = c.dword()
+    if not (c.eat('c20400') and c.done()) or cur % 4 or mx % 4 or cur == mx: return None
+    f = sorted([(cur, 'unsigned cur;'), (mx, 'unsigned max;')])
+    decl, pos = [], 0
+    for o, d in f:
+        if o > pos: decl.append(f'char pad_{pos:x}[0x{o - pos:x}];')
+        decl.append(d); pos = o + 4
+    return f'''// STATUS: MATCH (gen_clusters: G49)
+// bounded setter: if (v <= max (+0x{mx:x})) cur (+0x{cur:x}) = v; (unsigned compare -> ja).
+struct X {{ {' '.join(decl)} void Set(unsigned v); }};
+
+// FUNCTION: {a}
+void X::Set(unsigned v) {{ if (v <= max) cur = v; }}
+'''
+
+
+def gen_G50(a):
+    b = fbytes(a); c = Bytes(b)
+    if not c.eat('8b4424048b10'): return None
+    if c.eat('8951'): o = c.byte(); w = 'b'
+    elif c.eat('8991'): o = c.dword(); w = 'd'
+    else: return None
+    if not c.eat('8b4004'): return None
+    if w == 'b' and not (c.eat('8941') and c.byte() == o + 4): return None
+    if w == 'd' and not (c.eat('8981') and c.dword() == o + 4): return None
+    if not (c.eat('c20400') and c.done()) or o % 4 or (w == 'd' and o < 0x7c): return None
+    pad = f'    char pad_0[0x{o:x}];\n' if o else ''
+    return f'''// STATUS: MATCH (gen_clusters: G50)
+// 8-byte member set from a const ref, field by field (a plain struct copy would be movq).
+struct P {{ int a, b; }};
+struct X {{
+{pad}    P m;                                               // +0x{o:x}
+    void Set(const P& p);
+}};
+
+// FUNCTION: {a}
+void X::Set(const P& p) {{ m.a = p.a; m.b = p.b; }}
+'''
+
+
+G45_LD = {'d9': 'float', 'dd': 'double', '8b': 'dword'}
+
+
+GENS_G = {f'G{i:02d}': globals().get(f'gen_G{i:02d}', gen_none) for i in range(1, 51)}
+GENS.update(GENS_G)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--cluster', action='append')
@@ -3106,6 +4170,10 @@ def main():
     ap.add_argument('--form', type=int, default=0, help='C02/C12 body store form (0-3, see body_modes)')
     ap.add_argument('--only', help='file with addresses (or matched paths) to restrict to')
     ap.add_argument('--stats', action='store_true', help='print per-cluster counts to stderr')
+    ap.add_argument('--out-dir', help='write the files here instead of matched/ (no skip of files written meanwhile)')
+    ap.add_argument('--include-partial', action='store_true',
+                    help='also generate members whose matched file is not `STATUS: MATCH` (use with --out-dir; '
+                         'check_many the output and copy only MATCH files over the partials)')
     o = ap.parse_args()
     global FORM
     FORM = o.form
@@ -3114,14 +4182,28 @@ def main():
         only = {os.path.basename(l.strip())[:8] for l in open(o.only) if l.strip()}
     pe()
     have = {os.path.basename(p)[:8] for p in glob.glob(os.path.join(ROOT, 'matched', '*.cpp'))}
+    partial = None
+    if o.include_partial:        # members with a matched file whose header (first lines) is not `// STATUS: MATCH`
+        def head(p):
+            with open(p, errors='replace') as fh: return ''.join(fh.readline() for _ in range(5))
+        have = {os.path.basename(p)[:8] for p in glob.glob(os.path.join(ROOT, 'matched', '*.cpp'))
+                if '// STATUS: MATCH' in head(p)}
+        partial = {os.path.basename(p)[:8] for p in glob.glob(os.path.join(ROOT, 'matched', '*.cpp'))} - have
+    out_dir = os.path.join(ROOT, o.out_dir) if o.out_dir else None
+    if out_dir: os.makedirs(out_dir, exist_ok=True)
     for cid in (o.cluster or sorted(GENS)):
         n_mem = n_have = n_shape = n_written = 0
         for a in members(cid):
             n_mem += 1
             if only is not None and a not in only: continue
             if a in have: n_have += 1; continue
+            if partial is not None and a not in partial: continue
             src = GENS[cid](a)
             if src is None: n_shape += 1; continue
+            if out_dir:
+                p = os.path.join(out_dir, f'{a}_{safe_name(TSV[a][0])}.cpp')
+                if not o.dry: open(p, 'w').write(src)
+                n_written += 1; print(os.path.relpath(p, ROOT)); continue
             if glob.glob(os.path.join(ROOT, 'matched', f'{a}_*')):    # written meanwhile by another agent
                 n_have += 1; continue
             p = os.path.join(ROOT, 'matched', f'{a}_{safe_name(TSV[a][0])}.cpp')

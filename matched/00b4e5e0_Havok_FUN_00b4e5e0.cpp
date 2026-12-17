@@ -1,0 +1,7 @@
+// STATUS: MATCH (gen_clusters: G31)
+// hkBool comparison returned through the hidden pointer (hkBool has a user ctor): return o <= m.
+struct hkBool { char m_bool; hkBool(bool b) { m_bool = b; } };
+struct X { int pad_0[2]; int m; hkBool Le(int o) const; };
+
+// FUNCTION: 00b4e5e0
+hkBool X::Le(int o) const { return o <= m; }

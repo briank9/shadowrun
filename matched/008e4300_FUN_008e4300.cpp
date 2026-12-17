@@ -1,0 +1,6 @@
+// STATUS: MATCH (gen_clusters: G38)
+// thiscall forwarder (ecx passes through): return G(a, b, c, c) with c loaded twice = a volatile param.
+struct X { int G(int a, int b, int c, int d); int F(int a, int b, volatile int c); };
+
+// FUNCTION: 008e4300
+int X::F(int a, int b, volatile int c) { return G(a, b, c, c); }

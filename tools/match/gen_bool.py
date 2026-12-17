@@ -354,6 +354,8 @@ def main():
     ap.add_argument('--stats', action='store_true')
     ap.add_argument('--replace-partial', action='store_true')
     ap.add_argument('--only')
+    ap.add_argument('--out-dir', help='write here instead of matched/ (with --replace-partial: partial upgrades '
+                                      'to check before copying over)')
     o = ap.parse_args()
     only = None
     if o.only:
@@ -361,7 +363,9 @@ def main():
     files = {}
     for p in glob.glob(os.path.join(ROOT, 'matched', '*.cpp')):
         files.setdefault(os.path.basename(p)[:8], []).append(p)
-    match = {a for a, ps in files.items() if any('STATUS: MATCH' in open(p, errors='replace').readline() for p in ps)}
+    def head(p):                                   # the STATUS line can follow a // FLAGS line
+        with open(p, errors='replace') as fh: return ''.join(fh.readline() for _ in range(5))
+    match = {a for a, ps in files.items() if any('// STATUS: MATCH' in head(p) for p in ps)}
     stats = {}
     for a in candidates(match):
         if only is not None and a not in only: continue
@@ -377,6 +381,9 @@ def main():
             f'\n// FUNCTION: {a}\n' + fn
         old = files.get(a, [])
         p = old[0] if old else os.path.join(ROOT, 'matched', f'{a}_{fname(a)}.cpp')
+        if o.out_dir:
+            os.makedirs(os.path.join(ROOT, o.out_dir), exist_ok=True)
+            p = os.path.join(ROOT, o.out_dir, os.path.basename(p))
         if not o.dry: open(p, 'w').write(src)
         print(os.path.relpath(p, ROOT))
     if o.stats:

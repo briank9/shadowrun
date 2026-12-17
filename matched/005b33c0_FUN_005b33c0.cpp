@@ -1,10 +1,7 @@
-// STATUS: 68.8% (original loads this->cursor into edx and the out pointer into eax; ours the reverse)
-struct S { int* f_0; void FUN_005b33c0(int** out, int unused); };
+// STATUS: MATCH (gen_clusters: F29)
+// pointer iterator postfix ++ for a 0x4-byte element, returned through the hidden pointer.
+struct Elem { int v[1]; };               // sizeof 0x4
+struct It { Elem* p; It(Elem* q) : p(q) {} It operator++(int); };
 
 // FUNCTION: 005b33c0
-void S::FUN_005b33c0(int** out, int unused)
-{
-    int* v = f_0;
-    *out = v;
-    f_0 = v + 1;
-}
+It It::operator++(int) { It t = *this; p++; return t; }

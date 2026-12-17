@@ -1,12 +1,7 @@
-// STATUS: 68.8% partial (compiler cannot reach the original shape yet)
+// STATUS: MATCH (gen_clusters: F29)
+// pointer iterator postfix ++ for a 0x4-byte element, returned through the hidden pointer.
+struct Elem { int v[1]; };               // sizeof 0x4
+struct It { Elem* p; It(Elem* q) : p(q) {} It operator++(int); };
+
 // FUNCTION: 00973590
-struct S {
-    int f_0;
-    void FUN_00973590(int* out, int n);
-};
-void S::FUN_00973590(int* out, int n)
-{
-    int v = f_0;
-    *out = v;
-    f_0 = v + 4;
-}
+It It::operator++(int) { It t = *this; p++; return t; }
