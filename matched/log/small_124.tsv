@@ -1,0 +1,20 @@
+0065d210	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed over-flag then store position
+00667f10	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed idle when f1d0 and b4 are zero
+0066a6f0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed store b then a then flag
+0067b450	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	confirmed Call(this+0x68, 0)
+00688e4d	0.0	2	0	-	skip: catch funclet inside matched parent 00688db0 (ebp-0x14 then _CxxThrowException)
+0069b9c0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed clear three flag bytes
+006eb040	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed copy x and z into two floats
+006eb060	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed store 1.0f and return true
+00704cd0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed free field +0x10 if set
+00711ce0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	confirmed forward when manager exists
+00711d20	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed helper(8, a, b)
+00711da0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed helper(3, a, b)
+0074bfd0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	confirmed field_68 and field_c==3
+00752710	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed add into field_478
+00752730	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	confirmed add into field_47c
+00797dd0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed store float at index
+007fd830	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	confirmed scale times field_e8
+00885ac0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed low 5 bits != 0x14
+00887930	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed forward or return 1
+0089a930	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	confirmed field_21 from global compare

@@ -1,0 +1,19 @@
+00b8f26c	100.0	150	2	/O1 /Gy	operator= memcpy 28 bytes returns *this (rep movsd, push 7/pop ecx)
+00b973f3	100.0	1	1	/O1 /Gy	free ptr at +8 unless flag bit 0
+00b9776a	100.0	120	3	/O1 /Gy	if (c & 0x80) return (c & 0xffffff7f)+1 else 1
+00b98f7a	100.0	1	1	/O1 /Gy	init chain >= 0 then flags |= 0x20
+00b98f8e	100.0	1	1	/O1 /Gy	clear flag 0x20
+00ba23a7	100.0	1	1	/O1 /Gy	stdcall assign wstr at p+4
+00ba6ab4	100.0	1	1	/O1 /Gy	next power of two
+00bc44f0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	Dice ctor calls vf01(1)
+00bcd960	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	items[idx]->s11()
+00bcd980	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	items[idx]->s12()
+00bcd9a0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	DInput vf0A
+00bcd9c0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	DInput vf0C
+00404920	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	free field +0x08 if set
+004089b0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	1 if byte +0x44 or +0x4e set
+004277b0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	highlight sound if enabled
+00428840	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	stdcall set global if *p==1
+00428e20	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	copy +0x54 to +0x48, *out=1
+0042a010	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	flag ? 5.0f : 10.0f
+00453960	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	store param and byte flag if pending set

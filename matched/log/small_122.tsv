@@ -1,0 +1,20 @@
+0045d380	100.0	2	1	default	already MATCH, store this and set out flag
+004663b0	100.0	2	1	default	already MATCH, TlsSetValue wrapper
+00471c30	100.0	2	1	default	already MATCH, vcall then field = -0x14
+00471cb0	100.0	2	1	default	already MATCH, InitializeCriticalSection then clear
+00471e30	100.0	2	1	default	already MATCH, virtual write of one byte
+004a4780	100.0	20	1	/Od /Gy	unoptimized ebp frame pushes both args then calls
+004b3980	100.0	2	1	default	already MATCH, set -1.0f then base vf14
+004b55b0	100.0	2	1	default	already MATCH, ordinal then clear field
+004cd940	100.0	2	1	default	already MATCH, deprecated int3 stub
+004dbf50	100.0	2	1	default	already MATCH, DeleteCriticalSection then unlink
+004e6d50	100.0	2	1	default	already MATCH, bool from two byte fields
+00517e80	100.0	1	1	default	already MATCH, deprecated int3 stub
+0051da50	100.0	1	1	default	already MATCH, virtual double minus field
+0051da70	100.0	1	1	default	already MATCH, virtual double minus mark
+00526d60	100.0	1	1	default	already MATCH, not-implemented int3 stub
+00530850	100.0	1	1	default	already MATCH, stdcall vcall slot 0x38
+005308d0	100.0	1	1	default	already MATCH, stdcall vcall slot 0x4c
+00558060	100.0	1	1	default	already MATCH, free pointer at +0xc
+00572bc0	100.0	1	1	default	already MATCH, set flag then base vf12
+0057de20	100.0	1	1	default	already MATCH, optional callback if set
