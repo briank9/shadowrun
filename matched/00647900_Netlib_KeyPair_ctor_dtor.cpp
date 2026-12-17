@@ -1,5 +1,6 @@
-// STATUS: 98.4% only the entry loop: hi/name store order (lo,hi,name order moves the loop base to hi) and the preheader mov [+0x78] vs lea edx
+// STATUS: 98.9% only the preheader: mov [+0x78],0x16 (mode) is stored before the loop-count lea edx in orig. Entry loop fixed by Init(){ lo = 0; char* n = name; hi = ..; *n = 0; } (IV base = name)
 // The member offsets and timer destructors agree with DyconetConnection::~DyconetConnection at 0063d080.
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 namespace Netlib {
 struct Pair {
     unsigned lo, hi;
@@ -22,7 +23,7 @@ struct DyconetConnectionIdentifier : Pair, Moniker {
     DyconetConnectionIdentifier() {}
     DyconetConnectionIdentifier(int tag) : Moniker(tag) {}
     DyconetConnectionIdentifier(int, int) : Pair(0), Moniker(0) {}
-    void Init() { lo = 0; name[0] = 0; hi = 0x80000000; }
+    void Init() { lo = 0; char* n = name; hi = 0x80000000; *n = 0; }
     virtual void Build();
 };
 struct ConnectionEntry {

@@ -1,5 +1,6 @@
-// STATUS: 98.5% register allocation and instruction order in the final vector destructors
+// STATUS: MATCH
 extern void* g_heap;
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();  // 0x466680
 
 struct Base {
@@ -35,6 +36,9 @@ struct Handle {
     unsigned value;
     ~Handle();                                                 // 0x4eaa00
 };
+struct IntVec { int allocator; int *first, *last, *end; };   // inner std::vector<int> (16 bytes)
+struct VD { int *first, *last, *end; };
+__forceinline void T2(VD* p) { if (p->first) Mem_FreeOrRelease(p->first, g_heap); p->first = 0; p->last = 0; p->end = 0; }
 struct Tag { Tag() {} };
 template<class T> struct Vector {
     int allocator;
@@ -42,25 +46,21 @@ template<class T> struct Vector {
     static void DestroyRange(T* first, T* last, Vector& vec, Tag); // 0x78f1a0
     __forceinline ~Vector() {
         if (first) {
-            DestroyRange(first, last, *this, Tag());
-            Mem_FreeOrRelease(first, g_heap);
-            first = 0; last = 0; end = 0;
+            DestroyRange(first, Tn(last), *this, Tag());
+            T* f = first; Mem_FreeOrRelease(f, g_heap);
         }
-    }
-};
-template<> __forceinline Vector<Vector<int> >::~Vector() {
-    if (first) {
-        Vector<int>* limit = last;
-        for (Vector<int>* v = first; v != limit; ++v) {
-            if (v->first) {
-                Mem_FreeOrRelease(v->first, g_heap);
-                v->first = 0; v->last = 0; v->end = 0;
-            }
-        }
-        Mem_FreeOrRelease(first, g_heap);
         first = 0; last = 0; end = 0;
     }
+};
+template<> __forceinline Vector<IntVec>::~Vector() {
+    if (first) {
+        IntVec* limit = last;
+        if (first != limit) { VD* p = (VD*)((char*)first + 4); do { T2(p); p = (VD*)((char*)p + 16); } while ((IntVec*)((char*)p - 4) != limit); }
+        Mem_FreeOrRelease(Tn(first), g_heap);
+    }
+    first = 0; last = 0; end = 0;
 }
+
 
 struct Entry {
     virtual void vf00();
@@ -164,7 +164,7 @@ struct HUDWindow : Base {
     List list;
     int field6c, field70, field74, field78, field7c, field80;
     Vector<Handle> vec84;
-    Vector<Vector<int> > vec94;
+    Vector<IntVec> vec94;
     // Each handle has its own constructor unwind state in the original.
     Handle h0a4, h0a8, h0ac, h0b0, h0b4, h0b8, h0bc, h0c0;
     Handle h0c4, h0c8, h0cc, h0d0, h0d4, h0d8, h0dc, h0e0;
