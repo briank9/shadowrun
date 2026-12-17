@@ -1,0 +1,5 @@
+009dac00	Wwise::Float_NormalizeU64	MATCH	100.0	matched/009dac00_Wwise_Float_NormalizeU64.cpp
+009f6780	Wwise::w_InitializeCriticalSection	MATCH	100.0	matched/009f6780_Wwise_w_InitializeCriticalSection.cpp
+00a10d80	Wwise::Obj_ReplaceChildAndRelease	MATCH	100.0	matched/00a10d80_Wwise_Obj_ReplaceChildAndRelease.cpp
+0098c9f0	Wwise::w_InitializeCriticalSection	MATCH	100.0	matched/0098c9f0_Wwise_w_InitializeCriticalSection.cpp
+00994360	Wwise::Wrap_ForwardFiveArgsReorder	MATCH	100.0	matched/00994360_Wwise_Wrap_ForwardFiveArgsReorder.cpp
