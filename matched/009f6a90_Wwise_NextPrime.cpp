@@ -1,4 +1,5 @@
-// STATUS: 19.0% partial
+// STATUS: 53.0% partial (cl 13.10.3077, /O2 /Gy /fp:fast; was 19.0%)
+// COMPILER: 1310
 // FLAGS: /O2 /Gy /fp:fast
 #include <math.h>
 // FUNCTION: 009f6a90

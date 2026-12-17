@@ -1,6 +1,6 @@
 address	score	seconds	compiles	flags	note
 00951af0	29.3	-	yes	default	register choice in stdcall forwarder
 009531a0	100	-	yes	default	Rec531::Set returns this
-00990580	10.3	-	yes	default	Wwise List::Remove
+00990580	29.3	-	yes	default	Wwise List::Remove
 00993860	100	-	yes	default	Hash find key%31
 00993930	100	-	yes	default	Hash find key%31

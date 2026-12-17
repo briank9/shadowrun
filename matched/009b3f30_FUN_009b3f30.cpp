@@ -1,4 +1,5 @@
-// STATUS: 12.5% x87 sum loop: original keeps s in st0 (no spill), ours spills s to [esp]
+// STATUS: MATCH (VS .NET 2003 cl 13.10.3077, /O2 /Gy)
+// COMPILER: 1310
 // FLAGS: /O2 /Gy
 extern const float g_f0b114;
 struct Node_009b3f30 {

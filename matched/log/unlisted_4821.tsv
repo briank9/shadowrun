@@ -1,5 +1,5 @@
 00994820	100.0	0	0	/O1 /Gy	
 00995260	100.0	0	0	default	pre-existing match, not touched
-0099cd00	8.0	0	0	default	record count /12 with sar; original loads begin first (folded here)
+0099cd00	100.0	0	0	default	record count /12 with sar; original loads begin first (folded here)
 0099f370	100.0	0	0	default	
-0099f390	28.0	0	0	/O2 /Gy	x87 min; compare/branch layout differs
+0099f390	100.0	0	0	/O2 /Gy	x87 min; compare/branch layout differs

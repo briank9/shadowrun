@@ -1,4 +1,6 @@
-// STATUS: 3.3% (e-b)/28 pointer diff; original loads begin into edx before the sub (not reproduced)
+// STATUS: MATCH (VS .NET 2003 cl 13.10.3077, /O2 /Gy)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 struct E28_993 { char p[0x1c]; };
 struct V993 {
   char p0[4];

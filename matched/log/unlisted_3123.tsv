@@ -1,5 +1,5 @@
 009a8a00	100.0	0	0	-	already matched (auto-matcher)
 009a9d30	100.0	0	0	-	already matched (auto-matcher)
 009a9d40	100.0	0	0	-	already matched (auto-matcher)
-009ab8d0	14.3	0	8	-	bit2 of byte at +0xe8: original keeps the byte in al (mov al,[ecx+e8]; shr al,2; and al,1); ours movzx; bitfield/unsigned char/bool/int tried; file left as partial
-009ab900	14.3	0	1	-	same as 009ab8d0 with shr 3
+009ab8d0	61.5	0	8	-	bit2 of byte at +0xe8: original keeps the byte in al (mov al,[ecx+e8]; shr al,2; and al,1); ours movzx; bitfield/unsigned char/bool/int tried; file left as partial
+009ab900	61.5	0	1	-	same as 009ab8d0 with shr 3

@@ -1,4 +1,6 @@
-// STATUS: 16.1% same shape as 0099efa0 (original keeps begin in esi; cap loaded into esi after the sub).
+// STATUS: 35.5% partial (cl 13.10.3077, /O2 /Gy; was 16.1%)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 struct Vec99fef0 {
     int cap;       // +0
     int* begin;    // +4

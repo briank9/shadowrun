@@ -1,5 +1,5 @@
 009bf370	0.0	0	0	/O2 /Gy /EHsc	Wwise stdcall struct-by-value forwarder: 2 tries (17.5, 22.5), not kept
 009c2590	100.0	0	0	default	already matched (automatch/earlier)
 009c87f0	100.0	0	0	default	already matched (automatch/earlier)
-009f5610	10.0	0	0	/O2 /Gy	rep stosd + rep stosb clear not reproduced; memset call instead
+009f5610	100.0	0	0	/O2 /Gy	rep stosd + rep stosb clear not reproduced; memset call instead
 00a40830	100.0	0	0	/O2 /Gy /EHsc	x87 settings ctor, constants 0.01 and 0.001

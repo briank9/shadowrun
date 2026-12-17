@@ -1,5 +1,5 @@
-009b3d80	13.0	0	3	default	Wwise SE::Init wrapper: global loaded into eax before push esi (not solved)
-009d0900	27.5	0	5	/O2 default, /O1 /Gy, /Oi	Wwise Reset: memset call vs inline rep stosd (pragma, __stosd, Oi all tried)
+009b3d80	97.1	0	3	default	Wwise SE::Init wrapper: global loaded into eax before push esi (not solved)
+009d0900	100.0	0	5	/O2 default, /O1 /Gy, /Oi	Wwise Reset: memset call vs inline rep stosd (pragma, __stosd, Oi all tried)
 00a47370	100.0	0	1	/O2 /Gy /EHsc	Havok V4::Abs: x87 fabsf store/reload (no SSE2)
 00a56130	14.5	0	3	/O2 /Gy /EHsc	Havok ctor: vptr between +0xc and +0x16 stores; base/order unsolved
 00a731e0	0.0	0	0	-	AK factory: IAT call + DestroyPool call, not attempted (needs exact source)

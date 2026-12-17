@@ -1,4 +1,6 @@
-// STATUS: 8.0% original loads begin into eax before end (sub edx,eax); ours folds the load; Wwise scheduling
+// STATUS: MATCH (VS .NET 2003 cl 13.10.3077, /O2 /Gy)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 struct Elem12_009a { int a; int b; int c; };
 struct Arr12_009a {
   int pad_0;

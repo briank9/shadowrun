@@ -1,4 +1,5 @@
-// STATUS: 25.5% Wwise ratio under a critical section; pool base load and push order differ
+// STATUS: 85.1% partial (cl 13.10.3077, /O2 /Gy /EHsc; was 25.5%)
+// COMPILER: 1310
 // FLAGS: /O2 /Gy /EHsc
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

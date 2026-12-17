@@ -1,4 +1,5 @@
-// STATUS: 13.2% partial: inline rep movsd/movsb copy of this->len bytes from this+0x50; our build calls memcpy, original expands it inline (esi/edi kept)
+// STATUS: MATCH (VS .NET 2003 cl 13.10.3077, -)
+// COMPILER: 1310
 #include <string.h>
 #pragma intrinsic(memcpy)
 struct W8870 {

@@ -1,4 +1,5 @@
-// STATUS: 5.6% vcall structure approximate; original field stores and branch layout differ
+// STATUS: MATCH (VS .NET 2003 cl 13.10.3077, -)
+// COMPILER: 1310
 extern float g_009f7b90_a;
 extern float g_009f7b90_b;
 extern float g_009f7b90_c;

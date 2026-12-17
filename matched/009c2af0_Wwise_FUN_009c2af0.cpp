@@ -1,4 +1,6 @@
-// STATUS: 27.3% byte-load order: original loads field b, then xor eax + mov al for the byte; ours movzx first
+// STATUS: MATCH (VS .NET 2003 cl 13.10.3077, /O2 /Gy)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 // FUNCTION: 009c2af0
 struct Engine { void Do(int a, int b, unsigned char c); };
 extern Engine* g_engine_9c;

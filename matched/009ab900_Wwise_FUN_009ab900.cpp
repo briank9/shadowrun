@@ -1,4 +1,5 @@
-// STATUS: 14.3% bit test: same shape as 009ab8d0 (shr al,3); see that file
+// STATUS: 61.5% partial (cl 13.10.3077, -; was 14.3%)
+// COMPILER: 1310
 struct S {
     char pad_0[0xe8];
     unsigned char f_e8;

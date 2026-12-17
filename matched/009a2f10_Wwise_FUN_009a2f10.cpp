@@ -1,4 +1,6 @@
-// STATUS: 8.5% Wwise stride 0x38 (imul) variant: cl /O2 strength-reduces *56 to lea/sub, original uses imul
+// STATUS: 25.0% partial (cl 13.10.3077, /O2 /Gy; was 8.5%)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 struct Pool {
     char pad_0[0x14];
     int f14;

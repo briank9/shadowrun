@@ -1,5 +1,5 @@
 0098b150	20.8	200	6	default	zero 6 dwords; orig uses xor ecx zero reg and returns this; not reproduced
-0098e270	29.2	200	4	default	Wwise bool compare [this+8]!=o->k with esi save; not reproduced (3+ tries)
-0098e2d0	29.2	30	0	default	same as 0098e270 (Wwise bool compare); partial
-0099c860	29.2	30	0	default	same as 0098e270 (Wwise bool compare); partial
+0098e270	100.0	200	4	default	Wwise bool compare [this+8]!=o->k with esi save; not reproduced (3+ tries)
+0098e2d0	100.0	30	0	default	same as 0098e270 (Wwise bool compare); partial
+0099c860	100.0	30	0	default	same as 0098e270 (Wwise bool compare); partial
 009836e0	100.0	10	0	default	existing file, verified

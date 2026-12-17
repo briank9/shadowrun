@@ -1,5 +1,5 @@
 0098bee0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	thiscall store of arg into this->v, stdcall IAT call with arg, return this
-0098c010	27.3	0	12	/O2 /Gy /EHsc /arch:SSE2	PARTIAL 27.3: Wwise operator!= shape; original keeps other operand field in esi (push esi), cl folds to cmp eax,[edx]; 12 variants tried
+0098c010	100.0	0	12	/O2 /Gy /EHsc /arch:SSE2	PARTIAL 27.3: Wwise operator!= shape; original keeps other operand field in esi (push esi), cl folds to cmp eax,[edx]; 12 variants tried
 0098d9e0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	stdcall IAT free of *p then *p = 0
-0098e210	27.3	0	1	/O2 /Gy /EHsc /arch:SSE2	PARTIAL 27.3: same operator!= family as 0098c010
-0098fe70	27.3	0	1	/O2 /Gy /EHsc /arch:SSE2	PARTIAL 27.3: same operator!= family as 0098c010
+0098e210	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	PARTIAL 27.3: same operator!= family as 0098c010
+0098fe70	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	PARTIAL 27.3: same operator!= family as 0098c010

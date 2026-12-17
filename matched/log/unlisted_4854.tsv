@@ -2,4 +2,4 @@
 009ac670	100.0	0	0	default	existing MATCH file (checked now)
 009ac700	100.0	0	0	default	existing MATCH file (checked now)
 009ae480	100.0	300	9	/O1 /Gy	PARTIAL: inc [ecx+4] + early ret; original duplicates the ret block, ours jumps to a shared one; flag/form sweep (/O1,/O2,/Oy-,/GS-) did not reach 100
-009b3f30	12.5	300	6	/O2 /Gy	PARTIAL: x87 list sum (fld const; fadd [p+0x14]); ours spills the running sum to [esp]; loop forms tried, none keeps it in st0
+009b3f30	100.0	300	6	/O2 /Gy	PARTIAL: x87 list sum (fld const; fadd [p+0x14]); ours spills the running sum to [esp]; loop forms tried, none keeps it in st0

@@ -1,5 +1,5 @@
 009a9560	100.0	10	0	default	existing file, verified
-009a0780	29.2	200	0	default	Wwise bool compare family (same as 0098e270); partial
-009a2af0	29.2	60	0	default	Wwise bool compare family (same as 0098e270); partial
+009a0780	100.0	200	0	default	Wwise bool compare family (same as 0098e270); partial
+009a2af0	100.0	60	0	default	Wwise bool compare family (same as 0098e270); partial
 009b3fb0	100.0	120	1	default	if (this==g) Other(); else Callee(f); cmp with global pointer, tail jmp
 009b91c0	91.7	300	8	default	volatile flags bit clear; orig keeps flags in ecx for and; not reproduced

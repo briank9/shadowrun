@@ -1,4 +1,5 @@
-// STATUS: 29.2% (Wwise flag byte test/tail layout; original tests flag via al and tail-jumps X on the zero path)
+// STATUS: MATCH (VS .NET 2003 cl 13.10.3077, /O2 /Gy)
+// COMPILER: 1310
 // FLAGS: /O2 /Gy
 struct Ob14 { int X(); void Y(); };
 

@@ -1,5 +1,5 @@
 009c2d00	70.2	900	11	/O2 /Gy /EHsc	stream reader (ptr& pos, int& remaining); x87 float temps spilled to stack, original keeps them in regs
 009c3300	70.2	120	1	/O2 /Gy /EHsc	same code as 009c2d00 (identical original bytes); copy with changed address
 009c3ce0	70.2	120	1	/O2 /Gy /EHsc	same code as 009c2d00 (identical original bytes); copy with changed address
-009d91d0	25.5	900	9	/O2 /Gy /EHsc	Wwise ratio under critical section; pool base load and push order differ
+009d91d0	85.1	900	9	/O2 /Gy /EHsc	Wwise ratio under critical section; pool base load and push order differ
 00a788f0	100.0	600	6	default	Havok factory: TLS pool alloc 0x28, fields, vtable, Init(ptr+0x20, field+0x14)

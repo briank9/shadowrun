@@ -1,4 +1,6 @@
-// STATUS: 13.0% Wwise Init wrapper: original loads the global into eax before push esi; cmp uses eax (not solved)
+// STATUS: 97.1% partial (cl 13.10.3077, /O2 /Gy; was 13.0%)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 struct SE;
 extern SE* g_se_main;                 // 0x195af50
 struct Other { char pad_0[0x30]; char b30; };

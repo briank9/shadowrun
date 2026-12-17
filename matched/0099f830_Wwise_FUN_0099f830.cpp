@@ -1,4 +1,6 @@
-// STATUS: 12.9% original keeps n in ebx loaded before this (esi); ours reads n from stack, cnt/loop reload differ
+// STATUS: 98.5% partial (cl 13.10.3077, /O2 /Gy; was 12.9%)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 namespace AK { namespace MemoryMgr { void* Malloc(int poolId, unsigned long size); int Free(int poolId, void* p); } }
 extern int g_DefaultPoolId;
 struct AkIntArray {

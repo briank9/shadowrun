@@ -1,4 +1,6 @@
-// STATUS: 27.3% Wwise operator!= (12 copies): original keeps the other operand's field in esi (push esi, mov esi,[edx]) and cl folds it into cmp eax,[edx]
+// STATUS: MATCH (VS .NET 2003 cl 13.10.3077, /O2 /Gy)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 struct H {
     int v;
     bool Ne(const H* o) const;

@@ -1,5 +1,6 @@
-// STATUS: 29.4% Wwise stdcall import forwarder: bool-to-int and arg push order differ (not solved)
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// STATUS: MATCH (VS .NET 2003 cl 13.10.3077, /O2 /Gy)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 // FUNCTION: 0098d960
 extern "C" __declspec(dllimport) int __stdcall Imp5329(int, int, int, int);
 

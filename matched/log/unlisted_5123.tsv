@@ -1,5 +1,5 @@
 00984970	100.0	5	0	default	already matched (log only)
 00985000	100.0	240	1	default	cdecl 4-arg forwarder: G(a1,a2,a3,0,a4) 5 args, return result
 0099c460	93.5	900	15	default	Wwise pair equals: this->a loaded into edx before arg deref; operand orders tried, stuck at 2 insn diff
-0099efa0	16.1	900	12	default	Wwise vector grow: original keeps begin in esi, cap into esi after sub; ours folds cap as memory operand
-0099fef0	16.1	120	1	default	same shape as 0099efa0
+0099efa0	35.5	900	12	default	Wwise vector grow: original keeps begin in esi, cap into esi after sub; ours folds cap as memory operand
+0099fef0	35.5	120	1	default	same shape as 0099efa0

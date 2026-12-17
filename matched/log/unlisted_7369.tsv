@@ -1,5 +1,5 @@
 009bd210	0.0	0	0	-	asm read only, not solved (Vec pop-back with out pointer); no file
-009f6a90	19.0	0	4	/O2 /Gy /fp:fast	NextPrime-style loop (IsPrime shape), 19.0 best; loop shape still differs
+009f6a90	53.0	0	4	/O2 /Gy /fp:fast	NextPrime-style loop (IsPrime shape), 19.0 best; loop shape still differs
 00a51070	0.0	0	0	-	ctor with TLS-heap alloc + placement new; not solved, no file
 00a5e7d0	100.0	0	4	/O2 /Gy /EHsc /arch:SSE2	hkBuf pool-alloc ctor: TlsGetValue + cur/end bump, fast path first
 00a87a20	29.3	0	4	/O2 /Gy /EHsc /arch:SSE2	Havok ctor with base vptr + HkTriple member + cdecl call; derived vptr store order differs

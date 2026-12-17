@@ -1,5 +1,5 @@
 00987150	100.0	0	0	default	existing MATCH file
 009aaae0	26.1	120	3	default	Wwise: cl narrows e&=0xffff0000 to a 16-bit store; original is dword and
 009ac330	100.0	120	3	default	returns this; byte at +4 and word at +6 copy
-009b3560	28.0	120	3	default	Wwise memory-operand vcall call [eax+0xa8]; /O1 /Gy tried, no match
-009d2fb0	12.5	120	3	default	Wwise: tail jmp [eax+0xc] through member, byte load via al; not matched
+009b3560	100.0	120	3	default	Wwise memory-operand vcall call [eax+0xa8]; /O1 /Gy tried, no match
+009d2fb0	100.0	120	3	default	Wwise: tail jmp [eax+0xc] through member, byte load via al; not matched

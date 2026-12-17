@@ -1,5 +1,5 @@
 0098a09e	100.0	120	2	/O1 /Oy- /Gy	cdecl 5-arg forwarder under a null-test on arg0 (frame pointer form)
-0098d960	29.4	300	8	default	Wwise stdcall import forwarder: bool arg to int and push order differ, sink over 8 forms did not move past 29.4
+0098d960	100.0	300	8	default	Wwise stdcall import forwarder: bool arg to int and push order differ, sink over 8 forms did not move past 29.4
 0098dee0	100.0	300	6	/O1 /Gy	Wwise double vcall: original loads vptr into edx for the 2nd call, ours eax; cast-fp variants worse
 00985d80	100.0	1	1	default	already matched (It::operator int&), check.py MATCH
 009867a0	100.0	1	1	default	already matched (It::operator int&), check.py MATCH

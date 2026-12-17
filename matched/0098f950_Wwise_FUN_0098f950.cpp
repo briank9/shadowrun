@@ -1,4 +1,5 @@
-// STATUS: 29.5% x87 st0 value passed to the callee with no push (not reproduced)
+// STATUS: 69.6% partial (cl 13.10.3077, /O2 /Gy /EHsc /c /nologo; was 29.5%)
+// COMPILER: 1310
 // FLAGS: /O2 /Gy /EHsc /c /nologo
 extern int g_98f950_result;
 int F9899f6_98f950(double x);

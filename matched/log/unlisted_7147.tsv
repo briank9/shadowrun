@@ -1,5 +1,5 @@
 00997ff0	0.0	60	10	default	Wwise list search; not attempted (no file)
 0099c230	0.0	60	10	default	Wwise; not attempted (no file)
 009c4d10	0.0	60	10	default	Wwise list walk with 3 args; not attempted (no file)
-009c77d0	2.3	60	10	default	Wwise float select; fcomp/fnstsw branch shape not reproduced
+009c77d0	37.5	60	10	default	Wwise float select; fcomp/fnstsw branch shape not reproduced
 00a7db90	19.6	60	10	default	Havok ctor; store order differs

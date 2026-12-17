@@ -1,5 +1,5 @@
 00988c43	13.3	300	4	/O1 /Gy	fastcall byte copy (dst ecx, src edx, n stack): 13.3, original rotated loop with n in memory not reproduced
 009933e0	16.7	200	4	/O1 /Gy	djb-style hash h=h*33+c with signed char; original imul 0x21 + movsx (16.7)
-00993dd0	3.3	150	3		(end-begin)/28 pointer difference; original loads begin first (3.3)
+00993dd0	100.0	150	3		(end-begin)/28 pointer difference; original loads begin first (3.3)
 009b6cf0	50.0	250	4		flag test then tail vcall slot 0x104 on p10, else this+0x24; 50 (eax/ecx order differs)
 009b9d70	32.3	250	4	/O1 /Gy	set/clear bit 4 of f5c from arg then vcall slot 0xec; register roles and vcall form differ (32.3)

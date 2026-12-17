@@ -1,4 +1,5 @@
-// STATUS: 14.3% bit test: original keeps the byte in al (shr al,2; and al,1), ours widens with movzx; tried bitfield, unsigned char, bool, int returns
+// STATUS: 61.5% partial (cl 13.10.3077, -; was 14.3%)
+// COMPILER: 1310
 struct S {
     char pad_0[0xe8];
     unsigned char f_e8;

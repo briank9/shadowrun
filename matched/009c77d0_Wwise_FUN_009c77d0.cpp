@@ -1,5 +1,6 @@
-// STATUS: 2.3% compare-and-select on float args; the fcomp/fnstsw branch shape is not reproduced. Partial.
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// STATUS: 37.5% partial (cl 13.10.3077, /O2 /Gy; was 2.3%)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 extern const float g_f0b114;
 extern const float g_f0b038;
 

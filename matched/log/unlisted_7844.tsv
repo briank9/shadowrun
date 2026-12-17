@@ -1,4 +1,4 @@
-009e0ad0	22.9	600	8	default	vcall memory form and float store order differ; /O1 and /O2 SSE tried
+009e0ad0	76.7	600	8	default	vcall memory form and float store order differ; /O1 and /O2 SSE tried
 00addca0	100.0	300	6	default	thiscall returning this; padding fixed
 00ae3180	100.0	180	3	/O2 /Gy /EHsc	x87 12-float copy: explicit per-element copies
 00b76961	100.0	900	10	/O1 /Gy /EHsc	stdcall HRESULT; x87 compare, != branch sense; flags /O1 matched

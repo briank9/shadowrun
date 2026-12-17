@@ -1,5 +1,6 @@
-// STATUS: 3.7% original takes the flag as a byte (neg al / sbb / and 4) and calls via global with a computed flag word; one /O1 /Gy attempt only. Partial.
-// FLAGS: /O1 /Gy
+// STATUS: 37.0% partial (cl 13.10.3077, /O2 /Gy; was 3.7%)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 typedef int (__stdcall *FnW)(int, unsigned, unsigned, int, int);
 extern FnW g_198b14c;
 struct Out98 { int v; };

@@ -1,4 +1,5 @@
-// STATUS: 27.5% Wwise Reset: memset call vs inline rep stosd (pragma intrinsic/__stosd/Oi forms tried)
+// STATUS: MATCH (VS .NET 2003 cl 13.10.3077, -)
+// COMPILER: 1310
 #include <string.h>
 #pragma intrinsic(memset)
 struct Snd9 {

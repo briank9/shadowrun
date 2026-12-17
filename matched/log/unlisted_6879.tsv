@@ -1,5 +1,5 @@
 009c6110	100.0	1200	4	/O2 /Gy	Wwise: UnloadBank via g+4, Init + vcall slot2 on result; memory-operand vcall form not reproduced (partial)
-009c8060	29.2	1200	9	/O2 /Gy	Wwise: flag byte test; zero path tail-calls X(p+0x14); true path X,Y then return flag (partial)
+009c8060	100.0	1200	9	/O2 /Gy	Wwise: flag byte test; zero path tail-calls X(p+0x14); true path X,Y then return flag (partial)
 009dc0a0	100.0	600	2	/O2 /Gy	Wwise: flags&0x78==0x10 then lock/cycle(3)/unlock via dllimport stdcall
 00a419f0	100.0	0	0	/O2 /Gy	already matched (hkArray::setSize); verified
 00a4daa0	100.0	600	3	/O2 /Gy	Check: Probe(a,b) compared with limit, Note on the <= path returns 0

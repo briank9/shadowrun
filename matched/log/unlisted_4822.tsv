@@ -1,4 +1,4 @@
-009a0970	8.0	300	4	-	partial: Wwise (25 bytes); original loads begin into eax before end, ours folds sub with memory operand; 4 variants
+009a0970	100.0	300	4	-	partial: Wwise (25 bytes); original loads begin into eax before end, ours folds sub with memory operand; 4 variants
 009a4330	100.0	0	0	-	already matched (existing file, check.py MATCH)
 009a4350	100.0	0	0	-	already matched (existing file, check.py MATCH)
 009a7110	100.0	400	8	/O2 /Gy /EHsc	partial: x87 float max; original fld a; fcomp [b] single pop + test ah,0x41; cl always emits fcompp or fcom st(1)

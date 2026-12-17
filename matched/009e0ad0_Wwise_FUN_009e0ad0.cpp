@@ -1,4 +1,5 @@
-// STATUS: 22.9% vtable call and float store order differ (call [eax+14h] memory form)
+// STATUS: 76.7% partial (cl 13.10.3077, -; was 22.9%)
+// COMPILER: 1310
 extern float g_009e0ad0_f1;
 extern float g_009e0ad0_f2;
 struct Wise_009e0ad0 {

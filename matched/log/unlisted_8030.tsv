@@ -1,3 +1,3 @@
 009c13d0	0.0	60	0	default	not attempted (x87 double compare chain); no file
-009f7b90	5.6	400	3	default	vcall slots 5/6 and float fields; approximate, stores and branch layout differ
+009f7b90	100.0	400	3	default	vcall slots 5/6 and float fields; approximate, stores and branch layout differ
 00bba299	0.0	60	0	default	not attempted (ring-buffer push with table lookups); no file

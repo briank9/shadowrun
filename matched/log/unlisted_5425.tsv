@@ -1,5 +1,5 @@
 00989f00	18.9	0	12	/O2 /Gy /EHsc /arch:SSE2	PARTIAL 18.9: global init table loop; original keeps end address in edi, cl folds it as immediate; tried loop/ref/initterm forms
 009a16c0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	pre-existing auto-match (file not written this run)
 009a2e10	100.0	0	3	/O2 /Gy /EHsc /arch:SSE2	range check Pool::Check on [ecx+0x14]<<5 from [ecx+0x18]; ref-free C form
-009a2f10	8.5	0	12	/O2 /Gy /EHsc /arch:SSE2	PARTIAL 8.5: stride 0x38 - original uses imul, cl /O2 emits lea/sub for *56; /O1 and sizeof forms did not help
+009a2f10	25.0	0	12	/O2 /Gy /EHsc /arch:SSE2	PARTIAL 8.5: stride 0x38 - original uses imul, cl /O2 emits lea/sub for *56; /O1 and sizeof forms did not help
 009a7e00	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	pre-existing auto-match (file not written this run)

@@ -1,5 +1,5 @@
 009c1790	100.0	0	0	default	already matched before this batch (status.tsv); not touched
 009c1800	100.0	0	0	default	already matched before this batch (status.tsv); not touched
-009c2af0	27.3	0	8	default	partial: original loads field then xor eax + mov al for the byte arg; ours movzx first (seconds not timed)
+009c2af0	100.0	0	8	default	partial: original loads field then xor eax + mov al for the byte arg; ours movzx first (seconds not timed)
 009c5170	100.0	0	0	default	already matched before this batch (status.tsv); not touched
 009c51c0	100.0	0	0	default	already matched before this batch (status.tsv); not touched

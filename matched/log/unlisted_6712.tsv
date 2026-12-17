@@ -1,5 +1,5 @@
 0093a050	45.5	500	8	default	ctor-like init writing a global counter; mov eax,ecx/xor ecx order not reproduced
 00974a60	50.0	300	3	/O2 /Gy /EHsc	cdecl 5-arg forwarder: original is non-tail call + add esp,0x14; ours tail-jumps
 00974c60	72.7	300	1	/O2 /Gy /EHsc	cdecl forwarder with prev-element copy; load order differs
-0098f950	29.5	300	2	/O2 /Gy /EHsc	x87 value left in st0 for the callee (no push); not reproduced
+0098f950	69.6	300	2	/O2 /Gy /EHsc	x87 value left in st0 for the callee (no push); not reproduced
 0099ab20	100.0	400	4	/O2 /Gy /EHsc	queue pop; branch layout and dec placement not reproduced

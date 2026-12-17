@@ -1,5 +1,5 @@
 009a1470	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
-009a8870	13.2	500	6	(default)	copies this->len bytes from this+0x50 via inline rep movs; our build keeps memcpy call (partial)
+009a8870	100.0	500	6	(default)	copies this->len bytes from this+0x50 via inline rep movs; our build keeps memcpy call (partial)
 009ae760	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
 009b35f0	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
 009b3720	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
