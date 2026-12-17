@@ -1,16 +1,16 @@
-// STATUS: MATCH (cl 13.10)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// FUNCTION: 0x009ab970
-
-struct Obj_009ab970 {
+struct Obj {
     char pad[0xec];
-    unsigned short m_val;
-    void Set(bool enable, bool zero, unsigned int v);
+    unsigned short val;
+    void Set(bool a, bool b, unsigned int c);
 };
-void Obj_009ab970::Set(bool enable, bool zero, unsigned int v) {
-    if (enable)
-        m_val = (unsigned short)(zero ? 0 : v);
-    else
-        m_val = 1;
+// FUNCTION: 009ab970
+void Obj::Set(bool a, bool b, unsigned int c) {
+    if (a) {
+        val = (unsigned short)(b ? 0 : c);
+    } else {
+        val = 1;
+    }
 }

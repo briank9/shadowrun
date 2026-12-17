@@ -1,19 +1,18 @@
-// STATUS: MATCH (cl 13.10)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// FUNCTION: 0x0099aa30
-
-extern void __cdecl Lock_0099aa30();
-extern void __cdecl Unlock_0099aa30();
-struct IVObj_0099aa30 {
+void EnterLock();
+void LeaveLock();
+struct Target {
     virtual void Call(int a, int b, int c);
 };
-extern IVObj_0099aa30* __cdecl Lookup_0099aa30(int id);
-
-void __cdecl Dispatch_0099aa30(int id, int a, int b, int c) {
-    Lock_0099aa30();
-    IVObj_0099aa30* p = Lookup_0099aa30(id);
-    if (p)
-        p->Call(a, b, c);
-    Unlock_0099aa30();
+Target* __cdecl LookupTarget2(int id);
+// FUNCTION: 0099aa30
+void __cdecl Sync_LockedCall2(int id, int a, int b, int c) {
+    EnterLock();
+    Target* t = LookupTarget2(id);
+    if (t != 0) {
+        t->Call(a, b, c);
+    }
+    LeaveLock();
 }
