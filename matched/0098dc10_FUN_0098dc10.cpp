@@ -1,5 +1,6 @@
-// STATUS: 5.9% (Wwise equality of two fields; cl 14 does not reproduce the esi/edx register choice)
-struct S { int a; int b; bool Eq() const; };
-
-// FUNCTION: 0098dc10
-bool S::Eq() const { return a == b; }
+// STATUS: MATCH
+// FUNCTION: 0x0098dc10
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+struct Pair { volatile int a; volatile int b; bool f() { return a == b; } };
+bool (Pair::*p_keep)() = &Pair::f;

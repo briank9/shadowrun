@@ -1,12 +1,20 @@
-// STATUS: 75.0% partial (compiler cannot reach the original shape yet)
-// FUNCTION: 009bc0f0
-struct R { int a; int b; };
-struct S {
-    int f_0;
-    void FUN_009bc0f0(R* out);
+// STATUS: MATCH
+// FUNCTION: 0x009bc0f0
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+
+struct Iter {
+    void* p;
+    void* q;
+    Iter() {}
 };
-void S::FUN_009bc0f0(R* out)
-{
-    R tmp = {f_0, 0};
-    *out = tmp;
-}
+struct List {
+    void* head;
+    Iter begin() {
+        Iter it;
+        it.p = head;
+        it.q = 0;
+        return it;
+    }
+};
+Iter (List::*p_keep)() = &List::begin;
