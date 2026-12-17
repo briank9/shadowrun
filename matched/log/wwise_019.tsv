@@ -1,0 +1,5 @@
+0099f3e0	100.0	1	1	/O2 /Gy (1310)	set arg->state(+0x34) = 6
+009b3110	100.0	1	1	/O2 /Gy (1310)	this == g_singleton
+009c1590	100.0	1	1	/O2 /Gy (1310)	p ? p->field(+0xc) : -1
+009c15e0	100.0	1	1	/O2 /Gy (1310)	p ? p->Check() : false
+009c1630	100.0	1	1	/O2 /Gy (1310)	p ? p->Check() : false
