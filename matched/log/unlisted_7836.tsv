@@ -1,0 +1,5 @@
+004522b0	100.0	0	1		DupWideN(src,n,out): lstrcpynW stdcall import, cdecl, new wchar_t[n+1]; not the 00452240 sister shape
+00a47f70	0.0	0	0		x87 loop calling 0xa49340 with stride 0x30 computed from a word; surveyed, not matched
+00a57040	0.0	0	0		Havok ctor with vptr and calls 0x5048d0 and 0xb3d6e0; surveyed, not matched
+00a6b8b0	30.3	0	3		MI ctor with four secondary vptrs written twice; partial file
+006e63c0	100.0	0	1		factory: tagged alloc 0x70, base ctor, float fields 0 0 0.3 then vptr then 1.0 (leaf member)

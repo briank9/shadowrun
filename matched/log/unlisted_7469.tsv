@@ -1,0 +1,5 @@
+00a612c0	47.7	300	9	/O2 /Gy	x87 Vec4 dot+store; partial: fcomp-with-[0.0] compare form (test ah,0x41, no jp) not reproduced
+00ac0230	21.4	300	6	/O2 /Gy	Havok ctor-like init: sub-object at +0xc, vptr, x87 float stores; store order/float hoist partial
+00afc840	0.0	120	0	default	register-ABI bit-set helper (eax index, edi bitmap ptr not saved); no file
+00404460	100.0	400	8	/O2 /Gy /EHsc	vector deleting dtor with EH vector dtor iterator; empty element dtor, class operator delete[] via Mem_FreeOrRelease
+004fab10	100.0	120	1	default	Vec3 scale: 3 double-promoted products, returns this

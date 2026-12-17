@@ -1,0 +1,5 @@
+0044f420	100.0	60	1	default	byte-identical twin of 00589a10 (vector erase), file copy with address changed
+0045ee20	100.0	60	1	default	byte-identical twin of 00589a10 (vector erase)
+0049d720	0.0	300	0	default	lock-guarded reset (IAT call then 0x49c410 helper, Mem_Free); not reproduced, no file
+004f6d90	0.0	240	0	default	cache entry with 0x4f6950 / 0x4f64d0 calls and vtable store; not attempted in full, no file
+00bf0560	100.0	45	1	default	Havok vec4 pair add, x87 fld/fadd/fstp; /O2 /Gy /EHsc (no SSE2)

@@ -1,0 +1,5 @@
+00ae3130	100.0	240	2	default	unrolled 12-float copy out of this+0x20 (thiscall ret 4)
+00b57a00	100.0	240	1	default	bit clear loop over 32-entry table + flag store on zero args
+00bb7dd7	11.4	900	6	default	MemoryMgr-like take: min(k,n) via memory arg, Sub1 stdcall push order unsolved
+00bcfd40	100.0	900	8	/O2 /Gy /EHsc not used; default flags	sinc: float __stdcall, x = x*pi (double), fld/call sin(double) intrinsic, t/x
+00453b60	39.2	900	6	default	byte bit compare; load order/register roles of al/dl unsolved

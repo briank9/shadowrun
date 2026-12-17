@@ -1,0 +1,3 @@
+009b5fe0	0.0	0	0	default	Wwise SoundEngine Init-like; not attempted, no file
+009d65c0	0.0	0	0	default	Wwise SoundEngine bank helper (tail jmp + imul over table); not attempted, no file
+00a96920	0.0	0	0	default	Havok/MemoryMgr: three DestroyPool-named calls with stack temps; not attempted, no file

@@ -1,0 +1,5 @@
+0061dfc0	100.0	0	3		Object::update(Body*): type/group/filter test, setType(1,1,0), group=4; sister 0061e020 constants and offsets adjusted, branch test inverted
+00596890	100.0	0	1		family template, element size 0x74
+006acd20	100.0	0	1		family template, element size 4
+006c0f60	100.0	0	1		family template, element size 4
+00708440	100.0	0	2		family template, element size 0x40 with 16-byte aligned class (cookie at -0x10)

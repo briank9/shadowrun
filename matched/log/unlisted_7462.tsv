@@ -1,0 +1,5 @@
+00614d90	100.0	0	1	default	clone of 00609be0 (3 row copies into this)
+00614df0	100.0	0	1	default	3 row copies from this into 3 out pointers (x87-free Vec4::Assign)
+00619050	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	clone of Map_FindLowerBoundNode 00bc0b00
+006f0670	100.0	0	1	default	ctor-like init: vptr 0xf0cc38 via extern + ref-form first two stores
+006fff40	100.0	0	1	default	Handle_GetValueIfValid array slot / extra slot, tail returns callee result

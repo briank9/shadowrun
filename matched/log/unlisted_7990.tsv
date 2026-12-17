@@ -1,0 +1,3 @@
+00945dc0	100.0	0	1	default	twin of 006761d0
+009b0710	0.0	0	1	default	scratch-only / not solved: Wwise SoundEngine lookup (list scan + stdcall TLS-style call); not Resize shape; no solution tried beyond template clone, no file
+009b07a0	0.0	0	1	default	scratch-only / not solved: Wwise, not Resize shape; no file

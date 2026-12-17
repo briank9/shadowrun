@@ -1,0 +1,5 @@
+0067e540	100.0	0	3	default	Netlib Message() no-arg ctor (ret plain), owner from global; sister 0067e5a0 is the Message(int) variant
+0074f010	0.0	0	0	default	std heap helper (16-byte elements, predicate arg, call 0x74dc90): real VS2005 STL needed, not attempted, no file
+008314d0	100.0	0	5	default	factory alloc(0x68), base ctor(global), vptr store after base call, volatile first zero store, two global stores at end
+0099da90	0.0	0	0	default	Wwise search loop (div by 12 via 0xaaaaaaab); not attempted, no file
+009de770	0.0	0	0	default	Wwise float helper: callee takes x87 st0 with no push; not attempted, no file

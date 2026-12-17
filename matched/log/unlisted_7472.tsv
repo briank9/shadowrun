@@ -1,0 +1,5 @@
+006e6b10	49.4	300	2	default	copy of sister 008d8570 (sr::srAggregateShape factory); partial 49.4
+0072df80	0.0	300	0	default	EH temp copy of a 0x48-byte object with rep movsd and vtable stores; analysed only, no file
+007c0850	100.0	60	1	default	twin of 004fab10 (Vec3 scale), byte-identical
+007fe700	0.0	120	1	default	copy of sister 00b76dff gave 35.3 (not kept); no file
+007fe760	0.0	120	1	default	copy of sister 00b97193 gave 35.3 (not kept); no file

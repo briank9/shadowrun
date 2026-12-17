@@ -1,0 +1,3 @@
+0060b3e0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	Havok Vec4 min (double compare, ternary (a<b)?a:b) with x,y,z,w
+0060b470	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	Havok Vec4 max (double compare, ternary (a>b)?a:b) with x,y,z,w
+006bfe00	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	Array<int>::Assign2 copy of sister 0072a820 template

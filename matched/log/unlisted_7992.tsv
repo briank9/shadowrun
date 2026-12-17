@@ -1,0 +1,3 @@
+0060bd50	95.0	900	12	default	static Vec3 zero via extern const g_zero; tmp at esp+4 via int pad + int tmp[2]; Tn(q+0x180) arg; left: arg-register choice (lea eax vs add ecx) and tmp lea reg
+006ee010	100.0	60	1	/O2 /Gy /EHsc (no SSE2)	Array<float>::SetSize out-of-line, float copy via fld/fstp (template of 007378e0)
+006fe3a0	100.0	30	1	/O2 /Gy /EHsc (no SSE2)	same template as 006ee010, other AllocDesc global

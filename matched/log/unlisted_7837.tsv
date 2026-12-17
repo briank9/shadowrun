@@ -1,0 +1,5 @@
+00a7dc70	0.0	0	0		Havok ctor with a call through a fn ptr global and 0xa49c70 alloc; surveyed, not matched
+00a84580	100.0	0	1		hkArray<short>::setSize(n, const short* fill) with _reserve and fill loop
+00aae180	0.0	0	0		Havok x87 vector math (fld/fstp copies then dot-like fmul chain); surveyed, not matched
+00ac8c80	40.6	0	6		CompareRecs(bool*, Rec*, Rec*): key compare with a shared false exit; partial file, exit-block layout still differs
+00ad2b70	100.0	0	1		Node::Advance(Cursor*) cursor update with (n>>1)*0x70 and (n&1)*0x30 terms

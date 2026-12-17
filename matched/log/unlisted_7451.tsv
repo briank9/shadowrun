@@ -1,0 +1,5 @@
+00a49800	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	Havok hkArray-style grow (sister 00625f30 family, different shape); no file
+00a6a100	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	Havok refcounted ctor with vptr literals 0xfcda14/0xfcd9f4; no file
+00a6bd60	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	Havok ctor with vptr literals and refcount bumps; no file
+00aabdc0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	Havok pair/flag function with TLS allocator; no file
+00adda40	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	Havok 16-bit slot array ops; no file

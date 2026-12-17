@@ -1,0 +1,3 @@
+00560af0	100.0	300	2	default	Arr<E8b> (8-byte, ctor zeroes first dword only)
+00578dd0	100.0	300	2	default	Arr<E16c> (16-byte element: x at +8, 3 char bytes at +0xc)
+005d9c60	100.0	300	2	default	Array<short> copy-form Resize (template 006ee010 family, 2-byte element)

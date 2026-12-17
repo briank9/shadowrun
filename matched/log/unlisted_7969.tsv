@@ -1,0 +1,3 @@
+00a8aa30	0.0	0	0	-	factory branch on two float fields; not attempted, no file
+00ad5470	88.1	0	9	/O2 /Gy	x87 mask family (!=): out pointer in eax vs ecx and fld order differ; partial
+00b01a90	91.1	0	12	/O2 /Gy	x87 mask family (>): only the out-pointer register differs; partial

@@ -1,0 +1,3 @@
+00454620	100.0	0	4	default	DwordVec::ResizeKeep(n, keep) thiscall ret 8; Vec resize with new[] and copy loop
+00476a70	100.0	0	1	default	twin of 00454620 (same ResizeKeep template)
+004837f0	100.0	0	1	default	twin of 00454620 (same ResizeKeep template)

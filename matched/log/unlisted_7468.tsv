@@ -1,0 +1,5 @@
+007c0160	100.0	60	1	default	byte-identical twin of 00589a10 (vector erase)
+00815140	0.0	300	0	default	factory: new(0x58) + base ctor 0x5b7f20 + vptr/field stores; not attempted fully, no file
+009a49b0	0.0	60	0	default	Wwise: skipped, no file
+009e0b50	0.0	60	0	default	Wwise: skipped, no file
+00a51010	0.0	300	0	default	Havok ctor with allocator slot and 0xa49c70 ctor, no file

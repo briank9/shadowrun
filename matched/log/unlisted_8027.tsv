@@ -1,0 +1,3 @@
+00a8de10	0.0	0	0		Havok helper with push ebp/ebx frame, not matched (surveyed)
+00b01f00	0.0	0	0		Havok x87 vector transform with fldz/fst chain and cases on a byte, not matched (surveyed)
+004ce870	100.0	0	1		ResizeKeep with 2-byte (short) elements

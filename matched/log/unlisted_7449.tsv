@@ -1,0 +1,5 @@
+00b6e6c0	72.2	0	0	/O2 /Gy /EHsc	Havok x87 ctor; vptr literal 0xfee110 and its store slot between fld/fstp differ
+00b76912	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	Wwise-style HRESULT lookup (E_INVALIDARG/0x8030000c); no file
+004028a0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	Mat34 identity setter (12 floats, unused int arg, returns this); written from asm
+004ee720	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	std::list<V,GameAlloc>::remove copy of sister 00bce250
+00536510	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	Snd::Init ctor-like with 5-arg vcall on global (slot 0x88) and g_count++

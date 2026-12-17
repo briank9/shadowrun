@@ -1,0 +1,28 @@
+// STATUS: 39.2% load order and copy-to-al/dl register roles differ from the original
+struct Rec144 {
+    char pad_0[0x144];
+    unsigned char flags;
+};
+
+// FUNCTION: 00453b60
+bool FUN_00453b60(Rec144* a, Rec144* b) {
+    unsigned char bl = a->flags;
+    unsigned char cl = b->flags;
+    unsigned char al = bl;
+    unsigned char dl = cl;
+    al >>= 6;
+    dl >>= 6;
+    al &= 1;
+    dl &= 1;
+    if (al != dl) goto check;
+    bl >>= 4;
+    cl >>= 4;
+    bl &= 1;
+    cl &= 1;
+    if (bl == cl) goto check;
+    if (bl == 0) return true;
+check:
+    if (al == 0) return false;
+    if (dl != 0) return false;
+    return true;
+}

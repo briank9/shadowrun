@@ -1,0 +1,5 @@
+004c01c0	100.0	0	3		vector/scalar deleting dtor, novtable + out-of-line noinline dtor, size 0x18 (family template, unlisted_7838_famgen.py)
+004d3000	100.0	0	1		family template, element size 4
+005126a0	100.0	0	1		family template, element size 4
+00b7b1c6	100.0	0	5	/O1 /Gy	Allocate + ctor-returns-this + Init + Destroy/Free error path; ternary alloc form matched
+00468460	100.0	0	1		sister 00467b60 (byte-identical, FUNCTION line changed)

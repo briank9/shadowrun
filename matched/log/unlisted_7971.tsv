@@ -1,0 +1,3 @@
+006fd330	0.0	0	0	-	loop over bool array with calls; not attempted, no file
+007e2a40	81.6	0	8	/O2 /Gy /EHsc /arch:SSE2	factory: alloc 0xd8, base ctor, vptr, float stores; partial (zero reg and constant order)
+009b0830	0.0	0	0	-	SoundEngine-style list walk and call; not attempted, no file

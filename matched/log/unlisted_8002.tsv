@@ -1,0 +1,3 @@
+0053d8e0	0.0	300	3	default	SetRow-like thiscall with 7 args (6 floats + index, ret 0x1c), row stride 0x60; x87 local copies in a 0x18 frame not reproduced (best 8%); no file
+00737850	100.0	60	1	default	twin of 00455c10 (Array<E8>::Assign2), byte-identical
+009ab610	0.0	120	0	default	Wwise SoundEngine::Init-style wrapper with 9 pushed args; no file

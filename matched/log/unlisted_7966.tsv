@@ -1,0 +1,3 @@
+005db690	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	Array<short>::Assign2 (Alloc + copy loop), own desc extern
+005db7c0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	twin of 005db690 with the other allocator desc
+008c4980	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	Array<char>::operator= (returns *this, elem copy loop)

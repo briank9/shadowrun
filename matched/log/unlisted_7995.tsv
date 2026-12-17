@@ -1,0 +1,3 @@
+0046bff0	100.0	600	4	/O2 /Gy /EHsc (no SSE2)	Arr<E4> SetSize (element ctor 0x46bf60 = mov [eax],0 ret; nothrow ctor and new[] needed to drop EH)
+00511760	100.0	300	2	default	Arr<E8> twin of 0046bff0 (8-byte element, ctor 0x409360)
+00513eb0	100.0	300	2	default	Arr<E16> twin (16-byte zeroing element ctor 0x513400)

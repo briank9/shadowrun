@@ -1,0 +1,5 @@
+00a88df0	0.0	0	1	default	scratch-only / not solved: Havok dispatch table (this+0x594/0x194, slot-3 bytes, fn table at +0x994); not solved, no file
+00a8b220	0.0	0	1	default	scratch-only / not solved: Havok dispatch table variant of 00a88df0; not solved, no file
+00aa2810	0.0	0	1	default	scratch-only / not solved: Havok loop with float constants and two helper calls; not solved, no file
+00b33930	0.0	0	1	default	scratch-only / not solved: Havok TLS MemoryMgr routine (twin-shape of 00a3f3f0); not solved, no file
+00bd9850	57.3	0	1	default	CS owner Try: -0x2f sentinel, lock global, thread id compare; order of tails open (57%)

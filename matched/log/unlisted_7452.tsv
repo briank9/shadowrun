@@ -1,0 +1,5 @@
+00b37730	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	x87 PRNG-like float math with imul constant; no file
+00b52980	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	Havok hkArray-style grow with allocator and virtual calls; no file
+00beace0	100.0	0	0	/O2 /Gy /EHsc	Havok x87 8-float vector subtract out = a - b (ecx = out, ret 8)
+004688b0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	Matrix4x3 swscanf_s parse, copy of sister 00468050
+00551140	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	two-level call wrapper with counter update; no file

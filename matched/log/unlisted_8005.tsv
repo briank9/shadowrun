@@ -1,0 +1,3 @@
+00a4e120	0.0	200	0	default	Havok compare/loop over 4-element pairs; analysed only, no file
+00557fb0	0.0	200	1	default	copy of sister 006fe770 gave 8.0 (not kept); no file
+006a4a40	0.0	200	0	default	SSE2 Vec3 product sum (cvtps2pd roles like 006a4ad0); analysed only, no file

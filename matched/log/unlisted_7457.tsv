@@ -1,0 +1,5 @@
+004ca870	100.0	0	9	default	ReceiverDataMessageOf_int ctor_dtor with guard byte and vcall slot 14 (sister 0071f1a0 adapted)
+005193c0	100.0	0	1	default	Aggregate-shape factory, copy of sister 008d8570 with 0x150-byte base
+005b89c0	100.0	0	1	default	std allocator allocate, 28-byte element (sister 0091f7d0 adapted)
+0060d180	100.0	0	3	default	Widget indexed update (table of 96-byte entries, sister 0060d130 adapted)
+006793a0	0.0	0	3	default	cache-indexed table lookup; best 45 (epilogue merge), no file

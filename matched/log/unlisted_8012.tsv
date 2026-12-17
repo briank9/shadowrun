@@ -1,0 +1,3 @@
+009c51f0	0.0	0	0	default	Wwise twin of 00996720 (same prologue); no file, not separately matched
+00ad1ec0	0.0	0	0	default	Havok/MemoryMgr pool loop (8*ecx element walk); not attempted: needs class model, no file
+00add190	0.0	0	0	default	Havok/MemoryMgr alloc+call sequence; not attempted, no file

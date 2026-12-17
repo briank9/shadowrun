@@ -1,0 +1,5 @@
+0049b8f0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	clone of Map_FindLowerBoundNode 00bc0b00 (STL map find, same bytes)
+00560e90	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	clone of 00bc0b00 (STL map find)
+005f9c30	100.0	0	1	default	GetTickCount % 1000 float with 100/2 double arithmetic; first try
+00609be0	100.0	0	1	default	three 4-float row copies from 3 pointers via x87 fld/fstp; 3 Vec4 Assign
+0060d1e0	100.0	0	1	default	table entry (base+idx*128+0x10) -> Fill(out,rec,data,mode) + vcall slot 80 Update; sister 0060d130 shape

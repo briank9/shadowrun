@@ -1,0 +1,3 @@
+005d9de0	100.0	120	1	default	Array<short> twin of 005d9c60
+00692cc0	0.0	600	0	default	Rec44 (68-byte) Arr: element ctor 0x68fae0 is Str_CopyWideClear (memset + wcsncpy_s), not reproduced; no file
+006e54a0	0.0	300	0	default	factory-style 0x80 alloc + ctor; not attempted fully, no file

@@ -1,0 +1,35 @@
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// FUNCTION: 008c4980
+struct AllocDesc { int x; };
+extern AllocDesc g_allocDesc;
+extern void* g_heap;
+void* operator new[](unsigned int bytes, AllocDesc& d);
+void __stdcall Mem_FreeOrRelease(void* p, void* heap);
+inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
+template<class T> struct Array {
+    T* data;
+    int capacity;
+    Array& operator=(const Array& o) {
+        if (this != &o) {
+            int n = o.capacity;
+            if (n > 0) {
+                const T* src = o.data;
+                if (n != capacity) {
+                    if (data) delete[] data;
+                    capacity = n;
+                    data = new (g_allocDesc) T[n];
+                }
+                for (int i = 0; i < capacity; i++) data[i] = src[i];
+            } else if (data) {
+                delete[] data;
+                capacity = 0;
+                data = 0;
+            }
+        }
+        return *this;
+    }
+};
+struct S { Array<char> arr; };
+typedef S& (S::*PF)(const S&);
+PF G() { return &S::operator=; }

@@ -1,0 +1,3 @@
+00953600	0.0	600	4	default	min-of-field over 0x14-stride range (flag-less /O2 frame); count/ret-0 and result-slot forms tried, best 7.9%; scratch only
+00a4e740	0.0	240	0	default	Havok string-assign style with strlen loop and allocator slot call (0xa49c70 ctor); not attempted in full, no file
+00bad012	97.1	900	8	/O1 /Gy	flag-bit switch pair (stdcall, ret 0xc): dec chain matched; last store layout remains

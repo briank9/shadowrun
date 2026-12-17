@@ -1,0 +1,3 @@
+00aabca0	0.0	0	0	-	profiler log append with rdtsc; not attempted, no file
+00ac6be0	0.0	0	0	-	profiler log append with rdtsc and call; not attempted, no file
+005dc4b0	0.0	0	0	-	three-stage call chain with bool result; not attempted, no file

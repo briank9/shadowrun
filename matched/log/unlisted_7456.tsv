@@ -1,0 +1,5 @@
+00b7e044	0.0	0	4	/O2 /Gy	stdcall float lerp out+(b-a)*t (x87): register roles of out/a/b differ, best 35.8, no file
+00bc47b0	0.0	0	0	-	comisd branch with divsd and tail call; not attempted, no file
+004521e0	0.0	0	8	default	cdecl strdup via IAT strlen/memcpy with hr in ebp: best 20.7, no file
+00487990	0.0	0	0	-	Win32 call chain with bool flag; not attempted, no file
+00490400	100.0	0	1	default	copy of matched sister 004903a0 (Stream_WriteString)

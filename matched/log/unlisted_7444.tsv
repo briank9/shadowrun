@@ -1,0 +1,5 @@
+00453bb0	39.2	900	8	/O2 default	byte bit-compare family (sisters 00453b60): register roles unsolved
+00453dc0	39.2	600	8	default	byte bit-compare family (shift 4, nonzero branch): register roles unsolved
+00453e10	39.2	600	8	default	byte bit-compare family (shift 5, zero branch): register roles unsolved
+004f85c0	100.0	120	1	default	list push_back sister 008b7be0 with member at +0x110
+00500350	67.1	600	6	/O2 /Gy /EHsc	x87 12-float copy: src/dst register order unsolved

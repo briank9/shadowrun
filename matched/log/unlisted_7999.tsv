@@ -1,0 +1,3 @@
+007b4820	0.0	300	0	default	28-byte element whose ctor 0x7b16c0 calls 0x7ac950 (Vec3 default); not attempted, no file
+007eb7d0	100.0	120	1	default	Arr<E16d> (16-byte, ctor zeroes +8 and +12)
+0083a220	100.0	60	1	default	byte-identical twin of 005071e0 (vector push_back)

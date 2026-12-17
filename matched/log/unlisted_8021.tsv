@@ -1,0 +1,3 @@
+006b2000	100.0	0	1		IntArray::ResizeKeep(n,keep) thiscall ret 8; 2nd AllocDesc (0x1941a14); copied shape of sister 0057e3c0
+006fe1c0	100.0	0	1		IntArray::ResizeKeep(n,keep) thiscall ret 8; sister 0057e3c0 shape with keep arg
+006fe260	100.0	0	1		byte-identical twin of 006fe1c0

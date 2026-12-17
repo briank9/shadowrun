@@ -1,0 +1,3 @@
+007fd020	0.0	0	0	default	not attempted in depth: vector deleting dtor with lock/EH (sister 006bfe90 is a different class shape); no file
+00996720	18.5	0	6	default	Wwise pool Init: a/b in eax/edx (register ABI), ecx this; static helper form gives 18.5, partial file kept
+009a22a0	0.0	0	0	default	Wwise twin of 00996720 (same prologue); no file, not separately matched

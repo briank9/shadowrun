@@ -1,0 +1,3 @@
+0073f5a0	28.6	0	0	/O2 /Gy /EHsc /arch:SSE2	same family as 0073f480 (type 0x1b), value in ecx; fastcall guess only, partial
+007e8340	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	Array<int>::Assign2 copy of sister 0072a820 template
+00a4df30	80.5	0	0	/O2 /Gy	bounded ignore-case compare (sister CompareIgnoreCase shape); n/y load order differs

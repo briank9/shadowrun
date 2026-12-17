@@ -1,0 +1,3 @@
+009b9ea0	0.0	120	0	default	Wwise Init-like dispatcher on a masked flags word (case chain); not attempted; no file
+00a55210	0.0	180	0	default	Havok x87 dot product with a 3-way threshold table compare; analysed only, no file
+00afc7b0	0.0	180	0	default	bit-tree set helper (same family as 00afc840, index-derived bit mask, flag arg); analysed only, no file

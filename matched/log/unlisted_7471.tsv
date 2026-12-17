@@ -1,0 +1,5 @@
+0060d280	79.1	300	3	default	copy of sister 004be7a0 (struct copy-assign); partial 79.1, the 4 float copies still differ in order
+00670b80	0.0	200	0	default	table init loop over 0x77f7 entries with a call per entry; analysed only, no file
+00674460	0.0	200	0	default	EH-free sequence with a vcall on a field and an out-param; analysed only, no file
+006a2dd0	0.0	120	1	default	copy of sister 0063fe60 (Netlib RouteMessage) gave 29.4 (not kept); no file
+006a2e30	0.0	120	1	default	same sister copy as 006a2dd0 gave 29.4 (not kept); no file

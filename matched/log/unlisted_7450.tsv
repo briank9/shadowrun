@@ -1,0 +1,5 @@
+006149c0	47.5	0	0	/O2 /Gy /EHsc /arch:SSE2	factory: alloc 0x40, base ctor(g), vptr 0xf3089c, zero fields; vptr/zero store order and null branch differ
+006eb800	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	switch 0..3 returning fields with assert-like tail (int3); no file
+0081cbc0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	14-float fill from extern const (local copy of constant, returns this)
+00839880	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	12-byte element rotate/move with div-by-12 loop via call; no file
+0089edc0	0.0	0	0	/O2 /Gy /EHsc /arch:SSE2	derived ctor over polymorphic base: vptr store slot and float const load order; best 35%, not saved

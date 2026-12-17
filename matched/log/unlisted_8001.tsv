@@ -1,0 +1,3 @@
+00455c10	100.0	240	4	default	Array<E8>::Assign2 (8-byte elements, Alloc + copy loop) copied from the Array template sister 0072a820; custom operator= dropped so the copy is two dword moves
+0048f770	0.0	120	0	default	not attempted: 0x804-byte frame with stack cookie, chunked read loop over virtual calls; no file
+00513f80	100.0	60	1	default	byte-identical copy of Mat3x4::CopyFromBlock sister 00514b80

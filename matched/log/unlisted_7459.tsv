@@ -1,0 +1,5 @@
+00aad5c0	0.0	0	4	/O2 /Gy /EHsc /arch:SSE2	Havok TLS update (shl 5); best 69.5, no file
+00aca4f0	0.0	0	0	-	ctor with 10 args, float arg read twice (fld and int); not attempted, no file
+00ae2900	0.0	0	5	/O2 /Gy /EHsc	ref-counted slot setter (arg order fixed); best 61.4, no file
+00ae8600	0.0	0	0	-	Havok TLS update family twin of 00aad5c0 (shl 4); not attempted, no file
+00b5df60	0.0	0	0	-	Havok TLS update family twin of 00aad5c0 (shl 6); not attempted, no file

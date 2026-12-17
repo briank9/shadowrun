@@ -1,0 +1,3 @@
+006fccc0	100.0	0	10	default	AABB overlap: bool member with comparisons in mixed operand orientations; greedy form search (b<=a / a>=b forms) matched
+00939030	0.0	0	0	default	ctor with global instance counter and four vptrs/sub-objects; not attempted (needs multi-base layout), no file
+009b2650	0.0	0	0	default	Wwise SoundEngine UnloadBank-based Init; not attempted, no file

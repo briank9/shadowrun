@@ -1,0 +1,5 @@
+006068b0	100.0	60	1	default	twin of 00607690 (Object::ResetBuffers), byte-identical
+00880fc0	52.0	300	2	default	copy of sister 007f73d0 (sr::CreateEmitter); partial 52.0
+008a00d0	62.0	300	2	default	copy of sister 0089ffe0 (Record::SerializeFields); partial 62.0
+008ac190	58.1	300	2	default	copy of sister 004713c0 (FasaAnim ChannelData factory); partial 58.1
+009c5ca0	0.0	120	0	default	Wwise function, no match attempted; no file

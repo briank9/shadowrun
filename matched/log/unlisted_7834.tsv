@@ -1,0 +1,5 @@
+004052d0	100.0	0	3	default	ctor-like Init(4 args) with float stores; const float via extern const g_h_k, store order 18c,190,19c,k,194,198,1a0, base call, byte 44c
+004d06f0	100.0	0	2	default	factory: alloc(0x190,tag), base ctor(global), vptr store, zero fields via volatile first store
+0054c250	100.0	0	5	default	cdecl serializer chain of Ser() vcalls; arg param address taken; first arg read via volatile ptr to keep it in esi
+00611df0	100.0	0	6	default	factory alloc(0xa8), base ctor(global), vptr, zero stores; volatile first field store (sister 00885a50 template)
+00611e50	100.0	0	1	default	same source as 00611df0 (twin, different alloc import)

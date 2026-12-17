@@ -1,0 +1,5 @@
+00a06f70	0.0	0	0	-	Wwise prefetch loop, register-ABI params (eax/edx/esi); not attempted, no file
+00aa3500	0.0	0	0	-	calls 0xaa33d0 with out-pointers in ebx/edx (register-ABI callee); not attempted, no file
+00ac1fa0	0.0	0	2	default	Havok ctor: self-relative byte (this-&field) stored at runtime; best 14.8 with plain struct, not kept
+00aca490	100.0	0	2	/O2 /Gy /EHsc	ctor with 10 args, x87 float store; FLAGS line must drop SSE2
+00b50620	100.0	0	1	default	Havok fixup: two loops over 8- and 12-byte entries, store base+offset

@@ -1,0 +1,22 @@
+// STATUS: 31.5%
+extern char g_wwise_tbl;
+float Wwise_Helper1(const void* row, void* sub);
+float Wwise_Helper2(int a, int b, int c, float d, float e);
+
+struct WwiseObj {
+    char pad[0x10];
+    char sub10[0x24];
+    int a34;
+    int a38;
+};
+
+// FUNCTION: 009cbdb0
+int Wwise_FUN_009cbdb0(unsigned int idx, WwiseObj* o, float* out) {
+    if (idx >= 8)
+        return 0x1f;
+    unsigned int off = idx * 0x78;
+    const char* row = (const char*)(off + (unsigned int)&g_wwise_tbl);
+    float r = Wwise_Helper1(row, (char*)o + 0x10);
+    *out = Wwise_Helper2(o->a34, 0, o->a38, 1.0f, r);
+    return 1;
+}

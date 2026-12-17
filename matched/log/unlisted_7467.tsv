@@ -1,0 +1,5 @@
+004f7610	100.0	120	2	default	Arr<char> SetSize no-copy form (new T[n] with no cookie, 1-byte element)
+0052d2e0	100.0	60	1	default	byte-identical twin of 00589a10 (vector erase)
+0053d520	0.0	600	4	/O2 /Gy /EHsc /arch:SSE2	D0 ctor (base call + double stores, vptr between stores); best 41.7%, no file
+00556bb0	100.0	60	1	default	twin of 004f7610 (same bytes)
+00619f40	0.0	240	0	default	same family as 0049d720 (lock + helper 0x6190c0), not attempted, no file

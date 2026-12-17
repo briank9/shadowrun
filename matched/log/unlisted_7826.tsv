@@ -1,0 +1,5 @@
+00a47a90	0.0	120	0	default	Havok global-function-pointer call with a saved ecx field; analysed only, no file
+00a47b40	0.0	120	0	default	Havok list/loop with a test on the arg; analysed only, no file
+00a99260	0.0	120	0	default	Havok call through a fixed table with a 16-byte local; analysed only, no file
+00ac19f0	0.0	120	0	default	Havok field walk with a null-check chain; analysed only, no file
+00ae8310	0.0	120	0	default	Havok float-constant object init (x87 fst/fstp to fields); analysed only, no file

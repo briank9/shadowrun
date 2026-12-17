@@ -1,0 +1,3 @@
+0060c7c0	100.0	120	3	default	hkBool copy ctor (hidden return ptr); table offset 0x34 (pad 0x30)
+0079a0d0	100.0	60	1	default	sister 0079a160 with Serialize at vslot 6
+0080ba00	46.2	900	16	default	Alloc(0x54)+State ctor Init(g); vtable store order unsolved (sink 81+44 variants)

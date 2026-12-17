@@ -1,0 +1,3 @@
+00aa4fa0	0.0	0	0		Havok profiler push (rdtsc records, vcall, fn ptr call); surveyed, not matched
+00b94b38	0.0	0	0		Wide-string copy into a heap buffer with 0x427700 alloc, 0xb9 region; surveyed, not matched
+00e914a0	100.0	0	1		StaticInit: ctor call + global stores with vtable addresses + _onexit of a dtor
