@@ -1,0 +1,5 @@
+00674690	73.1	150	2	default	ctor-like with 9-arg API handle create and 0x440f00 call; arg/branch order differs
+00809870	70.6	200	6	default	factory (0x58 alloc, base ctor, float/double inits, vptr); best of store-order sink
+009704f0	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of 008b05f0 WStrMap find template; exact
+00a579b0	3.9	200	4	/O2 /Gy /EHsc	x87 4x-unrolled float block copy: register roles and arg loads differ
+00b587b0	3.4	200	5	default	Havok MI ctor: raw vtable and field stores; this/owner register roles differ

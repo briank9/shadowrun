@@ -1,0 +1,5 @@
+009d9300	5.1	150	2	default	Wwise slot walk under CS: loop/out-array structure not reconstructed (partial)
+00a82b00	42.4	120	4	default	Havok factory with 0x80/0x30 branches: TLS alloc + two out-of-line ctors; arg order differs
+0041b480	100.0	200	6	default	XUI factory (0x260 bytes, inline CreditsBase init); throw() ctors drop the EH frame
+0059f680	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of 008b05f0 WStrMap find template (real std::map, _SECURE_SCL 0); exact
+005b6c00	14.5	200	5	default	Owner::Add: vector grow path and register roles (item/this/vec) differ

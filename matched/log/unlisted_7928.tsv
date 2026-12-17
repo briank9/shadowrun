@@ -1,0 +1,5 @@
+0046f930	15.3	180	4	default	WS assign after map lookup: key copy and miss path (L"") order differ
+0048e480	9.3	200	6	default	handle resolve: frame/entry-copy order and return shape differ from original
+008cd860	93.2	150	4	default	factory (0x54 Mem_AllocTagged + Base ctor + 12 zeroed floats): float constant load order vs vptr store
+008e5840	100.0	150	2	/O2 /Gy /EHsc /arch:SSE2 /MD	VS2005 real std::list<E1,GameAlloc>::splice(where,x,first,last) instance; exact
+009d5810	22.0	150	3	default	Wwise ring-buffer advance: clamp/div and wrap branch layout differ

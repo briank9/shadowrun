@@ -1,0 +1,5 @@
+00727980	100.0	0	8	default	store order BACD found by sink permutation
+007add60	62.2	0	40	default	partial: handle-table copy, reload between stores; explicit branches not matched
+007c2980	98.2	0	10	default	partial: buf at esp+0x10 instead of esp+8
+00802fc0	100.0	0	12	default	factory + State_F ctor (forceinline), const 1000 and store order via sink
+00837040	100.0	0	8	default	sister of 00802fc0 with State_Ctor3 ctor; store order via sink
