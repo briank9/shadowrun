@@ -1,0 +1,20 @@
+005d4020	100.0	0	0	default	already MATCH
+005d7700	16.7	0	0	/O1 /Gy	callee-saved this/p swap; /O1 /Gy gives 16.7 (was 12.9); second null test shape not reproduced
+005e76d0	100.0	0	0	default	already MATCH
+005f2cf0	100.0	0	0	default	already MATCH
+00602b10	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already MATCH
+00632630	22.4	0	0	default	g_netValueEnabled in eax not ecx and lo/hi store order; 7 variants, no gain
+006423c0	100.0	0	0	default	already MATCH
+00652f00	100.0	0	0	default	already MATCH
+0065cc60	39.7	0	0	default	cur>>3 moved before flag test; 39.7 (was 36.2)
+0066c430	37.9	0	0	default	ring 64-bit lo/hi increment via unsigned __int64 ref: 37.9 (was 20.7); limit/esi and old-hi slot not reproduced
+00670740	100.0	0	0	default	already MATCH
+00674d80	100.0	0	0	default	already MATCH
+00676130	89.7	0	0	default	value/vtable-slot register swap ecx/edx; 18 variants no gain (kept 89.7)
+0069bc30	100.0	0	0	default	already MATCH
+0069d690	100.0	0	0	default	already MATCH
+0069f390	100.0	0	0	default	already MATCH
+0069f3d0	100.0	0	0	default	already MATCH
+006a5bb0	28.6	0	0	default	redundant second a==0 test after or is folded by cl; barrier/structure variants no gain (kept 28.6)
+006a5bf0	28.6	0	0	default	same shape as 006a5bb0 (kept 28.6)
+006ecab0	100.0	0	0	default	already MATCH

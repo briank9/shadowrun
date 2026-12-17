@@ -1,4 +1,5 @@
-// STATUS: 21.2% original keeps cs in esi and pushes args straight from [esp+N] (no register copies)
+// STATUS: MATCH
+// FLAGS: /O1 /Gy
 struct MapObj {
   int AddNode(int a, int b);
 };
@@ -9,7 +10,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 
 // FUNCTION: 00ba0e7f
 int __stdcall Map_AddNodeLocked(int a, int b) {
-  char* cs = &g_cs;
+  char* cs = (char*)&g_cs;
   EnterCriticalSection(cs);
   int r = g_mapObj->AddNode(a, b);
   LeaveCriticalSection(cs);

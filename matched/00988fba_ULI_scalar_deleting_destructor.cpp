@@ -1,4 +1,5 @@
-// STATUS: 11.8% original has no vptr store and a mov edi,edi prologue (hotpatch-like); body structure matches
+// FLAGS: /O1 /Oy- /hotpatch /Gy
+// STATUS: 17.9% flags /O1 /Oy- /hotpatch /Gy from the mov edi,edi prologue; original has no vptr store (novtable variants gave no symbol)
 // ULI scalar deleting destructor: Unlink(this); if (flags & 1) LocalFree(this); return this;
 extern "C" __declspec(dllimport) void* __stdcall LocalFree(void* h);
 struct ULI {

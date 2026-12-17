@@ -1,0 +1,20 @@
+0053a530	45.8	400	20	default	partial: `return g_dispatch->tgt(...)` (no local d) 36.7 -> 45.8 (kept); mem-compare, ref, tmp and idx variants no gain; push esi/mov esi,[esp+0xc] order still differs
+0057ea70	100.0	0	0	default	already matched (verified check.py MATCH)
+005924b0	37.3	300	10	default	partial: if (n != 0) {...} else {...} with the zero-divisor Rand call 28.8 -> 37.3 (kept); zero divisor still in ecx, not esi; ref/volatile zero variants no gain
+005d6c50	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (verified check.py MATCH)
+005f0020	13.6	300	8	default	partial: explicit unsigned v = *p; chain 13.3 -> 13.6 (kept); the original's memory-RMW xor form not reproduced
+005f5f80	100.0	0	0	default	already matched (verified check.py MATCH)
+005f70c0	100.0	0	0	default	already matched (verified check.py MATCH)
+00617fb0	100.0	0	0	default	already matched (verified check.py MATCH)
+0061cc80	100.0	0	0	/O2 /Gy /EHsc	already matched (verified check.py MATCH)
+0065a900	100.0	0	0	default	already matched (verified check.py MATCH)
+0065ef90	100.0	0	0	default	already matched (verified check.py MATCH)
+00674280	100.0	0	0	default	already matched (verified check.py MATCH)
+00674390	100.0	0	0	default	already matched (verified check.py MATCH)
+006928f0	100.0	0	0	default	MATCH now: another agent matched this file concurrently (verified check.py MATCH)
+006a20d0	14.3	200	7	default	partial: ternary, swapped-order and if-else pointer forms (sinks) no gain; original keeps puVar2 in ecx, ours in esi (push esi)
+006a5b70	30.5	200	6	default	partial: original keeps a redundant p==0 compare after the flags or; volatile/ternary/nested forms no gain
+006f4e00	8.5	60	2	default	partial: original calls through esi (loaded before the first call) and returns float via cvtpd2ps in xmm0; ours x87 fild/fstp; not retried
+00711e10	100.0	0	0	default	already matched; real size 88 (TSV says 59)
+00712140	71.2	300	6	default	partial: file was changed by another agent meanwhile (now 71.2); my 6 return-shape variants gave no gain on it
+007a11a0	100.0	0	0	default	already matched (verified check.py MATCH)

@@ -1,0 +1,19 @@
+00753550	16.7	0	2	default	partial: global loaded as cmp [g],0 not mov ecx,[g]; test; no change found
+0075a360	100.0	0	0	default	already matched, not touched
+00778660	23.3	0	2	default	partial: field-load order/register (edx ctx, esi saved) not reached; variants equal
+00787410	100.0	0	0	default	already matched, not touched
+00797810	100.0	0	0	default	already matched, not touched
+007a9780	100.0	0	0	default	already matched, not touched
+007a97a0	100.0	0	0	default	already matched, not touched
+007a97c0	100.0	0	0	default	already matched, not touched
+007d0d10	100.0	0	0	default	already matched, not touched
+007d54a0	18.8	0	1	default	partial: original keeps arg slot in esi and uses it for &param; not changed
+00867060	100.0	0	0	default	already matched, not touched
+00867080	100.0	0	0	default	already matched, not touched
+00988fba	17.9	0	5	/O1 /Oy- /hotpatch /Gy	partial: flags /O1 /Oy- /hotpatch /Gy (mov edi,edi prologue); novtable variants produce no symbol
+00b74c5f	48.4	0	3	default	partial: shared ret/jmp layout; early-return and r-var forms scored 20-26; original kept
+00b755d5	100.0	0	5	/O1 /Oy- /Gy	MATCH: /O1 /Oy- /Gy frame plus early `if (r<0) return 0;` return
+00b76514	100.0	0	0	default	already matched, not touched
+00b7fbcb	100.0	0	0	default	already matched, not touched
+00b7fca8	100.0	0	0	default	already matched, not touched
+00b7fd7f	100.0	0	0	default	already matched, not touched

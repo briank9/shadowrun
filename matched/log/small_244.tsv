@@ -1,0 +1,20 @@
+004051b0	100.0	0	0	default	already matched (verified check.py MATCH)
+0040aa90	100.0	0	0	default	already matched (verified check.py MATCH)
+0040b570	100.0	0	0	default	already matched (verified check.py MATCH)
+0040e6d0	100.0	0	0	default	already matched (verified check.py MATCH)
+00410210	100.0	0	0	/O2 /Gy	already matched (verified check.py MATCH)
+00430330	100.0	0	0	default	already matched (verified check.py MATCH)
+004356a0	100.0	0	0	default	already matched (verified check.py MATCH)
+0043a5c0	100.0	0	0	default	already matched (verified check.py MATCH)
+0043c9f0	100.0	0	0	default	already matched (verified check.py MATCH)
+00467e20	100.0	0	0	default	already matched (verified check.py MATCH)
+00468f20	100.0	600	4	default	MATCH: `wchar_t* q = p;` before wcsnlen(q,...), _wcsupr_s(p, n+1) (sink found it); file set read-only
+0046df80	3.3	300	8	default	partial: original builds int[3] with push ecx / push 4 / push eax before the GetSub call; ours sub esp,12 (61 vs 49 bytes). /O1, /O2 /Oy-, /O2 /GS-, /Od, /Os, statement orders, init-list and struct forms tried; no gain
+00485b70	100.0	0	0	default	already matched (verified check.py MATCH)
+0048fbc0	100.0	0	0	default	already matched (verified check.py MATCH)
+004a3b20	46.9	200	6	/O2 /Oy- /Gy	partial: original tests obj with cmp [ebp-4],0 (memory compare) then reloads; ~6 volatile/order variants, no gain
+004a3ba0	24.5	300	7	/O2 /Oy- /Gy	partial: declaring obj before me moved 10.2 -> 24.5 (kept); frame still differs (original sub esp,8 with this at [ebp-8])
+004a3d40	10.2	60	2	/O2 /Oy- /Gy	partial: same frame as vf0B; the swap edit does not apply (different source text), not retried further
+004b8580	3.3	60	2	default	partial: same push-built array frame as 0046df80; sister variants not separately retried
+0052f4a0	100.0	0	0	default	already matched (verified check.py MATCH)
+00546280	63.3	300	10	default	partial: table pointer loaded before the null test (tfirst) 32.7 -> 63.3 (kept); the v-in-eax vs edx choice remains; 2nd-round variants no gain

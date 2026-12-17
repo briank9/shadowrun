@@ -1,4 +1,4 @@
-// STATUS: 2.0% original saves esi and edi, loads the vtable before the arg pushes, shares one epilogue
+// STATUS: 20.0% original loads the vptr into edi before the arg pushes and keeps p in eax (vf4(p[1],p[3],e+8)); ours reloads p into edx
 struct XEvent {
   int f0;
   int type;     // +0x04
@@ -17,11 +17,13 @@ struct CSRBaseLobby {
 
 // FUNCTION: 00409fb0
 int CSRBaseLobby::vf01(XEvent* e) {
-  if (e->type != 0xe)
-    return 0;
-  int* p = e->inner;
-  if (p[0] != 2)
-    return 0;
-  char* c = (char*)e + 8;
-  return vf4(p[1], p[3], c);
+  int r = 0;
+  if (e->type == 0xe) {
+    int* p = e->inner;
+    if (p[0] == 2) {
+      char* c = (char*)e + 8;
+      r = vf4(p[1], p[3], c);
+    }
+  }
+  return r;
 }

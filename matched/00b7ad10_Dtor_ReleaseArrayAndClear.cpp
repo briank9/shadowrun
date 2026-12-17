@@ -1,4 +1,4 @@
-// STATUS: 45.0% original keeps a zero in ebp for all tests and reloads data each loop pass; ours differs in prologue order
+// STATUS: 58.1% offset-based loop (data reloaded + int off) matches the reload; still differs: zero kept in ebp and 1-byte frame/prologue order
 struct Elem {
   void ReleaseAndClear3();
 };
@@ -17,11 +17,11 @@ void Arr::Dtor_ReleaseArrayAndClear() {
   if (data != 0) {
     int i = 0;
     if (0 < count) {
-      char* p = data;
+      int off = 0;
       do {
-        ((Elem*)p)->ReleaseAndClear3();
+        ((Elem*)(data + off))->ReleaseAndClear3();
         i = i + 1;
-        p = p + 12;
+        off = off + 12;
       } while (i < count);
     }
     SafeFree_Object(data);

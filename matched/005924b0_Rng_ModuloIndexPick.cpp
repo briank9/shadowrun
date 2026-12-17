@@ -1,4 +1,4 @@
-// STATUS: 28.8% zero-divisor branch uses a constant zero register (ecx) where the original keeps it in esi; esi save missing
+// STATUS: 37.3% zero-divisor branch uses a constant zero register (ecx) where the original keeps it in esi; esi save missing
 int Rand_NextWord();
 
 struct RngPool {
@@ -13,12 +13,13 @@ struct RngPool {
 void RngPool::Pick() {
     int n = lo;
     int d = 0;
-    if (n == 0) {
-        int r = Rand_NextWord();
-        Pool_AllocFreeSlot(r % d);
+    if (n != 0) {
+        d = (hi - n) >> 2;
+    } else {
+        int r0 = Rand_NextWord();
+        Pool_AllocFreeSlot(r0 % d);
         return;
     }
-    d = (hi - n) >> 2;
     int r = Rand_NextWord();
     Pool_AllocFreeSlot(r % d);
 }

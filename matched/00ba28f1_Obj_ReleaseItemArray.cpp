@@ -1,5 +1,6 @@
-// STATUS: 29.7% first block uses cmp [esi+0xc],0 where the original does mov ecx,[esi+0xc]; test ecx,ecx; loop part matches
+// STATUS: 33.8% first block (items test) still uses a memory compare path vs the original mov ecx,[esi+0xc]; test ecx,ecx; _ReadWriteBarrier after the if keeps the loop part matching
 // FLAGS: /O1 /Gy
+#include <intrin.h>
 
 void __stdcall Dtor_ResetArrayOrHandle(int kind);
 void __stdcall Variant_ResetHandle(int item);
@@ -16,9 +17,11 @@ struct ItemArray {
 void __stdcall Obj_ReleaseItemArray(ItemArray* p)
 {
     if ((p->flags & 1) == 0) {
-        if (p->items != 0) {
+        int it = p->items;
+        if (it != 0) {
             Dtor_ResetArrayOrHandle(3);
         }
+        _ReadWriteBarrier();
     } else {
         int off = 0;
         int i = 0;

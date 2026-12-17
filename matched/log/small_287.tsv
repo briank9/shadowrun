@@ -1,0 +1,18 @@
+0065ef90	100.0	0	0	default	already matched, not touched
+00674280	100.0	0	0	default	already matched, not touched
+00674390	100.0	0	0	default	already matched, not touched
+006928f0	100.0	61	6	default	tmp declared at function scope (not inside the if): blocks the else tail jump; unset local, no this store
+006a20d0	14.3	0	3	default	no change: pointers kept in esi/edx by compiler, original uses only ecx/eax; int-pointer and ternary/if-else forms scored <=23
+006a5b70	30.5	0	2	default	no change: restructured variant scored 20.3 (worse), original kept
+006f4e00	8.5	0	0	default	unresolved: original returns float in xmm0 (cvtpd2ps) and loads fn ptr into esi; x87 return kept
+00711e10	100.0	0	0	default	already matched, not touched
+00712140	71.2	0	5	default	null return split into two blocks (int_split form); bool form and merged form lower
+007a11a0	100.0	0	0	default	already matched, not touched
+007be830	100.0	0	0	default	already matched, not touched
+0093ff00	100.0	0	0	default	already matched, not touched
+00959be0	100.0	0	0	default	already matched, not touched
+00b75776	100.0	0	0	default	already matched, not touched
+00b77898	100.0	0	0	default	already matched, not touched
+00b7ad10	45.0	0	4	default	no change: offset/index loop forms scored 41.9
+00b80311	100.0	0	0	default	already matched, not touched
+00b856c8	100.0	0	0	default	already matched, not touched

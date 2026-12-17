@@ -1,0 +1,20 @@
+00b74a59	18.5	0	0	/O2 /Gy	eax=this and ebx=dest register inputs; register-ABI static helper not reproduced; InitTag14 target masked
+00b76ecb	46.3	0	0	/O1 /Gy	obj local compared from memory instead of loaded into ecx first
+00b773e6	100.0	0	0	/O1 /Gy	matched
+00b8085c	100.0	0	0	/O1 /Gy	matched
+00b81691	25.9	0	0	/O1 /Gy	global load order and return path differ
+00b81704	100.0	0	0	/O1 /Gy	matched
+00b896dc	32.2	0	0	/O1 /Oy- /GS- /Gy	rec3 auto-generated caller draft; caller-specific logic still differs
+00b8c95b	100.0	0	0	/O1 /Gy	matched
+00b90c4e	100.0	0	0	/O1 /Gy	matched
+00b97252	100.0	0	0	/O1 /Gy	matched
+00b98f02	85.2	0	0	/O1 /Gy	ret path: original jl to shared xor eax; tried early return 0 (83.3, not kept)
+00b9e068	79.6	0	0	/O1 /Gy	original keeps this in edi and loads *p as push operands; variants did not improve
+00ba0b88	100.0	0	0	/O1 /Gy	matched
+00ba4aa0	100.0	0	0	/O1 /Gy	matched
+00ba7795	100.0	0	0	/O1 /Gy	matched
+00ba8d5a	100.0	0	0	/O1 /Gy	matched
+00baf247	100.0	0	0	/O1 /Gy	matched
+00bb0846	100.0	0	0	/O1 /Gy /Gz	matched
+00bc4540	63.0	0	0	/O1 /Gy	vtable literal stores and tag push from global; flag-test variant did not improve
+00408db0	100.0	0	0	default	matched

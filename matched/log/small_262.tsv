@@ -1,0 +1,20 @@
+00bd80c0	4.2	0	0	default	hand-written CRT asm (__allmul), skipped; partial file left unchanged
+0041f110	100.0	0	0	/O2 /Gy	matched
+00429e30	100.0	0	0	default	matched
+0042e410	100.0	0	0	default	matched
+0042e560	100.0	0	0	default	matched
+004637b0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	matched
+00487ba0	100.0	0	0	/O2 /Gy /arch:SSE2	matched
+00488590	100.0	0	0	/O2 /Gy /arch:SSE2	matched
+0049b970	67.9	0	0	/O2 /Gy	third field: original keeps field pointer in ecx and loads *p3 after test; ours folds into eax
+004a2b30	85.7	0	0	/O2 /Gy	early-return low byte: original xor al,al, ours and eax,0xffffff00
+004a2db0	100.0	0	0	default	matched
+004a99c0	100.0	0	0	default	matched
+004ae120	100.0	0	0	default	matched
+004b8260	100.0	0	0	default	matched
+004e9bd0	100.0	0	0	default	matched
+00505f20	100.0	0	0	default	matched
+0055c970	100.0	0	0	default	matched
+0056e090	100.0	0	0	default	matched
+0058dee0	12.7	0	0	default	copies 16-byte records backward; ours keeps loop vars in ebx/edi/edx, original esi/ecx/eax
+0059fab0	25.9	0	0	/O2 /Gy	loop register choice differs (edi temp, ecx bound); x87 float copy matches

@@ -1,7 +1,7 @@
-// STATUS: 55.4% helper Rec_InitTag7F9Zeroed takes buf in eax and &value on the stack with ret 4 in the original (ours: cdecl pop ecx); float result via x87
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 
-static __declspec(noinline) void Rec_InitTag7F9Zeroed(float* out, unsigned int* buf)
+static __declspec(noinline) void __stdcall Rec_InitTag7F9Zeroed(float* out, unsigned int* buf)
 {
     buf[0] = 0;
     buf[1] = 0;

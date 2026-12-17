@@ -1,0 +1,20 @@
+00b774af	100.0	0	0	/O1 /Gy /Oy-	matched
+00b77ca5	100.0	0	0	/O1 /Gy /Oy-	matched
+00b7891e	100.0	0	0	/O1 /Gy	matched
+00b78df5	100.0	0	0	/O1 /Gy	matched
+00b7b7da	40.8	0	0	/O1 /Gy /Oy-	original passes buffer in eax with ebx = local base; register-ABI callee not reproduced
+00b7b80b	40.8	0	0	/O1 /Gy /Oy-	original passes buffer in eax with 0x3c frame; register-ABI callee not reproduced
+00b7e5a6	46.9	0	0	/O1 /Gy /Oy- /GS-	first callee gets eax=&local and ebx=&param; ours has no register inputs
+00b81879	100.0	0	0	/O1 /Oy- /Gy	matched
+00b83172	100.0	0	0	/O1 /Oy- /Gy	matched
+00b91b03	100.0	0	0	/O1 /Gy /Oy-	matched
+00b976b7	100.0	0	0	default	matched
+00b9e925	100.0	0	0	/O1 /Gy	matched
+00ba0e7f	100.0	0	0	/O1 /Gy	matched
+00ba1eca	42.9	0	0	/O1 /Oy- /Gy /GS-	original takes buf in eax, &r in ebx, x on stack; ours puts r in a param slot
+00ba47f8	100.0	0	0	/O1 /Gy	matched
+00ba5344	100.0	0	0	/O1 /Gy	matched
+00bc2ed0	100.0	0	0	default	matched
+00402f00	100.0	0	0	default	matched
+00409790	44.0	0	0	/O1 /Gy	original tail-jumps Spinner_Forward1 after storing e to its stack arg; ours calls it
+00409fb0	20.0	0	0	default	original loads vptr into edi before arg pushes and keeps p in eax; ours reloads p

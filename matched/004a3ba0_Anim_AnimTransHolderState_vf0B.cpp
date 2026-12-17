@@ -1,4 +1,4 @@
-// STATUS: 10.2% frame: ours keeps this in a 4-byte push slot, original has sub esp,8 with this and obj; the same volatile recipe gave 46.9% on vf04
+// STATUS: 24.5% frame: original sub esp,8 with this at [ebp-8] and obj at [ebp-4]; declaring obj before me gave the best frame so far, still the push-slot/compare shape differs
 // FLAGS: /O2 /Oy- /Gy
 struct Obj {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -19,8 +19,8 @@ struct AnimTransHolderState {
 
 // FUNCTION: 004a3ba0
 float Anim::AnimTransHolderState::vf0B() {
+  Obj* volatile o = this->obj;
   Anim::AnimTransHolderState* volatile me = this;
-  Obj* volatile o = me->obj;
   if (o)
     return o->s14();
   return g_float_default;

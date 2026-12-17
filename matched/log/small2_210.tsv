@@ -1,0 +1,20 @@
+00639c40	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
+00639c80	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
+00639d20	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
+00639d60	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
+00652ce0	25.0	n/a	7	default	partial kept: `this->unset` read as cmp-mem instead of mov cl/test cl; neg/sbb tail vs sete/test chain; 6 return-form variants tried, none better
+0065d5d0	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
+0065e1d0	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
+0065ebe0	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
+00668ef0	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
+00671b90	25.0	n/a	0	default	not source: fnstcw/fldcw control-word guard needs __asm; partial kept unchanged
+00675940	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
+00689970	100.0	n/a	0	default	already matched (file STATUS MATCH; status.tsv value 10.7 was stale); check.py 100 this session
+00690420	69.6	n/a	0	default	partial kept unchanged: vptr store is a literal 0xf3bd5c in the original (not masked, not reproducible); xor edx hoist differs
+006b9f90	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
+0070cae0	71.4	n/a	3	default	barrier in both return paths (9 variants sunk); 60.3 before; remaining diff is the literal-compare bytes
+007145e0	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
+0072a1c0	17.9	n/a	10	default	partial kept: global test folded to cmp [mem],0 (original mov ecx,[g]; test); int-local/bool/ref forms and /O2 /Oy- (47.4 but ebp frame) tried, none kept
+00735830	1.8	n/a	0	default	partial kept, not attempted in depth: original computes (last-last)>>2 via a second read of last (sar/lea 4*n) and has a jle guard; current file is a guess
+00744940	37.5	n/a	3	default	partial kept: branch-local calls and locals copies of a/b tried; a/b loads stay hoisted above the test (original loads them inside each branch)
+007449a0	37.5	n/a	0	default	unchanged prior partial; same shape as 00744940 (branch-local loads), fix not carried over

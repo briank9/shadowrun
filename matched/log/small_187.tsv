@@ -1,0 +1,16 @@
+008c5350	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
+008da200	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
+00947130	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
+00988c1f	1.9	n/a	2	default	partial kept (prior, 1.9%): static register-ABI variant (a=eax b=ecx n=stack ret 4) gave 0-1.7%, reverted; not reproduced
+00988c9a	100.0	n/a	4	/O1 /Gy /EHsc /arch:SSE2	list walk: `p=&g; while(p->next!=0){n=p->next; if(n==this) goto found; p=n;} if(p->next==this){found: p->next=this->next;}`; default flags 42.1%
+00989edc	100.0	n/a	2	/O1 /Gy /EHsc /arch:SSE2	rotated loop `if(p<end) do{ f=*p; if(f) f(); p++; } while(p<end);`; default flags 18.9%
+00b74c15	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
+00b74d47	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
+00b78437	100.0	n/a	5	default	`unsigned a=p+4; hp=(Holder*)(p ? a : 0);` keeps lea before sbb; the masked-and form stays at 86.1%
+00b7e0dd	41.7	n/a	1	default	partial kept: this arrives in eax, helpers take eax/ebx/edi register args (needs same-file register-ABI callers); not reproduced
+00b80b87	100.0	n/a	3	/O1 /Gy /EHsc /arch:SSE2	h stays a stack param (pushed straight from memory) under /O1; default flags 31.6%
+00b82328	100.0	n/a	4	/O1 /Gy /EHsc /arch:SSE2	`Table* old=owned; if(old!=0){old->ClearEntries(); SafeFree_Object(old);} owned=p;`; default flags 72.9% (store tail duplicated)
+00b86635	100.0	n/a	4	/O1 /Gy /EHsc /arch:SSE2	`void* cs=&g_1988688;` used for Enter/Leave keeps the CS address in esi; default flags 51.4%
+00b869f0	100.0	n/a	16	/O1 /Gy (file FLAGS)	check.py 100 now: file was changed on disk during this batch (int return, MATCH; was bool 97.2%); my bool-return variants all stayed at 97.2
+00b88240	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
+00b8dec0	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
