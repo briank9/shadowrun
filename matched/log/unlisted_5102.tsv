@@ -1,0 +1,5 @@
+00557410	100.0	120	1	default	table[index] with fallback to the global owner table when zero
+00586a90	100.0	1	0	default	pre-existing match, verified now
+0058cae0	100.0	1	0	default	pre-existing match, verified now
+00590ba0	100.0	1	0	default	pre-existing match, verified now
+0057dae0	100.0	120	1	default	ctor_dtor adapted from sister 00959010 (slot change: u16 at +0x60)

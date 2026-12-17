@@ -1,0 +1,5 @@
+00428df0	100.0	1	0	default	pre-existing match, verified now
+0043f360	100.0	60	1	default	thiscall: Imp(*this, arg) through IAT, ret 4 returns the call result (sister 00ae28a0 not needed)
+00444b60	100.0	1	0	default	pre-existing match, verified now
+00447f20	100.0	1	0	default	pre-existing match, verified now
+00448480	100.0	1	0	default	pre-existing match, verified now

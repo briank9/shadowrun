@@ -1,0 +1,5 @@
+00b99cd5	100.0	0	1	default	two-field init from a node, returns this
+00b9ad6c	100.0	0	2	/O1 /Gy	index store + table clear, /O1 /Gy
+00b9fd24	100.0	0	1	/O1 /Gy	InterlockedIncrement(p+0x10), /O1 /Gy
+00b9fe63	100.0	0	1	/O1 /Gy	existing matched file, verified
+00ba0efa	100.0	0	1	/O1 /Gy	InterlockedIncrement(p+4), /O1 /Gy

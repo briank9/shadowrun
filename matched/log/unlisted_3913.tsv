@@ -1,0 +1,5 @@
+0063ee50	100.0	0	1	default	five zeroed dwords, thiscall
+00660e30	100.0	0	1	default	element address, 0x458-byte records at +0x58
+00663620	100.0	0	1	default	existing matched file, verified
+0066a780	100.0	0	1	default	cdecl unsigned pointer min (jb form)
+0066b240	100.0	0	4	default	pair copy-out; restrict destination (twin of 00439a80)

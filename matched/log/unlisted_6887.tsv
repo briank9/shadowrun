@@ -1,0 +1,5 @@
+00b4ba00	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+00b4bfb0	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+00b4c020	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+00b4ee00	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+00b4e760	100.0	0	3	(default)	new file: IAT call + thiscall + cdecl chain; `void Do` (returning 0 added xor eax)

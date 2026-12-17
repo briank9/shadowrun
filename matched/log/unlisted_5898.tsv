@@ -1,0 +1,5 @@
+0059a930	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+005b2770	100.0	200	3	(default)	int return: float +0x50 + double +0x60 vs global double +0x30 (int, not bool)
+005d1cb0	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+006406e0	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+00646380	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made

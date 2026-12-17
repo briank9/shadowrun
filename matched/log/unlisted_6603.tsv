@@ -1,0 +1,5 @@
+005f3270	100.0	0	0		already matched (matched/005f3270_FUN_005f3270.cpp)
+005f7770	100.0	60	1		written from scratch: highest set bit of 5-bit field at +0x20 returned as 1<<bit
+005fbb40	100.0	0	0		already matched (matched/005fbb40_FUN_005fbb40.cpp)
+00603000	100.0	0	0		already matched (matched/00603000_FUN_00603000.cpp)
+0060c580	100.0	0	0		already matched (matched/0060c580_Havok_FUN_0060c580.cpp)

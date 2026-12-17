@@ -1,0 +1,5 @@
+009b71c0	100.0	0	0	default	already matched (009b71c0_Wwise_FUN_009b71c0.cpp), check.py MATCH
+009b71e0	100.0	0	0	default	already matched (009b71e0_Wwise_FUN_009b71e0.cpp), check.py MATCH
+009b7200	100.0	0	0	default	already matched (009b7200_Wwise_FUN_009b7200.cpp), check.py MATCH
+009c1300	60.9	100	12	default	pow(10, x*0.05): tail jmp to import thunk; orig loads 10.0 before x (order not reproduced; default and /MD flags same)
+009c5130	100.0	0	0	default	already matched (009c5130_Wwise_FUN_009c5130.cpp), check.py MATCH

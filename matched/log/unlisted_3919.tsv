@@ -1,0 +1,5 @@
+007516a0	100.0	0	1	default	double field store, ret 8
+007516c0	100.0	0	1	default	bool flag toggle, returns new value
+007530e0	100.0	0	1	default	stdcall add into field, unused third arg
+00759df0	100.0	0	1	default	existing matched file, verified
+00770a60	100.0	0	1	default	double field store at +0x1e0

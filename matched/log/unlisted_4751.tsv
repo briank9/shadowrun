@@ -1,0 +1,5 @@
+0068ca60	100.0	40	1	default	new file: 10-byte pack(2) struct returned via hidden pointer (movq + mov word)
+0069d860	100.0	0	0	default	already matched, check.py MATCH
+0069d880	100.0	0	0	default	already matched, check.py MATCH
+0069ef00	100.0	0	0	default	already matched, check.py MATCH
+0069ef40	100.0	0	0	default	already matched, check.py MATCH

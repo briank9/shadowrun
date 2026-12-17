@@ -1,0 +1,5 @@
+009904a0	100.0	1	0	default	pre-existing match, verified now
+009a7140	100.0	120	1	default	shift upper pair to lower, zero upper pair (unsigned locals)
+009adec0	100.0	120	1	default	store u16 at +0xd4 then call a stub; stdcall-free callee declared, call masked
+009b2c60	100.0	60	1	/O2 /Gy /EHsc	cdecl float->double forward through an imported double function (x87)
+009b2d50	100.0	1	0	default	pre-existing match, verified now

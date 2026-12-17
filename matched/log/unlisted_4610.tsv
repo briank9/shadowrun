@@ -1,0 +1,5 @@
+0040ac40	100.0	0	0		already matched (matched/0040ac40_FUN_0040ac40.cpp)
+0040acb0	100.0	0	0		already matched (matched/0040acb0_FUN_0040acb0.cpp)
+0040b380	15.6	300	6		dtor: vptr store, base dtor call, global clear. Original has no frame; ours keeps this in esi and adds mov ecx,esi (partial)
+0040cd90	15.6	120	1		same dtor shape as 0040b380 (partial)
+0040d2b0	100.0	0	0		already matched (matched/0040d2b0_FUN_0040d2b0.cpp)

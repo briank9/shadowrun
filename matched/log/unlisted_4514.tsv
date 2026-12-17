@@ -1,0 +1,5 @@
+00aab8f0	100.0	240	3	default	block element address (index<<5 + base)*4 + 0xa8; field offsets via pad fixes
+00ab90c0	90.0	600	12	default	PARTIAL: *out = key==v; original keeps out in eax (key register reused), sete in cl; ours puts out in edx. 40+ register-order variants (sink) did not move it
+00ac2fd0	100.0	1	0	default	pre-existing match, verified now
+00accd60	100.0	1	0	default	pre-existing match, verified now
+00ad1be0	100.0	300	3	default	register-ABI: static __declspec(noinline) Pick(c,a) with in-file caller Use_00ad1be0 (eax/ecx convention needs the caller)

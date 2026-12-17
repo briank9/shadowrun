@@ -1,0 +1,5 @@
+005f8710	100.0	0	0	default	already matched (auto-matcher)
+00602010	100.0	0	0	default	already matched (auto-matcher)
+00602670	100.0	0	0	default	already matched (auto-matcher)
+00602850	66.7	0	8	default	PARTIAL: tail h - 1 - (mask>>1) folded by cl; original uses or ecx,-1/sub/add
+00608dc0	100.0	0	3	default	float Sub returning this (FB* return keeps eax=this)

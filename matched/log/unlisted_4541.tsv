@@ -1,0 +1,5 @@
+00505eb0	52.4	900	16	default	PARTIAL: *out = base + index*48 (lea 3x, shl 4); original puts the element in edx and out in eax; ours reuses eax; register-role variants only reached 52.4
+00513e90	100.0	60	1	default	adapted from sister 008dc0a0: field at +0x1c
+00534820	100.0	1	0	default	pre-existing match, verified now
+005308b0	100.0	60	1	default	adapted from sister 005308d0: vtable slot 0x48
+005377e0	100.0	120	1	default	rewritten by mistake: this file already existed at 100 and was overwritten; new version matches (original content not recovered, see report)

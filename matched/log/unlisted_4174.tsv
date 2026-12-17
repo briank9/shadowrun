@@ -1,0 +1,5 @@
+00aacd20	100.0	240	4	/O2 /Gy /EHsc	float FLT_EPSILON stored in a non-polymorphic base ctor, derived ctor sets vptr after it
+00aaf080	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+00ab3920	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+00ab3990	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+00ab75b0	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made

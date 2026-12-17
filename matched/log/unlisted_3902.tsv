@@ -1,0 +1,5 @@
+00485c00	100.0	0	1	default	existing matched file, verified
+00489050	100.0	0	1	default	table lookup &g[id & 0xfff], 8-byte entries
+0048b2b0	100.0	0	3	default	import call on a copy of *p, & 1 (local copy needed for register choice)
+00497ae0	100.0	0	3	default	__stdcall unsigned x / 327680u
+00497e70	100.0	0	1	default	twin of 00497ae0

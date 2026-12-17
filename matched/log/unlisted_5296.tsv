@@ -1,0 +1,5 @@
+00b25ac0	100.0	0	0	default	already matched (auto-matcher)
+00b26150	100.0	0	2	default	TlsGetValue wrapper, thiscall DestroyPool(a<<4,b) (other callee)
+00b43f80	100.0	0	0	default	already matched (auto-matcher)
+00b48e40	100.0	0	2	default	TlsGetValue wrapper, a<<6 variant
+00b4f5c0	100.0	0	0	default	already matched (auto-matcher)

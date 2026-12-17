@@ -1,0 +1,5 @@
+009d3770	100.0	0	0	default	already matched (auto-matcher)
+009d5070	100.0	0	0	default	already matched (auto-matcher)
+009d8290	100.0	0	0	default	already matched (auto-matcher)
+009de730	100.0	0	2	default	Wwise zero struct, returns this
+00a430e0	100.0	0	2	default	TlsGetValue wrapper, thiscall DestroyPool(a<<4,b)

@@ -1,0 +1,5 @@
+007a61c0	100.0	0	0	default	already matched file (auto-matcher/sister), re-verified with check.py
+007aa870	9.1	0	4	default	partial: float returned in xmm0 (movss xmm0,[esp]); cl 14 returns float in st0
+007aa8d0	100.0	0	1	default	hand-written from scratch (sister/shape), check.py verified
+007c2850	100.0	0	0	default	already matched file (auto-matcher/sister), re-verified with check.py
+007cdb70	100.0	0	2	default	hand-written from scratch (sister/shape), check.py verified

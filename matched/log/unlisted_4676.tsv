@@ -1,0 +1,5 @@
+00bc8950	9.1	0	1	default	partial: same bytes as 007aa870; float returned in xmm0
+00bcca40	100.0	0	0	default	already matched file (auto-matcher/sister), re-verified with check.py
+00bcfb70	100.0	0	1	default	hand-written from scratch (sister/shape), check.py verified
+00bcfd20	100.0	0	1	default	hand-written from scratch (sister/shape), check.py verified
+00bd5ad0	100.0	0	0	default	already matched file (auto-matcher/sister), re-verified with check.py

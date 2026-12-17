@@ -1,0 +1,5 @@
+00a96530	100.0	0	0		already matched (matched/00a96530_Havok_FUN_00a96530.cpp)
+00aa0150	100.0	90	2		written from scratch: return field+4 else tail-call Destroy on field+0xc
+00aa3df0	100.0	60	1		written from scratch: row address table lookup, signed char index
+00aa3e10	100.0	0	0		already matched (matched/00aa3e10_Havok_FUN_00aa3e10.cpp)
+00aaa4b0	100.0	0	0		already matched (matched/00aaa4b0_Havok_FUN_00aaa4b0.cpp)

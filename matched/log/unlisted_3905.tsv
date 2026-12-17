@@ -1,0 +1,5 @@
+004f5ff0	100.0	0	1	default	existing matched file, verified
+004f60a0	100.0	0	1	default	store byte into global table indexed by *p
+00504250	100.0	0	1	default	thiscall 2-index element address, ret 8
+005045b0	100.0	0	3	default	intrusive push: count first, then link and set head
+00504f70	100.0	0	1	default	existing matched file, verified

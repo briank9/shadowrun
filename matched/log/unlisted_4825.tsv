@@ -1,0 +1,5 @@
+009e1300	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+00a4d610	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+00a4d810	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+009d37f0	23.1	0	6	(default)	partial (Wwise): bit merge; original loads the arg first, ours loads the field first; 6 orderings tried
+00a10f00	39.3	0	6	(default)	partial (Wwise): original is mulss by 1000.0f then cvttss2si; fp:precise promotes to double here (cvtps2pd); fp:fast gives x87

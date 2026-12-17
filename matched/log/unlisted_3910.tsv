@@ -1,0 +1,5 @@
+00609b40	100.0	0	1	default	twin of 00504250
+00609b80	100.0	0	1	default	twin of 00504250
+00609ba0	100.0	0	1	default	twin of 00504250
+0060c2a0	100.0	0	1	default	float read at base + (i<<7) + 0x20
+0060e460	100.0	0	1	default	existing matched file (Havok), verified

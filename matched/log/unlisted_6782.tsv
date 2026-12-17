@@ -1,0 +1,5 @@
+004efdf0	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+004f46d0	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+0050b2b0	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+0050b3a0	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+00532700	100.0	0	6	(default)	new file: tree lower_bound; do-while loop with early exit `if (isNil) { *out = cand; return; }`; if-first form gave 82%

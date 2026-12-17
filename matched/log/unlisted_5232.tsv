@@ -1,0 +1,5 @@
+006da9e0	100.0	0	0	default	already matched (auto-matcher)
+006ecaf0	100.0	0	0	default	already matched (auto-matcher)
+006f5220	100.0	0	2	default	8-byte pair swap, plain struct copy
+006f5860	100.0	0	1	default	twin of 006f5220 (same bytes)
+006f7a80	100.0	0	0	default	already matched (auto-matcher)

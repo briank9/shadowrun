@@ -1,0 +1,5 @@
+00adde60	100.0	60	1	(default)	thiscall returns this; tag=3 word then word/dword/dword copy from arg
+00b1ddd0	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+00b1de00	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+00b27e20	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+00b27e50	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made

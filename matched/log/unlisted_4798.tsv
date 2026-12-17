@@ -1,0 +1,5 @@
+005fd540	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+0060ac10	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+00618920	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+00610b30	12.0	0	14	(default)	partial: compiler folds x+x,x+x,|3 into lea (4*x+3); original keeps shl/add/add/or with this in eax; 8 variants tried
+0062d300	100.0	0	5	(default)	new file: divisor is 48 (not 12) on (this->next - this - 16)

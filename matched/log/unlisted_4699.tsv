@@ -1,0 +1,5 @@
+007cbfb0	100.0	0	0		already matched (matched/007cbfb0_FUN_007cbfb0.cpp)
+007d1750	100.0	0	0		already matched (matched/007d1750_FUN_007d1750.cpp)
+0082d220	100.0	60	1		written from scratch: thiscall tail-calls vslot 0x190 of arg with this->f5c replacing the arg
+00854830	100.0	0	0		already matched (matched/00854830_FUN_00854830.cpp)
+008628b0	100.0	60	1		written from scratch: stdcall helper(f4,f8,&out) returns out

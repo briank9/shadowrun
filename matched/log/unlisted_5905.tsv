@@ -1,0 +1,5 @@
+00924800	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+00924890	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+00925750	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+009259f0	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+009396c0	76.3	600	10	(default)	ctor: global counter into id, flag=0, vptr, then zeroes at +0x30/+0x34 (partial, global store order)

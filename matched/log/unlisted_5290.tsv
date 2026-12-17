@@ -1,0 +1,5 @@
+00a5a8c0	100.0	0	0	default	already matched (auto-matcher)
+00a705d0	100.0	0	4	/O2 /Gy /EHsc	x87 ctor: fld1 dead store kept by intermediate base
+00a71f90	12.1	0	3	default	PARTIAL: null-checked 2nd-base conversion of this not reproduced
+00a73b30	100.0	0	0	default	already matched (auto-matcher)
+00a76360	100.0	0	0	default	already matched (auto-matcher)

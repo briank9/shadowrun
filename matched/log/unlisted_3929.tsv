@@ -1,0 +1,5 @@
+009873d0	100.0	0	1	default	existing matched file, verified
+0098dc10	5.9	0	8	default	partial: Wwise equality, esi/edx register choice not reproduced (sink of 14 variants)
+00990450	100.0	0	1	default	stdcall wrapper forwarding (a, 0xb, 0)
+009a9930	100.0	0	8	/O1 /Gy	Wwise reset: volatile word store, byte copied to register, returns this, /O1 /Gy
+009b3170	100.0	0	1	default	conditional byte store through sub-object pointer

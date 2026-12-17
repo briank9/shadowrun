@@ -1,0 +1,5 @@
+00bdca10	100.0	60	1		written from scratch: thiscall forwarder pushing (this,a,b) to cdecl callee
+00be1a20	0.0	0	0		not written: entry takes eax (add [eax],-0x10 on the arg object) before forwarding call through [ecx+4]; register-ABI input unresolved
+00c1ed90	100.0	0	0		already matched (matched/00c1ed90_Havok_FUN_00c1ed90.cpp)
+00e912b0	100.0	0	0		already matched (matched/00e912b0_StaticInit_00e912b0.cpp)
+00e912d0	100.0	0	0		already matched (matched/00e912d0_StaticInit_00e912d0.cpp)

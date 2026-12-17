@@ -1,0 +1,5 @@
+006ec0d0	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+006f5800	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+00729e80	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+006eea00	100.0	0	4	(default)	new file: store f320 first, then d340 = d348 (double copy first gave 60%)
+006eea20	100.0	0	1	(default)	new file: same order for d350 / f324

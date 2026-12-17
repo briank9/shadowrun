@@ -1,0 +1,5 @@
+009a3970	100.0	0	0	default	already matched (009a3970_Wwise_FUN_009a3970.cpp), check.py MATCH
+009a7de0	100.0	0	0	default	already matched (009a7de0_Wwise_FUN_009a7de0.cpp), check.py MATCH
+009a9470	100.0	0	0	default	already matched (009a9470_Wwise_FUN_009a9470.cpp), check.py MATCH
+009a9490	100.0	0	0	default	already matched (009a9490_Wwise_FUN_009a9490.cpp), check.py MATCH
+009aae70	100.0	84	30	/O2 /Gy /fp:fast	new file: float stream read, float local return needs /fp:fast; default flags gave 33-48%

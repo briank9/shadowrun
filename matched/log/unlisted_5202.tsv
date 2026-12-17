@@ -1,0 +1,5 @@
+004c9340	100.0	0	3	default	Set(int): init call, wchar store, bool store (member, not ctor)
+004cdd60	100.0	0	2	default	vcall slot 0xa0 (40) with arg, then this->f120--; cast fn-ptr call
+004e5870	100.0	0	0	default	already matched (auto-matcher)
+004e6870	100.0	0	0	default	already matched (auto-matcher)
+004e7590	100.0	0	0	default	already matched (auto-matcher)

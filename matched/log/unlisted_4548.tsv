@@ -1,0 +1,5 @@
+005eac60	71.4	900	12	default	PARTIAL: out->a/out->b copy + this->b -= 4; the -4 is an in-memory add stored after the copy in the original, ours stores first; needed an unused 2nd param (ret 8)
+005f2de0	100.0	60	1	default	*out = base + index*40
+005f33a0	100.0	1	0	default	pre-existing match, verified now
+005f8a90	100.0	60	1	default	forwards (a+1, 0) to a thiscall on the +8 sub-object
+0060a290	100.0	1	0	default	pre-existing match, verified now

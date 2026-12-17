@@ -1,0 +1,5 @@
+00ab8410	100.0	0	0	/O2 /Gy /EHsc	pre-existing file; check.py re-run, no change made
+00ab8480	100.0	0	0	/O2 /Gy /EHsc	pre-existing file; check.py re-run, no change made
+00abde30	100.0	0	0	/O2 /Gy /EHsc	pre-existing file; check.py re-run, no change made
+00ac3a50	8.8	700	14	/O2 /Gy /EHsc /QIfist	float*double const 256.0 -> short via x87 fistp; /QIfist needed; int result in dead param slot not reproduced (partial)
+00ac8930	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made

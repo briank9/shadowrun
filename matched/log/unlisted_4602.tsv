@@ -1,0 +1,5 @@
+00b70220	100.0	0	0	default	already matched (00b70220_Havok_FUN_00b70220.cpp), check.py MATCH
+00b76084	100.0	60	2	/O1 /Gy	new file: first nonzero of 27 dwords; /O1 gives inc (default /O2 gave add and 30%)
+00b78091	100.0	0	0	default	already matched (00b78091_FUN_00b78091.cpp), check.py MATCH
+00b78136	100.0	0	0	default	already matched (00b78136_FUN_00b78136.cpp), check.py MATCH
+00b7816e	100.0	0	0	default	already matched (00b7816e_FUN_00b7816e.cpp), check.py MATCH

@@ -1,0 +1,5 @@
+00430ba0	100.0	0	1	default	file from another agent (gen_clusters I75), verified
+00438dd0	100.0	0	1	default	existing matched file, verified
+00439a80	100.0	0	4	default	pair copy-out; P* __restrict destination
+00442040	100.0	0	1	default	this += n*0x150, returns this
+00442690	100.0	0	1	default	twin of 00442040

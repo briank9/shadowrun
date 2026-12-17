@@ -1,0 +1,5 @@
+0057d5c0	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+0057d660	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+005981f0	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+005a1240	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+00592280	24.0	0	12	(default)	partial: 5-int wrapper calling F(pair,pair,int); original builds 8-byte temps with sub esp,8; 4 struct forms tried, none matched

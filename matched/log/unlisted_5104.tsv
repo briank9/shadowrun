@@ -1,0 +1,5 @@
+0059f660	100.0	1	0	default	pre-existing match, verified now
+005a4030	80.6	900	11	/O2 /Gy /EHsc	PARTIAL: float a + rand % (b-a) via x87 fild; ours loads b before a and spills to the second arg slot; 16 variants did not change it
+005ad920	100.0	1	0	default	pre-existing match, verified now
+005b0f80	100.0	1	0	default	pre-existing match, verified now
+005c6bd0	100.0	240	3	/O2 /Gy /EHsc	cdecl double copy loop: while (n-- > 0) (found by sink over 15 loop shapes)

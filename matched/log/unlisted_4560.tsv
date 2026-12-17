@@ -1,0 +1,5 @@
+00753160	100.0	60	1		written from scratch: two zero stores at +0x244/+0x248, stdcall
+0078d4b0	100.0	0	0		already matched (matched/0078d4b0_FUN_0078d4b0.cpp)
+00791200	100.0	0	0		already matched (matched/00791200_FUN_00791200.cpp)
+007918b0	100.0	0	0		already matched (matched/007918b0_FUN_007918b0.cpp)
+00791940	100.0	0	0		already matched (matched/00791940_FUN_00791940.cpp)

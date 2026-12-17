@@ -1,0 +1,5 @@
+00ba3f0b	100.0	0	1	default	table lookup with index & 3, stdcall
+00ba4bc0	100.0	0	2	default	null-safe field read returning the pointer on null
+00ba6aa3	100.0	0	2	/O1 /Gy	(x & (x-1)) == 0, stdcall, /O1 /Gy
+00bab063	100.0	0	1	/O1 /Gy	InterlockedIncrement(p+4), /O1 /Gy
+00bab2c6	100.0	0	1	/O1 /Gy	existing matched file, verified

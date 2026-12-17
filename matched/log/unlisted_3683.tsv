@@ -1,0 +1,5 @@
+00436f70	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+0043e710	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+00447c70	100.0	0	1	(default)	new file: returns &items[i], 24-byte elements (lea 3*i, ecx+8*eax)
+004539d0	100.0	0	2	(default)	new file: global ptr null-check with `if (o != 0) return o->f38; return 0;` (other order 43.8%)
+004539f0	100.0	0	2	(default)	new file: same pattern, byte field at +0x3c, null returns 1

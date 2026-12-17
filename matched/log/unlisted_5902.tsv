@@ -1,0 +1,5 @@
+0076e4c0	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+0076e550	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+007916a0	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+007ac690	60.5	700	9	(default)	copy-backward loop of 16-byte {double,float} elements (partial, register roles off)
+0084ccc0	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made

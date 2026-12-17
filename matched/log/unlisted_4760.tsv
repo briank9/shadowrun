@@ -1,0 +1,5 @@
+009c1b10	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+009c1db0	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+009c6f20	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+009c8a20	0.0	0	4	(default)	no file: Wwise ctor with vtable literals 0xf651fc (+0) and 0xf65154 (+0x14) not reproducible via MI class; not matched
+009d72d0	100.0	0	4	(default)	new file: out-pointer form `void Get(P8* out) const`; by-value struct return gave 70.8%

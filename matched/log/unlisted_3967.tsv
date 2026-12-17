@@ -1,0 +1,5 @@
+00e8f110	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	scratch match by this agent: 00e8f110_StaticInit_00e8f110.cpp
+00408e10	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched, verified: 00408e10_FUN_00408e10.cpp
+00408e60	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	scratch match by this agent: 00408e60_FUN_00408e60.cpp
+00408ee0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	scratch match by this agent: 00408ee0_FUN_00408ee0.cpp
+00410570	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched, verified: 00410570_FUN_00410570.cpp

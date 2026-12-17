@@ -1,0 +1,5 @@
+00855260	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+00859700	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+00859720	100.0	0	0	(default)	pre-existing file; check.py re-run, no change made
+00859880	32.0	0	5	(default)	partial: original is a tail jump jmp [vt+0x1c] reusing the incoming arg slot; vcall forms push+call instead; /O1 and /Oy- worse
+008598c0	32.0	0	1	(default)	partial: identical code to 00859880 (same as above)

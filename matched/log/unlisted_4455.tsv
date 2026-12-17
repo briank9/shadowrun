@@ -1,0 +1,5 @@
+00453f70	100.0	1	0	default	pre-existing match, verified now
+00453f90	100.0	60	1	default	int store at +0x1c4 + flag byte at +0x1fd (thiscall setter)
+00453fb0	100.0	1	0	default	pre-existing match, verified now
+00453fd0	100.0	60	1	default	int store at +0x1c8 + flag byte
+00453ff0	100.0	60	1	default	int store at +0x1cc + flag byte

@@ -1,0 +1,5 @@
+007d9e40	100.0	0	0		already matched (matched/007d9e40_FUN_007d9e40.cpp)
+007d9e60	100.0	0	0		already matched (matched/007d9e60_FUN_007d9e60.cpp)
+007e4ea0	100.0	40	1		written from scratch: free this+0x28 with global owner (sister 008dc0a0 shape)
+007eba00	100.0	0	0		already matched (matched/007eba00_FUN_007eba00.cpp)
+00808760	100.0	90	1	/O2 /Gy /EHsc	written from scratch: x87 fdiv of two floats, rounded via float temp, no SSE2
