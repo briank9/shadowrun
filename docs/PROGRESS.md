@@ -1,6 +1,6 @@
 # Matching progress
 
-_Updated 2026-12-17 13:06 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-17 13:07 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
@@ -64,7 +64,7 @@ Recent pace: **1,787 functions/hour** (at this pace the remaining 8,609 would ta
 
 ## Who is working on what
 
-_As of 2026-12-17 18:06 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-17 18:07 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
@@ -80,18 +80,18 @@ _As of 2026-12-17 18:06 UTC (updated with every claim, renew and batch commit; a
 
 | address | function | bytes |
 |---|---|---:|
+| [009daa20](../matched/009daa20_Wwise_FUN_009daa20.cpp) | `Wwise_FUN_009daa20` | 8 |
+| [009d2ef0](../matched/009d2ef0_Wwise_Wrap_StubReturnOneB.cpp) | `Wwise::Wrap_StubReturnOneB` | 8 |
+| [009da850](../matched/009da850_Wwise_FUN_009da850.cpp) | `Wwise_FUN_009da850` | 8 |
+| [009d5340](../matched/009d5340_Wwise_FUN_009d5340.cpp) | `Wwise_FUN_009d5340` | 8 |
+| [009da180](../matched/009da180_Wwise_FUN_009da180.cpp) | `Wwise_FUN_009da180` | 8 |
+| [009de260](../matched/009de260_Wwise_FUN_009de260.cpp) | `Wwise_FUN_009de260` | 8 |
+| [009de290](../matched/009de290_Wwise_FUN_009de290.cpp) | `Wwise_FUN_009de290` | 8 |
+| [009da830](../matched/009da830_Wwise_Wrap_DestroyLockedObject.cpp) | `Wwise::Wrap_DestroyLockedObject` | 8 |
+| [009c6470](../matched/009c6470_Wwise_FUN_009c6470.cpp) | `Wwise_FUN_009c6470` | 8 |
+| [009aab70](../matched/009aab70_Wwise_Obj_ClearCounterAndFlag.cpp) | `Wwise::Obj_ClearCounterAndFlag` | 9 |
+| [009c5f50](../matched/009c5f50_Wwise_Obj_SetVtableOnly.cpp) | `Wwise::Obj_SetVtableOnly` | 9 |
+| [009de330](../matched/009de330_Wwise_FUN_009de330.cpp) | `Wwise_FUN_009de330` | 8 |
+| [009d5350](../matched/009d5350_Wwise_FUN_009d5350.cpp) | `Wwise_FUN_009d5350` | 8 |
 | [009da810](../matched/009da810_Wwise_Wrap_CallCleanup.cpp) | `Wwise::Wrap_CallCleanup` | 8 |
 | [009d5330](../matched/009d5330_Wwise_FUN_009d5330.cpp) | `Wwise_FUN_009d5330` | 8 |
-| [009de290](../matched/009de290_Wwise_FUN_009de290.cpp) | `Wwise_FUN_009de290` | 8 |
-| [009c6470](../matched/009c6470_Wwise_FUN_009c6470.cpp) | `Wwise_FUN_009c6470` | 8 |
-| [009daa20](../matched/009daa20_Wwise_FUN_009daa20.cpp) | `Wwise_FUN_009daa20` | 8 |
-| [009c5f50](../matched/009c5f50_Wwise_Obj_SetVtableOnly.cpp) | `Wwise::Obj_SetVtableOnly` | 9 |
-| [009d5350](../matched/009d5350_Wwise_FUN_009d5350.cpp) | `Wwise_FUN_009d5350` | 8 |
-| [009da180](../matched/009da180_Wwise_FUN_009da180.cpp) | `Wwise_FUN_009da180` | 8 |
-| [009da830](../matched/009da830_Wwise_Wrap_DestroyLockedObject.cpp) | `Wwise::Wrap_DestroyLockedObject` | 8 |
-| [009de330](../matched/009de330_Wwise_FUN_009de330.cpp) | `Wwise_FUN_009de330` | 8 |
-| [009da850](../matched/009da850_Wwise_FUN_009da850.cpp) | `Wwise_FUN_009da850` | 8 |
-| [009aab70](../matched/009aab70_Wwise_Obj_ClearCounterAndFlag.cpp) | `Wwise::Obj_ClearCounterAndFlag` | 9 |
-| [009d5340](../matched/009d5340_Wwise_FUN_009d5340.cpp) | `Wwise_FUN_009d5340` | 8 |
-| [009de260](../matched/009de260_Wwise_FUN_009de260.cpp) | `Wwise_FUN_009de260` | 8 |
-| [009d2ef0](../matched/009d2ef0_Wwise_Wrap_StubReturnOneB.cpp) | `Wwise::Wrap_StubReturnOneB` | 8 |
