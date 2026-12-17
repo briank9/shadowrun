@@ -1,4 +1,4 @@
-// STATUS: 95.8% Vec<int>::SetCount1-shape (Reserve1 then count=n); sibling of 004556a0 at 95.8%
+// STATUS: MATCH (ResizeKeep body wrapped in if (n != capacity))
 // STATUS_OLD: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #define MFR_THROW throw()
@@ -29,7 +29,7 @@ template<class T> struct Array {
 #endif
     __forceinline void Resize(int n) { ResizeKeep(n, n); }
     __forceinline void ResizeKeep(int n, int keep) {
-        if (n == capacity) return;
+        if (n != capacity) {
         if (n > 0) {
             T* nd = new (g_allocDesc) T[n];
             if (data) {
@@ -43,6 +43,7 @@ template<class T> struct Array {
             data = 0;
         }
         capacity = n;
+        }
     }
     __forceinline void Alloc(int n) {
         if (n == capacity) return;
