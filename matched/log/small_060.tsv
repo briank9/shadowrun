@@ -1,0 +1,20 @@
+00668f30	100.0	2	1	default	Flag_ClearByte returns the byte pointer: mov eax,ecx; mov byte [eax],0; ret
+00674a90	100.0	1	1	default	mov eax,[0x193da98]; ret
+006edd00	100.0	1	1	default	fld dword [ecx+8]; ret 4
+00711be0	100.0	1	1	default	mov al,[0x109ac39]; ret
+00738da0	100.0	1	1	default	mov eax,0x4d5307d6; ret
+00760240	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), nothing written
+007603b0	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), nothing written
+00761340	100.0	1	1	default	srGameTypeDeathMatch::vf99 return 1
+00764ad0	100.0	1	1	default	srGameTypeExtraction::vf99 return 1
+00767b00	100.0	1	1	default	srGameTypeCTF::vf99 return 1
+007843a0	100.0	1	1	default	srPlayer::vf44 return 2
+0079e670	100.0	1	1	default	HUDElement::vf16 return 24
+007dd7e0	100.0	1	1	default	ReflexesModel::vf11 return 19
+007de2e0	100.0	1	1	default	AntiMagicTechModel::vf11 return 18
+007de5d0	100.0	1	1	default	HologramModel::vf11 return 13
+007deee0	100.0	1	1	default	ResurrectionModel::vf11 return 6
+007df330	100.0	1	1	default	GustModel::vf11 return 5
+007df9d0	100.0	1	1	default	GhostModel::vf11 return 4
+007dfe60	100.0	1	1	default	StrangleModel::vf11 return 3
+007e0290	100.0	1	1	default	TreeOfLifeModel::vf11 return 2

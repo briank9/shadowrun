@@ -1,0 +1,18 @@
+00881df0	100.0	1	1	default	bool thiscall xor al,al; ret 0x10
+00885cf0	100.0	1	1	default	int thiscall xor eax,eax; ret 8
+008b8470	100.0	1	1	default	int thiscall xor eax,eax; ret 4
+008b84a0	100.0	1	1	default	bool thiscall xor al,al; ret 4
+008d61f0	100.0	1	1	default	int thiscall xor eax,eax; ret 8
+008d6fb0	100.0	1	1	default	int thiscall xor eax,eax; ret 8
+008efae0	100.0	1	1	default	return this; ret 4
+008efaf0	100.0	1	1	default	return this; ret 8
+00bce670	100.0	1	1	default	bool thiscall xor al,al; ret 8
+00bcf500	100.0	1	1	default	float thiscall fldz; ret 4
+00407ca0	100.0	1	1	default	cdecl mov eax,1; ret
+00407cb0	100.0	1	1	default	cdecl mov eax,1; ret
+00408020	100.0	1	1	default	cdecl mov eax,1; ret
+00408080	100.0	1	1	default	cdecl mov eax,1; ret
+0046d9d0	100.0	1	1	default	thiscall shr dword [ecx], 0x14
+0048a6f0	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), nothing written
+0048faa0	100.0	1	1	default	thiscall return &global
+004bca50	100.0	1	1	default	thiscall mov eax,1; ret
