@@ -1,4 +1,4 @@
-// STATUS: 96.9% Stack offsets and conversion scheduling for first transformed point differ.
+// STATUS: MATCH
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -51,6 +51,8 @@ struct XfObj {
 struct HRef { unsigned h; Target* Get(); };
 struct XRef { unsigned h; XfObj* Get(); };
 
+// Frame slots in original order: the result a, then the transformed point's temporary copy.
+struct L { Vec3 a; Vec3 tmp; };
 struct Transform {
     char pad_0[0x1c];
     HRef owner;
@@ -60,27 +62,26 @@ struct Transform {
     unsigned firstNode;
     unsigned secondNode;
 
-    __forceinline Vec3 GetFirst(Target*& t);
+    __forceinline void GetFirst(Target*& t, L& l);
     __forceinline Vec3 GetSecond(Target*& t);
     void Transform_ComputeWorldPoints(Target* t, Vec3* first, Vec3* second, float* radius);
 };
 
-__forceinline Vec3 Transform::GetFirst(Target*& t)
+__forceinline void Transform::GetFirst(Target*& t, L& l)
 {
     Node* n = Resolve(&g_HandleTable[firstNode & 0xffff], firstNode);
     if (n) {
         __declspec(align(16)) Mat3x4 m;
-        return n->GetWorld(&m)->pos;
+        { Vec3& q = l.a; q = n->GetWorld(&m)->pos; }
+        return;
     }
     if (!t)
         t = owner.Get();
     XfObj* x = xf.Get();
     const Mat3x4& a = x->m;
     Vec3 p = TransformPoint(a, t->first);
-    // Preserve the extra three component stores before the second lookup.
-    volatile Vec3 tmp;
-    tmp.x = p.x; tmp.y = p.y; tmp.z = p.z;
-    return p;
+    l.tmp.x = p.x; l.tmp.y = p.y; l.tmp.z = p.z;
+    l.a = p;
 }
 
 __forceinline Vec3 Transform::GetSecond(Target*& t)
@@ -102,13 +103,14 @@ void Transform::Transform_ComputeWorldPoints(Target* t, Vec3* first, Vec3* secon
 {
     if (!t)
         t = owner.Get();
-    Vec3 a, b;
-    a = GetFirst(t);
+    L l;
+    Vec3 b;
+    GetFirst(t, l);
     b = GetSecond(t);
     if (second)
         *second = b;
     if (first)
-        *first = a;
+        *first = l.a;
     if (radius)
         *radius = t->radius;
 }

@@ -1,9 +1,9 @@
-// STATUS: 96.3% register choice in the tail call (g in ecx/h in esi vs original edx/ecx, push before [eax] load)
+// STATUS: MATCH
 // sr::srAI::vf8B: returns the current state's value (+0x28) when the actor may act, else 999.
 struct State { char pad_0[0x28]; float value; };
 struct Hnd { int v; };
 struct StateTable { State* Get(Hnd h); };              // 0x5be950
-struct Sys { StateTable* t; State* Get(Hnd h) { return t->Get(h); } };
+struct Sys { StateTable* t; };
 struct Mgr { char pad_0[0x3c0]; Sys* sys; };
 extern Mgr* g_mgr;                                     // DAT_01279d80
 
@@ -41,7 +41,8 @@ struct srAI {
 float srAI::vf8B() {
   int id = 0xb;
   if (!actor->FindSlot(&id) && !Busy()) {
-    if (!actor->b404) return g_mgr->sys->Get(actor->h178)->value;
+    // the manager pointer is read once, before the handle (volatile read)
+    if (!actor->b404) return (*(Mgr* volatile*)&g_mgr)->sys->t->Get(actor->h178)->value;
   }
   return 999.0f;
 }

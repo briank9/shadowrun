@@ -1,5 +1,8 @@
-// STATUS: 96.2% Real size 572 (TSV 565), 573 compiled. Final square-root estimate uses edx vs eax and restores edi earlier
+// STATUS: MATCH
+// Real size 572 (TSV 565). The square-root bit trick reuses the dead param slots (trimEnd = |v|, start = bits).
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
+#include <intrin.h>
 extern "C" __declspec(dllimport) void __cdecl qsort(void*, unsigned, unsigned,
                                                    int (__cdecl*)(const void*, const void*));
 int __cdecl CompareSample(const void*, const void*);
@@ -10,12 +13,6 @@ struct Samples {
     float* sorted;
     float MedianVariance(int start, int trimEnd);
 };
-
-inline float FastSqrt(float value)
-{
-    int bits = (*(int*)&value >> 1) + 0x1fc00000;
-    return *(float*)&bits;
-}
 
 // FUNCTION: 00bc9b70
 float Samples::MedianVariance(int start, int trimEnd)
@@ -35,5 +32,10 @@ float Samples::MedianVariance(int start, int trimEnd)
     }
     float size = (float)n - 2.0f;
     float variance = (squares - (sum * sum) / size) / (size - 1.0f);
-    return FastSqrt((float)fabs(variance));
+    // fast sqrt estimate: halve the exponent bits
+    *(float*)&trimEnd = (float)fabs(variance);
+    *(int*)&start = J_((*(int*)&trimEnd >> 1) + 0x1fc00000);
+    float r = *(float*)&start;
+    _ReadWriteBarrier();
+    return r;
 }

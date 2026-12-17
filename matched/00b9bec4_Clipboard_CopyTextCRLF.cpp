@@ -1,4 +1,4 @@
-// STATUS: 97.0% only the stack slots of start/end are swapped (orig start/counter at ebp-8, end at ebp-4); decl order/scope/names/refs/array did not flip them
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 #include <windows.h>
 
@@ -31,8 +31,7 @@ static __forceinline int CountLF(const WCHAR* p, int len, int& i)
 // FUNCTION: 00b9bec4
 HRESULT EditCtl::CopyToClipboard()
 {
-    HRESULT hr;
-    int bEnd;
+    struct Sel { HRESULT hr; int start; int end; } s;
     HGLOBAL hMem = NULL;
     if (password != NULL && *password != 0)
         return S_FALSE;
@@ -43,22 +42,21 @@ HRESULT EditCtl::CopyToClipboard()
         return S_OK;
     if (!OpenClipboard(hwnd))
         return S_OK;
-    hr = S_OK;
+    s.hr = S_OK;
     if (EmptyClipboard()) {
-        int aStart;
-        GetSel(&aStart, &bEnd);
-        int first = aStart;
+        GetSel(&s.start, &s.end);
+        int first = s.start;
         WCHAR* src = text;
-        int nLF = CountLF(src + first, bEnd - first, aStart);
-        hMem = GlobalAlloc(GMEM_MOVEABLE, (nLF - first + bEnd) * sizeof(WCHAR) + sizeof(WCHAR));
+        int nLF = CountLF(src + first, s.end - first, s.start);
+        hMem = GlobalAlloc(GMEM_MOVEABLE, (nLF - first + s.end) * sizeof(WCHAR) + sizeof(WCHAR));
         if (hMem == NULL) {
-            hr = E_OUTOFMEMORY;
+            s.hr = E_OUTOFMEMORY;
         } else {
             WCHAR* dst = (WCHAR*)GlobalLock(hMem);
             if (dst == NULL) {
-                hr = E_UNEXPECTED;
+                s.hr = E_UNEXPECTED;
             } else {
-                for (; first < bEnd; first++) {
+                for (; first < s.end; first++) {
                     if (src[first] == L'\n')
                         *dst++ = L'\r';
                     *dst++ = src[first];
@@ -76,5 +74,5 @@ HRESULT EditCtl::CopyToClipboard()
     CloseClipboard();
     if (hMem != NULL)
         GlobalFree(hMem);
-    return hr;
+    return s.hr;
 }
