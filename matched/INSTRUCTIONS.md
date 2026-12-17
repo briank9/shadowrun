@@ -1539,3 +1539,18 @@ TOOLS
 - A RMW of a global (`mov eax,[A]; and; or; mov [A],eax`) followed by byte stores into the same dword: plain cl drops
   the RMW as a dead store. A `_ReadWriteBarrier()` between them keeps it - it is NOT LTCG. 1,748 StaticInit rows
   matched this way (tools/match/gen_bitfield_init.py). Try the barrier before blaming LTCG for a missing dead store.
+
+## CLUSTER GENERATORS (tools/match/gen_clusters.py)
+780 tiny Havok/STL/factory functions were matched in bulk from 11 shared instruction shapes (one generator per shape:
+hkArray releaseMemory/reserve, hkReferencedObject operator new/delete, hkInplaceArray ctor, placement-new factories,
+std::_Uninit_move, vector At, _Tree iterator operator++(int), pair<iterator,bool> ctor, derived ctors). Lessons:
+- A 6-parameter STL helper that stores a byte tag into its own arg slots and tail-jumps is VS2005 SP1
+  `std::_Uninit_move`; write an explicit instantiation line right after `// FUNCTION:`.
+- In an inlined derived ctor after an out-of-line base ctor, a member stored BEFORE the vptr store belongs to an
+  intermediate `__declspec(novtable)` class and is set in its init list.
+- Ref-form ctor stores keep `xor eax,eax` above the vptr store only when every store is a zero; with non-zero
+  immediates some stores must be plain (which ones varies: gen_clusters --form 0-3).
+- Placement-new factory whose object has a member with an out-of-line ctor: declare that ctor `throw()` and make the
+  derived ctor `__forceinline`, or cl calls it out of line.
+- hkInplaceArray storage at +0x10 (not +0xc) means a 16-byte-aligned element type.
+- Unsolved: Wwise `operator!=` (68 identical copies): original loads o.p into esi, cl always folds it into cmp eax,[edx].

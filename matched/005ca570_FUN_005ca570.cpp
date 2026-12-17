@@ -1,0 +1,13 @@
+// STATUS: MATCH (gen_clusters: C03)
+// std::_Uninit_move<T*, T*, allocator<T>, _Undefined_move_tag> (VS2005 SP1 xmemory): "move" falls back to copy, a
+// tail jump into _Uninit_copy(first, last, dest, al, _Ptr_cat(first, dest), _Range_checked_iterator_tag()).
+// T is a non-scalar element (the callee copy-constructs each element).
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <memory>
+struct Elem_005ca570 { char* s; Elem_005ca570(const Elem_005ca570& o); ~Elem_005ca570(); };
+typedef Elem_005ca570 E;
+
+// FUNCTION: 005ca570
+template E* std::_Uninit_move<E*, E*, std::allocator<E>, std::_Undefined_move_tag>(
+    E*, E*, E*, std::allocator<E>&, std::_Undefined_move_tag, std::_Range_checked_iterator_tag);
