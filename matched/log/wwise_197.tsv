@@ -1,0 +1,3 @@
+009dbc00	100.0	54	0	/O2 /Gy	ctor; dllimport InitializeCriticalSection + flags
+009e08d0	100.0	54	0	/O2 /Gy	free owned + explicit dtor + free this
+009f6040	100.0	54	0	/O2 /Gy	free owned + explicit dtor + free this
