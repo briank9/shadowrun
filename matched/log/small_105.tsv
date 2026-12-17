@@ -1,0 +1,20 @@
+005bdd50	100.0	1	1	default	thiscall vf2F: vcall slot 12 on this+0x180, ret 4
+005c2f4a	0.0	10	0	-	skip: catch funclet inside matched parent 005c2de0 (uses ebp, no ret)
+005d8a20	100.0	1	1	default	zero 16 bytes with pxor/movq, return this
+005d8ce0	100.0	1	1	default	store word at table[idx]
+005e8c20	100.0	1	1	default	helper then clear low 4 flag bits, return this
+005f0080	100.0	1	1	default	Prepare then return float at +0xa64
+005f0090	100.0	1	1	default	Prepare then return this+0xa48
+0060bdf0	75.0	60	3	default	cdecl 1-arg call; original add esp,4, ours pop ecx (LTCG same)
+0060e5b0	100.0	40	3	default	g?g:g then +0x130 thiscall tail jmp
+0062f990	100.0	1	1	default	stdcall p+0x48 tail call
+00641520	100.0	1	1	default	nested dword at this+0xe28
+006587a0	100.0	1	1	default	flush member at holder+0x8080
+006594a0	100.0	1	1	default	thiscall through other+0x30
+0065d1d0	100.0	1	1	default	field14 -= param
+00668f70	25.0	240	12	default	want xor ecx/setne cl/mov al,cl; const int& swaps eax/ecx
+00670730	100.0	1	1	default	store value and sentinel
+006733c0	100.0	1	1	default	InitializeCriticalSection plus state
+006fd280	100.0	1	1	default	srLightManager vf17 array at +0x2d8
+006fd290	100.0	1	1	default	srLightManager vf39 array at +0x318
+006fd2a0	100.0	1	1	default	srLightManager vf35 array at +0x2e8
