@@ -1,0 +1,18 @@
+0087c530	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+0089b8f0	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+0089bd80	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+008b6d70	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+00982290	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+00bace59	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+00403300	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+0041ff30	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+00466390	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+0046e410	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+00497510	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+004a39a0	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+004b8520	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+004e5480	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+004ef2d0	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+0051fbf0	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+00536640	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+00bb31b6	90.9	40	3	/O2 /Gy (default)	call + tail jmp to 1-byte ret stub; table size 11 is wrong, real size 10 (byte 11 is push ebp of next fn). table: real size 10 (TSV 11)
