@@ -1,0 +1,5 @@
+00413f00	100.0	0	1	default	already matched (check.py MATCH, verified, not touched)
+00414a80	100.0	0	3	default	new: vcall tail jmp with 0 in arg slot, __stdcall wrapper
+00419dd0	100.0	0	3	default	new: if (p) thiscall member call with cdecl args
+004281c0	100.0	0	1	default	already matched (check.py MATCH, verified, not touched)
+00429e90	100.0	0	3	default	new: thiscall forwarder F(*this->p, a) cdecl callee

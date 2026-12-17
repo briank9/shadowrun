@@ -1,0 +1,5 @@
+00662fd0	100.0	0	4	-	MATCH: in-file noinline callee returns out ptr so eax survives the call; untimed
+006723f0	100.0	0	0	-	pre-existing matched file (sister 008143b0), verified by check.py
+00679380	100.0	0	2	-	MATCH: cached global, init call, return v != 0x63; untimed
+00681850	100.0	0	0	-	pre-existing matched file (sister 00681870), verified by check.py
+006818a0	100.0	0	0	-	pre-existing matched file (sister 006818c0), verified by check.py

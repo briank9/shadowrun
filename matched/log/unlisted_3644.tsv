@@ -1,0 +1,5 @@
+009c89b0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched; verified
+009ce630	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	Wwise: store arg at +8, return 1
+009ce640	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	Wwise: store 0 at +8, return 1
+009d8f10	100.0	0	3	/O2 /Gy /EHsc /arch:SSE2	Wwise register-ABI (eax arg): static noinline helper + same-file caller; FUNCTION on helper
+009d9c30	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	Wwise: (g_end - g_begin) pointer diff of int* (sar 2)

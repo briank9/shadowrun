@@ -1,0 +1,5 @@
+00b64af0	100.0	0	0	default	already matched (pre-existing file, verified by check.py)
+00b64b30	100.0	0	0	default	already matched (pre-existing file, verified by check.py)
+00b69220	0.0	0	0	default	not matched: three-vptr multiple-inheritance ctor (vptrs at +0, +0x14, +0x1c, then overwrite); no file written
+00b6c310	100.0	0	0	default	already matched (pre-existing file, verified by check.py)
+00b6c630	100.0	0	0	default	already matched (pre-existing file, verified by check.py)

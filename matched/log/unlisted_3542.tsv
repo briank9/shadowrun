@@ -1,0 +1,5 @@
+00414a00	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	already matched; verified
+004194e0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	store this to *out, copy +0xc to out+4 (same bytes as 492c40/987140)
+00422bf0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	__stdcall Obj* -> sub-object at +0xc, thiscall call, ret 4
+00428f40	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	__int64 store of sign-extended arg, returns this
+0043ee20	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	float diff through a float local (fstp/fld round trip)

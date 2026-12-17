@@ -1,0 +1,5 @@
+00a75540	100.0	0	0	-	pre-existing matched file (Havok hkArray ctor), verified by check.py
+00a88bd0	100.0	0	1	-	MATCH: Havok table byte index + 0x7b, dword load; untimed
+00a89670	100.0	0	0	-	pre-existing matched file (Havok), verified by check.py
+00a916b0	100.0	0	0	-	pre-existing matched file (Havok), verified by check.py
+00a969e0	71.0	0	10	-	partial: BitSet SetBit; original keeps value in edx and pointer in eax, ours swapped; volatile arg read, joins, forms tried

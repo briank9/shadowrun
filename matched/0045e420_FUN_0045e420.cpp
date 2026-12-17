@@ -1,4 +1,4 @@
-// STATUS: 0.0% first draft
+// STATUS: MATCH
 void Callee_0045e330(int a, int b);
 
 // FUNCTION: 0045e420

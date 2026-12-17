@@ -1,0 +1,5 @@
+0082bbc0	100.0	0	5	default	stdcall; `H82* s = h ? h : h` join fixed the register role
+008324c0	100.0	0	0	default	already matched (status 100.0, check MATCH)
+008380d0	100.0	0	4	default	signed /12 (imul 0x2aaaaaab, sar 1) found by divisor sweep
+00843660	100.0	0	0	default	already matched (status 100.0, check MATCH)
+00844e70	100.0	0	0	default	already matched (status 100.0, check MATCH)

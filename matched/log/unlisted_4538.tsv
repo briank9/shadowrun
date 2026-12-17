@@ -1,0 +1,5 @@
+004bc9c0	0.0	0	0	-	thunk: this-load + stack arg swap + jmp through import pointer, not source (no file)
+004c01a0	100.0	0	1	-	MATCH: thiscall passes (arg, this) to cdecl callee, returns arg; untimed
+004cc5f0	100.0	0	0	-	pre-existing matched file, verified by check.py
+004cd970	100.0	0	2	-	MATCH: out ptr = (f18+7)>>3, returns f8; untimed
+004ceeb0	100.0	0	0	-	pre-existing matched file (sister 008dc0a0), verified by check.py

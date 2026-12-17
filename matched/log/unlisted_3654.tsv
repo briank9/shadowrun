@@ -1,0 +1,5 @@
+00ac3270	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	Havok: (unsigned char)w[i] & 0x7f
+00ac9c60	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	Havok: E[5] stride 20 element pointer
+00ad0700	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	Havok: unsigned char min (cdecl)
+00ad0840	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	Havok: int max (cdecl)
+00ad1fc0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched; verified

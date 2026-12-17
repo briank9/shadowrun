@@ -1,0 +1,5 @@
+0093f570	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched; verified
+009731a0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	same bytes as 00442000
+00982180	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	memset(this,0,8) with #pragma intrinsic(memset); b = 0
+00985950	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	two bool false stores
+00987140	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	same bytes as 4194e0 template

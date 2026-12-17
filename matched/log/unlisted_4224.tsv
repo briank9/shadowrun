@@ -1,0 +1,5 @@
+004d3d70	100.0	0	1	default	already matched (check.py MATCH, verified, not touched)
+004d47b0	100.0	0	1	default	already matched (check.py MATCH, verified, not touched)
+004da170	100.0	0	3	default	new: float store + flag byte, returns *this
+004da840	100.0	0	3	default	new: __stdcall bool compare of two W* fields (unsigned)
+004daba0	100.0	0	1	default	already matched (check.py MATCH, verified, not touched)

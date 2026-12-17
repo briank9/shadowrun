@@ -1,0 +1,5 @@
+00ac3170	100.0	0	0	default	existing file, verified MATCH
+00ac31a0	100.0	0	0	default	existing file, verified MATCH
+00ac3580	100.0	0	2	/O2 /Gy	new: two float stores via x87 (no SSE2), returns this
+00ac47e0	100.0	0	1	default	new: stdcall 3 args (3rd unused), cdecl call of 2 args
+00ad4cc0	100.0	0	2	/O2 /Gy	new: float += double constant then byte store, cdecl

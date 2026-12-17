@@ -1,0 +1,5 @@
+0041ffa0	100.0	0	0	default	existing file, verified MATCH
+004274f0	100.0	0	0	default	existing file, verified MATCH
+00427500	100.0	0	0	default	existing file, verified MATCH
+00427510	100.0	0	0	default	existing file, verified MATCH
+00427600	100.0	0	2	default	new: wrapper calling Wrap_ReadPairOutViaHandle(h, 0) with the matched 00427400 body copied in

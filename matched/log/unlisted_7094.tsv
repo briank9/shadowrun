@@ -1,0 +1,5 @@
+00b4d260	100.0	0	0	default	already matched (pre-existing file, verified by check.py)
+00b4d300	100.0	0	0	default	already matched (pre-existing file, verified by check.py)
+00b4d420	100.0	0	0	/O2 /Gy /EHsc	register-ABI static walker (eax count, ecx owner, ebx target); guarded do-while over 8-byte slots
+00b4e230	100.0	0	0	default	already matched (pre-existing file, verified by check.py)
+00b4e420	100.0	0	0	default	already matched (pre-existing file, verified by check.py)

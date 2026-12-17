@@ -1,0 +1,5 @@
+00618d70	100.0	0	0	default	existing file, verified MATCH
+0061c7c0	81.2	0	8	default	partial: original loads out into eax and builds bool in cl; ours builds it in al and loads out into ecx (9 store-form variants and 3 flag sets tried)
+0061dc00	100.0	0	1	default	new: return n ? mid->node->v : 0
+0062de60	100.0	0	2	default	new: short at +8, byte at +0x11 set to 1
+0062de70	100.0	0	2	default	new: byte at +0x12 set to 1, int at +0xc = *p

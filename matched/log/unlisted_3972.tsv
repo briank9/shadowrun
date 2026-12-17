@@ -1,0 +1,5 @@
+00414e60	100.0	0	0	default	already matched (pre-existing file, verified by check.py)
+004194f0	100.0	0	0	default	thiscall returning a 2-field struct by hidden pointer (ret 4)
+004281a0	100.0	0	0	default	already matched (pre-existing file, verified by check.py)
+00429ec0	100.0	0	0	default	already matched (pre-existing file, verified by check.py)
+00429ee0	100.0	0	0	default	already matched (pre-existing file, verified by check.py)

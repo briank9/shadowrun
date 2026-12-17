@@ -1,0 +1,5 @@
+0049b670	100.0	0	0	-	pre-existing matched file, verified by check.py
+004a18e0	100.0	0	1	-	MATCH: thiscall float array store at this+0x44; untimed
+004b6cd0	100.0	0	0	-	pre-existing matched file, verified by check.py
+004b9410	100.0	0	1	-	MATCH: thiscall float ctor-style init, int stores at +8 and +0x1c; untimed
+004bb8c0	100.0	0	0	-	pre-existing matched file, verified by check.py

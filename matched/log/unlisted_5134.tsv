@@ -1,0 +1,5 @@
+00ad07b0	100.0	0	0	-	pre-existing matched file (Havok hkArray ctor), verified by check.py
+00ad30e0	35.5	0	8	-	partial: Acc::Apply byte*48/*2 accumulate; original uses esi for 3c temp, ours edx; 14 order/volatile/join variants no change
+00ad4c30	100.0	0	0	-	pre-existing matched file (Havok), verified by check.py
+00ad9ba0	93.5	0	6	-	partial: RelBuf::Push2 only SIB operand order differs ([eax+edx] wanted); forceinline/ref/base-name forms tried
+00ade9e0	100.0	0	0	-	pre-existing matched file (Havok), verified by check.py

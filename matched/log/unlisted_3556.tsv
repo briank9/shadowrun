@@ -1,0 +1,5 @@
+0055e010	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	same bytes as 4be290
+005715f0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched; verified
+00574cd0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	zero two floats, return this
+00576330	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	E[5] stride 20 element pointer
+00578260	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	if (p == 0) return 0; return p->Run() (tail jmp; jne layout)

@@ -1,0 +1,5 @@
+0045e3b0	100.0	0	0	-	pre-existing matched file, verified by check.py
+0045e420	100.0	0	1	-	MATCH: stdcall wrapper forwarding two args to cdecl callee; untimed
+00462040	100.0	0	1	-	MATCH: array element address, stride 40; untimed
+0046f150	100.0	0	0	-	pre-existing matched file, verified by check.py
+00471e10	100.0	0	0	-	pre-existing matched file (sister 00471e30), verified by check.py

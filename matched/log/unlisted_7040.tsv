@@ -1,0 +1,5 @@
+006862d0	100.0	0	0	/O2 /Gy /EHsc	ctor: a,b,c, 0x68-byte sub-object at +0x10 (pad int after c), two flag bytes
+006c7f50	100.0	0	0	default	already matched (pre-existing file, verified by check.py)
+006cb620	100.0	0	0	default	already matched (pre-existing file, verified by check.py)
+006cdbd0	100.0	0	0	default	already matched (pre-existing file, verified by check.py)
+006cfbd0	100.0	0	0	default	already matched (pre-existing file, verified by check.py)

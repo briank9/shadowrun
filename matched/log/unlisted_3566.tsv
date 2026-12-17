@@ -1,0 +1,5 @@
+005d1e80	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched; verified
+005d9730	100.0	0	5	/O2 /Gy /EHsc /arch:SSE2	*(volatile int*)&v ^= (b ^ v) & 1 (RMW xor on memory operand)
+005e9f10	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	f_4 &= -16; f_0 = p; return this
+005efee0	100.0	0	3	/O2 /Gy /EHsc /arch:SSE2	volatile test via *(volatile int*)&t (ret 0 path); mirror of 5efef0
+005efef0	100.0	0	3	/O2 /Gy /EHsc /arch:SSE2	same bytes as 5efee0

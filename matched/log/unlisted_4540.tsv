@@ -1,0 +1,5 @@
+004dd690	100.0	0	0	-	pre-existing matched file, verified by check.py
+004ea810	100.0	0	0	-	pre-existing matched file, verified by check.py
+004eb5b0	100.0	0	0	-	pre-existing matched file, verified by check.py
+004f6a60	100.0	0	1	-	MATCH: local this copied and passed to a member of a global object; untimed
+00505e90	100.0	0	1	-	MATCH: array element address, stride 12; untimed

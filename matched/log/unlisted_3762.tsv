@@ -1,0 +1,5 @@
+005e9d50	100.0	0	0	default	existing file, verified MATCH
+005e9fd0	100.0	0	0	default	existing file, verified MATCH
+005eabf0	100.0	0	0	default	existing file, verified MATCH
+005f3090	100.0	0	0	default	existing file, verified MATCH
+005f9b90	100.0	0	1	default	new: int* base at +4, returns base + 9*i (36-byte stride)

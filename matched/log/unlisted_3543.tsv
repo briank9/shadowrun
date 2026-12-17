@@ -1,0 +1,5 @@
+00442000	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	unsigned compare with *arg, sbb/neg = bool
+00454240	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	E[160] stride 640 element pointer
+004542d0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched; verified
+004547e0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	cdecl unsigned min
+00454b00	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	copy field +0x10 from arg, return this

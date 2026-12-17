@@ -1,0 +1,5 @@
+00ac1ed0	100.0	0	0	default	hkArray release via vtable slot 2; `n = cf & mask` kept as a named local (shl-folding dropped the and otherwise)
+00aca2d0	100.0	0	0	default	already matched (pre-existing file, verified by check.py)
+00ad9bc0	100.0	0	0	default	already matched (pre-existing file, verified by check.py)
+00ada150	100.0	0	0	default	already matched (pre-existing file, verified by check.py)
+00ada1d0	100.0	0	0	default	already matched (pre-existing file, verified by check.py)

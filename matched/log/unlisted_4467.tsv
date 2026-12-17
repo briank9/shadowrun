@@ -1,0 +1,5 @@
+004f0fa0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	cdecl forwarder: passes &arg to a thiscall on g+0x30
+004f4b20	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched; verified
+004f5fb0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched; verified
+004f5fd0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched; verified
+004fcbe0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched; verified

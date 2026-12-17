@@ -1,0 +1,5 @@
+00adcb10	100.0	0	0	default	already matched (pre-existing file, verified by check.py)
+00adcc20	100.0	0	0	default	already matched (pre-existing file, verified by check.py)
+00ae0ba0	83.0	0	0	default	PARTIAL 83%: grow-or-append; original keeps owner in esi (push esi first), ours in ecx; many pointer forms tried, none moved it
+00ae8480	100.0	0	0	default	already matched (pre-existing file, verified by check.py)
+00ae8510	100.0	0	0	default	already matched (pre-existing file, verified by check.py)

@@ -1,0 +1,5 @@
+007154f0	100.0	0	1	default	already matched (check.py MATCH, verified, not touched)
+00731980	100.0	0	3	default	new: Free(flags&1) -> Mem_FreeOrRelease(this,g_heap); return this
+007467c0	100.0	0	1	default	already matched (check.py MATCH, verified, not touched)
+0074db30	100.0	0	1	default	already matched (check.py MATCH, verified, not touched)
+0074dd80	100.0	0	3	default	new: 5-arg cdecl forwarder F(a,b,c,0,0)

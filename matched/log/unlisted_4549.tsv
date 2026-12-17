@@ -1,0 +1,5 @@
+0060b530	100.0	0	1	-	MATCH: float 1.0f at +0x10, int -1 at +0x14; untimed
+0060c6d0	100.0	0	1	-	MATCH: float 1.0f at +4, zero at +0x14; untimed
+0060eba0	100.0	0	1	-	MATCH: float FLT_MAX at +4, zero at +0x14; untimed
+00612880	100.0	0	0	-	pre-existing matched file (sister 008dc0a0), verified by check.py
+00618c20	100.0	0	0	-	pre-existing matched file, verified by check.py

@@ -1,0 +1,5 @@
+004be230	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched; verified
+004be270	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched; verified
+004be290	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	E[6] stride 24 element pointer
+004cde80	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched; verified
+004d3490	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	double copy from global object +0x30 to this+0x120 (x87 fld/fstp)

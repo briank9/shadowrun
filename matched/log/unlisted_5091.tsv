@@ -1,0 +1,5 @@
+00438d30	100.0	0	3	default	cdecl; null-checked dst; import free(s-4)
+00438d50	100.0	0	2	default	twin of 00438d30
+004454e0	100.0	0	0	default	already matched (status 100.0, check MATCH)
+004459d0	100.0	0	0	default	already matched (status 100.0, check MATCH)
+00447c80	100.0	0	0	default	already matched (status 100.0, check MATCH)

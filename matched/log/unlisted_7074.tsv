@@ -1,0 +1,5 @@
+00ab15a0	100.0	0	0	default	already matched (pre-existing file, verified by check.py)
+00ab1660	100.0	0	0	default	already matched (pre-existing file, verified by check.py)
+00ab16e0	100.0	0	0	default	already matched (pre-existing file, verified by check.py)
+00ab1a50	100.0	0	0	/O2 /Gy /EHsc	ctor with 3 floats: non-poly base (word, flag byte=0, -z), vptr, flag=3, members
+00ab8640	100.0	0	0	default	already matched (pre-existing file, verified by check.py)

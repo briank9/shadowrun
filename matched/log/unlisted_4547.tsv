@@ -1,0 +1,5 @@
+005d25b0	100.0	0	0	-	pre-existing matched file, verified by check.py
+005d4a50	100.0	0	1	-	MATCH: same shape as 00599080 (twin); untimed
+005d7250	100.0	0	0	-	pre-existing matched file, verified by check.py
+005d7280	100.0	0	0	-	pre-existing matched file, verified by check.py
+005d9430	100.0	0	1	-	MATCH: word bit clear, returns this; untimed

@@ -1,0 +1,5 @@
+0065eef0	100.0	0	0	default	already matched (status 100.0, check MATCH)
+0065fdd0	100.0	0	8	default	goto layout: if (x!=a) goto O; if (y!=b) goto O; return 0; O: return 1;
+006621b0	100.0	0	0	default	already matched (status 100.0, check MATCH)
+00662cc0	100.0	0	0	default	already matched (status 100.0, check MATCH)
+00662df0	100.0	0	2	default	thiscall returns this, byte zero + three dwords

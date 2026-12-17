@@ -1,0 +1,5 @@
+00988c0c	100.0	600	14	/O1 /Gy	stdcall strlen-style byte walk, returns len; /O1 gives inc and no volatile needed
+0098aed0	100.0	120	2	default	cdecl forwarder: dllimport __stdcall import call with (*p, x)
+0098da10	100.0	60	1	default	same as 0098aed0 (twin)
+0098e020	100.0	0	0	default	already matched (automatch)
+0098e3e0	100.0	0	0	default	already matched (automatch)

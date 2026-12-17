@@ -1,0 +1,5 @@
+008c9e20	100.0	0	3	default	new: hidden-ptr Pair return, named local Pair p, return p.a
+008e4300	100.0	0	1	default	already matched (check.py MATCH, verified, not touched)
+00900500	100.0	0	1	default	already matched (check.py MATCH, verified, not touched)
+00915480	100.0	0	1	default	already matched (check.py MATCH, verified, not touched)
+0091de40	100.0	0	1	default	already matched (check.py MATCH, verified, not touched)

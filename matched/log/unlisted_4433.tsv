@@ -1,0 +1,5 @@
+0098f880	100.0	60	1	default	cdecl: Imp_stdcall(*p) then return 1 (dllimport)
+0098f9d0	100.0	240	4	default	B(A(), 0) with dllimport cdecl A and B: the pushed 0 is B second arg
+0099ced0	100.0	90	2	default	thiscall Outer::Start: in.Init(0xc,-1,g_1106dd4) on member at +0x1c
+009a0620	100.0	0	0	default	already matched (automatch)
+009a23f0	100.0	0	0	default	already matched (automatch)

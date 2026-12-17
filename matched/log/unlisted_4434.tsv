@@ -1,0 +1,5 @@
+009a2530	100.0	0	0	default	already matched (automatch)
+009c0320	100.0	0	0	default	already matched (sister 00b9ad48 family), automatch
+009c1000	100.0	80	1	default	thiscall: f_0 = b; Init(a) on same this (ecx untouched), ret 8
+009c5760	100.0	60	1	default	thiscall: tbl[idx].v = v, 8-byte entries, ret 8
+009c75b0	100.0	60	1	default	cdecl forwarder: return Free(id, p) with reversed arg order

@@ -1,0 +1,5 @@
+00471eb0	100.0	0	1	-	MATCH: stdcall Stream vcall slot 7 with __int64 by-value param, size 8; untimed
+00471ed0	100.0	0	1	-	MATCH: stdcall Stream vcall slot 7 with unsigned short param, size 2; untimed
+00471ef0	100.0	0	0	-	pre-existing matched file (sister 00471e30), verified by check.py
+00473180	100.0	0	1	-	MATCH: cdecl, store second arg into result+0x6c after call; untimed
+00477210	100.0	0	0	-	pre-existing matched file, verified by check.py

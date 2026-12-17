@@ -1,0 +1,5 @@
+00456d40	100.0	0	0	-	pre-existing matched file, verified by check.py
+00457310	100.0	0	0	-	pre-existing matched file, verified by check.py
+0045a120	100.0	0	0	-	pre-existing matched file, verified by check.py
+0045b160	100.0	0	1	-	MATCH: global object as this for tail-called member, else E_NOINTERFACE; untimed
+0045da00	100.0	0	1	-	MATCH: array element address, stride 24 (lea 3x, lea 8x); untimed

@@ -1,0 +1,5 @@
+00befd50	100.0	240	3	/O2 /Gy	Havok thiscall(int unused) ret 4: f_0 += 2^-23 (x87 double const), low byte = 9, return this+0x30; no SSE2
+00402f40	100.0	90	1	default	thiscall: memset(this,0,0x40); return this
+00403170	100.0	0	0	default	already matched (automatch)
+00404550	100.0	0	0	default	sister of 00bcdb10 (automatch), already matched
+004045b0	100.0	0	0	default	already matched (automatch)

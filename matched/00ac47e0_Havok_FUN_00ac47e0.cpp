@@ -1,0 +1,7 @@
+// STATUS: MATCH
+int __cdecl Callee_ac47e0(int a, int b);
+
+// FUNCTION: 00ac47e0
+void __stdcall Havok_FUN_00ac47e0(int a, int b, int c) {
+    Callee_ac47e0(a, b);
+}

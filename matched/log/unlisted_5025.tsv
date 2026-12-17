@@ -1,0 +1,5 @@
+004d2bc0	100.0	0	0	default	already matched (sister 00938490 automatch)
+004e9610	100.0	0	0	default	already matched (sister 00829620 automatch)
+005040b0	100.0	0	0	default	already matched (sister 009086a0 automatch)
+005044d0	100.0	60	1	default	thiscall byte arg: [this]=0, [+4]=arg, [+8]=0, [+5]=0x7f; returns this, ret 4
+00505270	100.0	60	1	default	stdcall: if (dst) *dst = *src (12-byte struct copy), ret 8

@@ -1,0 +1,5 @@
+00a419b0	100.0	0	0	default	already matched (pre-existing file, verified by check.py)
+00a4b6a0	100.0	0	0	default	already matched (pre-existing file, verified by check.py)
+00a4b9d0	100.0	0	0	/O2 /Gy /EHsc	ctor: base word store, vptr, volatile byte flag, then imported cdecl call on non-null arg
+00a4bdd0	100.0	0	0	default	already matched (pre-existing file, verified by check.py)
+00a4c1a0	100.0	0	0	default	already matched (pre-existing file, verified by check.py)

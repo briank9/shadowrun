@@ -1,0 +1,5 @@
+00ad3820	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched; verified
+00ad5460	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	Havok: int min (cdecl)
+00ad9b60	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	Havok: bool true at +0, arg at +4, return this
+00adf7b0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	Havok: a[2 - idx] with unsigned char idx at +0x1a
+00adf7d0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	Havok: three word zero stores (16, 18, 14)

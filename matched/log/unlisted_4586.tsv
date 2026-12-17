@@ -1,0 +1,5 @@
+00a5a400	100.0	0	0	default	existing file, verified MATCH
+00a5a640	100.0	0	1	default	new: base + i*56 via char* member accessor, thiscall
+00a5a660	100.0	0	1	default	new: same body as 00a5a640
+00a62ba0	100.0	0	1	default	new: char* data at +0x18, store at data+i*16+4
+00a653f0	100.0	0	0	default	existing file, verified MATCH

@@ -1,0 +1,5 @@
+0067b0c0	100.0	40	1	default	thiscall: (char*)this + (*pi<<6) + 0x178, ret 4
+006818f0	100.0	0	0	default	sister of 005c6690 (Container_GetCount), already matched
+00681910	100.0	0	0	default	sister of 005c6690 (Container_GetCount), already matched
+006841d0	100.0	40	1	default	cdecl wrapper: if (p) p->ctor_dtor(v) (callee thiscall ret 4)
+0068d2f0	100.0	30	1	default	thiscall-free: data + i*17 (int*), ret 4

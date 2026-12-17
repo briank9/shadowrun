@@ -1,0 +1,5 @@
+008f2db0	100.0	0	0	default	already matched (pre-existing file, verified by check.py)
+008f3080	100.0	0	0	default	already matched (pre-existing file, verified by check.py)
+008fc3a0	100.0	0	0	default	already matched (pre-existing file, verified by check.py)
+00924bd0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (pre-existing file, verified by check.py)
+0093d8e0	100.0	0	0	default	vector erase-front shape as thiscall member; sister 0093de80 is the stdcall form

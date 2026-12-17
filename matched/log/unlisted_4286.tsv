@@ -1,0 +1,5 @@
+005d9480	100.0	0	3	default	new: unsigned short table bit15 inverted, unsigned local
+005d94a0	100.0	0	3	default	new: unsigned short table bit14 inverted, unsigned local (shr not sar)
+005d9630	100.0	0	1	default	already matched (check.py MATCH, verified, not touched)
+005d9650	100.0	0	1	default	already matched (check.py MATCH, verified, not touched)
+005d9710	100.0	0	3	default	new: this + 56*i accessor

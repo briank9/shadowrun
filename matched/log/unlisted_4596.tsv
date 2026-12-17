@@ -1,0 +1,5 @@
+00ae3c30	100.0	0	0	default	existing file, verified MATCH
+00af3430	100.0	0	1	default	new: 2*(b0+b1+4*b2)+4 on byte fields, thiscall
+00b1ec70	100.0	0	3	default	new: fastcall (i, a); local mask m = 1u<<(i&31); int k=i>>5; a[k]^=m (sink variant c)
+00b352b0	100.0	0	4	/O2 /Gy	new: static noinline Swap352(base,i,float v) returns old value; register/stack shape found with no SSE2
+00b43a20	100.0	0	0	default	existing file, verified MATCH

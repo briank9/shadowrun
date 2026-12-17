@@ -1,0 +1,5 @@
+00ad06b0	100.0	0	0	default	already matched (gen_clusters E11), std::swap
+00ad1f60	100.0	0	0	default	already matched (automatch)
+00ad3100	100.0	60	1	default	stdcall one ptr arg: three RMW adds (+4 0x40, +8 1, +0xc 3)
+00ad3140	100.0	40	1	default	same shape: +0xc add 2
+00ad3160	100.0	60	2	default	same shape: +4 add 0x50, +0xc add 3

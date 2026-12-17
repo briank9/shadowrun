@@ -1,0 +1,5 @@
+00511960	100.0	0	1	default	already matched (check.py MATCH, verified, not touched)
+005127c0	100.0	0	1	default	already matched (check.py MATCH, verified, not touched)
+00518060	100.0	0	3	default	new: Elem48* At(i) = arr + i (table at +0x250)
+00518080	100.0	0	3	default	new: Elem48* At(i) = arr + i (table at +0x258)
+005180a0	100.0	0	3	default	new: Elem48* At(i) = arr + i (table at +0x260)

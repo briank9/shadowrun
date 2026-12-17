@@ -1,0 +1,5 @@
+00aa1940	100.0	0	3	default	new: static noinline Reset1940(p) takes p in eax by itself when the caller is in the same file
+00aa3ed0	100.0	0	1	default	new: ((int*)this)[j+8*i]=v, thiscall 3 args
+00aa4430	100.0	0	1	default	new: inner->Vf3(float) virtual slot 3, thiscall
+00aafe30	100.0	0	0	default	existing file, verified MATCH
+00ab05a0	100.0	0	0	default	existing file, verified MATCH

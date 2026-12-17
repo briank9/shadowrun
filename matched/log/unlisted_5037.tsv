@@ -1,0 +1,5 @@
+007aad80	100.0	120	2	default	thiscall int arg: (~m&v)|(~v&m) = xor, returned as float via fld of the stored bits
+007b3b40	100.0	0	0	default	sister of 00829620 (Iter_CopyFromPtrs), already matched
+007b3b70	100.0	0	0	default	sister of 00829620 (Iter_CopyFromPtrs), already matched
+0082afc0	100.0	0	0	default	sister of 00829620 (Iter_CopyFromPtrs), already matched
+00837ff0	100.0	90	2	default	thiscall (int,float) ret 8: store float +4, int +0, -1 at +8; returns this

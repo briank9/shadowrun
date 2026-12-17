@@ -1,0 +1,5 @@
+00952e00	100.0	0	1	default	already matched (check.py MATCH, verified, not touched)
+00953020	100.0	0	1	default	already matched (check.py MATCH, verified, not touched)
+00954980	100.0	0	1	default	already matched (check.py MATCH, verified, not touched)
+00974a40	100.0	0	3	default	new: same 5-arg forwarder shape as 0074dd80 (callee 0x9743d0)
+009788b0	100.0	0	3	default	new: float a>=b compare through double, bool return

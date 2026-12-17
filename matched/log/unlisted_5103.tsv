@@ -1,0 +1,5 @@
+005941c0	100.0	0	6	default	Havok ctor, vptr+byte+2 floats; g_hk_one_zero = .rdata float 0xf2a7a4 NOT value-verified
+005985e0	100.0	0	0	default	already matched (status 100.0, check MATCH)
+0059e550	100.0	0	0	default	already matched (status 100.0, check MATCH)
+0059e840	100.0	0	0	default	already matched (status 100.0, check MATCH)
+0059f640	100.0	0	0	default	already matched (status 100.0, check MATCH)
