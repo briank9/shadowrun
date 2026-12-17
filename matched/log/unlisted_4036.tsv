@@ -1,0 +1,5 @@
+005b4f00	100.0	0	0	default	pre-existing matched file (automatch: template itadd); check_many MATCH
+005b5240	100.0	0	0	default	pre-existing matched file (gen_clusters: C04); check_many MATCH
+005b5260	100.0	0	0	default	pre-existing matched file (gen_clusters: C04); check_many MATCH
+005b82e0	100.0	0	0	default	pre-existing matched file (automatch: template iteq); check_many MATCH
+005b84c0	100.0	0	0	default	pre-existing matched file (automatch: template iteq); check_many MATCH
