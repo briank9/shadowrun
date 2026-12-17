@@ -1,0 +1,18 @@
+00b754a5	100.0	1	1	/O1 /Oy- /Gy	stdcall byteswap_ulong intrinsic, return as float
+00b7cd23	100.0	1	1	/O1 /Gy	stdcall wrapper, third arg 1
+00b7de78	100.0	90	5	/O1 /Oy- /Gy	fabs((double)) intrinsic; float overload called _fabsf
+00b7f793	100.0	1	1	/O1 /Gy	12-byte POD copy ctor
+00b8cf7e	100.0	1	1	default	thiscall, null field returns 0 else base+count*2
+00ba1cd3	100.0	1	1	/O1 /Gy	clear field, mark locked, return 0
+00ba5f16	100.0	1	1	/O1 /Gy	stdcall wrapper, third arg 0
+00bb65e8	100.0	1	1	default	stdcall, zero int and two flag bytes
+00408c10	100.0	1	1	default	static noinline, set ptr then fill count
+00427ca0	100.0	1	1	default	store arg, set flag byte, call refresh
+00434700	100.0	1	1	default	null begin returns 0 else (end-begin)>>3
+0044f660	100.0	1	1	default	vptr store then list remove
+00459080	100.0	1	1	default	reset member, set flag, return 0
+0046d800	100.0	1	1	default	virtual slot 0x18 with (arg, 4)
+00471360	100.0	1	1	default	virtual slot 0x1c with (arg, 4)
+004769a0	100.0	1	1	default	virtual slot 0x1c with (arg, 1)
+0047b390	100.0	1	1	default	virtual slot 0x18 with (arg, 1)
+00484c60	100.0	1	1	default	bool, virtual slot 8 result <= arg

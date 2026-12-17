@@ -1,0 +1,14 @@
+009883e0	100.0	1	1	default	thiscall tail-jmp, arg vslot 0x1c with this
+009885b0	100.0	1	1	default	thiscall tail-jmp, arg vslot 0x20 with this
+00988748	0.0	5	0	default	skip: delay-load helper thunk (push regs; push desc; call; pop; jmp eax)
+00b74c39	100.0	1	1	/O1 /Gy	thiscall, reset then SafeFree(handle)
+00b7acff	100.0	70	6	/O1 /Gy	if (p==0) return 0; else tail-jmp; if(p) stores p back
+00b809bb	100.0	1	1	/O1 /Gy	stdcall wrapper, second arg 0xff
+00b8691a	100.0	1	1	/O1 /Gy	stdcall, null-check then vcall slot 0x10
+00b88405	100.0	1	1	/O1 /Oy- /Gy	thiscall float return, field+8 minus field+0
+00b8988e	100.0	1	1	/O1 /Gy	thiscall copy dword at +0xe0, return 0
+00b8cb59	100.0	1	1	/O1 /Gy	thiscall store two args at +8 and +0xc
+00b924b4	100.0	1	1	/O1 /Gy	this+4 thiscall, push arg then [this]
+00b970ef	100.0	1	1	/O1 /Gy	stdcall InterlockedIncrement(p+0x18)
+00b973e2	100.0	1	1	/O1 /Gy	stdcall zero three dwords through ecx
+00bb90cd	100.0	1	1	/O1 /Gy	stdcall call fn at +0x24 with data at +0x28
