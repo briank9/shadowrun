@@ -1,0 +1,19 @@
+00bd3180	100.0	1	1	default	thiscall if sub at +0x28 call ReleaseOrFree
+0043f030	100.0	1	1	default	thiscall g_alertMgr->Func410290(0)
+0048f570	100.0	20	4	default	volatile int t = g - 1; g = t
+004af720	100.0	4	2	default	thiscall if (p != 0) return p->f34 else 0
+004b5e40	100.0	1	1	default	stdcall inc dword at +0x50 and return it
+004b9440	100.0	1	1	default	thiscall if head head = head->next
+0051b9e0	100.0	1	1	default	thiscall pool.ReleaseInactiveNodes() == 0
+005ce4d0	100.0	0	1	default	thiscall if target target->counter at +0x4b4 -= 1
+005d1a40	100.0	1	1	default	thiscall EnterCriticalSection(this+0x538)
+005d3b00	100.0	1	1	default	thiscall EnterCriticalSection(&cs at +0xa98)
+005f5f50	100.0	1	1	default	stdcall store byte 1 at +0x492
+00609ec0	100.0	1	1	default	cdecl Mem_AllocWithTlsHeap(a, g)
+00632fe0	100.0	1	1	default	thiscall if flag_1 Ordinal_5007(a)
+00633250	100.0	1	1	default	ctor stores this into g_DAT_0153b588
+00636b80	100.0	1	1	default	cdecl memset wrapper
+0063c2a0	100.0	1	1	default	thiscall vptr then sub.Notify
+0063d020	100.0	0	1	default	thiscall if (this) vf4(1)
+0063d930	100.0	1	1	default	thiscall mid->target->ListContainsByFind
+0065d140	100.0	1	1	default	thiscall field_18 = field_14; field_04 = 1
