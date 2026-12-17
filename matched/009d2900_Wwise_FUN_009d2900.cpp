@@ -1,27 +1,26 @@
-// STATUS: 47.6% partial (COMPILER 1310; was 37.2% with VS2005)
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /EHsc /c /nologo
-struct WwiseInner {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual int vf5(int);
-};
-struct WwiseOwner {
-    char pad_0[8];
-    WwiseInner* inner;     // +0x08
-    char pad_c[0x2e - 0xc];
-    short f2e;             // +0x2e
-    char pad_30[0x70 - 0x30];
-    unsigned char b70;     // +0x70
-    int Wwise_FUN_009d2900(int a);
+// FLAGS: /O2 /Gy
+// FUNCTION: 0x009d2900
+// STATUS: MATCH
+
+struct Sub {
+    virtual void V0(); virtual void V1(); virtual void V2();
+    virtual void V3(); virtual void V4();
+    virtual int V5(int a);
 };
 
-// FUNCTION: 009d2900
-int WwiseOwner::Wwise_FUN_009d2900(int a) {
-    if (a == 1) f2e = 0;
-    if (b70) return 1;
-    return inner->vf5(a);
-}
+struct Obj {
+    unsigned char pad0[8];
+    Sub* sub;
+    unsigned char padC[0x22];
+    unsigned short w2e;
+    unsigned char pad30[0x40];
+    bool b70;
+    int Func(int a) {
+        if (a == 1) w2e = 0;
+        if (!b70) return sub->V5(a);
+        return 1;
+    }
+};
+
+int (Obj::*g_keep)(int) = &Obj::Func;

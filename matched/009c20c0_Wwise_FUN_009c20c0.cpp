@@ -1,23 +1,21 @@
-// STATUS: 71.4% partial (cl 13.10.3077, /O2 /Gy; was 42.9%)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-struct WObj {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-    virtual void s6();
-    virtual void s7();
-    virtual void s8();
-    virtual void s9();
-    virtual void Slot10(char** pp, int* cnt);
-    char pad4[0x30 - 4];
-    unsigned char flag30;
-    void Step(char** pp, int* cnt);
+// FUNCTION: 0x009c20c0
+// STATUS: MATCH
+
+struct Obj {
+    unsigned char pad[0x2c];
+    bool flag;
+    virtual void V0(); virtual void V1(); virtual void V2(); virtual void V3();
+    virtual void V4(); virtual void V5(); virtual void V6(); virtual void V7();
+    virtual void V8(); virtual void V9();
+    virtual int V10(unsigned char** ppData, unsigned int* pSize);
+    int ReadFlag(unsigned char** ppData, unsigned int* pSize) {
+        unsigned char b = *(*ppData)++;
+        (*pSize)--;
+        flag = (b != 0);
+        return V10(ppData, pSize);
+    }
 };
-// FUNCTION: 009c20c0
-void WObj::Step(char** pp, int* cnt) {
-    unsigned char c = *(*pp)++; int n = *cnt; flag30 = c != 0; n--; *cnt = n; Slot10(pp, cnt);
-}
+
+int (Obj::*g_keep)(unsigned char**, unsigned int*) = &Obj::ReadFlag;
