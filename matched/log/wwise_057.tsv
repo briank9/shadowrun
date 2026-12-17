@@ -1,0 +1,5 @@
+009b7740	100.0	29	1	/O2 /Gy	COMPILER 1310, DoRelease(); b0=1; return 1
+009c5f70	100.0	29	1	/O2 /Gy	COMPILER 1310, g_mgr1->Remove(this); g_mgr2->Remove(this)
+009c76c0	100.0	29	1	/O2 /Gy	COMPILER 1310, a.z*b.z + a.y*b.y + a.x*b.x
+009cccf0	100.0	29	2	/O2 /Gy	COMPILER 1310, Base ctor f4/f8=0 + Derived vtable + Sub ctor
+009d6e90	100.0	29	1	/O2 /Gy	COMPILER 1310, dtor if field24 Cleanup() + Base::~Base
