@@ -1,0 +1,3 @@
+00824450	100.0	218	11	default	improved from 95.2%: MATCH - the 3 kind callees are thiscall members called on cap (ecx live), ((FlagTable*)cap)->SetEntryFlagInverted(m == 0, index)
+0048ae10	95.8	413	25	default	improved from 95.2%: knobs J_(h->prev) only; c-in-al-with-call-spill vs hdr/this callee-saved choice still open (non-volatile c: p-5 gives c=bl, hdr-4 gives this/hdr ebx/ebp swap); Tn subsets, bitfield/struct flags, forceinline small/big path helpers, c/hdr decl forms all no change
+005274a0	95.2	87	7	default	unchanged: dead end - original reloads row1/col1 at the TRE loop head (back edge has al=c1, cl=r1), ours keeps them in al/cl; manual goto-TRE in all 24 assignment orders, volatile/Tn/local reads of row1/col1, named/ptr/unsigned tail args all no gain

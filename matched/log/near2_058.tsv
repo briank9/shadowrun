@@ -1,0 +1,3 @@
+009444d0	95.9	26	6	default	unchanged: knobs 110 variants (join/pad/vol singles+pairs) all 95.9; known dead end (mov ecx,esi before push eax at Equip vcall)
+00609050	95.9	804	24	default	unchanged: knobs 426 variants + ~3300 sink variants; reading radius via forwardProfile.radius inside the store fixes base/radius xmm1/xmm2 roles (insn 98.0%, 6 differ) but stores then stay ahead of the 2nd For() loads (94.4% bytes); best scratch matched/scratch/near2_058_6090_v5.cpp
+00765180	95.9	76	14	default	unchanged: knobs 232 variants + 75 sink variants (noalias on each callee, inner body forceinline ps helper, loop shapes, Tn(this)/Tn(list)/Tn(item) pairs) all identical 86.0% insn; item/hud/key callee-saved colouring + this reload at inner latch rigid

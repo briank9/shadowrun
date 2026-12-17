@@ -1,4 +1,5 @@
-// STATUS: 95.2% third dot product loads m[2].x later and swaps the multiply operands
+// STATUS: MATCH
+template<class T> __forceinline volatile T& VOL_(T& x) { return (volatile T&)x; }
 struct Vec3 { float x,y,z; };
 struct __declspec(align(16)) Vec4 {
     float x,y,z,w;
@@ -24,7 +25,7 @@ Vec4 Color_ApplyMatrixAndLuma(const Vec4* m, const Vec3& n) {
     color.y = m[1].Dot(v);
     color.z = m[2].Dot(v);
     Vec4 q;
-    q.x = v.x*v.y;
+    VOL_(q.x) = v.x*v.y;  // volatile store through a forceinline ref helper (knobs vol); a plain *(volatile float*)& cast gives 57.8%
     q.y = v.y*v.z;
     q.z = v.z*v.z;
     q.w = v.x*v.z;

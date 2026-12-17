@@ -1,4 +1,5 @@
-// STATUS: 95.2% viewport via inline Xf4(const Vec4&, const Mat4&); local block p.x/p.y xmm roles + InvertRigid scheduling differ (Xf3 helper fixes those but flips viewport rows y-w)
+// STATUS: 99.4% knobs joins J_(s.r[k].y) on the 3 view.r[1] stores + J_ on viewport o.y fix all code; only slots differ: the joined r[1] temps spill to [esp+4..c] instead of staying in view at [esp+0x1c..0x24], so projected.y spills to +0xc not +4 (Pad/pin/volatile/named/Vec3-temp/by-value Inv forms all worse)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Vec3 { float x, y, z; };
 struct Vec4 { float x, y, z, w; };
 struct __declspec(align(16)) Mat3 { Vec3 r[3], t; };
@@ -10,9 +11,9 @@ __forceinline void InvertRigid(Mat3& d, const Mat3& s)
     d.r[0].x = s.r[0].x;
     d.r[0].y = s.r[1].x;
     d.r[0].z = s.r[2].x;
-    d.r[1].x = s.r[0].y;
-    d.r[1].y = s.r[1].y;
-    d.r[1].z = s.r[2].y;
+    d.r[1].x = J_(s.r[0].y);
+    d.r[1].y = J_(s.r[1].y);
+    d.r[1].z = J_(s.r[2].y);
     d.r[2].x = s.r[0].z;
     d.r[2].y = s.r[1].z;
     d.r[2].z = s.r[2].z;
@@ -25,7 +26,7 @@ __forceinline float Pad(float a){ float q = a; return q; }
 __forceinline Vec4 Xf4(const Vec4& c, const Mat4& m) {
     Vec4 o;
     o.x = m.r[0].x * c.x + m.r[1].x * c.y + m.r[2].x * c.z + m.r[3].x * c.w;
-    o.y = m.r[0].y * c.x + m.r[1].y * c.y + m.r[2].y * c.z + m.r[3].y * c.w;
+    o.y = J_(m.r[0].y * c.x + m.r[1].y * c.y + m.r[2].y * c.z + m.r[3].y * c.w);
     o.z = m.r[0].z * c.x + m.r[1].z * c.y + m.r[2].z * c.z + m.r[3].z * c.w;
     o.w = m.r[0].w * c.x + m.r[1].w * c.y + m.r[2].w * c.z + m.r[3].w * c.w;
     return o;

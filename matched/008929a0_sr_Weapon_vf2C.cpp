@@ -1,4 +1,5 @@
-// STATUS: 95.4% - same size, owner copy and floating-point timer and charge code differ
+// STATUS: 95.6% improved from 95.4% by knobs J_ on the Resolve entry pointer; open: owner copy before the null test (p/owner coalesce), charge ?: coalesced into xmm3 zero, carry+dt roles (Tn(dt) fixes it but breaks others), t store at join
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // Update event timers, charge, model rotation and curve-driven status.
 struct Pair {
   int a, b;
@@ -11,7 +12,7 @@ void __cdecl Order_Callback();                     // 0x7fc340
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 __forceinline void* Resolve(const unsigned& h) {
-    volatile HandleEntry* q = &g_HandleTable[h & 0xffff];
+    volatile HandleEntry* q = J_(&g_HandleTable[h & 0xffff]);
     void* o = q->obj;
     unsigned t = q->tag;
     volatile HandleEntry e;

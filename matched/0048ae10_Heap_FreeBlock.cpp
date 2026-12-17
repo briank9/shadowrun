@@ -1,4 +1,5 @@
-// STATUS: 95.2% small path exact; flags byte is volatile (original reloads it only on the report path) and big path addresses the header via hdr (ebx-4) instead of p (edi-5); writing p-5 there makes hdr lose ebx to this
+// STATUS: 95.8% small path exact; flags byte is volatile (original keeps it in al and reloads only on the report path) and big path addresses the header via hdr (ebx-4) instead of p (edi-5); non-volatile c makes c take bl (p-5) or this/hdr swap ebx/ebp (hdr-4); J_(h->prev) knob
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern "C" __declspec(dllimport) long __stdcall InterlockedExchangeAdd(volatile long* dst, long val);
@@ -98,7 +99,7 @@ void Heap::FreeBlock(char* p, int unused)
         (*prev)->next = next;
         BigHdr* h = *(BigHdr**)(hdr - 4);
         if (h->next)
-            (*h->next)->prev = h->prev;
+            (*h->next)->prev = J_(h->prev);
     } else {
         g_bigHead = next;
         if (next)

@@ -1,4 +1,4 @@
-// STATUS: 95.2% only the mode/kind switch block differs: original keeps mode in eax and kind/index in edx (ours mode in edx)
+// STATUS: MATCH
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -49,9 +49,9 @@ struct CacheIter {
 
 namespace Adept { struct AIInterface { void vf33(); char pad[0x50]; }; }
 
-void __stdcall Table_SetEntryFlagInverted(bool on, int idx);   // 0x922570
-void __stdcall Array_SetFlagAt35(bool on, int idx);            // 0x922610
-void __stdcall Class_SetEntryFlagByIndex(bool on, int idx);    // 0x9225c0
+struct FlagTable { void SetEntryFlagInverted(char value, int index); };   // 0x922570
+struct FlagArray { void SetFlagAt35(bool on, int index); };              // 0x922610
+struct FlagClass { void SetEntryFlagByIndex(bool enabled, int index); }; // 0x9225c0
 
 
 namespace sr {
@@ -88,9 +88,9 @@ void Action_BuyMenu::vf33()
               cap->SetEnabled(false);
             } else {
               switch (kind) {
-              case 1: Table_SetEntryFlagInverted(m == 0, index); break;
-              case 2: Array_SetFlagAt35(m == 0, index); break;
-              case 3: Class_SetEntryFlagByIndex(m == 0, index); break;
+              case 1: ((FlagTable*)cap)->SetEntryFlagInverted(m == 0, index); break;
+              case 2: ((FlagArray*)cap)->SetFlagAt35(m == 0, index); break;
+              case 3: ((FlagClass*)cap)->SetEntryFlagByIndex(m == 0, index); break;
               }
             }
           }
