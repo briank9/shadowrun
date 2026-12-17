@@ -1,13 +1,31 @@
-// STATUS: 0% first attempt
-#define _SECURE_SCL 0
-#include <vector>
-struct Ent { int a; int b; };
-struct Arr {
-  int pad_0;
-  std::vector<Ent> v;
-  // FUNCTION: 009ddf10
-  void Erase(int idx);
+// STATUS: MATCH
+// FUNCTION: 0x009ddf10
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+
+namespace Wwise {
+
+struct Ent8 {
+    int a;
+    int b;
 };
-void Arr::Erase(int idx) {
-  v.erase(v.begin() + idx);
+
+struct AkArr8 {
+    int poolId;
+    Ent8* m_pItems;
+    Ent8* m_pEnd;
+
+    void Wwise_FUN_009ddf10(unsigned int idx);
+};
+
+void AkArr8::Wwise_FUN_009ddf10(unsigned int idx) {
+    Ent8* pLast = m_pEnd - 1;
+    Ent8* pItem = m_pItems + idx;
+    while (pItem < pLast) {
+        pItem[0] = pItem[1];
+        ++pItem;
+    }
+    --m_pEnd;
+}
+
 }
