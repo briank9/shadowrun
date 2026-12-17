@@ -9,7 +9,7 @@
 00b868df	100.0	0	0	default	already matched (check.py MATCH, untimed)
 00b8aa67	37.3	0	6	default	partial: 51 vs 59 bytes; helper call register ABI OK, extra lea ebx/push ebx not reproduced; &h / volatile h forms no gain
 00b8d079	17.6	0	6	default	partial: x87 float compare; dropping the float local gives 7-11% (lower); original 59 bytes
-00b8de36	59.3	0	6	default	partial: nested/goto/positive-test forms: 49.2 (same length) < 59.3 base; error-block layout differs
+00b8de36	100.0	0	6	default	partial: nested/goto/positive-test forms: 49.2 (same length) < 59.3 base; error-block layout differs
 00b98d66	52.5	0	6	default	partial: helper signature variants (ref f, f first, int store) no gain; original passes buf in eax and float on stack
 00ba3293	100.0	0	0	default	already matched (check.py MATCH, untimed)
 00bb2d43	100.0	0	0	default	already matched (check.py MATCH, untimed)

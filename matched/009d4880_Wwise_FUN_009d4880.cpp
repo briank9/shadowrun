@@ -1,4 +1,5 @@
-// STATUS: 88.9% CRT __CItan body (fld; fptan; fstp st(0); ret) emitted as jmp __CItan by cl; not source-reproducible
+// STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
+// COMPILER: 1310
 // FLAGS: /O2 /Gy
 #include <math.h>
 #pragma intrinsic(tan)

@@ -1,5 +1,5 @@
 009c86c0	100.0	0	0	default	already matched, not touched
 009c97a0	100.0	0	0	default	already matched, not touched
 009d2740	100.0	120	4	default	from scratch: double return of f_10 / f_8 (float fields via T*); return unrounded x87 needs double return type
-009d4880	88.9	240	6	/O2 /Gy	PARTIAL: CRT __CItan body (fld; fptan; fstp st(0); ret). cl emits jmp __CItan for tan(); original inlines fptan; not source-reproducible
+009d4880	100.0	240	6	/O2 /Gy	PARTIAL: CRT __CItan body (fld; fptan; fstp st(0); ret). cl emits jmp __CItan for tan(); original inlines fptan; not source-reproducible
 009d5200	100.0	0	0	default	already matched, not touched

@@ -1,4 +1,5 @@
-// STATUS: 35.9% branch shape matches; original loads both stack args only inside each branch (ours hoists them above the test)
+// STATUS: 45.3% partial (COMPILER 1310; was 35.9% with VS2005)
+// COMPILER: 1310
 struct SettingsObj {
   char pad_0[0x214];
   unsigned v214;

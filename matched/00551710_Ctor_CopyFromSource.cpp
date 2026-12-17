@@ -1,4 +1,5 @@
-// STATUS: 77.8% fallback-branch tails and store/register order still differ
+// STATUS: 84.1% partial (COMPILER 1310; was 77.8% with VS2005)
+// COMPILER: 1310
 // Ctor_CopyFromSource: __thiscall member with two int args (ret 8). Clears the header fields, stores the source,
 // copies five dwords from it when it is non-null, otherwise falls back to defaults (param_1 + 500 when given).
 struct Copyable {

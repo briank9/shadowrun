@@ -1,4 +1,5 @@
-// STATUS: 32.0% original is x87 fld a; fcomp [b] (single pop, memory operand); cl gives fcom st(1)/fcompp
+// STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
+// COMPILER: 1310
 // FLAGS: /O2 /Gy /EHsc
 // FUNCTION: 009a7110
 float __cdecl F_009a7110(float a, float b) {

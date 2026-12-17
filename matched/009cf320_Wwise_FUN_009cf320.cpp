@@ -1,5 +1,6 @@
+// STATUS: 57.8% partial (COMPILER 1310; was 51.0% with VS2005)
+// COMPILER: 1310
 // FLAGS: /O2 /Gy /EHsc
-// STATUS: 51.0% - x87 statement order found (fmul k memory operand); the k load is still hoisted
 // Thiscall: writes a 4-float record from a source record and a scale (x87 float math, no SSE2).
 union FI { float f; int i; };
 struct Src { FI v[16]; };

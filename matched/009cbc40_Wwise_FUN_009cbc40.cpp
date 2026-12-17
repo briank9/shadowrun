@@ -1,4 +1,5 @@
-// STATUS: 46.2% indexed global store x 0x78: original loads v before imul, ours shl/sub (not solved)
+// STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
+// COMPILER: 1310
 // FLAGS: /O2 /Gy /EHsc
 // FUNCTION: 009cbc40
 struct Slot5334 {

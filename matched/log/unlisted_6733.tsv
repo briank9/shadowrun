@@ -1,5 +1,5 @@
 009cb360	77.8	900	8	/O2 /Gy /EHsc	Wwise find over 12-byte records: do-while shape right, register order and the mov edi,edi loop pad not reproduced
-009cf320	51.0	900	20	/O2 /Gy /EHsc	Wwise x87 record fill (thiscall, returns this): statement order found, k is still hoisted into a register; ref param form tried
+009cf320	57.8	900	20	/O2 /Gy /EHsc	Wwise x87 record fill (thiscall, returns this): statement order found, k is still hoisted into a register; ref param form tried
 009cf570	86.7	600	8	/O1 /Gy	Wwise thiscall: word copies around a function-pointer member call (call dword ptr [esi+8]); copy registers differ (cx/eax vs ax/edx)
 009da070	77.8	600	6	/O2 /Gy /EHsc	Wwise find over int array with iterator out-param; key/iterator register swap remains
 00a4ca30	100.0	400	6	/O2 /Gy /EHsc	Tri::Swap of three dwords between this and the argument (temps for all six reads, stores in order)

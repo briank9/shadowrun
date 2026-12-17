@@ -1,5 +1,6 @@
+// STATUS: 64.1% partial (COMPILER 1310; was 35.9% with VS2005)
+// COMPILER: 1310
 // FLAGS: /O2 /Gy /EHsc
-// STATUS: 35.9% original keeps x87 fcomp + reload + test ah,5 form; ours uses fcompp
 extern "C" __declspec(dllimport) void __cdecl Imp_Low(double v);
 extern "C" __declspec(dllimport) void __cdecl Imp_High(double v);
 extern const float g_lim;

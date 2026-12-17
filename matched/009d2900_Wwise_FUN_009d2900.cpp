@@ -1,4 +1,5 @@
-// STATUS: 37.2% not reproduced
+// STATUS: 47.6% partial (COMPILER 1310; was 37.2% with VS2005)
+// COMPILER: 1310
 // FLAGS: /O2 /Gy /EHsc /c /nologo
 struct WwiseInner {
     virtual void vf0();

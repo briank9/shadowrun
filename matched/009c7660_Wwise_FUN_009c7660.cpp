@@ -1,4 +1,5 @@
-// STATUS: 35.7% x87 frac helper: (int) cast is an x87 call returning eax; float reload order differs (not solved)
+// STATUS: 50.0% partial (COMPILER 1310; was 35.7% with VS2005)
+// COMPILER: 1310
 // FLAGS: /O2 /Gy /EHsc
 // FUNCTION: 009c7660
 extern const float g_k5334a;

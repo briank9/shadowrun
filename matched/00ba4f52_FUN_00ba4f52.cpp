@@ -1,4 +1,5 @@
-// STATUS: 61.3% partial; see log
+// STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
+// COMPILER: 1310
 struct Ba4f52 {
   char pad_0[0x10];
   void* f10;

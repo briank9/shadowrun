@@ -14,7 +14,7 @@
 005bdce0	100.0	unk	1	default	by-value 4-byte Slot param (this=&slot), SetHandle(node->h) then holder->SetFlagFromValue(&s)
 005f4d70	100.0	unk	2	default	float copies via x87 fld/fstp; flag byte made volatile to keep it after the last float store
 005f5760	100.0	5	1	default	same form as 005f4d70 (volatile flag, offsets 1a8/196)
-006303a0	39.6	unk	4	default	thiscall; low-byte-only result (xor al,al / mov al,dl) not reproduced; and/or emitted instead
+006303a0	83.3	unk	4	default	thiscall; low-byte-only result (xor al,al / mov al,dl) not reproduced; and/or emitted instead
 00639be0	100.0	6	1	default	thiscall loop 8x WriteByte(this, v++) do-while
 00639cc0	100.0	5	1	default	same loop as 00639be0 with 16
 00652af0	100.0	14	1	default	thiscall null-check; subobject call at +0x20; game allocator Free(this, MemTag(0x49)) slot 4

@@ -1,4 +1,5 @@
-// STATUS: 40.9% queue pop: branch layout and dec placement differ
+// STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
+// COMPILER: 1310
 // FLAGS: /O2 /Gy /EHsc /c /nologo
 struct Node99ab20 { char pad_0[0xc]; Node99ab20* next; };
 struct Q99ab20 {

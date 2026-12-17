@@ -1,4 +1,5 @@
-// STATUS: 32.1% callee is stdcall via vtable slot 0 with obj from field_0; original calls through edx while ours uses ecx; ecx=this in original
+// STATUS: 96.3% partial (COMPILER 1310; was 32.1% with VS2005)
+// COMPILER: 1310
 extern char g_f27eb8;
 extern "C" void* __stdcall DestroyPool(void* p);
 

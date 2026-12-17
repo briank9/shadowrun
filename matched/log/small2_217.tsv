@@ -7,7 +7,7 @@
 006423c0	100.0	0	0	default	already MATCH
 00652f00	100.0	0	0	default	already MATCH
 0065cc60	39.7	0	0	default	cur>>3 moved before flag test; 39.7 (was 36.2)
-0066c430	37.9	0	0	default	ring 64-bit lo/hi increment via unsigned __int64 ref: 37.9 (was 20.7); limit/esi and old-hi slot not reproduced
+0066c430	55.2	0	0	default	ring 64-bit lo/hi increment via unsigned __int64 ref: 37.9 (was 20.7); limit/esi and old-hi slot not reproduced
 00670740	100.0	0	0	default	already MATCH
 00674d80	100.0	0	0	default	already MATCH
 00676130	89.7	0	0	default	value/vtable-slot register swap ecx/edx; 18 variants no gain (kept 89.7)

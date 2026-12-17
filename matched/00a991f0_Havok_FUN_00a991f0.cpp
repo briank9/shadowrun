@@ -1,5 +1,6 @@
+// STATUS: 46.4% partial (COMPILER 1310; was 32.7% with VS2005)
+// COMPILER: 1310
 // FLAGS: /O2 /Gy /EHsc
-// STATUS: 32.7% Havok pool temps (3 Init/Get calls); float compare order and temp slots differ
 #define K7894 ((const char*)0xfd6bec)
 struct Pool1 {
     void Init(int a, const char* s);

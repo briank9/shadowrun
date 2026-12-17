@@ -1,4 +1,5 @@
-// STATUS: 33.3% lookup returns the wrong register layout: original keeps h in edx, p in eax and shares one xor/ret block; ours 61/63 bytes
+// STATUS: 46.0% partial (COMPILER 1310; was 33.3% with VS2005)
+// COMPILER: 1310
 struct Ent_00744ce0 { char pad_0[0x18]; int val; };
 struct Pool_00744ce0 { int pad_0; Ent_00744ce0** first; Ent_00744ce0** last; };
 

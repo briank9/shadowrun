@@ -1,5 +1,6 @@
+// STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
+// COMPILER: 1310
 // FLAGS: /O2 /Gy /hotpatch
-// STATUS: 67.5% original keeps p in eax and key in edx (ours swaps them); return form and loop rotation tried
 struct WPtrVec {
   char pad_0[4];
   int* first;

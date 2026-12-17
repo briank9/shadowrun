@@ -10,6 +10,8 @@ Optional file-wide flags line (default: /O2 /Gy /EHsc /arch:SSE2):
     // FLAGS: /O2 /Gy
 Optional, only for code that was built with VS2005 RTM instead of SP1 (needs RTM installed, see SR_VCVARS_RTM):
     // COMPILER: RTM
+Or, for code built with VS .NET 2003 (cl 13.10; needs the Visual C++ Toolkit 2003, see SR_VCVARS_1310):
+    // COMPILER: 1310
 Prints a score per function; on a mismatch, prints our asm and the original asm side by side.
 Exit status 0 when every claimed function is a 100% byte match.
 """
@@ -46,16 +48,26 @@ def parse(src):
     return funcs, flags
 
 RTM_VCVARS = os.environ.get('SR_VCVARS_RTM', r'C:\vc8rtm\vcvars_rtm.bat')
+# `// COMPILER: 1310` = VS .NET 2003 (cl 13.10): the exe's Rich header lists 133+ objects built with Utc1310_CPP
+# (prebuilt third-party libs, e.g. Wwise). Our VM has the free Visual C++ Toolkit 2003 (13.10.3052).
+VC71_VCVARS = os.environ.get('SR_VCVARS_1310', r'C:\Program Files (x86)\Microsoft Visual C++ Toolkit 2003\vcvars32.bat')
+
+def compiler_of(src):
+    for l in open(src, errors='replace'):
+        m = re.match(r'\s*//\s*COMPILER:\s*(RTM|1310)\b', l)
+        if m: return m.group(1)
+    return None
 
 def wants_rtm(src):
     """True if the source says `// COMPILER: RTM`: some statically linked library code (Havok) was built with VS2005 RTM
     (14.00.50727.42), which differs from SP1 (.762, our standard) in a few x87 functions, e.g. 00abaf40"""
-    return any(re.match(r'\s*//\s*COMPILER:\s*RTM\b', l) for l in open(src, errors='replace'))
+    return compiler_of(src) is not None   # also 1310: both go through compile_rtm one file at a time
 
 def compile_rtm(src, out, flags):
     """cl2005.py in its own process, so that SR_VCVARS is different without affecting other threads"""
+    vcv = VC71_VCVARS if compiler_of(src) == '1310' else RTM_VCVARS
     r = subprocess.run([sys.executable, '-I', os.path.join(HERE, 'cl2005.py'), src, '-o', out, '--', *flags],
-                       capture_output=True, text=True, errors='replace', env={**os.environ, 'SR_VCVARS': RTM_VCVARS})
+                       capture_output=True, text=True, errors='replace', env={**os.environ, 'SR_VCVARS': vcv})
     if r.returncode == 0 and os.path.exists(out): return 0, out
     print((r.stdout + r.stderr).strip())
     print(f'(this source needs VS2005 RTM: {RTM_VCVARS}; set SR_VCVARS_RTM if yours is somewhere else)')

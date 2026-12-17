@@ -1,4 +1,5 @@
-// STATUS: 40.9% only diff: case 0x12 uses inc eax (knows eax==0) where original has xor eax,eax; inc eax (2-byte shift)
+// STATUS: 82.9% partial (COMPILER 1310; was 40.9% with VS2005)
+// COMPILER: 1310
 // FLAGS: /O1 /Gy
 struct XUIMessage {
     unsigned cbSize;

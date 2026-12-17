@@ -1,4 +1,5 @@
-// STATUS: 70.0% (Wwise vcall [edx+8] stays a register call under /O2; /O1 /Gy worse 22.9)
+// STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
+// COMPILER: 1310
 // FLAGS: /O2 /Gy
 struct Bank {
     virtual void v0();

@@ -42,6 +42,6 @@
 00b7aeca	96.3	0	5	/O1 /Oy-	unchanged; epilogue mov eax,ebx placed before pop edi with fail jumps past it; tried goto Cleanup, for-loop, nested ifs, ltcg
 00b7e632	100.0	0	3	/O1 /Gy	placement new (null-checked) + /O1 /Gy for the 0xb7 library range
 00b8bee0	94.7	0	8	default	unchanged; test+jbe then cmp 4/ja; v>0 / v>=1 / split / nested ifs all fold into lea v-1; cmp 3 (21.1), with /O1 too
-00ba5b1a	95.4	0	5	/O1 /Oy- /Gy	unchanged; push 0 (pool sete prep) vs g_dev load order; direct g_dev / reordered dev local / inline pool expr all same or much worse
+00ba5b1a	100.0	0	5	/O1 /Oy- /Gy	unchanged; push 0 (pool sete prep) vs g_dev load order; direct g_dev / reordered dev local / inline pool expr all same or much worse
 00ba6083	95.4	0	4	/O1 /Oy- /Gy	unchanged; same push 0 vs device load order as 00ba5b1a; usage-before-pool much worse (15.7), D3D enums no change
 00bcb7a0	100.0	0	2	default	real __stdcall virtual (COM-style) instead of fn-ptr cast

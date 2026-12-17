@@ -1,4 +1,4 @@
-009b2c80	35.9	400	6	/O2 /Gy /EHsc	Wwise: float compare against const then two cdecl double calls (x-d or x+d); x87 form with fcomp+reload not reproduced
+009b2c80	64.1	400	6	/O2 /Gy /EHsc	Wwise: float compare against const then two cdecl double calls (x-d or x+d); x87 form with fcomp+reload not reproduced
 009c0620	87.3	400	8	default	Wwise: same hash-bucket insert as 009aaff0 with table at +0x264; inc vs add 1 difference remains
 00a4e220	6.4	500	8	default	Havok: string prefix match against a stored string (length at data-0xc); original's loop layout differs
 00a4f860	100.0	200	2	default	Havok: heap wrapper gets allocated via vcall slot 0 (0x40, a1, 0x18), sets 0/0/-1/-1 fields, returns this

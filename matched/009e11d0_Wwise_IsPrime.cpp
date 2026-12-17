@@ -1,4 +1,5 @@
-// STATUS: 85.9% partial
+// STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
+// COMPILER: 1310
 // FLAGS: /O2 /Gy /fp:fast
 #include <math.h>
 // FUNCTION: 009e11d0

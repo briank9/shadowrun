@@ -1,3 +1,3 @@
 00ba6083	95.4	200	10	/O1 /Oy- /Gy	unchanged: push 0 vs device load order; ~1900 sink variants (x?x:x on dev/flags/pool, Tn/Fi, decl orders, inline CreateTexture wrappers, C lpVtbl style, if/else usage) all <=95.4; natural (non-volatile) forms lose the [ebp-4] spill
-00ba5b1a	95.4	20	1	/O1 /Oy- /Gy	unchanged: same push 0 vs g_dev load order as sister 00ba6083 (all 00ba6083 sink families failed there)
+00ba5b1a	100.0	20	1	/O1 /Oy- /Gy	unchanged: same push 0 vs g_dev load order as sister 00ba6083 (all 00ba6083 sink families failed there)
 00b9d2c9	98.8	260	16	/O1 /Oy- /Gy	improved from 95.4%: GetCharPos x in its own {} block plus separate for-loop var e packs x/e into one slot above hParent; left: canonical x87 fadd operand order pos/v (forms, refs, arrays, temps, Fi all same)

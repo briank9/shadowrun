@@ -1,4 +1,5 @@
-// STATUS: 80.3% Win32 IAT wrapper (buf[0]=0x3c, bool result): volatile cmp of param gets 80%; reg order of param still differs
+// STATUS: 98.7% partial (COMPILER 1310; was 80.3% with VS2005)
+// COMPILER: 1310
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern "C" __declspec(dllimport) void __stdcall Unlisted_ImpA(int h, int v);
 extern "C" __declspec(dllimport) int __stdcall Unlisted_ImpB(int h, unsigned int* buf);

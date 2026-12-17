@@ -1,4 +1,5 @@
-// STATUS: 58.0% only diff: cases 1/11 return 1 as lea eax,[esi-0x3f] (ours) vs mov eax,1 (orig) -> 4-byte shift; real size 676 (TSV 236)
+// STATUS: 63.0% partial (COMPILER 1310; was 57.7% with VS2005)
+// COMPILER: 1310
 // Havok hkpJobQueueUtils::popIntegrateJob-style: copy jobIn to jobOut, then split the job by sub type.
 struct hkpSimulationIsland;
 template<class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlags; };

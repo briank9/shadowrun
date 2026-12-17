@@ -1,4 +1,4 @@
-009b3490	69.4	0	5	default	partial: Wwise call sequence; the memory-operand vcall (call dword ptr [eax+0x11c]) is not reproduced (seconds not recorded)
+009b3490	100.0	0	5	default	partial: Wwise call sequence; the memory-operand vcall (call dword ptr [eax+0x11c]) is not reproduced (seconds not recorded)
 00a6b200	0.0	0	0	default	not matched: Havok ctor with vptrs and out-of-line base init; not attempted further (seconds not recorded)
 00a877d0	0.0	0	0	default	not matched: Havok ctor with alloc and interleaved vptr; not attempted further (seconds not recorded)
 00abc8c0	0.0	0	0	default	not matched: Havok ctor zero run with 0x80000000 pairs and vptr in the middle; not attempted further (seconds not recorded)

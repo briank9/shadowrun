@@ -1,4 +1,5 @@
-// STATUS: 31.0% partial (auto-logged by batch unlisted_7307-7318 helper)
+// STATUS: 50.0% partial (COMPILER 1310; was 31.0% with VS2005)
+// COMPILER: 1310
 struct Msg {
     unsigned short t0;   // +0
     unsigned short a2;   // +2

@@ -1,4 +1,5 @@
-// STATUS: 47.3% not reproduced
+// STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
+// COMPILER: 1310
 // FLAGS: /O2 /Gy /EHsc /c /nologo
 struct Glob9ae660 { void Fn9a1cf0(int a, int b); };
 extern Glob9ae660* g_9ae660;          // [0x195ae38]

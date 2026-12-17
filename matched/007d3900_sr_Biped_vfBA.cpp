@@ -1,4 +1,5 @@
-// STATUS: 57.1% Float load and flag check order, eax/edx selection
+// STATUS: 85.7% partial (COMPILER 1310; was 57.1% with VS2005)
+// COMPILER: 1310
 void __stdcall Ordinal_5021(unsigned, unsigned, unsigned);
 
 struct EncodedFloat {

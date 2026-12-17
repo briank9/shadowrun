@@ -1,7 +1,7 @@
 00b868df	100.0	0	0	/O1 /Gy	already MATCH (status.tsv), not touched
 00b8aa67	37.3	0	1	/O1 /Gy	partial: callee 0x00b75ba6 is a 1-arg stdcall (matched GetCachedValue); ebx/esi register use and arg order differ; not reached
 00b8d079	17.6	0	0	/O2 /Gy	partial: ours 68 bytes vs original 59 (structure wrong); not attempted
-00b8de36	59.3	0	2	/O1 /Gy	partial: stdcall out-pair; error block layout tried 3 ways (a!=0 first, shared error, b!=0 first), all worse (49.2%)
+00b8de36	100.0	0	2	/O1 /Gy	partial: stdcall out-pair; error block layout tried 3 ways (a!=0 first, shared error, b!=0 first), all worse (49.2%)
 00b98d66	52.5	0	1	/O1 /Gy	partial: stdcall handle chain; Init helper eax-buffer register ABI not reproduced; not finished
 00ba3293	100.0	0	3	/O1 /Gy	MATCH: args hoisted into locals (int a1 = f[1]; f[0] = z; SafeFree(a1); ...) reproduces the store order
 00bb2d43	100.0	0	0	/O1 /Gy	already MATCH (status.tsv), not touched

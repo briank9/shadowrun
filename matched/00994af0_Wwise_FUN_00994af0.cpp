@@ -1,4 +1,5 @@
-// STATUS: 77.4% n++ is kept as load/inc/store in the original (3 bytes more); not reproduced
+// STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
+// COMPILER: 1310
 // FLAGS: /O2 /Gy /EHsc /c /nologo
 struct Q994af0 {
     int a0;               // +0x00

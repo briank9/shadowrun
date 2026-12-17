@@ -1,3 +1,4 @@
-// STATUS: 90.9% reads the word as movzx, original is mov ax,word (no zero-extend); return type variants did not change it
+// STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
+// COMPILER: 1310
 // FUNCTION: 009ab540
 unsigned short __cdecl WwB(unsigned char** p, int* n) { unsigned short v = *(unsigned short*)*p; *p = (unsigned char*)*p + 2; *n -= 2; return v; }

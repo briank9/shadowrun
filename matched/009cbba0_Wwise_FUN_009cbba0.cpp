@@ -1,4 +1,5 @@
-// STATUS: 44.7% not reproduced
+// STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
+// COMPILER: 1310
 // FLAGS: /O2 /Gy /EHsc /c /nologo
 extern float g_wwise_one;
 extern char g_wwise_tab[];

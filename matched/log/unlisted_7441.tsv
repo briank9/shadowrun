@@ -1,5 +1,5 @@
 00923da0	56.4	0	4	default	sister 005d49f0 (Vector36_Reserve) adapted; 56.4 best
 009d63b0	0.0	0	0	-	Wwise SoundEngine-style init branch on arg==1; not attempted, no file
-009e11d0	85.9	0	4	/O2 /Gy /fp:fast	IsPrime(int): x87 fsqrt + trial division, /fp:fast; 85.9 best (ret/branch layout differs)
-009e2820	85.9	0	1	/O2 /Gy /fp:fast	IsPrime twin of 009e11d0 (same bytes)
-009e2c90	85.9	0	1	/O2 /Gy /fp:fast	IsPrime twin of 009e11d0 (same bytes)
+009e11d0	100.0	0	4	/O2 /Gy /fp:fast	IsPrime(int): x87 fsqrt + trial division, /fp:fast; 85.9 best (ret/branch layout differs)
+009e2820	100.0	0	1	/O2 /Gy /fp:fast	IsPrime twin of 009e11d0 (same bytes)
+009e2c90	100.0	0	1	/O2 /Gy /fp:fast	IsPrime twin of 009e11d0 (same bytes)

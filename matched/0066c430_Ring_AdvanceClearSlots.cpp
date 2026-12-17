@@ -1,4 +1,5 @@
-// STATUS: 37.9% (64-bit lo/hi increment via unsigned __int64 ref; original keeps limit in esi and the old hi in ebx; zero kept in eax not edx)
+// STATUS: 55.2% partial (COMPILER 1310; was 37.9% with VS2005)
+// COMPILER: 1310
 struct Ring {
     char pad_0[8];
     unsigned lo;

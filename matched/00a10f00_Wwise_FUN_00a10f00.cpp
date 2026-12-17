@@ -1,4 +1,5 @@
-// STATUS: 39.3% original is mulss (float) then cvttss2si; ours promotes to double (cvtps2pd/mulsd)
+// STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
+// COMPILER: 1310
 struct Wwise10f {
     char p0[0x10];
     short s10;

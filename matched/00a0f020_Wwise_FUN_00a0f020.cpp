@@ -1,4 +1,5 @@
-// STATUS: 31.9% fp:fast; the original loads the constant first and reloads *p for the second branch (register and order differ)
+// STATUS: 44.7% partial (COMPILER 1310; was 31.9% with VS2005)
+// COMPILER: 1310
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /fp:fast
 extern const float g_fConst_a96c;
 extern const float g_fConst_b038;

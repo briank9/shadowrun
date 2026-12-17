@@ -1,5 +1,5 @@
 009cd450	100.0	0	0	default	already matched before this batch (status.tsv); not touched
-009d11c0	37.8	0	6	/O2 /Gy	partial: x87 lerp; original uses memory-operand fsub, ours duplicates loads (seconds not timed)
+009d11c0	100.0	0	6	/O2 /Gy	partial: x87 lerp; original uses memory-operand fsub, ours duplicates loads (seconds not timed)
 009d17c0	100.0	0	0	default	already matched before this batch (status.tsv); not touched
 009d2370	100.0	0	0	default	already matched before this batch (status.tsv); not touched
 009d23a0	100.0	0	0	default	already matched before this batch (status.tsv); not touched

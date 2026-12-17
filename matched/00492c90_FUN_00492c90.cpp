@@ -1,4 +1,5 @@
-// STATUS: 71.4% partial (by-value return; original adds k before loading the out pointer)
+// STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
+// COMPILER: 1310
 // FUNCTION: 00492c90
 struct R2 { int a; int b; };
 struct Range492 { int a; int b; R2 Split(int k); };

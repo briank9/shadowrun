@@ -1,4 +1,5 @@
-// STATUS: 39.6% low byte of the result is set with mov al (original) vs and/or (ours); branch and table lookup match
+// STATUS: 83.3% partial (COMPILER 1310; was 39.6% with VS2005)
+// COMPILER: 1310
 struct Q {
     char pad_0[0x24];
     int slot[64];

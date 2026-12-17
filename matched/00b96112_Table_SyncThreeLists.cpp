@@ -1,4 +1,5 @@
-// STATUS: 39.1% loops/calls all match; only the 3-way max register choice differs (orig keeps l1.count in esi, reloads it), which flips the frame slots of the l1/l2 lists
+// STATUS: 49.0% partial (COMPILER 1310; was 39.1% with VS2005)
+// COMPILER: 1310
 // Table_SyncThreeLists: splits three text lists, resizes the table rows to the longest one and fills each column.
 // FLAGS: /O1 /Oy- /GS- /Gy
 extern "C" void* __cdecl memset(void*, int, unsigned int);

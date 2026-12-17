@@ -1,5 +1,5 @@
 008b3470	30.5	0	0	/O2 /Gy	prior partial, unchanged: copy ctor byte/int interleave not reproduced
 00940190	100.0	0	1	/O2 /Gy	Biped slot lookup + kind checks (k78 != 8, != 5) then vcall slot 55 (0xdc) with Call(2,0); virtual dummy slots
-009aa7f0	86.7	0	0	/O2 /Gy	Wwise hash-bucket insert: original uses div by 31 (mov ecx,0x1f; div); our /O2 uses mul-shift; partial
+009aa7f0	100.0	0	0	/O2 /Gy	Wwise hash-bucket insert: original uses div by 31 (mov ecx,0x1f; div); our /O2 uses mul-shift; partial
 009ae620	0.0	0	0		Wwise setter: original keeps params in edx/esi and calls sub-object Init in non-tail form; no variant above 19%; scratch only, no file
 009b3f70	100.0	0	1	/O2 /Gy	Wwise Init dispatch: this==global ? F1(a2,a3,a4) : F2(this->m0c,a2,a3,a4)

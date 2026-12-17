@@ -1,4 +1,5 @@
-// STATUS: 86.7% original divides by 31 with div (mov ecx,0x1f; div ecx); our /O2 build uses the mul-shift form
+// STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
+// COMPILER: 1310
 // FLAGS: /O2 /Gy
 extern char* g_9aa7f0;
 __declspec(dllimport) void __stdcall Lock9aa7f0(void* p);

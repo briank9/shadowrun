@@ -1,5 +1,5 @@
 009b4860	100.0	1	1	default	already matched (It operator), check.py MATCH
 009bc020	100.0	120	1	default	intrusive list Push: head empty -> store head and next=0, else next=head, head=n (Wwise)
-009c7660	35.7	400	8	default	x87 float frac helper with (int) cast call returning eax; reload order differs (not solved)
+009c7660	50.0	400	8	default	x87 float frac helper with (int) cast call returning eax; reload order differs (not solved)
 009c99f0	100.0	1	1	default	already matched (It operator), check.py MATCH
-009cbc40	46.2	400	8	default	indexed global store with stride 0x78: original loads arg before imul, ours shl/sub (not solved)
+009cbc40	100.0	400	8	default	indexed global store with stride 0x78: original loads arg before imul, ours shl/sub (not solved)

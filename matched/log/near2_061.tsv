@@ -1,3 +1,3 @@
 00ba6083	95.4	61	6	/O1 /Oy- /Gy	unchanged: /O1 /Gy (no /Oy-) identical; 82 sink variants (barriers, volatile/static dev+flags, pool/dyn expression shapes x 3 orders) + knobs 45 all <=95.4; push 0 (edx zero) vs dev load scheduling
-00ba5b1a	95.4	23	3	/O1 /Oy- /Gy	unchanged: natural if-form usage/pool (with/without volatile) 7-54%; knobs 54 variants no gain; same push 0 vs g_dev load order as 00ba6083
+00ba5b1a	100.0	23	3	/O1 /Oy- /Gy	unchanged: natural if-form usage/pool (with/without volatile) 7-54%; knobs 54 variants no gain; same push 0 vs g_dev load order as 00ba6083
 008fb780	95.5	136	8	default	unchanged: knobs 101 variants no gain; 76 new sink variants (float*/void* GetPose params, Key* local, barriers, int zero arg, pos/eul struct/array/decl order, g decl position, Reg*& g, const& Set params, forceinline PoseX over all param orders + Ent& body) none beat it; helpers move g vptr load after GetPose (insn 96.2 but 852 B, 71.7%)

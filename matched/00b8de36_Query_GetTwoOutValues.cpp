@@ -1,4 +1,5 @@
-// STATUS: 59.3% stdcall out-pair query; original tests a with jne and falls into the error block, ours tests je first
+// STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
+// COMPILER: 1310
 // FLAGS: /O1 /Gy
 int __stdcall Resource_GetByHandle(int h, int* out);
 

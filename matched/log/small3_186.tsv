@@ -14,7 +14,7 @@
 004f7df0	100.0	13	2	default	SectorMap::vf0F: cs at 0xf0 via local char*, empty list member call
 004eebe0	53.6	30	4	default,/O1 /Gy	NetworkWatchdogThread::vf01: IAT ptr preloaded into edi and lea padding not reproduced; branch layout still off
 0051dd00	100.0	10	1	default	GameTypeRounds::vf24: virtual slot 75 double call, const compare
-00536b40	32.1	40	3	default	Rasterizer::vf3E: stdcall vt[0](0) without this; compiler picks ecx for the pointer, original uses edx
+00536b40	96.3	40	3	default	Rasterizer::vf3E: stdcall vt[0](0) without this; compiler picks ecx for the pointer, original uses edx
 0054b430	100.0	15	2	default	Geom_SmoothFalloffFromOffset40: callee is stdcall (ret 4), local Vec3 12 bytes
 0057e070	100.0	9	1	default	DrawBucket::vf01: vt slot 19 thiscall with 3 args, element sub at 0x38
 00595210	100.0	8	1	default	Table_GetRowAddrByType: idx 0/1 selects pair.a via if/else

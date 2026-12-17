@@ -1,4 +1,5 @@
-// STATUS: 39.4% stream reader; x87 float temporaries are spilled to the stack where the original keeps them in registers
+// STATUS: 70.2% partial (COMPILER 1310; was 39.4% with VS2005)
+// COMPILER: 1310
 // FLAGS: /O2 /Gy /EHsc
 struct Rec {
     float f40;

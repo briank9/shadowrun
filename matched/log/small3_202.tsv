@@ -7,7 +7,7 @@
 006423c0	100.0	15	1	default	thiscall void, int loc[2] passed to cdecl w_timeGetTime
 00652f00	100.0	22	2	default	thiscall void reset: stdcall Ordinal_72 if f4c, then ordered field stores
 0065cc60	36.2	49	6	default	thiscall bit append; returns this; flag reg (esi) and idx order unresolved
-0066c430	20.7	54	8	default	thiscall 2 args (2nd unused); 64-bit counter lo/hi; zero reg and limit reg differ
+0066c430	55.2	54	8	default	thiscall 2 args (2nd unused); 64-bit counter lo/hi; zero reg and limit reg differ
 00670740	93.1	24	3	default	thiscall reset of NetHolder; obj reg eax vs ecx differs (2 branches, two stdcall callees)
 00674d80	100.0	13	1	default	thiscall void(float*), float->long pair, ClientToScreen/SetCursorPos imports
 00676130	89.7	39	4	default	vf0C: base.s5, stdcall vslot13 call with obj pushed, tail jmp s4; ecx/edx regs for value vs slot differ

@@ -1,4 +1,5 @@
-// STATUS: 96.8% list walk; only the push edi / mov ecx,esi order before Process differs
+// STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
+// COMPILER: 1310
 struct Range { int pad_0; int* begin; int* end; };
 struct Arg { int pad_0; int key; int pad_1; Range* r; };
 struct Node {

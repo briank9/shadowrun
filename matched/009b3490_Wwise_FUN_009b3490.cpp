@@ -1,4 +1,5 @@
-// STATUS: 69.4% partial
+// STATUS: MATCH (built with VS .NET 2003: COMPILER 1310)
+// COMPILER: 1310
 // partial 69.4%: Wwise vcall shape (call dword ptr [eax+0x11c] with no edx load) not reproduced by cl 14 /O2
 int f1(int, int, int, int, int, int);
 int f2(int, int, int);

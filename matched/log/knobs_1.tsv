@@ -35,6 +35,6 @@
 00554290	96.0	2	3	default	unchanged: 21 knob variants, base 96.0%
 00659d70	95.8	2	3	default	unchanged: 18 knob variants, base 95.8%
 005386d0	100.0	2	2	default	MATCH from 95.6% by knobs (join): J_((long*)(s - 4)) L26
-00ba5b1a	95.4	3	3	/O1 /Oy- /Gy	unchanged: 54 knob variants, base 95.4%
+00ba5b1a	100.0	3	3	/O1 /Oy- /Gy	unchanged: 54 knob variants, base 95.4%
 005274a0	95.2	21	14	default	unchanged: 369 knob variants, base 95.2%
 0082bfe0	95.0	2	3	default	unchanged: 32 knob variants, base 95.0%

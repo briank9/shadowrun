@@ -1,4 +1,5 @@
-// STATUS: 47.3% vcall form (call [edx+8] memory) and return-constant placement differ
+// STATUS: 84.6% partial (COMPILER 1310; was 47.3% with VS2005)
+// COMPILER: 1310
 struct Obj9b26f0 {
     virtual void v0();
     virtual void v1();
