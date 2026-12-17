@@ -1,0 +1,5 @@
+009a7260	100.0	10	1	default	Wwise global flag check + tail call
+009a7280	100.0	10	1	default	Wwise global flag check + tail call
+009bc100	100.0	10	1	default	Wwise singly-linked list remove
+009c31e0	100.0	30	4	COMPILER:1310 /O2 /Gy	Wwise virtual tail call with bool ternary
+009e10a0	100.0	20	2	/O2 /Gy /EHsc /arch:SSE2 /fp:fast	Wwise float denormal flush (*p + g_c) - g_c

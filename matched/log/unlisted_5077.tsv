@@ -1,0 +1,5 @@
+009ba440	100.0	30	4	COMPILER:1310 /O2 /Gy	Wwise 28-byte element pointer diff
+009c2730	0.0	30	5	COMPILER:1310 /O2 /Gy	60.0% partial (3-arg push scheduling)
+009d3920	100.0	30	5	COMPILER:1310 /O2 /Gy	Wwise _mm_setcsr rounding mode update
+009d6c20	100.0	10	1	default	Wwise callee + conditional uint16 zero
+009db360	100.0	10	1	default	Wwise bitmask flags check
