@@ -1,0 +1,20 @@
+0057eb70	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed double call then field_1c
+0059b240	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed base vf33 then vptr+0x108
+005bdcb0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed LookupLocked(p, 0)
+005c6440	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	confirmed vptr+0x14c then AIInterface::vf35
+005f4ba0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed three flag bytes at 0x195
+005f6000	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed vcall slot 0x10 args 0xc,0
+005f6020	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed vcall slot 0x10 args 0x8,0
+005f6080	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed vcall slot 0x10 args 0xb,0
+0062df10	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	confirmed flag then pair copy
+0062ed10	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	confirmed zero then ReadBits 2
+0062ed30	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed zero then ReadBits 3
+0062ed50	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed zero then ReadBits 4
+0062ed70	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed zero then ReadBits 5
+0062ed90	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed zero then ReadBits 6
+0062edb0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed zero then ReadBits 7
+0062edd0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed zero then ReadBits 8
+0062ee50	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed zero then ReadBits 12
+0062ee90	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed zero then ReadBits 14
+0062eed0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	confirmed zero then ReadBits 16
+00632250	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed lazy init return &g_127a0ec

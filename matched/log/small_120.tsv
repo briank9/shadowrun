@@ -1,0 +1,18 @@
+00712ac0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	MemTag by value, err helper code 0xB
+00712ae0	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	MemTag by value, err helper code 7
+00712b00	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	MemTag by value, err helper code 8
+00770060	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	sub+0x368 != 0 via setne
+00770160	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	sub+0x270 > 0 via setg
+0077bc50	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	clear byte +0x219 then vcall slot 0x84
+0077c870	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	this[0] or this[1] nonzero
+007a5fa0	100.0	40	3	/O2 /Gy /EHsc /arch:SSE2	two bit tests fold to one test 0xc0000000
+007acfe0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	stdcall, call if byte arg set
+00832c10	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	push arg, push this, call global
+008c0550	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	index+1 if < limit else flag!=0
+00952bf0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	pending byte then value at +0x40c
+00952f30	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	base vf05 then clear handle +0x1d0
+00989e71	0.0	2	0	-	hand-written CRT __SEH_epilog4
+00b73e59	100.0	1	1	/O1 /Gy	push [this+0x20], tail jmp this+4
+00b85c5d	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	stdcall type=2 then value
+00b85c71	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	stdcall type=3 then value
+00b85c85	100.0	1	1	/O2 /Gy	stdcall fld value then type=4
