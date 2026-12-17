@@ -1,0 +1,5 @@
+009da5c0	100.0	32	1	/O2 /Gy	COMPILER 1310, matched
+009e1340	100.0	32	1	/O2 /Gy	COMPILER 1310, matched
+0099a1f0	0.0	33	3	/O2 /Gy	60.6% best: vtable store hoisting order differs
+0099d530	100.0	33	1	/O2 /Gy	COMPILER 1310, matched
+0099ea40	39.4	33	3	/O2 /Gy	kept existing 39.4% partial; esi=1 across call differs
