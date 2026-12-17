@@ -1,0 +1,5 @@
+009bb7d0	100.0	2	1	/O2 /Gy (1310)	virtual V0(0,0) ret 0xc
+009bf300	100.0	2	1	/O2 /Gy (1310)	bool field +0x4 == 0
+009c7eb0	100.0	2	1	/O2 /Gy (1310)	global ptr tail-call vtbl+8
+009c83c0	100.0	2	1	/O2 /Gy (1310)	bool field +0x8 == 0
+009da820	100.0	2	1	/O2 /Gy (1310)	MI adjustor{0x98} thunk

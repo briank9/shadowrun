@@ -1,0 +1,5 @@
+009a0650	100.0	2	1	/O2 /Gy (1310)	bool val != -1
+009a1f60	100.0	2	1	/O2 /Gy (1310)	struct-by-value s.x + s.y
+009a8970	100.0	2	1	/O2 /Gy (1310)	set dword +0x98 = 1
+009af650	100.0	2	1	/O2 /Gy (1310)	MI adjustor{0xac} thunk
+009b3710	100.0	2	1	/O2 /Gy (1310)	bool field +0xc == 0
