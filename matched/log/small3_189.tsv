@@ -14,7 +14,7 @@
 004ad950	100.0	28	5	/O1 /Gy	slot ptr as inline array member (lea edi,[this+8]); fn-ptr vtable call
 004b2450	100.0	21	5	/O2 /Gy	x87; float temp (fstp to stack) before the final mul-add; int rand (no unsigned fixup)
 004bcba0	46.7	24	6	default (/O2 /Gy /EHsc /arch:SSE2)	loop reg alloc differs (Comperand eax, param ebp); /O1 variants 5-16%
-004ca8f0	32.7	44	6	default	local Msg volatile fields; stores after push of &m not reproducible
+004ca8f0	98.2	44	6	default	local Msg volatile fields; stores after push of &m not reproducible
 00467320	100.0	14	1	default	member returning this; wcsnlen import; helper thiscall
 00b98f02	85.2	59	9	/O1 /Gy	stdcall 2 args; ret path: original jl to shared xor eax, ours stores 0 into local
 00b9e068	40.7	37	4	default	thiscall 1 arg; original keeps this in edi, loads *p as push operands; not resolved

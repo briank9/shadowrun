@@ -1,6 +1,6 @@
 008cf5c0	43.3	0	4	default	partial: original masks with and eax,3 on a full int after shr 13; wider/narrower temporaries did not change it (43.3 kept)
 008fb410	100.0	0	1	default	already matched (verified)
-00919bd0	71.7	0	8	default	partial: original shares one return 0 after both tests (&& form scored 68.3); existing 71.7 kept
+00919bd0	80.0	0	8	default	partial: original shares one return 0 after both tests (&& form scored 68.3); existing 71.7 kept
 009855e0	100.0	0	1	default	already matched (verified)
 00b71c60	22.2	0	1	/O1 /Oy- /Gy /GS-	partial: original frame is push ebp / and esp,-16 / sub esp,0x3c; ours uses ebx as saved esp (22.2 kept, not retried)
 00b74b75	100.0	0	1	default	already matched (verified)

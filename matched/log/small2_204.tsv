@@ -17,4 +17,4 @@
 004ad950	100.0	0	0	default	already MATCH in matched file (verified with check.py, no work this round)
 004b2450	100.0	0	0	/O2 /Gy	already MATCH in matched file (verified with check.py, no work this round)
 004bcba0	46.7	0	4	default	loop shape/int-type/flags (O1,O2 Oy-) variants tried; Comperand kept in edi not eax - 46.7 unchanged
-004ca8f0	32.7	0	2	default	store-order search (240 permutations of 5 stores x vt position): best 29.1 - original pushes &m before the f4/fc/vptr stores; 32.7 unchanged
+004ca8f0	98.2	0	2	default	store-order search (240 permutations of 5 stores x vt position): best 29.1 - original pushes &m before the f4/fc/vptr stores; 32.7 unchanged

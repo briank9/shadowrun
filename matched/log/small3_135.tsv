@@ -1,6 +1,6 @@
 00bb3b16	100.0	0	0	-	already matched
 00bb3c7c	100.0	0	0	-	already matched
-00ba2970	38.1	55	10	/O2 /Oy- /Gy /EHsc	x87 sqrt via cdecl _CIsqrt (st0 arg); sum order/spill mismatch
+00ba2970	64.3	55	10	/O2 /Oy- /Gy /EHsc	x87 sqrt via cdecl _CIsqrt (st0 arg); sum order/spill mismatch
 00ba2be9	66.7	90	11	/O2 /Gy /EHsc	x87 compare; NaN jp ok; original true path is xor+inc then shared ret, our mov eax,1 differs; no shape tried fixed it
 00ba529d	17.4	35	4	/O2 /Gy /EHsc	thiscall-on-flag shape; original keeps flag only on stack, our flag in edi
 00bab82b	11.7	49	8	/O2 /Gy /EHsc	stdcall wchar loop hash over towlower; loop shape and reg order differ (orig 42 bytes, ours 60)

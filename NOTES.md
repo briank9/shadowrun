@@ -431,3 +431,29 @@ bool, while(!done) and for(;;) all rotate. Adapt the idea (a memory-resident str
   type-independent) - treat as dead ends. 0052b4a0: 006d55d0 Frame layout gives store order but not the m[10]/m[11] early loads
   (those come from later pos reads in 006d55d0). Variants in matched/scratch/retry3_*.cpp.
 - Retry lead: 00658ec0 (35.6%) is the out-of-line map Lookup inlined in 00658f00: copy `MNode* q = p;` before the `if (p != &head)` test.
+
+## Session 2026-12-17: unlisted batches, family fixes, research backlog
+- Reached 62,602/71,469 functions (87.59%), 57.06% bytes. 88 queued unlisted batches released (list in
+  matched/scratch/queue_released.txt); ~166 free unlisted batches still have non-Wwise work (~400 functions).
+- Family fixes that each matched 8-49 files at once (all in matched/scratch/_prompt_small2.txt):
+  - Partial whose only diff is `ret 8` vs `ret 4`: drop the unused parameter (ResizeKeep, 8 files).
+  - Vec SetCount/ResizeKeep at 95.8%: replace `if (n == capacity) return;` with `if (n != capacity) { ...body... }` (19 files).
+  - Array SetN at 97.5%: store capacity through a reference, `int& cr = capacity; cr = n;` (9 files).
+  - Literal absolute addresses (`(void*)0xfca5a0`) cost 4 bytes: use an extern symbol (near-miss sweep 3, 48 files).
+  - "One register off" with the out pointer in eax = by-value struct return via hidden pointer (hkBool, 1-/4-byte structs).
+  - `test ah,0x44; jnp` = source used `!=`; swapped first compare operands = `x < 0` vs `x > 0`.
+- Twin search 2026-12-17: `similar.py --batch --lo 30 --min-sim 90` finds only 10 partial/sister pairs; cloning gave
+  1 MATCH (0051e120) + 4 big improvements. Partial twins are nearly exhausted; automatch --methods twin --retry run after.
+
+### Research backlog (not started; ranked by expected payoff)
+1. **Wwise build fingerprint.** Wwise operator!= and memory-operand vcalls are the largest blocked group (agents log 0.0).
+   Check Wwise code for /GS cookies, frame-pointer use, stack-check calls, inlining style; try flag sets on 2-3 samples to
+   see if it is a different flag set / compiler version rather than hard source.
+2. **Ctor vptr store order.** Lead from an agent: put member zeroing in a `__declspec(novtable)` intermediate base ctor body
+   (0041afa0, 0083cb60 matched that way). Sweep it over ctor partials stuck at 80-98%.
+3. **Cluster the ~440 near misses (90-99.9%) by exact diff signature** (which insns differ) to find shared causes
+   (source order, temporaries, const/ref shapes) and turn each cluster into a sweep.py fix.json.
+4. **x87 ordering / rounding in Havok.** Determine /fp:precise vs /fp:fast vs /QIfist per area; fistp-dword rounding helpers
+   are likely inline asm (out of reach) - mark them instead of retrying.
+5. **Big-function triage.** Rank unmatched functions by size x solvability; bytes (57%) move fastest there.
+6. **Relink feasibility.** Can the matched objects be linked back into a working exe, and what is missing (port readiness).

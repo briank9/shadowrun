@@ -1,29 +1,28 @@
-// STATUS: 32.7% real layout (vptr at 0, fields +4/+c/+10); original pushes &m before the field stores, ours stores first
-typedef void (__thiscall *VF14)(void* self, void* msg);
+// STATUS: 98.2% partial (clone of matched sister, similar.py)
+// FUNCTION: 004ca8f0
+extern char ReceiverDataMessageTmp_vftable[];
 
-struct Msg {
-    void* vft_0;
-    volatile int f4;
-    volatile int f8;
-    volatile int fc;
-    volatile int f10;
+struct Tmp {
+    char* vf;
+    int a;
+    int b;
+    int c;
+    int d;
 };
 
-struct RecvBase {
-    void* vftable;
-    // FUNCTION: 004ca8f0
+struct ReceiverDataMessageOf_int {
+    void* vptr;
     void ctor_dtor();
 };
 
-// FUNCTION: 004ca8f0
-void RecvBase::ctor_dtor()
+void ReceiverDataMessageOf_int::ctor_dtor()
 {
-    Msg m;
-    m.f8 = 1;
-    m.f10 = 1;
-    void** vt = *(void***)this;
-    m.f4 = 4;
-    m.fc = 0;
-    m.vft_0 = (void*)0xf1e9c8;
-    ((VF14)vt[14])(this, &m);
+    Tmp t;
+    t.b = 1;
+    t.d = 1;
+    void (__thiscall* fn)(void*, Tmp*) = (void (__thiscall*)(void*, Tmp*))((*(void***)this)[14]);
+    t.a = 2;
+    t.c = 0;
+    t.vf = ReceiverDataMessageTmp_vftable;
+    fn(this, &t);
 }
