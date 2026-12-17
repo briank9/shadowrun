@@ -1,0 +1,20 @@
+00531410	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed vcall slot 0xbc stdcall
+00531430	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed vcall slot 0xc0 stdcall
+00531fd0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	confirmed stdcall global table idx>0
+00531ff0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed vcall slot 0x44 four zeros
+005a7710	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed ternary on byte 0x281 to +0x2b4/+0x2c4
+005a7730	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed ternary on byte 0x281 to +0x2f4/+0x304
+005b8260	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed subobject call then tail Bar
+005bdd70	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	confirmed float forwarded to field_1d8
+005cd3b0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed dirty double copy from global
+005f4b60	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed store *p and set flag byte
+00609d60	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed clear +28/+2c then LeaveCriticalSection
+006325a0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed timeGetTime into pair and return p
+0063d000	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed delete owned pointer if set
+006530a0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed empty dtor of Elem[100] at +0x194
+0065e920	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed CryptReleaseContext then clear global
+0065e940	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	confirmed thiscall CryptGenRandom
+0065fe00	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed empty dtor of Elem458[3] at +0x58
+00669d60	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed (head-tail)&0xfff >= 0x800
+00673f90	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed Release owned then null
+00712860	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed Err_Ctor(6, p, MemTag(4))

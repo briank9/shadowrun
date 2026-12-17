@@ -1,0 +1,19 @@
+008b8620	100.0	1	1	default	stdcall null-check then vcall slot 0x14c
+009787a0	100.0	1	1	default	thiscall clears three bytes at +0x230
+00984eb0	100.0	1	1	default	thiscall forwards field +0x278 width 0x10
+00b73d70	100.0	1	1	/O1 /Gy	release two members
+00b768b6	100.0	1	1	/O1 /Gy	free pointer and null it
+00b80f56	100.0	1	1	/O1 /Gy	TlsGetValue wrapper
+00b830aa	100.0	1	1	/O1 /Oy- /Gy	dispatch by index if non-null
+00b84861	100.0	1	1	/O1 /Gy	enumerate all children
+00b85746	100.0	2	1	/O1 /Gy	node has value
+00b85844	100.0	1	1	/O1 /Gy	stdcall global compare-and-clear
+00b8ca4d	100.0	1	1	/O1 /Gy	switch 1/3/5 selects field
+00b8ca62	100.0	1	1	/O1 /Gy	same as A with other default field
+00b8cb6a	100.0	1	1	/O1 /Gy	thiscall two out ptrs, ret 8
+00b8cc40	100.0	1	1	/O1 /Gy	same shape as cb6a, later offsets
+00b8fc23	100.0	1	1	/O1 /Gy	forward two floats to stdcall callee
+00b97136	100.0	1	1	/O1 /Gy	predecrement refcount, free at zero
+00b99ade	100.0	2	1	/O1 /Gy	qsort(data,count,4,&cmp) thiscall wrapper
+00b9fbc3	100.0	1	1	/O1 /Gy	stdcall forwards pair[0], pair[1]
+00ba2931	100.0	45	1	/O1 /Oy- /Gy	(float)sqrt((double)x) via intrinsic _CIsqrt
