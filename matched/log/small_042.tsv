@@ -1,0 +1,20 @@
+0084bd30	100.0	1	1	default	teams_defend::vf43 thiscall void(3) ret 0xc
+0084c100	100.0	0	1	default	teams_drawOut::vf43 thiscall void(3) ret 0xc
+0084c320	100.0	1	1	default	teams_cowboy::vf43 thiscall void(3) ret 0xc
+0084c640	100.0	1	1	default	teams_flag::vf43 thiscall void(3) ret 0xc
+0084c950	100.0	0	1	default	teams_State::vf43 thiscall void(3) ret 0xc
+0085b4e0	100.0	1	1	default	NetUpdate::vf07 thiscall void(1) ret 4
+0085ebd0	100.0	0	1	default	NetUpdate::vf02 thiscall void(1) ret 4
+0085ebe0	100.0	1	1	default	NetUpdate::vf03 thiscall void(1) ret 4
+0085ebf0	100.0	1	1	default	NetUpdate::vf08 thiscall void(2) ret 8
+0085ec00	100.0	0	1	default	NetUpdate::vf09 thiscall void(1) ret 4
+0085ec10	100.0	1	1	default	NetUpdate::vf0C thiscall void(1) ret 4
+0085ec20	100.0	0	1	default	NetUpdate::vf15 thiscall bool true (mov al,1; ret)
+00863a80	100.0	1	1	default	Reflexes::vf1A thiscall void(1) ret 4
+00863a90	100.0	1	1	default	Reflexes::vf1D thiscall void(1) ret 4
+00863aa0	100.0	1	1	default	Reflexes::vf1E thiscall void(1) ret 4
+00863ac0	100.0	0	1	default	Reflexes::vf21 thiscall void(3) ret 0xc
+00863ad0	100.0	1	1	default	Reflexes::vf22 thiscall void(1) ret 4
+008658b0	100.0	1	1	default	Resurrection::vf37 thiscall void(4) ret 0x10
+00867040	100.0	1	1	default	Resurrection::vf15 thiscall void(1) ret 4
+00867050	100.0	0	1	default	Resurrection::vf16 thiscall bool false (xor al,al; ret)
