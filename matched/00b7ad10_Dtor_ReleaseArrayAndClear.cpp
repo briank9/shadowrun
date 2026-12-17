@@ -1,4 +1,5 @@
-// STATUS: 58.1% offset-based loop (data reloaded + int off) matches the reload; still differs: zero kept in ebp and 1-byte frame/prologue order
+// STATUS: MATCH (flag sweep: /O1 /Gy)
+// FLAGS: /O1 /Gy
 struct Elem {
   void ReleaseAndClear3();
 };

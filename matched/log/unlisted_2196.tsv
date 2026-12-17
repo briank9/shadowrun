@@ -1,0 +1,5 @@
+0050b200	100.0	0	0	default	already matched before this run (automatch vforward)
+0050d170	100.0	0	0	default	already matched before this run (automatch)
+0050d180	100.0	0	0	default	already matched before this run (automatch)
+00511510	100.0	0	0	default	already matched before this run (automatch template stores)
+00529c60	100.0	1	1	default	from scratch: thiscall byte getter, return f_2b & 7

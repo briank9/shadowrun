@@ -1,4 +1,4 @@
-// STATUS: 83.3% param registers swapped: original keeps obj in edi and the loop pointer in esi (ours the reverse)
+// STATUS: MATCH
 struct MatrixVF {
   virtual void v0();
   virtual void v1();
@@ -16,7 +16,7 @@ MatrixVF* Matrix_FillVirtual3x9(MatrixVF* m, char* p) {
     int inner = 9;
     do {
       m->Fill(p, 4);
-      p = p + 4;
+      p = (p ? p : p) + 4;
       inner = inner - 1;
     } while (inner != 0);
     outer = outer - 1;

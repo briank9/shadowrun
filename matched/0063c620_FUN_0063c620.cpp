@@ -1,0 +1,8 @@
+// STATUS: MATCH
+int FUN_00663970();
+
+// FUNCTION: 0063c620
+int FUN_0063c620()
+{
+    return FUN_00663970() << 4;
+}

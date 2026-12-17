@@ -1,4 +1,5 @@
-// STATUS: 71.9% vftable store ends up after the zero stores (orig: right after the call); volatile/cast variants did not move it
+// STATUS: 89.5% vftable store then _ReadWriteBarrier; original does the zero xor before the vptr store (ours after); zero-hoist and barrier-both variants did not fix it
+#include <intrin.h>
 void __stdcall Obj_InitCriticalSection(int p);
 extern void* Adept_SectorMap_vftable[];
 
@@ -18,6 +19,7 @@ SectorMap* SectorMap::ctor_dtor(int param_2)
 {
     Obj_InitCriticalSection(param_2);
     *(void***)this = Adept_SectorMap_vftable;
+    _ReadWriteBarrier();
     handles_174 = 0;
     handles_174_count = 0;
     handles_17c = 0;

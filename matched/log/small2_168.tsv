@@ -1,0 +1,20 @@
+00709aa0	100.0	0	0	default	matched
+00714430	100.0	0	0	default	matched
+0072c980	100.0	0	0	default	matched
+00737c30	100.0	0	0	default	matched
+00737c60	100.0	0	0	default	matched
+00737c90	100.0	0	0	default	matched
+0073ff70	100.0	0	0	default	matched
+0074d060	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	matched
+00760660	100.0	0	0	default	loop with n>0 guard, i++ before n--, v temp
+0076eb80	100.0	0	0	default	matched
+0077cf30	65.2	0	0	default	stdcall arg pushes via edx not reproduced; flags tried
+007cd1a0	100.0	0	0	default	matched
+007d3950	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /fp:fast	matched
+007d3980	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /fp:fast	matched
+00890dd0	45.5	0	0	/O2 /Gy /EHsc	x87 compare fld1/fcompi not reproduced; constant spellings tried
+008bb5b0	82.6	0	0	default	lockstep copy form; diff computed before first!=last test in original
+008c13d0	100.0	0	0	default	matched
+008c5470	100.0	0	0	default	matched
+008f94e0	33.8	0	0	default	interface vptr stores duplicated; not resolved
+008ff880	69.6	0	0	default	loop shape right; return-from-esi not reproduced

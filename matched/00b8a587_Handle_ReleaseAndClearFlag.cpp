@@ -1,4 +1,4 @@
-// STATUS: 25.5% prologue order: original zeroes the local before pushing esi; ours pushes esi and loads the handle first
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
 struct HandleHolder {
   unsigned handle;
@@ -12,8 +12,9 @@ void __stdcall Handle_ValidateAndFinalize(unsigned h);                   // 0xb7
 
 // FUNCTION: 00b8a587
 void HandleHolder::ReleaseAndClearFlag() {
-  volatile unsigned local = 0;
-  Xui_GetChildHandleChecked(handle, (unsigned*)&local);
+  unsigned local;
+  local = 0;
+  Xui_GetChildHandleChecked(handle, &local);
   if (local != 0) {
     Handle_ValidateAndFinalize(local);
   }

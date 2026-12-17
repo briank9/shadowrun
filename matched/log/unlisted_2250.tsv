@@ -1,0 +1,5 @@
+007a6e10	100.0	1	0	default	automatch file, verified MATCH
+007a9570	100.0	1	0	default	automatch file, verified MATCH
+007a96d0	100.0	1	0	default	automatch file, verified MATCH
+007a96e0	100.0	60	1	default	new file: push 1; call Slots::CountValidEntries (thiscall, ecx passed through; callee 34.2% partial, masked)
+007a9c00	100.0	1	0	default	automatch file, verified MATCH

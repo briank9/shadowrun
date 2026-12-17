@@ -1,0 +1,20 @@
+0060ebf0	100.0	0	0	default	already matched
+00612860	100.0	0	0	default	already matched
+00617b40	100.0	0	0	default	already matched
+0061c740	100.0	0	0	default	already matched
+00629dc0	100.0	0	0	default	already matched
+0062e010	100.0	0	0	default	already matched
+0062fc50	100.0	0	0	default	already matched
+0064deb0	100.0	0	0	default	already matched
+00658a10	100.0	0	0	default	already matched
+00668ec0	6.2	0	0	default	partial: original keeps lea eax,[ecx+4] as base; memset/pointer/manual store variants did not change it
+0066a720	100.0	0	0	default	already matched
+00679e10	100.0	0	0	default	100 via `unsigned short& rr = r; return rr;`
+00688a60	100.0	0	0	default	already matched
+0069b760	28.6	0	0	default	partial: original hoists the arg pushes above the state test (shared call tail); branch-layout variants did not match
+0069f2a0	100.0	0	0	default	already matched
+006ac2a0	100.0	0	0	default	already matched
+006b9f70	100.0	0	0	default	already matched
+00744980	50.0	0	0	default	partial: original pushes the param before the branch (pick pointer as call arg order); helper/ternary variants 50%
+007461e0	50.0	0	0	default	partial: same shape as 00744980 (sister), same failure
+00752030	100.0	0	0	default	already matched

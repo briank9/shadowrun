@@ -1,0 +1,20 @@
+00ba277b	40.4	0	0	default	partial: original caches base lea ebx and calls cb via stack slot; plain/base-var callback variants worse
+00ba3887	100.0	0	0	default	already matched
+00ba7ea3	100.0	0	0	default	already matched
+00bb58a8	35.7	0	0	/O1 /Oy- /Gy	partial 35.7%: piVar1 as reference alias to the param slot gives 56 bytes; p kept in esi still differs
+00408c50	100.0	0	0	default	already matched
+00414f70	100.0	0	0	default	already matched
+00427a40	100.0	0	0	default	already matched
+00427e30	100.0	0	0	default	already matched
+00453150	54.4	0	0	default	partial: __m64 gives mm0 (original xmm0); __m128i storel and plain 8-byte struct/int64 variants change the frame or copy shape
+00462080	100.0	0	0	default	already matched
+004682d0	100.0	0	0	default	already matched
+004735f0	100.0	0	0	default	already matched
+004826f0	100.0	0	0	default	already matched
+0048e3e0	58.6	0	0	default	partial 58.6%: t<<3 gives 3-add shape but one extra byte; p2 load order differs
+0049f800	100.0	0	0	default	already matched
+004a3670	100.0	0	0	default	already matched
+004ae0e0	100.0	0	0	default	already matched
+004cdc70	100.0	0	0	default	already matched
+004cf010	89.5	0	0	default	partial 89.5%: _ReadWriteBarrier after vptr store; original does zero xor before the vptr store
+004d4ab0	100.0	0	0	default	already matched

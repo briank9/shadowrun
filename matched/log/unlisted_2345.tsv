@@ -1,0 +1,5 @@
+004eaf80	100.0	0	0		already matched, verified
+004eb220	100.0	0	0		already matched, verified
+004eb230	100.0	0	0		already matched, verified
+004eb540	100.0	0	0		already matched, verified
+004ec020	100.0	15	1		thiscall return (char*)this->node->first + 8, same shape as 00490d60

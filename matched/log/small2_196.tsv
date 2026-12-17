@@ -1,0 +1,20 @@
+00b73d1c	100.0	0	0	/O1 /Gy	matched
+00b74f49	100.0	0	0	/O1 /Oy- /Gy	matched
+00b7b751	100.0	0	0	/O1 /Oy- /Gy	matched
+00b83376	100.0	0	0	/O1 /Oy- /Gy	forwarded-args tail call to member
+00b9c1f1	100.0	0	0	/O1 /Oy- /Gy	matched
+00ba0968	100.0	0	0	/O1 /Gy	matched
+00ba3977	100.0	0	0	/O1 /Gy	matched
+00ba747d	100.0	0	0	/O1 /Gy	matched
+00bb4ab2	82.1	0	0	/O1 /Gy	return combine (mov ax,cx in original) not reproduced by any spelling
+00bcd120	100.0	0	0	/O2 /Gy	matched
+00bd80c0	4.2	0	0	default	__allmul hand-written CRT asm (not source), left at check.py score
+0041f110	100.0	0	0	/O2 /Gy	matched
+00429e30	100.0	0	0	default	matched
+0042e410	100.0	0	0	default	matched
+0042e560	100.0	0	0	default	matched
+004637b0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	matched
+00487ba0	100.0	0	0	/O2 /Gy /arch:SSE2	matched
+00488590	100.0	0	0	/O2 /Gy /arch:SSE2	matched
+0049b970	67.9	0	0	/O2 /Gy	third field lea ecx vs add eax; pointer spellings did not change it
+004a2b30	85.7	0	0	/O2 /Gy	early return xor al,al vs and eax; spellings did not change it

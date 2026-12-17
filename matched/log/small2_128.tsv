@@ -1,0 +1,19 @@
+0043b696	0.0	0	0	-	SEH catch funclet (Catch_All: ebp-N reads, no prologue, ends in _CxxThrowException); not source, no file
+00bcc9b0	100.0	0	0	-	already matched (00bcc9b0_Obj_QueryVirtual0cValueOrNeg1.cpp)
+00bccd60	100.0	0	0	-	already matched
+00bcee70	100.0	0	0	-	already matched
+0042a110	100.0	0	0	-	already matched
+00435720	100.0	0	0	-	already matched
+00446820	100.0	0	0	-	already matched
+0045daa0	100.0	0	0	-	already matched
+0045e1fa	0.0	0	0	-	SEH catch funclet (Catch_All), not source, no file
+0045e282	0.0	0	0	-	SEH catch funclet (Catch_All), not source, no file
+0045f238	0.0	0	0	-	SEH catch funclet (Catch_All), not source, no file
+0046a300	100.0	0	0	-	already matched
+00482950	100.0	0	0	-	already matched
+004846b0	100.0	0	0	-	already matched
+00486ee0	100.0	0	0	-	already matched
+004a6df0	100.0	31	8	/Os /Oy- /Gy /arch:SSE2 /EHsc	was 22.7: /Os (not /O1) matches; the callee float args go push-ecx/fstp; file rewritten, STATUS MATCH
+004a8560	84.2	180	45	/O1 /Oy- /Gy /arch:SSE2 /EHsc	was 25.0: volatile self spill + (unsigned char) cast + if (c==0) return Compute; return 1.0f gives the fld1 path; still differs: original joins fld1 path into a shared epilogue (jmp), ours has leave per return; /O2 merges it but adds a frame change
+004ea890	100.0	0	0	-	already matched
+004ee6f0	100.0	0	0	-	already matched

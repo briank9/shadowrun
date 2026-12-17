@@ -1,0 +1,5 @@
+005e8be0	100.0	0	1	default	new from scratch: unsigned (v >> 1) & 1 (thiscall, v at +0)
+005f75c0	100.0	0	0	default	already MATCH (automatch), no change
+005f7600	100.0	0	0	default	already MATCH (automatch), no change
+005f7610	100.0	0	0	default	already MATCH (automatch), no change
+005fcf20	100.0	0	0	default	already MATCH (automatch), no change

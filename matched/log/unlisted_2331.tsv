@@ -1,0 +1,5 @@
+00490a60	100.0	0	0		already matched, verified
+00490d60	100.0	25	1		thiscall return (char*)this->node->first + 8, from scratch
+00497ab0	100.0	0	0		already matched, verified
+00497cd0	100.0	0	0		already matched, verified
+00497d70	100.0	0	0		already matched, verified

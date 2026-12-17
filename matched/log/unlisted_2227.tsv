@@ -1,0 +1,5 @@
+0063cb40	100.0	0	1	default	automatch: template stores (pre-matched, check.py MATCH)
+0063e8a0	100.0	0	1	default	automatch: pre-matched (check.py MATCH)
+006405d0	100.0	0	1	default	automatch: pre-matched, symbol is Cinema::vf12 (check.py MATCH)
+00652d70	100.0	16	3	default	from scratch: bool return needs explicit if (return f==5 gives xor eax,eax first; sink.py)
+00653ba0	100.0	0	1	default	automatch: pre-matched (check.py MATCH)

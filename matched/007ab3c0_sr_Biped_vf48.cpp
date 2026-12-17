@@ -1,5 +1,5 @@
 // FLAGS: /O2 /Gy
-// STATUS: 23.2% x87 code matches the shape; sum is built in a stack temp instead of kept in the call arg slot
+// STATUS: 25.0% x87 sum passed straight to _CIsqrt, but cl still adds a float rounding temp ([esp+4]) before the arg store
 float __cdecl _CIsqrt(float v);
 namespace sr {
 struct Biped {
@@ -12,6 +12,5 @@ struct Biped {
 }
 // FUNCTION: 007ab3c0
 float sr::Biped::vf48() {
-  float s = f_ca4 * f_ca4 + f_c9c * f_c9c + f_ca0 * f_ca0;
-  return (float)_CIsqrt(s);
+  return (float)_CIsqrt(f_ca0 * f_ca0 + f_c9c * f_c9c + f_ca4 * f_ca4);
 }

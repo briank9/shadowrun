@@ -1,0 +1,5 @@
+006316c0	100.0	0	0	default	already matched (automatch), check.py MATCH
+006316e0	100.0	0	0	default	already matched (automatch), check.py MATCH
+00631770	100.0	0	0	default	already matched (automatch), check.py MATCH
+00633a10	100.0	0	1	default	written from scratch: void S::FUN(): two byte stores of al=1 at +0x44 and +0x4e, MATCH first compile
+00633a90	100.0	0	0	default	already matched (automatch template cmpconst), check.py MATCH

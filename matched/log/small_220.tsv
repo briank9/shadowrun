@@ -1,0 +1,12 @@
+00b88757	100.0	0	0	default	already matched (verified check.py MATCH)
+00b8a587	100.0	120	3	/O1 /Oy- /Gy	fixed: plain (non-volatile) local zeroed before use, unsigned local; local=0 stored before push esi; &local call arg; 48-variant sink sweep
+00b8aaa2	100.0	60	2	/O1 /Gy	fixed: FLAGS /O1 /Gy added (was 53.2 at default /O2); source unchanged
+00b8d04e	41.2	180	5	/O2 /Gy /EHsc	partial: x87 compare form; original fld const; fcomp [ecx] with 0x9c add first; 12 compare shapes and flag sets (/O1, /O2 /Gy) no gain
+00b8d864	100.0	0	0	default	already matched (verified check.py MATCH)
+00ba0d8b	55.8	200	5	/O1 /Gy	partial: original keeps enabled flag in ecx (mov ecx,[g]; test ecx,ecx); ours cmp [g],0; local lock pointer, local enabled copy, inline-helper forms no gain
+00ba1776	100.0	0	0	default	already matched (verified check.py MATCH)
+00ba3d8d	100.0	30	1	/O1 /Gy	fixed: FLAGS /O1 /Gy added (was 44.0 at default /O2); source unchanged
+00ba7de6	100.0	0	0	default	already matched (verified check.py MATCH)
+00bab0a4	100.0	0	0	default	already matched (verified check.py MATCH)
+00bac1d1	100.0	0	0	default	already matched (verified check.py MATCH)
+00baf0e7	100.0	0	0	default	already matched (verified check.py MATCH)

@@ -1,4 +1,5 @@
-// STATUS: 0.0% not yet compiled
+// STATUS: MATCH
+// FLAGS: /O1 /Gy
 struct Holder;
 struct Target {
     virtual void v0();

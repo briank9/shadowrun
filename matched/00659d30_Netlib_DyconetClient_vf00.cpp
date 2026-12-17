@@ -1,4 +1,4 @@
-// STATUS: 33.3% chain temp in edx (orig eax) and dc not kept in esi; ternary, if-else, local-pointer variants all 31-33%
+// STATUS: MATCH
 int __cdecl w__vsnprintf_s(void* buf, const char* fmt, ...);
 
 struct DycFlagHolder {
@@ -27,11 +27,13 @@ struct DyconetClient {
 
 // FUNCTION: 00659d30
 void Netlib::DyconetClient::vf00() {
+  int a1 = field_1a0;
+  int dc = field_dc;
   const char* kind;
-  if (inner_b04->holder->flag != 0) {
-    kind = "party";
-  } else {
+  if (inner_b04->holder->flag == 0) {
     kind = "game";
+  } else {
+    kind = "party";
   }
-  w__vsnprintf_s(this, "DC#%s#%d#%s", kind, field_dc, field_1a0);
+  w__vsnprintf_s(this, "DC#%s#%d#%s", kind, dc, a1);
 }

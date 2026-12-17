@@ -1,0 +1,5 @@
+00555280	100.0	0	0	default	already MATCH (automatch), no change
+00555290	100.0	0	0	default	already MATCH (automatch), no change
+00555300	100.0	0	0	default	already MATCH (automatch), no change
+00555f60	100.0	0	0	default	already MATCH (automatch), no change
+0055e080	100.0	0	1	default	new from scratch: return this->v * 4 (thiscall, v at +4)

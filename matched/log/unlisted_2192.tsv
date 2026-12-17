@@ -1,0 +1,5 @@
+004f74c0	100.0	0	0	default	already matched before this run (automatch twin)
+004f74e0	100.0	0	0	default	already matched before this run (automatch twin)
+004faa50	100.0	1	1	default	from scratch: thiscall getter, return f_4*4 (field at +4)
+004fc920	100.0	0	0	default	already matched before this run (automatch twin)
+00504fd0	100.0	0	0	default	already matched before this run (automatch twin)

@@ -1,0 +1,5 @@
+00439130	100.0	0	0		already matched, verified
+00441610	100.0	20	1		thiscall pushes [this] to stdcall 1-arg call then ret
+00441f80	100.0	0	0		already matched, verified
+00441fa0	100.0	0	0		already matched, verified
+00442030	100.0	0	0		already matched, verified

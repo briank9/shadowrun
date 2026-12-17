@@ -1,4 +1,4 @@
-// STATUS: 50.0% b-arg loaded early into ecx; original loads it after the ushort load
+// STATUS: MATCH
 struct SotwSrc { char pad_0[4]; unsigned short id; };
 struct StateOfTheWorldChange {
     void* vftable;
@@ -25,8 +25,8 @@ WeaponAmmoChange* WeaponAmmoChange::ctor_dtor(const SotwSrc* s, int a, int b) {
     base.field_04 = 1;
     field_12 = 0;
     unsigned short v = src->id;
-    field_1c = b;
     field_10 = v;
     field_18 = x;
+    field_1c = b;
     return this;
 }

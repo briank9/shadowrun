@@ -1,4 +1,5 @@
-// STATUS: 53.2% original pushes [esi+8] and [esi] straight from memory and returns 1 as xor eax,eax; inc eax; ours reloads into eax/ecx
+// STATUS: MATCH
+// FLAGS: /O1 /Gy
 int __stdcall Handle_IsLiveEntry(int h);
 int __stdcall Obj_WalkUntilHandleMatch(int a, int h);
 struct XuiLink {

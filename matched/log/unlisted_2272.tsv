@@ -1,0 +1,5 @@
+008c53b0	100.0	60	2	default	new file: bool r = f_34 != 0; return r; (plain return != 0 gives xor eax first)
+008c9370	100.0	1	0	default	automatch file, verified MATCH
+008da5d0	100.0	1	0	default	automatch file, verified MATCH
+008da730	100.0	1	0	default	automatch file, verified MATCH
+008eb130	100.0	1	0	default	automatch file, verified MATCH

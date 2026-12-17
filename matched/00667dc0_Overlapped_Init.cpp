@@ -1,4 +1,4 @@
-// STATUS: 62.3% push order: original pushes the memset args (push 8, push 0, lea) before the 0x1e0/0x1ec stores and zeroes 0x1e4 with pxor/movq; ours stores after the pushes
+// STATUS: 86.9% f1e4/f1e8 zero pair is pxor+movq in the original (ours two stores); the rest matches (ref-form stores on f1e0/f1ec)
 struct Overlapped {
   char flag;
   char pad_0[0x27];
@@ -11,13 +11,15 @@ struct Overlapped {
   unsigned f1ec;
   void Overlapped_Init(unsigned v);
 };
+extern "C" void* memset(void*, int, unsigned int);
+#pragma function(memset)
 // FUNCTION: 00667dc0
 void Overlapped::Overlapped_Init(unsigned v) {
   f28 = v;
-  f1e0 = 0;
+  { unsigned& q = f1e0; q = 0; }
   f1e4 = 0;
   f1e8 = 0;
-  f1ec = 0;
-  w_memset(pad_2, 0, 8);
+  { unsigned& q = f1ec; q = 0; }
+  memset(pad_2, 0, 8);
   flag = 1;
 }

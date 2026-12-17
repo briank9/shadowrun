@@ -1,0 +1,5 @@
+005d6900	100.0	0	0	default	already matched (automatch twin of 00489070), check.py MATCH
+005d6ca0	100.0	0	0	default	already matched (automatch), check.py MATCH
+005d6cc0	100.0	0	0	default	already matched (automatch), check.py MATCH
+005d96e0	100.0	0	0	default	already matched (automatch), check.py MATCH
+005e7720	100.0	0	1	default	written from scratch: bool-style int return of (short)==0 via xor eax + cmp word, MATCH first compile

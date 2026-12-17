@@ -1,0 +1,5 @@
+004106b0	100.0	15	1		thiscall return (unsigned)v >= 0x16, written from scratch
+00410910	100.0	0	0		already matched (status 100), verified by check.py
+00410d70	100.0	0	0		already matched (sister 00682cf0), verified
+00412350	100.0	0	0		already matched, verified
+00412360	100.0	0	0		already matched, verified

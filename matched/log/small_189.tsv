@@ -1,0 +1,20 @@
+00445b60	100.0	0	1	/O2 /Gy	already MATCH (checked, not changed)
+00446c33	26.3	0	1	/O2 /Gy	Catch_All funclet, not source; existing partial file left unchanged
+0044f7d0	100.0	0	1	/O2 /Gy	already MATCH (checked, not changed)
+00454360	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already MATCH (checked, not changed)
+0045e9f7	21.1	0	1	/O2 /Gy	Catch_All funclet, not source; existing partial file left unchanged
+0045ec79	8.8	0	1	/O2 /Gy	Catch_All funclet, not source; existing file is 57 bytes vs original 37 (wrong length), left unchanged
+0045ff20	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already MATCH (checked, not changed)
+00462210	100.0	0	1	/O2 /Gy	already MATCH (checked, not changed)
+00466dc0	100.0	0	1	/O2 /Gy	already MATCH (checked, not changed)
+00471410	100.0	0	1	/O2 /Gy	already MATCH (checked, not changed)
+00477580	100.0	0	1	default	already MATCH (checked, not changed)
+00480240	100.0	0	1	default	already MATCH (checked, not changed)
+00482a39	24.3	0	1	default	Catch_All funclet (__ehhandler), not source; existing partial left unchanged
+00482c7b	24.3	0	1	default	Catch_All funclet (__ehhandler), not source; existing partial left unchanged
+00488510	100.0	0	1	default	already MATCH (checked, not changed)
+004a2b90	100.0	0	1	default	already MATCH (checked, not changed)
+004b8f60	100.0	0	1	default	already MATCH (checked, not changed)
+004beb20	100.0	0	1	default	already MATCH (checked, not changed)
+004da3a0	100.0	0	1	default	already MATCH (checked, not changed)
+004e54d0	100.0	0	1	default	already MATCH (checked, not changed)

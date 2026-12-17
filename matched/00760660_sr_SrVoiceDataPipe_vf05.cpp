@@ -1,4 +1,5 @@
-// STATUS: 8.7% (partial; header was wrongly MATCH)
+// STATUS: MATCH
+// FUNCTION: 00760660
 struct SrVoiceDataPipe {
     char pad_0[4];
     char* table;       // +0x4
@@ -7,16 +8,16 @@ struct SrVoiceDataPipe {
     unsigned int count;  // +0x24
     unsigned int vf05();
 };
-
-// FUNCTION: 00760660
 unsigned int SrVoiceDataPipe::vf05() {
-    unsigned int r = 0;
     unsigned int n = count;
-    if (n != 0) {
-        unsigned int i = idx;
+    unsigned int r = 0;
+    if (n == 0) return r;
+    if (n > 0) {
         char* t = table;
+        unsigned int i = idx;
         do {
-            r += 8 * *(unsigned int*)(t + (i & 0x1f) * 0x54 + 8);
+            unsigned int v = 8 * *(unsigned int*)(t + (i & 0x1f) * 0x54 + 8);
+            r += v;
             i++;
             n--;
         } while (n != 0);

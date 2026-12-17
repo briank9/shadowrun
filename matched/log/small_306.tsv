@@ -1,0 +1,7 @@
+00b9dbf9	100.0	0	0	-	already matched
+00b9deec	100.0	0	0	-	already matched
+00ba28f1	33.8	0	0	/O1 /Gy	unchanged from 29.7 (check now 33.8): not worked on in depth; original does `mov ecx,[esi+0xc]; test ecx,ecx` before the push 3 and loads the items field before the loop
+00bb2f27	26.2	0	0	/O1 /Gy	unchanged: not worked on in depth; original calls Mem_AllocWithFloatConst then uses eax/edi/esi register-ABI helper, out pointer in ebx
+00bbb660	21.9	0	1	/O1 /Gy	unchanged: IAT slot 0x198b264 (ResetEvent name in the import table) is called with TWO pushed args (edi then eax); our 1-arg ResetEvent declaration does not explain it; not resolved
+00bbb6e0	23.4	0	1	/O1 /Gy	unchanged: same two-push call through 0x198b264 as 00bbb660 (sister); not resolved
+00bccba0	20.3	0	4	default	unchanged: f10 join/local and s-param variants scored 4.7 and 0.0; reloads of this->f10 and param slot not reproduced

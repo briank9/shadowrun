@@ -1,4 +1,4 @@
-// STATUS: 28.0% original keeps ecx (this) live across the call to Array_FindMaxRecordIdx (callee returns ecx intact); plain cl reloads it and inlines the in-file callee
+// STATUS: 52.0% in-file noinline stub callee lets cl keep out in edx; original keeps out in esi and tests count with cmp [ecx],0
 struct Pair {
   int a;
   int b;
@@ -24,6 +24,6 @@ Pair* Arr::GetBestEntryOrDefault(Pair* out) {
   return out;
 }
 
-int Arr::FindMaxRecordIdx() {
+__declspec(noinline) int Arr::FindMaxRecordIdx() {
   return 0;
 }

@@ -1,0 +1,17 @@
+009242b0	100.0	0	0	default	already matched (check.py MATCH, untimed)
+00948960	100.0	0	0	default	MATCH after this session: field_04 store moved before field_12 store (source order swap)
+00948a80	100.0	0	0	default	already matched (check.py MATCH, untimed)
+00953830	100.0	0	0	default	already matched (check.py MATCH, untimed)
+00957390	100.0	0	0	default	already matched (check.py MATCH, untimed)
+0098af60	100.0	0	0	default	already matched (check.py MATCH, untimed)
+00b73d85	57.4	0	0	default	partial, untouched this session (57.4, 53 vs 54 bytes)
+00b74a59	18.5	0	0	default	partial, untouched this session (18.5); needs eax/ebx register-ABI helper
+00b76ecb	46.3	0	5	default	partial: obj null test ecx vs memory cmp; early-null, ifnz, volatile and ternary forms no gain
+00b773e6	100.0	0	0	default	already matched (check.py MATCH, untimed)
+00b8085c	100.0	0	0	default	already matched (check.py MATCH, untimed)
+00b81691	100.0	0	0	default	MATCH after this session: early return on null instead of r local
+00b81704	100.0	0	0	default	already matched (check.py MATCH, untimed)
+00b896dc	32.2	0	0	default	partial, untouched (32.2); original calls a different register-ABI helper (eax/ebx, frame 0x30), caller shape not the one written
+00b8c95b	100.0	0	0	default	already matched (check.py MATCH, untimed)
+00b90c4e	100.0	0	0	default	already matched (check.py MATCH, untimed)
+00b97252	100.0	0	0	default	already matched (check.py MATCH, untimed)

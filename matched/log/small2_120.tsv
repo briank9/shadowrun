@@ -1,0 +1,20 @@
+004b2950	100.0	0	0	-	already matched
+004b5f10	100.0	0	0	-	already matched
+004c7060	66.7	0	8	default	unchanged: 6-8 register-order variants (volatile member load, x?x:x joins, local copies) all scored <= 55.6; push order matches, the 2nd arg lands in ecx instead of edx
+0050e980	69.4	0	12	default	unchanged: fn-pointer vcall (NotifyFn cast, eax slot) and join/local variants did not move it; original loads p into edx before this copy to eax
+00518210	100.0	0	0	-	already matched
+00518240	100.0	0	0	-	already matched
+00518270	100.0	0	0	-	already matched
+0051bff0	100.0	0	0	-	already matched
+00531350	100.0	0	0	-	already matched
+00598f99	11.4	0	0	default	SEH catch funclet (Catch_All: loop over 0x24-stride array, then _CxxThrowException); not source; existing file kept at its check.py score
+005993db	11.4	0	0	default	SEH catch funclet (Catch_All); not source; existing file kept at its check.py score
+0061a370	100.0	70	5	/O2 /Gy /EHsc /arch:SSE2	was 27.8: a join `s = s ? s : s;` after the this-field pointer makes the add ecx,8 run before the flag test; MATCH
+00637dd0	100.0	0	0	-	already matched
+00654f40	100.0	0	0	-	already matched
+00667b70	100.0	0	0	-	already matched
+00680ca0	100.0	0	0	-	already matched
+00680d50	32.0	0	4	default	unchanged: pushed args of the Thunk call now match (constants 0x10f90d8/0x10ff560 swapped vs the file), but the trailing RTDynamicCast push/add esp,0x14 shape is unresolved; score unchanged
+0068ae20	100.0	0	0	-	already matched
+006c6fe0	100.0	0	0	-	already matched
+006e86a0	100.0	0	0	-	already matched

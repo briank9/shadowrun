@@ -1,0 +1,5 @@
+00448360	100.0	0	0		already matched, verified
+004483b0	100.0	0	0		already matched, verified
+00452640	100.0	0	0		already matched, verified
+00452650	100.0	20	1		thiscall return (unsigned)v >= 5, from scratch (sister of 004106b0 pattern)
+00453880	100.0	0	0		already matched, verified

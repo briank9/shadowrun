@@ -1,17 +1,18 @@
-// STATUS: 15.2% original keeps src in ecx and dst in eax with src-dst offset in edx (lockstep pointer form); ours uses first in eax
+// STATUS: 82.6% lockstep copy (diff = first - dst, dst read from diff+dst+8); last diff: original tests first!=last before computing diff
+// FUNCTION: 008bb5b0
 struct QW {
     double d;
     int i;
     int pad_c;
 };
-
-// FUNCTION: 008bb5b0
 void Copy_QuadWordRange(QW* first, QW* last, QW* dst) {
+    QW* d0 = dst;
+    int diff = (int)first - (int)dst;
     if (first != last) {
         do {
             dst->d = first->d;
-            dst->i = first->i;
             first++;
+            dst->i = *(int*)((char*)dst + diff + 8);
             dst++;
         } while (first != last);
     }

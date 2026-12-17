@@ -1,4 +1,5 @@
-// STATUS: 59.0% original loads the constant 2 (ecx) after the four zero stores; ours hoists it to the top (read-back and split variants tried)
+// STATUS: MATCH
+// the two constant-2 stores are written as reference-form stores ({ int& q = f; q = 2; }) so cl keeps source order
 struct Rig {
     int f0;
     int f4;
@@ -20,10 +21,10 @@ Rig* Rig::Init(unsigned a, unsigned b, unsigned c)
     f4 = 0;
     f8 = 0;
     fc = 0;
-    f14 = 2;
+    { int& q = f14; q = 2; }
     f10 = 0;
     f20 = 0;
-    f24 = 2;
+    { int& q2 = f24; q2 = 2; }
     FindAppropriate(a, b, c);
     return this;
 }

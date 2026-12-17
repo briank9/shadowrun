@@ -1,0 +1,5 @@
+0098ae20	100.0	1	0	default	automatch file, verified MATCH
+0098afa0	100.0	240	6	/O1 /Gy	new file: int v = f_4 + 1; f_4 = v; return v; (default flags give add [mem],1; /O1 keeps the value in eax)
+0098b140	100.0	1	0	default	automatch file, verified MATCH
+0098f180	0.0	1	0	none	compiler thunk: sub ecx,4; jmp Init+0x1fc0 (this-adjust thunk), no file written
+0098ff70	0.0	1	0	none	compiler thunk: sub ecx,4; jmp Init+0x2b00 (this-adjust thunk), no file written

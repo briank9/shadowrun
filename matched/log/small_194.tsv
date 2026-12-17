@@ -1,0 +1,20 @@
+0045e282	0.0	0	0	default	Catch_All funclet (SEH catch, reads ebp slots, no prologue): not source, no file
+0045f238	0.0	0	0	default	Catch_All funclet: not source, no file
+0046a300	100.0	0	1	default	already MATCH (checked, not changed)
+00482950	100.0	0	1	default	already MATCH (checked, not changed)
+004846b0	100.0	0	1	default	already MATCH (checked, not changed)
+00486ee0	100.0	0	1	default	already MATCH (checked, not changed)
+004a6df0	100.0	0	1	/Os /Oy- /Gy /arch:SSE2 /EHsc	MATCH on disk (checked; TSV status 22.7 was stale)
+004a8560	84.2	300	4	/O1 /Oy- /Gy /arch:SSE2 /EHsc	unchanged: original keeps fld1 return on a shared epilogue (mov esp,ebp; pop ebp; jmp); ours leave per return; 3 shared-return variants worse (15-40%)
+004ea890	100.0	0	1	default	already MATCH (checked, not changed)
+004ee6f0	100.0	0	1	default	already MATCH (checked, not changed)
+004f6860	100.0	0	1	default	already MATCH (checked, not changed)
+005104e0	100.0	0	1	default	already MATCH (checked, not changed)
+0051e360	100.0	0	1	default	already MATCH (checked, not changed)
+0052e3d0	100.0	0	1	default	already MATCH (checked, not changed)
+00531450	100.0	0	1	default	already MATCH (checked, not changed)
+005357d0	100.0	0	1	default	already MATCH (checked, not changed)
+0053c2e0	100.0	0	1	default	already MATCH (checked, not changed)
+0053cfe0	100.0	0	1	default	already MATCH (checked, not changed)
+00544900	10.5	240	5	/O2 /Oy- /Gy	unchanged: original has and esp,-16 frame with no visible align(16) use; align(16) locals tried (unused, held in reg, in dead slot) all 4-10%
+00590f80	100.0	0	1	default	already MATCH (checked, not changed)

@@ -1,0 +1,20 @@
+008a6090	100.0	0	0	default	already matched (verified check.py MATCH)
+008b92b0	100.0	0	0	default	already matched (verified check.py MATCH)
+008b92e0	100.0	0	0	default	already matched (verified check.py MATCH)
+008baeb0	100.0	0	0	default	already matched (verified check.py MATCH)
+008bb670	100.0	0	0	default	already matched (verified check.py MATCH)
+008bf850	100.0	0	0	default	already matched (verified check.py MATCH)
+008c0650	100.0	0	0	default	already matched (verified check.py MATCH)
+008c8010	100.0	0	0	default	already matched (verified check.py MATCH)
+008d0630	53.5	200	~6	default	partial: original keeps shr/and/cmp on the flag word and loads g before the jne; compiler folds to and 0x6000/cmp 0x2000; 18 forms (raw/us/uint, g top/after, nested/mode) no gain
+008db510	100.0	0	0	default	already matched (verified check.py MATCH)
+008ea3a0	86.0	120	~4	default	partial: original zeroes eax before the vptr store (xor; mov [esi],vt); ours stores vptr first; member-init / body-store / zero-local forms no gain
+008ef310	100.0	0	0	default	already matched (verified check.py MATCH)
+00915190	100.0	0	0	default	already matched (verified check.py MATCH)
+00924fa0	100.0	0	0	default	already matched (verified check.py MATCH)
+00925030	100.0	0	0	default	already matched (verified check.py MATCH)
+00947160	100.0	0	0	default	already matched (verified check.py MATCH)
+0097d860	100.0	0	0	default	already matched (verified check.py MATCH)
+0098af20	9.3	200	~8	default	partial: original is rep stosd (pattern built in eax with mov ax,bx) + rep stosb tail; memset call and __stosd/__stosb intrinsic forms (61-67 bytes) do not match; not attempted further
+00915c85	0.0	0	0	none	not source: SEH catch funclet (Catch_All@00915c85, ebp-relative, no prologue); no file written
+00989350	0.0	0	0	none	not source: __alloca_probe hand-written CRT asm; no file written

@@ -1,4 +1,5 @@
-// STATUS: 6.5% loop shape: original keeps r=0 first, tests count with cmp and uses offset (i<<4) for best; ours differs in register order and branch layout
+// STATUS: 0% (fixed missing Ent struct; was COMPILE FAILED) loop shape: original keeps r=0 first, tests count with cmp and uses offset (i<<4) for best; ours differs in register order and branch layout
+struct Ent { unsigned lo; unsigned hi; unsigned pad_0[2]; };
 struct Arr {
   unsigned count;
   unsigned pad_0;

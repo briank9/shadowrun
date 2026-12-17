@@ -1,0 +1,5 @@
+00c22c9c	100.0	1	0	default	automatch file, verified MATCH
+00c22ca5	100.0	1	0	default	automatch file, verified MATCH
+00c22cb3	100.0	1	0	default	automatch file, verified MATCH
+00e8f0c0	100.0	30	1	default	new file: g &= -16 on a global (and dword [g],-0x10)
+00402df0	100.0	1	0	default	automatch file, verified MATCH

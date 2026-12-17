@@ -1,0 +1,20 @@
+004a2db0	100.0	0	0	default	matched
+004a99c0	100.0	0	0	default	matched
+004ae120	100.0	0	0	default	matched
+004b8260	100.0	0	0	default	matched
+004e9bd0	100.0	0	0	default	matched
+00505f20	100.0	0	0	default	matched
+0055c970	100.0	0	0	default	
+0056e090	100.0	0	0	default	matched
+0058dee0	92.5	0	0	default	copy loop with dn/sn temps; 53 bytes, last diff add/sub encoding and je displacement
+0059fab0	92.5	0	0	/O2 /Gy	same shape with float tail (fld/fstp); last diff add/sub encoding
+005ad6b0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	matched
+005ad8e0	32.7	0	0	default	unchanged: struct-copy and __int64 forms tried, none beat existing 32.7
+005c6d70	100.0	0	0	default	matched
+005f8ab0	100.0	0	0	default	matched
+0060c1c0	100.0	0	0	default	matched
+0060c780	100.0	0	0	default	matched
+00619cf0	100.0	0	0	default	matched
+00636b00	100.0	0	0	default	hkBool top-test loop
+00658ec0	57.6	0	0	default	key loaded before sentinel test; ebx/esi ordering partly matched
+0065d480	100.0	0	0	default	matched

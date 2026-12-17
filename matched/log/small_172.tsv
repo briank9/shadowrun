@@ -1,0 +1,20 @@
+00bb664b	100.0	0	0	default	already matched
+00bb6c85	100.0	0	0	default	already matched
+00bb6e26	100.0	0	0	default	already matched
+00bb8b36	100.0	0	0	default	already matched
+00bcecb0	100.0	0	0	default	already matched
+0040de60	100.0	0	0	default	already matched
+0043d820	100.0	0	0	default	already matched
+0043eda0	100.0	0	0	default	already matched
+00446356	0.0	0	0	default	not source: SEH catch funclet (Catch_All), no file written
+00446748	0.0	0	0	default	not source: SEH catch funclet (Catch_All), no file written
+00461d90	100.0	0	0	default	already matched
+0046c680	100.0	0	0	default	already matched
+00488a60	100.0	0	0	default	STATUS 100 via `unsigned dv = *p;` temp before _wtoi
+0048f830	100.0	0	0	default	already matched
+0049a860	100.0	0	0	default	already matched
+004a44d0	54.5	0	0	/O2 /Oy- /Gy	partial: original spills this to [ebp-4] and has a xor/jne tail; loop/temp/flag variants and /O1, /Od did not help
+004a9020	100.0	0	0	default	already matched
+004ab5d0	100.0	0	0	/O2 /Oy- /Gy	100 via volatile int stores to both fields (plus volatile this return)
+004b98b0	100.0	0	0	default	already matched
+004bf990	100.0	0	0	default	already matched

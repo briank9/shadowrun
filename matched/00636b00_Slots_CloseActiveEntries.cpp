@@ -1,19 +1,23 @@
-// STATUS: 22.6% optimiser turns the 3-slot loop into a counted sub/jne loop; original keeps counter edi with top test and jmp back
+// STATUS: MATCH
+// FUNCTION: 00636b00
 struct Slot {
   char active_0;
   char pad_1[0x4c7];
   void Close();
 };
 extern Slot g_slots[3];
-// FUNCTION: 00636b00
+struct hkBool { char m_bool; hkBool(bool b) : m_bool(b) {} operator bool() const { return m_bool != 0; } };
 void Slots_CloseActiveEntries() {
   Slot* p = g_slots;
   unsigned i = 0;
-  while (i < 0x1320) {
+  hkBool done = false;
+  do {
+    if (done) break;
+    if (!(i < 0x1320)) { done = true; continue; }
     if (p->active_0 != 0) {
       p->Close();
     }
     i += 0x4c8;
     p = (Slot*)((char*)p + 0x4c8);
-  }
+  } while (true);
 }

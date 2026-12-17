@@ -1,0 +1,20 @@
+0062f910	100.0	0	0	default	already matched (check.py MATCH, untimed)
+00638130	100.0	0	0	default	already matched (check.py MATCH, untimed)
+00658d70	62.3	0	8	default	partial: post-loop test threaded to alloc block; key/k registers differ (k edi, *k esi in original); 6 key/loop-form variants no gain
+0065ef10	6.5	0	6	default	partial: fixed missing Ent struct (was COMPILE FAILED); 77 vs 61 bytes, r/i/off spilled; for/while/inline-cmp forms no gain
+0065ef50	6.5	0	8	default	partial: 77 vs 61 bytes, spills r/off; inline memory compares, nested ifs, for-loop forms (0 or lower) no gain
+00667dc0	62.3	0	26	default	partial: fixed memset declaration (was COMPILE FAILED); 720 store/call orders + u64 pair forms: best stays 62.3; push order of memset args differs
+006699a0	100.0	0	0	default	already matched (check.py MATCH, untimed)
+00673890	100.0	0	0	default	already matched (check.py MATCH, untimed)
+0068aff0	100.0	0	0	default	already matched (check.py MATCH, untimed)
+00761950	100.0	0	0	default	already matched (check.py MATCH, untimed)
+0078ad20	100.0	0	0	default	already matched (check.py MATCH, untimed)
+0078ad60	100.0	0	0	default	already matched (check.py MATCH, untimed)
+00797c30	100.0	0	0	default	already matched (check.py MATCH, untimed)
+007a5e70	100.0	0	0	default	MATCH now (file rewritten by another agent during this session; not my change)
+00822c70	100.0	0	0	default	already matched (check.py MATCH, untimed)
+0082eaf0	100.0	0	0	default	already matched (check.py MATCH, untimed)
+00864b60	100.0	0	0	default	already matched (check.py MATCH, untimed)
+00865b00	52.5	0	12	default	partial: duplicated null/non-null tails not reproduced; top zero, volatile zero, else/ternary forms all lower
+0089d950	100.0	0	0	default	already matched (check.py MATCH, untimed)
+008b85e0	100.0	0	0	default	already matched (check.py MATCH, untimed)

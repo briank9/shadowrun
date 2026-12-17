@@ -1,0 +1,20 @@
+005bdd10	100.0	0	0	default	unchanged
+005c0f70	100.0	0	0	default	unchanged
+005f76e0	63.2	0	0	default	reg alloc: original keeps bits in esi and src in edx; join/copy/cast variants no gain
+0061b230	100.0	0	0	default	unchanged
+00640c70	100.0	0	0	default	unchanged
+00657a80	100.0	0	0	default	unchanged
+00659d30	100.0	0	0	default	MATCH: load field_1a0 then field_dc at top + if(flag==0) game else party
+0066a020	25.3	0	0	default	x87 (fild/fadd/fdivr qword); FLAGS /O2 /Gy variants all worse (4.3); default-flag file kept at 25.3
+00671bd0	5.3	0	0	default	fnstcw/fldcw control-word guard: needs inline asm, not expressible in C
+00672960	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged
+00672e10	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged
+0067c610	100.0	0	0	default	unchanged
+006a1200	32.8	0	0	default	p2 kept in edi across base call in original; q-first, copy, join variants no gain
+006a9100	100.0	0	0	default	unchanged
+006dd5b0	100.0	0	0	default	unchanged
+006dff00	100.0	0	0	default	unchanged
+0072b740	100.0	0	0	default	unchanged
+00779340	42.4	0	0	default	dead loop cmp survives only with volatile loop source (42.4); original holds &g->end in esi
+00783a10	100.0	0	0	default	unchanged
+0079df20	100.0	0	0	/O2 /Gy	unchanged

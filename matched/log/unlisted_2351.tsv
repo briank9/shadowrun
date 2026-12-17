@@ -1,0 +1,5 @@
+005055d0	100.0	0	1	default	written from scratch: void S::FUN(): f_c=0; f_4=0 (xor eax; two stores), MATCH first compile
+0050c320	100.0	0	0	default	already matched (automatch twin of 00489070), check.py MATCH
+0050e390	100.0	0	0	default	already matched (automatch), check.py MATCH
+0050f890	100.0	0	0	default	already matched (automatch), check.py MATCH
+00511750	100.0	0	0	default	already matched (automatch), check.py MATCH

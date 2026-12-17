@@ -1,0 +1,5 @@
+006bf7b0	100.0	10	1	default	from scratch: int thiscall return f_4*4 (add eax,eax x2 = *4)
+006d8080	100.0	0	1	default	automatch: pre-matched (check.py MATCH)
+006fbdc0	100.0	0	1	default	automatch: pre-matched (check.py MATCH)
+006fbdd0	100.0	0	1	default	automatch: pre-matched (check.py MATCH)
+006fbe00	100.0	0	1	default	automatch: pre-matched (check.py MATCH)

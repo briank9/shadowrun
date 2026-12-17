@@ -1,0 +1,20 @@
+004468d0	100.0	0	1	default	already MATCH (checked, not changed)
+00446cd4	0.0	0	0	default	Catch_All funclet (SEH catch): not source, no file
+0045fe80	100.0	120	6	default	MATCH: polarity via goto ok: shared return 1 target after the range test, 'if ((unsigned)key > 4) return 0' inside the block
+00471f90	100.0	0	1	default	already MATCH (checked, not changed)
+00483307	0.0	0	0	default	Catch_All funclet (SEH catch): not source, no file
+004a4590	51.4	600	10	/O2 /Oy- /Gy	improved from 11.4: thiscall 2 int args (ret 8) + volatile this local; string push before this store and the xor/jne loop tail not reproduced
+004a8790	100.0	0	1	/Od /Ob1 /EHsc	already MATCH (checked, not changed)
+004af650	100.0	0	1	default	already MATCH (checked, not changed)
+004b3e80	100.0	0	1	default	already MATCH (checked, not changed)
+004b5650	100.0	0	1	default	already MATCH (checked, not changed)
+004db670	100.0	0	1	default	already MATCH (checked, not changed)
+004dcd90	100.0	0	1	default	already MATCH (checked, not changed)
+004e9230	42.9	300	6	default	unchanged: original loads param_1 into esi before the vcall; 4 variants (volatile keep, separate decl, void* copy, ternary return) no better
+004eaa50	100.0	0	1	default	already MATCH (checked, not changed)
+004ee890	100.0	0	1	default	already MATCH (checked, not changed)
+004f88b0	100.0	0	1	default	already MATCH (checked, not changed)
+00518d00	100.0	0	1	default	already MATCH (checked, not changed)
+0052a670	100.0	0	1	default	already MATCH (checked, not changed)
+0053d120	100.0	0	1	default	already MATCH (checked, not changed)
+00545830	100.0	0	1	default	already MATCH (checked, not changed)

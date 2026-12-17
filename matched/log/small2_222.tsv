@@ -1,0 +1,16 @@
+007be830	100.0	0	0	default	already matched (check.py MATCH, untimed)
+0093ff00	100.0	0	0	default	already matched (check.py MATCH, untimed)
+00959be0	100.0	0	0	default	already matched (check.py MATCH, untimed)
+00b75776	100.0	0	0	default	already matched (check.py MATCH, untimed)
+00b77898	100.0	0	0	default	already matched (check.py MATCH, untimed)
+00b7ad10	58.1	0	6	default	partial: offset-based loop (data reloaded + int off) 45.0 -> 58.1 (kept); zero-in-ebp and tail store order variants no gain
+00b80311	100.0	0	0	default	already matched (check.py MATCH, untimed)
+00b856c8	100.0	0	0	default	already matched (check.py MATCH, untimed)
+00b868df	100.0	0	0	default	already matched (check.py MATCH, untimed)
+00b8aa67	37.3	0	6	default	partial: 51 vs 59 bytes; helper call register ABI OK, extra lea ebx/push ebx not reproduced; &h / volatile h forms no gain
+00b8d079	17.6	0	6	default	partial: x87 float compare; dropping the float local gives 7-11% (lower); original 59 bytes
+00b8de36	59.3	0	6	default	partial: nested/goto/positive-test forms: 49.2 (same length) < 59.3 base; error-block layout differs
+00b98d66	52.5	0	6	default	partial: helper signature variants (ref f, f first, int store) no gain; original passes buf in eax and float on stack
+00ba3293	100.0	0	0	default	already matched (check.py MATCH, untimed)
+00bb2d43	100.0	0	0	default	already matched (check.py MATCH, untimed)
+00417da0	100.0	0	0	default	already matched (check.py MATCH, untimed)
