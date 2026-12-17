@@ -1,0 +1,5 @@
+009bbc10	100.0	4	2	/O2 /Gy (1310)	nullable inner getter defaulting to 1
+009bc0f0	100.0	4	2	/O2 /Gy (1310)	AkListBare::Begin non-POD Iter sret (cl 13.10)
+0098dc10	100.0	4	2	/O2 /Gy (1310)	volatile pair equality check (ring buffer IsEmpty)
+0099aa60	100.0	4	2	/O2 /Gy (1310)	EnterCriticalSection wrapper returning 1
+0099aa80	100.0	4	2	/O2 /Gy (1310)	LeaveCriticalSection wrapper returning 1

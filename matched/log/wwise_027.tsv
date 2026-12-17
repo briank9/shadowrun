@@ -1,0 +1,5 @@
+009a8830	100.0	4	2	/O2 /Gy (1310)	get bit0 flag into out param and return int field
+009bf290	100.0	4	2	/O2 /Gy (1310)	set value at +0x48 and state=2 at +0x4
+009d5050	100.0	4	2	/O2 /Gy (1310)	constructor setting vtable and zeroing two fields
+0098fcc0	100.0	4	2	/O2 /Gy (1310)	nullable subobject id getter defaulting to -1
+0099f3c0	100.0	4	2	/O2 /Gy (1310)	check target->state == 5
