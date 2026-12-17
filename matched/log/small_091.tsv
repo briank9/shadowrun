@@ -1,0 +1,18 @@
+0074a1c0	100.0	1	1	default	dword at this+4+index*4
+00771310	100.0	1	1	default	byte at ptr+0x54 = 1 via this+0xec
+00782710	100.0	1	1	default	this+0x1e4 method tail jmp
+00782720	100.0	1	1	default	this+0x1f0 method tail jmp
+00784270	100.0	0	1	default	this+0x224 method tail jmp
+007c5910	100.0	1	1	default	this+0x694 method tail jmp
+008001e0	100.0	1	1	default	float at this+0x48 = 0
+00819720	100.0	1	1	default	word at this+0x60 = 0 then base tail
+00822100	100.0	1	1	default	word at this+0x44 = 0 then base tail
+0087c520	100.0	1	1	default	subobject at +0x48 called with 1
+0087c530	100.0	0	1	default	subobject at +0x54 called with 1
+0089b8f0	100.0	1	1	default	byte+0x21 = byte+0x20, byte+0x6c = 0
+0089bd80	100.0	1	1	default	byte+0x21 = byte+0x20, byte+0x70 = 0
+008b6d70	100.0	1	1	default	this+0x1c0 method tail jmp
+00982290	100.0	0	1	default	return base bool != 0
+00bace59	100.0	1	1	default	stdcall or dword at arg+0x60 with 1
+00bb31b6	90.9	0	1	default	table: real size 10 (TSV 11); call then jmp, extra byte is next function push ebp
+00403300	100.0	1	1	default	thiscall call then return this

@@ -1,0 +1,20 @@
+00590e30	100.0	1	1	default	dword at this+0x118 = 5
+0059b1c0	100.0	1	1	default	call method on ptr at this+0x178
+005aff10	100.0	1	1	default	byte+0x21 = byte+0x20 then helper
+005bdae0	100.0	1	1	default	call method on ptr at this+0x1d8
+005bdc30	100.0	1	1	default	return global float at +0x58
+005c7aa0	100.0	1	1	default	call method on subobject at +0x8c
+005d1a80	100.0	1	1	default	dword at this+0x1a0 = 2
+005d4100	100.0	1	1	default	dword at this+0xb0 = 3
+005d4110	100.0	1	1	default	dword at this+0xb0 = 0
+005f76d0	100.0	1	1	default	shorts at +0x1c and +0x14 = 0
+00628410	100.0	1	1	default	return field+0x8c != 0
+006332a0	100.0	1	1	default	EnterCriticalSection(ptr at +4)
+0063c990	100.0	1	1	default	call method on subobject at +0x11c
+0063cab0	100.0	1	1	default	call method on subobject at +0x114
+0063d070	100.0	1	1	default	call method on ptr at this+0xa94
+00656710	100.0	1	1	default	return field+0x36dc != 0
+0065f4b0	100.0	1	1	default	dword+4 = 0 then byte+0 = 0
+0065fdf0	100.0	1	1	default	call method on subobject at +0x410
+00668fc0	100.0	1	1	default	CloseHandle(ptr at +0x20)
+0069e0c0	100.0	1	1	default	call method on ptr at this+0xb04
