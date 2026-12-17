@@ -1,0 +1,5 @@
+009d5800	100.0	0	0	default	already matched in matched/009d5800_Wwise_FUN_009d5800.cpp (verified MATCH)
+009d7350	100.0	0	0	default	already matched in matched/009d7350_Wwise_FUN_009d7350.cpp (verified MATCH)
+009d7360	100.0	0	0	default	already matched in matched/009d7360_Wwise_FUN_009d7360.cpp (verified MATCH)
+009da180	0.0	0	0	default	compiler this-adjust thunk (sub ecx, 0x8; jmp 0x9da1c0), not source, no file
+009da800	100.0	0	0	default	already matched in matched/009da800_Wwise_FUN_009da800.cpp (verified MATCH)

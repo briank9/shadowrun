@@ -1,0 +1,5 @@
+009c6470	0.0	0	0	default	compiler this-adjust thunk (sub ecx, 0x4; jmp 0x9c64d0), not source, no file
+009ccc70	100.0	0	0	default	already matched in matched/009ccc70_Wwise_FUN_009ccc70.cpp (verified MATCH)
+009ccc80	100.0	0	0	default	already matched in matched/009ccc80_Wwise_FUN_009ccc80.cpp (verified MATCH)
+009d2250	100.0	0	0	default	already matched in matched/009d2250_Wwise_FUN_009d2250.cpp (verified MATCH)
+009d2300	100.0	0	0	default	already matched in matched/009d2300_Wwise_FUN_009d2300.cpp (verified MATCH)
