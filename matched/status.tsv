@@ -14655,7 +14655,7 @@ matched/005afdd0_FUN_005afdd0.cpp	f4edb396558b	005afdd0	FUN_005afdd0	100.0	43
 matched/005afe00_gaia_Condition_OnScreen_ctor_dtor.cpp	0e8c9840ff90	005afe00	gaia::Condition_OnScreen::ctor_dtor	100.0	144
 matched/005afe90_gaia_Condition_OnScreen_vf3A.cpp	1f288fd1387c	005afe90	gaia::Condition_OnScreen::vf3A	100.0	3
 matched/005afea0_Vector_ClearAndTrim.cpp	3b7bd37885ff	005afea0	Vector_ClearAndTrim	100.0	104
-matched/005aff10_gaia_Condition_OnScreen_vf04.cpp	e04555b57dbf	005aff10	gaia::Condition_OnScreen::vf04	100.0	11
+matched/005aff10_gaia_Condition_OnScreen_vf04.cpp	73794b7b7cf4	005aff10	gaia::Condition_OnScreen::vf04	100.0	11
 matched/005aff20_Array_FillDwordsC.cpp	ec2bcd796a43	005aff20	Array_FillDwordsC	100.0	46
 matched/005aff50_Vec_InsertFillN.cpp	7f6d44bdd878	005aff50	Vec_InsertFillN	100.0	439
 matched/005b0110_FUN_005b0110.cpp	c57c0d859e71	005b0110	FUN_005b0110	100.0	41
@@ -15272,7 +15272,7 @@ matched/005bdb90_gaia_MoverAI_vf77.cpp	f6c183709b1e	005bdb90	gaia::MoverAI::vf77
 matched/005bdba0_FUN_005bdba0.cpp	6f9d9e3ed677	005bdba0	FUN_005bdba0	100.0	15
 matched/005bdbb0_gaia_MoverAI_vf94.cpp	baaa373a9be9	005bdbb0	gaia::MoverAI::vf94	100.0	60
 matched/005bdbf0_gaia_MoverAI_vf96.cpp	38baf0f54675	005bdbf0	gaia::MoverAI::vf96	100.0	60
-matched/005bdc30_gaia_MoverAI_vf9E.cpp	e41ae4ee8d17	005bdc30	gaia::MoverAI::vf9E	100.0	11
+matched/005bdc30_gaia_MoverAI_vf9E.cpp	15a0fc749a0d	005bdc30	gaia::MoverAI::vf9E	100.0	11
 matched/005bdc40_gaia_MoverAI_vf91.cpp	0e71db758c08	005bdc40	gaia::MoverAI::vf91	100.0	107
 matched/005bdcb0_Thunk_Table_LookupLocked.cpp	f05521ff91dd	005bdcb0	Thunk_Table_LookupLocked	100.0	21
 matched/005bdcd0_GetField0x1D0.cpp	3ccfe014fbb9	005bdcd0	GetField0x1D0	100.0	7
@@ -15661,7 +15661,7 @@ matched/005c76a0_Obj_ComputeAveragePosition.cpp	b984d1b8ffd4	005c76a0	Obj_Comput
 matched/005c7700_std_bad_alloc_ctor_dtor.cpp	e9fc1ab16bcd	005c7700	std::bad_alloc::ctor_dtor	100.0	242
 matched/005c7800_gaia_Encounter_vf40.cpp	d2b371c7b79b	005c7800	gaia::Encounter::vf40	100.0	321
 matched/005c7950_gaia_Encounter_vf68.cpp	af7fb50fbb5e	005c7950	gaia::Encounter::vf68	88.0	326
-matched/005c7aa0_gaia_Squad_vf50.cpp	19bbcc2298d0	005c7aa0	gaia::Squad::vf50	100.0	11
+matched/005c7aa0_gaia_Squad_vf50.cpp	f0e34b3e2a02	005c7aa0	gaia::Squad::vf50	100.0	11
 matched/005c7ab0_Registry_FindByKeyString.cpp	f86af0b0b142	005c7ab0	Registry_FindByKeyString	100.0	147
 matched/005c7b50_Lookup_FirstMatchingEntry.cpp	90240a98a5e0	005c7b50	Lookup_FirstMatchingEntry	100.0	76
 matched/005c7ba0_gaia_Platoon_vf4D.cpp	0550122926e6	005c7ba0	gaia::Platoon::vf4D	100.0	120
@@ -16808,7 +16808,7 @@ matched/005f7620_gaia_AIEmotion_ctor_dtor.cpp	9d5f978f90b3	005f7620	gaia::AIEmot
 matched/005f7640_gaia_AIEmotion_vf01.cpp	0cb0cbfdbfee	005f7640	gaia::AIEmotion::vf01	100.0	32
 matched/005f7660_Obj_SetModeAndReset.cpp	8ba77e0642e8	005f7660	Obj_SetModeAndReset	100.0	82
 matched/005f76c0_FUN_005f76c0.cpp	245d4aa26c26	005f76c0	FUN_005f76c0	100.0	3
-matched/005f76d0_gaia_AIEmotion_vf02.cpp	cea740c4fdf1	005f76d0	gaia::AIEmotion::vf02	100.0	11
+matched/005f76d0_gaia_AIEmotion_vf02.cpp	e3de43377285	005f76d0	gaia::AIEmotion::vf02	100.0	11
 matched/005f76e0_Flags_OrWithState.cpp	4771b8ae6402	005f76e0	Flags_OrWithState	63.2	57
 matched/005f7720_Mask_FindHighestCommonBit.cpp	ed59368125bf	005f7720	Mask_FindHighestCommonBit	100.0	54
 matched/005f7760_FUN_005f7760.cpp	44109881bc4f	005f7760	FUN_005f7760	100.0	10
