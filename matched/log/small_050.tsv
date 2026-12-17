@@ -1,0 +1,13 @@
+00b8bf12	100.0	0	1	default	thiscall mov eax,[ecx+0x20]; ret
+00b8cc3c	100.0	1	1	default	thiscall mov eax,[ecx+0x18]; ret
+00407a10	100.0	1	1	default	bool stdcall xor al,al; ret 4
+00407c40	100.0	0	1	default	int stdcall xor eax,eax; ret 4
+00407cc0	100.0	1	1	default	bool stdcall xor al,al; ret 4
+00407f60	100.0	0	1	default	bool stdcall xor al,al; ret 4
+00408120	100.0	1	1	default	bool stdcall xor al,al; ret 4
+00408130	100.0	1	1	default	bool stdcall xor al,al; ret 4
+00409690	100.0	0	1	default	thiscall int xor eax,eax; ret 4
+00409900	100.0	1	1	default	thiscall int xor eax,eax; ret 8
+00409910	100.0	1	1	default	thiscall mov byte [ecx+0x50],1; ret
+00427850	100.0	0	1	default	thiscall int xor eax,eax; ret 8
+00427980	100.0	1	1	default	thiscall int xor eax,eax; ret 8

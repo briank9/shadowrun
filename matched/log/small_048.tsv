@@ -1,0 +1,20 @@
+006399c0	100.0	1	1	default	thiscall mov byte [ecx],1; ret
+006399d0	100.0	1	1	default	thiscall mov byte [ecx],0; ret
+00661b20	100.0	0	1	default	thiscall mov eax,[ecx+4]; ret
+00668ee0	100.0	1	1	default	thiscall mov byte [ecx],0; ret
+00675110	100.0	1	1	default	vf08 mov al,[ecx+0x1d]; ret
+00675120	100.0	0	1	default	vf09 mov al,[ecx+0x1e]; ret
+006763a0	100.0	1	1	default	vf08 mov al,[ecx+0x14]; ret
+006763b0	100.0	0	1	default	vf09 mov al,[ecx+0x1c]; ret
+00676470	100.0	1	1	default	vf08 mov al,[ecx+0x14]; ret
+006782f0	100.0	1	1	default	thiscall mov eax,[ecx+0x68]; ret
+006f4f60	100.0	0	1	default	thiscall fld dword [ecx+0x24]; ret
+006f4f80	100.0	1	1	default	thiscall mov eax,[ecx+0x28]; ret
+0070bce0	100.0	0	1	default	vf23 mov eax,[ecx+4]; ret
+0070bcf0	100.0	1	1	default	vf24 mov eax,[ecx+0xc]; ret
+0076df40	100.0	1	1	default	vf14 mov al,[ecx+0x40]; ret
+0076e7f0	100.0	0	1	default	vf04 lea eax,[ecx+0x50]; ret
+007c10c0	100.0	1	1	default	vf01 lea eax,[ecx+0x50]; ret
+007c10d0	100.0	1	1	default	vf02 mov al,[ecx+4]; ret
+007e49b0	100.0	0	1	default	vf11 or eax,-1; ret
+007f6be0	100.0	1	1	default	vf08 lea eax,[ecx+0xc]; ret
