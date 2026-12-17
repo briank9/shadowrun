@@ -1,0 +1,5 @@
+00a0f000	100.0	0	0	1310:/O2 /Gy	MATCH
+00a0f050	0.0	0	0	1310:/O2 /Gy	Wwise inline asm fistp dword ptr [esp] AkFloor; rejected without __asm (8.7% with /QIfist)
+0099f3f0	100.0	0	0	1310:/O2 /Gy	MATCH
+0099f410	100.0	0	0	1310:/O2 /Gy	MATCH
+009a8b60	100.0	0	0	1310:/O2 /Gy	MATCH
