@@ -1,0 +1,5 @@
+009d5f20	100.0	31	1	/O2 /Gy	COMPILER 1310, if !arg copy f34 and sub->val
+009e12c0	100.0	31	1	/O2 /Gy	COMPILER 1310, if ptr4 alloc->Free(ptr4), ptr4=0
+009e12e0	100.0	31	1	/O2 /Gy /Oi	COMPILER 1310, if buf memset(buf, 0, count*4)
+009e1320	100.0	31	1	/O2 /Gy	COMPILER 1310, if ptr18 alloc->Free(ptr18), ptr18=0
+009f53b0	100.0	31	1	/O2 /Gy	COMPILER 1310, Lock(); v=arr5c[idx]; Unlock(); return v

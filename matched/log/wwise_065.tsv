@@ -1,0 +1,5 @@
+009f53d0	100.0	31	1	/O2 /Gy	COMPILER 1310, Lock(); arr5c[idx]=v; Unlock()
+0098b7d0	100.0	32	1	/O2 /Gy	COMPILER 1310, if !pPos return 0x1f; return g_mgr->GetPos(id,pPos)
+0098b900	100.0	32	1	/O2 /Gy	COMPILER 1310, if g_mgr return g_mgr->Call(a,b); return 2
+0098bfb0	100.0	32	2	/O2 /Gy /Oi	COMPILER 1310, Sub ctor memset(a,0,24) + b=0
+009a5fb0	100.0	32	1	/O2 /Gy	COMPILER 1310, ctor zero 7 dwords + a7=-1
