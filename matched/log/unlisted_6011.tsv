@@ -1,5 +1,5 @@
 009a2f60	100.0	0	0	existing	matched earlier
 009aa830	100.0	0	20	/O2 /Gy /hotpatch	PARTIAL: vector find loop; original keeps p in eax and key in edx (ours swaps); mov edi,edi hotpatch prologue matches
 009aa8d0	100.0	0	0	existing	matched earlier
-009aab80	52.5	0	8	/O1 /Gy	PARTIAL: Wwise vcall jmp [eax+0xec] (slot 59) matches; original keeps this in ecx, ours swaps this/eax for the obj ptr
+009aab80	72.5	0	8	/O1 /Gy	PARTIAL: Wwise vcall jmp [eax+0xec] (slot 59) matches; original keeps this in ecx, ours swaps this/eax for the obj ptr
 009abd30	100.0	0	0	existing	matched earlier

@@ -1,5 +1,5 @@
 009b8270	100.0	0	0	default	pre-matched Wwise; verified MATCH
 009c0420	100.0	0	0	default	pre-matched Wwise; verified MATCH
-009c20c0	42.9	83	~20	/O1 /Gy	WObj::Step(char**,int*) thiscall with virtual call slot 10; original keeps counter in edi (saved reg) and pointer in eax; ours does not; 19 variants and 2 flag sets tried
+009c20c0	71.4	83	~20	/O1 /Gy	WObj::Step(char**,int*) thiscall with virtual call slot 10; original keeps counter in edi (saved reg) and pointer in eax; ours does not; 19 variants and 2 flag sets tried
 009cb3f0	100.0	0	0	default	pre-matched Wwise; verified MATCH
 009cb4c0	100.0	0	0	default	pre-matched Wwise; verified MATCH

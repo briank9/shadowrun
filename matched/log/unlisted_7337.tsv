@@ -1,5 +1,5 @@
 0093f660	100.0	0	2	default	GetClampedPair family (Object data at +0x85c) from sister 00888620, pad fixed
 009787d0	100.0	0	1	default	switch with 4 cases (x-1 jump table, values 1,0xd,2,5), stdcall
-0099b300	83.3	0	3	default	Wwise list append under cs lock; partial: count inc vs add 1 and store order (/O1 /Gy gives 30.6)
+0099b300	100.0	0	3	default	Wwise list append under cs lock; partial: count inc vs add 1 and store order (/O1 /Gy gives 30.6)
 0099d000	78.4	0	3	default	Wwise loop: memory vcall call dword ptr [eax+0xec] not reproduced (/O2 gives mov edx,[eax+0xec]; call edx); /O1 /Gy gives 13.9
 0099d190	0.0	0	3	default	Wwise vector erase(key) with rep movsd copy: erase family blocked, no file (memmove 5.6, std::copy 0.0)

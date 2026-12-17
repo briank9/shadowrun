@@ -1,5 +1,5 @@
 00928ab0	100.0	60	1	default	copy of 00bd7be0 Vec4 push_back; Vec::push_back(const int&) matched as-is
-009d5650	53.6	900	6	default	Wwise SndPool::Term partial (matched/009d5650_Wwise_SndPool_Term.cpp); loop zero/count register order differs
-009d5b80	53.6	120	1	default	twin of 009d5650 partial (matched/009d5b80_Wwise_SndPool_Term.cpp)
+009d5650	71.8	900	6	default	Wwise SndPool::Term partial (matched/009d5650_Wwise_SndPool_Term.cpp); loop zero/count register order differs
+009d5b80	71.8	120	1	default	twin of 009d5650 partial (matched/009d5b80_Wwise_SndPool_Term.cpp)
 00ada2b0	0.0	600	3	default	Havok pool destroy: scratch only, fn-ptr call and ebp/esi order not solved
 00b428c0	100.0	300	6	FLAGS /O2 /Gy	Havok Mat4 Load4: 4 pointer args, x87 fld/fstp copies (no SSE2)

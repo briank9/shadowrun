@@ -1,5 +1,5 @@
 009c2ab0	100.0	5	0	default	already matched (009c2ab0_Wwise_FUN_009c2ab0.cpp), logged
 009de890	12.0	900	5	/O2 /Gy	Buf::Clear: memset of count*stride*4 with rep stosd/stosb; cl calls memset or uses different this register (partial)
-00a0dfa0	71.1	900	8	/O2 /Gy	Ctr ctor with 3 sub-object Init calls, loop from arr+3 down; dec vs sub edi,1 remains (partial)
+00a0dfa0	100.0	900	8	/O2 /Gy	Ctr ctor with 3 sub-object Init calls, loop from arr+3 down; dec vs sub edi,1 remains (partial)
 00a11110	11.6	600	4	default	C::Init stores (vptr, zeros, words, floats); this kept in eax by original not reproduced (partial)
 00a432f0	100.0	300	1	default	Obj::Fill: byte fill loop over h->count then f28=0,f29=1; returns &x4

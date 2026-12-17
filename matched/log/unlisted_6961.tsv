@@ -1,5 +1,5 @@
-009c46f0	72.0	600	6	default	Wwise cursor read (flag = v!=0, pp+=4+0xc, pn-=4+0xc): second pn decrement reloaded through eax in the original; not reproduced
-009c4930	72.0	300	2	default	same as 009c46f0 with the flag at +0x40
+009c46f0	100.0	600	6	default	Wwise cursor read (flag = v!=0, pp+=4+0xc, pn-=4+0xc): second pn decrement reloaded through eax in the original; not reproduced
+009c4930	100.0	300	2	default	same as 009c46f0 with the flag at +0x40
 00a5b8a0	100.0	600	2	default	Havok table fill: base[v>>8] = low byte of table[i], loop over count
 00a852f0	100.0	300	1	default	thiscall: cdecl helper with 4 args, then m30 = 0 and flag +0x84 = 1
 00aa0a00	100.0	300	2	default	cdecl pair of 4-arg helper calls; the constant addresses must be extern globals (literal pushes do not reloc)

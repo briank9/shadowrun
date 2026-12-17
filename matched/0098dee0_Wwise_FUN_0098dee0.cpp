@@ -1,5 +1,6 @@
-// STATUS: 94.1% Wwise vcall: second call loads vptr into edx in the original, ours uses eax (not solved)
-// FLAGS: /O1 /Gy
+// STATUS: MATCH (VS .NET 2003 cl 13.10.3077, /O2 /Gy)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 // FUNCTION: 0098dee0
 struct Obj5329 {
     virtual void s0();

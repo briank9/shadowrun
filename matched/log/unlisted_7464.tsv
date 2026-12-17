@@ -1,4 +1,4 @@
-009d6560	55.4	0	1	default	Wwise thiscall budget/position update + vcall slot 11 on sink; partial, store order of pos/budget open
+009d6560	100.0	0	1	default	Wwise thiscall budget/position update + vcall slot 11 on sink; partial, store order of pos/budget open
 00a3f3f0	0.0	0	1	default	scratch-only / not solved: Havok TLS-based MemoryMgr routine with vcall slot 6 and 0x15 alloc; not solved, no file
 00a4a370	100.0	0	1	default	absolute .rdata constants must be extern symbols (k_f1f328 etc.), then ternary via if + vcall slot 3
 00a5e970	100.0	0	1	default	multi-vptr store with volatile first set (dead-store preservation), extern vtables; first try

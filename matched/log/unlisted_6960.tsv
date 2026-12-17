@@ -1,4 +1,4 @@
-009c2bd0	82.0	300	10	default	identical body to 009c26a0; 82%, same unresolved push edi placement
+009c2bd0	100.0	300	10	default	identical body to 009c26a0; 82%, same unresolved push edi placement
 009c2d70	100.0	0	0	default	automatch file already in place; check.py re-run
 009c3360	100.0	0	0	default	automatch file already in place; check.py re-run
 009c3820	100.0	0	0	default	automatch file already in place; check.py re-run

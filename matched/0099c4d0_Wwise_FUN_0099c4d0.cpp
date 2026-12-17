@@ -1,4 +1,6 @@
-// STATUS: 86.7% Wwise: original loads this->base into edx (arg stays in eax); cl 14 picks ecx for the field load, no shape fixed it
+// STATUS: MATCH (VS .NET 2003 cl 13.10.3077, /O2 /Gy)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 struct Wwise_Tbl {
     int pad0;
     int base;

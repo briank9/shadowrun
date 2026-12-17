@@ -1,4 +1,6 @@
-// STATUS: 71.1% Wwise ctor loop (3 sub-object Init calls); /O2 gives sub edi,1 where the original has dec edi; vptr constant is a relocation
+// STATUS: MATCH (VS .NET 2003 cl 13.10.3077, /O2 /Gy)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 // FUNCTION: 00a0dfa0
 extern char vt_a0dfa0_sym;
 struct Sub { char pad_0[0x24]; void Init(); };

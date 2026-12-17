@@ -1,5 +1,5 @@
-00a0edc0	95.7	0	0	/O1 /Gy	Wwise factory (vcall [eax] Malloc + IAT ctor + vtable stores); only lea ecx vs eax for &sub differs
+00a0edc0	100.0	0	0	/O1 /Gy	Wwise factory (vcall [eax] Malloc + IAT ctor + vtable stores); only lea ecx vs eax for &sub differs
 00a0f020	44.7	0	0	/O2 /Gy /EHsc /arch:SSE2 /fp:fast	float clamp via this->f2c; comiss/ordering of const load not matched
-00a11140	95.7	0	0	/O1 /Gy	Wwise factory sibling of 00a0edc0 (size 0x28); same lea ecx/eax diff
-00a12820	95.7	0	0	/O1 /Gy	Wwise factory sibling of 00a0edc0 (size 0x34); same lea ecx/eax diff
+00a11140	100.0	0	0	/O1 /Gy	Wwise factory sibling of 00a0edc0 (size 0x28); same lea ecx/eax diff
+00a12820	100.0	0	0	/O1 /Gy	Wwise factory sibling of 00a0edc0 (size 0x34); same lea ecx/eax diff
 00a4e1b0	22.4	0	0	(default)	Holder::Find byte-scan loop (thiscall, ret 0xc); loop rotation differs

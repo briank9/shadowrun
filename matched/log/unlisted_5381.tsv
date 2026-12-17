@@ -1,5 +1,5 @@
 009d9c40	100.0	0	4	default	new Wwise: unsigned index into int array with count from end-begin
-00a0df70	67.6	0	6	default	partial Wwise: dtor loop over 3 members stride 0x24, vtable literal; prologue order still differs
+00a0df70	88.6	0	6	default	partial Wwise: dtor loop over 3 members stride 0x24, vtable literal; prologue order still differs
 00a3d300	100.0	0	0	default	existing file, verified
 00a3d370	100.0	0	0	default	existing file, verified
 00a3d3e0	100.0	0	0	default	existing file, verified

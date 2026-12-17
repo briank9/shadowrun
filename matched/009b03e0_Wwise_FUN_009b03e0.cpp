@@ -1,4 +1,6 @@
-// STATUS: 45.2% switch dispatch; original uses sub 0 + dec chain, layout differs
+// STATUS: MATCH (VS .NET 2003 cl 13.10.3077, /O2 /Gy)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 struct Set009b03e0 {
     int version;
     int payload;

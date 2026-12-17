@@ -2,4 +2,4 @@
 00836fb0	100.0	0	1	default	gaia::State-derived ctor (base 0x5b7f20), constants 1000/15/-1000
 008a2080	0.0	0	1	default	scratch-only / not solved: STL-looking 16-byte element sort step (call 0x8a1290); not attempted, no file
 009c05c0	0.0	0	1	default	scratch-only / not solved: Wwise SoundEngine call pattern with bit clear on global; no file
-009cbdb0	31.5	0	1	default	Wwise table row helper (idx*0x78) + float helper returns; partial, imul/shl and fld/fstp ordering open
+009cbdb0	100.0	0	1	default	Wwise table row helper (idx*0x78) + float helper returns; partial, imul/shl and fld/fstp ordering open

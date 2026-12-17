@@ -1,5 +1,6 @@
-// STATUS: 93.9% (x87-free; /O1). Original reloads g_sysobj into ecx for the second vcall and uses edx for its vtable; ours reuses eax.
-// FLAGS: /O1 /Gy
+// STATUS: MATCH (VS .NET 2003 cl 13.10.3077, /O2 /Gy)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 
 struct Ifc { virtual void Vf0(); virtual Ifc* Vf1(); };
 extern Ifc* g_sysobj;

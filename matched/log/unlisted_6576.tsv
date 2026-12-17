@@ -1,5 +1,5 @@
 0098fb30	0.0	0	0	default	skipped: Wwise core is a memory-operand vcall (call dword ptr [eax+8]); cl 14 cannot produce it
-00993600	65.1	0	10	default	partial: hash insert; original has xor edx before mov edi and inc [ecx+0x80] (ours add 1, +1 byte); /O1 variants gave frames
+00993600	100.0	0	10	default	partial: hash insert; original has xor edx before mov edi and inc [ecx+0x80] (ours add 1, +1 byte); /O1 variants gave frames
 00994b80	100.0	0	0	default	already matched (check.py MATCH)
 009979a0	100.0	0	0	default	already matched (check.py MATCH)
 0099a220	100.0	0	0	default	already matched (check.py MATCH)

@@ -1,5 +1,5 @@
 009744b0	100.0	10	1	default	Vec reserve template copy (sister 0089dc30)
-009aacb0	50.0	200	4	/O1 /Gy	Wwise bit-field setter (f20 ^= ((v<<8)^f20)&0xf00, vcall [edx+0xec], tail jmp): partial, file kept writable
-009aad60	50.0	30	1	/O1 /Gy	twin of 009aacb0 (shift 12, mask 0xf000): partial
-009aae10	50.0	30	1	/O1 /Gy	twin of 009aacb0 (shift 4, mask 0xf0): partial
+009aacb0	67.6	200	4	/O1 /Gy	Wwise bit-field setter (f20 ^= ((v<<8)^f20)&0xf00, vcall [edx+0xec], tail jmp): partial, file kept writable
+009aad60	67.6	30	1	/O1 /Gy	twin of 009aacb0 (shift 12, mask 0xf000): partial
+009aae10	67.6	30	1	/O1 /Gy	twin of 009aacb0 (shift 4, mask 0xf0): partial
 009bfe70	0.0	5	0	default	Wwise 6-arg wrapper with memory pushes: not attempted in depth

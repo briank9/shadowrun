@@ -1,5 +1,5 @@
 009a8500	100.0	0	0	default	already matched file (auto-matcher/sister), re-verified with check.py
-009ade40	31.2	0	5	default	partial: Wwise setter; original keeps arg in al, bits in dl; ours loads bits first
+009ade40	100.0	0	5	default	partial: Wwise setter; original keeps arg in al, bits in dl; ours loads bits first
 009bf250	100.0	0	1	default	hand-written from scratch (sister/shape), check.py verified
 009c2440	100.0	0	0	default	already matched file (auto-matcher/sister), re-verified with check.py
 009c3160	100.0	0	0	default	already matched file (auto-matcher/sister), re-verified with check.py

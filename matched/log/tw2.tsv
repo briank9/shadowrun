@@ -558,7 +558,7 @@
 0072fc30	98.4	1	1	/O2 /Gy /EHsc /arch:SSE2	tw loose twin of 00512df0 (plain) consts 1
 00805030	100.0	1	1	default	tw loose twin of 00802770 (plain) consts 3
 00810ab0	100.0	1	1	default	tw exact twin of 00802770 (plain)
-009977c0	38.8	600	8	/O1 /Gy	Wwise AkArray::AddLast (12-member bucket); load order + fail-block placement differ
+009977c0	53.7	600	8	/O1 /Gy	Wwise AkArray::AddLast (12-member bucket); load order + fail-block placement differ
 005e0b70	100.0	0	1	default	nested STL sink arr42 ?Assign2@?$Array@UO88@@@@QAEXPBUO88@@H@Z
 00459ef0	100.0	1	1	default	nested STL sink arr42 ?PushBack@?$Vec@UO82@@@@QAEHABUO82@@@Z
 005267c0	0.0	0	0	default	tw loose twin of 00526770 (const not literal in template) consts 1

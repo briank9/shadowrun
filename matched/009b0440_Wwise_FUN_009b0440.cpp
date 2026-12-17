@@ -1,4 +1,6 @@
-// STATUS: 0.0% first attempt
+// STATUS: MATCH (VS .NET 2003 cl 13.10.3077, /O2 /Gy)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 struct Set009b0440 {
     int version;
     int pad_4;

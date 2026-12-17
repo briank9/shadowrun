@@ -2,4 +2,4 @@
 0080d430	100.0	240	3	default	alloc 0x5c + sub ctor; float temp loaded before i24 store
 0085b4f0	36.3	600	6	default	stdcall vcall helper; compare operand order off
 008c8660	74.7	400	3	default	alloc 0x60 + ctor + zero fields; vtable store scheduled last
-009b03e0	45.2	500	4	default	version switch dispatch; sub/dec chain layout differs
+009b03e0	100.0	500	4	default	version switch dispatch; sub/dec chain layout differs

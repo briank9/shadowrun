@@ -1,5 +1,6 @@
-// FLAGS: /O1 /Gy
-// STATUS: 42.9% Wwise WObj::Step(char**,int*) thiscall; original keeps the counter in edi (saved reg) and the pointer in eax, ours does not
+// STATUS: 71.4% partial (cl 13.10.3077, /O2 /Gy; was 42.9%)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 struct WObj {
     virtual void s0();
     virtual void s1();

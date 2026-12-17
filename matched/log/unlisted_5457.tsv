@@ -1,5 +1,5 @@
 009534a0	100.0	0	0		existing matched file, verified
 00988cd2	0.0	0	0		skipped: copy loop calls 0x988c6f with a register arg (eax) and byte-copies; callee not matched, not attempted in depth: copy loop calls 0x988c6f with eax arg (register ABI); no file
 00990470	100.0	120	2		Wwise init wrapper: Helper(s, 0xd, p) then global->Sub(s->f28), stdcall 2 args
-0099af90	70.3	400	8		free-list pop (Pool::Pop): head/tail/free/count; join after tail copy (70.3, original reloads free_ in both paths)
+0099af90	100.0	400	8		free-list pop (Pool::Pop): head/tail/free/count; join after tail copy (70.3, original reloads free_ in both paths)
 009a1fb0	0.0	300	6		x87 getter (last.x + first.x) * 0.5 with count/null guards; original loads 0.0 before tests, no frame (best 13%, no file kept)

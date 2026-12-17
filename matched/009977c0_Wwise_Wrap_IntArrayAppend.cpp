@@ -1,5 +1,6 @@
-// STATUS: 38.8% Wwise AkArray<int>::AddLast(T); original preloads m_pItems/m_uReserved and puts the shared "return 0" block last (tried default, /O1, /Ox /Os, /Ox /Ot)
-// FLAGS: /O1 /Gy /EHsc /arch:SSE2
+// STATUS: 53.7% partial (cl 13.10.3077, /O2 /Gy; was 38.8%)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 #include <new>
 template<class T> struct AkArray {
     unsigned int m_uReserved;

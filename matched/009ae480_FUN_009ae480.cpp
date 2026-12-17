@@ -1,5 +1,6 @@
-// STATUS: 46.2% original keeps both stores after inc in separate ret blocks; ours shares a ret (jmp)
-// FLAGS: /O1 /Gy
+// STATUS: MATCH (VS .NET 2003 cl 13.10.3077, /O2 /Gy)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 struct Ref_009ae480 {
     int f0;
     int f4;

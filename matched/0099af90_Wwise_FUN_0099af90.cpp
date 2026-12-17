@@ -1,4 +1,6 @@
-// STATUS: 70.3% join of the head==0 tail copy: original reloads free_ into eax after the branch in both paths (ours shares it)
+// STATUS: MATCH (VS .NET 2003 cl 13.10.3077, /O2 /Gy)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 struct P99 {
   void** head;
   void** tail;

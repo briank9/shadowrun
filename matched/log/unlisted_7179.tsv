@@ -1,4 +1,4 @@
-009f67b0	59.3	0	1	/O1 /Gy	Wwise factory: vcall Alloc(0x60), import init, byte flags, two vtable stores; vtable store order and mov al,1 differ; partial
+009f67b0	100.0	0	1	/O1 /Gy	Wwise factory: vcall Alloc(0x60), import init, byte flags, two vtable stores; vtable store order and mov al,1 differ; partial
 00a0efc0	0.0	0	0		Wwise ring-buffer step: float add comes out in double (cvtps2pd) under every flag set tried, mov ax word load not matched; scratch only, no file
 00a11170	100.0	0	2	/O1 /Gy /arch:SSE2	Wwise placement factory: vcall Alloc(0x20), null check, zeroed fields with xorps; needs /arch:SSE2
 00a4ada0	77.6	0	0	/O2 /Gy	Havok Set4ada0 existing partial, no improvement from store/load-order variants (unchanged)

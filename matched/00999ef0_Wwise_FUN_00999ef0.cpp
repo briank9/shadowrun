@@ -1,4 +1,6 @@
-// STATUS: 39.1% size-expression and null-check order variants did not reproduce lea/shl and the store order
+// STATUS: MATCH (VS .NET 2003 cl 13.10.3077, /O2 /Gy)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 extern void* g_mem;
 void* __cdecl MemMalloc(void* mgr, unsigned int size);
 struct Snd { int count; void* p4; void* p8;

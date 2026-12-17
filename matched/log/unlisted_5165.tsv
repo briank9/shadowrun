@@ -2,4 +2,4 @@
 00987210	100.0	0	0	default	pre-matched twin of 00492c70 (already 100)
 009872d0	100.0	0	0	default	pre-matched twin of 00492c70 (already 100)
 0098b900	31.2	0	8	default	Wwise SoundEngine guard: original mov ecx,[g]; test; ours folds to cmp [g],0 (1 byte short); /O1 and sink variants did not fix
-00993400	46.2	0	14	default	Wwise hash loop h*33+c: original has imul 0x21 + pre-test; /O2 gives shl/add, /O1 gives inc inc; no flag or form matched
+00993400	100.0	0	14	default	Wwise hash loop h*33+c: original has imul 0x21 + pre-test; /O2 gives shl/add, /O1 gives inc inc; no flag or form matched

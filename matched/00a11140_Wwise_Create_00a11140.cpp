@@ -1,5 +1,6 @@
-// STATUS: 95.7% only the register of the &p->sub argument differs (lea eax vs lea ecx); round-robin shift not found
-// FLAGS: /O1 /Gy
+// STATUS: MATCH (VS .NET 2003 cl 13.10.3077, /O2 /Gy)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 struct Pool { virtual void* Malloc(unsigned size); };
 struct Obj { void** vt; int sub; };
 extern void* g_vtDerived[];

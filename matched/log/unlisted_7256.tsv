@@ -1,4 +1,4 @@
-00999ef0	39.1	900	8	default	Snd::Init(n): n==0 early out, MemMalloc(g_mem, n*40) (lea/shl), stores p to +4 and +8, null -> 2; sweeps of size form and null-order gave no gain, partial
+00999ef0	100.0	900	8	default	Snd::Init(n): n==0 early out, MemMalloc(g_mem, n*40) (lea/shl), stores p to +4 and +8, null -> 2; sweeps of size form and null-order gave no gain, partial
 009b2ea0	0.0	300	0	default	x87 fild/fsubr with a byte field and a 0x2000 init call; not attempted to completion, no file
 009d6080	100.0	300	2	default	ctor Der(int): zeroes fields 0x24..0x50 and bytes 0x3c/0x3d after base ctor at offset 0, vptr last
 00a7ad60	0.0	300	0	default	Havok pool-alloc ctor (global pool, DestroyPool-like call, 16-bit fields), not attempted to completion, no file

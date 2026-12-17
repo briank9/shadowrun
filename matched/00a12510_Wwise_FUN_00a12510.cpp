@@ -1,5 +1,6 @@
-// STATUS: 57.1% (vcall forwarder: cl 14 /O1 pushes [esp+4] directly, original loads it into edx first)
-// FLAGS: /O1 /Gy
+// STATUS: MATCH (VS .NET 2003 cl 13.10.3077, /O2 /Gy)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 struct WwiseVirt { virtual int Call(void* a); };
 
 // FUNCTION: 00a12510

@@ -1,5 +1,6 @@
-// FLAGS: /O1 /Gy
-// STATUS: 52.5% original keeps this in ecx and loads the obj ptr via eax; ours swaps this/eax (tried Tn joins, volatile flag reads)
+// STATUS: 72.5% partial (cl 13.10.3077, /O2 /Gy; was 52.5%)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 // FUNCTION: 009aab80
 struct Obj59 {
   virtual void v0();

@@ -1,4 +1,6 @@
-// STATUS: 71.4% (unlisted_3131: ours uses sete; original is sub/neg/sbb/inc)
+// STATUS: MATCH (VS .NET 2003 cl 13.10.3077, /O2 /Gy)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 struct Eq_Obj {
     char pad_0[0x4];
     int f_4;

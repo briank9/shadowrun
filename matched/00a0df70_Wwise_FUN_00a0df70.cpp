@@ -1,4 +1,6 @@
-// STATUS: 67.6% dtor loop of 3 members (stride 0x24, reverse order); vtable literal and walk forms tried; prologue/register order still differs
+// STATUS: 88.6% partial (cl 13.10.3077, /O2 /Gy; was 67.6%)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 struct Item00a0df70 {
   void Dtor();
   char pad[0x24];

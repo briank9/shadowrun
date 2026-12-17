@@ -1,4 +1,6 @@
-// STATUS: 53.6% loop/zero-register order differs (orig keeps arr,count in eax, ebp=0)
+// STATUS: 71.8% partial (cl 13.10.3077, /O2 /Gy; was 53.6%)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 extern long g_1106f94;
 int __cdecl MemMgr_Free(long pool, void* p);
 struct SndPool {

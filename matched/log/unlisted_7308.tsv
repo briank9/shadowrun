@@ -1,4 +1,4 @@
-009b8b70	42.9	0	4	/O1 /Gy	Wwise partial: tail vcall through [eax+0xf4]; edx-loaded vptr form not reproduced
+009b8b70	84.3	0	4	/O1 /Gy	Wwise partial: tail vcall through [eax+0xf4]; edx-loaded vptr form not reproduced
 00a47f20	0.0	0	0	n/a	Havok float loop calling register-ABI callee 0xa49340; analysed only, no file
 00a10ca0	37.5	0	4	/O2 /Gy	Wwise partial: memory-operand vcalls (slots 5/6) and 12-byte copy order
 009d86d0	50.0	0	8	default	Wwise partial: cl folds ax range checks into lea/cmp; original keeps two compares

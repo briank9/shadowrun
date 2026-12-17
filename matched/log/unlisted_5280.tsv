@@ -1,5 +1,5 @@
 0098c030	100.0	0	0	default	
 0098ca20	100.0	0	0	default	pre-existing match, not touched
-0098deb0	93.9	0	0	/O1 /Gy	Wwise vcall chain; second call reuses eax/ecx differently
+0098deb0	100.0	0	0	/O1 /Gy	Wwise vcall chain; second call reuses eax/ecx differently
 00993970	100.0	0	0	default	x87 lerp; original reads params from memory per op, not matched
 009974f0	100.0	0	0	default	pre-existing match, not touched

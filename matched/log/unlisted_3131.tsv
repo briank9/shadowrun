@@ -1,5 +1,5 @@
 009c83f0	100.0	0	0	default	already matched (automatch/earlier); not touched
 009c8400	100.0	0	0	default	already matched (automatch/earlier); not touched
-009c8410	71.4	0	4	default	partial: original is sub/neg/sbb/inc (1-CF); tried ~30 equality forms, none reached it
+009c8410	100.0	0	4	default	partial: original is sub/neg/sbb/inc (1-CF); tried ~30 equality forms, none reached it
 009c8700	100.0	0	0	default	already matched (automatch/earlier); not touched
 009c8750	100.0	0	0	default	already matched (automatch/earlier); not touched

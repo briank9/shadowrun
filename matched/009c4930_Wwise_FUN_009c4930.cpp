@@ -1,4 +1,6 @@
-// STATUS: 72.0% Wwise: original reloads *pn into eax for the second decrement (add [m],-4 then mov/add/mov); cl folds it to one RMW
+// STATUS: MATCH (VS .NET 2003 cl 13.10.3077, /O2 /Gy)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 // Thiscall read of a 4-byte flag from a cursor (same as 009c46f0 with the flag at +0x40).
 struct Rd9c4930 {
     char pad_0[0x40];

@@ -1,5 +1,5 @@
-00a10ba0	57.1	120	9	/O1 /Gy	Wwise vcall forwarder: cl 14 /O1 pushes [esp+4] directly, original loads it into edx first
-00a111f0	57.1	60	3	/O1 /Gy	same shape as 00a10ba0
-00a12510	57.1	60	3	/O1 /Gy	same shape as 00a10ba0
+00a10ba0	100.0	120	9	/O1 /Gy	Wwise vcall forwarder: cl 14 /O1 pushes [esp+4] directly, original loads it into edx first
+00a111f0	100.0	60	3	/O1 /Gy	same shape as 00a10ba0
+00a12510	100.0	60	3	/O1 /Gy	same shape as 00a10ba0
 00a4ac70	100.0	180	8	default	out pointer kept in edx; original reuses eax after s is dead
 00a4cc10	100.0	90	4	default	register-ABI h in eax: static helper + in-file caller
