@@ -1,25 +1,31 @@
-// STATUS: 87.3% count++ emits add 1 instead of the original inc (inc only came with /O1, which changes the rest)
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
-extern char* g_wwise_mgr;
-struct Table {
-  char cs[0x18];
-  void* buckets[31];
-  unsigned int count;
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+// FUNCTION: 009c0620
+// STATUS: MATCH
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
+struct Node {
+    char pad0[8];
+    Node* next;
+    unsigned int key;
+    void InsertLocked();
 };
-struct Obj {
-  char pad_0[8];
-  Obj* next;
-  unsigned int key;
-  // FUNCTION: 009c0620
-  void __thiscall Register();
+struct Hash {
+    char cs[0x18];
+    Node* buckets[31];
+    int count;
 };
-void Obj::Register() {
-  Table* t = (Table*)(g_wwise_mgr + 0x264);
-  EnterCriticalSection(t);
-  unsigned int idx = key % 31;
-  next = (Obj*)t->buckets[idx];
-  t->buckets[idx] = this;
-  t->count++;
-  LeaveCriticalSection(t);
+struct Mgr {
+    char pad[0x264];
+    Hash hash;
+};
+extern Mgr* g_mgr;
+void Node::InsertLocked() {
+    Hash* h = &g_mgr->hash;
+    EnterCriticalSection(h->cs);
+    unsigned int b = key % 31;
+    next = h->buckets[b];
+    h->buckets[b] = this;
+    h->count++;
+    LeaveCriticalSection(h->cs);
 }
