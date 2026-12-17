@@ -1,0 +1,5 @@
+009a9ba0	100.0	20	4	/O2 /Gy (1310)	new MATCH (Wwise struct initializer with volatile mask)
+009b3b10	100.0	20	1	/O2 /Gy (1310)	new MATCH (Wwise 9-byte packed struct reader)
+009bf320	100.0	20	2	/O2 /Gy (1310)	new MATCH (Wwise loop index advance/wrap)
+009d53c0	100.0	20	2	/O2 /Gy (1310)	new MATCH (Wwise scalar deleting destructor)
+009d82c0	100.0	20	1	/O2 /Gy (1310)	new MATCH (Wwise RIFF/WAVE header parser (reg ABI))
