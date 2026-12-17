@@ -1,14 +1,16 @@
-// STATUS: MATCH (automatch: template vecsize)
-struct S {
+// STATUS: MATCH
+struct Vec {
     char pad_0[0x4];
-    int* f_4;
-    char pad_8[0x4];
-    int* f_c;
-    unsigned int FUN_005b2dc0() const;
+    int* begin;
+    int* end;
+    int* cap;
+    int GetCount();
 };
 
 // FUNCTION: 005b2dc0
-unsigned int S::FUN_005b2dc0() const
-{
-    return f_4 == 0 ? 0 : f_c - f_4;
+int Vec::GetCount() {
+    if (begin == 0) {
+        return 0;
+    }
+    return (int)((char*)cap - (char*)begin) >> 2;
 }

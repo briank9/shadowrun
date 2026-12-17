@@ -1,12 +1,14 @@
-// STATUS: MATCH (gen_clusters: C08)
-// _Tree iterator postfix operator++(int): copy, advance with the out-of-line _Inc, return the copy (hidden pointer).
-struct Node;
-struct It {
-    Node* p;
-    It(const It& o) : p(o.p) {}
+// STATUS: MATCH
+struct Iter {
+    void* p;
+    Iter(void* x) : p(x) {}
     void Inc();
-    It operator++(int);
+    Iter operator++(int);
 };
 
 // FUNCTION: 0041c4d0
-It It::operator++(int) { It t = *this; Inc(); return t; }
+Iter Iter::operator++(int) {
+    Iter tmp = *this;
+    Inc();
+    return tmp;
+}

@@ -1,16 +1,16 @@
-// STATUS: MATCH (automatch: twin of 0058be40)
-// FUN_005b47a0: element count of a pointer-range vector (begin at +4, end at +8), 0 when begin is null.
+// STATUS: MATCH
 struct Vec {
-  char pad_0[0x4];
-  int* begin;
-  int* end;
-  int GetCount();
+    char pad_0[0x4];
+    int* begin;
+    int* end;
+    int* cap;
+    int GetCount();
 };
 
 // FUNCTION: 005b47a0
 int Vec::GetCount() {
-  if (begin == 0) {
-    return 0;
-  }
-  return (int)((char*)end - (char*)begin) >> 2;
+    if (begin == 0) {
+        return 0;
+    }
+    return (int)((char*)end - (char*)begin) >> 2;
 }
