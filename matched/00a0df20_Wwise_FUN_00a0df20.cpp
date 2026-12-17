@@ -1,25 +1,26 @@
-// STATUS: MATCH
-// ADDRESS: 0x00a0df20
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// FUNCTION: 0x00a0df20
+// STATUS: MATCH
+
 #include <math.h>
-struct S_00a0df20 {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+
+struct Obj {
+    unsigned char pad[0x18];
+    float val;
+    virtual void V0();
+    virtual void V1();
+    virtual void V2();
+    virtual void V3();
+    virtual void V4();
     virtual void Lock();
     virtual void Unlock();
-    unsigned char pad[24];
-    float val;
-    float Wwise_FUN_00a0df20();
+    float GetGain() {
+        Lock();
+        float v = val;
+        Unlock();
+        return powf(10.0f, v * 0.05f);
+    }
 };
-// FUNCTION: 0x00a0df20
-float S_00a0df20::Wwise_FUN_00a0df20() {
-    Lock();
-    float v = val;
-    Unlock();
-    float r = (float)pow(10.0, (double)(v * 0.05f));
-    return r;
-}
+
+float (Obj::*g_keep)() = &Obj::GetGain;
