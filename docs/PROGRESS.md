@@ -64,11 +64,11 @@ Recent pace: **2,141 functions/hour** (at this pace the remaining 12,262 would t
 
 ## Who is working on what
 
-_As of 2026-12-17 07:35 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-17 07:37 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 260: unlisted_3522, unlisted_3523, unlisted_3524, unlisted_3525, unlisted_3527, unlisted_3528, unlisted_3539, unlisted_3540, unlisted_3547, unlisted_3548, unlisted_3567, unlisted_3666 ... | 1,391 |
+| briank9 | 560: unlisted_3522, unlisted_3523, unlisted_3524, unlisted_3525, unlisted_3527, unlisted_3528, unlisted_3539, unlisted_3540, unlisted_3547, unlisted_3548, unlisted_3567, unlisted_3666 ... | 1,391 |
 | FiveDollarBagel | - | 746 |
 | Bryman360 | 46: near2_028, near2_029, near2_030, near2_031, near2_032, near2_033, near2_034, near2_035, near2_036, near2_037, near2_038, near2_039 ... | 288 |
 | jar311 | 62: small_056, small_057, small_058, small_059, small_060, small_073, small_079, small_080, small_081, small_082, small_083, small_084 ... | 100 |
