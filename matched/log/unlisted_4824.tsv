@@ -1,0 +1,5 @@
+009cb080	0.0	0	0	default	VS2003-built Wwise vector<S12>::size() (cl 14.00 reg/mem codegen differs, max 88% ecx/edx swap), no file
+009cb170	0.0	0	0	default	VS2003-built Wwise vector<S12>::size() (cl 14.00 reg/mem codegen differs, max 88% ecx/edx swap), no file
+009cc600	0.0	0	0	default	VS2003-built Wwise 2-bit bitfield setter at +4<<15 (cl 14.00 emits xor [ecx+4] vs mov edx), no file
+009d37b0	0.0	0	0	default	VS2003-built Wwise 5-bit bitfield setter at +4<<10 (cl 14.00 emits xor [ecx+4] vs mov edx), no file
+009d37d0	0.0	0	0	default	VS2003-built Wwise 2-bit bitfield setter at +4<<17 (cl 14.00 emits xor [ecx+4] vs mov edx), no file
