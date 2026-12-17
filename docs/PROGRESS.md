@@ -1,6 +1,6 @@
 # Matching progress
 
-_Updated 2026-12-16 22:30 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-16 22:31 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
@@ -72,25 +72,25 @@ _As of 2026-12-17 03:31 UTC (updated with every claim, renew and batch commit; a
 | Bryman360 | - | 271 |
 | jar311 | 62: small_056, small_057, small_058, small_059, small_060, small_073, small_079, small_080, small_081, small_082, small_083, small_084 ... | 98 |
 | Steve | 16: far_001, far_002, far_003, far_004, far_005, small2_016, small2_017, small2_018, small2_019, small_066, small_067, small_068 ... | 100 |
-| briank9 | 28: small2_021, small2_022, small2_023, small2_024, small2_025, small2_026, small2_027, small2_028, small2_030, small2_031, small2_032, small2_033 ... | 2 |
+| briank9 | 27: small2_022, small2_023, small2_024, small2_025, small2_026, small2_027, small2_028, small2_030, small2_031, small2_032, small2_033, small2_034 ... | 3 |
 | BumJamas2 | 7: near2_001, near2_002, near2_003, near2_004, near2_005, near2_006, near2_007 | 0 |
 
 ## Latest matches
 
 | address | function | bytes |
 |---|---|---:|
-| [00e97df0](../matched/00e97df0_StaticInit_00e97df0.cpp) | `StaticInit_00e97df0` | 85 |
-| [00e9c860](../matched/00e9c860_StaticInit_00e9c860.cpp) | `StaticInit_00e9c860` | 85 |
-| [00e92f70](../matched/00e92f70_StaticInit_00e92f70.cpp) | `StaticInit_00e92f70` | 85 |
-| [00e8c2b0](../matched/00e8c2b0_StaticInit_00e8c2b0.cpp) | `StaticInit_00e8c2b0` | 85 |
-| [00ea7230](../matched/00ea7230_StaticInit_00ea7230.cpp) | `StaticInit_00ea7230` | 85 |
-| [00e85fa0](../matched/00e85fa0_StaticInit_00e85fa0.cpp) | `StaticInit_00e85fa0` | 85 |
-| [00ea2bc0](../matched/00ea2bc0_StaticInit_00ea2bc0.cpp) | `StaticInit_00ea2bc0` | 85 |
+| [00e9cb60](../matched/00e9cb60_StaticInit_00e9cb60.cpp) | `StaticInit_00e9cb60` | 85 |
+| [00ea04c0](../matched/00ea04c0_StaticInit_00ea04c0.cpp) | `StaticInit_00ea04c0` | 85 |
+| [00e87f00](../matched/00e87f00_StaticInit_00e87f00.cpp) | `StaticInit_00e87f00` | 85 |
 | [00e8e590](../matched/00e8e590_StaticInit_00e8e590.cpp) | `StaticInit_00e8e590` | 85 |
-| [00e8b050](../matched/00e8b050_StaticInit_00e8b050.cpp) | `StaticInit_00e8b050` | 85 |
-| [00ee4b80](../matched/00ee4b80_StaticInit_00ee4b80.cpp) | `StaticInit_00ee4b80` | 85 |
-| [00e95730](../matched/00e95730_StaticInit_00e95730.cpp) | `StaticInit_00e95730` | 85 |
-| [00e8d570](../matched/00e8d570_StaticInit_00e8d570.cpp) | `StaticInit_00e8d570` | 85 |
-| [00e89f30](../matched/00e89f30_StaticInit_00e89f30.cpp) | `StaticInit_00e89f30` | 85 |
-| [00e9f4a0](../matched/00e9f4a0_StaticInit_00e9f4a0.cpp) | `StaticInit_00e9f4a0` | 85 |
-| [00e98870](../matched/00e98870_StaticInit_00e98870.cpp) | `StaticInit_00e98870` | 85 |
+| [00ea47e0](../matched/00ea47e0_StaticInit_00ea47e0.cpp) | `StaticInit_00ea47e0` | 85 |
+| [00e93750](../matched/00e93750_StaticInit_00e93750.cpp) | `StaticInit_00e93750` | 85 |
+| [00e8a8d0](../matched/00e8a8d0_StaticInit_00e8a8d0.cpp) | `StaticInit_00e8a8d0` | 85 |
+| [00ea6450](../matched/00ea6450_StaticInit_00ea6450.cpp) | `StaticInit_00ea6450` | 85 |
+| [00e85430](../matched/00e85430_StaticInit_00e85430.cpp) | `StaticInit_00e85430` | 85 |
+| [00e8aab0](../matched/00e8aab0_StaticInit_00e8aab0.cpp) | `StaticInit_00e8aab0` | 85 |
+| [00e89ff0](../matched/00e89ff0_StaticInit_00e89ff0.cpp) | `StaticInit_00e89ff0` | 85 |
+| [00e8a260](../matched/00e8a260_StaticInit_00e8a260.cpp) | `StaticInit_00e8a260` | 85 |
+| [00e9ab40](../matched/00e9ab40_StaticInit_00e9ab40.cpp) | `StaticInit_00e9ab40` | 85 |
+| [00e8d210](../matched/00e8d210_StaticInit_00e8d210.cpp) | `StaticInit_00e8d210` | 85 |
+| [00e93150](../matched/00e93150_StaticInit_00e93150.cpp) | `StaticInit_00e93150` | 85 |
