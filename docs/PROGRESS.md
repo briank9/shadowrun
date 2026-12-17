@@ -1,27 +1,27 @@
 # Matching progress
 
-_Updated 2026-12-17 12:43 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-17 13:06 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 62,720 | 71,469 | `██████████████████░░` 87.76% |
-| **Code bytes** | 4,776,650 | 8,337,827 | `███████████░░░░░░░░░` 57.29% |
+| **Functions** | 62,860 | 71,469 | `██████████████████░░` 87.95% |
+| **Code bytes** | 4,781,643 | 8,337,827 | `███████████░░░░░░░░░` 57.35% |
 | Close (90-99.9%) | 414 | | |
 
 ## Over time
 
-![history](history.svg?v=62720)
+![history](history.svg?v=62860)
 
-Recent pace: **1,811 functions/hour** (at this pace the remaining 8,749 would take ~0 days).
+Recent pace: **1,787 functions/hour** (at this pace the remaining 8,609 would take ~0 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=62720)
+![by function size](sizes.svg?v=62860)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
-| 0-15 | 21,068 | 21,393 | `███████████████` 98.5% |
-| 16-63 | 25,725 | 28,155 | `██████████████░` 91.4% |
+| 0-15 | 21,085 | 21,393 | `███████████████` 98.6% |
+| 16-63 | 25,848 | 28,155 | `██████████████░` 91.8% |
 | 64-127 | 7,808 | 9,991 | `████████████░░░` 78.2% |
 | 128-511 | 6,651 | 9,061 | `███████████░░░░` 73.4% |
 | 512-2047 | 1,402 | 2,480 | `████████░░░░░░░` 56.5% |
@@ -29,7 +29,7 @@ Recent pace: **1,811 functions/hour** (at this pace the remaining 8,749 would ta
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=62720)
+![top contributors](top_contributors.svg?v=62860)
 
 
 ## By game area (largest 25, by name prefix)
@@ -39,7 +39,7 @@ Recent pace: **1,811 functions/hour** (at this pace the remaining 8,749 would ta
 | `unnamed (FUN_...)` | 25,459 | 26,741 | `██████████████░` 95.2% |
 | `Havok` | 5,845 | 7,343 | `████████████░░░` 79.6% |
 | `StaticInit` | 7,283 | 7,289 | `███████████████` 99.9% |
-| `Wwise` | 1,717 | 4,262 | `██████░░░░░░░░░` 40.3% |
+| `Wwise` | 1,857 | 4,262 | `███████░░░░░░░░` 43.6% |
 | `Obj` | 1,389 | 1,510 | `██████████████░` 92.0% |
 | `std::bad_alloc` | 1,297 | 1,380 | `██████████████░` 94.0% |
 | `Wrap` | 923 | 971 | `██████████████░` 95.1% |
@@ -64,14 +64,14 @@ Recent pace: **1,811 functions/hour** (at this pace the remaining 8,749 would ta
 
 ## Who is working on what
 
-_As of 2026-12-17 18:03 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-17 18:06 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
 | briank9 | 1: unlisted_6511 | 2,762 |
 | FiveDollarBagel | - | 746 |
 | Bryman360 | 10: near2_078, near2_079, near2_080, near2_081, near2_082, near2_083, near2_084, near2_085, near2_086, near2_087 | 338 |
-| briank10 | 54: unlisted_6727, unlisted_6728, unlisted_6729, unlisted_6745, unlisted_6746, unlisted_6749, unlisted_6833, unlisted_6834, unlisted_6835, unlisted_6842, unlisted_6849, unlisted_6850 ... | 264 |
+| briank10 | 27: wwise_004, wwise_005, wwise_006, wwise_010, wwise_011, wwise_012, wwise_013, wwise_014, wwise_015, wwise_016, wwise_017, wwise_018 ... | 291 |
 | jar311 | 5: small_137, small_138, small_139, small_140, small_141 | 157 |
 | Steve | 46: far_001, far_002, far_003, far_004, far_005, far_006, unlisted_1004, unlisted_1023, unlisted_1050, unlisted_1058, unlisted_1087, unlisted_1192 ... | 11 |
 | BumJamas2 | 7: near2_006, near2_007, near2_008, near2_009, near2_010, near2_011, near2_012 | 5 |
@@ -80,18 +80,18 @@ _As of 2026-12-17 18:03 UTC (updated with every claim, renew and batch commit; a
 
 | address | function | bytes |
 |---|---|---:|
-| [00402730](../matched/00402730_FUN_00402730.cpp) | `FUN_00402730` | 100 |
-| [00556440](../matched/00556440_FUN_00556440.cpp) | `FUN_00556440` | 166 |
-| [0083e870](../matched/0083e870_FUN_0083e870.cpp) | `FUN_0083e870` | 100 |
-| [007084a0](../matched/007084a0_Array_CopyAssignV4.cpp) | `FUN_007084a0` | 198 |
-| [004d1950](../matched/004d1950_Array_CopyAssignV4.cpp) | `FUN_004d1950` | 198 |
-| [0072ac40](../matched/0072ac40_Array_CopyAssignV4.cpp) | `FUN_0072ac40` | 198 |
-| [006e3550](../matched/006e3550_Vec_Float_PushBack.cpp) | `FUN_006e3550` | 185 |
-| [008e5840](../matched/008e5840_FUN_008e5840.cpp) | `FUN_008e5840` | 118 |
-| [009704f0](../matched/009704f0_WStrMap_FindLowerBound.cpp) | `FUN_009704f0` | 119 |
-| [00727980](../matched/00727980_FUN_00727980.cpp) | `FUN_00727980` | 111 |
-| [00b56c60](../matched/00b56c60_Havok_FUN_00b56c60.cpp) | `Havok_FUN_00b56c60` | 111 |
-| [00526ec0](../matched/00526ec0_Plane4_Test.cpp) | `FUN_00526ec0` | 112 |
-| [004047a0](../matched/004047a0_Thread_Entry.cpp) | `FUN_004047a0` | 184 |
-| [00802fc0](../matched/00802fc0_FUN_00802fc0.cpp) | `FUN_00802fc0` | 111 |
-| [00837040](../matched/00837040_FUN_00837040.cpp) | `FUN_00837040` | 111 |
+| [009da810](../matched/009da810_Wwise_Wrap_CallCleanup.cpp) | `Wwise::Wrap_CallCleanup` | 8 |
+| [009d5330](../matched/009d5330_Wwise_FUN_009d5330.cpp) | `Wwise_FUN_009d5330` | 8 |
+| [009de290](../matched/009de290_Wwise_FUN_009de290.cpp) | `Wwise_FUN_009de290` | 8 |
+| [009c6470](../matched/009c6470_Wwise_FUN_009c6470.cpp) | `Wwise_FUN_009c6470` | 8 |
+| [009daa20](../matched/009daa20_Wwise_FUN_009daa20.cpp) | `Wwise_FUN_009daa20` | 8 |
+| [009c5f50](../matched/009c5f50_Wwise_Obj_SetVtableOnly.cpp) | `Wwise::Obj_SetVtableOnly` | 9 |
+| [009d5350](../matched/009d5350_Wwise_FUN_009d5350.cpp) | `Wwise_FUN_009d5350` | 8 |
+| [009da180](../matched/009da180_Wwise_FUN_009da180.cpp) | `Wwise_FUN_009da180` | 8 |
+| [009da830](../matched/009da830_Wwise_Wrap_DestroyLockedObject.cpp) | `Wwise::Wrap_DestroyLockedObject` | 8 |
+| [009de330](../matched/009de330_Wwise_FUN_009de330.cpp) | `Wwise_FUN_009de330` | 8 |
+| [009da850](../matched/009da850_Wwise_FUN_009da850.cpp) | `Wwise_FUN_009da850` | 8 |
+| [009aab70](../matched/009aab70_Wwise_Obj_ClearCounterAndFlag.cpp) | `Wwise::Obj_ClearCounterAndFlag` | 9 |
+| [009d5340](../matched/009d5340_Wwise_FUN_009d5340.cpp) | `Wwise_FUN_009d5340` | 8 |
+| [009de260](../matched/009de260_Wwise_FUN_009de260.cpp) | `Wwise_FUN_009de260` | 8 |
+| [009d2ef0](../matched/009d2ef0_Wwise_Wrap_StubReturnOneB.cpp) | `Wwise::Wrap_StubReturnOneB` | 8 |
