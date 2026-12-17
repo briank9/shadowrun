@@ -118,6 +118,16 @@ jump thunk (`sub/add ecx,N; jmp ...` or `sub dword [esp+4],N; jmp ...`) is gener
   was) if you suspect link-time inlining; it scores the same way as check.py.
 - macOS `sed -i` needs `sed -i ''`; prefer the Edit/Write tools for changes.
 
+## WWISE AND HAVOK (2026-12-17)
+- WWISE (0x0098b270-0x00a12820) was NOT built with VS2005: the exe's Rich header lists 133 objects from VS .NET 2003
+  (cl 13.10.3077). Start every Wwise file with `// COMPILER: 1310` and `// FLAGS: /O2 /Gy` (no /EHsc, no /GS, no SSE2);
+  in the DSP/mixer range 0x009e0000-0x00a12820 also try `// FLAGS: /O2 /Gy /arch:SSE`. check.py then compiles with the
+  2003 compiler (SR_VCVARS_1310 = its vcvars32.bat). Signs of 2003 code anywhere: `inc`/`dec` under /O2,
+  `call dword ptr [reg+N]` vcalls. This matched 55 Wwise partials at once; Wwise is no longer "out of reach".
+- HAVOK reference headers: `ref/havok-5.1/` (Havok 5.1.0; the exe has 4.5.0, see ref/havok-5.1/README.md for the
+  hkp/hka name mapping). Use them for layouts and inline helpers; write your own minimal declarations in matched files.
+- Log addresses as bare 8-hex digits (00681720), never with a 0x prefix.
+
 ## Flags
 
 Default flags are now `/O2 /Gy /EHsc /arch:SSE2` (+ `/c /nologo`) = the game code's flags (all 54 earlier /O2 matches

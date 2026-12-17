@@ -70,7 +70,10 @@ def compile_rtm(src, out, flags):
                        capture_output=True, text=True, errors='replace', env={**os.environ, 'SR_VCVARS': vcv})
     if r.returncode == 0 and os.path.exists(out): return 0, out
     print((r.stdout + r.stderr).strip())
-    print(f'(this source needs VS2005 RTM: {RTM_VCVARS}; set SR_VCVARS_RTM if yours is somewhere else)')
+    if compiler_of(src) == '1310':
+        print(f'(this source needs VS .NET 2003 / Visual C++ Toolkit 2003, cl 13.10.3077: {VC71_VCVARS}; set SR_VCVARS_1310 if yours is somewhere else)')
+    else:
+        print(f'(this source needs VS2005 RTM: {RTM_VCVARS}; set SR_VCVARS_RTM if yours is somewhere else)')
     return 1, None
 
 def check(src, flags=None, quiet=False, show=True):

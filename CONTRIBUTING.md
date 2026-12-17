@@ -66,6 +66,12 @@ something, sign in, or run an installer. Go one step at a time and confirm each 
 - **Tools on the Windows PC**: Visual Studio 2005 with C++ and SP1 (`cl` must say 14.00.50727.762; RTM .42 differs
   in a few functions; a source that only matches with RTM needs the line `// COMPILER: RTM`), Python 3.8+,
   and LLVM (`llvm-objdump` on PATH as `objdump`). If vcvars32.bat is not at the default path, set `SR_VCVARS`.
+- **Optional, for Wwise**: the Wwise code was built with VS .NET 2003 (cl **13.10.3077**). Files with
+  `// COMPILER: 1310` need the Visual C++ Toolkit 2003 or VS .NET 2003 at that exact build; point `SR_VCVARS_1310`
+  at its vcvars32.bat (default `C:\Program Files (x86)\Microsoft Visual C++ Toolkit 2003 (3077)\vcvars32.bat`). The
+  Toolkit installer refuses to install over an older Toolkit: ask the maintainer how to extract it. Without it, skip
+  `Wwise` functions.
+- **Havok reference**: headers of Havok 5.1 are in `ref/havok-5.1/` (read its README for the 4.5 name mapping).
 - **Check the compiler version**: run `cl` in a VS2005 command prompt and read the version number.
   `14.00.50727.762` is SP1: all set. `14.00.50727.42` is RTM: install Visual Studio 2005 Service Pack 1. Before
   installing it, keep a copy of the RTM `VC` folder if you can, and afterwards re-run `check.py` on every match you
