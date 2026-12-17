@@ -1,0 +1,3 @@
+0046ca90	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	Array<int-like 12-byte V3> operator= with ctor element (new + ctor array call)
+0053d270	100.0	0	0	default	16-float setter returning this
+0053da00	100.0	0	0	default	16-float setter returning this

@@ -1,0 +1,5 @@
+00b19430	31.1	0	0	/O2 /Gy /EHsc	partial: hkBool-style compare of two pool elements; original reloads fields in the ka>=kb branch, not reproduced (~10 shapes tried)
+00b5d7c0	100.0	0	0	/O2 /Gy	unrolled 13-dword copy from pool top to dst index, count decremented first
+00bd0d60	100.0	0	0	default	COM stdcall vcalls (slots 18, 2) + D3DXLoadSurfaceFromSurface via non-dllimport call; two Release calls
+004a0580	100.0	0	0	default	Vec3 ScaleInv: double 1.0/s, returns *this
+004a06d0	100.0	0	0	default	identical twin of 004a0580, address changed

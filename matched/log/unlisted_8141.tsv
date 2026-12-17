@@ -1,0 +1,3 @@
+00561700	15.8	0	4	/O2 /Gy	Vec8 (8-byte element with user ctor) assign: eh-vector ctor path and copy loop shape differ; partial kept
+006b5260	100.0	0	1	/O2 /Gy	float-element SetCount variant (x87 copy); same tail-merge gap as 00700c60
+006ee170	100.0	0	1	/O2 /Gy	float-element SetCount twin with second allocator desc; same tail gap

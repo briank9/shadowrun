@@ -1,0 +1,5 @@
+00546e60	100.0	600	5	/O2 /Gy /EHsc /arch:SSE2	V4::SetScaled returns *this; float s, double multiply, copy of in fields to locals
+0057bc50	19.3	600	6	/O2 /Gy /EHsc /arch:SSE2 /MD	WArr FindRef (inline wcscmp search, text by const ref); loop/register order differs
+0062e280	0.0	300	0	-	recursive node walk with tag switch; not attempted within budget, no file
+006c1240	0.0	300	0	-	local guard object + IAT calls; not attempted within budget, no file
+006cb030	100.0	600	6	/O2 /Gy /EHsc /arch:SSE2	V4::SetHomogenized: returns *this, extern const float 1.0f numerator, double divide

@@ -1,0 +1,3 @@
+00b15340	100.0	0	0	/O2 /Gy	x87 Havok vec4 select: out=a / out=b+p*w / out=c
+004d1230	100.0	0	0	default	Array<V4>::Assign void, no self check; else-if null test on delete
+0053b700	100.0	0	0	default	Array<V4> operator= self check, returns *this, else-if null test

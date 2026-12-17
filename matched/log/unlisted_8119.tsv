@@ -1,0 +1,3 @@
+009b6140	0.0	300	0	-	Wwise SoundEngine call chain; not attempted within budget, no file
+0047b980	0.0	300	0	-	vcall-heavy push/serialize helper; not attempted within budget, no file
+00483f30	100.0	300	3	/O2 /Gy /EHsc /arch:SSE2	Vec<int>::PushBack template (count/reserved/Array), ResizeKeep

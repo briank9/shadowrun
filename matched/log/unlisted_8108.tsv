@@ -1,0 +1,3 @@
+005dd520	0.0	0	0	-	not attempted beyond triage: calls several members with local objects (ctor 0x5e6e40), returns bool
+007010d0	94.9	0	0	default	partial: Array<E32>::AssignFrom(src,n); element copy order and E32 layout (7 floats + tag) not yet exact
+007059f0	100.0	0	0	default	twin of 004d1230 (Array<V4>::Assign void)

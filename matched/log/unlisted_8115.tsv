@@ -1,0 +1,3 @@
+00acd080	0.0	300	0	-	Havok 16-bit flag table loop (sar 14/7 bit fields, 3 out-stores); not attempted within budget, no file
+00791280	0.0	300	0	-	thiscall with 3 nested calls (46c7b0/46c390/488ca0) and global flags; not attempted within budget, no file
+00879770	100.0	600	5	/O2 /Gy /EHsc /arch:SSE2	V3::Normalize: double-precision length, returns this (mov eax,ecx), double 1.0 divisor

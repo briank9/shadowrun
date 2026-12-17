@@ -1,0 +1,5 @@
+004685c0	100.0	240	3	default	copy of 00467cc0 (Vec3_FormatDegreesString), address changed only
+00558330	100.0	600	6	default	Array<uchar>::Alloc/Assign (ByteArr struct): (src,n) param order, new[] n bytes, Mem_FreeOrRelease
+005a14a0	100.0	120	1	default	copy of 008b8100 std::vector push_back (16-byte elem); matched as-is
+005d2b70	100.0	900	8	default	std vector push_back: Ty = 32-byte struct (struct Ty{int e[8]}) instead of int; sar 5
+006e20c0	100.0	600	1	default	ctor: Base6(int) call + vptr + float 1.0 fields + zero floats; FUN name EmitterBase_ctor

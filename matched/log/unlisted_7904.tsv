@@ -1,0 +1,5 @@
+009b04a0	51.8	900	9	/O2 /Gy /EHsc /arch:SSE2 (default)	Wwise find loop + vt[10] call + Erase/Remove; partial (operand/loop order)
+00a966f0	10.2	900	4	default	Havok table dispatch (flag-selected base, byte table, fn table at +0x994); struct/order mismatch
+00afcca0	73.1	600	8	/O2 /Gy	Havok sign-bit pack; fcom [mem] ordering and byte-OR form not reproduced
+00b2a840	49.1	600	7	/O2 /Gy	Havok lexicographic bool compare via hidden out ptr; compare forms not reproduced
+004f7830	100.0	300	3	default	CharBuf Assign(const char& v, int n): realloc with g_allocDesc new[] + fill loop

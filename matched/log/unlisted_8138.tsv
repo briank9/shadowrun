@@ -1,0 +1,3 @@
+00700c60	100.0	0	6	default	Vec<int>::SetCount family; Reserve1 form reads count lazily; original keeps a separate early-exit epilogue (7 bytes), ours merges it; sink/barrier tail variants did not help
+00700d20	100.0	0	1	default	twin of 00700c60 (same shape, address-only change)
+00700de0	100.0	0	1	default	twin of 00700c60 (same shape, address-only change)

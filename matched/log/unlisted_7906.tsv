@@ -1,0 +1,5 @@
+00a96f10	0.0	300	0	-	Havok string/guard helper calls (0xbd9080/0xbd90f0/0xbd9150); not attempted within budget, no file
+00ab0d10	71.6	900	5	/O2 /Gy	Havok push-back of 0x30 element (Grow + per-float copies); x87 copy shape and tail store order differ
+00ad5840	0.0	300	0	-	x87 multi-field dot/scale expression; not attempted within budget, no file
+00af7600	0.0	300	0	-	vtable-slot forwarder with fallback copy; not attempted within budget, no file
+00bc2840	71.6	900	5	/O2 /Gy /EHsc /arch:SSE2	float clamp-and-divide step on 2 fields; compare operand order and mov order differ

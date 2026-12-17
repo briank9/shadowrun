@@ -1,0 +1,5 @@
+006f7e60	0.0	600	8	default	float math with byte globals; not matched (best 18.5% scratch only, no matched file)
+00795230	100.0	60	1	default	copy of 005a14a0 std vector push_back (16-byte elem), address changed only
+0085bd50	98.2	900	10	default	Anim12::Init 6 float globals stores; xmm0/xmm1 load order (A,B) still differs
+008c43d0	100.0	60	1	default	copy of 00558330 ByteArr::Assign (Array<uchar> Alloc+copy), address changed only
+008efdc0	100.0	900	8	default	handle-table resolve; p reused as the result (p = cond ? e.obj : 0; b.Fn(p))

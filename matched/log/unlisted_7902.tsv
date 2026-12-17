@@ -1,0 +1,5 @@
+00873af0	0.0	0	0	-	not attempted beyond triage (sister 68% not a twin)
+008a0520	100.0	0	0	default	median-of-three float sort via SwapF(a,b) (double compares), param roles (b,a,c)
+0048bd00	0.0	0	0	-	not attempted beyond triage (WS string helper with import calls)
+00534670	100.0	0	0	default	twin of 00bd7740 (Map find-or-insert key)
+005527f0	100.0	0	0	default	twin of 005525d0 (Table alloc entry 16)
