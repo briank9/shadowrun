@@ -1,10 +1,15 @@
-// STATUS: 90.8% only store scheduling differs (k/a/b stores vs c store, add esp position) after the move-backward call and in the final *_Next1=_Val
-// VS2005 std::_Insertion_sort1 over a 32-byte record vector (iterator = pointer wrapper class, _Move_backward_opt out of line)
+// STATUS: MATCH
+struct C {
+  __int64 d;
+  C() {}
+  C(const C& o) : d(o.d) {}
+  C& operator=(const C& o) { d = o.d; return *this; }
+};
 struct E {
-  float k; int a; int b; int pad; int c; int d; float f; int e;
+  float k; int a; int b; C cc; float f; int e;
   E() {}
   E(const E& o) { *this = o; }
-  void operator=(const E& o) { k = o.k; a = o.a; b = o.b; c = o.c; d = o.d; f = o.f; e = o.e; }
+  void operator=(const E& o) { k = o.k; a = o.a; b = o.b; cc = o.cc; f = o.f; e = o.e; }
 };
 struct It {
   E* p;
@@ -18,7 +23,7 @@ struct It {
 struct RandTag {};
 struct MoveTag {};
 struct RangeTag {};
-It MoveBackwardOpt(It f, It l, It d, RandTag, MoveTag, RangeTag);   // 0x89ff50
+It MoveBackwardOpt(It f, It l, It d, RandTag, MoveTag, RangeTag);
 inline It UncheckedMoveBackward(It f, It l, It d)
 {
   RandTag r; MoveTag m;

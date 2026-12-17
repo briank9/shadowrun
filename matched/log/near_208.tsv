@@ -1,0 +1,3 @@
+﻿00845dc0	98.7	196	25	default	improved from 90.8%: case order 1,3,2,4 (neg-pair merge); want case2->case4 pos merge
+008a0f70	100.0	32	3	default	improved from 90.8%: E uses 008a1180 __int64 sub-struct C for +0xc gap + fld/fstp
+007c5cc0	90.8	164	22	default	unchanged: Resize needs mov edx,edi vt copy; explicit mfp shapes smash earlier RA

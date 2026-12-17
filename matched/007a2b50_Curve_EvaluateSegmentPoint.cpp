@@ -1,4 +1,4 @@
-// STATUS: 90.7% spill-slot layout (frame 0x10 short, w6/w7/idx slots) and first normal step store order differ
+// STATUS: 96.3% volatile start + addr-taken mn/mx used in tx/ty/tz; remaining spill order + first normal z/x/y stores
 #include <math.h>
 
 struct Vec3 {
@@ -62,13 +62,13 @@ struct Curve {
     float* sh;          // +0x60
     int pad64;
     NormalEntry* normals; // +0x68
-    int Eval(const Vec3& pos, SHCoeffs* out, Sample* s, int start);
+    int Eval(const Vec3& pos, SHCoeffs* out, Sample* s, int volatile start);
 };
 
 inline const Vec4& DcVec() { static Vec4 v(0.0f, 0.0f, 0.0f, 1.0f); return v; }
 
 // FUNCTION: 007a2b50
-int Curve::Eval(const Vec3& pos, SHCoeffs* out, Sample* s, int start)
+int Curve::Eval(const Vec3& pos, SHCoeffs* out, Sample* s, int volatile start)
 {
     Vec4 m[7];
     if (tree.count != 0) {
@@ -77,9 +77,10 @@ int Curve::Eval(const Vec3& pos, SHCoeffs* out, Sample* s, int start)
 
     Vec3 mn = tree.verts[n->corner[0]];
     Vec3 mx = tree.verts[n->corner[7]];
-    float tx = (pos.x - mn.x) / (mx.x - mn.x);
-    float ty = (pos.y - mn.y) / (mx.y - mn.y);
-    float tz = (pos.z - mn.z) / (mx.z - mn.z);
+    Vec3* pmn = &mn; Vec3* pmx = &mx;
+    float tx = (pos.x - pmn->x) / (pmx->x - pmn->x);
+    float ty = (pos.y - pmn->y) / (pmx->y - pmn->y);
+    float tz = (pos.z - pmn->z) / (pmx->z - pmn->z);
     if (tx < 0.0f) tx = 0.0f; else if (tx > 1.0f) tx = 1.0f;
     if (ty < 0.0f) ty = 0.0f; else if (ty > 1.0f) ty = 1.0f;
     if (tz < 0.0f) tz = 0.0f; else if (tz > 1.0f) tz = 1.0f;

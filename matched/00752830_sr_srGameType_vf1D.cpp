@@ -1,4 +1,4 @@
-// STATUS: 90.7% id comparison and cleared flag store scheduled differently
+// STATUS: MATCH
 struct ClassData {
     bool IsAncestorOf(ClassData* other);
 };
@@ -28,7 +28,8 @@ void srGameType::vf1D(Item* item)
 {
     if (item->type->IsAncestorOf(g_classData) && flag29a)
         item->flag1d0 = true;
-    if (item->id == id) {
+    int mid = id ? id : id;
+    if (item->id == mid) {
         item->flag239 = false;
         item->flag1d0 = true;
     } else {
