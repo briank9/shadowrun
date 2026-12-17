@@ -1,0 +1,5 @@
+009f6890	100.0	20	3	/O2 /Gy (1310)	new MATCH (Wwise locked dB-to-linear pow(10, v*0.05f))
+009f6a10	100.0	20	3	/O2 /Gy (1310)	new MATCH (Wwise locked dB-to-linear pow(10, v*0.05f))
+009f7ed0	100.0	20	2	/O2 /Gy (1310)	new MATCH (Wwise plugin factory AK_PLUGIN_NEW (0x40))
+00a06ec0	100.0	20	2	/O2 /Gy (1310)	new MATCH (Wwise plugin factory AK_PLUGIN_NEW (0x2c))
+00a0df20	100.0	20	3	/O2 /Gy (1310)	new MATCH (Wwise locked dB-to-linear pow(10, v*0.05f))
