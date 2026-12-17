@@ -1,0 +1,20 @@
+﻿005a7700	100.0	0	1	default	Squad::vf3D bool false (xor al,al; ret)
+005a7780	100.0	1	1	default	Squad::vf41 thiscall void(int,int) ret 8
+005a8ec0	100.0	0	1	default	Action_Encounter::vf37 thiscall void(int) ret 4
+005a8ed0	100.0	1	1	default	Action_Encounter::vf38 float 0 (fldz; ret)
+005a8ee0	100.0	1	1	default	Action_Encounter::vf39 thiscall void(int,int) ret 8
+005a8f00	100.0	0	1	default	Action_Encounter::vf3B thiscall void(int) ret 4
+005a9470	100.0	1	1	default	Action_Migrate::vf3B thiscall void(int) ret 4
+005a9dd0	100.0	0	1	default	Action_Alignment::vf3B thiscall void(int) ret 4
+005aa340	100.0	1	1	default	Action_Console::vf3B thiscall void(int) ret 4
+005aa5b0	100.0	0	1	default	Action_AI::vf3B thiscall void(int) ret 4
+005aab30	100.0	1	1	default	Action_Misc::vf3B thiscall void(int) ret 4
+005aaee0	100.0	1	1	default	Action_Delay::vf3B thiscall void(int) ret 4
+005ab560	100.0	0	1	default	Action_Counter::vf3B thiscall void(int) ret 4
+005aba00	100.0	1	1	default	Action_Trigger::vf3B thiscall void(int) ret 4
+005abda0	100.0	0	1	default	Action_Timer::vf3B thiscall void(int) ret 4
+005ac140	100.0	1	1	default	Condition::vf36 thiscall void(int) ret 4
+005ac1f0	100.0	1	1	default	Condition_Exist::vf38 thiscall void(int,int) ret 8
+005ac210	100.0	0	1	default	Condition_Exist::vf3A thiscall void(int) ret 4
+005ae060	100.0	1	1	default	Condition_IsNear::vf3A thiscall void(int) ret 4
+005afe90	100.0	1	1	default	Condition_OnScreen::vf3A thiscall void(int) ret 4

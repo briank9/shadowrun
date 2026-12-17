@@ -1,0 +1,20 @@
+005b1400	100.0	1	1	default	Condition_IsWithin::vf3A thiscall void(int) ret 4
+005b3080	100.0	0	1	default	CinemaTrigger::vf3C thiscall void(2) ret 8
+005b30a0	100.0	1	1	default	CinemaTrigger::vf3E thiscall void(int) ret 4
+005bafb0	100.0	0	1	default	MissCineCoreAI::vf3F thiscall void(int) ret 4
+005bc6b0	100.0	1	1	default	WorldAI::vf5A thiscall void(3) ret 0xc
+005bc6c0	100.0	0	1	default	WorldAI::vf41 thiscall void(2) ret 8
+005bdac0	100.0	1	1	default	MoverAI::vf40 thiscall void(2) ret 8
+005bdd90	100.0	0	1	default	MoverAI::vf17 thiscall void(int) ret 4
+005c45d0	100.0	1	1	default	MoverAI::vf81 bool false (xor al,al; ret)
+005c45e0	100.0	1	1	default	MoverAI::vf83 bool true (mov al,1; ret)
+005c4610	100.0	0	1	default	MoverAI::vf8C bool false (xor al,al; ret)
+005c4620	100.0	1	1	default	MoverAI::vf9B thiscall void(int) ret 4
+005c4630	100.0	0	1	default	MoverAI::vf9C thiscall void(int) ret 4
+005c4640	100.0	1	1	default	MoverAI::vf9D bool true (mov al,1; ret)
+005c4650	100.0	0	1	default	MoverAI::vf41 thiscall void(2) ret 8
+005c6470	100.0	1	1	default	Encounter::vf43 bool true (mov al,1; ret)
+005cdf60	100.0	0	1	default	OrderFormAI::vf05 bool false (xor al,al; ret)
+005ce650	100.0	1	1	default	Threat::vf04 bool false (xor al,al; ret)
+005ce660	100.0	0	1	default	Threat::vf05 bool false (xor al,al; ret)
+005ce670	100.0	1	1	default	Threat::vf09 bool false (xor al,al; ret)
