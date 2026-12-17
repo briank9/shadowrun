@@ -1,0 +1,20 @@
+00784280	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed two dword copy into +0x228/+0x22c
+007a9720	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed clear bit N of word at +0xb88
+007bfc70	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed store clock Now plus one hour
+007c04d0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed zero field and global then reinit
+007db910	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed Reset then Alloc
+00800c50	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed Step then field_40 = 1
+00832020	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed stdcall flag test-and-set
+00843510	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed BaseStep then clear flag and dword
+00845040	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed vslot 128 then float or zero
+0089e7f0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed child v2 then Finish
+008bf770	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed combo slot vf if index >= 0
+008c0570	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed melee twin of reload vf0E
+008c9c90	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed masked compare equals 0x240000
+008da1a0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed flag_340 and float param
+008da1c0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed flag_341 and float param
+0093f060	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed slot pointer if index < 4
+00942ba0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed lookup result != 7
+00946b10	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed base ctor then vptr and flag
+00951b70	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed SetSlotValueDirty(0, value)
+00959730	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed store byte and nonzero flag
