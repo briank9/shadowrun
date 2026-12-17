@@ -1,0 +1,5 @@
+009aae90	100.0	300	4	/O1 /Gy	from scratch: *(*p)++ then --*n; Wwise inc/dec matched with /O1 (default /O2 gave add 1 / add -1, 38%)
+009b2ac0	100.0	0	0	default	already matched (existing file)
+009b2b50	100.0	0	0	default	already matched (existing file)
+009b2cd0	100.0	240	2	/O2 /Gy /fp:fast	from scratch: thiscall (float)short * extern const float; default flags add an fstp/fld rounding round trip, /fp:fast removes it
+009b91a0	100.0	180	1	default	from scratch: thiscall SetBit(n): v |= 1 << n

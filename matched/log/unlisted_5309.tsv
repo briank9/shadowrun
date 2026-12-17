@@ -1,0 +1,5 @@
+005a5710	100.0	0	0	default	already matched in matched/ (no work by this helper); check.py MATCH
+005bf870	100.0	0	0	default	already matched in matched/ (no work by this helper); check.py MATCH
+005bf8a0	100.0	0	0	default	already matched in matched/ (no work by this helper); check.py MATCH
+005bf8d0	100.0	0	0	default	already matched in matched/ (no work by this helper); check.py MATCH
+005c21d0	100.0	0	6	default	ours: Outer::Get returns in->begin/end: `int n = 0; if (p->begin != 0) n = p->end - p->begin; if (n != 0) return p; return 0;` (int* diff already sar 2)

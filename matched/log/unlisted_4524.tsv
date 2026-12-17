@@ -1,0 +1,5 @@
+00f010f0	80.0	120	4	/O2 /Gy /EHsc /arch:SSE2	Global vptr-like store + tail jmp to member Init; 80% on reloc rows (abs address, rel32); not resolved
+00f01150	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)
+00f01170	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)
+00f01190	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)
+00407970	100.0	120	4	/O2 /Gy /EHsc /arch:SSE2	forwarder: Imp(this->m1c, a) tail jmp through dllimport stdcall; volatile pointer read first

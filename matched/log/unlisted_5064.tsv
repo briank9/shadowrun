@@ -1,0 +1,5 @@
+00672550	100.0	0	0	default	already matched, logged
+00673cb0	100.0	0	0	default	already matched, logged
+00673cd0	100.0	0	0	default	already matched, logged
+00679780	100.0	240	1	default	new: bool Test(bit) = (bits & (1<<i)) != 0
+0068ca30	100.0	600	3	default	new: Blk* Copy: int copy then memcpy 64 bytes (memcpy intrinsic gives rep movsd), returns this

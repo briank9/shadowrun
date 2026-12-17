@@ -1,0 +1,5 @@
+00a8a3b0	100.0	40	1	/O2 /Gy /EHsc /arch:SSE2	Ring8Take::Take: old=count; count+=n; return data+old (lea 8*)
+00a925a0	100.0	20	1	/O2 /Gy /EHsc /arch:SSE2	sister of 00a8a3b0, same file body
+00a965f0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)
+00a96640	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)
+00a96690	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)

@@ -1,0 +1,5 @@
+005c7670	100.0	0	0	-	already matched (file 005c7670_FUN_005c7670.cpp)
+005cd6d0	100.0	0	3	-	cdecl: Find then member at +0x118 via lea + tail jmp
+006020a0	100.0	0	0	-	already matched (file 006020a0_FUN_006020a0.cpp)
+006021a0	100.0	0	1	-	thiscall Set stores a,c(float),b,d
+006026c0	100.0	0	0	-	already matched (file 006026c0_FUN_006026c0.cpp)

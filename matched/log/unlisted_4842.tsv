@@ -1,0 +1,5 @@
+00517f40	100.0	150	1	default	from scratch: thiscall forwarder: this->f1c4 is the this of Sub::Fn(this->f184, a)
+005386b0	100.0	240	6	default	from scratch: if global Mgr* set, g->Handle(a,b) thiscall (global kept in ecx, args pushed; stdcall helper or pointer tests gave 30.8%)
+00539050	100.0	0	0	default	already matched (existing file)
+00539180	100.0	0	0	default	already matched (existing file)
+00546c00	100.0	0	0	default	already matched (existing file)

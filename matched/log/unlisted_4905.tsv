@@ -1,0 +1,5 @@
+0081bf00	100.0	-	-	-	new: thiscall out-pointer = base + 7*i (returns out)
+0081e480	100.0	-	-	-	new: thiscall out-pointer = base + 8*7*i (returns out)
+0082a9f0	100.0	-	-	-	pre-existing (sister 0093f510), re-scored
+0082afa0	100.0	-	-	-	pre-existing (sister 008d4460), re-scored
+0082d160	100.0	-	-	-	new: stdcall virtual slot 0x194 call with &arg2

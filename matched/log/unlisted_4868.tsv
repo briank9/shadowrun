@@ -1,0 +1,5 @@
+00471c00	100.0	240	2	default	from scratch: thiscall Both(a) calls Step1(a) then Step2(a) on this
+00471f30	100.0	0	0	default	already matched (existing file)
+00471f50	100.0	0	0	default	already matched (existing file)
+00480740	100.0	0	0	default	already matched (existing file)
+00497e90	100.0	200	3	default	from scratch: stdcall (a+b-1)/327680u (signed version gave 40.6%)

@@ -1,0 +1,5 @@
+00658810	100.0	300	9	default	returns the out pointer: eax holds out, so cl keeps the value in edx
+00659860	100.0	300	6	default	returns this (eax); vtable via extern symbol
+0065fe50	100.0	0	0	default	automatch file already in place; check.py re-run
+00667020	100.0	0	0	default	automatch file already in place; check.py re-run
+006691a0	100.0	0	0	default	automatch file already in place; check.py re-run

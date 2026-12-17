@@ -1,0 +1,5 @@
+004108d0	100.0	0	0	default	already matched (existing file)
+004108f0	100.0	0	0	default	already matched (existing file)
+004149d0	100.0	0	0	default	already matched (existing file)
+00431070	100.0	240	3	default	from scratch: stdcall zero *p, Callee(v,p) stdcall, return p (/O1 variant gave 14%)
+00439670	100.0	300	4	default	from scratch: thiscall bit counter (0..31) with word+=4 on wrap; the original keeps this in eax, so return this (Cur*)

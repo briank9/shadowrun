@@ -1,0 +1,5 @@
+00546260	100.0	600	7	default	new: cdecl; global ref form Mgr*& m = g_mgr (ref form fixed the global register)
+005489e0	100.0	0	0	default	already matched, logged
+00559c20	100.0	0	0	default	already matched, logged
+00585cd0	100.0	300	1	default	new: stdcall; global->field138 null-checked then tail-call LookupWideString
+00586ac0	100.0	0	0	default	already matched, logged

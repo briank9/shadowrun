@@ -1,0 +1,5 @@
+007da940	100.0	0	0	-	already matched (file 007da940_FUN_007da940.cpp)
+007fe020	100.0	0	0	-	already matched (file 007fe020_FUN_007fe020.cpp)
+007ffe70	100.0	0	0	-	already matched (file 007ffe70_FUN_007ffe70.cpp)
+00819f00	100.0	0	2	-	thiscall Count: (end-begin)/0x1c with null-begin test; layout end at +0xc
+0081cc80	100.0	0	2	-	thiscall Count: (end-begin)/0x38; layout end at +0xc

@@ -1,0 +1,5 @@
+004dba60	100.0	300	3	/O2 /Gy /EHsc	FLAGS /O2 /Gy /EHsc (x87 float copy); per-field copy
+00505f00	100.0	0	0	default	automatch file already in place; check.py re-run
+0050b000	100.0	300	1	default	word + dword copy through pointers
+0059f610	100.0	0	0	default	automatch file already in place; check.py re-run
+005b3770	100.0	0	0	default	automatch file already in place; check.py re-run

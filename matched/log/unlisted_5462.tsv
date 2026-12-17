@@ -1,0 +1,5 @@
+00ac9ee0	100.0	0	0	default	already matched in matched/ (no work by this helper); check.py MATCH
+00ac9f10	100.0	0	0	default	already matched in matched/ (no work by this helper); check.py MATCH
+00ad3850	100.0	0	1	default	ours: register-ABI static noinline F(ecx,eax,a1,a2,a3) -> Callee6(a1,a2,a3+0x80,ecx,eax,0xa0); in-file dummy caller Use_00ad3850
+00ada210	100.0	0	0	default	already matched in matched/ (no work by this helper); check.py MATCH
+00adaca0	100.0	0	0	default	already matched in matched/ (no work by this helper); check.py MATCH

@@ -1,0 +1,5 @@
+004efb10	100.0	-	-	-	new: ctor-like Init; string-ptr call through global fn pointer, f0 store pinned volatile
+004efb50	100.0	-	-	-	new: same shape as 004efb10 (second string)
+004f4320	100.0	-	-	-	pre-existing file, re-scored
+005051c0	100.0	-	-	-	pre-existing (sister 00859ed0), re-scored
+00506020	100.0	-	-	-	pre-existing (sister 008bc440), re-scored

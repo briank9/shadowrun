@@ -1,0 +1,5 @@
+005898c0	100.0	0	0	default	already matched
+00594640	100.0	0	0	default	already matched
+00594710	100.0	600	5	default	new: thiscall tail-calls Run via computed pointer; return t->Run(p ? p : p) needed for the jmp
+00594ae0	100.0	120	1	default	new: same shape as 00594710 (different target), first try
+005ab9e0	100.0	0	0	default	already matched

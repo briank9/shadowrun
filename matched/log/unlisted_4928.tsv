@@ -1,0 +1,5 @@
+004493a0	100.0	0	0	default	already matched in matched/ (no work by this helper); check.py MATCH
+004539a0	100.0	0	1	default	ours: twin of 00453960 with int and byte params, stores +0x38/+0x3c and +0x45=1
+00454400	100.0	0	0	default	already matched in matched/ (no work by this helper); check.py MATCH
+00454420	100.0	0	0	default	already matched in matched/ (no work by this helper); check.py MATCH
+004558f0	100.0	0	0	default	already matched in matched/ (no work by this helper); check.py MATCH

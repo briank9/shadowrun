@@ -1,0 +1,5 @@
+00b881ac	100.0	300	4	/O1 /Gy	from scratch: stdcall-callee wrapper (float a, int b); /O2 loads arg into eax and pushes (47%), /O1 pushes from memory
+00b9961c	100.0	120	1	default	from scratch: stdcall (hi<<16)|lo of two unsigned short args
+00b9ad90	100.0	300	4	/O1 /Gy	from scratch: thiscall a==b via int r = a-b; return r==0 (/O1 gives inc; /O2 gave add 1 / sete)
+00b9c586	100.0	0	0	default	already matched (existing file)
+00b9c598	100.0	0	0	default	already matched (existing file)

@@ -1,0 +1,5 @@
+00797870	100.0	300	2	default	new: member predicate; real virtual slot 35 via dummy virtuals (cast fn-ptr call gives eax)
+00797bd0	100.0	240	1	/O2 /Gy /EHsc	new: float member copy through global->t230 (x87 fld/fstp: no SSE2)
+007a0820	100.0	0	0	default	already matched
+007a84e0	100.0	0	0	default	already matched
+00791fa0	100.0	0	0	default	already matched

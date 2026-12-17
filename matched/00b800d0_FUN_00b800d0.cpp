@@ -1,0 +1,10 @@
+// FLAGS: /O1 /Gy
+// STATUS: MATCH
+void __stdcall MemoryMgr_DestroyPool_b800d0(void* self, int a, int b);
+struct MemMgr_b800d0 {
+  void Fwd(int a, int b);
+};
+// FUNCTION: 00b800d0
+void MemMgr_b800d0::Fwd(int a, int b) {
+  MemoryMgr_DestroyPool_b800d0(this, a, b);
+}

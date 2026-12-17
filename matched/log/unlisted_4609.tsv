@@ -1,0 +1,5 @@
+00ee5f30	100.0	0	0	-	already matched (file 00ee5f30_StaticInit_00ee5f30.cpp)
+00f010a0	100.0	0	1	-	StaticInit: vptr-like global store + allocator global zero
+00402590	100.0	0	1	-	thiscall Init stores arg, stdcall import call, returns this
+004079b0	100.0	0	1	-	thiscall ctor_dtor: base call (0,0) then vptr store
+0040abd0	100.0	0	0	-	already matched (file 0040abd0_FUN_0040abd0.cpp)

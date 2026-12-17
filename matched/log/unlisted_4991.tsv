@@ -1,0 +1,5 @@
+0070c680	100.0	120	1	default	from scratch: stdcall forwarder, g->Fn(a,1,c,1) thiscall on a global pointer; unused middle arg
+007120f0	100.0	120	1	default	from scratch: cdecl dllimport call Import(a,b,*g_ptr); return value passed through
+006f65e0	100.0	0	0	default	already matched (existing file)
+006f9b50	100.0	0	0	default	already matched (existing file)
+006fe9d0	100.0	0	0	default	already matched (existing file)

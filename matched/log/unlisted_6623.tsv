@@ -1,0 +1,5 @@
+00954b20	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)
+009a8220	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)
+009a9880	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)
+009ab140	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)
+0098c8a0	48.2	240	9	/O2 /Gy /EHsc /arch:SSE2	Wwise hash bucket Find(id): id % 31 is a real div in the original (not folded); best /O2 form 48.2%, /O1 gives 37 bytes

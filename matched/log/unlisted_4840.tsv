@@ -1,0 +1,5 @@
+004bd090	100.0	0	0	default	already matched (existing file, read-only)
+004bd2a0	100.0	0	0	default	already matched (existing file)
+004be820	100.0	0	0	default	already matched (existing file)
+004ca3f0	100.0	300	7	default	from scratch: 16-byte struct by value (struct {__int64 lo,hi}) assigned to *d; 8-byte struct args gave dword copies
+004cdf40	100.0	120	1	default	from scratch: thiscall Copy3 from Src+0x24, x87 fld/fstp, returns this

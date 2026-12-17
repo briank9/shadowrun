@@ -1,0 +1,5 @@
+00aa3db0	35.0	900	18	/O2 /Gy /EHsc	partial: bool (a28 & a2c) != -1; setne form vs original je/mov eax,1/xor branches; 10 variants
+00aaa420	100.0	300	1	/O2 /Gy /EHsc	new: Pool::Take returns base + old*32 after idx += n
+00aab7b0	100.0	300	1	/O2 /Gy /EHsc	new: pointer + signed char offset if kind==2, else null
+00a966b0	100.0	0	0	default	already matched (Havok), logged
+00a966d0	100.0	0	0	default	already matched (Havok), logged

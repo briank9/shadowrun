@@ -1,0 +1,5 @@
+00744d60	100.0	-	-	-	new: stdcall pointer-difference >>2 with null test
+00751b30	100.0	-	-	-	new: thiscall bitwise blend (a^b via not/and/or)
+007535b0	100.0	-	-	-	pre-existing (sister 0093f510), re-scored
+007602a0	100.0	-	-	-	new: stdcall a*44+b*8+12 with null branch
+0076af60	100.0	-	-	-	pre-existing (sister 0093f510), re-scored

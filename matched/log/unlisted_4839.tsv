@@ -1,0 +1,5 @@
+0046f3d0	100.0	0	1	default	ours: ctor Obj(Src*): v(0), s(x) { v = *x->b; }
+00476b10	100.0	0	0	default	already matched in matched/ (no work by this helper); check.py MATCH
+004988e0	100.0	0	0	default	already matched in matched/ (no work by this helper); check.py MATCH
+00498ff0	100.0	0	0	default	already matched in matched/ (no work by this helper); check.py MATCH
+004b25b0	100.0	0	0	default	already matched in matched/ (no work by this helper); check.py MATCH

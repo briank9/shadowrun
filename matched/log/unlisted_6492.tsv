@@ -1,0 +1,5 @@
+0052ce40	100.0	-	-	-	pre-existing (sister 008bc440), re-scored
+0052d340	100.0	-	-	-	pre-existing (sister 00bd7710), re-scored
+00532260	100.0	-	-	-	new: byte-keyed tree lower-bound walk (branch layout swapped, key read inside the if)
+005322a0	100.0	-	-	-	pre-existing file, re-scored
+00534780	100.0	-	-	-	new: stdcall copy of 20-byte struct after Init call, return pointer used as dest

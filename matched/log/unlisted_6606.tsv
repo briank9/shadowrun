@@ -1,0 +1,5 @@
+0068d840	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)
+006a2040	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)
+006a4750	100.0	150	4	/O2 /Gy /EHsc /arch:SSE2	g->A(); if (g) { g->B(); Mem_FreeOrRelease(g,heap) } via forceinline helper taking the global (reload in ecx)
+006adcb0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)
+006cb720	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)

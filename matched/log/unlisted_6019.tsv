@@ -1,0 +1,5 @@
+00b81f41	100.0	-	-	-	pre-existing file (sister 00b81a47), re-scored
+00b9c28a	100.0	-	-	-	pre-existing file (sister 00b81a47), re-scored
+00b9e6fa	100.0	-	-	-	pre-existing file (sister 00b81a47), re-scored
+00bb7732	27.5	-	-	-	partial: 4-arg stdcall; calls 0xbb73f7 (eax = arg1 register ABI, 2 stack args) and 0xbb718d not reproduced (register callee body unknown)
+00bc2ca0	100.0	-	-	-	new: thiscall table lookup, bool result via if/return true form

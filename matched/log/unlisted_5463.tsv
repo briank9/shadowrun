@@ -1,0 +1,5 @@
+00adca70	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)
+00adcbc0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)
+00b2a910	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)
+00b2a940	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)
+00b36c00	94.6	0	13	/O2 /Gy /EHsc /arch:SSE2	thiscall fn-ptr via [vt+4] with 4 args (b copied); only the result byte differs: al not cl

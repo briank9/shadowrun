@@ -1,0 +1,5 @@
+00667970	100.0	-	-	-	pre-existing file, re-scored
+0066a460	100.0	-	-	-	new: store + tail jmp through global fn pointer
+0066b210	100.0	-	-	-	new: bitset set (this+4+i>>3)
+0066c470	100.0	-	-	-	new: thiscall array mark + member call
+006704e0	100.0	-	-	-	pre-existing (sister 007704e0), re-scored

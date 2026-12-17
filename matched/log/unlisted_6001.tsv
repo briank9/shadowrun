@@ -1,0 +1,5 @@
+008baa60	23.9	-	-	-	partial: 16-byte {double,int} copy-backward via _Move_backward_opt; sister 00838be0 uses 12-byte E; loop register/index shape differs
+008bce00	100.0	-	-	-	pre-existing file (factory template 008a7a70), re-scored
+008bd5b0	100.0	-	-	-	pre-existing file (factory template), re-scored
+008bf5b0	100.0	-	-	-	new: thiscall setter, flag at this+0x28 picks which byte of the arg object is written
+008cc480	100.0	-	-	-	pre-existing file (factory template), re-scored

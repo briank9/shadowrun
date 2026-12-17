@@ -1,0 +1,5 @@
+00513560	100.0	0	0	-	already matched (file 00513560_FUN_00513560.cpp)
+00513f40	100.0	0	0	-	already matched (file 00513f40_FUN_00513f40.cpp)
+00513f60	100.0	0	0	-	already matched (file 00513f60_FUN_00513f60.cpp)
+005488d0	100.0	0	3	-	constant from .rdata 0xf1b18c = 0.0f (read with pecoff); extern const float
+0055cc30	100.0	0	2	-	thiscall index; two int-pointer tables at +0x2f0/+0x2f8

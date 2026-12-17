@@ -1,0 +1,5 @@
+00b7f0d4	100.0	0	0	default	automatch file already in place; check.py re-run
+00b7fdbf	100.0	300	1	/O1 /Gy	FLAGS /O1 /Gy; two stores at +0x20/+0x24
+00b800d0	100.0	300	1	/O1 /Gy	FLAGS /O1 /Gy; stdcall forwarder passes this as first arg
+00b800e1	100.0	300	1	/O1 /Gy	FLAGS /O1 /Gy; same forwarder shape to a different callee
+00b861c4	100.0	0	0	default	automatch file already in place; check.py re-run

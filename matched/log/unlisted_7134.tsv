@@ -1,0 +1,5 @@
+00a5fd90	100.0	0	0	default	already matched (existing file)
+00a6bf50	100.0	60	1	default	from scratch: cdecl a[i] ^= b[i] & 0x80000000 over four dwords (loop unrolls to match)
+00a7c280	100.0	0	0	default	already matched (existing file)
+00a7c2c0	100.0	0	0	default	already matched (existing file)
+00a7f0d0	100.0	0	0	default	already matched (existing file)

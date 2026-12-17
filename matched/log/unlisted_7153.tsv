@@ -1,0 +1,5 @@
+005aa620	100.0	0	0	default	already matched, logged
+005d7410	100.0	0	0	default	already matched, logged
+00618d00	100.0	0	0	default	already matched, logged
+00620450	100.0	0	0	default	already matched, logged
+00667e20	12.3	600	9	default	partial: ctor-like Init(int,int) 56 of 57 bytes; 0x80000000 kept in edx in original (not reproduced); statement-order permutations (120) and local-constant variants gave same score

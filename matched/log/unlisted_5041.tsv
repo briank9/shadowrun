@@ -1,0 +1,5 @@
+008c5860	100.0	0	0	default	already matched in matched/ (no work by this helper); check.py MATCH
+008c5880	100.0	0	0	default	already matched in matched/ (no work by this helper); check.py MATCH
+0090e040	100.0	0	2	default	ours: bool S::Test(); `return b0 == 0 ? true : false;` gives sete without xor
+00915140	100.0	0	0	default	already matched in matched/ (no work by this helper); check.py MATCH
+009179b0	100.0	0	0	default	already matched in matched/ (no work by this helper); check.py MATCH

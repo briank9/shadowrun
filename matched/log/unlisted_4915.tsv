@@ -1,0 +1,5 @@
+00978ee0	100.0	-	-	-	pre-existing (sister 0093f510), re-scored
+0098b170	18.5	-	-	-	partial: 7 zero stores + return this; original keeps this copy in edx for six stores, not reproduced
+0098bcf0	37.0	-	-	-	partial: Wwise; original loads the global into ecx before test, not reproduced (cl folds it to cmp [g],0)
+009a99b0	100.0	-	-	-	pre-existing Wwise file, re-scored
+009bbbf0	100.0	-	-	-	new: Wwise stdcall zero 4 fields + flag at +0x68

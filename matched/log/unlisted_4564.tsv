@@ -1,0 +1,5 @@
+00838bc0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)
+00839800	100.0	60	2	/O2 /Gy /EHsc /arch:SSE2	cdecl forwarder: G(a,b,0) with G=0x839500
+00849130	100.0	60	2	/O2 /Gy /EHsc /arch:SSE2	Vec48::At: It(first+i) with 48-byte element (lea 3*i, shl 4)
+00859920	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)
+00859940	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)

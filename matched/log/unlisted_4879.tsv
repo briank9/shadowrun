@@ -1,0 +1,5 @@
+0054c760	100.0	-	-	-	new: thiscall copy-from-src + base call
+0055cdf0	100.0	-	-	-	new: stdcall free of field if non-null
+00560260	100.0	-	-	-	pre-existing (sister 0093f510), re-scored
+00562a90	100.0	-	-	-	pre-existing (sister 0093f510), re-scored
+005708a0	100.0	-	-	-	new: thiscall init + Reset call, ret 8

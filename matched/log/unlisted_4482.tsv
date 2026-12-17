@@ -1,0 +1,5 @@
+0063cbc0	100.0	240	1	default	new: thiscall member forwards to sub-object at +8 then returns arg
+0063d730	100.0	240	1	default	new: unsigned decrement if nonzero through pointer chain
+006538f0	100.0	0	0	default	already matched, logged
+00653680	100.0	600	7	default	new: bool forwarder (null -> true, else tail virtual slot 5); r = true local + if (p) r = p->v5()
+0065f450	100.0	0	0	default	already matched, logged

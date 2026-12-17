@@ -1,0 +1,5 @@
+00aca680	100.0	0	3	default	ours: Havok ctor, base Data{short s4; short flags; void* p} first (vptr stored after member init): `struct Hk : Data` with ctor Hk(q):Data(q); Data(q): flags(1),p(q)
+00aca720	100.0	0	0	default	already matched in matched/ (no work by this helper); check.py MATCH
+00aca740	100.0	0	0	default	already matched in matched/ (no work by this helper); check.py MATCH
+00aca760	100.0	0	0	default	already matched in matched/ (no work by this helper); check.py MATCH
+00aca780	100.0	0	0	default	already matched in matched/ (no work by this helper); check.py MATCH

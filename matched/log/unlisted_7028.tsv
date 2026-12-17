@@ -1,0 +1,5 @@
+00b25550	100.0	300	6	default	from scratch: thiscall Mask(o): OR of four 16-bit unsigned short differences, & 0x8000 (plain int expression gave 12.9%, 16-bit temps fixed it)
+00b26210	100.0	0	0	default	already matched (existing file)
+00b330b0	100.0	0	0	default	already matched (existing file)
+00b44730	100.0	0	0	default	already matched (existing file)
+00b447d0	100.0	0	0	default	already matched (existing file)

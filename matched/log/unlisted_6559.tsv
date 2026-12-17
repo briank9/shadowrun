@@ -1,0 +1,5 @@
+007b14c0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)
+007ca730	26.2	300	9	/O2 /Gy /EHsc /arch:SSE2	stdcall callee; global ptr loaded to eax (5-byte a1) instead of ecx (6-byte); 41 vs 42 bytes; x?x:x and accessor variants did not flip it
+007d5560	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)
+007d5590	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)
+007e4f40	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)

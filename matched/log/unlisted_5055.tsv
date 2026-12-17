@@ -1,0 +1,5 @@
+00463600	0.0	900	8	default	partial: void Trim; original keeps a push ecx frame and sar+je; volatile/shift/divide forms tried, no file match
+0046b830	0.0	300	1	default	not written: stdcall 64-bit lo/hi store with cdq/xor; not reproduced in time
+004813e0	100.0	0	0	default	already matched, logged
+0048e640	100.0	0	0	default	already matched, logged
+0048e660	100.0	0	0	default	already matched, logged

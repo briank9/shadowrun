@@ -1,0 +1,5 @@
+00adc610	100.0	0	8	-	Havok unchecked pushBack of 8-byte pair; data-first temp order
+00adf7f0	100.0	0	0	-	already matched (file 00adf7f0_Havok_FUN_00adf7f0.cpp)
+00ae3b40	100.0	0	0	-	already matched (file 00ae3b40_Havok_FUN_00ae3b40.cpp)
+00ae3c80	100.0	0	0	-	already matched (file 00ae3c80_Havok_FUN_00ae3c80.cpp)
+00b17580	100.0	0	4	-	Havok register-ABI static helper (eax) with u16 index stores

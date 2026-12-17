@@ -1,0 +1,5 @@
+009a9450	100.0	0	0	default	automatch file already in place; check.py re-run
+009af8d0	100.0	0	0	default	automatch file already in place; check.py re-run
+009b3960	88.0	300	12	default	count = (end-begin)/12 via magic mult; end lands in ecx not edx (88%, dead end after 25 variants)
+009c0400	100.0	0	0	default	automatch file already in place; check.py re-run
+009c2c90	100.0	300	1	/O2 /Gy /EHsc	FLAGS /O2 /Gy /EHsc; cdecl float + 2 dword store

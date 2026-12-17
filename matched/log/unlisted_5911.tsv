@@ -1,0 +1,5 @@
+00a5c5b0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)
+00a63150	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)
+00a6a850	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)
+00a6b3e0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)
+00a8a320	100.0	30	1	/O2 /Gy /EHsc /arch:SSE2	Arr8::IndexOf: stride-8 loop over data[i].key, return i or -1

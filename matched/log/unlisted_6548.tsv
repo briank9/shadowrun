@@ -1,0 +1,5 @@
+00618d40	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)
+00630d00	100.0	60	2	/O2 /Gy /EHsc /arch:SSE2 (#pragma intrinsic(memset))	thiscall: flag byte, memset 8 at this+1, G(p,b,a) cdecl, return this
+00635e80	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)
+00645fc0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)
+00655230	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (file present, check.py MATCH)
