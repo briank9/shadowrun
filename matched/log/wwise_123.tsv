@@ -1,0 +1,5 @@
+009bb0b0	100.0	46	4	/O2 /Gy	AkKeyArray::Exists lookup cl 13.10
+009bc130	100.0	46	1	/O2 /Gy	AkListBare::AddFirst cl 13.10
+009c7ba0	73.9	46	4	/O2 /Gy	lea ecx hoisted before vtbl
+009c9650	100.0	46	1	/O2 /Gy	AkArray::EraseSwap cl 13.10
+009c97b0	100.0	46	1	/O2 /Gy	AkList2::RemoveItem cl 13.10

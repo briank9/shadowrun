@@ -1,31 +1,33 @@
-// STATUS: MATCH (cl 13.10)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// FUNCTION: 0x009bb0b0
-
-struct Entry_009bb0b0 {
-    int key;
-    int val;
-    int pad[2];
-};
-struct Map_009bb0b0 {
-    char pad[0x34];
-    Entry_009bb0b0* m_pBegin;
-    Entry_009bb0b0* m_pEnd;
-    __forceinline int* Find(int key) {
-        Entry_009bb0b0* it = m_pBegin;
-        while (it != m_pEnd) {
-            if (it->key == key)
-                break;
-            ++it;
+struct Ent { unsigned key; void* val; int pad[2]; };
+struct Arr {
+    int pad;
+    Ent* begin;
+    Ent* end;
+    Ent* FindEx(unsigned key) {
+        Ent* p = begin;
+        Ent* e = end;
+        while (p != e) {
+            if (p->key == key) break;
+            ++p;
         }
-        return (it != m_pEnd) ? &it->val : 0;
+        return p;
     }
-    int Get(int key);
+    void** Exists(unsigned key) {
+        Ent* p = FindEx(key);
+        return (p != end) ? &p->val : 0;
+    }
 };
-int Map_009bb0b0::Get(int key) {
-    int* p = Find(key);
-    if (!p)
-        return 0;
+struct Obj {
+    char pad[0x30];
+    Arr arr;
+    void* Find(unsigned key);
+};
+// FUNCTION: 009bb0b0
+void* Obj::Find(unsigned key) {
+    void** p = arr.Exists(key);
+    if (!p) return 0;
     return *p;
 }
