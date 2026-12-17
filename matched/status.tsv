@@ -10412,7 +10412,7 @@ matched/00531400_DirectX_Rasterizer_vf53.cpp	d72bf1af8a1b	00531400	DirectX::Rast
 matched/00531410_DirectX_Rasterizer_vf54.cpp	528e591ad573	00531410	DirectX::Rasterizer::vf54	100.0	22
 matched/00531430_DirectX_Rasterizer_vf55.cpp	74be250483c8	00531430	DirectX::Rasterizer::vf55	100.0	22
 matched/00531450_DirectX_Rasterizer_vf1F.cpp	ebc0db5bfbec	00531450	DirectX::Rasterizer::vf1F	100.0	38
-matched/00531480_DirectX_Rasterizer_vf20.cpp	77bfaa5860f9	00531480	DirectX::Rasterizer::vf20	53.3	15
+matched/00531480_DirectX_Rasterizer_vf20.cpp	c68196abdb79	00531480	DirectX::Rasterizer::vf20	86.7	15
 matched/00531490_DirectX_Rasterizer_vf22.cpp	816f8d90e311	00531490	DirectX::Rasterizer::vf22	100.0	41
 matched/005314c0_DirectX_Rasterizer_vf21.cpp	80fabeefe52c	005314c0	DirectX::Rasterizer::vf21	100.0	8
 matched/005314e0_DirectX_Rasterizer_vf24.cpp	0e4b3e864818	005314e0	DirectX::Rasterizer::vf24	37.5	32
