@@ -1,12 +1,18 @@
-// STATUS: 64.1% partial (COMPILER 1310; was 35.9% with VS2005)
+// STATUS: MATCH
+// FUNCTION: 0x009b2c80
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /EHsc
+// FLAGS: /O2 /Gy
+
 extern "C" __declspec(dllimport) void __cdecl Imp_Low(double v);
 extern "C" __declspec(dllimport) void __cdecl Imp_High(double v);
-extern const float g_lim;
-extern const float g_delta;
-// FUNCTION: 009b2c80
-void Wwise_Adjust(const float* p) {
-  if (*p < g_lim) Imp_Low(*p - g_delta);
-  else Imp_High(*p + g_delta);
+
+namespace Wwise {
+
+void __cdecl Wwise_FUN_009b2c80(const float* p) {
+    if (*p < 0.0f)
+        Imp_Low(*p - 0.5f);
+    else
+        Imp_High(*p + 0.5f);
+}
+
 }
