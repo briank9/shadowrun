@@ -1,0 +1,3 @@
+00554290	96.0	400	4	default	unchanged: known dead end (00554220 family); 21 new whole-body sink variants (inline template with def param, per-branch value init, zero var, ifdecl, read helpers, nested/null-first, volatile init) - per-branch init gives test but loses the hoisted edi zero store; never both
+00554300	96.0	120	1	default	unchanged: twin of 00554290, same 19 sink variants, same result (cmp reg,edi vs test)
+00801530	100.0	1500	16	default	improved from 96.0%: MATCH - r68 gets its own Rng2 type with `volatile float b` (init list unchanged); found by a sink over volatile subsets of the member fields (knobs 157 variants gave nothing)

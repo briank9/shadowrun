@@ -1,4 +1,5 @@
-// STATUS: 96.7% timer stack slots and rate calculation register allocation
+// STATUS: 99.8% only the case-5 Tick result spill slot (ours [esp+0x20], orig [esp+0x24]); fixed: Tn(key) in Rate stops the ~key CSE, case 4 Tick time as a function-scope local passed by ref
+template<class T> inline T Tn(T x){ return x ? x : x; }
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
@@ -45,7 +46,7 @@ struct Info {
   char pad80[0x10];
   unsigned duration;
   static unsigned Decode(unsigned a, unsigned b) { return (~a & b) | (~b & a); }
-  __forceinline float Rate() const { unsigned v = (~rate & key) | (~key & rate); return *(float*)&v; }
+  __forceinline float Rate() const { unsigned k = Tn(key); unsigned v = (~rate & k) | (~k & rate); return *(float*)&v; }
   int Amount() const { return (~amount & key) | (~key & amount); }
   unsigned Duration() const { return Decode(key, duration); }
 };
@@ -65,6 +66,45 @@ struct Timer {
     time -= dt;
     float result = time;
     Set(*(unsigned*)&time);
+    return result;
+  }
+  __forceinline void TickR(float dt, float& result) {
+    float time;
+    Ordinal_5020(a, b, &time);
+    time -= dt;
+    result = time;
+    Set(*(unsigned*)&time);
+  }
+  __forceinline float TickT(float dt, float& time) {
+    Ordinal_5020(a, b, &time);
+    time -= dt;
+    float result = time;
+    Set(*(unsigned*)&time);
+    return result;
+  }
+  __forceinline float TickE(float dt) {
+    float result;
+    float time;
+    Ordinal_5020(a, b, &time);
+    time -= dt;
+    result = time;
+    Set(*(unsigned*)&time);
+    return result;
+  }
+  __forceinline float TickV(float dt) {
+    float time;
+    Ordinal_5020(a, b, &time);
+    float result = time - dt;
+    time = result;
+    Set(*(unsigned*)&time);
+    return result;
+  }
+  __forceinline float TickU(float dt) {
+    union { float f; unsigned u; } time;
+    Ordinal_5020(a, b, &time.f);
+    time.f -= dt;
+    float result = time.f;
+    Set(time.u);
     return result;
   }
 };
@@ -107,6 +147,7 @@ struct Gust {
 // FUNCTION: 0087e980
 void Gust::vf17(float dt)
 {
+  float tg2;
   Target* unit = (Target*)target.Get();
   Info* model = (Info*)info.Get();
   bool ready = unit->Ready(StateId());
@@ -142,7 +183,7 @@ void Gust::vf17(float dt)
     if (unit->Active()) {
       remaining -= dt;
       handled = true;
-      if (timer.Tick(dt) <= 0.0f) {
+      if (timer.TickT(dt, tg2) <= 0.0f) {
         Target* obj = target.Resolve();
         if (!obj->AboveThreshold()) {
           Animation* first = obj->primary[obj->current].Lookup();
@@ -161,7 +202,7 @@ void Gust::vf17(float dt)
     break;
   case 5:
     handled = true;
-    if (timer.Tick(dt) <= 0.0f)
+    float t; if (timer.TickT(dt, t) <= 0.0f)
       state = 6;
     break;
   }

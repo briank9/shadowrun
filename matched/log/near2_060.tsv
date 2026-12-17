@@ -1,0 +1,3 @@
+008d0e70	95.6	1500	26	default	unchanged: knobs on both flag forms (volatile and plain g_game->flag, 468 variants) + ~330 sink variants (J_ subsets, member-fn-ptr vcalls, forceinline Start/PostId helpers, bool arg forms); plain flag + J_(GetId) gets g_game in ecx but loses the early ev slot hoist (543 B); vcall eax/edx rotation one step late unsolved
+004fd1e0	95.6	700	8	default	unchanged (dead end): knobs 137 variants, 88 param-join/_ReadWriteBarrier pairs, rolled Cross loops, 353 join subsets inside operator-/Cross/sqrt - all inert
+006ac4f0	99.7	900	14	default	improved from 95.6%: knobs J_(x - o.x) in operator- + J_(sqrt) in Length (98.9), then join-subset sink J_(d.Length()) + J_(&a)->c (99.7); only the dist spill slot left (a dead arg slot vs b)
