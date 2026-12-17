@@ -1,0 +1,3 @@
+009d1f80	100.0	52	0	/O2 /Gy	stdcall vtbl +0x4c; int res=1; if(<0) res=2
+009d71d0	100.0	52	0	/O2 /Gy	virtual ~Derived with virtual ~Base and delete(0x54)
+009d7210	100.0	52	0	/O2 /Gy	virtual ~Derived with virtual ~Base and delete(0x54)
