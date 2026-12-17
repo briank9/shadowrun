@@ -1,0 +1,17 @@
+007f4150	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
+00811a80	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
+00814350	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
+008b8550	72.2	n/a	7	default	load order: original loads field_14 before the first store, ours stores [eax] first; 1 insn differs. Tried 8 stmt orders, barrier pins, volatile first store, pointer-local forms: none beat 72.2
+008c8890	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
+008da160	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
+008ea0f0	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
+00978720	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
+0098982e	100.0	n/a	0	/O1 /Gy	already matched (prior work); check.py 100 this session
+00b754a5	100.0	n/a	0	/O1 /Oy- /Gy	already matched (prior work); check.py 100 this session
+00b7cd23	100.0	n/a	0	/O1 /Gy	already matched (prior work); check.py 100 this session
+00b7de78	100.0	n/a	3	/O1 /Oy- /Gy	MATCH: (float)fabs((double)param_1) gives x87 fabs with no _fabsf call; fabs(float) overload / float temps stayed at 55.6
+00b7f793	100.0	n/a	0	/O1 /Gy	already matched (prior work); check.py 100 this session
+00b8cf7e	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
+00ba1cd3	100.0	n/a	0	/O1 /Gy	already matched (prior work); check.py 100 this session
+00ba5f16	100.0	n/a	0	/O1 /Gy	already matched (prior work); check.py 100 this session
+00bb65e8	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
