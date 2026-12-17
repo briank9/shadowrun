@@ -57511,7 +57511,11 @@ matched/00bb7dd7_FUN_00bb7dd7.cpp	0bff4cf9e3f1	00bb7dd7	FUN_00bb7dd7	11.4	78
 matched/00bb7e25_Obj_ResetPresetTable.cpp	64a2fefc458b	00bb7e25	Obj_ResetPresetTable	100.0	120
 matched/00bb7e9d_Compress_FindLongestMatch.cpp	0f233ef7052e	00bb7e9d	Compress_FindLongestMatch	100.0	327
 matched/00bb7fe4_RingBuf_CopyAndCompact.cpp	add94a33aeb4	00bb7fe4	RingBuf_CopyAndCompact	100.0	337
+matched/00bb8135_Zlib_deflate_stored.cpp	37589309addb	00bb8135	FUN_00bb8135	100.0	289
+matched/00bb8256_Zlib_deflate_fast.cpp	29b75a4e8b3b	00bb8256	FUN_00bb8256	100.0	684
+matched/00bb8502_Zlib_deflate_slow.cpp	7d6bedac116c	00bb8502	FUN_00bb8502	100.0	883
 matched/00bb8875_Stream_InitState.cpp	1f74da833dcd	00bb8875	Stream_InitState	100.0	109
+matched/00bb88e2_Zlib_deflateParams.cpp	aae613e82382	00bb88e2	FUN_00bb88e2	100.0	165
 matched/00bb8987_Zlib_InitDeflateState.cpp	0df2e3f94ac9	00bb8987	Zlib_InitDeflateState	100.0	431
 matched/00bb8b36_Wrap_ForwardTo_bb8987.cpp	bd25ad062180	00bb8b36	Wrap_ForwardTo_bb8987	100.0	32
 matched/00bb8b56_Alloc_InitRecord0x1C.cpp	0371809de7f5	00bb8b56	Alloc_InitRecord0x1C	100.0	51
