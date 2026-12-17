@@ -1,4 +1,4 @@
-// STATUS: 98.3% only stack-slot assignment of byte locals differs (v3c/vb8/z1 3-cycle, loop n/a/b); vb4 declared before vb8 fixed the b4/b8 load order
+// STATUS: MATCH
 struct Stream {
     virtual void v0();
     virtual void v1();
@@ -52,55 +52,103 @@ struct Config {
     void Serialize(Stream* s);
 };
 
+// Locals of Config::Serialize in their stack-slot order; slots reused by later values are unions.
+struct SerLocals {
+    unsigned char pad0;
+    unsigned char n;                                    // list counts
+    union { unsigned char vf8; unsigned char vfc; };
+    union { unsigned char a1; unsigned char b2; };      // loop 1 a / loop 2 b
+    union { unsigned char b1; unsigned char a2; };      // loop 1 b / loop 2 a
+    unsigned char vb8;
+    unsigned char z3;
+    unsigned char v44;
+    unsigned char d0;
+    unsigned char a1c;
+    unsigned char d4;
+    unsigned char a24;
+    unsigned char d8;
+    unsigned char a2c;
+    unsigned char dc;
+    unsigned char a34;
+    unsigned char e0;
+    unsigned char va3;
+    unsigned char e4;
+    unsigned char v18;
+    unsigned char e8;
+    unsigned char vf0;
+    unsigned char b0c;
+    unsigned char vb4;
+    unsigned char b0d;
+    unsigned char z1;
+    unsigned char x100;
+    unsigned char v48;
+    unsigned char x104;
+    unsigned char a28;
+    unsigned char x105;
+    unsigned char a38;
+    unsigned char x106;
+    unsigned char vbc;
+    unsigned char a20;
+    unsigned char a30;
+    unsigned char z2;
+    unsigned char v14;
+    unsigned char v3c;
+    unsigned char v40;
+    unsigned wc0;
+    unsigned z;
+    unsigned wc4;
+    unsigned w10;
+    unsigned wc8;
+    unsigned wec;
+    unsigned wcc;
+};
+
 // FUNCTION: 0073ffa0
 void Config::Serialize(Stream* s)
 {
+    SerLocals l;
     s->Begin(0);
-    unsigned char v14 = 0x14; s->WriteByte(&v14);
-    unsigned char v18 = (unsigned char)f18; s->WriteByte(&v18);
-    unsigned char v3c = (unsigned char)f3c; s->WriteByte(&v3c);
-    unsigned char v44 = (unsigned char)f44; s->WriteByte(&v44);
-    unsigned char v48 = (unsigned char)f48; s->WriteByte(&v48);
-    unsigned char a1c = (unsigned char)f1c, a20 = (unsigned char)f20, a24 = (unsigned char)f24, a28 = (unsigned char)f28;
-    unsigned char a2c = (unsigned char)f2c, a30 = (unsigned char)f30, a34 = (unsigned char)f34, a38 = f38;
-    s->WriteByte(&a1c); s->WriteByte(&a20); s->WriteByte(&a24); s->WriteByte(&a28);
-    s->WriteByte(&a2c); s->WriteByte(&a30); s->WriteByte(&a34); s->WriteByte(&a38);
-    unsigned char va3 = fa3; s->WriteByte(&va3);
-    {
-        unsigned char n = (unsigned char)la4.count; s->WriteByte(&n);
-        for (int i = 0; i < n; i++) {
-            unsigned char a = (unsigned char)la4.data[i].a, b = (unsigned char)la4.data[i].b;
-            s->WriteByte(&a); s->WriteByte(&b);
-        }
+    l.v14 = 0x14; s->WriteByte(&l.v14);
+    l.v18 = (unsigned char)f18; s->WriteByte(&l.v18);
+    l.v3c = (unsigned char)f3c; s->WriteByte(&l.v3c);
+    l.v44 = (unsigned char)f44; s->WriteByte(&l.v44);
+    l.v48 = (unsigned char)f48; s->WriteByte(&l.v48);
+    l.a1c = (unsigned char)f1c; l.a20 = (unsigned char)f20; l.a24 = (unsigned char)f24; l.a28 = (unsigned char)f28;
+    l.a2c = (unsigned char)f2c; l.a30 = (unsigned char)f30; l.a34 = (unsigned char)f34; l.a38 = f38;
+    s->WriteByte(&l.a1c); s->WriteByte(&l.a20); s->WriteByte(&l.a24); s->WriteByte(&l.a28);
+    s->WriteByte(&l.a2c); s->WriteByte(&l.a30); s->WriteByte(&l.a34); s->WriteByte(&l.a38);
+    l.va3 = fa3; s->WriteByte(&l.va3);
+    l.n = (unsigned char)la4.count; s->WriteByte(&l.n);
+    for (int i = 0; i < l.n; i++) {
+        l.a1 = (unsigned char)la4.data[i].a; l.b1 = (unsigned char)la4.data[i].b;
+        s->WriteByte(&l.a1); s->WriteByte(&l.b1);
     }
-    {
-        unsigned char n = (unsigned char)lac.count; s->WriteByte(&n);
-        for (int i = 0; i < n; i++) {
-            unsigned char a = (unsigned char)lac.data[i].a, b = (unsigned char)lac.data[i].b;
-            s->WriteByte(&a); s->WriteByte(&b);
-        }
+    l.n = (unsigned char)lac.count; s->WriteByte(&l.n);
+    for (int i = 0; i < l.n; i++) {
+        l.a2 = (unsigned char)lac.data[i].a; l.b2 = (unsigned char)lac.data[i].b;
+        s->WriteByte(&l.a2); s->WriteByte(&l.b2);
     }
-    unsigned char vbc = fbc; unsigned t = fc0; s->WriteBit(&vbc); unsigned wc0 = t; s->Write32(&wc0);
-    unsigned wec = fec; s->Write16((unsigned short*)&wec);
-    unsigned char vf0 = (unsigned char)ff0; s->WriteByte(&vf0);
-    unsigned char v40 = (unsigned char)f40; s->WriteByte(&v40);
-    unsigned char vb4 = (unsigned char)fb4, vb8 = (unsigned char)fb8; s->WriteByte(&vb4); s->WriteByte(&vb8);
-    unsigned char z1 = 0, z2 = 0, z3 = 0; s->WriteByte(&z1); s->WriteByte(&z2); s->WriteByte(&z3);
-    unsigned char d0 = (unsigned char)fd0, d4 = (unsigned char)fd4, d8 = (unsigned char)fd8, dc = (unsigned char)fdc;
-    unsigned char e0 = (unsigned char)fe0, e4 = (unsigned char)fe4, e8 = (unsigned char)fe8;
-    s->WriteByte(&d0); s->WriteByte(&d4); s->WriteByte(&d8); s->WriteByte(&dc);
-    s->WriteByte(&e0); s->WriteByte(&e4); s->WriteByte(&e8);
-    unsigned w10 = f10; unsigned char b0c = bc, b0d = bd; unsigned z = 0; unsigned wc4 = fc4;
-    s->Write32(&w10); s->WriteBit(&b0c); s->WriteBit(&b0d); s->Write32(&z); s->Write32(&wc4);
-    unsigned wc8 = fc8; s->Write32(&wc8);
-    unsigned wcc = fcc; s->Write32(&wcc);
-    { unsigned char v = (unsigned char)ff8; s->WriteByte(&v); }
-    { unsigned char v = (unsigned char)ffc; s->WriteByte(&v); }
+    l.vbc = fbc; unsigned t = fc0; s->WriteBit(&l.vbc); l.wc0 = t; s->Write32(&l.wc0);
+    l.wec = fec; s->Write16((unsigned short*)&l.wec);
+    l.vf0 = (unsigned char)ff0; s->WriteByte(&l.vf0);
+    l.v40 = (unsigned char)f40; s->WriteByte(&l.v40);
+    l.vb4 = (unsigned char)fb4; l.vb8 = (unsigned char)fb8; s->WriteByte(&l.vb4); s->WriteByte(&l.vb8);
+    l.z1 = 0; l.z2 = 0; l.z3 = 0; s->WriteByte(&l.z1); s->WriteByte(&l.z2); s->WriteByte(&l.z3);
+    l.d0 = (unsigned char)fd0; l.d4 = (unsigned char)fd4; l.d8 = (unsigned char)fd8; l.dc = (unsigned char)fdc;
+    l.e0 = (unsigned char)fe0; l.e4 = (unsigned char)fe4; l.e8 = (unsigned char)fe8;
+    s->WriteByte(&l.d0); s->WriteByte(&l.d4); s->WriteByte(&l.d8); s->WriteByte(&l.dc);
+    s->WriteByte(&l.e0); s->WriteByte(&l.e4); s->WriteByte(&l.e8);
+    l.w10 = f10; l.b0c = bc; l.b0d = bd; l.z = 0; l.wc4 = fc4;
+    s->Write32(&l.w10); s->WriteBit(&l.b0c); s->WriteBit(&l.b0d); s->Write32(&l.z); s->Write32(&l.wc4);
+    l.wc8 = fc8; s->Write32(&l.wc8);
+    l.wcc = fcc; s->Write32(&l.wcc);
+    l.vf8 = (unsigned char)ff8; s->WriteByte(&l.vf8);
+    l.vfc = (unsigned char)ffc; s->WriteByte(&l.vfc);
     Serialize_EntryCountAndFields(s, &e108);
     Serialize_EntryCountAndFields(s, &e110);
     s->WriteBit(&ff4); s->WriteBit(&ff5); s->WriteBit(&ff6); s->WriteBit(&ff7);
     s->WriteBit(&f39); s->WriteBit(&f3a);
-    unsigned char x100 = f100, x104 = f104 != 0, x105 = f105 != 0, x106 = f106 != 0;
-    s->WriteByte(&x100); s->WriteByte(&x104); s->WriteByte(&x105); s->WriteByte(&x106);
+    l.x100 = f100; l.x104 = f104 != 0; l.x105 = f105 != 0; l.x106 = f106 != 0;
+    s->WriteByte(&l.x100); s->WriteByte(&l.x104); s->WriteByte(&l.x105); s->WriteByte(&l.x106);
     s->End();
 }

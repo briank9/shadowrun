@@ -1,4 +1,5 @@
-// STATUS: 98.6% J_ joins on vf03 msg arg and g_netState->profileId fixed two rotations; left: return value mov eax,ebp vs xor and later out-ptr regs
+// STATUS: MATCH
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Timer { double GetPerfCounterSeconds(); };
 extern Timer* g_timer;
 struct NetState {
@@ -59,7 +60,6 @@ struct CSRMainMenu : CSRLogo {
     int vf03(int button, int* msg, int* handled);
 };
 
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00429460
 int CSRMainMenu::vf03(int button, int* msg, int* handled) {
     int result = 0;
@@ -131,13 +131,12 @@ int CSRMainMenu::vf03(int button, int* msg, int* handled) {
         *handled = 1;
     } else if (button == downloads) {
         *handled = 1;
-        return result;
     } else if (button == credits) {
         Credits_PlayMovie(0);
         *handled = 1;
     } else {
         if (button == xboxPartyButton) state = 0;
     }
-    if (!*handled) result = CSRLogo::vf03(button, J_(msg), handled);
+    if (!*handled) result = CSRLogo::vf03(button, msg, handled);
     return result;
 }

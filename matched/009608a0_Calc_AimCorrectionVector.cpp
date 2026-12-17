@@ -1,4 +1,4 @@
-// STATUS: 98.5% Same size. Step() takes the angle diffs; e is align(8). Remaining: slots of yawStart/yawEnd vs diffs, dp and velocity spills.
+// STATUS: 98.6% Same size. Step() takes the angle diffs; e is align(8); ref-form clamp store moved dp's spill. Remaining: slot order (orig: yawStart/vx 0x38, yawEnd/yawRate/vy 0x3c, pitchDiff 0x40, yawDiff 0x44, dp 0x58; velocity x/y never share with the yaw temps here).
 #include <math.h>
 #pragma intrinsic(fabs, sqrt)
 extern "C" __declspec(dllimport) int _finite(double);
@@ -12,7 +12,7 @@ inline float Sign(float v) {
     return 0.0f;
 }
 inline float ClampDelta(float value, float limit) {
-    if (value < -limit) value = -limit;
+    if (value < -limit) { float& q = value; q = -limit; }
     else if (value > limit) value = limit;
     return value;
 }
