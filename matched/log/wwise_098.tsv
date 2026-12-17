@@ -1,0 +1,5 @@
+009d34b0	Wwise::Obj_FreeBufferAndReset	MATCH	100.0	matched/009d34b0_Wwise_Obj_FreeBufferAndReset.cpp
+009d5e00	Wwise::Class_FreeBufferAt0x5c	MATCH	100.0	matched/009d5e00_Wwise_Class_FreeBufferAt0x5c.cpp
+009d6b70	Wwise::Buf_FreeViaMemMgr	MATCH	100.0	matched/009d6b70_Wwise_Buf_FreeViaMemMgr.cpp
+009d8f40	AK::MemoryMgr::CheckPoolId	MATCH	100.0	matched/009d8f40_AK_MemoryMgr_CheckPoolId.cpp
+009de2a0	Wwise::Class_DtorDeleteCritSecB	MATCH	100.0	matched/009de2a0_Wwise_Class_DtorDeleteCritSecB.cpp

@@ -1,0 +1,5 @@
+009c8340	Wwise::List_PushBackNode	MATCH	100.0	matched/009c8340_Wwise_List_PushBackNode.cpp
+009cd3f0	Wwise::Dtor_ScalarDeleting	MATCH	100.0	matched/009cd3f0_Wwise_Dtor_ScalarDeleting.cpp
+009cd420	Wwise::Obj_DeletingDestructorC	MATCH	100.0	matched/009cd420_Wwise_Obj_DeletingDestructorC.cpp
+009cd480	Wwise::Obj_DeletingDestructor	MATCH	100.0	matched/009cd480_Wwise_Obj_DeletingDestructor.cpp
+009d29f0	Wwise::Obj_FreeAkBufferAndCleanup	MATCH	100.0	matched/009d29f0_Wwise_Obj_FreeAkBufferAndCleanup.cpp
