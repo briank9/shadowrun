@@ -1,0 +1,5 @@
+00994f70	100.0	34	1	/O2 /Gy	COMPILER 1310, new file
+0099a1c0	38.2	34	6	/O2 /Gy	COMPILER 1310, vtable store scheduled after zeroing
+009a9210	100.0	34	1	/O2 /Gy	COMPILER 1310, new file
+009ab210	100.0	34	5	/O2 /Gy	COMPILER 1310, new file, int64 arg prevents tail call
+009c1280	100.0	34	1	/O2 /Gy	COMPILER 1310, new file
