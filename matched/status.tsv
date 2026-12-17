@@ -47886,7 +47886,7 @@ matched/00bb3089_Obj_EnsureLayoutAndApply.cpp	523fe784c3bf	00bb3089	Obj_EnsureLa
 matched/00bb30b9_Obj_QueryAlignedBlockCount.cpp	d35309be5847	00bb30b9	Obj_QueryAlignedBlockCount	100.0	70
 matched/00bb30ff_Obj_QueryAndStoreResults.cpp	9205c73658a0	00bb30ff	Obj_QueryAndStoreResults	100.0	131
 matched/00bb3182_Wrap_LookupBoolChecked.cpp	380fe857f25c	00bb3182	Wrap_LookupBoolChecked	100.0	47
-matched/00bb31b6_Thunk_GlobalResetOnce.cpp	973c769fc639	00bb31b6	Thunk_GlobalResetOnce	36.4	11
+matched/00bb31b6_Thunk_GlobalResetOnce.cpp	483154a54d26	00bb31b6	Thunk_GlobalResetOnce	90.9	11
 matched/00bb31c0_Hdr_ValidateVersion.cpp	be2da7896e96	00bb31c0	Hdr_ValidateVersion	100.0	129
 matched/00bb325b_Lib_VerifyVersion_00bb325b.cpp	903eee2ee5d1	00bb325b	Lib_VerifyVersion_00bb325b	100.0	122
 matched/00bb32d5_Obj_ResetStateAndCallbacks.cpp	860a3e918080	00bb32d5	Obj_ResetStateAndCallbacks	100.0	102
