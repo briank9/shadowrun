@@ -1628,3 +1628,9 @@ Round 7 (I01-I80, 250 more + 1 upgrade). Lessons:
 - Dtor of `D : B1, B2`: a B2 vptr store appears only if B2 has a user inline dtor.
 - `{0, 0x80000000}` store pairs are member structs with inline ctors.
 - VS2005 vector::erase(first,last) calls a 3-arg copy only when the element has a user operator=.
+Round 8 (J01-J32, retry of old unmatched clusters with /O1 /Gy; 17 new). Lessons:
+- /O1 /Gy gives Wwise inc/dec and `call dword ptr [reg+N]`, but also its own size forms (`and [x],0`, `push [esp+N]`,
+  `push imm; pop`, ebp frames). Wwise functions that mix /O2 forms with inc/dec still match under neither: likely a
+  different compiler build for Wwise. Try /O1 /Gy once; do not sink time into flag sweeps.
+- Wwise placement-new factory with an out-of-line ctor: `p = pool->Malloc(n); if (p) return new (p) D(); return 0;` /O1 /Gy.
+- Havok float setter whose overwritten float store survives: `_ReadWriteBarrier()` between, no /arch:SSE2.

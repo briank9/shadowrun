@@ -341,6 +341,24 @@ The next 80 groups (matched/scratch/clusters_top7.tsv, ids I01-I80, 3-5 members 
   I65/I71 (`inc`/`dec` reg), I37 (bitfield insert: original loads the arg before the field; plain, manual and
   volatile forms tried), I40/I51/I68 (`call dword ptr [reg+N]`, D17), I45 (`push esi` for the second field, H55).
   I52 (stdcall `if (G(a, b, &b)) *out = b;`: original loads b before a, 7 forms tried; members differ in shape).
+The retry round (matched/scratch/clusters_retry8.tsv, ids J01-J32 = still-unmatched members of older clusters, column 5
+= the old id; Dec 17 run: 17 written, 17 MATCH):
+  J18  (H42) Havok shape-key iterator step `o->shape = t->shapes[type];` + one of three advance forms (key += 0x2000
+       below the end key / follow a non-null link / step unless node->last), return 1/0. Default flags.
+  J19  (H34) Havok record ctor: `type = K; a = s.a; b = s.b; c = s.c;` then per-type fields in asm store order
+       (five layouts, matched by exact byte patterns).
+  J27  (I40) Wwise `p = pool->Malloc(n); if (p) return new (p) D(); return 0;` with D() out of line: `// FLAGS: /O1 /Gy`
+       gives the `call dword ptr [eax]` + tail jmp exactly.
+  J32  (E12) Havok float setters without /arch:SSE2 (`// FLAGS: /O2 /Gy /EHsc`): 3 floats + fldz; two rows + w
+       overwrite (dead b[3] store kept by _ReadWriteBarrier); copy + int + `f[0] += <double from .rdata>` + low byte.
+  Not matched (the Wwise /O2-with-inc/dec compiler): /O1 /Gy gives inc/dec and `call [reg+N]`, but also its other
+  size shapes (`and [x],0`, `push [esp+N]`, `push 2; pop eax`, ebp frames), while these originals mix /O2 shapes
+  (`mov [x],0`, `mov edx,[esp+N]; push edx`, separate load/inc/store) with inc/dec - no VS2005 flag set gives both
+  (28 flag sets incl. /Os /Og /Ot /G5-/G7 /GB tried on J03/J10). So J01-J04, J06-J10, J14-J17, J20-J26, J30, J31 stay
+  open. J13 (G47 Malloc + inline InitializeCriticalSection ctor) reaches 95.7% under /O1: only `lea eax` vs the
+  original `lea ecx` for &cs (Tn/member-lock/return-form variants did not move it). J31 (H58) needs both member
+  loads in order: volatile members give the order but swap eax/edx. J05 = `sub ecx,N; jmp` compiler thunks (nothing
+  to write). J11/J12 (G11/G27 s_next++ scheduling) and J29 (I52 arg load order) not retried successfully.
   --out-dir <dir> --include-partial: regenerate members whose matched file is not `// STATUS: MATCH` into <dir>
        (check_many it, then copy only MATCH results over the partials).
 """
@@ -387,7 +405,7 @@ def fixed(b, pattern):
 def members(cid):
     tsv = {'C': 'clusters_top.tsv', 'D': 'clusters_top2.tsv', 'E': 'clusters_top3.tsv',
            'F': 'clusters_top4.tsv', 'G': 'clusters_top5.tsv', 'H': 'clusters_top6.tsv',
-           'I': 'clusters_top7.tsv'}[cid[0]]  # D-I: next groups
+           'I': 'clusters_top7.tsv', 'J': 'clusters_retry8.tsv'}[cid[0]]  # D-J: next groups
     for r in csv.reader(open(os.path.join(ROOT, 'matched/scratch', tsv)), delimiter='\t'):
         if r[0] == cid:
             return r[2].split()
@@ -6307,6 +6325,178 @@ void X::Push(E* e) {{ e->f = 0; arr[--n] = e; }}
 
 GENS_I = {f'I{i:02d}': globals().get(f'gen_I{i:02d}', gen_none) for i in range(1, 81)}
 GENS.update(GENS_I)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Round 8 (J01-J32, matched/scratch/clusters_retry8.tsv: retries of earlier unmatched groups)
+
+def exe_double(va):
+    p = pe()
+    return struct.unpack_from('<d', p.data, p.rva_to_off(va - 0x400000))[0]
+
+
+def gen_J18(a):
+    """Havok shape-key iterator step: `o->shape = t->shapes[type]` then one of three advance forms"""
+    b = fbytes(a)
+    head = '0fb74102 8b542404 8b12 8b0482 8b542408 894204 '
+    m = grab(b, head + '8b41{c:b} 0500200000 3b41{e:b} 730e 8941{c2:b} 894214 b801000000c20800 33c0c20800')
+    if m is not None:
+        if m['c'] != m['c2'] or m['e'] != m['c'] + 4 or m['c'] < 4 or m['c'] % 4: return None
+        mem = f'int pad4[{(m["c"] - 4) // 4}]; unsigned cur; unsigned end;'
+        body = ('    unsigned n = cur + 0x2000;\n'
+                '    if (n < end) { cur = n; o->key = n; return 1; }\n    return 0;')
+        what = 'key += 0x2000 while below the end key'
+    else:
+        m = grab(b, head + '8b41{c:b} 833800 740d 8b00 8941{c2:b} b801000000c20800 33c0c20800')
+        if m is not None:
+            if m['c'] != m['c2'] or m['c'] < 4 or m['c'] % 4: return None
+            mem = f'int pad4[{(m["c"] - 4) // 4}]; Node** cur;'
+            body = '    if (*cur) { cur = (Node**)*cur; return 1; }\n    return 0;'
+            what = 'follow the link while it is not null'
+        else:
+            m = grab(b, head + '8b41{c:b} 8078{f:b}00 750d 8b00 8941{c2:b} b801000000c20800 33c0c20800')
+            if m is None or m['c'] != m['c2'] or m['c'] < 4 or m['c'] % 4 or m['f'] < 4: return None
+            mem = f'int pad4[{(m["c"] - 4) // 4}]; Node* cur;'
+            body = '    if (!cur->last) { cur = cur->next; return 1; }\n    return 0;'
+            what = 'step to the next node unless the current one is the last'
+    flag_off = m.get('f', 0x1c)
+    return f'''// STATUS: MATCH (gen_clusters: J18)
+// Havok shape-key iterator step: output shape = table[type], then {what}; returns 1/0.
+struct Tbl {{ void** shapes; }};
+struct Out {{ int pad0; void* shape; int pad8[3]; unsigned key; }};
+struct Node {{ Node* next; char pad4[0x{flag_off - 4:x}]; char last; }};
+struct It {{ short pad0; unsigned short type; {mem}
+    int Next(Tbl* t, Out* o); }};
+
+// FUNCTION: {a}
+int It::Next(Tbl* t, Out* o)
+{{
+    o->shape = t->shapes[type];
+{body}
+}}
+'''
+
+
+def gen_J19(a):
+    """Havok shape-key/collision record ctor: type word, header copy (short, int, int) from a source record, then
+    per-type fields from a second object (one of five layouts)."""
+    b = fbytes(a)
+    head = '8bc1 8b4c2404 66c700{k:w} 668b5102 66895002 8b5104 895004 '
+    forms = [
+        ('8b4908 894808 8b4c240c 8b5140 895014 8a494c 8b542408 884818 895010 c20c00',
+         'int pad; int f10; int f14; char f18;', 'const Src& s, int v, const P* p',
+         'f14 = p->f40; f18 = p->f4c; f10 = v;'),
+        ('8b4908 894808 8b4c2408 8b5120 895010 8b4924 894814 c20800',
+         'int pad; int f10; int f14;', 'const Src& s, const P* p', 'f10 = p->f20; f14 = p->f24;'),
+        ('8b4908 8b542408 894808 8b4a6c 89481c 33c9 894810 894818 c20800',
+         'int pad; int f10; int f14; int f18; int f1c;', 'const Src& s, const P* p',
+         'f1c = p->f6c; f10 = 0; f18 = 0;'),
+        ('8b5108 895008 8b542408 8b526c 89501c 8b4918 83c101 894810 c7401800000000 c20800',
+         'int pad; int f10; int f14; int f18; int f1c;', 'const Src& s, const P* p',
+         'f1c = p->f6c; f10 = s.d18 + 1; f18 = 0;'),
+        ('8b5108 895008 8b542408 56 8b7220 897010 8b5224 895014 8b4910 894818 c6401c00 5e c20800',
+         'int pad; int f10; int f14; int f18; char f1c;', 'const Src& s, const P* p',
+         'f10 = p->f20; f14 = p->f24; f18 = s.d10; f1c = 0;'),
+    ]
+    for tail, mem, sig, stm in forms:
+        m = grab(b, head + tail)
+        if m is not None: break
+    else:
+        return None
+    return f'''// STATUS: MATCH (gen_clusters: J19)
+// Havok record ctor: type = {m['k']}, header (short, int, int) copied from the source record, then per-type fields.
+struct Src {{ short type; short a; int b; int c; int pad; int d10; int pad14; int d18; }};
+struct P {{ int pad[8]; int f20; int f24; int pad28[6]; int f40; int pad44[2]; char f4c; char pad4d[0x1f]; int f6c; }};
+struct D {{ short type; short a; int b; int c; {mem}
+    D({sig}); }};
+
+// FUNCTION: {a}
+D::D({sig})
+{{
+    type = {m['k']}; a = s.a; b = s.b; c = s.c;
+    {stm}
+}}
+'''
+
+
+def gen_J27(a):
+    """Wwise placement-new factory with an out-of-line ctor: /O1 gives `call dword ptr [eax]` and the tail jmp"""
+    m = grab(fbytes(a), '8b4c2404 8b01 68{n:d} ff10 85c0 7407 8bc8 e9{t:x} 33c0c3')
+    if m is None or m['n'] % 4 or not 4 <= m['n'] < 0x10000: return None
+    return f'''// STATUS: MATCH (gen_clusters: J27)
+// FLAGS: /O1 /Gy
+// Wwise factory `p = pool->Malloc(0x{m['n']:x}); if (p) return new (p) D(); return 0;` (ctor out of line -> tail jmp).
+struct IAlloc {{ virtual void* Malloc(unsigned n); }};
+inline void* operator new(unsigned, void* p) {{ return p; }}
+struct D {{ int pad[0x{m['n'] // 4:x}]; D(); }};
+
+// FUNCTION: {a}
+D* Create_{a}(IAlloc* a)
+{{
+    void* p = a->Malloc(0x{m['n']:x});
+    if (p) return new (p) D();
+    return 0;
+}}
+'''
+
+
+def gen_J32(a):
+    """Havok float vector setters (x87 copies, built without /arch:SSE2)"""
+    b = fbytes(a)
+    cp3 = '8b442404 d900d919 d94004d95904 d94008d95908 '
+    if fixed(b, cp3 + 'd9ee d9590c c20400'):
+        return f'''// STATUS: MATCH (gen_clusters: J32)
+// FLAGS: /O2 /Gy /EHsc
+// hkVector4-style set from a 3-float source, w = 0 (plain float copies are x87 fld/fstp; fldz for the zero).
+struct Src {{ float f[3]; }};
+struct V {{ float f[4]; void Set(const Src& o); }};
+
+// FUNCTION: {a}
+void V::Set(const Src& o) {{ f[0] = o.f[0]; f[1] = o.f[1]; f[2] = o.f[2]; f[3] = 0.0f; }}
+'''
+    cp4 = cp3 + 'd9400c 8b442408 d9590c '
+    if fixed(b, cp4 + 'd900d95910 d94004d95914 d94008d95918 d9400cd9591c d944240cd9591c c20c00'):
+        return f'''// STATUS: MATCH (gen_clusters: J32)
+// FLAGS: /O2 /Gy /EHsc
+// two hkVector4 rows copied, then b.w overwritten by a float arg; _ReadWriteBarrier keeps the dead b[3] store
+// (a dead x87 store survives only with the barrier, see INSTRUCTIONS round 4).
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+struct V4 {{ float f[4]; }};
+struct M {{ float a[4]; float b[4]; void Set(const V4& x, const V4& y, float w); }};
+
+// FUNCTION: {a}
+void M::Set(const V4& x, const V4& y, float w)
+{{
+    a[0] = x.f[0]; a[1] = x.f[1]; a[2] = x.f[2]; a[3] = x.f[3];
+    b[0] = y.f[0]; b[1] = y.f[1]; b[2] = y.f[2]; b[3] = y.f[3];
+    _ReadWriteBarrier();
+    b[3] = w;
+}}
+'''
+    m = grab(b, cp4 + '894110 d901 dc05{c:x} d919 c601{t:b} c20800')
+    if m is not None:
+        k = exe_double(m['c'])
+        return f'''// STATUS: MATCH (gen_clusters: J32)
+// FLAGS: /O2 /Gy /EHsc
+// hkVector4 copy + int, then x nudged by a double constant ({k!r}) and the low byte overwritten with 0x{m['t']:x}.
+struct V4 {{ float f[4]; }};
+struct S {{ float f[4]; int i; void Set(const V4& x, int v); }};
+
+// FUNCTION: {a}
+void S::Set(const V4& x, int v)
+{{
+    f[0] = x.f[0]; f[1] = x.f[1]; f[2] = x.f[2]; f[3] = x.f[3];
+    i = v;
+    f[0] = (float)(f[0] + {k!r});
+    *(unsigned char*)this = 0x{m['t']:x};
+}}
+'''
+    return None
+
+
+GENS_J = {f'J{i:02d}': globals().get(f'gen_J{i:02d}', gen_none) for i in range(1, 33)}
+GENS.update(GENS_J)
 
 
 
