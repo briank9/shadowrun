@@ -1,0 +1,5 @@
+004310d0	100.0	0	1	default	forwards (this,v) to stdcall MemoryMgr::DestroyPool-like callee
+004386c0	100.0	0	1	default	already matched; re-verified with check.py, no change
+00438760	100.0	0	1	default	already matched; re-verified with check.py, no change
+00438780	100.0	0	1	default	already matched; re-verified with check.py, no change
+00439230	100.0	0	1	default	already matched; re-verified with check.py, no change

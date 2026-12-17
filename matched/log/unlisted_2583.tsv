@@ -1,0 +1,5 @@
+009b2ef0	100.0	0	0		already matched (automatch), check.py MATCH
+009b46a0	100.0	0	0		already matched (automatch), check.py MATCH
+009b4820	100.0	0	0		already matched (automatch), check.py MATCH
+009b5e80	80.0	120	13		partial: zero-test of [ecx] as bool; volatile load gives right shape, original uses edx for the loaded value and ours ecx; x?x:x, int/bool/char forms all tried
+009b5f00	100.0	0	0		already matched (automatch), check.py MATCH

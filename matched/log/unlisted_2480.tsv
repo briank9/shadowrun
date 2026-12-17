@@ -1,0 +1,5 @@
+00a5a7e0	100.0	0	0		already matched (automatch), check.py MATCH
+00a5b550	100.0	0	0		already matched (automatch), check.py MATCH
+00a5b800	100.0	0	0		already matched (automatch), check.py MATCH
+00a5b840	100.0	60	4		static register-ABI callee (cl and eax args) with caller in same file
+00a5bb80	100.0	0	0		already matched (automatch), check.py MATCH

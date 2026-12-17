@@ -1,0 +1,5 @@
+00984cd0	100.0	0	0		already matched, check.py MATCH
+00989192	100.0	0	0		already matched, check.py MATCH
+0098bf10	81.8	240	14		partial: zero-test of [ecx+0xc]; original loads into edx, ours into ecx; volatile read gives shape, register not fixed (x?x:x, base ptr, const this alias tried)
+0098d950	100.0	0	0		already matched, check.py MATCH
+0098da00	100.0	0	0		already matched, check.py MATCH

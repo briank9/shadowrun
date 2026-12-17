@@ -1,0 +1,5 @@
+009a1fa0	100.0	60	1		new from scratch: word != 0 bool return (struct pad 0x18)
+009a3060	100.0	0	0		already matched (automatch), check.py MATCH
+009a6a60	100.0	0	0		already matched (automatch), check.py MATCH
+009a7c70	100.0	0	0		already matched (automatch), check.py MATCH
+009a7eb0	100.0	0	0		already matched (automatch), check.py MATCH

@@ -1,0 +1,5 @@
+00a67210	100.0	0	1	/O2 /Gy	new: thiscall this->f[i] = 0.0f (x87 fldz/fstp)
+00a6b2f0	100.0	0	0	default	pre-existing MATCH, re-verified
+00a6b300	100.0	0	0	default	pre-existing MATCH, re-verified
+00a6b940	100.0	0	0	default	pre-existing MATCH, re-verified
+00a6b950	100.0	0	0	default	pre-existing MATCH, re-verified

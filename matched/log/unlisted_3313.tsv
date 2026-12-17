@@ -1,0 +1,5 @@
+00a69df0	100.0	0	1	default	float member copy via fld/fstp, src pointer arg
+00a6a0a0	100.0	0	1	default	already matched; re-verified with check.py, no change
+00a6a8b0	100.0	0	1	default	already matched; re-verified with check.py, no change
+00a6b450	100.0	0	1	default	already matched; re-verified with check.py, no change
+00a6bc40	100.0	0	1	default	already matched; re-verified with check.py, no change

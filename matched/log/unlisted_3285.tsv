@@ -1,0 +1,5 @@
+00999ed0	100.0	0	1	default	already matched by automatch (00999ed0_Wwise_FUN_00999ed0.cpp); verified with check.py
+0099a0c0	100.0	0	1	default	already matched by automatch (0099a0c0_Wwise_FUN_0099a0c0.cpp); verified with check.py
+0099a640	100.0	0	1	default	already matched by automatch (0099a640_Wwise_FUN_0099a640.cpp); verified with check.py
+0099a650	100.0	0	1	/O1 /Gy	written from scratch (no file before); matched first compiles
+0099aaa0	100.0	0	1	default	already matched by automatch (0099aaa0_Wwise_FUN_0099aaa0.cpp); verified with check.py

@@ -1,0 +1,5 @@
+00812b40	100.0	0	1	default	already matched by automatch (00812b40_FUN_00812b40.cpp); verified with check.py
+00819dd0	7.7	0	1	default	partial: frame/shape of bool-return via xor ecx + sete cl not reproduced; best variant int r=0; if(v==6) r=1 with v=f_0
+008231e0	100.0	0	1	default	already matched by automatch (008231e0_FUN_008231e0.cpp); verified with check.py
+008231f0	100.0	0	1	default	already matched by automatch (008231f0_FUN_008231f0.cpp); verified with check.py
+00825b50	100.0	0	1	default	already matched by automatch (00825b50_FUN_00825b50.cpp); verified with check.py

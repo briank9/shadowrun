@@ -1,0 +1,5 @@
+00aaa250	100.0	0	0		already matched (automatch), check.py MATCH
+00aaa270	100.0	0	0		already matched (automatch), check.py MATCH
+00aaa5a0	100.0	10	1		lea of int* base + 4*index (copy of 00a8dbe0 shape)
+00aaab50	100.0	0	0		already matched (automatch), check.py MATCH
+00aaab60	100.0	0	0		already matched (automatch), check.py MATCH

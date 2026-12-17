@@ -1,0 +1,5 @@
+0098d350	100.0	20	2		mov ecx,imm; jmp: member call on a global object, tail-jumped
+0098f920	100.0	0	0		already matched (automatch), check.py MATCH
+00992750	100.0	0	0		already matched (automatch), check.py MATCH
+00995e70	100.0	0	0		already matched (automatch), check.py MATCH
+00996950	100.0	0	0		already matched (automatch), check.py MATCH

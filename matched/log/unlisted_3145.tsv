@@ -1,0 +1,5 @@
+00a98780	100.0	0	0	default	already matched (file on disk, re-checked)
+00aa42f0	75.0	0	12	default	partial: original uses cl for the byte and eax for the out pointer; ours al/ecx (tried 10 variants: pointer local, unsigned/signed/bool types, volatile)
+00aaa280	100.0	0	0	default	already matched (file on disk, re-checked)
+00aaa330	100.0	0	0	default	already matched (file on disk, re-checked)
+00aaa3a0	100.0	0	0	default	already matched (file on disk, re-checked)

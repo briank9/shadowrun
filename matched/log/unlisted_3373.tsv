@@ -1,0 +1,5 @@
+004bb930	100.0	0	1	default	a*x+b with fields at +0x3c and +0x24
+004bcf50	100.0	0	1	default	already matched; re-verified with check.py, no change
+004bd0e0	100.0	0	1	default	already matched; re-verified with check.py, no change
+004ca1f0	100.0	0	1	default	already matched; re-verified with check.py, no change
+004cc3f0	100.0	0	1	default	already matched; re-verified with check.py, no change

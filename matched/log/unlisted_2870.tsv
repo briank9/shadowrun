@@ -1,0 +1,5 @@
+009e14e0	100.0	0	0	default	pre-existing MATCH, re-verified
+009f5600	100.0	0	0	default	pre-existing MATCH, re-verified
+009f6c40	100.0	0	0	default	pre-existing MATCH, re-verified
+00a11010	100.0	0	0	default	pre-existing MATCH, re-verified
+00a11230	0.0	0	3	/O2 /Gy	no file: x87 fldlg2/fyl2x = log10; VS2005 C log10 calls __CIlog10, not this sequence

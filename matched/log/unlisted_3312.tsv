@@ -1,0 +1,5 @@
+00a65560	100.0	0	1	default	already matched; re-verified with check.py, no change
+00a67200	0.0	0	38	default + /QIfist tried	NOT MATCHED: original is x87 fistp dword (round-to-nearest) into a dword temp; /QIfist gives fistp qword; ~30 compiles, budget exceeded
+00a67560	100.0	0	1	default	already matched; re-verified with check.py, no change
+00a68a10	100.0	0	1	default	already matched; re-verified with check.py, no change
+00a69280	100.0	0	1	default	already matched; re-verified with check.py, no change

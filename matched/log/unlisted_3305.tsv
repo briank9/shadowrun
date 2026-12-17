@@ -1,0 +1,5 @@
+00a40820	100.0	0	1	default	already matched by automatch (00a40820_Havok_FUN_00a40820.cpp); verified with check.py
+00a41b60	100.0	0	1	default	already matched by automatch (00a41b60_Havok_FUN_00a41b60.cpp); verified with check.py
+00a4a080	100.0	0	1	default	already matched by automatch (00a4a080_Havok_FUN_00a4a080.cpp); verified with check.py
+00a4afc0	100.0	0	1	default	written from scratch (no file before); matched first compiles
+00a51170	100.0	0	1	default	already matched by automatch (00a51170_Havok_FUN_00a51170.cpp); verified with check.py

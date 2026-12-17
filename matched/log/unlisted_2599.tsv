@@ -1,0 +1,5 @@
+00aa4060	100.0	0	0		already matched (automatch), check.py MATCH
+00aa4130	100.0	0	0		already matched (automatch), check.py MATCH
+00aa41d0	100.0	0	0		already matched (automatch), check.py MATCH
+00aa4300	100.0	0	0		already matched (automatch), check.py MATCH
+00aa4450	100.0	30	1		new: vcall tail jmp through member ptr, slot 4 (return f_8->vf4())

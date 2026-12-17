@@ -1,0 +1,5 @@
+00843750	100.0	0	1	default	already matched by automatch (00843750_FUN_00843750.cpp); verified with check.py
+00843b60	100.0	0	1	default	written from scratch (no file before); matched first compiles
+00844b20	100.0	0	1	default	already matched by automatch (00844b20_FUN_00844b20.cpp); verified with check.py
+00845220	100.0	0	1	default	already matched by automatch (00845220_FUN_00845220.cpp); verified with check.py
+00845420	100.0	0	1	default	already matched by automatch (00845420_FUN_00845420.cpp); verified with check.py

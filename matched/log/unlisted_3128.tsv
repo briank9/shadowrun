@@ -1,0 +1,5 @@
+009ba380	100.0	0	0	default	pre-existing MATCH, re-verified
+009ba390	100.0	0	0	default	pre-existing MATCH, re-verified
+009bf2f0	83.3	0	12	default	partial: field load lands in ecx, original uses edx; x?x:x shifts, /O1 and pointer forms tried
+009bff50	100.0	0	0	default	pre-existing MATCH, re-verified
+009bff60	100.0	0	0	default	pre-existing MATCH, re-verified

@@ -1,0 +1,5 @@
+00a86410	100.0	0	0		already matched (automatch), check.py MATCH
+00a86430	100.0	0	0		already matched (automatch), check.py MATCH
+00a8a6d0	100.0	0	0		already matched (automatch), check.py MATCH
+00a8dbe0	100.0	10	1		lea of int* base + 4*index
+00a91510	100.0	0	0		already matched (automatch), check.py MATCH

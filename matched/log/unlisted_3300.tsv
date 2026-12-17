@@ -1,0 +1,5 @@
+009c8450	100.0	0	1	default	already matched by automatch (009c8450_Wwise_FUN_009c8450.cpp); verified with check.py
+009c8550	100.0	0	1	default	already matched by automatch (009c8550_Wwise_FUN_009c8550.cpp); verified with check.py
+009c8740	100.0	0	1	default	written from scratch (no file before); matched first compiles
+009cafd0	100.0	0	1	default	already matched by automatch (009cafd0_Wwise_FUN_009cafd0.cpp); verified with check.py
+009caff0	100.0	0	1	default	already matched by automatch (009caff0_Wwise_FUN_009caff0.cpp); verified with check.py

@@ -1,0 +1,5 @@
+0063ee70	100.0	0	0	default	already matched (file on disk, re-checked)
+0063f970	100.0	0	0	default	already matched (file on disk, re-checked)
+0063fac0	100.0	0	0	default	already matched (file on disk, re-checked)
+00653a00	100.0	0	1	default	new file: flag byte +4 = 1, zero +0xc and +8
+00658800	100.0	0	0	default	already matched (file on disk, re-checked)

@@ -1,0 +1,5 @@
+00b5d910	100.0	0	0		already matched (automatch), check.py MATCH
+00b64c90	100.0	0	0		already matched (automatch), check.py MATCH
+00b65d60	100.0	0	0		already matched (automatch), check.py MATCH
+00b66590	100.0	0	0		already matched (automatch), check.py MATCH
+00b66790	100.0	20	1		new: copy of 00b256c0 (lea base+count*4-4)

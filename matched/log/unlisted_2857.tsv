@@ -1,0 +1,5 @@
+009aab40	100.0	0	0	default	pre-existing MATCH, re-verified
+009ab270	100.0	0	0	default	pre-existing MATCH, re-verified
+009ab920	100.0	0	4	default	new: unsigned char b=f; b>>=1; b&=1; return b (thiscall, +0xe8)
+009ab9a0	100.0	0	0	default	pre-existing MATCH, re-verified
+009abab0	100.0	0	0	default	pre-existing MATCH, re-verified

@@ -1,0 +1,5 @@
+00a47360	100.0	10	1		this->f & arg, ret 4
+00a492b0	100.0	0	0		already matched (automatch), check.py MATCH
+00a49330	100.0	0	0		already matched (automatch), check.py MATCH
+00a4ae70	100.0	0	0		already matched (automatch), check.py MATCH
+00a4b4e0	100.0	0	0		already matched (automatch), check.py MATCH

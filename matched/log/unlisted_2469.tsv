@@ -1,0 +1,5 @@
+009b37a0	100.0	0	0		already matched (automatch), check.py MATCH
+009b37e0	100.0	0	0		already matched (automatch), check.py MATCH
+009b41e0	100.0	0	0		already matched (automatch), check.py MATCH
+009b6bc0	44.4	120	14		PARTIAL: bool return of dword field != 0 gives cmp not mov/test/setne; tried ptr/short/uchar/local/ifs/flags
+009b9190	100.0	0	0		already matched (automatch), check.py MATCH

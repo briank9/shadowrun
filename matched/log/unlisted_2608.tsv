@@ -1,0 +1,5 @@
+00b1d990	100.0	0	0		already matched (automatch), check.py MATCH
+00b256c0	100.0	25	1		new: int* return base + count - 1 (lea ecx+4*eax-4)
+00b25700	100.0	0	0		already matched (automatch), check.py MATCH
+00b28c70	100.0	0	0		already matched (automatch), check.py MATCH
+00b327d0	100.0	0	0		already matched (automatch), check.py MATCH

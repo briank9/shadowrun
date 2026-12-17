@@ -1,0 +1,5 @@
+00b113a0	100.0	0	0		already matched (automatch), check.py MATCH
+00b15440	100.0	40	3		unsigned char field != 0 (plain bool)
+00b1d7a0	100.0	0	0		already matched (automatch), check.py MATCH
+00b1d7b0	100.0	0	0		already matched (automatch), check.py MATCH
+00b1d810	100.0	0	0		already matched (automatch), check.py MATCH

@@ -1,0 +1,5 @@
+00995e80	100.0	40	2		new: this+0x50 passed to a stdcall dllimport (call through IAT, not a thunk)
+009965f0	100.0	0	0		already matched, check.py MATCH
+009966e0	100.0	0	0		already matched, check.py MATCH
+009967e0	100.0	0	0		already matched, check.py MATCH
+0099aab0	100.0	0	0		already matched, check.py MATCH

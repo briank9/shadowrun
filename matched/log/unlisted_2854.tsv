@@ -1,0 +1,5 @@
+009a1f70	100.0	0	6	default	new: (a ? a : a) + b (lhs join; plain a+b gives eax=b)
+009a2290	100.0	0	0	default	pre-existing MATCH, re-verified
+009a2650	100.0	0	0	default	pre-existing MATCH, re-verified
+009a26c0	100.0	0	0	default	pre-existing MATCH, re-verified
+009a27c0	100.0	0	0	default	pre-existing MATCH, re-verified

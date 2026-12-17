@@ -1,0 +1,5 @@
+009a2a10	100.0	0	0		already matched (automatch), check.py MATCH
+009a2a70	100.0	0	0		already matched (automatch), check.py MATCH
+009a7160	100.0	60	8	/O2 /Gy /EHsc /fp:fast	fild qword / fdiv float: needs /fp:fast to drop the x87 round-trip
+009a72d0	100.0	0	0		already matched (automatch), check.py MATCH
+009abbf0	100.0	0	0		already matched (automatch), check.py MATCH

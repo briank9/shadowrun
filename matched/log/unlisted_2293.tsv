@@ -1,0 +1,5 @@
+00ab3a40	100.0	0	0		already matched (automatch), check.py MATCH
+00ab3f30	100.0	0	0		already matched (automatch), check.py MATCH
+00ab4a50	100.0	0	0		already matched (automatch), check.py MATCH
+00ab5b80	100.0	8	3	/O2 /Gy /EHsc /arch:IA32	x87 fldz+fst/fstp of 0.0 needs IA32 arch (SSE2 gives xorps)
+00ababf0	100.0	0	0		already matched (automatch), check.py MATCH

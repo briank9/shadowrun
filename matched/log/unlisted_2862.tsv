@@ -1,0 +1,5 @@
+009c2ae0	100.0	0	0	default	pre-existing MATCH, re-verified
+009c2c20	100.0	0	0	default	pre-existing MATCH, re-verified
+009c3150	100.0	0	1	default	new: call extern void(); return 1
+009c3180	100.0	0	0	default	pre-existing MATCH, re-verified
+009c3290	100.0	0	0	default	pre-existing MATCH, re-verified
