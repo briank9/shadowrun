@@ -1,6 +1,6 @@
 # Matching progress
 
-_Updated 2026-12-17 10:28 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-17 10:29 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
@@ -64,7 +64,7 @@ Recent pace: **1,720 functions/hour** (at this pace the remaining 8,867 would ta
 
 ## Who is working on what
 
-_As of 2026-12-17 15:28 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-17 15:29 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
@@ -79,18 +79,18 @@ _As of 2026-12-17 15:28 UTC (updated with every claim, renew and batch commit; a
 
 | address | function | bytes |
 |---|---|---:|
-| [007084a0](../matched/007084a0_Array_CopyAssignV4.cpp) | `FUN_007084a0` | 198 |
 | [0072ac40](../matched/0072ac40_Array_CopyAssignV4.cpp) | `FUN_0072ac40` | 198 |
+| [007084a0](../matched/007084a0_Array_CopyAssignV4.cpp) | `FUN_007084a0` | 198 |
 | [004d1950](../matched/004d1950_Array_CopyAssignV4.cpp) | `FUN_004d1950` | 198 |
-| [00511b40](../matched/00511b40_FUN_00511b40.cpp) | `FUN_00511b40` | 184 |
-| [00526ec0](../matched/00526ec0_Plane4_Test.cpp) | `FUN_00526ec0` | 112 |
-| [00837040](../matched/00837040_FUN_00837040.cpp) | `FUN_00837040` | 111 |
 | [006e3550](../matched/006e3550_Vec_Float_PushBack.cpp) | `FUN_006e3550` | 185 |
+| [008e5840](../matched/008e5840_FUN_008e5840.cpp) | `FUN_008e5840` | 118 |
 | [00acda50](../matched/00acda50_Havok_FUN_00acda50.cpp) | `Havok_FUN_00acda50` | 111 |
-| [00727980](../matched/00727980_FUN_00727980.cpp) | `FUN_00727980` | 111 |
-| [008bace0](../matched/008bace0_VI_PushBack_Twin.cpp) | `FUN_008bace0` | 183 |
+| [00526ec0](../matched/00526ec0_Plane4_Test.cpp) | `FUN_00526ec0` | 112 |
 | [0041b480](../matched/0041b480_FUN_0041b480.cpp) | `FUN_0041b480` | 119 |
-| [00b56c60](../matched/00b56c60_Havok_FUN_00b56c60.cpp) | `Havok_FUN_00b56c60` | 111 |
+| [008bace0](../matched/008bace0_VI_PushBack_Twin.cpp) | `FUN_008bace0` | 183 |
+| [00511b40](../matched/00511b40_FUN_00511b40.cpp) | `FUN_00511b40` | 184 |
 | [00802fc0](../matched/00802fc0_FUN_00802fc0.cpp) | `FUN_00802fc0` | 111 |
-| [004047a0](../matched/004047a0_Thread_Entry.cpp) | `FUN_004047a0` | 184 |
+| [004ce680](../matched/004ce680_FUN_004ce680.cpp) | `FUN_004ce680` | 197 |
+| [00b56c60](../matched/00b56c60_Havok_FUN_00b56c60.cpp) | `Havok_FUN_00b56c60` | 111 |
+| [009704f0](../matched/009704f0_WStrMap_FindLowerBound.cpp) | `FUN_009704f0` | 119 |
 | [0059f680](../matched/0059f680_WStrMap_FindLowerBound.cpp) | `FUN_0059f680` | 119 |
