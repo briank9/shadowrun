@@ -1,0 +1,20 @@
+006c9860	100.0	1	1	default	ShapeRenderer::vf17 thiscall void(6) ret 0x18
+006cb000	100.0	1	1	default	HexTubeRenderer::vf13 thiscall void(5) ret 0x14
+006cb010	100.0	1	1	default	HexTubeRenderer::vf15 thiscall void(6) ret 0x18
+006d8040	100.0	1	1	default	HexTubeRenderer::vf0F thiscall void(4) ret 0x10
+006d8050	100.0	1	1	default	ProjectionRenderer::vf10 thiscall void(6) ret 0x18
+006d8060	100.0	1	1	default	LightRenderer::vf13 thiscall void(5) ret 0x14
+006dad80	100.0	1	1	default	Beam::vf10 thiscall void(3) ret 0xc
+006dc290	100.0	1	1	default	Singleton::vf10 thiscall void(3) ret 0xc
+006ec090	100.0	0	1	default	RandomCurve::vf0C thiscall void(2) ret 8
+0070bc40	100.0	1	1	default	srLightManager::vf26 thiscall void(2) ret 8
+0070bc60	100.0	1	1	default	srLightManager::vf28 thiscall void(2) ret 8
+0070c770	100.0	1	1	default	DrawGraphsTask::vf01 bool false (xor al,al; ret)
+0075a2c0	100.0	0	1	default	srGameType::vf85 int 0 (xor eax,eax; ret)
+0075a2d0	100.0	1	1	default	srGameType::vf86 thiscall void(4) ret 0x10
+0075a2f0	100.0	1	1	default	srGameType::vf1E thiscall void(int) ret 4
+0075a380	100.0	0	1	default	srGameType::vf98 bool false (xor al,al; ret)
+0075a3a0	100.0	1	1	default	srGameType::vf9D bool true (mov al,1; ret)
+0075a3b0	100.0	1	1	default	srGameType::vf9F bool false (xor al,al; ret)
+0075a3c0	100.0	0	1	default	srGameType::vfA1 bool false (xor al,al; ret)
+0075a3d0	100.0	1	1	default	srGameType::vfA2 int 0 (xor eax,eax; ret)
