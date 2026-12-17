@@ -1,0 +1,20 @@
+009098f0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already MATCH pair fields 0x180/0x184 zero
+00909910	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already MATCH state 4 and zero float
+00958da0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already MATCH srAIStimulus vf01 float global then tail
+009842e0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already MATCH vf04 forwards to helper
+00984300	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already MATCH vf06 forwards to helper
+00984320	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already MATCH vf0D forwards to helper
+00984750	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already MATCH vptr store, call, tail dtor
+00988c6f	100.0	90	2	/O1 /Gy	MATCH delayhlp CountOfImports while thunk nonzero
+009898a0	0.0	0	0	default	skip hand-written CRT __alloca_probe_16
+009898b6	0.0	0	0	default	skip hand-written CRT __alloca_probe_8
+00b751b5	100.0	0	0	/O1 /Gy	already MATCH release then clear three pointers
+00b75450	100.0	0	0	/O1 /Gy	already MATCH freelist pop else forward
+00b7cdf1	100.0	0	0	/O1 /Gy	already MATCH stdcall forward with trailing 0
+00b8002f	100.0	0	0	/O1 /Gy	already MATCH flag visible test
+00b800b3	100.0	0	0	/O1 /Gy	already MATCH init vec4 and return this
+00b883cf	100.0	0	0	/O1 /Gy	already MATCH vswprintf forwards &c
+00b8ca9c	100.0	240	4	/O1 /Gy	MATCH nested if so both fails share xor eax ret; callee noinline same file keeps ecx
+00b99c03	100.0	0	0	/O1 /Gy	already MATCH truncate shorts
+00b9bdf1	100.0	0	0	/O1 /Gy	already MATCH set or clear bit 0
+00ba7467	100.0	0	0	/O1 /Gy	already MATCH field58 from callee or global

@@ -1,0 +1,20 @@
+00712880	100.0	1	1	default	tag-by-value ctor forward
+00713d90	100.0	1	1	default	forward two args through global
+0073b1b0	100.0	1	1	default	return field by byte flag
+007505d0	100.0	1	1	default	stdcall flush when version is 7
+00752300	100.0	1	1	default	vcall +0x28c with 0 if flag
+00761350	100.0	1	1	default	vcall +0x68 then compare zero
+007a96f0	100.0	1	1	default	true when state is 2 or 3
+007a9740	100.0	1	1	default	or a shifted bit into flags
+007fa330	100.0	1	1	default	first char is s or S
+008043c0	100.0	1	1	default	base vf35 then store byte 1
+008313b0	100.0	80	2	default	stdcall tail vcall +0x270 arg 0
+008313d0	100.0	15	2	default	stdcall tail vcall +0x26c arg 0
+00872f90	100.0	1	1	default	reset substate then zero field
+00887950	100.0	1	1	default	store perf-counter seconds
+00887af0	100.0	1	1	default	mode 2 selects +0x384 else +0x360
+00887b10	100.0	1	1	default	mode 2 selects +0x388 else +0x364
+00887b30	100.0	1	1	default	mode 2 selects +0x390 else +0x36c
+00887b50	100.0	1	1	default	mode 2 selects +0x38c else +0x368
+008d5860	100.0	1	1	default	init then step with field_4
+008da4c0	100.0	40	1	default	void vcall +0x1a4 then tail call
