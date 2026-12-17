@@ -1,11 +1,22 @@
-// FLAGS: /O1 /Gy
-// STATUS: 43.8% partial (see note in log)
-// FUNCTION: 009a2f50
-struct Ref {
-  unsigned v;
-  void Widen(unsigned __int64* out);
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+// FUNCTION: 0x009a2f50
+// STATUS: MATCH
+
+struct Iter {
+    void* cur;
+    void* prev;
+    Iter() {}
 };
 
-void Ref::Widen(unsigned __int64* out) {
-  *out = v;
-}
+struct List {
+    void* first;
+    Iter BeginEx() {
+        Iter it;
+        it.cur = first;
+        it.prev = 0;
+        return it;
+    }
+};
+
+Iter (List::*g_keep)() = &List::BeginEx;
