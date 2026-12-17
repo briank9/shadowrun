@@ -1,0 +1,5 @@
+009d38e0	100.0	1	1	/O2 /Gy (1310)	tail-call jmp [ecx] thunk
+009d3980	100.0	1	1	/O2 /Gy (1310)	tail-call jmp [ecx+4] thunk
+0098b2c0	100.0	1	1	/O2 /Gy (1310)	tail-call thunk jmp 0x9c7ce0
+0098b2e0	100.0	1	1	/O2 /Gy (1310)	tail-call thunk jmp 0x9cb600
+0098b2f0	100.0	1	1	/O2 /Gy (1310)	tail-call thunk jmp 0x9cb670
