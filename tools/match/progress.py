@@ -236,7 +236,7 @@ def write_svg(pf, pb, nf, tf, nb, tb, near=0):
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
          f'aria-label="Shadowrun (2007 PC) decompilation: {pf:.2f}% of functions and {pb:.2f}% of code bytes matched">',
          card_style(H), card_defs(W, H),
-         card_header(W, 'SHADOWRUN (2007 PC) // DECOMPILATION', 'VS2005  ·  BYTE-EXACT  ·  NO INLINE ASM')]
+         card_header(W, 'SHADOWRUN (2007 PC) // DECOMPILATION', 'VS2005 + VS.NET 2003  ·  BYTE-EXACT  ·  NO INLINE ASM')]
     # live tag
     o.append(f'<circle cx="{W - 345}" cy="41" r="3.5" fill="{C["lime"]}"/><circle class="pulse" cx="{W - 345}" cy="41" r="3.5" fill="{C["lime"]}"/>')
     # two big meters
@@ -296,15 +296,15 @@ def write_readme(pf, pb, nf, tf, nb, tb, near):
     start, end = '<!-- PROGRESS:START -->', '<!-- PROGRESS:END -->'
     filled = round(pb / 5)
     badges = ' '.join([badge('functions', f'{pf:.2f}%', '8eb5de'), badge('code bytes', f'{pb:.2f}%', 'e0662a'),
-                       badge('near', f'{near:,} at 90-99.9%', 'f0a83a'), badge('compiler', 'VS2005 cl.exe', '828cb4'),
+                       badge('near', f'{near:,} at 90-99.9%', 'f0a83a'), badge('compilers', 'VS2005 + VS.NET 2003', '828cb4'),
                        badge('match', '100% or nothing', '5cc24a')])
     block = (f'{start}\n<p align="center"><a href="docs/PROGRESS.md"><img src="docs/progress.svg?v={nf}" width="880" '
              f'alt="{pf:.2f}% of functions and {pb:.2f}% of code bytes matched"></a></p>\n\n'
              f'<p align="center">{badges}</p>\n\n'
              f'<p align="center"><code>{"█" * filled}{"░" * (20 - filled)}</code> <b>{pb:.2f}%</b> of code bytes '
-             f'({nf:,} / {tf:,} functions = {pf:.2f}%) byte-identical with VS2005. '
+             f'({nf:,} / {tf:,} functions = {pf:.2f}%) byte-identical with the original compilers. '
              f'{near:,} more within 90-99.9%.<br>\n'
-             f'<sub>Code = all functions of the exe, including the Havok and Wwise libraries, except compiler-generated exception funclets and linker stubs. '
+             f'<sub>Code = all functions of the exe, including the Havok and Wwise libraries (Wwise was built with VS .NET 2003), except compiler-generated exception funclets and linker stubs. '
              f'Updated by <code>python3 -I tools/match/progress.py</code> on every commit.</sub></p>\n{end}')
     txt = open(README).read()
     if start in txt:

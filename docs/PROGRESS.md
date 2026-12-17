@@ -1,6 +1,6 @@
 # Matching progress
 
-_Updated 2026-12-17 13:17 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-17 13:22 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
@@ -64,7 +64,7 @@ Recent pace: **1,778 functions/hour** (at this pace the remaining 8,483 would ta
 
 ## Who is working on what
 
-_As of 2026-12-17 18:18 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-17 18:23 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
@@ -79,18 +79,18 @@ _As of 2026-12-17 18:18 UTC (updated with every claim, renew and batch commit; a
 
 | address | function | bytes |
 |---|---|---:|
-| [0099e970](../matched/0099e970_Counter_IncrementByte0x30.cpp) | `Wwise::Counter_IncrementByte0x30` | 10 |
-| [0099f3b0](../matched/0099f3b0_Obj_IncrementByte3A.cpp) | `Wwise::Obj_IncrementByte3A` | 10 |
 | [009ce560](../matched/009ce560_SetFlagOne4B.cpp) | `Wwise::SetFlagOne4B` | 9 |
-| [009aadb0](../matched/009aadb0_Obj_GetFieldBits0x20.cpp) | `Wwise::Obj_GetFieldBits0x20` | 10 |
 | [009d39f0](../matched/009d39f0_Obj_ZeroFields10And14.cpp) | `Wwise::Obj_ZeroFields10And14` | 9 |
+| [0099e970](../matched/0099e970_Counter_IncrementByte0x30.cpp) | `Wwise::Counter_IncrementByte0x30` | 10 |
 | [009ce590](../matched/009ce590_Unk_SetStateField4To1.cpp) | `Wwise::Unk_SetStateField4To1` | 9 |
 | [009aad00](../matched/009aad00_GetFieldBits0x20.cpp) | `Wwise::GetFieldBits0x20` | 10 |
+| [009aadb0](../matched/009aadb0_Obj_GetFieldBits0x20.cpp) | `Wwise::Obj_GetFieldBits0x20` | 10 |
 | [009aae60](../matched/009aae60_Obj_GetFieldNibble20.cpp) | `Wwise::Obj_GetFieldNibble20` | 10 |
-| [009c5810](../matched/009c5810_Obj_InitVtblZeroThree.cpp) | `Wwise::Obj_InitVtblZeroThree` | 20 |
-| [009b9db0](../matched/009b9db0_Flags_ToggleBit1.cpp) | `Wwise::Flags_ToggleBit1` | 21 |
-| [00996560](../matched/00996560_Id_AllocNextTagged.cpp) | `Wwise::Id_AllocNextTagged` | 21 |
-| [00996540](../matched/00996540_NextIdWithHighBit.cpp) | `Wwise::NextIdWithHighBit` | 21 |
-| [00a0f000](../matched/00a0f000_Wwise_FUN_00a0f000.cpp) | `Wwise_FUN_00a0f000` | 19 |
-| [009a8b60](../matched/009a8b60_Stream_RewindCursor.cpp) | `Wwise::Stream_RewindCursor` | 20 |
+| [0099f3b0](../matched/0099f3b0_Obj_IncrementByte3A.cpp) | `Wwise::Obj_IncrementByte3A` | 10 |
 | [009b9dd0](../matched/009b9dd0_Flags_SetBit0.cpp) | `Wwise::Flags_SetBit0` | 20 |
+| [00996540](../matched/00996540_NextIdWithHighBit.cpp) | `Wwise::NextIdWithHighBit` | 21 |
+| [0099f410](../matched/0099f410_Class_PromoteStateThreeToFour.cpp) | `Wwise::Class_PromoteStateThreeToFour` | 20 |
+| [009b9db0](../matched/009b9db0_Flags_ToggleBit1.cpp) | `Wwise::Flags_ToggleBit1` | 21 |
+| [009a8b60](../matched/009a8b60_Stream_RewindCursor.cpp) | `Wwise::Stream_RewindCursor` | 20 |
+| [009c5a30](../matched/009c5a30_Obj_ResetAndSetVtbl.cpp) | `Wwise::Obj_ResetAndSetVtbl` | 20 |
+| [00996560](../matched/00996560_Id_AllocNextTagged.cpp) | `Wwise::Id_AllocNextTagged` | 21 |

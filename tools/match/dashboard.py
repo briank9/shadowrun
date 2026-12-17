@@ -206,7 +206,7 @@ def main():
 
     out = [f'# Matching progress\n',
            f'_Updated {now:%Y-%m-%d %H:%M} by `tools/match/progress.py`. Every number here is re-verified: each '
-           f'function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._\n',
+           f'function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._\n',
            f'| | done | total | |', '|---|---:|---:|---|',
            f'| **Functions** | {nf:,} | {tf:,} | `{bar(pf)}` {pf:.2f}% |',
            f'| **Code bytes** | {nb:,} | {tb:,} | `{bar(100*nb/tb)}` {100*nb/tb:.2f}% |',
