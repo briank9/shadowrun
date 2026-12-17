@@ -1,0 +1,18 @@
+0058b7f0	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+005bdb60	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+005bdb70	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+005bdd60	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+00632ff0	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+00633290	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+0063d140	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+00669f60	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+0066a710	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+0066a740	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+007506d0	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+0077bc40	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+00802480	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+0090e1f0	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+0093f180	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+00959570	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+00b8098e	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+0079cee0	83.3	76	4	/O2 /Gy (default)	vt[16] stdcall call: ours loads target into ecx, original edx (mov edx,[eax+0x40]; push 0; push 0; call edx). ~40 variants (Tn joins on vt/this/target, extra temps, typed casts, int index, const args) all stay at 83.3 or lower
