@@ -1,0 +1,5 @@
+0099ae70	100.0	0	2	-	pointer pop template: f_4=f_0; f_0=*(void**)f_0; return this
+0099aeb0	100.0	0	1	-	same template as 0099ae70
+0099c4a0	100.0	0	0	-	already matched (auto-matcher)
+0099c4b0	100.0	0	0	-	already matched (auto-matcher)
+0099c620	100.0	0	0	-	already matched (auto-matcher)

@@ -1,0 +1,5 @@
+00a58de0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)
+00a58e30	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)
+00a58e70	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)
+00a597d0	100.0	0	11	/O2 /Gy /EHsc /arch:SSE2	hand: static noinline int F(a,b) switch(a) {1: b+2; 2: 2b+1; default 3b}, caller in same file gives register ABI
+00a5a6d0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)

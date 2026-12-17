@@ -1,0 +1,5 @@
+00a735a0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)
+00a748b0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)
+00a7c1d0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	twin of 00a5e3c0 (same memberwise copy)
+00a8dbf0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)
+00a914a0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)

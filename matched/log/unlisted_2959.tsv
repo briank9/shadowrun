@@ -1,0 +1,5 @@
+00f01529	100.0	0	1	default	existing matched file, verified now
+00401d10	0.0	0	2	default	not matched: vptr store then tail jmp to IAT import (dtor-like); ctor/dtor shapes tried, no file
+004032e0	100.0	0	1	default	existing matched file, verified now
+004042b0	100.0	0	1	default	existing matched file, verified now
+00409660	100.0	0	2	default	written from scratch this session, verified

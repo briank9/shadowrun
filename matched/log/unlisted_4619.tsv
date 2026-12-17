@@ -1,0 +1,5 @@
+004db1f0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)
+004db210	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)
+004db230	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)
+004db520	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)
+004e5540	100.0	0	5	/O2 /Gy /EHsc /arch:SSE2	hand: float atan2(y,x) via <math.h> (calls _CIatan2 with FPU args)

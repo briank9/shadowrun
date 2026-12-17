@@ -1,0 +1,5 @@
+009de290	0.0	0	0	default	compiler thunk (sub ecx,N; jmp), no file
+009de330	0.0	0	0	default	compiler thunk (sub ecx,N; jmp), no file
+009e0a30	100.0	0	1	default	existing matched file, verified now
+00a4ae50	100.0	0	1	default	existing matched file, verified now
+00a4ecd0	100.0	0	2	default	written from scratch this session, verified

@@ -1,0 +1,5 @@
+00a50ca0	75.0	0	6	-	out-byte store: original loads field into cl and out ptr into eax; ours uses al/ecx; partial
+00a51550	0.0	0	0	-	not tried: register-ABI (char in ecx, out pointer in eax), needs a static noinline helper shape; skipped
+00a55a70	100.0	0	0	-	already matched (auto-matcher)
+00a58db0	100.0	0	0	-	already matched (auto-matcher)
+00a58dc0	100.0	0	0	-	already matched (auto-matcher)

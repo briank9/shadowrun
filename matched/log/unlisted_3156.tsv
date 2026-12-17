@@ -1,0 +1,5 @@
+00ad98c0	100.0	0	1	-	return f_8[i] (short index, ret 4)
+00adc5e0	100.0	0	0	-	already matched (auto-matcher)
+00adf6b0	100.0	0	1	-	sub word [ecx+4], ax (ret 4)
+00ae2750	100.0	0	0	-	already matched (auto-matcher)
+00ae2770	100.0	0	0	-	already matched (auto-matcher)

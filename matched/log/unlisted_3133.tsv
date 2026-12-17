@@ -1,0 +1,5 @@
+009da000	100.0	0	0	-	already matched (auto-matcher)
+009daa90	100.0	0	1	-	three dword zero stores at +8,+c,+0x10
+009dae80	16.7	0	5	-	mov eax,1; mov [ecx+0x84],al: ours stores the immediate; bool/unsigned char/volatile/int-temp tried; partial
+009ddde0	100.0	0	0	-	already matched (auto-matcher)
+009dddf0	100.0	0	0	-	already matched (auto-matcher)

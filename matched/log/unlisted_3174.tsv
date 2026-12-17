@@ -1,0 +1,5 @@
+00b895a2	100.0	0	3	/O2 /Gy	x87: FLAGS /O2 /Gy (drop /arch:SSE2) (seconds not timed)
+00b8f13a	100.0	0	0	default	already matched before this session (checked now)
+00b8f14d	100.0	0	0	default	already matched before this session (checked now)
+00b8f1a2	100.0	0	0	default	already matched before this session (checked now)
+00b974ca	30.8	0	40	default	PARTIAL: word byte-swap getter; original uses 16-bit mov ax,[m] + mov ch,al/mov cl,ah; ~40 variants (union, byte array, 16-bit types) none closed the gap (seconds not timed)

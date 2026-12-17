@@ -1,0 +1,5 @@
+008f0f60	100.0	0	9	/O2 /Gy /EHsc /arch:SSE2	hand: CopyTo(Vec3* d) const; "d ? d : d" join loads the destination pointer first
+00946c60	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)
+00946cb0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)
+00946d00	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)
+00946d50	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)

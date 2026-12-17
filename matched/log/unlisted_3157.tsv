@@ -1,0 +1,5 @@
+00af6350	100.0	0	0	-	already matched (auto-matcher)
+00af79e0	100.0	0	0	-	already matched (auto-matcher)
+00af79f0	100.0	0	0	-	already matched (auto-matcher)
+00af9ef0	100.0	0	2	-	return (signed char) table[i]; global array extern, reloc masked
+00af9f00	100.0	0	1	-	same as 00af9ef0 with another table symbol

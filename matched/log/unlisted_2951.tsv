@@ -1,0 +1,5 @@
+00ee3a40	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)
+00ee3a80	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)
+00f01310	100.0	0	9	/O2 /Gy /EHsc /arch:SSE2	hand: ctor stores address of data object 0x00f2011c via volatile store (keeps the ??__E dynamic init)
+00f01320	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	hand: same shape as 00f01310
+00f0132b	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)

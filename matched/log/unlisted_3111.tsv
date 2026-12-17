@@ -1,0 +1,5 @@
+0098fd10	100.0	0	0	-	already matched (auto-matcher, status.tsv)
+0098fd80	0.0	0	15	-	not matched: mov edx,[ecx+0x10]; xor eax,eax; cmp eax,edx; sbb; neg (0 < x as CF); cl 14 would not emit this shape in default or /O1 flags; skip per rule
+0098fe30	100.0	0	0	-	already matched (auto-matcher)
+0098fe40	100.0	0	0	-	already matched (auto-matcher)
+0098fe90	100.0	0	1	-	pointer pop template (matched/0099ae70_Wwise_FUN_0099ae70.cpp family): f_4=f_0; f_0=*f_0; return this

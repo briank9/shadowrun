@@ -1,0 +1,5 @@
+00afc760	100.0	0	18	default	sink 11 variants + 6 signature variants; returns out ptr (retptr form) (seconds not timed)
+00b193f0	100.0	0	1	default	first try (seconds not timed)
+00b1d7f0	100.0	0	0	default	already matched before this session (checked now)
+00b256a0	100.0	0	0	default	already matched before this session (checked now)
+00b256b0	100.0	0	0	default	already matched before this session (checked now)

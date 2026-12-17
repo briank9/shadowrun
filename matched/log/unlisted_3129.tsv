@@ -1,0 +1,5 @@
+009bffc0	100.0	0	14	/O1 /Gy	return !(f_8 - f_4): sub/neg/sbb/inc shape, needs /O1 /Gy
+009c4a20	100.0	0	1	-	f_0 = 0; return 1 (int)
+009c5500	100.0	0	0	-	already matched (auto-matcher)
+009c5510	100.0	0	0	-	already matched (auto-matcher)
+009c55a0	100.0	0	0	-	already matched (auto-matcher)

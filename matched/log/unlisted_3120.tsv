@@ -1,0 +1,5 @@
+009a0960	100.0	0	0	-	already matched (auto-matcher)
+009a1fe0	100.0	0	0	-	already matched (auto-matcher)
+009a1ff0	100.0	0	0	-	already matched (auto-matcher)
+009a2050	100.0	0	6	/O1 /Gy	return !(f_8 - f_4) with inc (not add 1) needs /O1 /Gy; default flags gave add eax,1
+009a2690	0.0	0	0	-	not tried: same xor/cmp/sbb/neg shape as 0098fd80 (mov edx,[ecx+0x10]); skipped per the lesson

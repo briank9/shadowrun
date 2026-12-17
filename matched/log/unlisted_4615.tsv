@@ -1,0 +1,5 @@
+00476400	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)
+00477dd0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)
+00484a70	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)
+0048a590	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)
+0048fb10	100.0	0	3	/O2 /Gy /EHsc /arch:SSE2	hand: Init(v) stores f44, byte +4=0, vptr; returns this (wrapper carries FUNCTION marker)

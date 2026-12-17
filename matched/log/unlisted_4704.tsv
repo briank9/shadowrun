@@ -1,0 +1,5 @@
+009d3000	48.0	0	4	/O2 /Gy /EHsc /arch:SSE2	PARTIAL 48.0: Wwise vcall tail. cl loads slot via edx and calls through eax; original is mov eax,[ecx]; jmp [eax+0x14]. Wwise: not reproduced after 4 tries
+00a3ea00	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)
+00a3ea40	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)
+00a3ea80	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)
+00a418b0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)

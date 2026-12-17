@@ -1,0 +1,5 @@
+00ee491a	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)
+00402ec0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)
+004079d0	100.0	0	5	/O2 /Gy /EHsc /arch:SSE2	hand: Add(unsigned d) returns this; f10+=d; if (f10 > f14) f14=f10
+00409570	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)
+00412810	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	pre-matched by auto-matcher; verified with check.py (MATCH)

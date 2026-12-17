@@ -1,0 +1,5 @@
+00b5d790	100.0	0	0	default	already matched before this session (checked now)
+00b5d900	100.0	0	0	default	already matched before this session (checked now)
+00b645c0	100.0	0	0	default	already matched before this session (checked now)
+00b65d30	100.0	0	1	default	same template as 00afc760 at +0x10 (seconds not timed)
+00b65d50	100.0	0	1	default	same template as 00afc760 at +0x12 (seconds not timed)

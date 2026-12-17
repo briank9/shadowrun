@@ -1,0 +1,5 @@
+00ba009d	100.0	0	0	default	already matched before this session (checked now)
+00ba323a	100.0	0	0	default	already matched before this session (checked now)
+00bab385	100.0	0	0	default	already matched before this session (checked now)
+00bb231a	100.0	0	1	/O1 /Gy	refcount at +4, FLAGS /O1 /Gy (seconds not timed)
+00bb3ca6	100.0	0	2	/O1 /Gy	FLAGS /O1 /Gy (original pushes [esp+8] from memory) (seconds not timed)

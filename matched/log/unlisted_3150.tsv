@@ -1,0 +1,5 @@
+00aaaaa0	100.0	0	0	-	already matched (auto-matcher)
+00aacd10	100.0	0	2	/O2 /Gy	fld const; fstp [this+0x30]; return this (x87, so /arch:SSE2 dropped); const = FLT_EPSILON from rdata 0xf30dc4
+00aadfc0	100.0	0	0	-	already matched (auto-matcher)
+00aae000	100.0	0	0	-	already matched (auto-matcher)
+00aaec70	0.0	0	0	-	not tried: ecx is read as a byte value (sub al,cl) while also the store base; not source-expressible as written; skipped
