@@ -1,25 +1,41 @@
-// STATUS: 51.6% Wwise: original shares the epilogue after the found path with a null-test; ours duplicates it. Wwise cl14 mismatch likely.
-struct WwNode { WwNode* next; unsigned key; unsigned value; };
-struct WwOwner {
-  WwNode* head;
-  unsigned* Grow();
-  void* Get(unsigned key);
+// STATUS: MATCH
+// FUNCTION: 0x009b4f40
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+
+namespace Wwise {
+
+struct WwNode {
+    WwNode* next;
+    unsigned int key;
+    unsigned int value;
 };
 
-// FUNCTION: 009b4f40
-void* WwOwner::Get(unsigned key) {
-  unsigned k = key;
-  WwNode* p = head;
-  void* r;
-  if (p) {
-    do {
-      if (p->key == k) { r = &p->value; goto done; }
-      p = p->next;
-    } while (p);
-  }
-  r = 0;
-  unsigned* n = Grow();
-  if (n) { *n = k; return n + 1; }
-done:
-  return r;
+struct WwOwner {
+    WwNode* head;
+    unsigned int* Grow();
+
+    unsigned int* Exists(unsigned int key) {
+        for (WwNode* p = head; p != 0; p = p->next) {
+            if (p->key == key)
+                return &p->value;
+        }
+        return 0;
+    }
+
+    unsigned int* Wwise_FUN_009b4f40(unsigned int key);
+};
+
+unsigned int* WwOwner::Wwise_FUN_009b4f40(unsigned int key) {
+    unsigned int* p = Exists(key);
+    if (p == 0) {
+        unsigned int* n = Grow();
+        if (n != 0) {
+            *n = key;
+            return n + 1;
+        }
+    }
+    return p;
+}
+
 }
