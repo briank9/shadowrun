@@ -1,4 +1,4 @@
-// STATUS: 99.6% one commutative add (ours add eax,ecx; original add ecx,eax) in the first map-value increment
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 // Havok hkpTypedBroadPhaseDispatcher::removeDuplicates: cancel pairs that appear both in the new and the deleted
 // broadphase pair lists (small lists: n^2 scan, large lists: hkMap<hkUint64,hkUint64> on a stack buffer).
@@ -61,6 +61,7 @@ struct hkpBroadPhaseHandlePair {
 typedef unsigned __int64 hkUint64;
 typedef unsigned long hkUlong;
 
+template<class T> __forceinline T J_(T x){ return x ? x : x; }
 struct hkMapUint64 {
   hkUint64* m_elem;
   int m_numElems;
@@ -73,7 +74,7 @@ struct hkMapUint64 {
   void insert(hkUint64 key, hkUint64 val);             // 0xa4cef0
   void remove(Iterator it);                            // 0xa4d140
   bool isValid(Iterator it) const { return int(hkUlong(it)) <= m_hashMod; }
-  hkUint64& value(Iterator it) { return m_elem[int(hkUlong(it)) + m_hashMod + 1]; }
+  hkUint64& value(Iterator it) { return m_elem[int(hkUlong(it)) + J_(m_hashMod) + 1]; }
 };
 
 static __forceinline void removeDuplicatesSmall(hkArray<hkpBroadPhaseHandlePair>& delPairs,

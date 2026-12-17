@@ -1,4 +1,4 @@
-// STATUS: 99.6% x87 loads y before x in the final horizontal sum, all other instructions match (both 520 bytes)
+// STATUS: MATCH (no-code self-assign knob `sumA.y = sumA.y;` flips the x87 x/y fadd order)
 // FLAGS: /O2 /Gy
 typedef float hkReal;
 
@@ -61,6 +61,7 @@ void Physics_ComputeEffectiveMass(const hkVelocityAccumulator& a, const hkVeloci
     sumA.mul4(a.invMasses);
     sumB.mul4(b.invMasses);
     sumA.add4(sumB);
+    sumA.y = sumA.y;
     hkReal diagonal = sumA.horizontalAdd3() + 1.1920928955078125e-7f;
     jac.angular0.w = factor / diagonal;
 }

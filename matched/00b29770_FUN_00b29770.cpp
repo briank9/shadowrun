@@ -1,4 +1,4 @@
-// STATUS: 99.7% one x87 fmul operand order (n.x*diff.x loads diff first) in the final dot
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
@@ -20,7 +20,7 @@ public:
     const float& operator()(int i) const { return m_quad.v[i]; }
     __forceinline void set(float a, float b, float c, float d) { m_quad.v[0] = a; m_quad.v[1] = b; m_quad.v[2] = c; m_quad.v[3] = d; }
     __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
-        m_quad.v[0] = v1(1) * v2(2) - v1(2) * v2(1);
+        { float& q = m_quad.v[0]; q = v1(1) * v2(2) - v1(2) * v2(1); }
         m_quad.v[1] = v1(2) * v2(0) - v1(0) * v2(2);
         m_quad.v[2] = v2(1) * v1(0) - v2(0) * v1(1);
         m_quad.v[3] = 0.0f;

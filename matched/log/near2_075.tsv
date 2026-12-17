@@ -1,0 +1,3 @@
+00a81400	100.0	232	14	/O2 /Gy	improved from 99.6%: MATCH - function-scope union {lo, distSquared, dist} shared by both timer rdtsc temps (TM_R takes unsigned& lo) + sA declared before sB
+00ac0fb0	100.0	27	2	/O2 /Gy	improved from 99.6%: MATCH - function-scope union {lo, i} shared by both timer rdtsc temps and the loop index (sister fix from 00a81400)
+00a7e9d0	100.0	75	6	/O2 /Gy	improved from 99.6%: MATCH - x87 leaf-form sink: read a.y as c0.v.y (direct through the column param, not the named Quad ref) in the dst.y row

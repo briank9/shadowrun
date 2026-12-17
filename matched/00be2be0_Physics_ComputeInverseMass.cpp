@@ -1,4 +1,4 @@
-// STATUS: 99.6% identity joins J_ on: t0.horizontalAdd3(); left: 1c4 fld dword ptr [esp + 0x28] | da4 fld dword ptr [esp + 0x18]
+// STATUS: MATCH (J_ on t0.horizontalAdd3() + no-code x87 self-assigns t0.y/t1.z before add4, t0.z/t1.y after)
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) hkVector4 {
@@ -46,9 +46,13 @@ struct AngularJacobian {
         t1.setMul4(angular[1], angular[1]);
         t0.mul4(a->invMasses);
         t1.mul4(b->invMasses);
+        t0.y = t0.y;
+        t1.z = t1.z;
         t0.add4(t1);
+        t0.z = t0.z;
+        t1.y = t1.y;
         float s = J_(t0.horizontalAdd3());
-        return float(s + 1.1920929e-07);
+        return float(s + 1.1920928955078125e-7);
     }
 };
 

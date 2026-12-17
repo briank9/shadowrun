@@ -1,4 +1,4 @@
-// STATUS: 99.7% Four bytes differ. x87 loads y before x for both final squared distances. Nonstatic noinline segment helper preserves EDX and cdecl
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 #include <math.h>
 typedef float hkReal;
@@ -109,10 +109,12 @@ int Geom_TriangleSideTest(const hkVector4& p, const hkVector4* tri, const hkVect
     if (sa < sb) {
         hkReal inv = 1.0f / sqrtf(sa);
         result.distance = sa * inv;
+        a.y = a.y; // no-op self-assign: fixes x87 load order of sa
         result.normal.setMul4(inv, a);
     } else {
         hkReal inv = 1.0f / sqrtf(sb);
         result.distance = sb * inv;
+        b.y = b.y;
         result.normal.setMul4(inv, b);
     }
     return 1;
