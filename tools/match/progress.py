@@ -133,9 +133,6 @@ def card_defs(W, H):
     soft-blue corner brackets)"""
     return (
         '<defs>'
-        '<radialGradient id="pipon" cx=".42" cy=".38" r=".62"><stop offset="0" stop-color="#fff1c9"/>'
-        '<stop offset=".35" stop-color="#f6b45a"/><stop offset=".8" stop-color="#d9661f"/><stop offset="1" stop-color="#8a3a12"/></radialGradient>'
-        '<radialGradient id="pipoff" cx=".42" cy=".38" r=".62"><stop offset="0" stop-color="#4a2414"/><stop offset="1" stop-color="#1c0d07"/></radialGradient>'
         f'<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{C["bg1"]}"/>'
         f'<stop offset="1" stop-color="{C["navy"]}"/></linearGradient>'
         f'<radialGradient id="g1" cx="0" cy="0" r="0.9"><stop offset="0" stop-color="#3a4468" stop-opacity=".9"/>'
@@ -184,9 +181,11 @@ def hud_dots(x, y, n=3, col=None):
     col = col or C['amber']
     return ''.join(f'<circle cx="{x}" cy="{y + i * 13}" r="4" fill="{col}" stroke="#7a3a10" stroke-width="1.2"/>' for i in range(n))
 
+_PIPCLIP = [0]
+
 def neon_bar(x, y, w, h, pct, grad=None, shine=True):
     """the game's HUD pip meter, laid on its side: a row of round amber pips on a dark rust rail, lit from the
-    left up to pct (the last lit pip partly bright for the remainder). grad/shine are kept for old callers."""
+    left up to pct, flat fill; the last pip is filled left-to-right by the remainder. grad/shine are kept for old callers."""
     d = h + 2                      # pip diameter
     gap = max(round(d * 0.45), 3)
     n = max(int((w + gap) // (d + gap)), 1)
@@ -199,10 +198,14 @@ def neon_bar(x, y, w, h, pct, grad=None, shine=True):
     for i in range(n):
         cx = x + r + i * step
         f = min(max(lit - i, 0.0), 1.0)
-        out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="url(#pipoff)" stroke="#3a1a0c" stroke-width="1"/>')
-        if f > 0:
-            out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="url(#pipon)" stroke="#f6b26b" '
-                       f'stroke-width=".8" filter="url(#glow)" opacity="{0.25 + 0.75 * f:.2f}"/>')
+        out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="#2a120a" stroke="#4a2414" stroke-width="1"/>')
+        if f >= 0.999:
+            out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="{C["amber"]}"/>')
+        elif f > 0:
+            _PIPCLIP[0] += 1
+            cid = f'pipc{_PIPCLIP[0]}'
+            out.append(f'<clipPath id="{cid}"><rect x="{cx - r:.1f}" y="{cy - r:.1f}" width="{d * f:.1f}" height="{d:.1f}"/></clipPath>'
+                       f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="{C["amber"]}" clip-path="url(#{cid})"/>')
     return ''.join(out)
 
 def load_history():
