@@ -1,0 +1,5 @@
+00b3af40	100.0	0	0	default	pre-existing matched file 00b3af40_Havok_FUN_00b3af40.cpp; Havok
+00b49b10	100.0	0	0	default	pre-existing matched file 00b49b10_Havok_FUN_00b49b10.cpp; Havok; SISTER 004e8df0 100% matched/004e8df0_Class_SetHandle.cpp
+00b74e4b	100.0	60	1	default	new: zero 3 dwords
+00b751aa	100.0	60	1	default	new: zero 3 dwords (twin)
+00b76760	100.0	0	0	default	pre-existing matched file 00b76760_FUN_00b76760.cpp

@@ -1,0 +1,5 @@
+00667ef0	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH
+00669110	100.0	150	6	default	from scratch: thiscall copies this->+0x30/+0x34 into out struct; needs both loads before stores and out pointer join (out ? out : out)
+00669230	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH
+0066a370	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH
+0066a390	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH

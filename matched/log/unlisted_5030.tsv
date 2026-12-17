@@ -1,0 +1,5 @@
+00602150	100.0	0	1	default	from scratch: Rec3::Init returns this, float zeroes
+00609b60	100.0	0	0	default	already MATCH before this run (verified with check.py)
+0060e020	100.0	0	0	default	already MATCH before this run (verified with check.py)
+00610870	100.0	0	0	default	already MATCH before this run (verified with check.py)
+00610a80	100.0	0	0	default	already MATCH before this run (verified with check.py)

@@ -1,0 +1,5 @@
+00828e30	100.0	0	0	default	already MATCH in repo; re-verified with check.py
+0082a770	100.0	0	0	default	already MATCH in repo; re-verified with check.py
+008382f0	100.0	0	0	default	already MATCH in repo; re-verified with check.py
+00854140	100.0	300	1	default	P(int,float) ctor, stdcall-free thiscall with 2 args
+0085bb20	100.0	0	0	default	already MATCH in repo; re-verified with check.py

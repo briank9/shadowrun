@@ -1,0 +1,5 @@
+005e7740	100.0	0	0	default	pre-existing matched file 005e7740_FUN_005e7740.cpp
+005e7750	100.0	0	0	default	pre-existing matched file 005e7750_FUN_005e7750.cpp
+005f75e0	100.0	60	1	default	new: zero int+short at +0x10/+0x14
+005f75f0	100.0	60	1	default	new: zero int+short at +0x18/+0x1c
+00601e80	100.0	0	0	default	pre-existing matched file 00601e80_FUN_00601e80.cpp

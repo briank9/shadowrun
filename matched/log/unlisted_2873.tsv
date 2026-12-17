@@ -1,0 +1,5 @@
+00a58f10	100.0	0	0	default	automatch: already MATCH (status 100), not re-worked
+00a5b850	81.8	300	6	default	static register-ABI helper (arg in eax); 81.8%: or operand order differs (original or edx,eax)
+00a5bc00	100.0	0	0	default	automatch: already MATCH (status 100), not re-worked
+00a60010	100.0	0	0	default	automatch: already MATCH (status 100), not re-worked
+00a61180	100.0	0	0	default	automatch: already MATCH (status 100), not re-worked

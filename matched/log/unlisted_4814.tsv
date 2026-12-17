@@ -1,0 +1,5 @@
+0085bef0	100.0	0	0	default	already MATCH in repo; re-verified with check.py
+00868890	100.0	0	0	default	already MATCH in repo; re-verified with check.py
+008706f0	100.0	0	0	default	already MATCH in repo; re-verified with check.py
+00871ae0	100.0	0	0	default	already MATCH in repo; re-verified with check.py
+00872f20	100.0	300	1	default	Obj::Set: flags store then tail-call virtual slot 27 via cast fn-ptr table

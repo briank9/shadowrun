@@ -1,0 +1,5 @@
+006a1dd0	100.0	0	0	default	already MATCH in repo; re-verified with check.py
+006a1df0	100.0	0	0	default	already MATCH in repo; re-verified with check.py
+006a20a0	100.0	0	0	default	already MATCH in repo; re-verified with check.py
+006eedb0	100.0	300	3	default	ctor: Mid base (flag, int at +0x40) + derived vptr class so vptr store lands last
+006f51d0	100.0	0	0	default	already MATCH in repo; re-verified with check.py

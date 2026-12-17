@@ -1,0 +1,5 @@
+004b5570	25.0	0	8	default	partial: bool return sete vs jne/mov al,1 form; operand load order differs
+004b56b0	100.0	0	1	default	already matched file (automatch/template), re-scored
+004b5790	100.0	0	1	default	already matched file (automatch/template), re-scored
+004b6e20	100.0	0	1	default	already matched file (automatch/template), re-scored
+004b9520	100.0	0	1	default	already matched file (automatch/template), re-scored

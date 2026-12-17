@@ -1,0 +1,5 @@
+00985dc0	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH
+00986740	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH
+009867f0	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH
+00986810	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH
+00987d10	100.0	40	2	default	from scratch: thiscall pushes &data, calls imported stdcall 1-arg through IAT, returns this (an immediate push 0x195aa80 gives 77.8%, data address needed)

@@ -1,0 +1,5 @@
+00610ec0	100.0	0	0	default	already MATCH before this run (verified with check.py)
+00629d30	100.0	0	0	default	already MATCH before this run (verified with check.py)
+0062fec0	100.0	0	1	default	from scratch: wrapper calling dllimport 4-arg cdecl import with 0x20 constant
+00634d30	100.0	0	0	default	already MATCH before this run (verified with check.py)
+00636d80	100.0	0	0	default	already MATCH before this run (verified with check.py)

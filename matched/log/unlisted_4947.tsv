@@ -1,0 +1,5 @@
+005ec530	100.0	0	0	default	already MATCH before this run (verified with check.py)
+005f29c0	100.0	0	0	default	already MATCH before this run (verified with check.py)
+005f2be0	100.0	0	0	default	already MATCH before this run (verified with check.py)
+005f33c0	100.0	0	1	default	from scratch: Holder::Refresh via Pool::Lookup(&tmp,val)
+005fbb20	100.0	0	0	default	already MATCH before this run (verified with check.py)

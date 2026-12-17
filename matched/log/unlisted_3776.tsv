@@ -1,0 +1,5 @@
+00658910	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py
+00658b60	75.0	0	14	default	stack ptr-chase write: MATCH needs value in edx, out in eax; best with *out stored first (register swap remains)
+00658b80	75.0	0	3	default	same shape as 00658b60 with +8 offset; register swap remains
+0065efd0	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py
+0065f4d0	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py

@@ -1,0 +1,5 @@
+009972b0	100.0	0	0	default	already MATCH in repo; re-verified with check.py
+00997980	100.0	0	0	default	already MATCH in repo; re-verified with check.py
+00999ff0	88.5	900	15	default	PARTIAL 88.5: (hi-lo)/40 signed magic divide; original keeps hi in edx, ours ecx. Tried join/volatile/temp-order variants via sink.py, /O1 gives idiv-free 13-byte form (wrong). Best: int l = lo ? lo : lo; int h = hi; return (h-l)/40
+0099b6c0	100.0	0	0	default	already MATCH in repo; re-verified with check.py
+0099b6e0	100.0	0	0	default	already MATCH in repo; re-verified with check.py

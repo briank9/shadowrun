@@ -1,0 +1,5 @@
+00634d90	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH
+00634ea0	100.0	40	2	default	from scratch: cdecl &g_Table[*idx] with 0x4c8-byte elements (imul + add global)
+00636c70	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH
+00636cb0	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH
+00636ce0	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH

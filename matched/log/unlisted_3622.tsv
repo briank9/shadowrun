@@ -1,0 +1,5 @@
+0085bc50	100.0	15	2	default	from scratch: unsigned max(a,b) cdecl, a<b?b:a (cmp/jae/mov)
+00859450	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH
+0085d560	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH
+00865c70	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH
+0086abb0	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH

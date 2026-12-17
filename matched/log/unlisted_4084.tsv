@@ -1,0 +1,5 @@
+00734ec0	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH
+00738fa0	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH
+0073b730	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH
+0073ba70	100.0	60	1	default	from scratch: thiscall loads *src, tail-jumps into this->name(+0x5c).operator= (0x467860) and returns its result
+0073c260	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH

@@ -1,0 +1,5 @@
+00973340	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py
+00973590	68.8	0	2	default	thiscall ret 8: out = this->f; this->f += 4; eax/edx swap remains (same as 006f51c0)
+00973fe0	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py
+00983700	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py
+00984a10	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py

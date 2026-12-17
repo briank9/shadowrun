@@ -1,0 +1,5 @@
+00988c85	100.0	25	3	/O1 /Gy	from scratch: stdcall forwarder Wwise_Forward40 -> imported Imp(0x40,a) via IAT; /O1 /Gy needed (default /O2 loads arg into eax)
+0098c0a0	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH
+0098e390	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH
+0098ff60	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH
+00993e00	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH

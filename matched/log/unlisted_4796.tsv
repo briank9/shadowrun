@@ -1,0 +1,5 @@
+00598250	100.0	0	0	default	already MATCH in repo; re-verified with check.py
+0059e370	100.0	0	0	default	already MATCH in repo; re-verified with check.py
+0059e530	100.0	0	0	default	already MATCH in repo; re-verified with check.py
+0059eb90	100.0	300	1	default	V3 operator= explicit memberwise (int + 2 floats), returns *this
+005be6b0	100.0	0	0	default	already MATCH in repo; re-verified with check.py

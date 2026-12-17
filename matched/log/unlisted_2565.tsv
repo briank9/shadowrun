@@ -1,0 +1,5 @@
+0073b860	100.0	0	1	default	already matched (auto-matcher), verified with check.py
+0073fd40	100.0	20	1	default	from scratch: return f_4 * 8
+0074ba80	100.0	40	1	default	from scratch: vcall tail jump, slot 0xcc (51)
+007515c0	100.0	20	1	default	from scratch: f_54 += arg (stdcall-style ret 4)
+007515d0	100.0	0	1	default	already matched (auto-matcher), verified with check.py

@@ -1,0 +1,5 @@
+006a2490	100.0	0	0	default	automatch: already MATCH (status 100), not re-worked
+006a24b0	100.0	0	0	default	automatch: already MATCH (status 100), not re-worked
+006f71a0	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 /MD	from scratch: std::sort(first,last,pred) wrapper for double*; sister of 009761a0; MATCH
+0071ef10	100.0	0	0	default	automatch: already MATCH (status 100), not re-worked
+00721080	100.0	0	0	default	automatch: already MATCH (status 100), not re-worked

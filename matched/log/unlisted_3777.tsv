@@ -1,0 +1,5 @@
+00661a10	100.0	0	1	default	stdcall a*96+0x41 (lea/shl form)
+00667a80	75.0	0	3	default	same shape as 00658b60 (+4); register swap remains
+006692d0	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py
+006706c0	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py
+006706d0	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py

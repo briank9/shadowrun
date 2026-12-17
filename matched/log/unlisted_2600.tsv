@@ -1,0 +1,5 @@
+00aa44f0	100.0	40	1	default	from scratch: vcall tail via member pointer +8, slot 15
+00aa4500	100.0	60	2	default	from scratch: call via cast fn-pointer slot 16 (loads into eax), member pointer +8
+00aa4510	100.0	60	1	default	from scratch: call via cast fn-pointer slot 17 (loads into eax), member pointer +8
+00aaa3d0	100.0	0	1	default	already matched (auto-matcher), verified with check.py
+00aaa410	100.0	0	1	default	already matched (auto-matcher), verified with check.py

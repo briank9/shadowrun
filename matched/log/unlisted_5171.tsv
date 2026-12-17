@@ -1,0 +1,5 @@
+00a57680	100.0	0	0	default	automatch: already MATCH (status 100), not re-worked
+00a584f0	100.0	300	5	default	from scratch: ctor of derived-from-base object; base sets flags before vptr; nested ArrayBase member ctor; MATCH
+00a59530	100.0	0	0	default	automatch: already MATCH (status 100), not re-worked
+00a5ac50	100.0	0	0	default	automatch: already MATCH (status 100), not re-worked
+00a5adc0	100.0	0	0	default	automatch: already MATCH (status 100), not re-worked

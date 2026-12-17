@@ -1,0 +1,5 @@
+007cb3f0	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py
+007d2290	100.0	0	1	default	thiscall: arr[i] with arr at +0x158
+007d50b0	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py
+007dc860	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py
+007dc870	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py

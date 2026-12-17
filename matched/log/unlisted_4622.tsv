@@ -1,0 +1,5 @@
+005316d0	100.0	0	0	default	already MATCH in repo; re-verified with check.py
+00531a20	100.0	0	0	default	already MATCH in repo; re-verified with check.py
+00531a40	100.0	0	0	default	already MATCH in repo; re-verified with check.py
+00536e20	100.0	0	0	default	already MATCH in repo; re-verified with check.py
+00546bb0	100.0	300	1	default	powf(a,b) float wrapper; FUN_ name, no sister

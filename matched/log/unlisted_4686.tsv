@@ -1,0 +1,5 @@
+0049f920	100.0	0	0	default	already MATCH in repo; re-verified with check.py
+004a0770	100.0	0	0	default	already MATCH in repo; re-verified with check.py
+004b4440	100.0	300	1	default	cdecl int clamp(x,lo,hi): if x<lo lo; if x>hi hi; else x
+004bc4b0	100.0	0	0	default	already MATCH in repo; re-verified with check.py
+004ce1e0	100.0	0	0	default	already MATCH in repo; re-verified with check.py

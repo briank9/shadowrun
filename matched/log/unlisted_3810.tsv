@@ -1,0 +1,5 @@
+007aca90	100.0	0	1	default	thiscall: &base[idx] (int*)
+007acaa0	100.0	0	1	default	thiscall: &base[idx] at other offsets
+007b0c50	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py
+007c9d70	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py
+007ca770	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py

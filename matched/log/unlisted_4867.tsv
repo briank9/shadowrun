@@ -1,0 +1,5 @@
+0045e960	100.0	0	0	default	already MATCH before this run (verified with check.py)
+00461cd0	100.0	0	0	default	already MATCH before this run (verified with check.py)
+00466510	100.0	0	3	/O2 /Gy /EHsc	from scratch; int-returning free() so cl emits add esp,4; /O1 /Gy gave 77.8%
+0046b5c0	100.0	0	0	default	already MATCH before this run (verified with check.py)
+0046b630	100.0	0	0	default	already MATCH before this run (verified with check.py)

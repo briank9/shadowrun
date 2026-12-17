@@ -1,0 +1,5 @@
+00663590	100.0	0	0	default	pre-existing matched file 00663590_FUN_00663590.cpp
+00667930	100.0	240	4	default	new: thiscall setter returning this (return-this is the missing eax copy)
+0067ad90	100.0	0	0	default	pre-existing matched file 0067ad90_FUN_0067ad90.cpp; SISTER 00752730 77% matched/00752730_sr_srGameType_vf20.cpp
+0067adb0	100.0	0	0	default	pre-existing matched file 0067adb0_FUN_0067adb0.cpp; SISTER 00752730 77% matched/00752730_sr_srGameType_vf20.cpp
+0067add0	100.0	0	0	default	pre-existing matched file 0067add0_FUN_0067add0.cpp; SISTER 00752730 77% matched/00752730_sr_srGameType_vf20.cpp

@@ -1,0 +1,5 @@
+00485090	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH
+004885d0	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH
+00492a20	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH
+00492b70	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH
+00492c50	44.4	150	11	default	thiscall out-pointer: out->first=this, out->second=d+c; original keeps sum in edx and out in eax (ours swaps); join/order/sink variants (54) did not fix the swap

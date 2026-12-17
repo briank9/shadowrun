@@ -1,0 +1,5 @@
+006eec10	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py
+006eed70	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py
+006eeda0	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py
+006f4df0	100.0	0	1	default	thiscall ternary of this+4 / this+0x14
+006f51c0	68.8	0	8	default	thiscall, out param + ret 8; value load/store order leaves eax/edx swapped

@@ -1,0 +1,5 @@
+00443a40	100.0	0	1	default	from scratch: cdecl 5-arg forwarder F(a,b,c,0,0)
+004468b0	100.0	0	0	default	already MATCH before this run (verified with check.py)
+00447ee0	100.0	0	0	default	already MATCH before this run (verified with check.py)
+00448440	100.0	0	0	default	already MATCH before this run (verified with check.py)
+00449380	100.0	0	0	default	already MATCH before this run (verified with check.py)

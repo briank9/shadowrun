@@ -1,0 +1,5 @@
+00797e20	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py
+00797e50	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py
+0079cf10	100.0	0	1	default	thiscall: &arr[i] with 20-byte element
+0079f700	100.0	0	1	default	void member, two -1 stores
+0079fa60	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py

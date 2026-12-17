@@ -1,0 +1,5 @@
+00af6370	100.0	0	0	default	pre-existing matched file 00af6370_Havok_FUN_00af6370.cpp; Havok
+00af8ac0	100.0	240	4	default	new: byte struct returned by value; Havok
+00afcb50	100.0	300	2	default	new: static register-ABI table entry (x>>1)&0x70 + table base; Havok
+00b0c2b0	100.0	0	0	default	pre-existing matched file 00b0c2b0_Havok_FUN_00b0c2b0.cpp; Havok
+00b257c0	100.0	0	0	default	pre-existing matched file 00b257c0_Havok_FUN_00b257c0.cpp; Havok

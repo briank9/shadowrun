@@ -1,0 +1,5 @@
+00a4b770	100.0	0	0	default	automatch: already MATCH (status 100), not re-worked
+00a4c950	100.0	240	4	default	from scratch: scan first non-null slot, pointer-walking loop; MATCH
+00a4fd10	100.0	0	0	default	automatch: already MATCH (status 100), not re-worked
+00a510c0	100.0	0	0	default	automatch: already MATCH (status 100), not re-worked
+00a51ad0	100.0	0	0	default	automatch: already MATCH (status 100), not re-worked

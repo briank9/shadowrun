@@ -1,0 +1,5 @@
+00484720	100.0	0	1	default	from scratch: Arr40::At(i) = &data[i] (40-byte element)
+00487fe0	100.0	0	0	default	already MATCH before this run (verified with check.py)
+0048b160	100.0	0	0	default	already MATCH before this run (verified with check.py)
+00490be0	100.0	0	0	default	already MATCH before this run (verified with check.py)
+00492a50	100.0	0	8	default	from scratch: volatile read of o->b, then b - ob (plain forms 26.7% / 30%)

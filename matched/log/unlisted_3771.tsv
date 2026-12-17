@@ -1,0 +1,5 @@
+00639fb0	75.0	0	8	default	partial: vtable slot in edx, out pointer loaded late (75%)
+0063c270	100.0	0	1	default	written from scratch, template-style (check.py MATCH)
+0063c7f0	100.0	0	1	default	already matched file (automatch/template), re-scored
+0063c800	100.0	0	1	default	already matched file (automatch/template), re-scored
+0063e550	100.0	0	1	default	already matched file (automatch/template), re-scored

@@ -1,0 +1,5 @@
+005b84e0	100.0	0	0	default	already MATCH in repo; re-verified with check.py
+005be3e0	100.0	0	0	default	already MATCH in repo; re-verified with check.py
+005d4f30	100.0	300	1	default	Reset(): zero 3 ints + float 0.0 via xorps; written from scratch
+005d6930	100.0	0	0	default	already MATCH in repo; re-verified with check.py
+005d6950	100.0	0	0	default	already MATCH in repo; re-verified with check.py

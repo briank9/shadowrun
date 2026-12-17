@@ -1,0 +1,5 @@
+00a4cb20	100.0	60	3	default	from scratch: Tbl::Set (thiscall, 8-byte cell at base+8*(off+idx)+8)
+00a51d80	100.0	0	1	default	already matched (auto-matcher), verified with check.py
+00a52b20	100.0	0	1	default	already matched (auto-matcher), verified with check.py
+00a54270	100.0	0	1	default	already matched (auto-matcher), verified with check.py
+00a57710	100.0	0	1	default	already matched (auto-matcher), verified with check.py

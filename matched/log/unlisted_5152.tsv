@@ -1,0 +1,5 @@
+0069ef60	100.0	38	4	default	from scratch: struct-return (hidden ptr) form of an 8-byte table slot copy; MATCH
+006a18f0	100.0	0	0	default	automatch: already MATCH (status 100), not re-worked
+006a1910	100.0	0	0	default	automatch: already MATCH (status 100), not re-worked
+006a1930	100.0	0	0	default	automatch: already MATCH (status 100), not re-worked
+006a1950	100.0	0	0	default	automatch: already MATCH (status 100), not re-worked

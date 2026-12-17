@@ -1,0 +1,5 @@
+00a4a740	100.0	40	1	default	from scratch: vcall tail via member pointer +8, slot 4
+00a4a750	100.0	0	1	default	already matched (auto-matcher), verified with check.py
+00a4ac80	100.0	20	1	default	from scratch: copy first dword to second (cdecl pointer arg)
+00a4adf0	100.0	0	1	default	already matched (auto-matcher), verified with check.py
+00a4bfd0	100.0	30	1	default	from scratch: return data + size - 1 (lea [ecx+4*eax-4])

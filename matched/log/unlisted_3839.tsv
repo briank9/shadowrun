@@ -1,0 +1,5 @@
+009b3830	75.0	0	6	default	Wwise: 8-byte out struct {int, 0}; chained-struct form gives 75%, zero reg order differs
+009b6e50	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py
+009bb790	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py
+009bc0f0	75.0	0	1	default	Wwise: same shape as 009b3830, 75%
+009c1780	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py

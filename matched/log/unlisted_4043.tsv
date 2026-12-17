@@ -1,0 +1,5 @@
+005cd360	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH
+005d1c20	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH
+005d2060	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH
+005d2250	100.0	40	2	default	from scratch: thiscall (int* out, int n): *out=base+(n<<5); out pointer join (out ? out : out) gives eax
+005d3fe0	100.0	0	0	default	matched earlier by auto-matcher (status 100), check.py MATCH

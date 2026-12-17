@@ -1,0 +1,5 @@
+008f1260	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py
+008f94b0	100.0	0	1	default	thiscall: (f & m) != 0 as int
+008fad70	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py
+008fae20	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py
+009136e0	100.0	0	1	default	thiscall: *(int*)(this + (i+0x34)*16)

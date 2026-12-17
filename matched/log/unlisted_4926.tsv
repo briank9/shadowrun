@@ -1,0 +1,5 @@
+00439cf0	100.0	0	2	default	from scratch: Cur::Step returns this (eax holds this)
+0043ac70	100.0	0	0	default	already MATCH before this run (verified with check.py)
+0043ac90	100.0	0	0	default	already MATCH before this run (verified with check.py)
+00441fe0	100.0	0	0	default	already MATCH before this run (verified with check.py)
+00442640	100.0	0	0	default	already MATCH before this run (verified with check.py)

@@ -1,0 +1,5 @@
+00945ba0	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py
+00948b80	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py
+009598e0	100.0	0	1	default	thiscall float return via fild of unsigned byte
+00959970	100.0	0	1	default	thiscall: arr[i] with arr at +0x268
+00973020	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py

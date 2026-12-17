@@ -1,0 +1,5 @@
+00484640	100.0	0	1	default	already matched (auto-matcher), verified with check.py
+004b0880	100.0	60	1	default	from scratch: list[idx]->vf12(float, 0) with member table at +0x2c
+004b8ed0	100.0	0	1	default	already matched (auto-matcher), verified with check.py
+004bb890	100.0	0	1	default	already matched (auto-matcher), verified with check.py
+004bc6d0	100.0	0	1	default	already matched (auto-matcher), verified with check.py

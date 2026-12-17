@@ -1,0 +1,5 @@
+00b89e90	44.4	0	8	default	(f & 2) bool via and al/sub/neg/sbb: not reproduced; best 44.4%
+00b98661	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py
+00b98e67	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py
+00b993ed	100.0	0	0	default	already matched (earlier auto/sister work); verified by check.py
+00b99a54	87.5	0	5	default	arr[i]->b with arr at +8: reg choice edx vs eax differs; 87.5%

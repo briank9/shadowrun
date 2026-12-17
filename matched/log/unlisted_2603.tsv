@@ -1,0 +1,5 @@
+00ab5b90	100.0	60	4	/O2 /Gy	from scratch: two float zero stores via x87 with /O2 /Gy, returns this
+00ab8e90	100.0	0	1	/O2 /Gy /EHsc	already matched (auto-matcher), verified with check.py
+00ab91c0	100.0	0	1	default	already matched (auto-matcher), verified with check.py
+00ab9200	100.0	0	1	/O2 /Gy /EHsc	already matched (auto-matcher), verified with check.py
+00ac3200	100.0	15	1	default	twin of 00aaab20 (u16 at +6 and 0x3fff)
