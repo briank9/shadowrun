@@ -1,14 +1,29 @@
-// STATUS: 48.0% vcall tail: cl loads the slot into edx and calls through eax; original does mov eax,[ecx]; jmp [eax+0x14] (memory jmp). Wwise, 4 tries.
-typedef int (__thiscall *VF_S5)(void*, int);
-struct Eng_009d3000 {
-    char pad[8];
-    void* p;
-    char pad2[0xc];
-    volatile unsigned char flag;
-    int Go(int a) {
-        if (!flag) { void* o = p; VF_S5 f = (VF_S5)(*(void***)o)[5]; return f(o, a); }
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+// FUNCTION: 0x009d3000
+// STATUS: MATCH
+
+struct ISub {
+    virtual void V0();
+    virtual void V1();
+    virtual void V2();
+    virtual void V3();
+    virtual void V4();
+    virtual int V5(int a);
+};
+
+struct Obj {
+    int pad0;
+    int pad1;
+    ISub* sub;
+    int pad3[3];
+    unsigned char flag;
+    int Call(int a) {
+        if (!flag) {
+            return sub->V5(a);
+        }
         return 1;
     }
 };
-// FUNCTION: 009d3000
-int FUN_009d3000(Eng_009d3000* e, int a) { return e->Go(a); }
+
+int (Obj::*g_keep)(int) = &Obj::Call;
