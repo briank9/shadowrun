@@ -1,10 +1,17 @@
-// STATUS: MATCH (gen_clusters: F07)
-// iterator step returned by value (hidden pointer): p = p->next (link at +0x4); return *this.
+// STATUS: MATCH
 struct Node {
-    char pad_0[0x4];
-    Node* next;                                        // +0x4
+    int pad[1];
+    Node* next;
 };
-struct It { Node* p; It(const It& o) : p(o.p) {} It Next(); };
+
+struct Iter {
+    Node* p;
+    Iter(Node* n) : p(n) {}
+    Iter Next();
+};
 
 // FUNCTION: 00645d60
-It It::Next() { p = p->next; return *this; }
+Iter Iter::Next() {
+    p = p->next;
+    return *this;
+}
