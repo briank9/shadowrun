@@ -1,0 +1,5 @@
+00b55430	100.0	0	0		already matched (check.py MATCH)
+00b67980	100.0	0	0		already matched (check.py MATCH)
+00b56b50	100.0	60	2		thiscall: *out = (f8 != 0); return out (out in eax)
+00b68620	100.0	40	1		twin of 00b56b50 at +0x50
+00b667a0	100.0	60	1		thiscall: base + (idx-1) with 80-byte elements (idx at +4)

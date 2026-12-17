@@ -1,0 +1,5 @@
+00aaa550	100.0	0	1	default	Arr::Last: data + size - 1
+00aaa560	100.0	0	1	default	Arr::Last: data + size - 1
+00aaa580	100.0	0	1	default	Arr::Sub: size -= n
+00aaaad0	100.0	0	1	default	Arr::Last: data + size - 1
+00aaab00	100.0	0	1	default	Arr::Sub: size -= n

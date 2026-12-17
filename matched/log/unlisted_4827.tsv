@@ -1,0 +1,5 @@
+00ab2640	100.0	0	0	-	already matched in repo (check.py MATCH), not touched by this batch
+00ab3cf0	100.0	0	0	-	already matched in repo (check.py MATCH), not touched by this batch
+00ab3d40	100.0	0	0	-	already matched in repo (check.py MATCH), not touched by this batch
+00abf270	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	new: stdcall forwarder to cdecl helper (a, b, 0, 8)
+00ac23b0	80.0	0	6	/O2 /Gy /EHsc /arch:SSE2 /MD	PARTIAL 80%: static register-ABI helper (ecx=object, eax=out); compiler assigns the two regs the other way round

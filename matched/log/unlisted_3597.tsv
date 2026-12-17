@@ -1,0 +1,5 @@
+007aa8f0	100.0	0	1	default	thiscall store *p at +0x84 (sister 00ac7040 pattern)
+007aac70	100.0	0	1	default	double load via g_dat_0126deec+0x30 into +0x2b8 (sister 00902950)
+007b3e80	100.0	0	0	default	already MATCH (gen_clusters D12), verified by check.py
+007d1a50	100.0	0	0	default	already MATCH (gen_clusters D12), verified by check.py
+007dc840	100.0	0	1	default	thiscall Table::At: data + i with 24-byte element

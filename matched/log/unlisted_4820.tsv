@@ -1,0 +1,5 @@
+009573e0	100.0	0	0	-	already matched in repo (check.py MATCH), not touched by this batch
+00957400	100.0	0	0	-	already matched in repo (check.py MATCH), not touched by this batch
+00988d5f	100.0	0	8	/O1 /Gy	new: list push-front, returns this; matched only with /O1 /Gy
+0098f860	100.0	0	3	/O2 /Gy /EHsc /arch:SSE2 /MD	new: Wwise pair compare, written as a && b one-liner
+0098ff80	100.0	0	0	-	already matched in repo (check.py MATCH), not touched by this batch

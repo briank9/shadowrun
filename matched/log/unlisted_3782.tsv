@@ -1,0 +1,5 @@
+006a2270	100.0	0	0		already matched (check.py MATCH)
+006a51d0	100.0	0	0		already matched (check.py MATCH)
+006a4c50	100.0	40	1		cdecl void toggle of a bool global (g = !g)
+006a4c70	100.0	40	1		cdecl void toggle of a bool global (g = !g)
+006a4c90	100.0	40	1		cdecl void toggle of a bool global (g = !g)

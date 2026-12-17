@@ -1,0 +1,5 @@
+00734330	100.0	0	0	default	unchanged: existing match
+00734940	100.0	0	0	default	unchanged: existing match
+00743b60	100.0	0	0	default	unchanged: existing match
+00743ee0	100.0	0	0	default	unchanged: existing match
+0072c5e0	100.0	0	1	default	new: stdcall twin of Net_ClearGameClientField (0072c980, cdecl); ret 4

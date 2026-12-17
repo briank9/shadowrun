@@ -1,0 +1,5 @@
+005cc930	100.0	0	0		already matched (check.py MATCH, no new work)
+005d21a0	100.0	0	0		already matched (check.py MATCH, no new work)
+005d3b50	100.0	40	1		thiscall ret 4: base+9*i over int* (lea 9*i, base +4)
+005e9d10	100.0	30	1		twin of 005d3b50 (same shape, other base)
+005d9780	100.0	30	1		copy of Pair8 Set (ret 8, lo/hi stores)

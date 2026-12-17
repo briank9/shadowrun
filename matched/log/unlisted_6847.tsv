@@ -1,0 +1,5 @@
+004712c0	100.0	0	0	default	unchanged: existing match
+004780c0	100.0	0	0	default	unchanged: existing match
+00481410	100.0	0	0	default	unchanged: existing match
+004819d0	100.0	0	0	default	unchanged: existing match
+004820f0	100.0	0	1	default	new: cdecl twin of Vec_Tidy (008bc2a0) - Mem_FreeOrRelease(first) then zero 3 ptrs

@@ -1,0 +1,5 @@
+005e8e20	100.0	0	0	default	MATCH (batch unlisted_*: cdecl *pp += 36*n)
+005e9e00	100.0	0	0	default	MATCH (automatch: template itadd)
+005e9ff0	100.0	0	0	default	MATCH (batch unlisted_*: two-int setter a=0, b=v)
+005ea0c0	100.0	0	0	default	MATCH (automatch: template itadd)
+005eaca0	100.0	0	0	default	MATCH (batch unlisted_*: It at index i, stride 8, hidden return pointer)

@@ -1,0 +1,5 @@
+00bab5f2	100.0	0	3	/O1 /Gy	Mul4: (a*b)<<2 stdcall; default flags gave 16 bytes
+00baf33d	100.0	0	2	/O1 /Gy	Fwd: return Callee(f4,x) stdcall callee, no tail jmp
+00bb3b40	100.0	0	0	default	already MATCH file, verified by check.py
+00bb6f7e	100.0	0	2	default	register-arg list insert: static Ins(a,b) in same file as caller
+00bcdc00	100.0	0	0	default	already MATCH file, verified by check.py

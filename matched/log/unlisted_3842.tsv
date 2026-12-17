@@ -1,0 +1,5 @@
+00a49fd0	100.0	0	0		already matched (check.py MATCH)
+00a4c980	100.0	0	0		already matched (check.py MATCH)
+00a4c830	100.0	60	5		thiscall: *out = (f4 != 0) with out returned in eax (return out)
+00a4caf0	100.0	60	1		thiscall ret 4: return base[i] as __int64 (edx:eax)
+00a4ed10	75.0	600	11		partial: vptr literal 0x195b910 matches; counter add on literal 0x195b90c is scheduled after mov eax,ecx (return this). Literal RMW (volatile or not) is load/add/store; extern global gives the add but cl puts mov eax,ecx first. Open.

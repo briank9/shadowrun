@@ -1,0 +1,5 @@
+00aa3dd0	100.0	0	1	default	Tab::Get(i,j): t[9*i+j] at +0x1aa0, ret 8
+00aaa310	100.0	0	0	default	already MATCH file, verified by check.py
+00aaa380	100.0	0	0	default	already MATCH file, verified by check.py
+00aaa3b0	100.0	0	1	default	Vecx::Push: data[count]=*p; count++
+00aaa3e0	100.0	0	0	default	already MATCH file, verified by check.py

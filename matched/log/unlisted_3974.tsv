@@ -1,0 +1,5 @@
+0042c7d0	100.0	0	0	default	MATCH (automatch: template iteq)
+0042c810	100.0	0	0	default	MATCH (automatch: template iteq)
+0042ff20	100.0	0	0	default	MATCH (gen_clusters: G17)
+0042ff40	100.0	0	0	default	MATCH (gen_clusters: G17)
+00438270	100.0	0	0	default	MATCH (gen_clusters: G17)

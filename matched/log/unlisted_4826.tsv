@@ -1,0 +1,5 @@
+00a650e0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	new: table index (h >> (32-shift)) * 52 + base
+00a8a820	100.0	0	0	-	already matched in repo (check.py MATCH), not touched by this batch
+00a8ac20	100.0	0	0	-	already matched in repo (check.py MATCH), not touched by this batch
+00a8af30	100.0	0	0	-	already matched in repo (check.py MATCH), not touched by this batch
+00a91590	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	new: cdecl; GetPool(global) via dllimport stdcall, then DestroyPool(arg)

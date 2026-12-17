@@ -1,0 +1,5 @@
+00ea9310	100.0	0	0	default	MATCH (automatch: staticinit ctor_atexit)
+00402be0	100.0	0	0	default	MATCH (automatch: twin of 00409340)
+00404580	100.0	0	0	default	MATCH (batch unlisted_*: cdecl wrapper, import called with (a, b, 0x20, c))
+00410500	100.0	0	0	default	MATCH (automatch: twin of 00409340)
+00412110	100.0	0	0	default	MATCH (batch unlisted_*: copy ctor of a polymorphic 12-byte object)

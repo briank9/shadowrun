@@ -1,0 +1,5 @@
+007bb880	100.0	0	0	-	already matched in repo (check.py MATCH), not touched by this batch
+007bbe70	100.0	0	0	-	already matched in repo (check.py MATCH), not touched by this batch
+007bbeb0	100.0	0	0	-	already matched in repo (check.py MATCH), not touched by this batch
+007cbb30	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	new: vslot 0x130 call on global manager, ctx->Call, obj->Method(15), returns true
+007d6c10	100.0	0	0	-	already matched in repo (check.py MATCH), not touched by this batch

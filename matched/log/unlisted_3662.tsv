@@ -1,0 +1,5 @@
+00b690d0	100.0	0	1	default	Tab40::At: data + i, 40-byte element
+00b690e0	100.0	0	2	default	Tab192::At: data + i, 192-byte element (lea 3x, shl 6)
+00b690f0	100.0	0	2	default	same shape as 00b690e0
+00b69150	100.0	0	0	default	already MATCH file, verified by check.py
+00b6c080	100.0	0	0	default	already MATCH file, verified by check.py

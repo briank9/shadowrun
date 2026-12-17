@@ -1,0 +1,5 @@
+0060b550	100.0	0	1	default	Init: f = extern const float; i = -1; return this
+006150a0	100.0	0	1	default	SetTop3: (f & 0xf8ffffff) | (v<<24)
+0061a350	100.0	0	0	default	already MATCH file, verified by check.py
+0061b270	100.0	0	0	default	already MATCH file, verified by check.py
+0061b3b0	100.0	0	0	default	already MATCH file, verified by check.py

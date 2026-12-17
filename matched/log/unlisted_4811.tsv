@@ -1,0 +1,5 @@
+008039e0	100.0	0	3	/O2 /Gy /EHsc /arch:SSE2 /MD	new: 12-byte struct returned by value (hidden pointer, ret 4); plain *out= copy did not match
+00825580	100.0	0	0	-	already matched in repo (check.py MATCH), not touched by this batch
+0082c860	100.0	0	0	-	already matched in repo (check.py MATCH), not touched by this batch
+00831460	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	new: Init zeroes +0x58, copies two globals to +0x60/+0x64
+00845840	100.0	0	0	-	already matched in repo (check.py MATCH), not touched by this batch

@@ -1,0 +1,5 @@
+00582df0	100.0	0	0	default	unchanged: existing match
+00583360	100.0	0	0	default	unchanged: existing match
+00583390	100.0	0	0	default	unchanged: existing match
+00586e70	100.0	0	0	default	unchanged: existing match
+005858f0	100.0	0	13	default	new: thiscall range-test selector; body needs k*48 via separate local k-multiply, see file

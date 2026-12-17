@@ -1,0 +1,5 @@
+00a76520	100.0	0	0	default	unchanged: existing match
+00a7c200	100.0	0	0	default	unchanged: existing match
+00a86490	100.0	0	2	default	new: vptr ctor with word store before vptr via non-poly base HkData (ctor body) + int member
+00a8a3d0	100.0	0	0	default	unchanged: existing match
+00a92800	100.0	0	0	default	unchanged: existing match

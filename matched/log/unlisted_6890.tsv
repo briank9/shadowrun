@@ -1,0 +1,5 @@
+00bc08b0	100.0	0	1	default	pre-matched (file already present, MATCH on verify)
+00bc1630	100.0	0	1	default	cdecl: free b->p via Mem_FreeOrRelease if set, zero p,q,r
+00bc6310	100.0	0	1	default	pre-matched (file already present, MATCH on verify)
+00bc6340	100.0	0	1	default	pre-matched (file already present, MATCH on verify)
+00bc69f0	100.0	0	1	default	pre-matched (file already present, MATCH on verify)

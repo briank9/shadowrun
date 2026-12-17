@@ -1,0 +1,5 @@
+00ee2600	100.0	0	0	-	already matched in repo (check.py MATCH), not touched by this batch
+00420170	100.0	0	0	-	already matched in repo (check.py MATCH), not touched by this batch
+00422460	100.0	0	0	-	already matched in repo (check.py MATCH), not touched by this batch
+00422660	100.0	0	0	-	already matched in repo (check.py MATCH), not touched by this batch
+00425370	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	new: stdcall buffer free + zero 3 fields

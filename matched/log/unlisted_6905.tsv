@@ -1,0 +1,5 @@
+00a59330	100.0	0	1	default	pre-matched (file already present, MATCH on verify)
+00a76320	100.0	0	1	default	pre-matched (file already present, MATCH on verify)
+00a763f0	100.0	0	1	default	pre-matched (file already present, MATCH on verify)
+00a764e0	100.0	0	1	default	pre-matched (file already present, MATCH on verify)
+00a88b70	100.0	0	3	default	Tbl::Lookup: if/else base select (ternary gives sbb), byte index into 20-byte entries

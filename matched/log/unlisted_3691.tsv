@@ -1,0 +1,5 @@
+00484860	100.0	0	0		already matched (check.py MATCH, no new work)
+00485060	100.0	0	0		already matched (check.py MATCH, no new work)
+00484cf0	100.0	45	1		single-field stores: Pair8::Set(a,b) lo=a hi=b (ret 8)
+00484d00	100.0	60	1		base + 5*i over 8-byte elements (lea 5*i then 8*eax)
+00488d20	100.0	60	1		list push: n->next = head; head = n (head +0xc, next +0x10)

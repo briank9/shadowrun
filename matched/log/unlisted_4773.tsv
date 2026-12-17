@@ -1,0 +1,5 @@
+00ade020	100.0	0	3	default	new: thiscall member, local n = m4 then if (n==0) stdcall call(8) else call(n+n)
+00adeaa0	100.0	0	0	default	unchanged: existing match
+00b01a70	100.0	0	1	default	new: stdcall copy of two unsigned bytes into dst+0x38/+0x3c
+00b1e390	100.0	0	0	default	unchanged: existing match
+00b1e3b0	100.0	0	0	default	unchanged: existing match

@@ -1,0 +1,5 @@
+00b6efc0	100.0	0	0	default	already MATCH file, verified by check.py
+00b708a0	100.0	0	0	default	already MATCH file, verified by check.py
+00b743b9	100.0	0	2	default	Holder::Mark: copy p to local before if (q->flags |= 1)
+00b75181	100.0	0	1	__stdcall	int Store(int v,int* out): *out=v; return 0
+00b7ffe2	100.0	0	2	default	volatile int field needed so the dword load stays (and al,4)

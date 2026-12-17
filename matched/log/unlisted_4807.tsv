@@ -1,0 +1,5 @@
+007aabf0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	new: 1.0 - field_cd0/field_cd4 float (fdiv + fsub from 1), file 007aabf0_Obj_OneMinusRatio.cpp
+007aefd0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	new: float getter, null arg resolved via sub-object at +0x1c, file 007aefd0_Ent_ResolveFloat.cpp
+007dbc90	100.0	0	0	-	already matched in repo (check.py MATCH), not touched by this batch
+007dd280	100.0	0	0	-	already matched in repo (check.py MATCH), not touched by this batch
+007df340	100.0	0	0	-	already matched in repo (check.py MATCH), not touched by this batch

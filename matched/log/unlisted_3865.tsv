@@ -1,0 +1,5 @@
+00bdeb90	100.0	0	1	/O2 /Gy /EHsc	new: x87 float+=double eps, byte tag at +0, thiscall ret 4 (union float/byte)
+00bdebc0	100.0	0	1	/O2 /Gy /EHsc	new: same shape as 00bdeb90 with tag 11
+00bea2a0	100.0	0	1	/O2 /Gy /EHsc	new: same shape as 00bdeb90 with tag 10
+00ea9190	100.0	0	0	default	unchanged: existing StaticInit match
+00ea9840	100.0	0	0	default	unchanged: existing StaticInit match

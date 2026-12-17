@@ -1,0 +1,5 @@
+0089f640	100.0	0	1	default	int Less: unsigned compare of this->v with *p (sbb/neg form)
+0089f650	100.0	0	1	default	same shape as 0089f640
+0089f7b0	100.0	0	0	default	already MATCH file, verified by check.py
+008a3bf0	100.0	0	1	default	Pair16::Zero stores two 0.0 doubles, returns this (mov eax,ecx)
+008b6830	100.0	0	0	default	already MATCH file, verified by check.py

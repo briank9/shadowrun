@@ -1,0 +1,5 @@
+00653380	100.0	0	0	default	MATCH (gen: bool B18)
+00653640	100.0	0	0	default	MATCH (batch unlisted_*: tail call virtual slot 7 on member at +0x90, null-checked)
+00653660	100.0	0	0	default	MATCH (batch unlisted_*: tail call virtual slot 8 on member at +0x90, null-checked)
+006536a0	100.0	0	0	default	MATCH (batch unlisted_*: tail call virtual slot 9 on member at +0x90, null-checked)
+00653820	100.0	0	0	default	MATCH (automatch: template iteq)

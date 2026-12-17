@@ -1,0 +1,5 @@
+0051c060	100.0	0	1	default	stdcall Pair copy under if (d)
+005265e0	100.0	0	1	default	pre-matched (file already present, MATCH on verify)
+00531eb0	100.0	0	3	default	C9::Init returns *this; vtable store via extern g_vt_00f27b44 (literal gave 84%)
+00535ef0	100.0	0	1	default	pre-matched (file already present, MATCH on verify)
+0053d360	100.0	0	1	default	pre-matched (file already present, MATCH on verify)

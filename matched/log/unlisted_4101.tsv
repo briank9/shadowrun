@@ -1,0 +1,5 @@
+0078d1f0	100.0	0	0	default	MATCH (automatch: template stdcdecl2)
+0078d390	100.0	0	0	default	MATCH (gen_clusters: C04)
+0078d3b0	100.0	0	0	default	MATCH (batch unlisted_*: It at index i, stride 16, hidden return pointer)
+0078e570	100.0	0	0	default	MATCH (batch unlisted_*: stdcall lookup(0x11), returns byte at +0xc or 0)
+0079cf80	100.0	0	0	default	MATCH (batch unlisted_*: Iter advance by 20*n, thiscall)

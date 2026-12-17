@@ -1,0 +1,5 @@
+008c6c30	100.0	0	0	default	unchanged: existing match
+008dacc0	100.0	0	0	default	unchanged: existing match
+008dbd80	100.0	0	0	default	unchanged: existing match
+008f08c0	100.0	0	6	default	new: thiscall FloatBox::Init(a,b,c) x87 copies; store order f4,f0c,f10,f14,f8,f0 needed
+008fd140	100.0	0	0	default	unchanged: existing match

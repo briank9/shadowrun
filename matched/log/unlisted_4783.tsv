@@ -1,0 +1,5 @@
+004045d0	100.0	0	1	default	cdecl strcpy_s(p1,200,p2) returned directly
+00408b30	100.0	0	1	default	pre-matched (file already present, MATCH on verify)
+00408b70	100.0	0	1	default	pre-matched (file already present, MATCH on verify)
+00409870	100.0	0	1	default	stdcall: *p2=1; *p1=0; return 0
+00411980	100.0	0	1	default	pre-matched (file already present, MATCH on verify)

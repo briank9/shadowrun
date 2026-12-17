@@ -1,0 +1,5 @@
+004ea930	60.0	0	9	/O1 /Gy	partial 60%: U::Set bit op; default flags give 14.8%, original recomputes ~x in place
+004f93b0	100.0	0	1	default	pre-matched (file already present, MATCH on verify)
+004fc960	100.0	0	1	default	pre-matched (file already present, MATCH on verify)
+00511420	100.0	0	1	default	pre-matched (file already present, MATCH on verify)
+00512190	100.0	0	1	default	Ob::Tail: flags update then vcall tail jump through slot 27

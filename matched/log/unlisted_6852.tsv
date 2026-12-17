@@ -1,0 +1,5 @@
+00544410	100.0	0	0	default	unchanged: existing match
+00547f90	100.0	0	0	default	unchanged: existing match
+00548b10	100.0	0	0	default	unchanged: existing match
+00555590	100.0	0	0	default	unchanged: existing match
+0055fbc0	100.0	0	14	default	new: thiscall with out-param local (uninitialised), table at +0x50 kept in esi, Get via sub-object at +0x10

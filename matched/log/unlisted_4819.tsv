@@ -1,0 +1,5 @@
+008fbfb0	100.0	0	0	-	already matched in repo (check.py MATCH), not touched by this batch
+009149b0	100.0	0	3	/O2 /Gy /EHsc /arch:SSE2 /MD	new: ElemAt stores base+idx*17 into *out and returns out (return out needed for eax register choice)
+0091e8d0	100.0	0	4	/O2 /Gy /EHsc /arch:SSE2 /MD	new: Vec4 zero, must return this (ret_this variant) to get mov eax,ecx
+00938de0	100.0	0	0	-	already matched in repo (check.py MATCH), not touched by this batch
+009531e0	100.0	0	0	-	already matched in repo (check.py MATCH), not touched by this batch

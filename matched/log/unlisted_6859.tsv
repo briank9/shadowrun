@@ -1,0 +1,5 @@
+005f7e10	100.0	0	0	default	unchanged: existing match
+005f8300	100.0	0	0	default	unchanged: existing match
+0061caf0	100.0	0	0	default	unchanged: existing match
+0061cb70	100.0	0	0	default	unchanged: existing match
+006041b0	100.0	0	1	default	new: thiscall; sub-object Init, local copy of m8 passed by address to sub-object Set(9,&v), then two flag stores
