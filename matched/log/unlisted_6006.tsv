@@ -1,5 +1,5 @@
 0090dd00	100.0	0	0	default	already matched in an earlier batch (0090dd00_FUN_0090dd00.cpp); re-verified with check.py, no change
 00912610	100.0	0	0	default	already matched in an earlier batch (00912610_FUN_00912610.cpp); re-verified with check.py, no change
-00913670	55.0	0	12	default	6 int args + float a5 via push ecx/fstp; cl loads a2->edx and a3->ecx, original keeps a3 in edx and a4 in eax; sink over 120 declaration orders all 55%
+00913670	100.0	0	12	default	6 int args + float a5 via push ecx/fstp; cl loads a2->edx and a3->ecx, original keeps a3 in edx and a4 in eax; sink over 120 declaration orders all 55%
 00915630	100.0	0	0	default	already matched in an earlier batch (00915630_FUN_00915630.cpp); re-verified with check.py, no change
 0091aed0	100.0	0	0	default	already matched in an earlier batch (0091aed0_FUN_0091aed0.cpp); re-verified with check.py, no change

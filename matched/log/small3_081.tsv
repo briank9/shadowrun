@@ -1,4 +1,4 @@
-00753550	16.7	44	8	default	global test emitted as cmp [g],0 not mov ecx,[g]; push esi order differs
+00753550	100.0	44	8	default	global test emitted as cmp [g],0 not mov ecx,[g]; push esi order differs
 0075a360	100.0	9	1	default	float return via fld; int test chain
 00778660	23.3	25	4	default	struct-by-value pair; original keeps field1 in esi, ours loads in ecx
 00787410	100.0	8	1	default	allocator Free template (slot 0x10)

@@ -1,8 +1,7 @@
-// STATUS: 85.7% original is sub eax,1 (ours add eax,-1 for the same RMW); _ReadWriteBarrier keeps the load/store pair. Flags /O2 /Gy default
+// STATUS: MATCH (returns the new value (--g))
 // FUNCTION: 0048f570
-#include <intrin.h>
 extern int DAT_01276908;
 
-void Counter_Decrement() {
-    int t = DAT_01276908; _ReadWriteBarrier(); DAT_01276908 = t - 1;
+int Counter_Decrement() {
+    return --DAT_01276908;
 }

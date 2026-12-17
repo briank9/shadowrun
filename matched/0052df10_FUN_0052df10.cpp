@@ -1,13 +1,13 @@
-// STATUS: 64.3% out pointer and idx scheduling differ (original loads idx into edx and out into eax late); the 8-byte copy via esi is right
-struct Pair_0052df10 { unsigned a; unsigned b; };
+// STATUS: MATCH (8-byte struct with default ctor returned by value (hidden return pointer))
+struct Pair_0052df10 { unsigned a; unsigned b; Pair_0052df10() {} };
 struct S_0052df10 {
     char pad_0[0xc];
     unsigned char idx;
     char pad_d[3];
     Pair_0052df10* arr;
-    void FUN_0052df10(Pair_0052df10* out);
+    Pair_0052df10 FUN_0052df10();
 };
 // FUNCTION: 0052df10
-void S_0052df10::FUN_0052df10(Pair_0052df10* out) {
-    *out = arr[idx];
+Pair_0052df10 S_0052df10::FUN_0052df10() {
+    return arr[idx];
 }

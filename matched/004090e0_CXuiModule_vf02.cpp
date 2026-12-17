@@ -1,6 +1,6 @@
-// STATUS: 60.0% the original passes the leftover ecx (not this) as 2nd arg after the virtual call with no reload; C cannot express it
+// STATUS: MATCH (callee takes only the float (no second arg))
 // FLAGS: /O2 /Gy
-void __stdcall Xui_LockedInitAll(float f, int second);
+void __stdcall Xui_LockedInitAll(float f);
 
 struct CXuiModule {
   virtual void f0();
@@ -14,5 +14,5 @@ struct CXuiModule {
 // FUNCTION: 004090e0
 void CXuiModule::vf02(float f) {
   this->f4();
-  Xui_LockedInitAll(f, 0);
+  Xui_LockedInitAll(f);
 }

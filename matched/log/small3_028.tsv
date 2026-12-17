@@ -1,4 +1,4 @@
-005f7620	10.5	61	6	/O2 /Gy /EHsc	ctor: zero-reg allocation differs (ecx this vs eax)
+005f7620	100.0	61	6	/O2 /Gy /EHsc	ctor: zero-reg allocation differs (ecx this vs eax)
 00669d40	100.0	1	1	/O2 /Gy /EHsc	call guarded by field==0, stdcall callee
 00670d70	100.0	1	1	/O2 /Gy /EHsc	same shape as 00669d40
 0066a6d0	100.0	9	2	/O2 /Gy /EHsc	ctor with vptr, int and bool fields

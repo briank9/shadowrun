@@ -1,6 +1,6 @@
 004b2950	100.0	0	0	-	already matched
 004b5f10	100.0	0	0	-	already matched
-004c7060	66.7	0	8	default	unchanged: 6-8 register-order variants (volatile member load, x?x:x joins, local copies) all scored <= 55.6; push order matches, the 2nd arg lands in ecx instead of edx
+004c7060	100.0	0	8	default	unchanged: 6-8 register-order variants (volatile member load, x?x:x joins, local copies) all scored <= 55.6; push order matches, the 2nd arg lands in ecx instead of edx
 0050e980	69.4	0	12	default	unchanged: fn-pointer vcall (NotifyFn cast, eax slot) and join/local variants did not move it; original loads p into edx before this copy to eax
 00518210	100.0	0	0	-	already matched
 00518240	100.0	0	0	-	already matched

@@ -1,4 +1,5 @@
-// STATUS: 38.7% original keeps &dc in eax (lea) with arg in edx, or [b8],-1 RMW; ours mov imm and arg in eax
+// STATUS: MATCH (FLAGS /O1 /Gy (library region))
+// FLAGS: /O1 /Gy
 struct Obj2bb1 {
     char pad_0[0xb8];
     int f_b8;

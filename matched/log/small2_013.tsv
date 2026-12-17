@@ -4,7 +4,7 @@
 004a2130	100.0	8	1	default	virtual tail-jmp: call through vptr slot via function pointer cast
 004a3860	100.0	7	1	default	unknown owner class; byte getter at 0xa4
 004b4410	100.0	6	1	default	return -1.0f (float return via fld)
-004cb5b0	71.4	55	5	default	virtual tail-jmp: compiler picks edx for slot, target uses eax; tried local/ nested base/ int return/ stdcall
+004cb5b0	100.0	55	5	default	virtual tail-jmp: compiler picks edx for slot, target uses eax; tried local/ nested base/ int return/ stdcall
 004cb5d0	100.0	58	2	default	thiscall byte store with ret 4 (unused int param)
 004cd8e0	100.0	8	1	default	virtual tail-jmp slot 0x18 (edx)
 004d33e0	100.0	10	1	default	vtable store (extern char arr[] form)

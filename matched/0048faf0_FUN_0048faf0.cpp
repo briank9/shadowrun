@@ -1,11 +1,11 @@
-// STATUS: 90.0% callee arg a lands in ecx, original uses edx (arg-form, local-order and x?x:x sinks tried, no change)
-void __stdcall G_0048f940(int, int, int);
+// STATUS: MATCH (thiscall member forwarding to another member on this (ecx kept))
 struct S {
-    static void __stdcall FUN_0048faf0(int a, int b);
+    void __thiscall G_0048f940(int, int, int);
+    void __thiscall FUN_0048faf0(int a, int b);
 };
 
 // FUNCTION: 0048faf0
-void __stdcall S::FUN_0048faf0(int a, int b)
+void S::FUN_0048faf0(int a, int b)
 {
     G_0048f940(a, 4, b);
 }

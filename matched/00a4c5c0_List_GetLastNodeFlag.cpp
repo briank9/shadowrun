@@ -1,4 +1,4 @@
-// STATUS: 87.5% last: original reloads n through ecx for the next-pointer load and returns bool via cl/eax
+// STATUS: MATCH (returns the out pointer; loop written while (n->next4) n = n->next4)
 struct LNode {
     char pad_00[4];
     LNode* next4;
@@ -8,18 +8,13 @@ struct LNode {
 struct LList {
     char pad_00[4];
     LNode* head4;
-    void GetLastNodeFlag(bool* out);
+    bool* GetLastNodeFlag(bool* out);
 };
 
 // FUNCTION: 00a4c5c0
-void LList::GetLastNodeFlag(bool* out) {
+bool* LList::GetLastNodeFlag(bool* out) {
     LNode* n = (LNode*)this;
-    LNode* it = head4;
-    if (it != 0) {
-        do {
-            n = it;
-            it = n->next4;
-        } while (it != 0);
-    }
+    while (n->next4) n = n->next4;
     *out = n->f0c != 0;
+    return out;
 }

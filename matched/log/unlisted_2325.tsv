@@ -2,4 +2,4 @@
 004559d0	100.0	0	0		already matched, verified
 0045c6f0	100.0	0	0		already matched, verified
 0045cb40	100.0	0	0		already matched, verified
-0045fe70	22.2	300	12	default,/O1 /Gy,/Od /Gy,/O2 /Oy- /Gy	cdecl returns arg2 (eax); original also loads arg1 into edx (dead) first; no shape found (volatile copy, ternary, arithmetic forms all drop it)
+0045fe70	100.0	300	12	default,/O1 /Gy,/Od /Gy,/O2 /Oy- /Gy	cdecl returns arg2 (eax); original also loads arg1 into edx (dead) first; no shape found (volatile copy, ternary, arithmetic forms all drop it)

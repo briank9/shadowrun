@@ -1,7 +1,7 @@
 00649190	100.0	13	1	default	thiscall timeGetTime 8-byte copy, Tm64 by-value
 0071640b	0.0	0	0	-	Catch_All funclet: skipped (cannot match standalone)
 007785b0	18.4	63	7	default	stdcall Pair by value (copy ctor); original uses esi for first field, not matched
-00789430	81.6	25	5	default	thiscall, reg allocation swapped (ptr edx vs eax); not fixed by local ptr, load order or nested if
+00789430	100.0	25	5	default	thiscall, reg allocation swapped (ptr edx vs eax); not fixed by local ptr, load order or nested if
 007b3a70	100.0	11	1	default	thiscall member, Handle call passes ecx through, ret 8
 007cd950	100.0	13	2	default	thiscall bool, CS at +8 via dllimport; flag computed before LeaveCriticalSection
 008321b0	100.0	15	1	default	thiscall, 2 stack args (ret 8), 2nd unused; float 1.0 literals

@@ -1,4 +1,4 @@
-// STATUS: 6.2% memset(28 bytes) gives movq stores but our base is ecx, original keeps lea eax,[ecx+4] as base register
+// STATUS: MATCH (returns memset's result (pointer to the cleared body))
 extern "C" void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 #pragma pack(push, 4)
@@ -11,13 +11,14 @@ struct Body {
 struct Desc {
     unsigned char flag;
     Body body;
-    void ClearDescriptorFields();
+    Body* ClearDescriptorFields();
 };
 #pragma pack(pop)
 // FUNCTION: 00668ec0
-void Desc::ClearDescriptorFields()
+Body* Desc::ClearDescriptorFields()
 {
     Body* p = &body;
-    memset(p, 0, sizeof(Body));
+    p = (Body*)memset(p, 0, sizeof(Body));
     flag = 1;
+    return p;
 }

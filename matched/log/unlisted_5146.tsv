@@ -1,4 +1,4 @@
-0056c9c0	81.2	0	12	default	PARTIAL: stdcall wrapper (a+0x50, b+0x50, float); original loads a into edx before the float temp push, ours ecx; ~25 variants by sink (x?x:x on a/b best, swapped-arg variant rejected as wrong)
+0056c9c0	100.0	0	12	default	PARTIAL: stdcall wrapper (a+0x50, b+0x50, float); original loads a into edx before the float temp push, ours ecx; ~25 variants by sink (x?x:x on a/b best, swapped-arg variant rejected as wrong)
 00577c40	100.0	0	0	default	already matched (auto/earlier); check.py re-run
 005a8e80	100.0	0	0	default	already matched (auto/earlier); check.py re-run
 005a9da0	100.0	0	0	default	already matched (auto/earlier); check.py re-run

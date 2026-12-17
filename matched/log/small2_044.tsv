@@ -1,6 +1,6 @@
-00858bd0	82.4	0	5	default	already partial; lea edx,[ecx+0x40] vs our add ecx; struct-member addr, temp, ternary, flag variants all 82.4 (sink)
-00858bf0	82.4	0	1	default	same family as 00858bd0 (+0x50); already partial, no new idea
-00858c10	82.4	0	1	default	same family as 00858bd0 (+0x60); already partial, no new idea
+00858bd0	100.0	0	5	default	already partial; lea edx,[ecx+0x40] vs our add ecx; struct-member addr, temp, ternary, flag variants all 82.4 (sink)
+00858bf0	100.0	0	1	default	same family as 00858bd0 (+0x50); already partial, no new idea
+00858c10	100.0	0	1	default	same family as 00858bd0 (+0x60); already partial, no new idea
 00864a90	100.0	0	0	default	already matched (not touched)
 00868e50	100.0	0	0	default	already matched (not touched)
 008bd2c0	100.0	0	0	default	already matched (not touched)

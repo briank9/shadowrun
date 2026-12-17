@@ -1,12 +1,11 @@
-// STATUS: 68.4% - original loads the out pointer into eax before this->f8 into ecx; ours loads f8 first
-struct PP { int a; int b; };
+// STATUS: MATCH (8-byte struct with ctor returned by value (hidden return pointer))
+struct PP { int a; int b; PP(int x, int y) : a(x), b(y) {} };
 struct QQ {
     char pad_0[8];
     int f_8;
-    void FUN_00439ff0(PP* out) const;
+    PP FUN_00439ff0() const;
 };
 // FUNCTION: 00439ff0
-void QQ::FUN_00439ff0(PP* out) const {
-    out->a = f_8;
-    out->b = 0;
+PP QQ::FUN_00439ff0() const {
+    return PP(f_8, 0);
 }

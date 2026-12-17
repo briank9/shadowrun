@@ -1,5 +1,5 @@
 005ea900	100.0	22	2	default	thiscall Wrap(a,idx,c) -> element ptr (size 0x18) ctor_dtor
-005f8740	41.4	54	8	default	ctor(void*) with virtual dtor: vptr store placed after zero stores in ours, original vptr first (not solved)
+005f8740	100.0	54	8	default	ctor(void*) with virtual dtor: vptr store placed after zero stores in ours, original vptr first (not solved)
 00639840	100.0	11	1	default	thiscall, global provider Gen(8,buf); byte flags
 00639860	100.0	7	1	default	same as 00639840 with 16 bytes
 00658760	100.0	10	1	default	thiscall, cdecl w_timeGetTime(local[2]) then *p - this->start

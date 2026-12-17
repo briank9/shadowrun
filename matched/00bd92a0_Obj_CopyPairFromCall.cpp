@@ -1,4 +1,4 @@
-// STATUS: 53.6% ours loads out (arg) into ecx, original keeps h in ecx and out in eax; store order/types/locals did not change it
+// STATUS: MATCH (returns the out pointer)
 // FLAGS: /O1 /Gy
 struct Inner {
   unsigned int GetX();
@@ -7,12 +7,13 @@ struct Inner {
 struct PairObj {
   unsigned int a;
   Inner* b;
-  void CopyPairFromCall(unsigned int* out);
+  unsigned int* CopyPairFromCall(unsigned int* out);
 };
 
 // FUNCTION: 00bd92a0
-void PairObj::CopyPairFromCall(unsigned int* out) {
+unsigned int* PairObj::CopyPairFromCall(unsigned int* out) {
   unsigned int h = b->GetX();
   out[0] = a;
   out[1] = h;
+  return out;
 }

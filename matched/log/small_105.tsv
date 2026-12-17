@@ -5,7 +5,7 @@
 005e8c20	100.0	1	1	default	helper then clear low 4 flag bits, return this
 005f0080	100.0	1	1	default	Prepare then return float at +0xa64
 005f0090	100.0	1	1	default	Prepare then return this+0xa48
-0060bdf0	75.0	60	3	default	cdecl 1-arg call; original add esp,4, ours pop ecx (LTCG same)
+0060bdf0	100.0	60	3	default	cdecl 1-arg call; original add esp,4, ours pop ecx (LTCG same)
 0060e5b0	100.0	40	3	default	g?g:g then +0x130 thiscall tail jmp
 0062f990	100.0	1	1	default	stdcall p+0x48 tail call
 00641520	100.0	1	1	default	nested dword at this+0xe28

@@ -1,5 +1,5 @@
 00466e90	100.0	0	0	default	already matched (check.py MATCH)
 00467170	100.0	0	0	default	already matched (check.py MATCH)
 00467190	100.0	0	0	default	already matched (check.py MATCH)
-0046d9f0	76.5	0	4	default	partial: 8-byte copy, loads then stores; register/store order differs
+0046d9f0	100.0	0	4	default	partial: 8-byte copy, loads then stores; register/store order differs
 00471d30	41.2	0	6	default	partial: bool getter; cl builds bool temp + xor, original uses two early returns

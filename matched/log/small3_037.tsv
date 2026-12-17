@@ -14,7 +14,7 @@
 00bb0028	100.0	20	1	default	thiscall, two no-arg cdecl calls, then byte store
 00bd9280	100.0	20	2	default	copy-assign returning this (eax = this at entry); void version gave 15.8pct
 00bdaed0	100.0	20	1	default	indexed dword read data[i+2+n*2]
-00bdaf40	89.5	21	4	default	cmp/setle/store bool; original keeps out ptr in eax, plain C++ reloads it into edx
+00bdaf40	100.0	21	4	default	cmp/setle/store bool; original keeps out ptr in eax, plain C++ reloads it into edx
 00404290	100.0	21	1	default	null check then stdcall free (ptr, DAT)
 00427740	100.0	21	1	naked asm	stdcall wrapper saving two stack args in esi/edi around a call
 00427a10	100.0	21	1	naked asm	eax/ecx register convention: push [ecx+4], eax=[ecx+8], ecx=0, call, add esp 4, return 0

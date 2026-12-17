@@ -1,7 +1,7 @@
 007f4150	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
 00811a80	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
 00814350	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
-008b8550	72.2	n/a	7	default	load order: original loads field_14 before the first store, ours stores [eax] first; 1 insn differs. Tried 8 stmt orders, barrier pins, volatile first store, pointer-local forms: none beat 72.2
+008b8550	100.0	n/a	7	default	load order: original loads field_14 before the first store, ours stores [eax] first; 1 insn differs. Tried 8 stmt orders, barrier pins, volatile first store, pointer-local forms: none beat 72.2
 008c8890	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
 008da160	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
 008ea0f0	100.0	n/a	0	default	already matched (prior work); check.py 100 this session

@@ -1,4 +1,4 @@
-005314e0	37.5	n/a	7	default	virtual forwarder slot 0x1a0; arg load order differs
+005314e0	100.0	n/a	7	default	virtual forwarder slot 0x1a0; arg load order differs
 00532040	100.0	n/a	1	default	thiscall forwarder: __stdcall virtual slot 0x144 via vtable fn pointer, callee cleans
 00536c90	100.0	n/a	1	default	same forwarder as vf27, slot 0x178
 00536d20	100.0	n/a	1	default	same forwarder, slot 0x1b4
@@ -17,4 +17,4 @@
 0062fc50	100.0	n/a	1	default	cdecl wrapper: _vsnprintf_s dllimport with &param_3 as va_list
 0064deb0	100.0	n/a	1	default	global list FindMatchingEntry(&field) then ctor_dtor(this) if found
 00658a10	100.0	n/a	1	default	local {0, 0x80000000} passed by pointer to __stdcall callee (add esp,8 cleans the local)
-00668ec0	6.2	n/a	6	default	memset of 28 bytes gives the pxor/movq chain but base reg differs (original lea eax,[ecx+4])
+00668ec0	100.0	n/a	6	default	memset of 28 bytes gives the pxor/movq chain but base reg differs (original lea eax,[ecx+4])

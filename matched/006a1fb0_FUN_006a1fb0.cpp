@@ -1,8 +1,11 @@
-// STATUS: 88.9% lea ecx vs original lea edx for the &arg2 push (register choice; 11 join/temp variants and 5 flag sets did not change it)
-void __stdcall Callee_0065d700(int* p, int v);
+// STATUS: MATCH (thiscall member forwarding to another member on this (ecx kept))
+struct Obj_006a1fb0 {
+    void __thiscall Callee_0065d700(int* p, int v);
+    void __thiscall FUN_006a1fb0(int a, int b, int c);
+};
 
 // FUNCTION: 006a1fb0
-void __stdcall FUN_006a1fb0(int a, int b, int c)
+void Obj_006a1fb0::FUN_006a1fb0(int a, int b, int c)
 {
     Callee_0065d700(&b, c);
 }

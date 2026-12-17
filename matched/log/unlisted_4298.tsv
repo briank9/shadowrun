@@ -2,4 +2,4 @@
 00636d20	100.0	0	1	default	existing matched file (verified now)
 0063c660	100.0	0	n/a	default	new: sub then clamp at 0 (jns)
 0063ce50	100.0	0	n/a	default	new: store to field and to pointer target field
-0063db90	26.3	0	n/a	default	PARTIAL 26.3: ring advance, out-ptr register role differs (eax/edx)
+0063db90	100.0	0	n/a	default	PARTIAL 26.3: ring advance, out-ptr register role differs (eax/edx)

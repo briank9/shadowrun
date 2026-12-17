@@ -1,4 +1,4 @@
-// STATUS: 81.6% same code shape, but the pointer lands in edx (original: eax) and the loaded values swap eax/edx; compare and store order match
+// STATUS: MATCH (returns the second loaded value (eax role at ret))
 extern int g_targetA;
 extern int g_targetB;
 
@@ -8,11 +8,11 @@ struct Pos {
     int y;
     char pad_1[0x30 - 0x10];
     unsigned char flag;
-    void StoreAndCheckBounds(int* src);
+    int StoreAndCheckBounds(int* src);
 };
 
 // FUNCTION: 00789430
-void Pos::StoreAndCheckBounds(int* src) {
+int Pos::StoreAndCheckBounds(int* src) {
     int a = src[0];
     x = a;
     int b = src[1];
@@ -22,4 +22,5 @@ void Pos::StoreAndCheckBounds(int* src) {
             flag = 1;
         }
     }
+    return b;
 }

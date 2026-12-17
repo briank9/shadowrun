@@ -1,11 +1,12 @@
-// STATUS: 81.2% Havok_FUN_0060b740: out pointer loaded into ecx; original keeps it in eax and the flag in cl (bool*, unsigned char, ternary variants all 81.2)
+// STATUS: MATCH (returns the out pointer)
 struct S {
   char pad_0[0x60];
   int f_60;
-  void Havok_FUN_0060b740(bool* out);
+  bool* Havok_FUN_0060b740(bool* out);
 };
 
 // FUNCTION: 0060b740
-void S::Havok_FUN_0060b740(bool* out) {
+bool* S::Havok_FUN_0060b740(bool* out) {
   *out = f_60 != 0;
+  return out;
 }

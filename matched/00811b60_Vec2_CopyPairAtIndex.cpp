@@ -1,12 +1,12 @@
-// STATUS: 59.4% original loads [0x2a8] into esi before [0x2ac] and keeps a in esi; ours loads the pair in the other order
-struct Pair8 { int a; int b; };
+// STATUS: MATCH (8-byte struct with default ctor returned by value (hidden return pointer))
+struct Pair8 { int a; int b; Pair8() {} };
 struct Vec2Table {
     char pad_00[0x2a8];
-    void CopyPairAtIndex(int* out, int idx);
+    Pair8 pairs[1];
+    Pair8 CopyPairAtIndex(int idx);
 };
 
 // FUNCTION: 00811b60
-void Vec2Table::CopyPairAtIndex(int* out, int idx) {
-    Pair8 v = ((Pair8*)((char*)this + 0x2a8))[idx];
-    *(Pair8*)out = v;
+Pair8 Vec2Table::CopyPairAtIndex(int idx) {
+    return pairs[idx];
 }

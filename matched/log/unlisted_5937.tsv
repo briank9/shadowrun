@@ -1,5 +1,5 @@
 008b9060	100.0	0	0	default	already matched before this batch (008b9060_FUN_008b9060.cpp)
-008bae00	74.4	0	0	default	partial: 16-byte double+int copy loop; src/dst register swap (ecx/eax) unresolved
+008bae00	100.0	0	0	default	partial: 16-byte double+int copy loop; src/dst register swap (ecx/eax) unresolved
 008c1600	100.0	0	0	default	already matched before this batch (008c1600_FUN_008c1600.cpp)
 008d62d0	100.0	0	0	default	already matched before this batch (008d62d0_FUN_008d62d0.cpp)
 008d7a40	100.0	0	0	default	already matched before this batch (008d7a40_FUN_008d7a40.cpp)

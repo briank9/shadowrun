@@ -1,9 +1,8 @@
-// STATUS: 56.4% the global test is cmp [mem],0 in ours; original loads the global into ecx and tests ecx (this is not reproduced by pointer, int or inline-helper forms)
+// STATUS: MATCH (callee is a thiscall member on the global (mov ecx,[g]; test ecx))
 // FUNCTION: 007c2ff0
-extern void* g_dat_1959e38;
-void __stdcall Obj_CullIfSceneAvailable(void* obj);
-
-template <class T> inline bool HasObj(T* p) { return p != 0; }
+struct humanPlayer;
+struct Scene { void __thiscall Obj_CullIfSceneAvailable(humanPlayer* obj); };
+extern Scene* g_dat_1959e38;
 
 struct humanPlayer {
   void** vftable;
@@ -16,8 +15,8 @@ void humanPlayer::vf32() {
   typedef char (__thiscall *Fn)(humanPlayer*);
   char cVar1 = ((Fn)((void**)vftable)[0x13])(this);
   if (cVar1 == 0) {
-    if (HasObj(g_dat_1959e38)) {
-      Obj_CullIfSceneAvailable(this);
+    if (g_dat_1959e38) {
+      g_dat_1959e38->Obj_CullIfSceneAvailable(this);
     }
   }
   field_554 = 1;

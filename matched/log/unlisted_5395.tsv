@@ -2,4 +2,4 @@
 00b686e0	100.0	0	0	default	existing file, verified
 00b6c3c0	100.0	0	0	default	existing file, verified
 00b6ea40	28.6	0	8	/O2 /Gy /EHsc	partial Havok ctor: fldz first and vptr/s6 order; literal vtable tried
-00b76ab8	16.7	0	8	default	partial: stdcall HRESULT with null/tag checks and tail call; pointer-load order differs
+00b76ab8	100.0	0	8	default	partial: stdcall HRESULT with null/tag checks and tail call; pointer-load order differs

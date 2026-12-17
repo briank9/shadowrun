@@ -1,4 +1,4 @@
-// STATUS: 0.0% (register-convention static, arg in ax)
+// STATUS: MATCH (already matched as written (stale status))
 // FLAGS: /O2 /Gy
 // FUNCTION: 00afc790
 static float FUN_00afc790(unsigned short x)

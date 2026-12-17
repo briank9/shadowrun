@@ -4,9 +4,9 @@
 0069ee30	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
 00712b60	66.7	n/a	3	default	partial kept: original uses the literal address 0x11019d8 for the object (not reproducible); shared constant-4 local variants gave no gain
 00724880	100.0	n/a	3	default	`f8=0; fc=0xffffffff; unsigned d=g_defaultValue; f14=0; f10=d; return this;` (no zero local); previous 51.3%
-00736e90	61.5	n/a	9	/O1 /Oy- /Gy (file FLAGS)	partial kept: original keeps v in esi (push esi), ours in ecx; flag and value-local variants tried, none better
-00736ec0	61.5	n/a	9	/O1 /Oy- /Gy (file FLAGS)	partial kept: same template as 00736e90 (offset 0x20); 32 sink variants on 00736e90 gave no gain
-00736ef0	61.5	n/a	9	/O1 /Oy- /Gy (file FLAGS)	partial kept: same template as 00736e90 (offset 0x24); 32 sink variants on 00736e90 gave no gain
+00736e90	100.0	n/a	9	/O1 /Oy- /Gy (file FLAGS)	partial kept: original keeps v in esi (push esi), ours in ecx; flag and value-local variants tried, none better
+00736ec0	100.0	n/a	9	/O1 /Oy- /Gy (file FLAGS)	partial kept: same template as 00736e90 (offset 0x20); 32 sink variants on 00736e90 gave no gain
+00736ef0	100.0	n/a	9	/O1 /Oy- /Gy (file FLAGS)	partial kept: same template as 00736e90 (offset 0x24); 32 sink variants on 00736e90 gave no gain
 00745090	15.4	n/a	0	default	partial kept: original has a dead 4-byte slot (push ecx, later zeroed) before a 3-arg stdcall; not resolved
 00750660	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
 00770c00	38.5	n/a	8	default	partial kept: local m and != forms tried (/O1 gives 0%); not reproduced

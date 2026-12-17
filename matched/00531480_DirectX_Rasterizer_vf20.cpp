@@ -1,4 +1,4 @@
-// STATUS: 86.7% tail jump: the store back into the arg slot is right; the vtable slot load is in eax, the original loads it into edx (after the store, before the jmp)
-#include <intrin.h>
+// STATUS: MATCH (COM-style __stdcall virtual on the arg, result returned)
+struct IRast { virtual void __stdcall f0(); virtual void __stdcall f1(); virtual long __stdcall f2(); };
 // FUNCTION: 00531480
-void __stdcall DirectX_Rasterizer_vf20(void* o) { void** vt = *(void***)o; _ReadWriteBarrier(); ((void(__stdcall*)(void*))vt[2])(o); }
+long __stdcall DirectX_Rasterizer_vf20(IRast* o) { return o->f2(); }

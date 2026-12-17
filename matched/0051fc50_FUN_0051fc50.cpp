@@ -1,9 +1,11 @@
-// STATUS: 88.9% partial (register choice differs)
-// Forwards (b, c) to a stdcall callee; ret 0xc (3 args, the first unused).
-void __stdcall Callee_0051fc50(int a, int b);
+// STATUS: MATCH (thiscall member forwarding to another member on this (ecx kept))
+struct Obj_0051fc50 {
+    void __thiscall Callee_0051fc50(int x, int y);
+    void __thiscall FUN_0051fc50(int a, int b, int c);
+};
 
 // FUNCTION: 0051fc50
-void __stdcall FUN_0051fc50(int a, int b, int c)
+void Obj_0051fc50::FUN_0051fc50(int a, int b, int c)
 {
     Callee_0051fc50(b, c);
 }

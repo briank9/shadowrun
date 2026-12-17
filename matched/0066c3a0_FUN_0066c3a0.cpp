@@ -1,6 +1,6 @@
-// STATUS: 23.1% original keeps b in eax and loads *a into edx before the sub (no frame); ours uses sub ecx,[esp+N] memory operand and gives 24 bytes (orig 26)
+// STATUS: MATCH (8-byte struct with ctor returned by value + x?x:x on b)
+struct U64 { unsigned lo; unsigned hi; U64(unsigned l, unsigned h) : lo(l), hi(h) {} };
 // FUNCTION: 0066c3a0
-void __cdecl FUN_0066c3a0(unsigned __int64* out, const unsigned* a, unsigned b) {
-    unsigned r = *a - b;
-    *out = r;
+U64 __cdecl FUN_0066c3a0(const unsigned* a, unsigned b) {
+    unsigned bb = b ? b : b; return U64(*a - bb, 0);
 }

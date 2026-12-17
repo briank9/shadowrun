@@ -1,5 +1,5 @@
 00683390	100.0	0	1	default	MATCH (automatch: template cmpjmp)
 006833a0	100.0	0	1	default	MATCH (automatch: template cmpjmp)
-00683b60	50.0	0	16	default	50.0% FUN_00683b60: value comes out in eax (original: edx) and out ptr loaded into ecx; ordering, barrier and pointer-typed field variants all stay 50
+00683b60	100.0	0	16	default	50.0% FUN_00683b60: value comes out in eax (original: edx) and out ptr loaded into ecx; ordering, barrier and pointer-typed field variants all stay 50
 0068d7d0	100.0	0	1	default	MATCH (automatch: template stores)
 0068e630	100.0	0	1	default	MATCH (automatch: template stores)

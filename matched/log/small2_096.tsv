@@ -1,4 +1,4 @@
-00753550	16.7	0	2	default	partial: global loaded as cmp [g],0 not mov ecx,[g]; test; no change found
+00753550	100.0	0	2	default	partial: global loaded as cmp [g],0 not mov ecx,[g]; test; no change found
 0075a360	100.0	0	0	default	already matched, not touched
 00778660	23.3	0	2	default	partial: field-load order/register (edx ctx, esi saved) not reached; variants equal
 00787410	100.0	0	0	default	already matched, not touched

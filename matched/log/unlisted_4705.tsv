@@ -1,5 +1,5 @@
 00a49290	100.0	0	0	-	already matched in another file
 00a4b460	100.0	0	0	-	already matched in another file
-00a4ed20	52.2	0	9	-	PARTIAL 52.2: copy-ctor-like addref + store; original keeps sub edx,0xc / add edx,0xc noise before the store
+00a4ed20	100.0	0	9	-	PARTIAL 52.2: copy-ctor-like addref + store; original keeps sub edx,0xc / add edx,0xc noise before the store
 00a522a0	100.0	0	5	-	ctor-like: w6=1, vptr=&extern array g_vt_fcb0ec, d12=1; literal vptr 0xfcb0ec does NOT match (must be address of extern)
 00a584d0	100.0	0	5	-	static register-ABI callee: switch(sel) with params (v, sel); needs same-file caller

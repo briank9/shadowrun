@@ -1,5 +1,5 @@
 00ab0780	100.0	0	0	default	already matched before this batch (status.tsv); not touched
 00ab3af0	100.0	0	0	default	already matched before this batch (status.tsv); not touched
 00ab3cc0	100.0	0	0	default	already matched before this batch (status.tsv); not touched
-00ab68c0	42.4	0	5	default	partial: stdcall callee + lea-based sub-object reload not reproduced (seconds not timed)
+00ab68c0	100.0	0	5	default	partial: stdcall callee + lea-based sub-object reload not reproduced (seconds not timed)
 00abe2c0	100.0	0	0	default	already matched before this batch (status.tsv); not touched

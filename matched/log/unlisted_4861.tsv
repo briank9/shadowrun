@@ -1,5 +1,5 @@
-00b88226	76.9	480	6	/O2 /Gy (x87)	thiscall Sub(out,b): out[i]=x-b[i]; ours loads x before b, orig loads b first
+00b88226	100.0	480	6	/O2 /Gy (x87)	thiscall Sub(out,b): out[i]=x-b[i]; ours loads x before b, orig loads b first
 00b89e76	55.6	240	3	default	thiscall SetBit1(on): if on flags|=2 else flags&=-3; orig shares ret via jmp, ours duplicates
 00b8a27c	100.0	60	1	default	thiscall Copy(out): out->x=a_cc, out->y=a_d0, return 0
 00b9fa52	35.7	480	4	default	stdcall byte-swap u16 store at base+*idx; ch/cl byte moves not reproduced
-00ba2bb1	38.7	420	5	default	thiscall SetDc(v): if dc!=v {or [b8],-1; dc=v}; orig lea eax,[dc] with arg in edx, or RMW
+00ba2bb1	100.0	420	5	default	thiscall SetDc(v): if dc!=v {or [b8],-1; dc=v}; orig lea eax,[dc] with arg in edx, or RMW

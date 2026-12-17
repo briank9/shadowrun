@@ -1,7 +1,8 @@
-// STATUS: 95.7% (stored byte and the call arg order: original pushes the arg before the store)
+// STATUS: MATCH (callee is thiscall on the global; FLAGS /O1 /Gy)
+// FLAGS: /O1 /Gy
 // Stores the argument in a global, then calls a stdcall member of the global pool object.
 struct PoolMgr {
-    void __stdcall Destroy(int x);
+    void __thiscall Destroy(int x);
 };
 extern PoolMgr g_1988bf0;
 extern int g_1988be4;

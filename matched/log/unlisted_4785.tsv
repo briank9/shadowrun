@@ -1,5 +1,5 @@
 00443ff0	100.0	120	1	default	cdecl helper then null-checked global vcall slot 7, return 0
 00453030	100.0	240	3	default	pack(1) struct: byte stores plus two unaligned dword copies from src
-004549b0	12.0	900	12	default	init: original copies this to eax and zeroes via ecx; ours zeroes via eax; order and alias variants tried
+004549b0	100.0	900	12	default	init: original copies this to eax and zeroes via ecx; ours zeroes via eax; order and alias variants tried
 00468c40	100.0	90	1	default	thiscall: store zero, stdcall helper(arg), return this
 00468c70	100.0	60	1	default	same shape as 00468c40 with other helper

@@ -10,11 +10,11 @@
 00b8bef3	100.0	9	2	default	early return if value > 2 (if (value<3) gave jae layout)
 00bab2f2	41.2	25	4	default	pointer-add before load not reproduced (offset always folded)
 00bb0837	93.3	18	5	default	tail jmp to stdcall callee not produced; 1-arg callee copies arg to slot
-00bd90f0	80.0	28	6	default	setne register choice differs (cl vs al)
+00bd90f0	100.0	28	6	default	setne register choice differs (cl vs al)
 00bd9a80	100.0	5	1	default	thiscall with 1 unused arg (ret 4); callee cdecl no args
 00c0a880	100.0	13	6	default	extern table + int return (movzx eax); literal address does not match (not masked)
 00408270	100.0	7	1	default	cdecl call then this-method tail jmp
 00452c00	100.0	9	1	default	thiscall 2 args; tail jmp to other class method with same args
 0045c790	81.2	28	6	default	stdcall-like 2 args; register order of value/base differs
 0045cc00	25.0	20	5	default	vtable store: original uses literal 0xf1a524 via mov eax,ecx; extern form gives mov [ecx] (no eax copy)
-00473380	50.0	18	3	default	global flag then tail jmp; compiler folds load into cmp mem, reg form not reproduced
+00473380	100.0	18	3	default	global flag then tail jmp; compiler folds load into cmp mem, reg form not reproduced

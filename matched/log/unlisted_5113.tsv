@@ -1,4 +1,4 @@
-0073fdf0	29.0	na	6	/O2 /Gy /EHsc	partial: thiscall Dispatch(Mk*) calling stdcall A/B(this,3); orig keeps this in eax, P1 in ecx; variants did not flip
+0073fdf0	100.0	na	6	/O2 /Gy /EHsc	partial: thiscall Dispatch(Mk*) calling stdcall A/B(this,3); orig keeps this in eax, P1 in ecx; variants did not flip
 0074bd50	100.0	na	0	default	already at 100 (Construct sister)
 007533a0	100.0	na	1	/O2 /Gy /EHsc	int Get(Obj* p): d=this->dv; if(!d) return 0; return p->v/d
 00775d80	100.0	na	0	default	already at 100 (It ctor)

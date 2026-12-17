@@ -9,7 +9,7 @@
 005c2200	100.0	20	1	default	stdcall; Registry_FindByTypeKey(a,0) then UpdateStep if nonzero
 005f6040	100.0	15	1	default	forward to owner->+0x184->vf4(9,value) (tail call)
 005f6060	100.0	15	1	default	same as vf12 with id 10
-0060c490	73.1	40	6	default	cdecl helper call with stride-0x80 table read; original uses eax temp and add esp,4, ours pop ecx
+0060c490	100.0	40	6	default	cdecl helper call with stride-0x80 table read; original uses eax temp and add esp,4, ours pop ecx
 00614f80	57.7	60	4	default	helper call then tail jmp through vptr of field at +0xa0 (ecx=&field); vptr load order differs
 00614fa0	57.7	20	1	default	same wrapper as 00614f80 with slot 18 (vptr load order differs)
 00614fc0	57.7	20	1	default	same wrapper with slot 19 (vptr load order differs)

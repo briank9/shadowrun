@@ -1,6 +1,6 @@
 00670af0	100.0	10	1	/O2 /Gy	this-call, virtual slot0 release if flag clear
 006789d0	100.0	16	1	/O2 /Gy	thiscall wrapper, stdcall fn ptr from vtable slot 0x8c with obj pushed as arg
-00ba4875	27.3	47	9	/O2 /Gy (best; /O1 /Gy 19.4, /Oy- and /GS- no gain)	stdcall 3 args, ret 0xc; original loads p into ecx before test, not matched
+00ba4875	100.0	47	9	/O2 /Gy (best; /O1 /Gy 19.4, /Oy- and /GS- no gain)	stdcall 3 args, ret 0xc; original loads p into ecx before test, not matched
 00b80073	100.0	3	1	/O2 /Gy	thiscall; pushes this to two stdcall helpers, returns this
 00579700	100.0	3	1	/O2 /Gy	thiscall, frees field +0x18 via stdcall helper with global arg
 0067c180	100.0	3	1	/O2 /Gy	thiscall; calls global obj vslot 0x30 then tail-jumps to the member

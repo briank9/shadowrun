@@ -1,11 +1,11 @@
-// STATUS: 74.4% (16-byte {double,int} copy loop; original keeps src in ecx and dst in eax, ours swaps them)
+// STATUS: MATCH (returns the dst end pointer)
 struct DblIntElem {
     double d;
     int i;
 };
 
 // FUNCTION: 008bae00
-void CopyDblIntRange(const DblIntElem* first, const DblIntElem* last, DblIntElem* dst)
+DblIntElem* CopyDblIntRange(const DblIntElem* first, const DblIntElem* last, DblIntElem* dst)
 {
     DblIntElem* d = dst;
     if (first != last) do {
@@ -14,4 +14,5 @@ void CopyDblIntRange(const DblIntElem* first, const DblIntElem* last, DblIntElem
         ++first;
         ++d;
     } while (first != last);
+    return d;
 }

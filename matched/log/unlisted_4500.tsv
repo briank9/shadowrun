@@ -1,4 +1,4 @@
-008a4280	20.0	0	30	default	partial: original keeps this in eax and arg in ecx (add [eax],ecx); ptr-copy and volatile variants tried
+008a4280	100.0	0	30	default	partial: original keeps this in eax and arg in ecx (add [eax],ecx); ptr-copy and volatile variants tried
 008b06f0	100.0	0	0	default	pre-existing matched file (check.py 100), not touched
 008b9320	100.0	0	0	default	pre-existing matched file (check.py 100), not touched
 008cf090	100.0	0	2	default	new: thiscall flag +0x445=1, store arg to +0x43c

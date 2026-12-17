@@ -1,10 +1,11 @@
-// STATUS: 89.5% compare+store: the original keeps the out pointer in eax after cmp; reorder variants (temp bool, !(v>limit)) did not change it
+// STATUS: MATCH (returns the out pointer)
 struct Obj {
     char pad_0[8];
     int limit;
-    void Obj_StoreLessEqualLimit(bool* out, int v);
+    bool* Obj_StoreLessEqualLimit(bool* out, int v);
 };
 // FUNCTION: 00bdaf40
-void Obj::Obj_StoreLessEqualLimit(bool* out, int v) {
+bool* Obj::Obj_StoreLessEqualLimit(bool* out, int v) {
     *out = v <= limit;
+    return out;
 }

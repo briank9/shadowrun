@@ -1,13 +1,13 @@
-// STATUS: 76.9% original loads b (edx) before fld [ecx]; ours loads x first (fld then mov edx)
+// STATUS: MATCH (returns the out pointer + __restrict on out)
 // FLAGS: /O2 /Gy
 struct Vec2b88226 {
     float x;
     float y;
-    void Sub(float* out, const float* b);
+    float* Sub(float* __restrict out, const float* b);
 };
 // FUNCTION: 00b88226
-void Vec2b88226::Sub(float* out, const float* b) {
-    float* o = out ? out : out;
-    o[0] = x - b[0];
-    o[1] = y - b[1];
+float* Vec2b88226::Sub(float* __restrict out, const float* b) {
+    out[0] = x - b[0];
+    out[1] = y - b[1];
+    return out;
 }

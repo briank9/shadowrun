@@ -11,7 +11,7 @@
 00ba4829	100.0	18	1	/O1 /Gy	COM_AddRefCopy: stdcall, AddRef slot 0
 00ba9b7b	100.0	15	1	/O1 /Gy	Subsystem_TryInitOnce: cdecl, globals compare
 00baf21f	100.0	15	1	/O1 /Gy	Obj_CreateAndStore: thiscall, stdcall callee, if(r!=0) store
-00bb544a	55.0	40	6	/O1 /Oy- /Gy	Obj_ZeroFourDwords: 16-byte zero copy via movsd; store order matches, but original loads p into eax before pushes and copies to edi later; not solved
+00bb544a	100.0	40	6	/O1 /Oy- /Gy	Obj_ZeroFourDwords: 16-byte zero copy via movsd; store order matches, but original loads p into eax before pushes and copies to edi later; not solved
 00b98eb2	100.0	0	0	-	already matched
 00b98eda	100.0	0	0	-	already matched
 00bb11e0	100.0	0	0	-	already matched

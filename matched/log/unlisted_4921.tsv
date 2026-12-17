@@ -1,5 +1,5 @@
 00b81ea1	100.0	0	2	/O1 /Gy	stdcall: Get(a) then thiscall Do(b) on non-null; push [esp+N] from memory = /O1
 00b9adb3	100.0	0	0	-	already matched
 00ba0020	100.0	0	3	/O1 /Gy	stdcall: if (in) return vtbl[9](in) (COM style) else 0x8000ffff; loaded in one shot
-00ba46a2	40.7	0	8	/O2 /Gy	stdcall tail call if (g.a && g.b) Tail(a,b); original loads g.a into ecx before test; all shapes stuck at 40.7
+00ba46a2	100.0	0	8	/O2 /Gy	stdcall tail call if (g.a && g.b) Tail(a,b); original loads g.a into ecx before test; all shapes stuck at 40.7
 00ba4922	100.0	0	2	/O1 /Gy	stdcall vcall slot 6 with null check, E_POINTER-like constant

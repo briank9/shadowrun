@@ -1,5 +1,5 @@
-00baf185	30.4	0	6	default	partial: original pushes a from [esp+8] before loading this; ours loads a into eax first (tried arg order, types, volatile, sink variants)
-00baf19a	30.4	0	1	default	partial: same shape as 00baf185 (different callee)
+00baf185	100.0	0	6	default	partial: original pushes a from [esp+8] before loading this; ours loads a into eax first (tried arg order, types, volatile, sink variants)
+00baf19a	100.0	0	1	default	partial: same shape as 00baf185 (different callee)
 00bb3e50	100.0	0	1	default	new: stdcall (Obj*, byte): if (p) p->flag = c
 00bc5f20	100.0	0	0	default	existing file, verified MATCH
 00bcb300	100.0	0	0	default	existing file, verified MATCH

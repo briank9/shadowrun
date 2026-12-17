@@ -1,4 +1,5 @@
-// STATUS: 30.4% call arg order: original pushes a from [esp+8] before loading this; ours loads a into eax first
+// STATUS: MATCH (FLAGS /O1 /Gy (library region))
+// FLAGS: /O1 /Gy
 int __stdcall Fn_baf185(int a, int b);
 struct Node185 {
     int f0;

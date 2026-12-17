@@ -1,5 +1,5 @@
 00b766ec	100.0	0	0	/O1 /Gy	already matched (existing file, check.py MATCH)
 00b76711	100.0	0	0	/O1 /Gy	already matched (existing file, check.py MATCH)
-00b768ed	57.9	600	8	/O1 /Oy- /Gy	partial: original has no ebp frame and loads a2 into ecx (test ecx,ecx) before the cmp; tried ptr/unsigned params, /O1 /Gz, /O2
+00b768ed	100.0	600	8	/O1 /Oy- /Gy	partial: original has no ebp frame and loads a2 into ecx (test ecx,ecx) before the cmp; tried ptr/unsigned params, /O1 /Gz, /O2
 00b7c87b	100.0	0	0	/O1 /Gy	already matched (existing file, check.py MATCH)
 00ba0db6	100.0	200	1	/O1 /Gy	new from scratch; EnterCS(global), if (g) g->ClearBuckets32(), LeaveCS

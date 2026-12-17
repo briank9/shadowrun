@@ -1,5 +1,5 @@
 005911d0	100.0	0	0	default	already matched by an earlier file (verified with check.py, not re-worked)
 005919a0	100.0	0	0	default	already matched by an earlier file (verified with check.py, not re-worked)
-00591cf0	68.4	0	6	default	PARTIAL: same bytes as 00439ff0 (same load-order problem)
+00591cf0	100.0	0	6	default	PARTIAL: same bytes as 00439ff0 (same load-order problem)
 005944b0	100.0	0	1	default	new file (this + idx*0x38 element address)
 005989a0	100.0	0	0	default	already matched by an earlier file (verified with check.py, not re-worked)

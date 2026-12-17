@@ -1,4 +1,4 @@
-006705d0	91.3	0	8	default	partial: (*p - x) & 0xfff; out ptr in edx vs eax; variants no change
+006705d0	100.0	0	8	default	partial: (*p - x) & 0xfff; out ptr in edx vs eax; variants no change
 00670610	100.0	0	0	default	existing file, verified
 006a4bf0	100.0	0	1	default	new: bitfield-like set of top 5 bits at +0x28
 006d8130	100.0	0	2	default	new: unsigned short min-like, int return (movzx)

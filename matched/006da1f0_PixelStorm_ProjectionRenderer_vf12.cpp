@@ -1,8 +1,7 @@
-// STATUS: 40.0% pushes are right (0,f,e,d,c,b,a) but register temporaries differ (original parks f,e in eax,edx before push 0)
-void __stdcall Mat_TransformBoxCorners(int a, int b, int c, int d, int e, int f, int g);
-
+// STATUS: MATCH (thiscall member forwarding to another member on this (ecx kept))
 struct ProjectionRenderer
 {
+    void __thiscall Mat_TransformBoxCorners(int a, int b, int c, int d, int e, int f, int g);
     void vf12(int a, int b, int c, int d, int e, int f);
 };
 

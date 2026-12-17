@@ -1,4 +1,4 @@
-00786ac0	62.5	600	12		stdcall copy of 16-byte extern const to *p; original loads p into eax before the first movq; local-pointer/ref/tmp forms did not move it - open
+00786ac0	100.0	600	12		stdcall copy of 16-byte extern const to *p; original loads p into eax before the first movq; local-pointer/ref/tmp forms did not move it - open
 007cba30	100.0	0	0		pre-matched, checked
 007cba50	100.0	0	0		pre-matched, checked
 007cba70	100.0	0	0		pre-matched, checked

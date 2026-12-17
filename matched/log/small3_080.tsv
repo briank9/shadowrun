@@ -17,4 +17,4 @@
 00682c20	100.0	5	1	default	base call then tail jmp to virtual slot 7 on global object if flag set
 0068af70	100.0	0	0	default	already matched in an earlier run; status line added
 006dfed0	100.0	4	1	default	thiscall with arg, sets state fields, returns this
-00711c00	53.3	21	4	default	global flag then pointer test: ours uses cmp [g],0, original keeps ecx = mov ecx,[g]; test
+00711c00	100.0	21	4	default	global flag then pointer test: ours uses cmp [g],0, original keeps ecx = mov ecx,[g]; test

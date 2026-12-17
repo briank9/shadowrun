@@ -5,7 +5,7 @@
 004b5fb0	57.7	13	4	default	stack-arg thunk (arg-8 obj, arg moved back, jmp vtable[0]); best with volatile local, load order differs
 004b6090	57.7	13	2	default	same shape as EISDInputUser vf00 (arg-4)
 004bca60	100.0	13	1	default	virtual dtor with InterlockedDecrement on global
-004c9dc0	88.9	13	7	default	free-list pop; loaded next pointer goes to eax, original uses edx (int, Node struct, temporaries tried)
+004c9dc0	100.0	13	7	default	free-list pop; loaded next pointer goes to eax, original uses edx (int, Node struct, temporaries tried)
 004ca350	100.0	13	1	default	this-adjust + tail call through fn ptr in [[this+0xd4]+0x30]
 004cd890	100.0	13	4	default	ctor: vptr, global=this, byte +4 (virtual dtor class)
 004e5490	100.0	13	1	default	global object tail-calls virtual slot 0x38 (index 14) if non-null

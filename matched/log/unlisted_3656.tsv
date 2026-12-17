@@ -1,4 +1,4 @@
-00ae2a70	80.0	0	14	default	partial: *out = this+0xa2 byte; original uses cl for value and eax for out, ours al/ecx (12 variants: casts, volatile, accessor, pointer locals)
+00ae2a70	100.0	0	14	default	partial: *out = this+0xa2 byte; original uses cl for value and eax for out, ours al/ecx (12 variants: casts, volatile, accessor, pointer locals)
 00ae8290	100.0	0	1	default	already matched (verified)
 00af7bf0	100.0	0	8	default	new: void member (not ctor) storing this+0x408 and this+8; a ctor form returns this (mov eax,ecx) and gives 5.9%
 00b1d860	100.0	0	1	default	already matched (verified)

@@ -12,8 +12,8 @@
 009403f0	100.0	60	3	default	Check_SlotAvailable (bool return, not int)
 00981b80	100.0	60	1	default	sr::BipedPositionUpdate::vf0B
 00987d40	100.0	0	0	default	already matched (MATCH file restored by coordinator; this batch did not change it)
-00a49f00	86.5	60	4	default	Heap_FreeWithPoison; original keeps tag/size in edx, ours uses ecx
-00a82610	81.1	90	4	default	Obj_IsObbSeparated; out pointer loaded before the test in ours, after it in original
+00a49f00	100.0	60	4	default	Heap_FreeWithPoison; original keeps tag/size in edx, ours uses ecx
+00a82610	100.0	90	4	default	Obj_IsObbSeparated; out pointer loaded before the test in ours, after it in original
 00b74c98	0.0	20	0	default	not attempted: destination in ebx and register-convention w_memset; no standalone shape
 00b77602	100.0	60	2	/O1 /Oy- /Gy	Prop_ForwardAfterLookup (needs frame pointer, /Oy-)
 00b7fdd0	100.0	0	0	default	already matched

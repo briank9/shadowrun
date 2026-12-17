@@ -1,6 +1,6 @@
 004b2950	100.0	26	4	default	volatile float r with if/else; nonnull branch first
 004b5f10	100.0	21	1	default	__stdcall free fn, 3 stack args (ret 0xc), __iob_func+0x20 fwrite
-004c7060	66.7	43	3	default	arg order right; original loads arg2 into edx after pushing arg3, ours loads into ecx early; no fix found yet
+004c7060	100.0	43	3	default	arg order right; original loads arg2 into edx after pushing arg3, ours loads into ecx early; no fix found yet
 0050e980	69.4	31	3	default	virtual Notify slot 3 on global obj; reg order of this copy and vtable fn ptr differ
 00518210	100.0	9	1	default	member returning int, field offsets via char pads
 00518240	100.0	11	1	default	same shape as 00518210 with +0xf0 base and +0x258 field

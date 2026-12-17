@@ -1,5 +1,5 @@
 008ef6a0	100.0	60	0	default	matched/008ef6a0_FUN_008ef6a0.cpp
 008f0920	100.0	60	0	default	matched/008f0920_FUN_008f0920.cpp
 009459c0	100.0	60	0	default	matched/009459c0_FUN_009459c0.cpp
-00951a80	62.2	60	0	default	partial 62%: if (Probe(a,b,&b)) *c = b; stdcall; args/pushes match, but original loads b into edx and c into ecx first (we use ecx for b); signature/type variants did not help
+00951a80	100.0	60	0	default	partial 62%: if (Probe(a,b,&b)) *c = b; stdcall; args/pushes match, but original loads b into edx and c into ecx first (we use ecx for b); signature/type variants did not help
 009533c0	100.0	60	0	default	matched/009533c0_FUN_009533c0.cpp

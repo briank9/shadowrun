@@ -16,5 +16,5 @@
 00520053	0.0	0	0	default	bogus table address: 0x520053 is inside `push 0x10` (6a 10 at 0x520052), not a function start; no source to write; table entry should be fixed (CXUIMultiColDisplayList::vf08)
 0052a660	100.0	0	0	default	already matched (MATCH by check.py recheck)
 005311f0	100.0	0	0	default	already matched (MATCH by check.py recheck)
-00531480	86.7	0	17	default + _ReadWriteBarrier (intrin.h)	tail jmp: store of arg back to [esp+4] now before the vtable load (barrier); remaining diff: slot load goes into eax, original uses edx; ~8 forms of register-choice tried, no change
+00531480	100.0	0	17	default + _ReadWriteBarrier (intrin.h)	tail jmp: store of arg back to [esp+4] now before the vtable load (barrier); remaining diff: slot load goes into eax, original uses edx; ~8 forms of register-choice tried, no change
 00551420	100.0	0	0	default	already matched (MATCH by check.py recheck)

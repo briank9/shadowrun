@@ -1,4 +1,4 @@
-00ba8073	95.7	0	4	default	partial: arg pushed before the global store in the original; ours stores first
+00ba8073	100.0	0	4	default	partial: arg pushed before the global store in the original; ours stores first
 00bab18e	100.0	0	0	default	already matched (check.py MATCH)
 00bab1a5	100.0	0	0	default	already matched (check.py MATCH)
 00bab1bc	100.0	0	0	default	already matched (check.py MATCH)

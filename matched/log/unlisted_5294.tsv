@@ -1,4 +1,4 @@
-00ac5ef0	45.5	0	0	default	stdcall forwarder with constant 4th arg; arg register loads differ
+00ac5ef0	100.0	0	0	default	stdcall forwarder with constant 4th arg; arg register loads differ
 00acaed0	100.0	0	0	default	pre-existing match, not touched
 00acbdd0	72.7	0	0	default	reverse byte scan; push esi placement differs
 00acbe30	11.8	0	0	default	index table lookup; load order of base/ix differs

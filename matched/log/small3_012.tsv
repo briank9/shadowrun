@@ -10,7 +10,7 @@
 0066a740	100.0	?	1	default	VoiceDataPipe::vf0B
 007506d0	100.0	?	1	default	tail jmp to base vf5D
 0077bc40	100.0	?	1	default	TestNode::SetFlagAndNotify, tail jmp to vf07
-0079cee0	83.3	?	7	default	vtable slot 16 call: ours uses ecx for the slot, original edx; /O1 and member-virtual variants worse
+0079cee0	100.0	?	7	default	vtable slot 16 call: ours uses ecx for the slot, original edx; /O1 and member-virtual variants worse
 00802480	100.0	?	1	default	State_Aim::vf37 tail jmp to base
 0090e1f0	100.0	?	1	default	sete field==0
 0093f180	100.0	?	1	default	__stdcall member (this on stack), calls helper with ecx

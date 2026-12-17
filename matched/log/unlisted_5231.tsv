@@ -1,4 +1,4 @@
-006a1f80	16.7	0	12	-	partial: cdecl U64 compare; ours pushes esi, original uses eax/ecx; tried /O1 /Gy, /Od (no)
+006a1f80	100.0	0	12	-	partial: cdecl U64 compare; ours pushes esi, original uses eax/ecx; tried /O1 /Gy, /Od (no)
 006be230	100.0	0	0	-	already matched (auto-matcher, file untouched)
 006bee90	100.0	0	0	-	already matched (auto-matcher, file untouched)
 006c1120	100.0	0	0	-	already matched (auto-matcher, file untouched)

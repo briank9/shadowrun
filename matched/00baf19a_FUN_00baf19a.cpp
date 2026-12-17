@@ -1,4 +1,5 @@
-// STATUS: 30.4% same shape as 00baf185 (different callee); ours loads a into eax first
+// STATUS: MATCH (FLAGS /O1 /Gy (library region))
+// FLAGS: /O1 /Gy
 int __stdcall Fn_baf19a(int a, int b);
 struct Node19a {
     int f0;

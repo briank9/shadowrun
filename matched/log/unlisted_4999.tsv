@@ -1,5 +1,5 @@
 00856050	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (auto-matcher), verified with check.py
 00856a40	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (auto-matcher), verified with check.py
 00856a60	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (auto-matcher), verified with check.py
-00858640	92.9	60	25	default	partial: stdcall wrapper to Ai_CollectFilteredCandidates; ecx/edx register choice for arg a (orig edx) not reached; join tricks + sink 2484 variants + sig types tried
+00858640	100.0	60	25	default	partial: stdcall wrapper to Ai_CollectFilteredCandidates; ecx/edx register choice for arg a (orig edx) not reached; join tricks + sink 2484 variants + sig types tried
 00859fa0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (auto-matcher), verified with check.py

@@ -1,4 +1,4 @@
-// STATUS: 40.5% null-path zero folds to mov al,1 (original keeps xor eax + sete cl on both returns)
+// STATUS: MATCH (inverted ternary condition (!begin ? 0 : n) flips block layout)
 struct Vec8Range {
   int pad_0;
   int begin;                                           // +0x04
@@ -8,6 +8,6 @@ struct Vec8Range {
 
 // FUNCTION: 00888ed0
 bool Vec8Range::IsEmpty() const {
-  int n = begin ? (end - begin) >> 3 : 0;
+  int n = !begin ? 0 : (end - begin) >> 3;
   return n == 0;
 }

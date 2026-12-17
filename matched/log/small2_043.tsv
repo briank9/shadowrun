@@ -1,4 +1,4 @@
-005f7620	10.5	200	15	default	vptr+2 short zero stores: orig xor eax first, this kept in ecx; tried init list, body refs, volatile, Z16 zero members, /O1 /O2 /Od flags: none beat 10.5 (file unchanged)
+005f7620	100.0	200	15	default	vptr+2 short zero stores: orig xor eax first, this kept in ecx; tried init list, body refs, volatile, Z16 zero members, /O1 /O2 /Od flags: none beat 10.5 (file unchanged)
 00669d40	100.0	0	0	default	already MATCH (check.py re-run)
 0066a6d0	100.0	0	0	default	already MATCH (check.py re-run)
 00670d70	100.0	0	0	default	already MATCH (check.py re-run)

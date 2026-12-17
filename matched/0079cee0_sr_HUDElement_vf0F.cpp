@@ -1,4 +1,4 @@
-// STATUS: 83.3% the indirect call loads the slot into ecx, the original uses edx (push 0; push 0; call edx); not matched
+// STATUS: MATCH (slot is a thiscall taking this)
 namespace sr {
 struct HUDElement {
   void vf0F();
@@ -7,7 +7,7 @@ struct HUDElement {
 
 // FUNCTION: 0079cee0
 void sr::HUDElement::vf0F() {
-  typedef void (__stdcall *Slot16)(int, int);
+  typedef void (__thiscall *Slot16)(void*, int, int);
   void** vt = *(void***)this;
-  ((Slot16)vt[16])(0, 0);
+  ((Slot16)vt[16])(this, 0, 0);
 }

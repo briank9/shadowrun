@@ -15,6 +15,6 @@
 005e8c20	100.0	0	0	default	pre-matched (check.py MATCH)
 005f0080	100.0	0	0	default	pre-matched (check.py MATCH)
 005f0090	100.0	0	0	default	pre-matched (check.py MATCH)
-0060bdf0	75.0	0	15	default	cdecl call with add esp,4: ours emits pop ecx; tried /O1 /Gy, /Od, /Os, /GS-, /Oy-, ltcg.py, ellipsis/int/ptr decl variants
+0060bdf0	100.0	0	15	default	cdecl call with add esp,4: ours emits pop ecx; tried /O1 /Gy, /Od, /Os, /GS-, /Oy-, ltcg.py, ellipsis/int/ptr decl variants
 0060e5b0	100.0	0	8	default	join on global: (g ? g : g) + 0x130 gives mov eax,[g]; lea ecx,[eax+0x130]; jmp
 0062f990	100.0	0	0	default	pre-matched (check.py MATCH)

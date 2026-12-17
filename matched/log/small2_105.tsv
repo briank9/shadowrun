@@ -11,7 +11,7 @@
 00782220	100.0	0	0	default	already matched, not touched
 0079d120	100.0	0	0	default	already matched, not touched
 007a94f0	100.0	0	0	default	already matched, not touched
-00811b60	59.4	0	2	default	partial: [0x2a8]/[0x2ac] load order; index/pointer variants equal
-00858680	65.6	0	2	default	partial: extern const float arg (fld [g]; fstp [esp]) tried; no gain, arg register differs
+00811b60	100.0	0	2	default	partial: [0x2a8]/[0x2ac] load order; index/pointer variants equal
+00858680	100.0	0	2	default	partial: extern const float arg (fld [g]; fstp [esp]) tried; no gain, arg register differs
 008da510	100.0	0	0	default	already matched, not touched
 00958f70	100.0	0	0	default	already matched, not touched

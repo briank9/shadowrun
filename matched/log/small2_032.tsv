@@ -7,7 +7,7 @@
 00bcb7c0	100.0	0	0	default	already MATCH (verified check.py)
 00bd3180	100.0	0	0	default	already MATCH (verified check.py)
 0043f030	100.0	0	0	default	already MATCH (verified check.py)
-0048f570	85.7	0	0	default	improved from 21.4: _ReadWriteBarrier between load and store keeps the RMW; still add -1 instead of sub 1 (all sink flag sets tried)
+0048f570	100.0	0	0	default	improved from 21.4: _ReadWriteBarrier between load and store keeps the RMW; still add -1 instead of sub 1 (all sink flag sets tried)
 004af720	100.0	0	0	default	improved from 35.7: null-check with if (p != 0) return p->value; return 0;
 004b5e40	100.0	0	0	default	already MATCH (verified check.py)
 004b9440	100.0	0	0	default	already MATCH (verified check.py)

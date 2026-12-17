@@ -8,10 +8,10 @@
 00797d00	100.0	0	1	default	same shape (offset 0x7c, cmp 0)
 00797d30	100.0	0	1	default	same shape (offset 0x78, cmp 1); the 3 above timed together
 0079f8c0	100.0	14	2	default	virtual calls via vtable slots 0x37 (2 int args, thiscall, ret 8) and 0x36; args a,b unused but needed for ret 8
-007c2ff0	56.4	26	6	default	virtual call slot 0x13 OK; global test: original mov ecx,[g]; test ecx,ecx not reproduced
+007c2ff0	100.0	26	6	default	virtual call slot 0x13 OK; global test: original mov ecx,[g]; test ecx,ecx not reproduced
 007dd650	100.0	12	2	default	float return via fld; if (which != 0) first branch = arrB (source order decides fall-through)
 00837da0	100.0	13	1	default	game handle-table copy (8-byte entry via 0xffff index) into volatile local; Ghidra said void noop
-0084cb00	76.7	26	2	default	if (p!=0) first (fall-through) then base vf35(p) tail; null path arg as eax not reproduced
+0084cb00	100.0	26	2	default	if (p!=0) first (fall-through) then base vf35(p) tail; null path arg as eax not reproduced
 00887a80	100.0	8	1	default	float==0.0 && byte flag==0 -> return 0 else 1
 0088f140	100.0	13	2	default	linear search; load *value before data pointer (order matters)
 008d1180	100.0	9	1	default	cdecl bool-ish call then three-way && chain

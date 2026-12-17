@@ -16,5 +16,5 @@
 00b9fb3d	100.0	15	1	/O1 /Oy- /Gy	bool local passed by address, frame pointer
 00ba26a3	100.0	15	1	/O1 /Gy	free a, free d, and [x],0 zeroing order
 00b74dd6	100.0	15	1	default	HRESULT from pointer null test; ternary form matched
-00b7afe6	52.9	40	4	/O1 /Gy	this kept in esi; early return variant best, branch layout still differs
+00b7afe6	100.0	40	4	/O1 /Gy	this kept in esi; early return variant best, branch layout still differs
 00b7f66f	100.0	15	1	/O1 /Gy	find index then data[i], -1 check

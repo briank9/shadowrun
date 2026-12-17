@@ -1,4 +1,4 @@
-// STATUS: 29.6% original loads the global into eax first (mov eax,[g]) and copies it to esi after the prologue push; ours loads straight into esi
+// STATUS: MATCH (body in a __forceinline helper taking the global pointer as a parameter)
 // Decrements the refcount (+0x18) of the global shared critical section (0x01268d2c), then leaves it.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct SharedCritSect {
@@ -12,8 +12,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(SharedCritS
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
 
 // FUNCTION: 00471d80
+static __forceinline void ReleaseRef(SharedCritSect* p) { InterlockedDecrement(&p->refs); LeaveCriticalSection(p); }
 void CritSection_ReleaseRef() {
-  SharedCritSect* p = g_sharedCritSect;
-  InterlockedDecrement(&p->refs);
-  LeaveCriticalSection(p);
+  ReleaseRef(g_sharedCritSect);
 }

@@ -1,7 +1,7 @@
-// STATUS: 16.7% compiler loads the global with cmp [g],0 instead of mov ecx,[g]; test ecx,ecx; esi save order differs
-// Obj_SetFlagAndNotify: if global enabled, notify helper with field +0xc, then set flag +0x19
-extern int g_0x1279030;
-void __stdcall Audio_PostPlayEventName(int id, int flags);
+// STATUS: MATCH (global is an object pointer; thiscall callee on it)
+// Obj_SetFlagAndNotify: if the global audio object exists, post field +0xc on it, then set flag +0x19
+struct AudioSys { void __thiscall Audio_PostPlayEventName(int id, int flags); };
+extern AudioSys* g_0x1279030;
 struct Obj {
   char pad_0[0xc];
   int field_c;
@@ -12,8 +12,9 @@ struct Obj {
 
 // FUNCTION: 00753550
 void Obj::SetFlagAndNotify() {
-  if (g_0x1279030 != 0) {
-    Audio_PostPlayEventName(field_c, 0);
+  AudioSys* a = g_0x1279030;
+  if (a != 0) {
+    a->Audio_PostPlayEventName(field_c, 0);
     flag_19 = 1;
   }
 }

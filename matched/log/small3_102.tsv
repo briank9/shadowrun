@@ -13,7 +13,7 @@
 00846b60	100.0	14	1	default	thiscall: base call vf32_base(); virtual slot 0x108 via vtable cast; if result UpdateLink(); return true
 00867170	100.0	9	1	default	thiscall(1 arg): two direct calls to Gust::vf2C(x) then Map_EraseByKey(x)
 008a79da	0.0	6	0	default	EH catch funclet inside a parent function (ebp-based locals, ends with rethrow); not standalone-matchable, no file written
-008fdd00	82.9	26	3	default	stdcall(3 args incl float) forwarder; original keeps arg1 in edx before placeholder push, ours uses ecx
+008fdd00	100.0	26	3	default	stdcall(3 args incl float) forwarder; original keeps arg1 in edx before placeholder push, ours uses ecx
 009258b0	100.0	9	1	default	stdcall(2 ptrs): loop p+=0x30 calling member on each record (ecx=p)
 009258e0	100.0	6	1	default	stdcall(2 ptrs): loop p+=0x38 calling member on each record
 0093a6b0	100.0	10	1	default	thiscall bool: EnterCS(this+0xc); r = f8==0; LeaveCS(this+0xc); return r

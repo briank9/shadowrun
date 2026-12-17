@@ -1,4 +1,4 @@
-// STATUS: 76.7% null path: original passes the still-live param (mov [esp+4],eax); ours propagates p==0 as an immediate 0 store
+// STATUS: MATCH (single tail call after if/else store (one shared call site))
 // FUNCTION: 0084cb00
 namespace gaia { struct State_Migrate { void vf35(int p); }; }
 
@@ -11,11 +11,6 @@ struct teams_defend {
 }
 
 void sr::teams_defend::vf35(int p) {
-  if (p != 0) {
-    field_40 = *(unsigned*)(p + 4);
-    ((gaia::State_Migrate*)this)->vf35(p);
-    return;
-  }
-  field_40 = 0;
+  if (p != 0) field_40 = *(unsigned*)(p + 4); else field_40 = 0;
   ((gaia::State_Migrate*)this)->vf35(p);
 }

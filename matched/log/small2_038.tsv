@@ -11,4 +11,4 @@
 00452c00	100.0	0	0	default	pre-matched (check.py MATCH)
 0045c790	100.0	0	8	default	__stdcall (ret 8), obj loaded via 'obj ? obj : obj' join, value via local; free fn CSRResourceReader_vf03
 0045cc00	100.0	0	4	default	returns this (mov eax,ecx first), extern vftable store, field=0
-00473380	50.0	0	25	default	original mov ecx,[g]; test ecx,ecx (global in register); ours folds to cmp [g],0; tail jmp. Tried join/helper/volatile/type/flag variants: no gain
+00473380	100.0	0	25	default	original mov ecx,[g]; test ecx,ecx (global in register); ours folds to cmp [g],0; tail jmp. Tried join/helper/volatile/type/flag variants: no gain

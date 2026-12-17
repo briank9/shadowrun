@@ -1,4 +1,4 @@
-// STATUS: 55.9% the compiler keeps the imm store f0=1 after the zero stores (orig: f0c=0, f0=1, f10=0, f14=0 then the IAT call); reorder unsolved
+// STATUS: MATCH (volatile on the store after the misplaced one pins the order)
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void*);
 struct CsObj {
     int f0;
@@ -14,7 +14,7 @@ CsObj* CsObj::w_InitializeCriticalSection()
 {
     f0c = 0;
     f0 = 1;
-    f10 = 0;
+    *(volatile int*)&f10 = 0;
     f14 = 0;
     InitializeCriticalSection(cs_18);
     return this;

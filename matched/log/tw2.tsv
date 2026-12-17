@@ -262,7 +262,7 @@
 00a52350	0.0	0	0	default	tw loose twin of 00407a50 (const not literal in template) retrylit consts 1
 00a536b0	0.0	0	0	default	tw loose twin of 00407a50 (const not literal in template) retrylit consts 1
 00a559c0	0.0	0	0	default	tw loose twin of 00407a50 (const not literal in template) retrylit consts 1
-00a58d10	0.0	0	0	default	tw loose twin of 00b57a70 (const not literal in template) retrylit consts 1
+00a58d10	100.0	0	0	default	tw loose twin of 00b57a70 (const not literal in template) retrylit consts 1
 00a5a3b0	0.0	0	0	default	tw loose twin of 00b57a70 (const not literal in template) retrylit consts 1
 00a5e880	0.0	0	0	default	tw loose twin of 00407a50 (const not literal in template) retrylit consts 1
 00a5ea30	0.0	0	0	default	tw loose twin of 0061cd80 (const not literal in template) retrylit consts 1
@@ -275,7 +275,7 @@
 00a635d0	0.0	0	0	default	tw loose twin of 00b57a70 (const not literal in template) retrylit consts 1
 00a65000	0.0	0	0	default	tw loose twin of 00b57a70 (const not literal in template) retrylit consts 1
 00a68910	0.0	0	0	default	tw loose twin of 00407a50 (const not literal in template) retrylit consts 1
-00a6b6c0	0.0	0	0	default	tw loose twin of 00b57a70 (const not literal in template) retrylit consts 1
+00a6b6c0	100.0	0	0	default	tw loose twin of 00b57a70 (const not literal in template) retrylit consts 1
 00a6c180	0.0	0	0	/O2 /Gy /EHsc	tw loose twin of 00a51c50 (const not literal in template) retrylit consts 1
 00a6cb20	0.0	0	0	default	tw loose twin of 00407a50 (const not literal in template) retrylit consts 1
 00a85290	0.0	0	0	default	tw loose twin of 00632fe0 (const not literal in template) retrylit consts 1

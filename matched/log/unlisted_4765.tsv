@@ -1,5 +1,5 @@
 00a71130	100.0	10	0	default	existing file, verified
 00a72090	100.0	300	4	default	global ptr: if (a <= b) return 0; return a-b; field offsets 8/0x14/0x28
-00a735f0	87.5	300	4	default	stdcall bool out = *a < *b; out ptr reloaded late; not reproduced
+00a735f0	100.0	300	4	default	stdcall bool out = *a < *b; out ptr reloaded late; not reproduced
 00a73660	50.0	200	2	default	vtable ctor: orig stores word+6 before vptr; compiler stores vptr first
 00a755c0	37.5	150	1	default	vtable ctor with word/a8/vptr order; partial

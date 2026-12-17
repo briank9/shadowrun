@@ -14,7 +14,7 @@
 00633280	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2 (default)	returns int global 0x153b588
 00636b70	0.0	2	0	-	linker/IAT import thunk (jmp [IAT]) MSVCR80 memmove; nothing to write
 006678f0	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2 (default)	returns int global 0x15405a8
-00668f30	0.0	34	4	/O2 /Gy /EHsc /arch:SSE2 (default); /O1 /Gy tried	NOT MATCHED: original does mov eax,ecx then mov [eax],0; we always emit mov [ecx],0 (tried struct method, local ptr, self ptr, __fastcall free fn, /O1)
+00668f30	100.0	34	4	/O2 /Gy /EHsc /arch:SSE2 (default); /O1 /Gy tried	NOT MATCHED: original does mov eax,ecx then mov [eax],0; we always emit mov [ecx],0 (tried struct method, local ptr, self ptr, __fastcall free fn, /O1)
 00674a90	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2 (default)	returns int global 0x193da98
 006edd00	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2 (default)	float vf0B(int) returns float [this+8] via fld; ret 4 (thiscall, one arg)
 00711be0	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2 (default)	returns unsigned char global 0x109ac39

@@ -15,6 +15,6 @@
 005e8c20	100.0	11	1	default	ResetFlagsLow4 returns this, helper call then and -16
 005f0080	100.0	11	1	default	float getter after helper call (fld)
 005f0090	100.0	11	1	default	returns this+0xa48 after helper call
-0060bdf0	75.0	11	8	default	cdecl 1-arg call: VS emits add esp,4 in the original but pop ecx in ours at /O2; /O1 /Gy 50%, /Os 0%, /O2 /Oy- 75%, /GS- 75%
+0060bdf0	100.0	11	8	default	cdecl 1-arg call: VS emits add esp,4 in the original but pop ecx in ours at /O2; /O1 /Gy 50%, /Os 0%, /O2 /Oy- 75%, /GS- 75%
 0060e5b0	47.1	11	6	default	CS thunk: tail jmp with ecx=global+0x130; ours does mov ecx,[g]; add ecx instead of mov eax; lea
 0062f990	100.0	11	1	default	stdcall pointer+0x48 then tail jmp to stdcall

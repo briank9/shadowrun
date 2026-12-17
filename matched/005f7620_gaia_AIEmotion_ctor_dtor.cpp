@@ -1,15 +1,17 @@
-// STATUS: 10.5% zero stores come out as mov eax,ecx + xor ecx,ecx; original keeps this in ecx and zeroes eax (xor eax,eax), vptr store first
+// STATUS: MATCH (not a ctor: void Init() writing the vptr (no return this))
+extern void* AIEmotion_vftable;
 struct AIEmotion {
-  char pad_0[0x10];
+  void* vptr;
+  char pad_4[0x10];
   short field_14;
   char pad_16[6];
   short field_1c;
-  AIEmotion();
-  virtual void vf00();
+  void Init();
 };
 
 // FUNCTION: 005f7620
-AIEmotion::AIEmotion() {
+void AIEmotion::Init() {
+  vptr = &AIEmotion_vftable;
   field_1c = 0;
   field_14 = 0;
 }

@@ -15,6 +15,6 @@
 00ba3d66	100.0	25	1	/O1 /Gy	virtual Init slot1 with (this,x); null branch calls stdcall helper
 00ba524f	100.0	50	3	/O1 /Gy	memcpy 64 bytes via #pragma intrinsic (rep movsd); dirty test after copy reuses flags
 00ba5276	100.0	20	1	/O1 /Gy	same as Mat4 with m at +0x44 (pad char to dirty at +0xc4)
-00ba5b9d	15.4	80	5	/O1 /Gy	stdcall 4 args with float p3; original keeps p1 in ecx for test; memory-compare form not reproduced
+00ba5b9d	100.0	80	5	/O1 /Gy	stdcall 4 args with float p3; original keeps p1 in ecx for test; memory-compare form not reproduced
 00ba74e3	100.0	30	1	/O1 /Gy	Pool { int slots[100]; unsigned count at +0x190 }; first try
 00bc4510	100.0	25	1	default	vptr via extern char[] symbols, IAT InitializeCriticalSection; first try

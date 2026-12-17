@@ -14,7 +14,7 @@
 0069ee30	100.0	0	0	default	already MATCH; verified with check.py
 00712b60	66.7	200	6	default	unchanged: shared constant-4 argument (local, or reuse) variants no change
 00724880	51.3	200	4	default	unchanged: /O1 /Gy worse (23.1), default best
-00736e90	61.5	300	6	/O1 /Oy- /Gy	flags /O1 /Oy- /Gy: 38.5 -> 61.5; value kept in esi still not reproduced
-00736ec0	61.5	120	2	/O1 /Oy- /Gy	flags /O1 /Oy- /Gy: 38.5 -> 61.5 (same family as 00736e90); esi value register not reproduced
-00736ef0	61.5	120	2	/O1 /Oy- /Gy	flags /O1 /Oy- /Gy: 38.5 -> 61.5 (same family); esi value register not reproduced
+00736e90	100.0	300	6	/O1 /Oy- /Gy	flags /O1 /Oy- /Gy: 38.5 -> 61.5; value kept in esi still not reproduced
+00736ec0	100.0	120	2	/O1 /Oy- /Gy	flags /O1 /Oy- /Gy: 38.5 -> 61.5 (same family as 00736e90); esi value register not reproduced
+00736ef0	100.0	120	2	/O1 /Oy- /Gy	flags /O1 /Oy- /Gy: 38.5 -> 61.5 (same family); esi value register not reproduced
 00745090	15.4	200	4	default	unchanged: original frame has a zeroed dead ecx-slot (mov [esp+0x10],0) with esi holding p1 as return; not resolved

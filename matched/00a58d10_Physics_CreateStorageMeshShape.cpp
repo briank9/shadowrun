@@ -1,14 +1,15 @@
-// STATUS: 46.4% frame, /GS- and align(16) match; the original keeps the zero argument in eax (xor eax,eax; push eax) and we push an immediate 0
+// STATUS: MATCH (zero arg is a 4-byte struct passed by value (hkFinishLoadedObjectFlag-style))
 // FLAGS: /O2 /Gy /EHsc /GS-
+struct Flag { int v; };
 struct hkStorageMeshShape {
   int field_0;
   char pad_4[0x6c - 4];
-  void ctor_dtor(int flag);
+  void ctor_dtor(struct Flag f);
 };
 
 // FUNCTION: 00a58d10
 int Physics_CreateStorageMeshShape() {
   __declspec(align(16)) hkStorageMeshShape local;
-  local.ctor_dtor(0);
+  Flag f; f.v = 0; local.ctor_dtor(f);
   return local.field_0;
 }

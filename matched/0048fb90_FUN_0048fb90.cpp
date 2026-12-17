@@ -1,5 +1,5 @@
-// STATUS: 91.4% d is loaded into eax after the vcall; original loads it into edx (out byte shares the arg slot)
-typedef void (__thiscall *VF0048fb90)(void*, unsigned char*, int);
+// STATUS: MATCH (returns the vcall result + x?x:x on the widened byte)
+typedef int (__thiscall *VF0048fb90)(void*, unsigned char*, int);
 struct D0048fb90 {
   char pad0[4];
   unsigned char b4;
@@ -7,10 +7,11 @@ struct D0048fb90 {
   unsigned w44;
 };
 // FUNCTION: 0048fb90
-void FUN_0048fb90(void* p, D0048fb90* d) {
+int FUN_0048fb90(void* p, D0048fb90* d) {
   unsigned char v;
   VF0048fb90 f = (VF0048fb90)(*(void***)p)[6];
-  f(p, &v, 1);
-  d->w44 = v;
+  int r = f(p, &v, 1);
+  unsigned w = v; w = w ? w : w; d->w44 = w;
   d->b4 = 0;
+  return r;
 }

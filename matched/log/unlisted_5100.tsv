@@ -1,5 +1,5 @@
 0050d020	100.0	0	0		pre-matched, checked
 0050d040	100.0	0	0		pre-matched, checked
 005104c0	100.0	0	0		pre-matched, checked
-00513500	64.5	600	12		cdecl copy of 4 ints src->dst returning dst; original loads dst into eax before the first field copy and reuses ecx for the last field; 64.5 best (void/ret, ptr decl orders, all 24 stmt orders, user operator=, flags) - open
+00513500	100.0	600	12		cdecl copy of 4 ints src->dst returning dst; original loads dst into eax before the first field copy and reuses ecx for the last field; 64.5 best (void/ret, ptr decl orders, all 24 stmt orders, user operator=, flags) - open
 00517fc0	100.0	0	0		pre-matched, checked

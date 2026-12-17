@@ -1,5 +1,6 @@
-// STATUS: 47.6% register choice differs: original keeps idx dead-reg edx for 3*idx and loads out into eax; cl reuses eax for the temp (tried join/volatile/product-form variants, all 47.6 or worse)
+// STATUS: MATCH (iterator struct with ctor returned by value (hidden return pointer))
 // FUNCTION: 00922a60
 struct E48 { int v[12]; };
-struct H48 { E48* base; void Get(E48** out, int idx); };
-void H48::Get(E48** out, int idx) { *out = base + idx; }
+struct It { E48* p; It(E48* q) : p(q) {} };
+struct H48 { E48* base; It Get(int idx); };
+It H48::Get(int idx) { return It(base + idx); }

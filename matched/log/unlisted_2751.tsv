@@ -1,5 +1,5 @@
 006724d0	100.0	0	0		already matched
-00672770	63.6	300	12	default	partial: push 1; call; add esp,4 - compiler emits pop ecx (9 vs 11 bytes); tried callee shapes, varargs, /O1 /Os /Oy /GL (ltcg.py), no change
+00672770	100.0	300	12	default	partial: push 1; call; add esp,4 - compiler emits pop ecx (9 vs 11 bytes); tried callee shapes, varargs, /O1 /Os /Oy /GL (ltcg.py), no change
 006727e0	100.0	0	0		already matched
 00676360	100.0	0	0		already matched
 00677520	100.0	0	0		already matched

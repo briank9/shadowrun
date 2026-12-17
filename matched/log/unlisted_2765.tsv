@@ -1,5 +1,5 @@
 006e53f0	100.0	0	0		already matched
-006e60f0	63.6	400	10	default	partial: register-ABI arg (static fn + same-file caller) matches push eax; call [IAT]; but compiler emits pop ecx where original has add esp,4 (9 vs 11 bytes); flags /O1 /Os /Oy /GL, varargs and dllimport tried
+006e60f0	100.0	400	10	default	partial: register-ABI arg (static fn + same-file caller) matches push eax; call [IAT]; but compiler emits pop ecx where original has add esp,4 (9 vs 11 bytes); flags /O1 /Os /Oy /GL, varargs and dllimport tried
 006e6300	100.0	0	0		already matched
 006e9800	100.0	0	0		already matched
 006ec060	100.0	0	0		already matched

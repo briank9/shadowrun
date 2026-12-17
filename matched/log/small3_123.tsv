@@ -8,7 +8,7 @@
 006a4db0	100.0	8	1	/O2 /Gy /EHsc	thiscall, x87 float copy (fld/fstp), no SSE
 006ae780	100.0	14	3	default	cdecl free fn; alloc(0x220,tag) then ctor return value; if (c!=0) return ... ; return 0
 006b57f0	100.0	4	1	default	same shape as 006ae780 (0x2d0)
-006da1f0	40.0	23	2	default	thiscall 6 args -> stdcall Mat_TransformBoxCorners(a..f,0); register temporaries differ
+006da1f0	100.0	23	2	default	thiscall 6 args -> stdcall Mat_TransformBoxCorners(a..f,0); register temporaries differ
 006e6b70	100.0	40	6	default	non-virtual ~Image (vptr class, no EH frame: callees throw()), tail jmp base dtor; FUNCTION line needs ??1Image@@QAE@XZ
 00711a20	100.0	5	1	default	same shape as 006ae780 (0x658)
 0072c000	100.0	4	1	default	same shape as 006ae780 (0x4b0)

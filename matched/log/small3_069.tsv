@@ -7,7 +7,7 @@
 00ba45d3	100.0	50	2	default	scalar deleting dtor returns this; DtorReleaseRefsCS is a thiscall member
 00ba4894	28.6	50	6	default	(timer shared with 00ba45d3) null-check + stdcall forwarder: original loads p into ecx first, layout not reproduced with /O1 or ternary
 00baf13d	100.0	26	2	/O1 /Gy	store-to-field via pointer; timer shared with 00bda520
-00bda520	70.4	0	3	default	arg/register load order differs (also tried /O1: 22.2%); timer shared with 00baf13d
+00bda520	100.0	0	3	default	arg/register load order differs (also tried /O1: 22.2%); timer shared with 00baf13d
 00bcdcf0	100.0	15	1	default	ctor with virtual method; vftable store matched
 00402c80	100.0	3	1	default	InterlockedDecrement dllimport + thiscall vf07
 00402d70	100.0	4	1	default	__int64 cdecl then cdecl call with local

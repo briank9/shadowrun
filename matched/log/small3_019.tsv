@@ -2,7 +2,7 @@
 00988400	100.0	20	2	default	small-string accessor: if cap(+0x1c)>=16 return heap ptr else &field_8 (branch order matters)
 00988410	100.0	20	1	default	same shape as vf02 at +0x24/+0x38
 00988420	100.0	20	1	default	same shape as vf02 at +0x40/+0x54
-00a4b970	71.4	25	13	default	w_ftell: original is mov eax,[ecx+0xc]; push eax; call [IAT]; add esp,4. Ours gives pop ecx (/O2) or push mem (/O1); no flag matched the add esp form
+00a4b970	100.0	25	13	default	w_ftell: original is mov eax,[ecx+0xc]; push eax; call [IAT]; add esp,4. Ours gives pop ecx (/O2) or push mem (/O1); no flag matched the add esp form
 00b75c8a	100.0	15	3	/O1 /Gy	stdcall 1 arg forwards FUN_00b75c57(arg,0)
 00b7dee5	100.0	12	1	default	stdcall: [arg+4]=1
 00b85c4f	100.0	15	1	/O1 /Gy	stdcall: two dword stores of 0 (+0, +8)

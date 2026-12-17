@@ -1,4 +1,4 @@
-0066c3a0	23.1	300	14	default	cdecl out=u64 = *a - b; orig keeps b in eax, ours memory operand (/O2 /Oy- /Gy 7.7, /O1 /Gy 15.4)
+0066c3a0	100.0	300	14	default	cdecl out=u64 = *a - b; orig keeps b in eax, ours memory operand (/O2 /Oy- /Gy 7.7, /O1 /Gy 15.4)
 0071da60	100.0	60	1	default	cdecl unsigned (*a&0xf8000000)-(*b&0xf8000000)
 0071e4f0	100.0	120	2	default	Init: volatile first vptr (dead), f4=0, second vptr, two zero bytes, returns this
 007a8490	100.0	120	2	default	Init: volatile b=0 first, a=s, b=*s->p4, returns this

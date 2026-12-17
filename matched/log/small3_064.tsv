@@ -13,8 +13,8 @@
 0045cbb0	100.0	10	1	/O2 /Gy /EHsc /arch:SSE2	virtual thiscall, store 1 to arg+4, return flag ? 0x80004001 : 0
 0046e730	100.0	19	3	/O2 /Gy /EHsc /arch:SSE2	STL tree _Min/_Max (fixed by orchestrator)
 0046e8e0	100.0	10	1	/O2 /Gy /EHsc /arch:SSE2	STL tree _Min/_Max (fixed by orchestrator)
-00471d60	29.6	33	3	/O2 /Gy /EHsc /arch:SSE2	Win32 imports via IAT; original loads the global into eax, saves esi, then copies to esi (ours loads into esi first)
-00471d80	29.6	33	3	/O2 /Gy /EHsc /arch:SSE2	same register-copy issue as 00471d60 (Decrement then Leave)
+00471d60	100.0	33	3	/O2 /Gy /EHsc /arch:SSE2	Win32 imports via IAT; original loads the global into eax, saves esi, then copies to esi (ours loads into esi first)
+00471d80	100.0	33	3	/O2 /Gy /EHsc /arch:SSE2	same register-copy issue as 00471d60 (Decrement then Leave)
 0047ae40	100.0	9	1	/O2 /Gy /EHsc /arch:SSE2	thiscall refcount: refs -= n, at zero call virtual slot 0 with 1; returns count
 0047af70	100.0	8	1	/O2 /Gy /EHsc /arch:SSE2	cdecl fill of a 16-byte global then TlsAlloc() import into a global
 0047c180	100.0	20	1	/O2 /Gy /EHsc /arch:SSE2	virtual dtor: CloseHandle(+0x38) then tail call to base dtor (throw() base dtor, no EH frame). Needed a real ~ dtor, not a ctor_dtor-named method

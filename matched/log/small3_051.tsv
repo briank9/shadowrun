@@ -6,7 +6,7 @@
 00674fe0	100.0	9	1	/O2 /Gy /EHsc /arch:SSE2 (default)	thiscall: double from global timer ->+0x28, byte 0 at +0x1c
 00675140	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2 (default)	same shape as XInput vf0A, offsets 0x20/0x1e
 006ba9c0	100.0	6	1	/O2 /Gy /EHsc /arch:SSE2 (default)	cdecl: table base + (b+a*4)*0x60
-00711bb0	34.8	28	8	/O2 /Gy /EHsc /arch:SSE2 (default); /O1 and /Oy- tried	stdcall 2 args; original loads global into ecx and tests reg (test ecx,ecx); our code uses cmp [mem],0 - no source variant found
+00711bb0	100.0	28	8	/O2 /Gy /EHsc /arch:SSE2 (default); /O1 and /Oy- tried	stdcall 2 args; original loads global into ecx and tests reg (test ecx,ecx); our code uses cmp [mem],0 - no source variant found
 007a96b0	100.0	17	1	/O2 /Gy /EHsc /arch:SSE2 (default)	thiscall float arg; forwards (int this, float) to global Net::Send
 00881550	91.3	31	8	/O2 /Gy /EHsc /arch:SSE2 (default)	stdcall(int,int): Bitstream_WriteBits(&p2,32); copy of arg into a local gives the right store, but register is ecx not edx
 008bf790	100.0	10	1	/O2 /Gy /EHsc /arch:SSE2 (default)	clamp idx>=0 then items[i]->sub->virtual slot 18 tail call

@@ -1,7 +1,7 @@
 00978820	100.0	31	3	default	lerp sub-object at +0x2c4 (flag at 0, value at +0xc); local Lerper* p = &lerp gives the original order
 00985790	100.0	32	3	default	bool: if (call == -1) return false; return true; (return call != -1 leaves an xor ecx,ecx)
-00a58d10	46.4	n/a (shared timer with 00a6b6c0)	7	/O2 /Gy /EHsc /GS- (align(16) local)	frame, ret, callee match; zero arg: original xor eax,eax + push eax, ours push 0 imm (tried int/uchar/void*/unsigned/field arg)
-00a6b6c0	46.4	n/a (shared timer with 00a58d10)	4	/O2 /Gy /EHsc /GS- (align(16) local)	same as 00a58d10: zero arg register vs immediate
+00a58d10	100.0	n/a (shared timer with 00a6b6c0)	7	/O2 /Gy /EHsc /GS- (align(16) local)	frame, ret, callee match; zero arg: original xor eax,eax + push eax, ours push 0 imm (tried int/uchar/void*/unsigned/field arg)
+00a6b6c0	100.0	n/a (shared timer with 00a58d10)	4	/O2 /Gy /EHsc /GS- (align(16) local)	same as 00a58d10: zero arg register vs immediate
 00b73f41	100.0	n/a (shared timer, 4 functions)	3	/O1 /Gy	and [eax],0 needs /O1; 4 functions of this group shared the timer (approx)
 00b74850	57.1	n/a (group)	8	/O1 /Gy	signed range check: ours jle to store, original jl/jg to error block (|| form folds to unsigned)
 00b748bb	57.1	n/a (group)	8	/O1 /Gy	same as 00b74850

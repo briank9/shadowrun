@@ -6,7 +6,7 @@
 00674fe0	100.0	0	0	default	already matched, logged
 00675140	100.0	0	0	default	already matched, logged
 006ba9c0	100.0	0	0	default	already matched, logged
-00711bb0	34.8	300	11	default	stuck: ours cmp [g],0 (22 bytes) vs original mov ecx,[g]; test ecx,ecx (23 bytes); 30 variants (local, Tn on g/param, ptr type, NonNull helper, volatile) no gain
+00711bb0	100.0	300	11	default	stuck: ours cmp [g],0 (22 bytes) vs original mov ecx,[g]; test ecx,ecx (23 bytes); 30 variants (local, Tn on g/param, ptr type, NonNull helper, volatile) no gain
 007a96b0	100.0	0	0	default	already matched, logged
 00881550	100.0	0	0	default	already matched, logged
 008bf790	100.0	0	0	default	already matched, logged

@@ -17,4 +17,4 @@
 00bd8292	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), nothing written
 00c22cbe	0.0	0	0	-	linker thunk (jmp dword ptr [IAT]), nothing written
 00408fb0	100.0	13	1	/O2 /Gy /EHsc /arch:SSE2 (default)	CXuiModule ctor_dtor: mov [ecx], vftable; MATCH first try
-00409680	71.4	26	6	/O2 /Gy /EHsc /arch:SSE2 (default)	virtual tail call via vtable[1]: ours loads slot into edx, original into eax; 3 source variants gave same score
+00409680	100.0	26	6	/O2 /Gy /EHsc /arch:SSE2 (default)	virtual tail call via vtable[1]: ours loads slot into edx, original into eax; 3 source variants gave same score

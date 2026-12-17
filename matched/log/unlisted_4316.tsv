@@ -1,5 +1,5 @@
 00711b20	100.0	0	0	default	already matched by an earlier file (verified with check.py, not re-worked)
 00711ec0	100.0	0	1	default	new file (linked-list count loop)
-00714620	31.6	0	6	default	PARTIAL: if (p) stdcall call; original tests ecx register, ours compares [esp+4] in memory (31.6)
+00714620	100.0	0	6	default	PARTIAL: if (p) stdcall call; original tests ecx register, ours compares [esp+4] in memory (31.6)
 0071db20	100.0	0	0	default	already matched by an earlier file (verified with check.py, not re-worked)
 0071db80	100.0	0	0	default	already matched by an earlier file (verified with check.py, not re-worked)

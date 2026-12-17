@@ -5372,12 +5372,12 @@
 00842240	98.9	1	1	/O2 /Gy /EHsc	tw loose twin of 0056fdc0 (plain) consts 1
 00836e80	100.0	3	1	default	tw loose twin of 004a1770 (plain) consts 1
 00836e30	100.0	3	1	default	tw loose twin of 004a1720 (plain) consts 1
-00858bd0	82.4	3	1	default	tw loose twin of 00858bb0 (plain) consts 1
+00858bd0	100.0	3	1	default	tw loose twin of 00858bb0 (plain) consts 1
 00843440	59.8	3	1	/O2 /Gy /EHsc	tw loose twin of 0056fdc0 (plain) consts 1
 00843b90	11.7	4	1	default	tw loose twin of 006a5320 (plain) consts 1
-00858c10	82.4	2	1	default	tw loose twin of 00858bb0 (plain) consts 1
+00858c10	100.0	2	1	default	tw loose twin of 00858bb0 (plain) consts 1
 008640d0	98.9	2	1	/O2 /Gy /EHsc	tw loose twin of 0056fdc0 (plain) consts 1
-00858bf0	82.4	3	1	default	tw loose twin of 00858bb0 (plain) consts 1
+00858bf0	100.0	3	1	default	tw loose twin of 00858bb0 (plain) consts 1
 008835c0	0.0	0	2	default	tw loose twin of 00617c50 () consts 1
 00888240	0.0	0	2	default	tw loose twin of 00411710 () consts 1
 008891b0	98.7	2	1	default	tw loose twin of 004113f0 (plain) consts 1
@@ -5573,7 +5573,7 @@
 00a536d0	100.0	3	1	default	tw loose twin of 00617b60 (plain) consts 1
 00a559e0	100.0	3	1	default	tw loose twin of 00617b60 (plain) consts 1
 00a56e10	100.0	1	1	default	tw loose twin of 00617b60 (plain) consts 1
-00a58d10	0.0	0	0	default	tw loose twin of 00b57a70 (const not literal in template) consts 1
+00a58d10	100.0	0	0	default	tw loose twin of 00b57a70 (const not literal in template) consts 1
 00a57a90	100.0	1	1	default	tw loose twin of 00617b60 (plain) consts 1
 00a5a3b0	0.0	0	0	default	tw loose twin of 00b57a70 (const not literal in template) consts 1
 00a57b10	100.0	0	1	default	tw loose twin of 00617b60 (plain) consts 1
@@ -5601,7 +5601,7 @@
 00a68910	0.0	0	0	default	tw loose twin of 00407a50 (const not literal in template) consts 1
 00a654c0	100.0	1	1	default	tw loose twin of 00617b60 (plain) consts 1
 00a67570	100.0	1	1	default	tw loose twin of 00407ad0 (plain) consts 1
-00a6b6c0	0.0	0	0	default	tw loose twin of 00b57a70 (const not literal in template) consts 1
+00a6b6c0	100.0	0	0	default	tw loose twin of 00b57a70 (const not literal in template) consts 1
 00a68ac0	100.0	1	1	default	tw loose twin of 004899b0 (plain) consts 1
 00a6cb20	0.0	0	0	default	tw loose twin of 00407a50 (const not literal in template) consts 1
 00a692e0	100.0	1	1	default	tw loose twin of 004899b0 (plain) consts 1
@@ -5878,7 +5878,7 @@
 006e1c20	100.0	2	1	default	tw loose twin of 004a1720 (plain) consts 2
 007f5b20	100.0	1	1	default	tw loose twin of 004a1770 (plain) consts 2
 007f5ad0	100.0	1	1	default	tw loose twin of 004a1720 (plain) consts 2
-0079cee0	0.0	1	2	default	tw loose twin of 0051da40 () consts 2
+0079cee0	100.0	1	2	default	tw loose twin of 0051da40 () consts 2
 00801350	53.1	4	1	/O2 /Gy /EHsc	tw loose twin of 00862980 (plain) consts 2
 00805d90	100.0	3	1	default	tw loose twin of 004a1770 (plain) consts 2
 008026b0	100.0	4	1	default	tw loose twin of 004a1720 (plain) consts 2
@@ -6402,7 +6402,7 @@
 00729eb0	30.2	2	1	default	tw loose twin of 00568e60 (plain) consts 1
 006ed590	100.0	3	1	default	tw loose twin of 004ac8c0 (plain) consts 1
 0072e180	30.2	3	1	default	tw loose twin of 00568e60 (plain) consts 1
-00409680	71.4	200	4	default	tw orphan n=5 (virtual tail jmp uses eax, ours edx; not saved)
+00409680	100.0	200	4	default	tw orphan n=5 (virtual tail jmp uses eax, ours edx; not saved)
 00614f80	57.7	200	2	default	tw orphan n=5 (virtual tail jmp eax vs edx; not saved)
 005946f0	34.5	120	1	default	tw orphan n=5 (register alloc of tail call; not saved)
 00790a00	100.0	2	1	default	tw loose twin of 00790980 (plain) consts 1

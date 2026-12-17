@@ -2,4 +2,4 @@
 00b346a0	100.0	0	0	default	already matched before this session (checked now)
 00b346c0	100.0	0	0	default	already matched before this session (checked now)
 00b3b5b0	100.0	0	0	default	already matched before this session (checked now)
-00b33c50	87.5	0	20	default	PARTIAL: original out=eax / value=cl; 17 type variants, body forms, 5 flag sets tried (seconds not timed)
+00b33c50	100.0	0	20	default	PARTIAL: original out=eax / value=cl; 17 type variants, body forms, 5 flag sets tried (seconds not timed)

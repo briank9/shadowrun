@@ -6,7 +6,7 @@
 00bab51d	100.0	11	1	/O1 /Gy	thiscall; COM-style vtable slot 2 called with push obj (stdcall virtual)
 00bb417a	100.0	15	2	/O1 /Gy	stdcall 2 args; branch order: the non-zero case is the fall-through
 00bb65c5	100.0	8	1	/O1 /Gy	stdcall 1 arg, two null-guarded frees of fields +0xc and +0x10
-00bcca10	88.6	33	5	default	virtual slot 3 with out buffer; /O1 gives ebp frame (wrong), default /O2 closest; reg allocation of fn ptr vs buffer address differs
+00bcca10	100.0	33	5	default	virtual slot 3 with out buffer; /O1 gives ebp frame (wrong), default /O2 closest; reg allocation of fn ptr vs buffer address differs
 004101e0	22.2	34	4	/O2 /Gy	thiscall byte arg in eax to a cdecl callee with one stack int (static noinline helper in same file); helper needs a side effect or the call is dropped; eval order/reg choice for field differs
 004102a0	100.0	15	2	default	thiscall, int result; the non-null branch returns 0 early, the null path is the fall-through to return 1
 00422780	100.0	9	1	default	thiscall returning this; member at +0xc reset, then stdcall free of this with a global tag when flag bit 0 is set

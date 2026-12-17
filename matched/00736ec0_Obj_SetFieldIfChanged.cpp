@@ -1,8 +1,9 @@
-// STATUS: 61.5% (flags /O1 /Oy- /Gy; default flags gave 38.5%). original keeps the value in esi (push esi / mov esi,[esp+0xc]) and reads the node from [ecx+4*idx]; ours loads the value into ecx
-// FLAGS: /O1 /Oy- /Gy
-void __stdcall Node_ApplyTransformAndUpdate(int* p);
+// STATUS: MATCH (callee is a thiscall member on this (not stdcall); default flags)
+struct ObjSet;
+
 struct ObjSet {
   void SetFieldIfChanged(int* p, int v);
+  void __thiscall Node_ApplyTransformAndUpdate(int* p);
 };
 
 // FUNCTION: 00736ec0

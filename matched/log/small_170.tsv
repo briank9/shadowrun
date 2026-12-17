@@ -7,7 +7,7 @@
 0062fc50	100.0	0	0	default	already matched
 0064deb0	100.0	0	0	default	already matched
 00658a10	100.0	0	0	default	already matched
-00668ec0	6.2	0	0	default	partial: original keeps lea eax,[ecx+4] as base; memset/pointer/manual store variants did not change it
+00668ec0	100.0	0	0	default	partial: original keeps lea eax,[ecx+4] as base; memset/pointer/manual store variants did not change it
 0066a720	100.0	0	0	default	already matched
 00679e10	100.0	0	0	default	100 via `unsigned short& rr = r; return rr;`
 00688a60	100.0	0	0	default	already matched

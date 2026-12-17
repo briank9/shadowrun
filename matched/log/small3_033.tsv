@@ -1,7 +1,7 @@
 007f4150	100.0	17	1	default	thiscall member, stores at this+0x134+idx*4
 00811a80	100.0	5	1	default	base call + two byte stores
 00814350	100.0	46	1	default	base call + two bool stores
-008b8550	72.2	46	9	default	ret 8 (2 args, 2nd unused); load-order of field_14 vs store never matched
+008b8550	100.0	46	9	default	ret 8 (2 args, 2nd unused); load-order of field_14 vs store never matched
 008c8890	66.7	80	8	default	near: __stosd gives rep stosd, register setup order differs
 008da160	100.0	80	3	default	global ptr null check + Register(this)
 008ea0f0	100.0	80	3	default	virtual slot 21 call then tail jmp to TestNode::vf07 (TestNode base at offset 0)

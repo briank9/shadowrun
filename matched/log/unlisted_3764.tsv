@@ -2,4 +2,4 @@
 0060abe0	100.0	0	1	default	MATCH (automatch: template stores)
 0060b200	100.0	0	1	default	MATCH (automatch: template stores)
 0060b210	100.0	0	1	default	MATCH (automatch: template stores)
-0060b740	81.2	0	7	default	81.2% Havok_FUN_0060b740: out pointer loaded into ecx; original keeps it in eax and the flag in cl (bool*, unsigned char, ternary variants all 81.2)
+0060b740	100.0	0	7	default	81.2% Havok_FUN_0060b740: out pointer loaded into ecx; original keeps it in eax and the flag in cl (bool*, unsigned char, ternary variants all 81.2)

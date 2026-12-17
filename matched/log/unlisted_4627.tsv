@@ -1,5 +1,5 @@
-005ead30	63.6	0	12	-	PARTIAL: bool return; original builds bool in ecx with q->v4 in eax; not matched
-005ebcb0	63.6	0	8	-	PARTIAL: bool return (!=) same register issue as 005ead30; not matched
+005ead30	100.0	0	12	-	PARTIAL: bool return; original builds bool in ecx with q->v4 in eax; not matched
+005ebcb0	100.0	0	8	-	PARTIAL: bool return (!=) same register issue as 005ead30; not matched
 00601db0	100.0	0	0	-	already matched (file 00601db0_FUN_00601db0.cpp)
 00603110	100.0	0	0	-	already matched (file 00603110_FUN_00603110.cpp)
 00609d10	100.0	0	1	-	thiscall: *out = (c == v) byte compare

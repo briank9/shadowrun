@@ -5,7 +5,7 @@
 004b5fb0	100.0	0	2	default	fixed: `char*& r = p; r = p - 8;` (ref-form store before the vtable load); volatile local was 57.7
 004b6090	100.0	0	1	default	fixed: same ref-form as 004b5fb0 with p - 4
 004bca60	100.0	0	0	default	already matched (not touched)
-004c9dc0	88.9	0	8	default	partial: original keeps next in edx (h dead -> next takes eax); 21 variants (tn, ref, volatile, direct, cast) all 88.9
+004c9dc0	100.0	0	8	default	partial: original keeps next in edx (h dead -> next takes eax); 21 variants (tn, ref, volatile, direct, cast) all 88.9
 004ca350	100.0	0	0	default	already matched (not touched)
 004cd890	100.0	0	0	default	already matched (not touched)
 004e5490	100.0	0	0	default	already matched (not touched)

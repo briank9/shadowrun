@@ -13,6 +13,6 @@
 0051da40	100.0	3	3	default	MATCH same pattern as 0051d8e0 with (this,4,0)
 0052a660	100.0	1	1	default	MATCH thiscall ret 4, field copy at +0x80
 005311f0	100.0	1	1	default	MATCH thiscall, stdcall-style virtual call with obj as arg
-00531480	53.3	7	7	default	tail jmp via vtable slot 2: original stores eax to [esp+4] before loading edx; no source form tried reproduced that store
+00531480	100.0	7	7	default	tail jmp via vtable slot 2: original stores eax to [esp+4] before loading edx; no source form tried reproduced that store
 00551420	100.0	2	2	default	MATCH thiscall ret 4 (needs an unused int param), two field copies
 00520053	0.0	1	1	default	address is mid-instruction (misaligned decode), no function starts here

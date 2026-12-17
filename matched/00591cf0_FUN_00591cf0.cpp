@@ -1,12 +1,11 @@
-// STATUS: 68.4% - same bytes as 00439ff0 family; load order of out and this->f8 differs
-struct PP { int a; int b; };
+// STATUS: MATCH (8-byte struct with ctor returned by value (hidden return pointer))
+struct PP { int a; int b; PP(int x, int y) : a(x), b(y) {} };
 struct QQ {
     char pad_0[8];
     int f_8;
-    void FUN_00591cf0(PP* out) const;
+    PP FUN_00591cf0() const;
 };
 // FUNCTION: 00591cf0
-void QQ::FUN_00591cf0(PP* out) const {
-    out->a = f_8;
-    out->b = 0;
+PP QQ::FUN_00591cf0() const {
+    return PP(f_8, 0);
 }

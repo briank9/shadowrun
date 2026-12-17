@@ -1,8 +1,11 @@
-// STATUS: 86.5% original keeps the tag and size in edx (ours uses ecx for the same temporaries)
+// STATUS: MATCH (thiscall member forwarding to another member on this (ecx kept))
 // FUNCTION: 00a49f00
-void __stdcall Pool_FreeBlock(void* block, int size, int tag);
+struct HeapObj {
+  void __thiscall Pool_FreeBlock(void* block, int size, int tag);
+  void __thiscall Heap_FreeWithPoison(char* p);
+};
 
-void __stdcall Heap_FreeWithPoison(char* p) {
+void HeapObj::Heap_FreeWithPoison(char* p) {
   if (p != 0) {
     int tag = *(int*)(p - 8);
     char* b = p - 0x10;

@@ -1,9 +1,10 @@
-// STATUS: 73.9% a is loaded into ecx, original loads it into edx (ecx untouched); tried arg types, Tn, temps, pointer temps: no change
-void __stdcall Unk_4311e0(int a, void* p, int* b);
+// STATUS: MATCH (thiscall member forwarding to another member on this; pushed constant is a global's address)
+extern char g_f0f884;
 struct S4313b0 {
+  void __thiscall Unk_4311e0(int a, void* p, int* b);
   void Fn(int a, int b);
 };
 // FUNCTION: 004313b0
 void S4313b0::Fn(int a, int b) {
-  Unk_4311e0(a, (void*)0xf0f884, &b);
+  Unk_4311e0(a, &g_f0f884, &b);
 }
