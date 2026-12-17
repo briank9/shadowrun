@@ -1,4 +1,4 @@
-// STATUS: 91.1% scheduling: key loaded into edx (orig eax, stored before peer load); b loaded before handle store (eax vs edx)
+// STATUS: 95.7% handle/b store order (b before handle; orig handle then b into edx); lea edx vs eax for Add
 struct UserId { unsigned lo; unsigned hi; };
 struct PadBase { int pad[0x12]; };
 struct Peer : PadBase, UserId {};
@@ -36,11 +36,7 @@ struct Owner {
     MonikerList list;
     void Send(Peer* peer, int a, int b);
 };
-// FUNCTION: 006680d0
-void Owner::Send(Peer* peer, int a, int b)
-{
-    Msg m;
-    m.key = key;
+__forceinline void FillRest(Owner* self, Msg& m, Peer* peer, int a, int b) {
     m.handle = 0xffff0000;
     UserId* u = peer;
     m.p.uid = *u;
@@ -59,5 +55,12 @@ void Owner::Send(Peer* peer, int a, int b)
     m.p.props[2].id = 0x3000800e;
     m.p.props[3].id = 0x3000800f;
     m.p.props[3].v.d = 0.025;
-    list.Add(&m);
+    self->list.Add(&m);
+}
+// FUNCTION: 006680d0
+void Owner::Send(Peer* peer, int a, int b)
+{
+    Msg m;
+    m.key = key;
+    FillRest(this, m, peer, a, b);
 }

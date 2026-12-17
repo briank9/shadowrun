@@ -1,7 +1,7 @@
-// STATUS: 91.0% Same size, local stack offsets and SSE2 normalization scheduling differ
+// STATUS: 91.5% Resolve e at 0x4c (want 0x54); base at 0x24 ok; addr-taken Vec3s before Resolve
 #include <math.h>
 
-extern const float g_zero; // 0xf1b18c
+extern const float g_zero;
 struct Actor;
 struct Vec3 {
     static const Vec3& Zero() { static Vec3 v(g_zero, g_zero, g_zero); return v; }
@@ -19,40 +19,31 @@ struct Vec3 {
     }
 };
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
-void CopyVector(Vec4* dst, const Vec3* src);                 // 0x609fd0
+void CopyVector(Vec4* dst, const Vec3* src);
 
 struct __declspec(align(16)) RayCaster {
     int data[0xd0 / 4];
-    RayCaster(int, int, const Vec4&, const Vec4&);           // 0x60ba20
-    ~RayCaster();                                            // 0x60bae0
-    Actor* GetHitObject();                                    // 0x60bdf0
-    void GetHitPosition(Vec3* out);                          // 0x60bbb0
+    RayCaster(int, int, const Vec4&, const Vec4&);
+    ~RayCaster();
+    Actor* GetHitObject();
+    void GetHitPosition(Vec3* out);
 };
-struct Lock {
-    void Enter();                                            // 0xbbb5b0
-    void Leave();                                            // 0xbbb600
-};
-struct World {
-    char pad0[0x130];
-    Lock lock;
-    bool CastRay(RayCaster*);                         // 0x60e6d0
-};
+struct Lock { void Enter(); void Leave(); };
+struct World { char pad0[0x130]; Lock lock; bool CastRay(RayCaster*); };
 extern World* g_world;
 struct ReadLock {
     ReadLock() { g_world->lock.Enter(); }
     ~ReadLock() { g_world->lock.Leave(); }
 };
-
 struct __declspec(align(16)) Transform { float rotation[9]; Vec3 translation; };
-
-struct Obj { Transform* GetTransform(Transform* out); };  // 0x528510
+struct Obj { Transform* GetTransform(Transform* out); };
 struct Frame { char pad0[0xb4]; Vec3 position; };
-struct FrameRef { Frame* Get(); };                          // 0x4ce200
-struct ClassInfo { bool IsA(ClassInfo* type); };           // 0x488ca0
-extern ClassInfo* g_type;                                  // 0x19579e8
+struct FrameRef { Frame* Get(); };
+struct ClassInfo { bool IsA(ClassInfo* type); };
+extern ClassInfo* g_type;
 struct Config;
-struct ConfigRef { Config* Get(); };                        // 0x6fd750
-struct Cache { bool IsEntryTypeTwo(Cache* other); };       // 0x4e9f90
+struct ConfigRef { Config* Get(); };
+struct Cache { bool IsEntryTypeTwo(Cache* other); };
 struct Actor {
     int pad0;
     unsigned short filter;
@@ -66,10 +57,10 @@ struct Actor {
     Cache cache;
     char pad81[0xbd0 - 0x81];
     Vec3 direction;
-    unsigned* GetHandle(unsigned* out);                     // 0x93f190
-    void GetPosition(Vec3* out);                            // 0x7ab420
-    bool GetFlag(Config*);                                  // 0x7ab1a0
-    void GetInfo(unsigned* out);                            // 0x611c90
+    unsigned* GetHandle(unsigned* out);
+    void GetPosition(Vec3* out);
+    bool GetFlag(Config*);
+    void GetInfo(unsigned* out);
 };
 struct __declspec(align(8)) HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -87,15 +78,21 @@ __forceinline Obj* Resolve(HandleEntry* p, const unsigned& h) {
     return 0;
 }
 
-
 struct Query { unsigned handle; bool Actor_ComputeRelativePos(Actor* actor); };
 
 // FUNCTION: 00891090
 bool Query::Actor_ComputeRelativePos(Actor* actor)
 {
+    Vec3 start, base, offset, end, direction;
+    Vec3* ps = &start;
+    Vec3* pb = &base;
+    Vec3* po = &offset;
+    Vec3* pe = &end;
+    Vec3* pd = &direction;
+    (void)ps; (void)pb; (void)po; (void)pe; (void)pd;
+
     unsigned* h = actor->GetHandle(&handle);
     Obj* obj = Resolve(&g_HandleTable[*h & 0xffff], *h);
-    Vec3 base, offset;
     if (obj) {
         Transform transform;
         Transform* m = obj->GetTransform(&transform);
@@ -112,15 +109,14 @@ bool Query::Actor_ComputeRelativePos(Actor* actor)
     }
     Vec3 origin;
     actor->GetPosition(&origin);
-    Vec3 direction = actor->direction;
+    direction = actor->direction;
     int filter = actor->filter;
-    Vec3 start = offset;
+    start = offset;
     Actor* hit;
     {
         ReadLock lock;
         Vec3 point;
         {
-            Vec3 end;
             end.x = origin.x + direction.x * 100.0f;
             end.y = origin.y + direction.y * 100.0f;
             end.z = origin.z + direction.z * 100.0f;

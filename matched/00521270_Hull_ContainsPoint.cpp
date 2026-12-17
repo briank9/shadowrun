@@ -1,4 +1,4 @@
-// STATUS: 91.2% xmm load scheduling at row ends and m*p operand order in loop 2 differ
+// STATUS: 91.4% split Test0/Test1 (was 91.2% template); remaining: cvtpd2ps before next m[] load at row ends
 #include <math.h>
 extern const float g_two;
 struct Vec3 { float x, y, z; };
@@ -44,7 +44,7 @@ struct BoxList {
     int capacity;
     OBB* boxes;
     int pad;
-    template<int K> __forceinline bool Test(const Vec3& p) const
+    __forceinline bool Test0(const Vec3& p) const
     {
         bool hit = false;
         for (int i = 0; i < count; ++i) {
@@ -56,13 +56,32 @@ struct BoxList {
             const float* m = mat.m;
             const Vec3& c = mat.position;
             Vec3 local;
-            if (K == 0) {
             const double prodx = (double)px*m[0];
             local.x = prodx + py*m[1] + pz*m[2] - c.x*m[0] - c.y*m[1] - c.z*m[2];
-            } else
-            local.x = px*m[0] + py*m[1] + pz*m[2] - c.x*m[0] - c.y*m[1] - c.z*m[2];
             local.y = px*m[3] + py*m[4] + pz*m[5] - c.x*m[3] - c.y*m[4] - c.z*m[5];
             local.z = px*m[6] + py*m[7] + pz*m[8] - c.x*m[6] - c.y*m[7] - c.z*m[8];
+            if (fabsf(local.x) <= box.halfSize.x && fabsf(local.y) <= box.halfSize.y && fabsf(local.z) <= box.halfSize.z) {
+                hit = true;
+                break;
+            }
+        }
+        return hit;
+    }
+    __forceinline bool Test1(const Vec3& p) const
+    {
+        bool hit = false;
+        for (int i = 0; i < count; ++i) {
+            const OBB& box = boxes[i];
+            __declspec(align(16)) Matrix mat(box.rotation, box.center);
+            const float& py = p.y;
+            const float& px = p.x;
+            const float& pz = p.z;
+            float* m = (float*)mat.m;
+            const Vec3& c = mat.position;
+            Vec3 local;
+            local.x = m[0]*px + m[1]*py + m[2]*pz - m[0]*c.x - m[1]*c.y - m[2]*c.z;
+            local.y = m[3]*px + m[4]*py + m[5]*pz - m[3]*c.x - m[4]*c.y - m[5]*c.z;
+            local.z = m[6]*px + m[7]*py + m[8]*pz - m[6]*c.x - m[7]*c.y - m[8]*c.z;
             if (fabsf(local.x) <= box.halfSize.x && fabsf(local.y) <= box.halfSize.y && fabsf(local.z) <= box.halfSize.z) {
                 hit = true;
                 break;
@@ -82,6 +101,6 @@ struct Hull {
 bool Hull::ContainsPoint(const Vec3& p)
 {
     bool r = false;
-    if (include.Test<0>(p)) { r = true; if (exclude.Test<1>(p)) r = false; }
+    if (include.Test0(p)) { r = true; if (exclude.Test1(p)) r = false; }
     return r;
 }

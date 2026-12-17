@@ -1,0 +1,3 @@
+00891090	91.5	900	40	default	improved from 91.0%: addr-take start/base/offset/end/direction before Resolve puts base at esp+0x24; e still at 0x4c (want 0x54), offset/origin/dir slots remain
+005293e0	90.9	120	22	default	unchanged: tail jmp eax vs edx; Tn/fnptr/helper/pin/J_/stdcall sink + near1 ideas; dead end
+004cf2f0	100.0	180	3	default	improved from 90.9%: sister 004cf4c0 — fieldwise pos.x/y/z, void* root=tree->root; Find(root); GetById(unsigned short)

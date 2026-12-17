@@ -1,13 +1,11 @@
-// STATUS: 90.9% tree reload puts root in ecx (orig eax), tail regs edx/ecx vs esi/edx, y-store scheduled before b addr add
-
+// STATUS: MATCH
 struct Obj;
 struct Handle {
     unsigned h;
     Obj* Get();
 };
 
-struct Vec3 { float x, y, z; Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; } };
-struct Tree;
+struct Vec3 { float x, y, z; };
 struct Tree {
     char pad[0x40];
     int a[2];
@@ -29,7 +27,9 @@ struct __declspec(align(16)) NearestQuery {
         eps = g_eps;
         a = t->a;
         b = &t->root;
-        pos = *p;
+        pos.x = p->x;
+        pos.y = p->y;
+        pos.z = p->z;
         found = 0;
         bestDist = g_maxDist;
     }
@@ -56,9 +56,7 @@ struct Class {
     Tree* tree;                // 0x170
     Handle* handles;           // 0x174
     Obj* Find(const Vec3* p);
-    __forceinline unsigned short FindNearest(const Vec3* p) { NearestQuery q(p, tree); return q.Find(tree->root); }
-    Obj* GetById(unsigned short id) { return handles[id].Get(); }
-    Obj* GetById2(unsigned short id) { Handle* h = handles; return h[id].Get(); }
+    __forceinline Obj* GetById(unsigned short i) { return handles[i].Get(); }
 };
 
 // FUNCTION: 004cf2f0
@@ -70,5 +68,7 @@ Obj* Class::Find(const Vec3* p)
     unsigned short id = cachedId;
     if (id != 0xffff)
         return GetById(id);
-    return GetById2(FindNearest(p));
+    NearestQuery q(p, tree);
+    void* root = tree->root;
+    return GetById(q.Find(root));
 }
