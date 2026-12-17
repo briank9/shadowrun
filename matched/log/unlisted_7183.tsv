@@ -1,0 +1,5 @@
+00b6c1e0	100.0	60	2	/O2 /Gy	x87 fldz/fst chain via member chain assignment, `ZeroBlock18* p = this; ... return p;` (Havok)
+00b6c3f0	19.0	300	7	(default)	vcall dispatch thiscall/stdcall ret 0xc; original keeps vtable in esi (push esi), ours loads into ecx; partial
+00b74574	100.0	60	2	/O2 /Gy	identity 4x4 via x87 zero/one fst chains (stdcall)
+00ba46bd	31.2	400	8	(default)	factory: alloc(0x7c)+Init, HRESULT out; tail merge/branch layout unsolved
+00bcdfa0	100.0	0	0	(default)	already matched (matched/00bcdfa0_FUN_00bcdfa0.cpp, status 100)

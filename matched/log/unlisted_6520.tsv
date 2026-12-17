@@ -1,0 +1,5 @@
+00b4ff00	100.0	0	1	default	thiscall Run(int* arr): for each nonzero entry call vtable slot 2 with it
+00b6ece0	12.2	0	1	/O2 /Gy /EHsc	ctor-like Init: x87 zero chain, short=1 at +6, vptr; original copies this to eax, not matched
+00b81443	100.0	0	1	/O1 /Gy	stdcall Set114(key,val): lookup(key, global), store val at +0x114 or return 0x80300016
+00b8195e	100.0	0	1	/O1 /Gy	stdcall Dispatch(key,val): lookup, then sub-object at +0x14 Set(val)
+00b85b51	100.0	0	1	/O1 /Gy	stdcall Set118(key,val): lookup, store val at +0x118, error 0x80070057

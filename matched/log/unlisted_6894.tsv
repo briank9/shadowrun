@@ -1,0 +1,5 @@
+00526140	100.0	0	0	default	already matched (00526140_FUN_00526140.cpp)
+00536220	100.0	0	2	default	ctor: base ctor call + 3 float 1.0 stores, return this (no vtable)
+005411e0	100.0	0	3	/O2 /Gy /EHsc /arch:SSE2 /GS-	temp Tmp(p) ctor + Use(&t,a,b) thiscall; /GS- needed (no cookie)
+00547ed0	100.0	0	1	default	float Max(a,b) x87 return of members at +0x19c/+0x1ac
+0055eb70	100.0	0	1	default	operator= returns this: int, base operator= at +4, int copies

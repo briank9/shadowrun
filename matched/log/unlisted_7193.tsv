@@ -1,0 +1,5 @@
+0049d560	21.7	0	1	(default)	guessed reset: IAT sync, helper with temp, free, zero; not understood
+004ab490	100.0	0	2	(default)	derived init: base thiscall init, vptr store, float/int field stores in asm order
+004bdaf0	48.3	0	1	(default)	list insert with out pointer (thiscall 3 args + 1 arg); shape not understood
+00556c60	100.0	0	1	/O2 /Gy /EHsc	x87 copy of 4 floats then Prep() and Other(1)
+00544a50	100.0	0	0	(default)	already matched (matched/00544a50_FUN_00544a50.cpp)

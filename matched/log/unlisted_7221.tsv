@@ -1,0 +1,5 @@
+00bcfb90	0.0	300	1	/O2 /Gy /EHsc	not matched: calls 0x989cd8 with float and double operands left on the x87 stack (no C form); no file
+00448610	6.0	600	4	default	void copy-range of 24-byte records (sister 00448810 returns dest); original keeps first in ecx, dest in eax, ours swaps; variants did not fix
+00461cf0	100.0	0	0	default	already matched (existing file); logged only
+0048a700	100.0	300	2	default	thiscall flags&1: two imported fn-pointer calls then a direct IAT call; returns this; extern global for the IAT arg
+004af780	0.0	300	0	default	not matched: x87 result of virtual call joined with fcomi and a tail jmp through vtable slot 0x2c; no file

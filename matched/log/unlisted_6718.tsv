@@ -1,0 +1,5 @@
+0048a330	100.0	900	8	/O2 /Gy /EHsc /arch:SSE2 /MD /GS-	temp with out-of-line ctor and inner dtor: /GS- drops the cookie; temp layout (dtor sub at +0, ptr at +0x2c, 0x38 bytes) and a named int return
+0048c270	100.0	300	1	/O2 /Gy /EHsc /arch:SSE2 /MD	CopyFrom of a string record: InterlockedIncrement on s-4, flag byte last, returns *this (sister 0046f180 shape)
+0048e680	100.0	600	6	/O2 /Gy /EHsc /arch:SSE2 /MD	probe import then vtable slot 7 call: cast fn-pointer through [o] with the probe result (thiscall); early return of the object
+00490040	88.9	600	9	/O2 /Gy /EHsc /arch:SSE2 /MD	3-arg thiscall ctor, vtable as extern symbol; stores in source order; the original loads b into edx before a into ecx, ours loads c first (Tn joins did not move it)
+0058d4d0	100.0	120	2	/O2 /Gy /EHsc /arch:SSE2 /MD	16-byte record copy loop with explicit field copies, returns the advanced dst (sister 008b7320 copy ctor form is 34% here)

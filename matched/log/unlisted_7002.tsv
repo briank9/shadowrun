@@ -1,0 +1,5 @@
+00af7cd0	0.0	300	0	default	not matched: index arrives in ecx (register arg) of a stdcall with 3 stack args; no file (analysed only)
+00af9f60	100.0	300	1	/O2 /Gy /EHsc	thiscall out[0..3] from three table floats, x87 copies (no SSE2)
+00b28d40	100.0	300	1	default	thiscall linear pair search, returns index or -1
+00b3d410	100.0	600	3	/O2 /Gy /EHsc	x87 negate-copy of xyz with the w store kept by ReadWriteBarrier between dead and final store
+00b49910	0.0	300	0	default	not matched: ctor storing fields then a register-arg (ecx) call to 0xa4c2c0; no file (analysed only)

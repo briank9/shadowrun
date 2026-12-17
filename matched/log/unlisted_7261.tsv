@@ -1,0 +1,5 @@
+00571ee0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	sister copy of 00572620 (00572620_Elemental_AtomList_ctor_dtor.cpp)
+0055e5e0	100.0	0	1	/O2 /Gy /arch:SSE2	Resource notify family: Resource_LoadAndPublish, Tmp dtor, g_notify stdcall, no EH (flags /O2 /Gy /arch:SSE2)
+00562d60	100.0	0	1	/O2 /Gy /arch:SSE2	Resource notify family: Resource_LoadAndPublish, Tmp dtor, g_notify stdcall, no EH (flags /O2 /Gy /arch:SSE2)
+0056fe70	100.0	0	1	/O2 /Gy /arch:SSE2	Resource notify family: Resource_LoadAndPublish, Tmp dtor, g_notify stdcall, no EH (flags /O2 /Gy /arch:SSE2)
+00578020	100.0	0	1	/O2 /Gy /arch:SSE2	Resource notify family: Resource_LoadAndPublish, Tmp dtor, g_notify stdcall, no EH (flags /O2 /Gy /arch:SSE2)

@@ -1,0 +1,5 @@
+0048a480	100.0	0	0	default	0048a480 attempt 1
+0048cf90	91.7	0	0	default	91.7% tail/arg shape matches; the pointer arg is loaded into ecx instead of edx (register choice open)
+0048fde0	33.3	0	0	default	0048fde0 attempt 1
+00490780	100.0	0	0	default	00490780 attempt 1
+0049b690	100.0	0	0	default	0049b690 attempt 1

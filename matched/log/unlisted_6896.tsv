@@ -1,0 +1,5 @@
+005bf9b0	100.0	60	3	default	copy assignment (memberwise operator=, returns *this): mangled symbol on FUNCTION line
+005d4230	12.2	600	14	default	thiscall bool: original keeps zero path as xor/test/sete with nonzero block after ret; folding always happened
+005d9a80	100.0	60	1	default	thiscall short-array search; twin of 005d9ac0
+005d9ac0	100.0	30	1	default	same template as 005d9a80, offsets +0x28/+0x2c
+005e6dd0	100.0	120	2	default	thiscall int AllLess: && chain with return 1 / return 0

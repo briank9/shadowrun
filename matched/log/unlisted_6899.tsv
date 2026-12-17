@@ -1,0 +1,5 @@
+0073c8d0	28.6	0	22	default	ctor with vptr; 4 stored before vptr (base Data), orig loads 4 into ecx (imm store here): 1 byte short, partial
+0076de30	100.0	0	2	default	vector erase(pos) shape: copy loop with dst pointer, --end, returns pos via hidden ptr
+007c09f0	100.0	0	1	default	Vec3 negate: -x as movss -0.0 + subss (not 1-x)
+008337b0	100.0	0	3	default	ctor: Obj_SetField8 base, 1 zero store in base, vptr, volatile zero store pins vptr
+0081a2d0	100.0	0	0	default	already matched (0081a2d0_FUN_0081a2d0.cpp)

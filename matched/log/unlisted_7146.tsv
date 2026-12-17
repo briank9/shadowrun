@@ -1,0 +1,5 @@
+006903b0	100.0	40	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (sister 006447c0); verified MATCH now
+006f67b0	100.0	400	1	/O2 /Gy /EHsc /arch:SSE2 /MD	_Pop_heap body for 8-byte P8 (no size guard in this function): d=last-1, val by value, Adjust_heap sister 006f6550
+00775d40	64.3	600	6	/O2 /Gy /EHsc /arch:SSE2 /MD	search of global pair list: original pushes esi before the begin==end test (key loads after it); statement-order variants stuck at 64.3
+007e7930	100.0	120	2	/O2 /Gy /EHsc /arch:SSE2 /MD	Block::Clear: ten floats zeroed, returns this (mov eax,ecx at entry)
+00975020	76.8	400	1	/O2 /Gy /EHsc /arch:SSE2 /MD	pop_heap 4-byte with guard, same shape and register gap as 005b40f0 (callee 009749c0)

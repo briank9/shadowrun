@@ -1,0 +1,5 @@
+0097d430	100.0	300	1	default	thiscall reset to defaults returning this (bytes, dwords, floats in original order)
+0099d600	15.9	600	4	default	Wwise search of (key,obj) entries; loop shape and an add 4 / je after the search not reproduced
+009f66b0	100.0	600	2	default	derived copy ctor: inline base ctor with imported call on +4, derived vptr, 16-dword copy, three bytes
+00a4d100	38.5	600	3	default	Havok Get: Find then 8-byte entry copy to out; load order of out pointer not reproduced
+00a5fe00	100.0	0	0	default	already matched (existing file); logged only

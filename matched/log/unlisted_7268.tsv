@@ -1,0 +1,5 @@
+008344e0	60.8	1	1	/O2 /Gy /EHsc /arch:SSE2	sister copy of 004713c0 (004713c0_FasaAnim_ChannelData_ctor_dtor.cpp)
+008348c0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	sister copy of 008ffdd0 (008ffdd0_Mem_MoveElements.cpp)
+008459c0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	sister copy of 008ffdd0 (008ffdd0_Mem_MoveElements.cpp)
+00849500	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	sister copy of 008ffdd0 (008ffdd0_Mem_MoveElements.cpp)
+0082f690	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	Factory: Mem_New100 then placement new of Obj (Base ctor call, vptr, Tail member with zeros), nothrow ctors, default flags

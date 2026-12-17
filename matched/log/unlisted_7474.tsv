@@ -1,0 +1,5 @@
+00a98c40	0.0	300	0	default	not matched: function-local static guard (bits in 0x1984ec8) with a lazy init call and two helper calls; no file (analysed only)
+00a98fd0	0.0	300	0	default	same guarded-static shape as 00a98c40 with other globals; no file (analysed only)
+00bea980	100.0	600	1	/O2 /Gy	vertex record emit, same body as sister 00be3010
+00e7e760	100.0	0	0	default	already matched (existing file); logged only
+00e7e7d0	100.0	0	0	default	already matched (existing file); logged only

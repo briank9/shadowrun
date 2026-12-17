@@ -1,0 +1,5 @@
+0057db70	100.0	40	1	/O2 /Gy /EHsc /arch:SSE2	already matched (gen_clusters C02, sister 00569210); verified MATCH now
+005b40f0	76.8	900	9	/O2 /Gy /EHsc /arch:SSE2 /MD	pop_heap over O*: same shape as 005b3c00 sister (Adjust_heap); original keeps last in edx, ours in eax; guard/Tn/dest/order variants stuck at 76.8
+005c33e0	76.8	200	1	/O2 /Gy /EHsc /arch:SSE2 /MD	same pop_heap shape as 005b40f0 (callee 005c27e0); same register-choice gap
+00639fc0	100.0	600	9	/O2 /Gy /EHsc /arch:SSE2 /MD	Obj::Init: pack(2) 10-byte key copy, thiscall sub.Set(a2), two trailing dwords, returns this; store order from sink
+0063c810	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2	popcount SWAR, plain unsigned body

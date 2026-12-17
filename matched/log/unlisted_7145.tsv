@@ -1,0 +1,5 @@
+0063eb40	100.0	900	8	/O2 /Gy /EHsc /arch:SSE2 /MD	Netlib-style ctor: extern vtable symbols for both vptrs, all stores volatile to keep original order (all-volatile = 85.7, + extern syms = 100)
+006409b0	100.0	240	1	/O2 /Gy /EHsc /arch:SSE2 /MD	thiscall member: sentinel test on +0x44, out-of-line Probe(bool*), conditional Fix
+00673bc0	100.0	300	2	/O2 /Gy /EHsc /arch:SSE2 /MD	thiscall init: two field stores, imported stdcall call stores hr, failure report only if pointer non-null
+00674970	85.7	900	14	/O2 /Gy /EHsc /arch:SSE2 /MD	stdcall 3-arg lookup-then-apply: all shape/order right; a1 register (edx vs ecx) and reload registers still differ; Tn variants tried
+0068fb60	100.0	40	1	/O2 /Gy /EHsc /arch:SSE2	already matched (sister 006447c0); verified MATCH now

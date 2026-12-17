@@ -1,0 +1,5 @@
+00b6dc70	100.0	400	3	/O2 /Gy /EHsc	Havok ctor (no SSE2): w6 at +6 before the vptr, zeroed dwords, five 0.0 float fields via x87; extern vtable, volatile stores in order
+00b780a6	100.0	200	1	/O1 /Gy	XUI-style factory: new T14 (0x14, class stdcall operator new), first field from the arg, E_OUTOFMEMORY on null (sister 00b7ce58 shape)
+00b781fc	100.0	120	1	/O1 /Gy	same body as 00b780a6 at a second address
+00b81d64	100.0	30	1	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (sister 00b8159e); verified MATCH now
+00ba1a05	56.1	900	8	/O1 /Gy	factory: new T18 (0x18) then Init(b14,b4,b8) thiscall returning the object; the success branch layout (test/jne to the store at the end) not reproduced

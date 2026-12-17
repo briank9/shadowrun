@@ -1,0 +1,5 @@
+00b9d52e	27.9	600	6	default	stdcall factory (alloc 0xac, zero 3 fields, E_OUTOFMEMORY else); original null-test register/jump sharing not reproduced; bogus-looking start (mid-table?) not verified
+00bc8d20	100.0	0	0	default	already matched (existing file, STATUS MATCH); logged only
+00c216c0	100.0	300	4	default	thiscall Free on this and three sub-objects (+0x30/+0x60/+0x90); Pool struct needs a dword so offsets line up
+00409590	100.0	600	3	default	ctor: count=12 then 16 elements, vptr stored last per element (loop with explicit vptr store)
+0047add0	100.0	600	4	default	ctor with plain member init f8(a1) before body; import call at the end, vptr after the first member store

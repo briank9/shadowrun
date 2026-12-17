@@ -1,0 +1,5 @@
+00bcc600	31.2	0	1	(default)	guessed 7-arg wrapper over a global vcall then Fin; frame not matched
+00bcccd0	100.0	0	2	(default)	registration init: fields, global vcall Reg(n, this), counters
+0046b7e0	100.0	0	1	(default)	decode 16-bit field: flag 0x8000 path vs kind bits
+00473870	14.8	0	1	(default)	string getter from global, free of prefix, assign fallback; not matched
+004606f0	100.0	0	0	(default)	already matched (matched/004606f0_FUN_004606f0.cpp)

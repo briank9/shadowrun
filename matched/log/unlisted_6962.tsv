@@ -1,0 +1,5 @@
+00aa0a40	100.0	0	1	default	cdecl pair of 4-arg registrations with extern addresses (relocs masked)
+00aa12d0	100.0	0	1	default	same shape as 00aa0a40
+00aae840	100.0	0	8	default	derived ctor: polymorphic base call at +0, vptr after it; 6 zero/handle stores via member struct with volatile pins
+00aae8b0	100.0	0	2	default	derived ctor: base call, zero struct as base at 0x58, vptr stored last
+00ac3cb0	100.0	0	0	default	already matched (00ac3cb0_Havok_FUN_00ac3cb0.cpp)

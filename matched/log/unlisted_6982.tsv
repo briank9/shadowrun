@@ -1,0 +1,5 @@
+006202f0	100.0	0	1	default	Init(n): IAT heap getter, Alloc(n*48,0x15), count/cap/data stores (48-byte elements)
+00637990	100.0	0	1	default	bool Differs(o): AND chain of 3 field compares, o null-guarded lea
+00652f60	100.0	0	2	default	thiscall forwarder: 12-arg stdcall call with this-field addresses, returns r==0 via if/return
+0065a3f0	86.3	0	8	default	thiscall init: base call with p1, reload *p1 after call, store fields; ref-order still off; partial
+00659880	100.0	0	0	default	already matched (00659880_FUN_00659880.cpp)

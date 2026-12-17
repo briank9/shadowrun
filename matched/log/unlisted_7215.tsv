@@ -1,0 +1,5 @@
+005f8e70	100.0	300	1	default	thiscall update: sqrt of float-rounded sum, flag byte at +0x1f
+0061bb50	100.0	600	3	/O2 /Gy /EHsc /arch:SSE2 /fp:fast	thiscall K - in->v[i] for 4 floats; default double-promoted float subtract needed /fp:fast
+0063d420	100.0	600	2	default	derived copy ctor: base copy (vptr, 16-dword array) then derived vptr and four fields
+00554c10	100.0	0	0	default	already matched (existing file); logged only
+00640710	100.0	300	1	default	thiscall: byte flag from (a==0 && b==0x80000000), Check(&flag), Fix(k) if not set

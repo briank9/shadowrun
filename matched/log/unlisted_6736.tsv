@@ -1,0 +1,5 @@
+00baef3c	13.7	600	5	/O2 /Gy /EHsc	stdcall assert-then-store byte clamp; the original compares the argument in memory before saving esi, ours saves esi first (not fixed)
+00bb95eb	73.3	700	8	/O2 /Gy /EHsc	stdcall 5-arg stores of constants through four out pointers; barrier between stores gives source order, original reuses eax for each pointer load (not fixed)
+00bdae70	100.0	600	4	/O2 /Gy /EHsc	string hash h=h*31+c; the input string arrives in edx: __fastcall with an unused first arg
+00bdb2c0	100.0	200	1	/O2 /Gy /EHsc	identical body to 00a4ca30 (Tri::Swap, second address)
+00bdc330	100.0	300	1	/O2 /Gy /EHsc	identical body to 00a914e0 (Arr8::RemoveAt, second address)

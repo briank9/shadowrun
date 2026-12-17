@@ -1,0 +1,5 @@
+00658840	100.0	0	1	(default)	array ctor: allocator slot 3 Alloc(n*4, MemTag 0x35), tail stores
+006abf90	28.0	0	1	(default)	stream read pair (vcall slot 6) + peak update; frame not understood
+006f6820	72.5	0	3	(default)	range move into ctx end with out pointer; shared exit tail differs
+0071c970	89.8	0	2	(default)	shutdown: flush, free global object, clear globals; global store order
+006abbd0	100.0	0	0	(default)	already matched (matched/006abbd0_FUN_006abbd0.cpp)

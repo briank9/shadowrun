@@ -1,0 +1,5 @@
+00ad0870	100.0	0	2	/O2 /Gy /EHsc	Merge: this->a = max(max(a,o.a),o.b), b/c/d += o.b/c/d; no SSE2 (cmov otherwise)
+00ae2790	84.0	0	8	default	Init returns this; word/byte field stores; cl=1 hoisted before w70 store; partial
+00ae8370	100.0	0	1	default	Init: IAT heap getter, Alloc(n*16,0x15), count/cap/data stores in asm order
+00ad4ff0	100.0	0	0	default	already matched (00ad4ff0_Havok_FUN_00ad4ff0.cpp)
+00addb20	100.0	0	0	default	already matched (00addb20_Havok_FUN_00addb20.cpp)

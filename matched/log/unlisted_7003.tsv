@@ -1,0 +1,5 @@
+00b56950	100.0	0	1	default	linear search over pair array (a,b match) returning index or -1
+00b769bb	100.0	0	1	/O1 /Gy	stdcall indexed getter: 0x80070057 / 0x8030000c error codes, forward data[idx].x to callee
+00b77f5f	54.9	0	1	/O1 /Gy	stdcall node factory: alloc 12, null-check, zero fields, store out; error path merge differs
+00b78103	54.9	0	1	/O1 /Gy	twin of 00b77f5f (vtable-free variant); same partial shape
+00b6c2d0	100.0	0	0	default	already matched (pre-existing)

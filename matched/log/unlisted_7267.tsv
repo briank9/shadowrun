@@ -1,0 +1,5 @@
+007874c0	55.7	1	1	/O2 /Gy /EHsc /arch:SSE2	sister copy of 0063f980 (0063f980_Netlib_DyconetConnectionIdentifier_ctor_dtor.cpp)
+007da790	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	sister copy of 008ffdd0 (008ffdd0_Mem_MoveElements.cpp)
+007a4170	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	Stream: 3 virtual writes via slot 0x1c (Write), returns s, float zero temp
+007a4670	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	same as 007a4170 (identical body)
+0079d030	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	same as 0058abc0: x,y double compare

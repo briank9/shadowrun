@@ -1,0 +1,5 @@
+00b78a5f	56.9	0	9	default	stdcall with unused first arg; fail value as else; original keeps a1 in ecx, fail block at end; partial
+00b84c03	100.0	0	3	/O1 /Gy	stdcall chain: x=F1(a1), loop y=F1(x) until 0, return F2(a1,x,a2) with memory pushes (/O1 tell)
+00bd6310	82.8	0	6	default	tree lower_bound (thiscall, out param); original shares one exit block; partial
+00bdec80	100.0	0	0	default	already matched (00bdec80_Havok_FUN_00bdec80.cpp)
+00ee1920	100.0	0	0	default	already matched (00ee1920_StaticInit_00ee1920.cpp)

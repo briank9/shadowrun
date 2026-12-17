@@ -1,0 +1,5 @@
+0049dae0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	sister copy of 0071e4a0 (0071e4a0_std_bad_alloc_ctor_dtor.cpp)
+004efcc0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	sister copy of 008ffdd0 (008ffdd0_Mem_MoveElements.cpp)
+004f6050	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	sister copy of 0071e4a0 (0071e4a0_std_bad_alloc_ctor_dtor.cpp)
+00530ab0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	Key equality: 8-byte key (short,short,char x4), returns int via && chain
+00556c10	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	SetPos: copy Vec4 into this+0x190 (float fields), if(b) Changed(), Apply(1)

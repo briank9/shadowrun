@@ -1,0 +1,5 @@
+006e9330	20.9	1	1	/O2 /Gy /EHsc /arch:SSE2	sister copy of 00569210 (00569210_Elemental_CubeTexture_ctor_dtor.cpp)
+006fcf40	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	sister copy of 0071e4a0 (0071e4a0_std_bad_alloc_ctor_dtor.cpp)
+00734fe0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	sister copy of 008ffdd0 (008ffdd0_Mem_MoveElements.cpp)
+00782a90	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	sister copy of 008ffdd0 (008ffdd0_Mem_MoveElements.cpp)
+00743fb0	100.0	0	1	/O2 /Gy /arch:SSE2	notify family (callee 49d0f0 variant), Tmp dtor, g_notify stdcall, no EH (flags /O2 /Gy /arch:SSE2)

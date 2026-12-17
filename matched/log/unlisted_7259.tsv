@@ -1,0 +1,5 @@
+00488020	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	sister copy of 0071e4a0 (0071e4a0_std_bad_alloc_ctor_dtor.cpp)
+0048b490	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	sister copy of 0071e4a0 (0071e4a0_std_bad_alloc_ctor_dtor.cpp)
+0048b4e0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	sister copy of 0071e4a0 (0071e4a0_std_bad_alloc_ctor_dtor.cpp)
+0049a670	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	sister copy of 0071e4a0 (0071e4a0_std_bad_alloc_ctor_dtor.cpp)
+0049b830	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	Rec::Init thiscall: 5 stdcall-style args, fields at +0,4,8,0x10,0x14, Sub at 0x18 (Init(ptr) 0049aff0), bytes at 0x20/0x21, returns this

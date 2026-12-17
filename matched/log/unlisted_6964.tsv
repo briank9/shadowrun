@@ -1,0 +1,5 @@
+00af4330	100.0	0	2	default	cdecl keyed slot clear: (unused int, S*, key); count byte at +0xe, 8-byte entries from +0x10
+00b25510	100.0	0	1	default	box diff: 16-bit subs OR-ed, and 0x8000
+00b26290	100.0	0	3	default	thiscall forwarder: vcall slot 2 with (a,b,c.x,c.y*2,(flags&0x3fffffff)*2); js guard as (f&0x80000000)==0
+00b5d4f0	100.0	0	3	/O2 /Gy /EHsc	stdcall zero 4 floats then thiscall Notify on computed pointer s+rel (ecx=p)
+00b288c0	100.0	0	0	default	already matched (00b288c0_Havok_FUN_00b288c0.cpp)

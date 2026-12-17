@@ -1,0 +1,5 @@
+00b4c130	72.3	0	6	(default)	zero/0x80000000 triplets reset returning this; const placement differs
+00b4fd40	44.7	0	4	(default)	align-4 string skip: base+off in eax, count in ecx not matched
+00b6c8b0	100.0	0	2	(default)	range run loop: precompute end-start delta, Run(end) thiscall (cdecl 3 args)
+00b74df5	83.0	0	3	/O1 /Gy	bump pool Alloc with big-path call; load/add/inc order differs
+00b78018	51.1	0	4	/O1 /Gy	HRESULT factory with and [p+4],0 and double-test join; join form unsolved

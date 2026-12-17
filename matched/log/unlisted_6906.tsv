@@ -1,0 +1,5 @@
+00ab1a10	55.1	0	8	/O2 /Gy /EHsc	x87 ctor via raw volatile stores; fa loaded before word store in original, ours after; partial
+00ab90e0	100.0	0	2	default	cdecl dispatch: if (*(ushort*)p==0x16) return T1(p,b,1,c) else tail T2(p,a,b,c); constant 1 via union char local in dead param slot
+00ac3c40	100.0	0	0	default	already matched (00ac3c40_Havok_FUN_00ac3c40.cpp)
+00ae0c80	79.6	0	5	default	grow-if-full + append; inner ptr kept in esi in original, ours loads via eax; partial
+00af4ef0	100.0	0	3	default	cdecl init with 3 vptrs (+0,+4,+0x28): raw ordered stores, zero via local int z

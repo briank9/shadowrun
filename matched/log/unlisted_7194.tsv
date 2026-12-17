@@ -1,0 +1,5 @@
+005b8f90	0.0	0	2	(default)	guessed string-pair Init (free of old refs via IAT); no matching shape found, no file kept
+00619d30	21.7	0	1	(default)	same family as 0049d560 (IAT sync, helper, free, zero); not understood
+00629d50	10.6	0	2	(default)	float select with out pointer; original keeps x address-taken (fld/fstp copy)
+00640970	66.7	0	2	(default)	probe flag then one of two Use calls; byte flag read from stack not matched
+0063ef10	100.0	0	0	(default)	already matched (matched/0063ef10_FUN_0063ef10.cpp)

@@ -1,0 +1,5 @@
+004ccba0	100.0	0	0	default	already matched (existing file); logged only
+005042c0	100.0	300	2	default	zero 12 floats: explicit unrolled movss stores (a loop gives a loop)
+006463b0	100.0	300	1	default	same shape as 00640710 with fields at +0x48/+0x4c
+0065e070	100.0	600	2	default	BitReader peek: pos+16 in the read branch and -16 on the shared exit test (net zero)
+006634f0	100.0	600	1	default	thiscall pop from 16-byte record stack, memset-like clear call (cdecl 3 args)

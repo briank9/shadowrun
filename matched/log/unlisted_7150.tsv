@@ -1,0 +1,5 @@
+00b7ce58	100.0	30	1	/O2 /Gy /EHsc	already matched (gen_clusters); verified MATCH now
+00b8146c	34.4	900	10	/O2 /Gy /EHsc	stdcall lookup-and-copy with an E_INVALIDARG path; original keeps out in esi and reuses eax for the field load and shares one epilogue (not fixed)
+00b9fa95	25.4	900	12	/O2 /Gy /EHsc	stdcall counter-mask function: the neg/sbb mask and the sete result are right in form, the block layout and register order (ecx/edx) are not
+00bf1fb0	100.0	300	1	/O2 /Gy /EHsc	thiscall setter: 3 float + 1 int stores in source order, then extern double add to the first float and tag byte 0x14
+004342e0	100.0	300	1	/O2 /Gy /EHsc /arch:SSE2 /MD	bool compare of a byte pair and a dword pair against mirror fields (unsigned bool operations)

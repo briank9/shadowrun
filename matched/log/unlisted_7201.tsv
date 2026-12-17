@@ -1,0 +1,5 @@
+00a42460	11.7	0	1	(default)	guessed dtor (IAT alloc, free array, vtable store); not understood
+00a4a760	54.1	0	3	(default)	ref-swap setter (word refcount, virtual release); word add -1 encoding differs
+00a50ce0	54.1	0	1	(default)	twin of 00a4a760 (identical body); same word add difference
+00a8dda0	21.7	0	2	(default)	Dispatch-like vcall with stride 12 (copy of 00b6c3f0 template); register layout differs
+00a59460	100.0	0	0	(default)	already matched (matched/00a59460_Havok_FUN_00a59460.cpp)

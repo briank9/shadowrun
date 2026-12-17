@@ -1,0 +1,5 @@
+0048fd60	100.0	60	1	default	thiscall 2-arg; imported cdecl helper + two vcalls on slot 7
+004ea440	100.0	120	2	default	cdecl key=(a<<8)+b; Find/Insert member calls; needed v0 pad before v4
+00513520	100.0	120	3	default	cdecl 16-byte struct copy via temp with user copy ctor (dword copy, movq assign)
+00522ca0	100.0	0	0	default	already matched in matched/00522ca0_FUN_00522ca0.cpp (gen_clusters C02); logged only
+005f6390	19.7	600	14	default	thiscall 5 args ret 0x14; statement order AWBCD best (19.7); original keeps this in eax and s in ecx, ours keeps this in ecx and loads s to eax; no order or join fixed it

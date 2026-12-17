@@ -1,0 +1,5 @@
+004290f0	34.6	0	1	default	thiscall Apply(flag): flag-gated 3 global byte stores then cdecl call(f2c,4,1); register reuse of 1 differs
+00472fa0	62.3	0	1	default	cdecl Set70(pp,v): inner lookup, store fa, set f70 from flag chain; branch/register layout differs
+00487c90	100.0	0	1	default	cdecl double pick: b>a ? b : (a>c ? c : a)
+004b6200	100.0	0	1	default	cdecl Init8(h,a,b): tag==0 && a -> data=Mk(a,b), tag=8, return 0; else 0x80070057
+0041c8f0	100.0	0	0	default	already matched (pre-existing)

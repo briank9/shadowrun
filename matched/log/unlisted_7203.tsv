@@ -1,0 +1,5 @@
+00b3bdc0	38.3	0	1	/O2 /Gy /EHsc	finite-scan loop (register ABI in original); stack-arg approximation
+00b43fb0	13.3	0	1	(default)	guessed run with ctx next field and two calls; call chain not understood
+00b52850	13.3	0	2	(default)	pair push with grow (copy of 00ae9ae0 shape); args kept in ebx/edi across grow not matched
+00b815ff	23.4	0	1	(default)	lookup, null checks with HRESULT codes, forwarded call; stack args not matched
+00b81c59	100.0	0	0	(default)	already matched (matched/00b81c59_FUN_00b81c59.cpp)

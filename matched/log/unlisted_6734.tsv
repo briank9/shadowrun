@@ -1,0 +1,5 @@
+00a4cbc0	100.0	200	1	/O2 /Gy /EHsc	identical body to 00a4ca30 (Tri::Swap, same bytes at a second address)
+00a4edd0	100.0	300	2	/O2 /Gy /EHsc	ref-counted release: decrement header count, at negative call the global allocator's Free(tag 0x14)
+00a50980	100.0	500	3	/O2 /Gy /EHsc	ref-counted buffer assign: header of the new source via a Hdr accessor, old header decremented, destroy at zero
+00a914e0	100.0	500	3	/O2 /Gy /EHsc	array removeAt for 8-byte elements: element copy as a struct assignment (data[i] = data[i+1]) matches; field-wise copy did not
+00ab06f0	100.0	400	2	/O2 /Gy /EHsc	derived ctor: base ctor sets vptr, word 1, byte from source; derived vptr then two x87 float copies

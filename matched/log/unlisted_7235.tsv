@@ -1,0 +1,5 @@
+00640240	100.0	600	2	default	thiscall: mode==2 picks H1 else H2; ternary p ? p+0x44 : 0 shares the zero register
+0065a1d0	100.0	900	5	default	ctor of outer with embedded sub at +0x60 (vptr table stores, back pointer); ref-form store for i48 fixed the order
+00679400	12.3	600	2	default	stdcall (idx, dflt) with cached global and table lookup; register roles for dflt/idx not reproduced
+00683b00	100.0	600	3	default	same ctor shape as 0065a1d0 with the sub at +0x58 (ref-form store for i4c)
+00689900	100.0	0	0	default	already matched (existing file); logged only
