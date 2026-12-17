@@ -1,4 +1,4 @@
-// STATUS: 91.3% v.y/v.z load order: orig loads b->z (xmm1) before b->y (xmm0); ours loads y first, so xmm0/xmm1 roles swap in the y adjust
+// STATUS: 98.3% (was 91.3%): y/z load order fixed via early (double)v.y; only base/h xmm1<->xmm2 left
 struct Vec3 {
   float x, y, z;
   Vec3() {}
@@ -48,13 +48,13 @@ int Mover::Compare(const Vec3* a, const Vec3* b, bool high, bool* same)
   Vec3 v(bx, b->y, b->z);
   Body* bd = body;
   float base = bd->base;
-  v.y = ((high ? bd->h1 : bd->h0) - base) + v.y;
+  double dy = (double)v.y;
+  double db = (double)base;
+  float h = high ? bd->h1 : bd->h0;
+  v.y = (float)(((double)h - db) + dy);
   Vec4 w0;
   Struct_CopyWithZeroTail(&w0, &v);
   Vec4 w1;
   Struct_CopyWithZeroTail(&w1, a);
   return g_havokManager->PushMessage(g_msgType, body->b, w0, w1, body->c);
 }
-
-
-

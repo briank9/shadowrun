@@ -1,4 +1,4 @@
-// STATUS: 91.3% ecx/edx swapped (zero reg vs param loads); rest identical
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <list>
@@ -34,14 +34,13 @@ template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<
 template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
 
 struct Obj { int f0; int id; };
-inline int IdOf(Obj* o) { int v = 0; if (o) v = o->id; return v; }
 
 struct Entry {
   int a, b, c;
   Entry(Obj* x, Obj* y, Obj* z) : a(0), b(0), c(0) {
     if (x) c = x->id; else c = 0;
     if (y) a = y->id; else a = 0;
-    b = IdOf(z);
+    if (z) b = z->id; else b = 0;
   }
   static void* operator new(unsigned int n) {
     void* p = Mem_AllocWithTlsHeap(n, DAT_011e86d8);

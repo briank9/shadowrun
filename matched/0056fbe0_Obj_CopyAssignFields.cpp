@@ -1,4 +1,4 @@
-// STATUS: 91.4% scheduling: lea ecx,[edi+0x90] hoisted above the f74 store (tried inline operator=, types, locals, flags, ltcg)
+// STATUS: MATCH (int* pin on f74 store stops lea [edi+0x90] hoist)
 // Obj_CopyAssignFields
 struct NodeRef { void Assign(const NodeRef& o); int h; };
 struct Mat3x4 { void CopyFrom(const Mat3x4& o); float m[12];
@@ -20,7 +20,7 @@ struct Obj {
 void Obj::CopyAssignFields(const Obj& o) {
   rc0.Assign(o.rc0);
   fc4 = o.fc4;
-  f74 = o.f74;
+  { int* p = &f74; *p = o.f74; }
   f10 = o.f10;
   m90 = o.m90;
   f40 = o.f40; f44 = o.f44; f48 = o.f48; f4c = o.f4c; f50 = o.f50; f54 = o.f54;

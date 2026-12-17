@@ -1,4 +1,4 @@
-// STATUS: 91.4% (x87 operand order of the final fmul differs: original reloads the stored difference first)
+// STATUS: MATCH (reuse float arg: t = t - e->t forces fld arg; fmul [slope])
 struct KeyEntry {
     float t;
     float slope;
@@ -17,6 +17,6 @@ float KeyedCurve::vf0B(float t)
 {
     int i = FindIndexFloat(t);
     KeyEntry* e = &keys[i];
-    volatile float d = t - e->t;
-    return d * e->slope + e->value;
+    t = t - e->t;
+    return t * e->slope + e->value;
 }
