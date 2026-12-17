@@ -1,0 +1,5 @@
+009a0740	100.0	10	1	COMPILER:1310 /O2 /Gy	Wwise AkHashList Iterator operator++ (+0x0)
+009a2ab0	100.0	10	1	COMPILER:1310 /O2 /Gy	Wwise AkHashList Iterator operator++ (+0x0)
+009a8bc0	100.0	10	1	COMPILER:1310 /O2 /Gy	Wwise RefPtr operator=
+009aa750	100.0	10	1	COMPILER:1310 /O2 /Gy	Wwise locked refcount increment
+009ab9b0	100.0	15	2	COMPILER:1310 /O2 /Gy	Wwise flags + uint16 decrement check

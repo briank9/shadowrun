@@ -1,0 +1,5 @@
+009bbf30	100.0	10	1	COMPILER:1310 /O2 /Gy	Wwise conditional enable/disable tail call
+009bd2e0	100.0	10	1	COMPILER:1310 /O2 /Gy	Wwise AkListBare FindEx by ptr (+0x10)
+009c8760	100.0	10	1	COMPILER:1310 /O2 /Gy	Wwise AkListBare FindEx by ptr (+0x4)
+009de7d0	100.0	20	4	COMPILER:1310 /O2 /Gy /arch:SSE	Wwise linear ramp step with volatile float
+00a124e0	100.0	15	2	COMPILER:1310 /O2 /Gy	Wwise AllocMem(0x50) + placement new Obj
