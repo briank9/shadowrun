@@ -1,0 +1,5 @@
+0048e420	0.0	0	0	default	handle-table resolve with 64-bit compare and out-of-line flags; inspected only, no file
+005ba7d0	16.1	0	0	default	factory call (0x5ba660) + float store + WS operator= (release/addref) with stdcall; arg reload order open; partial
+0060e050	0.0	0	0	default	several thiscall calls through fixed pointers with conditional tail jmp; inspected only, no file
+00610650	100.0	0	0	default	list push_back(item?item->id:0) + flag byte store, thiscall with 2 args; MATCH
+006106b0	100.0	0	0	default	same as 00610650 with list at +0x174 and flag at +0x1c; MATCH

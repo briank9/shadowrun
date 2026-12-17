@@ -1,0 +1,5 @@
+0061cdc0	100.0	0	0	default	hkArray<char>::setSize(n, fill) with _reserve(this,newCap,1) and fill loop; MATCH
+006671a0	100.0	0	0	default	ctor: 18-element array of 0x9800-byte Elem with owner backpointer loop (eh vector ctor), flag bytes; MATCH
+00993e30	0.0	0	0	default	Wwise SoundEngine lookup loop with indirect call through vtable slot; inspected only, no file
+00996ca0	43.7	0	0	/O1 /Gy	Wwise pool remove (free-list push or MemoryMgr Free); register order of nx/link and count dec not matched; partial
+009a0a70	0.0	0	0	default	Wwise twin of 00996ca0 (different branch layout); inspected only, no file

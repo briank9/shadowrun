@@ -1,0 +1,5 @@
+00b4c070	100.0	0	0	default	hkArray<int>::setSize(n, const int& fill); MATCH
+00b4f690	100.0	0	0	default	hkArray<int>::setSize(n, const int& fill); MATCH
+00b64c20	100.0	0	0	default	hkLocalArray<int> dtor without EH frame; MATCH
+00bc4810	100.0	0	0	default	Obj::Fn: compare a<b, divide path calls Blend on v10, else copy v30 to v10; MATCH
+00bc8d70	100.0	0	0	default	Rec::Set(double, float, V4*, V4*, int) with store order (d and b.w via ref form); MATCH

@@ -1,0 +1,5 @@
+007d11c0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	new file: byte twin of 007d1150 (V3::Mul)
+00811b90	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	new file: factory alloc 0x58 + base ctor + field stores (vptr after base call, float const pinned)
+009ab9e0	0.0	0	0	-	Wwise bool helper with calls 0x9c50a0 / 0x9c4fd0; not attempted (no file)
+009c7e20	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	new file: Wwise Term: three guarded DestroyPool calls resetting globals to -1
+00b1d8e0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	new file: Havok 64-byte struct operator= (mixed x87 float / int copies, returns this)

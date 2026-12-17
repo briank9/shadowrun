@@ -1,0 +1,3 @@
+00ae0fc0	75.2	0	0	/O2 /Gy /EHsc	Havok x87 vec4 diff*w and scaled copy; first part exact, spilled-w reload order open; partial
+0061bc40	100.0	0	0	default	Vec4 inverse length (double sum, sqrt, 1/x, float result via named local); MATCH
+006e2210	100.0	0	0	default	factory: Mem_AllocTagged(0xa0,tag) + Base::Init(g) + float stores + placement ctor; MATCH

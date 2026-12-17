@@ -1,0 +1,5 @@
+00af43f0	0.0	0	0	default	Havok x87 helper (4 loads, pointer-table calls, bitfield-like tail); inspected only, no file
+00b5e100	0.0	0	0	default	Havok: vcall on result of 0x195b754 accessor plus pool free; inspected only, no file
+00b74eb2	100.0	0	0	default	indirect InitializeCriticalSection via g_pInitCS (stdcall fn ptr local); MATCH
+00b750b1	45.3	0	0	/O1 /Gy	handle-table lookup (__stdcall); table pointer kept in esi in original, ours folds the load into add; partial
+0047bf90	100.0	0	0	default	GetModuleHandleA + GetModuleFileNameA into char[512] then this->Load(buf); MATCH

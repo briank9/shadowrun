@@ -1,0 +1,5 @@
+00b7584e	1.8	0	1	/O2 /Gy /EHsc /arch:SSE2	stdcall list search; best 1.8%, original keeps out ptr in arg slot, not in a register
+004026b0	16.3	0	1	/O2 /Gy /EHsc /arch:SSE2	identity 4x4 store; best 16.3%, base register differs (original moves this to eax)
+00453af0	59.0	0	1	/O2 /Gy /EHsc /arch:SSE2	mixed flag/lo/hi compare (lt form); best 59%, branch layout differs
+00453d50	59.0	0	1	/O2 /Gy /EHsc /arch:SSE2	mixed flag/lo/hi compare (gt form); best 59%, branch layout differs
+005529e0	17.3	0	1	/O2 /Gy /EHsc /arch:SSE2	Table alloc+store 16-byte entry; best 17.3%, arg reloads and entries base register differ

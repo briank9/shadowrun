@@ -1,0 +1,3 @@
+00b41400	0.0	0	0	default	Havok x87 dot/lerp (fld/fmulp/faddp chain); inspected only, no file
+0058ad00	100.0	0	0	default	Obj copy with explicit field order (x87 fld/fstp, 23 floats); MATCH
+0061bab0	0.0	0	0	default	Havok SSE2 2-vector product (cvtps2pd/mulsd/subsd) with 4 out floats; inspected only, no file

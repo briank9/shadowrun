@@ -1,0 +1,5 @@
+00505220	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	existing matched file (MATCH), re-checked
+0050a120	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	existing matched file (MATCH), re-checked
+005510f0	60.8	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	new file: 6-arg thiscall helper call; early-return epilogue merged (original duplicates pop esi/ret, body after ret)
+005ebd10	97.5	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	existing file unchanged; bitfield copy XOR operand order (s^d vs d^s), 4-way stmt order + ptr forms tried, no gain
+005ee190	0.0	0	0	-	calls 0x5d4320 (6 args, cdecl) and 0x5e9000; not attempted (no file)

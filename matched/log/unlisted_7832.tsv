@@ -1,0 +1,5 @@
+00b33860	100.0	0	0	default	hkLocalArray<int> dtor without EH frame; MATCH
+00b397d0	0.0	0	0	default	ctor-like 8-arg setter (calls 0x5048d0, x87 stores, fmul st,st); inspected only, no file
+00b44180	100.0	0	0	default	hkLocalArray<int> dtor without EH frame; MATCH
+00b44250	100.0	0	0	default	hkLocalArray<int> dtor without EH frame; MATCH
+00b48de0	100.0	0	0	default	hkArray<int>::setSize(n, const int& fill); MATCH

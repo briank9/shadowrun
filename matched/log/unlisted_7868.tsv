@@ -1,0 +1,5 @@
+00526e50	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	new file: V3::Add (SSE2 float a+b via double, returns this)
+0053d610	0.0	0	0	-	x87 float math with calls to 0x989ccc and 0xbbf080; not attempted (no file)
+0061a9a0	73.2	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	new file: factory alloc 0x88 + base ctor + zero/field stores; vptr store order and eax=3 reg not reproduced
+0067b250	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	new file: ctor with 3 vtable stores (volatile extern .rdata symbols), 0x80000000 pinned by barrier
+007d1150	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	new file: V3::Mul (thiscall dest, returns this)

@@ -1,0 +1,3 @@
+005de820	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	new file: Array<short>::operator= (out-of-line, returns this)
+0096b0c0	0.0	0	0	-	Array<0x30> ctor-like with alloc and CRT-style error path; not attempted (no file)
+0099e780	0.0	0	0	-	Wwise function with global cleanup; not attempted (no file)

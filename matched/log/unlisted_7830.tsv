@@ -1,0 +1,5 @@
+00a41af0	100.0	0	0	default	hkLocalArray<int> dtor without EH frame (throw() specs); MATCH
+00a49730	100.0	0	0	default	hkArray<char>::setSize(n, const char& fill); MATCH
+00a4e260	95.4	0	0	default	WS suffix compare (byte loop, out bool); SIB order of [edi+eax] and out register open; partial
+00a8e3f0	100.0	0	0	default	hkLocalArray<12-byte elem> dtor without EH frame; MATCH
+00a98ca0	0.0	0	0	default	Havok-style loop copy with several thiscall calls to 0xbd9210/0xbd9110; inspected only, no file

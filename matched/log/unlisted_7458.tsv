@@ -1,0 +1,5 @@
+00800150	80.5	0	0	default	partial: base ctor call + field stores; mov eax,1 scheduled after first float store
+0084fc20	100.0	0	0	default	sink: float/double compare form (t<c, t>b)
+009b0ed0	0.0	0	0	default	Wwise list search; not matched in this pass
+00aa07e0	0.0	0	0	default	Havok loop with register-ABI callees; not matched in this pass
+00aa9d20	0.0	0	0	default	Havok factory-style body; not matched in this pass

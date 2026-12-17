@@ -1,0 +1,11 @@
+// STATUS: MATCH
+struct V4 { float x, y, z, w; };
+
+// FUNCTION: 0097d0d0
+V4* Vec4_Max_0097d0d0(V4* out, V4 a, V4 b) {
+    out->x = (a.x > b.x) ? a.x : b.x;
+    out->y = (a.y > b.y) ? a.y : b.y;
+    out->z = (a.z > b.z) ? a.z : b.z;
+    out->w = (a.w > b.w) ? a.w : b.w;
+    return out;
+}

@@ -1,0 +1,5 @@
+008b2ef0	12.5	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	new file: Vec3 copy from src+off plus 4 floats; x87 vs movss and register roles (base/off) not reproduced
+00914ac0	14.1	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	existing file unchanged (Vec68::Reserve, 0x44 elements); zero-register kept in eax and arg order (n,heap) not reproduced
+00979850	0.0	0	0	-	fldz + call 0x978f70 with two stack structs; not attempted (no file)
+00a5e9e0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	new file: ctor storing 9 vtable pointers (extern .rdata symbols, volatile stores), return this
+00a6d9c0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	existing matched file (MATCH), re-checked

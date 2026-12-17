@@ -1,0 +1,23 @@
+// STATUS: MATCH
+struct hkArrayUtil { static void _reserve(void* array, int numElem, int sizeElem); };
+struct hkArrayC {
+  char* m_data;
+  int m_size;
+  int m_capacityAndFlags;
+  int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
+  void setSize(int n, const char& fill);
+};
+// FUNCTION: 0061cdc0
+void hkArrayC::setSize(int n, const char& fill) {
+  int sz = m_size;
+  if (n > sz) {
+    int cap = getCapacity();
+    if (cap < n) {
+      int cap2 = cap + cap;
+      int newCap = (n < cap2) ? cap2 : n;
+      hkArrayUtil::_reserve(this, newCap, sizeof(char));
+    }
+    for (int i = sz; i < n; i++) m_data[i] = fill;
+  }
+  m_size = n;
+}

@@ -1,0 +1,3 @@
+00468aa0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	existing matched file (MATCH), re-checked
+004720d0	8.2	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	new file: chain of calls through global fn pointer with extern constants; callee-saved register roles (fn ptr edi, result ebx) not reproduced
+004a1b90	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	new file: Array<float>::Fill2 (fld/fstp copy), same template as 0053c870 family

@@ -1,0 +1,3 @@
+00a81af0	0.0	0	0	-	Havok x87 compare + allocation + calls; not attempted (no file)
+00511980	0.0	0	0	-	Array Resize with 8-byte element ctor call 0x401186; not attempted (no file)
+009e3780	0.0	0	0	-	Wwise function (163 bytes); not attempted (no file)

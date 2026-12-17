@@ -1,0 +1,5 @@
+00aad3e0	100.0	0	0	default	hkLocalArray<8-byte elem> dtor without EH frame; MATCH
+00aad4f0	100.0	0	0	default	hkLocalArray<int> dtor without EH frame; MATCH
+00adcd50	100.0	0	0	default	hkLocalArray<8-byte elem> dtor without EH frame; MATCH
+00b1e500	100.0	0	0	default	hkLocalArray<int> dtor without EH frame; MATCH
+00b28970	100.0	0	0	default	hkLocalArray<int> dtor without EH frame; MATCH

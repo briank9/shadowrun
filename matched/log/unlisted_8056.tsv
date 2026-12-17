@@ -1,0 +1,3 @@
+00700820	97.5	0	0	default	SetN twin of 00557440
+00701230	65.0	0	0	default	Array<Vec4>::Assign (x87 element copy loop); copy shape differs
+00708630	100.0	0	0	default	sister 00708a30 copy, exact
