@@ -68,7 +68,7 @@ _As of 2026-12-17 07:08 UTC (updated with every claim, renew and batch commit; a
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 188: unlisted_2777, unlisted_2867, unlisted_2893, unlisted_2894, unlisted_3226, unlisted_3280, unlisted_3281, unlisted_3326, unlisted_3327, unlisted_3344, unlisted_3345, unlisted_3351 ... | 1,163 |
+| briank9 | 488: unlisted_2777, unlisted_2867, unlisted_2893, unlisted_2894, unlisted_3226, unlisted_3280, unlisted_3281, unlisted_3326, unlisted_3327, unlisted_3344, unlisted_3345, unlisted_3351 ... | 1,163 |
 | FiveDollarBagel | - | 746 |
 | Bryman360 | 46: near2_028, near2_029, near2_030, near2_031, near2_032, near2_033, near2_034, near2_035, near2_036, near2_037, near2_038, near2_039 ... | 288 |
 | jar311 | 62: small_056, small_057, small_058, small_059, small_060, small_073, small_079, small_080, small_081, small_082, small_083, small_084 ... | 100 |
