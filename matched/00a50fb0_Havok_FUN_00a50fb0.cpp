@@ -1,6 +1,10 @@
-// STATUS: MATCH (gen_clusters: G01)
-// thiscall forwarder, ecx passes through: return G(a, 8, b) (that is why the args go through eax/edx).
-struct X { int G(int a, int n, int b); int F(int a, int b); };
+// STATUS: MATCH
+struct Obj {
+    int Helper(int a, int k, int b);
+    int Call(int a, int b);
+};
 
 // FUNCTION: 00a50fb0
-int X::F(int a, int b) { return G(a, 8, b); }
+int Obj::Call(int a, int b) {
+    return Helper(a, 8, b);
+}

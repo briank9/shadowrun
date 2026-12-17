@@ -1,0 +1,5 @@
+00861a50	100.0	2	1	default	Obj::Obj() zeroing 5 fields
+0086b820	100.0	2	1	default	Obj::Obj() zeroing 5 fields
+0086fb90	100.0	2	1	default	Obj::Free()
+0087e900	100.0	2	1	default	Obj::Obj() zeroing 5 fields
+00883940	100.0	2	1	default	Iter::operator++(int)
