@@ -64,7 +64,7 @@ Recent pace: **1,943 functions/hour** (at this pace the remaining 8,846 would ta
 
 ## Who is working on what
 
-_As of 2026-12-17 16:22 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-17 16:29 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
@@ -74,7 +74,7 @@ _As of 2026-12-17 16:22 UTC (updated with every claim, renew and batch commit; a
 | jar311 | 5: small_137, small_138, small_139, small_140, small_141 | 157 |
 | Steve | 46: far_001, far_002, far_003, far_004, far_005, far_006, unlisted_1004, unlisted_1023, unlisted_1050, unlisted_1058, unlisted_1087, unlisted_1192 ... | 11 |
 | BumJamas2 | 7: near2_006, near2_007, near2_008, near2_009, near2_010, near2_011, near2_012 | 5 |
-| briank10 | 3: unlisted_2287, unlisted_2858, unlisted_2872 | 3 |
+| briank10 | 6: unlisted_2287, unlisted_2858, unlisted_2872, unlisted_2898, unlisted_3125, unlisted_3319 | 3 |
 
 ## Latest matches
 
