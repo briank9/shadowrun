@@ -1,0 +1,34 @@
+// STATUS: MATCH
+// Wwise::Obj_ResetFlagFields
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+
+struct Info {
+    int f0, f4, f8, fc, f10;
+};
+
+struct Sub {
+    virtual void v0();
+    virtual void v1();
+    virtual void GetInfo(Info& out);
+    virtual void SetInfo(Info& in);
+};
+
+struct Obj {
+    int pad[8];
+    unsigned short flag;
+    Sub* sub;
+
+    void Reset();
+};
+
+// FUNCTION: 009d6160
+void Obj::Reset() {
+    flag = 1;
+    if (sub) {
+        Info info;
+        sub->GetInfo(info);
+        info.f8 = 0;
+        sub->SetInfo(info);
+    }
+}
