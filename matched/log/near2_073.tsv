@@ -1,0 +1,3 @@
+00b517a0	100.0	1500	8	/O2 /Gy /GS-	improved from 99.8%: writePodArray(dataOut, Tn(memOut.getType()), realsize, nelem, addrIn) - join on the type arg replaces the _ReadWriteBarrier hack and fixes the ecx/edx reg-arg move order
+00af4c80	99.7	1200	15	/O2 /Gy	unchanged: end-timer rdtsc temp slot 0x1c vs 0x18; knobs 277 variants, per-timer lo type (array/struct/union/float) and per-timer join placements (64) no gain
+00ac7680	99.7	1800	20	/O2 /Gy	unchanged: end-timer rdtsc temp slot 0x1c vs 0x18; knobs 322 variants, shared/outer/if-scoped lo, lo type forms, hkStepInfo/setMul4 param forms, per-timer joins (64) no gain

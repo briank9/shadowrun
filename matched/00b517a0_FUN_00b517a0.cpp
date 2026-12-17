@@ -1,8 +1,6 @@
-// STATUS: 99.8% POD case: reg-arg moves ecx/edx in swapped order; _ReadWriteBarrier needed to load the type early into esi (without it 83.4%)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
 // Havok hkObjectCopier.cpp: hkObjectCopier::saveBody (copy one object from klassIn layout to klassOut layout).
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
 struct hkStreamWriter {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void v4(); virtual void v5();
@@ -70,6 +68,7 @@ struct LayoutRules {
   unsigned char m_reusePaddingOptimization;
   unsigned char m_emptyBaseClassOptimization;
 };
+template<class T> inline T Tn(T x){ return x ? x : x; }
 template<class T> __forceinline T min2(T a, T b) { return a < b ? a : b; }
 
 static __declspec(noinline) int getArraySize(const hkClassMember& member)
@@ -172,9 +171,7 @@ int hkObjectCopier::saveBody(const void* dataIn, const hkClass& klassIn, hkOArch
         int nOut = getArraySize(memOut);
         int nelem = min2(nIn, nOut);
         int realsize = memOut.getSizeInBytes() / nOut;
-        int t = memOut.getType();
-        _ReadWriteBarrier();
-        writePodArray(dataOut, t, realsize, nelem, addrIn);
+        writePodArray(dataOut, Tn(memOut.getType()), realsize, nelem, addrIn);
         break;
       }
       case 30:

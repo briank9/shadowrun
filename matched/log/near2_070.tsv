@@ -1,0 +1,3 @@
+0087f7d0	100.0	163	10	default	improved from 93.8%: MATCH - wrong arg split: SetTarget (slot 6, ret 0x24) takes 9 args, Make() takes none: ev->SetTarget(p->Make(), p, p, 0,0,0,0, arg, 0)
+0087f300	100.0	40	2	default	improved from 93.8%: MATCH - same arg split fix as 0087f7d0 (9-arg SetTarget, 0-arg Make())
+0078ce90	93.6	1200	25	default	unchanged: this/out esi-edi swap; diagnostic: ONE extra this-> read on the main path (volatile sx read) flips it to the original assignment (insn 98.9%, 2 differ = only the extra load), removing out stores on exit paths does not; ~60 new variants (member/free Zero(this), if/else forms, refs, Tn sites, double temps) no change; knobs 145 variants no gain

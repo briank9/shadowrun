@@ -1,0 +1,3 @@
+0086e480	93.6	1500	21	default	unchanged: original re-zeroes ebx (xor) inside the dispatch block; a==b Resolve form gives insn 97.2 but 2 bytes short; knobs, Tn/volatile/ref-form on event stores, inline Notify/Event::Set helpers, noalias subsets on all callees did nothing
+009757f0	100.0	300	5	default	improved from 93.5%: MATCH - ResizeKeep written as `if (n != capacity) {...}` block (sister 009753c0 shape) instead of early return
+005daad0	100.0	600	13	default	improved from 93.3%: MATCH - __declspec(noalias) on YawPitch::FromVec moves the q->pos.x load above the g_lvl chain
