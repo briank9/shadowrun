@@ -1,4 +1,4 @@
-// STATUS: 36.2% (returns this; original keeps the flag in esi and computes cur>>3 before the flag test)
+// STATUS: 39.7% (returns this; cur>>3 computed inside the full-test branch before the flag test; original keeps the flag pointer in esi and tests it after the shift)
 struct Bitset {
     char pad_0[8];
     unsigned char* data;
@@ -17,8 +17,8 @@ Bitset* Bitset::AppendBit(char* flag)
     unsigned char* pf = &full;
     *pf = *pf | (limit - cur < 1);
     if (*pf == 0) {
+        unsigned char* p = data + (cur >> 3);
         if (*flag != 0) {
-            unsigned char* p = data + (cur >> 3);
             *p = *p | ('\x01' << ((unsigned char)cur & 7));
         }
         cursor = cursor + 1;

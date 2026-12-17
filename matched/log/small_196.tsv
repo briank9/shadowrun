@@ -1,0 +1,17 @@
+0089aa20	100.0	0	1	default	matched (verified now; earlier file)
+0089d3f0	100.0	0	1	default	matched (verified now; earlier file)
+008a6060	100.0	0	1	default	matched (verified now; earlier file)
+008fb3e0	71.1	0	1	default	partial: params a/b in eax/edx swapped; global push symbol
+00915160	100.0	0	1	default	matched (verified now; earlier file)
+00924f70	100.0	0	1	default	matched (verified now; earlier file)
+00925000	100.0	0	1	default	matched (verified now; earlier file)
+009261d6	0.0	0	0	default	not source: SEH catch funclet (Catch_All), no file written
+00982540	100.0	0	1	default	matched (verified now; earlier file)
+00987030	100.0	0	1	default	matched (verified now; earlier file)
+0098a0c0	100.0	0	1	/O1 /Gy	matched (verified now; earlier file)
+00b7b7b4	100.0	0	1	/O1 /Oy- /Gy	matched (verified now; earlier file)
+00b80808	100.0	0	1	/O1 /Gy	matched (verified now; earlier file)
+00b80b61	22.5	0	1	/O2 /Gy	partial: 40 vs 38 bytes, not further worked
+00b80c4e	89.5	0	1	/O1 /Gy	partial: only relocation bytes plus starred jne/jmp; no gain tried
+00b80ccd	42.1	0	1	/O1 /Gy	partial, not further worked
+00b8103f	52.6	0	1	/O1 /Gy	partial, not further worked

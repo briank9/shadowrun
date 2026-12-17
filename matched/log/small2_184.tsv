@@ -1,0 +1,20 @@
+00487ab0	100.0	0	0	default	already MATCH (status.tsv), not touched
+00487c10	100.0	0	0	default	already MATCH (status.tsv), not touched
+00488ca0	100.0	0	0	default	already MATCH (status.tsv), not touched
+0048f530	100.0	0	0	default	already MATCH (status.tsv), not touched
+00491220	100.0	0	0	default	already MATCH (status.tsv), not touched
+004a45e0	52.8	0	2	/O2 /Oy- /Gy	partial: memory null-test (cmp [ebp-4],0) and shared epilogue jmp; 7 source forms tried (volatile/plain n, else-first, ret forms, int r), none beat 52.8
+004a46c0	52.8	0	1	/O2 /Oy- /Gy	partial: same shape as 004a45e0; not retried, unchanged
+004a8590	16.0	0	1	/O2 /Oy- /Gy	partial: ours 38 bytes vs original 50 (structure); not attempted
+004b4170	100.0	0	0	default	already MATCH (status.tsv), not touched
+004bcb20	100.0	0	0	default	already MATCH (status.tsv), not touched
+004ca220	100.0	0	0	default	already MATCH (status.tsv), not touched
+004cadd0	28.0	0	1	default	partial: ours 43 bytes vs original 50 (structure); not attempted
+004ec600	100.0	0	0	default	already MATCH (status.tsv), not touched
+005059f0	24.5	0	1	/O2 /Gy /EHsc	partial: ours 62 bytes vs original 50 (structure); not attempted
+00520020	0.0	0	0	default	bogus table entry: 0x00520020 starts mid-instruction (cmp al,-0x6e / cld); no file written, table not in src/Shadowrun_exe_functions.tsv
+0052f790	100.0	0	0	default	already MATCH (status.tsv), not touched
+0055cc50	100.0	0	0	default	already MATCH (status.tsv), not touched
+00568e60	100.0	0	0	default	already MATCH (status.tsv), not touched
+005a5140	100.0	0	4	default	MATCH: 'return v == 0 || v == want;' (single expression form) reproduces the xor al,al / mov eax,1 tail
+005a90d0	100.0	0	0	default	already MATCH (status.tsv), not touched

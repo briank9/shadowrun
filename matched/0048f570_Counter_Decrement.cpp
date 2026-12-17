@@ -1,7 +1,8 @@
-// STATUS: 21.4% original keeps g_counter in eax (mov eax,[g]; sub eax,1; mov [g],eax, 14 bytes); /O2 folds to sub [g],1; /Od, /O1, volatile tried
+// STATUS: 85.7% original is sub eax,1 (ours add eax,-1 for the same RMW); _ReadWriteBarrier keeps the load/store pair. Flags /O2 /Gy default
 // FUNCTION: 0048f570
+#include <intrin.h>
 extern int DAT_01276908;
 
 void Counter_Decrement() {
-    DAT_01276908 = DAT_01276908 - 1;
+    int t = DAT_01276908; _ReadWriteBarrier(); DAT_01276908 = t - 1;
 }

@@ -1,0 +1,20 @@
+005a4070	100.0	0	0	default	already MATCH; verified with check.py
+005bdb30	100.0	0	0	default	already MATCH; verified with check.py
+005d0150	100.0	0	0	default	already MATCH; verified with check.py
+005f5f20	100.0	0	0	default	already MATCH; verified with check.py
+005f60a0	100.0	0	0	default	already MATCH; verified with check.py
+0063ae30	100.0	0	0	default	already MATCH; verified with check.py
+0063c2d0	100.0	0	0	default	already MATCH; verified with check.py
+0063d1a0	100.0	0	0	default	already MATCH; verified with check.py
+0063d1d0	100.0	0	0	default	already MATCH; verified with check.py
+00653740	82.1	200	4	default	unchanged: zero-in-al vs cmp [x],0 fold; /O1 variants worse
+0065e020	100.0	0	0	default	already MATCH; verified with check.py
+00678470	100.0	0	0	default	already MATCH; verified with check.py
+00690068	0.0	30	0	none	not in src/Shadowrun_exe_functions.tsv (info.py cannot see it); no file written
+0069ee30	100.0	0	0	default	already MATCH; verified with check.py
+00712b60	66.7	200	6	default	unchanged: shared constant-4 argument (local, or reuse) variants no change
+00724880	51.3	200	4	default	unchanged: /O1 /Gy worse (23.1), default best
+00736e90	61.5	300	6	/O1 /Oy- /Gy	flags /O1 /Oy- /Gy: 38.5 -> 61.5; value kept in esi still not reproduced
+00736ec0	61.5	120	2	/O1 /Oy- /Gy	flags /O1 /Oy- /Gy: 38.5 -> 61.5 (same family as 00736e90); esi value register not reproduced
+00736ef0	61.5	120	2	/O1 /Oy- /Gy	flags /O1 /Oy- /Gy: 38.5 -> 61.5 (same family); esi value register not reproduced
+00745090	15.4	200	4	default	unchanged: original frame has a zeroed dead ecx-slot (mov [esp+0x10],0) with esi holding p1 as return; not resolved

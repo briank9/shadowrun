@@ -1,4 +1,5 @@
-// STATUS: 6.2% original zeroes ecx before the compare and stores result via setne cl; several bool shapes tried, none matched
+// STATUS: MATCH
+// Read value4 through a const volatile reference (one load into eax, then xor ecx; cmp; setne cl; mov al,cl).
 struct Check {
     char pad_0[0x4];
     int value4;
@@ -7,5 +8,6 @@ struct Check {
 // FUNCTION: 00668f70
 bool Check::NotSentinel3E5()
 {
-    return value4 != 0x3e5;
+    const volatile int& v = value4;
+    return v != 0x3e5;
 }

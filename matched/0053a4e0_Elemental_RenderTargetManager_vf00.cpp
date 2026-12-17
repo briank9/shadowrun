@@ -1,4 +1,8 @@
-// STATUS: 19.2% the original is a THISCALL virtual (slot 15 = +0x3c, ecx = global device, 3 pushed args) but the compiler loads the slot before the add; the add (array_08+4) must come before the vtable load, which we did not get
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// Elemental::RenderTargetManager::vf00: calls slot 15 (+0x3c) of the global render device with (0, 0, array_08 + 4).
+// The slot is loaded through a cast function pointer after the join `d = d ? d : d;` (cl then keeps the
+// add before the vtable load, as in the original).
 struct Device {
   virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
   virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
@@ -6,7 +10,6 @@ struct Device {
   virtual void s12(); virtual void s13(); virtual void s14();
   virtual void slot15(int a, int b, int c);
 };
-extern Device* g_renderDevice;   // DAT_0127967c
 extern Device* g_renderDevice;   // DAT_0127967c
 struct RenderTargetManager {
   char pad_0[0x8];
@@ -18,5 +21,8 @@ struct RenderTargetManager {
 void RenderTargetManager::vf00() {
   int a = array_08 + 4;
   Device* d = g_renderDevice;
-  d->slot15(0, 0, a);
+  d = d ? d : d;
+  typedef void (__thiscall *VF)(Device*, int, int, int);
+  VF f = (VF)(*(void***)d)[15];
+  f(d, 0, 0, a);
 }

@@ -1,0 +1,20 @@
+00b88d76	100.0	0	0	/O1 /Gy	already matched (earlier file)
+00b89af2	100.0	0	0	/O1 /Gy	Obj_HasFlag0x10: already matched (earlier file)
+00b8e0d2	100.0	0	0	/O1 /Oy- /Gy	Xui_GetNamedIndex: already matched (earlier file)
+00b99efe	100.0	0	0	/O1 /Gy	Obj_StoreValueThenCall: already matched (earlier file)
+00b9c56e	100.0	0	0	/O1 /Gy	Class_IsReadyCheck: already matched (earlier file)
+00ba3246	100.0	0	0	/O1 /Gy	IdGen_NextNonZeroId: already matched (earlier file)
+00ba4b06	100.0	0	0	/O1 /Gy	Proxy_CallVtableSlot30: already matched (earlier file)
+00bb3ef5	100.0	0	0	/O1 /Gy	Class_FreeIfNotSentinel: already matched (earlier file)
+00bcb760	100.0	0	0	/O2 /Gy (default)	Child_InvokeVirtual44: already matched (earlier file)
+00411960	100.0	0	0	/O2 /Gy (default)	w_wcscpy_s: already matched (earlier file)
+00427830	100.0	0	0	/O2 /Gy (default)	CSRLogo::vf0E: already matched (earlier file)
+00427a90	100.0	0	0	/O2 /Gy (default)	CXUIMultiColDisplayList::vf06: already matched (earlier file)
+0043b224	25.9	0	0	/O2 /Gy (default)	SEH catch funclet (Catch_All@, read ebp+N with no prologue): not source, score kept from the earlier file
+004554e0	100.0	0	0	/O2 /Gy (default)	Obj_CopyFieldAndSucceed: already matched (earlier file)
+004824e9	25.9	0	0	/O2 /Gy (default)	SEH catch funclet (Catch_All@, read ebp+N with no prologue): not source, score kept from the earlier file
+004846e0	40.0	0	0	/O2 /Gy (default)	original keeps a 4-byte dead stack slot (push ecx after the esi save, before loading this->res); dead locals, address-taken dummies, /O1, /Oy-, /GS- all tried: no change
+00488a90	100.0	0	0	/O2 /Gy (default)	w__wtoi: already matched (earlier file)
+0049b150	100.0	0	0	/O2 /Gy (default)	CritSection_ReleaseGuard: already matched (earlier file)
+004a3900	100.0	0	0	/O2 /Gy (default)	Obj_SetBoundsPair: already matched (earlier file)
+004a3a00	100.0	0	0	/Od /Gy	Anim::AnimState::vf0F: already matched (earlier file)

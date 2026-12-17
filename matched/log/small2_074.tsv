@@ -1,0 +1,20 @@
+006906e0	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+00690860	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+006db6f0	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+006dc450	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+006fbab0	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+0070c630	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+00712b20	100.0	90	9	default	MATCH: cdecl void wrapper, MemTag by-value last arg (no copy ctor) and byte param via local unsigned char (movzx)
+00744ff0	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+00750930	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+00750950	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+00752880	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+00760360	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+0076a2c0	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+0077ba00	24.0	300	9	default; tried /O1 /Gy, /O2 /Oy- /Gy	kept 24.0: original is sub/je/sub/jne chain; switch, sub-chain and ?: forms do not reproduce it
+0077bc70	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+007a5fc0	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+007a5fe0	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+007ab400	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+00863390	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+008bc590	40.0	60	1	default	kept 40.0: callee 0x8bc3d0 pops 0x14 (the 16-byte frame block plus arg); needs the frame left in place, not reproducible in plain C

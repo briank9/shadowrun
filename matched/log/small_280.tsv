@@ -1,0 +1,18 @@
+00802640	100.0	0	0	-	already MATCH
+0087c430	91.2	0	5	default	volatile reload of stack param as 4th arg (57 bytes); remaining diff is eax/ecx register choice; join-position sinks no effect
+008a5c20	100.0	0	0	-	already MATCH
+008bd110	100.0	0	0	-	already MATCH
+008ea510	100.0	0	0	-	already MATCH
+0090e060	100.0	0	0	-	already MATCH
+0090e0a0	100.0	0	0	-	already MATCH
+0090e0e0	100.0	0	0	-	already MATCH
+0091baa0	100.0	0	0	-	already MATCH
+0093de80	100.0	0	0	-	already MATCH
+0097ddd0	100.0	0	0	-	already MATCH
+00a129a0	84.2	0	11	/O1 /Oy- /hotpatch /Gy	while-form loop (top test) + result var r=0; counter esi vs ecx load order still differs; head reorderings no change
+00b73e1d	17.5	0	4	default	unchanged: this/p/&c10 register roles (edi/ebx/esi) not solved by binding variants
+00b775c9	100.0	0	0	-	already MATCH (status file was stale)
+00b779ca	100.0	0	0	-	already MATCH (status file was stale)
+00b7bcff	100.0	0	0	-	already MATCH
+00b7e00b	20.6	0	0	default	unchanged (not attempted this round; file is 63 bytes vs 57 TSV)
+00b8159e	100.0	0	0	-	already MATCH

@@ -1,4 +1,4 @@
-// STATUS: 70.3% condition layout right; the final mov eax,1 / xor eax,eax tail is swapped (jge vs jl)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 struct PendingObj {
     char pad_0[9];
@@ -19,8 +19,5 @@ struct PendingHolder {
 int PendingHolder::HasPendingWork()
 {
     PendingObj* o = obj;
-    if ((o->f9 == 0 && o->fa == 0 && o->fb == 0) || count < o->f6c) {
-        return 0;
-    }
-    return 1;
+    return ((o->f9 == 0 && o->fa == 0 && o->fb == 0) || count < o->f6c) ? 0 : 1;
 }

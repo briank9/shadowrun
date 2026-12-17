@@ -1,4 +1,4 @@
-// STATUS: 20.7% (zero kept in eax not edx, limit not kept in esi, old-hi copy not in the arg slot)
+// STATUS: 37.9% (64-bit lo/hi increment via unsigned __int64 ref; original keeps limit in esi and the old hi in ebx; zero kept in eax not edx)
 struct Ring {
     char pad_0[8];
     unsigned lo;
@@ -14,10 +14,9 @@ void Ring::AdvanceClearSlots(unsigned limit, unsigned unused)
 {
     while (lo <= limit) {
         slots[lo & 0x7f] = 0;
-        volatile unsigned oldHi = hi;
-        unsigned old = lo;
-        lo = lo + 1;
-        hi = hi + (old > 0xfffffffeu);
+        unsigned oldHi = hi;
+        ++*(unsigned __int64*)&lo;
+        { volatile unsigned t = oldHi; }
         hi = 0;
     }
     ClearCompletedBits();

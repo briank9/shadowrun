@@ -1,4 +1,4 @@
-// STATUS: 53.8% base call, vptr and zero stores all present; compiler emits the vptr store last (original: vptr first)
+// STATUS: MATCH
 namespace Adept {
 struct OrderForm {
   int pad_0[8];
@@ -21,7 +21,7 @@ struct OrderFormMeleeDamage {
 sr::OrderFormMeleeDamage* sr::OrderFormMeleeDamage::ctor_dtor() {
   base.ctor_dtor();
   *(void**)this = (void*)&g_vftbl_OrderFormMeleeDamage;
-  f20 = 0;
+  { int& q = f20; q = 0; }
   f24 = 0;
   return this;
 }

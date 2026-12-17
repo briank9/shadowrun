@@ -1,0 +1,20 @@
+00670740	100.0	0	0	-	already MATCH
+00674d80	100.0	0	0	-	already MATCH
+00676130	89.7	0	0	default	unchanged (not attempted this round)
+0069bc30	100.0	0	0	-	already MATCH
+0069d690	100.0	0	0	-	already MATCH
+0069f390	100.0	0	0	-	already MATCH
+0069f3d0	100.0	0	0	-	already MATCH
+006a5bb0	28.6	0	0	default	unchanged (not attempted this round; file 63 bytes vs 58)
+006a5bf0	28.6	0	0	default	unchanged (not attempted this round; file 63 bytes vs 58)
+006ecab0	100.0	0	0	-	already MATCH
+006eea90	100.0	0	0	-	already MATCH
+007154b0	10.3	0	0	default	unchanged (not attempted this round; file 54 bytes vs 58)
+0073bdd0	49.3	0	0	default	unchanged (not attempted this round; file 495 bytes vs TSV 58, table size issue: real 507)
+0073c070	100.0	0	0	-	already MATCH
+0075b160	100.0	0	0	-	already MATCH
+00787a30	1.7	0	0	default	unchanged (not attempted this round; file 22 bytes vs 58)
+0079d4e0	100.0	0	0	-	already MATCH
+0081c6e0	100.0	0	0	-	already MATCH
+0081f290	100.0	0	0	-	already MATCH
+0084e1d0	100.0	0	0	-	already MATCH

@@ -1,4 +1,4 @@
-// STATUS: 63.2% call sequence right up to the second clear; the final call reloads the param from the stack into ecx and the source pointer into eax (ours uses esi)
+// STATUS: 91.2% final call: the 4th arg is a volatile reload of the stack param, but it lands in eax (original: ecx), so the f4 chain uses ecx
 struct ListC {
   void ClearAndFreeSentinel();
   char pad_0[4];
@@ -16,5 +16,5 @@ void ObjC::ResetListsFromSubstate(ListC* p) {
   unsigned* puVar1 = field_e8;
   unsigned uVar2 = *puVar1;
   p->ClearAndFreeSentinel();
-  p->CopyRangeInsert(*p->f4, uVar2, puVar1, p);
+  p->CopyRangeInsert(*p->f4, uVar2, puVar1, *(ListC* volatile*)&p);
 }

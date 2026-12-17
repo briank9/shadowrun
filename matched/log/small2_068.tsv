@@ -1,0 +1,20 @@
+004a9af0	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+004ab590	87.5	n/a	12	/O2 /Oy- /Gy	improved from 62.5% by flags /O2 /Oy- /Gy (length now 24); data/index register order still differs (ecx/edx), ~20 variants tried
+004d4750	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+004e5080	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+004e55d0	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+004f5e50	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+00504a50	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+0051d960	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+0052bf30	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+00535700	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+00582f60	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+0059b220	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+005d8690	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+005f4af0	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+005f4b40	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+00602eb0	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+00609ed0	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+0060c280	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+0062fea0	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+00634c90	100.0	n/a	0	default	already matched (prior work); check.py verified this session

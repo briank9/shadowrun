@@ -1,5 +1,4 @@
-// STATUS: 29.6% (partial; header was wrongly MATCH)
-// STATUS: MATCH
+// STATUS: 29.6% original loads the global into eax first (mov eax,[g]) and copies it to esi after the prologue push; ours loads straight into esi
 // Decrements the refcount (+0x18) of the global shared critical section (0x01268d2c), then leaves it.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct SharedCritSect {

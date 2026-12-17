@@ -1,0 +1,20 @@
+008313b0	100.0	60	6	default (stdcall)	thiscall vcall slot 0x270 with arg 0 in [esp+4] tail jmp: __stdcall fn calling f(p,0)
+008313d0	100.0	15	1	default (stdcall)	same family as 008313b0 (slot 0x26c)
+00872f90	100.0	1	1	default	already matched (verified with check.py)
+00887950	100.0	1	1	default	already matched (verified with check.py)
+00887af0	100.0	1	1	default	already matched (verified with check.py)
+00887b10	100.0	1	1	default	already matched (verified with check.py)
+00887b30	100.0	1	1	default	already matched (verified with check.py)
+00887b50	100.0	1	1	default	already matched (verified with check.py)
+008d5860	100.0	1	1	default	already matched (verified with check.py)
+008da4c0	100.0	60	3	default	106-slot dummy-virtual struct so the call is real call edx on slot 0x1a4; tail jmp to Tail via int res=(int)r; if(r) res=r->Tail()
+009098f0	100.0	1	1	default	already matched (verified with check.py)
+00909910	100.0	1	1	default	already matched (verified with check.py)
+00958da0	100.0	1	1	default	already matched (verified with check.py)
+009842e0	100.0	1	1	default	already matched (verified with check.py)
+00984300	100.0	1	1	default	already matched (verified with check.py)
+00984320	100.0	1	1	default	already matched (verified with check.py)
+00984750	100.0	1	1	default	already matched (verified with check.py)
+00988c6f	100.0	120	11	/O1 /Gy	stdcall do-while form; default flags add loop-head alignment (lea ebx,[ebx]), so /O1 needed
+009898a0	0.0	0	0	-	hand-written CRT __alloca_probe asm: not C, skipped, no file
+009898b6	0.0	0	0	-	hand-written CRT __alloca_probe asm: not C, skipped, no file

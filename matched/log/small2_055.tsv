@@ -1,0 +1,18 @@
+008c0550	100.0	0	1	default	already MATCH (verified check.py)
+00952bf0	100.0	0	1	default	already MATCH (verified check.py)
+00952f30	100.0	0	1	default	already MATCH (verified check.py)
+00989e71	0.0	0	0	default	CRT asm helper __SEH_epilog4, not C++ source (skipped, no file)
+00b73e59	100.0	0	1	/O1 /Gy	already MATCH (verified check.py)
+00b85c5d	100.0	0	1	default	already MATCH (verified check.py)
+00b85c71	100.0	0	1	default	already MATCH (verified check.py)
+00b85c85	100.0	0	1	/O2 /Gy	already MATCH (verified check.py)
+00b8f26c	100.0	0	9	/O1 /Gy	now MATCH: returns this (Seven* CopySevenDwords) with /O1 /Gy; was 75.0% at /O2 /Oi-
+00b973f3	100.0	0	1	/O1 /Gy	already MATCH (verified check.py)
+00b9776a	20.0	0	12	/O1 /Gy	unchanged: original branches on jns with xor/inc return-1 block; char/int return and member-type variants all lower (0-20%); kept 20.0%
+00b98f7a	100.0	0	1	/O1 /Gy	already MATCH (verified check.py)
+00b98f8e	100.0	0	1	/O1 /Gy	already MATCH (verified check.py)
+00ba23a7	100.0	0	1	/O1 /Gy	already MATCH (verified check.py)
+00ba6ab4	100.0	0	1	/O1 /Gy	already MATCH (verified check.py)
+00bc44f0	100.0	0	1	default	already MATCH (verified check.py)
+00bcd960	100.0	0	1	default	already MATCH (verified check.py)
+00bcd980	100.0	0	1	default	already MATCH (verified check.py)

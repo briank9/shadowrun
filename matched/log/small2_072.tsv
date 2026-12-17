@@ -1,0 +1,20 @@
+004a3a20	100.0	0	0	/Od /Gy	Anim::AnimState::vf10: already matched (earlier file)
+004b47e0	100.0	0	0	/O2 /Gy (default)	Anim::BlenderNodeBase::ctor_dtor: already matched (earlier file)
+004ea950	60.0	0	0	/O1 /Gy	original keeps v in eax (mov edx,eax; not edx; xor edx,eax; ... not eax; xor edx,eax); ours schedules not eax early; /O1 and /O2 and barrier/volatile/ptr forms tried, best stays 60
+0051d630	100.0	0	0	/O2 /Gy (default)	Adept::GameTypeRounds::vf6A: already matched (earlier file)
+00536bc0	96.0	0	0	/O2 /Gy (default)	virtual call matches; je goes straight to the store (cl threads eax==0), original shares an xor eax,eax tail; 66.7 -> 96.0 via p = 0 in the if-body
+0053a4e0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	solved: cast function-pointer slot call (f = (VF)(*(void***)d)[15]) after a join d = d ? d : d; keeps the add before the vtable load; 100%
+00543480	100.0	0	0	/O2 /Gy (default)	Elemental::Canvas::vf0E: already matched (earlier file)
+00566470	100.0	0	0	/O2 /Gy (default)	GetScaleOrDefault: already matched (earlier file)
+00566490	100.0	0	0	/O2 /Gy (default)	Getter_TimeStepOrDefault: already matched (earlier file)
+0057f620	100.0	0	0	/O2 /Gy (default)	Table_ComputeEntryPtr: already matched (earlier file)
+005c16d0	100.0	0	0	/O2 /Gy (default)	Getter_CountDwords: already matched (earlier file)
+005f00f0	100.0	0	0	/O2 /Gy (default)	Table_GetElement0x20: already matched (earlier file)
+00608420	100.0	0	0	/O2 /Gy (default)	Vec3_CopyFrom: already matched (earlier file)
+00609fb0	100.0	0	0	/O2 /Gy (default)	Vec3_Copy: already matched (earlier file)
+0063f150	100.0	0	0	/O2 /Gy (default)	Netlib::DyconetLeaveRequestMessage::vf03: already matched (earlier file)
+0063f320	100.0	0	0	/O2 /Gy (default)	Netlib::DyconetBootMessage::vf03: already matched (earlier file)
+0063f490	100.0	0	0	/O2 /Gy (default)	Netlib::DyconetRequestBootMessage::vf03: already matched (earlier file)
+0063f530	100.0	0	0	/O2 /Gy (default)	Netlib::DyconetTimeSyncRequestMessage::vf03: already matched (earlier file)
+0063faa0	100.0	0	0	/O2 /Gy (default)	Netlib::DyconetLeaveResponseMessage::vf03: already matched (earlier file)
+0063fbe0	100.0	0	0	/O2 /Gy (default)	Netlib::DyconetTimeSyncResponseMessage::vf03: already matched (earlier file)

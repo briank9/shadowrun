@@ -1,4 +1,4 @@
-// STATUS: 35.7% (partial; header was wrongly MATCH)
+// STATUS: MATCH
 // FUNCTION: 004af720
 struct Inner {
     char pad_0[0x34];
@@ -13,6 +13,6 @@ struct Obj {
 
 int Obj::GetNestedField34() {
     Inner* p = inner;
-    if (p == 0) return 0;
-    return p->value;
+    if (p != 0) return p->value;
+    return 0;
 }

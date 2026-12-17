@@ -1,0 +1,20 @@
+00b74c15	100.0	0	0	default	already MATCH; verified with check.py
+00b74d47	100.0	0	0	default	already MATCH; verified with check.py
+00b78437	100.0	0	0	default	already MATCH; verified with check.py
+00b7e0dd	41.7	300	6	default	unchanged: register-convention this (eax, ebx kept) needs same-file register-ABI callers; flag variants worse
+00b80b87	100.0	300	6	/O1 /Gy	flags /O1 /Gy (default gave 31.6); test-first reorder (if r == 0 return) matches
+00b82328	100.0	0	0	default	already MATCH; verified with check.py
+00b86635	100.0	0	0	default	already MATCH; verified with check.py
+00b869f0	100.0	200	4	/O1 /Gy	int return instead of bool: 97.2 -> 100 (bool gave neg/sbb); table symbol still ?w_wcsstr@@YG_NPA_W@Z (Ghidra guess), file symbol now YGHPA_W
+00b88240	100.0	0	0	default	already MATCH; verified with check.py
+00b8dec0	100.0	0	0	default	already MATCH; verified with check.py
+00b8f0ca	100.0	0	0	default	already MATCH; verified with check.py
+00b9212c	44.4	200	6	default	unchanged: /O1 /Gy, /O2 /Oy- variants no better
+00b9fc0a	100.0	0	0	default	already MATCH; verified with check.py
+00ba113a	100.0	0	0	default	already MATCH; verified with check.py
+00ba2b8d	100.0	0	0	default	already MATCH; verified with check.py
+00ba3204	61.1	200	4	/O1 /Gy	unchanged: /O1 /Gy also 61.1
+00ba326f	100.0	0	0	default	already MATCH; verified with check.py
+00ba3a25	100.0	0	0	default	already MATCH; verified with check.py
+00ba3a49	100.0	0	0	default	already MATCH; verified with check.py
+00ba4851	100.0	0	0	default	already MATCH; verified with check.py

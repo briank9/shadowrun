@@ -1,13 +1,15 @@
-// STATUS: 81.2% original: eax=[esp+4] base, ecx=[esp+8] value, store [eax+0xc],ecx; compiler always loads value into eax first
+// STATUS: MATCH
 // FUNCTION: 0x0045c790
+// __stdcall (args in stack, ret 8, this unused). Load obj into a local first (obj ? obj : obj) and value via int v.
 struct CSRResourceReader {
     char pad_0[0xc];
     int field_c;
-    int vf03(CSRResourceReader* obj, int value);
 };
 
-int CSRResourceReader::vf03(CSRResourceReader* obj, int value)
+int __stdcall CSRResourceReader_vf03(CSRResourceReader* obj, int value)
 {
-    obj->field_c = value;
+    CSRResourceReader* o = obj ? obj : obj;
+    int v = value;
+    o->field_c = v;
     return 0;
 }

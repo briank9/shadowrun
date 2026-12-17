@@ -1,9 +1,9 @@
-// STATUS: 16.0% (partial; header was wrongly MATCH)
-// Cdecl wrapper: forwards (4, 9, a, 4) to the callee at 0x73ef20 (pushes 4, a, 9, 4).
-int __cdecl Callee_73ef20(int a, int b, int c, int d);
-
+// STATUS: MATCH
+// Cdecl void wrapper: Callee_73ef20(4, 9, a, MemTag(4)); MemTag by value (user copy ctor absent). Byte param via a local unsigned char (movzx).
 // FUNCTION: 00712b20
-int __cdecl Wrap_ErrCode9Param(unsigned char a) {
-  int k = 4;
-  return Callee_73ef20(k, 9, a, k);
+struct MemTag { int v; MemTag(int x) : v(x) {} };
+int __cdecl Callee_73ef20(int a, int b, int c, MemTag d);
+void __cdecl Wrap_ErrCode9Param(unsigned char a) {
+  unsigned char b = a;
+  Callee_73ef20(4, 9, b, MemTag(4));
 }

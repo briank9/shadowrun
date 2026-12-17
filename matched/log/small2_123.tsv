@@ -1,0 +1,20 @@
+00ba4a3d	100.0	0	0	/O1 /Gy	already MATCH (status.tsv), not touched
+00ba7e4d	100.0	0	0	/O1 /Gy	already MATCH (status.tsv), not touched
+00baf161	100.0	0	0	/O1 /Gy	already MATCH (status.tsv), not touched
+00bb21e8	100.0	0	0	/O1 /Gy	already MATCH (status.tsv), not touched
+00bb7250	25.0	0	1	/O1 /Gy	partial: ours 31 bytes vs original 36 (structure); not attempted
+00e84030	100.0	0	0	/Od /Gy	already MATCH (status.tsv), not touched
+00408940	27.0	0	2	/O2 /Gy	partial: dead base-data store kept; name[0]=0 zero register and param load order; 4 zero-local variants, no gain
+0042ef10	10.8	0	2	default	partial: byte zero before vptr with xor edx zero reg; 5 variants (zero local, body assign) no gain
+00439d60	100.0	0	0	default	already MATCH (status.tsv), not touched
+0043e760	100.0	0	3	/O2 /Gy	MATCH: return ((cond) ? 0 : 1) ternary form reproduces the jl/shared-xor tail
+00445b60	100.0	0	0	/O2 /Gy	already MATCH (status.tsv), not touched
+00446c33	26.3	0	1	/O2 /Gy	SEH catch funclet (Catch_All), not source; existing file scored as printed, table size 37 vs 57
+0044f7d0	100.0	0	0	/O2 /Gy	already MATCH (status.tsv), not touched
+00454360	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already MATCH (status.tsv), not touched
+0045e9f7	21.1	0	1	/O2 /Gy	SEH catch funclet (Catch_All), not source; existing file scored as printed
+0045ec79	8.8	0	1	/O2 /Gy	SEH catch funclet (Catch_All), not source; table size 37 vs ours 57
+0045ff20	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already MATCH (status.tsv), not touched
+00462210	100.0	0	0	/O2 /Gy	already MATCH (status.tsv), not touched
+00466dc0	100.0	0	0	/O2 /Gy	already MATCH (status.tsv), not touched
+00471410	100.0	0	0	/O2 /Gy	already MATCH (status.tsv), not touched

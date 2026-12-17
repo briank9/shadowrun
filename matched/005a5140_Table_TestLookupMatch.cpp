@@ -1,4 +1,4 @@
-// STATUS: 74.0% original returns via eax 1 and xor al,al for the negative path; ours uses bool al
+// STATUS: MATCH
 struct Slot {
     int Lookup();
 };
@@ -16,8 +16,5 @@ bool Table::TestLookupMatch(int want, unsigned int idx)
         return false;
     }
     int v = ((Slot*)(arr + idx))->Lookup();
-    if (v == 0 || v == want) {
-        return true;
-    }
-    return false;
+    return v == 0 || v == want;
 }

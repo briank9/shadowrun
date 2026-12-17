@@ -1,0 +1,20 @@
+0042a390	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+004e5570	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+004e5590	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+005115c0	46.2	0	0	default	kept 46.2: original pushes an unused ecx (dead 4-byte slot) before the vcall; not found
+0051d8c0	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+005518d0	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+00587d40	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+005ad0f0	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+005c2200	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+005f6040	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+005f6060	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+0060c490	80.8	240	5	default	80.8: eax temp via int v = ...; v = v ? v : v; cdecl cleanup is pop ecx vs add esp,4 (open)
+00614f80	61.5	120	6	default	61.5: cast fn-pointer vcall (slot in eax) fixes the register; slot load still hoisted before lea/pop esi (open)
+00614fa0	61.5	120	6	default	61.5: cast fn-pointer vcall (slot in eax) fixes the register; slot load still hoisted before lea/pop esi (open)
+00614fc0	61.5	120	6	default	61.5: cast fn-pointer vcall (slot in eax) fixes the register; slot load still hoisted before lea/pop esi (open)
+00614fe0	61.5	120	6	default	61.5: cast fn-pointer vcall (slot in eax) fixes the register; slot load still hoisted before lea/pop esi (open)
+00615000	61.5	120	6	default	61.5: cast fn-pointer vcall (slot in eax) fixes the register; slot load still hoisted before lea/pop esi (open)
+00654570	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+00654590	100.0	n/a	0	default	already matched (prior work); check.py verified this session
+00668770	100.0	n/a	0	default	already matched (prior work); check.py verified this session

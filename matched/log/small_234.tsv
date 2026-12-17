@@ -1,0 +1,19 @@
+0077cf30	65.2	0	1	default	partial, not further worked
+007cd1a0	100.0	0	1	default	matched (verified now; earlier file)
+007d3950	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /fp:fast	matched (verified now; earlier file)
+007d3980	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /fp:fast	matched (verified now; earlier file)
+00890dd0	45.5	0	1	/O2 /Gy /EHsc	partial: 55 vs 46 bytes, not further worked
+008bb5b0	15.2	0	1	default	partial: 39 vs 46 bytes, not further worked
+008c13d0	100.0	0	1	default	matched (verified now; earlier file)
+008c5470	100.0	0	1	default	matched (verified now; earlier file)
+008f94e0	33.8	0	1	default	partial: 74 vs 46 bytes, not further worked
+008ff880	69.6	0	1	default	partial, not further worked
+009075a0	100.0	0	1	default	matched (verified now; earlier file)
+00908490	100.0	0	1	default	matched (verified now; earlier file)
+00914a90	100.0	0	1	default	matched (verified now; earlier file)
+00924170	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	matched (verified now; earlier file)
+0093ffc0	100.0	0	1	default	matched (verified now; earlier file)
+00959040	41.1	0	1	default	partial: table size 46 in batch file, real 236 (status says 236)
+00964ba0	100.0	0	1	default	matched (verified now; earlier file)
+0097d5b0	100.0	0	1	default	matched (verified now; earlier file)
+009847c0	100.0	0	1	default	matched (verified now; earlier file)

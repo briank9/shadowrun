@@ -1,0 +1,20 @@
+00b8f0ca	100.0	0	1	/O1 /Gy	matched (verified now; earlier file)
+00b9212c	44.4	0	1	/O1 /Gy	partial: keeps s in stack slot via volatile read; char loop still movzx (35/36 bytes)
+00b9fc0a	100.0	0	1	/O1 /Gy	matched (verified now; earlier file)
+00ba113a	100.0	0	1	/O1 /Gy	matched (verified now; earlier file)
+00ba2b8d	100.0	0	1	/O1 /Gy	matched (verified now; earlier file)
+00ba3204	61.1	0	1	/O1 /Gy	partial: this/nx callee-saved swap (this in ebx, original edi); ordering/temp variants no gain
+00ba326f	100.0	0	1	/O1 /Gy	matched (verified now; earlier file)
+00ba3a25	100.0	0	1	/O1 /Gy	matched (verified now; earlier file)
+00ba3a49	100.0	0	1	/O1 /Gy	matched (verified now; earlier file)
+00ba4851	100.0	0	1	/O1 /Gy	matched (verified now; earlier file)
+00ba4a3d	100.0	0	1	/O1 /Gy	matched (verified now; earlier file)
+00ba7e4d	100.0	0	1	/O1 /Gy	matched (verified now; earlier file)
+00baf161	100.0	0	1	/O1 /Gy	matched (verified now; earlier file)
+00bb21e8	100.0	0	1	/O1 /Gy	matched (verified now; earlier file)
+00bb7250	25.0	0	1	/O1 /Gy	partial: 31 vs 36 bytes, not further worked
+00e84030	100.0	0	1	/Od /Gy	matched (verified now; earlier file)
+00408940	27.0	0	1	/O2 /Gy	partial: zero-reg for name[0] and param load placement; body-order/volatile variants no gain
+0042ef10	10.8	0	1	default	partial: same shape as 00408940 (zero reg, param load order); no gain
+00439d60	100.0	0	1	default	matched (verified now; earlier file)
+0043e760	100.0	0	1	/O2 /Gy	MATCH (status file said 70.3 earlier; check.py now MATCH)

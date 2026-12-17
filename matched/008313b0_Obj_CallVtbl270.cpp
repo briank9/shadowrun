@@ -1,11 +1,11 @@
-// STATUS: 54.5% vtable tail call: the original also stores 0 into the argument slot before the jmp (mov [esp+4],0), not reproduced
+// STATUS: MATCH
 struct Obj {
   void* vt;
 };
-typedef void (__thiscall *VFn)(Obj*);
+typedef void (__thiscall *VFn)(Obj*, int);
 
 // FUNCTION: 008313b0
-void Obj_CallVtbl270(Obj* p) {
+void __stdcall Obj_CallVtbl270(Obj* p) {
   VFn f = (VFn)(((void**)p->vt)[0x270 / 4]);
-  f(p);
+  f(p, 0);
 }

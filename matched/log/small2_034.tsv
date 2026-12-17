@@ -1,0 +1,19 @@
+00861a00	100.0	0	0	default	already MATCH (verified check.py)
+00988400	100.0	0	0	default	already MATCH (verified check.py)
+00988410	100.0	0	0	default	already MATCH (verified check.py)
+00988420	100.0	0	0	default	already MATCH (verified check.py)
+00b75c8a	100.0	0	0	default	already MATCH (verified check.py)
+00b7dee5	100.0	0	0	default	already MATCH (verified check.py)
+00b85c4f	100.0	0	0	default	already MATCH (verified check.py)
+00b9a61e	100.0	0	0	default	already MATCH (verified check.py)
+00b9be86	100.0	0	0	default	already MATCH (verified check.py)
+00ba4712	100.0	0	0	default	already MATCH (verified check.py)
+00ba4d43	100.0	0	0	default	already MATCH (verified check.py)
+00bad09d	100.0	0	0	default	already MATCH (verified check.py)
+00bad715	100.0	0	0	default	already MATCH (verified check.py)
+00bad74d	100.0	0	0	default	already MATCH (verified check.py)
+00427970	100.0	0	0	default	already MATCH (verified check.py)
+00ba1c86	100.0	0	6	/O1 /Gy	improved from 35.7: callee Obj_EnsureLoadedAndSet (matched 00ba1c20 body, static noinline in same file) gives the eax/stack convention; thunk pushes (int)field_0 and passes param in eax
+00ba4d16	100.0	0	2	default	improved from 68.4: int r = (int)p; if (p) r = p->field_8; return r; (null path returns p itself)
+00ba4d51	14.3	0	8	default	unchanged: byte-register forms (mov al,[g]; not al; movzx; and 1) tried via sink, /O1 /O2 /Oy- flags; best 50% (10 bytes), none keeps the 13-byte form and the movzx path
+00bb7593	100.0	0	3	/O1 /Gy	improved from 50.0: wrapper calls matched Table_InsertSortedRecordList(Ctx*) which takes its arg in edi (static noinline copy in file); push edi; mov edi,[esp+8]
