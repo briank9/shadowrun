@@ -1,4 +1,4 @@
-// STATUS: 99.3% J_(t.lo) join in Time::operator= fixed one rotation; left: scratch regs in later blocks (edx/eax/ecx rotated), second-round joins no gain
+// STATUS: MATCH
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
@@ -14,7 +14,8 @@ struct LogObj {
 void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);
 
 extern LogObj *g_increase, *g_finish, *g_capacity, *g_partners;
-extern LogObj *g_fail, *g_fixed, *g_begin;
+extern LogObj *g_fail, *g_fixed;
+static LogObj *g_begin;
 
 #define BW_LOG(var, channel) \
     if (var == 0) { \
@@ -113,8 +114,7 @@ void Net::Net_UpdateBandwidthControl()
             } else if (now.Since(period).lo > 120000) {
                 if (recoveries == 0) {
                     Report report;
-                    unsigned tg = target;
-                    if (tg >= rate) {
+                    if (target >= rate) {
                         __int64 stamp;
                         report.stamp.value = *w__time64(&stamp);
                         report.success = true;
@@ -186,10 +186,9 @@ void Net::Net_UpdateBandwidthControl()
                 if (requested > capacity) requested = capacity;
                 SetTargetBandwidth(requested);
                 const Time& time = now;
-                unsigned lo = *(volatile unsigned*)&time.lo;
                 LogObj* log = g_begin;
                 stable.Reset();
-                started.lo = lo;
+                started.lo = now.lo;
                 started.hi = time.hi;
                 BW_LOG(log, g_begin)
                     Log_FormatMessage(log, "%s: dynamic bandwidth control period started", name);

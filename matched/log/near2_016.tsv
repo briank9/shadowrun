@@ -1,0 +1,3 @@
+00713150	99.3	200	8	default	unchanged: knobs (88 variants) + 80 sink variants (store order, idx forms, element pointers, lo/hi forms) - IV reload order at loop top stays edx/edi/ecx vs edi/ecx/edx; store reorders break the whole loop. Real size 868 (TSV 863)
+0042da00	99.3	200	20	default	unchanged: knobs (387 variants) + 41 sink variants (RefStr dtor forms x result local/Tn, RefStr decl scope/position) - result esi vs IAT edi swap is insensitive to all
+0088d7f0	99.3	240	13	default	unchanged: knobs (132 variants) + 90 sink variants (Normalize body forms, copy decl/assign order, Vec3/ref/array copies, mul helpers by-value/ref, Tn on leaves); load-assign order flips x/y xmm names but also load order; commutative-xmm dead end

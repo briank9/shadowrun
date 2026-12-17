@@ -1,0 +1,3 @@
+0094afd0	100.0	900	12	/O2 /Gy /EHsc	improved from 99.3%: final log arg order fixed by volatile read of investment (*(volatile int*)&investment) with count read plain, instead of volatile count; default flags (no FLAGS line) was worse (47.5%)
+00659e80	99.3	1200	14	default	unchanged: knobs.py 26 variants + ~340 sink variants (Tn on q.a/q.b/conn/id/info/sub, volatile/ref-form stores, ctor signatures cref/byval/ints/Info*, flat vs MsgId base, init-list vs body); q.a copy stays ecx vs edx
+00746200	99.3	700	7	default	unchanged: ~60 sink variants (Str2 dtor forms incl. in-place s-=4, int/unsigned/long* member types, Rel helpers, Tn on entry/args/copy); final release still mov eax/lea esi vs mov esi/add esi,-4; COMPILER: RTM not installed here

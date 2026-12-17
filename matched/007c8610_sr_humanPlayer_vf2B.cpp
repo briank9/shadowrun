@@ -1,4 +1,4 @@
-// STATUS: 99.2% J_(g_game->count1) join fixed the edx/eax rotation; left: count1 load scheduled after the movss (orig ecx first)
+// STATUS: MATCH
 // Only low 64-bit stores are used. Avoid requiring a 16-byte aligned stack.
 typedef union __declspec(intrin_type) __m128i {
     unsigned __int64 words[2];
@@ -217,8 +217,9 @@ void humanPlayer::vf2B(Biped* biped, bool flag)
         biped->state = 5;
         biped->Process();
         if (g_game) {
+            int c = g_game->count1;
             time = g_game->time1;
-            count = J_(g_game->count1);
+            count = J_(c);
         } else {
             count = 1;
             time = 2.0f;

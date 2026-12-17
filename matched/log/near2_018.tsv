@@ -1,0 +1,3 @@
+008b0b20	99.2	180	18	default	unchanged: knobs (41+37 variants), ~150 sink variants (site-2 forms x site-1 forms, shared/LoadIf helpers, ErrorLog/MsgArray dtor forms); any inline/named form at site 2 drops the ErrorLog vtable ebp hoist
+005de1d0	99.2	64	7	default	unchanged: known dead end; knobs 171 variants, 43 sink variants (Normalize shapes x Abs forms, hand-inlined with len/union at function scope) - len vs Abs temp dead-arg slots (a/b) stay swapped
+0065b1b0	99.2	60	5	default	unchanged: known dead end (x87 float->unsigned fldcw restore scheduled before the fmt push); 17 sink variants (named/Tn/volatile pct, double 100.0, forceinline ToU/Pct helpers, fmt/channel locals, varargs Log) no gain; real size 1108 OK, insn score broken by jump table

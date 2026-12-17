@@ -1,4 +1,4 @@
-// STATUS: 99.2% second Ramp: original loads 1.0 into xmm1 before xorps xmm0 (ours reversed)
+// STATUS: MATCH
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 struct Tree { bool IsAncestorOf(void* other); };
 struct Sub {
@@ -34,7 +34,7 @@ struct Ramp {
     float e;     // +0x14
     float a;     // +0x18
     float b;     // +0x1c
-    __forceinline void Set(float cv) { a = 1.0f; b = 1.0f; c = cv; d = 0.0f; e = 0.0f; }
+    __forceinline void Set(float cv) { { float& q = a; q = 1.0f; } b = 1.0f; c = cv; d = 0.0f; e = 0.0f; }
 };
 Blend* Blend_Create();
 Ramp* Ramp_Create();
