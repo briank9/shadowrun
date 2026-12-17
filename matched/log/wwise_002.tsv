@@ -1,0 +1,5 @@
+00993760	100.0	1	1	/O2 /Gy (1310)	tail-call thunk jmp 0x993580
+00993920	100.0	1	1	/O2 /Gy (1310)	tail-call thunk jmp 0x9938a0
+0099a780	100.0	1	1	/O2 /Gy (1310)	tail-call thunk jmp 0x9c8fb0
+0099a790	100.0	1	1	/O2 /Gy (1310)	tail-call thunk jmp 0x9c7ed0
+0099a7a0	100.0	1	1	/O2 /Gy (1310)	tail-call thunk jmp 0x9c9030
