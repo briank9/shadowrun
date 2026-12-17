@@ -1,0 +1,20 @@
+00bd8280	0.0	0	0	-	linker thunk jmp [IAT] D3DXLoadSurfaceFromSurface
+00bd828c	0.0	0	0	-	linker thunk jmp [IAT] D3DXLoadVolumeFromMemory
+00bd8292	0.0	0	0	-	linker thunk jmp [IAT] D3DXGetImageInfoFromFileA
+00c22cbe	0.0	0	0	-	linker thunk jmp [IAT] strncat
+00408fb0	100.0	1	1	default	mov [ecx], vftable; ret
+00409680	100.0	2	1	default	fastcall fwd edx: mov eax,[eax+4]; jmp eax
+0041b2b0	100.0	1	1	default	thiscall mov eax,[ecx+0x8c]; ret
+00428cf0	100.0	1	1	default	fastcall push ecx; call stdcall; ret
+0046d7b0	100.0	1	1	default	thiscall push ecx; call stdcall; ret
+00484c20	100.0	1	1	default	mov [ecx], vftable; ret
+004a2130	100.0	1	1	default	thiscall fnptr slot 0x48 jmp edx
+004a3860	100.0	1	1	default	thiscall mov al,[ecx+0xa4]; ret
+004b4410	100.0	1	1	default	thiscall return -1.0f (fld global)
+004cb5b0	100.0	8	3	default	fastcall fwd edx: mov eax,[eax+0x48]; jmp eax
+004cb5d0	100.0	1	1	default	thiscall mov byte [ecx+0x24],1; ret 4
+004cd8e0	100.0	1	1	default	thiscall fnptr slot 0x18 jmp edx
+004cf050	100.0	1	1	default	thiscall mov eax,[ecx+0x120]; ret
+004d33e0	100.0	1	1	default	mov [ecx], vftable; ret
+0050afb0	100.0	1	1	default	thiscall fnptr slot 0x3c jmp edx
+0050ec50	100.0	1	1	default	thiscall mov al,[ecx+0x104]; ret
