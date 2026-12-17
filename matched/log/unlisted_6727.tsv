@@ -1,0 +1,5 @@
+0099c910	100.0	15	3	COMPILER:1310 /O2 /Gy	Wwise AkArray FindEx stride 0x10
+0099ca70	100.0	15	3	COMPILER:1310 /O2 /Gy	Wwise AkArray FindEx stride 0x8
+0099ee60	100.0	15	3	COMPILER:1310 /O2 /Gy	Wwise AkArray FindEx stride 0x4
+0099ef00	100.0	15	3	COMPILER:1310 /O2 /Gy	Wwise AkArray FindEx stride 0x4
+0099f1e0	0.0	20	4	COMPILER:1310 /O2 /Gy	97.8% partial (je target ret 4)
