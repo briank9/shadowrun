@@ -1,0 +1,5 @@
+009ba430	100.0	0	0	default	already matched (untouched); score re-checked
+009bbf10	100.0	0	0	default	already matched file (gen_clusters F01), status file lacked it
+009bbf20	100.0	0	0	default	already matched file (gen_clusters F01), status file lacked it
+009c4a30	100.0	0	0	default	already matched (untouched); score re-checked
+009c5700	100.0	0	1	default	new from scratch: thiscall array lookup arr[i][0] (unsigned short index)

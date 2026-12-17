@@ -1,0 +1,13 @@
+// STATUS: MATCH (unlisted_4719: push-back of an int through a pointer)
+struct S {
+    int* data;
+    int size;
+    void Havok_FUN_00b256e0(const int& v);
+};
+
+// FUNCTION: 00b256e0
+void S::Havok_FUN_00b256e0(const int& v)
+{
+    data[size] = v;
+    size = size + 1;
+}

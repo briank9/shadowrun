@@ -1,0 +1,5 @@
+00b7f3be	100.0	0	2	/O1 /Gy	new file; Word_Set: copies one dword from *o, returns this.
+00b7f65d	100.0	0	1	default	already matched by earlier work (verified, not re-timed)
+00b7fb65	100.0	0	1	/O1 /Gy /EHsc /arch:SSE2	already matched by earlier work (verified, not re-timed)
+00b7ffd5	100.0	0	2	/O1 /Gy	new file; Flags_Has2: (flags & 2) == 2.
+00b7fff1	100.0	0	2	/O1 /Gy	new file; Flags_Has8: (flags & 8) == 8.

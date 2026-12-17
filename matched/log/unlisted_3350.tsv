@@ -1,0 +1,5 @@
+00ba1811	100.0	0	2	default	new file; Pair_Diff: p->f8 - p->fc (stdcall).
+00ba23ed	100.0	0	1	/O1 /Gy /EHsc /arch:SSE2	already matched by earlier work (verified, not re-timed)
+00ba23fa	100.0	0	1	/O1 /Gy /EHsc /arch:SSE2	already matched by earlier work (verified, not re-timed)
+00ba325e	100.0	0	2	/O1 /Gy	new file; ComIf_Forward3: COM-style stdcall virtual slot 3 call on p, returns its result.
+00ba6d6b	100.0	0	2	/O1 /Gy	new file; NoRet_Call: calls a stdcall helper with (a, 1), then traps (the original keeps the int3 + ret).

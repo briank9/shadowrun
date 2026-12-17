@@ -1,0 +1,5 @@
+00a75520	100.0	0	0		pre-existing matched file (automatch/sister); re-verified with check.py
+00a755b0	75.0	0	10		75 partial: byte loaded into al, original uses cl (out ptr in eax); /O1, O2 Oy- and ternary role tricks tried
+00a7c1f0	100.0	0	1		return this + (i<<4)
+00a86450	100.0	0	0		pre-existing matched file (automatch/sister); re-verified with check.py
+00a86560	75.0	0	0		75 partial: same shape as 00a755b0

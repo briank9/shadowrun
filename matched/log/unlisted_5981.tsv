@@ -1,0 +1,5 @@
+00768990	100.0	0	0	default	pre-existing matched file (check.py 100), not touched
+00779440	100.0	0	0	default	pre-existing matched file (check.py 100), not touched
+00789520	100.0	0	2	default	new: derived ctor, base 46e410, sub-object Init 7892b0 at +0x10, vptr before Init call
+00793a90	100.0	0	0	default	pre-existing matched file (check.py 100), not touched
+0079cd40	100.0	0	0	default	pre-existing matched file (check.py 100), not touched

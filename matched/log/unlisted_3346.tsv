@@ -1,0 +1,5 @@
+00b8837c	100.0	0	2	/O1 /Gy	new file; Counter_Bump: ++cnt, and a wrap to 1 when it reaches 0.
+00b88d16	100.0	0	2	/O1 /Gy	new file; Flags_Has1: (flags & 1) == 1.
+00b88d69	100.0	0	1	/O1 /Gy /EHsc /arch:SSE2	already matched by earlier work (verified, not re-timed)
+00b8f1f9	100.0	0	1	default	already matched by earlier work (verified, not re-timed)
+00b8f294	100.0	0	2	/O1 /Gy	new file; Word_Set: copies one dword from *o, returns this.

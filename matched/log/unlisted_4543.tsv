@@ -1,0 +1,5 @@
+0053c790	100.0	0	0	default	already matched (untouched); score re-checked
+00551b40	100.0	0	1	default	new from scratch: cdecl wrapper calls thiscall member, returns this
+00555070	100.0	0	1	default	new from scratch: thiscall data + 56*i
+00556cb0	100.0	0	0	default	already matched (untouched); score re-checked
+00558160	100.0	0	0	default	already matched (untouched); score re-checked

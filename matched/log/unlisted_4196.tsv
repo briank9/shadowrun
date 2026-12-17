@@ -1,0 +1,5 @@
+00439ff0	68.4	0	6	default	PARTIAL: out->a=f8; out->b=0; original loads out into eax before this->f8 into ecx; sink variants stuck at 68.4
+00442660	100.0	0	1	default	file was overwritten concurrently by another matcher (gen_clusters F29, 100%); my partial (52.6) was replaced
+00447af0	100.0	0	0	default	already matched by an earlier file (verified with check.py, not re-worked)
+00447b10	100.0	0	0	default	already matched by an earlier file (verified with check.py, not re-worked)
+00447cc0	100.0	0	0	default	already matched by an earlier file (verified with check.py, not re-worked)

@@ -1,0 +1,5 @@
+00449590	100.0	0	0	default	pre-matched; verified MATCH
+0045b7e0	100.0	14	2	default	Triple3::Copy(Triple3*) copy of 3 pointers + InterlockedIncrement on c-4; first try
+0045d940	100.0	0	0	default	pre-matched; verified MATCH
+0045de70	100.0	0	0	default	pre-matched; verified MATCH
+0045edc0	100.0	0	0	default	pre-matched; verified MATCH

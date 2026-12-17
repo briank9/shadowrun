@@ -1,0 +1,5 @@
+008d0710	100.0	0	1	default	setter: flag byte at +0x386 then field +0x3d4 (null-checked p[1] else 0); sister 008f2860 shape
+008d4560	100.0	0	0	default	already matched in an earlier batch (008d4560_FUN_008d4560.cpp); re-verified with check.py, no change
+008d5880	100.0	0	0	default	already matched in an earlier batch (008d5880_FUN_008d5880.cpp); re-verified with check.py, no change
+008e6f60	100.0	0	0	default	already matched in an earlier batch (008e6f60_FUN_008e6f60.cpp); re-verified with check.py, no change
+008e6f90	100.0	0	0	default	already matched in an earlier batch (008e6f90_FUN_008e6f90.cpp); re-verified with check.py, no change

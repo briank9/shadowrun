@@ -1,0 +1,5 @@
+009dac70	100.0	0	0	-	already matched in matched/009dac70_Wwise_FUN_009dac70.cpp, check.py MATCH
+009dae20	100.0	0	0	-	already matched in matched/009dae20_Wwise_FUN_009dae20.cpp, check.py MATCH
+009dae30	100.0	0	0	-	already matched in matched/009dae30_Wwise_FUN_009dae30.cpp, check.py MATCH
+009de270	0.0	1	0	-	compiler this-adjust thunk (sub ecx,0x98; jmp); no file
+009de340	0.0	1	0	-	compiler this-adjust thunk (sub ecx,0x98; jmp); no file

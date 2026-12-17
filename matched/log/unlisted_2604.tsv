@@ -1,0 +1,5 @@
+00ac3220	100.0	0	0	default	new: word &0x3fff getter
+00ac3240	100.0	0	0	default	new: twin of 00ac3220
+00ac3260	100.0	0	0	default	new: twin of 00ac3220
+00ac9c80	100.0	0	0	default	new: sub-assign thiscall
+00accdb0	100.0	0	0	default	already matched before this batch (00accdb0_Havok_FUN_00accdb0.cpp)

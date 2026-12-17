@@ -1,0 +1,5 @@
+005638f0	100.0	0	0	default	already matched before this session (file 005638f0_FUN_005638f0.cpp, check.py MATCH)
+0057a700	100.0	0	1	default	struct operator= with nested member assign, returns this
+00582ea0	100.0	0	0	default	already matched before this session (file 00582ea0_FUN_00582ea0.cpp, check.py MATCH)
+00582ed0	100.0	0	0	default	already matched before this session (file 00582ed0_FUN_00582ed0.cpp, check.py MATCH)
+00583420	100.0	0	0	default	already matched before this session (file 00583420_FUN_00583420.cpp, check.py MATCH)

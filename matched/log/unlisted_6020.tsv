@@ -1,0 +1,5 @@
+00bd5ea0	100.0	0	0	default	already matched in an earlier batch (00bd5ea0_FUN_00bd5ea0.cpp); re-verified with check.py, no change
+00bd60a0	100.0	0	0	default	already matched in an earlier batch (00bd60a0_FUN_00bd60a0.cpp); re-verified with check.py, no change
+00bda7e0	100.0	0	2	default	Havok pool release: count kept in local n (esi), data loaded into local d
+00e907a0	100.0	0	0	default	already matched in an earlier batch (00e907a0_StaticInit_00e907a0.cpp); re-verified with check.py, no change
+00ea8d30	100.0	0	0	default	already matched in an earlier batch (00ea8d30_StaticInit_00ea8d30.cpp); re-verified with check.py, no change

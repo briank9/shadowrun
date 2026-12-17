@@ -1,0 +1,5 @@
+007e6420	100.0	0	0	default	pre-existing matched file (check.py 100), not touched
+007e6a70	100.0	0	0	default	pre-existing matched file (check.py 100), not touched
+007e7060	100.0	0	0	default	pre-existing matched file (check.py 100), not touched
+007e8310	100.0	0	0	default	pre-existing matched file (check.py 100), not touched
+007eba90	100.0	0	0	default	matched by another helper concurrently (file present, read-only); logged as is

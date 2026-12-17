@@ -1,0 +1,5 @@
+0072fb30	100.0	0	0	-	already matched in matched/0072fb30_FUN_0072fb30.cpp, check.py MATCH
+0072fb50	100.0	0	0	-	already matched in matched/0072fb50_FUN_0072fb50.cpp, check.py MATCH
+00743ae0	100.0	40	1	default	cdecl wrapper calling import with (a, 0x3c, b)
+0074bb20	100.0	120	2	default	thiscall DI::Set(const double*, const int*) returns this
+0074bd90	100.0	0	0	-	already matched in matched/0074bd90_FUN_0074bd90.cpp, check.py MATCH

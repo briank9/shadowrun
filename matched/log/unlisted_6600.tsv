@@ -1,0 +1,5 @@
+005b1330	100.0	0	0	default	pre-matched; verified MATCH
+005b63f0	100.0	0	0	default	pre-matched; verified MATCH
+005bb720	100.0	14	1	default	cdecl range loop, stride 0x24 calling thiscall Assign; do-while with pre-check; first try
+005cabc0	100.0	0	0	default	pre-matched; verified MATCH
+005cabf0	100.0	0	0	default	pre-matched; verified MATCH

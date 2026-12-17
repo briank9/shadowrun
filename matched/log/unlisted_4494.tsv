@@ -1,0 +1,5 @@
+007bf0e0	90.0	0	6	default	partial: arg1 lands in ecx not edx (stdcall callee 7befd0); tried types, swaps, thiscall member
+007ca3c0	100.0	0	2	default	new: thiscall int array store arr[idx]=val (ret 8)
+007dc880	100.0	0	0	default	pre-existing matched file (check.py 100), not touched
+007ea540	100.0	0	0	default	pre-existing matched file (check.py 100), not touched
+007eaf40	100.0	0	0	default	pre-existing matched file (check.py 100), not touched

@@ -1,0 +1,5 @@
+0059d2d0	100.0	0	0	default	already matched by an earlier file (verified with check.py, not re-worked)
+005aa390	100.0	0	0	default	already matched by an earlier file (verified with check.py, not re-worked)
+005b6f90	100.0	0	0	default	already matched by an earlier file (verified with check.py, not re-worked)
+005b8d00	100.0	0	1	default	new file (FloatPtrPair::Copy: float copy + InterlockedIncrement), 1 compile
+005be680	100.0	0	0	default	already matched by an earlier file (verified with check.py, not re-worked)

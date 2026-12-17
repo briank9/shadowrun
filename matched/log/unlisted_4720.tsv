@@ -1,0 +1,5 @@
+00ad1940	65.2	0	12	default	PARTIAL: bool store of compare with -count via pointer chain; out ptr loaded before compare in ours, original loads it after sete
+00ad9b10	100.0	0	0	default	already matched before this session (file 00ad9b10_Havok_FUN_00ad9b10.cpp, check.py MATCH)
+00adad50	100.0	0	3	/O2 /Gy /EHsc	float + FLT_EPSILON via x87 (no SSE2), int store, byte tag 2 through union
+00adc5c0	100.0	0	0	default	already matched before this session (file 00adc5c0_Havok_FUN_00adc5c0.cpp, check.py MATCH)
+00ae9440	100.0	0	0	default	already matched before this session (file 00ae9440_Havok_FUN_00ae9440.cpp, check.py MATCH)

@@ -1,0 +1,5 @@
+0089de20	100.0	0	0	default	pre-matched; verified MATCH
+008a0a90	100.0	0	0	default	pre-matched; verified MATCH
+008a15b0	100.0	0	0	default	pre-matched; verified MATCH
+008a5d30	100.0	0	0	default	pre-matched; verified MATCH
+008a5fc0	100.0	10	1	default	cdecl range loop, stride 0x34 (same family as 005bb720); first try

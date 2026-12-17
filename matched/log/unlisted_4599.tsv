@@ -1,0 +1,5 @@
+00b58940	100.0	0	0	default	pre-existing match (auto-matcher/sister), re-scored now
+00b64520	100.0	0	2	/O2 /Gy /EHsc	new: x87 x*(x*x) stdcall; default /arch:SSE2 not used
+00b68690	100.0	0	1	default	new: ctor vtable-slot stores, volatile middle store
+00b69f80	100.0	0	0	default	pre-existing match (auto-matcher/sister), re-scored now
+00b6cef0	100.0	0	0	default	pre-existing match (auto-matcher/sister), re-scored now

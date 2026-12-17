@@ -1,0 +1,5 @@
+005d7990	100.0	0	0	default	pre-matched; verified MATCH
+005df800	100.0	0	0	default	pre-matched; verified MATCH
+005ec500	100.0	0	0	default	pre-matched; verified MATCH
+005ec610	100.0	0	0	default	pre-matched; verified MATCH
+005f2840	100.0	20	3	default	thiscall bool: float arg compared with (double)f24 + double const; operand order matters (f24 expression on the left)

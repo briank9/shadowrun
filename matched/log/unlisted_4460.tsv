@@ -1,0 +1,5 @@
+00483730	100.0	0	0	default	already matched before this batch (00483730_FUN_00483730.cpp)
+00485af0	100.0	0	0	default	already matched before this batch (00485af0_FUN_00485af0.cpp)
+00489800	100.0	0	0	default	new: store then thiscall Inner
+0048a380	100.0	0	0	default	already matched before this batch (0048a380_FUN_0048a380.cpp)
+0048fad0	90.0	0	0	default	partial: stdcall forwarder, arg order ok but edx/ecx arg register differs

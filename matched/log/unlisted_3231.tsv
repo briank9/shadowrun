@@ -1,0 +1,5 @@
+00663580	100.0	0	1	default	already matched by earlier work (verified, not re-timed)
+00669180	100.0	0	2	default	new file; S669_AddA: f20 += d; f18 -= d.
+00669190	100.0	0	2	default	new file; S669_SubA: f20 -= d; f18 += d.
+006691f0	100.0	0	1	default	already matched by earlier work (verified, not re-timed)
+0066b190	100.0	0	2	default	new file; S66_Align8: rounds field +0x14 up to a multiple of 8.

@@ -1,0 +1,5 @@
+0079e800	100.0	0	0	default	pre-existing matched file (check.py 100), not touched
+007a26b0	100.0	0	0	default	pre-existing matched file (check.py 100), not touched
+007a7020	13.6	0	5	default	partial: original does not save this in esi; cl adds push/mov esi; noinline/saved-this variants tried
+007bd860	100.0	0	0	default	pre-existing matched file (check.py 100), not touched
+007be600	100.0	0	0	default	pre-existing matched file (check.py 100), not touched

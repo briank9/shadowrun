@@ -1,0 +1,5 @@
+00b56390	60.0	0	12	default	Havok: out-bool = (a->f0==b->f0 && a->f4==b->f4); original keeps cl=1/0 with out ptr loaded per branch; bool/char/early-return/sink forms all 60% or less
+00b81261	100.0	0	0	default	already matched in an earlier batch (00b81261_FUN_00b81261.cpp); re-verified with check.py, no change
+00b81301	100.0	0	0	default	already matched in an earlier batch (00b81301_FUN_00b81301.cpp); re-verified with check.py, no change
+00b819f3	100.0	0	0	default	already matched in an earlier batch (00b819f3_FUN_00b819f3.cpp); re-verified with check.py, no change
+00b81edd	100.0	0	0	default	already matched in an earlier batch (00b81edd_FUN_00b81edd.cpp); re-verified with check.py, no change

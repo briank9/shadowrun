@@ -1,0 +1,5 @@
+006fb9a0	100.0	0	1	default	new file (int+float copy returning this)
+006fbf90	100.0	0	0	default	already matched by an earlier file (verified with check.py, not re-worked)
+00700740	100.0	0	0	default	already matched by an earlier file (verified with check.py, not re-worked)
+00708a10	100.0	0	0	default	already matched by an earlier file (verified with check.py, not re-worked)
+0070caa0	100.0	0	1	default	copy of sister 00484700 template with level 4 and global g_f1b6f4

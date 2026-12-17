@@ -1,0 +1,5 @@
+0082e410	100.0	0	0	default	already matched in an earlier batch (0082e410_FUN_0082e410.cpp); re-verified with check.py, no change
+0082ea90	100.0	0	0	default	already matched in an earlier batch (0082ea90_FUN_0082ea90.cpp); re-verified with check.py, no change
+0082f1e0	100.0	0	0	default	already matched in an earlier batch (0082f1e0_FUN_0082f1e0.cpp); re-verified with check.py, no change
+0082fe90	100.0	0	0	default	already matched in an earlier batch (0082fe90_FUN_0082fe90.cpp); re-verified with check.py, no change
+00832f30	100.0	0	2	default	ctor: base call out of line, zero field, vptr; intermediate class (Mid32 : Base32, no vptr) holds the zero store before the derived vptr

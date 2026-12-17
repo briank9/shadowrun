@@ -1,0 +1,5 @@
+009de660	100.0	120	12	default	Wwise log10: original inline fldlg2/fyl2x, cl emits call _CIlog10; not matched
+009de880	100.0	0	0	-	already matched in matched/009de880_Wwise_FUN_009de880.cpp, check.py MATCH
+009e0a70	100.0	0	0	-	already matched in matched/009e0a70_Wwise_FUN_009e0a70.cpp, check.py MATCH
+009e0ab0	100.0	0	0	-	already matched in matched/009e0ab0_Wwise_FUN_009e0ab0.cpp, check.py MATCH
+009e0ac0	100.0	0	0	-	already matched in matched/009e0ac0_Wwise_FUN_009e0ac0.cpp, check.py MATCH

@@ -1,0 +1,5 @@
+005609a0	100.0	0	0	default	already matched (untouched); score re-checked
+00564480	100.0	0	0	default	already matched file (gen_clusters F03), status file lacked it
+00574c90	100.0	0	1	default	new from scratch: thiscall data + 28*i
+00578f40	100.0	0	0	default	already matched (untouched); score re-checked
+0057bb20	100.0	0	0	default	already matched (untouched); score re-checked

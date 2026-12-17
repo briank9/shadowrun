@@ -1,0 +1,5 @@
+00429160	100.0	0	2	default	flag-gated globals then cdecl call with 0 (stdcall ret 4)
+00438e30	100.0	0	0	default	already matched before this session (file 00438e30_FUN_00438e30.cpp, check.py MATCH)
+00438e60	100.0	0	0	default	already matched before this session (file 00438e60_FUN_00438e60.cpp, check.py MATCH)
+00439730	100.0	0	0	default	already matched before this session (file 00439730_FUN_00439730.cpp, check.py MATCH)
+00439760	100.0	0	0	default	already matched before this session (file 00439760_FUN_00439760.cpp, check.py MATCH)

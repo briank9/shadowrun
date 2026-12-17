@@ -1,0 +1,5 @@
+004b2660	100.0	20	1	default	float wrapper: (float)fmod(a,b) -> _CIfmod
+004b6890	100.0	0	0	-	already matched in matched/004b6890_FUN_004b6890.cpp, check.py MATCH
+004cc1f0	100.0	0	0	-	already matched in matched/004cc1f0_FUN_004cc1f0.cpp, check.py MATCH
+004d0e90	100.0	30	1	default	return Callee(Imp(global)): cdecl wrapper, stdcall import
+004d13e0	100.0	0	0	-	already matched in matched/004d13e0_FUN_004d13e0.cpp, check.py MATCH

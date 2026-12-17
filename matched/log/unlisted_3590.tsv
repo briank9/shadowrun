@@ -1,0 +1,5 @@
+0070ca30	100.0	0	1	default	two byte clears at +0x1d8/+0x1d9
+00712060	100.0	0	1	default	two byte clears at +0x38c/+0x38d
+007120b0	100.0	0	0	default	already matched in 007120b0_FUN_007120b0.cpp (not touched)
+0071d910	100.0	0	0	default	already matched in 0071d910_FUN_0071d910.cpp (not touched)
+0071d930	100.0	0	1	default	two byte sets to 1, order 0x10d then 0x10c

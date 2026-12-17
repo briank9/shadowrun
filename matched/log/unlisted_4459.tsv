@@ -1,0 +1,5 @@
+00473510	100.0	0	0	default	new: vtable slot 10 call through global, int-returning form
+004752a0	100.0	0	0	default	already matched before this batch (004752a0_FUN_004752a0.cpp)
+00476600	100.0	0	0	default	already matched before this batch (00476600_FUN_00476600.cpp)
+004772b0	100.0	0	0	default	already matched before this batch (004772b0_FUN_004772b0.cpp)
+00481190	100.0	0	0	default	new: stdcall handle call then store

@@ -1,0 +1,5 @@
+00b9706e	100.0	0	0	default	new: SafeFree_Object(this->h), /O1 /Gy
+00b97076	100.0	0	0	default	new: twin of 00b9706e
+00b97726	100.0	0	0	default	new: (byte&7)+1 getter, /O1 /Gy
+00b9785f	100.0	0	0	default	new: twin of 00b9706e
+00b9e3b3	100.0	0	0	default	new: 4-arg thiscall forwarder, call + ret 0x10

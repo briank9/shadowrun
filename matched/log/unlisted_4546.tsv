@@ -1,0 +1,5 @@
+0059e8e0	100.0	0	0	default	already matched (untouched); score re-checked
+005b8cd0	100.0	0	0	default	already matched (untouched); score re-checked
+005b8d30	100.0	0	0	default	already matched (untouched); score re-checked
+005bc3d0	81.0	0	14	default	partial: pad-pointer wrapper (&local, f4, f8) stdcall callee; register choice of f4 (edx in original) unresolved; 81.0 best
+005bc430	81.0	0	1	default	twin of 005bc3d0 (identical bytes); same file content, 81.0

@@ -1,0 +1,5 @@
+00b708b0	100.0	0	0	default	already matched before this session (file 00b708b0_Havok_FUN_00b708b0.cpp, check.py MATCH)
+00b74952	100.0	0	1	default	stdcall helper(this, float) then return this
+00b7689f	100.0	0	0	default	already matched before this session (file 00b7689f_FUN_00b7689f.cpp, check.py MATCH)
+00b76de8	100.0	0	0	default	already matched before this session (file 00b76de8_FUN_00b76de8.cpp, check.py MATCH)
+00b8fd42	39.1	0	9	/O1 /Gy	PARTIAL: idx*12 base+arg thiscall; original pushes arg from memory, loads idx first and uses imul; ours copies this to eax

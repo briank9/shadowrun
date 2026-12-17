@@ -1,0 +1,5 @@
+0079e090	100.0	0	0	default	already matched (untouched); score re-checked
+007a6e30	100.0	0	0	default	already matched (untouched); score re-checked
+007a8c20	100.0	0	1	default	new from scratch: calls Init20 then 20-byte copy (pack 4 struct, movq pairs)
+007c0130	100.0	0	0	default	already matched (untouched); score re-checked
+007d1a80	100.0	0	0	default	already matched (untouched); score re-checked

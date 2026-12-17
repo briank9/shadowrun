@@ -1,0 +1,5 @@
+00526f80	100.0	0	1	default	stride-96 element At(i)
+0052e560	100.0	0	0	default	already matched in 0052e560_FUN_0052e560.cpp (not touched)
+0052e5d0	100.0	0	0	default	already matched in 0052e5d0_FUN_0052e5d0.cpp (not touched)
+00533e00	100.0	0	1	default	stdcall: dtor call on member at +0xc
+0053d500	100.0	0	2	default	SetX returns this (mov eax,ecx)

@@ -1,0 +1,5 @@
+009aef00	100.0	0	0	default	pre-existing match (auto-matcher/sister), re-scored now
+009b1d70	100.0	0	3	default	new: this-0xac tail jmp to thiscall; flag must be volatile unsigned char
+009b2c10	100.0	0	3	default	new: bit test via ternary return ((f & (1<<bit)) ? true : false)
+009b3640	100.0	0	0	default	pre-existing match (auto-matcher/sister), re-scored now
+009b3770	100.0	0	0	default	pre-existing match (auto-matcher/sister), re-scored now

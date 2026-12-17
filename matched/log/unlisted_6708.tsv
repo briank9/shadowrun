@@ -1,0 +1,5 @@
+00743d90	100.0	0	0	default	already matched in 00743d90_FUN_00743d90.cpp (not touched)
+0078c1b0	100.0	0	0	default	already matched in 0078c1b0_FUN_0078c1b0.cpp (not touched)
+007b13e0	22.7	0	50	default	PARTIAL 22.7: copy loop of 16-byte {double,float} elements; original keeps end in esi and edx=src-dst; 9 source shapes + 42 sink variants tried, none better
+007d1900	100.0	0	0	default	already matched in 007d1900_FUN_007d1900.cpp (not touched)
+00811c80	100.0	0	0	default	already matched in 00811c80_FUN_00811c80.cpp (not touched)

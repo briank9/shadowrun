@@ -1,0 +1,5 @@
+00481a00	100.0	0	0	default	already matched by an earlier file (verified with check.py, not re-worked)
+004823c0	100.0	0	0	default	already matched by an earlier file (verified with check.py, not re-worked)
+004826d0	100.0	0	0	default	already matched by an earlier file (verified with check.py, not re-worked)
+00484600	100.0	0	1	default	copy of sister 00484700 template (FUN_00473020 log-slot call, returns this)
+00484620	100.0	0	1	default	copy of sister 00484700 template (FUN_00473020 log-slot call, returns this)

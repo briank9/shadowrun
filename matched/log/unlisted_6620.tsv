@@ -1,0 +1,5 @@
+00900c50	100.0	0	0	default	pre-matched; verified MATCH
+00915080	100.0	0	0	default	pre-matched; verified MATCH
+00915110	100.0	10	1	default	cdecl range loop, stride 0x44 (same family as 005bb720); first try
+00915530	100.0	0	0	default	pre-matched; verified MATCH
+0091df30	100.0	0	0	default	pre-matched; verified MATCH

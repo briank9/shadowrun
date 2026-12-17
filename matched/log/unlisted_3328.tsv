@@ -1,0 +1,5 @@
+00adce50	100.0	0	2	default	new file; Havok_ShortTimes4Plus8: (short)s * 4 + 8.
+00adea00	100.0	0	2	default	new file; Havok_MarkAtOffset: p[this->off] = 0xff.
+00adf7c0	100.0	0	2	default	new file; HkXor3: f8 ^ f4 ^ a.
+00ae1d70	100.0	0	1	default	already matched by earlier work (verified, not re-timed)
+00ae2880	100.0	0	1	/O2 /Gy /EHsc	already matched by earlier work (verified, not re-timed)

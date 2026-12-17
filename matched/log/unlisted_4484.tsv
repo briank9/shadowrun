@@ -1,0 +1,5 @@
+00679360	100.0	0	2	default	new: cached-global init, call 679300 stored to g if -1
+0067a400	100.0	0	2	default	new: thiscall flag +0x13d=1, store arg to +0x140
+0067a5c0	100.0	0	0	default	pre-existing matched file (check.py 100), not touched
+0067b1a0	100.0	0	0	default	pre-existing matched file (check.py 100), not touched
+0067f960	100.0	0	0	default	pre-existing matched file (check.py 100), not touched

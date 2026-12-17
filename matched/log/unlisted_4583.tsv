@@ -1,0 +1,5 @@
+009c8480	100.0	0	0	default	pre-existing match (auto-matcher/sister), re-scored now
+009c8570	100.0	0	0	default	pre-existing match (auto-matcher/sister), re-scored now
+009c8af0	100.0	0	0	default	pre-existing match (auto-matcher/sister), re-scored now
+009cc5e0	90.5	0	8	default	partial: xor/and/store; cl puts result in eax (orig edx); 90.5 best
+009d5290	100.0	0	2	default	new: 3 constant stores, middle one volatile

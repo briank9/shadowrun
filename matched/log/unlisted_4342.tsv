@@ -1,0 +1,5 @@
+007a6130	100.0	0	2	default	new file; Cmp_LessU: returns *a < *b (unsigned), stdcall, two pointer args.
+007a9940	100.0	0	2	default	new file; Flagged_Reset: zeroes the two floats, sets the flag byte to 1, returns this.
+007a9ba0	100.0	0	1	default	already matched by earlier work (verified, not re-timed)
+007a9bc0	100.0	0	1	default	already matched by earlier work (verified, not re-timed)
+007a9d60	100.0	0	1	default	already matched by earlier work (verified, not re-timed)

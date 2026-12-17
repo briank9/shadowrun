@@ -1,0 +1,5 @@
+00ad5500	100.0	0	1	default	new: (x - f_c) * f_1c float return
+00ae0d60	0.0	0	2	default	NOT matched: takes eax and esi as inputs (esi never set in fn); register-ABI, skipped
+00ae1ed0	100.0	0	0	default	pre-existing match (auto-matcher/sister), re-scored now
+00ae33a0	100.0	0	0	default	pre-existing match (auto-matcher/sister), re-scored now
+00ae3af0	100.0	0	0	default	pre-existing match (auto-matcher/sister), re-scored now

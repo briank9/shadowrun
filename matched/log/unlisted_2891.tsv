@@ -1,0 +1,5 @@
+00b80131	100.0	60	2	default	`if (!a) return 0; return *a;` (null path returns the pointer value 0)
+00b80160	100.0	30	1	default	same as 00b80131 on field b
+00b88127	100.0	0	0	-	already matched in matched/00b88127_FUN_00b88127.cpp, check.py MATCH
+00b98b6c	100.0	0	0	-	already matched in matched/00b98b6c_FUN_00b98b6c.cpp, check.py MATCH
+00b99ce6	100.0	200	5	/O1 /Gy	forward member call with memory push: /O1 flags, call then ret

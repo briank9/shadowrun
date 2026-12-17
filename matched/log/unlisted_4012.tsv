@@ -1,0 +1,5 @@
+0051fc30	88.9	0	8		88.9 partial: forwards (&b,c) to stdcall callee; original picks edx for the 2nd temp, ours ecx
+0051fc50	88.9	0	8		88.9 partial: forwards (b,c) to stdcall callee; original picks edx, ours ecx
+0052c5f0	100.0	0	0		pre-existing matched file (automatch/sister); re-verified with check.py
+0052c610	100.0	0	0		pre-existing matched file (automatch/sister); re-verified with check.py
+0052c8d0	100.0	0	0		pre-existing matched file (automatch/sister); re-verified with check.py

@@ -1,0 +1,5 @@
+008a5e10	100.0	0	2	default	Pred3(a,b,c) cdecl then g_mgr->Do(a,b) thiscall; returns bool
+008ac070	100.0	0	0	-	already MATCH (check.py re-run; not written by this batch)
+008ac520	100.0	0	0	-	already MATCH (check.py re-run; not written by this batch)
+008ac8e0	100.0	0	0	-	already MATCH (check.py re-run; not written by this batch)
+008ac9c0	100.0	0	0	-	already MATCH (check.py re-run; not written by this batch)

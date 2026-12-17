@@ -1,0 +1,5 @@
+0054c5a0	100.0	0	0	default	already matched by an earlier file (verified with check.py, not re-worked)
+0054c5c0	100.0	0	0	default	already matched by an earlier file (verified with check.py, not re-worked)
+00551840	100.0	0	0	default	already matched by an earlier file (verified with check.py, not re-worked)
+00551860	100.0	0	1	default	new file (Rec96 element address from data pointer at +0x220)
+00553f10	100.0	0	1	default	new file (calls member 0x4010af with this as arg, returns arg)

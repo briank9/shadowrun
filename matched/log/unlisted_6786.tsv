@@ -1,0 +1,5 @@
+00590c00	100.0	0	0	-	already MATCH (check.py re-run; not written by this batch)
+00591470	100.0	0	0	-	already MATCH (check.py re-run; not written by this batch)
+00591be0	100.0	0	0	-	already MATCH (check.py re-run; not written by this batch)
+00591f40	100.0	0	0	-	already MATCH (check.py re-run; not written by this batch)
+00599d50	100.0	0	2	default	ctor Derived(int): base ctor, vptr, f24=1, f34=0 then f2c=0.0f (store order matters)

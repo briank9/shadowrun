@@ -1,0 +1,5 @@
+009db300	100.0	0	1	default	new: out-param store + field load
+009e10c0	100.0	0	1	default	new: three float zeros via xorps, return this
+00a3c340	100.0	0	0	default	pre-existing match (auto-matcher/sister), re-scored now
+00a3d770	100.0	0	0	default	pre-existing match (auto-matcher/sister), re-scored now
+00a3fd40	100.0	0	0	default	pre-existing match (auto-matcher/sister), re-scored now

@@ -1,0 +1,5 @@
+00547d10	100.0	20	1	default	float wrapper: (float)pow -> _CIpow
+005553b0	100.0	0	0	-	already matched in matched/005553b0_FUN_005553b0.cpp, check.py MATCH
+00555ca0	100.0	30	1	default	thiscall At(i) returns &data[i], 56-byte element
+00556db0	100.0	0	0	-	already matched in matched/00556db0_FUN_00556db0.cpp, check.py MATCH
+00560180	100.0	0	0	-	already matched in matched/00560180_FUN_00560180.cpp, check.py MATCH

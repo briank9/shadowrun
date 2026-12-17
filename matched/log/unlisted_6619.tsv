@@ -1,0 +1,5 @@
+008b78c0	100.0	0	0	default	pre-matched; verified MATCH
+008b78f0	100.0	0	0	default	pre-matched; verified MATCH
+008bbbb0	100.0	0	0	default	pre-matched; verified MATCH
+008c7850	100.0	0	0	default	pre-matched; verified MATCH
+008e6e80	53.5	90	~14	default	thiscall Obj8::Fn(A,B) calling thiscall Inner with 6 stack args; original keeps n in edi and *d in esi, ours the reverse; 12 variants tried, best 53.5

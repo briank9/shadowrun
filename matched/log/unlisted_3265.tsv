@@ -1,0 +1,5 @@
+00888480	100.0	0	1	default	already matched by earlier work (verified, not re-timed)
+00888510	100.0	0	1	default	already matched by earlier work (verified, not re-timed)
+00889740	100.0	0	2	default	new file; S889_Sub_00889740: returns x - field at +0x15c.
+00889850	100.0	0	2	default	new file; S889_Sub_00889850: returns x - field at +0x3d0.
+00889860	100.0	0	2	default	new file; S889_Sub_00889860: returns x - field at +0x3e8.

@@ -1,0 +1,5 @@
+00bcb320	100.0	0	0	default	pre-existing match (auto-matcher/sister), re-scored now
+00bcb340	100.0	0	0	default	pre-existing match (auto-matcher/sister), re-scored now
+00bcc590	100.0	0	0	default	pre-existing match (auto-matcher/sister), re-scored now
+00bcf4d0	100.0	0	1	default	new: stdcall virtual slot 0x48 with (this,a,b)
+00bd3160	100.0	0	1	default	new: field at 0x164 thiscall call, cdecl wrapper

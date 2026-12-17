@@ -1,0 +1,5 @@
+00b98e87	100.0	0	1	default	already matched by earlier work (verified, not re-timed)
+00b98e97	100.0	0	2	/O1 /Gy	new file; Word_Set: copies one dword from *o, returns this.
+00b99bd9	100.0	0	1	/O1 /Gy /EHsc /arch:SSE2	already matched by earlier work (verified, not re-timed)
+00b9ada2	100.0	0	2	/O1 /Gy	new file; Flags_Has1At28: (flags & 1) == 1 with the word at +0x28.
+00b9adce	100.0	0	2	/O1 /Gy	new file; Flags_Has2At28: (flags & 2) == 2 with the word at +0x28.

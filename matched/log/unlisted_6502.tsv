@@ -1,0 +1,5 @@
+0078f170	100.0	0	0	default	already matched (untouched); score re-checked
+00791040	100.0	0	0	default	already matched (untouched); score re-checked
+00791640	100.0	0	0	default	already matched (untouched); score re-checked
+007924a0	100.0	0	0	default	already matched (untouched); score re-checked
+0079d560	65.9	0	6	default	partial: 6-arg stdcall wrapper; a2 preloaded into edx by the original, ours loads a4 first; ~25 decl/arg/type variants did not move it

@@ -1,0 +1,5 @@
+0058ede0	100.0	0	0	default	already matched in an earlier batch (0058ede0_FUN_0058ede0.cpp); re-verified with check.py, no change
+0058ee10	100.0	0	0	default	already matched in an earlier batch (0058ee10_FUN_0058ee10.cpp); re-verified with check.py, no change
+00599f90	100.0	0	2	default	ctor: base Base99 out of line, Mid99 zeroes +0x24/+0x34 before the derived vptr, Obj99 body sets float +0x2c
+005a6920	100.0	0	0	default	already matched in an earlier batch (005a6920_FUN_005a6920.cpp); re-verified with check.py, no change
+005adec0	100.0	0	0	default	already matched in an earlier batch (005adec0_FUN_005adec0.cpp); re-verified with check.py, no change

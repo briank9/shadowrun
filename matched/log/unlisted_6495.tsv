@@ -1,0 +1,5 @@
+005ae160	100.0	0	0	default	already matched in an earlier batch (005ae160_FUN_005ae160.cpp); re-verified with check.py, no change
+005b0110	100.0	0	0	default	already matched in an earlier batch (005b0110_FUN_005b0110.cpp); re-verified with check.py, no change
+005b1260	100.0	0	0	default	already matched in an earlier batch (005b1260_FUN_005b1260.cpp); re-verified with check.py, no change
+005b1450	100.0	0	0	default	already matched in an earlier batch (005b1450_FUN_005b1450.cpp); re-verified with check.py, no change
+005b5010	100.0	0	1	default	linear find over [first,last) returning index

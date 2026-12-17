@@ -1,0 +1,5 @@
+00a58e50	100.0	0	0	default	new: a+b-1 thiscall
+00a58ea0	100.0	0	0	default	new: data+count-1 thiscall
+00a5a730	100.0	0	0	default	new: twin of 00a58ea0
+00a5a780	100.0	0	0	default	new: twin of 00a58ea0
+00a60040	100.0	0	0	default	already matched before this batch (00a60040_Havok_FUN_00a60040.cpp)

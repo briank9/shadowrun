@@ -1,0 +1,5 @@
+00456cf0	100.0	0	1	default	stdcall-free out pair {this, f_c}
+00466350	100.0	0	0	default	already matched in 00466350_FUN_00466350.cpp (not touched)
+00468c60	100.0	0	1	default	RcWStr unshare: if refcount>1 operator= (thiscall call masked)
+00468c90	100.0	0	1	default	same shape as 00468c60, other operator= callee
+00480b00	100.0	0	0	default	already matched in 00480b00_FUN_00480b00.cpp (not touched)

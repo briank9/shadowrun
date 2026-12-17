@@ -1,0 +1,5 @@
+00b89594	100.0	0	1	default	new from scratch: x87 float copy to out ptr, return 0
+00b98ca7	100.0	0	0	default	already matched (untouched); score re-checked
+00b9a62f	100.0	0	1	default	new from scratch: stdcall store of arg to +0x18
+00b9c3ea	100.0	0	2	/O1 /Gy	new from scratch: push [esp+4] needs /O1 /Gy (0xb9 region)
+00ba2c13	100.0	0	0	default	already matched (untouched); score re-checked

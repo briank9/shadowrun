@@ -1,0 +1,5 @@
+00543360	100.0	0	0	default	already matched in an earlier batch (00543360_FUN_00543360.cpp); re-verified with check.py, no change
+00555fa0	100.0	0	0	default	already matched in an earlier batch (00555fa0_FUN_00555fa0.cpp); re-verified with check.py, no change
+0055d2a0	100.0	0	1	default	operator= for 12-byte struct + member operator= (copy a,b,c then m = s.m)
+0055e940	100.0	0	0	default	already matched in an earlier batch (0055e940_FUN_0055e940.cpp); re-verified with check.py, no change
+00589650	100.0	0	0	default	already matched in an earlier batch (00589650_FUN_00589650.cpp); re-verified with check.py, no change

@@ -1,0 +1,5 @@
+005b5040	100.0	0	1	default	new from scratch: find-first-index loop over vector at +0x9c (VecI::Find)
+005cae40	100.0	0	0	default	already matched (untouched); score re-checked
+005cae70	100.0	0	0	default	already matched (untouched); score re-checked
+005d7960	100.0	0	0	default	already matched (untouched); score re-checked
+005dfd00	100.0	0	0	default	already matched (untouched); score re-checked

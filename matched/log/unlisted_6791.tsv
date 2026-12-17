@@ -1,0 +1,5 @@
+005be480	100.0	0	0	-	already MATCH (check.py re-run; not written by this batch)
+005bf720	100.0	0	0	-	already MATCH (check.py re-run; not written by this batch)
+005c1260	34.0	0	6	default	28-byte implicit operator=: original movq only at 0, dword at 8/0xc, fld/fstp at 0x10; tried field wrapper types and user operator= (no gain)
+005c13f0	100.0	0	0	-	already MATCH (check.py re-run; not written by this batch)
+005c25a0	100.0	0	0	-	already MATCH (check.py re-run; not written by this batch)

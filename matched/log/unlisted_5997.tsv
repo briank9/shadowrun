@@ -1,0 +1,5 @@
+008698d0	100.0	0	12	default (thiscall member)	forwarder return Callee(a1,a2,2,a3..a6): `this` stays in ecx so temps use eax/edx; stdcall-free
+0086bd50	100.0	0	0	default	already matched in an earlier batch (0086bd50_FUN_0086bd50.cpp); re-verified with check.py, no change
+0086ebe0	100.0	0	0	default	already matched in an earlier batch (0086ebe0_FUN_0086ebe0.cpp); re-verified with check.py, no change
+00870c40	100.0	0	0	default	already matched in an earlier batch (00870c40_FUN_00870c40.cpp); re-verified with check.py, no change
+00876d30	100.0	0	0	default	already matched in an earlier batch (00876d30_FUN_00876d30.cpp); re-verified with check.py, no change

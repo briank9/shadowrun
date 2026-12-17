@@ -1,0 +1,5 @@
+00bd5b70	100.0	0	0	default	already matched in 00bd5b70_FUN_00bd5b70.cpp (not touched)
+00bd5c90	100.0	0	0	default	already matched in 00bd5c90_FUN_00bd5c90.cpp (not touched)
+00bd5cb0	100.0	0	0	default	already matched in 00bd5cb0_FUN_00bd5cb0.cpp (not touched)
+00bd9a00	100.0	0	2	default	Havok: init -1 pair + tail jmp to stdcall import; needs dummy int param so the tail jmp reuses it
+00bda7b0	100.0	0	1	default	stdcall out-bool = (f30+f1c)==0

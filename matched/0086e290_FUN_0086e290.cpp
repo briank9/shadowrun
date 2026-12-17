@@ -1,0 +1,24 @@
+// STATUS: MATCH
+struct Src {
+    int pad_0;
+    int x;
+};
+struct Out {
+    int a;
+    int b;
+    Out& Set(const Src* p, int v);
+};
+
+// FUNCTION: 0086e290
+Out& Out::Set(const Src* p, int v)
+{
+    *(volatile int*)&a = 0;
+    if (p) {
+        a = p->x;
+        b = v;
+    } else {
+        a = 0;
+        b = v;
+    }
+    return *this;
+}

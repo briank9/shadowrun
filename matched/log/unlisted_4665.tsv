@@ -1,0 +1,5 @@
+00ac15a0	100.0	0	0	default	already matched in 00ac15a0_Havok_FUN_00ac15a0.cpp (not touched)
+00ac1e20	100.0	0	12	default	Havok: returns this (mov eax,ecx survives); from scratch
+00ac8600	100.0	0	0	default	already matched in 00ac8600_Havok_FUN_00ac8600.cpp (not touched)
+00ac8620	100.0	0	0	default	already matched in 00ac8620_Havok_FUN_00ac8620.cpp (not touched)
+00ac8640	100.0	0	0	default	already matched in 00ac8640_Havok_FUN_00ac8640.cpp (not touched)

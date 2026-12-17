@@ -1,0 +1,5 @@
+00435680	100.0	240	4	default	calls matched Wrap_PairStoreInvoke (0x435470) copy: eax=0 arg, ecx=global arg
+00438250	100.0	240	4	default	calls matched Wrap_ClearSetPairInvoke (0x438190) copy: Wrap(h, a1, a2)
+00438790	100.0	0	0	-	already matched in matched/00438790_FUN_00438790.cpp, check.py MATCH
+00442010	100.0	0	0	-	already matched in matched/00442010_FUN_00442010.cpp, check.py MATCH
+004542a0	100.0	0	0	-	already matched in matched/004542a0_FUN_004542a0.cpp, check.py MATCH

@@ -1,0 +1,5 @@
+00a864e0	100.0	120	3	/O2 /Gy	thiscall Fl::Set returns this (mov eax,ecx before fstp); plain void Set gives 9 bytes
+00a88c10	100.0	150	6	/O2 /Gy	byte copy: `char c = v ? v : v; *d = c;` fixes al/cl register choice
+00a8b110	100.0	30	1	/O2 /Gy	thiscall Ic::Set(const int*) copies dword
+00a9fdd0	100.0	0	0	-	already matched in matched/00a9fdd0_Havok_FUN_00a9fdd0.cpp, check.py MATCH
+00aa37e0	100.0	90	2	default	register-arg cdecl wrapper: static noinline + in-file caller gives eax convention

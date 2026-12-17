@@ -1,0 +1,5 @@
+00bd6460	100.0	0	1	default	already matched by earlier work (verified, not re-timed)
+00bd9970	100.0	0	1	default	already matched by earlier work (verified, not re-timed)
+00bda570	100.0	0	1	default	already matched by earlier work (verified, not re-timed)
+00be14c0	100.0	0	2	default	new file; Havok_IndexPtr: base + 0x20 + n * 144 (cdecl).
+00bea2b0	100.0	0	2	/O2 /Gy	new file; Havok_BumpTypeFromBase: f += 2^-23 (double constant), type byte = 14, returns this + 0x20 (one unused arg).
