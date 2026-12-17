@@ -1,0 +1,17 @@
+00bab2f2	100.0	1	1	/O1 /Gy	thiscall exchange: *(&field_1f8) saved then set to 1
+00bb0837	100.0	2	1	/O1 /Gy /Gz	libpng png_destroy_struct: if (p) GameFree(p)
+00408270	100.0	1	1	default	thiscall save this, free call, tail thiscall
+00452c00	100.0	1	1	default	byte at +0x58 == 0 returns 0 else tail base vf07
+0045c790	100.0	90	4	default	__stdcall method stores arg at this+0xc and returns 0
+0045cc00	100.0	20	2	default	T* self = this; vptr + field_04 = 0; return self
+00473380	100.0	25	2	default	if (g) g->Flush() loads global into ecx and tail-jumps
+004a28b0	100.0	1	1	default	stdcall float forward via fld/fstp
+004e5560	100.0	1	1	default	vcall slot 0x100, return result == 0
+004e6260	100.0	2	1	default	stdcall, vcall slot 0x10 on global, ret 4
+004eafc0	100.0	1	1	default	return slots[*key] at this+0x8c
+0050a390	100.0	1	1	default	(field_4c + 2*field_44) * 8
+0050ad10	100.0	1	1	default	vcall slot 0xec, return byte != 0
+00530840	100.0	1	1	default	stdcall fn-ptr at vt+0x30 called as (this, arg)
+0053d0a0	100.0	2	1	default	this+0x160 = p; p+0xc = this
+00562860	100.0	1	1	default	tail vcall slot 0xac on global
+0057ead0	100.0	2	1	default	cdecl helper then tail thiscall on global
