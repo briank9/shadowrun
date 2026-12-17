@@ -1,11 +1,16 @@
-// STATUS: MATCH (gen_clusters: F23)
-// getter: first int of element i of a 0x40-byte element array at +0x16a0.
-struct E { int v[16]; };
-struct X {
-    char pad_0[0x16a0];
-    E e[4];                                            // +0x16a0
+// STATUS: MATCH
+struct Entry {
+    int val;
+    int pad[15];
+};
+
+struct Obj {
+    char pad[0x16a0];
+    Entry arr[1];
     int Get(int i);
 };
 
 // FUNCTION: 00af7c30
-int X::Get(int i) { return e[i].v[0]; }
+int Obj::Get(int i) {
+    return arr[i].val;
+}
