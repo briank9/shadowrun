@@ -1,4 +1,4 @@
-// STATUS: 93.5% real size 347 (TSV 341); else-branch stores capacity before data and the epilogues of the else/early-out paths are not tail-merged in the original
+// STATUS: MATCH (real size 347, TSV 341); ResizeKeep as `if (n != capacity) {...}` block like sister 009753c0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -10,7 +10,7 @@ template<class T> struct Array {
     T* data;
     int capacity;
     __forceinline void ResizeKeep(int n, int keep) {
-        if (n == capacity) return;
+        if (n != capacity) {
         if (n > 0) {
             T* nd = new (g_allocDesc) T[n];
             if (data) {
@@ -24,6 +24,7 @@ template<class T> struct Array {
             data = 0;
         }
         capacity = n;
+        }
     }
 };
 template<class T> struct Vec {

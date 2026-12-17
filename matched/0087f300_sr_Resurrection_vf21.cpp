@@ -1,4 +1,4 @@
-// STATUS: 93.8% only the Make() vcall arg-load vs vptr-load scheduling differs (same dead end as sister 0087f7d0); *(volatile int*)&arg fixes the arg load position but leaves one push late (93.6)
+// STATUS: MATCH
 namespace std {
 class exception {
 public:
@@ -47,11 +47,12 @@ __forceinline Ent* Resolve(HandleEntry* p, unsigned h) {
   return 0;
 }
 
+struct Target;
 struct OrderFormsrEvent {
   virtual void v0(); virtual void v1();
   virtual void Post();
   virtual void v3(); virtual void v4(); virtual void v5();
-  virtual void SetTarget(int t);
+  virtual void SetTarget(int t, Target* a, Target* b, int c, int d, int e, int f, int g, int h);
   char pad_4[0x80];
   int color;                                       // +0x84
   char pad_88[0x78];
@@ -78,7 +79,7 @@ struct Target {
   virtual void v1c(); virtual void v1d(); virtual void v1e(); virtual void v1f();
   virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
   virtual void v24(); virtual void v25();
-  virtual int Make(Target* a, Target* b, int c, int d, int e, int f, int g, int h);   // +0x98
+  virtual int Make();                              // +0x98 (no args: the 8 pushes before it belong to SetTarget, slot 6 = ret 0x24)
   char pad_4[0x5c];
   Ref ref;                                         // +0x60
   char pad_64[0x1c];
@@ -108,7 +109,7 @@ void Resurrection::vf21(int arg) {
     Info* info = p->ref.Get();
     const Mat& m = info->mat;
     OrderFormsrEvent* ev = new OrderFormsrEvent(*team, p->GetKind(), 3, 0, m, 0, 0, Order_Callback);
-    ev->SetTarget(p->Make(p, p, 0, 0, 0, 0, arg, 0));
+    ev->SetTarget(p->Make(), p, p, 0, 0, 0, 0, arg, 0);
     ev->color = p->color;
     ev->Post();
   }

@@ -1,8 +1,8 @@
-// STATUS: 93.3% only the q->pos.x load is scheduled after the g_lvl entry chain (original loads it first)
+// STATUS: MATCH (__declspec(noalias) on FromVec lets the q->pos.x load move above the g_lvl chain)
 struct Vec3 { float x, y, z; };
 struct YawPitch {
   float yaw, pitch, roll;
-  void FromVec(const Vec3* v);   // 0x598270
+  __declspec(noalias) void FromVec(const Vec3* v);   // 0x598270
 };
 struct Sector { int v; Sector(int x) : v(x) {} void Map(const float* a); __forceinline void Set(float a) { Map(&a); } };      // 0x5efc80
 struct Quad { int v; Quad(int x) : v(x) {} void Map(const float* a); __forceinline void Set(float a) { Map(&a); } };        // 0x608c40
