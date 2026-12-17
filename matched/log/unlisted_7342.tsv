@@ -1,0 +1,5 @@
+00470fe0	0.0	0	4	default	scalar deleting dtor (flags byte, ret 4) of a Tree-like class: needs ??_E form (the dtor must be empty with members doing erase+free); best trial 56.2 (ret/flags shape ok), no file kept
+00479560	0.0	0	0	default	same deleting-dtor family as 00470fe0 (erase helper 0x478d00); not attempted beyond 00470fe0
+0049e430	0.0	0	0	default	same deleting-dtor family as 00470fe0 (erase helper 0x49e240); not attempted beyond 00470fe0
+004e4770	0.0	0	0	default	same deleting-dtor family as 00470fe0 (erase helper 0x4e1b40); not attempted beyond 00470fe0
+004b61b0	100.0	0	1	default	cdecl path conversion: _getcwd(name,0x104) when size==0, GlobalAlloc(0,size), MultiByteToWideChar(1,0,...), NUL terminate, return buffer

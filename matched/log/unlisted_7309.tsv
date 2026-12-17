@@ -1,0 +1,5 @@
+00ad07f0	100.0	0	3	default	Pos::Apply(Ctx*, Delta*): int temporaries for word fields, sub-from-memory on the int fields, returns void
+00ba8499	66.2	0	6	default	HRESULT-like flag check: fail block placement and the trailing test polarity differ (partial)
+00bdc9c0	100.0	0	1	/O2 /Gy	Matrix3 transpose copy, twin of 00b41340 (same bytes)
+0044a230	0.0	0	0	n/a	vector-like insert helper calls 0x4485a0 and 0x41f490 with 6 pushes; analysed only, no file
+0044f480	0.0	0	0	n/a	same shape as 0044a230 (callees 0x44ee50, 0x420280); analysed only, no file

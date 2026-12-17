@@ -1,0 +1,5 @@
+00b51080	100.0	40	1	default	Havok pool free-list ctor (template 00aabe10, base 0xb50fd0, head 0x58, Grow(4,0))
+00b81dca	100.0	60	1	/O1 /Gy	XUI property pair getter (sister 00b80dc5, field offsets 0x20/0x24)
+00bda900	100.0	40	1	default	Havok pool free-list ctor (template 00aabe10, head 0x68, Grow(6,0))
+00bdc440	100.0	40	1	default	Havok bump allocator Make(n,x) twin of 00ad0ca0
+00415b70	100.0	300	4	default	zero-init ctor with vptr and global self store; 4-stores pinned with volatile (v1 sink-free)

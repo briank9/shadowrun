@@ -1,0 +1,5 @@
+008c7140	100.0	0	1	default	clone of 008ffce0 (vector _Buy twin)
+008dbb80	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	stdcall allocate 2-arg, elem 112 bytes (imul 0x70), bad_alloc throw; from 0089fa20 template
+008df7b0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	stdcall allocate 1-arg, elem 112 bytes, ret 4
+008f1300	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	stdcall allocate 2-arg, elem 104 bytes (imul 0x68), ret 8
+008f2d30	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	stdcall allocate 1-arg, elem 104 bytes, ret 4

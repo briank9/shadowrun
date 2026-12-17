@@ -1,0 +1,5 @@
+0089fa20	100.0	0	3	/O2 /Gy /EHsc /arch:SSE2 /MD	stdcall 2-arg allocate (shl 5) with throw bad_alloc; from bad_alloc sister 008a0180 + /MD flag
+0089fa70	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2 /MD	same as 0089fa20 with shl 4 (sister 00922900)
+008921e0	100.0	0	1	default	clone of 0051c290 (vector _Buy twin)
+008ac910	100.0	0	1	default	clone of 008ffce0 (vector _Buy twin)
+008bab00	100.0	0	1	default	clone of 0051c290 (vector _Buy twin)

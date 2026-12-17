@@ -1,0 +1,5 @@
+008a1c30	0.0	0	0	n/a	fld/fstp copy of a 0x20-byte struct then call 0x8a1350 with a pushed pointer; analysed only, no file
+008a1c80	0.0	0	0	n/a	movq struct copy and a call to 0x8a1290 with a count (sar 4); vector-insert-like, analysed only, no file
+008a28b0	100.0	0	1	default	sister of 008a2ba0 (Vector::Resize(count) with Entry() by value)
+008a59f0	100.0	0	1	default	Vec Reserve with 24-byte element (limit 0xaaaaaaa)
+008b0710	100.0	0	1	default	sister copy of 00477880 (Obj::Init)

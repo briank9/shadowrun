@@ -1,0 +1,5 @@
+009c1830	100.0	120	1	default	Wwise AkArray::Reserve(n): 4*n malloc from default pool; first compile
+009c6540	100.0	900	10	/O2 /Gy	Wwise x87 Owner::Fn(int, float x, bool): int field mC, volatile bool flag, int bits of float temp passed to sub->Apply; param order is (unused, x, flag)
+00a47af0	92.5	1500	18	/O2 /Gy	partial Havok loop (Tbl count/w4/items): register picks match, original keeps const 1 in edx (mov edx,1) while ours does lea edx,[eax+1] and enters via jmp; 92.5
+00a4d630	88.1	1200	12	default	partial Havok HashTable::Lookup(bool* out, unsigned key) probe (sister 00a4cd00 shape, result via signed setle); original loads out pointer after the cmp, ours before; 88.1
+00a5b000	100.0	600	6	default	Havok Obj::Fn(int a1, bool flag): guard if-free loop with do-while and per-iter byte offset; calls cdecl Havok_Sub_Ext

@@ -1,0 +1,5 @@
+0041a240	100.0	0	2	default	XUI-style CreateInstance factory: derived class over polymorphic base (base ctor out of line, inline vptr), size 0x351a8
+0041a290	100.0	0	1	default	same factory family, size 0x351a0, base ctor 0x415950
+0041a6b0	100.0	0	1	default	same factory family, size 0x4b0, base ctor 0x416250
+0041a700	100.0	0	1	default	same factory family, size 0x4b0, base ctor 0x416250
+0041d180	100.0	0	1	default	same factory family, size 0x4b0, base ctor 0x416250

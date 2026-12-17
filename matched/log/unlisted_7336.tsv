@@ -1,0 +1,5 @@
+008ffd80	100.0	0	1	default	clone of 008ffce0 (vector _Buy twin)
+008ffe20	100.0	0	1	default	clone of 008ffce0 (vector _Buy twin)
+0091f6f0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	stdcall 2-arg allocate, elem 16 bytes (shl 4), from allocate template
+0093f5c0	100.0	0	2	default	GetClampedPair (Object::data at +0x84c, count +0x850) from sister 00888620 with pad fixed
+0093f610	100.0	0	2	default	GetClampedPair, data +0x854 (sister 00888620 pad fixed)

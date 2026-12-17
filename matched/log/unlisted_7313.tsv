@@ -1,0 +1,5 @@
+0057c020	100.0	0	1	default	sister copy of 00477880 (Obj::Init, 5 args, WS addref)
+00586db0	100.0	0	1	default	sister copy of 00477880 (Obj::Init)
+0059f8c0	100.0	0	1	default	sister copy of 00477880 (Obj::Init)
+005bea10	100.0	0	3	default	ctor: three int stores, vptr, 24-byte struct copy (movq x3) via __int64 array, one int
+005f30c0	100.0	0	1	default	Vec Reserve with 40-byte element (limit 0x6666666)

@@ -1,0 +1,5 @@
+00bc8cd0	13.3	0	0		partial 13.3: Vec3Pair copy sister 004fc8b0 not identical
+00401d70	0.0	0	0		not matched: no file (hand attempt not completed)
+00411090	100.0	0	0		partial 98.7: 2-arg allocate overload (ret 8); scratch variant with member-pointer emission reaches 100, file already exists
+004115b0	100.0	0	0		matched file 004115b0_FUN_004115b0.cpp
+00414c60	100.0	0	0		sister 00505850 copy (100%)

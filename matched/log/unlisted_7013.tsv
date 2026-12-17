@@ -1,0 +1,5 @@
+0081f860	84.6	900	9	default	ctor: base ctor 0x5b7f20 (thiscall, at offset 0) then vptr; float const load comes before the vptr store in original, ours after; order/init-list variants tried
+0081fb20	84.6	300	2	default	sister of 0081f860 (second class, same shape)
+008399b0	100.0	300	1	default	std::sort-style wrapper: if (n>1) call 0x839820(first,last,0,0) with 12-byte elements (div by 12 via imul)
+0089ffa0	100.0	600	3	default	16-byte element copy_backward, hidden-pointer It return (user copy ctor), do-while guarded by first!=last; loads first before last
+008a05d0	100.0	120	1	default	sister of 0089ffa0: last loaded first (doform with l = last)

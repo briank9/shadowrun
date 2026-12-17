@@ -1,0 +1,5 @@
+006c1ba0	100.0	0	1	default	Init with 6 args: int stores before the float store, x87 copy of a Vec3 from src, zero at +0x30
+006e8e90	100.0	0	1	default	factory alloc 0x70 + base ctor + vptr + three zeros (decal sister pattern)
+007560d0	100.0	0	1	default	factory alloc 0x20 + base ctor + vptr + zeros and -1 at +0x1c
+007a6930	56.6	0	3	default	float abs-diff compare with out-store of x; ours compares in double (comisd), original comiss
+007c01c0	0.0	0	0	n/a	same family as 0044a230 (vector-like insert helper calls 0x7bfdc0 and 0x41f440); analysed only, no file

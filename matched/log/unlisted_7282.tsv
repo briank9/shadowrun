@@ -1,0 +1,5 @@
+00824210	100.0	300	3	default	ctor_dtor of class R: alloc 0x64, base call, two int stores 1, vptr, zero int
+00834910	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of 00591c10 vector _Buy (E4)
+0085e820	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of 00591c10 vector _Buy (E4)
+007891a0	0.0	0	0		not in function table; no sister found; no file
+007c9c80	0.0	0	0		not in function table; no sister found; no file

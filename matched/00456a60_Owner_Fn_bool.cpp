@@ -1,0 +1,20 @@
+// STATUS: 47.1% - bool member: Test() gate then Target::Do(...) == -1; the original returns through a shared sete tail with eax as the flag; ours uses setne/cmp directly (64 bytes)
+// FUNCTION: 00456a60
+struct Sub34 { bool Test(); };
+struct Target { int Do(Sub34* s, int z); };
+struct Owner {
+  char p0[0x34];
+  Sub34 s;
+  bool Fn(void* arg);
+};
+bool Owner::Fn(void* arg) {
+  bool r = true;
+  if (!s.Test()) {
+    int q = ((Target*)((char*)arg + 0xc))->Do(&s, 0);
+    if (q == -1) r = false;
+    else r = true;
+  } else {
+    r = true;
+  }
+  return !r;
+}

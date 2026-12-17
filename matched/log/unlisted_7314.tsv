@@ -1,0 +1,5 @@
+0062e4b0	0.0	0	0	n/a	arena alloc through a vcall at slot 5 on the arena and a heap import; not attempted beyond analysis, no file
+0062fd50	0.0	0	0	n/a	dispatch on an id (9/10/0x15/0x16) with tail jumps into other functions; analysed only, no file
+0065eaa0	100.0	0	3	/O2 /Gy	strcmp intrinsic on const String& (data at +4, sister of 00537450); same as 00536e50 with a pad field
+006a9570	94.4	0	3	default	Record::Init with memberwise Fields operator=; original stores arg3 at +0xc before arg2 at +0x8 (cl keeps source order)
+006ace30	0.0	0	3	default	struct init with a movq 8-byte copy and a float arg loaded late; best guess 18.3 percent, no file

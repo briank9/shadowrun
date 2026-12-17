@@ -1,0 +1,5 @@
+00497b60	100.0	300	2	default	Command ctor inlined into derived Cmd3(int,int,int): base vptr, refs=1, InterlockedIncrement, derived vptr
+004be6d0	100.0	120	1	default	copy of sister 006fcda0 (Singleton_GetVec4Default)
+004efc70	100.0	120	1	default	copy of sister 00591c10 (vector _Buy)
+004efd10	100.0	120	1	default	copy of sister 00591c10 (vector _Buy)
+00504510	47.1	1200	9	default	partial: Obj ctor with byte offset of inline Sub (this - &sub) via Sub::Init(owner,c); ours swaps a/b registers and orders first stores differently; 47.1

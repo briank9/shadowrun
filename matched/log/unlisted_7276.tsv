@@ -1,0 +1,5 @@
+00583870	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of 00591c10 vector _Buy (GameAlloc, 4-byte E)
+00583910	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of 00591c10 vector _Buy (GameAlloc, 4-byte E)
+00589600	100.0	180	3	/O2 /Gy /EHsc /arch:SSE2 /MD	vector _Buy GameAlloc with 8-byte element E{int a[2]} (lea 8*n, max 0x1fffffff); std::allocator template gave 65.3
+0058dc30	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of 00591c10 vector _Buy (GameAlloc, 4-byte E)
+0058dd10	100.0	180	3	/O2 /Gy /EHsc /arch:SSE2 /MD	vector _Buy GameAlloc with 8-byte element E (same as 00589600)

@@ -1,0 +1,5 @@
+00477880	100.0	0	1	default	ctor-like Init: 3 int stores, WS addref copy, byte stores, returns this
+004b6fe0	100.0	0	1	default	same body as 00477880 (twin)
+0048c2e0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	WS-slot release: free string if rc hits 0, free the node, clear slot
+0048c330	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	twin of 0048c2e0
+004947b0	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2 /MD	WS copy-assign: release old via dst->s, store src string, addref, returns true

@@ -1,0 +1,5 @@
+00a47bd0	97.1	300	8	default	Havok check: every short in list within [0,limit): out ptr reloaded into edx on fail path instead of eax (partial, file kept writable)
+00aa4540	100.0	240	8	default	Havok ref swap: holder field 0x50 release/addref with signed short counters, vcall slot 0
+00aabe10	100.0	240	5	default	Havok pool free-list ctor: base init, stdcall PoolAcquire import, Grow(6,0), count++ before vptr store
+00aae920	100.0	200	4	default	Havok ctor-style Init: base(int), handle pairs, vptr; store order found by sink over volatile stores (512 variants)
+00ab2680	0.0	240	4	default	Havok 16-byte element copy loop (dst/src swapped offsets): best 38.2% with pointer-offset form, not written

@@ -1,0 +1,5 @@
+00482d70	100.0	10	1	default	Vec _Tidy template copy (sister 00928a60)
+00510d20	0.0	300	0	default	vcall-through-slot-4 with 0x804 stack buffer then member call: not attempted in depth, not written
+0052d1a0	100.0	10	1	default	Vec _Tidy template copy (sister 00928a60)
+00531d10	100.0	400	4	default	record init (3 dwords, packed 24-byte struct copy, e24/e25 bytes), returns this
+00540920	100.0	200	2	/O2 /Gy	x87 field copy after base copy call, returns this

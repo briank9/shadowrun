@@ -1,0 +1,5 @@
+00ad0ca0	100.0	200	4	default	Havok bump allocator Make(n,x): import heap acquire, aligned bump, vcall slow path (fast path first)
+00b17770	0.0	300	0	default	Havok byte-stepping sum loop over a pointer-array; not attempted beyond reading asm
+00b1df50	100.0	200	3	default	Havok stdcall helper: node field select (ba8==7) then 4-arg virtual call slot 7
+00b1e310	100.0	20	1	default	Havok bump allocator twin of 00ad0ca0
+00b4ba70	100.0	60	1	default	Havok pool free-list ctor (template 00aabe10, Grow(5,0), head 0x60)

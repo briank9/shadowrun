@@ -1,0 +1,5 @@
+007da7e0	100.0	0	1	default	sister copy of 008ffce0 (vector _Buy), identical bytes
+007dca50	100.0	0	1	default	clone of 007dcc30 (vf 0x18 serialize, same bytes)
+007dcaa0	100.0	0	2	default	from scratch: Stream vf 0x1c transfer x4 (8,4,4,1), returns stream
+007dcbe0	100.0	0	1	default	identical to 007dcaa0 (copy)
+007dcc30	100.0	0	1	default	from scratch: same as 007dcaa0 with vf 0x18 slot

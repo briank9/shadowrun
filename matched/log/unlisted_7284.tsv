@@ -1,0 +1,5 @@
+0089be40	100.0	60	2	default	factory (size 0x78 alloc, base ctor, vptr, 3 field stores); written from scratch
+0089c3d0	100.0	60	2	default	same factory template, other global/vtable/fields
+0089dc30	100.0	90	4	default	Vec reserve(n) returning bool, noreturn throw helper (family template)
+008a59a0	100.0	10	1	default	Vec reserve template copy (sister 0089dc30)
+008af2e0	100.0	10	1	default	Vec reserve template copy (sister 0089dc30)

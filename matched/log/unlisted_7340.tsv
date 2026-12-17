@@ -1,0 +1,5 @@
+00bc6fd0	100.0	0	1	default	clone of 008ffce0 (vector _Buy twin)
+00bcdc20	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	stdcall 2-arg allocate, elem 104 bytes (imul 0x68), bad_alloc throw; from generator
+00bcdff0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	stdcall 1-arg allocate, elem 104 bytes, ret 4
+00bcefb0	100.0	0	1	default	DeviceValueBinding ctor (6 args, base ctor + vptr in asm order); plain init-list ctor matched
+00bd96f0	40.3	0	4	default	Havok TLS free-list pop with refill and MakeObj(1000): branch/register layout differs

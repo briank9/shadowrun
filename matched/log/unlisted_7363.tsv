@@ -1,0 +1,5 @@
+0051b600	100.0	0	0		sister 00846b90 copy (100%)
+0057fd60	100.0	0	0		sister 0057fd10 copy (100%)
+005c0420	0.0	0	0		not matched: no file (hand attempt not completed)
+005c23b0	64.0	0	0		partial 64: Receiver ctor sister 0050b2e0 not identical
+005d3cd0	14.0	0	0		partial 14: Record::operator= sister 005d45a0 not identical

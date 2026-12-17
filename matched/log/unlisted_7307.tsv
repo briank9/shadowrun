@@ -1,0 +1,5 @@
+008a0130	100.0	0	1	default	Blk::Ser: four 4-byte transfers at 0,0xc,4,8 (virtual slot 7)
+008a08f0	100.0	0	3	default	Vec::Reserve 32-byte element, stdcall alloc
+008a0940	100.0	0	2	default	Vec::Reserve 16-byte element
+00923d00	100.0	0	2	default	Vec::Reserve 16-byte element (twin of 008a0940)
+009b2dc0	28.9	0	6	/O2 /Gy	Wwise partial: x87 fsubr operand order and stack slot of the int copy do not match

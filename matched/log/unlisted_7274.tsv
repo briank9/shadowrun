@@ -1,0 +1,5 @@
+00b8191b	17.9	1000	9	/O2 /Gy	partial: stdcall lookup returns object ptr, float store + flag ORs; cl merges the 2nd OR, volatile breaks the imm (60 bytes); 17.9
+00418500	100.0	120	1	default	copy of sister 0044f6b0 (Scene ctor, Data base + vptr 0xf0c974)
+00443fa0	0.0	1500	4	/O2 /Gy /GS-	no file: 0x158-byte local (0x150 copy-ctor'd + trailing {arg3,0}) passed to 0x443a60; best draft 11.8 with a copy ctor, not kept
+00456a60	47.1	900	6	default	partial: bool member Test() gate, then Do(...)==-1; original's shared sete tail with eax flag, ours setne/cmp form (64 bytes); 47.1
+0048b440	100.0	300	2	default	Havok: release two global interface ptrs via __stdcall virtual slots (8,2 then 2)

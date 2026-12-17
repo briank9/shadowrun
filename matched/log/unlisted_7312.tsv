@@ -1,0 +1,5 @@
+00505dd0	100.0	0	2	default	Vec::Reserve 12-byte element (twin of 008a0940 with stride 12, limit 0x15555555)
+00536e50	100.0	0	4	/O2 /Gy	strcmp intrinsic on const String& (data at +0) with bool < 0; the loop form did not match
+00544620	100.0	0	2	default	call 577a00, then flags&0x300 test + helper Test + vcall slot 21 on sys; sys loaded before the call
+0056fe20	100.0	0	1	default	sister of 00885a50 (decal manager ctor_dtor): alloc 0x50, base ctor, vptr, three zero stores
+00574dd0	100.0	0	1	default	memberwise struct copy (2 floats, 2 ints, 5 shorts) returning this

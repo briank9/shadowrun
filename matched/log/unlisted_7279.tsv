@@ -1,0 +1,5 @@
+005c8ed0	100.0	120	2	/O2 /Gy /EHsc /arch:SSE2 /MD	vector _Buy with 8-byte element E{int a[2]} (sister 00591c10 with E8); 97.1 at E4
+005c8f70	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of 00591c10 vector _Buy (E4)
+005f6d10	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of 00591c10 vector _Buy (E4)
+005f8570	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of 00591c10 vector _Buy (E4)
+00602ba0	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of 00591c10 vector _Buy (E4)

@@ -1,0 +1,5 @@
+0046cf70	100.0	0	0		sister 00846b90 copy (100%)
+004e04e0	100.0	0	0		sister 00846b90 copy (100%)
+004f3020	100.0	0	0		sister 00846b90 copy (100%)
+004f5980	0.0	0	0		not matched: no file (hand attempt not completed)
+00504e80	100.0	0	0		partial 98.7: 2-arg GameAlloc::allocate overload (ret 8), 1-arg body copied; 2-arg variant hits 100 in scratch but file already exists

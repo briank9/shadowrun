@@ -1,0 +1,5 @@
+00ab6840	100.0	120	3	default	Havok holder set with refcount-style short counters (sister 00aa4540 template, field 0x18)
+00aba050	0.0	400	3	/O2 /Gy	Havok x87 ctor with 0.01f base field; store/constant scheduling (fldz before vptr) not matched, best 26.5% not written
+00abf1e0	100.0	60	2	default	Havok ctor-style Init(int) (template 00aae920)
+00ac1740	100.0	90	3	default	Havok ctor-style Init(int), fields at 0x90 (template 00aae920)
+00ac69d0	100.0	120	2	default	Havok byte-flag update (add/xor/test on 0x13d..0x13f)

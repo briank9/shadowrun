@@ -1,0 +1,5 @@
+004264c0	100.0	10	1	default	Vec _Tidy template copy (sister 00928a60)
+004265e0	100.0	10	1	default	Vec _Tidy template copy (sister 00928a60)
+00453a20	100.0	200	4	default	bit-6 flag compare, goto-shaped (single return 0 block); twin 00453c80
+00453c80	100.0	60	1	default	twin of 00453a20 with ja (p > q) test
+00482b50	100.0	10	1	default	Vec _Tidy template copy (sister 00928a60)

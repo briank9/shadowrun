@@ -1,0 +1,5 @@
+00a662e0	38.9	1200	12	/O2 /Gy	partial Havok D::ctor(int flag): base stores + vptr then flag/float-global branch and ic=4; original shares one tail, ours duplicates the return path (90 bytes); 38.9
+00a78890	77.6	900	8	/O2 /Gy	partial Havok D2::ctor(int,int*,int,int): Base stores in asm order, vptr, then cdecl init of sub at +0x14 with *p+0x20; arg p register/scheduling differs; 77.6
+00af0820	100.0	300	2	/O2 /Gy	Havok Copy10 operator= (8 floats via x87 fld/fstp + 2 ints), returns *this
+00af4370	100.0	900	5	default	Havok: calls cdecl helper(p+0xc,a3,a4), size = (2*(a+b+4c+2)+0x1b) rounded to 16 added to base; zeroes out[2]. Needs unsigned t = 2*(s+2) then t+0x1b (other shapes fold into one lea)
+00b6c260	100.0	1500	14	/O2 /Gy	Havok ZS::Reset: 20 zero stores in asm order; _ReadWriteBarrier after the byte/int stores pins the order that cl otherwise reshuffles

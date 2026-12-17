@@ -1,0 +1,5 @@
+004ced90	100.0	0	9	default	Blk::Init returns this: float copy via x87, extern const constant loaded before b store, _ReadWriteBarrier before last store
+004df0e0	100.0	0	1	default	sister copy of 00477880 (Obj::Init)
+004df130	100.0	0	1	default	sister copy of 00477880 (Obj::Init)
+00504300	100.0	0	3	default	zero-fill of 9 float fields with one zero local and K hoisted into a local
+004e4300	0.0	0	0	n/a	map-style lookup: calls 0x4de170 (find-like, out ref) then 0x4e3c90 erase; no file, analysed only
