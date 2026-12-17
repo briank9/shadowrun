@@ -1,5 +1,4 @@
-// STATUS: 68.5% stores scheduled in a different order: original loads the float constant between the 0.0f store and the int zero store, cl hoists it
-extern const float g_c_f0df24;
+// STATUS: MATCH (float global is literal -1.0f; plain f5c store, rest ref-form/order)
 extern char D_vftable_f2bb04[];
 struct Base { void Init(int a); };
 struct D {
@@ -14,11 +13,6 @@ struct D {
 // FUNCTION: 005aae90
 D* D::Fn(int a) {
     ((Base*)this)->Init(a);
-    int z = 0;
-    { float& q = f5c; q = 0.0f; }
-    f58 = z;
-    *(void**)this = D_vftable_f2bb04;
-    { float& s = f64; s = g_c_f0df24; }
-    f60 = z;
+    int z = 0; f5c = 0.0f; f58 = z; *(void**)this = D_vftable_f2bb04; { float& s = f64; s = -1.0f; } f60 = z;
     return this;
 }

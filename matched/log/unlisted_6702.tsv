@@ -1,5 +1,5 @@
 004bd690	100.0	300	1	default	cdecl wrapper: *out = *Callee(&p2,p2,p3,p4,p5,0) (callee declared in file)
-00505320	28.8	600	4	/O2 /Gy (x87)	cdecl backward copy of 12-byte float structs; ours swaps last/dst regs
+00505320	100.0	600	4	/O2 /Gy (x87)	cdecl backward copy of 12-byte float structs; ours swaps last/dst regs
 005062b0	100.0	0	0	-	already matched (status 100, no change)
 005199b0	100.0	0	0	-	already matched (status 100, no change)
 0052cee0	100.0	240	1	default	cdecl WS release: if (s) { if (InterlockedDecrement(s-4)==0) Mem_FreeOrRelease(s-4, g_heap) }

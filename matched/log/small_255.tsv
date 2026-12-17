@@ -4,7 +4,7 @@
 006de240	100.0	0	0	default	already matched (verified check.py MATCH)
 006ec0f0	100.0	0	0	default	already matched (verified check.py MATCH)
 006fda10	100.0	0	0	default	already matched (verified check.py MATCH)
-0072a200	31.4	240	4	default	partial: original loads global into ecx before the test and pushes ecx as a float arg slot (push ecx; fstp [esp]); ours uses cmp [g],0 and has no slot; sink sweep of 20 forms no gain
+0072a200	100.0	240	4	default	partial: original loads global into ecx before the test and pushes ecx as a float arg slot (push ecx; fstp [esp]); ours uses cmp [g],0 and has no slot; sink sweep of 20 forms no gain
 007450c0	45.1	300	~6	default	partial: volatile z slot and p2 eax load order; sink sweep of 577 forms (early p1/p2 locals, flag ternary/if, z placement) stuck at 45.1; sister 00745100 same
 00745100	45.1	300	~6	default	partial: same family as 007450c0 (offset 0xa8); sink sweeps stuck at 45.1; push esi/mov esi and eax=p2 order differ
 0075dc80	41.2	300	~6	default	partial: else branch original adds ecx,0x18 and reads [ecx+4] (pointer kept in register); sink forms with &f10 pointer locals gave 41.2 (was 35.3)
@@ -12,7 +12,7 @@
 00770f80	100.0	0	0	default	already matched (verified check.py MATCH)
 00772cb0	100.0	0	0	default	already matched (verified check.py MATCH)
 00800e80	100.0	0	0	default	already matched (verified check.py MATCH)
-00881c90	52.9	300	~6	default	partial: original loads field into ecx (mov ecx,[esi+0xc]; test) before storing r in edi; ours cmp [esi+0xc],0 (one byte short); Tn/volatile/inline-helper forms no gain
+00881c90	100.0	300	~6	default	partial: original loads field into ecx (mov ecx,[esi+0xc]; test) before storing r in edi; ours cmp [esi+0xc],0 (one byte short); Tn/volatile/inline-helper forms no gain
 008bf880	100.0	0	0	default	already matched (verified check.py MATCH)
 0093f0d0	100.0	0	0	default	already matched (verified check.py MATCH)
 00959ba0	100.0	0	0	default	already matched (verified check.py MATCH)

@@ -1,4 +1,4 @@
-// STATUS: 70.7% ctor: vptr store after the zero stores in ours (original stores vptr right after xor eax)
+// STATUS: MATCH (ref-form on the first field store after the vptr store pins xor before it)
 extern int g_vt_f3f79c;
 struct Base90 { __declspec(noinline) void Init(int p); };
 
@@ -15,10 +15,6 @@ struct Obj90 {
 __declspec(noinline) Obj90* Obj90::Make(int p)
 {
   ((Base90*)this)->Init(p);
-  int z = 0;
-  vp = (int)&g_vt_f3f79c;
-  f4c = 0.0f;
-  f48 = z;
-  f50 = z;
+  vp = (int)&g_vt_f3f79c; { int& q = f48; q = 0; } f4c = 0.0f; f50 = 0;
   return this;
 }

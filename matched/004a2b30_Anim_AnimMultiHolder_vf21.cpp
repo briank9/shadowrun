@@ -1,4 +1,4 @@
-// STATUS: 85.7% last diff is the early-return low-byte clear (original xor al,al; ours and eax,0xffffff00)
+// STATUS: MATCH (bool return (xor al,al) with a bool virtual callee)
 // FLAGS: /O2 /Gy
 struct Child {
   virtual void __stdcall S0();
@@ -14,7 +14,7 @@ struct Child {
   virtual void __stdcall S10();
   virtual void __stdcall S11();
   virtual void __stdcall S12();
-  virtual unsigned int Slot13(float a, unsigned int b);
+  virtual bool Slot13(float a, unsigned int b);
 };
 
 struct SlotEntry {
@@ -28,15 +28,15 @@ struct AnimMultiHolder {
   char byte_25;                  // +0x25
   char pad_26[2];
   int child_index_28;            // +0x28
-  unsigned int vf21(float a, unsigned int b, char c);
+  bool vf21(float a, unsigned int b, char c);
 };
 
 // FUNCTION: 004a2b30
-unsigned int AnimMultiHolder::vf21(float a, unsigned int b, char c) {
+bool AnimMultiHolder::vf21(float a, unsigned int b, char c) {
   unsigned int idx = child_index_28;
   byte_25 = 1;
   if ((int)idx < 0 || c != 0) {
-    return idx & 0xffffff00u;
+    return false;
   }
   SlotEntry* s = ((SlotEntry**)((char*)this + 8))[idx];
   Child* o = s->obj;

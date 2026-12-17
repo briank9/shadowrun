@@ -1,8 +1,8 @@
-// STATUS: 39.2% frame and call targets match; original loads param_2 into ecx and tests it, ours compares memory directly
+// STATUS: MATCH (callee is a thiscall member on the looked-up handle (ecx = h))
 // FLAGS: /O1 /Oy- /Gy
 // FUNCTION: 00b7712c
 int __stdcall Resource_GetByHandle(int h, int* out);
-void __stdcall FwdTypeTwo(int v);
+struct Res7712 { void FwdTypeTwo(int v); };
 
 int __stdcall Prop_ClampAndFormatTag2(int param_1, int param_2, int* param_3) {
     int ret;
@@ -11,7 +11,7 @@ int __stdcall Prop_ClampAndFormatTag2(int param_1, int param_2, int* param_3) {
     if (h == 0 || *param_3 != 2) {
         ret = 0x80070057;
     } else {
-        FwdTypeTwo(param_3[1]);
+        ((Res7712*)h)->FwdTypeTwo(param_3[1]);
         ret = 0;
     }
     return ret;

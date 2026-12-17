@@ -1,5 +1,5 @@
-// STATUS: 96.4% original keeps link (p->+0x28) in ecx and this is dead; ours reuses eax for link
-// FLAGS: /O1 /Gy
+// STATUS: MATCH (FLAGS /O2 /Gy instead of /O1 (no /arch:SSE2))
+// FLAGS: /O2 /Gy
 // Obj_SetFlagAndClearBuf
 struct Buf4 { float f[4]; };
 struct Link { char pad_0[0x1c]; Buf4* buf_1c; };

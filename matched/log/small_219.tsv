@@ -8,7 +8,7 @@
 008c8010	100.0	0	0	default	already matched (verified check.py MATCH)
 008d0630	53.5	200	~6	default	partial: original keeps shr/and/cmp on the flag word and loads g before the jne; compiler folds to and 0x6000/cmp 0x2000; 18 forms (raw/us/uint, g top/after, nested/mode) no gain
 008db510	100.0	0	0	default	already matched (verified check.py MATCH)
-008ea3a0	86.0	120	~4	default	partial: original zeroes eax before the vptr store (xor; mov [esi],vt); ours stores vptr first; member-init / body-store / zero-local forms no gain
+008ea3a0	100.0	120	~4	default	partial: original zeroes eax before the vptr store (xor; mov [esi],vt); ours stores vptr first; member-init / body-store / zero-local forms no gain
 008ef310	100.0	0	0	default	already matched (verified check.py MATCH)
 00915190	100.0	0	0	default	already matched (verified check.py MATCH)
 00924fa0	100.0	0	0	default	already matched (verified check.py MATCH)

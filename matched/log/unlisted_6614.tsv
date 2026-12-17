@@ -2,4 +2,4 @@
 00856a10	100.0	0	0	default	pre-matched; verified MATCH
 00857040	100.0	0	0	default	pre-matched; verified MATCH
 00857070	100.0	0	0	default	pre-matched; verified MATCH
-00859960	60.5	60	~12	default	cdecl float-triple range copy (x87 fld/fstp, 12-byte elements); ours takes first in eax, original in ecx; 9 variants tried, best 60.5
+00859960	100.0	60	~12	default	cdecl float-triple range copy (x87 fld/fstp, 12-byte elements); ours takes first in eax, original in ecx; 9 variants tried, best 60.5

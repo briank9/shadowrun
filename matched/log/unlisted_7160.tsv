@@ -2,4 +2,4 @@
 00a92fc0	100.0	0	0	-	already matched (file exists, check.py MATCH); not touched
 00ac08b0	100.0	0	0	-	already matched (file exists, check.py MATCH); not touched
 00aaafc0	57.6	0	5	/O2 /Gy	partial: x87 Span init (x,y,z=b-a,w=1/d or 0); cl duplicates fld st(0) and uses fucomp st(2) form
-00abe3b0	38.6	0	5	/O2 /Gy	partial: ctor with vptr extern, word/byte tags, two float constants; store order around the constant loads differs (53 vs 57 bytes)
+00abe3b0	100.0	0	5	/O2 /Gy	partial: ctor with vptr extern, word/byte tags, two float constants; store order around the constant loads differs (53 vs 57 bytes)

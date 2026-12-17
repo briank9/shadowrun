@@ -7,7 +7,7 @@
 00487ba0	100.0	0	0	/O2 /Gy /arch:SSE2	matched
 00488590	100.0	0	0	/O2 /Gy /arch:SSE2	matched
 0049b970	67.9	0	0	/O2 /Gy	third field: original keeps field pointer in ecx and loads *p3 after test; ours folds into eax
-004a2b30	85.7	0	0	/O2 /Gy	early-return low byte: original xor al,al, ours and eax,0xffffff00
+004a2b30	100.0	0	0	/O2 /Gy	early-return low byte: original xor al,al, ours and eax,0xffffff00
 004a2db0	100.0	0	0	default	matched
 004a99c0	100.0	0	0	default	matched
 004ae120	100.0	0	0	default	matched

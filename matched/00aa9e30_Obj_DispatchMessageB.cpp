@@ -1,4 +1,4 @@
-// STATUS: 87.0% original tail-jumps (add esp,8; jmp) into UnregisterChild, which pops the caller's int arg; ours calls then returns
+// STATUS: MATCH (UnregisterChild(p) takes the int arg (tail jmp); record local scoped inside the if)
 // FUNCTION: 00aa9e30
 struct TypedRecord {
     char type;
@@ -15,16 +15,16 @@ struct DispatchObj {
     char pad_7c[4];
     int field80;
     void DispatchMessageB(int p);
-    void UnregisterChild();
+    void UnregisterChild(int p);
 };
 
 void DispatchObj::DispatchMessageB(int p) {
-    TypedRecord r;
     if (field80 != 0) {
+        TypedRecord r;
         r.type = 0xb;
         r.value = p;
         sink->AppendTypedRecord(&r);
     } else {
-        UnregisterChild();
+        UnregisterChild(p);
     }
 }

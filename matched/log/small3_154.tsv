@@ -15,6 +15,6 @@
 00ab5d50	100.0	25	1	default	same template as 00a6d990 with stride 0x50
 00ac9dc0	100.0	0	0	already matched	already matched
 00ad4e90	100.0	50	3	default	E12* return with count increment after address (variant v1)
-00ae87d0	89.1	120	4	default	frame is sub 0x0c (original sub 0x18); helper object location not reproduced
+00ae87d0	100.0	120	4	default	frame is sub 0x0c (original sub 0x18); helper object location not reproduced
 00b7894f	100.0	70	3	/O1 /Gy	returns this; free callee for second call (no ecx reload); extern vtable symbol
 00b7ebae	100.0	30	1	/O1 /Gy	stdcall loop, 0x44 stride

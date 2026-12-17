@@ -15,5 +15,5 @@
 00bb220c	100.0	40	3	/O1 /Gy	memcpy 256 bytes via #pragma intrinsic gives rep movsd
 00bb6f4c	100.0	150	7	/O1 /Gy	register-ABI static (eax=this, ecx=tbl) + caller in file; p2 as int then (short); tbl read before f18=0
 00412450	100.0	60	3	/O2 /Gy /EHsc /arch:SSE2	virtual scalar dtor: vptr, ~string, base dtor call, flag free; base has virtual dtor (no extra vfptr field)
-00412620	88.2	150	7	/O2 /Gy	ctor: vtable/zero-byte store order not reproduced (xor cl hoisted above first vptr store)
+00412620	100.0	150	7	/O2 /Gy	ctor: vtable/zero-byte store order not reproduced (xor cl hoisted above first vptr store)
 00416c00	100.0	35	1	/O2 /Gy	stdcall dtor: vptr, flag store, member clear, free

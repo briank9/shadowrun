@@ -17,4 +17,4 @@
 00732580	100.0	40	1	default	ctor: base ctor call, byte/int zero stores, vptr extern, two float 1.0 stores, returns this
 006fb7b0	100.0	60	3	default	thiscall void(unsigned), CS enter/leave, push via __forceinline by-value wrapper (copy-to-local adds a frame slot)
 007522d0	100.0	25	1	default	thiscall void, base member call, bool flag, global Query object via extern, int store at +0x148
-007b0350	36.2	40	5	default	partial: original keeps zero return in a callee-saved reg across calls; compiler rematerialises it
+007b0350	100.0	40	5	default	partial: original keeps zero return in a callee-saved reg across calls; compiler rematerialises it

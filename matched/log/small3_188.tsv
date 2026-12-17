@@ -8,7 +8,7 @@
 00b36070	100.0	40	1	default	same family as 00b28a50, void thiscall
 00b73d85	0.0	60	0	-	not attempted: esi used without save (register-ABI helper), ebp frame
 00b74a59	0.0	60	0	-	not attempted: eax/ebx register ABI with x87 float stores
-00b76ecb	46.3	300	4	/O1 /Gy	obj out-param compared from memory; original loads it into ecx first
+00b76ecb	100.0	300	4	/O1 /Gy	obj out-param compared from memory; original loads it into ecx first
 00b8085c	100.0	200	3	/O1 /Gy	global handle clear: countdown pointer loop, noninline tail-less call
 00b81691	23.9	400	5	/O2 /Gy /Oy-	XUI propagate: frame ok; global push order and return path differ
 00b81704	100.0	60	1	/O1 /Gy	Xui set flag: or/and 8 on field 0xec

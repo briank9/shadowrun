@@ -1,4 +1,4 @@
-// STATUS: 50.0% (ctor store order; vptr placement and zero-register stores differ)
+// STATUS: MATCH (init stores flag,f44,f4c,f48 with ref-form on flag and f44)
 struct Src2 { char pad_0[0x48]; unsigned f48; unsigned f4c; unsigned f50; };
 struct Dst2 {
     virtual void VF();
@@ -12,10 +12,7 @@ struct Dst2 {
 // FUNCTION: 00667160
 Dst2::Dst2(const Src2* s)
 {
-    flag = 0;
-    f48 = 0;
-    f4c = 0x80000000;
-    f44 = 0x80000000;
+    { unsigned char& q = flag; q = 0; } { unsigned& q = f44; q = 0x80000000; } f48 = 0; f4c = 0x80000000;
     f44 = s->f50;
     f48 = s->f48;
     f4c = s->f4c;

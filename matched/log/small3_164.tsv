@@ -7,7 +7,7 @@
 004a3d40	10.2	90	3	/O2 /Oy- /Gy	Anim vf14 (float, slot 18): same frame difference as vf0B
 004b8580	3.3	60	1	default	Stream_WriteOwnerPointer: twin of Serialize_WriteSizeWord (+4 field), same frame difference
 0052f4a0	100.0	60	2	default	Array_FindByIdBits: do-while form with count loaded first
-00546280	32.7	150	4	default	Table_SetEntryIfValid: global loaded into eax by ours, into edx by original
+00546280	100.0	150	4	default	Table_SetEntryIfValid: global loaded into eax by ours, into edx by original
 00546dd0	100.0	60	2	default	Singleton_InitZeroPair: function-local static Pair with float ctor (SSE, default flags)
 00548100	100.0	40	1	default	Obj_GetIndexedValue
 00559d50	100.0	150	4	default	Obj::Delete (noinline member taking flags, ret 4); a real ??_G needs the vtable emitted, the member form matched

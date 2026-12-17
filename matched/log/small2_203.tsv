@@ -6,7 +6,7 @@
 0098af60	100.0	0	0	default	already matched (check.py MATCH, untimed)
 00b73d85	57.4	0	0	default	partial, untouched this session (57.4, 53 vs 54 bytes)
 00b74a59	18.5	0	0	default	partial, untouched this session (18.5); needs eax/ebx register-ABI helper
-00b76ecb	46.3	0	5	default	partial: obj null test ecx vs memory cmp; early-null, ifnz, volatile and ternary forms no gain
+00b76ecb	100.0	0	5	default	partial: obj null test ecx vs memory cmp; early-null, ifnz, volatile and ternary forms no gain
 00b773e6	100.0	0	0	default	already matched (check.py MATCH, untimed)
 00b8085c	100.0	0	0	default	already matched (check.py MATCH, untimed)
 00b81691	100.0	0	0	default	MATCH after this session: early return on null instead of r local

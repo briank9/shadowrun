@@ -11,7 +11,7 @@
 0060c190	95.2	64	13	default	thiscall, struct ptr at +8; only the base/index operand order of the two stores differs
 00633a50	95.2	55	10	default	bool return; ours test eax,eax vs original test al,al on the byte
 00658140	100.0	40	1	default	matched; tail jmp to member GameSearch_ClearResults, vslot 9 call
-0065fe70	73.8	35	8	default	returns this (mov eax,esi); store order of the 3 fields differs, tried 5 orders
+0065fe70	100.0	35	8	default	returns this (mov eax,esi); store order of the 3 fields differs, tried 5 orders
 00660bd0	21.4	38	14	/O1 /Gy	loop over 4 slots, counter/ptr shapes tried; original keeps top test (jae) and ptr+0xd68
 00667ba0	100.0	10	1	default	matched; list walk with cmove into found
 0066bf40	64.3	39	9	default	vsnprintf_s wrapper; string/field load order differs

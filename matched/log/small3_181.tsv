@@ -17,4 +17,4 @@
 00487ba0	100.0	27	6	/O2 /Gy /arch:SSE2	thiscall recursive-ish loop; needs /arch:SSE2 in FLAGS (dropping it gives x87)
 00488590	100.0	18	3	/O2 /Gy /arch:SSE2	cdecl float args; fabs via andpd mask; comparison written as m <= b
 0049b970	67.9	15	6	/O2 /Gy	stdcall; null-check per field; third field pointer register choice differs
-004a2b30	85.7	31	6	/O2 /Gy	thiscall float+uint+char; virtual slot 13 stdcall-style; xor al,al early return unresolved
+004a2b30	100.0	31	6	/O2 /Gy	thiscall float+uint+char; virtual slot 13 stdcall-style; xor al,al early return unresolved

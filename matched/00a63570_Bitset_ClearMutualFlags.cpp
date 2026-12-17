@@ -1,4 +1,4 @@
-// STATUS: 11.3% original keeps this in eax (mov eax,ecx before the 2nd arg load); ours uses ecx/edx directly
+// STATUS: MATCH (declare i = 0 before the p pointer (ecx freed by mov eax,ecx first))
 struct Bitset {
   char pad_0[0x34];
   unsigned words[32];                                  // +0x34
@@ -7,8 +7,8 @@ struct Bitset {
 
 // FUNCTION: 00a63570
 void Bitset::ClearMutualFlags(unsigned a, unsigned b) {
-  unsigned* p = (unsigned*)((char*)this + 0x34);
   int i = 0;
+  unsigned* p = (unsigned*)((char*)this + 0x34);
   do {
     unsigned bit = 1u << i;
     if (a & bit) *p &= ~b;

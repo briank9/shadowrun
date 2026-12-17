@@ -1,4 +1,4 @@
-// STATUS: 73.8% return this and the Flag_ClearByte call match; the store order differs (original: 448, 44c, 452 from one zero reg; compiler emits 452 before 44c)
+// STATUS: MATCH (store order 448,44c,452 with ref-form on the last store)
 struct FlagSub {
     void Flag_ClearByte(void);
 };
@@ -13,8 +13,6 @@ struct RangeObj {
 // FUNCTION: 0065fe70
 RangeObj* RangeObj::ResetRangeFields(void) {
     ((FlagSub*)((char*)this + 0x410))->Flag_ClearByte();
-    f448 = 0;
-    f452 = 0;
-    f44c = (int)0x80000000;
+    f448 = 0; f44c = (int)0x80000000; { char& q = f452; q = 0; }
     return this;
 }

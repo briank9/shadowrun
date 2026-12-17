@@ -17,4 +17,4 @@
 00ba7e11	100.0	0	1	/O1 /Gy	doubly linked unlink, head at +0xd4, flag byte at +0x28
 00b77946	52.4	0	4	/O1 /Oy- /Gy	frame ok, h/p3 register swap (h in eax in original); same family as 00b767d8
 00b9a68b	40.0	0	4	/O1 /Gy	struct S7 float fields; original keeps 2 fst temps in frame; partial
-00b76e8f	30.0	0	3	/O1 /Gy	Vec3 struct copies (movsd x3) match shape; this kept in eax in original and reinit of temp before 2nd copy; partial
+00b76e8f	100.0	0	3	/O1 /Gy	Vec3 struct copies (movsd x3) match shape; this kept in eax in original and reinit of temp before 2nd copy; partial

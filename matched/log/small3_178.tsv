@@ -1,4 +1,4 @@
-0047b200	88.5	78	4	/O2 /Gy /EHsc /arch:SSE2 (default)	load order: ours loads owned ptr before push edi/flags
+0047b200	100.0	78	4	/O2 /Gy /EHsc /arch:SSE2 (default)	load order: ours loads owned ptr before push edi/flags
 0047c290	100.0	83	9	/O2 /Gy /EHsc /arch:SSE2 (default)	virtual deleting dtor: base dtor out of line (call to 0x475c10), derived dtor __forceinline, operator delete via Mem_FreeOrRelease
 0048cd70	100.0	20	2	/O2 /Gy /EHsc /arch:SSE2 (default)	thiscall helper CheckLen(int) pass-through (ecx kept), then loop zeroing 8-byte pairs
 0048ce60	100.0	35	3	/O2 /Gy /EHsc /arch:SSE2 (default)	byte-offset loop (off += 16) with data reloaded each iteration; keep=n
@@ -14,7 +14,7 @@
 0055cbf0	100.0	70	4	/O2 /Gy /EHsc /arch:SSE2 (default)	thiscall; null-to-zero written into the parameter itself (keeps value in eax)
 0058a560	75.0	120	5	/O2 /Gy /EHsc /arch:SSE2 (default)	partial: stdcall Serialize + cdecl WString + vslot7 Write; this/ar register roles swapped
 00590e90	100.0	40	1	/O2 /Gy /EHsc /arch:SSE2 (default)	virtual slots via vtable array casts (global slot 25, tail call slot 120)
-005ad940	63.5	150	6	/O2 /Gy /EHsc (no /arch:SSE2)	x87 fld/fstp copies of 3 floats + int dword; last/out register roles swapped
+005ad940	100.0	150	6	/O2 /Gy /EHsc (no /arch:SSE2)	x87 fld/fstp copies of 3 floats + int dword; last/out register roles swapped
 005c0cf0	100.0	40	1	/O2 /Gy /EHsc /arch:SSE2 (default)	stdcall registry lookup, thiscall flag getter, virtual slot 15 with the found object
 004a2000	100.0	24	3	/O2 /Gy /EHsc /arch:SSE2 (default)	virtual Vf10 with item array; needed 4-byte pad after vptr (items at +8)
 00490940	0.0	0	0	-	skipped: the write+check command was refused by the permission classifier; not retried. A draft file matched/00490940_Generic_TriggeredThread_vf00.cpp exists from that command, unverified (status NN.N%)

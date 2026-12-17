@@ -1,4 +1,5 @@
-// STATUS: 34.0% (table search; loop shape matched, register choice for t/count differs)
+// STATUS: MATCH (FLAGS /O1 /Gy (library region))
+// FLAGS: /O1 /Gy
 struct Elem { int a; unsigned key; int b[2]; };
 struct Table { char pad0[0x24]; Elem* items; int count; };
 // FUNCTION: 00b7de45

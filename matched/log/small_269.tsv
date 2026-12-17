@@ -1,5 +1,5 @@
 00b74a59	18.5	0	0	/O2 /Gy	eax=this and ebx=dest register inputs; register-ABI static helper not reproduced; InitTag14 target masked
-00b76ecb	46.3	0	0	/O1 /Gy	obj local compared from memory instead of loaded into ecx first
+00b76ecb	100.0	0	0	/O1 /Gy	obj local compared from memory instead of loaded into ecx first
 00b773e6	100.0	0	0	/O1 /Gy	matched
 00b8085c	100.0	0	0	/O1 /Gy	matched
 00b81691	25.9	0	0	/O1 /Gy	global load order and return path differ

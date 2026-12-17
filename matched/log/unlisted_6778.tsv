@@ -1,4 +1,4 @@
-0048ab50	97.9	900	10	default	partial: thiscall set; cl emits sub eax,ebx instead of cmp (roles fixed); file written at 97.9
+0048ab50	100.0	900	10	default	partial: thiscall set; cl emits sub eax,ebx instead of cmp (roles fixed); file written at 97.9
 004934b0	100.0	300	3	default	cdecl import call + vcall slot 7 (cast-free); branch: r==0 returns o first
 004a2a40	100.0	5	0	default	already matched (existing file)
 004d1bd0	100.0	5	0	default	already matched (existing file)

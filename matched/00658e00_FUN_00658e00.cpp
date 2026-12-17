@@ -1,4 +1,4 @@
-// STATUS: 13.0% zero stores are immediates in ours; original keeps a zero register (xor ecx,ecx) across the stores
+// STATUS: MATCH (m24 stored through the node pointer (a+0x20) keeps zero in a register)
 // Two 16-byte list nodes in-line after a pointer slot; head at +4, second node at +0x14; returns this.
 struct Node16 { unsigned st; char pad_4[4]; Node16* p8; Node16* pc; };
 struct Tree58 {
@@ -19,7 +19,7 @@ Tree58* Tree58::Init() {
     b->st = 0x80000000;
     b->p8 = 0;
     b->pc = a;
-    m24 = 0;
+    *(void**)((char*)a + 0x20) = 0;
     m0 = 0;
     return this;
 }

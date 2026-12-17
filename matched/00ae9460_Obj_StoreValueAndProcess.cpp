@@ -1,6 +1,5 @@
-// STATUS: 52.4% register/order differs (original loads p->f20 late in edx-based code, ours keeps this in ecx); add esp 0x10 vs 0x8 unexplained
+// STATUS: MATCH (callee is a thiscall member on this (ecx kept))
 // FUNCTION: 00ae9460
-void __cdecl Havok_ProcessOpcodeStream(int* buf, int v);
 
 struct Src {
     char pad_0[0x20];
@@ -10,6 +9,7 @@ struct Src {
 struct Obj {
     int value;
     void Obj_StoreValueAndProcess(Src* p, int v);
+    void Havok_ProcessOpcodeStream(int* buf, int v);
 };
 
 void Obj::Obj_StoreValueAndProcess(Src* p, int v)

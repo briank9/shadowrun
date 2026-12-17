@@ -1,4 +1,5 @@
-// STATUS: 83.0% zero-store placement: cl hoists xor ecx before the first byte store (original stores f0 first)
+// STATUS: MATCH (ref-form on all four leading stores pins f0 before xor; 0xf0cc38 is an address (extern symbol))
+extern char g_f0cc38;
 struct C63a6796 {
   unsigned char f0;
   char p1[0xb];
@@ -18,8 +19,8 @@ struct C63a6796 {
 };
 // FUNCTION: 0063a170
 C63a6796& C63a6796::Init(int a, int b) {
-  f0 = 1; f0c = 0; f10 = 0; f18 = 0;
-  { int& r = f14; r = 0xf0cc38; }
+  { unsigned char& q = f0; q = 1; } { unsigned char& q = f0c; q = 0; } { int& q = f10; q = 0; } { unsigned char& q = f18; q = 0; }
+  { int& r = f14; r = (int)&g_f0cc38; }
   f58 = 1; f62 = 1; f74 = b; f78 = a;
   return *this;
 }

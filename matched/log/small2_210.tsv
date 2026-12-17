@@ -10,7 +10,7 @@
 00671b90	25.0	n/a	0	default	not source: fnstcw/fldcw control-word guard needs __asm; partial kept unchanged
 00675940	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
 00689970	100.0	n/a	0	default	already matched (file STATUS MATCH; status.tsv value 10.7 was stale); check.py 100 this session
-00690420	69.6	n/a	0	default	partial kept unchanged: vptr store is a literal 0xf3bd5c in the original (not masked, not reproducible); xor edx hoist differs
+00690420	100.0	n/a	0	default	partial kept unchanged: vptr store is a literal 0xf3bd5c in the original (not masked, not reproducible); xor edx hoist differs
 006b9f90	100.0	n/a	0	default	already matched (prior work); check.py 100 this session
 0070cae0	71.4	n/a	3	default	barrier in both return paths (9 variants sunk); 60.3 before; remaining diff is the literal-compare bytes
 007145e0	100.0	n/a	0	default	already matched (prior work); check.py 100 this session

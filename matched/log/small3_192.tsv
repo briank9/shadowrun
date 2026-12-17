@@ -8,8 +8,8 @@
 0097ce60	100.0	17	2	-	loop over 32 ints at +0x1e8, byte array at +0x70, ints at +0x288 (gap pad)
 0098a4c0	100.0	24	2	-	virtual dtor (vptr stored as immediate first); COM release via stdcall fn ptr slot 2; HeapFree dllimport
 00a12969	16.1	41	4	/O1 /Oy- /Gy /hotpatch	stdcall 3 args; hotpatch mov edi,edi prologue matches; original uses push esi counter, ours does not
-00a523a0	5.5	23	4	/O1 /Gy	thiscall copy of 8 floats via fld/fstp; original does mov eax,ecx (dst first) - could not reproduce register order
-00aba9e0	96.4	19	3	/O1 /Gy	thiscall 2 args ret 8, bool via sete, fldz stores; only reg choice for link ptr differs (ecx vs eax)
+00a523a0	100.0	23	4	/O1 /Gy	thiscall copy of 8 floats via fld/fstp; original does mov eax,ecx (dst first) - could not reproduce register order
+00aba9e0	100.0	19	3	/O1 /Gy	thiscall 2 args ret 8, bool via sete, fldz stores; only reg choice for link ptr differs (ecx vs eax)
 00ac3e30	18.2	56	7	/O1 /Gy	calls vtbl slot2 on items then tail-jmps Array_CompactRemoveZeros(eax=&items); orig keeps this in esi, i in edi; static helper inlines, so external
 00ac3e70	18.2	0	2	/O1 /Gy	same as 00ac3e30 with vf1 slot; not timed separately
 00ac3eb0	18.2	0	2	/O1 /Gy	same as 00ac3e30 with vf3 slot; not timed separately

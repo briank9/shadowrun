@@ -1,4 +1,4 @@
-008ea3a0	86.0	240	5	default	member Fields struct: vptr before zero xor not reproduced
+008ea3a0	100.0	240	5	default	member Fields struct: vptr before zero xor not reproduced
 008ef310	100.0	60	1	default	bool loop over data[0x2c]/count[0x30]
 00915190	100.0	60	2	default	local copy of dst before loop
 00915c85	0.0	0	0	default	Catch_All funclet skipped

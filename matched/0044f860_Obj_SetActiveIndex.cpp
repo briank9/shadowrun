@@ -1,4 +1,4 @@
-// STATUS: 83.6% only the load position of [this+4] differs (edx after a/b in original)
+// STATUS: MATCH (x = x ? x : x on m_xui loads it at the join before the pushes)
 void __stdcall Xui_Propagate(int a, int b, int c, int d, int e, int f);
 struct Obj {
   int pad_0;
@@ -22,7 +22,8 @@ void Obj::SetActiveIndex(int idx) {
     if (idx <= m_index) goto done;
     a = m_68; b = m_6c;
   }
-  Xui_Propagate(m_xui, a, a, b, 0, 0);
+  int x = m_xui; x = x ? x : x;
+  Xui_Propagate(x, a, a, b, 0, 0);
 done:
   m_index = idx;
 }

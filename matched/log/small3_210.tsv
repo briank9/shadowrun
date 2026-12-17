@@ -13,8 +13,8 @@
 00a94ca0	96.7	400	3	-	count-1 loop over 4-byte entries; out pointer register differs (ecx vs eax on exit)
 00919bd0	71.7	500	8	-	call on sub-object at +0x138; compound null/second test layout still differs in final load
 00aa00e0	23.3	600	6	-	TLS + pool free + tail call; masked count multiply order and ecx/esi register choice differ
-00ae0050	88.3	400	4	-	Buffer push 0x0A; buffer pointer lea scheduled before cap load (original adds 0x1c after the load)
-00ae0090	88.3	120	1	-	same as 00ae0050 with 0x0B and flag at +0x17
+00ae0050	100.0	400	4	-	Buffer push 0x0A; buffer pointer lea scheduled before cap load (original adds 0x1c after the load)
+00ae0090	100.0	120	1	-	same as 00ae0050 with 0x0B and flag at +0x17
 008fb410	100.0	60	1	-	six dword copy into this+0x548
 00af42b0	82.5	600	4	-	cdecl remove-by-short-key; base ptr vs t in esi differs
 00b0d7c0	0.0	0	0	-	real size >179 (TSV 60); large float switch fn, not attempted

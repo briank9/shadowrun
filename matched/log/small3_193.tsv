@@ -9,7 +9,7 @@
 00bb24e1	100.0	20	1	/O1 /Gy	recursive stdcall release, dec/jne form
 00bb3dd0	100.0	15	1	/O1 /Gy	double constant as decimal literal (exact repr of 0x3fdd1758e0000000)
 00bc0b60	100.0	0	0	-	already MATCH in repo (w_memmove_s, another file)
-00bcbea0	45.5	42	4	/O1 /Gy	thiscall vcall slot4 via fn cast: orig keeps param in eax + call eax; ours call [eax+0x10]
+00bcbea0	100.0	42	4	/O1 /Gy	thiscall vcall slot4 via fn cast: orig keeps param in eax + call eax; ours call [eax+0x10]
 00bd3ad0	18.2	83	4	default	SSE2 float default stores; store/load order of the 0.2 and 1.0 constants differs
 004493c0	0.0	60	1	-	Vec::_Move-like: n=(x-x) folded shape, source not recovered; not matched
 00b992f1	100.0	25	1	/O1 /Gy	CS at this+0x10 (member array), thiscall table lookup, InterlockedIncrement dllimport

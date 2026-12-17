@@ -1,4 +1,4 @@
-// STATUS: 70.5% ctor: zero-reg store before vptr store (original xor eax first); all-volatile stores
+// STATUS: MATCH (plain stores, f28=-1 before f38; ref-form on f1c and f34 pins xor before vptr)
 extern int g_vt_f5bb44;
 
 struct Base8c {
@@ -24,14 +24,5 @@ struct Obj8c {
 __declspec(noinline) Obj8c::Obj8c(int p)
 {
   ((Base8c*)this)->Init(p);
-  *(volatile int*)&vp = (int)&g_vt_f5bb44;
-  *(volatile int*)&f1c = 0;
-  *(volatile int*)&f20 = 5;
-  *(volatile int*)&f34 = 0;
-  *(volatile unsigned char*)&b24 = 0;
-  *(volatile unsigned char*)&b25 = 0;
-  *(volatile unsigned char*)&b30 = 0;
-  *(volatile int*)&f38 = 0;
-  *(volatile int*)&f28 = -1;
-  *(volatile int*)&f2c = -1;
+  vp = (int)&g_vt_f5bb44; { int& q = f1c; q = 0; } f20 = 5; { int& q = f34; q = 0; } b24 = 0; b25 = 0; b30 = 0; f28 = -1; f38 = 0; f2c = -1;
 }

@@ -11,10 +11,10 @@
 00984a90	100.0	19	2	default	ret 8 means a second (unused) stack arg
 0098a1c0	0.0	0	0	default	skipped: Ghidra 45 bytes is only an SEH prologue (__SEH_prolog4 + handler body), not a stub
 00a4de70	17.4	45	5	default	cdecl; sbb/sbb return form and al/ecx register choice not reproduced
-00a59040	64.4	31	5	default	thiscall member; count/index register order after the store differs (lea vs add ecx,1)
-00a5a930	64.4	18	3	default	same near-miss as 00a59040 (lea ecx,[eax+1] vs add ecx,1 after imul)
-00ac0710	64.4	17	4	default	same near-miss family (shl 5 variant of Vec34 pattern)
+00a59040	100.0	31	5	default	thiscall member; count/index register order after the store differs (lea vs add ecx,1)
+00a5a930	100.0	18	3	default	same near-miss as 00a59040 (lea ecx,[eax+1] vs add ecx,1 after imul)
+00ac0710	100.0	17	4	default	same near-miss family (shl 5 variant of Vec34 pattern)
 00ae8800	0.0	0	0	default	skipped: aligned ebp frame (and esp,-16) forwarding 5 args incl. float through a stack struct passed by lea ecx; needs a struct-arg model not attempted
 00b500e0	100.0	16	1	default	thiscall with 2 args; this+8 member call; cdecl fn-ptr callback
-00b5d8a0	64.4	11	2	default	same near-miss family as 00a59040 (pointer-form count did not change it)
+00b5d8a0	100.0	11	2	default	same near-miss family as 00a59040 (pointer-form count did not change it)
 00b754b7	100.0	28	4	/O1 /Gy	stdcall; struct copy of 8 dwords = rep movsd under /O1, then dst->v[0]=0x20

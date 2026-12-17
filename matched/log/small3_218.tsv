@@ -5,7 +5,7 @@
 00940150	100.0	11	2	-	matched first try (member fn, thiscall no args)
 00a49e10	100.0	19	2	-	matched: cast fn-ptr call via __thiscall typedef, TLS imports dllimport
 00a4c4a0	100.0	20	2	-	real size 65 (TSV 62); chain walk with ret 4 member
-00a63570	11.3	23	3	-	stuck: original copies this to eax before loading arg2; pointer-local variants gave same 11.3
+00a63570	100.0	23	3	-	stuck: original copies this to eax before loading arg2; pointer-local variants gave same 11.3
 00ac0ad0	100.0	16	3	-	matched: float copies via local dest pointer, tail call to member
 00b59e80	100.0	16	2	-	matched: cast vtable slot call (eax), args pushed in natural order
 00b7728b	100.0	10	2	/O1 /Oy- /Gy	matched: stdcall with address-taken handle param

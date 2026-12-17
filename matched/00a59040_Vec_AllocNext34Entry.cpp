@@ -1,4 +1,4 @@
-// STATUS: 64.4% (grow call matches; the index/count register use after the store differs)
+// STATUS: MATCH (r = count*K + data computed before count++)
 void Buffer_GrowDoubleCopy(void* self, int elemSize);
 
 struct Vec34 {
@@ -14,7 +14,7 @@ int Vec34::AllocNext34Entry()
     if (count == (int)(cap & 0x3fffffffU)) {
         Buffer_GrowDoubleCopy(this, 0x34);
     }
-    int i = count;
+    int r = count * 0x34 + data;
     count++;
-    return i * 0x34 + data;
+    return r;
 }

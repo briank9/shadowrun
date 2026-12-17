@@ -1,4 +1,4 @@
-006b9a90	70.7	600	9	default	Partial: ctor-like with base call; vptr store lands after zero stores in ours (original: vptr right after xor eax); tried stores orderings and volatile
+006b9a90	100.0	600	9	default	Partial: ctor-like with base call; vptr store lands after zero stores in ours (original: vptr right after xor eax); tried stores orderings and volatile
 006bacc0	20.3	600	9	default	Partial: float clamp [0,c] with extern const float; original shares one store tail, comiss without double; ours compares via double or branches
 006f6860	100.0	0	0	default	already MATCH (existing file, checked)
 00714810	100.0	0	0	default	already MATCH (existing file, checked)

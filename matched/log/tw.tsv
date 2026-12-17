@@ -6721,11 +6721,11 @@
 00ab61c0	100.0	2	1	/O2 /Gy /EHsc	tw loose twin of 00aaf0f0 (plain) consts 2
 00ab3e30	100.0	2	1	/O2 /Gy /EHsc	tw loose twin of 00aaf0f0 (plain) consts 2
 00ab6890	100.0	2	1	/O2 /Gy /EHsc	tw loose twin of 00ab4090 (plain) consts 2
-00ac0710	0.0	0	0	default	tw loose twin of 00a51b50 (const not literal in template) consts 2
+00ac0710	100.0	0	0	default	tw loose twin of 00a51b50 (const not literal in template) consts 2
 00ac0910	100.0	2	1	/O2 /Gy /EHsc	tw loose twin of 00aaf0f0 (plain) consts 2
 00abadc0	100.0	2	1	/O2 /Gy /EHsc	tw loose twin of 00ab4090 (plain) consts 2
 00abb4b0	100.0	2	1	/O2 /Gy /EHsc	tw loose twin of 00aaf0f0 (plain) consts 2
-00b5d8a0	0.0	0	0	default	tw loose twin of 00a51b50 (const not literal in template) consts 2
+00b5d8a0	100.0	0	0	default	tw loose twin of 00a51b50 (const not literal in template) consts 2
 008bf880	0.0	0	0	default	tw loose twin of 004a2af0 (const not literal in template) consts 3
 00914ed0	92.0	1	1	default	tw loose twin of 00482380 (plain) consts 3
 00aa5cf0	0.0	0	0	default	tw loose twin of 0061a750 (const not literal in template) consts 3

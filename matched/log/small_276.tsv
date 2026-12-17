@@ -1,6 +1,6 @@
 00675940	100.0	0	0	default	already MATCH; verified with check.py
 00689970	100.0	300	8	default	vp3: volatile read of p3 as the 3rd call arg reproduces the original load order; file set to MATCH (was 10.7)
-00690420	69.6	300	12	default	unchanged: ctor store order (init-list/body/volatile a4 orders) and literal vtable store tried, none beat 69.6; zero register hoisted before global store
+00690420	100.0	300	12	default	unchanged: ctor store order (init-list/body/volatile a4 orders) and literal vtable store tried, none beat 69.6; zero register hoisted before global store
 006b9f90	100.0	0	0	default	already MATCH; verified with check.py
 0070cae0	60.3	300	6	default	improved from 46.4%: _ReadWriteBarrier (intrin.h) after the cmp chain keeps a separate tail; dead cmp of last key not reproduced
 007145e0	100.0	0	0	default	already MATCH; verified with check.py

@@ -1,5 +1,5 @@
 00aa0050	100.0	1	0	default	pre-existing match, verified now
-00add9e0	86.9	600	14	default	PARTIAL: table copy + u16 move; original schedules the (r-0x40) load before the +0x14 add, ours schedules the add first. Barrier (needs intrin.h) and store-order variants did not move it
+00add9e0	100.0	600	14	default	PARTIAL: table copy + u16 move; original schedules the (r-0x40) load before the +0x14 add, ours schedules the add first. Barrier (needs intrin.h) and store-order variants did not move it
 00b26040	100.0	1	0	default	pre-existing match, verified now
 00b32e60	100.0	1	0	default	pre-existing match, verified now
 00b4fce0	100.0	1	0	default	pre-existing match, verified now

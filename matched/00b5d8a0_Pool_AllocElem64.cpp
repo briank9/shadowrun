@@ -1,4 +1,4 @@
-// STATUS: 64.4% (grow call matches; the index/count register use after the store differs)
+// STATUS: MATCH (r = count*K + data computed before count++)
 void Buffer_GrowDoubleCopy(void* self, int elemSize);
 
 struct Pool64 {
@@ -14,8 +14,7 @@ int Pool64::AllocElem64()
     if (count == (int)(cap & 0x3fffffffU)) {
         Buffer_GrowDoubleCopy(this, 0x40);
     }
-    int* pc = &count;
-    int i = *pc;
-    *pc = i + 1;
-    return i * 0x40 + data;
+    int r = count * 0x40 + data;
+    count++;
+    return r;
 }

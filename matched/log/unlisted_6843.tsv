@@ -1,5 +1,5 @@
 004094c0	100.0	240	6		memcpy shift with pointer p=ar; store f0 first via ref form
 00424780	100.0	60	1		from scratch: reset of 3 fields with Mem_FreeOrRelease
-00429130	43.8	300	8		Obj::Fn(bool): call arg/store scheduling differs (orig pushes 1,4 then stores DAT_11b6405 inside arg1)
+00429130	100.0	300	8		Obj::Fn(bool): call arg/store scheduling differs (orig pushes 1,4 then stores DAT_11b6405 inside arg1)
 00438cd0	100.0	0	0		existing matched file (w_memmove_s sister), verified check.py
 00438d00	100.0	0	0		existing matched file (w_memmove_s sister), verified check.py

@@ -1,4 +1,4 @@
-// STATUS: 32.6% after 11 compiles: original reloads count (mov eax,[ecx+0x550]) after the add and before mov eax,0; no source spelling of the decrement reproduced it
+// STATUS: MATCH (volatile re-read of count after the decrement)
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 struct CSOwner {
   char pad_0[0x520];
@@ -12,7 +12,7 @@ struct CSOwner {
 // FUNCTION: 005d1f20
 void CSOwner::w_LeaveCriticalSection() {
   count = count - 1;
-  if (count == 0) {
+  if (*(volatile int*)&count == 0) {
     field554 = 0;
   }
   flag558 = 0;

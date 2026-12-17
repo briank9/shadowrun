@@ -1,4 +1,4 @@
-// STATUS: 36.2% original keeps a zero in edi across the calls (xor edi,edi before the first call, mov eax,edi at the end); ours rematerialises the 0 as xor eax at the return
+// STATUS: MATCH (single exit: r = s->Get() assigned in the if, one return r)
 struct Slot {
   unsigned int GetSlotField0x438();
 };
@@ -17,11 +17,8 @@ struct Chain {
 unsigned int Chain::GetSlotField0x438() {
   unsigned int r = 0;
   if (GetCurrentPtr() != 0) {
-    Handle* h = GetCurrentPtr();
-    Slot* s = h->Lookup();
-    if (s != 0) {
-      return s->GetSlotField0x438();
-    }
+    Slot* s = GetCurrentPtr()->Lookup();
+    if (s != 0) r = s->GetSlotField0x438();
   }
   return r;
 }

@@ -1,4 +1,4 @@
-// STATUS: 88.3% the inner pointer is copied to a register too late (lea of the buffer before the cap load)
+// STATUS: MATCH (Buffer* b = &inner->buf taken first, cap read through b)
 struct Buffer {
   int* data;
   int count;
@@ -18,10 +18,8 @@ struct Writer {
 };
 // FUNCTION: 00ae0050
 void Writer::PushOpcode0x0A() {
-  Stream2* s = inner;
-  unsigned cap = s->buf.cap;
-  Buffer* b = &s->buf;
-  if (b->count == (int)(cap & 0x3fffffff))
+  Buffer* b = &inner->buf;
+  if (b->count == (int)(b->cap & 0x3fffffff))
     Buffer_GrowDoubleCopy(b, 4);
   b->data[b->count] = 10;
   b->count = b->count + 1;

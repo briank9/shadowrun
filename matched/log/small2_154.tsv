@@ -1,4 +1,4 @@
-008ea3a0	86.0	240	4	default	xor-before-vptr store order not reproduced by member/volatile/body variants; kept file (86%)
+008ea3a0	100.0	240	4	default	xor-before-vptr store order not reproduced by member/volatile/body variants; kept file (86%)
 008ef310	100.0	0	0	default	already matched (file on disk)
 00915190	100.0	0	0	default	already matched (file on disk)
 00915c85	0.0	0	0	-	SEH catch funclet (Catch_All), not source: no file written

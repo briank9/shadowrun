@@ -1,5 +1,5 @@
 00655260	100.0	5	1	-	already matched, verified
 00655290	100.0	5	1	-	already matched, verified
 00658d00	100.0	5	1	-	already matched, verified
-00658e00	13.0	600	11	-	ctor of two 16-byte nodes + returns this; original keeps zero in xor ecx register, ours stores immediates (54 vs 42 bytes); not solved
+00658e00	100.0	600	11	-	ctor of two 16-byte nodes + returns this; original keeps zero in xor ecx register, ours stores immediates (54 vs 42 bytes); not solved
 0065bbf0	100.0	240	1	-	list walk calling thiscall Add(node->val) on this from ecx

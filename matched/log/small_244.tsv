@@ -17,4 +17,4 @@
 004a3d40	10.2	60	2	/O2 /Oy- /Gy	partial: same frame as vf0B; the swap edit does not apply (different source text), not retried further
 004b8580	3.3	60	2	default	partial: same push-built array frame as 0046df80; sister variants not separately retried
 0052f4a0	100.0	0	0	default	already matched (verified check.py MATCH)
-00546280	63.3	300	10	default	partial: table pointer loaded before the null test (tfirst) 32.7 -> 63.3 (kept); the v-in-eax vs edx choice remains; 2nd-round variants no gain
+00546280	100.0	300	10	default	partial: table pointer loaded before the null test (tfirst) 32.7 -> 63.3 (kept); the v-in-eax vs edx choice remains; 2nd-round variants no gain

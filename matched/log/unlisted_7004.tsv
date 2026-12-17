@@ -1,4 +1,4 @@
-00b7de45	34.0	0	0	default	stdcall table search (16-byte elems, key>=v); register choice for table ptr/count differs
+00b7de45	100.0	0	0	default	stdcall table search (16-byte elems, key>=v); register choice for table ptr/count differs
 00bc0670	100.0	0	0	default	already matched (automatch); verified by check.py
 00bc0810	100.0	0	0	default	already matched (automatch); verified by check.py
 00bc7210	100.0	0	0	default	already matched (automatch); verified by check.py

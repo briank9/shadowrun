@@ -1,7 +1,7 @@
-// STATUS: 31.4% original keeps this in esi and loads the global into ecx before the test (ours does cmp [g],0 first); a float arg slot is reserved with push ecx
+// STATUS: MATCH (global is an object: callee is a thiscall member on it)
 
-void __stdcall Audio_SetStateIfEnabled(const wchar_t* name, const wchar_t* value);
-extern int g_audioEnabled;
+struct Audio72 { void Audio_SetStateIfEnabled(const wchar_t* name, const wchar_t* value); };
+extern Audio72* g_audioEnabled;
 
 struct NodeSub {
     void Node_SetNegatedAndReset(float v);
@@ -15,9 +15,9 @@ struct srMultipassCamera {
 
 // FUNCTION: 0072a200
 void srMultipassCamera::vf2E(float p) {
-    int a = g_audioEnabled;
+    Audio72* a = g_audioEnabled;
     if (a != 0) {
-        Audio_SetStateIfEnabled(L"life", L"alive");
+        a->Audio_SetStateIfEnabled(L"life", L"alive");
     }
     NodeSub* n = &node;
     n->Node_SetNegatedAndReset(p);

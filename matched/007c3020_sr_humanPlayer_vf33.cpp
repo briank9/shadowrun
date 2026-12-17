@@ -1,6 +1,6 @@
-// STATUS: 66.7% global null test emitted as cmp [g],0 (original loads g into ecx and tests ecx; 1 byte short)
-extern int g_01959e38;
-void __stdcall Scene_CullIfAvailable(void* p);
+// STATUS: MATCH (global is an object: callee is a thiscall member on it (mov ecx,[g]; test ecx,ecx))
+struct Scene7c { void Scene_CullIfAvailable(void* p); };
+extern Scene7c* g_01959e38;
 struct srPlayer {
     void vf33();
 };
@@ -35,7 +35,7 @@ void humanPlayer::vf33() {
     if (f555 == 0 && f554 != 0) {
         char c = v19();
         if (c == 0 && g_01959e38 != 0) {
-            Scene_CullIfAvailable(this);
+            g_01959e38->Scene_CullIfAvailable(this);
             f555 = 1;
         }
     }

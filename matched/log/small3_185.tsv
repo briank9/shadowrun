@@ -9,7 +9,7 @@
 00bb223e	100.0	60	3	/O1 /Gy	memcpy intrinsic -> rep movsd; result var form
 00bbb6a0	100.0	70	4	/O2 /Gy (default)	import calls; local void* for event handle needed; /O1 gave 75.5
 00bd9a20	100.0	60	3	/O2 /Gy (default)	loop: sub/test form needs /O2 not /O1
-0042f7c0	44.4	150	6	/O2 /Gy (default)	bad_alloc size arg in eax; sz local/flags did not fix
+0042f7c0	100.0	150	6	/O2 /Gy (default)	bad_alloc size arg in eax; sz local/flags did not fix
 004397c0	100.0	40	1	/O2 /Gy (default)	flag bytes in base at 0x26; cast this to next base
 0043a3b0	100.0	60	2	/O2 /Gy (default)	struct return: temp copied to second local before return (NRVO off)
 00488070	100.0	30	1	/O2 /Gy (default)	plain globals + dllimport

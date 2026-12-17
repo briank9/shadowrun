@@ -1,4 +1,4 @@
-00874a70	85.4	0	5	default	partial: derived ctor after base thiscall; vptr store must precede the zero xor; store-order and volatile variants tried, best 85.4
+00874a70	100.0	0	5	default	partial: derived ctor after base thiscall; vptr store must precede the zero xor; store-order and volatile variants tried, best 85.4
 0087e920	100.0	0	0	default	already matched (untouched); score re-checked
 008977c0	100.0	0	0	default	already matched (untouched); score re-checked
 008a09f0	100.0	0	0	default	already matched (untouched); score re-checked

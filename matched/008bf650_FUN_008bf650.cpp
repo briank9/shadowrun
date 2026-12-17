@@ -1,4 +1,4 @@
-// STATUS: 85.7% original stores the vptr right after the base call, then the fields in asm order; ours still places the vptr after the zero stores. Ref-form stores helped (85.7 vs 39.7).
+// STATUS: MATCH (trailing stores b28,f20,b29,f24 interleaved; ref-form only on the first three body stores)
 struct Base8bf650 {
     virtual ~Base8bf650();
     Base8bf650(int p);
@@ -22,13 +22,5 @@ struct D8bf650 : Base8bf650 {
 
 // FUNCTION: 008bf650
 D8bf650::D8bf650(int p) : Base8bf650(p) {
-    { int& r = f14; r = 0; }
-    { int& s = f18; s = 3; }
-    { int& q = f2c; q = 0; }
-    { unsigned char& u = b1c; u = 1; }
-    { unsigned char& v = b1d; v = 1; }
-    b28 = 0;
-    b29 = 0;
-    f20 = -1;
-    f24 = -1;
+    { int& r = f14; r = 0; } { int& s = f18; s = 3; } { int& q = f2c; q = 0; } b1c = 1; b1d = 1; b28 = 0; f20 = -1; b29 = 0; f24 = -1;
 }

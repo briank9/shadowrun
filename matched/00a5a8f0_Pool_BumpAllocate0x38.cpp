@@ -1,4 +1,4 @@
-// STATUS: 75.0% ours loads count into eax for the index, original loads it into ecx and reads data after the store
+// STATUS: MATCH (return data + K * count++ (post-increment in the expression))
 struct Pool;
 void __cdecl Buffer_GrowDoubleCopy(Pool* p, int size);
 
@@ -14,7 +14,5 @@ char* Pool::Pool_BumpAllocate0x38() {
     if (count == (int)(cap & 0x3fffffffU)) {
         Buffer_GrowDoubleCopy(this, 0x38);
     }
-    int i = count;
-    count = i + 1;
-    return data + i * 0x38;
+    return data + 0x38 * count++;
 }

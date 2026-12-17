@@ -1,4 +1,4 @@
-005aae90	68.5	0	14	/O2 /Gy /EHsc /arch:SSE2	PARTIAL 68.5: ctor-like with base init call, float zero/const and int zero stores; cl hoists the constant load and the xor
+005aae90	100.0	0	14	/O2 /Gy /EHsc /arch:SSE2	PARTIAL 68.5: ctor-like with base init call, float zero/const and int zero stores; cl hoists the constant load and the xor
 005aba40	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	pre-existing auto-match (file not written this run)
 005fd560	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	pre-existing auto-match (file not written this run)
 00606340	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	four short zero stores, two member init calls, Fin(arg), return this; ref-form stores order

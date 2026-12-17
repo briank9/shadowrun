@@ -1,4 +1,4 @@
-// STATUS: 63.5% x87 field copies match; register roles swapped (original: last in ecx, out in eax)
+// STATUS: MATCH (returns the dst pointer (copy_backward style))
 // FLAGS: /O2 /Gy /EHsc
 struct Ent16 {
   float a;
@@ -8,7 +8,7 @@ struct Ent16 {
 };
 
 // FUNCTION: 005ad940
-void Vec_CopyReverse16(Ent16* first, Ent16* last, Ent16* out) {
+Ent16* Vec_CopyReverse16(Ent16* first, Ent16* last, Ent16* out) {
   if (first != last) {
     do {
       last = last - 1;
@@ -19,4 +19,5 @@ void Vec_CopyReverse16(Ent16* first, Ent16* last, Ent16* out) {
       out->d = last->d;
     } while (last != first);
   }
+    return out;
 }

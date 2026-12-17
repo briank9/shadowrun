@@ -10,7 +10,7 @@
 00671b90	0.0	5	0	default	skipped: x87 fnstcw/fldcw control-word wrapper (no C intrinsic, inline asm banned)
 00675940	100.0	28	4	default	thiscall DInput::vf0B; nested if (count > i) with int i local, cast fn-ptr vcall slot 4
 00689970	10.7	41	4	default	caller of 0x688ff0 with 6 pushes; arg load order (edx early) not reproduced
-00690420	69.6	45	5	default	PortAddress ctor (base init + vptr last); zero reg hoisted before a4 store
+00690420	100.0	45	5	default	PortAddress ctor (base init + vptr last); zero reg hoisted before a4 store
 006b9f90	100.0	30	3	default	virtual dtor empty body; RefStr member struct dtor frees (VPTR ORDER RECIPE); tail jmp base
 0070cae0	46.4	30	4	default	virtual vf34: literal compares; original keeps a dead cmp before the last return 1
 007145e0	100.0	16	2	default	cdecl 3 ptr args; loop calls thiscall CopyAssign; if (first != last) fall-through layout

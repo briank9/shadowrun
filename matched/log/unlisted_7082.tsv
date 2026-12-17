@@ -1,5 +1,5 @@
 00ae8550	100.0	0	0	-	already matched (check.py MATCH)
 00b0c220	100.0	0	1	/O2 /Gy	loop copy of 4-byte payloads at stride 8 (Obj with two header bytes), count=(lo+hi-1)>>1 signed, runs while n>=0
-00b112a0	70.2	0	12	/O2 /Gy /include math.h + intrinsic fabs	fabs(a-b) < c into bool*: out ptr stays in eax across the compare in the original; bool store shapes tried (cl/al, ref, struct) stuck at 70.2
+00b112a0	100.0	0	12	/O2 /Gy /include math.h + intrinsic fabs	fabs(a-b) < c into bool*: out ptr stays in eax across the compare in the original; bool store shapes tried (cl/al, ref, struct) stuck at 70.2
 00b1ded0	100.0	0	0	-	already matched
 00b1df10	100.0	0	0	-	already matched

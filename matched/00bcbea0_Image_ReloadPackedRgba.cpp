@@ -1,5 +1,5 @@
-// STATUS: 45.5% vtable call: orig loads param into eax and the slot into eax (call eax); ours calls [eax+0x10] directly
-// FLAGS: /O1 /Gy
+// STATUS: MATCH (FLAGS /O2 /Gy instead of /O1)
+// FLAGS: /O2 /Gy
 struct Img;
 typedef void (__thiscall* VFn)(Img* self, int a, int b, int c, int d, int e, int f, int g);
 

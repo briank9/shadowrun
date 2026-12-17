@@ -1,4 +1,4 @@
-// STATUS: 84.6% (ctor: vptr store sits before the float load and the stores f_34/f_2c are reordered; original loads the float before the vptr store)
+// STATUS: MATCH (the float global is a literal constant (2000.0f): literal load schedules before the vptr store)
 extern const float g_f2a934;
 struct Base { virtual void bv(); char pad_4[0x20]; Base(int a); };
 struct Der : Base {
@@ -12,4 +12,4 @@ struct Der : Base {
 };
 
 // FUNCTION: 005980b0
-Der::Der(int a) : Base(a) { float k = g_f2a934; f_24 = 1; f_34 = 2; f_2c = k; }
+Der::Der(int a) : Base(a) { float k = 2000.0f; f_24 = 1; f_34 = 2; f_2c = k; }

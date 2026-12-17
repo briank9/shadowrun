@@ -1,4 +1,4 @@
-// STATUS: 92.5% only global load order (mov ecx,[g] before push edi) differs
+// STATUS: MATCH (body in a forceinline helper taking the global as a parameter (mov ecx,[g] before push edi))
 // FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 struct Mgr {
@@ -14,17 +14,19 @@ struct Ref {
   unsigned short flags;
   void Release();
 };
-// FUNCTION: 00bd98b0
-void Ref::Release() {
-  if (tag != -0x2f) {
-    Mgr* m = g_mgr;
+static __forceinline void DoRel(Ref* r, Mgr* m) {
     m->Lock();
-    flags >>= 1;
-    cnt += -1;
-    if (cnt == 0) tag = -0xf;
+    r->flags >>= 1;
+    r->cnt += -1;
+    if (r->cnt == 0) r->tag = -0xf;
     m->a = -1;
     m->b = -1;
     LeaveCriticalSection(m->cs);
+}
+// FUNCTION: 00bd98b0
+void Ref::Release() {
+  if (tag != -0x2f) {
+    DoRel(this, g_mgr);
   }
 }
 

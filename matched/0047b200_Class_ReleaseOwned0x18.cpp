@@ -1,4 +1,4 @@
-// STATUS: 88.5% load order: original pushes edi and loads flags before the owned pointer; ours loads the owned pointer first
+// STATUS: MATCH (volatile read of flags30 pins it before the owned-pointer load)
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
 
@@ -12,7 +12,7 @@ struct Owner {
 
 // FUNCTION: 0047b200
 void Owner::ReleaseOwned0x18() {
-  unsigned int f = flags30;
+  unsigned int f = *(volatile unsigned int*)&flags30;
   volatile unsigned int tmp = (unsigned int)owned18;
   void* p = (void*)tmp;
   Mem_FreeOrRelease(p, DAT_011e86d8);

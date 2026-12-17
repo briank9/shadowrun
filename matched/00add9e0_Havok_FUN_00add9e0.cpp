@@ -1,4 +1,4 @@
-// STATUS: 86.9% original orders the w14 add before the (r-0x40) store; ours schedules the sub first
+// STATUS: MATCH (statement order w16 = nr before w14 += 0x40)
 // thiscall with two out/in pointers: copies table[idx] into out->+4; if the count at +0x16 exceeds 0x40,
 // moves 0x40 units from it to +0x14 and returns 1.
 struct Out_00add9e0 {
@@ -21,10 +21,7 @@ int Ring_00add9e0::Step(unsigned int** tbl, Out_00add9e0* out) {
   out->v4 = (*tbl)[idx];
   unsigned short r = w16;
   if (r > 0x40) {
-    unsigned short nr = r - 0x40;
-    w14 += 0x40;
-    w16 = nr;
-    out->w16 = 0x40;
+    unsigned short nr = r - 0x40; w16 = nr; w14 += 0x40; out->w16 = 0x40;
     return 1;
   }
   return 0;

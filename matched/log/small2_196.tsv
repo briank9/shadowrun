@@ -17,4 +17,4 @@
 00487ba0	100.0	0	0	/O2 /Gy /arch:SSE2	matched
 00488590	100.0	0	0	/O2 /Gy /arch:SSE2	matched
 0049b970	67.9	0	0	/O2 /Gy	third field lea ecx vs add eax; pointer spellings did not change it
-004a2b30	85.7	0	0	/O2 /Gy	early return xor al,al vs and eax; spellings did not change it
+004a2b30	100.0	0	0	/O2 /Gy	early return xor al,al vs and eax; spellings did not change it

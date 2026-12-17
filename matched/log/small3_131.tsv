@@ -13,7 +13,7 @@
 004b0660	100.0	0	2	default	count cached in local n; element in local e (eax)
 004ca290	100.0	0	1	default	dllimport InterlockedCompareExchange in do-while, field at +0xdc
 004da2a0	100.0	0	1	default	float arg, cdecl SetRTPCValue, enabled byte at +0xd
-004ef7f0	50.0	0	8	default	thiscall fn-ptr callee (ecx=this, 1 stack arg); push hoisting and null-branch register differ
+004ef7f0	100.0	0	8	default	thiscall fn-ptr callee (ecx=this, 1 stack arg); push hoisting and null-branch register differ
 0051e120	38.3	0	6	default	virtual float slot 0x130 + tail jmp slot 0x1a0 ok; original uses fldz/fcompi (not reproduced)
 0053a8f0	100.0	0	1	default	virtual slots via cast (thiscall), global renderer, field at +8
 00555630	100.0	0	1	default	four float copies (x87 fld/fstp) into this+0x180

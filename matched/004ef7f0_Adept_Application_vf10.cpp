@@ -1,4 +1,4 @@
-// STATUS: 50.0% dispatch through table entry; compiler hoists push esi above the branch, null-call block layout/register (edx vs eax) differs
+// STATUS: MATCH (handler selected with ?: (null when out of range) then one call)
 struct Msg {
     int pad0;
     int idx;
@@ -17,11 +17,6 @@ struct Application {
 // FUNCTION: 004ef7f0
 void Application::vf10(Msg* m) {
     Sub* s = sub;
-    if (m->idx <= s->count) {
-        Handler h = *(Handler*)(s->table + m->idx * 12 - 4);
-        h(this, m);
-        return;
-    }
-    Handler h0 = 0;
-    h0(this, m);
+    Handler h = m->idx <= s->count ? *(Handler*)(s->table + m->idx * 12 - 4) : 0;
+    h(this, m);
 }

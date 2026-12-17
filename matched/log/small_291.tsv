@@ -5,7 +5,7 @@
 00b71c60	22.2	0	1	/O1 /Oy- /Gy /GS-	partial: original frame is push ebp / and esp,-16 / sub esp,0x3c; ours uses ebx as saved esp (22.2 kept, not retried)
 00b74b75	100.0	0	1	default	already matched (verified)
 00b767d8	100.0	0	1	default	already matched (verified)
-00b76e8f	30.0	0	12	/O1 /Gy	partial: original keeps this in eax and reloads zeros for the second Vec3 copy; Clear() shape and flag variants did not change it (30.0 kept)
+00b76e8f	100.0	0	12	/O1 /Gy	partial: original keeps this in eax and reloads zeros for the second Vec3 copy; Clear() shape and flag variants did not change it (30.0 kept)
 00b77946	52.4	0	8	/O1 /Oy- /Gy	partial: original keeps h in eax and p3 in ecx; local copies and store forms gave identical scores (52.4 kept)
 00b77dea	100.0	0	1	default	already matched (verified)
 00b77e26	100.0	0	1	default	already matched (verified)

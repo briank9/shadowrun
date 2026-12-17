@@ -1,5 +1,5 @@
 00595100	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py
-005980b0	84.6	0	6	/O2 /Gy /EHsc /arch:SSE2	ctor of polymorphic derived class: float load should precede the vptr store; not reproduced (store order f24,f34,f2c matched)
+005980b0	100.0	0	6	/O2 /Gy /EHsc /arch:SSE2	ctor of polymorphic derived class: float load should precede the vptr store; not reproduced (store order f24,f34,f2c matched)
 0060d240	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py
 0060d350	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py
 0060d600	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py
