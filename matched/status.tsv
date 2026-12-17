@@ -7847,8 +7847,7 @@ matched/004ca690_Adept_Application_vf16.cpp	04c89b031698	004ca690	Adept::Applica
 matched/004ca850_FUN_004ca850.cpp	9a95eb3bf319	004ca850	FUN_004ca850	100.0	19
 matched/004ca870_FUN_004ca870.cpp	f8047e2a1a87	004ca870	FUN_004ca870	100.0	82
 matched/004ca8d0_FUN_004ca8d0.cpp	96e86549a256	004ca8d0	FUN_004ca8d0	100.0	18
-matched/004ca8f0_Adept_ReceiverDataMessageOf_ctor_dtor.cpp	5fb8c12deb44	004ca8f0	Adept::ReceiverDataMessageOf<int>::ctor_dtor	32.7	55
-matched/004ca8f0_Adept_ReceiverDataMessageOf_ctor_dtor.cpp	5fb8c12deb44	004ca8f0	Adept::ReceiverDataMessageOf<int>::ctor_dtor	32.7	55
+matched/004ca8f0_Adept_ReceiverDataMessageOf_ctor_dtor.cpp	46335f505050	004ca8f0	Adept::ReceiverDataMessageOf<int>::ctor_dtor	98.2	55
 matched/004ca930_Adept_ReceiverDataMessageOf_int_ctor_dtor.cpp	ec4e4e57eeec	004ca930	Adept::ReceiverDataMessageOf<int>::ctor_dtor	100.0	58
 matched/004ca970_Adept_Application_vf2D.cpp	54e34dd3fc84	004ca970	Adept::Application::vf2D	100.0	196
 matched/004caa40_Adept_Application_vf2E.cpp	0e51f6714007	004caa40	Adept::Application::vf2E	100.0	326
@@ -11483,7 +11482,7 @@ matched/0051e070_Adept_GameTypeRounds_vf22.cpp	ee2a666d6420	0051e070	Adept::Game
 matched/0051e0a0_Adept_GameTypeRounds_vf4E.cpp	4647e41880df	0051e0a0	Adept::GameTypeRounds::vf4E	100.0	60
 matched/0051e0e0_Adept_GameTypeRounds_vf4F.cpp	ef0cedb4b633	0051e0e0	Adept::GameTypeRounds::vf4F	100.0	17
 matched/0051e100_Adept_GameTypeRounds_vf50.cpp	a430f5158204	0051e100	Adept::GameTypeRounds::vf50	100.0	17
-matched/0051e120_Adept_GameTypeRounds_vf51.cpp	fed8675a1b7d	0051e120	Adept::GameTypeRounds::vf51	47.7	42
+matched/0051e120_Adept_GameTypeRounds_vf51.cpp	08a07788030c	0051e0a0	Adept::GameTypeRounds::vf4E	100.0	60
 matched/0051e180_Adept_GameTypeRounds_vf54.cpp	0dacc5b0966e	0051e180	Adept::GameTypeRounds::vf54	100.0	17
 matched/0051e1a0_Adept_GameTypeRounds_vf57.cpp	84dd45883ea2	0051e1a0	Adept::GameTypeRounds::vf57	100.0	216
 matched/0051e360_Adept_GameTypeRounds_vf5C.cpp	5dfcef0d0777	0051e360	Adept::GameTypeRounds::vf5C	100.0	38
@@ -43066,7 +43065,7 @@ matched/00919950_Tree_LowerBoundInt2.cpp	0779042e372f	00919950	Tree_LowerBoundIn
 matched/00919a10_Tree_FindLowerBound2.cpp	49a99b6104a6	00919a10	Tree_FindLowerBound2	100.0	185
 matched/00919ad0_Map_InsertIfAbsent.cpp	9292567d40c0	00919ad0	Map_InsertIfAbsent	100.0	185
 matched/00919b90_Map_LookupValueB.cpp	711f40c7adf0	00919b90	Map_LookupValueB	100.0	55
-matched/00919bd0_Map_FindFirstValue.cpp	b044742e54c8	00919bd0	Map_FindFirstValue	71.7	60
+matched/00919bd0_Map_FindFirstValue.cpp	ec55c05c398d	00919bd0	Map_FindFirstValue	80.0	60
 matched/00919c10_Map_GetValueOrZero.cpp	fe72c8fce51f	00919c10	Map_GetValueOrZero	100.0	55
 matched/00919c50_sr_HUDWeapon_vf0F.cpp	c77b7ee1bff3	00919c50	sr::HUDWeapon::vf0F	99.3	1638
 matched/0091a2c0_FUN_0091a2c0.cpp	52d1eac419b8	0091a2c0	FUN_0091a2c0	100.0	50
@@ -54127,7 +54126,7 @@ matched/00b79ee7_ListItemsEditor_Build.cpp	fdde55dca3ae	00b79ee7	ListItemsEditor
 matched/00b7a039_ParamDesc_GetRangeTable.cpp	0eb55a51bf59	00b7a039	ParamDesc_GetRangeTable	100.0	306
 matched/00b7a16b_PropTable_InitDescriptors.cpp	a52b8530825e	00b7a16b	PropTable_InitDescriptors	100.0	668
 matched/00b7a407_Ctrl_RegisterEditStyleTable.cpp	27fe4e5f095b	00b7a407	Ctrl_RegisterEditStyleTable	100.0	594
-matched/00b7a659_Prop_ForwardIfTag5C.cpp	4a5e2eba1e4d	00b7a659	Prop_ForwardIfTag5C	45.3	53
+matched/00b7a659_Prop_ForwardIfTag5C.cpp	f778f07f3a23	00b7a659	Prop_ForwardIfTag5C	67.9	53
 matched/00b7a68e_Props_GetDescriptorTable.cpp	3590538bc41d	00b7a68e	Props_GetDescriptorTable	100.0	347
 matched/00b7a7e9_Xui_TabPropertyTable.cpp	833ee0a8030d	00b7a7e9	Xui_TabPropertyTable	100.0	555
 matched/00b7aa14_Desc_TextureFileNameProps.cpp	09cacaa78aac	00b7aa14	Desc_TextureFileNameProps	100.0	594
@@ -56030,7 +56029,7 @@ matched/00ba2811_FUN_00ba2811.cpp	5540f719b39a	00ba2811	FUN_00ba2811	100.0	10
 matched/00ba2820_Struct_CopyAssignVec14.cpp	265ad670cbe4	00ba2820	Struct_CopyAssignVec14	100.0	209
 matched/00ba28f1_Obj_ReleaseItemArray.cpp	97b23ba64bfb	00ba28f1	Obj_ReleaseItemArray	33.8	64
 matched/00ba2931_w__CIsqrt.cpp	c47350d2fbb4	00ba2931	w__CIsqrt	47.6	21
-matched/00ba2970_w__CIsqrt.cpp	8c525d5c4ab0	00ba2970	w__CIsqrt	38.1	42
+matched/00ba2970_w__CIsqrt.cpp	bfb8f4d1289a	00ba2970	w__CIsqrt	64.3	42
 matched/00ba299a_FUN_00ba299a.cpp	2035b4d7ac04	00ba299a	FUN_00ba299a	100.0	29
 matched/00ba29b7_FUN_00ba29b7.cpp	5222499282ae	00ba29b7	FUN_00ba29b7	100.0	10
 matched/00ba29c1_FUN_00ba29c1.cpp	8482dad938fa	00ba29c1	FUN_00ba29c1	100.0	10

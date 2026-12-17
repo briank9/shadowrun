@@ -5,9 +5,9 @@
 <!-- PROGRESS:START -->
 <p align="center"><a href="docs/PROGRESS.md"><img src="docs/progress.svg?v=62602" width="880" alt="87.59% of functions and 57.06% of code bytes matched"></a></p>
 
-<p align="center"><img alt="functions: 87.59%" src="https://img.shields.io/badge/functions-87.59%25-8eb5de?style=for-the-badge&labelColor=0f0f1e"> <img alt="code bytes: 57.06%" src="https://img.shields.io/badge/code%20bytes-57.06%25-e0662a?style=for-the-badge&labelColor=0f0f1e"> <img alt="near: 437 at 90-99.9%" src="https://img.shields.io/badge/near-437%20at%2090--99.9%25-f0a83a?style=for-the-badge&labelColor=0f0f1e"> <img alt="compiler: VS2005 cl.exe" src="https://img.shields.io/badge/compiler-VS2005%20cl.exe-828cb4?style=for-the-badge&labelColor=0f0f1e"> <img alt="match: 100% or nothing" src="https://img.shields.io/badge/match-100%25%20or%20nothing-5cc24a?style=for-the-badge&labelColor=0f0f1e"></p>
+<p align="center"><img alt="functions: 87.59%" src="https://img.shields.io/badge/functions-87.59%25-8eb5de?style=for-the-badge&labelColor=0f0f1e"> <img alt="code bytes: 57.06%" src="https://img.shields.io/badge/code%20bytes-57.06%25-e0662a?style=for-the-badge&labelColor=0f0f1e"> <img alt="near: 438 at 90-99.9%" src="https://img.shields.io/badge/near-438%20at%2090--99.9%25-f0a83a?style=for-the-badge&labelColor=0f0f1e"> <img alt="compiler: VS2005 cl.exe" src="https://img.shields.io/badge/compiler-VS2005%20cl.exe-828cb4?style=for-the-badge&labelColor=0f0f1e"> <img alt="match: 100% or nothing" src="https://img.shields.io/badge/match-100%25%20or%20nothing-5cc24a?style=for-the-badge&labelColor=0f0f1e"></p>
 
-<p align="center"><code>███████████░░░░░░░░░</code> <b>57.06%</b> of code bytes (62,602 / 71,469 functions = 87.59%) byte-identical with VS2005. 437 more within 90-99.9%.<br>
+<p align="center"><code>███████████░░░░░░░░░</code> <b>57.06%</b> of code bytes (62,602 / 71,469 functions = 87.59%) byte-identical with VS2005. 438 more within 90-99.9%.<br>
 <sub>Code = all functions of the exe, including the Havok and Wwise libraries, except compiler-generated exception funclets and linker stubs. Updated by <code>python3 -I tools/match/progress.py</code> on every commit.</sub></p>
 <!-- PROGRESS:END -->
 
