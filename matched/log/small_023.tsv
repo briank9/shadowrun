@@ -1,0 +1,20 @@
+0052be10	100.0	2	1	default	Adept::Entity::vf41 float 0 (fldz; ret)
+0052be20	100.0	1	1	default	Adept::Entity::vf48 float 0 (fldz; ret)
+0052be40	100.0	1	1	default	Adept::Entity::vf4B int 0 (xor eax,eax; ret)
+00530930	100.0	0	1	default	return *(unsigned*)this (mov eax,[ecx]; ret)
+00530960	100.0	1	1	default	return *(unsigned*)this (mov eax,[ecx]; ret)
+00531400	100.0	1	1	default	Rasterizer::vf53 int 0 (xor eax,eax; ret)
+00531500	100.0	1	1	default	bool false (xor al,al; ret)
+00535720	100.0	1	1	default	Rasterizer::vf5C thiscall void(6) ret 0x18
+00535730	100.0	0	1	default	Rasterizer::vf5D thiscall void(7) ret 0x1c
+005359d0	100.0	1	1	default	Rasterizer::vf04 thiscall void(int) ret 4
+0053a3d0	100.0	1	1	default	stdcall void(int,int) ret 8
+0053d100	100.0	0	1	default	Camera::vf1D thiscall void(3) ret 0xc
+0053d110	100.0	1	1	default	Camera::vf26 thiscall void(int) ret 4
+0053e320	100.0	0	1	default	Camera::vf29 thiscall void(int,int) ret 8
+0053e330	100.0	1	1	default	Camera::vf2A thiscall void(int) ret 4
+0053e340	100.0	1	1	default	Camera::vf2B thiscall void(int,int) ret 8
+0053e350	100.0	1	1	default	Camera::vf2C thiscall void(int,int) ret 8
+0053e360	100.0	0	1	default	Camera::vf2D thiscall void(int,int) ret 8
+0053e370	100.0	1	1	default	Camera::vf2E thiscall void(int) ret 4
+0053e380	100.0	1	1	default	Camera::vf2F thiscall void(int) ret 4

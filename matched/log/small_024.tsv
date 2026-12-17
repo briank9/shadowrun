@@ -1,0 +1,20 @@
+0053e390	100.0	1	1	default	Camera::vf30 thiscall void(int) ret 4
+00543810	100.0	1	1	default	Root::vf1E bool false (xor al,al; ret)
+005440f0	100.0	1	1	default	SectorMap::vf1F thiscall void(int) ret 4
+00546bd0	100.0	1	1	default	Light::vf0E thiscall void(int) ret 4
+00546be0	100.0	1	1	default	Light::vf0F thiscall void(int) ret 4
+00546bf0	100.0	1	1	default	SectorMarkerLight::vf1D thiscall void(3) ret 0xc
+00550bd0	100.0	1	1	default	EnvMap::vf0E thiscall void(int) ret 4
+00550be0	100.0	1	1	default	EnvMap::vf0F thiscall void(int) ret 4
+00554e10	100.0	1	1	default	Snapshot::vf06 thiscall void(int) ret 4
+00562840	100.0	1	1	default	Style::vf0E thiscall void(int) ret 4
+005664b0	100.0	1	1	default	TextPrimitive::vf18 thiscall void(int) ret 4
+00568e50	100.0	0	1	default	Texture::vf14 thiscall void(int) ret 4
+00569200	100.0	1	1	default	CubeTexture::vf14 thiscall void(int) ret 4
+0056dfe0	100.0	1	1	default	LightShaftElement::vf0E thiscall void(int) ret 4
+0056dff0	100.0	1	1	default	LightShaftElement::vf0F thiscall void(int) ret 4
+0056e000	100.0	1	1	default	LightShaftElement::vf23 thiscall void(3) ret 0xc
+0056e060	100.0	1	1	default	LightShaftPrimitive::vf01 thiscall void(3) ret 0xc
+0056e070	100.0	1	1	default	LightShaftPrimitive::vf02 thiscall void(2) ret 8
+0056e0e0	100.0	1	1	default	LightShaftPrimitive::vf18 thiscall void(int) ret 4
+00570020	100.0	1	1	default	Instance::vf0E thiscall void(int) ret 4

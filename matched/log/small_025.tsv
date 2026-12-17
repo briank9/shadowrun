@@ -1,0 +1,20 @@
+00570030	100.0	0	1	default	Instance::vf0F thiscall void(int) ret 4
+005715e0	100.0	1	1	default	LOD::vf13 thiscall void(3) ret 0xc
+00571e50	100.0	1	1	default	LOD::vf0E float 0 (fldz; ret)
+00572090	100.0	0	1	default	AtomList::vf13 thiscall void(3) ret 0xc
+00572ec0	100.0	1	1	default	SortedPrimitive::vf14 thiscall void(3) ret 0xc
+005736a0	100.0	1	1	default	ChunkyPrimitive::vf13 thiscall void(3) ret 0xc
+005784c0	100.0	0	1	default	Shader::vf0E thiscall void(int) ret 4
+0057db60	100.0	1	1	default	VolumeTexture::vf14 thiscall void(int) ret 4
+0057fcf0	100.0	0	1	default	Stub_ReturnOneB bool true (mov al,1; ret)
+00590e40	100.0	1	1	default	gaiaGameType::vf7C thiscall void(int) ret 4
+00598100	100.0	1	1	default	State_Migrate::vf17 thiscall void(int) ret 4
+00598110	100.0	0	1	default	State_Migrate::vf18 thiscall void(int) ret 4
+00598590	100.0	1	1	default	State_Migrate::vf3D bool false (xor al,al; ret)
+005985c0	100.0	0	1	default	State_Migrate::vf41 thiscall void(2) ret 8
+00599d90	100.0	1	1	default	State_nullLower::vf3B float 0 (fldz; ret)
+0059c350	100.0	0	1	default	Encounter::vf7E thiscall void(int) ret 4
+0059c360	100.0	1	1	default	Encounter::vf7F thiscall void(int) ret 4
+0059c370	100.0	0	1	default	Encounter::vf80 bool false (xor al,al; ret)
+0059c390	100.0	1	1	default	Encounter::vf44 thiscall void(2) ret 8
+0059c3a0	100.0	1	1	default	Encounter::vf38 bool false (xor al,al; ret)
