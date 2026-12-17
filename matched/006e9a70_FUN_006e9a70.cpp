@@ -1,0 +1,6 @@
+// STATUS: MATCH (gen_clusters: E03)
+// float wrapper around the CRT x87 intrinsic: <math.h>'s inline atanf(x) = (float)atan((double)x) -> call _CIatan.
+#include <math.h>
+
+// FUNCTION: 006e9a70
+float F_006e9a70(float x) { return atanf(x); }

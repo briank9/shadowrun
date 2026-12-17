@@ -1,0 +1,13 @@
+// STATUS: MATCH (gen_clusters: E04)
+// user copy ctor copying 5 field(s) member by member in the init list (x87 fld/fstp for float/double).
+struct S {
+    int f_0;
+    int f_4;
+    int f_8;
+    int f_c;
+    int f_10;
+    S(const S& o);
+};
+
+// FUNCTION: 00547e30
+S::S(const S& o) : f_0(o.f_0), f_4(o.f_4), f_8(o.f_8), f_c(o.f_c), f_10(o.f_10) {}

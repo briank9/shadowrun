@@ -1576,3 +1576,18 @@ Lbound iterators, float vector ctors, `if (p) *p = v;`. Lessons:
   `return !(char)H();`.
 - Unsolved: Wwise `mov edx,[ecx+N]; xor eax,eax; test edx,edx; setcc al` (15 functions) - cl 14 always picks ecx.
   With C05 and D17 this suggests Wwise was built by a different compiler version.
+Round 3 (E01-E30, 479 more): <math.h> float wrappers (cosf/sinf/sqrtf -> _CIxxx), user copy ctors, _Tree lower_bound/
+_Lbound, _Move_backward_opt, hkArray free/indexOf, stdcall `delete p; return 0;`, std::swap, float vector Set, Havok
+stack alloc, `G(a, N)` forwarders, vector size/capacity, derived ctors, refcounted string release, copy_backward. Lessons:
+- `mov esi,[ecx]; mov eax,[esi+N]; call eax` with ecx untouched is a virtual call on this itself (only the virtual
+  form keeps ecx and puts the vptr in esi).
+- `delete p` on a class with virtuals but a NON-virtual inline dtor inlines the dtor (vptr reset + body) and the class
+  operator delete; a virtual dtor gives a scalar-deleting-dtor call instead.
+- Stores before the vptr store that are not in offset order: assign them in the novtable middle class's ctor BODY in
+  asm order.
+- Element-wise assignment of a multi-field struct needs a user memberwise operator= (the implicit one copies an
+  8-byte-aligned struct with movq under SSE2); a 12-byte struct in a 16-byte slot is __declspec(align(8)).
+- Plain float/double member copies use x87 fld/fstp even with /arch:SSE2; movss only appears for a float PARAMETER
+  store - so Havok float setters need `// FLAGS: /O2 /Gy /EHsc` (no SSE2).
+- Havok's stack allocator rounds with (n + 16) & ~15.
+- Wwise keeps differing from cl 14 in scheduling (hidden-pointer load order, inc, call [eax], select registers).

@@ -1,0 +1,7 @@
+// STATUS: MATCH (gen_clusters: E23)
+// Wwise: if (m_p) { free it (stdcall callee, pool 0); return AK_Success; } return AK_Fail.
+int __stdcall AkFree(void* p, int pool);
+struct X { void* p; int Term(); };
+
+// FUNCTION: 009ac670
+int X::Term() { if (p) { AkFree(p, 0); return 1; } return 2; }
