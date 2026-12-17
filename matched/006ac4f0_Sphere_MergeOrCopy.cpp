@@ -1,4 +1,5 @@
-// STATUS: 95.6% only xmm scheduling/naming in the c = a*s + b*t blend (y: b.y load hoisted, z: mulsd dest) differs
+// STATUS: 99.7% only the spill slot of dist differs ([esp+0x10] = a's dead arg slot vs original [esp+0x14] = b's); knobs joins J_(x - o.x), J_(sqrt), J_(&a)->c, J_(d.Length()) fixed the blend roles
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
 #pragma intrinsic(sqrt)
 
@@ -10,8 +11,8 @@ struct Vec3 {
     Vec3() {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
-    Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
-    float Length() const { return (float)sqrt(x * x + y * y + z * z); }
+    Vec3 operator-(const Vec3& o) const { return Vec3(J_(x - o.x), y - o.y, z - o.z); }
+    float Length() const { return J_((float)sqrt(x * x + y * y + z * z)); }
 };
 struct Quat {
     float x, y, z, w;
@@ -39,8 +40,8 @@ struct Sphere {
 // FUNCTION: 006ac4f0
 void Sphere::Merge(const Sphere& a, const Sphere& b)
 {
-    Vec3 d = b.c - a.c;
-    float dist = d.Length();
+    Vec3 d = b.c - J_(&a)->c;
+    float dist = J_(d.Length());
     if (a.r + dist <= b.r || a.r == 0.0f) {
         if (this != &b)
             *this = b;

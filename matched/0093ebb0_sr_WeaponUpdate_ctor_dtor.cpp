@@ -1,5 +1,4 @@
-// STATUS: 96.1% EH state-0 store comes before the member zero stores (original: after); Resolve result in ecx (original: eax then mov ecx,eax) | improved from 68.3% by Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// STATUS: MATCH
 #define _SECURE_SCL 0
 #include <new>
 
@@ -102,7 +101,7 @@ struct WeaponUpdate : Netlib::DyconetConnectionIdentifier {
     V& v() { return *this; }
     int f288;
     int f28c;
-    Items() : f288(0), f28c(0) {}
+    Items() : f288(0) { *(volatile int*)&f28c = 0; }
   } items;       // +0x278
   int f290;
   bool f294;

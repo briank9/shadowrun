@@ -1,0 +1,3 @@
+00659d70	95.8	143	12	default	unchanged: knobs 18 variants + ~230 sink variants (volatile/J_ id read, J_ conn, by-value/const& params, explicit id ctor arg, accessors) never load conn before the id global with conn in ecx
+00404ca0	95.7	43	5	default	unchanged: knobs 48 variants + 38 sink variants (Buf memset forms, flag init/pin/volatile, MsgBase vtable/novtable/data-base layouts) never move push 0x100 above the m2 flag/vptr stores
+00bc3110	95.7	151	9	default	unchanged: knobs 95 variants + ~170 sink variants (signed-loop index/radix/increment forms, >>24 radix (same code), J_ on k subsets, Swap/SwapRanks forms); Opcode-faithful rewrite 31.9%
