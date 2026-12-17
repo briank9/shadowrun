@@ -1,0 +1,17 @@
+00938e40	100.0	1	1	default	StateOfTheWorldChange::vf03 sets byte at +0x4
+0093f4a0	100.0	2	1	default	Getter_Field870 returns uint at +0x870
+009574c0	100.0	1	1	default	srThreat::vf04 returns byte at +0x4d1
+009574d0	100.0	0	1	default	srThreat::vf0A returns byte at +0x4db
+009574e0	100.0	1	1	default	srThreat::vf09 returns byte at +0x4d8
+009853b0	100.0	1	1	default	LspUploadManager::vf0A returns int at +0xa8
+00985680	100.0	1	1	default	IUploadManager ctor stores extern vftable
+00985a90	100.0	2	1	default	LspUploadManager::vf10 returns byte at +0xb5
+00985aa0	100.0	1	1	default	LspUploadManager::vf0F returns byte at +0xaf
+00988200	100.0	0	1	default	empty virtual destructor
+00b99ad7	100.0	1	1	default	stdcall return first arg
+00ba42e7	100.0	1	1	default	stdcall return first arg
+00ba42ee	100.0	1	1	default	stdcall return first arg
+00bc84d0	100.0	1	1	default	empty virtual destructor
+00bccad0	100.0	2	1	default	empty virtual destructor
+00407a30	100.0	1	1	default	stdcall return 0x8876086C
+00407a40	100.0	1	1	default	thiscall return 0x8876086C

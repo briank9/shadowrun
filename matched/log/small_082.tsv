@@ -1,0 +1,20 @@
+0046b7d0	100.0	1	1	default	fastcall tail-calls dllimport DeleteCriticalSection
+0046d9e0	100.0	1	1	default	count>0 setg via if/return true
+0049b210	100.0	0	1	default	this+8 tail-call TableRef_ReleaseEntry
+004a1210	100.0	0	1	default	thiscall tail via pointer at +4
+004a4840	100.0	1	1	/O2 /Oy- /Gy	identity return needs frame pointer
+004b2f40	100.0	1	1	default	sets bool at +0xa0
+004b2f50	100.0	0	1	default	sets bool at +0xa1
+004b60f0	100.0	1	1	default	thiscall returns E_NOTIMPL
+004b6110	100.0	0	1	default	thiscall returns E_NOTIMPL
+004b9450	100.0	1	1	default	zeroes dword at +0x24
+004da340	100.0	1	1	default	thiscall returns 2
+004da350	100.0	0	1	default	thiscall returns 32768
+004ee1c0	100.0	1	1	default	calls helper then returns false
+0051b3a0	100.0	0	1	default	this+0x18 tail-call
+0051dc00	100.0	1	1	default	clears bool at +0xc4
+0051dc30	100.0	1	1	default	increments dword at +0xc8
+0051dc50	100.0	0	1	default	clears bool at +0xe0
+0051fbe0	100.0	1	1	default	zeroes dword at +0x54
+0052a620	100.0	1	1	default	state==1 sete via if/return true
+005314c0	100.0	0	1	default	thiscall returns 0x8876086C
