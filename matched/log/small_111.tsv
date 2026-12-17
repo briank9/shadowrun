@@ -1,0 +1,20 @@
+00bd3130	100.0	1	1	default	already MATCH, cdecl vcall slot 0x58
+0040f9b0	100.0	1	1	default	already MATCH, empty derived ctor
+00427700	100.0	1	1	default	already MATCH, stdcall forward to Mem_AllocWithTlsHeap
+00435700	100.0	2	1	default	already MATCH, singleton register
+0045c860	100.0	1	1	default	already MATCH, store field +0x14
+004733b0	100.0	1	1	default	already MATCH, vcall through global
+0047f330	100.0	1	1	default	already MATCH, flush if pending
+004a2e60	100.0	1	1	default	already MATCH, AnimMultiHolder vf22
+004a2e80	100.0	1	1	default	already MATCH, AnimMultiHolder vf23
+004a2ea0	100.0	1	1	default	already MATCH, AnimMultiHolder vf24
+004a2ec0	100.0	1	1	default	already MATCH, AnimMultiHolder vf25
+004a3a60	100.0	1	1	/Od	already MATCH, AnimTransHolderState vf11
+004a3a80	100.0	1	1	/Od	already MATCH, AnimTransHolderState vf12
+004af700	100.0	1	1	default	already MATCH, null guard then vcall slot 0x74
+004b5fb0	100.0	45	1	default	stdcall QI adjustor this-8, same shape as AddRef vf01
+004b6090	100.0	15	1	default	stdcall QI adjustor this-4
+004bca60	100.0	1	1	default	already MATCH, virtual dtor plus InterlockedDecrement
+004c9dc0	100.0	30	1	default	return popped node so next pointer stays in edx; empty path tail-calls Advance
+004ca350	100.0	1	1	default	already MATCH, call member fn ptr
+004cd890	100.0	1	1	default	already MATCH, Network ctor

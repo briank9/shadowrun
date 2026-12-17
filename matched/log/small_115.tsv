@@ -1,0 +1,20 @@
+00489150	100.0	1	1	default	already MATCH, cdecl vcall slot 0xc
+0048e5b0	100.0	1	1	default	already MATCH, zero fields +0x6614/+0x14/+0x214
+0048fa40	100.0	1	1	default	already MATCH, vcall slot 0x1c with (a, 8)
+004a39b0	100.0	1	1	default	already MATCH, return 0.0f if state 0x19 or 0xc
+004b5fd0	100.0	2	1	default	already MATCH, COM AddRef adjustor this-8
+004b5ff0	100.0	2	1	default	COM Release adjustor this-8, slot +8
+004b60b0	100.0	1	1	default	already MATCH, COM AddRef adjustor this-4
+004b60d0	100.0	2	1	default	COM Release adjustor this-4, slot +8
+004b89f0	100.0	1	1	default	already MATCH, base + table[index]*2
+004bc6b0	100.0	1	1	default	already MATCH, eh vector dtor 200 x 2
+004ca390	100.0	4	1	default	already MATCH, stub then __debugbreak
+00509de0	100.0	1	1	default	already MATCH, forward then return this
+0053a3b0	100.0	1	1	default	already MATCH, vcall slot 0x10 (a, 0, 0)
+00543460	100.0	1	1	default	already MATCH, helper vcall then bool=true
+0058be40	100.0	1	1	default	already MATCH, pointer-range count >> 2
+00596a30	100.0	2	1	default	already MATCH, empty dtor of SubElem[10]
+005d8a00	100.0	1	1	default	already MATCH, table[b + a*4]
+005d8b20	100.0	1	1	default	already MATCH, vcall slot 0x18 (this, 2)
+005e9cf0	100.0	2	1	default	already MATCH, ((a<<4|b)<<25)|c
+005f4b20	100.0	2	1	default	already MATCH, zero double +0x1c8 and byte +0x191

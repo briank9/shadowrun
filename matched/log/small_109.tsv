@@ -1,0 +1,20 @@
+00752130	100.0	12	1	default	verified: field_38c != 0 returns false else tail-call helper
+00760280	100.0	12	1	default	verified: helper then store 0 at +0x10
+007700b0	100.0	12	1	default	verified: null-checked byte at [this+0x340]+0x5e
+007700d0	100.0	12	1	default	verified: same getter, byte at +0x5d
+0077d040	100.0	12	1	default	verified: byte at [this+0x2f0][arg-10], ret 4
+00798120	100.0	12	1	default	verified: sete of byte +0xcf2 pushed to helper
+007a6000	100.0	12	1	default	verified: stdcall (h & 0xffff) | 0x40000000
+007c31e0	100.0	12	1	default	verified: setne of call on subobject at +0x11c
+007d0d30	100.0	12	1	default	verified: movss store of float arg at +0x984
+00858bb0	100.0	220	4	default	thiscall callee on same object: lea edx,[ecx+0x30]; push edx
+00858bd0	100.0	14	1	default	same wrapper, member at +0x40
+00858bf0	100.0	14	1	default	same wrapper, member at +0x50
+00858c10	100.0	14	1	default	same wrapper, member at +0x60
+00864a90	100.0	12	1	default	verified: base call then byte store 0 at +0x84
+00868e50	100.0	12	1	default	verified: base call then dword store 0 at +0x28
+008bd2c0	100.0	12	1	default	verified: copy +0x450 to +0x448 then tail jmp base
+008da230	100.0	12	1	default	verified: movss store of float arg at +0x88
+0093f030	100.0	12	1	default	verified: byte +0x834, if 7 then byte +0x833
+0093f4b0	100.0	12	1	default	verified: byte at entries + 8*index + 4
+00978780	100.0	12	1	default	verified: if byte +0x330 != 0 store 0

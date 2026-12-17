@@ -1,0 +1,19 @@
+0068aea0	100.0	1	1	default	alloc then ctor on the result
+0070d690	100.0	1	1	default	null-check global then vslot 0x1c
+00711d40	100.0	1	1	default	cdecl wrapper, error code 0x19
+00739150	100.0	1	1	default	if flag return sub field else 0
+00739170	100.0	1	1	default	same shape, field at sub+0x9c
+00739190	100.0	1	1	default	same shape, field at sub+0xa0
+007505b0	100.0	1	1	default	if v>4 return; else store field_2cc
+007a9550	100.0	1	1	default	bool, float field > 0
+007a9970	100.0	1	1	default	optional lerp then return float
+007c2b50	100.0	1	1	default	null-check then thiscall on field_54c
+007f4150	100.0	1	1	default	store at this+0x134+idx*4
+00811a80	100.0	1	1	default	base vf04 then zero two bytes
+00814350	100.0	1	1	default	base vf36 then two bools false
+008b8550	100.0	360	10	default	return dest pointer; volatile second dword
+008c8890	100.0	1	1	default	zero short[50], return this
+008da160	100.0	1	1	default	if sound mgr, Register(this)
+008ea0f0	100.0	1	1	default	vcall s15 then base vf07
+00978720	100.0	1	1	default	optional lerp then return this+0xc
+0098982e	100.0	1	1	/O1 /Gy	onexit wrap, (result != 0) - 1
