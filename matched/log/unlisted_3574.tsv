@@ -1,0 +1,5 @@
+0062ec20	100.0	2	1	default	Bitstream_WriteBits(value, 19) wrapper
+0062ec30	100.0	2	1	default	Bitstream_WriteBits(value, 20) wrapper
+0062ec40	100.0	2	1	default	Bitstream_WriteBits(value, 21) wrapper
+0062ec50	100.0	2	1	default	Bitstream_WriteBits(value, 22) wrapper
+0062ec60	100.0	2	1	default	Bitstream_WriteBits(value, 23) wrapper
