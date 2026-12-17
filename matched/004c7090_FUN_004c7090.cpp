@@ -1,4 +1,4 @@
-// STATUS: 93.5% Real size 7913 (TSV 7886). Frame and call offsets match. SSE2 scheduling and loop increments differ.
+// STATUS: 94.7% Real size 7913 (TSV 7886). Frame and call offsets match. SSE2 operand roles (Scaled x component, prev product), T-loop SIB/IV increment order differ.
 #include <xmmintrin.h>
 
 struct Short4 { short x,y,z,w; };
@@ -10,6 +10,17 @@ struct __declspec(align(16)) Vec4 {
     Vec4& operator=(const Vec4& v) {
         x=v.x; y=v.y; z=v.z; w=v.w;
         return *this;
+    }
+    Vec4 ScaledL(const Vec4& s) const {
+        Vec4 r;
+        r=s;
+        for (int i=0;i<4;i++) (&r.x)[i]*=(&x)[i];
+        return r;
+    }
+    Vec4 ScaledD(const Vec4& s) const {
+        Vec4 r;
+        r.x=x*s.x; r.y=y*s.y; r.z=z*s.z; r.w=w*s.w;
+        return r;
     }
     Vec4 Scaled(const Vec4& s) const {
         Vec4 r;
@@ -78,6 +89,8 @@ void Quat_LerpNormalize(const Vec4&,const Vec4&,Vec4&,
                         const Vec4&,const Vec4&,Vec4&,
                         const Vec4&);                // 0x4c0360
 
+__forceinline float Pad(float a){ float q = a; return q; }
+template<class T> inline T Tn(T x){ return x ? x : x; }
 __forceinline Vec4 Blend(const Vec4& a,const Vec4& b,float w) {
     Vec4 r;
     r.x=b.x*w + a.x*(g_one-w);
@@ -121,8 +134,8 @@ Pose* Animator::FUN_004c7090(Pose* out,Pose* tmp,int index,bool apply,unsigned) 
     factor.x=factor.y=factor.z=factor.w=Select_ByFloatSign(speed,-scale,scale);
     *out = *reference;
     float hz = frequency;
-    float f = w_floor(hz*current);
-    float prev = w_floor(hz*previous[index]);
+    float f = w_floor(Pad(hz*current));
+    float prev = w_floor(hz*(&previous[0])[index]);
     previous[index] = current;
     unsigned frame = (unsigned)f;
     unsigned next = (unsigned)(float)(f+1.0);
@@ -217,13 +230,13 @@ Pose* Animator::FUN_004c7090(Pose* out,Pose* tmp,int index,bool apply,unsigned) 
                 v[indices[k-3]]=Blend(a0,b0,weight).Scaled(factor);
                 Vec4 a1=Half_ConvertVec4(a+k-2);
                 Vec4 b1=Half_ConvertVec4(b+k-2);
-                v[indices[k-2]]=Blend(a1,b1,weight).Scaled(factor);
+                v[indices[k-2]]=Blend(a1,b1,weight).ScaledL(factor);
                 Vec4 a2=Half_ConvertVec4(a+k-1);
                 Vec4 b2=Half_ConvertVec4(b+k-1);
-                v[indices[k-1]]=Blend(a2,b2,weight).Scaled(factor);
+                v[indices[k-1]]=Blend(a2,b2,weight).ScaledL(factor);
                 Vec4 a3=Half_ConvertVec4(a+k);
                 Vec4 b3=Half_ConvertVec4(b+k);
-                v[indices[k]]=Blend(a3,b3,weight).Scaled(factor);
+                v[indices[k]]=Blend(a3,b3,weight).ScaledL(factor);
             }
         }
     }

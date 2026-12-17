@@ -1,0 +1,3 @@
+004f7580	100.0	120	2	default	improved from 93.4%: signed int state:2 == -2 bitfield test (004f1940 lesson)
+00607850	95.7	900	6	default	improved from 93.5%: map select as World* w = g_world; int t = type; (fixes g_world/type load order in both blocks); remaining diffs are only stack slots (start-pos temps, endId, count/out)
+004c7090	94.7	1500	14	default	improved from 93.5%: loop-form Scaled (ScaledL) on 3 of 4 V-loop copies, Pad(hz*current) and (&previous[0])[index]; remaining: SSE2 x-component mulsd roles, prev product cvtsd2ss, T-loop SIB and IV increment order

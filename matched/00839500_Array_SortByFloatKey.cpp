@@ -1,4 +1,4 @@
-// STATUS: 93.2% else-loop: next1/f1-key pointer regs swapped (eax/edx) and copy source addressed from next1 instead of f1
+// STATUS: 95.3% else-loop: next1 in eax (orig edx), IV in edx (orig eax), copy source addressed from next1 instead of f1
 // Hand-written std::_Insertion_sort shape over 12-byte {int,float key,int}; key order: non-negative first, then by key.
 
 struct E { int a; float key; int c; };
@@ -9,6 +9,7 @@ struct Less {
         return (double)x.key < (double)y.key;
     }
 };
+template<class T> inline T Tn(T x){ return x ? x : x; }
 static inline E* CopyBack(E* f, E* l, E* d) { while (f != l) *--d = *--l; return d; }
 
 // FUNCTION: 00839500
@@ -23,7 +24,7 @@ void Array_SortByFloatKey(E* first, E* last)
                 *first = val;
             } else {
                 for (E* f1 = next1; pred(val, *--f1); next1 = f1)
-                    *next1 = next1[-1];
+                    *Tn(next1) = next1[-1];
                 *next1 = val;
             }
         }

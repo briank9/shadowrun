@@ -1,5 +1,8 @@
-// STATUS: 93.2% Same size, flags and whitespace registers differ, clipped and next stores reversed in single-line case.
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+template<class T> __forceinline T Tn(T x){ return x ? x : x; }
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct Font {
     int width(wchar_t);                              // 0xba9af6
     bool isBreak(wchar_t, wchar_t, unsigned);        // 0xba8134
@@ -65,9 +68,11 @@ int Font::splitLines(const wchar_t** text, unsigned flags, int maxChars, int max
         previous = *p++;
     }
 
-    // Re-read the character where the width or length limit stopped the scan.
+    // Read the character where the scan stopped; later tests re-read it.
     const wchar_t* start;
-    if (!*(const volatile wchar_t*)p || p - (start = *text) == limit) {
+    wchar_t c = *p;
+    _ReadWriteBarrier();
+    if (!c || p - (start = *text) == limit) {
     complete:
         *length = p - *text;
         *lineWidth = total;
@@ -81,8 +86,8 @@ int Font::splitLines(const wchar_t** text, unsigned flags, int maxChars, int max
         *length = p - start;
         *lineWidth = total;
         if (flags & 0x20) {
-            *clipped = (flags & 0x10) != 0;
             *next = 0;
+            *clipped = Tn((int)((flags & 0x10) != 0));
         } else {
             while (*p == L' ') ++p;
             bool ended = false;

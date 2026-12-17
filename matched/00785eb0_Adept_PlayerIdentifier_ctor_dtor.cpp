@@ -1,5 +1,5 @@
-// STATUS: 93.2% only the store/load scheduling of the inlined push_back Value temp in the empty-list branch differs (lo,prev,x,hi,byte vs ours x,lo,hi,byte,prev)
-// Tracker::Add(float): resolve team->player->entry Ident; if back() has the same Ident accumulate, else push_back(Value(x, id)). noalias on the Ident copy ctor/CopyStateFrom lets the Value temp share the Ident slot (frame 0xac).
+// STATUS: MATCH
+// Tracker::Add(float): resolve team->player->entry Ident; if back() has the same Ident accumulate, else push_back(Value(x, id)). noalias on the Ident copy ctor/CopyStateFrom lets the Value temp share the Ident slot (frame 0xac). noalias on Buynode lets the Value temp stores sink past the head->prev load.
 struct Pair {
   int lo;
   int hi;
@@ -38,7 +38,7 @@ struct List {
   char al;
   Node* head;                                     // +0x4
   unsigned size;                                  // +0x8
-  Node* Buynode(Node* next, Node* prev, const Value& v);   // 0x782bd0
+  __declspec(noalias) Node* Buynode(Node* next, Node* prev, const Value& v);   // 0x782bd0
   void Incsize(unsigned n);                       // 0x7815d0
   void push_back(const Value& v);                 // 0x784440
   void Insert(Node* where, const Value& v) {

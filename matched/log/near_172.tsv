@@ -1,0 +1,3 @@
+008e20e0	98.4	225	13	default	improved from 93.4%: SetValue copied from matched sister 008dc5d0 (Bits(f) union helper + Enc, return in snd branch); owner ebx/ebp swap left
+00bb5018	100.0	251	12	/O1 /Oy- /Gy /Gz	improved from 93.4%: rec pointer += 12 in loop header; src ptr after clamp (src += 2) merges src/dst IVs; anchor Data s = rec + 11 picks the IV base; exactly two head words as BE16 macro (sink) fix movzx vs xor form
+008d58b0	93.8	900	12	default	improved from 93.4%: first World() as static forceinline free fn (d, v, t); SSE2 product roles in Local/+=/World unchanged by product forms, Pad counts, double temps, operator shapes (sink, ~900 variants)

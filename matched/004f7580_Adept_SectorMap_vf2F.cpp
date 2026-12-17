@@ -1,4 +1,4 @@
-// STATUS: 93.4% Two-bit state test uses shift and mask before comparison
+// STATUS: MATCH
 namespace Adept {
 struct SectorMap;
 struct Sector {
@@ -26,8 +26,8 @@ struct Object {
     virtual Sector* lookup(SectorMap*);
     char pad0[0x24];
     unsigned low : 6;
-    enum State { S0, S1, S2, S3 };
-    State state : 2;
+
+    int state : 2;
     unsigned high : 24;
     char pad1[0x34];
     Handle handle;
@@ -44,7 +44,7 @@ void SectorMap::vf2F(Object* obj) {
             old->remove(id);
         next->add(id);
     }
-    if (obj->state == 2)
-        obj->state = Object::S0;
+    if (obj->state == -2)
+        obj->state = 0;
 }
 }

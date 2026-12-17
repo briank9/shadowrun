@@ -1,4 +1,4 @@
-// STATUS: 93.5% code shape matches; stack slot layout differs (start-pos temps and endId/key slot sharing, end/cur 4 bytes off)
+// STATUS: 95.7% code shape matches (map select via World* w = g_world; int t = type;); stack slot layout differs (start-pos temps / endId / count,out slots)
 struct Vec3 {
   float x, y, z;
   Vec3() {}
@@ -50,6 +50,7 @@ struct Map {
   __forceinline TileEntry* GetCell(const Target* r) { return &Manager()->tiles[ids[r->area]].entries[r->cell]; }
 };
 
+template<class T> inline T Tn(T x){ return x ? x : x; }
 struct UVec {
   int alval; unsigned* first; unsigned* last; unsigned* end;
   void push_back(const unsigned& v);  // 0x5ec640
@@ -111,9 +112,11 @@ bool AIMap_GridPath::vf01(unsigned packed, UVec* out, IntArr* costs) {
     if (Manager()->TryPlace(&dest, &cur, i, 1)) goto found;
     if (!Manager()->TryPlace(&dest, &cur, i, 0)) continue;
     {
+      World* w = g_world;
+      int t = type;
       int index = mapIndex;
-      TileManager* m = g_world->Mgr();
-      Map* map = &m->maps[(type == 1 || type == 4 || type == 3) ? 1 : 0].maps[index];
+      TileManager* m = w->Mgr();
+      Map* map = &m->maps[(t == 1 || t == 4 || t == 3) ? 1 : 0].maps[index];
       Target t2;
       Manager()->Neighbor(&cur, &t2, 8, 2);
       if ((1 << t2.bit) & map->GetCell(&t2)->f2) continue;
@@ -130,9 +133,11 @@ bool AIMap_GridPath::vf01(unsigned packed, UVec* out, IntArr* costs) {
         count++;
       }
       if (flag == 1) {
+        World* w = g_world;
+        int t = type;
         int index = mapIndex;
-        TileManager* m = g_world->Mgr();
-        Map* map = &m->maps[(type == 1 || type == 4 || type == 3) ? 1 : 0].maps[index];
+        TileManager* m = w->Mgr();
+        Map* map = &m->maps[(t == 1 || t == 4 || t == 3) ? 1 : 0].maps[index];
         TileEntry* te = map->GetCell(&cur);
         TileEntry e;
         e = *te;

@@ -1,4 +1,4 @@
-// STATUS: 93.4% name record loop and UTF-16 copy have different addressing and register allocation
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy /Gz
 #include <string.h>
 #pragma intrinsic(memcpy)
@@ -58,18 +58,19 @@ int __stdcall Font_ParseTableRecords(Font* font, Data data, unsigned size)
             Data storage = p + BE16(p + 4);
             p += 6;
             Data names = p;
-            for (int i = 0; i < count; p += 12, ++i) {
-                Data rec = names + i * 12;
+            Data rec = names;
+            for (int i = 0; i < count; p += 12, rec += 12, ++i) {
+                Data s = rec + 11;
                 Word len = (short)BE16(rec + 8) >> 1;
-                Word start = BE16(rec + 10);
+                Word start = (s[-1] << 8) | s[0];
                 Word platform = (p[0] << 8) | rec[1];
                 Word language = BE16(rec + 4);
                 Word nameId = BE16(rec + 6);
                 if (platform == 3 && (language & 0x3ff) == 9 && nameId == 1) {
                     if (len >= 19) len = 18;
+                    Data src = storage + start;
                     Word* dst = font->name;
-                    for (int j = 0, k = start; j < len; ++j, k += 2)
-                        *dst++ = BE16(storage + k);
+                    for (int j = 0; j < len; ++j) { *dst++ = BE16(src); src += 2; }
                     *dst = 0;
                     break;
                 }
@@ -85,8 +86,8 @@ int __stdcall Font_ParseTableRecords(Font* font, Data data, unsigned size)
             font->flags = ReadWord(p + 16);
             font->emSize = ReadWord(p + 18);
             font->minX = ReadWord(p + 36);
-            font->minY = ReadWord(p + 38);
-            font->maxX = ReadWord(p + 40);
+            font->minY = BE16(p + 38);
+            font->maxX = BE16(p + 40);
             font->maxY = ReadWord(p + 42);
             font->style = ReadWord(p + 44) & 3;
             font->locFormat = ReadWord(p + 50);

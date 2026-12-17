@@ -1,0 +1,3 @@
+00839500	95.3	176	9	default	improved from 93.2%: Tn(next1) on the else-loop copy destination fixed the copy scheduling; next1/IV eax-edx swap and copy-source base remain (std::_Insertion_sort is not the source: VS2005 STL rotates)
+004509b0	93.2	600	11	default	unchanged: id/n ebx-ebp swap robust to Tn subsets on id and n, types, helper forms, f178 store forms, pointer-ref wrapper (~300 variants)
+00648e40	93.2	500	6	default	unchanged: this-spill scheduled after g_statusLog/param loads; Tn/self/ps-wrapper/extern log no effect; _ReadWriteBarrier gave 93.5 bytes but worse insn, not kept

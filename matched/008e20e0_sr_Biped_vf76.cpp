@@ -1,4 +1,4 @@
-// STATUS: 93.4% x87 GetLimit result goes x87->movss->store in orig (ours fld/fstp); owner ebp vs ebx swap
+// STATUS: 98.4% only owner ebp vs ebx swap left (o gets ebx, m gets ebp); Tn, inline splits, refs, RTM did not move it
 namespace std {
 class exception {
 public:
@@ -107,6 +107,10 @@ int __stdcall Snd_GetValue(int a, int b, float* out);   // 0xbbb572
 int __stdcall Snd_SetValue(int a, int b, unsigned v);   // 0xbbb56c
 
 
+union FU { float f; unsigned u; };
+__forceinline unsigned Enc(unsigned v, unsigned k) { return (~k & v) | (~v & k); }
+__forceinline unsigned Bits(float f) { FU c; c.f = f; return c.u; }
+template<class T> inline T Tn(T x){ return x ? x : x; }
 namespace sr {
 struct Biped {
   V4(a0) V4(a1)
@@ -153,15 +157,11 @@ struct Biped {
     return *(float*)&r;
   }
   __forceinline void SetValue(float f) {
-    union { float f; unsigned u; } c;
-    *(volatile float*)&c.f = f;
-    unsigned v = c.u;
     if (snd) {
-      Snd_SetValue(sa, sb, v);
-    } else {
-      unsigned a = key;
-      enc = (~a & v) | (~v & a);
+      Snd_SetValue(sa, sb, Bits(f));
+      return;
     }
+    enc = Enc(Bits(f), key);
   }
   void vf76();
 };
