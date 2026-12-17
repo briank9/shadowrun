@@ -1,0 +1,5 @@
+009a3550	100.0	4	2	/O2 /Gy (1310)	ctor zeroing 6 fields and setting +0x30 to -1 (cl 13.10)
+009a39a0	100.0	4	2	/O2 /Gy (1310)	derived dtor calling DeleteCriticalSection and resetting Base vtable (cl 13.10)
+009a8920	100.0	4	2	/O2 /Gy (1310)	set +0x90/+0x94 range and clear +0xa0 flag (cl 13.10)
+009b3020	100.0	4	2	/O2 /Gy (1310)	linked-list key search (cl 13.10)
+009b6cf0	100.0	4	2	/O2 /Gy (1310)	conditional parent vcall vf+0x104 or &f24 fallback (cl 13.10)

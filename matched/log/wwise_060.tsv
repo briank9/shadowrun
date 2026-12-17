@@ -1,0 +1,5 @@
+009b9d70	100.0	4	2	/O2 /Gy (1310)	1-bit bitfield at +0x5c bit 4 plus vf+0xec call (cl 13.10)
+009bb360	100.0	4	2	/O2 /Gy (1310)	copy 9-dword struct to +0x24 and store +0x48 (cl 13.10)
+009d3740	100.0	4	2	/O2 /Gy (1310)	derived ctor with Base zero-init, vtable, param, and true flag (cl 13.10)
+009d8d50	100.0	4	2	/O2 /Gy (1310)	AK::MemoryMgr::GetPoolName 80-byte pool array lookup (cl 13.10)
+009cd010	0.0	20	12	/O2 /Gy (1310)	best 73.3% (lea edi / mov ecx swap before rep movsd); skipped

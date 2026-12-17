@@ -1,20 +1,75 @@
-// STATUS: 32.3% vcall form (mov edx,[ecx]; call [edx+0xec]) and register roles differ
-// FLAGS: /O1 /Gy
-typedef void (__thiscall *VFv_9d70)(void*);
-struct Obj9d70 {
-  void* vptr;
-  char p0[0x58];
-  unsigned char f5c;
-  void SetBit(unsigned char v);
+// STATUS: MATCH
+// FUNCTION: 0x009b9d70
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+
+struct Obj {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
+    virtual void v41();
+    virtual void v42();
+    virtual void v43();
+    virtual void v44();
+    virtual void v45();
+    virtual void v46();
+    virtual void v47();
+    virtual void v48();
+    virtual void v49();
+    virtual void v50();
+    virtual void v51();
+    virtual void v52();
+    virtual void v53();
+    virtual void v54();
+    virtual void v55();
+    virtual void v56();
+    virtual void v57();
+    virtual void v58();
+    virtual void vf59();
+    char pad[0x58];
+    unsigned char pad_bits : 4;
+    unsigned char flag : 1;
+    void SetFlag(bool v) {
+        flag = v;
+        vf59();
+    }
 };
-// FUNCTION: 009b9d70
-void Obj9d70::SetBit(unsigned char v) {
-  unsigned char dl = f5c;
-  unsigned char al = (unsigned char)(v << 4);
-  al ^= dl;
-  al &= 0x10;
-  dl ^= al;
-  f5c = dl;
-  VFv_9d70 f = (VFv_9d70)(*(void***)this)[0xec / 4];
-  f(this);
-}
+void (Obj::*p_keep)(bool) = &Obj::SetFlag;
