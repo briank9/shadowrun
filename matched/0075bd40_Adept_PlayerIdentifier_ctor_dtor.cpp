@@ -1,4 +1,4 @@
-// STATUS: 99.8% only the inner loop's e->head temp register (ecx vs eax) differs
+// STATUS: MATCH
 extern void* vt_Identifier;      // 0xf0b568
 
 struct Pair { int lo; int hi; Pair() { lo = 0; hi = 0x80000000; } };
@@ -21,6 +21,7 @@ struct Node {
   Identifier id;
 };
 
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 __forceinline void Acc(double& s, double& v) { s = v + s; v = 0.0; }
 struct Hnd { int v; Hnd* Set(int x); };   // 0x4e8df0
 struct TypeCache { bool IsEntryTypeTwo(const Hnd* h); };   // 0x4e9f90
@@ -106,7 +107,7 @@ void Adept::PlayerIdentifier::Distribute(int* h)
             Identifier id;
             bool found = false;
             double sum = 0.0;
-            for (Node* nd = e->head->next; nd != head; nd = nd->next) {
+            for (Node* nd = Tn(e->head)->next; nd != head; nd = nd->next) {
               if (nd->value != 0.0) {
                 if (!found) {
                   found = true;

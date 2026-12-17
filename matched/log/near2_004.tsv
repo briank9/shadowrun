@@ -1,0 +1,3 @@
+00ba92f6	99.8	420	6	/O1 /Oy- /Gy	unchanged: knobs 428 variants no gain; sinks: single address-taken e var (16.9%), ne=e=0 chains, volatile/ref/pointer/forceinline SetP stores of ne all still store known-zero ebx instead of esi
+00445250	99.8	360	5	default	unchanged: knobs 112 variants; 37 sink variants (direct find()._Ptr, reused/blocked node vars, end-first, map ref/ptr, forceinline Score/SetName, id/ws scoping) - 2nd find temp still at esp+0x20 not 0x24
+0075bd40	100.0	150	3	default	improved from 99.8%: inner-loop start as Tn(e->head)->next (x ? x : x join on the reloaded head pointer) gives the eax temp; found by a 112-variant sink

@@ -1,0 +1,3 @@
+00780150	99.8	1500	6	default	unchanged: 20 Normalize forms (rolled (&x)[i] loops, J_ on x/inv/sq/sqrt, MulA/MulP helpers, pointer forms, double casts) + knobs pin/vol/pad 226 variants: x*inv mulsd roles identical
+00648240	99.8	1800	8	default	unchanged: ~180 identity lo/hi variants (J_(pair)->hi/lo, J_ on loads/stores, pin/volatile, store orders, struct copies) + knobs pin/vol/pad 412 variants; store-form identity.lo/hi=pair->lo/hi gives hi in edx but hoists g_joinLog above the lo load (99.3)
+006add80	99.8	1500	6	default	unchanged: ~45 loop-index variants (operand order, J_ on i/stride/offset/this/data, casts, Elem/Idx helpers, locals, loop forms) + knobs pin/vol/pad 227 variants: i*stride imul roles stay stride=eax
