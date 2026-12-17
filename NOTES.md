@@ -447,6 +447,21 @@ bool, while(!done) and for(;;) all rotate. Adapt the idea (a memory-resident str
   check.py silently scores the sister (a fake MATCH on 0051e120 was reverted). automatch --methods twin --retry found
   no new exact twins. Partial twins are nearly exhausted.
 
+### Finding 2026-12-17: part of the exe was built with VS .NET 2003 (cl 13.10), not VS2005
+- The exe's Rich header (decode: XOR key after "Rich", entries from "DanS") lists the compilers of every linked object:
+  Utc1400_CPP build 50727 x1635 and Utc1400_C x35 (VS2005 = our VM's cl 14.00), but also **Utc1310_CPP build 3077
+  x133** (VS .NET 2003 RTM, cl 13.10.3077) and Utc1310_CPP/C build 4035 x5 (VS2003 SP1 / Toolkit). Prebuilt
+  third-party libs (Wwise SDK, maybe Havok) are the likely source.
+- Supporting test: Wwise plugin factory 00a12820 written in the real SDK shape (placement `new(alloc) CFx()`, CAkLock
+  base calling InitializeCriticalSection, WwiseIncludes 2016.1 used as a map) reaches the same 95.7% as the hand version;
+  the last diff is lea eax vs lea ecx, and NO flag set changes it (/O1 best; /O2,/Ox,/Os,/Oy-,/Gr much worse;
+  /EHsc,/GS-,/Ob1,/arch:SSE2,/GX identical). Register choice that no source/flag moves = a different compiler build.
+- Next step: get cl 13.10.3077 (Visual C++ Toolkit 2003 or VS .NET 2003) into the VM, add a `// COMPILER: 1310` line
+  to check.py/cl2005.py, and re-score the Wwise/Havok partials. Map which address ranges are 13.10 by trying both.
+- WwiseIncludes (github.com/audiokinetic/WwiseIncludes, Apache-2.0 dual license) starts at 2016.1: layouts differ from
+  the 2007 SDK (e.g. IAkPluginMemAlloc::Malloc is vtable slot 0 in the exe, slot 1 in 2016), but class names, CAkLock,
+  AK_PLUGIN_NEW, AkArray etc. are a good map. Clone at /Users/serdalkocak/WwiseIncludes-2016.1 (not in the repo).
+
 ### Research backlog (not started; ranked by expected payoff)
 1. **Wwise build fingerprint.** Wwise operator!= and memory-operand vcalls are the largest blocked group (agents log 0.0).
    Check Wwise code for /GS cookies, frame-pointer use, stack-check calls, inlining style; try flag sets on 2-3 samples to
