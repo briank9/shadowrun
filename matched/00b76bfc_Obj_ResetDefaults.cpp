@@ -1,4 +1,4 @@
-// STATUS: 69.6% x87 const float load first in original; ours loads eax/zeros in other order | improved from 23.7% by flags /O1 /Gy (units.py: compilation-unit flags)
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 extern const float g_resetFloat;
 
@@ -23,8 +23,9 @@ struct ResetObj {
 
 // FUNCTION: 00b76bfc
 ResetObj& ResetObj::ResetDefaults() {
+    float t = g_resetFloat;
+    f28 = t;
     fc = -1;
-    f28 = g_resetFloat;
     f4 = 0;
     f8 = 0;
     f14 = 0;

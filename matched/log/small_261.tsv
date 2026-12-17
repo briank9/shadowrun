@@ -1,0 +1,15 @@
+00bb4ab2	82.1	240	6	/O1 /Gy	Table_GetPackedEntry: (r & 0xffff0000)|lo as mov ax,cx not reproduced by union/ushort-pointer returns (4 forms swept)
+008a46d0	20.0	300	8	default	Array_MoveBackward18: first/last as int and pointer-arith loop forms swept (8 variants); original keeps one temp in esi
+008c2390	100.0	0	0	default	already MATCH before this run (not re-worked)
+008dc7e0	30.8	120	2	/O2 /Gy /EHsc	IsValueBelowThreshold: original uses fcompi (needs /G6 which check.py does not apply); not matched
+00942980	100.0	0	0	default	already MATCH before this run (not re-worked)
+00985a50	73.1	180	4	default	LspUploadManager::vf0D: 108 control-flow variants swept; block layout of the return-1/zero blocks not reproduced
+00b73d1c	100.0	0	0	default	already MATCH before this run (not re-worked)
+00b74f49	100.0	0	0	default	already MATCH before this run (not re-worked)
+00b7b751	100.0	0	0	default	already MATCH before this run (not re-worked)
+00b83376	100.0	0	0	/O1 /Oy- /Gy	already MATCH in the file (status line was stale at 43.4%); verified with check.py
+00b9c1f1	100.0	0	0	default	already MATCH before this run (not re-worked)
+00ba0968	100.0	0	0	default	already MATCH before this run (not re-worked)
+00ba3977	100.0	0	0	default	already MATCH before this run (not re-worked)
+00ba747d	100.0	0	0	default	already MATCH before this run (not re-worked)
+00bcd120	100.0	0	0	default	already MATCH before this run (not re-worked)

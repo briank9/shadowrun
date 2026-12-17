@@ -1,12 +1,12 @@
-// STATUS: 8.5% cdecl form with the pushed-local calls; stack offsets of the second virtual call and the final pop do not reconcile yet
-// FLAGS: /O1 /Gy
-struct Writer;
-struct WriterVt {
-  void* s0; void* s1; void* s2; void* s3; void* s4; void* s5;
-  Writer* (__stdcall *put)(void* p, int n);
-};
+// STATUS: MATCH
 struct Writer {
-  WriterVt** vt;
+  virtual void s0();
+  virtual void s1();
+  virtual void s2();
+  virtual void s3();
+  virtual void s4();
+  virtual void s5();
+  virtual Writer* put(void* p, int n);
   int pad_4[3];
   unsigned pos;
   unsigned end;
@@ -15,8 +15,9 @@ struct Writer {
 // FUNCTION: 0046e1b0
 void Stream_WriteDword(Writer* w) {
   int v;
-  Writer* r = w->vt[0]->put(&v, 4);
-  r->vt[0]->put(&v, 4);
-  w->pos += 4;
-  if (w->end < w->pos) w->end = w->pos;
+  Writer* r = w->put(&v, 4);
+  unsigned n;
+  r->put(&n, 4);
+  w->pos += n;
+  if (w->pos > w->end) w->end = w->pos;
 }

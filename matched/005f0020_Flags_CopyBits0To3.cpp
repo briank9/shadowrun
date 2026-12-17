@@ -1,4 +1,4 @@
-// STATUS: 13.6% first attempt; original reloads the field after the first store and uses a memory xor
+// STATUS: MATCH
 struct FlagsHolder {
     char pad_0[0x20];
     unsigned f;
@@ -7,11 +7,8 @@ struct FlagsHolder {
 
 // FUNCTION: 005f0020
 void FlagsHolder::CopyBits0To3(unsigned* p) {
-    unsigned v = *p;
-    f = f ^ ((f ^ v) & 1);
-    unsigned u = (v ^ f) & 2 ^ f;
-    f = u;
-    u = (v ^ u) & 4 ^ u;
-    f = u;
-    f = (v ^ u) & 8 ^ u;
+    f = (*(volatile unsigned*)&f) ^ (((*(volatile unsigned*)&f) ^ *p) & 1);
+    f = (((*p ^ f) & 2) ^ f);
+    f = (((*p ^ f) & 4) ^ f);
+    f = (((*p ^ f) & 8) ^ f);
 }

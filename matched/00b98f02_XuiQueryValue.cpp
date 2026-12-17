@@ -1,4 +1,4 @@
-// STATUS: 85.2% frame/call order right; ret path: original does jl to a shared xor eax block, ours stores 0 to local
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 int __stdcall Xui_IsEnabledFlag2(unsigned);
 long __stdcall Path_ResolveOrAssign(unsigned* out, unsigned a, unsigned b);
@@ -12,8 +12,6 @@ unsigned __stdcall XuiQueryValue(unsigned param_1, unsigned param_2)
         param_1 = 0;
     }
     iVar1 = Path_ResolveOrAssign(&local_8, param_1, param_2);
-    if (iVar1 < 0) {
-        local_8 = 0;
-    }
-    return local_8;
+    if (iVar1 >= 0) return local_8;
+    return 0;
 }

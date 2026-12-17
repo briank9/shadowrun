@@ -1,0 +1,15 @@
+006ca8b0	100.0	0	0	default	already MATCH in matched file (verified with check.py, no work this round)
+006fe860	100.0	0	0	default	already MATCH in matched file (verified with check.py, no work this round)
+00701440	100.0	0	0	default	already MATCH in matched file (verified with check.py, no work this round)
+0071da80	100.0	0	0	default	already MATCH in matched file (verified with check.py, no work this round)
+00762460	100.0	0	0	default	already MATCH in matched file (verified with check.py, no work this round)
+0077be40	100.0	0	0	default	already MATCH in matched file (verified with check.py, no work this round)
+007a6640	76.9	0	3	default	store order (f98 before f94) and param-in-esi variants: 17.3 best - 76.9 unchanged
+007c30d0	100.0	0	0	default	already MATCH in matched file (verified with check.py, no work this round)
+00846170	12.9	0	1	/O2 /Gy /EHsc	copy-loop shape differs (dst in eax, end in esi, 52 vs 62 bytes) - 12.9 unchanged, not reworked
+008886d0	100.0	0	0	default	already MATCH in matched file (verified with check.py, no work this round)
+008a46d0	50.0	0	2	default	IMPROVED from 20.0: load d[0] source before the pointer decrement (preload form, 52 bytes); register roles still differ
+008c2390	100.0	0	0	default	already MATCH in matched file (verified with check.py, no work this round)
+008dc7e0	30.8	0	2	/O2 /Gy /EHsc	original uses fcompi (P6); /G6 no effect, shape variants worse - 30.8 unchanged
+00942980	100.0	0	0	default	already MATCH in matched file (verified with check.py, no work this round)
+00985a50	73.1	0	5	default	block layout: original places `mov eax,1` before the shared xor exit; goto/ifelse/return variants no better - 73.1 unchanged

@@ -1,0 +1,20 @@
+0040e160	100.0	0	0	default	already MATCH before this run (not re-worked)
+004164d0	100.0	0	0	default	already MATCH before this run (not re-worked)
+0042b6d0	100.0	0	0	default	already MATCH before this run (not re-worked)
+00455990	100.0	0	0	default	already MATCH before this run (not re-worked)
+0045d710	30.5	300	6	/O2 /Gy	Vec8_GetSize: 59-byte shape found by sink; o/flag register order and first-path store order still differ
+0046e1b0	100.0	330	4	default	Stream_WriteDword: virtual put (thiscall, slot 6) + second int local in dead param slot; compare written as pos > end
+00480320	100.0	0	0	default	already MATCH before this run (not re-worked)
+004a11d0	100.0	0	0	default	already MATCH before this run (not re-worked)
+004b8bb0	100.0	0	0	default	already MATCH before this run (not re-worked)
+00529cb0	100.0	0	0	default	already MATCH before this run (not re-worked)
+0053a530	45.8	240	6	/O2 /Gy /EHsc /arch:SSE2	vf06: volatile target kept; cmp [eax+4],0 form and non-tail call with esi-saved p3 not reproduced
+0057ea70	100.0	0	0	default	already MATCH before this run (not re-worked)
+005924b0	37.3	240	8	default	Rng_ModuloIndexPick: existing best kept; zero-branch layout tried (sink, 5 forms); esi save missing
+005d6c50	100.0	0	0	default	already MATCH before this run (not re-worked)
+005f0020	100.0	120	4	/O1 /Gy (default file flags)	Flags_CopyBits0To3: f read via *(volatile unsigned*)&f in first statement only; later statements plain
+005f5f80	100.0	0	0	default	already MATCH before this run (not re-worked)
+005f70c0	100.0	0	0	default	already MATCH before this run (not re-worked)
+00617fb0	100.0	0	0	default	already MATCH before this run (not re-worked)
+0061cc80	100.0	0	0	default	already MATCH before this run (not re-worked)
+0065a900	100.0	0	0	default	already MATCH before this run (not re-worked)

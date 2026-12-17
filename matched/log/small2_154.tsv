@@ -1,0 +1,12 @@
+008ea3a0	86.0	240	4	default	xor-before-vptr store order not reproduced by member/volatile/body variants; kept file (86%)
+008ef310	100.0	0	0	default	already matched (file on disk)
+00915190	100.0	0	0	default	already matched (file on disk)
+00915c85	0.0	0	0	-	SEH catch funclet (Catch_All), not source: no file written
+00924fa0	100.0	0	0	default	already matched (file on disk)
+00925030	100.0	0	0	default	already matched (file on disk)
+00947160	100.0	0	0	default	already matched (file on disk)
+0097d860	100.0	0	0	default	already matched (file on disk)
+00989350	0.0	0	0	-	__alloca_probe, hand-written CRT asm: no file written
+0098af20	9.3	540	9	default	rep stosd/stosb intrinsics and loop forms all build a 60-75 byte body; kept memset file (9.3%)
+00b88757	100.0	0	0	/O1 /Gy	already matched (file on disk)
+00b8a587	100.0	0	0	/O1 /Oy- /Gy	already MATCH on disk (file read-only); re-scored 100 at logging time

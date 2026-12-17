@@ -1,0 +1,20 @@
+00b98f02	100.0	0	1	/O1 /Gy	MATCH: early `if (iVar1<0) return 0; return local_8;` (sink variant ifge) gives the shared xor/jl block
+00b9e068	100.0	0	1	/O1 /Gy	MATCH: Range_SetClampedPosition as __thiscall member of Ctx (ecx=this reloaded before the 2nd call)
+00ba0b88	100.0	0	0	/O1 /Gy	already MATCH in matched file (verified with check.py, no work this round)
+00ba4aa0	100.0	0	0	/O1 /Gy	already MATCH in matched file (verified with check.py, no work this round)
+00ba7795	100.0	0	0	/O1 /Gy	already MATCH in matched file (verified with check.py, no work this round)
+00ba8d5a	100.0	0	0	/O1 /Gy	already MATCH in matched file (verified with check.py, no work this round)
+00baf247	100.0	0	0	/O1 /Gy	already MATCH in matched file (verified with check.py, no work this round)
+00bb0846	100.0	0	0	/O1 /Gy /Gz	already MATCH in matched file (verified with check.py, no work this round)
+00bc4540	63.0	0	4	/O1 /Gy	tag global: int/MemTag/join variants all same (push [g] vs original mov ecx,[g]; push ecx) - 63.0 unchanged
+00408db0	100.0	0	0	default	already MATCH in matched file (verified with check.py, no work this round)
+0042d8b0	100.0	0	0	default	already MATCH in matched file (verified with check.py, no work this round)
+0042e9a0	100.0	0	0	default	already MATCH in matched file (verified with check.py, no work this round)
+0043f130	100.0	0	0	default	already MATCH in matched file (verified with check.py, no work this round)
+00446900	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already MATCH in matched file (verified with check.py, no work this round)
+00467320	100.0	0	0	default	already MATCH in matched file (verified with check.py, no work this round)
+00482e90	100.0	0	0	default	already MATCH in matched file (verified with check.py, no work this round)
+004ad950	100.0	0	0	default	already MATCH in matched file (verified with check.py, no work this round)
+004b2450	100.0	0	0	/O2 /Gy	already MATCH in matched file (verified with check.py, no work this round)
+004bcba0	46.7	0	4	default	loop shape/int-type/flags (O1,O2 Oy-) variants tried; Comperand kept in edi not eax - 46.7 unchanged
+004ca8f0	32.7	0	2	default	store-order search (240 permutations of 5 stores x vt position): best 29.1 - original pushes &m before the f4/fc/vptr stores; 32.7 unchanged

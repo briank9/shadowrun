@@ -1,11 +1,13 @@
-// STATUS: 14.5% loop shape/register use differs: original keeps one temp (esi) and tests the source pointer after the subtracts; ours uses two temps
+// STATUS: 50.0% loop shape/register use differs (first/last int; original keeps one temp in esi)
 // FUNCTION: 008a46d0
 void Array_MoveBackward18(int first, int last, unsigned* d) {
-    for (; first != last; last = last - 0x18) {
-        d[-6] = *(unsigned*)(last - 0x18);
-        d[-4] = *(unsigned*)(last - 0x10);
-        d[-3] = *(unsigned*)(last - 0xc);
-        d[-2] = *(unsigned*)(last - 0x8);
+    while (first != last) {
+        unsigned v0 = *(unsigned*)(last - 0x18);
+        last = last - 0x18;
         d = d - 6;
+        d[0] = v0;
+        d[2] = *(unsigned*)(last + 0x8);
+        d[3] = *(unsigned*)(last + 0xc);
+        d[4] = *(unsigned*)(last + 0x10);
     }
 }

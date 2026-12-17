@@ -1,4 +1,4 @@
-// STATUS: 19.0% begin pointer kept in eax (original keeps it in edx) and the out/flag args are loaded in the other registers; two-path shape not reproduced
+// STATUS: 30.5% remaining: stack/register order of o/flag vs begin
 // FLAGS: /O2 /Gy
 struct Out {
   int pad_0;
@@ -14,13 +14,13 @@ struct Vec8 {
 
 // FUNCTION: 0045d710
 int Vec8::GetSize(Out* o, int* flag) {
-  int r = 0;
+  int e = end;
   if (begin == 0) {
-    o->size = r;
+    o->size = 0;
     *flag = 1;
-    return r;
+    return 0;
   }
-  o->size = (end - begin) >> 3;
+  o->size = (e - begin) >> 3;
   *flag = 1;
-  return r;
+  return 0;
 }

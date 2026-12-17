@@ -1,0 +1,17 @@
+0098a0c0	100.0	0	0	/O1 /Gy	already matched (file on disk)
+00b7b7b4	100.0	0	0	/O1 /Oy- /Gy	already matched (file on disk)
+00b80808	100.0	0	0	/O1 /Gy	already matched (file on disk)
+00b80b61	100.0	180	3	/O1 /Gy	FLAGS /O1 /Gy + error-branch-first layout; extern global instead of raw 0x19871d0 literal
+00b80c4e	100.0	120	2	/O1 /Gy	raw global literal 0x19871d0 replaced by extern g_xuiFieldTable (relocation); MATCH
+00b80ccd	100.0	180	3	/O1 /Gy	raw global literal -> extern; error-branch-first layout; MATCH
+00b8103f	100.0	180	3	/O1 /Gy	raw global literal -> extern; error-branch-first layout; MATCH
+00b8353d	100.0	0	0	/O1 /Gy	already matched (file on disk)
+00b88bef	100.0	0	0	/O1 /Gy	already matched (file on disk)
+00b894f4	100.0	0	0	/O1 /Oy- /GS- /Gy	already matched (file on disk)
+00b9a3ff	100.0	0	0	/O1 /Gy	already matched (file on disk)
+00ba0a0c	71.1	540	9	/O2 /Gy	loop form and flags /O1,/O2 /Oy-, /EHsc tried; 2 movzx+2 inc structure not reproduced (71.1%)
+00baf433	100.0	0	0	/O1 /Gy	already matched (file on disk)
+00bb3d8a	100.0	0	0	/O1 /Gy /Gz	already matched (file on disk)
+00bc44c0	100.0	0	0	/O2 /Gy	already matched (file on disk)
+00408c90	100.0	0	0	default	already matched (file on disk)
+00408cc0	100.0	0	0	default	already matched (file on disk)

@@ -1,0 +1,20 @@
+00b74fb1	100.0	0	0	default	already MATCH before this run (not re-worked)
+00b767a0	100.0	0	0	default	already MATCH before this run (not re-worked)
+00b76814	100.0	0	0	default	already MATCH before this run (not re-worked)
+00b76bfc	100.0	60	2	/O1 /Gy	ResetDefaults: float t = g_resetFloat loaded first, then fc=-1, then f28 = t (sink variant f1_0)
+00b814a4	100.0	0	0	default	already MATCH before this run (not re-worked)
+00b814dc	100.0	0	0	default	already MATCH before this run (not re-worked)
+00b8153c	100.0	0	0	default	already MATCH before this run (not re-worked)
+00b88033	38.3	240	6	default	PushPair: single-exit and null-path forms tried (36+6 variants); jmp to shared epilogue and xor/inc return not reproduced
+00b899d8	100.0	0	0	default	already MATCH before this run (not re-worked)
+00b9e8ed	100.0	0	0	default	already MATCH before this run (not re-worked)
+00ba277b	40.4	360	9	default	Array_ForEachThenFree: volatile cast on cb, base lea placement and loop forms swept (104 variants); 57 bytes vs 56
+00ba3887	100.0	0	0	default	already MATCH before this run (not re-worked)
+00ba7ea3	100.0	0	0	default	already MATCH before this run (not re-worked)
+00bb58a8	35.7	0	0	/O1 /Oy- /Gy	existing best kept (not re-worked this run)
+00408c50	100.0	0	0	default	already MATCH before this run (not re-worked)
+00414f70	100.0	0	0	default	already MATCH before this run (not re-worked)
+00427a40	100.0	0	0	default	already MATCH before this run (not re-worked)
+00427e30	100.0	0	0	default	already MATCH before this run (not re-worked)
+00453150	54.4	300	5	default	CopyRectAndFlags: __m64 gives movq mm0 (original movq xmm0); plain int/__int64/float pair structs and __m128i intrinsics all worse; existing kept
+00462080	100.0	0	0	default	already MATCH before this run (not re-worked)
