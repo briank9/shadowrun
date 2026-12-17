@@ -1,0 +1,20 @@
+005357b0	100.0	1	1	default	thiscall return D3DERR_INVALIDCALL (8 args)
+00535830	100.0	1	1	default	thiscall return D3DERR_INVALIDCALL (7 args)
+005358d0	100.0	1	1	default	thiscall return D3DERR_INVALIDCALL (9 args)
+0053d970	100.0	1	1	default	virtual stores extern vftable at +0x70
+00543320	100.0	1	1	default	fastcall stores ecx to global and returns it
+0055e9f0	100.0	1	1	default	this+0x70 tail call to member
+005b2750	100.0	1	1	default	base vf32 then return true
+005b4b50	100.0	1	1	default	this+0x3c tail call to member
+005c64b0	100.0	1	1	default	clears byte at +0xad
+005c6500	100.0	1	1	default	increments dword at +0xb0
+005d5250	100.0	1	1	default	this+0x78 tail call to member
+005f4ae0	100.0	1	1	default	sets byte at +0x190
+005f4b10	100.0	1	1	default	sets byte at +0x192
+005f4b80	100.0	1	1	default	virtual sets byte at +0x19a
+005f4b90	100.0	1	1	default	sets byte at +0x19b
+0062dfb0	100.0	1	1	default	cdecl returns dword at arg+8
+0063b2f0	100.0	1	1	default	sets byte at +0xbc0
+0063eda0	100.0	1	1	default	virtual sets dword at +0x78 to 0x16
+00653120	100.0	1	1	default	virtual bool setne on dword at +0x78
+00653400	100.0	1	1	default	virtual sets byte at +0x36e0

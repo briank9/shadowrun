@@ -1,0 +1,20 @@
+00407a50	100.0	0	1	default	stdcall return D3DERR_INVALIDCALL (1 arg)
+00407a60	100.0	1	1	default	stdcall return D3DERR_INVALIDCALL (5 args)
+00407ab0	100.0	2	1	default	stdcall return E_FAIL (3 args)
+00407ac0	100.0	1	1	default	thiscall return E_FAIL (4 args)
+00407c50	100.0	0	1	default	stdcall return 1 (6 args)
+00407c70	100.0	1	1	default	stdcall return 1 (1 arg)
+00407c80	100.0	1	1	default	stdcall return 1 (7 args)
+00407c90	100.0	1	1	default	stdcall return 1 (4 args)
+00407ce0	100.0	0	1	default	stdcall return 1 (12 args)
+00407dc0	100.0	1	1	default	stdcall return 1 (5 args)
+00407df0	100.0	0	1	default	stdcall return 1 (2 args)
+00407eb0	100.0	1	1	default	stdcall return 1 (8 args)
+00407f10	100.0	1	1	default	stdcall return 1 (9 args)
+00407f40	100.0	0	1	default	thiscall return &global ret 4
+0041f100	100.0	1	1	default	fastcall this+0x74 tail call
+0042c4e0	100.0	1	1	default	byte global = 1
+00441f10	100.0	0	1	default	this+0x54 = 2
+00441f20	100.0	1	1	default	this+0x54 = 3
+0045c740	100.0	1	1	default	thiscall return E_NOTIMPL (2 args)
+0045cbd0	100.0	1	1	default	thiscall return E_NOTIMPL (3 args)

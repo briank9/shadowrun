@@ -1,0 +1,20 @@
+0085b440	100.0	2	1	default	fastcall forwards edx; vptr[8] loaded into eax then jmp eax
+00861750	100.0	1	1	/O2 /Gy /EHsc	mov ecx,[ecx]; tail jmp inner thiscall
+00871d60	100.0	1	1	/O2 /Gy /EHsc	fld dword [ecx+0xc8]
+00877140	100.0	1	1	/O2 /Gy /EHsc	virtual tail jmp slot 0x60 via edx
+00886d90	100.0	1	1	/O2 /Gy /EHsc	fld dword [ecx+0xc8]
+00887980	100.0	1	1	default	mov al,[ecx+0x426]
+00887ac0	100.0	1	1	default	mov eax,[ecx+0x3a0]
+00887ad0	100.0	1	1	default	lea eax,[ecx+0x374]
+00887ae0	100.0	1	1	default	lea eax,[ecx+0x378]
+008afde0	100.0	1	1	default	virtual self-call tail jmp slot 0x3c via edx
+008d17e0	100.0	1	1	default	lea eax,[ecx+0x354]
+008d17f0	100.0	1	1	default	lea eax,[ecx+0x360]
+008d1800	100.0	1	1	default	lea eax,[ecx+0x36c]
+008d1810	100.0	1	1	default	lea eax,[ecx+0x378]
+008d6310	100.0	1	1	default	fld dword [ecx+0xc8]
+008d7a70	100.0	1	1	default	fld dword [ecx+0xc8]
+00911660	100.0	1	1	default	mov eax,[ecx+0xd8]
+0091e030	100.0	1	1	default	mov eax,[ecx+0xb0]
+00929250	100.0	1	1	default	mov eax,[ecx+0x210]
+00938e20	100.0	1	1	default	empty virtual dtor stores vftable
