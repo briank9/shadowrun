@@ -1,0 +1,3 @@
+009c4d10	100.0	56	0	/O2 /Gy	linked-list broadcast Notify(a,b,c)
+009c6750	100.0	56	0	/O2 /Gy	locked DegToRadDelta*0.5 at +0x10
+009c6790	100.0	56	0	/O2 /Gy	locked DegToRadDelta*0.5 at +0x14
