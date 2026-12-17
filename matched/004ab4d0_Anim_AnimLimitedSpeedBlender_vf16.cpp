@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // Anim::AnimLimitedSpeedBlender::vf16
 struct S_004ab4d0 { bool vf16(); };
 // FUNCTION: 004ab4d0

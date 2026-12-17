@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // Adept::AIInterface::vf15
 struct S_0050ab10 { void vf15(int); };
 // FUNCTION: 0050ab10

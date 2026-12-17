@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // Anim::PoseHolder::vf0F
 struct S_004b43f0 { void vf0F(int, int); };
 // FUNCTION: 004b43f0

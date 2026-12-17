@@ -1,0 +1,20 @@
+004a21a0	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	AnimAimPoseHolder::vf1E void(int) ret 4; seconds batch-averaged (44s total / 20)
+004a21b0	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	AnimAimPoseHolder::vf1F void(int,int) ret 8
+004a21c0	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	AnimAimPoseHolder::vf20 void(int) ret 4
+004a21d0	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	AnimAimPoseHolder::vf0E float returns 0.0 (fldz)
+004a21e0	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	AnimAimPoseHolder::vf0F void(int,int) ret 8
+004a21f0	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	AnimAimPoseHolder::vf12 float returns 0.0 (fldz)
+004a2200	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	AnimAimPoseHolder::vf18 void(int) ret 4
+004a9350	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	AnimBlender::vf22 void(int,int,int) ret 0xc
+004ab4d0	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	AnimLimitedSpeedBlender::vf16 bool returns true
+004b0c40	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	AnimStateEngine::vf22 bool returns false
+004b2c40	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	AnimHolder::vf18 void(int) ret 4
+004b2f60	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	AnimSpeedHolder::vf16 bool returns true
+004b3200	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	AnimTimeHolder::vf16 bool returns true
+004b43f0	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	PoseHolder::vf0F void(int,int) ret 8
+004b4800	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	BlenderNodeBase::vf0B void(int) ret 4
+004b4810	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	BlenderNodeBase::vf0C void(int,int,int) ret 0xc
+004b8540	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	Stub_NoopC stdcall void(int,int,int) ret 0xc
+004cb5e0	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	Application::vf1E void(int,int,int,int) ret 0x10
+004cb600	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	Application::vf22 void(int,int) ret 8
+004cb620	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	Application::vf26 void(int) ret 4

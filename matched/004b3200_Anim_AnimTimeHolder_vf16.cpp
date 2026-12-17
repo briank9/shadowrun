@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // Anim::AnimTimeHolder::vf16
 struct S_004b3200 { bool vf16(); };
 // FUNCTION: 004b3200

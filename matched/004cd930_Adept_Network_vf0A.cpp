@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // Adept::Network::vf0A
 struct S_004cd930 { bool vf0A(); };
 // FUNCTION: 004cd930

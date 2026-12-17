@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // Adept::SectorMap::vf32
 struct S_004cdd90 { void vf32(int); };
 // FUNCTION: 004cdd90
