@@ -1,0 +1,20 @@
+0051d680	100.0	1	1	default	ret 4 thiscall void(int) empty
+0051d690	100.0	1	1	default	ret 4 thiscall void(int) empty
+0051d6a0	100.0	1	1	default	ret 4 thiscall void(int) empty
+0051d6b0	100.0	0	1	default	ret 4 thiscall void(int) empty
+0051d6c0	100.0	1	1	default	ret 8 thiscall void(int,int) empty
+00526600	100.0	1	1	default	ret 4 thiscall void(int) empty
+00526610	100.0	0	1	default	ret 4 thiscall void(int) empty
+00526620	100.0	1	1	default	ret 4 thiscall void(int) empty
+00526630	100.0	1	1	default	ret 8 thiscall void(int,int) empty
+005266a0	100.0	1	1	default	xor eax,eax int 0
+00529420	100.0	1	1	default	ret 4 thiscall void(int) empty
+00529440	100.0	1	1	default	ret 0x10 thiscall void(int x4) empty
+00529fa0	100.0	1	1	default	ret 4 thiscall void(int) empty
+0052bd20	100.0	0	1	default	ret 8 thiscall void(int,int) empty
+0052bd50	100.0	1	1	default	xor al,al bool false
+0052bd60	100.0	1	1	default	mov al,1 bool true
+0052bd70	100.0	0	1	default	mov al,1 bool true
+0052bd80	100.0	1	1	default	mov al,1 bool true
+0052bdf0	100.0	0	1	default	fldz float 0
+0052be00	100.0	1	1	default	fldz float 0
