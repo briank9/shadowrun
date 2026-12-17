@@ -45680,7 +45680,7 @@ matched/00b7a7e9_Xui_TabPropertyTable.cpp	833ee0a8030d	00b7a7e9	Xui_TabPropertyT
 matched/00b7aa14_Desc_TextureFileNameProps.cpp	09cacaa78aac	00b7aa14	Desc_TextureFileNameProps	100.0	594
 matched/00b7ac66_Query_ResourceStatus.cpp	258a49db3f3b	00b7ac66	Query_ResourceStatus	100.0	100
 matched/00b7acca_Registry_LookupFieldLocked.cpp	16f8f04f6f13	00b7acca	Registry_LookupFieldLocked	50.9	53
-matched/00b7acff_Class_LookupFieldIfNonNull.cpp	76f722c8d320	00b7acff	Class_LookupFieldIfNonNull	58.8	17
+matched/00b7acff_Class_LookupFieldIfNonNull.cpp	76b95a17d43f	00b7acff	Class_LookupFieldIfNonNull	100.0	17
 matched/00b7ad10_Dtor_ReleaseArrayAndClear.cpp	d291f267b1f6	00b7ad10	Dtor_ReleaseArrayAndClear	45.0	59
 matched/00b7ad4b_Handle_NotifyCallbacks.cpp	0e90a8f4d41d	00b7ad4b	Handle_NotifyCallbacks	92.3	169
 matched/00b7adf4_Resource_InvokeChainForHandle.cpp	0281e32c116d	00b7adf4	Resource_InvokeChainForHandle	100.0	214
