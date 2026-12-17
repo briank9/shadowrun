@@ -1,4 +1,6 @@
-// STATUS: 97.2% Name operator= addref lea vs add, Invert load scheduling, Multiply product order (k=1 first in original), res register esi vs ebx in tail
+// STATUS: 98.6% Multiply k=0/k=1 product roles (left cols / right rows swapped in every element), Name addref lea vs add, res esi vs ebx in tail
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+template<class T> __forceinline T& PIN_(T& x) { T& q = x; return q; }
 template<class T> inline T Tn(T x){ return x ? x : x; }
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
@@ -91,12 +93,12 @@ struct Matrix {
         copy.m[0][0] = (*this)(0, 0);
         copy.m[0][1] = (*this)(0, 1);
         copy.m[0][2] = (*this)(0, 2);
-        copy.m[1][0] = (*this)(1, 0);
+        PIN_(copy.m[1][0]) = (*this)(1, 0);
         copy.m[1][1] = (*this)(1, 1);
         copy.m[1][2] = (*this)(1, 2);
         copy.SetRow(2, m[2]);
         copy.SetRow(3, m[3]);
-        float* d = &m[0][0];
+        float* d = J_(&m[0][0]);
         const float* s = &copy.m[0][0];
         d[0] = s[0];
         d[1] = s[3];

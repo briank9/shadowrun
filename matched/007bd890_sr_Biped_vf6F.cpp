@@ -1,4 +1,4 @@
-// STATUS: 97.7% floating-point instruction order and XMM register choices in normalization, rotation and threshold check
+// STATUS: 98.0% rotation results in separate rx/rz floats (x store now scheduled before the z dot like the original); left: rz/dir slots (original reuses dir.x/dir.z slots, ours packs differently -> many [esp+N] offsets), y/z normalize mulsd dest, threshold cvtps2pd order
 #include <math.h>
 extern const float g_minLengthSq;                         // 0x00f1b174, 0.0001f
 
@@ -252,9 +252,10 @@ bool Biped::vf6F(Params* p, Event* e)
         case 7: stateId = 39; break;
         case 6: stateId = 8; break;
         }
+        float rx, rz;
         float sq = dir.x * dir.x + dir.y * dir.y + dir.z * dir.z;
         if (sq < g_minLengthSq) {
-            dir.x = dir.y = dir.z = 0.0f;
+            rx = rz = 0.0f;
         } else {
             float inv = 1.0f / sqrtf(sq);
             dir.x *= inv;
@@ -264,9 +265,8 @@ bool Biped::vf6F(Params* p, Event* e)
             dir.y = -dir.y;
             dir.z = -dir.z;
             const float* m = Rotation(reference.ResolveObject()).m;
-            float x = m[0] * dir.x + m[1] * dir.y + m[2] * dir.z;
-            dir.z = m[6] * dir.x + m[7] * dir.y + m[8] * dir.z;
-            dir.x = x;
+            rx = m[0] * dir.x + m[1] * dir.y + m[2] * dir.z;
+            rz = m[6] * dir.x + m[7] * dir.y + m[8] * dir.z;
         }
 
         AnimState* a = primary[index].Get();
@@ -287,7 +287,7 @@ bool Biped::vf6F(Params* p, Event* e)
                     } else if (e->special) {
                         if (a) a->Order(68);
                         if (b) b->Order(68);
-                    } else if (dir.z >= 0.0f) {
+                    } else if (rz >= 0.0f) {
                         if (now - lastTransition < 1.0) {
                             if (a) a->Order(32);
                             if (b) b->Order(32);
@@ -298,7 +298,7 @@ bool Biped::vf6F(Params* p, Event* e)
                         } else if ((e->category == 10 || e->category == 1) && p->allowTransition) {
                             lastTransition = now;
                             root->Transition(67, stateId);
-                        } else if (e->value >= p->minimum && flag989 && fabsf(dir.x) < 0.5f) {
+                        } else if (e->value >= p->minimum && flag989 && fabsf(rx) < 0.5f) {
                             lastTransition = now;
                             root->Transition(23, stateId);
                         } else if (total >= p->totalThreshold && (flag989 || p->alternate)) {
@@ -319,7 +319,7 @@ bool Biped::vf6F(Params* p, Event* e)
                         } else if ((e->category == 10 || e->category == 1) && p->allowTransition) {
                             lastTransition = now;
                             root->Transition(68, stateId);
-                        } else if (e->value >= p->minimum && flag989 && fabsf(dir.x) < 0.5f) {
+                        } else if (e->value >= p->minimum && flag989 && fabsf(rx) < 0.5f) {
                             lastTransition = now;
                             root->Transition(24, stateId);
                         } else if (total >= p->totalThreshold && (flag989 || p->alternate)) {
@@ -340,7 +340,7 @@ bool Biped::vf6F(Params* p, Event* e)
                     } else if (e->special) {
                         if (a) a->Order(68);
                         if (b) b->Order(68);
-                    } else if (dir.z >= 0.0f) {
+                    } else if (rz >= 0.0f) {
                         if (total >= p->totalThreshold && (e->category == 10 || e->category == 1) &&
                             p->allowTransition && !actor && now - lastTransition > 1.0) {
                             lastTransition = now;
@@ -371,7 +371,7 @@ bool Biped::vf6F(Params* p, Event* e)
                     } else if (e->special) {
                         if (a) a->Order(68);
                         if (b) b->Order(68);
-                    } else if (dir.z >= 0.0f) {
+                    } else if (rz >= 0.0f) {
                         if (a) a->Order(32);
                         if (b) b->Order(32);
                     } else {

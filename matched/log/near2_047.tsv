@@ -1,0 +1,3 @@
+009761c0	97.4	700	10	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: knobs on both forms (outer n and n-inside-if 40.5%), struct/union n+j, for/do forms, forceinline Collect helper, barriers, Tn on this/count; inside-if always gives n ebp and spills this
+00b91fa4	97.4	350	7	/O1 /Oy- /Gy	unchanged: knobs 130 variants, r-var compare, a/b zero placements, b=0 in else, forceinline Tn on zeros/parent; zero stays CSEd into ebx
+00bca6d0	100.0	1000	6	default	improved from 97.4%: knobs pin on dt hinted; sink 1920 Assign store orders x ref-pin subsets -> Assign order a, pinned r, time, dt, seq MATCH

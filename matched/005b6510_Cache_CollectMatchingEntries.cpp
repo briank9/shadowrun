@@ -1,26 +1,15 @@
-// STATUS: 97.3% first push_back: original loads e->handle before head (where=esi, node=ebx); ours where=ebx/node=esi
+// STATUS: MATCH
 // Cache_CollectMatchingEntries: walks the cache at this+0x3c and appends the handle of every entry under
 // tree node g_treeA, or (else) the handle of the object resolved from +0x84 for entries under g_treeB.
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <list>
 struct Target { int pad_0; unsigned handle; };
 struct HRef {
   unsigned h;
   HRef(Target* t) { if (t != 0) h = t->handle; else h = 0; }
 };
-struct ListNode { ListNode* next; ListNode* prev; HRef val; };
-struct HList {
-  int alloc;
-  ListNode* head;
-  int size;
-  ListNode* _Buynode(ListNode* next, ListNode* prev, const HRef& v);   // 0x46c7b0
-  void _Incsize(unsigned n);                                           // 0x46c390
-  __forceinline void push_back(Target* t) {
-    ListNode* where = head;
-    ListNode* n = _Buynode(where, where->prev, HRef(t));
-    _Incsize(1);
-    where->prev = n;
-    n->prev->next = n;
-  }
-};
+typedef std::list<HRef> HList;
 struct TreeNode;
 struct Tree { bool IsAncestorOf(TreeNode* n); };   // 0x488ca0
 extern TreeNode* g_treeA;
@@ -55,20 +44,20 @@ struct CacheIter {
 struct Owner {
   char pad_0[0x3c];
   Cache cache;           // 0x3c
-  void Collect(HList* out);
+  void Collect(std::list<HRef>* out);
 };
 
 // FUNCTION: 005b6510
-void Owner::Collect(HList* out) {
+void Owner::Collect(std::list<HRef>* out) {
   __declspec(align(8)) CacheIter it(&cache);
   it.Reset();
   for (Entry* e = it.Next(); e != 0; e = it.Next()) {
     it.Release();
     if (e->tree->IsAncestorOf(g_treeA)) {
-      out->push_back((Target*)e);
+      out->push_back(HRef((Target*)e));
     } else if (e->tree->IsAncestorOf(g_treeB)) {
       Target* o = Resolve(&g_HandleTable[e->h84 & 0xffff], e->h84);
-      if (o) out->push_back(o);
+      if (o) out->push_back(HRef(o));
     }
   }
 }
