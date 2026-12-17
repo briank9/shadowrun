@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // sr::srBipedAnimStateEngine::vf22
 struct S_008c5380 { bool vf22(); };
 // FUNCTION: 008c5380

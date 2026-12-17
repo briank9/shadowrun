@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // gaia::Squad::vf41
 struct S_005a7780 { void vf41(int, int); };
 // FUNCTION: 005a7780

@@ -1,0 +1,20 @@
+006b59d0	100.0	0	1	default	HighCapacityRenderer::vf13 thiscall void(6) ret 0x18
+006b67a0	100.0	1	1	default	BakedInstance::vf01 thiscall void(3) ret 0xc
+006b67b0	100.0	2	1	default	BakedInstance::vf02 thiscall void(2) ret 8
+006b6870	100.0	1	1	default	BakedInstance::vf12 thiscall void(2) ret 8
+006b6880	100.0	1	1	default	BakedInstance::vf14 thiscall void(3) ret 0xc
+006b6890	100.0	1	1	default	BakedInstance::vf15 thiscall void(4) ret 0x10
+006b68a0	100.0	1	1	default	BakedInstance::vf13 thiscall void(3) ret 0xc
+006b68d0	100.0	0	1	default	BakedInstance::vf18 thiscall void(int) ret 4
+006b6f00	100.0	1	1	default	TracerInstance::vf01 thiscall void(3) ret 0xc
+006b6f10	100.0	1	1	default	TracerInstance::vf02 thiscall void(2) ret 8
+006b6f90	100.0	1	1	default	TracerInstance::vf1F bool false (xor al,al; ret)
+006b6fa0	100.0	1	1	default	TracerInstance::vf20 bool false (xor al,al; ret)
+006b6fb0	100.0	0	1	default	TracerInstance::vf21 bool false (xor al,al; ret)
+006b8510	100.0	1	1	default	ParticleSystemInstance::vf01 thiscall void(3) ret 0xc
+006b8520	100.0	1	1	default	ParticleSystemInstance::vf02 thiscall void(2) ret 8
+006b8be0	100.0	0	1	default	LayerInstance::vf01 thiscall void(3) ret 0xc
+006b8bf0	100.0	1	1	default	LayerInstance::vf02 thiscall void(2) ret 8
+006b8c10	100.0	1	1	default	LayerInstance::vf1B thiscall void(int) ret 4
+006b8c50	100.0	0	1	default	LayerInstance::vf1F bool false (xor al,al; ret)
+006b8c60	100.0	1	1	default	LayerInstance::vf20 bool true (mov al,1; ret)

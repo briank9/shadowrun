@@ -1,4 +1,5 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // FUN_0063d400
+struct S_0063d400 { void FUN_0063d400(int); };
 // FUNCTION: 0063d400
-void __stdcall FUN_0063d400(int) { }
+void S_0063d400::FUN_0063d400(int) {}

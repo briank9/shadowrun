@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // Adept::Application::vf28
 struct S_004cb640 { void vf28(int, int); };
 // FUNCTION: 004cb640

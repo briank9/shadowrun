@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // gaia::Condition_Exist::vf08
 struct S_005ac1a0 { char* vf08(); };
 // FUNCTION: 005ac1a0

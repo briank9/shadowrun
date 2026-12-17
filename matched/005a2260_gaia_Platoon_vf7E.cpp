@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // gaia::Platoon::vf7E
 struct S_005a2260 { void vf7E(int); };
 // FUNCTION: 005a2260

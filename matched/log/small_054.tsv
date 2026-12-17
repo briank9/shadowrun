@@ -1,0 +1,20 @@
+005a9460	100.0	1	1	default	Action_Migrate::vf3A mov al,1; ret 4
+005a9dc0	100.0	0	1	default	Action_Alignment::vf3A mov al,1; ret 4
+005aa330	100.0	1	1	default	Action_Console::vf3A mov al,1; ret 4
+005aa5a0	100.0	2	1	default	Action_AI::vf3A mov al,1; ret 4
+005aab20	100.0	1	1	default	Action_Misc::vf3A mov al,1; ret 4
+005aaed0	100.0	1	1	default	Action_Delay::vf3A mov al,1; ret 4
+005ab550	100.0	1	1	default	Action_Counter::vf3A mov al,1; ret 4
+005aba10	100.0	1	1	default	Action_Trigger::vf3A mov al,1; ret 4
+005abd90	100.0	0	1	default	Action_Timer::vf3A mov al,1; ret 4
+005ac200	100.0	1	1	default	Condition_Exist::vf39 mov al,1; ret 4
+005b2250	100.0	1	1	default	Action::vf3A mov al,1; ret 4
+005b3090	100.0	1	1	default	CinemaTrigger::vf3D mov al,1; ret 4
+005b7dd0	100.0	1	1	default	State_Migrate::vf04 mov byte [ecx+0x3c],0; ret
+005b7de0	100.0	1	1	default	State_nullLower::vf36 mov byte [ecx+0x28],1; ret
+005ce690	100.0	0	1	default	Threat::vf0D fld1; ret 4
+005fcb00	100.0	1	1	default	Stub_ReturnFalse stdcall xor al,al; ret 4
+00609d90	100.0	1	1	default	CustomMemory::vf0E xor eax,eax; ret 8
+0061a780	100.0	1	1	default	HavokError::PopBack add dword [ecx+0x18],-1; ret
+0063c2b0	100.0	1	1	default	AbstractMessageClass::vf01 xor eax,eax; ret 8
+0063c2c0	100.0	1	1	default	AbstractMessageClass::vf02 xor eax,eax; ret 4

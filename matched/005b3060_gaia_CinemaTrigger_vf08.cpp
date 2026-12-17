@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // gaia::CinemaTrigger::vf08
 struct S_005b3060 { char* vf08(); };
 // FUNCTION: 005b3060

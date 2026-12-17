@@ -1,5 +1,7 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // PixelStorm::Event::vf5A
-struct S_006a9cf0 { int vf5A(); };
+namespace PixelStorm {
+struct Event { int vf5A(); };
 // FUNCTION: 006a9cf0
-int S_006a9cf0::vf5A() { return 0; }
+int Event::vf5A() { return 0; }
+}

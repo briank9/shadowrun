@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // sr::Teleport::vf2E
 struct S_00877150 { void vf2E(int, int, int, int); };
 // FUNCTION: 00877150

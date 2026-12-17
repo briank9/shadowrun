@@ -1,5 +1,5 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // PixelStorm::ParticleSystemInstance::vf01
 struct S_006b8510 { void vf01(int, int, int); };
 // FUNCTION: 006b8510
-void S_006b8510::vf01(int, int, int) { }
+void S_006b8510::vf01(int, int, int) {}

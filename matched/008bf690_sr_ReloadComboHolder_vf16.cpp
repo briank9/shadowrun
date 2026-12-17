@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // sr::ReloadComboHolder::vf16
 struct S_008bf690 { bool vf16(); };
 // FUNCTION: 008bf690

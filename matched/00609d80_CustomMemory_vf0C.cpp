@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // CustomMemory::vf0C
 struct S_00609d80 { bool vf0C(); };
 // FUNCTION: 00609d80

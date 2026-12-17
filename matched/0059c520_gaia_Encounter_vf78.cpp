@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // gaia::Encounter::vf78
 struct S_0059c520 { float vf78(); };
 // FUNCTION: 0059c520

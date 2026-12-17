@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // sr::SegmentSet::vf02
 struct S_00885ce0 { void vf02(int, int); };
 // FUNCTION: 00885ce0

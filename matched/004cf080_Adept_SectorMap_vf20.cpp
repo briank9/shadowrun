@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // Adept::SectorMap::vf20
 struct S_004cf080 { float vf20(); };
 // FUNCTION: 004cf080

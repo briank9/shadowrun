@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // sr::State_Fire::vf41
 struct S_0081cbb0 { void vf41(int, int); };
 // FUNCTION: 0081cbb0

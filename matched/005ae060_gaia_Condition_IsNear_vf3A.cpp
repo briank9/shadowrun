@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // gaia::Condition_IsNear::vf3A
 struct S_005ae060 { void vf3A(int); };
 // FUNCTION: 005ae060

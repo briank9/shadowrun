@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // Adept::DecalManager::vf02
 struct S_00504ad0 { void vf02(int, int); };
 // FUNCTION: 00504ad0

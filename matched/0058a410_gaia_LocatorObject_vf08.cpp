@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // gaia::LocatorObject::vf08
 struct S_0058a410 { char* vf08(); };
 // FUNCTION: 0058a410

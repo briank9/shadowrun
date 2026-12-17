@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // Elemental::RenderTargetManager::vf07
 struct S_0053b820 { int vf07(); };
 // FUNCTION: 0053b820

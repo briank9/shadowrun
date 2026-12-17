@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // sr::srPlayerAI::vf37
 struct S_0089e7d0 { bool vf37(); };
 // FUNCTION: 0089e7d0

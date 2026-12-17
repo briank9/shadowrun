@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // sr::SmartlinkElement::vf0E
 struct S_00872750 { void vf0E(int); };
 // FUNCTION: 00872750

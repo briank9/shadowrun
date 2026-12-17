@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // gaia::Action_Misc::vf3B
 struct S_005aab30 { void vf3B(int); };
 // FUNCTION: 005aab30

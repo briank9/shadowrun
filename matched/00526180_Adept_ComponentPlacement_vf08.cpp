@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // Adept::ComponentPlacement::vf08
 struct S_00526180 { char* vf08(); };
 // FUNCTION: 00526180

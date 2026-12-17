@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // sr::Ghost::vf16
 struct S_00868dd0 { bool vf16(); };
 // FUNCTION: 00868dd0

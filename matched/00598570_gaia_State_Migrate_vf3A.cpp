@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // gaia::State_Migrate::vf3A
 struct S_00598570 { int vf3A(); };
 // FUNCTION: 00598570

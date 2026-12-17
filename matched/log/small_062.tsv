@@ -1,0 +1,8 @@
+00907520	100.0	1	1	default	int thiscall mov eax,16; ret
+00908b70	100.0	1	1	default	int thiscall mov eax,2; ret
+00909490	100.0	1	1	default	int thiscall mov eax,9; ret
+0090a8c0	100.0	1	1	default	int thiscall mov eax,14; ret
+0090b900	100.0	1	1	default	int thiscall mov eax,8; ret
+0090dcf0	100.0	1	1	default	int thiscall mov eax,12; ret
+00911670	100.0	1	1	default	int thiscall mov eax,1; ret
+00915620	100.0	1	1	default	int thiscall mov eax,3; ret

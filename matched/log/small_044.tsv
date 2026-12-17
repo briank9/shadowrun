@@ -1,0 +1,20 @@
+00886fd0	100.0	0	1	default	SegmentManager::vf02 thiscall void(2) ret 0x8
+00886fe0	100.0	1	1	default	SegmentManager::vf0E thiscall void(1) ret 4
+00886ff0	100.0	0	1	default	SegmentManager::vf0F thiscall void(1) ret 4
+00899010	100.0	1	1	default	Weapon::vf18 thiscall bool true (mov al,1; ret)
+0089e7c0	100.0	1	1	default	srPlayerAI::vf3D thiscall bool false (xor al,al; ret)
+0089e7d0	100.0	0	1	default	srPlayerAI::vf37 thiscall bool true (mov al,1; ret)
+008b3ee0	100.0	1	1	default	srMissionDeathMatch::vf1A thiscall void(1) ret 4
+008b3ef0	100.0	0	1	default	srMissionDeathMatch::vf1B thiscall void(1) ret 4
+008b3f00	100.0	1	1	default	srMissionDeathMatch::vf1C thiscall void(1) ret 4
+008b8410	100.0	1	1	default	srGameTypeSP::vf35 thiscall bool false (xor al,al; ret)
+008b8450	100.0	0	1	default	srGameTypeSP::vf99 thiscall int 0 (xor eax,eax; ret)
+008b8460	100.0	1	1	default	srGameTypeSP::vf9A thiscall void(1) ret 4
+008bf690	100.0	0	1	default	ReloadComboHolder::vf16 thiscall bool true (mov al,1; ret)
+008bf6a0	100.0	1	1	default	ReloadComboHolder::vf18 thiscall void(1) ret 4
+008c0440	100.0	1	1	default	MeleeComboHolder::vf16 thiscall bool true (mov al,1; ret)
+008c0450	100.0	0	1	default	MeleeComboHolder::vf18 thiscall void(1) ret 4
+008c5380	100.0	1	1	default	srBipedAnimStateEngine::vf22 thiscall bool false (xor al,al; ret)
+008c9350	100.0	1	1	default	BipedGlue::vf30 thiscall void(3) ret 0xc
+008d1740	100.0	0	1	default	Projectile::vf1E thiscall bool false (xor al,al; ret)
+008d17d0	100.0	1	1	default	Projectile::vf18 thiscall bool true (mov al,1; ret)

@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // gaia::State_Migrate::vf08
 struct S_005984f0 { char* vf08(); };
 // FUNCTION: 005984f0

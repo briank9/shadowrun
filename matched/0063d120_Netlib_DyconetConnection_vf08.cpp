@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // Netlib::DyconetConnection::vf08
 struct S_0063d120 { bool vf08(); };
 // FUNCTION: 0063d120

@@ -1,0 +1,20 @@
+0050c440	100.0	1	1	default	EntityModel::vf0E thiscall char field+0x40 (mov al,[ecx+0x40]; ret)
+0050ec80	100.0	1	1	default	Player::vf16 thiscall int -1 (or eax,-1; ret)
+0051b390	100.0	1	1	default	Cinema::vf08 thiscall ptr this+0xc (lea eax,[ecx+0xc]; ret)
+00526180	100.0	1	1	default	ComponentPlacement::vf08 thiscall ptr this+0x18 (lea eax,[ecx+0x18]; ret)
+005309a0	100.0	1	1	default	Obj_GetField0x04 thiscall dword [ecx+4]
+0053b820	100.0	1	1	default	RenderTargetManager::vf07 thiscall dword [ecx+4]
+0057de40	100.0	1	1	default	GetField0C thiscall dword [ecx+0xc]
+0058a410	100.0	1	1	default	LocatorObject::vf08 thiscall ptr this+0xc (lea eax,[ecx+0xc]; ret)
+005984f0	100.0	1	1	default	State_Migrate::vf08 thiscall ptr this+0x1c (lea eax,[ecx+0x1c]; ret)
+00598520	100.0	1	1	default	State_Migrate::vf39 thiscall dword [ecx+0x24]
+00598570	100.0	1	1	default	State_Migrate::vf3A thiscall dword [ecx+0x34]
+005985a0	100.0	1	1	default	State_Migrate::vf3E thiscall ptr this+0x38 (lea eax,[ecx+0x38]; ret)
+005a0e90	100.0	1	1	default	AreaOfOperation::vf08 thiscall ptr this+0x10 (lea eax,[ecx+0x10]; ret)
+005ac1a0	100.0	1	1	default	Condition_Exist::vf08 thiscall ptr this+0x1c (lea eax,[ecx+0x1c]; ret)
+005ac1d0	100.0	1	1	default	Condition_Exist::vf37 thiscall char field+0x21 (mov al,[ecx+0x21]; ret)
+005b3060	100.0	1	1	default	CinemaTrigger::vf08 thiscall ptr this+0x20 (lea eax,[ecx+0x20]; ret)
+005b3070	100.0	1	1	default	CinemaTrigger::vf35 thiscall ptr this+0x1c (lea eax,[ecx+0x1c]; ret)
+005eff70	100.0	1	1	default	Accessor_GetPlus8 thiscall ptr this+8 (lea eax,[ecx+8]; ret)
+005f6e40	100.0	1	1	default	AIStimulus::vf08 thiscall float field+0xc (fld dword [ecx+0xc]; ret)
+0060bba0	100.0	1	1	default	Accessor_GetFloat70 thiscall float field+0x70 (fld dword [ecx+0x70]; ret)

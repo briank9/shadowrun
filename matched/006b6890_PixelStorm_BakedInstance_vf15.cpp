@@ -1,5 +1,5 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // PixelStorm::BakedInstance::vf15
 struct S_006b6890 { void vf15(int, int, int, int); };
 // FUNCTION: 006b6890
-void S_006b6890::vf15(int, int, int, int) { }
+void S_006b6890::vf15(int, int, int, int) {}

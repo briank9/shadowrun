@@ -1,6 +1,5 @@
 // STATUS: MATCH
-struct FloatHolder {
-    float Get_FloatValue();
-};
+// Get_FloatValue
+struct S_005f5e30 { float v; float Get_FloatValue(); };
 // FUNCTION: 005f5e30
-float FloatHolder::Get_FloatValue() { return *(float*)this; }
+float S_005f5e30::Get_FloatValue() { return v; }

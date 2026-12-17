@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // sr::Gust::vf34
 struct S_00868920 { void vf34(int); };
 // FUNCTION: 00868920

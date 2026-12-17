@@ -1,0 +1,20 @@
+007bc6f0	100.0	1	1	default	Biped::vf18 bool true (mov al,1; ret)
+007c0840	100.0	1	1	default	Ghost::vf02 bool false (xor al,al; ret)
+007c3f00	100.0	1	1	default	humanPlayer::vf20 bool true (mov al,1; ret)
+007e3710	100.0	0	1	default	MinionModel::vf11 int 0 (xor eax,eax; ret)
+007f5fd0	100.0	1	1	default	ProjectedParticleSystemInstance::vf01 thiscall void(int,int,int) ret 0xc
+007f5fe0	100.0	1	1	default	ProjectedParticleSystemInstance::vf02 thiscall void(int,int) ret 8
+007f5ff0	100.0	1	1	default	ProjectedParticleSystemInstance::vf19 thiscall void(int,int,int) ret 0xc
+007f9270	100.0	1	1	default	VTVControlsManager::vf0E thiscall void(int,int) ret 8
+007f9280	100.0	0	1	default	VTVControlsManager::vf0F thiscall void(int,int) ret 8
+007f9290	100.0	1	1	default	VTVControlsManager::vf11 thiscall void(int,int) ret 8
+007f92b0	100.0	1	1	default	VTVControlsManager::vf14 thiscall void(int) ret 4
+007f9500	100.0	1	1	default	VTVGlue::vf11 thiscall void(int,int) ret 8
+007f9520	100.0	1	1	default	VTVGlue::vf33 thiscall void(int,int) ret 8
+007f9530	100.0	0	1	default	VTVGlue::vf27 thiscall void(int,int,int,int) ret 0x10
+007f95a0	100.0	1	1	default	VTVGlue::vf34 thiscall void(int) ret 4
+007f97e0	100.0	1	1	default	VTV::vf70 thiscall void(int,int) ret 8
+007f9810	100.0	1	1	default	VTV::vf7C float 0 (fldz; ret)
+007f9820	100.0	1	1	default	VTV::vf7E float 1 (fld1; ret)
+007f9830	100.0	1	1	default	VTV::vf7F float 0 (fldz; ret)
+007f9840	100.0	0	1	default	VTV::vf80 float 1 (fld1; ret)

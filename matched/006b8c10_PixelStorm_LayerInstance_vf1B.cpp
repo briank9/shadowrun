@@ -1,5 +1,5 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // PixelStorm::LayerInstance::vf1B
 struct S_006b8c10 { void vf1B(int); };
 // FUNCTION: 006b8c10
-void S_006b8c10::vf1B(int) { }
+void S_006b8c10::vf1B(int) {}

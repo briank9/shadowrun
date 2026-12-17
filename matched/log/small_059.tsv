@@ -1,0 +1,20 @@
+004bd750	100.0	0	1	default	thiscall return 1
+004cb6b0	100.0	1	1	default	thiscall return 1
+004cf060	100.0	0	1	default	thiscall lea eax,[ecx+0x40] ret 4
+004e6ed0	100.0	1	1	default	thiscall return &global
+004f3da0	100.0	1	1	default	cdecl load global
+0050ec70	100.0	0	1	default	thiscall return -2
+00534a40	100.0	1	1	default	thiscall return 0x80004005
+005a23e0	100.0	0	1	default	thiscall return &global
+005c4590	100.0	1	1	default	thiscall return 1
+00609970	0.0	1	0	-	linker thunk jmp [IAT] _aligned_free
+00609b10	0.0	1	0	-	linker thunk jmp [IAT] _aligned_free
+00618060	100.0	0	1	default	thiscall return -1 (or eax,-1) ret 4
+00631000	100.0	1	1	default	cdecl return &global
+00633280	100.0	1	1	default	cdecl load global
+00636b70	0.0	1	0	-	linker thunk jmp [IAT] memmove
+0063d130	100.0	0	1	default	thiscall return 320000
+006632f0	100.0	1	1	default	cdecl return 1300
+00663310	100.0	1	1	default	cdecl return 44
+00663970	100.0	0	1	default	cdecl return 180
+006678f0	100.0	1	1	default	cdecl load global

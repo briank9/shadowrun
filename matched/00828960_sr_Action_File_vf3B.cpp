@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // sr::Action_File::vf3B
 struct S_00828960 { void vf3B(int); };
 // FUNCTION: 00828960

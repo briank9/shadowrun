@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // CustomAabbPhantom::vf03
 struct S_00883160 { int vf03(); };
 // FUNCTION: 00883160

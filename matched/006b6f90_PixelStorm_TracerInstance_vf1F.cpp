@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // PixelStorm::TracerInstance::vf1F
 struct S_006b6f90 { bool vf1F(); };
 // FUNCTION: 006b6f90

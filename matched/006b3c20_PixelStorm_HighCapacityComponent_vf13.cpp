@@ -1,5 +1,7 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // PixelStorm::HighCapacityComponent::vf13
-struct S_006b3c20 { void vf13(int, int, int); };
+namespace PixelStorm {
+struct HighCapacityComponent { void vf13(int, int, int); };
 // FUNCTION: 006b3c20
-void S_006b3c20::vf13(int, int, int) { }
+void HighCapacityComponent::vf13(int, int, int) { }
+}

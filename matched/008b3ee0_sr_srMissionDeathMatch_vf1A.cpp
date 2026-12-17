@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // sr::srMissionDeathMatch::vf1A
 struct S_008b3ee0 { void vf1A(int); };
 // FUNCTION: 008b3ee0

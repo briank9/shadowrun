@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // gaia::AreaOfOperation::vf08
 struct S_005a0e90 { char* vf08(); };
 // FUNCTION: 005a0e90

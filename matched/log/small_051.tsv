@@ -1,0 +1,20 @@
+00427990	100.0	1	1	default	CSRLogo::vf0A xor eax,eax; ret 0xc thiscall return 0
+004279a0	100.0	1	1	default	CSRLogo::vf0B xor eax,eax; ret 0xc thiscall return 0
+004279b0	100.0	1	1	default	CSRNullScreen::vf0C xor eax,eax; ret 8 thiscall return 0
+004279c0	100.0	1	1	default	CSRLogo::vf0D xor eax,eax; ret 8 thiscall return 0
+004279e0	100.0	1	1	default	CSRLogo::vf0F xor eax,eax; ret 8 thiscall return 0
+004279f0	100.0	1	1	default	CSRLogo::vf10 xor eax,eax; ret 4 thiscall return 0
+00427a00	100.0	1	1	default	CXUIMultiColDisplayList::vf02 xor eax,eax; ret 8 thiscall return 0
+00427a30	100.0	1	1	default	CXUIMultiColDisplayList::vf03 xor eax,eax; ret 0xc thiscall return 0
+00427a80	100.0	1	1	default	CXUIMultiColDisplayList::vf05 xor eax,eax; ret 8 thiscall return 0
+00427de0	100.0	1	1	default	Stub_ReturnZero stdcall xor eax,eax; ret 8
+0042a570	100.0	1	1	default	Stub_ReturnZero stdcall xor eax,eax; ret 0xc
+0042d740	100.0	1	1	default	CSRNullScreen::vf07 xor eax,eax; ret 8 thiscall return 0
+004525d0	100.0	1	1	default	CSRConnecting::vf06 xor eax,eax; ret 8 thiscall return 0
+0045c880	100.0	1	1	default	CSRResourceReader::vf09 xor eax,eax; ret 4 thiscall return 0
+00491c40	100.0	1	1	default	add dword [ecx+0x2c],1; ret  (field = field + 1)
+004a1fb0	100.0	1	1	default	cdecl mov eax,[esp+4]; ret  return first arg
+004a2150	100.0	1	1	default	AnimAimPoseHolder::vf19 xor eax,eax; ret 8 thiscall return 0
+004a2180	100.0	1	1	default	AnimAimPoseHolder::vf1C xor al,al; ret 4 return false
+004a39f0	100.0	1	1	default	mov byte [ecx+0xe],0; ret
+004ab4e0	100.0	1	1	default	mov byte [ecx+0x2c],1; ret

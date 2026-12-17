@@ -1,5 +1,7 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // PixelStorm::Component::vf02
-struct S_006ac290 { void vf02(int, int); };
+namespace PixelStorm {
+struct Component { void vf02(int, int); };
 // FUNCTION: 006ac290
-void S_006ac290::vf02(int, int) { }
+void Component::vf02(int, int) { }
+}

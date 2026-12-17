@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // gaia::Condition::vf36
 struct S_005ac140 { void vf36(int); };
 // FUNCTION: 005ac140

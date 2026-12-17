@@ -1,5 +1,7 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // PixelStorm::Function::vf03
-struct S_006b1640 { void vf03(int); };
+namespace PixelStorm {
+struct Function { void vf03(int); };
 // FUNCTION: 006b1640
-void S_006b1640::vf03(int) { }
+void Function::vf03(int) { }
+}

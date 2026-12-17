@@ -1,0 +1,20 @@
+004ab4f0	100.0	1	1	default	AnimLimitedSpeedBlender::vf1B mov byte [ecx+0x2d],1
+004b2510	100.0	1	1	default	AnimHolder::vf15 mov byte [ecx+0x24],1
+004b43e0	100.0	1	1	default	PoseHolder::vf0D mov al,1; ret 8
+004b5fa0	100.0	1	1	default	ClientUser::vf09 xor eax,eax; ret 4
+004ca150	100.0	1	1	default	Application::vf18 mov byte [ecx+0x24],0
+004cb5f0	100.0	1	1	default	Application::vf1F xor eax,eax; ret 4
+004cb610	100.0	1	1	default	Application::vf23 fldz; ret 8
+004cb680	100.0	1	1	default	Application::vf2C xor al,al; ret 8
+004cd8f0	100.0	1	1	default	Network::vf06 mov byte [ecx+4],1
+004cd900	100.0	1	1	default	Network::vf07 mov byte [ecx+4],0
+004cf090	100.0	1	1	default	SectorMap::vf21 xor eax,eax; ret 8
+004cf0a0	100.0	1	1	default	SectorMap::vf22 xor eax,eax; ret 4
+004d3380	100.0	1	1	default	Transaction::vf04 mov al,1; ret 4
+004e55f0	100.0	1	1	default	GameType::vf3F fldz; ret 8
+004e6cd0	100.0	1	1	default	GameType::vf1B xor al,al; ret 4
+004e6da0	100.0	1	1	default	GameType::vf29 mov al,1; ret 4
+004e6db0	100.0	1	1	default	GameType::vf2A mov al,1; ret 4
+004e6de0	100.0	1	1	default	GameType::vf2D xor eax,eax; ret 0x50
+004e6e80	100.0	1	1	default	GameType::vf36 xor al,al; ret 4
+004e6ea0	100.0	1	1	default	GameType::vf38 mov al,1; ret 4

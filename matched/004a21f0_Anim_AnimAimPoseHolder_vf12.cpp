@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // Anim::AnimAimPoseHolder::vf12
 struct S_004a21f0 { float vf12(); };
 // FUNCTION: 004a21f0

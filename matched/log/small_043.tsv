@@ -1,0 +1,20 @@
+008670a0	100.0	1	1	default	Resurrection::vf33 thiscall void(int) ret 4
+00868920	100.0	0	1	default	Gust::vf34 thiscall void(int) ret 4
+00868930	100.0	0	1	default	Gust::vf37 thiscall void(int x4) ret 0x10
+00868940	100.0	1	1	default	Gust::vf38 thiscall void(int) ret 4
+00868dd0	100.0	1	1	default	Ghost::vf16 bool true (mov al,1; ret)
+00872750	100.0	0	1	default	SmartlinkElement::vf0E thiscall void(int) ret 4
+00872760	100.0	1	1	default	SmartlinkElement::vf0F thiscall void(int) ret 4
+00877150	100.0	1	1	default	Teleport::vf2E thiscall void(int x4) ret 0x10
+0087c510	100.0	1	1	default	Resurrection::vf2F thiscall void(int,int) ret 8
+00880280	100.0	0	1	default	Reflexes::vf1B thiscall void(int) ret 4
+00880290	100.0	1	1	default	Reflexes::vf1C thiscall void(int) ret 4
+00881dd0	100.0	1	1	default	ForcePhenomena::vf16 thiscall void(int) ret 4
+00882c30	100.0	1	1	default	Stub_ReturnTrue2 cdecl bool true (mov al,1; ret)
+00883160	100.0	1	1	default	CustomAabbPhantom::vf03 int 0 (xor eax,eax; ret)
+00885a30	100.0	1	1	default	srDecalManager::vf01 thiscall void(int x3) ret 0xc
+00885a40	100.0	1	1	default	srDecalManager::vf02 thiscall void(int,int) ret 8
+00885cd0	100.0	0	1	default	SegmentSet::vf01 thiscall void(int x3) ret 0xc
+00885ce0	100.0	1	1	default	SegmentSet::vf02 thiscall void(int,int) ret 8
+00885d00	100.0	1	1	default	SegmentSet::vf18 thiscall void(int) ret 4
+00886fc0	100.0	1	1	default	SegmentManager::vf01 thiscall void(int x3) ret 0xc

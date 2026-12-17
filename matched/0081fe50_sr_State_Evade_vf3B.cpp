@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // sr::State_Evade::vf3B
 struct S_0081fe50 { float vf3B(); };
 // FUNCTION: 0081fe50

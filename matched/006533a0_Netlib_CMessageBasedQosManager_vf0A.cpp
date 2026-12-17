@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // Netlib::CMessageBasedQosManager::vf0A
 struct S_006533a0 { int vf0A(); };
 // FUNCTION: 006533a0

@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // gaia::Threat::vf0A
 struct S_005ce680 { bool vf0A(); };
 // FUNCTION: 005ce680

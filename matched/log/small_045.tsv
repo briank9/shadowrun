@@ -1,0 +1,18 @@
+008d6200	100.0	1	1	default	srAggregateDebrisPrimitive::vf18 thiscall void(1) ret 4
+008d6300	100.0	1	1	default	srAggregateDebrisPrimitive::vf16 thiscall bool false
+008d6fc0	100.0	1	1	default	srAggregateStaticPrimitive::vf18 thiscall void(1) ret 4
+008d8520	100.0	1	1	default	srAggregateShape::vf1E thiscall bool false
+008efc50	100.0	0	1	default	srPortal::vf1E thiscall bool false
+00938e30	100.0	1	1	default	StateOfTheWorldChange::vf02 thiscall void(1) ret 4
+009390d0	100.0	1	1	default	PlayerAddedChange::vf01 thiscall int 0
+0093b3f0	100.0	1	1	default	WeaponUpdate::vf0A thiscall void(1) ret 4
+0093ea20	100.0	0	1	default	WeaponUpdate::vf14 thiscall int 0
+0093f0c0	100.0	1	1	default	Stub_ReturnTwo unsigned char 2 (mov al,2)
+00958d90	100.0	1	1	default	srAIStimulus::vf1D thiscall void(2) ret 8
+00981e70	100.0	1	1	default	BipedPositionUpdate::vf11 thiscall int 0
+00983440	100.0	0	1	default	MagicEffectsUpdate::vf14 thiscall int 0
+00984a00	100.0	1	1	default	PlayerUpdate::vf15 thiscall bool false
+00984d20	100.0	0	1	default	TeamUpdate::vf15 thiscall bool false
+0098a0f3	100.0	1	1	default	Stub_ReturnZero int 0 (odd addr xor eax,eax; ret)
+00b99ad4	100.0	1	1	default	Stub_NoOp7 thiscall return this (mov eax,ecx; ret)
+00ba4d40	100.0	1	1	default	Stub_ReturnZeroB int 0

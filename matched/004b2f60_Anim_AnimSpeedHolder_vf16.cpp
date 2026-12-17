@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // Anim::AnimSpeedHolder::vf16
 struct S_004b2f60 { bool vf16(); };
 // FUNCTION: 004b2f60

@@ -1,5 +1,7 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // PixelStorm::OrderFormEffect::vf05
-struct S_006a90f0 { bool vf05(); };
+namespace PixelStorm {
+struct OrderFormEffect { bool vf05(); };
 // FUNCTION: 006a90f0
-bool S_006a90f0::vf05() { return true; }
+bool OrderFormEffect::vf05() { return true; }
+}

@@ -1,0 +1,20 @@
+0080c3e0	100.0	1	1	default	Bot_Guard::vf17 thiscall void(int) ret 4
+0080c3f0	100.0	1	1	default	Bot_Guard::vf41 thiscall void(int,int) ret 8
+0080d2c0	100.0	1	1	default	Bot_MoveToFire::vf17 thiscall void(int) ret 4
+0080d2f0	100.0	1	1	default	Bot_MoveToFire::vf41 thiscall void(int,int) ret 8
+0080e220	100.0	0	1	default	Bot_MoveToUncover::vf18 thiscall void(int) ret 4
+0080e230	100.0	1	1	default	Bot_MoveToUncover::vf41 thiscall void(int,int) ret 8
+0080ed90	100.0	1	1	default	Bot_TakeCover::vf41 thiscall void(int,int) ret 8
+00810790	100.0	1	1	default	Bot_Aim::vf41 thiscall void(int,int) ret 8
+00812b90	100.0	1	1	default	Bot_Flag::vf17 thiscall void(int) ret 4
+00812ba0	100.0	0	1	default	Bot_Flag::vf41 thiscall void(int,int) ret 8
+008143a0	100.0	1	1	default	Bot_Weapon::vf17 thiscall void(int) ret 4
+008150d0	100.0	1	1	default	Bot_Team::vf17 thiscall void(int) ret 4
+008150e0	100.0	1	1	default	Bot_Team::vf41 thiscall void(int,int) ret 8
+00815850	100.0	1	1	default	Bot_Ammo::vf17 thiscall void(int) ret 4
+00815860	100.0	1	1	default	Bot_Ammo::vf41 thiscall void(int,int) ret 8
+00816680	100.0	1	1	default	Bot_Resurrection::vf41 thiscall void(int,int) ret 8
+008190d0	100.0	1	1	default	Bot_Hologram::vf3B float 0 (fldz; ret)
+00819e40	100.0	0	1	default	Bot_Fire::vf3D bool true (mov al,1; ret)
+00819e50	100.0	1	1	default	Bot_Fire::vf41 thiscall void(int,int) ret 8
+0081cba0	100.0	0	1	default	State_Fire::vf3D bool true (mov al,1; ret)

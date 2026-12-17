@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // Adept::Cinema::vf08
 struct S_0051b390 { char* vf08(); };
 // FUNCTION: 0051b390

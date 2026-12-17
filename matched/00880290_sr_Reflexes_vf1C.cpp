@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // sr::Reflexes::vf1C
 struct S_00880290 { void vf1C(int); };
 // FUNCTION: 00880290

@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // sr::State_AMGrenade::vf3B
 struct S_0081f8b0 { float vf3B(); };
 // FUNCTION: 0081f8b0

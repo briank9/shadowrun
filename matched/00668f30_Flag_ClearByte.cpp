@@ -1,10 +1,11 @@
-// STATUS: partial, the compiler emits mov byte [ecx],0 directly, original copies ecx to eax first (mov eax,ecx) - not found after 4 tries
+// STATUS: MATCH
 struct Flag {
-  void ClearByte();
+  unsigned char* ClearByte();
 };
 
 // FUNCTION: 00668f30
-void Flag::ClearByte() {
+unsigned char* Flag::ClearByte() {
   unsigned char* p = (unsigned char*)this;
   *p = 0;
+  return p;
 }

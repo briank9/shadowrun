@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // sr::Projectile::vf18
 struct S_008d17d0 { bool vf18(); };
 // FUNCTION: 008d17d0
