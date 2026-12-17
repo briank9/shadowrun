@@ -1,0 +1,20 @@
+005bddd0	100.0	1	1	default	byte through pointer member +0x1d8 +0x16d
+005d8af0	100.0	9	2	default	unsigned char b>>=7 keeps shr al
+005d8cf0	100.0	1	1	default	ushort at index |= 0x8000
+005d8d00	100.0	1	1	default	ushort at index |= 0x4000
+005f2ae0	100.0	1	1	default	dllimport LeaveCriticalSection(*(this)+0x10)
+005f5e40	100.0	1	1	default	movss float into first field
+0060be00	100.0	1	1	default	movsx char field +0x10 then add base
+0063d950	100.0	1	1	default	nested pointer field +8
+006593a0	100.0	1	1	default	tail vcall slot 0x5c through field
+00659490	100.0	1	1	default	other object's method with this as arg
+00659530	100.0	1	1	default	store byte at +0x1b1
+0065ee50	100.0	1	1	default	store char if different
+0065ff60	0.0	90	10	/O2 /O1 /Od /Og-	empty count-up loop; optimizers delete it or rewrite as countdown; /Od uses stack slot
+0068cdc0	100.0	1	1	default	store dword at +0x718
+0068ce40	100.0	1	1	default	store byte at +0x12dc
+00711e70	100.0	1	1	default	cdecl call (0, 0x37)
+00731870	100.0	1	1	default	null-check child then field +0xc
+00750610	100.0	1	1	default	virtual store int at +0x2c0
+00750620	100.0	1	1	default	virtual store int at +0x2c4
+00750630	100.0	1	1	default	virtual store int at +0x2c8
