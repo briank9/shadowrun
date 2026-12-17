@@ -1,0 +1,20 @@
+004cb630	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	ret 8 empty thiscall void(int,int)
+004cb640	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	ret 8 empty thiscall void(int,int)
+004cb650	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	ret 0xc empty thiscall void(int,int,int)
+004cb670	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	xor eax,eax; ret int return 0
+004cd910	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	xor al,al; ret bool return false
+004cd920	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	mov al,1; ret bool return true
+004cd930	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	mov al,1; ret bool return true
+004cd9a0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	xor al,al; ret bool return false
+004cdd90	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	ret 4 empty thiscall void(int)
+004cf070	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	mov al,1; ret bool return true
+004cf080	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	fldz; ret float return 0
+004cf0d0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	ret 4 empty thiscall void(int)
+004d3370	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	ret 4 empty thiscall void(int)
+004e5530	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	ret 4 empty thiscall void(int)
+004e6ce0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	ret 4 empty thiscall void(int)
+004e6cf0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	ret 4 empty thiscall void(int)
+004e6d00	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	ret 4 empty thiscall void(int)
+004e6d10	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	ret 8 empty thiscall void(int,int)
+004e6d20	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	ret 8 empty thiscall void(int,int)
+004e6d70	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	xor al,al; ret bool return false

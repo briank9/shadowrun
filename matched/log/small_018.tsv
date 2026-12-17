@@ -1,0 +1,20 @@
+004e6dc0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	GameType::vf2B bool return true (mov al,1; ret)
+004e6dd0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	GameType::vf2C thiscall void(int) ret 4
+004e6df0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	GameType::vf2E float return 0.0f (fldz; ret)
+004e6e00	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	GameType::vf2F int return 0 (xor eax,eax; ret)
+004e6e10	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	GameType::vf30 float return 0.0f (fldz; ret)
+004e6e20	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	GameType::vf31 float return 0.0f (fldz; ret)
+004e6e70	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	GameType::vf35 bool return true (mov al,1; ret)
+004e6e90	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	GameType::vf37 thiscall void(int,int) ret 8
+004e6eb0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	GameType::vf39 thiscall void(int,int) ret 8
+004e6ee0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	GameType::vf3C thiscall void(int,int,int) ret 0xc
+004ee170	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	NoOp_Stub return this (mov eax,ecx; ret)
+00504ac0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	DecalManager::vf01 thiscall void(3 ints) ret 0xc
+00504ad0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	DecalManager::vf02 thiscall void(int,int) ret 8
+00504ae0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	DecalManager::vf0E thiscall void(int) ret 4
+00504af0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	DecalManager::vf0F thiscall void(int) ret 4
+0050aa70	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	AIInterface::vf40 thiscall void(int,int) ret 8
+0050aaf0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	AIInterface::vf13 thiscall void(int) ret 4
+0050ab00	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	AIInterface::vf14 thiscall void(int) ret 4
+0050ab10	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	AIInterface::vf15 thiscall void(int) ret 4
+0050ab20	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	AIInterface::vf16 thiscall void(int) ret 4

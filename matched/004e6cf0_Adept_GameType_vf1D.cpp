@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // Adept::GameType::vf1D
 struct S_004e6cf0 { void vf1D(int); };
 // FUNCTION: 004e6cf0

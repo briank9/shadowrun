@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // Anim::AnimBlender::vf22
 struct S_004a9350 { void vf22(int, int, int); };
 // FUNCTION: 004a9350

@@ -1,4 +1,4 @@
-// STATUS: MATCH (autostub)
+// STATUS: MATCH
 // Adept::AIInterface::vf37
 struct S_0050acd0 { bool vf37(); };
 // FUNCTION: 0050acd0
