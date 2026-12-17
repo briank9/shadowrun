@@ -1,0 +1,3 @@
+00754c70	97.5	90	10	default	unchanged: knobs 92 variants no gain; 27 new sink variants (_ReadWriteBarrier inside Open, int/long-typed second read, ternary/switch/bool-local forms, counts+lim in one local struct/union) all keep one load into eax; lim[i] double memory compare stays a dead end
+0054d0f0	97.5	60	10	default	unchanged: knobs 215 variants no gain; 7 new variants (noalias/throw() SmoothFalloff, r+c in one local struct in r,x,y,z slot order, cc temp forms) - spill reload order after SmoothFalloff unchanged or worse
+004c1a00	97.5	60	16	default	unchanged: knobs 428 variants (join/pad/pin/vol singles+pairs) no gain; known dead end (prefetch scheduling, quat-mul xmm roles). table: real size 9085 (TSV 9056)

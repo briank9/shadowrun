@@ -1,0 +1,3 @@
+006ef5a0	97.9	900	16	default	unchanged: a/b slot swap (known dead end); knobs 158 variants, local struct {a,b} (whole/with u/with Guard fields), inline Ensure(const unsigned&) + const& temps all worse
+0087f480	97.9	700	10	default	unchanged: Make() vptr-vs-arg load order; knobs 85 variants, __int64 arg splits, forceinline Make wrappers, volatile arg, _ReadWriteBarrier placements all worse or equal
+005e12b0	100.0	800	14	default	improved from 97.9%: loop `float y = Tn(p.y); _ReadWriteBarrier(); v.pos.y = t * 0.5 + y;` fixed z/x load order and x-store vs t-spill order

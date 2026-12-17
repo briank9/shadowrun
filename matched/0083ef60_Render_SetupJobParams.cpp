@@ -1,13 +1,13 @@
-// STATUS: 97.6% only the vf132 (0x210) call differs: original loads the vptr/slot into edx and uses eax for both arg leas; ours uses eax for the slot (same stuck shape as sister 008037a0)
+// STATUS: MATCH
 // Render_SetupJobParams (really an sr state/action vf): resolve actor handle +0x20, get its target, fill a temp,
-// build R via actor vf131 and run actor->Run(&t->f74, &sub->f24, 6, r)->Start().
+// build R via actor vf132 (by value, hidden return) and start the mover: act->Run()->Start(&t->f74, &sub->f24, 6, R, &tmp, 2.0, 1, 0, 0).
 struct Tmp {
   int x;
   int a, b, c, d; volatile int e;
   Tmp() : a(0), b(0), c(0), d(0), e(0) {}
   ~Tmp();
 };
-struct R { int v; R(); R(const R& o); };
+struct R { int v; R() {} R(const R& o) : v(o.v) {} };
 struct Sub { char pad_0[0x24]; int f24; };
 struct Target {
   char pad_0[0x74];
@@ -20,7 +20,7 @@ struct Target {
   bool b444;                               // +0x444
   bool Flag0x442();                        // 0x5ce750
 };
-struct Move { void Start(); };             // 0x5f0140
+struct Move { void Start(int* a, int* b, int c, const R& r, Tmp* t, float f, int x, int y, int z); };   // 0x5f0140
 struct Actor {
   virtual void v0();
   virtual void v1();
@@ -154,7 +154,7 @@ struct Actor {
   virtual void v129();
   virtual void v130();
   virtual void v131();
-  virtual R MakeR(Tmp* t, float f, int a, int b, int c);
+  virtual R MakeR();
   virtual void v133();
   virtual void v134();
   virtual void v135();
@@ -178,7 +178,7 @@ struct Actor {
   virtual void v153();
   virtual void v154();
   virtual void Fill(Tmp* t);
-  void* Run(int* a, int* b, int c, const R& r);  // 0x5bdcd0
+  Move* Run();  // 0x5bdcd0
 };
 
 struct HandleEntry { Actor* obj; unsigned tag; };
@@ -211,5 +211,5 @@ void Self::Render_SetupJobParams() {
   Tmp tmp;
   act->Fill(&tmp);
   Sub* s = (t->Flag0x442() || t->b444) ? &t->se0 : &t->s110;
-  ((Move*)act->Run(&t->f74, &s->f24, 6, act->MakeR(&tmp, g_Two, 1, 0, 0)))->Start();
+  act->Run()->Start(&t->f74, &s->f24, 6, act->MakeR(), &tmp, g_Two, 1, 0, 0);
 }
