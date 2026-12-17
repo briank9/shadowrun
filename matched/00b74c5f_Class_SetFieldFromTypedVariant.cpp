@@ -1,4 +1,5 @@
-// STATUS: 48.4% original returns through a shared ret (jmp to one ret) and the success block is placed after the error block
+// STATUS: MATCH (flag sweep: /O1 /Gy)
+// FLAGS: /O1 /Gy
 // Class_SetFieldFromTypedVariant: if variant type == 3 store its value in +0x80 and return 0, else return E_INVALIDARG
 struct Variant { int type; int value; };
 struct Class {

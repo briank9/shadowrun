@@ -1,4 +1,5 @@
-// STATUS: 34.7% prologue/edi save scheduled after first load; original pushes edi first and uses push [esi+N] directly
+// STATUS: MATCH (flag sweep: /O1 /Gy)
+// FLAGS: /O1 /Gy
 void __stdcall SafeFree_Object(unsigned p);
 
 struct BufOwner {

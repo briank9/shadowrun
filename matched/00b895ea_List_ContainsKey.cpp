@@ -1,4 +1,5 @@
-// STATUS: 21.9% original shape differs (loop rotation and bool-style return of 1 via xor/inc)
+// STATUS: MATCH (flag sweep: /O1 /Gy)
+// FLAGS: /O1 /Gy
 // FUNCTION: 00b895ea
 struct ListNode {
     int key;

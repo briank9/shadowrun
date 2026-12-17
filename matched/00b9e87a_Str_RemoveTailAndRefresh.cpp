@@ -1,4 +1,5 @@
-// STATUS: 37.5% the original pushes the two members straight from memory (push [esi+0x14] before loading ecx); ours loads them into eax/ecx first
+// STATUS: MATCH (flag sweep: /O1 /Gy)
+// FLAGS: /O1 /Gy
 // Str_RemoveTailAndRefresh: shifts the tail of the sub-string, refreshes the text and clamps the range; returns 0.
 struct Ext {
   void ShiftTailLeft(int a, int b);     // thiscall

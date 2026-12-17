@@ -1,4 +1,5 @@
-// STATUS: 29.8% loop rotation: original has no jmp into the loop body; ours enters through the bottom test
+// STATUS: MATCH (flag sweep: /O1 /Gy)
+// FLAGS: /O1 /Gy
 struct RangeNode { unsigned short lo; unsigned short hi; RangeNode* next; };
 struct RangeList {
   RangeNode* head;

@@ -1,4 +1,5 @@
-// STATUS: 23.8% max(this->f8, arg->f8) becomes cmov in ours; original uses a jle branch (edx = arg value, branch copies esi)
+// STATUS: MATCH (flag sweep: /O1 /Gy)
+// FLAGS: /O1 /Gy
 // FUNCTION: 00ad1250
 struct Stats {
     char pad_0[8];

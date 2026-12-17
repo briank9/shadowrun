@@ -1,5 +1,5 @@
-// STATUS: 36.4% vtable calls become call [eax+N] directly; original loads the slot into edx before the push
-// FLAGS: /O1 /Gy
+// STATUS: MATCH (flag sweep: /O2 /Oy- /Gy)
+// FLAGS: /O2 /Oy- /Gy
 extern void* g_orderFormSvc;
 namespace gaia {
 struct OrderFormAI { virtual void vf00(int); virtual void vf01(); };

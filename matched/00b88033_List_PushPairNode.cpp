@@ -1,4 +1,5 @@
-// STATUS: 38.3% push pair node; original merges returns, ours duplicates epilogue
+// STATUS: MATCH (flag sweep: /O1 /Gy)
+// FLAGS: /O1 /Gy
 struct PairNode {
     unsigned short a;
     unsigned short b;
