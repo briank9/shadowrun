@@ -1,23 +1,32 @@
-// STATUS: 53.7% partial (cl 13.10.3077, /O2 /Gy; was 38.8%)
+// STATUS: MATCH (cl 13.10)
+// FUNCTION: 0x009977c0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-#include <new>
-template<class T> struct AkArray {
+
+struct AkArray {
     unsigned int m_uReserved;
-    T* m_pItems;
-    T* m_pEnd;
+    unsigned int* m_pItems;
+    unsigned int* m_pEnd;
+
     bool GrowArray(unsigned int in_uGrowBy);
-    unsigned int Length() const { return (unsigned int)(m_pEnd - m_pItems); }
-    T* AddLast(T in_rItem) {
-        unsigned int c = Length();
-        if (c < m_uReserved || (GrowArray(16) && c < m_uReserved)) {
-            T* p = m_pEnd++;
-            if (p) *p = in_rItem;
-            return p;
+
+    unsigned int* AddLast() {
+        unsigned int cElements = (unsigned int)(m_pEnd - m_pItems);
+        if (cElements >= m_uReserved) {
+            if (!GrowArray(16))
+                return 0;
         }
+        if (cElements < m_uReserved)
+            return m_pEnd++;
         return 0;
     }
+
+    unsigned int* AddLast(unsigned int in_rItem);
 };
-template struct AkArray<int>;
-// FUNCTION: 009977c0 ?AddLast@?$AkArray@H@@QAEPAHH@Z
-void anchor() {}
+
+unsigned int* AkArray::AddLast(unsigned int in_rItem) {
+    unsigned int* pItem = AddLast();
+    if (pItem)
+        *pItem = in_rItem;
+    return pItem;
+}
