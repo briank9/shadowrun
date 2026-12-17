@@ -1,0 +1,20 @@
+0042e9e0	100.0	0	0	default	already matched (MATCH by check.py recheck)
+00449e04	58.8	0	0	default	EH catch funclet (ebp-relative local), not a standalone function; no ret; cannot be expressed in C++
+0044eba0	100.0	0	0	default	already matched (MATCH by check.py recheck)
+0045cbf0	100.0	0	0	default	already matched (MATCH by check.py recheck)
+00463a27	58.8	0	0	default	EH catch funclet (ebp-32 local), not a standalone function
+00463dc8	58.8	0	0	default	EH catch funclet (ebp-24 local), not a standalone function
+0046f3b0	100.0	0	0	default	already matched (MATCH by check.py recheck)
+004a1430	100.0	0	0	default	already matched (MATCH by check.py recheck)
+004af800	100.0	0	0	default	already matched (MATCH by check.py recheck)
+004b24c0	100.0	0	0	default	already matched (MATCH by check.py recheck)
+004c9de0	100.0	0	0	default	already matched (MATCH by check.py recheck)
+004e5600	100.0	0	0	default	already matched (MATCH by check.py recheck)
+004f5e40	100.0	0	0	default	already matched (MATCH by check.py recheck)
+0051d8e0	100.0	0	0	default	already matched (MATCH by check.py recheck)
+0051da40	100.0	0	0	default	already matched (MATCH by check.py recheck)
+00520053	0.0	0	0	default	bogus table address: 0x520053 is inside `push 0x10` (6a 10 at 0x520052), not a function start; no source to write; table entry should be fixed (CXUIMultiColDisplayList::vf08)
+0052a660	100.0	0	0	default	already matched (MATCH by check.py recheck)
+005311f0	100.0	0	0	default	already matched (MATCH by check.py recheck)
+00531480	86.7	0	17	default + _ReadWriteBarrier (intrin.h)	tail jmp: store of arg back to [esp+4] now before the vtable load (barrier); remaining diff: slot load goes into eax, original uses edx; ~8 forms of register-choice tried, no change
+00551420	100.0	0	0	default	already matched (MATCH by check.py recheck)

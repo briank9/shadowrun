@@ -1,3 +1,4 @@
-// STATUS: 53.3% tail jump: the original stores the object back into the argument slot ([esp+4]) before loading the vtable slot; every source form I tried omits that store
+// STATUS: 86.7% tail jump: the store back into the arg slot is right; the vtable slot load is in eax, the original loads it into edx (after the store, before the jmp)
+#include <intrin.h>
 // FUNCTION: 00531480
-void __stdcall DirectX_Rasterizer_vf20(void** o) { ((void (__stdcall*)(void*))((void**)*o)[2])(o); }
+void __stdcall DirectX_Rasterizer_vf20(void* o) { void** vt = *(void***)o; _ReadWriteBarrier(); ((void(__stdcall*)(void*))vt[2])(o); }
