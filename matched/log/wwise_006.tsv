@@ -1,0 +1,5 @@
+009a68f0	100.0	2	1	/O2 /Gy (1310)	member-pointer forwarder ([this+0x14]->target)
+009a6900	100.0	2	1	/O2 /Gy (1310)	member-pointer forwarder ([this+0x18]->target)
+009bb860	100.0	2	1	/O2 /Gy (1310)	member-pointer forwarder ([this+0x60]->target)
+009bbbe0	100.0	2	1	/O2 /Gy (1310)	member-pointer forwarder ([this+0x64]->target)
+0098ff70	0.0	10	4	/O2 /Gy (1310)	compiler thunk: MI adjustor (sub ecx, 4; jmp 0x990340), not source; skipped
