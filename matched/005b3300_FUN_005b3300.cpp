@@ -1,12 +1,11 @@
-// STATUS: MATCH (automatch: template itadd)
-struct S {
-    int* f_0;
-    S& FUN_005b3300(int);
+// STATUS: MATCH
+struct Iter {
+    int* p;
+    Iter& AddEq(int n);
 };
 
 // FUNCTION: 005b3300
-S& S::FUN_005b3300(int n)
-{
-    f_0 += n;
+Iter& Iter::AddEq(int n) {
+    p += n;
     return *this;
 }
