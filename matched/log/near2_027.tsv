@@ -1,0 +1,3 @@
+005da6c0	98.8	103	14	default	unchanged: knobs 73 variants; 377-variant Tn subset sink (defs/args/CellAt sums), in-place sums, volatile ox/oy, offsets local struct, barrier - row/oy load order stays
+0055f1f0	100.0	23	3	default	improved from 98.8%: MATCH with sister 00571ab0 fix data = J_(nd)
+00b79762	98.8	103	7	/O1 /Gy	unchanged: knobs 3 variants; identity K()/Tn() wrap on each of 24 constant fields, nested/array/DWORD callback-field layouts - push 3/xor eax order stays (known dead end)

@@ -1,13 +1,14 @@
-// STATUS: 98.8% only the owner double-deref temps differ (ecx,eax + lea edx vs eax,eax + lea eax); IPtr operator-> fixes that but rotates all later temps
+// STATUS: MATCH
 extern void* g_heap;                                  // 0x011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) unsigned int __cdecl strnlen(const char*, unsigned int);
 extern "C" __declspec(dllimport) int __cdecl strncmp(const char*, const char*, unsigned int);
+template<class T> __forceinline T J_(T x){ return x ? x : x; }
 struct WS { char* s;
   long* Rc() const { return (long*)(s - 4); }
-  WS(const WS& o) : s(o.s) { if (s) InterlockedIncrement(Rc()); }
+  WS(const WS& o) : s(o.s) { if (s) InterlockedIncrement((long*)J_((unsigned)Rc())); }
   bool operator==(const char* p) const { return strncmp(s, p, strnlen(s, 0x7fffffff)) == 0; }
   int Differs(const WS& o) const { if (!o.s) return 0; return strncmp(s, o.s, strnlen(s, 0x7fffffff)); }
   explicit WS(char* p) : s(p) { if (s) InterlockedIncrement(Rc()); }
@@ -35,7 +36,7 @@ struct DefPtr { Def* p;
 };
 struct Class {
   Inner** owner;
-  Inner* Owner() const { return *owner; }
+  Inner* Owner() const { Inner* const& r = *owner; return r; }
   char pad_4[8];
   DefPtr def;
   void SetName(WStr* n) throw();                // 0x476bc0

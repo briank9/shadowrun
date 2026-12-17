@@ -1,4 +1,4 @@
-// STATUS: 99.1% eax/ecx scheduling on the final defaults and alternate flag
+// STATUS: MATCH
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -110,14 +110,14 @@ void ConfigManager::CopyWithDefaults(Config* dst, const Config* src)
     dst->flagA3 = slotFlag;
     dst->primary = primary;
     dst->secondary = secondary;
-    dst->valueD0 = 8;
-    dst->valueD4 = 8;
-    dst->valueD8 = 8;
     dst->preset1 = preset1;
     dst->preset2 = preset2;
     dst->flagBC = false;
-    dst->alternate = alternate;
     dst->valueC0 = 0;
+    dst->valueD0 = 8;
+    dst->valueD4 = 8;
+    dst->valueD8 = 8;
+    dst->alternate = alternate;
     dst->valueE4 = 0;
     dst->valueE8 = 1;
     dst->valueCC = 0;

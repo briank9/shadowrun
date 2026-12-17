@@ -1,0 +1,3 @@
+00b95504	99.1	450	30	/O1 /Oy- /Gy	unchanged: knobs 428 variants + ~200 sink variants (inline OnRender helper forms, Tn subsets, dead inits, case order); forceinline OnRender(data) with data param defined before the count test gives the right esi/edi but hoists the msg->data load above the test (98.1%)
+00738570	100.0	350	19	default	improved from 99.1%: store-order sink (720 orders): preset1, preset2, flagBC, valueC0, then the three 8 stores, then alternate
+006681e0	100.0	180	6	default	improved from 99.1%: submit lazy-log read written out as LogObj* p = Tn(g_submit); after view = entry.view (static global kept)

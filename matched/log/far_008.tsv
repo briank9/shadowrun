@@ -1,0 +1,1 @@
+0092cf20	19.5	1093	66	default	improved from 16.4%: R-form operator* (non-NRVO tmp: all product temps share one slot), Vec2 by-value param, unconditional vector Tidy zeroing (zero kept in ebx), non-volatile iterator owner, separate iterator for k-loop icons, WS name default+assign; frame 8 bytes too big, entry zero reg ebx vs edi, SSE2 roles remain (masked insn 76%)
