@@ -3,11 +3,11 @@
 <p align="center"><i>Rebuilding the 2007 PC game as C++ that Visual Studio 2005 compiles back into the <b>exact same bytes</b>, one function at a time.</i></p>
 
 <!-- PROGRESS:START -->
-<p align="center"><a href="docs/PROGRESS.md"><img src="docs/progress.svg?v=62688" width="880" alt="87.71% of functions and 57.28% of code bytes matched"></a></p>
+<p align="center"><a href="docs/PROGRESS.md"><img src="docs/progress.svg?v=62720" width="880" alt="87.76% of functions and 57.29% of code bytes matched"></a></p>
 
-<p align="center"><img alt="functions: 87.71%" src="https://img.shields.io/badge/functions-87.71%25-8eb5de?style=for-the-badge&labelColor=0f0f1e"> <img alt="code bytes: 57.28%" src="https://img.shields.io/badge/code%20bytes-57.28%25-e0662a?style=for-the-badge&labelColor=0f0f1e"> <img alt="near: 412 at 90-99.9%" src="https://img.shields.io/badge/near-412%20at%2090--99.9%25-f0a83a?style=for-the-badge&labelColor=0f0f1e"> <img alt="compiler: VS2005 cl.exe" src="https://img.shields.io/badge/compiler-VS2005%20cl.exe-828cb4?style=for-the-badge&labelColor=0f0f1e"> <img alt="match: 100% or nothing" src="https://img.shields.io/badge/match-100%25%20or%20nothing-5cc24a?style=for-the-badge&labelColor=0f0f1e"></p>
+<p align="center"><img alt="functions: 87.76%" src="https://img.shields.io/badge/functions-87.76%25-8eb5de?style=for-the-badge&labelColor=0f0f1e"> <img alt="code bytes: 57.29%" src="https://img.shields.io/badge/code%20bytes-57.29%25-e0662a?style=for-the-badge&labelColor=0f0f1e"> <img alt="near: 414 at 90-99.9%" src="https://img.shields.io/badge/near-414%20at%2090--99.9%25-f0a83a?style=for-the-badge&labelColor=0f0f1e"> <img alt="compiler: VS2005 cl.exe" src="https://img.shields.io/badge/compiler-VS2005%20cl.exe-828cb4?style=for-the-badge&labelColor=0f0f1e"> <img alt="match: 100% or nothing" src="https://img.shields.io/badge/match-100%25%20or%20nothing-5cc24a?style=for-the-badge&labelColor=0f0f1e"></p>
 
-<p align="center"><code>███████████░░░░░░░░░</code> <b>57.28%</b> of code bytes (62,688 / 71,469 functions = 87.71%) byte-identical with VS2005. 412 more within 90-99.9%.<br>
+<p align="center"><code>███████████░░░░░░░░░</code> <b>57.29%</b> of code bytes (62,720 / 71,469 functions = 87.76%) byte-identical with VS2005. 414 more within 90-99.9%.<br>
 <sub>Code = all functions of the exe, including the Havok and Wwise libraries, except compiler-generated exception funclets and linker stubs. Updated by <code>python3 -I tools/match/progress.py</code> on every commit.</sub></p>
 <!-- PROGRESS:END -->
 
@@ -44,9 +44,9 @@
 
 ## Progress over time
 
-<p align="center"><img src="docs/history.svg?v=62688" width="880" alt="Functions matched over time"></p>
-<p align="center"><img src="docs/sizes.svg?v=62688" width="880" alt="Functions matched by function size"></p>
-<p align="center"><img src="docs/top_contributors.svg?v=62688" width="880" alt="Top contributors"></p>
+<p align="center"><img src="docs/history.svg?v=62720" width="880" alt="Functions matched over time"></p>
+<p align="center"><img src="docs/sizes.svg?v=62720" width="880" alt="Functions matched by function size"></p>
+<p align="center"><img src="docs/top_contributors.svg?v=62720" width="880" alt="Top contributors"></p>
 
 More in the **[full dashboard](docs/PROGRESS.md)**: progress by game area, who is working on what, latest matches.
 

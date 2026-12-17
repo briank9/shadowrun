@@ -37,7 +37,7 @@ if queue.startswith(('near', 'far')):
     rules = 'NEAR RULES (they apply to near2_* and far_* batches too: every function already has a file to beat)'
 elif queue.startswith('sample'):
     rules = 'TIMED SAMPLE RULES'
-elif queue.startswith(('small', 's3', 'nofile', 'unlisted')):
+elif queue.startswith(('small', 's3', 'nofile', 'unlisted', 'wwise')):
     rules = 'BULK RULES'
 else:
     rules = 'PILOT RULES'
@@ -77,6 +77,13 @@ You do not write the function itself: write the GLOBAL's definition with its con
 the ??__E symbol is found by itself). `StaticInit; Havok` = it constructs a Havok global (e.g. an hkClass reflection
 object via the hkClass constructor). Several identical initializers in a row = the same header global included by many
 .cpp files: one file per address, same source.""")
+elif queue == 'wwise':
+    print("""WWISE queue: Audiokinetic Wwise sound engine code (0x0098b270-0x00a12820), built with VS .NET 2003, NOT VS2005.
+Every file starts with `// COMPILER: 1310` and `// FLAGS: /O2 /Gy` (no /EHsc, no /GS, no SSE2); in 0x009e0000-0x00a12820
+(DSP/mixer) also try `// FLAGS: /O2 /Gy /arch:SSE`. Needs SR_VCVARS_1310 (the 2003 compiler); without it, release the batch.
+2003 habits: `inc`/`dec` for +-1, `call dword ptr [reg+N]` vcalls, no EH frames, no /GS cookie. Core 0x0098b270-0x009c7fff
+is pure x87 float code. Hint `NOFILE` = start from scratch; `PARTIAL N% <file>` = beat that file (keep its good parts);
+`SISTER` = a similar matched function to adapt. Matched Wwise examples: matched/009a7110_Wwise_FUN_009a7110.cpp.""")
 elif queue == 'far':
     print("""These are partials BELOW 90%: expect a real rewrite, not a tweak. Budget up to 60 compiles per function.
 Order of attack:
