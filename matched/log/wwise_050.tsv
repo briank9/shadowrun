@@ -1,0 +1,5 @@
+00a0ee90	100.0	4	2	/O2 /Gy /arch:SSE (1310)	zero four floats at +0x14..+0x20 with /arch:SSE (cl 13.10)
+0098b5b0	100.0	4	2	/O2 /Gy (1310)	AK::SoundEngine::EnvNameToID forwarding to global manager (cl 13.10)
+0098dbf0	100.0	4	2	/O2 /Gy (1310)	DeleteCriticalSection on two member critical sections (cl 13.10)
+009a8740	100.0	4	2	/O2 /Gy (1310)	ctor zeroing two dwords and clearing low 2 flag bits (cl 13.10)
+009a8950	100.0	4	2	/O2 /Gy (1310)	clear +0x90 field if equal to arg (cl 13.10)

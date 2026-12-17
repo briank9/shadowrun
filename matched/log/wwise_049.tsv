@@ -1,0 +1,5 @@
+009ae6a0	100.0	4	2	/O2 /Gy (1310)	smart pointer ctor with AddRef (cl 13.10)
+009b91c0	100.0	4	2	/O2 /Gy (1310)	bitmask clear bits &= ~(1u << bit) (cl 13.10)
+009c8a20	100.0	4	2	/O2 /Gy (1310)	ctor setting vtable and Sub member with SubBase zero-init (cl 13.10)
+009ccf70	100.0	4	2	/O2 /Gy (1310)	indexed 24-byte entry array nullable getter (cl 13.10)
+009de710	100.0	4	2	/O2 /Gy (1310)	Lock/read bool/Unlock via vtable slots +0x14/+0x18 (cl 13.10)

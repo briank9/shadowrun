@@ -1,0 +1,5 @@
+009b3960	100.0	4	2	/O2 /Gy (1310)	pointer difference (end - begin) for 12-byte elements (cl 13.10)
+009b5f40	100.0	4	2	/O2 /Gy (1310)	derived ctor calling Base() and zeroing +0x7c (cl 13.10)
+009c7ff0	100.0	4	2	/O2 /Gy (1310)	global manager active state check and +0xb0 getter (cl 13.10)
+009d37f0	100.0	4	2	/O2 /Gy (1310)	2-bit bitfield setter at bit 19 of +0x4 (cl 13.10)
+009da360	100.0	4	2	/O2 /Gy (1310)	MI derived ctor calling Base() and setting 2 vtables (cl 13.10)
