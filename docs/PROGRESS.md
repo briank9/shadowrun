@@ -1,27 +1,27 @@
 # Matching progress
 
-_Updated 2026-12-17 02:36 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-17 02:42 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with VS2005 and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 59,359 | 71,469 | `█████████████████░░░` 83.06% |
-| **Code bytes** | 4,512,333 | 8,337,827 | `███████████░░░░░░░░░` 54.12% |
+| **Functions** | 59,513 | 71,469 | `█████████████████░░░` 83.27% |
+| **Code bytes** | 4,515,897 | 8,337,827 | `███████████░░░░░░░░░` 54.16% |
 | Close (90-99.9%) | 439 | | |
 
 ## Over time
 
-![history](history.svg?v=59359)
+![history](history.svg?v=59513)
 
-Recent pace: **2,145 functions/hour** (at this pace the remaining 12,110 would take ~0 days).
+Recent pace: **2,142 functions/hour** (at this pace the remaining 11,956 would take ~0 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=59359)
+![by function size](sizes.svg?v=59513)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
-| 0-15 | 21,014 | 21,393 | `███████████████` 98.2% |
-| 16-63 | 23,927 | 28,155 | `█████████████░░` 85.0% |
+| 0-15 | 21,040 | 21,393 | `███████████████` 98.3% |
+| 16-63 | 24,055 | 28,155 | `█████████████░░` 85.4% |
 | 64-127 | 6,742 | 9,991 | `██████████░░░░░` 67.5% |
 | 128-511 | 6,242 | 9,061 | `██████████░░░░░` 68.9% |
 | 512-2047 | 1,371 | 2,480 | `████████░░░░░░░` 55.3% |
@@ -29,17 +29,17 @@ Recent pace: **2,145 functions/hour** (at this pace the remaining 12,110 would t
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=59359)
+![top contributors](top_contributors.svg?v=59513)
 
 
 ## By game area (largest 25, by name prefix)
 
 | area | done | total | |
 |---|---:|---:|---|
-| `unnamed (FUN_...)` | 23,044 | 26,741 | `█████████████░░` 86.2% |
-| `Havok` | 5,234 | 7,343 | `███████████░░░░` 71.3% |
-| `StaticInit` | 7,264 | 7,289 | `███████████████` 99.7% |
-| `Wwise` | 1,542 | 4,262 | `█████░░░░░░░░░░` 36.2% |
+| `unnamed (FUN_...)` | 23,146 | 26,741 | `█████████████░░` 86.6% |
+| `Havok` | 5,280 | 7,343 | `███████████░░░░` 71.9% |
+| `StaticInit` | 7,267 | 7,289 | `███████████████` 99.7% |
+| `Wwise` | 1,545 | 4,262 | `█████░░░░░░░░░░` 36.3% |
 | `Obj` | 1,381 | 1,510 | `██████████████░` 91.5% |
 | `std::bad_alloc` | 1,294 | 1,380 | `██████████████░` 93.8% |
 | `Wrap` | 908 | 971 | `██████████████░` 93.5% |
@@ -64,11 +64,11 @@ Recent pace: **2,145 functions/hour** (at this pace the remaining 12,110 would t
 
 ## Who is working on what
 
-_As of 2026-12-17 07:37 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-17 07:42 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 152: unlisted_3522, unlisted_3523, unlisted_3524, unlisted_3525, unlisted_3527, unlisted_3539, unlisted_3540, unlisted_3567, unlisted_3666, unlisted_3834, unlisted_3835, unlisted_3836 ... | 1,499 |
+| briank9 | 380: unlisted_3834, unlisted_3835, unlisted_3836, unlisted_3840, unlisted_3843, unlisted_3864, unlisted_3900, unlisted_3906, unlisted_3908, unlisted_3912, unlisted_3921, unlisted_3935 ... | 1,571 |
 | FiveDollarBagel | - | 746 |
 | Bryman360 | 46: near2_028, near2_029, near2_030, near2_031, near2_032, near2_033, near2_034, near2_035, near2_036, near2_037, near2_038, near2_039 ... | 288 |
 | jar311 | 62: small_056, small_057, small_058, small_059, small_060, small_073, small_079, small_080, small_081, small_082, small_083, small_084 ... | 100 |
@@ -79,18 +79,18 @@ _As of 2026-12-17 07:37 UTC (updated with every claim, renew and batch commit; a
 
 | address | function | bytes |
 |---|---|---:|
-| [00b99cd5](../matched/00b99cd5_FUN_00b99cd5.cpp) | `FUN_00b99cd5` | 17 |
-| [006400b0](../matched/006400b0_FUN_006400b0.cpp) | `FUN_006400b0` | 34 |
-| [004f6a80](../matched/004f6a80_FUN_004f6a80.cpp) | `FUN_004f6a80` | 51 |
-| [006905d0](../matched/006905d0_FUN_006905d0.cpp) | `FUN_006905d0` | 34 |
-| [009a9930](../matched/009a9930_FUN_009a9930.cpp) | `Wwise_FUN_009a9930` | 17 |
-| [005040f0](../matched/005040f0_FUN_005040f0.cpp) | `FUN_005040f0` | 28 |
-| [00555910](../matched/00555910_FUN_00555910.cpp) | `FUN_00555910` | 55 |
-| [00557410](../matched/00557410_FUN_00557410.cpp) | `FUN_00557410` | 31 |
-| [00439a80](../matched/00439a80_FUN_00439a80.cpp) | `FUN_00439a80` | 17 |
-| [00aa40c0](../matched/00aa40c0_Havok_FUN_00aa40c0.cpp) | `Havok_FUN_00aa40c0` | 18 |
-| [00bd92c0](../matched/00bd92c0_Havok_FUN_00bd92c0.cpp) | `Havok_FUN_00bd92c0` | 33 |
-| [00abdb70](../matched/00abdb70_Havok_FUN_00abdb70.cpp) | `Havok_FUN_00abdb70` | 22 |
-| [00e8f110](../matched/00e8f110_StaticInit_00e8f110.cpp) | `StaticInit_00e8f110` | 17 |
-| [00ba3f0b](../matched/00ba3f0b_FUN_00ba3f0b.cpp) | `FUN_00ba3f0b` | 17 |
-| [00489050](../matched/00489050_FUN_00489050.cpp) | `FUN_00489050` | 17 |
+| [00bdaef0](../matched/00bdaef0_Havok_FUN_00bdaef0.cpp) | `Havok_FUN_00bdaef0` | 23 |
+| [00bd92f0](../matched/00bd92f0_Havok_FUN_00bd92f0.cpp) | `Havok_FUN_00bd92f0` | 23 |
+| [00b4b6f0](../matched/00b4b6f0_Havok_FUN_00b4b6f0.cpp) | `Havok_FUN_00b4b6f0` | 14 |
+| [0065a1b0](../matched/0065a1b0_FUN_0065a1b0.cpp) | `FUN_0065a1b0` | 24 |
+| [00408f00](../matched/00408f00_FUN_00408f00.cpp) | `FUN_00408f00` | 15 |
+| [005f0070](../matched/005f0070_FUN_005f0070.cpp) | `FUN_005f0070` | 15 |
+| [00ea92f0](../matched/00ea92f0_StaticInit_00ea92f0.cpp) | `StaticInit_00ea92f0` | 23 |
+| [00a48040](../matched/00a48040_Havok_FUN_00a48040.cpp) | `Havok_FUN_00a48040` | 35 |
+| [0071e180](../matched/0071e180_FUN_0071e180.cpp) | `FUN_0071e180` | 18 |
+| [00abe220](../matched/00abe220_Havok_FUN_00abe220.cpp) | `Havok_FUN_00abe220` | 35 |
+| [00b8013c](../matched/00b8013c_FUN_00b8013c.cpp) | `FUN_00b8013c` | 18 |
+| [00ade0a0](../matched/00ade0a0_Havok_FUN_00ade0a0.cpp) | `Havok_FUN_00ade0a0` | 25 |
+| [00b35230](../matched/00b35230_Havok_FUN_00b35230.cpp) | `Havok_FUN_00b35230` | 14 |
+| [00baefb2](../matched/00baefb2_FUN_00baefb2.cpp) | `FUN_00baefb2` | 23 |
+| [0047ce60](../matched/0047ce60_FUN_0047ce60.cpp) | `FUN_0047ce60` | 29 |
