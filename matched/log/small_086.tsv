@@ -1,0 +1,18 @@
+0067e530	100.0	1	1	default	dllimport free(this); push ecx; call; pop ecx
+00682cf0	100.0	1	1	default	count at +0x10 == 0 via sete
+0069d250	100.0	0	1	default	count at +0xc > 0 via setg
+00731800	100.0	1	1	default	dword at +0x24 != 0 via setne
+00761330	100.0	1	1	default	lea eax,[ecx+0x478]; ret 4
+00764ac0	100.0	0	1	default	lea eax,[ecx+0x410]; ret 4
+00767af0	100.0	1	1	default	lea eax,[ecx+0x408]; ret 4
+0085b450	100.0	0	1	default	mov eax,[ecx+0x1d4]; ret 4
+008b8420	100.0	1	1	default	mov al,[ecx+0x3a8]; ret 4
+008b8440	100.0	1	1	default	lea eax,[ecx+0x398]; ret 4
+0097cef0	100.0	1	1	default	mov al,[ecx+0x27a]; ret 4
+00989825	0.0	1	0	n/a	not in function table; bytes are the __finally of matched 00989789
+00ba1d4d	100.0	0	1	/O1 /Gy	and [ecx+0x4c],0; xor eax,eax; ret 4
+00ba42de	100.0	1	1	default	global dword & 1
+00ba72a7	100.0	3	2	/O1 /Oy- /Gy	same-signature tail call keeps frame then jmp
+004025b0	100.0	1	1	default	dllimport LeaveCriticalSection([ecx])
+0040fc20	100.0	1	1	default	dword at +0x54 == 3 via sete
+00410280	100.0	0	1	default	store arg at +0x6c; ret 4

@@ -1,0 +1,17 @@
+00985ab0	100.0	1	1	default	byte at +0xaf cleared
+00b80696	100.0	1	1	/O1 /Gy	or dword [global], -1
+00b8542c	100.0	1	1	/O1 /Gy	and dword [global], 0
+00ba9b73	100.0	1	1	default	push 0; call; ret
+00bd3190	100.0	1	1	default	this+0x28 tail-call
+00408b20	100.0	1	1	default	add ecx,0xc; jmp c_str IAT
+0042a7f0	100.0	1	1	default	clear byte +0x50; jmp base vf02
+0042a800	100.0	1	1	default	set byte +0x50; jmp base vf02
+00449e13	100.0	1	1	default	bare throw; push 0 x2
+0045cbe0	100.0	1	1	default	push 0; push ecx; call
+00489070	100.0	1	1	default	zero dword at this; return this
+005a8f20	100.0	1	1	default	clear byte +0x5c; jmp base vf04
+005b7df0	100.0	1	1	default	xor al; clear bytes +0x28 and +0x3c
+005d236c	55.6	90	5	default	catch of 005d2310; xor ebx vs push 0
+00618070	100.0	1	1	default	byte +4 == 0 via sete
+00661b30	100.0	1	1	default	field_4 + 16000
+0066a750	100.0	1	1	default	dword +0xc != 0 via setne
