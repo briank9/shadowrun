@@ -1,0 +1,3 @@
+0057a130	100.0	0	1 check	default	Array<E16>::operator= same family as 00517880; MATCH on first compile
+00714880	100.0	0	2 checks	default	Arr Resize with 104-byte element (E104 with ctor/dtor, count cookie); MATCH
+00740d00	100.0	0	2 checks	default	Arr Resize with 16-byte element with dtor (E16 + ~E16); MATCH

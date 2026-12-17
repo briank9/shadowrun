@@ -1,0 +1,5 @@
+0061b790	100.0	0	0	default	existing MATCH (re-checked, left alone)
+0062fb80	100.0	0	1	default	Obj::Init(const char*): sscanf-style 6-arg IAT call; packs ((s<<8|a)<<8|b)<<8|c when 4 items parsed
+006fd2c0	11.2	0	8	/O2 /Gy /EHsc	partial: stdcall 8-byte element swap; field-wise copies, register allocation (i in ecx, j in esi) and float temps not reproduced
+00708220	100.0	0	2	default	scalar deleting dtor, 0x80-byte element with cookie at this-0x10 (vec-delete helper + elem dtor); returns base on array path
+00800240	81.3	0	6	default	factory: alloc 0x54, base ctor, literal vtable 0xf4e78c; mov eax,1 hoisted before first float store not reproduced

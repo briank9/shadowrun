@@ -1,0 +1,3 @@
+0053b620	79.8	0	2	default	Array<16-byte> operator= (copy loop, delete+new); else-branch layout differs
+0057a210	54.0	0	2	default	Array<12-byte> operator= (same shape as 0053b620, 12-byte element); self-check variant scored 45.1
+006ed770	53.4	0	2	default	Array<12-byte> operator= (same shape as 0057a210)

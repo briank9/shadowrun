@@ -1,0 +1,5 @@
+00a67220	0.0	200	0	default	Havok x87 3-term dot/length of a Vec3 member; not attempted in budget, no file
+00a975e0	0.0	300	0	default	Havok serialize with 2 local hk objects, ctor/dtor calls; sister 00aa0480 at 74%; not attempted, no file
+00a97660	0.0	300	0	default	Havok serialize sibling of 00a975e0; not attempted, no file
+00453a70	0.0	200	0	default	compare of two objects: bit 6 of +0x144 flags, then word-wise wcscmp loop; not attempted, no file
+00453cd0	0.0	200	0	default	twin shape of 00453a70 (other class); not attempted, no file

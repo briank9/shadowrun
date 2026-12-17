@@ -1,0 +1,5 @@
+009c43b0	0.0	60	0	default	Wwise, not attempted in budget, no file
+009e0910	0.0	60	0	default	Wwise, not attempted in budget, no file
+00a0e030	0.0	60	0	default	Wwise, not attempted in budget, no file
+00a43350	100.0	900	5	default	Havok flag scan: 3 loops (bit1&bit2, bit1, bit2) with shared fail tail; returns out pointer (eax=out)
+00a4ad20	0.0	300	0	default	Havok hkArray setSize-like with IAT allocator and 0xa49ed0 helper; not attempted, no file

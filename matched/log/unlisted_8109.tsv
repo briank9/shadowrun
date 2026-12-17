@@ -1,0 +1,3 @@
+0072aad0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	existing MATCH (re-checked, left alone)
+00a122f0	0.0	0	0	default	Wwise; not attempted
+00ee4f40	0.0	0	2	default	no file: static-local guard word plus 6 global float copies; shared guard layout not reproduced (scratch try 14.6%)

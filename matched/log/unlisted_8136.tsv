@@ -1,0 +1,3 @@
+00580760	95.8	60	1	/O2 /Gy /EHsc /arch:SSE2	Vec<int>::SetCount1-shape (Reserve1 then count=n); sibling of 004556a0 at 95.8%
+00580820	95.8	60	1	/O2 /Gy /EHsc /arch:SSE2	Vec<int>::SetCount1-shape (Reserve1 then count=n); sibling of 004556a0 at 95.8%
+005808e0	95.8	60	1	/O2 /Gy /EHsc /arch:SSE2	Vec<int>::SetCount1-shape (Reserve1 then count=n); sibling of 004556a0 at 95.8%

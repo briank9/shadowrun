@@ -1,0 +1,5 @@
+004be4c0	100.0	0	1	default	Vec4 component multiply through double; member returning this (ecx=out), ret 8
+0053d750	0.0	0	0	default	no file: x87-heavy scalar math with a call and tail call; not attempted beyond inspection
+009c3060	0.0	0	0	default	Wwise SoundEngine list-find + double random scale; not attempted
+009c3650	0.0	0	0	default	Wwise (same shape as 009c3060); not attempted
+009c3b70	0.0	0	0	default	Wwise (same shape as 009c3060); not attempted

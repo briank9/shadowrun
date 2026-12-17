@@ -1,0 +1,3 @@
+00578c90	100.0	300	7	default	Vec16 ResizeKeep(n,keep); element ctor zeroes +8 and +0xc..+0xe bytes (struct with int,int,int,uchar x3)
+007ebd70	55.2	300	6	default	ResizeKeep(n,keep) with 16-byte element ctor zeroing +8,+0xc; this/new-block registers swapped (edi/esi)
+00551340	0.0	60	0	default	shift-insert loop over 8-byte elements, not attempted within budget

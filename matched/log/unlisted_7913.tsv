@@ -1,0 +1,5 @@
+00c22690	98.2	300	6	/O2 /Gy /EHsc	element 8 fld order mismatch (m+v), others v+m
+00bdca30	100.0	120	2	/O2 /Gy /EHsc	sister 00b41b90 shape, x87 float -=
+0041afa0	100.0	900	4	/O2 /Gy /EHsc	CreateInstance: novtable base with fields, derived vptr last (sister 00426d00 shape)
+00619fd0	24.8	600	4	/O2 /Gy /EHsc	partial: shutdown of global svc+inner; zero-reg (edi) pinning and 4-byte local not matched
+0083cb60	100.0	700	3	/O2 /Gy /EHsc /arch:SSE2	novtable intermediate Mid sets zero body then Emit70 vptr; m34=2, m2c=1000 float

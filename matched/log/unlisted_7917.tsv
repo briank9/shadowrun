@@ -1,0 +1,5 @@
+00ad57c0	93.1	0	0	default	x87 unpack of 4 signed bytes to float; 93.1 (last component fimul vs fild+fmulp)
+00ae3230	100.0	0	0	default	Vec12Holder::Set, existing MATCH
+00ae32d0	100.0	0	0	default	Vec12Holder::Get, existing MATCH
+00b0c370	84.2	0	0	default	2x2 dot products (x87); 84.2 with double accumulator, second dot order differs
+00b670f0	0.0	0	0	default	large frame with stack cookie and pool calls; not matched (log 0.0)

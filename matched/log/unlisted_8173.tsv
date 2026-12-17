@@ -1,0 +1,3 @@
+006159c0	100.0	0	2 checks + 6-variant sink	default	Obj ctor: zero short/float/ints/bytes then copies of two function-local static Vec3 (guards bit 1); MATCH after ref-form stores (variant f2)
+00a47720	0.0	0	0		Havok x87 transform/accumulate (fld/fmul/fadd chains with fcomp+fchs abs); analysed only, not compiled
+00b02080	0.0	0	0		Havok x87 matrix-vector style with 4 output floats and byte/word inputs; analysed only, not compiled

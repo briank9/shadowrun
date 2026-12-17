@@ -1,0 +1,3 @@
+00566e00	100.0	400	3	default	RecVec ResizeKeep(n) for 32-byte POD elements (Rec32 __int64[4]), while-copy form (template 00501510)
+00797f20	100.0	30	0	default	twin of 00566e00 (same bytes), address swap only
+00886720	100.0	30	0	default	twin of 00566e00 (same bytes), address swap only

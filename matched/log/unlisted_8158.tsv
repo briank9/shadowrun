@@ -1,0 +1,3 @@
+005567d0	100.0	400	14	default	Vec8 ResizeKeep(n,keep) with 8-byte element; element operator= store order c,a,d,b (found by 24-perm search)
+0069bb60	100.0	200	4	default	Vec64 ResizeKeep(n) with 64-byte element having zeroing ctor (0x401474 -> memset) - template 0046c4a0
+007052c0	76.1	600	12	default	Vec32::Assign(const Src*) 32-byte element copy, float store order 4,5,6,0,1,2,3; loop pointer offset differs (SISTER 007a4960)

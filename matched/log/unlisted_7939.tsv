@@ -1,0 +1,5 @@
+00710b20	0.0	60	0	default	scalar deleting dtor family (sister 004d1000 copy gives 51%)
+0076b090	0.0	60	0	default	float min/max style branch with fld return; not attempted within budget
+007ecc00	0.0	60	0	default	FindOwnerByValue family (sister 00463220 copy gives 13%); not attempted within budget
+007ecc80	0.0	60	0	default	FindOwnerByValue family (sister 00463220 copy gives 13%); not attempted within budget
+00b52a10	0.0	60	0	default	Havok zero-pointer count loop over hkArray; not attempted within budget

@@ -1,0 +1,5 @@
+009c4030	0.0	0	3 checks	default	Wwise: vtable slot 0x8c call + GetTickCount + x87 log tick; best scratch 33.3% (vcall/loop shape only), no file
+00a112c0	0.0	0	4 checks + 97-variant sink	/O2 /Gy /EHsc	Wwise x87 log10 approx (float bit trick + atanh series); best scratch 12%, no file (frame and x87 temp layout differ)
+00add280	0.0	0	1 check + 5-variant sink	default	Havok pool free-list release loop (this in ebx); best scratch ~48% insn, no file (register roles differ)
+00b01cb0	100.0	0	1 check + 17-variant sink + 1 final	/O2 /Gy /EHsc	Havok x87 3-component select: out[i] = (a4.x < a3.y) ? *a2 : out[i]; tail uses arg slot temps; MATCH
+00b32630	100.0	0	1 check + 7-variant sink + 1 final	/O2 /Gy /EHsc	Havok Mat43::Set (thiscall, 3 vec3 -> 3x4 transpose); MATCH with b0/c0 loaded before stores (sink pre1)

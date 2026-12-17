@@ -1,0 +1,5 @@
+00bcfc50	0.0	0	0	default	not attempted in budget (log 0.0)
+00504130	100.0	0	0	default	V4op Add4 (4-float add with double), MATCH
+005041b0	100.0	0	0	default	V4op Sub4 (4-float sub with double), MATCH
+00574070	0.0	0	0	default	vector deleting dtor family; sister copy 42 (log 0.0)
+005d9290	100.0	0	0	default	V3 MulAdd (src*s+add, returns this), MATCH

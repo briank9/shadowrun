@@ -1,0 +1,5 @@
+00468630	100.0	120	1	default	twin of 00467d30 (Vec3_ParseDegreesToRad), address swap only
+004f0280	42.6	1200	9	default	remove-ptr-from-array under CS (memmove_s via fn ptr, heap free); key load and count form differ, 6 bytes long
+0053c410	16.5	900	6	default	two-pass string hash returning unsigned __int64; register set differs (extra ebp push)
+006da930	0.0	300	0	default	sorted insert into list keyed by float +0x10 with helper calls; not attempted, no file
+00939500	46.6	900	2	default	class op-new 0x80 + id counter + 2-vptr ctor; base vptr stores and bad_alloc path differ

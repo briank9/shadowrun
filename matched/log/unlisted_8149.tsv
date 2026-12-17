@@ -1,0 +1,3 @@
+007eca90	50.5	900	5	default	Vec16 operator= (count copy, realloc via new[] with out-of-line ctor, fld/fstp element copy); else-branch and arg-load order differ
+00b6f0c0	0.0	200	0	default	Havok ctor with vptr 0xfee16c, fldz/fst zero run and 0x80000000 fields; not attempted in budget, no file
+00bc89b0	0.0	200	0	default	SSE2 double-precision clamp/lerp (cvtps2pd/addsd/comiss); not attempted in budget, no file

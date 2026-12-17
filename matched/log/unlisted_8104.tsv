@@ -1,0 +1,3 @@
+00bc26e0	13.1	0	1	default	V3::Near float-epsilon compare draft: original 175 bytes, draft 110
+00bc2790	13.1	0	1	default	twin of 00bc26e0 draft
+00514d60	13.1	0	1	default	Array<16-byte> SetN draft; original builds new block via helper 0x401186 (copy-construct loop)

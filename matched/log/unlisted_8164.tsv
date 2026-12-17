@@ -1,0 +1,3 @@
+00594e80	100.0	300	2	default	Resize(n) with 900-byte element (out-of-line ctor and operator=)
+00594f50	100.0	300	2	default	Resize(n) with 208-byte element (out-of-line ctor and operator=)
+009d9810	0.0	60	0	default	Wwise function with sub esp,0x20 and 0x1f return path; not attempted within budget

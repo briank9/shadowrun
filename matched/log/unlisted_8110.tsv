@@ -1,0 +1,3 @@
+006ed820	13.8	0	2	/O2 /Gy /EHsc	partial: Array<12-byte> operator=, S69 family of 00974c90 but target is 179 bytes vs 192; codegen differs
+00883040	93.9	0	3	default	existing partial, not improved; load-hoisting variants gave no gain
+009f6390	0.0	0	0	default	Wwise; not attempted

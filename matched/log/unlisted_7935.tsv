@@ -1,0 +1,5 @@
+00a06440	0.0	150	3	default	x87 curve interp; needs fistp dword (round-to-int inline-asm family, hkToIntFast dead end); not reproducible with cl
+00a06ef0	0.0	30	0	default	same template as 00a06440 (fistp dword dead end); not attempted further
+00a11240	0.0	30	0	default	same template as 00a06440 (fistp dword dead end)
+00a4e4b0	22.1	300	6	default	Havok hkStringBuf-style reserve: header at data-0xc, add [data-4],-1 / jns, Free and Alloc via fn ptr; register allocation (data eax, n ebx, pdata reloaded) still differs
+00ac3a80	0.0	60	0	default	fistp dword round-to-int (inline-asm family dead end) with call 0x9898fc; not source-reproducible

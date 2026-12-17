@@ -1,0 +1,3 @@
+00978bb0	42.3	900	6	default	Camera blend Start(const speed, b, mode) with jump-table switch; store of zero_f4 and table layout differ
+00978c80	42.3	600	1	default	sibling of 00978bb0 (zero_f4 = 1); same residual
+00a5c180	0.0	200	0	default	Havok ctor with vptr 0xfcd3b0 and x87 vector copy/subtract; not attempted in budget, no file

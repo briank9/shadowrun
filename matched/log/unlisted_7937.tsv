@@ -1,0 +1,5 @@
+0041a750	0.0	120	0	default	XUI factory (0x64 object, vtable 0xf0bba4, big inline ctor); not attempted within budget
+0041ad50	0.0	120	0	default	XUI factory (0x60 object) sibling of 0041a750; not attempted within budget
+00453c00	37.7	300	7	default	flag bit6 + wide string compare (2 words per step); partial, register roles differ
+00453e60	37.7	120	1	default	twin of 00453c00 (same shape, different jump offsets); same partial
+00552d60	0.0	120	0	default	CopySafe-style table write (Reserve pass 3, shl 6, indirect memcpy-like call); sister 00552f60 differs, not attempted

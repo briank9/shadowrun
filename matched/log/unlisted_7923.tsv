@@ -1,0 +1,5 @@
+009b7360	0.0	200	0	default	Wwise: list walk with vcall and memmove-like tail; not attempted (Wwise shapes unsolved), no file
+00a10cf0	0.0	200	0	default	Wwise: vcall on this then switch on word arg dispatching vcalls; not attempted, no file
+00a630d0	0.0	300	0	default	Havok ctor: base ctor(0xa), two vptrs, hkArray reserve at +0x18; class layout not known, no file
+00af6830	0.0	300	0	default	Havok chunk walk with jump table on type byte; not attempted, no file
+00b0c2f0	100.0	400	1	/O2 /Gy	x87 4x dot products (a[1]*v[1] + a[0]*v[0] + v[2]*a[2] term order), cdecl 6 args

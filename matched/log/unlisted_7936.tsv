@@ -1,0 +1,5 @@
+004e6130	100.0	240	4	default	3 float sums (m[i+3]+m[i]) times a extern const float scale; scale read first (matches with a named local)
+006a4d00	100.0	180	5	default	Holder::SetM: flag byte stored first, then 12-float memberwise copy (unrolled operator=, forceinline)
+00a5e340	100.0	400	3	/O2 /Gy /EHsc	Havok x87 4-component mask select (bit 8/4/2/1 picks b[i] else a[i]); mask copied to an unsigned local
+00b01c30	100.0	400	4	/O2 /Gy /EHsc	Havok x87 1/sqrt(v+FLT_EPS) on v[0..2], v[3]=0; plain cdecl float* function; eps is extern const double (value 2^-23)
+00b33b30	0.0	200	0	default	Havok pool free-list push with size 20*n and flag bit 31 test; custom pool struct, not attempted within budget

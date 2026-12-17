@@ -1,0 +1,3 @@
+005569f0	100.0	0	0	default	existing MATCH file 005569f0_Arr144_ResizeKeep.cpp (not written in this run); check.py MATCH
+006284e0	3.2	0	6	default	Havok Vec3 normalize in place (matched/006284e0_Vec3_Normalize.cpp, partial). Original keeps float len in x87 (fld [esp]) reload that no SSE shape reproduced; 3 order/cast variants tried
+00b1e0e0	0.0	0	0	-	no file: x87 Havok function with Destroy/Pool calls and many float stores; read asm only, not attempted

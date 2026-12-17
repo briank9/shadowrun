@@ -1,0 +1,3 @@
+00ae9360	100.0	0	1 check	default	Havok Mat44::Set (thiscall, 4 vec4 -> 4x4 transpose, ret 0x10); MATCH with the b/c/d pre-load pattern
+0056a840	0.0	0	3 checks + sinks of 6, 25 and 6 variants	default	Lerp out = a*(1-t)+b*t in double (cvtps2pd/subsd); register roles (this/a/b) never matched; best 3.8% (insn 82%), no file
+0056a920	0.0	0	1 check	default	same shape as 0056a840 (lerp), same 3.8% result, no file

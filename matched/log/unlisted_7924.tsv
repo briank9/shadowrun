@@ -1,0 +1,5 @@
+0041a2e0	25.6	700	2	default	stdcall factory: *ppv=0, new 0x54 via 0x4665d0, field zeroing, singleton store; store order differs
+0048c430	0.0	300	0	default	refcounted-string singleton reset + IAT wait/dtor path; not attempted in budget, no file
+006e70c0	0.0	200	0	default	SSE2 float clamp/lerp with double-precision compares; not attempted in budget, no file
+00704530	0.0	120	0	default	not attempted in budget (no sister), no file
+008e2680	0.0	120	0	default	not attempted in budget (no sister), no file

@@ -1,0 +1,5 @@
+00b758af	0.0	0	0	default	pool lookup (Wwise-style); scratch-only 14.5 attempt, no file (log 0.0)
+00b75921	0.0	0	0	default	twin layout of 00b758af; not matched (log 0.0)
+00b99328	0.0	0	0	default	Wwise array walk with vcalls; not matched (log 0.0)
+00bdb210	0.0	0	0	default	Wwise hash probe loop; not matched (log 0.0)
+00c1b840	98.2	0	0	default	Havok Add12, existing 98.2 partial; element sweep (4096 orders) found no better

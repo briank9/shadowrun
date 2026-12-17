@@ -1,0 +1,3 @@
+007817d0	100.0	0	1 check	default	Arr Resize with 8-byte element with dtor; MATCH
+007ed420	0.0	0	1 check	default	Vec16 copy-assign sister template gives 60%; element/shape differs, no file
+008b73b0	0.0	0	1 check	default	Resize with 12-byte element (lea 2*edx) and loop; Arr template gives 13%, no file

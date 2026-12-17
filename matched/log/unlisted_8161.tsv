@@ -1,0 +1,3 @@
+005913a0	0.0	60	0	default	array of 4-byte elements with cookie count and EH vector dtor (SISTER 00706540 65%), not attempted within budget
+00789b10	0.0	60	0	default	ctor copying a 4x4 matrix/Vec4 pair into members then call 0x49b540; not attempted within budget
+009e3390	0.0	60	0	default	Wwise SSE Vec4 scale/mix loop over float array; not attempted within budget

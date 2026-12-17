@@ -1,0 +1,5 @@
+00a789a0	100.0	150	3	default	Havok W factory (heap Alloc thiscall, pool init), matched from 00a79f10 sister
+00e8ece0	100.0	5	0	default	StaticInit, existing MATCH file (checked now)
+00e8ed50	100.0	5	0	default	StaticInit, existing MATCH file (checked now)
+004b5970	100.0	240	1	default	Vec<ptr> clear then free this->p (thiscall member, Mem_FreeOrRelease)
+004dbb90	100.0	900	9	default	Wwise bank load: early-return tail sharing via goto; callback as function pointer reloc

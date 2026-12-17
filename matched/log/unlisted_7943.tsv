@@ -1,0 +1,5 @@
+00740730	0.0	0	0	-	no file: array deleting dtor with cookie and 0x9892c8 loop helper; read asm only, not attempted
+007c3aa0	100.0	0	2	default	thiscall 11-float setter returning this (ret 0x2c) matched/007c3aa0_FUN_007c3aa0.cpp; MATCH, read-only
+0083e950	0.0	0	0	-	no file: factory: alloc 0x54 + base ctor + field stores; read asm only, not attempted
+00908140	0.0	0	0	-	no file: array deleting dtor with cookie (0x907900 dtor); read asm only, not attempted
+004be440	17.5	0	6	default	thiscall Vec4::Set_Add form (ret 8, hidden this) matched/004be440_FUN_004be440.cpp partial; statement order tried in 26 variants, 17.5 best

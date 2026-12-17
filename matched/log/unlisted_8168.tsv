@@ -1,0 +1,3 @@
+0060b300	100.0	0	1	default	Havok Vec4 lerp: (float)(1.0-t) in double, a*s+b*t per component, member with ecx=out
+009a4010	0.0	0	0	default	Wwise; not attempted
+00455cc0	100.0	0	2	default	ArrN<E4>::Alloc: cookie count delete[], new[] with 4-byte element ctor/dtor, null check; via member forwarder
