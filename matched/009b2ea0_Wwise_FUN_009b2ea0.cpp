@@ -1,0 +1,21 @@
+// STATUS: MATCH
+// Wwise_FUN_009b2ea0
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+
+struct Obj {
+    unsigned char pad[0x56];
+    unsigned char cur;
+
+    bool HasFlag(int f);
+    void Notify(float delta, int a2, int a3);
+    void SetVal(float v);
+};
+
+// FUNCTION: 009b2ea0
+void Obj::SetVal(float v) {
+    if (HasFlag(0x2000)) {
+        Notify(v - (float)cur, 0, 0);
+    }
+    cur = (unsigned char)v;
+}
