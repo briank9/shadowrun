@@ -1,7 +1,7 @@
 """check_many.py - check.py for many files at once: the same scoring code, but ~30 files per compiler call.
 
   python3 -I tools/match/check_many.py matched/a.cpp matched/b.cpp ...      (or: ... --from list.txt)
-      [--per 30] [--timeout 600] [--quiet]
+      [--per 30] [--timeout 600] [--quiet]     (SR_CL_JOBS=4: compiler batches running at once)
 
 Prints one line per file, in check.py -q's format: "MATCH <file>" when every function the file claims scores 100%,
 otherwise "DIFF <file> <addr> <score>% ...". Exit code 0 only if every file matched.
@@ -22,8 +22,12 @@ import sink                       # noqa: E402
 ROOT = check.ROOT
 
 
-def run(files, per=30, timeout=600):
-    """-> {file: list of (va, name, symbol, score, obj_len, exe_len)} using check.check's scoring"""
+def run(files, per=30, timeout=600, jobs=None):
+    """-> {file: list of (va, name, symbol, score, obj_len, exe_len)} using check.check's scoring.
+    Compiles up to `jobs` batches at the same time (default SR_CL_JOBS or 4); scoring runs one file at a time."""
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    jobs = jobs or int(os.environ.get('SR_CL_JOBS', '4'))
     results, groups, single = {}, {}, []
     for f in files:
         funcs, fflags = check.parse(f)
@@ -34,29 +38,43 @@ def run(files, per=30, timeout=600):
     work = os.path.join(ROOT, 'matched', 'scratch', 'checkmany_' + uuid.uuid4().hex[:8])
     os.makedirs(work, exist_ok=True)
     real = check.compile_src
+    lock = threading.Lock()
+    # check.check re-reads the 71k-row function table and re-parses the exe for every file (~0.4 s each, most of
+    # the time); both are read-only, so load them once for this run
+    real_pe, real_load = check.PE, check.load_funcs
+    exe_pe, funcs = real_pe(check.EXE), real_load()
+    check.PE = lambda path, _r=real_pe: exe_pe if path == check.EXE else _r(path)
+    check.load_funcs = lambda: funcs
+    chunks = [(flags, fs[i:i + per]) for flags, fs in groups.items() for i in range(0, len(fs), per)]
+
+    def do(item):
+        flags, chunk = item
+        sub = os.path.join(work, uuid.uuid4().hex[:8]); os.makedirs(sub)
+        copies = {}
+        for f in chunk:
+            c = os.path.join(sub, os.path.basename(f))
+            shutil.copy(f, c); copies[f] = c
+        objs = sink.compile_many(list(copies.values()), flags.split(), timeout)
+        with lock:                              # check.compile_src is patched per file: keep scoring serial
+            for f in chunk:
+                obj = objs.get(copies[f])
+                if not obj:
+                    single.append(f); continue
+                check.compile_src = lambda src, out, fl, _o=obj: (0, _o)
+                try:
+                    results[f] = check.check(f, quiet=True, show=False)
+                finally:
+                    check.compile_src = real
+        shutil.rmtree(sub, ignore_errors=True)
+
     try:
-        for flags, fs in groups.items():
-            for i in range(0, len(fs), per):
-                chunk = fs[i:i + per]
-                copies = {}
-                for f in chunk:
-                    c = os.path.join(work, os.path.basename(f))
-                    shutil.copy(f, c); copies[f] = c
-                objs = sink.compile_many(list(copies.values()), flags.split(), timeout)
-                for f in chunk:
-                    obj = objs.get(copies[f])
-                    if not obj:
-                        single.append(f); continue
-                    check.compile_src = lambda src, out, fl, _o=obj: (0, _o)
-                    try:
-                        results[f] = check.check(f, quiet=True, show=False)
-                    finally:
-                        check.compile_src = real
+        with ThreadPoolExecutor(jobs) as ex:
+            list(ex.map(do, chunks))
+        for f in single:                               # RTM files and batch failures: plain check.py, one by one
+            results[f] = check.check(f, quiet=True, show=False)
     finally:
-        check.compile_src = real
+        check.compile_src, check.PE, check.load_funcs = real, real_pe, real_load
         shutil.rmtree(work, ignore_errors=True)
-    for f in single:                                   # RTM files and batch failures: plain check.py, one by one
-        results[f] = check.check(f, quiet=True, show=False)
     return results
 
 
