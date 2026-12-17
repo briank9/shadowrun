@@ -1,0 +1,5 @@
+009c2ce0	100.0	0	0		pre-matched, checked
+009c32e0	100.0	0	0		pre-matched, checked
+009c37a0	100.0	0	0		pre-matched, checked
+009c3cc0	100.0	0	0		pre-matched, checked
+009c5790	100.0	60	1		thiscall sum of byte at +4 over 8-byte elements between begin and end (do-while after the empty test)

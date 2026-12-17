@@ -1,0 +1,5 @@
+008a0410	100.0	300	6	-	<<5 variant of 0074d0e0, same joins
+008a0430	100.0	300	6	-	<<4 variant of 0074d0e0, same joins
+008a20e0	100.0	0	0	-	pre-existing MATCH (008a20e0_FUN_008a20e0.cpp), verified
+008a2130	100.0	0	0	-	pre-existing MATCH (008a2130_FUN_008a2130.cpp), verified
+008a37c0	100.0	120	2	-	this->v += n*24, returns this

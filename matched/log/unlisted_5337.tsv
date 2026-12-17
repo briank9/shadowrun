@@ -1,0 +1,5 @@
+00a61840	100.0	0	0		pre-matched, checked
+00a63a80	100.0	120	4		cdecl dword copy loop dst=src+(dst-src) with n>0 test; src loaded into a local before the test (ptr_first form)
+00a6b9d0	100.0	0	0		pre-matched, checked
+00a6d7d0	100.0	0	0		pre-matched, checked
+00a6dcd0	100.0	0	0		pre-matched, checked

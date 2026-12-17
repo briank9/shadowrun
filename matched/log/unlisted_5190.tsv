@@ -1,0 +1,5 @@
+00bd8e80	100.0	0	0	default	existing file, check.py MATCH (not touched)
+00e97890	100.0	60	2	default	new file; static derived object with virtual dtor (base ctor, vptr store, atexit)
+00e98930	100.0	40	1	default	new file; same static-init shape as 00e97890
+00412320	100.0	0	0	default	existing file, check.py MATCH (not touched)
+00415230	100.0	0	0	default	existing file, check.py MATCH (not touched)

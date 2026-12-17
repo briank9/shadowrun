@@ -1,0 +1,5 @@
+00ba417e	100.0	30	2	/O1 /Gy	new file; forwards this+0x14 and arg to a stdcall callee
+00ba4dd0	20.0	200	6	default	vcall slot 1 forward with 3 args; orig loads vtable between pushes, ours loads it early; partial
+00bb6ea9	0.0	5	0	-	compiler/linker fragment: tail of a larger function (esi live from caller, jmp to List_FreeAllNodes_00bb6e87); no file
+00bb6f8d	100.0	60	3	/O1 /Gy	new file; static register-ABI unlink helper (eax arg) in same file, sister 00bb3ea0 is the stdcall version
+00bc2d10	100.0	0	0	default	existing file, check.py MATCH (not touched)

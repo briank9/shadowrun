@@ -1,0 +1,5 @@
+00409370	100.0	0	1	default	int test field 0x2c != 0 && unsigned 0x18 > 0 (new)
+00409720	100.0	0	0	default	already matched (file untouched)
+00409760	100.0	0	0	default	already matched (file untouched)
+004097e0	100.0	0	0	default	already matched (file untouched)
+00409840	100.0	0	0	default	already matched (file untouched)

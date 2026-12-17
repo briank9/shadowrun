@@ -1,0 +1,5 @@
+00409db0	100.0	0	0	default	already matched (file untouched)
+00409e50	100.0	0	0	default	already matched (file untouched)
+0040aa10	100.0	0	3	default	virtual dtor: DestroyPool(m4, 0x3ef) (new; class X{int m4; virtual ~X()})
+0040aae0	100.0	0	0	default	already matched (file untouched)
+0040b200	100.0	0	0	default	already matched (file untouched)

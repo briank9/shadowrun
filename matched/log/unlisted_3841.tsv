@@ -1,0 +1,5 @@
+009d9740	100.0	0	0	default	existing file, check.py MATCH (not touched)
+009daaa0	100.0	25	1	default	new file; total(u64 at +8) += *p (adc with 0)
+009daab0	100.0	20	1	default	new file; total(u64 at +8) -= *p
+009dbbf0	100.0	20	1	default	new file; items[i] with items ptr at +0x94
+00a3eb30	100.0	60	4	/O2 /Gy /EHsc	new file; x87 float stores (x=y=z=0,w=1); default SSE2 flags gave 0%

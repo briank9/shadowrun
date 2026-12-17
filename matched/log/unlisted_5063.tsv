@@ -1,0 +1,5 @@
+0061b5c0	100.0	120	2	-	float 1/sqrt(x), CRT _CIsqrt via sqrt((double)x), needs <math.h>
+00637900	100.0	0	0	-	pre-existing MATCH (00637900_FUN_00637900.cpp), verified
+00637920	100.0	0	0	-	pre-existing MATCH (00637920_FUN_00637920.cpp), verified
+0066a7a0	100.0	0	0	-	pre-existing MATCH (0066a7a0_FUN_0066a7a0.cpp), verified
+0066b7d0	100.0	120	1	-	n=bits; memset(data,0,(bits+7)>>3) (w_memset at 0x636b80)

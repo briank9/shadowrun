@@ -1,0 +1,5 @@
+00814450	100.0	120	1	-	float from ptr(+0x2dc)[i].f, 20-byte elements
+00815910	100.0	120	1	-	float from ptr(+0x2ec)[i].f, 20-byte elements
+00819de0	100.0	120	1	-	b325=1; b324=arg
+0082ae70	100.0	0	0	-	pre-existing MATCH (0082ae70_FUN_0082ae70.cpp), verified
+0085e300	100.0	0	0	-	pre-existing MATCH (0085e300_FUN_0085e300.cpp), verified

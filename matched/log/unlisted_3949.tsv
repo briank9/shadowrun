@@ -1,0 +1,5 @@
+00af7c90	100.0	0	0		pre-matched, checked
+00af7cb0	100.0	0	0		pre-matched, checked
+00b0b4e0	100.0	40	1		FLAGS /O2 /Gy: x87 return of y+x+z through a float temp (fld; fadd; fadd; fstp; fld)
+00b17560	100.0	150	3		callee takes its pointer in eax: static noinline body + in-file caller gives the eax convention
+00b440d0	100.0	0	0		pre-matched, checked

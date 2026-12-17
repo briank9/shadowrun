@@ -1,0 +1,5 @@
+00617f90	100.0	0	0	default	unchanged: already matched in an earlier file
+00618c90	100.0	0	0	default	unchanged: already matched in an earlier file
+00633110	100.0	0	3	default	returns bool: al=1 left at ret (mov al,1 store form); call import then bool global
+00633340	100.0	0	0	default	unchanged: already matched in an earlier file
+0063c7a0	100.0	0	1	default	stdcall 1-arg forwarder: cdecl call then return arg

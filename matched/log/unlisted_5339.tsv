@@ -1,0 +1,5 @@
+00aa53d0	0.0	60	0		not cl output: pushes esi/edi with no pop (add esp,0x1c; ret), byte locals in push slots, two cdecl calls; hand-written shape, no file
+00aae050	100.0	0	0		pre-matched, checked
+00aae090	100.0	0	0		pre-matched, checked
+00ab8340	100.0	0	0		pre-matched, checked
+00ab83b0	100.0	0	0		pre-matched, checked

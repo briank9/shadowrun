@@ -1,0 +1,5 @@
+0064de10	100.0	0	0		pre-matched (sister 00baf99f), checked
+0064de30	100.0	0	0		pre-matched, checked
+00651210	100.0	0	0		pre-matched, checked
+00651230	100.0	0	0		pre-matched, checked
+00653910	100.0	40	2		thiscall queue pop: returns popped item (0 if empty), head++ and clear slot, flag=1 on item; need "QItem* r=0" return form

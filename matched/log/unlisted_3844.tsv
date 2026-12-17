@@ -1,0 +1,5 @@
+00acb0e0	100.0	60	4	default	new file; if (count==0) return 0; return limit-0x14 (if-return-0 first matched; if(count!=0) form did not)
+00ad08b0	100.0	20	1	default	new file; table ptr at +0x1e8, return items[i]
+00ad3810	100.0	0	0	default	existing file, check.py MATCH (not touched)
+00aef670	37.5	200	8	/O2 /Gy /EHsc /Oy-	x87 fistp (int) to local then reload: frame shape not reproduced (orig push ecx, no ebp frame, fistp direct); partial
+00aef680	50.0	120	6	/O2 /Gy /EHsc /Oy-	same x87 fistp shape as 00aef670, +1; partial

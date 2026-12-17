@@ -1,0 +1,5 @@
+008143d0	100.0	20	1	default	new file; stride 20 at +4 (struct pad_0[4]), lea 5*i
+00820ab0	100.0	20	1	default	new file; bool (field0x10 & mask) != 0
+008226d0	100.0	15	1	default	new file; same as 00820ab0 with field at 0x20
+0082af80	100.0	0	0	default	existing file, check.py MATCH (not touched)
+00838680	100.0	0	0	default	existing file, check.py MATCH (not touched)

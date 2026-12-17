@@ -1,0 +1,4 @@
+// FUNCTION: 008a4e10
+struct E24 { int v[6]; };
+struct H24 { E24* base; void Get(E24** out, int idx); };
+void H24::Get(E24** out, int idx) { *out = base + idx; }

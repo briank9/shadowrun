@@ -1,0 +1,5 @@
+00b3f4d0	100.0	0	1	/O2 /Gy	x87 float math in param slots (no SSE2)
+00b4b560	100.0	0	0	default	unchanged: already matched in an earlier file
+00b4b5d0	100.0	0	0	default	unchanged: already matched in an earlier file
+00b4b640	100.0	0	0	default	unchanged: already matched in an earlier file
+00b4b850	100.0	0	0	default	unchanged: already matched in an earlier file

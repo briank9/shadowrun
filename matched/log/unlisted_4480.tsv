@@ -1,0 +1,5 @@
+0060a100	100.0	0	0	-	pre-existing MATCH (0060a100_FUN_0060a100.cpp), verified
+0060a160	100.0	120	1	-	cdecl *out = p->b < p->d (unsigned, setb)
+0060c150	100.0	120	1	-	96-byte entry table at this+0x60, returns entry[i].v
+0060e180	100.0	120	3	-	int return: bool return gave mov al,dl instead of mov eax,edx
+006126c0	100.0	0	0	-	pre-existing MATCH (006126c0_FUN_006126c0.cpp), verified

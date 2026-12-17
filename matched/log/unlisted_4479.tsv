@@ -1,0 +1,5 @@
+005ea1e0	100.0	0	0	-	pre-existing MATCH (005ea1e0_FUN_005ea1e0.cpp), verified
+005f29e0	100.0	120	2	-	this->v += n*40, returns this (mov eax,ecx first)
+005f2c50	100.0	120	2	-	this->v += n*40, returns this (twin of 005f29e0)
+005fce90	100.0	0	0	-	pre-existing MATCH (005fce90_FUN_005fce90.cpp), verified
+00609d40	100.0	120	1	-	two -1 stores, return stdcall import(&member); no FLAGS

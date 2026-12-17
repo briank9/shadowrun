@@ -1,0 +1,5 @@
+009d14e0	100.0	0	7	/O2 /Gy /fp:fast	Wwise sqrt(C - x*x), x87 fsqrt; needs /fp:fast, volatile param read; returns double
+009daea0	100.0	0	0	default	already matched (file untouched)
+009e0a90	100.0	0	0	default	already matched (file untouched)
+009e24d0	100.0	0	0	default	already matched (file untouched)
+009f6370	100.0	0	0	default	already matched (file untouched)

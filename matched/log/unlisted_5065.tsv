@@ -1,0 +1,5 @@
+006f7b10	100.0	0	0	-	pre-existing MATCH (006f7b10_FUN_006f7b10.cpp), verified
+006f7b50	100.0	0	0	-	pre-existing MATCH (006f7b50_FUN_006f7b50.cpp), verified
+0070c530	100.0	120	3	-	cur used directly as index; items[cur] loaded before cur store
+0070c980	100.0	120	3	-	float k = g_one loaded before the byte stores; returns this
+00711b00	100.0	0	0	-	pre-existing MATCH (00711b00_FUN_00711b00.cpp), verified

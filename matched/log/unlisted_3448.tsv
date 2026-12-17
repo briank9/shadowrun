@@ -1,0 +1,5 @@
+0076fde0	100.0	0	0		pre-matched (gen_clusters G15), checked
+0076fdf0	100.0	0	0		pre-matched, checked
+0076fe30	100.0	0	0		pre-matched, checked
+0076fe40	100.0	20	1		indexed byte getter return v[i], unsigned char[] at +0x29c
+0076fe50	100.0	20	1		indexed byte getter return v[i], unsigned char[] at +0x31f

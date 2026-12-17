@@ -1,0 +1,5 @@
+0093dec0	100.0	0	0	-	pre-existing MATCH (0093dec0_FUN_0093dec0.cpp), verified
+00952c60	100.0	120	1	-	b231=1; b230=arg
+0095a3b0	100.0	120	1	-	data[off] &= (unsigned char)~mask, data ptr at +0x1c
+00974490	100.0	0	0	-	pre-existing MATCH (00974490_FUN_00974490.cpp), verified
+00982160	100.0	120	2	-	five byte zeros + dword zero at +0x20

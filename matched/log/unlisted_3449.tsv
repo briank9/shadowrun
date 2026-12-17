@@ -1,0 +1,5 @@
+0076fe60	100.0	0	1	default	thiscall unsigned char array getter at 0x321
+0076fef0	100.0	0	0	default	unchanged: already matched in an earlier file
+0076ff00	100.0	0	0	default	unchanged: already matched in an earlier file
+0076ff40	100.0	0	1	default	thiscall float array getter at 0x3ac
+0076ff70	100.0	0	1	default	thiscall unsigned char array getter at 0x43a

@@ -1,0 +1,5 @@
+008c7190	100.0	0	0		pre-matched, checked
+008c7390	100.0	0	0		pre-matched, checked
+008cf7a0	100.0	0	0		pre-matched, checked
+008dad00	100.0	0	0		pre-matched, checked
+008dad70	9.1	600	12		thiscall float accumulate v=v+x: original loads arg first, then mov eax,ecx and reads field via eax (33 bytes); ours 31 bytes, same shape in all 23 variants tried - open

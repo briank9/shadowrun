@@ -1,0 +1,5 @@
+00abe320	100.0	0	0	default	existing file, check.py MATCH (not touched)
+00abeff0	100.0	40	2	default	new file; RemoveSwapLast with 8-byte entries (--count; items[idx]=items[count])
+00abf0e0	100.0	0	0	default	existing file, check.py MATCH (not touched)
+00ac07b0	100.0	0	0	default	existing file, check.py MATCH (not touched)
+00acbd90	11.1	400	10	/O2 /Gy /EHsc /QIfist	float*0.5 to int then byte; orig stores float temp and fistp 32-bit, ours fistp qword; partial

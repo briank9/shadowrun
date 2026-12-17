@@ -1,0 +1,5 @@
+005f62c0	100.0	0	0	-	pre-existing MATCH (005f62c0_FUN_005f62c0.cpp), verified
+005f7dd0	100.0	0	0	-	pre-existing MATCH (005f7dd0_FUN_005f7dd0.cpp), verified
+00602040	100.0	0	0	-	pre-existing MATCH (00602040_FUN_00602040.cpp), verified
+0060abf0	100.0	120	2	-	cdecl; stdcall import returns Mgr*, then Mgr::DestroyPool(a,b); Havok callee name guessed
+0060b580	100.0	120	1	-	Havok init: f10=g_one (1.0f at 0xf0b038), i14=-1, i40=0, i20=-1

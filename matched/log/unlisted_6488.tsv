@@ -1,0 +1,5 @@
+004820c0	100.0	0	0	default	unchanged: already matched in an earlier file
+00482250	100.0	0	0	default	unchanged: already matched in an earlier file
+00482f30	100.0	0	0	default	unchanged: already matched in an earlier file
+00497ec0	17.1	0	9	default	PARTIAL 17.1%: cl folds i*0xfffb0000 into a sub; original keeps imul esi; about 18 arithmetic forms and /O1, /O2 tried
+004ca500	100.0	0	0	default	unchanged: already matched in an earlier file

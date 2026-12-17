@@ -1,0 +1,5 @@
+0089fd40	6.2	120	13	default	Acc: value += (-a)<<5 partial; orig keeps this in eax and arg in ecx; 13 variants (sub, mul, locals, volatile, unsigned) no gain
+0089fd50	6.2	60	4	default	same shape as 0089fd40 with <<4; partial
+008a31f0	100.0	20	1	default	new file; stride 24 at +4
+008b2cb0	100.0	20	1	default	new file; Pair::Set stores y=a then x=b
+008b8e90	100.0	0	0	default	existing file, check.py MATCH (not touched)

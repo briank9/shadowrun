@@ -1,0 +1,5 @@
+00af6450	100.0	20	1	default	new file; *(int*)((char*)this + ((i+0x5b)<<6))
+00afc780	81.2	120	8	default	new file; bool store: orig setae into cl with out-pointer in eax, ours al/ecx; 7 forms tried; partial
+00b39790	81.2	60	3	default	new file; kind < 0x37 store to bool*, same register issue as 00afc780; partial
+00b46ea0	100.0	20	1	default	new file; data + i*48, data at +0x1c
+00b48bc0	100.0	0	0	default	existing file, check.py MATCH (not touched)
