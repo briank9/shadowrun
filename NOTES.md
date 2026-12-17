@@ -465,7 +465,15 @@ bool, while(!done) and for(;;) all rotate. Adapt the idea (a memory-resident str
   the 2007 SDK (e.g. IAkPluginMemAlloc::Malloc is vtable slot 0 in the exe, slot 1 in 2016), but class names, CAkLock,
   AK_PLUGIN_NEW, AkArray etc. are a good map. Clone at /Users/serdalkocak/WwiseIncludes-2016.1 (not in the repo).
 
-### Research backlog (not started; ranked by expected payoff)
+### Havok reference (2026-12-17)
+- Havok 5.1.0 headers/.inl are at `ref/havok-5.1/` (Gemini) or `~/havok-5.1-ref/Source` (Claude agents). The .cpp files are empty stubs.
+- The exe uses Havok 4.5.0, which has no product prefixes: exe `hkRigidBody` = 5.1 `hkpRigidBody`, `hkAnimationBinding` = `hkaAnimationBinding`
+  (prefixes hkp/hka/hkg/hkd/hkx). 272 of the exe's 292 Havok RTTI classes are there; layouts may differ slightly from 4.5, so
+  check member offsets against the disassembly.
+- Use it to understand layouts, names and inline helpers. Write your own minimal declarations in matched files: never paste
+  Havok header text or banners into the repo.
+
+## Research backlog (not started; ranked by expected payoff)
 1. **Wwise build fingerprint.** Wwise operator!= and memory-operand vcalls are the largest blocked group (agents log 0.0).
    Check Wwise code for /GS cookies, frame-pointer use, stack-check calls, inlining style; try flag sets on 2-3 samples to
    see if it is a different flag set / compiler version rather than hard source.
