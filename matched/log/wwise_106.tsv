@@ -1,0 +1,5 @@
+009be490	Wwise::Obj_SetFlagBit1UnderLock	MATCH	100.0	matched/009be490_Wwise_Obj_SetFlagBit1UnderLock.cpp
+009c0100	Wwise::Table_FindActiveEntry	MATCH	100.0	matched/009c0100_Wwise_Table_FindActiveEntry.cpp
+009c1880	Wwise::Ctor_SetVtblZeroThreeFields	MATCH	100.0	matched/009c1880_Wwise_Ctor_SetVtblZeroThreeFields.cpp
+009c7fa0	Wwise::Pool_StoreOrFreeSlot	MATCH	100.0	matched/009c7fa0_Wwise_Pool_StoreOrFreeSlot.cpp
+009c8a40	Wwise::Dtor_ResetVtblAndDeleteB	MATCH	100.0	matched/009c8a40_Wwise_Dtor_ResetVtblAndDeleteB.cpp
