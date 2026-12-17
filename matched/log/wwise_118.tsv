@@ -1,0 +1,5 @@
+009d0a60	Wwise::w__CIpow	MATCH	100.0	matched/009d0a60_Wwise_w__CIpow.cpp
+009d0a90	Wwise::w__CIpow	MATCH	100.0	matched/009d0a90_Wwise_w__CIpow.cpp
+009d8cd0	Wwise::Obj_InitZeroDefaults	MATCH	100.0	matched/009d8cd0_Wwise_Obj_InitZeroDefaults.cpp
+009da070	Wwise_FUN_009da070	MATCH	100.0	matched/009da070_Wwise_FUN_009da070.cpp
+009dbaa0	Wwise::w_DeleteCriticalSection	MATCH	100.0	matched/009dbaa0_Wwise_w_DeleteCriticalSection.cpp
