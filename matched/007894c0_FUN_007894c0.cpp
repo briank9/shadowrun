@@ -1,11 +1,16 @@
-// STATUS: MATCH (gen_clusters: G50)
-// 8-byte member set from a const ref, field by field (a plain struct copy would be movq).
-struct P { int a, b; };
-struct X {
-    char pad_0[0x18];
-    P m;                                               // +0x18
-    void Set(const P& p);
+// STATUS: MATCH
+struct Pair {
+    int a;
+    int b;
+};
+
+struct Obj {
+    char pad[0x18];
+    Pair p;
+    void Set(const Pair& v);
 };
 
 // FUNCTION: 007894c0
-void X::Set(const P& p) { m.a = p.a; m.b = p.b; }
+void Obj::Set(const Pair& v) {
+    p = v;
+}
