@@ -1,0 +1,5 @@
+00653430	100.0	250	4	default	stdcall table find: entries of 0x18 bytes, key match and flag byte == 1, out value by pointer
+00654d00	54.9	400	5	default	Obj init: two cdecl memset-style calls, sentinel link at +0x48; deferred cleanup of the first call not reproduced
+007ac310	100.0	200	2	default	ring buffer push of 3 floats, index wraps when next == cap
+00834160	100.0	250	2	default	cdecl create of a 0x14-byte node: alloc, thiscall init helper, float 0 and vtable
+00836c20	100.0	250	4	default	derived init: base call with arg, float constants (one loaded early via a local), vtable, dwords 2 and 3

@@ -1,0 +1,5 @@
+00a41bb0	87.7	900	9	/O2 /Gy (x87, no SSE2)	partial: ctor-like return this with float/int/byte stores; zero-register xor hoisted above the a=2 store; ref-form stores pin most order
+00a4c3b0	100.0	300	1	default	Table lookup: sum next->count, then walk for p>=0 returns base+p*12 (element size 12, base +0x10, count +0x14)
+00a598f0	0.0	900	2	(not compiled)	Havok ctor with two vptrs and a base ctor call (float,int,this); no file: vptr/base-ctor shape not reproduced
+00a76ee0	0.0	900	2	(not compiled)	Havok ctor-like return this with vptr and cdecl call; placement-new route gives null check/EH; no file
+00b0c260	66.2	600	8	/O2 /Gy /EHsc /arch:SSE2 (default)	reverse int copy loop with h=(a+b-1)>>1; original keeps two pointers and a 2-byte lea ebx pad; sink of pointer forms did not move it

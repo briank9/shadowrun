@@ -1,0 +1,5 @@
+007a6fa0	100.0	0	2	default	F6::Set(6 floats) returns *this
+007b3cd0	100.0	0	2	default	vector _Buy, 16-byte element (sister 00446580)
+007c02b0	97.1	0	1	default	std::map node dtor sister: T subobject at +0x38 not +8 (not solved)
+00815a80	37.1	0	1	default	sister 006eaf90 shape: 37%, not solved
+00834380	0.0	0	1	-	sister 00885a50 tried: 25.7%, no file kept

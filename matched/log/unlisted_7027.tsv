@@ -1,0 +1,5 @@
+00ada790	100.0	600	4	default	Havok 16-byte element fill loop: *dst = *src (src not advanced), needs memberwise operator= so the copy is dword moves not movq
+00addb60	100.0	0	0	default	already matched (existing file), verified
+00addba0	100.0	0	0	default	already matched (existing file), verified
+00addd60	100.0	0	0	default	already matched (existing file), verified
+00b1dbd0	73.1	900	9	default	Havok: flag-byte test then cdecl call F(o+0xf0, x, o+0xb0); original loads this before the base pointer, ours swaps ecx/edx; partial

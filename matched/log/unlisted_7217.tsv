@@ -1,0 +1,5 @@
+00739080	74.2	400	6	default	ctor-style init of a 0x88-byte object returning this; vtable via extern; hoisted 0x80000000 constant differs (3 stores)
+008a6220	12.9	400	4	default	call to a 6-arg cdecl with a local char flag; the original's local-in-arg-slot layout is not reproduced
+008dadd0	100.0	200	3	default	float: this -= a*b in double, return v<=0 ? 1 : 0
+009548d0	12.9	300	2	default	same shape as 008a6220 (callee 9537f0)
+009aaff0	87.3	400	8	default	Wwise: hash-bucket insert under a critical section; original uses inc on memory (not reproduced; /O1 changes the rest)

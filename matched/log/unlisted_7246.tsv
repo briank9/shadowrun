@@ -1,0 +1,5 @@
+00417c50	55.4	300	6	default	ctor shape like 00415480 (vtable stored last); constant-4 placement differs by one insn
+00455450	12.3	400	6	default	cdecl table search over 0x280-byte entries; key kept in ebx by the original, loop layout differs
+004fe150	15.4	300	6	default	copy of six floats (this <- src); original loads three then stores three, struct-copy forms did not reproduce
+0050a0d0	100.0	200	1	default	static-init of four floats behind a flag bit, returns the array address
+00528d50	100.0	300	3	default	cdecl create: alloc 0x70, thiscall init helper on the node, float 0, vtable, zero dword

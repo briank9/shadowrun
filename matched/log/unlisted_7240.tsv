@@ -1,0 +1,5 @@
+00909930	100.0	60	1	default	from scratch: Vec2f::Add thiscall, cvtps2pd double-add form
+00951b30	78.1	300	12	default	stdcall 3-arg, a2 passed by value and by &a2 to Callee 0x951970; original keeps a2 in edx, out in ecx; a1 ? a1 : a1 in call arg is best of ~80 variants; /O1 worse
+00954910	100.0	0	1	default	already matched (automatch twin), verified
+0097d160	100.0	60	1	default	from scratch: 4x (float)(int) round trip via cvttss2si/cvtsi2ss, cdecl
+009b4f40	51.6	600	10	default	Wwise list find-or-create; found path shares epilogue in original, ours duplicates; partial

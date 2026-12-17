@@ -1,0 +1,5 @@
+006e62c0	84.4	300	5	default	ctor-like: base init call with arg, then float zeros, two float constants and vtable store; return this
+006e7080	7.8	200	1	default	float ratio using xmm0/xmm1 register args (not stack); a stub with stack args only, score low
+00712c00	53.1	300	4	default	cdecl dispatch on a table flag: thiscall tail call on a fixed object, stdcall notify; global check form differs
+00744d20	68.8	300	6	default	stdcall out-param lookup of items[idx] with a default pair; store order of the pair differs
+0079d080	100.0	150	2	default	Vec2 multiply-in-place by another vec2 (double products), returns this

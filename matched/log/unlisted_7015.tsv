@@ -1,0 +1,5 @@
+00939170	38.2	1500	12	default	ctor family (global id counter g_195a208, Base{flag,id} + Outer vptr + Sub at +0x10): original increments the counter after the zero stores and builds Sub last; placement and init-list forms tried, best 38.2
+00939280	38.2	300	1	default	sister of 00939170 (same shape, other vtables)
+00939390	38.2	300	1	default	sister of 00939170
+009394a0	38.2	300	1	default	sister of 00939170
+009395b0	38.2	300	1	default	sister of 00939170

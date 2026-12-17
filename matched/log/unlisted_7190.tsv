@@ -1,0 +1,6 @@
+address	score	seconds	compiles	flags	note
+00a60250	100	-	yes	/O2 /Gy	MATCH S60::Set
+00ab4ef0	100	-	yes	/O2 /Gy	MATCH 2-bit clear
+00ab4f30	100	-	yes	/O2 /Gy	MATCH twin
+00ac3370	100	-	yes	default	thiscall virtual Call
+00ac33b0	100	-	yes	default	MATCH twin

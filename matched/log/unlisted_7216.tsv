@@ -1,0 +1,5 @@
+0065d540	100.0	300	5	default	bitstream ReadByte: err flag |= (end-pos<8), byte-offset dword read, pos+=8 then rewind if no error
+0065eba0	87.1	400	8	default	two cdecl imports (Query returns u16, Apply 5 args) + member call; handle load ordering differs (2 insns)
+00664060	100.0	200	2	default	flag setter at this+0xa86a with two sub-object Clear calls on the zero path
+0066b740	100.0	200	2	default	bool local in arg slot from (lo==0 && hi==0x80000000), Test(&ok), if !ok Fix(p)
+006acdf0	35.5	600	8	default	copy ctor-like assign of a 0x34-byte record; this/src register roles reversed vs original (eax=this)

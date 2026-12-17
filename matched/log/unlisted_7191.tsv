@@ -1,0 +1,6 @@
+address	score	seconds	compiles	flags	note
+00af25f0	100	-	yes	/O2 /Gy	MATCH after load-order sink
+00af2f00	15.3	-	yes	/O2 /Gy	table search loop shape differs
+00af3640	100	-	yes	/O2 /Gy	MATCH pair tag flags
+00b18510	76.7	-	yes	/O2 /Gy	loop bottom volatile test, one byte long
+00ac33f0	100	-	yes	default	MATCH twin

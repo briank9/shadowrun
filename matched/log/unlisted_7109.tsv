@@ -1,0 +1,5 @@
+0089f7c0	100.0	60	10	default	Init thiscall: zero fields, then load two globals into f10/f14
+00978a60	100.0	60	10	default	Ev978a::Set; flag store must be volatile to keep order
+0097aea0	100.0	60	10	default	Set, type 1
+0097af70	100.0	60	10	default	Set, type 2 (sister)
+0098d990	3.7	60	10	default	Wwise; byte flag arg and computed flag word; one /O1 /Gy try

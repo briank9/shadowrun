@@ -1,0 +1,5 @@
+00a8dd10	36.5	400	8	default	Havok: backward copy of n 12-byte elements (dst[i]=src[i], i=n-1..0); original loop shape with src-dst offset not reproduced
+00a97920	0.0	120	0	default	not attempted: four helper calls with unknown signatures and a temp object; no file written
+00ab0b00	30.2	400	8	/O2 /Gy /EHsc	Havok: Cfg ctor with float zero fields and vptr; compiler emits the fst stores before the word stores
+00ab1bc0	87.3	400	8	/O2 /Gy /EHsc	Havok: copy-into-object with three vptr stores and float field copies (x87); register roles and first vptr store differ
+00acd280	84.1	300	6	default	cdecl key comparison (null out/a/b cases, a->h->in->key < b->h->in->key); out register differs

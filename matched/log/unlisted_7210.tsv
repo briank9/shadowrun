@@ -1,0 +1,5 @@
+009c4d80	96.7	400	14	/O2 /Gy /EHsc /arch:SSE2 (default)	loop over list at this+0xa0 calling 4-arg method, next at +0x10; ebp/eax arg-register swap remains (2 insns)
+009c60a0	100.0	300	5	default	new(0x24, global heap) + 2-arg init + extern vtable store + Finish; null path returns 0
+009ddba0	100.0	200	2	default	EnterCriticalSection on this+0x44, out-param DestroyPool, Release if ret==1
+009ddf10	11.5	400	6	default	vector/array erase via rep movsd (inline copy); std::copy and std::vector::erase do not reproduce the inline count
+00a50310	100.0	120	2	default	switch on size-kind (1/2/4) storing val into dst

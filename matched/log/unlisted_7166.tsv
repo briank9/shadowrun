@@ -1,0 +1,5 @@
+0048b3d0	100.0	300	8	default	bool scan: Test() early return, do-while with p++ then c=*p; three separate return-false blocks
+0048d1c0	100.0	120	1	default	thiscall Init zeroes 4 fields (order a,b,d,c) then Fill(data,count) or Fill0(0); returns this
+00490d80	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (twin of 008df4d0); no change
+00498e80	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (twin of 008df4d0); no change
+004b2790	100.0	60	2	default	float acc += dt (double sum, store float), return (double)acc >= limit ? true : false

@@ -1,0 +1,5 @@
+00a8deb0	100.0	30	1	/O2 /Gy /EHsc	already matched (pre-existing); verified MATCH now
+00a98d00	0.0	60	0	/O2 /Gy /EHsc	not attempted: two CString-like thiscall temporaries built from a global and a stack arg followed by a call into 0xa98ca0; left unwritten
+00abf060	0.0	60	0	/O2 /Gy /EHsc	not attempted: same vcall-with-three-sizes shape as 00a68830, with a 0x30-stride size; left unwritten
+00ac1e90	0.0	60	0	/O2 /Gy /EHsc	not attempted: same shape as 00a68830 (sister); left unwritten
+00addbe0	0.0	600	3	/O2 /Gy /EHsc	packed copy-from-struct (tag word 8, sub word, two dwords, 8-dword block copy via rep movsd, final field at +0x1c); layout of the rep movsd block not reproduced (scratch only)

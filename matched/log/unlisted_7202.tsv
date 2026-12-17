@@ -1,0 +1,4 @@
+address	score	seconds	compiles	flags	note
+00addc20	100	-	yes	existing	existing MATCH file, not modified
+00aac410	100	-	yes	/O2 /Gy	stdcall-virtual forwarder, sign test via != 0 style
+00aca5b0	100	-	yes	/O2 /Gy	8-arg setter returns this

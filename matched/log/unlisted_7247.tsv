@@ -1,0 +1,5 @@
+00546e10	100.0	150	1	default	static-init flag and four floats (same template as 0050a0d0, own globals)
+005555c0	100.0	150	1	default	static-init flag and four floats (same template, own globals)
+00564c50	100.0	150	1	default	static-init flag and four floats (same template, own globals)
+0063c880	100.0	250	3	default	popcount of an arg stored at +4 (a) and popcount at +8 (SWAR form)
+00646430	100.0	200	2	default	bool local from (lo==0 && hi==0x80000000) at arg+0x48, Test(&ok), Fix on false

@@ -1,0 +1,5 @@
+00939a20	38.2	300	1	default	sister of 00939170 family (partial)
+00939b30	38.2	300	1	default	sister of 00939170 family (partial)
+0093a140	38.2	300	1	default	sister of 00939170 family (partial)
+0093a320	38.2	300	1	default	sister of 00939170 family (partial)
+0098a540	100.0	300	1	default	ctor: vptr, copy f4/f8 from arg, f12=0, then call via cast fn-ptr table slot 1 of f8 (__stdcall)

@@ -1,0 +1,5 @@
+00a6b660	100.0	300	8	default	Havok: push pointer to Arr at this+0x30 (grow when count == flags&0x3fffffff), count++ form matters
+00a7e770	100.0	300	2	default	Havok: ctor with vptr extern symbols, 0x14-byte layout, cdecl sub-init call, returns this
+00a8dc70	100.0	200	3	default	Havok: 12-byte element shift-down after count--; element copied field by field (movq otherwise)
+00a99320	100.0	200	2	/O2 /Gy /EHsc	Havok: vec3 cross product, x87 (no SSE2 flag): fsubp order matters
+00aa0c20	0.0	120	0	default	not attempted: three stacked thiscall helpers with a local object; no file written

@@ -1,0 +1,5 @@
+0074a210	32.1	900	8	default	thiscall count over a byte table: index loop with byte base in ecx, loop index in edx (ours swaps); partial
+00753da0	100.0	300	3	default	thiscall: if flag then stdcall call(f0c,f10,arg) else f14 = (f0 & ~a) | (~f0 & a)
+0075eaf0	100.0	300	2	default	cdecl: global counter check then Get/Add on global object, then Run and stdcall 2-arg call
+0076e6b0	66.0	900	8	default	ctor: base at +4 holds the float/zero stores, vptr after them, derived f70 = arg; arg load and -1 register differ; partial
+007a9990	100.0	300	2	default	thiscall: if (f8 > f4) { f4 += a; flag = 1; } (comisd operand order via (double)f4 < (double)f8)

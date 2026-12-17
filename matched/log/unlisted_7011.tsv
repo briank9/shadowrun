@@ -1,0 +1,5 @@
+0068d080	100.0	90	1	default	from scratch: stdcall, global object vcall slot 14 with a 10-byte pack(2) by-value struct
+0068da30	75.0	900	8	default	ctor: vptr store after the memcpy setup in original; base stores and member-copy orders tried, stuck
+0068f7c0	78.8	900	8	default	ctor: original pushes memset args before field/vptr stores; order variants tried, stuck
+006fe820	100.0	900	6	default	Find loop then tail jmp to 0x6fcf90 (do-while with goto found, or eax,-1); count 0x2e0, items 0x2e8
+006fe8a0	100.0	120	1	default	sister of 006fe820 (count 0x310, items 0x318, tail 0x6fd030)

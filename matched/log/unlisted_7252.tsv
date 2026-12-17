@@ -1,0 +1,5 @@
+00bcbb10	0.0	300	0	default	stdcall 7-arg forwarder: vcall through global vtable slot 0xd4 then vcall slot 0x34; not reproduced, no file
+00bda810	100.0	240	3	default	Havok: zero 20 dwords at +0xc (zero register) then return this
+00c1b7f0	100.0	300	2	/O2 /Gy (x87, no SSE2)	swap three float pairs (1,4),(2,8),(6,9) of a 4x4 float array through the arg slot as temp
+00491bf0	0.0	600	3	default	out-pointer thiscall: dllimport calls with local dead slot ([esp+8]=0 before Reset); best 6.1%, no file
+004af830	0.0	300	0	default	vcall tail-jumps through vtable slot 0x74 after two member lookups; not attempted to completion, no file

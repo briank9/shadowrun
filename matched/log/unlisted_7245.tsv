@@ -1,0 +1,5 @@
+004119a0	41.5	300	5	default	float pick: (float)b vs a vs c compares; return through the arg slot; comparison orientation not reproduced
+00415480	47.7	300	5	default	ctor with vptr and zeroed dwords, byte flags; literal vs extern vptr and the constant-4 placement differ
+00b74d8b	56.2	400	6	/O1 /Gy	table lookup: key low word selects a block, 12-byte entries, flag byte and high-word compare
+00b78330	37.5	400	6	/O1 /Gy	stdcall alloc-and-init of a 0x18-byte object, E_OUTOFMEMORY join; layout of the return path differs
+00b81987	40.6	400	6	/O1 /Gy	stdcall forwarder: lookup of a root object, then thiscall Set with two float fields; error path join differs

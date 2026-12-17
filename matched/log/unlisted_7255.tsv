@@ -1,0 +1,5 @@
+007fe660	0.0	900	5	default	serializer chain: vcall slot 6 on arg, then 3 more slot-6 calls on the result with &d->f8/fc/f10; cdecl; best 14%, no file
+007fe6b0	0.0	300	0	default	twin shape of 007fe660 with vslot 7 (0x1c); not attempted to completion, no file
+00807070	100.0	600	4	default	ctor Der(int): base ctor at offset 0 (polymorphic base), fields 0x24/0x2c/0x34/0x40/0x48, 3.0 double, 2000.0f
+0080d370	100.0	300	2	default	ctor sibling of 00807070 (f2c=1000.0f, f24=1, f34=1, f54=1.0f, b58=0)
+00823210	90.9	600	4	default	ctor sibling with zero fields at 0x40/0x4c/0x50/0x54; partial: float constant load and vptr store order

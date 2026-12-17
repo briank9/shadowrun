@@ -1,0 +1,5 @@
+00a76110	0.0	0	0	-	AK placement-factory twin of 00a731e0 (IAT + pool alloc + ctor), not attempted
+00a84290	0.0	0	0	-	AK placement-factory twin of 00a731e0, not attempted
+00a87570	46.4	0	3	default	Havok ctor: original stores +8 and w6 before vptr, Hd12 zeros after; cl puts vptr first
+00a8a240	0.0	0	0	-	AK placement-factory twin of 00a731e0, not attempted
+00a8e550	0.0	0	4	/O2 /Gy /EHsc	Havok Init returning this: 8 x87 float stores of a const; chains and locals both miscompile

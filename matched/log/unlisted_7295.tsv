@@ -1,0 +1,5 @@
+005510a0	49.3	0	6	default	thiscall 4 stack args, out via &a4; body layout (if-body after early pop/ret) not reached
+005899c0	100.0	0	2	default	sister copy of 00928a60 (Vec _Tidy)
+005b6990	100.0	0	2	default	sister copy of 00928a60 (Vec _Tidy)
+005e9f20	100.0	0	3	default	Rec::operator= bitfield copy; dst-first copy of value via local refs
+00683c00	100.0	0	2	default	Moniker ctor (sister 00429fd0 + tail int from 2nd arg)

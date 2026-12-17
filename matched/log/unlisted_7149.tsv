@@ -1,0 +1,6 @@
+address	score	seconds	compiles	flags	note
+00b3ccf0	100	-	yes	/O2 /Gy	MATCH Float16 loop
+00b412b0	100	-	yes	/O2 /Gy	MATCH Float12 loop
+00b50d20	89.3	-	yes	default	Quad4::Eq out ptr/bool reg
+00b68f90	100	-	yes	default	vptr ctor with barriers
+00b769ee	27.1	-	yes	default	stdcall forwarder ret order

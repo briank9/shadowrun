@@ -1,0 +1,5 @@
+008492d0	31.0	900	14	/O2 /Gy /EHsc /arch:SSE2 (default)	partial: 8-byte head copied as movq by original, not reproduced (implicit copy gives movq per 8 bytes; memberwise/nested/align/memcpy give dword pairs); doubles fld/fstp ok
+0085bbf0	100.0	240	3	default	thiscall Init(a1,a2,a3,const Blob*,flag): stores then 20-byte struct copy, flag, f21=0; returns this (mov eax,ecx first)
+00864f00	0.0	900	6	default	ctor-like (base thiscall, vptr, member ctor, returns this): placement new adds null check and EH frame; not matched, no file
+00879ba0	98.5	600	6	default	three pointer fields init returning this; only the third field's conditional load/store shape differs (je skips load only)
+0093ff70	72.3	600	5	default	bool Check: kind<4, Slot::Get() (4-byte slot, lea scaled), two int predicates; original shares one return-false block

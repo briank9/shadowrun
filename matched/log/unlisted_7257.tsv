@@ -1,0 +1,5 @@
+00a96cd0	0.0	300	0	default	Havok two-call pool helper sequence (sister of 00a96c80), no file
+00ac1d40	100.0	300	2	default	Arr::RemoveAt(idx): count--, shift 16-byte entries down while i<count
+00afcd10	27.5	900	6	FLAGS /O2 /Gy (fastcall)	three-float max selector, x87 fcompp chain returns 0x80/0x40/0x20; partial
+00b1f7f0	100.0	600	3	default	Push(self, other, arr): grow via cdecl Reserve when count==cap&0x3fffffff, then store self->v and other->v
+00b1f840	100.0	300	1	default	twin of 00b1f7f0 (same body)

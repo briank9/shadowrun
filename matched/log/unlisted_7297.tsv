@@ -1,0 +1,5 @@
+00874aa0	100.0	0	1	default	factory: Alloc(0x58,tag) then base ctor, vptr, three zero stores (sister 00885a50 form)
+008a7040	100.0	0	1	default	sister copy of 00928a60 (Vec _Tidy)
+008bc690	100.0	0	1	default	sister copy of 00928a60 (Vec _Tidy)
+00925b10	100.0	0	1	default	sister copy of 00928a60 (Vec _Tidy)
+00925ec0	100.0	0	1	default	sister copy of 00928a60 (Vec _Tidy)

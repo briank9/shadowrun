@@ -1,0 +1,5 @@
+0060d9e0	0.0	600	0	default	Havok ctor (base ctor thiscall with 4 args, member ctor, two vptrs, back pointer at +0x320); not reproduced, no file
+0065ea00	0.0	900	5	default	string equality (2 chars per step, returns sete of a -1/1 mismatch result); the sbb/sete shape not reproduced, no file
+0065ea50	0.0	300	0	default	twin of 0065ea00 with setne; same shape issue, no file
+00683ef0	0.0	600	0	default	copy ctor with two vptr stores, rep movsd of 16 dwords, src ternary pair copy; not matched, no file
+0069d280	100.0	300	2	default	List::Unlink(n): first/last fix-ups with n->hi/lo roles, nulled links, returns this

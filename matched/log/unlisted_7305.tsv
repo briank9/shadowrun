@@ -1,0 +1,5 @@
+005b1040	100.0	0	2	default	vector _Buy, 16-byte element (sister 00446580)
+006469b0	0.0	0	0	-	not attempted (ctor with 3 field copies)
+006841f0	100.0	0	1	default	sister copy of 00429fd0 (Moniker copy ctor)
+006ae3a0	0.0	0	1	-	sister 008e28c0 tried: 12.9%, no file kept
+0078cbc0	0.0	0	1	-	sister 0078cc10 tried: 9.2%, no file kept

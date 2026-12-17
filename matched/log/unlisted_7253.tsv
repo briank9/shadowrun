@@ -1,0 +1,5 @@
+00518160	100.0	600	2	default	Owner::Add: find first zero slot in tbl[n], store v, tail-call Elem::Handle(this) through the stored value
+00546150	100.0	400	2	default	conditional fill loop: if (X[start+i] <= 0) Y[start+i] = src[i]
+0055e770	100.0	600	4	default	bool Fn: Init(a,b), then if flag && !f84 && f6c call b->Call(a,0x2d,this+0x5c,4); field must sit at 0x5c (arr5c) so the call gets this+0x5c
+005caed0	100.0	300	1	default	Fn(Thing* t): if (!a.Check(t)) { a.Do(t); b.Do(t); t->Visit(this) } with vslot 55 and sub-objects at 0xcc/0xdc
+005d9800	100.0	300	1	default	Dim::Split(v, a, b, c): a=v%W; b=v/(H*W); c=(v%(H*W))/W (cdq/idiv order)

@@ -1,0 +1,5 @@
+00ba27d1	100.0	120	3	/O1 /Gy	struct copy 16 bytes, byte fields copied with mov dl (unsigned char fields, /O1); tail call Callee(src) ret 8
+00414860	81.0	300	14	default (/O2 /Gy /EHsc /arch:SSE2)	stdcall HRESULT-style chain; call arg register choice (&b in eax vs ecx) not moved by join/copy/pointer sweeps
+00419590	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (twin of 008df4d0); no change
+00444200	100.0	60	2	default	(b-a)/336 signed divide, if (n>1) cdecl 5-arg call
+00480e90	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (twin of 008df4d0); no change

@@ -1,0 +1,5 @@
+00453110	24.1	900	10	default	thiscall bool: *a==0 branch calls Mem636b90(a+2,this+2,16) != 0; else b0==0; setcc/xor shape not matched
+0045d7a0	88.9	900	6	default	Set(void** x, void** y) two handle stores each followed by a release via global fn ptr (stdcall); esi/edi order differs
+00537800	88.9	300	2	default	sister of 0045d7a0 (same shape)
+0048a3b0	66.7	900	6	default	cdecl: two stdcall calls via cached global fn ptr + one memory call; param/fn-ptr register order differs
+004c99a0	88.9	900	6	default	thiscall list lookup with div by size; imul/lea return order differs

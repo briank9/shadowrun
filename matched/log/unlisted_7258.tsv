@@ -1,0 +1,5 @@
+00b3e440	97.0	900	1	FLAGS /O2 /Gy	12-float loop skipping indices 3 and 11, returns false on NaN/Inf; partial (branch shape)
+00416190	100.0	600	3	default	Scene ctor: zero base fields, 4s at 0x2c/0x30, vptr store, f54=0 then b24=false (Data base struct in sister TU)
+004491f0	100.0	300	1	default	Vec::erase(first,last) with _Copy_opt, same shape as sister 008ffdd0
+00449240	100.0	300	1	default	Vec::erase twin of 004491f0
+004836a0	0.0	300	0	default	static init call chain with 0x4665d0 check, dllimport calls and push of 0x10f0af0; not attempted to completion, no file

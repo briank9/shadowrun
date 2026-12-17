@@ -1,0 +1,4 @@
+00a8fd30	0.0	0	0	-	sister of 00a8e550 (x87 const-init Havok), not attempted
+00a92490	0.0	0	0	-	AK placement factory (IAT alloc, pool, ctor call), not attempted
+00a93920	0.0	0	0	-	AK placement factory, not attempted
+00a970b0	0.0	0	1	-	sister 00af7670 tried: 8.7

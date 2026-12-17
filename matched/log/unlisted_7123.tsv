@@ -1,0 +1,5 @@
+00b7b0b3	20.4	60	10	default	alloc 0xc, then shared-join return; early-return shape differs
+00b7fc20	10.0	60	10	default	sister of 00b884c1; hidden out ptr in ebx
+00bacdba	100.0	60	10	/O1 /Gy	flags check chain, else-return form
+00bcf610	55.2	60	10	default	vtable chain of three calls; a2 reload order
+00bcff50	12.3	60	10	default	x87 callee takes st0; temp spilled into arg slot
