@@ -1,4 +1,5 @@
-// STATUS: 99.0% 1637 bytes (TSV 1626), string comparison branches and UTF-8 temporary registers differ
+// STATUS: MATCH
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" int __cdecl strcmp(const char*, const char*);
@@ -12,6 +13,7 @@ struct WS {
     WS() : s(0) {}
     WS& operator=(const wchar_t* p); // 0x467860
     WS& operator+=(const wchar_t* p); // 0x4010fa
+    wchar_t* Str() { return s; }
     long* Rc() const { return (long*)((char*)s - 4); }
     ~WS() { if (s && InterlockedDecrement(Rc()) == 0) Free(Rc()); }
 };
@@ -21,14 +23,14 @@ struct String {
     String(const char* value) { Assign(value); }
     void Assign(const char*); // 0x467360
     String(const String& o) : s(o.s) { if (s) InterlockedIncrement(Rc()); }
-    String(char* src) : s(src) { if (s) InterlockedIncrement(Rc()); }
+    String(char* src) : s(src) { if (s) InterlockedIncrement(J_(Rc())); }
     long* Rc() const { return (long*)(s - 4); }
     void Release() { if (s && InterlockedDecrement(Rc()) == 0) Free(Rc()); }
     ~String() { Release(); }
     bool operator!=(const String& other) const {
-        if (s == other.s) return false;
-        if (!s || !other.s) return true;
-        return strcmp(s, other.s) != 0;
+        if (!s) { if (!other.s) return false; }
+        else { if (other.s) return strcmp(s, other.s) != 0; }
+        return true;
     }
 };
 WS String_AssignFromUtf8(const String&); // 0x469880
@@ -225,10 +227,10 @@ void Game_LoadLevelPath()
     }
     Level* level = g_level;
     path += L": ";
-    path += String_AssignFromUtf8(String(level->name)).s;
+    path += String_AssignFromUtf8(String(level->name)).Str();
     if (mode) {
         wcscpy_s(g_modeName, 260, mode->name.Decode());
-        String key(g_session.CurrentOptions()->key.s);
+        String key(J_(g_session.CurrentOptions()->key.s));
         int index = mode->Find(key);
         if (index >= 0)
             wcscpy_s(g_variantName, 260, mode->GetName(index)->Decode());

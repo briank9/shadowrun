@@ -1,8 +1,9 @@
-// STATUS: 99.0% only the stack slots of the spilled handle (h) and the Vec3 copy (v) are swapped (h@0x14 v@0x18 vs v@0x14 h@0x20)
+// STATUS: MATCH
 struct Vec3 {
   float x, y, z;
   Vec3() {}
   Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
+  Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
 struct __declspec(align(16)) F4 { float a, b, c, d; };
 void Struct_CopyWithZeroTail(F4* dst, const Vec3* src);    // 0x609fd0
@@ -290,6 +291,9 @@ struct Queue {
 };
 extern Queue* g_queue;                   // 0x1279c1c
 
+struct VH { Vec3 v; int h; VH() {} };
+struct AB { F4 b; F4 a; };
+struct BB { Blk b60; Blk2 b90; };
 struct Conn {
   char pad_0[0x10];
   int id;
@@ -316,6 +320,8 @@ void Conn::Update(Player* p) {
     Entity* e = w->GetMgr(0)->Lookup();
     if (!e) return;
     int h = e->hs.Resolve();
+    VH vh;
+    vh.h = h;
     if (e->HasHandle()) {
       ready = 0;
       char* f = Find(e->h44c.Resolve());
@@ -325,17 +331,16 @@ void Conn::Update(Player* p) {
     }
     if (!h) return;
     if (!p->Accepts(e)) return;
-    Blk b60;
-    p->GetBlk(&b60);
-    Blk2 b90;
-    b90.Init(&b60);
+    BB bb;
+    p->GetBlk(&bb.b60);
+    bb.b90.Init(&bb.b60);
     Xform* xf = e->GetXform();
     Blk bc0;
     Xf2* x2 = xf->Select();
-    const Vec3& pr = x2 ? x2->Mul(&bc0)->r[3] : e->GetMat(h)->r[3];
-    Vec3 v(pr);
+    const Vec3& pr = x2 ? x2->Mul(&bc0)->r[3] : e->GetMat(vh.h)->r[3];
+    vh.v = pr;
     Cast c;
-    c.Init(&b90, &v);
+    c.Init(&bb.b90, &vh.v);
     ready = 0;
     if (!c.Check(2, 2)) return;
     Vec3 pos;
@@ -344,11 +349,11 @@ void Conn::Update(Player* p) {
     Vec3 ex;
     p->GetExtra(&ex);
     Tbl* t = p->tbl.Find();
-    F4 a, b;
-    Struct_CopyWithZeroTail(&a, &pos);
-    Struct_CopyWithZeroTail(&b, &v);
+    AB ab;
+    Struct_CopyWithZeroTail(&ab.a, &pos);
+    Struct_CopyWithZeroTail(&ab.b, &vh.v);
     unsigned short k = t->key;
-    query = g_queue->Push(1, k, &a, &b, 0);
+    query = g_queue->Push(1, k, &ab.a, &ab.b, 0);
     return;
   }
   if (query == -1) return;

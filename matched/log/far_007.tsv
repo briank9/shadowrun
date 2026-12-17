@@ -1,0 +1,1 @@
+0047cea0	15.5	391	33	default	unchanged: slot/spill packing differs (frame 0x234 vs 0x224, Near union + product temps one slot higher, original->data kept vs rematerialized); only gain was knobs J_(base.Get()) 17.4% which adds a spurious test/jne, rejected; pin in Quat::operator= raises insn 87.7->88.2% (scratch far_007_v4.cpp) at same byte score

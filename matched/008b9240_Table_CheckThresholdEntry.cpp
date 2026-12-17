@@ -1,4 +1,4 @@
-// STATUS: 99.1% Elapsed time check has a remaining indexed-address encoding difference
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -24,6 +24,7 @@ struct Table {
   bool CheckThresholdEntry(int type, const unsigned& key);
 };
 
+template<class T> __forceinline T Tn(T x){ return x ? x : x; }
 // FUNCTION: 008b9240
 bool Table::CheckThresholdEntry(int type, const unsigned& key) {
   unsigned index = key;
@@ -32,7 +33,7 @@ bool Table::CheckThresholdEntry(int type, const unsigned& key) {
     return false;
   if (type == 4 || type == 5)
     slot = 2;
-  if (g_clock->time - entries[index].timers[slot].start < thresholds[type])
+  if (g_clock->time - entries[Tn(index)].timers[slot].start < thresholds[type])
     return false;
   return true;
 }
