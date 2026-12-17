@@ -21,12 +21,24 @@ def sync():
     # that makes the autostash pop conflict, so drop it
     git('checkout', 'HEAD', '--', 'matched/claims.tsv')
     git('fetch', '-q', 'origin', 'main')
-    r = git('rebase', '-q', '--autostash', 'origin/main')
-    if git('diff', '--name-only', '--diff-filter=U').stdout.strip():
-        git('checkout', '--theirs', 'docs/', 'matched/status.tsv', 'README.md')
-        git('add', 'docs', 'matched/status.tsv', 'README.md')
+    git('rebase', '-q', '--autostash', 'origin/main')
+    # a rebase can stop once per replayed commit; resolve generated files (ours is regenerated anyway) one path at
+    # a time - `checkout --theirs` on a path with no conflict fails and would leave the rebase stuck
+    GEN = ('docs/', 'README.md', 'matched/status.tsv', 'matched/claims.tsv')
+    for _ in range(20):
+        if not os.path.isdir(os.path.join(ROOT, '.git', 'rebase-merge')):
+            break
+        for f in git('diff', '--name-only', '--diff-filter=U').stdout.split():
+            if not f.startswith(GEN):
+                sys.exit(f'rebase conflict in {f}: resolve by hand')
+            git('checkout', '--theirs', '--', f)
+            git('add', '--', f)
         subprocess.run(['git', '-C', ROOT, 'rebase', '--continue'], env=dict(os.environ, GIT_EDITOR='true'),
                        capture_output=True)
+    else:
+        sys.exit('rebase did not finish: resolve by hand')
+    if git('symbolic-ref', '-q', 'HEAD').returncode != 0:
+        sys.exit('HEAD is detached after the rebase: resolve by hand')
     return git('push', '-q', 'origin', 'main').returncode == 0
 
 def main():
