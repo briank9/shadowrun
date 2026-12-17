@@ -1,15 +1,25 @@
-// FLAGS: /O2 /Gy /EHsc
-// STATUS: 77.8% - find loop; original keeps iterator in edx and key in eax, the mov edi,edi loop pad is not reproduced
-struct IntVec { int pad; int* begin; int* end; void Find(int** out, int key); };
-// FUNCTION: 009da070
-void IntVec::Find(int** out, int key) {
-  int* it = begin;
-  int* e = end;
-  if (it != e) {
-    do {
-      if (*it == key) break;
-      ++it;
-    } while (it != e);
-  }
-  *out = it;
+// FUNCTION: 0x009da070
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+
+struct Elem { int key; };
+struct Iter {
+    Elem* p;
+    Iter() {}
+};
+struct Array {
+    int f0;
+    Elem* begin;
+    Elem* end;
+    Iter Find(int key);
+};
+Iter Array::Find(int key) {
+    Iter it;
+    it.p = begin;
+    while (it.p != end) {
+        if (it.p->key == key)
+            break;
+        ++it.p;
+    }
+    return it;
 }

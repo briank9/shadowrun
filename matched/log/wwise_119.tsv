@@ -1,0 +1,5 @@
+009dce40	Wwise::Stream_StopLocked	MATCH	100.0	matched/009dce40_Wwise_Stream_StopLocked.cpp
+00a06630	Wwise::Obj_ResetAfterBase	MATCH	100.0	matched/00a06630_Wwise_Obj_ResetAfterBase.cpp
+0098fa40	Wwise::w_QueryPerformanceCounter	MATCH	100.0	matched/0098fa40_Wwise_w_QueryPerformanceCounter.cpp
+009903a0	Wwise_FUN_009903a0	MATCH	100.0	matched/009903a0_Wwise_FUN_009903a0.cpp
+009970f0	Wwise_FUN_009970f0	MATCH	100.0	matched/009970f0_Wwise_FUN_009970f0.cpp
