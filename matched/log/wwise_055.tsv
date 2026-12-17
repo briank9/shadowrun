@@ -1,0 +1,5 @@
+00990430	100.0	27	1	/O2 /Gy	COMPILER 1310, dtor DeleteCriticalSection + Base vtable
+00993e10	100.0	27	1	/O2 /Gy	COMPILER 1310, pack(1) zero +0x30/+0x31 and sub4.Init
+009d5270	100.0	27	1	/O2 /Gy	COMPILER 1310, MI ctor Base1+Base2 vtables + flag=0
+009db9b0	100.0	27	1	/O2 /Gy	COMPILER 1310, (flagsC8 & 1) && !(flags88 & 0x10)
+0099b920	100.0	28	1	/O2 /Gy	COMPILER 1310, Dispatch(3, a, b, c, 0)

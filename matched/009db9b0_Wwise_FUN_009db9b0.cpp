@@ -1,5 +1,19 @@
-// STATUS: 29.6% bool W::Check: original loads fc8 into dl and uses eax=1 as a bool temp (Wwise family, unresolved)
+// COMPILER: 1310
 // FLAGS: /O2 /Gy
-struct W { char pad_0[0x88]; unsigned char f88; char pad_89[0xc8 - 0x89]; unsigned char fc8; bool Check() const; };
-bool W::Check() const { unsigned char x = *(volatile unsigned char*)&fc8; bool t = true; if (!(t & x)) return false; if (f88 & 0x10) return false; return true; }
-// FUNCTION: 009db9b0
+// FUNCTION: 0x009db9b0
+// STATUS: MATCH
+
+struct Obj {
+    unsigned char pad0[0x88];
+    unsigned char flags88;
+    unsigned char pad1[0x3f];
+    unsigned char flagsC8;
+    int Check() {
+        if ((flagsC8 & 1) && !(flags88 & 0x10)) {
+            return 1;
+        }
+        return 0;
+    }
+};
+
+int (Obj::*g_keep)() = &Obj::Check;

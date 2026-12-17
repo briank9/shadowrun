@@ -1,0 +1,5 @@
+009c4e70	100.0	28	1	/O2 /Gy	COMPILER 1310, MI dtor + fieldA0=0 + Base::~Base
+009c80c0	100.0	28	1	/O2 /Gy	COMPILER 1310, unsigned int tmp = g_val; g_obj->V1(&tmp)
+009a7240	100.0	29	1	/O2 /Gy	COMPILER 1310, if (g_p1->flagsA8 & 0x400000) g_p2->Call()
+009a9950	0.0	29	5	/O2 /Gy	COMPILER 1310, mov dl [eax+0xa] hoisted before f0/f4 stores (55.2%)
+009ae420	100.0	29	1	/O2 /Gy	COMPILER 1310, MI dtor + Cleanup() + Base::~Base
