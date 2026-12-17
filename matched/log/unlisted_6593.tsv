@@ -1,0 +1,5 @@
+004827a0	100.0	5	1	-	already matched (twin of 00482980), verified
+00482920	100.0	600	5	/O2 /Gy /EHsc	forward range copy with CopyAssign, int-form like twin 00482980 (while-loop with ptr locals was 72%)
+00482ed0	100.0	5	1	-	already matched, verified
+00482f00	100.0	5	1	-	already matched, verified
+004ceef0	100.0	180	1	-	bitset test: (bits[i>>5] & (1u<<(i&31))) != 0

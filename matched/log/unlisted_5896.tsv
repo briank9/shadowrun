@@ -1,0 +1,5 @@
+004a1260	100.0	0	0	-	already matched (existing file, check.py MATCH)
+004d4d40	100.0	0	0	-	already matched (existing file, check.py MATCH)
+004eb010	100.0	240	3	/O2 /Gy /EHsc	new from scratch; bit test of byte array at this+0x120, bool via ?: true:false
+004f8940	100.0	0	0	-	already matched (existing file, check.py MATCH)
+005133d0	100.0	240	6	-	new from scratch; flag bit test or 0xff check, int result

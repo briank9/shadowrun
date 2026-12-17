@@ -1,0 +1,5 @@
+004d3460	100.0	120	3	default	vf0 call on this after two stores
+004eaaf0	100.0	120	3	default	cast fn-pointer thiscall slot 45
+00504110	100.0	120	3	default	zero 4 floats, stores in reverse order
+00504a00	100.0	120	3	default	x87 float copy via memberwise assign
+00504fe0	100.0	0	0	default	existing MATCH file

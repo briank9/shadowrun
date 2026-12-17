@@ -1,0 +1,5 @@
+004ef060	100.0	0	0	default	already matched (sister file), score from status.tsv
+00504350	100.0	0	0	default	already matched (sister file), score from status.tsv
+00504c70	100.0	0	0	default	written from scratch, check.py verified
+005063e0	60.0	0	0	default	partial: vptr store placed after field stores; base/member layouts tried
+0053a310	100.0	0	0	default	written from scratch, check.py verified

@@ -1,0 +1,5 @@
+00bab2d7	100.0	0	0	existing	matched earlier
+00bab391	100.0	0	0	existing	matched earlier
+00bace78	100.0	0	2	/O1 /Gy	stdcall: if (b117<8) {flags|=4; b118=8}
+00bace93	100.0	0	3	/O1 /Gy	stdcall 5-byte struct copy at +0x155 (movsd+movsb)
+00bb6623	100.0	0	1	default	stdcall: if (p) { f1(p); f2(p); } return 0

@@ -1,0 +1,5 @@
+00419c70	100.0	0	0	default	existing file, verified
+00423f40	100.0	0	0	default	existing file, verified
+00431340	100.0	0	4	default	new: h==0 || Callee(h)!=0 ? 1 : 0 (shared return block)
+004313b0	73.9	0	14	default	partial: thiscall 2-arg forwarder; a loads into ecx, original uses edx; arg/temp/type variants no change
+004313d0	73.9	0	1	default	partial: sister of 004313b0, same register issue

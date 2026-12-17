@@ -1,0 +1,5 @@
+00517ff0	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched (existing file)
+0051c670	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	from scratch; thiscall, lookup then vcall
+0052d0f0	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched (existing file)
+00536560	13.8	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	partial: original keeps this in eax (mov eax,ecx), ours does not
+005443f0	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	from scratch; bit-field update

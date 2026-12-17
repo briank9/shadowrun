@@ -1,0 +1,5 @@
+007b47f0	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched (existing file)
+007c27b0	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	from scratch; thiscall with Refresh() tail calls
+007cb9d0	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	from scratch; vcall on global object
+0081c2e0	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched (existing file)
+0081ee90	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched (existing file)

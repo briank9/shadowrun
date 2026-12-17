@@ -1,0 +1,5 @@
+004313f0	73.9	0	1	default	partial: sister of 004313b0, same register issue
+00438730	100.0	0	0	default	existing file, verified
+00439110	100.0	0	1	default	new: bit test (*p & (1<<sh)) != 0
+00439260	100.0	0	0	default	existing file, verified
+00443540	100.0	0	8	default	partial: out ptr loaded into eax after the sub in original; ours loads it early into edx

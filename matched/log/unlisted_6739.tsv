@@ -1,0 +1,5 @@
+004a9b20	80.4	120	3	default	float max via double compare; x87 return; store-slot role still differs
+004b3e50	100.0	0	0	default	existing MATCH file
+004b4a10	100.0	120	3	default	Vec4 setter, 4 float stores
+004bd0b0	100.0	0	0	default	existing MATCH file
+004bd2c0	100.0	0	0	default	existing MATCH file

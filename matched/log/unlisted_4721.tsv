@@ -1,0 +1,5 @@
+00afc790	100.0	120	3	/O2 /Gy	x87 float from bits of a 16-bit register arg; register-convention static with caller in file
+00b0b570	100.0	120	3	default	cdecl swap of two unsigned shorts
+00b1d7d0	100.0	0	0	default	existing MATCH file
+00b1ec90	100.0	120	3	default	register-convention static (__fastcall-like), mask via static helper with caller
+00b1ecb0	100.0	120	3	default	static register-convention bit test with caller in file; signed shift

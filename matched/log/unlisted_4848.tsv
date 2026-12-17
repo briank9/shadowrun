@@ -1,0 +1,5 @@
+007aabd0	100.0	0	1	default	int thiscall flag test float 0xcd0 (sister 00864a30); time not measured
+007acbc0	100.0	0	1	default	zero 4 floats, returns this
+0081d040	100.0	0	1	default	stdcall 56-byte copy (rep movsd)
+0081ccd0	100.0	0	0	existing	matched earlier, unchanged
+0081ced0	100.0	0	0	existing	matched earlier, unchanged

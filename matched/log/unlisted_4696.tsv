@@ -1,0 +1,5 @@
+006f5160	100.0	0	0	default	existing file, verified
+00736540	100.0	0	4	default	new: char[16] zero loop + f10=0, returns this (pxor/movq form)
+0073de10	100.0	0	0	default	existing file, verified
+0073fd10	100.0	0	1	default	new: unsigned char clamp
+0074ba90	100.0	0	2	default	new: double compare a > b with extra 8-byte param in the middle

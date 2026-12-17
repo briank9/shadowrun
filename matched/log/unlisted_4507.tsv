@@ -1,0 +1,5 @@
+009d9700	100.0	0	1	default	Wwise thiscall AK::MemoryMgr::Malloc(poolId,size)
+009d9720	100.0	0	1	default	Wwise thiscall AK::MemoryMgr::Free(poolId,p)
+009d97b0	100.0	0	1	default	stdcall: g=*p; return 1
+009db9d0	100.0	0	6	default	Wwise thiscall Malloc(inner->pool, size): size loaded before pool deref
+00a496e0	100.0	0	0	existing	matched earlier

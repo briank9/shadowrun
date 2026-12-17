@@ -1,0 +1,5 @@
+00448290	100.0	0	0	-	already matched (existing file, check.py MATCH)
+004482b0	100.0	0	0	-	already matched (existing file, check.py MATCH)
+004577e0	100.0	300	4	-	new from scratch; ring-buffer read: branch with the head<=cap path first, pad 4 before p4
+0045dbe0	100.0	600	9	-	partial: out-pointer load (edx early vs eax after n*24 arithmetic) register rotation; join tricks and arithmetic forms tried
+00463350	100.0	300	2	-	partial: same out-pointer rotation as 0045dbe0 with n*40

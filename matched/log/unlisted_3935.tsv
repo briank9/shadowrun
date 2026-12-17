@@ -1,0 +1,5 @@
+00a4a000	100.0	120	1	-	thiscall: return ImportFn2(*this, arg) (stdcall import, ret 4)
+00a4ae00	100.0	60	1	-	twin of 00a4a000 (own class)
+00a4c2f0	100.0	120	1	-	list node count, thiscall no args, do-while after null test
+00a4dde0	100.0	300	4	-	ToUpper: char r = c; if ((uchar)(c-0x61)<=25) r = c-0x20 (copy into r first)
+00a4de00	100.0	120	1	-	ToLower: if ((uchar)(c-0x41)<=25) c += 0x20

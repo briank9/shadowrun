@@ -1,0 +1,5 @@
+0071f140	100.0	0	0	-	already matched (existing file, check.py MATCH)
+0071f170	100.0	0	0	-	already matched (existing file, check.py MATCH)
+00738fc0	100.0	200	2	-	new from scratch; unsigned 64-bit compare key zero-extended, load whole u64 first
+0074e760	100.0	0	0	-	already matched (existing file, check.py MATCH)
+0076c3c0	100.0	150	1	-	new from scratch; twin of 0076c3f0 with Put at vtable slot 6

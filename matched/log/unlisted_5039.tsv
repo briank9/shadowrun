@@ -1,0 +1,5 @@
+0085da90	20.7	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	partial: original keeps this in eax; zero reg differs
+0086f160	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched (existing file)
+0086fad0	41.4	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	partial: this kept in eax in original
+0088f100	10.3	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	partial: this copy in eax in original
+0089a970	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched (existing file)

@@ -1,0 +1,5 @@
+00ba09f4	100.0	0	0	default	existing MATCH file
+00ba13e3	100.0	120	3	default	stdcall bounded table store
+00ba2e1c	100.0	120	3	default	stdcall xor of two byte==0 tests
+00ba4ee9	100.0	120	3	default	stdcall two pointer stores; named q=p2 after first store
+00ba4f6f	100.0	120	3	default	twin of 00ba4ee9

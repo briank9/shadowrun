@@ -1,0 +1,5 @@
+008382b0	100.0	0	0	existing	matched earlier
+008450c0	100.0	0	0	existing	matched earlier
+00830710	100.0	0	1	default	stdcall zeroes +0x100 +0x104 +0x332
+00838190	100.0	0	8	default	thiscall Diff3: (v0 - o->v0)/12 (magic 0x2aaaaaab, sar 1); /3 and /6 did not match
+008384f0	100.0	0	1	default	twin of 00838190 (/12)

@@ -1,0 +1,5 @@
+0040fea0	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched (existing file)
+00413ed0	59.1	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	partial: bool via sbb/add/sete
+00427610	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	same shape as 004341b0
+004341b0	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	from scratch; register-ABI callee shape, cdecl add esp
+004341d0	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	same shape as 004341b0

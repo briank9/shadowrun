@@ -1,0 +1,5 @@
+00446e30	0.0	0	0	none	not matched: local object with self pointer and ctor call 0x586510, member call 0x446d50; no file written
+00458420	100.0	0	0	default	existing file, verified
+0045e610	100.0	0	0	default	existing file, verified
+00472d50	31.6	0	6	default	partial: getter with zero padding slot and member call; frame/slot shape differs
+00481340	100.0	0	0	default	existing file, verified

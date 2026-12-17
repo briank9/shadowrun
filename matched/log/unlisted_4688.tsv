@@ -1,0 +1,5 @@
+005050d0	100.0	0	1	default	new: unsigned clamp (lo/hi), 3 stack args cdecl
+0051bda0	100.0	0	0	default	existing file, verified
+0053e0a0	100.0	0	1	default	new: float array read at this->arr + i*0x60 + 0x54
+00590a50	100.0	0	0	default	existing file, verified
+005910f0	100.0	0	1	default	new: same bit-test shape as 00439110

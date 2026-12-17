@@ -1,0 +1,5 @@
+0046d7e0	100.0	120	3	default	struct Acc: a+=n; if(a>b) b=a; unsigned fields, returns this
+00472020	100.0	120	3	default	cdecl void call 0x471da0 with global, args (g,0,0,0,3)
+00475300	100.0	0	0	default	existing MATCH file
+00487fc0	100.0	120	3	default	stdcall import call (dllimport, 5 args)
+00497e50	100.0	120	3	default	struct table walk; volatile read keeps lea/load split

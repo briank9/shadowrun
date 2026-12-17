@@ -1,0 +1,5 @@
+0051c700	100.0	5	1	-	already matched, verified
+0052ceb0	100.0	240	1	-	stdcall copy of refcounted handle: out->data = s; if (s) InterlockedIncrement(s-4); out->aux = in->aux
+0052d230	100.0	5	1	-	already matched, verified
+0052d260	100.0	5	1	-	already matched, verified
+00538aa0	100.0	300	1	-	ctor(short,char) with vptr, zeros via member-init list (m4(0), m_e(0))

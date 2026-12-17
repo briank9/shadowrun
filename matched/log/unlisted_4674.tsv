@@ -1,0 +1,5 @@
+00b9ad0d	63.6	0	0	default	partial: arg load must precede the f4 zero store; base-order variants tried
+00b9b09e	100.0	0	0	default	written from scratch, check.py verified
+00b9b840	0.0	0	0	default	not matched: register ABI (edx in, eax out); newline-count attempt 2.6%
+00b9c40e	100.0	0	0	default	already matched (sister file), score from status.tsv
+00b9fa6c	68.2	0	0	default	partial: operand/register order of big-endian store; signature variants tried

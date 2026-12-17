@@ -1,0 +1,5 @@
+0052e570	100.0	0	0	-	already matched (existing file, check.py MATCH)
+00555660	100.0	120	1	-	new from scratch; four word stores in order w1,w2,w3,w0 (stdcall 4 args)
+0058b880	0.0	600	9	-	partial: original begins with push ecx (dead 4-byte slot) and sar/jne count test; ours lacks the slot; not solved
+0058ed90	100.0	0	0	-	already matched (existing file, check.py MATCH)
+00598150	100.0	0	0	-	already matched (existing file, check.py MATCH)

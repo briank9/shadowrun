@@ -1,0 +1,5 @@
+0057b7e0	100.0	0	0	default	already matched (sister file), score from status.tsv
+00586430	100.0	0	0	default	written from scratch, check.py verified
+0058e910	100.0	0	0	default	already matched (sister file), score from status.tsv
+00596e90	100.0	0	0	default	already matched (sister file), score from status.tsv
+005b3ca0	50.0	0	0	default	partial: cl reuses param slots for pushed args; O1 and temp variants tried

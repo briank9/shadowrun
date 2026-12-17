@@ -1,0 +1,5 @@
+0086f7c0	22.7	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	partial: this copy after zero load
+00882f00	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched (existing file)
+00885c80	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	from scratch; returns this
+008877c0	72.7	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	partial: two global loads; ordering differs
+00888450	9.1	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	partial: original returns float in xmm0

@@ -1,0 +1,5 @@
+008386a0	100.0	0	10	default	pos -= n*12, must return this (eax) - found by variant search
+00883b50	100.0	0	1	default	linked-iterator init, returns this, v=0 store first
+008dbd60	100.0	0	0	existing	matched earlier
+008df950	100.0	0	0	existing	matched earlier
+008f0a60	100.0	0	1	default	stdcall 96-byte copy (rep movsd)

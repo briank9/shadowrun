@@ -1,0 +1,5 @@
+00645c40	100.0	0	0	default	existing MATCH file
+00645cd0	100.0	0	0	default	existing MATCH file
+0065ff30	100.0	120	3	default	ctor: two zero/0x80000000 stores then stdcall 0x989724 with two code addresses
+00670530	100.0	120	3	default	cdecl 6-arg forwarder with byte args from struct
+0067c1c0	100.0	0	0	default	existing MATCH file

@@ -1,0 +1,5 @@
+005ad640	48.3	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	partial: last 8 bytes split into dword movs in original
+005b0c50	48.3	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	partial: same shape as 005ad640
+005b62b0	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched (existing file)
+005c6ad0	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched (existing file)
+005e7f00	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	from scratch; 16-entry scan

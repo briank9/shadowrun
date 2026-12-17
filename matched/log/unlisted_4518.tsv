@@ -1,0 +1,5 @@
+00b73d08	100.0	0	2	/O1 /Gy	stdcall forwarder Destroy(a2,a3+4); /O1 gives push [esp+N]
+00b76066	100.0	0	0	existing	matched earlier
+00b778f4	100.0	0	2	/O1 /Gy	thiscall: flags|=1; callee(this+8,a)
+00b78047	90.0	0	15	default	PARTIAL: original loads arg into ecx (mov ecx,[esp+4]; test ecx,ecx), ours uses eax; volatile-read form best
+00b780df	90.0	0	0	default	PARTIAL: twin of 00b78047 (different callee), same 90.0 shape

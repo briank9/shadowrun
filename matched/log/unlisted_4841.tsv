@@ -1,0 +1,5 @@
+004ceb60	100.0	300	3	-	new from scratch; Vec3 CopyFrom returns this (mov eax,ecx first), x87 field copies
+004dd370	100.0	0	0	-	already matched (existing file, check.py MATCH)
+004f5a40	0.0	60	0	-	not solved: tail jump to 0x467930 with overwritten arg slot; not attempted in depth
+0050b210	100.0	0	0	-	already matched (existing file, check.py MATCH)
+00517ea0	100.0	240	1	-	new from scratch; thiscall forward of this->f184 and arg to member of this->f1c4

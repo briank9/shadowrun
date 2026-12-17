@@ -1,0 +1,5 @@
+00546db0	100.0	0	0	-	already matched (existing file, check.py MATCH)
+0057e3a0	100.0	300	2	-	new from scratch; dtor with vptr store (virtual class), Mem_Free with int tag global
+0058cfa0	100.0	0	0	-	already matched (existing file, check.py MATCH)
+00590be0	100.0	300	3	-	new from scratch; unsigned idx<0x1f increment else advance pointer by 4 and reset
+00594200	100.0	240	1	-	new from scratch; cdecl bit packing of four args

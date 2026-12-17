@@ -1,0 +1,5 @@
+00483540	0.0	0	0	none	not matched: local object with self pointer and ctor call 0x482830, member call 0x483480; no file written
+0048e600	100.0	0	0	default	existing file, verified
+0048fb90	91.4	0	6	default	partial: vcall slot 6 with out byte in arg slot; d loaded into eax, original edx
+00493470	100.0	0	0	default	existing file, verified
+0049b430	100.0	0	0	default	existing file, verified

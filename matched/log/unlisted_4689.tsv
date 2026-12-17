@@ -1,0 +1,5 @@
+005911f0	100.0	0	0	default	existing file, verified
+005941a0	100.0	0	4	default	new Havok: float local read before byte store (c = g; then stores)
+005946d0	100.0	0	3	default	new: int* p = tbl + i*0xd0; p[0x33] -= 1
+00598920	100.0	0	0	default	existing file, verified
+005d8ad0	100.0	0	1	default	new: 16-byte same-as-first-byte loop, bool

@@ -1,0 +1,4 @@
+// STATUS: MATCH
+// stdcall: (a * b) / c with signed idiv.
+// FUNCTION: 00bb1cb7
+int __stdcall MulDivI(int a, int b, int c) { return a * b / c; }

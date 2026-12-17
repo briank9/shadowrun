@@ -1,0 +1,5 @@
+00a4a020	100.0	300	4	-	new from scratch; byte table at +0x104 for i<=0x200, int table at +0x308 otherwise; branch order small-first
+00a52300	100.0	600	6	/O2 /Gy /EHsc	new from scratch; derived ctor with vptr stored last: base ctor sets fields, vfunc class derived
+00a56000	100.0	0	0	-	already matched (existing file, check.py MATCH)
+00a56090	100.0	0	0	-	already matched (existing file, check.py MATCH)
+00a5b6a0	100.0	0	0	-	already matched (existing file, check.py MATCH)

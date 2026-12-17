@@ -1,0 +1,5 @@
+0072c3b0	100.0	0	1	default	new: bool arg, member dtor call at +0x48, vptr store, return this
+00738f20	100.0	0	1	default	new: unsigned field test, if/else stores 2/1
+007390c0	100.0	0	0	default	existing file, verified
+0073b6f0	100.0	0	0	default	existing file, verified
+0073c210	100.0	0	0	default	existing file, verified

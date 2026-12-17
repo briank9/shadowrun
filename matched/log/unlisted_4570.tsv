@@ -1,0 +1,5 @@
+0093b940	100.0	60	1	-	bit-field setter (v & 0x8003ffff) | a<<18
+009533a0	100.0	60	1	-	*out = &base[i] (20-byte records)
+0095a370	100.0	60	1	-	tbl[i] & mask (thiscall, char table at +0x1c)
+00976620	100.0	90	2	-	*out = m_2e4; return m_2d8 (pad 0x8 between)
+009766c0	100.0	5	1	-	already matched (gen_clusters I31), verified

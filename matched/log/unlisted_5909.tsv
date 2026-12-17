@@ -1,0 +1,5 @@
+009c8420	100.0	0	0	-	already matched (existing file, check.py MATCH)
+009cea70	100.0	0	0	-	already matched (existing file, check.py MATCH)
+009d9780	0.0	300	0	-	not written: Wwise ctor with literal vtable addresses (three vptr stores and a global store); no source shape found yet
+00a43110	100.0	0	0	-	already matched (existing file, check.py MATCH)
+00a476e0	100.0	200	1	/O2 /Gy /EHsc	new from scratch; 12 float zero stores (x87 fst) in a fixed order

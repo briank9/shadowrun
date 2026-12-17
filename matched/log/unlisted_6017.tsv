@@ -1,0 +1,5 @@
+00b19250	100.0	0	2	default	thiscall Vec8::Ensure: (count+n)*2 > cap&0x3fffffff then cdecl call
+00b1d960	100.0	0	0	existing	matched earlier
+00b28c40	100.0	0	0	existing	matched earlier
+00b37690	100.0	0	3	/O2 /Gy	x87 float: register arg in eax (static helper + same-file caller); x87 so no /arch:SSE2; caller in file for the register convention
+00b46b80	100.0	0	0	existing	matched earlier

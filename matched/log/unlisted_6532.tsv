@@ -1,0 +1,5 @@
+0046f730	100.0	5	1	-	already matched, verified
+0047c150	100.0	240	2	-	derived ctor over out-of-line base 0x475a90, CreateEventA handle at +0x38, vptr after base call
+00481f40	100.0	5	1	-	already matched, verified
+00482dc0	100.0	5	1	-	already matched, verified
+004905b0	100.0	120	1	-	sister of 0047c150: base 0x47aa80, handle at +0x1c

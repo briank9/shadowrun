@@ -1,0 +1,5 @@
+0074bff0	100.0	120	3	default	four global zero stores
+00751b90	100.0	120	3	default	stdcall out-param call returning unsigned (callee 0xbbb572 unidentified)
+00760300	100.0	0	0	default	existing MATCH file
+0076a200	100.0	120	3	default	x==0x49 || x==0x4a
+0077c9b0	100.0	120	3	default	96-byte element table, float return via fld

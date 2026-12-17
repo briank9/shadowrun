@@ -1,0 +1,5 @@
+00925060	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched (existing file)
+0093ee50	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	from scratch; field init
+0093f1b0	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched (existing file)
+0098ae50	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	from scratch; indirect stdcall via global fn pointer
+009a7240	0.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	0.0 not source: tail jump into the middle of SoundEngine::Init (merged tail); no file

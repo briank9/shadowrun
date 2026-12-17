@@ -1,0 +1,5 @@
+00797760	100.0	120	3	default	cdecl clamp(x,lo,hi)
+0079f6e0	100.0	120	3	default	thiscall two int stores
+007a5e40	100.0	120	3	default	word store then or 0x40000000
+007aad60	100.0	120	3	default	out-param float via call 0xbbb572 (same callee as 00751b90)
+007ab9c0	100.0	0	0	default	existing MATCH file

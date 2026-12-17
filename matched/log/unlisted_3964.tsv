@@ -1,0 +1,5 @@
+00bab3df	100.0	300	3	/O1 /Gy	thiscall two stores to +0x10/+0x14 (default flags 52.9%)
+00bab91e	100.0	120	1	-	stdcall swap: return old +0x50, store new
+00bacb99	100.0	120	1	-	stdcall store arg at +0x16c
+00baf126	100.0	600	4	/O1 /Gy	thiscall: if (p) { slot = p; return p; } return 0
+00bb1cb7	100.0	120	1	-	stdcall (a*b)/c

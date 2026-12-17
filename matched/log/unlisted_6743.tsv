@@ -1,0 +1,5 @@
+00637bf0	100.0	0	0	default	existing MATCH file
+0063c470	100.0	120	3	default	flag shortcut / cdecl 3-arg compare call
+0063eb10	52.2	120	3	default	ctor with vptr, sub-object at +8 and thiscall init; store/call order differs
+00645b20	100.0	0	0	default	existing MATCH file
+00645bb0	100.0	0	0	default	existing MATCH file

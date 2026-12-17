@@ -1,0 +1,5 @@
+00ba4ecc	61.3	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	partial: call through [ecx+4] memory form
+00ba4f52	61.3	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	partial: same as 00ba4ecc
+00befc50	86.2	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	partial: external stdcall call; rest matches
+0042f880	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched (existing file)
+00438a70	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched (existing file)

@@ -1,0 +1,5 @@
+00a60080	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	Havok; byte pack index
+00a6b970	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched (existing file)
+00a73710	4.5	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	partial: this copy in eax; ctor shape
+00a87fd0	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	Havok; vcall forwarder
+00a90130	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2 (default)	Havok; byte compare store
