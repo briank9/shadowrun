@@ -1,0 +1,5 @@
+009aa450	100.0	39	1	/O2 /Gy	COMPILER 1310, matched
+009ab240	0.0	39	3	/O2 /Gy	cl1310 tail-calls wrapper instead of call+ret 0x14
+009bcc70	100.0	39	1	/O2 /Gy	COMPILER 1310, matched
+009bdd90	100.0	39	1	/O2 /Gy	COMPILER 1310, matched
+009c4f70	100.0	39	1	/O2 /Gy	COMPILER 1310, matched
