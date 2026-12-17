@@ -1,19 +1,19 @@
-// STATUS: MATCH (automatch: template stores)
-extern char g_ref_0_0;
-struct S {
-    void* f_0;
-    int f_4;
-    int f_8;
-    int f_c;
-    S* FUN_00412aa0();
+// STATUS: MATCH
+struct Base {
+    int f4;
+    int f8;
+    int fc;
+    Base() {
+        f4 = 0;
+        fc = 0;
+        f8 = 0;
+    }
+};
+
+struct Derived : Base {
+    virtual void vf();
+    Derived();
 };
 
 // FUNCTION: 00412aa0
-S* S::FUN_00412aa0()
-{
-    f_4 = 0;
-    f_c = 0;
-    f_8 = 0;
-    f_0 = &g_ref_0_0;
-    return this;
-}
+Derived::Derived() {}

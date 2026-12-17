@@ -1,0 +1,5 @@
+005b2dc0	100.0	3	2	default	Vec::Capacity()
+005b2fc0	100.0	3	1	default	swap(int&, int&)
+005b3400	100.0	3	1	default	swap(int&, int&)
+005b4780	100.0	3	2	default	Vec::Capacity()
+005b47a0	100.0	3	2	default	Vec::Size()
