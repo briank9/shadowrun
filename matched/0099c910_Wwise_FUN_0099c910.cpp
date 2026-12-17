@@ -1,30 +1,29 @@
 // STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-struct Elem {
-    int key;
-    char pad[12];
-};
+struct Ent { unsigned key; unsigned pad[3]; };
 struct Iter {
-    Elem* p;
+    Ent* p;
     Iter() {}
+    Iter(Ent* x) : p(x) {}
+    bool operator!=(const Iter& o) const { return p != o.p; }
+    Iter& operator++() { ++p; return *this; }
 };
 struct Arr {
-    int pad0;
-    Elem* begin;
-    Elem* end;
-    Iter Wwise_FUN_0099c910(int key);
+    int pad;
+    Ent* begin;
+    Ent* end;
+    Iter Begin() { return Iter(begin); }
+    Iter End() { return Iter(end); }
+    Iter Find(unsigned key);
 };
-
 // FUNCTION: 0099c910
-Iter Arr::Wwise_FUN_0099c910(int key) {
-    Iter it;
-    it.p = begin;
-    Iter itEnd;
-    itEnd.p = end;
-    for (; it.p != itEnd.p; ++it.p) {
-        if (it.p->key == key)
-            break;
+Iter Arr::Find(unsigned key) {
+    Iter it = Begin();
+    Iter itEnd = End();
+    while (it != itEnd) {
+        if (it.p->key == key) break;
+        ++it;
     }
     return it;
 }
