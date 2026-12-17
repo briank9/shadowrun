@@ -1,0 +1,5 @@
+009de890	Wwise_FUN_009de890	MATCH	100.0	matched/009de890_FUN_009de890.cpp
+00a11110	Wwise_FUN_00a11110	MATCH	100.0	matched/00a11110_FUN_00a11110.cpp
+0098f950	Wwise_FUN_0098f950	MATCH	100.0	matched/0098f950_Wwise_FUN_0098f950.cpp
+00992ca0	Wwise::Mem_FreeAkBufferReset	MATCH	100.0	matched/00992ca0_Wwise_Mem_FreeAkBufferReset.cpp
+00993810	Wwise::HashTable_InsertBucket31	MATCH	100.0	matched/00993810_Wwise_HashTable_InsertBucket31.cpp

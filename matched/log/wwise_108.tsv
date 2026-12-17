@@ -1,0 +1,5 @@
+0099a5c0	Wwise::Wrap_LockedVecEraseStride40	MATCH	100.0	matched/0099a5c0_Wwise_Wrap_LockedVecEraseStride40.cpp
+0099bd40	Wwise::Pool_AllocAndStorePair	MATCH	100.0	matched/0099bd40_Wwise_Pool_AllocAndStorePair.cpp
+0099bf60	Wwise::Query_CheckContainsKey	MATCH	100.0	matched/0099bf60_Wwise_Query_CheckContainsKey.cpp
+009b4d60	Wwise::Children_ForEachVf40Active	MATCH	100.0	matched/009b4d60_Wwise_Children_ForEachVf40Active.cpp
+009bfa20	Wwise::Obj_InitBaseVtblZero	MATCH	100.0	matched/009bfa20_Wwise_Obj_InitBaseVtblZero.cpp

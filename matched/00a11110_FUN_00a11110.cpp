@@ -1,26 +1,25 @@
-// STATUS: 11.6% Wwise ctor: original keeps this in eax (mov eax,ecx) and zero in ecx; cl uses xor eax and misses the shared zero register
-// FUNCTION: 00a11110
-extern char vt_a11110_sym;
-struct C {
-    void* vptr;
-    int a4;
-    char pad_8[4];
-    float f0c;
-    unsigned short s10;
-    unsigned short s12;
+// FUNCTION: 0x00a11110
+// COMPILER: 1310
+// FLAGS: /O2 /Gy /arch:SSE
+
+struct Obj {
+    virtual void v0();
+    int f4;
+    int f8;
+    float fc;
+    unsigned short f10;
+    unsigned short f12;
     float f14;
-    int i18;
-    int i1c;
-    void Init();
+    int f18;
+    int f1c;
+    Obj();
 };
-void C::Init()
-{
-    vptr = &vt_a11110_sym;
-    a4 = 0;
-    s10 = 1;
-    s12 = 0;
-    f0c = 0.0f;
+Obj::Obj() {
+    f4 = 0;
+    f10 = 1;
+    f12 = 0;
+    fc = 0.0f;
     f14 = 0.0f;
-    i1c = 0;
-    i18 = 0;
+    f1c = 0;
+    f18 = 0;
 }
