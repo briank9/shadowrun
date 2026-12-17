@@ -522,3 +522,15 @@ Progress at the end of the run: 62,986 / 71,469 functions (88.13%), 57.37% of by
    are likely inline asm (out of reach) - mark them instead of retrying.
 5. **Big-function triage.** Rank unmatched functions by size x solvability; bytes (57%) move fastest there.
 6. **Relink feasibility.** Can the matched objects be linked back into a working exe, and what is missing (port readiness).
+   PLANNED for the week of 2026-12-21 (agreed 2026-12-17). Why it is needed even if matching reaches 100%: check.py
+   MASKS relocations, so a 100% function can still call the wrong function or read the wrong global; and the exe also
+   needs data, vtables/RTTI, static-init order, resources, imports (XLIVE.DLL) and layout, which matching never covers.
+   Plan and estimates:
+   a. Experiment, 1-2 days: one small area; VS2005 link.exe with functions pinned to original addresses vs a small
+      tool that writes our compiled code into a copy of the exe. Pick one.
+   b. Reference checker, 3-5 days: for every matched file, check each relocation target (call, global, vtable) is the
+      same address the original uses (name->address mapping is the hard part: files name callees their own way).
+      Run it over all files and add it to the normal checks. Fixes: unknown until it runs.
+   c. Mixed build that runs, 1-3 weeks after b: our functions at their original addresses + original bytes for the
+      rest; launch and debug until it plays (needs an xlive.dll, GFWL is dead).
+   d. Full source build: months, moves with matching. Later: replace the ~110 XLIVE.DLL calls (GFWL) with stubs.
