@@ -27077,7 +27077,7 @@ matched/0079f7e0_sr_srSector_vf26.cpp	6e7b4cacebba	0079f7e0	sr::srSector::vf26	1
 matched/0079f800_sr_srSector_vf29.cpp	40d31122855d	0079f800	sr::srSector::vf29	100.0	21
 matched/0079f820_sr_srSector_vf28.cpp	453b2f2e45d1	0079f820	sr::srSector::vf28	100.0	3
 matched/0079f830_Obj_TryApplyAndNotify.cpp	70e4486401c2	0079f830	Obj_TryApplyAndNotify	100.0	110
-matched/0079f8a0_sr_srSector_vf37.cpp	fc957f572665	0079f8a0	sr::srSector::vf37	80.0	10
+matched/0079f8a0_sr_srSector_vf37.cpp	5eafe4d6c0bb	0079f8a0	sr::srSector::vf37	100.0	10
 matched/0079f8b0_sr_srSector_vf36.cpp	ef08aaacbfe7	0079f8b0	sr::srSector::vf36	100.0	3
 matched/0079f8c0_sr_srSector_vf21.cpp	192fb3f45eae	0079f8c0	sr::srSector::vf21	100.0	39
 matched/0079f8f0_FUN_0079f8f0.cpp	22656f3d118a	0079f8f0	FUN_0079f8f0	100.0	3
@@ -38509,7 +38509,7 @@ matched/00944610_Class_UpdateTimersAndState.cpp	5a0c9245281a	00944610	Class_Upda
 matched/00944970_Biped_UpdateStateMachine.cpp	83361e01be9c	00944970	Biped_UpdateStateMachine	100.0	1540
 matched/00944f80_Biped_TryCreateProjectileChange.cpp	084011abd01b	00944f80	Biped_TryCreateProjectileChange	30.3	694
 matched/00945240_sr_Biped_vfA6.cpp	5e5b86f5834a	00945240	sr::Biped::vfA6	100.0	1918
-matched/00945a10_Counter_Increment14.cpp	b2a949028011	00945a10	Counter_Increment14	20.0	10
+matched/00945a10_Counter_Increment14.cpp	72b9e8edb3f8	00945a10	Counter_Increment14	100.0	10
 matched/00945a20_FUN_00945a20.cpp	8e1854bf50a0	00945a20	FUN_00945a20	100.0	12
 matched/00945a30_FUN_00945a30.cpp	0af08a626c06	00945a30	FUN_00945a30	100.0	16
 matched/00945a40_FUN_00945a40.cpp	6bb07714077f	00945a40	FUN_00945a40	100.0	19
@@ -38846,7 +38846,7 @@ matched/00959200_sr_srAIEmotion_vf06.cpp	9ea4941a0d7e	00959200	sr::srAIEmotion::
 matched/00959500_sr_srAIBlackboard_ctor_dtor.cpp	9c2ac452107f	00959500	sr::srAIBlackboard::ctor_dtor	100.0	25
 matched/00959520_FUN_00959520.cpp	70963cfa1b8f	00959520	FUN_00959520	100.0	11
 matched/00959530_sr_srAIBlackboard_vf03.cpp	fd6d5e9f939f	00959530	sr::srAIBlackboard::vf03	100.0	39
-matched/00959560_Wrap_CallVirtual22C.cpp	eb9d40709142	00959560	Wrap_CallVirtual22C	80.0	10
+matched/00959560_Wrap_CallVirtual22C.cpp	8e9bed4a06c0	00959560	Wrap_CallVirtual22C	100.0	10
 matched/00959570_Obj_IsIdleFlag.cpp	e17e5ae70d78	00959570	Obj_IsIdleFlag	100.0	12
 matched/00959580_FUN_00959580.cpp	6aa6dc14a287	00959580	FUN_00959580	100.0	13
 matched/00959590_Smooth_AngleTowardTarget.cpp	68f3e1a7f37e	00959590	Smooth_AngleTowardTarget	53.3	394
