@@ -1,0 +1,47 @@
+// STATUS: MATCH
+// FUNCTION: 0x009a3da0
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+
+namespace Wwise {
+
+struct List2Node {
+    List2Node* next;
+};
+
+struct IterEx {
+    List2Node* pItem;
+    List2Node* pPrev;
+    IterEx() {}
+};
+
+struct AkList2 {
+    List2Node* head;
+    List2Node* tail;
+    List2Node* free_head;
+    unsigned int count;
+
+    void RemoveItem(List2Node* item, List2Node* prev) {
+        if (item == head)
+            head = item->next;
+        else
+            prev->next = item->next;
+        if (item == tail)
+            tail = prev;
+        item->next = free_head;
+        free_head = item;
+        count--;
+    }
+
+    IterEx Wwise_FUN_009a3da0(IterEx& in_rIter);
+};
+
+IterEx AkList2::Wwise_FUN_009a3da0(IterEx& in_rIter) {
+    IterEx returnedIt;
+    returnedIt.pItem = in_rIter.pItem->next;
+    returnedIt.pPrev = in_rIter.pPrev;
+    RemoveItem(in_rIter.pItem, in_rIter.pPrev);
+    return returnedIt;
+}
+
+}
