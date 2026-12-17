@@ -1,0 +1,5 @@
+00b9991b	0.0	0	3		pairwise string compare through Ref** handles (sbb result form): best variant 16%, scratch only, no file
+00bb9703	36.7	0	0		prior partial, unchanged (this/cfg register use)
+00bdadf0	0.0	0	0		Havok find-root-with-path-walk over an int table: not attempted to a match, first read only; no file
+004041b0	100.0	0	0		prior agent match, verified read-only
+004998d0	0.0	0	0		Havok list insert with two thiscall callees (0x4992e0 and 0x498f00) whose contracts are not known; not matched, no file

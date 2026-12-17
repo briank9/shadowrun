@@ -1,0 +1,5 @@
+005aef30	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	GameAlloc<int>::allocate(n, hint) ret 8: rewritten as template instance
+005b3320	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	GameAlloc<int>::allocate(n, hint) ret 8: rewritten as template instance
+005b4e40	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	GameAlloc<int>::allocate(n, hint) ret 8: rewritten as template instance
+005b4e90	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	GameAlloc<int>::allocate(n, hint) ret 8: rewritten as template instance
+005bf510	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	GameAlloc<int>::allocate(n, hint) ret 8: rewritten as template instance

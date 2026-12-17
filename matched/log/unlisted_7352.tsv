@@ -1,0 +1,5 @@
+00bc1660	100.0	30	1	/O2 /Gy /EHsc /arch:SSE2	Tree deleting-dtor family (copy of 004ea7c0 DeleteFlags)
+00bc1e80	100.0	30	1	/O2 /Gy /EHsc /arch:SSE2	Tree deleting-dtor family (copy of 004ea7c0 DeleteFlags)
+00bc8dd0	100.0	90	2	/O2 /Gy	S73::operator= (8 floats, float, pad, double at +0x28 via x87, dword at +0x30), returns *this
+00416760	100.0	90	2	/O2 /Gy /EHsc /arch:SSE2	ctor of a CXUIBaseScene-derived class with 3 extra ints (copy of 004158a0 CSRLogo template, 3 fields)
+00416fd0	100.0	40	1	/O2 /Gy /EHsc /arch:SSE2	same 3-int CXUIBaseScene-derived ctor (copy of 00416760)

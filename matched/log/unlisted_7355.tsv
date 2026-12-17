@@ -1,0 +1,5 @@
+00781700	81.1	300	4	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of 006a2320-style Mon2 copy; nested src+8 pointer null check, vt_ extern vptrs; codegen differs
+00781750	73.0	300	4	/O2 /Gy /EHsc /arch:SSE2 /MD	float-d0 variant of 00781700; codegen differs
+00841c90	97.3	300	4	/O2 /Gy /EHsc /arch:SSE2	factory Pool_Alloc(0x40)+base ctor(global ctx)+vptr, float 1000.0 at +0x2c; store order vs vptr differs
+0078d6a0	100.0	20	1	/O2 /Gy /EHsc /arch:SSE2 /MD	vector _Buy copy of 008babd0 (FUNCTION address swapped)
+00845970	100.0	20	1	/O2 /Gy /EHsc /arch:SSE2 /MD	vector _Buy copy of 008babd0 (FUNCTION address swapped)

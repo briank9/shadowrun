@@ -1,0 +1,5 @@
+007f5980	100.0	120	2	/O2 /Gy /EHsc /arch:SSE2	factory Pool_Alloc(0x98)+base ctor(global)+vptr+zero fields +0x90/+0x94 (Root template)
+0082c3f0	100.0	30	1	/O2 /Gy /EHsc /arch:SSE2	Tree deleting-dtor family (copy of 004ea7c0 DeleteFlags)
+008620f0	100.0	30	1	/O2 /Gy /EHsc /arch:SSE2	Tree deleting-dtor family (copy of 004ea7c0 DeleteFlags)
+00886800	100.0	120	2	/O2 /Gy	Rec44 operator=: 7 floats via fld/fstp + 4 dwords (no SSE2 flags)
+0089b7a0	100.0	30	1	/O2 /Gy /EHsc /arch:SSE2	Tree deleting-dtor family (copy of 004ea7c0 DeleteFlags)

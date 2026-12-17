@@ -1,0 +1,5 @@
+00855e60	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	vector _Buy twin of 008babd0 (same code, same E type)
+00864080	100.0	0	2	default	factory: Alloc(0x58, arg) cdecl, Init(g) ctor call, vptr, zero int, two float zeros, flag byte
+00866040	0.0	0	0		74-byte vector-shaped function; no vector _Buy element size 1..40 ints matches (best 21.6%); no file
+008a13e0	0.0	0	0		74-byte vector-shaped function; no vector _Buy element size 1..40 ints matches (best 16.2%); no file
+008a5a90	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	vector _Buy twin of 008babd0

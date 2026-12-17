@@ -1,0 +1,5 @@
+0051b670	100.0	0	1	default	clone of sister 008fa6c0 (byte twin)
+0051c750	100.0	0	1	default	clone of sister 008fa6c0 (byte twin)
+00526300	100.0	0	4	default	FasaAnim ChannelData-family ctor; zeroed 4-int sub-object gives vptr-then-zeros order
+00529f50	0.0	0	0	default	not attempted: no sister, has a call and flag tests; no file (out of budget)
+00538660	100.0	0	2	default	SharedPtr::Assign via Table::Lookup; field at Record offset 0

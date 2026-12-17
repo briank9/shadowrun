@@ -1,0 +1,5 @@
+00588db0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	GameAlloc<8-byte struct>::allocate(n, hint) ret 8 (lea 8*ecx)
+0058c860	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	GameAlloc<8-byte struct>::allocate(n, hint) ret 8 (lea 8*ecx)
+0058c900	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	GameAlloc<int>::allocate(n, hint) ret 8: rewritten as template instance
+00590d20	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	GameAlloc<int>::allocate(n, hint) ret 8: rewritten as template instance
+005986d0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	GameAlloc<E12>::allocate(n, hint) ret 8: sister copy + inline 2-arg body

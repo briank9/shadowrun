@@ -1,0 +1,5 @@
+00ac1a90	30.9	900	8		Havok Release: tag {c@0,p@4} + Drop(&tag); ours moves this into eax, original keeps this in ecx; partial
+00b48130	0.0	300	0		Havok vcall through [vt+0x24] with out-ptr and fallback call; not attempted; no file
+00ba4996	0.0	300	0		Wwise HRESULT forwarder with stosd and vcall chain; not attempted; no file
+00baf9d8	30.8	900	10		x87 copy with 0x80070057/0x8000ffff returns; original shares one tail block; partial
+00bcdc90	100.0	60	2		GameAlloc<E12>::allocate(n,hint) ret 8

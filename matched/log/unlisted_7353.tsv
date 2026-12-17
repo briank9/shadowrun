@@ -1,0 +1,5 @@
+00417d00	100.0	60	2	/O2 /Gy /EHsc /arch:SSE2	CXUIBaseScene-derived ctor with 3 ints (copy of 00416760), stores in order 5c,54,58
+00426c10	100.0	120	2	/O2 /Gy /EHsc /arch:SSE2	Owner dtor: vptr, global clear, Vec::_Tidy at +0x58 (Destroy range + free)
+00481e40	100.0	20	1	/O2 /Gy /EHsc /arch:SSE2 /MD	vector _Buy copy of 008babd0 (16-byte element, FUNCTION address swapped)
+00493c70	100.0	240	4	/O2 /Gy /EHsc /arch:SSE2	Mgr::Foo: sub-table Find(&o->x), zero slot, close+free o, *pflag=1 on both paths
+004d4b50	100.0	300	6	/O2 /Gy /EHsc /arch:SSE2	ctor with arg at +8, literal vftables at +0, +0x18, +0x5c; literal immediates differ (83.8)

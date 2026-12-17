@@ -1,0 +1,5 @@
+00686100	100.0	0	1	default	vector _Buy with 160-byte element (struct E a[40])
+006fa740	100.0	0	1	default	clone of sister 008fa6c0 (byte twin)
+006fb380	100.0	0	1	default	clone of sister 00bc7a20 (byte twin)
+0070d2a0	0.0	0	0	default	not attempted: no sister, calls and flag byte; no file (out of budget)
+00724620	100.0	0	1	default	clone of sister 008fa6c0 (byte twin)

@@ -1,0 +1,5 @@
+00721030	100.0	30	1		copy of sister 00505850 (GameAlloc<E12>::allocate, 1-arg, ret 4)
+00743e20	100.0	60	3		GameAlloc<int>::allocate(n,hint) 2-arg thiscall ret 8, inline body, twin of 00974020
+0074e790	0.0	300	0		not matched: 16-byte vector insert helper (call 0x74dc90, 4 args); not attempted to completion; no file
+007abe20	100.0	60	3		GameAlloc<E12>::allocate(n,hint) ret 8 inline body
+007abea0	100.0	30	2		GameAlloc<E12>::allocate(n,hint) ret 8 inline body

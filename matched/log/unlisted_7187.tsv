@@ -1,0 +1,5 @@
+00778680	0.0	0	0		vector erase(first,last) over 8-byte elements (hidden iterator return, end update); original loads last first and keeps first in edi; best scratch 21.7%, no file
+00787800	52.5	0	0	/O2 /Gy	prior partial, unchanged: bool return and null-src select variants did not change the score
+007d1070	100.0	0	1	/O2 /Gy	Lerp: (float)(Next() & 0x7ffffff) * g_dat (double const) then (b-a)*t+a, virtual Next on this
+00815050	86.4	0	0		prior partial, unchanged (ctor constant load / vtable order)
+0085cf50	100.0	0	0	/O2 /Gy	prior agent match, verified read-only

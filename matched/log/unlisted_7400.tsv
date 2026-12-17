@@ -1,0 +1,5 @@
+00476640	0.0	0	0	default	not attempted: no sister, no file (out of budget)
+004b7760	100.0	0	1	default	clone of sister 008fa6c0 (byte twin)
+004cede0	0.0	0	0	default	not attempted: no sister, x87 float copy; no file (out of budget)
+004e8960	100.0	0	1	default	clone of sister 00bc7a20 (byte twin)
+004f0df0	100.0	0	1	default	clone of sister 00bc7a20 (byte twin)

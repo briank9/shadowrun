@@ -1,0 +1,5 @@
+00ae2960	100.0	0	1	/O2 /Gy	twin of 00ab4020 (p0 size 0xe0)
+00ae29c0	100.0	0	1	/O2 /Gy	twin of 00ab4020 (p0 size 0xe8)
+00ae2a20	100.0	0	1	/O2 /Gy	twin of 00ab4020 (p0 size 0xe4)
+00b39840	0.0	0	3	/O2 /Gy	hkLocalArray twin 0x3000 size: ctor shape not reproduced, no file
+00b46560	0.0	0	3	/O2 /Gy	hkLocalArray twin 0x60 size: ctor shape not reproduced, no file

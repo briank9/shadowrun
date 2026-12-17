@@ -1,0 +1,5 @@
+00683ff0	100.0	120	3	/O2 /Gy /EHsc /arch:SSE2	Mon2 copy ctor: key via null-checked ptr, vptr A, 16-dword copy, vptr B, 0x3a-dword tail copy (Netlib family)
+006d8940	100.0	180	4	/O2 /Gy /EHsc /arch:SSE2	SetClamped: w88=v; if (prod > 0) w88 = min(v, 0xffff/prod)
+006de060	100.0	240	5	/O2 /Gy /EHsc /arch:SSE2	factory Pool_Alloc(0x90)+base ctor(global)+vptr+zero sub-struct at +0x74
+006f6a60	100.0	150	3	/O2 /Gy /EHsc /arch:SSE2	Owner::Reset: global=0, Vec12 free at +0x18 then +0x8 (Vector dtor shape)
+007e51c0	100.0	120	2	/O2 /Gy /EHsc /arch:SSE2	Elemental-style factory Pool_Alloc(0xc8) + placement new Root (base ctor, vptr, fields +0xc0/+0xc4)

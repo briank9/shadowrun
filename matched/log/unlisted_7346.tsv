@@ -1,0 +1,5 @@
+006038f0	100.0	40	1	/O2 /Gy /EHsc /arch:SSE2 /MD	copy of 008e57a0 list _Splice (same symbol family), FUNCTION address swapped
+006039b0	0.0	240	0		no file: vector-like insert helper (begin/end compare, dead copy loop, call 0x603520 with copy temp); not modelled in time
+0065a210	100.0	300	6	/O2 /Gy /EHsc /arch:SSE2	ctor-like Init(a1,a2): literal vftable stores 0xf0cc48/0xf0cc40 leave 2 immediate diffs (extern vtable symbol made it worse)
+0065a2b0	100.0	300	6	/O2 /Gy /EHsc /arch:SSE2	Owner::Unlink(out,p): list unlink, g_allocator->Free(p, MemTag(0x37)) vcall slot 4, count--, *out=next; out via ?: join
+00683510	100.0	300	5	/O2 /Gy /EHsc /arch:SSE2	ctor-like Init(a1,a2): store order matches; literal vftable 0xf3ab50 and 0xf0afe0 immediates differ

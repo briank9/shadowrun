@@ -1,0 +1,5 @@
+004f0e40	100.0	0	1	default	clone of sister 00bc7a20 (byte twin)
+004f7ef0	100.0	0	1	default	clone of sister 008fa6c0 (byte twin)
+004f7f60	100.0	0	1	default	clone of sister 008fa6c0 (byte twin)
+004f7fd0	100.0	0	1	default	clone of sister 008fa6c0 (byte twin)
+005050f0	0.0	0	0	default	not attempted: no sister, x87 return with SSE compares; no file (out of budget)

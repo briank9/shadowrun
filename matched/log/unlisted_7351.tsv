@@ -1,0 +1,5 @@
+00a79f10	100.0	300	4	/O2 /Gy /EHsc /arch:SSE2	Havok ctor: word/dword stores, cdecl pool call on [h]+0x20, vptr 0xfce194 then 0xfce1cc (literal vftables differ)
+00ab8f00	54.8	300	6	/O2 /Gy	Havok K::Init: x87 0.01f, literal vftable, refcount bump, hook call; constant 1 register and tail differ
+00aca890	100.0	240	3	/O2 /Gy /EHsc /arch:SSE2	Havok pair ctor (int, const HkA* b, const HkA* a): min of 0x6a words, literal vftable 0xfe9bcc differs
+00b494f0	100.0	40	1	/O2 /Gy	Vec append (copy of 00b52800 Vec12 PushBack) with pad 9 ints
+00b6d8e0	100.0	90	2	/O2 /Gy	x87 chain: float temps via fmul/fdiv double constants (values read from exe)

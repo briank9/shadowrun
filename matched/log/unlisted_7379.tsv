@@ -1,0 +1,5 @@
+0059a3b0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	GameAlloc<int>::allocate(n, hint) ret 8: rewritten as template instance
+0059ce20	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	ctor_dtor (decal manager, 0x2c alloc): hand C++; vtable as extern symbol (reloc)
+0059ddc0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	GameAlloc<int>::allocate(n, hint) ret 8: rewritten as template instance
+005a4940	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	GameAlloc<int>::allocate(n, hint) ret 8: rewritten as template instance
+005a49f0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	GameAlloc<int>::allocate(n, hint) ret 8: rewritten as template instance

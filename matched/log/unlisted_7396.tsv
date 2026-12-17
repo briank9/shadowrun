@@ -1,0 +1,5 @@
+009c4a70	0.0	300	0		Wwise random-range with call [0x198b580] and x87 scale; not attempted; no file
+009c5710	0.0	300	0		Wwise list find loop with rep movsd; not attempted; no file
+00a56330	0.0	300	0		Havok ctor with two vptrs and a word field; not attempted; no file
+00a594e0	0.0	600	2		Havok ctor, six {0,0,0x80000000} triples; placement new keeps a null test the original lacks; no file
+00a5ac00	0.0	300	0		twin of 00a594e0 (other vtable); no file

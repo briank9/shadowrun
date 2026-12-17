@@ -1,0 +1,5 @@
+008a5ae0	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2 /MD	vector _Buy with 52-byte element (int a[13]), twin of 008babd0
+008b7360	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	vector _Buy twin of 008babd0
+008bab80	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	vector _Buy twin of 008babd0
+009074d0	100.0	0	1	default	ctor: base call, vptr, InitializeCriticalSection(this+0xd8) import, zero double/ints/float; sister 006edcd0 not needed
+0098abb0	0.0	0	0		74-byte vector-shaped function; no vector _Buy element size 1..40 ints matches (best 24.3%); no file

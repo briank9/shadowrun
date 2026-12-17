@@ -1,0 +1,5 @@
+008c9d80	100.0	60	2		GameAlloc<E12>::allocate(n,hint) ret 8
+008cbc60	100.0	30	1		copy of sister 00505850 twin
+008dbc40	100.0	60	2		GameAlloc<int>::allocate(n,hint) ret 8
+009075d0	100.0	300	1		compare of two Val** (tag at +0, double at +8), cdecl; first compile
+0091da10	100.0	60	2		GameAlloc<int>::allocate(n,hint) ret 8

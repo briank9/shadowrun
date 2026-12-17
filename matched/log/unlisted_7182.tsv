@@ -1,0 +1,5 @@
+00adf760	100.0	0	1	/O2 /Gy	Havok backward copy loop of 48-byte elements: for (i=n-1; i>=0; --i) dst[i]=src[i] (rep movsd)
+00b01d30	100.0	0	1	/O2 /Gy	Havok Holder::Fn: byte k<=6 test then --b20, virtual Call4(word, m4), then table->Done(idx)
+00b48a90	12.3	0	0	/O2 /Gy	prior partial, unchanged: member ctor via placement new gets a null test; no fix found in variants (no operator new / throw() variants)
+00b5db20	100.0	0	0	/O2 /Gy	prior agent match, verified read-only
+00b64970	100.0	0	2	/O2 /Gy	Havok Outer ctor: p0(arr), m4, m8 then 3-element array of 0x90 element ctors (pad 4 so arr at +0x10)

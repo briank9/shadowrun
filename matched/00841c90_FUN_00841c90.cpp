@@ -1,0 +1,19 @@
+// STATUS: 97.3% partial; vptr store order vs float store differs
+// Factory: Pool_Alloc(0x40, pool), base ctor with global context, own vptr, flags 1 at +0x24/+0x34, float 1000.0 at +0x2c.
+void* Pool_Alloc(unsigned size, void* pool);
+extern int g_ctx841c90;                                // DAT_019596f0
+inline void* operator new(unsigned, void* p) { return p; }
+struct BaseX { BaseX(int ctx); virtual ~BaseX(); char pad[0x20]; };
+struct DerivedX : BaseX {
+  DerivedX() : BaseX(g_ctx841c90) {
+    f24 = 1; f34 = 1; f2c = 1000.0f;
+  }
+  virtual ~DerivedX();
+  int f24; float f2c; int f34;
+};
+// FUNCTION: 00841c90
+DerivedX* Create(void* pool) {
+  void* p = Pool_Alloc(0x40, pool);
+  if (p) return new (p) DerivedX;
+  return 0;
+}

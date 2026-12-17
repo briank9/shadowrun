@@ -1,0 +1,5 @@
+007a1ee0	100.0	0	1	default	clone of sister 008fa6c0 (byte twin)
+007a1f70	100.0	0	1	default	clone of sister 008fa6c0 (byte twin)
+007addd0	100.0	0	2	default	Handle resolve at field offset 0xe78 (sister 00982fc0)
+0081f8d0	100.0	0	2	default	gaia State ctor family (field_34=2, field_2c=1000.0f)
+0081fb90	100.0	0	2	default	gaia State ctor family (field_34=2, field_2c=1000.0f)

@@ -1,0 +1,5 @@
+009733a0	100.0	60	2		GameAlloc<int>::allocate(n,hint) ret 8
+00982240	100.0	600	3		B10::Copy(const B10*): 10-byte byte-wise copy, thiscall ret 4, returns this
+009937c0	0.0	300	0		Wwise SoundEngine hash-bucket insert (div 0x1f); not attempted to completion; no file
+00993c70	0.0	300	0		Wwise array remove with rep movsd (twin of 009ba3a0); no file
+009ba3a0	0.0	300	0		Wwise array remove with rep movsd (twin of 00993c70); no file

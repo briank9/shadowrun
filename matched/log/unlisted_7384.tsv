@@ -1,0 +1,5 @@
+006b1f00	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	GameAlloc<E12>::allocate(n, hint) ret 8: sister copy + inline 2-arg body
+006b24a0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	GameAlloc<E12>::allocate 1-arg sister copy (std::bad_alloc sink family)
+006b24f0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	GameAlloc<E12>::allocate 1-arg sister copy (std::bad_alloc sink family)
+006d8ab0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	GameAlloc<E12>::allocate(n, hint) ret 8: sister copy + inline 2-arg body
+006d8dc0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	GameAlloc<E12>::allocate 1-arg sister copy (std::bad_alloc sink family)

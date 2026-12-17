@@ -1,0 +1,5 @@
+00504e10	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	GameAlloc<E12>::allocate(n, hint) ret 8: sister copy + inline 2-arg body
+00556090	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	GameAlloc<E12>::allocate(n, hint) ret 8: sister copy + inline 2-arg body
+00558110	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	GameAlloc<E12>::allocate 1-arg sister copy (std::bad_alloc sink family)
+005831a0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	GameAlloc<int>::allocate(n, hint) ret 8: rewritten as template instance
+005831f0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	GameAlloc<int>::allocate(n, hint) ret 8: rewritten as template instance

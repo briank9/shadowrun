@@ -1,0 +1,5 @@
+0085d620	100.0	60	2		GameAlloc<int>::allocate(n,hint) ret 8
+0085d6c0	100.0	60	2		GameAlloc<E36>::allocate(n,hint) ret 8
+0085e200	100.0	30	1		copy of sister 00505850 twin
+0085e320	100.0	30	1		copy of sister 005d4630 twin (E36, ret 4)
+00865cb0	100.0	60	2		GameAlloc<E12>::allocate(n,hint) ret 8

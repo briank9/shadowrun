@@ -1,0 +1,5 @@
+008b2d70	100.0	150	4	/O2 /Gy /EHsc /arch:SSE2	Timer::Tick: double-precision accumulate with float round trips, bool from comisd (operand roles via if-return form)
+00916f90	100.0	20	1	/O2 /Gy /EHsc /arch:SSE2	copy of 00471310 identity-quaternion static getter
+00923d50	100.0	30	1	/O2 /Gy /EHsc /arch:SSE2	copy of 00505e40 VecE48::AllocCount (callee addresses differ only)
+009390f0	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 /MD	IO::Request_Create: new Request with 0x168 bytes (int d[0x164/4] + vptr), class op new via Mem_AllocWithTlsHeap
+0098a390	0.0	240	0		no file: 7-arg wrapper around 0x98a5d0 with a tmp out-param and a call through [0x1106db0] when the result is negative; not modelled in time

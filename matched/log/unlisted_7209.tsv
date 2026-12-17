@@ -1,0 +1,5 @@
+008cd080	86.9	0	0	/O2 /Gy	prior partial, unchanged: ctor vtable store and constant load order
+00909970	100.0	0	0	/O2 /Gy	prior agent match, verified read-only
+00989e85	100.0	0	0	/O2 /Gy	prior agent match, verified read-only
+009a8700	0.0	0	3		Wwise copy of a variable-size blob (size, then two rep movsd+movsb copies): cl calls memcpy, __movsd form 4.9%; no file
+009b2e10	100.0	0	1	/O2 /Gy	Wwise short setter: if Init4(4) then Move(v-m54,0,0) and m54=(short)v, else m54=(short)v

@@ -1,0 +1,5 @@
+004ea7c0	100.0	60	2	/O2 /Gy /EHsc /arch:SSE2	Tree scalar deleting dtor (flags&1 free this), copy of 0091abc0 Tidy body + flag arg
+004fe1a0	100.0	20	1	/O2 /Gy /EHsc /arch:SSE2	byte-identical twin of 005f4bd0 InlineState::operator=
+005052a0	100.0	60	2	/O2 /Gy /EHsc /arch:SSE2	CopyRec48: null-checked 48-byte struct copy (6 x __int64), stdcall ret 8
+00505e40	100.0	180	4	/O2 /Gy /EHsc /arch:SSE2	VecE48::AllocCount: 48-byte elements, zero b/e/c, bool return
+00527030	100.0	120	2	/O2 /Gy /EHsc /arch:SSE2	Owner::GetSix thiscall ret 0x1c: six float out-ptr copies from arr[idx] (96-byte elems)

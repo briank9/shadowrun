@@ -1,0 +1,5 @@
+00bce120	100.0	0	1	default	clone of sister 00505850 (byte twin)
+00beac90	0.0	0	0	default	not attempted: Havok, sister 00b41b20 only 75%; no file
+00416ea0	100.0	0	3	default	CSRLogo-family ctor; derived 4 ints, field_25 stored last
+00417920	100.0	0	2	default	CSRLogo-family ctor; base stores field_25, derived zeroes 0x58/0x5c/0x60/0x78
+00417fb0	100.0	0	2	default	CSRLogo-family ctor; novtable middle class stores 0x54/0x58/0x5c, vptr, then 0x60

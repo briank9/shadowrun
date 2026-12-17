@@ -1,0 +1,5 @@
+007b0ed0	100.0	30	1		copy of sister 00505850 twin
+007b0f90	100.0	30	1		copy of sister 00505850 twin
+007c0a30	100.0	600	6		Owner::Get(6 float* outs, int idx) thiscall ret 0x1c; x87 float copies with idx*96 base
+00832cd0	100.0	60	2		GameAlloc<int>::allocate(n,hint) ret 8
+0085d5b0	100.0	60	2		GameAlloc<E12>::allocate(n,hint) ret 8

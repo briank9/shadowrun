@@ -1,0 +1,5 @@
+00570ed0	100.0	40	1	/O2 /Gy /EHsc /arch:SSE2	Elemental Root Create (pool new 0xd0 + base ctor + vptr + 2 zero fields), copy of 0056e470
+005731d0	100.0	60	2	/O2 /Gy /EHsc /arch:SSE2	same Root::Create template, pad 0xdc, size 0xf0, fields +0xe0/+0xe4
+00574570	100.0	60	2	/O2 /Gy /EHsc /arch:SSE2	same Root::Create template, pad 0x11c, size 0x130, fields +0x120/+0x124
+0057d7e0	100.0	30	1	/O2 /Gy /EHsc /arch:SSE2	Tree deleting-dtor family (copy of 004ea7c0 DeleteFlags)
+005ea350	100.0	240	4	/O2 /Gy /EHsc /arch:SSE2	Rec2::CopyBits: flags bit-copy, volatile flags via const volatile s->flags in step 1 (e)

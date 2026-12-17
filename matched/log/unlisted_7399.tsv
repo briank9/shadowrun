@@ -1,0 +1,5 @@
+00419750	100.0	0	2	default	vector _Buy with 336-byte element (struct E a[84]) from sister 008babd0
+004269f0	100.0	0	2	default	CSRLogo-family ctor, one 0x58 slot skipped
+0043b120	100.0	0	1	default	clone of sister 00bc7a20 (byte twin)
+00453270	100.0	0	2	default	clone of sister 00437da0 but body is wcscmp(lhs,rhs) > 0 (sister uses < 0)
+0046cfc0	100.0	0	1	default	clone of sister 008fa6c0 (byte twin)

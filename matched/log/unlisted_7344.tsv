@@ -1,0 +1,5 @@
+00534a60	100.0	30	1	/O2 /Gy /EHsc /arch:SSE2	Tree deleting-dtor family (copy of 004ea7c0 DeleteFlags), twin of 0091abc0 shape
+00534ab0	100.0	30	1	/O2 /Gy /EHsc /arch:SSE2	Tree deleting-dtor family (copy of 004ea7c0 DeleteFlags)
+00535460	100.0	30	1	/O2 /Gy /EHsc /arch:SSE2	Tree deleting-dtor family (copy of 004ea7c0 DeleteFlags)
+0055d330	100.0	150	2	/O2 /Gy /EHsc /arch:SSE2	Obj::Init thiscall ret 0x14: 3 int stores, 3-int copy from p4, sub.Init(p4+3), byte flag
+0055dcc0	100.0	30	1	/O2 /Gy /EHsc /arch:SSE2	Tree deleting-dtor family (copy of 004ea7c0 DeleteFlags)

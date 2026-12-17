@@ -1,0 +1,5 @@
+00aa0c60	100.0	0	3	/O2 /Gy /GS-	Havok: local frame struct {char p[3]; byte b; Obj obj; int t;} with GS off
+00aaec90	66.1	0	12	/O2 /Gy	Havok ctor: base call then fields; vptr store emitted before the base call (original after it), partial
+00addc60	100.0	0	1	default	prior agent match, verified
+00b505e0	100.0	0	8	/O2 /Gy	Havok: copy arg to local v, Try(v,&a)==0 return a; else F3 + Put
+00bc8550	100.0	0	1	/O2 /Gy	prior agent match, verified

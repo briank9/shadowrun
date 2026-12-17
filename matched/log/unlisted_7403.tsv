@@ -1,0 +1,5 @@
+00570a10	100.0	0	1	default	clone of sister 008fa6c0 (byte twin)
+0057dfd0	0.0	0	0	default	not attempted: no sister, loop with shifts; no file (out of budget)
+00592670	100.0	0	1	default	clone of sister 008fa6c0 (byte twin)
+005987b0	100.0	0	2	default	gaia State ctor family (type global, field_24=1, field_34=2, field_2c=2000.0f)
+005a12d0	100.0	0	1	default	clone of sister 00bc7a20 (byte twin)
