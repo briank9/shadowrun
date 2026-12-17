@@ -1,0 +1,15 @@
+00b98c52	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+00bab604	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+00bb2f1b	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+00bb3e7b	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+00428ce0	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+0045c7a0	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+0045c7b0	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+004663d0	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+0046d8c0	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+00474e10	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+004b31f0	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+004b6990	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+004ca380	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+004ee340	100.0	0	0	/O2 /Gy (default)	already matched (earlier batch); re-verified
+0050ad80	53.8	56	1	/O2 /Gy (default)	call helper vs tail jmp: original reserves 4 bytes (push ecx) before mov ecx,[g]; call; ret. Unused int/char/bool/volatile locals do not create that slot (12 variants via sink, all 53.8 or 57.1 with a wrong length). Left file unchanged
