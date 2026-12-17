@@ -1,18 +1,23 @@
-// STATUS: 57.8% partial (COMPILER 1310; was 51.0% with VS2005)
+// FUNCTION: 0x009cf320
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /EHsc
-// Thiscall: writes a 4-float record from a source record and a scale (x87 float math, no SSE2).
-union FI { float f; int i; };
-struct Src { FI v[16]; };
-struct Out {
-  FI v[4];
-  Out* Fill(const Src* s, float k);
+// FLAGS: /O2 /Gy
+
+struct Src {
+    float f0;
+    int pad1[2];
+    float fc;
+    int pad2[2];
+    float f18;
+    int pad3[2];
+    float f24;
 };
-// FUNCTION: 009cf320
-Out* Out::Fill(const Src* s, float k) {
-  v[0].i = s->v[6].i;
-  v[1].f = (s->v[0].f - s->v[6].f) * k;
-  v[3].f = (s->v[3].f - s->v[9].f) * k;
-  v[2].i = s->v[9].i;
-  return this;
+struct Obj {
+    float f0, f4, f8, fc;
+    Obj(const Src* s, float scale);
+};
+Obj::Obj(const Src* s, float scale) {
+    f0 = s->f18;
+    f4 = (s->f0 - s->f18) * scale;
+    f8 = s->f24;
+    fc = (s->fc - s->f24) * scale;
 }

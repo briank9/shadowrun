@@ -1,0 +1,5 @@
+009c4b60	Wwise_FUN_009c4b60	MATCH	100.0	matched/009c4b60_Wwise_FUN_009c4b60.cpp
+009c4fa0	Wwise_FUN_009c4fa0	MATCH	100.0	matched/009c4fa0_Wwise_FUN_009c4fa0.cpp
+009c5070	Wwise::Bitset_ClearBit	MATCH	100.0	matched/009c5070_Wwise_Bitset_ClearBit.cpp
+009c5870	Wwise_FUN_009c5870	MATCH	100.0	matched/009c5870_Wwise_FUN_009c5870.cpp
+009c9230	Wwise::Handles_NotifyMatchingOwner	MATCH	100.0	matched/009c9230_Wwise_Handles_NotifyMatchingOwner.cpp

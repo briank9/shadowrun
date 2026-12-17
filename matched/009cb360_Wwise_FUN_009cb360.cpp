@@ -1,16 +1,28 @@
-// FLAGS: /O2 /Gy /EHsc
-// STATUS: 77.8% - same find-loop family as 009da070 (12-byte records); register order and the mov edi,edi loop pad still differ
-struct RecKey { int key; int b; int c; };
-struct RecVec { int pad; RecKey* begin; RecKey* end; void Find(RecKey** out, int key); };
-// FUNCTION: 009cb360
-void RecVec::Find(RecKey** out, int key) {
-  RecKey* it = begin;
-  RecKey* e = end;
-  if (it != e) {
-    do {
-      if (it->key == key) break;
-      ++it;
-    } while (it != e);
-  }
-  *out = it;
+// FUNCTION: 0x009cb360
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+
+struct Elem {
+    int key;
+    char pad[8];
+};
+struct Iter {
+    Elem* p;
+    Iter() {}
+};
+struct Array {
+    int f0;
+    Elem* begin;
+    Elem* end;
+    Iter Find(int key);
+};
+Iter Array::Find(int key) {
+    Iter it;
+    it.p = begin;
+    while (it.p != end) {
+        if (it.p->key == key)
+            break;
+        ++it.p;
+    }
+    return it;
 }
