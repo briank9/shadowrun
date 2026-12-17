@@ -1,6 +1,7 @@
-// STATUS: 91.0% kept min-result store (forced via volatile) lands after fmul, not right after fild; g_log load not interleaved with fill store
+// STATUS: 93.6% improved from 91.0%: _WriteBarrier before volatile min-result store moves it before fmul (still after fadd, want after fild); g_log still not interleaved with fill fstp
 // FLAGS: /O2 /Gy /EHsc /arch:SSE
 #include <algorithm>
+#include <intrin.h>
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -61,7 +62,9 @@ struct OutboundFragmentQueue {
         unsigned k = 0x800;
         unsigned m = std::min(k, used);
         double d = (double)(0x800 - m);
+        _WriteBarrier();
         *(volatile unsigned*)&used = m;
+        _ReadBarrier();
         return d * (1.0 / 2048.0);
     }
     void Add(Fragment* f);

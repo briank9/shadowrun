@@ -1,0 +1,3 @@
+﻿0072fa80	92.2	190	28	default	improved from 91.0%: named Key kk(a,b) before Lookup fixes post-call edx/ecx; keys still eax vs ecx + fields loaded before sub esp
+00669dd0	93.6	133	25	/O2 /Gy /EHsc /arch:SSE	improved from 91.0%: _WriteBarrier+volatile min store before fmul; store still after fadd not fild; g_log vs fill fstp order open
+005f0830	100.0	5	1	default	unchanged: already MATCH (volatile f0 store)

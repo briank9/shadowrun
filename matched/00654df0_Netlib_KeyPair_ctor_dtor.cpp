@@ -1,4 +1,4 @@
-// STATUS: 91.0% loop base esi=+0x50 only when kp.b4=0 is written after f.Set (then store order differs); with asm order base becomes +0x10 (67.1%)
+// STATUS: MATCH
 // Netlib::KeyPair::ctor_dtor (00654df0): pool of 100 CMessageBasedQosProber (0x88 bytes each, at +0x198) plus a
 // pointer table at +4; each prober ctor runs its Reset under the net lock.
 void NetLock_Enter();            // 0x631550
@@ -9,7 +9,7 @@ extern void* vt_KeyPair;                 // 0xf0cc38
 struct Flags2 { char a; char pad[9]; char b; void Set() { a = 1; b = 1; } };
 struct KP {
   void* vt; char b4; char pad5[0x3f]; Flags2 f; char padf[1];
-  KP() { vt = &vt_KeyPair; f.Set(); b4 = 0; }
+  KP() { Flags2* pf = &f; b4 = 0; vt = &vt_KeyPair; pf->Set(); }
 };
 struct Hd { int a; unsigned b; Hd() : a(0), b(0x80000000) {} };
 

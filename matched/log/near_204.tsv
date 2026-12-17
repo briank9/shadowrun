@@ -1,0 +1,3 @@
+006680d0	95.7	120	28	default	improved from 91.1%: FillRest after m.key=key fixes eax key store; handle/b order still edx-live vs eax-b
+008d4590	91.1	80	8	default	unchanged: 3856 vs 3840B; stack slots (settings/dt/disp) and Normalized xmm3/xmm4 load order
+00654df0	100.0	45	4	default	improved from 91.0%: KP() { Flags2* pf=&f; b4=0; vt=...; pf->Set(); } pins esi+0x50 with asm store order

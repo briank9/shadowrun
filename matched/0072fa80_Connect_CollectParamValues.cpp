@@ -1,4 +1,4 @@
-// STATUS: 91.0% keys pointer/arg-temp regs swapped (eax<->ecx) and edx/ecx after the call; structure and Key build order match
+// STATUS: 92.2% improved from 91.0%: named Key local fixes post-call edx/ecx; keys still eax vs ecx and Key fields loaded before sub esp (want interleaved Key(int,const int&) with keys in ecx / dest in eax)
 // Connect_CollectParamValues: finds the slot of id, then resolves each key of that slot into its value list.
 struct Key {
   int a, b;
@@ -36,7 +36,8 @@ ValList* Connect::CollectParamValues(int id) {
     r = &valLists[i];
     for (int j = 0; j < valLists[i].count; j++) {
       Key* k = keyLists[i].keys;
-      Obj* o = Lookup(Key(k[j].a, k[j].b));
+      Key kk(k[j].a, k[j].b);
+      Obj* o = Lookup(kk);
       int* d = &valLists[i].vals[j];
       if (o) *d = o->value;
       else *d = 0;

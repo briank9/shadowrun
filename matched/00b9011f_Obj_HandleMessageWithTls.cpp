@@ -1,4 +1,4 @@
-// STATUS: 91.2% missing xor eax,eax at case 0x7d2 and a later load of tab flags in case 0x24.
+// STATUS: 91.2% known-zero fallthrough: case 0x7d2 and tab(0x24/7) want xor eax,eax;inc after sub->0 (ours inc only); tab also needs and ebx,eax interleaved before Owner (movzx helps insn but not bytes)
 // FLAGS: /O1 /Oy- /Gy
 extern "C" void* __cdecl memset(void*, int, unsigned);
 #pragma intrinsic(memset)
