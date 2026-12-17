@@ -1,7 +1,11 @@
-// STATUS: 0.0% empty counting loop (4 iterations, no body). Every optimising flag set deletes the loop
-// (ours 1 byte 'ret'); /Od keeps it but with a stack counter. The original keeps a register counter.
+// STATUS: MATCH
+// Empty counting loop: the original keeps the test at the top (cmp/jae, add, jmp back). The hkBool flag form
+// stops cl from rotating the loop (see the UNROTATED TOP-TEST LOOPS lesson in matched/INSTRUCTIONS.md).
+struct hkBool { char m_bool; hkBool(bool b) : m_bool(b) {} operator bool() const { return m_bool != 0; } };
+
 // FUNCTION: 0065ff60
 void FUN_0065ff60() {
-    for (unsigned int i = 0; i < 4; i++) {
-    }
+    unsigned int i = 0;
+    hkBool done = false;
+    do { if (done) break; if (i < 4) { i++; } else done = true; } while (true);
 }
