@@ -1,0 +1,5 @@
+0085e120	100.0	0	0	default	already matched (lower_bound), checked now
+00862890	100.0	0	0	default	already matched, checked now
+00882c80	100.0	0	1	default	stdcall Less16: *a < *b (unsigned short compare)
+008a1b20	100.0	0	1	default	cdecl forwarder Callee3(a,b,0)
+008a1b40	100.0	0	1	default	cdecl forwarder Callee3(a,b,0) (other callee)

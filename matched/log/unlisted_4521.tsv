@@ -1,0 +1,5 @@
+00ba3f30	100.0	0	3	/O1 /Gy	thiscall virtual slot 2 call v2(a,b,this+0x14); /O1 /Gy
+00ba40a3	100.0	0	2	/O1 /Gy	same as 00ba3f30
+00ba418e	100.0	0	2	/O1 /Gy	same as 00ba3f30
+00ba4bac	100.0	0	2	/O1 /Gy	stdcall: if (p) p->Free(n); /O1 /Gy
+00ba4dbc	100.0	0	1	/O1 /Gy /EHsc /arch:SSE2	pre-existing MATCH, rechecked

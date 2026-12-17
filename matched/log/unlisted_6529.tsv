@@ -1,0 +1,5 @@
+0044f3b0	81.0	400	6	/O2 /Gy /EHsc /arch:SSE2 /MD	partial 81.0%: Init call + 2 vcalls slot 7 on abs globals, returns int 0; residual diff not resolved
+00456cb0	97.6	400	10	/O2 /Gy /EHsc /arch:SSE2 /MD	partial 97.6%: Q::Step ring counter; add eax,-1 vs cl sub 1 solved via (unsigned)(-1) (sink); final jump layout differs
+0045dd00	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (0045dd00_FUN_0045dd00.cpp), re-checked
+0045dd90	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (0045dd90_FUN_0045dd90.cpp), re-checked
+0045de10	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (0045de10_FUN_0045de10.cpp), re-checked

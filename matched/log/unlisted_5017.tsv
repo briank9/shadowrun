@@ -1,0 +1,5 @@
+00bd6ca0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (00bd6ca0_FUN_00bd6ca0.cpp), re-checked
+00bd9950	25.0	300	10	/O2 /Gy /EHsc /arch:SSE2 /MD	partial 25.0%: original loads global into ecx for test; cl always uses cmp [mem],0; volatile variants no help
+00bf1f60	100.0	120	2	/O2 /Gy /EHsc	H::F x87 float store, byte store over float low byte
+00c18060	0.0	60	0	-	0.0: register-ABI helper (out pointer in eax, 4 float stack args, x87 copies); not reproduced, no file written
+00420210	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (00420210_FUN_00420210.cpp), re-checked

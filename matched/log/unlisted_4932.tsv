@@ -1,0 +1,5 @@
+00482df0	100.0	0	0	default	already matched (STL _Uninit_move), checked now
+00482e10	100.0	0	0	default	already matched (STL _Uninit_move), checked now
+004848e0	100.0	0	0	default	already matched (ctor), checked now
+0048b110	100.0	0	1	default	close global handle if not -1, then set -1
+0048b140	100.0	0	1	default	release global object via vslot 2 (stdcall), set null

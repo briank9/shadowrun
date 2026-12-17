@@ -1,0 +1,5 @@
+00667b40	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (00667b40_FUN_00667b40.cpp), re-checked
+00669340	90.5	400	10	/O2 /Gy /EHsc /arch:SSE2 /MD	partial 90.5%: bool-style flag return; int return best, bool forms worse (sink sweep)
+00672e60	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (00672e60_FUN_00672e60.cpp), re-checked
+00673360	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (00673360_FUN_00673360.cpp), re-checked
+0067da10	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (0067da10_FUN_0067da10.cpp), re-checked

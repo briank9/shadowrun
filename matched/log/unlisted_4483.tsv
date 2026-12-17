@@ -1,0 +1,5 @@
+00669250	100.0	0	1	default	pre-existing MATCH, rechecked
+0066b1c0	100.0	0	1	default	pre-existing MATCH, rechecked
+00670ad0	100.0	0	1	default	new: Init(0,0) then flag byte at +0x2c, returns this
+00670b40	100.0	0	1	default	pre-existing MATCH, rechecked
+00678a60	100.0	0	1	default	pre-existing MATCH, rechecked

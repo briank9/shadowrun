@@ -1,0 +1,5 @@
+00448920	100.0	0	1	default	Tbl24::Get(out,idx) = base + idx*24 (lea 2*eax, 8*eax)
+0044ff70	100.0	0	2	default	IsReady: f68!=0 && f0c==0 ? 1 : 0
+004521c0	100.0	0	3	default	HRESULT from import result: if r>0 then (r&0xffff)|0x80070000; mask needs two-step r=r&0xffff; r=r|...; (single expr gives movzx)
+00453980	100.0	0	1	default	member Set(ptr, byte): two stores and a flag byte
+00456d10	100.0	0	0	default	already matched (twin), checked now

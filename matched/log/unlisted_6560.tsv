@@ -1,0 +1,5 @@
+0081bfb0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (0081bfb0_FUN_0081bfb0.cpp), re-checked
+0081c230	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (0081c230_FUN_0081c230.cpp), re-checked
+0081ede0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (0081ede0_FUN_0081ede0.cpp), re-checked
+00829f40	100.0	200	4	/O2 /Gy /EHsc /arch:SSE2 /MD	cdecl: Callee1(a1,a2,a3) returns byte kept in ebx, then thiscall Callee2 on a3
+0082b260	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (0082b260_FUN_0082b260.cpp), re-checked

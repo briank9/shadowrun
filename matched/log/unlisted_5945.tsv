@@ -1,0 +1,5 @@
+00a92570	100.0	0	0	default	unchanged: existing file at 100.0% (checked now)
+00a988d0	100.0	0	0	default	unchanged: existing file at 100.0% (checked now)
+00a9fdf0	100.0	0	0	default	unchanged: existing file at 100.0% (checked now)
+00aa1d60	46.3	0	8	/O2 /Gy	PARTIAL: x87 float compare stdcall; operand load order and bool-store shape differ, best 46.3 (41 bytes vs 39)
+00aa2ae0	100.0	0	0	default	unchanged: existing file at 100.0% (checked now)

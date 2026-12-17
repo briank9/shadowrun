@@ -1,0 +1,5 @@
+006f5130	100.0	0	1	default	pre-existing MATCH, rechecked
+006f57d0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	pre-existing MATCH, rechecked
+006f68c0	100.0	0	1	default	same as 005b4010 with -8 mask and 8 compare
+00712bd0	100.0	0	4	default	cdecl int->float->double*const->float, Obj::Set on global; unused first param
+00730b60	100.0	0	1	default	pre-existing MATCH, rechecked

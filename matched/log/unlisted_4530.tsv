@@ -1,0 +1,5 @@
+00412390	100.0	0	1	default	object init: vptr, byte fields, returns this
+00413f20	100.0	0	1	default	stdcall: g_tab[*idx] != 0
+0041c300	100.0	0	0	default	already matched, checked now
+00427520	100.0	0	0	default	already matched (twin of 0065e940), checked now
+00427540	100.0	0	0	default	already matched (twin of 0065e940), checked now

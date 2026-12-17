@@ -1,0 +1,5 @@
+00823c60	100.0	90	1	default	ctor: base init, vptr, f58=0, f5c=1, return this (same template as 00811720)
+00828920	100.0	60	1	default	ctor: base init, vptr, f58=0, f5c=10, return this
+00829590	100.0	0	0	default	existing MATCH file (checked now)
+0082aee0	100.0	0	0	default	existing MATCH file (checked now)
+0082f3b0	100.0	0	0	default	existing MATCH file (checked now)

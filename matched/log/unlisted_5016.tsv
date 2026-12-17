@@ -1,0 +1,5 @@
+00ba613b	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (00ba613b_FUN_00ba613b.cpp), re-checked
+00ba84df	41.4	600	12	/O2 /Gy /EHsc /arch:SSE2 /MD	partial 41.4%: original jumps to a shared ret (jne store block, mov eax,0x80070057; jmp end); cl emits separate ret; ~12 variants tried
+00bcdbd0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (00bcdbd0_FUN_00bcdbd0.cpp), re-checked
+00bd1280	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (00bd1280_FUN_00bd1280.cpp), re-checked
+00bd6750	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (00bd6750_FUN_00bd6750.cpp), re-checked

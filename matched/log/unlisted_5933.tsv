@@ -1,0 +1,5 @@
+007cba00	100.0	120	1	default	bool flag: if (!flag) virtual slot 76 call with 1, then o->Helper(4), return true
+007e5190	100.0	0	0	default	existing MATCH file (checked now)
+007ebd10	100.0	0	0	default	existing MATCH file (checked now)
+007f5950	100.0	0	0	default	existing MATCH file (checked now)
+00811720	100.0	120	1	default	ctor: base init(a), vptr store, f24=3, f34=1, return this

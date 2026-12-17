@@ -1,0 +1,5 @@
+00427590	100.0	0	0	default	already matched (twin), checked now
+00428810	100.0	0	0	default	already matched (twin), checked now
+0042d870	100.0	0	0	default	already matched (twin), checked now
+00439a30	100.0	0	0	default	already matched (lower_bound), checked now
+00443520	100.0	0	6	default	PARTIAL: Pool150::Get(out,idx) = base+idx*0x150; original keeps out in eax and idx/result in edx, ours picks eax/ecx; tried param types, int field, temps, store order

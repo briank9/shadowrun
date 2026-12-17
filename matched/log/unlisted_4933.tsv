@@ -1,0 +1,5 @@
+0049a710	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (0049a710_FUN_0049a710.cpp), re-checked
+0049c2a0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (0049c2a0_FUN_0049c2a0.cpp), re-checked
+004b4100	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (004b4100_FUN_004b4100.cpp), re-checked
+004b77e0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (004b77e0_FUN_004b77e0.cpp), re-checked
+004b9490	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 /MD	thiscall Obj::Fn: Sub(0x20,a,b) then return this

@@ -1,0 +1,5 @@
+00ad05a0	100.0	0	0	default	already matched (Havok), checked now
+00ad0600	100.0	0	0	default	already matched (Havok), checked now
+00adca40	100.0	0	1	default	Havok HvDst::Init(src, v): copies word +2 and dword +4 from src, sets +8=v, +0x10=1, returns this
+00b25630	100.0	0	1	default	Havok HvIdList::IndexOf(key): linear 16-bit id search, -1 if absent
+00b32c50	100.0	0	0	default	already matched (gen_clusters), checked now

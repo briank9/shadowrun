@@ -1,0 +1,5 @@
+00a57610	100.0	0	4	default	new: thiscall 2-int setter
+00aa3d90	100.0	0	4	default	new: copy 16-bit field from arg, returns this
+00ab5d00	100.0	0	4	default	new: pointer + count*48
+00abac30	100.0	0	4	default	new: short + two byte stores, returns this
+00acafe0	100.0	0	4	default	new: bool out = (m_1c==0), out pointer join `out ? out : out` fixes register roles

@@ -1,0 +1,5 @@
+005b3170	100.0	0	1	default	pre-existing MATCH, rechecked
+005b4010	100.0	0	1	default	cdecl guard ((b-a)&-4)>4 then 5-arg helper
+005b7740	100.0	0	1	default	pre-existing MATCH, rechecked
+005c3300	100.0	0	1	default	same as 005b4010, other helper
+005ccad0	100.0	0	1	default	pre-existing MATCH, rechecked

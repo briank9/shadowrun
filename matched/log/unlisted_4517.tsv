@@ -1,0 +1,5 @@
+00b58770	100.0	0	1	default	pre-existing MATCH, rechecked
+00b68120	100.0	0	1	default	pre-existing MATCH, rechecked
+00b68160	100.0	0	3	default	Havok: inline-array reset as void member (this+12, size 0, cap 0x80000020); ctor form did not match
+00b73cb3	100.0	0	3	/O1 /Gy	stdcall wrapper DestroyPool(b, c+4); /O1 /Gy gives push [mem]
+00b73cf4	100.0	0	3	/O1 /Gy	same shape as 00b73cb3, other callee

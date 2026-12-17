@@ -1,0 +1,5 @@
+00602c60	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (00602c60_FUN_00602c60.cpp), re-checked
+0060c130	100.0	120	3	/O2 /Gy /EHsc /arch:SSE2 /MD	Elem* e = &arr[i]; return Callee(e->v); 96-byte elements
+00618830	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (00618830_FUN_00618830.cpp), re-checked
+006192f0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (006192f0_FUN_006192f0.cpp), re-checked
+0061b670	100.0	30	2	/O2 /Gy /EHsc /arch:SSE2 /MD	V4::Set stores x,y,z,w in order

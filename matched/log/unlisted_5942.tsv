@@ -1,0 +1,5 @@
+00a611a0	100.0	0	0	default	unchanged: existing file at 100.0% (checked now)
+00a618a0	100.0	0	0	default	unchanged: existing file at 100.0% (checked now)
+00a632d0	100.0	0	0	default	unchanged: existing file at 100.0% (checked now)
+00a639e0	0.0	0	2	default	not matched: returns this after a stdcall call to 0xa626a0 with vptr stores after it; a plain ctor puts the vptr first, placement new adds a null check (cl adds cmp/je); 2 compiles tried, no file
+00a65090	100.0	0	0	default	unchanged: existing file at 100.0% (checked now)

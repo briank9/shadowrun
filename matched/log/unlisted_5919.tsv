@@ -1,0 +1,5 @@
+004b43b0	100.0	0	0	default	existing MATCH file (checked now)
+004b5c00	55.0	420	13	default (static register-convention caller)	PARTIAL: string hash loop (eax seed, edx string); ours 40 bytes vs 39, next-char load/xor order still off; register ABI kept via static + caller
+004b6dc0	100.0	0	0	default	existing MATCH file (checked now)
+004d4e60	100.0	0	0	default	existing MATCH file (checked now)
+004ddc80	100.0	0	0	default	existing MATCH file (checked now)

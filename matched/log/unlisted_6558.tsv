@@ -1,0 +1,5 @@
+0079e110	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (0079e110_FUN_0079e110.cpp), re-checked
+007a46c0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (007a46c0_FUN_007a46c0.cpp), re-checked
+007a6160	4.8	500	8	/O2 /Gy /EHsc /arch:SSE2 /MD	partial 4.8%: original keeps this in eax (mov eax,ecx first), cl keeps this in ecx; struct copy shape OK
+007ac750	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already matched (007ac750_FUN_007ac750.cpp), re-checked
+007acb50	100.0	200	4	/O2 /Gy /EHsc /arch:SSE2 /MD	ternary pointer +0x48 load, store x,y, flag=0

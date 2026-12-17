@@ -1,0 +1,5 @@
+004600b0	100.0	0	0	default	unchanged: existing file at 100.0% (checked now)
+004602a0	100.0	0	4	default	new: thiscall Add(n) total += 40n, returns *this (returning this gives the mov eax,ecx first)
+00461b30	100.0	0	4	default	new: same as 004602a0 on another class
+004662f0	100.0	0	4	default	new: cdecl forwarder o->Bar(c,b) with 3 params (b,c read after pushes)
+00466310	100.0	0	4	default	new: same as 004662f0

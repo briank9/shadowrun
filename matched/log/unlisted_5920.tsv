@@ -1,0 +1,5 @@
+004ddcb0	100.0	0	0	default	existing MATCH file (checked now)
+005120e0	100.0	0	0	default	existing MATCH file (checked now)
+00512380	100.0	90	1	default	IntVec find-index, copy of sister 0088f140 shape, data at +0x10
+00518030	100.0	300	11	default	store s->f4 via int* p = &d->f10 join, d->f1c0 = s
+0052cbb0	100.0	0	0	default	existing MATCH file (checked now)

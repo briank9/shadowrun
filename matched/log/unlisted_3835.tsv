@@ -1,0 +1,5 @@
+009967d0	100.0	0	4	default	new
+00996ae0	100.0	0	4	default	new
+00996e50	100.0	0	4	default	new: bool (x-y)&-8 != 0
+0099aae0	100.0	0	4	default	new: int Clear() zeroes 3 ints, returns 1 (int return gives mov eax,1)
+0099ab70	100.0	0	4	default	new

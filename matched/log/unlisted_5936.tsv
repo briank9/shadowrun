@@ -1,0 +1,5 @@
+00871d30	100.0	90	1	default	ctor: base init, byte zeros at +0xcc/+0xcd, vptr, return this
+00882fc0	100.0	0	0	default	existing MATCH file (checked now)
+008839b0	100.0	90	1	default	copy-assign returning *this: word, dword, dword, byte, float(x87) fields
+008893f0	100.0	0	0	default	existing MATCH file (checked now)
+008b04f0	100.0	0	0	default	existing MATCH file (checked now)

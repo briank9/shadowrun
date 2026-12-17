@@ -1,0 +1,5 @@
+00b6c0e0	100.0	0	0	default	already matched (check.py MATCH)
+00b741df	69.8	0	8	default	partial: stdcall setter; original jumps the failure path to a shared ret; volatile flags helps
+00b742a9	46.5	0	4	default	partial: float variant setter (x87 fld/or/fstp); same shared-ret layout difference
+00b818aa	100.0	0	0	default	already matched (check.py MATCH)
+00b818f1	100.0	0	0	default	already matched (check.py MATCH)

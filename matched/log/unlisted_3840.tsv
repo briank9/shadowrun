@@ -1,0 +1,5 @@
+009c82c0	100.0	0	4	default	new
+009c8300	100.0	0	4	default	new: same shape as 0099aae0
+009c8460	100.0	0	4	default	new
+009c8560	100.0	0	4	default	new
+009d1da0	100.0	0	6	/O1 /Gy	new: stdcall virtual slot 12 called as COM-style call through vptr; needs /O1 /Gy (default flags scored 27.8)

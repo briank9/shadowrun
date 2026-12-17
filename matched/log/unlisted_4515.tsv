@@ -1,0 +1,5 @@
+00adf910	100.0	0	1	default	pre-existing MATCH, rechecked
+00b1dd10	100.0	0	3	default	Havok: old=count; count=old+n; return data+old*64
+00b1e240	100.0	0	1	default	pre-existing MATCH, rechecked
+00b32dd0	100.0	0	2	default	Havok: same as 00b1dd10 with 8-byte elements
+00b35250	100.0	0	1	default	pre-existing MATCH, rechecked

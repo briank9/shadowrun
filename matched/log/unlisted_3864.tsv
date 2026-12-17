@@ -1,0 +1,5 @@
+00bda5d0	100.0	0	4	default	new: same shape as 00acafe0 at +0x10
+00bdcfb0	100.0	0	4	default	new: this + 0x10 + 4*15*n
+00bdcfd0	100.0	0	4	default	new: this + 0x18 + 4*17*n
+00bdeb30	100.0	0	4	/O2 /Gy	new: x87 out->w = a*b, flags /O2 /Gy
+00bdeb40	100.0	0	4	/O2 /Gy	new: same as 00bdeb30 at +0x1c

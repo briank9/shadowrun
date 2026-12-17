@@ -1,0 +1,5 @@
+005b9020	100.0	0	1	default	pre-existing MATCH, rechecked
+005d1a20	100.0	0	1	default	new: IAT stdcall import of this+0x538, returns (r != 0)
+005d3ae0	100.0	0	1	default	new: same shape as 005d1a20 at this+0xa98
+005d9530	100.0	0	1	default	new: (~(word[i]>>15))&1, thiscall 1 arg
+005d9550	100.0	0	1	default	new: (~(word[i]>>14))&1, thiscall 1 arg

@@ -1,0 +1,5 @@
+00a58fc0	100.0	0	0	default	unchanged: existing file at 100.0% (checked now)
+00a5bb90	100.0	0	0	default	unchanged: existing file at 100.0% (checked now)
+00a5e850	100.0	0	4	default	new: Obj(int) ctor, base Data stores s6 first, zero pair as volatile/plain ref forms; vptr store before zeros
+00a5e940	0.0	0	2	default	not matched: 5 vptr stores (0,8,c,10,14) with a tail jmp and no prologue; member-vptr layout gives the stores but adds push esi/prologue and a call; no file
+00a5fd50	100.0	0	0	default	unchanged: existing file at 100.0% (checked now)

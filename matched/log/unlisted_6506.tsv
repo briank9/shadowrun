@@ -1,0 +1,5 @@
+008599a0	100.0	0	0	default	already matched (automatch twin), checked now
+00859a50	100.0	0	0	default	already matched (automatch twin), checked now
+0085add0	0.0	0	2	default	NOT MATCHED: reads 12-byte struct from [esp-0xc] (below the entry esp) before its sub esp; no C++ form found, no file
+0085ae00	0.0	0	2	default	NOT MATCHED: same shape as 0085add0 (calls 0085acd0), no file
+0086c080	100.0	0	0	default	already matched (automatch), checked now

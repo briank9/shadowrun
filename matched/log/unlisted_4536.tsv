@@ -1,0 +1,5 @@
+0047bf40	100.0	0	1	default	two void calls then tail call through global member Run()
+004829b0	100.0	0	0	default	already matched, checked now
+004855f0	100.0	0	0	default	already matched (lower_bound), checked now
+00490620	100.0	0	1	default	Mem_CommitPages(n): VirtualAlloc(0,n,0x3000,4)
+00492c90	71.4	0	4	default	PARTIAL: Split(out,k) writes out[0]=a, out[1]=b+k; original loads out into eax after computing; ours loads out first, many variants tried

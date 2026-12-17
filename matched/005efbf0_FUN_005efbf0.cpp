@@ -1,0 +1,14 @@
+// STATUS: MATCH
+struct S { int m; void F(int n); };
+// FUNCTION: 005efbf0
+void S::F(int n) {
+    int v = m;
+    if (n > 0) {
+        do {
+            if (v <= 0) v = 7;
+            else v = v - 1;
+            n = n - 1;
+        } while (n > 0);
+        m = v;
+    }
+}

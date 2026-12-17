@@ -1,0 +1,5 @@
+00b9c44e	100.0	60	2	/O1 /Gy	struct copy 4 dwords returns this (*this = *src)
+00b9c461	100.0	0	0	default	twin of 00bd9280 (existing file, already MATCH)
+00b9faea	100.0	60	1	/O1 /Gy	stdcall wrapper, address of arg passed to 3-arg stdcall callee
+00bab07e	100.0	90	1	/O1 /Gy	stdcall vcall through holder sub-object, slot 41
+00bab091	100.0	60	1	/O1 /Gy	stdcall vcall through holder sub-object, slot 42

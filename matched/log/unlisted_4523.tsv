@@ -1,0 +1,5 @@
+00bcb2a0	100.0	0	1	default	pre-existing MATCH, rechecked
+00bd9010	100.0	0	4	default	Havok thiscall Set: f0=a+r->w then f4=r (store order matters)
+00bd9990	100.0	0	2	default	Havok: f28=f2c=-1 then dllimport call on this+0xc
+00bdc9a0	100.0	0	2	/O2 /Gy	Havok x87 sum of 4 floats; /O2 /Gy (no SSE2)
+00f01050	100.0	0	1	default	pre-existing MATCH, rechecked

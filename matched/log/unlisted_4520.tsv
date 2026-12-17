@@ -1,0 +1,5 @@
+00b9fa3e	100.0	0	2	/O1 /Gy	stdcall byte store (*pp)[idx] = v; /O1 /Gy
+00ba0b74	100.0	0	3	/O1 /Gy	stdcall Get then clear +8 if non-null; /O1 /Gy
+00ba13fa	100.0	0	2	/O1 /Gy	stdcall bounded global clear g[i]=0 for i<0x40; /O1 /Gy
+00ba2661	100.0	0	1	/O1 /Gy	pre-existing MATCH, rechecked
+00ba3f1c	100.0	0	1	default	stdcall table index g[(x>>2)&3]

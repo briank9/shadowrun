@@ -1,0 +1,5 @@
+00584c90	100.0	60	1	default	hash slot clear: if (e[v&0x1ff].key == v) key = -1, table at +0x804c, 16-byte entries
+00586c40	100.0	0	0	default	existing MATCH file (checked now)
+00589440	100.0	0	0	default	existing MATCH file (checked now)
+0059eb40	100.0	0	0	default	existing MATCH file (checked now)
+005b2d90	100.0	150	7	default	float field compare as double, if (b->v < a->v) form (operand order matters)
