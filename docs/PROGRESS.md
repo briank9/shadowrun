@@ -64,13 +64,13 @@ Recent pace: **2,128 functions/hour** (at this pace the remaining 13,735 would t
 
 ## Who is working on what
 
-_As of 2026-12-17 06:59 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-17 07:01 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
 | briank9 | 260: unlisted_2601, unlisted_2777, unlisted_2867, unlisted_2893, unlisted_2894, unlisted_3143, unlisted_3154, unlisted_3170, unlisted_3171, unlisted_3226, unlisted_3280, unlisted_3281 ... | 1,091 |
 | FiveDollarBagel | - | 746 |
-| Bryman360 | 43: near2_028, near2_029, near2_030, near2_031, near2_032, near2_033, near2_034, near2_035, near2_036, near2_037, near2_038, near2_039 ... | 288 |
+| Bryman360 | 45: near2_028, near2_029, near2_030, near2_031, near2_032, near2_033, near2_034, near2_035, near2_036, near2_037, near2_038, near2_039 ... | 288 |
 | jar311 | 62: small_056, small_057, small_058, small_059, small_060, small_073, small_079, small_080, small_081, small_082, small_083, small_084 ... | 100 |
 | Steve | 57: far_001, far_002, far_003, far_004, far_005, far_006, small2_016, small2_017, small2_018, small2_019, small_066, small_067 ... | 0 |
 | BumJamas2 | 12: near2_001, near2_002, near2_003, near2_004, near2_005, near2_006, near2_007, near2_008, near2_009, near2_010, near2_011, near2_012 | 0 |
