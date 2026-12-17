@@ -1,0 +1,5 @@
+009ba550	100.0	300	4	/O1 /Gy	cursor read + decrement; /O1 gives dec [mem]
+009c7cc0	100.0	300	4	/O1 /Gy	null-checked virtual slot 9 tail jump
+009da380	100.0	300	4	default	two literal vptrs via extern tables, tail call to base
+009da930	100.0	300	4	default	same shape as 009da380
+009daa60	100.0	30	1	default	already matched (recheck)

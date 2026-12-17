@@ -1,0 +1,5 @@
+00a3d460	100.0	30	1	default	already matched (recheck)
+00a3ecc0	100.0	30	1	default	already matched (recheck)
+00a47ba0	100.0	150	5	default	do-while with n guard; loads arr from arg
+00a48040	100.0	150	4	default	loop of thiscall Reset over 0x30 stride
+00a49590	100.0	30	1	default	already matched (recheck)

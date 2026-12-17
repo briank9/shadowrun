@@ -1,0 +1,5 @@
+0071e180	100.0	300	4	default	stdcall forwarder to 65d5d0 (&arg2, arg3): lea takes ecx, original edx
+0071e1a0	100.0	300	4	default	stdcall forwarder to 65d580 (arg2, arg3): register order one step off
+0071e1c0	100.0	300	4	default	stdcall forwarder to 65d660: lea register one step off
+0071e1e0	100.0	300	4	default	stdcall forwarder to 65d610: register order one step off
+0071dee0	100.0	30	1	default	already matched (recheck)

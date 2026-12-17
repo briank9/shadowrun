@@ -1,0 +1,5 @@
+00ba1708	100.0	0	1	/O1 /Gy	existing match
+00ba1835	100.0	0	1	/O1 /Gy	existing matched file (verified now)
+00ba2a82	100.0	0	n/a	/O1 /Gy	new: GetValue with out-ptr; /O1 goto shape (tail merge)
+00ba4b76	100.0	0	n/a	/O1 /Gy	new: COM-style stdcall vcalls chained s3()->s9(), /O1
+00ba4da0	100.0	0	1	/O1 /Gy	existing matched file (verified now)

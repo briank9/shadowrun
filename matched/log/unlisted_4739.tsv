@@ -1,0 +1,5 @@
+00ea8c40	100.0	0	0	-	already matched in another file
+00ea90a0	100.0	0	1	-	StaticInit: g = IAT(); Reg(&obj); family with 00ea92f0, 00ea9330
+00ea92f0	100.0	0	1	-	StaticInit family sister of 00ea90a0
+00ea9330	100.0	0	1	-	StaticInit family sister of 00ea90a0
+00ea9950	100.0	0	0	-	already matched in another file

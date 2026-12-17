@@ -1,0 +1,5 @@
+00751360	100.0	0	0	-	already matched in another file
+00753b60	100.0	0	0	-	already matched in another file
+00760320	100.0	0	2	-	Bitstream::WriteBitsWithCtx twin; unused 3rd arg, callee 0062ebd0 is a 1-arg thiscall
+00781950	100.0	0	0	-	already matched in another file
+00786b10	100.0	0	1	-	Mask4::Xor: four word xors, *p re-read each time

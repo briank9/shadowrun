@@ -1,0 +1,5 @@
+00883520	100.0	0	n/a	default	new: struct init returns this (mov eax,ecx first)
+008840d0	100.0	0	1	default	existing matched file (verified now)
+0088f4e0	100.0	0	n/a	default	new: two thiscalls, second on this+0xc (Sub at +4 with pad)
+00892980	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	existing matched file (verified now)
+0089b370	100.0	0	1	default	existing matched file (verified now)

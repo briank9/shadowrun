@@ -1,0 +1,5 @@
+00413560	100.0	0	0	default	already matched
+00413790	100.0	0	0	default	already matched
+00429f00	100.0	600	6	default	thiscall Go(a1,out): *out = Helper(m0,a1); copied the matched 00429d20 body into the file so the register convention matches
+0042ded0	100.0	0	0	default	already matched
+0042df10	100.0	0	0	default	already matched

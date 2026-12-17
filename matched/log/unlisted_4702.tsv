@@ -1,0 +1,5 @@
+00946da0	100.0	0	0	-	already matched in another file
+00946df0	100.0	0	0	-	already matched in another file
+00952b90	100.0	0	5	-	Obj8::Kind: 0 / 1 / 2 by a and b != 0
+009766e0	100.0	0	1	-	Ctx9::Get: local out-param passed to stdcall Pool9(a,b,&r), returns r
+0097d510	100.0	0	4	-	thiscall forwarder: volatile-free copy of arg into local, WriteBits9(&t,2)

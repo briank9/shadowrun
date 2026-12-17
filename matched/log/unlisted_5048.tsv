@@ -1,0 +1,5 @@
+00acafb0	100.0	0	n/a	/O2 /Gy	new: Vec4 copy to dst (Havok, /O2 /Gy, x87)
+00ad0f40	100.0	0	n/a	default	new: Havok array-like init returning this
+00af2670	100.0	0	1	default	existing matched file (verified now)
+00af3010	100.0	0	1	default	existing matched file (verified now)
+00af4c30	100.0	0	1	default	existing matched file (verified now)

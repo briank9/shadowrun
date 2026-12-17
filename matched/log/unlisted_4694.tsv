@@ -1,0 +1,5 @@
+00654ee0	100.0	0	4	-	bool-style test: if (!done) { if (a==b) return 1; } return 0
+00656970	100.0	0	0	-	already matched in another file
+00662910	100.0	0	1	-	Rec223::Reset returns this; byte/dword/byte/byte stores
+00663400	100.0	0	40	-	other agent file (gen_clusters I29) now at 100; my own attempts stuck at 91.3 (out ptr in edx not eax, cdecl)
+00667a40	100.0	0	0	-	already matched in another file

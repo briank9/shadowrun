@@ -1,0 +1,5 @@
+00a4ecf0	100.0	60	2	default	this-returning setter
+00a4ffe0	100.0	60	2	default	3 vtable-constant stores
+00a51ea0	100.0	60	2	default	array store at idx field
+00a827f0	100.0	60	2	default	conditional tail jmp to same-object member
+00a86500	28.6	240	6	default	vptr literal 0xfce6cc in original; zero byte kept in cl (xor cl,cl) not reproduced

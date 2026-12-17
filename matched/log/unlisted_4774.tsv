@@ -1,0 +1,5 @@
+00b1e3d0	100.0	30	0	/O2 /Gy /EHsc /arch:SSE2 /MD	ALREADY MATCHED (existing file 00b1e3d0_Havok_FUN_00b1e3d0.cpp, hkInplaceArray ctor), verified
+00b1e3f0	100.0	30	0	/O2 /Gy /EHsc /arch:SSE2 /MD	ALREADY MATCHED (existing file 00b1e3f0_Havok_FUN_00b1e3f0.cpp), verified
+00b1ecd0	100.0	120	4	/O2 /Gy /EHsc /arch:SSE2 /MD	static helper + same-file caller gives eax/ecx register args (ushort a,c and stack s): ((a-c)>>31)+((s-c)>>31)
+00b254f0	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 /MD	IntPair::Diff thiscall: ((b-o->a)|(o->b-a))&0x80008000
+00b25610	100.0	90	2	/O2 /Gy /EHsc /arch:SSE2 /MD	hU16Array::removeAt thiscall: m_data[i]=m_data[--m_size]

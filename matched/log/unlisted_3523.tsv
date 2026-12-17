@@ -1,0 +1,5 @@
+00a06600	100.0	0	1	-	vptr store then tail-jump of this+12 member call
+00a06c00	0.0	0	3	/O1 /Gy	Wwise vcall "call dword ptr [eax]" (ecx=obj, cdecl); cl emits call eax/mov edx: best template 57.1 (/O1 /Gy), no file kept
+00a0df50	0.0	0	3	/O1 /Gy	Wwise vcall "call dword ptr [eax]" (ecx=obj, cdecl); cl emits call eax/mov edx: best template 57.1 (/O1 /Gy), no file kept
+00a0e940	0.0	0	3	/O1 /Gy	Wwise vcall "call dword ptr [eax]" (ecx=obj, cdecl); cl emits call eax/mov edx: best template 57.1 (/O1 /Gy), no file kept
+00a10b80	0.0	0	3	/O1 /Gy	Wwise vcall "call dword ptr [eax]" (ecx=obj, cdecl); cl emits call eax/mov edx: best template 57.1 (/O1 /Gy), no file kept

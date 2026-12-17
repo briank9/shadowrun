@@ -1,0 +1,5 @@
+0063ce00	100.0	0	0	default	already matched
+0065a1b0	100.0	150	2	default	cdecl out->m0 = a - *b; out->m4 = 0
+00663c50	70.8	900	14	default	partial: out->m0 = c + *b; original loads c into ecx and b into edx, ours loads *b first (tried order, ref, temps, /O1, /O2 /Oy-)
+0066b8d0	100.0	120	2	default	thiscall bool: m0==m8 && m4==mc
+00680c50	100.0	0	0	default	already matched

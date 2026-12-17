@@ -1,0 +1,5 @@
+009f5460	0.0	0	3	/O1 /Gy	Wwise vcall "call dword ptr [eax]" (ecx=obj, cdecl); cl emits call eax/mov edx: best template 57.1 (/O1 /Gy), no file kept
+009f6350	0.0	0	3	/O1 /Gy	Wwise vcall "call dword ptr [eax]" (ecx=obj, cdecl); cl emits call eax/mov edx: best template 57.1 (/O1 /Gy), no file kept
+009f6ae0	0.0	0	3	/O1 /Gy	Wwise vcall "call dword ptr [eax]" (ecx=obj, cdecl); cl emits call eax/mov edx: best template 57.1 (/O1 /Gy), no file kept
+009f7b50	0.0	0	3	/O1 /Gy	Wwise vcall "call dword ptr [eax]" (ecx=obj, cdecl); cl emits call eax/mov edx: best template 57.1 (/O1 /Gy), no file kept
+00a065e0	0.0	0	3	/O1 /Gy	Wwise vcall "call dword ptr [eax]" (ecx=obj, cdecl); cl emits call eax/mov edx: best template 57.1 (/O1 /Gy), no file kept

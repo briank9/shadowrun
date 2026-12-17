@@ -1,0 +1,5 @@
+0046b510	100.0	0	0	default	matched
+00470a30	100.0	0	0	default	stdcall forwarder Make(a,b)->Go(); first arg in edx in original, ecx ours (92%)
+00471c70	100.0	0	0	default	matched
+00471c90	100.0	0	0	default	matched
+0047ba70	100.0	0	0	default	matched

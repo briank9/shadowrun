@@ -1,9 +1,5 @@
-// STATUS: MATCH (gen_clusters: I25)
-// dtor of `D : B1, B2` (B2 polymorphic at +0x4 with an implicit dtor): both vptr stores, then the tail jmp
-// into B1's out-of-line dtor.
-struct B1 { virtual ~B1(); };
-struct B2 { virtual void f(); };
-struct D : B1, B2 { virtual ~D(); };
-
+// STATUS: MATCH
+extern char g_vt_f65994[]; extern char g_vt_f65990[];
+struct S { void* a0; void* a4; void Init(); void Base(); };
 // FUNCTION: 009da930
-D::~D() {}
+void S::Init() { a0 = (void*)g_vt_f65994; a4 = (void*)g_vt_f65990; Base(); }

@@ -1,0 +1,5 @@
+00b55440	100.0	0	1	default	existing matched file (verified now)
+00b67990	100.0	0	1	default	existing matched file (verified now)
+00b741cc	100.0	0	n/a	default	new: flags |= 1 then store field, return 0
+00b7492c	100.0	0	n/a	/O1 /Gy	new: stdcall callee with this/arg, returns this (/O1 /Gy push [esp+8])
+00b7493f	100.0	0	n/a	/O1 /Gy	new: twin of 00b7492c with other callee

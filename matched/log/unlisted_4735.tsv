@@ -1,0 +1,5 @@
+00baefb2	100.0	0	2	/O1 /Gy	return Cal9(a,0,b)==0 with stdcall callee; /O1 gives inc + push [mem]
+00bd5ed0	100.0	0	0	-	already matched in another file
+00bd8de0	100.0	0	0	-	already matched in another file
+00bd92f0	100.0	0	2	-	bool-return: p==0 or flags<0 gives 0; (int)flags<0 form
+00bdaef0	100.0	0	1	-	thiscall data[a+2*n+2]=v

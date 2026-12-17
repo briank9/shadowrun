@@ -1,0 +1,5 @@
+00ab1720	100.0	0	0	default	already matched
+00ab3420	100.0	150	2	default	thiscall: ma8 == 6 || ma8 == 7 ? m1c0 : 0 (field at 0x1c0)
+00ab3440	100.0	90	1	default	same as 00ab3420
+00ab5d10	100.0	150	3	default	thiscall (m1c+3 & -4) + a + m1c*48 (pads to 0x1c)
+00ab5f60	100.0	0	0	default	already matched

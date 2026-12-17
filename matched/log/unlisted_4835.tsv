@@ -1,0 +1,5 @@
+00bc5f50	100.0	0	0	default	matched
+00bcebf0	100.0	0	0	default	matched
+00bcecd0	100.0	0	0	default	matched
+00bcf6d0	0.0	0	0	default	bogus table entry: starts mid-function (loop test inside a larger routine), no file
+00bd60d0	100.0	0	0	default	matched

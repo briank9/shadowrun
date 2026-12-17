@@ -1,0 +1,5 @@
+005b8a20	100.0	60	2	default	*out += end - begin
+005b8a40	100.0	60	2	default	*p += 4*n
+005b8e20	100.0	60	2	default	twin of 005b8a20
+005b8e40	100.0	60	2	default	twin of 005b8a40
+005bb240	100.0	30	1	default	already matched (recheck)

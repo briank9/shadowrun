@@ -1,0 +1,5 @@
+0046f390	100.0	0	1	default	existing matched file (verified now)
+00471120	100.0	0	1	default	existing matched file (verified now)
+0047cc30	100.0	0	n/a	/O2 /Gy	new: Vec4 copy to dst, Tn join on dst (/O2 /Gy)
+0047ce60	100.0	0	n/a	/O2 /Gy	new: twin of 0047cc30
+00482890	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	existing matched file (verified now)

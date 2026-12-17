@@ -1,0 +1,5 @@
+00a4c9e0	100.0	0	1	default	existing matched file (verified now)
+00a4cb70	100.0	0	1	default	existing matched file (verified now)
+00a4cc60	100.0	0	n/a	default	new: hkBool test via int field, g1 form (int flags)
+00a4e020	100.0	0	n/a	default	new: cdecl forwarder to Havok IAT call with 0,0 args
+00a50a40	100.0	0	n/a	default	new: thiscall forwarder, this->p then arg into cdecl helper

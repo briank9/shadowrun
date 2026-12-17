@@ -1,8 +1,10 @@
-// STATUS: MATCH (gen_clusters: I28)
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
-// /O1 `X* X::F(int a) { G(this, a); return this; }` (stdcall G).
-void __stdcall G(void* p, int a);
-struct X { X* F(int a); };
+struct Obj7fb52 { Obj7fb52* Run(int a); };
+void __stdcall Helper7fb52(Obj7fb52* self, int a);
 
 // FUNCTION: 00b7fb52
-X* X::F(int a) { G(this, a); return this; }
+Obj7fb52* Obj7fb52::Run(int a) {
+  Helper7fb52(this, a);
+  return this;
+}

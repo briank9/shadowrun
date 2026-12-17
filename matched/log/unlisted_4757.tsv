@@ -1,0 +1,5 @@
+0093d240	100.0	0	0	default	already matched
+00946bd0	100.0	0	0	default	already matched
+00946c10	100.0	0	0	default	already matched
+009742a0	100.0	0	0	default	already matched
+0097cb90	100.0	240	4	default	thiscall void Reset(): zero fields + double 0 at +0x10; returns this (void form gave 22 bytes)

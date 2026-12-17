@@ -1,0 +1,5 @@
+00a610b0	87.5	900	8	default	partial: stdcall-like out bool = a->m4 < b->m4 (cdecl); original keeps a in eax and loads out into eax last, ours loads out into ecx first; flags /O1 and types tried
+00a63ab0	100.0	120	2	default	thiscall: (a & 0x7fffffff) >> (32 - m30)
+00a65890	37.0	900	9	/O2 /Gy	partial: x87 float Set(x): m14=x; m2c=m10+x; m3c=x+m10; ours spills x+m10 to a temp, original reuses st0 (SSE2 flags gave 0%)
+00a688f0	100.0	0	0	Havok	already matched
+00a6cb00	100.0	0	0	Havok	already matched

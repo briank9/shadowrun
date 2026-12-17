@@ -1,0 +1,5 @@
+008b0550	100.0	0	1	default	existing matched file (verified now)
+008b6810	100.0	0	1	default	existing matched file (verified now)
+008bc5b0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	existing matched file (verified now)
+008c29a0	100.0	0	n/a	default	new: cdecl wrapper Obj* Use(a,b) calling GetObj then Method
+008c29c0	100.0	0	n/a	default	new: twin of 008c29a0

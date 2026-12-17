@@ -1,0 +1,5 @@
+00aac7f0	100.0	30	1	default	already matched (recheck)
+00ab3a60	100.0	240	4	default	bool arg, byte store with xor eax zero words
+00abbd30	100.0	30	1	default	already matched (recheck)
+00abe220	100.0	240	4	default	ctor-like setter returning this, vptr literal via extern
+00aca620	100.0	30	1	default	already matched (recheck)

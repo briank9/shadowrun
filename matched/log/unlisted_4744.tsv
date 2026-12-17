@@ -1,0 +1,5 @@
+00402ee0	100.0	0	0	default	already matched
+00409400	100.0	0	0	default	already matched
+0040f870	100.0	150	2	default	thiscall bool: q->m2c != 0 && q->m18 > 0 (unsigned)
+00413100	100.0	0	0	default	already matched
+00413330	100.0	0	0	default	already matched

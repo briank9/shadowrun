@@ -1,0 +1,5 @@
+005ac270	100.0	0	1	default	existing matched file (verified now)
+005e9ed0	8.6	0	n/a	default	PARTIAL 8.6: 4-bool bit-pack, original keeps this in eax and value in ecx
+00602c80	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	existing matched file (verified now)
+00634db0	100.0	0	1	default	existing matched file (verified now)
+00636f40	100.0	0	1	default	existing matched file (verified now)

@@ -1,0 +1,5 @@
+00436eb0	100.0	0	1	default	existing matched file (verified now)
+004637f0	100.0	0	n/a	default	new: copy first word then member Load(p+1) at +4, returns this
+00466cb0	100.0	0	n/a	default	new: path-root check, combined || form (/O2)
+004671f0	100.0	0	1	default	existing matched file (verified now)
+0046b4e0	100.0	0	1	default	existing matched file (verified now)

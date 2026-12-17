@@ -1,0 +1,8 @@
+// FLAGS: /O2 /Gy
+// STATUS: MATCH
+// FUNCTION: 0047cc30
+struct Vec4 {
+    float x, y, z, w;
+    void CopyTo(Vec4* d);
+};
+void Vec4::CopyTo(Vec4* d) { Vec4* q = d ? d : d; q->x = x; q->y = y; q->z = z; q->w = w; }

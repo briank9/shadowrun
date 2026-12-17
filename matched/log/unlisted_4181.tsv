@@ -1,0 +1,5 @@
+00b9c5aa	100.0	0	0	default	already matched
+00b9d40d	100.0	0	0	default	already matched
+00ba181e	100.0	240	6	/O1 /Gy	stdcall *out = s->m4; return 0 (default flags gave 83%)
+00ba29f4	100.0	240	6	/O1 /Gy	stdcall *a=1; *b=1; return 1 (default flags gave 14%)
+00ba3228	100.0	120	2	default	Wrap with dllimport call push imm, same shape as 00bd63a0

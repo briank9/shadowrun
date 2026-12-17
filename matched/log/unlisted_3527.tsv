@@ -1,0 +1,5 @@
+00aca480	100.0	60	2	default	16-bit and byte stores
+00b2a540	100.0	60	2	default	lea base+idx*8 (Ix at +2)
+00b2a550	100.0	60	2	default	lea base+idx*8 (Ix at +4)
+00b35230	100.0	120	4	/O2 /Gy /EHsc	x87 fstp store, no SSE2
+00b4b6f0	100.0	60	2	default	p->v*48

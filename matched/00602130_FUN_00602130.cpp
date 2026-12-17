@@ -1,6 +1,5 @@
-// STATUS: MATCH (gen_clusters: I74)
-// `X& Set(float v) { x = v; return *this; }` (float parameter -> movss).
-struct X { float x; X& Set(float v); };
-
+// STATUS: MATCH
+// float setter returning this (thiscall, 1 float arg)
+struct FSet { float v; FSet* Set(float x); };
 // FUNCTION: 00602130
-X& X::Set(float v) { x = v; return *this; }
+FSet* FSet::Set(float x) { v = x; return this; }
