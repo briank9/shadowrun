@@ -1,0 +1,20 @@
+004c9de0	100.0	0	0	default	already MATCH intrusive list push front
+004e5600	100.0	0	0	default	already MATCH stdcall *out=-1 return 0
+004f5e40	100.0	0	0	default	already MATCH byte table store
+0051d8e0	100.0	0	0	default	already MATCH vcall slot 0x1c8 (8,1)
+0051da40	100.0	0	0	default	already MATCH vcall slot 0x1c8 (4,0)
+00520053	0.0	15	0	-	skip: mid-instruction tail of 00520000 (pop edi/esi/ebx; ret 8)
+0052a660	100.0	0	0	default	already MATCH store dword at +0x80
+005311f0	100.0	0	0	default	already MATCH stdcall vcall slot 0xa4
+00531480	86.7	480	10	default	volatile store then slot load; ecx/jmp ecx vs original edx
+00551420	100.0	0	0	default	already MATCH copy +0x24/+0x28 to +0x2c/+0x30
+005c45f0	100.0	0	0	default	already MATCH *out = global
+005c4660	100.0	0	0	default	already MATCH handle copy at +0x22c
+005c4670	100.0	0	0	default	already MATCH handle copy at +0x230
+005d1a90	100.0	0	0	default	already MATCH clear +0x1a0 and byte +0x559
+005f7800	100.0	0	0	default	already MATCH set field +0xc if different
+005f7810	100.0	0	0	default	already MATCH set field +0x24 if different
+0062eb10	100.0	0	0	default	already MATCH WriteBits(value, 2)
+0062eb20	100.0	0	0	default	already MATCH WriteBits(value, 3)
+0062eb30	100.0	0	0	default	already MATCH WriteBits(value, 4)
+0062eb40	100.0	0	0	default	already MATCH WriteBits(value, 5)
