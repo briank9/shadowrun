@@ -74,7 +74,7 @@ _As of 2026-12-17 21:56 UTC (updated with every claim, renew and batch commit; a
 | jar311 | 5: small_137, small_138, small_139, small_140, small_141 | 157 |
 | Steve | 46: far_001, far_002, far_003, far_004, far_005, far_006, unlisted_1004, unlisted_1023, unlisted_1050, unlisted_1058, unlisted_1087, unlisted_1192 ... | 11 |
 | BumJamas2 | 7: near2_006, near2_007, near2_008, near2_009, near2_010, near2_011, near2_012 | 5 |
-| briank10 | 6: wwise_034, wwise_035, wwise_036, wwise_037, wwise_038, wwise_039 | 0 |
+| briank10 | 9: wwise_034, wwise_035, wwise_036, wwise_037, wwise_038, wwise_039, wwise_040, wwise_041, wwise_042 | 0 |
 
 ## Latest matches
 
