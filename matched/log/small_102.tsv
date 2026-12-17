@@ -1,0 +1,20 @@
+0062eb50	100.0	1	1	default	stdcall WriteBits(value, 6)
+0062eb60	100.0	1	1	default	stdcall WriteBits(value, 7)
+0062eb70	100.0	1	1	default	stdcall WriteBits(value, 8)
+0062ebb0	100.0	1	1	default	stdcall WriteBits(value, 12)
+0062ebd0	100.0	1	1	default	stdcall WriteBits(value, 14)
+0062ebf0	100.0	1	1	default	stdcall WriteBits(value, 16)
+0062ecf0	100.0	1	1	default	stdcall WriteBits64(value, 0x20)
+0062ed00	100.0	1	1	default	stdcall WriteBits64(value, 0x3f)
+00633cf0	100.0	1	1	default	~(dword +0x464 >> 9) & 1
+0063aca0	100.0	1	1	default	thiscall KeyPairs_Register(a, 1)
+0063acb0	100.0	1	1	default	stdcall KeyPairs_Register(a, 0)
+0063b270	100.0	1	1	default	ClearByte on member at +0x10, return this
+00641a80	100.0	1	1	default	*(this+0xe28)+0xd0
+0064dfb0	100.0	1	1	default	global = 0 then drain list
+006691c0	100.0	1	1	default	hi += 2; lo -= 2
+0066a5d0	100.0	1	1	default	dword +0x8080 = 0; byte +0x807c = 0
+006797d0	100.0	1	1	default	global table indexed by byte +0xbc
+0068b8d3	0.0	1	0	-	catch funclet: [ebp-0x74] and global, no ret; skip
+006a4cf0	100.0	1	1	default	vcall slot 0xdc (5, 0)
+0070c520	100.0	1	1	default	dllimport free(this+0x198)

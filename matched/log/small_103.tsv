@@ -1,0 +1,17 @@
+00731410	100.0	6	1	default	thiscall, calls bad_alloc_ctor(0, 0x3a)
+0074a1b0	100.0	6	1	default	thiscall, data[index] = 0
+00750970	100.0	6	1	default	thiscall, return -obj[0x4f4/4]
+00750980	100.0	6	1	default	thiscall, return -obj[0x4f0/4]
+00760480	100.0	6	1	default	thiscall, +9/-9 at 0x20/0x18
+00760520	100.0	6	1	default	thiscall, +1/-1 at 0x20/0x18
+00767ae0	100.0	6	1	default	returns Handle by value (user copy ctor)
+0077b9f0	100.0	50	3	default	cdecl switch case 0/1/default each return 0
+00800e40	100.0	6	1	default	thiscall, r=1 or field_24 if field_40
+00816660	100.0	6	1	default	thiscall, r=4 or field_34 if field_5c==0
+008320e0	100.0	6	1	default	stdcall, bytes at +0x48/+0x49
+008da490	100.0	6	1	default	vcall slot 0xdc (this, 4, 0)
+00902940	100.0	6	1	default	thiscall, double timestamp from global+0x30
+00902950	100.0	6	1	default	thiscall, same timestamp store at +0x138
+0098921c	0.0	8	0	default	skip: hand-written CRT cookie check (cmp ecx; jne; rep ret; jmp __report_gsfailure)
+00b895db	100.0	6	1	default	thiscall, store arg at +0xe8, return 0
+00b8bef3	100.0	6	1	default	thiscall, store mode if value <= 2

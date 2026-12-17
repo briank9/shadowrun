@@ -1,0 +1,20 @@
+﻿00ba1c86	100.0	120	2	/O1 /Gy	thiscall: push *this, stack arg in eax; real static noinline callee in-file
+00ba4712	100.0	1	1	default	confirmed store global, xor eax, ret 4
+00ba4d16	100.0	20	1	default	int r=(int)p; if(p) r=p->field_8; return r (no xor on null)
+00ba4d43	100.0	1	1	default	confirmed (byte&1)<<9
+00ba4d51	14.3	200	6	default	mov al/not al/movzx not reproduced; /O2 and /O1 and LTCG all movzx then not al
+00bad09d	100.0	1	1	default	confirmed or [p+0x60],0x400
+00bad715	100.0	1	1	default	confirmed or [p+0x60],0x1000
+00bad74d	100.0	1	1	default	confirmed or [p+0x60],0x4000
+00bb7593	100.0	70	2	/O1 /Gy	edi arg from real callee body in-file; /Oy- adds an ebp frame
+00427970	100.0	1	1	default	confirmed *arg=1, xor eax, ret 0xc
+0042e9e0	100.0	1	1	default	confirmed clear global, xor eax, ret 8
+00449e04	0.0	1	0	-	catch bytes inside matched parent; skip
+0044eba0	100.0	1	1	default	confirmed *arg=1, xor eax, ret 8
+0045cbf0	100.0	1	1	default	confirmed vcall then cdecl
+00463a27	0.0	1	0	-	catch bytes inside matched parent; skip
+00463dc8	0.0	1	0	-	catch bytes inside matched parent; skip
+0046f3b0	100.0	1	1	default	confirmed lea ecx,[esi+4]; call; return this
+004a1430	100.0	1	1	default	confirmed index jl then load
+004af800	100.0	1	1	default	confirmed null test then field
+004b24c0	100.0	1	1	default	confirmed null je else jmp
