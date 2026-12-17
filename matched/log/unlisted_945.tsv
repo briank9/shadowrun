@@ -1,0 +1,5 @@
+00711f90	100.0	0	1	default	automatch: template fieldaddr
+00711fb0	100.0	0	1	default	automatch: template getter
+00712000	100.0	0	1	default	automatch: twin of 00a68ac0
+00712010	100.0	0	1	default	automatch: twin of 009aaca0
+00712020	100.0	0	1	default	automatch: template getter

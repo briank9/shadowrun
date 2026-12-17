@@ -1,0 +1,5 @@
+005b8e10	100.0	0	1	default	automatch: template memberjmp
+005bb900	100.0	0	1	default	automatch: template getter
+005bd8f0	100.0	0	1	default	automatch: template stores
+005be520	100.0	0	2	/O1 /Gy /EHsc /arch:SSE2	automatch: template vforward
+005be530	100.0	0	2	/O1 /Gy /EHsc /arch:SSE2	automatch: template vforward

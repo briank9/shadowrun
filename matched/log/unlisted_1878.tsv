@@ -1,0 +1,5 @@
+005b8c10	100.0	0	1	default	automatch: template getteradd
+005b8ee0	100.0	0	1	default	automatch: template getteradd
+005bb460	100.0	0	1	default	automatch: template fieldaddr
+005bb470	100.0	0	1	default	automatch: template getter
+005bbb50	100.0	0	1	default	automatch: template stores

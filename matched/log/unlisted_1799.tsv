@@ -1,0 +1,5 @@
+00b974ed	100.0	0	1	default	automatch: template bswap
+00b974f3	100.0	0	1	default	automatch: template bswap
+00b9766e	100.0	0	4	/O1 /Gy /EHsc /arch:SSE2	automatch: template stores
+00b99909	100.0	0	1	default	automatch: template bswap
+00b9acf7	100.0	0	1	default	automatch: twin of 00b88d8e

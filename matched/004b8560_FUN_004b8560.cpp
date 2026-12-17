@@ -1,0 +1,4 @@
+// STATUS: MATCH (automatch: twin of 00680cf0)
+// FUN_004b8560
+// FUNCTION: 004b8560
+bool __stdcall FUN_004b8560(int) { return true; }

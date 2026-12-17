@@ -1,0 +1,11 @@
+// STATUS: MATCH (automatch: template getteradd)
+struct S {
+    char* f_0;
+    char* FUN_005b8c50();
+};
+
+// FUNCTION: 005b8c50
+char* S::FUN_005b8c50()
+{
+    return f_0 + 0xc;
+}

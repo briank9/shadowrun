@@ -1,0 +1,12 @@
+// STATUS: MATCH (automatch: template getter)
+struct S {
+    char pad_0[0x44];
+    int f_44;
+    int FUN_0067a5e0();
+};
+
+// FUNCTION: 0067a5e0
+int S::FUN_0067a5e0()
+{
+    return f_44;
+}

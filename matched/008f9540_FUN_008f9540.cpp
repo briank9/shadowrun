@@ -1,0 +1,3 @@
+// STATUS: MATCH (automatch: twin of 00b8cb54)
+// FUNCTION: 008f9540
+void FUN_008f9540() {}

@@ -1,0 +1,6 @@
+// STATUS: MATCH (automatch: twin of 00530930)
+struct Obj_ReadFirst {
+    unsigned int FUN_008dba90();
+};
+// FUNCTION: 008dba90
+unsigned int Obj_ReadFirst::FUN_008dba90() { return *(unsigned int*)this; }

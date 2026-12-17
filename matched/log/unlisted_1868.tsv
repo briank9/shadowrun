@@ -1,0 +1,5 @@
+0058c360	100.0	0	1	default	automatch: template fieldaddr
+0058c370	100.0	0	1	default	automatch: template fieldaddr
+0058c380	100.0	0	1	default	automatch: template fieldaddr
+0058c390	100.0	0	1	default	automatch: twin of 0059c380
+0058c3a0	100.0	0	1	default	automatch: template getter

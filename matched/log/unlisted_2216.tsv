@@ -1,0 +1,5 @@
+005d1a00	100.0	0	1	default	automatch: template memberjmp
+005d1a10	100.0	0	1	default	automatch: template memberjmp
+005d6250	100.0	0	1	default	automatch: twin of 005d5250
+005d6670	100.0	0	1	default	automatch: template retargadd
+005d6680	100.0	0	1	default	automatch: template retargadd

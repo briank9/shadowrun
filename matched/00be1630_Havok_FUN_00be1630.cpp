@@ -1,0 +1,5 @@
+// STATUS: MATCH (automatch: twin of 00ab68b0)
+// sr::StrangleModel::vf11
+struct S_007dfe60 { int vf11(); };
+// FUNCTION: 00be1630
+int S_007dfe60::vf11() { return 3; }

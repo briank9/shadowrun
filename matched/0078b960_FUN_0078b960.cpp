@@ -1,0 +1,4 @@
+// STATUS: MATCH (automatch: twin of 006ac2e0)
+// FUN_0078b960
+// FUNCTION: 0078b960
+bool FUN_0078b960() { return true; }

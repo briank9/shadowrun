@@ -1,0 +1,5 @@
+00a85200	100.0	0	1	default	automatch: template fieldaddr
+00a86480	100.0	0	1	default	automatch: template getter
+00a882b0	100.0	0	1	default	automatch: template fieldaddr
+00a882c0	100.0	0	1	default	automatch: twin of 004899b0
+00a89630	100.0	0	1	default	automatch: twin of 00a50040

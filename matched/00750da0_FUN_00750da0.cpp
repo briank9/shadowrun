@@ -1,0 +1,6 @@
+// STATUS: MATCH (automatch: twin of 004ee170)
+struct NoOp_Stub_Obj {
+    NoOp_Stub_Obj* FUN_00750da0();
+};
+// FUNCTION: 00750da0
+NoOp_Stub_Obj* NoOp_Stub_Obj::FUN_00750da0() { return this; }

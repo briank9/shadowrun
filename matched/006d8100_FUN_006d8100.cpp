@@ -1,0 +1,3 @@
+// STATUS: MATCH (automatch: twin of 00407a00)
+// FUNCTION: 006d8100
+void __stdcall FUN_006d8100(int a) {}

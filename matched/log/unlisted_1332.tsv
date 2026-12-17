@@ -1,0 +1,5 @@
+00800210	100.0	0	2	/O1 /Gy /EHsc /arch:SSE2	automatch: template vforward
+00800220	100.0	0	2	/O1 /Gy /EHsc /arch:SSE2	automatch: template vforward
+00800cb0	100.0	0	1	default	automatch: twin of 004a1fb0
+00800cc0	100.0	0	1	default	automatch: twin of 004a1fb0
+00800cd0	100.0	0	2	/O1 /Gy /EHsc /arch:SSE2	automatch: template vforward

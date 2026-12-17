@@ -1,0 +1,5 @@
+005be5a0	100.0	0	2	/O1 /Gy /EHsc /arch:SSE2	automatch: template vforward
+005be5b0	100.0	0	2	/O1 /Gy /EHsc /arch:SSE2	automatch: template vforward
+005be900	100.0	0	1	default	automatch: template stores
+005ce4b0	100.0	0	1	default	automatch: template stores
+005ce4c0	100.0	0	1	default	automatch: template stores

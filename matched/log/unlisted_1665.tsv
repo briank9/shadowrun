@@ -1,0 +1,5 @@
+007a6e20	100.0	0	1	default	automatch: template getteradd
+007a6e60	100.0	0	1	default	automatch: template retconst
+007a7dc0	100.0	0	1	default	automatch: template getteradd
+007a9a60	100.0	0	1	default	automatch: template stores
+007aa080	100.0	0	1	default	automatch: template retconst

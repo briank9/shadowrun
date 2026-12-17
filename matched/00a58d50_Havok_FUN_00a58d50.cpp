@@ -1,0 +1,11 @@
+// STATUS: MATCH (automatch: template getter)
+struct S {
+    char f_0;
+    int Havok_FUN_00a58d50();
+};
+
+// FUNCTION: 00a58d50
+int S::Havok_FUN_00a58d50()
+{
+    return f_0;
+}

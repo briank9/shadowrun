@@ -1,0 +1,5 @@
+// STATUS: MATCH (automatch: twin of 00ac8b30)
+// Elemental::ScrollFramePrimitive::vf1C
+struct S_00575ed0 { char* vf1C(); };
+// FUNCTION: 0060b7b0
+char* S_00575ed0::vf1C() { return (char*)this + 0x180; }

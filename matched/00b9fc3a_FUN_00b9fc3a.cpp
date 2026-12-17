@@ -1,0 +1,13 @@
+// STATUS: MATCH (automatch: template bswap)
+#include <stdlib.h>
+struct S {
+    char pad_0[0x4];
+    unsigned int f_4;
+    unsigned int FUN_00b9fc3a();
+};
+
+// FUNCTION: 00b9fc3a
+unsigned int S::FUN_00b9fc3a()
+{
+    return _byteswap_ulong(f_4);
+}

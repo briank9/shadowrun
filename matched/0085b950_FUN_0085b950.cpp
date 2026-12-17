@@ -1,0 +1,5 @@
+// STATUS: MATCH (automatch: twin of 004a1fb0)
+// FUNCTION: 0085b950
+int FUN_0085b950(int a) {
+  return a;
+}

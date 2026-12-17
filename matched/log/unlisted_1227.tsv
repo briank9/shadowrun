@@ -1,0 +1,5 @@
+005bb390	100.0	0	2	/O1 /Gy /EHsc /arch:SSE2	automatch: template vforward
+005bb3a0	100.0	0	2	/O1 /Gy /EHsc /arch:SSE2	automatch: template vforward
+005bb3b0	100.0	0	2	/O1 /Gy /EHsc /arch:SSE2	automatch: template vforward
+005bb430	100.0	0	1	default	automatch: template getter
+005bb4a0	100.0	0	1	default	automatch: twin of 004a1fb0

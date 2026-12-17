@@ -1,0 +1,5 @@
+00497ac0	100.0	0	1	default	automatch: template getteradd
+00497b00	100.0	0	1	default	automatch: template memberjmp
+00497d10	100.0	0	1	default	automatch: template retargadd
+00497db0	100.0	0	1	default	automatch: template retargadd
+0049abc0	100.0	0	1	default	automatch: twin of 00be1500

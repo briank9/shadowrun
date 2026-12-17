@@ -1,0 +1,5 @@
+004f6120	100.0	0	1	default	automatch: template getteradd
+004f6160	100.0	0	1	default	automatch: template retconst
+004f6450	100.0	0	1	default	automatch: template getteradd
+00504a20	100.0	0	1	default	automatch: twin of 00b80e1d
+00504e00	100.0	0	1	default	automatch: template retconst

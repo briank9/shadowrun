@@ -1,0 +1,5 @@
+009bc0a0	100.0	0	1	default	automatch: template getteradd
+009bc0b0	100.0	0	1	default	automatch: template copyfield
+009be2a0	100.0	0	1	default	automatch: twin of 00662ca0
+009be2b0	100.0	0	1	default	automatch: template fieldaddr
+009be2c0	100.0	0	1	default	automatch: template getter
