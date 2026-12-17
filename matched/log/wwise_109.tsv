@@ -1,0 +1,5 @@
+009c5010	100.0	44	1	/O2 /Gy	Bitset_ResetWithSize cl 13.10
+009c8370	100.0	44	1	/O2 /Gy	Pool_PopNode cl 13.10
+009c8d40	100.0	44	1	/O2 /Gy	Obj_ScalarDtorA cl 13.10
+009d7430	100.0	44	1	/O2 /Gy	Obj_ScalarDelete cl 13.10
+009db330	100.0	44	1	/O2 /Gy	Wrap_DestructAndFree2 cl 13.10
