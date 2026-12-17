@@ -1,45 +1,45 @@
 # Matching progress
 
-_Updated 2026-12-17 18:05 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-17 18:17 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 63,450 | 71,469 | `██████████████████░░` 88.78% |
-| **Code bytes** | 4,802,005 | 8,337,827 | `████████████░░░░░░░░` 57.59% |
+| **Functions** | 63,614 | 71,469 | `██████████████████░░` 89.01% |
+| **Code bytes** | 4,810,837 | 8,337,827 | `████████████░░░░░░░░` 57.70% |
 | Close (90-99.9%) | 412 | | |
 
 ## Over time
 
-![history](history.svg?v=63450)
+![history](history.svg?v=63614)
 
-Recent pace: **1,566 functions/hour** (at this pace the remaining 8,019 would take ~0 days).
+Recent pace: **1,558 functions/hour** (at this pace the remaining 7,855 would take ~0 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=63450)
+![by function size](sizes.svg?v=63614)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 21,163 | 21,393 | `███████████████` 98.9% |
-| 16-63 | 26,356 | 28,155 | `██████████████░` 93.6% |
+| 16-63 | 26,519 | 28,155 | `██████████████░` 94.2% |
 | 64-127 | 7,808 | 9,991 | `████████████░░░` 78.2% |
-| 128-511 | 6,653 | 9,061 | `███████████░░░░` 73.4% |
+| 128-511 | 6,654 | 9,061 | `███████████░░░░` 73.4% |
 | 512-2047 | 1,404 | 2,480 | `████████░░░░░░░` 56.6% |
 | 2048+ | 66 | 389 | `███░░░░░░░░░░░░` 17.0% |
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=63450)
+![top contributors](top_contributors.svg?v=63614)
 
 
 ## By game area (largest 25, by name prefix)
 
 | area | done | total | |
 |---|---:|---:|---|
-| `unnamed (FUN_...)` | 25,463 | 26,741 | `██████████████░` 95.2% |
+| `unnamed (FUN_...)` | 25,464 | 26,741 | `██████████████░` 95.2% |
 | `Havok` | 5,845 | 7,343 | `████████████░░░` 79.6% |
 | `StaticInit` | 7,283 | 7,289 | `███████████████` 99.9% |
-| `Wwise` | 2,431 | 4,262 | `█████████░░░░░░` 57.0% |
+| `Wwise` | 2,589 | 4,262 | `█████████░░░░░░` 60.7% |
 | `Obj` | 1,389 | 1,510 | `██████████████░` 92.0% |
 | `std::bad_alloc` | 1,297 | 1,380 | `██████████████░` 94.0% |
 | `Wrap` | 923 | 971 | `██████████████░` 95.1% |
@@ -64,7 +64,7 @@ Recent pace: **1,566 functions/hour** (at this pace the remaining 8,019 would ta
 
 ## Who is working on what
 
-_As of 2026-12-17 23:16 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-17 23:18 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
@@ -80,18 +80,18 @@ _As of 2026-12-17 23:16 UTC (updated with every claim, renew and batch commit; a
 
 | address | function | bytes |
 |---|---|---:|
-| [00bb8502](../matched/00bb8502_Zlib_deflate_slow.cpp) | `FUN_00bb8502` | 883 |
-| [00bb8256](../matched/00bb8256_Zlib_deflate_fast.cpp) | `FUN_00bb8256` | 684 |
-| [00bb8135](../matched/00bb8135_Zlib_deflate_stored.cpp) | `FUN_00bb8135` | 289 |
-| [00bb88e2](../matched/00bb88e2_Zlib_deflateParams.cpp) | `FUN_00bb88e2` | 165 |
-| [00990360](../matched/00990360_Wwise_AkPool_AllocNode.cpp) | `Wwise::AkPool_AllocNode` | 52 |
-| [009db8b0](../matched/009db8b0_Wwise_FUN_009db8b0.cpp) | `Wwise_FUN_009db8b0` | 51 |
-| [009db1a0](../matched/009db1a0_Wwise_FUN_009db1a0.cpp) | `Wwise_FUN_009db1a0` | 51 |
-| [009d1210](../matched/009d1210_Wwise_Init_SetTableGlobals.cpp) | `Wwise::Init_SetTableGlobals` | 51 |
-| [009c9260](../matched/009c9260_Wwise_Audio_StopMatchingId.cpp) | `Wwise::Audio_StopMatchingId` | 51 |
-| [009e17b0](../matched/009e17b0_Wwise_FUN_009e17b0.cpp) | `Wwise_FUN_009e17b0` | 51 |
-| [009dc200](../matched/009dc200_Wwise_w_DeleteCriticalSection.cpp) | `Wwise::w_DeleteCriticalSection` | 51 |
-| [0098f070](../matched/0098f070_Wwise_Alloc_AkMemMalloc.cpp) | `Wwise::Alloc_AkMemMalloc` | 52 |
-| [009a87b0](../matched/009a87b0_Wwise_Obj_ClearListEntryAndFlag.cpp) | `Wwise::Obj_ClearListEntryAndFlag` | 50 |
-| [009a8b80](../matched/009a8b80_Wwise_Vec_ClearWithCallback.cpp) | `Wwise::Vec_ClearWithCallback` | 50 |
-| [009aa9a0](../matched/009aa9a0_Wwise_Array_ContainsDword.cpp) | `Wwise::Array_ContainsDword` | 50 |
+| [00bba299](../matched/00bba299_Zlib__tr_tally.cpp) | `FUN_00bba299` | 151 |
+| [0098b4b0](../matched/0098b4b0_Wwise_Msg_BuildTagAndSend.cpp) | `Wwise::Msg_BuildTagAndSend` | 56 |
+| [00997ff0](../matched/00997ff0_Wwise_FUN_00997ff0.cpp) | `Wwise_FUN_00997ff0` | 56 |
+| [009a9700](../matched/009a9700_Wwise_CritSection_EnterLeave.cpp) | `Wwise::CritSection_EnterLeave` | 56 |
+| [0099c230](../matched/0099c230_Wwise_FUN_0099c230.cpp) | `Wwise_FUN_0099c230` | 56 |
+| [009a87f0](../matched/009a87f0_Wwise_Pair_AssignFromPtr.cpp) | `Wwise::Pair_AssignFromPtr` | 56 |
+| [009a7f30](../matched/009a7f30_Wwise_CritSecTrack_Insert.cpp) | `Wwise::CritSecTrack_Insert` | 56 |
+| [009a8980](../matched/009a8980_Wwise_Handle_ReleaseIfFlagged.cpp) | `Wwise::Handle_ReleaseIfFlagged` | 56 |
+| [0098faf0](../matched/0098faf0_Wwise_Lock_WriteWordAndCall.cpp) | `Wwise::Lock_WriteWordAndCall` | 56 |
+| [009aa780](../matched/009aa780_Wwise_HashTable_InsertLocked.cpp) | `Wwise::HashTable_InsertLocked` | 56 |
+| [009c0720](../matched/009c0720_Entries_NotifyType3Args.cpp) | `Wwise::Entries_NotifyType3Args` | 55 |
+| [009c06e0](../matched/009c06e0_Entries_NotifyType2Args.cpp) | `Wwise::Entries_NotifyType2Args` | 55 |
+| [0098b470](../matched/0098b470_SetSwitch.cpp) | `AK::SoundEngine::SetSwitch` | 56 |
+| [009dbb80](../matched/009dbb80_Counter_IncrementSignal.cpp) | `Wwise::Counter_IncrementSignal` | 55 |
+| [009d6160](../matched/009d6160_Obj_ResetFlagFields.cpp) | `Wwise::Obj_ResetFlagFields` | 55 |
