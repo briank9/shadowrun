@@ -1591,3 +1591,14 @@ stack alloc, `G(a, N)` forwarders, vector size/capacity, derived ctors, refcount
   store - so Havok float setters need `// FLAGS: /O2 /Gy /EHsc` (no SSE2).
 - Havok's stack allocator rounds with (n + 16) & ~15.
 - Wwise keeps differing from cl 14 in scheduling (hidden-pointer load order, inc, call [eax], select registers).
+Round 4 (F01-F40, 471 more): critical-section/Interlocked members, stdcall virtual forwarders, Havok quickSort,
+XUI factories, hkArray expandBy/removeAt/pushBack, StaticInit, message ctors, std::_Destroy_range, pair<WS,T>
+ctors, string-function forwarders. Lessons:
+- Wwise dec/inc (`dec [mem]`) vs cl 14 /O2 sub/add 1: only /Os-type flags give dec and they bring other /O1 shapes.
+  Wwise erase/remove families (F12, F36-F38) are blocked on this.
+- A cdecl wrapper passing all args in order but with `call` (no tail jmp): make the last two dwords one __int64.
+- A dead x87 store before an overwrite survives only with _ReadWriteBarrier() between them, no /arch:SSE2.
+- `mov eax,1; push eax` hoisted above a null test in placement new = a 4-byte flag struct passed by value
+  (hkFinishLoadedObjectFlag).
+- 3-arg std::_Destroy_range stays out of line only when the element dtor has its real inline body.
+- An iterator step storing into both this and an out pointer = `It Next() { p = p->next; return *this; }`.

@@ -1,0 +1,11 @@
+// STATUS: MATCH (gen_clusters: F31)
+// two-int ctor, ctor-body stores in asm order (+0x4 = y, +0x8 = x).
+struct S {
+    char pad_0[0x4];
+    int f_4;
+    int f_8;
+    S(int x, int y);
+};
+
+// FUNCTION: 00653b00
+S::S(int x, int y) { f_4 = y; f_8 = x; }

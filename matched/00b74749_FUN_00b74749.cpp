@@ -1,0 +1,5 @@
+// STATUS: MATCH (gen_clusters: F39)
+// FLAGS: /O1 /Gy
+// stdcall stub: *pp = NULL; return S_OK (/O1: `and dword ptr [eax],0`).
+// FUNCTION: 00b74749
+long __stdcall F_00b74749(void** pp) { *pp = 0; return 0; }

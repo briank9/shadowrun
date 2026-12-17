@@ -1,0 +1,6 @@
+// STATUS: MATCH (gen_clusters: F26)
+// cdecl forwarder to the CRT import _vsnwprintf_s, arguments reordered / constants added.
+extern "C" __declspec(dllimport) int __cdecl _vsnwprintf_s(wchar_t*, unsigned int, unsigned int, const wchar_t*, char*);
+
+// FUNCTION: 0048e600
+int F_0048e600(wchar_t* a1, unsigned int a2, const wchar_t* a3, char* a4) { return _vsnwprintf_s(a1, 0x100, a2, a3, a4); }
