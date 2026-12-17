@@ -1,4 +1,5 @@
-// STATUS: 94.2% only the normalize multiplies differ: commutative xmm role swap for the y/z *inv products (ours keeps the product in the inv register)
+// STATUS: 98.3% improved from 94.2% by J_(-d.z) (two-definition join on the z negation). Left: y/z negation subss order, y*inv dest role (inv vs y), x cvtpd2ps/cvtps2pd order. J_ on all three negations fixes y role + subss order but flips x role (96.7%); J_ on y,z only matches the whole normalize but computes y negation before x (92.5%).
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 static __forceinline unsigned Sec(unsigned k, unsigned v) { return (~k & v) | (~v & k); }
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -119,7 +120,7 @@ void Resurrection::vf30(const Vec3* a, const Vec3* b)
         float s = o->IsAlt() ? own->f9c : own->f98;
         if (s != 0.0f) {
             Vec3 v;
-            v.x = -d.x; v.y = -d.y; v.z = -d.z;
+            v.x = -d.x; v.y = -d.y; v.z = J_(-d.z);
             float sq = v.x * v.x + v.y * v.y + v.z * v.z;
             float len = (float)sqrt(sq);
             float inv = (float)(1.0 / len);

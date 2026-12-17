@@ -1,4 +1,5 @@
-// STATUS: 95.1% local stack offsets differ in aligned game-start frame
+// STATUS: 99.1% only spill slots of session/this/list/world differ (orig asc: session,value,this,list,world)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 extern void* g_heap;                                     // 0x11e86d8
 struct StrBuf {
@@ -44,10 +45,9 @@ struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_handleTable[];                       // 0x11e8cf0
 struct Hnd {
   unsigned h;
-  __forceinline Obj* Get() const {
+  __forceinline Obj* Get(volatile HandleEntry& e) const {
     volatile HandleEntry* q = &g_handleTable[h & 0xffff];
     Obj* o = q->obj; unsigned t = q->tag;
-    volatile HandleEntry e;
     e.obj = o; unsigned hh = h; e.tag = t;
     unsigned __int64 a = e.tag; unsigned __int64 b = hh;
     if (a == b) return e.obj;
@@ -64,7 +64,8 @@ extern void* g_ctx; // 0x1959e3c
 Obj378* IO_ConstructStreamAndCall(Key*, ErrorLog*, int, void*); // 0x46e420
 
 struct Lock { void Flush(); }; // 0x5f3800
-struct Handle { int id; Handle(int); }; // 0x4e8df0
+struct Handle { int id; Handle() {} Handle(int); }; // 0x4e8df0
+inline void* operator new(unsigned int, void* p) { return p; }
 struct Class { bool IsA(Class* cls); }; // 0x488ca0
 extern Class* g_class; // 0x1957a30
 struct Entity {
@@ -89,6 +90,7 @@ struct Iter {
     void Init(); // 0x480c70
     Entity* Next(); // 0x480de0
     void Advance(); // 0x480d20
+    Iter() {}
     Iter(int* c) : cache(c), pos(0) { Init(); }
 };
 struct Config { char pad[0x8c]; int phase; float time; };
@@ -160,37 +162,47 @@ struct srGameType : gaia::gaiaGameType {
     virtual void vf25();
 };
 
+struct L2 { Handle value; L2() {} };
+struct L0 { int i; int team; L0() {} };
+struct Locals {
+    Key resource;                 // 0x24
+    union { HandleEntry e; int count; };  // 0x2c
+    Iter it;                      // 0x34
+    Locals() {}
+};
+
 // FUNCTION: 0075a5b0
 void srGameType::vf25()
 {
+    L0 K; Locals L; L2 M;
     fe2 = false;
     if (f68) {
-        Iter it(&g_entityMgr->cache);
+        new (&L.it) Iter(&g_entityMgr->cache);
         __declspec(align(64)) Entity* e;
-        while ((e = it.Next()) != 0) {
-            it.Advance();
+        while ((e = L.it.Next()) != 0) {
+            L.it.Advance();
             if (e->cls->IsA(g_class) && e->f128)
-                { Handle value(0); e->Reset(value); }
+                { new (&M.value) Handle(0); e->Reset(M.value); }
         }
     }
     lock->Flush();
     fc6 = false;
-    Key resource = key;
-    Key overrideKey = hdl.Get()->key;
+    L.resource = key;
+    Key overrideKey = hdl.Get((volatile HandleEntry&)L.e)->key;
     if (overrideKey != g_defaultKey)
-        resource = overrideKey;
-    if (resource != g_defaultKey) {
+        L.resource = overrideKey;
+    if (L.resource != g_defaultKey) {
         if (g_resource)
             g_resource->Release();
         ErrorLog log;
-        f378 = IO_ConstructStreamAndCall(&resource, &log, 4, g_ctx);
+        f378 = IO_ConstructStreamAndCall(&L.resource, &log, 4, g_ctx);
         if (log.count)
             f378 = 0;
     }
     gaia::gaiaGameType::vf25();
     if (g_game.state == 7) {
         Config* cfg = g_game.GetSub();
-        SetClientPhase(cfg->phase, cfg->time, 0, 0);
+        SetClientPhase(J_(cfg->phase), cfg->time, 0, 0);
     }
     Id128 id = GetId();
     LogChannel* ch = g_gameCh;
@@ -210,11 +222,11 @@ void srGameType::vf25()
     if (!world->info) return;
     Session* session = g_session;
     if (!session) return;
-    for (int team = 0; team < 2; ++team) {
-        List* list = GetTeam(team)->GetList();
-        int count = list->Count();
-        for (int i = 0; i < count; ++i) {
-            Player* player = list->Get(i);
+    for (K.team = 0; K.team < 2; ++K.team) {
+        List* list = GetTeam(K.team)->GetList();
+        L.count = list->Count();
+        for (K.i = 0; K.i < L.count; ++K.i) {
+            Player* player = list->Get(K.i);
             LogChannel* pc = g_playerCh;
             if (!pc) {
                 LogLock();

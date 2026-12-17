@@ -1,5 +1,6 @@
-// STATUS: 94.2% this/q ebx-ebp register swap across the whole function; code otherwise identical
+// STATUS: MATCH
 struct Obj;
+template<class T> inline T J_(T x){ return x ? x : x; }
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
@@ -29,6 +30,18 @@ __forceinline Obj* ResolvePre(HandleEntry* p, unsigned h) {
   return 0;
 }
 
+__forceinline Obj* ResolveS1(HandleEntry* p, unsigned h) {
+  HandleEntry* q = p;
+  Obj* o = q->obj; unsigned t = *(volatile unsigned*)&q->tag;
+  HandleEntry e;
+  e.obj = o;
+  unsigned hh = h;
+  *(volatile unsigned*)&e.tag = t;
+  unsigned __int64 a = *(volatile unsigned*)&e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return *(Obj* volatile*)&e.obj;
+  return 0;
+}
 struct Tree { bool IsAncestorOf(void* n); };        // 0x488ca0
 struct SubRef { Obj* Resolve(); };                  // 0x71ea70
 extern void* g_rootNode;                            // 0x1959d38
@@ -96,7 +109,7 @@ struct OrderFormsrEvent {
 
 // FUNCTION: 007fbef0
 void OrderFormsrEvent::vf0C(Form* f, bool b) {
-  Obj* target = ResolveMid(&g_HandleTable[handle & 0xffff], handle);
+  Obj* target = ResolveS1(&g_HandleTable[handle & 0xffff], handle);
   int i = 0;
   f81 = false;
   f80 = false;
@@ -108,7 +121,7 @@ void OrderFormsrEvent::vf0C(Form* f, bool b) {
   for (; i < 4; i++) {
     Slot* s = g_players->GetSlot(Idx(i));
     if (s) {
-      count++;
+      { int& cc = count; cc++; }
       Obj* q = g_players->Query(Idx(i));
       if (q && target == q) {
         matched = q;
