@@ -1,0 +1,3 @@
+005610c0	0.0	0	0	-	not attempted: sister only 61%
+007084a0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	Array<V4>::operator= copy of 007a4960 sister, FUNCTION address changed; exact
+0072ac40	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	Array<V4>::operator= copy of 007a4960 sister, FUNCTION address changed; exact
