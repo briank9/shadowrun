@@ -1,6 +1,8 @@
-// STATUS: 94.6% then-path g71 store scheduled before the wide169 cmp and its zero-store tail-merged into the else block
+// STATUS: MATCH
 #include <math.h>
 #pragma intrinsic(fabs)
+#include <intrin.h>
+#pragma intrinsic(_ReadWriteBarrier)
 
 extern int g_1279888;
 extern int g_1279884;
@@ -78,8 +80,8 @@ void Display::UpdateAspectFlags(unsigned w, unsigned h, bool p)
     g_193da74 = f3c;
     if (r > 1.5f) {
         g_10fcebf = true;
-        if (!(fabsf(r - 1.7777777777777777) <= 0.1) || (g_193da71 = true, !wide169))
-            g_193da71 = false;
+        g_193da71 = (fabsf(r - 1.7777777777777777) <= 0.1) && wide169;
+        _ReadWriteBarrier();
     } else {
         g_10fcebf = false;
         g_193da71 = false;

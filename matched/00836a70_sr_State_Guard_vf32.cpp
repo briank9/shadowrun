@@ -1,4 +1,6 @@
-// STATUS: 94.7% only the last null test differs: original `mov ecx,[eax]; test ecx,ecx`, ours `cmp dword [eax],0`
+// STATUS: 99.5% last null test: barrier gives `mov eax,[eax]; test eax,eax`, original uses ecx (ours reuses s's register)
+#include <intrin.h>
+#pragma intrinsic(_ReadWriteBarrier)
 struct Unit;
 struct HandleEntry { Unit* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -137,8 +139,9 @@ bool State_Guard::vf32() {
     }
     if (f64 > 0.0f && a->time > f84) {
       Sub1D0* s = a->Get1D0();
-      void* v = (void*)s->f0;
-      if (v == 0)
+      unsigned v = s->f0;
+      _ReadWriteBarrier();
+      if (!v)
         UpdateBounds();
     }
   }
