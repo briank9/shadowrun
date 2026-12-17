@@ -1,0 +1,18 @@
+00731800	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+00989825	0.0	0	0	-	table boundary: not in src/Shadowrun_exe_functions.tsv (check.py refuses); it is the __finally funclet of __onexit 00989789 (165 bytes); no file
+00ba1d4d	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+00ba42de	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+00ba72a7	44.4	0	9	/O1 /Gy /Oy- /GS-, /Od /Gy, /Os /Oy- /Gy, /O2 /Oy- /Gy /GS-	not matched: best 44.4 kept, file unchanged. Original is push ebp; mov ebp,esp; pop ebp; jmp (frame + tail jmp); default and /O1 /Oy- give bare 5-byte jmp; /Od and /Os /Oy- give frame + call + ret (70%, 15%)
+004025b0	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+0040fc20	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+00410280	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+00410290	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+00417d50	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+0042f620	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+0045c780	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+00484c30	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+004a3850	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+004a9a60	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+004ab420	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+004af570	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
+004cd880	100.0	0	1	default	already MATCH; verified with check.py this session, no edits
