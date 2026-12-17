@@ -1,4 +1,4 @@
-// STATUS: 16.4% HUD item list and details, stack slots and SSE2 scheduling differ
+// STATUS: 19.5% HUD item list and details; frame 8 bytes too big (scale slot lowest), zero reg ebx vs edi at entry, SSE2 roles
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();             // 00466680
@@ -60,8 +60,8 @@ struct Arguments : Vector<Value> {
             Value* limit = last;
             for (Value* v = first; v != limit; ++v) v->~Value();
             Mem_FreeOrRelease(first, g_heap);
-            first = 0; last = 0; end = 0;
         }
+        first = 0; last = 0; end = 0;
     }
 };
 WS Text_ExpandTimeTokens(const WS&, Arguments*, void*);            // 00588f90
@@ -71,7 +71,7 @@ struct Vec2 {
     Vec2() {}
     Vec2(float a, float b) : x(a), y(b) {}
     Vec2 operator+(const Vec2& v) const { return Vec2(x + v.x, y + v.y); }
-    Vec2 operator*(const Vec2& v) const { Vec2 tmp = *this; tmp.x *= v.x; tmp.y *= v.y; return tmp; }
+    Vec2 operator*(const Vec2& v) const { Vec2 tmp = *this; tmp.x *= v.x; tmp.y *= v.y; return Vec2(tmp.x, tmp.y); }
     Vec2& operator+=(const Vec2& v) { x += v.x; y += v.y; return *this; }
     Vec2& operator=(const Vec2& v) { x = v.x; y = v.y; return *this; }
 };
@@ -107,7 +107,7 @@ struct Sprites {
     Sprite **first, **last, **end;
     int pad[2];
     struct Iterator {
-        Sprites* volatile owner;
+        Sprites* owner;
         Sprite **node, **end;
         Iterator() : node(0), end(0) {}
         void operator=(const Iterator& rhs) {
@@ -211,11 +211,11 @@ struct HUDBuy {
     Vec2 iconStep, pad5f8, row1, row2, row3, pad618;
     Sprites icons, otherIcons, inactive, active, purchased, selectedPurchased;
     Vec2 hitOffset, hitExtent;
-    void FUN_0092cf20(float, float, Labels*, Player*, int, int);
+    void FUN_0092cf20(Vec2, Labels*, Player*, int, int);
 };
 
 // FUNCTION: 0092cf20
-void HUDBuy::FUN_0092cf20(float x, float y, Labels* labels, Player* player, int, int) {
+void HUDBuy::FUN_0092cf20(Vec2 at, Labels* labels, Player* player, int, int) {
     int count = items.Size();
     if (selected < 0) selected = count - 1;
     if (selected >= count) selected = 0;
@@ -223,8 +223,7 @@ void HUDBuy::FUN_0092cf20(float x, float y, Labels* labels, Player* player, int,
     scale = factor;
     Vec2 origin;
     game->Layout(offset, horizontal, vertical, origin, scale);
-    origin.x = x + origin.x;
-    origin.y = y + origin.y;
+    origin += at;
     Sprites::Iterator cursor;
     cursor = background.Begin();
     while (cursor.node != cursor.end) {
@@ -335,9 +334,10 @@ void HUDBuy::FUN_0092cf20(float x, float y, Labels* labels, Player* player, int,
                     color = i == selected ? highlight : normal;
                 }
                 WS cost;
+                WS name;
                 Vec2 left = row + nameOffset * scale;
                 Vec2 right = row + priceOffset * scale;
-                WS name = items[i].name;
+                name = items[i].name;
                 if (items[i].locked)
                     cost.Set(game->locked.Text());
                 else
@@ -376,6 +376,7 @@ void HUDBuy::FUN_0092cf20(float x, float y, Labels* labels, Player* player, int,
     detail += origin;
     cursor = details.Begin();
     cursor.Draw(detail, scale, game, 1, 1);
+    Sprites::Iterator cur;
     Vec2 icon = iconOffset * scale;
     icon += detail;
     Sprite* sprite = game->Lookup(items[selected].id);
@@ -441,11 +442,11 @@ void HUDBuy::FUN_0092cf20(float x, float y, Labels* labels, Player* player, int,
         } else {
             for (int j = 0; j < value; ++j) {
                 if (standard) {
-                    cursor = icons.Begin();
-                    cursor.Draw(pos, scale, game, 1, 1);
+                    cur = icons.Begin();
+                    cur.Draw(pos, scale, game, 1, 1);
                 } else {
-                    cursor = otherIcons.Begin();
-                    cursor.Draw(pos, scale, game, 1, 1);
+                    cur = otherIcons.Begin();
+                    cur.Draw(pos, scale, game, 1, 1);
                 }
                 pos += iconStep * scale;
             }

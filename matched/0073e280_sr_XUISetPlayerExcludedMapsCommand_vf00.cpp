@@ -1,4 +1,5 @@
-// STATUS: 98.8% only the register for the users[idx]+8 Moniker source differs (edx vs original esi), same as sister 0073e380
+// STATUS: MATCH
+template<class T> __forceinline T J_(T x){ return x ? x : x; }
 void __cdecl Network_EnterLock();          // 0x631550
 void __cdecl Network_CheckLockHoldTime();  // 0x631560
 
@@ -51,12 +52,13 @@ struct XUISetPlayerExcludedMapsCommand : XUICommand {
 void XUISetPlayerExcludedMapsCommand::vf00()
 {
     const unsigned* pi = &player;
-    if (player < 4 && g_users[*pi] != 0) {
+    if (player < 4 && g_users[J_(*pi)] != 0) {
         CacheEntry* e = g_cache.GetOrCreate(pi);
-        e->excludedMaps = size; e->excludedSet = 1;
+        e->excludedMaps = J_(size); e->excludedSet = 1;
         LockGuard lock;
         unsigned idx = *pi;
-        Moniker m(&g_users[idx]->m);
+        User* u = g_users[idx];
+        Moniker m(&u->m);
         if (g_session.state == 7) {
             if (g_session.HasUser(&m)) {
                 GameUser* gu = g_session.CastUser(&m);

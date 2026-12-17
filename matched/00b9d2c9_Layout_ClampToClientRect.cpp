@@ -1,4 +1,4 @@
-// STATUS: 98.8% only the x87 fadd operand order pos/v in the two clamp tests differs (canonicalised; forms, refs, Fi, temps all same)
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
 struct RECT { long left, top, right, bottom; };
 extern "C" __declspec(dllimport) int __stdcall GetClientRect(void* hWnd, RECT* rc);
@@ -38,37 +38,35 @@ void TextEdit::PlacePopup()
     RECT rc;
     GetClientRect(hWnd, &rc);
     int y;
-    int hParent;
-    XuiElementGetParent(hPopup, &hParent);
+    struct { int hParent; int e; } L;
+    XuiElementGetParent(hPopup, &L.hParent);
     M44 mat;
-    if (hParent)
-        XuiElementGetFullXForm(hParent, &mat);
+    if (L.hParent)
+        XuiElementGetFullXForm(L.hParent, &mat);
     else
         XuiElementGetFullXForm(hObj, &mat);
-    V3 pos;
-    pos.z = pos.y = pos.x = 0.0f;
-    D3DXVec3TransformCoord(&pos, &pos, &mat);
-    float w, h;
-    XuiElementGetBounds(hPopup, &w, &h);
+    struct { float w; V3 pos; float h; } F;
+    F.pos.z = F.pos.y = F.pos.x = 0.0f;
+    D3DXVec3TransformCoord(&F.pos, &F.pos, &mat);
+    XuiElementGetBounds(hPopup, &F.w, &F.h);
     V3 v;
     {
-        int x;
-        if (!GetCharPos(caret, &x, &y))
+        if (!GetCharPos(caret, &L.e, &y))
             return;
-        v.x = (float)x;
+        v.x = (float)L.e;
         v.y = lineHeight + y;
         v.z = 0.0f;
     }
-    if (hParent) {
-        for (int e = hObj; e != hParent; XuiElementGetParent(e, &e)) {
+    if (L.hParent) {
+        for (L.e = hObj; L.e != L.hParent; XuiElementGetParent(L.e, &L.e)) {
             M44 m2;
-            XuiElementGetXForm(e, &m2);
+            XuiElementGetXForm(L.e, &m2);
             D3DXVec3TransformCoord(&v, &v, &m2);
         }
     }
-    if ((int)(v.y + pos.y + h) > rc.bottom)
-        v.y = (float)rc.bottom - h - pos.y;
-    if ((int)(v.x + pos.x + w) > rc.right)
-        v.x = (float)rc.right - w - pos.x;
+    if ((int)(*(volatile float*)&F.pos.y + v.y + F.h) > rc.bottom)
+        v.y = (float)rc.bottom - F.h - F.pos.y;
+    if ((int)(*(volatile float*)&F.pos.x + v.x + F.w) > rc.right)
+        v.x = (float)rc.right - F.w - F.pos.x;
     XuiElementSetPosition(hPopup, &v);
 }

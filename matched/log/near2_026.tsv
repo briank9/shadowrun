@@ -1,0 +1,3 @@
+0073e280	100.0	150	15	default	improved from 98.8%: User* u = g_users[idx] local (src in esi) + J_ on the g_users[J_(*pi)] test index and on e->excludedMaps = J_(size) (pair, sink) restores lea eax/ecx
+00b9d2c9	100.0	120	16	/O1 /Oy- /Gy	improved from 98.8%: *(volatile float*)&pos.y/x as first fadd operand fixes x87 fld order (turns off /O1 stack packing); slots restored by one shared int e (x + loop var), struct {hParent; e} and struct {float w; V3 pos; float h;}
+00496eb0	100.0	70	10	default	improved from 98.8%: Owner() as `Inner* const& r = *owner; return r;` (owner deref eax,eax) + scalar join in the WS copy ctor InterlockedIncrement((long*)J_((unsigned)Rc())) to restore later temps (pair, sink); pointer-typed J_ was a no-op

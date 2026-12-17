@@ -1,4 +1,5 @@
-// STATUS: 98.8% only the post-loop reload order of esi(nd)/edi(n) is swapped
+// STATUS: MATCH
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // Game custom Array<E>::Resize for a 0x18-byte element with an out-of-line ctor/dtor and a node-ref member.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
@@ -30,7 +31,7 @@ template<class T> struct Array {
                 while (c) { --c; nd[c] = data[c]; }
                 delete[] data;
             }
-            data = nd;
+            data = J_(nd);
         } else {
             delete[] data;
             data = 0;

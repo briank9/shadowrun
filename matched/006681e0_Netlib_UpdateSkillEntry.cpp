@@ -1,4 +1,4 @@
-// STATUS: 99.1% ebx and edi swapped for submit log and stats view
+// STATUS: MATCH
 struct CS { void Enter(); void Leave(); };
 CS* GetCS();
 struct LogCfg { char pad[0x20c]; int level; };
@@ -73,6 +73,7 @@ struct StatisticsWriter {
 
 unsigned __stdcall WriteStats(void*, unsigned __int64, unsigned, View*, void*);
 
+template<class T> inline T Tn(T x) { return x ? x : x; }
 // FUNCTION: 006681e0
 void StatisticsWriter::UpdateSkillEntry() {
     if (!enabled) return;
@@ -102,12 +103,22 @@ void StatisticsWriter::UpdateSkillEntry() {
         user = entry.user;
         count = 1;
         view = entry.view;
+        LogObj* p = Tn(g_submit);
         view.properties = properties;
         properties[0] = entry.properties[0];
         properties[1] = entry.properties[1];
         properties[2] = entry.properties[2];
         properties[3] = entry.properties[3];
-        LAZYLOG(g_submit, 1, "skill")
+        if (!p) {
+            GetCS()->Enter();
+            p = g_submit;
+            if (!p) {
+                static LogObj log(1, "skill");
+                p = &log;
+                g_submit = p;
+            }
+            GetCS()->Leave();
+        }
         int minimum = p->cfg->level;
         if (p->level >= minimum)
             Log_FormatMessage(p, "Skill> Submitting result of %d for user ID%0x on team %d to Live",
