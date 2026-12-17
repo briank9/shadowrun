@@ -1,0 +1,5 @@
+009c0590	100.0	0	0	default	already matched in matched/009c0590_Wwise_FUN_009c0590.cpp (verified MATCH)
+009c57e0	100.0	0	0	1310:/O2 /Gy	Wwise function matched with cl 13.10
+009b4980	95.8	0	0	1310:/O2 /Gy	Wwise Map::Get partial 95.8% (ecx vs esi reg swap on m_pEnd)
+009c1520	0.0	0	0	1310:/O2 /Gy	Wwise _Pow_int(x,2) x87 loop spill diff (max 50%), no file
+009c1550	0.0	0	0	1310:/O2 /Gy	Wwise _Pow_int(x,3) x87 loop spill diff (max 50%), no file
