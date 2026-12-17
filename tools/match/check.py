@@ -49,8 +49,8 @@ def parse(src):
 
 RTM_VCVARS = os.environ.get('SR_VCVARS_RTM', r'C:\vc8rtm\vcvars_rtm.bat')
 # `// COMPILER: 1310` = VS .NET 2003 (cl 13.10): the exe's Rich header lists 133+ objects built with Utc1310_CPP
-# (prebuilt third-party libs, e.g. Wwise). Our VM has the free Visual C++ Toolkit 2003 (13.10.3052).
-VC71_VCVARS = os.environ.get('SR_VCVARS_1310', r'C:\Program Files (x86)\Microsoft Visual C++ Toolkit 2003\vcvars32.bat')
+# (prebuilt third-party libs, e.g. Wwise). VM: Visual C++ Toolkit 2003 extracted at build 13.10.3077, the exact build in the exe.
+VC71_VCVARS = os.environ.get('SR_VCVARS_1310', r'C:\Program Files (x86)\Microsoft Visual C++ Toolkit 2003 (3077)\vcvars32.bat')
 
 def compiler_of(src):
     for l in open(src, errors='replace'):
