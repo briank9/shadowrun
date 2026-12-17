@@ -1,0 +1,20 @@
+005434a0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	vcall slot 40 on field_0c with field_18
+00585920	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	null-check field_138 then LookupWideString
+005c6510	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	field_b0 decrement then clamp at 0
+005d1d50	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	reset bounds, zero field_20, return this
+005fcff0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	stdcall not of compare helper
+0060a250	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	store id, lock on the id, return this
+00632fc0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	if flag_1 call Ordinal_5006 then clear
+00633a20	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	thiscall members at +0x44 and +0x4e
+0063d200	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	if sub_a94 store byte at +0x59
+006533e0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	vcall slot 12 then bool from nonzero
+0066a5b0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	store value at +0x8080 then pending byte
+0066ae70	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	sub_8078 flag_174 != 0
+00681060	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	base vf17 then InitDefaultFields at +0xfb8
+0068ce90	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	base vf17 then ResetNetState at +0xf88
+006db6d0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	stdcall store 0.0f through float* at +0xe0
+0070c5b0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	if field_d8 != field_d4 call base vf2E
+00712a00	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	Err helper (4, 3, 0, MemTag 4)
+00712a20	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	Err helper (4, 0xD, 0, MemTag 4)
+00712a40	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	Err helper (4, 0xC, 0, MemTag 4)
+00712aa0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	Err helper (4, 5, 0, MemTag 4)

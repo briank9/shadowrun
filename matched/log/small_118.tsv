@@ -1,0 +1,16 @@
+00b9a3ec	100.0	1	1	/O1 /Gy	confirmed stdcall callback wrapper
+00b9d058	100.0	1	1	/O1 /Gy	confirmed thiscall pos+delta
+00baf093	100.0	1	1	/O1 /Gy /Gz	confirmed png_info_destroy inlines memset
+00bb0028	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed release, thunk, flag=0
+00404290	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed if ptr free
+00427740	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed noinline Resize wrapper
+00427a10	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	confirmed XUI invoke return 0
+00452be0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed transition *out=1
+00475a70	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed Clear then DeleteCriticalSection
+0048f100	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed FormatAndBreak(b,&c)
+004a45c0	100.0	1	1	/Od	confirmed return field_9c
+004a4620	100.0	1	1	/Od	confirmed return field_94
+004ab620	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed cursor items value
+004b84d0	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	confirmed refcount then release
+004d3430	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed flag vf0 return &flag
+0051d940	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2	confirmed base vf46 then field=0
