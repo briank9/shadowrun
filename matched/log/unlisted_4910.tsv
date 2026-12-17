@@ -1,0 +1,5 @@
+008a2bf0	100.0	0	1	default	written from scratch: cdecl forwarder Sub(a,b,(b-a)>>5)
+008a2c10	100.0	0	1	default	written from scratch: cdecl forwarder Sub(a,b,(b-a)>>4)
+008a3c80	100.0	0	0	default	already matched in repo (008a3c80_FUN_008a3c80.cpp), not re-compiled by this agent
+008a3cb0	100.0	0	0	default	already matched in repo (008a3cb0_FUN_008a3cb0.cpp), not re-compiled by this agent
+008a3ce0	100.0	0	0	default	already matched in repo (008a3ce0_FUN_008a3ce0.cpp), not re-compiled by this agent

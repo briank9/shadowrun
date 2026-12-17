@@ -1,0 +1,5 @@
+008e2a70	100.0	5	0	default	existing matched file, verified
+008ffca0	100.0	5	0	default	existing matched file (twin), verified
+0093d2a0	100.0	5	0	default	existing matched file (twin), verified
+0093d2e0	100.0	5	0	default	existing matched file (twin), verified
+0097cbd0	100.0	120	2	default	from scratch: thiscall field equality chain returning 0/1 (if(eq chain) return 0; return 1 - the if-return form gives setne)

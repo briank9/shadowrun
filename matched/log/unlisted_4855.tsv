@@ -1,0 +1,5 @@
+009b42e0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py
+009b4900	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py
+009c0020	88.5	0	4	/O2 /Gy /EHsc /arch:SSE2	thiscall (e-b)/24 magic 0x2aaaaaab sar 2; same ecx/edx issue as 00994bc0; open
+009c6b00	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	thiscall: v = arg; IAT call with &global; return this
+009c97e0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py

@@ -1,0 +1,5 @@
+005d9700	100.0	60	1	default	from scratch: thiscall &data[3*i+3]
+005d97c0	100.0	5	0	default	existing matched file, verified
+005d9c50	100.0	5	0	default	existing matched file, verified
+005d9f10	100.0	120	2	default	from scratch: thiscall p[i] 16-bit, movsx needs int return
+005e86e0	100.0	60	1	default	from scratch: thiscall &data[3*i+3] (twin of 005d9700)

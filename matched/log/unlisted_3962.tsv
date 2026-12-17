@@ -1,0 +1,5 @@
+00ba105b	100.0	0	0	/O1 /Gy	already MATCH in repo (file existed); verified only
+00ba1443	100.0	0	n/a	/O1 /Gy	/O1 /Gy (InterlockedIncrement(p+4) wrapper; import resolved to KERNEL32 InterlockedIncrement)
+00ba16dc	100.0	0	n/a	/O1 /Gy	/O1 /Gy (InterlockedIncrement(p+4))
+00ba17b2	100.0	0	n/a	/O1 /Gy	/O1 /Gy (InterlockedIncrement(p+0x10))
+00ba29df	100.0	0	0	/O1 /Gy /EHsc /arch:SSE2	already MATCH in repo (file existed); verified only

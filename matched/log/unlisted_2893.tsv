@@ -1,0 +1,5 @@
+00ba76cd	100.0	5	0	default	existing matched file (AddRef), verified
+00ba76d8	100.0	5	0	default	existing matched file (Release), verified
+00bab4cf	100.0	5	0	default	existing matched file (Lock), verified
+00bab4da	100.0	5	0	default	existing matched file (Unlock), verified
+00bb1cfc	100.0	120	1	default	from scratch: 16-bit BE read; static noinline callee + caller in file for eax convention

@@ -1,0 +1,5 @@
+0098aea0	100.0	0	1	default	cdecl wrapper around stdcall import
+0098d9d0	0.0	0	1	default	no file: same shape as 0098ae70 (Wwise), not solved
+009941b0	100.0	0	1	default	already matched
+009a0400	100.0	0	1	default	float array element at +0x90, ret 4, x87 return
+009a0410	100.0	0	1	default	float array element at +0xb0, ret 4, x87 return

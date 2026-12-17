@@ -1,0 +1,5 @@
+004b63b0	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	thiscall: Base(a1) member call, cdecl helper with ternary of two globals, this+4
+004dbec0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py
+004e72e0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py
+00505540	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py
+00595070	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py

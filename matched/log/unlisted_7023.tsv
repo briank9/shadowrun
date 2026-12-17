@@ -1,0 +1,5 @@
+00a73bc0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py
+00a73c50	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py
+00a73ce0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py
+00a86510	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py
+00a98870	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	stdcall 3-arg: r = plain call(a2,0); if r: cdecl helper(o,r,a3) return o; else o->b=0

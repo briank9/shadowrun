@@ -1,0 +1,5 @@
+004ecf60	100.0	0	1	default	InitWithParam sister of 008d4460 (extra unused int param gives ret 8)
+004ed230	100.0	0	0	default	already matched in repo (004ed230_FUN_004ed230.cpp), not re-compiled by this agent
+004ef220	100.0	0	2	default	written from scratch: Tbl::Get; bounds test then data[3*idx-1]
+004ef250	100.0	0	0	default	already matched in repo (004ef250_FUN_004ef250.cpp), not re-compiled by this agent
+004f14c0	100.0	0	0	default	already matched in repo (004f14c0_FUN_004f14c0.cpp), not re-compiled by this agent

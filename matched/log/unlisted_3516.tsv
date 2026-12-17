@@ -1,0 +1,5 @@
+00985d00	100.0	0	1	default	already matched
+00988c61	100.0	0	1	default	stdcall pointer difference (a-b) >> 2
+00988cbe	100.0	0	1	default	thiscall: link this into global head
+00989ec2	100.0	0	1	default	cdecl: import call with callback address, returns 0
+0098ae70	28.6	0	1	default	partial 28.6: cl loads the pointer into eax; original keeps it in ecx and the value in edx (Wwise-style)

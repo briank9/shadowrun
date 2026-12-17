@@ -1,0 +1,5 @@
+0062ff30	100.0	0	n/a	default	thiscall with int this used as index; returns char
+00630d40	100.0	0	n/a	default	memset(z,0,8) on char[8] after a byte store
+00631640	100.0	0	n/a	default	cdecl returning 0 < g_127a030 (unsigned)
+00635b40	100.0	0	n/a	default	stdcall wrapper calling stdcall 0x635a30 with &arg
+0063c5a0	100.0	0	0	default	already MATCH in repo (file existed); verified only

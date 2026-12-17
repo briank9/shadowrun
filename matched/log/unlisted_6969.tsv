@@ -1,0 +1,5 @@
+00438ac0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already MATCH in repo (file existed); verified only
+004395f0	100.0	0	n/a	default	bit assign via struct {word*, bit}; thiscall with 1 arg
+00447fa0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already MATCH in repo (file existed); verified only
+00447ff0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already MATCH in repo (file existed); verified only
+004484e0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already MATCH in repo (file existed); verified only

@@ -1,0 +1,5 @@
+00ac21c0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py (automatch template vcallarg)
+00ac4800	100.0	0	2	/O2 /Gy	x87 member float fadd/fstp, stdcall-ish thiscall ret 4; needs no SSE2
+00ac82f0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	thiscall: short store then return this
+00ac8c50	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	static noinline register-ABI (eax) callee + in-file caller; cmp word + add word
+00ad1c70	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	static noinline register-ABI callee + caller; returns eax+0x30/+0x20 by tag byte

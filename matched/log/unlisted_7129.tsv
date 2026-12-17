@@ -1,0 +1,5 @@
+00734fa0	100.0	5	0	default	existing matched file, verified
+0077c9f0	100.0	300	2	default	from scratch: thiscall, float*(double) scale of arr[idx].f stride 0x60
+00782970	100.0	5	0	default	existing matched file (twin of 00734fa0), verified
+007a48f0	100.0	5	0	default	existing matched file, verified
+007a4a30	100.0	5	0	default	existing matched file, verified

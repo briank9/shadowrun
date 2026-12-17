@@ -1,0 +1,5 @@
+00bb425d	100.0	60	1	default	from scratch: BE 16-bit read, twin of 00bb1cfc
+00bb4268	100.0	30	1	default	from scratch: BE 16-bit read, twin of 00bb1cfc
+00bb6e6b	100.0	240	6	/O1 /Gy	stdcall call through object slot +0xc; default flags tail-jump, /O1 /Gy keeps the call
+00bc2d00	100.0	60	2	default	from scratch: thiscall 0x142c+8*field(+0x14)
+00bc4390	100.0	60	1	default	from scratch: one-arg cdecl import pass-through; static noinline + caller for eax convention

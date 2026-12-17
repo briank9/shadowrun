@@ -1,0 +1,5 @@
+004ca200	100.0	0	1	default	virtual slots 19/20 picked by arg sign, cast-style call
+004d3910	100.0	0	1	default	returns this; copy x,y from src and z from *p
+004d3ff0	100.0	0	1	default	already matched
+004d4010	100.0	0	1	default	already matched
+004ddfb0	100.0	0	1	default	already matched

@@ -1,0 +1,5 @@
+00a9fe80	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	twin of 00a98870 with a different helper callee
+00aaaf80	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py
+00aab550	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py
+00aab6d0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py
+00aabc60	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py

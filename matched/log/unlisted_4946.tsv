@@ -1,0 +1,5 @@
+005d6be0	100.0	0	1	default	returns this; copy x,y from src and z from *p (same as 004d3910)
+005d75b0	100.0	0	1	default	already matched
+005de8d0	100.0	0	1	default	already matched
+005ebe00	100.0	0	1	default	returns this; zero b,c,d then a=-1, f=0.0f
+005ec040	100.0	0	1	default	already matched

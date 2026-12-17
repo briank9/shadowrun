@@ -1,0 +1,5 @@
+0085bce0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already MATCH in repo (file existed); verified only
+0085d710	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already MATCH in repo (file existed); verified only
+0085ee60	100.0	0	0	default	already MATCH in repo (file existed); verified only
+00866ec0	100.0	0	0	default	already MATCH in repo (file existed); verified only
+00868d90	100.0	0	n/a	default	out-of-line ctor on base with 0xd4 pad; xorps zeros

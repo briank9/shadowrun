@@ -1,0 +1,5 @@
+00439490	100.0	0	0	default	already matched in repo (00439490_FUN_00439490.cpp), not re-compiled by this agent
+00439510	100.0	0	0	default	already matched in repo (00439510_FUN_00439510.cpp), not re-compiled by this agent
+00439690	100.0	0	2	default	written from scratch: Cursor::Step returns this (eax kept); count-1 or rollover (p-=4, n=31)
+00439d10	100.0	0	1	default	written from scratch, same shape as 00439690
+00448690	100.0	0	0	default	already matched in repo (00448690_FUN_00448690.cpp), not re-compiled by this agent

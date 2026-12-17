@@ -1,0 +1,5 @@
+00bac169	100.0	0	5	/O1 /Gy	cdecl wrapper: Api(a,1) then __debugbreak (int3 ret); callee must NOT be noreturn
+00baf4b5	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py
+00bb3013	100.0	0	2	/O1 /Gy	static noinline register-ABI helper (eax = void**) + caller; if (*pp) Api(p)
+00bc84c0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	thiscall: byte flag = 1 then dword store
+00bcd950	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	thiscall float return: arr[i] via fld [eax+4*ecx]

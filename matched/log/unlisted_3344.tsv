@@ -1,0 +1,5 @@
+00b86ca6	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py
+00b86cb3	100.0	0	3	/O1 /Gy	thiscall returns this: v = src->v; default flags gave edx instead of ecx (84.6%), /O1 matched
+00b87c63	100.0	0	2	/O1 /Gy	stdcall, COM-style vtable call: push obj, call [vt+0x10]; cast fn-ptr form
+00b87d29	100.0	0	1	/O1 /Gy	same family, vtable slot 3 (0xc)
+00b87deb	100.0	0	1	/O1 /Gy	same family, vtable slot 1 (0x4)

@@ -1,0 +1,5 @@
+00504ee0	100.0	0	2	default	written from scratch: Ptr::Diff3 = (v - o->v)/12 (signed magic 0x2aaaaaab + sar 1)
+00505920	100.0	0	1	default	same as 00504ee0 (sister copy)
+00505cb0	100.0	0	0	default	already matched in repo (00505cb0_FUN_00505cb0.cpp), not re-compiled by this agent
+0050c330	100.0	0	0	default	already matched in repo (0050c330_FUN_0050c330.cpp), not re-compiled by this agent
+0050e320	100.0	0	0	default	already matched in repo (0050e320_FUN_0050e320.cpp), not re-compiled by this agent

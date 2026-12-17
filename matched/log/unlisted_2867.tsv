@@ -1,0 +1,5 @@
+009d97d0	100.0	60	1	default	from scratch: this ? this+4 : 0 (__thiscall)
+009da820	0.0	5	0	-	compiler thunk (sub ecx,0x98; jmp)
+009da840	0.0	5	0	-	compiler thunk (sub ecx,0x98; jmp)
+009dab20	100.0	5	0	default	existing matched file (EnterCriticalSection wrapper), verified
+009dab30	100.0	5	0	default	existing matched file (LeaveCriticalSection wrapper), verified

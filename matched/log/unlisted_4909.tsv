@@ -1,0 +1,5 @@
+00888de0	100.0	0	0	default	already matched in repo (00888de0_FUN_00888de0.cpp), not re-compiled by this agent
+00889700	100.0	0	0	default	already matched in repo (00889700_FUN_00889700.cpp), not re-compiled by this agent
+0088f120	100.0	0	5	default	written from scratch: Stat::Avg = Base(0.0f)/n via x87 (fidiv)
+0089d660	100.0	0	0	default	already matched in repo (0089d660_FUN_0089d660.cpp), not re-compiled by this agent
+008a0380	100.0	0	0	default	already matched in repo (008a0380_FUN_008a0380.cpp), not re-compiled by this agent

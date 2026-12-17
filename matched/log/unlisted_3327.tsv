@@ -1,0 +1,5 @@
+00ad31b0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	stdcall: add [p+4],0x50; return 0
+00ad31d0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	twin of 00ad31b0 (identical bytes)
+00ad4bb0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	thiscall: base + n*48 (struct element 48 bytes)
+00adb250	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py (automatch template stores)
+00adcdc0	38.5	0	8	/O2 /Gy /EHsc /arch:SSE2	cdecl *p += v: cl loads p into eax, original loads into ecx; tried forms, static caller, /O1, /O2 /Oy-; open

@@ -1,0 +1,16 @@
+// STATUS: MATCH
+struct Cursor {
+  char* p;
+  int n;
+  Cursor* Step();
+};
+// FUNCTION: 00439690
+Cursor* Cursor::Step() {
+  if (n != 0) {
+    n = n - 1;
+  } else {
+    p = p - 4;
+    n = 0x1f;
+  }
+  return this;
+}

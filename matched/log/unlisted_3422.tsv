@@ -1,0 +1,5 @@
+00604810	100.0	5	0	default	existing matched file, verified
+00604820	100.0	5	0	default	existing matched file, verified
+00604830	100.0	5	0	default	existing matched file, verified
+006058a0	100.0	5	0	default	existing matched file, verified
+00609d30	100.0	120	1	default	from scratch: __rdtsc low word via volatile local into this+4

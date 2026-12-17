@@ -1,0 +1,5 @@
+0041c370	100.0	5	0	default	existing matched file, verified
+00428d00	100.0	60	1	default	from scratch: thiscall forwards (this,arg) to 2-arg stdcall
+0042c890	100.0	60	1	default	from scratch: cdecl table lookup g[*p]
+00430b90	100.0	60	1	default	from scratch: thiscall forwards (this,arg) to 2-arg stdcall (twin of 00428d00)
+00430bc0	100.0	60	1	default	from scratch: thiscall forwards (this,arg) to 2-arg stdcall (twin of 00428d00)

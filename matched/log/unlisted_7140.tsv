@@ -1,0 +1,5 @@
+00b64820	100.0	5	0	default	existing matched file, verified
+00b66890	100.0	5	0	default	existing matched file, verified
+00b6c930	100.0	120	1	default	from scratch: field copy of 0x1c struct, returns this (mov eax,ecx first)
+00b6f9a0	100.0	5	0	default	existing matched file, verified
+00b6fa20	100.0	5	0	default	existing matched file, verified

@@ -1,0 +1,5 @@
+00ad1a50	100.0	0	0	default	already matched in repo (00ad1a50_Havok_FUN_00ad1a50.cpp), not re-compiled by this agent
+00ad5030	100.0	0	0	default	already matched in repo (00ad5030_Havok_FUN_00ad5030.cpp), not re-compiled by this agent
+00ae8660	100.0	0	0	default	already matched in repo (00ae8660_Havok_FUN_00ae8660.cpp), not re-compiled by this agent
+00b26250	100.0	0	0	default	already matched in repo (00b26250_Havok_FUN_00b26250.cpp), not re-compiled by this agent
+00b263f0	100.0	0	2	default	written from scratch: TLS bump allocator (stdcall TlsGetValue), Grow = vslot 5

@@ -1,0 +1,5 @@
+009c5850	100.0	0	1	default	word-indexed table read at +8
+009d72c0	100.0	0	1	default	already matched
+009de800	0.0	0	1	default	no file: Wwise vcall slot 0 (call [eax] with ecx=this); cl emits mov eax,[eax]; call eax (best try 31%, not kept)
+009e0a50	0.0	0	1	default	no file: Wwise vcall slot 0, same shape as 009de800
+009e11c0	100.0	0	1	default	zero two floats at +4,+8 (xorps)

@@ -1,0 +1,5 @@
+005294a0	100.0	0	n/a	/O2 /Gy /EHsc /arch:SSE2 /fp:fast	thiscall returning this; float 1.0 const local; FLAGS /fp:fast
+00531d60	100.0	0	0	default	already MATCH in repo (file existed); verified only
+00563860	100.0	0	0	default	already MATCH in repo (file existed); verified only
+00582ca0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already MATCH in repo (file existed); verified only
+00582d00	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 /MD	already MATCH in repo (file existed); verified only

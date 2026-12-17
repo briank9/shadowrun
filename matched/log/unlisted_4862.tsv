@@ -1,0 +1,5 @@
+00ba4b92	100.0	0	4	/O1 /Gy	stdcall: if (on) g|=2 else g&=~2 (default flags gave a tail ret; /O1 matched)
+00bb1cc8	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py
+00bb1ce2	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py
+00bb3241	100.0	0	2	/O1 /Gy	stdcall 4-arg wrapper forwarding (a,b,c,d,-1) to a 5-arg stdcall, no tail jump
+00bb4229	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py

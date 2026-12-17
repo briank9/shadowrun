@@ -1,0 +1,5 @@
+00bb6e76	100.0	0	n/a	default	static noinline register-ABI callee (eax=this, ecx=value) in same file; 5 stores
+00bc0870	100.0	0	0	default	already MATCH in repo (file existed); verified only
+00bc0890	100.0	0	0	default	already MATCH in repo (file existed); verified only
+00bc5ee0	100.0	0	n/a	default	free-list pop: returns head+0x10 or 0; declared with explicit null return path
+00bc6720	100.0	0	n/a	default	returns this (mov eax,ecx first); v += -n*4

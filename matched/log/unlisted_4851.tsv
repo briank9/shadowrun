@@ -1,0 +1,5 @@
+0098f8b0	100.0	0	2	/O2 /Gy /EHsc /arch:SSE2	cdecl: r = IAT import(*p, b); return r != 0 ? 1 : 2
+00994340	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py
+00994bc0	88.5	0	8	/O2 /Gy /EHsc /arch:SSE2	thiscall (e-b)/20 magic 0x66666667 sar 3; volatile b read; cl keeps e in ecx, original in edx; open
+00995170	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py
+00995650	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py

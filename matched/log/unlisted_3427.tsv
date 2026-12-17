@@ -1,0 +1,5 @@
+00653510	100.0	180	2	default	from scratch: vcall slot 5 tail jump after flag store (load slot first)
+00666550	100.0	60	1	default	from scratch: stdcall forwards arg as this to thiscall member, returns 0
+0066b7f0	100.0	60	1	default	from scratch: thiscall store arg&0x7f, returns this
+0066b890	100.0	60	1	default	from scratch: thiscall tab[i&0x7f] byte table at +0x14
+00670680	100.0	5	0	default	existing matched file, verified

@@ -1,0 +1,5 @@
+0058dfa0	100.0	0	1	default	already matched
+00591360	100.0	0	1	default	returns this; counter with wrap at 0x1f, base += 4
+00591ba0	100.0	0	1	default	returns this; counter with wrap at 0x1f (same as 00591360)
+00598730	100.0	0	1	default	already matched
+00598b00	100.0	0	1	default	already matched

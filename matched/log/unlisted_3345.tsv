@@ -1,0 +1,5 @@
+00b87df8	100.0	0	1	/O1 /Gy	same family, vtable slot 2 (0x8)
+00b87e3c	100.0	0	1	/O1 /Gy	same family, vtable slot 6 (0x18)
+00b87e49	100.0	0	1	/O1 /Gy	same family, vtable slot 7 (0x1c)
+00b8828d	23.1	0	12	/O2 /Gy /EHsc /arch:SSE2	bool (f & 1) != 0 with dec/neg/sbb/inc tail; ~20 body/flag variants tried, not reproduced
+00b882c3	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2	already matched (auto or earlier file), re-scored by check.py
