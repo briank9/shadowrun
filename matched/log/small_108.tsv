@@ -1,0 +1,20 @@
+004dbe80	100.0	1	1	default	already MATCH, cdecl wrapper Mem_AllocWithTlsHeap(param, global)
+004f69c0	100.0	1	1	default	already MATCH, forward byte to global->RemoveByKey
+004fa960	100.0	1	1	default	already MATCH, static construct
+00504a70	100.0	2	1	default	cdecl tail jmp: T* p = g; p->sub.Dec() gives mov ecx,[g]; add ecx,0x130; jmp
+0050acf0	100.0	1	1	default	already MATCH, vcall slot 59 then bool
+0050bdb0	100.0	1	1	default	already MATCH, forward int to Serialize_WriteHeaderPair
+0051e0e0	100.0	1	1	default	already MATCH, vcall if byte_5b
+0051e180	100.0	1	1	default	already MATCH, vcall if byte_5b
+00544090	100.0	1	1	default	already MATCH, vcall on field
+005f5eb0	100.0	2	1	default	return this; int 0 then float 0 gives xorps; mov eax,ecx; stores
+005f7620	100.0	2	1	default	void method, short z=0 then vptr then words; ctor was mov eax,ecx
+00669d40	100.0	1	1	default	already MATCH, if field==0 call stdcall
+0066a6d0	100.0	1	1	default	already MATCH, ctor vptr and fields
+00670d70	100.0	1	1	default	already MATCH, if field call PipeInbound_StopQueue(2)
+0067b770	100.0	1	1	default	already MATCH, table lookup alloc
+006a9140	100.0	1	1	default	already MATCH, store float field
+006e0050	62.4	6	3	default	real size 1049; slots +4 and Shape vptr not hoisted before je; same score 3x
+00706690	100.0	1	1	default	already MATCH, call then return arg
+0070bc90	100.0	1	1	default	already MATCH, vcall slot 0x48
+0070bcc0	100.0	1	1	default	already MATCH, store float at +0x2c8

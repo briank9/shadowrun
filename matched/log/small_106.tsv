@@ -1,0 +1,19 @@
+006fd2b0	100.0	1	1	default	thiscall, return arr[idx] at +0x2f8
+0070bc80	100.0	1	1	default	thiscall, vcall slot 0x14(0x27) on global
+0070bd60	100.0	1	1	default	thiscall, return arr[idx] at +0x328
+00727a80	100.0	1	1	default	thiscall, return arr[idx] at +0x308
+0077d060	100.0	1	1	default	thiscall, return p[idx] at +0x300
+0078bd60	100.0	1	1	default	thiscall, return base+i*16 at +0x444
+0078c120	100.0	1	1	default	thiscall, return base+i at +0x88
+007a6730	100.0	1	1	default	thiscall, return base+i*0x70 at +0x2a8
+007a97e0	100.0	1	1	default	thiscall, global->vf13(this)
+007c2b20	100.0	2	1	default	thiscall, null-check field +0x54c then call
+007eae10	100.0	1	1	default	thiscall, return float table[i] at +0x864
+0081c5d0	0.0	2	0	default	skip: catch funclet (ebp+0x10 free then _CxxThrowException)
+00832060	100.0	1	1	default	stdcall, SwapAttachedChildren(0, 0)
+0093efc0	100.0	2	1	default	thiscall, (f616|f614) != 0
+0093f020	100.0	2	1	default	thiscall, (f831|f830) != 0
+009859e0	100.0	1	1	default	thiscall, WaitForSingleObject(handle, INFINITE)
+00b81f31	100.0	1	1	/O1 /Gy	stdcall wrapper, forwards two ptrs
+00b85834	100.0	1	1	default	cdecl, release global if set
+00b8bf02	100.0	2	1	/O1 /Gy	thiscall, AssignWStr at this+0x20

@@ -1,0 +1,18 @@
+00b99956	100.0	1	1	/O1 /Gy	returns this; four dword zeros at +4,+0,+8,+0xc
+00b9fd85	100.0	1	1	/O1 /Gy	thiscall, Assign(this+8, arg)
+00ba1c94	100.0	90	1	/O1 /Gy	stdcall, push arg1, eax=arg2, call same-file noinline callee
+00ba1d56	100.0	1	1	default	stdcall, p->f8=1, return 0
+00bc85c0	100.0	1	1	default	fn-ptr vcall slot 12 (obj, this)
+00bc85d0	100.0	1	1	default	fn-ptr vcall slot 14 (obj, this)
+00bce470	100.0	1	1	default	thiscall, list.Remove(&key) at +0x34
+00401f40	100.0	1	1	default	cdecl, Mem_FreeOrRelease(p, global)
+0042def0	100.0	1	1	default	thiscall, Generate at +0x48 then byte +4 = 0
+0043a993	0.0	15	0	default	skip: catch funclet (mov ecx,[ebp-0x14]; call; push 0; push 0; call _CxxThrowException)
+004a3a40	100.0	1	1	/Od /Gy	return byte at +0xd
+004a3aa0	100.0	0	1	/Od /Gy	return byte at +0xe
+004a3b80	100.0	2	1	/Od /Gy	return int at +0x28
+004a4640	100.0	1	1	/Od /Gy	return int at +0x44
+004a9aa0	100.0	0	1	default	thiscall ret 0xc, store two pointers at +0x38/+0x3c
+004ab570	100.0	1	1	/Od /Gy	return int at +0x18
+004ab5b0	100.0	1	1	/Od /Gy	return int at +0x4
+004cd8b0	100.0	1	1	default	void member, vptr = extern vtable, global flag = 0
