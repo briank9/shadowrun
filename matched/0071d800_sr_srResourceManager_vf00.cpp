@@ -1,16 +1,11 @@
-// STATUS: 90.2% only the 4 bytes of the absolute global address (mov eax,[0x1276684]) differ; the rest is byte-identical, the global address cannot be made literal
-extern void* g_01276684;
-void __cdecl Wrap_CtorCallReturnArg(int a, void* g, unsigned int tag);
-
-namespace sr {
-struct srResourceManager {
-    int vf00(int a);
-};
-}
-
+// STATUS: MATCH (literal_addr_to_extern, Gemini helper)
 // FUNCTION: 0071d800
+extern void* g_01276684;
+extern char g_tag_f4644c[];
+void __cdecl Wrap_CtorCallReturnArg(int a, void* g, void* tag);
+namespace sr { struct srResourceManager { int vf00(int a); }; }
 int sr::srResourceManager::vf00(int a) {
     volatile int z = 0;
-    Wrap_CtorCallReturnArg(a, g_01276684, 0xf4644c);
+    Wrap_CtorCallReturnArg(a, g_01276684, g_tag_f4644c);
     return a;
 }

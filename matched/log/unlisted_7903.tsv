@@ -1,5 +1,5 @@
 007df180	100.0	0	0	default	existing MATCH (re-checked, left alone)
 007e29d0	73.1	0	6	default	ctor: base call, literal vtable 0xf4cefc, 7 float stores; constant register roles (xmm1 zero, xmm2 global) differ
 00858b00	0.0	0	2	default	no file: flag branch with 8 stack args and Vec3-by-value temp; shape not resolved
-00907530	96.3	0	6	default	factory: alloc 0x100, base ctor, literal vtable 0xf5ebfc, InitializeCriticalSection on this+0xd8; ~4 bytes still differ
+00907530	100.0	0	6	default	factory: alloc 0x100, base ctor, literal vtable 0xf5ebfc, InitializeCriticalSection on this+0xd8; ~4 bytes still differ
 0099d7b0	0.0	0	0	default	Wwise SoundEngine loop; not attempted

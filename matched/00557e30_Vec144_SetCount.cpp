@@ -1,4 +1,4 @@
-// STATUS: 97.9% twin of 00557800 with 144-byte element and 2nd AllocDesc (0x1279918, named g_desc2 here)
+// STATUS: MATCH (ref_pin_capacity, Gemini helper)
 // FUNCTION: 00557e30
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
@@ -30,7 +30,7 @@ void Vec144::SetCount(int n) {
             delete[] data;
             data = 0;
         }
-        capacity = n;
+        int& cr = capacity; cr = n;
     }
     count = n;
 }

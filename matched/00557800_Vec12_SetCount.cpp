@@ -1,4 +1,4 @@
-// STATUS: 97.9% ~ store order of data/capacity/count in the shrink path differs (tried 4 placements)
+// STATUS: MATCH (ref_pin_capacity, Gemini helper)
 // FUNCTION: 00557800
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
@@ -29,7 +29,7 @@ void Vec12::SetCount(int n) {
             delete[] data;
             data = 0;
         }
-        capacity = n;
+        int& cr = capacity; cr = n;
     }
     count = n;
 }

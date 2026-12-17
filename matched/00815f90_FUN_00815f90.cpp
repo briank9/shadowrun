@@ -1,4 +1,4 @@
-// STATUS: 93.1% mov eax,1 hoisted above the volatile 0x44 store (original: after it)
+// STATUS: MATCH (volatile_ref_pin_store_order, Gemini helper)
 extern "C" char vt_f5073c[];
 extern int g_19595c8;
 extern const float g_f2cb50;
@@ -29,7 +29,7 @@ Obj54* Obj54::Make(int tag) {
         float k1 = g_f2cb50;
         *(void**)p = vt_f5073c;
         *(volatile int*)&p->f40 = 0;
-        *(volatile int*)&p->f44 = 0;
+        volatile int& r44 = p->f44; r44 = 0;
         int one = 1;
         p->f2c = k1;
         float k2 = g_f0b098;

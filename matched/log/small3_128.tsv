@@ -9,7 +9,7 @@
 006ed940	100.0	25	1	/O2 /Gy /EHsc	x87 polynomial, float arg, ret 4: t*(f14+t*(f10+t*f0c))+f08
 006fb9f0	100.0	10	1	/O2 /Gy /EHsc	unsigned 10-bit field (>>20 &0x3ff) to float / 1023.0
 00714a80	100.0	8	1		cdecl loop over 0x150-byte records, member call with 1 arg (thiscall) per record
-0071d800	90.2	20	1		thiscall-looking stdcall(1 arg) that returns its arg; dead push ecx slot = volatile int z; cdecl call with global value; only the absolute global address bytes differ
+0071d800	100.0	20	1		thiscall-looking stdcall(1 arg) that returns its arg; dead push ecx slot = volatile int z; cdecl call with global value; only the absolute global address bytes differ
 0072d650	100.0	10	1		stdcall 2 args; cdecl helper returns id, then ctor_dtor on a fixed global object (extern global struct)
 007325c0	100.0	8	2		base class of size 0x30 + field at 0x30; conditional call on global object then base-class direct call
 00743970	100.0	15	2		thiscall 1 arg; branch order x>=0x10 then x>=0xc (Ghidra had the second arm wrong)
