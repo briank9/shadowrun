@@ -1,0 +1,5 @@
+008ae5f0	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)
+008ae6e0	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)
+008ae700	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)
+008ae830	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)
+008aeb00	100.0	0	2	default	new: Mgr::Get returns arr[i]->val at +0xa4

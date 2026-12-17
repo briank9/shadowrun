@@ -1,0 +1,5 @@
+0077c8c0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched by auto-matcher; file untouched
+0077d1a0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched by auto-matcher; file untouched
+0077d1b0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched by auto-matcher; file untouched
+00782920	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 (default)	new file: copy of listed 10-byte return this->f_4->f_4+8 shape
+00782930	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 (default)	twin of 00782920 (identical bytes)

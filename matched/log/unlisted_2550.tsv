@@ -1,0 +1,5 @@
+0061b660	100.0	0	1	default	thiscall float array index, x87 fld
+0061ce20	100.0	0	0	-	auto-matcher (already matched, not re-worked)
+0062deb0	100.0	0	0	-	auto-matcher (already matched, not re-worked)
+00630d90	100.0	0	0	-	auto-matcher (already matched, not re-worked)
+00630e80	100.0	0	2	default	bool 0u < field (xor/cmp/sbb/neg form)

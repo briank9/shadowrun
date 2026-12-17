@@ -1,0 +1,5 @@
+0053a330	100.0	0	0	-	auto-matcher (already matched, not re-worked)
+0053a420	100.0	0	1	default	thiscall field*160
+005443e0	100.0	0	0	-	auto-matcher (already matched, not re-worked)
+00555eb0	100.0	0	1	default	thiscall field+arg, field +0x8
+005762c0	100.0	0	0	-	auto-matcher (already matched, not re-worked)

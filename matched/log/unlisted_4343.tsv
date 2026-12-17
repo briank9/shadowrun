@@ -1,0 +1,5 @@
+007a9e40	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)
+007a9f00	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)
+007aa2b0	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)
+007aa3c0	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)
+007aaa50	100.0	0	2	default	new: DF operator= (double+float) returns this

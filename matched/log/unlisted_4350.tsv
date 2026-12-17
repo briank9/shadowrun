@@ -1,0 +1,5 @@
+007eac00	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)
+007eb8f0	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)
+007ebf10	100.0	0	2	default	new: FI operator= (float+int) returns this
+007fc1f0	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)
+007ffef0	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)

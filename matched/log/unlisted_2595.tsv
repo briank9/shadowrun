@@ -1,0 +1,5 @@
+00a50c90	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched by auto-matcher; file untouched
+00a551f0	100.0	0	0	/O2 /Gy /EHsc	already matched by auto-matcher; file untouched
+00a55fe0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched by auto-matcher; file untouched
+00a575e0	100.0	40	1	/O2 /Gy /EHsc /arch:SSE2 (default)	add [ecx+0x40],eax; ret 4
+00a58e00	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 (default)	short* f_0 + f_4 - 1 (lea 2*n-2)

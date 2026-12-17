@@ -1,0 +1,5 @@
+00bcd820	100.0	0	0	-	auto-matcher (already matched, not re-worked)
+00bcd890	100.0	0	0	-	auto-matcher (already matched, not re-worked)
+00bd5af0	100.0	0	0	-	auto-matcher (already matched, not re-worked)
+00bd5b10	100.0	0	0	-	auto-matcher (already matched, not re-worked)
+00bd5b30	100.0	0	1	default	stdcall: *a < *b unsigned, sbb/neg form

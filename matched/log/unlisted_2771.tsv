@@ -1,0 +1,5 @@
+0071e3b0	100.0	1	1	default	new: thiscall byte store, returns this
+0071e3d0	100.0	1	1	default	new: thiscall byte store, returns this (sister of 0071e3b0)
+0071e700	100.0	0	0	default	already matched (automatch), score re-verified with check.py
+0071e710	100.0	0	0	default	already matched (automatch), score re-verified with check.py
+0071eda0	100.0	0	0	default	already matched (automatch), score re-verified with check.py

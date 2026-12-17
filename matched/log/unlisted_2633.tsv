@@ -1,0 +1,5 @@
+00b97125	100.0	0	0	/O1 /Gy /EHsc /arch:SSE2	already matched by auto-matcher; file untouched
+00b976ad	100.0	0	0	/O1 /Gy /EHsc /arch:SSE2	already matched by auto-matcher; file untouched
+00b9772e	100.0	300	3	/O1 /Gy	/O1 /Gy: inc form (default /O2 gives add 1)
+00b9788c	100.0	300	3	/O1 /Gy	/O1 /Gy: and [mem],0 stores (default /O2 gives mov)
+00b97ab2	100.0	0	0	/O1 /Gy /EHsc /arch:SSE2	already matched by auto-matcher; file untouched

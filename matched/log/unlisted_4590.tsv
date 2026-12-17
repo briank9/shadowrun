@@ -1,0 +1,5 @@
+00ab6680	100.0	0	0	default	already matched (automatch), score re-verified with check.py
+00ab6a70	100.0	2	2	default	new: thiscall, forwards this+0x60 and a to Inner::Callee (ret 8)
+00ab78c0	100.0	0	0	default	already matched (automatch), score re-verified with check.py
+00ab8da0	100.0	0	0	default	already matched (automatch), score re-verified with check.py
+00ab8dd0	100.0	0	0	default	already matched (automatch), score re-verified with check.py

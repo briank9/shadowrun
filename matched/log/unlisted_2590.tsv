@@ -1,0 +1,5 @@
+009c8680	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched by auto-matcher; file untouched
+009c87d0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched by auto-matcher; file untouched
+009cb850	80.0	600	8	/O2 /Gy /EHsc /arch:SSE2 (default)	acos via x87 (_CIacos): call+ret in original, cl emits tail jmp (9 vs 10 bytes); 14 forms and 6 flag sets tried
+009cb860	80.0	60	1	/O2 /Gy /EHsc /arch:SSE2 (default)	identical bytes to 009cb850; same partial
+009cc5d0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched by auto-matcher; file untouched

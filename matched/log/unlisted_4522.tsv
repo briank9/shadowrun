@@ -1,0 +1,5 @@
+00bace64	100.0	400	10	/O1 /Gy	written from scratch: byte==0x10 then or [+0x60],0x10; default /O2 gives mov ecx,0x10; /O1 /Gy matched
+00bc0f20	100.0	0	0	default	existing file, check.py MATCH
+00bc0f40	100.0	0	0	default	existing file, check.py MATCH
+00bcb260	100.0	0	0	default	existing file, check.py MATCH
+00bcb280	100.0	0	0	default	existing file, check.py MATCH

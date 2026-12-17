@@ -1,0 +1,5 @@
+00b49e00	100.0	3	3	default	new: static noinline helper (eax arg) + in-file caller; two byte compares and stores
+00b53260	100.0	0	0	default	already matched (automatch), score re-verified with check.py
+00b53810	100.0	0	0	default	already matched (automatch), score re-verified with check.py
+00b539f0	100.0	0	0	default	already matched (automatch), score re-verified with check.py
+00b53bf0	100.0	0	0	default	already matched (automatch), score re-verified with check.py

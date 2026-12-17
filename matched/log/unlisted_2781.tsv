@@ -1,0 +1,5 @@
+00771fa0	100.0	0	0	default	already matched (automatch), score re-verified with check.py
+0077bf80	100.0	2	2	default	new: thiscall field(+0x398) > 0 as if/return true/false (return f>0 gives xor first)
+0077c890	100.0	1	1	default	new: three byte zero stores in order +1,+2,+0
+0077c970	100.0	0	0	default	already matched (automatch), score re-verified with check.py
+0077d190	100.0	0	0	default	already matched (automatch), score re-verified with check.py

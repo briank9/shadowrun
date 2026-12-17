@@ -1,0 +1,5 @@
+009c2020	100.0	0	0	default	already matched (automatch), score re-verified with check.py
+009c2430	100.0	1	1	default	new: call to 0x9a97c0 then return 1
+009c2460	100.0	0	0	default	already matched (automatch), score re-verified with check.py
+009c2580	100.0	1	1	default	new: call to 0x9a97c0 then return 1 (sister of 009c2430)
+009c25c0	100.0	0	0	default	already matched (automatch), score re-verified with check.py

@@ -1,0 +1,5 @@
+00945a60	100.0	0	0	-	auto-matcher (already matched, not re-worked)
+00945f00	100.0	0	0	-	auto-matcher (already matched, not re-worked)
+0095a390	47.4	0	4	default	partial: original keeps off in ecx for `or [eax+ecx],dl` then add; ours folds address first; ~30 variants max 47.4
+00972f70	100.0	0	0	-	auto-matcher (already matched, not re-worked)
+00972f90	100.0	0	0	-	auto-matcher (already matched, not re-worked)

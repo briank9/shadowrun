@@ -1,0 +1,5 @@
+00bc6010	100.0	0	0	-	auto-matcher (already matched, not re-worked)
+00bc6d00	100.0	0	0	-	auto-matcher (already matched, not re-worked)
+00bc6da0	100.0	0	0	-	auto-matcher (already matched, not re-worked)
+00bccdb0	100.0	0	3	default	thiscall virtual slot 0x54/4=21 on global, arg = this->f0 (no __stdcall)
+00bcd7b0	100.0	0	0	-	auto-matcher (already matched, not re-worked)

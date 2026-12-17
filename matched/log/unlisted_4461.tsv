@@ -1,0 +1,5 @@
+0048faf0	90.0	1500	60	/O2 /Gy /EHsc /arch:SSE2 (default)	stdcall G(a,4,b): arg a lands in ecx, original edx; ~60 arg/local/join variants via sink.py, all stuck at 90
+004935a0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched by auto-matcher; file untouched
+0049b7c0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched by auto-matcher; file untouched
+0049dd90	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched by auto-matcher; file untouched
+004b08b0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched by auto-matcher; file untouched

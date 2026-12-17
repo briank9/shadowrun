@@ -1,0 +1,5 @@
+00438520	100.0	0	0	default	file already MATCH
+00438560	100.0	0	0	default	file already MATCH
+00438610	100.0	0	0	default	file already MATCH
+004388c0	100.0	0	0	default	file already MATCH
+00438f10	100.0	60	1	default	count-of-zero-guard: if(byte@+0x280==0) return 0; return int@+0x214 (sister 00800e30 shape)

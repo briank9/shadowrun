@@ -1,0 +1,11 @@
+// STATUS: MATCH
+// FUN_005fce40: thiscall, sets bit n of a 16-bit field (n in the stack arg).
+struct Flags16 {
+  unsigned short bits;
+  void SetBit(int n);
+};
+
+// FUNCTION: 005fce40
+void Flags16::SetBit(int n) {
+  bits |= (unsigned short)(1 << n);
+}

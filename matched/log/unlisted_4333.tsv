@@ -1,0 +1,5 @@
+0076a220	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)
+0076a240	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)
+0076ab60	100.0	0	2	default	new: tail jmp through global fn pointer g_198b4f4 when 3rd arg nonnull
+0076abf0	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)
+0076ac10	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)

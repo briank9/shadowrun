@@ -1,0 +1,5 @@
+00a11350	100.0	0	0	default	already matched (automatch), score re-verified with check.py
+00a49ec0	100.0	0	0	default	already matched (automatch), score re-verified with check.py
+00a50ac0	100.0	3	3	default	new: static noinline swap of two byte pointers + in-file caller
+00a535e0	100.0	0	0	default	already matched (automatch), score re-verified with check.py
+00a56960	100.0	0	0	default	already matched (automatch), score re-verified with check.py

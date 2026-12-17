@@ -1,0 +1,5 @@
+00adf710	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched by auto-matcher; file untouched
+00afc770	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched by auto-matcher; file untouched
+00b19190	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 (default)	int* f_0 + f_4 - 1 (lea 4*n-4)
+00b191a0	100.0	40	1	/O2 /Gy /EHsc /arch:SSE2 (default)	sub [ecx+4],eax; ret 4
+00b1d890	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched by auto-matcher; file untouched

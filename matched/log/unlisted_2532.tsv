@@ -1,0 +1,5 @@
+00403330	100.0	0	0	-	auto-matcher (already matched, not re-worked)
+0040f890	100.0	0	0	-	auto-matcher (already matched, not re-worked)
+0042c4d0	100.0	0	1	default	thiscall: store global byte 0, return this
+00433c80	100.0	0	4	default	abs via <stdlib.h> with #pragma intrinsic(abs) gives cdq form; plain ?: gives branch
+00452600	100.0	0	0	-	auto-matcher (already matched, not re-worked)

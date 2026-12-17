@@ -1,0 +1,5 @@
+00670590	100.0	0	1	default	thiscall unsigned (field+7)>>3
+00671c10	100.0	0	2	default	bool 0u < field (xor/cmp/sbb/neg form)
+00679560	100.0	0	0	-	auto-matcher (already matched, not re-worked)
+0067ab60	100.0	0	0	-	auto-matcher (already matched, not re-worked)
+0067ad30	100.0	0	0	-	auto-matcher (already matched, not re-worked)

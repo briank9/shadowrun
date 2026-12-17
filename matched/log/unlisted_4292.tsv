@@ -1,0 +1,5 @@
+00608da0	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)
+00608e50	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)
+00609e20	100.0	0	2	default	new: stdcall wrapper Mem_FreeOrRelease(p, g_1279f2c); sister 0069d360 is cdecl variant
+0060e130	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)
+0060e150	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)

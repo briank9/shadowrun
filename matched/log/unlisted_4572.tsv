@@ -1,0 +1,5 @@
+0098dc30	100.0	40	40	default	new from scratch: volatile reads of both args give the original eax/edx roles
+0098e0a0	100.0	0	0	default	already matched (automatch), score re-verified with check.py
+0098e410	100.0	0	0	default	already matched (automatch), score re-verified with check.py
+0098fd50	100.0	0	0	default	already matched (automatch), score re-verified with check.py
+0098ffb0	100.0	0	0	default	already matched (automatch), score re-verified with check.py

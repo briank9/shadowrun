@@ -1,0 +1,5 @@
+0047b060	100.0	0	0	default	file already MATCH
+0047b3b0	100.0	0	0	default	file already MATCH
+0047b3d0	100.0	0	0	default	file already MATCH
+0047ce80	100.0	0	0	default	file already MATCH
+0047f0d0	100.0	120	4	default	import-resolved fn ptr: void* r=p; if(p) r=((FP)p)(); return r (plain return r gave xor eax)

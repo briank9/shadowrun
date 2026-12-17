@@ -1,0 +1,5 @@
+00428900	100.0	0	0	default	already matched (automatch), score re-verified with check.py
+00429fb0	100.0	1	1	default	new: thiscall array read at +0x14 (ret 4)
+0042a910	100.0	1	1	default	new: thiscall array read at +0xc (ret 4)
+0042c7f0	100.0	0	0	default	already matched (automatch), score re-verified with check.py
+0042c830	100.0	0	0	default	already matched (automatch), score re-verified with check.py

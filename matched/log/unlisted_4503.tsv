@@ -1,0 +1,5 @@
+009256b0	100.0	120	3	default	written from scratch: five zero stores at +4..+0x14, returns this (void return did not match)
+00925700	100.0	0	0	default	existing file, check.py MATCH
+009289e0	100.0	0	0	default	existing file, check.py MATCH
+00928a10	100.0	0	0	default	existing file, check.py MATCH
+00928a40	100.0	0	0	default	existing file, check.py MATCH

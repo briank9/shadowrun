@@ -1,0 +1,5 @@
+009c4740	100.0	1	1	default	new: call to 0x9a97c0 then return 1
+009c4770	100.0	0	0	default	already matched (automatch), score re-verified with check.py
+009c49f0	100.0	0	0	default	already matched (automatch), score re-verified with check.py
+009c6060	100.0	1	1	default	new: call to 0x9a97c0 then return 1
+009c6090	100.0	0	0	default	already matched (automatch), score re-verified with check.py

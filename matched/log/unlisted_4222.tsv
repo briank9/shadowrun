@@ -1,0 +1,5 @@
+004bba70	100.0	0	0	default	file already MATCH
+004bcfe0	100.0	0	0	default	file already MATCH
+004bd020	100.0	0	0	default	file already MATCH
+004ca850	100.0	90	2	default	vcall slot 0x78 on global obj, if(r!=0) return true; return false (return r!=0 form gave a 20-byte shape)
+004cb3d0	100.0	0	0	default	file already MATCH

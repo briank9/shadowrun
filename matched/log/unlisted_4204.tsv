@@ -1,0 +1,5 @@
+004713a0	100.0	0	0	default	file already MATCH
+00471540	100.0	0	0	default	file already MATCH
+00471560	100.0	0	0	default	file already MATCH
+004731a0	100.0	60	2	default	thiscall returns this after stdcall helper(4,&g) (no add esp: callee cleans)
+004752d0	100.0	0	0	default	file already MATCH

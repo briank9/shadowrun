@@ -1,0 +1,5 @@
+004b08e0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched by auto-matcher; file untouched
+004b0910	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched by auto-matcher; file untouched
+004b6d50	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched by auto-matcher; file untouched
+004b95f0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched by auto-matcher; file untouched
+004be770	100.0	120	1	/O2 /Gy /EHsc /arch:SSE2 (default)	thiscall, e[i].p + (flag ? 0xc : 0) via char* local

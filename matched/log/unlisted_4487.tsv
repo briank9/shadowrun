@@ -1,0 +1,5 @@
+006fe0f0	100.0	0	0	default	existing file, check.py MATCH
+00705030	100.0	0	0	default	existing file, check.py MATCH
+0071d190	100.0	0	0	default	existing file, check.py MATCH
+0071e260	100.0	60	1	default	written from scratch: (unsigned)(x-10) <= 9 as int
+0072e660	100.0	0	0	default	existing file, check.py MATCH

@@ -1,0 +1,5 @@
+0078c440	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)
+0078c8d0	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)
+0078c8f0	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)
+0078ca30	100.0	0	2	default	new: if (p) p->Method(b); thiscall member call
+00797600	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)

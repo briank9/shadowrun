@@ -1,0 +1,5 @@
+00533350	100.0	0	0	default	existing file, check.py MATCH
+005373e0	100.0	120	1	default	written from scratch: thiscall, pushes this->f_0 and arg into cdecl dllimport call, add esp,8
+0053ac80	100.0	0	0	default	existing file, check.py MATCH
+0053c490	100.0	0	0	default	existing file, check.py MATCH
+0053c4b0	100.0	0	0	default	existing file, check.py MATCH

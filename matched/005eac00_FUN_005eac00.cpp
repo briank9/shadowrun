@@ -1,0 +1,21 @@
+// STATUS: MATCH
+// FUN_005eac00: thiscall, writes {0, this->m_08} into the hidden-return pair.
+struct Pair8 {
+  int lo;
+  int hi;
+  Pair8() {}
+  Pair8(const Pair8& o) : lo(o.lo), hi(o.hi) {}
+};
+struct Holder8 {
+  char pad_0[0x8];
+  int m08;
+  Pair8 Get() const;
+};
+
+// FUNCTION: 005eac00
+Pair8 Holder8::Get() const {
+  Pair8 r;
+  r.lo = 0;
+  r.hi = m08;
+  return r;
+}

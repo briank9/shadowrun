@@ -1,0 +1,5 @@
+004e4e60	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched by auto-matcher; file untouched
+004e95a0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched by auto-matcher; file untouched
+004ea8f0	100.0	900	6	/O2 /Gy /EHsc /arch:SSE2 (default)	cdecl bit expression; ~(x ? x : x) join gives original reg order (sink)
+004eb120	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched by auto-matcher; file untouched
+004eb1f0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched by auto-matcher; file untouched

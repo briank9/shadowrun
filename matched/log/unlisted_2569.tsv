@@ -1,0 +1,5 @@
+00786a40	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 (default)	vcall tail jmp: class with virtual slots, void this->vf36()
+0078ba40	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched by auto-matcher; file untouched
+007a9f30	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched by auto-matcher; file untouched
+007abce0	100.0	0	0	/O2 /Gy /EHsc /arch:SSE2 (default)	already matched by auto-matcher; file untouched
+007b3b30	100.0	40	1	/O2 /Gy /EHsc /arch:SSE2 (default)	twin of 00782920 shape

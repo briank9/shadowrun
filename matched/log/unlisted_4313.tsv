@@ -1,0 +1,5 @@
+006f4fe0	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)
+006f5840	100.0	0	2	default	new: thiscall returns this (mov eax,ecx at entry); v += -x*8
+006f7710	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)
+006f77a0	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)
+006f77c0	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)

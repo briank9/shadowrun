@@ -1,0 +1,5 @@
+004bb960	100.0	0	1	default	thiscall getter + arg, field +0x48
+004bb970	100.0	0	1	default	thiscall getter + arg, field +0x4c
+004bb9c0	100.0	0	0	-	auto-matcher (already matched, not re-worked)
+004bb9d0	100.0	0	0	-	auto-matcher (already matched, not re-worked)
+004bb9e0	100.0	0	0	-	auto-matcher (already matched, not re-worked)

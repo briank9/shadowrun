@@ -1,0 +1,5 @@
+007439c0	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)
+00743c10	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)
+0074ba50	100.0	0	2	default	new: thiscall calls 0x473020(0, const) then returns this
+0074bb80	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)
+0074bc20	100.0	0	1	default	unchanged: already MATCH (file re-scored with check.py)
