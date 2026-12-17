@@ -1,0 +1,18 @@
+00bb9700	100.0	0	1	default	Stub_NoOp stdcall void(1) ret 4
+00bc84e0	100.0	1	1	default	OrderFormAI::vf04 thiscall int 0 (xor eax,eax; ret)
+00bcd1b0	100.0	1	1	default	Noop_Void_3 stdcall void(1) ret 4
+00bcd1c0	100.0	0	1	default	Stub_ReturnZero cdecl int 0 (xor eax,eax; ret)
+00bcdd10	100.0	1	1	default	Controller::vf02 thiscall bool true (mov al,1; ret)
+00bcdd30	100.0	0	1	default	Controller::vf04 thiscall bool true (mov al,1; ret)
+00bcdd50	100.0	1	1	default	Controller::vf08 thiscall bool false (xor al,al; ret)
+00bce640	100.0	1	1	default	GenericInput::vf04 thiscall void(1) ret 4
+00407ad0	100.0	0	1	default	thiscall return dword [this+0x20]
+004899b0	100.0	1	1	default	Resource::vf01 lea eax,[ecx+0x20]
+004a1220	100.0	1	1	default	thiscall return dword [this+0x24]
+004a12e0	100.0	0	1	default	vf15 mov al,[ecx+8]
+004a12f0	100.0	1	1	default	vf16 mov al,[ecx+9]
+004a1300	100.0	0	1	default	vf17 mov al,[ecx+0xa]
+004a1310	100.0	1	1	default	vf18 mov al,[ecx+0xb]
+004a3870	100.0	0	1	default	thiscall return dword [this+0x38]
+004e6f00	100.0	1	1	default	GameType::vf34 dword [this+0x48]
+004e6f10	100.0	1	1	default	GameType::vf41 dword [this+0x28]
