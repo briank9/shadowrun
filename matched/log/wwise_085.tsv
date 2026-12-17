@@ -1,0 +1,5 @@
+009c2ba0	Wwise::Packfile_WriterDestructor	MATCH	100.0	matched/009c2ba0_Wwise_Packfile_WriterDestructor.cpp
+009c2cb0	Wwise::Dtor_ResetVtblAndDelete	MATCH	100.0	matched/009c2cb0_Wwise_Dtor_ResetVtblAndDelete.cpp
+009c3200	Wwise::hkBinaryPackfileWriter_Dtor	MATCH	100.0	matched/009c3200_Wwise_hkBinaryPackfileWriter_Dtor.cpp
+009c32b0	Wwise::PackfileWriter_Destroy	MATCH	100.0	matched/009c32b0_Wwise_PackfileWriter_Destroy.cpp
+009c3770	Wwise::HkPackfileWriter_Init	MATCH	100.0	matched/009c3770_Wwise_HkPackfileWriter_Init.cpp

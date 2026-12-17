@@ -1,0 +1,5 @@
+009c3c90	Wwise::Dtor_HkBinaryPackfileWriter	MATCH	100.0	matched/009c3c90_Wwise_Dtor_HkBinaryPackfileWriter.cpp
+009c41c0	Wwise::Havok_PackfileWriterDtor	MATCH	100.0	matched/009c41c0_Wwise_Havok_PackfileWriterDtor.cpp
+009c46c0	Wwise::HkPackfileWriterAlt_Init	MATCH	100.0	matched/009c46c0_Wwise_HkPackfileWriterAlt_Init.cpp
+009c60e0	Wwise::Writer_DeletingDestructor	MATCH	100.0	matched/009c60e0_Wwise_Writer_DeletingDestructor.cpp
+009c6ed0	Wwise::Dtor_ReleaseBase	MATCH	100.0	matched/009c6ed0_Wwise_Dtor_ReleaseBase.cpp
