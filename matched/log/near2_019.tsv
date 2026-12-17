@@ -1,0 +1,3 @@
+007c8610	100.0	300	6	default	improved from 99.2%: int c = g_game->count1; time = g_game->time1; count = J_(c); (load count1 into a named local before the time load, join on the store)
+008c1940	100.0	600	14	default	improved from 99.2%: knobs pin - ref-form first store in Ramp::Set, { float& q = a; q = 1.0f; } (moves the 1.0 load ahead of xorps in the 2nd Ramp)
+006f3be0	99.2	1500	25	default	unchanged: knobs 235 variants (join/pin/vol, pairs) no gain; named/blocked WS temps for name/account/decode/path+, inverted if, message decl position, releasing inline assign for message, MakeWS helper temps - slot order of decode/name temps and message/path+ temp never moves

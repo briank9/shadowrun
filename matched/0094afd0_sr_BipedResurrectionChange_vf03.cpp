@@ -1,4 +1,4 @@
-// STATUS: 99.3% 609/609 bytes, final summary log loads count and entity pointer in opposite order
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
@@ -119,6 +119,6 @@ void BipedResurrectionChange::vf03(Stream* s)
   }
   if (log->Enabled())
     Log_PrintFormatted(log, "BipedResurrectionChange - Decode: Entity:%d, Resd %d: Investment ID %d",
-                       entity, *(volatile int*)&count, investment);
+                       entity, count, *(volatile int*)&investment);
 }
 }

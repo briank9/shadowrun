@@ -1,0 +1,3 @@
+00ba6dac	99.4	40	7	/O1 /Oy- /Gy /Gz	unchanged: knobs 186 variants + 10 sink variants (fn-ptr, vtbl local, &tex via pointer/array, void* shared handle, if-assign) keep lea &tex before push 0 (CreateTexture family dead end)
+00698540	99.4	88	8	default	unchanged: knobs 42 variants + 17 sink variants (pointer/void* name param, const method, named name.s local, KickImpl(Party*) forceinline body, self pointer) never move the swapped /GS shadow slots of this and name
+008be180	99.4	90	7	default	unchanged: knobs 428 variants + 29 sink variants (fmod double/wrapper param orders, volatile/Tn width, named floor temps, pinned floor stores, int grid copy, /fp:fast) keep fld width before cvtss2sd at +0x29a

@@ -1,0 +1,3 @@
+00476e90	99.4	150	6	default	unchanged: knobs 40 variants + 3 sinks (~70: String temp via inline/forceinline wrapper, NRVO, ptr sig, static member, Tn on strnlen arg/result/SetLastError/this, noalias) - lea ecx vs eax for sret temp stays
+006707e0	99.4	160	12	default	unchanged: knobs 97 variants + ~140 sink variants; per-branch &f->data gives push n first (original order) but lea eax/edx differ per branch (70.6%); Tn on the address unifies to eax but swaps ebx/ebp (f vs const 2/3) and the lea is re-hoisted
+008e53c0	99.4	200	10	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: knobs 273 variants + ~110 sink variants (time via Value ctor init/body/arg, Tn on clock/hd halves, statement orders, hd copy forms, pin/volatile stores) - ecx/edx clock ptr vs hd.b never moves
