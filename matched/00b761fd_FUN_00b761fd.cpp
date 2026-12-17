@@ -1,7 +1,10 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
-// STATUS: MATCH (gen_clusters: D11)
-// /O1 library stdcall forwarder: (a, b, obj) -> obj->M(b).
-struct Obj { int M(int x); };
+struct Obj {
+    int Method(int a);
+};
 
 // FUNCTION: 00b761fd
-int __stdcall F(int a, int b, Obj* o) { return o->M(b); }
+int __stdcall FUN_00b761fd(int unused, int a, Obj* obj) {
+    return obj->Method(a);
+}
