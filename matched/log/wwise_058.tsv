@@ -1,0 +1,5 @@
+009d7100	100.0	4	2	/O2 /Gy (1310)	derived dtor conditionally calling helper and tail-calling Base::~Base (cl 13.10)
+009dadc0	100.0	4	2	/O2 /Gy (1310)	InterlockedDecrement ref and ResetEvent on zero (cl 13.10)
+009dade0	100.0	4	2	/O2 /Gy (1310)	clear flag at +0x18 and SetEvent if count > 0 (cl 13.10)
+0098d760	100.0	4	2	/O2 /Gy (1310)	AK::SoundEngine::PostEvent 3-arg forwarding wrapper (cl 13.10)
+009933e0	100.0	4	2	/O2 /Gy (1310)	djb2 string hash loop (cl 13.10)
