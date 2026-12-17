@@ -1,0 +1,5 @@
+009da190	Wwise::Array_GetAtIndexOrNull	MATCH	100.0	matched/009da190_Wwise_Array_GetAtIndexOrNull.cpp
+009da470	Wwise::Obj_InitVtablesBase	MATCH	100.0	matched/009da470_Wwise_Obj_InitVtablesBase.cpp
+009da520	Wwise::Obj_InitVtableSet1	MATCH	100.0	matched/009da520_Wwise_Obj_InitVtableSet1.cpp
+00a0df70	Wwise_FUN_00a0df70	MATCH	100.0	matched/00a0df70_Wwise_FUN_00a0df70.cpp
+00a127a0	Wwise::Factory_CreateCritSecObject	MATCH	100.0	matched/00a127a0_Wwise_Factory_CreateCritSecObject.cpp
