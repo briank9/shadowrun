@@ -1,0 +1,30 @@
+// STATUS: MATCH (cl 13.10)
+// FUNCTION: 0x009a7f30
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCS);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCS);
+
+struct Item {
+    int pad[2];
+    Item* pNext;      // +0x08
+    unsigned int key; // +0x0c
+};
+
+struct Index {
+    char cs[24];      // +0x00..+0x17
+    Item* table[31];  // +0x18..+0x93
+    unsigned int cnt; // +0x94
+
+    void Insert(Item* item);
+};
+
+void Index::Insert(Item* item) {
+    EnterCriticalSection(cs);
+    unsigned int idx = item->key % 31;
+    item->pNext = table[idx];
+    table[idx] = item;
+    ++cnt;
+    LeaveCriticalSection(cs);
+}
