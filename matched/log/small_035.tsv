@@ -1,0 +1,20 @@
+00760250	100.0	1	1	default	SrPartyDataPipeFactory::vf00 int 0 (xor eax,eax; ret)
+00760390	100.0	1	1	default	SrGameDataPipe::vf04 thiscall void(2) ret 8
+00761370	100.0	0	1	default	srGameTypeDeathMatch::vf35 bool false (xor al,al; ret)
+00764ab0	100.0	1	1	default	srGameTypeExtraction::vf35 bool false (xor al,al; ret)
+00767ad0	100.0	1	1	default	srGameTypeCTF::vf35 bool false (xor al,al; ret)
+0076ec00	100.0	1	1	default	Stub_ReturnZeroFloat cdecl float 0 (fldz; ret)
+00770040	100.0	0	1	default	srAI::vf6A thiscall void(1) ret 4
+007700f0	100.0	1	1	default	srAI::vf40 thiscall void(2) ret 8
+00770110	100.0	1	1	default	srAI::vf2A thiscall void(1) ret 4
+0077bd60	100.0	1	1	default	Stub_NoOp_0077BD60 stdcall void(1) ret 4
+007842c0	100.0	0	1	default	srPlayer::vf34 thiscall void(1) ret 4
+00784330	100.0	1	1	default	srPlayer::vf20 bool false (xor al,al; ret)
+00784360	100.0	1	1	default	srPlayer::vf3B bool false (xor al,al; ret)
+007843c0	100.0	1	1	default	srPlayer::vf4D thiscall void(1) ret 4
+00797690	100.0	0	1	default	ControlsManager::vf13 thiscall void(1) ret 4
+0079e660	100.0	1	1	default	HUDElement::vf15 int 0 (xor eax,eax; ret)
+0079f820	100.0	1	1	default	srSector::vf28 thiscall void(1) ret 4
+0079f8b0	100.0	1	1	default	srSector::vf36 int 0 (xor eax,eax; ret)
+007a9620	100.0	0	1	default	Biped::vf41 thiscall float 0 (fldz; ret)
+007bc680	100.0	1	1	default	Biped::vf89 thiscall void(3) ret 0xc

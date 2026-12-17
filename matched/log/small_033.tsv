@@ -1,0 +1,20 @@
+006b8c70	100.0	1	1	default	LayerInstance::vf21 bool true (mov al,1; ret)
+006b90a0	100.0	1	1	default	HighCapacityRenderer::vf10 thiscall void(int) ret 4
+006b90b0	100.0	1	1	default	HighCapacityRenderer::vf11 thiscall void(int) ret 4
+006ba070	100.0	1	1	default	BakedComponent::vf01 thiscall void(3) ret 0xc
+006ba080	100.0	1	1	default	BakedComponent::vf02 thiscall void(2) ret 8
+006ba0e0	100.0	0	1	default	Stub_ReturnOneB bool true (mov al,1; ret)
+006c19f0	100.0	1	1	default	EffectElement::vf0E thiscall void(int) ret 4
+006c1a00	100.0	1	1	default	EffectElement::vf0F thiscall void(int) ret 4
+006c36e0	100.0	1	1	default	ProjectionComponent::vf01 thiscall void(3) ret 0xc
+006c36f0	100.0	0	1	default	ProjectionComponent::vf02 thiscall void(2) ret 8
+006c3d30	100.0	0	1	default	LightComponent::vf01 thiscall void(3) ret 0xc
+006c3d40	100.0	1	1	default	LightComponent::vf02 thiscall void(2) ret 8
+006c3d50	100.0	1	1	default	LightComponent::vf12 thiscall void(2) ret 8
+006c4000	100.0	1	1	default	ShapeComponent::vf02 thiscall void(2) ret 8
+006c4010	100.0	0	1	default	ShapeComponent::vf13 thiscall void(3) ret 0xc
+006c4470	100.0	2	1	default	ClusterComponent::vf01 thiscall void(3) ret 0xc
+006c4480	100.0	0	1	default	ClusterComponent::vf02 thiscall void(2) ret 8
+006c66b0	100.0	1	1	default	TubeComponent::vf01 thiscall void(3) ret 0xc
+006c66c0	100.0	1	1	default	TubeComponent::vf02 thiscall void(2) ret 8
+006c9850	100.0	1	1	default	ShapeRenderer::vf15 thiscall void(5) ret 0x14
