@@ -1,4 +1,4 @@
-// STATUS: 80.0% looks like a compiler vcall thunk (mov eax,[eax+0xe0]; jmp eax); ours picks edx
+// STATUS: MATCH
 namespace sr {
 struct srSector {
     virtual void v00();
@@ -65,5 +65,5 @@ struct srSector {
 // FUNCTION: 0079f8a0
 void __thiscall sr::srSector::vf37()
 {
-    this->v56();
+    typedef void (__thiscall *VF)(void*); void** vt = *(void***)this; VF f = (VF)(vt[56]); f = f ? f : f; f(this);
 }

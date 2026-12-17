@@ -1,0 +1,18 @@
+0076acb0	100.0	0	0	default	pre-existing match, verified with check.py (no work this run)
+0078af60	100.0	0	0	default	pre-existing match, verified with check.py (no work this run)
+0079cea0	100.0	0	0	default	pre-existing match, verified with check.py (no work this run)
+0079f8a0	100.0	0	3	default	sr::srSector::vf37 partial 80%: cast-pointer vcall via vt[56] with f = f ? f : f (edx->eax); MATCH
+00820a60	100.0	0	0	default	pre-existing match, verified with check.py (no work this run)
+008320c0	100.0	0	0	default	pre-existing match, verified with check.py (no work this run)
+008380a0	100.0	0	0	default	pre-existing match, verified with check.py (no work this run)
+008da150	100.0	0	0	default	pre-existing match, verified with check.py (no work this run)
+0091d6f0	100.0	0	0	default	pre-existing match, verified with check.py (no work this run)
+00945a10	100.0	0	5	default	Counter::Increment14 partial 20%: int-returning post-increment (old value survives in eax); MATCH
+00959560	100.0	0	2	default	vtable slot 0x8b tail call: cast-pointer via vt[0x8b] with f = f ? f : f; MATCH
+0098873e	0.0	0	0	default	linker thunk (delay-load stub: mov eax,imm; jmp), no file
+00b7df70	100.0	0	0	default	pre-existing match, verified with check.py (no work this run)
+00b8da11	100.0	0	0	default	pre-existing match, verified with check.py (no work this run)
+00b9fa8b	100.0	0	0	default	pre-existing match, verified with check.py (no work this run)
+00408300	100.0	0	0	default	pre-existing match, verified with check.py (no work this run)
+0042ffd0	100.0	0	0	default	pre-existing match, verified with check.py (no work this run)
+00441d10	100.0	0	0	default	pre-existing match, verified with check.py (no work this run)

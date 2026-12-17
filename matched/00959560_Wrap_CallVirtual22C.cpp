@@ -1,4 +1,4 @@
-// STATUS: 80.0% tail jmp through vtable slot 0x22c (eax form may differ)
+// STATUS: MATCH
 namespace wrap {
 struct Owned {
     void __thiscall Call22C();
@@ -8,6 +8,5 @@ struct Owned {
 // FUNCTION: 00959560
 void __thiscall wrap::Owned::Call22C()
 {
-    void (__thiscall ***vt)() = (void (__thiscall ***)())this;
-    return (*vt)[0x8b]();
+    typedef void (__thiscall *VF)(void*); void** vt = *(void***)this; VF f = (VF)(vt[0x8b]); f = f ? f : f; f(this);
 }
