@@ -64,15 +64,20 @@ def active(rows):
 def done_batches():
     return {os.path.basename(p)[:-4] for p in remote_files('matched/log/') if p.endswith('.tsv')}
 
+_QCACHE = {}
+
 def queue_batches(queue):
+    """batch names of a queue in file order (read once per run: the unlisted queue has thousands of batches)"""
+    if queue in _QCACHE:
+        return _QCACHE[queue]
     path = os.path.join(ROOT, 'matched/batches', f'{queue}.tsv')
     if not os.path.exists(path):
         sys.exit(f'no queue {path}')
-    seen = []
+    seen = {}
     for r in csv.DictReader(open(path), delimiter='\t'):
-        if r['batch'] not in seen:
-            seen.append(r['batch'])
-    return seen
+        seen.setdefault(r['batch'], None)
+    _QCACHE[queue] = list(seen)
+    return _QCACHE[queue]
 
 def me(argv):
     if '--who' in argv:
@@ -159,7 +164,7 @@ def cmd_take(argv):
         owner = {r['batch']: r['who'] for r in rows}
         for b in want:
             q = b.rsplit('_', 1)[0]
-            if b not in queue_batches(q):
+            if b not in set(queue_batches(q)):
                 sys.exit(f'no batch {b} in queue {q}')
             if b in done:
                 sys.exit(f'DONE {b}: its log is already on GitHub')
