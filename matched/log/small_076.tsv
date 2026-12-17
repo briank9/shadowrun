@@ -1,0 +1,20 @@
+00656720	100.0	1	1	default	mov eax,[ecx+0x36d8]; ret
+00656950	100.0	1	1	default	lea eax,[ecx+0xf0]; ret
+00658200	100.0	1	1	default	mov al,[ecx+0xa9]; ret
+00659100	100.0	0	1	default	mov [ecx], vftable; ret
+00659540	100.0	1	1	default	mov al,[ecx+0xb16]; ret
+00662ca0	100.0	1	1	default	mov dword [ecx],0; ret
+00680cd0	100.0	1	1	default	lea eax,[ecx+0xfb8]; ret
+0068acd0	100.0	0	1	default	mov al,[ecx+0x1151]; ret
+0068ce30	100.0	1	1	default	mov al,[ecx+0x12dc]; ret
+0069d240	100.0	1	1	default	add dword [ecx+0xc],1; ret 4
+006a9d00	100.0	1	1	default	fld dword [ecx+0xe8]; ret
+006b68b0	100.0	1	1	default	fld dword [ecx+0xc8]; ret
+006fbb80	100.0	0	1	default	mov al,[esp+4]; ret 0xc
+0070bcb0	100.0	1	1	default	mov eax,[ecx+0x2cc]; ret
+0070bd00	100.0	1	1	default	mov eax,[ecx+0x2d0]; ret
+0070bd10	100.0	1	1	default	mov eax,[ecx+0x320]; ret
+0070bd20	100.0	0	1	default	mov eax,[ecx+0x300]; ret
+0070bd30	100.0	1	1	default	mov eax,[ecx+0x2e0]; ret
+0070bd40	100.0	0	1	default	mov eax,[ecx+0x2f0]; ret
+0070bd50	100.0	1	1	default	mov eax,[ecx+0x310]; ret
