@@ -1,0 +1,5 @@
+00993700	100.0	15	2	/O2 /Gy (1310)	new MATCH (Wwise DJB2 string hash + lookup)
+00994a90	100.0	15	1	/O2 /Gy (1310)	new MATCH (Wwise smart-pointer Assign(p, bAddRef))
+00997200	100.0	15	2	/O2 /Gy (1310)	new MATCH (Wwise linear search returning Iter (8B items))
+00997b60	100.0	15	1	/O2 /Gy (1310)	new MATCH (Wwise linked-list RemoveFirst)
+0099a140	100.0	15	2	/O2 /Gy (1310)	new MATCH (Wwise linear search returning Iter (40B items))
