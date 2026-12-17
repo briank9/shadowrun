@@ -1,13 +1,9 @@
-// STATUS: 37.5% partial (cl 13.10.3077, /O2 /Gy; was 2.3%)
+// STATUS: 73.8%
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-extern const float g_f0b114;
-extern const float g_f0b038;
-
 // FUNCTION: 009c77d0
-float __cdecl Wwise_FUN_009c77d0(float a, float b, float c, float d) {
-  if (c < g_f0b114 || c > g_f0b038) {
-    return a;
-  }
-  return a + (b - a) * c + 0.0f;
+float __cdecl Wwise_LerpClamped(float a, float b, float t) {
+    if (t <= 0.0f) return a;
+    if (t < 1.0f) return a + (b - a) * t;
+    return b;
 }
