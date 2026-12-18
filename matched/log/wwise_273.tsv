@@ -1,0 +1,3 @@
+009c7ce0	100.0	67	0	/O2 /Gy	cl 13.10 intrinsic memset + dllimport GetForegroundWindow
+009c9950	100.0	67	0	/O2 /Gy	cl 13.10 AkArray::AddLast(int) bCanAdd helper
+009ced80	100.0	67	0	/O2 /Gy	cl 13.10 AkMap Exists/Set + inc count
