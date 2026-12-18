@@ -1,5 +1,5 @@
-// STATUS: 17.15% full body, not a match (18821 vs 18967 bytes, frame 7B4h vs 7D4h); positional score, about 76% of instructions line up.
-// Differs: SSE2 operand order and spills in the quaternion/matrix products, two fewer vec4 stack slots, second bone-flag loop, project() call order.
+// STATUS: 21.3% full body, not a match (19001 vs 18967 bytes, frame 7C4h vs 7D4h); positional score.
+// Differs: SSE2 register roles/spills in the quaternion setMul (original spills b(1),b(2),b(3) and reloads b(3)), stack slot order (vertA/vertB, mats), 16 bytes of frame, second bone-flag loop regs.
 // NOT NATURAL SOURCE: Resolve uses _ReadWriteBarrier() and borrows worldFromModel's storage for the handle entry, only to force the
 // store/reload of the original. With a plain local entry and no barrier the score is 8.09% (75.3% of instructions line up).
 extern "C" double __cdecl fabs(double);
@@ -48,9 +48,10 @@ struct hkQuaternion {
   hkVector4 m_vec;
   __forceinline const hkVector4& getImag() const { return m_vec; }
   __forceinline void setMul(const hkQuaternion& a, const hkQuaternion& b) {
+    const hkReal br = b.m_vec(3); 
     hkVector4 r; r.setCross(a.m_vec, b.m_vec);
-    r.addMul4(a.m_vec(3), b.m_vec); r.addMul4(b.m_vec(3), a.m_vec);
-    r(3) = a.m_vec(3) * b.m_vec(3) - a.m_vec.dot3(b.m_vec);
+    r.addMul4(a.m_vec(3), b.m_vec); r.addMul4(br, a.m_vec);
+    r(3) = a.m_vec(3) * br - a.m_vec.dot3(b.m_vec);
     m_vec = r;
   }
 };
@@ -85,7 +86,7 @@ __forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVe
   ret.addMul4(dd, quat.m_vec);
   { hkVector4 c; c.setCross(quat.m_vec, direction);
   ret.addMul4(quat.m_vec(3), c); }
-  for (int i = 0; i < 4; i++) v[i] = ret(i) + ret(i);
+  setAdd4(ret, ret);
 }
 
 struct hkaSkeleton {
@@ -377,8 +378,8 @@ void Biped::UpdateFootIk(Owner* owner)
         hkQsTransform pelvisXform;
         XformFromMatrix(&pelvisXform, &pelvis);
         pose->setBoneLocalSpace(0, pelvisXform);
-        if (vertA > g_eps) m_solverA->m_goal.addMul4(-Min(m_pelvis, vertA), m_solverA->m_up);
-        if (vertB > g_eps) m_solverB->m_goal.addMul4(-Min(m_pelvis, vertB), m_solverB->m_up);
+        if (vertA > g_eps) { hkReal n = -Min(m_pelvis, vertA); m_solverA->m_goal.addMul4(n, m_solverA->m_up); }
+        if (vertB > g_eps) { hkReal n = -Min(m_pelvis, vertB); m_solverB->m_goal.addMul4(n, m_solverB->m_up); }
         m_flags |= 4;
       }
       m_solverA->project(inA, &vertA, pose);

@@ -1,4 +1,6 @@
-// STATUS: 15.9% HUD buy menu and five rating rows, temporary layout and SSE2 scheduling differ
+// STATUS: 16.3% structure close (insn ~57%); frame 0x200 vs 0x1f8, regalloc (ebx zero/priceColor), SSE2 scheduling, k-loop filled/total spills differ
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();             // 00466680
@@ -107,7 +109,7 @@ struct Sprites {
     Sprite **first, **last, **end;
     int pad[2];
     struct Iterator {
-        Sprites* volatile owner;
+        Sprites* owner;
         Sprite **node, **end;
         Iterator() : node(0), end(0) {}
         void operator=(const Iterator& rhs) {
@@ -125,7 +127,7 @@ struct Sprites {
             }
         }
     };
-    Iterator Begin();                                              // 0091de90
+    __declspec(noalias) Iterator Begin();                                              // 0091de90
     __forceinline void Draw(const Vec2& pos, const Vec2& scale, Game*& game) {
         Iterator i = Begin();
         i.Draw(pos, scale, game, 1, 1);
@@ -240,6 +242,7 @@ void HUDBuy::Class_UpdateMotionStep(float x, float y, Labels* labels, Player* pl
     origin.y += y;
     Sprites::Iterator cursor;
     cursor = background.Begin();
+    _ReadWriteBarrier();
     while (cursor.node != cursor.end) {
         (*cursor.node)->Draw(origin, scale, game, horizontal, vertical, g_negOne);
         ++cursor.node;
@@ -468,28 +471,28 @@ void HUDBuy::Class_UpdateMotionStep(float x, float y, Labels* labels, Player* pl
         Vec2 pos;
         switch (k) {
         case 0:
-            filled = slot.object->first;
-            total = columns;
             pos = row1 * scale;
             pos += detail;
+            filled = slot.object->first;
+            total = columns;
             break;
         case 1:
-            filled = slot.object->second;
-            total = columns;
             pos = row2 * scale;
             pos += detail;
+            filled = slot.object->second;
+            total = columns;
             break;
         case 2:
-            filled = slot.object->third;
-            total = columns;
             pos = row3 * scale;
             pos += detail;
+            filled = slot.object->third;
+            total = columns;
             break;
         case 3:
-            filled = slot.object->fourth;
-            total = columns;
             pos = row4 * scale;
             pos += detail;
+            filled = slot.object->fourth;
+            total = columns;
             break;
         case 4:
             pos = row5 * scale;
@@ -512,7 +515,7 @@ void HUDBuy::Class_UpdateMotionStep(float x, float y, Labels* labels, Player* pl
             break;
         }
         for (int j = 0; j < total; ++j) {
-            if (j >= filled) {
+            if (filled <= j) {
                 cursor = emptyIcons.Begin();
                 cursor.Draw(pos, scale, game, 1, 1);
             } else {

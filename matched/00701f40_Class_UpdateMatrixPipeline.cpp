@@ -1,4 +1,4 @@
-// STATUS: 15.3% all blocks, calls and constants present (71.5% of instructions line up in an aligned diff); frame 0x1D8 vs 0x1F8, 'this' is kept in ebx instead of on the stack, and xmm scheduling of the quaternion products differs
+// STATUS: 30.0% byte score (insn-aligned ~71%, esp offsets masked). Frame 0x1E8 vs 0x1F8, original spills this to [esp+0x40] and keeps obj/lock cs in ebx (ours keeps this in ebx); xmm scheduling of quaternion products differs
 #include <math.h>
 #include <string.h>
 #pragma intrinsic(sqrt, fabs)
@@ -298,12 +298,12 @@ struct Cs { int c[6]; };
 struct CsCount : Cs { long n; };
 struct Lock {
     Cs* cs;
-    Lock(Cs* c) : cs(c) { EnterCriticalSection(c); }
+    Lock(Cs* c) { cs = c; EnterCriticalSection(cs); }
     ~Lock() { LeaveCriticalSection(cs); }
 };
 struct ReadLock {
     CsCount* cs;
-    ReadLock(CsCount* c) : cs(c) { EnterCriticalSection(c); InterlockedIncrement(&c->n); }
+    ReadLock(CsCount* c) { cs = c; EnterCriticalSection(cs); InterlockedIncrement(&cs->n); }
     ~ReadLock() { InterlockedDecrement(&cs->n); LeaveCriticalSection(cs); }
 };
 extern int g_cells;                                   // 0x110127c
@@ -339,20 +339,21 @@ bool Manager::Update(Scene* s, Target* obj, Consts* k)
     s->view->df = !s->view->de && !s->view->dd;
     s->view->e0 = false;
     Vec4 base;
-    if (s->view->dc) {
-        GetItemRect(s->item, &base);
-        k->AddVec(s, 0x11f, base);
-    } else if (s->view->dd) {
-        QueryRect(s->item, s->alt, s->key, s->p0, s->p1, &base);
+    if (s->view->dc || s->view->dd) {
+        if (s->view->dc)
+            GetItemRect(s->item, &base);
+        else
+            QueryRect(s->item, s->alt, s->key, s->p0, s->p1, &base);
         k->AddVec(s, 0x11f, base);
     }
     if (s->on && obj) {
-        Target* target = obj;
-        int index = target->index;
+        int index = obj->index;
         if (IsFree(index)) {
             Lock lock(&cs234);
-            k->AddBlock(s, 0x23, Block(Extract(index)), 7);
+            void* blk = Block(Extract(index));
+            k->AddBlock(s, 0x23, blk, 7);
         } else {
+            Target* target = obj;
             ReadLock lock(&cs250);
             if (HasParent(index)) {
                 index = probes[index].parent;
@@ -476,6 +477,7 @@ bool Manager::Update(Scene* s, Target* obj, Consts* k)
                         if (t < 0.0f) t = 0.0f;
                         else if (t > 1.0f) t = 1.0f;
                         t = t * 3.0 * t - t * 2.0 * t * t;
+                        Quat fwd(0.0f, 0.0f, -1.0f, 0.0f);
                         Quat fromDir, toDir, cam, invCam, sun, invSun, sun2, invSun2;
                         Vec3 angles;
                         {
@@ -509,7 +511,6 @@ bool Manager::Update(Scene* s, Target* obj, Consts* k)
                         invSun.Positive();
                         sun2.Positive();
                         invSun2.Positive();
-                        Quat fwd(0.0f, 0.0f, -1.0f, 0.0f);
                         Vec3 n1;
                         {
                             Quat r = invSun.Rotate(fwd, sun);

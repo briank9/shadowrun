@@ -1,0 +1,1 @@
+008d1820	18.5	126287	6	default	unchanged: frame 0x458 vs 0x478; orig keeps dead stores of both Id8 ignore-id locals in own slots (0x23c/0x24c) + extra temps 0x294-0x2b4; SetIgnore(const Id8&) raises insn 59.3->60.1% but bytes stay 18.5%; first length drift at frame-init store order (0xde)

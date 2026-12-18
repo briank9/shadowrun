@@ -1,0 +1,1 @@
+0092f040	17.7	2400	30	default	improved from 15.1%: frame 0x248->0x220 (6 header pos locals -> one reused Vec2 pos, placement new keeps direct stores), slots loop branch order; remaining: slot order, ebx/edi zero swap, SSE2 roles
