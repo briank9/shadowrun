@@ -1,35 +1,46 @@
-// STATUS: 84.6% partial (COMPILER 1310; was 47.3% with VS2005)
+// STATUS: MATCH (cl 13.10)
+// FUNCTION: 0x009b26f0
 // COMPILER: 1310
-struct Obj9b26f0 {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
+// FLAGS: /O2 /Gy
+
+struct Obj {
+    virtual void Vf0();
+    virtual void Vf4();
+    virtual void Release();
     void Set(int x);
 };
-struct Sub264_9b26f0 {
-    Obj9b26f0* Unload(int arg);
+
+struct Sub264 {
+    Obj* GetPtrAndAddRef(int id);
 };
-struct Sub9b26f0 {
-    int Fn(Obj9b26f0* o);
+
+struct SubAC {
+    int Remove(Obj* p);
 };
-struct Sys9b26f0 {
-    char pad_0[0x264];
-    Sub264_9b26f0 sub264;
+
+struct Sys {
+    char pad[0x264];
+    Sub264 m_sub264;
 };
-struct Eng9b26f0 {
-    char pad_0[0xac];
-    Sub9b26f0 sub_ac;
-    long Init(int arg);
+
+extern Sys* g_pSys;
+
+struct Owner {
+    char pad[0xac];
+    SubAC m_subAC;
+
+    int RemoveChild(int id);
 };
-extern Sys9b26f0* g_009b26f0_sys;
-// FUNCTION: 009b26f0
-long Eng9b26f0::Init(int arg) {
-    Obj9b26f0* o = g_009b26f0_sys->sub264.Unload(arg);
-    if (o == 0) return 0xf;
-    int r = sub_ac.Fn(o);
+
+int Owner::RemoveChild(int id) {
+    Obj* p = g_pSys->m_sub264.GetPtrAndAddRef(id);
+    if (!p)
+        return 0xf;
+    int r = m_subAC.Remove(p);
     if (r == 1) {
-        o->Set(0);
+        p->Set(0);
+        p->Release();
     }
-    o->v2();
+    p->Release();
     return r;
 }
