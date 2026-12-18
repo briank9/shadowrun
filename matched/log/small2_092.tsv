@@ -1,0 +1,18 @@
+00829620	100.0	29	0		already matched
+00858b70	100.0	29	0		already matched
+00858b90	100.0	29	0		already matched
+00861ce0	100.0	29	0		already matched
+0086ead0	100.0	29	0		already matched
+0093f190	100.0	29	0		already matched
+00952bb0	100.0	29	0		already matched
+00952bd0	100.0	29	0		already matched
+00952c90	100.0	29	0		already matched
+00a3bb78	100.0	29	1	/O1 /Oy- /Gy /hotpatch	MATCH: /O1 /Oy- /Gy /hotpatch emits tail jmp
+00b74ab1	100.0	29	0		already matched
+00b74ace	100.0	29	0		already matched
+00b763a7	100.0	29	0		already matched
+00b777c9	100.0	29	0		already matched
+00b7fe44	100.0	29	0		already matched
+00b7fe61	100.0	29	0		already matched
+00b80898	100.0	29	1	/O1 /Gy	MATCH: extern globals + /O1 /Gy
+00b81a6f	100.0	29	0		already matched

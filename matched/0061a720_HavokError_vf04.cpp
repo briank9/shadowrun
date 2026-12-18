@@ -1,17 +1,17 @@
-// STATUS: 75.9% (partial; header was wrongly MATCH)
+struct hkBool {
+    bool m_bool;
+    hkBool(bool b) : m_bool(b) {}
+};
 struct HashTableFind {
     int FindValue(void* key, int zero);
 };
-
 struct HavokError {
     char pad_0[8];
     HashTableFind table;
-    void vf04(bool* out, void* key);
+    hkBool vf04(void* key);
 };
-
 // FUNCTION: 0061a720
-void HavokError::vf04(bool* out, void* key)
+hkBool HavokError::vf04(void* key)
 {
-    int r = this->table.FindValue(key, 0);
-    *out = (r == 0);
+    return hkBool(this->table.FindValue(key, 0) == 0);
 }
