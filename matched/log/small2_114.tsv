@@ -1,0 +1,20 @@
+00b7fd5d	100.0	34	0		already matched
+00b7fd9d	100.0	34	0		already matched
+00b7fe7e	100.0	34	0		already matched
+00b7fea0	100.0	34	0		already matched
+00b7fee0	100.0	34	0		already matched
+00b802ef	100.0	34	0		already matched
+00b80c74	100.0	34	0		already matched
+00b80da3	100.0	34	0		already matched
+00b837e0	100.0	34	1	/O1 /Gy	MATCH: /O1 /Gy with int return emits xor eax,eax; inc eax
+00b85434	100.0	34	0		already matched
+00b85488	100.0	34	0		already matched
+00b85585	100.0	34	0		already matched
+00b85e58	100.0	34	0		already matched
+00b884e2	100.0	34	0		already matched
+00b8de71	100.0	34	0		already matched
+00b8e0b0	100.0	34	0		already matched
+00ba0b52	100.0	34	0		already matched
+00ba2c78	100.0	34	0		already matched
+00bab25a	100.0	34	0		already matched
+00baf9b6	100.0	34	0		already matched

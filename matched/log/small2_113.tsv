@@ -1,0 +1,18 @@
+0073eb30	100.0	34	0		already matched
+0073fe50	100.0	34	0		already matched
+00770ab0	100.0	34	0		already matched
+00797940	100.0	34	0		already matched
+0079ceb0	100.0	34	3		MATCH: inverted if (f && !flagD) / if (!f && !flagE) return false; return true;
+007d1470	100.0	34	0		already matched
+007f5640	100.0	34	0		already matched
+008444c0	100.0	34	0		already matched
+00881570	100.0	34	0		already matched
+0088d5b0	100.0	34	0		already matched
+008c7c40	100.0	34	0		already matched
+008cf170	100.0	34	0		already matched
+00906500	100.0	34	0		already matched
+0093f470	100.0	34	0		already matched
+00978aa0	100.0	34	0		already matched
+00b74a8f	100.0	34	0		already matched
+00b768cb	100.0	34	0		already matched
+00b7fd3b	100.0	34	0		already matched
