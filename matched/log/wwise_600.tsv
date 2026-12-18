@@ -1,0 +1,2 @@
+009afd40	100.0	175	3	/O2 /Gy	matched Dispatch_VirtualByType
+009aff20	0.0	175	4	/O2 /Gy	skipped placement new null-check diff (40.0%)
