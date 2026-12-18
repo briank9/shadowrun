@@ -1,32 +1,28 @@
-// STATUS: 75.5%
+// STATUS: MATCH (cl 13.10)
+// FUNCTION: 0x009a2d90
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
-struct Key { int a; int b; };
-struct Node {
-    Node* next;
-    int a;
-    int b;
+
+struct Node { Node* pNext; int a; int b; };
+struct Key {
+    int a; int b;
+    bool operator==(const Key& o) const { return a == o.a && b == o.b; }
 };
-struct Iter {
-    Node* cur;
-    Node* prev;
+struct Iter { Node* pItem; };
+struct IterEx : Iter {
+    Node* pPrev;
+    IterEx& operator++() { pPrev = pItem; pItem = pItem->pNext; return *this; }
 };
 struct List {
-    Node* first;
-    Iter& FindEx(Iter& out, const Key& k);
+    Node* m_pFirst;
+    IterEx BeginEx() { IterEx it; it.pItem = m_pFirst; it.pPrev = 0; return it; }
+    IterEx FindEx(const Key& key);
 };
-// FUNCTION: 009a2d90
-Iter& List::FindEx(Iter& out, const Key& k) {
-    Node* p = 0;
-    Node* c = first;
-    while (c != 0) {
-        if (k.a == c->a && k.b == c->b) {
+IterEx List::FindEx(const Key& key) {
+    IterEx it = BeginEx();
+    while (it.pItem != 0) {
+        if (key.a == it.pItem->a && key.b == it.pItem->b)
             break;
-        }
-        p = c;
-        c = c->next;
+        ++it;
     }
-    out.prev = p;
-    out.cur = c;
-    return out;
+    return it;
 }
