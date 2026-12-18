@@ -1,0 +1,5 @@
+00985660	100.0	0	0	-	already MATCH on main (automatch), nothing to do
+00985670	100.0	0	0	-	already MATCH on main (automatch), nothing to do
+00988cf7	100.0	60	2	/O2 /Gy /EHsc (default)	arg in eax: static noinline callee + caller in same file
+0098afc0	100.0	0	0	-	already MATCH on main (automatch), nothing to do
+0098e170	100.0	0	0	-	already MATCH on main (automatch), nothing to do

@@ -1,0 +1,5 @@
+00973370	100.0	0	0	-	already MATCH on main (automatch), nothing to do
+009735a0	100.0	0	0	-	already MATCH on main (automatch), nothing to do
+00985db0	100.0	0	0	-	already MATCH on main (automatch), nothing to do
+009867d0	100.0	0	0	-	already MATCH on main (automatch), nothing to do
+00988ccc	100.0	60	2	/O2 /Gy /EHsc (default)	return (char*)this + field 0x3c
