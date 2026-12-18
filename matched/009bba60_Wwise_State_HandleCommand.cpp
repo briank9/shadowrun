@@ -1,0 +1,50 @@
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+namespace Wwise {
+
+struct StateObj {
+    virtual void v00();
+    virtual void OnCmd5(int a3); // 0x04
+    virtual void v08();
+    virtual void v0c();
+    virtual void v10();
+    virtual void v14();
+    virtual void OnCmd1Post();   // 0x18
+    virtual void v1c();
+    virtual void v20();
+    virtual void SetState(int s);// 0x24
+
+    unsigned char m_pad04[0xa8];
+    unsigned char m_flags_ac;    // 0xac
+
+    void State_HandleCommand(int cmd, int a2, int a3);
+};
+
+// FUNCTION: 009bba60
+void StateObj::State_HandleCommand(int cmd, int a2, int a3) {
+    switch (cmd) {
+    case 1:
+        SetState(9);
+        m_flags_ac |= 0x08;
+        OnCmd1Post();
+        break;
+    case 2:
+        if (a2 == 1) {
+            m_flags_ac &= ~0x08;
+            m_flags_ac |= 0x40;
+            SetState(0x13);
+        }
+        break;
+    case 3:
+        SetState(3);
+        break;
+    case 4:
+        SetState(4);
+        break;
+    case 5:
+        OnCmd5(a3);
+        break;
+    }
+}
+
+} // namespace Wwise
