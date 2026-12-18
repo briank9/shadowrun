@@ -1,0 +1,36 @@
+// STATUS: MATCH
+// Wwise::Buckets_FreeAll31
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+
+namespace AK {
+namespace MemoryMgr {
+int __cdecl Free(long poolId, void* ptr);
+}
+}
+
+struct Node {
+    Node* next;
+};
+
+struct HashList {
+    long poolId;
+    Node* buckets[31];
+    unsigned int count;
+
+    void RemoveAll();
+};
+
+// FUNCTION: 009a06e0
+void HashList::RemoveAll() {
+    for (unsigned int i = 0; i < 31; ++i) {
+        Node* p = buckets[i];
+        while (p) {
+            Node* next = p->next;
+            AK::MemoryMgr::Free(poolId, p);
+            p = next;
+        }
+        buckets[i] = 0;
+    }
+    count = 0;
+}
