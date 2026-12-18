@@ -1,0 +1,3 @@
+008eadd0	3.5	282	2	-	skipped Ray SetFromPoints eps diff
+0060c5b0	100.0	283	1	-	matched Havok setTransformedInversePos
+00707eb0	100.0	283	1	-	matched Array Item72 operator=
