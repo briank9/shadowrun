@@ -1,0 +1,3 @@
+009c84b0	100.0	154	0	/O2 /Gy	Wwise_FUN_009c84b0 matched 1310 (stride-12 clone of 009ae7c0)
+009c85a0	100.0	154	0	/O2 /Gy	Wwise::Pool_InitNodes24 matched 1310 (clone of 009ae7c0)
+009d1a60	0.0	154	0	/O2 /Gy	Wwise::Audio_InitFormatDescriptor custom eax/cx calling convention
