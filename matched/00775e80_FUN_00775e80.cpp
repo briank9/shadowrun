@@ -1,4 +1,4 @@
-// STATUS: 19.0% Steering and path selection. Stack slots, vector math and branch layout differ. Real size 7249 (TSV 7241).
+// STATUS: 22.5% (insn 39.6%; esp-masked ~76%) Polar ctor defined in-file noinline (LTCG-style). Steering and path selection. Stack slots, vector math and branch layout differ. Real size 7249 (TSV 7241).
 #include <math.h>
 
 struct Vec3 {
@@ -44,7 +44,7 @@ struct Angles {
 };
 struct Polar {
     float pitch, yaw, distance;
-    Polar(const Vec3&, const Vec3&);                              // 0x5ea290
+    __declspec(noinline) Polar(const Vec3& a, const Vec3& b) { Vec3 d(b.x-a.x,b.y-a.y,b.z-a.z); pitch=d.x; yaw=d.z; distance=(float)sqrt((double)(d.x*d.x+d.y*d.y+d.z*d.z)); }
     Polar& operator=(const Polar& p) {
         pitch = p.pitch; yaw = p.yaw; distance = p.distance;
         return *this;
@@ -250,7 +250,7 @@ struct Actor {
     bool FUN_00775e80(Polar*);
 };
 
-// FUNCTION: 00775e80
+// FUNCTION: 00775e80 ?FUN_00775e80@Actor@@QAE_NPAUPolar@@@Z
 bool Actor::FUN_00775e80(Polar* out) {
     Body* b = body;
     if (!b || !enabled) return false;

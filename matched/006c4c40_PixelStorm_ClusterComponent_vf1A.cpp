@@ -1,4 +1,4 @@
-// STATUS: 10.3% Matrix copies, aligned locals, and SSE2 allocation differ.
+// STATUS: 10.3% (insn 36.8%) frame 0x3b4 vs 0x364; SSE2 matrix roles, local slot layout, Particle copy SRA differ.
 struct AllocDesc {};
 struct CriticalSection;
 extern AllocDesc g_allocDesc;                   // 0x11e86e0
@@ -267,7 +267,8 @@ struct ClusterComponent {
     char pad154[0x160-0x154];
     Bounds bounds;
     int pad18c;
-    unsigned flags;
+    unsigned enabled:1;
+    unsigned loop:1;
     char pad194[0x1a0-0x194];
     Mat local;
     Mat previous;
@@ -280,9 +281,9 @@ struct ClusterComponent {
 
 #pragma pack(pop)
 
-// FUNCTION: 006c4c40
+// FUNCTION: 006c4c40 ?vf1A@ClusterComponent@PixelStorm@@UAE_NPAUParams@@@Z
 bool ClusterComponent::vf1A(Params* p) {
-    if (!(flags & 1)) return false;
+    if (!enabled) return false;
     __declspec(align(16)) Mat saved = frame->transform;
     memcpy_s(channels,64,p->channels,64);
 
@@ -321,10 +322,10 @@ bool ClusterComponent::vf1A(Params* p) {
                 float dt = p->dt;
                 float time = dt*particle->rate + particle->age;
                 __declspec(align(16)) Mat old = particle->transform;
-                if (time >= 1.0f) {
-                    time = 0.99999f;
-                } else {
+                if (time < 1.0f) {
                     modifier->Simulate(channels,this,data,&particle->transform.t,data+17,0,dt,p->rest[0]);
+                } else {
+                    time = 0.99999f;
                 }
                 __declspec(align(16)) Mat product;
                 product.multiply(saved,particle->transform);
@@ -402,9 +403,9 @@ bool ClusterComponent::vf1A(Params* p) {
     age += speed*p->dt;
     if (age >= 1) {
         age = 1;
-        if (flags & 2) Restart(p);
+        if (loop) Restart(p);
         else if (Finished()) Stop();
     }
-    return (flags & 1) != 0;
+    return enabled;
 }
 }

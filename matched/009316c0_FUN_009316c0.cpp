@@ -248,7 +248,7 @@ struct HUDBuy {
     void FUN_009316c0(float, float, Context*, Player*, int, Directory*);
 };
 
-// FUNCTION: 009316c0
+// FUNCTION: 009316c0 ?FUN_009316c0@HUDBuy@sr@@QAEXMMPAUContext@@PAUPlayer@@HPAUDirectory@@@Z
 void HUDBuy::FUN_009316c0(float x, float y, Context* context, Player* player, int, Directory* directory) {
     Roster* roster = directory->Find(&player->key);
     int count = directory->Count(roster);

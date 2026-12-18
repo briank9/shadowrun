@@ -1,0 +1,1 @@
+00775e80	22.5	17869	6	default	improved from 19.0%: Polar(const Vec3&,const Vec3&) defined in-file noinline; insn 39.6%, esp-masked 76%; remaining: frame 0x10 short, cvtss2sd [mem] vs movss+cvtps2pd family, b kept in ebx in original. Real size 7249 (TSV 7241).
