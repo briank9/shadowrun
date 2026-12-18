@@ -1,0 +1,18 @@
+00978820	100.0	28	0		already matched
+00985790	100.0	28	0		already matched
+009899c0	42.9	28	0		CRT _ftol2_sse hand-written x87 st0 entry asm
+00b73f41	100.0	28	0		already matched
+00b73f82	100.0	28	0		already matched
+00b74850	100.0	28	1	1310 /O1 /Gy	MATCH: cl 13.10 /O1 /Gy emits jl/jg range check
+00b748bb	100.0	28	1	1310 /O1 /Gy	MATCH: cl 13.10 /O1 /Gy emits jl/jg range check
+00b753d1	100.0	28	0		already matched
+00b76136	100.0	28	0		already matched
+00b76649	100.0	28	0		already matched
+00b77f43	100.0	28	0		already matched
+00b800f2	100.0	28	0		already matched
+00b8335a	100.0	28	0		already matched
+00b858d3	100.0	28	0		already matched
+00b85ce4	100.0	28	0		already matched
+00b85d00	100.0	28	0		already matched
+00b85d1c	100.0	28	0		already matched
+00b85d38	100.0	28	0		already matched
