@@ -1,0 +1,3 @@
+0060aaa0	100.0	261	0	/O2 /Gy	MATCH ParseType strcmp chain
+009b8c30	0.0	261	0	-	skip Wwise AkList refcount
+00b02320	0.0	261	0	-	skip Havok x87 matrix transform

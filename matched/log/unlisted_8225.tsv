@@ -1,0 +1,3 @@
+00672660	0.0	264	0	-	skip Win32 CreateProcess/file helper
+005745c0	100.0	265	0	/O2 /Gy /EHsc	MATCH Array<Rec20>::Resize
+0057a5f0	100.0	265	0	/O2 /Gy /EHsc	MATCH Array<Rec10>::Resize
