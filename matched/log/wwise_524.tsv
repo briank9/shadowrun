@@ -1,0 +1,3 @@
+009b0950	58.4	137	4	/O2 /Gy	neg/sbb/add vs branchy Set return + zero-init order
+009b0e40	100.0	137	2	/O2 /Gy	matched with RemoveFirst loop
+009c1cd0	100.0	137	2	/O2 /Gy	matched with 24-byte ActionRec and 5-bit signed curve bitfield
