@@ -1,0 +1,20 @@
+00574280	100.0	42	0		already matched
+00579720	100.0	42	0		already matched
+0058deb0	100.0	42	0		already matched
+00596330	100.0	42	0		already matched
+00596a50	100.0	42	0		already matched
+0059fa80	100.0	42	0		already matched
+005d8b40	100.0	42	0		already matched
+005d8b70	100.0	42	0		already matched
+005d8d90	100.0	42	0		already matched
+005f5fd0	100.0	42	0		already matched
+0060c190	100.0	42	0		already matched
+00633a50	100.0	42	0		already matched
+00658140	100.0	42	0		already matched
+0065fe70	100.0	42	0		already matched
+00660bd0	21.4	42	9	/O1 /Gy	skipped: top-tested unsigned loop with add edi,1
+00667ba0	100.0	42	0		already matched
+0066bf40	100.0	42	3	/O2 /Gy	matched by loading f16c before branch and flipping ternary
+00670500	100.0	42	0		already matched
+006705a0	100.0	42	0		already matched
+00679a20	100.0	42	0		already matched
