@@ -1,0 +1,3 @@
+009de1c0	100.0	132	0	/O2 /Gy	Wwise::Vector_GrowDwordArray2 matched 1310 (clone of 009da0f0)
+009e0990	67.4	132	0	/O1 /Gy /arch:SSE2	existing partial in matched/ (0xf65be0 vtable literal)
+0098bb70	88.0	133	0	/O2 /Gy	AK::SoundEngine::UnloadBank 133B exact; m_f10=eResult scheduling before jne

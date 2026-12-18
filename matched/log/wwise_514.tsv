@@ -1,0 +1,3 @@
+009da0f0	100.0	132	0	/O2 /Gy	Wwise::Buf_ReallocDwordsGrow matched 1310
+009daca0	100.0	132	0	/O2 /Gy	Wwise::Thread_StopAndClose matched 1310
+009de130	100.0	132	0	/O2 /Gy	Wwise::Vec_GrowSlots4 matched 1310 (clone of 009da0f0)
