@@ -1,0 +1,18 @@
+00791e06	0.0	37	0		skipped Catch_All funclet
+007f5b90	100.0	37	0		already matched
+008158e0	100.0	37	0		already matched
+00882b80	100.0	37	0		already matched
+008b6990	100.0	37	0		already matched
+008bb5e0	100.0	37	0		already matched
+008efb70	100.0	37	0		already matched
+00915249	0.0	37	0		skipped Catch_All funclet
+0091531b	0.0	37	0		skipped Catch_All funclet
+0093a880	100.0	37	0		already matched
+0093ff40	100.0	37	0		already matched
+009403f0	100.0	37	0		already matched
+00981b80	100.0	37	0		already matched
+00987d40	100.0	37	16	/O2 /Gy /arch:SSE2	_mm_storel_epi64(_mm_setzero_si128()) before InitializeCriticalSection
+00b74c98	100.0	37	0		already matched
+00b77602	100.0	37	0		already matched
+00b7fdd0	100.0	37	0		already matched
+00b8027c	100.0	37	0		already matched
