@@ -1,0 +1,3 @@
+009ae3b0	100.0	100	2	/O2 /Gy	check bitfield and forward value to subobject
+009b9b40	100.0	100	1	/O2 /Gy	set flag bit 5, post message, notify virtuals
+009ba620	100.0	100	1	/O2 /Gy	lazy-alloc extra and set field by switch index
