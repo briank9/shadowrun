@@ -1,0 +1,3 @@
+009daec0	100.0	152	2	/O2 /Gy	matched (AkMin double-eval wcslen)
+009e32f0	45.4	152	3	/O2 /Gy /arch:SSE	SSE register allocation / extra movaps
+00990940	59.5	153	6	/O2 /Gy	register scheduling around m_sub38.Update
