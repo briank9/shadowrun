@@ -1,0 +1,5 @@
+00ae2800	100.0	20	1	default	vptr store
+00af6320	100.0	20	1	default	this+off+0x10
+00af7c20	100.0	20	1	default	stdcall(this) passthrough
+00b11290	100.0	20	1	default	tail jmp vslot13 via fnptr cast; int return gives eax
+00b11490	100.0	20	1	/O2 /Gy	x87: FLAGS /O2 /Gy

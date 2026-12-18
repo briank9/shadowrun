@@ -1,0 +1,5 @@
+00985f70	100.0	30	1		uninitialised char local returned
+0098937b	100.0	30	1		__readfsdword(0x18) intrinsic
+0098add0	100.0	30	1		simple member getter/vptr store
+0098dc50	100.0	30	1		simple member getter/vptr store
+0098e260	100.0	30	1		simple member getter/vptr store

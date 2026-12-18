@@ -1,0 +1,5 @@
+00838370	100.0	0	0	default	automatch file already present, MATCH
+00838390	100.0	0	0	default	automatch file already present, MATCH
+0083ca70	100.0	20	1	/O2 /Gy	cdecl double fabs, x87 (no SSE2), #pragma intrinsic(fabs)
+0083e840	100.0	0	0	default	automatch file already present, MATCH
+00843390	100.0	0	0	default	automatch file already present, MATCH

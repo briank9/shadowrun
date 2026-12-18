@@ -1,0 +1,5 @@
+00476710	100.0	20	1	default	p+0xc
+0047c400	100.0	20	1	default	_mm_prefetch NTA
+0047f240	100.0	20	1	default	stdcall g(0)
+004845a0	100.0	20	1	default	&0xffff0000
+004845b0	100.0	20	1	default	&0xc000

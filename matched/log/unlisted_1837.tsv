@@ -1,0 +1,5 @@
+00497b10	100.0	20	2		MATCH: volatile int field gives mov+sar 24 (not movsx byte)
+0049ac60	100.0	20	1		MATCH
+0049ac70	100.0	20	1		MATCH
+0049b8e0	100.0	20	1		MATCH
+0049d8e0	100.0	20	1		MATCH

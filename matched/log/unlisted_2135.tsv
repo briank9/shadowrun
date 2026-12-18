@@ -1,0 +1,5 @@
+00b1ebf0	100.0	20	1	default	flag&1
+00b1ec00	100.0	20	1	default	byte&1
+00b254e0	100.0	20	1	default	getter
+00b34710	100.0	20	1	default	ret 8 setter
+00b398f0	100.0	20	1	default	vptr store
