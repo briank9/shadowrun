@@ -1,0 +1,3 @@
+009d6290	95.0	101	3	/O2 /Gy	partial; 101/101B, reg swap eax/edx on vf30 call
+009db120	100.0	101	2	/O2 /Gy	matched; hoisted poolId across dllimport wcslen
+009db8f0	100.0	101	2	/O2 /Gy	matched; hoisted poolId across dllimport wcslen
