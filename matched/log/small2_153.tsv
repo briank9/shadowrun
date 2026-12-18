@@ -1,0 +1,20 @@
+007577b0	41.9	43	1	/O2 /Gy	skipped: by-value pair load order
+007cbfd0	100.0	43	0		already matched
+007db960	100.0	43	0		already matched
+007f5c00	100.0	43	0		already matched
+00822440	100.0	43	0		already matched
+00832680	100.0	43	0		already matched
+00843c30	100.0	43	0		already matched
+00845550	100.0	43	0		already matched
+00847f80	100.0	43	0		already matched
+00888d10	100.0	43	0		already matched
+008a6090	100.0	43	0		already matched
+008b92b0	100.0	43	0		already matched
+008b92e0	100.0	43	0		already matched
+008baeb0	100.0	43	0		already matched
+008bb670	100.0	43	0		already matched
+008bf850	100.0	43	0		already matched
+008c0650	100.0	43	0		already matched
+008c8010	100.0	43	0		already matched
+008d0630	53.5	43	1	/O2 /Gy	skipped: bitfield folded to and 0x6000
+008db510	100.0	43	0		already matched
