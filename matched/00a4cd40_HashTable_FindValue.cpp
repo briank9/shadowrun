@@ -1,4 +1,4 @@
-// STATUS: 97.1% final add edx,eax vs add eax,edx (m+i operand order)
+// STATUS: MATCH
 struct HT {
   unsigned* keys;
   int pad;
@@ -12,7 +12,7 @@ int __thiscall HT::Find(unsigned key, int def) {
   unsigned i = (key >> 4) * 0x9e3779b1 & m;
   unsigned c = k[i];
   while (c != 0) {
-    if (c == key) return *(int*)((char*)k + 4 + (m + i) * 4);
+    if (c == key) return (int)k[mask + 1 + i];
     i = (i + 1) & m;
     c = k[i];
   }

@@ -1,11 +1,11 @@
-// STATUS: 97.6% Both 617 bytes. Three x87 operand orders differ in angular A multiplication, linear A addition and angular B addition.
+// STATUS: 99.0% improved from 97.6%: bypass axisB ref + pin { float& q = x; q = a.x * r; } in setMul(V4,float) + pin y in mul; left 1 x87 flip (1b0 velA.add z)
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) V4 {
     float x, y, z, w;
     __forceinline void setSub(const V4& a, const V4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
     __forceinline void setMul(const V4& a, const V4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; }
-    __forceinline void setMul(const V4& a, float r) { x = a.x * r; y = a.y * r; z = a.z * r; w = a.w * r; }
-    __forceinline void mul(const V4& a) { x *= a.x; y *= a.y; z *= a.z; }
+    __forceinline void setMul(const V4& a, float r) { { float& q = x; q = a.x * r; } y = a.y * r; z = a.z * r; w = a.w * r; }
+    __forceinline void mul(const V4& a) { x *= a.x; { float& q = y; q *= a.y; } z *= a.z; }
     __forceinline void add(const V4& a) { x += a.x; y += a.y; z += a.z; }
     __forceinline void sub(const V4& a) { x -= a.x; y -= a.y; z -= a.z; }
     __forceinline float sum() const { return x + y + z; }
@@ -48,8 +48,7 @@ void Physics_ApplyContactImpulse(int arg1, int arg2, const Jacobian* jac, Body* 
     velA.add(linearA);
     velB.sub(linearB);
     massA.mul(jac->angularA);
-    const V4& axisB = jac->angularB;
-    massB.mul(axisB);
+    massB.mul(jac->angularB);
     a->angular.add(massA);
     b->angular.add(massB);
     *total += impulse;

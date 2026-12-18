@@ -1,4 +1,4 @@
-// STATUS: 97.5% only the stack slots of the four hkVector4 temps differ (orig p@0x10 e0@0x20 e1@0x30 q@0x40); decl order has no effect
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
@@ -6,7 +6,7 @@ struct __declspec(align(16)) hkVector4 {
     float& operator()(int i) { return v[i]; }
     const float& operator()(int i) const { return v[i]; }
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) {
-        for (int i = 0; i < 4; i++) v[i] = a(i) - b(i);
+        v[0]=a(0)-b(0); v[1]=a(1)-b(1); v[2]=a(2)-b(2); v[3]=a(3)-b(3);
     }
     __forceinline float dot3(const hkVector4& a) const { return v[0] * a(0) + v[1] * a(1) + v[2] * a(2); }
 };
@@ -30,7 +30,7 @@ static __declspec(noinline) int Geom_ClipPlanesToPoint(const hkVector4& point, h
             const hkReal pe1 = p.dot3(e1);
             const hkReal qe0 = q.dot3(e0);
             const hkReal qe1 = q.dot3(e1);
-            if (qe0 * pe1 < qe1 * pe0) {
+            if (qe1 * pe0 < qe0 * pe1) {
                 w[b] = hkMinusOne;
             } else {
                 w[a] = hkMinusOne;

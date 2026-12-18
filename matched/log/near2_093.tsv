@@ -1,0 +1,3 @@
+00c08ac0	99.0	520	28	/O2 /Gy	improved from 97.6%: bypass axisB ref + pin { float& q = x; q = a.x * r; } in setMul(V4,float) + pin y in mul; left 1 x87 flip (1b0 velA.add z)
+00c084c0	98.1	178	15	/O2 /Gy	improved from 97.6%: self-assign d.x = d.x; fixed e.setMul4 x flip (1f4); left 4 x87 flips (0b6, 33c, 373, 3eb)
+00ab36b0	100.0	202	20	default	MATCH: J_(m_world) only in top if (J_(m_world) && m_world->m_criticalOperationsLockCount) hoisted push ecx ahead of final fstp [eax+0xc]

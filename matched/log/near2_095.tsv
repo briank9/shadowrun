@@ -1,0 +1,3 @@
+00b0cca0	100.0	140	11	/O2 /Gy	MATCH self-assigns bd.y=bd.y; ac.x=ac.x; before dots + out->pos.y=out->pos.y; before point.interpolate fixed all x87 operand orders
+00a8e0f0	97.4	284	24	/O2 /Gy	unchanged: 240+ variants (knobs.py, rwb, vol, J_, Havok51, flags, RTM) could not swap createFunc call eax/edx to call ecx/eax
+00c08270	99.2	559	52	/O2 /Gy	improved from 97.3%: float* p=&x in mul3/add3 + ib.x=ib.x; fixed 1d1/212/21c leaving only 1dc (ia.z*=ja.z) flipped

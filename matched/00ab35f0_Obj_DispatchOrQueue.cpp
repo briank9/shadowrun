@@ -1,4 +1,5 @@
-// STATUS: 97.8% only scheduling: original pushes &op before the last fstp (same as sister 00ab36b0); flags/fp/array/base-op/ltcg variants did not move it
+// STATUS: MATCH
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
 struct hkThreadMemory {
@@ -40,7 +41,7 @@ struct hkEntity {
 // FUNCTION: 00ab35f0
 void hkEntity::apply(const hkVector4& a, const hkVector4& b)
 {
-  if (m_world && m_world->m_criticalOperationsLockCount) {
+  if (J_(m_world) && m_world->m_criticalOperationsLockCount) {
     hkWorldOperation op;
     op.type = 0x17;
     op.entity = this;

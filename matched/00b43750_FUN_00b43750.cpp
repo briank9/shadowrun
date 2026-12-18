@@ -1,4 +1,4 @@
-// STATUS: 97.5% J_(qreal) arg + J_(i) in addMul4 joins; left: hkQuadRealMinusHalf element load register order
+// STATUS: MATCH
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy
 typedef float hkReal;
@@ -6,7 +6,8 @@ struct __declspec(align(16)) hkVector4 {
   hkReal v[4];
   hkReal& operator()(int i) { return v[i]; }
   const hkReal& operator()(int i) const { return v[i]; }
-  __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { v[0] = a(0) + b(0); v[1] = a(1) + b(1); v[2] = a(2) + b(2); v[3] = a(3) + b(3); }
+  __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { v[0]=a(0)+b(0); v[1]=a(1)+b(1); v[2]=a(2)+b(2); v[3]=a(3)+b(3); }
+  __forceinline void setAdd4S(const hkVector4& a, const hkVector4& b) { for (int i=0; i<4; i++) v[i]=a(i)+b(i); }
   __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { for (int i = 0; i < 4; i++) v[i] = a(i) * b(i); }
   __forceinline void addMul4(hkReal r, const hkVector4& a) { for (int i = 0; i < 4; i++) v[i] += r * a(J_(i)); }
   __forceinline hkReal dot3(const hkVector4& a) const { return v[0] * a(0) + v[1] * a(1) + v[2] * a(2); }
@@ -23,7 +24,7 @@ struct hkQuaternion { hkVector4 m_vec; const hkVector4& getImag() const { return
 struct hkQsTransform { hkVector4 m_translation; hkQuaternion m_rotation; hkVector4 m_scale;
   __forceinline void setMul(const hkQsTransform& a, const hkQsTransform& b) {
     hkVector4 rotated; rotated.setRotatedDir(a.m_rotation, b.m_translation);
-    m_translation.setAdd4(a.m_translation, rotated);
+    m_translation.setAdd4S(a.m_translation, rotated);
     m_rotation.setMul(a.m_rotation, b.m_rotation);
     m_scale.setMul4(b.m_scale, a.m_scale);
   } };
@@ -40,7 +41,7 @@ __forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVe
   const hkReal imagDotDir = quat.getImag().dot3(direction);
   ret.addMul4(imagDotDir, quat.getImag());
   hkVector4 imagCrossDir;
-  imagCrossDir.setCross(quat.getImag(), direction);
+  imagCrossDir.setCross(quat.getImag(), direction); imagCrossDir.v[1] = imagCrossDir.v[1]; imagCrossDir.v[2] = imagCrossDir.v[2];
   ret.addMul4(J_(qreal), imagCrossDir);
   setAdd4(ret, ret);
 }
