@@ -1,0 +1,3 @@
+009b09e0	54.6	130	0	/O2 /Gy	Entries_UpsertById 123B vs 130B; inline Find matched, Insert return uses neg/sbb/add instead of test/mov
+009c0d80	86.9	130	0	/O2 /Gy	Registry_CreateEntry exact 130B; only Entry vtable store placed after m_f10..m_f28 zeroing
+009c1b30	83.1	130	0	/O2 /Gy	Stream_ReadHeaderAndDispatch exact 130B; only vtable load hoisted above m_flags store
