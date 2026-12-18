@@ -1,0 +1,5 @@
+00a5b530	100.0	0	0	-	already MATCH on main (automatch), nothing to do
+00a5b570	100.0	0	0	-	already MATCH on main (automatch), nothing to do
+00a5b830	100.0	60	2	/O2 /Gy /EHsc (default)	arg in eax: static noinline shr 8 + caller in same file
+00a5eb10	100.0	0	0	-	already MATCH on main (automatch), nothing to do
+00a5fd10	100.0	0	0	-	already MATCH on main (automatch), nothing to do

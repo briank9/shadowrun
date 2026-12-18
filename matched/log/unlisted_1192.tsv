@@ -1,0 +1,5 @@
+005554d0	100.0	0	0	-	already MATCH on main (automatch), nothing to do
+005554f0	100.0	0	0	-	already MATCH on main (automatch), nothing to do
+00555500	100.0	0	0	-	already MATCH on main (automatch), nothing to do
+00555610	60.0	60	2	/O2 /Gy /EHsc (default)	60.0% fn-ptr tail call: original jmp edx, ours jmp eax
+00556060	100.0	0	0	-	already MATCH on main (automatch), nothing to do
