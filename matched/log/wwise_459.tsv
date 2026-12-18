@@ -1,0 +1,3 @@
+009c33a0	23.3	115	0	/O2 /Gy	partial (jitter rand fmul order)
+009c3d80	23.3	115	0	/O2 /Gy	partial (jitter rand fmul order)
+009d0520	64.3	115	0	/O2 /Gy	partial (113B vs 115B decoder switch)
