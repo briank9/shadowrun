@@ -1,0 +1,3 @@
+00a9faf0	100.0	166	0	/O2 /Gy	MATCH Havok_Lookup
+00457880	100.0	167	0	/O2 /Gy /EHsc /arch:SSE2	MATCH ArrayP2::operator=
+004faa60	100.0	167	0	/O2 /Gy /arch:SSE2	MATCH Vec3_Cross
