@@ -1,0 +1,20 @@
+005d69d0	100.0	28	0		already matched
+005f37e0	100.0	28	0		already matched
+005f5f60	100.0	28	0		already matched
+006063a0	100.0	28	0		already matched
+0062f0d0	100.0	28	0		already matched
+0062f0f0	100.0	28	0		already matched
+006317a0	100.0	28	0		already matched
+006317e0	100.0	28	0		already matched
+00631820	100.0	28	0		already matched
+0063b2b0	100.0	28	0		already matched
+0063b2d0	100.0	28	0		already matched
+0063dcd0	100.0	28	0		already matched
+0063e660	100.0	28	0		already matched
+00640470	100.0	28	0		already matched
+00640a80	100.0	28	0		already matched
+0064df90	100.0	28	0		already matched
+00658880	100.0	28	0		already matched
+0065f600	100.0	28	0		already matched
+0065f670	100.0	28	0		already matched
+00668f50	100.0	28	1		MATCH: volatile unsigned int f4 forces register load before cmp
