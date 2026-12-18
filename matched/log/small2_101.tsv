@@ -1,0 +1,17 @@
+008907e0	100.0	31	0		already matched
+00891a90	100.0	31	0		already matched
+008a3330	100.0	31	0		already matched
+009028e0	100.0	31	0		already matched
+0090bb80	100.0	31	2		MATCH: Pair::operator== + if (!(p == g_def)) return 1; return 0;
+009134f0	100.0	31	0		already matched
+00938e00	61.3	31	2		31B exact; mov [g_sotw_next_id], ecx store scheduled before vft/flag
+0093ab30	100.0	31	0		already matched
+0093b450	100.0	31	0		already matched
+00959180	100.0	31	0		already matched
+00978690	100.0	31	0		already matched
+00978f50	100.0	31	0		already matched
+0097cc90	100.0	31	0		already matched
+0097cdf0	100.0	31	0		already matched
+00989860	12.9	31	0		CRT __allshl hand-written asm
+00989960	12.9	31	0		CRT __aullshr hand-written asm
+0098af00	100.0	31	1	1310 /O2 /Gy	MATCH: cl 13.10 intrinsic memcpy emits rep movsd/movsb

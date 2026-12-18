@@ -1,0 +1,20 @@
+004a6db0	100.0	31	0		already matched
+004afad0	100.0	31	0		already matched
+004b24f0	100.0	31	0		already matched
+004b5d10	100.0	31	0		already matched
+004db650	100.0	31	0		already matched
+00504d40	100.0	31	0		already matched
+00512280	100.0	31	0		already matched
+00520000	100.0	31	0		already matched
+00531310	100.0	31	0		already matched
+005356e0	100.0	31	0		already matched
+005373c0	25.8	31	0		unexplained push esi/mov esi,[esp+0xc] for 2nd arg
+00585950	100.0	31	0		already matched
+00586e00	100.0	31	0		already matched
+00598600	100.0	31	0		already matched
+0059fd60	100.0	31	0		already matched
+005b6b00	100.0	31	0		already matched
+005b8bf0	100.0	31	0		already matched
+005d89e0	100.0	31	0		already matched
+005d8cc0	100.0	31	0		already matched
+005e8cb0	100.0	31	0		already matched
