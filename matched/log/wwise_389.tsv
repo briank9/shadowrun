@@ -1,0 +1,3 @@
+009bbe10	89.4	95	0	/O2 /Gy	COMPILER 1310, duplicate ret epilogue diff
+009c2eb0	97.9	95	0	/O2 /Gy	COMPILER 1310, edi/ebx load swap on m_min/m_base
+009c2f80	97.9	95	0	/O2 /Gy	COMPILER 1310, edi/ebx load swap on m_min/m_base
