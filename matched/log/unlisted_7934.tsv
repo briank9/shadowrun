@@ -1,0 +1,5 @@
+009b2a00	100.0	120	0		already matched
+009e0df0	100.0	120	0	/O2 /Gy /arch:SSE	MATCH AkMath::dBToLin
+009e3160	100.0	120	0	/O2 /Gy /arch:SSE	MATCH AkMath::dBToLin
+009f67f0	100.0	120	0	/O2 /Gy /arch:SSE	MATCH AkMath::dBToLin
+009f7f00	100.0	120	0	/O2 /Gy /arch:SSE	MATCH AkMath::dBToLin
