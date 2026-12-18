@@ -1,0 +1,2 @@
+009bc850	100.0	195	0	/O2 /Gy	MATCH ternary < 1.0f for fA and fB
+009f5d00	100.0	195	0	/O2 /Gy /arch:SSE	MATCH SSE float scale
