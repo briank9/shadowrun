@@ -1,5 +1,4 @@
-// STATUS: 46.2% this spilled to a volatile local, but the original stores the spill before the movss load of v; ours loads v first
-// FLAGS: /O2 /Oy- /Gy /EHsc /arch:SSE2
+// FLAGS: /Od /Gy /arch:SSE2
 namespace Anim {
 struct AnimTransition {
     int pad_0[9];
@@ -11,7 +10,6 @@ struct AnimTransition {
 }
 // FUNCTION: 004a4690
 void Anim::AnimTransition::vf21(float v) {
-    AnimTransition* volatile self = this;
-    self->f9c = v;
-    self->f24 = 6;
+    f9c = v;
+    f24 = 6;
 }
