@@ -1,9 +1,9 @@
-// STATUS: 64.3% partial (clone of matched sister, similar.py)
-// FLAGS: /O1 /Oy- /Gy
+// FLAGS: /O1 /Oi /Oy- /Gy
 // FUNCTION: 00ba2970
+#include <math.h>
 struct Vec2f { float x; float y; };
-float __stdcall Math_LengthSquared2D_00b882f9(const Vec2f* v)
+float __stdcall Math_Length2D(const Vec2f* v)
 {
-    float r = v->y * v->y + v->x * v->x;
-    return r;
+    float r = v->x * v->x + v->y * v->y;
+    return sqrtf(r);
 }

@@ -1,0 +1,20 @@
+00ba2970	100.0	42	7	/O1 /Oi /Oy- /Gy	matched with /Oi intrinsic sqrtf emitting _CIsqrt
+00ba2be9	100.0	42	0		already matched
+00ba529d	100.0	42	0		already matched
+00ba7f58	100.0	42	0		already matched
+00bab82b	100.0	42	1	/O1 /Gy	matched with const unsigned short* p and unsigned int return
+00bb3b16	100.0	42	0		already matched
+00bb3c7c	100.0	42	0		already matched
+00419d60	100.0	43	0		already matched
+00425e00	100.0	43	0		already matched
+00427ba0	100.0	43	0		already matched
+0042a8e0	100.0	43	0		already matched
+00439c20	100.0	43	0		already matched
+004467c0	100.0	43	0		already matched
+00446850	100.0	43	0		already matched
+0045da70	100.0	43	0		already matched
+0045dad0	100.0	43	0		already matched
+00470a90	100.0	43	0		already matched
+00470cc0	100.0	43	0		already matched
+00471cf0	100.0	43	0		already matched
+00482980	100.0	43	0		already matched
