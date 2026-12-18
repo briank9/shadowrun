@@ -1,6 +1,6 @@
 # Matching progress
 
-_Updated 2026-12-17 18:39 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-17 21:50 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
@@ -12,7 +12,7 @@ _Updated 2026-12-17 18:39 by `tools/match/progress.py`. Every number here is re-
 
 ![history](history.svg?v=63807)
 
-Recent pace: **1,542 functions/hour** (at this pace the remaining 7,662 would take ~0 days).
+Recent pace: **484 functions/hour** (at this pace the remaining 7,662 would take ~1 days).
 
 ## By function size
 
@@ -64,7 +64,7 @@ Recent pace: **1,542 functions/hour** (at this pace the remaining 7,662 would ta
 
 ## Who is working on what
 
-_As of 2026-12-18 02:49 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-18 02:50 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
@@ -80,18 +80,18 @@ _As of 2026-12-18 02:49 UTC (updated with every claim, renew and batch commit; a
 
 | address | function | bytes |
 |---|---|---:|
+| [00995600](../matched/00995600_List_PopFreeNode.cpp) | `Wwise::List_PopFreeNode` | 67 |
 | [009b7280](../matched/009b7280_Obj_DestroyMembers.cpp) | `Wwise::Obj_DestroyMembers` | 66 |
+| [009bff70](../matched/009bff70_AkArray_AllocEntries0x18.cpp) | `Wwise::AkArray_AllocEntries0x18` | 66 |
+| [0098b300](../matched/0098b300_Wwise_FUN_0098b300.cpp) | `AK::SoundEngine::SetPosition` | 67 |
 | [009b4c20](../matched/009b4c20_Children_ForEachVf30Active.cpp) | `Wwise::Children_ForEachVf30Active` | 66 |
 | [009b4ea0](../matched/009b4ea0_Children_ForEachVf70Active.cpp) | `Wwise::Children_ForEachVf70Active` | 66 |
 | [009d70b0](../matched/009d70b0_Obj_InitBaseFields.cpp) | `Wwise::Obj_InitBaseFields` | 66 |
-| [0098b300](../matched/0098b300_Wwise_FUN_0098b300.cpp) | `AK::SoundEngine::SetPosition` | 67 |
-| [009bff70](../matched/009bff70_AkArray_AllocEntries0x18.cpp) | `Wwise::AkArray_AllocEntries0x18` | 66 |
 | [009b4d90](../matched/009b4d90_Children_ForEachVf44Active.cpp) | `Wwise::Children_ForEachVf44Active` | 66 |
-| [00995600](../matched/00995600_List_PopFreeNode.cpp) | `Wwise::List_PopFreeNode` | 67 |
-| [009e2bc0](../matched/009e2bc0_Obj_ClearTwoBuffers.cpp) | `Wwise::Obj_ClearTwoBuffers` | 65 |
-| [009d99a0](../matched/009d99a0_Wwise_FUN_009d99a0.cpp) | `Wwise_FUN_009d99a0` | 65 |
-| [009939c0](../matched/009939c0_Env_FindByNameOrError.cpp) | `Wwise::Env_FindByNameOrError` | 66 |
+| [009e3090](../matched/009e3090_Buf_ZeroTwoRegions.cpp) | `Wwise::Buf_ZeroTwoRegions` | 65 |
 | [009a8d50](../matched/009a8d50_Obj_CreateAndInitAux.cpp) | `Wwise::Obj_CreateAndInitAux` | 66 |
-| [009b49b0](../matched/009b49b0_Pool_AllocNode24.cpp) | `Wwise::Pool_AllocNode24` | 66 |
-| [009b2ea0](../matched/009b2ea0_Wwise_FUN_009b2ea0.cpp) | `Wwise_FUN_009b2ea0` | 66 |
 | [009db520](../matched/009db520_Class_GetPlaybackRemainingSeconds.cpp) | `Wwise::Class_GetPlaybackRemainingSeconds` | 65 |
+| [009d9e10](../matched/009d9e10_Wwise_FUN_009d9e10.cpp) | `Wwise_FUN_009d9e10` | 65 |
+| [009b2ea0](../matched/009b2ea0_Wwise_FUN_009b2ea0.cpp) | `Wwise_FUN_009b2ea0` | 66 |
+| [009b49b0](../matched/009b49b0_Pool_AllocNode24.cpp) | `Wwise::Pool_AllocNode24` | 66 |
+| [009d99a0](../matched/009d99a0_Wwise_FUN_009d99a0.cpp) | `Wwise_FUN_009d99a0` | 65 |
