@@ -1,0 +1,5 @@
+009c3500	98.1	104	0	/O2 /Gy	partial 98.1% edi/ebx swap on m_min/m_base
+009c3a20	98.1	104	0	/O2 /Gy	partial 98.1% edi/ebx swap on m_min/m_base
+009c3ee0	98.1	104	0	/O2 /Gy	partial 98.1% edi/ebx swap on m_min/m_base
+00a991f0	31.7	104	0	/O2 /Gy	partial 31.7% Havok accessor stack/bl
+00aa55f0	37.5	104	0	/O2 /Gy	partial 37.5% Havok LTCG custom edi arg

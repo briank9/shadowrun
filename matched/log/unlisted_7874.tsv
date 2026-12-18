@@ -1,0 +1,5 @@
+00a06c40	100.0	99	0		already matched
+00bdd080	100.0	99	0	/O2 /Gy	MATCH Havok Header::Init 0x19
+00bdd0f0	100.0	99	0	/O2 /Gy	MATCH Havok Header::Init 0x18
+00402730	100.0	100	0		already matched
+0044ec90	100.0	100	0	/O2 /Gy	MATCH CompareItems
