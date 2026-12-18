@@ -1,0 +1,3 @@
+009f67f0	0.0	120	0	/O2 /Gy /arch:SSE	same template as 009e0df0 (fistp dword dead end)
+009f7f00	0.0	120	0	/O2 /Gy /arch:SSE	same template as 009e0df0 (fistp dword dead end)
+00a06440	0.0	120	0	/O2 /Gy /arch:SSE	same template as 009e0df0 (fistp dword dead end; prior dead end in unlisted_7935)
