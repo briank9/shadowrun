@@ -1,5 +1,7 @@
-// STATUS: 76.7% partial (cl 13.10.3077, -; was 22.9%)
 // COMPILER: 1310
+// FLAGS: /O2 /Gy /arch:SSE
+// FUNCTION: 009e0ad0
+// STATUS: 92.2%
 extern float g_009e0ad0_f1;
 extern float g_009e0ad0_f2;
 struct Wise_009e0ad0 {
@@ -18,13 +20,14 @@ struct Wise_009e0ad0 {
     unsigned char b2c;
     int Fn(int a1, int a2, int a3);
 };
-// FUNCTION: 009e0ad0
 int Wise_009e0ad0::Fn(int a1, int a2, int a3) {
     if (a3 == 0) {
         this->v5();
-        this->f1c = g_009e0ad0_f1;
+        float a = g_009e0ad0_f1;
+        float b = g_009e0ad0_f2;
+        this->f1c = a;
         this->f20 = 0.0f;
-        this->f24 = g_009e0ad0_f2;
+        this->f24 = b;
         this->f28 = 0.0f;
         this->b2c = 0;
         this->v6();
