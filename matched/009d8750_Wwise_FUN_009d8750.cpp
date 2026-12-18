@@ -1,4 +1,3 @@
-// STATUS: 74.7% clamp tail register allocation differs
 // FUNCTION: 009d8750
 int Wwise_FUN_009d8750(int x, int y, int c) {
     int v = ((((x >> 1) & 1) * c) >> 1) + (((x >> 2) & 1) * c) + (((x & 1) * c) >> 2) + (c >> 3);
