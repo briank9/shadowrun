@@ -1,0 +1,2 @@
+0099b700	0.0	260	0	/O2 /Gy	LTCG custom reg calling convention (0x99a660 takes eax)
+009a3a60	6.5	260	3	/O2 /Gy	skipped: AutoLock regalloc/spill diff
