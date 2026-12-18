@@ -1,0 +1,3 @@
+009da950	9.6	155	0	/O2 /Gy	Wwise::Callback_RunAndNotify
+00a06b40	5.6	155	0	/O2 /Gy /arch:SSE	Wwise::Obj_ResetDerivedFields
+0098c6a0	18.7	156	0	/O2 /Gy	AK::SoundEngine::PostMsgMonitor
