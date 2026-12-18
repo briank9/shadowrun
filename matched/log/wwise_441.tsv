@@ -1,0 +1,3 @@
+009b2210	100.0	108	3	/O2 /Gy	allocate 0xb8 Derived, init, AddToIndex
+009b2b70	84.3	108	3	/O2 /Gy	SKIP: allocate 0xac Derived, init, AddToIndex
+009bdd20	100.0	108	2	/O2 /Gy	lock CS, lazily update StateInfo with float 0.0f, sum lengths
