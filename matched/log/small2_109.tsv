@@ -1,0 +1,20 @@
+006acdc0	100.0	33	0		already matched
+006ba0f0	100.0	33	0		already matched
+006c2f70	100.0	33	0		already matched
+006ec190	100.0	33	0		already matched
+006edcd0	100.0	33	0		already matched
+007340f0	100.0	33	0		already matched
+00751bd0	100.0	33	0		already matched
+00770120	100.0	33	0		already matched
+0077d520	100.0	33	0		already matched
+0078cdd0	45.5	33	2		arg push/reload order differs
+007acaf0	100.0	33	0		already matched
+00819e90	100.0	33	0		already matched
+0081cc10	100.0	33	0		already matched
+0083b9d0	100.0	33	0		already matched
+008454a0	100.0	33	0		already matched
+008878d0	100.0	33	0		already matched
+00887900	100.0	33	0		already matched
+00888710	100.0	33	0		already matched
+00888740	100.0	33	0		already matched
+00895420	100.0	33	1		MATCH: return Pair by value (hidden sret in eax)
