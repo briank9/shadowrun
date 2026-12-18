@@ -1,0 +1,3 @@
+009c24e0	69.6	158	0	/O2 /Gy	158B exact, reg swap ebx/edi/ebp
+009e28c0	100.0	158	0	/O2 /Gy	MATCH
+0098e8f0	8.6	159	0	/O2 /Gy	wcslen+MsgBuf+SetEvent partial
