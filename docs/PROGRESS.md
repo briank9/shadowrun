@@ -1,18 +1,18 @@
 # Matching progress
 
-_Updated 2026-12-17 22:30 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-17 23:17 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
 | **Functions** | 63,984 | 71,469 | `██████████████████░░` 89.53% |
 | **Code bytes** | 4,835,061 | 8,337,827 | `████████████░░░░░░░░` 57.99% |
-| Close (90-99.9%) | 414 | | |
+| Close (90-99.9%) | 415 | | |
 
 ## Over time
 
 ![history](history.svg?v=63984)
 
-Recent pace: **414 functions/hour** (at this pace the remaining 7,485 would take ~1 days).
+Recent pace: **431 functions/hour** (at this pace the remaining 7,485 would take ~1 days).
 
 ## By function size
 
@@ -64,14 +64,14 @@ Recent pace: **414 functions/hour** (at this pace the remaining 7,485 would take
 
 ## Who is working on what
 
-_As of 2026-12-18 04:16 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-18 04:17 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
 | briank9 | 1: unlisted_6511 | 2,762 |
 | Bryman360 | 10: near2_078, near2_079, near2_080, near2_081, near2_082, near2_083, near2_084, near2_085, near2_086, near2_087 | 338 |
 | jar311 | 5: small_137, small_138, small_139, small_140, small_141 | 157 |
-| briank10 | 15: wwise_325, wwise_326, wwise_327, wwise_328, wwise_329, wwise_330, wwise_340, wwise_341, wwise_342, wwise_343, wwise_344, wwise_345 ... | 87 |
+| briank10 | 12: wwise_325, wwise_326, wwise_327, wwise_328, wwise_329, wwise_330, wwise_343, wwise_344, wwise_345, wwise_346, wwise_347, wwise_348 | 90 |
 | Steve | 46: far_001, far_002, far_003, far_004, far_005, far_006, unlisted_1004, unlisted_1023, unlisted_1050, unlisted_1058, unlisted_1087, unlisted_1192 ... | 11 |
 | FiveDollarBagel | - | 25 |
 | BumJamas2 | 7: near2_006, near2_007, near2_008, near2_009, near2_010, near2_011, near2_012 | 5 |
@@ -80,18 +80,18 @@ _As of 2026-12-18 04:16 UTC (updated with every claim, renew and batch commit; a
 
 | address | function | bytes |
 |---|---|---:|
+| [00994ea0](../matched/00994ea0_Map_ContainsLocked.cpp) | `Wwise::Map_ContainsLocked` | 82 |
 | [00994d80](../matched/00994d80_Lookup_ReadFlagsForId.cpp) | `Wwise::Lookup_ReadFlagsForId` | 82 |
 | [009902b0](../matched/009902b0_List_ProcessByClass0x5011.cpp) | `Wwise::List_ProcessByClass0x5011` | 82 |
-| [00994ea0](../matched/00994ea0_Map_ContainsLocked.cpp) | `Wwise::Map_ContainsLocked` | 82 |
-| [009de4f0](../matched/009de4f0_CritSec_Destroy.cpp) | `Wwise::CritSec_Destroy` | 80 |
 | [009b4570](../matched/009b4570_Audio_SetNodeVolumeParamById.cpp) | `Wwise::Audio_SetNodeVolumeParamById` | 80 |
-| [00993e90](../matched/00993e90_Map_LookupPairById.cpp) | `Wwise::Map_LookupPairById` | 81 |
 | [009b20e0](../matched/009b20e0_Vector_RemoveValueDword.cpp) | `Wwise::Vector_RemoveValueDword` | 81 |
-| [009da240](../matched/009da240_Vector4_EraseByValue.cpp) | `Wwise::Vector4_EraseByValue` | 81 |
-| [00995280](../matched/00995280_Vec20_AppendSlot.cpp) | `Wwise::Vec20_AppendSlot` | 81 |
-| [009af2a0](../matched/009af2a0_Wwise_FUN_009af2a0.cpp) | `Wwise_FUN_009af2a0` | 81 |
 | [009a7ec0](../matched/009a7ec0_Wwise_FUN_009a7ec0.cpp) | `Wwise_FUN_009a7ec0` | 81 |
+| [00995280](../matched/00995280_Vec20_AppendSlot.cpp) | `Wwise::Vec20_AppendSlot` | 81 |
+| [009da240](../matched/009da240_Vector4_EraseByValue.cpp) | `Wwise::Vector4_EraseByValue` | 81 |
+| [009af2a0](../matched/009af2a0_Wwise_FUN_009af2a0.cpp) | `Wwise_FUN_009af2a0` | 81 |
+| [009de4f0](../matched/009de4f0_CritSec_Destroy.cpp) | `Wwise::CritSec_Destroy` | 80 |
 | [009c58a0](../matched/009c58a0_Wwise_FUN_009c58a0.cpp) | `Wwise_FUN_009c58a0` | 81 |
-| [009a3700](../matched/009a3700_Pool_AllocNode0x20_009a3700.cpp) | `Wwise::Pool_AllocNode0x20_009a3700` | 80 |
+| [00993e90](../matched/00993e90_Map_LookupPairById.cpp) | `Wwise::Map_LookupPairById` | 81 |
+| [009d2f60](../matched/009d2f60_Obj_ResetAndForwardVtbl.cpp) | `Wwise::Obj_ResetAndForwardVtbl` | 79 |
+| [0098c740](../matched/0098c740_Obj_InitDefaults0x4C.cpp) | `Wwise::Obj_InitDefaults0x4C` | 80 |
 | [0098b630](../matched/0098b630_SetGameObjectEnvironmentsValues.cpp) | `AK::SoundEngine::SetGameObjectEnvironmentsValues` | 80 |
-| [009afa70](../matched/009afa70_Pool_AllocNode20.cpp) | `Wwise::Pool_AllocNode20` | 80 |
