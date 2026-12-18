@@ -1,0 +1,20 @@
+004f6860	100.0	38	0		already matched
+005104e0	100.0	38	0		already matched
+0051e360	100.0	38	0		already matched
+0052e3d0	100.0	38	0		already matched
+00531450	100.0	38	0		already matched
+005357d0	100.0	38	0		already matched
+0053c2e0	100.0	38	0		already matched
+0053cfe0	100.0	38	0		already matched
+00544900	10.5	38	4	/O2 /Oy- /Gy	and esp,-16 alignment not reproduced without live aligned local
+00590f80	100.0	38	0		already matched
+00598770	100.0	38	0		already matched
+00599050	100.0	38	0		already matched
+0059ab10	27.5	38	6	/O2 /Gy	unfolded cmp edx,edx vector::erase loop not reproduced
+0059b1f0	100.0	38	0		already matched
+005a5110	100.0	38	0		already matched
+005cd2e0	100.0	38	0		already matched
+005d2110	100.0	38	0		already matched
+005e6e10	100.0	38	0		already matched
+005f3ed0	100.0	38	0		already matched
+006083c0	100.0	38	0		already matched
