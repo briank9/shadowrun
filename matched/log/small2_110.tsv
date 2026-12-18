@@ -1,0 +1,20 @@
+008fd430	100.0	33	1		MATCH: sqrtf(x*x + y*y) reuses single stack slot
+00953130	100.0	33	0		already matched
+00989b50	6.9	33	0		CRT __allshr hand-written asm
+00b754e4	100.0	33	0		already matched
+00b778d3	100.0	33	0		already matched
+00b7ff02	100.0	33	0		already matched
+00b7ff23	100.0	33	0		already matched
+00b81ebc	100.0	33	0		already matched
+00b837bf	100.0	33	0		already matched
+00b843b2	100.0	33	0		already matched
+00b85aec	100.0	33	0		already matched
+00b85e16	100.0	33	0		already matched
+00b86233	100.0	33	0		already matched
+00b884c1	100.0	33	0		already matched
+00b887e8	100.0	33	0		already matched
+00b88874	100.0	33	0		already matched
+00b8895c	100.0	33	0		already matched
+00b889ec	100.0	33	0		already matched
+00b98ba5	100.0	33	0		already matched
+00b98beb	100.0	33	0		already matched
