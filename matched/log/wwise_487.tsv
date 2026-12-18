@@ -1,0 +1,3 @@
+009a9f70	100.0	123	0	/O2 /Gy	Wwise::Obj_ResetOwnedBuffer matched with separate switch cases 1/2/3
+009afb50	17.9	123	0	/O2 /Gy	stack AkBuf + Vf148 call + cleanup; partial frame size 117B vs 123B
+009bda70	100.0	123	0	/O2 /Gy	Wwise::Obj_UpdateStateAndCopy matched with Vf7C bool flag
