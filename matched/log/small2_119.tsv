@@ -1,0 +1,20 @@
+00ba477a	100.0	35	4	/O1 /Gy	thiscall member call with null check
+00ba47d5	100.0	35	0		already matched
+00ba4f86	100.0	35	0		already matched
+00ba4fa9	100.0	35	0		already matched
+00baae8f	100.0	35	0		already matched
+00bab51d	100.0	35	0		already matched
+00bb417a	100.0	35	0		already matched
+00bb65c5	100.0	35	0		already matched
+00bcca10	100.0	35	0		already matched
+004101e0	100.0	36	0		already matched
+004102a0	100.0	36	0		already matched
+00422780	100.0	36	0		already matched
+00427560	100.0	36	0		already matched
+00427b70	100.0	36	0		already matched
+00428db0	100.0	36	0		already matched
+0042ea90	100.0	36	0		already matched
+0043b71e	0.0	36	0		skipped Catch_All funclet
+004620d0	100.0	36	0		already matched
+0049b750	100.0	36	0		already matched
+004af580	100.0	36	0		already matched
