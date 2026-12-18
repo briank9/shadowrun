@@ -1,0 +1,20 @@
+005d69f0	100.0	27	0		already matched
+00608d20	100.0	27	0		already matched
+00658e40	100.0	27	0		already matched
+0065ee60	7.4	27	4	/O2 /Gy	skip: volatile matches body 100% but emits mov/test instead of cmp [ecx+8], 0
+00666fd0	100.0	27	0		already matched
+00667d00	100.0	27	0		already matched
+00668fa0	100.0	27	0		already matched
+00674bd0	100.0	27	0		already matched
+00675050	100.0	27	0		already matched
+00679b10	100.0	27	0		already matched
+0067ab00	100.0	27	0		already matched
+0067f9d0	100.0	27	0		already matched
+006c0046	0.0	27	0		skip: not in src/Shadowrun_exe_functions.tsv
+006c3ef0	100.0	27	0		already matched
+00711c20	100.0	27	0		already matched
+007129a0	100.0	27	0		already matched
+007129c0	100.0	27	0		already matched
+007129e0	100.0	27	0		already matched
+0071da40	100.0	27	0		already matched
+0071e590	100.0	27	0		already matched
