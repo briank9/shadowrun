@@ -1,26 +1,40 @@
-// STATUS: 98.5% partial (cl 13.10.3077, /O2 /Gy; was 12.9%)
+// STATUS: 100.0%  (matched)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-namespace AK { namespace MemoryMgr { void* Malloc(int poolId, unsigned long size); int Free(int poolId, void* p); } }
-extern int g_DefaultPoolId;
-struct AkIntArray {
-  int m_ulReserved;
-  int* m_pItems;
-  int* m_pEnd;
-  bool Grow(unsigned n);
-};
 // FUNCTION: 0099f830
-bool AkIntArray::Grow(unsigned n) {
-  int r = m_ulReserved + n;
-  int* p = (int*)AK::MemoryMgr::Malloc(g_DefaultPoolId, 4 * r);
-  if (!p) return false;
-  int cnt = m_pEnd - m_pItems;
-  if (m_pItems) {
-    for (int i = 0; i < cnt; i++) p[i] = m_pItems[i];
-    AK::MemoryMgr::Free(g_DefaultPoolId, m_pItems);
-  }
-  m_pItems = p;
-  m_pEnd = p + cnt;
-  m_ulReserved = r;
-  return true;
+
+namespace AK {
+namespace MemoryMgr {
+    void* Malloc(long poolId, unsigned long size);
+    int Free(long poolId, void* p);
+}
+}
+
+extern long g_PoolId;
+
+struct AkIntArray {
+    unsigned int m_ulReserved;
+    int* m_pItems;
+    int* m_pEnd;
+
+    bool GrowArray(unsigned int in_uGrowBy);
+};
+
+bool AkIntArray::GrowArray(unsigned int in_uGrowBy) {
+    unsigned int ulNewReserve = m_ulReserved + in_uGrowBy;
+    int* pNew = (int*)AK::MemoryMgr::Malloc(g_PoolId, sizeof(int) * ulNewReserve);
+    if (!pNew)
+        return false;
+
+    unsigned int cItems = (unsigned int)(m_pEnd - m_pItems);
+    if (m_pItems) {
+        for (unsigned int i = 0; i < cItems; ++i) {
+            pNew[i] = m_pItems[i];
+        }
+        AK::MemoryMgr::Free(g_PoolId, m_pItems);
+    }
+    m_pItems = pNew;
+    m_ulReserved = ulNewReserve;
+    m_pEnd = pNew + cItems;
+    return true;
 }
