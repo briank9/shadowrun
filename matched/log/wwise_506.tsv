@@ -1,0 +1,3 @@
+009c52d0	100.0	130	0	/O2 /Gy	Wwise::Buffer_AllocZeroBits matched first try
+009e31e0	0.0	130	0	/O2 /Gy /arch:SSE	SSE aligned vec add-scaled loop; not attempted this pass
+0098dd50	0.0	131	0	/O2 /Gy	Audio_EnumerateStreams; not attempted this pass
