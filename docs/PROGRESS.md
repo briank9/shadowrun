@@ -1,6 +1,6 @@
 # Matching progress
 
-_Updated 2026-12-18 13:36 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-18 13:49 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
@@ -12,7 +12,7 @@ _Updated 2026-12-18 13:36 by `tools/match/progress.py`. Every number here is re-
 
 ![history](history.svg?v=64609)
 
-Recent pace: **63 functions/hour** (at this pace the remaining 6,860 would take ~5 days).
+Recent pace: **62 functions/hour** (at this pace the remaining 6,860 would take ~5 days).
 
 ## By function size
 
@@ -64,12 +64,12 @@ Recent pace: **63 functions/hour** (at this pace the remaining 6,860 would take 
 
 ## Who is working on what
 
-_As of 2026-12-18 18:47 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-18 18:49 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
 | briank9 | 12: near2_092, near2_093, near2_094, near2_095, near2_096, near2_097, near2_108, near2_109, near2_110, near2_111, near2_112, unlisted_6511 | 2,762 |
-| briank10 | 129: unlisted_7055, unlisted_7056, unlisted_7057, unlisted_7060, unlisted_7061, unlisted_7062, unlisted_7063, unlisted_7064, unlisted_7065, unlisted_7068, unlisted_7069, unlisted_7072 ... | 580 |
+| briank10 | 111: unlisted_7055, unlisted_7056, unlisted_7057, unlisted_7090, unlisted_7091, unlisted_7092, wwise_469, wwise_470, wwise_471, wwise_484, wwise_485, wwise_486 ... | 598 |
 | Bryman360 | 10: near2_078, near2_079, near2_080, near2_081, near2_082, near2_083, near2_084, near2_085, near2_086, near2_087 | 338 |
 | jar311 | 5: small_137, small_138, small_139, small_140, small_141 | 157 |
 | Steve | 44: far_009, far_010, far_011, far_012, unlisted_1004, unlisted_1023, unlisted_1050, unlisted_1058, unlisted_1087, unlisted_1192, unlisted_1460, unlisted_1486 ... | 17 |
@@ -88,8 +88,8 @@ _As of 2026-12-18 18:47 UTC (updated with every claim, renew and batch commit; a
 | [0098cef0](../matched/0098cef0_Init_CreateSubsystemChain.cpp) | `Wwise::Init_CreateSubsystemChain` | 836 |
 | [009cedd0](../matched/009cedd0_AudioStream_SwitchSource.cpp) | `Wwise::AudioStream_SwitchSource` | 683 |
 | [009c20f0](../matched/009c20f0_Wwise_Audio_DispatchCommandId.cpp) | `Wwise::Audio_DispatchCommandId` | 818 |
-| [009b1200](../matched/009b1200_Class_DeserializeState.cpp) | `Wwise::Class_DeserializeState` | 796 |
 | [009ce030](../matched/009ce030_Audio_PollPlayback.cpp) | `Wwise::Audio_PollPlayback` | 799 |
+| [009b1200](../matched/009b1200_Class_DeserializeState.cpp) | `Wwise::Class_DeserializeState` | 796 |
 | [009a5cd0](../matched/009a5cd0_Wwise_Audio_RegisterOrUpdateNode.cpp) | `Wwise::Audio_RegisterOrUpdateNode` | 729 |
 | [009bec80](../matched/009bec80_Wwise_Voice_CreateAndStartFromHash.cpp) | `Wwise::Voice_CreateAndStartFromHash` | 716 |
 | [009ad700](../matched/009ad700_Wwise_FUN_009ad700.cpp) | `Wwise_FUN_009ad700` | 742 |
