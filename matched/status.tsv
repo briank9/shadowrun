@@ -46502,7 +46502,7 @@ matched/009a2cb0_Wwise_FUN_009a2cb0.cpp	078f24ca903f	009a2cb0	Wwise_FUN_009a2cb0
 matched/009a2cf0_Wwise_FUN_009a2cf0.cpp	d32435a5c811	009a2cf0	Wwise_FUN_009a2cf0	100.0	47
 matched/009a2d20_Wwise_FUN_009a2d20.cpp	3f3640562dd9	009a2d20	Wwise_FUN_009a2d20	100.0	60
 matched/009a2d60_Wwise_FUN_009a2d60.cpp	836546194b76	009a2d60	Wwise_FUN_009a2d60	100.0	47
-matched/009a2d90_Wwise_FUN_009a2d90.cpp	cb4e5da807c3	009a2d90	Wwise_FUN_009a2d90	75.5	53
+matched/009a2d90_Wwise_FUN_009a2d90.cpp	fb1c8f68670d	009a2d90	Wwise_FUN_009a2d90	100.0	53
 matched/009a2dd0_Wwise_FUN_009a2dd0.cpp	e28ed2db4db1	009a2dd0	Wwise_FUN_009a2dd0	100.0	53
 matched/009a2e10_Wwise_FUN_009a2e10.cpp	f72e495ab962	009a2e10	Wwise_FUN_009a2e10	100.0	36
 matched/009a2e40_Wwise_FUN_009a2e40.cpp	86209dc39913	009a2e40	Wwise_FUN_009a2e40	100.0	1
@@ -48357,6 +48357,7 @@ matched/009cbc40_Wwise_FUN_009cbc40.cpp	e558153fb221	009cbc40	Wwise_FUN_009cbc40
 matched/009cbd40_Wwise_Math_SetAcosAngle.cpp	5c5a70e4bcd1	009cbd40	Wwise::Math_SetAcosAngle	100.0	112
 matched/009cbdb0_Wwise_FUN_009cbdb0.cpp	83e840614cf2	009cbdb0	Wwise_FUN_009cbdb0	100.0	83
 matched/009cbe10_Wwise_Wrap_ForwardLerpClamped.cpp	9c89b6bd19d0	009cbe10	Wwise::Wrap_ForwardLerpClamped	100.0	57
+matched/009cbf50_Audio_ComputeNearestDistance.cpp	e4eb9a741dd7	009cbf50	Wwise::Audio_ComputeNearestDistance	99.9	1648
 matched/009cc5c0_Wwise_FUN_009cc5c0.cpp	4839d753246e	009cc5c0	Wwise_FUN_009cc5c0	100.0	7
 matched/009cc5d0_Wwise_FUN_009cc5d0.cpp	c6b754663bab	009cc5d0	Wwise_FUN_009cc5d0	100.0	10
 matched/009cc5e0_Wwise_FUN_009cc5e0.cpp	a9804ab095e9	009cc5e0	Wwise_FUN_009cc5e0	100.0	21
@@ -48927,6 +48928,7 @@ matched/009de880_Wwise_FUN_009de880.cpp	4a0334c1b175	009de880	Wwise_FUN_009de880
 matched/009de890_FUN_009de890.cpp	36aea370dba0	009de890	Wwise_FUN_009de890	100.0	43
 matched/009de8c0_Wwise_FUN_009de8c0.cpp	981663dad450	009de8c0	Wwise_FUN_009de8c0	100.0	26
 matched/009de8e0_Wrap_SetMxcsrCall20.cpp	dd15c0a18923	009de8e0	Wwise::Wrap_SetMxcsrCall20	100.0	37
+matched/009deeb0_Envelope_InitParams.cpp	356cea9ed52d	009deeb0	Wwise::Envelope_InitParams	18.3	1581
 matched/009e0660_Wwise_Audio_SetRangeFromValue.cpp	b9039a7e9ef2	009e0660	Wwise::Audio_SetRangeFromValue	100.0	107
 matched/009e06d0_Wwise_FUN_009e06d0.cpp	d10c56f56771	009e06d0	Wwise_FUN_009e06d0	100.0	9
 matched/009e08d0_Wwise_Obj_ReleaseOwnedBlock_009e08d0.cpp	53c47e4cfa88	009e08d0	Wwise::Obj_ReleaseOwnedBlock_009e08d0	100.0	54
@@ -49115,6 +49117,7 @@ matched/00a0e030_Wwise_FUN_00a0e030.cpp	529a79905437	00a0e030	Wwise_FUN_00a0e030
 matched/00a0e0b0_Wwise_FUN_00a0e0b0.cpp	d6618dcc0cec	00a0e0b0	Wwise_FUN_00a0e0b0	100.0	52
 matched/00a0e0f0_Wwise_FUN_00a0e0f0.cpp	0a0cfc2077b0	00a0e0f0	Wwise_FUN_00a0e0f0	100.0	37
 matched/00a0e120_Wwise_FUN_00a0e120.cpp	73647c9e1d03	00a0e120	Wwise_FUN_00a0e120	100.0	9
+matched/00a0e130_Wwise_FUN_00a0e130.cpp	fcbdf447d967	00a0e130	Wwise_FUN_00a0e130	14.9	1636
 matched/00a0e7a0_Wwise_FUN_00a0e7a0.cpp	2fe2da574ac4	00a0e7a0	Wwise_FUN_00a0e7a0	100.0	98
 matched/00a0e810_Class_ResetDefaults.cpp	6fa682cae2bf	00a0e810	Wwise::Class_ResetDefaults	100.0	265
 matched/00a0e920_Wwise_FUN_00a0e920.cpp	172daed2e90a	00a0e920	Wwise_FUN_00a0e920	100.0	27
