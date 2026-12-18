@@ -1,0 +1,3 @@
+009c5360	0.0	79	2	/O2 /Gy	skipped (loop/branch layout diff)
+009c6140	88.6	79	3	/O2 /Gy	partial (Base1 vtable and f4 store order)
+009ceae0	100.0	79	1	/O2 /Gy	matched
