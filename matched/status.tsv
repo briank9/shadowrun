@@ -3714,6 +3714,7 @@ matched/004559e0_FUN_004559e0.cpp	fde365598ad2	004559e0	FUN_004559e0	100.0	6
 matched/004559f0_Wrap_00454520.cpp	c7dce1d3c0d4	004559f0	Wrap_00454520	100.0	12
 matched/00455a00_FUN_00455a00.cpp	b7fc2d880af6	00455a00	FUN_00455a00	100.0	5
 matched/00455a10_FUN_00455a10.cpp	fa4e2bb96cb3	00455a10	FUN_00455a10	100.0	78
+matched/00455a60_FUN_00455a60.cpp	69c748f81f9d	00455a60	FUN_00455a60	100.0	322
 matched/00455bb0_FUN_00455bb0.cpp	ee5491ac0a5a	00455bb0	FUN_00455bb0	100.0	47
 matched/00455be0_FUN_00455be0.cpp	9af3334ce6f7	00455be0	FUN_00455be0	100.0	1
 matched/00455bf0_FUN_00455bf0.cpp	ce2def3c2ab1	00455bf0	FUN_00455bf0	100.0	19
@@ -13454,6 +13455,7 @@ matched/00558250_ArrayS88_ResizeKeep.cpp	e968b428f3cf	00558250	FUN_00558250	100.
 matched/00558330_ByteArr_Assign.cpp	cdfac8516408	00558330	FUN_00558330	100.0	110
 matched/005583f0_Pool_AllocNextSlot0x38.cpp	2e8a1ca38c21	005583f0	Pool_AllocNextSlot0x38	100.0	372
 matched/00558570_Obj_SetActiveWithNotify.cpp	3b9f329cf899	00558570	Obj_SetActiveWithNotify	100.0	90
+matched/005585d0_FUN_005585d0.cpp	8c4d83fe82c8	005585d0	FUN_005585d0	28.5	312
 matched/00558710_Vec_AppendRange12.cpp	f3ba3c30bd26	00558710	Vec_AppendRange12	100.0	362
 matched/00558880_Array_ReserveAppend.cpp	16a0a7c9ca70	00558880	Array_ReserveAppend	100.0	703
 matched/00558ce0_Pool_AllocNextSlot0x90.cpp	4f35bd4e9024	00558ce0	Pool_AllocNextSlot0x90	100.0	327
@@ -25364,6 +25366,7 @@ matched/006ae280_FUN_006ae280.cpp	c706aae52764	006ae280	FUN_006ae280	100.0	16
 matched/006ae3f0_PixelStorm_Component_ctor_dtor.cpp	cb20b2cd263f	006ae3f0	PixelStorm::Component::ctor_dtor	100.0	81
 matched/006ae450_PixelStorm_Component_vf00.cpp	e04dbd36c30f	006ae450	PixelStorm::Component::vf00	100.0	33
 matched/006ae480_VecH_SetCount.cpp	9c21d2f14f71	006ae480	FUN_006ae480	100.0	307
+matched/006ae5c0_FUN_006ae5c0.cpp	b228e176f5bf	006ae5c0	FUN_006ae5c0	65.3	317
 matched/006ae700_Global_ShutdownArrayCleanup.cpp	6003e5040a11	006ae700	Global_ShutdownArrayCleanup	100.0	128
 matched/006ae780_PixelStorm_CreateComponent.cpp	805ddebc6710	006ae780	PixelStorm_CreateComponent	100.0	40
 matched/006ae7b0_TestNodeList_Clear.cpp	caaf2ad46f28	006ae7b0	TestNodeList_Clear	100.0	502
@@ -28832,6 +28835,7 @@ matched/00740f40_Vector_RemoveMatchingPairs.cpp	eaf34b440f8c	00740f40	Vector_Rem
 matched/00740f90_Thunk_VectorRemoveMatching.cpp	11401d790abf	00740f90	Thunk_VectorRemoveMatching	100.0	28
 matched/00740fb0_Vec_DestroyElements0x10.cpp	acb3a4d39b73	00740fb0	Vec_DestroyElements0x10	100.0	42
 matched/00740fe0_ArrayRec10_Append.cpp	0107251422d4	00740fe0	FUN_00740fe0	100.0	295
+matched/00741130_FUN_00741130.cpp	bd3e0d77aaa4	00741130	FUN_00741130	100.0	313
 matched/00741270_sr_PlayerProfile_Save.cpp	d1261323f82b	00741270	sr::PlayerProfile::Save	100.0	495
 matched/00741460_sr_PlayerProfile_ctor_dtor.cpp	10d57bb8cd03	00741460	sr::PlayerProfile::ctor_dtor	100.0	265
 matched/00741570_Connect_RefreshParamList.cpp	65af303bf073	00741570	Connect_RefreshParamList	100.0	471
@@ -49543,6 +49547,7 @@ matched/00a47af0_Havok_HkMarkTable.cpp	22e13e97483a	00a47af0	Havok_FUN_00a47af0	
 matched/00a47ba0_Havok_FUN_00a47ba0.cpp	0a405242f450	00a47ba0	Havok_FUN_00a47ba0	100.0	35
 matched/00a47bd0_Havok_FUN_00a47bd0.cpp	afdcabc8be14	00a47bd0	Havok_FUN_00a47bd0	100.0	68
 matched/00a47c20_Anim_CopyActiveSlots.cpp	572eb7ff2080	00a47c20	Anim_CopyActiveSlots	100.0	365
+matched/00a47d90_Havok_FUN_00a47d90.cpp	a24b4f9e9863	00a47d90	Havok_FUN_00a47d90	100.0	309
 matched/00a48040_Havok_FUN_00a48040.cpp	69d1790ac9f7	00a48040	Havok_FUN_00a48040	100.0	35
 matched/00a482c0_FUN_00a482c0.cpp	0d70e0923638	00a482c0	FUN_00a482c0	99.3	570
 matched/00a48500_Anim_ComputeSkinTransforms.cpp	f0a166392e4d	00a48500	Anim_ComputeSkinTransforms	100.0	614
@@ -53602,6 +53607,7 @@ matched/00ae1da0_hkRagdollLimitsData_vf04.cpp	0c602915bc6e	00ae1da0	hkRagdollLim
 matched/00ae1ec0_hkRagdollLimitsData_vf03.cpp	d7677c52543c	00ae1ec0	hkRagdollLimitsData::vf03	100.0	6
 matched/00ae1ed0_Havok_FUN_00ae1ed0.cpp	d2e6590a82bb	00ae1ed0	Havok_FUN_00ae1ed0	100.0	21
 matched/00ae1ef0_Havok_FUN_00ae1ef0.cpp	f767d637be79	00ae1ef0	Havok_FUN_00ae1ef0	100.0	6
+matched/00ae1f00_Havok_FUN_00ae1f00.cpp	167dd4113bb2	00ae1f00	Havok_FUN_00ae1f00	100.0	310
 matched/00ae2320_Havok_Mat12_Get.cpp	a4bdc7c11d81	00ae2320	Havok_FUN_00ae2320	100.0	78
 matched/00ae2370_Havok_Mat12_Get.cpp	8f074b8a9846	00ae2370	Havok_FUN_00ae2370	100.0	78
 matched/00ae23c0_Math_Mat4MultiplyPair.cpp	4d8bcd1840b1	00ae23c0	Math_Mat4MultiplyPair	79.1	877
@@ -54041,6 +54047,7 @@ matched/00b1de70_Havok_FUN_00b1de70.cpp	6247d0727d7f	00b1de70	Havok_FUN_00b1de70
 matched/00b1ded0_Havok_FUN_00b1ded0.cpp	9efa699a9338	00b1ded0	Havok_FUN_00b1ded0	100.0	53
 matched/00b1df10_Havok_FUN_00b1df10.cpp	0304b1e1f22a	00b1df10	Havok_FUN_00b1df10	100.0	53
 matched/00b1df50_FUN_00b1df50.cpp	a36f1e922817	00b1df50	Havok_FUN_00b1df50	100.0	68
+matched/00b1dfa0_Havok_FUN_00b1dfa0.cpp	5c89a6e789d7	00b1dfa0	Havok_FUN_00b1dfa0	10.8	309
 matched/00b1e1a0_Thunk_DispatchConstraintType.cpp	620360bf75a1	00b1e1a0	Thunk_DispatchConstraintType	89.0	154
 matched/00b1e240_Havok_FUN_00b1e240.cpp	86e87bbbd6a2	00b1e240	Havok_FUN_00b1e240	100.0	20
 matched/00b1e290_Havok_FUN_00b1e290.cpp	0f4db0343ba2	00b1e290	Havok_FUN_00b1e290	100.0	53
@@ -58364,6 +58371,7 @@ matched/00ba40a3_FUN_00ba40a3.cpp	138124caaf19	00ba40a3	FUN_00ba40a3	100.0	20
 matched/00ba40b7_Render_SetupBufferParams.cpp	efe6dd643fb5	00ba40b7	Render_SetupBufferParams	100.0	199
 matched/00ba417e_Obj_ForwardSub14.cpp	dbc31a7849f1	00ba417e	FUN_00ba417e	100.0	16
 matched/00ba418e_FUN_00ba418e.cpp	18576a33e8af	00ba418e	FUN_00ba418e	100.0	20
+matched/00ba41a2_FUN_00ba41a2.cpp	7e21bb29616a	00ba41a2	FUN_00ba41a2	6.8	310
 matched/00ba42d8_FUN_00ba42d8.cpp	5ac115d05de5	00ba42d8	FUN_00ba42d8	100.0	6
 matched/00ba42de_Global_GetFlagBit0.cpp	ae207f728d41	00ba42de	Global_GetFlagBit0	100.0	9
 matched/00ba42e7_Identity_ReturnFirstArg.cpp	7028197f1d08	00ba42e7	Identity_ReturnFirstArg	100.0	7
@@ -59825,6 +59833,7 @@ matched/00bd1170_FUN_00bd1170.cpp	38e18c24c99f	00bd1170	FUN_00bd1170	100.0	34
 matched/00bd11a0_Texture_LoadVolumeFromMemory.cpp	f3377ca87bf0	00bd11a0	Texture_LoadVolumeFromMemory	37.0	230
 matched/00bd1280_FUN_00bd1280.cpp	1542b71e3d23	00bd1280	FUN_00bd1280	100.0	28
 matched/00bd12a0_FUN_00bd12a0.cpp	2fd23d299db7	00bd12a0	FUN_00bd12a0	36.4	95
+matched/00bd1300_FUN_00bd1300.cpp	c666e71df974	00bd1300	FUN_00bd1300	100.0	320
 matched/00bd1cb0_FUN_00bd1cb0.cpp	babe00b30d3c	00bd1cb0	FUN_00bd1cb0	100.0	31
 matched/00bd1cd0_std_bad_alloc_ctor_dtor.cpp	3fed51ae0fc7	00bd1cd0	std::bad_alloc::ctor_dtor	100.0	1027
 matched/00bd2630_Texture_SaveFramesToTga.cpp	c993db8e6f6f	00bd2630	Texture_SaveFramesToTga	100.0	287
