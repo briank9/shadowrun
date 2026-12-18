@@ -1,0 +1,3 @@
+009d9da0	100.0	99	1	/O2 /Gy	clear object array and free buffer
+00a06c40	100.0	99	1	/O2 /Gy /arch:SSE	init plugin params defaults or set block
+0098f110	100.0	100	1	/O2 /Gy	init dual-vtable obj with 4 critical sections
