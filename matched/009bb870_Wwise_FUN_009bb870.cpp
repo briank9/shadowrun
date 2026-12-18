@@ -1,44 +1,44 @@
-// STATUS: 100.0% MATCH
+// FUNCTION: 009bb870
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
 struct S16 {
-    unsigned int d[4];
+    int a, b, c, d;
 };
 
 struct S36 {
-    unsigned int d[9];
+    int v[9];
 };
 
 struct Sub60 {
-    unsigned char pad00[0x0c];
-    int f0c;
+    int pad[3];
+    int m_c;
 };
 
 struct Sub80 {
-    unsigned char pad00[0xd0];
-    int fd0;
+    unsigned char pad[0xd0];
+    int m_d0;
 };
 
-void __cdecl Callee_0098e850(int a, int b, S16 s16, int c, S36 s36, int d, int e);
+extern void __cdecl LogMsg(int m48, int d0, S16 s16, int a1, S36 s36, int id, int a2);
 
-struct Obj {
-    unsigned char pad00[0x38];
-    S16 m_s38;
-    int m_f48;
-    unsigned char pad4c[0x14];
+struct SoundCtx {
+    unsigned char pad0[0x38];
+    S16 m_38;
+    int m_48;
+    unsigned char pad1[0x14];
     Sub60* m_p60;
-    unsigned char pad64[0x1c];
+    unsigned char pad2[0x1c];
     Sub80* m_p80;
-    S36 m_s84;
+    S36 m_84;
 
-    void Wwise_FUN_009bb870(int a1, int a2);
+    void Report(int a1, int a2);
 };
 
-// FUNCTION: 009bb870
-void Obj::Wwise_FUN_009bb870(int a1, int a2) {
-    int val = 0;
-    if (m_p60)
-        val = m_p60->f0c;
-    Callee_0098e850(m_f48, m_p80->fd0, m_s38, a1, m_s84, val, a2);
+void SoundCtx::Report(int a1, int a2) {
+    int id = 0;
+    if (m_p60) {
+        id = m_p60->m_c;
+    }
+    LogMsg(m_48, m_p80->m_d0, m_38, a1, m_84, id, a2);
 }

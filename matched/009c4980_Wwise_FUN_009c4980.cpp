@@ -1,31 +1,30 @@
-// STATUS: 100.0% MATCH
+// FUNCTION: 009c4980
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
-struct Obj {
-    unsigned char pad00[0xa4];
-    unsigned short m_wa4;
-    unsigned short m_wa6;
-    unsigned short m_wa8;
+struct LoopInfo {
+    unsigned char pad[0xa4];
+    short m_a4;
+    short m_a6;
+    short m_a8;
 
-    void Wwise_FUN_009c4980(bool b1, bool b2, unsigned short a3, unsigned short a4, unsigned short a5);
+    void SetLoop(bool b1, bool b2, short s1, short s2, short s3);
 };
 
-// FUNCTION: 009c4980
-void Obj::Wwise_FUN_009c4980(bool b1, bool b2, unsigned short a3, unsigned short a4, unsigned short a5) {
+void LoopInfo::SetLoop(bool b1, bool b2, short s1, short s2, short s3) {
     if (b1) {
         if (b2) {
-            m_wa8 = 0;
-            m_wa4 = 0;
-            m_wa6 = 0;
+            m_a8 = 0;
+            m_a4 = 0;
+            m_a6 = 0;
         } else {
-            m_wa8 = a3;
-            m_wa4 = a4;
-            m_wa6 = a5;
+            m_a8 = s1;
+            m_a4 = s2;
+            m_a6 = s3;
         }
     } else {
-        m_wa8 = 1;
-        m_wa4 = 0;
-        m_wa6 = 0;
+        m_a8 = 1;
+        m_a4 = 0;
+        m_a6 = 0;
     }
 }
