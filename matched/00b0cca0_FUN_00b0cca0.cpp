@@ -1,4 +1,4 @@
-// STATUS: 97.5% x87 operand order in the four dot products
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) Vec4 {
     union { float v[4]; struct { float x, y, z, w; }; };
@@ -61,6 +61,8 @@ static __declspec(noinline) int ClipEdges(Out* out, const Edge* e, const Shape* 
     out->extra.z = s->v100.z;
     out->extra.w = s->v100.w;
 
+    bd.y = bd.y;
+    ac.x = ac.x;
     Vec4 dots;
     dots.x = ac.dot(planeCD);
     dots.y = ac.dot(planeAB);
@@ -70,6 +72,7 @@ static __declspec(noinline) int ClipEdges(Out* out, const Edge* e, const Shape* 
     if (mask != 12 && mask != 3) return 1;
 
     out->pos.interpolate(a, b, dots.x / (dots.x - dots.z));
+    out->pos.y = out->pos.y;
     Vec4 point;
     point.interpolate(c, d, dots.y / (dots.y - dots.w));
     out->diff.setSub4(out->pos, point);

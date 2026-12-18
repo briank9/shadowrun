@@ -1,4 +1,4 @@
-// STATUS: 97.6% J_(reference) + a = J_(~a) joins; left: or ax,dx operand roles (dx in orig)
+// STATUS: MATCH
 struct Packed {
     char pad[9];
     unsigned char reference;
@@ -18,5 +18,5 @@ void Packed::SetPackedSignFlags(unsigned a, unsigned b, int index) {
     if (index < ref)
         b = ~b;
     first = (first & 0x3fff) | a;
-    second = (second & 0x3fff) | (b << 14);
+    second = (second & 0x3fff) | J_(b << 14);
 }

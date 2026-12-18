@@ -1,4 +1,4 @@
-// STATUS: 97.6% identity joins J_ on: a.w + b.w, a.w * b.w, tau * jac.lin.w - hs; left: 0b6 fld dword ptr [edx + 0x10] | 576 fld dword ptr [esp + 0x40]
+// STATUS: 98.1% improved from 97.6%: self-assign d.x = d.x; fixed e.setMul4 x flip (1f4); left 4 x87 flips (0b6, 33c, 373, 3eb)
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) hkVector4 {
@@ -49,7 +49,7 @@ void Physics_ApplyPairImpulse(const Info& info, int a2, const Jac& jac, Accum& a
     hkVector4 dAa; dAa.setSub4(a.ang, a.sumAng);
     hkVector4 dBl; dBl.setSub4(b.lin, b.sumLin);
     hkVector4 dBa; dBa.setSub4(b.ang, b.sumAng);
-    hkVector4 d; d.setSub4(dAl, dBl);
+    hkVector4 d; d.setSub4(dAl, dBl); d.x = d.x;
     hkVector4 x; x.setMul4(dAa, jac.ang0);
     hkVector4 y; y.setMul4(jac.ang1, dBa);
     d.setMul4(jac.lin, d);

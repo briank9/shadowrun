@@ -1,4 +1,4 @@
-// STATUS: 97.5% identity joins J_ on: s; left: 11d fld dword ptr [eax + 0x20] | bdd fld dword ptr [esp]
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 
 struct __declspec(align(16)) V4 {
@@ -29,7 +29,7 @@ void Anim_AccumulateBoneWeight(float s, const Jac* j, Acc* a, Acc* b, float* out
     linB.sub3(lb);
     ma.mul3(j->angA);
     mb.mul3(j->angB);
-    angA.add3(ma);
-    angB.add3(mb);
+    a->ang.x = ma.x + a->ang.x; angA.y += ma.y; angA.z += ma.z;
+    angB.y = angB.y; angB.add3(mb);
     *out += s;
 }

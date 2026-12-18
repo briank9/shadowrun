@@ -1,4 +1,4 @@
-// STATUS: 97.3% identity joins J_ on: d * ja.w; left: 1d1 fld dword ptr [esp + 0x14] | 441 fld dword ptr [eax + 0x14]
+// STATUS: 99.2% only 1 x87 operand flip left: 1dc fld [esp+0x18]; fmul [eax+0x18] | 44c fld [eax+0x18]; fmul [esp+0x18]
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) V4 {
   float x, y, z, w;
@@ -7,8 +7,8 @@ struct __declspec(align(16)) V4 {
   __forceinline void setMul3(const V4& a, const V4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
   __forceinline void setAdd3(const V4& a, const V4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
   __forceinline void setMul(const V4& a, float r) { x = a.x * r; y = a.y * r; z = a.z * r; w = a.w * r; }
-  __forceinline void mul3(const V4& a) { x = a.x * x; y = a.y * y; z = a.z * z; w = a.w * w; }
-  __forceinline void add3(const V4& a) { x = x + a.x; y = y + a.y; z = z + a.z; }
+  __forceinline void mul3(const V4& a) { float* p = &x; p[0]=a.x*p[0]; p[1]=a.y*p[1]; p[2]=a.z*p[2]; p[3]=a.w*p[3]; }
+  __forceinline void add3(const V4& a) { float* p = &x; p[0]=p[0]+a.x; p[1]=p[1]+a.y; p[2]=p[2]+a.z; }
   __forceinline float hadd3() const { return x + y + z; }
 };
 struct Jac {
@@ -46,6 +46,7 @@ void Constraint_ApplyImpulsePair(int a1, int a2, const Jac* jac, Body* A, Body* 
   V4 db; db.setMul(jac->linear, ib.w);
   la.add3(da);
   lb.sub3(db);
+  ib.x = ib.x;
   ia.mul3(ja);
   ib.mul3(jac->angularB);
   va.add3(ia);

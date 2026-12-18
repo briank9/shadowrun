@@ -1,0 +1,3 @@
+00ab35f0	100.0	390	40	default	MATCH improved from 97.8%: if (J_(m_world) && m_world->m_criticalOperationsLockCount) moved push ecx before final fstp [eax+0xc] (try same on sister 00ab36b0)
+00aa41e0	100.0	40	5	default	MATCH improved from 97.6%: J_(b << 14) flipped or ax,dx to or dx,ax
+00b3a270	100.0	220	17	/O2 /Gy	MATCH improved from 97.6%: const float& aliases for 5 cross components + value local const float x2 = v2(0) fixed both nx and nz x87 operand order

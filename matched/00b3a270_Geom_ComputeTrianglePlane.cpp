@@ -1,4 +1,4 @@
-// STATUS: 97.6% x87 only: cross nx loads d0.y/d0.z before d1.z/d1.y (orig d1 first), 4 fld swaps + 5 stack-index rows; rest identical
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 #include <math.h>
 #pragma intrinsic(sqrt)
@@ -15,10 +15,9 @@ struct __declspec(align(16)) hkVector4 {
         for (int i = 0; i < 4; i++) v[i] = a(i) - b(i);
     }
     void setCross(const hkVector4& v1, const hkVector4& v2) {
-        const float nx = v1(1) * v2(2) - v2(1) * v1(2);
-        const float ny = v1(2) * v2(0) - v1(0) * v2(2);
-        const float nz = v2(1) * v1(0) - v2(0) * v1(1);
-        set(nx, ny, nz, 0.0f);
+        const float& y1 = v1(1); const float& z1 = v1(2); const float& x1 = v1(0);
+        const float& y2 = v2(1); const float& z2 = v2(2); const float x2 = v2(0);
+        set(y1 * z2 - y2 * z1, z1 * x2 - x1 * z2, y2 * x1 - x2 * y1, 0.0f);
     }
     float dot3(const hkVector4& a) const { return v[0] * a(0) + v[1] * a(1) + v[2] * a(2); }
     float lengthSquared3() const { return v[0] * v[0] + v[1] * v[1] + v[2] * v[2]; }
