@@ -1,6 +1,6 @@
 # Matching progress
 
-_Updated 2026-12-18 14:00 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-18 14:15 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
@@ -12,7 +12,7 @@ _Updated 2026-12-18 14:00 by `tools/match/progress.py`. Every number here is re-
 
 ![history](history.svg?v=64609)
 
-Recent pace: **62 functions/hour** (at this pace the remaining 6,860 would take ~5 days).
+Recent pace: **61 functions/hour** (at this pace the remaining 6,860 would take ~5 days).
 
 ## By function size
 
@@ -64,7 +64,7 @@ Recent pace: **62 functions/hour** (at this pace the remaining 6,860 would take 
 
 ## Who is working on what
 
-_As of 2026-12-18 19:14 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-18 19:16 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
@@ -88,9 +88,9 @@ _As of 2026-12-18 19:14 UTC (updated with every claim, renew and batch commit; a
 | [0098cef0](../matched/0098cef0_Init_CreateSubsystemChain.cpp) | `Wwise::Init_CreateSubsystemChain` | 836 |
 | [009cedd0](../matched/009cedd0_AudioStream_SwitchSource.cpp) | `Wwise::AudioStream_SwitchSource` | 683 |
 | [009c20f0](../matched/009c20f0_Wwise_Audio_DispatchCommandId.cpp) | `Wwise::Audio_DispatchCommandId` | 818 |
-| [009ce030](../matched/009ce030_Audio_PollPlayback.cpp) | `Wwise::Audio_PollPlayback` | 799 |
 | [009b1200](../matched/009b1200_Class_DeserializeState.cpp) | `Wwise::Class_DeserializeState` | 796 |
-| [009ad700](../matched/009ad700_Wwise_FUN_009ad700.cpp) | `Wwise_FUN_009ad700` | 742 |
+| [009ce030](../matched/009ce030_Audio_PollPlayback.cpp) | `Wwise::Audio_PollPlayback` | 799 |
 | [009a5cd0](../matched/009a5cd0_Wwise_Audio_RegisterOrUpdateNode.cpp) | `Wwise::Audio_RegisterOrUpdateNode` | 729 |
 | [009bec80](../matched/009bec80_Wwise_Voice_CreateAndStartFromHash.cpp) | `Wwise::Voice_CreateAndStartFromHash` | 716 |
+| [009ad700](../matched/009ad700_Wwise_FUN_009ad700.cpp) | `Wwise_FUN_009ad700` | 742 |
 | [009d6880](../matched/009d6880_Stream_AllocBufferCopy.cpp) | `Wwise::Stream_AllocBufferCopy` | 746 |
