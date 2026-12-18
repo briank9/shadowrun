@@ -1,25 +1,25 @@
-// STATUS: 97.1% partial (cl 13.10.3077, /O2 /Gy; was 13.0%)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 struct SE;
-extern SE* g_se_main;                 // 0x195af50
+extern SE* g_se_main;
 struct Other { char pad_0[0x30]; char b30; };
-extern Other* g_other;                // 0x195ae50
-int __cdecl Init_One(int a);
-int __cdecl Init_Two(int a, int b);
+extern Other* g_other;
+void __cdecl Init_One(int a);
+void __cdecl Init_Two(int a, int b);
 struct SE {
-  char pad_0[0xc];
-  int f_c;                            // +0xc
-  char pad_10[0x38];
-  int f48;                            // +0x48
-  int Init(int a, int b, int c, int d);
+    char pad_0[0xc];
+    int f_c;
+    char pad_10[0x38];
+    int f48;
+    void Init(int a, int b, int c, int d);
 };
 
 // FUNCTION: 009b3d80
-int SE::Init(int a, int b, int c, int d) {
-  SE* m = g_se_main;
-  if (this == m) return Init_One(b);
-  int r = Init_Two(f_c, b);
-  if (f48 == -2) g_other->b30 = (char)b;
-  return r;
+void SE::Init(int a, int b, int c, int d) {
+    if (this == g_se_main) {
+        Init_One(b);
+        return;
+    }
+    Init_Two(f_c, b);
+    if (f48 == -2) g_other->b30 = (char)b;
 }
