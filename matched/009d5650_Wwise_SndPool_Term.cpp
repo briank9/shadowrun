@@ -1,34 +1,41 @@
-// STATUS: 71.8% partial (cl 13.10.3077, /O2 /Gy; was 53.6%)
+// STATUS: 100.0% MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-extern long g_1106f94;
-int __cdecl MemMgr_Free(long pool, void* p);
+
+extern long g_pool;
+int __cdecl AK_Free(long pool, void* p);
+
+struct Elem12 {
+    int f00;
+    int f04;
+    void* ptr;
+};
+
 struct SndPool {
     char pad_0[0x14];
-    unsigned count;
-    char pad_18[4];
-    char* arr;
+    unsigned int m_count;
+    int f18;
+    Elem12* m_arr;
     char pad_20[8];
-    int f28;
-    int f2c;
+    int m_f28;
+    int m_f2c;
+
     int Term();
 };
-struct Elem12 { char pad_0[8]; void* ptr; };
+
 // FUNCTION: 009d5650
-int SndPool::Term()
-{
-    if (arr) {
-        if (count > 0) {
-            for (unsigned i = 0; i < count; i++) {
-                void* p = ((Elem12*)(arr + i * 12))->ptr;
-                if (p) MemMgr_Free(g_1106f94, p);
+int SndPool::Term() {
+    if (m_arr) {
+        for (unsigned int i = 0; i < m_count; ++i) {
+            if (m_arr[i].ptr) {
+                AK_Free(g_pool, m_arr[i].ptr);
             }
         }
-        MemMgr_Free(g_1106f94, arr);
-        arr = 0;
+        AK_Free(g_pool, m_arr);
+        m_arr = 0;
     }
-    count = 0;
-    f28 = 0;
-    f2c = 0;
+    m_count = 0;
+    m_f28 = 0;
+    m_f2c = 0;
     return 1;
 }
