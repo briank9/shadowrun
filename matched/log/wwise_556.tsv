@@ -1,0 +1,3 @@
+0098d240	36.8	152	0	/O2 /Gy	Wwise_FUN_0098d240 152B exact switch table reg swap
+009908a0	96.7	152	0	/O2 /Gy	Wwise::Thread_SubmitRequest 152B exact (push edi / lea esp+3c)
+009ab490	9.2	152	0	/O2 /Gy	Wwise_FUN_009ab490 bool flag + HandleCmd2 arg width
