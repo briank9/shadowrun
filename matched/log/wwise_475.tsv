@@ -1,0 +1,3 @@
+009d9380	100.0	120	0	/O2 /Gy	AK::MemoryMgr::Term matched via local Pool* pPool
+009e0df0	52.5	120	0	/O2 /Gy /arch:SSE	SSE curve interp; fistp dword inline-asm dead end (D2016 /arch:SSE + /QIfist incompatible)
+009e3160	0.0	120	0	/O2 /Gy /arch:SSE	same template as 009e0df0 (fistp dword dead end)
