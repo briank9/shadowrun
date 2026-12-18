@@ -1,45 +1,43 @@
-// STATUS: MATCH
-// Wwise_FUN_009b02a0
+// FUNCTION: 009b02a0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
 struct Node {
-    Node* next;
+    Node* pNext;
 };
 
-struct Iter {
-    Node* cur;
-    Node* prev;
+struct IteratorEx {
+    Node* pItem;
+    Node* pPrev;
 };
 
-struct List {
-    Node* first;
-    Node* last;
-    Node* freeList;
-    unsigned int count;
+struct AkList {
+    Node* pFirst;
+    Node* pLast;
+    Node* pFree;
+    unsigned int uNumItems;
 
-    void RemoveItem(Node* cur, Node* prev) {
-        if (cur == first) {
-            first = cur->next;
+    void RemoveItem(Node* in_pItem, Node* in_pPrev) {
+        if (in_pItem == pFirst) {
+            pFirst = in_pItem->pNext;
         } else {
-            prev->next = cur->next;
+            in_pPrev->pNext = in_pItem->pNext;
         }
-        if (cur == last) {
-            last = prev;
+        if (in_pItem == pLast) {
+            pLast = in_pPrev;
         }
-        cur->next = freeList;
-        freeList = cur;
-        count--;
+        in_pItem->pNext = pFree;
+        pFree = in_pItem;
+        --uNumItems;
     }
 
-    Iter Erase(Iter& it);
+    IteratorEx Erase(IteratorEx& in_rIter);
 };
 
-// FUNCTION: 009b02a0
-Iter List::Erase(Iter& it) {
-    Iter res;
-    res.cur = it.cur->next;
-    res.prev = it.prev;
-    RemoveItem(it.cur, it.prev);
-    return res;
+IteratorEx AkList::Erase(IteratorEx& in_rIter) {
+    IteratorEx ret;
+    ret.pItem = in_rIter.pItem->pNext;
+    ret.pPrev = in_rIter.pPrev;
+    RemoveItem(in_rIter.pItem, in_rIter.pPrev);
+    return ret;
 }

@@ -1,37 +1,24 @@
-// STATUS: MATCH
-// FUNCTION: 0x009d9c70
+// FUNCTION: 009d9c70
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
-namespace Wwise {
-
-struct SinkItem {
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v28();
+struct TaskObj {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9();
+    virtual void Execute();
 };
 
-struct SinkArray {
-    SinkItem** begin;
-    SinkItem** end;
-    unsigned int Length() const { return (unsigned int)(end - begin); }
+struct TaskArray {
+    TaskObj** pBegin;
+    TaskObj** pEnd;
 };
 
-extern SinkArray g_arr;
+extern TaskArray g_aTasks;
 
-int __cdecl Wwise_FUN_009d9c70() {
-    for (unsigned int i = 0; i < g_arr.Length(); ++i) {
-        g_arr.begin[i]->v28();
+int __cdecl RunAllTasks() {
+    for (unsigned int i = 0; i < (unsigned int)(g_aTasks.pEnd - g_aTasks.pBegin); ++i) {
+        g_aTasks.pBegin[i]->Execute();
     }
     return 1;
-}
-
 }

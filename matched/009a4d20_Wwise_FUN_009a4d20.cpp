@@ -1,47 +1,43 @@
-// STATUS: MATCH
-// FUNCTION: 0x009a4d20
+// FUNCTION: 009a4d20
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
-namespace Wwise {
-
-struct List2Node {
-    List2Node* next;
+struct Node {
+    Node* pNext;
 };
 
-struct IterEx {
-    List2Node* pItem;
-    List2Node* pPrev;
-    IterEx() {}
+struct IteratorEx {
+    Node* pItem;
+    Node* pPrev;
 };
 
-struct AkList2 {
-    List2Node* head;
-    List2Node* tail;
-    List2Node* free_head;
-    unsigned int count;
+struct AkList {
+    Node* pFirst;
+    Node* pLast;
+    Node* pFree;
+    unsigned int uNumItems;
 
-    void RemoveItem(List2Node* item, List2Node* prev) {
-        if (item == head)
-            head = item->next;
-        else
-            prev->next = item->next;
-        if (item == tail)
-            tail = prev;
-        item->next = free_head;
-        free_head = item;
-        count--;
+    void RemoveItem(Node* in_pItem, Node* in_pPrev) {
+        if (in_pItem == pFirst) {
+            pFirst = in_pItem->pNext;
+        } else {
+            in_pPrev->pNext = in_pItem->pNext;
+        }
+        if (in_pItem == pLast) {
+            pLast = in_pPrev;
+        }
+        in_pItem->pNext = pFree;
+        pFree = in_pItem;
+        --uNumItems;
     }
 
-    IterEx Wwise_FUN_009a4d20(IterEx& in_rIter);
+    IteratorEx Erase(IteratorEx& in_rIter);
 };
 
-IterEx AkList2::Wwise_FUN_009a4d20(IterEx& in_rIter) {
-    IterEx returnedIt;
-    returnedIt.pItem = in_rIter.pItem->next;
-    returnedIt.pPrev = in_rIter.pPrev;
+IteratorEx AkList::Erase(IteratorEx& in_rIter) {
+    IteratorEx ret;
+    ret.pItem = in_rIter.pItem->pNext;
+    ret.pPrev = in_rIter.pPrev;
     RemoveItem(in_rIter.pItem, in_rIter.pPrev);
-    return returnedIt;
-}
-
+    return ret;
 }
