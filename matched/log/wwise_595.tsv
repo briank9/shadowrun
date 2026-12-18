@@ -1,0 +1,2 @@
+00999980	52.3	172	0	/O2 /Gy	172B exact, esi/edi swap
+0099a010	95.3	172	0	/O2 /Gy	172B exact, 2 unmasked call rel32s
