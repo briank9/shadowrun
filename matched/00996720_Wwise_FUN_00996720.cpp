@@ -1,52 +1,58 @@
-// STATUS: 18.5% Wwise pool Init: a/b arrive in eax/edx (register ABI) and the static-helper form does not reproduce it
-void* __cdecl WP_Malloc(int size, unsigned tag);
-struct WP_Pool {
-    int f0;
-    int f4;
-    void* f8;
-    int fc;
-    int f10;
-    int f14;
-    void* f18;
-    int f1c;
-    int Init(int a, int b, int c);
-};
-// FUNCTION: 00996720
-static int WP_InitS(WP_Pool* self, int a, int b, int c) {
-    self->f1c = c;
-    self->fc = 0;
-    self->f14 = a;
-    self->f10 = b;
-    if (a > 0) {
-        void* mem = WP_Malloc(a * 8, c);
-        self->f18 = mem;
-        if (mem == 0) {
-            self->f14 = 0;
-            self->f10 = 0;
-            self->f0 = 0;
-            self->f4 = 0;
-            return 2;
-        }
-        self->f8 = mem;
-        char* q = (char*)mem;
-        int k = 0;
-        if (self->f14 > 0) {
-            do {
-                char* nx = q + 8;
-                *(char**)q = nx;
-                q = nx;
-            } while (++k < self->f14);
-        }
-        *(void**)(q - 8) = 0;
-        self->f0 = 0;
-        self->f4 = 0;
-        return 1;
-    }
-    self->f18 = 0;
-    self->f8 = 0;
-    self->f0 = 0;
-    self->f4 = 0;
-    return 1;
+// STATUS: MATCH (cl 13.10)
+// FUNCTION: 0x00996720
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+
+namespace AK {
+namespace MemoryMgr {
+    void* __cdecl Malloc(long in_poolId, unsigned long in_uSize);
+}
 }
 
-int WP_CallInit(WP_Pool* p, int a, int b, int c) { return WP_InitS(p, a, b, c); }
+struct ListItem {
+    ListItem* pNextItem;
+    int item;
+};
+
+struct AkList {
+    ListItem* m_pFirst;
+    ListItem* m_pLast;
+    ListItem* m_pFree;
+    unsigned int m_ulNumListItems;
+    unsigned int m_ulMaxNumListItems;
+    unsigned int m_ulMinNumListItems;
+    ListItem* m_pvMemStart;
+    long m_MemPoolId;
+
+    int Init(unsigned int in_ulMinNumListItems, unsigned int in_ulMaxNumListItems, long in_MemPoolId);
+};
+
+int AkList::Init(unsigned int in_ulMinNumListItems, unsigned int in_ulMaxNumListItems, long in_MemPoolId) {
+    int eResult = 1;
+    m_MemPoolId = in_MemPoolId;
+    m_ulNumListItems = 0;
+    m_ulMinNumListItems = in_ulMinNumListItems;
+    m_ulMaxNumListItems = in_ulMaxNumListItems;
+    if (m_ulMinNumListItems > 0) {
+        m_pvMemStart = (ListItem*)AK::MemoryMgr::Malloc(m_MemPoolId, sizeof(ListItem) * m_ulMinNumListItems);
+        if (m_pvMemStart != 0) {
+            ListItem* pItem = m_pvMemStart;
+            m_pFree = pItem;
+            for (unsigned int i = 0; i < m_ulMinNumListItems; ++i) {
+                pItem->pNextItem = pItem + 1;
+                pItem = pItem->pNextItem;
+            }
+            (pItem - 1)->pNextItem = 0;
+        } else {
+            m_ulMinNumListItems = 0;
+            m_ulMaxNumListItems = 0;
+            eResult = 2;
+        }
+    } else {
+        m_pvMemStart = 0;
+        m_pFree = 0;
+    }
+    m_pFirst = 0;
+    m_pLast = 0;
+    return eResult;
+}
