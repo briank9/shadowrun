@@ -1,0 +1,3 @@
+009c4030	95.2	126	1	/O2 /Gy	clone of 009c3060 (vslot 0x8c); same 1-insn scheduling diff
+009c7950	20.6	126	2	/O2 /Gy /QIfist	skipped after 2 attempts (fistp/stack layout)
+009cfc20	27.8	126	2	/O2 /Gy	skipped after 2 attempts (0.7071f fmul/stack layout)

@@ -1,0 +1,3 @@
+009c3060	95.2	126	8	/O2 /Gy	1-insn add ecx,eax vs add ecx,ebx scheduling diff
+009c3650	95.2	126	1	/O2 /Gy	clone of 009c3060 (vslot 0x94); same 1-insn scheduling diff
+009c3b70	95.2	126	1	/O2 /Gy	clone of 009c3060 (vslot 0x84); same 1-insn scheduling diff
