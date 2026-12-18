@@ -1,0 +1,3 @@
+009a4c40	0.0	97	2	/O2 /Gy	skipped; prologue push placement differs
+009ab9e0	100.0	97	3	/O2 /Gy	matched; negated && boolean return
+009b53b0	0.0	97	3	/O2 /Gy	skipped; allocation/ctor register scheduling differs
