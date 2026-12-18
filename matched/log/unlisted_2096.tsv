@@ -1,0 +1,5 @@
+009c7b80	100.0	30	1		simple member getter/vptr store
+009c7c10	100.0	30	1		simple member getter/vptr store
+009c7c60	100.0	30	1		simple member getter/vptr store
+009c8010	100.0	30	1	/O1 /Gy	inc needs /O1 (O2 gives add [x],1)
+009c87e0	100.0	30	1		simple member getter/vptr store

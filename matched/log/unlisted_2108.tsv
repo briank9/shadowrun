@@ -1,0 +1,5 @@
+00a65460	100.0	30	1		simple member getter/vptr store
+00a654b0	100.0	30	1		simple member getter/vptr store
+00a67510	100.0	30	1		simple member getter/vptr store
+00a689c0	100.0	30	1		plain virtual tail call
+00a689d0	100.0	30	1		eax tail jmp needs vt=vt?vt:vt join

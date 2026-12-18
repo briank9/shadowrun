@@ -1,0 +1,5 @@
+00738d10	100.0	0	0	default	automatch file already present, MATCH
+00738d20	100.0	0	0	default	automatch file already present, MATCH
+00738dd0	100.0	0	0	default	automatch file already present, MATCH
+00738de0	100.0	0	0	default	automatch file already present, MATCH
+00738df0	100.0	20	1	default	thiscall returns unsigned __int64 field (edx:eax)

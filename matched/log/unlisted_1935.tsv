@@ -1,0 +1,5 @@
+0066b180	100.0	20	1		MATCH
+0066b280	100.0	20	1		MATCH
+0066b2a0	100.0	20	1		MATCH
+00670640	100.0	20	1		MATCH
+00671a80	0.0	30	0		skipped: fldcw word [abs] needs inline asm

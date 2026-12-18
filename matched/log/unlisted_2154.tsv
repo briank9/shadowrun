@@ -1,0 +1,5 @@
+00ba7f51	100.0	20	1	/O1 /Gy	stdcall identity /O1
+00bab5eb	100.0	20	1	/O1 /Gy	--field /O1
+00baf42c	100.0	20	1	/O1 /Gy	vptr store /O1
+00bc4320	100.0	20	1	/O1 /Gy	vptr store /O1
+00bc6280	100.0	20	1	/O1 /Gy	uninit local byte[3] /O1
