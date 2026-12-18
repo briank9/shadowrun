@@ -1,0 +1,59 @@
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+namespace AK {
+namespace MemoryMgr {
+void* Malloc(long in_poolId, unsigned long in_uSize);
+}
+}
+
+namespace Wwise {
+
+struct Node {
+    Node* m_next;
+    char m_data[20];
+};
+
+struct Pool {
+    Node* m_pFirst;
+    Node* m_pLast;
+    Node* m_pFree;
+    unsigned int m_ulNumItems;
+    unsigned int m_ulMaxItems;
+    int pad14;
+    int pad18;
+    long m_poolId;
+
+    bool CanAlloc() {
+        if (m_ulNumItems >= m_ulMaxItems)
+            return false;
+        Node* n = (Node*)AK::MemoryMgr::Malloc(m_poolId, sizeof(Node));
+        if (!n)
+            return false;
+        n->m_next = m_pFree;
+        m_pFree = n;
+        return true;
+    }
+
+    void* Pool_AllocNode18();
+};
+
+// FUNCTION: 009943c0
+void* Pool::Pool_AllocNode18() {
+    bool ok = true;
+    if (!m_pFree)
+        ok = CanAlloc();
+    if (ok) {
+        if (!m_pLast)
+            m_pFirst = m_pFree;
+        else
+            m_pLast->m_next = m_pFree;
+        m_pLast = m_pFree;
+        m_pFree = m_pLast->m_next;
+        m_pLast->m_next = 0;
+        m_ulNumItems++;
+        return m_pLast->m_data;
+    }
+    return 0;
+}
+
+} // namespace Wwise
