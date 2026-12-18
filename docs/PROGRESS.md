@@ -1,55 +1,55 @@
 # Matching progress
 
-_Updated 2026-12-18 14:46 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-18 15:21 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 64,671 | 71,469 | `██████████████████░░` 90.49% |
-| **Code bytes** | 4,964,480 | 8,337,827 | `████████████░░░░░░░░` 59.54% |
-| Close (90-99.9%) | 440 | | |
+| **Functions** | 64,719 | 71,469 | `██████████████████░░` 90.56% |
+| **Code bytes** | 4,970,469 | 8,337,827 | `████████████░░░░░░░░` 59.61% |
+| Close (90-99.9%) | 441 | | |
 
 ## Over time
 
-![history](history.svg?v=64671)
+![history](history.svg?v=64719)
 
-Recent pace: **62 functions/hour** (at this pace the remaining 6,798 would take ~5 days).
+Recent pace: **63 functions/hour** (at this pace the remaining 6,750 would take ~4 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=64671)
+![by function size](sizes.svg?v=64719)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
-| 0-15 | 21,163 | 21,393 | `███████████████` 98.9% |
-| 16-63 | 26,678 | 28,155 | `██████████████░` 94.8% |
+| 0-15 | 21,179 | 21,393 | `███████████████` 99.0% |
+| 16-63 | 26,684 | 28,155 | `██████████████░` 94.8% |
 | 64-127 | 8,340 | 9,991 | `█████████████░░` 83.5% |
-| 128-511 | 6,987 | 9,061 | `████████████░░░` 77.1% |
+| 128-511 | 7,013 | 9,061 | `████████████░░░` 77.4% |
 | 512-2047 | 1,437 | 2,480 | `█████████░░░░░░` 57.9% |
 | 2048+ | 66 | 389 | `███░░░░░░░░░░░░` 17.0% |
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=64671)
+![top contributors](top_contributors.svg?v=64719)
 
 
 ## By game area (largest 25, by name prefix)
 
 | area | done | total | |
 |---|---:|---:|---|
-| `unnamed (FUN_...)` | 25,494 | 26,741 | `██████████████░` 95.3% |
-| `Havok` | 5,853 | 7,343 | `████████████░░░` 79.7% |
+| `unnamed (FUN_...)` | 25,525 | 26,741 | `██████████████░` 95.5% |
+| `Havok` | 5,862 | 7,343 | `████████████░░░` 79.8% |
 | `StaticInit` | 7,283 | 7,289 | `███████████████` 99.9% |
-| `Wwise` | 3,562 | 4,262 | `█████████████░░` 83.6% |
-| `Obj` | 1,390 | 1,510 | `██████████████░` 92.1% |
+| `Wwise` | 3,564 | 4,262 | `█████████████░░` 83.6% |
+| `Obj` | 1,391 | 1,510 | `██████████████░` 92.1% |
 | `std::bad_alloc` | 1,298 | 1,380 | `██████████████░` 94.1% |
-| `Wrap` | 924 | 971 | `██████████████░` 95.2% |
+| `Wrap` | 926 | 971 | `██████████████░` 95.4% |
 | `Class` | 581 | 617 | `██████████████░` 94.2% |
 | `Vec` | 463 | 495 | `██████████████░` 93.5% |
 | `List` | 462 | 490 | `██████████████░` 94.3% |
 | `Global` | 446 | 455 | `███████████████` 98.0% |
 | `Tree` | 447 | 448 | `███████████████` 99.8% |
 | `w` | 390 | 411 | `██████████████░` 94.9% |
-| `Array` | 299 | 328 | `██████████████░` 91.2% |
+| `Array` | 300 | 328 | `██████████████░` 91.5% |
 | `Xui` | 275 | 295 | `██████████████░` 93.2% |
 | `Table` | 250 | 278 | `█████████████░░` 89.9% |
 | `std::length_error` | 226 | 227 | `███████████████` 99.6% |
@@ -64,7 +64,7 @@ Recent pace: **62 functions/hour** (at this pace the remaining 6,798 would take 
 
 ## Who is working on what
 
-_As of 2026-12-18 20:20 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-18 20:21 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
@@ -79,18 +79,18 @@ _As of 2026-12-18 20:20 UTC (updated with every claim, renew and batch commit; a
 
 | address | function | bytes |
 |---|---|---:|
-| [00708140](../matched/00708140_Array32_CopyAssign.cpp) | `FUN_00708140` | 216 |
-| [0061d0a0](../matched/0061d0a0_Vec4_TransformNormal.cpp) | `FUN_0061d0a0` | 217 |
-| [0069bd50](../matched/0069bd50_Array64_Grow.cpp) | `FUN_0069bd50` | 216 |
-| [0061cfc0](../matched/0061cfc0_Vec4_TransformNormal.cpp) | `FUN_0061cfc0` | 217 |
-| [00692810](../matched/00692810_ArrayE_SetSize.cpp) | `FUN_00692810` | 217 |
-| [005632d0](../matched/005632d0_FUN_005632d0.cpp) | `FUN_005632d0` | 165 |
-| [00698de0](../matched/00698de0_ArrayE_CopyFrom.cpp) | `FUN_00698de0` | 213 |
-| [00974a90](../matched/00974a90_ArrayP3_CopyAssign.cpp) | `FUN_00974a90` | 174 |
-| [009e23b0](../matched/009e23b0_CAkFx_ctor.cpp) | `Wwise_FUN_009e23b0` | 213 |
-| [0097d370](../matched/0097d370_FUN_0097d370.cpp) | `FUN_0097d370` | 128 |
-| [0041e970](../matched/0041e970_FUN_0041e970.cpp) | `FUN_0041e970` | 128 |
-| [0097d2f0](../matched/0097d2f0_FUN_0097d2f0.cpp) | `FUN_0097d2f0` | 128 |
-| [0041f8b0](../matched/0041f8b0_FUN_0041f8b0.cpp) | `FUN_0041f8b0` | 128 |
-| [004eb040](../matched/004eb040_FUN_004eb040.cpp) | `FUN_004eb040` | 128 |
-| [00548b40](../matched/00548b40_FUN_00548b40.cpp) | `FUN_00548b40` | 128 |
+| [00989608](../matched/00989608_FUN_00989608.cpp) | `FUN_00989608` | 226 |
+| [006014f0](../matched/006014f0_FUN_006014f0.cpp) | `FUN_006014f0` | 226 |
+| [00b4def0](../matched/00b4def0_Havok_FUN_00b4def0.cpp) | `Havok_FUN_00b4def0` | 223 |
+| [0083ca70](../matched/0083ca70_FUN_0083ca70.cpp) | `FUN_0083ca70` | 7 |
+| [0061c730](../matched/0061c730_FUN_0061c730.cpp) | `FUN_0061c730` | 7 |
+| [00b11490](../matched/00b11490_Havok_FUN_00b11490.cpp) | `Havok_FUN_00b11490` | 7 |
+| [0047c400](../matched/0047c400_FUN_0047c400.cpp) | `FUN_0047c400` | 8 |
+| [0060b5c0](../matched/0060b5c0_Havok_FUN_0060b5c0.cpp) | `Havok_FUN_0060b5c0` | 7 |
+| [0069d260](../matched/0069d260_FUN_0069d260.cpp) | `FUN_0069d260` | 7 |
+| [00af6320](../matched/00af6320_Havok_FUN_00af6320.cpp) | `Havok_FUN_00af6320` | 7 |
+| [00bab5eb](../matched/00bab5eb_FUN_00bab5eb.cpp) | `FUN_00bab5eb` | 7 |
+| [004765e0](../matched/004765e0_FUN_004765e0.cpp) | `FUN_004765e0` | 8 |
+| [00a689c0](../matched/00a689c0_Havok_FUN_00a689c0.cpp) | `Havok_FUN_00a689c0` | 7 |
+| [009c8010](../matched/009c8010_Wwise_FUN_009c8010.cpp) | `Wwise_FUN_009c8010` | 7 |
+| [0098937b](../matched/0098937b_FUN_0098937b.cpp) | `FUN_0098937b` | 7 |
