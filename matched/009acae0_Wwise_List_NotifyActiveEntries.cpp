@@ -1,0 +1,45 @@
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+struct Child {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16();
+    virtual void vf44(int a, int b, int c, int d);
+    char pad_4[0x14];
+    short m_sCount;
+};
+
+struct MapItem {
+    int key;
+    Child* pChild;
+};
+
+struct AkMap {
+    MapItem* m_pItems;
+    MapItem* m_pEnd;
+    struct Iterator {
+        MapItem* pItem;
+        Iterator& operator++() { ++pItem; return *this; }
+        bool operator!=(const Iterator& o) const { return pItem != o.pItem; }
+        MapItem& operator*() { return *pItem; }
+    };
+    Iterator Begin() { Iterator it = { m_pItems }; return it; }
+    Iterator End() { Iterator it = { m_pEnd }; return it; }
+};
+
+struct Obj {
+    char pad_0[0xa4];
+    AkMap m_children;
+    void NotifyActive(int a, int b, int c, int d);
+};
+
+// FUNCTION: 009acae0
+void Obj::NotifyActive(int a, int b, int c, int d) {
+    for (AkMap::Iterator it = m_children.Begin(); it != m_children.End(); ++it) {
+        if ((*it).pChild->m_sCount != 0) {
+            (*it).pChild->vf44(a, b, c, d);
+        }
+    }
+}
