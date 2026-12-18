@@ -1,4 +1,4 @@
-// STATUS: 99.5% VOL_(previous) = now (packing off) fixed lock/end-time/control-word slots; left: Resolve e.obj/e.tag slots 0x1c/0x20 swapped
+// STATUS: MATCH
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -70,8 +70,8 @@ __forceinline Worker* Resolve(HandleEntry* p, unsigned h) {
   volatile HandleEntry* q = p;
   Worker* o = q->obj; unsigned t = q->tag;
   struct Snapshot {
-    volatile unsigned tag;
     Worker* volatile obj;
+    volatile unsigned tag;
   };
   Snapshot e;
   e.obj = o;

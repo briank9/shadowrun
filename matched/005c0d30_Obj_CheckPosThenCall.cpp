@@ -1,4 +1,4 @@
-// STATUS: 99.6% The two conversions before the final z addition target xmm1 and xmm0 in reverse order.
+// STATUS: MATCH
 extern const float g_epsValue; // 0xf1b174
 
 struct Vec3 {
@@ -12,9 +12,7 @@ struct Vec3 {
     Vec3& operator+=(const Vec3& v) {
         x += v.x;
         y += v.y;
-        const double& base = z;
-        const double& delta = v.z;
-        z = (float)(base + delta);
+        z += v.z;
         return *this;
     }
 };
@@ -67,7 +65,9 @@ int Mover::CheckPosThenCall(const Vec3* from, const unsigned short* key, const V
     }
 
     Vec3 pos = *to;
-    pos += body->center - body->origin;
+    Vec3 d = body->center - body->origin;
+    d.z = d.z;
+    pos += d;
     Vec4 end;
     Struct_CopyWithZeroTail(&end, &pos);
     Vec4 start;

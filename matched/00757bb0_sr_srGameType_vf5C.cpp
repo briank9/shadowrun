@@ -1,4 +1,4 @@
-// STATUS: 99.7% stack offsets for the user list sentinel and by-value identifier differ
+// STATUS: 99.9% only the esp-save slot of the by-value UserIdentifier in ReportScore differs (ours shares the index slot 0x18, original 0x20); end-before-node iterator fields + end set in the ctor body fixed the sentinel slot
 #pragma strict_gs_check(on)
 struct LogObj {
   char pad_0[9];
@@ -57,9 +57,9 @@ struct Users {
   Node end;
 };
 struct UserIterator {
-  Node* node;
   Node* end;
-  explicit UserIterator(Users* users) : node(users->first), end(&users->end) {}
+  Node* node;
+  explicit UserIterator(Users* users) : node(users->first) { end = &users->end; }
   bool HasUser() const { return node != end; }
   void Next() { node = node->next; }
 };

@@ -1,4 +1,4 @@
-// STATUS: 99.6% Velocity conversion and multiply order differ. Full length 1844, TSV 1841 omits three epilogue bytes.
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(wcscmp)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -143,7 +143,9 @@ void Audio::UpdateListeners()
         state.up = m.up;
         state.listener.top = m.up;
         if (elapsed != 0.0) {
-            Vec3 delta = pos - previous[i];
+            Vec3 delta(pos);
+            const Vec3& pr = previous[i];
+            delta.x -= pr.x; delta.y -= pr.y; delta.z -= pr.z;
             state.velocity = delta / (float)elapsed;
         } else {
             state.velocity = Vec3(0.0f, 0.0f, 0.0f);

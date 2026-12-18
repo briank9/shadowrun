@@ -1,4 +1,4 @@
-// STATUS: 99.8% final sphere max.z addsd and cvtpd2ps register choice
+// STATUS: MATCH
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 
@@ -6,6 +6,7 @@ struct Vec3 { float x, y, z;
     float LengthSquared() const { return x*x + y*y + z*z; }
     Vec3& operator=(const Vec3& b) { x = b.x; y = b.y; z = b.z; return *this; }
 };
+template<class T> __forceinline T Tn(T x){return x?x:x;}
 struct Quat { float x, y, z, w; };
 extern const float g_two;
 struct __declspec(align(16)) Matrix4x3 {
@@ -63,7 +64,7 @@ Bounds::Bounds(const OrientedBox& box) {
         min.y = box.center.y - r;
         max.y = box.center.y + r;
         min.z = box.center.z - r;
-        max.z = box.center.z + r;
+        max.z = Tn((double)box.center.z) + r;
         return;
     }
 

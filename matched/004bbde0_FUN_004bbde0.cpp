@@ -1,4 +1,4 @@
-// STATUS: 99.8% Final two padding loops use a stack byte four bytes above the target slot (1636 bytes, TSV 1627).
+// STATUS: MATCH
 // Write the volume header and its aligned, variable-length data block.
 struct Stream {
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
@@ -119,8 +119,11 @@ void __stdcall FUN_004bbde0(Volume* v, Stream* s, int)
   s->WriteArray(v->e[5], (short*)(v->data + v->g[5]));
   s->WriteArray(v->e[6], (short*)(v->Base() + v->g[6]));
   s->WriteArray(v->e[7], (short*)(v->data + v->g[7]));
-  s->Pad(v->headerOffset - (s->Tell() - start), pad);
+  {
+  union { char z; int zi; };
+  s->Pad(v->headerOffset - (s->Tell() - start), z);
   Header* h = (Header*)(v->data + v->headerOffset);
   for (int i = 0; i < v->headerCount; ++i) Archive_SerializeHeader(*s, h[i]);
-  s->Pad(v->dataSize - (s->Tell() - start), pad);
+  s->Pad(v->dataSize - (s->Tell() - start), z);
+  }
 }
