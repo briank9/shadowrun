@@ -1,0 +1,3 @@
+0099d890	38.4	112	0	/O2 /Gy	partial (cl 13.10 Find loop diff)
+009aa2e0	41.5	112	0	/O2 /Gy	partial (118B vs 112B dtor)
+009af690	45.5	112	0	/O2 /Gy	partial (100B vs 112B Vec::Find)
