@@ -6308,6 +6308,7 @@ matched/0049a170_Deque_ClearElements.cpp	508ba2101696	0049a170	Deque_ClearElemen
 matched/0049a220_Range_AcquireAllPool.cpp	927c20964718	0049a220	Range_AcquireAllPool	100.0	155
 matched/0049a2c0_Queue_DrainEntries.cpp	e038125a88ad	0049a2c0	Queue_DrainEntries	100.0	193
 matched/0049a390_RingQueue_Pop.cpp	ff78a224c7c2	0049a390	RingQueue_Pop	100.0	208
+matched/0049a460_FUN_0049a460.cpp	587eac05215a	0049a460	FUN_0049a460	100.0	273
 matched/0049a580_Ring_CountAcquired.cpp	553e6687c18d	0049a580	Ring_CountAcquired	100.0	188
 matched/0049a640_FUN_0049a640.cpp	8d781456b7fd	0049a640	FUN_0049a640	100.0	3
 matched/0049a650_FUN_0049a650.cpp	4f49b61e2156	0049a650	FUN_0049a650	100.0	1
@@ -6788,17 +6789,17 @@ matched/004a3ef0_Anim_AnimTransition_ctor_dtor.cpp	445a4a2b5fbd	004a3ef0	Anim::A
 matched/004a3f10_Anim_AnimTransition_vf14.cpp	247305e145c4	004a3f10	Anim::AnimTransition::vf14	100.0	29
 matched/004a3f30_Anim_AnimTransition_vf1E.cpp	b55f2d8386ae	004a3f30	Anim::AnimTransition::vf1E	100.0	211
 matched/004a4010_Obj_SetLinkedNode.cpp	3168014e41a4	004a4010	Obj_SetLinkedNode	100.0	64
-matched/004a4050_FUN_004a4050.cpp	cce1140ce6e3	004a4050	FUN_004a4050	20.6	34
+matched/004a4050_FUN_004a4050.cpp	f296fec947e6	004a4050	FUN_004a4050	100.0	34
 matched/004a4080_Obj_UpdateByMode.cpp	1441116ad0f4	004a4080	Obj_UpdateByMode	100.0	96
 matched/004a40e0_Class_IsAncestorWithinDepth.cpp	9bb98eaac62a	004a40e0	Class_IsAncestorWithinDepth	100.0	99
 matched/004a4150_Anim_AnimTransition_vf15.cpp	88f2d964cd4d	004a4150	Anim::AnimTransition::vf15	100.0	213
 matched/004a4230_Anim_AnimTransition_vf16.cpp	2882f3a65d7f	004a4230	Anim::AnimTransition::vf16	100.0	213
 matched/004a4310_Anim_AnimTransition_vf17.cpp	7f78f8ccc69d	004a4310	Anim::AnimTransition::vf17	100.0	213
 matched/004a43f0_Anim_AnimTransition_vf18.cpp	e8ea3129b3e4	004a43f0	Anim::AnimTransition::vf18	100.0	213
-matched/004a44d0_Anim_AnimTransition_vf10.cpp	d925795af2ff	004a44d0	Anim::AnimTransition::vf10	54.5	33
+matched/004a44d0_Anim_AnimTransition_vf10.cpp	565d14b1cbb2	004a44d0	Anim::AnimTransition::vf10	100.0	33
 matched/004a4500_Obj_IsAboveThreshold.cpp	825b0a2145de	004a4500	Obj_IsAboveThreshold	100.0	73
 matched/004a4550_COleLinkingDoc_AssertValid.cpp	6945a09302f4	004a4550	COleLinkingDoc::AssertValid	100.0	56
-matched/004a4590_Anim_AnimTransition_vf0C.cpp	0858cb64b5d1	004a4590	Anim::AnimTransition::vf0C	51.4	35
+matched/004a4590_Anim_AnimTransition_vf0C.cpp	71a22d25697f	004a4590	Anim::AnimTransition::vf0C	100.0	35
 matched/004a45c0_Anim_AnimTransition_vf1F.cpp	cdc611be2f43	004a45c0	Anim::AnimTransition::vf1F	100.0	20
 matched/004a45e0_Chain_GetRootValue.cpp	8818e6dc03f4	004a45e0	Chain_GetRootValue	52.8	52
 matched/004a4620_Getter_Parent.cpp	8d2ff34850db	004a4620	Getter_Parent	100.0	20
@@ -7281,6 +7282,7 @@ matched/004b4cc0_Struct_Init7Fields.cpp	3fa4747cc4b9	004b4cc0	Struct_Init7Fields
 matched/004b4d10_AnimCurve_Evaluate.cpp	def089ec4d16	004b4d10	AnimCurve_Evaluate	100.0	800
 matched/004b5030_FUN_004b5030.cpp	ab3002d72196	004b5030	FUN_004b5030	100.0	94
 matched/004b52b0_Queue_DrainRingBuffer.cpp	c5ca3962f61a	004b52b0	Queue_DrainRingBuffer	100.0	208
+matched/004b5450_FUN_004b5450.cpp	70dc65b7e38e	004b5450	FUN_004b5450	100.0	273
 matched/004b5570_FUN_004b5570.cpp	ddfe88a2a315	004b5570	FUN_004b5570	25.0	16
 matched/004b5580_w_Ordinal_5016.cpp	ca8ec9fecfd8	004b5580	w_Ordinal_5016	100.0	40
 matched/004b55b0_w_Ordinal_5017.cpp	38400988e486	004b55b0	w_Ordinal_5017	100.0	21
@@ -8198,6 +8200,7 @@ matched/004d1560_Tls_FreeSlot.cpp	d5370f5ff839	004d1560	Tls_FreeSlot	100.0	94
 matched/004d15c0_Adept_SectorMap_vf00.cpp	b68af321ef2f	004d15c0	Adept::SectorMap::vf00	100.0	33
 matched/004d15f0_Adept_SectorMap_vf2B.cpp	ed41bc429ace	004d15f0	Adept::SectorMap::vf2B	100.0	857
 matched/004d1950_Array_CopyAssignV4.cpp	4e7ed8c5aecc	004d1950	FUN_004d1950	100.0	198
+matched/004d1a20_FUN_004d1a20.cpp	0c3348b90f31	004d1a20	FUN_004d1a20	100.0	270
 matched/004d1b30_FUN_004d1b30.cpp	e107129304aa	004d1b30	FUN_004d1b30	100.0	160
 matched/004d1bd0_FUN_004d1bd0.cpp	593770ad013c	004d1bd0	FUN_004d1bd0	100.0	47
 matched/004d1c00_Vec16_CopyAssign.cpp	de8eb4e31c1e	004d1c00	Vec16_CopyAssign	100.0	217
@@ -9398,7 +9401,7 @@ matched/004e91f0_FUN_004e91f0.cpp	b24df35df073	004e91f0	FUN_004e91f0	100.0	5
 matched/004e9200_FUN_004e9200.cpp	02548187c691	004e9200	FUN_004e9200	100.0	5
 matched/004e9210_FUN_004e9210.cpp	f309c598db7b	004e9210	FUN_004e9210	100.0	12
 matched/004e9220_FUN_004e9220.cpp	1461b12e78ae	004e9220	FUN_004e9220	100.0	7
-matched/004e9230_FUN_004e9230.cpp	c1a83015e895	004e9230	FUN_004e9230	42.9	35
+matched/004e9230_FUN_004e9230.cpp	7282a60e6c79	004e9230	FUN_004e9230	100.0	35
 matched/004e9260_Archive_WritePtr.cpp	d443e5a0ae99	004e9260	Archive_WritePtr	100.0	29
 matched/004e9280_FUN_004e9280.cpp	1a904a02be8f	004e9280	FUN_004e9280	100.0	14
 matched/004e9290_FUN_004e9290.cpp	37d3ebba9c7d	004e9290	FUN_004e9290	100.0	9
@@ -12776,6 +12779,7 @@ matched/005411e0_FUN_005411e0.cpp	c2ef28b70c74	005411e0	FUN_005411e0	100.0	49
 matched/00541220_Bounds_ExpandFromVertex.cpp	daee6105489b	00541220	Bounds_ExpandFromVertex	100.0	246
 matched/00541a50_Vec4_SetCount.cpp	5f4f1f052ea9	00541a50	FUN_00541a50	100.0	219
 matched/00541b30_Vector_ResizeVec96.cpp	3a9502ce8ec9	00541b30	Vector_ResizeVec96	100.0	263
+matched/00541c40_ElemArray_CopyFrom.cpp	a07ec0b7cad2	00541c40	FUN_00541c40	100.0	230
 matched/00541d30_Vec_ConstructFromRange.cpp	69fc21889151	00541d30	Vec_ConstructFromRange	100.0	215
 matched/00541e10_Elemental_Camera_ctor_dtor.cpp	513c67e47c82	00541e10	Elemental::Camera::ctor_dtor	82.0	752
 matched/00542100_Elemental_Camera_vf23.cpp	a2d437b7424e	00542100	Elemental::Camera::vf23	100.0	269
@@ -13040,6 +13044,7 @@ matched/0054c580_FUN_0054c580.cpp	395b9595c2e4	0054c580	FUN_0054c580	100.0	19
 matched/0054c5a0_FUN_0054c5a0.cpp	69df010f3bfd	0054c5a0	FUN_0054c5a0	100.0	19
 matched/0054c5c0_FUN_0054c5c0.cpp	dc3ffafbca7d	0054c5c0	FUN_0054c5c0	100.0	19
 matched/0054c5e0_FUN_0054c5e0.cpp	ad330c613a22	0054c5e0	FUN_0054c5e0	100.0	90
+matched/0054c640_ArrayS24_Resize.cpp	d8963086a76d	0054c640	FUN_0054c640	94.8	230
 matched/0054c750_FUN_0054c750.cpp	37d398d1a17a	0054c750	FUN_0054c750	100.0	3
 matched/0054c760_FUN_0054c760.cpp	057433f8e11c	0054c760	FUN_0054c760	100.0	27
 matched/0054c780_Vector_DeserializeResize24.cpp	9966bc746f72	0054c780	Vector_DeserializeResize24	100.0	286
@@ -13394,6 +13399,7 @@ matched/00557430_FUN_00557430.cpp	2e313b1d0edb	00557430	FUN_00557430	100.0	16
 matched/00557440_FUN_00557440.cpp	43215defb79c	00557440	FUN_00557440	100.0	160
 matched/005574e0_FUN_005574e0.cpp	e16afbea9a1d	005574e0	FUN_005574e0	100.0	16
 matched/005574f0_FUN_005574f0.cpp	67d4effebcea	005574f0	FUN_005574f0	100.0	16
+matched/00557500_FUN_00557500.cpp	a8a492f4d6ac	00557500	FUN_00557500	100.0	272
 matched/00557710_FUN_00557710.cpp	6420bd729563	00557710	FUN_00557710	100.0	16
 matched/00557720_Vec12_SetCount.cpp	5e4207e76588	00557720	FUN_00557720	100.0	220
 matched/00557800_Vec12_SetCount.cpp	b216f4ffd7b5	00557800	FUN_00557800	100.0	192
@@ -13403,6 +13409,7 @@ matched/00557b90_VecS8_Shrink.cpp	4c0acd6b627f	00557b90	FUN_00557b90	100.0	218
 matched/00557c70_FUN_00557c70.cpp	dcd7ba468a2c	00557c70	FUN_00557c70	100.0	16
 matched/00557c80_FUN_00557c80.cpp	206a043ba372	00557c80	FUN_00557c80	14.8	169
 matched/00557d30_FUN_00557d30.cpp	bfefac54fe0f	00557d30	FUN_00557d30	100.0	16
+matched/00557d40_VecS144_SetCount.cpp	e8ddfdc142e5	00557d40	FUN_00557d40	95.6	227
 matched/00557e30_Vec144_SetCount.cpp	e9cc593426d6	00557e30	FUN_00557e30	100.0	192
 matched/00557ef0_FUN_00557ef0.cpp	6092e42169f9	00557ef0	FUN_00557ef0	100.0	16
 matched/00558040_FUN_00558040.cpp	37567d03bf39	00558040	FUN_00558040	100.0	12
@@ -14140,6 +14147,7 @@ matched/005742b0_Vec_CopyAssign0x18.cpp	20a595731017	005742b0	Vec_CopyAssign0x18
 matched/00574460_FUN_00574460.cpp	fa3f220b6433	00574460	FUN_00574460	100.0	39
 matched/00574490_Elemental_ChunkyPrimitive_ctor_dtor.cpp	91f3db637da5	00574490	Elemental::ChunkyPrimitive::ctor_dtor	100.0	209
 matched/00574570_FUN_00574570.cpp	20438f13f223	00574570	FUN_00574570	100.0	73
+matched/005745c0_ArrayRec20_Resize.cpp	184ce1bb630a	005745c0	FUN_005745c0	100.0	265
 matched/005746d0_std_bad_alloc_ctor_dtor.cpp	9834b17bf967	005746d0	std::bad_alloc::ctor_dtor	100.0	250
 matched/005747d0_Elemental_ChunkyPrimitive_vf00.cpp	768a20a677f4	005747d0	Elemental::ChunkyPrimitive::vf00	100.0	33
 matched/00574800_Elemental_ChunkyPrimitive_vf01.cpp	0c437b54b472	00574800	Elemental::ChunkyPrimitive::vf01	75.3	1116
@@ -14160,6 +14168,7 @@ matched/00574e60_Elemental_ProgressiveIndexedPrimitive_vf02.cpp	c8a5a2f1e106	005
 matched/00574f80_std_bad_alloc_ctor_dtor.cpp	665ee8f94916	00574f80	std::bad_alloc::ctor_dtor	100.0	238
 matched/00575070_FUN_00575070.cpp	ea7f7e45251d	00575070	FUN_00575070	100.0	92
 matched/005750d0_Elemental_ProgressiveIndexedPrimitive_vf13.cpp	5adeb675fc6a	005750d0	Elemental::ProgressiveIndexedPrimitive::vf13	79.8	872
+matched/00575440_FUN_00575440.cpp	04fbf6b9f029	00575440	FUN_00575440	100.0	271
 matched/00575550_std_bad_alloc_ctor_dtor.cpp	af88dd01f063	00575550	std::bad_alloc::ctor_dtor	100.0	250
 matched/00575650_Elemental_ProgressiveIndexedPrimitive_vf00.cpp	8ee65145e1ef	00575650	Elemental::ProgressiveIndexedPrimitive::vf00	100.0	33
 matched/00575680_Elemental_ProgressiveIndexedPrimitive_vf01.cpp	0761e7d2d5bc	00575680	Elemental::ProgressiveIndexedPrimitive::vf01	100.0	594
@@ -14359,6 +14368,7 @@ matched/0057a2c0_std_bad_alloc_ctor_dtor.cpp	24ad99861365	0057a2c0	std::bad_allo
 matched/0057a410_Vec_AssignElements12.cpp	b9f3083b7a6a	0057a410	Vec_AssignElements12	100.0	192
 matched/0057a4d0_Vec16_CopyAssign.cpp	915eb116d211	0057a4d0	Vec16_CopyAssign	100.0	236
 matched/0057a5c0_Elemental_Shader_vf00.cpp	a5336903df45	0057a5c0	Elemental::Shader::vf00	100.0	33
+matched/0057a5f0_ArrayRec10_Resize.cpp	bc8c9558843f	0057a5f0	FUN_0057a5f0	100.0	265
 matched/0057a700_FUN_0057a700.cpp	28daadd344c5	0057a700	FUN_0057a700	100.0	47
 matched/0057a880_std_bad_alloc_ctor_dtor.cpp	d948ecafa551	0057a880	std::bad_alloc::ctor_dtor	100.0	625
 matched/0057ab00_FUN_0057ab00.cpp	c0d9afac1d85	0057ab00	FUN_0057ab00	100.0	37
@@ -15678,6 +15688,7 @@ matched/00596360_FUN_00596360.cpp	fbd2ca8faa8f	00596360	FUN_00596360	100.0	42
 matched/00596390_gaia_AIMap_Data_vf02.cpp	bb88c0de261e	00596390	gaia::AIMap_Data::vf02	100.0	40
 matched/005963c0_std_bad_alloc_ctor_dtor.cpp	27e2be16a139	005963c0	std::bad_alloc::ctor_dtor	100.0	1226
 matched/00596890_FUN_00596890.cpp	6124c6f90c84	00596890	FUN_00596890	100.0	90
+matched/005968f0_ArrayS74_Resize.cpp	a584658daea1	005968f0	FUN_005968f0	100.0	265
 matched/00596a00_Obj_FreeAndResetBuffer.cpp	cafbe255b568	00596a00	Obj_FreeAndResetBuffer	100.0	46
 matched/00596a30_Concurrency_details_SubAllocator_dtor.cpp	38c306108abb	00596a30	Concurrency::details::SubAllocator::~SubAllocator	100.0	19
 matched/00596a50_Vec74_DestroyArray.cpp	8f9a5e97e72c	00596a50	Vec74_DestroyArray	100.0	42
@@ -15688,6 +15699,8 @@ matched/00596d30_Vector160_Destroy.cpp	5e9697671279	00596d30	Vector160_Destroy	1
 matched/00596d60_std_bad_alloc_ctor_dtor.cpp	2d829cd70eba	00596d60	std::bad_alloc::ctor_dtor	100.0	250
 matched/00596e60_gaia_AIMap_Data_vf00.cpp	9033a92854e6	00596e60	gaia::AIMap_Data::vf00	100.0	33
 matched/00596e90_FUN_00596e90.cpp	f2efe27cc7a3	00596e90	FUN_00596e90	100.0	44
+matched/00596ec0_ArrayS40_Resize.cpp	be370065843d	00596ec0	FUN_00596ec0	100.0	265
+matched/00596fd0_ArrayS40_ResizeB.cpp	0e42f4155141	00596fd0	FUN_00596fd0	100.0	265
 matched/005970e0_std_bad_alloc_ctor_dtor.cpp	700086643950	005970e0	std::bad_alloc::ctor_dtor	6.4	1933
 matched/00597870_std_bad_alloc_ctor_dtor.cpp	a105e2754329	00597870	std::bad_alloc::ctor_dtor	100.0	1858
 matched/00597fc0_gaia_AIMap_Data_vf01.cpp	c2d5d42798a0	00597fc0	gaia::AIMap_Data::vf01	100.0	93
@@ -18720,7 +18733,7 @@ matched/005d89e0_Table_LookupPair8.cpp	87bca23960c3	005d89e0	Table_LookupPair8	1
 matched/005d8a00_Table_Lookup2DDword.cpp	002d3f67e916	005d8a00	Table_Lookup2DDword	100.0	19
 matched/005d8a20_Class_ClearPair.cpp	0b73543fc075	005d8a20	Class_ClearPair	100.0	16
 matched/005d8a30_Pack_NormalizedByte.cpp	dad2af9ad5ad	005d8a30	Pack_NormalizedByte	100.0	64
-matched/005d8a70_Mem_CopyBlock16.cpp	fa0080bcbf45	005d8a70	Mem_CopyBlock16	5.7	35
+matched/005d8a70_Mem_CopyBlock16.cpp	4144d3f083f2	005d8a70	Mem_CopyBlock16	100.0	35
 matched/005d8aa0_Mem_CompareBlock16.cpp	89dfeb5a96c6	005d8aa0	Mem_CompareBlock16	100.0	46
 matched/005d8ad0_FUN_005d8ad0.cpp	3a1c6c60b9bc	005d8ad0	FUN_005d8ad0	100.0	23
 matched/005d8af0_Bitmask_IsTopBitSet.cpp	4309ec8d274c	005d8af0	Bitmask_IsTopBitSet	100.0	13
@@ -18874,6 +18887,7 @@ matched/005e09f0_FUN_005e09f0.cpp	801fc527e4e4	005e09f0	FUN_005e09f0	100.0	77
 matched/005e0a40_Vector_Reserve36.cpp	8cb7d40ca64e	005e0a40	Vector_Reserve36	100.0	289
 matched/005e0b70_Vec_Resize160Objs.cpp	a2dcdff8151f	005e0b70	Vec_Resize160Objs	100.0	250
 matched/005e0c70_std_bad_alloc_ctor_dtor.cpp	868b202d7c14	005e0c70	std::bad_alloc::ctor_dtor	100.0	986
+matched/005e1060_FUN_005e1060.cpp	2fc12ffb6566	005e1060	FUN_005e1060	100.0	256
 matched/005e1160_Collide_BuildSweepPoints.cpp	e0693cdebda5	005e1160	Collide_BuildSweepPoints	100.0	326
 matched/005e12b0_DebugDraw_RenderPathGradient.cpp	780306d9de46	005e12b0	DebugDraw_RenderPathGradient	100.0	818
 matched/005e15f0_DebugDraw_RenderGradientLine.cpp	04151224e111	005e15f0	DebugDraw_RenderGradientLine	100.0	526
@@ -19542,6 +19556,7 @@ matched/005fd010_Ai_CheckFlagsForTarget.cpp	9033ae839009	005fd010	Ai_CheckFlagsF
 matched/005fd1c0_Table_FindIdSlot.cpp	a417a00cf48e	005fd1c0	Table_FindIdSlot	100.0	119
 matched/005fd240_Physics_ClosestContactTest.cpp	210897cdcc2d	005fd240	Physics_ClosestContactTest	100.0	218
 matched/005fd320_Phys_ShapeCastHasContact.cpp	383b29f91650	005fd320	Phys_ShapeCastHasContact	100.0	189
+matched/005fd3e0_GetDebugColor.cpp	484d3b510ca8	005fd3e0	FUN_005fd3e0	100.0	264
 matched/005fd4f0_FUN_005fd4f0.cpp	8b3be536cc60	005fd4f0	FUN_005fd4f0	100.0	12
 matched/005fd500_FUN_005fd500.cpp	6068caa6b553	005fd500	FUN_005fd500	100.0	9
 matched/005fd510_FUN_005fd510.cpp	dcdd835ace8b	005fd510	FUN_005fd510	100.0	18
@@ -19883,7 +19898,7 @@ matched/00609ec0_CustomMemory_vf03.cpp	5356e132f08b	00609ec0	CustomMemory::vf03	
 matched/00609ed0_CustomMemory_vf04.cpp	0c4acb44321c	00609ed0	CustomMemory::vf04	100.0	24
 matched/00609f40_Matrix_CopyTransform.cpp	424c28f3a6eb	00609f40	Matrix_CopyTransform	100.0	110
 matched/00609fb0_Vec3_Copy.cpp	8fb8e5f78c72	00609fb0	Vec3_Copy	100.0	25
-matched/00609fd0_Struct_CopyWithZeroTail.cpp	6cf9306c912c	00609fd0	Struct_CopyWithZeroTail	54.1	33
+matched/00609fd0_Struct_CopyWithZeroTail.cpp	32f9df461f44	00609fd0	Struct_CopyWithZeroTail	100.0	33
 matched/0060a000_FUN_0060a000.cpp	58f4f0fe9cb1	0060a000	FUN_0060a000	100.0	31
 matched/0060a020_Vec4_Copy.cpp	ac16a6b2e406	0060a020	Vec4_Copy	100.0	31
 matched/0060a040_Struct_Copy24Bytes.cpp	54d175efdfc4	0060a040	Struct_Copy24Bytes	100.0	43
@@ -19906,6 +19921,7 @@ matched/0060a5e0_CustomMemory_vf08.cpp	268a77ec2806	0060a5e0	CustomMemory::vf08	
 matched/0060a640_CustomMemory_vf09.cpp	5c9d26e63211	0060a640	CustomMemory::vf09	100.0	102
 matched/0060a6b0_Quat_ToMatrix3x4.cpp	dbedc9722011	0060a6b0	Quat_ToMatrix3x4	23.5	826
 matched/0060a9f0_Xform_InitFromSource.cpp	2c438140676a	0060a9f0	Xform_InitFromSource	100.0	174
+matched/0060aaa0_ParseType.cpp	b64d31a25bd7	0060aaa0	FUN_0060aaa0	100.0	261
 matched/0060abb0_FUN_0060abb0.cpp	4861149bb4ba	0060abb0	FUN_0060abb0	100.0	33
 matched/0060abe0_FUN_0060abe0.cpp	ef2b8ca8671b	0060abe0	FUN_0060abe0	100.0	16
 matched/0060abf0_FUN_0060abf0.cpp	bbcddc19534a	0060abf0	FUN_0060abf0	100.0	30
@@ -20040,6 +20056,7 @@ matched/0060e170_FUN_0060e170.cpp	dddb4f61b9b5	0060e170	FUN_0060e170	100.0	13
 matched/0060e180_FUN_0060e180.cpp	c60a000a55f6	0060e180	FUN_0060e180	100.0	20
 matched/0060e1a0_FUN_0060e1a0.cpp	df392aff6969	0060e1a0	FUN_0060e1a0	100.0	46
 matched/0060e250_Mask.cpp	039be1c069d1	0060e250	FUN_0060e250	75.0	160
+matched/0060e2f0_AABB_ContainsPoint.cpp	c0c31e772871	0060e2f0	FUN_0060e2f0	100.0	266
 matched/0060e400_FUN_0060e400.cpp	46a9f6bb3bf0	0060e400	FUN_0060e400	100.0	7
 matched/0060e410_hkBroadPhaseCastCollector_vf00.cpp	4a0c764da9b5	0060e410	hkBroadPhaseCastCollector::vf00	100.0	34
 matched/0060e440_Havok_FUN_0060e440.cpp	9374037d60e0	0060e440	Havok_FUN_0060e440	100.0	11
@@ -27260,6 +27277,7 @@ matched/00700bc0_Vector_ResizeDword.cpp	9376cb2f8dc6	00700bc0	Vector_ResizeDword
 matched/00700c60_Vec_SetCount.cpp	d715a60229f9	00700c60	FUN_00700c60	100.0	189
 matched/00700d20_Vec_SetCount.cpp	8e887f43895a	00700d20	FUN_00700d20	100.0	189
 matched/00700de0_Vec_SetCount.cpp	78c69549e8b3	00700de0	FUN_00700de0	100.0	189
+matched/00700ea0_FUN_00700ea0.cpp	7b9b2aae7b80	00700ea0	FUN_00700ea0	100.0	256
 matched/00700fa0_FUN_00700fa0.cpp	2c23dd316983	00700fa0	FUN_00700fa0	48.1	154
 matched/00701040_Vec_ResizeCopy.cpp	8a7afa50eff2	00701040	Vec_ResizeCopy	100.0	143
 matched/007010d0_FUN_007010d0.cpp	2db1d494bf5d	007010d0	FUN_007010d0	94.9	178
@@ -27340,6 +27358,7 @@ matched/00709eb0_FUN_00709eb0.cpp	d00f079a0169	00709eb0	FUN_00709eb0	100.0	50
 matched/00709ef0_Obj_CopyAssignSharedArray.cpp	2a11fcd01801	00709ef0	Obj_CopyAssignSharedArray	65.3	777
 matched/0070a330_FUN_0070a330.cpp	a1844930cfbd	0070a330	FUN_0070a330	100.0	50
 matched/0070a370_Obj_AllocArray.cpp	f2498a92f167	0070a370	Obj_AllocArray	100.0	43
+matched/0070a3a0_ArrayS40a_Resize.cpp	d59a37cf7e61	0070a3a0	FUN_0070a3a0	100.0	265
 matched/0070a710_sr_srLightManager_vf2B.cpp	98b5dea40aca	0070a710	sr::srLightManager::vf2B	100.0	988
 matched/0070aaf0_Pool_SetEntryAtIndex.cpp	d57b8adb4640	0070aaf0	Pool_SetEntryAtIndex	100.0	392
 matched/0070ac80_List_InitSentinelCounted.cpp	aef21a97ec20	0070ac80	List_InitSentinelCounted	100.0	47
@@ -27606,6 +27625,7 @@ matched/007145e0_Array_DestroyRange0x150.cpp	f9cd1c00ed04	007145e0	Array_Destroy
 matched/00714620_FUN_00714620.cpp	2f396825428b	00714620	FUN_00714620	100.0	19
 matched/00714640_Netlib_UserIdentifier_ctor_dtor.cpp	934e936a6761	00714640	Netlib::UserIdentifier::ctor_dtor	100.0	103
 matched/007146b0_Scene_ResetOnFlag.cpp	109c53078313	007146b0	Scene_ResetOnFlag	100.0	65
+matched/00714700_ArrayS68_Resize.cpp	2ca98ff9950d	00714700	FUN_00714700	100.0	265
 matched/00714810_FUN_00714810.cpp	c55ad544b7ad	00714810	FUN_00714810	100.0	41
 matched/00714840_FUN_00714840.cpp	6d820a40052b	00714840	FUN_00714840	100.0	27
 matched/00714860_FUN_00714860.cpp	ac63caf06470	00714860	FUN_00714860	100.0	21
@@ -28754,6 +28774,7 @@ matched/00740550_Vec8_ResizeCopy.cpp	43f5ed58c7ad	00740550	Vec8_ResizeCopy	100.0
 matched/00740680_FUN_00740680.cpp	2394efd7d02e	00740680	FUN_00740680	100.0	40
 matched/007406b0_FUN_007406b0.cpp	fdd1e1f79e27	007406b0	FUN_007406b0	100.0	40
 matched/00740700_FUN_00740700.cpp	e4f458d3bdb0	00740700	FUN_00740700	100.0	40
+matched/007407b0_ArrayS10_Resize.cpp	ffb6ee09339a	007407b0	FUN_007407b0	100.0	265
 matched/007408c0_Vec_ResizeDropTail16.cpp	485c97ef6e5c	007408c0	Vec_ResizeDropTail16	100.0	335
 matched/00740b30_Vector_ResizeEhElems16.cpp	70a726ef888f	00740b30	Vector_ResizeEhElems16	100.0	331
 matched/00740c80_Vec16_Serialize.cpp	85497fd4b2b1	00740c80	Vec16_Serialize	100.0	117
@@ -31231,7 +31252,7 @@ matched/0079cd70_std_bad_alloc_ctor_dtor.cpp	93357cc4257f	0079cd70	std::bad_allo
 matched/0079ce70_FUN_0079ce70.cpp	c09c85c979b5	0079ce70	FUN_0079ce70	100.0	7
 matched/0079ce80_Obj_ReleaseGlobalInstance.cpp	5671c4dcc26d	0079ce80	Obj_ReleaseGlobalInstance	100.0	29
 matched/0079cea0_sr_HUDElement_vf0E.cpp	fa382783b469	0079cea0	sr::HUDElement::vf0E	100.0	10
-matched/0079ceb0_Obj_GetCombinedFlagBool.cpp	e48847a22ef8	0079ceb0	Obj_GetCombinedFlagBool	20.6	34
+matched/0079ceb0_Obj_GetCombinedFlagBool.cpp	1f1c64339a72	0079ceb0	Obj_GetCombinedFlagBool	100.0	34
 matched/0079cee0_sr_HUDElement_vf0F.cpp	c1c05e676e11	0079cee0	sr::HUDElement::vf0F	100.0	12
 matched/0079cef0_Vec_CountEntries0x14.cpp	69af99254a86	0079cef0	Vec_CountEntries0x14	100.0	31
 matched/0079cf10_FUN_0079cf10.cpp	c415f6119ea3	0079cf10	FUN_0079cf10	100.0	16
@@ -33872,6 +33893,7 @@ matched/007fe5a0_FUN_007fe5a0.cpp	64c54b9a189a	007fe5a0	FUN_007fe5a0	100.0	16
 matched/007fe5b0_FUN_007fe5b0.cpp	b6a47323ca9a	007fe5b0	FUN_007fe5b0	100.0	37
 matched/007fe5e0_FUN_007fe5e0.cpp	6a68f7918cd8	007fe5e0	FUN_007fe5e0	100.0	51
 matched/007fe620_FUN_007fe620.cpp	577f2f67c24c	007fe620	FUN_007fe620	100.0	51
+matched/007fe7c0_ArrayS0c_Resize.cpp	f51ca0b1f91b	007fe7c0	FUN_007fe7c0	100.0	265
 matched/007fea00_sr_BuyMenu_vf01.cpp	e978afaef022	007fea00	sr::BuyMenu::vf01	100.0	2675
 matched/007ff480_sr_BuyMenu_vf02.cpp	7caad8ca3991	007ff480	sr::BuyMenu::vf02	100.0	813
 matched/007ff7b0_Class_DestroyArrayAndFree_B.cpp	4ed9329a2a58	007ff7b0	Class_DestroyArrayAndFree_B	100.0	42
@@ -39284,7 +39306,7 @@ matched/008929a0_sr_Weapon_vf2C.cpp	ba2c54f9f100	008929a0	sr::Weapon::vf2C	95.6	
 matched/008935f0_std_bad_alloc_ctor_dtor.cpp	fbe3c3dc64bb	008935f0	std::bad_alloc::ctor_dtor	16.7	6596
 matched/00894fc0_State_SetModeAndApply.cpp	e57ae34ae335	00894fc0	State_SetModeAndApply	100.0	807
 matched/008952f0_Connect_ParamErrorBase_ctor_dtor.cpp	90cad22e69e5	008952f0	Connect::ParamErrorBase::ctor_dtor	100.0	293
-matched/00895420_Connect_ParamErrorInit.cpp	13e90adf4c63	00895420	Connect_ParamErrorInit	75.8	33
+matched/00895420_Connect_ParamErrorInit.cpp	091785f0c3e8	00895420	Connect_ParamErrorInit	100.0	33
 matched/00895450_Game_SwitchStateEvents.cpp	9eb0ea612ff4	00895450	Game_SwitchStateEvents	31.6	1037
 matched/00895860_Buf_FreeAndResetD.cpp	7ba143cb91d5	00895860	Buf_FreeAndResetD	100.0	46
 matched/00895890_Class_CopyPairFrom.cpp	a2f03603326d	00895890	Class_CopyPairFrom	100.0	29
@@ -41666,6 +41688,7 @@ matched/008d87d0_std_bad_alloc_ctor_dtor.cpp	f82f3758c75c	008d87d0	std::bad_allo
 matched/008d88d0_sr_srAggregateShape_vf00.cpp	5a2092a6838a	008d88d0	sr::srAggregateShape::vf00	100.0	87
 matched/008d8930_Frustum_TestEntryOutcodes.cpp	de33e123efd4	008d8930	Frustum_TestEntryOutcodes	100.0	666
 matched/008d8bd0_Frustum_FilterEntryList.cpp	36d41bae6105	008d8bd0	Frustum_FilterEntryList	100.0	568
+matched/008d8f30_ArrayS70a_Resize.cpp	43a40c90276d	008d8f30	FUN_008d8f30	100.0	265
 matched/008d93b0_Connect_ParamErrorBase_ctor_dtor.cpp	5b177cb3bc3b	008d93b0	Connect::ParamErrorBase::ctor_dtor	51.6	2219
 matched/008d9c60_List_InsertAfter.cpp	922a4324e06d	008d9c60	List_InsertAfter	100.0	77
 matched/008d9cb0_Physics_BuildAggregateShapes.cpp	19c9c7093af9	008d9cb0	Physics_BuildAggregateShapes	61.3	1097
@@ -42409,7 +42432,7 @@ matched/008fd390_FUN_008fd390.cpp	726807798beb	008fd390	FUN_008fd390	100.0	1
 matched/008fd3a0_FUN_008fd3a0.cpp	f34bfdae958a	008fd3a0	FUN_008fd3a0	100.0	68
 matched/008fd3f0_FUN_008fd3f0.cpp	21ab9624cb83	008fd3f0	FUN_008fd3f0	100.0	27
 matched/008fd410_FUN_008fd410.cpp	4323a81ee73e	008fd410	FUN_008fd410	100.0	22
-matched/008fd430_w__CIsqrt.cpp	47a7e85b7f7c	008fd430	w__CIsqrt	33.3	33
+matched/008fd430_w__CIsqrt.cpp	429a7b770de3	008fd430	w__CIsqrt	100.0	33
 matched/008fd460_FUN_008fd460.cpp	d7bad78cdee0	008fd460	FUN_008fd460	100.0	68
 matched/008fd4b0_FUN_008fd4b0.cpp	e301090396ef	008fd4b0	FUN_008fd4b0	100.0	4
 matched/008fd4c0_FUN_008fd4c0.cpp	d08046786250	008fd4c0	FUN_008fd4c0	100.0	19
@@ -44796,6 +44819,7 @@ matched/00975270_Vec_ResizeAndInitRecords.cpp	15c7462b802d	00975270	Vec_ResizeAn
 matched/00975370_Heap_SortPtrsByComparator.cpp	a6693d0d5fd9	00975370	Heap_SortPtrsByComparator	100.0	74
 matched/009753c0_Vector_ResizeStride128.cpp	7641a678e594	009753c0	Vector_ResizeStride128	100.0	357
 matched/00975530_FUN_00975530.cpp	e72a53683664	00975530	FUN_00975530	100.0	77
+matched/00975580_FUN_00975580.cpp	d7779ae02ee4	00975580	FUN_00975580	100.0	256
 matched/00975680_Array_DestructElements.cpp	3ae784768b3e	00975680	Array_DestructElements	100.0	346
 matched/009757f0_Vec80_Resize.cpp	75fcf7ae9d44	009757f0	Vec80_Resize	100.0	347
 matched/00975950_std_bad_alloc_ctor_dtor.cpp	0ab006ea11b3	00975950	std::bad_alloc::ctor_dtor	13.1	1658
@@ -48638,6 +48662,7 @@ matched/009d4890_Wwise_Obj_SetVtableOnly.cpp	9588623af7e5	009d4890	Wwise::Obj_Se
 matched/009d48a0_Wwise_Stub_ReturnOneB.cpp	074aaa75ae2d	009d48a0	Wwise::Stub_ReturnOneB	100.0	6
 matched/009d48b0_Fpu_CallNoDenormal.cpp	dbc841cae90e	009d48b0	Wwise::Fpu_CallNoDenormal	100.0	56
 matched/009d48f0_Filter_ComputeCoefficients.cpp	e7499f3b14e4	009d48f0	Wwise::Filter_ComputeCoefficients	100.0	315
+matched/009d4dd0_Wwise_AkFilter_Execute.cpp	d29476be9ab0	009d4dd0	Wwise_FUN_009d4dd0	6.5	228
 matched/009d5050_Wwise_Obj_InitEmptyList.cpp	2a8a8e24bac2	009d5050	Wwise::Obj_InitEmptyList	100.0	17
 matched/009d5070_Wwise_FUN_009d5070.cpp	0e320db503d3	009d5070	Wwise_FUN_009d5070	100.0	33
 matched/009d50a0_Wwise_State_SetHandlerForMode.cpp	fe91ecbd5464	009d50a0	Wwise::State_SetHandlerForMode	100.0	57
@@ -48772,6 +48797,7 @@ matched/009d9810_Wwise_FUN_009d9810.cpp	d4671dc91603	009d9810	Wwise_FUN_009d9810
 matched/009d98e0_Wwise_FUN_009d98e0.cpp	ad3cc89b8d64	009d98e0	Wwise_FUN_009d98e0	100.0	189
 matched/009d99a0_Wwise_FUN_009d99a0.cpp	2066652cfd98	009d99a0	Wwise_FUN_009d99a0	100.0	65
 matched/009d99f0_Wwise_FUN_009d99f0.cpp	4f488ba90b18	009d99f0	Wwise_FUN_009d99f0	100.0	229
+matched/009d99f0_Wwise_StreamMgr_CreateAuto.cpp	22fba42df65b	009d99f0	Wwise_FUN_009d99f0	100.0	229
 matched/009d9ae0_Wwise_Audio_PostEventChecked.cpp	29fdb1e1aa65	009d9ae0	Wwise::Audio_PostEventChecked	100.0	212
 matched/009d9c30_Wwise_FUN_009d9c30.cpp	867acd1ef2f8	009d9c30	Wwise_FUN_009d9c30	100.0	15
 matched/009d9c40_Wwise_FUN_009d9c40.cpp	748614c0a487	009d9c40	Wwise_FUN_009d9c40	100.0	35
@@ -49700,7 +49726,7 @@ matched/00a4cc20_Havok_FUN_00a4cc20.cpp	4b330dca10a2	00a4cc20	Havok_FUN_00a4cc20
 matched/00a4cc60_Havok_FUN_00a4cc60.cpp	c1df28e78d38	00a4cc60	Havok_FUN_00a4cc60	100.0	19
 matched/00a4cc80_HashSet_Insert.cpp	d7f3e5802246	00a4cc80	HashSet_Insert	100.0	117
 matched/00a4cd00_Hash_ProbeSlotIndex.cpp	8e480af7aff1	00a4cd00	Hash_ProbeSlotIndex	100.0	56
-matched/00a4cd40_HashTable_FindValue.cpp	3f9a8c74aa7c	00a4cd40	HashTable_FindValue	97.1	68
+matched/00a4cd40_HashTable_FindValue.cpp	2832b5ff7351	00a4cd40	Havok::HashTable_FindValue	100.0	68
 matched/00a4cef0_HashTable_InsertKey64.cpp	a7f2e301b0e5	00a4cef0	HashTable_InsertKey64	100.0	216
 matched/00a4cfd0_HashTable_FindSlot.cpp	0404d4e210bc	00a4cfd0	HashTable_FindSlot	100.0	134
 matched/00a4d060_HashMap_Lookup64.cpp	59edb15f0c87	00a4d060	HashMap_Lookup64	100.0	159
@@ -51231,6 +51257,7 @@ matched/00a978f0_Havok_FUN_00a978f0.cpp	b4bfce3cf2b9	00a978f0	Havok_FUN_00a978f0
 matched/00a97960_Havok_FUN_00a97960.cpp	0b95d85bd44a	00a97960	Havok_FUN_00a97960	100.0	131
 matched/00a979f0_Anim_BindInterleavedAnimation.cpp	19cfa41cf8ea	00a979f0	Anim_BindInterleavedAnimation	100.0	131
 matched/00a97a80_Havok_FUN_00a97a80.cpp	b0346ce7d625	00a97a80	Havok_FUN_00a97a80	100.0	1
+matched/00a97a90_Havok_PatchClassMember.cpp	2c4822bf41e2	00a97a90	Havok_FUN_00a97a90	96.9	226
 matched/00a97b80_Callback_InvokeScopedLocked.cpp	19e13fb60de2	00a97b80	Callback_InvokeScopedLocked	100.0	119
 matched/00a97c00_Anim_ParseDeltaCompressedHeader.cpp	410e299fe59c	00a97c00	Anim_ParseDeltaCompressedHeader	93.2	1276
 matched/00a98100_HkAnim_SerializeWaveletData.cpp	328cdc6165a5	00a98100	HkAnim_SerializeWaveletData	100.0	1168
@@ -51440,7 +51467,7 @@ matched/00aa4120_Havok_FUN_00aa4120.cpp	513328243a04	00aa4120	Havok_FUN_00aa4120
 matched/00aa4130_Havok_FUN_00aa4130.cpp	936eb39c6f1f	00aa4130	Havok_FUN_00aa4130	100.0	10
 matched/00aa41c0_Havok_FUN_00aa41c0.cpp	d7e3109648b1	00aa41c0	Havok_FUN_00aa41c0	100.0	4
 matched/00aa41d0_Havok_FUN_00aa41d0.cpp	28f0a0b87f27	00aa41d0	Havok_FUN_00aa41d0	100.0	10
-matched/00aa41e0_Bits_SetPackedSignFlags.cpp	2ebc5577dd19	00aa41e0	Havok::Bits_SetPackedSignFlags	97.6	83
+matched/00aa41e0_Bits_SetPackedSignFlags.cpp	54a393caeb25	00aa41e0	Havok::Bits_SetPackedSignFlags	100.0	83
 matched/00aa4240_Havok_FUN_00aa4240.cpp	a972d3530788	00aa4240	Havok_FUN_00aa4240	100.0	7
 matched/00aa4250_Havok_FUN_00aa4250.cpp	d7ae932c39f3	00aa4250	Havok_FUN_00aa4250	100.0	7
 matched/00aa4260_Havok_FUN_00aa4260.cpp	2ec025e89a84	00aa4260	Havok_FUN_00aa4260	100.0	4
@@ -52132,8 +52159,8 @@ matched/00ab3420_Havok_FUN_00ab3420.cpp	5c3e67f6036d	00ab3420	Havok_FUN_00ab3420
 matched/00ab3440_Havok_FUN_00ab3440.cpp	559ed5dbf6c0	00ab3440	Havok_FUN_00ab3440	100.0	24
 matched/00ab3460_Sim_DispatchGuardedStep.cpp	ddd0e488f8e3	00ab3460	Sim_DispatchGuardedStep	100.0	205
 matched/00ab3590_Thunk_VirtualCall34ThenDispatch.cpp	ec279c8425ce	00ab3590	Thunk_VirtualCall34ThenDispatch	100.0	43
-matched/00ab35f0_Obj_DispatchOrQueue.cpp	494338b02cd0	00ab35f0	Obj_DispatchOrQueue	97.8	180
-matched/00ab36b0_Obj_QueueDeferredCommand.cpp	2d0c23954cc7	00ab36b0	Obj_QueueDeferredCommand	97.5	163
+matched/00ab35f0_Obj_DispatchOrQueue.cpp	812d6a1728ce	00ab35f0	Havok::Obj_DispatchOrQueue	100.0	180
+matched/00ab36b0_Obj_QueueDeferredCommand.cpp	fe52ad5e39c5	00ab36b0	Havok::Obj_QueueDeferredCommand	100.0	163
 matched/00ab3760_State_DispatchOnType.cpp	f6b688997cee	00ab3760	State_DispatchOnType	100.0	119
 matched/00ab3920_Havok_FUN_00ab3920.cpp	c942840a34d2	00ab3920	Havok_FUN_00ab3920	100.0	18
 matched/00ab3940_Havok_FUN_00ab3940.cpp	e17bf5eff9f7	00ab3940	Havok_FUN_00ab3940	100.0	4
@@ -53433,6 +53460,7 @@ matched/00adeb00_Havok_FUN_00adeb00.cpp	1c453b766149	00adeb00	Havok_FUN_00adeb00
 matched/00adeb70_Havok_hk_00adeb70.cpp	75840a65a987	00adeb70	Havok::hk_00adeb70	100.0	32
 matched/00adee90_Phys_RemoveBroadPhaseEntry.cpp	83273e5f0d11	00adee90	Havok::Phys_RemoveBroadPhaseEntry	95.4	393
 matched/00adf020_Table_FindEntryByKeyXor.cpp	5f723255a55c	00adf020	Table_FindEntryByKeyXor	100.0	128
+matched/00adf0a0_Havok_UnlinkAndFree.cpp	e3274ed4162e	00adf0a0	Havok_FUN_00adf0a0	34.6	226
 matched/00adf190_Havok_FUN_00adf190.cpp	4dac441f1b1b	00adf190	Havok_FUN_00adf190	40.8	42
 matched/00adf1c0_Havok_FUN_00adf1c0.cpp	cb06a1745fee	00adf1c0	Havok_FUN_00adf1c0	100.0	33
 matched/00adf2f0_Render_BuildDrawListEntry.cpp	0098bf42d841	00adf2f0	Havok::Render_BuildDrawListEntry	100.0	928
@@ -53787,7 +53815,7 @@ matched/00b05700_Havok_UpdateContactCache.cpp	bfd020bfdf12	00b05700	Havok_Update
 matched/00b058e0_Havok_FUN_00b058e0.cpp	c8089194ec0d	00b058e0	Havok_FUN_00b058e0	100.0	1
 matched/00b058f0_Havok_FUN_00b058f0.cpp	8592e2e04215	00b058f0	Havok_FUN_00b058f0	100.0	1
 matched/00b05900_Havok_FUN_00b05900.cpp	7c90808b45e1	00b05900	Havok_FUN_00b05900	100.0	1
-matched/00b05910_Geom_ClipPlanesToPoint.cpp	8bb470294531	00b05910	Geom_ClipPlanesToPoint	97.5	482
+matched/00b05910_Geom_ClipPlanesToPoint.cpp	010f80ab75b1	00b05910	Havok::Geom_ClipPlanesToPoint	100.0	482
 matched/00b05b00_Geom_RaySegmentTest.cpp	39b757540ca9	00b05b00	Geom_RaySegmentTest	100.0	1082
 matched/00b05f40_Plane_SignedDistanceSq.cpp	a9f36482f4f9	00b05f40	Plane_SignedDistanceSq	100.0	96
 matched/00b05fa0_Geom_PlaneDistanceFromTriangle.cpp	8c548d99de9e	00b05fa0	Geom_PlaneDistanceFromTriangle	95.5	467
@@ -53822,7 +53850,7 @@ matched/00b0c410_Havok_FUN_00b0c410.cpp	32a7b2c66fc6	00b0c410	Havok_FUN_00b0c410
 matched/00b0c420_Havok_FUN_00b0c420.cpp	489b41f2b503	00b0c420	Havok_FUN_00b0c420	100.0	9
 matched/00b0c430_Tri_ComputePlaneEquation.cpp	c3db5a863c77	00b0c430	Havok::Tri_ComputePlaneEquation	60.7	1040
 matched/00b0c840_FUN_00b0c840.cpp	16ab78533f1a	00b0c840	Havok::FUN_00b0c840	98.6	1118
-matched/00b0cca0_FUN_00b0cca0.cpp	6e89d1c7de03	00b0cca0	FUN_00b0cca0	97.5	908
+matched/00b0cca0_FUN_00b0cca0.cpp	446cb04cd1bf	00b0cca0	Havok::FUN_00b0cca0	100.0	908
 matched/00b0d030_Table_FindAndMoveToFront.cpp	56813d43e01d	00b0d030	Table_FindAndMoveToFront	38.6	370
 matched/00b0d1b0_Slots_ReleaseAllEntries.cpp	2a9ffd48aa9e	00b0d1b0	Slots_ReleaseAllEntries	100.0	78
 matched/00b0d200_Physics_CopyContactIfClose.cpp	d0d26186b859	00b0d200	Physics_CopyContactIfClose	100.0	219
@@ -54355,7 +54383,7 @@ matched/00b3a010_FUN_00b3a010.cpp	61d7d5aed14f	00b3a010	Havok::FUN_00b3a010	100.
 matched/00b3a240_Havok_FUN_00b3a240.cpp	7111d19afc2f	00b3a240	Havok_FUN_00b3a240	100.0	1
 matched/00b3a250_Havok_FUN_00b3a250.cpp	403d324963de	00b3a250	Havok_FUN_00b3a250	100.0	1
 matched/00b3a260_Havok_FUN_00b3a260.cpp	5bb2add04f2f	00b3a260	Havok_FUN_00b3a260	100.0	1
-matched/00b3a270_Geom_ComputeTrianglePlane.cpp	407b1cecdc49	00b3a270	Geom_ComputeTrianglePlane	97.6	371
+matched/00b3a270_Geom_ComputeTrianglePlane.cpp	fcfc3a12d0a5	00b3a270	Havok::Geom_ComputeTrianglePlane	100.0	371
 matched/00b3a3f0_FUN_00b3a3f0.cpp	d1e0207921c6	00b3a3f0	FUN_00b3a3f0	100.0	200
 matched/00b3a4c0_Ring_TakeFromBuffer.cpp	8fbbef7d11a6	00b3a4c0	Ring_TakeFromBuffer	100.0	130
 matched/00b3a550_Grid_InitCells.cpp	b7f2d1dd8d6f	00b3a550	Havok::Grid_InitCells	90.8	282
@@ -54469,7 +54497,7 @@ matched/00b432e0_Havok_FUN_00b432e0.cpp	0c6ad70b2a4e	00b432e0	Havok_FUN_00b432e0
 matched/00b43340_Class_ApplyPerItemTransform.cpp	f1b7109a2921	00b43340	Class_ApplyPerItemTransform	100.0	129
 matched/00b433d0_FUN_00b433d0.cpp	52adb8bd1d8b	00b433d0	FUN_00b433d0	100.0	130
 matched/00b43460_FUN_00b43460.cpp	1410ccb8f2fa	00b43460	FUN_00b43460	100.0	87
-matched/00b43750_FUN_00b43750.cpp	3b8fdde5a92f	00b43750	Havok::FUN_00b43750	97.5	710
+matched/00b43750_FUN_00b43750.cpp	ee35efc4d53d	00b43750	Havok::FUN_00b43750	100.0	710
 matched/00b43a20_Havok_FUN_00b43a20.cpp	64620cea40dc	00b43a20	Havok_FUN_00b43a20	100.0	21
 matched/00b43a40_Havok_FUN_00b43a40.cpp	1c3663128e48	00b43a40	Havok_FUN_00b43a40	100.0	6
 matched/00b43f80_Havok_FUN_00b43f80.cpp	a511a6b0c0b1	00b43f80	Havok_FUN_00b43f80	100.0	33
@@ -56774,7 +56802,7 @@ matched/00b8377f_Vec3_CopyFromDwords.cpp	753ddc4472df	00b8377f	Vec3_CopyFromDwor
 matched/00b83791_FUN_00b83791.cpp	f5d218f5610b	00b83791	FUN_00b83791	100.0	16
 matched/00b837a1_Obj_SetFieldIfLoaded.cpp	d29ca25770b0	00b837a1	Obj_SetFieldIfLoaded	100.0	30
 matched/00b837bf_Class_FreeOwnedAndRelease.cpp	ad8a07e7249c	00b837bf	Class_FreeOwnedAndRelease	100.0	33
-matched/00b837e0_Obj_QueryAndReplaceOwnedPtr.cpp	ae7498bd0bca	00b837e0	Obj_QueryAndReplaceOwnedPtr	70.3	34
+matched/00b837e0_Obj_QueryAndReplaceOwnedPtr.cpp	a87249674bad	00b837e0	Obj_QueryAndReplaceOwnedPtr	100.0	34
 matched/00b83802_Dtor_FreeOwnedAndMaybeFree.cpp	09673cb0d8dc	00b83802	Dtor_FreeOwnedAndMaybeFree	100.0	27
 matched/00b8381d_Xui_LoadByPathExtension.cpp	174a22c3989d	00b8381d	Xui_LoadByPathExtension	100.0	82
 matched/00b8386f_Serial_ReadArrayItems.cpp	e2f1608d66d6	00b8386f	Serial_ReadArrayItems	100.0	655
@@ -57908,6 +57936,7 @@ matched/00b9f645_Xui_HandleMessage.cpp	8ef198f53d49	00b9f645	Xui_HandleMessage	2
 matched/00b9f7cc_Xui_RegisterMultilineEdit.cpp	8e09ee9293e5	00b9f7cc	Xui_RegisterMultilineEdit	100.0	87
 matched/00b9f823_FUN_00b9f823.cpp	939386c6b654	00b9f823	FUN_00b9f823	100.0	16
 matched/00b9f833_Xui_RegisterListClasses.cpp	d548879bbfd9	00b9f833	Xui_RegisterListClasses	100.0	81
+matched/00b9f884_FUN_00b9f884.cpp	6c9734e43874	00b9f884	FUN_00b9f884	100.0	270
 matched/00b9f992_Obj_ZeroInit3.cpp	b4bb5a3e1fec	00b9f992	Obj_ZeroInit3	100.0	17
 matched/00b9f9a3_Vector_FreeAndClear.cpp	e106cfe41bcd	00b9f9a3	Vector_FreeAndClear	100.0	32
 matched/00b9f9c3_Buffer_AppendBytes.cpp	66186a652ee0	00b9f9c3	Buffer_AppendBytes	100.0	98
@@ -59723,6 +59752,7 @@ matched/00bd2630_Texture_SaveFramesToTga.cpp	c993db8e6f6f	00bd2630	Texture_SaveF
 matched/00bd2750_Gfx_DumpCubeFacesToTga_00bd2750.cpp	d3b7e0282de4	00bd2750	Gfx_DumpCubeFacesToTga_00bd2750	100.0	236
 matched/00bd2840_std_bad_alloc_ctor_dtor.cpp	ead9db3571d4	00bd2840	std::bad_alloc::ctor_dtor	62.0	503
 matched/00bd2a40_std_bad_alloc_ctor_dtor.cpp	0cb97e2af151	00bd2a40	std::bad_alloc::ctor_dtor	100.0	592
+matched/00bd2ef0_D3D_CopyTextureLevel.cpp	e4b4c6f318e9	00bd2ef0	FUN_00bd2ef0	100.0	228
 matched/00bd3130_Thunk_CallVtable58.cpp	e08aff533a83	00bd3130	Thunk_CallVtable58	100.0	17
 matched/00bd3150_Stub_Empty.cpp	658c7178058f	00bd3150	Stub_Empty	100.0	1
 matched/00bd3160_FUN_00bd3160.cpp	33cc103feab8	00bd3160	FUN_00bd3160	100.0	21
@@ -60210,6 +60240,7 @@ matched/00bf0370_Solver_ComputeImpulseScalar.cpp	b5ef5f959e72	00bf0370	Solver_Co
 matched/00bf0560_Havok_FUN_00bf0560.cpp	1db3dde1d9f5	00bf0560	Havok_FUN_00bf0560	100.0	83
 matched/00bf05c0_FUN_00bf05c0.cpp	2f97b0a10bd4	00bf05c0	FUN_00bf05c0	100.0	16
 matched/00bf05c0_FUN_00bf05c0.cpp	2f97b0a10bd4	00bf05c0	FUN_00bf05c0	100.0	16
+matched/00bf05d0_Havok_EvalStep.cpp	304160a77689	00bf05d0	Havok_FUN_00bf05d0	7.5	226
 matched/00bf1f40_Havok_FUN_00bf1f40.cpp	5404507088d0	00bf1f40	Havok_FUN_00bf1f40	100.0	21
 matched/00bf1f60_Havok_FUN_00bf1f60.cpp	13176ccb52c3	00bf1f60	Havok_FUN_00bf1f60	100.0	28
 matched/00bf1f80_Havok_FUN_00bf1f80.cpp	64e11ae35fd5	00bf1f80	Havok_FUN_00bf1f80	100.0	37
@@ -60231,9 +60262,9 @@ matched/00bf2400_Math_ComputeWeightedErrorSum.cpp	f2b836e6b75a	00bf2400	Math_Com
 matched/00bf2520_Physics_ComputeProjectionPair.cpp	33a28b1a757b	00bf2520	Physics_ComputeProjectionPair	100.0	467
 matched/00bf2700_Physics_ComputeProjectionTriple.cpp	7d3f04bfd18f	00bf2700	Physics_ComputeProjectionTriple	100.0	589
 matched/00bf2950_Physics_ApplyImpulsePair.cpp	0276aacb90d3	00bf2950	Havok::Physics_ApplyImpulsePair	98.9	354
-matched/00bf2ac0_Anim_AccumulateBoneWeight.cpp	627196bc56b9	00bf2ac0	Havok::Anim_AccumulateBoneWeight	97.5	355
+matched/00bf2ac0_Anim_AccumulateBoneWeight.cpp	ca0643c0b060	00bf2ac0	Havok::Anim_AccumulateBoneWeight	100.0	355
 matched/00bf2c30_Physics_ApplyImpulse.cpp	7cb18ce45669	00bf2c30	Physics_ApplyImpulse	100.0	211
-matched/00bf2d10_Physics_ApplyImpulsePair.cpp	45b12102e5a8	00bf2d10	Havok::Physics_ApplyImpulsePair	97.2	354
+matched/00bf2d10_Physics_ApplyImpulsePair.cpp	2b66660c0ad7	00bf2d10	Havok::Physics_ApplyImpulsePair	100.0	354
 matched/00bf2ff0_Physics_ApplyImpulseRowPair.cpp	c957c06cd940	00bf2ff0	Physics_ApplyImpulseRowPair	61.1	689
 matched/00bf32b0_Havok_IntegrateVelocity.cpp	0db6b76657b8	00bf32b0	Havok_IntegrateVelocity	98.1	211
 matched/00bf3390_Havok_FUN_00bf3390.cpp	64c1c4795f27	00bf3390	Havok_FUN_00bf3390	100.0	1
@@ -60244,10 +60275,10 @@ matched/00bf33d0_Phys_IntegrateStateStep.cpp	0b22aeafe8c4	00bf33d0	Phys_Integrat
 matched/00bf5220_Records_ClearByType.cpp	0f99e5f279bd	00bf5220	Records_ClearByType	83.5	267
 matched/00c07aa0_Constraint_ApplyContactImpulse.cpp	26524015cb53	00c07aa0	Havok::Constraint_ApplyContactImpulse	96.5	1006
 matched/00c07e90_Constraint_ApplyLimitImpulse.cpp	7d8d1cfdafb6	00c07e90	Havok::Constraint_ApplyLimitImpulse	99.1	989
-matched/00c08270_Constraint_ApplyImpulsePair.cpp	8a91d8730276	00c08270	Havok::Constraint_ApplyImpulsePair	97.3	591
-matched/00c084c0_Physics_ApplyPairImpulse.cpp	e044a7aafd06	00c084c0	Havok::Physics_ApplyPairImpulse	97.6	1181
+matched/00c08270_Constraint_ApplyImpulsePair.cpp	5eaa5a99e013	00c08270	Havok::Constraint_ApplyImpulsePair	99.2	591
+matched/00c084c0_Physics_ApplyPairImpulse.cpp	ed784b11a8fa	00c084c0	Havok::Physics_ApplyPairImpulse	98.1	1181
 matched/00c08960_Physics_ApplyConstraintStep.cpp	04c4ddd6ee70	00c08960	Havok::Physics_ApplyConstraintStep	96.8	349
-matched/00c08ac0_Physics_ApplyContactImpulse.cpp	8ac907664c70	00c08ac0	Physics_ApplyContactImpulse	97.6	617
+matched/00c08ac0_Physics_ApplyContactImpulse.cpp	8be613eeef11	00c08ac0	Havok::Physics_ApplyContactImpulse	99.0	617
 matched/00c08d30_Physics_ApplyScalarImpulsePair.cpp	e5bdd0c90fe4	00c08d30	Havok::Physics_ApplyScalarImpulsePair	95.7	621
 matched/00c09dc0_Contact_ResolvePenetration.cpp	cba5ec88ac09	00c09dc0	Contact_ResolvePenetration	45.8	1310
 matched/00c0a2e0_Physics_ApplyClampedImpulsePair.cpp	b8e2c8367666	00c0a2e0	Physics_ApplyClampedImpulsePair	99.2	658
