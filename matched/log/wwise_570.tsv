@@ -1,0 +1,3 @@
+00991fe0	100.0	157	2	/O2 /Gy	AkListBare IteratorEx Erase + RemoveItem loop
+009abfa0	100.0	158	1	/O2 /Gy	PlayState update with bitfield flags and map lookup
+009c0c20	0.0	158	3	/O2 /Gy	skipped: pure esi/edi regalloc swap (84.2%)
