@@ -1,24 +1,24 @@
+// FUNCTION: 009c1340
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
-extern "C" {
-    double __cdecl log10(double);
-    __declspec(dllimport) double __cdecl floor(double);
-    __declspec(dllimport) double __cdecl ceil(double);
-}
+#include <math.h>
 #pragma intrinsic(log10)
 
-// FUNCTION: 009c1340
-float __cdecl LinToLog255(double x) {
+extern double (__cdecl *g_ceil)(double);
+extern double (__cdecl *g_floor)(double);
+
+float ConvertVal(double x) {
     if (x <= 0.0) {
-        return 0.0f;
+        return -96.0f;
     }
-    if (x >= 255.0) {
-        return 255.0f;
+    if (x >= 100.0) {
+        return 1.0f;
     }
-    double v = (20.0 * log10(x / 255.0) + 96.3) * (255.0 / 96.3);
-    if (v < 0.0) {
-        return (float)ceil(v - 0.5);
+    double y = (log10(x * 0.01) * 20.0 + 10.0) * 3.0;
+    if (y < 0.0) {
+        return (float)g_ceil(y - 0.5);
+    } else {
+        return (float)g_floor(y + 0.5);
     }
-    return (float)floor(v + 0.5);
 }

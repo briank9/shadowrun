@@ -1,62 +1,81 @@
-// STATUS: 23.8% profiler TLS record writer; IAT call hoisting differs
-#include <intrin.h>
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long g_tlsIndexA;
-extern char* g_profCtx;
-extern char g_tagA;
-extern char g_tagB;
-
-struct Child {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2(void*);
-    virtual void s3();
-    virtual void s4();
-    virtual int s5();
-};
-struct Buf : Child {
-    char* cur;
-    int f8;
-    char* end;
-};
-struct Owner {
-    char pad0[8];
-    Child* p8;
-    char pad10[0x40];
-    Buf* p50;
-    int Fn();
-};
-
 // FUNCTION: 00aa4ef0
-int Owner::Fn() {
-    volatile unsigned tm;
-    int r = p8->s5();
-    if (r)
-        return r;
-    Buf* esi = p50;
-    if (esi) {
-        char* ctx = g_profCtx;
-        if (*(int*)(ctx + 0x28) + *(int*)(ctx + 0x14) > esi->f8) {
-            Buf* t = (Buf*)TlsGetValue(g_tlsIndexA);
-            char* p = t->cur;
-            if (p < t->end) {
-                *(unsigned*)p = (unsigned)&g_tagA;
-                tm = (unsigned)__rdtsc();
-                *(unsigned*)(p + 4) = tm;
-                p += 0xc;
-                t->cur = p;
+// FLAGS: /O2 /Gy
+
+#include <intrin.h>
+
+struct StatObj {
+    unsigned char pad0[0x14];
+    int m_14;
+    unsigned char pad1[0x10];
+    int m_28;
+};
+
+struct MonitorEntry {
+    const char* volatile name;
+    unsigned int ticks;
+    unsigned int pad;
+};
+
+struct MonitorStream {
+    int pad0;
+    MonitorEntry* m_cur;
+    int pad1;
+    MonitorEntry* m_end;
+};
+
+extern StatObj* g_pStat;
+extern unsigned int g_tlsMonitor;
+extern MonitorStream* (__stdcall *g_TlsGetValue)(unsigned int);
+
+struct Sub8 {
+    virtual void V0();
+    virtual void V4();
+    virtual void V8();
+    virtual void Vc();
+    virtual void V10();
+    virtual int V14();
+};
+
+struct Listener {
+    virtual void V0();
+    virtual void V4();
+    virtual void V8(void* owner);
+    int m_4;
+    int m_8;
+};
+
+struct hkWorldObj {
+    int pad0[2];
+    Sub8* m_p8;
+    unsigned char pad1[0x44];
+    Listener* m_p50;
+
+    int Step();
+};
+
+int hkWorldObj::Step() {
+    int res = m_p8->V14();
+    if (res == 0) {
+        Listener* l = m_p50;
+        if (l && g_pStat->m_28 + g_pStat->m_14 > l->m_8) {
+            MonitorStream* s = g_TlsGetValue(g_tlsMonitor);
+            MonitorEntry* cur = s->m_cur;
+            if (cur < s->m_end) {
+                cur->name = "Begin";
+                volatile unsigned int t = (unsigned int)__rdtsc();
+                cur->ticks = t;
+                s->m_cur = cur + 1;
+            }
+            l->V8(this);
+            MonitorStream* s2 = g_TlsGetValue(g_tlsMonitor);
+            MonitorEntry* cur2 = s2->m_cur;
+            if (cur2 < s2->m_end) {
+                cur2->name = "End";
+                volatile unsigned int t = (unsigned int)__rdtsc();
+                cur2->ticks = t;
+                s2->m_cur = cur2 + 1;
             }
         }
-        esi->s2(this);
-        Buf* t2 = (Buf*)TlsGetValue(g_tlsIndexA);
-        char* p2 = t2->cur;
-        if (p2 < t2->end) {
-            *(unsigned*)p2 = (unsigned)&g_tagB;
-            tm = (unsigned)__rdtsc();
-            *(unsigned*)(p2 + 4) = tm;
-            p2 += 0xc;
-            t2->cur = p2;
-        }
     }
-    return r;
+    return res;
 }
