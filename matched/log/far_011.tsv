@@ -1,0 +1,1 @@
+009316c0	16.0	17864	9	default	unchanged: 6944-byte roster draw. Variant scratch/far_011_v1.cpp (GetColor into named const Color& before DrawText, Draw h/v as const int&) raises insn ratio 55.8->58.5% (esp masked) but byte score 12.7. Orig keeps 0 in edi from the top and player in ebx; WS/Text_Expand temp order differs; frame 0x150 vs 0x128
