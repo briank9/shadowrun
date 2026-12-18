@@ -1,0 +1,3 @@
+00997b00	19.8	82	66	/O2 /Gy	loop top vs bottom test
+0099a3c0	64.6	82	29	/O2 /Gy	return 0 block hoisted
+0099bc20	19.8	82	66	/O2 /Gy	loop top vs bottom test
