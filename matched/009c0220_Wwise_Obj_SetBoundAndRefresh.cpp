@@ -1,0 +1,34 @@
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+struct BoundMgr {
+    void Remove(void* pObj, void* pBound);
+    int Add(void* pObj, void* pBound);
+};
+
+extern BoundMgr* g_pBoundMgr;
+
+struct Obj {
+    char pad_0[0x24];
+    void* m_pBound;
+    void Refresh();
+    int SetBoundAndRefresh(void* pBound);
+};
+
+// FUNCTION: 009c0220
+int Obj::SetBoundAndRefresh(void* pBound) {
+    int res = 1;
+    if (m_pBound != pBound) {
+        if (m_pBound) {
+            g_pBoundMgr->Remove(this, m_pBound);
+        }
+        m_pBound = pBound;
+        if (pBound) {
+            res = g_pBoundMgr->Add(this, pBound);
+            if (res != 1) {
+                m_pBound = 0;
+            }
+        }
+        Refresh();
+    }
+    return res;
+}
