@@ -1,35 +1,29 @@
-// STATUS: MATCH
-// FUNCTION: 0x009ce860
+// FUNCTION: 009ce860
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
-extern "C" void* __cdecl memset(void* dst, int val, unsigned int count);
-#pragma intrinsic(memset)
+#include <string.h>
 
-namespace Wwise {
-
-struct RingBuf {
-    char pad0[0x24];
+struct BufferObj {
+    unsigned char pad0[0x24];
     void* pBuf;
-    short f28;
-    short f2a;
-    short f2c;
-    short f2e;
-    int f30;
-    char pad1[0x38];
+    unsigned short pad28;
+    unsigned short uField2a;
+    unsigned short pad2c;
+    unsigned short uField2e;
+    unsigned int uField30;
+    unsigned char pad34[0x38];
     unsigned int uSize;
 
-    int Wwise_FUN_009ce860(int unused);
+    int Reset(int in_unused);
 };
 
-int RingBuf::Wwise_FUN_009ce860(int unused) {
+int BufferObj::Reset(int in_unused) {
     if (pBuf != 0) {
-        f2a = 0;
+        uField2a = 0;
         memset(pBuf, 0, uSize);
-        f2e = 0;
-        f30 = 0;
+        uField2e = 0;
+        uField30 = 0;
     }
     return 1;
-}
-
 }

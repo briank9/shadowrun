@@ -1,41 +1,36 @@
-// STATUS: MATCH
-// FUNCTION: 0x009db570
+// FUNCTION: 009db570
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
-namespace Wwise {
-
-struct OutInfo {
-    int f00;
-    int f04;
-    int f08;
-    int f0c;
-    int f10;
-    int f14;
-    int f18;
+struct OutputInfo {
+    unsigned int uField00;
+    int iField04;
+    unsigned int uField08;
+    unsigned int uField0c;
+    unsigned int uField10;
+    unsigned int uField14;
+    unsigned int uField18;
 };
 
-struct SrcObj {
-    char pad0[0x58];
-    int f58;
-    int f5c;
-    char pad1[0x1c];
-    int f7c;
-    int f80;
-    signed char c84;
+struct SourceObj {
+    unsigned char pad0[0x58];
+    unsigned int uField58;
+    unsigned int uField5c;
+    unsigned char pad60[0x1c];
+    unsigned int uField7c;
+    unsigned int uField80;
+    signed char cField84;
 
-    void Wwise_FUN_009db570(OutInfo* out);
+    void GetInfo(OutputInfo* out_pInfo);
 };
 
-void SrcObj::Wwise_FUN_009db570(OutInfo* out) {
-    out->f00 = f7c;
-    out->f04 = c84;
-    out->f10 = 0;
-    out->f14 = 0;
-    out->f08 = f58;
-    out->f0c = f5c;
-    out->f18 = f80;
-    f80 = 0;
-}
-
+void SourceObj::GetInfo(OutputInfo* out_pInfo) {
+    out_pInfo->uField00 = uField7c;
+    out_pInfo->iField04 = (int)cField84;
+    out_pInfo->uField10 = 0;
+    out_pInfo->uField14 = 0;
+    out_pInfo->uField08 = uField58;
+    out_pInfo->uField0c = uField5c;
+    out_pInfo->uField18 = uField80;
+    uField80 = 0;
 }

@@ -1,18 +1,18 @@
-// STATUS: MATCH (cl 13.10)
-// FUNCTION: 0x009cbbd0
+// FUNCTION: 009cbbd0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
-struct Entry {
-    float val;
-    int pad[29];
+struct ListenerData {
+    unsigned char pad0[0x58];
+    float fScalingFactor;
+    unsigned char pad5c[0x1c];
 };
 
-extern Entry g_entries[8];
+extern ListenerData g_aListeners[8];
 
-long SetInv(unsigned int idx, float f) {
-    if (idx < 8 && f != 0.0f) {
-        g_entries[idx].val = 1.0f / f;
+int __cdecl SetListenerScalingFactor(unsigned int in_uIdx, float in_fFactor) {
+    if (in_uIdx < 8 && in_fFactor != 0.0f) {
+        g_aListeners[in_uIdx].fScalingFactor = 1.0f / in_fFactor;
         return 1;
     }
     return 0x1f;
