@@ -1,0 +1,20 @@
+0066a7e0	100.0	28	0		already matched
+00674d50	100.0	28	0		already matched
+00679580	100.0	28	1		MATCH: static noinline variadic puts count in edx and buf/fmt/va on stack
+0067aae0	100.0	28	0		already matched
+0067c1a0	100.0	28	0		already matched
+006810d0	100.0	28	0		already matched
+0068ae50	100.0	28	0		already matched
+0068e7a0	100.0	28	0		already matched
+0068e920	100.0	28	0		already matched
+0073e980	100.0	28	0		already matched
+00740f90	100.0	28	0		already matched
+0080d2d0	100.0	28	0		already matched
+00858660	100.0	28	0		already matched
+0085b3f0	100.0	28	0		already matched
+0085ed60	100.0	28	0		already matched
+008886b0	100.0	28	0		already matched
+0088e060	100.0	28	0		already matched
+008c1560	100.0	28	0		already matched
+008cf560	100.0	28	0		already matched
+0093f080	100.0	28	0		already matched

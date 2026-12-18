@@ -1,11 +1,8 @@
-// STATUS: 7.9% byte-register shape (mov cl,al; mov ch,cl) not reproduced; ours uses movzx and a 1-byte longer tail
-extern unsigned short g_word_12791dc;
-extern unsigned int g_dword_12791d8;
-
+#include <string.h>
+#pragma intrinsic(memset)
+extern unsigned char g_buf[6];
 // FUNCTION: 004f5e70
-void Global_FillBytePair(unsigned char b)
+void Global_FillBytePair(int b)
 {
-    unsigned short w = (unsigned short)((b << 8) | b);
-    g_word_12791dc = w;
-    g_dword_12791d8 = ((unsigned int)w << 16) | w;
+    memset(g_buf, b, 6);
 }

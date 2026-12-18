@@ -1,0 +1,20 @@
+004889f0	100.0	28	0		already matched
+00497bd0	100.0	28	0		already matched
+004a27b0	100.0	28	0		already matched
+004a2b70	100.0	28	0		already matched
+004a2bc0	100.0	28	0		already matched
+004a3b60	100.0	28	0		already matched
+004a6dd0	100.0	28	0		already matched
+004b24d0	100.0	28	0		already matched
+004d3fa0	100.0	28	0		already matched
+004ee770	100.0	28	0		already matched
+004f1920	100.0	28	0		already matched
+004f5e70	100.0	28	2		MATCH: intrinsic memset(g_buf, b, 6) with int parameter
+00531b80	100.0	28	0		already matched
+00536c70	100.0	28	0		already matched
+00536d00	100.0	28	0		already matched
+00536d70	100.0	28	0		already matched
+0053c3f0	100.0	28	0		already matched
+005706e0	100.0	28	0		already matched
+00594220	100.0	28	0		already matched
+005b8500	100.0	28	0		already matched
