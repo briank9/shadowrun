@@ -1,35 +1,42 @@
-// STATUS: 38.4% ctor shape right (112 bytes, vptr, float stores); constant load order and zero-register reuse differ
-struct Base { Base(int a); };
+// FUNCTION: 006e5380
+// FLAGS: /O2 /Gy /arch:SSE2
 
-extern float g_f0;
-extern float g_f1;
-extern float g_f2;
-extern char g_vt_derived_vftable;
-
-struct Derived : Base {
-  void* vptr;
-  char pad_4[0x54];
-  Derived(int a);
-  float& F(int off) { return *(float*)((char*)this + off); }
+struct Base {
+    virtual void VFunc();
+    unsigned char pad[0x48];
+    Base(int a1);
 };
 
-// FUNCTION: 006e5380
-Derived::Derived(int a) : Base(a)
+struct Derived : public Base {
+    float m_4c;
+    float m_50;
+    float m_54;
+    float m_58;
+    float m_5c;
+    float m_60;
+    float m_64;
+    float m_68;
+    float m_6c;
+    float m_70;
+    float m_74;
+    float m_78;
+
+    Derived(int a1);
+};
+
+Derived::Derived(int a1)
+    : Base(a1)
+    , m_4c(1.0f)
+    , m_50(1.0f)
+    , m_54(1.0f)
+    , m_58(0.0f)
+    , m_5c(0.0f)
+    , m_60(0.0f)
+    , m_64(2.0f)
+    , m_68(1.0f)
+    , m_6c(0.0f)
+    , m_70(3.0f)
+    , m_74(2.0f)
+    , m_78(1.0f)
 {
-  float z = 0.0f;
-  float c0 = g_f0;
-  float c2 = g_f2;
-  F(0x58) = z;
-  F(0x5c) = z;
-  F(0x60) = z;
-  F(0x6c) = z;
-  F(0x4c) = c0;
-  F(0x50) = c0;
-  F(0x54) = c0;
-  F(0x64) = c2;
-  F(0x68) = c0;
-  F(0x70) = g_f1;
-  F(0x74) = c2;
-  F(0x78) = c0;
-  vptr = (void*)&g_vt_derived_vftable;
 }

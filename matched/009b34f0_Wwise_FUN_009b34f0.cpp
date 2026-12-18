@@ -1,41 +1,37 @@
-// STATUS: MATCH (cl 13.10)
-// FUNCTION: 0x009b34f0
+// FUNCTION: 009b34f0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
-void Post1(int a, unsigned int id, int b, int c, int d, unsigned int p2);
-void Post2(unsigned int id, int a, int b);
-
 struct Sub44 {
-    char pad[0x34];
-    unsigned char m_b34;
+    unsigned char pad[0x34];
+    signed char m_34;
 };
 
-struct Obj;
-
-struct Mgr {
-    void Remove(Obj* pObj);
+struct GlobalMgr {
+    void Notify(void* p);
 };
 
-extern Mgr* g_pMgr;
+extern GlobalMgr* g_pMgr;
+extern void __cdecl LogA(int code, int id, int a, int b, int c, int a3);
+extern void __cdecl LogB(int id, int code, int zero);
 
-struct Obj {
-    char pad1[0x0c];
-    unsigned int m_id;
-    char pad2[0x34];
+struct SoundObj {
+    int pad0[3];
+    int m_c;
+    unsigned char pad1[0x34];
     Sub44* m_p44;
 
-    void Notify(Sub44* p, unsigned int flag, unsigned int p1, unsigned int p2);
-    void FUN_009b34f0(int p3, unsigned int p1, unsigned int p2);
+    void DoAction(Sub44* p, int mask, int a2, int a3);
+    void HandleEvent(int a1, int a2, int a3);
 };
 
-void Obj::FUN_009b34f0(int p3, unsigned int p1, unsigned int p2) {
-    Post1(0x65, m_id, -1, 0, 0, p2);
-    Post2(m_id, 6, 0);
-    if (p3 == 0 && m_p44 && m_p44->m_b34 != 0xff) {
-        g_pMgr->Remove(this);
+void SoundObj::HandleEvent(int a1, int a2, int a3) {
+    LogA(0x65, m_c, -1, 0, 0, a3);
+    LogB(m_c, 6, 0);
+    if (!a1 && m_p44 && m_p44->m_34 != -1) {
+        g_pMgr->Notify(this);
         if (m_p44) {
-            Notify(m_p44, 0xff, p1, p2);
+            DoAction(m_p44, 0xff, a2, a3);
         }
     }
 }
