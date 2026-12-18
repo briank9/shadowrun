@@ -1,40 +1,47 @@
+// STATUS: MATCH (cl 13.10)
+// FUNCTION: 0x009c9740
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
-// FUNCTION: 009c9740
-// STATUS: 63.3%
-namespace AK { namespace MemoryMgr {
-    int Free(long pool, void* p);
-} }
-struct Node {
-    Node* next;
-    int pad[2];
+// FLAGS: /O2 /G6
+
+namespace AK {
+namespace MemoryMgr {
+int Free(int in_poolId, void* in_pMemAddress);
+}
+}
+
+struct ListItem_12 {
+    ListItem_12* pNextListItem;
+    int data[2];
 };
-struct List {
-    Node* m_pFirst;
-    Node* m_pLast;
-    Node* m_pFree;
-    int m_ulLength;
-    int m_pad10;
-    unsigned int m_ulReserved;
-    Node* m_pData;
-    long m_poolId;
-    void RemoveItem(Node* item, Node* prev);
+
+struct CAkList2_12 {
+    ListItem_12* m_pFirst;
+    ListItem_12* m_pLast;
+    ListItem_12* m_pFree;
+    unsigned long m_ulNumListItems;
+    unsigned long m_ulMaxNumListItems;
+    unsigned long m_ulMinNumListItems;
+    ListItem_12* m_pvMemStart;
+    int m_MemPoolId;
+
+    void RemoveItem(ListItem_12* in_pItem, ListItem_12* in_pPrevItem);
 };
-void List::RemoveItem(Node* item, Node* prev) {
-    if (item == m_pFirst) {
-        m_pFirst = item->next;
+
+void CAkList2_12::RemoveItem(ListItem_12* in_pItem, ListItem_12* in_pPrevItem) {
+    if (in_pItem == m_pFirst) {
+        m_pFirst = in_pItem->pNextListItem;
     } else {
-        prev->next = item->next;
+        in_pPrevItem->pNextListItem = in_pItem->pNextListItem;
     }
-    if (item == m_pLast) {
-        m_pLast = prev;
+    if (in_pItem == m_pLast) {
+        m_pLast = in_pPrevItem;
     }
-    if (item >= m_pData && item < m_pData + m_ulReserved) {
-        item->next = m_pFree;
-        m_pFree = item;
-        m_ulLength--;
+    bool bFree = (in_pItem < m_pvMemStart) || (in_pItem >= m_pvMemStart + m_ulMinNumListItems);
+    if (bFree) {
+        AK::MemoryMgr::Free(m_MemPoolId, in_pItem);
     } else {
-        AK::MemoryMgr::Free(m_poolId, item);
-        m_ulLength--;
+        in_pItem->pNextListItem = m_pFree;
+        m_pFree = in_pItem;
     }
+    --m_ulNumListItems;
 }
