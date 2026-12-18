@@ -1,0 +1,2 @@
+009bca00	0.0	246	3	/O2 /Gy	skipped (86.6% esi/edi regalloc swap)
+0098e630	0.0	247	5	/O2 /Gy	skipped (98.4% volatile cmp operand order)
