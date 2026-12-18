@@ -1,0 +1,2 @@
+009d3340	91.1	280	3	/O2 /Gy	skipped: pure eax/ecx/edx scratch reg rotation at 0x62
+009b9740	100.0	283	2	/O2 /Gy	matched
