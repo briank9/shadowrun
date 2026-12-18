@@ -1,20 +1,21 @@
-// STATUS: 8.1% (partial; header was wrongly MATCH)
-// FUNCTION: 00987d40
+// FLAGS: /O2 /Gy /arch:SSE2
+#include <emmintrin.h>
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
-
+extern unsigned char g_cs[];
 struct CritState {
-  int a;
-  unsigned char b;
-  int c;
-  double d;
-  CritState* w_InitializeCriticalSection();
+    int a;
+    unsigned char b;
+    int c;
+    int d;
+    int e;
+    CritState* ctor();
 };
-
-CritState* CritState::w_InitializeCriticalSection() {
-  a = 0;
-  b = 0;
-  c = 0;
-  d = 0.0;
-  InitializeCriticalSection((void*)0x195aa80);
-  return this;
+// FUNCTION: 00987d40
+CritState* CritState::ctor() {
+    a = 0;
+    b = 0;
+    c = 0;
+    _mm_storel_epi64((__m128i*)&d, _mm_setzero_si128());
+    InitializeCriticalSection(g_cs);
+    return this;
 }
