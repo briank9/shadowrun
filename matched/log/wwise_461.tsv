@@ -1,0 +1,3 @@
+009a40f0	64.7	116	41	cl1310 /O2 /Gy	partial; Pool_AllocNode56 return 0 placement
+009af050	100.0	116	0	cl1310 /O2 /Gy	MATCH AkEvent_DispatchCopy by-value structs + tail Unregister
+009b0310	100.0	116	0	cl1310 /O2 /Gy	MATCH Init_ChainSubsystemsAudio
