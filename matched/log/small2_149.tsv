@@ -1,0 +1,16 @@
+00804220	77.3	42	3	/O2 /Gy	skipped: sum kept in edx vs eax
+008461e0	100.0	42	0		already matched
+00865da0	100.0	42	0		already matched
+009086a0	100.0	42	0		already matched
+00936f30	100.0	42	0		already matched
+00985460	100.0	42	0		already matched
+00986000	69.0	42	6	/O2 /Gy	skipped: v14 push hoisted above branch
+00b70a00	100.0	42	0		already matched
+00b76736	100.0	42	0		already matched
+00b807de	100.0	42	0		already matched
+00b80f6b	100.0	42	0		already matched
+00b81e77	100.0	42	0		already matched
+00b86c54	100.0	42	0		already matched
+00b92308	100.0	42	0		already matched
+00b9b0f0	100.0	42	0		already matched
+00ba0d0b	100.0	42	0		already matched
