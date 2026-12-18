@@ -1,40 +1,72 @@
-// STATUS: 4.8% partial
-extern "C" void* __cdecl Wwise_Malloc(int size, int flags);
-extern int g_wwEmpty;
-extern int g_wwTag;
-extern "C" char Wwise_vt[];
-
-struct WwItem {
-    WwItem* next;
-    void* vt;
-    int pad[4];
-};
-struct WwList {
-    WwItem* head;
-    WwItem* tail;
-    int count;
-    WwItem* arr;
-    int size;
-    int flags;
-    void Init(int n, int a, int b);
-};
-
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 // FUNCTION: 009b5060
-void WwList::Init(int n, int a, int b) {
-    head = 0;
-    tail = 0;
-    size = b;
-    flags = n;
-    if (n > 0) {
-        arr = (WwItem*)Wwise_Malloc(n * 24, b);
-        if (arr != 0) {
-            WwItem* p = arr;
-            for (int i = 0; i < count; ++i) {
-                p->next = p + 1;
-                p++;
+
+namespace AK {
+namespace MemoryMgr {
+void* __cdecl Malloc(long poolId, unsigned long size);
+}
+}
+
+inline void* __cdecl operator new(unsigned int, void* p) { return p; }
+
+struct SubVtbl {
+    virtual void V0();
+    unsigned long m_4;
+    unsigned long m_8;
+    unsigned long m_c;
+};
+
+struct Item {
+    unsigned long m_0;
+    SubVtbl sub;
+};
+
+struct ListItem {
+    ListItem* pNextItem;
+    Item item;
+};
+
+struct AkList {
+    ListItem* m_pFirst;
+    ListItem* m_pLast;
+    ListItem* m_pFree;
+    unsigned long m_ulNumListItems;
+    unsigned long m_ulMaxNumListItems;
+    unsigned long m_ulMinNumListItems;
+    ListItem* m_pvMemStart;
+    long m_MemPoolId;
+
+    int Wwise_FUN_009b5060(unsigned long minItems, unsigned long maxItems, long poolId);
+};
+
+int AkList::Wwise_FUN_009b5060(unsigned long minItems, unsigned long maxItems, long poolId) {
+    int res = 1;
+    m_MemPoolId = poolId;
+    m_ulNumListItems = 0;
+    m_ulMinNumListItems = minItems;
+    m_ulMaxNumListItems = maxItems;
+    if (minItems > 0) {
+        m_pvMemStart = (ListItem*)AK::MemoryMgr::Malloc(poolId, minItems * sizeof(ListItem));
+        if (m_pvMemStart != 0) {
+            m_pFree = m_pvMemStart;
+            ListItem* pItem = m_pvMemStart;
+            for (unsigned long i = 0; i < m_ulMinNumListItems; ++i) {
+                new (&pItem->item) Item();
+                pItem->pNextItem = pItem + 1;
+                pItem = pItem->pNextItem;
             }
-            p->next = 0;
+            (pItem - 1)->pNextItem = 0;
+        } else {
+            m_ulMinNumListItems = 0;
+            m_ulMaxNumListItems = 0;
+            res = 2;
         }
+    } else {
+        m_pvMemStart = 0;
+        m_pFree = 0;
     }
-    count = 0;
+    m_pFirst = 0;
+    m_pLast = 0;
+    return res;
 }
