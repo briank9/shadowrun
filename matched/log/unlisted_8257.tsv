@@ -1,0 +1,3 @@
+00bd6170	100.0	294	0	/O2 /Gy	HkAlloc TLS bucket allocator (__debugbreak) match
+00bda600	100.0	294	0	/O2 /Gy	HkAlloc TLS bucket allocator (__debugbreak) match
+00740fe0	100.0	295	0	/O2 /Gy /EHsc	Array<Rec10>::Append match
