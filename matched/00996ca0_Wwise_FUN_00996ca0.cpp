@@ -1,29 +1,42 @@
-// STATUS: 43.7% Pool2::Remove: nx/link register order and free-path count store not matched
-// FLAGS: /O1 /Gy
-struct Pool2 {
-    void** first;
-    void** last;
-    void** freelist;
-    unsigned count;
-    int p10;
-    unsigned n14;
-    char* base;
-    long mem;
-    void Remove(void** p, void** link);
+// STATUS: 64.4% (branch order Free vs FreeList)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+
+extern "C" int __cdecl AK_MemoryMgr_Free(int poolId, void* ptr);
+
+struct Node8 {
+    Node8* pNext;
+    int item;
 };
-void __cdecl Mem_FreeChunk(long mem, void* p);
+
+struct AkList2_8 {
+    Node8* m_pFirst;
+    Node8* m_pLast;
+    Node8* m_pFree;
+    unsigned int m_ulNumListItems;
+    unsigned int m_ulMaxNumListItems;
+    unsigned int m_ulMinNumListItems;
+    Node8* m_pvMemStart;
+    int m_MemPoolId;
+
+    void RemoveItem(Node8* pNode, Node8* pPrev);
+};
+
 // FUNCTION: 00996ca0
-void Pool2::Remove(void** p, void** link) {
-    void* nx = *p;
-    if (p == first) first = (void**)nx;
-    else *link = nx;
-    if (p == last) last = link;
-    if ((char*)p >= base && (char*)p < base + 8 * n14) {
-        *p = freelist;
-        freelist = p;
-        count--;
+void AkList2_8::RemoveItem(Node8* pNode, Node8* pPrev) {
+    if (pNode == m_pFirst)
+        m_pFirst = pNode->pNext;
+    else
+        pPrev->pNext = pNode->pNext;
+
+    if (pNode == m_pLast)
+        m_pLast = pPrev;
+
+    if (pNode < m_pvMemStart || pNode >= m_pvMemStart + m_ulMinNumListItems) {
+        AK_MemoryMgr_Free(m_MemPoolId, pNode);
     } else {
-        Mem_FreeChunk(mem, p);
-        count--;
+        pNode->pNext = m_pFree;
+        m_pFree = pNode;
     }
+    --m_ulNumListItems;
 }
