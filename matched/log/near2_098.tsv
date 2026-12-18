@@ -1,0 +1,3 @@
+00aa94f0	97.0	471	3	/O2 /Gy	skip: stack-slot coloring diff (rdtsc temps vs pair/typeA)
+00c08960	96.8	349	0	/O2 /Gy	skip: x87 fmul operand order plateau
+00acd760	96.7	390	3	/O2 /Gy	skip: deactivation-mask loop eax/ecx/edx register rotation
