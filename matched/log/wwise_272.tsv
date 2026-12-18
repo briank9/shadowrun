@@ -1,0 +1,3 @@
+009bb570	100.0	67	0	/O2 /Gy	cl 13.10 ctor with SubObj member inits
+009c0980	100.0	67	0	/O2 /Gy	cl 13.10 hash bucket insert with dllimport CS
+009c5d50	100.0	67	0	/O2 /Gy	cl 13.10 AkArray::AddLast(int) bCanAdd helper grow 0x10
