@@ -1,4 +1,4 @@
-// STATUS: 99.8% SIB base/index swap in the 32-byte Curve copy loop ([ecx+edi] vs [edi+ecx]); EH state-8 fixed by volatile i1b4 store
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // sr::ControlsManager constructor (0x79c340): base ctor, zeroed members, two Pair members, then default tuning values
 // (aim angle tables, sensitivity curves) and three game Array resizes.
@@ -50,6 +50,23 @@ struct Curve { int type; float a; V2 b; V2 c; V2 d; };
 struct Poly;
 struct Ctl;
 
+template<> __forceinline void Array<Curve>::Resize(int n) {
+    typedef Curve T;
+    if (n == capacity) return;
+    if (n > 0) {
+        T* nd = new (g_allocDesc) T[n];
+        if (data) {
+            int c = n < capacity ? n : capacity;
+            while (c) { --c; (nd ? nd : nd)[c] = data[c]; }
+            delete[] data;
+        }
+        data = nd;
+    } else {
+        delete[] data;
+        data = 0;
+    }
+    capacity = n;
+}
 struct Pair {
     int d[5];
     Pair(int n, float v);

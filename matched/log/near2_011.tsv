@@ -1,0 +1,3 @@
+007d0400	100.0	420	9	default	improved from 99.5%: Snapshot member order swapped (obj before tag) now that VOL_(previous) turned packing off
+00951140	99.5	900	6	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: knobs 57 + 19 sink variants (no int local, named/union/reused Value, inline Make/PushF wrappers, STL _Insert(It) shape, block scopes) all keep Value in the new-temp slot 0x18
+005017f0	99.5	1100	8	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: ~30 sink variants (Eye/V3/Plane local shapes, block scopes for eye and cameraPosition, non-volatile copy loop) all keep the 16-byte larger frame; plain V3 pos shifts every spill by 4 and frame stays 0x34

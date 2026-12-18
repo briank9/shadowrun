@@ -1,0 +1,3 @@
+004e5c50	100.0	900	20	default	improved from 99.8%: last sphere add written max.z = Tn((double)box.center.z) + r (x?x:x join on the converted center.z) flips addsd dest to r; knobs.py (312 variants) missed it
+00b8d332	99.8	400	20	/O1 /Gy	unchanged: x87 dead-value pop order at flags&1 branch entry; knobs.py 428 variants + oh/ow order, t/sc init order, rc[0]/rc[1] zero-store forms (24 variants) no gain
+004bbde0	100.0	1300	25	default	improved from 99.8%: Align keeps char pad; both trailing Pads share one block-scope 4-byte variable (union { char z; int zi; } or int zz + char& z) opened before the first Pad - lands in the dead v param slot; separate char locals grew the frame or reordered slots. Real size 1636 (TSV 1627)

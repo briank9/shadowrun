@@ -1,0 +1,3 @@
+008b4b30	100.0	120	3	default	improved from 99.7%: MATCH by copying sister 008b4fd0 shape (Color inline ctor via Set returning Color*, forceinline SetColor(const Color&), GetValue returns Target*, SetId(Target*,...), order[i]-> each time) with this class's layout
+006c87f0	99.7	300	12	default	unchanged: green spill store vs fldcw restore order; 11 Pack shapes (one expression, named channels, uchar casts, shift placement, Tn join, barrier) all 99.7% or worse - x87 cw scheduling, treat as dead end
+00441d20	99.6	600	220	default	unchanged: !ready block handled ptr eax vs ecx; Tn joins on 11 sites (singles/pairs/triples incl. Tn(handled) in the block - that flips the OTHER tails to ecx instead), return var, helper Set/Mark, ref/volatile stores all 99.6% or worse
