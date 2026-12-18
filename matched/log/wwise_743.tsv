@@ -1,0 +1,2 @@
+009c2930	17.8	360	2	/O2 /Gy	reg alloc diff in dispatch loop
+009d54e0	80.8	360	3	/O2 /Gy	353/360B mul vs __allmul and ebx/edi swap
