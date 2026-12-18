@@ -1,0 +1,3 @@
+0072a950	100.0	219	0	/O2 /Gy	MATCH Vec4::SetCount
+008e28f0	100.0	219	0	/O2 /Gy	MATCH Vec4::SetCount
+00974730	100.0	219	0	/O2 /Gy /EHsc	MATCH Array<Obj80>::Alloc
