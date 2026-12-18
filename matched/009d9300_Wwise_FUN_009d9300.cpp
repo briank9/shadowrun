@@ -1,34 +1,69 @@
-// STATUS: 5.1% Wwise slot walk: loop body, out-array copy and exit codes not reconstructed
-// Wwise: under the critical section of slot idx (80-byte slots in a global table), walks the slot's entries summing
-// |v| (negative values count as -v) until the running total reaches the slot's total; writes the consumed count
-// into *out and returns the result code (1 when nothing matched, 3 when the walk overran).
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
-extern char* g_slotTable;                                  // [0x0195b444]
-struct Entry { int v; int pad; int* ptr; };                // 8 bytes: v at +0, ptr at +4 (used via [eax+8*..])
-struct Slot {
-    unsigned total;                                        // +0x00
-    char pad0[0x18 - 4];
-    Entry* entries;                                        // +0x18
-    char pad1[0x24 - 0x1c];
-    char cs[0x30];                                         // +0x24
+// STATUS: MATCH (cl 13.10)
+// FUNCTION: 0x009d9300
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+
+extern "C" {
+    __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
+    __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
+}
+
+struct BlockHeader {
+    int iNumBlocks;
+    int pad4;
 };
-// FUNCTION: 009d9300
-int SlotSum(unsigned idx, unsigned* out)
-{
-    Slot* s = (Slot*)(g_slotTable + idx * 80);
-    EnterCriticalSection(s->cs);
-    Entry* e = s->entries;
-    unsigned n = s->total;
-    unsigned sum = 0;
-    unsigned cnt = 0;
-    int r = 1;
-    if (n != 0) {
-        for (unsigned i = 0; i < n; i++) {
-            if (i >= *out) { r = 3; break; }
+
+struct MemPool {
+    unsigned int uTotalBlocks;
+    int uUsedBlocks;
+    unsigned int uBlockSize;
+    int pad0c;
+    char* pcMemAddress;
+    int pad14;
+    BlockHeader* pHeaders;
+    BlockHeader* pFirstFree;
+    int pad20;
+    char cs[0x1c];
+    unsigned int uNumFrees;
+    int pad44[3];
+};
+
+extern MemPool* g_pPools;
+
+struct BlockInfo {
+    int iNumBlocks;
+    int pad4;
+};
+
+int Wwise_FUN_009d9300(int in_PoolId, unsigned int* io_puCount, BlockInfo* out_pInfo) {
+    unsigned int count = 0;
+    MemPool* pPool = &g_pPools[in_PoolId];
+    EnterCriticalSection(pPool->cs);
+    BlockHeader* pHdr = pPool->pHeaders;
+    unsigned int uTotal = pPool->uTotalBlocks;
+    BlockInfo* pOut = out_pInfo;
+    unsigned int uBlock = 0;
+    while (uBlock < uTotal) {
+        if (count >= *io_puCount) {
+            break;
         }
+        pOut->iNumBlocks = pHdr->iNumBlocks;
+        int n = pHdr->iNumBlocks;
+        ++count;
+        ++pOut;
+        if (n < 0) {
+            n = -n;
+        }
+        uBlock += n;
+        pHdr += n;
     }
-    *out = cnt;
-    LeaveCriticalSection(s->cs);
-    return r;
+    int res;
+    if (uBlock < uTotal) {
+        res = 3;
+    } else {
+        res = 1;
+    }
+    *io_puCount = count;
+    LeaveCriticalSection(pPool->cs);
+    return res;
 }
