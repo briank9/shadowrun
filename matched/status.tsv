@@ -45450,6 +45450,7 @@ matched/0098dc50_Wwise_FUN_0098dc50.cpp	75874984f607	0098dc50	Wwise_FUN_0098dc50
 matched/0098dc60_Wwise_FUN_0098dc60.cpp	6be987caf26a	0098dc60	Wwise_FUN_0098dc60	100.0	9
 matched/0098dc70_Wwise_Global_FreeAudioBuffer.cpp	8a173b8b8ae2	0098dc70	Wwise::Global_FreeAudioBuffer	100.0	51
 matched/0098dcb0_Audio_LogMemoryPools.cpp	47443cc6be20	0098dcb0	Wwise::Audio_LogMemoryPools	100.0	149
+matched/0098dde0_Wwise_Audio_EnumStreamDevices.cpp	0c8f43f69fc0	0098dde0	Wwise::Audio_EnumStreamDevices	100.0	205
 matched/0098deb0_Wwise_FUN_0098deb0.cpp	99b11a8a5d74	0098deb0	Wwise_FUN_0098deb0	100.0	33
 matched/0098dee0_Wwise_FUN_0098dee0.cpp	e7076ab18405	0098dee0	Wwise_FUN_0098dee0	100.0	34
 matched/0098df10_Wwise_Log_PostMonitorWideMsg.cpp	d02531b021b4	0098df10	Wwise::Log_PostMonitorWideMsg	100.0	128
@@ -45770,6 +45771,7 @@ matched/00995670_Wrap_AllocCapacity64.cpp	774dc57aead2	00995670	Wwise::Wrap_Allo
 matched/00995910_Wwise_Pool_FindOrAllocateNode.cpp	840155e3126f	00995910	Wwise::Pool_FindOrAllocateNode	100.0	115
 matched/00995990_Wwise_Pool_RemoveNodeByKey.cpp	8536a905036c	00995990	Wwise::Pool_RemoveNodeByKey	74.0	123
 matched/00995a10_Wwise_AKPool_DrainFreeList24.cpp	8b6a342b3495	00995a10	Wwise::AKPool_DrainFreeList24	19.3	84
+matched/00995a70_Sound_QueueEvent.cpp	8c396189c256	00995a70	Wwise::Sound_QueueEvent	100.0	182
 matched/00995c30_Wwise_Registry_RemoveLocked.cpp	976f588bc7ad	00995c30	Wwise::Registry_RemoveLocked	100.0	99
 matched/00995ca0_Wwise_Registry_UnregisterEntry.cpp	a214c06791fe	00995ca0	Wwise::Registry_UnregisterEntry	100.0	88
 matched/00995d00_Wwise_Pool_Destroy.cpp	3ccdb76e014f	00995d00	Wwise::Pool_Destroy	100.0	108
@@ -45865,6 +45867,7 @@ matched/00996ec0_Wwise_FUN_00996ec0.cpp	4ccb66b3be18	00996ec0	Wwise_FUN_00996ec0
 matched/00996ed0_Wwise_FUN_00996ed0.cpp	9087b971fa62	00996ed0	Wwise_FUN_00996ed0	100.0	1
 matched/00996ee0_Wwise_Obj_DeleteLocks.cpp	0b18b2392b14	00996ee0	Wwise::Obj_DeleteLocks	100.0	63
 matched/00996f20_Table_LookupUnderLock.cpp	dd23cb24d236	00996f20	Wwise::Table_LookupUnderLock	100.0	78
+matched/00996f70_Sound_UnloadAllBanks.cpp	c4e32a50b6f7	00996f70	Wwise::Sound_UnloadAllBanks	61.2	201
 matched/00997040_Wwise_Table_LockedScanStrHash.cpp	8061c413a5dd	00997040	Wwise::Table_LockedScanStrHash	100.0	164
 matched/009970f0_Wwise_FUN_009970f0.cpp	b007d7f752fb	009970f0	Wwise_FUN_009970f0	100.0	46
 matched/00997120_Wwise_Buffer_FreeAndClear.cpp	6089beffe440	00997120	Wwise::Buffer_FreeAndClear	100.0	55
@@ -45885,6 +45888,7 @@ matched/009974f0_Wwise_FUN_009974f0.cpp	a8337686d548	009974f0	Wwise_FUN_009974f0
 matched/00997520_Wwise_Array_ReleaseObjectsAndFree.cpp	c01e291dea43	00997520	Wwise::Array_ReleaseObjectsAndFree	100.0	111
 matched/00997590_Wwise_Vec_NotifyAndFreeEntries_00997590.cpp	fb85b962945e	00997590	Wwise::Vec_NotifyAndFreeEntries_00997590	100.0	101
 matched/00997600_List_ServiceAndRelease.cpp	a01895516396	00997600	Wwise::List_ServiceAndRelease	100.0	149
+matched/009976a0_Wwise_Obj_InitWithCriticalSections.cpp	b6f5da5adcc8	009976a0	Wwise::Obj_InitWithCriticalSections	100.0	189
 matched/00997760_Wwise_Class_DestroyLocks.cpp	ab6c1981d1e3	00997760	Wwise::Class_DestroyLocks	85.2	88
 matched/009977c0_Wwise_Wrap_IntArrayAppend.cpp	1d17ad20ff7d	009977c0	Wwise::Wrap_IntArrayAppend	100.0	67
 matched/00997810_Wwise_Pool_AllocNode8.cpp	aafdfe940f23	00997810	Wwise::Pool_AllocNode8	100.0	109
@@ -45914,6 +45918,7 @@ matched/00999580_Wwise_Pool_FreeAllBlocks.cpp	5ab50779ad49	00999580	Wwise::Pool_
 matched/009995f0_Wwise_AkObject_ReleaseAndFree.cpp	b082fff9a469	009995f0	Wwise::AkObject_ReleaseAndFree	100.0	68
 matched/00999640_List_FreeAllNodes.cpp	e48183b8ed4f	00999640	Wwise::List_FreeAllNodes	100.0	53
 matched/00999a30_Wwise_Str_SetOwnedWideLocked.cpp	36fc28b4bffd	00999a30	Wwise::Str_SetOwnedWideLocked	100.0	54
+matched/00999a70_Map_GetOrCreateWideId.cpp	ef96478a1f5b	00999a70	Wwise::Map_GetOrCreateWideId	6.0	184
 matched/00999b30_Wwise_Pool_DestroyAndFree.cpp	77b5b93f2f2f	00999b30	Wwise::Pool_DestroyAndFree	100.0	124
 matched/00999d50_Wwise_Thread_WaitTwoHandles.cpp	09289e400f3c	00999d50	Wwise::Thread_WaitTwoHandles	100.0	87
 matched/00999db0_Wwise_Worker_StartThread.cpp	c0ff3efa8abb	00999db0	Wwise::Worker_StartThread	100.0	90
@@ -46137,6 +46142,7 @@ matched/0099cef0_Wwise_FUN_0099cef0.cpp	19524c4e1974	0099cef0	Wwise_FUN_0099cef0
 matched/0099cf00_Wwise_FUN_0099cf00.cpp	9000ca034497	0099cf00	Wwise_FUN_0099cf00	100.0	1
 matched/0099cf10_Wwise_FUN_0099cf10.cpp	c63d15c7b4ca	0099cf10	Wwise_FUN_0099cf10	100.0	7
 matched/0099cf20_Wrap_AllocAudio8Bytes.cpp	ac7b11777760	0099cf20	Wwise::Wrap_AllocAudio8Bytes	100.0	19
+matched/0099cf40_Sound_StopAllPlaying.cpp	273c4cd1fd28	0099cf40	Wwise::Sound_StopAllPlaying	100.0	191
 matched/0099d000_Wwise_FUN_0099d000.cpp	26904f9c83c7	0099d000	Wwise_FUN_0099d000	100.0	72
 matched/0099d050_Wwise_Map_NotifyMatchingListeners.cpp	90f6e821b16c	0099d050	Wwise::Map_NotifyMatchingListeners	100.0	84
 matched/0099d0b0_Wwise_FUN_0099d0b0.cpp	0b79b50dcb77	0099d0b0	Wwise_FUN_0099d0b0	100.0	42
@@ -46190,6 +46196,7 @@ matched/0099e550_Wwise_Pool_ClearChunks.cpp	8b22ca8e2520	0099e550	Wwise::Pool_Cl
 matched/0099e5c0_Wwise_Pool_FreeAllNodes.cpp	92e970d76eb7	0099e5c0	Wwise::Pool_FreeAllNodes	100.0	106
 matched/0099e630_Wwise_MemoryMgr_FreeAndCall.cpp	15471a8a990d	0099e630	Wwise::MemoryMgr_FreeAndCall	100.0	85
 matched/0099e780_Wwise_FUN_0099e780.cpp	4b8b159a01fc	0099e780	Wwise_FUN_0099e780	100.0	162
+matched/0099e830_ObjList_FreeMatchingEntries.cpp	7429451d9600	0099e830	Wwise::ObjList_FreeMatchingEntries	100.0	201
 matched/0099e900_Obj_ResetAndFreeBuffer.cpp	a90dcf008bd0	0099e900	Wwise::Obj_ResetAndFreeBuffer	100.0	72
 matched/0099e950_Wwise_FUN_0099e950.cpp	b632eff36bc3	0099e950	Wwise_FUN_0099e950	100.0	6
 matched/0099e960_Wwise_FUN_0099e960.cpp	090b0b33c235	0099e960	Wwise_FUN_0099e960	100.0	6
@@ -46273,6 +46280,7 @@ matched/0099f7a0_Wwise_Vec_GrowDwords_0099f7a0.cpp	ae089a96f278	0099f7a0	Wwise::
 matched/0099f830_Wwise_FUN_0099f830.cpp	052cde1f2121	0099f830	Wwise_FUN_0099f830	100.0	132
 matched/0099f8c0_Wwise_Obj_InitDefaultsCtor.cpp	54dd23e3a6fd	0099f8c0	Wwise::Obj_InitDefaultsCtor	100.0	39
 matched/0099f8f0_Wwise_FUN_0099f8f0.cpp	9df792898bc3	0099f8f0	Wwise_FUN_0099f8f0	100.0	7
+matched/0099f900_AK_PoolCreateNamed.cpp	d8778e4861b2	0099f900	Wwise::AK_PoolCreateNamed	100.0	193
 matched/0099f9d0_Wwise_Timer_DecrementAndExpire.cpp	48f90c70e20e	0099f9d0	Wwise::Timer_DecrementAndExpire	100.0	40
 matched/0099fd50_Wwise_Vec_GetSizesAsUint16.cpp	52134c4208fd	0099fd50	Wwise::Vec_GetSizesAsUint16	100.0	61
 matched/0099fd90_Wwise_FUN_0099fd90.cpp	7a9ee5b4be65	0099fd90	Wwise_FUN_0099fd90	100.0	46
@@ -46343,6 +46351,7 @@ matched/009a1650_Pool_Alloc12.cpp	4d9cdd01f992	009a1650	Wwise::Pool_Alloc12	100.
 matched/009a16a0_Wwise_FUN_009a16a0.cpp	4b6c3c53e03b	009a16a0	Wwise_FUN_009a16a0	100.0	26
 matched/009a16c0_Wwise_FUN_009a16c0.cpp	39a6e03beee4	009a16c0	Wwise_FUN_009a16c0	100.0	36
 matched/009a16f0_Wwise_HashTable_FindAndAddRef.cpp	736a95455dc6	009a16f0	Wwise::HashTable_FindAndAddRef	69.0	84
+matched/009a1750_Registry_FindOrCreate.cpp	a133e29684bf	009a1750	Wwise::Registry_FindOrCreate	100.0	182
 matched/009a1810_Wwise_Entry_ReleaseRef.cpp	9baa282f30df	009a1810	Wwise::Entry_ReleaseRef	30.9	136
 matched/009a18a0_Wwise_Audio_TryAttachSource.cpp	9f5fc76f0347	009a18a0	Wwise::Audio_TryAttachSource	100.0	54
 matched/009a18e0_Wwise_Audio_CheckAndApply.cpp	b725467112c6	009a18e0	Wwise::Audio_CheckAndApply	100.0	49
@@ -46515,6 +46524,7 @@ matched/009a3f00_Wwise_FreeList_AllocNode.cpp	3e788c6553d1	009a3f00	Wwise::FreeL
 matched/009a3f50_Wwise_FUN_009a3f50.cpp	16f2fd422201	009a3f50	Wwise_FUN_009a3f50	100.0	58
 matched/009a3f90_Wwise_Pool_AcquireNode12.cpp	40b487ce378b	009a3f90	Wwise::Pool_AcquireNode12	100.0	117
 matched/009a40f0_Wwise_Pool_AllocNode56.cpp	87bf2e711929	009a40f0	Wwise::Pool_AllocNode56	64.7	116
+matched/009a4170_List_InsertSorted.cpp	6595d5b133bc	009a4170	Wwise::List_InsertSorted	100.0	182
 matched/009a4230_Wwise_List_RemoveMatchingPair.cpp	eeec8e78f42e	009a4230	Wwise::List_RemoveMatchingPair	100.0	101
 matched/009a42a0_Wwise_Buf_FreeAkMemory.cpp	01aa9d24fc7e	009a42a0	Wwise::Buf_FreeAkMemory	100.0	55
 matched/009a42e0_Wwise_Vector_PushPtr.cpp	2c9d943892a7	009a42e0	Wwise::Vector_PushPtr	100.0	67
@@ -46548,6 +46558,7 @@ matched/009a57a0_Wwise_Pool_DestroyWithMemoryMgr.cpp	fb115ab8e25b	009a57a0	Wwise
 matched/009a5fb0_Wwise_Class_ResetDefaults.cpp	eaf8d98d2ab2	009a5fb0	Wwise::Class_ResetDefaults	100.0	32
 matched/009a5fd0_Wwise_FUN_009a5fd0.cpp	929bfe6def74	009a5fd0	Wwise_FUN_009a5fd0	100.0	1
 matched/009a6810_Wwise_Wrap_CurveEvaluateA.cpp	2c05f73a06c5	009a6810	Wwise::Wrap_CurveEvaluateA	100.0	7
+matched/009a6820_Math_ClampNaN.cpp	4ebaf9fb9185	009a6820	Wwise::Math_ClampNaN	100.0	194
 matched/009a68f0_Wwise_Wrap_CurveEvalInterp.cpp	ff82858d5fad	009a68f0	Wwise::Wrap_CurveEvalInterp	100.0	8
 matched/009a6900_Wwise_Wrap_CurveEvaluateB.cpp	c47dde90d16f	009a6900	Wwise::Wrap_CurveEvaluateB	100.0	8
 matched/009a6a00_Wwise_Singleton_ReleaseI.cpp	39a366096ea4	009a6a00	Wwise::Singleton_ReleaseI	100.0	49
@@ -46593,6 +46604,7 @@ matched/009a7110_Wwise_FUN_009a7110.cpp	7c9a5acaf68f	009a7110	Wwise_FUN_009a7110
 matched/009a7130_Wwise_FUN_009a7130.cpp	3d57a2faa65d	009a7130	Wwise_FUN_009a7130	100.0	12
 matched/009a7140_Wwise_FUN_009a7140.cpp	0cb81a9f2d3e	009a7140	Wwise_FUN_009a7140	100.0	20
 matched/009a7160_Wwise_FUN_009a7160.cpp	bf9207a87035	009a7160	Wwise_FUN_009a7160	100.0	9
+matched/009a7170_Registry_ReadPerfRate.cpp	d705ac8e163e	009a7170	Wwise::Registry_ReadPerfRate	100.0	190
 matched/009a7230_Wwise_Stub_NoOp_009A7230.cpp	890d8bb8372a	009a7230	Wwise::Stub_NoOp_009A7230	100.0	1
 matched/009a7240_Wwise_FUN_009a7240.cpp	c515c72d597a	009a7240	Wwise_FUN_009a7240	100.0	29
 matched/009a7260_Wwise_FUN_009a7260.cpp	de536090cbae	009a7260	Wwise_FUN_009a7260	100.0	29
@@ -46717,6 +46729,7 @@ matched/009a9a80_Audio_FreeList.cpp	6d1700acc513	009a9a80	Wwise::Audio_FreeList	
 matched/009a9b10_Wwise_RefObj_Release.cpp	dd4d85a084a6	009a9b10	Wwise::RefObj_Release	100.0	53
 matched/009a9b50_Wwise_Pack_BitFieldsWord.cpp	22940fec9759	009a9b50	Wwise::Pack_BitFieldsWord	100.0	79
 matched/009a9ba0_Wwise_FUN_009a9ba0.cpp	e2829cf4aa3f	009a9ba0	Wwise_FUN_009a9ba0	100.0	47
+matched/009a9bd0_Wwise_FUN_009a9bd0.cpp	a9dea82ae277	009a9bd0	Wwise_FUN_009a9bd0	100.0	194
 matched/009a9ca0_Obj_ReleaseOwnedBuffer.cpp	8bf440989c74	009a9ca0	Wwise::Obj_ReleaseOwnedBuffer	100.0	76
 matched/009a9cf0_Wwise_Obj_SetPair20.cpp	0efbcef3f13c	009a9cf0	Wwise::Obj_SetPair20	100.0	23
 matched/009a9d10_Wwise_FUN_009a9d10.cpp	21e60684a1af	009a9d10	Wwise_FUN_009a9d10	100.0	13
@@ -46730,6 +46743,7 @@ matched/009a9db0_Wwise_FUN_009a9db0.cpp	365fc8a67d0c	009a9db0	Wwise_FUN_009a9db0
 matched/009a9dd0_Wwise_FUN_009a9dd0.cpp	b1e4f65d9827	009a9dd0	Wwise_FUN_009a9dd0	100.0	7
 matched/009a9de0_Wwise_Vec_GrowPairsAlloc.cpp	2e2ba5e2e8d9	009a9de0	Wwise::Vec_GrowPairsAlloc	100.0	141
 matched/009a9e70_Wwise_Audio_InitObjectDefaults.cpp	1e143c6b915b	009a9e70	Wwise::Audio_InitObjectDefaults	79.7	64
+matched/009a9eb0_Wwise_FUN_009a9eb0.cpp	3c6172a7d188	009a9eb0	Wwise_FUN_009a9eb0	100.0	190
 matched/009a9f70_Wwise_Obj_ResetOwnedBuffer.cpp	03a7e55c0697	009a9f70	Wwise::Obj_ResetOwnedBuffer	100.0	123
 matched/009a9ff0_Audio_ResetSourceState.cpp	3556d22e0ca8	009a9ff0	Wwise::Audio_ResetSourceState	100.0	135
 matched/009aa160_Wwise_Class_RemoveEntryByKey.cpp	226e6c7aee01	009aa160	Wwise::Class_RemoveEntryByKey	100.0	121
@@ -47044,6 +47058,7 @@ matched/009afac0_Wwise_FUN_009afac0.cpp	87d638692ab4	009afac0	Wwise_FUN_009afac0
 matched/009afaf0_Wwise_FUN_009afaf0.cpp	3a8b03ce719c	009afaf0	Wwise_FUN_009afaf0	100.0	45
 matched/009afb20_Wwise_FUN_009afb20.cpp	8f84e327764b	009afb20	Wwise_FUN_009afb20	100.0	46
 matched/009afbd0_Wwise_List_RemoveMatchingNodes.cpp	ee9b352e9193	009afbd0	Wwise::List_RemoveMatchingNodes	29.3	150
+matched/009afc70_Audio_DispatchEventById.cpp	8ade7bcba6f2	009afc70	Wwise::Audio_DispatchEventById	32.4	201
 matched/009afd40_Dispatch_VirtualByType.cpp	4c726faf89ae	009afd40	Wwise::Dispatch_VirtualByType	100.0	175
 matched/009afdf0_Wwise_Iter_ProcessListEntries.cpp	3fef2e8da5c8	009afdf0	Wwise::Iter_ProcessListEntries	24.0	170
 matched/009afea0_Pool_LookupOrAllocSlot.cpp	538486f4054b	009afea0	Wwise::Pool_LookupOrAllocSlot	100.0	124
@@ -47216,6 +47231,7 @@ matched/009b3f50_Wwise_FUN_009b3f50.cpp	e1d33bd09e2d	009b3f50	Wwise_FUN_009b3f50
 matched/009b3f70_Wwise_FUN_009b3f70.cpp	e39490c89ed0	009b3f70	Wwise_FUN_009b3f70	100.0	59
 matched/009b3fb0_Wwise_FUN_009b3fb0.cpp	dcc46605a99a	009b3fb0	Wwise_FUN_009b3fb0	100.0	24
 matched/009b3fd0_Wwise_FUN_009b3fd0.cpp	7901d0414d6a	009b3fd0	Wwise_FUN_009b3fd0	100.0	168
+matched/009b4080_Stream_ParseTaggedRecord.cpp	ed25ed2fd95a	009b4080	Wwise::Stream_ParseTaggedRecord	100.0	201
 matched/009b4150_Wwise_FUN_009b4150.cpp	7d341c710737	009b4150	Wwise_FUN_009b4150	100.0	127
 matched/009b41e0_Wwise_FUN_009b41e0.cpp	eb74dbc65124	009b41e0	Wwise_FUN_009b41e0	100.0	9
 matched/009b41f0_Vector_PushElem12.cpp	d8b0037c1a95	009b41f0	Wwise::Vector_PushElem12	100.0	68
@@ -47223,6 +47239,8 @@ matched/009b4240_Pool24_Grow.cpp	c46679b8927f	009b4240	Wwise::Pool24_Grow	100.0	
 matched/009b4280_Wwise_FUN_009b4280.cpp	ce1d29d75641	009b4280	Wwise_FUN_009b4280	63.3	90
 matched/009b42e0_Wwise_FUN_009b42e0.cpp	59b98c905268	009b42e0	Wwise_FUN_009b42e0	100.0	26
 matched/009b4300_Wwise_Table_FindKeyWithFlag.cpp	e5acb18ed5bc	009b4300	Wwise::Table_FindKeyWithFlag	100.0	60
+matched/009b4340_Audio_ComputeTotalDelay.cpp	dc5f1b1f176c	009b4340	Wwise::Audio_ComputeTotalDelay	100.0	185
+matched/009b4400_Wwise_Node_ComputeTotalWeight.cpp	7251a36afb08	009b4400	Wwise::Node_ComputeTotalWeight	100.0	185
 matched/009b44c0_Wwise_FUN_009b44c0.cpp	a6eb49a32dcd	009b44c0	Wwise_FUN_009b44c0	100.0	85
 matched/009b4520_Wwise_Array_RemoveChildPair.cpp	4275fba89365	009b4520	Wwise::Array_RemoveChildPair	100.0	77
 matched/009b4570_Audio_SetNodeVolumeParamById.cpp	c8c091e50a56	009b4570	Wwise::Audio_SetNodeVolumeParamById	100.0	80
@@ -47264,6 +47282,7 @@ matched/009b57b0_Wwise_FUN_009b57b0.cpp	1c1a0484903e	009b57b0	Wwise_FUN_009b57b0
 matched/009b5a20_Wwise_Audio_PoolDestroyEntriesB.cpp	e972624288f1	009b5a20	Wwise::Audio_PoolDestroyEntriesB	100.0	106
 matched/009b5a90_HashMap_FindOrCreate.cpp	c89bceecb388	009b5a90	Wwise::HashMap_FindOrCreate	100.0	64
 matched/009b5b60_Wwise_Audio_FindOrCreateNodeAndNotify.cpp	5e592d14340b	009b5b60	Wwise::Audio_FindOrCreateNodeAndNotify	100.0	133
+matched/009b5bf0_Callbacks_DispatchPendingByType.cpp	2529ab64703e	009b5bf0	Wwise::Callbacks_DispatchPendingByType	10.9	201
 matched/009b5cc0_Wwise_Obj_DtorWithOptionalFree.cpp	05ddf7f4bb3e	009b5cc0	Wwise::Obj_DtorWithOptionalFree	100.0	35
 matched/009b5db0_Wwise_FUN_009b5db0.cpp	65098eb1e3f9	009b5db0	Wwise_FUN_009b5db0	100.0	168
 matched/009b5e60_State_ResetTwoAndDispatch.cpp	4396b72f7564	009b5e60	Wwise::State_ResetTwoAndDispatch	100.0	19
@@ -47379,6 +47398,7 @@ matched/009b82a0_Wwise_Vec4_FindOrAppendPair.cpp	a75d1d9f7079	009b82a0	Wwise::Ve
 matched/009b8320_Array8_RemoveByKey.cpp	5764a5b5dcde	009b8320	Wwise::Array8_RemoveByKey	100.0	72
 matched/009b8370_Wwise_Buffer_FreeAndReset.cpp	5548540766ef	009b8370	Wwise::Buffer_FreeAndReset	100.0	55
 matched/009b83b0_Wwise_PairList_InsertOrUpdateB.cpp	ccd0f9ef541e	009b83b0	Wwise::PairList_InsertOrUpdateB	33.6	122
+matched/009b8650_Obj_UpdatePairOffsetB.cpp	ec2e4ab0d93d	009b8650	Wwise::Obj_UpdatePairOffsetB	21.1	194
 matched/009b8720_Wwise_Obj_SetPriorityWithDelta.cpp	b2b91bdcc64d	009b8720	Wwise::Obj_SetPriorityWithDelta	100.0	105
 matched/009b8790_Wwise_FUN_009b8790.cpp	f1efc1b5517c	009b8790	Wwise_FUN_009b8790	100.0	151
 matched/009b8b70_Wwise_FUN_009b8b70.cpp	e176aa23102d	009b8b70	Wwise_FUN_009b8b70	84.3	70
@@ -47390,11 +47410,13 @@ matched/009b91c0_Wwise_FUN_009b91c0.cpp	43b6a4a2df9c	009b91c0	Wwise_FUN_009b91c0
 matched/009b91e0_Wwise_FUN_009b91e0.cpp	566608aa3099	009b91e0	Wwise_FUN_009b91e0	100.0	7
 matched/009b91f0_Wwise_FUN_009b91f0.cpp	d493c1d9f5f3	009b91f0	Wwise_FUN_009b91f0	100.0	35
 matched/009b9220_Wwise_Struct_ReleaseFourHandles.cpp	883d9b989adc	009b9220	Wwise::Struct_ReleaseFourHandles	100.0	125
+matched/009b92a0_Node_SetChannelsEnabled.cpp	268c20396e41	009b92a0	Wwise::Node_SetChannelsEnabled	100.0	201
 matched/009b9370_Wwise_Mode_MapStateToValue.cpp	8022cba12cc4	009b9370	Wwise::Mode_MapStateToValue	100.0	119
 matched/009b9a40_Wwise_State_ClearCurrentReleaseOld.cpp	dde0891180f4	009b9a40	Wwise::State_ClearCurrentReleaseOld	100.0	77
 matched/009b9a90_Wwise_Dispatch_CheckFlagAndForwardVf70.cpp	348a530dd3c5	009b9a90	Wwise::Dispatch_CheckFlagAndForwardVf70	100.0	89
 matched/009b9af0_Wwise_Bank_SetEditable.cpp	38a44cb8311c	009b9af0	Wwise::Bank_SetEditable	100.0	75
 matched/009b9b40_Wwise_Obj_SetFlag20AndNotify.cpp	796f7d6917fa	009b9b40	Wwise::Obj_SetFlag20AndNotify	100.0	100
+matched/009b9bb0_FX_BypassPrerendered.cpp	5e6ebf8df251	009b9bb0	Wwise::FX_BypassPrerendered	100.0	189
 matched/009b9c70_Wwise_Fx_ForwardBypassFromFlag.cpp	1d69832307e1	009b9c70	Wwise::Fx_ForwardBypassFromFlag	100.0	32
 matched/009b9c90_Wwise_Obj_SetOwnerAndNotify.cpp	cf51e3162d67	009b9c90	Wwise::Obj_SetOwnerAndNotify	100.0	102
 matched/009b9d00_Wwise_Obj_ClearOwnerAndNotify.cpp	40286f7f773c	009b9d00	Wwise::Obj_ClearOwnerAndNotify	100.0	48
@@ -47530,6 +47552,7 @@ matched/009bc170_Wwise_FUN_009bc170.cpp	36cfa0a8d1cb	009bc170	Wwise_FUN_009bc170
 matched/009bc180_Wwise_Obj_UpdateRandomSumAndNotify.cpp	97162544a21a	009bc180	Wwise::Obj_UpdateRandomSumAndNotify	100.0	102
 matched/009bc350_Wwise_Player_ResetVolumeAndStop.cpp	a29f072b0ccf	009bc350	Wwise::Player_ResetVolumeAndStop	100.0	140
 matched/009bc3e0_Wwise_Obj_ClearPendingFlag.cpp	69549363cae6	009bc3e0	Wwise::Obj_ClearPendingFlag	100.0	118
+matched/009bc850_Wwise_Mix_ComputeVolumeDb.cpp	d861661e0085	009bc850	Wwise::Mix_ComputeVolumeDb	100.0	195
 matched/009bc920_Wwise_Obj_ClearFlagAndNotify.cpp	a0a2c736c720	009bc920	Wwise::Obj_ClearFlagAndNotify	100.0	77
 matched/009bc970_Wwise_Obj_LockedResetCurrentEntry.cpp	f537866b9504	009bc970	Wwise::Obj_LockedResetCurrentEntry	39.2	143
 matched/009bcc70_Obj_GetSumUnderLock.cpp	6d5486566553	009bcc70	Wwise::Obj_GetSumUnderLock	100.0	39
@@ -47538,6 +47561,7 @@ matched/009bd210_Wwise_FUN_009bd210.cpp	bee78c4855f8	009bd210	Wwise_FUN_009bd210
 matched/009bd260_Wwise_Buffer_FreeAndClear.cpp	8b220cc91982	009bd260	Wwise::Buffer_FreeAndClear	100.0	55
 matched/009bd2a0_Wwise_FUN_009bd2a0.cpp	d496670e420a	009bd2a0	Wwise_FUN_009bd2a0	100.0	53
 matched/009bd2e0_Wwise_FUN_009bd2e0.cpp	37a969fa2f6b	009bd2e0	Wwise_FUN_009bd2e0	100.0	41
+matched/009bd630_Class_ApplyStateTransition.cpp	3c68e84d2133	009bd630	Wwise::Class_ApplyStateTransition	100.0	184
 matched/009bd970_Wwise_Audio_ApplyParamUpdate.cpp	dd92f0a1c31f	009bd970	Wwise::Audio_ApplyParamUpdate	100.0	152
 matched/009bda10_Wwise_Vec_CompactFlaggedItems.cpp	c67bd133f210	009bda10	Wwise::Vec_CompactFlaggedItems	100.0	91
 matched/009bda70_Wwise_Obj_UpdateStateAndCopy.cpp	731f121c9a4c	009bda70	Wwise::Obj_UpdateStateAndCopy	100.0	123
@@ -48166,6 +48190,7 @@ matched/009ca060_Wwise_Pool_FreeAllBlocks.cpp	62f27101fa17	009ca060	Wwise::Pool_
 matched/009ca0d0_Pool_ReleaseBuffer.cpp	511ef1eda716	009ca0d0	Wwise::Pool_ReleaseBuffer	100.0	56
 matched/009ca3a0_Wwise_Pool_RemoveFinished.cpp	b72b0b71c441	009ca3a0	Wwise::Pool_RemoveFinished	100.0	118
 matched/009ca420_Wwise_Registry_FindOrCreate.cpp	3ff347da7969	009ca420	Wwise::Registry_FindOrCreate	35.4	127
+matched/009ca5f0_Wwise_Obj_ResolveAndDispatchNode.cpp	00aa07eb85e6	009ca5f0	Wwise::Obj_ResolveAndDispatchNode	100.0	187
 matched/009caf50_Wwise_Audio_UpdateAndFinish.cpp	6e791272eb04	009caf50	Wwise::Audio_UpdateAndFinish	100.0	101
 matched/009cafc0_Wwise_Stub_ReturnOne_9cafc0.cpp	c729501e329d	009cafc0	Wwise::Stub_ReturnOne_9cafc0	100.0	6
 matched/009cafd0_Wwise_FUN_009cafd0.cpp	e8069fa0befe	009cafd0	Wwise_FUN_009cafd0	100.0	13
@@ -48177,7 +48202,9 @@ matched/009cb020_Wwise_FUN_009cb020.cpp	61e0f233f484	009cb020	Wwise_FUN_009cb020
 matched/009cb030_Wwise_FUN_009cb030.cpp	213b25f7d598	009cb030	Wwise_FUN_009cb030	100.0	22
 matched/009cb050_Wwise_FUN_009cb050.cpp	b79b6880ab9b	009cb050	Wwise_FUN_009cb050	100.0	22
 matched/009cb070_Wwise_FUN_009cb070.cpp	9a3920317bbc	009cb070	Wwise_FUN_009cb070	100.0	12
+matched/009cb0a0_Vec_ReserveItems12.cpp	02c34c13ebc7	009cb0a0	Wwise::Vec_ReserveItems12	100.0	183
 matched/009cb160_Wwise_FUN_009cb160.cpp	81832ce94fb2	009cb160	Wwise_FUN_009cb160	100.0	12
+matched/009cb190_Vec12_Grow.cpp	0868301cbb7f	009cb190	Wwise::Vec12_Grow	100.0	183
 matched/009cb250_Wwise_FUN_009cb250.cpp	6c41982d0066	009cb250	Wwise_FUN_009cb250	100.0	6
 matched/009cb260_Wwise_FUN_009cb260.cpp	3341042c9d6a	009cb260	Wwise_FUN_009cb260	100.0	3
 matched/009cb270_Wwise_FUN_009cb270.cpp	ce263a16d1ef	009cb270	Wwise_FUN_009cb270	100.0	6
@@ -48226,7 +48253,10 @@ matched/009cc670_Wwise_FUN_009cc670.cpp	802a788f62d9	009cc670	Wwise_FUN_009cc670
 matched/009cc680_Wwise_FUN_009cc680.cpp	d676ef9ec611	009cc680	Wwise_FUN_009cc680	100.0	4
 matched/009cc690_Wwise_FUN_009cc690.cpp	54adc01b523a	009cc690	Wwise_FUN_009cc690	100.0	10
 matched/009cc6a0_Wwise_FUN_009cc6a0.cpp	e02659887da8	009cc6a0	Wwise_FUN_009cc6a0	100.0	4
+matched/009cc6b0_Wwise_Obj_ResetDefaults.cpp	9a89859efacd	009cc6b0	Wwise::Obj_ResetDefaults	100.0	191
 matched/009cc8c0_Wwise_Obj_ReleaseChannelSlots.cpp	f94bf7a9b445	009cc8c0	Wwise::Obj_ReleaseChannelSlots	100.0	113
+matched/009cca20_Obj_ReleaseSlotsAndSetState.cpp	899a6514c8be	009cca20	Wwise::Obj_ReleaseSlotsAndSetState	100.0	198
+matched/009ccaf0_Obj_ProcessSequenceSlots.cpp	af0591e30c09	009ccaf0	Wwise::Obj_ProcessSequenceSlots	100.0	194
 matched/009ccbc0_Wwise_Class_SetStateFlagAndDispatch.cpp	9ae6a79d57ce	009ccbc0	Wwise::Class_SetStateFlagAndDispatch	100.0	71
 matched/009ccc70_Wwise_FUN_009ccc70.cpp	23a7a5a5824d	009ccc70	Wwise_FUN_009ccc70	100.0	8
 matched/009ccc80_Wwise_FUN_009ccc80.cpp	03465b017313	009ccc80	Wwise_FUN_009ccc80	100.0	8
@@ -48251,6 +48281,7 @@ matched/009ce5a0_Wwise_Obj_ReadWordFromCallback.cpp	8b61e7d53a66	009ce5a0	Wwise:
 matched/009ce630_Wwise_FUN_009ce630.cpp	23828e24486e	009ce630	Wwise_FUN_009ce630	100.0	15
 matched/009ce640_Wwise_FUN_009ce640.cpp	a049a1cb49e9	009ce640	Wwise_FUN_009ce640	100.0	15
 matched/009ce730_Wwise_Grid_ZeroCells.cpp	e2622a4798a1	009ce730	Wwise::Grid_ZeroCells	100.0	73
+matched/009ce780_Wwise_AkStream_InitAndAllocBuffer.cpp	36927852283c	009ce780	Wwise::AkStream_InitAndAllocBuffer	100.0	205
 matched/009ce850_Wwise_FUN_009ce850.cpp	03d040f187cd	009ce850	Wwise_FUN_009ce850	100.0	5
 matched/009ce860_Wwise_FUN_009ce860.cpp	1f447e48a9c6	009ce860	Wwise_FUN_009ce860	100.0	59
 matched/009ce8a0_Wwise_Audio_InitGainFromDefaults.cpp	f02c0346769f	009ce8a0	Wwise::Audio_InitGainFromDefaults	100.0	112
@@ -48265,6 +48296,7 @@ matched/009cea70_Wwise_FUN_009cea70.cpp	89fb3fa53882	009cea70	Wwise_FUN_009cea70
 matched/009ceaa0_Wwise_FUN_009ceaa0.cpp	528382e7b20a	009ceaa0	Wwise_FUN_009ceaa0	100.0	53
 matched/009ceae0_Perf_AccumulateTimer.cpp	c869901b6ee0	009ceae0	Wwise::Perf_AccumulateTimer	100.0	79
 matched/009ceb30_Registry_DecrementByKey.cpp	ec3aa2fe6813	009ceb30	Wwise::Registry_DecrementByKey	100.0	37
+matched/009ceb60_Audio_TeardownVoice.cpp	d383cef969ec	009ceb60	Wwise::Audio_TeardownVoice	100.0	189
 matched/009cec20_Wwise_FUN_009cec20.cpp	189cb04337d9	009cec20	Wwise_FUN_009cec20	100.0	73
 matched/009cec70_Wwise_Pool_AllocNodeFreeList.cpp	b208dd3744c2	009cec70	Wwise::Pool_AllocNodeFreeList	64.7	116
 matched/009cecf0_Wwise_FUN_009cecf0.cpp	09f9ec2ff555	009cecf0	Wwise_FUN_009cecf0	100.0	64
@@ -48273,6 +48305,7 @@ matched/009ced80_Map_FindOrAllocNode_009ced80.cpp	92abcf76e366	009ced80	Wwise::M
 matched/009cf320_Wwise_FUN_009cf320.cpp	8cd35956c339	009cf320	Wwise_FUN_009cf320	100.0	45
 matched/009cf350_Wwise_FUN_009cf350.cpp	934556fcceaf	009cf350	Wwise_FUN_009cf350	100.0	64
 matched/009cf390_Wwise_Curve_ComputeSegmentDeltas.cpp	df7d366b7d12	009cf390	Wwise::Curve_ComputeSegmentDeltas	100.0	121
+matched/009cf410_Filter_ComputeButterworthCoeffs.cpp	249a4aced40b	009cf410	Wwise::Filter_ComputeButterworthCoeffs	100.0	182
 matched/009cf4d0_Ctor_ZeroRecordB.cpp	97d22e0583ab	009cf4d0	Wwise::Ctor_ZeroRecordB	100.0	20
 matched/009cf4f0_Wwise_Stub_NoOpC.cpp	fe702437ac77	009cf4f0	Wwise::Stub_NoOpC	100.0	1
 matched/009cf500_Wwise_Map_FieldValueToCode.cpp	eeb1f50d6dc0	009cf500	Wwise::Map_FieldValueToCode	100.0	85
@@ -48514,7 +48547,10 @@ matched/009d9780_Wwise_FUN_009d9780.cpp	bd55c8bbbfca	009d9780	Wwise_FUN_009d9780
 matched/009d97b0_Wwise_FUN_009d97b0.cpp	f731d78b307b	009d97b0	Wwise_FUN_009d97b0	100.0	20
 matched/009d97d0_Wwise_FUN_009d97d0.cpp	da2982c5532b	009d97d0	Wwise_FUN_009d97d0	100.0	11
 matched/009d97e0_Wwise_StreamMgr_SetInstance.cpp	03adcd817ea3	009d97e0	Wwise::StreamMgr_SetInstance	100.0	42
+matched/009d9810_Wwise_FUN_009d9810.cpp	d4671dc91603	009d9810	Wwise_FUN_009d9810	100.0	205
+matched/009d98e0_Wwise_FUN_009d98e0.cpp	ad3cc89b8d64	009d98e0	Wwise_FUN_009d98e0	100.0	189
 matched/009d99a0_Wwise_FUN_009d99a0.cpp	2066652cfd98	009d99a0	Wwise_FUN_009d99a0	100.0	65
+matched/009d9ae0_Wwise_Audio_PostEventChecked.cpp	29fdb1e1aa65	009d9ae0	Wwise::Audio_PostEventChecked	100.0	212
 matched/009d9c30_Wwise_FUN_009d9c30.cpp	867acd1ef2f8	009d9c30	Wwise_FUN_009d9c30	100.0	15
 matched/009d9c40_Wwise_FUN_009d9c40.cpp	748614c0a487	009d9c40	Wwise_FUN_009d9c40	100.0	35
 matched/009d9c70_Wwise_FUN_009d9c70.cpp	a5b694ddb9a3	009d9c70	Wwise_FUN_009d9c70	100.0	59
@@ -48628,6 +48664,7 @@ matched/009db380_Wwise_Obj_GetLockedEndOffset.cpp	b589278f6ae1	009db380	Wwise::O
 matched/009db510_Wwise_FUN_009db510.cpp	f251bae0864a	009db510	Wwise_FUN_009db510	100.0	3
 matched/009db520_Class_GetPlaybackRemainingSeconds.cpp	3ef76df22277	009db520	Wwise::Class_GetPlaybackRemainingSeconds	100.0	65
 matched/009db570_Wwise_FUN_009db570.cpp	a34e2012b22a	009db570	Wwise_FUN_009db570	100.0	59
+matched/009db5b0_Sound_SetStateBits.cpp	961783854346	009db5b0	Wwise::Sound_SetStateBits	100.0	197
 matched/009db830_Wwise_Obj_FreeBufferCloseHandle.cpp	f89c4318262a	009db830	Wwise::Obj_FreeBufferCloseHandle	100.0	70
 matched/009db880_Obj_CopyStateOut.cpp	46188c3886a4	009db880	Wwise::Obj_CopyStateOut	100.0	39
 matched/009db8b0_Wwise_FUN_009db8b0.cpp	624dad743c49	009db8b0	Wwise_FUN_009db8b0	100.0	51
@@ -48644,6 +48681,7 @@ matched/009dbb80_Counter_IncrementSignal.cpp	45dceae58277	009dbb80	Wwise::Counte
 matched/009dbbc0_Event_DecrementAndReset.cpp	2d9e0503b685	009dbbc0	Wwise::Event_DecrementAndReset	100.0	39
 matched/009dbbf0_Table_GetAt94.cpp	1acefb8168b0	009dbbf0	Wwise_FUN_009dbbf0	100.0	16
 matched/009dbc00_Wwise_w_InitializeCriticalSection.cpp	5ca67c917262	009dbc00	Wwise::w_InitializeCriticalSection	100.0	54
+matched/009dbcc0_Wwise_FUN_009dbcc0.cpp	2490b698a8d5	009dbcc0	Wwise_FUN_009dbcc0	100.0	193
 matched/009dc0a0_Wwise_Wx_Fn.cpp	812061af55c2	009dc0a0	Wwise_FUN_009dc0a0	100.0	48
 matched/009dc0d0_Stream_GetPositionLocked.cpp	1b412e220bf0	009dc0d0	Wwise::Stream_GetPositionLocked	100.0	149
 matched/009dc170_Wwise_Obj_InitWithCriticalSection.cpp	d012a90bacff	009dc170	Wwise::Obj_InitWithCriticalSection	22.5	131
@@ -48826,6 +48864,7 @@ matched/009f5480_Wwise_FUN_009f5480.cpp	79d2363a575b	009f5480	Wwise_FUN_009f5480
 matched/009f5600_Wwise_FUN_009f5600.cpp	1aefa83c35f3	009f5600	Wwise_FUN_009f5600	100.0	11
 matched/009f5610_Wwise_FUN_009f5610.cpp	973abde91f02	009f5610	Wwise_FUN_009f5610	100.0	40
 matched/009f5640_Wwise_FUN_009f5640.cpp	a58f6d39fbb5	009f5640	Wwise_FUN_009f5640	100.0	26
+matched/009f5d00_Wwise_Vec_ScaleFloats.cpp	63517b7e316b	009f5d00	Wwise::Vec_ScaleFloats	100.0	195
 matched/009f6040_Wwise_Obj_ReleaseChildAndVtable.cpp	0d7205f1b87e	009f6040	Wwise::Obj_ReleaseChildAndVtable	100.0	54
 matched/009f6300_Wwise_FUN_009f6300.cpp	5d51c964e01b	009f6300	Wwise_FUN_009f6300	100.0	26
 matched/009f6320_Wwise_FUN_009f6320.cpp	1c77af835e49	009f6320	Wwise_FUN_009f6320	100.0	44
@@ -48957,6 +48996,7 @@ matched/00a112c0_Wwise_FUN_00a112c0.cpp	922cd78f0cb8	00a112c0	Wwise_FUN_00a112c0
 matched/00a11340_Wwise_FUN_00a11340.cpp	48bbe7e03f1d	00a11340	Wwise_FUN_00a11340	100.0	7
 matched/00a11350_Wwise_FUN_00a11350.cpp	08aba9dd1f74	00a11350	Wwise_FUN_00a11350	100.0	11
 matched/00a11360_Wwise_FUN_00a11360.cpp	2aa14b87de14	00a11360	Wwise_FUN_00a11360	100.0	26
+matched/00a11380_Vec_ScaleRows.cpp	a34978e38fc0	00a11380	Wwise::Vec_ScaleRows	100.0	184
 matched/00a12260_Audio_ReleaseBuffers.cpp	f19a7d7794da	00a12260	Wwise::Audio_ReleaseBuffers	100.0	133
 matched/00a122f0_Wwise_FUN_00a122f0.cpp	9fac4df9ce08	00a122f0	Wwise_FUN_00a122f0	100.0	178
 matched/00a124c0_Wwise_FUN_00a124c0.cpp	e7720f6b56b2	00a124c0	Wwise_FUN_00a124c0	100.0	26
