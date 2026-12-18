@@ -46604,6 +46604,7 @@ matched/009a57a0_Wwise_Pool_DestroyWithMemoryMgr.cpp	fb115ab8e25b	009a57a0	Wwise
 matched/009a5810_Audio_DestroyStreamPools.cpp	7c869f304316	009a5810	Wwise::Audio_DestroyStreamPools	100.0	216
 matched/009a5a20_Audio_PlayEvent.cpp	a6dcacdba450	009a5a20	Wwise::Audio_PlayEvent	12.1	388
 matched/009a5bb0_Audio_LockedQuery.cpp	88dff1e3df67	009a5bb0	Wwise::Audio_LockedQuery	97.6	288
+matched/009a5cd0_Wwise_Audio_RegisterOrUpdateNode.cpp	4aa0c485f86a	009a5cd0	Wwise::Audio_RegisterOrUpdateNode	100.0	729
 matched/009a5fb0_Wwise_Class_ResetDefaults.cpp	eaf8d98d2ab2	009a5fb0	Wwise::Class_ResetDefaults	100.0	32
 matched/009a5fd0_Wwise_FUN_009a5fd0.cpp	929bfe6def74	009a5fd0	Wwise_FUN_009a5fd0	100.0	1
 matched/009a5fe0_Interp_CreateTables.cpp	fa2cd2f04ab8	009a5fe0	Wwise::Interp_CreateTables	100.0	665
@@ -46978,6 +46979,7 @@ matched/009ad310_Wwise_Vec_AllocNextSlot8.cpp	eadb201e737d	009ad310	Wwise::Vec_A
 matched/009ad350_Wwise_Vec_GrowSlots8.cpp	0e0447961a8f	009ad350	Wwise::Vec_GrowSlots8	100.0	141
 matched/009ad3e0_Wwise_Map_FindOrInsertPair.cpp	254b57e6f6db	009ad3e0	Wwise::Map_FindOrInsertPair	100.0	74
 matched/009ad430_Wwise_Pool_FreeAllChunks.cpp	ef77fcd6beed	009ad430	Wwise::Pool_FreeAllChunks	19.8	82
+matched/009ad700_Wwise_FUN_009ad700.cpp	e34d46a91c5c	009ad700	Wwise_FUN_009ad700	100.0	742
 matched/009ad9f0_Obj_ReleaseAllChunksAndBuffers.cpp	74ec20333753	009ad9f0	Wwise::Obj_ReleaseAllChunksAndBuffers	100.0	124
 matched/009adc50_Wwise_AK_FreeNodesAndBuffer.cpp	b82d2f7093ad	009adc50	Wwise::AK_FreeNodesAndBuffer	100.0	106
 matched/009adcc0_Wwise_FUN_009adcc0.cpp	ed7493fe5ee3	009adcc0	Wwise_FUN_009adcc0	100.0	103
@@ -47664,6 +47666,7 @@ matched/009be600_Queue_DrainPending.cpp	d3f3d423de55	009be600	Wwise::Queue_Drain
 matched/009be810_Wwise_Voice_CreateInstanceLocked.cpp	b999df0b466c	009be810	Wwise::Voice_CreateInstanceLocked	100.0	565
 matched/009bea50_Wwise_Voice_CreateChildLocked.cpp	0163f1176e41	009bea50	Wwise::Voice_CreateChildLocked	100.0	448
 matched/009bec10_Wwise_Sound_ResetAndReleaseLocked.cpp	18fa6b377ce7	009bec10	Wwise::Sound_ResetAndReleaseLocked	35.0	103
+matched/009bec80_Wwise_Voice_CreateAndStartFromHash.cpp	0ac2aaf4bd17	009bec80	Wwise::Voice_CreateAndStartFromHash	100.0	716
 matched/009bf100_Queue_PushStateEvent.cpp	de2dd49b48d8	009bf100	Wwise::Queue_PushStateEvent	79.0	286
 matched/009bf220_Wwise_Dtor_VoiceCreateAndStartDelete.cpp	183db6806251	009bf220	Wwise::Dtor_VoiceCreateAndStartDelete	100.0	35
 matched/009bf250_Wwise_FUN_009bf250.cpp	a0afaff18d07	009bf250	Wwise_FUN_009bf250	100.0	32
