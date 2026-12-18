@@ -45430,6 +45430,7 @@ matched/0098ceb0_AK_SoundEngine_PostEvent.cpp	b987b2bfab3e	0098ceb0	AK::SoundEng
 matched/0098d240_Wwise_FUN_0098d240.cpp	0cfb53a45c9d	0098d240	Wwise_FUN_0098d240	36.8	152
 matched/0098d2e0_Wwise_Pool_FreeAll.cpp	001297cdc3d1	0098d2e0	Wwise::Pool_FreeAll	100.0	108
 matched/0098d350_Wwise_FUN_0098d350.cpp	5d1966884633	0098d350	Wwise_FUN_0098d350	100.0	10
+matched/0098d360_Term.cpp	f53df24c2cb4	0098d360	AK::SoundEngine::Term	100.0	694
 matched/0098d620_SetSwitch.cpp	f9cdc9964177	0098d620	AK::SoundEngine::SetSwitch	100.0	149
 matched/0098d6c0_SetState.cpp	2e551d566773	0098d6c0	AK::SoundEngine::SetState	100.0	146
 matched/0098d760_AK_SoundEngine_PostEvent.cpp	01b393889668	0098d760	AK::SoundEngine::PostEvent	100.0	30
@@ -48373,6 +48374,7 @@ matched/009ccf70_Wwise_Obj_GetCurrentEntryField.cpp	2f7eca0ee05b	009ccf70	Wwise:
 matched/009ccf90_Wwise_Obj_CallSlot28OnPair.cpp	8dedd755df88	009ccf90	Wwise::Obj_CallSlot28OnPair	100.0	76
 matched/009ccfe0_Obj_UpdateIfActive.cpp	48ea1c77668e	009ccfe0	Wwise::Obj_UpdateIfActive	100.0	39
 matched/009cd030_Wwise_Audio_FlushPendingChunks.cpp	337c044b165a	009cd030	Wwise::Audio_FlushPendingChunks	100.0	275
+matched/009cd150_Wwise_Sound_CreatePlaybackNodes.cpp	38576d4296f6	009cd150	Wwise::Sound_CreatePlaybackNodes	100.0	667
 matched/009cd3f0_Wwise_Dtor_ScalarDeleting.cpp	f883cedd0c01	009cd3f0	Wwise::Dtor_ScalarDeleting	100.0	41
 matched/009cd420_Wwise_Obj_DeletingDestructorC.cpp	c87a3f6fb0da	009cd420	Wwise::Obj_DeletingDestructorC	100.0	41
 matched/009cd450_Wwise_FUN_009cd450.cpp	6f285845756e	009cd450	Wwise_FUN_009cd450	100.0	33
@@ -48607,6 +48609,7 @@ matched/009d6400_Audio_ReadBlockInfo.cpp	96d9e423e384	009d6400	Wwise::Audio_Read
 matched/009d6560_Wwise_FUN_009d6560.cpp	a5e37e72970b	009d6560	Wwise_FUN_009d6560	100.0	83
 matched/009d6660_Wwise_Stream_ReadPackedRecord.cpp	78c6ad12e1d7	009d6660	Wwise::Stream_ReadPackedRecord	100.0	375
 matched/009d67e0_Wwise_FUN_009d67e0.cpp	c0a0ee550c4c	009d67e0	Wwise_FUN_009d67e0	100.0	152
+matched/009d6880_Stream_AllocBufferCopy.cpp	bca949d6a7a9	009d6880	Wwise::Stream_AllocBufferCopy	100.0	746
 matched/009d6b70_Wwise_Buf_FreeViaMemMgr.cpp	73ba0dc383d3	009d6b70	Wwise::Buf_FreeViaMemMgr	100.0	41
 matched/009d6ba0_Wwise_FUN_009d6ba0.cpp	7110cb94c5c3	009d6ba0	Wwise_FUN_009d6ba0	100.0	128
 matched/009d6c20_Wwise_FUN_009d6c20.cpp	7a5e131724b2	009d6c20	Wwise_FUN_009d6c20	100.0	30
