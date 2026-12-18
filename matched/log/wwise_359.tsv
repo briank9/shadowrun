@@ -1,0 +1,3 @@
+00994c00	0.0	87	4	/O2 /Gy	COMPILER 1310, AkList2::RemoveItem branch order 64.4% skipped
+00995330	100.0	87	1	/O2 /Gy	COMPILER 1310, new file
+00996ca0	64.4	87	1	/O2 /Gy	COMPILER 1310, improved 43.7% -> 64.4%
