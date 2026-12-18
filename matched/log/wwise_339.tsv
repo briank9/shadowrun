@@ -1,0 +1,3 @@
+00994490	0.0	82	1	/O2 /Gy	skipped (AkList2::RemoveAll loop layout)
+00994d80	100.0	82	2	/O2 /Gy	matched
+00994ea0	100.0	82	2	/O2 /Gy	matched (unsigned char return)
