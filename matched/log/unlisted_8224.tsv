@@ -1,0 +1,3 @@
+009e3470	22.9	262	0	/O2 /Gy /arch:SSE	partial Wwise DCFilter::Process
+00bc53a0	28.5	263	0	/O2 /Gy /arch:SSE2	partial SSE2 cross+scale+add
+005fd3e0	100.0	264	0	/O2 /Gy	MATCH GetDebugColor switch
