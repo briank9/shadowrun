@@ -1,0 +1,20 @@
+005ca5b0	100.0	33	0		already matched
+005d9140	100.0	33	0		already matched
+005f2f49	0.0	33	0		Catch_All funclet not in matched/status.tsv
+005f316b	0.0	33	0		Catch_All funclet not in matched/status.tsv
+005f7fb0	100.0	33	0		already matched
+00609fd0	100.0	33	1	/O2 /Gy /arch:SSE2 /fp:fast	MATCH: /arch:SSE2 /fp:fast emits fld/fstp + xorps/movss
+0062f9b0	100.0	33	0		already matched
+00637510	100.0	33	0		already matched
+00639470	100.0	33	0		already matched
+00639da0	100.0	33	0		already matched
+00654540	100.0	33	0		already matched
+00656d30	100.0	33	0		already matched
+0066a3f0	69.7	33	3		33B exact; unsigned __int64 emits add/adc but push edx/mov edx order differs
+00671a00	100.0	33	0		already matched
+00674c80	4.7	33	2		original uses movq xmm0 for 8-byte copies
+00682d60	100.0	33	0		already matched
+0068b030	100.0	33	0		already matched
+006a4d80	100.0	33	0		already matched
+006a5410	100.0	33	0		already matched
+006a5440	100.0	33	0		already matched
