@@ -1,0 +1,2 @@
+009c08c0	46.1	180	2	/O2 /Gy	dual induction variable esi=ebp+8 in entry loop
+009ddbe0	76.7	180	5	/O2 /Gy	epilogue block ordering on pStream==0 vs success
