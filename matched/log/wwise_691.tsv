@@ -1,0 +1,2 @@
+0099b810	0.0	258	0	/O2 /Gy	LTCG custom reg calling convention (0x99a660 takes eax)
+009a4730	97.3	258	5	/O2 /Gy	skipped: pure ebx/ebp regalloc swap

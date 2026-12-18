@@ -1,0 +1,2 @@
+009c0480	55.2	260	3	/O2 /Gy	skipped: Elem24 loop anchor diff (+0x8 vs +0x14)
+009da6b0	71.5	260	5	/O2 /Gy	skipped: epilogue/regalloc diff (ebp/ebx swap + jump threading)
