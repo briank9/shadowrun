@@ -1,0 +1,2 @@
+009d7b40	8.3	360	3	/O2 /Gy /arch:SSE	MMX/SSE loop matches but reg alloc and tail epilogue differ
+009f5490	100.0	360	4	/O2 /Gy /arch:SSE	matched
