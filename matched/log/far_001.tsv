@@ -1,0 +1,1 @@
+0095bc00	21.3	143662	~45	default	improved from 17.15%: setRotatedDir ends with setAdd4(ret,ret), setMul reads br = b(3) into a const local, goal update via named float n = -Min(...) (keeps -0.0 subss); left: setMul b-component spills, slot order, frame 16 short

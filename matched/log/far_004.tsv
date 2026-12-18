@@ -1,0 +1,1 @@
+0092aa20	16.3	2400	28	default	improved from 15.9%: noalias on Sprites::Begin keeps temp iterators in regs (no reload); non-volatile owner + _ReadWriteBarrier after first cursor assign (packing back on, frame 0x230->0x200); cases pos-first stop tail merge. Remaining: frame 8 bytes, regalloc, SSE2 order, real size 9468

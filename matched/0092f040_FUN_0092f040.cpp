@@ -1,4 +1,4 @@
-// STATUS: 15.1% structure complete (2348 vs 2343 instructions, 86% equal ignoring stack offsets); frame 0x248 vs 0x220, ebx/edi swapped in the text block, float operand order in the detail block
+// STATUS: 17.7% (insn 71.3%) frame now 0x220 = original (one header pos reused via placement new); stack slot ORDER still differs from the original, ebx/edi zero-reg swap, SSE2 operand roles in pos math
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // HUDBuy item menu: header texts, up to eight item rows, then details of the selected item.
 #define _SECURE_SCL 0
@@ -243,27 +243,27 @@ void HUDBuy::DrawItems(Vec2 at, Labels* labels, Wallet* wallet, Slots* slots, in
             Args args;
             args.push_back(Arg());
             args[0].SetText(items[sel].name);
-            Vec2 pos = titleText.off * factor + origin;
+            new (&pos) Vec2(titleText.off * factor + origin);
             WS title = Text_ExpandTimeTokens(WS(game->c148.Text()), args, 0);
             TEXT(titleText.font, pos, title, titleText.color, 2);
         }
         {
-        Vec2 pos = t728.off * factor + origin;
+        new (&pos) Vec2(t728.off * factor + origin);
         LABEL(t728.font, pos, game->c144.Text(), t728.color, 0);
         }
         {
-        Vec2 pos = t6f8.off * factor + origin;
+        new (&pos) Vec2(t6f8.off * factor + origin);
         LABEL(t6f8.font, pos, game->c138.Text(), t6f8.color, 0);
         }
         {
-        Vec2 pos = t708.off * factor + origin;
+        new (&pos) Vec2(t708.off * factor + origin);
         if (b1)
             LABEL(t708.font, pos, game->c13c.Text(), colSel, 0);
         else
             LABEL(t708.font, pos, game->c13c.Text(), t708.color, 0);
         }
         {
-        Vec2 pos = t718.off * factor + origin;
+        new (&pos) Vec2(t718.off * factor + origin);
         if (b0)
             LABEL(t718.font, pos, game->c140.Text(), colSel, 1);
         else
@@ -385,8 +385,8 @@ void HUDBuy::DrawItems(Vec2 at, Labels* labels, Wallet* wallet, Slots* slots, in
         int used = slots->CountValid(items[sel].group);
         int total = slots->Capacity(items[sel].group);
         for (int k = 0; k < total; ++k) {
-            if (k < used) { DRAW_IT(slotUsed, pos, 1, 1); }
-            else { DRAW_IT(slotFree, pos, 1, 1); }
+            if (used <= k) { DRAW_IT(slotFree, pos, 1, 1); }
+            else { DRAW_IT(slotUsed, pos, 1, 1); }
         }
     }
 }

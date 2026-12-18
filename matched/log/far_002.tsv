@@ -1,0 +1,1 @@
+00a129d9	96.8	20	1	/O1 /Oy- /Gy /hotpatch	unchanged: dxerr (VC7.1-built lib) HRESULT->name switch; all code and table bytes equal, only 34 jump-table alignment pad bytes differ (VS2005 always 4-aligns jump tables, original does not); RTM compiler not installed here, not tried further

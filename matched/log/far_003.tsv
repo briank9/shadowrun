@@ -1,0 +1,1 @@
+00701f40	30.0	2400	14	default	improved from 15.3%: Lock/ReadLock ctors assign cs in body, named Block() result, Target* target declared in else branch, Quat fwd moved up; frame 0x1E8 vs 0x1F8, this kept in ebx (orig spills it); call-count hint 66 vs 82 was objdump stopping at the jump table (all 82 calls present)
