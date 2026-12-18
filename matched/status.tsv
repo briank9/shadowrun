@@ -45948,6 +45948,7 @@ matched/00998bd0_Wwise_AudioMem_ReleasePools.cpp	c6074caac109	00998bd0	Wwise::Au
 matched/00998cf0_Network_ProcessMessageList.cpp	10795a806139	00998cf0	Wwise::Network_ProcessMessageList	100.0	464
 matched/00998ec0_Wwise_Stream_ReadPairTable.cpp	df1b8c5010f5	00998ec0	Wwise::Stream_ReadPairTable	100.0	254
 matched/00998fc0_Bank_ParseChunkRecords.cpp	98b40de2f95e	00998fc0	Wwise::Bank_ParseChunkRecords	26.8	332
+matched/00999110_CAkBankMgr_ProcessGlobalSettingsChunk.cpp	8c07a3c27f50	00999110	Wwise::Math_PowCalc	100.0	940
 matched/009994c0_Str_SetOwnedWide.cpp	09b53fb621fd	009994c0	Wwise::Str_SetOwnedWide	89.9	178
 matched/00999580_Wwise_Pool_FreeAllBlocks.cpp	5ab50779ad49	00999580	Wwise::Pool_FreeAllBlocks	100.0	106
 matched/009995f0_Wwise_AkObject_ReleaseAndFree.cpp	b082fff9a469	009995f0	Wwise::AkObject_ReleaseAndFree	100.0	68
@@ -46597,6 +46598,7 @@ matched/009a4d20_Wwise_FUN_009a4d20.cpp	c0279e3aa25c	009a4d20	Wwise_FUN_009a4d20
 matched/009a4d60_Wwise_Pool_FreeAll2.cpp	3fa76b14d10b	009a4d60	Wwise::Pool_FreeAll2	100.0	106
 matched/009a4dd0_Wwise_List_FlushToFreeList.cpp	4858548c44a2	009a4dd0	Wwise::List_FlushToFreeList	100.0	36
 matched/009a4e00_Wwise_List_MoveAllToFreeListB.cpp	9487017a354f	009a4e00	Wwise::List_MoveAllToFreeListB	100.0	36
+matched/009a4e30_Unk_LockedCompute.cpp	1c7d25b95fab	009a4e30	Wwise::Unk_LockedCompute	98.7	891
 matched/009a51b0_Wwise_Audio_RemoveEntryByPair.cpp	79311515c7e7	009a51b0	Wwise::Audio_RemoveEntryByPair	100.0	172
 matched/009a53e0_Wwise_List_RemoveByIdLocked.cpp	ee88cbfac330	009a53e0	Wwise::List_RemoveByIdLocked	100.0	147
 matched/009a5480_Sound_RemoveEntriesByGameObject.cpp	00e7cdb486af	009a5480	Wwise::Sound_RemoveEntriesByGameObject	20.6	515
@@ -46974,6 +46976,7 @@ matched/009acbd0_Wwise_Array_NotifyEntries.cpp	559da2725555	009acbd0	Wwise::Arra
 matched/009acc20_Wwise_Array_CallVirtual70.cpp	df6d4c12d30d	009acc20	Wwise::Array_CallVirtual70	100.0	79
 matched/009acc70_Wwise_FUN_009acc70.cpp	bdbd2c4ced2f	009acc70	Wwise_FUN_009acc70	100.0	16
 matched/009acc80_Wwise_Queue_DrainVirtual.cpp	59d3ae77f1bc	009acc80	Wwise::Queue_DrainVirtual	90.6	64
+matched/009acd10_Pool_PickRandomActiveEntry.cpp	5bc490cec0a3	009acd10	Wwise::Pool_PickRandomActiveEntry	30.2	882
 matched/009ad090_Stream_ReadTypedObject.cpp	9b7b596e4fb8	009ad090	Wwise::Stream_ReadTypedObject	11.8	382
 matched/009ad270_Wwise_Registry_AddObjectById.cpp	fd51e9e95aef	009ad270	Wwise::Registry_AddObjectById	63.0	150
 matched/009ad310_Wwise_Vec_AllocNextSlot8.cpp	eadb201e737d	009ad310	Wwise::Vec_AllocNextSlot8	100.0	53
@@ -47476,6 +47479,7 @@ matched/009b8830_Wwise_FUN_009b8830.cpp	6f5cc3660dce	009b8830	Wwise_FUN_009b8830
 matched/009b8b70_Wwise_FUN_009b8b70.cpp	e176aa23102d	009b8b70	Wwise_FUN_009b8b70	84.3	70
 matched/009b8bc0_Wwise_Queue_PushPointer.cpp	795135d4e4c0	009b8bc0	Wwise::Queue_PushPointer	100.0	103
 matched/009b8dd0_Wwise_Dtor_ScalarDeleting.cpp	812c42dadd48	009b8dd0	Wwise::Dtor_ScalarDeleting	100.0	35
+matched/009b8e00_Transform_ApplyOffsets.cpp	90ff6eedb9ee	009b8e00	Wwise::Transform_ApplyOffsets	100.0	899
 matched/009b9190_Wwise_FUN_009b9190.cpp	1d026b9d9c10	009b9190	Wwise_FUN_009b9190	100.0	9
 matched/009b91a0_Wwise_FUN_009b91a0.cpp	510efbd24d45	009b91a0	Wwise_FUN_009b91a0	100.0	18
 matched/009b91c0_Wwise_FUN_009b91c0.cpp	43b6a4a2df9c	009b91c0	Wwise_FUN_009b91c0	100.0	24
@@ -47655,6 +47659,7 @@ matched/009bdd20_Wwise_Class_GetTotalLength.cpp	fcea4ed7ed70	009bdd20	Wwise::Cla
 matched/009bdd90_Player_SetFlag8AndStart.cpp	306a8e5528f2	009bdd90	Wwise::Player_SetFlag8AndStart	100.0	39
 matched/009bddc0_List_RemoveNode.cpp	3f688f98f60a	009bddc0	Wwise::List_RemoveNode	35.5	76
 matched/009bde10_Wwise_FUN_009bde10.cpp	177c601918eb	009bde10	Wwise_FUN_009bde10	100.0	11
+matched/009bde20_Wwise_Obj_DestroyWithCritSection.cpp	cb695f16890c	009bde20	Wwise::Obj_DestroyWithCritSection	100.0	780
 matched/009be210_Wwise_FUN_009be210.cpp	5f4a1cda1f04	009be210	Wwise_FUN_009be210	100.0	93
 matched/009be270_Wwise_Dtor_DestroyWithCritSectionDelete.cpp	1a0c6deb0136	009be270	Wwise::Dtor_DestroyWithCritSectionDelete	100.0	35
 matched/009be2a0_Wwise_FUN_009be2a0.cpp	0a81490e0df1	009be2a0	Wwise_FUN_009be2a0	100.0	7
@@ -49132,6 +49137,7 @@ matched/00a0efa0_Wwise_FUN_00a0efa0.cpp	842bfe1db66a	00a0efa0	Wwise_FUN_00a0efa0
 matched/00a0efc0_Wwise_FUN_00a0efc0.cpp	c0d95041ac7e	00a0efc0	Wwise_FUN_00a0efc0	100.0	58
 matched/00a0f000_Wwise_FUN_00a0f000.cpp	f7590c787003	00a0f000	Wwise_FUN_00a0f000	100.0	19
 matched/00a0f020_Wwise_FUN_00a0f020.cpp	eda64a137b02	00a0f020	Wwise_FUN_00a0f020	100.0	47
+matched/00a0f640_Wwise_FUN_00a0f640.cpp	bc5eb9d5637c	00a0f640	Wwise_FUN_00a0f640	6.9	879
 matched/00a107d0_Wwise_FUN_00a107d0.cpp	b7112aebf8da	00a107d0	Wwise_FUN_00a107d0	82.7	400
 matched/00a10b80_Wwise_FUN_00a10b80.cpp	6677b77769cf	00a10b80	Wwise_FUN_00a10b80	100.0	14
 matched/00a10b90_Wwise_FUN_00a10b90.cpp	9d869a9ffa93	00a10b90	Wwise_FUN_00a10b90	100.0	1
