@@ -1,0 +1,3 @@
+00563380	100.0	167	0	/O2 /Gy	MATCH DispatchRender
+00737fd0	100.0	167	0	/O2 /Gy /EHsc /arch:SSE2	MATCH ArrayP2::operator=
+0073eb60	100.0	167	0	/O2 /Gy /EHsc	MATCH EnqueueCmd0B
