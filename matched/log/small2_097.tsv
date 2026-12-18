@@ -1,0 +1,20 @@
+00b7fec2	100.0	30	0		already matched
+00b80c30	100.0	30	0		already matched
+00b837a1	100.0	30	1	/O1 /Gy	MATCH: /O1 /Gy with int return emits xor eax,eax; inc eax
+00b84c34	100.0	30	0		already matched
+00b8919c	100.0	30	0		already matched
+00b8fd8f	100.0	30	2	/O1 /Gy	MATCH: in-place ++i under /O1 /Gy allocates count=ecx, i=edx with inc edx
+00b91c3c	100.0	30	0		already matched
+00b92210	100.0	30	0		already matched
+00b994b7	100.0	30	0		already matched
+00b9c26c	100.0	30	0		already matched
+00ba0f27	100.0	30	0		already matched
+00ba2369	100.0	30	0		already matched
+00ba27b3	100.0	30	0		already matched
+00ba49e2	100.0	30	0		already matched
+00ba7c60	100.0	30	0		already matched
+00baf1f8	100.0	30	0		already matched
+00bb07dc	100.0	30	0		already matched
+00bc4470	100.0	30	0		already matched
+004025c0	100.0	31	0		already matched
+00410490	100.0	31	0		already matched
