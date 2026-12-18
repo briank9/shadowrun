@@ -1,0 +1,3 @@
+00a9f4e0	0.0	307	0	/O2 /Gy	deferred: Havok helper
+004f9df0	14.2	308	0	/O2 /Gy /arch:SSE2	partial: BSP plane traversal SSE2/x87
+0054dfe0	100.0	309	0	/O2 /Gy /EHsc	Array<Rec8>::Grow
