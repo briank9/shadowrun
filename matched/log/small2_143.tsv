@@ -1,0 +1,20 @@
+0066b800	85.4	41	6	/O1 /Gy	same 41B instructions, two zero stores swapped with memset pushes
+0067a340	100.0	41	0		already matched
+0067f2b0	100.0	41	0		already matched
+0069ecb0	100.0	41	0		already matched
+0069ece0	100.0	41	0		already matched
+0069ed10	100.0	41	0		already matched
+0069ed70	100.0	41	0		already matched
+0069edd0	100.0	41	0		already matched
+006ed940	100.0	41	0		already matched
+006fb9f0	100.0	41	0		already matched
+00714a80	100.0	41	0		already matched
+0071d800	100.0	41	0		already matched
+0072d650	100.0	41	0		already matched
+007325c0	100.0	41	0		already matched
+00743970	100.0	41	0		already matched
+00751610	100.0	41	0		already matched
+0076ffd0	100.0	41	0		already matched
+00770d50	63.4	41	2	/O2 /Gy	null path single vs double reload of out
+007d83e0	100.0	41	0		already matched
+007d85e0	100.0	41	0		already matched

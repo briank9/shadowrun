@@ -1,0 +1,20 @@
+004e2980	100.0	41	0		already matched
+00505a30	100.0	41	0		already matched
+00507480	28.9	41	0		Ghidra/register-only Vector12 insert wrapper
+00522a40	100.0	41	0		already matched
+00531490	100.0	41	0		already matched
+00533500	100.0	41	0		already matched
+00544670	100.0	41	0		already matched
+00562db0	100.0	41	0		already matched
+00598540	100.0	41	0		already matched
+005b95c0	100.0	41	0		already matched
+005c6480	100.0	41	0		already matched
+005d1aa0	36.6	41	3	/O1 /Gy	cmp mem,0 vs mov eax/test eax
+005d46f0	100.0	41	0		already matched
+005eff10	100.0	41	0		already matched
+005f3676	0.0	41	0		skipped Catch_All funclet
+005f4c90	100.0	41	0		already matched
+0062fac0	100.0	41	0		already matched
+0062fbf0	100.0	41	0		already matched
+006303d0	100.0	41	0		already matched
+0065e240	100.0	41	0		already matched
