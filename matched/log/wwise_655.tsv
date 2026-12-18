@@ -1,0 +1,2 @@
+0099b100	0.0	216	3	/O2 /Gy	skipped (97.7% esi/edi regalloc swap)
+009a5810	100.0	216	1	/O2 /Gy	matched from scratch
