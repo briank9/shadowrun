@@ -1,42 +1,44 @@
+// FUNCTION: 009bae70
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// FUNCTION: 009bae70
-// STATUS: 46.4%
-struct Entry {
-    int key;
-    int val;
-    int pad8;
-    unsigned char flags;
-};
-struct Mgr {
-    int GetVal(int id);
-};
-extern Mgr* g_mgr;
-struct Obj {
-    char pad0[0x34];
-    Entry* m_begin;
-    Entry* m_end;
-    int m_id;
-    int m_key;
-    int Lookup();
-};
-int Obj::Lookup() {
-    Entry* p = m_begin;
-    Entry* end = m_end;
-    int key = m_key;
-    while (p != end) {
-        if (p->key == key)
-            break;
-        ++p;
+struct Val { void* pObj; unsigned int f4; unsigned char f8; };
+struct Entry { unsigned int key; Val item; };
+struct Mgr { void* Get(unsigned int id); };
+extern Mgr* g_pMgr;
+
+struct KeyArray {
+    Entry* m_pItems;
+    Entry* m_pEnd;
+    struct Iterator {
+        Entry* pItem;
+        bool operator!=(const Iterator& r) const { return pItem != r.pItem; }
+        Iterator& operator++() { ++pItem; return *this; }
+    };
+    Iterator Begin() { Iterator i; i.pItem = m_pItems; return i; }
+    Iterator End() { Iterator i; i.pItem = m_pEnd; return i; }
+    Iterator FindEx(unsigned int k) {
+        Iterator it = Begin();
+        Iterator itEnd = End();
+        while (it != itEnd && it.pItem->key != k) ++it;
+        return it;
     }
-    if (p != end) {
-        int* pv = &p->val;
-        if (pv) {
-            if (p->flags & 1) {
-                return g_mgr->GetVal(m_id);
-            }
-            return *pv;
-        }
+    Val* Exists(unsigned int k) {
+        Iterator it = FindEx(k);
+        return (it != End()) ? &it.pItem->item : 0;
+    }
+};
+struct CAkSwitchAware {
+    unsigned char pad[0x34];
+    KeyArray m_map;
+    unsigned int m_id;
+    unsigned int m_key;
+    void* GetNode();
+};
+void* CAkSwitchAware::GetNode() {
+    Val* p = m_map.Exists(m_key);
+    if (p) {
+        if (p->f8 & 1) return g_pMgr->Get(m_id);
+        return p->pObj;
     }
     return 0;
 }
