@@ -1,0 +1,51 @@
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+namespace AK {
+namespace MemoryMgr {
+int Free(long in_poolId, void* in_pMemAddress);
+}
+}
+
+namespace Wwise {
+
+struct Node20 {
+    Node20* m_next;
+    char pad4[0x1c];
+};
+
+struct Pool20 {
+    int pad0;
+    int pad4;
+    Node20* m_pFree;
+    int padc;
+    unsigned int m_ulMaxItems;
+    unsigned int m_ulBlockCount;
+    Node20* m_pBlock;
+    long m_poolId;
+
+    void RemoveAll();
+    int Pool_FreeAllNodes();
+};
+
+// FUNCTION: 009a5730
+int Pool20::Pool_FreeAllNodes() {
+    if (m_ulMaxItems > 0) {
+        RemoveAll();
+        Node20* p = m_pFree;
+        while (p) {
+            Node20* next = p->m_next;
+            if (p < m_pBlock || p >= m_pBlock + m_ulBlockCount) {
+                AK::MemoryMgr::Free(m_poolId, p);
+            }
+            p = next;
+        }
+        if (m_pBlock) {
+            AK::MemoryMgr::Free(m_poolId, m_pBlock);
+        }
+        m_ulBlockCount = 0;
+        m_ulMaxItems = 0;
+    }
+    return 1;
+}
+
+} // namespace Wwise
