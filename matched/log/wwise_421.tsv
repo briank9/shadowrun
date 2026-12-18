@@ -1,0 +1,3 @@
+009c0bb0	30.0	103	72	cl1310 /O2 /Gy	partial; table erase rep movsd loop
+009c1c00	100.0	103	0	cl1310 /O2 /Gy	MATCH EventRecord 0x18B + Rand_OffsetRange + v1c
+009c53b0	100.0	103	0	cl1310 /O2 /Gy	MATCH Pool::Term
