@@ -1,0 +1,19 @@
+0081cf40	100.0	41	0		already matched
+0082edf0	100.0	41	0		already matched
+00832be0	100.0	41	0		already matched
+00864ed0	100.0	41	0		already matched
+00888c90	100.0	41	0		already matched
+008898f0	100.0	41	0		already matched
+00889920	100.0	41	0		already matched
+008cf450	100.0	41	6	/O2 /Gy	bool return with Inner* local and thiscall NotifyEntry
+00976640	100.0	41	0		already matched
+00976690	100.0	41	0		already matched
+00989f50	100.0	41	0		already matched
+00a3bb95	100.0	41	2	/O1 /Oy- /Gy /hotpatch	matched with /O1 instead of /O2
+00b79b9a	100.0	41	0		already matched
+00b7f0ab	100.0	41	0		already matched
+00b7fba2	100.0	41	0		already matched
+00b7fc56	100.0	41	0		already matched
+00b7fc7f	100.0	41	0		already matched
+00b7ff70	100.0	41	0		already matched
+00b7ff99	100.0	41	0		already matched
