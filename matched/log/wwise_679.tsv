@@ -1,0 +1,2 @@
+009cfee0	91.8	243	3	/O2 /Gy	243/243B; 4 independent load-order swaps in stages 2-5
+009dc8f0	14.8	244	2	/O2 /Gy	Length() CSE'd before EnterCriticalSection unlike original
