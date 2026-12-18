@@ -1,0 +1,20 @@
+0067ab00	100.0	27	0		already matched
+0067f9d0	100.0	27	0		already matched
+006c0046	0.0	27	0		not in src/Shadowrun_exe_functions.tsv
+006c3ef0	100.0	27	0		already matched
+00711c20	100.0	27	0		already matched
+007129a0	100.0	27	0		already matched
+007129c0	100.0	27	0		already matched
+007129e0	100.0	27	0		already matched
+0071da40	100.0	27	0		already matched
+0071e590	100.0	27	0		already matched
+0072a180	100.0	27	0		already matched
+00743ac0	100.0	27	0		already matched
+00760260	100.0	27	0		already matched
+007704e0	100.0	27	0		already matched
+0077b6e0	100.0	27	1		MATCH: explicit r=0/r=64000 per-case switch preserves jump table
+00798b40	100.0	27	0		already matched
+007c2ab0	100.0	27	0		already matched
+007d8130	100.0	27	0		already matched
+007fa160	100.0	27	1		MATCH: pass temporary S(v) by const ref reuses arg slot
+008632b0	100.0	27	0		already matched
