@@ -1,0 +1,2 @@
+009d59e0	77.2	412	3	/O2 /Gy	cl 13.10 emits mul instead of __allmul; skipped
+009e1610	100.0	416	3	/O2 /Gy /arch:SSE	matched (cl 13.10)
