@@ -1,36 +1,72 @@
-// STATUS: 51.8% find-loop + vtable call; the original keeps this in edi and loads the vec fields via esi/edi
-struct WEntry { unsigned key; void* val; };
-struct WVec { unsigned pad; WEntry* b; WEntry* e; void __thiscall Erase(unsigned k); };
-struct WList { void __thiscall Remove(unsigned k); };
-struct WObj { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void f10(int); };
-struct WEng {
-  char p0[0xa0];
-  WVec vec;
-  char p1[0xe0 - 0xa0 - sizeof(WVec)];
-  WList lst;
-  int Fn(unsigned id);
+// STATUS: MATCH (cl 13.10)
+// FUNCTION: 0x009b04a0
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+
+struct Child {
+    virtual void Vf0(); virtual void Vf1(); virtual void Vf2();
+    virtual void Vf3(); virtual void Vf4(); virtual void Vf5();
+    virtual void Vf6(); virtual void Vf7(); virtual void Vf8();
+    virtual void Vf9();
+    virtual void SetParent(void* p);
 };
-// FUNCTION: 009b04a0
-int WEng::Fn(unsigned id) {
-  WEng* self = this;
-  WVec* pv = &self->vec;
-  WEntry* p = pv->b;
-  bool bl = false;
-  if (p != pv->e) {
-    do {
-      if (p->key == id) break;
-      p++;
-    } while (p != pv->e);
-  }
-  if (p != pv->e) {
-    WObj* o = (WObj*)p->val;
-    if (o) {
-      o->f10(0);
-      pv->Erase(id);
-      bl = true;
+
+struct Pair {
+    unsigned int key;
+    Child* item;
+};
+
+struct KeyArray {
+    unsigned int m_uReserved;
+    Pair* m_pItems;
+    Pair* m_pEnd;
+
+    __forceinline Pair* FindEx(unsigned int key) {
+        Pair* it = m_pItems;
+        while (it != m_pEnd) {
+            if (it->key == key)
+                break;
+            ++it;
+        }
+        return it;
     }
-  }
-  self->lst.Remove(id);
-  if (bl) ((WObj*)self)->v2();
-  return 1;
+
+    __forceinline Child** Exists(unsigned int key) {
+        Pair* it = FindEx(key);
+        return (it != m_pEnd) ? &it->item : 0;
+    }
+
+    void Unset(unsigned int key);
+};
+
+struct SubE0 {
+    void Remove(unsigned int key);
+};
+
+struct Obj {
+    virtual void Vf0();
+    virtual void Vf1();
+    virtual void Release();
+
+    char pad1[0x9c];
+    KeyArray m_map;
+    char pad2[0x34];
+    SubE0 m_subE0;
+
+    int FUN_009b04a0(unsigned int key);
+};
+
+int Obj::FUN_009b04a0(unsigned int key) {
+    bool bFound = false;
+    Child** pp = m_map.Exists(key);
+    if (pp) {
+        (*pp)->SetParent(0);
+        m_map.Unset(key);
+        bFound = true;
+    }
+    m_subE0.Remove(key);
+    if (bFound) {
+        Release();
+    }
+    return 1;
 }
