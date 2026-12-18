@@ -1,0 +1,3 @@
+009d46b0	100.0	105	1	/O2 /Gy	matched; Audio_InitDecoderFormat first try
+009dcb50	100.0	105	2	/O2 /Gy	matched; AkArray Iterator Begin/End + Erase + Term
+00a0ef30	100.0	105	1	/O2 /Gy /arch:SSE	matched; SSE biquad filter first try
