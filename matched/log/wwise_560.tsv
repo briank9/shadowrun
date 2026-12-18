@@ -1,0 +1,3 @@
+009b0fb0	100.0	153	2	/O2 /Gy	matched (inlined RefMap::Exists + AkSmartPtr)
+009c9830	66.0	153	3	/O2 /Gy	cl drops null check before delete pOwner
+0098e0d0	100.0	154	1	/O2 /Gy	matched (AkList::Init 0xc)
