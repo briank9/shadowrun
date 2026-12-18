@@ -1,0 +1,20 @@
+00ba4908	100.0	26	0		already matched
+00ba5e0d	100.0	26	0		already matched
+00ba95d3	100.0	26	0		already matched
+00babe84	100.0	26	0		already matched
+00bb087c	100.0	26	0		already matched
+00bb3f9b	100.0	26	0		already matched
+00bb4243	100.0	26	0		already matched
+00bb6abf	100.0	26	0		already matched
+00bb6ad9	100.0	26	0		already matched
+00bca9b0	100.0	26	0		already matched
+00408b00	100.0	27	0		already matched
+00409340	100.0	27	0		already matched
+00409810	100.0	27	0		already matched
+00411340	100.0	27	0		already matched
+004224a0	100.0	27	0		already matched
+00427dc0	100.0	27	0		already matched
+0042d710	100.0	27	0		already matched
+0042fb20	51.9	27	4	/O2 /Gy /EHsc /arch:SSE2	skip: cl 14.00 folds !(x>=4) to setb instead of sbb/add/test/sete
+004382c0	100.0	27	0		already matched
+0043cb50	100.0	27	0		already matched

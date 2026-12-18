@@ -1,0 +1,20 @@
+005f6060	100.0	26	0		already matched
+0060c490	100.0	26	0		already matched
+00614f80	61.5	26	4	/O2 /Gy	skip: vcall slot load hoisted before lea/pop in cl 14.00 (matches existing 61.5% partial)
+00614fa0	84.6	26	4	/O2 /Gy	skip: cl 13.10 emits jmp [eax+48], cl 14.00 hoists slot load before lea/pop
+00614fc0	84.6	26	4	/O2 /Gy	skip: cl 13.10 emits jmp [eax+4c], cl 14.00 hoists slot load before lea/pop
+00614fe0	84.6	26	4	/O2 /Gy	skip: cl 13.10 emits jmp [eax+3c], cl 14.00 hoists slot load before lea/pop
+00615000	57.7	26	2	/O2 /Gy	skip: cl 14.00 hoists slot load before lea/pop (same family as 00614f80)
+00654570	100.0	26	0		already matched
+00654590	100.0	26	0		already matched
+00668770	100.0	26	0		already matched
+0066a690	100.0	26	0		already matched
+00674120	100.0	26	0		already matched
+00674fc0	100.0	26	0		already matched
+0070c590	100.0	26	0		already matched
+0073b8b0	100.0	26	0		already matched
+007aab70	100.0	26	0		already matched
+007b0ae0	100.0	26	0		already matched
+0082fc50	100.0	26	0		already matched
+0084dc20	100.0	26	0		already matched
+00864a30	100.0	26	0		already matched
