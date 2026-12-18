@@ -1,0 +1,3 @@
+00aa3560	0.0	338	0	-	skipped (Havok float packer)
+00bc4a70	100.0	338	4	-	matched (PairVec3 approx eq with const-ref bitmask AbsF)
+0048ed20	100.0	339	1	-	matched (Array<WS>::Grow sister of 00692930)
