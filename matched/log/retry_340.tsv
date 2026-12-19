@@ -1,0 +1,1 @@
+00503620	96.1	2	Y	/O2 /Gy /EHsc /arch:SSE2 /MD	confirmed SP1 96.1% (2477/2477B); RTM 26.2, RTM no-EHsc 7.8, /Oy /Ox /Ob2 96.1, Distance reorder 91.9-96.1, eye_dist 50.9; only stack slot permutation + inner Distance X load order differ
