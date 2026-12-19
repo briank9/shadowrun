@@ -1,0 +1,5 @@
+0099cca0	64.4	87	0	/O2 /Gy (1310)	clone of 00994c00 AkList2::RemoveItem branch order diff
+009a0a70	64.4	87	0	/O2 /Gy (1310)	clone of 00994c00 AkList2::RemoveItem branch order diff
+009a19e0	70.1	87	2	/O2 /Gy (1310)	upgraded from NOFILE; redundant test eax,eax after lea [edx+8] missing
+009a3d40	57.5	87	2	/O2 /Gy (1310)	exact 87/87B with placement new; return 0 block position differs
+009a7fb0	72.4	87	2	/O2 /Gy (1310)	upgraded from NOFILE; cur->next hoisted above prev check

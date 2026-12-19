@@ -1,0 +1,5 @@
+009c9ad0	19.8	82	1	/O2 /Gy (1310)	AkList2::RemoveAll pool range branch order diff
+0098ca80	70.6	85	4	/O2 /Gy (1310)	upgraded from NOFILE; only 4B redundant test esi,esi; je missing
+0098cae0	70.6	85	1	/O2 /Gy (1310)	twin of 0098ca80; upgraded from NOFILE
+009d9230	0.0	86	0	-	custom register ABI (eax, edi); not representable in standard C++
+00994c00	64.4	87	3	/O2 /Gy (1310)	AkList2::RemoveItem exact 87/87B but pool range branch order inverted
