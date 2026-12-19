@@ -1,0 +1,1 @@
+00486050	56.1%	10	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 56.1%; RTM 56.1%, /Ox 56.1%, /fp:fast 56.1%, /O1 12.3%, 1310 compile fail (wchar_t)
