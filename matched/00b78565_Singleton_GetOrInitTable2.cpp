@@ -1,14 +1,12 @@
-// STATUS: MATCH
-// FLAGS: /O1 /Gy
-// Singleton_GetVariantTypeThree: function-local static initialised from a by-value (__stdcall) maker, destroyed atexit.
-struct Variant {
-  int v[4];
-  ~Variant();
-};
-Variant __stdcall MakeVariant(int type);
-
 // FUNCTION: 00b78565
-Variant* GetVariant() {
-  static Variant s = MakeVariant(0x10);
-  return &s;
+// FLAGS: /O1 /Gy /GS-
+extern void __stdcall InitVar(void* p, int v);
+struct Variant {
+    int d[4];
+    __forceinline Variant(int v) { InitVar(this, v); }
+    ~Variant();
+};
+Variant* __cdecl Singleton_GetOrInitTable2() {
+    static Variant s(0x10);
+    return &s;
 }

@@ -1,17 +1,17 @@
-// STATUS: MATCH
-// PCNetwork::GameUserTransaction::vf03: dynamic_cast the object at arg+0x30 to the user type and hand it this.
-struct Txn;
-struct Base { virtual ~Base(); };
-struct GameUser : Base { void OnTransaction(Txn* t); };
-struct Msg { char pad_0[0x30]; Base* m_obj; };
-
-struct Txn {
-  virtual void v0(); virtual void v1(); virtual void v2();
-  virtual void vf03(Msg* m);
-};
-
 // FUNCTION: 0069bab0
-void Txn::vf03(Msg* m) {
-  GameUser* u = dynamic_cast<GameUser*>(m->m_obj);
-  u->OnTransaction(this);
+struct Target {
+    void Call(void* p);
+};
+extern Target* __cdecl RTDynCast(void* p, int vfDelta, void* srcType, void* dstType, int isRef);
+int g_typeA, g_typeB;
+struct Arg {
+    unsigned char pad[0x30];
+    void* obj;
+};
+struct GameUserTransaction {
+    void vf03(Arg* a);
+};
+void GameUserTransaction::vf03(Arg* a) {
+    Target* t = RTDynCast(a->obj, 0, &g_typeA, &g_typeB, 0);
+    t->Call(this);
 }

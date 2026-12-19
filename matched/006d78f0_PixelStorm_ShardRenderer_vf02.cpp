@@ -1,23 +1,20 @@
-// STATUS: MATCH
-struct Blob {
-    char pad_0[0xc];
-    int f0c;                                            // +0xc
+// FUNCTION: 006d78f0
+struct Ctx {
+    int pad[3];
+    int ver;
 };
-struct StreamWriter {
-    void WriteLengthPrefixed(int a, Blob* b);           // 0x006abf30
+struct Sub {
+    void Serialize(void* a, Ctx* b);
 };
-struct RendererBase {
-    void vf02(int a, Blob* b);                          // 0x006d8e10 (non-virtual base call)
+struct ShardRenderer {
+    unsigned char pad[0x90];
+    Sub* sub;
+    void Base(void* a, Ctx* b);
+    void vf02(void* a, Ctx* b);
 };
-struct ShardRenderer : RendererBase {
-    char pad_0[0x90];
-    StreamWriter* f_90;                                 // +0x90
-    void vf02(int a, Blob* b);
-};
-// FUNCTION: 0x006d78f0
-void ShardRenderer::vf02(int a, Blob* b) {
-    RendererBase::vf02(a, b);
-    if (b->f0c <= 0) {
-        f_90->WriteLengthPrefixed(a, b);
+void ShardRenderer::vf02(void* a, Ctx* b) {
+    Base(a, b);
+    if (b->ver <= 0) {
+        sub->Serialize(a, b);
     }
 }

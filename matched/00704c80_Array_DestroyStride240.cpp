@@ -1,20 +1,15 @@
-// STATUS: MATCH
-void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
-extern void* g_011e86d8;
-void __stdcall VecArray_DeleteArray(void* p, unsigned elemSize, unsigned count, void (*dtor)(void*));
-void VecArray40Elem_Dtor(void* p);
-
-struct VecArray40 {
-    void* data;
+// FUNCTION: 00704c80
+extern void __stdcall FreeMem(void* p, void* alloc);
+void* g_alloc;
+struct __declspec(align(16)) Elem {
+    unsigned char data[0xf0];
+    ~Elem();
+    void operator delete[](void* p) { FreeMem(p, g_alloc); }
+};
+struct Holder {
+    Elem* arr;
     void Destroy();
 };
-
-// FUNCTION: 00704c80
-void VecArray40::Destroy() {
-    void* p = data;
-    if (p != 0) {
-        unsigned cnt = ((unsigned*)p)[-4];
-        VecArray_DeleteArray(p, 0xf0, cnt, VecArray40Elem_Dtor);
-        Mem_FreeOrRelease((char*)p - 0x10, g_011e86d8);
-    }
+void Holder::Destroy() {
+    delete[] arr;
 }

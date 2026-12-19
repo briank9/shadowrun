@@ -1,20 +1,16 @@
-// STATUS: MATCH
-struct Anim {
-    void __thiscall StateTransition(int v);
-};
-
-char __stdcall Get_ConditionalValue();
-
 // FUNCTION: 00940370
-void __stdcall Obj_ApplyIfCondition(Anim* a, Anim* b, char c)
-{
-    if (c == 0) {
-        char v = Get_ConditionalValue();
-        if (v != 0) {
-            a->StateTransition(0);
-            if (b != 0) {
-                b->StateTransition(0);
-            }
+struct Target {
+    void Apply(int v);
+};
+struct Obj {
+    bool Check();
+    void ApplyIf(Target* t1, Target* t2, bool skip);
+};
+void Obj::ApplyIf(Target* t1, Target* t2, bool skip) {
+    if (!skip && Check()) {
+        t1->Apply(0);
+        if (t2) {
+            t2->Apply(0);
         }
     }
 }

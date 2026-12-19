@@ -1,24 +1,18 @@
-// STATUS: MATCH
-// Anim::AnimLimitedSpeedBlender::vf02: base serialize, then (old data version) the cdecl field serializer on +0x54.
-struct Stream;
-struct Info {
-  char pad_0[0xc];
-  int version;                                         // +0x0c
-};
-void SerializeField(Stream* s, void* field);
-
-struct Base {
-  void vf02(Stream* s, Info* info);
-};
-struct AnimLimitedSpeedBlender : Base {
-  char pad_0[0x40];
-  int field_54;                                        // +0x40
-  void vf02(Stream* s, Info* info);
-};
-
 // FUNCTION: 006b9e40
-void AnimLimitedSpeedBlender::vf02(Stream* s, Info* info) {
-  Base::vf02(s, info);
-  if (info->version <= 0)
-    SerializeField(s, &field_54);
+struct Ctx {
+    int pad[3];
+    int ver;
+};
+extern void __cdecl Serialize(void* a, void* field);
+struct Layer {
+    unsigned char pad[0x40];
+    int f40;
+    void Base(void* a, Ctx* b);
+    void vf02(void* a, Ctx* b);
+};
+void Layer::vf02(void* a, Ctx* b) {
+    Base(a, b);
+    if (b->ver <= 0) {
+        Serialize(a, &f40);
+    }
 }

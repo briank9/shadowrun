@@ -1,11 +1,13 @@
-// STATUS: MATCH
-// Array_ConstructRecords0xA0: VS2005 _Uninit_fill_n for a 0x38-byte class (copy ctor, null-checked placement new).
-struct Rec { Rec(const Rec& o) throw(); char pad[0x38]; };
-inline void* operator new(unsigned int, void* p) { return p; }
-inline void operator delete(void*, void*) {}
-
 // FUNCTION: 00924750
-void _Uninit_fill_n(Rec* _First, unsigned _Count, const Rec& _Val) {
-  for (; 0 < _Count; --_Count, ++_First)
-    new ((void*)_First) Rec(_Val);
+inline void* __cdecl operator new(unsigned int, void* p) { return p; }
+struct Elem {
+    unsigned char data[0x38];
+    Elem(const Elem& o);
+};
+void __cdecl CopyRange(Elem* dst, unsigned int count, const Elem* ref) {
+    for (; count > 0; count--, dst++) {
+        if (dst) {
+            new (dst) Elem(*ref);
+        }
+    }
 }
