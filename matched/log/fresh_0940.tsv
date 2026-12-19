@@ -1,0 +1,3 @@
+007a1040	PARTIAL	87.5%	unchanged; eax-vs-ecx/edx register choice
+00b2a560	PARTIAL	87.5%	unchanged after 7 variants (bool, ref, o1, ifelse, r2, r3, r4); edx/al vs eax/cl
+00b99a54	MATCH	100.0%	87.5% -> 100.0% /O1 /Gy fixes edx vs eax register choice

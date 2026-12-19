@@ -1,0 +1,3 @@
+00ba1a05	MATCH	100.0%	56.1% -> 100.0% /O1 /Gy ternary p ? p->Init(...) : 0
+00409790	PARTIAL	72.0%	56.0% -> 72.0% inverted if (t == 0xb) with hoisted int a = e->f10
+00b37e20	PARTIAL	56.0%	unchanged; Havok RTM also 56.0%
