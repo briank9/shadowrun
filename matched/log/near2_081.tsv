@@ -1,0 +1,3 @@
+00af8ec0	99.1	5	1	/O2 /Gy	unchanged: x87 stack-cleanup pop order in proj<=0 branch; tried RTM
+00c07e90	99.1	5	1	/O2 /Gy	unchanged: x87 fld order after J_(k1); tried RTM
+00bdcd20	99.0	5	1	/O2 /Gy	unchanged: x87 operand rank (a1.x fld and final x+y fld); tried RTM

@@ -1,0 +1,3 @@
+00a43a20	99.0	15	10	/O2 /Gy	unchanged: x87 x-component order in translation add/scale mul; tried setAdd4/setMul4 swaps, ptr, self-assign
+00bf2950	98.9	10	6	/O2 /Gy	unchanged: x87 fld order after J_(s); tried J_ moves, mul4/acc swaps
+00a6dda0	98.9	15	12	/O2 /Gy	unchanged: second loop hkBool hit slot [esp+0x12] vs [esp+0x13]; tried hoist, inline CastOne, block scoping, bool cast
