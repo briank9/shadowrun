@@ -1,0 +1,3 @@
+00b44400	100.0	20	1	/O2 /Gy	MATCH Havok::hk_00b44400; explicit float field copies emit fld/fstp
+00412ac0	79.3	25	1	/O2 /Gy	partial CTeam3ColumnList1::vf01; else-if chain matched 0x7dc and 0xe
+004f78a0	5.5	15	1	/O2 /Gy	partial List_RemoveMatchingEntries
