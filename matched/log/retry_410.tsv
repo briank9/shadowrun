@@ -1,0 +1,1 @@
+007d75c0	29.5%	10	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 29.5%; RTM 29.5%, /Ox 29.5%, /fp:fast 17.8%, /O1 11.3%, 1310 compile fail (noalias)
