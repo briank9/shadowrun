@@ -1,0 +1,2 @@
+0093ae50	31.8	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	824/846B; tested /O2 /Gy /EHsc and /Ob1 (31.8%)
+0074de10	52.4	1	1	default	1162/1190B; tested /O2 /Gy /EHsc and /Ob1 (50.9%-52.4%)

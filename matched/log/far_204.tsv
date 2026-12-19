@@ -1,0 +1,2 @@
+00941320	25.5	1	1	default	748/750B; tested /O2 /Gy /EHsc and /Ob1 (25.5%); sub esp,0x10 vs push ecx and ebx/ebp swap remain
+007b3500	59.2	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	1373/1377B; tested dropping FLAGS (46.8%), /O2 (16.3%), /Ob1, /Ox, choice>=0 (matched test eax,eax/jl but dipped 57.8% due to lea shift), Handle::Get const ptr/ref & Vec3 operand order
