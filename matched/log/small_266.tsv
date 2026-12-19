@@ -1,0 +1,20 @@
+0043a3b0	100.0	54	0		already matched
+0043d640	100.0	54	0		already matched
+00449440	100.0	54	0		already matched
+0045e920	100.0	54	0		already matched
+004634c0	100.0	54	0		already matched
+00476e50	100.0	54	0		already matched
+00488070	100.0	54	0		already matched
+00488b40	100.0	54	0		already matched
+00498930	100.0	54	0	/O2 /Gy	MATCH via Pair p1/p2 + __declspec(dllimport) InitializeCriticalSection
+0049b880	100.0	54	0		already matched
+004a2c30	100.0	54	0		already matched
+004a3d00	100.0	54	0		already matched
+004a9a00	100.0	54	0		already matched
+004ae010	100.0	54	0		already matched
+004ae050	100.0	54	0		already matched
+004b3940	100.0	54	0		already matched
+004bcb60	100.0	54	0		already matched
+004e72a0	100.0	54	0		already matched
+004eebe0	96.3	54	0	/O2 /Gy	partial v4 (54B vs 54B; ecx vs eax on final m_stop test)
+004f7df0	100.0	54	0		already matched

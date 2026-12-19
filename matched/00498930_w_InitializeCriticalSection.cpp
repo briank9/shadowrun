@@ -1,36 +1,30 @@
-// STATUS: 70.4% store/lea scheduling differs (original interleaves the lea of the cs between the 0x10..0x20 stores)
-struct CSWrap
-{
-    int v0;
-    int v4;
-    int v8;
-    int vc;
-    int v10;
-    int v14;
-    int v18;
-    int v1c;
-    int v20;
-    int v24;
-    char pad_28[4];
-    char cs[0x18];
-    CSWrap* Init();
-};
-
-extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
-
 // FUNCTION: 00498930
-CSWrap* CSWrap::Init()
-{
-    v10 = 0;
-    v14 = 0;
-    v18 = 0;
-    v1c = 0;
-    v20 = 0;
-    InitializeCriticalSection(cs);
-    v0 = 0;
-    v8 = 0;
-    v4 = 0;
-    vc = 0;
-    v24 = -1;
-    return this;
+// FLAGS: /O2 /Gy
+struct CS { int pad[6]; };
+extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CS* cs);
+struct Pair {
+    int a, b;
+    Pair() : a(0), b(0) {}
+};
+struct Obj {
+    int m_00;
+    int m_04;
+    int m_08;
+    int m_0c;
+    Pair p1;
+    Pair p2;
+    int m_20;
+    int m_24;
+    int m_28;
+    CS m_cs;
+    Obj();
+};
+Obj::Obj() {
+    m_20 = 0;
+    InitializeCriticalSection(&m_cs);
+    m_00 = 0;
+    m_08 = 0;
+    m_04 = 0;
+    m_0c = 0;
+    m_24 = -1;
 }
