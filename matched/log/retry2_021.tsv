@@ -1,0 +1,3 @@
+009921e0	47.5	177	Y	/O2 /Gy	round1 partial
+009b2800	100.0	177	Y	/O2 /Gy	inline ReadU32 helper matched eax/ecx load order for size/pData
+009b6140	96.7	182	Y	/O2 /Gy	182/182 bytes; only final vtbl arg load reg swap remains
