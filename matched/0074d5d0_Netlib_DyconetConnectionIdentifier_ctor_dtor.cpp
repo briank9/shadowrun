@@ -1,4 +1,5 @@
-// STATUS: 24.4% structure, calls, objects right; stack slots differ (Race temp vs Address 0x3c sharing, frame 0x34 too big), original keeps 0 in edi
+// STATUS: 28.5% Wrapping g_netMode with J_() in entry check improved register allocation (+4.1%); stack slot sharing and frame size still differ.
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560
 struct NetLock {
@@ -129,7 +130,7 @@ struct Dyco {
 void Dyco::Tick()
 {
   NetLock lock;
-  if (g_netMode == 7 && g_session != 0) {
+  if (J_(g_netMode) == 7 && g_session != 0) {
     Time now;
     GetTime(&now);
     if ((last.lo == 0 && last.hi == (int)0x80000000) || now.lo - last.lo >= 500) {
