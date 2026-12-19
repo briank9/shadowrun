@@ -1,0 +1,5 @@
+00ac35a0	100.0	5	1	/O2 /Gy	MATCH: hkArray_clearAndDeallocate
+00aca4f0	73.2	12	1	/O2 /Gy	register/store scheduling diff (82 vs 82 bytes)
+00ad2480	100.0	5	1	/O2 /Gy	MATCH: hkBroadPhaseBorder_dtor
+00ae2900	100.0	5	1	/O2 /Gy	MATCH: hkSetRefSlot
+00ae8600	69.5	5	1	/O2 /Gy	hoisted m_initialBuf load; missing and esi, 0x3fffffff before shl 5 (twin of 00aad5c0)

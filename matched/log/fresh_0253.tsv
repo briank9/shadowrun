@@ -1,0 +1,5 @@
+006793a0	45.1	5	1	/O2 /Gy	Entry g_table[256][4] lookup layout diff
+00a4ba40	100.0	10	1	/O2 /Gy	MATCH: if (m_file > (void*)0 && m_owned) emits jbe
+00a5d8a0	48.8	8	1	/O2 /Gy	missing and eax, 0x3fffffff before shl 4
+00a5eab0	100.0	5	1	/O2 /Gy	MATCH: scalar deleting dtor with static operator delete
+00a5f690	48.8	5	1	/O2 /Gy	missing and eax, 0x3fffffff before shl 4 (twin of 00a5d8a0)
