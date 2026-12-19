@@ -1,6 +1,5 @@
-// STATUS: 45.1% hand-written vector erase loop; original CSEs p+1 into ecx without strength-reducing it, ours either folds it (this) or strength-reduces it into ebp (std::vector erase)
+// STATUS: 47.7% (dropped // FLAGS: override to defaults); hand-written vector erase loop
 // Obj_RemoveMatchingFromList: advance every entry of the pointer vector at +0xd4 (first +0xd8, last +0xdc) by dt (0x97b520); entries that report false are erased (memmove_s) and deleted.
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <string.h>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
