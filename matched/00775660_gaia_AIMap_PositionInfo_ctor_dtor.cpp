@@ -1,4 +1,4 @@
-// STATUS: 73.8% this/e esi<->edi swap through the whole function, xmm scheduling of the probe-point math (orig loads height early, pos.x+t.x operand order, cvtpd2ps for z)
+// STATUS: 74.1% (was 73.8%) direct dir = t + Vec3(...) and Vec3 t = dir * (3.0 / len); remaining esi<->edi swap and xmm scheduling
 // sr::srAI member (mislabelled gaia::AIMap_PositionInfo::ctor_dtor): build a probe sphere 3 units ahead of the
 // actor's facing, then wake every threat entry it overlaps.
 #include <math.h>
@@ -110,10 +110,8 @@ void sr::srAI::Probe()
     float len = dir.Length();
     if (Abs(len - 0.0) <= 1e-4)
         return;
-    float s = 3.0 / len;
-    Vec3 t = dir * s;
-    dir = Vec3(body->pos.x, body->pos.y - body->height, body->pos.z);
-    dir += t;
+    Vec3 t = dir * (3.0 / len);
+    dir = t + Vec3(body->pos.x, body->pos.y - body->height, body->pos.z);
     PosInfo info(dir, Radius(), CTag(0xfe));
     PosInfo* e = g_world->begin;
     PosInfo* end = g_world->end;
