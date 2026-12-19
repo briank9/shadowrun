@@ -1,0 +1,3 @@
+00b71c60	22.2	60	3	/O2 /Gy	aligned 48-byte local frame differs from push ebp / and esp,-16
+00b77946	52.4	60	1	/O1 /Oy- /Gy	h and p3 register order swapped
+00b9a68b	40.0	60	1	/Od /Gy	original uses two float stack temps with fst
