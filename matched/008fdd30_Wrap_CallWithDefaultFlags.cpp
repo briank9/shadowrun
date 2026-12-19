@@ -1,10 +1,10 @@
-// STATUS: 77.5% (partial; header was wrongly MATCH)
-// FLAGS: /O2 /Gy /EHsc
-extern int g_01102150;
-void __stdcall Geom_BuildSpriteQuad(int a, void* b, int c, int d, int e, int f, float g);
-
 // FUNCTION: 008fdd30
-void __stdcall Wrap_CallWithDefaultFlags(int a, int b, int c, float d)
-{
-    Geom_BuildSpriteQuad(a, (void*)&g_01102150, b, 1, 1, c, d);
+// FLAGS: /O2 /Gy
+extern int g_defaultTag; // 0x1102150
+struct Obj {
+    void Helper(void* a, void* tag, void* b, int f1, int f2, void* c, float d); // 0x789fc0
+    void Wrap(void* a, void* b, void* c, float d);
+};
+void Obj::Wrap(void* a, void* b, void* c, float d) {
+    Helper(a, &g_defaultTag, b, 1, 1, c, d);
 }
