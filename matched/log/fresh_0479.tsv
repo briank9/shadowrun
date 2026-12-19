@@ -1,0 +1,3 @@
+00a59830	9.1	20	1	/O2 /Gy	partial hkStorageExtendedMeshShape::ctor
+00bd38c0	100.0	20	1	/O2 /Gy	MATCH Havok::hk_00bd38c0; return *this + explicit float fields
+00570cf0	6.4	20	1	/O2 /Gy	partial Elemental::List::vf02
