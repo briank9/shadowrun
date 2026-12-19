@@ -1,0 +1,5 @@
+00a43d20	0.0	100.0	new_match	Havok bone flags loop returning &m_buf, matched 46/46B
+00a4f2c0	0.0	100.0	new_match	Ternary base + early return >=0 duplicates return path, matched 46/46B
+00a55b70	0.0	100.0	new_match	x87 float add virtual forwarder (no /arch:SSE2), matched 46/46B
+00a6dd70	0.0	100.0	new_match	Multiple-inheritance hkShapeCollection ctor with base init, matched 46/46B
+00ab3e60	0.0	87.0	partial	x87 hkBool& out (46/46B); eax/cl vs ecx/al register swap

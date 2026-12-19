@@ -1,0 +1,5 @@
+00a7c250	0.0	100.0	new_match	Havok virtual dtor via delete this, matched 45/45B
+00a7dc40	0.0	100.0	new_match	Havok virtual dtor via delete this, matched 45/45B
+00a7f110	0.0	100.0	new_match	Havok virtual dtor via delete this, matched 45/45B
+00a896e0	0.0	100.0	new_match	Havok agent loop virtual forwarder, matched 45/45B
+00ab5100	0.0	100.0	new_match	Havok ctor using Child(this) member init list, matched 45/45B
