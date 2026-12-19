@@ -1,0 +1,5 @@
+00b6ebe0	100.0	15	1	default	dllimport TlsGetValue stride 12
+00b76d71	100.0	15	2	/O1 /Oy- /Gy /EHsc /arch:SSE2	/O1 /Oy- /Gy /EHsc /arch:SSE2 + __thiscall SetFloat
+00ba1efb	100.0	15	1	/O1 /Oy- /Gy /EHsc /arch:SSE2	/O1 /Oy- /Gy /EHsc /arch:SSE2
+006381c0	100.0	15	2	default	local Allocator* before MemTag(0x18) Free
+00a3e940	100.0	15	3	default	int* c = p3->getC(); pass *c
