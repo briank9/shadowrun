@@ -1,0 +1,3 @@
+00a6cbe0	PARTIAL	11.6%	3	hkWorldRayCaster::vf01; vptr at +0, inverse-transform dot product
+00b5a790	MATCH	100.0%	1	hkCharacterProxy dtor; inline virtual base dtors + hkArray (cap & 0x80000000)==0
+00a8df20	MATCH	100.0%	7	hk_00a8df20; align(16) hkVector4 locals minD/maxD overlay delta stack slot (sub esp, 0x64)
