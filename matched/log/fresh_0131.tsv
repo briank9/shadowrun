@@ -1,0 +1,5 @@
+00ab6a00	100.0	15	2	default	signed short m_referenceCount
+00acc260	100.0	15	1	default	reload ptr inside null-check branch
+00acc2a0	100.0	15	1	default	reload ptr inside null-check branch
+00b4bd90	10.7	15	13	// COMPILER: RTM	10.7% tail-call jmp edx vs original push esi / call eax
+00b6e3f0	100.0	15	1	default	dllimport TlsGetValue stride 1 + vftable
