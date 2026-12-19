@@ -1,0 +1,6 @@
+address	name	size	status	score	file	note
+007325f0	FUN_007325f0	106	MATCH	100.0%	matched/007325f0_FUN_007325f0.cpp	from gemini_g8_007325f0_2.cpp
+00a4c1e0	hkDefaultError::vf00	106	PARTIAL	22.5%	matched/00a4c1e0_hkDefaultError__vf00.cpp	from gemini_g8_00a4c1e0_1.cpp
+00a601a0	hkMoppEmbeddedShape::vf03	106	PARTIAL	7.2%	matched/00a601a0_hkMoppEmbeddedShape__vf03.cpp	from gemini_g8_00a601a0_1.cpp
+00ac0b50	hkAabbPhantom::vf08	106	PARTIAL	9.4%	matched/00ac0b50_hkAabbPhantom__vf08.cpp	from gemini_g8_00ac0b50_1.cpp
+00b6e100	hkBaseObject::ctor_dtor	106	PARTIAL	16.1%	matched/00b6e100_hkBaseObject__ctor_dtor.cpp	from gemini_g8_00b6e100_2.cpp

@@ -1,0 +1,6 @@
+address	name	size	status	score	file	note
+00873af0	FUN_00873af0	107	PARTIAL	12.1%	matched/00873af0_FUN_00873af0.cpp	from gemini_g8_00873af0_1.cpp
+00a5bd10	hkPlaneShape::vf03	107	PARTIAL	0.0%	matched/00a5bd10_hkPlaneShape__vf03.cpp	from gemini_g8_00a5bd10_1.cpp
+00a60cc0	hkShapeContainer::ctor_dtor	107	PARTIAL	14.0%	matched/00a60cc0_hkShapeContainer__ctor_dtor.cpp	from gemini_g8_00a60cc0_1.cpp
+00ab4420	hkPrismaticConstraintData::vf02	107	PARTIAL	20.0%	matched/00ab4420_hkPrismaticConstraintData__vf02.cpp	from gemini_g8_00ab4420_1.cpp
+00adee20	Havok::hk_00adee20	107	PARTIAL	10.3%	matched/00adee20_Havok__hk_00adee20.cpp	from gemini_g8_00adee20_1.cpp

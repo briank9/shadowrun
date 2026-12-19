@@ -1,0 +1,6 @@
+address	name	size	status	score	file	note
+00b6dd10	hkBaseObject::ctor_dtor	107	PARTIAL	19.5%	matched/00b6dd10_hkBaseObject__ctor_dtor.cpp	from gemini_g8_00b6dd10_1.cpp
+00b6fe00	hkTyremarksInfo::vf01	107	MATCH	100.0%	matched/00b6fe00_hkTyremarksInfo__vf01.cpp	from gemini_g8_00b6fe00_1.cpp
+00b71e80	hkDebugDisplay::ctor_dtor	107	MATCH	100.0%	matched/00b71e80_hkDebugDisplay__ctor_dtor.cpp	from gemini_g8_00b71e80_2.cpp
+0048bd00	FUN_0048bd00	108	PARTIAL	5.7%	matched/0048bd00_FUN_0048bd00.cpp	from gemini_g8_0048bd00_1.cpp
+00552900	Slots_AddTaggedEntry16	108	PARTIAL	6.5%	matched/00552900_Slots_AddTaggedEntry16.cpp	from gemini_g8_00552900_1.cpp
