@@ -1,0 +1,4 @@
+address	name	size	status	score	file	notes
+00615250	Havok::RigidBodyGlue::vf16	159	MATCH	100.0%	00615250_Havok_RigidBodyGlue_vf16.cpp	align(16) copy of two hkVector4s
+0085ac30	Vec_ResizeTwelveByteItems	159	PARTIAL	96.2%	0085ac30_Vec_ResizeTwelveByteItems.cpp	ecx/edx reg swap in insertRange call
+0085acd0	Vec_ResizeEntries0xC	159	PARTIAL	96.2%	0085acd0_Vec_ResizeEntries0xC.cpp	twin of 0085ac30

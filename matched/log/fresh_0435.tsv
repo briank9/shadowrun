@@ -1,0 +1,4 @@
+address	name	size	status	score	file	notes
+00405550	std::bad_alloc::ctor_dtor	160	MATCH	100.0%	00405550_std_bad_alloc_threadProc.cpp	/MD + TlsSlot ctor scheduling
+0040fab0	XUI::CSRScoreBoardList2::vf01	160	MATCH	100.0%	0040fab0_XUI_CSRScoreBoardList2_vf01.cpp	XUI msg dispatch with local payload
+00441bf0	CStatsList::vf01	160	MATCH	100.0%	00441bf0_CStatsList_vf01.cpp	identical twin of 0040fab0

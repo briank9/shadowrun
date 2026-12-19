@@ -1,0 +1,4 @@
+address	name	size	status	score	file	notes
+00a92f20	hkBvAgent::ctor_dtor	159	SKIP	37.7%		dispatcher table lookup ctor
+00aa3740	Havok::hk_00aa3740	159	SKIP	18.5%		x87 unrolled-by-4 prefix sum
+00b47e70	hkBinaryPackfileReader::vf03	159	SKIP	33.3%		__data__ section lookup and class compare
