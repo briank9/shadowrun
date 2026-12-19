@@ -1,0 +1,20 @@
+005c6480	100.0	41	0	-	already matched
+005d1aa0	36.6	41	0	/O2 /Gy	partial 40B vs 41B (cmp vs mov eax/test eax)
+005d46f0	100.0	41	0	-	already matched
+005eff10	100.0	41	0	-	already matched
+005f3676	0.0	41	0	-	SEH Catch_All handler
+005f4c90	100.0	41	0	-	already matched
+0062fac0	100.0	41	0	-	already matched
+0062fbf0	100.0	41	0	-	already matched
+006303d0	100.0	41	0	-	already matched
+0065e240	100.0	41	0	-	already matched
+0066b800	85.4	41	0	/O2 /Gy	partial 41B vs 41B (push edi/eax scheduling vs [esi]/[esi+4])
+0067a340	100.0	41	0	-	already matched
+0067f2b0	100.0	41	0	-	already matched
+0069ecb0	100.0	41	0	-	already matched
+0069ece0	100.0	41	0	-	already matched
+0069ed10	100.0	41	0	-	already matched
+0069ed70	100.0	41	0	-	already matched
+0069edd0	100.0	41	0	-	already matched
+006ed940	100.0	41	0	-	already matched
+006fb9f0	100.0	41	0	-	already matched
