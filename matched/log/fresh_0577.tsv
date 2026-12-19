@@ -1,0 +1,4 @@
+address	name	size	status	pct	file	note
+00a52560	hkCapsuleShape::vf0C	297	SKIP	-	-	not attempted this pass
+00a85fd0	hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor	298	MATCH	100.0	outbox/g7/matched/00a85fd0_hkSymmetricAgent_ShapeCollection_ctor.cpp	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy + __forceinline derived ctors
+00abaac0	hkLimitedHingeConstraintData::ctor_dtor	299	SKIP	-	-	31.8% (hkRotation zero-then-1 diagonal elimination)
