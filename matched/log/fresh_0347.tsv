@@ -1,0 +1,5 @@
+00b50fd0	24.8	5	1	/O2 /Gy	dtor array/map cleanup diff
+00bcfbd0	5.3	5	1	/O2 /Gy	2D loop pitch/callback diff
+0046f9b0	10.7	5	1	/O2 /Gy	refcounted string map update diff
+00acc010	100.0	5	1	/O2 /Gy	MATCH: first-try hkSimpleContactConstraintData::vf00
+00b49830	100.0	8	1	/O2 /Gy	MATCH: inline virtual ~hkBaseObject() {} eliminates tail-call
