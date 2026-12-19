@@ -1,3 +1,4 @@
+// COMPILER: RTM
 // STATUS: 31.4% register rotation at focus type checks, bounds copy and cleanup layout differ
 // HUD nameplates and focus indicators.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
