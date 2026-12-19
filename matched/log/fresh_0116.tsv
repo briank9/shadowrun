@@ -1,0 +1,5 @@
+00b44840	100.0	0	2	/O2 /Gy	MATCH (hkArrayBase::_deallocate stride 0x40)
+00b44870	100.0	0	1	/O2 /Gy	MATCH (hkArrayBase::setSize stride 0x40)
+00b57d40	26.5	0	10	/O2 /Gy	49B vs 48B; esi/edi reg swap on this/entity
+00b5dd70	100.0	0	2	/O2 /Gy	MATCH (hkArrayBase::_deallocate stride 0x40)
+00b5de40	100.0	0	2	/O2 /Gy	MATCH (hkArrayBase::_deallocate stride 0x40)
