@@ -1,0 +1,3 @@
+0062e930	100.0	77	5		matched (pass void* a to enable tail jmp)
+0062e980	100.0	77	1		matched (pass void* a to enable tail jmp)
+0062e9d0	100.0	77	1		matched (pass void* a to enable tail jmp)

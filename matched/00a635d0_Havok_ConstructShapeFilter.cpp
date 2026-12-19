@@ -1,16 +1,15 @@
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
-// STATUS: 51.6%-level same pattern as 00a5a3b0: original has a 16-aligned 0x100 frame with the object at +4, the zero pushed from eax, and the dword at [esp] returned; ours still differs in the zero push and object offset
-struct HkShapeCollectionFilter {
-    HkShapeCollectionFilter(int v);
-    char pad_0[0xfc];
+// STATUS: MATCH (4-byte Flag struct arg + 16-aligned 0x100 local)
+// FLAGS: /O2 /Gy /EHsc /GS-
+struct Flag { int v; };
+struct hkShapeCollectionFilter {
+  int field_0;
+  char pad_4[0x100 - 4];
+  void ctor_dtor(struct Flag f);
 };
-struct __declspec(align(16)) HkFilterLocal {
-    volatile int ret_0;
-    HkShapeCollectionFilter obj_4;
-    HkFilterLocal() : obj_4(0) {}
-};
+
 // FUNCTION: 00a635d0
 int Havok_ConstructShapeFilter() {
-    HkFilterLocal l;
-    return l.ret_0;
+  __declspec(align(16)) hkShapeCollectionFilter local;
+  Flag f; f.v = 0; local.ctor_dtor(f);
+  return local.field_0;
 }
