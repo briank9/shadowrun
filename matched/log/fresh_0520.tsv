@@ -1,0 +1,3 @@
+0056a840	100.0	2	yes	/O2 /Gy /EHsc /MD /arch:SSE2	MATCH double-promoted SSE2 lerp returning *this
+0056a920	100.0	2	yes	/O2 /Gy /EHsc /MD /arch:SSE2	MATCH double-promoted SSE2 lerp returning *this
+00619b90	0.0	0	no		skipped handle-table helper

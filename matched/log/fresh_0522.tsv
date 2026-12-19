@@ -1,0 +1,3 @@
+00b1ac40	100.0	3	yes	/O2 /Gy /EHsc /MD	MATCH 2-arg hk_00b40240 + SweptStateB1A + hkVec4::copyFrom
+00611340	0.0	0	no		skipped EH critical-section wrapper
+0061ad40	25.0	1	yes	/O2 /Gy /EHsc /MD /arch:SSE2	partial skipped in outbox
