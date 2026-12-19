@@ -1,4 +1,4 @@
-// STATUS: 36.3% stack/frame layout differs (original keeps cs and idx in ebp-8/ebp-4, base reuses the arg slot, zero in ecx); structure and calls match, not finished | improved from 31.2% by sign test as & 0x80000000 (js) (family sweep)
+// STATUS: 53.0% (317/317B) flipped if (found != 0) early return (36.3%->51.4%) and fixed >= 0x200 / > t->cap comparisons (51.4%->53.0%); remaining diff: ebx holds out vs h, ecx vs eax for 0
 // FLAGS: /O1 /Gy
 // HashTable_InsertOrRef: stdcall(5 args). Lock, find entry by key; if found bump its refcount,
 // otherwise allocate a 0x4c entry, insert it into bucket (h % 17), call the vtable hooks.
@@ -46,41 +46,41 @@ int __stdcall HashTable_InsertOrRef(HashTable* t, int a2, int a3, int a4, Entry*
     void* cs = &t->cs_at_64;
     EnterCriticalSection(cs);
     Entry* found = t->FindEntryLocked(a2, a3, h);
-    if (found == 0) {
-        int base = t->base;
-        if (t->cap != 0) {
-            if (0x1ff < t->count + 1U) t->SweepRemovable();
-            if (t->cap < t->used + base) {
-                ((void (__stdcall*)(HashTable*, int))((void**)t->vptr)[10])(t, base);
-            }
-        }
-        unsigned idx = h % 17;
-        Entry* e = (Entry*)Mem_AllocWithFloatConst(0x4c);
-        if (e) e = e->ZeroInitState();
-        int ret;
-        if (e == 0) {
-            ret = 0x8007000e;
-        } else {
-            ret = e->CopyArrayInit(a2, a3, h, a4, base);
-            if (ret & 0x80000000) {
-                e->ReleaseTwoMembers();
-                SafeFree_Object(e);
-            } else {
-                Entry** bucket = &t->buckets[idx];
-                e->next = *bucket;
-                if (*bucket) (*bucket)->prev = e;
-                *bucket = e;
-                ((void (__stdcall*)(HashTable*, Entry*))((void**)t->vptr)[8])(t, e);
-                *out = e;
-                t->used += e->size;
-                t->count++;
-            }
-        }
+    if (found != 0) {
+        found->ref++;
+        *out = found;
         LeaveCriticalSection(cs);
-        return ret;
+        return 1;
     }
-    found->ref++;
-    *out = found;
+    int base = t->base;
+    if (t->cap != 0) {
+        if (t->count + 1U >= 0x200) t->SweepRemovable();
+        if (t->used + base > t->cap) {
+            ((void (__stdcall*)(HashTable*, int))((void**)t->vptr)[10])(t, base);
+        }
+    }
+    unsigned idx = h % 17;
+    Entry* e = (Entry*)Mem_AllocWithFloatConst(0x4c);
+    if (e) e = e->ZeroInitState();
+    int ret;
+    if (e == 0) {
+        ret = 0x8007000e;
+    } else {
+        ret = e->CopyArrayInit(a2, a3, h, a4, base);
+        if (ret & 0x80000000) {
+            e->ReleaseTwoMembers();
+            SafeFree_Object(e);
+        } else {
+            Entry** bucket = &t->buckets[idx];
+            e->next = *bucket;
+            if (*bucket) (*bucket)->prev = e;
+            *bucket = e;
+            ((void (__stdcall*)(HashTable*, Entry*))((void**)t->vptr)[8])(t, e);
+            *out = e;
+            t->used += e->size;
+            t->count++;
+        }
+    }
     LeaveCriticalSection(cs);
-    return 1;
+    return ret;
 }
