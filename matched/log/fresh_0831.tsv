@@ -1,0 +1,3 @@
+00be1a40	5.3	10	1	/O2 /Gy	Havok::Math_TransformFourVec3AddOffset matrix transform loop (278B)
+00c1b840	100.0	20	1	/O2 /Gy	Havok_FUN_00c1b840 exact match (114B): inline addEq flips c2.x operand order
+00c22690	98.2	20	1	/O2 /Gy	Havok_FUN_00c22690 112/112B single c2.x operand swap
