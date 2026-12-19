@@ -1,0 +1,3 @@
+00822cb0	100.0	6	12	default	MATCHED 100.0% (787B, up from 19.4%): combined `al->level > 2 || f6c + 1.0 > o->time` places shared fldz return after b47 test
+00ba05e6	18.8	2	2	/O1 /Oy- /Gy	RTM stayed 18.8% (779 vs 780B); ar/&m_stream ebx/esi swap remains
+00ba9811	1.1	1	0	default	deferred: stub (55 vs 640B)

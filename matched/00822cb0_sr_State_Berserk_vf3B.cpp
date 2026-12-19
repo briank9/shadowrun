@@ -1,4 +1,4 @@
-// STATUS: 19.4% all code identical except layout: shared fldz return block placed after the b47 test in the original (ours after mode==4 test), shifting 9 bytes
+// STATUS: MATCHED 100.0% (787 bytes) - combining `al->level > 2 || f6c + 1.0 > o->time` places the shared fldz return block after the b47 test
 struct RandObj {
   bool Wrap_RandCheckThreshold(double* p, float f);    // 0x5a4070
 };
@@ -96,9 +96,7 @@ float State_Berserk::vf3B()
   if (b28) {
     if (b47)
       return 0;
-    if (al->level > 2)
-      return f2c;
-    if (f6c + 1.0 > o->time)
+    if (al->level > 2 || f6c + 1.0 > o->time)
       return f2c;
     if (al->b172)
       return 0;
