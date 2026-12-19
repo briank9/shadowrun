@@ -1,0 +1,5 @@
+00aab000	100.0	15	4	/O2 /Gy /EHsc	x87 /O2 /Gy /EHsc ternary
+00aaef40	100.0	15	2	/O2 /Gy /EHsc	x87 /O2 /Gy /EHsc
+00abc830	39.3	15	6	default	39.3% original caches imm 1 in ebx for refCount and init arg
+00ac02c0	100.0	15	2	default	_ReadWriteBarrier after vt store
+00b586e0	100.0	15	1	default	hkBool(bool) ctor return

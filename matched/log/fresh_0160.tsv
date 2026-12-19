@@ -1,0 +1,5 @@
+00a87ea0	100.0	15	1	default	dllimport TlsGetValue stride 4
+00a92820	100.0	15	1	default	dllimport TlsGetValue stride 8
+00a92860	100.0	15	1	default	dllimport TlsGetValue stride 8
+00a92cd0	100.0	15	1	default	dllimport TlsGetValue stride 8
+00ab0dd0	100.0	15	4	default	Sub* + _ReadWriteBarrier after vt store
