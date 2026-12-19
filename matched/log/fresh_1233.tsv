@@ -1,0 +1,5 @@
+00744940	37.5	56	56	/O2 /Gy	already 37.5% on main
+007449a0	37.5	56	56	/O2 /Gy	already 37.5% on main
+00a755c0	100.0	24	24	/O2 /Gy	37.5% -> 100.0%: non-polymorphic BaseA7(void* p) sets f6=1 and p8=p before derived vptr
+00aef670	37.5	16	16	/O2 /Gy	already 37.5% on main; tried 6 /O1,/O2,RTM,/fp:fast variants (max 25.0%)
+00b78330	100.0	64	64	/O1 /Gy	37.5% -> 100.0%: /O1 /Gy + __stdcall Alloc removes pop ecx (exact 64/64B)

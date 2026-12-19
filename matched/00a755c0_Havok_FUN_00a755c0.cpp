@@ -1,4 +1,16 @@
-// STATUS: 37.5% vtable ctor (same as 00a73660) ordering differs; partial
-struct Hk { virtual ~Hk(); unsigned short w6; int a8; Hk(int a); };
+// STATUS: MATCH (100.0% byte-identical, 24 bytes)
+// FUNCTION: 0x00a755c0
+// FLAGS: /O2 /Gy
+struct BaseA7 {
+    short f4;
+    short f6;
+    void* p8;
+    __forceinline BaseA7(void* p) { f6 = 1; p8 = p; }
+};
+struct DerA7 : BaseA7 {
+    virtual void Vf();
+    DerA7(void* p);
+};
 // FUNCTION: 00a755c0
-Hk::Hk(int a) { w6 = 1; a8 = a; }
+DerA7::DerA7(void* p) : BaseA7(p) {}
+void DerA7::Vf() {}
