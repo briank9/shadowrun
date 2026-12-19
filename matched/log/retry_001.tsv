@@ -1,0 +1,5 @@
+008bc590	100.0	60	4	default	__thiscall resize(n, S16()) with S16 copy ctor constructs in-place on outgoing stack
+009cb080	100.0	15	1	/O2 /Gy	COMPILER 1310, vector<S12>::size(), new file
+009cb170	100.0	15	1	/O2 /Gy	COMPILER 1310, vector<S12>::size(), new file
+009cc600	100.0	15	1	/O2 /Gy	COMPILER 1310, 2-bit bitfield setter <<15, new file
+009d37b0	100.0	15	1	/O2 /Gy	COMPILER 1310, 5-bit bitfield setter <<10, new file

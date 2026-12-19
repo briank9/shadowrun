@@ -1,0 +1,5 @@
+00614fe0	61.5	15	1	default	same family as 00614f80
+00615000	61.5	15	1	default	same family as 00614f80
+0042fb20	48.1	30	4	default	cl 14.00 folds !(x>=4) to setb instead of sbb/add/test/sete
+009ab8e0	100.0	15	1	/O2 /Gy	COMPILER 1310, 1-bit uchar bitfield setter at +0xe8 bit 2, new file
+009a9950	0.0	60	10	/O2 /Gy	COMPILER 1310 best 55.2%: mov dl,[eax+0xa] hoisted before f0/f4 stores under all tested flags

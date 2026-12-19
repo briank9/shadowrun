@@ -1,0 +1,5 @@
+009d37d0	100.0	15	1	/O2 /Gy	COMPILER 1310, 2-bit bitfield setter <<17, new file
+005115c0	100.0	45	3	default	__thiscall Foo::Bar(Obj* p) passing this to p->vf44(this)
+00614f80	61.5	60	6	default	vcall slot load hoisted before pop esi in cl 14.00 SP1/RTM
+00614fa0	61.5	15	1	default	same family as 00614f80
+00614fc0	61.5	15	1	default	same family as 00614f80
