@@ -1,0 +1,5 @@
+00a06f70	0.0	LTCG custom regcall prefetchnta helper (eax/edx/esi)
+0098f490	0.0	COMPILER: 1310 AkList2::RemoveAll Free vs freeList branch order swap
+00994490	0.0	COMPILER: 1310 AkList2::RemoveAll Free vs freeList branch order swap
+009b4920	0.0	COMPILER: 1310 AkList2::RemoveAll Free vs freeList branch order swap
+009b5000	0.0	COMPILER: 1310 AkList2::RemoveAll Free vs freeList branch order swap
