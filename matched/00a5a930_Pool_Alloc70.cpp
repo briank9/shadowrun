@@ -9,6 +9,7 @@ struct Pool70 {
 };
 
 // FUNCTION: 00a5a930
+// FLAGS: /O2 /Gy /EHsc
 int Pool70::Alloc70()
 {
     if (count == (int)(cap & 0x3fffffffU)) {

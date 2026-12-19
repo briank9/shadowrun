@@ -9,6 +9,7 @@ struct Pool32 {
 };
 
 // FUNCTION: 00ac0710
+// FLAGS: /O2 /Gy /EHsc
 int Pool32::NextElement32()
 {
     if (count == (int)(cap & 0x3fffffffU)) {
