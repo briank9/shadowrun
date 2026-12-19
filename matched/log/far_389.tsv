@@ -1,0 +1,3 @@
+0055dd30	46.4	100.0	match	codegen	v8_cap_switch: int c = cap; if (c != 0) { if (c > 0) ... } loads cap into eax before cmp eax,ebx
+00b8bb11	74.6	74.6	stuck	flags	5 variants (/O1 /Oy- /Gy, default flags, combined E_INVALIDARG, goto inval) <= 74.6%
+006ff620	84.8	84.8	stuck	shape	SHAPE +1 bytes, not explored further
