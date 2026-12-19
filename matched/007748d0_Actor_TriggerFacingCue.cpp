@@ -1,4 +1,5 @@
-// STATUS: 12.6% (one-row shift) push edi placed before the early-return jbe instead of after; ratio dist reload cvtss2sd vs movss; mov al,bl before pops in duplicated epilogues; rest identical
+// COMPILER: RTM
+// STATUS: 54.4% (733 vs 733 bytes) - // COMPILER: RTM + moving bool r = false after early return jumped 12.6% -> 54.4%
 #include <math.h>
 #pragma intrinsic(fabs, sqrt)
 
@@ -116,9 +117,9 @@ struct Actor {
 // FUNCTION: 007748d0
 bool Actor::Actor_TriggerFacingCue(const Vec3* target, int mode)
 {
-  bool r = false;
   if (range < 0.1f)
     return false;
+  bool r = false;
   Vec3 d = *target - GetBody()->pos;
   float diff, ratio;
   {
