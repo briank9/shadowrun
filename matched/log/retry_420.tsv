@@ -1,0 +1,1 @@
+00867f40	22.7%	10	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 22.7%; RTM 22.7%, /Ox 22.7%, /fp:fast 22.7%, /O1 11.2%, 1310 compile fail
