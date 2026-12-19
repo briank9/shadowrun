@@ -1,0 +1,5 @@
+00a49870	MATCH	100.0	00a49870_hkThreadMemory_vf02.cpp	NOFILE	16-byte alignment helper
+00a691b0	MATCH	100.0	00a691b0_hkBaseObject_ctor_dtor.cpp	NOFILE	twin of 00a56eb0 (+0x14)
+00a69e70	MATCH	100.0	00a69e70_hkBaseObject_ctor_dtor.cpp	NOFILE	twin of 00a56eb0 (+0x14)
+00ad24f0	PARTIAL	24.6	00ad24f0_hkBroadPhaseBorder_vf02.cpp	NOFILE	switch codegen sub-vs-cmp diff
+00b7776b	PARTIAL	53.3	00b7776b_Prop_SetValueAndFlagTag3B.cpp	NOFILE	reg swap eax/ecx after call

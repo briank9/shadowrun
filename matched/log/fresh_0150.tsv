@@ -1,0 +1,5 @@
+00a68830	MATCH	100.0	00a68830_Havok_FUN_00a68830.cpp	NOFILE	direct vcall + sign-bit check
+00a68d00	MATCH	100.0	00a68d00_hkConvexTranslateShape_vf0E.cpp	NOFILE	x87 child vf38 + translate
+00a68d40	MATCH	100.0	00a68d40_hkConvexTranslateShape_vf0A.cpp	NOFILE	x87 child vf28 + translate
+00a865f0	MATCH	100.0	00a865f0_Havok_FUN_00a865f0.cpp	NOFILE	x87 9-arg vcall
+00a94dc0	MATCH	100.0	00a94dc0_hkPredGskfAgent_vf0A.cpp	NOFILE	8-byte stride search + call
