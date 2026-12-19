@@ -1,0 +1,3 @@
+00ae8ce0	4.4	2	1	/O2 /Gy /GS-	batch 4x4 matrix transpose/abs/accumulate Havok helper
+00ac4e30	10.8	2	1	/O2 /Gy /GS-	Havok simulation step with rdtsc monitor stream timers
+00a94830	5.2	1	1	/O2 /Gy /GS-	iterative linear cast via collision dispatcher matrix lookup
