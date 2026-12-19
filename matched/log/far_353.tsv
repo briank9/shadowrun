@@ -1,0 +1,3 @@
+00978310	52.2	52.2	stuck	SHAPE	5 Prof-cast/embed variants tested (g3_1428) <= 52.2% (all dropped to 49.4-49.8%)
+004de0e0	7.7	12.6	improved	FLAGS	v2_head_local: hoisted `RtpcNode* head = g_RtpcList->head;` before if/loop (8 variants tested, g3_1428/g3_1429)
+00b92daa	89.1	89.1	stuck	FLAGS	Baseline 89.1% (1128B, +0B, insn 73%); skipped
