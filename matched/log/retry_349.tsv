@@ -1,0 +1,5 @@
+007646c0	89.8	10	1	default	PARTIAL existing partial 89.8% (88B)
+00670c00	89.6	30	3	default	PARTIAL 48B; intrinsic memset and RTM both stay 89.6%
+00b3ab80	89.6	20	2	default	PARTIAL 106B; RTM stays 89.6%
+004cf010	100.0	60	7	default	MATCH 57/57B; external Base(int) + virtual ~Base() with pad 0x170 + Sub member default ctor
+005511a0	89.2	10	1	default	PARTIAL existing partial 89.2% (93B)
