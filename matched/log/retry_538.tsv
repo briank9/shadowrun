@@ -1,0 +1,3 @@
+0099ddb0	32.0%	35	13	/O2 /Gy (1310)	Improved 23.9% -> 32.0% (128/128B exact size) by wrapping body in if (pp) { ... return 1; } return 0x14;
+008642e0	21.3%	20	8	/O2 /Gy /EHsc /arch:SSE2 /MD	Local baseline 21.3% (main 23.1%), RTM/Ox 21.3%, /fp:fast 21.0%, 1310 compile fail
+0098d840	80.6%	45	14	/O2 /Gy (1310)	Improved 23.0% -> 80.6% by splitting early guard checks into separate if (...) return 2; statements
