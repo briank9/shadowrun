@@ -1,4 +1,4 @@
-// STATUS: 28.0% structure/stack/calls right; original keeps 0 in ebp for the whole function (4 pushes, cmp reg,ebp), ours CSEs it with the handle-compare zero in esi -> frame 4 bytes off and every row shifted
+// STATUS: 98.2% (327/327B) removed __declspec(align(8)) on CacheIter<Entity> and swapped e.tag/e.obj order (28.0%->98.2%); only diffs: e.obj/e.tag store order and v/r stack offset +4B
 // Level_ProcessEntityList: resolves the owner handle at this+0x40, walks the owner's cached entity list; for each
 // entity finds its sub-list, and for every item there builds a record from the item's position (+0.25 height)
 // and pushes it to the entity.
@@ -44,7 +44,7 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   Obj* o = q->obj; unsigned t = q->tag;
   unsigned hh = h;
   volatile HandleEntry e;
-  e.obj = o; e.tag = t;
+  e.tag = t; e.obj = o;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
   if (a == b) return e.obj;
@@ -61,7 +61,7 @@ void Level::ProcessEntityList()
 {
   Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
   Conv* conv = g_1279d80->sub->conv;
-  __declspec(align(8)) CacheIter<Entity> it(&o->cache);
+  CacheIter<Entity> it(&o->cache);
   it.Reset();
   for (Entity* e = it.Next(); e != 0; e = it.Next()) {
     it.Release();
