@@ -1,0 +1,3 @@
+009909e0	13.2%	25	9	/O2 /Gy /arch:SSE (1310)	No matched/ file; scratch gemini_g4_009909e0_2.cpp confirmed 13.2% (ties main; SP1 /O1 coincidental 22.5% skipped)
+00990a80	13.2%	25	9	/O2 /Gy /arch:SSE (1310)	No matched/ file; scratch gemini_g4_00990a80_2.cpp confirmed 13.2% (ties main; SP1 /O1 coincidental 22.5% skipped)
+00a06520	29.6%	20	8	/O2 /Gy (1310)	Improved 13.0% -> 29.6% by switching from 1310 /arch:SSE to 1310 default flags

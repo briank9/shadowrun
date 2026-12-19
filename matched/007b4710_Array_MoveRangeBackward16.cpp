@@ -1,16 +1,12 @@
-// FUNCTION: 007b4710
-// FLAGS: /O2 /Gy /EHsc
-struct Item {
-    double d;
-    float f;
-    int pad;
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+struct Elem16 {
+  double d;
+  float f;
 };
-Item* __cdecl MoveBackward(Item* first, Item* last, Item* dst) {
-    while (last != first) {
-        --last;
-        --dst;
-        dst->d = last->d;
-        dst->f = last->f;
-    }
-    return dst;
+
+// FUNCTION: 007b4710
+void Array_MoveRangeBackward16(Elem16* first, Elem16* last, Elem16* dest) {
+  while (first != last) {
+    *--dest = *--last;
+  }
 }

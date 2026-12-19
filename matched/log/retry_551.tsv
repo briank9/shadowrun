@@ -1,0 +1,3 @@
+008de140	100.0%	40	13	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH (78/78B)! Matched exact switch jump/index table (cases 1,0x11 -> Get()->0x91; cases 0,2,3 -> return 1; default -> return 1)
+009a8dd0	13.0%	20	10	/O2 /Gy (1310)	Improved 12.8% -> 13.0% via cl 13.10 default flags
+004f9c30	12.2%	20	8	/O2 /Gy /EHsc /arch:SSE2 /MD	No matched/ file; scratch gemini_g4_004f9c30.cpp SP1/RTM/Ox all 12.2% (ties main)
