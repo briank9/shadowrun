@@ -1,0 +1,5 @@
+0051d9a0	9.4	0	2	default	switch 0..9 jump table not emitted by cl
+005fcb50	100.0	0	1	default	MATCH (default flags)
+0072fc70	100.0	0	1	default	MATCH (default flags, delete[] Elem)
+00888c50	100.0	0	1	default	MATCH (default flags)
+00a4b880	100.0	0	7	/O2 /Gy	MATCH (/O2 /Gy, BoolFlag member ctor)
