@@ -1,0 +1,2 @@
+00907a10	49.3	49.3	stuck	SHAPE	skipped; tail-merge of switch case 1/3 Lerp bodies (real 1304 vs 827B)
+00bbba80	46.6	46.6	stuck	CODEGEN	10 variants tested (g3_1295) <= 46.6%; 923/923B exact

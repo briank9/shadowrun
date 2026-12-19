@@ -1,4 +1,4 @@
-// STATUS: 40.4% structure/branch layout match; static-guard bit uses mov eax,1 (3-byte shift), xmm2/xmm3 swap in clamp, es/xd regs in rate step
+// STATUS: 40.9% moved static Vec4 z_val into Advance() and flipped rate-step compare; improved from 40.4% (815 vs 812B)
 extern const float g_zero;   // 0xf1b18c
 
 struct Vec4 {
@@ -73,7 +73,8 @@ void Tracker::Advance(double t0, double t1, const Vec4* q, float maxv, char have
     rot = r;
     float elapsed = (float)(t1 - time);
     time = t1;
-    Vec4 z = ZeroVec4();
+    static Vec4 z_val(g_zero, g_zero, g_zero, g_zero);
+    Vec4 z = z_val;
     prev = cur;
     cur = Seg(*q, z, t0, dt, counter++);
     float m = s;
@@ -87,8 +88,8 @@ void Tracker::Advance(double t0, double t1, const Vec4* q, float maxv, char have
     float c = rate;
     float e75 = elapsed;
     double xd = x;
-    if (c > x) { float n = (float)(c - e75 * 75.0); rate = n; if (!(xd > n)) x = n; }
-    else { float n = (float)(e75 * 75.0 + c); rate = n; if (!(n > xd)) x = n; }
+    if (x < c) { float n = (float)(c - e75 * 75.0); rate = n; if (n >= xd) x = n; }
+    else { float n = (float)(c + e75 * 75.0); rate = n; if (n <= xd) x = n; }
     rate = x;
     target = *(const Quat*)q;
 }
