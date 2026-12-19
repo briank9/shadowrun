@@ -1,0 +1,3 @@
+00641860	36.9	0	1	default	unchanged; all flag variants 36.9%; early return also 36.9%
+00444680	89.9	0	1	default	unchanged; all flag variants 89.9%
+0069d700	57.9	0	1	default	unchanged; all flag variants 57.9%; removing volatile on next->next drops to 30.9%
