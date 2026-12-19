@@ -1,0 +1,3 @@
+006d8170	18.7%	10	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 18.7%; RTM 18.7%, /Ox 18.7%, /O1 6.9%, 1310 4.5%, /fp:fast 3.4%
+008bd9d0	16.8%	10	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 16.8%; /Ox 16.8%, RTM 16.0%, 1310 8.7%, /O1 7.7%
+0061e1f0	16.6%	15	yes	RTM /O2 /Gy /EHsc /arch:SSE2 /MD /fp:fast	improved 13.7% -> 16.6% with COMPILER: RTM + /fp:fast (SP1 /fp:fast 14.9%, RTM alone 14.8%)

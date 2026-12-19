@@ -1,3 +1,5 @@
+// COMPILER: RTM
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD /fp:fast
 // STATUS: 13.7% both handle lookups now match (volatile Resolve helper, globals for 0/1); frame 0x84 vs 0x94, the float matrix block and loop order differ
 // Object (this): handle chain at +0xd8 -> handle; resolved object has float matrix at +0xc0..+0xec,
 // count at +0x23c, entry array at +0x260 (0x30 bytes each). Writes a column-major 3x4 matrix to param_1.
