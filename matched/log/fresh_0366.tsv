@@ -1,0 +1,5 @@
+004bd440	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	MATCH
+00569620	14.6	0	1	/O2 /Gy /EHsc /arch:SSE2	partial: 2D lerp
+006abfd0	16.3	0	1	/O2 /Gy /EHsc /arch:SSE2	partial: IO_OpenResourceAndRead
+00710b20	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	MATCH (__stdcall free_node + custom operator delete)
+0076b090	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	MATCH (float temporaries for denom/span)
