@@ -1,0 +1,5 @@
+00ab0280	100.0	10	1	/O2 /Gy	new file, *out = false (1 arg)
+00ab8e80	100.0	10	2	/O2 /Gy	new file, forwarding vcall (int(int) -> jmp eax)
+00abd900	100.0	10	1	/O2 /Gy	new file, *out = false (2 args)
+00abd910	100.0	10	1	/O2 /Gy	new file, *out = false (2 args)
+00abdd50	100.0	10	2	/O2 /Gy	new file, forwarding vcall (int(int) -> jmp eax)
