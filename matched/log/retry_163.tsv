@@ -1,0 +1,3 @@
+009d1500	0.0	0	0	default	NOFILE 639B Wwise::Pan_ComputeStereoGainPair; complex x87 FPU 5.1 panning
+007ad770	0.0	0	0	default	NOFILE 642B FUN_007ad770; partial SetUp Vec3/Mat3x3, no existing source file
+009cf080	0.0	0	0	default	NOFILE 672B Wwise::Audio_SetupChannelPointers; 32B .text jump table unmasked, no source file

@@ -1,0 +1,3 @@
+009a0ea0	0.0	0	0	default	NOFILE 701B Wwise::Voices_BuildActiveMask; hash-table iterator + reg alloc
+00a50630	0.0	0	0	default	NOFILE 707B Havok_FUN_00a50630; no existing source file
+009d43e0	0.0	0	0	default	NOFILE 708B Wwise::Resample_LinearFloatBuffer; SSE resampler reg alloc
