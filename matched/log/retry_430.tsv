@@ -1,0 +1,1 @@
+006b4740	61.1%	10	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 61.1%; RTM 61.1%, /Ox 61.1%, /Ob1 61.1%, /Ot 61.1%, /fp:fast 20.7%, 1310 9.2%, /O1 8.3%

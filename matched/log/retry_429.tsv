@@ -1,0 +1,1 @@
+00788200	53.6%	10	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 53.6%; RTM 53.6%, /Ox 53.6%, /fp:fast 27.3%, /O1 17.0%, 1310 15.7%
