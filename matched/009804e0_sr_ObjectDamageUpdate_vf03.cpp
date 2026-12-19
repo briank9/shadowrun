@@ -1,4 +1,5 @@
-// STATUS: 18.6% structure/calls/floats right; reg alloc differs: original spills r to e.obj slot and keeps c in bl, ebp=2 for mode tests; ours keeps r in ebx and hoists &st.has/&st.below (frame 0x24 vs 0x20)
+// COMPILER: RTM
+// STATUS: 19.7% (up from 18.6%) - // COMPILER: RTM improved reg alloc slightly
 #include <string.h>
 #pragma intrinsic(memset)
 struct Obj { char pad[0xa4]; float level; };
