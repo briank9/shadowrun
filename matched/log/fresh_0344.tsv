@@ -1,0 +1,5 @@
+00b50c70	MATCH	100.0%	outbox/g6/matched/00b50c70_hkBaseObject_ctor_dtor.cpp	matched on v1
+009391d0	DIFF	76.1%	outbox/g6/matched/009391d0_FUN_009391d0.cpp	113/113B exact; store order around Obj::vftable and Sub
+009392e0	DIFF	75.2%	outbox/g6/matched/009392e0_FUN_009392e0.cpp	113/113B exact; store order around Obj::vftable and Sub
+009393f0	DIFF	76.1%	outbox/g6/matched/009393f0_FUN_009393f0.cpp	113/113B exact; store order around Obj::vftable and Sub
+00939610	DIFF	75.2%	outbox/g6/matched/00939610_FUN_00939610.cpp	113/113B exact; store order around Obj::vftable and Sub

@@ -1,0 +1,5 @@
+00939a80	DIFF	75.2%	outbox/g6/matched/00939a80_FUN_00939a80.cpp	113/113B exact; store order around Obj::vftable and Sub
+00939b90	DIFF	75.2%	outbox/g6/matched/00939b90_FUN_00939b90.cpp	113/113B exact; store order around Obj::vftable and Sub
+0093a1a0	DIFF	76.1%	outbox/g6/matched/0093a1a0_FUN_0093a1a0.cpp	113/113B exact; store order around Obj::vftable and Sub
+0093a380	DIFF	75.2%	outbox/g6/matched/0093a380_FUN_0093a380.cpp	113/113B exact; store order around Obj::vftable and Sub
+00a99170	MATCH	100.0%	outbox/g6/matched/00a99170_Havok_FUN_00a99170.cpp	matched on v1
