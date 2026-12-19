@@ -1,0 +1,2 @@
+00816c00	65.1	20	1	default	RTM 65.1% unchanged
+007ad000	97.2	120	26	default	31.7%->97.2% (650/650B): removed volatile on Clock::now, used local double n = g_clock->now; t9c0 = n;, and made extern Clock* volatile g_clock; only remaining diff is cmp [esi+0xdb0], 0 before movsd
