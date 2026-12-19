@@ -1,0 +1,12 @@
+009881c0	100.0	53	0		already matched
+00b7676b	35.8	53	0		skipped: custom register-ABI / WStr assign diff
+00b78530	100.0	53	0		already matched
+00b7a659	100.0	53	1	/O1 /Gy /Oy-	matched by calling Element::Set directly on hObj
+00b7acca	100.0	53	2	/O1 /Gy	matched with uninitialized r and if/else under /O1 /Gy
+00b80d25	100.0	53	0		already matched
+00b81a8c	100.0	53	0		already matched
+00b85c1a	29.6	53	0		skipped: XUI cached string replace diff
+00b8d9dc	100.0	53	0		already matched
+00b9459a	100.0	53	0		already matched
+00b9a3b7	100.0	53	0		already matched
+00b9da3a	100.0	53	0		already matched
