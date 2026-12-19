@@ -1,0 +1,2 @@
+008e8610	49.3%	improved from 45.8% (+3.5%): 64-bit Key::operator== comparison
+00760cf0	43.9%	unchanged; tested value local (35.1%), J_(count) (29.2%), VOL_(net->localIndex) (43.4%)
