@@ -1,0 +1,3 @@
+005e8050	38.3	20	1	/O2 /Gy	partial FUN_005e8050
+0061bcd0	98.9	20	1	/O2 /Gy /arch:SSE2	partial FUN_0061bcd0; 186/188B SSE2 normalize, d operand order
+00637ef0	34.0	20	1	/O2 /Gy /arch:SSE2	partial FUN_00637ef0

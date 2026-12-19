@@ -1,0 +1,3 @@
+00b86de8	38.7	20	1	/O1 /Gy	partial Vec_EraseAtIndex; /O1 /Gy twin of 00b99225
+00b99225	38.7	20	1	/O1 /Gy	partial Vec_RemoveAtIndexParallel; /O1 /Gy twin of 00b86de8
+0040ca10	10.7	20	1	/O2 /Gy	partial CTrainingGameList::vf01
