@@ -1,4 +1,4 @@
-// STATUS: 99.9% center Z spill slot at esp+30 (shares the handle-entry slot) instead of esp+3c.
+// STATUS: PARTIAL 99.9%
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <math.h>
 #include <string.h>
