@@ -1,4 +1,4 @@
-// STATUS: 45.8% Frame four bytes larger. Reference null checks and register choices in the resize loops differ.
+// STATUS: 49.3% 64-bit Key::operator== improved from 45.8% (+3.5%); frame four bytes larger, reference null checks and resize loop registers still differ
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, unsigned, const void*, unsigned);
 struct AllocDesc { int value; };
@@ -77,7 +77,7 @@ struct Transform {
     Transform& operator=(const Transform&);
 };
 struct Material { unsigned h; void* Lookup(); };
-struct Key { int a, b; bool operator==(const Key& o) const { return a == o.a && b == o.b; } };
+struct Key { int a, b; bool operator==(const Key& o) const { return *(const unsigned __int64*)this == *(const unsigned __int64*)&o; } };
 extern Key g_none;
 
 struct AtomList : Atom {

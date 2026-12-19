@@ -1,0 +1,2 @@
+006e6450	29.7%	unchanged; tested Pad(distance)/Pad(speed), 0.1f/1.0f float literals, explicit /arch:SSE2 /MD, VOL_(distance)
+0087de90	42.0%	unchanged; tested ((HandleEntry<T>&)e).obj, Pad(d.x), VOL_(p)
