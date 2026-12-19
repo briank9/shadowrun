@@ -1,0 +1,3 @@
+00b57620	100.0	0	yes	/O2 /Gy /EHs-c-	exact match
+00611860	5.1	0	yes	/O2 /Gy /EHs-c- /arch:SSE2	5.1% partial
+0060e760	3.7	0	yes	/O2 /Gy /EHs-c- /arch:SSE2	3.7% partial
