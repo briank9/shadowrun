@@ -1,20 +1,17 @@
-// STATUS: 31.4% ours jumps/compares count via reload differently; original reloads [esi+8] after the cmp (50 vs 51 bytes)
-int __stdcall Hash_FindStringKey(int key);
-
+// FUNCTION: 00bdb0b0
+// FLAGS: /O2 /Gy /EHsc
 struct Table {
     int* data;
-    int pad_4;
-    int count;
-    int GetIndexedValue(int key, int* out);
+    int f4;
+    int limit;
+    int Find(int key);
+    int GetIndexed(int key, int* out);
 };
-
-// FUNCTION: 00bdb0b0
-int Table::GetIndexedValue(int key, int* out)
-{
-    int idx = Hash_FindStringKey(key);
-    if (idx <= count) {
-        *out = data[idx + 2 + count * 2];
-        return 0;
+int Table::GetIndexed(int key, int* out) {
+    int idx = Find(key);
+    if (idx > limit) {
+        return 1;
     }
-    return 1;
+    *out = data[idx + 2 * (limit + 1)];
+    return 0;
 }

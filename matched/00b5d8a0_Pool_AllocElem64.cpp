@@ -1,20 +1,15 @@
-// STATUS: MATCH (r = count*K + data computed before count++)
-void Buffer_GrowDoubleCopy(void* self, int elemSize);
-
-struct Pool64 {
-    int data;
-    int count;
-    unsigned int cap;
-    int __thiscall AllocElem64();
-};
-
 // FUNCTION: 00b5d8a0
-int Pool64::AllocElem64()
-{
-    if (count == (int)(cap & 0x3fffffffU)) {
-        Buffer_GrowDoubleCopy(this, 0x40);
+struct Elem64 { unsigned char d[0x40]; };
+extern void __cdecl Reserve(void* arr, int elemSize);
+struct Array {
+    Elem64* data;
+    int size;
+    int capAndFlags;
+    Elem64* AllocOne();
+};
+Elem64* Array::AllocOne() {
+    if (size == (capAndFlags & 0x3fffffff)) {
+        Reserve(this, 0x40);
     }
-    int r = count * 0x40 + data;
-    count++;
-    return r;
+    return &data[size++];
 }

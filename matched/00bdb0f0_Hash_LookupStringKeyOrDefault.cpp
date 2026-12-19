@@ -1,22 +1,16 @@
-// STATUS: 21.3% dflt is reloaded from the stack instead of kept in edi across the call (original pushes esi and edi)
+// FUNCTION: 00bdb0f0
+// FLAGS: /O2 /Gy /EHsc
 struct Hash {
     int* data;
-    int pad_4;
-    int count;
-    int FindStringKey(int key);
-    int LookupStringKeyOrDefault(int key, int dflt);
+    int f4;
+    int limit;
+    int Find(int key);
+    int LookupOrDefault(int key, int defVal);
 };
-
-// FUNCTION: 00bdb0f0
-int Hash::LookupStringKeyOrDefault(int key, int dflt) {
-    int k = key;
-    int d = dflt;
-    int idx = FindStringKey(k);
-    int r;
-    if (count < idx) {
-        r = d;
-    } else {
-        r = data[idx + 2 + count * 2];
+int Hash::LookupOrDefault(int key, int defVal) {
+    int idx = Find(key);
+    if (idx > limit) {
+        return defVal;
     }
-    return r;
+    return data[idx + 2 * (limit + 1)];
 }

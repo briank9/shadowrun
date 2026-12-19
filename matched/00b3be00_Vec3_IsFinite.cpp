@@ -1,19 +1,20 @@
-// STATUS: MATCH (join `*(out ? out : out) = true` on the out store, as 00b3be40)
-// FLAGS: /O2 /Gy
-struct Vec3 {
-    float v[3];
-    void IsFinite(bool* out);
-};
-
 // FUNCTION: 00b3be00
-void Vec3::IsFinite(bool* out) {
+// FLAGS: /O2 /Gy /EHsc
+struct hkBool { unsigned char v; };
+struct Vec3 {
+    float d[3];
+    hkBool IsFinite();
+};
+hkBool Vec3::IsFinite() {
+    hkBool res;
     for (int i = 0; i < 3; ++i) {
-        float f = v[i];
-        unsigned bits = *(unsigned*)&f;
+        volatile float f = d[i];
+        int bits = *(int*)&f;
         if ((bits & 0x7f800000) == 0x7f800000) {
-            *out = false;
-            return;
+            res.v = 0;
+            return res;
         }
     }
-    *(out ? out : out) = true;
+    res.v = 1;
+    return res;
 }

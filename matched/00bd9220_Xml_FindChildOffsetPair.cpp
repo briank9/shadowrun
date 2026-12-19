@@ -1,21 +1,24 @@
-// FLAGS: /O2 /Gy
-struct Entry { char pad_0[0x12]; unsigned short off; };
-struct Table { Entry* FindEntryByNameB(int name); };
-struct Holder { Table* GetField4(); };
-struct Pair { unsigned off; Entry* e; };
-struct Xml {
-    int f0;
-    Holder* f4;
-    Pair FindChildOffsetPair(int name);
-};
 // FUNCTION: 00bd9220
-Pair Xml::FindChildOffsetPair(int name) {
+struct Node {
+    unsigned char pad[0x12];
+    unsigned short offset;
+    Node* GetParent();
+    Node* Find(const char* name);
+};
+struct Pair {
+    int base;
+    Node* node;
+    Pair FindChild(const char* name);
+};
+Pair Pair::FindChild(const char* name) {
+    Node* parent = node->GetParent();
     Pair out;
-    Table* t = f4->GetField4();
-    int base = f0;
-    out.off = 0;
-    out.e = t->FindEntryByNameB(name);
-    if (out.e != 0)
-        out.off = base + out.e->off;
+    int b = base;
+    out.base = 0;
+    Node* n = parent->Find(name);
+    out.node = n;
+    if (n) {
+        out.base = b + n->offset;
+    }
     return out;
 }

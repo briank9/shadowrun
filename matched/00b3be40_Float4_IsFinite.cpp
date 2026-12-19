@@ -1,19 +1,20 @@
-// STATUS: MATCH (join `*(out ? out : out) = true` moves the out reload from the scratch round robin)
-// FLAGS: /O2 /Gy
-struct Float4 {
-    float v[4];
-    void IsFinite(bool* out);
-};
-
 // FUNCTION: 00b3be40
-void Float4::IsFinite(bool* out) {
+// FLAGS: /O2 /Gy /EHsc
+struct hkBool { unsigned char v; };
+struct Float4 {
+    float d[4];
+    hkBool IsFinite();
+};
+hkBool Float4::IsFinite() {
+    hkBool res;
     for (int i = 0; i < 4; ++i) {
-        float f = v[i];
-        unsigned bits = *(unsigned*)&f;
+        volatile float f = d[i];
+        int bits = *(int*)&f;
         if ((bits & 0x7f800000) == 0x7f800000) {
-            *out = false;
-            return;
+            res.v = 0;
+            return res;
         }
     }
-    *(out ? out : out) = true;
+    res.v = 1;
+    return res;
 }

@@ -1,12 +1,12 @@
-// STATUS: MATCH (returns the out pointer)
-// FUNCTION: 0x00bd90f0
-struct Cell {
-    int value;
-    unsigned char* WriteNonNullFlag(unsigned char* out);
+// FUNCTION: 00bd90f0
+// FLAGS: /O2 /Gy /EHsc
+struct hkBool { unsigned char v; };
+struct Obj {
+    void* ptr;
+    hkBool IsValid();
 };
-
-unsigned char* Cell::WriteNonNullFlag(unsigned char* out)
-{
-    *out = (unsigned char)(value != 0);
-    return out;
+hkBool Obj::IsValid() {
+    hkBool b;
+    b.v = (ptr != 0);
+    return b;
 }

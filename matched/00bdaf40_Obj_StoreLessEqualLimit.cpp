@@ -1,11 +1,12 @@
-// STATUS: MATCH (returns the out pointer)
-struct Obj {
-    char pad_0[8];
-    int limit;
-    bool* Obj_StoreLessEqualLimit(bool* out, int v);
-};
 // FUNCTION: 00bdaf40
-bool* Obj::Obj_StoreLessEqualLimit(bool* out, int v) {
-    *out = v <= limit;
-    return out;
+// FLAGS: /O2 /Gy /EHsc
+struct hkBool { unsigned char v; };
+struct Obj {
+    int f0, f4, limit;
+    hkBool StoreLE(int val);
+};
+hkBool Obj::StoreLE(int val) {
+    hkBool b;
+    b.v = (val <= limit);
+    return b;
 }
