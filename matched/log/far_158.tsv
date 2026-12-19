@@ -1,0 +1,2 @@
+007a7750	27.3%	unchanged; tested explicit /arch:SSE2 /MD flags and J_(h)/J_(changed)
+00812600	38.7%	unchanged; tested ((HandleEntry&)e).obj, non-volatile cur (28.3%), explicit flags

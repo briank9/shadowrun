@@ -1,0 +1,2 @@
+007c95c0	99.0%	improved from 38.3% (+60.7%, exact 1338B): *(volatile int*)&slot.v at entry + 64-bit Id::operator==/!=
+005e98a0	24.7%	unchanged; tested drop flags, non-volatile owner (17.6%), J_(n)
