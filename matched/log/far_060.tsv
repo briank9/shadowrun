@@ -1,0 +1,1 @@
+008ee680	29.2%	180	11	/O2 /Gy /EHsc /arch:SSE2	Segment else omits dir=v, Abs via uint32 mask copy, Project >= g_zero ternary, split count/Resize, operator+(const Vec3&); 2596/2600B, aligned mnemonic ratio 56%->61.2%

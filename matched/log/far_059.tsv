@@ -1,0 +1,1 @@
+00878010	23.1%	266	11	/O2 /Gy /EHsc /arch:SSE2 /MD	exact 2398/2398B; clean Pair!= and non-volatile Vec3 with operator*; stack frame 0xcd74 vs 0xcd64 and point spills remain
