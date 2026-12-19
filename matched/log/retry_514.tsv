@@ -1,0 +1,2 @@
+009bef50	44.8%	10	1	/O2 /Gy /EHsc /arch:SSE2 /MD	No matched/ file; scratch gemini_g4_009bef50.cpp confirmed 44.8% (ties main)
+00760cf0	43.9%	20	6	/O2 /Gy /EHsc /arch:SSE2 /MD	SP1/RTM/Ox/fp:fast all 43.9%, /O1 11.6%, 1310 compile fail
