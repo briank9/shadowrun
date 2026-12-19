@@ -1,0 +1,18 @@
+00805d90	100.0	47	0		already matched
+00809a80	100.0	47	0		already matched
+00823130	100.0	47	0		already matched
+00831be0	100.0	47	0		already matched
+00832b40	100.0	47	0		already matched
+00836e80	100.0	47	0		already matched
+00848880	100.0	47	0		already matched
+0089a530	100.0	47	0		already matched
+0089aba0	100.0	47	0		already matched
+008bb610	83.0	47	2	/O2 /Gy	skipped: backward copy loop diff
+008c2d70	100.0	47	0		already matched
+008cf600	100.0	47	0		already matched
+008da4e0	100.0	47	0		already matched
+008db430	100.0	47	0		already matched
+009264ff	0.0	47	0		skipped Catch_All funclet
+00b74b10	100.0	47	4	/O1 /Gy	matched as Params::Params() constructor
+00b7b560	100.0	47	0		already matched
+00b7b785	100.0	47	0		already matched
