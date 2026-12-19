@@ -1,4 +1,5 @@
-// STATUS: 42.7% register allocation and branch layout in the name-compare block differ
+// FLAGS: /O1 /Gy /EHsc /arch:SSE2 /MD
+// STATUS: 72.5% (80/80B); only add eax,2 vs inc eax x2, test+sete vs neg+sbb+inc, and ecx/edx vs eax remain
 // List_FindByName: walks the list (head at +0x74, sentinel at +0x7c) for a node whose name matches
 struct Node { char data[0x74]; Node* next; };
 int __cdecl Mem_CompareBytesN_00636b90(const char* a, const char* b, unsigned n);

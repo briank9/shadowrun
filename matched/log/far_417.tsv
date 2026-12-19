@@ -1,0 +1,3 @@
+00655830	84.7	0	y	default	unchanged; RTM also 84.7%
+0063a1a0	72.5	0	y	/O1 /Gy /EHsc /arch:SSE2 /MD	42.7% -> 72.5% (80/80B); /O1 /Gy matches layout except inc x2 vs add 2, neg/sbb/inc vs test/sete, eax vs ecx/edx
+004679f0	80.0	0	y	default	unchanged; RTM also 80.0%
