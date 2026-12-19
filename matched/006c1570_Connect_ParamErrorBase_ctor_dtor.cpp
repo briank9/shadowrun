@@ -1,4 +1,4 @@
-// STATUS: 51.9% extra stack slot and different register allocation around cache lookup, insertion and cleanup
+// STATUS: 53.0% initialized n = 0; improved from 51.8%; extra 4-byte stack slot remains (0x6674 vs 0x6670)
 // FLAGS: /O2 /Gy /EHsc
 // Lookup or create a PixelStorm specification and publish its handle before releasing the cache guard.
 struct AllocDesc { int x; };
@@ -193,7 +193,7 @@ PixelStorm::Specification* __cdecl Spec_FindOrLoad(const unsigned __int64& key) 
     s = spec;
     Id8* target = &((SpecHdr*)spec)->id;
     *target = res.id;
-    int n;
+    int n = 0;
     Resource* st = &res;
     st->Read(&n, 4);
     spec->elems.Resize(n);

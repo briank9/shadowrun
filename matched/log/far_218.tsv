@@ -1,0 +1,2 @@
+0077e310	50.8	50.8	stuck	CODEGEN	16 float/double ratio variants tested (g3_1293, g3_1295) <= 50.8%; 998 vs 997B
+006c1570	51.8	53.0	improved	SHAPE	init n = 0 (v7_n_init_0); 22 variants tested (g3_1297, g3_1299)

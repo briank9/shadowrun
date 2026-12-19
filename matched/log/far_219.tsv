@@ -1,0 +1,3 @@
+00bca9d0	40.4	40.9	improved	CODEGEN	static z_val in Advance() + flipped rate compare (v15_v1_v8); 16 variants tested
+00944f80	30.3	30.3	stuck	CODEGEN	skipped; 1 extra 4-byte frame slot (Handle450/new temp vs param t)
+00bc94a0	8.4	8.4	stuck	SHAPE	skipped; first draft 8.4% insn 36%
