@@ -1,0 +1,2 @@
+00806640	91.3	0	yes	/O2 /Gy	kept main 91.3%; tested 15 init-list/literal/static-const/helper/fpfast variants, vptr store still before c_f2b1fc load
+00818260	91.3	0	yes	/O2 /Gy	kept main 91.3%; identical sister to 00806640
