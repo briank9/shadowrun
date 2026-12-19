@@ -1,0 +1,2 @@
+00b2bcf0	9.3	9.3	NO_GAIN	HAVOK	799B Points_DedupeWithinRadius; tested COMPILER: RTM (7.5%) and default flags (2.8%).
+00c09dc0	45.8	45.8	NO_GAIN	HAVOK	1310B Contact_ResolvePenetration; tested RTM (45.8%), default flags (1.5%), inline x (43.3%), scalar dx/dy (42.4%), swapped add order (43.3%).
