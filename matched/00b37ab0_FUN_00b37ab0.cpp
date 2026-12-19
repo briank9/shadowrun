@@ -1,4 +1,5 @@
-// STATUS: 77.0% 605/599 bytes. Three-element array and cached vertex pointer match through the face copies, x87 weight loads and final multiply schedule differ
+// COMPILER: RTM
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
@@ -61,9 +62,10 @@ void Solver::GetContact(Hull* hull, Face* face, Result* result)
         for (int j = 0; j < 3; ++j)
             p[j] = face->edges[j].v->pos;
         Tri_ClosestPointBarycentric(hkZero, p[0], p[1], p[2], weights);
-        if (weights[0] >= 0 && weights[1] >= 0 && weights[2] >= 0)
+        if (weights[0] < 0.0f || weights[1] < 0.0f || weights[2] < 0.0f)
+            face = hull->WalkNeighbors(face);
+        else
             break;
-        face = hull->WalkNeighbors(face);
     }
     hkVector4* a = pointsA;
     hkVector4* b = pointsB;
