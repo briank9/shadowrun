@@ -1,26 +1,20 @@
-// STATUS: 85.4%
-// FUNCTION: 00770d50
-// FLAGS: /O2 /Gy
-struct Sub {
-    char pad[0x218];
-    unsigned id;
-};
+// STATUS: 100.0% MATCH (41/41B; returns non-POD Handle by value whose default ctor clears low 4 bits)
 struct Handle {
-    unsigned v;
-    Handle() { v = ((unsigned)this) & ~0xf; }
-    Handle(unsigned x) : v(x) {}
+    unsigned int v;
+    Handle() { unsigned int x; v = x & ~0xfu; }
+    Handle(const Handle& o) : v(o.v) {}
 };
+
 namespace sr {
 struct srAI {
-    char pad[0x1d8];
-    Sub* sub;
-    void vf84(Handle& out);
+    char pad_0[0x1d8];
+    char* f1d8;
+    Handle vf84();
 };
-void srAI::vf84(Handle& out) {
-    if (sub) {
-        out.v = sub->id;
-    } else {
-        out = Handle();
-    }
 }
+
+// FUNCTION: 00770d50
+Handle sr::srAI::vf84() {
+    if (f1d8) return *(Handle*)(f1d8 + 0x218);
+    return Handle();
 }

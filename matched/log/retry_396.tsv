@@ -1,0 +1,1 @@
+0059ab10	100.0	2	1	default	MATCH 38/38B; template __forceinline copy_impl(last, f14, first) reproduces cmp edx,edx dead copy loop (7.9%->100.0%)
