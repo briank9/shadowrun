@@ -1,0 +1,2 @@
+0066a800	STUCK	41.8	41.8	0	CALLS ours 36 vs 38; inlining/helpers differ
+00959200	STUCK	19.9	19.9	0	CALLS ours 1 vs 21; size table 68 vs real 768

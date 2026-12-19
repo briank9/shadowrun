@@ -1,0 +1,2 @@
+00684770	STUCK	11.6	11.6	0	CALLS ours 10 vs 11; structural RE needed
+0046d010	STUCK	68.7	68.7	19	1943 vs 1937B (frame 0x80 vs 0x7c); 19 local/decl variants <= 68.7%
