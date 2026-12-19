@@ -1,4 +1,5 @@
-// STATUS: 23.0% structure/calls match; bone/qp ebx-edi swap, rig not in ebx, local Quat/Mat slot order, copy-in block placed last, mat-mul sum order
+// COMPILER: RTM
+// STATUS: 24.6% (improved from 23.0% via // COMPILER: RTM)
 #include <math.h>
 #pragma intrinsic(fabs)
 
