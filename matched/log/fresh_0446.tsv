@@ -1,0 +1,3 @@
+0072ad10	5.5	15	1	/O2 /Gy	partial Registry_PruneInvalidList
+00aa0730	8.6	15	1	/O2 /Gy	partial Havok_FUN_00aa0730
+00ac5280	98.8	40	1	/O2 /Gy	partial Havok_FUN_00ac5280; 163/163B, inline ErrObj::getRemaining() fixed g_err ecx

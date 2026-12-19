@@ -1,0 +1,3 @@
+00b525c0	16.0	15	1	/O2 /Gy	partial hkObjectCopier::vf02; 0xb513a0 uses eax=0x10 arg
+00511980	100.0	25	1	/O2 /Gy	MATCH FUN_00511980; struct copy m_data[i] = src[i] removes reload
+0062d8b0	100.0	10	1	/O2 /Gy	MATCH CharacterPhantomGlue::vf02 first-try
