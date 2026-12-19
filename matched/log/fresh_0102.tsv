@@ -1,0 +1,5 @@
+0060baa0	100.0	2	1	/O2 /arch:SSE2 /Gy	MATCH RayCaster::vf01
+0076e800	100.0	2	1	/O2 /arch:SSE2 /Gy	MATCH SightCaster::Reset
+00a49e90	100.0	2	1	/O2 /Gy	MATCH hkThreadMemory::vf03
+00a516e0	100.0	5	3	/O2 /Gy	MATCH hkBsdSocket dtor with hkBaseObject members (34.6%->100.0%)
+00a6a990	100.0	2	1	/O2 /Gy	MATCH hkConvexListShape::vf08
