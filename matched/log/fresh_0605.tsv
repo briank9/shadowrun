@@ -1,0 +1,3 @@
+00a92960	hkSymmetricAgentLinearCast<hkMultiSphereAgent>::vf05	PARTIAL	90.7	exact 356b; prolog regalloc + 2 x87 fld/fmul operand diffs
+00a93cc0	hkSymmetricAgentLinearCast<hkBvAgent>::vf05	PARTIAL	90.7	exact 356b; prolog regalloc + 2 x87 fld/fmul operand diffs
+00b69c80	hkVehicleInstance::vf08	SKIP	0.0	not attempted this round
