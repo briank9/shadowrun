@@ -1,0 +1,3 @@
+00822a00	74.8	74.8	stuck	CODEGEN	Baseline 74.8% (439B, insn 96%); skipped
+00561990	46.6	46.6	stuck	SHAPE	Baseline 46.6% (+0B, insn 62%); skipped
+00b9c64e	59.1	59.1	stuck	CODEGEN	6 ToChar/brace/flag variants tested (g3_1438) <= 59.1%; /O1 /Gy tied 59.1%; ternary dropped to 53.5%
