@@ -1,0 +1,5 @@
+005ea920	100.0	10	1	default	twin of 005ea900 with idx as 3rd param
+00618710	100.0	10	1	default	new file, unused first param
+0084e740	100.0	5	1	default	if (g) delete g; g = 0;
+00875040	100.0	5	1	default	if (g) delete g; g = 0;
+00934020	100.0	5	1	default	if (g) delete g; g = 0;
