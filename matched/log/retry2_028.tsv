@@ -1,0 +1,3 @@
+00a60fd0	11.3	216	yes	/O2 /Gy	partial Havok multi-inheritance shape ctor
+00b02160	20.5	217	yes	/O2 /Gy	partial Havok quaternion/matrix transform (3 versions tested)
+00b11eb0	10.9	219	yes	/O2 /Gy	partial Havok custom-reg/TLS helper with StackAlloc inline (3 versions)
