@@ -1,4 +1,4 @@
-// STATUS: 21.5% logic/calls/EH match; frame 0x10 too big (t/c1 share a slot but list2/m2 do not), slot order and this-in-ebx differ
+// STATUS: 22.5% Separating Child* c1 = GetChild(1) from Obj* t improved from 21.5%; frame 0x10 too big and this-in-ebx vs edi still differ.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -171,7 +171,7 @@ void Scene::CollectChildren()
       }
     }
   }
-  t = (Obj*)GetChild(1);
+  Child* c1 = GetChild(1);
   for (int i = 0; i < n; i++) {
     Child* c = GetChild(i);
     int m = c->list.Count();
@@ -188,7 +188,7 @@ void Scene::CollectChildren()
             int r = mk->FindEntry(o);
             if (!r) {
               FindLevelEntry(&(*p)->level.id);
-              r = MakeW(mk, o, (*p)->name, 0x14, &t->color);
+              r = MakeW(mk, o, (*p)->name, 0x14, &c1->color);
               mk->Find(r)->flag = true;
             }
             it->InsertAtIndex(-1, r);
