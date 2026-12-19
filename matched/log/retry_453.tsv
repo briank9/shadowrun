@@ -1,0 +1,3 @@
+0098c230	93.8%	15	yes	1310 /O2 /Gy	existing scratch gemini_g4_0098c230_1.cpp 93.8%; cb_first 89.7%, cookie_first 89.0%, flags_last 88.6%, cb_last 88.3%, zero_first 87.9%, rev 85.7%, SP1 76.2%
+008ffbd0	91.5%	15	yes	/O2 /Gy	existing scratch gemini_g4_008ffbd0_1.cpp 91.5%; SSE2/RTM/Ox/m92_bool all 91.5%; uint_vec 55.7%, struct_copy 55.7%, int_copy 66.7%, m92_tern 69.8%, vec_first 46.2%
+009e14f0	90.6%	15	yes	1310 /O2 /Gy /arch:SSE	existing scratch gemini_g4_009e14f0_1.cpp 90.6%; /Ox 90.6%, j_rev 90.6%, f_after_loop 82.0%, f_between 73.2%, /arch:SSE2 34.8%, SP1 9.0%
