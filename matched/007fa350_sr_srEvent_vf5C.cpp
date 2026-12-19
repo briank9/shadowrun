@@ -1,4 +1,4 @@
-// STATUS: 84.8% Track transform update. Same size, different SSE2 schedules in the parent and base matrix products.
+// STATUS: 85.3% Track transform update. Column-0 Multiply term order (1,0,2) eliminates 0x392-0x3a8 mismatch; remaining SSE2 order diffs at 0x3e8+.
 extern const float g_two;
 struct Vec3 {
     union { struct { float x, y, z; }; float data[3]; };
@@ -36,20 +36,18 @@ struct Matrix {
 };
 
 __forceinline void Multiply(Matrix& product, const Matrix& left, const Matrix& right) {
-    product.m[0][0] = left.m[0].x * right(0, 0) + left.m[0].y * right(1, 0) + left.m[0].z * right(2, 0);
-    product.m[1][0] = left.m[1].x * right(0, 0) + left.m[1].y * right(1, 0) + left.m[1].z * right(2, 0);
-    product.m[2][0] = left.m[2].x * right(0, 0) + left.m[2].y * right(1, 0) + left.m[2].z * right(2, 0);
-    product.m[3][0] = left.m[3].x * right(0, 0) + left.m[3].y * right(1, 0) + left.m[3].z * right(2, 0) + right.m[3][0];
-
-    product.m[0][1] = left.m[0].x * right(0, 1) + left.m[0].y * right(1, 1) + left.m[0].z * right(2, 1);
-    product.m[1][1] = left.m[1].x * right(0, 1) + left.m[1].y * right(1, 1) + left.m[1].z * right(2, 1);
-    product.m[2][1] = left.m[2].x * right(0, 1) + left.m[2].y * right(1, 1) + left.m[2].z * right(2, 1);
-    product.m[3][1] = left.m[3].x * right(0, 1) + left.m[3].y * right(1, 1) + left.m[3].z * right(2, 1) + right.m[3][1];
-
-    product.m[0][2] = left.m[0].x * right(0, 2) + left.m[0].y * right(1, 2) + left.m[0].z * right(2, 2);
-    product.m[1][2] = left.m[1].x * right(0, 2) + left.m[1].y * right(1, 2) + left.m[1].z * right(2, 2);
-    product.m[2][2] = left.m[2].x * right(0, 2) + left.m[2].y * right(1, 2) + left.m[2].z * right(2, 2);
-    product.m[3][2] = left.m[3].x * right(0, 2) + left.m[3].y * right(1, 2) + left.m[3].z * right(2, 2) + right.m[3][2];
+    product.m[0][0] = left.m[0].y * right(1, 0) + left.m[0].x * right(0, 0) + left.m[0].z * right(2, 0);
+    product.m[1][0] = left.m[1].y * right(1, 0) + left.m[1].x * right(0, 0) + left.m[1].z * right(2, 0);
+    product.m[2][0] = left.m[2].y * right(1, 0) + left.m[2].x * right(0, 0) + left.m[2].z * right(2, 0);
+    product.m[3][0] = left.m[3].y * right(1, 0) + left.m[3].x * right(0, 0) + left.m[3].z * right(2, 0) + right.m[3][0];
+    product.m[0][1] = left.m[0].y * right(1, 1) + left.m[0].x * right(0, 1) + left.m[0].z * right(2, 1);
+    product.m[1][1] = left.m[1].y * right(1, 1) + left.m[1].x * right(0, 1) + left.m[1].z * right(2, 1);
+    product.m[2][1] = left.m[2].y * right(1, 1) + left.m[2].x * right(0, 1) + left.m[2].z * right(2, 1);
+    product.m[3][1] = left.m[3].y * right(1, 1) + left.m[3].x * right(0, 1) + left.m[3].z * right(2, 1) + right.m[3][1];
+    product.m[0][2] = left.m[0].y * right(1, 2) + left.m[0].x * right(0, 2) + left.m[0].z * right(2, 2);
+    product.m[1][2] = left.m[1].y * right(1, 2) + left.m[1].x * right(0, 2) + left.m[1].z * right(2, 2);
+    product.m[2][2] = left.m[2].y * right(1, 2) + left.m[2].x * right(0, 2) + left.m[2].z * right(2, 2);
+    product.m[3][2] = left.m[3].y * right(1, 2) + left.m[3].x * right(0, 2) + left.m[3].z * right(2, 2) + right.m[3][2];
 }
 
 struct Track {
