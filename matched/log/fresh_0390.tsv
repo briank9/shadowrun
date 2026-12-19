@@ -1,0 +1,3 @@
+00ade260	89.7	0.0	yes	/O2 /Gy /EHsc /arch:SSE2	partial 89.7%: exact 136B instruction match, pure register swap
+00b3f340	12.1	0.0	yes	/O2 /Gy /EHsc	partial 12.1%: 132/136B, logic matches; unsigned shr fixes shift
+005dc4b0	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /GS-	MATCH: /GS- + Outer{int m_0; Ctx c;} + explicit if (!step) return true; return false;
