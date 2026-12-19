@@ -1,0 +1,2 @@
+008c3140	22.1	1	1	default	tried split if/switch/Z-before-Y and /O2 /Gy /EHsc (21.4%-22.1%); edi/ebp swap for code/y persists (+4B)
+0074b650	17.2	1	1	default	tried do-while, /Ob1, and /O2 /Gy /EHsc (17.0%-17.2%); mov ebx,1 hoisting before WString(L"generic") persists (-7B)

@@ -1,0 +1,1 @@
+00879d80	50.6	1	1	default	exact 1349B; tried d.x*inv/d.x*f and Vec3& tp variants (47.3%-50.6%), SSE xmm role/cvtpd2ps vs cvtsd2ss diff remains

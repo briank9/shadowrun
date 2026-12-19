@@ -1,0 +1,1 @@
+00970dd0	78.2	1	1	default	matches 0x000-0x959 byte-for-byte; tried removing controller local, inverting if(!source), /arch:SSE2, /Og /Oi /Ot /Oy, /Os, /Ob1 (11.4%-78.2%); EH unwind block placement & loop reg alloc diff remains
