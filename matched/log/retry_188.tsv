@@ -1,0 +1,3 @@
+00b3b800	0.0	0	0	default	NOFILE 1433B Havok::FUN_00b3b800; deferred large Havok
+0090bbb0	0.0	0	0	default	NOFILE 1434B FUN_0090bbb0; deferred large
+009de910	0.0	0	0	default	NOFILE 1434B Wwise::Envelope_ComputeParams; stubborn ebx/ebp reg swap across 3 loops
