@@ -1,0 +1,2 @@
+00973780	53.5%	unchanged (tried shared switch tail, continue in default, hoisted weight, float sub)
+0095b0e0	58.9%	unchanged (tried unrolling hkVector4 addMul4/q2minus1 and omitting setCross w=0)

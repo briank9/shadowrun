@@ -1,5 +1,4 @@
-// STATUS: 71.1% structure matches; stack slot layout differs (exception temp/Vec3 slots, frame 0xf4 vs 0xd4), part-4 y copy fld vs movss
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// STATUS: 71.2% (improved from 71.1%: drop // FLAGS line)
 #include <new>
 
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

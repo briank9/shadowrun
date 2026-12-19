@@ -1,4 +1,4 @@
-// STATUS: 37.9% structure/length/branches/EH states right; register allocation differs: cl spills this (ebp) and keeps seq in ebx, original keeps this in ebx, seq in ebp and spills the extend-log name pointer
+// STATUS: 41.9% (improved from 37.9%: use f->seq directly)
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -85,20 +85,19 @@ struct InboundQueue {
 // FUNCTION: 00671430
 void InboundQueue::Insert(Fragment* f)
 {
-    unsigned seq = f->seq;
-    QLOG(g_qlog1, 0, "%s: inserting fragment #%d", Name(), seq);
-    if (!Contains(seq)) {
-        unsigned next = (seq + 1) & 0xfff;
+    QLOG(g_qlog1, 0, "%s: inserting fragment #%d", Name(), f->seq);
+    if (!Contains(f->seq)) {
+        unsigned next = (f->seq + 1) & 0xfff;
         if (next != head && ((next - head) & 0xfff) < 0x800) {
             tail = next;
             QLOG(g_qlog2, 0, "%s: extending leading edge to #%d", Name(), next);
         }
     }
-    if (Contains(seq)) {
-        Fragment* s = slots[seq];
+    if (Contains(f->seq)) {
+        Fragment* s = slots[f->seq];
         if (s == 0) {
             s = PopFree();
-            slots[seq] = s;
+            slots[f->seq] = s;
             if (s == 0) {
                 QLOGB(g_qlog3, 3, "%s: stopping queue: out of memory", Name());
                 Stop(4);
@@ -117,5 +116,5 @@ void InboundQueue::Insert(Fragment* f)
         Stop(5);
         return;
     }
-    QLOGB(g_qlog6, 1, "%s: discarding fragment #%d (leading edge=%d trailing edge=%d)", Name(), seq, Lead(), Trail());
+    QLOGB(g_qlog6, 1, "%s: discarding fragment #%d (leading edge=%d trailing edge=%d)", Name(), f->seq, Lead(), Trail());
 }
