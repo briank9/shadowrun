@@ -1,0 +1,5 @@
+00a5ea50	100.0	5	1	/O2 /Gy	SP1 MATCH on try 1 (*out = 1, 5 args)
+00a5ea60	100.0	5	1	/O2 /Gy	SP1 MATCH on try 1 (*out = 1, 3 args)
+00a5f680	100.0	5	1	/O2 /Gy	SP1 MATCH on try 1 (*out = 0, 3 args)
+00a61e00	100.0	5	1	/O2 /Gy	SP1 MATCH on try 1 (m_child->vf04() tail call)
+00a68a70	100.0	5	1	/O2 /Gy	SP1 MATCH on try 1 (m_child->vf08() tail call)
