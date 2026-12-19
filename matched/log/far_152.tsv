@@ -1,0 +1,1 @@
+00666560	89.2%	improved from 66.6% (+22.6%, exact 2555B): SetHost host=h + non-volatile text[0]=0, SetPort text[0]=0 before port=p, J_(sock) in Ordinal_11

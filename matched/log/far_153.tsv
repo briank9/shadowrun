@@ -1,0 +1,2 @@
+007286d0	37.6%	unchanged; moving slot=0 after first loop or SetCount(0) drops to 27.6-31.0%, J_/Pad knobs do not improve
+00727a90	49.5%	unchanged; removing volatile on inv drops to 39.4%, float scale drops to 49.1%
