@@ -1,0 +1,2 @@
+0079d730	78.6	1	1	default	exact 1936B; tested default/Ob1 (78.6%), /O2 (3.4%); SSE2 reg use differs
+005de8f0	62.8	1	1	default	1117/1110B; tested default/Ob1 (62.8%), /O2 (8.7%); SSE arc scheduling differs

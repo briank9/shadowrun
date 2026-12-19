@@ -1,0 +1,2 @@
+0065c120	30.7	1	1	default	602/601B; tested default, /O2 /Gy /EHsc, /Ob1 (all 30.7%)
+008de670	59.2	1	1	default	1018/1017B; tested default/Ob1/Ot/Ox/MD (59.2%), /O2 (17.7%), stateful Guard variants (12.7%), World::Enter/Leave and GetLock (59.2%)

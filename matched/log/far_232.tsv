@@ -1,0 +1,2 @@
+0064a0c0	71.0	1	1	default	1450/1457B; tested default (71.0%), /O2 /Gy /EHsc (71.0%), /Ob1 (66.2%)
+00951470	53.7	1	1	default	897/895B; dropped // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD -> default (+0.5% from 53.2%)
