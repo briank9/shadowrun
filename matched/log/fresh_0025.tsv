@@ -1,0 +1,5 @@
+00a69290	100.0	10	2	/O2 /Gy	new file, forwarding vcall (void -> jmp edx)
+00a865a0	100.0	10	2	/O2 /Gy	new file, forwarding vcall (void -> jmp edx)
+00a86630	100.0	10	2	/O2 /Gy	new file, forwarding vcall (int(int) -> jmp eax)
+00a86640	100.0	10	2	/O2 /Gy	new file, forwarding vcall (int(int) -> jmp eax)
+00a86650	100.0	10	2	/O2 /Gy	new file, forwarding vcall (int(int) -> jmp eax)
