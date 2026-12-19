@@ -1,0 +1,1 @@
+007737f0	33.4%	10	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 33.4%; RTM 33.4%, /Ox 33.4%, /fp:fast 7.7%, 1310 7.5%, /O1 6.0%
