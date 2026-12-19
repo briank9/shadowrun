@@ -1,0 +1,3 @@
+00abea80	hkCachingShapePhantom::vf06	PARTIAL	6.1%	00abea80_hkCachingShapePhantom_vf06.cpp	Dispatch table/ProcessInput copy needs matching
+00b6de00	hkVehicleDefaultSuspension::vf02	PARTIAL	14.9%	00b6de00_hkVehicleDefaultSuspension_vf02.cpp	208/207B; suspension math/loop scheduling differs
+004b5380	Queue_DrainRingBuffer_004b5380	MATCH	100.0%	004b5380_Queue_DrainRingBuffer_004b5380.cpp	Flip unsigned cmp operands ((unsigned int)(m_cap * 4) <= m_head)

@@ -1,0 +1,3 @@
+00beab30	Havok::Vec6_WeightedDot	PARTIAL	0.0%	00beab30_Havok_Vec6_WeightedDot.cpp	SSE/SIMD weighted dot product layout needs investigation
+00b4cb70	hkPackfileWriter::ctor_dtor	MATCH	100.0%	00b4cb70_hkPackfileWriter_ctor_dtor.cpp	Pass &g_195b830 (void*) instead of value to emit push imm32
+00556290	FUN_00556290	MATCH	100.0%	00556290_FUN_00556290.cpp	Drop /EHsc (/O2 /Gy), use if (n > 0) / else and while (cnt != 0)
