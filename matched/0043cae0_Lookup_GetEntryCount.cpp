@@ -1,4 +1,4 @@
-// STATUS: 77.3% exact 97/97B (improved from 54.5%, 99B); *handled = 1 before result->count = n matches all registers (only store pair order differs)
+// STATUS: 86.6% Exact 97/97B; non-zero path byte-identical, zero-path store order differs
 struct Entry { int pad; int *begin, *end; };
 struct Table {
     int pad[4];
@@ -15,11 +15,11 @@ extern Preferences* current;
 struct Result { int pad, count; };
 struct Query {
     int pad[2], index;
-    int count(Result*, int*);
+    int count(Result* __restrict, int* __restrict);
 };
 
-// FUNCTION: 0x0043cae0
-int Query::count(Result* result, int* handled) {
+// FUNCTION: 0043cae0
+int Query::count(Result* __restrict result, int* __restrict handled) {
     int n;
     if (!current->ready)
         n = 0;

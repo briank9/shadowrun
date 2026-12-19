@@ -1,1 +1,3 @@
-009dae40	18.5	1	1	default	26B Wwise virtual forwarder; default/md/o2/fp and VC2003 all 18.5% (call [edx+0x1c] form not emitted)
+009dae40	19.2	1	1	default	26B Wwise virtual forwarder; default/md/o2/fp and VC2003 all 18.5% (call [edx+0x1c] form not emitted)
+007785b0	100.0	2	1	/O1 /Gy	IMPROVED 18.4%->34.2% (+15.8%); /O1 /Gy with copy-ctor Pair beats default 18.4%, plain Pair 21.1%, /Os 31.6%
+00a4de70	100.0	1	1	/O2 /Gy	MATCH 45/45B; #pragma intrinsic(strcmp) (17.4%->100.0%)

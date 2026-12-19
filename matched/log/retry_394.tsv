@@ -1,4 +1,4 @@
-00846170	32.7	52	2	/O2 /Gy /EHsc	plateaued; Rec16 struct copy gave 28.8% (51B vs 52B), /O1 delta gave 22.6% (53B)
+00846170	32.7	52	2	/O2 /Gy /EHsc	plateaued; Rec16 struct copy gave 28.8% (51B vs 52B), /O1 delta gave 22.6% (53B) | also tried: IMPROVED 12.9%->32.7% (+19.8%); Rec16* return dst loop under /O2 /Gy (51/52B)
 009c1520	50.0	48	0	-	missing from matched/ on disk; skipped
 009c1550	12.5	48	0	-	missing from matched/ on disk; skipped
 00b783d6	100.0	63	0	-	already matched

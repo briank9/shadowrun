@@ -1,3 +1,3 @@
 006f26e0	57.0	1743	0	/O2 /Gy	large 1.7KB function deferred
-00bd9080	56.9	51	6	/O2 /Gy	baseline 56.9% (51/51B exact); tested ctor with init list f0(0), body f0=0, /O1 /Gy, /O2 /Oi /Ot; kept 56.9%; deferred
+00bd9080	56.9	51	6	/O2 /Gy	baseline 56.9% (51/51B exact); tested ctor with init list f0(0), body f0=0, /O1 /Gy, /O2 /Oi /Ot; kept 56.9%; deferred | also tried: 51B Havok Xml_FindChildNode; ctor and /O2 /Gy variants stay 56.9% (push edi / mov esi,ecx order)
 00991130	55.7	125	0	/O2 /Gy	missing on disk (no matching file in matched/)

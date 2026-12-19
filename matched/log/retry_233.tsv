@@ -1,1 +1,1 @@
-009656a0	24.8	24.8	UNCHANGED	SHAPE	2470B partial; RTM 24.8%, def 24.8%
+009656a0	24.8	24.8	UNCHANGED	SHAPE	2470B partial; RTM 24.8%, def 24.8% | also tried: large 2470B SSE2 IK solve; default/md 24.8%, o2 3.0%, fp 1.3%; no flag gain

@@ -1,1 +1,5 @@
+009c6fc0	74.0	74.0	PARTIAL	no_gain	50B Wwise cl 1310; g4_1,3,4=74.0%, g4_2=72.0%; no improvement
+009c77d0	73.8	5.4	PARTIAL	no_gain	56B Wwise; matched/ file is 2.3% SP1 / 5.4% cl 1310 (/O2 /Gy and /arch:SSE)
 008fb3e0	73.7	2	1	default	IMPROVED 71.1%->73.7% (+2.6%); first=a before second=b fixes eax/edx assignment (38/38B)
+00ba0a0c	71.1	1	1	/O2 /Gy	38/38B Checksum_SumWords5Bit; cl14 /O2 and VC2003 /O2 and for/while variants all 71.1%, /O1 10.5%
+00782f40	70.3	2	1	default	60B Dispatch_SelectTarget; default/md/o2/fp all 70.3%; 17 structural variants did not hoist edx load of a before c==-1 je

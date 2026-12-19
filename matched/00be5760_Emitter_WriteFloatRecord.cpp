@@ -1,9 +1,9 @@
-// STATUS: 26.9% mov dx,[edx+0x50] (short store) vs original dword load then dx store; rest of order matches (51 vs 52 bytes)
-// FLAGS: /O2 /Gy /EHsc
+// STATUS: MATCH (volatile int f50 forces 32-bit mov edx,[edx+0x50] and /fp:fast eliminates float round-trip spill, 51/51B)
+// FLAGS: /O2 /Gy /EHsc /fp:fast
 
 struct Src {
     char pad_0[0x50];
-    int f50;
+    volatile int f50;
     int f54;
 };
 
@@ -32,7 +32,7 @@ static void Caller(Emitter* e, Src* s, float f, unsigned char c)
     Emit(s, e, f, c);
 }
 
-// FUNCTION: 00be5760
+// FUNCTION: 0x00be5760 ?Emit@@YAXPAUSrc@@PAUEmitter@@ME@Z
 void Emitter_WriteFloatRecord_Entry(Emitter* e, Src* s, float f, unsigned char c)
 {
     Emit(s, e, f, c);

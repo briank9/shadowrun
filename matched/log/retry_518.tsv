@@ -1,3 +1,3 @@
-00b98cb5	76.4	55	6	/O1 /Gy /GS-	improved 40.0% (52.7% on disk) -> 76.4% (54B vs 55B); 3-arg static noinline Obj_ResetAndStore_4(local_18, &param_2, param_2) matches eax=local_18, stack=param_2, and all instructions 020..031 byte-for-byte (only &param_2 in ebx vs push eax differs without LTCG)
+00b98cb5	76.4	55	6	/O1 /Gy /GS-	improved 40.0% (52.7% on disk) -> 76.4% (54B vs 55B); 3-arg static noinline Obj_ResetAndStore_4(local_18, &param_2, param_2) matches eax=local_18, stack=param_2, and all instructions 020..031 byte-for-byte (only &param_2 in ebx vs push eax differs without LTCG) | also tried: 55B Query_InvokeChainWithStringValue; LTCG custom callee ABI (eax+ebx) stays 52.7% (52.7)
 009bc970	39.2	143	0	/O2 /Gy	missing on disk (no matching file in matched/)
 0073d2e0	39.1	1548	0	/O2 /Gy	large 1.5KB function deferred

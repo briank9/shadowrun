@@ -1,3 +1,3 @@
-006f5550	84.5%	10	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 84.5%; RTM 84.5%, /Ox 84.5%, 1310 24.5%, /O1 7.7%
-0076e790	84.4%	20	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 84.4%; RTM/1310/Ox 84.4%, /O1 11.5%; all 24 permutations of f/x/k/e after count/level score 84.4% (f before e) or 83.3% (e before f)
-004e3560	83.0%	10	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 83.0%; RTM 83.0%, 1310 83.0%, /Ox 83.0%, /O1 19.1%
+006f5550	84.5%	10	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 84.5%; RTM 84.5%, /Ox 84.5%, 1310 24.5%, /O1 7.7% | also tried: unchanged partial (142B, register naming v/target/bestDiff stubborn)
+0076e790	84.4%	20	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 84.4%; RTM/1310/Ox 84.4%, /O1 11.5%; all 24 permutations of f/x/k/e after count/level score 84.4% (f before e) or 83.3% (e before f) | also tried: unchanged partial (96B, collector ctor reorders fraction and sentinel stores)
+004e3560	83.0%	10	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 83.0%; RTM 83.0%, 1310 83.0%, /Ox 83.0%, /O1 19.1% | also tried: unchanged partial (94B, esi/edi assignment stubborn)

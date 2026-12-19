@@ -1,3 +1,3 @@
-009aa1e0	87.5	87.5	PARTIAL	no_gain	128B Wwise Audio_TryEachHandler; g4_2=87.5% (g4_1=14.4%); no improvement
-00b96094	87.3	87.3	PARTIAL	no_gain	126B Text_StripCrLf; SP1/RTM 87.3%; no improvement
-00abe5a0	87.2	87.2	PARTIAL	no_gain	117B Havok CustomCachingShapePhantom::vf0E; SP1/RTM 87.2%; no improvement
+009aa1e0	87.5	87.5	PARTIAL	no_gain	128B Wwise Audio_TryEachHandler; g4_2=87.5% (g4_1=14.4%); no improvement | also tried: unchanged partial (128B AutoLock, ebx/edi swap)
+00b96094	87.3	87.3	PARTIAL	no_gain	126B Text_StripCrLf; SP1/RTM 87.3%; no improvement | also tried: unchanged partial (126B, esi/edi swap stubborn)
+00abe5a0	87.2	87.2	PARTIAL	no_gain	117B Havok CustomCachingShapePhantom::vf0E; SP1/RTM 87.2%; no improvement | also tried: unchanged partial (117B, virtual target load scheduling differs)

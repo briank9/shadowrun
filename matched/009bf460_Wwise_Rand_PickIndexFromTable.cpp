@@ -1,48 +1,49 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
-extern "C" {
-    __declspec(dllimport) int __cdecl rand(void);
-}
+extern "C" __declspec(dllimport) int rand();
 
-struct Entry {
-    unsigned long a;
-    unsigned long b;
+struct Item8 {
+    int a;
+    int b;
 };
 
-struct RandTable {
-    unsigned long pad0;
-    unsigned long pad4;
-    Entry* m_pEntries;
-    unsigned char* m_pUsed;
-    Entry* m_pCurrent;
-    unsigned short m_uCurrentIdx;
-    unsigned short m_uCount;
-    unsigned long pad18;
-    unsigned char m_flags;
+struct WwiseRandTable {
+    unsigned char pad0[8];
+    Item8* m_items;          // +0x08
+    bool* m_used;            // +0x0c
+    Item8* m_curItem;        // +0x10
+    unsigned short m_curIdx; // +0x14
+    unsigned short m_count;  // +0x16
+    unsigned char pad18[4];
+    unsigned char m_flags;   // +0x1c
 
     bool PickIndex();
 };
 
 // FUNCTION: 009bf460
-bool RandTable::PickIndex() {
+bool WwiseRandTable::PickIndex() {
+    bool* pUsed = m_used;
     bool bAllUsed = true;
-    unsigned char* pUsed = m_pUsed;
-    for (unsigned long i = 0; i < m_uCount; ++i) {
-        bAllUsed = bAllUsed && (pUsed[i] != 0);
+    bool* p = pUsed;
+    for (unsigned int i = 0; i < m_count; ++i, ++p) {
+        bAllUsed = bAllUsed && *p;
     }
-    if (bAllUsed && pUsed) {
-        for (unsigned long i = 0; i < m_uCount; ++i) {
-            pUsed[i] = 0;
+    if (bAllUsed) {
+        if (pUsed) {
+            for (unsigned int i = 0; i < m_count; ++i, ++pUsed) {
+                *pUsed = false;
+            }
         }
     }
-    unsigned short idx = (unsigned short)(rand() % m_uCount);
-    m_uCurrentIdx = idx;
+    unsigned short idx = (unsigned short)(rand() % (int)m_count);
+    m_curIdx = idx;
     if (m_flags & 2) {
-        m_pCurrent = &m_pEntries[idx];
+        m_curItem = &m_items[idx];
     }
-    if (m_pUsed) {
-        m_pUsed[idx] = 1;
+    if (m_used) {
+        m_used[idx] = true;
     }
     return bAllUsed;
 }

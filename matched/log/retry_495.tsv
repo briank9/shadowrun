@@ -1,1 +1,1 @@
-00996f70	61.2%	10	yes	1310 /O2 /Gy	existing scratch gemini_g4_00996f70_2.cpp 61.2% (g4_1 18.9%)
+00996f70	66.7	180	10	/O2 /Gy	cl1310 improved 61.2%->66.7%; exact regs/body, push ebp not shrink-wrapped | also tried: existing scratch gemini_g4_00996f70_2.cpp 61.2% (g4_1 18.9%) (61.2)

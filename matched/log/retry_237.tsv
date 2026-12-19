@@ -1,1 +1,1 @@
-00bbf080	20.3	4	12	default	RTM 20.3%, /O2 /Gy /arch:SSE2 20.3%, /fp:fast 9.1%, /O1 7.7%, no-SSE2 2.9%; kept baseline
+00bbf080	20.3	4	12	default	RTM 20.3%, /O2 /Gy /arch:SSE2 20.3%, /fp:fast 9.1%, /O1 7.7%, no-SSE2 2.9%; kept baseline | also tried: large 2587B SSE2 plane basis; default/md 20.3%, o2 2.9%, fp 1.5%; no flag gain

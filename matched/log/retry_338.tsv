@@ -1,0 +1,1 @@
+00696ee0	100.0	60	3	default	MATCH 2439/2439B; load cached LogSlot* before counter stmt in PARTY_LOG_WITH_STMT | also tried: large 2439B Netlib KeyPair; default/md 97.2%, o2 17.4%, fp 17.4%; 4 lazy-log loads remain after counter store (97.2)

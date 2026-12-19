@@ -1,1 +1,1 @@
-00bbfaa0	17.5	17.5	UNCHANGED	SHAPE	2475B partial; RTM 17.5%, def 17.5%
+00bbfaa0	17.5	17.5	UNCHANGED	SHAPE	2475B partial; RTM 17.5%, def 17.5% | also tried: large 2475B SSE2 frustum planes; default/md 17.5%, o2 3.3%, fp 1.7%; no flag gain

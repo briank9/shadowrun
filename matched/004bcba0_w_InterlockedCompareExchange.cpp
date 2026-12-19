@@ -1,23 +1,20 @@
-// STATUS: 46.7% loop/regalloc: original keeps Comperand in eax and param in ebp (O1 frame), no clean match found
+// STATUS: 100.0% MATCH (55/55B; do-while storing prev = comp before InterlockedCompareExchange removes bool flag and keeps comp in eax)
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* dst, long exch, long comp);
 
 struct Cell {
     unsigned value_0;
-    // FUNCTION: 004bcba0
     unsigned w_InterlockedCompareExchange(int param_1);
 };
 
 // FUNCTION: 004bcba0
-unsigned Cell::w_InterlockedCompareExchange(int param_1)
-{
-    unsigned Comperand = value_0;
-    unsigned Exchange;
-    bool bVar2;
+unsigned Cell::w_InterlockedCompareExchange(int param_1) {
+    unsigned comp = value_0;
+    unsigned exch;
+    unsigned prev;
     do {
-        Exchange = (Comperand - param_1 ^ Comperand) & 0xffff ^ Comperand;
-        unsigned uVar1 = (unsigned)InterlockedCompareExchange((long*)&value_0, Exchange, Comperand);
-        bVar2 = uVar1 != Comperand;
-        Comperand = uVar1;
-    } while (bVar2);
-    return Exchange & 0xffff;
+        exch = ((comp - param_1) ^ comp) & 0xffff ^ comp;
+        prev = comp;
+        comp = (unsigned)InterlockedCompareExchange((long*)&value_0, exch, comp);
+    } while (comp != prev);
+    return exch & 0xffff;
 }

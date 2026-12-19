@@ -1,1 +1,3 @@
-00be5760	26.9	2	1	/O2 /Gy /EHsc	51B Havok Emitter_WriteFloatRecord; stays 26.9% across /O2, /O1, VC2003, local/mask/volatile variants
+007a7750	27.3	1123	0	/O2 /Gy	large 1.1KB function deferred
+009a2070	27.3	399	0	/O2 /Gy	missing on disk (no matching file in matched/)
+00be5760	100.0	51	6	/O2 /Gy /EHsc /fp:fast	MATCH 26.9% -> 100.0% (51/51B exact); volatile int f50 forces 32-bit mov edx,[edx+0x50] and /fp:fast eliminates float round-trip spill | also tried: 51B Havok Emitter_WriteFloatRecord; stays 26.9% across /O2, /O1, VC2003, local/mask/volatile variants (26.9)

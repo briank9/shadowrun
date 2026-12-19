@@ -1,1 +1,1 @@
-009b5060	100.0%	20	yes	1310 /O2 /Gy	MATCH 100.0% (166/166B) from 50.0% by using ++pItem instead of pItem = pItem->pNextItem in placement-new init loop
+009b5060	100.0%	20	yes	1310 /O2 /Gy	MATCH 100.0% (166/166B) from 50.0% by using ++pItem instead of pItem = pItem->pNextItem in placement-new init loop | also tried: no improvement over existing 50.0% partial; placement-new lea/cmp vs cmp -4 (40.4)

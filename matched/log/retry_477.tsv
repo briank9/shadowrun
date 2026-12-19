@@ -1,2 +1,2 @@
-00a4e2c0	72.9%	10	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 72.9%; RTM 72.9%, /Ox 72.9%, 1310 22.5%, /O1 3.5%
-009c1970	72.8%	10	yes	1310 /O2 /Gy	existing scratch gemini_g4_009c1970_{1,2,3}.cpp 72.8%
+00a4e2c0	72.9%	10	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 72.9%; RTM 72.9%, /Ox 72.9%, 1310 22.5%, /O1 3.5% | also tried: no improvement over existing 72.9% partial
+009c1970	100.0	60	4	/O2 /Gy	cl1310 MATCH via AkArray::AddLast() + placement new int(val) | also tried: existing scratch gemini_g4_009c1970_{1,2,3}.cpp 72.8% (72.8)

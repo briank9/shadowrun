@@ -1,3 +1,3 @@
-009ca420	100.0%	40	14	/O2 /Gy (1310)	MATCH (127/127B)! Inverting `if (pp)` to `if (!pp) { ... return p; } return *pp;` places `add eax, 8; jne` inline for byte-identical match
-005f1630	34.7%	25	10	/O2 /Gy	No matched/ file; scratch gemini_g4_005f1630_1.cpp confirmed 34.7% (ties main); helper variant 17.4%
-00adf0a0	34.6%	20	8	/O2 /Gy /EHsc /arch:SSE2 /MD	No matched/ file; scratch gemini_g4_00adf0a0_1.cpp SP1/RTM/Ox/fp:fast all 34.6% (ties main)
+009ca420	100.0%	40	14	/O2 /Gy (1310)	MATCH (127/127B)! Inverting `if (pp)` to `if (!pp) { ... return p; } return *pp;` places `add eax, 8; jne` inline for byte-identical match | also tried: cl1310 MATCH via inverted if (!pp) block order
+005f1630	34.7%	25	10	/O2 /Gy	No matched/ file; scratch gemini_g4_005f1630_1.cpp confirmed 34.7% (ties main); helper variant 17.4% | also tried: no improvement over existing 34.7% partial
+00adf0a0	34.6%	20	8	/O2 /Gy /EHsc /arch:SSE2 /MD	No matched/ file; scratch gemini_g4_00adf0a0_1.cpp SP1/RTM/Ox/fp:fast all 34.6% (ties main) | also tried: no improvement over existing 34.6% partial

@@ -1,1 +1,4 @@
-0065ee60	7.4	2	1	default	27B Obj_GetDefaultOrNodeValue; volatile+unified-return matches full tail sequence (mov/shr/add/shl/mov [eax+ecx+8]), /O1 /Gy 26/27B 7.4%, mem cmp [ecx+8],0 still emits mov edx; test edx
+00bceed0	14.0	1	Y	/O2 /Gy /EHsc /arch:SSE2 /MD	improved 8.5% -> 14.0% via // COMPILER: 1310 (RTM/Ox 8.5, /O1 0.0)
+0059ab10	100.0	2	1	default	MATCH 38/38B; template __forceinline copy_impl(last, f14, first) reproduces cmp edx,edx dead copy loop (7.9%->100.0%) | also tried: confirmed 7.9%; RTM/1310/O1/Ox all 7.9 (7.9)
+0065ee60	7.4	2	1	default	27B Obj_GetDefaultOrNodeValue; volatile+unified-return matches full tail sequence (mov/shr/add/shl/mov [eax+ecx+8]), /O1 /Gy 26/27B 7.4%, mem cmp [ecx+8],0 still emits mov edx; test edx | also tried: confirmed 7.4%; RTM/1310/O1/Ox all 7.4
+0099da90	7.0	0	N	-	MISSING locally: no matching .cpp in matched/
