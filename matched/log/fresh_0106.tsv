@@ -1,0 +1,5 @@
+00618a50	70.2	2.0	yes	/O2 /Gy	Havok::hk_00618a50 partial (esi/edi swap)
+007b03e0	100.0	2.0	yes	/O2 /Gy	Session_GetFlag0x438IfReady
+00ad1c80	100.0	1.0	yes	/O2 /Gy	Havok::hk_00ad1c80
+00ad39c0	65.2	2.0	yes	/O2 /Gy	Havok::hk_00ad39c0 partial (setg vs jle)
+00b6ed10	100.0	1.0	yes	/O2 /Gy	hkVehicleDefaultAerodynamics::vf03
