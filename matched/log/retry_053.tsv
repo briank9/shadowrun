@@ -1,0 +1,3 @@
+009a8c20	0.0	131	0	/O2 /Gy	NOFILE; deferred for later pass
+009b5720	0.0	131	0	/O2 /Gy	NOFILE; deferred for later pass
+0098bb70	88.0	133	7	/O2 /Gy	NOFILE->88.0% exact 133B size; cmd.res=res before if(res==1) prevents constant folding
