@@ -1,1 +1,1 @@
-00979dd0	47.4	47.4	PARTIAL	no_gain	large Timer fn (4240B); SP1 47.4%, RTM 47.4%, def 4.7%; no improvement
+00979dd0	47.4	1	1	default	large 4240B camera update SSE2; default/md 47.4%, o2 4.7%, fp 4.6%; no flag gain
