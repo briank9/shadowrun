@@ -1,8 +1,8 @@
-// STATUS: MATCH (inline strcmp intrinsic)
+// STATUS: MATCH (intrinsic strcmp under /O2 /Gy)
+// FLAGS: /O2 /Gy
 #include <string.h>
 #pragma intrinsic(strcmp)
 // FUNCTION: 00a4de70
-int Str_CompareOrdinal(const char* a, const char* b)
-{
+int __cdecl Str_CompareOrdinal(const char* a, const char* b) {
     return strcmp(a, b);
 }
