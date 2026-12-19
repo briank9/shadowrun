@@ -1,0 +1,5 @@
+00b7b58f	55.6	63	1	/O1 /Oy- /Gy	upgraded 38.1% -> 55.6%; LTCG custom reg-ABI callee (eax/ebx)
+004390a0	45.3	64	2	default	stack arg hoist above jne; kept existing 45.3%
+00456360	100.0	65	2	default	MATCH via __int64 key comparison
+009b4cc0	3.8	66	2	/O2 /Gy (1310)	cl 13.10 spills this to stack instead of edi
+009a3290	0.0	67	3	/O2 /Gy (1310)	cl 13.10 uses lea vs mov+add prologue (rest identical)

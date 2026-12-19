@@ -1,0 +1,5 @@
+009a33f0	0.0	67	1	/O2 /Gy (1310)	twin of 009a3290; lea vs mov+add prologue
+009bbc20	17.6	74	3	/O2 /Gy (1310)	prologue mov eax,ecx before rep movsd shifted 1 byte (loop identical)
+009c6480	88.0	75	4	/O2 /Gy (1310)	cl 13.10 partial upgrade from NOFILE (75/75B, Base2 vtbl/m_id order swap)
+009accc0	88.3	77	3	/O2 /Gy (1310)	cl 13.10 partial upgrade from NOFILE (77/77B, final 2 return blocks swapped)
+009c9600	32.9	77	2	/O2 /Gy (1310)	cl 13.10 push edi hoisted before je

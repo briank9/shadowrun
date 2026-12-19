@@ -1,23 +1,21 @@
-// STATUS: 17.7% register/loop shape differs (original loads both fields through one temp in ebx, prologue pushes ebx first)
-// FLAGS: /O2 /Gy
+// STATUS: MATCH (__int64 key comparison)
+struct Entry16 {
+    __int64 key;
+    int c;
+    int d;
+};
+struct Arr {
+    Entry16* data;
+    int count;
+};
 
 // FUNCTION: 00455410
-int Array_FindPairIndex(int param_1, int param_2, int* param_3)
-{
-  int iVar1 = 0;
-  if (0 < param_3[1]) {
-    int* piVar2 = (int*)param_3[0];
-    do {
-      int t = piVar2[0];
-      if (t == param_1) {
-        t = piVar2[1];
-        if (t == param_2) {
-          return iVar1;
+int Array_FindPairIndex(__int64 key, Arr* arr) {
+    int n = arr->count;
+    for (int i = 0; i < n; ++i) {
+        if (arr->data[i].key == key) {
+            return i;
         }
-      }
-      iVar1 = iVar1 + 1;
-      piVar2 = piVar2 + 4;
-    } while (iVar1 < param_3[1]);
-  }
-  return -1;
+    }
+    return -1;
 }
