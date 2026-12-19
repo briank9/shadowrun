@@ -1,0 +1,3 @@
+00b74a22	23.6	55	6	/O1 /Oy /Gy	improved from 18.2% via __stdcall + static w_memset_stub(d, 0x10) + pinned symbol; remaining diff is LTCG custom CC (eax=this, ebx=dest, edi=0x10)
+00999bb0	18.1	403	0	-	no file on disk in matched/
+009cfca0	18.1	127	0	-	no file on disk in matched/
