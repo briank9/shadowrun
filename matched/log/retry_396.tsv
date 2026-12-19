@@ -1,0 +1,4 @@
+00bceed0	14.0	1	Y	/O2 /Gy /EHsc /arch:SSE2 /MD	improved 8.5% -> 14.0% via // COMPILER: 1310 (RTM/Ox 8.5, /O1 0.0)
+0059ab10	7.9	1	Y	/O2 /Gy /EHsc /arch:SSE2 /MD	confirmed 7.9%; RTM/1310/O1/Ox all 7.9
+0065ee60	7.4	1	Y	/O2 /Gy /EHsc /arch:SSE2 /MD	confirmed 7.4%; RTM/1310/O1/Ox all 7.4
+0099da90	0.0	0	N	-	MISSING locally: no matching .cpp in matched/

@@ -1,5 +1,5 @@
+// COMPILER: 1310
 // STATUS: 8.5% virtual call through g_dev vtable slot 5 (stdcall float args); original loads the global into ecx after the float args, keeps a push ecx float slot and rounds the product through memory; not solved
-// FLAGS: /O2 /Gy
 // FUNCTION: 00bceed0
 struct Dev { void** vt; };
 extern Dev* g_dev;
