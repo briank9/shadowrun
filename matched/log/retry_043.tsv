@@ -1,0 +1,5 @@
+009c33a0	0.0	30	1	/O2 /Gy	COMPILER 1310, jitter rand fmul order (16.2% discarded)
+009c3d80	0.0	10	0	/O2 /Gy	COMPILER 1310, twin of 009c33a0
+009d0520	0.0	10	0	/O2 /Gy	COMPILER 1310, 113B vs 115B decoder switch
+0098edf0	0.0	30	1	/O2 /Gy	COMPILER 1310, Msg field write order (20.4% discarded)
+0098ee70	0.0	15	1	/O2 /Gy	COMPILER 1310, twin of 0098edf0 (20.4% discarded)
