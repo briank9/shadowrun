@@ -1,0 +1,2 @@
+0064cba0	28.1	28.1	stuck	SHAPE	Skipped: Guard local dtor/state layout differs (+27B)
+00bb2518	47.8	47.8	stuck	SHAPE	3 flag variants tested (g3_1353) <= 47.8%; /O2 /Gy dropped to 7.7%

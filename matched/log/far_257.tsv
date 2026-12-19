@@ -1,0 +1,3 @@
+00486f50	45.1	45.1	stuck	SHAPE	2 flag variants tested (g3_1353) <= 45.1%; /Ox dropped to 9.7%
+00745e50	63.1	63.1	stuck	CODEGEN	2 flag variants tested (g3_1353) tied 63.1%
+0052a950	16.2	100.0	matched	SISTER	Rewrote from matched sister 0052aae0 (Stream* s, unsigned id, o->cls->IsA(info), else-if !info->factory) -> MATCH 100.0%
