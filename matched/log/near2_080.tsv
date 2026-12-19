@@ -1,0 +1,3 @@
+00be3700	99.2	15	8	/O2 /Gy	unchanged: x87 axis norm z fmul operand order; tried swap, self-assign, RTM
+00c0a2e0	99.2	15	13	/O2 /Gy	unchanged: x87 ia.x*jac.ang0.x operand order; tried swap, self-assign, Pad, RTM
+00b2c7a0	99.2	15	7	/O2 /Gy	unchanged: loop 2 out.m_data vs pa->id movzx order; tried cmp swap, Tn, local data, RTM
