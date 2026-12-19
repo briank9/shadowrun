@@ -1,5 +1,6 @@
-// STATUS: 10.5% missing the and esp,-16 stack alignment in the frame (push ebp frame OK, rest of body matches with /O2 /Oy- /Gy)
-// FLAGS: /O2 /Oy- /Gy
+// FUNCTION: 0x00544900
+// STATUS: MATCH (live __declspec(align(16)) local under /O2 /Gy triggers and esp,-16 frame)
+// FLAGS: /O2 /Gy
 struct ObjUpd {
     virtual void s0();
     virtual void s1();
@@ -31,10 +32,13 @@ struct ObjUpd {
     unsigned flags_84;
 };
 
-// FUNCTION: 00544900
+struct __declspec(align(16)) Align16 { int x; };
+
 void Obj_UpdateIfFlagsIdle(ObjUpd* p) {
     unsigned f = p->flags_84 & 0x18u;
     if (f == 0 || f == 8) {
-        p->s25(0);
+        Align16 a;
+        a.x = 0;
+        p->s25(a.x);
     }
 }
