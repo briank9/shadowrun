@@ -1,0 +1,5 @@
+00b48130	10.3	1.0	yes	/O2 /Gy	Havok_FUN_00b48130 partial
+00b49580	3.9	1.0	yes	/O2 /Gy	hkPackfileObjectUpdateTracker::vf03 partial
+00ba4996	9.2	1.0	yes	/O2 /Gy	FUN_00ba4996 partial
+00beac90	97.4	2.0	yes	/O2 /Gy	Havok_FUN_00beac90 partial (swapped fld/fadd at +0x10)
+00476640	24.7	1.0	yes	/O2 /Gy	FUN_00476640 partial

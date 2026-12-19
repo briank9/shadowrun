@@ -1,0 +1,5 @@
+00ab0eb0	10.0	1.0	yes	/O2 /Gy /EHs-c-	hkStiffSpringChainData::ctor_dtor partial
+00acbcf0	37.8	1.0	yes	/O2 /Gy /EHs-c-	hkSimpleConstraintContactMgr::Factory::vf02 partial
+00acbef0	48.7	1.0	yes	/O2 /Gy	Havok::hk_00acbef0 partial
+00b1b010	3.9	1.0	yes	/O2 /Gy /EHs-c-	hkContinuousSimulation::ctor_dtor partial
+00b28bb0	19.8	1.0	yes	/O2 /Gy /EHs-c-	hkBroadPhase::vf00 partial
