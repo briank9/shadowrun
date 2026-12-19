@@ -1,0 +1,2 @@
+00507d60	21.6	1487	0	-	skipped large far function (1487B, SHAPE +6 bytes, same calls, insn 45%: expression/branch/type shape)
+00957840	15.0	1366	0	-	skipped large far function (1366B, CALLS ours 33 vs 35: inlining/helpers differ)
