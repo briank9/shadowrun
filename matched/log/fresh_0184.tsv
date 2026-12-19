@@ -1,0 +1,5 @@
+00a4a910	100.0	15	1	default	dllimport TlsGetValue + _ReadWriteBarrier
+00a4f710	100.0	15	1	default	direct translation
+00a4fd60	100.0	15	1	default	direct translation
+00a4fdd0	100.0	15	1	default	direct translation
+00a81aa0	100.0	15	1	default	direct translation

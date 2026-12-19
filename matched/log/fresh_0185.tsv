@@ -1,0 +1,5 @@
+00ac0130	100.0	15	2	default	compute k = n * 3 before m4
+00b5e2a0	7.5	15	2	/O2 /Gy /EHsc	7.5% x87 float constant/store order differs
+00b6ce10	9.8	15	2	/O2 /Gy /EHsc	9.8% x87 fcom/fstp sequence differs
+00b8f20d	100.0	15	2	/O1 /Gy /EHsc /arch:SSE2	/O1 /Gy /EHsc /arch:SSE2
+00bd9900	92.5	15	5	default	92.5% push edi / mov ecx, g_cs order only
