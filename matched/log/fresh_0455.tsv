@@ -1,0 +1,3 @@
+006745b0	88.8	2	yes	/O2 /Gy /EHsc /MD	169/169B, eax/ecx swapped in prologue
+00a6da40	100.0	2	yes	/O2 /Gy /EHsc /MD	MATCH unrolled float copy prevents hoisting bodyA read
+00ade2f0	83.4	2	yes	/O2 /Gy /EHsc /MD	169/169B, switch dispatch with register swap
