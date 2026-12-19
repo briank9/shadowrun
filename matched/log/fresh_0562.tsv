@@ -1,0 +1,3 @@
+00b24220	65.4	3	yes	/O2 /Gy /EHs-c-	269B vs 268B; /EHs-c- removed EH frame
+00a4b150	30.9	1	yes	/O2 /Gy	249B vs 269B; init sequence diff
+00ad2030	100.0	4	yes	/O2 /Gy	MATCH (_ReadWriteBarrier + __rdtsc + member helpers + *dt >= m_c)

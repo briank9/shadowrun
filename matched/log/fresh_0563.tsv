@@ -1,0 +1,3 @@
+00b449a0	27.1	1	yes	/O2 /Gy	aligned Vec4 constraint loop; stack layout diff
+00a58be0	21.9	1	yes	/O2 /Gy	array reserve/copy; regalloc diff
+00ac2570	100.0	1	yes	/O2 /Gy	MATCH (first-try match; hkSmallArray 0x8000 mask)
