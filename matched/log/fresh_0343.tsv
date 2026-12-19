@@ -1,0 +1,5 @@
+00a53bb0	DIFF	96.4%	outbox/g6/matched/00a53bb0_hkTriangleShape_vf0E.cpp	fld operand order at 027 (eax vs ecx+0x30)
+00a60d30	MATCH	100.0%	outbox/g6/matched/00a60d30_hkBaseObject_ctor_dtor.cpp	8-byte pad in hkReferencedObject puts hkShapeContainer at +0x10
+00a68ee0	DIFF	89.3%	outbox/g6/matched/00a68ee0_hkSingleShapeContainer_ctor_dtor.cpp	m_1c=0 scheduled before m_translation.w=0.0f
+00b489a0	MATCH	100.0%	outbox/g6/matched/00b489a0_hkRenamedClassNameRegistry_vf05.cpp	check bool ok directly after isValid(&ok, idx)
+00b50110	MATCH	100.0%	outbox/g6/matched/00b50110_hkRenamedClassNameRegistry_vf05_dup.cpp	check bool ok directly after isValid(&ok, idx)
