@@ -1,0 +1,5 @@
+0089fd50	12.5	16	14	/O1 /Gy	improved from 6.2%: /O1 /Gy
+0058dde0	15.4	52	44	/O2 /Gy	existing matched/ copy
+00448610	6.0	63	59	/O2 /Gy /EHsc /arch:SSE2	unchanged existing partial
+006fa680	5.9	101	95	/O2 /Gy /EHsc /arch:SSE2	unchanged existing partial
+00922570	10.0	70	63	/O2 /Gy /EHsc /arch:SSE2	improved from 5.7%: count > index with ternary size

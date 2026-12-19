@@ -1,0 +1,5 @@
+0053acb0	20.9	103	81	/O2 /Gy /EHsc /arch:SSE2	unchanged: tested double/SSE2/emmintrin/u64
+00632720	20.9	91	72	/O1 /Gy	unchanged existing partial
+006e9330	20.9	67	53	/O2 /Gy /EHsc /arch:SSE2	unchanged existing partial
+0098b150	20.8	24	19	/O2 /Gy /EHsc /arch:SSE2	unchanged: tested p_local/o1/rtm/1310/ctor
+006be520	20.7	67	53	/O2 /Gy /EHsc /arch:SSE2	unchanged existing partial

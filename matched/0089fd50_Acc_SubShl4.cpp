@@ -1,10 +1,5 @@
-// STATUS: 6.2% partial (see note in log)
+// STATUS: 12.5% improved from 6.2% (/O1 /Gy)
+// FLAGS: /O1 /Gy
+struct Acc { int value; void SubShl4(int a); };
 // FUNCTION: 0089fd50
-struct Acc {
-  int value;
-  void SubShl4(int a);
-};
-
-void Acc::SubShl4(int a) {
-  value += (-a) << 4;
-}
+void Acc::SubShl4(int a) { value -= (a << 4); }
