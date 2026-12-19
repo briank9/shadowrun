@@ -1,0 +1,5 @@
+00b42050	100.0	MATCH	00b42050_Havok_hk_00b42050.cpp
+00b57470	26.4	DIFF 26.4%	00b57470_hkMotorAction_vf06.cpp
+00ee2cf0	29.1	DIFF 29.1%	00ee2cf0_hkGenericConstraintData_ctor_dtor.cpp
+00a6cb70	93.7	DIFF 93.7%	00a6cb70_hkClosestRayHitCollector_vf00.cpp
+00aae970	100.0	MATCH	00aae970_hkSimpleShapePhantom_vf00.cpp
