@@ -1,12 +1,21 @@
-// FLAGS: /O2 /Gy /arch:SSE
-struct Timer { double GetPerfCounterSeconds(); };
+// STATUS: MATCH
+// FUNCTION: 0x0042d9c0
+struct Timer {
+    double GetPerfCounterSeconds();
+};
 extern Timer* g_126dee8;
-struct CSRMainMenu { void* vptr; char pad_4[0xa8 - 4]; void vf07(int a, int b); };
-struct CSRBasicTrainingLoading : CSRMainMenu { void PickUniqueRandom(); void vf07(int a, int b); };
-// FUNCTION: 0042d9c0
+struct CSRMainMenu {
+    void* vptr;
+    char pad_4[0xa8 - 4];
+    void vf07(int a, int b);
+};
+struct CSRBasicTrainingLoading : CSRMainMenu {
+    void PickUniqueRandom();
+    void vf07(int a, int b);
+};
 void CSRBasicTrainingLoading::vf07(int param_2, int param_3) {
     double t = g_126dee8->GetPerfCounterSeconds();
-    if (t - *(double*)((char*)this + 0xa8) > 10.0) {
+    if (10.0 < t - *(double*)((char*)this + 0xa8)) {
         PickUniqueRandom();
     }
     CSRMainMenu::vf07(param_2, param_3);
