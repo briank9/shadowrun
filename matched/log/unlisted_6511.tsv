@@ -1,0 +1,5 @@
+009519d0	82.9	60	38	default	improved from 65.9%: bool stdcall returning Helper(Tn(a), b, &b) with reused param slot
+00953510	100.0	0	0	default	already matched
+009546b0	100.0	0	0	default	already matched
+0098e230	100.0	15	5	/O2 /Gy	COMPILER 1310, new match (AkHashList::Iterator::operator++)
+0098e290	100.0	15	5	/O2 /Gy	COMPILER 1310, new match (twin of 0098e230)
