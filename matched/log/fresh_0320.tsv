@@ -1,0 +1,5 @@
+00a98e10	22.1	DIFF 22.1%	00a98e10_Havok_FUN_00a98e10.cpp
+00a9b040	31.3	DIFF 31.3%	00a9b040_Havok_Xml_WriteBridgeAtom.cpp
+00a9b0b0	31.3	DIFF 31.3%	00a9b0b0_Havok_Atoms_AddBridgeAtom.cpp
+00aadbe0	100.0	MATCH	00aadbe0_hkSimpleShapePhantom_vf01.cpp
+00ab1d60	100.0	MATCH	00ab1d60_hkSphereMotion_vf07.cpp
