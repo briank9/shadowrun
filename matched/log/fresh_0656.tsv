@@ -1,0 +1,3 @@
+005003a0	Math_QuatToMatrix	PARTIAL	8.3%	outbox/g5/matched/005003a0_Math_QuatToMatrix.cpp	PARTIAL; double-promoted SSE2 quat-to-3x4 matrix (505B vs 530B)
+00b59160	Havok::hk_00b59160	PARTIAL	19.9%	outbox/g5/matched/00b59160_Havok_hk_00b59160.cpp	PARTIAL; body nearly identical (533B vs 530B); missing hoisted xor ebp/push ebx
+00a3fd70	hkInterleavedSkeletalAnimation::ctor_dtor	PARTIAL	16.6%	outbox/g5/matched/00a3fd70_hkInterleavedSkeletalAnimation_ctor_dtor.cpp	PARTIAL; interleaved skeletal anim lerp+nlerp loop
