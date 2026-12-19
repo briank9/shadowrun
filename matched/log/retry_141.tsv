@@ -1,0 +1,3 @@
+009bd310	10.5	447	1	/O2 /Gy	existing 11.1% in status.tsv left untouched
+009d6c40	100.0	447	5	/O2 /Gy	MATCH (bitfield SinkPair + hoisted ba/spb locals)
+009d1bb0	0.0	451	0	/O2 /Gy	calls custom-cc helper 009d1a60; skipped
