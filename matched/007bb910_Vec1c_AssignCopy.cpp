@@ -1,4 +1,4 @@
-// STATUS: 37.5% (all logic right; copy loop dest address computed (k+p)+data vs original data+k+p, 2 bytes short -> shifted score; src in edx vs eax)
+// STATUS: 73.6% (640/640B) changed local src to const T* volatile src = o.data; aligns size and tail; copy loop still differs (indexed [ecx+ebx] vs [ecx-0x14])
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -29,7 +29,7 @@ template<class T> struct Array {
         if (this != &o) {
             int n = o.capacity;
             if (n > 0) {
-                const T* src = o.data;
+                const T* volatile src = o.data;
                 if (n != capacity) {
                     if (data) delete[] data;
                     capacity = n;
