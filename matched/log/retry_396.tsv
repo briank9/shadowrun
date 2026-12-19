@@ -1,0 +1,1 @@
+0065ee60	7.4	2	1	default	27B Obj_GetDefaultOrNodeValue; volatile+unified-return matches full tail sequence (mov/shr/add/shl/mov [eax+ecx+8]), /O1 /Gy 26/27B 7.4%, mem cmp [ecx+8],0 still emits mov edx; test edx
