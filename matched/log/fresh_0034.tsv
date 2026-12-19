@@ -1,0 +1,5 @@
+00614bc0	100.0	14	1	/O2 /Gy /EHsc /arch:SSE2	new file, MATCH (set float at +0x24 to 1.0f)
+0098ae10	100.0	14	1	/O2 /Gy /EHsc /arch:SSE2	new file, MATCH (CritSec ctor calling InitializeCriticalSection)
+00a4b7e0	100.0	14	2	/O2 /Gy /EHsc /arch:SSE2	new file, MATCH (virtual seek(+0x24) with m_val at +0x8)
+00a4bb00	100.0	14	1	/O2 /Gy /EHsc /arch:SSE2 /MD	new file, MATCH (ftell(m_file) with /MD)
+00ad9c00	100.0	14	1	/O2 /Gy /EHsc /arch:SSE2	new file, MATCH (m_count++; m_ptr = p)
