@@ -1,4 +1,4 @@
-// STATUS: 22.1% 1316 of 1312 bytes, prefetch guard shifts matrix loop by four bytes
+// STATUS: 78.1% 1314 of 1312 bytes, numBones reloaded instead of stack-cached and matmul xmm load order differs
 #include <xmmintrin.h>
 struct Mat3x4 {
   float m[4][3];
@@ -38,20 +38,19 @@ void Skeleton::Skel_ComposeBoneMatrices()
   const char* pl = (const char*)pose;
   _mm_prefetch(pl, _MM_HINT_T0);
   pi += 128;
-  if (pw < endW - 128) {
+  if (pw + 128 < endW) {
     _mm_prefetch(pl + 128, _MM_HINT_T0);
     _mm_prefetch(pp + 128, _MM_HINT_T0);
     _mm_prefetch(pw + 128, _MM_HINT_T0);
-    pw += 256;
-    pl += 256;
-    pp += 256;
-  } else {
     pw += 128;
     pl += 128;
     pp += 128;
   }
+  pw += 128;
+  pl += 128;
+  pp += 128;
 
-  for (int index = 1; index < count; ++index) {
+  for (int index = 1; index < numBones; ++index) {
     if (pi < endI) {
       _mm_prefetch(pi, _MM_HINT_T0);
       pi += 128;
