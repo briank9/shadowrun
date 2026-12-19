@@ -1,0 +1,5 @@
+00a4b980	100.0	Initial 100.0% MATCH
+00a87ad0	6.0	First-pass partial (6.0%)
+00aadd10	100.0	100.0% MATCH via hkArray member destructor after vtbl store
+00ac1370	100.0	100.0% MATCH via hkArray member destructor after vtbl store
+00b57c90	100.0	100.0% MATCH returning out pointer
