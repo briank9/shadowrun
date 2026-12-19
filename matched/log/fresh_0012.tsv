@@ -1,0 +1,5 @@
+00a5eaa0	0.0	1	0	-	this-adjust thunk: sub ecx, 0x14; jmp 00a5eab0
+00a61870	100.0	5	1	default	MATCH: mov eax, 0x80; ret 4 (8/8B)
+00a61890	0.0	1	0	-	this-adjust thunk: sub ecx, 0x10; jmp 00a618d0
+00a628e0	0.0	1	0	-	this-adjust thunk: sub ecx, 0x10; jmp 00a628f0
+00a633d0	0.0	1	0	-	this-adjust thunk: sub ecx, 0x10; jmp 00a633e0
