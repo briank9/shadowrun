@@ -1,0 +1,3 @@
+006f3be0	Server_AllocConsoleAndTitle	PARTIAL	99.2%	0	main already at 99.2% (1694B); skipped redundant edits
+00783a50	Game_ReleaseSoundAndAI	PARTIAL	99.2%	0	main already at 99.2% (524B); skipped redundant edits
+00ae4c70	Havok::Physics_NumericJacobianColumn	PARTIAL	99.2%	4	main already at 99.2%; tested 4 mul4/operand-order variants (99.2%, 99.2%, 99.2%, 68.0%), no gain over main
