@@ -1,13 +1,16 @@
+// STATUS: 100.0% MATCH (50/50B; 16-byte struct { double a; int b; int c; } passed by value to __stdcall State_SetByFlag)
+struct Arg16 {
+    double a;
+    int b;
+    int c;
+};
+
+void __stdcall State_SetByFlag(int p, Arg16 arg);
+
 // FUNCTION: 0074f3f0
-struct Quad {
-    float a, b, c, d;
-};
-struct Obj {
-    void SetState(int flag, Quad q);
-    void Wrap(int flag);
-};
-void Obj::Wrap(int flag) {
-    Quad q;
-    q.a = 0.0f; q.b = 0.0f; q.c = 0.0f;
-    SetState(flag, q);
+void __stdcall Wrap_SetStateByFlag(int p) {
+    Arg16 arg;
+    arg.a = 0.0;
+    arg.b = 0;
+    State_SetByFlag(p, arg);
 }
