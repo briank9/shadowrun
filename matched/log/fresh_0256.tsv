@@ -1,0 +1,5 @@
+00b5df60	79.3	2.0	yes	/O2 /Gy /EHs-c-	Havok_FUN_00b5df60 partial (82/82B)
+00e91340	100.0	1.0	yes	/O2 /Gy /EHs-c-	StaticInit_00e91340
+0044ed90	95.2	1.0	yes	/O2 /Gy	Buffer_ClearBlocks partial
+004b8d40	86.7	2.0	yes	/O2 /Gy /EHs-c-	Connect::DisplayStringTable::vf00 partial (83/83B)
+007d8200	86.7	2.0	yes	/O2 /Gy	Havok::hk_007d8200 partial

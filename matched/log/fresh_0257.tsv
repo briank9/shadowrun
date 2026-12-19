@@ -1,0 +1,5 @@
+007d8260	86.7	2.0	yes	/O2 /Gy	Havok::hk_007d8260 partial
+007d8320	86.7	2.0	yes	/O2 /Gy	Havok::hk_007d8320 partial
+007d8380	86.7	2.0	yes	/O2 /Gy	Havok::hk_007d8380 partial
+0083a040	86.7	2.0	yes	/O2 /Gy /EHs-c-	sr::State_MoveToFire::vf00 partial (83/83B)
+008a2080	23.3	1.0	yes	/O2 /Gy /arch:SSE2	FUN_008a2080 partial
