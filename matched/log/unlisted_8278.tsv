@@ -1,0 +1,3 @@
+0058ada0	100.0	366	3	-	matched (Obj::Eq with if-return-true)
+00573d50	100.0	368	1	-	matched (Array<E>::Assign2 sister of 005742b0)
+009dbf20	100.0	372	0	-	already matched

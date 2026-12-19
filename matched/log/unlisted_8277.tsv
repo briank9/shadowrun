@@ -1,0 +1,3 @@
+009f5490	100.0	360	0	-	already matched
+00b86021	0.0	360	0	-	skipped (variant cmp switch)
+0053dea0	100.0	363	1	-	matched (Vec3*Mat4 returning out)
