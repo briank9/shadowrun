@@ -1,0 +1,3 @@
+00acb8a0	0.1	15	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	draft partial; hkSimpleConstraintContactMgr vf05
+00b23f20	0.7	15	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	draft partial; hk3AxisSweep vf08
+00a56a80	33.4	15	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	draft partial; hkAabbUtil::calcAabb
