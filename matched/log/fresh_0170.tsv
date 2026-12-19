@@ -1,0 +1,5 @@
+00b71340	100.0	0	3	/O2 /Gy /GS-	MATCH (/O2 /Gy /GS-, align(16) 0x10 local)
+00eaa210	100.0	0	3	/O2 /Gy /GS-	MATCH (/O2 /Gy /GS-, hkFinishLoadedObjectFlag)
+00ee4110	100.0	0	3	/O2 /Gy /GS-	MATCH (/O2 /Gy /GS-, hkFinishLoadedObjectFlag)
+00ee4150	100.0	0	3	/O2 /Gy /GS-	MATCH (/O2 /Gy /GS-, hkFinishLoadedObjectFlag)
+00491d20	1.6	0	2	default	sret RefPtr; extra stack local shape not matched
