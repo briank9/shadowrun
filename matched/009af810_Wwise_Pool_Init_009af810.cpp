@@ -1,14 +1,16 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 009af810
+
+inline void* operator new(unsigned int, void* p) { return p; }
+inline void operator delete(void*, void*) {}
 
 namespace AK {
 namespace MemoryMgr {
 void* __cdecl Malloc(long poolId, unsigned long size);
 }
 }
-
-inline void* __cdecl operator new(unsigned int, void* p) { return p; }
 
 struct Item {
     unsigned long m_0;
@@ -46,7 +48,7 @@ int AkList::Pool_Init_009af810(unsigned long minItems, unsigned long maxItems, l
             m_pFree = m_pvMemStart;
             ListItem* pItem = m_pvMemStart;
             for (unsigned long i = 0; i < m_ulMinNumListItems; ++i) {
-                new (&pItem->item) Item();
+                if ((unsigned long)pItem != (unsigned long)-4) pItem->item.m_0 = 0;
                 pItem->pNextItem = pItem + 1;
                 pItem = pItem->pNextItem;
             }
