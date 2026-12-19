@@ -1,19 +1,14 @@
-// STATUS: 18.1% throw of a ComErr temporary; original writes the object in place with a literal vtable, no temp copy (not closed)
+// FLAGS: /O2 /Gy
+extern "C" __declspec(noreturn) void __stdcall MyThrow(void*, void*);
 extern char g_vtbl_comerr[];
-
-struct ComErr {
-  void* vptr;
-  int a;
-  int b;
-  int c;
-};
-
+extern _s__ThrowInfo g_throwinfo;
+struct ComErr { void* vptr; int a; int b; int c; };
 // FUNCTION: 0098a500
-void ThrowComErr(int a, int b) {
+void __cdecl ThrowComErr(int a, int b) {
   ComErr e;
   e.vptr = g_vtbl_comerr;
   e.a = a;
   e.b = b;
   e.c = 0;
-  throw e;
+  MyThrow(&e, &g_throwinfo);
 }
