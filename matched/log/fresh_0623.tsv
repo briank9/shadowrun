@@ -1,0 +1,3 @@
+00a4fb70	100.0	20	1	/O2 /GS-	MATCH 396/396B: 2048B symBuf, IMAGEHLP_LINE64, dllimport GetCurrentProcess/_snprintf, strcmp WinMain
+00ac2970	13.4	15	1	/O2 /GS-	hkEntity ctor switch 2..8 skeleton; 296/396B (missing non-throw operator new null-check emission)
+00a5bfc0	3.7	10	1	/O2 /GS-	hkPlaneShape::vf08 unrolled 4x dot-sub-w loop; 621/399B
