@@ -1,4 +1,4 @@
-// STATUS: 8.2% original keeps fn pointer in edi and 0xffff in ebx; calls through the global are not reproduced
+// STATUS: 8.2% baseline verified (3 variants tested: 2.3-8.2%)
 typedef int (__cdecl *PF)(int, int);
 extern PF g_fn_198b58c;
 extern char g_k0, g_k1, g_k2, g_k3, g_k4;

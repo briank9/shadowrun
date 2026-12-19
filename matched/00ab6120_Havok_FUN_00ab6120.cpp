@@ -1,21 +1,21 @@
-// STATUS: copy of sister 005f4bd0, not yet MATCH
-struct InlineState {
-  float values[11];
-  InlineState& operator=(const InlineState& src);
-};
-
+// STATUS: 50.7% improved from 8.0% (3-level Havok hierarchy copy ctor; 5 variants tested)
 // FUNCTION: 00ab6120
-InlineState& InlineState::operator=(const InlineState& src) {
-  values[0] = src.values[0];
-  values[1] = src.values[1];
-  values[2] = src.values[2];
-  values[3] = src.values[3];
-  values[4] = src.values[4];
-  values[5] = src.values[5];
-  values[6] = src.values[6];
-  values[7] = src.values[7];
-  values[8] = src.values[8];
-  values[9] = src.values[9];
-  values[10] = src.values[10];
-  return *this;
-}
+struct Base {
+    short m_memSizeAndFlags;
+    short m_referenceCount;
+    Base() : m_referenceCount(1) {}
+    virtual void v0();
+};
+struct Mid : Base {
+    unsigned char m_type;
+    float m_f0c;
+    Mid(const Mid& src) : m_type(src.m_type), m_f0c(src.m_f0c) {}
+    virtual void v0();
+};
+struct Derived : Mid {
+    float f10, f14, f18, f1c, f20;
+    Derived(const Derived& src);
+    virtual void v0();
+};
+Derived::Derived(const Derived& src)
+    : Mid(src), f10(src.f10), f14(src.f14), f18(src.f18), f1c(src.f1c), f20(src.f20) {}

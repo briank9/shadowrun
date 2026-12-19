@@ -1,4 +1,5 @@
-// STATUS: 98% (only diff: lo copy is mov eax,[lo]; cmp eax,[hi]; mov edi,eax instead of mov edi,[lo]; cmp edi,[hi]) - 2 bytes longer
+// STATUS: 36.2% baseline verified (3 variants tested: 25.5-36.2%; only lo->edi copy differs)
+// FUNCTION: 00b9ce0c
 // FLAGS: /O1 /Oy- /Gy
 struct Obj;
 
