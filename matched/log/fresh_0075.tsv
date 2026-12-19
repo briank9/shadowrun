@@ -1,0 +1,5 @@
+00a65420	82.4	34	10	/O2 /Gy /EHsc /arch:SSE2	partial 82.4%, 34/34B bitfield shl/sar vs shr/movsx
+00a85210	100.0	34	1	/O2 /Gy /EHsc /arch:SSE2	new file, if m_flag tail-call else cdecl sub_00af6640
+00aa06d0	0.0	34	0	-	custom regcall helper (eax=&g_00fe0a04, ecx=arg0, esi=arg2)
+00aa2b10	0.0	34	0	-	custom regcall byte scan (eax=ptr, dl=char)
+00ab6a90	100.0	34	2	/O2 /Gy /EHsc /arch:SSE2	new file, return hkBool(m_a != 0 && m_b != 0)

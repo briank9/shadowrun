@@ -1,0 +1,5 @@
+00674a60	100.0	34	1	/O2 /Gy /EHsc /arch:SSE2	new file, sub_00678290, delete global, zero
+0073fe80	100.0	34	1	/O2 /Gy /EHsc /arch:SSE2	new file, twin of 0073fe50
+00a4b8c0	100.0	34	1	/O2 /Gy /EHsc /arch:SSE2	new file, dtor freeing m_buf then base dtor
+00a4f830	100.0	34	1	/O2 /Gy /EHsc /arch:SSE2	new file, vcall + m_a - m_b or -1
+00a60050	100.0	34	1	/O2 /Gy /EHsc /arch:SSE2	new file, table byte lookup p + base + c*6 + d*5 + 0x20

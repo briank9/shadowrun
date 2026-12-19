@@ -1,0 +1,5 @@
+00ac12a0	57.6	33	7	/O2 /Gy /EHsc /arch:SSE2 /GS-	partial 57.6%, 32/33B, push 0 vs xor eax,eax; push eax
+00ad2000	100.0	33	2	/O2 /Gy /EHsc	new file, base ctor m_refCount(1) + x87 floats
+00ad9c20	100.0	33	1	/O2 /Gy /EHsc /arch:SSE2	new file, if a->m_p byte|=flags else m_mask|=flags
+00b46e10	100.0	33	1	/O2 /Gy /EHsc /arch:SSE2	new file, 48B struct loop copying m_28 to m_2c/m_24
+00b65a50	100.0	33	2	/O2 /Gy /EHsc	new file, base ctor m_refCount(1) + x87 floats
