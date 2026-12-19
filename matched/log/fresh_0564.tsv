@@ -1,0 +1,3 @@
+00610fc0	19.3	1	yes	/O2 /Gy /EHsc	Stream EH frame; member offsets diff
+00a59550	100.0	2	yes	/O2 /Gy /EHs-c-	MATCH (/EHs-c- + inline virtual ~hkBaseObject)
+00a5ac70	100.0	2	yes	/O2 /Gy /EHs-c-	MATCH (/EHs-c- + inline virtual ~hkBaseObject)
