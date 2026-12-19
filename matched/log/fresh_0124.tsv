@@ -1,0 +1,5 @@
+00a94e00	35.3	4	2	/O2 /Gy	partial: Entry8 pack(2) offset +0x36
+00ac0180	100.0	2	1	/O2 /Gy	MATCH hkBallSocketChainData::vf04
+00af7cd0	100.0	2	1	/O2 /Gy	MATCH hk_00af7cd0 __thiscall lookup
+00b49540	100.0	2	1	/O2 /Gy	MATCH hkPackfileObjectUpdateTracker::vf02
+00b49910	56.9	4	2	/O2 /Gy	partial: mov edx/ecx scheduling + xor eax
