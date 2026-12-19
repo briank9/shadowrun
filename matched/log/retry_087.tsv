@@ -1,0 +1,3 @@
+009ca2c0	100.0	213	3	cl1310 /O2 /Gy	MATCH: 4-byte RefVal + ref.IsInstance()
+00ab6920	39.4	213	0	cl1400 /O2 /Gy	SKIPPED: existing status.tsv 39.4% Havok dual hkTransform ctor
+00b02240	0.0	213	0	cl1400 /O2 /Gy	SKIPPED: complex x87 Havok transform

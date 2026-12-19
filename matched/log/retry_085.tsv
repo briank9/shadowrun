@@ -1,0 +1,3 @@
+009c9f10	94.2	206	2	cl1310 /O2 /Gy	NO_FILE; existing status.tsv 94.2% not beaten (got 26.4%, not staged)
+00c0b900	0.0	206	0	cl1400 /O2 /Gy	SKIPPED: Havok gravity switch loop
+0044a160	0.0	207	0	cl1400 /O2 /Gy	SKIPPED: search+alloc+memcpy
