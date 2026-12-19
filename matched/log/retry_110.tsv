@@ -1,0 +1,3 @@
+0098f4f0	100.0	268	1	/O2 /Gy (1310)	MATCH first try: AutoLock + MaskList::Find + added-mask bit checks + virtual GetSub()->Release()
+00991ed0	92.5	268	7	/O2 /Gy (1310)	NOFILE partial (268/268B): explicit IterPair* out param matches call & size; only ebx/edi swap in loop 1
+0099bdb0	28.7	268	2	/O2 /Gy (1310)	NOFILE partial (260/268B): switch 0..5 jump table + unlink + pool-or-free
