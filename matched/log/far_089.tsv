@@ -1,0 +1,1 @@
+007c1570	67.7	120	1	/O2 /Gy /EHsc /arch:SSE2	existing 67.7% kept; stack slot order and two 3x4 matrix products (4605 vs 4617B) unchanged
