@@ -1,0 +1,2 @@
+00580480	38.2	38.2	stuck	SHAPE	Skipped: loop alignment and branch layout (518 vs 513B)
+00648620	84.0	84.0	stuck	CODEGEN	Skipped: load init scheduling and relay-scan registers (1978B)
