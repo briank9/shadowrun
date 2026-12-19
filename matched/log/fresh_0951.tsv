@@ -1,0 +1,1 @@
+00831570	86.2	109	7	default	unchanged; 7 variants tested (int/void*/uint/no-SSE2 all regressed)
