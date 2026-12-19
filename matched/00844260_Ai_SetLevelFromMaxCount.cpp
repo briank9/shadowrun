@@ -1,4 +1,4 @@
-// STATUS: 22.0% logic/switch identical; original frees ebp in the and-esp frame (push ebp after ebx, this in ebp), ours spills this - likely LTCG-only (22 exe functions share this frame, none matched)
+// STATUS: MATCH (100.0%, was 22.0%) removed spurious __declspec(align(8)) on CacheIter
 struct Entity {
   virtual void v0();
   virtual void v1();
@@ -65,7 +65,7 @@ struct Entity {
 };
 
 struct Cache;
-struct __declspec(align(8)) CacheIter {
+struct CacheIter {
     Cache* cache;
     int pos;
     CacheIter(Cache* c) : cache(c), pos(0) {}

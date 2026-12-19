@@ -1,4 +1,4 @@
-// STATUS: 56.0% only register choice differs: original keeps -1 in ebx and uses ebp for this inside the and esp,-8 EH frame (no matched file has that shape; likely LTCG)
+// STATUS: MATCH (100.0%, was 56.0%) removed spurious __declspec(align(8)) on CacheIter
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -59,7 +59,7 @@ struct Entity {
 };
 
 struct Cache;
-struct __declspec(align(8)) CacheIter {
+struct CacheIter {
     Cache* cache;
     int pos;
     CacheIter(Cache* c) : cache(c), pos(0) {}
