@@ -1,0 +1,3 @@
+00ad59c0	PARTIAL	10.2%	Havok::hk_00ad59c0 (1793B, RTM improved 6.2%->10.2%)
+00ab6df0	PARTIAL	12.2%	hkPointToPathConstraintData::vf07 (1891B, RTM improved 8.0%->12.2%)
+00a52e30	PARTIAL	6.5%	hkCapsuleShape::vf07 (1960B, SP1)
