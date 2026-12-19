@@ -1,0 +1,3 @@
+006f5550	84.5	0	yes	/O2 /Gy	unchanged partial (142B, register naming v/target/bestDiff stubborn)
+0076e790	84.4	0	yes	/O2 /Gy	unchanged partial (96B, collector ctor reorders fraction and sentinel stores)
+004e3560	83.0	0	yes	/O2 /Gy	unchanged partial (94B, esi/edi assignment stubborn)
