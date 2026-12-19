@@ -1,4 +1,4 @@
-// STATUS: 69.2% only block layout differs: the r>=want "return res" epilogue is not tail-merged/moved after the r<want branch (original: mov eax,edx at the shared end)
+// STATUS: MATCH
 struct RateVal { unsigned lo; unsigned hi; };
 
 struct NetConn {
@@ -49,18 +49,17 @@ unsigned NetConn::ComputeSendRateBudget(unsigned want)
             if (noFlag)
                 res += 50;
             if (mode == 1)
-                return ((res - 200) >> 1) + 200;
+                res = ((res - 200) >> 1) + 200;
         }
     } else {
-        unsigned v = 0;
+        res = 0;
         if (load <= 100) {
-            v = (unsigned)((float)r * 125.0 / (float)want);
+            res = (unsigned)((float)r * 125.0 / (float)want);
             if (load <= 35)
-                return v + 75;
-            if (load <= 70)
-                return v + 25;
+                res += 75;
+            else if (load <= 70)
+                res += 25;
         }
-        return v;
     }
     return res;
 }

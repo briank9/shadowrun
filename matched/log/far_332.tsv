@@ -1,0 +1,3 @@
+00774070	43.5	0	1	default	unchanged; all flag variants 43.5%
+00659a90	100.0	0	1	default	MATCH; unified return res without pre-initializing res=0 eliminated block-layout mismatch (69.2% -> 100.0%)
+005efb10	6.6	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged; all flag variants 6.6%
