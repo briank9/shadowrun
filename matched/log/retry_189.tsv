@@ -1,0 +1,3 @@
+00b63050	0.0	0	0	default	NOFILE 1459B Havok::Geom_BuildCapsuleOrPrism; deferred large Havok
+00ae3db0	0.0	0	0	default	NOFILE 1463B Havok::Math_SqrtVec; deferred large Havok math func
+00c1dc60	0.0	0	0	default	NOFILE 1480B Havok::Physics_ComputeEdgeContact; deferred large Havok
