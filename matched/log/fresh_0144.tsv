@@ -1,0 +1,5 @@
+00833dc0	100.0	0	2	default	MATCH (virtual ~Obj + Str member dtor)
+008fa090	100.0	0	1	default	MATCH (align(16) Quat local)
+0093ab80	48.2	0	4	default	54B vs 56B; mov edx,ebx + reg alloc on g_hkMem
+00a4fff0	100.0	0	1	/O2 /Gy	MATCH (/O2 /Gy, multi-vtbl scalar dtor)
+00a6a440	100.0	0	2	/O2 /Gy	MATCH (/O2 /Gy, embedded Inner at +0x10)

@@ -1,0 +1,5 @@
+007f6ba0	100.0	0	2	default	MATCH (virtual ~Obj + Str member dtor)
+0082f0a0	100.0	0	2	default	MATCH (virtual ~Obj + Str member dtor)
+00832ef0	100.0	0	2	default	MATCH (virtual ~Obj + Str member dtor)
+00832f60	100.0	0	2	default	MATCH (virtual ~Obj + Str member dtor)
+008335b0	100.0	0	2	default	MATCH (virtual ~Obj + Str member dtor)
