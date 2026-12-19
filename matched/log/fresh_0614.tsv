@@ -1,0 +1,3 @@
+00b1a0d0	9.7	1	yes	/O2 /Gy	HashSet swap-remove loop; stack diff
+00b1faf0	4.6	1	yes	/O2 /Gy	temp alloc + bitmask sweep; regalloc diff
+00b58db0	8.9	1	yes	/O2 /Gy	4x-unrolled float dot; schedule diff

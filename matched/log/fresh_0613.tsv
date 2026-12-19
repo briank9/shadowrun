@@ -1,0 +1,3 @@
+00ab7940	100.0	2	yes	/O2 /Gy /EHs-c-	MATCH (370/370B; /EHs-c- + hoisted loop bounds + inline virtual ~hkBaseObject)
+00a93340	5.0	1	yes	/O2 /Gy /EHs-c-	rdtsc + nested agent dispatch; stack diff
+00ac7e90	11.1	1	yes	/O2 /Gy /EHs-c-	MI listener ctor; offsets diff
