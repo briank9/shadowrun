@@ -1,0 +1,2 @@
+00998fc0	26.8	26.8	NO_CHANGE	partial	g4_1 cl 1310 26.8% (332B Bank_ParseChunkRecords; ebx/ebp reg swap)
+009be600	26.4	26.4	NO_CHANGE	partial	g4_2/3 cl 1310 26.4% (518B Queue_DrainPending)
