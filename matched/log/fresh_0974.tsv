@@ -1,0 +1,3 @@
+00a129a0	84.2	57	0	/O1 /Oy- /hotpatch /Gy	main already at 84.2%; head reorderings previously exhausted
+00b0c370	92.1	114	8	/O2 /Gy /EHsc	improved from 84.2% to 92.1%: return (float)(p[0]*q[0] + p[1]*q[1] + p[2]*q[2]) (114/114B)
+006067c0	84.1	151	2	/O2 /Gy /EHsc /arch:SSE2 /MD	main already at 84.1%; tested field_f0 move and hoisted f68 (59.9%, 72.2%)
