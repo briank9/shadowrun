@@ -1,0 +1,3 @@
+00a718f0	NONE	26.9	partial	Aligned 512B stack buffer + key/3 loop (26.9%; signed vs unsigned div).
+00a90410	NONE	100.0	match	Matched with x87 flags and virtual Serializer calls.
+00a9a3c0	NONE	0.0	deferred	Deferred custom-calling-convention (unaff_ESI) Havok_SetFreeRotationAxis.
