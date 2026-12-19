@@ -1,6 +1,6 @@
 # Matching progress
 
-_Updated 2026-12-19 16:10 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-19 16:17 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
@@ -12,7 +12,7 @@ _Updated 2026-12-19 16:10 by `tools/match/progress.py`. Every number here is re-
 
 ![history](history.svg?v=66400)
 
-Recent pace: **68 functions/hour** (at this pace the remaining 5,069 would take ~3 days).
+Recent pace: **67 functions/hour** (at this pace the remaining 5,069 would take ~3 days).
 
 ## By function size
 
@@ -64,11 +64,11 @@ Recent pace: **68 functions/hour** (at this pace the remaining 5,069 would take 
 
 ## Who is working on what
 
-_As of 2026-12-19 21:14 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-19 21:18 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank10 | 36: fresh_0007, fresh_0008, fresh_0009, fresh_0193, fresh_0194, fresh_0195, fresh_0352, fresh_0353, fresh_0354, fresh_0370, fresh_0371, fresh_0372 ... | 2,974 |
+| briank10 | 33: fresh_0007, fresh_0008, fresh_0009, fresh_0193, fresh_0194, fresh_0195, fresh_0352, fresh_0353, fresh_0354, fresh_0370, fresh_0371, fresh_0372 ... | 2,977 |
 | Steve | 31: havok_001, havok_002, havok_009, havok_010, havok_011, havok_012, havok_021, unlisted_8196, unlisted_8197, unlisted_8198, unlisted_8199, unlisted_8200 ... | 71 |
 | BumJamas2 | 5: far_013, far_172, far_173, far_174, near2_104 | 20 |
 | briank9 | 2: far_384, far_385 | 19 |
@@ -78,8 +78,8 @@ _As of 2026-12-19 21:14 UTC (updated with every claim, renew and batch commit; a
 | address | function | bytes |
 |---|---|---:|
 | [00b69720](../matched/00b69720_hkVehicleInstance_ctor_dtor.cpp) | `hkVehicleInstance::ctor_dtor` | 543 |
-| [00a5b980](../matched/00a5b980_hkRemoveTerminalsMoppModifier_ctor.cpp) | `hkRemoveTerminalsMoppModifier::ctor_dtor` | 431 |
 | [00ac2b00](../matched/00ac2b00_hkEntity_dtor.cpp) | `hkEntity::ctor_dtor` | 430 |
+| [00a5b980](../matched/00a5b980_hkRemoveTerminalsMoppModifier_ctor.cpp) | `hkRemoveTerminalsMoppModifier::ctor_dtor` | 431 |
 | [00aafe60](../matched/00aafe60_hkWheelConstraintData_ctor.cpp) | `hkWheelConstraintData::ctor_dtor` | 439 |
 | [00a6adb0](../matched/00a6adb0_hkConvexListShape_getAabb.cpp) | `hkConvexListShape::vf06` | 431 |
 | [00a4fb70](../matched/00a4fb70_hkStackTracer_dumpStackTrace.cpp) | `Havok::hk_00a4fb70` | 396 |
