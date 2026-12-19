@@ -1,0 +1,5 @@
+00a76c20	PARTIAL	21.0	00a76c20_hkSymmetricAgentLinearCast_vf00.cpp	agent dtor freeing hkArray<short> + self (extra vptr store)
+00a76c80	PARTIAL	21.0	00a76c80_hkMultiRayConvexAgent_vf00.cpp	agent dtor freeing hkArray<short> + self (extra vptr store)
+00a76e40	PARTIAL	21.0	00a76e40_hkSymmetricAgent_vf00.cpp	agent dtor freeing hkArray<short> + self (extra vptr store)
+00ab05d0	PARTIAL	43.6	00ab05d0_hkVelocityConstraintMotor_vf02.cpp	clone() allocates 0x20 class 0x2a; base vptr stores collapsed
+00ab4c50	MATCH	100.0	00ab4c50_hkPrismaticConstraintData_vf00.cpp	deleting dtor releasing m_ref at +0xac class 0x2a
