@@ -1,5 +1,5 @@
-// STATUS: 82.9% partial (COMPILER 1310; was 40.9% with VS2005)
-// COMPILER: 1310
+// COMPILER: RTM
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 struct XUIMessage {
     unsigned cbSize;
