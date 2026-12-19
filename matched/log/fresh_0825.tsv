@@ -1,0 +1,3 @@
+00be3b60	98.5	1158	0	/O2 /Gy	main already at 98.5%; stubborn residual diff (428 knobs + 4096 setCross combos previously unchanged)
+00c1ee80	98.5	397	4	/O2 /Gy	main already at 98.5%; tested 4 commutative fld/fmul/hadd operand swaps (98.5%, 98.5%, 98.0%, 97.7%), no gain over main
+004ac610	98.4	254	0	/O2 /Gy	main already at 98.4%; dead-arg-slot choice already exhausted on main
