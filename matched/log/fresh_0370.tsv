@@ -1,0 +1,5 @@
+00a51660	100.0	40	yes	/O2 /Gy /GS-	125/125B match; hkErrStream pad 0x0c aligns WSAStartup stack frame
+00a94eb0	100.0	40	yes	/O2 /Gy	125/125B match; TlsGetValue dllimport inside each branch + placement new
+00abe190	100.0	35	yes	/O2 /Gy /EHs-c-	125/125B match; destructor recipe + dllimport TlsGetValue
+00ac1ae0	100.0	20	yes	/O2 /Gy	125/125B match; first try hkSerializer ptr+array writes
+00b6d9f0	98.4	60	yes	/O2 /Gy	125/125B; bool& out param fixed lea ecx,[esp+0x20], loop temp at esp+0x14 vs 0x18

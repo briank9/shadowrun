@@ -1,0 +1,5 @@
+0053d750	22.2	30	yes	/O2 /Gy	x87 scalar math with CRT call + tail call
+00a5b220	90.5	45	yes	/O2 /Gy	126/126B; local v1 before v0/v2 matched push order; lea eax vs ecx
+00a6af60	100.0	20	yes	/O2 /Gy	126/126B match; first try hkSerializer begin+array+loop+end
+00a92ea0	31.7	40	yes	/O2 /Gy	hkCdBody local copy; hoisted hkShape* shape = a->m_shape
+00abfbf0	19.8	40	yes	/O2 /Gy	aligned 16-byte frame; volatile zero helper avoids DSE

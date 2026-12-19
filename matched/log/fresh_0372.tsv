@@ -1,0 +1,5 @@
+00add280	15.7	45	yes	/O2 /Gy	Havok pool free-list release loop; inlined deallocElem + dllimport TlsGetValue
+00b3c0c0	100.0	15	yes	/O2 /Gy	126/126B match; first try hkVector4::setMul3Transpose
+00b3c140	100.0	15	yes	/O2 /Gy	126/126B match; first try hkVector4::setMul3
+00b3c1c0	100.0	15	yes	/O2 /Gy	126/126B match; first try hkVector4::setMul3Transpose
+0078e1e0	1.6	35	yes	/O2 /Gy	Handle_CopyRangeRetain with InterlockedIncrement and u64 check compare
