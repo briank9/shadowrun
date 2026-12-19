@@ -1,0 +1,5 @@
+005ce9d0	100.0	already matched
+005eff90	100.0	already matched
+0064f590	69.1	existing 69.1; edi/esi reg role swap
+00661180	100.0	ctor returning this in eax + memset(p+1,0,8) with /arch:SSE2
+00689a20	100.0	std::vector<Moniker>::_Ufill

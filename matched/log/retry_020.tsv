@@ -1,0 +1,5 @@
+005f76e0	63.2	existing 63.2; bits regalloc diff
+00671bd0	5.3	existing 5.3; x87 fnstcw/fldcw control word save/restore
+00779340	100.0	#define _SECURE_SCL 0 std::vector<Pair>::clear()
+0087c430	100.0	#define _SECURE_SCL 0 std::list<Elem> clear + assign
+00489170	32.2	existing 32.2; CAS pre-loop scheduling and alignment diff
