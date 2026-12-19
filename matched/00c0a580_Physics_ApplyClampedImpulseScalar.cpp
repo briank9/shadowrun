@@ -1,7 +1,6 @@
 // STATUS: 5.4% x87 code (/O2 /Gy /EHsc), temps spilled as volatile; push ebp frame and the operand order still differ
 // Physics_ApplyClampedImpulseScalar: two bodies (+0x20 vel-like, +0x30 inv-mass-like), clamped scalar impulse.
 // cdecl, 6 args; args 1,2 unused.
-// FLAGS: /O2 /Gy /EHsc
 struct Body {
   char pad_0[0x20];
   float p0, p1, p2;
