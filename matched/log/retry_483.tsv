@@ -1,0 +1,1 @@
+00653740	82.1%	15	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 82.1% (already up from 69.2% in retry.tsv); RTM/1310/Ox/fp:fast 82.1%, /O1 74.4%; 14 bool/base/switch variants all <=69.2%
