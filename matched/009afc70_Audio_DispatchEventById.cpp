@@ -71,6 +71,12 @@ struct EventDispatcher {
         return 0;
     }
 
+    unsigned long GetFadeTime(unsigned long key) {
+        EntryPayload* p = Exists(key);
+        if (p) return p->m_c;
+        return 0;
+    }
+
     int Audio_DispatchEventById(unsigned long id, Msg* pMsg);
 };
 
@@ -79,8 +85,7 @@ int EventDispatcher::Audio_DispatchEventById(unsigned long id, Msg* pMsg) {
     if (pTarget) {
         LocalParam lp;
         lp.m_4 = 4;
-        EntryPayload* pEntry = Exists(id);
-        lp.m_0 = pEntry ? pEntry->m_c : 0;
+        lp.m_0 = GetFadeTime(id);
 
         LocalBuf lb;
         lb.size = pMsg->m_1c;

@@ -43,19 +43,19 @@ extern void DestroyItem(RegItem* p);
 // FUNCTION: 009ca420
 RegItem* Registry_FindOrCreate(unsigned long id, Param* pParam) {
     RegItem** pp = g_regList.Exists(id);
-    if (pp) {
-        return *pp;
-    }
-    unsigned long info;
-    pParam->GetInfo(&info);
-    RegItem* p = CreateItem(id, info);
-    if (p) {
-        if (p->Init(id) != 1) {
-            p->Vf08(0);
-            g_regList.Unset(p->m_key70);
-            DestroyItem(p);
-            p = 0;
+    if (!pp) {
+        unsigned long info;
+        pParam->GetInfo(&info);
+        RegItem* p = CreateItem(id, info);
+        if (p) {
+            if (p->Init(id) != 1) {
+                p->Vf08(0);
+                g_regList.Unset(p->m_key70);
+                DestroyItem(p);
+                p = 0;
+            }
         }
+        return p;
     }
-    return p;
+    return *pp;
 }
