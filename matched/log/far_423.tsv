@@ -1,0 +1,3 @@
+007dfec0	75.9	0	y	default	unchanged; RTM also 75.9%
+00b86f12	39.4	0	y	/O1 /Gy	unchanged; RTM also 39.4%; noflags 34.8%, /O1 /Ot 34.8%, /Os /Oy 11.5%, ReleaseAll() 33.3%; methods/op/while tied at 39.4%
+00740f40	41.2	0	y	default	unchanged; RTM also 41.2%; Pair/for/local-x variants regressed (32.4% / 32.4% / 26.5%)
