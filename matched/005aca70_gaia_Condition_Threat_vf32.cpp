@@ -1,4 +1,4 @@
-// STATUS: 24.6% structure/calls/EH exact; original keeps constant 1 in ebx (sub eax,ebx / mov [x],bl) so the entry lives in ebp; ours uses immediates (frame 4 smaller)
+// STATUS: MATCH
 struct Node;
 struct NodeAlloc { int d; Node* Buynode(); };      // 0x46c750
 
@@ -62,7 +62,7 @@ unsigned char Condition_Threat::vf32() {
   ItemList b;
   Gather(&a);
   reg.Collect(&b, owner->s70.Get());
-  __declspec(align(8)) CacheIter it((Cache*)&a);
+  CacheIter it((Cache*)&a);
   it.Reset();
   field_21 = 0;
   for (Entry* e = it.Next(); e != 0; e = it.Next()) {
@@ -70,7 +70,7 @@ unsigned char Condition_Threat::vf32() {
     switch (mode) {
     case 1:
       if (e->tree->IsAncestorOf(g_root)) {
-        __declspec(align(8)) CacheIter it2((Cache*)&b);
+        CacheIter it2((Cache*)&b);
         it2.Reset();
         for (Entry* x = it2.Next(); x != 0 && field_21 == 0; x = it2.Next()) {
           it2.Release();
