@@ -1,0 +1,5 @@
+009a9e70	54.7	40	4	1310 /O2 /Gy	PARTIAL 64/64B; vftable + m_28..m_30 store order vs m_04..m_14
+008a6560	79.1	0	0	default	SKIPPED existing partial 79.1% (67B)
+006744c0	77.8	0	0	default	SKIPPED existing partial 77.8% (54B)
+008fdd30	77.5	10	1	default	PARTIAL 40B; existing partial (arg load order a vs b)
+007a6640	76.9	0	0	default	SKIPPED existing partial 76.9% (52B)

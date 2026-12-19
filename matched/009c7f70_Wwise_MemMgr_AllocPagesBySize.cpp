@@ -1,14 +1,17 @@
-// STATUS: 70.2% eax/ecx swap
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-namespace AK { namespace MemoryMgr { void* Malloc(int pool, unsigned int size); } }
-extern int g_pool;
-extern int g_pages[];
+// STATUS: MATCH
+extern long g_poolId;
+extern void* g_pages[];
+namespace AK { namespace MemoryMgr {
+    void* __cdecl Malloc(long pool, unsigned long size);
+} }
 // FUNCTION: 009c7f70
-void __cdecl MemMgr_AllocPagesBySize(unsigned short idx) {
-    if (g_pages[idx] != 0) {
+void* __cdecl AllocPagesBySize(unsigned short idx) {
+    void* p = g_pages[idx];
+    if (p != 0) {
         g_pages[idx] = 0;
-        return;
+        return p;
     }
-    AK::MemoryMgr::Malloc(g_pool, (unsigned int)idx << 12);
+    return AK::MemoryMgr::Malloc(g_poolId, ((unsigned int)idx) << 12);
 }
