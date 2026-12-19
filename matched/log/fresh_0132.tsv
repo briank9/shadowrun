@@ -1,0 +1,5 @@
+00b9e956	100.0	15	2	/O1 /Oy- /Gy /EHsc /arch:SSE2	/O1 /Oy- /Gy /EHsc /arch:SSE2
+00bc7050	67.9	15	10	default	67.9% add eax,8; je vs original lea ecx,[eax+8]; test ecx,ecx; je
+005921e0	100.0	15	2	default	void readAndAdvance(Pair* out, int n)
+00680780	100.0	15	1	default	direct translation
+008834e0	100.0	15	1	default	direct translation

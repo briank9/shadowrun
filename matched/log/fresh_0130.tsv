@@ -1,0 +1,5 @@
+006c4050	100.0	15	2	default	if (p) { init; vt; return p; } return 0;
+006c44c0	100.0	15	2	default	twin of 006c4050
+006c66d0	100.0	15	2	default	twin of 006c4050
+00a4f760	100.0	15	7	default	return (m_bufSize != m_bufPos) || m_stream->isOk().m_bool
+00a56970	100.0	15	2	default	signed short m_referenceCount
