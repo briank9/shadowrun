@@ -1,0 +1,5 @@
+00a98d00	89.8	4	2	/O2 /Gy	partial: helper 0xa98ca0 takes s1 in eax (custom reg)
+00aa57f0	100.0	2	2	/O2 /Gy	matched: best <= v comparison order
+00ab5210	0.0	0	0	/O2 /Gy	skipped: stack-aligned local constraint ctor returning by value
+00ab8ff0	0.0	0	0	/O2 /Gy	skipped: stack-aligned local constraint ctor returning by value
+00abc0e0	100.0	2	2	/O2 /Gy	matched: member Set() in Callback ctor before Inner ctor

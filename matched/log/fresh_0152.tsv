@@ -1,0 +1,5 @@
+00abf060	40.0	4	4	/O2 /Gy	skipped: vcall with 3 sizes, m_alloc loaded into ecx before cap mask
+00abf840	0.0	0	0	/O2 /Gy	skipped: stack-aligned local constraint ctor returning by value
+00ac0330	0.0	0	0	/O2 /Gy	skipped: stack-aligned local constraint ctor returning by value
+00ac1e90	40.0	4	4	/O2 /Gy	skipped: twin of 00abf060
+00ac9150	100.0	1	1	/O2 /Gy	matched
