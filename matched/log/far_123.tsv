@@ -1,0 +1,1 @@
+00960f90	35.5	1264	38	/O2 /Gy /EHsc /arch:SSE2	improved 16.2->35.5% via float -g_eps/-param_1 subss and clamp/sign helpers; comiss hoist remains
