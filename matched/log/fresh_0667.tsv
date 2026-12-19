@@ -1,0 +1,3 @@
+00a75de0	22.7	0.0	yes	/O2 /Gy /EHs-c-	578B vs 590B frame 0xe4 vs 0xd4 and reg alloc
+00c1f260	11.2	0.0	yes	/O2 /Gy /EHs-c-	x87 loop and reg alloc diff
+00bd2c90	17.4	0.0	yes	/O2 /Gy /EHsc	EH frame and std::bad_alloc throw diff

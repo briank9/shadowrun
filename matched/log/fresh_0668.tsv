@@ -1,0 +1,3 @@
+005b1610	9.6	0.0	yes	/O2 /Gy /EHsc	492B vs 606B missing EH handler and SSE2 movq
+0062d960	13.2	0.0	yes	/O2 /Gy /EHs-c- /arch:SSE2	SSE2 fabs loop and unroll diff
+00b19a70	5.1	0.0	yes	/O2 /Gy /EHs-c-	event selection loop and struct copy diff
