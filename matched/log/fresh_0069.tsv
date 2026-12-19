@@ -1,0 +1,5 @@
+00b1d720	44.1	2	1	/O2 /Gy	partial: cdecl helper with offset ptrs and float
+00b1f280	9.4	2	1	/O2 /Gy	partial: x87 vec4 zero-fill loop
+00b49f70	100.0	2	1	/O2 /Gy	MATCH hkBinaryPackfileWriter ctor
+00b56be0	100.0	5	3	/O2 /GS- /Gy	MATCH /GS- + extern char[] vftable (20.8%->100.0%)
+00ba4d7a	100.0	4	2	/O1 /Gy	MATCH /O1 single return (47.1%->100.0%)
