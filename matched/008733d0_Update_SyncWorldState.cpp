@@ -1,4 +1,4 @@
-// STATUS: 99.9% Set spill reload [esp+0x28] vs [esp+0x48] (1 byte); real nested Set(Make)+pfo+After fixed 93.1->99.9
+// STATUS: PARTIAL 99.9%
 struct Vec3 { float x, y, z; };
 struct Mat {
     float m[12];

@@ -1,4 +1,4 @@
-// STATUS: 99.9% only the esp-save slot of the by-value UserIdentifier in ReportScore differs (ours shares the index slot 0x18, original 0x20); end-before-node iterator fields + end set in the ctor body fixed the sentinel slot
+// STATUS: PARTIAL 99.9%
 #pragma strict_gs_check(on)
 struct LogObj {
   char pad_0[9];
