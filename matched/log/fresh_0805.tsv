@@ -1,0 +1,3 @@
+00af8ec0	99.1	20	yes	/O2 /Gy	kept existing 99.1% on main; dot/cmp/else variants stayed at 99.1%
+00b360b0	99.1	10	yes	/O2 /Gy	kept existing 99.1% on main
+00b71aa0	99.1	25	yes	/O2 /Gy	kept existing 99.1% on main; setCross loop operand swaps stayed at 99.1%
