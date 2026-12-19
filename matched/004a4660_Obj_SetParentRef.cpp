@@ -1,15 +1,15 @@
-// FLAGS: /Od /Gy
-struct ObjRef {
-    char pad_0[0x28];
-    int m28;
-    char pad_2c[0x44 - 0x2c];
-    ObjRef* m44;
-    void Obj_SetParentRef(ObjRef* p);
-};
 // FUNCTION: 004a4660
-void ObjRef::Obj_SetParentRef(ObjRef* p) {
-    m44 = p;
-    if (p != 0) {
-        m28 = p->m28;
+// FLAGS: /Od /Gy /EHsc
+struct Obj {
+    unsigned char pad0[0x28];
+    int f28;
+    unsigned char pad1[0x18];
+    Obj* parent;
+    void SetParent(Obj* p);
+};
+void Obj::SetParent(Obj* p) {
+    parent = p;
+    if (p) {
+        f28 = p->f28;
     }
 }

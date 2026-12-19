@@ -1,6 +1,5 @@
-// STATUS: MATCH
-void __cdecl Cache_FindOrCreatePush(int a, int b, int c, int d, int e, int f);
 // FUNCTION: 005121b0
-void __cdecl Wrap_ForwardSwapArgs49ce70(int p1, int p2, int p3, int p4, int p5, int p6) {
-    Cache_FindOrCreatePush(p1, p2, p3, p4, p6, p5);
+extern void __cdecl Inner(int a1, int a2, int a3, int a4, int a5, int a6);
+void __cdecl Wrap_ForwardSwapArgs49ce70(int a1, int a2, int a3, int a4, int a5, int a6) {
+    Inner(a1, a2, a3, a4, a6, a5);
 }

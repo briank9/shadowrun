@@ -1,11 +1,9 @@
-// STATUS: MATCH
-struct RandObj {
-  void Rand_CheckCachedThreshold(float* p, float v);
-  void Wrap_RandCheckThreshold(double* p, float f);
-};
-
 // FUNCTION: 005a4070
-void RandObj::Wrap_RandCheckThreshold(double* p, float f) {
-  float v = (float)*p;
-  Rand_CheckCachedThreshold(&v, f);
+struct Obj {
+    bool Inner(float* a, float b);
+    bool Wrap(double* d, float f);
+};
+bool Obj::Wrap(double* d, float f) {
+    float tmp = (float)(*d);
+    return Inner(&tmp, f);
 }

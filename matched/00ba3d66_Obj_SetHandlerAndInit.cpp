@@ -1,23 +1,20 @@
-// STATUS: MATCH
-// FLAGS: /O1 /Gy
-struct Obj;
-struct Handler { virtual void s0(); virtual int Init(Obj* o, int x); };
-void __stdcall Obj_SetIndexIfChanged(Handler* p);
-struct Obj {
-  char pad_0[0xbc];
-  Handler* handler;
-  int SetHandlerAndInit(Handler* p, int x);
-};
-
 // FUNCTION: 00ba3d66
-int Obj::SetHandlerAndInit(Handler* p, int x) {
-  int r;
-  handler = p;
-  if (p == 0) {
-    Obj_SetIndexIfChanged(p);
-    r = 0;
-  } else {
-    r = p->Init(this, x);
-  }
-  return r;
+// FLAGS: /O1 /Gy /GS-
+struct Handler {
+    virtual void v0();
+    virtual int Init(void* owner, void* arg);
+};
+struct Obj {
+    unsigned char pad[0xbc];
+    Handler* handler;
+    void Clear(int v);
+    int SetHandlerAndInit(Handler* h, void* arg);
+};
+int Obj::SetHandlerAndInit(Handler* h, void* arg) {
+    handler = h;
+    if (!h) {
+        Clear(0);
+        return 0;
+    }
+    return h->Init(this, arg);
 }

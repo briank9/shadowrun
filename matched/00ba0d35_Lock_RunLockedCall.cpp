@@ -1,15 +1,14 @@
-// STATUS: MATCH
-// FLAGS: /O1 /Gy
-struct CRITICAL_SECTION_T;
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION_T* cs);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION_T* cs);
-extern CRITICAL_SECTION_T DAT_01988688;
-struct Timer { void GetTickSnapshot(int p); };
-extern Timer* DAT_01988a8c;
-
 // FUNCTION: 00ba0d35
-void __stdcall Lock_RunLockedCall(int p) {
-  EnterCriticalSection(&DAT_01988688);
-  DAT_01988a8c->GetTickSnapshot(p);
-  LeaveCriticalSection(&DAT_01988688);
+// FLAGS: /O1 /Gy /GS-
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
+struct Mgr {
+    void Call(void* arg);
+};
+int g_cs[6];
+Mgr* g_mgr;
+void __stdcall Lock_RunLockedCall(void* arg) {
+    EnterCriticalSection(g_cs);
+    g_mgr->Call(arg);
+    LeaveCriticalSection(g_cs);
 }

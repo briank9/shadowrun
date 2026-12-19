@@ -1,20 +1,18 @@
-// STATUS: MATCH
-// FLAGS: /O1 /Gy
-extern "C" void* memcpy(void*, const void*, unsigned);
-#pragma intrinsic(memcpy)
-struct RenderObj {
-  int pad_0[0x11];
-  int m[16];
-  char pad_1[0xc4 - 0x84];
-  int dirty;
-  void BuildAndSubmitMatrix();
-  int CopyParamsAndSubmit(const int* src);
-};
-
 // FUNCTION: 00ba5276
-int RenderObj::CopyParamsAndSubmit(const int* src) {
-  int d = dirty;
-  memcpy(m, src, 64);
-  if (d > 0) BuildAndSubmitMatrix();
-  return 0;
+// FLAGS: /O1 /Gy /GS-
+struct Mat4 { int d[16]; };
+struct Obj {
+    unsigned char pad0[0x44];
+    Mat4 mat;
+    unsigned char pad1[0x40];
+    int dirty;
+    void Flush();
+    int CopyParams(const Mat4* src);
+};
+int Obj::CopyParams(const Mat4* src) {
+    mat = *src;
+    if (dirty > 0) {
+        Flush();
+    }
+    return 0;
 }

@@ -1,11 +1,13 @@
-// STATUS: MATCH
-// FLAGS: /O1 /Oy- /Gy
-void __stdcall Resource_GetByHandle(int h, int* out);
-void __stdcall Variant_SetTypeInt(int v, int x);
-
 // FUNCTION: 00b772c9
-int __stdcall Prop_GetBoolFlag0x48(int a, int h, int v) {
-  Resource_GetByHandle(h, &h);
-  Variant_SetTypeInt(v, *(unsigned*)(h + 0x48) & 1);
-  return 0;
+// FLAGS: /O1 /Gy /Oy- /GS-
+struct Obj {
+    unsigned char pad[0x48];
+    int flags;
+};
+extern void __stdcall Resolve(Obj* in, Obj** out);
+extern void __stdcall SetBool(void* dst, int val);
+int __stdcall Prop_GetBoolFlag0x48(void* unused, Obj* obj, void* out) {
+    Resolve(obj, &obj);
+    SetBool(out, obj->flags & 1);
+    return 0;
 }
