@@ -1,133 +1,139 @@
-// STATUS: 98.7%
+// TARGET: 0x009d6c40
 // FUNCTION: 0x009d6c40
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// NAME: Wwise::Wav_ParseSeekAndSubmit
+// STATUS: MATCH (bitfield SinkPair + hoisted ba/spb locals)
 
-struct WaveFmtEx {
-    unsigned short wFormatTag;
-    unsigned short nChannels;
-    unsigned int nSamplesPerSec;
-    unsigned int nAvgBytesPerSec;
-    unsigned short nBlockAlign;
-    unsigned short wBitsPerSample;
-    unsigned short cbSize;
-    unsigned short wSamplesPerBlock;
+struct WavFmt {
+    unsigned short pad00;        // 0x00 (+0x24)
+    unsigned short extra;        // 0x02 (+0x26)
+    unsigned int sampleRate;     // 0x04 (+0x28)
+    unsigned int avgBytes;       // 0x08 (+0x2c)
+    unsigned short blockAlign;   // 0x0c (+0x30)
+    unsigned short bitsPerSample;// 0x0e (+0x32)
+    unsigned short cbSize;       // 0x10 (+0x34)
+    unsigned short samplesPerBlk;// 0x12 (+0x36)
 };
 
-struct AkHeuristics {
-    float fThroughput;
-    unsigned int uLoopStart;
-    unsigned int uLoopEnd;
-    unsigned int uPriority;
-    unsigned char bPriority;
+struct StreamParams {
+    float durationMs;    // 0x00 (+0x38)
+    unsigned int loopBeg;// 0x04 (+0x3c)
+    unsigned int loopEnd;// 0x08 (+0x40)
+    unsigned int pad0c;  // 0x0c (+0x44)
+    unsigned char flag;  // 0x10 (+0x48)
 };
 
-struct StreamObj {
-    virtual void V0();
-    virtual void V1();
-    virtual void GetHeuristics(AkHeuristics* out_pHeuristics);
-    virtual void SetHeuristics(AkHeuristics* in_pHeuristics);
+struct StreamIface {
+    virtual void v0();
+    virtual void v4();
+    virtual void GetParams(StreamParams* out);  // 0x08
+    virtual void SetParams(const StreamParams*);// 0x0c
 };
 
-struct AkAudioFormat {
-    unsigned int uSampleRate;
-    unsigned int uBits;
+struct SinkPair {
+    unsigned int a;
+    union {
+        unsigned int b;
+        struct {
+            unsigned int ch : 4;
+            unsigned int rsv : 4;
+            unsigned int f8 : 2;
+            unsigned int blk : 5;
+        };
+    };
 };
 
-struct CtxObj {
+struct SinkObj {
     unsigned char pad00[0xb0];
-    unsigned char m_uPriorityB0;
-
-    int Wrap_CallSetPair20(AkAudioFormat* in_pFmt);
+    unsigned char flagB0; // 0xb0
+    void SetPair20(const SinkPair* p); // 0x9bbbe0
 };
 
-struct ParserObj {
-    bool Chunk_ParseHeader(WaveFmtEx* in_pFmt);
+struct SubParser {
+    bool ParseHeader(WavFmt* fmt); // 0x9d8c20
 };
 
-extern int __cdecl Wav_ParseRiffChunks(
-    void* pData, unsigned int uSize, WaveFmtEx* pFmt, unsigned int uFmtSize,
-    void* p14, void* p1c, unsigned int* puLoopStart, unsigned int* puLoopEnd,
-    unsigned int* puDataSize, unsigned int* puDataOffset, void* pZero);
+int Wav_ParseRiffChunks(
+    int a0, int a1, WavFmt* fmt, int fmtSize,
+    int* out14, int* out1c, unsigned int* outLoopStart, unsigned int* outLoopEnd,
+    unsigned int* outDataSize, unsigned int* outDataOffset, int zero); // 0x9d82f0
 
-extern void __cdecl Cmd_QueueAndSignal(unsigned int in_uCode);
+void Cmd_QueueAndSignal(unsigned int err); // 0x98e790
 
-struct SrcStream {
+struct CodecObj {
     unsigned char pad00[0x0c];
-    CtxObj* m_pCtx;
-    unsigned int m_u10;
-    unsigned char m_a14[8];
-    unsigned char m_a1c[4];
-    unsigned int pad20;
-    StreamObj* m_pStream;
-    unsigned int m_uDataSize28;
-    unsigned int m_uDataOffset2c;
-    void* m_pBuf30;
-    unsigned int pad34;
-    unsigned int m_uBufSize38;
+    SinkObj* sink;            // 0x0c
+    unsigned char pad10[0x04];
+    int f14;                  // 0x14
+    unsigned char pad18[0x04];
+    int f1c;                  // 0x1c
+    unsigned char pad20[0x04];
+    StreamIface* stream;      // 0x24
+    unsigned int dataSize;    // 0x28
+    unsigned int dataOffset;  // 0x2c
+    int f30;                  // 0x30
+    unsigned char pad34[0x04];
+    int f38;                  // 0x38
     unsigned char pad3c[0x0c];
-    unsigned int m_uLoopStart48;
-    unsigned int m_uLoopEnd4c;
-    unsigned int pad50;
-    unsigned short m_wSamplesPerBlock54;
-    unsigned short m_wBlockAlign56;
-    ParserObj m_parser58;
+    unsigned int loopByteBeg; // 0x48
+    unsigned int loopByteEnd; // 0x4c
+    unsigned char pad50[0x04];
+    unsigned short spb;       // 0x54
+    unsigned short blockAlign;// 0x56
+    SubParser subParser;      // 0x58
 
-    int Wav_ParseSeekAndSubmit(short in_sLoopCount);
+    int ParseSeekAndSubmit(short loopMode);
 };
 
-int SrcStream::Wav_ParseSeekAndSubmit(short in_sLoopCount) {
-    WaveFmtEx fmt;
-    unsigned int uLoopStart;
-    unsigned int uLoopEnd;
+static const float kThousand = 1000.0f;
 
-    int eRes = Wav_ParseRiffChunks(
-        m_pBuf30, m_uBufSize38, &fmt, sizeof(WaveFmtEx),
-        m_a14, m_a1c, &uLoopStart, &uLoopEnd,
-        &m_uDataSize28, &m_uDataOffset2c, 0);
-
-    if (eRes != 1) {
+int CodecObj::ParseSeekAndSubmit(short loopMode) {
+    unsigned int loopStart, loopEnd;
+    WavFmt fmt;
+    int res = Wav_ParseRiffChunks(
+        f30, f38, &fmt, 0x14, &f14, &f1c,
+        &loopStart, &loopEnd, &dataSize, &dataOffset, 0);
+    if (res != 1) {
         Cmd_QueueAndSignal(0x3f4);
-        return eRes;
+        return res;
     }
-
-    if (!m_parser58.Chunk_ParseHeader(&fmt)) {
+    if (!subParser.ParseHeader(&fmt)) {
         Cmd_QueueAndSignal(0x3f4);
         return 7;
     }
-
-    unsigned int uDataEnd = m_uDataOffset2c + m_uDataSize28;
-    if (in_sLoopCount != 1 && uLoopEnd != 0) {
-        unsigned int uLoopStartBlock = uLoopStart / fmt.wSamplesPerBlock;
-        unsigned int uLoopEndBlock = (uLoopEnd + 1) / fmt.wSamplesPerBlock;
-        m_uLoopStart48 = m_uDataOffset2c + uLoopStartBlock * fmt.nBlockAlign;
-        m_uLoopEnd4c = m_uDataOffset2c + uLoopEndBlock * fmt.nBlockAlign;
-        if (uLoopEnd < uLoopStart || m_uLoopStart48 > uDataEnd || m_uLoopEnd4c > uDataEnd) {
+    unsigned int start = dataOffset;
+    unsigned int end = dataSize + start;
+    if (loopMode == 1 || loopEnd == 0) {
+        loopByteBeg = start;
+        loopByteEnd = end;
+    } else {
+        unsigned int ba = fmt.blockAlign;
+        unsigned int spbTmp = fmt.samplesPerBlk;
+        loopByteBeg = (loopStart / spbTmp) * ba + start;
+        loopByteEnd = ((loopEnd + 1) / spbTmp) * ba + start;
+        if (loopEnd < loopStart || loopByteBeg > end || loopByteEnd > end) {
             Cmd_QueueAndSignal(0x3f4);
             return 7;
         }
-    } else {
-        m_uLoopStart48 = m_uDataOffset2c;
-        m_uLoopEnd4c = uDataEnd;
     }
-
-    AkHeuristics heuristics;
-    m_pStream->GetHeuristics(&heuristics);
-    heuristics.fThroughput = ((float)fmt.nSamplesPerSec * (float)fmt.nBlockAlign) / ((float)fmt.wSamplesPerBlock * 1000.0f);
-    if (in_sLoopCount == 0 || in_sLoopCount > 1) {
-        heuristics.uLoopStart = m_uLoopStart48;
-        heuristics.uLoopEnd = m_uLoopEnd4c;
+    StreamParams sp;
+    stream->GetParams(&sp);
+    sp.durationMs = ((float)fmt.sampleRate * (float)fmt.blockAlign) / ((float)fmt.samplesPerBlk * kThousand);
+    if (loopMode == 0 || loopMode > 1) {
+        sp.loopBeg = loopByteBeg;
+        sp.loopEnd = loopByteEnd;
     }
-    heuristics.bPriority = m_pCtx->m_uPriorityB0;
-    m_pStream->SetHeuristics(&heuristics);
-
-    AkAudioFormat akFmt;
-    akFmt.uSampleRate = fmt.nSamplesPerSec;
-    unsigned int uCh = fmt.nChannels;
-    akFmt.uBits = (((uCh * 2) << 10) & 0x7c00) | (uCh & 0xf) | 0x100;
-    m_pCtx->Wrap_CallSetPair20(&akFmt);
-
-    m_wSamplesPerBlock54 = fmt.wSamplesPerBlock;
-    m_wBlockAlign56 = fmt.nBlockAlign;
+    sp.flag = sink->flagB0;
+    stream->SetParams(&sp);
+    SinkPair pair;
+    pair.a = fmt.sampleRate;
+    pair.b = 0;
+    pair.ch = fmt.extra;
+    pair.f8 = 1;
+    pair.blk = fmt.extra * 2;
+    sink->SetPair20(&pair);
+    spb = fmt.samplesPerBlk;
+    blockAlign = fmt.blockAlign;
     return 1;
 }
