@@ -1,0 +1,20 @@
+004af7d0	100.0	40	0	-	already matched
+004b29d0	100.0	40	0	-	already matched
+004b41b0	100.0	40	0	-	already matched
+004b5580	100.0	40	0	-	already matched
+004e3450	100.0	40	0	-	already matched
+00510c10	100.0	40	0	-	already matched
+00511280	100.0	40	0	-	already matched
+0051c2f0	100.0	40	0	-	already matched
+00542450	100.0	40	0	-	already matched
+00548190	100.0	40	0	-	already matched
+0054f090	100.0	40	0	-	already matched
+00550dc0	100.0	40	0	-	already matched
+00553f30	100.0	40	0	-	already matched
+0055fa20	100.0	40	0	-	already matched
+00560b80	60.0	40	4	-	skipped (exact 40B/40B, prologue mov esi,ecx scheduling diff)
+005731a0	100.0	40	0	-	already matched
+00576af0	100.0	40	0	-	already matched
+005907e0	100.0	40	0	-	already matched
+00596390	100.0	40	0	-	already matched
+0059c700	100.0	40	0	-	already matched
