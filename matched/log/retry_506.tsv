@@ -1,0 +1,1 @@
+00810fc0	51.0%	10	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 51.0%; RTM 51.0%, /Ox 51.0%, /fp:fast 23.5%, 1310 15.8%, /O1 13.7%

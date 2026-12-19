@@ -54,7 +54,7 @@ int AkList::Wwise_FUN_009b5060(unsigned long minItems, unsigned long maxItems, l
             for (unsigned long i = 0; i < m_ulMinNumListItems; ++i) {
                 new (&pItem->item) Item();
                 pItem->pNextItem = pItem + 1;
-                pItem = pItem->pNextItem;
+                ++pItem;
             }
             (pItem - 1)->pNextItem = 0;
         } else {
