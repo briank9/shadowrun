@@ -1,4 +1,5 @@
-// FUNCTION: 00939fc0
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// STATUS: 92.4% /MD flag from sister 0049a6c0; add ecx,1 and byte ptr [eax+4],0 order differs
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 extern void* g_heap;
@@ -12,6 +13,7 @@ struct Obj00939fc0 : DataObj00939fc0 {
     virtual void vf();
     char pad[0];
 };
+// FUNCTION: 00939fc0
 Obj00939fc0* __cdecl Obj00939fc0_Create() {
     void* p = Mem_AllocWithTlsHeap(0x0c, g_heap);
     if (p == 0) throw std::bad_alloc();

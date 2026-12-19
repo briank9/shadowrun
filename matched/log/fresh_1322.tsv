@@ -1,0 +1,4 @@
+009895ac	20.4	92	3	/O2 /Gy /EHsc /arch:SSE2	main already at 20.4%; tested /O1 /Gy, /O2 /Gy /Os, and switch magic /MD (6.5%, 6.5%, 18.9%)
+00b7b0b3	20.4	54	3	/O2 /Gy /EHsc /arch:SSE2	main already at 20.4%; tested /O1 /Gy early-return, shared-join, and /O1 /Gy /EHsc (16.7%, 9.3%, 18.5%)
+006bacc0	45.8	41	5	/O2 /Gy /EHsc /arch:SSE2	improved from 20.3% to 45.8%: if (x < 0.0f) x = 0.0f; else if (x > g_one_f0b038) x = g_one_f0b038; fcc = x;
+00bccba0	20.3	64	3	/O2 /Gy /EHsc /arch:SSE2	main already at 20.3%; tested /O1 /Gy, /O2 /Gy /Os pos local, and flipped > compare (1.6%, 1.6%, 4.7%)
