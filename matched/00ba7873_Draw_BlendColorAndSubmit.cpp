@@ -1,4 +1,4 @@
-// STATUS: 21.5% every block matches instruction-for-instruction; only layout differs: orig puts the !flat SetIndexAndBind(4/3) chain after the epilogue (shared call kept in the flat path), ours keeps it inline
+// STATUS: 99.1% (743 vs 743 bytes) - duplicating `if (hr < 0) return hr;` in each branch jumped 21.5% -> 99.1%; left: inc [ebx+0xe8] vs mov eax,[ebx]
 // FLAGS: /O1 /Oy- /Gy
 // XUI renderer: sets the pixel-shader colour from the renderer ARGB, optional shadow pass (offset +1,+1 with the
 // second colour), then draws count/3 triangles with DrawPrimitiveUP.
@@ -77,6 +77,7 @@ int Drawer::Draw(Renderer* r, int idx, const void* verts, unsigned count, unsign
   int hr;
   if (flat) {
     hr = r->SetIndexAndBind(1);
+    if (hr < 0) return hr;
   } else if ((flags & 1) && r->fa4 != 0) {
     hr = r->SetIndexAndBind(4);
     if (hr < 0) return hr;
@@ -87,10 +88,11 @@ int Drawer::Draw(Renderer* r, int idx, const void* verts, unsigned count, unsign
     v.b = ToF((BYTE)s);
     v.a = ToF((BYTE)(s >> 24)) * col.a;
     hr = r->dev->SetPSConstantF(2, &v.r, 1);
+    if (hr < 0) return hr;
   } else {
     hr = r->SetIndexAndBind(3);
+    if (hr < 0) return hr;
   }
-  if (hr < 0) return hr;
   hr = r->SetModeState(2);
   if (hr < 0) return hr;
   if (!flat) {

@@ -1,0 +1,3 @@
+00bc1790	18.0	2	1	/O2 /Gy /EHsc	RTM unchanged (18.0%)
+009804e0	19.7	2	1	default (RTM)	improved 18.6% -> 19.7% via // COMPILER: RTM
+00ba7873	99.1	10	21	/O1 /Oy- /Gy	improved 21.5% -> 99.1% (743B): duplicating `if (hr < 0) return hr;` in each branch places !flat chain after epilogue; left: inc [ebx+0xe8] vs mov eax,[ebx]
