@@ -1,0 +1,4 @@
+address	name	size	status	pct	file	note
+00ac4a40	hkSimulation::vf05	182	PARTIAL	92.9	outbox/g7/matched/00ac4a40_hkSimulation_vf05.cpp	182/182 bytes; jnp vs jp + rdtsc/str order
+0047b980	FUN_0047b980	183	PARTIAL	91.3	outbox/g7/matched/0047b980_FUN_0047b980.cpp	183/183 bytes; align operand order + flags30 byte vs dword load
+00612970	Havok::SkeletonGlue::vf0E	183	SKIP	-	-	branchless setne/and vs 64-bit handle compare (12.0%)
