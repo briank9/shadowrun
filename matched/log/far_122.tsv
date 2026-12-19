@@ -1,0 +1,1 @@
+006cfed0	81.9	5900	4	/O2 /Gy /EHsc /arch:SSE2	5900B; tried /fp:fast, no-/EHsc, /Ob1, non-const g_zero/g_one; stayed 81.9%
