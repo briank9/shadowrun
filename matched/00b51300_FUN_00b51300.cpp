@@ -42,6 +42,7 @@ struct Ptr64 { void* p; int hi; };
 struct PtrArray { void* const* ptrs; int n; };
 
 // FUNCTION: 00b51300 ?writePointers@@YAXAAUhkOArchive@@HPBQAXH@Z
+// FLAGS: /O2 /Gy /EHsc
 static __declspec(noinline) void writePointers(hkOArchive& oa, int ptrSize, void* const* ptrs, int n) {
   if (ptrSize == 4) {
     oa.writeArrayGeneric(ptrs, 4, n);
