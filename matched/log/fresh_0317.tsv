@@ -1,0 +1,5 @@
+00a94f80	9.0	1.0	yes	/O2 /Gy /EHs-c-	Havok::hk_00a94f80 partial
+00ab6040	28.4	1.0	yes	/O2 /Gy /EHs-c-	hkPositionConstraintMotor::vf02 partial
+00acbb60	100.0	2.0	yes	/O2 /Gy /EHs-c-	hkSimpleConstraintContactMgr::vf01
+00b5dfc0	100.0	1.0	yes	/O2 /Gy /EHs-c-	Havok::Buf_AllocTls
+00b6f870	100.0	2.0	yes	/O2 /Gy /EHs-c-	hkVehicleData::vf01
