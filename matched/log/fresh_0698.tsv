@@ -1,0 +1,3 @@
+00ad3b60	Havok::hk_00ad3b60	PARTIAL	3.9%	1	first-pass joint block init + unrolled x4 float copy/zero loop
+006207f0	Havok::RagDoll::vf01	PARTIAL	12.6%	1	/EHsc packfile loader with version mask checks
+00b68890	hkVehicleRaycastWheelCollide::vf06	PARTIAL	5.6%	2	AABB min/max loop using __forceinline hkMinF/hkMaxF
