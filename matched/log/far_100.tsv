@@ -1,0 +1,1 @@
+00878e90	9.6	1427	0	-	skipped large far function (1427B, LENGTH ours 1262 vs 1427: missing/extra logic; CALLS ours 14 vs 16: inlining/helpers differ)
