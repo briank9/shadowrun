@@ -1,20 +1,34 @@
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-// STATUS: 0.0% (pending check)
-// Search of a global array of 8-byte pairs for the key passed by pointer; true when both dwords match.
-struct Pair { int a; int b; };
-struct PairList { int pad; Pair* begin; Pair* end; };
-extern PairList* g_pairs;
 // FUNCTION: 00775d40
-bool FUN_00775d40(const Pair* key) {
-  PairList* l = g_pairs;
-  Pair* e = l->end;
-  if (l->begin == e) return false;
-  int ka = key->a;
-  int kb = key->b;
-  Pair* p = l->begin;
-  do {
-    if (p->a == ka && p->b == kb) return true;
-    ++p;
-  } while (p != e);
-  return false;
+// NAME: FUN_00775d40
+// SIZE: 56
+// COMPILER: RTM
+// FLAGS: /O2 /Gy
+
+struct Pair77 {
+    int a;
+    int b;
+};
+
+struct Vec77 {
+    int pad0;
+    Pair77* first;
+    Pair77* last;
+};
+
+extern Vec77* g_vec_019541b8;
+
+bool __cdecl FUN_00775d40(const Pair77* key) {
+    Pair77* end = g_vec_019541b8->last;
+    Pair77* p = g_vec_019541b8->first;
+    if (p != end) {
+        int ka = key->a;
+        int kb = key->b;
+        do {
+            if (ka == p->a && kb == p->b) {
+                return true;
+            }
+            ++p;
+        } while (p != end);
+    }
+    return false;
 }

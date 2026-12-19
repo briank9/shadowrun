@@ -1,17 +1,30 @@
-// STATUS: 1.8% vector-like guess; original sub eax,ecx of the same reg (last-last) with jle guard, memmove_s dllimport args dst=first, src=last
-extern "C" __declspec(dllimport) void* __cdecl memmove_s(void* d, unsigned dn, const void* s, unsigned n);
-struct VecI {
-    int* pad0_[0x44 / 4];
-    int* first;   // +0x44
-    int* last;    // +0x48
-    void Fn();
-};
 // FUNCTION: 00735830
-void VecI::Fn() {
-    int* e = last;
-    if (first != e) {
-        int* p = (int*)((char*)first + ((char*)e - (char*)last));
-        memmove_s(first, (char*)e - (char*)first, e, (char*)e - (char*)e);
-        last = p;
+// NAME: w_memmove_s
+// SIZE: 56
+// COMPILER: RTM
+// FLAGS: /O2 /Gy
+
+extern "C" __declspec(dllimport) int __cdecl memmove_s(void* dst, unsigned int dstSize, const void* src, unsigned int count);
+
+struct Vec735830 {
+    char pad[0x44];
+    int* m_first;
+    int* m_last;
+    void Erase(int* first, int* last) {
+        if (first != last) {
+            int* end = m_last;
+            int n = (int)(end - last);
+            unsigned int bytes = (unsigned int)n * 4;
+            int* newEnd = first + n;
+            if (n > 0) {
+                memmove_s(first, bytes, last, bytes);
+            }
+            m_last = newEnd;
+        }
     }
+    void EraseAll();
+};
+
+void Vec735830::EraseAll() {
+    Erase(m_first, m_last);
 }

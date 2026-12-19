@@ -1,41 +1,49 @@
+// FUNCTION: 009ac990
+// NAME: Wwise::Dispatch_NotifyListeners
+// SIZE: 88
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// FUNCTION: 009ac990
-// STATUS: 2.1%
+
 struct Listener {
-    virtual void pad0();
-    virtual void pad1();
-    virtual void pad2();
-    virtual void pad3();
-    virtual void pad4();
-    virtual void pad5();
-    virtual void pad6();
-    virtual void pad7();
-    virtual void pad8();
-    virtual void pad9();
-    virtual void pad10();
-    virtual void pad11();
-    virtual void pad12();
-    virtual void pad13();
-    virtual void Notify(int a, int b, char c);
-    char m_pad4[0x10];
-    int m_flag;
-    short m_count;
+    virtual void vf00();
+    virtual void vf04();
+    virtual void vf08();
+    virtual void vf0C();
+    virtual void vf10();
+    virtual void vf14();
+    virtual void vf18();
+    virtual void vf1C();
+    virtual void vf20();
+    virtual void vf24();
+    virtual void vf28();
+    virtual void vf2C();
+    virtual void vf30();
+    virtual void vf34();
+    virtual void vf38(unsigned int p1, unsigned int p2, char p3);
+    char pad_04[0x10];
+    int m_flag14;
+    short m_flag18;
 };
+
 struct Entry {
-    int key;
-    Listener* p;
+    int pad;
+    Listener* ptr;
 };
-struct Obj {
-    char pad[0xa4];
-    Entry* m_first;
-    Entry* m_last;
-    void NotifyListeners(int a, int b, char c);
+
+struct Dispatcher {
+    char pad_00[0xa4];
+    Entry* m_begin;
+    Entry* m_end;
+    void NotifyListeners(unsigned int p1, unsigned int p2, char p3);
 };
-void Obj::NotifyListeners(int a, int b, char c) {
-    for (Entry* e = m_first; e != m_last; ++e) {
-        if ((!c || e->p->m_flag == 0) && e->p->m_count != 0) {
-            e->p->Notify(a, b, c);
+
+void Dispatcher::NotifyListeners(unsigned int p1, unsigned int p2, char p3) {
+    for (Entry* it = m_begin; it != m_end; ++it) {
+        if (!p3 || it->ptr->m_flag14 == 0) {
+            Listener* l = it->ptr;
+            if (l->m_flag18 != 0) {
+                l->vf38(p1, p2, p3);
+            }
         }
     }
 }
