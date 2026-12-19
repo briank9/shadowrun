@@ -1,0 +1,5 @@
+00a72010	92.2	First-pass partial (92.2%, ecx/edx register swap)
+00ab1fa0	88.9	First-pass partial (88.9%, first 2 insns swapped)
+00ba5feb	32.0	First-pass partial (32.0%)
+004844c0	53.3	First-pass partial (53.3%)
+00499910	17.6	First-pass partial (17.6%)
