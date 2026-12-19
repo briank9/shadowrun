@@ -1,1 +1,1 @@
-00687630	37.0	180	1	/O2 /Gy /EHsc /arch:SSE2	improved 34.4->37.0% (1219/1232B); sA/sB struct, fabsf volatile round-trip, branch shape
+00687630	34.4	1.0	yes	/O2 /Gy /EHsc	PCNetwork::TeamIdentifier::ctor_dtor no improvement (1211/1232B; stack slot shifts)
