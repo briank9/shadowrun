@@ -1,0 +1,2 @@
+00741e10	60.7	1	1	default	1582/1578B; tested /Ob1, /Ox, /O1, bool, const Param&, || fold, a/b reorder (8.0%-60.7%); edi/ebp swap for 0 persists
+004999d0	23.7	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	816/835B; loop-1 index vs i0 in ebx reg alloc diff persists

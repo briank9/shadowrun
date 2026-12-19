@@ -1,0 +1,1 @@
+005f09c0	77.6	1	1	default	2813/2811B; tested /Ob1, /Ox, /O1 (10.2%-77.6%); SSE cvtpd2ps/subsd ordering and position stack slot diff remain

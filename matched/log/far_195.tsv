@@ -1,0 +1,2 @@
+0083f080	59.0	1	1	default	1509/1505B; tested /Ob1, /Ox, /O1 (10.5%-59.0%); stack frame 0x44 vs 0x3c persists
+0065c770	50.2	1	1	default	1229/1230B; tested /Ob1, /Ox, /O1, for-loop peer walk, inline threshold (13.8%-50.2%); while loop shape confirmed better
