@@ -1,0 +1,3 @@
+0099a010	100.0	172	4	cl1310 /O2 /Gy	MATCH: unsigned count + m_end/m_cap/m_beg store order
+009d6300	95.3	172	5	cl1310 /O2 /Gy	NO_FILE; exact 172/172B, eax/edx swap in mode==0
+009d8fb0	21.5	172	2	cl1310 /O2 /Gy	NO_FILE; 162/172B, placement new loop diff
