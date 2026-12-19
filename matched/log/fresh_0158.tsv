@@ -1,0 +1,5 @@
+00528d10	0.0	28.6	partial	Same shape as 00528be0; esi/edi swap
+005b8f90	0.0	100.0	new_match	2-arg Pair ctor with InterlockedIncrement refcounts, matched 60/60B
+00615840	0.0	100.0	new_match	Bitmask loop checking float > 0.7f and flag == 0, matched 60/60B
+0063c950	0.0	10.0	partial	DyconetConnectionIdentifier copy ctor; same shape as 00441650
+0087e870	0.0	66.7	partial	Iterator loop with hoisted end pointer

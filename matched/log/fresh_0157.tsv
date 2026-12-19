@@ -1,0 +1,5 @@
+00be5e70	0.0	21.0	partial	x87 entry update helper; float/int copy order
+00441650	0.0	10.0	partial	PlayerIdentifier copy ctor; base offset +0x48 and rep movsd
+004998d0	0.0	100.0	new_match	Doubly-linked list insert with buyNode + incSize, matched 60/60B
+004e2a60	0.0	63.3	partial	DeleteCriticalSection + eraseRange + __stdcall Mem_FreeOrRelease
+00528be0	0.0	28.6	partial	Serialize_WriteSizeWord + Stream_WriteString + vf07; esi/edi swap
