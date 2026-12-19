@@ -1,0 +1,5 @@
+00a94d90	100.0	2	1	/O2 /Gy	MATCH hkPredGskfAgent::vf06
+00ab3530	100.0	2	1	/O2 /Gy	MATCH hk_00ab3530 virtual + dispatch
+00ab3560	100.0	2	1	/O2 /Gy	MATCH hk_00ab3560 virtual + dispatch
+00ab35c0	100.0	2	1	/O2 /Gy	MATCH hk_00ab35c0 virtual + dispatch
+00ab3bc0	100.0	2	1	/O2 /Gy	MATCH hkSphereMotion ctor
