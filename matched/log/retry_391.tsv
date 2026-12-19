@@ -1,0 +1,1 @@
+00566d00	16.3	2	Y	/O2 /Gy /EHsc /arch:SSE2 /MD	confirmed __stdcall 16.3%; RTM/Ox 16.3, 1310 15.7, /O1 12.2; init-order/ref/inline variants 16.3 (thiscall shifted regalloc to 49.0% but original pushes 4 args so not staged)
