@@ -1,0 +1,3 @@
+00883040	93.9	0	yes	/O2 /Gy	kept main 93.9%; tested 8 swap/hoist/V3-helper variants (best remained 93.9%, 179/179B)
+00939710	93.9	0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	kept main 93.9%; tested 5 base/postinc/volatile variants (best remained 93.9%, 99/99B)
+0093a8b0	93.9	0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	kept main 93.9%; identical sister to 00939710
