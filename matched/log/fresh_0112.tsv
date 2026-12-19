@@ -1,0 +1,5 @@
+00ab0ce0	100.0	10	4	default	early-return on !flag
+00ab5df0	100.0	10	12	default	dllimport TlsGetValue preserves mask
+00ab5e80	100.0	10	2	default	dllimport TlsGetValue template
+00ab5f30	100.0	10	2	default	dllimport TlsGetValue template
+00ab68f0	100.0	10	14	default	align(16) struct sub-obj + 0xb0 frame
