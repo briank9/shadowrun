@@ -1,4 +1,4 @@
-// STATUS: 27.5% float max selector: x87 fcompp chain returning a bit mask; register/flags shape not reproduced
+// STATUS: 27.5% baseline verified (3 variants tested: 6.6-24.6%)
 // FLAGS: /O2 /Gy
 // FUNCTION: 00afcd10
 unsigned __fastcall Pick(const float* v, int* out) {

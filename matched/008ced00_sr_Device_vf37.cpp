@@ -1,4 +1,5 @@
-// STATUS: 26.4% (check.py truncates ours at $LN labels; real diff: the `state==6/7 && arg==0` return paths - compiler dups the base call and jumps to the epilogue, original jumps to the shared tail and returns inline)
+// STATUS: 27.7% baseline verified (/O1 /Gy scored 8.1%)
+// FUNCTION: 008ced00
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 struct VTV {

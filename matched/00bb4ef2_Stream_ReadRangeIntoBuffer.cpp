@@ -1,4 +1,5 @@
-// STATUS: 82.3% TrueType loca glyph read; original keeps size in edi (spilled to [ebp+8]), ours in eax
+// STATUS: 82.3% baseline verified (size in edi vs eax)
+// FUNCTION: 00bb4ef2
 // FLAGS: /O1 /Oy- /Gy /Gz
 #include <string.h>
 #pragma function(memcpy)
