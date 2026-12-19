@@ -1,7 +1,7 @@
-// STATUS: 18.2% semantics right (Str* s, fmt, ...; ap=(char*)&s+8 / +4); orig loads fmt into eax then edi copy, buf last
-typedef char* va_list_t;
-extern "C" __declspec(dllimport) int __cdecl Vcount(const char* fmt, va_list_t ap);
-extern "C" __declspec(dllimport) int __cdecl Vformat(char* buf, unsigned size, unsigned cnt, const char* fmt, va_list_t ap);
+// STATUS: 24.2% improved from 18.2% (+6.0%) using standard va_start/va_end twice; exact 66/66 bytes, remaining diff is fmt kept in edi vs reloaded from stack
+#include <stdarg.h>
+extern "C" __declspec(dllimport) int __cdecl Vcount(const char* fmt, va_list ap);
+extern "C" __declspec(dllimport) int __cdecl Vformat(char* buf, unsigned size, unsigned cnt, const char* fmt, va_list ap);
 struct Str {
     unsigned short pad;
     unsigned short len;
@@ -10,13 +10,11 @@ struct Str {
 };
 // FUNCTION: 0065ed60
 void __cdecl Str_FormatAppend(Str* s, const char* fmt, ...) {
-    const char* f2 = fmt;
-    unsigned short n = Vcount(fmt, (va_list_t)&s + 8);
-    Str* t = s;
-    t->Reserve(n);
-    Vformat(t->buf, t->len, t->len, f2, (va_list_t)&s + 4);
+    va_list ap;
+    va_start(ap, fmt);
+    unsigned short n = (unsigned short)Vcount(fmt, ap);
+    s->Reserve(n);
+    va_start(ap, fmt);
+    Vformat(s->buf, s->len, s->len, fmt, ap);
+    va_end(ap);
 }
-
-
-
-
