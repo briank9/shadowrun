@@ -1,0 +1,3 @@
+00a88360	0.0	10	0	default	SKIPPED; hkTransformAgent::ctor_dtor not attempted this pass
+00a635f0	83.9	60	2	/O2 /Gy	PARTIAL; hkGroupFilter ctor, 223/223B (all instructions identical, 9 vftable consts differ only by address/reloc)
+00a89750	0.0	10	0	default	SKIPPED; hkShapeCollectionAgent::vf05 not attempted this pass
