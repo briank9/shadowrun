@@ -1,0 +1,3 @@
+00b3df40	NONE	100.0	match	Matched with x87 flags and __forceinline dot4 helper.
+00b84d67	NONE	5.0	partial	Vec12 append + realloc growth loop (5.0%).
+00b8798c	NONE	0.0	deferred	Sister of 00b84d67 Vec_AppendRecord12; deferred for next pass.
