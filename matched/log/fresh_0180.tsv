@@ -1,0 +1,5 @@
+00a74950	MATCH	100.0	00a74950_hkBaseObject_ctor_dtor.cpp	NOFILE	twin of 00a5bb30 hkArray<int> +0x30
+00a74a10	MATCH	100.0	00a74a10_hkBaseObject_ctor_dtor.cpp	NOFILE	twin of 00a5bb30 hkArray<int> +0x30
+00a751c0	MATCH	100.0	00a751c0_hkBaseObject_ctor_dtor.cpp	NOFILE	twin of 00a5bb30 hkArray<int> +0x30
+00a7ad60	PARTIAL	78.8	00a7ad60_Havok_FUN_00a7ad60.cpp	NOFILE	pool alloc + __assume(o!=0) placement new
+00a96c80	PARTIAL	38.0	00a96c80_Havok_FUN_00a96c80.cpp	NOFILE	WPO custom esi/edi call to 00a96c10
