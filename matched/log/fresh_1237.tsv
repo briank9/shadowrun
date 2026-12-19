@@ -1,0 +1,3 @@
+00489e20	37.0	5	yes	/O2 /Gy	kept existing main partial (37.0%)
+00a65890	100.0	10	yes	/O2 /Gy	MATCH 24/24B: local float a = m10; avoids temp spill and reuses st0
+00bd11a0	37.0	5	yes	/O2 /Gy	kept existing main partial (37.0%)
