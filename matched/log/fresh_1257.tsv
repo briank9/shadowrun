@@ -1,0 +1,5 @@
+0067ae60	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	GameAlloc<E>::allocate(n, hint) MATCH: sizeof(E)=0x150, ret 8
+0067ca10	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2 /MD	GameAlloc<E>::allocate(n) MATCH: sizeof(E)=0x150, ret 4
+0074a210	100.0	2	1	default	Tab74::Count MATCH: do-while inside if (count > 0)
+00859880	100.0	1	1	default	Outer8598_Caller::Call MATCH: extra unused int param enables jmp [vt+0x1c] tail-call
+008598c0	100.0	1	1	default	Outer8598_Caller::Call MATCH: twin of 00859880

@@ -1,22 +1,22 @@
-// STATUS: 32.1% original keeps the byte base in ecx and the loop index in edx (count in edi); ours swaps them and is 1 byte short. Partial.
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct Tab74 {
-  int pad0;
-  int cnt[1];
-  int Count(int i);
+    int pad0;
+    int counts[0x34f88 / 4];
+    unsigned char flags[0x100];
+    int Count(int idx);
 };
 
 // FUNCTION: 0074a210
-int Tab74::Count(int i) {
-  int n = cnt[i];
-  int r = 0;
-  char* p = (char*)this + 0x34f8c + i * 16;
-  if (n > 0) {
-    int j = 0;
-    do {
-      if (p[j] != 0) r++;
-      ++j;
-    } while (j < n);
-  }
-  return r;
+int Tab74::Count(int idx) {
+    int count = counts[idx];
+    int total = 0;
+    int i = 0;
+    if (count > 0) {
+        const unsigned char* row = &flags[idx * 16];
+        do {
+            if (row[i] != 0)
+                total++;
+            ++i;
+        } while (i < count);
+    }
+    return total;
 }

@@ -1,0 +1,5 @@
+00ba808a	13.6	1	1	/O1 /Gy	already 13.6% on main; do-while unchanged
+00988c43	26.7	2	1	/O1 /Gy /hotpatch	improved 13.3%->26.7% with /hotpatch prologue
+00b43fb0	100.0	1	1	/O2 /Gy	Ob4::Run MATCH: obj->call_b3e3d0(&tbl[idx]->sub) + Ext_a47fd0
+00b52850	13.3	3	1	/O2 /Gy	already 13.3% on main; Pair8b/locals dropped to 6.2-8.2%
+00bc8cd0	100.0	4	1	/O2 /Gy /arch:SSE2	Obj::Init MATCH: Vec3::operator= fixes fstp/movsd store swap
