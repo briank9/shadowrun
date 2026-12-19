@@ -1,0 +1,3 @@
+00488d50	56.2	0	y	default	unchanged; RTM and tested row/at/data/deref/valid_index variants did not improve (/O1 regressed to 18.8%)
+007c27e0	61.5	0	y	default	unchanged; RTM and tested ternary/res0/dup-Update/Ob1/Og variants did not improve (/O1 regressed to 10.1%)
+0087d360	85.8	0	y	default	unchanged; RTM regressed to 42.4%
