@@ -1,5 +1,5 @@
 // STATUS: MATCH (returns this (mov eax,ecx up front))
-// FLAGS: /O1 /Gy
+// FLAGS: /O2 /Gy /EHsc
 // Struct32_CopyFields
 struct S_00a523a0 {
   float d[8];

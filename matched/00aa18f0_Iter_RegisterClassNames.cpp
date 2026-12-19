@@ -46,6 +46,7 @@ static __declspec(noinline) void renameVariantClass(NameTracker& t, hkVariant& v
 }
 
 // FUNCTION: 00aa18f0
+// FLAGS: /O2 /Gy /EHsc
 static __declspec(noinline) void renameArray(NameTracker& t, const hkClass* k, const ClassNameRename* r, SimpleArray& arr)
 {
   for (int i = 0; i < arr.size; i++) {
