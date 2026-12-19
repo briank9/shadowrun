@@ -113,6 +113,23 @@ struct Party {
   if (log->check()) Log_PrintFormatted(log, __VA_ARGS__); \
 } while (0)
 
+#define PARTY_LOG_WITH_STMT(priority, check, stmt, ...) do { \
+  static LogSlot* cached; \
+  LogSlot* log = cached; \
+  stmt; \
+  if (!log) { \
+    CritSect_EnterAddRef(); \
+    log = cached; \
+    if (!log) { \
+      static LogSlot channel(priority, "party"); \
+      log = &channel; \
+      cached = log; \
+    } \
+    CritSection_ReleaseRef(); \
+  } \
+  if (log->check()) Log_PrintFormatted(log, __VA_ARGS__); \
+} while (0)
+
 __forceinline const char* NameOf(Conn* c) { UserId& u = *c->user; return u.Name(); }
 __forceinline UserId& UserOf(Conn* c) { return *c->user; }
 __forceinline void HandleImpl(Party* ps, ResponseMessage* m) {
@@ -147,12 +164,10 @@ __forceinline void HandleImpl(Party* ps, ResponseMessage* m) {
     if (s.IsAuthority() && s.responded < s.expected && (current == 1 || current == 2 || current == 4)) {
       int result = m->response;
       if (result == 5) {
-        --s.expected;
-        PARTY_LOG(1, CheckEnabled, "Now expecting one less response for the remainder of the process; after this is considered, %u of %u have responded", s.responded, s.expected);
+        PARTY_LOG_WITH_STMT(1, CheckEnabled, --s.expected, "Now expecting one less response for the remainder of the process; after this is considered, %u of %u have responded", s.responded, s.expected);
       } else if (current == 1) {
         if (result == 0) {
-          ++s.responded;
-          PARTY_LOG(1, CheckEnabled, "Received positive response for party connectivity; %u of %u have responded", s.responded, s.expected);
+          PARTY_LOG_WITH_STMT(1, CheckEnabled, ++s.responded, "Received positive response for party connectivity; %u of %u have responded", s.responded, s.expected);
         } else if (result == 1) {
           PortAddress port;
           NetworkAddress addr;
@@ -164,8 +179,7 @@ __forceinline void HandleImpl(Party* ps, ResponseMessage* m) {
         }
       } else if (current == 2) {
         if (result == 2) {
-          ++s.responded;
-          PARTY_LOG(1, CheckEnabled, "Received positive response for game connectivity; %u of %u have responded", s.responded, s.expected);
+          PARTY_LOG_WITH_STMT(1, CheckEnabled, ++s.responded, "Received positive response for game connectivity; %u of %u have responded", s.responded, s.expected);
         } else if (result == 3) {
           PortAddress port;
           NetworkAddress addr;
@@ -177,8 +191,7 @@ __forceinline void HandleImpl(Party* ps, ResponseMessage* m) {
         }
       } else if (current == 4) {
         if (partyLeader->Matches(m->user)) {
-          s.responded = 1;
-          PARTY_LOG(1, CheckEnabled, "Received affirmitive game join response from leader");
+          PARTY_LOG_WITH_STMT(1, CheckEnabled, s.responded = 1, "Received affirmitive game join response from leader");
         } else {
           PARTY_LOG(2, CheckEnabled, "Received game join response from someone other than the leader");
         }
