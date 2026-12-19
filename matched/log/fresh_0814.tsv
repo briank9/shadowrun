@@ -1,0 +1,3 @@
+005da6c0	98.8	329	yes	/O2 /Gy	partial; matches main 98.8% baseline (row/oy load swap)
+0073e380	98.8	246	yes	/O2 /Gy	partial; matches main 98.8% baseline (edx vs esi)
+00a70c40	98.8	402	yes	/O2 /Gy	partial; matches main 98.8% baseline (mul4 y operand order)
