@@ -1,0 +1,2 @@
+00867850	34.7	1762	0	-	skipped large far function (1762B, CODEGEN insn 95%: run knobs.py first)
+00514380	12.0	1281	0	-	skipped large far function (1281B, SHAPE +13 bytes, same calls, insn 19%: expression/branch/type shape)
