@@ -1,0 +1,20 @@
+0065ec70	100.0	53	0		already matched
+0066a230	100.0	53	0		already matched
+0068fae0	100.0	53	0		already matched
+006b6d80	100.0	53	0		already matched
+006c3710	100.0	53	0		already matched
+006d7ea0	100.0	53	0		already matched
+00729eb0	100.0	53	0		already matched
+0072e180	100.0	53	0		already matched
+007398d0	100.0	53	0		already matched
+0074a1d0	100.0	53	0		already matched
+007528a0	84.9	53	6	/O2 /Gy	skipped: extra mov eax, edx copy at return tail
+0077cfc0	100.0	53	0		already matched
+0079f4c0	100.0	53	0		already matched
+007adf00	100.0	53	0		already matched
+00831f80	100.0	53	0		already matched
+00846210	4.8	53	0		skipped: reverse 16B copy loop diff
+00885a50	100.0	53	0		already matched
+0088e210	100.0	53	0		already matched
+008c8040	100.0	53	0		already matched
+008dea70	100.0	53	0		already matched
