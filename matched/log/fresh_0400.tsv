@@ -1,0 +1,3 @@
+00a55210	MATCH	100.0%	outbox/g6/matched/00a55210_Havok_FUN_00a55210.cpp	d >= g_table[idx].f* matches test ah,0x41; jp/jnp
+00afc7b0	SKIP	0.0%	-	custom eax register input helper
+00c1f1d0	DIFF	82.3%	outbox/g6/matched/00c1f1d0_Havok_hk_00c1f1d0.cpp	141/141B exact; ok store scheduled before fstp
