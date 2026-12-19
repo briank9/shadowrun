@@ -1,0 +1,3 @@
+00bdb5c0	0.0	5	1	/O2 /GS-	hkSimpleWorldRayCaster::vf01 stub
+0061fa40	66.1	15	1	/O2 /arch:SSE2 /GS-	Havok::hk_0061fa40 553/561B; 4-slot velocity clamp loop
+0054ceb0	40.2	15	1	/O2 /arch:SSE2 /GS-	Light::computeFalloff 529/562B; double-promoted SSE2 luma falloff
