@@ -1,0 +1,5 @@
+00adea40	Havok::hk_00adea40	87	MATCH	reverse scan for -1 else pushBack
+00b397d0	Havok_FUN_00b397d0	87	37.9%	37.9% 87/87B float/int store scheduling differs
+00b56530	hkPairwiseCollisionFilter::vf01	87	96.6%	96.6% 87/87B pure eax/ecx register swap on final store
+00b56590	hkPairwiseCollisionFilter::vf02	87	9.2%	9.2% remove-loop and tail-call layout differs
+00b57ce0	Havok::hk_00b57ce0	87	97.7%	97.7% 87/87B pure eax/ecx register swap on miss store

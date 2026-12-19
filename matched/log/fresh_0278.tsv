@@ -1,0 +1,5 @@
+00b68830	hkBaseObject::ctor_dtor	87	60.9%	60.9% member vs base dtor null check (110 vs 87B)
+005a31a0	Cache_ForEachResetFlag	88	MATCH	inline Iter ctor calling reclaim()
+0074f010	FUN_0074f010	88	18.7%	18.7% STL pop_heap layout differs
+00767700	sr::srGameTypeCTF::vf1E	88	15.9%	15.9% vtable/flag check layout differs
+00767760	sr::srGameTypeCTF::vf1C	88	10.2%	10.2% vtable/branch layout differs

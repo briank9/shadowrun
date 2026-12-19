@@ -1,0 +1,5 @@
+00a3d1e0	hkSkeletalAnimation::vf03	88	MATCH	hkErrStream /GS- 4-arg error stub
+00a3d240	hkSkeletalAnimation::vf06	88	MATCH	hkErrStream /GS- 3-arg error stub
+00a40970	Havok::hk_00a40970	88	18.2%	18.2% aligned chunk calc register layout differs
+00a4a500	Havok::Log_FormatMessage	88	MATCH	/GS- vsnprintf + cached Writer* local
+00a4a560	Havok::Log_FormatAndWrite	88	MATCH	twin of 00a4a500
