@@ -1,0 +1,20 @@
+005a9110	100.0	50	0		already matched
+005c64c0	100.0	50	0		already matched
+005ce6a0	100.0	50	0		already matched
+005d94f0	100.0	50	0		already matched
+005f0440	52.0	50	20	/O2 /Gy	skipped: xor eax,eax cmp [ecx],6 vs mov edx,[ecx] cmp edx,6
+0063f920	100.0	50	0		already matched
+00643a00	100.0	50	0		already matched
+0065a980	100.0	50	0		already matched
+0065c730	100.0	50	0		already matched
+0065f090	32.7	50	6	/O2 /Gy	skipped: out-param regalloc / cmp [ecx],0 hoist diff
+0065f620	100.0	50	0		already matched
+006706f0	100.0	50	0		already matched
+00679910	100.0	50	0		already matched
+0069b9e0	100.0	50	0		already matched
+006c1da0	100.0	50	0		already matched
+0073e120	100.0	50	0		already matched
+0074f3f0	4.9	50	2	/O2 /Gy /arch:SSE2	skipped: 16-byte arg block xorps/movq stack diff
+0076d2e0	100.0	50	0		already matched
+0077be80	100.0	50	0		already matched
+0077d000	100.0	50	0		already matched

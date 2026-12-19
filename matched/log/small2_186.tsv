@@ -1,0 +1,19 @@
+00797900	100.0	50	0		already matched
+007c3200	100.0	50	0		already matched
+007cc7c0	100.0	50	0		already matched
+007f5b20	100.0	50	0		already matched
+00871ec0	100.0	50	0		already matched
+008898b0	100.0	50	0		already matched
+0089a560	100.0	50	0		already matched
+008b9e60	100.0	50	0		already matched
+0090e120	100.0	50	0		already matched
+0090e160	100.0	50	0		already matched
+0090e1a0	100.0	50	0		already matched
+00914ed0	100.0	50	0		already matched
+0093efe0	100.0	50	0		already matched
+00952f50	100.0	50	0		already matched
+00966050	100.0	50	0		already matched
+009685c0	100.0	50	0		already matched
+0098926a	43.6	50	0		skipped: __SEH_prolog4 push 0x14 EH frame diff
+0098a500	100.0	50	7	/O2 /Gy	matched with direct noreturn throw stub and _s__ThrowInfo
+00b7c93e	100.0	50	0		already matched
