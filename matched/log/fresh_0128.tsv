@@ -1,0 +1,5 @@
+00c21680	0.0	100.0	new_match	hkArray pushBack with grow check, matched 52/52B
+004ee7c0	0.0	67.9	partial	3-field placement init (51B vs 53B); last field uses add eax,8 vs lea ecx,[eax+8]
+005ad6f0	0.0	20.8	partial	16B copy loop; movq+movq vs movq+mov+mov
+005b0cc0	0.0	20.8	partial	16B copy loop; movq+movq vs movq+mov+mov
+005b0d00	0.0	20.8	partial	16B copy loop; movq+movq vs movq+mov+mov
