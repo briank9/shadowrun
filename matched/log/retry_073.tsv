@@ -1,0 +1,3 @@
+009d9f00	48.6	15	yes	/O2 /Gy	NOFILE->48.6% (173/172B, __stdcall, only mov ecx vs eax for g_poolId)
+009922a0	56.3	10	yes	/O2 /Gy	NOFILE->56.3% (170/174B, ebx/edi regalloc swap + 4B unlink)
+009a3e50	0.0	0	no	/O2 /Gy	skipped placement new null-check diff
