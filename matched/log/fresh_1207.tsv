@@ -1,0 +1,3 @@
+0045ab90	PARTIAL	43.5%	unchanged; register allocation of i/k in Netlib_RemapEntryIndices
+00774070	PARTIAL	43.5%	unchanged; this=edi/e=ebp swap vs original ebp/edi
+008cf580	PARTIAL	43.3%	unchanged after 14 variants (uint, int, bf, bf2, bf3, u32bf, u16, shrmask, switch, inline, o1, os, cast, bf_signed, sw); folds shr+and into 0x6000 or uses al
