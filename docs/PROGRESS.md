@@ -64,12 +64,12 @@ Recent pace: **64 functions/hour** (at this pace the remaining 6,598 would take 
 
 ## Who is working on what
 
-_As of 2026-12-19 05:35 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-19 05:36 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank9 | 4: near2_110, near2_111, near2_112, unlisted_6511 | 2,629 |
-| briank10 | 192: small2_182, small2_185, small2_186, small2_187, small2_188, small2_189, small2_190, small2_191, small2_193, small2_194, small2_198, small2_199 ... | 838 |
+| briank9 | 4: near2_110, near2_111, near2_112, unlisted_6511 | 2,599 |
+| briank10 | 165: small2_200, small2_201, small2_205, small2_206, small2_207, small2_208, small_137, small_138, small_139, small_140, small_141, small_148 ... | 868 |
 | Bryman360 | 10: near2_078, near2_079, near2_080, near2_081, near2_082, near2_083, near2_084, near2_085, near2_086, near2_087 | 338 |
 | Steve | 36: havok_001, havok_002, havok_003, havok_004, havok_005, havok_006, havok_007, havok_008, havok_009, havok_010, havok_011, havok_012 ... | 65 |
 | BumJamas2 | 6: near2_091, near2_101, near2_102, near2_103, near2_104, near2_105 | 15 |
