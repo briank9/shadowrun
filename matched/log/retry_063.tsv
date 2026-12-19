@@ -1,0 +1,3 @@
+009da950	0.0	155	0	/O2 /Gy	NOFILE; deferred for later pass
+00a06b40	36.2	155	3	/O2 /Gy /arch:SSE2	NOFILE->36.2% partial (174B vs 155B; /arch:SSE2 emits xorps xmm0)
+0098c6a0	100.0	156	3	/O2 /Gy	MATCH (cl 13.10): SubQueue at +0x64 + Advance(m, a.tok) reuses eax
