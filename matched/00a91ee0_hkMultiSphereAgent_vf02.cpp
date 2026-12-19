@@ -1,8 +1,8 @@
-// STATUS: 7.1%
+// STATUS: PARTIAL (11.4%)
+// FUNCTION: 0x00a91ee0
 // FLAGS: /O2 /Gy
-// FUNCTION: 00a91ee0 ?vf02@hkMultiSphereAgent@@QAEXPAUhkCdBody@@HHPAD@Z
 
-struct hkVector4 {
+__declspec(align(16)) struct hkVector4 {
     float x, y, z, w;
 };
 
@@ -11,84 +11,70 @@ struct hkTransform {
     hkVector4 col1;
     hkVector4 col2;
     hkVector4 trans;
-};
-
-struct hkCdBody {
-    void* m_shape;
-    int m_shapeKey;
-    hkTransform* m_motion;
+    hkTransform(const hkTransform& o);
 };
 
 struct hkSphereShape {
-    char pad[0x14];
+    char pad00[0x10];
     float m_radius;
+    hkSphereShape(float r);
 };
 
-struct hkCdBodyTemp {
-    hkSphereShape* m_shape;
+struct hkShape {
+    char pad00[0x20];
+    hkVector4 m_spheres[1];
+};
+
+struct hkCdBody {
+    hkShape* m_shape;
     int m_shapeKey;
     hkTransform* m_motion;
     hkCdBody* m_parent;
 };
 
-struct hkAgentEntry {
+struct hkCollisionAgent {
+    virtual void vf00();
+    virtual void vf01();
+    virtual void getClosestPoints(const hkCdBody& bodyA, const hkCdBody& bodyB, int input, int output);
+};
+
+struct SubAgentEntry {
     int m_index;
-    void* m_agent;
+    hkCollisionAgent* m_agent;
 };
 
 struct hkMultiSphereAgent {
-    char pad[0x0c];
-    hkAgentEntry* m_agents;
-    int m_numSpheres;
+    char pad00[0x0c];
+    SubAgentEntry* m_subAgents; // +0x0c
+    int m_numSpheres;           // +0x10
 
-    void vf02(hkCdBody* body, int a2, int a3, char* a4);
+    void vf02(const hkCdBody& bodyA, int a2, int a3, int a4);
 };
 
-static __forceinline void hkTransform_set(hkTransform* dst, const hkTransform* src) {
-    typedef void (__thiscall *Fn)(hkTransform*, const hkTransform*);
-    ((Fn)0x00a88c20)(dst, src);
-}
-
-static __forceinline void hkSphereShape_ctor(hkSphereShape* s, float r) {
-    typedef void (__thiscall *Fn)(hkSphereShape*, float);
-    ((Fn)0x00a51db0)(s, r);
-}
-
-void hkMultiSphereAgent::vf02(hkCdBody* body, int a2, int a3, char* a4) {
-    hkVector4* spheres = (hkVector4*)((char*)body->m_shape + 0x20);
-    hkTransform t;
-    hkTransform_set(&t, body->m_motion);
-    hkSphereShape sphere;
-    hkSphereShape_ctor(&sphere, 0.0f);
-
-    hkAgentEntry* entry = m_agents;
-    hkCdBodyTemp temp;
-    temp.m_motion = &t;
-    temp.m_parent = body;
+void hkMultiSphereAgent::vf02(const hkCdBody& bodyA, int a2, int a3, int a4) {
+    hkShape* shape = bodyA.m_shape;
+    hkTransform localT(*bodyA.m_motion);
+    hkSphereShape sphere(0.0f);
+    SubAgentEntry* sub = m_subAgents;
 
     for (int i = m_numSpheres - 1; i >= 0; --i) {
-        const hkVector4& s = spheres[entry->m_index];
-        float x = s.x;
-        float y = s.y;
-        float z = s.z;
-        const hkVector4& tr = body->m_motion->trans;
-        float rx = t.col0.x * x + t.col1.x * y + t.col2.x * z;
-        float ry = t.col0.y * x + t.col1.y * y + t.col2.y * z;
-        float rz = t.col0.z * x + t.col1.z * y + t.col2.z * z;
-        t.trans.x = tr.x + rx;
-        t.trans.y = tr.y + ry;
-        t.trans.z = tr.z + rz;
-        t.trans.w = tr.w + 0.0;
+        const hkVector4& s = shape->m_spheres[sub->m_index];
+        hkTransform* m = bodyA.m_motion;
+        localT.trans.x = m->trans.x + s.y * localT.col1.x + s.x * localT.col0.x + s.z * localT.col2.x;
+        localT.trans.y = m->trans.y + s.z * localT.col2.y + s.x * localT.col0.y + s.y * localT.col1.y;
+        localT.trans.z = m->trans.z + s.z * localT.col2.z + s.y * localT.col1.z + s.x * localT.col0.z;
+        localT.trans.w = m->trans.w + 0.0f;
         sphere.m_radius = s.w;
-        temp.m_shape = &sphere;
-        temp.m_shapeKey = i;
-        void* agent = entry->m_agent;
-        typedef void (__thiscall *VFn)(void*, hkCdBodyTemp*, int, int, char*);
-        VFn fn = (*(VFn**)agent)[0x08 / 4];
-        fn(agent, &temp, a2, a3, a4);
-        if (a4[4] != 0) {
+
+        hkCdBody tmpBody;
+        tmpBody.m_shape = (hkShape*)&sphere;
+        tmpBody.m_shapeKey = i;
+        tmpBody.m_motion = &localT;
+        tmpBody.m_parent = (hkCdBody*)&bodyA;
+        sub->m_agent->getClosestPoints(tmpBody, *(const hkCdBody*)a2, a3, a4);
+        if (*(char*)(a4 + 4) != 0) {
             break;
         }
-        ++entry;
+        ++sub;
     }
 }

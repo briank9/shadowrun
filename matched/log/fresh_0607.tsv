@@ -1,0 +1,3 @@
+00b17a00	Havok::hk_00b17a00	PARTIAL	12.0	345/357B, /O2 /Gy /GS-, inline expandOne(); track passed in edi (custom register ABI)
+00a91be0	hkMultiSphereAgent::vf04	PARTIAL	8.4	initial structure for multi-sphere penetration loop
+00ad10e0	Havok::hk_00ad10e0	PARTIAL	72.1	357/359B, /O2 /Gy, hkSimulationIsland::updateDeactivation; only mov edx,ecx diff in high-freq loop
