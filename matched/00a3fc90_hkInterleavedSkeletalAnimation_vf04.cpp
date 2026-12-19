@@ -1,14 +1,14 @@
 // STATUS: MATCH
-// FUNCTION: 00a3fc90
-// FLAGS: /O2 /Gy /EHs-c-
-struct hkInterleavedSkeletalAnimation {
-    char pad00[0x10];
-    int m_10;
-    char pad14[0x10];
-    int m_24;
-    int __thiscall vf04();
+// FLAGS: /O2 /Gy /EHsc
+struct S_00a3fc90 {
+    char pad1[0x10];
+    int m_denom;
+    char pad2[0x10];
+    int m_num;
+    int run();
 };
 
-int __thiscall hkInterleavedSkeletalAnimation::vf04() {
-    return m_24 / m_10;
+// FUNCTION: 00a3fc90
+int S_00a3fc90::run() {
+    return m_num / m_denom;
 }

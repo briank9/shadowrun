@@ -1,5 +1,5 @@
-00a3fcc0	100.0	0.0	yes	/O2 /Gy /EHs-c-	new file, MATCH
-00a4c040	0.0	0.0	no		adjustor thunk
-00a4ffd0	100.0	0.0	yes	/O2 /Gy /EHs-c-	new file, MATCH
-00a52350	100.0	0.0	yes	/O2 /Gy /EHs-c-	new file, MATCH
-00a536b0	100.0	0.0	yes	/O2 /Gy /EHs-c-	new file, MATCH
+00a3fcc0	100.0	2	1	/O2 /Gy /EHsc	ret 4 returning constant 2
+00a4c040	100.0	2	1	/O2 /Gy /EHsc	add ecx, 0x08 tail-call member forward
+00a4ffd0	100.0	2	1	/O2 /Gy /EHsc	ret 0xc returning constant 1
+00a52350	100.0	2	1	/O2 /Gy /EHsc	ret 4 returning constant 0x14
+00a536b0	100.0	2	1	/O2 /Gy /EHsc	ret 4 returning constant 0x40
