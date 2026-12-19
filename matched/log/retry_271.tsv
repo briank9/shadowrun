@@ -1,1 +1,1 @@
-00b93564	25.4	25.4	PARTIAL	no_gain	large Msg handler (4040B); SP1 25.4%, RTM 24.9%, def 25.4%; no improvement
+00b93564	25.4	2	1	/O1 /Oy- /GS- /Gy	large 4040B LTCG range event; orig /O1 /Oy- /GS- /Gy 25.4%, /arch:SSE2 20.0%, no /GS- 18.1%, /Os 6.6%, default 14.6%
