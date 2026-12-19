@@ -1,59 +1,68 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+#include <new.h>
 
-extern long g_poolId1;
-extern long g_poolId2;
-void* __cdecl AkMalloc(unsigned long size, long poolId);
+extern int g_poolId1;
+extern int g_poolId2;
+void* AkMalloc(unsigned int size, int poolId);
 
-struct HelperBase {
-    virtual void V0();
-    virtual int Init();
+struct SubBase
+{
+    virtual void Vf00();
+    virtual int Init(); // 0x04
 };
 
-struct HelperA : public HelperBase {
-    char pad[0xc];
-    HelperA();
-    void* operator new(unsigned int sz, long poolId) { return AkMalloc(sz, poolId); }
+struct SubA : SubBase
+{
+    char pad[0x0c];
+    SubA();
 };
 
-struct HelperB : public HelperBase {
-    char pad[0xc];
-    HelperB();
-    void* operator new(unsigned int sz, long poolId) { return AkMalloc(sz, poolId); }
+struct SubB : SubBase
+{
+    char pad[0x0c];
+    SubB();
 };
 
-struct PoolBuckets {
-    char pad[0x34];
-    int Init(unsigned long a, unsigned long b, long poolId);
+struct BucketPool
+{
+    int Init(int a, int b, int poolId);
 };
 
-struct StateObj {
-    char pad0[0xac];
-    HelperBase* m_pHelper;
-    PoolBuckets m_buckets;
-    unsigned long m_flags;
+struct Obj
+{
+    char pad[0xac];
+    SubBase* m_sub;    // 0xac
+    BucketPool m_pool; // 0xb0
+    char pad2[0x34 - 1];
+    unsigned int m_flags; // 0xe4
 
-    int BaseInit();
-    int InitStateVtable();
-};
+    int InsertLocked();
 
-// FUNCTION: 009ac2a0
-int StateObj::InitStateVtable() {
-    int res = BaseInit();
-    if (res != 1) {
-        return res;
-    }
-    res = m_buckets.Init(8, 0xffffffff, g_poolId1);
-    if (res != 1) {
-        return res;
-    }
-    if ((m_flags & 0x1c0) == 0x40) {
-        m_pHelper = new (g_poolId2) HelperA();
-    } else {
-        m_pHelper = new (g_poolId2) HelperB();
-    }
-    if (!m_pHelper) {
+    // FUNCTION: 009ac2a0
+    int InitStateVtable()
+    {
+        int res = InsertLocked();
+        if (res != 1)
+            return res;
+        res = m_pool.Init(8, -1, g_poolId1);
+        if (res != 1)
+            return res;
+        if ((m_flags & 0x1c0) == 0x40)
+        {
+            void* mem = AkMalloc(0x10, g_poolId2);
+            m_sub = mem ? new (mem) SubA() : 0;
+        }
+        else
+        {
+            void* mem = AkMalloc(0x10, g_poolId2);
+            m_sub = mem ? new (mem) SubB() : 0;
+        }
+        if (m_sub != 0)
+            return m_sub->Init();
         return 2;
     }
-    return m_pHelper->Init();
-}
+};
+
+int (Obj::*pInit)() = &Obj::InitStateVtable;

@@ -1,0 +1,3 @@
+00744c60	85.2	0	yes	/O2 /Gy	unchanged partial (128B, esi/edi swap and add vs lea)
+009d6e00	85.2	4	yes	1310 /O2 /Gy	unchanged partial (135B exact size, fidiv schedule)
+0066c3c0	84.5	0	yes	/O2 /Gy	unchanged partial (110B, reset store/memset scheduling stubborn)
