@@ -1,0 +1,5 @@
+00a879b0	100.0	1	1	/O2 /Gy /EHsc /MD	MATCH hkListAgent::vf00
+00a87b70	100.0	1	1	/O2 /Gy /EHsc /MD	MATCH hkSymmetricAgentLinearCast<hkListAgent>::vf00
+00a87ee0	100.0	1	1	/O2 /Gy /EHsc /MD	MATCH hkSymmetricAgent<hkListAgent>::vf00
+00a88760	56.1	1	3	/O2 /Gy /EHsc /MD /GS-	partial hkTransformAgent::vf03 (98/98B)
+00a88850	56.1	1	3	/O2 /Gy /EHsc /MD /GS-	partial hkTransformAgent::vf02 (98/98B)

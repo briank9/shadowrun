@@ -1,0 +1,5 @@
+00a52b50	88.8	1	4	/O2 /Gy /EHsc /MD	near-miss hkCapsuleShape ctor (b.w reload)
+00a6b4d0	100.0	1	1	/O2 /Gy /EHsc /MD	MATCH hkCollisionFilterList::vf00
+00a752c0	100.0	1	1	/O2 /Gy /EHsc /MD	MATCH hkSymmetricAgentLinearCast<hkShapeCollectionAgent>::vf00
+00a75490	100.0	1	1	/O2 /Gy /EHsc /MD	MATCH hkSymmetricAgent<hkShapeCollectionAgent>::vf00
+00a77010	3.6	1	4	/O2 /Gy /EHsc /MD /Ob2	partial Havok_FUN_00a77010 (skipped)
