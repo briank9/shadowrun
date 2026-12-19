@@ -1,0 +1,5 @@
+00b65900	100.0	2.0	yes	/O2 /Gy	Havok::hk_00b65900
+00b76912	17.5	1.0	yes	/O2 /Gy	FUN_00b76912 partial
+00416d70	35.0	2.0	yes	/O2 /Gy /EHs-c-	CSettings_Control_Xbox_Thumbsticks::Ctor partial
+005065c0	100.0	2.0	yes	/O2 /Gy /EHs-c-	hkAllCdBodyPairCollector::vf00
+005c70f0	36.2	2.0	yes	/O2 /Gy /arch:SSE2	Entity_CopyPositionTo partial
