@@ -1,0 +1,4 @@
+address	name	size	status	pct	file	note
+00a40a80	Havok::hk_00a40a80	182	SKIP	-	-	non-standard calling convention (in_EAX float ptr)
+00abd4d0	Havok::hk_00abd4d0	182	MATCH	100.0	outbox/g7/matched/00abd4d0_hk_00abd4d0.cpp	no /EHsc, (m_capacityAndFlags & 0x80000000) == 0
+00ac3b00	Havok::hk_00ac3b00	182	SKIP	-	-	non-standard calling convention (unaff_ESI)
