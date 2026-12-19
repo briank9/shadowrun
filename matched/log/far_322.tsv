@@ -1,0 +1,3 @@
+006f2010	73.2%	120	30	/O2 /Gy /EHsc	J_(copy.s) in Load fixes arg order & ~WST<0> tail (73.1->73.2%, insn 86.7->91.4%, 646/642B); remaining esi/edi swap
+0087ba80	35.5%	100	20	/O2 /Gy /EHsc	volatile e.tag pin in Resolve + Resolve()==p gives exact sub esp,0x14 (34.4->35.5%, insn 63.5->73.1%, 256/262B); owner stays in ecx
+007fccc0	69.5%	150	25	/O2 /Gy /EHsc	Fn* slot=&(*(Fn**)ev)[6];(*slot)(ev,Pick(team)) hoists mov ebx,[edi];add ebx,0x18 (55.8->69.5%, 387/387B exact); extra hoisted mov ebp,[esi]

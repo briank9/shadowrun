@@ -1,4 +1,4 @@
-// STATUS: 34.4% logic right; original spills the resolved owner to the stack (slot shared with the first handle copy, frame 0x14) and reloads the entry into ecx; ours keeps owner in ecx (std::list version 34.0)
+// STATUS: 35.5% volatile e.tag pin in Resolve + Resolve()==p gives exact sub esp,0x14 frame (insn 63.5->73.1%, 256/262B); remaining: owner kept in ecx instead of [esp+0xc]
 struct Obj {
   void ClearFourFields();
 };
@@ -197,7 +197,7 @@ __forceinline void* Resolve(HandleEntry* p, const unsigned& h) {
   volatile HandleEntry e;
   e.obj = o;
   unsigned hh = h;
-  e.tag = t;
+  { volatile unsigned& q = e.tag; q = t; }
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
   if (a == b) return e.obj;
@@ -257,7 +257,7 @@ void Registry::NotifyAndRemove(Obj* p)
   ResolveTo(owner, &g_HandleTable[h & 0xffff], h);
   for (Node* n = list.head->next; n != list.head; n = n->next) {
     Entry* e = n->val;
-    if (p == Resolve(&g_HandleTable[e->h & 0xffff], e->h)) {
+    if (Resolve(&g_HandleTable[e->h & 0xffff], e->h) == p) {
       owner->Notify(e->arg);
       list.RemoveByKey(&e);
       Mem_FreeOrRelease(e, g_heap);
