@@ -1,0 +1,5 @@
+00b80d72	100.0	15	2	/O1 /Gy	new file, XuiObjectIsClassOf(obj, g_class) != 0
+00522a20	100.0	10	1	/O2 /Gy	new file, dtor sets vtbl, calls cleanup, tail-calls base_cleanup
+00628380	100.0	10	1	/O2 /Gy	new file, helper(a, m_ptr->get())
+00a3d750	100.0	10	1	/O2 /Gy	new file, dtor sets vtbl1, calls cleanup, sets vtbl2
+00aa38b0	100.0	10	1	/O2 /Gy	new file, helper(a, b, &m_field10)
