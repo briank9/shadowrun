@@ -1,0 +1,5 @@
+007b31b0	Havok::hk_007b31b0	79	84.8%	84.8% 79/79B only final m_active/m_time store order swapped
+008396c0	FUN_008396c0	79	29.1%	29.1% 12-byte copy/div-by-12 layout differs
+00979850	FUN_00979850	79	12.7%	12.7% stack struct/fldz call layout differs
+00a4fe70	hkSocket::ReaderAdapter::ctor_dtor	79	62.0%	62.0% 78/79B missing xor ecx,ecx zero-reg idiom
+00ac4790	hkSimulation::vf02	79	MATCH	3 mode branches calling vf3/vf4/vf5
