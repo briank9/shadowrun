@@ -1,0 +1,5 @@
+00628310	100.0	1.0	yes	/O2 /Gy	CharacterPhantomGlue::vf2A
+00670d90	37.5	3.0	yes	/O2 /Gy	Ring_670d90::contains partial
+00680d90	97.2	2.0	yes	/O2 /Gy	Net_CastToGameClient partial (add esp 0x18 vs 0x14)
+00680dd0	97.2	2.0	yes	/O2 /Gy	FUN_00680dd0 partial (add esp 0x18 vs 0x14)
+00a4bff0	100.0	1.0	yes	/O2 /Gy	hkDefaultError::vf03

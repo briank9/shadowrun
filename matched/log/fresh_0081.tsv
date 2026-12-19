@@ -1,0 +1,5 @@
+00ab08b0	100.0	1.0	yes	/O2 /Gy	hkThinBoxMotion::ctor_dtor
+00ab18e0	100.0	1.0	yes	/O2 /Gy	hkStabilizedBoxMotion::ctor_dtor
+00abd7d0	100.0	1.0	yes	/O2 /Gy	hkFixedRigidMotion::ctor_dtor
+00b57980	100.0	1.0	yes	/O2 /Gy	hkGroupCollisionFilter::vf01
+00b6ecb0	100.0	2.0	yes	/O2 /Gy	hkVehicleDefaultAerodynamics::vf04
