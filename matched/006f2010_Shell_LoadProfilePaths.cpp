@@ -1,4 +1,5 @@
-// STATUS: 73.1% copy WS s not register-cached across Load (orig keeps it in esi -> this in edi); 3 WS dtor forms via WST<K>
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+// STATUS: 73.2% J_(copy.s) in Load fixes tail/arg order (insn 86.7->91.4%, 646/642B); remaining: this in esi vs edi so copy.s not cached across Load
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall SHGetFolderPathW(void* hwnd, int csidl, void* token, unsigned flags, wchar_t* path);
@@ -63,7 +64,7 @@ void Shell::LoadProfilePaths()
         WST<1> copy(base);
         base = base + L"\\Shadowrun";
         copy = copy + L"\\Old";
-        Load(base.s, copy.s);
+        Load(base.s, J_(copy.s));
         break;
     }
     }

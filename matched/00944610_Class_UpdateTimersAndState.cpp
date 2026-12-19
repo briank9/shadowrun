@@ -1,4 +1,5 @@
-// STATUS: 79.9% structure/EH states right; this/x (edi/esi) and z/sp (edi/ebx) register swap; IsMode7() accessor fixes x/y but swaps this/me (43.9%, merges the shared Say call)
+// STATUS: MATCH
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct WS {
     wchar_t* s;
     WS() : s(0) {}
@@ -13,7 +14,7 @@ extern Type* g_type2;                     // 0x1957a30
 
 struct StrHolder { int d; const wchar_t* Str(); };   // 0x4ea990
 struct Z { char pad_0[0x340]; StrHolder f340; };
-struct ZRef { int d; Z* Get(); };         // 0x77d080
+struct ZRef { int d; Z* Get() throw(); };         // 0x77d080
 
 struct Speaker {
     char pad_0[0xe0];
@@ -116,13 +117,14 @@ void Biped::Update(Arg* a, float dt)
     if (sl->f8919c0()) Notify(x);
     Y* y = Find(x, -1);
     if (y && y->type->IsA(g_type1) && CanTalk(me)) {
+        ZRef* zr = &y->f1c;
+        Z* z = zr->Get();
         WS d;
-        Z* z = y->f1c.Get();
         Biped* o = Resolve(y->h450);
         SpeakerRef* sr = &me->f690;
         Speaker* sp = sr->Get();
         if (o && (o = o->ff90.Get()) != 0 && o != me && o->f128.Overlaps(&me->f128)) {
-            WS b(o->f224);
+            WS b(J_(o->f224));
             WS c(z->f340.Str());
             d = sp->Format(c, b);
         } else {

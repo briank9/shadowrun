@@ -1,4 +1,4 @@
-// STATUS: 55.8% structure/args/flag per arm right; ours loads this->vptr (Make) before the extra-test, original loads ev->vptr+0x18 (SetTarget) there and Make vptr late
+// STATUS: 69.5% hoisted SetTarget vtable slot pointer &(*(Fn**)ev)[6] gives mov ebx,[edi];add ebx,0x18 (387/387B exact); remaining: extra hoisted mov ebp,[esi] before team->extra
 struct Pair {
   int a, b;
   bool operator==(const Pair& o) const { return a == o.a && b == o.b; }
@@ -84,7 +84,9 @@ void Self::Order_QueueFormEvent(Team* team, Arg* arg)
   if (team->p != g_NoTeam && !arg->IsSet() && !arg->Find()) {
     ref.Get();
     OrderFormsrEvent* ev = new OrderFormsrEvent(team->p, kind, 3, 0, MatOf(ref), arg->b, 0, Order_Callback);
-    ev->SetTarget(Pick(team));
+    typedef void (__thiscall* Fn)(OrderFormsrEvent*, int);
+    Fn* slot = &(*(Fn**)ev)[6];
+    (*slot)(ev, Pick(team));
     ev->Post();
   }
 }

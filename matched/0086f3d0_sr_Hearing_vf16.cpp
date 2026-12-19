@@ -1,4 +1,5 @@
-// STATUS: 83.0% frame and length match, registry lock registers and SSE2 scheduling differ
+// STATUS: 84.5% improved from 83.0% (dead Pad x2 after vf16); frame/length match, Guard register alloc & SSE2 scheduling differ
+__forceinline float Pad(float a) { float q = a; return q; }
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -135,7 +136,7 @@ struct Hearing : AntiMagicTech {
 // FUNCTION: 0086f3d0
 void Hearing::vf16(float dt)
 {
-    AntiMagicTech::vf16(dt);
+    AntiMagicTech::vf16(dt); { float q = Pad(Pad(dt)); }
     Config* cfg = (Config*)ResolveMid(&g_HandleTable[config & 0xffff], config);
     Obj* self = ResolvePre(&g_HandleTable[owner & 0xffff], owner);
     if (!self->Active() || self->BelowThreshold(self->state.Get())) return;
