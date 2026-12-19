@@ -88,6 +88,9 @@ Re-run: shut down the Parallels VM first (memory), then `tools/run_ghidra.sh > l
 - Renderer is **Direct3D 9** (d3d9.dll + d3dx9_31.dll), NOT DX10 (I said DX10 earlier - wrong).
   -> BO1 port's D3D9-on-Metal layer may carry over; DXVK also handles D3D9 for Linux/Vulkan.
 - 116 imports from `xlive.dll` (GFWL, by ordinal) = the surface a GFWL replacement must cover.
+- `SPAFILE` resource = the Xbox Live / GFWL config (XDBF): achievements, presence, property IDs, matchmaking searches, plus the
+  developers' `.xlast` project with their internal names. Decoded in docs/spa.md by tools/spa.py. Raw files are kept out of git:
+  `python3 tools/spa.py --extract bin/spa` recreates them. A relinked exe needs the resource unchanged.
 - Other imports: binkw32 (video), DINPUT8, XINPUT1_3, WSOCK32, WINMM, PCCompat.dll.
 - Game DLLs also worth decompiling later: `srsw_shadowrun.dll`, `srcompat.dll`, `PCCompat.dll`.
 
