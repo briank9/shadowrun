@@ -1,0 +1,4 @@
+0046b820	83.3	0	yes	/O2 /Gy /EHsc	__int64 getter (3 variants tested, high half edx vs ecx)
+0048f120	83.3	0	yes	/O2 /Gy /EHsc	unchanged baseline partial (call rel32 relocation)
+00acbe60	83.3	0	yes	/O2 /Gy /EHsc	unchanged baseline partial after 9 variants (eax/cl vs ecx/al)
+00acc0d0	100.0	0	yes	/O2 /Gy /EHsc	MATCH: count-- then for (int j = i; j < (int)count; ++j)

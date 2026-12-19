@@ -1,0 +1,4 @@
+005d4230	100.0	0	yes	/O2 /Gy /EHsc	MATCH: if (first == 0) n = 0; else n = (end - first) / 36; return (n == 0);
+00b6ece0	100.0	0	yes	/O2 /Gy /EHs-c-	MATCH: Init returning this in eax
+00a55f80	24.2	0	yes	/O2 /Gy /EHsc	improved 12.1% -> 24.2% (7 variants tested; inline base2 vptr helper)
+00a71f90	24.2	0	yes	/O2 /Gy /EHsc	improved 12.1% -> 24.2% (7 variants tested; inline base2 vptr helper)

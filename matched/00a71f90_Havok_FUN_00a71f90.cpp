@@ -1,8 +1,14 @@
-// STATUS: 12.1% original null-checks `this` before the 2nd-base conversion (vptr 0xfcd014 at +0x14 goes to [0] on null); ours has no null test and extra vtable stores
-// FUNCTION: 00a71f90 ??0D@@QAE@XZ
-struct B1 { virtual void f(); char pad_4[0x10]; };
-struct B2 { virtual void g(); };
-struct D : B1, B2 {
-    D();
+// STATUS: 24.2% partial (improved from 12.1%; inline base2 vptr helper; null-check branch still missing)
+// FUNCTION: 00a71f90
+extern char vt1_00a71f90[];
+extern char vt2_00a71f90[];
+struct Base2 { virtual void b(); };
+struct Base1 { virtual void a(); char pad[0x10]; };
+struct Multi : Base1, Base2 {
+    Multi();
 };
-D::D() {}
+static inline void set_b2(Base2* p) { *(char***)p = (char**)vt2_00a71f90; }
+Multi::Multi() {
+    set_b2(this);
+    *(char***)this = (char**)vt1_00a71f90;
+}
