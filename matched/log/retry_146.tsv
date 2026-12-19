@@ -1,0 +1,3 @@
+009e06e0	0.0	10	0	-	deferred: AkFX init with powf/ftol
+007ca540	0.0	0	0	-	deferred: x87 helper
+009dcbc0	100.0	90	4	/O2 /Gy	1310 MATCH 487/487B; u8 m_flagByte union + u32 bitfields

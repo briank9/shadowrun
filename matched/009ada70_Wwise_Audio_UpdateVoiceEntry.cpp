@@ -1,0 +1,150 @@
+// STATUS: 98.5% single pop ebx/mov word ptr [esi+6], bp swap (478/478B exact size)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+
+typedef unsigned int u32;
+typedef unsigned short u16;
+typedef unsigned char u8;
+
+extern int g_poolId;
+void* AkAlloc(u32 size, int poolId);
+
+inline void* operator new(u32 size, int poolId) {
+    return AkAlloc(size, poolId);
+}
+inline void operator delete(void*, int) {}
+
+struct Entry {
+    virtual void v00();
+    virtual void v04_Destroy();
+    u8 m_4;
+    u8 pad5;
+    short m_6;
+
+    Entry();
+};
+
+struct SubAC {
+    virtual void v00() = 0;
+    virtual void v04() = 0;
+    virtual void v08() = 0;
+    virtual short v0c_GetCount() = 0;
+    virtual u32 v10_GetItem(short a, short b) = 0;
+};
+
+struct Map {
+    Entry** Find(u32 key);
+    int Insert(u32 key, Entry* val);
+};
+
+struct Voice;
+
+struct Ctx {
+    Voice* m_00;    // 0x00
+    Entry* m_04;    // 0x04
+    short m_08;     // 0x08
+    u8 m_b0 : 1;    // 0x0a bit 0
+    u8 m_b1 : 1;    // 0x0a bit 1
+    u8 pad0b[0x09]; // total size 0x14
+
+    Ctx();
+    ~Ctx();
+};
+
+struct SessionMgr {
+    bool ContainsLocked(int id);
+    void UpdateMemberStatus(int id, u32 key, Ctx* ctx, u32 val);
+};
+
+extern SessionMgr* g_sessionMgr;
+
+struct Voice {
+    u8 pad00[0xac];
+    SubAC* m_ac;    // 0xac
+    Map m_map;      // 0xb0
+    u8 padB1[0x1f];
+    Entry* m_d0;    // 0xd0
+    u8 padD4[0x10];
+    u32 m_e4;       // 0xe4
+    u8 m_e8;        // 0xe8
+    u8 padE9[3];
+    short m_ec;     // 0xec
+
+    void Audio_UpdateVoiceEntry(int idx, u32 key, int sessionId);
+};
+
+// FUNCTION: 009ada70
+void Voice::Audio_UpdateVoiceEntry(int idx, u32 key, int sessionId)
+{
+    if ((short)idx >= m_ac->v0c_GetCount())
+        return;
+
+    if ((m_e4 & 0x1c0) != 0x40)
+        return;
+
+    Entry* e = 0;
+    if (!(m_e8 & 8))
+    {
+        if (m_e8 & 0x10)
+        {
+            if (!m_d0)
+            {
+                m_d0 = new(g_poolId) Entry();
+                if (!m_d0)
+                    return;
+            }
+            e = m_d0;
+        }
+        else
+        {
+            Entry** found = m_map.Find(key);
+            if (!found)
+            {
+                e = new(g_poolId) Entry();
+                if (!e)
+                    return;
+                if (!m_map.Insert(key, e))
+                {
+                    e->v04_Destroy();
+                    return;
+                }
+            }
+            else
+            {
+                e = *found;
+            }
+        }
+    }
+    else
+    {
+        if (sessionId && g_sessionMgr->ContainsLocked(sessionId))
+        {
+            Ctx ctx;
+            ctx.m_b1 = (m_ec == 0);
+            ctx.m_b0 = (m_ec != 1);
+            ctx.m_00 = this;
+            ctx.m_08 = 1;
+            Entry* ne = new(g_poolId) Entry();
+            if (ne)
+            {
+                ne->m_4 = 1;
+                ne->m_6 = (short)idx;
+                ctx.m_04 = ne;
+                u32 v = m_ac->v10_GetItem((short)idx, (short)idx);
+                g_sessionMgr->UpdateMemberStatus(sessionId, key, &ctx, v);
+                ctx.m_04 = 0;
+            }
+            return;
+        }
+        if (!m_d0)
+        {
+            m_d0 = new(g_poolId) Entry();
+            if (!m_d0)
+                return;
+        }
+        e = m_d0;
+    }
+
+    e->m_6 = (short)idx - 1;
+    e->m_4 = 1;
+}
