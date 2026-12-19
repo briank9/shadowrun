@@ -1,6 +1,5 @@
-// STATUS: 49.7% Stack offsets differ. The size temporary shifts the text-only branch, then icon and marker layout code diverges.
-// The final loop and epilogue end at 0x910ae4, giving 5348 bytes (TSV 5322).
-// The suggested name is misleading. This draws a sector of the HUD binding menu.
+// FUNCTION: 0x0090f600
+// STATUS: 53.1% flattened Layout locals (layers 0x48->0x40 vs 0x3c, 5423/5348 bytes; sub esp, 0xb8 vs 0xa8)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
@@ -150,9 +149,11 @@ void HUDBinding::Collision_TestSweep(const Vec2& origin, Angle angle, bool selec
     Rotate(offset, height * .5f, d, angle);
     d.x = origin.x + d.x;
     d.y = origin.y + d.y;
-    struct Layout { Vec2 points[4], scale, ratio; } layout;
-    layout.scale.x = scale.x;
-    layout.scale.y = scale.y;
+    Vec2 points[4];
+    Vec2 drawScale;
+    Vec2 ratio;
+    drawScale.x = scale.x;
+    drawScale.y = scale.y;
 
     if (binding) {
         bool active = false;
@@ -235,9 +236,9 @@ void HUDBinding::Collision_TestSweep(const Vec2& origin, Angle angle, bool selec
         for (unsigned i = 0; i < layers->Count(); ++i)
             (*layers)[i]->Draw(a, b, c, d, hud, progress);
 
-        Vec2 pos, size;
         if (textOnly) {
             if (!label.IsBlank()) {
+                Vec2 pos, size;
                 Rotate(width / 5.f + offset, 0, pos, angle);
                 pos.x = origin.x + pos.x;
                 pos.y = origin.y + pos.y;
@@ -248,15 +249,16 @@ void HUDBinding::Collision_TestSweep(const Vec2& origin, Angle angle, bool selec
             return;
         }
         float radius;
+        Vec2 size;
         if (selected) {
             radius = selectedDistance;
             size = selectedSize;
-            layout.ratio.x = normalSize.x != 0 ? selectedSize.x / normalSize.x : 1.f;
-            layout.ratio.y = normalSize.y != 0 ? selectedSize.y / normalSize.y : 1.f;
+            ratio.x = normalSize.x != 0 ? selectedSize.x / normalSize.x : 1.f;
+            ratio.y = normalSize.y != 0 ? selectedSize.y / normalSize.y : 1.f;
         } else {
             radius = distance;
             size = normalSize;
-            layout.ratio.x = layout.ratio.y = 1.f;
+            ratio.x = ratio.y = 1.f;
         }
         if (radius == 0)
             return;
@@ -264,67 +266,68 @@ void HUDBinding::Collision_TestSweep(const Vec2& origin, Angle angle, bool selec
         Rotate(radius, 0, center, angle);
         center.x = origin.x + center.x;
         center.y = origin.y + center.y;
-        pos.x = center.x - ((markerSize.x + margin.x) * layout.ratio.x + size.x) * .5f * layout.scale.x;
+        Vec2 pos;
+        pos.x = center.x - ((markerSize.x + margin.x) * ratio.x + size.x) * .5f * drawScale.x;
         double halfHeight = size.y * .5;
-        pos.y = center.y - layout.scale.y * halfHeight;
+        pos.y = center.y - drawScale.y * halfHeight;
         float top = pos.y;
         if (icon) {
-            layout.points[0] = pos;
-            layout.points[1] = Vec2(layout.scale.x * size.x + pos.x, pos.y);
-            layout.points[2] = Vec2(layout.points[1].x, layout.scale.y * size.y + pos.y);
-            layout.points[3] = Vec2(pos.x, layout.points[2].y);
+            points[0] = pos;
+            points[1] = Vec2(drawScale.x * size.x + pos.x, pos.y);
+            points[2] = Vec2(points[1].x, drawScale.y * size.y + pos.y);
+            points[3] = Vec2(pos.x, points[2].y);
             if (active)
-                icon->DrawTinted(layout.points[0], layout.points[1], layout.points[2], layout.points[3], hud->GetColor(activeColor), hud, 1);
+                icon->DrawTinted(points[0], points[1], points[2], points[3], hud->GetColor(activeColor), hud, 1);
             else if (enabled) {
                 if (selected)
-                    icon->DrawTinted(layout.points[0], layout.points[1], layout.points[2], layout.points[3], hud->GetColor(selectedColor), hud, 1);
+                    icon->DrawTinted(points[0], points[1], points[2], points[3], hud->GetColor(selectedColor), hud, 1);
                 else
-                    icon->DrawTinted(layout.points[0], layout.points[1], layout.points[2], layout.points[3], hud->GetColor(normalColor), hud, 1);
+                    icon->DrawTinted(points[0], points[1], points[2], points[3], hud->GetColor(normalColor), hud, 1);
             } else
-                icon->DrawTinted(layout.points[0], layout.points[1], layout.points[2], layout.points[3], hud->GetColor(disabledColor), hud, 0);
+                icon->DrawTinted(points[0], points[1], points[2], points[3], hud->GetColor(disabledColor), hud, 0);
         }
-        pos.x += (margin.x * layout.ratio.x + size.x) * layout.scale.x;
-        pos.y += (size.y - markerSize.y * layout.ratio.y + margin.y * layout.ratio.y) * layout.scale.y;
-        layout.points[0].x = layout.points[3].x = pos.x;
-        layout.points[1].x = layout.points[2].x = pos.x + markerSize.x * layout.ratio.x * layout.scale.x;
+        pos.x += (margin.x * ratio.x + size.x) * drawScale.x;
+        pos.y += (size.y - markerSize.y * ratio.y + margin.y * ratio.y) * drawScale.y;
+        points[0].x = points[3].x = pos.x;
+        points[1].x = points[2].x = pos.x + markerSize.x * ratio.x * drawScale.x;
         for (int i = 0; i < nItems; ++i) {
-            layout.points[0].y = layout.points[1].y = pos.y;
-            layout.points[2].y = layout.points[3].y = pos.y + markerSize.y * layout.ratio.y * layout.scale.y;
+            points[0].y = points[1].y = pos.y;
+            points[2].y = points[3].y = pos.y + markerSize.y * ratio.y * drawScale.y;
             for (unsigned j = 0; j < items.size(); ++j)
-                items[j]->Draw(layout.points[0], layout.points[1], layout.points[2], layout.points[3], hud, -1);
-            pos.y -= (markerSize.y + spacing) * layout.ratio.y * layout.scale.y;
+                items[j]->Draw(points[0], points[1], points[2], points[3], hud, -1);
+            pos.y -= (markerSize.y + spacing) * ratio.y * drawScale.y;
         }
         for (int i = 0; i < nFilled; ++i) {
-            layout.points[0].y = layout.points[1].y = pos.y;
-            layout.points[2].y = layout.points[3].y = pos.y + markerSize.y * layout.ratio.y * layout.scale.y;
+            points[0].y = points[1].y = pos.y;
+            points[2].y = points[3].y = pos.y + markerSize.y * ratio.y * drawScale.y;
             for (unsigned j = 0; j < abilities.size(); ++j)
-                abilities[j]->DrawTinted(layout.points[0], layout.points[1], layout.points[2], layout.points[3], hud->GetColor(filledColor), hud, -1);
-            pos.y -= (markerSize.y + spacing) * layout.ratio.y * layout.scale.y;
+                abilities[j]->DrawTinted(points[0], points[1], points[2], points[3], hud->GetColor(filledColor), hud, -1);
+            pos.y -= (markerSize.y + spacing) * ratio.y * drawScale.y;
         }
         for (int i = 0; i < nEntries; ++i) {
-            layout.points[0].y = layout.points[1].y = pos.y;
-            layout.points[2].y = layout.points[3].y = pos.y + markerSize.y * layout.ratio.y * layout.scale.y;
+            points[0].y = points[1].y = pos.y;
+            points[2].y = points[3].y = pos.y + markerSize.y * ratio.y * drawScale.y;
             for (unsigned j = 0; j < entries.size(); ++j)
-                entries[j]->DrawTinted(layout.points[0], layout.points[1], layout.points[2], layout.points[3], hud->GetColor(filledColor), hud, -1);
-            pos.y -= (markerSize.y + spacing) * layout.ratio.y * layout.scale.y;
+                entries[j]->DrawTinted(points[0], points[1], points[2], points[3], hud->GetColor(filledColor), hud, -1);
+            pos.y -= (markerSize.y + spacing) * ratio.y * drawScale.y;
         }
         for (int i = 0; i < nEmpty; ++i) {
-            layout.points[0].y = layout.points[1].y = pos.y;
-            layout.points[2].y = layout.points[3].y = pos.y + markerSize.y * layout.ratio.y * layout.scale.y;
+            points[0].y = points[1].y = pos.y;
+            points[2].y = points[3].y = pos.y + markerSize.y * ratio.y * drawScale.y;
             for (unsigned j = 0; j < abilities.size(); ++j)
-                abilities[j]->DrawTinted(layout.points[0], layout.points[1], layout.points[2], layout.points[3], hud->GetColor(emptyColor), hud, -1);
-            pos.y -= (markerSize.y + spacing) * layout.ratio.y * layout.scale.y;
+                abilities[j]->DrawTinted(points[0], points[1], points[2], points[3], hud->GetColor(emptyColor), hud, -1);
+            pos.y -= (markerSize.y + spacing) * ratio.y * drawScale.y;
         }
         if (!label.IsBlank()) {
             if (center.x < origin.x)
-                pos.x = center.x - (textOffset - ((markerSize.x + margin.x) * layout.ratio.x + size.x) * .5f) * layout.scale.x;
+                pos.x = center.x - (textOffset - ((markerSize.x + margin.x) * ratio.x + size.x) * .5f) * drawScale.x;
             else
-                pos.x = center.x + (((markerSize.x + margin.x) * layout.ratio.x + size.x) * .5f + textOffset) * layout.scale.y;
+                pos.x = center.x + (((markerSize.x + margin.x) * ratio.x + size.x) * .5f + textOffset) * drawScale.y;
             if (center.y < origin.y)
                 pos.y = top;
             else {
                 hud->Measure(0, label, size, 1);
-                pos.y = center.y + (halfHeight - size.y) * layout.scale.y;
+                pos.y = center.y + (halfHeight - size.y) * drawScale.y;
             }
             hud->DrawText(0, pos, label, color, pos.x < origin.x ? 1 : 0, 1);
         }
