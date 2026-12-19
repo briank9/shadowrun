@@ -1,0 +1,5 @@
+00751ff0	75.0	1	Y	/O2 /Gy /EHsc /arch:SSE2 /MD	confirmed 75.0%; RTM /Ox 75.0, /O1 33.3
+009d8750	74.7	1	Y	/O2 /Gy /EHsc /arch:SSE2 /MD	confirmed 74.7%; RTM /1310 /Ox 74.7, /O1 62.6
+009c2d00	74.5	2	Y	/O2 /Gy /EHsc	COMPILER 1310 + char pad[0x40] + int return reproduces 74.5% (up from local 39.4% without 1310); matches prior 74.5% (not staged)
+009c3300	74.5	2	Y	/O2 /Gy /EHsc	clone of 009c2d00; COMPILER 1310 reproduces 70.2%/74.5% (matches prior 74.5%, not staged)
+009c3ce0	74.5	2	Y	/O2 /Gy /EHsc	clone of 009c2d00; COMPILER 1310 reproduces 70.2%/74.5% (matches prior 74.5%, not staged)
