@@ -1,0 +1,3 @@
+00b99f33	21.0	21.0	stuck	SHAPE	Skipped: 16-bit count test and E_INVALIDARG placement
+00b75dca	47.8	47.8	stuck	CALLS	Skipped: case 5 loop 16-bit vs 32-bit shift
+008e9aa0	25.6	25.6	stuck	SHAPE	Skipped: frame 8 vs 4 (LTCG shared hkBool/guard slot)
