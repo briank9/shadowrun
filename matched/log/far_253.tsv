@@ -1,0 +1,2 @@
+0061bff0	26.5	26.5	stuck	SHAPE	Skipped: SSE conversion ordering diffs (insn 19%)
+00768cd0	72.0	72.0	stuck	CODEGEN	4 flag variants tested (g3_1343) <= 72.0%; /O2 /Os dropped to 11.8%
