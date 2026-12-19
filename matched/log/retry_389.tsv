@@ -1,3 +1,1 @@
-009dae40	19.2	26	3	/O2 /Gy (1310)	plateaued; cl 13.10 emits call dword ptr [edx+0x1c] but swaps eax/ecx (25B vs 26B)
-007785b0	100.0	38	0	-	already matched
-00a4de70	100.0	45	0	-	already matched
+007785b0	34.2	2	1	/O1 /Gy	IMPROVED 18.4%->34.2% (+15.8%); /O1 /Gy with copy-ctor Pair beats default 18.4%, plain Pair 21.1%, /Os 31.6%
