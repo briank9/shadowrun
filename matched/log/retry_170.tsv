@@ -1,0 +1,3 @@
+00ab4100	64.3	795	6	/O2 /Gy	new partial 795/795B; __forceinline normalize3+setCross with double sqrt (_CIsqrt) and if-else invLen
+00aba6c0	64.7	795	4	/O2 /Gy	new partial 795/795B; __forceinline normalize3+setCross with double sqrt (_CIsqrt) and if-else invLen
+00a0f320	0.0	799	0	/O2 /Gy	deferred mixed x87/SSE synth envelope loop
