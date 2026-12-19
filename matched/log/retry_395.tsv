@@ -1,0 +1,5 @@
+00979770	18.5	61	1	/O2 /Gy	plateaued; ternary ref[1] matched 18.5% (65B vs 61B)
+00993730	11.1	47	0	-	missing from matched/ on disk; skipped
+00544900	100.0	38	3	/O2 /Gy	MATCH (live __declspec(align(16)) local under /O2 /Gy triggers and esp,-16 frame)
+009b4980	95.8	48	0	-	missing from matched/ on disk; skipped
+009953f0	8.7	104	0	-	missing from matched/ on disk; skipped
