@@ -71,7 +71,7 @@ _As of 2026-12-19 11:16 UTC (updated with every claim, renew and batch commit; a
 | briank10 | 9: far_154, far_155, far_156, retry_037, retry_038, retry_039, retry_040, retry_041, retry_042 | 1,461 |
 | briank9 | 2: far_059, far_060 | 279 |
 | Steve | 31: havok_001, havok_002, havok_009, havok_010, havok_011, havok_012, havok_021, unlisted_8196, unlisted_8197, unlisted_8198, unlisted_8199, unlisted_8200 ... | 71 |
-| BumJamas2 | 8: far_013, far_172, near2_091, near2_101, near2_102, near2_103, near2_104, near2_105 | 15 |
+| BumJamas2 | 9: far_013, far_172, far_173, near2_091, near2_101, near2_102, near2_103, near2_104, near2_105 | 15 |
 
 ## Latest matches
 
