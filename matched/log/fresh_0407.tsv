@@ -1,0 +1,3 @@
+007fd020	5.4	5	1	/O2 /Gy	vector deleting dtor diff
+008c62e0	13.7	5	1	/O2 /Gy	handle table lookup diff
+00aae6c0	100.0	8	1	/O2 /Gy	MATCH: signed short m_referenceCount shrinks add [ecx+6], -1 by 1 byte
