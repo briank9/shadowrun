@@ -1,0 +1,4 @@
+address	name	size	status	pct	file
+009e31e0	Wwise::Vec_AddScaledArray	130	DIFF	33.1	matched/009e31e0_Wwise__Vec_AddScaledArray.cpp
+0098dd50	Wwise::Audio_EnumerateStreams	131	MATCH	100.0	matched/0098dd50_Wwise__Audio_EnumerateStreams.cpp
+0099e4c0	Wwise::Pool_RemoveNodesByValue	131	DIFF	4.6	matched/0099e4c0_Wwise__Pool_RemoveNodesByValue.cpp

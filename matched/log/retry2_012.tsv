@@ -1,0 +1,4 @@
+address	name	size	status	pct	file
+009a8c20	Wwise::Class_CtorWithRefcount	131	DIFF	86.3	matched/009a8c20_Wwise__Class_CtorWithRefcount.cpp
+009b5720	Wwise_FUN_009b5720	131	MATCH	100.0	matched/009b5720_Wwise_FUN_009b5720.cpp
+009b0710	Wwise_FUN_009b0710	138	DIFF	58.0	matched/009b0710_Wwise_FUN_009b0710.cpp
