@@ -1,0 +1,20 @@
+00686630	100.0	60	0	-	already matched
+00689190	100.0	60	0	-	already matched
+00714c00	100.0	60	0	-	already matched
+00751ff0	100.0	60	0	/O2 /Gy	MATCH via Global::Toggle() inline helper
+00771bb0	100.0	60	0	-	already matched
+0077ce80	100.0	60	0	-	already matched
+00782f40	70.3	60	0	/O2 /Gy	stdcall callees; edx load ordering before je
+007f6010	100.0	60	0	-	already matched
+0080c5d0	100.0	60	0	-	already matched
+00819ff0	100.0	60	0	-	already matched
+0081c2a0	100.0	60	0	-	already matched
+0081ee50	100.0	60	0	-	already matched
+008222e0	100.0	60	0	-	already matched
+00832740	100.0	60	0	-	already matched
+008331c0	100.0	60	0	-	already matched
+00833aa0	100.0	60	0	-	already matched
+0087e830	100.0	60	0	-	already matched
+008a54b0	100.0	60	0	-	already matched
+008cad40	100.0	60	0	-	already matched
+008cf580	41.0	60	0	/O2 /Gy /arch:SSE2	61B vs 60B; and/cmp vs shr/and/cmp

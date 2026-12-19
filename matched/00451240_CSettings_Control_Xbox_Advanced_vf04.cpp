@@ -1,30 +1,25 @@
-// STATUS: 41.0% original falls through into the set-name body after the f5c test; ours places that body at the end (single-exit and if-else forms tried, same score)
-void __stdcall Obj_SetIndexedName(unsigned id);
-
-struct CSRLogo {
-    virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual int vf04(unsigned a, unsigned b, int* c);
-    char pad[0x58];
-};
-
-struct CSettings_Control_Xbox_Advanced : CSRLogo {
-    virtual int vf04(unsigned a, unsigned b, int* c);
-    unsigned f5c;
-    unsigned f60;
-};
-
 // FUNCTION: 00451240
-int CSettings_Control_Xbox_Advanced::vf04(unsigned a, unsigned b, int* c)
-{
-    if (a == f5c || a == f60) {
-        Obj_SetIndexedName(a);
-        *c = 1;
+// FLAGS: /O2 /Gy
+struct Settings {
+    char pad[0x5c];
+    int m_5c;
+    int m_60;
+    void fn_00427cc0(int a);
+    void fn_00427860(int a, int b, int* out);
+    int vf04(int a, int b, int* out);
+};
+int Settings::vf04(int a, int b, int* out) {
+    if (a == m_5c) {
+        goto hit;
+    }
+    if (a == m_60) {
+    hit:
+        fn_00427cc0(a);
+        *out = 1;
         return 0;
     }
-    if (*c == 0)
-        CSRLogo::vf04(a, b, c);
+    if (*out == 0) {
+        fn_00427860(a, b, out);
+    }
     return 0;
 }

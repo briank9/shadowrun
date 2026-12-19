@@ -1,0 +1,11 @@
+00984a20	100.0	61	0	-	already matched
+00a1284f	67.2	61	0	/O1 /Gy /hotpatch	60B vs 61B; StringCopyWorkerA loop tail
+00b816c7	100.0	61	0	-	already matched
+00b87547	27.0	61	0	/O1 /Gy	stdcall helper with reused param slot
+00b9629e	100.0	61	0	-	already matched
+00b9ed97	100.0	61	0	-	already matched
+00baeef7	100.0	61	0	-	already matched
+00bb07fa	100.0	61	0	-	already matched
+00bb293b	100.0	61	0	-	already matched
+00bc8860	100.0	61	0	-	already matched
+00bcef10	100.0	61	0	-	already matched

@@ -1,17 +1,18 @@
-// STATUS: 53.2% dead first arg is loaded into ecx in the original (ours uses eax); flags test uses eax scratch
-#include <string.h>
-
-void* __stdcall Pool_AllocSized(unsigned n, unsigned* flags);
-
 // FUNCTION: 00466530
-void* Heap_AllocWithFlags(int unused, unsigned* flags, unsigned n)
-{
-    (void)*(volatile int*)&unused;
-    void* p = Pool_AllocSized(n, flags);
-    if (p != 0) {
-        unsigned char bit = (unsigned char)((*flags >> 30) & 1);
-        if (bit != 0)
-            memset(p, 0, n);
+// FLAGS: /O2 /Gy
+extern "C" void* __cdecl memset(void* p, int c, unsigned int n);
+struct Flags {
+    unsigned int m_bits;
+    bool ZeroMem() const { return (m_bits >> 30) & 1; }
+};
+struct Heap {
+    void* Alloc(unsigned int sz, Flags* f);
+};
+void* __cdecl Heap_AllocWithFlags(Heap* h, Flags* f, unsigned int sz) {
+    void* p = h->Alloc(sz, f);
+    if (p) {
+        if (f->ZeroMem())
+            memset(p, 0, sz);
         return p;
     }
     return 0;

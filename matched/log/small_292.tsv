@@ -1,0 +1,20 @@
+00b810dd	100.0	60	0	-	already matched
+00b81119	100.0	60	0	-	already matched
+00b81155	100.0	60	0	-	already matched
+00b81b85	100.0	60	0	-	already matched
+00b82f8b	100.0	60	0	-	already matched
+00b8568c	100.0	60	0	-	already matched
+00b89852	100.0	60	0	-	already matched
+00b98620	100.0	60	0	-	already matched
+00b9a68b	0.0	60	0	/O1 /Gy	fldz temp pattern mismatch
+00ba7e11	100.0	60	0	-	already matched
+00bb01fd	100.0	60	0	-	already matched
+00bccbe0	100.0	60	0	-	already matched
+00bccc70	100.0	60	0	-	already matched
+004082b0	100.0	61	0	-	already matched
+00419530	100.0	61	0	-	already matched
+00451240	100.0	61	0	/O2 /Gy	MATCH via if/goto block ordering
+00454dd0	100.0	61	0	-	already matched
+00466530	100.0	61	0	/O2 /Gy	MATCH via Flags::ZeroMem() inline helper
+0047f350	100.0	61	0	-	already matched
+0048a970	100.0	61	0	-	already matched
