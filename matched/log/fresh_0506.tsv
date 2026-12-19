@@ -1,0 +1,3 @@
+005daf00	25.4	5	yes	/O2 /Gy /EHsc /arch:SSE2	FUN_005daf00 SSE2 compute partial
+00617170	100.0	5	yes	/O2 /Gy /EHsc	MATCH Array<T52>::Resize first try
+0086ee10	9.5	5	yes	/O2 /Gy /EHsc	sr::TreeOfLife::vf35 partial
