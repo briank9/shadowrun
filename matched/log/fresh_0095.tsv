@@ -1,0 +1,5 @@
+00a92dc0	100.0	0	2	/O2 /Gy	MATCH (/O2 /Gy)
+00ba5441	100.0	0	3	/O1 /Gy	MATCH (/O1 /Gy, COM Release + __stdcall helper)
+0051e150	100.0	0	3	default	MATCH (default flags, x87 fldz fcompi)
+00a4a800	100.0	0	2	/O2 /Gy	MATCH (/O2 /Gy, hkReferencedObject::addReference)
+00a51d50	18.8	0	10	/O2 /Gy	align(16) hkVector4 frame matches; store order differs (64B vs 42B)
