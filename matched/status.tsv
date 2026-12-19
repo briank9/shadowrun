@@ -50732,7 +50732,9 @@ matched/00a3f800_hkSkeletonMapper_vf00.cpp	62bdca87798b	00a3f800	hkSkeletonMappe
 matched/00a3fc60_Havok_FUN_00a3fc60.cpp	e02f3537bffd	00a3fc60	Havok_FUN_00a3fc60	100.0	7
 matched/00a3fc70_Havok_FUN_00a3fc70.cpp	b20292c2074f	00a3fc70	Havok_FUN_00a3fc70	100.0	5
 matched/00a3fc80_Havok_FUN_00a3fc80.cpp	3d0c68afac4d	00a3fc80	Havok_FUN_00a3fc80	100.0	13
+matched/00a3fc90_hkInterleavedSkeletalAnimation_vf04.cpp	28df3f081973	00a3fc90	hkInterleavedSkeletalAnimation::vf04	100.0	8
 matched/00a3fca0_hkInterleavedSkeletalAnimation_vf02.cpp	f701f5a96ed6	00a3fca0	hkInterleavedSkeletalAnimation::vf02	100.0	32
+matched/00a3fcc0_hkInterleavedSkeletalAnimation_vf05.cpp	91315fe5fa56	00a3fcc0	hkInterleavedSkeletalAnimation::vf05	100.0	8
 matched/00a3fcd0_hkInterleavedSkeletalAnimation_vf06.cpp	8b80e2aa3012	00a3fcd0	hkInterleavedSkeletalAnimation::vf06	31.6	98
 matched/00a3fd40_Havok_FUN_00a3fd40.cpp	d1d8b875cd6b	00a3fd40	Havok_FUN_00a3fd40	100.0	21
 matched/00a3fd60_Havok_FUN_00a3fd60.cpp	8be84f911f1e	00a3fd60	Havok_FUN_00a3fd60	100.0	6
@@ -51288,6 +51290,7 @@ matched/00a4ff00_Havok_FUN_00a4ff00.cpp	b8deac8e2b7e	00a4ff00	Havok_FUN_00a4ff00
 matched/00a4ff20_hkSocket_ReaderAdapter_vf00.cpp	e4eed41a4e8a	00a4ff20	hkSocket::ReaderAdapter::vf00	100.0	49
 matched/00a4ff60_hkSocket_WriterAdapter_vf00.cpp	8c1861b73a3a	00a4ff60	hkSocket::WriterAdapter::vf00	100.0	49
 matched/00a4ffa0_Havok_FUN_00a4ffa0.cpp	4edce12d8027	00a4ffa0	Havok_FUN_00a4ffa0	100.0	33
+matched/00a4ffd0_hkSocket_vf08.cpp	32aae585bbc8	00a4ffd0	hkSocket::vf08	100.0	8
 matched/00a4ffe0_Havok_FUN_00a4ffe0.cpp	061cc4ea8893	00a4ffe0	Havok_FUN_00a4ffe0	100.0	14
 matched/00a4fff0_hkSocket_vf00.cpp	5fd19b634108	00a4fff0	hkSocket::vf00	100.0	56
 matched/00a50030_Havok_FUN_00a50030.cpp	542a9122ceae	00a50030	Havok_FUN_00a50030	100.0	5
@@ -51402,6 +51405,7 @@ matched/00a522a0_FUN_00a522a0.cpp	21769dc1ef1e	00a522a0	Havok_FUN_00a522a0	100.0
 matched/00a522c0_hkConvexShape_vf00.cpp	726ef3d29198	00a522c0	hkConvexShape::vf00	100.0	49
 matched/00a52300_Havok_FUN_00a52300.cpp	dd0e9ed6321e	00a52300	Havok_FUN_00a52300	100.0	38
 matched/00a52330_Havok_FUN_00a52330.cpp	bc947a96029b	00a52330	Havok_FUN_00a52330	100.0	24
+matched/00a52350_hkSphereShape_vf05.cpp	70dbcaed9b34	00a52350	hkSphereShape::vf05	100.0	8
 matched/00a52360_hkSphereShape_vf00.cpp	6d70224ae80b	00a52360	hkSphereShape::vf00	100.0	49
 matched/00a523a0_Struct32_CopyFields.cpp	dc3618b6647b	00a523a0	Havok::Struct32_CopyFields	100.0	55
 matched/00a523e0_hkSimpleClosestContactCollector_vf01.cpp	bdc71449f29c	00a523e0	hkSimpleClosestContactCollector::vf01	100.0	85
@@ -51422,6 +51426,7 @@ matched/00a535e0_Havok_FUN_00a535e0.cpp	f80bef195288	00a535e0	Havok_FUN_00a535e0
 matched/00a535f0_Havok_FUN_00a535f0.cpp	31c4f0a1a5b0	00a535f0	Havok_FUN_00a535f0	100.0	15
 matched/00a53600_Havok_FUN_00a53600.cpp	1c1ea422b47f	00a53600	Havok_FUN_00a53600	100.0	135
 matched/00a53690_Havok_FUN_00a53690.cpp	36e9fcddac33	00a53690	Havok_FUN_00a53690	100.0	24
+matched/00a536b0_hkCapsuleShape_vf05.cpp	329cc35cf2b6	00a536b0	hkCapsuleShape::vf05	100.0	8
 matched/00a536c0_Havok_FUN_00a536c0.cpp	973c0969e6d1	00a536c0	Havok_FUN_00a536c0	100.0	7
 matched/00a536d0_hkCapsuleShape_vf00.cpp	e537d7ae6f89	00a536d0	hkCapsuleShape::vf00	100.0	49
 matched/00a53710_Mat4_TransformRange.cpp	2a341166e762	00a53710	Mat4_TransformRange	36.4	321
