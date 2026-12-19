@@ -1,0 +1,3 @@
+006732c0	FUN_006732c0	MATCH	100.0	76/76 bytes; real signature is 2-arg (int h, int flag) checking flag == -1 (was 1-arg volatile hack at 80.3%/98.7%)
+007048e0	Mesh_BuildGridVertices	PARTIAL	98.7	already 98.7% on main; stream offset=0 store scheduling remains
+00845dc0	Queue_PopFiltered	PARTIAL	98.7	already 98.7% on main; 14 switch case orders + if/else tested, max 98.7%
