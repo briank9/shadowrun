@@ -1,66 +1,60 @@
-// STATUS: 22.6%
-// FUNCTION: 0x009dd270
+// STATUS: 24.4% m_pBeg CSE + LeaveCriticalSection tail-merge diff (185B vs 221B)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
-struct CRITICAL_SECTION {
-    unsigned char pad[0x18];
+struct CRITICAL_SECTION { char pad[24]; };
+extern "C" void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
+extern "C" void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
+
+struct Entry {
+    unsigned int a;
+    unsigned int b;
 };
 
-extern "C" {
-__declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
-__declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
-}
+struct Queue {
+    char pad0[0x44];
+    CRITICAL_SECTION m_cs;       // +0x44 (size 0x18 -> ends 0x5c)
+    char pad5c[0x90 - 0x5c];
+    unsigned int m_flags90;      // +0x90
+    char pad94[0xb0 - 0x94];
+    unsigned int m_b0;           // +0xb0
+    char padb4[0xc4 - 0xb4];
+    Entry* m_pBeg;               // +0xc4
+    Entry* m_pEnd;               // +0xc8
+    unsigned short m_wCC;        // +0xcc
+    unsigned char m_idxCE;       // +0xce
+    char padcf[0x1];
+    unsigned int m_flagsD0;      // +0xd0
 
-struct BufItem {
-    void* pData;
-    unsigned int uSize;
+    void TrimTail();             // 0x9dc8f0
+    void UpdateBusy(int flag);   // 0x9dc6e0
+    unsigned int PopLocked(unsigned int* outB);
 };
 
-struct StreamQueue {
-    unsigned char pad00[0x44];
-    CRITICAL_SECTION m_cs44;
-    unsigned char pad5C[0x34];
-    unsigned int m_u90;
-    unsigned char pad94[0x1C];
-    unsigned int m_uB0;
-    unsigned char padB4[0x10];
-    BufItem* m_pBegC4;
-    BufItem* m_pEndC8;
-    unsigned short m_wCC;
-    unsigned char m_bCE;
-    unsigned char m_padCF;
-    unsigned int m_uD0;
-
-    void OnEOF();
-    void UpdateStatus(int in_iFlag);
-    void* Queue_PopLocked(unsigned int& out_ruSize);
-};
-
-void* StreamQueue::Queue_PopLocked(unsigned int& out_ruSize) {
-    EnterCriticalSection(&m_cs44);
-    if (m_bCE < (unsigned int)(m_pEndC8 - m_pBegC4)) {
-        if (m_wCC == m_bCE) {
-            m_wCC = 0xffff;
-            OnEOF();
-            m_u90 |= 8;
-            m_uD0 |= 8;
-            m_uB0 = 0;
-            out_ruSize = 0;
-            LeaveCriticalSection(&m_cs44);
-            return 0;
-        } else {
-            BufItem* pItem = m_pBegC4 + m_bCE;
-            ++m_bCE;
-            UpdateStatus(0);
-            out_ruSize = pItem->uSize;
-            void* pRet = pItem->pData;
-            LeaveCriticalSection(&m_cs44);
-            return pRet;
-        }
-    } else {
-        out_ruSize = 0;
-        LeaveCriticalSection(&m_cs44);
+// FUNCTION: 009dd270
+unsigned int Queue::PopLocked(unsigned int* outB) {
+    EnterCriticalSection(&m_cs);
+    unsigned char idx = m_idxCE;
+    if ((unsigned int)idx >= (unsigned int)(m_pEnd - m_pBeg)) {
+        *outB = 0;
+        LeaveCriticalSection(&m_cs);
         return 0;
     }
+    if (m_wCC == (unsigned short)idx) {
+        m_wCC = 0xffff;
+        TrimTail();
+        m_flags90 |= 8;
+        m_flagsD0 |= 8;
+        m_b0 = 0;
+        *outB = 0;
+        LeaveCriticalSection(&m_cs);
+        return 0;
+    }
+    Entry* e = &m_pBeg[idx];
+    m_idxCE = idx + 1;
+    UpdateBusy(0);
+    *outB = e->b;
+    unsigned int res = e->a;
+    LeaveCriticalSection(&m_cs);
+    return res;
 }
