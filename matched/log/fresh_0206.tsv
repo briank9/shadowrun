@@ -1,0 +1,5 @@
+008a1c80	8.1	1	1	/O2 /Gy /EHsc /MD	not_staged
+00aa3800	4.2	1	1	/O2 /Gy /EHsc /MD	not_staged
+00abd830	100.0	1	1	/O2 /Gy /EHsc /MD	match
+00accc40	0.0	0	0	-	skipped_eax_input_reg
+00accc90	0.0	0	0	-	skipped_eax_input_reg
