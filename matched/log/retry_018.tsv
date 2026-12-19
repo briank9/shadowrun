@@ -1,0 +1,5 @@
+00498930	100.0	54	0	-	already matched
+004eebe0	96.3	54	2	default	volatile int field_14 prevents jump-threading; 54/54B (eax vs ecx at loop bottom)
+00846210	18.9	53	1	default	x87 Rec16 backward copy diffs; kept existing 4.8%
+00b7676b	35.8	53	1	/O1 /Gy	LTCG custom reg-ABI callee (esi=this+0x10); kept existing 35.8%
+00b85c1a	100.0	53	2	/O1 /Gy	MATCH via /O1 /Gy + 0-arg NotifyRelease()

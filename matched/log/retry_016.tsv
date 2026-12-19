@@ -1,0 +1,5 @@
+00505fe0	15.4	51	1	default	x87 Vec3 backward copy reg/loop diffs; kept existing 15.4%
+007450c0	45.1	51	1	default	Pair return-by-value reg/stack diffs; kept existing 45.1%
+00745100	45.1	51	1	default	twin of 007450c0; kept existing 45.1%
+0075dc80	41.2	51	1	default	Pair return-by-value reg/stack diffs; kept existing 41.2%
+0099d9f0	68.6	51	2	/O2 /Gy (1310)	cl 13.10 + _ReadWriteBarrier partial upgrade from NOFILE
