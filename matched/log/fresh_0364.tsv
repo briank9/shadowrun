@@ -1,0 +1,5 @@
+00552de0	85.2	0	1	/O2 /Gy /EHsc /arch:SSE2	partial: exact 122B, reg swap
+007da630	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	MATCH
+00a5bc50	90.2	0	1	/O2 /Gy /EHsc /arch:SSE2	partial: exact 122B, 2-instr swap
+00a886e0	8.2	0	1	/O2 /Gy /EHsc /arch:SSE2	partial: aligned LocalInput layout
+00ab9cb0	29.5	0	1	/O2 /Gy /EHsc	partial: x87 curve eval

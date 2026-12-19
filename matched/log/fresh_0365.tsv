@@ -1,0 +1,5 @@
+00abe110	95.1	0	1	/O2 /Gy /EHsc /arch:SSE2	partial: exact 122B, 2-instr swap
+00acab90	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	MATCH (0x1c-byte Event struct)
+00b589d0	100.0	0	1	/O2 /Gy /EHsc	MATCH (early-return guards)
+00405110	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	MATCH (__stdcall free_node + custom operator delete)
+004757f0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	MATCH (__stdcall free_node + custom operator delete)
