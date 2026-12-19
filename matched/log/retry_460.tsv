@@ -1,0 +1,3 @@
+004f93d0	86.8	288	0	/O2 /Gy	missing on disk (no matching file in matched/)
+00530b50	100.0	116	3	/O2 /Gy	MATCH 86.2% -> 100.0% (116/116B exact); defer elements load inside if (count > 0) { VertexElement* p = elements; int n = count; do { ... ++p; } while (--n); }
+00aa4ef0	86.0	164	0	/O2 /Gy	missing on disk (no matching file in matched/)

@@ -1,0 +1,3 @@
+00744c60	85.2	128	3	/O2 /Gy	baseline 85.2% (exact 128/128B, esi/edi swap and add vs lea); temp char* d kept 85.2%, checking other.data before assign dropped to 42.2%; deferred
+009d6e00	85.2	135	0	/O2 /Gy	missing on disk (no matching file in matched/)
+0066c3c0	84.5	110	4	/O2 /Gy	baseline 84.5% (exact 110/110B); first/last swap dropped to 82.7%, reordering w_memset dropped to 53.6%/31.8%; deferred
