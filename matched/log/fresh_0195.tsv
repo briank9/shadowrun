@@ -1,0 +1,5 @@
+00a92490	100.0	12	1	/O2 /Gy /EHsc	TLS pool placement-new agent factory sz=0x38
+00a93920	100.0	12	1	/O2 /Gy /EHsc	TLS pool placement-new agent factory sz=0x14
+00a970b0	100.0	12	1	/O2 /Gy /EHsc	empty local static guard before if (!flag) atexit
+00a97830	100.0	12	1	/O2 /Gy /EHsc	empty local static guard before if (!flag) atexit
+00a992c0	100.0	12	1	/O2 /Gy /EHsc	empty local static guard before if (!flag) atexit

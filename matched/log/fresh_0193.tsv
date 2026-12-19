@@ -1,0 +1,5 @@
+0065d930	100.0	12	1	/O2 /Gy /EHsc	64-bit shift from two uint32 loads OR-combined
+00a731e0	100.0	12	1	/O2 /Gy /EHsc	TLS pool placement-new agent factory sz=0x40
+00a73c90	100.0	12	1	/O2 /Gy /EHsc	Havok deleting dtor inline base dtor + TLS freelist
+00a73d20	100.0	12	1	/O2 /Gy /EHsc	Havok deleting dtor inline base dtor + TLS freelist
+00a76110	100.0	12	1	/O2 /Gy /EHsc	TLS pool placement-new agent factory sz=0x20

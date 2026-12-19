@@ -1,0 +1,5 @@
+00a84290	100.0	12	1	/O2 /Gy /EHsc	TLS pool placement-new agent factory sz=0x18
+00a8a240	100.0	12	1	/O2 /Gy /EHsc	TLS pool placement-new agent factory sz=0x38
+00a8b490	100.0	12	1	/O2 /Gy /EHsc	base ctor sets rc=1/arg0 before derived vtable + hkAabb::setEmpty
+00a8e550	100.0	12	1	/O2 /Gy /EHsc	hkAabb::setEmpty before trailing vftable store
+00a8fd30	100.0	12	1	/O2 /Gy /EHsc	hkAabb::setEmpty before trailing vftable store
