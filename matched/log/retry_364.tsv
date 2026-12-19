@@ -1,0 +1,5 @@
+00996ca0	64.4	43.7	PARTIAL	no_gain	87B Wwise; matched/ file is 43.7% under /O1 /Gy + cl 1310 and /O2 /Gy + cl 1310
+0099ef60	64.2	64.2	PARTIAL	no_gain	53B Wwise cl 1310; g4_1..3=64.2%, g4_4=15.2%; no improvement
+0099feb0	64.2	64.2	PARTIAL	no_gain	53B Wwise cl 1310; g4_1..3=64.2%, g4_4=15.2%; no improvement
+00770d50	63.4	63.4	PARTIAL	no_gain	41B; SP1/RTM 63.4%; 3 branch variants <=63.4%
+004b82a0	63.3	63.3	PARTIAL	no_gain	60B; SP1/RTM 63.3%; 3 variants <=63.3%
