@@ -1,0 +1,5 @@
+00a57c60	100.0	12	1	/O2 /Gy /EHsc /arch:SSE2	new file, by-value 1-byte hkBool return
+00a6a980	100.0	12	4	/O2 /Gy /EHsc /arch:SSE2	new file, forwarding virtual call with stack arg -> jmp edx
+00ab91d0	100.0	12	1	/O2 /Gy /EHsc /arch:SSE2	new file, by-value 1-byte hkBool return
+00b85ba6	100.0	12	3	/O1 /Gy /EHsc /arch:SSE2	new file, /O1 folds push dword ptr [mem]
+0067f9c0	100.0	13	1	/O2 /Gy /EHsc /arch:SSE2	new file, global ptr->Handle(this)

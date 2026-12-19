@@ -1,0 +1,5 @@
+00a561b0	100.0	13	3	/O2 /Gy /EHsc /arch:SSE2	new file, forwarding virtual call with stack arg -> jmp edx
+00a67200	0.0	13	0	/O2 /Gy /EHsc /arch:SSE2	existing 0.0% inline-asm x87 fistp dword helper, unchanged
+00a6ac50	100.0	13	1	/O2 /Gy /EHsc /arch:SSE2	new file, 2-arg virtual getter returning m_arr[i]
+0046b7c0	100.0	14	2	/O2 /Gy /EHsc /arch:SSE2	new file, ctor calling InitializeCriticalSection
+0060bae0	100.0	14	5	/O2 /Gy /EHsc /arch:SSE2	new file, dtor storing vtbl1 then vtbl0

@@ -1,0 +1,5 @@
+00b666f0	100.0	11	1	/O2 /Gy /EHsc /arch:SSE2	new file, member getter returning m_arr[i]
+00b7c793	100.0	11	2	/O2 /Gy /EHsc /arch:SSE2	new file, __stdcall call with const data ptr
+00b7c7f5	100.0	11	2	/O2 /Gy /EHsc /arch:SSE2	new file, __stdcall call with const data ptr
+00401d10	100.0	12	1	/O2 /Gy /EHsc /arch:SSE2	new file, dtor inheriting __declspec(dllimport) Base
+00a4b920	100.0	12	1	/O2 /Gy /EHsc /arch:SSE2	new file, by-value 1-byte hkBool return
