@@ -1,27 +1,24 @@
-// FLAGS: /O2 /Gy
-extern int g_0153b258;
-struct MirroredSession {
-    unsigned char active;
-    void Close();
+// FUNCTION: 00688930
+int g_val;
+struct Sub {
+    unsigned char flag;
+    void Clear();
 };
-struct Netlib_DyconetConnection {
-    void vf0C();
-};
-struct PCNetwork_GameConnection : Netlib_DyconetConnection {
-    char pad_0[0x1138];
+struct GameConnection {
+    unsigned char pad0[0x1138];
     int f1138;
     int f113c;
-    char pad_1140[0x1158 - 0x1140];
-    MirroredSession session;
+    unsigned char pad1[0x18];
+    Sub sub1158;
+    void BaseReset();
     void vf0C();
 };
-// FUNCTION: 0x00688930
-void PCNetwork_GameConnection::vf0C() {
+void GameConnection::vf0C() {
     f1138 = 0;
     f113c = 0;
-    g_0153b258 = 0;
-    if (session.active != 0) {
-        session.Close();
+    g_val = 0;
+    if (sub1158.flag) {
+        sub1158.Clear();
     }
-    Netlib_DyconetConnection::vf0C();
+    BaseReset();
 }

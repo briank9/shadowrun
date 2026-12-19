@@ -1,28 +1,21 @@
-// STATUS: MATCH
-extern int g_1959564;
-
-struct Helper {
-  bool Check(int g);
-};
-
-struct Obj {
-  char pad_0[8];
-  Helper* h;
-};
-
-namespace sr {
-struct srAI {
-  char pad_0[0x324];
-  Obj* p324;
-  void Other(Obj* o);
-  void vf6B(Obj* o);
-};
-}
-
 // FUNCTION: 00771320
-void sr::srAI::vf6B(Obj* o) {
-  if (o->h->Check(g_1959564)) {
-    p324 = o;
-  }
-  Other(o);
+int g_val;
+struct Sub {
+    bool Check(int v);
+};
+struct Arg {
+    int pad[2];
+    Sub* sub;
+};
+struct srAI {
+    unsigned char pad[0x324];
+    Arg* f324;
+    void Base(Arg* a);
+    void vf6B(Arg* a);
+};
+void srAI::vf6B(Arg* a) {
+    if (a->sub->Check(g_val)) {
+        f324 = a;
+    }
+    Base(a);
 }

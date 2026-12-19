@@ -1,18 +1,14 @@
-// STATUS: MATCH
-// FLAGS: /O2 /Gy /EHsc
-struct SpawnParams {
-  char pad_0[0x218];
-  float f218;
-  float f21c;
-  float f220;
-  float f224;
-  void SetSpawnParams(const float* a, const float* b);
-};
-
 // FUNCTION: 00802ec0
-void SpawnParams::SetSpawnParams(const float* a, const float* b) {
-  f218 = a[0];
-  f21c = a[1];
-  f220 = a[2];
-  f224 = b[0];
+// FLAGS: /O2 /Gy /EHsc
+struct Vec3 { float x, y, z; };
+struct Obj {
+    unsigned char pad[0x218];
+    float x, y, z, w;
+    void SetSpawnParams(const Vec3* v, const float* pw);
+};
+void Obj::SetSpawnParams(const Vec3* v, const float* pw) {
+    x = v->x;
+    y = v->y;
+    z = v->z;
+    w = *pw;
 }

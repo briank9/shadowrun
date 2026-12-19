@@ -1,17 +1,13 @@
-// STATUS: MATCH
-extern const double g_f0b0d0;
-
-struct HoldTimer {
-  char pad_0[0x78];
-  int f78;
-  char pad_7c[0x358 - 0x7c];
-  float f358;
-  void SetHoldTimer(float t);
-};
-
 // FUNCTION: 00887a40
-void HoldTimer::SetHoldTimer(float t) {
-  if (f78 == 7 || f78 == 8) {
-    f358 = t + g_f0b0d0;
-  }
+struct Obj {
+    unsigned char pad0[0x78];
+    int state;
+    unsigned char pad1[0x2dc];
+    float timer;
+    void SetHoldTimer(float t);
+};
+void Obj::SetHoldTimer(float t) {
+    if (state == 7 || state == 8) {
+        timer = (float)((double)t + (double)0.1f);
+    }
 }

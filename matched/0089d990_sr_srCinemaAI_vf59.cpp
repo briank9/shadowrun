@@ -1,17 +1,16 @@
-// STATUS: MATCH
-struct Mgr {
-  bool Query(int x);
-};
-
-extern Mgr* g_127905c;
-float __stdcall Other89d990(int a, int b);
-
 // FUNCTION: 0089d990
-float __stdcall Fn89d990(int a, int b) {
-  if (a != 0x17) {
-    return Other89d990(a, b);
-  }
-  int r = g_127905c->Query(0);
-  a = r ? r : r;
-  return (float)a;
+// FLAGS: /O2 /Gy /EHsc
+struct Mgr {
+    bool Check(int v);
+};
+Mgr* g_mgr;
+struct srCinemaAI {
+    float Base(int id, int a2);
+    float vf59(int id, int a2);
+};
+float srCinemaAI::vf59(int id, int a2) {
+    if (id != 0x17) {
+        return Base(id, a2);
+    }
+    return (float)g_mgr->Check(0);
 }

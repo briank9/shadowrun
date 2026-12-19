@@ -1,22 +1,15 @@
-// STATUS: MATCH
-// Class_FreeArrayMember: if the member array pointer is set, runs the vector destructor iterator over it
-// (element count read from the cookie at p-4), then frees the block at p-4 with the game heap.
-// FLAGS: /O2 /Gy
-extern void* g_heap;                                   // DAT_011e86d8
-void __stdcall Mem_FreeOrRelease(void* p, void* heap);
-void __stdcall eh_vector_destructor_iterator_(void* p, unsigned int size, int count, void (*dtor)(void*));
-void Elem_Destructor(void* p);                         // LAB_00401587
-
-struct ArrayHolder {
-  void* data;                                          // +0x00
-  void FreeArrayMember();
-};
-
 // FUNCTION: 006f1fe0
-void ArrayHolder::FreeArrayMember() {
-  void* pvVar1 = data;
-  if (pvVar1 != 0) {
-    eh_vector_destructor_iterator_(pvVar1, 0x280, *(int*)((char*)pvVar1 - 4), Elem_Destructor);
-    Mem_FreeOrRelease((char*)pvVar1 - 4, g_heap);
-  }
+extern void __stdcall FreeMem(void* p, void* alloc);
+void* g_alloc;
+struct Elem {
+    unsigned char data[0x280];
+    ~Elem();
+    void operator delete[](void* p) { FreeMem(p, g_alloc); }
+};
+struct Holder {
+    Elem* arr;
+    void Destroy();
+};
+void Holder::Destroy() {
+    delete[] arr;
 }

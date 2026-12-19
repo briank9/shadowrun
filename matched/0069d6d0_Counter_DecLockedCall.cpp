@@ -1,24 +1,22 @@
-// STATUS: MATCH
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
-struct Vec_Buf {
-    int a;
-    int b;
-    void Vector_ClearBuffer();                          // 0x0069d690
+// FUNCTION: 0069d6d0
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
+struct Sub {
+    int pad[2];
+    void Run();
 };
-struct Counter_Locked {
-    char pad_0[0xc];
-    int f0c;                                            // +0xc
-    Vec_Buf v10;                                        // +0x10
-    char cs_18[0x18];                                   // +0x18 CRITICAL_SECTION
+struct Obj {
+    unsigned char pad[0xc];
+    int count;
+    Sub sub;
+    int cs[6];
     void DecLockedCall();
 };
-// FUNCTION: 0x0069d6d0
-void Counter_Locked::DecLockedCall() {
-    if (f0c != 0) {
-        f0c = f0c - 1;
+void Obj::DecLockedCall() {
+    if (count) {
+        count--;
     }
-    EnterCriticalSection(cs_18);
-    v10.Vector_ClearBuffer();
-    LeaveCriticalSection(cs_18);
+    EnterCriticalSection(&cs);
+    sub.Run();
+    LeaveCriticalSection(&cs);
 }

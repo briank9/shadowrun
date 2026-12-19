@@ -1,22 +1,18 @@
-// STATUS: MATCH
-// FLAGS: /O1 /Gy
-// Obj_StoreVec3AndFloatByIndex: stores a 12-byte vec3 and a float into two arrays by index.
-struct Vec3 { int x, y, z; };
-
-struct VecArrays {
-  Vec3* vecs;   // +0
-  int* floats;  // +4
-  void StoreByIndex(int i, const Vec3* v, const int* f);
-};
-
 // FUNCTION: 00b7f8bb
-void VecArrays::StoreByIndex(int i, const Vec3* v, const int* f) {
-  Vec3* p = &vecs[i];
-  if (p != 0) {
-    *p = *v;
-  }
-  int* q = &floats[i];
-  if (q != 0) {
-    *q = *f;
-  }
+// FLAGS: /O1 /Gy /GS-
+struct Vec3 { int x, y, z; };
+struct Obj {
+    Vec3* vecs;
+    int* vals;
+    void StoreByIndex(int idx, const Vec3* v, const int* pval);
+};
+void Obj::StoreByIndex(int idx, const Vec3* v, const int* pval) {
+    Vec3* dstV = &vecs[idx];
+    if (dstV) {
+        *dstV = *v;
+    }
+    int* dstI = &vals[idx];
+    if (dstI) {
+        *dstI = *pval;
+    }
 }

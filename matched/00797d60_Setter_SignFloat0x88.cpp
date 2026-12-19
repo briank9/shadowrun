@@ -1,15 +1,13 @@
-// STATUS: MATCH
 // FUNCTION: 00797d60
-struct SignFloatHolder {
-  char pad_0[0x88];
-  float value;
-  void Setter_SignFloat0x70(int p);
+struct Obj {
+    unsigned char pad[0x88];
+    float f88;
+    void SetSign(int v);
 };
-
-void SignFloatHolder::Setter_SignFloat0x70(int p) {
-  if (p == 0) {
-    value = -1.0f;
-    return;
-  }
-  value = 1.0f;
+void Obj::SetSign(int v) {
+    if (v == 0) {
+        f88 = -1.0f;
+    } else {
+        f88 = 1.0f;
+    }
 }
