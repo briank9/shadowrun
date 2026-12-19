@@ -1,10 +1,8 @@
-// STATUS: 56.0% (stdcall wrapper calling vtable slot 18; /O1 gives the memory-operand vcall)
+// STATUS: MATCH (swapped stdcall params (void*, int, float) under /O1 /Gy)
 // FLAGS: /O1 /Gy
-// STATUS: partial. Stdcall wrapper: calls virtual slot 18 (0x48) of p with (p, float, int) pushed as stdcall args.
-typedef void (__stdcall *VFn3)(void* self, float f, int b);
-
+typedef void (__stdcall *VFn3)(void* self, int b, float f);
 // FUNCTION: 00b87f30
-void __stdcall FUN_00b87f30(void* p, float f, int b) {
+void __stdcall FUN_00b87f30(void* p, int b, float f) {
     VFn3 fn = (VFn3)(*(void***)p)[18];
-    fn(p, f, b);
+    fn(p, b, f);
 }

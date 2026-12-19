@@ -1,4 +1,5 @@
-// STATUS: 82.8% tree lower_bound; original shares one exit block (jumps to it from the first isnil test), ours duplicates it
+// STATUS: MATCH (while (!x->isnil) under /O1 /Gy)
+// FLAGS: /O1 /Gy
 struct Unl6894_TNode {
     Unl6894_TNode* left;
     Unl6894_TNode* parent;
@@ -12,21 +13,17 @@ struct Unl6894_TMap {
     Unl6894_TNode* head;
     void LowerBound(Unl6894_TNode** out, const unsigned short* kp);
 };
-
 // FUNCTION: 00bd6310
 void Unl6894_TMap::LowerBound(Unl6894_TNode** out, const unsigned short* kp) {
     Unl6894_TNode* y = head;
     Unl6894_TNode* x = head->parent;
-    if (!x->isnil) {
-        unsigned short k = *kp;
-        do {
-            if (x->key < k) {
-                x = x->right;
-            } else {
-                y = x;
-                x = x->left;
-            }
-        } while (!x->isnil);
+    while (!x->isnil) {
+        if (x->key < *kp) {
+            x = x->right;
+        } else {
+            y = x;
+            x = x->left;
+        }
     }
     *out = y;
 }
