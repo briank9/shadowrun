@@ -1,0 +1,3 @@
+005a33b0	Bounds_ComputeMinMaxAABB	0.0	skipped	-	not attempted (SSE2 game function; matched 00aafe60 in this batch)
+00a683e0	hkConvexVerticesShape::ctor_dtor	0.0	skipped	-	not attempted (matched 00a6adb0 and 00aafe60 in this trio)
+00aafe60	hkWheelConstraintData::ctor_dtor	100.0	MATCH	matched/00aafe60_hkWheelConstraintData_ctor.cpp	operator()(int i) returning (&x)[i] in hkRotation::setIdentity() preserved dead zero stores and matched 439/439 bytes
