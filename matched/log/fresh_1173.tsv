@@ -1,0 +1,5 @@
+00a73660	100.0	0	yes	/O2 /Gy	MATCH 24/24B; non-polymorphic base HkBase stores short f6=1 before derived vptr
+00aa4670	50.0	0	yes	/O2 /Gy	kept main 50.0%; tested int/bool if-else and or-ne variants, best remained 50.0%
+00ac0990	50.0	0	yes	/O2 /Gy	kept main 50.0%; file not present at status.tsv path in checkout
+00aef680	50.0	0	yes	/O2 /Gy	kept main 50.0%; tested /QIfist (/O2,/O1,/Os,/Oy,VS2003) and /fp:fast (qword/frame-ptr diff)
+00b74157	50.0	0	yes	/O2 /Gy	kept main 50.0%; existing partial on main

@@ -1,0 +1,4 @@
+00bc3490	38.5	0	yes	/O2 /Gy	kept main 38.5%; tested by-value P2, int return, inline helper, cdecl cb; void return does not preserve x in esi
+00bc34b0	38.5	0	yes	/O2 /Gy	kept main 38.5%; identical forwarder pattern to 00bc3490
+00bc3f20	38.5	0	yes	/O2 /Gy	kept main 38.5%; identical forwarder pattern to 00bc3490
+00b3bdc0	38.3	0	yes	/O2 /Gy	kept main 38.3%; existing partial on main
