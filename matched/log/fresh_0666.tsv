@@ -1,0 +1,3 @@
+0062d0b0	PARTIAL	6.8	g2	Havok::hk_0062d0b0 partial with placement operator new/delete
+00ac8010	PARTIAL	99.3	g2	hkMultiThreadedSimulation::~hkMultiThreadedSimulation (583/583 bytes, 1 pop edi swap)
+00b117e0	PARTIAL	0.0	g2	Existing 0.0% partial kept as-is (custom register inputs ecx/edx/esi/edi)
