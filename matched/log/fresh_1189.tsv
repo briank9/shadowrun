@@ -1,0 +1,3 @@
+00691860	PARTIAL	47.3%	PortAddr_DtorCookie (left at main 47.3%)
+00456a60	MATCH	100.0%	00456a60_FUN_00456a60.cpp static __forceinline bool Check456(...) then return !Check456(&s, arg)
+00504510	PARTIAL	47.1%	tested initializer list and Sub ctor variants (25.0%-47.1%), matches main 47.1%
