@@ -1,0 +1,5 @@
+00a4b7c0	100.0	5	1	default	MATCH: r = va(); m_08 = r; return r == -1; (27/27B)
+00a4f1b0	100.0	5	1	default	MATCH: flush(); if (m_08) m_08->v4(); (27/27B)
+00a4f810	92.6	10	2	default	PARTIAL: edx vs eax on tail-call jmp (27/27B)
+00a63b20	100.0	15	3	default	MATCH: ((Base0*)((char*)this - 0x10))->get(x) (27/27B)
+00ad2cf0	100.0	5	1	default	MATCH: if (b) helper(b, 0, c); (27/27B)
