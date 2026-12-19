@@ -1,0 +1,2 @@
+008befb0	30.8%	unchanged; tested J_(s), Pad(x2), inlined GetParameterByName, Vec4 init order
+00756c20	3.4%	unchanged; 112B prologue stub vs 884B original (34 calls)

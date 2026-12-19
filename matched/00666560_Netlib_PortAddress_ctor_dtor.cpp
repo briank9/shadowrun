@@ -1,4 +1,5 @@
-// STATUS: 66.6% Two bytes longer. Register reuse, retry loop alignment and address cache updates differ.
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+// STATUS: 89.2% exact size (2555 bytes); SetHost uses host=h with non-volatile text[0]=0, SetPort clears text[0] before port=p, J_(sock) in Ordinal_11; remaining diffs are reuse stack slot (+0x24 vs +0x1c), eax/edx swap on port/defaultPort, and Name() volatile check
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -62,8 +63,8 @@ struct PortAddress : Text {
     unsigned port;
     Host host;
     PortAddress() : port(0x80000000) { host.low = 0; host.high = 0x80000000; }
-    void SetHost(const Host& h) { host.low = h.low; host.high = h.high; *(volatile char*)text = 0; }
-    void SetPort(unsigned p) { port = p; text[0] = 0; }
+    void SetHost(const Host& h) { host = h; text[0] = 0; }
+    void SetPort(unsigned p) { text[0] = 0; port = p; }
     void Assign(const PortAddress& p) { text[0] = 0; port = p.port; host = p.host; }
     const char* Name() { if (!*(volatile char*)text) Format(); return text; }
     void FillSockAddr(SockAddr*);
@@ -129,7 +130,7 @@ bool Sprocket::Open(const Host& host, const unsigned& requestedPort)
             int tries = 0;
             while (!failed) {
                 local.FillSockAddr(&bindAddr);
-                if (Ordinal_11(sock, &bindAddr, sizeof(bindAddr)) != -1) break;
+                if (Ordinal_11(J_(sock), &bindAddr, sizeof(bindAddr)) != -1) break;
                 if (broadcast || Ordinal_27() != 0x2740 || ++tries >= 10) {
                     ERROR_LOG("failed to bind socket")
                     failed = true;
