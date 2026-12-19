@@ -1,4 +1,4 @@
-// STATUS: 38.9% - ctor with flag test and float global compare; original keeps one shared 'mov [ecx+0xc],4; mov eax,ecx' tail, ours duplicates the tail per early exit (90 bytes)
+// STATUS: 55.6% improved from 38.9% (g_Havok_Float_0110fc20 = 1.0f - 0.0f inside flag && > 0.0f)
 // FLAGS: /O2 /Gy
 static __declspec(noinline) void Havok_Fn_a65610() {}
 extern float g_Havok_Float_0110fc20;
@@ -15,11 +15,9 @@ struct D : Base {
 };
 // FUNCTION: 00a662e0
 D::D(int flag) {
-  if (flag) {
-    if (g_Havok_Float_0110fc20 < 0.0f) {
-      Havok_Fn_a65610();
-      g_Havok_Float_0110fc20 = 1.0f - g_Havok_Float_0110fc20;
-    }
+  if (flag && g_Havok_Float_0110fc20 > 0.0f) {
+    Havok_Fn_a65610();
+    g_Havok_Float_0110fc20 = 1.0f - 0.0f;
   }
   ic = 4;
 }

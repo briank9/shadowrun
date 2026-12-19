@@ -1,0 +1,5 @@
+005059f0	24.5	50	38	/O2 /Gy /EHsc	unchanged existing partial
+004e6270	100.0	66	0	/O2 /Gy /EHsc /arch:SSE2	MATCH: bool flag field with two separate if (flag) blocks
+0065ed60	24.2	66	50	/O2 /Gy /EHsc /arch:SSE2	unchanged existing partial
+00453060	24.1	54	41	/O2 /Gy /EHsc /arch:SSE2	unchanged: tested not_eq, diff_ne, o1, helper_not, byte_eq, not_not
+00453110	24.1	54	41	/O2 /Gy /EHsc /arch:SSE2	unchanged: tested not_eq, diff_ne, o1, helper_not, byte_eq, not_not
