@@ -1,0 +1,5 @@
+00617ce0	0.0	8	0	-	this-adjust thunk: sub ecx, 0x8; jmp 0x617d20
+00617cf0	0.0	8	0	-	this-adjust thunk: sub ecx, 0xc; jmp 0x617d20
+00617d00	0.0	8	0	-	this-adjust thunk: sub ecx, 0x10; jmp 0x617d20
+00617d10	0.0	8	0	-	this-adjust thunk: sub ecx, 0x14; jmp 0x617d20
+00617db0	0.0	8	0	-	this-adjust thunk: sub ecx, 0xc; jmp 0x617df0
