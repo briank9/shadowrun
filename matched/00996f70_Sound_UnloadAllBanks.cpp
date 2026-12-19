@@ -1,55 +1,72 @@
-// FUNCTION: 00996f70
-// FLAGS: /O2 /Gy
+// STATUS: 66.7% push ebp at prologue instead of shrink-wrapped
 // COMPILER: 1310
+// FLAGS: /O2 /Gy
 
-namespace AK {
-namespace MemoryMgr {
-    void* __cdecl Malloc(long in_poolId, unsigned long in_uSize);
-    long __cdecl Free(long in_poolId, void* in_pvMemAddress);
-}
-namespace SoundEngine {
-    int __cdecl UnloadBank(unsigned long in_bankID, int& out_eStatus, long* in_pMemPoolId);
-}
+typedef int AKRESULT;
+typedef int AkBankStatus;
+
+namespace AK
+{
+    namespace MemoryMgr
+    {
+        void* Malloc(long poolId, unsigned long size);
+        AKRESULT Free(long poolId, void* p);
+    }
+    namespace SoundEngine
+    {
+        AKRESULT UnloadBank(unsigned long bankId, AkBankStatus& outStatus, long* pMemPool);
+    }
 }
 
 extern long g_poolId;
 
-struct BankEntry {
+struct Entry
+{
     unsigned long id;
-    void* pBank;
+    int val;
 };
 
-struct BankMgr {
-    unsigned char pad0[0x104];
-    BankEntry* m_pItems;
-    BankEntry* m_pEnd;
+struct BankMgr
+{
+    char pad[0x104];
+    Entry* m_begin;
+    Entry* m_end;
 
-    int Sound_UnloadAllBanks();
-};
-
-int BankMgr::Sound_UnloadAllBanks() {
-    int eResult = 1;
-    int nCount = (int)(m_pEnd - m_pItems);
-    if (nCount != 0) {
-        unsigned long* pIds = (unsigned long*)AK::MemoryMgr::Malloc(g_poolId, nCount * sizeof(unsigned long));
-        int i = 0;
-        if (pIds) {
-            for (BankEntry* it = m_pItems; it != m_pEnd; ++it) {
-                pIds[i++] = it->id;
-            }
-            while (i > 0) {
-                int status;
-                eResult = AK::SoundEngine::UnloadBank(pIds[i - 1], status, 0);
-                if (eResult == 1 && status != 3) {
-                    eResult = 2;
-                    break;
+    // FUNCTION: 00996f70
+    AKRESULT UnloadAllBanks()
+    {
+        AKRESULT res = 1;
+        int count = (int)(m_end - m_begin);
+        if (count != 0)
+        {
+            unsigned long* ids = (unsigned long*)AK::MemoryMgr::Malloc(g_poolId, count * sizeof(unsigned long));
+            if (ids != 0)
+            {
+                int n = 0;
+                for (Entry* it = m_begin; it != m_end; ++it)
+                {
+                    ids[n++] = it->id;
                 }
-                --i;
+                while (n > 0)
+                {
+                    AkBankStatus status;
+                    res = AK::SoundEngine::UnloadBank(ids[n - 1], status, 0);
+                    if (res == 1 && status != 3)
+                    {
+                        res = 2;
+                        break;
+                    }
+                    --n;
+                }
+                AK::MemoryMgr::Free(g_poolId, ids);
             }
-            AK::MemoryMgr::Free(g_poolId, pIds);
-        } else {
-            return 2;
+            else
+            {
+                return 2;
+            }
         }
+        return res;
     }
-    return eResult;
-}
+};
+
+AKRESULT (BankMgr::*pUnload)() = &BankMgr::UnloadAllBanks;
