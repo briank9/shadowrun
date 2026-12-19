@@ -1,0 +1,3 @@
+006110d0	PARTIAL	28.1	Havok_hk_006110d0 partial (LockGuard + IsAncestorOf)
+00b5d360	PARTIAL	13.3	hkCdPointCollector::ctor_dtor partial
+00a40ba0	PARTIAL	3.6	Havok_hk_00a40ba0 partial (custom in_EAX calling convention)
