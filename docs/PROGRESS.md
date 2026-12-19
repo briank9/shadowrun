@@ -68,7 +68,7 @@ _As of 2026-12-19 14:52 UTC (updated with every claim, renew and batch commit; a
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank10 | 36: far_154, far_155, far_156, far_175, far_176, far_177, near2_078, near2_079, near2_080, near2_081, near2_082, near2_083 ... | 1,461 |
+| briank10 | 39: far_154, far_155, far_156, far_175, far_176, far_177, far_178, far_179, far_180, near2_078, near2_079, near2_080 ... | 1,461 |
 | Steve | 31: havok_001, havok_002, havok_009, havok_010, havok_011, havok_012, havok_021, unlisted_8196, unlisted_8197, unlisted_8198, unlisted_8199, unlisted_8200 ... | 71 |
 | BumJamas2 | 5: far_013, far_172, far_173, far_174, near2_104 | 20 |
 | briank9 | 2: far_059, far_060 | 13 |
