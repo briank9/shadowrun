@@ -1,0 +1,3 @@
+00b41400	Havok_FUN_00b41400	PARTIAL	97.2	144	no /arch:SSE2 jumped 0.9%->97.2% (144/144B); single fld/fmul swap at 037/03a
+0061bab0	FUN_0061bab0	MATCH	100.0	145	SSE2 double-intermediate 3D cross product matched first pass
+00a5c250	Havok_FUN_00a5c250	MATCH	100.0	145	no /arch:SSE2 + MidBase(m_c=0x1a) + element-wise float copy matched 100.0%
