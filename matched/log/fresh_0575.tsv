@@ -1,0 +1,3 @@
+00a85ea0	14.7	3	yes	/O2 /Gy /EHs-c- /GS-	hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor 239/293B partial
+00a89910	3.5	3	yes	/O2 /Gy /EHs-c- /GS-	Havok::hk_00a89910 310/293B partial
+00ab4500	56.1	4	yes	/O2 /Gy /EHs-c- /GS-	hkPrismaticConstraintData::ctor_dtor 288/294B partial
