@@ -1,25 +1,20 @@
-// STATUS: 88.9% vptr is a vtable symbol (orig stores literal 0xf1bcbc); c is loaded early (orig loads it after the first stores)
-namespace IO {
+// FUNCTION: 0048f5c0
+// FLAGS: /O2 /Gy
 struct Stream {
-    virtual ~Stream() throw() {}
-    int f4;
-    char f8;
-    char pad_9[3];
-    int f0c;
-    int f10;
-    int f14;
-    int f18;
-
-    Stream(unsigned int a, int b, int c) throw();
+    int m_04;
+    char m_08;
+    char* m_0c;
+    char* m_10;
+    char* m_14;
+    int m_18;
+    virtual ~Stream();
+    Stream(char* buf, int mode, int size);
 };
-}
-
-// FUNCTION: 0048f5c0 ??0Stream@IO@@QAE@IHH@Z
-IO::Stream::Stream(unsigned int a, int b, int c) throw() {
-    f18 = b;
-    f0c = a;
-    f14 = a;
-    f10 = a + c;
-    f4 = 0;
-    f8 = 0;
+Stream::Stream(char* buf, int mode, int size) {
+    m_0c = buf;
+    m_18 = mode;
+    m_14 = buf;
+    m_10 = buf + size;
+    m_04 = 0;
+    m_08 = 0;
 }
