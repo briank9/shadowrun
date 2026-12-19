@@ -1,0 +1,4 @@
+address	name	size	status	score	file	notes
+00a509b0	Havok_FUN_00a509b0	135	PARTIAL	83.7%	00a509b0_Havok_FUN_00a509b0.cpp	hkString::assign; eax vs ecx header load order
+00a5e2b0	Havok_FUN_00a5e2b0	135	MATCH	100.0%	00a5e2b0_Havok_FUN_00a5e2b0.cpp	/O2 /Gy x87 compareLessThan4 mask
+00a8aa30	Havok_FUN_00a8aa30	135	MATCH	100.0%	00a8aa30_Havok_FUN_00a8aa30.cpp	4-param factory with custom operator new
