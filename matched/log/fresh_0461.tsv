@@ -1,0 +1,3 @@
+0046b3e0	94.8	0.0	yes	/O2 /Gy /EHsc /GS-	partial 94.8%: exact 173/173B, inline rand() + countdown loop; 4-instr order diff
+00477670	38.9	0.0	yes	/O2 /Gy /EHsc	partial 38.9%: 175/173B, exact InterlockedDecrement/Increment shift loop
+00675240	22.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2	partial 22.0%: 163/173B, double-promoted ratio and clamped pair store
