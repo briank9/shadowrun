@@ -1,0 +1,5 @@
+00ac5f20	62.5	0	10	/O2 /Gy	40B exact; reg/push order differs
+0060d100	100.0	0	4	default	MATCH (scalar deleting dtor, __stdcall hkFree)
+0085add0	29.3	0	9	default	41B exact; mov edx,[esp+4] hoisted before xmm0
+0085ae00	29.3	0	6	default	41B exact; same hoist as 0085add0
+00a3bbbe	100.0	0	3	/O1 /Gy /hotpatch	MATCH (/O1 /Gy /hotpatch)
