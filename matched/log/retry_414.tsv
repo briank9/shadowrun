@@ -1,0 +1,1 @@
+00969100	28.6%	10	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 28.6%; RTM 28.6%, /Ox 28.6%, /fp:fast 12.5%, /O1 9.9%, 1310 9.2%
