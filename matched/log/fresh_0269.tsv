@@ -1,0 +1,6 @@
+address	name	size	status	pct	file
+00416a90	CSettings::ctor_dtor	86	MATCH	100.0	00416a90_CSettings__ctor_dtor.cpp
+004bd890	MegaReadCommand::vf00	86	MATCH	100.0	004bd890_MegaReadCommand__vf00.cpp
+00573050	Stream_WriteByteArray	86	MATCH	100.0	00573050_Stream_WriteByteArray.cpp
+005c1550	Heap_SiftUpByCompare_B	86	DIFF	2.1	005c1550_Heap_SiftUpByCompare_B.cpp
+00638250	Netlib::Moniker::ctor_dtor	86	DIFF	68.6	00638250_Netlib__Moniker__ctor_dtor.cpp
