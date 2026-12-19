@@ -1,4 +1,5 @@
-// STATUS: 25.9% (real diff: only the Resize copy-loop schedule, mov eax,[data] hoisted vs lea/add; the no-arg variant matches all but ret 4)
+// COMPILER: RTM
+// STATUS: 26.3% (up from 25.9%) - // COMPILER: RTM improved slightly; Resize copy-loop schedule still differs
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

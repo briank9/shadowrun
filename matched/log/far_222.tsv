@@ -1,0 +1,3 @@
+007cb160	26.3	6	11	default (RTM)	improved 25.9% -> 26.3% via // COMPILER: RTM; Resize copy-loop variants regressed (old_local 10.5-13.3%, for_down 12.9-14.2%, for_up 6.5-7.1%, while_ge 12.0-12.8%, do_while 25.7%)
+0074e2c0	38.0	2	1	default	RTM unchanged (38.0%)
+008c3490	30.7	5	6	default	DEAD END: SetStateInl tail-merge unchanged across RTM, local_h, pass_h, invert_b_f101, resolve_in_setstate (26.9%), handle_local_top (12.3%)
