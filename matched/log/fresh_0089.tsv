@@ -1,0 +1,5 @@
+00ab3bf0	100.0	2	1	/O2 /Gy	MATCH hkStabilizedSphereMotion ctor
+00ac2510	100.0	2	1	/O2 /Gy	MATCH inline/overflow lookup
+00acd2c0	100.0	2	1	/O2 /Gy	MATCH hk_00acd2c0 slot clear
+00b28b80	100.0	4	2	/O2 /Gy	MATCH inline ~hkBaseObject (89.5%->100.0%)
+00b2a8b0	10.4	2	1	/O2 /Gy	partial: custom register ABI (eax=out, edx=a, ecx=b)

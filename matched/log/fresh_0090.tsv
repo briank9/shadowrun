@@ -1,0 +1,5 @@
+00b48950	100.0	2	1	/O2 /Gy	MATCH hkClassNameRegistry::vf02
+00b4bd00	100.0	2	1	/O2 /Gy	MATCH hkSubStreamWriter ctor
+00b4c6a0	100.0	4	2	/O2 /Gy	MATCH m_map2 offset +0x20 (97.4%->100.0%)
+00629fe0	100.0	2	1	/O2 /arch:SSE2 /Gy	MATCH BadgerCharacterStateOnGround ctor
+006e6150	100.0	2	1	/O2 /Gy	MATCH Fatal_FreeGlobal
