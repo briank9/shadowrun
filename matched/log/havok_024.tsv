@@ -1,0 +1,3 @@
+00ae3db0	0.0	1463	0	-	deferred: large Havok math func (1463B)
+00ae5120	0.0	842	0	-	deferred: Havok golden section search w/ custom reg calls
+00ae6150	0.0	2205	0	-	deferred: large Havok anim sampler (2205B)
