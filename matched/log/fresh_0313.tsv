@@ -1,0 +1,5 @@
+00ac1980	31.4	5	1	/O2 /Gy	table find-and-replace diff
+00ac26f0	5.1	5	1	/O2 /Gy	small array add diff
+00ae3ba0	100.0	10	1	/O2 /Gy	MATCH: member hkArray dtor orders vftable store before cap load
+00b338c0	50.0	5	1	/O2 /Gy	bump alloc schedule diff
+00b41770	100.0	5	1	/O2 /Gy	MATCH: first-try hkMat3::setCross
