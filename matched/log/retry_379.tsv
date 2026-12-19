@@ -1,0 +1,1 @@
+005ad8e0	35.8	2	Y	/O2 /Gy /EHsc /arch:SSE2 /MD	improved 32.7% -> 35.8% (53/53B): double+int+int struct with while (count > 0) and --count; ++dest;
