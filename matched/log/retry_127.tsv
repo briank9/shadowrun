@@ -1,0 +1,3 @@
+00990b20	35.8	90	yes	1310 /O2 /Gy	partial 300B vs 324B: AkListBare unlink copy and loop2 align diff
+005e87a0	0.0	0	no	-	deferred switch/virtual helper
+009cc770	100.0	45	yes	1310 /O2 /Gy	MATCH 327/327B: Slot* s = &slots[i] shifts induction pivot to +0x14
