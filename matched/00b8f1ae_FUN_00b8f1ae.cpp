@@ -1,21 +1,17 @@
-// STATUS: 18.8% twin of 00b8f15d (IntArr::Remove), same partial
+// STATUS: 100.0% MATCH (int return with /O1 /Gy emits shl eax,2 and xor eax,eax; inc eax)
+// FLAGS: /O1 /Gy
 extern "C" void* memmove(void*, const void*, unsigned int);
 struct IntArr {
   int* data;
   int size;
-  bool Remove(int pos, int cnt);
+  int Remove(int pos, int cnt);
 };
 
 // FUNCTION: 00b8f1ae
-bool IntArr::Remove(int pos, int cnt) {
-  bool ok = false;
-  if (pos >= 0) {
-    int end = pos + cnt;
-    if (end <= size) {
-      memmove(data + pos, data + end, (size - pos - cnt) * 4);
-      size -= cnt;
-      ok = true;
-    }
-  }
-  return ok;
+int IntArr::Remove(int pos, int cnt) {
+  if (pos < 0 || pos + cnt > size)
+    return 0;
+  memmove(data + pos, data + pos + cnt, (size - pos - cnt) * 4);
+  size -= cnt;
+  return 1;
 }

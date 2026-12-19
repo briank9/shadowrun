@@ -1,0 +1,2 @@
+00629d50	10.6	20	1	default	unchanged vs main 10.6% (checked /fp:fast + /arch:SSE2 + const float&/ptr/Box)
+008497f0	100.0	20	1	default	__stdcall CopyRecordIfNotNull(Record*, const Record*) with if (out) *out = *in
