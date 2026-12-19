@@ -1,0 +1,3 @@
+00ac3e70	100.0%	180	7	/O2 /Gy /EHsc /arch:SSE2	MATCH; hkArray<T>::operator[] returning T& + static noinline Array_CompactRemoveZeros (eax arg)
+00ac3eb0	100.0%	20	1	/O2 /Gy /EHsc /arch:SSE2	MATCH; same hkArray pattern as 00ac3e70 with vf3
+00ac9240	23.0%	420	10	/O2 /Gy	new file; 34-case switch matches source order (case 3 after 16, case 22 after 33); 2412 vs 2480 B; frame sub esp 0x64 vs 0x74

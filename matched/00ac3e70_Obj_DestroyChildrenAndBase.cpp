@@ -1,4 +1,4 @@
-// STATUS: 18.2% same loop shape as 00ac3e30 (vf1 slot); helper tail-jmp external; register order differs
+// STATUS: MATCH
 // FUNCTION: 00ac3e70
 struct ItemBase {
   virtual void vf0();
@@ -6,24 +6,40 @@ struct ItemBase {
   virtual void vf2(void* o);
   virtual void vf3(void* o);
 };
-struct Array { ItemBase** data; int count; };
+template <typename T>
+struct hkArray {
+  T* m_data;
+  int m_size;
+  int m_capacityAndFlags;
+  T& operator[](int i) { return m_data[i]; }
+  int getSize() const { return m_size; }
+};
+__declspec(noinline) static void Array_CompactRemoveZeros(hkArray<ItemBase*>* v) {
+  int i = v->m_size - 1;
+  while (i >= 0) {
+    if (v->m_data[i] == 0) {
+      v->m_size = v->m_size - 1;
+      int k = i;
+      if (k < v->m_size) {
+        do {
+          v->m_data[k] = v->m_data[k + 1];
+          k = k + 1;
+        } while (k < v->m_size);
+      }
+    }
+    i = i - 1;
+  }
+}
 struct Owner {
   char pad_0[0x64];
-  Array items;
-  void ReleaseAllItems();
+  hkArray<ItemBase*> items;
+  void DestroyChildrenAndBase();
 };
-void Array_CompactRemoveZeros(Array* a);
-void Owner::ReleaseAllItems()
-{
-  int i = items.count - 1;
-  if (i >= 0) {
-    do {
-      ItemBase** pp = &items.data[i];
-      if (*pp != 0) {
-        (*pp)->vf1(this);
-      }
-      i = i - 1;
-    } while (i >= 0);
+void Owner::DestroyChildrenAndBase() {
+  for (int i = items.getSize() - 1; i >= 0; i--) {
+    if (items[i]) {
+      items[i]->vf1(this);
+    }
   }
   Array_CompactRemoveZeros(&items);
 }
