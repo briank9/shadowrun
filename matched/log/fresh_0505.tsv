@@ -1,0 +1,3 @@
+008b30e0	96.0	5	yes	/O2 /Gy /EHsc	Vec<P2>::SetCount1 partial (191/198B, unmerged jle exit)
+00b47430	3.0	5	yes	/O2 /Gy /EHs-c-	Havok hk_00b47430 partial
+00b511d0	12.0	5	yes	/O2 /Gy /EHs-c-	hkCopier_WritePlainArray partial
