@@ -1,0 +1,5 @@
+00b241e0	Havok::hk_00b241e0	55	MATCH	Havok hk_00b241e0
+00b6d930	hkVehicleDefaultTransmission::vf03	55	MATCH	Havok vf03
+00bd8f70	hkBaseObject::ctor_dtor	55	MATCH	twin of 00a5ff20 (+0x18/+0x10, cap*32)
+00c21500	hkBaseObject::ctor_dtor	55	MATCH	Havok ctor_dtor
+00c21610	hkUnaryAction::ctor_dtor	55	MATCH	Havok unary action ctor_dtor
