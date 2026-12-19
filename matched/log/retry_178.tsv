@@ -1,0 +1,3 @@
+009e3ee0	0.0	0.0	NOFILE	DEFERRED	Wwise Mix_AccumulateChannelGain (965B SSE unrolled delay line); no existing source/scratch
+009e4b60	0.0	0.0	NOFILE	DEFERRED	Wwise Mix_AccumulateChannelGainAdd (968B 16ch twin); no existing source/scratch
+00c07aa0	96.5	96.5	UNCHANGED	CODEGEN	1006/1006B; RTM 96.5%, def 0.8%, tested 8 x87 operand-order variants (all <=96.5%)

@@ -1,0 +1,3 @@
+00bd18b0	0.0	0.0	NOFILE	DEFERRED	1008B D3D cubemap/surface copy w/ EH throw; no existing source/scratch
+009bcca0	0.0	0.0	NOFILE	DEFERRED	Wwise Playback_UpdateStateAndClamp (1045B); no existing source/scratch
+00a3f840	0.0	0.0	NOFILE	DEFERRED	Havok FUN_00a3f840 (1056B); no existing source/scratch
