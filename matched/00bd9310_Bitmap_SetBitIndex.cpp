@@ -1,5 +1,4 @@
-// STATUS: 20.3% register allocation differs (original keeps n in edx, block offset in eax, shift count in ecx)
-// FLAGS: /O1 /Gy
+// STATUS: 93.2% (59/59B; only mov ecx,edx; sub ecx,eax vs sub edx,eax; mov ecx,edx differs)
 struct Bits {
   unsigned* data;
   int pad_4;
@@ -12,14 +11,12 @@ void Bits::SetBitIndex(int v) {
   int n = (int)(count & 0x7fffffffU);
   int w = (n - 1) >> 5;
   unsigned* p = data + w;
-  int wb = w << 5;
-  int b = n - wb;
-  if (b < 0x20) {
-    unsigned m = (unsigned)-1 << (b & 0x1f);
+  if (n - (w << 5) < 0x20) {
+    unsigned m = (unsigned)-1 << (n - (w << 5));
     if (v == 0) {
-      *p = *p & ~m;
+      *p &= ~m;
       return;
     }
-    *p = *p | m;
+    *p |= m;
   }
 }
