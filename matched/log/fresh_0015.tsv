@@ -1,0 +1,5 @@
+00a71f80	0.0	5	0	-	this-adjust thunk (sub ecx, 0x14; jmp +0x38)
+00ac2500	100.0	10	1	/O2 /Gy	new file, returns f70 + f78 (uint16 + int)
+00acb890	0.0	5	0	-	this-adjust thunk (add ecx, 0x20; jmp +0x658)
+00ad29e0	0.0	5	0	-	this-adjust thunk (sub ecx, 0x08; jmp +0x48)
+00ad29f0	0.0	5	0	-	this-adjust thunk (sub ecx, 0x0c; jmp +0x38)

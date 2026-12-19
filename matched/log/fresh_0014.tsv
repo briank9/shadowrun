@@ -1,0 +1,5 @@
+00a6bbb0	0.0	5	0	-	this-adjust thunk (sub ecx, 0x0c; jmp +0x38)
+00a6bbc0	0.0	5	0	-	this-adjust thunk (sub ecx, 0x10; jmp +0x28)
+00a6bbd0	0.0	5	0	-	this-adjust thunk (sub ecx, 0x14; jmp +0x18)
+00a6bbe0	0.0	5	0	-	this-adjust thunk (sub ecx, 0x08; jmp +0x08)
+00a6cb20	100.0	10	1	/O2 /Gy	new file, returns 0x30
