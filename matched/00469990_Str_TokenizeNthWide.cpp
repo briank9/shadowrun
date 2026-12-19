@@ -1,4 +1,4 @@
-// STATUS: 27.1% only the first null path differs (orig: xor ebx before s load, out in edi + mov eax,edi; 2 bytes shift the rest, which matches)
+// STATUS: 34.1% (was 27.1%) removed local `const wchar_t* p = s;` copy before null check; remaining first null-path reg order
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" __declspec(dllimport) unsigned int __cdecl wcsnlen(const wchar_t*, unsigned int);
 extern "C" __declspec(dllimport) wchar_t* __cdecl wcstok_s(wchar_t*, const wchar_t*, wchar_t**);
@@ -27,15 +27,14 @@ struct WS {
 WS* WS::Token(WS* out, int n, const wchar_t* delim) const
 {
     wchar_t* ctx = 0;
-    const wchar_t* p = s;
-    if (!p) {
+    if (!s) {
         out->WS::WS();
         return out;
     }
     const wchar_t* d = L" 	,";
     if (delim)
         d = delim;
-    WS copy(p, (int)wcsnlen(p, 0x7fffffff) + 1);
+    WS copy(s, (int)wcsnlen(s, 0x7fffffff) + 1);
     wchar_t* t = wcstok_s(copy.s, d, &ctx);
     int i = 0;
     if (n > 0) {

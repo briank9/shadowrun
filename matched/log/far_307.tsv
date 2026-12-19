@@ -1,0 +1,3 @@
+005a4d40	50.3	50.3	stuck	LENGTH	Baseline 50.3% (445 vs 402B); skipped
+00469990	27.1	34.1	improved	CODEGEN	v1_no_p_local: removed local `const wchar_t* p = s;` copy before null check (11 variants tested, g3_1408/g3_1409)
+005bcce0	70.5	70.5	stuck	CODEGEN	Baseline 70.5% (698B, insn 94%); skipped
