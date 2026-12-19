@@ -1,22 +1,16 @@
-// STATUS: 69.0% both calls match in shape; the compiler hoists the shared v14 push above the branch (original loads it per branch) and picks the other branch order
 // FUNCTION: 00986000
-void __stdcall Ordinal_CallExports9_24_111(void* a, int b);
-
-struct Wrap {
-    char pad_0[4];
-    void* p4;
-    char pad_1[0xc];
-    int v14;
-    unsigned int sz18;
+// FLAGS: /O2 /Gy
+struct StdStr {
+    void* pad0;
+    union { char buf[16]; char* ptr; } u;
+    unsigned size;
+    unsigned cap;
+    const char* c_str() const { return cap >= 16 ? u.ptr : u.buf; }
 };
-
-void __stdcall Wrap_ReleaseBySize(Wrap* w)
-{
-    if (w->sz18 < 0x10) {
-        void* p = &w->p4;
-        Ordinal_CallExports9_24_111(p, w->v14);
-    } else {
-        void* p = w->p4;
-        Ordinal_CallExports9_24_111(p, w->v14);
-    }
+struct Obj {
+    void Helper_985830(const char* s, unsigned len); // 0x985830
+    void Wrap(const StdStr& s);
+};
+void Obj::Wrap(const StdStr& s) {
+    Helper_985830(s.c_str(), s.size);
 }

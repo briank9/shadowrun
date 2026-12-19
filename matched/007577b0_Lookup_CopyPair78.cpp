@@ -1,25 +1,14 @@
-// STATUS: 41.9% register/load order of the by-value pair arg and the out pointer differ (y reloaded after sub esp; out kept in ecx)
-struct Pair2 {
-    int a;
-    int b;
-    Pair2(int x, int y) { a = x; b = y; }
-    Pair2(const Pair2& o) : a(o.a), b(o.b) {}
-};
-
-struct Rec {
-    int pad[30];
-    int lo;
-    int hi;
-};
-
-Rec* __stdcall Class_FindPairMatch(Pair2 key);
-
 // FUNCTION: 007577b0
-int* __stdcall Lookup_CopyPair78(int* out, int x, int y)
-{
-    Rec* r = Class_FindPairMatch(Pair2(x, y));
-    int lo = r->lo;
-    out[1] = r->hi;
-    out[0] = lo;
-    return out;
+// FLAGS: /O2 /Gy
+struct Pair {
+    int a, b;
+    Pair(const Pair& o) : a(o.a), b(o.b) {}
+};
+struct Entry { char pad[0x78]; Pair pair; };
+struct Obj {
+    Entry* Helper_7551b0(Pair p); // 0x7551b0
+    Pair Lookup(Pair p);
+};
+Pair Obj::Lookup(Pair p) {
+    return Helper_7551b0(p)->pair;
 }
