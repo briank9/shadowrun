@@ -1,0 +1,3 @@
+00431410	55.3	0	1	default	unchanged; all flag variants 55.3%
+005ab770	57.3	0	1	default	unchanged; default/md=57.3%, fp=14.6%, o2=14.3%
+008507b0	88.9	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged; default/md=88.9%, fp=61.8%, o2=20.0%
