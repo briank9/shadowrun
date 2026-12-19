@@ -1,0 +1,3 @@
+00bdb370	53.8	2.0	yes	/O2 /Gy /EHs-c-	Havok_FUN_00bdb370 partial
+00ea1360	89.4	2.0	yes	/O2 /Gy /arch:SSE2	StaticInit_00ea1360 partial (132/132B)
+00a4abb0	14.6	2.0	yes	/O2 /Gy /EHs-c-	hkErrStream::ctor_dtor partial
