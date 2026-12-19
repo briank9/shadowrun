@@ -1,0 +1,5 @@
+00ab1c70	51.9	0.1	1	/O2 /Gy /EHsc	aligned local matches push ebp/and esp,-0x10; compiler elides redundant zero stores on 0,5,10
+00abe4b0	100.0	0.1	1	/O2 /Gy /EHsc	hoisted other.m_type + _ReadWriteBarrier after vt stores matches 3-tier ctor vftable sequence
+00ac1fa0	70.4	0.1	1	/O2 /Gy /EHsc /arch:SSE2	Sub::setOff(this) matches 81B exact size; m_0/m_4/m_c/m_10 store order differs
+00adedc0	100.0	0.1	1	/O2 /Gy /EHsc /arch:SSE2	inverted <= branch + TlsGetValue dllimport matches shrink/realloc pool path
+00b4cf50	100.0	0.1	1	/O2 /Gy /EHsc /arch:SSE2	pad18[0x68] fixes m_80/m_84 offset to exact byte match

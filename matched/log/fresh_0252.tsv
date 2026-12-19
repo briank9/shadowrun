@@ -1,0 +1,5 @@
+00487990	100.0	0.1	1	/O2 /Gy /EHsc /arch:SSE2	extern dllimport stdcall reg_fn + fallback_fn tail-call
+0055cb90	100.0	0.1	1	/O2 /Gy /EHsc /arch:SSE2	two Lookup getters forwarded with 8 args to Obj::inner
+0062e710	100.0	0.1	1	/O2 /Gy /EHsc /arch:SSE2	8-byte Pair out-param + slot 0x88 callback
+0062e770	100.0	0.1	1	/O2 /Gy /EHsc /arch:SSE2	8-byte Pair out-param + slot 0x8c callback
+0062e7d0	100.0	0.1	1	/O2 /Gy /EHsc /arch:SSE2	8-byte Pair out-param + slot 0x90 callback

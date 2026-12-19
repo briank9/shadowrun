@@ -1,0 +1,5 @@
+00b58110	100.0	0.1	1	/O2 /Gy /EHsc	x87 /O2 ctor with 0.1f, vt_dashpot, 0.01f, and zeroed Vec4 pairs
+00b6cdb0	13.6	0.1	1	/O2 /Gy /EHsc	80B vs 81B; functionally identical, 1-byte flag load diff shifts all offsets
+00b7e044	46.9	0.1	1	/O2 /Gy /EHsc /fp:precise	Vec4* __stdcall lerp4 matches instruction shape with register permutation
+00bc47b0	100.0	0.1	1	/O2 /Gy /EHsc /arch:SSE2	Vec3::lerp member call with double division matches SSE2 compare + fallback copy
+004521e0	20.7	0.1	1	/O2 /Gy /EHsc /arch:SSE2	80B vs 82B; null/empty check, alloc n+1, 0x8007000e OOM path
