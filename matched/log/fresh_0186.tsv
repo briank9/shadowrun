@@ -1,0 +1,5 @@
+00402a00	21.2	15	2	default	21.2% throw bad_alloc EH layout differs
+00443fa0	44.1	15	2	default	44.1% 0x150-byte by-value arg copy differs
+0061de60	100.0	15	2	default	increment count before next = head
+00638200	100.0	15	1	default	local Allocator* before MemTag(0x18) Free
+0065e770	100.0	15	2	default	separate Node* tmp avoids spill
