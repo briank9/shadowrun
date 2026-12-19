@@ -1,14 +1,11 @@
-// FLAGS: /O2 /Gy
-struct Blk {
-  char data[16];
-  Blk* Copy16(const Blk* src);
-};
 // FUNCTION: 005d8a70
-Blk* Blk::Copy16(const Blk* src)
-{
-  char* d = data;
-  const char* s = src->data;
-  for (int i = 0; i < 16; ++i)
-    d[i] = s[i];
-  return this;
+struct Block16 {
+    unsigned char data[16];
+    Block16* CopyFrom(const Block16* src);
+};
+Block16* Block16::CopyFrom(const Block16* src) {
+    for (int i = 0; i < 16; ++i) {
+        data[i] = src->data[i];
+    }
+    return this;
 }

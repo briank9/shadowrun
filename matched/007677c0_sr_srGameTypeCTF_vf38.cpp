@@ -1,17 +1,13 @@
-// STATUS: MATCH
-namespace sr {
-struct srGameTypeCTF {
-    char pad_0[0x410];
-    unsigned f410;
-    unsigned f414;
-    bool vf38(unsigned* p);
-};
-}
-
 // FUNCTION: 007677c0
-bool sr::srGameTypeCTF::vf38(unsigned* p) {
-    if (f410 == p[0] && f414 == p[1]) {
-        return false;
+struct Pair { int a, b; };
+struct srGameTypeCTF {
+    unsigned char pad[0x410];
+    Pair p;
+    bool vf38(const Pair* o);
+};
+bool srGameTypeCTF::vf38(const Pair* o) {
+    if (p.a != o->a || p.b != o->b) {
+        return true;
     }
-    return true;
+    return false;
 }

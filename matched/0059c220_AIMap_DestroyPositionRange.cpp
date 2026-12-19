@@ -1,12 +1,10 @@
-// STATUS: MATCH
 // FUNCTION: 0059c220
-struct AIMap_PositionInfo {
-  char pad_0[0x28];
-  void ctor_dtor();
+struct Elem28 {
+    unsigned char pad[0x28];
+    ~Elem28();
 };
-void __stdcall AIMap_DestroyPositionRange(AIMap_PositionInfo* param_1, AIMap_PositionInfo* param_2)
-{
-  for (; param_1 != param_2; param_1 = param_1 + 1) {
-    param_1->ctor_dtor();
-  }
+void __stdcall DestroyRange(Elem28* first, Elem28* last) {
+    for (; first != last; ++first) {
+        first->~Elem28();
+    }
 }

@@ -1,11 +1,10 @@
-// STATUS: MATCH (thiscall member forwarding to another member on this (ecx kept))
-extern int g_DAT_01102150;
-struct FwdObj {
-    void __thiscall Wrap_ForwardWithLookup(unsigned a, int* b, unsigned c, int d, int e, float f);
-    void __thiscall Wrap_ForwardWithFlags(unsigned p1, unsigned p2, float p3);
-};
-
 // FUNCTION: 008fdd00
-void FwdObj::Wrap_ForwardWithFlags(unsigned p1, unsigned p2, float p3) {
-    Wrap_ForwardWithLookup(p1, &g_DAT_01102150, p2, 1, 1, p3);
+// FLAGS: /O2 /Gy /EHsc
+extern int g_tag;
+struct Obj {
+    void Inner(void* a, int* tag, void* b, int f1, int f2, float f);
+    void Wrap(void* a, void* b, float f);
+};
+void Obj::Wrap(void* a, void* b, float f) {
+    Inner(a, &g_tag, b, 1, 1, f);
 }

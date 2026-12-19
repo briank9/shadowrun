@@ -1,19 +1,17 @@
-// STATUS: MATCH
-struct DetachedRefHolder {
-    char pad_0[4];
-    int flag;       // +4
-    char pad_8[4];
-    int ref;        // +0xc
-    void SetDetachedRef(int* p);
-};
-
 // FUNCTION: 00978aa0
-void DetachedRefHolder::SetDetachedRef(int* p)
-{
-    flag = 1;
-    if (p != 0) {
-        ref = p[1];
-        return;
+struct Ref { int pad; int val; };
+struct Obj {
+    int pad0;
+    int detached;
+    int pad8;
+    int refVal;
+    void SetDetachedRef(Ref* r);
+};
+void Obj::SetDetachedRef(Ref* r) {
+    detached = 1;
+    if (r) {
+        refVal = r->val;
+    } else {
+        refVal = 0;
     }
-    ref = 0;
 }

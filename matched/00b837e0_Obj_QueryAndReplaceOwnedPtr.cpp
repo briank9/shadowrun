@@ -1,12 +1,12 @@
-// FLAGS: /O1 /Gy
-int __stdcall WideString_AssignCopy(int src);
-struct Owner {
-    void ReplaceOwnedPtr(int p);
-    int QueryAndReplace(int src, int p);
-};
 // FUNCTION: 00b837e0
-int Owner::QueryAndReplace(int src, int p) {
-    if (!WideString_AssignCopy(src)) return 0;
-    ReplaceOwnedPtr(p);
+// FLAGS: /O1 /Gy /GS-
+struct Obj {
+    int Query(void* a);
+    void Replace(void* b);
+    int QueryAndReplace(void* a, void* b);
+};
+int Obj::QueryAndReplace(void* a, void* b) {
+    if (!Query(a)) return 0;
+    Replace(b);
     return 1;
 }

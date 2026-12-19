@@ -1,19 +1,20 @@
-// STATUS: MATCH
-struct AnimSlotQuery {
-    char IsInActiveSlot();
-};
-
-typedef void (__thiscall *VFFloat)(void*, float);
-
-struct ObjectAnimStateEngine {
-    bool vf24(float t);
-};
-
 // FUNCTION: 008c7c40
-bool ObjectAnimStateEngine::vf24(float t)
-{
-    (*(VFFloat**)this)[0x74 / 4](this, t);
-    char c = ((AnimSlotQuery*)this)->IsInActiveSlot();
-    if (c != 0) return false;
+// FLAGS: /O2 /Gy /EHsc
+struct ObjectAnimStateEngine {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
+    virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void v18(); virtual void v19(); virtual void v1a(); virtual void v1b();
+    virtual void v1c();
+    virtual void Update(float dt);
+    bool IsDone();
+    bool vf24(float dt);
+};
+bool ObjectAnimStateEngine::vf24(float dt) {
+    Update(dt);
+    if (IsDone()) return false;
     return true;
 }

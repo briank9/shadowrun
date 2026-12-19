@@ -1,30 +1,24 @@
-// STATUS: MATCH
 // FUNCTION: 00622290
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long DAT_0195b754;
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int dwTlsIndex);
+extern unsigned int g_tlsSlot;
 struct TlsObj {
-  virtual void s0();
-  virtual void s1();
-  virtual void s2();
-  virtual void s3();
-  virtual void s4();
-  virtual void s5();
-  virtual void Vf6(int v);
-  char pad_4[0x1c];
-  int f20;
-  char pad_24[4];
-  int f28;
+    virtual void v0(); virtual void v1(); virtual void v2();
+    virtual void v3(); virtual void v4(); virtual void v5();
+    virtual void OnMatch(void* p);
+    unsigned char pad[0x1c];
+    void* cur;
+    int pad24;
+    void* target;
 };
-struct Holder {
-  int value;
-  void w_TlsGetValue();
+struct Obj {
+    void* p;
+    void Update();
 };
-void Holder::w_TlsGetValue()
-{
-  int iVar1 = value;
-  TlsObj* p = (TlsObj*)TlsGetValue(DAT_0195b754);
-  p->f20 = iVar1;
-  if (iVar1 == p->f28) {
-    p->Vf6(iVar1);
-  }
+void Obj::Update() {
+    void* v = p;
+    TlsObj* t = (TlsObj*)TlsGetValue(g_tlsSlot);
+    t->cur = v;
+    if (v == t->target) {
+        t->OnMatch(v);
+    }
 }

@@ -1,16 +1,11 @@
-// STATUS: MATCH
-int __stdcall Table_FindLevelEntry(int p);
-
-struct WrapCache {
-    int CountUnsettledEntries(int p);
-    int Wrap_0075af70(int p);
-};
-
 // FUNCTION: 0075b080
-int WrapCache::Wrap_0075af70(int p) {
-    int r = Table_FindLevelEntry(p);
-    if (r != 0) {
-        return CountUnsettledEntries(r);
-    }
+struct Obj {
+    void* Lookup(void* a);
+    int DoWork(void* p);
+    int Wrap(void* a);
+};
+int Obj::Wrap(void* a) {
+    void* p = Lookup(a);
+    if (p) return DoWork(p);
     return 0;
 }

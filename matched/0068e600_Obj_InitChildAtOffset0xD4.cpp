@@ -1,13 +1,17 @@
-// STATUS: MATCH
-void* __stdcall Thunk_FUN_0065a760(void* p);
-
-struct ObjCmpChild {
-    void CompareSessionRecords(void* rec);
-};
-
 // FUNCTION: 0068e600
-void __stdcall Obj_InitChildAtOffset0xD4(char* p) {
-    char* r = (char*)Thunk_FUN_0065a760(p + 0xd4);
-    ObjCmpChild* c = (ObjCmpChild*)(p + 0x18);
-    c->CompareSessionRecords(r + 0xe4);
+struct Sub {
+    int x;
+    void SetPtr(void* p);
+};
+struct Obj {
+    unsigned char pad0[0x18];
+    Sub sub;
+    unsigned char pad1[0xb8];
+    int fieldD4;
+    char* GetBase(void* p);
+    void InitChild(Obj* o);
+};
+void Obj::InitChild(Obj* o) {
+    char* p = GetBase(&o->fieldD4);
+    o->sub.SetPtr(p + 0xe4);
 }
