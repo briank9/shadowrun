@@ -1,0 +1,5 @@
+008baee0	62.8	43	2	/O2 /Gy /EHsc /arch:SSE2	partial 62.8%, 16B record copy loop
+00a50d20	100.0	43	2	/O2 /Gy /EHsc /arch:SSE2	new file, base ctor m_refCount(1) + bump refcount
+00b39990	52.3	43	2	/O2 /Gy /EHsc /arch:SSE2	partial 52.3%, TlsGetValue + compare m_18/m_28 + vf06
+00b46e50	100.0	43	1	/O2 /Gy /EHsc /arch:SSE2	new file, mode 1/2 fallback string or m_str
+00b46f60	100.0	43	1	/O2 /Gy /EHsc /arch:SSE2	new file, if m_obj return m_38 else vf0C(m_20, m_24)
