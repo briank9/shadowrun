@@ -1,35 +1,35 @@
 # Matching progress
 
-_Updated 2026-12-19 10:08 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-19 10:21 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 65,099 | 71,469 | `██████████████████░░` 91.09% |
-| **Code bytes** | 5,047,088 | 8,337,827 | `████████████░░░░░░░░` 60.53% |
-| Close (90-99.9%) | 460 | | |
+| **Functions** | 65,107 | 71,469 | `██████████████████░░` 91.10% |
+| **Code bytes** | 5,048,323 | 8,337,827 | `████████████░░░░░░░░` 60.55% |
+| Close (90-99.9%) | 463 | | |
 
 ## Over time
 
-![history](history.svg?v=65099)
+![history](history.svg?v=65107)
 
-Recent pace: **28 functions/hour** (at this pace the remaining 6,370 would take ~9 days).
+Recent pace: **28 functions/hour** (at this pace the remaining 6,362 would take ~9 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=65099)
+![by function size](sizes.svg?v=65107)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 21,191 | 21,393 | `███████████████` 99.1% |
 | 16-63 | 26,848 | 28,155 | `██████████████░` 95.4% |
 | 64-127 | 8,384 | 9,991 | `█████████████░░` 83.9% |
-| 128-511 | 7,151 | 9,061 | `████████████░░░` 78.9% |
+| 128-511 | 7,159 | 9,061 | `████████████░░░` 79.0% |
 | 512-2047 | 1,456 | 2,480 | `█████████░░░░░░` 58.7% |
 | 2048+ | 69 | 389 | `███░░░░░░░░░░░░` 17.7% |
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=65099)
+![top contributors](top_contributors.svg?v=65107)
 
 
 ## By game area (largest 25, by name prefix)
@@ -39,7 +39,7 @@ Recent pace: **28 functions/hour** (at this pace the remaining 6,370 would take 
 | `unnamed (FUN_...)` | 25,648 | 26,741 | `██████████████░` 95.9% |
 | `Havok` | 5,939 | 7,343 | `████████████░░░` 80.9% |
 | `StaticInit` | 7,283 | 7,289 | `███████████████` 99.9% |
-| `Wwise` | 3,611 | 4,262 | `█████████████░░` 84.7% |
+| `Wwise` | 3,618 | 4,262 | `█████████████░░` 84.9% |
 | `Obj` | 1,400 | 1,510 | `██████████████░` 92.7% |
 | `std::bad_alloc` | 1,298 | 1,380 | `██████████████░` 94.1% |
 | `Wrap` | 935 | 971 | `██████████████░` 96.3% |
@@ -64,11 +64,11 @@ Recent pace: **28 functions/hour** (at this pace the remaining 6,370 would take 
 
 ## Who is working on what
 
-_As of 2026-12-19 15:21 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-19 15:22 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank10 | 15: far_238, far_239, far_240, far_241, far_242, far_243, far_244, far_245, far_247, retry_070, retry_071, retry_072 ... | 1,575 |
+| briank10 | 12: far_238, far_239, far_240, far_241, far_242, far_243, retry_070, retry_071, retry_072, retry_073, retry_074, retry_075 | 1,575 |
 | Steve | 31: havok_001, havok_002, havok_009, havok_010, havok_011, havok_012, havok_021, unlisted_8196, unlisted_8197, unlisted_8198, unlisted_8199, unlisted_8200 ... | 71 |
 | BumJamas2 | 5: far_013, far_172, far_173, far_174, near2_104 | 20 |
 | briank9 | - | 15 |
@@ -77,18 +77,18 @@ _As of 2026-12-19 15:21 UTC (updated with every claim, renew and batch commit; a
 
 | address | function | bytes |
 |---|---|---:|
+| [009d9cf0](../matched/009d9cf0_Wwise_StreamMgr_GetOrCreate.cpp) | `Wwise::StreamMgr_GetOrCreate` | 162 |
+| [009aa900](../matched/009aa900_Wwise_Audio_ReleaseAndFree.cpp) | `Wwise::Audio_ReleaseAndFree` | 160 |
+| [009c24e0](../matched/009c24e0_Wwise_Net_QueryAndRemoveMatching.cpp) | `Wwise::Net_QueryAndRemoveMatching` | 158 |
+| [00992350](../matched/00992350_Wwise_FUN_00992350.cpp) | `Wwise_FUN_00992350` | 160 |
+| [0098e8f0](../matched/0098e8f0_Wwise_Event_PostWideString.cpp) | `Wwise::Event_PostWideString` | 159 |
+| [009a6c90](../matched/009a6c90_Wwise_Hash_ForEachCallVirtual.cpp) | `Wwise::Hash_ForEachCallVirtual` | 140 |
+| [0098c6a0](../matched/0098c6a0_AK_SoundEngine_PostMsgMonitor.cpp) | `AK::SoundEngine::PostMsgMonitor` | 156 |
+| [009b5ad0](../matched/009b5ad0_Wwise_Dtor_ClearListAndFreeBuffer.cpp) | `Wwise::Dtor_ClearListAndFreeBuffer` | 140 |
 | [009dc9f0](../matched/009dc9f0_Wwise_Obj_InitCriticalSections.cpp) | `Wwise::Obj_InitCriticalSections` | 123 |
 | [00995ee0](../matched/00995ee0_Wwise_Thread_ShutdownSignal.cpp) | `Wwise::Thread_ShutdownSignal` | 117 |
 | [009b3190](../matched/009b3190_Wwise_Event_PostCode66AndDispatch.cpp) | `Wwise::Event_PostCode66AndDispatch` | 112 |
 | [009d9bc0](../matched/009d9bc0_Wwise_Dispatch_ByTypeIndex.cpp) | `Wwise::Dispatch_ByTypeIndex` | 108 |
 | [009b2650](../matched/009b2650_Wwise_FUN_009b2650.cpp) | `Wwise_FUN_009b2650` | 147 |
-| [0098e290](../matched/0098e290_Wwise_FUN_0098e290.cpp) | `Wwise_FUN_0098e290` | 41 |
 | [0098e230](../matched/0098e230_Wwise_FUN_0098e230.cpp) | `Wwise_FUN_0098e230` | 41 |
-| [009c4030](../matched/009c4030_Wwise_FUN_009c4030.cpp) | `Wwise_FUN_009c4030` | 126 |
-| [009c3650](../matched/009c3650_Wwise_FUN_009c3650.cpp) | `Wwise_FUN_009c3650` | 126 |
-| [009c3060](../matched/009c3060_Wwise_FUN_009c3060.cpp) | `Wwise_FUN_009c3060` | 126 |
-| [009c3b70](../matched/009c3b70_Wwise_FUN_009c3b70.cpp) | `Wwise_FUN_009c3b70` | 126 |
-| [009bbe10](../matched/009bbe10_Wwise_Audio_DispatchSlotCall.cpp) | `Wwise::Audio_DispatchSlotCall` | 95 |
-| [009aca40](../matched/009aca40_Wwise_ForEach_CallChildren.cpp) | `Wwise::ForEach_CallChildren` | 91 |
-| [009ccc10](../matched/009ccc10_Wwise_Sound_FreeBufferOrDispatchIndex.cpp) | `Wwise::Sound_FreeBufferOrDispatchIndex` | 91 |
-| [009a6eb0](../matched/009a6eb0_Wwise_CriticalPool_Dtor.cpp) | `Wwise::CriticalPool_Dtor` | 92 |
+| [0098e290](../matched/0098e290_Wwise_FUN_0098e290.cpp) | `Wwise_FUN_0098e290` | 41 |
