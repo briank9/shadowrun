@@ -1,0 +1,3 @@
+00974810	2.1	15	yes	/O2 /Ob2 /Oi /Ot /Oy	partial Sort_QuickPartitionCmp (same as 005c2600)
+00ac2b00	100.0	10	yes	/O2 /Ob2 /Oi /Ot /Oy	matched hkEntity::~hkEntity on first try
+00a5b980	100.0	25	yes	/O2 /Ob2 /Oi /Ot /Oy /GS-	matched hkRemoveTerminalsMoppModifier ctor
