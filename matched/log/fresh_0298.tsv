@@ -1,0 +1,6 @@
+address	name	size	status	pct	file
+00c214a0	hkBinaryAction::ctor_dtor	94	MATCH	100.0	00c214a0_hkBinaryAction__ctor_dtor.cpp
+00c21540	hkBinaryAction::vf03	94	MATCH	100.0	00c21540_hkBinaryAction__vf03.cpp
+00ee2bd0	hkPoweredChainData::ctor_dtor	94	DIFF	49.0	00ee2bd0_hkPoweredChainData__ctor_dtor.cpp
+00ee2c90	hkMalleableConstraintData::ctor_dtor	94	DIFF	49.0	00ee2c90_hkMalleableConstraintData__ctor_dtor.cpp
+00ee2dc0	hkBreakableConstraintData::ctor_dtor	94	DIFF	49.0	00ee2dc0_hkBreakableConstraintData__ctor_dtor.cpp
