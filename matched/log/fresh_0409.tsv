@@ -1,0 +1,3 @@
+00add190	Havok_FUN_00add190	PARTIAL	20.8%	reg order edi/esi diff
+00b50900	hkBaseObject_dtor	PARTIAL	63.0%	/EHs-c- removed EH prolog; base dtor tail
+00939030	FUN_00939030	PARTIAL	40.1%	147/147 bytes; memset scheduling diff
