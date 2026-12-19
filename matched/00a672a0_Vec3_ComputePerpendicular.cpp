@@ -1,3 +1,4 @@
+// COMPILER: RTM
 // STATUS: 28.3% only 4 constant loads differ: ours lea edx,[edi+1]/lea esi,[edi+2]/lea edi,[esi-1], original mov imm (Havok hkVector4Util::calculatePerpendicularVector)
 // FLAGS: /O2 /Gy
 #include <math.h>
