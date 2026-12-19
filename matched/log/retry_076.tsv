@@ -1,0 +1,3 @@
+009921e0	0.0	0	no	/O2 /Gy	skipped 178B vs 177B ebx/edi swap
+009b2800	0.0	0	no	/O2 /Gy	skipped net read counted array
+009c08c0	46.1	0	yes	/O2 /Gy	unchanged existing partial (not on local disk)
