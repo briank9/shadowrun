@@ -1,0 +1,5 @@
+00a87fb0	100.0	10	1	/O2 /Gy	new file, d->vf01(a, b)
+00acacb0	100.0	15	2	/O2 /Gy	new file, hkReferencedObject ctor + m_arg=a
+00acb420	100.0	15	2	/O2 /Gy	new file, hkReferencedObject ctor + m_arg=a
+00ad2a60	100.0	15	2	/O2 /Gy	new file, hkReferencedObject ctor + m_arg=a
+00b665b0	100.0	20	2	/O2 /Gy	new file, hkReferencedObject ctor + float init (no SSE2)

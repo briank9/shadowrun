@@ -1,0 +1,5 @@
+00abf2c0	100.0	10	1	/O2 /Gy	new file, out->b=f1e; out->a=f1c+0x34;
+00ad0fd0	100.0	10	1	/O2 /Gy	new file, helper(a->f14->f08, a)
+00ad0ff0	100.0	10	1	/O2 /Gy	new file, helper(a->f14->f08, a)
+00b40d80	100.0	10	1	/O2 /Gy	new file, helper((char*)b+0x30, a, b)
+00bdb560	100.0	15	2	/O2 /Gy	new file, hkReferencedObject ctor + f08=0, f0c=0
