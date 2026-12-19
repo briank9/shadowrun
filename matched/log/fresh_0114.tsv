@@ -1,0 +1,5 @@
+00b1dea0	100.0	10	2	default	dllimport TlsGetValue stride 64
+00b1e260	100.0	10	2	default	dllimport TlsGetValue stride 64
+00b2a0d0	100.0	10	2	default	dllimport TlsGetValue stride 32
+00b2a100	100.0	10	2	default	dllimport TlsGetValue stride 32
+00b2a2f0	100.0	10	2	default	dllimport TlsGetValue stride 32

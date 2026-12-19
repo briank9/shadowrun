@@ -1,0 +1,5 @@
+00abc920	100.0	10	1	default	direct translation
+00ac0740	100.0	10	2	default	dllimport TlsGetValue stride 32
+00ac0770	100.0	10	2	default	dllimport TlsGetValue stride 32
+00ac3e00	100.0	10	11	default	reload ptr inside null-check branch
+00adea10	100.0	10	1	default	direct translation
