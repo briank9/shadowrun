@@ -1,4 +1,5 @@
-// STATUS: 58.4% Stack slots and post-hit SSE scheduling differ, 2288 vs 2293 bytes
+// STATUS: 59.3% Reordered line length sum (x,y,z), Pad() on bounce, and direct p->age clamp (+0.9%); Vec3 stack slot offsets still differ.
+static __forceinline float Pad(float a) { float q = a; return q; }
 #include <math.h>
 #pragma intrinsic(fabs, sqrt, atan)
 extern "C" __declspec(dllimport) void* __stdcall DecodePointer(void*);
@@ -99,7 +100,7 @@ void Collider::vf0E(float* time, int a2, Particle* p, Vec3* pos, Vec3* vel, int 
 
     Vec3 line = end - start;
     Ray ray;
-    float length = sqrtf(line.y*line.y + line.x*line.x + line.z*line.z);
+    float length = sqrtf(line.x*line.x + line.y*line.y + line.z*line.z);
     ray.dir = line * (g_one / length);
     ray.length = length;
     ray.origin = start;
@@ -112,7 +113,7 @@ void Collider::vf0E(float* time, int a2, Particle* p, Vec3* pos, Vec3* vel, int 
     Vec3 point = ray.origin + ray.length * ray.dir;
     Vec3 n(normal);
     Vec3 surface(n);
-    float bounce = restitution->Eval(time);
+    float bounce = Pad(restitution->Eval(time));
     float impulse = -(n.Dot(velocity) * (g_one + bounce));
     velocity = velocity.AddScaled(n, impulse);
     Vec3 result = point.AddScaled(surface, radius * scale + 0.001f);
@@ -124,9 +125,7 @@ void Collider::vf0E(float* time, int a2, Particle* p, Vec3* pos, Vec3* vel, int 
         p->age = 0.999999f;
     } else {
         p->age += ageStep->Eval(time);
-        float a = p->age;
-        if (a > 0.999999f) a = 0.999999f;
-        p->age = a;
+        if (p->age > 0.999999f) p->age = 0.999999f;
     }
     *time = p->age;
     *pos = result;
