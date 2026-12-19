@@ -1,5 +1,4 @@
-// STATUS: 14.1% same code shape; register choice differs: original keeps Client* c in ebp and recomputes it+1, ours strength-reduces it+1 into ebp and reads c from its stack slot (shifts everything)
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// STATUS: 16.5% dropped /O2 /Gy /EHsc /arch:SSE2 /MD to default flags (+2.4% over 14.1%); register choice still differs (Client* c in ebp vs strength-reduced it+1)
 // sr::WeaponUpdate::vf05: base vf05, then clear this client's bit in every pending update; updates nobody needs any
 // more are destroyed and erased (stops after 9 still-pending ones).
 #define _SECURE_SCL 0
