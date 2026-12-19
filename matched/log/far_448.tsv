@@ -1,0 +1,3 @@
+00989724	76.2	77	0	-	CRT EH vector constructor iterator SEH frame
+009892c8	75.8	75	0	-	CRT EH vector destructor iterator SEH frame
+00552e60	85.2	122	0	default	ebx/edi swap between record count and table pointer
