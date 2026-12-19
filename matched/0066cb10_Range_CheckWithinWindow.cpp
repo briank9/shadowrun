@@ -1,21 +1,19 @@
-// STATUS: 44.3% hi is loaded before the base test (push esi) but the body takes a second register (edi) and the compiler folds the first hi compare into memory; the trailing hi use keeps it live
+// FUNCTION: 0066cb10
+// STATUS: MATCH
+
 struct Window {
     char pad_0[0x1d0];
-    int base;        // +0x1d0
-    int hi;          // +0x1d4
-    unsigned span;   // +0x1d8
-    unsigned char CheckWithinWindow(int* param_1);
+    __int64 base;
+    unsigned span;
+    bool CheckWithinWindow(int* param_1);
 };
 
-// FUNCTION: 0066cb10
-unsigned char Window::CheckWithinWindow(int* param_1) {
-    unsigned char r = 0;
-    int b = base;
-    int h = hi;
-    if (b != 0 || h != (int)0x80000000) {
-        int d = *param_1 - b;
-        if ((unsigned)d <= span) r = 1;
+bool Window::CheckWithinWindow(int* param_1) {
+    bool r = false;
+    __int64 b = base;
+    if (b != (__int64)0x8000000000000000ULL) {
+        if ((unsigned)(*param_1 - (int)b) <= span)
+            r = true;
     }
-    if (h == 0x12345678) r = 0;
     return r;
 }
