@@ -1,0 +1,1 @@
+006851c0	46.8	2212	2	/O2 /Gy	improved 45.6% -> 46.8% (2222B vs 2212B); hoisted bool r = false to top of TryAdd fixed sub esp 0x10->0x14 and matched prologue 000..180 byte-for-byte

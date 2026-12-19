@@ -1,0 +1,1 @@
+008be6e0	45.9	2208	1	/O2 /Gy /EHsc /arch:SSE2	baseline 2199B vs 2208B (exact sub esp, 0x1a4 frame); explicit flags gave same 45.9%; large far function deferred
