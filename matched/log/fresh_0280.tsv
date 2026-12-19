@@ -1,0 +1,5 @@
+00ab1a90	32.2	2.0	yes	/O2 /Gy /EHs-c-	hkSpringDamperConstraintMotor::vf02 partial
+00ad2570	20.5	1.0	yes	/O2 /Gy /EHs-c-	hkBroadPhaseBorder::vf03 partial
+00b49290	100.0	3.0	yes	/O2 /Gy /EHs-c-	hkPackfileObjectUpdateTracker::ctor_dtor
+004ea830	22.5	1.0	yes	/O2 /Gy	Global_FreeTree_004ea830 partial
+00a47f70	100.0	2.0	yes	/O2 /Gy /EHs-c-	Havok_FUN_00a47f70
