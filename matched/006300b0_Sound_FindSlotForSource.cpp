@@ -1,4 +1,4 @@
-// STATUS: 70.1% only diff: original compares [this+0x2d0] from memory twice (cmp mem,4 / cmp mem,edx), ours loads it once into eax (2 bytes shorter)
+// STATUS: 73.5% casting cur to volatile on second compare emits separate memory load (70.1% -> 73.5%)
 void Sound_Lock();
 void Sound_Unlock();
 
@@ -45,6 +45,6 @@ SlotIdx SoundMgr::FindSlotForSource(Source* src)
       break;
     }
   }
-  if (Valid() && cur != found) return SlotIdx(4);
+  if (Valid() && *(volatile unsigned*)&cur != found) return SlotIdx(4);
   return SlotIdx(found);
 }

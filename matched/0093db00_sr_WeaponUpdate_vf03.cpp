@@ -1,5 +1,4 @@
-// STATUS: 87.5% only the erase differs: original CSEs it+1 into ecx (lea; sub) without strength reduction; naming it+1 (std::vector::erase too) makes cl strength-reduce it into a spilled IV
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// STATUS: 88.5% dropping explicit // FLAGS line improved 87.5% -> 88.5%
 // sr::WeaponUpdate::vf03: refresh the target id from the local player / its owner's entry, update, then walk the
 // pending item vector: drop stale ones (destroy + free + erase), serialize the rest.
 #include <string.h>

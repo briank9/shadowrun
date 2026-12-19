@@ -1,0 +1,3 @@
+00912640	81.7	81.7	stuck	codegen	cmp on,al block threading diff, not explored further
+00562f10	74.4	74.4	stuck	codegen	5 variants (arr direct, arr ptr, k local, while loop, /MD) <= 74.4%
+006300b0	70.1	73.5	improved	codegen	v3_vol_second_cmp: volatile cast on second cur compare (70.1% -> 73.5%)
