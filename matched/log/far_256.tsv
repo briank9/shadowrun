@@ -1,0 +1,2 @@
+00715b30	78.1	78.1	stuck	CALLS	Skipped: second wide string comparison became a call (37 vs 53 calls)
+007d7db0	62.5	62.5	stuck	CODEGEN	5 flag variants tested (g3_1348) <= 62.5%; dropping /arch:SSE2 dropped to 5.8%

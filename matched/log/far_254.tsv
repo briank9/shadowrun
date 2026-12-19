@@ -1,0 +1,3 @@
+0081e8b0	54.8	54.8	stuck	CODEGEN	5 flag variants tested (g3_1348) dropped to 5.7-6.5% when overriding defaults
+00537c20	40.8	40.8	stuck	CODEGEN	5 flag variants tested (g3_1348) dropped to 2.7-7.0% when overriding defaults
+0074a570	70.6	70.6	stuck	SHAPE	Skipped: flag stores and refcount reloads differ (1173 vs 1174B)

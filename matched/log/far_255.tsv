@@ -1,0 +1,2 @@
+00891640	61.9	61.9	stuck	SHAPE	6 control-flow variants tested (g3_1349) <= 61.9%; goto succeed dropped to 32.6%, dup dropped to 16.8%
+006005d0	66.4	66.4	stuck	SHAPE	Skipped: register allocation and manager reloads in node loops
