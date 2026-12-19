@@ -1,4 +1,4 @@
-// STATUS: 23.9% Compiler duplicates the mask shift and keeps the slot value in CX
+// STATUS: 24.8% (23.9->24.8%); flipped outer if (index == -1 || index == -2) with unsigned char mask cast
 struct Object {
     char pad[0x168];
     unsigned short value;
@@ -8,17 +8,17 @@ struct Object {
 
 // FUNCTION: 00519860
 void Object::setSlot(unsigned short next, int index) {
-    if (index != -1 && index != -2) {
+    if (index == -1 || index == -2) {
         if (next == 0xFFFF)
-            flags |= 1 << index;
+            flags = 0xFF;
         else {
             value = next;
-            flags &= ~(1 << index);
+            flags = 0;
         }
     } else if (next == 0xFFFF)
-        flags = 0xFF;
+        flags |= (unsigned char)(1 << index);
     else {
-        flags = 0;
         value = next;
+        flags &= (unsigned char)~(1 << index);
     }
 }

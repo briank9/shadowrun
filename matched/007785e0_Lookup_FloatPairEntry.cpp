@@ -1,4 +1,4 @@
-// STATUS: 26.8% iterator reload differs and comparisons fold memory operands, TSV misses success epilogue
+// STATUS: 27.2% (26.3->27.2%); checking r.begin->value > 0.0f before first/second comparisons
 struct Entry {
     float value;
     char pad[0xc];
@@ -19,7 +19,7 @@ bool Lookup::HasFloatPair(int a, int b) {
     if (!source) return false;
     Range r = source->table.GetRange();
     for (; r.begin != r.end; ++r.begin)
-        if (r.begin->first == a && r.begin->second == b && r.begin->value > 0.0f)
+        if (r.begin->value > 0.0f && r.begin->first == a && r.begin->second == b)
             return true;
     return false;
 }
