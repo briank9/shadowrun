@@ -1,0 +1,3 @@
+00a6b0e0	100.0	45	yes	/O2 /Gy /GS-	MATCH 216/216B; _ReadWriteBarrier() prevents cl hoisting rdtsc before e->name store
+00a5b2a0	7.4	15	yes	/O2 /Gy	partial; Havok mesh shape math/layout differs
+0040d050	13.2	15	yes	/O2 /Gy	partial; twin of 00412dc0; message body/call order differs

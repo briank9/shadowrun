@@ -1,0 +1,3 @@
+00a3ca30	6.4	15	yes	/O2 /Gy	partial; caller passes self in eax (custom/LTCG convention)
+00a73100	15.4	15	yes	/O2 /Gy	partial; agent factory allocation/init order differs
+004b7dd0	18.9	15	yes	/O2 /Gy /EHsc	partial; map lookup/insert layout and EH frame differ

@@ -1,0 +1,3 @@
+00412dc0	13.2	15	yes	/O2 /Gy	partial; twin of 0040d050; message body/call order differs
+004a0a60	100.0	35	yes	/O2 /Gy	MATCH 219/219B; inlined tmp.makeTag(ver, g_tlsTag) inside base_vf01(s, ..., ctx)
+007392d0	20.5	15	yes	/O2 /Gy /EHsc	partial; logging/EH frame layout differs
