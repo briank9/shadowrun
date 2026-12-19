@@ -1,0 +1,3 @@
+004969c0	96.5	20	1	default	PARTIAL; Class_SetStringField twin of 00496570, 198/198B (ebx/edi reg swap)
+00496b30	96.5	20	1	default	PARTIAL; Obj_AssignSharedString twin of 00496570, 198/198B (ebx/edi reg swap)
+00496ca0	96.5	20	1	default	PARTIAL; Obj_SetStringAndMarkDirty twin of 00496570, 198/198B (ebx/edi reg swap)
