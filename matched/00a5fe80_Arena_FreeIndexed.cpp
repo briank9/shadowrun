@@ -1,28 +1,27 @@
-// STATUS: 39.6% the mask (and esi,0x3fffffff) sits between the TlsGetValue arg push and the call in the original; ours puts it after the call
-extern unsigned int g_tlsIndex;
+// STATUS: MATCH
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long g_hkThreadMemoryTls;
 
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+struct hkThreadMemory {
+  void deallocateChunk(void* p, int nbytes, int cls);
+  static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+};
+struct Elem { int v[8]; };
 
-struct TlsPool {
-    void FreeBlock(void* block, unsigned int size, int tag);
+struct hkArray {
+  enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
+  Elem* m_data;
+  int m_size;
+  int m_capacityAndFlags;
+  void releaseMemory();
 };
 
-struct TlsArena {
-    void* block;
-    char pad_0[4];
-    int count;
-
-    // FUNCTION: 00a5fe80
-    void Arena_FreeIndexed();
-};
-
-void TlsArena::Arena_FreeIndexed()
-{
-    unsigned int n = (unsigned int)count;
-    if ((int)n < 0) {
-        return;
-    }
-    n = n & 0x3fffffff;
-    TlsPool* pool = (TlsPool*)TlsGetValue(g_tlsIndex);
-    pool->FreeBlock(block, n << 5, 0x15);
+// FUNCTION: 00a5fe80
+void hkArray::releaseMemory() {
+  if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
+  {
+    int n = m_capacityAndFlags & CAPACITY_MASK;
+    hkThreadMemory& mem = hkThreadMemory::getInstance();
+    mem.deallocateChunk(m_data, n * sizeof(Elem), 0x15);
+  }
 }
