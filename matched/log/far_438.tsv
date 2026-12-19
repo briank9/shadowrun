@@ -1,0 +1,3 @@
+0045eb00	80.3	80.3	NO_GAIN	SHAPE	Already 80.3% with prior param rotation, inline wrappers, volatile, LTCG, and flags attempts noted; skipped duplicate retries.
+00551710	77.8	100.0	MATCH	SHAPE	Unified tail (moved field_0x24 = 0, field_0x28 = 0, flag_0xc = 0 after if/else, ternary for field_0x1c); 77.8% -> 88.1% -> 100.0% MATCH (126 bytes).
+00641d70	87.3	87.3	NO_GAIN	SHAPE	Tried direct m_holder->mgr without GetMgr() (87.3%) and local Mgr* m (14.1%).

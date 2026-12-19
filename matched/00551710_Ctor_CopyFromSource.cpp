@@ -1,7 +1,7 @@
-// STATUS: 84.1% partial (COMPILER 1310; was 77.8% with VS2005)
-// COMPILER: 1310
+// STATUS: MATCH
 // Ctor_CopyFromSource: __thiscall member with two int args (ret 8). Clears the header fields, stores the source,
-// copies five dwords from it when it is non-null, otherwise falls back to defaults (param_1 + 500 when given).
+// copies five dwords from it when it is non-null, otherwise falls back to defaults (param_1 + 500 when given),
+// then clears field_0x24, field_0x28, and flag_0xc in a unified tail.
 struct Copyable {
   char pad_0[0x4];
   int source_0x4;
@@ -29,20 +29,13 @@ void Copyable::CopyFromSource(int param_1, Copyable* param_2) {
     field_0x18 = param_2->field_0x18;
     field_0x1c = param_2->field_0x1c;
     field_0x20 = param_2->field_0x20;
-    flag_0xc = 0;
-    field_0x24 = 0;
-    field_0x28 = 0;
-    return;
-  }
-  field_0x10 = 0;
-  field_0x14 = 0;
-  field_0x18 = 0;
-  if (param_1 != 0) {
-    field_0x1c = *(int*)(param_1 + 500);
   } else {
-    field_0x1c = 0;
+    field_0x10 = 0;
+    field_0x14 = 0;
+    field_0x18 = 0;
+    field_0x1c = (param_1 != 0) ? *(int*)(param_1 + 500) : 0;
+    field_0x20 = 0;
   }
-  field_0x20 = 0;
   field_0x24 = 0;
   field_0x28 = 0;
   flag_0xc = 0;
