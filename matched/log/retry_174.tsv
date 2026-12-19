@@ -1,0 +1,3 @@
+0099fa00	0.0	0.0	NOFILE	DEFERRED	Wwise Param_SetValueTyped (848B); only info file exists
+009e3b90	0.0	0.0	NOFILE	DEFERRED	Wwise Mix_ApplyGainRamp (848B SSE unrolled delay line); no existing source/scratch
+009e4800	0.0	0.0	NOFILE	DEFERRED	Wwise Mix_ScaleChannelBlend (851B twin of 009e3b90); no existing source/scratch
