@@ -1,17 +1,15 @@
-// STATUS: 58.6% (58 bytes vs 57; t<<3 instead of t*8+t*0 gives 3-add shape but one extra byte; p2 load order still differs)
-struct PackOut {
-    unsigned int value;
-    void EncodeWordPair(unsigned short p1, int p2, unsigned short p3);
-};
-
 // FUNCTION: 0048e3e0
-void PackOut::EncodeWordPair(unsigned short p1, int p2, unsigned short p3)
-{
-    if (p2 < 4) {
-        unsigned int t = (unsigned int)p1;
-        t = t << 3;
-        value = ((t | (unsigned int)p2) << 0xd) | (unsigned int)p3;
-        return;
+// FLAGS: /O2 /Gy
+struct Pack {
+    unsigned int m_val;
+    void Encode(unsigned short a, int mode, unsigned short b);
+};
+void Pack::Encode(unsigned short a, int mode, unsigned short b) {
+    unsigned int v = a;
+    if (mode < 4) {
+        v = ((v << 3) | mode) << 13 | b;
+    } else {
+        v = (v << 16) | b | 0x8000;
     }
-    value = (((unsigned int)p1 << 16) | (unsigned int)p3) | 0x8000;
+    m_val = v;
 }
