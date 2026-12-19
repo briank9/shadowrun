@@ -1,0 +1,6 @@
+address	name	size	status	score	file	notes
+00a47fd0	Havok::hk_00a47fd0	105	PARTIAL	84.8%	00a47fd0_Havok_hk_00a47fd0.cpp	/O2 /Gy x87; 2-instruction scheduling diff
+00a49d60	hkThreadMemory::vf05	105	PARTIAL	86.7%	00a49d60_hkThreadMemory_vf05.cpp	final 4 pointer stores scheduled differently
+00a4f3c0	hkBaseObject::ctor_dtor	105	PARTIAL	52.4%	00a4f3c0_hkBufferedStreamWriter_dtor.cpp	hkBufferedStreamWriter dtor; refcount/edi load order
+00a74ae0	Havok::hk_00a74ae0	105	SKIP	22.9%		x87 align(16) prologue diff
+00abfa70	hkThinBoxMotion::vf08	105	SKIP	44.8%		x87 align(16) prologue diff
