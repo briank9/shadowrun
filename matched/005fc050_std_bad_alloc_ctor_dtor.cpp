@@ -1,4 +1,4 @@
-// STATUS: 99.6% First bitfield XOR operand order and vector end iterator stack slot differ.
+// STATUS: 99.8% only diff: both vector end iterators spill to the dead initial-param slot [esp+0x40]; original shares the bad_alloc temp slot [esp+0x18]
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -60,7 +60,7 @@ struct Vec3 {
 };
 
 struct Flags { unsigned f0 : 1; unsigned f1 : 1; unsigned f2 : 1; unsigned f3 : 1;
-  Flags& operator=(const Flags& o) { f0 = o.f0; f1 = o.f1; f2 = o.f2; f3 = o.f3; return *this; } };
+  Flags& operator=(const Flags& o) { const Flags& s = o; Flags& d = *this; d.f0 = s.f0; d.f1 = s.f1; d.f2 = s.f2; d.f3 = s.f3; return *this; } };
 struct Bounds {
     int type;
     int index;

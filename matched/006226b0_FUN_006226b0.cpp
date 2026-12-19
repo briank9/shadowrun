@@ -1,4 +1,5 @@
-// STATUS: 99.6% Pose root pointer add esi vs lea eax before the Matrix copy ctor; mulsd dest role of the 4th quaternion normalize component.
+// STATUS: 99.9% only diff: Pose root pointer add esi vs lea eax before the Matrix copy ctor (J_ on the 4th quaternion normalize component fixed its mulsd role)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
 
 typedef float hkReal;
@@ -38,7 +39,7 @@ struct hkQuaternion {
     q.setCross(a.m_vec, b.m_vec);
     q.addMul4(a.m_vec(3), b.m_vec);
     q.addMul4(b.m_vec(3), a.m_vec);
-    q(3) = a.value() * b.m_vec(3) - (float)(a.m_vec(0) * b.m_vec(0) + a.m_vec(1) * b.m_vec(1) + a.m_vec(2) * b.m_vec(2));
+    q(3) = J_(a.value() * b.m_vec(3) - (float)(a.m_vec(0) * b.m_vec(0) + a.m_vec(1) * b.m_vec(1) + a.m_vec(2) * b.m_vec(2)));
     m_vec = q;
   }
   __forceinline void normalize() {

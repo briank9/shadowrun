@@ -1,5 +1,6 @@
-// STATUS: 99.5% two spill reloads ordered differently (i/mask reloaded before this; orig this first)
+// STATUS: 99.7% improved from 99.5% (J_(obj) join in LogChannel::Enabled); left: at the rotated loop head the original reloads this ([esp+0x18]) before i ([esp+0x28])
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #define _SECURE_SCL 0
 #include <map>
 #include <new>
@@ -50,7 +51,7 @@ struct LogSlot {
   int pad_8;
   LogSlot(int level, const char* name);
   bool Enabled() const {
-    LogObj* o = obj;
+    LogObj* o = J_(obj);
     if (o->f9 || o->fa || o->fb) {
       int threshold = o->f6c;
       if (level >= threshold) return true;

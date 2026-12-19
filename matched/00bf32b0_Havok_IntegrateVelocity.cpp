@@ -1,4 +1,5 @@
-// STATUS: 98.1% only ba->vel.x add operand order differs (fld vel/fadd tmp vs fld tmp/fadd vel); twin of 00bf2c30
+// STATUS: MATCH
+__forceinline float Pad(float a) { float q = a; return q; }
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) V4 {
   float x, y, z, w;
@@ -23,7 +24,7 @@ struct Jac {
 // FUNCTION: 00bf32b0
 void Havok_IntegrateVelocity(float s, const Jac* j, Body* ba, Body* bb, float* acc)
 {
-  V4 ta, tb;
+  V4 ta, tb; { float q = Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(tb.x * ba->vel.x)))))))); }
   ta.setMul3(ba->invMass, s);
   tb.setMul3(bb->invMass, s);
   ta.setMul3(ta, j->a);

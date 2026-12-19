@@ -1,0 +1,3 @@
+005fc050	99.8	1500	8	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 99.6%: Flags operator= through refs bound src-first (const Flags& s = o; Flags& d = *this) fixed the first bitfield XOR order; left: end iterator spill slot +0x40 vs +0x18 (shared vars, helpers, raw ptrs, for-end reload all fail)
+006226b0	99.9	1700	8	default	improved from 99.6%: knobs.py J_() on the 4th quaternion normalize component fixed its mulsd role; left: add esi vs lea eax for &pose->root (accessors, refs, J_ on pose fail)
+00433760	99.5	900	6	default	unchanged: knobs 47 variants + ~60 condition forms (!f70, Tn, helpers, goto, compares to 1/<1, char types); only != true keeps edi regs, everything ==0-form caches 0 in ebx; !(f70&1) gives test byte,1

@@ -1,4 +1,4 @@
-// STATUS: 99.5% qw row of the inlined quat compose: in->qx*r.x mulsd dest register (orig qx in xmm1) and one subsd scheduled earlier
+// STATUS: MATCH
 // Elemental::Light::vf01: serialization (Load).
 #define MFR_THROW throw()
 struct AllocDesc { int x; };
@@ -77,6 +77,7 @@ struct Manager { virtual void v0(); virtual void v1(); virtual void v2(); virtua
                  virtual void Update(void* o); };
 extern Manager* g_manager;   // 0x12799ac
 
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 __forceinline void TransformPose(Pose* out, const Pose* in, const Mat3* m)
 {
     const Vec3& p = in->pos;
@@ -90,7 +91,7 @@ __forceinline void TransformPose(Pose* out, const Pose* in, const Mat3* m)
     out->qx = in->qx * r.w + in->qw * r.x + P.qz * r.y - P.qy * r.z;
     out->qy = P.qy * r.w + in->qw * r.y + in->qx * r.z - P.qz * r.x;
     out->qz = P.qz * r.w + in->qw * r.z + P.qy * r.x - in->qx * r.y;
-    out->qw = in->qw * r.w - in->qx * r.x - P.qy * r.y - P.qz * r.z;
+    out->qw = in->qw * r.w - in->qx * Tn((double)r.x) - P.qy * r.y - P.qz * r.z;
     out->scale.x = in->scale.x;
     out->scale.y = in->scale.y;
     out->scale.z = in->scale.z;
