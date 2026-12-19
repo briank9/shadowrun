@@ -12075,7 +12075,7 @@ matched/00530b00_FUN_00530b00.cpp	1f6921b59c58	00530b00	FUN_00530b00	100.0	5
 matched/00530b10_FUN_00530b10.cpp	c4c1d8ccc142	00530b10	FUN_00530b10	100.0	12
 matched/00530b20_FUN_00530b20.cpp	b54bfe97b296	00530b20	FUN_00530b20	100.0	4
 matched/00530b30_Wrap_ForwardToVtable13c.cpp	dad0d7a7e0dd	00530b30	Wrap_ForwardToVtable13c	100.0	23
-matched/00530b50_Table_SumEnumWidths.cpp	f46b76f8de3f	00530b50	Table_SumEnumWidths	86.2	116
+matched/00530b50_Table_SumEnumWidths.cpp	72d73bae0796	00530b50	Table_SumEnumWidths	100.0	116
 matched/00530bd0_Vec8_PushBack.cpp	7f509dec1f54	00530bd0	Vec8_PushBack	100.0	170
 matched/00530c80_Packet_WriteHeaderBytes.cpp	c20360696387	00530c80	Packet_WriteHeaderBytes	100.0	101
 matched/00530cf0_Serializer_ReadFourFields.cpp	1384ee52e139	00530cf0	FUN_00530cf0	100.0	102
@@ -42472,7 +42472,7 @@ matched/008fb2f0_sr_botPlayer_vf44.cpp	976fa6160002	008fb2f0	sr::botPlayer::vf44
 matched/008fb310_sr_botPlayer_ctor_dtor.cpp	a13c3ff8f8d6	008fb310	sr::botPlayer::ctor_dtor	100.0	87
 matched/008fb370_sr_botPlayer_vf00.cpp	c5a8bde99742	008fb370	sr::botPlayer::vf00	100.0	39
 matched/008fb3a0_sr_botPlayer_vf01.cpp	ca07a4365b7a	008fb3a0	sr::botPlayer::vf01	100.0	46
-matched/008fb3e0_Obj_SetPairAndNotify.cpp	97a493e6d272	008fb3e0	Obj_SetPairAndNotify	73.7	38
+matched/008fb3e0_Obj_SetPairAndNotify.cpp	6f3a208355ea	008fb3e0	Obj_SetPairAndNotify	73.7	38
 matched/008fb410_sr_botPlayer_vf1C.cpp	2636c2c15f32	008fb410	sr::botPlayer::vf1C	100.0	60
 matched/008fb450_std_bad_alloc_ctor_dtor.cpp	9b6446483f3f	008fb450	std::bad_alloc::ctor_dtor	100.0	253
 matched/008fb550_FUN_008fb550.cpp	84ace6030959	008fb550	FUN_008fb550	100.0	40
@@ -47710,7 +47710,7 @@ matched/009b4ea0_Children_ForEachVf70Active.cpp	b11f60334548	009b4ea0	Wwise::Chi
 matched/009b4ef0_Wwise_Obj_DestroyWithAkFree.cpp	4263d81cca6e	009b4ef0	Wwise::Obj_DestroyWithAkFree	100.0	70
 matched/009b4f40_Wwise_FUN_009b4f40.cpp	627b4d568ca7	009b4f40	Wwise_FUN_009b4f40	100.0	64
 matched/009b5000_Wwise_Pool_FreeListReset.cpp	a00f253696c6	009b5000	Wwise::Pool_FreeListReset	62.2	82
-matched/009b5060_Wwise_FUN_009b5060.cpp	85be8a08a40d	009b5060	Wwise_FUN_009b5060	50.0	166
+matched/009b5060_Wwise_FUN_009b5060.cpp	dbf3631d32f1	009b5060	Wwise_FUN_009b5060	100.0	166
 matched/009b5110_Wwise_Pool_FreeAllNodes.cpp	4199d3691cbd	009b5110	Wwise::Pool_FreeAllNodes	100.0	106
 matched/009b5180_Wwise_Table_SetOrPushFlagEntry.cpp	1af23da65a0a	009b5180	Wwise::Table_SetOrPushFlagEntry	97.8	93
 matched/009b51e0_Wwise_Dtor_FreeBufferScalar.cpp	b069a4aa393d	009b51e0	Wwise::Dtor_FreeBufferScalar	100.0	93
@@ -48483,6 +48483,7 @@ matched/009c5d00_Obj_ScalarDeletingFreeB.cpp	4fc8539d5698	009c5d00	Wwise::Obj_Sc
 matched/009c5d50_Pool_AllocSlot.cpp	001fad83c94c	009c5d50	Wwise::Pool_AllocSlot	100.0	67
 matched/009c5da0_Wwise_FUN_009c5da0.cpp	6beaf6d18294	009c5da0	Wwise_FUN_009c5da0	100.0	91
 matched/009c5e00_Packfile_ValidateHeader.cpp	ceb035bd0421	009c5e00	Wwise::Packfile_ValidateHeader	73.6	179
+matched/009c5e00_Wwise_Packfile_ValidateHeader.cpp	99dfcbb0e3cc	009c5e00	Wwise::Packfile_ValidateHeader	94.4	179
 matched/009c5ec0_Ctor_InitVtblBaseZeroThree.cpp	3769bf21e663	009c5ec0	Wwise::Ctor_InitVtblBaseZeroThree	100.0	52
 matched/009c5f00_Dtor_ResetVtblReleaseBuffer.cpp	144ac58b5d56	009c5f00	Wwise::Dtor_ResetVtblReleaseBuffer	100.0	18
 matched/009c5f20_Wwise_Obj_DestructorScalar_009c5f20.cpp	82dd6a85c4c3	009c5f20	Wwise::Obj_DestructorScalar_009c5f20	100.0	48
@@ -59443,7 +59444,7 @@ matched/00bb6f7e_FUN_00bb6f7e.cpp	40e9ebc5fa7d	00bb6f7e	FUN_00bb6f7e	100.0	15
 matched/00bb6f8d_ListUnlink_EaxArg.cpp	e0bd149472d5	00bb6f8d	FUN_00bb6f8d	100.0	16
 matched/00bb6f9d_Obj_AllocAndInit0xCC.cpp	b425f93354cb	00bb6f9d	Obj_AllocAndInit0xCC	100.0	280
 matched/00bb70b5_Obj_ReleaseListsAndFree.cpp	9dd7487e56d3	00bb70b5	Obj_ReleaseListsAndFree	100.0	97
-matched/00bb7116_Global_ResetOnce.cpp	4bfb277599c4	00bb7116	Global_ResetOnce	65.7	33
+matched/00bb7116_Global_ResetOnce.cpp	d14746e22d83	00bb7116	Global_ResetOnce	65.7	33
 matched/00bb7137_Xui_CopyRectAndGrowBuffer.cpp	2d2181bb4ecc	00bb7137	Xui_CopyRectAndGrowBuffer	100.0	86
 matched/00bb718d_Table_InsertSortedRecordList.cpp	4d3e7d2195f8	00bb718d	Table_InsertSortedRecordList	100.0	195
 matched/00bb7250_List_PushFreeNode.cpp	ae8e70a37b1f	00bb7250	List_PushFreeNode	25.0	36
