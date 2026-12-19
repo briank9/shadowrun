@@ -1,7 +1,7 @@
-// STATUS: 34.6% control flow, EH, x87/SSE shapes and t1/t2 IdLocal slots match; stack slots of the spilled scalars differ (orig sA34 sB38 nB44 nA48 bestSkill4c d50 o54 bestScore58 this5c; ours shifted) and sA/sB are not kept in xmm0/xmm1 across the loop back-edge. t1 is only kept in memory by sharing a struct (Two) with t2. Real size 1232 (TSV 1225).
+// STATUS: 37.0% (struct sA/sB slot order, fabsf round-trip, u->team.v == t2->v, !ok || bestOk branch)
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
-inline float fabsf(float x) { return (float)fabs((double)x); }
+inline float fabsf(float x) { volatile float r = (float)fabs((double)x); return r; }
 extern "C" void* __cdecl __RTDynamicCast(void*, long, void*, void*, int);
 extern char Netlib_User_RTTI_Type_Descriptor[];
 extern char PCNetwork_GameUser_RTTI_Type_Descriptor[];
@@ -101,11 +101,12 @@ void PCNetwork::TeamIdentifier::ctor_dtor()
 {
     ListOwner* o = GetNested();
     if (state == 7 && o != 0 && busy == 0) {
-        unsigned nB = 0;
         unsigned nA = 0;
-        float sB = 0.0f;
-        float sA = 0.0f;
-        CollectUserStats(&nA, &nB, &sA, &sB);
+        unsigned nB = 0;
+        struct { float a, b; } s = { 0.0f, 0.0f };
+        CollectUserStats(&nA, &nB, &s.a, &s.b);
+        float& sA = s.a;
+        float& sB = s.b;
         unsigned diff;
         bool flagA;
         if (nA > nB) {
@@ -139,18 +140,13 @@ void PCNetwork::TeamIdentifier::ctor_dtor()
                             skill = 8;
                         float score = fabsf(d / (float)(diff >> 1) - (float)(skill * 2));
                         IdLocal* t2 = new (w.buf) IdLocal(0x80000000);
-                        bool ok = GetTeam(u, t2) && t2->v == u->team.v;
-                        if (best != 0) {
-                            if (bestScore > score) {
-                                if (ok && !bestOk) continue;
-                            } else {
-                                if (!bestOk || ok) continue;
-                            }
+                        bool ok = GetTeam(u, t2) && u->team.v == t2->v;
+                        if (best == 0 || (bestScore > score ? (!ok || bestOk) : (bestOk && !ok))) {
+                            best = u;
+                            bestScore = score;
+                            bestSkill = skill;
+                            bestOk = ok;
                         }
-                        best = u;
-                        bestScore = score;
-                        bestSkill = skill;
-                        bestOk = ok;
                     }
                 }
                 Authorize(UserIdentifier_Create(&best->ident, &IdLocal(flagA ? 1 : 0)));

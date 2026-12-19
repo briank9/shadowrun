@@ -1,0 +1,1 @@
+00687630	37.0	180	1	/O2 /Gy /EHsc /arch:SSE2	improved 34.4->37.0% (1219/1232B); sA/sB struct, fabsf volatile round-trip, branch shape
