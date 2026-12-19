@@ -11,7 +11,7 @@ Rules (exit 1 if any fails):
   3. no file for an address that main already has at 100% gets replaced by a worse one
 Partial files (`// STATUS: 87.5% ...`) are allowed; they are scored and listed.
 """
-import csv, os, re, subprocess, sys
+import csv, io, os, re, shutil, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -26,7 +26,12 @@ def git(*a):
 
 def main():
     ref = sys.argv[1] if len(sys.argv) > 1 else 'HEAD'
-    git('fetch', '-q', 'origin', 'main')
+    for t in range(5):                          # several checks may run at once: a busy ref lock is not a failure
+        try:
+            git('fetch', '-q', 'origin', 'main'); break
+        except subprocess.CalledProcessError:
+            if t == 4: raise
+            time.sleep(1 + t)
     base = git('merge-base', 'origin/main', ref).strip()
     changed = [l.split('\t') for l in git('diff', '--name-status', base, ref).splitlines()]
     bad = [p for st, *ps in changed for p in ps if not ALLOWED.match(p)]
@@ -37,11 +42,12 @@ def main():
         for p in bad: print('   ', p)
     srcs = [ps[-1] for st, *ps in changed if st[0] in 'AMR' and re.match(r'^matched/[0-9a-f]{8}_.*\.(cpp|c)$', ps[-1])]
     main_best = {}
-    st_path = os.path.join(ROOT, 'matched/status.tsv')
-    for r in csv.DictReader(open(st_path), delimiter='\t'):
+    # main's scores, not this checkout's copy, which may be old
+    for r in csv.DictReader(io.StringIO(git('show', 'origin/main:matched/status.tsv')), delimiter='\t'):
         main_best[r['address']] = max(main_best.get(r['address'], 0.0), float(r['score']))
-    tmpdir = os.path.join(ROOT, 'matched', 'scratch', 'verify')
-    os.makedirs(tmpdir, exist_ok=True)
+    os.makedirs(os.path.join(ROOT, 'matched', 'scratch'), exist_ok=True)
+    # one folder per run: two branches with the same file must never see each other's version
+    tmpdir = tempfile.mkdtemp(prefix='verify_', dir=os.path.join(ROOT, 'matched', 'scratch'))
 
     def one(path):
         local = os.path.join(tmpdir, os.path.basename(path))
@@ -56,7 +62,10 @@ def main():
         return path, claims_match, res
 
     with ThreadPoolExecutor(int(os.environ.get('SR_JOBS', '10'))) as ex:
-        results = list(ex.map(one, srcs))
+        try:
+            results = list(ex.map(one, srcs))
+        finally:
+            shutil.rmtree(tmpdir, ignore_errors=True)
     n_match = 0
     for path, claims_match, res in sorted(results):
         for va, name, sym, sc, ol, el in res:
