@@ -1,0 +1,20 @@
+00b8353d	100.0	38	0	-	already matched
+00b88bef	100.0	38	0	-	already matched
+00b894f4	100.0	38	0	-	already matched
+00b9a3ff	100.0	38	0	-	already matched
+00ba0a0c	71.1	38	0	/O2 /Gy	partial 38B vs 38B (mov edi,edi vs movzx ecx,cx + inc edx)
+00baf433	100.0	38	0	-	already matched
+00bb3d8a	100.0	38	0	-	already matched
+00bc44c0	100.0	38	0	-	already matched
+00408c90	100.0	39	0	-	already matched
+00408cc0	100.0	39	0	-	already matched
+00429950	100.0	39	0	-	already matched
+00429980	100.0	39	0	-	already matched
+0042a540	100.0	39	0	-	already matched
+00466d60	100.0	39	0	-	already matched
+0047f720	100.0	39	0	-	already matched
+004801d0	100.0	39	0	-	already matched
+00488ab0	100.0	39	0	-	already matched
+0048fb60	100.0	39	0	-	already matched
+004973d0	100.0	39	0	-	already matched
+004a4690	100.0	39	0	-	already matched
