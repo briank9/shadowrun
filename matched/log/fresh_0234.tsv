@@ -1,0 +1,5 @@
+00aab390	100.0	1	1	/O2 /Gy	MI base ctor vftables + m_referenceCount=1
+00aadb90	37.2	1	1	/O2 /Gy	notify then append to hkArray
+00aae0e0	57.1	1	1	/O2 /Gy	reverse listener notify
+00ab1dd0	29.9	1	1	/O2 /Gy	3x3 diagonal inertia matrix
+00ab1e20	28.6	1	1	/O2 /Gy	3x3 diagonal inertia matrix
