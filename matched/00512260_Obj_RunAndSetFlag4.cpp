@@ -1,0 +1,19 @@
+// STATUS: MATCH (o->vf17(this); o->m_flags |= 4;)
+// FUNCTION: 0x00512260
+#define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
+#define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
+struct Mgr;
+struct Obj {
+  V16(v0)
+  virtual void vf16();
+  virtual void vf17(Mgr* m); // +0x44
+  char pad[0x84 - 4];
+  int m_flags;
+};
+struct Mgr {
+  void RunAndSet(Obj* o);
+};
+void Mgr::RunAndSet(Obj* o) {
+  o->vf17(this);
+  o->m_flags |= 4;
+}

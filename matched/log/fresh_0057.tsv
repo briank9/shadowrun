@@ -1,0 +1,5 @@
+00a51460	100.0	26	1	/O2 /Gy /EHsc /arch:SSE2	new file, MATCH (if (m_socket != -1) closesocket; m_socket = -1)
+00a6a1b0	100.0	26	1	/O2 /Gy /EHsc /arch:SSE2	new file, MATCH (k++; return k < m_24 + m_18 ? k : -1)
+00a95270	100.0	26	1	/O2 /Gy /EHsc	new file, MATCH (four 0.0f stores and -1.0f without SSE2)
+00bcfcf0	100.0	26	1	/O2 /Gy /EHsc /arch:SSE2	new file, MATCH (tailcall selector flag ? fn_bcfb90 : fn_bcfb70)
+00610bc0	100.0	27	1	/O2 /Gy /EHsc /arch:SSE2	new file, MATCH (if (m_inner) m_inner->m_d8 = -1.0; SSE2)

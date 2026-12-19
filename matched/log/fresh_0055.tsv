@@ -1,0 +1,5 @@
+00acb3d0	100.0	25	1	/O2 /Gy /EHsc /arch:SSE2	new file, MATCH (indexed byte map * 0x20 + 0x30 + m_base)
+00ade0f0	100.0	25	1	/O2 /Gy /EHsc /arch:SSE2	new file, MATCH (forward m_atom, m_atom->m_val, p to __cdecl hk_00ad2d20)
+00f01534	0.0	25	0	-	CRT atexit-style array destructor loop (6 elems, stride 0x14, pushed on stack)
+004f5a40	100.0	26	2	/O2 /Gy /EHsc /arch:SSE2	new file, MATCH (__stdcall GetSub(a)->m_in.Reset(0) tailcall)
+005115e0	100.0	26	2	/O2 /Gy /EHsc /arch:SSE2	new file, MATCH (o->vf17(this); o->m_flags |= 4;)
