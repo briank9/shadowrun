@@ -1,0 +1,3 @@
+0094d290	PARTIAL	14.2	ObjectGroupIDChange::vf02 partial
+00a642c0	PARTIAL	6.9	hkStorageExtendedMeshShape::vf03 partial
+00aa1f60	PARTIAL	12.6	Havok_hk_00aa1f60 partial (TlsGetValue temp mem deinterleave)
