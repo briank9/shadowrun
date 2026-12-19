@@ -1,0 +1,5 @@
+00a4e4b0	22.1	20	1	default	unchanged vs main 22.1%
+00bb6ed4	22.1	20	1	default	unchanged vs main 22.1%
+00bbb660	21.9	20	1	default	unchanged vs main 21.9%
+00b8d0b4	57.1	20	1	/O2 /Gy	improved 21.8% -> 57.1% via x87 /O2 /Gy instead of SSE2
+0049d560	21.7	20	1	default	unchanged vs main 21.7%
