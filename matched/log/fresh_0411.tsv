@@ -1,0 +1,3 @@
+0048bd70	FUN_0048bd70	PARTIAL	25.7%	146/148 bytes; RefStr NRVO guard
+00aa4fa0	Havok_FUN_00aa4fa0	PARTIAL	29.7%	147/148 bytes; ebp/edi swap on TlsGetValue
+00b1f9b0	Havok_hk_00b1f9b0	PARTIAL	97.3%	148/148 bytes; all opcodes match

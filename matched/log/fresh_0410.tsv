@@ -1,0 +1,3 @@
+00a96920	Havok_FUN_00a96920	PARTIAL	89.1%	4 local Pair temps aligned [esp+0x20]
+00abdd90	hkConstraintChainInstanceAction_vf03	PARTIAL	86.4%	0x000-0x06e identical; diff-ptr loop
+00bdbf60	hkNullBroadPhaseListener_ctor	PARTIAL	94.6%	147/147 bytes; manual unroll 8x8
