@@ -1,17 +1,16 @@
-// FUNCTION: 00b42640
-// FLAGS: /O2 /Gy /EHsc
+// STATUS: MATCH (16-byte aligned Quat local under /O2 /Gy)
+// FLAGS: /O2 /Gy
 struct __declspec(align(16)) Quat {
-    int d[4];
-    void FromAxisAngle(int a1, float a2);
+    float x, y, z, w;
+    void FromAxisAngle(const void* axis, float angle);
 };
-
 struct QuatOwner {
-    void QuaternionToMatrix(Quat* q);
-    void Quat_FromAxisAngleToMatrix(int a1, float a2);
+    void QuaternionToMatrix(const Quat& q);
+    void Quat_FromAxisAngleToMatrix(const void* axis, float angle);
 };
-
-void QuatOwner::Quat_FromAxisAngleToMatrix(int a1, float a2) {
-    Quat local;
-    local.FromAxisAngle(a1, a2);
-    QuaternionToMatrix(&local);
+// FUNCTION: 00b42640
+void QuatOwner::Quat_FromAxisAngleToMatrix(const void* axis, float angle) {
+    Quat q;
+    q.FromAxisAngle(axis, angle);
+    QuaternionToMatrix(q);
 }

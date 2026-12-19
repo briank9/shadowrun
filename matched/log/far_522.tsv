@@ -1,0 +1,3 @@
+00b4be30	18.6	59	3	/O2 /Gy	original saves args in ebx/edi across grow call
+00a502d0	21.3	61	2	/O2 /Gy	original keeps zero in esi across call
+00b4c100	100.0	48	7	/O2 /Gy	MATCH: constructor with 4 Arr member ctors
