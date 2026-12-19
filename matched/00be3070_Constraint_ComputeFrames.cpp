@@ -1,4 +1,5 @@
-// STATUS: 95.1% loop setup order and x87 operand choices in the first rotation and inverse mass calculation differ
+// FUNCTION: 0x00be3070
+// STATUS: 95.4% improved from 95.1% by t0.setMul(t0, A->invMasses) and d sum order; 884/884 bytes exact
 // FLAGS: /O2 /Gy
 // Build one linear and two angular Jacobian vectors for each coordinate axis.
 struct __declspec(align(16)) hkVector4 {
@@ -91,11 +92,11 @@ void Constraint_ComputeFrames(const QueryIn* in, const hkTransform& frameA, cons
         }
         hkVector4 t0; t0.setMul(jac->ang0, jac->ang0);
         hkVector4 t1; t1.setMul(jac->ang1, jac->ang1);
-        t0.setMul(A->invMasses, t0);
+        t0.setMul(t0, A->invMasses);
         t1.setMul(B->invMasses, t1);
         t0.add(t1);
         t0.w = B->invMasses.w + A->invMasses.w;
-        float d = t0.y + t0.x + t0.z + t0.w;
+        float d = t0.x + t0.y + t0.z + t0.w;
         d += 1.1920928955078125e-07f;
         jac->ang1.w = d;
         jac->ang0.w = vmf / d;
