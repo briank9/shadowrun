@@ -1,0 +1,3 @@
+0040a260	PARTIAL	17.7%	1	CPublicLobby::vf01; triplet of 004162e0
+004162e0	PARTIAL	17.7%	3	CPrivateMatchSysLink::vf01; /O2 /Ob1 /Oi /Ot /Oy /Gy /EHsc inline casts 452/457B
+00416530	PARTIAL	17.7%	2	CPrivateMatchLocal::vf01; twin of 004162e0
