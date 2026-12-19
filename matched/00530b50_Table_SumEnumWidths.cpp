@@ -1,4 +1,4 @@
-// STATUS: 86.2% Vertex declaration loop matches but compiler hoists the elements pointer before the count test
+// STATUS: MATCH (defer elements load inside if (count > 0) do-while loop, 116/116B)
 struct VertexElement {
   unsigned short stream, offset;
   unsigned char type, method, usage, usageIndex;
@@ -15,12 +15,13 @@ struct Table {
   unsigned SumEnumWidths();
 };
 
-// FUNCTION: 00530b50
+// FUNCTION: 0x00530b50
 unsigned Table::SumEnumWidths() {
   unsigned total = 0, extent = 0;
-  int n = count;
-  VertexElement* p = elements;
-  for (int i = 0; i < n; ++i, ++p) {
+  if (count > 0) {
+    VertexElement* p = elements;
+    int n = count;
+    do {
     const VertexElement& e = *p;
     if (!e.IsEnd()) {
       unsigned format;
@@ -30,6 +31,8 @@ unsigned Table::SumEnumWidths() {
         extent = e.offset + width;
       total += width;
     }
+      ++p;
+    } while (--n);
   }
   return total;
 }

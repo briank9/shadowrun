@@ -1,0 +1,1 @@
+0096ba50	49.3	2968	3	/O2 /Gy /EHsc /arch:SSE2	baseline 2970B vs 2968B (exact sub esp, 0xe4 frame); removing explicit double locals in 2nd matmul dropped to 48.9%; reversing s*v.x in SetNormalized kept 49.3%; deferred

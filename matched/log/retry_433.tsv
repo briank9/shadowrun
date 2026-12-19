@@ -1,0 +1,1 @@
+00742c90	51.5	3176	1	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline 3179B vs 3176B (sub esp 0x74 vs 0x70); large far function deferred
