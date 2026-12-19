@@ -1,0 +1,5 @@
+00a6e610	100.0	5	1	/O2 /Gy	MATCH: float dot temp before return dot + m_radius
+00a873d0	17.1	8	1	/O2 /Gy	vf04_get + Input 0x1c struct diff
+00a87a70	18.3	5	1	/O2 /Gy	vf04_get + Input 0x1c struct diff (twin of 00a873d0)
+00aa9d20	100.0	5	1	/O2 /Gy	MATCH: hkCreateConstraint
+00aad5c0	69.5	10	1	/O2 /Gy	hoisted m_initialBuf load; missing and esi, 0x3fffffff before shl 5
