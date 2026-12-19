@@ -1,0 +1,3 @@
+008e3870	88.4	138	3	default	range begin reg/key load order stubborn
+00b96094	87.3	126	6	/O1 /Gy	esi/edi swap stubborn under cl 14.00 and 13.10
+004e3560	83.0	94	6	default	esi/edi assignment for this/active flag stubborn
