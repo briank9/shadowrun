@@ -1,0 +1,3 @@
+00af8be0	3.8	3.8	NO_GAIN	HAVOK	736B Math_ClosestPointsSegments; tested COMPILER: RTM (3.8%) and default flags (0.5%).
+00ace0d0	6.4	6.4	NO_GAIN	HAVOK	743B Skin_BuildWeightTable; tested COMPILER: RTM (6.4%) and default flags (3.8%).
+00aa7fc0	18.4	18.4	NO_GAIN	HAVOK	848B Phys_QueryWithTempArena; tested COMPILER: RTM (18.4%) and default flags (8.1%).
