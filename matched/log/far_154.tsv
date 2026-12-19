@@ -1,0 +1,2 @@
+00670e00	31.0	1187	27	/O2 /Gy /EHsc /arch:SSE2	improved 29.7->31.0%: __forceinline ClearSlot helper; zero-in-ebx remains
+0064e270	66.8	1490	25	/O2 /Gy /EHsc /arch:SSE2	improved 44.0->66.8%: static LogObj* g_log1..5 fixes log branch layout

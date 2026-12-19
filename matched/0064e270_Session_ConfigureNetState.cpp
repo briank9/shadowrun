@@ -1,4 +1,4 @@
-// STATUS: 44.0% extra stack slot, status logging registers and merged failure branches differ
+// STATUS: 66.8% (1507/1490B) static LogObj* g_log1..5 fixes log branch layout; frame +4B and minor reg/tail diffs remain
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -12,10 +12,10 @@ struct LogObj {
 };
 void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);
 
-extern LogObj* g_log1;
-extern LogObj* g_log2;
-extern LogObj* g_log3;
-extern LogObj* g_log4;
+static LogObj* g_log1;
+static LogObj* g_log2;
+static LogObj* g_log3;
+static LogObj* g_log4;
 
 #define LAZYLOG(p, g, a, n) \
     LogObj* p = g; \
@@ -30,7 +30,7 @@ extern LogObj* g_log4;
         GetCS()->Leave(); \
     }
 
-extern LogObj* g_log5;
+static LogObj* g_log5;
 
 struct Id { unsigned lo, hi; };
 struct Name {

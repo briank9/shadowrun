@@ -1,0 +1,1 @@
+007cef10	96.8	3059	38	/O2 /Gy /EHsc /arch:SSE2	improved 72.9->96.8% (3059/3059B): align(8) HandleEntry + local n,c; minor eax/ecx swap in PackJobTag loops
