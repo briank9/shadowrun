@@ -1,0 +1,5 @@
+00ab8c00	44.0	1	1	/O2 /Gy /EHsc /MD	partial hkKeyframedRigidMotion ctor
+00bc2d40	100.0	1	1	/O2 /Gy /EHsc /MD	MATCH Buf_FreeFourMembers
+00ee2c30	40.0	1	1	/O2 /Gy /EHsc /MD	partial hkPointToPathConstraintData ctor
+0052f080	100.0	1	1	/O2 /Gy /EHsc /MD	MATCH Slot vector deleting dtor
+00552fe0	44.7	1	1	/O2 /Gy /EHsc /MD	partial FUN_00552fe0
