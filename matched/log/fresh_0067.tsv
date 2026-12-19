@@ -1,0 +1,5 @@
+00629f70	100.0	4	2	/O2 /arch:SSE2 /Gy	MATCH virtual on base class (29.4%->100.0%)
+0063db20	64.5	5	3	/O2 /Gy	partial: inverted jne/je return-1 vs return-0 block order
+00760500	100.0	2	1	/O2 /Gy	MATCH scalar deleting dtor with dllimport free
+00a4dba0	100.0	4	2	/O2 /Gy	MATCH __thiscall reallocWithTls (71.9%->100.0%)
+00a561c0	100.0	2	1	/O2 /Gy	MATCH virtual forwarder with float arg
