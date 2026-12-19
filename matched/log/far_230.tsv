@@ -1,0 +1,2 @@
+00bb61c0	57.3	1	1	/O1 /Oy- /Gy /Gz	995/996B; tested /O1 /Gy (57.3%), /O1 /Gy /arch:SSE2 (57.3%), /O2 flags (4.4%); repeated flag loop differs
+008d9cb0	61.3	1	1	/O2 /Gy /EHsc	exact 1097B; tested default (60.5%), /O2 /Gy /EHsc (61.3%), /Ob1 (60.5%), /O1 /Gy (13.1%)

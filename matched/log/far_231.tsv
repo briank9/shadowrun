@@ -1,0 +1,2 @@
+00559370	74.9	1	1	default	exact 1683B; tested default (74.9%), /O2 (11.6%), /Ob1 (74.9%), /O1 /Gy (4.0%); SSE2 dot-product order differs
+005d6260	51.8	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	871/874B; matches 0x000-0x14c byte-for-byte; tested default/Ob1 (51.8%), /O2 (26.4%), direct Query::Find (48.9%), local q (51.8%), local args (49.8%)
