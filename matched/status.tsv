@@ -12895,7 +12895,7 @@ matched/00544530_Adept_SectorMap_vf13.cpp	da280275bd5e	00544530	Adept::SectorMap
 matched/00544620_FUN_00544620.cpp	3e629c08d20b	00544620	FUN_00544620	100.0	71
 matched/00544670_Adept_DecalManager_vf17.cpp	49a13dddfd9b	00544670	Adept::DecalManager::vf17	100.0	41
 matched/005446a0_Adept_SectorMap_vf18.cpp	7a2f2bccc8e9	005446a0	Adept::SectorMap::vf18	100.0	41
-matched/00544900_Obj_UpdateIfFlagsIdle.cpp	2dcd1cc4efe2	00544900	Obj_UpdateIfFlagsIdle	10.5	38
+matched/00544900_Obj_UpdateIfFlagsIdle.cpp	321195a2d24c	00544900	Obj_UpdateIfFlagsIdle	100.0	38
 matched/00544990_Obj_ClearStateBits.cpp	609a79612842	00544990	Obj_ClearStateBits	100.0	55
 matched/00544a50_FUN_00544a50.cpp	363fb02176ee	00544a50	FUN_00544a50	100.0	60
 matched/00544a90_FUN_00544a90.cpp	3935b56f49b0	00544a90	FUN_00544a90	100.0	136
@@ -20701,7 +20701,7 @@ matched/0061de30_Havok_FUN_0061de30.cpp	846ad4732938	0061de30	Havok_FUN_0061de30
 matched/0061df40_State_SetKeyedFlag.cpp	75a359d699a2	0061df40	State_SetKeyedFlag	100.0	118
 matched/0061dfc0_FUN_0061dfc0.cpp	980d2d3e8d83	0061dfc0	FUN_0061dfc0	100.0	90
 matched/0061e020_Obj_UpdateFromPhysicsFilter.cpp	ff0844b3f3cb	0061e020	Obj_UpdateFromPhysicsFilter	100.0	90
-matched/0061e1f0_FUN_0061e1f0.cpp	2d91f992208a	0061e1f0	FUN_0061e1f0	13.7	1992
+matched/0061e1f0_FUN_0061e1f0.cpp	320e06955aa6	0061e1f0	FUN_0061e1f0	16.6	1992
 matched/00620290_FUN_00620290.cpp	1de71b137e2b	00620290	FUN_00620290	100.0	46
 matched/006202c0_FUN_006202c0.cpp	9f1ee8efb297	006202c0	FUN_006202c0	100.0	46
 matched/006202f0_FUN_006202f0.cpp	ab416f97a247	006202f0	FUN_006202f0	100.0	51
@@ -24271,7 +24271,7 @@ matched/00684d30_Net_AveragePingAllUsers.cpp	65acdb3c5335	00684d30	Net_AveragePi
 matched/00684db0_Users_GetMaxSeqNumber.cpp	4f5040f59aa9	00684db0	Users_GetMaxSeqNumber	100.0	102
 matched/00684e20_Party_FindMinUserId.cpp	1d7945d31254	00684e20	Party_FindMinUserId	100.0	102
 matched/00684e90_Netlib_UserIdentifier_ctor_dtor.cpp	cad7ed16f107	00684e90	Netlib::UserIdentifier::ctor_dtor	100.0	801
-matched/006851c0_GameUser_TryAdd.cpp	a29c4bd36240	006851c0	GameUser_TryAdd	45.6	2212
+matched/006851c0_GameUser_TryAdd.cpp	b0744347e04d	006851c0	GameUser_TryAdd	46.8	2212
 matched/00685a70_PCNetwork_GameConnection_vf0A.cpp	9eb0331a0da0	00685a70	PCNetwork::GameConnection::vf0A	63.5	784
 matched/00685d80_Net_ProcessVoteResult.cpp	808eca313f6e	00685d80	Net_ProcessVoteResult	100.0	295
 matched/00685eb0_Net_AllClientsReady.cpp	7cc2c9eb104c	00685eb0	Net_AllClientsReady	100.0	97
@@ -37914,7 +37914,7 @@ matched/008674e0_Wrap_InitListForward2.cpp	ffcf80c1c275	008674e0	Wrap_InitListFo
 matched/00867510_Node_ProcessWithParent.cpp	81e13a796dd2	00867510	Node_ProcessWithParent	56.2	48
 matched/00867540_Ai_SearchReachableRecursive.cpp	7ddca41f6d8a	00867540	Ai_SearchReachableRecursive	100.0	284
 matched/00867660_Scene_ProcessProximityEvents.cpp	6dcae76163eb	00867660	Scene_ProcessProximityEvents	100.0	489
-matched/00867850_Actor_UpdateBleedOut.cpp	18320a07f9f9	00867850	Actor_UpdateBleedOut	34.7	1762
+matched/00867850_Actor_UpdateBleedOut.cpp	fa0626947179	00867850	Actor_UpdateBleedOut	35.0	1762
 matched/00867f40_FUN_00867f40.cpp	ace68ef04d54	00867f40	FUN_00867f40	22.7	2215
 matched/008687f0_sr_Resurrection_vf18.cpp	0b4e4f54644d	008687f0	sr::Resurrection::vf18	100.0	125
 matched/00868870_Global_ReleaseObj1959cbc.cpp	dff02a073d59	00868870	Global_ReleaseObj1959cbc	100.0	29
@@ -42472,7 +42472,7 @@ matched/008fb2f0_sr_botPlayer_vf44.cpp	976fa6160002	008fb2f0	sr::botPlayer::vf44
 matched/008fb310_sr_botPlayer_ctor_dtor.cpp	a13c3ff8f8d6	008fb310	sr::botPlayer::ctor_dtor	100.0	87
 matched/008fb370_sr_botPlayer_vf00.cpp	c5a8bde99742	008fb370	sr::botPlayer::vf00	100.0	39
 matched/008fb3a0_sr_botPlayer_vf01.cpp	ca07a4365b7a	008fb3a0	sr::botPlayer::vf01	100.0	46
-matched/008fb3e0_Obj_SetPairAndNotify.cpp	de54ad21fec8	008fb3e0	Obj_SetPairAndNotify	73.7	38
+matched/008fb3e0_Obj_SetPairAndNotify.cpp	97a493e6d272	008fb3e0	Obj_SetPairAndNotify	73.7	38
 matched/008fb410_sr_botPlayer_vf1C.cpp	2636c2c15f32	008fb410	sr::botPlayer::vf1C	100.0	60
 matched/008fb450_std_bad_alloc_ctor_dtor.cpp	9b6446483f3f	008fb450	std::bad_alloc::ctor_dtor	100.0	253
 matched/008fb550_FUN_008fb550.cpp	84ace6030959	008fb550	FUN_008fb550	100.0	40
@@ -42657,7 +42657,7 @@ matched/008fe280_FUN_008fe280.cpp	75240a44846c	008fe280	FUN_008fe280	100.0	47
 matched/008fe2b0_FUN_008fe2b0.cpp	8db438a84dd0	008fe2b0	FUN_008fe2b0	100.0	33
 matched/008fe2e0_Copy_DwordRangeOptional.cpp	9a9a0a25062c	008fe2e0	Copy_DwordRangeOptional	100.0	37
 matched/008fe310_Class_ReleaseMemberAndFree.cpp	9868e33702a6	008fe310	Class_ReleaseMemberAndFree	100.0	68
-matched/008fe360_FUN_008fe360.cpp	e5c7ed3e1600	008fe360	FUN_008fe360	31.4	2359
+matched/008fe360_FUN_008fe360.cpp	c55044cb532e	008fe360	FUN_008fe360	31.5	2359
 matched/008feca0_Physics_ApplyPenetrationResponse.cpp	70cc9df4b5db	008feca0	Physics_ApplyPenetrationResponse	27.0	3040
 matched/008ff880_List_FindByKey.cpp	92424cf383c0	008ff880	List_FindByKey	69.6	46
 matched/008ff8b0_Obj_FindAndUpdateEntry.cpp	ccfa4f9b99d0	008ff8b0	Obj_FindAndUpdateEntry	100.0	111
@@ -46509,7 +46509,7 @@ matched/0099d530_Obj_DestroyVtableFree.cpp	6ded1e4536f8	0099d530	Wwise::Obj_Dest
 matched/0099d560_Wwise_Obj_InitVtableAndCounters.cpp	1f22bda789be	0099d560	Wwise::Obj_InitVtableAndCounters	83.3	36
 matched/0099d590_Wwise_FUN_0099d590.cpp	f8bd6602ac4a	0099d590	Wwise_FUN_0099d590	100.0	33
 matched/0099d5c0_Wwise_Map_SetValueByKey.cpp	edffb1b44bb4	0099d5c0	Wwise::Map_SetValueByKey	52.5	61
-matched/0099d600_Wwise_FUN_0099d600.cpp	e3015ee2b293	0099d600	Wwise_FUN_0099d600	44.4	63
+matched/0099d600_Wwise_FUN_0099d600.cpp	99111e7c295d	0099d600	Wwise_FUN_0099d600	100.0	63
 matched/0099d640_Wwise_Table_LookupWithDefault.cpp	7121e060a384	0099d640	Wwise::Table_LookupWithDefault	100.0	50
 matched/0099d680_Wwise_Map_GetOrDefault.cpp	4c14bcaf8a43	0099d680	Wwise::Map_GetOrDefault	100.0	50
 matched/0099d6c0_Wwise_Map_FindNestedValue.cpp	b537bc27fb3f	0099d6c0	Wwise::Map_FindNestedValue	100.0	94
@@ -46715,7 +46715,7 @@ matched/009a1b20_Wwise_FUN_009a1b20.cpp	6760ab05f2ea	009a1b20	Wwise_FUN_009a1b20
 matched/009a1b50_Wwise_Map_FindOrInsertTriple.cpp	a76f71d7eca9	009a1b50	Wwise::Map_FindOrInsertTriple	30.4	92
 matched/009a1bb0_Wwise_Vector12_EraseByValue.cpp	9f9cefab12a0	009a1bb0	Wwise::Vector12_EraseByValue	100.0	79
 matched/009a1c00_Wwise_AKPool_DrainFreeList8.cpp	623adc752a1f	009a1c00	Wwise::AKPool_DrainFreeList8	63.3	79
-matched/009a1c50_Wwise_Table_LookupPairByKey.cpp	ddd2a31c050b	009a1c50	Wwise::Table_LookupPairByKey	46.2	88
+matched/009a1c50_Wwise_Table_LookupPairByKey.cpp	ac04b090a241	009a1c50	Wwise::Table_LookupPairByKey	100.0	88
 matched/009a1cb0_Wwise_Audio_CheckWithStruct.cpp	c782a2914d99	009a1cb0	Wwise::Audio_CheckWithStruct	100.0	53
 matched/009a1cf0_Wwise_Sound_RemoveFromHashList.cpp	6ffc7c1dbec6	009a1cf0	Wwise::Sound_RemoveFromHashList	20.1	274
 matched/009a1e10_Wwise_Map_FindKeyOrDefault.cpp	9c8d12f065fb	009a1e10	Wwise::Map_FindKeyOrDefault	100.0	54
