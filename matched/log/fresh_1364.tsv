@@ -1,0 +1,5 @@
+00667e20	21.1	57	45	/O2 /Gy /EHsc /arch:SSE2	improved from 12.3%: BaseObj ctor for a0/b/vt/c50/c54
+00679400	35.9	64	41	/O1 /Gy	improved from 12.3%: __cdecl + /O1 /Gy + volatile cache read
+00a3d2c0	92.3	52	4	/O2 /Gy	improved from 12.3%: exact 52/52B, direct vt store + _ReadWriteBarrier rdtsc (only 2 relocs differ)
+00b48a90	84.5	58	9	/O2 /Gy	improved from 12.3%: exact 58/58B, Base48a90 ctor + member Sub48a90 (no placement new) + init list
+00bcff50	12.3	54	47	/O2 /Gy	unchanged existing partial (x87 st0 arg convention)
