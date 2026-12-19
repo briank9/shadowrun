@@ -1,0 +1,1 @@
+00905630	61.4%	10	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 61.4%; RTM/Ox/fp:fast 61.4%, /O1 23.4%, 1310 compile fail (wchar_t)
