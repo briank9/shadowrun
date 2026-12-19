@@ -1,29 +1,18 @@
-// STATUS: 16.3% differs
-extern float g_f_zero_004026b0;   // 0x00f1b18c
-extern float g_f_one_004026b0;    // 0x00f1b190
-struct Mat4 {
-    float m[16];
-    void SetIdentity();
+// FUNCTION: 004026b0
+// NAME: FUN_004026b0
+// SIZE: 98
+// COMPILER: RTM
+// FLAGS: /O2 /Gy /arch:SSE2
+
+struct Mat4_004026b0 {
+    float m[4][4];
+    Mat4_004026b0& SetIdentity();
 };
 
-// FUNCTION: 004026b0
-void Mat4::SetIdentity() {
-    float zero = g_f_zero_004026b0;
-    float one = g_f_one_004026b0;
-    m[0] = one;
-    m[4] = zero;
-    m[8] = zero;
-    m[12] = zero;
-    m[1] = zero;
-    m[5] = one;
-    m[9] = zero;
-    m[13] = zero;
-    m[2] = zero;
-    m[6] = zero;
-    m[10] = one;
-    m[14] = zero;
-    m[3] = zero;
-    m[7] = zero;
-    m[11] = zero;
-    m[15] = one;
+Mat4_004026b0& Mat4_004026b0::SetIdentity() {
+    m[0][0] = 1.0f; m[0][1] = 0.0f; m[0][2] = 0.0f; m[0][3] = 0.0f;
+    m[1][0] = 0.0f; m[1][1] = 1.0f; m[1][2] = 0.0f; m[1][3] = 0.0f;
+    m[2][0] = 0.0f; m[2][1] = 0.0f; m[2][2] = 1.0f; m[2][3] = 0.0f;
+    m[3][0] = 0.0f; m[3][1] = 0.0f; m[3][2] = 0.0f; m[3][3] = 1.0f;
+    return *this;
 }

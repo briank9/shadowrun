@@ -1,0 +1,5 @@
+00814970	46.5	15	1	/O2 /Gy /arch:SSE2	FUN_00814970 pool alloc + placement new partial (99B)
+00b77908	64.6	25	4	/O1 /Gy /Oy-	Prop_SetFromVariantType5 64.6% (62B): /O1 /Gy /Oy- + hoisted var->val
+0049db30	100.0	20	3	/O2 /Gy	FUN_0049db30 exact match (56B): hoist int v = *p before call
+00775d40	100.0	20	2	/O2 /Gy	FUN_00775d40 exact match (56B): hoist ka/kb inside if (p != end) do-while
+005c23b0	38.7	15	2	/O2 /Gy /arch:SSE2	FUN_005c23b0 ctor partial (75B)

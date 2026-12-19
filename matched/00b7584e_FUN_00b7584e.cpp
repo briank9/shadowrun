@@ -1,27 +1,42 @@
-// STATUS: 1.8% differs
-struct DPItem { int pad; int key; char rest[0x2c]; };
-struct DPNode { char pad0[0x18]; DPItem* items; unsigned count; DPNode* next; };
-
 // FUNCTION: 00b7584e
-long __stdcall FUN_00b7584e(DPNode* n, int key, DPItem** out) {
-    if (out) {
-        *out = 0;
-        if (n) {
-            DPItem* base;
-            unsigned idx;
-            for (; n; n = n->next) {
-                base = n->items;
-                if (base) {
-                    for (idx = 0; idx < n->count; ++idx) {
-                        if (base[idx].key == key) {
-                            *out = &base[idx];
-                            return 0;
-                        }
-                    }
+// NAME: FUN_00b7584e
+// SIZE: 97
+// COMPILER: RTM
+// FLAGS: /O1 /Gy
+
+struct Item_00b7584e {
+    int f0;
+    unsigned int key;
+    char pad[0x2c];
+};
+
+struct Node_00b7584e {
+    char pad_00[0x18];
+    Item_00b7584e* items;
+    unsigned int count;
+    Node_00b7584e* next;
+};
+
+int __stdcall FUN_00b7584e(Node_00b7584e* node, unsigned int key, Item_00b7584e** out) {
+    if (!out) {
+        return (int)0x80070057;
+    }
+    *out = 0;
+    if (!node) {
+        return (int)0x80070057;
+    }
+    while (node) {
+        Item_00b7584e* items = node->items;
+        if (items) {
+            unsigned int n = node->count;
+            for (unsigned int i = 0; i < n; ++i) {
+                if (key == items[i].key) {
+                    *out = &items[i];
+                    return 0;
                 }
             }
-            return 0x80300007;
         }
+        node = node->next;
     }
-    return 0x80070057;
+    return (int)0x80300007;
 }

@@ -1,16 +1,20 @@
-// STATUS: 64.3% hi param loaded into ecx (original compares [esp+0xc] directly, one cmp with jl/jg); lo compare is seta form
+// FUNCTION: 0049db30
+// NAME: FUN_0049db30
+// SIZE: 56
+// COMPILER: RTM
 // FLAGS: /O2 /Gy
-unsigned __int64 w_GetFileAttributesExA(const char* path);
-struct Q { const char* name; };
 
-// FUNCTION: 0049db30 ?Cmp@@YG_NPAUQ@@IH@Z
-bool __stdcall Cmp(Q* q, unsigned lo, int hi)
-{
-    const char* nm = q->name;
-    unsigned __int64 t = w_GetFileAttributesExA(nm);
-    if (t == 0xffffffffffffffffULL) return true;
-    int th = (int)(t >> 32);
-    if (th == hi) { if ((unsigned)t <= lo) return false; return true; }
-    if (th > hi) return true;
-    return false;
+extern __int64 __cdecl GetTime_0048b0e0(int arg);
+
+struct S49db30 {
+    bool Check(int* p, __int64 limit);
+};
+
+bool S49db30::Check(int* p, __int64 limit) {
+    int v = *p;
+    __int64 t = GetTime_0048b0e0(v);
+    if (t == -1) {
+        return true;
+    }
+    return t > limit;
 }

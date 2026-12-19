@@ -1,0 +1,4 @@
+009ac990	100.0	20	2	/O2 /Gy	Wwise::Dispatch_NotifyListeners exact match (88B): COMPILER 1310, cache Listener* l = it->ptr
+00a61570	7.4	20	3	/O2 /Gy	Havok_FUN_00a61570 3 versions tested (54B); best 7.4%
+00735830	100.0	20	2	/O2 /Gy	w_memmove_s exact match (56B): inline Erase(m_first, m_last)
+00b7584e	100.0	20	2	/O1 /Gy	FUN_00b7584e exact match (97B): /O1 /Gy emits inc eax loop
