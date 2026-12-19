@@ -1,0 +1,3 @@
+00a64970	100.0	10	1	/O2 /Gy /GS- /EHs-c-	new file; calcStatistics, (cap&0x80000000)==0
+00a68b20	100.0	10	4	/O2 /Gy /GS- /EHs-c-	new file; hkCdBody parent/motion/key/shape store order
+00abe670	100.0	10	4	/O2 /Gy /GS- /EHs-c-	new file; hkConstraintOwnerBase non-poly + 0x18B virtual + hkBool copy ctor

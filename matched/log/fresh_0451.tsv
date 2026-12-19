@@ -1,0 +1,3 @@
+007c5390	100.0	10	3	/O2 /Gy /EHsc /arch:SSE2	new file; combined if + Handle::Resolve mid-order
+00a4f100	45.8	10	5	/O2 /Gy /GS- /EHs-c-	new file; buf modified directly, goto done_flush
+00ab5130	100.0	10	4	/O2 /Gy /GS- /EHs-c-	new file; hkPoweredChainData dtor, inline ~hkBaseObject, (cap&0x80000000)==0

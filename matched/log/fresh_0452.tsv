@@ -1,0 +1,3 @@
+00bbb720	100.0	10	3	/O2 /Gy /EHsc /arch:SSE2	new file; mid-store handle read in ResolveMid
+004b5090	100.0	10	2	/O2 /Gy /EHsc /arch:SSE2	new file; flipped m_mapSize*4 <= m_offset
+005a2f90	99.4	10	3	/O2 /Gy /EHsc /arch:SSE2	new file; 1-byte jmp target diff at 04a
