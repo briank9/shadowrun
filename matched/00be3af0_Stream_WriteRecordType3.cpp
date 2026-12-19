@@ -1,4 +1,4 @@
-// STATUS: 42.7% Original passes context via ESI and uses caller cleanup, fastcall differs
+// STATUS: MATCH (static __declspec(noinline) register-ABI callee with same-TU caller under /O2 /Gy)
 // FLAGS: /O2 /Gy
 struct Record {
     union { float value; unsigned char type; };
@@ -22,8 +22,9 @@ struct Batch {
 };
 extern void transform(Batch*, Context*, Record**);
 
-// FUNCTION: 00be3af0
-void __fastcall Stream_WriteRecordType3(Command* cmd, Record** cursor, Record* base, Context* context)
+extern "C" {
+// FUNCTION: 00be3af0 _Stream_WriteRecordType3
+static __declspec(noinline) void Stream_WriteRecordType3(Command* cmd, Record** cursor, Context* context, Record* base)
 {
     if (cmd->enabled && cmd->weight != 0.0f) {
         Batch batch;
@@ -39,4 +40,9 @@ void __fastcall Stream_WriteRecordType3(Command* cmd, Record** cursor, Record* b
         rec->type = 3;
         *cursor = rec + 1;
     }
+}
+}
+
+void caller(Command* c, Record** cur, Context* ctx, Record* b) {
+    Stream_WriteRecordType3(c, cur, ctx, b);
 }

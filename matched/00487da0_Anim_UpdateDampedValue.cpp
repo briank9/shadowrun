@@ -1,4 +1,4 @@
-// STATUS: 82.1% Final stores of scaled delta and total are scheduled differently
+// STATUS: MATCH (hoisted local s = g_timeScale and t = total before delta = delta * s; total = t + delta)
 extern double getTime();
 extern void queryFrequency();
 extern double g_timeScale;
@@ -20,8 +20,9 @@ void Timer::update()
     delta = now - last;
     double clamped = clamp(delta, minimum, maximum);
     delta = rate * clamped;
-    double scaled = delta * g_timeScale;
-    total += scaled;
-    delta = scaled;
+    double s = g_timeScale;
+    double t = total;
+    delta = delta * s;
+    total = t + delta;
     last = now;
 }
