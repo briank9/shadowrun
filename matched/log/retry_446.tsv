@@ -1,0 +1,3 @@
+00682830	99.9	5.5	PARTIAL	no_gain	995B; matched/ copy is 5.5% SP1/RTM (99.9% not in matched/)
+009cbf50	99.9	99.9	PARTIAL	no_gain	1648/1648B Wwise Audio_ComputeNearestDistance; g4_17=99.9%; 7 SIB variants <=99.9% ([edx+eax+0x20] vs [eax+edx+0x20])
+00934060	99.7	30.2	PARTIAL	no_gain	1490B; matched/ copy is 30.2% SP1 / 26.5% RTM
