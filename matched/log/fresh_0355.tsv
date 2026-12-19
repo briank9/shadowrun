@@ -1,0 +1,5 @@
+00ae39f0	45.3	1	2	/O2 /Gy /EHsc /MD	partial ObjAE3 ctor
+00b1e5e0	100.0	1	1	/O2 /Gy /EHsc /MD	MATCH hkContinuousSimulation::vf00
+00b53b20	100.0	1	1	/O2 /Gy /EHsc /MD	MATCH hkSerializedDisplayMarkerList dtor
+00b70350	100.0	1	1	/O2 /Gy /EHsc /MD	MATCH hkTyremarksInfo dtor
+00453a70	36.4	1	1	/O2 /Gy /EHsc /MD	partial flag+wcscmp comparator
