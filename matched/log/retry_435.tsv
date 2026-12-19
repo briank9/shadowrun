@@ -1,0 +1,1 @@
+006e3750	57.8%	10	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 57.8%; /Ox 57.8%, RTM 47.6%, /fp:fast 24.5%, 1310 8.7%, /O1 8.0%
