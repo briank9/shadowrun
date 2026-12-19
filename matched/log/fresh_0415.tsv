@@ -1,0 +1,4 @@
+address	name	size	status	pct	file
+00424280	Vignette4::ctor_dtor	151	DIFF	97.4	outbox/g8/matched/00424280_Vignette4__ctor_dtor.cpp
+00424320	Vignette5::ctor_dtor	151	DIFF	97.4	outbox/g8/matched/00424320_Vignette5__ctor_dtor.cpp
+004243c0	Vignette6::ctor_dtor	151	DIFF	97.4	outbox/g8/matched/004243c0_Vignette6__ctor_dtor.cpp
