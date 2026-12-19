@@ -1,0 +1,5 @@
+0065d930	100.0	1	1	/O2 /Gy	MATCH BitReader::Fetch32 69B
+00a731e0	100.0	2	1	/O2 /Gy	MATCH Havok pool factory (b,a,c,d) size 0x40
+00a73c90	100.0	2	1	/O2 /Gy	MATCH hkSymmetricAgentFlipCastCollector deleting dtor
+00a73d20	100.0	2	1	/O2 /Gy	MATCH hkSymmetricAgentFlipBodyCollector deleting dtor
+00a76110	100.0	2	1	/O2 /Gy	MATCH Havok pool factory (b,a,c,d) size 0x20

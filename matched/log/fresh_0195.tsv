@@ -1,0 +1,5 @@
+00a92490	100.0	2	1	/O2 /Gy	MATCH Havok pool factory (b,a,c,d) size 0x38
+00a93920	100.0	2	1	/O2 /Gy	MATCH Havok pool factory (b,a,c,d) size 0x14
+00a970b0	100.0	1	1	/O2 /Gy	MATCH static guard + lazy init + register
+00a97830	100.0	1	1	/O2 /Gy	MATCH static guard + lazy init + register
+00a992c0	100.0	1	1	/O2 /Gy	MATCH static guard + lazy init + register

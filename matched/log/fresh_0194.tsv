@@ -1,0 +1,5 @@
+00a84290	100.0	2	1	/O2 /Gy	MATCH Havok pool factory (b,a,c,d) size 0x18
+00a8a240	100.0	2	1	/O2 /Gy	MATCH Havok pool factory (b,a,c,d) size 0x38
+00a8b490	100.0	2	1	/O2 /Gy	MATCH hkBvTreeAgent ctor hkAabb::setEmpty
+00a8e550	100.0	2	1	/O2 /Gy	MATCH Havok agent derived ctor vftable after setEmpty
+00a8fd30	100.0	2	1	/O2 /Gy	MATCH Havok agent derived ctor vftable after setEmpty
