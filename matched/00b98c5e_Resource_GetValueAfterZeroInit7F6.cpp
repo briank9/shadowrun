@@ -1,4 +1,4 @@
-// STATUS: 34.1% rec3 auto-generated caller draft (XUI helper + Resource_InvokeChainForHandle); caller-specific logic still differs
+// STATUS: MATCH (__thiscall Resource::GetValue + __stdcall helper with _XuiMessageExtra + CheckHR)
 // FLAGS: /O1 /Oy- /GS- /Gy
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
@@ -18,6 +18,7 @@ __declspec(noinline) void XUIMessage::Init(unsigned id)
     cbSize = sizeof(*this);
     dwMessage = id;
 }
+
 static __declspec(noinline) void _XuiMessageExtra(XUIMessage* pMsg, void* pData, unsigned cbData)
 {
     pMsg->pvData = pData;
@@ -25,23 +26,26 @@ static __declspec(noinline) void _XuiMessageExtra(XUIMessage* pMsg, void* pData,
     pMsg->cbData = cbData;
 }
 
-struct XUIData {
-    char pad0[4];
-};
-
-static __declspec(noinline) void __stdcall Rec_InitTag7F6Zeroed(XUIMessage* pMsg, XUIData* pData)
+static __declspec(noinline) void __stdcall Rec_InitTag7F6Zeroed(XUIMessage* pMsg, int* pData)
 {
     pMsg->Init(0x7f6);
     _XuiMessageExtra(pMsg, pData, sizeof(*pData));
 }
 
 int __stdcall Resource_InvokeChainForHandle(int h, XUIMessage* m);
+void __stdcall CheckHR(int hr);
 
-// FUNCTION: 00b98c5e ?Resource_GetValueAfterZeroInit7F6@@YGHH@Z
-int __stdcall Resource_GetValueAfterZeroInit7F6(int hObj)
+struct Resource {
+    int hObj;
+    int GetValue();
+};
+
+// FUNCTION: 00b98c5e ?GetValue@Resource@@QAEHXZ
+int Resource::GetValue()
 {
     XUIMessage msg;
-    XUIData d;
-    Rec_InitTag7F6Zeroed(&msg, &d);
-    return Resource_InvokeChainForHandle(hObj, &msg);
+    int val;
+    Rec_InitTag7F6Zeroed(&msg, &val);
+    CheckHR(Resource_InvokeChainForHandle(hObj, &msg));
+    return val;
 }

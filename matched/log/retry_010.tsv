@@ -1,0 +1,5 @@
+009c5ae0	0.0	37	4	/O2 /Gy	COMPILER 1310/1400 tried; setne al vs xor edx+setne dl and esi copy differ
+009ab240	0.0	39	3	/O2 /Gy	COMPILER 1310 /O1 /O2 /EHsc tried; tail-call vs call+ret 0x14 differs
+00560b80	60.0	40	2	default	ctor init/body tried; prologue mov esi,ecx order still differs
+00b9c226	34.1	41	1	/O1 /Gy	/O1 tried; dead xor esi,esi and edi/esi swap remain
+00804220	77.3	42	1	default	bool+Tn tried; sum in edx vs eax remains

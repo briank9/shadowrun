@@ -1,0 +1,5 @@
+00986000	100.0	42	0	default	already matched
+009a8050	100.0	42	5	/O2 /Gy	MATCH: COMPILER 1310 + #pragma intrinsic(_ReadWriteBarrier) stops epilogue tail-duplication
+0067b740	15.7	43	1	/O1 /Gy	/O1 tried; unrotated top-test loop still differs
+007577b0	100.0	43	0	default	already matched
+008d0630	53.5	43	2	default	bitfield and Tn tried; shr/and/cmp folding remains
