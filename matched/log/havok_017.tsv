@@ -1,0 +1,3 @@
+00ab5eb0	56.2	48	8		best 95.8% with /O2 /Gy /G6 (<= vs <)
+00aba9e0	100.0	55	0		already matched
+00abdbd0	100.0	61	3		matched (for-loop + __thiscall IncrementIfFlagged)
