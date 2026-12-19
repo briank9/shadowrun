@@ -1,4 +1,4 @@
-// STATUS: 47.5% EBP allocation, stats request scheduling and result checks differ.
+// STATUS: 51.0% Moved idCopy = id before spec.SetSkillFields(statsId) to match XUserReadStats arg push order; EBP GP-reg allocation still differs.
 // Local-user property and context sync, followed by the asynchronous skill read.
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
@@ -169,8 +169,8 @@ void Netlib::LocalUser::UpdateTimers()
                          index, now.lo, last.lo);
             }
             last.Assign(now);
-            spec.SetSkillFields(statsId);
             idCopy = id;
+            spec.SetSkillFields(statsId);
             resultSize = 0;
             XUserReadStats(0, 1, &idCopy, 1, &spec, &resultSize, 0, 0);
             Allocator* alloc = g_alloc;
