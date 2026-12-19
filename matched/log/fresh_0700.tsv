@@ -1,0 +1,3 @@
+00b1ca00	9.2	10	2	/O2 /Gy /GS- /EHs-c-	new file; best partial (rtm tested, 9.2%)
+007ad350	4.0	10	1	/O2 /Gy /EHsc /arch:SSE2	new file; best partial (SEH guard + collector)
+00acb520	12.1	10	5	/O2 /Gy /GS- /EHs-c-	new file; 867B vs 876B, align(16) + signed cmp

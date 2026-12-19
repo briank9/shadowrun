@@ -1,0 +1,3 @@
+00a83540	5.4	10	2	/O2 /Gy /GS- /EHs-c- (RTM)	new file; RTM improved 3.1% -> 5.4%
+00b1a8d0	10.5	10	2	/O2 /Gy /GS- /EHs-c-	new file; exact sub esp 0x14
+00a55be0	4.1	10	3	/O2 /Gy /GS- /EHs-c-	new file; align(16) hkVec4 improved 3.8% -> 4.1%
