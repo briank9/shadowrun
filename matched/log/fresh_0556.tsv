@@ -1,0 +1,3 @@
+00aaece0	100.0	3	yes	/O2 /Gy /EHs-c- /GS-	Havok::hk_00aaece0 switch(1..9) 256/256B match
+00b1ad20	19.0	3	yes	/O2 /Gy /EHs-c- /GS-	Havok::hk_00b1ad20 transform loop 273/256B partial
+0061abe0	20.2	4	yes	/O2 /Gy /EHs-c- /GS-	Havok::CollidableModel::vf01 263/257B partial
