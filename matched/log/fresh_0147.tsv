@@ -1,0 +1,5 @@
+006157e0	100.0	1	1	/O2 /Gy	bool flag with if/else branch hoists 1 into ebx
+0066a060	100.0	1	1	/O2 /Gy	1000.0 / (float)freq emits fadd dword constant
+00671b10	100.0	1	1	/O2 /Gy	delete and null two globals
+00a3c370	42.1	1	1	/O2 /Gy	register save scheduling across TlsGetValue
+00a40db0	42.1	1	1	/O2 /Gy	register save scheduling across TlsGetValue

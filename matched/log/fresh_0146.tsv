@@ -1,0 +1,5 @@
+00ab40c0	100.0	1	1	/O2 /Gy	signed short m_referenceCount-- emits add -1
+00ab8c60	100.0	1	1	/O2 /Gy	signed short m_referenceCount-- emits add -1
+00aba490	100.0	1	1	/O2 /Gy	signed short m_referenceCount-- emits add -1
+00abbef0	100.0	1	1	/O2 /Gy	exact field stores
+00610ee0	68.4	1	1	/O2 /Gy	vftable store scheduling diff

@@ -1,0 +1,5 @@
+00a76970	100.0	1	1	/O2 /Gy	hkBaseObject as data member at +0x00; (cap & 0x80000000) == 0 emits js
+00a769b0	100.0	1	1	/O2 /Gy	hkBaseObject as data member at +0x00; (cap & 0x80000000) == 0 emits js
+00a76e00	100.0	1	1	/O2 /Gy	hkBaseObject as data member at +0x00; (cap & 0x80000000) == 0 emits js
+00a92d80	100.0	1	1	/O2 /Gy	virtual calls + scalarDtor(1)
+00aab1a0	100.0	1	1	/O2 /Gy	hkMemory* mem = TlsGetValue before reading m_memSizeAndFlags
