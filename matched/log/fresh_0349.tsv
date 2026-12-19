@@ -1,0 +1,5 @@
+0041a3e0	MATCH	100.0	0041a3e0_FUN_0041a3e0.cpp	fresh_0349	FUN_0041a3e0 matched moving m_54=0 and m_b24=false after new Obj
+00451fe0	MATCH	100.0	00451fe0_CSettings_Control_Xbox_Thumbsticks_vf02.cpp	fresh_0349	CSettings_Control_Xbox_Thumbsticks::vf02 matched
+0089eea0	PARTIAL	65.2	0089eea0_FUN_0089eea0.cpp	fresh_0349	FUN_0089eea0 partial (115/115B exact size, xmm0/xmm1 swap)
+00a4f980	MATCH	100.0	00a4f980_hkBufferedStreamReader_vf00.cpp	fresh_0349	hkBufferedStreamReader::vf00 matched
+00a6a900	PARTIAL	33.0	00a6a900_hkConvexListShape_vf0C.cpp	fresh_0349	hkConvexListShape::vf0C partial (do-while countdown loop)

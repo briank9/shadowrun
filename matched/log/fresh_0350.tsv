@@ -1,0 +1,5 @@
+00a9b410	PARTIAL	0.0	00a9b410_Havok_Serialize_WriteAtomsNode.cpp	fresh_0350	Havok::Serialize_WriteAtomsNode unmatched
+00a9b490	PARTIAL	0.0	00a9b490_Havok_Serialize_WriteAtomsBridge.cpp	fresh_0350	Havok::Serialize_WriteAtomsBridge unmatched
+00a9bcf0	PARTIAL	0.0	00a9bcf0_Havok_Atoms_WriteBridgeAtom.cpp	fresh_0350	Havok::Atoms_WriteBridgeAtom unmatched
+00aa36c0	PARTIAL	2.5	00aa36c0_Havok_FUN_00aa36c0.cpp	fresh_0350	Havok_FUN_00aa36c0 partial
+00abf990	PARTIAL	8.9	00abf990_hkThinBoxMotion_vf04.cpp	fresh_0350	hkThinBoxMotion::vf04 partial
