@@ -1,0 +1,5 @@
+006df1d0	100.0	67	67	/O2 /Gy /EHsc /arch:SSE2	20.7% -> 100.0%: non-polymorphic Mid : Base { P a, b; } puts D vptr after a,b
+0085da90	72.4	29	29	/O2 /Gy /EHsc /arch:SSE2	20.7% -> 72.4%: non-polymorphic SubBase sets a/flag before Sub85 vptr
+00aa5370	20.7	90	90	/O2 /Gy	already 20.7% on main
+00b7e00b	100.0	57	57	/O1 /Gy	20.6% -> 100.0%: /O1 /Gy + struct V returning out rotates regs to match
+004587f0	20.5	78	78	/O2 /Gy	already 20.5% on main
