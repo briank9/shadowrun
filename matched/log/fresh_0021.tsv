@@ -1,0 +1,5 @@
+00b69100	0.0	8	0	-	this-adjust thunk: sub ecx, 0x8; jmp 0xb691e0
+00489250	100.0	9	2	/O2 /Gy /EHsc /arch:SSE2	new file, MATCH (__stdcall RefTable_Release(ptr))
+00631550	100.0	10	1	/O2 /Gy /EHsc /arch:SSE2	new file, MATCH (VS2005 game thunk, not Wwise 1310; g_127a000.Enter())
+00634910	100.0	10	1	/O2 /Gy /EHsc /arch:SSE2	new file, MATCH (VS2005 game thunk, not Wwise 1310; g_10fc8e0.SetListenerData())
+0098875f	0.0	10	0	-	DelayLoad stub: mov eax, 0x198f088; jmp 0x988748
