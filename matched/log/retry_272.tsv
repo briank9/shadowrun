@@ -1,1 +1,1 @@
-006501c0	52.4	52.6	PARTIAL	no_gain	large Netlib ctor_dtor (4053B); SP1 52.4%, RTM 52.6% (+0.2%), def 15.8%
+006501c0	52.4	1	1	default	large 4053B migration state update; default/md 52.4%, o2 15.8%, fp 15.8%; no flag gain
