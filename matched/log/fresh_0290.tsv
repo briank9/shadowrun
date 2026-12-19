@@ -1,0 +1,5 @@
+00629cb0	69.9	1	2	/O2 /Gy /EHsc /MD	partial CharacterPhantomGlue::vf24 (eax/edx swap)
+006e6090	60.0	1	4	/O2 /Gy /EHsc /MD	partial Rand_LaggedFibonacci (volatile g_randTbl)
+006f0a70	100.0	1	2	/O2 /Gy /EHsc /MD	MATCH vector deleting dtor 0x280
+00825030	100.0	1	2	/O2 /Gy /EHsc /MD /GS	MATCH sr::Action_Threat ctor
+008c4310	100.0	1	1	/O2 /Gy /EHsc /MD /GS	MATCH WeaponAnimStateEngine::vf12
