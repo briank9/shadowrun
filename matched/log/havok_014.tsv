@@ -1,0 +1,3 @@
+00a9fce0	100.0	64	0		already matched
+00aa00e0	100.0	60	6		matched (count & 0x80000000 check + cap local)
+00aa0ba0	20.4	54	0		skipped LTCG custom reg ABI
