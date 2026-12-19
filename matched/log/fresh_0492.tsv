@@ -1,0 +1,3 @@
+00aa1c90	0.0	10	0	default	SKIPPED; Havok helper not attempted this pass
+00b43be0	95.9	60	1	/O2 /Gy	PARTIAL; hkRagdollInstance dtor, 194/194B reloc-only diffs (100% instruction-identical)
+006285a0	0.0	10	0	default	SKIPPED; Havok ctor with 30+ field stores not attempted this pass
