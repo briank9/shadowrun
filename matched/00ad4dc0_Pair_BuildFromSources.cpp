@@ -1,47 +1,56 @@
-// STATUS: 16.2% partial
-struct Pose { float v[16]; };
-void Pose_Interp(const void* in, float t, Pose* out);
-struct Two { int a, b; };
-struct Body { Two hdr; char* m8; };
-struct Ctl { char pad_0[0x20]; float t; };
-struct Src { Body* a; Body* b; Ctl* c; int d; };
-struct Half { Two hdr; Pose* pose; Body* body; };
-struct Buf {
-  Half h0;
-  Half h1;
-  Pose p0;
-  Pose p1;
+// STATUS: 61.9% partial (reconstructed real body: offsets +0x30..+0x58, kind==0x16 branch)
+// FLAGS: /O2 /Gy /EHsc
+struct Body {
+    char pad0[0x64];
+    unsigned int off64;
+    char pad68[0xb0 - 0x68];
+    char offB0;
 };
-struct Link { void Set(Pose* a, Pose* b); };
-struct Out { Half* h0; Half* h1; Ctl* c; int d; Link link; };
-inline void* operator new(unsigned int, void* p) { return p; }
-
+struct Node {
+    unsigned short kind;
+};
+struct Src {
+    int f0;
+    Body* b1;
+    Body* b2;
+    Node* node;
+    unsigned short f10;
+    char pad12[0x1c - 0x12];
+    int f1c;
+};
+struct Out {
+    char pad0[0x30];
+    unsigned int f30;
+    unsigned int f34;
+    void* f38;
+    void* f3c;
+    char pad40[0x48 - 0x40];
+    int f48;
+    int f4c;
+    unsigned int f50;
+    unsigned int f54;
+    int f58;
+};
+extern "C" void __cdecl Tail_bf06c0(Node* n, Out* o, unsigned char flag);
+extern "C" void __cdecl Call_be6010(Node* n, unsigned int k, Out* o, int a4);
 // FUNCTION: 00ad4dc0
-static __declspec(noinline) void Build(Out* out, Src* src, Buf* buf)
-{
-  Pose* p0 = &buf->p0;
-  Pose_Interp(src->a->m8 + 0x40, src->c->t, p0);
-  Pose* p1 = &buf->p1;
-  Pose_Interp(src->b->m8 + 0x40, src->c->t, p1);
-  out->h0 = &buf->h0;
-  Half* h1 = &buf->h1;
-  out->h1 = h1;
-  out->d = src->d;
-  out->c = src->c;
-  { Body* sa = src->a; int hb = sa->hdr.b; int ha = sa->hdr.a; buf->h0.hdr.a = ha; buf->h0.hdr.b = hb; }
-  buf->h0.body = src->a;
-  buf->h0.pose = p0;
-  if (h1) {
-    h1->body = src->b;
-    h1->pose = p1;
-  }
-  out->link.Set(p0, p1);
-}
-
-int g_flag;
-void Caller(Src* s, int x)
-{
-  Buf b; Out o;
-  if (g_flag) Build(&o, s, &b);
-  if (x) Build(&o, s, &b);
+void __cdecl Havok_FUN_00ad4dc0(Src* src, Out* out, int base, int a4) {
+    Body* b1 = src->b1;
+    Body* b2 = src->b2;
+    out->f30 = b1->off64 + base;
+    out->f34 = b2->off64 + base;
+    out->f38 = &b1->offB0;
+    out->f3c = &b2->offB0;
+    out->f48 = src->f0;
+    out->f4c = src->f1c;
+    out->f50 = (unsigned short)(b1->off64 >> 7);
+    out->f54 = (unsigned short)(b2->off64 >> 7);
+    out->f58 = src->f1c;
+    unsigned short k = src->f10;
+    Node* n = src->node;
+    if (n->kind == 0x16) {
+        Tail_bf06c0(n, out, 1);
+    } else {
+        Call_be6010(n, k, out, a4);
+    }
 }

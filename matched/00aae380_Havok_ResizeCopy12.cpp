@@ -1,22 +1,13 @@
-// STATUS: 25.2% partial
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
-// Vec_ResizeCopy12: hkArray<12-byte>::operator= (Havok hkArray.inl), memory class 0x15 (HK_MEMORY_CLASS_ARRAY).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
+extern unsigned long g_hkThreadMemoryTls;
 struct hkThreadMemory {
   void* allocateChunk(int nbytes, int cls);
   void deallocateChunk(void* p, int nbytes, int cls);
   static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
 };
-template <typename T> inline T* hkAllocateChunk(int n, int cls) {
-  hkThreadMemory& mem = hkThreadMemory::getInstance();
-  return (T*)mem.allocateChunk(n * sizeof(T), cls);
-}
-template <typename T> inline void hkDeallocateChunk(T* p, int n, int cls) {
-  hkThreadMemory& mem = hkThreadMemory::getInstance();
-  mem.deallocateChunk(p, n * sizeof(T), cls);
-}
-struct E12 { int a, b, c; };
+struct E16 { int a, b, c, d; };
 template <typename T> __forceinline void hkArrayCopy(T* dst, const T* src, int n) {
   for (int i = 0; i < n; ++i) dst[i] = src[i];
 }
@@ -35,7 +26,6 @@ template <typename T> struct hkArray {
     }
   }
 };
-
 template <typename T> hkArray<T>& hkArray<T>::operator=(const hkArray<T>& a) {
   if (getCapacity() < a.m_size) {
     releaseMemory();
@@ -47,6 +37,5 @@ template <typename T> hkArray<T>& hkArray<T>::operator=(const hkArray<T>& a) {
   hkArrayCopy(m_data, a.m_data, m_size);
   return *this;
 }
-
-// FUNCTION: 00aae380 ??4?$hkArray@UE12@@@@QAEAAU0@ABU0@@Z
-template hkArray<E12>& hkArray<E12>::operator=(const hkArray<E12>& a);
+// FUNCTION: 00aae380
+template hkArray<E16>& hkArray<E16>::operator=(const hkArray<E16>& a);
