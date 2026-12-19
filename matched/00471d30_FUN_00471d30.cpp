@@ -1,4 +1,4 @@
-// STATUS: 41.2% (block layout: cl gives a bool temp + xor where the original has two early returns)
+// STATUS: MATCH (return (flag && first) ? true : false;)
 // Bool: flag byte at +0x54 set and pointer at +0 non-null.
 struct S {
     void* first;
@@ -10,6 +10,5 @@ struct S {
 // FUNCTION: 00471d30
 bool S::Ready() const
 {
-    if (!flag) return false;
-    return first != 0;
+    return (flag && first) ? true : false;
 }

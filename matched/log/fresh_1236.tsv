@@ -1,0 +1,3 @@
+00489c90	37.2	37.2	unchanged	skipped after inspecting: 347B EH ctor with 0 in edi vs ebx
+00815a80	37.1	88.6	partial	Sub::Sub(p):Base(p) with f2c=g_f1, f40=0, f44=0, f50=g_f2, f24=1, f34=1 (70B/70B)
+00ba90f7	37.1	37.1	unchanged	4 volatile/O1 variants tested <= 23.2% vs baseline 37.1%
