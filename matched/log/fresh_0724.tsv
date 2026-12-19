@@ -1,0 +1,3 @@
+00b2d840	11.4	partial	hkBaseObject::ctor_dtor x87 Havok partial
+00ab97c0	16.5	partial	hkLinearParametricCurve::vf04 x87 Havok partial
+00a3c550	4.6	partial	hkWaveletSkeletalAnimation::ctor_dtor x87 Havok partial
