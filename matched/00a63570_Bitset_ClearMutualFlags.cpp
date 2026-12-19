@@ -6,6 +6,7 @@ struct Bitset {
 };
 
 // FUNCTION: 00a63570
+// FLAGS: /O2 /Gy /EHsc
 void Bitset::ClearMutualFlags(unsigned a, unsigned b) {
   int i = 0;
   unsigned* p = (unsigned*)((char*)this + 0x34);
