@@ -1,0 +1,3 @@
+009d1a60	PARTIAL	18.4%	009d1a60_Wwise_Audio_InitFormatDescriptor.cpp NOFILE->18.4% (3 variants tested: 10.4%, 3.2%, 18.4%)
+009da950	PARTIAL	12.3%	009da950_Wwise_Callback_RunAndNotify.cpp NOFILE->12.3% (3 variants tested: 9.7%, 8.4%, 12.3%)
+009ac850	PARTIAL	21.2%	009ac850_Wwise_Obj_DispatchChildEvents.cpp NOFILE->21.2% (3 variants tested: 21.2%, 15.0%, 16.2%)
