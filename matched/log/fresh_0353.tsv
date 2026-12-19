@@ -1,0 +1,5 @@
+006e70c0	3.3	1	1	/O2 /Gy /arch:SSE2	SSE2 double-promoted float clamp/lerp; original uses custom LTCG xmm0/xmm1 register arg convention
+00704530	88.9	3	1	/O2 /Gy /arch:SSE2	Lookup with outId fallback to m_arr[idx] and global manager; 117/117 bytes, esi/edi swap
+008e2680	5.4	1	1	/O2 /Gy /arch:SSE2	Weighted list count loop calling Sub_8df290
+00a4ad20	100.0	3	1	/O2 /Gy	Havok buffer resize with TLS deallocateChunk/allocateChunk(newSize, 0x19) and Free fallback
+00a67220	96.6	3	1	/O2 /Gy (RTM)	x87 Vec4::normalize3 storing sqrt in float len local before 1.0f/len; 117/117 bytes, 1 fmulp/fld order diff

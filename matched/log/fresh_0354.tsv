@@ -1,0 +1,5 @@
+00a86380	17.9	2	1	/O2 /Gy (RTM)	Havok struct copy ctor copying 8 floats and 10 ints; 115/117 bytes, original emits add ecx, 0x40
+00a887d0	74.4	4	1	/O2 /Gy (RTM)	hkCollisionDispatcher child-shape wrapper with align(16) hkTransform; 117/117 bytes, store schedule diff
+00a975e0	100.0	1	1	/O2 /Gy	Havok versioning helper zeroing int fields via Accessor (00aa0480 sister)
+00a97660	100.0	1	1	/O2 /Gy	Havok versioning helper zeroing int fields via Accessor (00aa0480 sister)
+00aaded0	100.0	2	1	/O2 /Gy	hkSimpleShapePhantom::vf0B force-inlined hkArray::clearAndDeallocate plus tail-call updateShape
