@@ -1,0 +1,3 @@
+007dfa10	86.0	94.0	improved	codegen	v1_swap_f8_f104: swapping {float& q = f8; q = 1.0f;} before f104 fixes xmm0/xmm1 constant loads (86.0% -> 94.0%)
+00818da0	79.4	100.0	match	codegen	v7_helper: moving body under if (field_28) into __forceinline bool DoUpdate() places push ebp/push esi after early guard
+0055ddc0	81.1	81.1	stuck	shape	4 variants (default flags, non-const iter, Find helper, need first) <= 81.1%

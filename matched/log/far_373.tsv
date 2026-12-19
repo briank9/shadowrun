@@ -1,0 +1,3 @@
+006fa680	5.9	5.9	stuck	calls	CALLS ours 3 vs 2, not explored further
+007c82c0	88.8	92.5	improved	codegen	v12_v3_type_after_cast: allocating UserIdentifier before CastUserToGameUser and assigning u->type after cast (88.8% -> 92.5%)
+0066d180	14.4	14.4	stuck	shape	SHAPE +8 bytes, not explored further
