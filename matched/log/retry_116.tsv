@@ -1,0 +1,3 @@
+00aef690	0.0	0	no	-	deferred Havok
+005559d0	100.0	90	yes	/O2 /arch:SSE2	MATCH 292/292B: extern const float globals cast to double + math.h tan intrinsic
+009db3e0	23.5	90	yes	1310 /O2 /Gy	partial 265B vs 293B: unsigned __int64 cast and LeaveCriticalSection diff
