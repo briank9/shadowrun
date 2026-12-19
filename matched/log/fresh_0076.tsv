@@ -1,0 +1,5 @@
+00acb3f0	0.0	100.0	new_match	Havok virtual contact mgr wrapper, matched 34/34B
+00ae8860	0.0	100.0	new_match	Aligned stack-frame Havok wrapper, matched 34/34B with /GS-
+00b4cb10	0.0	100.0	new_match	Havok packfile writer virtual method, matched 34/34B
+00446e30	0.0	25.7	partial	Copy-ctor by-value Arg; missing push ecx / mov [esp+0x30], esp / pop ecx
+00483540	0.0	25.7	partial	Copy-ctor by-value 0x10B Arg; missing push ecx / mov [esp+N], esp / pop ecx
