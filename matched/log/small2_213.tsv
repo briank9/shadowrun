@@ -1,0 +1,20 @@
+0050a350	100.0	57	0		already matched
+00529e50	100.0	57	0		already matched
+00532730	100.0	57	0		already matched
+0053d010	100.0	57	0		already matched
+00545910	100.0	57	0		already matched
+00584a70	100.0	57	0		already matched
+00584b80	100.0	57	0		already matched
+005863f0	100.0	57	0		already matched
+00592ba0	100.0	57	0		already matched
+00598ba0	100.0	57	0		already matched
+005bdd10	100.0	57	0		already matched
+005c0f70	100.0	57	0		already matched
+005f76e0	63.2	57	0		skipped: bits regalloc diff
+0061b230	100.0	57	0		already matched
+00640c70	100.0	57	0		already matched
+00657a80	100.0	57	0		already matched
+00659d30	100.0	57	0		already matched
+0066a020	100.0	57	3	/O2 /Gy	matched with 1000.0 / (float)v under /O2 /Gy
+00671bd0	5.3	57	0		skipped: x87 fnstcw/fldcw control word save/restore
+00672960	100.0	57	0		already matched
