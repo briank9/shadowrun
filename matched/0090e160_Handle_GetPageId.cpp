@@ -1,19 +1,26 @@
-// STATUS: MATCH
-extern char g_table[];
-
-struct Obj {
-  char pad_0[0xc];
-  unsigned char flag;
-  char pad_d[0xb0 - 0xd];
-  int i0;
-  int i1;
-  int GetPageId();
-};
-
 // FUNCTION: 0090e160
-int Obj::GetPageId() {
-  if (flag == 0) return -1;
-  if (i1 == -1) return -1;
-  char* base = *(char**)(g_table + i0 * 48);
-  return *(int*)(base + i1 * 48 + 0x20);
+struct Entry {
+    unsigned char pad[0x20];
+    int val;
+    unsigned char pad2[0xc];
+};
+struct Page {
+    int pad0;
+    Entry* items;
+    unsigned char pad1[0x28];
+};
+Page g_pages[16];
+struct Obj {
+    unsigned char pad0[0xc];
+    unsigned char active;
+    unsigned char pad1[0xa3];
+    int pageIdx;
+    int itemIdx;
+    int GetVal();
+};
+int Obj::GetVal() {
+    if (!active) return -1;
+    int idx = itemIdx;
+    if (idx == -1) return -1;
+    return g_pages[pageIdx].items[idx].val;
 }

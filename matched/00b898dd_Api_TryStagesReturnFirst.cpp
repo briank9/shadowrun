@@ -1,17 +1,13 @@
-// STATUS: MATCH
-// FLAGS: /O1 /Oy- /Gy
-int __stdcall Resource_InvokeChainWithValue(int a, int b);
-int __stdcall Range_ContainsIndex(int a, int b);
-int __stdcall Resource_InvokeChainWithMsgObj(int a, int b);
-
 // FUNCTION: 00b898dd
-int __stdcall Api_TryStagesReturnFirst(int a, int b)
-{
-    int r = Resource_InvokeChainWithValue(a, b);
-    if (r >= 0) {
-        if (Range_ContainsIndex(a, b) == 0)
-            return Resource_InvokeChainWithMsgObj(a, b);
-        return r;
+// FLAGS: /O1 /Gy /Oy- /GS-
+extern int __stdcall Stage1(void* a, void* b);
+extern int __stdcall Stage2(void* a, void* b);
+extern int __stdcall Stage3(void* a, void* b);
+int __stdcall TryStages(void* a, void* b) {
+    int hr = Stage1(a, b);
+    if (hr < 0) return hr;
+    if (Stage2(a, b) == 0) {
+        return Stage3(a, b);
     }
-    return r;
+    return hr;
 }

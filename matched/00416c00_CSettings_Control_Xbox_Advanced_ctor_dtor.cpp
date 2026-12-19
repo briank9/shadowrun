@@ -1,27 +1,21 @@
-// STATUS: MATCH
-// FLAGS: /O2 /Gy
-extern char CSettingsXboxAdvanced_vftable[];
-extern int g_csettingsDirty;
-extern int g_csettingsTag;
-void __stdcall Mem_FreeOrRelease(void* p, int tag);
-
-struct VecMembers {
-    void ClearVectorMembers();
-};
-
-struct CSettingsXboxAdvanced {
-    void* vf0;
-    char pad_4[0x68];
-    VecMembers vm_6c;
-};
-
 // FUNCTION: 00416c00
-int __stdcall CSettings_Control_Xbox_Advanced_ctor_dtor(CSettingsXboxAdvanced* p) {
-    if (p != 0) {
-        p->vf0 = (void*)CSettingsXboxAdvanced_vftable;
-        g_csettingsDirty = 0;
-        p->vm_6c.ClearVectorMembers();
-        Mem_FreeOrRelease(p, g_csettingsTag);
+extern void __stdcall FreeMem(void* p, void* alloc);
+void* g_alloc;
+void* g_inst;
+struct Sub {
+    void Cleanup();
+};
+struct CSettings_Control_Xbox_Advanced {
+    virtual void v0();
+    unsigned char pad[0x68];
+    Sub sub;
+    __forceinline ~CSettings_Control_Xbox_Advanced() {
+        g_inst = 0;
+        sub.Cleanup();
     }
+    void operator delete(void* p) { FreeMem(p, g_alloc); }
+};
+int __stdcall DestroyCtrl(CSettings_Control_Xbox_Advanced* p) {
+    delete p;
     return 0;
 }

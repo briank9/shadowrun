@@ -1,22 +1,12 @@
-// STATUS: MATCH
-// FLAGS: /O1 /Oy- /Gy
-struct Triple {
-    int f0;
-    int f4;
-    int f8;
-    void ReleaseAndClear3();
-};
-
-int __stdcall ModuleArray_InsertAt(Triple* p, int a, int b);
-
 // FUNCTION: 00b96062
-int __stdcall Wrap_CallWithLocalPair(int a, int b)
-{
-    Triple t;
-    t.f0 = 0;
-    t.f4 = 0;
-    t.f8 = 0;
-    int r = ModuleArray_InsertAt(&t, a, b);
-    t.ReleaseAndClear3();
-    return r;
+// FLAGS: /O1 /Gy /Oy- /GS-
+struct Local {
+    int a, b, c;
+    __forceinline Local() : a(0), b(0), c(0) {}
+    ~Local();
+};
+extern int __stdcall Inner(Local* l, void* a, void* b);
+int __stdcall WrapLocalPair(void* a, void* b) {
+    Local l;
+    return Inner(&l, a, b);
 }
