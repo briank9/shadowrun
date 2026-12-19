@@ -1,0 +1,1 @@
+0090f600	53.1	5348	1	/O2 /Gy	improved partial (49.8%->53.1%): flattened Layout struct locals into points/drawScale/ratio (5423/5348B; layers 0x48->0x40 vs 0x3c)
