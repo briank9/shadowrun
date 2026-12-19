@@ -1,4 +1,4 @@
-// STATUS: 72.2% 2871 vs 2874 bytes. The cursor store and placement of the skip and debug branches differ.
+// STATUS: 72.6% (nested debug>=2/debug>=3 guard; 2871/2874B)
 struct LogObj {
     char pad0[9];
     char f9, fa, fb;
@@ -217,17 +217,19 @@ void Packet::ReadWithBitset(Stream* stream, Context* context)
                     }
                 }
             }
-            if (context->debug >= 3) {
-                Byte check = 0;
-                stream->ReadByte(&check, 8);
-                if (check != index) PARAGRAPH_ERROR()
-                Byte magic = 0;
-                stream->ReadByte(&magic, 8);
-                if (magic != 0xc3) PARAGRAPH_ERROR()
-            } else if (context->debug >= 2) {
-                Byte magic = 0;
-                stream->ReadByte(&magic, 4);
-                if (magic != 9) PARAGRAPH_ERROR()
+            if (context->debug >= 2) {
+                if (context->debug >= 3) {
+                    Byte check = 0;
+                    stream->ReadByte(&check, 8);
+                    if (check != index) PARAGRAPH_ERROR()
+                    Byte magic = 0;
+                    stream->ReadByte(&magic, 8);
+                    if (magic != 0xc3) PARAGRAPH_ERROR()
+                } else {
+                    Byte magic = 0;
+                    stream->ReadByte(&magic, 4);
+                    if (magic != 9) PARAGRAPH_ERROR()
+                }
             }
             lastSlot = slot;
             lastIndex = index;
