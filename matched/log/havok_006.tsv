@@ -1,0 +1,3 @@
+00a4e100	0.0	10	0	-	skipped: MSVCR80.DLL::memmove import thunk
+00a502d0	100.0	120	2	default	improved from 21.3%: one result var r=0 + break/return r keeps 0 in esi
+00a51480	100.0	120	2	default	improved from 75.0%: returns int (BOOL), not bool

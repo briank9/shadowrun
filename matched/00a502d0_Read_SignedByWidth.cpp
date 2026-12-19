@@ -1,18 +1,18 @@
-// STATUS: 21.3% original keeps a zero in esi across the call (push esi; xor esi,esi before the call); ours rematerializes it
+// STATUS: MATCH
 int Type_ComputeElementSize();
 
 // FUNCTION: 00a502d0
 int __stdcall Read_SignedByWidth(int* p) {
     int r = 0;
-    int w = Type_ComputeElementSize();
-    switch (w) {
+    switch (Type_ComputeElementSize()) {
     case 1:
-        return (int)*(signed char*)p;
+        r = (int)*(signed char*)p;
+        break;
     case 2:
-        return (int)*(short*)p;
+        r = (int)*(short*)p;
+        break;
     case 4:
-        return *p;
-    default:
+        r = *p;
         break;
     }
     return r;
