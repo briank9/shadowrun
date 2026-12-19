@@ -1,9 +1,10 @@
-// STATUS: 97.9% Both 574 bytes. Only the second 3x3 block has a different x87 multiply order on its y and z rows
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // Havok hkMatrix6 times hkVector8, using four 3x3 blocks.
 struct hkMatrix3;
 struct __declspec(align(16)) hkVector4 {
     float v[4];
+    const float& operator()(int i) const { return v[i]; }
     __forceinline void setRotatedDir(const hkMatrix3& m, const hkVector4& a);
     __forceinline void add4(const hkVector4& a) {
         float* p = v;
@@ -20,9 +21,9 @@ struct hkVector8 { hkVector4 m_lin, m_ang; };
 
 __forceinline void hkVector4::setRotatedDir(const hkMatrix3& m, const hkVector4& a)
 {
-    const float x = a.v[0];
-    const float y = a.v[1];
-    const float z = a.v[2];
+    const float x = a(0);
+    const float y = a(1);
+    const float z = a(2);
     v[0] = m.m_col0.v[0]*x + m.m_col1.v[0]*y + m.m_col2.v[0]*z;
     v[1] = m.m_col0.v[1]*x + m.m_col1.v[1]*y + m.m_col2.v[1]*z;
     v[2] = m.m_col0.v[2]*x + m.m_col1.v[2]*y + m.m_col2.v[2]*z;

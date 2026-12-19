@@ -1,4 +1,4 @@
-// STATUS: 95.7% identity joins J_ on: accumulated; left: 02f fld dword ptr [edx + 0x10] | d5f fld dword ptr [eax + 0x10]
+// STATUS: 96.3% J_ on accumulated + ref-form w store in setSub4; left: x87 commutative operand order at lb.x mul, vA.y, wA.z, wB.x, wB.y adds
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) V4 {
     float x, y, z, w;
@@ -9,7 +9,7 @@ struct __declspec(align(16)) V4 {
         x = a.x * s; y = a.y * s; z = a.z * s; w = a.w * s;
     }
     __forceinline void setSub4(const V4& a, const V4& b) {
-        x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w;
+        x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; { float& q = w; q = a.w - b.w; }
     }
     __forceinline void mul3(const V4& a) { x *= a.x; y *= a.y; z *= a.z; }
     __forceinline void add3(const V4& a) { x += a.x; y += a.y; z += a.z; }

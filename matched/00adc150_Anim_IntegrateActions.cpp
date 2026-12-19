@@ -1,4 +1,4 @@
-// STATUS: 97.9% Only stack slot assignments differ for timer samples, the entity list and temporary pointers.
+// STATUS: 98.1% only stack slots differ: timer stamps, entity list, MonitorStream spills (orig packs one slot fewer); build-path "lt" marker uses its own stamp inside setTime()
 // FLAGS: /O2 /Gy /EHsc
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
@@ -8,6 +8,7 @@ extern unsigned long g_tlsMonitorStream;
 struct TimerCommand {
     const char* name;
     unsigned time;
+    __forceinline void setTime() { volatile unsigned lo; _ReadWriteBarrier(); lo = (unsigned)__rdtsc(); _ReadWriteBarrier(); time = lo; }
     __forceinline void setTime(volatile unsigned& lo) {
         _ReadWriteBarrier();
         lo = (unsigned)__rdtsc();
@@ -49,6 +50,16 @@ __forceinline void TimerMarker(const char* n, volatile unsigned& lo) {
     }
 }
 
+__forceinline void TimerBeginList(const char* n, const char* n2) {
+    MonitorStream& s = MonitorStream::getInstance();
+    TimerCommand2* h = (TimerCommand2*)s.cur;
+    if (h < (TimerCommand2*)s.end) { h->name = n; h->name2 = n2; h->setTime(); s.cur = (char*)(h + 1); }
+}
+__forceinline void TimerMarker(const char* n) {
+    MonitorStream& s = MonitorStream::getInstance();
+    TimerCommand1* h = (TimerCommand1*)s.cur;
+    if (h < (TimerCommand1*)s.end) { h->name = n; h->setTime(); s.cur = (char*)(h + 1); }
+}
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
 
 struct FreeElem { FreeElem* next; };
@@ -260,7 +271,7 @@ int Anim_IntegrateActions(Context* ctx, JobQueue* queue, Job* job)
             Tasks tasks;
             TaskList list;
             BuildTasks(island, step.solver.deactivation, header, &tasks, &list);
-            TimerMarker("lt", stamp);
+            TimerMarker("lt");
             header->tasks = tasks;
             header->list = list;
             Job next;

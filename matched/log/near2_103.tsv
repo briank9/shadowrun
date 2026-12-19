@@ -1,0 +1,3 @@
+00a43420	100.0	1500	24	/O2 /Gy	improved from 95.9%: MATCH via knobs J_(i) in q2minus1 loop + J_(dot3) then sink: no-code self-assign v[0] = v[0]; after setAdd4(ret, ret) in setRotatedDir
+00ace3d0	95.9	1400	14	default	unchanged: ~400 variants (named idx int/u16/before ref, param order, Havok removeIslandFromList(islands, island) shape, volatile idx, Tn on ptr/world/island, 175 knobs); named idx hoists the load but spills/changes regs (62-66%)
+00c08d30	96.3	900	21	/O2 /Gy	improved from 95.7%: knobs pin ref-form w store in setSub4; 231 sink variants (leaf forms, self-assigns, dead Pad blocks, swapped add forms) for the 5 x87 commutative sites did nothing

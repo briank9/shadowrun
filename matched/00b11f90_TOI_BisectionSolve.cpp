@@ -1,14 +1,17 @@
-// STATUS: 97.9% only the x term of the plane dot product: orig fld q.x; fmul plane.x (ours fld plane.x; fmul q.x); term order/refs/inline dot3 tried
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 #include <math.h>
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline hkReal dot4xyz1(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z + w; }
 };
 struct Sample {
     int pad[0x30];
     hkVector4 plane;
     hkVector4 point;
+    hkVector4 extra[3];
 };
 struct DistInfo { hkReal target; hkReal pad[3]; hkReal tolerance; };
 struct ToiResult { hkReal toi; hkReal pad[3]; hkVector4 point; };
@@ -31,11 +34,8 @@ hkReal TOI_BisectionSolve(const void* motion, const DistInfo* info, const hkVect
         t = (1.0f - t) * t0 + t1 * t;
         Sample s;
         FUN_00b11a30(motion, t, &s);
-        hkVector4 q;
-        q.x = p->x - s.point.x;
-        q.y = p->y - s.point.y;
-        q.z = p->z - s.point.z;
-        hkReal dist = s.plane.x * q.x + s.plane.y * q.y + s.plane.z * q.z + s.plane.w;
+        hkVector4 q; q.setSub4(*p, s.point);
+        hkReal dist = s.plane.dot4xyz1(q);
         if (fabsf(dist - info->target) < thr) break;
         if (info->target > dist) {
             t1 = t;
