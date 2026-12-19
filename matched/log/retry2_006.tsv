@@ -1,0 +1,6 @@
+address	name	size	status	pct	file
+009c3d80	Wwise::Rand_CallVf8cWithJitter	115	DIFF	18.3	outbox/g8/matched/009c3d80_Wwise__Rand_CallVf8cWithJitter.cpp
+009d0520	Wwise::Decoder_SetupCallbacks	115	MATCH	100.0	outbox/g8/matched/009d0520_Wwise__Decoder_SetupCallbacks.cpp
+0098edf0	Wwise::Event_QueueAndSignal	117	DIFF	55.5	outbox/g8/matched/0098edf0_Wwise__Event_QueueAndSignal.cpp
+0098ee70	Wwise::Msg_PostEventToQueue	117	DIFF	55.5	outbox/g8/matched/0098ee70_Wwise__Msg_PostEventToQueue.cpp
+009bf7b0	Wwise::Stream_AdvanceCursorWrap	117	SKIP	0.0	
