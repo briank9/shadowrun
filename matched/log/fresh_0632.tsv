@@ -1,0 +1,3 @@
+00ab3270	0.0	5	no		skipped (not drafted in batch cycle)
+005a3200	17.2	20	yes	/O2 /Ob2 /Oi /Ot /Oy /arch:SSE2	partial Vec3_AverageOfList (movss vs movq)
+005c2600	2.1	15	yes	/O2 /Ob2 /Oi /Ot /Oy	partial Sort_QuickPartition (stack push ecx shift)
