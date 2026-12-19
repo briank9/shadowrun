@@ -1,0 +1,5 @@
+0084f8b0	100.0	1	1	default	matched
+00853cf0	100.0	1	1	default	matched
+00884a20	100.0	1	1	/O2 /Gy	matched: x87 float copy + stdcall helper
+00a5e940	100.0	2	2	/O2 /Gy	matched: 5-vptr MI dtor tail-jmp (int pad in hkBaseObject)
+00a636d0	100.0	2	2	/O2 /Gy	matched: 5-vptr MI dtor tail-jmp (int pad in hkBaseObject)
