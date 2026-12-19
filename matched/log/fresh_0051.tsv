@@ -1,0 +1,5 @@
+00b4bd70	100.0	2	1	/O2 /Gy	MATCH hkBool forwarder
+00b686b0	100.0	2	1	/O2 /Gy	MATCH hkRejectRayChassisListener::vf00
+00b9b840	2.6	2	1	/O2 /Gy	partial: register ABI (edx in, eax out)
+00615820	100.0	2	1	/O2 /Gy	MATCH RigidBodyGlue::vf1F
+00a613f0	8.3	4	3	/O2 /Gy	partial: word byte-swap via stack union

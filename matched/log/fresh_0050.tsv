@@ -1,0 +1,5 @@
+00ab8eb0	100.0	2	1	/O2 /Gy	MATCH hkBool forwarder
+00abf2e0	100.0	2	1	/O2 /Gy	MATCH hkBool forwarder
+00ad1fe0	100.0	5	3	/O2 /Gy	MATCH hoist inner only (52.0%->100.0%)
+00b39900	100.0	4	2	/O2 /Gy	MATCH hkReferencedObject base ctor (45.5%->100.0%)
+00b4bd30	100.0	2	1	/O2 /Gy	MATCH hkBool forwarder

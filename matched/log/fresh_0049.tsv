@@ -1,0 +1,5 @@
+00c215a0	100.0	2	1	/O2 /Gy	MATCH hkUnaryAction::vf05
+00616c50	53.8	6	4	/O2 /Gy	partial: xor ecx; sete cl; mov al, cl vs sete al
+00a4fdb0	100.0	2	1	/O2 /Gy	MATCH hkBool forwarder
+00a4fe20	100.0	2	1	/O2 /Gy	MATCH hkBool forwarder
+00a50cb0	100.0	2	1	/O2 /Gy	MATCH hkBool forwarder
