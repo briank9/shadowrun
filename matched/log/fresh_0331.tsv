@@ -1,0 +1,6 @@
+address	name	size	status	score	file	notes
+00b7e65b	FUN_00b7e65b	104	MATCH	100.0%	00b7e65b_FUN_00b7e65b.cpp	/O1 /Gy emits rep movsd of 6 dwords
+004c0130	Vec4_UnpackSnorm16	105	SKIP	11.4%		align(16) prologue vs direct store scheduling
+00596a80	FUN_00596a80	105	SKIP	5.7%		vector deleting dtor; inline vs out-of-line dtor diff
+0083bdd0	FUN_0083bdd0	105	SKIP	0.0%		unidentified helper call at 00bc21c0 and globals
+00980b10	Vec_ShortToFloatNormalize	105	SKIP	11.4%		identical to 004c0130
