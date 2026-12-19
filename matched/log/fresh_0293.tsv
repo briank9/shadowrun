@@ -1,0 +1,5 @@
+00b0b510	100.0	10	1	/O2 /Gy	MATCH: int-copy ctor for tmp + float member swaps
+004b8740	100.0	8	1	/O2 /Gy	MATCH: added 8-byte pad so Stream m_base=0x0c, m_pos=0x10
+0052ebd0	100.0	5	1	/O2 /Gy /EHsc	MATCH: SEH dtor unwind frame with /EHsc
+005abdb0	100.0	5	1	/O2 /Gy /EHsc	MATCH: SEH dtor unwind frame with /EHsc
+005b2260	100.0	5	1	/O2 /Gy /EHsc	MATCH: SEH dtor unwind frame with /EHsc

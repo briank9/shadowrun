@@ -1,0 +1,5 @@
+0060c4d0	8.5	5	1	/O2 /Gy	vector deleting dtor diff
+006139e0	7.3	5	1	/O2 /Gy	loop/call layout diff
+00618a80	10.3	8	1	/O2 /Gy	cleanup member/call diff
+0069bf50	100.0	5	1	/O2 /Gy	MATCH: first-try match
+006abf30	100.0	5	1	/O2 /Gy	MATCH: twin of 004b8740 with 8-byte Stream pad

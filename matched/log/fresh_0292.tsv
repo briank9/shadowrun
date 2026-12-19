@@ -1,0 +1,5 @@
+00a3c220	91.4	10	1	/O2 /Gy	!= branch flip jumped 76.3%->91.4%; pure ebx/ebp register swap
+00a4f050	32.3	5	1	/O2 /Gy	scalar deleting dtor diff
+00a6b540	56.1	8	1	/O2 /Gy	non-pure virtual filter loop diff
+00ab4bc0	38.7	5	1	/O2 /Gy	field init schedule diff
+00ab50a0	37.6	5	1	/O2 /Gy	ctor float load schedule diff
