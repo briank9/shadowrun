@@ -1,0 +1,5 @@
+00ab1a10	55.1	0	yes	/O2 /Gy /EHsc	kept main 55.1%; tested non-polymorphic base ctor (40.8% vs 55.1%)
+004b5c00	55.0	0	yes	/O2 /Gy	kept main 55.0%; tested while/for/unsigned char variants (52.5-55.0%, 40 vs 39B)
+00654d00	54.9	0	yes	/O2 /Gy	kept main 54.9%; tested grouped calls and memset intrinsic (43.7% vs 54.9%)
+00b77d8f	54.9	0	yes	/O2 /Gy	kept main 54.9%; existing partial on main
+00b77f5f	54.9	0	yes	/O2 /Gy	kept main 54.9%; existing partial on main
