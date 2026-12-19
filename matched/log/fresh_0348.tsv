@@ -1,0 +1,5 @@
+00b670f0	8.4	5	1	/O2 /Gy	hkOstream error report diff
+00b758af	23.4	5	1	/O2 /Gy	handle table lookup call diff
+00b75921	23.4	5	1	/O2 /Gy	handle table lookup call diff (twin of 00b758af)
+00b99328	34.1	5	1	/O2 /Gy	critical section switch dispatch diff
+00bdb210	100.0	8	1	/O2 /Gy	MATCH: returning hkBool(1) matches epilogue

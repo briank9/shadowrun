@@ -1,0 +1,5 @@
+00a99930	19.5	5	1	/O2 /Gy	reflection copyProp diff
+00aa0ad0	19.5	5	1	/O2 /Gy	reflection copyProp diff (twin of 00a99930)
+00b49690	100.0	12	1	/O2 /Gy	MATCH: HashMap size 12 + e->val = *val before e->next = prev
+00b4e6e0	8.0	5	1	/O2 /Gy	PointerMap iterate/clear diff
+00b50470	100.0	8	1	/O2 /Gy	MATCH: inline virtual ~hkBaseObject() {} eliminates tail-call
