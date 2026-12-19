@@ -1,38 +1,46 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// FUNCTION: 009a1c50
-// STATUS: 46.2%
-struct Pair {
-    int a;
-    int b;
+
+struct Pair
+{
+    int first;
+    int second;
+
     Pair() {}
-    Pair(int x, int y) : a(x), b(y) {}
 };
-struct Entry {
+
+struct Entry
+{
     int key;
     Pair val;
 };
-struct Obj {
+
+struct Table
+{
     char pad[0x84];
-    Entry* m_first;
-    Entry* m_last;
+    Entry* begin;
+    Entry* end;
 };
-Pair __stdcall LookupPairByKey(Obj* obj, int key) {
-    if (obj) {
-        Entry* p = obj->m_first;
-        Entry* end = obj->m_last;
-        while (p != end) {
-            if (p->key == key) {
+
+// FUNCTION: 009a1c50
+Pair __stdcall LookupPairByKey(Table* tbl, int key)
+{
+    if (tbl != 0)
+    {
+        Entry* cur = tbl->begin;
+        while (cur != tbl->end)
+        {
+            if (cur->key == key)
                 break;
-            }
-            ++p;
+            cur++;
         }
-        if (p != end) {
-            Pair* pv = &p->val;
-            if (pv) {
-                return *pv;
-            }
-        }
+        Pair* res = (cur != tbl->end) ? &cur->val : 0;
+        if (res != 0)
+            return *res;
     }
-    return Pair(-1, 0);
+    Pair out;
+    out.first = -1;
+    out.second = 0;
+    return out;
 }
