@@ -1,0 +1,4 @@
+00b87547	27.0	61	2	/O1 /Oy- /Gy	original keeps result in edi and saved out-ptr in esi
+0042d9c0	100.0	62	2	/O2 /Gy /arch:SSE	matched by adding /arch:SSE to emit x87 fcompi
+00455410	17.7	62	3	/O2 /Gy	register/loop shape differs (ebx temp)
+00456360	12.3	65	2	/O2 /Gy	register allocation and branch layout differ

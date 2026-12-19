@@ -1,0 +1,4 @@
+00943850	41.0	61	2	/O2 /Gy	original adds 0x85c after pushing key addr in each branch
+00952ef0	4.9	61	3	/O2 /Gy	original keeps a1/b0 in esi instead of cmp mem
+00979770	18.5	61	2	/O2 /Gy	original moves this to eax and keeps ref in ecx
+00a1284f	67.2	61	3	/O1 /Oy- /hotpatch /Gy	original compares count to literal 0 after loop
