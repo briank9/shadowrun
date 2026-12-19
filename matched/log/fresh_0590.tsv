@@ -1,0 +1,3 @@
+00a570e0	3.6	15	yes	/O2 /Gy	partial; twin of 00a693e0; x87 transform scheduling differs
+00a693e0	3.6	15	yes	/O2 /Gy	partial; twin of 00a570e0; x87 transform scheduling differs
+00b409c0	10.0	15	yes	/O2 /Gy	partial; x87 matrix transform scheduling differs
