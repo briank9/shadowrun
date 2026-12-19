@@ -1,39 +1,36 @@
-// STATUS: 84.6% mov al,1 is hoisted before the field_74 store (original stores 0x80000000 first); tail jmp and call match
-namespace AK {
-namespace SoundEngine {
-void RenderAudio_dup(void);
-}
-}
-void Network_CheckLockHoldTime(void);
-
-namespace Netlib {
-struct CMessageBasedQosProber {
-    char pad_0[0x50];
-    unsigned char field_50;
-    char pad_1[9];
-    unsigned char field_5a;
-    char pad_2[0x15];
-    int field_70;
-    int field_74;
-    void* field_78;
-    int field_7c;
-    unsigned char field_80;
-    unsigned char field_81;
+// FUNCTION: 00654370
+// FLAGS: /O2 /Gy
+extern void fn_00631560();
+struct Sub {
+    unsigned int m_70;
+    unsigned int m_74;
+    unsigned int m_78;
+    unsigned int m_7c;
+    unsigned char m_80;
+    unsigned char m_81;
+    void Reset() {
+        m_81 = 0;
+        m_80 = 0;
+        m_70 = 0;
+        m_7c = 0;
+        m_78 = 0;
+        m_74 = 0x80000000u;
+    }
+};
+struct Prober {
+    char pad0[0x50];
+    bool m_50;
+    char pad1[0x09];
+    bool m_5a;
+    char pad2[0x15];
+    Sub sub;
+    void fn_00631550();
     void vf03();
 };
-}
-
-// FUNCTION: 00654370
-void Netlib::CMessageBasedQosProber::vf03()
-{
-    AK::SoundEngine::RenderAudio_dup();
-    field_81 = 0;
-    field_80 = 0;
-    field_70 = 0;
-    field_7c = 0;
-    field_78 = 0;
-    field_74 = (int)0x80000000;
-    field_50 = 1;
-    field_5a = 1;
-    Network_CheckLockHoldTime();
+void Prober::vf03() {
+    fn_00631550();
+    sub.Reset();
+    m_50 = true;
+    m_5a = true;
+    fn_00631560();
 }
