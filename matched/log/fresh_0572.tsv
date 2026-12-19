@@ -1,0 +1,3 @@
+0052baf0	Connect::ParamErrorBase::ctor_dtor	PARTIAL	33.8%	0052baf0_Connect_ParamErrorBase_ctor_dtor.cpp	Large 0x661c frame; needs exact struct size and param save order
+00841f60	Bot_UpdateAimAndQueue	PARTIAL	20.9%	00841f60_Bot_UpdateAimAndQueue.cpp	SEH frame and handle check need further matching
+00b4e9b0	hkBinaryPackfileReader::BinaryPackfileData::vf04	MATCH	100.0%	00b4e9b0_hkBinaryPackfileReader_BinaryPackfileData_vf04.cpp	__forceinline copyFrom with hoisted Pair* dst/src and dst[i] = s[i] loop
