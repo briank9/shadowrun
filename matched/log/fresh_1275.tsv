@@ -1,0 +1,3 @@
+00951af0	32.8	8	1	/O2 /Gy	improved 29.3%->32.8%: fixed (int a, unsigned b, unsigned* out) calling Callee951970(a, b, &b)
+00a87a20	100.0	2	1	/O2 /Gy /EHsc /arch:SSE2	MATCH: intermediate HkMid base holding HkTriple + HkInitTriple(&t) placed derived vptr store after call
+006eb200	29.2	0	1	/O2 /Gy /EHsc /arch:SSE2	unchanged vs main; skipped further variants this pass
