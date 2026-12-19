@@ -1,1 +1,1 @@
-0090c9c0	79.9	10	1	default	baseline 79.9% (3748B, 50 vs 58 calls)
+0090c9c0	79.9	1.0	yes	/O2 /Gy /EHsc /arch:SSE2	sr::HUDReticle::vf0F unchanged (3122B; calls 50 vs 58)

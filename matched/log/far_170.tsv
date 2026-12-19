@@ -1,2 +1,2 @@
-004dd040	7.9	30	1	default	baseline 7.9% (815B, ebx/esi regalloc swap)
-00865100	45.8	90	1	/O2 /Gy /EHsc /arch:SSE2	improved 35.3% -> 45.8% (v2)
+004dd040	7.9	1.0	yes	/O2 /Gy /EHsc	Adept::WSoundIO::vf03 unchanged (809B; -29B shape)
+00865100	35.3	1.0	yes	/O2 /Gy /EHsc	sr::Hologram::vf17 unchanged (1140B; calls 22 vs 21)

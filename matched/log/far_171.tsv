@@ -1,2 +1,2 @@
-006f26e0	57.0	20	1	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline 57.0% (1743B)
-0090b180	59.1	40	1	default	baseline 59.1% (1793B)
+006f26e0	57.0	2.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	std::bad_alloc::ctor_dtor unchanged (1716B; dropping /MD regressed to 55.3%)
+0090b180	59.1	2.0	yes	/O2 /Gy /EHsc /arch:SSE2	sr::HUDHit::vf0F unchanged (1787/1793B; sub esp 0xf4 matches)
