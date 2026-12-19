@@ -1,0 +1,3 @@
+00579040	9.0	0	yes	/O2 /Gy	kept main 9.0%; existing partial on main
+00ac3a50	8.8	0	yes	/O2 /Gy /QIfist	kept main 8.8%; existing partial on main
+007869f0	8.7	0	yes	/O2 /Gy	kept main 8.7%; tested /arch:SSE2 with __int64 and double (8.7-8.9%, 43-46 vs 45B)

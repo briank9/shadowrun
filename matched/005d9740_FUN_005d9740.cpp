@@ -1,4 +1,4 @@
-// STATUS: 17.4% partial: compiler folds f ^= ((2b ^ f) & 2) differently; ~80 type/expr variants tried, none matched
-struct Obj { unsigned f; void FUN_005d9740(unsigned char b); };
+// STATUS: MATCH (1-bit unsigned bitfield f1 = b emits exact 17/17B without neg)
+struct Obj { unsigned f0 : 1; unsigned f1 : 1; void FUN_005d9740(unsigned char b); };
 // FUNCTION: 005d9740
-void Obj::FUN_005d9740(unsigned char b) { unsigned t = (b + b) ^ f; f ^= (t & 2); }
+void Obj::FUN_005d9740(unsigned char b) { f1 = b; }

@@ -1,0 +1,3 @@
+00a991f0	46.4	0	yes	/O2 /Gy	kept main 46.4%; file not present at status.tsv path in checkout
+00aa1d60	46.3	0	yes	/O2 /Gy	kept main 46.3%; tested direct bool comparisons >=, >, <=, < (41.3-43.5% vs 46.3%)
+00bdae30	46.3	0	yes	/O2 /Gy /EHsc	kept main 46.3%; existing partial on main
