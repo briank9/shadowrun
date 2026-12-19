@@ -1,0 +1,3 @@
+00bf32b0	100.0	900	4	/O2 /Gy	improved from 98.1%: MATCH via knobs.py dead Pad x8 block after the V4 ta,tb decl (flips first vel.x fadd order)
+00be1a40	98.2	1500	9	/O2 /Gy	unchanged: knobs 122 + ~1100 sink variants (9-product operand swaps, leaf forms, decl/row order, column refs, hkSimdReal by-value, self-assign) no gain
+00be2960	98.1	1500	9	/O2 /Gy	unchanged: sister 00bea710 copy 46.6% (617B; target differs in rotation+add order); knobs 311 + ~650 sink variants (ref order, term order, add/sum forms, renames, column access) no gain; only kij ref order keeps 625B

@@ -1,0 +1,3 @@
+00a48a00	98.5	1500	13	/O2 /Gy	unchanged: knobs (104) + ~230 sink variants (setMul4 w forms, loop/pointer forms, self-assign singles/pairs/triples, inverse/pose refs); scale.w fld/fmul order never flips, other self-assigns flip other products
+00ab6400	98.5	900	13	/O2 /Gy	unchanged: knobs (112) + ~90 sink variants (normalize3 forms: loops, invLen helper, by-value hkSimdReal/float mul4, ref/Tn/self-assign; cross leaf/operand forms); the 3rd normalize multiply always loads memory first
+00be3b60	98.5	1200	12	/O2 /Gy	unchanged: knobs (428) + all 4096 a(i)/a.x leaf combos of setCross (all identical) + 35 dot3 operand/pointer/accumulator and cross pointer/loop forms; x87 product order looks canonical
