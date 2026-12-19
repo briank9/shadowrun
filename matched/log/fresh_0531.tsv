@@ -1,0 +1,3 @@
+0082be30	SKIP	-	Map_FindStringKeyValue	identical 222B StrMap::operator[] template twin of 004e3c90
+008b2430	SKIP	-	StrMap_FindValuePtr	identical 222B StrMap::operator[] template twin of 004e3c90
+00a6c0a0	MATCH	100.0	hkBoxShape::vf0B	222/222B; hkVector4 s = m_halfExtents; ^= sign bits; float sx,sy,sz,sw locals; setInt24W(mask & 0xe)
