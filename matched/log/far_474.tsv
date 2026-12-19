@@ -1,0 +1,3 @@
+00b117e0	0.0	0.0	NO_GAIN	HAVOK	589B stub (3 vs 589 bytes).
+00a7a100	8.6	8.6	NO_GAIN	HAVOK	642B Matrix_MultiplyTransformed; tested COMPILER: RTM (5.0%) and default flags (3.4%).
+00a78a10	8.9	8.9	NO_GAIN	HAVOK	642B FUN_00a78a10; tested COMPILER: RTM (4.9%) and default flags (3.3%).
