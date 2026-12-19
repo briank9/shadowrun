@@ -1,0 +1,3 @@
+00578170	86.2	86.2	NO_GAIN	CODEGEN	Tried removing local IDecl* d (86.2%) and declaring n before buf (86.2%); decl ptr still in eax.
+0043cc90	89.3	89.3	NO_GAIN	CODEGEN	LTCG file already at 89.3%; skipped further scratch variants (s zero store / EH state store scheduling around f254 load).
+00751fa0	53.7	53.7	NO_GAIN	SHAPE	Tried !g_g->f178/true (53.7%), volatile bool (41.2%), and local bool b toggle (53.7%); compiler still folds const 1.
