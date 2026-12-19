@@ -1,0 +1,5 @@
+009bddc0	35.5	76	0	-	missing from matched/ on disk; skipped
+00712b40	35.0	20	2	/O1 /Gy	plateaued; push 4 vs mov eax,4; push eax (17B vs 20B)
+00817b50	35.0	100	0	-	missing from matched/ on disk; skipped
+009bec10	35.0	103	0	-	missing from matched/ on disk; skipped
+0058cdb0	42.2	64	3	/O1 /Gy	improved 37.5% -> 42.2% (64/64B exact); nested if (begin != 0) matched block layout

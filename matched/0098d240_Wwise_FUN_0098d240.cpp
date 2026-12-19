@@ -1,16 +1,19 @@
-// STATUS: 36.8% switch jump table: index register and zero-return placement differ
+// FUNCTION: 0x0098d240
+// STATUS: MATCH (COMPILER 1310, r=0 before switch(n) with break)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 struct Sub0098d240 {
     int U(int a);
 };
 extern char* g_0098d240_sys;
-// FUNCTION: 0098d240
 unsigned int FUN_0098d240(int a, unsigned int n) {
+    unsigned int r = 0;
     switch (n) {
-    case 0: return ((Sub0098d240*)(g_0098d240_sys + 0x4))->U(a);
-    case 1: return ((Sub0098d240*)(g_0098d240_sys + 0x9c))->U(a);
-    case 2: return ((Sub0098d240*)(g_0098d240_sys + 0x1cc))->U(a);
-    case 3: return ((Sub0098d240*)(g_0098d240_sys + 0x134))->U(a);
-    case 4: return ((Sub0098d240*)(g_0098d240_sys + 0x264))->U(a);
-    default: return 0;
+    case 0: r = ((Sub0098d240*)(g_0098d240_sys + 0x4))->U(a); break;
+    case 1: r = ((Sub0098d240*)(g_0098d240_sys + 0x9c))->U(a); break;
+    case 2: r = ((Sub0098d240*)(g_0098d240_sys + 0x1cc))->U(a); break;
+    case 3: r = ((Sub0098d240*)(g_0098d240_sys + 0x134))->U(a); break;
+    case 4: r = ((Sub0098d240*)(g_0098d240_sys + 0x264))->U(a); break;
     }
+    return r;
 }

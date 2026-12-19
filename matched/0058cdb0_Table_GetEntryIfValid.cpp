@@ -1,16 +1,26 @@
-// STATUS: 37.5%
-// FLAGS: /O2 /Gy
-struct HandleItem { void* GetObject(); };
-struct Bucket { int pad; HandleItem* begin; HandleItem* end; int cap; };
-struct HandleTable {
-    char pad_0[0xd0];
-    Bucket buckets[4];
-    void* GetEntryIfValid(unsigned idx, int sub);
+// FUNCTION: 0x0058cdb0
+// STATUS: 42.2% improved from 37.5% (64/64B exact); /O1 /Gy + nested if (begin != 0) matched block layout
+// FLAGS: /O1 /Gy
+struct HandleItem {
+    void* GetObject();
 };
-// FUNCTION: 0058cdb0
-void* HandleTable::GetEntryIfValid(unsigned idx, int sub) {
-    Bucket& b = buckets[sub];
-    if (b.begin == 0) return 0;
-    if (idx >= (unsigned)(b.end - b.begin)) return 0;
-    return buckets[sub].begin[idx].GetObject();
+
+struct HandleTable {
+    char pad_0[4];
+    void* Table_GetEntryIfValid(unsigned idx, int sub);
+};
+
+void* HandleTable::Table_GetEntryIfValid(unsigned idx, int sub)
+{
+    char* self = (char*)this;
+    int* e = (int*)(self + (sub + 0xd) * 0x10);
+    int begin = e[1];
+    if (begin != 0) {
+        if (idx < (unsigned)((e[2] - begin) >> 2)) {
+            int* arr = *(int**)(self + sub * 0x10 + 0xd4);
+            HandleItem* item = (HandleItem*)(arr + idx);
+            return item->GetObject();
+        }
+    }
+    return 0;
 }
