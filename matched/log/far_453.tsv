@@ -1,0 +1,3 @@
+00831570	86.2	0	y	default	unchanged; RTM also 86.2%
+005fd9d0	89.7	0	y	default	unchanged; RTM also 89.7%; simplified return 81.0%, adbc store order 88.4%
+00489100	81.0	0	y	default	unchanged; RTM also 81.0%; tag-ptr and inline-loop variants regressed to 17.1%
