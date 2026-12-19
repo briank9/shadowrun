@@ -1,61 +1,63 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
-struct RegItem {
-    char pad[0x6c];
-    unsigned long m_key70;
-    int Init(unsigned long id);
+struct QueryObj {
+    void QueryProp(int* outProp);
+};
+
+struct ChannelObj {
     virtual void Vf00();
     virtual void Vf04();
     virtual void Vf08(int x);
+
+    unsigned char pad[0x6c];
+    int m_id70;
+
+    int SwitchSource(int id);
 };
 
-struct RegNode {
-    RegNode* pNext;
-    unsigned long key;
-    RegItem* item;
+struct ChannelNode {
+    ChannelNode* next;
+    int key;
+    ChannelObj* val;
 };
 
-struct RegList {
-    RegNode* m_pFirst;
+struct ChannelList {
+    ChannelNode* m_head;
 
-    void Unset(unsigned long key);
-
-    RegItem** Exists(unsigned long key) {
-        RegNode* p = m_pFirst;
-        while (p) {
-            if (p->key == key)
-                return &p->item;
-            p = p->pNext;
+    ChannelObj** Exists(int key) {
+        ChannelNode* cur = m_head;
+        while (cur) {
+            if (cur->key == key)
+                return &cur->val;
+            cur = cur->next;
         }
         return 0;
     }
+
+    void Unset(int key);
 };
 
-struct Param {
-    void GetInfo(unsigned long* pOut);
-};
+extern ChannelList g_channelList;
 
-extern RegList g_regList;
-extern RegItem* CreateItem(unsigned long id, unsigned long info);
-extern void DestroyItem(RegItem* p);
+ChannelObj* CreateChannel(int id, int prop);
+void DestroyAndFree(ChannelObj* ch);
 
 // FUNCTION: 009ca420
-RegItem* Registry_FindOrCreate(unsigned long id, Param* pParam) {
-    RegItem** pp = g_regList.Exists(id);
-    if (pp) {
-        return *pp;
-    }
-    unsigned long info;
-    pParam->GetInfo(&info);
-    RegItem* p = CreateItem(id, info);
-    if (p) {
-        if (p->Init(id) != 1) {
-            p->Vf08(0);
-            g_regList.Unset(p->m_key70);
-            DestroyItem(p);
-            p = 0;
+ChannelObj* Registry_FindOrCreate(int id, QueryObj* q) {
+    ChannelObj** pp = g_channelList.Exists(id);
+    if (!pp) {
+        int prop;
+        q->QueryProp(&prop);
+        ChannelObj* ch = CreateChannel(id, prop);
+        if (ch && ch->SwitchSource(id) != 1) {
+            ch->Vf08(0);
+            g_channelList.Unset(ch->m_id70);
+            DestroyAndFree(ch);
+            ch = 0;
         }
+        return ch;
     }
-    return p;
+    return *pp;
 }
