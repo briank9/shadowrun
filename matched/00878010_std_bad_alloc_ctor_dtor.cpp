@@ -1,4 +1,4 @@
-// STATUS: 22.7% Teleport path effects. Stack layout, interpolation spills and key comparisons differ (2406 vs 2398 bytes).
+// STATUS: 23.1% Teleport path effects. Clean non-volatile Vec3 and Pair !=; stack frame 0xcd74 vs 0xcd64 and point spills differ (2398 vs 2398 bytes).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 
@@ -31,21 +31,14 @@ struct Vec3 {
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
     Vec3 operator-() const { Vec3 v; v.x = -x; v.y = -y; v.z = -z; return v; }
-    Vec3 operator-(const Vec3& v) const volatile { return Vec3(x - v.x, y - v.y, z - v.z); }
+    Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
     Vec3 operator+(const Vec3& v) const { return Vec3(x + v.x, y + v.y, z + v.z); }
+    Vec3 operator*(float s) const { return Vec3(x * s, y * s, z * s); }
     Vec3& operator-=(const Vec3& v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
 };
 struct __declspec(align(16)) Mat43 {
     Vec3 r0, r1, r2, t;
-    Mat43() {}
-    Mat43(const Mat43& v) {
-        r0 = v.r0; r1 = v.r1; r2 = v.r2; t = v.t;
-    }
-    Mat43& operator=(const Mat43& v) {
-        r0 = v.r0; r1 = v.r1; r2 = v.r2; t = v.t;
-        return *this;
-    }
     void BuildFrame(const Vec3&, int, int, int);
     void Identity() {
         float z = g_zero, o = g_one;
@@ -58,7 +51,7 @@ struct __declspec(align(16)) Mat43 {
 
 struct Pair {
     unsigned lo, hi;
-    bool operator!=(const Pair& p) const { return lo != p.lo ? true : hi != p.hi; }
+    bool operator!=(const Pair& p) const { return lo != p.lo || hi != p.hi; }
 };
 extern Pair g_nullKey;
 struct Data {
@@ -138,8 +131,8 @@ struct Teleport {
 // FUNCTION: 00878010
 void Teleport::SpawnAlongPath(Data* data, Actor* actor, const Vec3& delta, const Vec3& end) {
     if (data->first != g_nullKey || data->second != g_nullKey) {
-        Vec3 a, b;
         float radius;
+        Vec3 a, b;
         actor->ComputeWorldPoints(0, a, b, radius);
         if (!loadedFirst && data->first != g_nullKey) {
             ErrorLog log;
@@ -161,10 +154,7 @@ void Teleport::SpawnAlongPath(Data* data, Actor* actor, const Vec3& delta, const
         for (int i = 0; i < data->count; ++i) {
             float r = RandomFloat(0.0f, 1.7f);
             float s = g_one - r;
-            volatile Vec3 point;
-            point.x = a.x * s + b.x * r;
-            point.y = a.y * s + b.y * r;
-            point.z = a.z * s + b.z * r;
+            Vec3 point = a * s + b * r;
             Obj* node = ResolveMid(&g_HandleTable[actor->transform & 0xffff], actor->transform);
             Vec3 start = end + (point - node->pos);
             Rand_NextWord();

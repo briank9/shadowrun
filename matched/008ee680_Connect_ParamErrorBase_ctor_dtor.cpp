@@ -1,4 +1,4 @@
-// STATUS: 28.8% Frame and early calls aligned. Later handle accesses and projection differ. Degenerate direction retains the displacement.
+// STATUS: 29.2% Segment else leaves dir unset, Abs uses uint32 mask copy, Project uses >= g_zero ternary, split count/Resize.
 #include <math.h>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
@@ -79,10 +79,8 @@ struct WriteLock {
 
 extern const float g_zero, g_one, g_epsilon;
 inline float Abs(float f) {
-    union { float v; unsigned u; } bits;
-    bits.v = f;
-    bits.u &= 0x7fffffff;
-    return bits.v;
+    unsigned u = *(unsigned*)&f & 0x7fffffff;
+    return *(float*)&u;
 }
 struct Vec3 {
     float x, y, z;
@@ -90,7 +88,7 @@ struct Vec3 {
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
     Vec3& operator=(const Vec3& v) { x=v.x; y=v.y; z=v.z; return *this; }
-    Vec3 operator+(Vec3 v) const { return Vec3(x + v.x, y + v.y, z + v.z); }
+    Vec3 operator+(const Vec3& v) const { return Vec3(x + v.x, y + v.y, z + v.z); }
     Vec3 operator-(const Vec3& v) const { Vec3 r; r.x = x - v.x; r.y = y - v.y; r.z = z - v.z; return r; }
     Vec3 operator*(float s) const { return Vec3(x * s, y * s, z * s); }
     float Dot(const Vec3& v) const { return x * v.x + y * v.y + z * v.z; }
@@ -110,14 +108,15 @@ struct Segment {
         length = v.Length();
         start = a;
         if (length > g_epsilon) dir = v * (g_one / length);
-        else { length = 0.0f; dir = v; }
+        else length = 0.0f;
     }
     Vec3 Project(const Vec3& point) const {
         float t = (point - start).Dot(dir);
-        float d = length;
-        if (length - t < g_zero) d = t;
-        if (t < g_zero) d = g_zero;
-        return dir * d + start;
+        float d = (length - t >= g_zero) ? length : t;
+        d = (t >= g_zero) ? d : g_zero;
+        Vec3 r = dir * d;
+        r.x += start.x; r.y += start.y; r.z += start.z;
+        return r;
     }
 };
 
@@ -204,9 +203,14 @@ bool RegionQuery::Run(Object* owner, Object* other, int id, float amount, const 
     volatile int count;
     {
         ReadLock lock;
-        count = phantom->count;
-        if (count > 50) count = 50;
-        objects.Resize(count);
+        int n = phantom->count;
+        count = n;
+        if (n > 50) {
+            count = 50;
+            objects.used = count;
+        } else {
+            objects.Resize(n);
+        }
         for (int i=0; i<count; ++i) {
             void*& item = phantom->items[i];
             objects.items[i] = GetObject(item);
