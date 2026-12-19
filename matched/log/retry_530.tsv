@@ -1,0 +1,2 @@
+0074d5d0	28.5	1219	0	/O2 /Gy	large 1.2KB function deferred
+0069f550	28.2	1356	3	/O2 /Gy	baseline 28.2% (1352B vs 1356B); replacing switch return with break and inverting Byte() branch kept 28.2%; deferred

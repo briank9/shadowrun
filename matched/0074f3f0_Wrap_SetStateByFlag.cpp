@@ -1,13 +1,13 @@
-// FUNCTION: 0074f3f0
-struct Quad {
-    float a, b, c, d;
+// STATUS: MATCH (16-byte struct Arg16 { double lo; int a; int b; } passed by value to __stdcall State_SetByFlag, 50/50B)
+struct Arg16 {
+  double lo;
+  int a;
+  int b;
+  Arg16() : lo(0.0), a(0) {}
 };
-struct Obj {
-    void SetState(int flag, Quad q);
-    void Wrap(int flag);
-};
-void Obj::Wrap(int flag) {
-    Quad q;
-    q.a = 0.0f; q.b = 0.0f; q.c = 0.0f;
-    SetState(flag, q);
+void __stdcall State_SetByFlag(int p, Arg16 arg);
+
+// FUNCTION: 0x0074f3f0
+void __stdcall Wrap_SetStateByFlag(int p) {
+  State_SetByFlag(p, Arg16());
 }
