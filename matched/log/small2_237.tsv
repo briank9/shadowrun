@@ -1,0 +1,4 @@
+00b783d6	100.0	63	5	/O1 /Gy	matched as doubly-linked hash-table unlink (key % 27) with n->Release(1) tail call
+00b7b58f	38.1	63	0	/O1 /Gy	skipped (buffer addr kept in esi, extra push ebx slot)
+00408bb0	82.8	64	4	/O2 /arch:SSE2 /Gy	cvtps2pd/comisd branch order differs
+004390a0	45.3	64	0	/O2 /Gy	skipped (original loads stack args inside each branch)
