@@ -1,0 +1,3 @@
+00923100	78.1	78.1	stuck	shape	SHAPE +0 bytes, insn 73%, not explored further
+0096e2c0	57.2	57.2	stuck	codegen	insn 87%, not explored further
+008c6240	59.6	59.6	stuck	codegen	resolved-null join diff, not explored further

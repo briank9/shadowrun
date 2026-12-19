@@ -1,0 +1,3 @@
+00667f30	37.4	37.4	stuck	shape	SHAPE +1 bytes, not explored further
+0048fe10	75.0	75.0	stuck	shape	SHAPE +0 bytes, insn 82%, not explored further
+0093db00	87.5	88.5	improved	flags	v1_default_flags: dropping explicit // FLAGS line (87.5% -> 88.5%)
