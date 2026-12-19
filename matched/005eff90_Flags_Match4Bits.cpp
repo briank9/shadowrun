@@ -1,10 +1,12 @@
-// STATUS: 14.5% original recomputes (uVar1^uVar2) per test with a dl byte temp and keeps ecx alive for the last test; ours CSEs the xor into eax
 // FUNCTION: 005eff90
-struct Flags { unsigned v; int Match4(unsigned* p); };
-int Flags::Match4(unsigned* p)
-{
-    unsigned uVar1 = v;
-    unsigned uVar2 = *p;
-    if ((((uVar1 ^ uVar2) & 1) == 0) && (((uVar1 ^ uVar2) & 2) == 0) && (((uVar1 ^ uVar2) & 4) == 0) && (((uVar1 ^ uVar2) & 8) == 0)) return 1;
-    return 0;
+// FLAGS: /O2 /Gy
+struct Bits {
+    unsigned int b0 : 1;
+    unsigned int b1 : 1;
+    unsigned int b2 : 1;
+    unsigned int b3 : 1;
+    int Match(const Bits& o);
+};
+int Bits::Match(const Bits& o) {
+    return b0 == o.b0 && b1 == o.b1 && b2 == o.b2 && b3 == o.b3;
 }

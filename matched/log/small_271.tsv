@@ -1,0 +1,20 @@
+005e6d50	100.0	55	0		already matched
+005e6d90	100.0	55	0		already matched
+005e6eb0	100.0	55	0		already matched
+005eff90	100.0	55	0	/O2 /Gy	MATCH via 4-bit bitfield equality
+005f2e00	100.0	55	0		already matched
+0064f590	70.9	55	0	/O2 /Gy	partial v1 (55B vs 55B; esi/edi swapped)
+00660fd0	100.0	55	0		already matched
+00678430	100.0	55	0		already matched
+0067b100	100.0	55	0		already matched
+00689a20	10.9	55	0	/O2 /Gy	prior status (Netlib_MonikerAtIndex)
+0068fb20	100.0	55	0		already matched
+0071f1a0	100.0	55	0		already matched
+00750690	100.0	55	0		already matched
+00790980	100.0	55	0		already matched
+007909c0	100.0	55	0		already matched
+00790a00	100.0	55	0		already matched
+00790a40	100.0	55	0		already matched
+00790a80	100.0	55	0		already matched
+00790ac0	100.0	55	0		already matched
+00790b00	100.0	55	0		already matched

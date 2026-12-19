@@ -1,13 +1,16 @@
-// STATUS: 61.8% original keeps this in eax (mov eax,ecx first) and xors into [eax] with ecx temps; ours loads this into eax-less regs (tried member, this-local, return this, compound ops)
 // FUNCTION: 005ce9d0
-struct Bits { unsigned v; void Merge(unsigned* p); };
-void Bits::Merge(unsigned* p)
-{
-    unsigned* s = &v;
-    *s ^= (*p ^ *s) & 1;
-    unsigned t = ((*p ^ *s) & 2) ^ *s;
-    *s = t;
-    t = ((*p ^ t) & 4) ^ t;
-    *s = t;
-    *s = ((*p ^ t) & 8) ^ t;
+// FLAGS: /O2 /Gy
+struct Bits {
+    unsigned int b0 : 1;
+    unsigned int b1 : 1;
+    unsigned int b2 : 1;
+    unsigned int b3 : 1;
+    Bits& operator=(const Bits& o);
+};
+Bits& Bits::operator=(const Bits& o) {
+    b0 = o.b0;
+    b1 = o.b1;
+    b2 = o.b2;
+    b3 = o.b3;
+    return *this;
 }
