@@ -1,0 +1,5 @@
+006330a0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	MATCH (pad4[0xc] offset)
+007abc20	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	MATCH (Base body m_8=0; m_4=0;)
+00862ab0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	MATCH (Base body m_8=0; m_4=0;)
+00976e60	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	MATCH (Base body m_8=0; m_4=0;)
+00a749a0	89.4	0	1	/O2 /Gy /EHsc /arch:SSE2	partial: exact 104B, 2-instr swap
