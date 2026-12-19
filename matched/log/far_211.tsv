@@ -1,0 +1,1 @@
+006de760	78.6	1	1	default	exact 2439B; tested /O2 (2.4%), /O2 /Gy /EHsc /arch:SSE2, /Ob1, /Ox, /MD (all 78.6%); sub esp 0x74 vs 0x54 and SSE angle scheduling differ
