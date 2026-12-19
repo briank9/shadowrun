@@ -1,0 +1,3 @@
+00490040	88.9	45	5	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: tested ctor init, b_after_cc, RTM, base_fixed
+004c99a0	100.0	54	0	/O2 /Gy /EHsc /arch:SSE2	MATCH: while (p) loop without caching unsigned s = sz
+00537800	88.9	54	6	/O2 /Gy /EHsc /arch:SSE2	unchanged: tested hoist_f, f_inline, f_before_if, vol_p, RTM
