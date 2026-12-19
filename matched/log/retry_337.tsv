@@ -1,0 +1,4 @@
+009c3f50	97.9	20	1	1310 /O2 /Gy	PARTIAL 95/95B; twin of 009c3a90 0x30/0x34 reg swap
+009c44b0	97.9	20	1	1310 /O2 /Gy	PARTIAL 95/95B; twin of 009c3a90 0x30/0x34 reg swap
+009b5180	15.1	60	4	1310 /O2 /Gy	PARTIAL 88/93B; reg role swap ebp/ebx/edi vs ebx/edi
+009bd1b0	97.6	40	5	1310 /O2 /Gy	PARTIAL 83/83B; stack slot reuse k2 vs k1

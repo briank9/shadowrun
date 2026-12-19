@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 00994640
@@ -9,7 +10,7 @@ namespace MemoryMgr {
 
 struct Node {
     Node* pNextItem;
-    unsigned long data[2];
+    unsigned long data[5];
 };
 
 struct Pool {
