@@ -1,0 +1,5 @@
+009c37c0	85.9	20	1	1310 /O2 /Gy	PARTIAL 92B; ReadInt helper hits 85.9% (final 4 store order)
+0066b800	85.4	10	1	default	PARTIAL 41B; existing partial (interleaved zero stores)
+006b86b0	85.4	0	0	default	SKIPPED retry note says already MATCH
+00997760	100.0	20	1	1310 /O2 /Gy	MATCH 88/88B; Base/Lock/Sub deleting dtor with static operator delete(p, sz)
+009b8b70	84.3	30	3	1310 /O2 /Gy	PARTIAL 70/70B; cl 13.10 /O2 /Gy jumped from 42.9% to 84.3% (eax/edx swap)

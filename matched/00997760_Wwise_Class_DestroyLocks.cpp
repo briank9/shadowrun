@@ -1,31 +1,31 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 00997760
-// STATUS: 85.2%
-struct _RTL_CRITICAL_SECTION;
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(_RTL_CRITICAL_SECTION*);
-void AkFreeSize(void* p, unsigned int sz);
+// STATUS: MATCH
+struct CRITICAL_SECTION { char pad[0x18]; };
+extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(CRITICAL_SECTION*);
+void __cdecl AkFree(void* p, unsigned long sz);
+
+struct Base {
+    virtual ~Base() {}
+};
 struct Lock {
-    char m_cs[0x18];
-    ~Lock() {
-        DeleteCriticalSection((_RTL_CRITICAL_SECTION*)m_cs);
-    }
+    CRITICAL_SECTION cs;
+    ~Lock() { DeleteCriticalSection(&cs); }
 };
 struct Sub {
     char pad[0x54];
     ~Sub();
 };
-struct Base {
-    Lock m_lock0;
-    virtual ~Base() {}
-};
 struct Derived : public Base {
-    Sub m_sub;
-    Lock m_lock1;
-    Lock m_lock2;
-    Lock m_lock3;
-    char m_rest[0x58];
+    Lock m_lock4;      // 0x04
+    Sub m_sub1c;       // 0x1c
+    Lock m_lock70;     // 0x70
+    Lock m_lock88;     // 0x88
+    Lock m_locka0;     // 0xa0
+    char padb8[0x58];
     virtual ~Derived();
-    void operator delete(void* p) { AkFreeSize(p, 0x110); }
+    static void operator delete(void* p, unsigned int sz) { AkFree(p, sz); }
 };
-Derived::~Derived() {}
+Derived::~Derived() {
+}
