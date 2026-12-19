@@ -1,0 +1,3 @@
+00636250	49.4	1	1	default	tested default/md/o2/fp (all 49.4%)
+00bd06d0	30.9	1	1	default	dropped // FLAGS: /O2 /Gy /EHsc /MD to default (+4.0% over 26.9%)
+00654690	72.6	1	1	default	tested default/md/o2/fp (all 72.6%)
