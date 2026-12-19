@@ -1,0 +1,3 @@
+00888450	9.1	0	yes	/O2 /Gy /arch:SSE2	kept main 9.1%; tested SSE2 float, __m128 _mm_load_ss/_mm_set_ss (stack align diff), static noinline caller
+008dad70	100.0	0	yes	/O2 /Gy /arch:SSE2	MATCH 33/33B; return this after v = v + x
+00bc8950	9.1	0	yes	/O2 /Gy /arch:SSE2	kept main 9.1%; identical bytes to 00888450
