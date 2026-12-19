@@ -1,0 +1,19 @@
+00ba7756	100.0	63	0	-	already matched
+00bb01be	100.0	63	0	-	already matched
+00eaa0a0	100.0	63	0	-	already matched
+00eaa180	100.0	63	0	-	already matched
+00ee4080	100.0	63	0	-	already matched
+00408bb0	100.0	64	0	/O2 /Gy /arch:SSE2	MATCH via nested ternary with double casts
+004091d0	100.0	64	0	-	already matched
+004390a0	35.9	64	0	/O2 /Gy	64B vs 64B; ecx/edx load order in branches
+0043c7c0	100.0	64	0	-	already matched
+004480d0	100.0	64	0	-	already matched
+0045e8e0	100.0	64	0	-	already matched
+00469190	100.0	64	0	-	already matched
+0046b860	100.0	64	0	-	already matched
+00488ea0	100.0	64	0	-	already matched
+00491ce0	100.0	64	0	-	already matched
+004a4010	100.0	64	0	-	already matched
+004bcbe0	100.0	64	0	-	already matched
+004d0fc0	100.0	64	0	-	already matched
+004df570	100.0	64	0	-	already matched

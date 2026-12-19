@@ -1,0 +1,16 @@
+0086b7a0	100.0	63	0	-	already matched
+008bd860	100.0	63	0	-	already matched
+008bf8c0	100.0	63	0	-	already matched
+008d8530	100.0	63	0	-	already matched
+008efcb0	100.0	63	0	-	already matched
+009084c0	100.0	63	0	-	already matched
+00915010	100.0	63	0	-	already matched
+00b71300	100.0	63	0	-	already matched
+00b783d6	39.4	63	0	/O2 /Gy	66B vs 63B; push 0x1b/pop edi vs mov edi,0x1b
+00b784b2	100.0	63	0	-	already matched
+00b784f1	100.0	63	0	-	already matched
+00b788df	100.0	63	0	-	already matched
+00b78cca	100.0	63	0	-	already matched
+00b7b58f	38.1	63	0	-	prior 38.1; prop tag 4 reader
+00b8409a	100.0	63	0	-	already matched
+00b9bb7f	100.0	63	0	-	already matched

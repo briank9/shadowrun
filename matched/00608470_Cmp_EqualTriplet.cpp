@@ -1,14 +1,16 @@
+// FUNCTION: 00608470
 // FLAGS: /O2 /Gy
 struct Triplet {
-    int v[3];
-    bool operator==(const Triplet& o) const {
-        for (int i = 0; i < 3; ++i)
-            if (v[i] != o.v[i]) return false;
+    int m[3];
+    bool IsEqual(const Triplet& o) const {
+        for (int i = 0; i < 3; ++i) {
+            if (m[i] != o.m[i])
+                return false;
+        }
         return true;
     }
-    bool Differs(const Triplet& other);
+    bool NotEqual(const Triplet& o) const;
 };
-// FUNCTION: 00608470
-bool Triplet::Differs(const Triplet& other) {
-    return !(*this == other);
+bool Triplet::NotEqual(const Triplet& o) const {
+    return !IsEqual(o);
 }
