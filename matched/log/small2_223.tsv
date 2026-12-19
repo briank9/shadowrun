@@ -1,0 +1,3 @@
+0044fb80	81.7	60	8	/O2 /Gy	scene pointer load hoisted before constant args
+004b82a0	63.3	60	4	/O2 /Gy	list erase result reg and heap-global load order differ
+005313a0	100.0	63	4	/O2 /Gy	matched with for-loop break and corrected 0x10 field offset
