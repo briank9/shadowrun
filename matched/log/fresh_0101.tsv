@@ -1,0 +1,5 @@
+0083a3e0	100.0	2	1	/O2 /Gy	MATCH Elem12 count helper
+00a63990	34.0	5	3	/O2 /Gy	partial: extra hkShapeContainer vftable store
+00a6c070	100.0	2	1	/O2 /Gy	MATCH hkBoxShape::vf06
+00a94e80	100.0	4	2	/O2 /Gy	MATCH hkGskfAgent ctor offset +0x30 (97.7%->100.0%)
+00abdad0	100.0	2	1	/O2 /Gy	MATCH hkConstraintInstance ctor
