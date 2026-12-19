@@ -1,0 +1,5 @@
+00a4eee0	100.0	MATCH	00a4eee0_hkMemoryStreamReader_vf03.cpp
+00a560c0	100.0	MATCH	00a560c0_hkTriSampledHeightFieldCollection_vf00.cpp
+00a626a0	100.0	MATCH	00a626a0_hkShapeContainer_ctor_dtor.cpp
+00a62bc0	34.5	DIFF 34.5%	00a62bc0_hkListShape_vf05.cpp
+00a97440	21.9	DIFF 21.9%	00a97440_Havok_Anim_ReadKeyPairsAndAppend.cpp

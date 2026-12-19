@@ -1,0 +1,28 @@
+// FUNCTION: 0x00b4dfd0
+extern const char* g_str;
+extern int __cdecl StrCmp(const char* a, const char* b);
+struct Box {
+    int pad0;
+    int m_count;
+};
+extern int __cdecl DoWork(Box* b, void* p);
+
+struct Obj {
+    virtual void v0(); virtual void v1(); virtual void v2();
+    virtual void v3(); virtual void v4(); virtual void v5();
+    virtual Box* vf6();
+    virtual void* vf7(void* arg, const char* name, const char* str);
+    virtual const char* vf8();
+};
+
+int Havok_FUN_00b4dfd0(Obj* obj, void* arg) {
+    const char* name = obj->vf8();
+    if (StrCmp(name, g_str) == 0) {
+        return 0;
+    }
+    Box* b = obj->vf6();
+    if (b->m_count == 0) {
+        return 1;
+    }
+    return DoWork(b, obj->vf7(arg, name, g_str));
+}
