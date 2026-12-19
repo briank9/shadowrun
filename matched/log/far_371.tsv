@@ -1,0 +1,3 @@
+007696b0	66.9	66.9	stuck	SHAPE	Removing __declspec(align(8)) on CacheIter local dropped 66.9% -> 13.2% (g3_1442)
+005ea3d0	85.1	85.1	stuck	CODEGEN	4 Grid* load variants tested (g3_1443) all tied 85.1%
+00940f80	34.2	34.2	stuck	SHAPE	Baseline 34.2% (+1B, insn 77%); skipped
