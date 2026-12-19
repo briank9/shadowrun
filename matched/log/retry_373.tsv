@@ -1,0 +1,5 @@
+008cf5c0	43.3	1	Y	/O2 /Gy /EHsc /arch:SSE2 /MD	confirmed 43.3%; RTM/Ox 43.3, 1310 25.0, /O1 30.0, bitfield/inline shift 41.0
+00938e00	41.9	1	Y	/O2 /Gy /EHsc /arch:SSE2 /MD	confirmed 41.9%; RTM/1310/O1/Ox 41.9
+00451240	41.0	1	Y	/O2 /Gy /EHsc /arch:SSE2 /MD	confirmed 41.0%; RTM/1310/Ox 41.0, /O1 31.1
+00943850	41.0	1	Y	/O2 /Gy /EHsc /arch:SSE2 /MD	confirmed 41.0%; RTM/1310/Ox 41.0, /O1 8.2
+00b9a68b	40.0	1	Y	/O1 /Gy	confirmed 40.0%; RTM/1310 0.0, /Ox 5.0

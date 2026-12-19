@@ -1,0 +1,3 @@
+0042d9c0	100.0	1	Y	/Ox /Gy /EHsc /arch:SSE2 /MD	MATCH 100.0% (62/62B) up from 51.6%: adding /arch:SSE2 emits fcompi (RTM/1310/Ox all match; /O1 77.4%)
+009a3b70	0.0	0	N	-	MISSING locally: no matching .cpp in matched/
+004641f0	50.9	1	Y	/O2 /Gy /EHsc /arch:SSE2 /MD	confirmed SP1 50.9%; RTM 28.0, 1310 7.3, /O1 6.0, /Ox 50.9
