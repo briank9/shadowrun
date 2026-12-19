@@ -1,4 +1,4 @@
-// STATUS: 46.4% x87: original keeps the 0.0 from the 2nd Value() test live on the fp stack and places the score-return block after the delay/flag98 test
+// STATUS: 48.0% (was 46.4%) split delay/flag98/count test before returning score; x87 0.0 lifetime still differs
 #define V4(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 #define V16(a) V4(a##0) V4(a##1) V4(a##2) V4(a##3)
 struct Cand {
@@ -78,7 +78,7 @@ float State_Panic::vf3B() {
         char* p = o->GetPos();
         if (!o->GetActiveTarget()->TestRadius(p + 0x24, 0.0f)) return score;
       }
-      if (!((delay > o->time - start && flag98) || flag98) || e->count > 2) return score;
+      if (delay > o->time - start && flag98 && e->count <= 2) {} else if (!flag98 || e->count > 2) return score;
     }
     bool b = active;
     if (b || e->count < 5) {

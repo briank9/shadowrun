@@ -1,0 +1,3 @@
+006eb200	29.2	29.2	stuck	LENGTH	Baseline 29.2% (258 vs 305B, calls 7 vs 8); skipped
+00b7f4bf	34.8	34.8	stuck	CALLS	Baseline 34.8% (calls 9 vs 11); skipped
+00820e90	46.4	48.0	improved	CODEGEN	v5_delay_then_flag98: split delay/flag98/count test before returning score (6 variants tested, g3_1399)

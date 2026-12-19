@@ -1,0 +1,3 @@
+0084e440	25.4	25.4	stuck	SHAPE	Baseline 25.4% (+5B, insn 66%); skipped
+0082c230	51.0	51.0	stuck	FLAGS	3 flag/local-WString variants tested (g3_1399) <= 51.0%; dropping // FLAGS dropped to 37.1%
+00489c90	37.2	37.2	stuck	SHAPE	Baseline 37.2% (-2B, insn 78%); skipped
