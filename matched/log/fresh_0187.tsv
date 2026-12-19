@@ -1,0 +1,5 @@
+006d2a30	11.3	1.0	yes	/O2 /Gy	PixelStorm::RibbonCrossRenderer::vf01 partial
+006f6990	19.2	1.0	yes	/O2 /Gy	FUN_006f6990 partial
+0077d2f0	9.3	1.0	yes	/O2 /Gy	FUN_0077d2f0 partial
+0077d340	9.3	1.0	yes	/O2 /Gy	FUN_0077d340 partial
+00789150	100.0	1.0	yes	/O2 /Gy /arch:SSE2	FUN_00789150

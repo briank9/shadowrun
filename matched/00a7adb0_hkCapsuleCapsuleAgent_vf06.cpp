@@ -1,0 +1,23 @@
+// FUNCTION: 0x00a7adb0
+// NAME: hkCapsuleCapsuleAgent::vf06
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+struct Mgr {
+    void** vtbl;
+    void vf04(unsigned short k, void* p) {
+        ((void (__thiscall*)(Mgr*, unsigned short, void*))vtbl[0x10 / 4])(this, k, p);
+    }
+};
+struct hkCapsuleCapsuleAgent {
+    virtual ~hkCapsuleCapsuleAgent();
+    int m4;
+    Mgr* m_mgr;
+    unsigned short m_keys[3];
+    void vf06(void* p);
+};
+void hkCapsuleCapsuleAgent::vf06(void* p) {
+    for (int i = 0; i < 3; ++i) {
+        if (m_keys[i] != 0xffff) m_mgr->vf04(m_keys[i], p);
+    }
+    delete this;
+}

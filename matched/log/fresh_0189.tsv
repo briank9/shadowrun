@@ -1,0 +1,5 @@
+00a6a9c0	100.0	1.0	yes	/O2 /Gy	hkConvexListShape::vf09
+00a755f0	5.9	1.0	yes	/O2 /Gy	hkMultiRayConvexAgent::vf06 partial
+00a76fc0	100.0	1.0	yes	/O2 /Gy	hkMultiSphereTriangleAgent::vf06
+00a78950	100.0	1.0	yes	/O2 /Gy	hkCapsuleTriangleAgent::vf06
+00a7adb0	100.0	1.0	yes	/O2 /Gy	hkCapsuleCapsuleAgent::vf06
