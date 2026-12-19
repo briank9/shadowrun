@@ -28046,7 +28046,7 @@ matched/0071f3d0_Net_SendBitstreamUntilAck.cpp	ca5d282c63cf	0071f3d0	Net_SendBit
 matched/0071f4f0_Wrap_00897480.cpp	41fb7fd52a51	0071f4f0	Wrap_00897480	100.0	93
 matched/0071f550_ObjMgr_AddEntityUpdate.cpp	95705962d4f2	0071f550	ObjMgr_AddEntityUpdate	100.0	1211
 matched/0071fa10_std_bad_alloc_ctor_dtor.cpp	8ad5be64a605	0071fa10	std::bad_alloc::ctor_dtor	98.5	1570
-matched/00720040_NetMsg_SendConnectRequest.cpp	1e70f854c408	00720040	NetMsg_SendConnectRequest	6.7	31
+matched/00720040_NetMsg_SendConnectRequest.cpp	1e70f854c408	00720040	NetMsg_SendConnectRequest	100.0	466
 matched/00720220_Net_HandleMessage.cpp	20171afb154d	00720220	Net_HandleMessage	100.0	475
 matched/00720400_Net_SendTechSyncMessage.cpp	605354519ee8	00720400	Net_SendTechSyncMessage	100.0	375
 matched/00720580_Net_SendMagicHandshake.cpp	c625f560a64e	00720580	Net_SendMagicHandshake	100.0	371

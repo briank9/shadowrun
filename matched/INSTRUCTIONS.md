@@ -1700,3 +1700,31 @@ These are single-address results unless several addresses are listed: try them, 
 - A ctor that stores `this` to [ebp-4] and reloads it before every store is `// FLAGS: /Od /Gy` (004a8590).
 - Static-guard bits shared in one $S1 mask prove the code was written inline in that function (004d7310).
 - DEAD END: 00b7e4ff, 00b7676b call LTCG custom-register helpers.
+
+## LESSONS FROM THE HELD GEMINI PRs #1293-#1420 (Dec 19; retry queue, each with the address that showed it)
+Single-address results: try them, do not assume them.
+### Wwise (cl 13.10, `// COMPILER: 1310`, /O2 /Gy)
+- `m_sub = mem ? new (mem) SubA() : 0` (ternary placement new after AkMalloc) inside if/else + tail call `return m_sub->Init()` (009ac2a0, 88 -> 100).
+- Walk two pointers in the `for` header: `bool* pUsed = m_used; for (unsigned i = 0; i < m_count; ++i, ++p)` with `++pUsed` (009bf460, 59.5 -> 100).
+- AkArray::AddLast(val): `if (n >= m_cap) { if (!Grow(8)) return 0; } if (n < m_cap) return m_end++; return 0;` + `new (p) int(val)` (009c1970, 72.8 -> 100).
+- `unsigned char bFlag : 1;` (byte-sized bitfield, not unsigned int) for `and dl,-2` on a byte (009baf70, 42 -> 100).
+- `if (!pp) { ...; return ch; } return *pp;` keeps `add eax,8; jne` right after the Exists loop (009ca420, 35 -> 100).
+- Combine the cases in one condition, `(type == 2 && v != 0.0f) || (type == 1 && v != (float)m_56)`; nested ifs drop to 44% (009b33d0, 80.5 -> 97.2).
+- Check the node stride against the imul/lea: 24B (`data[5]`), not 12B (00994640, 99.1 -> 100).
+- `while (p < pLast) { *p = p[1]; ++p; }` gives the `rep movsd` + `mul 0xaaaaaaab` erase sequence (009bd1b0, 97.6).
+### VS2005
+- CAS retry loop: `do { ...; prev = comp; comp = InterlockedCompareExchange(...); } while (comp != prev);` avoids a setne/test flag (004bcba0, 46.7 -> 100).
+- Dead `cmp reg,reg` copy loop = an inlined vector erase(begin, end): call `copy_impl(last, f14, first)` with a local `last = f14`;
+  passing `last` twice folds the loop away (0059ab10, 27.5 -> 100).
+- __thiscall with an apparent `out*` argument returned in eax on every path = a 4-byte non-POD struct returned by value (00770d50, 85 -> 100).
+- 2-byte-unrolled string compare ending in `sbb eax,eax; sbb eax,-1` = `#pragma intrinsic(strcmp)` (00a4de70).
+- 16-byte `struct { double a; int c; int d; }` passed by value with only a and c set: xorps/movq pairs, `/O2 /arch:SSE2 /Gy` (0074f3f0, 27 -> 100).
+- A `volatile int` field stops a 32-bit load being narrowed to `mov dx, word ptr`; add `/fp:fast` to stop the fstp/fld spill across it (00be5760, 27 -> 100).
+- `__restrict` on two output pointer parameters hoists both loads and reorders the stores (0043cae0, 77 -> 86.6).
+- A static pointer loaded into a local BEFORE the counter update in a logging macro (`LogSlot* log = cached;`) (00696ee0, 97.2 -> 100).
+- Functions cloned from similar.py can differ in one immediate: compare every constant (004ca8f0, 98.2 -> 100).
+- Large SSE2/EH functions need the default flags; `/O2 /Gy` without /arch:SSE2 collapses them (00933210, 00bd4340, 006048d0, 009656a0).
+- `/O1 /Gy` helps some small STL pair lookups (007785b0, 18 -> 34).
+- DEAD ENDS: unused `__declspec(align(16))` / __m128 locals do not force `and esp,-16` (00544900); if/else-if chain as a switch (00632520, 88 -> 16);
+  FindEntryByNameB in the member initializer list (00bd9080, 57 -> 22).
+- When Ghidra cuts a function in mid-branch, write the complete body, not one shortened to the listed size (006adb50).
