@@ -559,6 +559,15 @@ State at the end of 2026-12-17: broker and merge loop off, no open PRs, no Gemin
    c. Mixed build that runs, 1-3 weeks after b: our functions at their original addresses + original bytes for the
       rest; launch and debug until it plays (needs an xlive.dll, GFWL is dead).
    d. Full source build: months, moves with matching. Later: replace the ~110 XLIVE.DLL calls (GFWL) with stubs.
+   Resources are data, not code: they are not decompiled and not counted in the 71,469 functions. Copy them unchanged from
+   the original exe into a full source build through a .rc file (c. keeps the original exe's own). The exe has:
+   - `SPAFILE` (RT_RCDATA, language 1033, file offset 0xD996B8, 664,622 bytes), e.g. `SPAFILE RT_RCDATA "SPAFILE.spa"`.
+     Already extracted by tools/spa.py (the raw files stay in the git-ignored bin/spa). It contains the compressed
+     `4D5307D6.original.xlast`.
+   - icons + icon groups, one dialog, string tables, version info, manifest, and the Games Explorer data
+     (type `DATA`: `__GDF_XML`, `__GDF_THUMBNAIL`), most of them in several languages. Not extracted yet.
+   The code that uses the SPAFILE IDs (achievements, presence, matchmaking) is normal matching work. TODO: find where the IDs
+   from docs/spa.md appear as constants in the game code and use the developers' names there.
 7. **Other VS .NET 2003 code.** The Rich header lists 133 Utc1310_CPP objects + 5 at build 4035; not all are Wwise:
    00b8de36, 00ba4f52, 00ba4ecc matched only with COMPILER 1310. Scan the whole exe for 2003 habits (inc/dec under /O2,
    `call dword ptr [reg+N]`, no /GS cookie), map the 2003 ranges, rescore partials there with 1310.
