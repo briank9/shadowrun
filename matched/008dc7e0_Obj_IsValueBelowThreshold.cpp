@@ -1,5 +1,5 @@
-// FLAGS: /O2 /Gy /EHsc
-// STATUS: 30.8% original uses fcompi (not fcompp+fnstsw) and returns bool-style xor al,al on the false path; flags /G6 unknown to the compiler
+// STATUS: MATCH (bool return with /O2 /Gy /fp:fast /arch:SSE2 emits fcompi + xor al,al)
+// FLAGS: /O2 /Gy /fp:fast /arch:SSE2
 struct ThrObj {
     char pad_0[0x8d];
     unsigned char flag8d;
@@ -10,12 +10,7 @@ struct ThrObj {
 float __stdcall Prop_ReadFloat0x284(void);
 
 // FUNCTION: 008dc7e0
-int __stdcall Obj_IsValueBelowThreshold(ThrObj* o) {
-    if (o->flag8d == 0) {
-        return 0;
-    }
-    if (Prop_ReadFloat0x284() <= o->thr_a4) {
-        return 1;
-    }
-    return 0;
+bool __stdcall Obj_IsValueBelowThreshold(ThrObj* o) {
+    if (!o->flag8d) return false;
+    return Prop_ReadFloat0x284() <= o->thr_a4;
 }

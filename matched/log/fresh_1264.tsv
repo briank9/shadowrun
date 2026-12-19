@@ -1,0 +1,5 @@
+008dc7e0	100.0	52	10	/O2 /Gy /fp:fast /arch:SSE2	matched; bool return + /fp:fast /arch:SSE2
+00b90e9b	100.0	25	5	/O1 /Gy	matched; /O1 /Gy pushes Helper arg before stores
+00b974ca	30.8	12	10	/O2 /Gy	partial; word byte-swap movzx ecx,ah vs mov ch,al/cl,ah
+00b974dc	30.8	12	4	/O2 /Gy	partial; same family as 00b974ca at +0x12
+00b9990f	30.8	12	4	/O2 /Gy	partial; same family as 00b974ca at +0x0a

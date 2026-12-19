@@ -1,0 +1,2 @@
+00415380	67.9	53	5	/O2 /Gy /EHsc	partial; 0x80000000 hoisted before vptr store
+0049b970	67.9	53	5	/O2 /Gy	partial; lea ecx,[eax+8]; test ecx,ecx vs add eax,8
