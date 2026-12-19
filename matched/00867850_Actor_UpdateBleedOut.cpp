@@ -1,4 +1,6 @@
-// STATUS: 34.7% Initial handle registers differ. Three movss + cvtps2pd reloads instead of cvtss2sd shift the remaining code by 9 bytes.
+// FUNCTION: 0x00867850
+// STATUS: 35.0% improved from 34.7% (1771B vs 1762B) by direct Vec3(x-o.x, y-o.y, z-o.z) return in operator-
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -42,7 +44,7 @@ struct Vec3 {
     Vec3() {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
-    Vec3 operator-(const Vec3& o) const { Vec3 r; r.x = x - o.x; r.y = y - o.y; r.z = z - o.z; return r; }
+    Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
     Vec3* FromDir(const Vec3& dir);                   // 0x4e6980
 };
 struct Pair {
@@ -166,7 +168,6 @@ struct Actor {
     void UpdateBleedOut();
 };
 
-// FUNCTION: 00867850
 void Actor::UpdateBleedOut()
 {
     Actor* volatile self = this;

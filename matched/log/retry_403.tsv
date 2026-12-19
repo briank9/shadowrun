@@ -1,0 +1,3 @@
+004af900	87.5	192	0	/O2 /Gy	deferred; rotated scratch regs after switch (192/192B exact)
+00514380	12.0	1281	0	-	deferred; large far function (1281B)
+00957840	15.0	1366	0	-	deferred; large far function (1366B)
