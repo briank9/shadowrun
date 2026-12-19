@@ -1,0 +1,3 @@
+009bf700	69.0	169	2	cl1310 /O2 /Gy	NO_FILE; 171/169B, res=2 single-exit branch
+009c11d0	100.0	169	2	cl1310 /O2 /Gy	MATCH: inverted if (m_table) branch
+009e0e70	0.0	169	0	cl1310 /O2 /Gy	DEAD END: SSE curve interpolation (not staged)
