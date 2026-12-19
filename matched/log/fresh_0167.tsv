@@ -1,0 +1,5 @@
+004af780	7.8	1.0	yes	/O2 /Gy	FUN_004af780 partial
+006b89c0	55.6	2.0	yes	/O2 /Gy /EHs-c-	ParticleSystemInstance factory partial
+0071e760	66.7	2.0	yes	/O2 /Gy	Query_ValidatedHandle partial
+00825250	63.5	2.0	yes	/O2 /Gy	sr::Action_Threat::vf02 partial
+00a3f800	54.7	2.0	yes	/O2 /Gy /EHs-c-	hkSkeletonMapper scalar dtor partial

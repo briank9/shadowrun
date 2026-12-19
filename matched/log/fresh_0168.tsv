@@ -1,0 +1,5 @@
+00a4f1d0	63.5	2.0	yes	/O2 /Gy	hkBufferedStreamWriter::vf02 partial
+00a55b30	48.4	2.0	yes	/O2 /Gy /EHs-c-	hkTriSampledHeightFieldCollection dtor partial
+00a5b920	36.5	2.0	yes	/O2 /Gy	hkRemoveTerminalsMoppModifier::vf02 partial
+00a89710	23.8	2.0	yes	/O2 /Gy	hkSymmetricAgentLinearCast::vf09 partial
+00a97920	0.0	1.0	yes	/O2 /Gy	Havok_FUN_00a97920 stub (custom CC)
