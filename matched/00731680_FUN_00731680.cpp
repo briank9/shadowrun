@@ -1,27 +1,29 @@
-// STATUS: 0.0% first attempt
-struct IFace731680 {
-    virtual void Del(int flags);
+// FUNCTION: 0x00731680
+// STATUS: PARTIAL (0.0%)
+struct Obj {
+    virtual void scalar_dtor(int flags);
 };
-struct Elem731680 {
-    char pad_0[0x2c];
-    IFace731680* p2c;
-    IFace731680* p30;
-    IFace731680* p34;
-    IFace731680* p38;
+struct Slot {
+    char pad[0x20];
 };
-struct Arr731680 {
-    void Clear(unsigned int idx);
+struct Entry {
+    char pad[0x2c];
+    Obj* p0;
+    Obj* p1;
+    Obj* p2;
+    Obj* p3;
 };
-#define DEL731680(p) do { void** vt_ = *(void***)(p); void (__thiscall *f_)(void*, int) = (void (__thiscall*)(void*, int))vt_[0]; f_((p), 1); } while (0)
-// FUNCTION: 00731680
-void Arr731680::Clear(unsigned int idx) {
-    Elem731680* e = (Elem731680*)((char*)this + (idx << 5));
-    if (e->p2c != 0) DEL731680(e->p2c);
-    if (e->p30 != 0) DEL731680(e->p30);
-    if (e->p34 != 0) DEL731680(e->p34);
-    if (e->p38 != 0) DEL731680(e->p38);
-    e->p2c = 0;
-    e->p34 = 0;
-    e->p30 = 0;
-    e->p38 = 0;
+struct Owner {
+    void Clear(int idx);
+};
+void Owner::Clear(int idx) {
+    Entry* e = (Entry*)((char*)this + (idx << 5));
+    if (e->p0) e->p0->scalar_dtor(1);
+    if (e->p1) e->p1->scalar_dtor(1);
+    if (e->p2) e->p2->scalar_dtor(1);
+    if (e->p3) e->p3->scalar_dtor(1);
+    e->p0 = 0;
+    e->p2 = 0;
+    e->p1 = 0;
+    e->p3 = 0;
 }
