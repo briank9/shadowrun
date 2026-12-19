@@ -1,0 +1,5 @@
+00858b00	53.7	1.0	yes	/O2 /Gy /arch:SSE2	FUN_00858b00 partial
+00b53de0	26.9	1.0	yes	/O2 /Gy /EHs-c-	hkReorientAction::vf06 partial
+00b69440	20.4	2.0	yes	/O2 /Gy /EHs-c-	hkVehicleInstance::vf0C partial
+0041f610	41.3	1.0	yes	/O2 /Gy /EHsc	std::bad_alloc::ctor_dtor partial
+00493aa0	22.9	1.0	yes	/O2 /Gy	StrTable_FindIndex partial
