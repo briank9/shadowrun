@@ -1,0 +1,3 @@
+009b2650	100.0	45	4	/O2 /Gy	COMPILER 1310, MATCH
+009b3230	97.3	30	3	/O2 /Gy	COMPILER 1310, exact 147B; eax/edx vs ecx/eax at final vcall
+009b3300	97.3	20	1	/O2 /Gy	COMPILER 1310, exact 147B; eax/edx vs ecx/eax at final vcall

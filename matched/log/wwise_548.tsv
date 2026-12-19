@@ -1,0 +1,3 @@
+009b5fe0	95.9	25	2	/O2 /Gy	COMPILER 1310, exact 147B; edx/eax swap at final vcall
+009cad50	44.2	30	3	/O2 /Gy	COMPILER 1310, 142/147B; eax/ecx swap in loop head
+009d65c0	51.7	25	2	/O2 /Gy	COMPILER 1310, 140/147B; flipped end branch and exit order
