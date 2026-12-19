@@ -1,0 +1,3 @@
+00aa2870	100.0	60	3	/O2 /Gy	MATCH (// COMPILER: RTM turns lea ebp,[edi+8] into mov ebp,8, 622/622 B)
+00c0b9e0	100.0	964	34	/O2 /Gy	MATCH (decl velA/velB after c11 + bypass ja on fA.mul4 + mul4 p[0] ptr-store + setMul4 3 const float& + horizontalAdd3 2 const float&)
+00bf2d10	100.0	0	0	/O2 /Gy	MATCH (submitted in PR #888)

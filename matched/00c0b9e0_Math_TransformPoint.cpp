@@ -1,15 +1,15 @@
-// STATUS: 97.2% identity joins J_ on: J_(c->f28 * i2->dt + out[2]), x, x + c->b.w; left: 126 fld dword ptr [ecx + 0x8] | b06 fld dword ptr [esp + 0x18]
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
     __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; }
-    __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; }
+    __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { const float& ax = a.x; const float& ay = a.y; const float& az = a.z; x = ax * b.x; y = ay * b.y; z = az * b.z; }
     __forceinline void setMul4(const float& s, const hkVector4& a) { x = s * a.x; y = s * a.y; z = s * a.z; }
     __forceinline void mul4(float s) { x *= s; y *= s; z *= s; }
-    __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; }
+    __forceinline void mul4(const hkVector4& a) { float* p = &x; p[0] *= a.x; y *= a.y; z *= a.z; }
     __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; }
-    __forceinline float horizontalAdd3() const { return x + y + z; }
+    __forceinline float horizontalAdd3() const { const float& r0 = x; const float& r1 = y; return x + y + z; }
 };
 struct Info1 { char pad_0[0x40]; float tau; };
 struct Info2 { float f0; float dt; };
@@ -40,11 +40,11 @@ template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00c0b9e0
 void Math_TransformPoint(Info1* i1, Info2* i2, Jac* c, Body* A, Body* B, float* out)
 {
-    hkVector4& velA = A->vel;
-    hkVector4& velB = B->vel;
     float x = J_(J_(c->f28 * i2->dt + out[2]));
     out[2] = J_(x);
     float c11 = c->f2c;
+    hkVector4& velA = A->vel;
+    hkVector4& velB = B->vel;
     hkVector4 dA; dA.setSub4(velA, A->v50);
     hkVector4 dB; dB.setSub4(velB, B->v50);
     const hkVector4& ja = c->a;
@@ -75,7 +75,7 @@ void Math_TransformPoint(Info1* i1, Info2* i2, Jac* c, Body* A, Body* B, float* 
     hkVector4 fB;
     hkVector4 fA; fA.setMul4(v, A->invMass);
     fB.setMul4(v, B->invMass);
-    fA.mul4(ja);
+    fA.mul4(c->a);
     fB.mul4(c->b);
     velA.add4(fA);
     velB.add4(fB);

@@ -1,0 +1,3 @@
+00bea300	94.4	280	10	/O2 /Gy	compound pin { float& q = x; q *= a.x; } ... in Vec4::mul fixed t1.x in diagonal (93.9->94.4%, 18->16 differ); cross #1 & rotate y/z m[0]/m[1] remain
+00bf1ff0	93.8	240	9	/O2 /Gy	unchanged; sub esp 0x2c vs 0x4c (empty 0x20..0x2f, cr at 0x30, e.x at 0x40); direct e.y/e.z/e.x matched compute order (insn 85.3%) but byte 80.4%
+00a962e0	96.9	280	19	/O2 /Gy	z=z before z=a.z*r+z in addMul4 fixed z-term (93.7->94.5%); gsk.m_z0=0 right after gsk.m_dimA fixed prologue (94.5->96.9%, 1 insn left: mov [esp+0x4c], eax)

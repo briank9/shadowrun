@@ -1,4 +1,4 @@
-// STATUS: 97.1% code identical; only stack-slot coloring differs (rdtsc temps / hits base vs loop pointer / typeA / hkBool slots), same as sister 00aa94f0
+// STATUS: 98.8% improved from 97.1% via per-site 4B rdtsc temps + struct { pair, typeA, i }; only this/i (0x1c<->0x2c) and tol (0x18 vs 0x1c) differ
 // FLAGS: /O2 /Gy
 // LthkWorld::getPenetrations (Havok hkpWorld::getPenetrations variant, sister of 00aa94f0): broadphase AABB query into an
 // hkInplaceArray<pair,128>, then for every hit run the dispatcher's getClosestPoints function.
@@ -33,7 +33,7 @@ __forceinline void TimerBeginList(const char* n, const char* s) {
     if (h < (TimerBeginListCommand*)m.end) {
         h->name = n;
         h->firstSplit = s;
-        h->setTime();
+        struct { unsigned lo; } t; _ReadWriteBarrier(); *(volatile unsigned*)&t.lo = (unsigned)__rdtsc(); h->time = *(volatile unsigned*)&t.lo;
         m.cur = (char*)(h + 1);
     }
 }
@@ -152,21 +152,38 @@ void LthkWorld::getPenetrations(const hkpCollidable* collA, const hkpCollisionIn
     }
     hkInplaceArray<hkpBroadPhaseHandlePair, 128> hits;
     m_broadPhase->querySingleAabb(aabb, hits);
-    hkpBroadPhaseHandlePair* pair = hits.m_data;
-    int typeA = collA->getShape()->getType();
+    struct { hkpBroadPhaseHandlePair* pair; int typeA; int i; } _s;
+    _s.pair = hits.m_data;
+    _s.typeA = collA->getShape()->getType();
 
-    TimerCmd("Stnarrowphase");
-    for (int i = hits.getSize() - 1; i >= 0; pair++, i--) {
-        const hkpTypedBroadPhaseHandle* tp = pair->m_b;
+    {
+        MonitorStream& m = MonitorStream::getInstance();
+        TimerSplitCommand* h = (TimerSplitCommand*)m.cur;
+        if (h < (TimerSplitCommand*)m.end) {
+            h->name = "Stnarrowphase";
+            struct { unsigned lo; } t; _ReadWriteBarrier(); *(volatile unsigned*)&t.lo = (unsigned)__rdtsc(); h->time = *(volatile unsigned*)&t.lo;
+            m.cur = (char*)(h + 1);
+        }
+    }
+    for (_s.i = hits.getSize() - 1; _s.i >= 0; _s.pair++, _s.i--) {
+        const hkpTypedBroadPhaseHandle* tp = _s.pair->m_b;
         const hkpCollidable* collB = (const hkpCollidable*)tp->getOwner();
         if (collA == collB) continue;
         if (!m_collisionFilter->isCollisionEnabled(*collA, *collB)) continue;
         const hkpShape* shapeB = collB->getShape();
         if (!shapeB) continue;
         int typeB = shapeB->getType();
-        GetPenetrationsFunc f = input.m_dispatcher->getGetPenetrationsFunc(typeA, typeB);
+        GetPenetrationsFunc f = input.m_dispatcher->getGetPenetrationsFunc(_s.typeA, typeB);
         f(*collA, *collB, input, collector);
         if (collector.getEarlyOut()) break;
     }
-    TimerCmd("lt");
+    {
+        MonitorStream& m = MonitorStream::getInstance();
+        TimerSplitCommand* h = (TimerSplitCommand*)m.cur;
+        if (h < (TimerSplitCommand*)m.end) {
+            h->name = "lt";
+            struct { unsigned lo; } t; _ReadWriteBarrier(); *(volatile unsigned*)&t.lo = (unsigned)__rdtsc(); h->time = *(volatile unsigned*)&t.lo;
+            m.cur = (char*)(h + 1);
+        }
+    }
 }

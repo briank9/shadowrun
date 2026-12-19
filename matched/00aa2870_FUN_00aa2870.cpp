@@ -1,4 +1,5 @@
-// STATUS: 97.3% real size 622 (TSV 619), unrolled fabsf loop initializes ebp with LEA instead of MOV, adjusting alignment
+// STATUS: MATCH
+// COMPILER: RTM
 // FLAGS: /O2 /Gy
 #include <math.h>
 #include <float.h>

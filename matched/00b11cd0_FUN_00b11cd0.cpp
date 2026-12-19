@@ -1,4 +1,4 @@
-// STATUS: 93.0% last row of outP (t.r^T*q): x87 operand consumption order (orig fld c2.x first, fld+fmulp for z); row orders/helpers/fp:fast tried
+// STATUS: MATCH (100.0%) (double)(t.r.c2.x * qx) forces fld c2.x first without float spill, keeping x87 operands in register order
 // Static Havok helper with register args (eax=bTc, esi=bTa, edi=outN); Caller() only gives the register convention.
 // FLAGS: /O2 /Gy
 typedef float hkReal;
@@ -50,7 +50,7 @@ static __declspec(noinline) void FUN_00b11cd0(const hkTransform& bTc, const hkTr
     hkReal qx = p.x - t.t.x; hkReal qy = p.y - t.t.y; hkReal qz = p.z - t.t.z;
     outP.x = t.r.c0.x * qx + t.r.c0.y * qy + t.r.c0.z * qz;
     outP.y = t.r.c1.x * qx + t.r.c1.y * qy + t.r.c1.z * qz;
-    outP.z = t.r.c2.x * qx + t.r.c2.y * qy + t.r.c2.z * qz;
+    outP.z = (hkReal)((double)(t.r.c2.x * qx) + t.r.c2.y * qy + t.r.c2.z * qz);
     outP.w = 0.0f;
     outN.w = d - a->radius - b->radius;
 }

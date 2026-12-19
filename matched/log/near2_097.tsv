@@ -1,0 +1,3 @@
+00a4cd40	100.0	0	0	default	MATCH (submitted in PR #888)
+00b39b50	100.0	180	3	/O2 /Gy /EHsc	MATCH; v2_15 (planes[i].dot4xyz1(b[j]) + *J0_(&a[j])) + knobs J_(x ? x : x) inside J0_
+00aa96d0	98.8	480	18	/O2 /Gy	improved from 97.1% via per-site 4B rdtsc temps + struct { pair, typeA, i }; only this/i (0x1c<->0x2c) and tol (0x18 vs 0x1c) differ (6 insns)

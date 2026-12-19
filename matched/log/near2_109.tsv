@@ -1,0 +1,3 @@
+00af4450	94.6%	400	16	/O2 /Gy /EHsc	vol cast on in.m_bodyB fixed bodyB-before-bodyA load order (93.2->94.6%); 6 cache byte-load/reg insns remain
+00a97c00	93.2%	270	8	/O2 /Gy	1276/1276 B code identical; frame layout keeps preserved byte at esp+0x39 with 4B gap at 0x40..0x43 vs ours at esp+0x0f
+00b11cd0	100.0%	166	7	/O2 /Gy	MATCH: (double)(t.r.c2.x * qx) forces fld c2.x first + fld/fmulp for z without 32-bit float spill
