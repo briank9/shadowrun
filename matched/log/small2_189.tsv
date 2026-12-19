@@ -1,0 +1,20 @@
+00594550	100.0	51	0		already matched
+005add60	100.0	51	0		already matched
+005bebb0	100.0	51	0		already matched
+005cc8a0	100.0	51	0		already matched
+00608660	100.0	51	0		already matched
+0060dbd0	100.0	51	0		already matched
+00611eb0	100.0	51	0		already matched
+00611ef0	100.0	51	0		already matched
+00645ff0	100.0	51	0		already matched
+0065fea0	100.0	51	0		already matched
+00689e00	100.0	51	0		already matched
+0069d400	100.0	51	0		already matched
+006bac80	100.0	51	0		already matched
+006de240	100.0	51	0		already matched
+006ec0f0	100.0	51	0		already matched
+006fda10	100.0	51	0		already matched
+0072a200	100.0	51	0		already matched
+007450c0	19.6	51	5	/O1 /Gy	skipped: NRVO/flag stack slot & edx/eax regalloc diff
+00745100	45.1	51	0		skipped: twin of 007450c0
+0075dc80	41.2	51	4	/O2 /Gy	skipped: add ecx,0x18 pointer fold diff
