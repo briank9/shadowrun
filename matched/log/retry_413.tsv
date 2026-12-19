@@ -1,0 +1,1 @@
+0072d680	20.4%	10	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 20.4%; RTM 20.4%, /Ox 20.4%, /fp:fast 20.4%, /O1 11.7%, 1310 compile fail
