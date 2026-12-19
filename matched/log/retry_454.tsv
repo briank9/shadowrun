@@ -1,0 +1,3 @@
+009f6c50	90.6%	10	yes	1310 /O2 /Gy /arch:SSE	existing scratch gemini_g4_009f6c50_1.cpp 90.6% (g4_2 78.1%, g3 34.4%)
+009c1650	90.2%	15	yes	1310 /O2 /Gy	existing scratch gemini_g4_009c1650_2.cpp 90.2%; lt_loop 88.5%, end_local 49.2%, SP1 44.3%, res_after 19.7%, early_ret 13.1%
+009994c0	89.9%	15	yes	1310 /O2 /Gy	existing scratch gemini_g4_009994c0_4.cpp 89.9%; set_no_not 75.3%, flip_if 56.2%, res_var 38.8%, flip_else 24.2%
