@@ -1,98 +1,92 @@
-// STATUS: 10.7%
-// FUNCTION: 0x00a60fd0
+// STATUS: PARTIAL 11.3%
 // FLAGS: /O2 /Gy
+// FUNCTION: 00a60fd0
+// NAME: Havok_FUN_00a60fd0
 
-extern float g_fltConst; // 0x110fde8
-
-struct RefObj {
-    void* vtbl;
-    unsigned short memSize; // +0x4
-    short refCount;         // +0x6
+struct hkArray {
+    void* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+    void Reserve(int a, int b, int c); // 0x00a61320
 };
 
-struct SmallArr {
-    void* data;
-    int size;
-    unsigned int cap; // 0x80000000 init
-    void PushMany(const void* src, int count, int start);
+extern "C" void __cdecl SortOrInit(void* data, int a, int b, unsigned char c); // 0x00a61480
+
+struct Base1 {
+    virtual ~Base1() {}
+    unsigned short m_memSizeAndFlags; // +0x04
+    unsigned short m_refCount;        // +0x06
+    unsigned int m_type;              // +0x08
+    unsigned int m_userData;          // +0x0c
 };
 
-struct SortCmp {
-    char dummy;
+struct Base2 {
+    virtual ~Base2() {}
+    void* m_pChild; // +0x14
 };
 
-void SortRange(void* data, int start, int last, SortCmp cmp);
-
-struct BaseA {
-    virtual ~BaseA();
-    int f8;  // +0x8
-    int fc;  // +0xc
-};
-
-struct BaseB {
-    virtual ~BaseB();
+struct Range {
+    int m_first;
+    int m_count;
 };
 
 struct ShapeDesc {
-    unsigned char pad0[0x10];
-    float f10, f14, f18, f1c;
-    int f20, f24;
+    unsigned char pad00[0x10];
+    float m_a[4]; // +0x10
+    int m_i0;     // +0x20
+    int m_i1;     // +0x24
 };
 
-struct OptList {
-    void* data;
-    int count;
-};
-
-struct MyShape : public BaseA, public BaseB {
-    ShapeDesc* desc;   // +0x14
-    int f18;           // +0x18
-    int f1c;           // +0x1c
+struct MyShape : public Base1, public Base2 {
+    int m_18;         // +0x18
+    int m_1c;         // +0x1c
     unsigned char pad20[0x20];
-    float f40, f44, f48, f4c;
-    float f50, f54, f58, f5c;
-    float f60;         // +0x60
-    unsigned char f64; // +0x64
+    float m_40[4];    // +0x40
+    float m_50[4];    // +0x50
+    float m_60;       // +0x60
+    unsigned char m_64; // +0x64
     unsigned char pad65[3];
-    int f68;           // +0x68
+    int m_68;         // +0x68
     unsigned char pad6c[8];
-    SmallArr arr;      // +0x74
+    hkArray m_arr;    // +0x74
 
-    void PostInit();
-    MyShape(ShapeDesc* d, const OptList* opts);
+    void PostInit(); // 0x00a60290
+    MyShape(void* pChild, const Range* pRange);
 };
 
-MyShape::MyShape(ShapeDesc* d, const OptList* opts) {
-    *(short*)((char*)this + 6) = 1;
-    f8 = 0;
-    fc = 0xb;
-    desc = d;
-    arr.data = 0;
-    arr.size = 0;
-    arr.cap = 0x80000000;
-    RefObj* r = (RefObj*)desc;
-    if (r->memSize != 0) {
-        r->refCount += 1;
+extern float g_defaultFloat; // 0x0110fde8
+
+MyShape::MyShape(void* pChild, const Range* pRange) {
+    m_refCount = 1;
+    m_type = 0;
+    m_userData = 0xb;
+    m_pChild = pChild;
+    m_arr.m_data = 0;
+    m_arr.m_size = 0;
+    m_arr.m_capacityAndFlags = 0x80000000;
+    unsigned short* pObj = (unsigned short*)m_pChild;
+    if (pObj[2] != 0) {
+        pObj[3] += 1;
     }
-    f40 = d->f10;
-    f44 = d->f14;
-    f48 = d->f18;
-    f4c = d->f1c;
-    f18 = d->f20;
-    f1c = d->f24;
-    f68 = 0;
-    f60 = g_fltConst;
-    f64 = 6;
-    f5c = 0.0f;
-    f58 = 0.0f;
-    f54 = 0.0f;
-    f50 = 0.0f;
+    ShapeDesc* d = (ShapeDesc*)pChild;
+    m_40[0] = d->m_a[0];
+    m_40[1] = d->m_a[1];
+    m_40[2] = d->m_a[2];
+    m_40[3] = d->m_a[3];
+    m_18 = d->m_i0;
+    m_1c = d->m_i1;
+    m_68 = 0;
+    m_60 = g_defaultFloat;
+    m_64 = 6;
+    m_50[3] = 0.0f;
+    m_50[2] = 0.0f;
+    m_50[1] = 0.0f;
+    m_50[0] = 0.0f;
     PostInit();
-    if (opts) {
-        arr.PushMany(0, (int)opts->data, opts->count);
-        if (arr.size > 1) {
-            SortCmp cmp;
-            SortRange(arr.data, 0, arr.size - 1, cmp);
+    if (pRange) {
+        m_arr.Reserve(0, pRange->m_first, pRange->m_count);
+        if (m_arr.m_size > 1) {
+            SortOrInit(m_arr.m_data, 0, m_arr.m_size - 1, 0);
         }
     }
 }

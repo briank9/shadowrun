@@ -1,0 +1,3 @@
+00ac6c70	36.4	220	yes	/O2 /Gy	partial Havok monitor/rdtsc with volatile __rdtsc() (3 versions)
+00b603c0	84.7	222	yes	/O2 /Gy	partial 222/222B exact size; Max2A/Max2B flips m1/m2 test ah,0x41
+009ddca0	41.6	233	yes	/O2 /Gy	partial Wwise cl 13.10 rollback init
