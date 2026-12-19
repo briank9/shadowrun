@@ -1,0 +1,6 @@
+addr	status	pct	attempts	note
+004199d0	PARTIAL	17.3%	2	Exact twin of 00419980
+00461f30	PARTIAL	17.3%	2	Exact twin of 00419980 with stride 0x28
+004f5980	PARTIAL	24.0%	5	Exact 75B size; register allocation swaps edi/eax for GetTickCount()
+0057fdb0	MATCH	100.0%	5	if (obj->count > 0) return p != 0 && mgr->Call2(&p, p5);
+00595d60	MATCH	100.0%	3	Local int idx = s->idx; Cell* c = &banks[s->bank].cells[idx];

@@ -1,0 +1,6 @@
+addr	status	pct	attempts	note
+005c0420	MATCH	100.0%	1	Pointer-range loop counting matching items
+00610072	PARTIAL	15.8%	1	Mid-function EH fragment
+0065e960	MATCH	100.0%	1	strcmp(s, o->s) == 0 with /Oi
+0065e9b0	MATCH	100.0%	2	strcmp(s, o->s) != 0 with /Oi
+006fee00	MATCH	100.0%	1	Conditional trigger via g_mgr->v5 and m_4b0.Check()
