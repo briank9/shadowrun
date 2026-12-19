@@ -1,0 +1,5 @@
+00a68a80	100.0	0.0	yes	/O2 /Gy /EHsc	matched hkConvexTranslateShape::vf01 (59B): twin of 00a56f80 m_childShape at +0x18
+00a692a0	100.0	0.0	yes	/O2 /Gy /EHsc	matched hkConvexTransformShape::vf01 (59B): twin of 00a56f80 m_childShape at +0x18
+00a6bc50	100.0	0.0	yes	/O2 /Gy /EHsc	matched hkBvShape::vf01 (59B): twin of 00a56f80 m_childShape at +0x18
+00aa4610	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	matched hkWorldRayCaster::ctor_dtor (59B): align(16) LocalCaster 0x50B with m_40/m_44 zeroed
+00aa5260	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	matched hkSimpleWorldRayCaster::ctor_dtor (59B): align(16) LocalCaster 0x40B with m_30/m_34 zeroed

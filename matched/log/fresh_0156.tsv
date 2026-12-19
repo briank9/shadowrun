@@ -1,0 +1,5 @@
+00b4e7d0	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	matched Havok::hk_00b4e7d0 (59B): hkArray::pushBack member helper at +0x3c
+00b58720	94.9	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	partial hkConstrainedSystemFilter::vf01 (59B): single reg swap ecx vs esi
+00b6e0a0	23.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	partial hkBaseObject::ctor_dtor (59B): inline hkArray dtor stride 0x30
+00b9991b	79.7	0.0	yes	/O2 /Gy /EHsc /MD	partial FUN_00b9991b (59B): wcscmp intrinsic exact 59/59B, reg swap eax/ecx/edx
+00bdadf0	11.3	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	partial Havok_FUN_00bdadf0 (59B): union-find path compression
