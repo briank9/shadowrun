@@ -1,0 +1,3 @@
+00a42e70	6.5	10	1	/O2 /Gy	sampleQsTransforms partial
+00a680b0	21.6	10	1	/O2 /Gy	hkConvexVerticesShape::castRay partial with rdtsc timer
+00a921e0	7.0	10	1	/O2 /Gy	hkMultiSphereAgent ctor partial

@@ -1,0 +1,3 @@
+0062c4f0	73.3	10	1	/O2 /Gy /arch:SSE2	CharacterPhantomGlue::vf27 626/626B, SSE2 double-promoted
+00a41d60	23.9	10	1	/O2 /Gy	Constraint vector math partial
+00b53510	19.0	10	1	/O2 /Gy	hkSpringAction::applyAction partial
