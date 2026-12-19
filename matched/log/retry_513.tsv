@@ -1,0 +1,3 @@
+0099e330	45.1%	10	2	/O2 /Gy /EHsc /arch:SSE2 /MD	No matched/ file; scratch gemini_g4_0099e330_2.cpp confirmed 45.1% (ties main)
+004d7310	44.7%	20	6	/O2 /Gy /EHsc /arch:SSE2 /MD	SP1/RTM/Ox/fp:fast all 44.7% (main 44.9%), /O1 12.3%, 1310 compile fail
+0049fc30	44.8%	20	6	/O2 /Gy /EHsc /arch:SSE2 /MD	SP1/Ox 44.8%, RTM 44.6%, /fp:fast 6.7%, /O1 6.6%, 1310 3.9%
