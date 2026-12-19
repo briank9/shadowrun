@@ -1,0 +1,3 @@
+005d9f20	0.0	469	0	/O2 /Gy /EHsc	deferred: idiv helper
+005fb910	0.0	472	0	/O2 /Gy /arch:SSE2	deferred: SSE2 vector helper
+004bf1e0	100.0	473	0	/O2 /Gy /arch:SSE2	Quat::Lerp
