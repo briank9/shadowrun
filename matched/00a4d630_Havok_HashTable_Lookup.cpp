@@ -1,5 +1,6 @@
-// STATUS: 88.1% - reads key from the 2nd arg and sets the bool via signed setle (both match); the original loads the out pointer AFTER the cmp, ours loads it before (store order/register swap ecx/eax).
+// FLAGS: /O2 /Gy
 // FUNCTION: 00a4d630
+struct BoolRes { bool v; };
 struct HashTable {
     unsigned* slots;
     char pad_4[4];
@@ -16,9 +17,11 @@ struct HashTable {
         }
         return mask + 1;
     }
-    void Lookup(bool* out, unsigned key);
+    BoolRes Lookup(unsigned key);
 };
 
-void HashTable::Lookup(bool* out, unsigned key) {
-    *out = (int)Probe(key) <= (int)mask;
+BoolRes HashTable::Lookup(unsigned key) {
+    BoolRes r;
+    r.v = (int)Probe(key) <= (int)mask;
+    return r;
 }

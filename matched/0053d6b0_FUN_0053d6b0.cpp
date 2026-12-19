@@ -1,18 +1,17 @@
-// STATUS: 48.4% x87 asin tail and BuildPerspective arg order still differ
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <math.h>
 
 extern const float kArcEps;
 struct Sphere { int pad[3]; float radius; };
-struct Geom {
-  void BuildPerspective(float zNear, float zFar, float* fov, float aspect, int out);
-};
+struct Geom;
+void BuildPerspective(Geom* g, float zNear, float zFar, float* fov, float aspect);
 
 // FUNCTION: 0053d6b0
-void TryArc(Geom* g, Sphere* s, float dist, int out)
+void TryArc(Geom* g, Sphere* s, float dist)
 {
   float rad = s->radius;
   if (rad > dist + kArcEps)
     return;
   float fov = asin(rad / dist) * 2.0f;
-  g->BuildPerspective(dist - s->radius, s->radius + dist, &fov, 1.0f, out);
+  BuildPerspective(g, dist - s->radius, s->radius + dist, &fov, 1.0f);
 }
