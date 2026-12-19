@@ -1,0 +1,5 @@
+009cb600	48.6	109	1	/O2 /Gy	NOFILE->48.6% partial (cl 13.10)
+0099c270	33.6	111	5	/O2 /Gy	NOFILE->33.6% 113B vs 111B (2B mov edi,edi loop pad; explicit g_head=0; g_tail=0 hoists 0 to edi)
+009ba130	0.0	0	0	/O2 /Gy	NOFILE; deferred for later pass
+009cb750	74.8	111	6	/O2 /Gy	NOFILE->74.8% exact 111B size; int return + ternary Val* v = (p==e)?0:&p->val
+0099d890	7.1	112	1	/O2 /Gy	NOFILE->7.1% partial (cl 13.10)
