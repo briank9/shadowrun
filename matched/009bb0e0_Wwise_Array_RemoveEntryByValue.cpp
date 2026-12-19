@@ -1,82 +1,87 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
-struct Child {
-    void ClearCounter();
-    virtual void Vf0();
-    virtual void Vf4();
+struct ChildObj {
+    virtual void Vf00();
+    virtual void Vf04();
     virtual void Release();
+
+    void ClearParent();
 };
 
-struct Val {
-    Child* pChild;
-    unsigned long pad;
-    unsigned char flags;
+struct ChildEntry12 {
+    ChildObj* pObj;
+    int id;
+    unsigned char bFlag : 1;
 };
 
-struct MapStruct {
-    unsigned long key;
-    Val item;
+struct KeyItem16 {
+    int key;
+    ChildEntry12 item;
 };
 
 struct KeyArray {
-    unsigned long m_uReserved;
-    MapStruct* m_pItems;
-    MapStruct* m_pEnd;
+    unsigned int m_cap;
+    KeyItem16* m_begin;
+    KeyItem16* m_end;
 
-    void Unset(unsigned long key);
-
-    Val* Exists(unsigned long key) {
-        MapStruct* p = m_pItems;
-        MapStruct* pEnd = m_pEnd;
-        while (p != pEnd) {
-            if (p->key == key)
+    KeyItem16* FindIt(int key) {
+        KeyItem16* cur = m_begin;
+        KeyItem16* end = m_end;
+        while (cur != end) {
+            if (cur->key == key)
                 break;
-            ++p;
+            ++cur;
         }
-        if (p != pEnd)
-            return &p->item;
-        return 0;
+        return cur;
     }
+
+    ChildEntry12* Exists(int key) {
+        KeyItem16* it = FindIt(key);
+        return (it != m_end) ? &it->item : 0;
+    }
+
+    void Unset(int key);
 };
 
-struct Container {
-    char pad0[0x2c];
-    KeyArray m_map;
+struct ParentObj {
+    virtual void Vf00(); virtual void Vf04(); virtual void Vf08(); virtual void Vf0C();
+    virtual void Vf10(); virtual void Vf14(); virtual void Vf18(); virtual void Vf1C();
+    virtual void Vf20(); virtual void Vf24(); virtual void Vf28(); virtual void Vf2C();
+    virtual void Vf30(); virtual void Vf34(); virtual void Vf38(); virtual void Vf3C();
+    virtual void Vf40(); virtual void Vf44(); virtual void Vf48(); virtual void Vf4C();
+    virtual void Vf50(); virtual void Vf54(); virtual void Vf58(); virtual void Vf5C();
+    virtual void Vf60(); virtual void Vf64(); virtual void Vf68(); virtual void Vf6C();
+    virtual void Vf70(); virtual void Vf74(); virtual void Vf78(); virtual void Vf7C();
+    virtual void Vf80(); virtual void Vf84(); virtual void Vf88(); virtual void Vf8C();
+    virtual void Vf90(); virtual void Vf94(); virtual void Vf98(); virtual void Vf9C();
+    virtual void VfA0(); virtual void VfA4(); virtual void VfA8(); virtual void VfAC();
+    virtual void VfB0(); virtual void VfB4(); virtual void VfB8(); virtual void VfBC();
+    virtual void VfC0(); virtual void VfC4(); virtual void VfC8(); virtual void VfCC();
+    virtual void VfD0(); virtual void VfD4(); virtual void VfD8(); virtual void VfDC();
+    virtual void VfE0(); virtual void VfE4(); virtual void VfE8();
+    virtual void VfEC();
 
-    virtual void Vf00(); virtual void Vf04(); virtual void Vf08(); virtual void Vf0c();
-    virtual void Vf10(); virtual void Vf14(); virtual void Vf18(); virtual void Vf1c();
-    virtual void Vf20(); virtual void Vf24(); virtual void Vf28(); virtual void Vf2c();
-    virtual void Vf30(); virtual void Vf34(); virtual void Vf38(); virtual void Vf3c();
-    virtual void Vf40(); virtual void Vf44(); virtual void Vf48(); virtual void Vf4c();
-    virtual void Vf50(); virtual void Vf54(); virtual void Vf58(); virtual void Vf5c();
-    virtual void Vf60(); virtual void Vf64(); virtual void Vf68(); virtual void Vf6c();
-    virtual void Vf70(); virtual void Vf74(); virtual void Vf78(); virtual void Vf7c();
-    virtual void Vf80(); virtual void Vf84(); virtual void Vf88(); virtual void Vf8c();
-    virtual void Vf90(); virtual void Vf94(); virtual void Vf98(); virtual void Vf9c();
-    virtual void Vfa0(); virtual void Vfa4(); virtual void Vfa8(); virtual void Vfac();
-    virtual void Vfb0(); virtual void Vfb4(); virtual void Vfb8(); virtual void Vfbc();
-    virtual void Vfc0(); virtual void Vfc4(); virtual void Vfc8(); virtual void Vfcc();
-    virtual void Vfd0(); virtual void Vfd4(); virtual void Vfd8(); virtual void Vfdc();
-    virtual void Vfe0(); virtual void Vfe4(); virtual void Vfe8();
-    virtual void Vfec();
+    unsigned char pad[0x2c];
+    KeyArray m_table; // +0x30
 
-    int RemoveEntry(unsigned long key);
+    int RemoveEntryByValue(int id);
 };
 
 // FUNCTION: 009bb0e0
-int Container::RemoveEntry(unsigned long key) {
-    int res = 1;
-    Val* pVal = m_map.Exists(key);
-    if (pVal) {
-        if (!(pVal->flags & 1)) {
-            pVal->pChild->ClearCounter();
-            pVal->pChild->Release();
-        }
-        m_map.Unset(key);
+int ParentObj::RemoveEntryByValue(int id) {
+    int eResult = 1;
+    ChildEntry12* p = m_table.Exists(id);
+    if (!p) {
+        eResult = 0xf;
     } else {
-        res = 0xf;
+        if (!p->bFlag) {
+            p->pObj->ClearParent();
+            p->pObj->Release();
+        }
+        m_table.Unset(id);
     }
-    Vfec();
-    return res;
+    VfEC();
+    return eResult;
 }
