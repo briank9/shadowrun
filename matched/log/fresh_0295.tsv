@@ -1,0 +1,5 @@
+00740620	MATCH	100.0	00740620_Stream_WriteArray8.cpp	writes count, reserves 8*count, loops Archive_WriteDwordPair
+00802420	MATCH	100.0	00802420_sr_State_Aim_ctor_dtor.cpp	EH unwind dtor with member Sub at +0x48
+008250b0	MATCH	100.0	008250b0_sr_Action_Threat_ctor_dtor.cpp	EH unwind dtor with member Sub at +0x58
+0082e9d0	MATCH	100.0	0082e9d0_sr_Action_Cinema_ctor_dtor.cpp	EH unwind dtor with member Sub at +0x58
+00a645c0	MATCH	100.0	00a645c0_hkExtendedMeshShape_vf08.cpp	hkArrayBase& arr = m_items keeps esi base

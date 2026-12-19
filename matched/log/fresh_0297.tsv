@@ -1,0 +1,5 @@
+00abad10	MATCH	100.0	00abad10_hkLimitedHingeConstraintData_vf00.cpp	deleting dtor releasing m_ref at +0xb0 class 0x2a
+00ac3bc0	PARTIAL	43.6	00ac3bc0_Havok_hk_00ac3bc0.cpp	type==7 dual loop vs single call (93 vs 94 bytes)
+00b424c0	MATCH	100.0	00b424c0_Havok_hk_00b424c0.cpp	sub.init + quatToMat + x87 zero/one stores
+00b4e190	MATCH	100.0	00b4e190_hkClassNameRegistry_ctor_dtor.cpp	omit /EHsc so ctor is selected over __ehhandler$
+00b58880	MATCH	100.0	00b58880_hkShapeCollectionFilter_ctor_dtor.cpp	MI ctor with 5 vptr bases
