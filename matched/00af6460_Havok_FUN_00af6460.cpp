@@ -1,0 +1,18 @@
+// STATUS: MATCH
+// FLAGS: /O2 /Oy /Gy
+struct Vec3 {
+    float x, y, z;
+};
+
+struct Vec4 {
+    float x, y, z, w;
+};
+
+// FUNCTION: 00af6460
+void __cdecl dot3_triple(const Vec3* a0, const Vec3* b0, const Vec3* a1, const Vec3* b1, const Vec3* a2, const Vec3* b2, Vec4* out)
+{
+    out->x = a0->x * b0->x + a0->y * b0->y + a0->z * b0->z;
+    out->y = a1->x * b1->x + a1->y * b1->y + a1->z * b1->z;
+    out->z = a2->x * b2->x + a2->y * b2->y + a2->z * b2->z;
+    out->w = 0.0f;
+}
