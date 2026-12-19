@@ -1,22 +1,16 @@
-// STATUS: 16.1% hotpatch prologue+frame match; original keeps counter in esi (push esi) and copies n to ecx, ours uses edx/eax
 // FLAGS: /O1 /Oy- /Gy /hotpatch
-// Str_NulLengthChecked
-long __stdcall Str_NulLengthChecked(char* p, int n, int* out);
 // FUNCTION: 00a12969
-long __stdcall Str_NulLengthChecked(char* p, int n, int* out)
-{
-  if (n != 0) {
-    int c = n;
-    do {
-      if (*p == 0) break;
-      p = p + 1;
-      n = n - 1;
-    } while (n != 0);
-    if (n != 0) {
-      if (out == 0) return 0;
-      *out = c - n;
-      return 0;
-    }
+long __stdcall Str_NulLengthChecked(const char* psz, unsigned int cchMax, unsigned int* pcchLength) {
+  long hr = 0;
+  unsigned int cch = cchMax;
+  while (cchMax && (*psz != '\0')) {
+    psz++;
+    cchMax--;
   }
-  return 0x80070057;
+  if (cchMax == 0) {
+    hr = (long)0x80070057;
+  } else if (pcchLength) {
+    *pcchLength = cch - cchMax;
+  }
+  return hr;
 }

@@ -1,30 +1,21 @@
-// STATUS: 32.7% frame is sub 0xc in original, ours sub 0x8 (extra 4-byte local not reproduced); loop and calls match
-// FUNCTION: 00897620
-struct Bits {
-    void ClearAll();
-};
-
-struct PairPtr {
-    Bits** begin;
-    Bits** end;
-    int extra;
-};
-
+// FLAGS: /O2 /Gy
+struct Bits { void ClearAll(); };
+struct Triple { int pad; Bits** begin; Bits** end; };
+struct Sub { void CopyPairFrom(Triple* out); };
 struct Owner {
-    char pad_0[0x3a8];
-    void CopyPairFrom(PairPtr* out);
-    void Iter_ForEachEntryCall();
+  char pad_0[0x3a8];
+  Sub sub;
+  void Iter_ForEachEntryCall();
 };
-
-void Owner::Iter_ForEachEntryCall()
-{
-    PairPtr r;
-    CopyPairFrom(&r);
-    Bits** cur = r.begin;
-    Bits** end = r.end;
-    while (cur != end) {
-        Bits* b = *cur;
-        cur = cur + 1;
-        b->ClearAll();
-    }
+// FUNCTION: 00897620
+void Owner::Iter_ForEachEntryCall() {
+  Triple r;
+  sub.CopyPairFrom(&r);
+  Bits** cur = r.begin;
+  Bits** end = r.end;
+  while (cur != end) {
+    Bits** t = cur;
+    cur++;
+    (*t)->ClearAll();
+  }
 }
