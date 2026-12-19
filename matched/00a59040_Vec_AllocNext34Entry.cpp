@@ -9,6 +9,7 @@ struct Vec34 {
 };
 
 // FUNCTION: 00a59040
+// FLAGS: /O2 /Gy /EHsc
 int Vec34::AllocNext34Entry()
 {
     if (count == (int)(cap & 0x3fffffffU)) {

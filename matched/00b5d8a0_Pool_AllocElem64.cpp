@@ -9,6 +9,7 @@ struct Pool64 {
 };
 
 // FUNCTION: 00b5d8a0
+// FLAGS: /O2 /Gy /EHsc
 int Pool64::AllocElem64()
 {
     if (count == (int)(cap & 0x3fffffffU)) {
