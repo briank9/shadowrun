@@ -1,0 +1,3 @@
+00b69720	MATCH	100.0%	1	543/543B; out-of-line ~hkBaseObject tail jmp, 11+1 removeReference, 3 hkArray
+00616c70	SKIP	-	0	unworked before turn limit
+00b19cd0	SKIP	-	0	unworked before turn limit
