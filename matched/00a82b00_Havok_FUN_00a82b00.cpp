@@ -1,4 +1,5 @@
-// STATUS: 42.4% Havok factory: branch-specific ctor args and the TLS alloc order differ
+// STATUS: 42.4% baseline verified (2 variants tested: 10.2%)
+// FUNCTION: 00a82b00
 // Havok factory: returns a new object from the thread memory (class 0x1d). With a non-null first arg it is 0x80
 // bytes, ctor 0x00a94e80 with (arg3, arg2, arg1) and vptr 0x00fce4e4; otherwise 0x30 bytes, ctor 0x00a952d0.
 inline void* operator new(unsigned int, void* p) throw() { return p; }

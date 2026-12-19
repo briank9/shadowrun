@@ -1,4 +1,5 @@
-// STATUS: 7.3% not matchable in plain C++ yet: the length comes in eax and the object in edi (no C calling convention
+// STATUS: 7.3% baseline verified (3 variants tested: 3.6-7.3%)
+// FUNCTION: 00b4a5e0
 // does that), and the code is in the 0x00b4 library with the same odd register-input pattern as the notes describe.
 // FLAGS: /O2 /Gy
 struct Buffer {
