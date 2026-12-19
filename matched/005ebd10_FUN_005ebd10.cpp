@@ -1,4 +1,4 @@
-// STATUS: 97.5% bitfield copy: operand order of the first xor (s^d vs d^s) differs
+// STATUS: MATCH (direct p->a..d = s->a..d instead of Record::Copy(p, s) fixes first XOR operand order)
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
 struct Record {
@@ -16,6 +16,6 @@ void __stdcall Record_CopyNullable_005ebd10(Record* p, const Record* s) {
         p->a = 0; p->b = 0; p->c = 0; p->d = 0;
         p->value = s->value;
         _ReadWriteBarrier();
-        Record::Copy(p, s);
+        p->a = s->a; p->b = s->b; p->c = s->c; p->d = s->d;
     }
 }
