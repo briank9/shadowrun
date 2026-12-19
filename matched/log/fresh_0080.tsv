@@ -1,0 +1,5 @@
+00a61930	100.0	1.0	yes	/O2 /Gy	hkMoppBvTreeShape::vf08
+00a63730	100.0	1.0	yes	/O2 /Gy	hkGroupFilter::vf01
+00a88300	100.0	2.0	yes	/O2 /Gy	hkTransformAgent::vf09
+00a94380	94.4	2.0	yes	/O2 /Gy	hkSymmetricAgentFlipBodyCollector::vf01 partial (dl vs al)
+00aa33a0	100.0	1.0	yes	/O2 /Gy	Havok::hk_00aa33a0
