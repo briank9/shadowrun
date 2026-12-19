@@ -1,0 +1,3 @@
+00594170	100.0	20	1	default	literal 3.402820018375656e+38f hoists movss above vptr store
+0060b6a0	100.0	20	1	default	literal 1.0f hoists movss above vptr store
+00b9ad0d	100.0	20	1	/O1 /Gy	single class Obj9a : Poly9a with : f4(0), f8(a)

@@ -1,14 +1,10 @@
-// STATUS: 22.7% partial; see log
+// STATUS: 100.0% MATCH (constructor returning this instead of void Init(), default SSE2 flags)
 struct Obj86f7c0 {
-  float f0;
-  float f4;
-  int f8;
-  void Init();
+    float f0;
+    float f4;
+    int f8;
+    Obj86f7c0();
 };
 
 // FUNCTION: 0086f7c0
-void Obj86f7c0::Init() {
-  f0 = 0.0f;
-  f4 = 0.0f;
-  f8 = 0;
-}
+Obj86f7c0::Obj86f7c0() : f0(0.0f), f4(0.0f), f8(0) {}
