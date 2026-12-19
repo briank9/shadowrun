@@ -1,5 +1,5 @@
-00679dd0	0.0	0.0	no		adjustor thunk
-0077ca30	0.0	0.0	no		adjustor thunk
-007aadf0	0.0	0.0	no		adjustor thunk
-00862970	0.0	0.0	no		adjustor thunk
-00a3fc90	100.0	0.0	yes	/O2 /Gy /EHs-c-	new file, MATCH
+00679dd0	100.0	2	1	/O2 /Gy /EHsc	add ecx, 0x18 tail-call member forward
+0077ca30	100.0	2	1	/O2 /Gy /EHsc	add ecx, 0x08 tail-call member forward
+007aadf0	100.0	2	1	/O2 /Gy /EHsc	add ecx, 0x08 tail-call member forward
+00862970	100.0	2	1	/O2 /Gy /EHsc	add ecx, 0x08 tail-call member forward
+00a3fc90	100.0	2	1	/O2 /Gy /EHsc	signed int member div m_num/m_denom

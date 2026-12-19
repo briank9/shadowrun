@@ -1,10 +1,11 @@
 // STATUS: MATCH
-// FUNCTION: 00a4ffd0
-// FLAGS: /O2 /Gy /EHs-c-
-struct hkSocket {
-    int __thiscall vf08(int, int, int);
+// FLAGS: /O2 /Gy /EHsc
+struct S_00a4ffd0 {
+    int run(int a, int b, int c);
 };
 
-int __thiscall hkSocket::vf08(int, int, int) {
-    return 1;
+// FUNCTION: 00a4ffd0
+int S_00a4ffd0::run(int a, int b, int c) {
+    (void)a; (void)b; (void)c;
+    return 0x1;
 }

@@ -1,10 +1,11 @@
 // STATUS: MATCH
-// FUNCTION: 00a3fcc0
-// FLAGS: /O2 /Gy /EHs-c-
-struct hkInterleavedSkeletalAnimation {
-    int __thiscall vf05(int);
+// FLAGS: /O2 /Gy /EHsc
+struct S_00a3fcc0 {
+    int run(int a);
 };
 
-int __thiscall hkInterleavedSkeletalAnimation::vf05(int) {
-    return 2;
+// FUNCTION: 00a3fcc0
+int S_00a3fcc0::run(int a) {
+    (void)a;
+    return 0x2;
 }

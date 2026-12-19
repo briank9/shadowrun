@@ -1,10 +1,11 @@
 // STATUS: MATCH
-// FUNCTION: 00a52350
-// FLAGS: /O2 /Gy /EHs-c-
-struct hkSphereShape {
-    int __thiscall vf05(int);
+// FLAGS: /O2 /Gy /EHsc
+struct S_00a52350 {
+    int run(int a);
 };
 
-int __thiscall hkSphereShape::vf05(int) {
+// FUNCTION: 00a52350
+int S_00a52350::run(int a) {
+    (void)a;
     return 0x14;
 }
