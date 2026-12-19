@@ -1,0 +1,12 @@
+008a65b0	100.0	45	0		already matched
+008de140	75.6	78	2	/O2 /Gy	skipped: switch table layout differs
+00924720	100.0	45	0		already matched
+00924750	100.0	45	0		already matched
+00940370	100.0	45	0		already matched
+00959770	100.0	45	0		already matched
+00984a90	100.0	45	0		already matched
+0098a1c0	31.2	80	0		skipped: CRT SSE2 movapd probe
+00b754b7	100.0	45	0		already matched
+00b777fe	100.0	45	0		already matched
+00b77e9c	100.0	45	0		already matched
+00b78565	100.0	45	0		already matched

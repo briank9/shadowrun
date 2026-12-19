@@ -1,0 +1,20 @@
+006f1fe0	100.0	45	0		already matched
+00704c80	100.0	45	0		already matched
+007121f0	100.0	45	0		already matched
+0072b6c0	100.0	45	0		already matched
+00771320	100.0	45	0		already matched
+0077be10	100.0	45	0		already matched
+007843d0	100.0	45	5	/O2 /Gy	matched by returning Pair by value
+00797d60	100.0	45	0		already matched
+00797d90	100.0	45	0		already matched
+0079f0e0	100.0	45	0		already matched
+007a5f50	100.0	45	0		already matched
+007ab680	100.0	45	0		already matched
+007ab6b0	100.0	45	0		already matched
+007ab6e0	100.0	45	0		already matched
+007b17c0	100.0	45	0		already matched
+007b4710	13.3	45	0		skipped: backward move loop with edx diff
+00802ec0	100.0	45	0		already matched
+00836eb0	100.0	45	0		already matched
+00887a40	100.0	45	0		already matched
+0089d990	100.0	45	0		already matched
