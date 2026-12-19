@@ -1,0 +1,3 @@
+005fa400	0.0	0.0	NOFILE	DEFERRED	Large function (1080B); no existing source/scratch
+009cd9e0	0.0	0.0	NOFILE	DEFERRED	Wwise Media_CopyBufferRowsAlloc (1090B); only info file exists
+00b78e57	0.0	0.0	NOFILE	DEFERRED	Static-init (1106B); no existing source/scratch
