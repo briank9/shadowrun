@@ -1,0 +1,3 @@
+00752550	84.8	132	3	default	unchanged; 3 loop shapes tested (while/for/do-while)
+007f00a0	84.8	223	1	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged; STL map<WS,float>::operator[] eax/ecx/edx rotation
+00805cd0	84.8	92	4	default	unchanged; 4 float/store orderings tested (regressed to 34-42%)
