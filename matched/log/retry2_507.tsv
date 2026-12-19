@@ -1,0 +1,4 @@
+00610040	1.6	2	3	/O2 /Gy /EHsc	partial; real size > 2 (TSV 2), full dtor implemented
+00f01534	84.0	25	4	/O1 /Gy /Os	partial; exact 25/25B instructions, call/jns reloc differs
+00af3450	10.8	28	4	/O1 /Gy	partial; custom register cc in original (eax/ecx/esi)
+00aa06d0	38.2	34	4	/O2 /Gy	partial; custom register cc in original (esi/eax)
