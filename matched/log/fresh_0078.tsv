@@ -1,0 +1,5 @@
+008bcbd0	0.0	11.4	partial	stdcall with 0x10B Arg inline ctor; missing self-ptr frame slot
+00915e10	0.0	11.4	partial	0x44B Arg inline ctor; missing self-ptr frame slot
+00a561e0	0.0	100.0	new_match	Havok heightfield bv tree virtual method, matched 35/35B
+00b4c640	0.0	100.0	new_match	Havok snprintf release string wrapper, matched 35/35B
+00b50a10	0.0	100.0	new_match	Havok platform object writer virtual method, matched 35/35B

@@ -1,0 +1,5 @@
+004a87c0	0.0	37.1	partial	FPO-disabled /Oy- transition apply; t in esi vs [ebp-4]
+004eaa20	0.0	68.6	partial	Stream virtual Read(&out, 4) wrapper, 31B vs 35B
+00534cd0	0.0	100.0	new_match	Save separate local copy int saved before Next(&tmp), matched 35/35B
+005ad680	0.0	54.3	partial	16B conditional struct copy (*dst = *src); movq+movq vs movq+mov+mov
+005b0c90	0.0	54.3	partial	16B conditional struct copy (*dst = *src), same shape as 005ad680
