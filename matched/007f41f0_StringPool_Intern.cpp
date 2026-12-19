@@ -1,5 +1,4 @@
-// STATUS: 42.4% structure/calls exact (probe loop, inline strcmp, WS assign); left: name param not kept in ebp (orig ebp=&name, edi=h; ours ebp=h, name reloaded from stack) -> register names shift through the body
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// STATUS: 44.6% dropped // FLAGS: override to use defaults (42.4%->44.6%)
 #include <string.h>
 #pragma intrinsic(strcmp)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);

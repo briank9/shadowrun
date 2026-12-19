@@ -1,4 +1,4 @@
-// STATUS: 30.0% only diff: original computes (x>>2)&0xffff in eax then mov esi,eax; ours computes straight into esi (score low from shifted rows)
+// STATUS: 58.1% (353/353B) removed local v, assigned n.v directly in if/else (30.0%->58.1%); original keeps n.v in esi
 #include <string.h>
 #pragma intrinsic(memset)
 struct IdBits { unsigned lo : 2; unsigned idx : 16; unsigned hi : 14; };
@@ -57,16 +57,16 @@ struct ProjectileArmedUpdate {
 void ProjectileArmedUpdate::vf03(Arg*) {
   Blk n;
   n.abc.c = 0;
-  unsigned v = 0;
   Proj* p = ResolveAt400();
   char on = p->on;
   n.abc.a = p->kind;
   n.abc.b = on;
   if (on) {
     n.abc.c = p->sub;
-    v = (p->bits3d8 >> 2) & 0xffff;
+    n.v = (p->bits3d8 >> 2) & 0xffff;
+  } else {
+    n.v = 0;
   }
-  n.v = v;
   if (blk.Differs(n) || !dirty) {
     blk.Set(n);
     bits.Clear();
