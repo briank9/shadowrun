@@ -1,0 +1,5 @@
+009a3360	0.0	10	0	/O2 /Gy	COMPILER 1310, sret regalloc diff (same family as 009a1570)
+009a34c0	0.0	10	0	/O2 /Gy	COMPILER 1310, sret regalloc diff (same family as 009a1570)
+009d9290	0.0	10	0	/O2 /Gy	custom calling conv (eax index), deferred
+009dad30	48.6	45	2	/O2 /Gy	COMPILER 1310, switch branch layout diff
+00aa55f0	0.0	10	0	/O2 /Gy /EHsc /arch:SSE2	Havok LTCG custom edi arg

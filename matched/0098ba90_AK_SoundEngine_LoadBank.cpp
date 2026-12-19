@@ -1,4 +1,4 @@
-// STATUS: 81.9%
+// STATUS: 81.9% cl 13.10 eax/ecx swap between zero and cb
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 struct BankCmd {

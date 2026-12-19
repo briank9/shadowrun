@@ -1,4 +1,4 @@
-// STATUS: 49.1%
+// STATUS: 49.1% cl 13.10 vtable store scheduling between zero blocks
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 struct Base1 {
