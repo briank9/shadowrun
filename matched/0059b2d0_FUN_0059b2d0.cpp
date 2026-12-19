@@ -1,0 +1,18 @@
+// FUNCTION: 0059b2d0
+// NAME: FUN_0059b2d0
+// SIZE: 103
+// COMPILER: RTM
+// FLAGS: /O2 /Gy /arch:SSE2
+
+struct Vec3_0059b2d0 {
+    float x, y, z;
+    Vec3_0059b2d0& DivBy(float s);
+};
+
+Vec3_0059b2d0& Vec3_0059b2d0::DivBy(float s) {
+    float inv = (float)(1.0 / (double)s);
+    x = (float)((double)x * (double)inv);
+    y = (float)((double)y * (double)inv);
+    z = (float)((double)z * (double)inv);
+    return *this;
+}

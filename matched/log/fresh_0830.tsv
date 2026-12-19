@@ -1,0 +1,3 @@
+007c2980	100.0	15	1	/O2 /Gy	FUN_007c2980 exact match (111B): /GS cookie + virtual +0x58 + memcpy 0x200
+0084ddd0	19.9	10	1	/O2 /Gy	Level_ProcessEntityList nested cache loop partial (327B)
+0085bd50	13.6	10	1	/O2 /Gy /arch:SSE2	FUN_0085bd50 SSE2 float const stores partial (110B)
