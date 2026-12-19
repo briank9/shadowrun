@@ -1,4 +1,5 @@
-// STATUS: 20.8% Havok x87 bisection test; original uses hkToIntFast inline asm (fld r; fistp dword i, dead stores kept) - not reproducible without __asm
+// COMPILER: RTM
+// STATUS: 23.4% RTM (was 20.8% SP1); original uses hkToIntFast inline asm
 // FLAGS: /O2 /Gy /QIfist
 struct __declspec(align(16)) hkVector4 { float x, y, z, w; };
 extern const hkVector4 g_hkZero;

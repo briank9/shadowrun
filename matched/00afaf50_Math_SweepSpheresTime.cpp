@@ -1,4 +1,5 @@
-// STATUS: 68.2% Perpendicular axis indices use lea instead of mov, shifting the tail. x87 normalization order differs.
+// COMPILER: RTM
+// STATUS: 92.2% RTM match (892 vs 898 bytes); minor x87 operand order diff in final mul4/setAddMul4
 // FLAGS: /O2 /Gy
 #include <math.h>
 

@@ -1,5 +1,5 @@
-// STATUS: 63.0% partial (COMPILER 1310; was 57.7% with VS2005)
-// COMPILER: 1310
+// COMPILER: RTM
+// STATUS: MATCH
 // Havok hkpJobQueueUtils::popIntegrateJob-style: copy jobIn to jobOut, then split the job by sub type.
 struct hkpSimulationIsland;
 template<class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlags; };
