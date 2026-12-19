@@ -1,0 +1,3 @@
+00b1d9f0	PARTIAL	3.9	Sort_QuickSortByCallback with hkBool comparator (needs exact sret/loop layout)
+00b1dae0	PARTIAL	3.9	Sort_QuickSortPointers with hkBool comparator (needs exact sret/loop layout)
+00b253f0	PARTIAL	8.7	hk3AxisSweep::vf12 with TlsGetValue temp mem (needs exact hkLocalArray layout)

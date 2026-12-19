@@ -1,0 +1,3 @@
+00aa3a20	PARTIAL	9.9	hkMotion::ctor_dtor partial (x87 /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT)
+0060bbb0	PARTIAL	86.3	234==234 bytes; exact from 0x3c..0xe7 with align(16) Vec4 double-promoted lerp
+006173d0	PARTIAL	18.4	RigidBodyGlue::vf01 partial

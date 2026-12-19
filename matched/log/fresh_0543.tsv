@@ -1,0 +1,3 @@
+0076e920	PARTIAL	86.3	234==234 bytes; exact from 0x3c..0xe7 with align(16) Vec4 double-promoted lerp (same as 0060bbb0)
+00aa2b40	PARTIAL	11.1	Havok evaluation key check partial
+00a68c10	PARTIAL	91.5	236==236 bytes; add3 helper jumped 77.1% -> 91.5%
