@@ -1,0 +1,2 @@
+00bb48c5	67.2	58	7	/O1 /Oy- /Gy	x87 operand order and dst register timing differ
+0045d710	30.5	59	4	/O2 /Gy	stack/register order of o/flag vs begin differs
