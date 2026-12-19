@@ -1,0 +1,21 @@
+// FUNCTION: 0x00ab1cd0
+// FLAGS: /O2 /Gy /EHsc
+struct hkSphereMotion {
+    char pad[0xd0];
+    float m_x;
+    float m_y;
+    float m_z;
+    void vf06(const float* m);
+};
+
+void hkSphereMotion::vf06(const float* m) {
+    float a = m[0];
+    float b = m[5];
+    float r = a > b ? a : b;
+    float c = m[10];
+    float r2 = r > c ? r : c;
+    float inv = r2 > 0.0f ? (1.0f / r2) : 0.0f;
+    m_x = inv;
+    m_y = inv;
+    m_z = inv;
+}
