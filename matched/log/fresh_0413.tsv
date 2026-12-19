@@ -1,0 +1,3 @@
+00a8de10	7.4	90	2	/O2 /Gy	PARTIAL; not saved (expandAt returning Elem12*, full logic exact, reg rotation)
+00b01f00	0.0	30	0	/O2 /Gy /EHsc /arch:SSE2	skipped; large x87 vector transform
+006112a0	12.7	120	3	/O2 /Gy /EHsc /arch:SSE2	PARTIAL; not saved (HandleEntry volatile 64-bit check reg diff)
