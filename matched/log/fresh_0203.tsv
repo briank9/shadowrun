@@ -1,0 +1,5 @@
+00acc960	14.3	1	1	/O2 /Gy	custom eax arg on tail-call
+00accb50	14.3	1	1	/O2 /Gy	custom eax arg on tail-call
+00accba0	17.1	1	1	/O2 /Gy	custom eax arg on tail-call
+00accbf0	17.1	1	1	/O2 /Gy	custom eax arg on tail-call
+00b58690	30.0	1	1	/O2 /Gy	hkBool subobject and return lowering diff
