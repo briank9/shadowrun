@@ -1,0 +1,16 @@
+006ea940	100.0	48	0		already matched
+00714bd0	100.0	48	0		already matched
+00732890	100.0	48	0		already matched
+007340c0	100.0	48	0		already matched
+007645d0	81.2	48	0	/O2 /Gy	partial v2 (48B vs 48B; 3-insn reorder before vf28)
+00802610	100.0	48	0		already matched
+00810990	100.0	48	0		already matched
+0081d070	100.0	48	0		already matched
+0081e4e0	100.0	48	0		already matched
+00867510	29.2	48	0	/O2 /Gy	partial v1 (44B vs 48B; esi/edi reg alloc & reload)
+00883590	100.0	48	0		already matched
+008a5b80	100.0	48	0		already matched
+008b9da0	100.0	48	0		already matched
+008b9dd0	100.0	48	0		already matched
+008c0520	100.0	48	0		already matched
+008efa50	100.0	48	0		already matched
