@@ -1,0 +1,3 @@
+0060cd10	1.8	25	yes	/O2 /Gy	partial; raycast group with rdtsc
+00507960	0.0	15	yes	/O2 /Gy	partial; large 1013B function stub
+00a79410	0.5	20	yes	/O2 /Gy	partial; capsule-triangle helper with rdtsc
