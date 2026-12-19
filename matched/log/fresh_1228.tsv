@@ -1,0 +1,5 @@
+00939280	63.5	52	52	/O2 /Gy /EHsc /arch:SSE2	38.2% -> 63.5%: single class with int g=g_195a208; a=0; b=0x80000000; g_195a208=g+1; sub_flag=0; sub_vt=&g_subvt
+00939390	63.5	52	52	/O2 /Gy /EHsc /arch:SSE2	38.2% -> 63.5%: twin of 00939280
+009394a0	63.5	52	52	/O2 /Gy /EHsc /arch:SSE2	38.2% -> 63.5%: twin of 00939280
+009395b0	63.5	52	52	/O2 /Gy /EHsc /arch:SSE2	38.2% -> 63.5%: twin of 00939280
+00939a20	63.5	52	52	/O2 /Gy /EHsc /arch:SSE2	38.2% -> 63.5%: twin of 00939280

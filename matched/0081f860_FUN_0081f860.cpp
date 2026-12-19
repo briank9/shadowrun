@@ -1,4 +1,5 @@
-// STATUS: 84.6% partial (ctor: base ctor then vptr order not reproduced)
+// STATUS: MATCH (100.0% byte-identical, 52 bytes)
+// FUNCTION: 0x0081f860
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern const float g_0081f860_c;
 struct Base81 { virtual void BV(); char raw[0x20 - 4]; Base81(void* p); };
@@ -7,7 +8,6 @@ struct D81 : Base81 {
   D81(void* p);
   virtual void Vf();
 };
-
 // FUNCTION: 0081f860
-D81::D81(void* p) : Base81(p) { float c = g_0081f860_c; f24 = 0; f34 = 2; f2c = c; }
+D81::D81(void* p) : Base81(p) { f24 = 0; f34 = 2; f2c = 0.5f; }
 void D81::Vf() {}
