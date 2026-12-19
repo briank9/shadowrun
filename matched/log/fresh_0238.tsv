@@ -1,0 +1,5 @@
+00b32ea0	Havok::Vec20_PushBack	78	MATCH	hkArray<Elem20>::pushBack
+00b65950	Havok::hk_00b65950	78	MATCH	copy 4 floats from +0x80 then vcall vf5
+00b66650	hkBaseObject::ctor_dtor	78	MATCH	hkCharacterStateManager dtor releasing 11 refs
+005ee190	FUN_005ee190	79	12.7%	12.7% sync/copy helper layout differs
+00606860	Queue_ResetAndFlush	79	41.8%	41.8% 71/79B Tag(0) passed as 3 distinct temps vs 1 local

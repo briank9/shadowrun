@@ -1,0 +1,5 @@
+00607640	Obj_ResetIfChanged	79	41.8%	41.8% twin of 00606860
+00609ef0	Havok::hk_00609ef0	79	MATCH	4x3 float matrix copy
+0065d980	BitReader_Read32	79	MATCH	exact match of 0065d880 + rewind on !m_overflow
+006e8b40	PixelStorm::Offset::vf01	79	98.7%	98.7% 79/79B only mov ebx,[esp+0x10] vs [esp+0x14]
+0074dda0	FUN_0074dda0	79	MATCH	16-byte arg copy and helper call
