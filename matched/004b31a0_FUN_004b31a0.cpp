@@ -1,16 +1,29 @@
-// STATUS: 26.9% ctor: base call 0x4b2b90 and the 4 field stores in asm order are not reproduced (base ctor shape unknown)
-extern const float kC1, kC2, kZero;
-struct Base4 { Base4(int a); };
-struct Nbase { char p[0x7c]; int z80; float f84; float f88; };
-struct D : Nbase {
-  D(int a);
-  virtual void vf();
-  float c8c;
-};
+// STATUS: 41.0% partial with virtual Base4 and non-virtual InnerSub
+// FLAGS: /O2 /Gy /arch:SSE2
 // FUNCTION: 004b31a0
-D::D(int a) {
-  this->f84 = kC1;
-  this->f88 = kZero;
-  this->c8c = kC2;
-  this->z80 = 0;
+// NAME: FUN_004b31a0
+
+extern const float kC1; // 0xf0df24
+extern const float kC2; // 0xf0b038
+
+struct Base4 {
+    virtual void vf();
+    unsigned char pad04[0x7c];
+    Base4(int a); // 0x004b2b90
+};
+
+struct InnerSub {
+    float f84;   // +0x84
+    float f88;   // +0x88
+    InnerSub() : f84(kC1), f88(0.0f) {}
+};
+
+struct D : Base4 {
+    int z80;     // +0x80
+    InnerSub s;  // +0x84
+    float f8c;   // +0x8c
+    D(int a);
+};
+
+D::D(int a) : Base4(a), f8c(kC2), z80(0) {
 }
