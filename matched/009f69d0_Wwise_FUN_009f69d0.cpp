@@ -1,0 +1,22 @@
+// STATUS: MATCH
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+struct Obj {
+  virtual void v0();
+  virtual void v1();
+  virtual void v2();
+  virtual void v3();
+  virtual void v4();
+  virtual void Lock();
+  virtual void Unlock();
+  char pad[52 - 4];
+  float val;
+  float Get();
+};
+// FUNCTION: 009f69d0
+float Obj::Get() {
+  Lock();
+  float v = val;
+  Unlock();
+  return v;
+}
