@@ -1,0 +1,1 @@
+00882250	43.5%	10	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 43.5%; RTM 43.5%, /Ox 43.5%, /Ob1 43.5%, /Ot 43.5%, /fp:fast 8.8%, /Os 8.3%, 1310 6.4%, /O1 5.0%
