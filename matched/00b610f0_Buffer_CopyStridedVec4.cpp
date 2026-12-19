@@ -1,3 +1,4 @@
+// COMPILER: RTM
 // STATUS: 82.7% result constants, x87 scheduling in the inertia loop and cleanup differ
 // FLAGS: /O2 /Gy
 // Compute center of mass and inertia for an equally weighted point cloud.
