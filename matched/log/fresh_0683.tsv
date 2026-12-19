@@ -1,0 +1,3 @@
+00b476a0	5.7	40	yes	/O2 /Gy	706B hkBinaryPackfileReader::vf06 class registry fixup loop
+00a7ebe0	1.7	35	yes	/O2 /Gy	710B hkSphereTriangleAgent::vf05 with __rdtsc timer entry
+00610be0	7.1	40	yes	/O2 /Gy	715B Collidable::vf2D quaternion-to-matrix update
