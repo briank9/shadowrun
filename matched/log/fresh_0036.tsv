@@ -1,0 +1,5 @@
+00ac7030	100.0	15	1	/O2 /Gy /EHsc /arch:SSE2	new file, MATCH (*out = m_f8)
+0047f320	100.0	16	1	/O2 /Gy /EHsc /arch:SSE2	new file, MATCH (if (g_1268e50) g_1268e50->FlushBuffers())
+00734080	100.0	16	1	/O2 /Gy /EHsc /arch:SSE2	new file, MATCH (if (g_11e6da8) g_11e6da8->UpdateChangedValues())
+0076eb60	100.0	16	2	/O2 /Gy /EHsc /arch:SSE2	new file, MATCH (return Check_MatchTypeAndDispatch(m_b0))
+0098a300	100.0	16	1	/O2 /Gy /EHsc /arch:SSE2	new file, MATCH (__stdcall forward to global __stdcall fn ptr(p, 0))

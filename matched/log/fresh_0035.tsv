@@ -1,0 +1,5 @@
+00ad9c10	100.0	14	1	/O2 /Gy /EHsc /arch:SSE2	new file, MATCH (m_count--; m_ptr = p)
+005314d0	100.0	15	5	/O2 /Gy /EHsc /arch:SSE2	new file, MATCH (return t->v2() with unsigned long __stdcall v2())
+00a5c9d0	100.0	15	1	/O2 /Gy /EHsc /arch:SSE2	new file, MATCH (((m_size & 0xc0ffffffu) + 3u) & ~3u)
+00aa38f0	100.0	15	1	/O2 /Gy /EHsc /arch:SSE2	new file, MATCH (set short at +0xc4)
+00ab9ca0	100.0	15	1	/O2 /Gy /EHsc	new file, MATCH ((float)(m_count - 1) without SSE2)
