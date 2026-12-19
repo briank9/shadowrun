@@ -1,4 +1,5 @@
-// STATUS: 65.0% Stack slots for planes/config, push edi instead of zero in sort, and first hkBool result differ.
+// COMPILER: RTM
+// STATUS: 68.1% (RTM jumped 65.0% -> 68.1%)
 // FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_hkThreadMemoryTls;

@@ -1,4 +1,5 @@
-// STATUS: 20.1% only SP1 lea-from-register index constants differ (mov ecx,1/mov edx,2/mov ebx,1 in original); same as sister 00abaf40 which matches with // COMPILER: RTM (RTM not installed on this machine, untested)
+// COMPILER: RTM
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // hkLimitedHingeConstraintData::setInWorldSpace(bodyA, bodyB, pivot, axis)
 #include <math.h>

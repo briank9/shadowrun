@@ -1,0 +1,3 @@
+00bdfd20	60.0	60.0	NO_GAIN	HAVOK	872B Physics_ComputeConstraintJacobianC; tested COMPILER: RTM (60.0%) and default flags (1.3%).
+00a62150	5.1	5.1	NO_GAIN	HAVOK	367B MeshShape::vf06; tested COMPILER: RTM (5.1%) and default flags (4.0%).
+00b32220	65.0	68.1	IMPROVED	HAVOK	Added // COMPILER: RTM; jumped 65.0% -> 68.1% (+3.1%). Default flags dropped to 8.6%.

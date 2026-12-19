@@ -1,4 +1,5 @@
-// STATUS: 21.8% (76/170 rows differ) logic/frame/calls right; ecx<->edx swapped for the zero/aw/mask web and copy temps, loads hoisted above pushes
+// COMPILER: RTM
+// STATUS: 38.7% (RTM jumped 21.8% -> 38.7%)
 // Havok box-box feature code helper (x87, no SSE2).
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) hkVector4 {
