@@ -1,0 +1,3 @@
+00664580	85.8	85.8	stuck	SHAPE	Baseline 85.8% (784B, +0B, insn 77%); skipped
+00585340	33.9	33.9	stuck	SHAPE	Baseline 33.9% (-1B, insn 42%); skipped
+00bb49d0	50.9	50.9	stuck	FLAGS	3 flag/GetBE16 variants tested (g3_1434) <= 50.9%; dropping /Oy- dropped to 25.2%
