@@ -1,0 +1,5 @@
+00b81c95	MATCH	100.0	matched/00b81c95_Ctx_ValidateAndRegister.cpp
+00eaa130	MATCH	100.0	matched/00eaa130_Shape_RegisterMoppEmbedded.cpp
+00ee40c0	MATCH	100.0	matched/00ee40c0_hkMouseSpringAction_ctor_dtor.cpp
+00448860	PARTIAL	55.2	matched/00448860_Array_CopyRecords6.cpp
+004836a0	SKIP	0.0	not attempted (static init chain)
