@@ -1,14 +1,14 @@
-// FLAGS: /O1 /Oy- /hotpatch /Gy
-// STATUS: 17.9% flags /O1 /Oy- /hotpatch /Gy from the mov edi,edi prologue; original has no vptr store (novtable variants gave no symbol)
-// ULI scalar deleting destructor: Unlink(this); if (flags & 1) LocalFree(this); return this;
+// STATUS: MATCH
+// FLAGS: /O1 /hotpatch
+// FUNCTION: 0x00988fba
 extern "C" __declspec(dllimport) void* __stdcall LocalFree(void* h);
 struct ULI {
-  void Unlink();
-  virtual ~ULI();
-  static void operator delete(void* p) { LocalFree(p); }
+    void Unlink();
+    void* Delete(unsigned int flags) {
+        Unlink();
+        if (flags & 1)
+            LocalFree(this);
+        return this;
+    }
 };
-
-// FUNCTION: 00988fba ??_GULI@@UAEPAXI@Z
-ULI::~ULI() {
-  Unlink();
-}
+void* (__thiscall ULI::*pDelete)(unsigned int) = &ULI::Delete;
