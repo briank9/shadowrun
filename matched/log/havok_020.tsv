@@ -1,0 +1,3 @@
+00ad1250	100.0	0	0	/O1 /Gy	MATCH (already matched)
+00acf250	9.4	240	2	/O2 /Gy	hkSimulationIsland::split full structure recovered (3252 vs 3390 B); 8-byte frame shift, lazy push ebx, early-return merging differ
+00ad43a0	6.7	360	5	/O2 /Gy	x87 solver setup full structure recovered (1752 vs 1721 B); 16-byte frame shift and regalloc differ; hkBool, (unsigned short), MiNumJacobians/Entities match
