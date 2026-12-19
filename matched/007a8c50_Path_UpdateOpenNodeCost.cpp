@@ -1,4 +1,4 @@
-// STATUS: 28.6% structure/calls/float code right; frame 0x10 too big (orig shares key slot with val/t and Lookup temp with cb/LookRes), this/map in edi/esi vs ebx/edi
+// STATUS: 31.5% flipped f == map._Myhead branch (up from 28.6%); map ptr in edi vs this in ebx still differs
 struct Vec3 { float x, y, z; };
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
 void __cdecl Vec4_FromVec3(Vec4* dst, const Vec3* src);   // 0x609fd0
@@ -74,11 +74,11 @@ float Path::UpdateOpenNodeCost(int a, int b, Other* c)
     {
         unsigned key = (a << 16) + b;
         Node* f = map.find(key)._Ptr;
-        if (f != map._Myhead) {
-            n = f;
-        } else {
+        if (f == map._Myhead) {
             map[key] = Entry();
             n = map.MakeLookup(key).Get();
+        } else {
+            n = f;
         }
     }
     Entry* e = &n->v;
