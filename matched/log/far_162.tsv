@@ -1,1 +1,1 @@
-0085f1e0	72.6	180	1	/O2 /Gy /EHsc /arch:SSE2	improved 72.2->72.6% (2871/2874B); nested debug>=2/debug>=3 guard
+0085f1e0	72.2	3.0	yes	/O2 /Gy /EHsc /arch:SSE2	Packet_ReadWithBitset no improvement (2871/2874B; Skip placement diff)

@@ -1,1 +1,1 @@
-005e1de0	72.2	180	1	/O2 /Gy /EHsc /arch:SSE2	kept baseline 72.2% (2893/2893B; stack-slot permutation only)
+005e1de0	72.2	2.0	yes	/O2 /Gy /EHsc /arch:SSE2	gaia::AIMap_PositionInfo::ctor_dtor no improvement (2893/2893B; sub esp 0x22c vs 0x220)
