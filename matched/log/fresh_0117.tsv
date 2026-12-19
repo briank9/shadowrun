@@ -1,0 +1,5 @@
+00b67c00	100.0	0	1	/O2 /Gy	MATCH (hkArrayBase::setSize stride 0x10)
+00b705c0	100.0	0	2	/O2 /Gy	MATCH (hkArrayBase::_deallocate stride 0x20)
+00b70690	100.0	0	2	/O2 /Gy	MATCH (hkArrayBase::_deallocate stride 0x20)
+00bd8ee0	100.0	0	2	/O2 /Gy	MATCH (hkArrayBase::_deallocate stride 0x20)
+00bd8f10	100.0	0	2	/O2 /Gy	MATCH (hkArrayBase::_deallocate stride 0x20)
