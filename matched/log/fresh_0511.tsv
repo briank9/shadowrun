@@ -1,0 +1,3 @@
+00551340	11.9	1	yes	default	exact 202B; regalloc/loop schedule diff
+00a51560	15.6	1	yes	default	237B vs 202B; security cookie + inlined memset
+00aa1bc0	1.0	1	yes	default	stencil loop unrolling/pointer schedule diff

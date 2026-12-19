@@ -1,0 +1,3 @@
+00628880	15.2	2	yes	default	inverted branch + stdcall ret 0xc; align diff
+00674720	100.0	3	yes	default	MATCH (dllimport + switch(type) + return m_err != 0 ? def : val)
+00bc9770	5.9	1	yes	default	double-time compare + lerp call diff
