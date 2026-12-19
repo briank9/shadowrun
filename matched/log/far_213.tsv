@@ -1,0 +1,1 @@
+006ad0f0	75.4	1	1	default	exact 2107B; tested /O2 (5.2%), /O2 /Gy /EHsc /arch:SSE2, /Ob1, /Ox, /MD (all 75.4%); eye-load scheduling and xmm choice differ

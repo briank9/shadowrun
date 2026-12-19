@@ -1,0 +1,1 @@
+00b70e70	46.8	1	1	/O2 /Gy	978/975B; tested /O2 /Gy /EHsc (46.8%), SSE2 flags (1.1%); SP1 lea vs mov for axis indices and x87 load order persist
