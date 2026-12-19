@@ -1,4 +1,5 @@
-// STATUS: 22.8% original takes vector in eax and count in ebx via custom register convention, prologue shifted
+// STATUS: 25.0% Havok flags + do/while loop (custom eax/ebx regs)
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 struct Source { int key, value; };
 struct Pair { const Source* src; int value; };
 struct Vec;
@@ -7,7 +8,6 @@ struct Vec {
     Pair* data;
     int size, capacity;
 };
-
 // FUNCTION: 00b4f7f0
 void __cdecl InsertPairs(Vec* vec, int count, const Source* src) {
     int old = vec->size;
@@ -18,11 +18,14 @@ void __cdecl InsertPairs(Vec* vec, int count, const Source* src) {
         Grow(vec, size < doubled ? doubled : size, sizeof(Pair));
     }
     vec->size = size;
-    Pair* dst = vec->data + old;
-    for (int i = 0; i < count; ++i) {
-        dst->src = src;
-        dst->value = src->value;
-        ++src;
-        ++dst;
+    if (count > 0) {
+        Pair* dst = vec->data + old;
+        int n = count;
+        do {
+            dst->src = src;
+            dst->value = src->value;
+            ++src;
+            ++dst;
+        } while (--n != 0);
     }
 }
