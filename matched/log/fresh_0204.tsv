@@ -1,0 +1,5 @@
+00bdb4e0	100.0	1	1	/O2 /Gy	switch seek + max clamp
+0044a230	39.4	1	1	/O2 /Gy	std::vector helper call diff
+0044f480	40.8	1	1	/O2 /Gy	std::vector helper call diff
+004e4300	100.0	1	1	/O2 /Gy	map.insert(key) returns void**
+0062e4b0	100.0	1	1	/O2 /Gy	TLS temp stack bump allocator
