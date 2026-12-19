@@ -1,0 +1,3 @@
+00b0d7c0	0.0	60	0	-	deferred: switch jump table func (larger than 60B stub)
+00b0eb80	0.0	5803	0	-	deferred: large Havok function (5803B)
+00b10260	0.0	3311	0	-	deferred: large Havok function (3311B)
