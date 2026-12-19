@@ -1,0 +1,3 @@
+0093b9c0	100.0	0	yes	/O2 /Gy /EHsc	MATCH: direct in.v4(); in.v5(); after f1d4 = f1ac; b272 = 1;
+00adf190	55.6	0	yes	/O2 /Gy /EHs-c-	improved 40.8% -> 55.6% (__cdecl + volatile unsigned short key check)
+008bbea0	100.0	0	yes	/O2 /Gy /EHs-c-	MATCH: direct _Dest->Rec::Rec(*_First) eliminates placement-new null check
