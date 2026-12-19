@@ -1,0 +1,6 @@
+addr	status	pct	attempts	note
+00adda90	MATCH	100.0%	2	m_idx at offset +0x2
+00b579b0	MATCH	100.0%	1	32-bit symmetric bitmask collision filter
+00b6d9a0	MATCH	100.0%	1	x87 gear ratio multiply without /arch:SSE2
+00bcc770	MATCH	100.0%	1	Twin of 00bcbac0 with mgr slot 0xe4
+00bcd490	MATCH	100.0%	2	COM-style vtbl->Query(r, 0, &info) + mgr slot 0xf0

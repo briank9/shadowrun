@@ -1,0 +1,6 @@
+addr	status	pct	attempts	note
+00aca7a0	PARTIAL	24.6%	10	Register allocation differs (original reloads a/b from stack instead of edi)
+00aca7f0	PARTIAL	20.3%	1	Exact twin of 00aca7a0
+00aca840	PARTIAL	20.3%	1	Exact twin of 00aca7a0
+00acc2e0	PARTIAL	6.2%	1	Tail-calls 0xacc130 with custom eax calling convention (LTCG/WPO)
+00acc820	PARTIAL	23.8%	1	Tail-calls 0xacc470 with custom eax calling convention (LTCG/WPO)
