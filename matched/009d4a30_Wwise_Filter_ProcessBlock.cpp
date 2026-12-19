@@ -1,93 +1,92 @@
-// STATUS: 41.9%
+// TARGET: 0x009d4a30
 // FUNCTION: 0x009d4a30
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /arch:SSE
+// FLAGS: /O2 /Gy /arch:SSE2
+// NAME: Wwise::Filter_ProcessBlock
+// STATUS: 8.8% (initial cl 13.10 SSE2 Wwise draft)
 
 struct AkAudioBuffer {
-    float* pData;
-    unsigned short uMaxFrames;
-    unsigned short uValidFrames;
+    float* pData;         // 0x00
+    unsigned short maxF;  // 0x04
+    unsigned short valid; // 0x06
 };
 
-struct FilterParams {
-    float m_fMem[4];
+struct FilterState {
+    float x1;             // 0x00
+    float x2;             // 0x04
+    float y1;             // 0x08
+    float y2;             // 0x0c
     unsigned char pad10[0x10];
-    float m_fB0;
-    float m_fB1;
-    float m_fA1;
-    float m_fA2;
-    float m_fCurFreq;
-    unsigned int pad34;
-    unsigned int m_uStep;
-    float m_fDeltaFreq;
-    unsigned int pad40;
-    bool m_bBypass;
-    bool pad45;
-    bool m_bDone;
+    float b0;             // 0x20
+    float b1;             // 0x24
+    float a1;             // 0x28
+    float a2;             // 0x2c
+    float curParam;       // 0x30
+    unsigned char pad34[0x04];
+    unsigned int rampCnt; // 0x38
+    float rampStep;       // 0x3c
+    unsigned char pad40[0x04];
+    unsigned char bypass; // 0x44
+    unsigned char pad45;  // 0x45
+    unsigned char done;   // 0x46
 };
 
-struct Filter {
-    void* vtbl;
-    FilterParams* m_pParams;
+struct BiquadFilter {
+    unsigned char pad00[0x04];
+    FilterState* state; // 0x04
 
-    void Filter_ComputeCoefficients(float in_fFreq);
-    unsigned int Filter_ProcessBlock(AkAudioBuffer* in_pBuffer);
+    void ComputeCoefficients(float param); // 0x9d48f0
+    unsigned int ProcessBlock(AkAudioBuffer* buf);
 };
 
-unsigned int Filter::Filter_ProcessBlock(AkAudioBuffer* in_pBuffer) {
-    unsigned int uTotal = in_pBuffer->uValidFrames;
-    float* pfBuf = in_pBuffer->pData;
-    FilterParams* pParams = m_pParams;
-    unsigned int uRemaining = uTotal;
+unsigned int BiquadFilter::ProcessBlock(AkAudioBuffer* buf) {
+    unsigned int total = buf->valid;
+    unsigned int remaining = total;
+    float* pSample = buf->pData;
+    FilterState* st = state;
 
-    while (uRemaining != 0) {
-        unsigned int uFrames = (uRemaining > 0x80) ? 0x80 : uRemaining;
-        if (m_pParams->m_uStep < 8) {
-            Filter_ComputeCoefficients(m_pParams->m_fCurFreq);
-            m_pParams->m_fCurFreq += m_pParams->m_fDeltaFreq;
-            m_pParams->m_uStep++;
+    while (remaining != 0) {
+        unsigned int frames = (remaining > 0x80) ? 0x80 : remaining;
+        if (state->rampCnt < 8) {
+            ComputeCoefficients(state->curParam);
+            state->curParam += state->rampStep;
+            state->rampCnt++;
         }
-        if (!m_pParams->m_bBypass) {
-            float fA1 = pParams->m_fA1;
-            float fX1 = pParams->m_fMem[0];
-            float fX2 = pParams->m_fMem[1];
-            float fY1 = pParams->m_fMem[2];
-            float fY2 = pParams->m_fMem[3];
-            float fB0 = pParams->m_fB0;
-            float fB1 = pParams->m_fB1;
-            float fA2 = pParams->m_fA2;
-            if (uFrames > 0) {
-                unsigned int uCount = uFrames;
-                do {
-                    float fOut = (*pfBuf + fX2) * fB0;
-                    fOut += fB1 * fX1;
-                    fOut += fY2 * fA2;
-                    fOut += fA1 * fY1;
-                    fX2 = fX1;
-                    fX1 = *pfBuf;
-                    fY2 = fY1;
-                    fY1 = fOut;
-                    *pfBuf++ = fOut;
-                } while (--uCount);
+        if (state->bypass == 0) {
+            float x1 = st->x1;
+            float x2 = st->x2;
+            float y1 = st->y1;
+            float y2 = st->y2;
+            float b0 = st->b0;
+            float b1 = st->b1;
+            float a1 = st->a1;
+            float a2 = st->a2;
+            for (unsigned int i = 0; i < frames; ++i) {
+                float x0 = *pSample;
+                float y0 = (x0 + x2) * b0 + b1 * x1 + a2 * y2 + a1 * y1;
+                *pSample++ = y0;
+                x2 = x1;
+                x1 = x0;
+                y2 = y1;
+                y1 = y0;
             }
-            pParams->m_fMem[0] = fX1;
-            pParams->m_fMem[1] = fX2;
-            pParams->m_fMem[2] = fY1;
-            pParams->m_fMem[3] = fY2;
+            st->x1 = x1;
+            st->x2 = x2;
+            st->y1 = y1;
+            st->y2 = y2;
         } else {
-            if (uFrames >= 2) {
-                m_pParams->m_fMem[0] = pfBuf[uFrames - 1];
-                m_pParams->m_fMem[1] = pfBuf[uFrames - 2];
-                m_pParams->m_fMem[2] = pfBuf[uFrames - 1];
-                m_pParams->m_fMem[3] = pfBuf[uFrames - 2];
+            if (frames >= 2) {
+                state->x1 = pSample[frames - 1];
+                state->x2 = pSample[frames - 2];
+                state->y1 = pSample[frames - 1];
+                state->y2 = pSample[frames - 2];
             }
-            pfBuf += uFrames;
+            pSample += frames;
         }
-        uRemaining -= uFrames;
+        remaining -= frames;
     }
-
-    if (m_pParams->m_uStep == 8) {
-        m_pParams->m_bDone = true;
+    if (state->rampCnt == 8) {
+        state->done = 1;
     }
-    return uTotal;
+    return total;
 }
