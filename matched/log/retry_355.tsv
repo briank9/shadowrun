@@ -1,0 +1,5 @@
+007d8150	84.1	1	Y	/O2 /Gy /EHsc /arch:SSE2 /MD	confirmed 84.1%; RTM /Ox /Ob2 84.1, /O1 15.9, local key/ref Find 84.1
+0066b930	83.6	1	Y	/O2 /Gy /EHsc /arch:SSE2 /MD	confirmed 83.6%; RTM /Ox 83.6, /O1 /Os 0.0, while/for loop variants 30.9-83.6
+00744e10	83.1	1	Y	/O2 /Gy /EHsc /arch:SSE2 /MD	confirmed 83.1%; RTM /Ox 83.1, /O1 13.3
+00744e70	83.1	1	Y	/O2 /Gy /EHsc /arch:SSE2 /MD	confirmed 83.1%; RTM /Ox 83.1, /O1 13.3
+008bb610	100.0	2	Y	/O2 /Gy /EHsc	MATCH 100.0% (47/47B) up from 83.0%: copy dest_end to local d before if(first!=last), compute diff=(int)last-(int)d inside if, return d
