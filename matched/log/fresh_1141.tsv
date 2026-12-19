@@ -1,0 +1,3 @@
+00488d50	56.2	15	4	/O2 /Gy	Already 56.2% on main; tested real std::vector and operator[] (56.2%), kept main version
+00b74d8b	56.2	15	2	/O1 /Gy	Already 56.2% on main; tested blocks[] array and indexing (56.2%), kept main version
+008c6400	56.1	10	1	/O2 /Gy	Already 56.1% on main; tested ternary resolve (25.7%), kept main version
