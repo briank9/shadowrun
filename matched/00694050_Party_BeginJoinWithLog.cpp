@@ -1,4 +1,5 @@
-// STATUS: 65.0% all code/layout right; only eax/ecx/edx temp rotation differs in the Moniker block, the flags&8 block and the 2 timestamp adds
+// STATUS: MATCH (100.0%) Tn(owner)->conn fixed eax/ecx/edx temp rotation
+template<class T> inline T Tn(T x) { return x ? x : x; }
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -168,7 +169,7 @@ void Party::BeginJoin(int* kind, KeyPair* k, Address* at, char flag)
       if (p4->EnabledOOL())
         Log_PrintFormatted(p4, "Already processing an invitation; ignoring this join request");
     } else {
-      Conn* c = owner->conn;
+      Conn* c = Tn(owner)->conn;
       if (!c->IsStopped()) {
         GETLOG(p5, 1)
         if (p5->EnabledOOL())

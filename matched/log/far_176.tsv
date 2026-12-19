@@ -1,0 +1,2 @@
+0042b710	STUCK	40.7	40.7	21	this in edi+spill vs ebx; Tn/ok/b1/volatile variants <= 40.7%
+004a0bd0	STUCK	53.2	53.2	23	minAccel base ptr in esi vs damping; force/damp/fric/clamp variants <= 53.2%
