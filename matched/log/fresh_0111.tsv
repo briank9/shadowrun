@@ -1,0 +1,5 @@
+00a5feb0	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	matched Havok::Dtor_FreeTlsBuffer (48B): twin of 00505a60 sizeof(Elem)==32
+00a5ff60	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	matched Havok::Buffer_FreeTlsBlock (48B): twin of 00505a60 sizeof(Elem)==32
+00a68080	100.0	0.0	yes	/O2 /Gy /EHsc /MD	matched hkConvexVerticesShape::vf06 (48B): x87 fld/fadd without /arch:SSE2
+00aac8a0	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	matched Havok::Heap_FreeTlsBlock32 (48B): twin of 00505a60 sizeof(Elem)==32
+00aace40	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	matched Havok::Tls_FreeStackBlock (48B): twin of 00505a60 sizeof(Elem)==32
