@@ -1,0 +1,45 @@
+// STATUS: PARTIAL 85.6% (97/97b, store ordering diff on tail fields)
+// FUNCTION: 0x00a4f8c0
+// FLAGS: /O2 /Gy
+extern "C" {
+    unsigned long g_tls_a4f8c0;
+    __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
+}
+struct Mem_a4f8c0 {
+    virtual void* alloc(int align, int size, int type);
+};
+struct Ref_a4f8c0 {
+    int m_0;
+    unsigned short m_memSizeAndFlags;
+    unsigned short m_refCount;
+    void addReference() {
+        if (m_memSizeAndFlags != 0) m_refCount++;
+    }
+};
+struct hkRef_a4f8c0 {
+    virtual void v0();
+    unsigned short m_memSizeAndFlags;
+    unsigned short m_refCount;
+    hkRef_a4f8c0() : m_refCount(1) {}
+};
+struct hkBufferedStreamReader : public hkRef_a4f8c0 {
+    Ref_a4f8c0* m_stream;
+    void* m_buf;
+    int m_cur;
+    int m_end;
+    int m_cap;
+    int m_1c;
+    int m_20;
+    hkBufferedStreamReader(Ref_a4f8c0* s, int bufSize);
+};
+hkBufferedStreamReader::hkBufferedStreamReader(Ref_a4f8c0* s, int bufSize)
+    : m_stream(s) {
+    Mem_a4f8c0* m = (Mem_a4f8c0*)TlsGetValue(g_tls_a4f8c0);
+    m_buf = m->alloc(0x40, bufSize, 0x18);
+    m_cur = 0;
+    m_end = 0;
+    m_cap = bufSize;
+    m_1c = -1;
+    m_20 = -1;
+    m_stream->addReference();
+}

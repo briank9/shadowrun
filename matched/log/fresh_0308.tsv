@@ -1,0 +1,5 @@
+008209d0	SKIP	0.0	not attempted (SEH destructor)
+00a4f350	SKIP	19.6	hkBufferedStreamWriter::ctor_dtor (needs ref ordering)
+00a4f8c0	PARTIAL	85.6	matched/00a4f8c0_hkBufferedStreamReader_ctor_dtor.cpp
+00a5d030	MATCH	100.0	matched/00a5d030_hkPackedConvexVerticesShape_vf0E.cpp
+00a88030	MATCH	100.0	matched/00a88030_hkPhantomAgent_ctor_dtor.cpp

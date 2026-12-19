@@ -1,0 +1,5 @@
+00b54660	SKIP	29.2	Havok loop with x87 fld/fstp copy
+00416e30	PARTIAL	52.6	matched/00416e30_CSettings_Video_Advanced_Ctor.cpp
+0053d610	SKIP	0.0	not attempted (x87 math with helper calls)
+00625fd0	SKIP	0.0	not attempted (SEH destructor)
+006b8570	SKIP	0.0	not attempted (SEH destructor)
