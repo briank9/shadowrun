@@ -1,0 +1,4 @@
+0098ae70	28.6	100.0	match	COMPILER 1310 /O2 /Gy gives exact match (VS .NET 2003)
+00a86500	28.6	35.7	partial	non-poly Base with bool b4(false) improves 28.6->35.7; xor cl,cl still differs
+00b6ea40	28.6	100.0	match	non-poly PolyBase refCount(1) + embedded Arr member + /EHs-c- /MT
+00bc6450	28.6	100.0	match	destructor ~Lay() instead of ctor

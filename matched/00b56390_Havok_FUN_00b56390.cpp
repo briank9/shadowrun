@@ -1,11 +1,11 @@
-// STATUS: 60.0% both Pair compares fold to 'a==b' code; original keeps the out pointer and a cl-held constant 1 (mov cl,1 / xor cl,cl) in each branch; no variant of bool/char/early-return forms beat 60%
-struct Pair56 { int a; int b; };
+// STATUS: MATCH (return hkBool by value)
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+struct hkBool {
+    char m_bool;
+    hkBool(bool b) : m_bool(b) {}
+};
+struct Pair56 { int a, b; };
 // FUNCTION: 00b56390
-void __cdecl FUN_00b56390(bool* out, const Pair56* x, const Pair56* y)
-{
-    if (x->a == y->a && x->b == y->b) {
-        *out = true;
-        return;
-    }
-    *out = false;
+hkBool __cdecl FUN_00b56390(const Pair56& x, const Pair56& y) {
+    return x.a == y.a && x.b == y.b;
 }
