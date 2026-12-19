@@ -1,0 +1,5 @@
+00b488b0	100.0	15	3	default	MATCH: m_08.~Member(); vptr = &hkBaseObject_vftable; (19/19B)
+00b48b40	100.0	15	3	default	MATCH: m_08.~Member(); vptr = &hkBaseObject_vftable; (19/19B)
+00b50180	100.0	15	3	default	MATCH: m_08.~Member(); vptr = &hkBaseObject_vftable; (19/19B)
+00b501f0	100.0	15	3	default	MATCH: m_08.~Member(); vptr = &hkBaseObject_vftable; (19/19B)
+00bdbe80	100.0	5	1	default	MATCH: if (m_100) delete m_100; (19/19B)
