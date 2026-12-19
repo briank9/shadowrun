@@ -1,0 +1,6 @@
+address	name	size	status	pct	file
+009dbc40	Wwise::Obj_InitTwoCritSections	121	DIFF	28.1	outbox/g8/matched/009dbc40_Wwise__Obj_InitTwoCritSections.cpp
+009e30e0	Wwise::Class_BuildPowerCurveTable	121	DIFF	25.6	outbox/g8/matched/009e30e0_Wwise__Class_BuildPowerCurveTable.cpp
+009afb50	Wwise::Wrap_CallVf148	123	SKIP	0.0	
+009d3a10	Wwise::Audio_SetClampedPowScale	123	SKIP	0.0	
+009a0c40	Wwise::Hash_ForEachCall	124	SKIP	0.0	
