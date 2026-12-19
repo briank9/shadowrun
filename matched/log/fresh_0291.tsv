@@ -1,0 +1,5 @@
+008c4370	100.0	1	1	/O2 /Gy /EHsc /MD /GS	MATCH WeaponAnimStateEngine::vf13
+008c64b0	100.0	1	1	/O2 /Gy /EHsc /MD /GS	MATCH srBipedAnimStateEngine::vf12
+008c6510	100.0	1	1	/O2 /Gy /EHsc /MD /GS	MATCH srBipedAnimStateEngine::vf13
+008c7f50	100.0	1	1	/O2 /Gy /EHsc /MD /GS	MATCH ObjectAnimStateEngine::vf12
+008c7fb0	100.0	1	1	/O2 /Gy /EHsc /MD /GS	MATCH ObjectAnimStateEngine::vf13

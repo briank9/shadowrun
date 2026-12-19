@@ -1,0 +1,5 @@
+00459e00	100.0	1	2	/O2 /Gy /EHsc /MD	MATCH Queue_PushCircular
+004b0d20	100.0	1	1	/O2 /Gy /EHsc /MD /GS	MATCH AnimStateEngine::vf13
+0053b5c0	100.0	1	2	/O2 /Gy /EHsc /MD	MATCH vector deleting dtor 0xa0 align(16)
+00551200	89.2	1	1	/O2 /Gy /EHsc /MD	near-miss FUN_00551200 (esi/edi swap)
+0055ea00	100.0	1	2	/O2 /Gy /EHsc /MD	MATCH vector deleting dtor 0x18
