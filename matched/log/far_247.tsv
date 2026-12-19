@@ -1,0 +1,2 @@
+0095a400	75.6	75.6	stuck	SHAPE	10 hkQuaternion::setMul variants tested (g3_1321) <= 75.6%; 1471 vs 1507B
+00bd7c50	43.0	43.0	stuck	SHAPE	3 flag variants tested (g3_1322) <= 43.0%; /O1 dropped to 10.7%
