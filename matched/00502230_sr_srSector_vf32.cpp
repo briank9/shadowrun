@@ -1,4 +1,5 @@
-// STATUS: 31.6%
+// COMPILER: RTM
+// STATUS: 31.6% 3824 vs 3836 bytes (3830 listed). Stack slots and inner portal loop registers differ.
 #include <new>
 struct AllocDesc { void* h; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
