@@ -1,0 +1,3 @@
+005fa840	0.0	578	0	/O2 /Gy	deferred large stack+struct lookup
+00c22800	98.3	580	0	/O2 /Gy	existing partial left untouched (commutative fld eax/ecx swap plateau)
+009d7cb0	0.0	582	0	/O2 /Gy	skipped MMX/SSE decoder
