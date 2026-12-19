@@ -1,0 +1,5 @@
+0098b9a0	22.9	110	0	/O2 /Gy	existing 22.9% partial kept
+00992080	87.0	109	0	/O2 /Gy	existing file not found in checkout; kept status.tsv score
+009b2b70	86.1	111	0	/O2 /Gy	existing file not found in checkout; kept status.tsv score
+009d9bc0	100.0	108	4	/O2 /Gy	MATCH (cl 13.10): single Handler* h = 0 lookup before null check flips jb->jae
+0098bb00	68.8	109	4	/O2 /Gy	NOFILE->68.8% exact 109B size; field assignment scheduling diff

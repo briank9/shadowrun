@@ -1,0 +1,5 @@
+009aa2e0	50.9	112	3	/O2 /Gy	NOFILE->50.9% exact 112B size; base vftable store + scheduling diff
+009b3190	100.0	112	3	/O2 /Gy	MATCH (cl 13.10): Tn(p4) shifts ecx/eax vs eax/edx swap at Vf11C call
+009a3440	45.2	115	1	/O2 /Gy	NOFILE->45.2% partial (cl 13.10)
+009b0b00	13.9	115	1	/O2 /Gy	NOFILE->13.9% partial (cl 13.10)
+009c2db0	16.1	115	1	/O2 /Gy	NOFILE->16.1% partial (cl 13.10)
