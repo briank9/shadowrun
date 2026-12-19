@@ -1,0 +1,3 @@
+00b4c8d0	98.5	10	12	default	DEAD END: mov esi,ebp / push edi / mov ecx,ebp schedule unchanged across J_, local name, loop forms, RTM
+00a405e0	98.5	5	4	/O2 /Gy	DEAD END: x87 product operand order (esi/edi +0x10/+0x14) unchanged across dot4 swaps and RTM
+00c1ee80	98.5	5	3	/O2 /Gy	DEAD END: three x87 operand-order swaps unchanged (swapping angA/hadd dropped to 98.0%, RTM 98.5%)
