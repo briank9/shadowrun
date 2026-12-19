@@ -1,0 +1,3 @@
+006bc8e0	51.7	51.7	stuck	SHAPE	10 Abs/tol variants tested (g3_1312) <= 51.7%; first 336B identical
+00499d20	59.1	59.1	stuck	SHAPE	skipped; chunk iteration & list insertion differ
+00951e80	42.6	56.7	improved	CODEGEN	switched ch1 to Enabled2() (direct cfg->level) (v4_enabled2_in_ch1); 20 variants tested

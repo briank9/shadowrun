@@ -1,4 +1,4 @@
-// STATUS: 42.6% structure/flow right; block1 max value not coalesced into ebx (ours keeps -1 in ebx, temps shift); block2 level cmp ecx/edx and last two arg loads
+// STATUS: 56.7% switched ch1 check to Enabled2() (direct cfg->level); improved from 42.6% (658 vs 660B)
 // FLAGS: /O2 /Gy /EHsc
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
@@ -62,7 +62,7 @@ void SessionDetails::Log(const char* what)
         }
         LogUnlock();
     }
-    if (ch->Enabled()) {
+    if (ch->Enabled2()) {
         int mx = max.Get();
         Log_FormatMessage(ch, "%s: sessionType=%d, executable hash=%08x, match type=%d, autobalance=%d, dedicated=%d, bandwidth=%d, hosting reliability=%d%%, avg/min/max= %d/%d/%d",
             what, sessionType, hash, matchType, autobalance, dedicated, bandwidth, (unsigned)(reliability * 100.0),
