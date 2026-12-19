@@ -1,4 +1,5 @@
-// STATUS: 25.5% First loop unrolls by four, but x87 operand order, register choices and spills shift later code.
+// COMPILER: RTM
+// STATUS: 74.6% (RTM jumped 25.5% -> 74.6%; all 998B x87 unrolled loop matches except ebx/edi swap and groups spilled to [esp+0x18] instead of edi; 1000 vs 998 bytes)
 // FLAGS: /O2 /Gy
 #include <math.h>
 
