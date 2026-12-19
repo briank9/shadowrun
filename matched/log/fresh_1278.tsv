@@ -1,0 +1,5 @@
+0069b760	46.9	32	9	/O1 /Gy	improved from 28.6% to 46.9%: /O1 /Gy hoists both stack-arg pushes above jne (29B vs 32B)
+006a5bb0	28.6	58	2	/O2 /Gy /EHsc /arch:SSE2	main already at 28.6%; tested clean if/else+ternary and /O1 /Gy (11.9%, 24.1%)
+006a5bf0	28.6	58	1	/O2 /Gy /EHsc /arch:SSE2	main already at 28.6%; tested /O1 /Gy (24.1%)
+0073c850	28.6	49	2	/O2 /Gy /EHsc /arch:SSE2	main already at 28.6%; tested non-poly base and /O1 /Gy (18.4%, 4.1%)
+0073c8d0	30.6	49	5	/O2 /Gy /EHsc /arch:SSE2	improved from 28.6% to 30.6%: Unl6894_Data(0x10, 4) parameterized base ctor (48B vs 49B)

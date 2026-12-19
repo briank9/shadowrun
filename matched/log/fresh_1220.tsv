@@ -1,0 +1,3 @@
+007a5fa0	40.0	20	3	/O2 /Gy /EHsc /arch:SSE2	main already at 40.0%; tested /O1 /Gy, bool, int return (all 25.0%)
+00b741af	100.0	29	1	/O1 /Gy	MATCH (40.0% -> 100.0%): /O1 /Gy shares the ret 8 tail
+0065cc60	39.7	58	3	/O2 /Gy /EHsc /arch:SSE2	main already at 39.7%; tested clean |=, const ref flag, /O1 /Gy (39.7%, 2.7%, 39.7%)
