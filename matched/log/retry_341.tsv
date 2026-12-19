@@ -1,0 +1,3 @@
+009b3580	95.1	82	0	-	missing from matched/ on disk; skipped
+00aa77f0	95.1	872	1	/O2 /Gy /arch:SSE2	plateaued; removing EntityBatchOp ctor kept sub esp, 0x30 vs 0x24
+00be3070	95.4	884	5	/O2 /Gy	improved 95.1% -> 95.4% (884/884B); t0.setMul(t0, A->invMasses) and d sum order matched t0.y+t0.x
