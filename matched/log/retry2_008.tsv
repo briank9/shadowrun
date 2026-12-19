@@ -1,0 +1,6 @@
+address	name	size	status	pct	file
+00a06ef0	Wwise_FUN_00a06ef0	120	DIFF	38.1	outbox/g8/matched/00a06ef0_Wwise_FUN_00a06ef0.cpp
+00a11240	Wwise_FUN_00a11240	120	DIFF	38.1	outbox/g8/matched/00a11240_Wwise_FUN_00a11240.cpp
+009b4f80	Wwise::Pool_RemoveNodeByKey	121	DIFF	71.9	outbox/g8/matched/009b4f80_Wwise__Pool_RemoveNodeByKey.cpp
+009c79d0	Wwise::Math_Log10Fast	121	DIFF	8.3	outbox/g8/matched/009c79d0_Wwise__Math_Log10Fast.cpp
+009c9fe0	Wwise::Mem_FreeAkPoolB	121	SKIP	0.0	

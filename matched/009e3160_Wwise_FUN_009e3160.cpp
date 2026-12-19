@@ -1,24 +1,16 @@
-// FUNCTION: 009e3160
+// FLAGS: /O2 /Gy /arch:SSE2
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /arch:SSE
+// FUNCTION: 009e3160 ?dBToLin@@YAMM@Z
+extern const float g_minDb;
+extern const float g_dbOffset;
+extern const float g_dbHalf;
+extern const float g_table[];
 
-extern float g_dBTable[100];
-
-float dBToLin(float in_fDB) {
-    if (in_fDB <= -96.3f) {
-        return 0.0f;
-    }
-    if (in_fDB >= 0.0f) {
-        return 1.0f;
-    }
-    in_fDB += 97.0f;
-    unsigned int uIdx;
-    static const float fHalf = 0.5f;
-    __asm {
-        fld in_fDB
-        fsub fHalf
-        fistp uIdx
-    }
-    float fFrac = in_fDB - (float)uIdx;
-    return (1.0f - fFrac) * g_dBTable[uIdx] + fFrac * g_dBTable[uIdx + 1];
+float __cdecl dBToLin(float dB) {
+    if (dB <= g_minDb) return 0.0f;
+    if (dB >= 0.0f) return 1.0f;
+    dB += g_dbOffset;
+    unsigned int idx = (unsigned int)(dB - g_dbHalf);
+    float frac = dB - (float)idx;
+    return (1.0f - frac) * g_table[idx] + frac * g_table[idx + 1];
 }
