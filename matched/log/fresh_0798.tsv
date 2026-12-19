@@ -1,0 +1,3 @@
+00a487d0	Havok::FUN_00a487d0	PARTIAL	99.3	already 99.3% on main; dot3/RTM/Ob2 variants tested, max 99.3% (z-term x87 fld order)
+00b114a0	Havok::FUN_00b114a0	PARTIAL	99.3	already 99.3% on main; dot3/RTM/Ob2 variants tested, max 99.3% (x-term x87 fmul order)
+00bdfa30	Havok::Phys_BuildJointMatrices	PARTIAL	99.3	already 99.3% on main; mul4b/swap/RTM/Ob2 variants tested, max 99.3% (t1.x x87 fld order)
