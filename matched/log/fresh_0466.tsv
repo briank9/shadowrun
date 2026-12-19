@@ -1,0 +1,3 @@
+007ebf30	FUN_007ebf30	PARTIAL	70.5%	0x000-0x079 identical; copy-loop indexing diff
+008c8210	FUN_008c8210	PARTIAL	16.7%	operator new[] + eh_vector_ctor_iter
+00a524a0	hkCapsuleShape_vf0B	PARTIAL	3.4%	x87 dot + w-field flag or

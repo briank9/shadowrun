@@ -1,0 +1,3 @@
+00b495d0	hkPackfileObjectUpdateTracker_vf05	MATCH	100.0%	if (klass) check at tail gave 100% MATCH
+005dd520	FUN_005dd520	MATCH	100.0%	1-shot match under /arch:SSE2
+00b1dc30	Havok_Vec_InsertShifted	MATCH	100.0%	1-shot match; twin of 00b46bc0

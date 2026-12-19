@@ -1,0 +1,3 @@
+00b44dd0	Havok_hk_00b44dd0	PARTIAL	8.2%	custom esi calling convention
+00b46bc0	Havok_Array_InsertShiftRange	MATCH	100.0%	1-shot match; twin of 00b1dc30
+00ee4f40	StaticInit_00ee4f40	PARTIAL	29.2%	static-local Vec3 guard under /arch:SSE2
