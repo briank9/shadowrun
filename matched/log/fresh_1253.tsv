@@ -1,0 +1,5 @@
+0048fde0	PARTIAL	33.3%	tested arg-order and cached-field variants (2.6%-33.3%), matches main 33.3%
+005d9760	MATCH	100.0%	005d9760_FUN_005d9760.cpp unsigned int bitfield b2:1 setter taking bool
+0080b400	PARTIAL	33.3%	tested float-literal and virtual-base ctor variants (11.1%-33.3%), matches main 33.3%
+00838340	PARTIAL	33.3%	tested __int64+int, double+int, elementwise, and ref-swap variants (8.5%-33.3%), matches main 33.3%
+008386c0	PARTIAL	33.3%	twin of 00838340, matches main 33.3%

@@ -1,0 +1,5 @@
+00939b30	PARTIAL	63.5%	00939b30_FUN_00939b30.cpp improved 38.2%->63.5% (52/52B) using cached g_195a208 and late sub_vt store
+0093a140	PARTIAL	63.5%	0093a140_FUN_0093a140.cpp improved 38.2%->63.5% (52/52B) using cached g_195a208 and late sub_vt store
+0093a320	PARTIAL	63.5%	0093a320_FUN_0093a320.cpp improved 38.2%->63.5% (52/52B) using cached g_195a208 and late sub_vt store
+0066d110	PARTIAL	38.1%	tested direct and inverted branch variants (8.6%-12.4%), kept main 38.1%
+006f4f90	MATCH	100.0%	006f4f90_FUN_006f4f90.cpp bool operator< with const refs (x.a < y.a) || (x.a == y.a && x.b < y.b)
