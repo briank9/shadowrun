@@ -1,0 +1,5 @@
+00b33930	63.9	TLS MemoryMgr partial (63.9%)
+00b4caa0	15.7	First-pass partial (15.7%)
+0049d720	53.6	Tree lock-guarded dtor partial (53.6%)
+004f6d90	56.0	Map insert cache entry partial (56.0%)
+0052d3a0	4.8	Needs EH unwind frame (4.8%)
