@@ -1,20 +1,18 @@
-// STATUS: MATCH (callee is a thiscall member on this (ecx kept))
 // FUNCTION: 00ae9460
-
+struct Pair { int a, b; };
 struct Src {
-    char pad_0[0x20];
+    unsigned char pad[0x20];
     int f20;
 };
-
 struct Obj {
-    int value;
-    void Obj_StoreValueAndProcess(Src* p, int v);
-    void Havok_ProcessOpcodeStream(int* buf, int v);
+    int val;
+    void Process(Pair* p, int d);
+    void StoreAndProcess(Src* s, int v);
 };
-
-void Obj::Obj_StoreValueAndProcess(Src* p, int v)
-{
-    value = v;
-    int buf[2] = {0, 0};
-    Havok_ProcessOpcodeStream(buf, p->f20);
+void Obj::StoreAndProcess(Src* s, int v) {
+    val = v;
+    Pair p;
+    p.a = 0;
+    p.b = 0;
+    Process(&p, s->f20);
 }
