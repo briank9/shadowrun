@@ -1,0 +1,3 @@
+00a7e430	1.0	15	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	draft partial; Havok_hk_00a7e430
+0043b8b0	97.7	25	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	691/691B std::vector<RefPtr, GameAlloc<RefPtr>>::_Insert_n; reg swap remains
+00926590	98.3	25	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	691/691B std::vector<RefPtr, GameAlloc<RefPtr>>::_Insert_n; reg swap remains
