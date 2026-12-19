@@ -1,0 +1,3 @@
+00ac75e0	8.2	5	1	/O2 /Gy	Havok pair sort diff
+00ad1ec0	100.0	5	1	/O2 /Gy	MATCH: first-try Havok_FUN_00ad1ec0
+00ad3ec0	96.6	10	1	/O2 /Gy	explicit hkBool* out + t2 before total[idx] (146/146B, eax/edx swap)
