@@ -1,4 +1,4 @@
-// STATUS: 38.3% structure/calls/EH states match; original copies the slot arg into a stack local at entry (ours forwards it), shifting locals 0x18/0x1c/0x20 and all later bytes
+// STATUS: 99.0% exact size (1338 bytes), all instructions match; entry slot read via *(volatile int*)&slot.v and 64-bit Id::operator==/!=; remaining 1% is 14 stack-slot displacement bytes across 0x18/0x1c/0x20
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // sr::humanPlayer factory: create the player, copy identifiers, log "created player", load it.
 #include <new>
@@ -55,7 +55,7 @@ struct NetworkGuard {
   ~NetworkGuard() { LeaveNetwork(); }
 };
 
-struct Id { int low, high; };
+struct Id { int low, high; bool operator==(const Id& o) const { return *(const unsigned __int64*)this == *(const unsigned __int64*)&o; } bool operator!=(const Id& o) const { return *(const unsigned __int64*)this != *(const unsigned __int64*)&o; } };
 struct IdentifierBase {
   virtual void Format();
   char buf[0x44];
@@ -187,7 +187,7 @@ humanPlayer* CreateHumanPlayer(const PlayerIdentifier* player, PlayerIdentifier 
                                const wchar_t* name, Color slot, Color color, const PlayerIdentifier* owner,
                                bool abandoned, int controller, const char* code, const char* key)
 {
-  Color s = slot;
+  Color s; s.v = *(volatile int*)&slot.v;
   humanPlayer* p = new (4) humanPlayer(g_playerClass);
   const Id* pid = player;
   p->player.Set(*pid);
@@ -209,9 +209,9 @@ humanPlayer* CreateHumanPlayer(const PlayerIdentifier* player, PlayerIdentifier 
     bool local = true;
     bool host = true;
     NetworkGuard lock;
-    if (owner->low != g_nullId.low || owner->high != g_nullId.high) {
-      local = g_localId.low == owner->low && g_localId.high == owner->high;
-      host = g_host->id.low == owner->low && g_host->id.high == owner->high;
+    if (*owner != g_nullId) {
+      local = (g_localId == *owner);
+      host = (g_host->id == *owner);
     }
     p->PlayerAdded(owner);
     p->SetLocal(local);
