@@ -1,0 +1,3 @@
+00976d30	51.0	60	2	default	RTM 51.0% unchanged; v7 (pa/pb ptr) scored 77.1% but skipped as structurally further off (adds two lea+offset vs original single lea eax,[ebp+2*ebp])
+00866780	17.5	45	2	default	RTM 17.5%, vol flag 17.5%, flag first 17.5%, /O1 7.0%, /O2 noeh 17.5%, /O2 /Oy- 4.8%
+0042eaf0	27.3	15	1	default	RTM 27.3% unchanged (161B, insn 85%)
