@@ -1,0 +1,3 @@
+00abf400	hkBreakableConstraintData::vf09	PARTIAL	5.2	initial impulse-squared loop, break listener callback, and velocity blend
+00a81e80	Havok::hk_00a81e80	PARTIAL	3.3	initial getPenetrations wrapper with TLS timer
+00b6d040	hkVehicleDefaultAnalogDriverInput::vf05	PARTIAL	11.2	aligned hkVector4 and 5-arg calcIsTryingToReverse (jumped from 4.4% to 11.2%)
