@@ -1,11 +1,13 @@
-// STATUS: 15.6% vtable store + base dtor call + global clear; original has no frame/EH, ours keeps this in esi (see 0040b380)
-// Destructor: vtable store, base dtor call, then clears a global (DAT_011e4614).
+// STATUS: 100.0% MATCH (dtor calls member Cleanup() on this instead of Base::~Base() twice)
+// FLAGS: /O2 /Gy
 extern int DAT_011e4614;
-struct Base { virtual ~Base() throw(); };
-struct Derived2 : Base { virtual ~Derived2() throw(); };
+struct Derived2 {
+    virtual ~Derived2();
+    void Cleanup();
+};
 
 // FUNCTION: 0040cd90 ??1Derived2@@UAE@XZ
-Derived2::~Derived2() throw() {
-  Base::~Base();
-  DAT_011e4614 = 0;
+Derived2::~Derived2() {
+    Cleanup();
+    DAT_011e4614 = 0;
 }
