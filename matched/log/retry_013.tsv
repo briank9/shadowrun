@@ -1,0 +1,5 @@
+009c7ba0	0.0	cl 1310 novtable ctor reached 73.9%, vtable store before xor/fields
+00610042	4.7	existing 4.7; EH frame + /GS cookie + Havok dtor, real size > 48B
+007645d0	81.2	existing 81.2; local store vs vtable slot 0x70 fetch order
+00867510	29.2	existing 29.2; esi/edi swap and stack reload
+00b9b5f3	37.5	existing 37.5; custom register-ABI callee 0xb9ab72

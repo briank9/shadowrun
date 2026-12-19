@@ -1,0 +1,5 @@
+0047bc70	36.0	existing 36.0; untouched
+004a8590	100.0	/Od /Gy unoptimized ctor
+005f0440	52.0	existing 52.0; untouched
+0065f090	52.0	existing 52.0; untouched
+00994080	0.0	cl 1310 dl vs push ebx/bl
