@@ -1,0 +1,5 @@
+009b4d10	100.0	COMPILER: 1310 with inline *(volatile int*)&a1 and a2
+009a1bb0	100.0	COMPILER: 1310 outer if + do-while + _ReadWriteBarrier()
+009a1c00	0.0	COMPILER: 1310 while(RemoveFirst()) reached 63.3%, Free vs freeList branch order swap
+009ac9f0	0.0	COMPILER: 1310 reached 50.6%, it->cb eax vs ecx load diff
+009c0340	100.0	COMPILER: 1310 with _ReadWriteBarrier() before f8 check

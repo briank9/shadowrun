@@ -1,0 +1,5 @@
+009c0d10	100.0	COMPILER: 1310 outer if + do-while + _ReadWriteBarrier()
+009c5360	0.0	COMPILER: 1310 AkList2::RemoveAll Free vs freeList branch order swap
+009928f0	100.0	COMPILER: 1310 with in-place ++i
+009e3590	0.0	LTCG custom regcall prefetchnta helper (eax/edx/esi)
+009f7f80	0.0	LTCG custom regcall prefetchnta helper (eax/edx/esi)
