@@ -1,0 +1,5 @@
+00ab0e60	hkStiffSpringChainData::ctor_dtor	68	MATCH	placement-new void wrapper + __forceinline ctor + Sub::init()
+00ab2680	Havok_FUN_00ab2680	68	86.8%	86.8% 68/68B only b/c load-store pair swapped in loop
+00ab78f0	hkPhysicsSystem::ctor_dtor	68	MATCH	4 hkArrays + 2 dwords + bool
+00aba050	Havok_FUN_00aba050	68	80.9%	80.9% 68/68B xor ecx,ecx scheduled before refcount/vtable
+00ac1190	hkAabbPhantom::vf06	68	MATCH	inline hkArray::pushBack shifts base pointer into esi

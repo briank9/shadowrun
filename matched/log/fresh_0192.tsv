@@ -1,0 +1,5 @@
+00ee2e80	hkAabbPhantom::ctor_dtor	68	MATCH	/GS- + hkFinishLoadedObjectFlag f = {0}
+00510d20	FUN_00510d20	69	MATCH	/GS- + virtual __stdcall vf4(buf, &count)
+00595140	hkSimpleClosestContactCollector::vf00	69	MATCH	twin of 00505580 (row 4, +0x58/+0x5c)
+0061da10	hkClosestCdPointCollector::vf00	69	MATCH	twin of 00505580 (row 5, +0x60/+0x64)
+0065d880	BitWriter_Write32	69	MATCH	((unsigned long long)p[1] << 32) | p[0] before shift

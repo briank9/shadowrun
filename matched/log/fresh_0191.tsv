@@ -1,0 +1,5 @@
+00b17770	Havok_FUN_00b17770	68	10.3%	10.3% outer loop register/induction-var layout differs (72 vs 68B)
+00b532a0	hkSpringAction::ctor_dtor	68	73.5%	73.5% 68/68B vtable/bool store scheduling differs
+00ee1670	hkSimpleShapePhantom::ctor_dtor	68	MATCH	/GS- + hkFinishLoadedObjectFlag f = {0} emits xor eax,eax; push eax
+00ee2b80	hkRigidBody::ctor_dtor	68	MATCH	/GS- + hkFinishLoadedObjectFlag f = {0}
+00ee2d70	hkCachingShapePhantom::ctor_dtor	68	MATCH	/GS- + hkFinishLoadedObjectFlag f = {0}
