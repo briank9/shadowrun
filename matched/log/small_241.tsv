@@ -1,0 +1,20 @@
+00610042	4.7	48	0	-	skipped
+0061a750	100.0	48	0	-	already matched
+0061a820	100.0	48	0	-	already matched
+00636b40	22.9	48	0	-	known-trip-count loop
+0063fe30	100.0	48	0	-	already matched
+0063ff50	100.0	48	0	-	already matched
+00652bb0	100.0	48	0	-	already matched
+0066ae40	100.0	48	0	-	already matched
+00670c00	89.6	48	11	-	push eax vs mov [esi+4],0 order
+006743d0	100.0	48	0	-	already matched
+0067cb20	100.0	48	0	-	already matched
+0067fb20	100.0	48	0	-	already matched
+006868f0	100.0	48	0	-	already matched
+00688ff0	100.0	48	0	-	already matched
+0068fca0	100.0	48	0	-	already matched
+006ac210	100.0	48	0	-	already matched
+006b5990	100.0	48	0	-	already matched
+006c7e10	100.0	48	0	-	already matched
+006d57a0	100.0	48	0	-	already matched
+006db2a0	100.0	48	0	-	already matched
