@@ -1,0 +1,4 @@
+address	name	size	status	pct	file	note
+00b1f170	hk3AxisSweep::vf0F	243	SKIP	-	-	not attempted this pass
+0094d390	sr::ObjectGroupIDChange::vf03	244	PARTIAL	50.0	outbox/g7/matched/0094d390_ObjectGroupIDChange_vf03.cpp	243/244b; esi/edi swap
+00b6d6a0	hkVehicleDefaultVelocityDamper::vf02	244	PARTIAL	61.9	outbox/g7/matched/00b6d6a0_hkVehicleDefaultVelocityDamper_vf02.cpp	244b; minor damping multiply scheduling
