@@ -1,0 +1,3 @@
+00975950	13.1	1658	0	-	deferred; large far function (1658B)
+00867850	35.0	1762	3	/O2 /Gy /EHsc /arch:SSE2	improved 34.7% -> 35.0% (1771B vs 1762B); direct Vec3(x-o.x, y-o.y, z-o.z) return in operator-
+006ae9b0	27.9	1773	0	-	deferred; large far function (1773B)
