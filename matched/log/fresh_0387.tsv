@@ -1,0 +1,4 @@
+address	name	size	status	score	file	notes
+00ab9030	hkMalleableConstraintData::vf07	135	SKIP	13.3%		align(16) x87 rep movsd frame diff
+00acbc60	hkBaseObject::ctor_dtor	135	SKIP	19.3%		MI hkSimpleConstraintContactMgr dtor
+00b48200	hkBaseObject::ctor_dtor	135	PARTIAL	47.4%	00b48200_hkBinaryPackfileReader_dtor.cpp	hkBinaryPackfileReader dtor; refcount/freeBlock order
