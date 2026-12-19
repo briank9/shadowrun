@@ -1,0 +1,5 @@
+00ae8310	SKIP	1.2	x87 constant stack scheduling diff
+00af43f0	SKIP	0.0	not attempted (x87 helper)
+00b5e100	PARTIAL	65.1	matched/00b5e100_Havok_FUN_00b5e100.cpp
+00b6d360	MATCH	100.0	matched/00b6d360_hkVehicleDriverInputAnalogStatus_vf02.cpp
+0048e420	SKIP	2.3	64-bit handle compare

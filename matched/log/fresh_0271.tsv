@@ -1,0 +1,5 @@
+00a4f4b0	MATCH	100.0	matched/00a4f4b0_hkStreamReader_vf04.cpp
+00a604d0	SKIP	5.6	m_data reload / chunk indexing diff
+00a62640	MATCH	100.0	matched/00a62640_hkMeshShape_ctor_dtor.cpp
+00a99260	SKIP	0.0	not attempted (table call with 16-byte local)
+00ab6620	MATCH	100.0	matched/00ab6620_hkPointToPlaneConstraintData_vf02.cpp
