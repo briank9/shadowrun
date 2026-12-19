@@ -1,4 +1,4 @@
-// STATUS: 30.2% segment loops laid out differently, floating-point reloads differ
+// STATUS: 99.7% 1490 of 1490 bytes, xmm0/xmm1 swap on pos.y += height * factor.y
 struct Vec2 {
     float x, y;
     Vec2() {}
@@ -25,8 +25,6 @@ struct Sprites {
     Sprite* operator[](unsigned n) { return first[n]; }
     __declspec(noalias) unsigned Count();                         // 0x8fcd10
 };
-extern const float g_negOne;                   // 0xf0df24
-extern const float g_one;                      // 0xf0b038
 
 namespace sr {
 struct HUDEssence {
@@ -46,16 +44,16 @@ void HUDEssence::DrawSegments(Vec2 pos, int count, const Color* color, Sprites& 
     if (count == 1) {
         for (unsigned i = 0; i < single.Count(); ++i) {
             if (color)
-                single[i]->Draw(pos, factor, color, 1, 1, game, g_negOne);
+                single[i]->Draw(pos, factor, color, 1, 1, game, -1.0f);
             else
-                single[i]->Draw(pos, factor, game, 1, 1, g_negOne);
+                single[i]->Draw(pos, factor, game, 1, 1, -1.0f);
         }
         return;
     }
 
     Vec2 p[4], uv[4];
     uv[3].x = uv[0].x = 0;
-    uv[2].x = uv[1].x = g_one;
+    uv[2].x = uv[1].x = 1.0f;
     p[3].x = p[0].x = pos.x;
     float middle = (count - 2) * height + (count - 1) * gap;
     uv[1].y = uv[0].y = 0;
@@ -66,19 +64,18 @@ void HUDEssence::DrawSegments(Vec2 pos, int count, const Color* color, Sprites& 
         Vec2 size = s->size;
         if (size.y == 0.0f) continue;
         uv[3].y = uv[2].y = height / size.y;
-        p[2].x = p[1].x = p[0].x + factor.x * size.x;
+        p[2].x = p[1].x = p[0].x + size.x * factor.x;
         p[3].y = p[2].y = pos.y + factor.y * height;
         if (color)
-            s->Quad(p[0],p[1],p[2],p[3],uv[0],uv[1],uv[2],uv[3],color,game,g_negOne);
+            s->Quad(p[0],p[1],p[2],p[3],uv[0],uv[1],uv[2],uv[3],color,game,-1.0f);
         else
-            s->Quad(p[0],p[1],p[2],p[3],uv[0],uv[1],uv[2],uv[3],game,g_negOne);
+            s->Quad(p[0],p[1],p[2],p[3],uv[0],uv[1],uv[2],uv[3],game,-1.0f);
     }
     pos.y += height * factor.y;
     p[1].y = p[0].y = pos.y;
     for (unsigned i = 0; i < parts.Count(); ++i) {
         Sprite* s = parts[i];
         if (!s->enabled) continue;
-        float depth = g_negOne;
         Vec2 size = s->size;
         if (size.y == 0.0f) continue;
         uv[1].y = uv[0].y = height / size.y;
@@ -86,9 +83,9 @@ void HUDEssence::DrawSegments(Vec2 pos, int count, const Color* color, Sprites& 
         p[2].x = p[1].x = p[0].x + factor.x * size.x;
         p[3].y = p[2].y = pos.y + factor.y * middle;
         if (color)
-            s->Quad(p[0],p[1],p[2],p[3],uv[0],uv[1],uv[2],uv[3],color,game,depth);
+            s->Quad(p[0],p[1],p[2],p[3],uv[0],uv[1],uv[2],uv[3],color,game,-1.0f);
         else
-            s->Quad(p[0],p[1],p[2],p[3],uv[0],uv[1],uv[2],uv[3],game,depth);
+            s->Quad(p[0],p[1],p[2],p[3],uv[0],uv[1],uv[2],uv[3],game,-1.0f);
     }
     pos.y += middle * factor.y;
     p[1].y = p[0].y = pos.y;
@@ -103,9 +100,9 @@ void HUDEssence::DrawSegments(Vec2 pos, int count, const Color* color, Sprites& 
         p[2].x = p[1].x = p[0].x + factor.x * size.x;
         p[3].y = p[2].y = pos.y + factor.y * height;
         if (color)
-            s->Quad(p[0],p[1],p[2],p[3],uv[0],uv[1],uv[2],uv[3],color,game,g_negOne);
+            s->Quad(p[0],p[1],p[2],p[3],uv[0],uv[1],uv[2],uv[3],color,game,-1.0f);
         else
-            s->Quad(p[0],p[1],p[2],p[3],uv[0],uv[1],uv[2],uv[3],game,g_negOne);
+            s->Quad(p[0],p[1],p[2],p[3],uv[0],uv[1],uv[2],uv[3],game,-1.0f);
     }
 }
 }

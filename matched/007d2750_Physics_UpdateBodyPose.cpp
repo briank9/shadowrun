@@ -1,4 +1,4 @@
-// STATUS: 57.5% EBX and EDI swapped, stack slots and event allocation branches differ.
+// STATUS: 64.5% literal 0.0f/1.0f in Identity; EBX/EDI swapped, stack slots and event alloc branches differ
 #include <math.h>
 struct Rng;
 extern Rng* g_rng;
@@ -33,12 +33,11 @@ struct Vec3 {
 };
 const Vec3& Epsilon();                                    // 0x4a8f00
 const Vec3& Zero();                                       // 0x4a8ec0
-extern const float g_zero, g_one;
 struct __declspec(align(16)) Transform {
     float m[9];
     Vec3 position;
     void Identity() {
-        float z = g_zero, o = g_one;
+        float z = 0.0f, o = 1.0f;
         m[0] = o; m[1] = z; m[2] = z;
         m[3] = z; m[4] = o; m[5] = z;
         m[6] = z; m[7] = z; m[8] = o;

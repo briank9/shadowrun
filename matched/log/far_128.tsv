@@ -1,0 +1,2 @@
+00934060	99.7	1490	46	/O2 /Gy /EHsc /arch:SSE2	improved 30.2->99.7% (1490/1490B): -1.0f/1.0f literals, drop depth local, size.x*factor.x
+008f23a0	15.4	1213	5	/O2 /Gy /EHsc /arch:SSE2	stuck: LTCG memory Vec3 frame 0x30 vs cl SRA 0x18
