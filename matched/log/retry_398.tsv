@@ -1,0 +1,1 @@
+005f006e	0.0	1	1	default	1B bare int3; __debugbreak() emits int3+ret across all flag sets
