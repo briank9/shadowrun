@@ -1,0 +1,5 @@
+0050fe00	100.0	1.0	yes	/O2 /Gy	Stream_WriteVector16
+00a51ce0	3.0	1.0	yes	/O2 /Gy /EHs-c-	hkSphereShape::vf06 partial
+00a84620	18.0	1.0	yes	/O2 /Gy /EHs-c-	hkHeightFieldAgent::vf00 partial
+00a84f10	18.0	1.0	yes	/O2 /Gy /EHs-c-	hkSymmetricAgentLinearCast<hkHeightFieldAgent>::vf00 partial
+00a85170	18.0	1.0	yes	/O2 /Gy /EHs-c-	hkSymmetricAgent<hkHeightFieldAgent>::vf00 partial

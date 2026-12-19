@@ -1,0 +1,5 @@
+004f0f00	50.5	1.0	yes	/O2 /Gy	Vector_PushBackLocked partial
+00611640	14.9	1.0	yes	/O2 /Gy /EHs-c-	Havok::Collidable::vf55 partial
+007a45e0	100.0	1.0	yes	/O2 /Gy	Archive_ReadVec3Array
+007e2d60	100.0	1.0	yes	/O2 /Gy	Serialize_WriteRecords0xC
+00a40570	44.6	1.0	yes	/O2 /Gy /EHs-c-	Havok::hk_00a40570 partial
