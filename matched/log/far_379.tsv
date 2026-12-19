@@ -1,0 +1,3 @@
+00b9ce0c	36.2	36.2	stuck	codegen	3 variants (default flags, drop l local, both) <= 27.7%
+005dc230	71.5	71.5	stuck	shape	SHAPE +7 bytes, not explored further
+004bdc80	62.5	62.5	stuck	codegen	IAT hoist reg choice diff, not explored further

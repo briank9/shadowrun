@@ -1,0 +1,3 @@
+0093e4b0	87.6	87.6	stuck	codegen	5 variants (default flags, start before new, no w2, g_world direct, bs direct) <= 87.6%
+00895eb0	87.9	87.9	stuck	codegen	5 variants (no goto, ternary p, inline info, inline WString temp, swap a/b) <= 87.9%
+00889a50	87.6	87.6	stuck	codegen	4 variants (drop align(8) on HandleEntry hurt 84.4%, rotate temps, inline Rotate) <= 87.6%
