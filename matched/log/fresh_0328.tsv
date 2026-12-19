@@ -1,0 +1,5 @@
+00561410	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	MATCH (init it(0) before tree = t)
+005a3130	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	MATCH
+005b6b90	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH (Mgr::Prepare + std::vector _SECURE_SCL=0)
+005e8e40	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	MATCH
+00602ed0	18.9	0	1	/O2 /Gy /EHsc /arch:SSE2	partial: list erase range loop
