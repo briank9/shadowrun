@@ -1,0 +1,3 @@
+0062c770	20.6	0.0	yes	/O2 /Gy /EHsc /arch:SSE2	596B vs 612B EH frame and reg alloc diff
+00ad2d20	18.3	0.0	yes	/O2 /Gy /EHs-c-	548B vs 612B switch layout and reg alloc diff
+00a52bc0	8.2	0.0	yes	/O2 /Gy /EHs-c-	AABB transform and min/max schedule diff
