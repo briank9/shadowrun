@@ -1,0 +1,1 @@
+006b2ba0	44.8%	10	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 44.8%; RTM 44.8%, /Ox 44.8%, /fp:fast 44.8%, /Ob1 44.8%, /Ot 44.8%, /O1 11.1%, 1310 10.8%, /Os 10.6%

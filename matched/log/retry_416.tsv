@@ -1,0 +1,1 @@
+004317d0	24.3%	10	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 24.3%; RTM 24.3%, /fp:fast 24.3%, /Ox 22.7%, /O1 20.5%, 1310 compile fail (noalias)
