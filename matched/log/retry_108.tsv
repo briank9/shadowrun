@@ -1,0 +1,3 @@
+009e3470	22.9	0	no	default	existing 22.9% partial not improved
+00a123b0	0.0	0	no	default	skip MXCSR + _CIpow + RoundToInt64 SSE mix
+00bc53a0	28.5	0	no	default	existing 28.5% partial not improved
