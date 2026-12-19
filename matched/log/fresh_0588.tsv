@@ -1,0 +1,3 @@
+008f5450	7.1	1	yes	/O2 /Gy /EHsc	linked-list min search; EH/offsets diff
+00a5f480	16.4	1	yes	/O2 /Gy	sphere loop + transform; stack diff
+0061af90	14.7	3	yes	/O2 /Gy	327B vs 326B; all 16 reads + sin spill match
