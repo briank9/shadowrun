@@ -1,20 +1,20 @@
-// STATUS: 18.6% original saves ebx/esi/edi (args kept in callee-saved regs across the grow call); ours does not
-struct Vec8 {
-  int* data;
-  int count;
-  unsigned cap;
-  void PushBackPair8(int a, int b);
-};
-
-void Buffer_GrowDoubleCopy(Vec8* self, int elemSize);
-
 // FUNCTION: 00b4be30
-void Vec8::PushBackPair8(int a, int b) {
-  if (count == (int)(cap & 0x3fffffffU)) {
-    Buffer_GrowDoubleCopy(this, 8);
-  }
-  int n = count;
-  data[2 * n] = a;
-  data[2 * n + 1] = b;
-  count = n + 1;
+// FLAGS: /O2 /Gy /EHsc
+struct Pair { int a; int b; };
+struct Vec {
+    Pair* data;
+    int size;
+    int cap;
+    void PushBack(int a, int b);
+};
+void __cdecl Grow(Vec* v, int elemSize);
+void Vec::PushBack(int a, int b) {
+    Pair p;
+    p.a = a;
+    p.b = b;
+    if (size == (cap & 0x3fffffff)) {
+        Grow(this, 8);
+    }
+    data[size] = p;
+    size++;
 }
