@@ -1,0 +1,5 @@
+00aad700	96.6	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	partial hkSimpleShapePhantom::vf07 (59B): single reg swap ecx vs eax on exit store
+00ac1a50	13.6	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	partial Havok::hk_00ac1a50 (59B): stack layout / register scheduling diff
+00ae3b60	32.8	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	partial hkBaseObject::ctor_dtor (59B): hkMoppCode inline hkArray dtor
+00b3e3d0	100.0	0.0	yes	/O2 /Gy /EHsc /MD	matched Havok::hk_00b3e3d0 (59B): x87 copy + fld1 four 1.0f stores
+00b4e790	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	matched Havok::hk_00b4e790 (59B): hkArray::pushBack member helper at +0x30
