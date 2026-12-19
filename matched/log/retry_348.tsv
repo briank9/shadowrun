@@ -1,0 +1,3 @@
+0043f410	90.1	90.1	PARTIAL	no_gain	1751B exact len; SP1 90.1%, RTM 90.1%, def 14.1%; EH stack packing plateau
+00552480	89.9	89.9	PARTIAL	no_gain	99B; SP1/RTM/def 89.9%; 4 structural variants <= 52.5%; esi/edi swap
+005524f0	89.9	89.9	PARTIAL	no_gain	99B; SP1/RTM/def 89.9%; clone of 00552480 esi/edi swap

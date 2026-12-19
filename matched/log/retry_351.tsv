@@ -1,0 +1,2 @@
+0085f180	88.0	88.0	PARTIAL	no_gain	83B; SP1/RTM/def 88.0%; 4 loop/volatile variants <= 88.0%; ebx/ebp swap
+007a0190	87.8	87.8	PARTIAL	no_gain	90/90B; SP1/RTM/def 87.8%; 16 virtual/flag variants <= 87.8%; tail-jmp reg/order
