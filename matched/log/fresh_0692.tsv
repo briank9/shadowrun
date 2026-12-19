@@ -1,0 +1,3 @@
+00a77390	PARTIAL	2.3	g2	Havok::hk_00a77390 partial
+00a7b6f0	PARTIAL	4.4	g2	hkCapsuleCapsuleAgent::vf03 partial with rdtsc timer
+00507630	PARTIAL	18.6	g2	Havok::hk_00507630 partial with hkArrayU32 dtor and SEH
