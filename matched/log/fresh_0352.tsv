@@ -1,0 +1,5 @@
+00af6830	56.9	25	1	/O2 /Gy /EHsc	Havok chunk walk jump table on type byte
+00af7b70	2.6	25	1	/O2 /Gy /EHsc	chunk walk switch 2/4/6 ContactMgr
+00b20590	89.7	25	1	/O2 /Gy /EHsc	hkArrayReserve + copyAabb loop
+00b48180	100.0	25	1	/O2 /Gy /EHsc	inline hkBaseObject/hkInplaceBuf ctors + TLS placement new
+0048c430	40.2	25	1	/O2 /Gy /EHsc	InterlockedDecrement + MemFree + WaitForSingleObject
