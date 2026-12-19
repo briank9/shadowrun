@@ -1,0 +1,3 @@
+009946b0	100.0	60	2	/O2 /Gy	MATCH via __forceinline NotifyObj helper eliminating mov ecx, eax
+009da3a0	0.0	0	0	-	skipped untested
+009da5e0	42.9	120	9	/O2 /G7 /Ob2 /GR- /EHs-c-	up from 30.5%; placement new + novtable Sub2 + if(mem) layout (198B vs 197B)
