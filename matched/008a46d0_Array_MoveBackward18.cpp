@@ -1,13 +1,25 @@
-// STATUS: 50.0% loop shape/register use differs (first/last int; original keeps one temp in esi)
+// STATUS: MATCH (return Rec18* dst pins dst in eax)
+// FLAGS: /O2 /Gy
 // FUNCTION: 008a46d0
-void Array_MoveBackward18(int first, int last, unsigned* d) {
+// NAME: Array_MoveBackward18
+
+struct Rec18 {
+    unsigned int f0;
+    unsigned int f4;
+    unsigned int f8;
+    unsigned int fc;
+    unsigned int f10;
+    unsigned int f14;
+};
+
+Rec18* Array_MoveBackward18(Rec18* first, Rec18* last, Rec18* dst) {
     while (first != last) {
-        unsigned v0 = *(unsigned*)(last - 0x18);
-        last = last - 0x18;
-        d = d - 6;
-        d[0] = v0;
-        d[2] = *(unsigned*)(last + 0x8);
-        d[3] = *(unsigned*)(last + 0xc);
-        d[4] = *(unsigned*)(last + 0x10);
+        --last;
+        --dst;
+        dst->f0 = last->f0;
+        dst->f8 = last->f8;
+        dst->fc = last->fc;
+        dst->f10 = last->f10;
     }
+    return dst;
 }

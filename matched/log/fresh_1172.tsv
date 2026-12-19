@@ -1,0 +1,5 @@
+008342d0	89.7	78	yes	/O2 /Gy /arch:SSE2	improved 50.0% -> 89.7% (78/78B)
+008a46d0	100.0	52	yes	/O2 /Gy	MATCH (50.0% -> 100.0%, return Rec18* dst pins eax)
+00974a60	50.0	44	yes	/O2 /Gy	kept main partial (50.0% > ours 35.4%)
+009aab00	50.0	52	yes	/O2 /Gy	kept main partial (50.0% > ours 34.6%, cl 13.10)
+009c3230	50.0	68	yes	/O2 /Gy	kept main partial (50.0% > ours 29.4%, cl 13.10)
