@@ -1,0 +1,1 @@
+004fb030	81.1%	10	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 81.1%; /Ox 81.1%, /Ob1 81.1%, /Ot 81.1%, /O1 9.8%, RTM 6.9%, /fp:fast 5.8%, 1310 4.1%

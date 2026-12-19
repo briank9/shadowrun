@@ -1,0 +1,1 @@
+006d8f70	75.1%	10	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 75.1%; RTM 75.1%, /Ox 75.1%, /O1 9.1%, /fp:fast 5.3%, 1310 compile fail (noalias/__restrict)
