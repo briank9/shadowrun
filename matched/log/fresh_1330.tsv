@@ -1,0 +1,4 @@
+004102d0	18.8	20	1	/O2 /Gy	unchanged vs main 18.8% (local f, volatile, nested if, ternary 14.1%-18.8%)
+008a3bd0	18.8	20	1	default	unchanged vs main 18.8% (ctor/Init/O1/O2 variants 6.7%-18.8%)
+00b8f15d	100.0	20	1	/O1 /Gy	int IntArr::Remove with early return 0 and memmove
+00b8f1ae	100.0	20	1	/O1 /Gy	int IntArr::Remove with early return 0 and memmove
