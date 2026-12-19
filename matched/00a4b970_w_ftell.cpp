@@ -10,6 +10,7 @@ struct FileWrap {
 };
 
 // FUNCTION: 00a4b970
+// FLAGS: /O2 /Gy /EHsc
 long FileWrap::w_ftell() {
   return ftell(file_c);
 }

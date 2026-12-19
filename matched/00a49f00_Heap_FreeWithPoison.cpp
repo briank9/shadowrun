@@ -1,5 +1,6 @@
 // STATUS: MATCH (thiscall member forwarding to another member on this (ecx kept))
 // FUNCTION: 00a49f00
+// FLAGS: /O2 /Gy /EHsc
 struct HeapObj {
   void __thiscall Pool_FreeBlock(void* block, int size, int tag);
   void __thiscall Heap_FreeWithPoison(char* p);

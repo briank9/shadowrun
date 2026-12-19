@@ -4,6 +4,7 @@ struct Obj {
 };
 
 // FUNCTION: 0x00ab2770
+// FLAGS: /O2 /Gy /EHsc
 void Obj::Thunk_InnerVtbl1CCall() {
   typedef void (__thiscall *F)(void*);
   char* o = (char*)this + 0xa0;

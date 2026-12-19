@@ -12,6 +12,7 @@ struct LList {
 };
 
 // FUNCTION: 00a4c5c0
+// FLAGS: /O2 /Gy /EHsc
 bool* LList::GetLastNodeFlag(bool* out) {
     LNode* n = (LNode*)this;
     while (n->next4) n = n->next4;

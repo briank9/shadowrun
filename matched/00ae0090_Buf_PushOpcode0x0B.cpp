@@ -17,6 +17,7 @@ struct Writer {
   void PushOpcode0x0B();
 };
 // FUNCTION: 00ae0090
+// FLAGS: /O2 /Gy /EHsc
 void Writer::PushOpcode0x0B() {
   Buffer* b = &inner->buf;
   if (b->count == (int)(b->cap & 0x3fffffff))

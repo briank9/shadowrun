@@ -15,6 +15,7 @@ struct Blk {
   Hlp h;
 };
 // FUNCTION: 00ae87d0
+// FLAGS: /O2 /Gy /EHsc
 void Havok_ProcessOpcodeStreamZero(Obj* o, int param_2) {
   Blk b;
   b.h.c = param_2;

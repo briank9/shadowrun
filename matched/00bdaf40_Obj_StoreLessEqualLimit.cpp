@@ -5,6 +5,7 @@ struct Obj {
     bool* Obj_StoreLessEqualLimit(bool* out, int v);
 };
 // FUNCTION: 00bdaf40
+// FLAGS: /O2 /Gy /EHsc
 bool* Obj::Obj_StoreLessEqualLimit(bool* out, int v) {
     *out = v <= limit;
     return out;

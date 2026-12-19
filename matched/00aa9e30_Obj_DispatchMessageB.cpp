@@ -1,5 +1,6 @@
 // STATUS: MATCH (UnregisterChild(p) takes the int arg (tail jmp); record local scoped inside the if)
 // FUNCTION: 00aa9e30
+// FLAGS: /O2 /Gy /EHsc
 struct TypedRecord {
     char type;
     int value;

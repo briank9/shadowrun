@@ -4,6 +4,7 @@ struct Obj {
 };
 
 // FUNCTION: 0x00ab2750
+// FLAGS: /O2 /Gy /EHsc
 void Obj::Obj_CallVtbl18Member() {
   typedef void (__thiscall *F)(void*);
   char* o = (char*)this + 0xa0;

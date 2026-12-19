@@ -1,5 +1,6 @@
 // STATUS: MATCH (returns the out pointer)
 // FUNCTION: 00a82610
+// FLAGS: /O2 /Gy /EHsc
 struct Obj {
   char pad_0[0x80];
   void FUN_00a82560();

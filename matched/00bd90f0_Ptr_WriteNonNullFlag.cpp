@@ -1,5 +1,6 @@
 // STATUS: MATCH (returns the out pointer)
 // FUNCTION: 0x00bd90f0
+// FLAGS: /O2 /Gy /EHsc
 struct Cell {
     int value;
     unsigned char* WriteNonNullFlag(unsigned char* out);
