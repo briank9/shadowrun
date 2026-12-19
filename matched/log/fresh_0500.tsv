@@ -1,0 +1,3 @@
+00495c00	Str_AssignSetFlag	PARTIAL	96.5	198	198/198B; exact RAII RefStr body + SEH frame, only ebx/edi swap for InterlockedDecrement
+00495d70	Obj_SetStringAndMarkDirty	PARTIAL	96.5	198	198/198B; exact RAII RefStr body + SEH frame, only ebx/edi swap for InterlockedDecrement
+00495fb0	Str_AssignAltSetFlag	PARTIAL	96.5	198	198/198B; exact RAII RefStr body + SEH frame, only ebx/edi swap for InterlockedDecrement
