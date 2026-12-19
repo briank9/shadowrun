@@ -1,0 +1,6 @@
+addr	status	pct	attempts	note
+00a8b1d0	PARTIAL	6.2%	2	x87 float-arg virtual call loop; register/stack diff
+00aabdc0	MATCH	100.0%	3	Scalar deleting dtor on Base with row 0xb free-list operator delete
+00adda40	MATCH	100.0%	1	16-bit slot step with 0x40 chunk
+00b37730	MATCH	100.0%	4	Exact x87 expression order (hi - lo) * (lo + t)
+00b432f0	MATCH	100.0%	1	0x30-stride output loop calling Inner::init + Helper
