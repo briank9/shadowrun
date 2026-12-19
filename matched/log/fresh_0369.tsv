@@ -1,0 +1,5 @@
+00ad39f0	100.0	5	1	/O2 /Gy	MATCH: first-try float array zeroing + two hk_00bf6bb0 calls
+0060d900	100.0	10	1	/O2 /Gy /EHsc	MATCH: dllimport TlsGetValue + inline virtual ~hkRayHitCollector() + bit-sign test
+00740730	17.0	5	1	/O2 /Gy	vector deleting dtor refcount diff
+0083e950	100.0	10	1	/O2 /Gy /arch:SSE2	MATCH: /arch:SSE2 + pad[0x24] + inline init() schedules movss g_c4 before f24/f34
+00908140	17.4	5	1	/O2 /Gy	aligned(16) vector deleting dtor refcount diff

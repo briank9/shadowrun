@@ -1,0 +1,5 @@
+00574070	21.8	5	1	/O2 /Gy	vector deleting dtor diff
+0061bbc0	37.1	8	1	/O2 /Gy /arch:SSE2 /Oi	SSE2 invLength sqrt call vs sqrtsd diff
+00a4f690	100.0	8	1	/O2 /Gy	MATCH: while (remaining > avail) flips cmp/jle
+00a512e0	100.0	5	1	/O2 /Gy	MATCH: first-try 8-bit CRC-32 loop
+00a98b00	100.0	8	1	/O2 /Gy	MATCH: 4th Stream2* param for getOffsetPtr(0)
