@@ -1,4 +1,4 @@
-// STATUS: 31.8% calls/branches/statics right; tail block placed after TRANSITIONS (orig: after LAG) and LAG/VOICE/BUY log+store not cross-jumped
+// STATUS: MATCH (done: label inside first branch with goto done from remaining branches)
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -77,7 +77,23 @@ int CBugReport::vf03(int a, int b, int* handled)
         if (ch->Enabled())
             Log_FormatMessage(ch, "USER REPORT ERROR: LAG");
         *handled = 1;
-    } else if (a == f58) {
+    done:
+    XuiEnable(f54, 0);
+    XuiEnable(f58, 0);
+    XuiEnable(f5c, 0);
+    XuiEnable(f60, 0);
+    XuiEnable(f64, 0);
+    XuiEnable(f68, 0);
+    XuiEnable(f6c, 0);
+    XuiRegisterSlot(0);
+    f74 = 1;
+    f78 = g_timer->Seconds();
+    Xui_PlaySoundAccept();
+    Wrap_ResetStoreKeyInvoke(f1c, 0);
+    Wrap_ResetStoreKeyInvoke(f70, 1);
+    return 0;
+    }
+    if (a == f58) {
         LogChannel* ch = g_ueVoice;
         if (!ch) {
             LogLock();
@@ -92,6 +108,7 @@ int CBugReport::vf03(int a, int b, int* handled)
         if (ch->Enabled())
             Log_FormatMessage(ch, "USER REPORT ERROR: VOICE");
         *handled = 1;
+        goto done;
     } else if (a == f5c) {
         LogChannel* ch = g_ueBuy;
         if (!ch) {
@@ -107,6 +124,7 @@ int CBugReport::vf03(int a, int b, int* handled)
         if (ch->Enabled())
             Log_FormatMessage(ch, "USER REPORT ERROR: BUY");
         *handled = 1;
+        goto done;
     } else if (a == f60) {
         LogChannel* ch = g_ueTrans;
         if (!ch) {
@@ -122,6 +140,7 @@ int CBugReport::vf03(int a, int b, int* handled)
         if (ch->IsOn())
             Log_FormatMessage(ch, "USER REPORT ERROR: TRANSITIONS");
         *handled = 1;
+        goto done;
     } else if (a == f64) {
         LogChannel* ch = g_ueJoin;
         if (!ch) {
@@ -137,6 +156,7 @@ int CBugReport::vf03(int a, int b, int* handled)
         if (ch->IsOn())
             Log_FormatMessage(ch, "USER REPORT ERROR: JOIN");
         *handled = 1;
+        goto done;
     } else if (a == f68) {
         LogChannel* ch = g_ueFeedback;
         if (!ch) {
@@ -152,6 +172,7 @@ int CBugReport::vf03(int a, int b, int* handled)
         if (ch->IsOn())
             Log_FormatMessage(ch, "USER REPORT ERROR: FEEDBACK");
         *handled = 1;
+        goto done;
     } else if (a == f6c) {
         LogChannel* ch = g_ueOther;
         if (!ch) {
@@ -167,21 +188,9 @@ int CBugReport::vf03(int a, int b, int* handled)
         if (ch->IsOn())
             Log_FormatMessage(ch, "USER REPORT ERROR: OTHER");
         *handled = 1;
+        goto done;
     } else if (*handled == 0) {
         return CSRLogo::vf03(a, b, handled);
     }
-    XuiEnable(f54, 0);
-    XuiEnable(f58, 0);
-    XuiEnable(f5c, 0);
-    XuiEnable(f60, 0);
-    XuiEnable(f64, 0);
-    XuiEnable(f68, 0);
-    XuiEnable(f6c, 0);
-    XuiRegisterSlot(0);
-    f74 = 1;
-    f78 = g_timer->Seconds();
-    Xui_PlaySoundAccept();
-    Wrap_ResetStoreKeyInvoke(f1c, 0);
-    Wrap_ResetStoreKeyInvoke(f70, 1);
-    return 0;
+    goto done;
 }

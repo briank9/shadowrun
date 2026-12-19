@@ -1,4 +1,4 @@
-// STATUS: 29.7% structure/calls/EH states right; cl keeps constant 0 in ebx (triggered by the two zero stores in the copy loop) so total is spilled and registers shift everywhere
+// STATUS: 31.0% __forceinline ClearSlot helper improves from 29.7%; cl still keeps 0 in ebx
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -82,6 +82,7 @@ struct InboundQueue {
     unsigned head;                               // +8
     Fragment* slots[0x1000];                     // +0xc
     int FlushPackedMessages();
+    __forceinline void ClearSlot(unsigned h) { slots[h] = 0; }
 };
 
 // FUNCTION: 00670e00
@@ -112,7 +113,7 @@ int InboundQueue::FlushPackedMessages()
         unsigned bits = f->bits;
         f->queued = false;
         g_inFragPool.items[--g_inFragPool.count] = f;
-        slots[head] = 0;
+        ClearSlot(head);
         head = (head + 1) & 0xfff;
         offset += (bits + 7) >> 3;
     }

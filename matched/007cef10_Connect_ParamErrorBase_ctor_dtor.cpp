@@ -1,4 +1,4 @@
-// STATUS: 96.7%
+// STATUS: 96.8% (3059/3059B) align(8) HandleEntry + local n,c; minor eax/ecx swap in PackJobTag loops
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
@@ -240,7 +240,8 @@ void Loader::LoadLevel(const String& spec, const String& selection) {
     SceneInfo* data = scene->info.Resolve();
     LevelData* current = session->GetLevel();
     int n = data->count;
-    g_pending = current->count + n;
+    int c = current->count;
+    g_pending = c + n;
     unsigned char total = (unsigned char)g_pending;
     for (int i = 0; i < data->count; ++i) {
         unsigned tag = PackJobTag(0, i, total);
