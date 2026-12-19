@@ -1,0 +1,3 @@
+00b60e60	4.0	25	0	-	batch size truncated at 25 bytes (real function ~626B)
+00a4e2c0	72.9	85	3	/O2 /Gy	scan registers and suffix length subtraction differ
+00bdaea0	100.0	29	3	/O2 /Gy	MATCH: returns int index i instead of bool
