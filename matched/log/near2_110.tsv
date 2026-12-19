@@ -1,0 +1,3 @@
+00bd98b0	100.0	0	0	default	MATCH (already matched)
+00b41c00	100.0	300	15	/O2 /Gy	MATCH: split loop (i<2 then const float& q0=scale + i=2..3) + w=(float)(double)(f*w)
+00b60530	98.0	420	19	/O2 /Gy	92.8->98.0%: ny,nx swap + f2a volume mul order + J_(tri.a)/J_(tri.b) + int ic=tri.c after v[0](0); 3 insns differ (tri.c load/shl/add at +0x76..+0x8b)

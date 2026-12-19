@@ -1,4 +1,4 @@
-// STATUS: 91.1% hkTransform::setMulInverseMul; frame 0x10 short (orig keeps loop column temps apart from h, ours overlaps) so all stack offsets shift; plus one fmul operand form in trans.y
+// STATUS: 92.2% hkTransform::setMulInverseMul; frame 0x10 short (orig keeps loop column temps apart from h, ours overlaps) so all stack offsets shift
 // FLAGS: /O2 /Gy
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
@@ -30,7 +30,11 @@ void hkTransform::setMulInverseMul(const hkTransform& bTa, const hkTransform& bT
     int i = 2;
     do {
         c = bTc.m_rotation.getColumn(i);
-        m_rotation.getColumn(i).set(r.m_col0.dot3(c), r.m_col1.dot3(c), r.m_col2.dot3(c), 0.0f);
+        hkVector4& dst = m_rotation.getColumn(i);
+        dst.x = r.m_col0.dot3(c);
+        dst.y = r.m_col1.dot3(c);
+        dst.z = r.m_col2.dot3(c);
+        dst.w = 0.0f;
     } while (--i >= 0);
     hkVector4 h; h.setSub4(bTc.m_translation, bTa.m_translation);
     m_translation.x = bTa.m_rotation.m_col0.dot3(h);

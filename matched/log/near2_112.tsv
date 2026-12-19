@@ -1,0 +1,2 @@
+00be57a0	90.9%	120	3	/O2 /Gy	559/559 B insn 96.4% 7 diff; only fld [esp+0x24] vs [edx+0x20] order + loop-align jmp; const float&, ptr-store, dbl casts, volatile casts, J_ all kept [edx+0x20] first
+00b3a550	93.6%	180	6	/O2 /Gy	improved from 90.8% (+2.8%, insn 98.9% 1 diff); Face* end = faces + 4 fixed lea eax/mov ecx order; left: mov ebx,[esp+0xc] reload at inner-loop exit vs after outer loop

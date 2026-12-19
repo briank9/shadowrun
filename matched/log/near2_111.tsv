@@ -1,0 +1,3 @@
+00b05700	100.0	0	0	/O2 /Gy	MATCH (submitted in PR #924)
+00bea070	95.1	90	7	/O2 /Gy	improved 91.9->95.1% (469/469 B) via knobs (pin y in setAdd4 + J_ on setCross nx/ny); sub esp 0x2c vs 0x4c
+00b3d020	92.2	90	8	/O2 /Gy	improved 91.1->92.2% (371/371 B) via direct dst.x/y/z/w store in loop; t_ctor_field_assign hits exact sub esp 0x54 (insn 93.4%, 12 differ, 395 B)
