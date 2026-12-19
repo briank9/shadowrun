@@ -1,0 +1,3 @@
+00981d40	75.1	75.1	stuck	codegen	eh-vector-ctor push scheduling diff, not explored further
+00662c00	45.2	47.6	improved	codegen	v3_no_data_local: removing local Data* data in !active branch (45.2% -> 47.6%, 124/124B)
+007731f0	65.7	65.7	stuck	codegen	heap global load/throw reg choice (LTCG?), not explored further
