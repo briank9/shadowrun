@@ -1,0 +1,5 @@
+00b4ee30	100.0	10	1	/O2 /Gy	MATCH: hkReferencedObject default ctor sets m_referenceCount=1 before vftable
+00b6ec20	25.0	5	1	/O2 /Gy	scalar deleting dtor diff
+0060ba20	35.4	5	1	/O2 /Gy	ctor init order diff
+00a431a0	23.2	5	1	/O2 /Gy	scalar deleting dtor diff
+00ac6f40	100.0	12	1	/O2 /Gy	MATCH: direct pair->m_a/m_b + hoisted oa/ob locals
