@@ -1,0 +1,5 @@
+00a85290	100.0	2	1	/O2 /Gy	MATCH conditional tail-call to base
+00a852b0	100.0	2	1	/O2 /Gy	MATCH conditional tail-call to base
+00a852d0	100.0	2	1	/O2 /Gy	MATCH conditional tail-call to base
+00ad1010	100.0	2	1	/O2 /Gy	MATCH byte flag OR
+0076e840	100.0	2	1	/O2 /Gy	MATCH MI destructor SightCaster

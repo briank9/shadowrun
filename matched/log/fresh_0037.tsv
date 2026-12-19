@@ -1,0 +1,5 @@
+00a49850	100.0	2	1	/O2 /Gy	MATCH hkReferencedObject::removeReference
+00a4baa0	100.0	4	2	/O2 /Gy	MATCH dllimport fflush (68.8%->100.0%)
+00a4bab0	100.0	2	1	/O2 /Gy	MATCH hkBool return
+00a4ee20	100.0	2	1	/O2 /Gy	MATCH hkBool return
+00a4f7a0	100.0	2	1	/O2 /Gy	MATCH hkBool return

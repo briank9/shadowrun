@@ -1,0 +1,5 @@
+00a51450	100.0	2	1	/O2 /Gy	MATCH hkBool return (!= -1)
+00a62b70	100.0	2	1	/O2 /Gy	MATCH ChildInfo array lookup (ret 8)
+00bb6ea9	0.0	1	0		not real source: compiler/linker fragment with live esi from caller
+00bccac0	100.0	2	1	/O2 /Gy	MATCH DXBaseTexture ctor
+00a62b80	100.0	2	1	/O2 /Gy	MATCH ChildInfo array lookup (ret 4)
