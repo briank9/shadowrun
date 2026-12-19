@@ -1,0 +1,5 @@
+005708e0	48.2	1.0	yes	/O2 /Gy	List_EraseNode_005708e0 partial (twin of 004ecf20)
+00570920	48.2	1.0	yes	/O2 /Gy	List_PopFront partial (twin of 004ecf20)
+005b6050	48.2	1.0	yes	/O2 /Gy	List_RemoveFrontNode partial (twin of 004ecf20)
+00611f50	100.0	1.0	yes	/O2 /Gy	Havok::Collidable::vf1B
+0072adc0	48.2	1.0	yes	/O2 /Gy	List_PopFrontFree partial (twin of 004ecf20)
