@@ -1,0 +1,3 @@
+00a4aab0	0.0	256	0	-	skipped: Havok log formatter
+0099b810	0.0	258	0	-	skipped: LTCG custom reg calling convention
+009a4730	100.0	258	4	/O2 /Gy (1310)	MATCH: short-circuit hasVal + Tn(track) + float mid = 0.0f before null/count check in GetMid
