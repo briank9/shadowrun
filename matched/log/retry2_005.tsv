@@ -1,0 +1,6 @@
+address	name	size	status	pct	file
+009a34c0	Wwise::Node_UnlinkAndFree	102	DIFF	15.7	outbox/g8/matched/009a34c0_Wwise__Node_UnlinkAndFree.cpp
+009d9290	Wwise::Stats_ComputeMaxRunning	104	SKIP	0.0	
+009c0f60	Wwise::Obj_SetActiveSlotsAndAttach	107	SKIP	0.0	
+009ba130	Wwise::Msg_RouteWhitelistedIds	111	MATCH	100.0	outbox/g8/matched/009ba130_Wwise__Msg_RouteWhitelistedIds.cpp
+009c33a0	Wwise::Obj_SetRandomizedValue	115	DIFF	18.3	outbox/g8/matched/009c33a0_Wwise__Obj_SetRandomizedValue.cpp

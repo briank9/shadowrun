@@ -1,0 +1,6 @@
+address	name	size	status	pct	file
+009cb6e0	Wwise::Table_DispatchById	97	SKIP	0.0	
+00990710	Wwise::Timer_ExpireListNodes	98	DIFF	23.5	outbox/g8/matched/00990710_Wwise__Timer_ExpireListNodes.cpp
+009a0340	Wwise::Counter_FindAndIncrement	101	DIFF	5.0	outbox/g8/matched/009a0340_Wwise__Counter_FindAndIncrement.cpp
+009a1570	Wwise::List_RemoveNodeOut	102	DIFF	15.7	outbox/g8/matched/009a1570_Wwise__List_RemoveNodeOut.cpp
+009a3360	Wwise::AK_RemoveAndFreeNode	102	DIFF	15.7	outbox/g8/matched/009a3360_Wwise__AK_RemoveAndFreeNode.cpp
