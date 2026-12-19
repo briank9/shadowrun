@@ -1,10 +1,10 @@
-// STATUS: 93.7% prologue cache-byte load/store scheduling (ecx vs edx for maxDimA) and addMul4 z term (fld st0;fmul [n.z] vs fld [n.z];fmul st1)
+// STATUS: 96.9% improved from 93.7% via z=z self-assign in addMul4 and gsk.m_z0=0 after gsk.m_dimA; 1 insn left: mov [esp+0x4c], eax (gsk.m_dimA) before call edx
 // FLAGS: /O2 /Gy
 struct hkBool { char m_bool; hkBool(bool b) { m_bool = (char)b; } };
 
 __declspec(align(16)) struct hkVector4 {
     float x, y, z, w;
-    __forceinline void addMul4(float r, const hkVector4& a) { x = x + r * a.x; y = a.y * r + y; z = a.z * r + z; w = r * a.w + w; }
+    __forceinline void addMul4(float r, const hkVector4& a) { x = x + r * a.x; y = a.y * r + y; z = z; z = a.z * r + z; w = r * a.w + w; }
     __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, float r) { x = a.x + r * b.x; y = a.y + r * b.y; z = a.z + r * b.z; w = a.w + r * b.w; }
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
 };
@@ -52,10 +52,10 @@ hkBool Havok_ComputeContactPairResult(const hkpCdBody& bodyA, const hkpCdBody& b
     const hkpConvexShape* shapeB = bodyB.m_shape;
     hkpGsk gsk;
     gsk.m_dimA = cache.m_dimA;
+    gsk.m_z0 = 0;
     gsk.m_dimB = cache.m_dimB;
     gsk.m_maxDimA = cache.m_maxDimA;
     gsk.m_maxDimB = cache.m_maxDimB;
-    gsk.m_z0 = 0;
     gsk.m_z1 = 0;
     shapeA->convertVertexIdsToVertices(cache.m_vertices, gsk.m_dimA, gsk.m_verticesA);
     shapeB->convertVertexIdsToVertices(cache.m_vertices + gsk.m_dimA, gsk.m_dimB, gsk.m_verticesB);

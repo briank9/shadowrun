@@ -1,4 +1,4 @@
-// STATUS: 92.0% only esi/edi swapped (this vs strength-reduced element offset) across the whole function
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // Havok_UpdateContactCache: rotate the cached normal into local space, drop every cached contact point whose
 // normal deviates (dot < 0.95) by swapping the last cd-point in, then repack the world normal.
@@ -69,6 +69,8 @@ struct Agent {
   void UpdateContactCache(Cache* c);
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+
 // FUNCTION: 00b05700
 void Agent::UpdateContactCache(Cache* c) {
   LocalVec n;
@@ -80,7 +82,9 @@ void Agent::UpdateContactCache(Cache* c) {
     do {
       hkReal d = arr->pts[base + i].normal.dot3(n);
       if (d < 0.95) {
-        arr->pts[base + i] = arr->end[-1];
+        CdPoint& dst = arr->pts[base + i];
+        CdPoint& src = arr->end[-1];
+        dst.pos = src.pos; dst.normal = src.normal; dst.id = src.id;
         if (c->pts[i].x <= 6) c->n20--;
         listener->Removed(c->pts[i].id, arr->owner);
         c->RemoveSlotSwapLast(i);
@@ -100,6 +104,6 @@ void Agent::UpdateContactCache(Cache* c) {
   t.y = trans.col[1].y * vy + trans.col[1].x * vx + trans.col[1].z * vz;
   t.z = trans.col[2].y * vy + trans.col[2].x * vx + vz * trans.col[2].z;
   t.w = 0.0f;
-  c->packed = Pack_Float4ToUint32(&t);
+  J_(c)->packed = Pack_Float4ToUint32(&t);
   c->valid = 1;
 }

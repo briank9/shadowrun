@@ -1,4 +1,4 @@
-// STATUS: 93.9% Both 997 bytes. x87 load order differs in the rotations and diagonal.
+// STATUS: 94.4% improved from 93.9% via compound pin in Vec4::mul (diagonal 100%); left: cross #1 operand order and rotate y/z m[0]/m[1] order
 // FLAGS: /O2 /Gy
 #include <math.h>
 struct __declspec(align(16)) Vec4 {
@@ -14,7 +14,7 @@ struct __declspec(align(16)) Vec4 {
     __forceinline void setMul(const Vec4& a, const Vec4& b) {
         x = a.x * b.x; y = a.y * b.y; z = a.z * b.z;
     }
-    __forceinline void mul(const Vec4& a) { x *= a.x; y *= a.y; z *= a.z; }
+    __forceinline void mul(const Vec4& a) { { float& q = x; q *= a.x; } { float& q = y; q *= a.y; } { float& q = z; q *= a.z; } }
     __forceinline void add(const Vec4& a) { x += a.x; y += a.y; z += a.z; }
 
     __forceinline void scale(const Vec4& v, float t) {

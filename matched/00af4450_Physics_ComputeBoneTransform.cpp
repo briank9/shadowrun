@@ -1,4 +1,4 @@
-// STATUS: 93.2% only the prologue differs: original loads bodyB before bodyA and stores dimB/maxDimA/zeros/flags/dimA in a different schedule; fp part matches
+// STATUS: 94.6% vol cast on in.m_bodyB fixes bodyB-before-bodyA load order (00f/012); remaining 6 insns are cache byte-load regs/order (01b-034)
 // FLAGS: /O2 /Gy /EHsc
 // hkpGskBaseAgent-style separating-normal calculation (hkpGsk on the stack)
 typedef float hkReal;
@@ -88,7 +88,7 @@ struct hkpGsk {
 void hkGskCalcSeparatingNormal(const GskInput& in, hkpGskCache& cache, hkVector4& out)
 {
     const hkpConvexShape* shapeA = in.m_bodyA->m_shape;
-    const hkpConvexShape* shapeB = in.m_bodyB->m_shape;
+    const hkpConvexShape* shapeB = (*(const hkpCdBody* const volatile*)&in.m_bodyB)->m_shape;
     hkpGsk gsk;
     gsk.init(shapeA, shapeB, cache);
     hkVector4 n;
