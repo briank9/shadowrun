@@ -1,0 +1,3 @@
+00b37780	96.5	0	yes	default	skipped existing 96.5% Havok x87 plateau
+00742a30	20.0	0	yes	default	skipped existing 20.0%
+009bad10	88.6	90	yes	1310 /O2 /Gy	partial 342/342B exact size: Vtbl58 indirect call + (int)Length() > 0
