@@ -1,54 +1,49 @@
-// STATUS: 44.2% 142/147B; eax/ecx swap in loop head and unlink mov
+// STATUS: 44.2% exact logic; eax/ecx register swap in loop head and unlink
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// FUNCTION: 009cad50
-
-struct Entry {
-  int pad0;
-  int state;    // +0x8 total from node
-  int pad8;
-  int padc;
-  int m_14;     // +0x14 total from node
+struct Payload {
+    int f0;
+    int state;
+    int f8;
+    int fc;
 };
-
 struct Node {
-  Node* next;
-  Entry entry;
+    Node* next;
+    Payload p;
+    int expired;
 };
+extern Node* g_head;
+extern Node* g_tail;
+extern Node* g_free;
+extern int g_count;
+extern int g_mgr;
+int __cdecl Media_LoadAndInit(Payload* p);
+void __cdecl Queue_ProcessJobs(int mgr);
 
-int __cdecl Media_LoadAndInit(Entry* e); // 0x9ca4a0
-void __cdecl Queue_ProcessJobs(void* q); // 0x9ca6b0
-
-extern Node* g_head;     // 0x1106fc0
-extern Node* g_tail;     // 0x1106fc4
-extern Node* g_freeList; // 0x1106fc8
-extern int g_count;      // 0x1106fcc
-extern void* g_queue;    // 0x195afe4
-
+// FUNCTION: 009cad50
 void List_PruneExpired() {
-  Node* cur = g_head;
-  Node* prev = 0;
-  while (cur != 0) {
-    Entry* e = &cur->entry;
-    if (cur->entry.m_14 == 0 && (e->state == 0 || e->state == 1) &&
-        Media_LoadAndInit(e) != 1) {
-      Node* next = cur->next;
-      if (cur == g_head) {
-        g_head = next;
-      } else {
-        prev->next = cur->next;
-      }
-      if (cur == g_tail) {
-        g_tail = prev;
-      }
-      cur->next = g_freeList;
-      g_freeList = cur;
-      --g_count;
-      cur = next;
-    } else {
-      prev = cur;
-      cur = cur->next;
+    Node* cur = g_head;
+    Node* prev = 0;
+    while (cur) {
+        Payload* p = &cur->p;
+        if (!cur->expired && (p->state == 0 || p->state == 1) && Media_LoadAndInit(p) != 1) {
+            Node* next = cur->next;
+            if (cur == g_head) {
+                g_head = cur->next;
+            } else {
+                prev->next = cur->next;
+            }
+            if (cur == g_tail) {
+                g_tail = prev;
+            }
+            cur->next = g_free;
+            g_free = cur;
+            g_count--;
+            cur = next;
+        } else {
+            prev = cur;
+            cur = cur->next;
+        }
     }
-  }
-  Queue_ProcessJobs(g_queue);
+    Queue_ProcessJobs(g_mgr);
 }
