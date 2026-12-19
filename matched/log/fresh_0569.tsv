@@ -1,0 +1,3 @@
+00ab2270	SKIP	-	hkSpatialRigidBodyDeactivator::vf02	calls custom eax-input helper 0xab2210
+00ab2390	SKIP	-	hkSpatialRigidBodyDeactivator::vf03	twin of 00ab2270; calls custom eax-input helper 0xab2210
+00b6bf30	SKIP	-	hkVehicleInstance::vf06	large multi-refcount clone; deferred
