@@ -1,0 +1,3 @@
+0054d6f0	63.2	0	y	default	unchanged; RTM also 63.2%; direct copy and arg-order variants tied at 63.2%
+007c47a0	89.0	0	y	default	unchanged; RTM also 89.0%
+00bab883	68.8	0	y	/O1 /Gy	unchanged; RTM also 68.8%; noflags regressed to 33.7%; caching t=*tail got 78/78B but swapped esi/edi (55.1%); qtail tied at 68.8%, volatile t 13.5%
