@@ -1,0 +1,1 @@
+008fe360	31.5%	10	yes	RTM /O2 /Gy /EHsc /arch:SSE2 /MD	improved 31.4% -> 31.5% with COMPILER: RTM (RTM /fp:fast 29.6%, SP1 /fp:fast 29.2%, /O1 13.0%, 1310 compile fail)
