@@ -1,0 +1,3 @@
+00a5cc70	3.9	30	yes	/O2 /Gy	955B hkPackedConvexVerticesShape::vf0C vertex unpack baseline
+00b1a510	2.3	35	yes	/O2 /Gy	956B Havok TlsGetValue temp array alloc and body copy loop
+00b40240	6.9	35	yes	/O2 /Gy	956B quaternion Newton-Raphson normalize and slerp/lerp
