@@ -1,0 +1,3 @@
+00ada600	25.1	5	yes	/O2 /Gy /EHs-c-	Havok rdtsc timer partial using __rdtsc()
+008f07e0	3.1	5	yes	/O2 /Gy /EHs-c- /arch:SSE2	Havok piecewise range curve eval partial
+00a4bb40	47.4	5	yes	/O2 /Gy /EHs-c-	hkDefaultStreambufFactory::openReader partial
