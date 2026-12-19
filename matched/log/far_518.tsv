@@ -1,0 +1,3 @@
+00aa5370	20.7	20.7	UNCHANGED	SHAPE	RTM 20.7%, def 20.7%
+00b4f7f0	22.8	22.8	UNCHANGED	SHAPE	RTM 22.8%, def 22.8%
+00b360b0	71.9	99.1	IMPROVED	CODEGEN	COMPILER: RTM (+27.2%, 235/235B); only eax vs edx for &q at final Query call

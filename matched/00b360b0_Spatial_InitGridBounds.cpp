@@ -1,4 +1,5 @@
-// STATUS: 71.9% loop count is lea esi,[ebx+0xd] (ours) vs mov esi,0xd; &q in eax vs edx
+// COMPILER: RTM
+// STATUS: 99.1% RTM match (235/235 bytes); only lea eax,[esp+0xc]/push eax vs lea edx,[esp+0xc]/push edx at Query call
 struct hkBool { char m_bool; hkBool& operator=(bool b) { m_bool = (char)b; return *this; } };
 // FLAGS: /O2 /Gy
 struct Vec4 { float x, y, z, w; };
