@@ -1,0 +1,3 @@
+00586700	56.9	56.9	stuck	CALLS	skipped; CALLS 34 vs 37
+00418f30	45.3	45.3	stuck	CODEGEN	12 variants tested (g3_1307) <= 45.3%; 710 vs 713B
+00812040	35.8	35.8	stuck	SHAPE	skipped; SHAPE -11 bytes, insn 55%
