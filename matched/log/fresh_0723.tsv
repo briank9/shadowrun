@@ -1,0 +1,3 @@
+00a80780	0.4	25	yes	/O2 /Gy	1181B hkSphereCapsuleAgent::vf05 with __rdtsc timer entry
+006a60f0	0.0	25	yes	/O2 /Gy	1209B PixelStorm::Event::vf50 handle lookup baseline
+00aa5d30	18.8	35	yes	/O2 /Gy	1221B hkWorld::vf01 hkSerializer islands and phantoms
