@@ -1,5 +1,5 @@
-// STATUS: 63.0% vtable stores literal; tag push from global memory vs ours mov ecx,[g] first
-// FLAGS: /O1 /Gy
+// STATUS: 85.2% /O2 /Gy matches 54/54B; only 3 relocs differ (DeleteCriticalSection, g_memtag_11e86d8, Mem_FreeOrRelease)
+// FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
 void __stdcall Mem_FreeOrRelease(void* p, int tag);
 extern int g_memtag_11e86d8;

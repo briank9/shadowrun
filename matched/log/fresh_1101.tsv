@@ -1,0 +1,3 @@
+00bc4540	85.2	54	8	/O2 /Gy	improved from 63.0%: /O2 /Gy gives 54/54B, only 3 relocs differ
+004bd270	62.8	36	13	/O2 /Gy /EHsc /arch:SSE2	unchanged: tested while, for, O1, RTM, goto_end, by_ref, struct_iter
+004bd410	62.8	36	13	/O2 /Gy /EHsc /arch:SSE2	unchanged: tested while, for, O1, RTM, goto_end, by_ref, struct_iter
