@@ -1,0 +1,5 @@
+009e2c10	24.8	121	3	/O2 /Gy /arch:SSE2	NOFILE->24.8% partial; /arch:SSE2 emits fdivr, _mm_div_ss aligns esp with ebp
+009e30e0	0.0	121	0	/O2 /Gy	NOFILE; same divss xmm0 pattern as 009e2c10
+009afb50	0.0	123	0	/O2 /Gy	NOFILE; deferred for later pass
+009d3a10	0.0	123	0	/O2 /Gy	NOFILE; deferred for later pass
+009dc9f0	100.0	123	3	/O2 /Gy	MATCH (cl 13.10): body assignments after CS/Vec members + dllimport InitializeCriticalSection
