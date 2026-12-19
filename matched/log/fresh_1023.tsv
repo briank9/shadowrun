@@ -1,0 +1,3 @@
+00a4e090	76.7	0	yes	/O2 /Gy /EHsc	unchanged 76.7% baseline after 3 variants (for-loop / /O1)
+00b18510	76.7	0	yes	/O2 /Gy	unchanged 76.7% baseline after 3 variants (plain while loops dropped to 15-17%)
+00bc8c60	76.7	0	yes	/O2 /Gy /EHsc	unchanged 76.7% baseline after 3 variants (V4 ref, /O1, local ptr)

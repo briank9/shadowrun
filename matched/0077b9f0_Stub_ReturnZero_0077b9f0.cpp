@@ -1,11 +1,3 @@
-// STATUS: 16.7% stdcall-less cdecl stub; the optimizer drops the dead sub unless the value is volatile, and the
-// original keeps `sub eax,0; je; sub eax,1` then `xor eax,eax` (return 0). Not matched.
-
+// STATUS: MATCH (switch (a) returning 0 for case 0/1/default)
 // FUNCTION: 0077b9f0
-int Stub_ReturnZero_0077b9f0(int a)
-{
-	volatile int v = a;
-	if (v != 0)
-		v = v - 1;
-	return 0;
-}
+int Stub_ReturnZero_0077b9f0(int a) { switch (a) { case 0: return 0; case 1: return 0; default: return 0; } }

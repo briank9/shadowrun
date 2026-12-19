@@ -1,17 +1,15 @@
-// STATUS: 66.7% same flag-probe shape as 00640970; byte flag kept in register instead of stack slot
-struct Obj2 { char pad[0x48]; };
+// STATUS: MATCH (bool b; Probe(&b); if (b) return; Use(p ? &p->m : 0);)
+// FUNCTION: 006463f0
+// FLAGS: /O2 /Gy
+struct Obj2 { char pad[0x48]; int m; };
 struct Q {
-    void Probe(char* b);
+    void Probe(bool* b);
     void Use(void* p);
     void Fn(Obj2* p);
 };
-
-// FUNCTION: 006463f0
-void Q::Fn(Obj2* p)
-{
-    char b;
+void Q::Fn(Obj2* p) {
+    bool b;
     Probe(&b);
     if (b) return;
-    if (p) Use((char*)p + 0x48);
-    else Use(0);
+    Use(p ? &p->m : 0);
 }

@@ -1,17 +1,15 @@
-// STATUS: 66.7% probe flag then Use(p+0x44 or 0); original keeps the flag as a byte read from the stack
-struct Obj2 { char pad[0x44]; };
+// STATUS: MATCH (bool b; Probe(&b); if (b) return; Use(p ? &p->m : 0);)
+// FUNCTION: 00640970
+// FLAGS: /O2 /Gy
+struct Obj2 { char pad[0x44]; int m; };
 struct Q {
-    void Probe(char* b);
+    void Probe(bool* b);
     void Use(void* p);
     void Fn(Obj2* p);
 };
-
-// FUNCTION: 00640970
-void Q::Fn(Obj2* p)
-{
-    char b;
+void Q::Fn(Obj2* p) {
+    bool b;
     Probe(&b);
     if (b) return;
-    if (p) Use((char*)p + 0x44);
-    else Use(0);
+    Use(p ? &p->m : 0);
 }

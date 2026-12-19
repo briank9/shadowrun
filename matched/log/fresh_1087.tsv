@@ -1,0 +1,5 @@
+00602850	66.7	0	yes	/O2 /Gy /EHsc	unchanged 66.7% baseline after 4 variants (~(mask>>1) dropped to 16.7%)
+00640970	100.0	0	yes	/O2 /Gy	MATCH: bool b; Probe(&b); if (b) return; Use(p ? &p->m : 0);
+006463f0	100.0	0	yes	/O2 /Gy	MATCH: bool b; Probe(&b); if (b) return; Use(p ? &p->m : 0);
+00712b60	66.7	0	yes	/O2 /Gy /EHsc	unchanged 66.7% baseline after 3 variants (/O1 /Gy, /O1 /EHs-c-, /O2 /Os)
+00863450	84.6	0	yes	/O2 /Gy	improved 66.7% -> 84.6% (3-param cdecl + o->sub.Pick())
