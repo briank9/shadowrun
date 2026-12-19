@@ -1,86 +1,100 @@
-// STATUS: 65.7%
+// TARGET: 0x009923f0
 // FUNCTION: 0x009923f0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// NAME: Wwise::Sched_RunTimedLoop
+// STATUS: 70.3% (313/307B, sub esp 0xc vs 0x8 frameCount spill)
+
+struct CRITICAL_SECTION {
+    void* DebugInfo;
+    long LockCount;
+    long RecursionCount;
+    void* OwningThread;
+    void* LockSemaphore;
+    unsigned long SpinCount;
+};
+
+union LARGE_INTEGER {
+    struct {
+        unsigned long LowPart;
+        long HighPart;
+    };
+    __int64 QuadPart;
+};
 
 extern "C" {
-    __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
-    __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
-    __declspec(dllimport) int __stdcall QueryPerformanceCounter(__int64* lpPerformanceCount);
+    __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
+    __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
+    __declspec(dllimport) int __stdcall QueryPerformanceCounter(LARGE_INTEGER* lpPerformanceCount);
 }
-
-extern unsigned int g_uTimeMs;
 
 struct AudioMgr {
     unsigned char pad00[0x78];
-    unsigned int m_uTick78;
-
-    void Timer_ExpireListNodes();
+    unsigned int frameCount; // 0x78
+    void ExpireTimers(); // 0x990710
 };
 
-struct SlotMgr {
-    void Apply(unsigned int in_uTick);
+struct SlotMgrA {
+    void Apply(unsigned int frame); // 0x9a03b0
 };
 
-extern unsigned char g_cs[0x18];
-extern __int64 g_i64Total;
-extern __int64 g_i64Start;
-extern AudioMgr* g_pAudioMgr;
-extern SlotMgr* g_pMgr40;
-extern SlotMgr* g_pMgr44;
-extern void (__cdecl *g_pfnCallback)();
-
-extern int __cdecl Audio_GetOrCreateSingleton();
-extern void __cdecl w_EnterCriticalSection();
-extern void __cdecl Sound_ProcessCommandQueue();
-extern void __cdecl w_LeaveCriticalSection();
-extern int __cdecl Audio_UpdateAndFinish(int in_n);
-extern void __cdecl Audio_FlushPendingPool();
-extern void __cdecl Profiler_RecordTimedEvent();
-
-struct Scheduler {
-    void Audio_ProcessCommandQueue();
-    void Sched_RunTimedLoop();
+struct SlotMgrB {
+    void Apply(unsigned int frame); // 0x99ee30
 };
 
-void Scheduler::Sched_RunTimedLoop() {
-    EnterCriticalSection(g_cs);
-    QueryPerformanceCounter(&g_i64Start);
-    Audio_ProcessCommandQueue();
+extern CRITICAL_SECTION g_cs;       // 0x0195ae80
+extern LARGE_INTEGER g_startTime;   // 0x0195aed8
+extern LARGE_INTEGER g_totalTime;   // 0x0195aed0
+extern void (*g_callback)();        // 0x0195ae78
+extern AudioMgr* g_audioMgr;        // 0x0195ae30
+extern SlotMgrA* g_slotMgrA;        // 0x0195ae40
+extern SlotMgrB* g_slotMgrB;        // 0x0195ae44
+extern int g_frameMs;               // 0x0195aeec
 
-    int n = Audio_GetOrCreateSingleton();
-    while (n != 0) {
-        g_pAudioMgr->Timer_ExpireListNodes();
-        if (g_pfnCallback) {
-            g_pfnCallback();
+int Audio_GetOrCreateSingleton();   // 0x9c8d70
+void w_EnterCriticalSection();      // 0x99aa60
+void Sound_ProcessCommandQueue();   // 0x99bdb0
+void w_LeaveCriticalSection();      // 0x99aa80
+int Audio_UpdateAndFinish(int h);   // 0x9caf50
+void Audio_FlushPendingPool();      // 0x99c340
+void Profiler_RecordTimedEvent();   // 0x9a79f0
+
+static const double kFrameScale = 1.0 / 60.0 * 1000.0;
+
+struct SchedObj {
+    void ProcessCommandQueue(); // 0x991460
+    void RunTimedLoop();
+};
+
+void SchedObj::RunTimedLoop() {
+    EnterCriticalSection(&g_cs);
+    QueryPerformanceCounter(&g_startTime);
+    ProcessCommandQueue();
+    int h = Audio_GetOrCreateSingleton();
+    while (h != 0) {
+        g_audioMgr->ExpireTimers();
+        if (g_callback != 0) {
+            g_callback();
         }
-        unsigned int uNextTick = g_pAudioMgr->m_uTick78 + 1;
-        g_pMgr40->Apply(uNextTick);
-        g_pMgr44->Apply(uNextTick);
-
-        LeaveCriticalSection(g_cs);
-
+        unsigned int nextFrame = g_audioMgr->frameCount + 1;
+        g_slotMgrA->Apply(nextFrame);
+        g_slotMgrB->Apply(nextFrame);
+        LeaveCriticalSection(&g_cs);
         w_EnterCriticalSection();
         Sound_ProcessCommandQueue();
         w_LeaveCriticalSection();
-
-        n = Audio_UpdateAndFinish(n);
-
-        EnterCriticalSection(g_cs);
-
+        h = Audio_UpdateAndFinish(h);
+        EnterCriticalSection(&g_cs);
         w_EnterCriticalSection();
         Audio_FlushPendingPool();
         w_LeaveCriticalSection();
-
-        unsigned int* pTick = &g_pAudioMgr->m_uTick78;
-        ++(*pTick);
-        g_uTimeMs = (unsigned int)((double)(*pTick) * 21.333333333333332);
+        AudioMgr* mgr = g_audioMgr;
+        unsigned int fc = ++mgr->frameCount;
+        g_frameMs = (int)((double)fc * kFrameScale);
     }
-
-    __int64 i64Now;
-    QueryPerformanceCounter(&i64Now);
-    g_i64Total += i64Now - g_i64Start;
-
-    LeaveCriticalSection(g_cs);
+    LARGE_INTEGER endTime;
+    QueryPerformanceCounter(&endTime);
+    g_totalTime.QuadPart += endTime.QuadPart - g_startTime.QuadPart;
+    LeaveCriticalSection(&g_cs);
     Profiler_RecordTimedEvent();
 }

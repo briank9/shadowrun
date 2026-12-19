@@ -1,76 +1,82 @@
-// STATUS: 96.8%
+// TARGET: 0x009dda60
 // FUNCTION: 0x009dda60
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// NAME: Wwise::Event_WaitAndClose
+// STATUS: MATCH (cl 13.10 >= ternary return fixes 64-bit jl/jg/jb order)
 
-extern "C" {
-    __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
-    __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
-    __declspec(dllimport) void* __stdcall CreateEventW(void* lpEventAttributes, int bManualReset, int bInitialState, const unsigned short* lpName);
-    __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle, unsigned long dwMilliseconds);
-    __declspec(dllimport) int __stdcall CloseHandle(void* hObject);
-}
+typedef void* HANDLE;
 
-struct AutoStmEvent {
-    unsigned char pad00[0x10];
-    __int64 m_i64FileSize10;
-    unsigned char pad18[0x2c];
-    unsigned char m_cs44[0x18];
-    unsigned char pad5c[0x04];
-    __int64 m_i64FilePos60;
-    unsigned char pad68[0x10];
-    unsigned int m_u78;
-    unsigned int pad7c;
-    void* m_hEvent80;
-    unsigned char pad84[0x0c];
-    unsigned char m_bFlags90;
-    unsigned char pad91[0x3f];
-    unsigned char m_bFlagsD0;
-
-    void* Queue_PopLocked(unsigned int* out_puSize);
-    int Event_WaitAndClose(void** out_ppBuf, unsigned int* out_puSize, bool in_bWait);
+struct CRITICAL_SECTION {
+    void* DebugInfo;
+    long LockCount;
+    long RecursionCount;
+    void* OwningThread;
+    void* LockSemaphore;
+    unsigned long SpinCount;
 };
 
-int AutoStmEvent::Event_WaitAndClose(void** out_ppBuf, unsigned int* out_puSize, bool in_bWait) {
-    *out_ppBuf = 0;
-    *out_puSize = 0;
-    *out_ppBuf = Queue_PopLocked(out_puSize);
-    if (!*out_ppBuf && in_bWait) {
-        if (!(m_bFlagsD0 & 1)) {
+extern "C" {
+    __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
+    __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
+    __declspec(dllimport) HANDLE __stdcall CreateEventW(void* lpEventAttributes, int bManualReset, int bInitialState, const unsigned short* lpName);
+    __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(HANDLE hHandle, unsigned long dwMilliseconds);
+    __declspec(dllimport) int __stdcall CloseHandle(HANDLE hObject);
+}
+
+struct AkAutoStm {
+    unsigned char pad00[0x10];
+    __int64 fileSize;           // 0x10
+    unsigned char pad18[0x2c];
+    CRITICAL_SECTION cs;        // 0x44
+    unsigned char pad5c[0x04];
+    __int64 curPos;             // 0x60
+    unsigned char pad68[0x10];
+    unsigned int pendingSize;   // 0x78
+    unsigned char pad7c[0x04];
+    HANDLE hEvent;              // 0x80
+    unsigned char pad84[0x0c];
+    unsigned int flags90;       // 0x90
+    unsigned char pad94[0x3c];
+    unsigned char flagsD0;      // 0xd0
+
+    int QueuePopLocked(unsigned int* outSize); // 0x9dd270
+    int WaitAndClose(int* outBuf, unsigned int* outSize, bool bBlock);
+};
+
+int AkAutoStm::WaitAndClose(int* outBuf, unsigned int* outSize, bool bBlock) {
+    *outBuf = 0;
+    *outSize = 0;
+    *outBuf = QueuePopLocked(outSize);
+    if (*outBuf == 0 && bBlock) {
+        if ((flagsD0 & 1) == 0) {
             return 2;
         }
-        EnterCriticalSection(m_cs44);
-        *out_ppBuf = Queue_PopLocked(out_puSize);
-        if (!*out_ppBuf && !(m_bFlags90 & 0x10)) {
-            m_hEvent80 = CreateEventW(0, 1, 0, 0);
-            LeaveCriticalSection(m_cs44);
-            if (!m_hEvent80) {
+        EnterCriticalSection(&cs);
+        *outBuf = QueuePopLocked(outSize);
+        if (*outBuf == 0 && (flags90 & 0x10) == 0) {
+            hEvent = CreateEventW(0, 1, 0, 0);
+            LeaveCriticalSection(&cs);
+            if (hEvent == 0) {
                 return 2;
             }
-            WaitForSingleObject(m_hEvent80, 0xffffffff);
-            CloseHandle(m_hEvent80);
-            m_hEvent80 = 0;
-            *out_ppBuf = Queue_PopLocked(out_puSize);
-            if (!*out_ppBuf) {
-                LeaveCriticalSection(m_cs44);
+            WaitForSingleObject(hEvent, 0xffffffff);
+            CloseHandle(hEvent);
+            hEvent = 0;
+            *outBuf = QueuePopLocked(outSize);
+            if (*outBuf == 0) {
+                LeaveCriticalSection(&cs);
                 return 2;
             }
         } else {
-            LeaveCriticalSection(m_cs44);
+            LeaveCriticalSection(&cs);
         }
     }
-
-    if (m_bFlagsD0 & 2) {
+    if ((flagsD0 & 2) != 0) {
         return 2;
     }
-
-    if (!*out_ppBuf) {
-        if (m_i64FilePos60 < m_i64FileSize10) {
-            return 0x2e;
-        }
-        return 0x11;
-    } else if (m_i64FilePos60 < m_i64FileSize10 - (__int64)m_u78) {
-        return 0x2d;
+    if (*outBuf == 0) {
+        return (curPos >= fileSize) ? 0x11 : 0x2e;
     }
-    return 0x11;
+    return (curPos >= fileSize - (__int64)pendingSize) ? 0x11 : 0x2d;
 }
