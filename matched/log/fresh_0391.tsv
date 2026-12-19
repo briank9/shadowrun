@@ -1,0 +1,3 @@
+0061deb0	NONE	100.0	match	Matched by using extern member calls, int buf[2] to drop /GS, and (Arg2*, void*) param order.
+00a6d4b0	NONE	100.0	match	Matched with x87 flags and inlined hkArray96::expandOne().
+00a85380	NONE	100.0	match	Matched with x87 flags and __declspec(align(16)) 64-byte HelperTmp struct (int data[16]).

@@ -1,0 +1,3 @@
+0060e6d0	NONE	79.4	partial	Exact through castRay and vf08; tail differs only in non-inline ~BaseRC() call.
+006115b0	NONE	23.2	partial	Volatile HandleEntry lookup matches prologue; Vec3 copy emits movq vs movss.
+00a51de0	NONE	100.0	match	Matched with x87 flags, dllimport TlsGetValue, and _ReadWriteBarrier() before __rdtsc().
