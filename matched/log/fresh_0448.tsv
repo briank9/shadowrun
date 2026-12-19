@@ -1,0 +1,3 @@
+004f7b00	7.9	60	1	default	PARTIAL; not saved (Table_PruneInvalidNodes handle-table struct load diff)
+0061cf10	11.6	60	1	/O2 /Gy	PARTIAL; not saved (hkArrayStreamWriter::seek branch/alloc diff)
+00a5b6e0	90.2	180	6	/O2 /Gy	PARTIAL; hkShape dtor via multiple inheritance hkBasePad+hkShapeContainer, 164/164B reloc-only diffs
