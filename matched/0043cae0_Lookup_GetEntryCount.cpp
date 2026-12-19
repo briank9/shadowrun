@@ -1,4 +1,4 @@
-// STATUS: 54.5% Output register scheduling and branch offsets differ
+// STATUS: 77.3% exact 97/97B (improved from 54.5%, 99B); *handled = 1 before result->count = n matches all registers (only store pair order differs)
 struct Entry { int pad; int *begin, *end; };
 struct Table {
     int pad[4];
@@ -18,7 +18,7 @@ struct Query {
     int count(Result*, int*);
 };
 
-// FUNCTION: 0043cae0
+// FUNCTION: 0x0043cae0
 int Query::count(Result* result, int* handled) {
     int n;
     if (!current->ready)
@@ -27,7 +27,7 @@ int Query::count(Result* result, int* handled) {
         Entry* entry = current->table.lookup(current->table.keys[index]);
         n = entry->begin == 0 ? 0 : entry->end - entry->begin;
     }
-    result->count = n;
     *handled = 1;
+    result->count = n;
     return 0;
 }
