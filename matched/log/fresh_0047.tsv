@@ -1,0 +1,5 @@
+004a4880	100.0	21	1	/Od /Gy	new file, twin of 004a4780
+004a48a0	100.0	21	1	/Od /Gy	new file, twin of 004a4780
+0060da60	100.0	21	2	/O2 /Gy /EHsc /arch:SSE2	new file, store m_hasHit=0 before m_hitFraction=1.0f
+00614910	100.0	21	1	/O2 /Gy /EHsc /arch:SSE2	new file, 4-arg virtual forwarding to sub_00613b00(a,0,0.0f)
+00a4ee00	100.0	21	1	/O2 /Gy /EHsc /arch:SSE2	new file, by-value hkBool return m_size != m_pos + 1

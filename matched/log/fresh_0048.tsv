@@ -1,0 +1,5 @@
+00a57c70	100.0	21	1	/O2 /Gy /EHsc /arch:SSE2	new file, m_storage[m_xRes * z + x]
+00a95250	100.0	21	1	/O2 /Gy /EHsc /arch:SSE2	new file, if (this) vf00(1)
+00abbd70	100.0	21	2	/O2 /Gy /EHsc /arch:SSE2	new file, cache int n = m_size before out[1]/out[0]
+00b20610	76.2	21	12	/O2 /Gy /EHsc /arch:SSE2	partial 76.2%, 21/21B eax/edx swap on &m_arr[*pIdx]
+00c213e0	100.0	21	1	/O2 /Gy /EHsc /arch:SSE2	new file, if (m_world) m_world->sub_00aa7cf0(this)
