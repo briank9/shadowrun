@@ -1,5 +1,1 @@
-009a1c50	100.0	10	yes	1310 /O2 /Gy	MATCH 88/88B via ternary res + non-POD Pair() {} + local out = {-1, 0}
-009aab00	50.0	8	yes	1310 /O2 /Gy	unchanged partial (52/52B exact instructions, vftable store moved after zeroing)
-0099d600	100.0	6	yes	1310 /O2 /Gy	MATCH 63/63B via ternary res + Sub m_sub at +0x3c with inline Reset()
-00b9fb1a	62.9	0	yes	/O2 /Gy	unchanged partial (35B, existing matched/00b9fb1a_Stream_WriteBigEndianShort.cpp)
-008cf580	43.3	0	yes	/O2 /Gy	unchanged partial (60B, existing matched/008cf580_Obj_SetValue3F4IfCondition.cpp)
+00b9fb1a	44.4	1	1	default	35B Stream_WriteBigEndianShort; rol/shift 44.4% best, byte array 25.7%, /O1 40.0%, volatile buf 0.0%

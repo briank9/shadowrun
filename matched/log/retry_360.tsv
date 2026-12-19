@@ -1,5 +1,1 @@
-009c6fc0	74.0	74.0	PARTIAL	no_gain	50B Wwise cl 1310; g4_1,3,4=74.0%, g4_2=72.0%; no improvement
-009c77d0	73.8	5.4	PARTIAL	no_gain	56B Wwise; matched/ file is 2.3% SP1 / 5.4% cl 1310 (/O2 /Gy and /arch:SSE)
-008fb3e0	71.1	73.7	PARTIAL	improved	38B; swapped store order (first=a; second=b;) fixes eax/edx assignment; 9 variants tested
-00ba0a0c	71.1	71.1	PARTIAL	no_gain	38B; SP1/RTM 71.1%; 6 loop/flag variants <=71.1%
-00782f40	70.3	70.3	PARTIAL	no_gain	60B; SP1/RTM 70.3%; 3 branch variants <=28.3%
+008fb3e0	73.7	2	1	default	IMPROVED 71.1%->73.7% (+2.6%); first=a before second=b fixes eax/edx assignment (38/38B)

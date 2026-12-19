@@ -1,4 +1,4 @@
-// STATUS: 73.7% swapped store order (first=a; second=b;) fixes eax/edx assignment; mov [ecx+0x548]/[ecx+0x54c] and vtable load order differ
+// STATUS: 73.7% same 38/38B size, regs match (a=eax, b=edx); store order/vptr load interleaving and global push symbol remain
 extern char g_notifyData;
 struct Obj {
     virtual void s0();
