@@ -1,0 +1,5 @@
+00670b80	MATCH	100.0	00670b80_FUN_00670b80.cpp	pool ctor descending counter loop + ptr table init
+00674460	MATCH	100.0	00674460_FUN_00674460.cpp	RegEnumValueW wrapper; hoisted hKey local
+006a2dd0	MATCH	100.0	006a2dd0_FUN_006a2dd0.cpp	3-field stream serialize (sister 0063fe60)
+006a2e30	MATCH	100.0	006a2e30_FUN_006a2e30.cpp	3-field stream serialize (sister 0063fe60)
+0072df80	PARTIAL	28.2	0072df80_FUN_0072df80.cpp	MI/virtual-base 0x50-byte copy-by-value dispatch + free

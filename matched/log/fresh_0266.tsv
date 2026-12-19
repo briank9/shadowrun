@@ -1,0 +1,5 @@
+007fe700	PARTIAL	45.9	007fe700_FUN_007fe700.cpp	vector deleting dtor (12B); scalar path skips dtor call
+007fe760	PARTIAL	45.9	007fe760_FUN_007fe760.cpp	vector deleting dtor (24B); scalar path skips dtor call
+0083cad0	MATCH	100.0	0083cad0_FUN_0083cad0.cpp	State derived ctor (sister 00822170)
+008a2020	PARTIAL	27.1	008a2020_FUN_008a2020.cpp	STL pop_heap 32B item with skipped +0x0c field
+00a4bc10	MATCH	100.0	00a4bc10_hkStdioStreamWriter_vf00.cpp	unsigned long m_stream > 0 emits jbe

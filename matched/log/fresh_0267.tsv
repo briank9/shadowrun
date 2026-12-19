@@ -1,0 +1,5 @@
+00a523e0	MATCH	100.0	00a523e0_hkSimpleClosestContactCollector_vf01.cpp	x87 compare + 8-float contact copy
+00a61b80	MATCH	100.0	00a61b80_hkMoppBvTreeShape_vf01.cpp	4 vcalls on hkReporter
+00a98c40	MATCH	100.0	00a98c40_Havok_FUN_00a98c40.cpp	empty-ctor static Guard triggers $S1 guard bit
+00a98fd0	MATCH	100.0	00a98fd0_Havok_FUN_00a98fd0.cpp	empty-ctor static Guard triggers $S1 guard bit
+00ac2250	MATCH	100.0	00ac2250_Havok_hk_00ac2250.cpp	inlined find() returning -1 fallback
