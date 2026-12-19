@@ -1,0 +1,3 @@
+0054d410	11.3	4	3	/O2 /Oy- /Gy /EHsc /arch:SSE2	DEAD END: dropping // FLAGS dropped to 9.3%; RTM 10.7% / 10.9%
+006650c0	34.2	1	1	default	baseline verified: packet alloc regs/stack slots/logging differ
+00787c40	20.9	8	12	default	improved 20.2% -> 20.9%: removed volatile on c0..c4, kept volatile on handled/mode/ready

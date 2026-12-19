@@ -1,4 +1,4 @@
-// STATUS: 20.2% calls/branches/EH right; original keeps the byte flags in memory (inits at top, no const-propagation, i.e. address-taken locals, likely LTCG-inlined helper with refs); volatile packs them into bytes instead
+// STATUS: 20.9% removed volatile on c0..c4 (kept on handled/mode/ready); original keeps byte flags in memory
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
@@ -86,7 +86,7 @@ struct Slots {
 extern Slots* g_slots;
 
 static __forceinline void Gather(short id, volatile unsigned char& mode, volatile unsigned char& ready, int& i1,
-    volatile unsigned char& c0, volatile unsigned char& c1, volatile unsigned char& c2, volatile unsigned char& c3, volatile unsigned char& c4, WString& name)
+    unsigned char& c0, unsigned char& c1, unsigned char& c2, unsigned char& c3, unsigned char& c4, WString& name)
 {
     Session* s = (Session*)g_session;
     if (g_sess588 == 7 && id == g_checksum->XorFourShorts() && g_sess588 != 0 && g_sess52c == 1 && g_sess530 == 1
@@ -132,11 +132,11 @@ bool srApplication::vf2C(short id, Member* m)
     volatile unsigned char mode = 0;
     volatile unsigned char ready = 0;
     int i1 = 0;
-    volatile unsigned char c0 = 0;
-    volatile unsigned char c1 = 0;
-    volatile unsigned char c2 = 0;
-    volatile unsigned char c3 = 0;
-    volatile unsigned char c4 = 0;
+    unsigned char c0 = 0;
+    unsigned char c1 = 0;
+    unsigned char c2 = 0;
+    unsigned char c3 = 0;
+    unsigned char c4 = 0;
     WString name = String_AssignFromUtf8(NString(Singleton_GetLazy()->name));
     Pair8 q = g_pair1940c3c;
     if (m) {
