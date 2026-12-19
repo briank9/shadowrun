@@ -1,5 +1,4 @@
-// STATUS: 26.9% loops/calls right; cl CSEs w*h out of total=w*d*h (original computes (w*d)*h and recomputes w*h for the plane stride), which shifts all registers
-// FLAGS: /O2 /Gy /EHsc /MD
+// STATUS: 30.9% dropped // FLAGS: /O2 /Gy /EHsc /MD to default (+4.0% over 26.9%)
 #include <new>
 #include <string.h>
 
