@@ -1,0 +1,3 @@
+008f1140	100.0	0.0	yes	/O2 /Gy /EHsc	MATCH: Data& operator=(const Data& o) with 21 explicit float fields
+00a6bdb0	92.4	0.0	yes	/O2 /Gy /EHsc /arch:SSE2	partial 92.4%: exact 157B size, only rdtsc vs label store ordering differs
+00b1fa50	47.5	0.0	yes	/O2 /Gy /EHsc	partial 47.5%: without /arch:SSE2 matches jl instead of cmovl
