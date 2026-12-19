@@ -1,0 +1,5 @@
+007d35f0	100.0	1.0	yes	/O2 /Gy	Havok::hk_007d35f0
+00a4bb10	100.0	2.0	yes	/O2 /Gy	hkStdioStreamWriter::~hkStdioStreamWriter
+00a60120	40.8	2.0	yes	/O2 /Gy	hkMoppEmbeddedShape::vf01 partial
+00a619e0	100.0	1.0	yes	/O2 /Gy /GS-	hkMoppBvTreeShape::vf09
+00ab51e0	100.0	3.0	yes	/O2 /Gy /EHs-c-	hkPoweredChainData finishLoadedObject

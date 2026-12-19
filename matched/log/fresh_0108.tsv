@@ -1,0 +1,5 @@
+00ab6a40	100.0	1.0	yes	/O2 /Gy	hkPointToPathConstraintData::vf0A
+00ab8fc0	100.0	1.0	yes	/O2 /Gy /EHs-c-	hkMalleableConstraintData finishLoadedObject
+00abf810	100.0	1.0	yes	/O2 /Gy /EHs-c-	hkBreakableConstraintData finishLoadedObject
+00ac0300	100.0	1.0	yes	/O2 /Gy /EHs-c-	hkBallSocketChainData finishLoadedObject
+00acb070	100.0	1.0	yes	/O2 /Gy	hkSimpleConstraintContactMgr::vf0E
