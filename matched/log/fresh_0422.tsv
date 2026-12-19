@@ -1,0 +1,3 @@
+00b55b80	100.0	10	1	/O2 /Gy	MATCH hkPhysicsData::dtor first-try
+00b6e230	3.9	20	1	/O2 /Gy	partial hkVehicleDefaultSteering::vf03
+00bd6ed0	100.0	30	1	/O2 /Gy /EHsc	MATCH ShapeCaster::dtor; hoist m_block load before TlsGetValue
