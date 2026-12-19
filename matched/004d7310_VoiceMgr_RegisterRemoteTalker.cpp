@@ -1,4 +1,4 @@
-// STATUS: 44.7% XUID spills in the mute loop and frame layout differ.
+// STATUS: 44.9% Inlined QueryMute directly into loop (shares $S1 static guard bits 0x20/0x40), initialized muted=0, and simplified count increment; frame 0x30 vs 0x3c still differs.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <map>
@@ -111,7 +111,7 @@ struct VoiceMgr {
 }
 
 __forceinline int QueryMute(Talker* t, int i, const unsigned __int64& xuid) {
-  int muted;
+  int muted = 0;
   unsigned result = XUserMuteListQuery(i, xuid, &muted);
   if (result == 0) {
     VOICE_LOG(1, "XUserMuteListQuery(%d, %I64x) {gamerTag=%s} -> %s", i, xuid, t->tag.Get(), muted ? "true" : "false");
@@ -151,13 +151,20 @@ void VoiceMgr::RegisterRemoteTalker(Hive* hive, Talker* t)
     }
     v = 0;
     for (int i = 0; i < localCount; ++i) {
-      int muted = QueryMute(t, i, xuid);
+      int muted = 0;
+      unsigned result = XUserMuteListQuery(i, xuid, &muted);
+      if (result == 0) {
+        VOICE_LOG(1, "XUserMuteListQuery(%d, %I64x) {gamerTag=%s} -> %s", i, xuid, t->tag.Get(), muted ? "true" : "false");
+      } else {
+        VOICE_LOG(3, "XUserMuteListQuery(%d, %I64x) {gamerTag=%s} failed, dwResult=%x", i, xuid, t->tag.Get(), result);
+        muted = 0;
+      }
       if (muted) v |= 1u << i;
     }
     v |= 0x100;
   } else {
     unsigned old = it->second;
-    v = ((old & 0xff00) + 0x100) | (old & 0xffff00ff);
+    v = (old & 0xffff00ff) | ((old + 0x100) & 0xff00);
   }
   if (hive->state == 7)
     SyncHiveTransactionBits(hive, t, v & 0xff);

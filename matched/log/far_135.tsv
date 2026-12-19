@@ -1,0 +1,1 @@
+004d7310	VoiceMgr_RegisterRemoteTalker	44.9	matched/004d7310_VoiceMgr_RegisterRemoteTalker.cpp	Inlined QueryMute into loop to share $S1 guard bits + muted=0 + count increment (+0.2%)
