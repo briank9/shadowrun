@@ -1,0 +1,5 @@
+00778660	100.0	30	2	default	MATCH: __thiscall member forwarding non-POD Pair8 by value
+007d54a0	100.0	30	1	default	MATCH: 4-byte non-POD Val returned by value via hidden stack slot
+009c2730	100.0	30	7	/O2 /Gy	MATCH: COMPILER 1310 + Tn(arg->f34)
+009cd010	73.3	30	13	/O2 /Gy	COMPILER 1310; return this gives 73.3%, lea edi/mov ecx swap before rep movsd
+009de670	100.0	30	1	/O2 /Gy	MATCH: COMPILER 1310 locked float getter
