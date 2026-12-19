@@ -1,4 +1,4 @@
-// STATUS: 3.7% register allocation keeps this live instead of spilling, tick and total registers differ
+// STATUS: 61.6% (112/107B); Timer* volatile self = this spilled via [esp+4] matches exact prologue/push order (ebp=this, edi=it, ebx, esi); remaining diff is redundant loop-end cmp (+5B) and ebx/ebp/edx swap inside loop body
 extern unsigned long (__stdcall * GetTickCount)();
 struct Rate {
     unsigned pad, total, previous, rate, last, interval;
@@ -14,6 +14,7 @@ struct Timer {
 
 // FUNCTION: 004f4c10
 void Timer::UpdateRates() {
+    Timer* volatile self = this;
     if (GetTickCount() - time >= 1000) {
         for (Node* it = head->next; it != head; ) {
             Node* cur = it;
@@ -31,6 +32,7 @@ void Timer::UpdateRates() {
                     r->rate = rate;
                 }
             }
+            if (it == self->head) break;
         }
     }
 }

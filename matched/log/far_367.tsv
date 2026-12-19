@@ -1,0 +1,3 @@
+004f4c10	61.6	120	4	default	3.7->61.6% (112/107B); Timer* volatile self = this + loop-end check matches exact prologue and push order (ebp=this, edi=it, ebx, esi); /O2 /Oy- was 12.0%, dowhile_item 33.6%
+00866d50	65.9	45	2	/O2 /Gy /EHsc /arch:SSE2 /MD	RTM 65.9%, noflags 65.9%, key_vol 9.6%, it_ref 24.8%, no_tmp_it 51.7%
+00472e20	20.7	30	2	default	RTM 20.7%, /EHs 20.7%, /O1 16.3%, noeh 9.3%, /Oy- 12.3%
