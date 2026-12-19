@@ -1,4 +1,4 @@
-// STATUS: 60.3% only the hi read of the entry due-time differs (ours add eax,esi;[eax+0x2c], orig lea eax,[eax+esi+0x28];[eax+4]) - 2-byte shift
+// STATUS: 93.2% (234/234B); struct E { Pkt* p; int pad; Due due; } pointer access aligns all code before 0x7f and after 0x95 byte-for-byte; only address folding (n+2)<<4 vs (n<<4)+0x20 differs
 struct Raw { unsigned lo; int hi; };
 struct Tm64 { unsigned lo; int hi; Tm64& operator=(const Raw& o){ lo=o.lo; hi=o.hi; return *this; } };
 Raw* __cdecl w_timeGetTime(Raw* out);
@@ -31,12 +31,11 @@ bool Timer::UpdateAndCheckDue() {
             d.hi = 0x80000000;
             int n = count;
             if (n != 0) {
-                char* b = (char*)this + (n << 4);
-                p = *(Pkt**)(b + 0x20);
-                Due* ps = (Due*)(b + 0x28);
-                const Due& s = *ps;
-                dlo = s.lo;
-                d.hi = s.hi;
+                struct E { Pkt* p; int pad; Due due; };
+                E* e = (E*)((char*)this + 0x20) + n;
+                p = e->p;
+                dlo = e->due.lo;
+                d.hi = e->due.hi;
             }
             Raw now;
             w_timeGetTime(&now);

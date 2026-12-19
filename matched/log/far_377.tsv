@@ -1,0 +1,3 @@
+00526ae0	82.2	15	1	default	RTM 82.2% unchanged (513B, insn 89%)
+0042d010	87.2	15	1	default	RTM 87.2% unchanged (714B, insn 90%)
+008647d0	84.9	15	1	default	RTM 84.9%, noflags 82.4%; no improvement (596B, insn 93%)
