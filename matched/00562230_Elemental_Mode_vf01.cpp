@@ -1,5 +1,4 @@
-// STATUS: 16.1% frame/EH/cookie, call sequence and std::map inlines match; register colouring differs from the top (this/r/ver in edi/esi/ebp in orig), j-loop index uses add-chain in orig
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// STATUS: 16.6%
 #define _SECURE_SCL 0
 #include <map>
 // Elemental::Mode::vf01: base load with the index looked up in the global table, then (record count <= 0)

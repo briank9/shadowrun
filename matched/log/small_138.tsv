@@ -1,0 +1,20 @@
+005c16d0	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical Getter_CountDwords
+005f00f0	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical Table_GetElement0x20
+00608420	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical Vec3_CopyFrom
+00609fb0	100.0	25	0	/O2 /Gy /EHsc	byte-identical Vec3_Copy
+0063f150	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical Netlib::DyconetLeaveRequestMessage::vf03
+0063f320	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical Netlib::DyconetBootMessage::vf03
+0063f490	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical Netlib::DyconetRequestBootMessage::vf03
+0063f530	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical Netlib::DyconetTimeSyncRequestMessage::vf03
+0063faa0	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical Netlib::DyconetLeaveResponseMessage::vf03
+0063fbe0	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical Netlib::DyconetTimeSyncResponseMessage::vf03
+0063fd80	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical Netlib::DyconetKeepAliveMessage::vf03
+0063fed0	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical Wrap_VCall10_Global
+0063ffa0	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical Wrap_VCall10_Device
+00640090	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical Wrap_VCall10_Global_2
+00640100	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical Wrap_HeapVCall10
+00640420	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical Global_ShutdownVCall10
+00642e80	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical FUN_00642e80
+00681490	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	already matched
+00682310	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical FUN_00682310
+00682430	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical FUN_00682430

@@ -1,0 +1,2 @@
+00998fc0	26.8	332	243	/O2 /Gy	partial v1; ebx/ebp reg swap on uRem vs this
+009a01f0	82.2	332	59	/O2 /Gy	exact 332B; ecx/edx swap in push_back capacity check

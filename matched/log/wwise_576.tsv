@@ -1,0 +1,2 @@
+009af810	48.5	162	84	1310 /O2 /Gy	163B vs 162B, placement-new null check lea/cmp vs cmp -4
+009c6b30	100.0	162	0	1310 /O2 /Gy	MATCH Wwise::Obj_InitFromGlobalDefaults

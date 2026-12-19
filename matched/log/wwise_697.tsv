@@ -1,0 +1,2 @@
+009bf830	100.0	263	0	/O2 /Gy	cl1310 signed div 21, wrap exit block, unsigned int arg 4
+009d50e0	75.4	264	65	/O2 /Gy /arch:SSE	cl1310 partial; body matches through 0x0c0, tail mov eax,1 cmp diff

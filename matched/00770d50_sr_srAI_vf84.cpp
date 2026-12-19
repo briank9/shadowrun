@@ -1,19 +1,26 @@
-// STATUS: 63.4% nonnull path: original loads field into ecx before loading out; null path re-reads the out arg into edx and eax (two loads), ours reuses one register
+// STATUS: 85.4%
+// FUNCTION: 00770d50
+// FLAGS: /O2 /Gy
+struct Sub {
+    char pad[0x218];
+    unsigned id;
+};
+struct Handle {
+    unsigned v;
+    Handle() { v = ((unsigned)this) & ~0xf; }
+    Handle(unsigned x) : v(x) {}
+};
 namespace sr {
 struct srAI {
-    char pad_0[0x1d8];
-    char* f1d8;
-    void vf84(unsigned int* out);
+    char pad[0x1d8];
+    Sub* sub;
+    void vf84(Handle& out);
 };
-}
-
-// FUNCTION: 00770d50
-void sr::srAI::vf84(unsigned int* out) {
-    char* p = f1d8;
-    if (p != 0) {
-        unsigned int v = *(unsigned int*)(p + 0x218);
-        *out = v;
-        return;
+void srAI::vf84(Handle& out) {
+    if (sub) {
+        out.v = sub->id;
+    } else {
+        out = Handle();
     }
-    *out = (unsigned int)out & 0xfffffff0;
+}
 }

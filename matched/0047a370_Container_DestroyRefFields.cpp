@@ -1,4 +1,4 @@
-// STATUS: 35.5% filename temporaries, strchr register reuse and nested cleanup differ
+// STATUS: 35.8%
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" __declspec(dllimport) char* __cdecl strchr(const char*, int);
@@ -72,7 +72,7 @@ struct Directory {
     Array<WString> names;
     Directory() : count(0), used(0) {}
     ~Directory();
-    int Find(const WString&);
+    int Find(const WString&) throw();
     __forceinline Section* Get(const WString& name) {
         int i = Find(name);
         return i != -1 ? sections.data[i] : 0;
@@ -130,8 +130,8 @@ void Def::Load(const String& name, int options, void* context)
     if (suffix.s) {
         Def current(*this);
         while (strnlen(suffix.s, 0x7fffffff) > 0) {
-            String key;
             String section;
+            String key;
             char* end = strchr(suffix.s, '}') + 1;
             String rest(end);
             *end = 0;

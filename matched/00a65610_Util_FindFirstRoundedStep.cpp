@@ -1,5 +1,5 @@
-// STATUS: 14% x87 loop; original does fld [x]; fistp dword [esp+4] (round via fistp into a stack int, looks like inline-asm lrint inlined); /QIfist gives fistp qword
-// FLAGS: /O2 /Gy /QIfist
+// STATUS: 18.5%
+// FLAGS: /O2 /Gy /EHsc
 // FUNCTION: 00a65610
 float FindFirstRoundedStep() {
   volatile float x = 0.0f;

@@ -1,9 +1,9 @@
-// STATUS: 41.9% best (base holds id/flag; the original's vtable store is literal 0xf5f50c and it reuses ecx for the counter)
+// STATUS: 61.3%
 extern int g_sotw_next_id;
 struct SOTWData {
     char flag_0;
     int id_4;
-    SOTWData() { id_4 = g_sotw_next_id; }
+    SOTWData() { int n = g_sotw_next_id; id_4 = n; g_sotw_next_id = n + 1; }
 };
 struct StateOfTheWorldChange : SOTWData {
     virtual void vf00();
@@ -12,5 +12,4 @@ struct StateOfTheWorldChange : SOTWData {
 // FUNCTION: 00938e00
 StateOfTheWorldChange::StateOfTheWorldChange() {
     flag_0 = 0;
-    g_sotw_next_id = g_sotw_next_id + 1;
 }

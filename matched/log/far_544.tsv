@@ -1,0 +1,3 @@
+00b49ed0	88.6	78	1	/O2 /Gy	LTCG custom eax reg call to 0xb49c20
+00a94d60	69.2	26	9	/O2 /Gy	flag=0 store scheduled after count load
+00bda520	100.0	27	0	-	already matched

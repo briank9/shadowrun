@@ -1,0 +1,20 @@
+00427830	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical CSRLogo::vf0E
+00427a90	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical CXUIMultiColDisplayList::vf06
+0043b224	65.4	25	9	/O2 /Gy /EHsc /arch:SSE2	partial Catch_All@0043b224
+004554e0	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical Obj_CopyFieldAndSucceed
+004824e9	65.4	25	9	/O2 /Gy /EHsc /arch:SSE2	partial Catch_All@004824e9
+004846e0	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical Obj_ClearFlag0x10000
+00488a90	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	already matched
+0049b150	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical CritSection_ReleaseGuard
+004a3900	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical Obj_SetBoundsPair
+004a3a00	100.0	25	0	/Od /Gy /EHsc	byte-identical Anim::AnimState::vf0F
+004a3a20	100.0	25	0	/Od /Gy /EHsc	byte-identical Anim::AnimState::vf10
+004b47e0	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical Anim::BlenderNodeBase::ctor_dtor
+004ea950	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical Obf_StoreEncodedValue
+0051d630	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical Adept::GameTypeRounds::vf6A
+00536bc0	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical DirectX::Rasterizer::vf4D
+0053a4e0	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	already matched
+00543480	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical Elemental::Canvas::vf0E
+00566470	100.0	25	0	/O2 /Gy /EHsc	byte-identical GetScaleOrDefault
+00566490	100.0	25	0	/O2 /Gy /EHsc	byte-identical Getter_TimeStepOrDefault
+0057f620	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical Table_ComputeEntryPtr

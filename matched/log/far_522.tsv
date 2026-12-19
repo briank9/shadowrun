@@ -1,0 +1,3 @@
+00b4be30	100.0	30	5	/O2 /Gy	local Pair copy before reserveMore keeps ebx/edi
+00a502d0	100.0	61	2	/O2 /Gy	original keeps zero in esi across call
+00b4c100	100.0	35	8	/O2 /Gy	ctor with 4 hkArray member inline ctors

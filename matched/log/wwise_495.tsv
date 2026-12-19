@@ -1,0 +1,3 @@
+009b76c0	82.5	126	22	/O2 /Gy	exact 126B, pure esi/edi register swap
+009b82a0	31.0	126	87	/O2 /Gy	exact 126B KeyArray::Set(short), if/else block order swapped
+009bb390	100.0	126	0	/O2 /Gy	matched with cl 13.10

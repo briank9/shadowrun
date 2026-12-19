@@ -1,0 +1,3 @@
+009c1650	90.2	122	12	/O2 /Gy	exact 122B, pure ebx/edi register swap
+009c4430	100.0	122	0	/O2 /Gy	matched with cl 13.10
+00995990	74.0	123	32	/O2 /Gy	exact 123B, prealloc free-list branch order differs

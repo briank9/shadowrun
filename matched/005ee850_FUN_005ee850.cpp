@@ -1,4 +1,4 @@
-// STATUS: 30.6% Path search loop differs in register allocation, stack layout and inlined cleanup.
+// STATUS: 30.9%
 #include <math.h>
 
 extern void* g_heap;
@@ -165,6 +165,7 @@ struct Node {
 
 // FUNCTION: 005ee850
 void Node::BuildLinks(AIMap* map) {
+    AIMap* const pMap = map;
     Bounds start;
     Obj_DecodePackedFields(packed, &start);
     bool direct[8] = {false, false, false, false, false, false, false, false};
@@ -175,7 +176,7 @@ void Node::BuildLinks(AIMap* map) {
     float costs[3] = { 99999.0f, 99999.0f, 99999.0f };
     Vector<int> nearby;
     nearby.reserve(32);
-    map->FindNearest(&start, nearby, 32, map->radius * 4.0 * 4.0 * 4.0);
+    pMap->FindNearest(&start, nearby, 32, pMap->radius * 4.0 * 4.0 * 4.0);
 
     for (int* it = nearby.first; it != nearby.last;) {
         if ((unsigned)*it == packed) { ++it; continue; }
@@ -194,10 +195,10 @@ void Node::BuildLinks(AIMap* map) {
         if (path.Find(request, 0, 0) == 1) {
             if ((*g_world->grid)->Tile(request.to) == 0xff1 && !(*g_world->grid)->CheckFlag(request.to)
                 && (*g_world->grid)->Tile(request.from) != 0xff1
-                && fabsf(request.to.pos.y - request.from.pos.y) > map->height * 2.0)
+                && fabsf(request.to.pos.y - request.from.pos.y) > pMap->height * 2.0)
                 { ++it; continue; }
             if ((*g_world->grid)->Tile(request.to) != 0xff1 && (*g_world->grid)->Tile(request.from) == 0xff1
-                && !map->HasEnoughNeighbors(request.to))
+                && !pMap->HasEnoughNeighbors(request.to))
                 { ++it; continue; }
 
             if (path.points.size() < 6) {
@@ -210,7 +211,7 @@ void Node::BuildLinks(AIMap* map) {
                 Bounds current(start);
                 while (current != end) {
                     Waypoint& p = path.points[j];
-                    if (map->Check(current, p, 0) || j == prev + 1) {
+                    if (pMap->Check(current, p, 0) || j == prev + 1) {
                         static_cast<Bounds&>(point) = p;
                         point.flags = g_flags;
                         route.push_back(point);
@@ -231,12 +232,12 @@ void Node::BuildLinks(AIMap* map) {
                 main.ToOctant(angle, &alt);
                 if (angle.pitch < -1.04719758f) {
                     if (links[8].cost == 0 || path.cost < links[8].cost) {
-                        links[8].Evaluate(map, *it, route);
+                        links[8].Evaluate(pMap, *it, route);
                         goto next;
                     }
                 } else if (angle.pitch > 1.04719758f) {
                     if (links[9].cost == 0 || path.cost < links[9].cost) {
-                        links[9].Evaluate(map, *it, route);
+                        links[9].Evaluate(pMap, *it, route);
                         goto next;
                     }
                 } else if (main.index < 8) {
@@ -244,18 +245,18 @@ void Node::BuildLinks(AIMap* map) {
                     float a = links[main.index].cost;
                     float b = links[alt.index].cost;
                     bool clear = false;
-                    if (map->Check(path.from, path.to, 0)) {
+                    if (pMap->Check(path.from, path.to, 0)) {
                         cost *= 0.5;
                         clear = true;
                     }
                     if (direct[main.index]) a *= 0.5;
                     if (direct[alt.index]) b *= 0.5;
                     if (a == 0 || a > cost) {
-                        links[main.index].Evaluate(map, *it, route);
+                        links[main.index].Evaluate(pMap, *it, route);
                         direct[main.index] = clear;
                         goto next;
                     } else if (alt.index != main.index && (b == 0 || b > cost)) {
-                        links[alt.index].Evaluate(map, *it, route);
+                        links[alt.index].Evaluate(pMap, *it, route);
                         direct[alt.index] = clear;
                         goto next;
                     }
@@ -281,13 +282,13 @@ next:
     for (int i = 0; i < 10; ++i) {
         if (list[i].cost == 0) {
             if (ids[0] != -1) {
-                list[i].Evaluate(map, ids[0], spare[0]);
+                list[i].Evaluate(pMap, ids[0], spare[0]);
                 ids[0] = -1;
             } else if (ids[1] != -1) {
-                list[i].Evaluate(map, ids[1], spare[1]);
+                list[i].Evaluate(pMap, ids[1], spare[1]);
                 ids[1] = -1;
             } else if (ids[2] != -1) {
-                list[i].Evaluate(map, ids[2], spare[2]);
+                list[i].Evaluate(pMap, ids[2], spare[2]);
                 break;
             }
         }
@@ -298,7 +299,7 @@ next:
     float maxDist = Settings(start).nearRange.value;
     if (Settings(start).farRange.value > maxDist)
         maxDist = Settings(start).farRange.value;
-    map->FindNearest(&start, nearby, 256, maxDist * 4.0);
+    pMap->FindNearest(&start, nearby, 256, maxDist * 4.0);
     Range range = Settings(start).nearRange;
     if (Settings(start).nearRange.value > 0) {
         int* it = nearby.first;
@@ -308,8 +309,8 @@ next:
                 Bounds end;
                 Obj_DecodePackedFields(Lookup(*it)->packed, &end);
                 Vec3 a(start.pos), b(end.pos);
-                if (map->SearchNeighborHits(start, end, 999.0f, 0) ||
-                    map->Trace(start, end, range, Settings(start).options, 9999.0f, 0, a, b)) {
+                if (pMap->SearchNeighborHits(start, end, 999.0f, 0) ||
+                    pMap->Trace(start, end, range, Settings(start).options, 9999.0f, 0, a, b)) {
                     bool found = false;
                     for (int j = 0; j < 10; ++j) {
                         if (list[j].id == *it) { found = true; break; }
@@ -327,7 +328,7 @@ next:
         int* back = nearby.last;
         for (int i = 0; i < 5; ++i) {
             for (; back != nearby.first; --back) {
-                if ((unsigned)back[-1] != packed && TryClaimSlot(map, start, back[-1], i)) {
+                if ((unsigned)back[-1] != packed && TryClaimSlot(pMap, start, back[-1], i)) {
                     --back;
                     break;
                 }
@@ -338,7 +339,7 @@ next:
             for (; it != nearby.last; ++it) {
                 // The reverse scan in the original assumes a predecessor remains here.
                 if (*it == back[-1]) break;
-                if ((unsigned)*it != packed && TryClaimSlot(map, start, *it, i)) {
+                if ((unsigned)*it != packed && TryClaimSlot(pMap, start, *it, i)) {
                     ++it;
                     break;
                 }
@@ -353,7 +354,7 @@ next:
                 Bounds end;
                 Obj_DecodePackedFields(Lookup(*it)->packed, &end);
                 Vec3 a, b;
-                if (map->Search(start, end, Settings(start).lastRange, Settings(start).options, a, b)) {
+                if (pMap->Search(start, end, Settings(start).lastRange, Settings(start).options, a, b)) {
                     bool found = false;
                     for (int j = 0; j < 10; ++j) {
                         if (list[j].id == *it) { found = true; break; }
@@ -362,7 +363,7 @@ next:
                         if (found) break;
                         if (nearIds[j] == *it) { found = true; break; }
                     }
-                    if (!found && !map->Check(start, end, 0)) {
+                    if (!found && !pMap->Check(start, end, 0)) {
                         otherIds[i] = *it;
                         ++it;
                         break;

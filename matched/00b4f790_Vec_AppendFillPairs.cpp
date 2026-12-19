@@ -1,4 +1,4 @@
-// STATUS: 6.7% Static helper ABI differs, original takes array in eax and count in ebx
+// STATUS: 9.8%
 struct Pair {
   int* key;
   int value;
@@ -11,6 +11,7 @@ struct Vector {
 void Buffer_ReallocWithCopy(Vector* array, int capacity, int stride);
 
 // FUNCTION: 00b4f790
+// FLAGS: /O2 /Gy /EHsc
 static __declspec(noinline) void Vec_AppendFillPairs(Vector* array, int* keys, int value, int count) {
   int oldSize = array->size;
   int size = oldSize + count;

@@ -1,0 +1,2 @@
+00991aa0	89.8	344	35	/O2 /Gy	partial; exact 344B, arg-eval and reg-alloc order diffs in both loops
+009d4720	100.0	345	0	/O2 /Gy /arch:SSE	matched

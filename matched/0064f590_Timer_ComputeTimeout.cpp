@@ -1,22 +1,22 @@
-// STATUS: 69.1% register roles swapped: original keeps the cnt-1 value in edi and the Count_ActiveSessionEntries result in esi; ours is the other way round (tried decl orders, unsigned)
-// FUNCTION: 0064f590 ?ComputeTimeout@Outer@@QAEHXZ
-struct Inner { char pad_0[0x1c4]; int cnt_1c4; };
-int __cdecl Count_ActiveSessionEntries(void);
-int __cdecl FUN_006632f0(void);
-struct Outer {
-    char pad_0[0xe00];
-    Inner* inner_e00;
-    int ComputeTimeout();
+// STATUS: 70.9%
+// FUNCTION: 0064f590
+// FLAGS: /O2 /Gy
+extern int fn_0064b580();
+extern int fn_006632f0();
+struct Sub {
+    char pad[0x1c4];
+    unsigned int m_1c4;
 };
-int Outer::ComputeTimeout()
-{
-    int iVar1;
-    int iVar2;
-    int iVar3 = inner_e00->cnt_1c4;
-    if (iVar3 != 0) {
-        iVar3 = iVar3 - 1;
-    }
-    iVar1 = Count_ActiveSessionEntries();
-    iVar2 = FUN_006632f0();
-    return iVar2 * (iVar3 - iVar1) * 0xf0 + iVar1 * 50000;
+struct Timer {
+    char pad[0xe00];
+    Sub* m_e00;
+    unsigned int ComputeTimeout();
+};
+unsigned int Timer::ComputeTimeout() {
+    unsigned int n = m_e00->m_1c4;
+    if (n > 0)
+        --n;
+    unsigned int a = fn_0064b580();
+    unsigned int rem = (n - a) * fn_006632f0() * 240;
+    return a * 50000 + rem;
 }

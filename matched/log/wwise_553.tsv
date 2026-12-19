@@ -1,0 +1,3 @@
+00998080	100.0	150	0	1310 /O2 /Gy	MATCH Wwise::Table_AcquireEntryRef
+0099a420	100.0	150	0	1310 /O2 /Gy	MATCH Wwise::Table_UpsertWithTimestamp
+009ad270	63.0	150	56	1310 /O2 /Gy	esi/edi register swap in KeyArray::Set

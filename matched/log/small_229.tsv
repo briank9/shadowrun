@@ -1,0 +1,18 @@
+007a5f50	100.0	45	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical match
+007ab680	100.0	45	0	/O2 /Gy /EHsc	byte-identical match
+007ab6b0	100.0	45	0	/O2 /Gy /EHsc	byte-identical match
+007ab6e0	100.0	45	0	/O2 /Gy /EHsc	byte-identical match
+007b17c0	100.0	45	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical match
+007b4710	13.3	45	39	/O2 /Gy /EHsc	partial match
+00802ec0	100.0	45	0	/O2 /Gy /EHsc	byte-identical match
+00836eb0	100.0	45	0	/O2 /Gy /EHsc /arch:SSE2	already matched
+00887a40	100.0	45	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical match
+0089d990	100.0	45	0	/O2 /Gy /EHsc	byte-identical match
+008a65b0	100.0	45	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical match
+008de140	12.8	45	40	/O2 /Gy /EHsc /arch:SSE2	partial match
+00924720	100.0	45	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical match
+00924750	100.0	45	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical match
+00940370	100.0	45	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical match
+00959770	100.0	45	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical match
+00984a90	100.0	45	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical match
+0098a1c0	0.0	45	45	/O2 /Gy /EHsc /arch:SSE2	partial match

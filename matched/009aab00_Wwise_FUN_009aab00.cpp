@@ -1,33 +1,33 @@
-// STATUS: 46.2%
-// COMPILER: 1310
-// FLAGS: /O2 /Gy
-struct Base {
-    int pad[3];
-    virtual void v0();
-    Base(unsigned int id);
-};
-struct Flags {
-    unsigned int bits;
-    Flags() { bits &= 0xffff0000u; }
-};
-struct Derived : Base {
-    int f10;
-    int f14;
-    int f18;
-    int f1c;
-    Flags f20;
-    int f24;
-    unsigned char f28;
-    Derived(unsigned int id);
-    virtual void v0();
-};
+// STATUS: 50%
 // FUNCTION: 009aab00
-Derived::Derived(unsigned int id) : Base(id)
+// COMPILER: 1400
+// FLAGS: /O2 /Gy
+class CBase {
+public:
+    CBase(unsigned int in_ulID);
+    virtual void vf0();
+    unsigned char pad[0xc];
+};
+class CDerived : public CBase {
+public:
+    unsigned int m_f10;
+    unsigned int m_f14;
+    unsigned int m_f18;
+    unsigned int m_f1c;
+    unsigned int m_uBitsA : 10;
+    unsigned int m_uBitsB : 6;
+    unsigned int m_f24;
+    unsigned char m_f28;
+    CDerived(unsigned int in_ulID);
+    virtual void vf0();
+};
+CDerived::CDerived(unsigned int in_ulID)
+    : CBase(in_ulID), m_uBitsA(0), m_uBitsB(0)
 {
-    f10 = 0;
-    f14 = 0;
-    f18 = 0;
-    f1c = 0;
-    f24 = 0;
-    f28 = 0;
+    m_f10 = 0;
+    m_f14 = 0;
+    m_f18 = 0;
+    m_f1c = 0;
+    m_f24 = 0;
+    m_f28 = 0;
 }

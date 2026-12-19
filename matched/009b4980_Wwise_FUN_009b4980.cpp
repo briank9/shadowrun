@@ -1,23 +1,20 @@
-// STATUS: 10.4% stack/reg order
+// STATUS: 95.8%
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-struct Entry {
-    int key;
-    int pad;
-    int val;
+// FUNCTION: 0x009b4980
+
+struct Entry_009b4980 { int k1; int k2; int val; };
+struct Map_009b4980 {
+    int pad0;
+    Entry_009b4980* m_pBegin;
+    Entry_009b4980* m_pEnd;
+    void Find(Entry_009b4980** out, int k1, int k2);
+    int* Get(int k1, int k2);
 };
-struct Map {
-    int f0, f4;
-    Entry* end;
-    Entry** FindPair(Entry** out, int* key);
-    int* Find(int key, int unused);
-};
-// FUNCTION: 009b4980
-int* Map::Find(int key, int unused) {
-    Entry* it;
-    FindPair(&it, &key);
-    if (it == end) {
-        return 0;
-    }
-    return &it->val;
+int* Map_009b4980::Get(int k1, int k2) {
+    Find((Entry_009b4980**)&k1, k1, k2);
+    Entry_009b4980* it = (Entry_009b4980*)k1;
+    if (it != m_pEnd)
+        return &it->val;
+    return 0;
 }

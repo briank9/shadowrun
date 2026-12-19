@@ -1,0 +1,2 @@
+00a06520	13.0	169	147	1310 /O2 /Gy /arch:SSE	inline fistp fast-floor rounding unavailable without asm
+0098d840	23.0	170	131	1310 /O2 /Gy	early return block placement diff (178B vs 170B)

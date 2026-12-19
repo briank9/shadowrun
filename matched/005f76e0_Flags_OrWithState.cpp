@@ -1,28 +1,25 @@
-// STATUS: 63.2% register allocation differs (orig keeps bits in esi and pushes esi); unsigned, int src, all-signed variants no gain
+// STATUS: 64.9%
 struct FlagSrc {
-  char pad_0[0x16c];
-  short s16c;
+    char pad_0[0x16c];
+    short s16c;
 };
-
 struct FlagHolder {
-  char pad_0[0x10];
-  unsigned f10;
-  short s14;
-  void OrWithState(unsigned bits, FlagSrc* src);
+    char pad_0[0x10];
+    int f10;
+    short s14;
+    void OrWithState(int bits, FlagSrc* src);
 };
-
 // FUNCTION: 005f76e0
-void FlagHolder::OrWithState(unsigned bits, FlagSrc* src) {
-  unsigned cur = f10;
-  if ((bits & cur) == 0) {
-    if ((int)cur < (int)bits) {
-      if (src == 0) {
-        s14 = 0;
-        f10 = cur | bits;
-        return;
-      }
-      s14 = src->s16c;
+void FlagHolder::OrWithState(int bits, FlagSrc* src) {
+    if ((bits & f10) == 0) {
+        if (bits > f10) {
+            if (src == 0) {
+                s14 = 0;
+                f10 |= bits;
+                return;
+            }
+            s14 = src->s16c;
+        }
+        f10 |= bits;
     }
-    f10 = cur | bits;
-  }
 }

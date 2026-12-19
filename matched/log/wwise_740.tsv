@@ -1,0 +1,2 @@
+009d79e0	15.4	345	292	/O2 /Gy /arch:SSE	partial; MMX/SSE intrinsics scheduling differs
+009bc1f0	11.9	347	306	/O2 /Gy	partial; 353B vs 347B, CSE of this-8 and CS ptr spill

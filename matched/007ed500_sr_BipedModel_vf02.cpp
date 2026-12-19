@@ -1,4 +1,4 @@
-// STATUS: 76.5% Tree walks, handle lookups and loop padding differ. Real size 6388 bytes (TSV 6336).
+// STATUS: 76.4%
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;
@@ -446,7 +446,7 @@ void BipedModel::vf02(Stream& stream, const Version& version)
 
     int countf810 = f810.count;
     stream.Write(&countf810, 4);
-    for (int i = 0; i < countf810; ++i) stream.Write(&f810.data[i], 4);
+    for (int i = 0; i < countf810; ++i) { int* p = &f810.data[i]; stream.Write(p, 4); }
     stream.Write(&f818, 8);
     stream.Write(&f65c, 4);
     stream.Write(&f660, 4);

@@ -1,0 +1,2 @@
+00a107d0	82.7	400	146	1310 /O2 /Gy /EHsc /arch:SSE	Wwise NoiseGen::Process partial (xmm1/xmm2 regalloc)
+00999bb0	18.1	403	330	/O2 /Gy	partial cl1310 CAkBankMgr::ExecuteCommand esi init and epilogue

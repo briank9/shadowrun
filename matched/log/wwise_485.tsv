@@ -1,0 +1,3 @@
+009b2330	33.6	122	81	/O2 /Gy	exact 122B KeyArray::Set, if/else block order swapped
+009b83b0	33.6	122	81	/O2 /Gy	exact 122B KeyArray::Set, if/else block order swapped
+009ba5a0	28.7	122	87	/O2 /Gy	exact 122B ctor, vtable stores scheduled later

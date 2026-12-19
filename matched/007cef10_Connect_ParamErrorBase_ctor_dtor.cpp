@@ -1,4 +1,4 @@
-// STATUS: 72.9% string stack slots and register choices differ, job tag shifts replace high byte moves
+// STATUS: 96.7%
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
@@ -153,7 +153,7 @@ struct Display {
 };
 struct UI { char pad0[0x9c]; unsigned display; };
 extern UI* g_ui;
-struct HandleEntry { void* obj; unsigned tag; };
+struct __declspec(align(8)) HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_handles[];
 template<class T>
 __forceinline T* Resolve(HandleEntry* p, const unsigned& h)
@@ -239,7 +239,8 @@ void Loader::LoadLevel(const String& spec, const String& selection) {
     UpdatePosition();
     SceneInfo* data = scene->info.Resolve();
     LevelData* current = session->GetLevel();
-    g_pending = data->count + current->count;
+    int n = data->count;
+    g_pending = current->count + n;
     unsigned char total = (unsigned char)g_pending;
     for (int i = 0; i < data->count; ++i) {
         unsigned tag = PackJobTag(0, i, total);

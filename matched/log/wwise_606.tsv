@@ -1,0 +1,2 @@
+009b6200	96.1	179	7	/O2 /Gy	exact 179B; 6-insn reg sched at final vcall
+009c5e00	73.6	179	47	/O2 /Gy	ebx/esi/edi reg swap + 3B epilogue

@@ -1,46 +1,49 @@
-// STATUS: 76.0% inner member vptr and first flag stores scheduled in different order
-struct Screen {
-    virtual ~Screen();
-    struct State {
-        int a, b, c, d, e, f, g, h;
-        State() : a(0), b(0), c(0), d(0), e(0), f(0), g(0), h(0) {}
-    } state;
-    bool first, second;
-    char pad[6];
+// STATUS: 94%
+// FUNCTION: 00417be0
+extern void* g_vftable_Member;
+struct Pair {
     int x, y;
+    Pair() : x(4), y(4) {}
+};
+struct ControlBase {
+    int a, b, c, d, e, f, g, h;
+    bool first, second;
+    int pad;
+    Pair pair;
     bool active;
     int count;
-    char pad2[0x10];
+    char reserved[16];
     int i;
     bool enabled;
-    Screen() {
-        x = 4;
-        y = 4;
+    ControlBase() : a(0), b(0), c(0), d(0), e(0), f(0), g(0), h(0) {
         count = 0;
         active = false;
+        first = false;
+        second = false;
         i = 0;
         enabled = false;
     }
 };
 struct Member {
-    virtual ~Member();
+    void* vptr;
     int value;
-    Member() : value(0) {}
 };
-struct CSRPartyScreen : Screen {
+struct CSRPartyScreen : ControlBase {
     int j, k, l;
     Member member;
-    int m, reserved, n, o, p;
+    int m, reserved2, n, o, p;
     bool ready;
+    virtual ~CSRPartyScreen();
     CSRPartyScreen();
 };
 
-// FUNCTION: 00417be0
 CSRPartyScreen::CSRPartyScreen() {
     first = true;
     j = 0;
     k = 0;
     l = 0;
+    member.value = 0;
+    member.vptr = &g_vftable_Member;
     m = 0;
     n = 0;
     o = 0;

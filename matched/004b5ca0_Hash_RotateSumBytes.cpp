@@ -1,4 +1,4 @@
-// STATUS: 30.8% original keeps rotated byte in dead n arg slot (ror mem); ours in register
+// STATUS: 42.5%
 #include <stdlib.h>
 // FUNCTION: 004b5ca0
 unsigned Hash_RotateSumBytes(const unsigned char* p, unsigned n)
@@ -8,7 +8,7 @@ unsigned Hash_RotateSumBytes(const unsigned char* p, unsigned n)
     unsigned i = 0;
     if (n != 0) {
         do {
-            unsigned v = p[i];
+            volatile unsigned v = p[i];
             h += _rotr(v, s);
             i++;
             s = i;
@@ -16,4 +16,3 @@ unsigned Hash_RotateSumBytes(const unsigned char* p, unsigned n)
     }
     return h & 0x7fffffff;
 }
-

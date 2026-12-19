@@ -1,4 +1,4 @@
-// STATUS: 85.7% handle-resolve generator, tail shape differs
+// STATUS: MATCH (add void* arg to enable virtual tail jmp)
 struct Obj {
   virtual void v0();
   virtual void v1();
@@ -48,7 +48,7 @@ struct Obj {
   virtual void v45();
   virtual void v46();
   virtual void v47();
-  virtual void V();
+  virtual void V(void* a);
 };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -69,13 +69,13 @@ namespace Havok {
 struct CharacterListener {
   char pad_0[0x4];
   unsigned h;   // +0x4
-  void vf04();
+  void vf04(void* a);
 };
 
 // FUNCTION: 0062ea20
-void CharacterListener::vf04()
+void CharacterListener::vf04(void* a)
 {
   Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
-  o->V();
+  o->V(a);
 }
 }

@@ -1,0 +1,39 @@
+// STATUS: 97.8%
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+struct CRITICAL_SECTION { int pad[6]; };
+extern "C" {
+    __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION*);
+    __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION*);
+}
+struct Buf {
+    int f0;
+    unsigned allocPtr;
+    unsigned basePtr;
+    unsigned highWater;
+    int f10;
+    CRITICAL_SECTION cs1;
+    CRITICAL_SECTION cs2;
+    // FUNCTION: 00992850
+    void Advance(unsigned ptr, unsigned size);
+};
+void Buf::Advance(unsigned ptr, unsigned size) {
+    unsigned old = allocPtr;
+    EnterCriticalSection(&cs1);
+    allocPtr = ((size + 3u) & ~3u) + ptr;
+    if (ptr == basePtr) {
+        if (old != ptr) {
+            highWater = old;
+        }
+    } else {
+        _ReadWriteBarrier();
+        if (highWater < allocPtr) {
+            _ReadWriteBarrier();
+            highWater = allocPtr + 4;
+        }
+    }
+    LeaveCriticalSection(&cs1);
+    LeaveCriticalSection(&cs2);
+}

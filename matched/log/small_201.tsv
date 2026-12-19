@@ -1,0 +1,20 @@
+00b9baa2	100.0	39	0	/O1 /Gy /GS-	byte-identical match
+00b9bac9	100.0	39	0	/O1 /Gy /GS-	byte-identical match
+00b9d0da	100.0	39	0	/O1 /Gy /GS-	byte-identical match
+00ba0d35	100.0	39	0	/O1 /Gy /GS-	byte-identical match
+00ba3d66	100.0	39	0	/O1 /Gy /GS-	byte-identical match
+00ba524f	100.0	39	0	/O1 /Gy /GS-	byte-identical match
+00ba5276	100.0	39	0	/O1 /Gy /GS-	byte-identical match
+00ba5b9d	100.0	39	0	/O1 /Gy /GS-	byte-identical match
+00ba74e3	100.0	39	0	/O1 /Gy /GS-	byte-identical match
+00bc4510	100.0	39	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical match
+00bcd920	100.0	39	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical match
+00bceea0	100.0	39	0	/O2 /Gy /EHsc	byte-identical match
+004020b0	100.0	40	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical match
+00408d80	100.0	40	0	/O2 /Gy /EHsc /arch:SSE2	already matched
+00415310	100.0	40	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical match
+0043f1b0	100.0	40	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical match
+00455500	100.0	40	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical match
+0047f2a0	100.0	40	0	/O2 /Gy /EHsc	byte-identical match
+00488b80	100.0	40	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical match
+004a4660	100.0	40	0	/Od /Gy /EHsc	byte-identical match

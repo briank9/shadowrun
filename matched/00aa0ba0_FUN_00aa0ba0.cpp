@@ -1,5 +1,5 @@
-// STATUS: 20.4% register-ABI helpers (Xml find, ptr write, index get) not matched; callee calling convention unknown
-// FLAGS: /O2 /Gy /GS-
+// STATUS: 50.8%
+// FLAGS: /O2 /Gy /EHsc
 struct Finder {
     int v;
     __declspec(noinline) void Find(int a) { v = a; }

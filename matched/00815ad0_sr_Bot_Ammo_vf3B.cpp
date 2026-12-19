@@ -1,4 +1,4 @@
-// STATUS: 15.3% structure complete; esi/edi swapped (Brain vs o/index), 0 kept in edx across loop, time/count loads not folded, stack slots shifted (frame 0xd4 vs 0xe4)
+// STATUS: 15.7%
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 
@@ -126,11 +126,11 @@ float Bot_Ammo::vf3B()
   int sel = 0;
   if (!(l0 > l1)) sel = 1;
   Node* nodes[2];
+  Slot* slots[2];
   for (int i = 0; i < 2; i++) {
     Node* n = br->FindNearest(i);
     nodes[i] = n;
     if (n == 0) continue;
-    Slot* volatile slots[2];
     Slot* s = br->slot[i];
     slots[i] = s;
     if (s == 0) continue;

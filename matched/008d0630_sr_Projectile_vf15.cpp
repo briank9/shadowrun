@@ -1,4 +1,5 @@
-// STATUS: 53.5% compiler folds (f>>13)&3==1 into and 0x6000/cmp 0x2000 and loads the global after the flag test; original keeps shr/and/cmp and loads the global before the jne
+// STATUS: 55.6%
+template<class T> inline T Tn(T x) { return x ? x : x; }
 struct GameCtx {
     char pad_0[0x10d];
     char flag_10d;
@@ -27,7 +28,7 @@ void sr::Projectile::vf15()
 {
     int f = flags.Raw();
     GameCtx* g = g_gameCtx;
-    if ((f & 0x8000) == 0 && ((f >> 13) & 3) == 1 && g->flag_10d == 0) {
+    if ((f & 0x8000) == 0 && Tn((f >> 13) & 3) == 1 && g->flag_10d == 0) {
         return;
     }
     BaseVf15();

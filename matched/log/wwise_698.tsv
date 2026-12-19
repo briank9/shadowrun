@@ -1,0 +1,2 @@
+0098c590	100.0	265	0	/O2 /Gy	cl1310 12-byte UnloadCookie with pEvent, reordered BankCmd fields
+009a0020	100.0	265	0	/O2 /Gy	cl1310 switch on m_eState (case 2, case 4)

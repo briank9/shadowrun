@@ -1,0 +1,20 @@
+00682560	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical FUN_00682560
+00683370	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical PCNetwork::GameUserCreateRequestMessage::vf03
+006843f0	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical PCNetwork::GameJoinResponseMessage::vf03
+0068d8f0	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical Wrap_VCall10_NoArgs_0068d8f0
+0068da10	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical PCNetwork::PartyMemberJoinAcknowledgeMessage::vf03_dup
+0068dac0	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical Wrap_VCall10_NoArgs_0068dac0
+0068fbd0	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical PCNetwork::PartyStatusRequestMessage::vf03
+0068ffd0	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical PCNetwork::PartyJoinReserveMessage::vf03
+006901f0	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical PCNetwork::PartyJoinResponseMessage::vf03
+006904c0	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical Wrap_FactoryVCall10
+006906e0	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical PCNetwork::PartyDestinationRequestMessage::vf03
+00690860	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical PCNetwork::PartyUserCreateRequestMessage::vf03
+006db6f0	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical PixelStorm::Trail::vf0F
+006dc450	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical PixelStorm::Singleton::vf0E
+006fbab0	100.0	25	0	/O2 /Gy /EHsc	byte-identical sr::srLightManager::vf0B
+0070c630	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical Check_OwnedFlagNonZero
+00712b20	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	already matched
+00744ff0	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical Vec_CountDwords
+00750930	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical sr::srGameType::vf7F
+00750950	100.0	25	0	/O2 /Gy /EHsc /arch:SSE2	byte-identical sr::srGameType::vf80
