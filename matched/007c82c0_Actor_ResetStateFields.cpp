@@ -1,4 +1,4 @@
-// STATUS: 88.8% only diff: tail Cast result copied mov esi,eax + late add esi,0x58 (original lea esi,[eax+0x58] after push ecx)
+// STATUS: 92.5% allocating UserIdentifier before CastUserToGameUser and assigning u->type after cast improved tail diff from 88.8% to 92.5%
 #include <emmintrin.h>
 #include <string.h>
 #pragma intrinsic(memset)
@@ -170,8 +170,8 @@ void Actor::ResetStateFields()
     f6a4 = false;
   }
   if (g_01279074->f10d) {
-    DerA* x = &g_0193e520.CastUserToGameUser((UserId*)user)->sub;
     UserIdentifier* u = new UserIdentifier;
+    DerA* x = &g_0193e520.CastUserToGameUser((UserId*)user)->sub;
     u->type = 4;
     u->id = *(Id8*)x;
     { bool& q = u->flag_dc; q = false; }

@@ -1,0 +1,3 @@
+007c2f30	47.0	47.0	stuck	shape	SHAPE +1 bytes, not explored further in favor of high-score CODEGEN targets
+00b84c52	38.9	38.9	stuck	shape	SHAPE +1 bytes, not explored further in favor of high-score CODEGEN targets
+0086e330	71.7	71.7	stuck	codegen	5 variants (temp r, p before rot, forceinline RandF, this->Make, direct pos) <= 71.7%

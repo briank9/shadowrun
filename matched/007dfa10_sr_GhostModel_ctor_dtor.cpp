@@ -1,4 +1,4 @@
-// STATUS: 86.0% only constant-load scheduling differs: original loads 1.0f into xmm0 and 9.6f into xmm1 before the vptr store; one movsd one store later
+// STATUS: 94.0% swapped f8/f104 order fixes xmm0/xmm1 constant loads; remaining store order diff (f8 vs f104) and vptr/movsd scheduling
 struct Pair {
     int a, b;
     Pair() {}
@@ -51,8 +51,8 @@ struct GhostModel : public MagicModel {
 GhostModel::GhostModel(int a) : MagicModel(a)
 {
     ref_12c.h = 0; ref_130.h = 0; ref_134.h = 0; p138.a = 0; p138.b = 0; p140.a = 0; p140.b = 0; p148.a = 0; p148.b = 0;
-    { float& q = f104; q = 9.6f; }
     { float& q = f8; q = 1.0f; }
+    { float& q = f104; q = 9.6f; }
     { float& q = f108; q = 1.0f; }
     { float& q = f10c; q = 7.8 / f104; }
     { float& q = f110; q = 8.4000006 / f104; }

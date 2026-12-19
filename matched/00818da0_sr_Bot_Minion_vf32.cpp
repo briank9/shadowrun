@@ -1,4 +1,4 @@
-// STATUS: 79.4% only push ebp placement differs (original pushes ebp+esi together after the field_28 early return; ours pushes ebp later, before the field_59 test)
+// STATUS: MATCH
 struct Vec3 {
   float x, y, z;
   void Set(float a, float b, float c) { x = a; y = b; z = c; }
@@ -64,13 +64,12 @@ struct Bot_Minion : gaia::State_nullLower {
   float field_60;
   Vec3 field_64;
   bool vf32();
+  __forceinline bool DoUpdate();
 };
 }
 
 // FUNCTION: 00818da0
-bool sr::Bot_Minion::vf32() {
-  gaia::State_nullLower::vf32();
-  if (!field_28) return true;
+__forceinline bool sr::Bot_Minion::DoUpdate() {
   {
     Obj* o = field_20.Lookup();
     if (o->CanTriggerByMode(GetMode())) {
@@ -105,5 +104,10 @@ bool sr::Bot_Minion::vf32() {
       }
     }
   }
+  return true;
+}
+bool sr::Bot_Minion::vf32() {
+  gaia::State_nullLower::vf32();
+  if (field_28) return DoUpdate();
   return true;
 }
