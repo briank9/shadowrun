@@ -1,30 +1,29 @@
-// STATUS: 38.2% counter g_195a208 is read into the base id and incremented late in the original; the Sub at +0x10 is built after the g store (placement form adds a null check). Partial.
+// STATUS: 63.5% improved from 38.2% (exact 52/52 bytes; Outer vptr store order differs)
+// FUNCTION: 0x00939a20
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern int g_195a208;
-struct Suba20 {
-  virtual void SV();
+struct Outer280 {
+  virtual void OV();
   char flag;
+  int id;
+  char pad4[4];
+  void* sub_vt;
+  char sub_flag;
   char pad[0x48 - 5];
   int a;
   int b;
-  Suba20();
+  Outer280();
 };
-struct Basea20 {
-  char flag;
-  int id;
-  Basea20();
-};
-struct Outera20 : Basea20 {
-  char pad4[4];
-  Suba20 sub;
-  Outera20();
-  virtual void OV();
-};
-
-Basea20::Basea20() { id = g_195a208; flag = 0; }
-Suba20::Suba20() { flag = 0; a = 0; b = 0x80000000; }
-
+extern void* g_subvt;
 // FUNCTION: 00939a20
-Outera20::Outera20() : Basea20() { g_195a208 = id + 1; }
-void Outera20::OV() {}
-void Suba20::SV() {}
+Outer280::Outer280() {
+  int g = g_195a208;
+  id = g;
+  flag = 0;
+  a = 0;
+  b = 0x80000000;
+  g_195a208 = g + 1;
+  sub_flag = 0;
+  sub_vt = &g_subvt;
+}
+void Outer280::OV() {}

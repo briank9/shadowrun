@@ -1,0 +1,3 @@
+00401cf0	100.0	26	26	/O2 /Gy /EHsc /arch:SSE2	84.6% -> 100.0%: extern int g_109a000; Imp_401cf0(&g_109a000, 1) in Base401cf0 ctor
+0081f860	100.0	52	52	/O2 /Gy /EHsc /arch:SSE2	84.6% -> 100.0%: f2c = 0.5f literal instead of extern const float
+0081fb20	100.0	52	52	/O2 /Gy /EHsc /arch:SSE2	84.6% -> 100.0%: twin of 0081f860 with f2c = 0.5f literal

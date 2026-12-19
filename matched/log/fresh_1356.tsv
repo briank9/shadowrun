@@ -1,0 +1,3 @@
+00a70610	100.0	29	29	/O2 /Gy	13.8% -> 100.0%: base class Base70610 init f4=1.0f before derived vptr + p8=s; f4=s->f4
+0086faf0	100.0	51	51	/O2 /Gy /EHsc /arch:SSE2	13.7% -> 100.0%: method returns this (mov eax, ecx) matching ecx=s
+00baef3c	100.0	45	45	/O1 /Gy	13.7% -> 100.0%: libpng /O1 /Gy with __stdcall png_warning and ternary (v < 0 ? 0 : v)
