@@ -13,7 +13,7 @@ struct ChildObj {
 struct Entry12 {
     ChildObj* pChild;
     unsigned long id;
-    unsigned long flags;
+    unsigned char bFlag : 1;
 };
 
 struct ChildTable {
@@ -82,7 +82,7 @@ struct ParentObj {
     virtual void RemoveChild(unsigned long key);
     virtual void OnChildAdded();
 
-    char pad4[0x40];
+    char pad4[0x2c];
     ChildTable m_table;
 
     int ApplyNewChild(ChildObj* pChild, unsigned long key);
@@ -97,12 +97,12 @@ int ParentObj::ApplyNewChild(ChildObj* pChild, unsigned long key) {
     Entry12 e;
     e.pChild = pChild;
     e.id = pChild->m_id;
-    e.flags &= ~1;
-    if (!m_table.Add(key, e)) {
-        return 2;
+    e.bFlag = 0;
+    if (m_table.Add(key, e)) {
+        pChild->AddRef();
+        pChild->SetParent(this);
+        OnChildAdded();
+        return 1;
     }
-    pChild->AddRef();
-    pChild->SetParent(this);
-    OnChildAdded();
-    return 1;
+    return 2;
 }
