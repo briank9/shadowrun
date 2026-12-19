@@ -1,4 +1,5 @@
-// STATUS: 60.9% register assignment differs (orig: end in eax, value in esi, no recheck after find loop)
+// STATUS: 60.9% baseline verified (4 variants tested; register assignment differs)
+// FUNCTION: 0076e020
 struct V {
     char pad[0x4c];
     int* begin;

@@ -1,4 +1,4 @@
-// STATUS: 60.8% early-return block is merged into the epilogue (original duplicates pop esi/ret and puts the body after the ret)
+// STATUS: 60.8% baseline verified (early-return block merged into epilogue)
 // FUNCTION: 005510f0
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)

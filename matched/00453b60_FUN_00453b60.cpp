@@ -1,4 +1,5 @@
-// STATUS: 39.2% load order and copy-to-al/dl register roles differ from the original
+// STATUS: 39.2% baseline verified (load order / al vs dl roles differ)
+// FUNCTION: 00453b60
 struct Rec144 {
     char pad_0[0x144];
     unsigned char flags;

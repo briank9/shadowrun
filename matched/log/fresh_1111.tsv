@@ -1,0 +1,3 @@
+0076e020	Vec_RemoveValue	PARTIAL	60.9%	0076e020_Vec_RemoveValue.cpp	baseline verified; 4 variants (26.1-34.8%) did not beat 60.9%
+005510f0	FUN_005510f0	PARTIAL	60.8%	005510f0_FUN_005510f0.cpp	baseline verified; simplified variant scored 55.7%
+008344e0	FUN_008344e0	PARTIAL	79.1%	008344e0_FUN_008344e0.cpp	improved from 60.8% to 79.1%; 7 variants tested
