@@ -1,18 +1,22 @@
-// STATUS: 47.7% x87 compare form differs (original fcomp [0.0 const] with test ah,0x41, no jp)
-// FLAGS: /O2 /Gy
-struct Vec4f { float x, y, z, w; };
-struct Obj {
-    char pad_0[0x17];
-    bool flag;
-    char pad_18[0x50 - 0x18];
-    Vec4f v;
-    void SetFromVec(const Vec4f* s);
+// STATUS: MATCH (100.0%, 84/84 bytes)
+// FUNCTION: 0x00a612c0
+// FLAGS: /O2 /Gy /EHsc
+struct Vec4_a6 {
+  float x, y, z, w;
+  float lengthSquared3() const { return x*x + y*y + z*z; }
 };
-extern const float g_k_a612c0;
-
-// FUNCTION: 00a612c0
-void Obj::SetFromVec(const Vec4f* s) {
-    float d = s->x * s->x + s->y * s->y + s->z * s->z;
-    flag = (d > g_k_a612c0) ? true : false;
-    v.x = s->x; v.y = s->y; v.z = s->z; v.w = s->w;
+struct ObjA6 {
+  char pad0[0x17];
+  bool m_flag;
+  char pad18[0x50 - 0x18];
+  Vec4_a6 m_v;
+  void SetV(const Vec4_a6& v);
+};
+void ObjA6::SetV(const Vec4_a6& v) {
+  float lenSq = v.x * v.x + v.y * v.y + v.z * v.z;
+  m_flag = (lenSq > 0.0f) ? true : false;
+  m_v.x = v.x;
+  m_v.y = v.y;
+  m_v.z = v.z;
+  m_v.w = v.w;
 }
