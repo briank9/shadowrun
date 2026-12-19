@@ -1,66 +1,69 @@
-// COMPILER: 1310
+// STATUS: 67.3% SP1 exact 162B; add eax,eax vs shl and lea/cmp vs cmp -4
+// COMPILER: SP1
 // FLAGS: /O2 /Gy
-// FUNCTION: 009af810
+
+inline void* operator new(unsigned int, void* p) { return p; }
 
 namespace AK {
 namespace MemoryMgr {
-void* __cdecl Malloc(long poolId, unsigned long size);
+void* Malloc(long poolId, unsigned long size);
 }
 }
 
-inline void* __cdecl operator new(unsigned int, void* p) { return p; }
-
-struct Item {
-    unsigned long m_0;
-    unsigned long m_4;
-    Item() : m_0(0) {}
+struct PoolItem8 {
+    int a;
+    int b;
+    PoolItem8() : a(0) {}
 };
 
-struct ListItem {
-    ListItem* pNextItem;
-    Item item;
+struct PoolNode12 {
+    PoolNode12* pNext;
+    PoolItem8 item;
 };
 
-struct AkList {
-    ListItem* m_pFirst;
-    ListItem* m_pLast;
-    ListItem* m_pFree;
-    unsigned long m_ulNumListItems;
-    unsigned long m_ulMaxNumListItems;
-    unsigned long m_ulMinNumListItems;
-    ListItem* m_pvMemStart;
-    long m_MemPoolId;
+struct AkList2_12 {
+    PoolNode12* m_pFirst;      // +0x00
+    PoolNode12* m_pLast;       // +0x04
+    PoolNode12* m_pFree;       // +0x08
+    unsigned int m_ulNumItems; // +0x0c
+    unsigned int m_ulMaxItems; // +0x10
+    unsigned int m_ulMinItems; // +0x14
+    PoolNode12* m_pData;       // +0x18
+    long m_MemPoolId;          // +0x1c
 
-    int Pool_Init_009af810(unsigned long minItems, unsigned long maxItems, long poolId);
+    int Init(unsigned int in_ulMinItems, unsigned int in_ulMaxItems, long in_MemPoolId);
 };
 
-int AkList::Pool_Init_009af810(unsigned long minItems, unsigned long maxItems, long poolId) {
-    int res = 1;
-    m_MemPoolId = poolId;
-    m_ulNumListItems = 0;
-    m_ulMinNumListItems = minItems;
-    m_ulMaxNumListItems = maxItems;
-    if (minItems > 0) {
-        m_pvMemStart = (ListItem*)AK::MemoryMgr::Malloc(poolId, minItems * sizeof(ListItem));
-        if (m_pvMemStart != 0) {
-            m_pFree = m_pvMemStart;
-            ListItem* pItem = m_pvMemStart;
-            for (unsigned long i = 0; i < m_ulMinNumListItems; ++i) {
-                new (&pItem->item) Item();
-                pItem->pNextItem = pItem + 1;
-                pItem = pItem->pNextItem;
+// FUNCTION: 009af810
+int AkList2_12::Init(unsigned int in_ulMinItems, unsigned int in_ulMaxItems, long in_MemPoolId) {
+    int eResult = 1;
+    m_MemPoolId = in_MemPoolId;
+    m_ulNumItems = 0;
+    m_ulMinItems = in_ulMinItems;
+    m_ulMaxItems = in_ulMaxItems;
+
+    if (in_ulMinItems > 0) {
+        m_pData = (PoolNode12*)AK::MemoryMgr::Malloc(in_MemPoolId, in_ulMinItems * sizeof(PoolNode12));
+        if (m_pData != 0) {
+            m_pFree = m_pData;
+            PoolNode12* p = m_pData;
+            for (unsigned int i = 0; i < m_ulMinItems; ++i) {
+                new (&p->item) PoolItem8();
+                p->pNext = p + 1;
+                p = p->pNext;
             }
-            (pItem - 1)->pNextItem = 0;
+            (p - 1)->pNext = 0;
         } else {
-            m_ulMinNumListItems = 0;
-            m_ulMaxNumListItems = 0;
-            res = 2;
+            m_ulMinItems = 0;
+            m_ulMaxItems = 0;
+            eResult = 2;
         }
     } else {
-        m_pvMemStart = 0;
+        m_pData = 0;
         m_pFree = 0;
     }
+
     m_pFirst = 0;
     m_pLast = 0;
-    return res;
+    return eResult;
 }

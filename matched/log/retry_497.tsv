@@ -1,3 +1,3 @@
-009b0830	60.3%	10	yes	1310 /O2 /Gy	existing scratch gemini_g4_009b0830_1.cpp 60.3%
-009bf460	59.5%	10	yes	1310 /O2 /Gy	existing scratch gemini_g4_009bf460_2.cpp 59.5% (g4_1 6.7%)
-00a6ad40	59.4%	10	yes	/O2 /Gy	existing scratch gemini_g4_00a6ad40_{2,5}.cpp 59.4% (g4_4 55.7%, g4_3 13.4%, g4_1 4.7%)
+009b0830	43.0	60	5	/O2 /Gy	no improvement over existing 60.3% partial; Val16 init order and Set result check
+009bf460	100.0	60	4	/O2 /Gy	cl1310 MATCH via hoisted pUsed + pointer-walk ++p in for-headers
+00a6ad40	59.4	10	0	/O2 /Gy	no improvement over existing 59.4% partial
