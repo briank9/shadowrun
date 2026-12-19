@@ -1,0 +1,1061 @@
+batch	address	name	size	hint
+retry_001	008bc590	Wrap_Unk_008bc3d0	25	PARTIAL 40% 008bc590_Wrap_Unk_008bc3d0.cpp; last note: skipped (16-byte frame before ret 4)
+retry_001	009cb080	Wwise_FUN_009cb080	25	NOFILE; SISTER 00859280 61% matched/00859280_Havok_hk_005057f0_dup.cpp; last note: VS2003-built Wwise vector<S12>::size() (cl 14.00 reg/mem codegen differs, max 88% ecx/edx 
+retry_001	009cb170	Wwise_FUN_009cb170	25	NOFILE; SISTER 00859280 61% matched/00859280_Havok_hk_005057f0_dup.cpp; last note: VS2003-built Wwise vector<S12>::size() (cl 14.00 reg/mem codegen differs, max 88% ecx/edx 
+retry_001	009cc600	Wwise_FUN_009cc600	25	NOFILE; last note: VS2003-built Wwise 2-bit bitfield setter at +4<<15 (cl 14.00 emits xor [ecx+4] vs mov edx)
+retry_001	009d37b0	Wwise_FUN_009d37b0	25	NOFILE; last note: VS2003-built Wwise 5-bit bitfield setter at +4<<10 (cl 14.00 emits xor [ecx+4] vs mov edx)
+retry_002	009d37d0	Wwise_FUN_009d37d0	25	NOFILE; last note: VS2003-built Wwise 2-bit bitfield setter at +4<<17 (cl 14.00 emits xor [ecx+4] vs mov edx)
+retry_002	005115c0	Obj_CallVfuncSetFlag4	26	PARTIAL 46.2% 005115c0_Obj_CallVfuncSetFlag4.cpp; last note: skipped (push ecx slot before vfunc call)
+retry_002	00614f80	Wrap_CallVirt44AfterInit	26	PARTIAL 61.5% 00614f80_Wrap_CallVirt44AfterInit.cpp; last note: skip: vcall slot load hoisted before lea/pop in cl 14.00 (matches existing 61.5% partial)
+retry_002	00614fa0	Wrap_FlushVtbl48	26	PARTIAL 61.5% 00614fa0_Wrap_FlushVtbl48.cpp; last note: skip: cl 13.10 emits jmp [eax+48], cl 14.00 hoists slot load before lea/pop
+retry_002	00614fc0	Class_ForwardVCall4c	26	PARTIAL 61.5% 00614fc0_Class_ForwardVCall4c.cpp; last note: skip: cl 13.10 emits jmp [eax+4c], cl 14.00 hoists slot load before lea/pop
+retry_003	00614fe0	Obj_UpdateViaHelper	26	PARTIAL 61.5% 00614fe0_Obj_UpdateViaHelper.cpp; last note: skip: cl 13.10 emits jmp [eax+3c], cl 14.00 hoists slot load before lea/pop
+retry_003	00615000	Wrap_ForwardVcall_00615000	26	PARTIAL 61.5% 00615000_Wrap_ForwardVcall_00615000.cpp; last note: skip: cl 14.00 hoists slot load before lea/pop (same family as 00614f80)
+retry_003	0042fb20	CPrivateMatch_ConnectionType::vf12	27	PARTIAL 48.1% 0042fb20_CPrivateMatch_ConnectionType_vf12.cpp; last note: skip: cl 14.00 folds !(x>=4) to setb instead of sbb/add/test/sete
+retry_003	009ab8e0	Wwise_FUN_009ab8e0	28	NOFILE; last note: VS2003 shl r8,2 vs VS2005 add+add (/O2) or add ecx,0xe8 (/O1)
+retry_003	009a9950	Wwise::Obj_ZeroHeaderFields	29	NOFILE; last note: COMPILER 1310, mov dl [eax+0xa] hoisted before f0/f4 stores (55.2%)
+retry_004	00778660	Wrap_Fwd_007785e0	30	PARTIAL 23.3% 00778660_Wrap_Fwd_007785e0.cpp; last note: skipped (struct/int forwarder)
+retry_004	007d54a0	Obj_CopyFieldFromRef	30	PARTIAL 18.8% 007d54a0_Obj_CopyFieldFromRef.cpp; last note: skipped (arg kept in esi vs lea esi,[eax+4])
+retry_004	009c2730	Wwise_FUN_009c2730	30	NOFILE; last note: 60.0% partial (3-arg push scheduling)
+retry_004	009cd010	Wwise::Obj_CopyMatrix12ToField	30	NOFILE; last note: best 73.3% (lea edi / mov ecx swap before rep movsd); skipped
+retry_004	009de670	Wwise_FUN_009de670	30	NOFILE; SISTER 004b24f0 64% matched/004b24f0_Anim_AnimHolder_vf13.cpp; last note: VS2003-built Wwise locked float getter (memory-operand vcall; cl 14.00 /O2 splits vcall, /
+retry_005	009de6c0	Wwise_FUN_009de6c0	30	NOFILE; SISTER 004b24f0 64% matched/004b24f0_Anim_AnimHolder_vf13.cpp; last note: VS2003-built Wwise locked float getter (memory-operand vcall; cl 14.00 /O2 splits vcall, /
+retry_005	009e0fd0	Wwise_FUN_009e0fd0	30	NOFILE; SISTER 004b24f0 64% matched/004b24f0_Anim_AnimHolder_vf13.cpp; last note: VS2003-built Wwise locked float getter (memory-operand vcall; cl 14.00 /O2 splits vcall, /
+retry_005	009e0ff0	Wwise_FUN_009e0ff0	30	NOFILE; SISTER 004b24f0 64% matched/004b24f0_Anim_AnimHolder_vf13.cpp; last note: VS2003-built Wwise locked float getter (memory-operand vcall; cl 14.00 /O2 splits vcall, /
+retry_005	009e1010	Wwise_FUN_009e1010	30	NOFILE; SISTER 004b24f0 64% matched/004b24f0_Anim_AnimHolder_vf13.cpp; last note: VS2003-built Wwise locked float getter (memory-operand vcall; cl 14.00 /O2 splits vcall, /
+retry_005	009e1030	Wwise_FUN_009e1030	30	NOFILE; SISTER 004b24f0 64% matched/004b24f0_Anim_AnimHolder_vf13.cpp; last note: VS2003-built Wwise locked float getter (memory-operand vcall; cl 14.00 /O2 splits vcall, /
+retry_006	009e1050	Wwise_FUN_009e1050	30	NOFILE; SISTER 004b24f0 64% matched/004b24f0_Anim_AnimHolder_vf13.cpp; last note: VS2003-built Wwise locked float getter (memory-operand vcall; cl 14.00 /O2 splits vcall, /
+retry_006	009f6870	Wwise_FUN_009f6870	30	NOFILE; SISTER 004b24f0 64% matched/004b24f0_Anim_AnimHolder_vf13.cpp; last note: VS2003-built Wwise locked float getter (memory-operand vcall; cl 14.00 /O2 splits vcall, /
+retry_006	009f6970	Wwise_FUN_009f6970	30	NOFILE; SISTER 004b24f0 64% matched/004b24f0_Anim_AnimHolder_vf13.cpp; last note: VS2003-built Wwise locked float getter (memory-operand vcall; cl 14.00 /O2 splits vcall, /
+retry_006	009f6990	Wwise_FUN_009f6990	30	NOFILE; SISTER 004b24f0 64% matched/004b24f0_Anim_AnimHolder_vf13.cpp; last note: VS2003-built Wwise locked float getter (memory-operand vcall; cl 14.00 /O2 splits vcall, /
+retry_006	009f69b0	Wwise_FUN_009f69b0	30	NOFILE; SISTER 004b24f0 64% matched/004b24f0_Anim_AnimHolder_vf13.cpp; last note: VS2003-built Wwise locked float getter (memory-operand vcall; cl 14.00 /O2 splits vcall, /
+retry_007	009f69d0	Wwise_FUN_009f69d0	30	NOFILE; SISTER 004b24f0 64% matched/004b24f0_Anim_AnimHolder_vf13.cpp; last note: VS2003-built Wwise locked float getter (memory-operand vcall; cl 14.00 /O2 splits vcall, /
+retry_007	009f69f0	Wwise_FUN_009f69f0	30	NOFILE; SISTER 004b24f0 64% matched/004b24f0_Anim_AnimHolder_vf13.cpp; last note: VS2003-built Wwise locked float getter (memory-operand vcall; cl 14.00 /O2 splits vcall, /
+retry_007	00a064c0	Wwise_FUN_00a064c0	30	NOFILE; SISTER 004b24f0 64% matched/004b24f0_Anim_AnimHolder_vf13.cpp; last note: VS2003-built Wwise locked float getter (memory-operand vcall; cl 14.00 /O2 splits vcall, /
+retry_007	00a064e0	Wwise_FUN_00a064e0	30	NOFILE; SISTER 004b24f0 64% matched/004b24f0_Anim_AnimHolder_vf13.cpp; last note: VS2003-built Wwise locked float getter (memory-operand vcall; cl 14.00 /O2 splits vcall, /
+retry_007	0066a3f0	Time_FormatDateWrap	33	PARTIAL 10.3% 0066a3f0_Time_FormatDateWrap.cpp; last note: unsigned __int64 val - 0x7080; push edx scheduling diff; skipped
+retry_008	00674c80	w_ClipCursor	33	PARTIAL 4.7% 00674c80_w_ClipCursor.cpp; last note: skipped (movq xmm0 vs two dword moves)
+retry_008	0078cdd0	Wrap_Fwd_0078bb50	33	PARTIAL 45.5% 0078cdd0_Wrap_Fwd_0078bb50.cpp; last note: skipped (arg load/push order)
+retry_008	0099a1f0	Wwise::w_DeleteCriticalSection	33	NOFILE; last note: 60.6% best: vtable store hoisting order differs
+retry_008	0099a1c0	Wwise::w_InitializeCriticalSection	34	NOFILE; last note: COMPILER 1310, vtable store scheduled after zeroing
+retry_008	009e3610	Wwise_FUN_009e3610	34	NOFILE; last note: custom LTCG eax+ecx regcall DSP helper
+retry_009	009f8000	Wwise_FUN_009f8000	34	NOFILE; last note: custom LTCG eax+ecx regcall DSP helper
+retry_009	00a06ff0	Wwise_FUN_00a06ff0	34	NOFILE; last note: LTCG custom eax+ecx regcall
+retry_009	009a0b00	Wwise::Obj_InitVtableAndCounters	35	NOFILE; last note: best 68.6% (vtable store scheduled after xor/or); skipped
+retry_009	009b7220	Wwise::Obj_InitVtblZeroThreeFields	35	NOFILE; last note: best 54.3% (vtable store scheduled after 3 zero stores); skipped
+retry_009	0099d560	Wwise::Obj_InitVtableAndCounters	36	NOFILE
+retry_010	009c5ae0	Wwise_FUN_009c5ae0	37	NOFILE; last note: 8.1% partial (setne/push esi loop shape)
+retry_010	009ab240	Wwise::Wrap_ResetSourceState	39	NOFILE; last note: cl1310 tail-calls wrapper instead of call+ret 0x14
+retry_010	00560b80	Obj_InitFromParent	40	PARTIAL 60% 00560b80_Obj_InitFromParent.cpp; last note: skipped (exact 40B/40B, prologue mov esi,ecx scheduling diff)
+retry_010	00b9c226	Format_SlashCounter	41	PARTIAL 34.1% 00b9c226_Format_SlashCounter.cpp; last note: skipped: dead xor esi,esi and edi/esi swap
+retry_010	00804220	Class_IsSlotActive	42	PARTIAL 77.3% 00804220_Class_IsSlotActive.cpp; last note: skipped: sum kept in edx vs eax
+retry_011	00986000	Wrap_ReleaseBySize	42	PARTIAL 69% 00986000_Wrap_ReleaseBySize.cpp; last note: skipped: v14 push hoisted above branch
+retry_011	009a8050	Wwise::Vec_ReleaseAllItems	42	NOFILE; last note: COMPILER 1310, cl 13.10 tail-duplicates epilogue (best 80.4%)
+retry_011	0067b740	ShadowrunMemory::vf01	43	PARTIAL 15.7% 0067b740_ShadowrunMemory_vf01.cpp; last note: skipped: top-tested unsigned loop with add eax,1
+retry_011	007577b0	Lookup_CopyPair78	43	PARTIAL 41.9% 007577b0_Lookup_CopyPair78.cpp; last note: skipped: by-value pair load order
+retry_011	008d0630	sr::Projectile::vf15	43	PARTIAL 53.5% 008d0630_sr_Projectile_vf15.cpp; last note: skipped: bitfield folded to and 0x6000
+retry_012	00b8d04e	Accessor_IsNearZero	43	PARTIAL 41.2% 00b8d04e_Accessor_IsNearZero.cpp; last note: skipped: fcomp mem vs fcompp
+retry_012	00b8a250	Obj_SetPairAndDirtyFlags	44	PARTIAL 27.3% 00b8a250_Obj_SetPairAndDirtyFlags.cpp; last note: skipped: immediate OR after float stores
+retry_012	00b98c5e	Resource_GetValueAfterZeroInit7F6	44	PARTIAL 34.1% 00b98c5e_Resource_GetValueAfterZeroInit7F6.cpp; last note: skipped: XUI caller helper
+retry_012	00bb2fe7	Obj_InitWithIdentityMatrix	44	PARTIAL 34.1% 00bb2fe7_Obj_InitWithIdentityMatrix.cpp; last note: skipped: register ABI out in eax, v in edi
+retry_012	0048f5c0	IO::Stream::ctor_dtor	45	PARTIAL 88.9% 0048f5c0_IO_Stream_ctor_dtor.cpp; last note: skipped: register load order for a, b, c
+retry_013	009c7ba0	Wwise::Ctor_ZeroFieldsAndRecord	46	NOFILE; last note: lea ecx hoisted before vtbl
+retry_013	00610042	PixelStorm::ColorFunction::vf0B	48	PARTIAL 4.7% 00610042_PixelStorm_ColorFunction_vf0B.cpp; last note: skipped
+retry_013	007645d0	sr::srGameTypeExtraction::vf51	48	PARTIAL 81.2% 007645d0_sr_srGameTypeExtraction_vf51.cpp; last note: skipped: local store vs vtable fetch order
+retry_013	00867510	Node_ProcessWithParent	48	PARTIAL 29.2% 00867510_Node_ProcessWithParent.cpp; last note: skipped: register/arg order diff
+retry_013	00b9b5f3	Obj_InitPairFromHandleVisit	48	PARTIAL 37.5% 00b9b5f3_Obj_InitPairFromHandleVisit.cpp; last note: skipped: helper register/stack split
+retry_014	0066cb10	Range_CheckWithinWindow	49	PARTIAL 44.3% 0066cb10_Range_CheckWithinWindow.cpp; last note: skipped
+retry_014	00b73dec	Obj_SetFieldWithReplace	49	PARTIAL 10.2% 00b73dec_Obj_SetFieldWithReplace.cpp; last note: skipped
+retry_014	00b7b7da	Class_QueryValueById	49	PARTIAL 40.8% 00b7b7da_Class_QueryValueById.cpp; last note: skipped: custom register-ABI callee (eax/ebx)
+retry_014	00b7b80b	Prop_WriteStringValue	49	PARTIAL 40.8% 00b7b80b_Prop_WriteStringValue.cpp; last note: skipped: custom register-ABI callee (eax/ebx)
+retry_014	00b7e5a6	Obj_ReleaseHandleAfterCall	49	PARTIAL 46.9% 00b7e5a6_Obj_ReleaseHandleAfterCall.cpp; last note: skipped: custom register-ABI callee (eax/ebx)
+retry_015	0047bc70	Obj_DtorFreeIfFlag	50	PARTIAL 36% 0047bc70_Obj_DtorFreeIfFlag.cpp; last note: skipped
+retry_015	004a8590	Anim::AnimAction::ctor_dtor	50	PARTIAL 16% 004a8590_Anim_AnimAction_ctor_dtor.cpp; last note: skipped
+retry_015	005f0440	Obj_CheckBlockedState	50	PARTIAL 52% 005f0440_Obj_CheckBlockedState.cpp; last note: skipped: xor eax,eax cmp [ecx],6 vs mov edx,[ecx] cmp edx,6
+retry_015	0065f090	Arr_GetBestEntryOrDefault	50	PARTIAL 52% 0065f090_Arr_GetBestEntryOrDefault.cpp; last note: skipped: out-param regalloc / cmp [ecx],0 hoist diff
+retry_015	00994080	Wwise::Class_GetFlagGatedValue	50	NOFILE; last note: COMPILER 1310, register allocation diff (dl vs push ebx/bl)
+retry_016	00505fe0	Mem_CopyRange12Backward_00505fe0	51	PARTIAL 15.4% 00505fe0_Mem_CopyRange12Backward_00505fe0.cpp; last note: skipped: x87 fld/fstp backward copy loop diff
+retry_016	007450c0	Wrap_GetPairSelectByFlag	51	PARTIAL 45.1% 007450c0_Wrap_GetPairSelectByFlag.cpp; last note: skipped: NRVO/flag stack slot & edx/eax regalloc diff
+retry_016	00745100	Class_ForwardByFlag	51	PARTIAL 45.1% 00745100_Class_ForwardByFlag.cpp; last note: skipped: twin of 007450c0
+retry_016	0075dc80	sr::srGameTypeRaceData::vf0E	51	PARTIAL 41.2% 0075dc80_sr_srGameTypeRaceData_vf0E.cpp; last note: skipped: add ecx,0x18 pointer fold diff
+retry_016	0099d9f0	Wwise::Find_PairStride12	51	NOFILE
+retry_017	00b75c57	FUN_00b75c57	51	PARTIAL 46.2% 00b75c57_FUN_00b75c57.cpp; last note: skipped: custom register-ABI callee (ecx/eax)
+retry_017	00b7e4ff	Xui_ApplyAndRelease	51	PARTIAL 47.1% 00b7e4ff_Xui_ApplyAndRelease.cpp; last note: skipped: custom register-ABI callee (eax/ebx)
+retry_017	00654370	Netlib::CMessageBasedQosProber::vf03	52	PARTIAL 84.6% 00654370_Netlib_CMessageBasedQosProber_vf03.cpp; last note: skipped: mov al,1 hoisted before field_74 store
+retry_017	009ba810	Wwise::Queue_DrainViaVirtual	52	NOFILE; last note: ecx vs eax reg alloc in vcall loop
+retry_017	007528a0	Vec_GetElemPtrChecked	53	PARTIAL 84.9% 007528a0_PtrVec_GetElemPtrChecked.cpp; last note: skipped: extra mov eax, edx copy at return tail
+retry_018	00846210	Array_CopyRecords16Reverse	53	PARTIAL 4.8% 00846210_Array_CopyRecords16Reverse.cpp; last note: skipped: reverse 16B copy loop diff
+retry_018	00b7676b	Obj_AssignWStrIfInRange	53	PARTIAL 35.8% 00b7676b_Obj_AssignWStrIfInRange.cpp; last note: skipped: custom register-ABI / WStr assign diff
+retry_018	00b85c1a	Xui_ReplaceCachedString	53	PARTIAL 29.6% 00b85c1a_Xui_ReplaceCachedString.cpp; last note: skipped: XUI cached string replace diff
+retry_018	00498930	w_InitializeCriticalSection	54	PARTIAL 70.4% 00498930_w_InitializeCriticalSection.cpp; last note: skipped: lea cs scheduling diff between 0x10..0x20 stores
+retry_018	004eebe0	Adept::NetworkWatchdogThread::vf01	54	PARTIAL 53.6% 004eebe0_Adept_NetworkWatchdogThread_vf01.cpp; last note: skipped: IAT edi preload and jmp join diff
+retry_019	005ce9d0	Bitfield_MergeLowNibble	55	PARTIAL 61.8% 005ce9d0_Bitfield_MergeLowNibble.cpp; last note: skipped: mov eax,ecx regalloc diff
+retry_019	005eff90	Flags_Match4Bits	55	PARTIAL 14.5% 005eff90_Flags_Match4Bits.cpp; last note: skipped: bit-match mask loop diff
+retry_019	0064f590	Timer_ComputeTimeout	55	PARTIAL 69.1% 0064f590_Timer_ComputeTimeout.cpp; last note: skipped: edi/esi register role swap
+retry_019	00661180	Array_InitTwoSlots	55	PARTIAL 25.5% 00661180_Array_InitTwoSlots.cpp; last note: skipped: SSE2 movq / loop counter jns diff
+retry_019	00689a20	Netlib_MonikerAtIndex	55	PARTIAL 10.9% 00689a20_Netlib_MonikerAtIndex.cpp; last note: skipped: Netlib moniker index diff
+retry_020	005f76e0	Flags_OrWithState	57	PARTIAL 63.2% 005f76e0_Flags_OrWithState.cpp; last note: skipped: bits regalloc diff
+retry_020	00671bd0	Math_ScaleInt64ToFloat	57	PARTIAL 5.3% 00671bd0_Math_ScaleInt64ToFloat.cpp; last note: skipped: x87 fnstcw/fldcw control word save/restore
+retry_020	00779340	Vec_SyncEndFromBegin	57	PARTIAL 42.4% 00779340_Vec_SyncEndFromBegin.cpp; last note: skipped: dead cmp edx,edx loop diff
+retry_020	0087c430	Obj_ResetListsFromSubstate	57	PARTIAL 91.2% 0087c430_Obj_ResetListsFromSubstate.cpp; last note: skipped: final call 4th arg eax vs ecx regalloc diff
+retry_020	00489170	w_InterlockedCompareExchange	58	PARTIAL 32.2% 00489170_w_InterlockedCompareExchange.cpp; last note: skipped: CAS loop prev/fnptr scheduling diff
+retry_021	007154b0	Array_IndexStride0x150	58	PARTIAL 10.3% 007154b0_Array_IndexStride0x150.cpp; last note: skipped: stride 0x150 index diff
+retry_021	00787a30	Net_CreateConnectionIdentifier	58	PARTIAL 1.7% 00787a30_Net_CreateConnectionIdentifier.cpp; last note: skipped: Net_CreateConnectionIdentifier
+retry_021	009154f0	Array_GetElementStride44	58	PARTIAL 12.1% 009154f0_Array_GetElementStride44.cpp; last note: skipped
+retry_021	00aa0be0	Havok::Config_SetUserData	58	NOFILE; last note: skipped LTCG custom reg ABI
+retry_021	009c4d80	Wwise_FUN_009c4d80	61	PARTIAL 96.7% 009c4d80_Wwise_FUN_009c4d80.cpp; last note: skipped, existing 96.7% partial (a1/a2 regalloc swap)
+retry_022	00455410	Array_FindPairIndex	62	PARTIAL 17.7% 00455410_Array_FindPairIndex.cpp; last note: skipped
+retry_022	009b7d40	Wwise::Node_VisitChainEnsureSubobject	62	NOFILE; last note: ebx/ebp/edi reg order on 3 hoisted args
+retry_022	00b80bab	Xui_ResetSceneState	62	PARTIAL 40.3% 00b80bab_Xui_ResetSceneState.cpp; last note: skipped
+retry_022	006865c0	Mem_CopyBackwardRecords58_006865c0	63	PARTIAL 10.8% 006865c0_Mem_CopyBackwardRecords58.cpp; last note: skipped
+retry_022	00689020	Vec_CopyRecords58Bytes	63	PARTIAL 7.7% 00689020_Vec_CopyRecords58Bytes.cpp; last note: skipped
+retry_023	00b7b58f	Prop_ReadStringTag4	63	PARTIAL 38.1% 00b7b58f_Prop_ReadStringTag4.cpp; last note: skipped (buffer addr kept in esi, extra push ebx slot)
+retry_023	004390a0	Settings_ReadOptionalValue	64	PARTIAL 45.3% 004390a0_Settings_ReadOptionalValue.cpp; last note: skipped (original loads stack args inside each branch)
+retry_023	00456360	PtrList_FindPairIndex	65	PARTIAL 12.3% 00456360_PtrList_FindPairIndex.cpp; last note: skipped
+retry_023	009b4cc0	Wwise::Broadcast_NotifySubscribers	66	NOFILE
+retry_023	009a3290	Wwise::Table_FindEntryByKeyPair	67	NOFILE; last note: skipped, prologue/LEA vs ADD regalloc diff on 2-key hash lookup
+retry_024	009a33f0	Wwise::Hash_FindPairEntry	67	NOFILE; last note: skipped, identical 2-key hash lookup pattern as 009a3290
+retry_024	009bbc20	Wwise::Snapshot_CopyAndCacheHandles	74	NOFILE; last note: skip: prologue mov eax,ecx before rep movsd
+retry_024	009c6480	Wwise::Obj_InitWithVtables	75	NOFILE; last note: partial Base2 vtbl/m_id order swap
+retry_024	009accc0	Wwise::Obj_CreateWithAlloc	77	NOFILE; last note: partial return block swap
+retry_024	009c9600	Wwise::List_RemoveNode	77	NOFILE; last note: partial loop/dec scheduling
+retry_025	009b4d10	Wwise::Dispatch_NotifyActive	78	NOFILE; last note: skipped (register allocation / stack spill diff)
+retry_025	009a1bb0	Wwise::Vector12_EraseByValue	79	NOFILE; last note: COMPILER 1310, duplicated epilogue / loop exit diff
+retry_025	009a1c00	Wwise::AKPool_DrainFreeList8	79	NOFILE; last note: COMPILER 1310, loop tail vs top reload diff
+retry_025	009ac9f0	Wwise::List_DispatchActiveVirtual34	79	NOFILE; last note: COMPILER 1310, ebx/ebp param regalloc diff
+retry_025	009c0340	Wwise::Buffer_ResetAndFree2	79	NOFILE; last note: COMPILER 1310, store order before m_pBuf cmp diff
+retry_026	009c0d10	Wwise::Vec24_EraseByKey	79	NOFILE; last note: COMPILER 1310, duplicated epilogue / loop exit diff
+retry_026	009c5360	Wwise::Pool_ReleaseNodesToFree	79	NOFILE; last note: skipped (loop/branch layout diff)
+retry_026	009928f0	Wwise::Ring_NextEntry	80	NOFILE; last note: skipped (register allocation diff)
+retry_026	009e3590	Wwise_FUN_009e3590	81	NOFILE; last note: blocked: LTCG custom regcall (eax/edx/esi + stack)
+retry_026	009f7f80	Wwise_FUN_009f7f80	81	NOFILE; last note: blocked: LTCG custom regcall (eax/edx/esi + stack)
+retry_027	00a06f70	Wwise_FUN_00a06f70	81	NOFILE; last note: skipped (custom-cc prefetchnta helper)
+retry_027	0098f490	Wwise::Pool_ReleaseFreeList	82	NOFILE; last note: skipped (AkList2::RemoveAll loop layout)
+retry_027	00994490	Wwise::Pool_DrainAndFreeNodes_00994490	82	NOFILE; last note: skipped (AkList2::RemoveAll loop layout)
+retry_027	009b4920	Wwise::Pool_ReleaseAll	82	NOFILE; last note: COMPILER 1310, AkList2::RemoveAll branch order 62.2% skipped
+retry_027	009b5000	Wwise::Pool_FreeListReset	82	NOFILE; last note: COMPILER 1310, AkList2::RemoveAll branch order 62.2% skipped
+retry_028	009c9ad0	Wwise::Pool_DrainFreeList12	82	NOFILE; last note: COMPILER 1310, AkList2::RemoveAll branch order 62.2% skipped
+retry_028	0098ca80	Wwise::HashTable_FindAndRef	85	NOFILE; last note: COMPILER 1310, redundant null check after loop diff
+retry_028	0098cae0	Wwise::HashTable_FindAndRef	85	NOFILE; last note: COMPILER 1310, redundant null check after loop diff
+retry_028	009d9230	Wwise::Audio_SumPendingBytes	86	NOFILE; last note: custom register ABI (eax, edi), skipped
+retry_028	00994c00	Wwise::Pool_ReleaseNode	87	NOFILE; last note: COMPILER 1310, AkList2::RemoveItem branch order 64.4% skipped
+retry_029	0099cca0	Wwise::Pool_ReleaseNode_0099cca0	87	NOFILE; last note: COMPILER 1310, AkList2::RemoveItem branch order 64.4% skipped
+retry_029	009a0a70	Wwise_FUN_009a0a70	87	NOFILE; last note: COMPILER 1310, AkList2::RemoveItem branch order 64.4% skipped
+retry_029	009a19e0	Wwise::Hash_LookupIdAndCall	87	NOFILE; last note: COMPILER 1310, redundant null check diff
+retry_029	009a3d40	Wwise::Pool_AllocRecord0x14	87	NOFILE; last note: COMPILER 1310, branch layout / tail diff
+retry_029	009a7fb0	Wwise::Registry_RemoveById	87	NOFILE; last note: COMPILER 1310, hoist cur->next before prev check diff
+retry_030	009ac190	Wwise::Pool_ReleaseNode	87	NOFILE; last note: COMPILER 1310, pool range branch order diff
+retry_030	009ad210	Wwise::Table_RemoveEntryByKey	87	NOFILE; last note: COMPILER 1310, loop epilogue / regalloc diff
+retry_030	009b22d0	Wwise::Entry_RemoveById	87	NOFILE; last note: COMPILER 1310, loop epilogue / regalloc diff
+retry_030	0098e730	Wwise::Thread_MonitorLoop	89	NOFILE; last note: COMPILER 1310, WaitForMultipleObjects regalloc diff
+retry_030	0098e7f0	Wwise::Ipc_PostIntMessage	89	NOFILE; last note: COMPILER 1310, stack msgbuf layout diff
+retry_031	00992850	Wwise::Buffer_AdvanceAllocPointer	89	NOFILE; last note: COMPILER 1310, CS/branch layout diff
+retry_031	00994430	Wwise::Pool_Alloc1C	89	NOFILE; last note: COMPILER 1310, Grow/end reload diff
+retry_031	009bab70	Wwise::Pool_Alloc28	89	NOFILE; last note: COMPILER 1310, Grow/end reload diff
+retry_031	009d2f00	Wwise::Msg_HandleTypeWithCleanup	89	NOFILE; last note: COMPILER 1310, ebp/edi swap 32.6% skipped
+retry_031	00997350	Wwise::Pool_ReleaseNode	90	NOFILE; last note: COMPILER 1310, AkList2::RemoveItem branch order skipped
+retry_032	009aca40	Wwise::ForEach_CallChildren	91	NOFILE; last note: regalloc spill quirk, skipped
+retry_032	009ccc10	Wwise::Sound_FreeBufferOrDispatchIndex	91	NOFILE; last note: COMPILER 1310, early return/regalloc diff
+retry_032	0051d9e0	Adept::GameTypeRounds::vf2A	92	PARTIAL 44.6% 0051d9e0_Adept_GameTypeRounds_vf2A.cpp; last note: skipped: jump table vs byte table diff
+retry_032	0098c0b0	Wwise_FUN_0098c0b0	92	NOFILE; last note: COMPILER 1310, pool range branch order diff
+retry_032	00995390	Wwise_FUN_00995390	92	NOFILE; last note: COMPILER 1310, pool range branch order diff
+retry_033	009a1980	Wwise::HashTable_FindAndProcess	92	NOFILE; last note: COMPILER 1310, redundant null check diff
+retry_033	009a1b50	Wwise::Map_FindOrInsertTriple	92	NOFILE; last note: COMPILER 1310, loop/epilogue layout diff
+retry_033	009a6eb0	Wwise::CriticalPool_Dtor	92	NOFILE; last note: COMPILER 1310, deleting dtor target mismatch
+retry_033	009ac350	Wwise::Stat_ComputeWithRand	93	NOFILE; last note: COMPILER 1310, reg alloc/clamp 65.6% skipped
+retry_033	0099b9a0	Wwise::Lookup_NotifyMatchingEntries	95	NOFILE; last note: COMPILER 1310, ebx/ebp arg swap diff
+retry_034	0099da30	Wwise::Map_FindOrInsertTriple	95	NOFILE; last note: COMPILER 1310, loop/regalloc diff
+retry_034	009bbe10	Wwise::Audio_DispatchSlotCall	95	NOFILE; last note: COMPILER 1310, duplicate ret epilogue diff
+retry_034	009c2eb0	Wwise::Rand_CallVfA0WithOffset	95	NOFILE; last note: COMPILER 1310, edi/ebx load swap on m_min/m_base
+retry_034	009c2f80	Wwise::Rand_CallVfA0WithOffsetB	95	NOFILE; last note: COMPILER 1310, edi/ebx load swap on m_min/m_base
+retry_034	009c34a0	Wwise::Rand_CallVf98WithOffset	95	NOFILE; last note: COMPILER 1310, edi/ebx load swap on m_min/m_base
+retry_035	009c3570	Wwise::Obj_ScheduleWithRandomJitter	95	NOFILE; last note: COMPILER 1310, edi/ebx load swap on m_min/m_base
+retry_035	009c39c0	Wwise::Obj_SetRandomizedValue	95	NOFILE; last note: COMPILER 1310, edi/ebx load swap on m_min/m_base
+retry_035	009a4c40	Wwise::List_RemoveMatchingToFree	97	NOFILE; last note: skipped; prologue push placement differs
+retry_035	009b53b0	Wwise::Sound_CreateAndRegisterInstance	97	NOFILE; last note: skipped; allocation/ctor register scheduling differs
+retry_035	009c41f0	Wwise::Rand_CallVfA4WithOffset	97	NOFILE; last note: skipped; rand offset float scheduling differs
+retry_036	009c42d0	Wwise::Rand_CallVfA8WithOffset	97	NOFILE; last note: skipped; rand offset float scheduling differs
+retry_036	009cb6e0	Wwise::Table_DispatchById	97	NOFILE; last note: skipped; map Exists loop structure differs
+retry_036	00990710	Wwise::Timer_ExpireListNodes	98	NOFILE; last note: COMPILER 1310, loop/prev unlink layout diff
+retry_036	009c4260	Wwise::Rand_CallVfA4WithOffsetB	100	NOFILE; last note: COMPILER 1310, edi/ebx load swap on m_min/m_base
+retry_036	009c4340	Wwise::Timer_SendWithJitter	100	NOFILE; last note: COMPILER 1310, edi/ebx load swap on m_min/m_base
+retry_037	009dd200	Wwise::Obj_DecrementCounterReset	100	NOFILE; last note: COMPILER 1310, 64-bit add/tail jump merge diff
+retry_037	0099f210	Wwise::Registry_AddObject	101	NOFILE; last note: COMPILER 1310, vector size check/regalloc diff
+retry_037	009a0340	Wwise::Counter_FindAndIncrement	101	NOFILE; last note: COMPILER 1310, find/sete/dec mask diff
+retry_037	009cb670	Wwise::Table_LookupAndInsertStatus	101	NOFILE; last note: skipped; AkKeyArray Exists block order differs
+retry_037	009a1570	Wwise::List_RemoveNodeOut	102	NOFILE; last note: partial (cl 13.10 sret regalloc diff)
+retry_038	009a3360	Wwise::AK_RemoveAndFreeNode	102	NOFILE; last note: partial (cl 13.10 sret regalloc diff)
+retry_038	009a34c0	Wwise::Node_UnlinkAndFree	102	NOFILE; last note: partial (cl 13.10 sret regalloc diff)
+retry_038	009d9290	Wwise::Stats_ComputeMaxRunning	104	NOFILE; last note: custom calling conv (eax index), deferred
+retry_038	009dad30	Wwise::Thread_WaitForEventsLoop	104	NOFILE; last note: partial (switch branch layout diff)
+retry_038	00aa55f0	Havok_FUN_00aa55f0	104	NOFILE; last note: partial 37.5% Havok LTCG custom edi arg
+retry_039	0098ba90	AK::SoundEngine::LoadBank	105	NOFILE; last note: partial (105B exact, BankCmd field order)
+retry_039	009926b0	Wwise::RingBuf_TryReserve	105	NOFILE; last note: partial (volatile m_pWrite jumped 26.7->60.0)
+retry_039	009b52c0	Wwise::Obj_ConstructDefaults	107	NOFILE; last note: skipped; vtable store scheduling between zero blocks differs
+retry_039	009bdcb0	Wwise::Timer_GetCachedValue	107	NOFILE; last note: skipped; stack zeroing immediate vs xor reg differs
+retry_039	009c0f60	Wwise::Obj_SetActiveSlotsAndAttach	107	NOFILE; last note: skipped; dual loop induction variable differs
+retry_040	0098b9a0	Wwise::Wrap_QueueRemoveById	108	NOFILE; last note: SKIP: build 32-byte Msg and enqueue
+retry_040	00992080	Wwise::Audio_ForEachMatching5011	108	NOFILE; last note: SKIP: iterate AkList and release matching 0x5011 items
+retry_040	009b2b70	Wwise::Factory_CreateAcObjectInsert	108	NOFILE; last note: SKIP: allocate 0xac Derived, init, AddToIndex
+retry_040	009d9bc0	Wwise::Dispatch_ByTypeIndex	108	NOFILE; last note: skipped; bounds/null return block order differs
+retry_040	0098bb00	AK::SoundEngine::LoadBank	109	NOFILE; last note: skipped; struct copy field store scheduling differs
+retry_041	009cb600	Wwise::Audio_RegisterKeyIfAbsent	109	NOFILE; last note: skipped: block placement diff (55.0% NOFILE)
+retry_041	0099c270	Wwise::Wwise_Free	111	NOFILE; last note: skipped: 2-byte loop-align nop diff (33.6% NOFILE)
+retry_041	009ba130	Wwise::Msg_RouteWhitelistedIds	111	NOFILE; last note: truncated jump table in disasm, deferred
+retry_041	009cb750	Wwise::Callback_LookupAndInvoke	111	NOFILE; last note: partial (cl 13.10 linear Find diff)
+retry_041	0099d890	Wwise::Pool_FindOrAllocSlot	112	NOFILE; last note: partial (cl 13.10 Find loop diff)
+retry_042	009aa2e0	Wwise::AkObj_Dtor	112	NOFILE; last note: partial (118B vs 112B dtor)
+retry_042	009b3190	Wwise::Event_PostCode66AndDispatch	112	NOFILE; last note: partial (112B exact, single ecx/eax reg swap)
+retry_042	009a3440	Wwise::Hash_GetOrInsertPairKey	115	NOFILE; last note: partial (115B exact, k1/k2 load order)
+retry_042	009b0b00	Wwise::Pool_FindOrAllocByKey	115	NOFILE; last note: partial (cl 13.10 Pool_FindOrAllocByKey)
+retry_042	009c2db0	Wwise::Timer_ScheduleWithJitter	115	NOFILE; last note: partial (jitter rand fmul order)
+retry_043	009c33a0	Wwise::Obj_SetRandomizedValue	115	NOFILE; last note: partial (jitter rand fmul order)
+retry_043	009c3d80	Wwise::Rand_CallVf8cWithJitter	115	NOFILE; last note: partial (jitter rand fmul order)
+retry_043	009d0520	Wwise::Decoder_SetupCallbacks	115	NOFILE; last note: partial (113B vs 115B decoder switch)
+retry_043	0098edf0	Wwise::Event_QueueAndSignal	117	NOFILE; last note: partial (Msg field write order)
+retry_043	0098ee70	Wwise::Msg_PostEventToQueue	117	NOFILE; last note: partial (Msg field write order)
+retry_044	00995ee0	Wwise::Thread_ShutdownSignal	117	NOFILE; last note: partial (g_hThread branch layout)
+retry_044	009bf7b0	Wwise::Stream_AdvanceCursorWrap	117	NOFILE; last note: partial (bitfield cursor wrap)
+retry_044	00a06440	Wwise_FUN_00a06440	120	NOFILE; last note: same template as 009e0df0 (fistp dword dead end; prior dead end in unlisted_7935)
+retry_044	00a06ef0	Wwise_FUN_00a06ef0	120	NOFILE; last note: same template as 009e0df0 (fistp dword dead end; prior dead end in unlisted_7935)
+retry_044	00a11240	Wwise_FUN_00a11240	120	NOFILE; last note: same template as 009e0df0 (fistp dword dead end; prior dead end in unlisted_7935)
+retry_045	009b4f80	Wwise::Pool_RemoveNodeByKey	121	NOFILE; last note: skipped: AkList2::Remove Free vs FreeList branch order (71.9% NOFILE)
+retry_045	009c79d0	Wwise::Math_Log10Fast	121	NOFILE; last note: skipped: x87 bit-hack float scheduling (15.7% NOFILE)
+retry_045	009c9400	Wwise::Scene_FindOwnerOfTarget	121	NOFILE; last note: skipped: 1-byte loop-align nop diff (55.7% NOFILE)
+retry_045	009c9fe0	Wwise::Mem_FreeAkPoolB	121	NOFILE; last note: skipped: known AkList2::Remove Free vs FreeList branch order
+retry_045	009dbc40	Wwise::Obj_InitTwoCritSections	121	NOFILE; last note: skipped: MI ctor scheduling diff (75.2% NOFILE)
+retry_046	009e2c10	Wwise::Curve_BuildPowTable	121	NOFILE; last note: skipped: x87 fdivr vs SSE divss codegen (24.0% NOFILE)
+retry_046	009e30e0	Wwise::Class_BuildPowerCurveTable	121	NOFILE; last note: skipped: x87 fdivr vs SSE divss codegen (24.8% NOFILE)
+retry_046	009afb50	Wwise::Wrap_CallVf148	123	NOFILE; last note: stack AkBuf + Vf148 call + cleanup; partial frame size 117B vs 123B
+retry_046	009d3a10	Wwise::Audio_SetClampedPowScale	123	NOFILE; last note: SSE clamp + pow10; not attempted this pass
+retry_046	009dc9f0	Wwise::Obj_InitCriticalSections	123	NOFILE; last note: ObjInitCS ctor exact 123B; only m_f1c/m_f74 (-1) hoisted above m_f90/94/98
+retry_047	009a0c40	Wwise::Hash_ForEachCall	124	NOFILE; last note: hash map iterator over 0x1f buckets; partial
+retry_047	009a8250	Wwise_FUN_009a8250	124	NOFILE; last note: RefObj Release with nested Enter/LeaveCriticalSection; partial
+retry_047	0041acd0	FUN_0041acd0	125	NOFILE; SISTER 00426d00 68% matched/00426d00_CCredits_ctor_dtor.cpp; last note: partial COM factory ctor field scheduling
+retry_047	009c3060	Wwise_FUN_009c3060	126	NOFILE; last note: 1-insn add ecx,eax vs add ecx,ebx scheduling diff
+retry_047	009c3650	Wwise_FUN_009c3650	126	NOFILE; last note: clone of 009c3060 (vslot 0x94); same 1-insn scheduling diff
+retry_048	009c3b70	Wwise_FUN_009c3b70	126	NOFILE; last note: clone of 009c3060 (vslot 0x84); same 1-insn scheduling diff
+retry_048	009c4030	Wwise_FUN_009c4030	126	NOFILE; last note: clone of 009c3060 (vslot 0x8c); same 1-insn scheduling diff
+retry_048	009c7950	Wwise::Audio_DbToLinear	126	NOFILE; last note: skipped after 2 attempts (fistp/stack layout)
+retry_048	009cfc20	Wwise::Filter_ProcessHalfBlock	126	NOFILE; last note: skipped after 2 attempts (0.7071f fmul/stack layout)
+retry_048	00bc25c0	FUN_00bc25c0	126	NOFILE; last note: partial SSE2 curve eval
+retry_049	0098ba10	AK::SoundEngine::LoadBank	127	NOFILE; last note: 1-insn epilogue merge diff (jne 0x79 vs 0x6e)
+retry_049	00a3c120	Havok_FUN_00a3c120	127	NOFILE; last note: skip Havok LTCG custom esi/edi calling conv
+retry_049	00a40860	Havok_FUN_00a40860	127	NOFILE; last note: skip Havok LTCG custom esi/edi calling conv
+retry_049	00b64ca0	Havok_FUN_00b64ca0	127	NOFILE; SISTER 00b64480 68% matched/00b64480_Struct_CopyFromSource.cpp; last note: partial Havok copy-assign fld/mov interleave
+retry_049	00bc8a80	FUN_00bc8a80	127	NOFILE; last note: partial SSE2 addsd reg order
+retry_050	00818070	FUN_00818070	128	NOFILE; SISTER 00599fe0 74% matched/00599fe0_gaia_State_nullUpper_ctor_dtor.cpp; last note: skipped partial match
+retry_050	008b9f90	FUN_008b9f90	128	NOFILE; last note: skipped partial match
+retry_050	009e3270	Wwise::Math_AverageFloatQuads	128	NOFILE; last note: skipped (SSE xmm ping-pong scheduling)
+retry_051	009b09e0	Wwise::Entries_UpsertById	130	NOFILE; last note: Entries_UpsertById 123B vs 130B; inline Find matched, Insert return uses neg/sbb/add inste
+retry_051	009c0d80	Wwise::Registry_CreateEntry	130	NOFILE; last note: Registry_CreateEntry exact 130B; only Entry vtable store placed after m_f10..m_f28 zeroing
+retry_051	009c1b30	Wwise::Stream_ReadHeaderAndDispatch	130	NOFILE; last note: Stream_ReadHeaderAndDispatch exact 130B; only vtable load hoisted above m_flags store
+retry_052	009e31e0	Wwise::Vec_AddScaledArray	130	NOFILE; last note: SSE aligned vec add-scaled loop; not attempted this pass
+retry_052	0098dd50	Wwise::Audio_EnumerateStreams	131	NOFILE; last note: Audio_EnumerateStreams; not attempted this pass
+retry_052	0099e4c0	Wwise::Pool_RemoveNodesByValue	131	NOFILE; last note: Pool_RemoveNodesByValue; loop variant partial
+retry_053	009a8c20	Wwise::Class_CtorWithRefcount	131	NOFILE; last note: Class_CtorWithRefcount; partial
+retry_053	009b5720	Wwise_FUN_009b5720	131	NOFILE; last note: Wwise_FUN_009b5720; not attempted this pass
+retry_053	0098bb70	AK::SoundEngine::UnloadBank	133	NOFILE; last note: AK::SoundEngine::UnloadBank 133B exact; m_f10=eResult scheduling before jne
+retry_054	009b0a70	Wwise::Refs_AcquireById	134	NOFILE; last note: skipped (64.9% branch layout)
+retry_054	0098eb80	Wwise::Msg_PostEventSeven	135	NOFILE; last note: skipped (73.3% store scheduling)
+retry_054	0098eca0	Wwise::Queue_PostEventMessage	135	NOFILE; last note: skipped (73.3% store scheduling)
+retry_055	009b0950	Wwise_FUN_009b0950	137	NOFILE; last note: neg/sbb/add vs branchy Set return + zero-init order
+retry_055	009d21a0	Wwise::RingBuf_ComputeAvailable	137	NOFILE; last note: pure ecx<->edx register swap (137/137 bytes)
+retry_055	0098be50	Wwise::Audio_EnsureInitState	138	NOFILE; last note: placement new jump-threading diff
+retry_056	009b0710	Wwise_FUN_009b0710	138	NOFILE; last note: skipped (Val16 struct pass regalloc/return shape)
+retry_056	009b07a0	Wwise_FUN_009b07a0	138	NOFILE; last note: skipped (Val16 struct pass regalloc/return shape)
+retry_056	009cf6b0	Wwise::Mix_AccumulateWeightedVectors	139	NOFILE; last note: Wwise::Mix_AccumulateWeightedVectors SSE+x87 mixed
+retry_057	009a6c90	Wwise::Hash_ForEachCallVirtual	140	NOFILE; last note: Wwise::Hash_ForEachCallVirtual iterator dummy stack copy
+retry_057	009b45c0	Wwise::AkBus_UpdateVolumesAndChildren	140	NOFILE; last note: Wwise::AkBus_UpdateVolumesAndChildren 142B vs 140B (loop reg alloc)
+retry_057	009b4a00	Wwise::Mgr_CreateAndInitById	140	NOFILE; last note: Wwise::Mgr_CreateAndInitById Insert ptr return + ebp=2 branch
+retry_058	009b5ad0	Wwise::Dtor_ClearListAndFreeBuffer	140	NOFILE; last note: Wwise::Dtor_ClearListAndFreeBuffer 140B exact (m_pBegin vs vt store order)
+retry_058	009b8d40	Wwise_FUN_009b8d40	140	NOFILE; last note: Wwise_FUN_009b8d40 ret 0xc loop end hoisted
+retry_058	009a5690	Wwise::Audio_ApplyParamToListeners	145	NOFILE; last note: skipped (register allocation around AutoLock)
+retry_059	009e3640	Wwise::Bitmask_ComputeRunsA	145	NOFILE; last note: skipped (prefetch loop base pointer/regalloc)
+retry_059	009dc3e0	Wwise::Audio_ReleaseEventHandle	146	NOFILE; last note: 4-byte null-check before scalar deleting dtor omitted by cl
+retry_059	00993340	Wwise::Stream_GetBufferPointer	147	NOFILE; last note: in_uSize hoisted before branch
+retry_060	009908a0	Wwise::Thread_SubmitRequest	152	NOFILE; last note: Wwise::Thread_SubmitRequest 152B exact (push edi / lea esp+3c)
+retry_060	009ab490	Wwise_FUN_009ab490	152	NOFILE; last note: Wwise_FUN_009ab490 bool flag + HandleCmd2 arg width
+retry_060	009d2070	Wwise::Audio_ProcessSampleBlocks	152	NOFILE; last note: Wwise::Audio_ProcessSampleBlocks custom call 9d1fc0
+retry_061	009d8e70	Wwise::Pool_FindFreeRun	152	NOFILE; last note: Wwise::Pool_FindFreeRun custom ebx calling convention
+retry_061	009e32f0	Wwise::Vec4_SumSevenScaled	152	NOFILE; last note: SSE register allocation / extra movaps
+retry_061	00990940	Wwise::Audio_UpdateAndPostEvent	153	NOFILE; last note: register scheduling around m_sub38.Update
+retry_062	009c9830	Wwise::List_DestroyAllNodes	153	NOFILE; last note: cl drops null check before delete pOwner
+retry_062	009bac70	Wwise::Table_FindOrAppendEntry16	154	NOFILE; last note: Wwise::Table_FindOrAppendEntry16
+retry_062	009d1a60	Wwise::Audio_InitFormatDescriptor	154	NOFILE; last note: Wwise::Audio_InitFormatDescriptor custom eax/cx calling convention
+retry_063	009da950	Wwise::Callback_RunAndNotify	155	NOFILE; last note: Wwise::Callback_RunAndNotify
+retry_063	00a06b40	Wwise::Obj_ResetDerivedFields	155	NOFILE; last note: Wwise::Obj_ResetDerivedFields
+retry_063	0098c6a0	AK::SoundEngine::PostMsgMonitor	156	NOFILE; last note: AK::SoundEngine::PostMsgMonitor
+retry_064	009a39c0	Wwise::Unk_LockedRegister	156	NOFILE; last note: skipped: MonitorPost arg scheduling diff (87.8%)
+retry_064	0098e850	Wwise::Event_AllocQueueAndSignal	157	NOFILE; last note: skipped: regalloc/scheduling diff (66.7%)
+retry_064	009c0c20	Wwise::Obj_TryAttachTargetEntry	158	NOFILE; last note: skipped: pure esi/edi regalloc swap (84.2%)
+retry_065	009c24e0	Wwise::Net_QueryAndRemoveMatching	158	NOFILE; last note: 158B exact, reg swap ebx/edi/ebp
+retry_065	0098e8f0	Wwise::Event_PostWideString	159	NOFILE; last note: wcslen+MsgBuf+SetEvent partial
+retry_065	00994780	Wwise::Factory_RegisterAndInit	159	NOFILE; last note: Factory_RegisterAndInit partial
+retry_066	00992350	Wwise_FUN_00992350	160	NOFILE; last note: 160B exact, 2 unmasked call rel32s
+retry_066	0099bec0	Wwise::MemoryMgr_FreeWrapper	160	NOFILE; last note: list remove+pool free partial
+retry_066	009aa900	Wwise::Audio_ReleaseAndFree	160	NOFILE; last note: CAkAutoLock+release partial
+retry_067	009ac850	Wwise::Obj_DispatchChildEvents	160	NOFILE; last note: Obj_DispatchChildEvents partial
+retry_067	009d9cf0	Wwise::StreamMgr_GetOrCreate	162	NOFILE; last note: 162B exact, unmasked call rel32s
+retry_067	009c3860	Wwise::Rand_CallVf84WithJitter	163	NOFILE; last note: fmul/fimul order diff
+retry_068	009d8c20	Wwise::Chunk_ParseHeader	163	NOFILE; last note: Chunk_ParseHeader partial
+retry_068	009e3780	Wwise_FUN_009e3780	163	NOFILE; last note: prefetchnta clone partial
+retry_068	009b3e40	Wwise::Audio_SetNodeVolumeById	167	NOFILE; last note: 0x1c stack union/struct frame layout
+retry_069	009c3910	Wwise::Obj_RandomOffsetCall	168	NOFILE; last note: register load order swap on m_30/m_34 and m_40/m_44
+retry_069	009d3830	Wwise::Dispatch_SelectHandler	168	NOFILE; last note: skipped: bitfield packing/regalloc diff (32.1%)
+retry_069	009bd8c0	Wwise::Player_StopVoiceSynchronized	169	NOFILE; last note: Player_StopVoiceSynchronized partial
+retry_070	009bf700	Wwise::Buffer_InitFromPool	169	NOFILE; last note: Buffer_InitFromPool partial
+retry_070	009c11d0	Wwise::Curve_BuildSampleTable	169	NOFILE; last note: 169B exact, 1 unmasked call rel32
+retry_070	009e0e70	Wwise::Audio_DbToLinear	169	NOFILE; last note: SSE curve interpolation dead end
+retry_071	009e0f20	Wwise::Audio_DbToLinear	169	NOFILE; last note: SSE curve interpolation dead end
+retry_071	009f68c0	Wwise::Audio_DbToLinearCurve	169	NOFILE; last note: SSE curve interpolation dead end
+retry_071	00999980	Wwise::Pool_DestroyRefItems	172	NOFILE; last note: 172B exact, esi/edi swap
+retry_072	0099a010	Wwise::AK_GrowPool	172	NOFILE; last note: 172B exact, 2 unmasked call rel32s
+retry_072	009d6300	Wwise::Class_SetPlaybackMode	172	NOFILE; last note: Class_SetPlaybackMode partial
+retry_072	009d8fb0	Wwise::Pool_InitCriticalEntries	172	NOFILE; last note: Pool_InitCriticalEntries partial
+retry_073	009d9f00	Wwise::Sound_CreateCodecObject	172	NOFILE; last note: placement new Codec1/2 partial
+retry_073	009922a0	Wwise::MemoryMgr_FreeBlockAndUnlink	174	NOFILE; last note: skipped regalloc swap (80.5%)
+retry_073	009a3e50	Wwise::Pool_InitBlocks	174	NOFILE; last note: skipped placement new null-check diff (33.3%)
+retry_074	00b545b0	Havok_FUN_00b545b0	174	NOFILE; last note: partial Havok refcount loop
+retry_074	00568da0	FUN_00568da0	175	NOFILE; last note: skip x87 unsigned-to-float scaling
+retry_074	009aff20	Wwise::AK_InitBlockPoolB	175	NOFILE; last note: skipped placement new null-check diff (40.0%)
+retry_075	009cffe0	Wwise::Filter_ApplySummedOffsets	175	NOFILE; last note: stack frame 0x2c vs 0x3c
+retry_075	009d2630	Wwise::Class_CreateTimedObject	175	NOFILE; last note: create timed object
+retry_075	009d3a90	Wwise_FUN_009d3a90	176	NOFILE; last note: SSE xorps/movss
+retry_076	009921e0	Wwise::Audio_FindMatchingEntries	177	NOFILE; last note: 178B vs 177B ebx/edi swap
+retry_076	009b2800	Wwise::Net_ReadCountedArray	177	NOFILE; last note: net read counted array
+retry_076	009c08c0	Wwise::Audio_DestroyEntryTable	180	NOFILE; last note: dual induction variable esi=ebp+8 in entry loop
+retry_077	009ddbe0	Wwise_FUN_009ddbe0	180	NOFILE; last note: epilogue block ordering on pStream==0 vs success
+retry_077	009dd780	Wwise::List_CollectActiveCount	181	NOFILE; last note: register allocation in critical section loop
+retry_077	009b6080	Wwise_FUN_009b6080	182	NOFILE; last note: skipped 4-insn arg load scheduling diff (96.7%)
+retry_078	009b6140	Wwise_FUN_009b6140	182	NOFILE; last note: skipped clone of 009b6080 (96.7%)
+retry_078	009a7430	Wwise::MemStats_CaptureAndSignal	183	NOFILE; last note: dllimport SetEvent + cached g_pMonitor
+retry_078	009d9090	AK::MemoryMgr::Malloc	185	NOFILE; last note: pure callee-saved reg rotation (ebx/esi/edi)
+retry_079	009ac040	Wwise::Class_ComputeStepIndex	186	NOFILE; last note: bitfield test+branch layout mismatch
+retry_079	009b5cf0	Wwise_FUN_009b5cf0	189	NOFILE; last note: single reg diff ecx vs eax
+retry_079	009b8590	Wwise::Obj_UpdatePairOffsetA	191	NOFILE; last note: pair offset A float update
+retry_080	009d9400	AK::MemoryMgr::GetPoolStats	191	NOFILE; last note: GetPoolStats CS + internal calls
+retry_080	009ab3d0	Wwise_FUN_009ab3d0	192	NOFILE; last note: switch 4-case command handler
+retry_080	009baa70	Wwise_FUN_009baa70	192	NOFILE; last note: vector erase 28B elems
+retry_081	009bf940	Wwise::Cursor_EvaluateAndSetTriple	192	NOFILE; last note: 192B exact, 2B jp/jnp & jne/je diff
+retry_081	0098ea50	Wwise::Event_PostMessageWithPayload	196	NOFILE; last note: event post message with payload
+retry_081	00991060	Wwise::Set_ContainsAndNotify	196	NOFILE; last note: set contains and notify
+retry_082	009946b0	Wwise::Audio_ResetPool	197	NOFILE; last note: audio reset pool
+retry_082	009da3a0	Wwise::Async_WaitAndComplete	197	NOFILE; last note: async wait and complete
+retry_082	009da5e0	Wwise_FUN_009da5e0	197	PARTIAL 30.5% 009da5e0_Wwise_FUN_009da5e0.cpp; last note: skipped push edi shrink-wrap diff (93.9%)
+retry_083	00995500	Wwise::Pool_InitFreeList	200	NOFILE; last note: skipped placement new null-check clone
+retry_083	0099bf90	Wwise::Audio_RemoveEntryByKey	200	NOFILE; last note: skipped esi/edi regalloc swap (62.7%)
+retry_083	009bd7f0	Wwise::Player_StartVoiceSynchronized	200	NOFILE; last note: skipped branch tail-merge diff (29.0%)
+retry_084	009cbc70	Wwise::Xform_TransformPointByMatrix8	203	NOFILE; last note: partial matrix transform
+retry_084	009e3390	Wwise_FUN_009e3390	203	NOFILE; last note: partial SSE one-pole filter
+retry_084	009a0b70	Wwise::Bucket_ReleaseAllEntries	205	NOFILE; last note: partial hash table release
+retry_085	009c9f10	Wwise::Audio_CreateChannelObject	206	NOFILE; last note: lea ecx,[esi+0x10] hoisted 3 insns early
+retry_085	00c0b900	Havok_FUN_00c0b900	206	NOFILE; last note: partial Havok gravity switch loop
+retry_085	0044a160	FUN_0044a160	207	NOFILE; last note: skip search+alloc+memcpy
+retry_086	009ce650	Wwise::MemoryMgr_FreeList	212	NOFILE; last note: partial array merge realloc
+retry_086	009dafb0	Wwise::Voice_InitFromDescriptor	212	NOFILE; last note: partial 212B exact tail store order diff
+retry_086	0098ef90	Wwise::Audio_QueueEventMessage	213	NOFILE; last note: skipped large event queue msg
+retry_087	009ca2c0	Wwise::Registry_FindAndActivate	213	NOFILE; last note: skipped registry lookup
+retry_087	00ab6920	Havok_FUN_00ab6920	213	NOFILE; last note: partial Havok dual hkTransform ctor
+retry_087	00b02240	Havok_FUN_00b02240	213	NOFILE; last note: skipped complex x87 Havok transform
+retry_088	00998350	Wwise::Stream_LoadAndCacheBuffer	214	NOFILE; last note: skipped stream cache load
+retry_088	009cf780	Wwise::Vec4Buffer_ScaleAccumulate	215	NOFILE; last note: skipped SSE vec4 ramp
+retry_088	00b7897d	FUN_00b7897d	215	NOFILE; last note: skipped static table init ordering
+retry_089	0099b100	Wwise::Pool_InitStandardPools	216	NOFILE; last note: skipped (97.7% esi/edi regalloc swap)
+retry_089	00a60fd0	Havok_FUN_00a60fd0	216	NOFILE; last note: skip Havok multi-inheritance shape ctor
+retry_089	00483ff0	FUN_00483ff0	217	NOFILE; last note: skip dynamic array insert/grow
+retry_090	008eaef0	FUN_008eaef0	217	NOFILE; last note: partial SSE2 segment projection
+retry_090	009be130	Wwise::Queue_ReinsertLocked	217	NOFILE; last note: skipped (altKey spill/tail-merge diff)
+retry_090	00b02160	Havok_FUN_00b02160	217	NOFILE; last note: skip Havok bitfield unpack
+retry_091	00b11eb0	Havok_FUN_00b11eb0	219	NOFILE; last note: skip Havok custom-reg calling convention helper
+retry_091	00754f20	FUN_00754f20	220	NOFILE; last note: skip state reset + global call
+retry_091	00a9aef0	Havok_FUN_00a9aef0	220	NOFILE; SISTER 00a9bd70 69% matched/00a9bd70_Havok_SerializeConstraintAtoms.cpp; last note: skip Havok serialize constraint
+retry_092	00ac6c70	Havok_FUN_00ac6c70	220	NOFILE; last note: skip Havok monitor/rdtsc
+retry_092	009cfe00	Wwise::Filter_ProcessBlockSeq	221	NOFILE; last note: x87 float spill/arg-push scheduling diff
+retry_092	009dd270	Wwise::Queue_PopLocked	221	NOFILE; last note: m_pBegC4 CSE+tail-merge diff
+retry_093	00b57a90	Havok_FUN_00b57a90	221	NOFILE; last note: partial Havok multi-base ctor
+retry_093	006ac3c0	FUN_006ac3c0	222	NOFILE; last note: partial SSE2 Frame4 ctor
+retry_093	00b603c0	Havok_FUN_00b603c0	222	NOFILE; last note: skipped x87 Havok clamp
+retry_094	009dc810	Wwise::Stream_PopBufferFree	223	NOFILE; last note: m_pEndC8 decrement scheduling diff after rep movsd
+retry_094	005578d0	FUN_005578d0	224	NOFILE; SISTER 004ba7d0 65% matched/004ba7d0_Array_GrowAndPush.cpp; last note: skipped ebx/ebp reg swap in SetCount
+retry_094	00579480	FUN_00579480	224	NOFILE; SISTER 004ba7d0 65% matched/004ba7d0_Array_GrowAndPush.cpp; last note: skipped ebx/ebp reg swap in SetCount
+retry_095	00beaf90	Havok_FUN_00beaf90	224	NOFILE; last note: skipped x87 Havok SetIdentity
+retry_095	0044a070	FUN_0044a070	226	NOFILE; last note: skipped regalloc diff in Process
+retry_095	009987d0	Wwise::Resource_LookupOrCreate	227	NOFILE; last note: partial resource lookup or create
+retry_096	0099e690	Wwise::Map_FindOrCreateEntry	227	NOFILE; last note: skipped map find or create
+retry_096	009c9480	Wwise::Factory_CreateVoiceObj500	228	NOFILE; last note: skipped voice factory 500B
+retry_096	009d8150	Wwise::AK_AllocCopy	228	NOFILE; last note: skipped alloc copy
+retry_097	009abeb0	Wwise::Counter_TickAndCheck	229	NOFILE; last note: skipped counter tick
+retry_097	009cb8c0	Wwise::Table_InitMatrixSlots	230	NOFILE; last note: skipped matrix slot init
+retry_097	009a6910	Wwise::Math_AmplitudeToDecibels_009a6910	231	NOFILE; last note: skipped amp to dB
+retry_098	009b2f00	Wwise::Sound_SetVolumeParam	231	NOFILE; last note: skipped set volume param
+retry_098	009ddca0	Wwise::Obj_CreateWithInitRollback	233	NOFILE; last note: partial 233B exact ebx/edi swap
+retry_098	009a77f0	Wwise::Event_QueuePostRecord	234	NOFILE; last note: skipped event queue record
+retry_099	009c1ef0	Wwise::Audio_BuildAndPostEventParams	234	NOFILE; last note: skipped build and post event
+retry_099	00959040	sr::srAIEmotion::vf03	236	PARTIAL 41.1% 00959040_sr_srAIEmotion_vf03.cpp; last note: skipped: 236B switch function
+retry_099	009d61a0	Wwise::Stream_AdvanceBufferCursor	237	NOFILE; last note: partial
+retry_100	0098e540	Wwise::Scene_ForEachQueuedCall	239	NOFILE; last note: partial
+retry_100	009d3230	Wwise::Effect_Initialize	241	NOFILE; last note: skipped
+retry_100	009cfee0	Wwise::Filter_ApplySixStagesRotated	243	NOFILE; last note: 243/243B; 4 independent load-order swaps in stages 2-5
+retry_101	009dc8f0	Wwise::Pool_TrimTailLocked	244	NOFILE; last note: Length() CSE'd before EnterCriticalSection unlike original
+retry_101	0098e630	Wwise::Pool_FlushEntriesWithCallbacks	247	NOFILE; last note: skipped (98.4% volatile cmp operand order)
+retry_101	009bd6f0	Wwise::Player_TryStartSequence	249	NOFILE; last note: skipped (edi constant CSE diff)
+retry_102	009c8170	Wwise::Obj_CopyAndBuildSlotTable	250	NOFILE; last note: skipped (LTCG custom register calling convention)
+retry_102	009d0090	Wwise::Interp_ScaleSamplesRamp	250	NOFILE; last note: skipped (SSE stack frame/regalloc diff)
+retry_102	009d3b40	Wwise::Buffer_CopyRangeWrapped	250	NOFILE; last note: partial
+retry_103	00995b30	Wwise::Events_DispatchToListenerEntry	251	NOFILE; last note: skipped
+retry_103	009b8a70	Wwise_FUN_009b8a70	254	NOFILE; last note: skipped Wwise GetOrCreate partial
+retry_103	007b5750	FUN_007b5750	256	NOFILE; last note: skipped induction offset 0x08 vs 0x14
+retry_104	00a4aab0	Havok_FUN_00a4aab0	256	NOFILE; last note: skipped Havok log formatter
+retry_104	0099b810	Wwise::Sound_StartPlayback	258	NOFILE; last note: LTCG custom reg calling convention (0x99a660 takes eax)
+retry_104	009a4730	Wwise::Track_SumSegmentMetric	258	NOFILE; last note: skipped: pure ebx/ebp regalloc swap
+retry_105	00422290	FUN_00422290	259	NOFILE; last note: skipped linked list remove partial
+retry_105	0099b700	Wwise::Sound_StartPlayback	260	NOFILE; last note: LTCG custom reg calling convention (0x99a660 takes eax)
+retry_105	009a3a60	Wwise::Sound_FadeUpdate	260	NOFILE; last note: skipped: AutoLock regalloc/spill diff
+retry_106	009c0480	Wwise::Vec_GrowElems24	260	NOFILE; last note: skipped: Elem24 loop anchor diff (+0x8 vs +0x14)
+retry_106	009da6b0	Wwise_FUN_009da6b0	260	PARTIAL 56.5% 009da6b0_Wwise_FUN_009da6b0.cpp; last note: skipped: epilogue/regalloc diff (ebp/ebx swap + jump threading)
+retry_106	009a78e0	Wwise::Class_EmitStatSample	261	NOFILE; last note: partial
+retry_107	009b8c30	Wwise_FUN_009b8c30	261	NOFILE; last note: skipped
+retry_107	00b02320	Havok_FUN_00b02320	261	NOFILE; last note: skip Havok x87 matrix transform
+retry_107	009bf5f0	Wwise::Stream_InitCurveSegment	262	NOFILE; last note: skipped
+retry_108	009e3470	Wwise_FUN_009e3470	262	NOFILE; last note: exact 262B xmm reg diff
+retry_108	00a123b0	Wwise::FUN_00a123b0	262	NOFILE; last note: skipped
+retry_108	00bc53a0	FUN_00bc53a0	263	NOFILE; last note: partial SSE2 cross+scale+add
+retry_109	00672660	FUN_00672660	264	NOFILE; last note: skip Win32 CreateProcess/file helper
+retry_109	009a7320	Wwise::Event_SetAndRecord	266	NOFILE; last note: skipped
+retry_109	007fd580	FUN_007fd580	268	NOFILE; last note: Array<Rec0c>::Resize reg alloc diff
+retry_110	0098f4f0	Wwise_FUN_0098f4f0	268	NOFILE; last note: partial
+retry_110	00991ed0	Wwise::Audio_SetupObjectAndRemove	268	NOFILE; last note: skipped
+retry_110	0099bdb0	Wwise::Sound_ProcessCommandQueue	268	NOFILE; last note: partial
+retry_111	009b9630	Wwise::Playback_SetRangeValue	268	NOFILE; last note: skipped
+retry_111	00886850	FUN_00886850	269	NOFILE; last note: Array<Rec2c>::Resize +4B loop anchor diff
+retry_111	00781c80	FUN_00781c80	270	NOFILE; last note: skipped gameplay item transfer
+retry_112	0048d0b0	FUN_0048d0b0	272	NOFILE; last note: skipped COM init partial
+retry_112	0099a660	Wwise::Score_ComputeWithCandidates	274	NOFILE; last note: skipped
+retry_112	009a1cf0	Wwise::Sound_RemoveFromHashList	274	NOFILE; last note: skipped
+retry_113	00a10de0	Wwise::Buffer_ZeroFillRange	274	NOFILE; last note: partial
+retry_113	009c9df0	Wwise::Pool_FreeEntriesStateTwo	275	NOFILE; last note: Dual-list IteratorEx erase register/spill diff
+retry_113	007b90a0	FUN_007b90a0	277	NOFILE; last note: skipped twin of 007b5750 induction offset
+retry_114	0099c340	Wwise::Audio_FlushPendingPool	277	NOFILE; last note: 278/277B; AkList2::RemoveFirst Free-vs-m_pFree branch order
+retry_114	009d3340	Wwise::Net_BuildStatePacket	280	NOFILE; last note: skipped: pure eax/ecx/edx scratch reg rotation at 0x62
+retry_114	00a98590	Havok_FUN_00a98590	280	NOFILE; last note: skipped Havok hkString/hkArray copy
+retry_115	008eadd0	FUN_008eadd0	282	NOFILE; SISTER 00770660 93% matched/00770660_Ray_SetFromPoints.cpp; last note: skipped Ray SetFromPoints eps diff
+retry_115	00990780	Wwise::Audio_ProcessSoundInstance	285	NOFILE; last note: skipped: lea ebx,[esi+0x28] CSE and spill diff
+retry_115	009a3be0	Wwise::Audio_RemoveHashEntries	285	NOFILE; last note: skipped: HashIterEx scalarization/stack layout diff
+retry_116	00aef690	Havok_FUN_00aef690	291	NOFILE; last note: deferred
+retry_116	005559d0	FUN_005559d0	292	NOFILE; last note: deferred
+retry_116	009db3e0	Wwise::Class_UpdateCountersAndSignal	293	NOFILE; last note: skipped
+retry_117	00b65730	Havok_FUN_00b65730	293	NOFILE; last note: deferred
+retry_117	00993a10	Wwise::Curve_EvaluateKeyedFloat	295	NOFILE; last note: skipped
+retry_117	00aa33d0	Havok_FUN_00aa33d0	295	NOFILE; last note: deferred
+retry_118	00991970	Wwise::Lists_FilterMoveNodes	296	NOFILE; last note: partial
+retry_118	00a57740	Havok_FUN_00a57740	296	NOFILE; last note: deferred
+retry_118	007fe8d0	FUN_007fe8d0	297	NOFILE; last note: Array<Rec18>::Resize +4B loop anchor diff
+retry_119	009d7610	Wwise_FUN_009d7610	298	NOFILE; last note: skipped
+retry_119	0060d4b0	FUN_0060d4b0	299	NOFILE; last note: Array<Rec40>::Resize +0x10 loop anchor diff
+retry_119	0098f1d0	Wwise::Thread_InitMonitor	299	NOFILE; last note: partial
+retry_120	009a58f0	Wwise::Cache_RemoveEntryByKey	299	NOFILE; last note: partial exact-size
+retry_120	009c09d0	Wwise::Param_ApplyCurveModeSwitch	300	NOFILE; last note: partial exact-size jumptable
+retry_120	00a47800	Havok_FUN_00a47800	300	NOFILE; last note: hkQsTransform::blendNormalize slen x87 diff
+retry_121	009e1850	Wwise::Table_BuildPrimeIndexes	301	NOFILE; last note: partial
+retry_121	00970af0	FUN_00970af0	302	NOFILE; last note: deferred
+retry_121	009c47c0	Wwise_FUN_009c47c0	302	NOFILE; last note: skipped
+retry_122	009dc5b0	Wwise::AkPool_AllocOrGrow	302	NOFILE; last note: partial
+retry_122	00b344a0	Havok_FUN_00b344a0	302	NOFILE; last note: Havok deferred
+retry_122	009dc480	Wwise_FUN_009dc480	303	NOFILE; last note: skipped
+retry_123	00aa16d0	Havok_FUN_00aa16d0	304	NOFILE; last note: Havok deferred
+retry_123	00990d80	Wwise::Sound_RemoveObjectsById	305	NOFILE; last note: ebx/edi reg swap in AkList2 loops
+retry_123	009be2d0	Wwise::Obj_ProcessPendingStates	306	NOFILE; last note: skipped complex state loop
+retry_124	00634ec0	FUN_00634ec0	307	NOFILE; last note: deferred: complex member/SSE copy + virtual call
+retry_124	009923f0	Wwise::Sched_RunTimedLoop	307	NOFILE; last note: 307/307B sub esp 0xc vs 0x8
+retry_124	00a9f4e0	Havok_FUN_00a9f4e0	307	NOFILE; last note: deferred: Havok helper
+retry_125	004f9df0	FUN_004f9df0	308	NOFILE; last note: partial: BSP plane traversal SSE2/x87
+retry_125	009dda60	Wwise::Event_WaitAndClose	311	NOFILE; last note: 311/311B jg/jl branch order on 64-bit cmp
+retry_125	00996100	Wwise::AK_InitMemoryPool	312	NOFILE; last note: skipped: cl 13.10 regalloc/lazy ebp push mismatch
+retry_126	00998210	Wwise::Resource_LoadByIdCheck	314	NOFILE; last note: skipped: cl 13.10 regalloc and tail merge mismatch
+retry_126	00742440	FUN_00742440	322	NOFILE; SISTER 00456f10 63% matched/00456f10_PtrVec_CopyRefCounted.cpp; last note: partial: Array<Entry10>::CopyFrom
+retry_126	00514130	FUN_00514130	323	NOFILE; last note: deferred: SSE2 vector/matrix helper
+retry_127	00990b20	Wwise::AK_RemoveEntriesByOwner	324	NOFILE; last note: partial
+retry_127	005e87a0	FUN_005e87a0	326	NOFILE; last note: deferred: switch/virtual helper
+retry_127	009cc770	Wwise::Obj_ReleaseSlotHandles	327	NOFILE; last note: partial exact-size
+retry_128	009d7740	Wwise::Audio_DecodeU8ToFloat	327	NOFILE; last note: skipped
+retry_128	009d7890	Wwise::Audio_UnpackS16ToFloat	328	NOFILE; last note: skipped
+retry_128	00ad98f0	Havok_FUN_00ad98f0	328	NOFILE; last note: deferred: Havok rdtsc profiler helper
+retry_129	0097d1a0	FUN_0097d1a0	329	NOFILE; last note: deferred: SSE2 AABB helper
+retry_129	00707560	FUN_00707560	330	NOFILE; SISTER 00706540 89% matched/00706540_sr_srLightManager_vf2F.cpp; last note: partial: sr::Mgr::vf Array<H> Resize+Assign
+retry_129	00b49cb0	Havok_FUN_00b49cb0	332	NOFILE; last note: skipped (Havok hkFormat detectFormat, cmovge/branch order)
+retry_130	008eafd0	FUN_008eafd0	334	NOFILE; last note: skipped (Segment::ClosestPoint SSE2 double promotion)
+retry_130	009b0cf0	Wwise::Obj_SetTargetOrFreeList	334	NOFILE; last note: partial register allocation diff (edi/esi)
+retry_130	009bfa60	Wwise::Anim_UpdateFraction	336	NOFILE; last note: skipped (jump table)
+retry_131	009cadf0	Wwise::Net_DispatchResultCode	338	NOFILE; last note: skipped (jump table)
+retry_131	00aa3560	Havok_FUN_00aa3560	338	NOFILE; last note: skipped (Havok float packer)
+retry_131	00bc8b00	FUN_00bc8b00	339	NOFILE; last note: skipped
+retry_132	00b37780	Havok::Math_TransformPairByMatrix	340	PARTIAL 96.5% 00b37780_Math_TransformPairByMatrix.cpp; last note: skip: x87 fmul operand order plateau
+retry_132	00742a30	FUN_00742a30	341	NOFILE; SISTER 00456f10 61% matched/00456f10_PtrVec_CopyRefCounted.cpp; last note: skipped (Array<S16>::operator=)
+retry_132	009bad10	Wwise::Obj_ResetAndFreeBuffers	342	NOFILE; last note: partial 341/342B register cycle diff in m_arr30 loop
+retry_133	00bc5d20	FUN_00bc5d20	347	NOFILE; last note: skipped
+retry_133	00adb010	Havok_FUN_00adb010	349	NOFILE; last note: skipped (Havok)
+retry_133	00c08960	Havok::Physics_ApplyConstraintStep	349	PARTIAL 96.8% 00c08960_Physics_ApplyConstraintStep.cpp; last note: skip: x87 fmul operand order plateau
+retry_134	00728c10	FUN_00728c10	353	NOFILE; last note: skipped
+retry_134	00ea5320	StaticInit_00ea5320	354	NOFILE; last note: skipped (StaticInit float const mix)
+retry_134	009d4a30	Wwise::Filter_ProcessBlock	355	NOFILE; last note: 356/355B xmm spill and reg order in biquad loop
+retry_135	006ebea0	FUN_006ebea0	360	NOFILE; last note: skipped
+retry_135	009c2930	Wwise::Msg_DispatchByType	360	NOFILE; last note: reg alloc diff in dispatch loop
+retry_135	009d7b40	Wwise::Decode_ShortsToFloats	360	NOFILE; last note: MMX/SSE loop matches but reg alloc and tail epilogue differ
+retry_136	00b86021	FUN_00b86021	360	NOFILE; last note: skipped (variant cmp switch)
+retry_136	009ce350	Wwise::Voice_StartOrKill	364	NOFILE; last note: skipped: cl 13.10 constant-0 hoisting vs bArg1 regalloc diff
+retry_136	00a11440	Wwise::Buffer_ApplyFadeRamp	364	NOFILE; last note: skipped: SSE movaps+mulss[mem] vs movss[mem]+mulss reg diff
+retry_137	009a5260	Wwise::Audio_RemoveMatchingEntry	374	NOFILE; last note: partial AkArray erase/memmove diff
+retry_137	00a99380	Havok_FUN_00a99380	378	NOFILE; last note: skipped (Havok quat/vec max-abs)
+retry_137	009e4f30	Wwise::Ring_SwapCopyRange	379	NOFILE; last note: partial SSE unroll loop diff
+retry_138	0099f430	Wwise::Serialize_SwapTypedField	380	NOFILE; last note: skipped (jump table)
+retry_138	00adae50	Havok_FUN_00adae50	384	NOFILE; last note: skipped (Havok rdtsc timer/solve)
+retry_138	00997b90	Wwise::Queue_RemoveEntriesById	394	NOFILE; last note: partial pool-free branch order diff
+retry_139	009d1db0	Wwise::Audio_TryOpenSession	395	NOFILE; last note: partial custom-cc helper 9d1a60
+retry_139	009dd070	Wwise::Class_ReleaseSlotBlocks	395	NOFILE; last note: partial
+retry_139	00acd760	Havok::Anim_MoveEntryToActive	395	PARTIAL 96.7% 00acd760_Anim_MoveEntryToActive.cpp; last note: skip: deactivation-mask loop eax/ecx/edx register rotation
+retry_140	00991c00	Wwise::Audio_RemoveMatchingEvents	422	NOFILE; last note: regalloc ebp/esp diff in pending list loop; skipped
+retry_140	009d7460	Wwise::Audio_InitStreamSource	431	NOFILE; last note: Wwise::Audio_InitStreamSource partial
+retry_140	009bdaf0	Wwise::Obj_CopySnapshotLocked	434	NOFILE; last note: near-miss: EnterCriticalSection CSE in ebx spills eRes
+retry_141	009bd310	Wwise::Ctor_CriticalSectionObj_009bd310	447	NOFILE; last note: near-miss: member ctor init ordering
+retry_141	009d6c40	Wwise::Wav_ParseSeekAndSubmit	447	NOFILE; last note: near-miss: ebx/edi swap in loop div/mul (447/447B)
+retry_141	009d1bb0	Wwise::Audio_CreateDirectSoundBuffer	451	NOFILE; last note: calls static custom-cc helper 009d1a60; skipped
+retry_142	009bfca0	Wwise::Param_ReadTypedRangeValue	460	NOFILE; last note: 460B match except switch/tail diff; skipped
+retry_142	00b3b620	Havok::Collision_UpdateBestContact	465	PARTIAL 96.6% 00b3b620_Collision_UpdateBestContact.cpp; last note: skip: x87 fmul operand order plateau
+retry_142	0054ee60	FUN_0054ee60	466	NOFILE; last note: Holder::CopyFrom Array<Elem8>
+retry_143	00997e10	Wwise::Bank_Unload	468	NOFILE; last note: CS lock/erase regalloc diff; skipped
+retry_143	005d9f20	FUN_005d9f20	469	NOFILE; last note: deferred: idiv helper
+retry_143	00aa94f0	Havok::LthkWorld::getClosestPoints	471	PARTIAL 97% 00aa94f0_LthkWorld_getClosestPoints.cpp; last note: skip: stack-slot coloring diff (rdtsc temps vs pair/typeA)
+retry_144	005fb910	FUN_005fb910	472	NOFILE; last note: deferred: SSE2 vector helper
+retry_144	009a0cc0	Wwise::Event_BuildRecord	473	NOFILE; last note: hash table iter ebp/esp diff; skipped
+retry_144	009bb160	Wwise::Net_DeserializeMessageHeader	473	NOFILE; last note: Wwise::Net_DeserializeMessageHeader partial
+retry_145	00a51710	Havok_FUN_00a51710	474	NOFILE; last note: deferred: Havok file/stream helper
+retry_145	009ada70	Wwise::Audio_UpdateVoiceEntry	478	NOFILE; last note: Wwise::Audio_UpdateVoiceEntry partial
+retry_145	009d5c20	Wwise::Audio_FillSampleBuffer	478	NOFILE; last note: Wwise::Audio_FillSampleBuffer partial
+retry_146	009e06e0	Wwise_FUN_009e06e0	484	NOFILE; last note: Wwise_FUN_009e06e0 partial
+retry_146	007ca540	FUN_007ca540	486	NOFILE; last note: deferred: x87 helper
+retry_146	009dcbc0	Wwise::Pick_NearestCandidate	487	NOFILE; last note: Wwise::Pick_NearestCandidate partial
+retry_147	00852990	FUN_00852990	497	NOFILE; last note: skipped
+retry_147	009b0510	Wwise::Scene_ApplyStateChange	497	NOFILE; last note: skipped best 13.4%
+retry_147	009d6eb0	Wwise::Str_FormatUint	504	NOFILE; last note: skipped best 10.4%
+retry_148	009cde30	Wwise::Diag_ReportWarningCode	505	NOFILE; last note: skipped best 25.9%
+retry_148	0073bdd0	sr::XUIBladeCommand::vf00	507	PARTIAL 49.3% 0073bdd0_sr_XUIBladeCommand_vf00.cpp; last note: skipped: 457B switch/jump-table
+retry_148	009a9010	Wwise::Obj_SubmitRequest	511	NOFILE; last note: skipped best 23.7%
+retry_149	006c8120	FUN_006c8120	513	NOFILE; last note: Ray::Transform operand scheduling diff on origin; skipped
+retry_149	00983200	FUN_00983200	517	NOFILE; last note: derived ctor calling Base(5,...); skipped
+retry_149	00ae2e20	Havok::Xform_BuildFromAngles	519	PARTIAL 96.5% 00ae2e20_Xform_BuildFromAngles.cpp; last note: skip: x87 fmul operand order plateau
+retry_150	005dc7f0	FUN_005dc7f0	520	NOFILE; last note: skipped
+retry_150	00b115d0	Havok::FUN_00b115d0	520	PARTIAL 96.5% 00b115d0_FUN_00b115d0.cpp; last note: skip: x87 fmul operand order plateau
+retry_150	009d87c0	Wwise_FUN_009d87c0	528	NOFILE; last note: Wwise skipped
+retry_151	00a6e7e0	Havok_FUN_00a6e7e0	528	NOFILE; last note: Havok skipped
+retry_151	00a70640	Havok_FUN_00a70640	528	NOFILE; last note: Havok skipped
+retry_151	00b65430	Havok_FUN_00b65430	531	NOFILE; last note: deferred: Havok helper
+retry_152	009a63d0	Wwise::Curve_EvaluateByMode	532	NOFILE; last note: partial: 2B diff in 9-case curve switch
+retry_152	009a65f0	Wwise::Tween_EvaluateEasing	532	NOFILE; last note: partial: 2B diff in 9-case tween switch (twin of 009a63d0)
+retry_152	00a10960	Wwise_FUN_00a10960	539	NOFILE; last note: partial: pink noise generator 1B ramp cmp diff shifts tail
+retry_153	00992f70	Wwise::Stream_ReadBytes	541	NOFILE; last note: near-miss: esi/edi and ebp/esi regalloc on pDst += (541/541B)
+retry_153	00a48e90	Havok::Skel_ApplyWeightedTransforms	541	PARTIAL 96.7% 00a48e90_Skel_ApplyWeightedTransforms.cpp; last note: skip: x87 fmul operand order plateau
+retry_153	009d4ba0	Wwise::Filter_ProcessSampleBlocks	547	NOFILE; last note: near-miss: ebx/ebp/edi and xmm regalloc permutation (549/547B)
+retry_154	00ab7ac0	Havok_FUN_00ab7ac0	550	NOFILE; last note: deferred: Havok helper
+retry_154	009e50b0	Wwise::Filter_ProcessDelayLine	551	NOFILE; last note: near-miss: SSE delay line regalloc
+retry_154	005446d0	FUN_005446d0	552	NOFILE; last note: deferred: SSE2 plane/frustum loop
+retry_155	00b64d80	Havok_FUN_00b64d80	562	NOFILE; last note: deferred: Havok helper
+retry_155	009d7f00	Wwise::Vertex_UnpackShortsToFloats	574	NOFILE; last note: near-miss: MMX/SSE intrinsics scheduling
+retry_155	009d41a0	Wwise::Audio_InterpolateSamples	575	NOFILE; last note: skipped SSE resampler
+retry_156	005fa840	FUN_005fa840	578	NOFILE; last note: deferred: large stack+struct lookup
+retry_156	00c22800	Havok_FUN_00c22800	580	NOFILE; last note: partial: Havok Arr48::Add commutative fld eax/ecx swap at 4,12,20,32,44
+retry_156	009d7cb0	Wwise::Decode_Byte8ToFloat	582	NOFILE; last note: skipped best 8.4%
+retry_157	00c21740	Havok_FUN_00c21740	582	NOFILE; last note: partial: Havok Arr48_Add commutative fld eax/ecx swap at 0,12,16,28,40
+retry_157	00a48070	Havok_FUN_00a48070	583	NOFILE; last note: deferred: Havok helper
+retry_157	009d89d0	Wwise_FUN_009d89d0	591	NOFILE; last note: skipped best 4.4%
+retry_158	009b57c0	Wwise::Audio_ParseBankHeader	595	NOFILE; last note: skipped best 38.7%
+retry_158	00b27380	Havok_FUN_00b27380	595	NOFILE; last note: deferred: Havok helper
+retry_158	00bc40c0	FUN_00bc40c0	595	NOFILE; last note: deferred: Havok init/table helper
+retry_159	009d3c40	Wwise::Audio_InterpolateSamples	610	NOFILE; last note: skipped: SSE resampler with stmxcsr/ldmxcsr rounding mode control
+retry_159	009f5dd0	Wwise::Mesh_TransformVertexBlock	611	NOFILE; last note: partial: 4x unrolled SSE biquad filter register/schedule diff
+retry_159	009d2b90	Wwise::Stream_DecodeChunkLoop	612	NOFILE; last note: partial: 612B/612B identical instructions, two early-return blocks ordered before epilogue
+retry_160	007bbb90	FUN_007bbb90	614	NOFILE; last note: deferred: complex member helper
+retry_160	005e83f0	FUN_005e83f0	619	NOFILE; last note: deferred
+retry_160	009ad490	Wwise::AkSound_GetOrCreatePlayer	623	NOFILE; last note: skipped (complex AkSound_GetOrCreatePlayer)
+retry_161	006ed120	FUN_006ed120	627	NOFILE; last note: deferred
+retry_161	009b77e0	Wwise_FUN_009b77e0	628	NOFILE; last note: skipped (add ecx, 4 base-pointer folding diff)
+retry_161	00ada320	Havok_FUN_00ada320	630	NOFILE; last note: deferred havok
+retry_162	00b02430	Havok_FUN_00b02430	632	NOFILE; last note: partial TransformInfo/Vec4
+retry_162	00995690	Wwise::Session_UpdateMemberStatus	633	NOFILE; last note: skipped (7-insn eax/ecx/edx reg swap at 1b8..1cc)
+retry_162	009f6080	Wwise::Filter_UpdateBiquadChildren	634	NOFILE; last note: 634/634B parametric EQ Execute; only Lock/Unlock copy scheduling differs
+retry_163	009d1500	Wwise::Pan_ComputeStereoGainPair	639	NOFILE; last note: skipped complex x87 FPU 5.1 panning
+retry_163	007ad770	FUN_007ad770	642	NOFILE; last note: partial SetUp Vec3/Mat3x3
+retry_163	009cf080	Wwise::Audio_SetupChannelPointers	672	NOFILE; last note: 672/672B identical code; 32B .text jump table unmasked
+retry_164	005dca00	FUN_005dca00	680	NOFILE; last note: deferred
+retry_164	005dccb0	FUN_005dccb0	691	NOFILE; last note: skipped (triple loop w/ 7 helper calls + SSE2 double promotion)
+retry_164	00a43d50	Havok_FUN_00a43d50	695	NOFILE; last note: Havok skipped
+retry_165	009a0ea0	Wwise::Voices_BuildActiveMask	701	NOFILE; last note: skipped (701B hash-table iterator + reg alloc)
+retry_165	00a50630	Havok_FUN_00a50630	707	NOFILE; last note: Havok skipped
+retry_165	009d43e0	Wwise::Resample_LinearFloatBuffer	708	NOFILE; last note: skipped (708B SSE resampler reg alloc)
+retry_166	00a64a80	Havok_FUN_00a64a80	710	NOFILE; last note: Havok skipped
+retry_166	00abb110	Havok_FUN_00abb110	717	NOFILE; last note: Havok skipped
+retry_166	00a99500	Havok_FUN_00a99500	723	NOFILE; last note: Havok skipped
+retry_167	005f9e40	FUN_005f9e40	725	NOFILE; last note: skipped (0x498 stack frame w/ multiple helper calls + x87/SSE2 math)
+retry_167	00ae2040	Havok_FUN_00ae2040	725	NOFILE; last note: Havok skipped
+retry_167	009d0c40	Wwise::Anim_EvaluatePoseParams	748	NOFILE; last note: skipped (jump table + 24B size diff)
+retry_168	009d3eb0	Wwise::Curve_ResampleLinear	749	NOFILE; last note: skipped (749B SSE pitch-ramp resampler)
+retry_168	009a74f0	Wwise::Sound_ProcessStreamBlocks	755	NOFILE; last note: 755/755B near-miss; 8B stack frame offset diff
+retry_168	00999680	Wwise::Audio_SubmitEventWithDedupe	758	NOFILE; last note: 54.0% near-miss; loop inversion and ebp live range
+retry_169	00a11f60	Wwise::Audio_InitBufferTables	761	NOFILE; last note: 761/761B near-miss; 4-instr epilogue fstp scheduling diff
+retry_169	009a1160	Wwise::Audio_WriteStateRecord	777	NOFILE; last note: stubborn: 8B stack frame and esi/edi reg swap in HashTable iterator loop
+retry_169	009dd460	Wwise::Scheduler_PickNextTask	785	NOFILE; last note: stubborn: 785B x87 FPU task scheduler reg-alloc and loop scheduling diff
+retry_170	00ab4100	Havok_FUN_00ab4100	795	NOFILE; last note: Havok skipped
+retry_170	00aba6c0	Havok_FUN_00aba6c0	795	NOFILE; last note: Havok skipped
+retry_170	00a0f320	Wwise::Curve_ComputeScrollLimits	799	NOFILE; last note: skipped mixed x87/SSE synth envelope loop
+retry_171	009cf860	Wwise::Filter_ProcessBlockFloats	812	NOFILE; last note: skipped SSE 6ch mixer
+retry_171	00ad50d0	Havok_FUN_00ad50d0	822	NOFILE; last note: Havok skipped
+retry_171	009b7e20	Wwise::FUN_009b7e20	829	NOFILE; last note: CAkContinuousPBI::PlayNext partial (821/829B)
+retry_172	00c1ea40	Havok::Solver_ResolveConstraintRows	833	NOFILE; last note: deferred: large Havok function (833B)
+retry_172	009d82f0	Wwise::Wav_ParseRiffChunks	836	NOFILE; last note: register allocation diff on uParseFlags/pParse
+retry_172	00af0260	Havok::Class_ComputeBoundsIndices	841	NOFILE; last note: large havok function skipped
+retry_173	00af3030	Havok::Trace_WriteBoxEvent	841	NOFILE; last note: large havok function skipped
+retry_173	00ae5120	Havok::Solver_GoldenSectionSearch	842	NOFILE; last note: deferred: Havok golden section search w/ custom reg calls
+retry_173	006ecdd0	FUN_006ecdd0	847	NOFILE; last note: skipped (847B keyframe insert w/ SSE2 double promotion)
+retry_174	0099fa00	Wwise::Param_SetValueTyped	848	NOFILE; last note: exact 848B size, ecx/edx register swap at ConvertToLinear call
+retry_174	009e3b90	Wwise::Mix_ApplyGainRamp	848	NOFILE; last note: Wwise::Mix_ApplyGainRamp partial (SSE unrolled delay line)
+retry_174	009e4800	Wwise::Mix_ScaleChannelBlend	851	NOFILE; last note: skipped (16ch twin of 009e3b90)
+retry_175	00a06770	Wwise_FUN_00a06770	872	NOFILE; last note: Wwise skipped
+retry_175	009adfd0	Wwise::Stream_ParseHeaderChunk	898	NOFILE; last note: exact 898B; 3-insn TransitionTime/mov ecx,esi scheduler order diff
+retry_175	009d0190	Wwise::FUN_009d0190	903	NOFILE; last note: skipped heavy SSE 6-channel shufps interleave SIMD kernel
+retry_176	00851f60	FUN_00851f60	904	NOFILE; last note: skipped (904B AI method w/ 15+ helper/vtable calls)
+retry_176	00ae2a90	Havok_FUN_00ae2a90	911	NOFILE; last note: Havok skipped
+retry_176	00b275e0	Havok_FUN_00b275e0	914	NOFILE; last note: Havok skipped
+retry_177	00b27980	Havok_FUN_00b27980	915	NOFILE; last note: Havok skipped
+retry_177	004c8f80	FUN_004c8f80	923	NOFILE; last note: skipped (923B SSE2/x87 fnstcw/fldcw)
+retry_177	00a90790	Havok_FUN_00a90790	939	NOFILE; last note: Havok skipped
+retry_178	009e3ee0	Wwise::Mix_AccumulateChannelGain	965	NOFILE; last note: skipped (SSE unrolled delay line, twin of 009e3b90)
+retry_178	009e4b60	Wwise::Mix_AccumulateChannelGainAdd	968	NOFILE; last note: skipped (16ch twin of 009e3ee0)
+retry_178	00c07aa0	Havok::Constraint_ApplyContactImpulse	1006	PARTIAL 96.5% 00c07aa0_Constraint_ApplyContactImpulse.cpp; last note: skip: x87 fld/fmul operand order plateau
+retry_179	00bd18b0	FUN_00bd18b0	1008	NOFILE; last note: skipped (1008B D3D cubemap/surface copy w/ EH throw)
+retry_179	009bcca0	Wwise::Playback_UpdateStateAndClamp	1045	NOFILE; last note: CAkPBI::Get3DPosition partial (1042/1045B, mov ecx,2 CSE + shr bitfield)
+retry_179	00a3f840	Havok_FUN_00a3f840	1056	NOFILE; SISTER 00a3f450 62% matched/00a3f450_Vec_CopyWithTlsAlloc.cpp; last note: Havok skipped
+retry_180	00a0f9b0	Wwise_FUN_00a0f9b0	1060	NOFILE; last note: Wwise skipped
+retry_180	00abb700	Havok_FUN_00abb700	1061	NOFILE; last note: deferred large
+retry_180	006010c0	FUN_006010c0	1066	NOFILE; last note: deferred large debug-draw
+retry_181	005fa400	FUN_005fa400	1080	NOFILE; last note: deferred large
+retry_181	009cd9e0	Wwise::Media_CopyBufferRowsAlloc	1090	NOFILE; last note: skip: reg-alloc tie-breaker (uMaxFrames in esi vs stack, bottom half 100%)
+retry_181	00b78e57	FUN_00b78e57	1106	NOFILE; last note: deferred static-init
+retry_182	00bd1440	FUN_00bd1440	1132	NOFILE; last note: deferred large
+retry_182	009ca8c0	Wwise::FUN_009ca8c0	1161	NOFILE; last note: skip: exact 1161B, 2-spot branch/reload scheduler diff in FreeItem and rep movsd reload
+retry_182	00add340	Havok::Msg_ProcessSwitchState	1204	NOFILE; last note: deferred: switch jump table func (larger than 52B stub)
+retry_183	006cb0d0	FUN_006cb0d0	1241	NOFILE; last note: deferred large
+retry_183	00a11a50	Wwise_FUN_00a11a50	1282	NOFILE; last note: blocked: mixes /arch:SSE with inline fistp (/QIfist incompatible with /arch:SSE on cl 13.1
+retry_183	00547600	FUN_00547600	1284	NOFILE; last note: deferred large
+retry_184	00991460	Wwise::Audio_ProcessCommandQueue	1288	NOFILE; last note: blocked: 72B .text-embedded switch jump table at 00991920 unmasked by check.py
+retry_184	009f5660	Wwise::Filter_DesignBiquadCoeffs	1296	NOFILE; last note: blocked: 28B .text-embedded switch jump table at 009f5b54 unmasked by check.py
+retry_184	00bbe940	FUN_00bbe940	1309	NOFILE; last note: deferred large
+retry_185	00a102a0	Wwise::FUN_00a102a0	1313	NOFILE; last note: blocked: mixes /arch:SSE with inline fistp (/QIfist incompatible with /arch:SSE on cl 13.1
+retry_185	00b55c20	Havok_FUN_00b55c20	1348	NOFILE; last note: deferred large havok
+retry_185	00b17dd0	Havok::FUN_00b17dd0	1352	NOFILE; last note: deferred: large Havok function (1352B)
+retry_186	00bd20e0	FUN_00bd20e0	1359	NOFILE; last note: deferred large
+retry_186	00b18550	Havok::FUN_00b18550	1363	NOFILE; last note: deferred: large Havok function (1363B)
+retry_186	00b2ae90	Havok::FUN_00b2ae90	1369	NOFILE; last note: large havok function skipped
+retry_187	00ae7cf0	Havok::Physics_QueryBoundsTrace	1414	NOFILE; last note: deferred: large Havok function (1414B)
+retry_187	00b29a60	Havok::Hk_PlanesToVertices	1414	NOFILE; last note: large havok function skipped
+retry_187	009c7000	Wwise::Dispatch_MessageTypeSwitch	1418	NOFILE; last note: blocked: 3 .text-embedded switch jump tables (009c74e8, 009c752c, 009c7554) unmasked by ch
+retry_188	00b3b800	Havok::FUN_00b3b800	1433	NOFILE; last note: deferred: large Havok function (1433B)
+retry_188	0090bbb0	FUN_0090bbb0	1434	NOFILE; last note: deferred large
+retry_188	009de910	Wwise::Envelope_ComputeParams	1434	NOFILE; last note: stubborn: 1432/1434B ebx/ebp reg swap across 3 delay loops
+retry_189	00b63050	Havok::Geom_BuildCapsuleOrPrism	1459	NOFILE; last note: deferred: large Havok function (1453B)
+retry_189	00ae3db0	Havok::Math_SqrtVec	1463	NOFILE; last note: deferred: large Havok math func (1463B)
+retry_189	00c1dc60	Havok::Physics_ComputeEdgeContact	1480	NOFILE; last note: deferred: large Havok function (1480B)
+retry_190	00b2dd10	Havok::FUN_00b2dd10	1497	NOFILE; last note: deferred: large Havok function (1497B)
+retry_190	00b04fb0	Havok::Render_TransformRecords	1508	NOFILE; last note: deferred: large Havok function (1508B)
+retry_190	00b5c2e0	Havok::Perf_CheckRdtscSupport	1547	NOFILE; last note: deferred: large Havok function (1544B)
+retry_191	00aa71e0	Havok::Havok_AddEntitiesProfiled	1550	NOFILE; last note: skipped MISSING Havok 1547B
+retry_191	00b02bd0	Havok::Clip_TraverseGridCells	1578	NOFILE; last note: deferred: large Havok function (1578B)
+retry_191	00b09360	Havok::FUN_00b09360	1588	NOFILE; last note: deferred: large Havok function (1582B)
+retry_192	00ae1060	Havok::FUN_00ae1060	1591	NOFILE; last note: deferred: large Havok function (1591B)
+retry_192	00ad9270	Havok::Float_ClassifyHugeNaN	1612	NOFILE; last note: deferred: large Havok function (1612B)
+retry_192	00546fa0	FUN_00546fa0	1620	NOFILE; last note: deferred large
+retry_193	00b16ee0	Havok::FUN_00b16ee0	1637	NOFILE; last note: deferred: large Havok function (1637B)
+retry_193	00af1e20	Havok::Stream_DecodeOpcodes	1644	NOFILE; last note: large havok function skipped
+retry_193	00c09730	Havok::Physics_SolveConstraintPair	1679	NOFILE; last note: skipped MISSING Havok 1679B
+retry_194	00b34720	Havok::FUN_00b34720	1688	NOFILE; last note: deferred: large Havok function (1460B)
+retry_194	00b03200	Havok::Collision_QueryCellTable	1736	NOFILE; last note: deferred: large Havok function (1736B)
+retry_194	00aaf5b0	Havok::Physics_BuildAxisFrame	1742	NOFILE; last note: skipped MISSING Havok 1742B
+retry_195	00bf35d0	Havok::Solver_UpdateChainRows	1746	NOFILE; last note: deferred: large Havok function (1746B)
+retry_195	006009d0	FUN_006009d0	1772	NOFILE; last note: deferred large
+retry_195	00be4870	Havok::Constraint_ComputeContactFrame	1794	NOFILE; last note: deferred: large Havok function (1794B)
+retry_196	00b26bb0	Havok::FUN_00b26bb0	1823	NOFILE; last note: large havok function skipped
+retry_196	00541320	FUN_00541320	1827	NOFILE; last note: deferred large
+retry_196	005cf3a0	Actor_UpdateTargetSelection	1852	PARTIAL 3% 005cf3a0_Actor_UpdateTargetSelection.cpp; last note: large far function skipped
+retry_197	00c1bb70	Havok::Physics_BuildJointFrame	1862	NOFILE; last note: deferred: large Havok function (1859B)
+retry_197	00c21f20	Havok::FUN_00c21f20	1886	NOFILE; last note: deferred: large Havok function (1886B)
+retry_197	00b63610	Havok::FUN_00b63610	1911	NOFILE; last note: skipped MISSING Havok 1825B
+retry_198	00aefae0	Havok::Obj_ProcessOpcodeBytes	1912	NOFILE; last note: large havok function skipped
+retry_198	009868a0	TnT::UploadManagerBase::vf07	1924	PARTIAL 1.2% 009868a0_TnT_UploadManagerBase_vf07.cpp; last note: large far function skipped
+retry_198	005970e0	std::bad_alloc::ctor_dtor	1933	PARTIAL 6.4% 005970e0_std_bad_alloc_ctor_dtor.cpp; last note: large far function skipped
+retry_199	00c08fa0	Havok::Physics_ApplyClampedContactImpulse	1934	NOFILE; last note: skipped MISSING Havok 1934B
+retry_200	00be3ff0	Havok::Constraint_BuildContactBatch	2001	NOFILE; last note: deferred: large Havok function (2001B)
+retry_201	009b1590	Wwise_FUN_009b1590	2004	NOFILE; last note: skipped: 2KB+ CAkSwitchCntr::Play
+retry_202	00be4f80	Havok::Constraint_ComputeContactNormals	2004	NOFILE; last note: deferred: large Havok function (2004B)
+retry_203	00af5a70	Havok::Phys_BvTreeQuery	2027	NOFILE; last note: deferred: large Havok function (2027B)
+retry_204	00af6b00	Havok::FUN_00af6b00	2032	NOFILE; last note: deferred: large Havok function (2026B)
+retry_205	006aad60	Obj_ProcessAndSerialize	2041	PARTIAL 5.6% 006aad60_Obj_ProcessAndSerialize.cpp; last note: large far function skipped
+retry_206	00567f20	Tile_QueryGridRegion	2057	PARTIAL 10.5% 00567f20_Tile_QueryGridRegion.cpp; last note: large far function skipped
+retry_207	00bd8470	Havok::Physics_JointSolverProfileStep	2072	NOFILE; last note: skipped MISSING Havok 2072B
+retry_208	00b2e2f0	Havok::FUN_00b2e2f0	2074	NOFILE; last note: deferred: large Havok function (2067B)
+retry_209	00b67162	Havok::FUN_00b67162	2076	NOFILE; last note: skipped MISSING Havok 2063B
+retry_210	00bec940	Havok::Solver_AccumulateRowTerms	2083	NOFILE; last note: skipped MISSING Havok 2083B
+retry_211	009df4e0	Wwise::FUN_009df4e0	2092	NOFILE; last note: skipped: 2KB+ Wwise DSP effect
+retry_212	00b383a0	Havok::FUN_00b383a0	2112	NOFILE; last note: deferred: large Havok function (2090B)
+retry_213	00a44fc0	Havok_FUN_00a44fc0	2118	NOFILE; last note: deferred large function (2118B)
+retry_214	00b1b430	Havok::Physics_BroadPhaseUpdate	2138	NOFILE; last note: large havok function skipped
+retry_215	0092a1b0	Anim_UpdateRigPositions	2154	PARTIAL 35.7% 0092a1b0_Anim_UpdateRigPositions.cpp; last note: skipped 35.7% (loop reg swap & EH)
+retry_216	009e1980	Wwise::Codec_SetupChannels	2172	NOFILE; last note: skipped: 2KB+ Wwise::Codec_SetupChannels
+retry_217	00a9d1a0	Havok::HkAnim_WriteAtomsBlock	2195	NOFILE; last note: skipped MISSING Havok 2195B
+retry_218	00b36c30	Havok::Opcode_ProcessStream	2204	NOFILE; last note: deferred: large Havok function (1960B)
+retry_219	00ae6150	Havok::Anim_SampleTransforms	2205	NOFILE; last note: deferred: large Havok anim sampler (2205B)
+retry_220	00b54780	Havok_FUN_00b54780	2253	NOFILE; last note: deferred large function (2253B)
+retry_221	0081aeb0	sr::Bot_Fire::vf32	2265	PARTIAL 10% 0081aeb0_sr_Bot_Fire_vf32.cpp; last note: large far function skipped
+retry_222	006d4940	PixelStorm::RibbonRenderer::vf14	2286	PARTIAL 11.8% 006d4940_PixelStorm_RibbonRenderer_vf14.cpp; last note: large far function skipped
+retry_223	00a9def0	Havok::Ragdoll_ParseConstraintAtoms	2295	NOFILE; last note: skipped MISSING Havok 2295B
+retry_224	00bc9db0	Anim_UpdateInterpolation	2301	PARTIAL 23.4% 00bc9db0_Anim_UpdateInterpolation.cpp; last note: large far function skipped
+retry_225	00bdd160	Havok::Physics_SolveContactBlock	2305	NOFILE; last note: deferred: large Havok function (2305B)
+retry_226	00b51c90	Havok::FUN_00b51c90	2338	NOFILE; last note: skipped MISSING Havok 2338B
+retry_227	009f6f10	Wwise::Filter_SetupProcessorByMode	2372	NOFILE; last note: blocked: .text-embedded switch jump table at 009f7834 unmasked by check.py
+retry_228	009dfd10	Wwise::Audio_UpdateFadeParams	2381	NOFILE; last note: skipped: 2381B 7.1-ch SSE delay DSP (same reg-alloc pattern as 009de910)
+retry_229	00871160	sr::Vision::vf16	2395	PARTIAL 26.4% 00871160_sr_Vision_vf16.cpp; last note: large far function skipped
+retry_230	007f76b0	FUN_007f76b0	2405	PARTIAL 19% 007f76b0_FUN_007f76b0.cpp; last note: large far function skipped
+retry_231	00c0af80	Havok::Physics_IntegrateStateList	2431	NOFILE; last note: skipped MISSING Havok 2431B
+retry_232	00b27ec0	Havok_FUN_00b27ec0	2456	NOFILE; last note: deferred large function (2456B)
+retry_233	009656a0	FUN_009656a0	2470	PARTIAL 24.8% 009656a0_FUN_009656a0.cpp; last note: large far function skipped
+retry_234	00bbfaa0	Basis_BuildFromPoints	2475	PARTIAL 17.5% 00bbfaa0_Basis_BuildFromPoints.cpp; last note: large far function skipped
+retry_235	00b62210	Havok::Collide_SegmentWithRadius	2482	NOFILE; last note: deferred: large Havok function (2482B)
+retry_236	00bf5330	Havok::Physics_ApplyCollisionBlend	2554	NOFILE; last note: skipped MISSING Havok 2554B
+retry_237	00bbf080	Geom_BuildPlaneBasis	2587	PARTIAL 20.3% 00bbf080_Geom_BuildPlaneBasis.cpp; last note: large far function skipped
+retry_238	0076eda0	Ui_UpdateSlotsByMode	2648	PARTIAL 26.1% 0076eda0_Ui_UpdateSlotsByMode.cpp; last note: large far function skipped
+retry_239	00af5000	Havok::Collision_ProjectHullExtentsB	2660	NOFILE; last note: large havok function skipped
+retry_240	00bed6f0	Havok::Mesh_BuildTangentFrame	2680	NOFILE; last note: skipped MISSING Havok 2680B
+retry_241	00719110	FUN_00719110	2701	NOFILE; last note: partial wide-string-to-enum parser (v2 2716B vs 2701B; tail-merged out=val vs edi caching)
+retry_242	0096d3a0	Cam_UpdateFromTargetState	2726	PARTIAL 23% 0096d3a0_Cam_UpdateFromTargetState.cpp; last note: large far function skipped
+retry_243	0053e3a0	Camera_SetupOrthoViewport	2817	PARTIAL 36% 0053e3a0_Camera_SetupOrthoViewport.cpp; last note: large far function skipped
+retry_244	00687e20	PCNetwork::TeamIdentifier::ctor_dtor	2832	PARTIAL 32.8% 00687e20_PCNetwork_TeamIdentifier_ctor_dtor.cpp; last note: skipped 32.8%
+retry_245	00bd4f80	Fx_UpdateFadeState	2850	PARTIAL 27.4% 00bd4f80_Fx_UpdateFadeState.cpp; last note: large far function skipped
+retry_246	004429a0	Ui_BuildEntryStrings	2908	PARTIAL 26.3% 004429a0_Ui_BuildEntryStrings.cpp; last note: large far function skipped
+retry_247	00962950	std::bad_alloc::ctor_dtor	2922	PARTIAL 21.1% 00962950_std_bad_alloc_ctor_dtor.cpp; last note: large far function skipped
+retry_248	009634c0	std::bad_alloc::ctor_dtor	2922	PARTIAL 18.9% 009634c0_std_bad_alloc_ctor_dtor.cpp; last note: large far function skipped
+retry_249	00964030	std::bad_alloc::ctor_dtor	2922	PARTIAL 19% 00964030_std_bad_alloc_ctor_dtor.cpp; last note: large far function skipped
+retry_250	00873cf0	sr::Smartlink::vf17	2965	PARTIAL 24.3% 00873cf0_sr_Smartlink_vf17.cpp; last note: skipped (large Smartlink update with different spill and vector scheduling)
+retry_251	00af3680	Havok::FUN_00af3680	2970	NOFILE; last note: large havok function skipped
+retry_252	008feca0	Physics_ApplyPenetrationResponse	3040	PARTIAL 27% 008feca0_Physics_ApplyPenetrationResponse.cpp; last note: large far function skipped
+retry_253	00779cf0	sr::srAI::vf9B	3050	PARTIAL 29.4% 00779cf0_sr_srAI_vf9B.cpp; last note: large far function skipped
+retry_254	00bebd30	Havok::FUN_00bebd30	3084	NOFILE; last note: deferred: large Havok function (3084B)
+retry_255	00933210	Connect::ParamErrorBase::ctor_dtor	3110	PARTIAL 22.7% 00933210_Connect_ParamErrorBase_ctor_dtor.cpp; last note: large far function skipped
+retry_256	00b30fc0	Havok::FUN_00b30fc0	3111	NOFILE; last note: deferred: large Havok function (3104B)
+retry_257	00bd4340	Light_ComputeCoefficients	3125	PARTIAL 25.7% 00bd4340_Light_ComputeCoefficients.cpp; last note: large far function skipped
+retry_258	00b353f0	Havok::FUN_00b353f0	3148	NOFILE; last note: deferred: large Havok function (2920B)
+retry_259	00adb4e0	Havok::Havok_SolveBatchedRows	3172	NOFILE; last note: deferred: large Havok solver (3166B)
+retry_260	00af7e00	Havok::FUN_00af7e00	3244	NOFILE; last note: deferred: large Havok function (3212B)
+retry_261	00a9e7f0	Havok::Load_AtomsBasisPivot	3305	NOFILE; last note: skipped MISSING Havok 3305B
+retry_262	00b10260	Havok::Dist_ComputeMinMaxSquared	3311	NOFILE; last note: skipped MISSING Havok 3311B
+retry_263	00af9fa0	Havok::FUN_00af9fa0	3334	NOFILE; last note: deferred: large Havok function (3334B)
+retry_264	00afe920	Havok::FUN_00afe920	3423	NOFILE; last note: deferred: large Havok function (3423B)
+retry_265	00b61490	Havok::FUN_00b61490	3448	NOFILE; last note: deferred: large Havok function (3439B)
+retry_266	00bbdbc0	FUN_00bbdbc0	3450	NOFILE; last note: deferred large function (3450B)
+retry_267	00b2ca40	Havok::FUN_00b2ca40	3577	NOFILE; last note: large havok function skipped
+retry_268	00ae6be0	Havok::FUN_00ae6be0	3649	NOFILE; last note: deferred: large Havok function (3649B)
+retry_269	00bf5d30	Havok::Physics_StepSolverPass	3706	NOFILE; last note: skipped MISSING Havok 3706B
+retry_270	006048d0	gaia::AIMap_NodePath::vf02	3957	PARTIAL 24.4% 006048d0_gaia_AIMap_NodePath_vf02.cpp; last note: skipped 24.4%
+retry_271	00b93564	Msg_HandleRangeEvent	4040	PARTIAL 25.4% 00b93564_Msg_HandleRangeEvent.cpp; last note: large far function skipped
+retry_272	006501c0	Netlib::TransferAuthorityResponseMessage::ctor_dtor	4053	PARTIAL 52.4% 006501c0_Netlib_TransferAuthorityResponseMessage_ctor_dtor.cpp; last note: large far function skipped
+retry_273	00aecba0	Havok::FUN_00aecba0	4100	NOFILE; last note: large havok function skipped
+retry_274	00aedbb0	Havok::FUN_00aedbb0	4148	NOFILE; last note: large havok function skipped
+retry_275	00afcd60	Havok::Physics_TestObbSeparation	4151	NOFILE; last note: deferred: large Havok function (4151B)
+retry_276	005ed0f0	UI_DrawLabelBox	4161	PARTIAL 58.4% 005ed0f0_UI_DrawLabelBox.cpp; last note: skipped 58.4% 4161B (register & repeated map lookup diffs)
+retry_277	006d1920	PixelStorm::TriTubeRenderer::vf14	4191	PARTIAL 17.6% 006d1920_PixelStorm_TriTubeRenderer_vf14.cpp; last note: large far function skipped
+retry_278	00979dd0	Timer_AdvanceFloatFields	4240	PARTIAL 47.4% 00979dd0_Timer_AdvanceFloatFields.cpp; last note: skipped 47.4% 4240B (orbit spills & register order)
+retry_279	006654a0	Sprocket_ReaderWriterStart	4257	PARTIAL 35% 006654a0_Sprocket_ReaderWriterStart.cpp; last note: large far function skipped
+retry_280	00b12630	Havok::FUN_00b12630	4298	NOFILE; last note: deferred: large Havok function (4298B)
+retry_281	0088f550	sr::Weapon::vf01	4344	PARTIAL 65.2% 0088f550_sr_Weapon_vf01.cpp; last note: skipped 65.2% 4344B (array resize stack slots)
+retry_282	00b038d0	Havok::Math_AbsValue	4459	NOFILE; last note: deferred: large Havok function (4453B)
+retry_283	00af0870	Havok::FUN_00af0870	4472	NOFILE; last note: large havok function skipped
+retry_284	00732e60	Obj_InitDefaultTables	4474	PARTIAL 14.1% 00732e60_Obj_InitDefaultTables.cpp; last note: prior 14.1; deferred large func (4474B)
+retry_285	009e52f0	Wwise::Mix_BlendFloatArrays	4588	NOFILE; last note: skipped: 4588B SSE float array mixer
+retry_286	00b2eb10	Havok::FUN_00b2eb10	4598	NOFILE; last note: deferred: large Havok function (4598B)
+retry_287	00aea4c0	Havok::FUN_00aea4c0	4636	NOFILE; last note: large havok function skipped
+retry_288	00b0d7c0	Havok::FUN_00b0d7c0	4638	NOFILE; last note: deferred: switch jump table func (larger than 60B stub)
+retry_289	00896190	Calc_LargeFloatPipeline	4710	PARTIAL 22.5% 00896190_Calc_LargeFloatPipeline.cpp; last note: prior 22.5; deferred large func (4710B)
+retry_290	00b15a80	Havok::FUN_00b15a80	4776	NOFILE; last note: deferred: large Havok function (4532B)
+retry_291	00afb2e0	Havok::FUN_00afb2e0	4900	NOFILE; last note: skipped MISSING Havok 4900B
+retry_292	007b97d0	sr::Biped::vf2C	4968	PARTIAL 29.8% 007b97d0_sr_Biped_vf2C.cpp; last note: large far function skipped
+retry_293	009e64e0	Wwise::Filter_ProcessDelayLines	5187	NOFILE; last note: skipped: 5KB+ Wwise::Filter_ProcessDelayLines
+retry_294	0086c630	sr::Strangle::vf2F	5293	PARTIAL 13.7% 0086c630_sr_Strangle_vf2F.cpp; last note: skipped 13.7% 5293B (SHAPE +67B)
+retry_295	00b07ea0	Havok::FUN_00b07ea0	5297	NOFILE; last note: skipped MISSING Havok 5297B
+retry_296	00aeb6e0	Havok::FUN_00aeb6e0	5304	NOFILE; last note: large havok function skipped
+retry_297	0090f600	Collision_TestSweep	5348	PARTIAL 49.8% 0090f600_Collision_TestSweep.cpp; last note: large far function skipped
+retry_298	009719f0	sr::Biped::vf8B	5425	PARTIAL 23.9% 009719f0_sr_Biped_vf8B.cpp; last note: prior 23.9; deferred large func (5404B)
+retry_299	00bf3cb0	Havok::Solver_ComputeRowJacobian	5482	NOFILE; last note: deferred: large Havok function (5482B)
+retry_300	0066df20	Net_UpdateTimedStep	5532	PARTIAL 18% 0066df20_Net_UpdateTimedStep.cpp; last note: skipped 18.0% 5511B (CALLS 111 vs 110)
+retry_301	00508340	FUN_00508340	5602	PARTIAL 12.6% 00508340_FUN_00508340.cpp; last note: skipped 12.6
+retry_302	008e00d0	sr::VTV::vf59	5813	PARTIAL 12.4% 008e00d0_sr_VTV_vf59.cpp; last note: prior 12.4; deferred large func (5813B)
+retry_303	00b0eb80	Havok::FUN_00b0eb80	5854	NOFILE; last note: deferred: large Havok function (5803B)
+retry_304	0055aef0	Elemental::Snapshot::vf01	5885	PARTIAL 29.7% 0055aef0_Elemental_Snapshot_vf01.cpp; last note: prior 29.7; deferred large func (5816B)
+retry_305	00b09ac0	Havok::Havok_ComputeCollisionPair	5969	NOFILE; last note: deferred: large Havok function (5899B)
+retry_306	0096eca0	std::bad_alloc::ctor_dtor	6111	PARTIAL 25.6% 0096eca0_std_bad_alloc_ctor_dtor.cpp; last note: skipped 25.6% 6013B (CALLS 16 vs 34)
+retry_307	00405aa0	FUN_00405aa0	6116	PARTIAL 59.3% 00405aa0_FUN_00405aa0.cpp; last note: large far function skipped
+retry_308	006512c0	Netlib::DyconetConnection::vf06	6181	PARTIAL 42.4% 006512c0_Netlib_DyconetConnection_vf06.cpp; last note: large far function skipped
+retry_309	00bf06c0	Havok::Anim_EvaluateBoneTracks	6265	NOFILE; last note: deferred: large Havok function (6263B)
+retry_310	004c4340	Mat4_MultiplyTransforms	6271	PARTIAL 23.6% 004c4340_Mat4_MultiplyTransforms.cpp; last note: prior 23.6; deferred large func (6265B)
+retry_311	008a7c80	FUN_008a7c80	6464	PARTIAL 28.4% 008a7c80_FUN_008a7c80.cpp; last note: prior 28.4; deferred large func (6394B)
+retry_312	00a07020	Wwise::Filter_ComputeBlockOffsets	6617	NOFILE; last note: skipped: 6.6KB+ Wwise::Filter_ComputeBlockOffsets
+retry_313	00a08a00	Wwise::Filter_CountBlockBits	6900	NOFILE; last note: skipped: 6.9KB+ Wwise::Filter_CountBlockBits
+retry_314	00c18080	Havok::FUN_00c18080	7080	NOFILE; last note: skipped MISSING Havok 6969B
+retry_315	00b13700	Havok::FUN_00b13700	7170	NOFILE; last note: deferred: large Havok function (7170B)
+retry_316	00a0a500	Wwise::FUN_00a0a500	7281	NOFILE; last note: skipped: 7.2KB+ Wwise::FUN_00a0a500
+retry_317	006af7e0	PixelStorm::Component::vf1A	7401	PARTIAL 51.3% 006af7e0_PixelStorm_Component_vf1A.cpp; last note: prior 51.3; deferred large func (7401B)
+retry_318	00a0c180	Wwise::FUN_00a0c180	7534	NOFILE; last note: skipped: 7.5KB+ Wwise::FUN_00a0c180
+retry_319	009553e0	sr::srAIEntity::vf01	8060	PARTIAL 47.5% 009553e0_sr_srAIEntity_vf01.cpp; last note: prior 47.5; deferred large func (7941B)
+retry_320	009e7930	Wwise::Filter_ProcessBlocksA	8364	NOFILE; last note: skipped: 8.3KB+ Wwise::Filter_ProcessBlocksA
+retry_321	00aff990	Havok::Havok_ProcessContactManifold	8404	NOFILE; last note: deferred: large Havok function (8398B)
+retry_322	006cb9b0	PixelStorm::HexTubeRenderer::vf14	8660	PARTIAL 77.3% 006cb9b0_PixelStorm_HexTubeRenderer_vf14.cpp; last note: large far function skipped
+retry_323	009f8040	Wwise::Filter_ProcessBlocksRampA	8784	NOFILE; last note: skipped: 8.7KB+ Wwise::Filter_ProcessBlocksRampA
+retry_324	00a36189	FUN_00a36189	11497	NOFILE; last note: deferred large function (11497B)
+retry_325	00a38e72	FUN_00a38e72	11497	NOFILE; last note: deferred large function (11497B)
+retry_326	009e99e0	Wwise::Filter_ProcessBlocksB	11585	NOFILE; last note: skipped: 11.5KB+ Wwise::Filter_ProcessBlocksB
+retry_327	009fa290	Wwise::Filter_ProcessBlocksRampB	12128	NOFILE; last note: skipped: 12.1KB+ Wwise::Filter_ProcessBlocksRampB
+retry_328	00be6010	Havok::FUN_00be6010	16424	NOFILE; last note: deferred: large Havok function (16294B)
+retry_329	009ec730	Wwise::Math_TransformBlockFloat	16544	NOFILE; last note: skipped: 16544B unrolled SSE DSP mega-function
+retry_330	009fd1f0	Wwise::FUN_009fd1f0	17112	NOFILE; last note: skipped: 17112B unrolled SSE DSP mega-function
+retry_331	009f07d0	Wwise::Geom_ComputeContactPoints	19419	NOFILE; last note: skipped: 19419B unrolled SSE DSP mega-function
+retry_332	00a014d0	Wwise::FUN_00a014d0	20329	NOFILE; last note: skipped: 20KB+ Wwise::FUN_00a014d0
+retry_333	00c02460	Havok::Physics_BuildJacobianRow	22068	NOFILE; last note: skipped MISSING Havok 21948B
+retry_334	00bfc200	Havok::Img_BlendPixelRows	25180	NOFILE; last note: skipped MISSING Havok 25072B
+retry_335	00c11850	Havok_FUN_00c11850	25232	NOFILE; last note: deferred large function (25232B)
+retry_336	00994640	Wwise::Pool_FreeAllNodes	106	PARTIAL 99.1% 00994640_Wwise_Pool_FreeAllNodes.cpp; last note: partial; Pool::Term (stride 12), 1B diff
+retry_336	009b9df0	Wwise::Node_GetInheritedByteValue	62	PARTIAL 98.4% 009b9df0_Wwise_Node_GetInheritedByteValue.cpp; last note: mov eax,[eax+10] vs [ecx+10]
+retry_336	004ca8f0	Adept::ReceiverDataMessageOf<int>::ctor_dtor	55	PARTIAL 98.2% 004ca8f0_Adept_ReceiverDataMessageOf_ctor_dtor.cpp; last note: MATCH via BaseMsg(4,1,0) + Msg(m_10=1) stack msg
+retry_336	009c3a90	Wwise::Obj_SetRandomizedValue2	95	PARTIAL 97.9% 009c3a90_Wwise_Obj_SetRandomizedValue2.cpp; last note: COMPILER 1310, 0x30/0x34 reg swap
+retry_336	009c3e80	Wwise::Rand_CallVf90WithOffset	95	PARTIAL 97.9% 009c3e80_Wwise_Rand_CallVf90WithOffset.cpp; last note: COMPILER 1310, 0x30/0x34 reg swap
+retry_337	009c3f50	Wwise::Rand_CallVf90WithOffsetB	95	PARTIAL 97.9% 009c3f50_Wwise_Rand_CallVf90WithOffsetB.cpp; last note: COMPILER 1310, 0x30/0x34 reg swap
+retry_337	009c44b0	Wwise::Rand_CallVfACWithOffset	95	PARTIAL 97.9% 009c44b0_Wwise_Rand_CallVfACWithOffset.cpp; last note: COMPILER 1310, 0x30/0x34 reg swap
+retry_337	009b5180	Wwise::Table_SetOrPushFlagEntry	93	PARTIAL 97.8% 009b5180_Wwise_Table_SetOrPushFlagEntry.cpp; last note: COMPILER 1310, stack slot reuse k2 vs k1
+retry_337	009bd1b0	Wwise::Vec_EraseAt0xc	83	PARTIAL 97.6% 009bd1b0_Wwise_Vec_EraseAt0xc.cpp; last note: COMPILER 1310, stack slot reuse k2 vs k1
+retry_338	00696ee0	Netlib::KeyPair::ctor_dtor	2439	PARTIAL 97.2% 00696ee0_Netlib_KeyPair_ctor_dtor.cpp; last note: matched by loading cached LogSlot* before the 4 counter updates in PARTY_LOG_WITH_STMT
+retry_339	009a9800	Wwise::Counter_GetTotalWithRandom	72	PARTIAL 97.2% 009a9800_Counter_GetTotalWithRandom.cpp; last note: partial (0x18/0x1c add operand order)
+retry_340	00503620	sr::srSector::vf31	2477	PARTIAL 96.1% 00503620_sr_srSector_vf31.cpp; last note: still 96.1% (stack slot permutation & inner Distance X load order)
+retry_341	009b3580	Wwise::Obj_LazyCreateCached44	82	PARTIAL 95.1% 009b3580_Wwise_Obj_LazyCreateCached44.cpp; last note: push edi / reg order
+retry_341	00aa77f0	Havok::Havok_ProfiledStepBroadPhase	872	PARTIAL 95.1% 00aa77f0_Havok_ProfiledStepBroadPhase.cpp; last note: frame 0x30 vs 0x24; queued-op local does not share slot with hkLocalArray
+retry_341	00be3070	Havok::Constraint_ComputeFrames	884	PARTIAL 95.1% 00be3070_Constraint_ComputeFrames.cpp; last note: loop setup order and x87 operand choices differ
+retry_342	009d6290	Wwise::Parser_ReadTokenResult	101	PARTIAL 95% 009d6290_Wwise_Parser_ReadTokenResult.cpp; last note: partial; 101/101B, reg swap eax/edx on vf30 call
+retry_342	009a32e0	Wwise::AK_AllocArray	115	PARTIAL 94.8% 009a32e0_Wwise_AK_AllocArray.cpp; last note: partial; exact 115B, ebx/ebp reg swap only
+retry_342	00bd9220	Havok::Xml_FindChildOffsetPair	58	PARTIAL 94.8% 00bd9220_Xml_FindChildOffsetPair.cpp; last note: matched
+retry_343	00c1b8c0	Havok::Mat4_Invert	375	PARTIAL 94.7% 00c1b8c0_Mat4_Invert.cpp; last note: 8 of 18 cross-product fld/fmul operand orders canonicalized
+retry_343	00b0b220	Havok::Physics_ProjectPointAlongEdge	643	PARTIAL 94.6% 00b0b220_Physics_ProjectPointAlongEdge.cpp; last note: prologue loads 4 cache dims serially through edx
+retry_343	009d3650	Wwise::Audio_ComputeRoundedPowState	107	PARTIAL 94.4% 009d3650_Wwise_Audio_ComputeRoundedPowState.cpp; last note: partial; 107/107B, fstp/mov eax swap
+retry_344	009d91d0	Wwise_FUN_009d91d0	94	PARTIAL 93.6% 009d91d0_Wwise_FUN_009d91d0.cpp; last note: COMPILER 1310, float+int return
+retry_344	009c4b90	Wwise::Class_BroadcastToMatching	83	PARTIAL 92.8% 009c4b90_Wwise_Class_BroadcastToMatching.cpp; last note: COMPILER 1310, ebx/ebp/edi reg order on Reinsert
+retry_344	009e0ad0	Wwise_FUN_009e0ad0	90	PARTIAL 92.2% 009e0ad0_Wwise_FUN_009e0ad0.cpp; last note: COMPILER 1310 /arch:SSE, xmm0/xmm1 reg swap
+retry_344	0098e990	Wwise::Msg_QueueAndSignal	96	PARTIAL 91.7% 0098e990_Wwise_Msg_QueueAndSignal.cpp; last note: COMPILER 1310, push esi scheduling
+retry_344	0098e9f0	Wwise::Cmd_QueueAndSignal2	96	PARTIAL 91.7% 0098e9f0_Wwise_Cmd_QueueAndSignal2.cpp; last note: COMPILER 1310, push esi scheduling
+retry_345	0098eb20	Wwise::Msg_PostEvent4	96	PARTIAL 91.7% 0098eb20_Wwise_Msg_PostEvent4.cpp; last note: COMPILER 1310, push esi scheduling
+retry_345	0098ed30	Wwise::Thread_PostMessage	96	PARTIAL 91.7% 0098ed30_Wwise_Thread_PostMessage.cpp; last note: COMPILER 1310, push esi scheduling
+retry_345	004f95b0	Math_QuatRotateResidual	1328	PARTIAL 91.5% 004f95b0_Math_QuatRotateResidual.cpp; last note: already-squeezed SSE2 operand-role plateau
+retry_346	0098e790	Wwise::Cmd_QueueAndSignal	82	PARTIAL 91.5% 0098e790_Cmd_QueueAndSignal.cpp; last note: partial (instruction scheduling around g_mgr)
+retry_346	0089a5a0	sr::Condition_Sound::vf32	64	PARTIAL 90.6% 0089a5a0_sr_Condition_Sound_vf32.cpp; last note: add esp,4 vs mov [esi+0x21],al in case 1
+retry_346	009acc80	Wwise::Queue_DrainVirtual	64	PARTIAL 90.6% 009acc80_Wwise_Queue_DrainVirtual.cpp; last note: eax/ecx swap
+retry_347	0056ba30	Matrix_LerpBlend	3981	PARTIAL 90.3% 0056ba30_Matrix_LerpBlend.cpp; last note: still 90.3% (FP scheduling under /O2)
+retry_348	0043f410	Msg_ShowLiveSignInPrompt	1751	PARTIAL 90.1% 0043f410_Msg_ShowLiveSignInPrompt.cpp; last note: 1751B exact length; EH stack packing sub esp 0x44 vs 0x40
+retry_348	00552480	Class_AppendIndexCount	99	PARTIAL 89.9% 00552480_Class_AppendIndexCount.cpp; last note: esi/edi register swap between group and entry
+retry_348	005524f0	Counter_AddEntryWithFirst	99	PARTIAL 89.9% 005524f0_Counter_AddEntryWithFirst.cpp; last note: clone of 00552480
+retry_349	007646c0	sr::srGameTypeExtraction::vf1E	88	PARTIAL 89.8% 007646c0_sr_srGameTypeExtraction_vf1E.cpp; last note: Update arg evaluation schedules edx load before push eax
+retry_349	00670c00	Buffer_ClearAndZero	48	PARTIAL 89.6% 00670c00_Buffer_ClearAndZero.cpp; last note: push eax vs mov [esi+4],0 order
+retry_349	00b3ab80	Havok::FUN_00b3ab80	106	PARTIAL 89.6% 00b3ab80_FUN_00b3ab80.cpp; last note: first zero store precedes edi save/load
+retry_349	004cf010	Adept::SectorMap::ctor_dtor	57	PARTIAL 89.5% 004cf010_Adept_SectorMap_ctor_dtor.cpp; last note: MATCH via Sub member struct default ctor
+retry_349	005511a0	Class_RegisterSlotCounter	93	PARTIAL 89.2% 005511a0_Class_RegisterSlotCounter.cpp; last note: esi/edi register swap between this and entry
+retry_350	00551260	Table_RegisterEntry	93	PARTIAL 89.2% 00551260_Table_RegisterEntry.cpp; last note: clone of 005511a0
+retry_350	005512c0	Table_RegisterEntryB	93	PARTIAL 89.2% 005512c0_Table_RegisterEntryB.cpp; last note: clone of 005511a0
+retry_350	007a01f0	sr::srSector::vf2B	90	PARTIAL 88.9% 007a01f0_sr_srSector_vf2B.cpp; SISTER 00960680 80%; last note: MATCH: normal virtual Query(void* a) for virtual tail jmp
+retry_350	00505c40	Range_CopyRecords48	105	PARTIAL 88.6% 00505c40_Range_CopyRecords48.cpp; last note: destination induction pointer offset differs
+retry_350	009c6140	Wwise::Ctor_SetVtblsAndDefaults	79	PARTIAL 88.6% 009c6140_Ctor_SetVtblsAndDefaults.cpp; last note: partial (Base1 vtable and f4 store order)
+retry_351	0085f180	Array_CallVirtualIfNotFlag	83	PARTIAL 88% 0085f180_Array_CallVirtualIfNotFlag.cpp; SISTER 0085f130 88%; last note: end and arg swap ebx and ebp
+retry_351	007a0190	sr::srSector::vf2C	90	PARTIAL 87.8% 007a0190_sr_srSector_vf2C.cpp; SISTER 00960680 80%; last note: MATCH: normal virtual Query(void* a) for virtual tail jmp
+retry_352	008eba60	FUN_008eba60	2419	PARTIAL 87.5% 008eba60_FUN_008eba60.cpp; last note: still 87.5% (sqrt rounding & tail-merge)
+retry_353	009b0390	Wwise::Obj_CreateAndInit140	72	PARTIAL 87.5% 009b0390_Obj_CreateAndInit140.cpp; last note: partial (final two return blocks swapped)
+retry_353	0099f0e0	Wwise::Obj_DecRefAndFinish	47	PARTIAL 87.2% 0099f0e0_Wwise_Obj_DecRefAndFinish.cpp; last note: COMPILER 1310, ecx/edx swap
+retry_353	00488a10	w_swscanf_s	44	PARTIAL 86.4% 00488a10_w_swscanf_s.cpp; last note: eax/ecx swapped vs original
+retry_353	0098e3a0	Wwise::Queue_ReadHeadIndexLocked	50	PARTIAL 86% 0098e3a0_Wwise_Queue_ReadHeadIndexLocked.cpp; last note: COMPILER 1310, cmp operand order
+retry_353	00bb44a0	Vec4_MulAddComponents	57	PARTIAL 86% 00bb44a0_Vec4_MulAddComponents.cpp; last note: MATCH via a.x * b.x + c.x order
+retry_354	009c37c0	Wwise_FUN_009c37c0	92	PARTIAL 85.9% 009c37c0_Wwise_FUN_009c37c0.cpp; last note: COMPILER 1310, final 4 store order differs
+retry_354	0066b800	Init_ClearBufferStruct	41	PARTIAL 85.4% 0066b800_Init_ClearBufferStruct.cpp; last note: same 41B instructions, two zero stores swapped with memset pushes
+retry_354	006b86b0	PixelStorm::ParticleSystemInstance::vf1B	96	PARTIAL 85.4% 006b86b0_PixelStorm_ParticleSystemInstance_vf1B.cpp; SISTER 008317a0 78%; last note: MATCH: normal virtual V(void* a) for virtual tail jmp
+retry_354	00997760	Wwise::Class_DestroyLocks	88	PARTIAL 85.2% 00997760_Wwise_Class_DestroyLocks.cpp; last note: COMPILER 1310, Base vftable store placement
+retry_354	009b8b70	Wwise_FUN_009b8b70	70	PARTIAL 84.3% 009b8b70_Wwise_FUN_009b8b70.cpp; last note: partial eax/edx regalloc swap
+retry_355	007d8150	Dispatch_VtblSlot74IfChanged	69	PARTIAL 84.1% 007d8150_Dispatch_VtblSlot74IfChanged.cpp; last note: tail jmp to vcall slot 0x74 not produced after stack addr args
+retry_355	0066b930	Ring_ClearCompletedBits	67	PARTIAL 83.6% 0066b930_Ring_ClearCompletedBits.cpp; last note: zero/hi register swap between ebx and edx
+retry_355	00744e10	Lookup_GetRangeByIndex	83	PARTIAL 83.1% 00744e10_Lookup_GetRangeByIndex.cpp; last note: register selection in conditional pair copy
+retry_355	00744e70	Obj_GetPairByFlag	83	PARTIAL 83.1% 00744e70_Obj_GetPairByFlag.cpp; last note: clone of 00744e10
+retry_355	008bb610	Array_CopyBackward10	47	PARTIAL 83% 008bb610_Array_CopyBackward10.cpp; last note: sub edx,eax ordered before cmp esi,ecx
+retry_356	00729520	sr::srLightManager::vf1F	2339	PARTIAL 82.9% 00729520_sr_srLightManager_vf1F.cpp; last note: still 82.9
+retry_357	00408bb0	Float_ClampToRange	64	PARTIAL 82.8% 00408bb0_Float_ClampToRange.cpp; last note: cvtps2pd/comisd branch order differs
+retry_357	009c12b0	Wwise::Curve_EvalInterp	64	PARTIAL 82.8% 009c12b0_Curve_EvalInterp.cpp; last note: fild/fsubr vs fld/fsub order
+retry_357	00af42b0	Havok::Table_RemoveByShortKey	63	PARTIAL 82.5% 00af42b0_Table_RemoveByShortKey.cpp; last note: ecx/edx swapped after t += 0xc
+retry_357	0044fb80	CSRSmartlinkHUD::vf12	60	PARTIAL 81.7% 0044fb80_CSRSmartlinkHUD_vf12.cpp; last note: scene pointer load hoisted before constant args
+retry_357	009c6f40	Wwise::Stream_ReadVoiceHeader	117	PARTIAL 81.2% 009c6f40_Wwise_Stream_ReadVoiceHeader.cpp; last note: partial: exact 117B, store scheduling order differs
+retry_358	009a9e70	Wwise::Audio_InitObjectDefaults	64	PARTIAL 79.7% 009a9e70_Wwise_Audio_InitObjectDefaults.cpp; last note: ecx/edx swap
+retry_358	008a6560	Array_ReleaseRangeRefs	67	PARTIAL 79.1% 008a6560_Array_ReleaseRangeRefs.cpp; SISTER 00420280 90%; last note: ebx/esi/edi allocation order
+retry_358	006744c0	w_RegEnumKeyA	54	PARTIAL 77.8% 006744c0_w_RegEnumKeyA.cpp; last note: prior status (w_RegEnumKeyA)
+retry_358	008fdd30	Wrap_CallWithDefaultFlags	40	PARTIAL 77.5% 008fdd30_Wrap_CallWithDefaultFlags.cpp; last note: same 40B instructions, arg load order a vs b differs
+retry_358	007a6640	Obj_InitTrackingState	52	PARTIAL 76.9% 007a6640_Obj_InitTrackingState.cpp; last note: partial v2 (52B vs 52B; m_98=arg vs m_00/m_90 order)
+retry_359	00751ff0	sr::srGameType::vf8A	60	PARTIAL 75% 00751ff0_sr_srGameType_vf8A.cpp; last note: original emits sete cl after cmp byte ptr 0x178
+retry_359	009d8750	Wwise_FUN_009d8750	99	PARTIAL 74.7% 009d8750_Wwise_FUN_009d8750.cpp; last note: partial; existing 74.7% (cl1310 regressed to 55.6%)
+retry_359	009c2d00	Wwise_FUN_009c2d00	94	PARTIAL 74.5% 009c2d00_Wwise_FUN_009c2d00.cpp; last note: COMPILER 1310, pad+int return
+retry_359	009c3300	Wwise_FUN_009c3300	94	PARTIAL 74.5% 009c3300_Wwise_FUN_009c3300.cpp; last note: COMPILER 1310, pad+int return
+retry_359	009c3ce0	Wwise_FUN_009c3ce0	94	PARTIAL 74.5% 009c3ce0_Wwise_FUN_009c3ce0.cpp; last note: COMPILER 1310, pad+int return
+retry_360	009c6fc0	Wwise::Ctor_DerivedDefaults	50	PARTIAL 74% 009c6fc0_Wwise_Ctor_DerivedDefaults.cpp; last note: COMPILER 1310, vtable store order
+retry_360	009c77d0	Wwise_FUN_009c77d0	56	PARTIAL 73.8% 009c77d0_Wwise_FUN_009c77d0.cpp; last note: clamped lerp; t<1.0f branch codegen
+retry_360	008fb3e0	Obj_SetPairAndNotify	38	PARTIAL 71.1% 008fb3e0_Obj_SetPairAndNotify.cpp; last note: same 38B instructions, store order [ecx+0x548]/[ecx+0x54c] swapped
+retry_360	00ba0a0c	Checksum_SumWords5Bit	38	PARTIAL 71.1% 00ba0a0c_Checksum_SumWords5Bit.cpp; last note: partial 38B vs 38B (mov edi,edi vs movzx ecx,cx + inc edx)
+retry_360	00782f40	Dispatch_SelectTarget	60	PARTIAL 70.3% 00782f40_Dispatch_SelectTarget.cpp; last note: a load hoisted before c==-1 test in original
+retry_361	009c7f70	Wwise::MemMgr_AllocPagesBySize	47	PARTIAL 70.2% 009c7f70_Wwise_MemMgr_AllocPagesBySize.cpp; last note: COMPILER 1310, eax/ecx swap + pool load
+retry_361	0050e980	Adept::Player::vf23	36	PARTIAL 69.4% 0050e980_Adept_Player_vf23.cpp; last note: partial 36B
+retry_361	009c5c50	Wwise::Obj_FreeBufferAndSelf	78	PARTIAL 69.2% 009c5c50_Obj_FreeBufferAndSelf.cpp; last note: partial (missing null-check before delete this)
+retry_361	009c5d00	Wwise::Obj_ScalarDeletingFreeB	78	PARTIAL 69.2% 009c5d00_Obj_ScalarDeletingFreeB.cpp; last note: partial (missing null-check before delete this)
+retry_361	00b48ad0	Havok::_anon_859F87D3::PackfileObjectsCollector::vf00	39	PARTIAL 69.2% 00b48ad0_PackfileObjectsCollector_vf00.cpp; SISTER 00656d30 88%; last note: MATCH: implicit scalar deleting dtor on derived class without /EHsc
+retry_362	009a16f0	Wwise::HashTable_FindAndAddRef	84	PARTIAL 69% 009a16f0_Wwise_HashTable_FindAndAddRef.cpp; last note: COMPILER 1310, partial
+retry_362	009c4df0	Wwise::Getter_RandomizedSum	99	PARTIAL 68.7% 009c4df0_Wwise_Getter_RandomizedSum.cpp; last note: partial; movzx vs xor+mov ax
+retry_362	009e0990	Wwise_FUN_009e0990	132	PARTIAL 67.4% 009e0990_Wwise_FUN_009e0990.cpp; last note: existing partial in matched/ (0xf65be0 vtable literal)
+retry_363	00a1284f	_StringCopyWorkerA@12	61	PARTIAL 67.2% 00a1284f__StringCopyWorkerA_12.cpp; last note: original compares count to literal 0 after loop
+retry_363	00bb48c5	Vec4_SplatSquaredSum	58	PARTIAL 67.2% 00bb48c5_Vec4_SplatSquaredSum.cpp; last note: return Vec4* dst with by-value Vec4 v and volatile v.w
+retry_363	009a40f0	Wwise::Pool_AllocNode56	116	PARTIAL 64.7% 009a40f0_Wwise_Pool_AllocNode56.cpp; last note: partial; Pool_AllocNode56 return 0 placement
+retry_363	009cec70	Wwise::Pool_AllocNodeFreeList	116	PARTIAL 64.7% 009cec70_Wwise_Pool_AllocNodeFreeList.cpp; last note: partial; Pool_AllocNodeFreeList return 0 placement
+retry_363	0099a3c0	Wwise::Table_FindEntryLocked	82	PARTIAL 64.6% 0099a3c0_Wwise_Table_FindEntryLocked.cpp; last note: return 0 block hoisted
+retry_364	00996ca0	Wwise_FUN_00996ca0	87	PARTIAL 64.4% 00996ca0_Wwise_FUN_00996ca0.cpp; last note: COMPILER 1310, improved 43.7% -> 64.4%
+retry_364	0099ef60	Wwise::Pool_TakeNextSlot	53	PARTIAL 64.2% 0099ef60_Wwise_Pool_TakeNextSlot.cpp; last note: AkArray::AddLast; return-0/last++ block order
+retry_364	0099feb0	Wwise::Pool_AllocIndex	53	PARTIAL 64.2% 0099feb0_Wwise_Pool_AllocIndex.cpp; last note: AkArray::AddLast; return-0/last++ block order
+retry_364	00770d50	sr::srAI::vf84	41	PARTIAL 63.4% 00770d50_sr_srAI_vf84.cpp; last note: null path single vs double reload of out
+retry_364	004b82a0	Obj_DestroyWithCritSection	60	PARTIAL 63.3% 004b82a0_Obj_DestroyWithCritSection.cpp; last note: list erase result reg and heap-global load order differ
+retry_365	009c0fd0	Wwise::Entries_FindByIdAndAttach	48	PARTIAL 62.5% 009c0fd0_Wwise_Entries_FindByIdAndAttach.cpp; last note: COMPILER 1310, pop esi / end reload
+retry_365	009c8a70	Wwise::Obj_InitDefaultsWithVtable	56	PARTIAL 60.7% 009c8a70_Wwise_Obj_InitDefaultsWithVtable.cpp; last note: MI ctor; vptr store ordering
+retry_365	009c1e90	Wwise::Factory_CreateObj34	94	PARTIAL 60.6% 009c1e90_Wwise_Factory_CreateObj34.cpp; last note: COMPILER 1310, vftable/bitfield order
+retry_365	00b8551d	Registry_MarkEntryLocked	58	PARTIAL 60.3% 00b8551d_Registry_MarkEntryLocked.cpp; last note: success block layout before LeaveCriticalSection
+retry_366	009b2590	Wwise_FUN_009b2590	183	PARTIAL 58.9% 009b2590_Wwise_FUN_009b2590.cpp; last note: existing partial not rewritten
+retry_366	0048e3e0	Pack_EncodeWordPair	57	PARTIAL 58.6% 0048e3e0_Pack_EncodeWordPair.cpp; last note: MATCH via unsigned int v = a temp
+retry_366	00658ec0	List_FindAndGetValue	53	PARTIAL 57.6% 00658ec0_List_FindAndGetValue.cpp; last note: prior status (List_FindAndGetValue)
+retry_367	0099ba80	Wwise::Pool_AllocNode	99	PARTIAL 57.6% 0099ba80_Wwise_Pool_AllocNode.cpp; last note: partial; exact 99B instructions, return 0 block placed at 0x3a vs 0xadf
+retry_367	0099bb90	Wwise::Pool_AllocNode20	99	PARTIAL 57.6% 0099bb90_Wwise_Pool_AllocNode20.cpp; last note: partial; exact 99B instructions, return 0 block placed at 0x3a vs 0xadf
+retry_367	009ac690	Wwise::Pool_AllocNode12	99	PARTIAL 57.6% 009ac690_Wwise_Pool_AllocNode12.cpp; last note: partial; exact 99B instructions, return 0 block placed at 0x3a vs 0xadf
+retry_367	009af960	Wwise::Pool_AllocNode	99	PARTIAL 57.6% 009af960_Wwise_Pool_AllocNode.cpp; last note: partial; exact 99B instructions, return 0 block placed at 0x3a vs 0xadf
+retry_367	009b4890	Wwise::Pool_AllocNode24	99	PARTIAL 57.6% 009b4890_Wwise_Pool_AllocNode24.cpp; last note: partial; exact 99B instructions, return 0 block placed at 0x3a vs 0xadf
+retry_368	009c96d0	Wwise::Pool_AllocFromFreeList	99	PARTIAL 57.6% 009c96d0_Wwise_Pool_AllocFromFreeList.cpp; last note: partial; exact 99B instructions, return 0 block placed at 0x3a vs 0xadf
+retry_368	009aa5a0	Wwise::Obj_SendInitMessage	60	PARTIAL 55% 009aa5a0_Wwise_Obj_SendInitMessage.cpp; last note: 24B Msg; eax/edx swap
+retry_368	009aa5e0	Wwise::Msg_SendHeaderRecord	60	PARTIAL 55% 009aa5e0_Wwise_Msg_SendHeaderRecord.cpp; last note: 24B Msg; eax/edx swap
+retry_368	009c0860	Wwise::Pool_AllocRecord	93	PARTIAL 53.8% 009c0860_Wwise_Pool_AllocRecord.cpp; last note: COMPILER 1310, partial
+retry_368	00466530	Heap_AllocWithFlags	61	PARTIAL 53.2% 00466530_Heap_AllocWithFlags.cpp; last note: dead first arg loaded into ecx in original; Pool::Alloc trial 52.5%
+retry_369	009d9ea0	Wwise::MemoryMgr_DestroyPoolFree	83	PARTIAL 53% 009d9ea0_Wwise_MemoryMgr_DestroyPoolFree.cpp; last note: COMPILER 1310, partial
+retry_369	004a45e0	Chain_GetRootValue	52	PARTIAL 52.8% 004a45e0_Chain_GetRootValue.cpp; last note: recursive if (n) return ...; else return ...;
+retry_369	004a46c0	Obj_GetFlagChained	52	PARTIAL 52.8% 004a46c0_Obj_GetFlagChained.cpp; last note: recursive if (n) return ...; else return ...;
+retry_369	0099d5c0	Wwise::Map_SetValueByKey	61	PARTIAL 52.5% 0099d5c0_Wwise_Map_SetValueByKey.cpp; last note: return 0x14 block hoisted
+retry_369	00b77946	Prop_SetFieldAtOffsetTag3	60	PARTIAL 52.4% 00b77946_Prop_SetFieldAtOffsetTag3.cpp; last note: h and p3 register order swapped
+retry_370	0042d9c0	CSRBasicTrainingLoading::vf07	62	PARTIAL 51.6% 0042d9c0_CSRBasicTrainingLoading_vf07.cpp; last note: default flags emit fcompi
+retry_370	009a3b70	Wwise::Table_GetValueWithFlag	104	PARTIAL 51% 009a3b70_Wwise_Table_GetValueWithFlag.cpp; last note: partial; 103B vs 104B (ebx/edi reg swap)
+retry_370	004641f0	std::bad_alloc::ctor_dtor	1868	PARTIAL 50.9% 004641f0_std_bad_alloc_ctor_dtor.cpp; last note: 1868B STL map/vector + switch table partial
+retry_371	00744d80	Table_GetPairAt	63	PARTIAL 50.8% 00744d80_Table_GetPairAt.cpp; last note: return Pair by value with ctor (sret ptr)
+retry_371	009c3230	Wwise::Obj_SetChildFlagVfCc	68	PARTIAL 50% 009c3230_Obj_SetChildFlagVfCc.cpp; last note: eax/ecx register swap on type == 0x10010
+retry_371	00bb7116	Global_ResetOnce	33	PARTIAL 48.5% 00bb7116_Global_ResetOnce.cpp; last note: volatile improved to 65.7%; saved esi across call differs
+retry_371	004bcba0	w_InterlockedCompareExchange	55	PARTIAL 46.7% 004bcba0_w_InterlockedCompareExchange.cpp; last note: prior status (w_InterlockedCompareExchange)
+retry_371	00a991f0	Havok_FUN_00a991f0	104	PARTIAL 46.4% 00a991f0_Havok_FUN_00a991f0.cpp; last note: partial 31.7% Havok accessor stack/bl
+retry_372	009a1c50	Wwise::Table_LookupPairByKey	88	PARTIAL 46.2% 009a1c50_Wwise_Table_LookupPairByKey.cpp; last note: COMPILER 1310, partial
+retry_372	009aab00	Wwise_FUN_009aab00	52	PARTIAL 46.2% 009aab00_Wwise_FUN_009aab00.cpp; SISTER 00959010 69% matched/00959010_sr_srAIEmotion_ctor_dtor.cpp; last note: Derived ctor; vptr/and-0xffff0000 ordering
+retry_372	0099d600	Wwise_FUN_0099d600	63	PARTIAL 44.4% 0099d600_Wwise_FUN_0099d600.cpp; last note: return 0x14 block hoisted
+retry_372	00b9fb1a	Stream_WriteBigEndianShort	35	PARTIAL 44.4% 00b9fb1a_Stream_WriteBigEndianShort.cpp; last note: VS2005 emits rol ax,8 instead of mov ch,al/mov cl,ah
+retry_372	008cf580	Obj_SetValue3F4IfCondition	60	PARTIAL 43.3% 008cf580_Obj_SetValue3F4IfCondition.cpp; last note: shift/mask folds to and 0x6000 instead of shr 13 and 3
+retry_373	008cf5c0	Flag_SetIfConditionMet	60	PARTIAL 43.3% 008cf5c0_Flag_SetIfConditionMet.cpp; last note: sister of 008cf580; shift/mask folds to and 0x6000
+retry_373	00938e00	sr::StateOfTheWorldChange::ctor_dtor	31	PARTIAL 41.9% 00938e00_sr_StateOfTheWorldChange_ctor_dtor.cpp; last note: 31B exact; mov [g_sotw_next_id], ecx store scheduled before vft/flag
+retry_373	00451240	CSettings_Control_Xbox_Advanced::vf04	61	PARTIAL 41% 00451240_CSettings_Control_Xbox_Advanced_vf04.cpp; last note: original falls through into set-name body after f5c test
+retry_373	00943850	Wrap_ListEraseByKeyField	61	PARTIAL 41% 00943850_Wrap_ListEraseByKeyField.cpp; last note: original adds 0x85c after pushing key addr in each branch
+retry_373	00b9a68b	Init_ZeroSevenFields	60	PARTIAL 40% 00b9a68b_Init_ZeroSevenFields.cpp; last note: original uses two float stack temps with fst
+retry_374	0099ea40	Wwise_FUN_0099ea40	33	PARTIAL 39.4% 0099ea40_Wwise_FUN_0099ea40.cpp; last note: kept existing 39.4% partial; esi=1 across call differs
+retry_374	00770c00	Obj_CheckModeIsThree	39	PARTIAL 38.5% 00770c00_Obj_CheckModeIsThree.cpp; last note: register allocation differs (eax vs ecx for mode)
+retry_374	00608470	Cmp_EqualTriplet	64	PARTIAL 37.5% 00608470_Cmp_EqualTriplet.cpp; last note: matched with inlined operator== and return !(*this == other)
+retry_375	0098d240	Wwise_FUN_0098d240	152	PARTIAL 36.8% 0098d240_Wwise_FUN_0098d240.cpp; last note: Wwise_FUN_0098d240 152B exact switch table reg swap
+retry_375	005d1aa0	Obj_RequestDeferredUpdate	41	PARTIAL 36.6% 005d1aa0_Obj_RequestDeferredUpdate.cpp; last note: cmp mem,0 vs mov eax/test eax
+retry_375	0048b410	w_CreateFileW	44	PARTIAL 36.4% 0048b410_w_CreateFileW.cpp; last note: bind const wchar_t* s = *p before CreateFileW call
+retry_376	009bddc0	Wwise::List_RemoveNode	76	PARTIAL 35.5% 009bddc0_List_RemoveNode.cpp; last note: partial (push edi shrink-wrap and return block order)
+retry_376	00712b40	Wrap_ErrCode0xA	20	PARTIAL 35% 00712b40_Wrap_ErrCode0xA.cpp; SISTER 00712b00 88%; last note: original uses mov eax,4; push eax instead of push 4
+retry_376	00817b50	FUN_00817b50	100	PARTIAL 35% 00817b50_FUN_00817b50.cpp; last note: partial 35.0% vtable/xmm scheduling
+retry_376	009bec10	Wwise::Sound_ResetAndReleaseLocked	103	PARTIAL 35% 009bec10_Wwise_Sound_ResetAndReleaseLocked.cpp; last note: partial; 89B vs 103B (redundant null check on m_pRef)
+retry_376	0058cdb0	Table_GetEntryIfValid	64	PARTIAL 34.8% 0058cdb0_Table_GetEntryIfValid.cpp; last note: Bucket struct trial 37.5%; idx reloaded after subtract
+retry_377	009de2d0	Wwise::CritSecObj_DestroyD	93	PARTIAL 34.4% 009de2d0_Wwise_CritSecObj_DestroyD.cpp; last note: COMPILER 1310, partial
+retry_377	009929c0	Wwise::Deque_PushFront	104	PARTIAL 34% 009929c0_Wwise_Deque_PushFront.cpp; last note: partial; Deque_PushFront GrowArray(8) + shift
+retry_377	00995460	Wwise::Pool_AllocAndCopy5Dwords	48	PARTIAL 33.3% 00995460_Wwise_Pool_AllocAndCopy5Dwords.cpp; last note: COMPILER 1310, 5-dword copy differs
+retry_377	006a1200	PCNetwork::PartyClient::vf03	57	PARTIAL 32.8% 006a1200_PCNetwork_PartyClient_vf03.cpp; last note: already matched
+retry_378	00953900	sr::srAIEntity::vf02	3182	PARTIAL 32.8% 00953900_sr_srAIEntity_vf02.cpp; last note: flag variants stayed <=32.8% (3182B)
+retry_379	005ad8e0	Array_CopyTwelveByteItems	53	PARTIAL 32.7% 005ad8e0_Array_CopyTwelveByteItems.cpp; last note: partial v1 (16B placement-new fill loop)
+retry_380	005e5ca0	Grid_ProcessAllCellsLoop	4262	PARTIAL 32.1% 005e5ca0_Grid_ProcessAllCellsLoop.cpp; last note: 4193B partial with deep cell/path query diffs
+retry_381	00502230	sr::srSector::vf32	3836	PARTIAL 31.5% 00502230_sr_srSector_vf32.cpp; last note: default flags still 31.6% (3830B)
+retry_382	00bdb0b0	Havok::Table_GetIndexedValue	51	PARTIAL 31.4% 00bdb0b0_Table_GetIndexedValue.cpp; last note: partial
+retry_382	0098ed90	Wwise::Cmd_QueueAndSignal3	94	PARTIAL 31.2% 0098ed90_Wwise_Cmd_QueueAndSignal3.cpp; last note: COMPILER 1310, partial
+retry_382	0045d710	Vec8_GetSize	59	PARTIAL 30.5% 0045d710_Vec8_GetSize.cpp; last note: stack/register order of o/flag vs begin differs
+retry_382	009c0bb0	Wwise::Table_EraseRecord18	103	PARTIAL 30% 009c0bb0_Wwise_Table_EraseRecord18.cpp; last note: partial; table erase rep movsd loop
+retry_382	00507480	Wrap_Vector12InsertAt	41	PARTIAL 28.9% 00507480_Wrap_Vector12InsertAt.cpp; last note: Ghidra/register-only Vector12 insert wrapper
+retry_383	00b87547	Asset_ReadBlockFromUrl	61	PARTIAL 27% 00b87547_Asset_ReadBlockFromUrl.cpp; last note: original keeps result in edi and saved out-ptr in esi
+retry_383	009b7360	Wwise_FUN_009b7360	116	PARTIAL 26.7% 009b7360_Wwise_FUN_009b7360.cpp; last note: partial; MI dtor + vector erase rep movsd
+retry_383	009c2f10	Wwise_FUN_009c2f10	104	PARTIAL 25.7% 009c2f10_Wwise_FUN_009c2f10.cpp; last note: partial; 105B vs 104B (rand offset + v9c)
+retry_383	009c3500	Wwise_FUN_009c3500	104	PARTIAL 25.7% 009c3500_Wwise_FUN_009c3500.cpp; last note: partial; improved from 15.4% (rand offset + v94)
+retry_383	00652ce0	Addr_IsSameOrUnset	56	PARTIAL 25% 00652ce0_Addr_IsSameOrUnset.cpp; last note: MATCH via !IsEqual(o) inline helper
+retry_384	00671b90	w_QueryPerformanceCounter	56	PARTIAL 25% 00671b90_w_QueryPerformanceCounter.cpp; last note: prior status (w_QueryPerformanceCounter fnstcw/fldcw)
+retry_384	00636b40	Table_InitStride0x4C8	48	PARTIAL 22.9% 00636b40_Table_InitStride0x4C8.cpp; last note: known-trip-count loop
+retry_384	00b71c60	FUN_00b71c60	60	PARTIAL 22.2% 00b71c60_FUN_00b71c60.cpp; last note: aligned 48-byte local frame differs from push ebp / and esp,-16
+retry_385	006bcc00	std::bad_alloc::ctor_dtor	2781	PARTIAL 21.9% 006bcc00_std_bad_alloc_ctor_dtor.cpp; last note: default flags dropped to 15.4% (2781B)
+retry_386	009938a0	Wwise::HashTable_EraseKey	96	PARTIAL 21.9% 009938a0_Wwise_HashTable_EraseKey.cpp; last note: COMPILER 1310, partial
+retry_386	00660bd0	UserStorage_CloseSlots	42	PARTIAL 21.4% 00660bd0_UserStorage_CloseSlots.cpp; last note: top-tested loop vs countdown
+retry_386	00661ea0	Stats_IsHitRatioBelow10	40	PARTIAL 21.4% 00661ea0_Stats_IsHitRatioBelow10.cpp; last note: unsigned int m_c + hoisted bool r=false + default flags (fcompi)
+retry_386	00bdb0f0	Havok::Hash_LookupStringKeyOrDefault	47	PARTIAL 21.3% 00bdb0f0_Hash_LookupStringKeyOrDefault.cpp; last note: partial
+retry_386	00997b00	Wwise::Pool_ReleaseList	82	PARTIAL 19.8% 00997b00_Wwise_Pool_ReleaseList.cpp; last note: loop top vs bottom test
+retry_387	0099bc20	Wwise::AK_FreeAllPool3	82	PARTIAL 19.8% 0099bc20_Wwise_AK_FreeAllPool3.cpp; last note: loop top vs bottom test
+retry_387	0099bc80	Wwise::Pool_FreeNodeList	82	PARTIAL 19.8% 0099bc80_Wwise_Pool_FreeNodeList.cpp; last note: loop top vs bottom test
+retry_387	0099bce0	Wwise::Pool_FreeListDrain	82	PARTIAL 19.8% 0099bce0_Wwise_Pool_FreeListDrain.cpp; last note: loop top vs bottom test
+retry_387	0099dcb0	Wwise::Pool_FlushFreeList	82	PARTIAL 19.8% 0099dcb0_Wwise_Pool_FlushFreeList.cpp; last note: loop top vs bottom test
+retry_387	009ad430	Wwise::Pool_FreeAllChunks	82	PARTIAL 19.8% 009ad430_Wwise_Pool_FreeAllChunks.cpp; last note: loop top vs bottom test
+retry_388	0098cc90	Wwise::Pool_DrainFreeList	84	PARTIAL 19.3% 0098cc90_Wwise_Pool_DrainFreeList.cpp; last note: COMPILER 1310, bottom-tested loop quirk
+retry_388	00995a10	Wwise::AKPool_DrainFreeList24	84	PARTIAL 19.3% 00995a10_Wwise_AKPool_DrainFreeList24.cpp; last note: COMPILER 1310, bottom-tested loop quirk
+retry_388	0099c1b0	Wwise::Audio_FindOrCreateEntry	116	PARTIAL 19.2% 0099c1b0_Wwise_Audio_FindOrCreateEntry.cpp; last note: partial; extra 8B stack local frame
+retry_388	009a49b0	Wwise_FUN_009a49b0	84	PARTIAL 19% 009a49b0_Wwise_FUN_009a49b0.cpp; last note: COMPILER 1310, partial
+retry_388	009d2e00	Wwise::Obj_FlushIfActive	65	PARTIAL 18.5% 009d2e00_Wwise_Obj_FlushIfActive.cpp; last note: ebx=1 vs direct return
+retry_389	009dae40	Wwise_FUN_009dae40	26	PARTIAL 18.5% 009dae40_Wwise_FUN_009dae40.cpp; last note: existing partial; push esi placement differs under cl 13.10 (19.2%)
+retry_389	007785b0	Value_GetFloatFromPair	38	PARTIAL 18.4% 007785b0_Value_GetFloatFromPair.cpp; last note: copy-ctor Pair uses ebp frame instead of push esi
+retry_389	00a4de70	Havok::Str_CompareOrdinal	45	PARTIAL 17.4% 00a4de70_Str_CompareOrdinal.cpp; last note: MATCH: #pragma intrinsic(strcmp)
+retry_390	008ecb40	Anim_ComputeMatrixPose	3936	PARTIAL 16.7% 008ecb40_Anim_ComputeMatrixPose.cpp; last note: 3925B partial with deep frame/vector scheduling diffs
+retry_391	00566d00	Wrap_MeasureTextWidth	49	PARTIAL 16.3% 00566d00_Wrap_MeasureTextWidth.cpp; last note: MATCH (Wrap_MeasureTextWidth)
+retry_392	008e5f90	sr::Object::vf01	3553	PARTIAL 16.2% 008e5f90_sr_Object_vf01.cpp; last note: 3539B partial with deep frame/reserve/channel diffs
+retry_393	009c3a20	Wwise_FUN_009c3a20	104	PARTIAL 15.4% 009c3a20_Wwise_FUN_009c3a20.cpp; last note: partial (existing status.tsv)
+retry_393	009c3ee0	Wwise_FUN_009c3ee0	104	PARTIAL 15.4% 009c3ee0_Wwise_FUN_009c3ee0.cpp; last note: partial (existing status.tsv)
+retry_393	009b0ed0	Wwise_FUN_009b0ed0	82	PARTIAL 14.6% 009b0ed0_Wwise_FUN_009b0ed0.cpp; last note: AddKey duplicated in orig
+retry_393	009c9b60	Wwise::Req_PostRecordCodeFromFlag	83	PARTIAL 14.5% 009c9b60_Wwise_Req_PostRecordCodeFromFlag.cpp; last note: COMPILER 1310, partial
+retry_393	009b3ba0	Wwise_FUN_009b3ba0	103	PARTIAL 13.6% 009b3ba0_Wwise_FUN_009b3ba0.cpp; last note: partial; 82B vs 103B (ebp/ebx register layout differs)
+retry_394	00846170	Array_CopyRecords16	52	PARTIAL 12.9% 00846170_Array_CopyRecords16.cpp; last note: partial v1 (16B struct copy, up from 12.9%)
+retry_394	009c1520	Wwise_FUN_009c1520	48	PARTIAL 12.5% 009c1520_Wwise_FUN_009c1520.cpp; last note: COMPILER 1310, _Pow_int(x,2)
+retry_394	009c1550	Wwise_FUN_009c1550	48	PARTIAL 12.5% 009c1550_Wwise_FUN_009c1550.cpp; last note: COMPILER 1310, _Pow_int(x,3)
+retry_394	00b783d6	HashTable_InsertNode27	63	PARTIAL 12.1% 00b783d6_HashTable_InsertNode27.cpp; last note: matched as doubly-linked hash-table unlink (key % 27) with n->Release(1) tail call
+retry_394	00519f60	FUN_00519f60	100	PARTIAL 12% 00519f60_FUN_00519f60.cpp; SISTER 007f73d0 68% matched/007f73d0_sr_srEmitter_ctor_dtor.cpp; last note: partial 81.0% vtable store scheduling
+retry_395	00979770	Obj_InitFromRefAndFlags	61	PARTIAL 11.5% 00979770_Obj_InitFromRefAndFlags.cpp; last note: original moves this to eax and keeps ref in ecx
+retry_395	00993730	Wwise::Wrap_StrHashLookup	47	PARTIAL 11.1% 00993730_Wwise_Wrap_StrHashLookup.cpp; last note: COMPILER 1310, movzx+edi/esi loop differs
+retry_395	00544900	Obj_UpdateIfFlagsIdle	38	PARTIAL 10.5% 00544900_Obj_UpdateIfFlagsIdle.cpp; last note: and esp,-16 alignment not reproduced without live aligned local
+retry_395	009b4980	Wwise_FUN_009b4980	48	PARTIAL 10.4% 009b4980_Wwise_FUN_009b4980.cpp; SISTER 0068b210 62% matched/0068b210_Netlib_HiveTxnRequest_Create.cpp; last note: COMPILER 1310, FindPair layout differs
+retry_395	009953f0	Wwise::Table_ProcessKeyedEntry	104	PARTIAL 8.7% 009953f0_Wwise_Table_ProcessKeyedEntry.cpp; last note: partial; locked keyed lookup + Sub::Alloc
+retry_396	00bceed0	DirectX::JoystickAxisBinding::vf02	57	PARTIAL 8.5% 00bceed0_DirectX_JoystickAxisBinding_vf02.cpp; last note: prior status (DirectX::JoystickAxisBinding::vf02)
+retry_396	0059ab10	Obj_SyncField14From10	38	PARTIAL 7.9% 0059ab10_Obj_SyncField14From10.cpp; last note: unfolded cmp edx,edx vector::erase loop not reproduced
+retry_396	0065ee60	Obj_GetDefaultOrNodeValue	27	PARTIAL 7.4% 0065ee60_Obj_GetDefaultOrNodeValue.cpp; last note: mov/test vs cmp [ecx+8], 0
+retry_396	0099da90	Wwise_FUN_0099da90	88	PARTIAL 7% 0099da90_Wwise_FUN_0099da90.cpp; last note: COMPILER 1310, partial
+retry_397	00720040	NetMsg_SendConnectRequest	466	PARTIAL 6.7% 00720040_NetMsg_SendConnectRequest.cpp; last note: already 100.0% vs full 466B function; TSV entry truncated to 31B
+retry_397	0099f280	Wwise::Set_AddUniqueWithLimit	115	PARTIAL 6.1% 0099f280_Wwise_Set_AddUniqueWithLimit.cpp; last note: partial; 107B vs 115B (reg alloc differs)
+retry_397	00952ef0	Obj_MatchesTwoPairs	61	PARTIAL 4.9% 00952ef0_Obj_MatchesTwoPairs.cpp; last note: original keeps a1/b0 in esi instead of cmp mem
+retry_398	009ac990	Wwise::Dispatch_NotifyListeners	88	PARTIAL 2.1% 009ac990_Wwise_Dispatch_NotifyListeners.cpp; last note: COMPILER 1310, reg alloc order
+retry_398	009d8d90	Wwise::Array_PropagateCarry	51	PARTIAL 1.7% 009d8d90_Wwise_Array_PropagateCarry.cpp; last note: COMPILER 1310, LTCG custom reg args
+retry_398	005f006e	__break	1	PARTIAL 0% 005f006e___break.cpp; last note: bare 1-byte int3 without ret
+retry_399	0061da60	FUN_0061da60	294	PARTIAL 0% 0061da60_HkAlloc.cpp; last note: HkAlloc TLS bucket allocator match
+retry_399	009e0df0	Wwise_FUN_009e0df0	120	PARTIAL 0% 009e0df0_Wwise_FUN_009e0df0.cpp; last note: SSE curve interp; fistp dword inline-asm dead end (D2016 /arch:SSE + /QIfist incompatible)
+retry_399	009e3160	Wwise_FUN_009e3160	120	PARTIAL 0% 009e3160_Wwise_FUN_009e3160.cpp; last note: same template as 009e0df0 (fistp dword dead end)
+retry_400	009f67f0	Wwise_FUN_009f67f0	120	PARTIAL 0% 009f67f0_Wwise_FUN_009f67f0.cpp; last note: same template as 009e0df0 (fistp dword dead end)
+retry_400	009f7f00	Wwise_FUN_009f7f00	120	PARTIAL 0% 009f7f00_Wwise_FUN_009f7f00.cpp; last note: same template as 009e0df0 (fistp dword dead end)
+retry_400	00a4d480	Havok_FUN_00a4d480	294	PARTIAL 0% 00a4d480_HkAlloc.cpp; last note: HkAlloc TLS bucket allocator match
+retry_401	00a4d680	Havok_FUN_00a4d680	294	PARTIAL 0% 00a4d680_HkAlloc.cpp; last note: HkAlloc TLS bucket allocator match
+retry_401	00aaae50	Havok_FUN_00aaae50	294	PARTIAL 0% 00aaae50_HkAlloc.cpp; last note: HkAlloc TLS bucket allocator match
+retry_401	00aab220	Havok_FUN_00aab220	294	PARTIAL 0% 00aab220_HkAlloc.cpp; last note: HkAlloc TLS bucket allocator match
