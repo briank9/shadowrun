@@ -1,16 +1,14 @@
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
-// STATUS: 51.6% best so far; original has a 16-aligned 0x80 frame (push ebp / and esp,-16) with the object at +4 and reads the dword at [esp] afterwards
-struct HkStorageExtendedMeshShape {
-    HkStorageExtendedMeshShape(int v);
-    char pad_0[0x7c];
-};
-struct __declspec(align(16)) HkLocal {
-    volatile int ret_0;
-    HkStorageExtendedMeshShape obj_4;
-    HkLocal() : obj_4(0) {}
+// STATUS: MATCH (zero arg is a 4-byte struct passed by value; same as 00a58d10)
+// FLAGS: /O2 /Gy /EHsc /GS-
+struct Flag { int v; };
+struct hkStorageExtendedMeshShape {
+  int field_0;
+  char pad_4[0x7c - 4];
+  void ctor_dtor(struct Flag f);
 };
 // FUNCTION: 00a5a3b0
 int Havok_CreateExtMeshShape() {
-    HkLocal l;
-    return l.ret_0;
+  __declspec(align(16)) hkStorageExtendedMeshShape local;
+  Flag f; f.v = 0; local.ctor_dtor(f);
+  return local.field_0;
 }

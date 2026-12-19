@@ -1,25 +1,29 @@
-// STATUS: 53.8% ref count reload form: original does cmp [ecx+0xc],0 then lea eax,[ecx+0xc] and reloads vptr via [ecx]
-struct RefBuf {
-    virtual void s0(int flags);
-    int pad_4;
-    int pad_8;
-    int refcnt;
-};
-
-extern RefBuf* g_sharedBuf;
-
-// FUNCTION: 00a4a160
-void Ref_SwapSharedBuffer(RefBuf* p) {
-    if (p != 0) {
-        p->refcnt = p->refcnt + 1;
-    }
-    RefBuf* o = g_sharedBuf;
-    if (o != 0) {
-        int* pc = &o->refcnt;
-        *pc = *pc - 1;
-        if (*(volatile int*)&o->refcnt == 0) {
-            o->s0(1);
+// STATUS: MATCH (Havok hkMemory::replaceInstance; the dead lea comes from the stock removeReference with delete this / virtual dtor)
+class hkMemory {
+public:
+    virtual ~hkMemory();
+    static void replaceInstance(hkMemory* m);
+    __forceinline void addReference() { ++m_referenceCount; }
+    __forceinline void removeReference() {
+        --m_referenceCount;
+        if (m_referenceCount == 0) {
+            delete this;
         }
     }
-    g_sharedBuf = p;
+    int m_memoryState;
+    int m_criticalMemoryLimit;
+protected:
+    static hkMemory* s_instance;
+    int m_referenceCount;
+};
+
+// FUNCTION: 00a4a160
+void hkMemory::replaceInstance(hkMemory* m) {
+    if (m) {
+        m->addReference();
+    }
+    if (s_instance) {
+        s_instance->removeReference();
+    }
+    s_instance = m;
 }

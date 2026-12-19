@@ -1,0 +1,3 @@
+00a4dea0	0.0	5	0	-	skipped: MSVCR80.DLL::strncmp import thunk (jmp [IAT]), not matchable
+00a4e070	0.0	5	0	-	skipped: MSVCR80.DLL::strchr import thunk (jmp [IAT]), not matchable
+00a4e080	0.0	5	0	-	skipped: MSVCR80.DLL::strrchr import thunk (jmp [IAT]), not matchable
