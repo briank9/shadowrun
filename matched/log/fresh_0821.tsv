@@ -1,0 +1,3 @@
+009608a0	98.6	0	1	/O2 /Gy	already 98.6% on main
+00a3eb40	98.6	2	1	/O2 /Gy	already 98.6% on main; cross.y operand swaps stayed 98.6%
+00aa6b30	98.6	2	1	/O2 /Gy /arch:SSE2	already 98.6% on main; dropping volatile reload dropped to 57.8%
