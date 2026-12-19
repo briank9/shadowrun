@@ -1,0 +1,5 @@
+00995ee0	100.0	120	9	/O2 /Gy	COMPILER 1310, positive if (hEvent != 0) + _ReadWriteBarrier() after hEvent = 0
+009bf7b0	0.0	10	0	/O2 /Gy	COMPILER 1310, bitfield cursor wrap
+00a06440	0.0	10	0	/O2 /Gy	COMPILER 1310, fistp dword dead end (same as 009e0df0)
+00a06ef0	0.0	10	0	/O2 /Gy	COMPILER 1310, fistp dword dead end (same as 009e0df0)
+00a11240	0.0	10	0	/O2 /Gy	COMPILER 1310, fistp dword dead end (same as 009e0df0)
