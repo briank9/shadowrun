@@ -1,0 +1,3 @@
+006a4ad0	MATCH	100.0%	outbox/g6/matched/006a4ad0_FUN_006a4ad0.cpp	Vec3 operator* then operator+ with /arch:SSE2
+0097cfb0	MATCH	100.0%	outbox/g6/matched/0097cfb0_FUN_0097cfb0.cpp	(double)a.x < (double)b.x matches comisd xmm1,xmm0
+00a4e120	DIFF	28.9%	outbox/g6/matched/00a4e120_Havok_FUN_00a4e120.cpp	tail byte loop unrolled x4 in orig

@@ -1,0 +1,3 @@
+00a4f590	DIFF	63.4%	outbox/g6/matched/00a4f590_Havok_hk_00a4f590.cpp	register rotation edi/ebx/ebp around 0x200 align
+00ab2000	MATCH	100.0%	outbox/g6/matched/00ab2000_hkSphereMotion_vf15.cpp	aligned(16) hkVector4 matched on v1
+00abfc70	MATCH	100.0%	outbox/g6/matched/00abfc70_hkThinBoxMotion_vf15.cpp	aligned(16) hkVector4 twin matched on v1
