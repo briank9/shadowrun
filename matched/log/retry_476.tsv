@@ -1,0 +1,3 @@
+00995990	74.0	4	yes	1310 /O2 /Gy	unchanged partial (123B, prealloc free-list branch order differs)
+009c5e00	94.4	14	yes	1310 /O2 /Gy	IMPROVED 73.6%->94.4% (179/179B exact size via ternary res + ret=1; 2 insns left)
+009920f0	72.9	0	yes	1310 /O2 /Gy	unchanged partial (144B, cl 13.10 partial)
