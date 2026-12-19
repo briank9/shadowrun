@@ -1,3 +1,4 @@
+// STATUS: 21.4%
 // FLAGS: /O2 /Gy /GS-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;
@@ -23,17 +24,13 @@ struct hkBaseObject {
   unsigned short m_memSizeAndFlags;
   short m_referenceCount;
   void operator delete(void* p) {
-    hkThreadMemory::getInstance().deallocateChunk(p, ((hkBaseObject*)p)->m_memSizeAndFlags, 0x25);
+    unsigned short sz = ((hkBaseObject*)p)->m_memSizeAndFlags;
+    hkThreadMemory::getInstance().deallocateChunk(p, (int)sz, 0x25);
   }
 };
-struct hkSubBase {
-  virtual ~hkSubBase() {}
+struct hkSub {
+  virtual ~hkSub() {}
   hkReferencedObject* m_child;
-};
-struct hkSub : hkSubBase {
-  ~hkSub() {
-    m_child->removeReference();
-  }
 };
 struct hkDerived : hkBaseObject {
   char pad[0x0c];
@@ -41,4 +38,6 @@ struct hkDerived : hkBaseObject {
   virtual ~hkDerived();
 };
 // FUNCTION: 00a69ed0 ??_GhkDerived@@UAEPAXI@Z
-hkDerived::~hkDerived() {}
+hkDerived::~hkDerived() {
+  m_sub.m_child->removeReference();
+}

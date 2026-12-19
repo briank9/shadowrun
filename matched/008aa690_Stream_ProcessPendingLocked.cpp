@@ -1,4 +1,5 @@
-// STATUS: 35.3% frame, EH, GS, time/flag loops, level switch and Info call match; stack-slot assignment of GS param copies/cats and main-loop block layout (actor switch, neg range) differ
+// STATUS: 35.6%
+// COMPILER: RTM
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

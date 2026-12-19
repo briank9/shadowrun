@@ -1,4 +1,4 @@
-// STATUS: PARTIAL 46.8% (75/77b, arg packing diff)
+// STATUS: 48.2%
 // FUNCTION: 0x00a704a0
 // FLAGS: /O2 /Gy
 struct Param_a704a0 {
@@ -9,7 +9,7 @@ struct Collector_a704a0 {
     float m_4;
     bool m_8;
     Param_a704a0* m_c;
-    virtual void vf0();
+    virtual ~Collector_a704a0();
 };
 struct hkSampledHeightFieldShape {
     void hk_00a6ecb0(void* p, int a, float b, float c, Collector_a704a0* col);

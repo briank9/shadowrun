@@ -1,14 +1,20 @@
-// FUNCTION: 00653740
+// STATUS: 82.1% original zeroes al once and compares bytes against al (cmp [x],al), with a separate xor al,al exit; ours folds the zero to cmp [x],0
 struct FriendGameSearch {
-    unsigned char pad0[0x94];
-    unsigned char b94;
-    unsigned char b95;
-    unsigned char pad1[0x2a];
-    int state;
-    bool vf06();
+  virtual bool vf06();
+  char pad_4[0x90];
+  char f94;          // base.field_94
+  char f95;          // base.field_95
+  char pad_96[0x2a];
+  int fc0;           // +0xc0
 };
+
+// FUNCTION: 00653740
 bool FriendGameSearch::vf06() {
-    if (!b94 || b95) return false;
-    if (state > 0 && state <= 3) return true;
-    return false;
+  bool r = false;
+  if (f94 != r && f95 == r) {
+    if (fc0 > 0 && fc0 <= 3) {
+      r = true;
+    }
+  }
+  return r;
 }

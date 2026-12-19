@@ -1,4 +1,4 @@
-// STATUS: 48.6% 1B off: mov ecx vs eax for g_poolId (173/172B)
+// STATUS: 49.4%
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 typedef unsigned int size_t;
@@ -37,7 +37,7 @@ struct CodecList {
 extern CodecList g_codecList; // 0x195b454
 
 // FUNCTION: 009d9f00
-int __stdcall CreateCodecObject(CodecParam* param) {
+int CreateCodecObject(CodecParam* param) {
     int idx = (int)(g_codecList.end - g_codecList.begin);
     CodecBase* p;
     if (param->flags & 1) {
@@ -49,11 +49,11 @@ int __stdcall CreateCodecObject(CodecParam* param) {
     }
     if (p != 0) {
         if (p->Init(param, idx) == 1) {
-            if (g_codecList.Append(p) == 0) {
-                p->Release();
-                return -1;
+            if (g_codecList.Append(p) != 0) {
+                return idx;
             }
-            return idx;
+            p->Release();
+            return -1;
         }
         p->Release();
     }

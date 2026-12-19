@@ -1,4 +1,5 @@
-// STATUS: 52.4% Migration state update. Full 4053-byte length (TSV 4040). Frame short by 4 bytes, differing registers and loop branches.
+// STATUS: 52.6%
+// COMPILER: RTM
 #include <string.h>
 #pragma intrinsic(memcpy)
 

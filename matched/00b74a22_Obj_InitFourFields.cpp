@@ -1,7 +1,8 @@
-// STATUS: 23.6% __stdcall 4 floats (ret 0x10) with static w_memset_stub(d, 0x10) under /O1 /Oy /Gy; remaining diff is LTCG custom CC (eax=this, ebx=dest, edi=0x10)
+// STATUS: 31.7%
 // FLAGS: /O1 /Oy /Gy
 // FUNCTION: 0x00b74a22 ?Obj_InitFourFields_impl@@YGXPAUObj@@PAMMMMM@Z
 struct Obj { void InitTag14WithParam(int n); };
+extern void __cdecl ext_zero(void* p, int n);
 static void __declspec(noinline) w_memset_stub(void* p, int n) {
   char* q = (char*)p;
   for (int i = 0; i < n; ++i) q[i] = 0;
@@ -14,6 +15,7 @@ static void __declspec(noinline) __stdcall Obj_InitFourFields_impl(Obj* o, float
   d[1] = b;
   d[2] = c;
   d[3] = e;
+  o->InitTag14WithParam(0);
 }
 
 void Obj_InitFourFields_caller(Obj* o, float* d, float a, float b, float c, float e) {

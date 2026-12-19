@@ -1,0 +1,54 @@
+// STATUS: 17.5%
+// FUNCTION: 0097afb0
+
+struct Mat34 {
+    float m[12];
+};
+
+struct Sub1 {
+    char pad[0x90];
+    int m_mat;
+    void* getMat() { return &m_mat; }
+};
+
+struct Sub2 {
+    void* getMat(Mat34* out); // 0x528510
+};
+
+struct Host1 {
+    Sub1* getSub1(); // 0x4ce200
+};
+
+struct Host2 {
+    Sub2* getSub2(); // 0x6a4fd0
+};
+
+void copyMat(Mat34* dst, const void* src); // 0x4ceb80
+
+struct Obj {
+    char pad[8];
+    int m_type;
+    Host1 m_h1;
+    Host2 m_h2;
+
+    Mat34 getTransform();
+};
+
+Mat34 Obj::getTransform() {
+    Mat34 res;
+    if (m_type == 1) {
+        Sub1* s = m_h1.getSub1();
+        copyMat(&res, s->getMat());
+        return res;
+    }
+    if (m_type == 2) {
+        Sub2* s = m_h2.getSub2();
+        s->getMat(&res);
+        return res;
+    }
+    res.m[0] = 1.0f; res.m[1] = 0.0f; res.m[2] = 0.0f;
+    res.m[3] = 0.0f; res.m[4] = 1.0f; res.m[5] = 0.0f;
+    res.m[6] = 0.0f; res.m[7] = 0.0f; res.m[8] = 1.0f;
+    res.m[9] = 0.0f; res.m[10] = 0.0f; res.m[11] = 0.0f;
+    return res;
+}

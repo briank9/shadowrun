@@ -1,4 +1,4 @@
-// STATUS: 51.0% one extra 'mov ebp,eax' (n loaded to eax then copied; original loads n straight into ebp) shifts all later bytes; everything else identical. (Variant with pa/pb=&a[i]/&b[i] scored 77.1% but is structurally further off.)
+// STATUS: 77.1%
 struct XUID { unsigned lo, hi; };
 int __stdcall Ordinal_5020(unsigned lo, unsigned hi, int* out);
 int __stdcall Ordinal_5021(unsigned lo, unsigned hi, int v);
@@ -48,9 +48,8 @@ void Mgr::Init(int idx) {
     int n;
     Ordinal_5020(self.lo, self.hi, &n);
     int i = n;
-    char* base = (char*)this + i * 12;
-    Slot* pa = (Slot*)(base + 0x39c);
-    Slot* pb = (Slot*)(base + 0x5f4);
+    Slot* pa = (Slot*)((char*)this + i * 12 + 0x39c);
+    Slot* pb = (Slot*)((char*)this + i * 12 + 0x5f4);
     Ordinal_5021(pa->x.lo, pa->x.hi, sess->id);
     Ordinal_5021(pb->x.lo, pb->x.hi, idx + 1);
     Link(self, i + 1);

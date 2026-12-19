@@ -1,5 +1,5 @@
-// COMPILER: 1310
-// FLAGS: /O2 /Gy
+// STATUS: 22.5%
+// FLAGS: /O1 /Gy /EHsc /arch:SSE2 /MD
 // FUNCTION: 009909e0
 
 namespace AK {

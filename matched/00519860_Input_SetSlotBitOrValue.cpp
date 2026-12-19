@@ -1,4 +1,5 @@
-// STATUS: 24.8% (23.9->24.8%); flipped outer if (index == -1 || index == -2) with unsigned char mask cast
+// STATUS: 25%
+// FLAGS: /O1 /Gy /EHsc /arch:SSE2 /MD
 struct Object {
     char pad[0x168];
     unsigned short value;
@@ -8,17 +9,17 @@ struct Object {
 
 // FUNCTION: 00519860
 void Object::setSlot(unsigned short next, int index) {
-    if (index == -1 || index == -2) {
+    if (index != -1 && index != -2) {
         if (next == 0xFFFF)
-            flags = 0xFF;
+            flags |= 1 << index;
         else {
             value = next;
-            flags = 0;
+            flags &= ~(1 << index);
         }
     } else if (next == 0xFFFF)
-        flags |= (unsigned char)(1 << index);
+        flags = 0xFF;
     else {
+        flags = 0;
         value = next;
-        flags &= (unsigned char)~(1 << index);
     }
 }

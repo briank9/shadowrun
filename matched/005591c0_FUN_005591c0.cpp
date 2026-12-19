@@ -1,3 +1,6 @@
+// STATUS: 13.9%
+// COMPILER: 1310
+// FLAGS: /O2 /Gy /arch:SSE
 // FUNCTION: 005591c0
 
 typedef unsigned int size_t;

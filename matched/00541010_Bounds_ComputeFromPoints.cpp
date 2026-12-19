@@ -1,4 +1,5 @@
-// STATUS: 7.8% (ltcg.py 7.6%) corner/loop code identical; only codegen differs: original pushes ebx/ebp/esi/edi before the first load, stores c[4].y/c[5].y early with a movaps xmm1,xmm4 copy, `lea ebx,[ebp+8]` loop count, no loop-align pad. Unchanged by ltcg.py, /Os,/O1,/Ox, GetCorners helper (LTCG-inlined or not), Corners ctor, Vec3::Set, loop forms (ptr, unsigned, do-while, n-based), inline Accum(count) helper. Low % is a byte shift from the prologue, not a source error.
+// STATUS: 7.8%
+// COMPILER: RTM
 // NOTE: ltcg.py tried (no gain); maybe PGO/size-tuned LTCG codegen
 struct Vec3 { float x, y, z; };
 struct Box { Vec3 mn, mx; };

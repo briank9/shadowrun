@@ -1,5 +1,6 @@
+// STATUS: 13.9%
+// COMPILER: 1310
 // FUNCTION: 00b1dfa0
-// FLAGS: /O2 /Gy /EHsc
 struct Listener {
     virtual void f0();
     virtual void f1();

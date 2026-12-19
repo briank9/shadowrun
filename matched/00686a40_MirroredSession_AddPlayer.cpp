@@ -1,4 +1,4 @@
-// STATUS: 25.4% only diff: ours caches constant 1 in edi (mov edi,1; cmp [esi+0x54],edi; or [guard],edi), original uses immediates; rest shifted (same issue as 00686ba0)
+// STATUS: 49.1%
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {
   virtual void s0(); virtual void s1(); virtual void s2();
@@ -53,7 +53,7 @@ struct Pool {
   int mode;           // +0x54
   void PushImpl(Node* const& n);
   void Push(Node* n) { PushImpl(n); }
-  bool Used() const { return count != 0 || mode == 1; }
+  bool Used() const { return count != 0 || mode > 0; }
 };
 
 struct MirroredSession {

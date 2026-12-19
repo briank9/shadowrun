@@ -1,3 +1,4 @@
+// STATUS: 32.5%
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -16,13 +17,10 @@ struct KeyArray {
     short* Exists(int key) {
         MapStruct* p = m_pItems;
         MapStruct* pEnd = m_pEnd;
-        while (p != pEnd) {
+        for (; p != pEnd; ++p) {
             if (p->key == key)
-                break;
-            ++p;
+                return &p->item;
         }
-        if (p != pEnd)
-            return &p->item;
         return 0;
     }
 
@@ -43,13 +41,13 @@ short* KeyArray::Set(int key, short item) {
     short* pSearched = Exists(key);
     if (pSearched) {
         *pSearched = item;
-    } else {
-        MapStruct* pStruct = AddLast();
-        if (pStruct) {
-            pStruct->key = key;
-            pStruct->item = item;
-            pSearched = &pStruct->item;
-        }
+        return pSearched;
+    }
+    MapStruct* pStruct = AddLast();
+    if (pStruct) {
+        pStruct->key = key;
+        pStruct->item = item;
+        pSearched = &pStruct->item;
     }
     return pSearched;
 }
