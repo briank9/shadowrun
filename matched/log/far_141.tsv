@@ -1,0 +1,2 @@
+006c9290	31.8	60	1	/O2 /Gy /EHsc /arch:SSE2	kept baseline 31.8%
+00903c80	25.6	240	1	/O2 /Gy /EHsc /arch:SSE2	kept baseline 25.6% (v2 24.9% regressed slightly due to ebx=0 lifetime)

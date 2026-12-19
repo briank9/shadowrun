@@ -1,11 +1,23 @@
-// STATUS: 19.1% structure and calls are in place; the frame is 0x2c (original 0x30), ebp is not saved early (original pushes ebx+ebp before the 0x254 call), and the register/constant-2 allocation differs, so the rest of the byte stream is shifted
-// sr::State_Aim::vf32: aim state update. Picks a target vector (direct, weighted random, or
-// from the unit's table), lerps the timer, checks the angle windows and sets one of two params.
+// STATUS: 54.6% (Math_LerpWithFactor FRange by-value + Flag442/field_441 branch order)
 struct Vec3 {
   float x, y, z;
+  Vec3() {}
+  Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
+  Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
+  Vec3 operator-(const Vec3& o) const {
+    Vec3 r;
+    r.x = x - o.x;
+    r.y = y - o.y;
+    r.z = z - o.z;
+    return r;
+  }
   void SetYawPitch(const void* src);
   float LengthSquared();
   bool WithinExtent(void* ext);
+};
+
+struct FRange {
+  float a, b;
 };
 
 struct State_nullLower {
@@ -36,8 +48,7 @@ struct Entry {
   char pad_0[0xc];
   Vec3 field_c;
   char pad_18[4];
-  float field_1c;
-  float field_20;
+  FRange field_1c;
 };
 
 struct Ptr180 {
@@ -59,7 +70,6 @@ struct Center {
   Vec3 field_24;
 };
 
-struct Angle;
 struct Target {
   char pad_0[0xc];
   float field_c;
@@ -121,8 +131,7 @@ struct State_Aim {
   Vec3 field_88;
   char pad_94[4];
   double field_98;
-  float field_a0;
-  float field_a4;
+  FRange field_a0;
 
   bool vf32();
   void CopyVec3(Vec3* v);
@@ -134,7 +143,7 @@ typedef char (__thiscall *FnF)(void*, float);
 #define VT(o) (*(void***)(o))
 #define VCOPY(dst, src) do { (dst).x = (src).x; (dst).y = (src).y; (dst).z = (src).z; } while (0)
 
-float __cdecl Math_LerpWithFactor(float a, float b);
+float __cdecl Math_LerpWithFactor(FRange r);
 void* __cdecl Const_GetEpsilonVec3();
 void* __stdcall GetSingleton_01279d90(void* v);
 
@@ -145,106 +154,89 @@ bool State_Aim::vf32() {
     return true;
   }
   Unit* u = ((Lookup*)((char*)this + 0x20))->ByLow16B();
-  Vec3 B;
-  if (u->CheckDistanceThreshold(&B)) {
-    this->CopyVec3(&B);
+  Vec3 v0;
+  if (u->CheckDistanceThreshold(&v0)) {
+    this->CopyVec3(&v0);
     return true;
   }
   Actor* a = (Actor*)((FnI)VT(u)[0x254 / 4])(u, 0);
-  if (a == 0) {
-    return true;
-  }
-  if (a->Flag442() || a->field_441 == 0) {
-    char* p = (char*)a + 0x200;
-    if (a->Flag442() || a->field_444 != 0) {
-      p = (char*)a + 0x170;
-    }
-    B.SetYawPitch(p + 0x6c);
-    this->CopyVec3(&B);
-    return true;
-  }
-  Vec3 A;
-  Vec3 d;
-  Center* cen0 = a->GetCenter();
-  VCOPY(A, cen0->field_24);
-  if (this->field_98 <= u->field_30) {
-    Table* t = (Table*)((FnV)VT(u)[0x19c / 4])(u);
-    Entry* e = t->LookupByLow16KeyC();
-    char c = ((FnF)VT(u->field_180)[0xc / 4])(u->field_180, 2.0f);
-    Entry* pick = 0;
-    if (c == 0 && e != 0) {
-      pick = e->Pick(u);
-    }
-    float lo;
-    float hi;
-    if (pick != 0) {
-      this->field_84 = false;
-      this->field_88 = pick->field_c;
-      hi = pick->field_20;
-      lo = pick->field_1c;
+  if (a != 0) {
+    if (a->Flag442() || a->field_441 == 0) {
+      char* p = (a->Flag442() || a->field_444 != 0) ? ((char*)a + 0x170) : ((char*)a + 0x200);
+      Vec3 tmp;
+      tmp.SetYawPitch(p + 0x6c);
+      Vec3 copy;
+      VCOPY(copy, tmp);
+      this->CopyVec3(&copy);
     } else {
-      hi = this->field_a4;
-      lo = this->field_a0;
-      this->field_84 = true;
+      Center* cen0 = a->GetCenter();
+      Vec3* c0 = &cen0->field_24;
+      Vec3 A;
+      VCOPY(A, *c0);
+      if (this->field_98 <= u->field_30) {
+        Table* t = (Table*)((FnV)VT(u)[0x19c / 4])(u);
+        Entry* e = t->LookupByLow16KeyC();
+        char c = ((FnF)VT(u->field_180)[0xc / 4])(u->field_180, 2.0f);
+        Entry* pick = 0;
+        if (c == 0 && e != 0) {
+          pick = e->Pick(u);
+        }
+        if (pick != 0) {
+          this->field_84 = false;
+          this->field_88 = pick->field_c;
+          double now = u->field_30;
+          this->field_98 = now + Math_LerpWithFactor(pick->field_1c);
+        } else {
+          this->field_84 = true;
+          double now = u->field_30;
+          this->field_98 = now + Math_LerpWithFactor(this->field_a0);
+        }
+      }
+      if (this->field_84 == false) {
+        VCOPY(A, this->field_88);
+      }
+      Center* cen1 = (Center*)((FnV)VT(u)[0x1cc / 4])(u);
+      Vec3* c1 = &cen1->field_24;
+      Vec3 B;
+      VCOPY(B, *c1);
+      if ((this->field_58 - A).LengthSquared() > 2.0f || (this->field_4c - B).LengthSquared() > 2.0f) {
+        ((Sub48*)((char*)this + 0x48))->Thunk();
+      }
+      Vec3 d;
+      int mode = this->field_70->field_164;
+      if (mode == 2) {
+        ((Sub48*)((char*)this + 0x48))->Track(&B, &d);
+        void* eps = Const_GetEpsilonVec3();
+        void* g = GetSingleton_01279d90(eps);
+        if (!d.WithinExtent(g)) {
+          this->CopyVec3(&d);
+        }
+      } else if (mode == 3) {
+        ((Sub48*)((char*)this + 0x48))->BeginTransition(u, &B, &A, (char*)a + 0x470);
+      } else {
+        Sub320* s = (Sub320*)((char*)a + 0x320);
+        this->CopyVec3(s->Get(&d));
+      }
+      Unit2* y = u->field_1d8;
+      if (y->field_1d8 <= 2) {
+        Actor* q = (Actor*)((FnV)VT(u)[0x248 / 4])(u);
+        if (q != 0 && q->field_46c == 2 && 2.0 > *(double*)((char*)q + 0x480) && q->Flag442() != 0) {
+          Target* tg = q->GetSelectActiveBuffer();
+          if (tg->field_c < 64.0f) {
+            Angle* an = q->GetTargetArg(&d)->Compute();
+            float fv = an->field_4;
+            if (fv > 0.7853982 && 1.5707964 >= fv) {
+              y->SetParamsAndEnable(0x26, 0, 1, 1.0f, 1.0f);
+              return true;
+            }
+            if (-0.7853982 > fv && fv >= -1.5707964) {
+              y->SetParamsAndEnable(0x25, 0, 1, 1.0f, 1.0f);
+              return true;
+            }
+          }
+        }
+      }
     }
-    float r = Math_LerpWithFactor(lo, hi);
-    this->field_98 = (double)(r + u->field_30);
-  }
-  if (this->field_84 == false) {
-    VCOPY(A, this->field_88);
-  }
-  Center* cen1 = (Center*)((FnV)VT(u)[0x1cc / 4])(u);
-  VCOPY(B, cen1->field_24);
-  d.x = (float)((double)this->field_58.x - (double)A.x);
-  d.y = (float)((double)this->field_58.y - (double)A.y);
-  d.z = (float)((double)this->field_58.z - (double)A.z);
-  if (d.LengthSquared() > 2.0f || (d.x = (float)((double)this->field_4c.x - (double)B.x), d.y = (float)((double)this->field_4c.y - (double)B.y), d.z = (float)((double)this->field_4c.z - (double)B.z), d.LengthSquared() > 2.0f)) {
-    ((Sub48*)((char*)this + 0x48))->Thunk();
-  }
-  int mode = this->field_70->field_164;
-  if (mode == 2) {
-    ((Sub48*)((char*)this + 0x48))->Track(&B, &d);
-    void* eps = Const_GetEpsilonVec3();
-    void* g = GetSingleton_01279d90(eps);
-    if (!d.WithinExtent(g)) {
-      this->CopyVec3(&d);
-    }
-  } else if (mode == 3) {
-    ((Sub48*)((char*)this + 0x48))->BeginTransition(u, &B, &A, (char*)a + 0x470);
-  } else {
-    Sub320* s = (Sub320*)((char*)a + 0x320);
-    this->CopyVec3(s->Get(&d));
-  }
-  Unit2* y = u->field_1d8;
-  if (y->field_1d8 > 2) {
-    return true;
-  }
-  Actor* q = (Actor*)((FnV)VT(u)[0x248 / 4])(u);
-  if (q == 0) {
-    return true;
-  }
-  if (q->field_46c != 2) {
-    return true;
-  }
-  if (!(2.0 > *(double*)((char*)q + 0x480))) {
-    return true;
-  }
-  if (q->Flag442() == 0) {
-    return true;
-  }
-  Target* tg = q->GetSelectActiveBuffer();
-  if (!(64.0f > tg->field_c)) {
-    return true;
-  }
-  Angle* an = q->GetTargetArg(&d)->Compute();
-  float fv = an->field_4;
-  if (fv > 0.7853982 && 1.5707964 >= fv) {
-    y->SetParamsAndEnable(0x26, 0, 1, 1.0f, 1.0f);
-    return true;
-  }
-  if (-0.7853982 > fv && fv >= -1.5707964) {
-    y->SetParamsAndEnable(0x25, 0, 1, 1.0f, 1.0f);
-    return true;
   }
   return true;
 }
