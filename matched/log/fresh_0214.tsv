@@ -1,0 +1,5 @@
+0098abb0	MATCH	100.0	0098abb0_FUN_0098abb0.cpp	NOFILE	call 0098a5d0 + FreeFn on error
+00a43250	PARTIAL	93.2	00a43250_Havok_hk_00a43250.cpp	NOFILE	pop edi scheduling vs m_28/m_29 stores
+00a432a0	PARTIAL	94.6	00a432a0_Havok_hk_00a432a0.cpp	NOFILE	pop edi scheduling vs m_28/m_29 stores
+00a50900	MATCH	100.0	00a50900_Havok_FUN_00a50900.cpp	NOFILE	hkString ctor with +12 header offset
+00a68a20	MATCH	100.0	00a68a20_hkConvexTranslateShape_vf05.cpp	NOFILE	vf05 stride 0x30

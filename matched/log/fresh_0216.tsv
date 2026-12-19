@@ -1,0 +1,5 @@
+00abc870	PARTIAL	16.2	00abc870_hkGenericConstraintData_ctor.cpp	NOFILE	stack-frame ctor shape diff
+00abfd00	MATCH	100.0	00abfd00_hkThinBoxMotion_vf14.cpp	NOFILE	x87 align(16) Vec4 scale + vf48
+00ac21d0	MATCH	100.0	00ac21d0_Havok_hk_00ac21d0.cpp	NOFILE	hkRefPtr setter +0x8c
+00acd190	MATCH	100.0	00acd190_Havok_FUN_00acd190.cpp	NOFILE	reverse child loops + tail call
+00b39840	MATCH	100.0	00b39840_Havok_FUN_00b39840.cpp	NOFILE	hkLocalArray 0x3000 TLS stack alloc
