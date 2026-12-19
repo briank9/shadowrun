@@ -1,4 +1,4 @@
-// STATUS: 26.3% found path: ours caches f18/f20 in eax and hoists f20=0 above key/f1c stores; orig re-reads memory (cmp [esi+0x18],0) and keeps store order
+// STATUS: 37.1% (159/156B); IUnk* volatile f20 prevents hoisting f20=0 above key/f1c stores; extra f20 reload accounts for +3B
 // FLAGS: /O1 /Oy- /Gy
 struct IUnk { virtual void s0(); virtual void s1(); virtual unsigned long __stdcall Release(); };
 struct Node {
@@ -7,7 +7,7 @@ struct Node {
   void* f18;
   unsigned char f1c;
   char pad_1d[3];
-  IUnk* f20;
+  IUnk* volatile f20;
   char pad_24[0x24];
   Node* next;
   void Init(unsigned short k) { key = k; f1c = 1; f20 = 0; }
