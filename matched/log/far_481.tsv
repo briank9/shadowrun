@@ -1,0 +1,3 @@
+00ae5a50	37.4	37.4	NO_GAIN	HAVOK	819B Geom_SphereFromFourPoints; tested COMPILER: RTM (37.4%) and default flags (1.2%).
+00af2690	31.7	31.7	NO_GAIN	HAVOK	744B Anim_ComputeBoneMatrices; tested COMPILER: RTM (5.6%) and default flags (3.0%).
+00a82800	36.5	36.5	NO_GAIN	HAVOK	767B FUN_00a82800; tested COMPILER: RTM (36.5%) and default flags (4.1%).
