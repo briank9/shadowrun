@@ -1,0 +1,3 @@
+00ab9210	PARTIAL	30.1	hkLinearParametricCurve::vf02 partial (188 vs 196 bytes)
+00af7aa0	PARTIAL	8.5	Functionally equivalent Sector/Agent/ContactMgr collector loop; regalloc/push ebp hoist
+00b69650	MATCH	100.0	hkVehicleInstance ctor matched with /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT and int pad[6] base
