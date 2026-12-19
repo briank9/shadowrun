@@ -1,0 +1,3 @@
+008632d0	42.5	42.5	stuck	SHAPE	Baseline 42.5% (+0B, insn 25%); skipped
+0087aad0	46.6	46.6	stuck	SHAPE	Baseline 46.6% (+4B, insn 60%); skipped
+00b89730	46.7	46.7	stuck	FLAGS	5 flag/D3DXVECTOR3 init variants tested (g3_1438) <= 46.7%; /O1 /Gy tied 46.7%; ctor dropped to 41.2%
