@@ -1,0 +1,5 @@
+009f69d0	100.0	15	1	/O2 /Gy	COMPILER 1310, locked float getter +0x34, new file
+009f69f0	100.0	15	1	/O2 /Gy	COMPILER 1310, locked float getter +0x38, new file
+00a064c0	100.0	15	1	/O2 /Gy	COMPILER 1310, locked float getter +0x1c, new file
+00a064e0	100.0	15	1	/O2 /Gy	COMPILER 1310, locked float getter +0x20, new file
+0066a3f0	72.7	45	6	default	improved from 10.3% via unsigned __int64 param + Tn(a)

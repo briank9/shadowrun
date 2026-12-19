@@ -1,0 +1,5 @@
+00674c80	100.0	20	1	default	single 16-byte RECT copy emits two movq xmm0 loads/stores
+0078cdd0	100.0	45	4	default	__thiscall wrapper forwarding this keeps ecx live so cl uses eax/edx
+0099a1f0	0.0	40	4	/O2 /Gy	COMPILER 1310 best 60.6%: vtable store hoisting order differs
+0099a1c0	0.0	40	6	/O2 /Gy	COMPILER 1310 best 38.2%: vtable store scheduled after zeroing
+009e3610	0.0	5	0	/O2 /Gy	custom LTCG eax+ecx regcall DSP helper

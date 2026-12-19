@@ -1,0 +1,5 @@
+009f8000	0.0	5	0	/O2 /Gy	custom LTCG eax+ecx regcall DSP helper
+00a06ff0	0.0	5	0	/O2 /Gy	custom LTCG eax+ecx regcall DSP helper
+009a0b00	0.0	30	4	/O2 /Gy	COMPILER 1310 best 68.6%: vtable store scheduled after xor/or
+009b7220	0.0	30	6	/O2 /Gy	COMPILER 1310 best 54.3%: vtable store scheduled after zero stores
+0099d560	0.0	40	11	/O2 /Gy	COMPILER 1310 best 83.3%: xor ecx,ecx scheduled before vtable store
