@@ -1,0 +1,5 @@
+00a86380	17.9	20	1	/O2 /Gy /EHsc	8 float fld/fstp + 10 int mov copy
+00a887d0	44.4	20	1	/O2 /Gy /EHsc /GS-	align(16) hkTransform + hkCdBody dispatch
+00a975e0	26.4	20	1	/O2 /Gy /EHsc	two local hkVariant objects + null stores
+00a97660	26.4	20	1	/O2 /Gy /EHsc	two local hkVariant objects + null stores
+00aaded0	100.0	20	1	/O2 /Gy /EHsc	hkArray clearAndDeallocate (cap&0x3fffffff before TlsGetValue) + hkPhantom::vf0B
