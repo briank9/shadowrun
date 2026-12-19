@@ -1,0 +1,5 @@
+00bd96c0	100.0	10	1	/O2 /Gy	new file, if (f00 == -0x2f) { f00 = -0x0f; f04 = 0; }
+00611f30	100.0	10	1	/O2 /Gy	new file, helper1(); helper2(1);
+00628360	100.0	10	1	/O2 /Gy	new file, m_flag = v; m_child->f19 = v;
+00a4dfe0	100.0	10	1	/O2 /Gy	new file, if (c != 0) g_fn(a, b, c);
+00a4ee40	100.0	15	2	/O2 /Gy	new file, if (m_mark >= 0) { m_pos = m_mark; return 0; } return 1;
