@@ -1,0 +1,3 @@
+00b1ecf0	9.3	0	yes	/O2 /Gy /EHs-c-	partial; register allocation and aligned frame differ
+00a6a480	6.1	0	yes	/O2 /Gy /EHs-c-	partial; fmin/fmax and loop scheduling differ
+00a88c20	4.3	0	yes	/O2 /Gy /EHs-c-	partial; 0x00..0x3f copy emits rep movsd instead of fld/fstp
