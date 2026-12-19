@@ -1,0 +1,3 @@
+009c24e0	100.0	158	4	cl1310 /O2 /Gy	MATCH: embedded HashTable at +4 + Tn(p->m_val) regalloc
+0098e8f0	100.0	159	1	cl1310 /O2 /Gy	MATCH: dllimport wcslen/SetEvent + unsigned short len
+00994780	19.9	159	3	cl1310 /O2 /Gy	NO_FILE; 161/159B, &g_ctx static object + single epilogue
