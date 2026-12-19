@@ -28,27 +28,20 @@ int IterMgr::Iter_ProcessListEntries(IdArray* pIds, IdArray* pSkip, void* pArg) 
     int res = 1;
     if (pIds) {
         for (unsigned long* it = pIds->m_pItems; it != pIds->m_pEnd; ++it) {
-            unsigned long id = *it;
             Entry16 entry;
-            LookupCopy(id, &entry);
+            LookupCopy(*it, &entry);
+            bool bFound = false;
             if (m_bc && entry.m_1 && pSkip) {
-                unsigned long* s = pSkip->m_pItems;
-                unsigned long* sEnd = pSkip->m_pEnd;
-                bool bSkip = false;
-                while (s != sEnd) {
-                    if (*s == id) {
-                        bSkip = true;
+                for (unsigned long* s = pSkip->m_pItems; s != pSkip->m_pEnd; ++s) {
+                    if (*s == *it) {
+                        bFound = true;
                         break;
                     }
-                    ++s;
-                }
-                if (bSkip) {
-                    continue;
                 }
             }
-            res = Dispatch(id, &entry, pArg);
-            if (res != 1) {
-                break;
+            if (!bFound) {
+                res = Dispatch(*it, &entry, pArg);
+                if (res != 1) break;
             }
         }
     }

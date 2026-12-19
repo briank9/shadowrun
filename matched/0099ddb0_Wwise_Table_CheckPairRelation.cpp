@@ -44,14 +44,16 @@ struct Table {
 // FUNCTION: 0099ddb0
 int Table::CheckPair(unsigned long key, unsigned long a, unsigned long b, unsigned long c, bool bBi) {
     Entry** pp = m_map.Exists(key);
-    if (!pp) {
-        return 0x14;
+    if (pp) {
+        if (!(*pp)->m_sub.Set(b, a, c)) {
+            return 2;
+        }
+        if (bBi) {
+            if (!(*pp)->m_sub.Set(a, b, c)) {
+                return 2;
+            }
+        }
+        return 1;
     }
-    if (!(*pp)->m_sub.Set(b, a, c)) {
-        return 2;
-    }
-    if (bBi && !(*pp)->m_sub.Set(a, b, c)) {
-        return 2;
-    }
-    return 1;
+    return 0x14;
 }

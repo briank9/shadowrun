@@ -29,14 +29,16 @@ void __cdecl AudioPools_Destroy();
 namespace AK {
 namespace SoundEngine {
 int __cdecl Init(AkInitSettings* in_pSettings, AkPlatformInitSettings* in_pPlatformSettings) {
-    if (!Cpu_HasSse2() || !AK::MemoryMgr::IsInitialized() || !g_pStreamMgr) {
-        return 2;
-    }
+    if (!Cpu_HasSse2()) return 2;
+    if (!AK::MemoryMgr::IsInitialized()) return 2;
+    if (!g_pStreamMgr) return 2;
+
     if (!in_pSettings) {
         GetDefaultInitSettings(g_initSettings);
     } else {
         g_initSettings = *in_pSettings;
     }
+
     int res = 2;
     if (!g_bInit) {
         if (Audio_CreateMemoryPools() == 1) {
