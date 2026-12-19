@@ -1,0 +1,6 @@
+addr	status	pct	attempts	note
+00b46560	MATCH	100.0%	1	hkAllocateStack<Record>(n) with sizeof(Record)==96, sister of 00aad550
+00b46eb0	MATCH	100.0%	1	Linear scan of 0x30-byte section entries using Str_CompareOrdinal
+00b78895	MATCH	100.0%	3	Compiled with /O1 /Oy- /Gy /EHsc /GS- for ebp frame
+00bd99b0	MATCH	100.0%	2	Flipped branch order if (m_prev != 0)
+00419980	PARTIAL	17.3%	8	Vector24::Reserve twin; xor eax,eax zeroing not reproduced
