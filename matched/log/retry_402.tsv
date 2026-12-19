@@ -1,3 +1,1 @@
-00aa0ba0	50.8	54	0	/O2 /Gy /GS-	deferred; custom register-ABI Havok/XML helpers (43B vs 54B)
-0065f000	83.0	135	2	/O2 /Gy	plateaued; e[k]=e[k-1] and d=&e[k+1] both gave 81.5% (135/135B exact, shift loop base bias)
-0078e610	87.8	139	0	/O2 /Gy	deferred; only edi/ecx swap remains (139/139B exact)
+00aa0ba0	20.4	1	1	/O2 /Gy /GS-	54B Havok LTCG custom-ABI helper (live eax/ecx on entry); stays 20.4%

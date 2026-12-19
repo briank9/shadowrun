@@ -1,5 +1,1 @@
-00744d80	100.0	0	yes	/O2 /Gy	already matched
-009c3230	50.0	10	yes	1310 /O2 /Gy	unchanged partial (67/68B, SubTable+4 fixed; eax/edx vs ecx/eax reg swap on cmp 0x10010)
-00bb7116	65.7	0	yes	/O2 /Gy	unchanged partial (33B, existing matched/00bb7116_Global_ResetOnce.cpp)
-004bcba0	46.7	0	yes	/O2 /Gy	unchanged partial (55B, existing matched/004bcba0_w_InterlockedCompareExchange.cpp)
-00a991f0	46.4	0	yes	/O2 /Gy	unchanged partial (104B, existing matched/00a991f0_Havok_FUN_00a991f0.cpp)
+004bcba0	100.0	1	1	default	MATCH 55/55B; do-while with prev=comp before InterlockedCompareExchange (46.7%->100.0%)
