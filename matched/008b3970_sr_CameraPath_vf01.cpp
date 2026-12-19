@@ -1,4 +1,4 @@
-// STATUS: 71.8% same size/structure/EH states; left: first SetSize keeps 1 in eax (orig ecx, and orig loads cap into eax before cmp), spill slots of this/h2 swapped (0x28/0x24), loop-body register choice in the Entry18 copy
+// STATUS: 96.4% improved from 71.8% (1058/1058 B): int c = b.cap in Arr::SetSize; left: spill slots of this/h2 swapped (0x28/0x24), Entry18 copy loop ecx/edx choice, second Reserve or eax,ecx vs or ecx,eax
 // sr::CameraPath::vf01: resolves two resource handles, grows two inline arrays (0x18 and 0x8 byte entries) to one
 // element, creates two objects and stores them in the camera path; SEH frame and /GS cookie from the big local.
 
@@ -97,7 +97,7 @@ struct Arr {
   Buf<T> b;
   __forceinline void SetSize(int n) {
     if (b.grow < n) b.grow = n;
-    if (b.cap < n) b.Reserve(b.grow, size);
+    int c = b.cap; if (c < n) b.Reserve(b.grow, size);
     size = n;
   }
 };

@@ -1,0 +1,2 @@
+0080b000	91.9%	90	10	default	improved from 58.8% (725/725 B): J_(&o->f94) branch 1 + Obj94* o with &J_(o)->f94 branch 2
+008b3970	96.4%	90	9	default	improved from 71.8% (1058/1058 B): int c = b.cap in Arr::SetSize forces cap->eax cmp vs ecx
