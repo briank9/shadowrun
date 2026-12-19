@@ -1,0 +1,3 @@
+00b7556c	51.4	51.4	stuck	shape	SHAPE -2 bytes, not explored further
+007a7260	88.3	88.3	stuck	codegen	3 variants (flags var, int flags, recs direct) <= 88.3%
+004e6270	24.2	24.2	stuck	shape	SHAPE -1 bytes, not explored further

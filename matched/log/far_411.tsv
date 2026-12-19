@@ -1,0 +1,3 @@
+00baac56	85.1	85.1	stuck	shape	stack slot choice diff, not explored further
+0069d440	60.7	60.7	stuck	codegen	4 variants (no GetNext, ternary next, while loop, null check before next) <= 60.7%
+004e3db0	21.2	21.2	stuck	shape	SHAPE -1 bytes, not explored further
