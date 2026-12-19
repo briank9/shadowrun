@@ -1,8 +1,7 @@
-// STATUS: 25.8% alloc-size mask uses a branch/or instead of the mul+seto flag form, and obj lives in ebp not edi
+// STATUS: 26.9% dropped /O2 /Gy to default flags (+1.3% over 25.6%); alloc-size mask still uses branch/or instead of mul+seto flag form, and obj lives in ebp not edi
 // Vec_Resize8Byte: asks the object (vtable slot 0x18) for a new count, resizes an 8-byte-element vector
 // {data, count} (allocate, copy the kept elements, free the old block), then asks the object again (slot 0x18)
 // for the data/size pair. Returns the object pointer (first stack arg); second stack arg is the vector.
-// FLAGS: /O2 /Gy
 struct Pair8 {
   int a;
   int b;
