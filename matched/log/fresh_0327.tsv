@@ -1,0 +1,5 @@
+00b57e60	MATCH	100.0	00b57e60_Havok_FUN_00b57e60.cpp	MI filter ctor + hkArray<int>
+00b5e090	MATCH	100.0	00b5e090_Havok_Tls_AllocBlock.cpp	hkLocalArray stack allocator inline path
+00b9ff72	PARTIAL	24.8	00b9ff72_FUN_00b9ff72.cpp	stdcall alloc + init + vcall + field copies
+00467e60	MATCH	100.0	00467e60_Vec4f_ToWString.cpp	bool return + dllimport swprintf_s
+0049c230	PARTIAL	23.4	0049c230_FUN_0049c230.cpp	RAII lock iterator lookup without /EHsc

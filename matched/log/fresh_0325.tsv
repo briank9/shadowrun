@@ -1,0 +1,5 @@
+00620370	PARTIAL	90.3	00620370_FUN_00620370.cpp	103/103B exact; esi/edi register swap only
+00622380	PARTIAL	24.3	00622380_Havok_hk_00622380.cpp	cap >= 0 check + free-list push
+00a4f620	MATCH	100.0	00a4f620_hkBufferedStreamReader_vf0B.cpp	int return emits mov eax, 1 / xor eax, eax
+00a68920	PARTIAL	17.4	00a68920_hkBaseObject_ctor_dtor.cpp	2 hkArray dtors (0x10 and 0x30 elem); extra vptr store
+00a6a630	MATCH	100.0	00a6a630_Havok_FUN_00a6a630.cpp	ternary max s->max = (s->max > v) ? s->max : v
