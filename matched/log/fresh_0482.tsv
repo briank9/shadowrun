@@ -1,0 +1,3 @@
+00a4c050	PARTIAL	25.5	5	outbox/g10/matched/00a4c050_hkDefaultError_vf02.cpp	Best 25.5%; extra stack slot vs reusing id slot for bool stackTrace
+00ab2de0	MATCH	100.0	4	outbox/g10/matched/00ab2de0_Havok_hk_00ab2de0.cpp	Overloaded hkDeactivator::operator new + char pad_8[0x68] for sizeof 0x70
+00af6640	PARTIAL	12.8	3	outbox/g10/matched/00af6640_Havok_hk_00af6640.cpp	Best 12.8%; outer chunk pointer offset loop differs

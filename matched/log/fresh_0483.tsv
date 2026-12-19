@@ -1,0 +1,3 @@
+00b3f760	PARTIAL	78.1	4	outbox/g10/matched/00b3f760_Havok_hk_00b3f760.cpp	Best 78.1%; only x87 fld order on a[2]+out.z differs
+004f94f0	PARTIAL	72.0	2	outbox/g10/matched/004f94f0_FUN_004f94f0.cpp	Best 72.0%; only const-pool zero literals vs xorps/fldz
+005a3f70	MATCH	100.0	3	outbox/g10/matched/005a3f70_FUN_005a3f70.cpp	AABB::include returning this; double-promoted (double)a<(double)b fmin
