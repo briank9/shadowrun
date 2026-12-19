@@ -68,7 +68,7 @@ _As of 2026-12-19 19:48 UTC (updated with every claim, renew and batch commit; a
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank10 | 175: fresh_0007, fresh_0008, fresh_0009, fresh_0019, fresh_0020, fresh_0021, fresh_0025, fresh_0026, fresh_0027, fresh_0028, fresh_0029, fresh_0030 ... | 2,346 |
+| briank10 | 160: fresh_0007, fresh_0008, fresh_0009, fresh_0034, fresh_0035, fresh_0036, fresh_0043, fresh_0044, fresh_0045, fresh_0046, fresh_0047, fresh_0048 ... | 2,364 |
 | Steve | 31: havok_001, havok_002, havok_009, havok_010, havok_011, havok_012, havok_021, unlisted_8196, unlisted_8197, unlisted_8198, unlisted_8199, unlisted_8200 ... | 71 |
 | BumJamas2 | 5: far_013, far_172, far_173, far_174, near2_104 | 20 |
 | briank9 | 2: far_384, far_385 | 19 |
