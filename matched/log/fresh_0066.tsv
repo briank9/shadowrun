@@ -1,0 +1,5 @@
+00b59000	100.0	10	1	/O2 /Gy	new file, vec4 store m_v[0..3] (no SSE2)
+00b89712	100.0	20	2	/O1 /Oy- /Gy	new file, Resolve < 0 ? 0 : handle
+0060acf0	100.0	10	1	/O2 /Gy	new file, deleting dtor calling g_free(this)
+006186f0	100.0	10	1	/O2 /Gy	new file, m_f10 = b; if (m_ptr) m_ptr->f2c = (b<<16)|m_f0c
+00628340	100.0	10	1	/O2 /Gy	new file, if (m_ptr) m_ptr->set(a, b) (no SSE2)

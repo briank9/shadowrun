@@ -1,0 +1,5 @@
+0060d980	100.0	10	1	/O2 /Gy	new file, subclass ctor setting m_f320 = a
+0066a650	40.0	40	4	/O2 /Gy	tail-call jmp vs non-tail-call in original
+00a538e0	100.0	10	1	/O2 /Gy	new file, vec4 copy out[0..3] (no SSE2)
+00a639c0	50.0	40	4	/O2 /Gy /GS-	/GS- removes cookie; xor eax, eax; push eax vs push 0
+00a6c050	100.0	10	1	/O2 /Gy	new file, vec4 copy out[0..3] (no SSE2)

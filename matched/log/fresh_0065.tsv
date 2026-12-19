@@ -1,0 +1,5 @@
+00ab0aa0	41.2	40	4	/O2 /Gy	test ah, 5; jp vs test ah, 1; jne
+00ab2790	53.3	40	5	/O2 /Gy	mov eax, 1; push eax vs push 1
+00abf930	100.0	10	1	/O2 /Gy	new file, vf03(1.0f / f) (no SSE2)
+00acce90	100.0	10	1	/O2 /Gy	new file, helper1(a, b); helper2(a, b);
+00b47500	63.3	40	5	/O2 /Gy	cmp [eax+4*ecx], 0 before lea vs lea before load (30/30B)
