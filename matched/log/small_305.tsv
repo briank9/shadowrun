@@ -1,0 +1,15 @@
+0081a040	100.0	64	0	-	already matched
+008831c0	100.0	64	0	-	already matched
+008975e0	100.0	64	0	-	already matched
+0089a5a0	90.6	64	7	-	add esp,4 vs mov [esi+0x21],al in case 1
+008d0660	100.0	64	0	-	already matched
+00b7502d	100.0	64	0	-	already matched
+00b76099	100.0	64	0	-	already matched
+00b77858	100.0	64	0	-	already matched
+00b86cdd	100.0	64	0	-	already matched
+00b87a47	100.0	64	0	-	already matched
+00b88632	100.0	64	0	-	already matched
+00b8d242	100.0	64	0	-	already matched
+00b98d26	100.0	64	0	-	already matched
+00b98da1	100.0	64	0	-	already matched
+00b9ca9f	100.0	64	0	-	already matched
