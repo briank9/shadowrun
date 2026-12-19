@@ -1,0 +1,3 @@
+00b374d0	11.8	0	yes	/O2 /Gy /EHs-c-	partial; stack layout and fistp rounding differ
+00a6c1a0	83.2	0	yes	/O2 /Gy /EHs-c-	exact 416/416B; fld/fmul/lea ordering on DAT_00fcdb70
+00b16d30	98.6	0	yes	/O2 /Gy /EHs-c-	exact 418/418B; x87 operand order in m_10.z and m_20 sum
