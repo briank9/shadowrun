@@ -1728,3 +1728,83 @@ Single-address results: try them, do not assume them.
 - DEAD ENDS: unused `__declspec(align(16))` / __m128 locals do not force `and esp,-16` (00544900); if/else-if chain as a switch (00632520, 88 -> 16);
   FindEntryByNameB in the member initializer list (00bd9080, 57 -> 22).
 - When Ghidra cuts a function in mid-branch, write the complete body, not one shortened to the listed size (006adb50).
+
+## LESSONS FROM THE GEMINI PRs #1112-#1531 (Dec 19; far, retry and fresh queues, each with an address that showed it)
+Condensed from 869 agent notes. One or two addresses each unless a count is given: try them, do not assume them.
+About 45 of the addresses came from PRs that were not merged yet when this was written: check matched/status.tsv before copying from them.
+### Havok: try these first (most of the `fresh` queue)
+- FLAGS: x87 code (fld/fstp) needs `// FLAGS: /O2 /Gy /EHsc` WITHOUT /arch:SSE2 (00a55b70, 00aab000, 00b53d80, 0061ce30: cmovl -> jge/mov).
+  If the file already has such a FLAGS line keep it: dropping it collapsed almost every Havok function to 1-8%.
+- `// COMPILER: RTM` is worth ONE run on every Havok function, keeping its FLAGS: 00b3d9b0, 00aba4d0, 00a672a0, 00adce90 -> 100;
+  00b3dfe0 25 -> 75; 00b37ab0 77 -> 99.5. Many others get much worse (00a53710, 00a7b460), so keep the better one.
+- Security cookie around an aligned local in the output but not in the original: add `/GS-` (00a570a0, 00a693a0, 00a562a0, 00ae8860, 00b56be0).
+- Unwanted EH frame: drop /EHsc (00b52980, 00b71ef0) or use /EHs-c- (00a55b30). Missing EH frame: add /EHsc (0052ebd0, 005abdb0, 005b2260).
+- `hkReferencedObject() : m_referenceCount(1)` in the BASE ctor puts `mov word ptr [eax+6],1` before the derived vtable store
+  (00b39900, 00ad2000, 00b4ee30, 00bdb560). Derived fields set before the derived vtable store = an intermediate base class whose ctor sets them (00a56330, 00a57040).
+- Refcount decrement `add word ptr [ecx+6],-1` (5 bytes): `signed short m_referenceCount` (00a56970, 00ab40c0, 00ab8c60, 00aba490).
+- hkArray capacity test: `unsigned int m_cap; if ((m_cap & 0x80000000) == 0)` emits `test/js`; `m_cap >= 0` emits `jl` (00b2a320 + 12 twins, 00acbb60, 00ac3ff0, 00aadbe0).
+- hkArray as a real member with its own inline `~hkArray()` keeps the vtable store ahead of the capacity load (00aadd10, 00ac1370, 00aae970, 00ae3ba0).
+  An embedded hkArray set up by its own ctor, not by body assignments, does the same in ctors (00aadcd0).
+- TLS allocator: `extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);`. Put the result in a local BEFORE reading the
+  size/flags (00aab1a0, 0061a4e0); 00ab5df0 + 9 twins. Never use a cached function pointer or `*(DWORD*)0x195b754`: use `extern DWORD g_tlsSlot;`
+  and direct extern calls (005065c0, 00610450, 006104a0: 6.9 -> 100).
+- hkBool by value: `struct hkBool { char m_bool; };` gives `push ecx; mov eax,esp; mov byte ptr [eax],1` (00a4aa60, 00a4f2f0, 00a51010).
+  `sete cl; mov [eax],cl` = returns hkBool by value through a hidden pointer (00a4c020); return that pointer, not void (00b57c90). Leave `hkBool tmp;` uninitialized (00a6b470).
+- Finish-loaded / RTTI static init: pass `hkFinishLoadedObjectFlag` by value with `/O2 /Gy /GS-` for `xor eax,eax; push eax` (00eaa210 + twins).
+  Finish-loaded ctors: `m_child(this)` in the initializer list (hkPoweredChainData family, 26-51 -> 100).
+- Dtors: `__declspec(novtable)` on the derived class when the derived vtable store is missing at entry; hkBaseObject as a data MEMBER at +0 or
+  +8 removes extra vtable stores (00a76970, 00a516e0); `static void operator delete(void*)` on hkReferencedObject for scalar deleting dtors (00a5eab0);
+  inline `virtual ~hkBaseObject() {}` restores the base vtable in place instead of a tail jump (00b28b80).
+- Multiple inheritance: declare ALL the real bases; the adjustor and the vptr sequence then match at once (00b58880, 00aab390, 00a56040).
+- Tiny virtual stubs: the parameter count is N/4 from `ret N`. `mov edx,[eax+N]; jmp edx` instead of eax = the callee takes a stack argument
+  (00a6a980, 00a561b0). An empty member struct takes 1 byte, rounded to 4: check the offsets after it (00abc120).
+- `x = x + dt` instead of `x += dt` swaps the fld/fadd operands (00b194b0); `if (m_f18 == a)` vs `(a == m_f18)` also does (00a95290).
+- `float dot = ...; return dot + r;` gives the fstp/fld rounding spill (00a6e610). normalize3: `float s = invLen; x = s * x;` and an if/else for invLen (00aba6c0, 00ab4100).
+- Finish one function, then look for twins (similar.py): 9 `hk*Agent::vf00`, 12 releaseMemory and 11 `sr::*::vf00` came from one template each.
+- DEAD ENDS: commutative x87 operand order at 98-99.3% (00a482c0, 00a487d0, 00b114a0, 00c17fa0, 00a70c40, 00c1ee80, 00af8ec0, ...): swaps, Tn, locals and RTM change nothing.
+  Non-folded `and esi,0x3fffffff` before a shl (00aad5c0, 00ae8600, 00a5d8a0, 00a5f690). LTCG register-ABI callees, except small ones copied as a
+  `static __declspec(noinline)` function in the same file (00b178d0, 00b3d6e0: 100).
+### Any VS2005 code
+- `__declspec(align(8))` on a CacheIter/iterator local is usually WRONG: removing it gave 100 on 005aca70, 007234d0, 00844260 and 98 on 0084ddd0.
+  The opposite happened once, on HandleEntry (007cef10, 73 -> 97).
+- One result variable set in both branches with a single `return res;` (00659a90, 008dc580). Uninitialized, not `= 0`.
+- Branch layout: the block at the end of the function is the one after the `if`. Flip `if (!x) return e; ...` to `if (x) { ... } return e;` or back
+  (006742c0, 00adcce0, 00a4eee0, 008634b0). `jl` vs `jge`, `jbe` vs `ja`: flip the comparison (00b89712, 00aa57f0).
+- `test eax,eax; jbe` on a pointer: `p > (void*)0` (00a4ba40).
+- A guard whose pushes come late (shrink-wrap): put the guarded body in a `__forceinline` member helper (00818da0), or `if (n > 0) { do { } while (--n); }` (00530b50).
+- `int c = g; if (c != 0)` loads the global into a register instead of `cmp [mem]` (0055dd30); volatile fields do the same (00952ef0).
+- `T* end = m_end;` in a local before a loop hoists the load (00778680); NOT caching it gives a reload on every pass (00bdb290).
+- `unsigned char` instead of `bool` avoids `setne` (00754f20); `bool unset` was needed in 00652ce0. Try both.
+- `*(unsigned __int64*)&x = 0x8000000000000000ULL` for paired 0 / 0x80000000 stores (00754f20).
+- `float u = 1.0f - t;` with a literal, not a global One (004ffb60, 56 -> 91). `extern const float` thresholds cast to double give movss + cvtps2pd + comisd (005559d0).
+- Aligned frame (`and esp,-16`): needs a live `__declspec(align(16))` local whose field is USED, with /O2 /Gy and no /Oy- (00544900, 10 -> 100).
+- A removed `volatile` can matter as much as an added one: 007ad000 went 32 -> 97 by reading the clock through a plain local (movsd instead of fld).
+- CRT/Win32 calls as `call dword ptr [iat]` need `__declspec(dllimport)` (_itow_s, fread, fflush, SetFilePointer: 00488bb0, 00a4b8f0, 00a4baa0, 0048b300).
+- `MemFree(ptr, heap)` at 00466680 is __stdcall, not __cdecl (0053b5c0, 0055ea00, 006f0a70, 00470fe0).
+- Ctor/dtor vtable order: real `virtual ~X()` plus a member struct with its own dtor (007f6ba0 + 11 twins, 00864fd0, 00839b50, 008c4700).
+- `new unsigned int[count]` (placement operator new[]) gives `mul; seto; neg; or` (00bc3430, 00bc34d0). Vector deleting dtor: needs both
+  `operator delete` and `operator delete[]` (0052f080). `if (mem) return new (mem) T; return 0;` without /EHsc (006c3d80).
+- `add esp,4; ret` instead of `pop ecx; ret`: return int, not void (0076eb60). `__stdcall` tail call with a swapped store: return unsigned long (005314d0).
+- Plain `switch` gives the exact jump tables (006095e0, 00609640, 006096a0, 00609700). Read the byte index table to get the cases (008de140).
+- `/O1 /Gy` family (0xb7xxxx-0xbcxxxx and odd addresses): also try `/Oy-`, `/EHsc`, `/GS-` (00b78895, 00b74f7d, 00b74ff9, 00b81d01). `mov edi,edi` at entry: `/hotpatch` (00a3bbbe).
+  `neg; sbb; neg` = `XuiObjectIsClassOf(...) != 0` (00b80d72). `/Od /Gy` for unoptimized singleton wrappers (004a3e90, 004a4700).
+- Functions labelled AK::SoundEngine in 0x0063xxxx can be ordinary VS2005 code (00631550, 00634910).
+- With the default flags, do not add a `// FLAGS:` line to game code without a reason: it usually drops the score sharply. If a game file has one and is stuck, try without it.
+### Wwise (cl 13.10, `// COMPILER: 1310`, /O2 /Gy)
+- FIRST check that the file says `// COMPILER: 1310`: adding it alone gave 39 -> 70 (009c2d00, 009c3300, 009c3ce0) and 43 -> 84 (009b8b70).
+- Win32 and CRT imports (rand, SetEvent, EnterCriticalSection) need `__declspec(dllimport)` (009a78e0, 009dc9f0, 009c3060).
+- wchar_t is not built in: use `const unsigned short*`; `L"..."` literals fit it (009d9cf0, 0098bb70).
+- `int res = 1;` before the `switch`, `break` in each case, one `return res;` (009c09d0, 009c47c0, 0098d240). Switch case ORDER in the source matters (009a63d0, 009a65f0: 99.6).
+- Lookup + lock: `int* res = (cur != end) ? cur->data : 0; if (res != 0) { Leave; return ...; }` (0099a3c0, 009a1c50, 0099d600, 009c5e00).
+  Exists(): an inline FindIt() plus `(it != m_end) ? &it->item : 0` (009bb0e0, 009b8c30).
+- `Item** e = arr.End();` in a local before `if (arr.Find(p) != e)` (009b2650).
+- `if (x) x->Notify(ctx);` in a `__forceinline` helper removes a `mov ecx,eax` (009946b0, 009b45c0).
+- Pool init loops: `++pItem` after `pItem->pNextItem = pItem + 1;` (009b5060); test `(unsigned long)pItem != (unsigned long)-4` (009af810).
+- `goto cleanup;` with `res = 2` merges the FreeBuffer tail (00998350, 009987d0).
+- `_ReadWriteBarrier()` in an inline base dtor stops a load moving above the vtable store (009b5ad0); around a flag clear it keeps the store order (009dafb0).
+- Zero the fields of a Msg/params struct in its ctor, then assign (009aa5a0, 009aa5e0). Ctor body vs initializer list changes the store order: try both (009dc9f0, 009d2630).
+- Match the size of every local struct: RefVal 4 bytes, not 16 (009ca2c0); unused fields first in an iterator (009a6c90).
+- unsigned vs signed shows in the jump: `jbe/ja` unsigned, `jle/jg` signed (0099a010, 00992350). `unsigned char x : 1;` for byte-sized bit clears (009baf70).
+- Reuse the parameter slot: `int& count = *(int*)&val;` with `do { } while (--count != 0);` (009cb8c0). `Tn(x)` also fixed 009b3190, 009c24e0, 009d3340.
+- Denormal flush in DSP code: reload the global with `*(volatile float*)&g_fAntiDenormal`, /arch:SSE, not SSE2 (009e10e0, 009e14f0).
+- DEAD ENDS: 0098ba90 (eax/ecx between zero and cb), 009c9400 (one extra loop-align nop), 00995690 (7-instruction register cycle), 009e2c10 (fdivr).
