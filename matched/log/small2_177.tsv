@@ -1,0 +1,7 @@
+00883590	100.0	48	0		already matched
+008a5b80	100.0	48	0		already matched
+008b9da0	100.0	48	0		already matched
+008b9dd0	100.0	48	0		already matched
+008c0520	100.0	48	0		already matched
+008efa50	100.0	48	0		already matched
+00b81191	100.0	48	1	/O1 /Gy	matched by inverting null check and non-const global
