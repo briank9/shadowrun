@@ -1,0 +1,5 @@
+0061ce30	MATCH	100.0	0061ce30_hkArrayStreamWriter_vf08.cpp	fresh_0224	hkArrayStreamWriter::vf08 matched with /O2 /Gy /EHsc (no /arch:SSE2)
+0074e790	PARTIAL	14.5	0074e790_FUN_0074e790.cpp	fresh_0224	FUN_0074e790 partial
+0087e780	PARTIAL	17.1	0087e780_Vec_ForEachCallback.cpp	fresh_0224	Vec_ForEachCallback partial
+00a4ef50	MATCH	100.0	00a4ef50_hkMemoryStreamReader_vf04.cpp	fresh_0224	hkMemoryStreamReader::vf04 matched with pad[2], avail==0, no /arch:SSE2
+00a4f930	MATCH	100.0	00a4f930_hkBaseObject_ctor_dtor.cpp	fresh_0224	hkBaseObject::ctor_dtor matched with local void* p = m_c
