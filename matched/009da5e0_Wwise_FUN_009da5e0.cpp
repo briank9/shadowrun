@@ -1,46 +1,93 @@
-// STATUS: 30.5% Wwise factory: alloc/ctor/vcall/teardown order and vtable stores differ
-// Wwise factory (thiscall on Owner, ret 0xc): *out = 0; allocate 0xc8 bytes, run Obj ctor (0x9dbc40), set vtables,
-// call Obj::vf(11)(owner, a, b); on a 1 result run Owner::Other (0x9dd3d0) and store *out; else tear down and free.
-struct Obj;
-void* __cdecl Wwise_Alloc(unsigned n, void* alloc);           // 0x009c7590
-extern void* g_allocWwise;                                    // [0x0110c818]
-extern void* g_failAlloc;                                     // [0x0195b450]
-extern "C" int Wwise_Free(void* p, void* alloc);              // 0x009d9150
-struct Sub {
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void Release(int f);  // slot 4
-    void Ctor();                                              // 0x009dbc40
+// STATUS: 42.9% ebx/edi swap + push ebx/edi shrink-wrap diff (198B vs 197B)
+// COMPILER: 1310
+// FLAGS: /O2 /G7 /Ob2 /GR- /EHs-c-
+
+namespace AK {
+namespace MemoryMgr {
+    void* Malloc(long poolId, unsigned long size);
+    int Free(long poolId, void* p);
+}
+}
+
+extern long g_poolId; // 0x0110c818
+
+struct FailLogger {
+    virtual void v0();
+    virtual void v4();
+    virtual void Log(int a); // +0x8
 };
-struct Obj {
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-    virtual int Init(void* owner, int a, int b);              // slot 11 (+0x2c)
-    virtual void s5();
-    Sub sub;                                                  // +0x8
-    char pad[0x98 - 0x8 - 4];
-    void* extra;                                              // +0x98
+extern FailLogger* g_failLogger; // 0x0195b450
+
+struct Base0 {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vc();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1c();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual int Init(void* owner, int a, int b); // +0x2c
+    int pad0;
 };
+
+struct Sub1 {
+    virtual void s0();
+    virtual void s4();
+    virtual void s8();
+    virtual void sc();
+    virtual void s10(int f); // +0x10
+};
+
+struct __declspec(novtable) Sub2 {
+    virtual void t0() = 0;
+};
+
+struct Base : public Base0, public Sub1 {
+    char pad[0x98 - 0x0c];
+
+    Base(); // 0x9dbc40
+    void Term(); // 0x9db090
+};
+
+struct Concrete : public Base, public Sub2 {
+    char pad2[0xc8 - 0x9c];
+
+    Concrete() : Base() {}
+    virtual void t0();
+};
+
+inline void* operator new(unsigned int, void* p) { return p; }
+
 struct Owner {
-    int Other(Sub* s);                                        // 0x009dd3d0
-    void Teardown(Obj* o);                                    // 0x009db090
-    int Make(int a, int b, Obj** out);
+    int Register(Sub1* s); // 0x9dd3d0
+    int Create(int a, int b, Base** out);
 };
+
 // FUNCTION: 009da5e0
-int Owner::Make(int a, int b, Obj** out)
-{
+int Owner::Create(int a, int b, Base** out) {
     *out = 0;
-    Obj* o = (Obj*)Wwise_Alloc(0xc8, g_allocWwise);
-    if (o == 0) return 0x34;
-    o->sub.Ctor();
-    *(void**)o = (void*)0;   // vtable store (replaced by relocation below)
-    int r = o->Init(this, a, b);
-    if (r == 1) {
-        r = Other(&o->sub);
-        if (r == 1) {
-            *out = o;
-            return r;
+    int res;
+    void* mem = AK::MemoryMgr::Malloc(g_poolId, sizeof(Concrete));
+    if (mem) {
+        Base* obj = new (mem) Concrete();
+        res = obj->Init(this, a, b);
+        if (res == 1) {
+            res = Register(static_cast<Sub1*>(obj));
+            if (res == 1) {
+                *out = obj;
+                return res;
+            }
         }
+        obj->Term();
+        static_cast<Sub1*>(obj)->s10(1);
+        AK::MemoryMgr::Free(g_poolId, obj);
+    } else {
+        res = 0x34;
+        g_failLogger->Log(a);
     }
-    Teardown(o);
-    o->sub.Release(1);
-    Wwise_Free(o, g_allocWwise);
-    return r;
+    return res;
 }
