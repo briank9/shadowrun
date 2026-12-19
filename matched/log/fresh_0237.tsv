@@ -1,0 +1,5 @@
+00a65e20	89.7	First-pass partial (89.7%, x87 fld/fadd operand order)
+00aaec10	26.9	First-pass partial (26.9%)
+00acc4b0	79.5	Register-arg helper partial (79.5%)
+00acd140	4.6	Register-arg helper partial (4.6%)
+00ad23f0	80.8	First-pass partial (80.8%)
