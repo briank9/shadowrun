@@ -1,0 +1,5 @@
+00b9e76b	100.0	0.1	1	/O1 /Gy /EHsc /arch:SSE2	__stdcall realloc_fn under /O1 matches no-cleanup call + doubling grow
+0062c3c0	100.0	0.1	1	/O2 /Gy /EHsc /arch:SSE2	walk child chain, scan 16-byte props for type==4, tail-call baseVf01
+0062e830	100.0	0.1	1	/O2 /Gy /EHsc /arch:SSE2	8-byte local Pair out-param forces sub esp,0x8 matching original frame
+00866040	100.0	0.1	1	/O2 /Gy /EHsc /arch:SSE2	Mgr* m = g_mgr; m->add(a, vfn(p), 0); hoists push 0 before virtual call
+008a13e0	100.0	0.1	1	/O2 /Gy /EHsc /arch:SSE2	16-byte Elem by-value arg via extern __cdecl fn_8a1290

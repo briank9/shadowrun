@@ -1,0 +1,5 @@
+006039b0	84.9	0.1	1	/O2 /Gy /EHsc /arch:SSE2	std::vector::assign via erase+_Move; 73B exact size, 3-insn arg-load order diff before fn_603520
+006151a0	100.0	0.1	1	/O2 /Gy /EHsc /arch:SSE2	inline SubFilter::get() preserves add eax,0x10 / push / add edx,eax ordering
+008d7b10	100.0	0.1	1	/O2 /Gy /EHsc /arch:SSE2	extern alloc_fn/g_param/g_vt emits direct calls matching operator new wrapper
+0098a390	100.0	0.1	1	/O2 /Gy /EHsc /arch:SSE2	extern 7-arg wrapper with &a7 out-param and indirect stdcall error hook
+00a8b140	100.0	0.1	1	/O2 /Gy /EHsc /arch:SSE2	hkArray begin() loaded before end() matches edi/esi/ebx allocation
