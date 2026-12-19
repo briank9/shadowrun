@@ -1,0 +1,3 @@
+00b178d0	14.7	100.0	MATCH	exact	SP1 106/106B byte-identical; static noinline PopBlock(self) passes self in esi, dllimport TlsGetValue, volatile decrement emits add [esi+8],-1
+009d1250	14.6	14.6	NO_CHANGE	partial	g4_2 cl 1310 14.6% (644B Lut_InterpolateGainTable)
+009944f0	14.5	14.5	NO_CHANGE	partial	g4_2 cl 1310 4.2% (retry.tsv 14.5% 166B Pool_RemoveById)
