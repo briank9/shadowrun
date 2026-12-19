@@ -1,5 +1,5 @@
-// STATUS: 30.8% (thiscall setter; the original pushes Helper arg before the two stores)
-// Thiscall: reads +0x18, stores the two args into +0x10 and +0x14, then calls the helper member with the saved +0x18.
+// STATUS: MATCH (/O1 /Gy pushes Helper arg before the two stores)
+// FLAGS: /O1 /Gy
 struct Obj3 {
     char pad_0[0x10];
     int a10;
