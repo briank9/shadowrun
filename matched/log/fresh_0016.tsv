@@ -1,0 +1,5 @@
+00b493e0	0.0	8	0	-	this-adjust thunk: add ecx, 0x28; jmp 00a4cc80 (not real source)
+00b493f0	0.0	8	0	-	this-adjust thunk: add ecx, 0x28; jmp 00a4d8f0 (not real source)
+00b4c6d0	0.0	8	0	-	this-adjust thunk: add ecx, 0x2c; jmp 00a4cc80 (not real source)
+00b501c0	0.0	8	0	-	this-adjust thunk: add ecx, 0x8; jmp 00a4cc80 (not real source)
+00b56ad0	0.0	8	0	-	this-adjust thunk: sub ecx, 0x8; jmp 00b56b20 (not real source)
