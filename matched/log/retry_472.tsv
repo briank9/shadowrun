@@ -1,0 +1,3 @@
+00b49a80	79.3	79.3	PARTIAL	no_gain	111B Havok FUN_00b49a80; SP1/RTM 79.3%; no improvement
+009bf100	79.0	30.0	PARTIAL	no_gain	286B Wwise Queue_PushStateEvent; g4_6=30.0% (79.0% not tested/in matched/)
+006eec40	78.9	78.9	PARTIAL	no_gain	109B Locale_IsEnUs; SP1/RTM 78.9%; no improvement
