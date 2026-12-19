@@ -1,0 +1,5 @@
+009a1980	45.7	cl 13.10 hash table null check / layout diff
+009a1b50	30.4	cl 13.10 loop/epilogue layout diff
+009a6eb0	100.0	cl 13.10 __forceinline virtual dtor + sized operator delete emits ??_G
+009ac350	34.0	cl 13.10 rand/clamp regalloc diff
+0099b9a0	95.8	cl 13.10 ebx/ebp swap on p3/p4
