@@ -1,19 +1,23 @@
-// STATUS: MATCH
-struct Stim { char pad_0[0x492]; char flag; };
-struct Target {
-  virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-  virtual void Notify(int kind, Stim* s);
-};
-struct Owner { char pad_0[0x184]; Target* target; };
-struct AIStimulus {
-  virtual void vf18(Stim* s);
-  char pad_4[4];
-  Owner* owner;
-};
-
 // FUNCTION: 005f60a0
-void AIStimulus::vf18(Stim* s) {
-  if (s != 0 && s->flag != 0) {
-    owner->target->Notify(4, s);
-  }
+struct Listener {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void vf10(int code, void* arg);
+};
+struct Owner {
+    unsigned char pad[0x184];
+    Listener* listener;
+};
+struct Target {
+    unsigned char pad[0x492];
+    unsigned char active;
+};
+struct AIStimulus {
+    unsigned char pad[0x8];
+    Owner* owner;
+    void vf18(Target* t);
+};
+void AIStimulus::vf18(Target* t) {
+    if (t && t->active) {
+        owner->listener->vf10(4, t);
+    }
 }

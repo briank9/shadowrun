@@ -1,16 +1,16 @@
-// STATUS: MATCH
-struct Stream {
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-    virtual void s4(); virtual void s5(); virtual void s6();
-    virtual void ReadBlock(void* buf, int n);
-};
-struct BlockStream {
-    char pad_0[0x40];
-    void WriteSizeWord(Stream* s, int b);
-    void Stream_ReadBlock0x30(Stream* s, int b);
-};
 // FUNCTION: 005779d0
-void BlockStream::Stream_ReadBlock0x30(Stream* s, int b) {
-    WriteSizeWord(s, b);
-    s->ReadBlock((char*)this + 0x40, 0x30);
+struct Stream {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6();
+    virtual void Read(void* dst, int sz);
+};
+struct Obj {
+    unsigned char pad[0x40];
+    unsigned char buf[0x30];
+    void BaseRead(Stream* s, int a2);
+    void ReadBlock(Stream* s, int a2);
+};
+void Obj::ReadBlock(Stream* s, int a2) {
+    BaseRead(s, a2);
+    s->Read(buf, 0x30);
 }

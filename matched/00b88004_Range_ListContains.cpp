@@ -1,17 +1,19 @@
-// STATUS: MATCH (flag sweep: /O1 /Gy)
-// FLAGS: /O1 /Gy
-struct RangeNode { unsigned short lo; unsigned short hi; RangeNode* next; };
-struct RangeList {
-  RangeNode* head;
-  int ContainsValue(unsigned short v);
-};
 // FUNCTION: 00b88004
-int RangeList::ContainsValue(unsigned short v) {
-  RangeNode* p = head;
-  if (p == 0) return 0;
-  do {
-    if (v >= p->lo && v <= p->hi) return 1;
-    p = p->next;
-  } while (p != 0);
-  return 0;
+// FLAGS: /O1 /Gy /GS-
+struct Node {
+    unsigned short lo;
+    unsigned short hi;
+    Node* next;
+};
+struct RangeList {
+    Node* head;
+    int Contains(unsigned short ch);
+};
+int RangeList::Contains(unsigned short ch) {
+    for (Node* n = head; n != 0; n = n->next) {
+        if (ch >= n->lo && ch <= n->hi) {
+            return 1;
+        }
+    }
+    return 0;
 }

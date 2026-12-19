@@ -1,21 +1,18 @@
-// STATUS: MATCH
-struct Mon {
-  char IsNonEmpty();
-  unsigned GetAverage();
+// FUNCTION: 0063d1a0
+struct Sub {
+    bool HasAvg();
+    int GetAvg();
 };
 struct Obj {
-  char pad_0[0x8f8];
-  unsigned field_8f8;
-  char pad_8fc[4];
-  Mon mon;                                              // +0x900
-  unsigned GetValueOrAverage();
+    unsigned char pad0[0x8f8];
+    int fallback;
+    int pad8fc;
+    Sub sub;
+    int GetValueOrAverage();
 };
-
-// FUNCTION: 0063d1a0
-unsigned Obj::GetValueOrAverage() {
-  char c = mon.IsNonEmpty();
-  if (c != 0) {
-    return mon.GetAverage();
-  }
-  return field_8f8;
+int Obj::GetValueOrAverage() {
+    if (sub.HasAvg()) {
+        return sub.GetAvg();
+    }
+    return fallback;
 }

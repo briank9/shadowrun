@@ -1,11 +1,14 @@
-// STATUS: MATCH
-struct Sub { ~Sub(); };
-struct AbstractMessageClass {
-  virtual ~AbstractMessageClass();
-  int pad_4;
-  Sub sub;                                              // +0x8
-};
-
 // FUNCTION: 0063c2d0
+extern void __cdecl FreeMem(void* p);
+struct Sub {
+    void Cleanup();
+};
+struct AbstractMessageClass {
+    int pad4;
+    Sub sub;
+    virtual ~AbstractMessageClass();
+    void operator delete(void* p) { FreeMem(p); }
+};
 AbstractMessageClass::~AbstractMessageClass() {
+    sub.Cleanup();
 }

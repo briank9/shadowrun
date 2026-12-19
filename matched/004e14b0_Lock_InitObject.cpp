@@ -1,19 +1,17 @@
-// STATUS: MATCH
-extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
-struct Lock {
-    int pad_0;
-    void* f4;
+// FUNCTION: 004e14b0
+extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void*);
+struct LockObj {
+    int f0;
+    int f4;
     int f8;
     int fc;
-    char cs_10[0x18];
-    void* Create();
-    Lock* InitObject();
+    int cs[6];
+    int GetVal();
+    LockObj();
 };
-// FUNCTION: 004e14b0
-Lock* Lock::InitObject() {
-    f4 = Create();
+LockObj::LockObj() {
+    f4 = GetVal();
     f8 = 0;
     fc = -1;
-    InitializeCriticalSection(cs_10);
-    return this;
+    InitializeCriticalSection(&cs);
 }

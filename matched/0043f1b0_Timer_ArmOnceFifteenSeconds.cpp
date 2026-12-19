@@ -1,19 +1,15 @@
-// STATUS: MATCH
-void __stdcall Timer_GetTickLocked(int a, int b, int c);
-
-struct TimerObj {
-    char pad_0[4];
-    int m4;
-    char pad_8[0x88];
-    char m90;
-    void Timer_ArmOnceFifteenSeconds();
-};
-
 // FUNCTION: 0043f1b0
-void TimerObj::Timer_ArmOnceFifteenSeconds()
-{
-    if (m90 == 0) {
-        Timer_GetTickLocked(m4, 0xa448, 15000);
-        m90 = 1;
+extern void __stdcall SetTimer15(void* h, int id, int ms);
+struct Timer {
+    int f0;
+    void* h;
+    unsigned char pad[0x88];
+    unsigned char armed;
+    void ArmOnce();
+};
+void Timer::ArmOnce() {
+    if (!armed) {
+        SetTimer15(h, 0xa448, 0x3a98);
+        armed = 1;
     }
 }
