@@ -1,0 +1,1 @@
+00756c20	34.0	884	7	/O2 /Gy /EHsc /arch:SSE2 /MD	reconstructed full body (868B vs 884B, up from 3.4% stub): ScopedAudioLock, SetSlot branches, bot spawn loops, non-virtual PlayerIdentifierBase, /MD wcsncpy_s
