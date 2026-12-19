@@ -1,0 +1,5 @@
+00468f90	MATCH	100.0	outbox/g6/matched/00468f90_WString_ToLower.cpp
+004e10e0	MATCH	100.0	outbox/g6/matched/004e10e0_FUN_004e10e0.cpp
+004ea2b0	PARTIAL	22.4	outbox/g6/matched/004ea2b0_FUN_004ea2b0.cpp
+00522c60	PARTIAL	22.4	outbox/g6/matched/00522c60_Adept_AI_RoomData_vf00.cpp
+006abd70	MATCH	100.0	outbox/g6/matched/006abd70_Stream_WriteFieldDword.cpp
