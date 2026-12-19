@@ -1,0 +1,3 @@
+00a6c340	hkBoxShape::vf09	PARTIAL	12.0%	outbox/g5/matched/00a6c340_hkBoxShape_vf09.cpp	PARTIAL; 8 aligned hkVector4 box corners
+00b15450	Havok::hk_00b15450	PARTIAL	8.6%	outbox/g5/matched/00b15450_Havok_hk_00b15450.cpp	PARTIAL; simplex pair init calling vtable +0x30/+0x2c/+0x20
+00b23d00	Havok::hk_00b23d00	PARTIAL	8.8%	outbox/g5/matched/00b23d00_Havok_hk_00b23d00.cpp	PARTIAL; exact instruction structure (507B vs 534B); 1-byte KeyLess struct arg pushes frame from 4B to 8B

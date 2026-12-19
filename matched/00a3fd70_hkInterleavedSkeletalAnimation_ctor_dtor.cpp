@@ -1,86 +1,79 @@
-// STATUS: 5.6%
-// FUNCTION: 00a3fd70
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy
+// FUNCTION: 00a3fd70 _hk_00a3fd70
+// STATUS: PARTIAL
+// FLAGS: /O2 /Gy
 
-struct Vec4 {
+struct __declspec(align(16)) hkVec4 {
     float x, y, z, w;
 };
 
-struct QsTransform {
-    Vec4 m_translation;
-    Vec4 m_rotation;
-    Vec4 m_scale;
-};
-
-extern "C" {
-    void __cdecl hk_00a40570(float time, float duration, int numFrames, int* frameOut, float* deltaOut);
-}
-
-struct hkQuat : public Vec4 {
+struct __declspec(align(16)) hkQuat {
+    float x, y, z, w;
     void normalize();
 };
 
-class hkInterleavedSkeletalAnimation {
-public:
-    virtual ~hkInterleavedSkeletalAnimation() {}
-
-    unsigned short m_memSizeAndFlags; // +0x04
-    short m_referenceCount;           // +0x06
-    int m_type;                       // +0x08
-    float m_duration;                 // +0x0c
-    int m_numberOfTransformTracks;    // +0x10
-    char pad_14[0x10];
-    int m_transformsSize;             // +0x24
+struct __declspec(align(16)) hkQsTransform {
+    hkVec4 translation;
+    hkQuat rotation;
+    hkVec4 scale;
 };
 
-struct SampleCtx {
-    hkInterleavedSkeletalAnimation* anim;
-    int pad_04;
-    int pad_08;
-    QsTransform* transforms;
+struct hkAnim {
+    void* vftable;
+    unsigned short pad04;
+    unsigned short m_memSizeAndFlags;
+    int pad08;
+    float m_duration;
+    int m_numTracks;
+    char pad14[0x10];
+    int m_numTransforms;
 };
 
-void __cdecl hkInterleavedSkeletalAnimation_sample(
-    float time,
-    int numTracks,
-    QsTransform* out,
-    const SampleCtx* ctx)
-{
-    hkInterleavedSkeletalAnimation* anim = ctx->anim;
-    int trackCount = anim->m_numberOfTransformTracks;
-    int frame = 0;
-    float delta = 0.0f;
-    hk_00a40570(time, anim->m_duration, anim->m_transformsSize / trackCount, &frame, &delta);
+struct AnimCtx {
+    hkAnim* m_anim;
+    int pad04[2];
+    hkQsTransform* m_transforms;
+};
 
-    const QsTransform* t0 = ctx->transforms;
-    const QsTransform* t1 = t0 + trackCount;
+extern "C" void* g_vftable;
+extern "C" void __cdecl hk_00a40570(float t, float duration, int numFrames, int* outFrame, float* outDelta);
 
-    if (numTracks > 0) {
-        float inv = 1.0f - delta;
-        for (int i = 0; i < numTracks; ++i) {
-            out[i].m_translation.x = t1[i].m_translation.x * delta + inv * t0[i].m_translation.x;
-            out[i].m_translation.y = t1[i].m_translation.y * delta + t0[i].m_translation.y * inv;
-            out[i].m_translation.z = t1[i].m_translation.z * delta + t0[i].m_translation.z * inv;
-            out[i].m_translation.w = t1[i].m_translation.w * delta + inv * t0[i].m_translation.w;
+extern "C" void __cdecl hk_00a3fd70(float time, unsigned int numTracks, hkQsTransform* out, AnimCtx* ctx) {
+    hkAnim* anim = ctx->m_anim;
+    if (anim != 0) {
+        anim->m_memSizeAndFlags = 1;
+        anim->vftable = g_vftable;
+    } else {
+        anim = 0;
+    }
+    int frame;
+    float delta;
+    int stride = anim->m_numTracks;
+    hk_00a40570(time, anim->m_duration, anim->m_numTransforms / stride, &frame, &delta);
+    const hkQsTransform* src0 = ctx->m_transforms;
+    const hkQsTransform* src1 = src0 + stride;
+    float oneMinus = 1.0f - delta;
+    for (unsigned int i = 0; i < numTracks; i++) {
+        out[i].translation.x = src0[i].translation.x * oneMinus + src1[i].translation.x * delta;
+        out[i].translation.y = src0[i].translation.y * oneMinus + src1[i].translation.y * delta;
+        out[i].translation.z = src0[i].translation.z * oneMinus + src1[i].translation.z * delta;
+        out[i].translation.w = src0[i].translation.w * oneMinus + src1[i].translation.w * delta;
 
-            float dot = t1[i].m_rotation.y * t0[i].m_rotation.y
-                      + t1[i].m_rotation.z * t0[i].m_rotation.z
-                      + t0[i].m_rotation.x * t1[i].m_rotation.x
-                      + t1[i].m_rotation.w * t0[i].m_rotation.w;
-            float d = (dot < 0.0f) ? -delta : delta;
+        float dot = src0[i].rotation.x * src1[i].rotation.x +
+                    src0[i].rotation.y * src1[i].rotation.y +
+                    src0[i].rotation.z * src1[i].rotation.z +
+                    src0[i].rotation.w * src1[i].rotation.w;
+        float d = (dot < 0.0f) ? -delta : delta;
+        hkQuat q;
+        q.x = src0[i].rotation.x * oneMinus + src1[i].rotation.x * d;
+        q.y = src0[i].rotation.y * oneMinus + src1[i].rotation.y * d;
+        q.z = src0[i].rotation.z * oneMinus + src1[i].rotation.z * d;
+        q.w = src0[i].rotation.w * oneMinus + src1[i].rotation.w * d;
+        q.normalize();
+        out[i].rotation = q;
 
-            hkQuat q;
-            q.x = inv * t0[i].m_rotation.x + d * t1[i].m_rotation.x;
-            q.y = inv * t0[i].m_rotation.y + d * t1[i].m_rotation.y;
-            q.z = inv * t0[i].m_rotation.z + t1[i].m_rotation.z * d;
-            q.w = inv * t0[i].m_rotation.w + d * t1[i].m_rotation.w;
-            q.normalize();
-            out[i].m_rotation = q;
-
-            out[i].m_scale.x = inv * t0[i].m_scale.x + delta * t1[i].m_scale.x;
-            out[i].m_scale.y = t1[i].m_scale.y * delta + t0[i].m_scale.y * inv;
-            out[i].m_scale.z = t1[i].m_scale.z * delta + t0[i].m_scale.z * inv;
-            out[i].m_scale.w = t1[i].m_scale.w * delta + inv * t0[i].m_scale.w;
-        }
+        out[i].scale.x = src0[i].scale.x * oneMinus + src1[i].scale.x * delta;
+        out[i].scale.y = src0[i].scale.y * oneMinus + src1[i].scale.y * delta;
+        out[i].scale.z = src0[i].scale.z * oneMinus + src1[i].scale.z * delta;
+        out[i].scale.w = src0[i].scale.w * oneMinus + src1[i].scale.w * delta;
     }
 }

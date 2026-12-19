@@ -1,52 +1,39 @@
-// STATUS: 7.5%
-// FUNCTION: 005003a0
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /arch:SSE2
-
-struct Quat {
-    float x, y, z, w;
-};
+// FUNCTION: 005003a0 ?QuatToMatrix@Matrix3x4@@QAEXPBM@Z
+// STATUS: PARTIAL
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 
 struct Matrix3x4 {
     float m[12];
-
-    void fromQuat(const Quat* q);
+    void QuatToMatrix(const float* q);
 };
 
-void Matrix3x4::fromQuat(const Quat* q) {
-    float x = q->x;
-    float y = q->y;
-    float z = q->z;
-    float w = q->w;
+void Matrix3x4::QuatToMatrix(const float* q) {
+    float qy = q[1];
+    float qx = q[0];
+    float xy = (float)((double)qx * (double)qy);
+    float qz = q[2];
+    float yz = (float)((double)qz * (double)qy);
+    float xz = (float)((double)qz * (double)qx);
+    float qw = q[3];
+    float wx = (float)((double)qw * (double)qx);
+    float wy = (float)((double)qw * (double)qy);
+    float wz = (float)((double)qw * (double)qz);
+    float ww = (float)((double)qw * (double)qw);
+    float xx = (float)((double)qx * (double)qx);
+    float yy = (float)((double)qy * (double)qy);
+    float zz = (float)((double)qz * (double)qz);
 
-    float xy = (float)((double)x * (double)y);
-    float yz = (float)((double)y * (double)z);
-    float xz = (float)((double)x * (double)z);
-    float wx = (float)((double)w * (double)x);
-    float wy = (float)((double)w * (double)y);
-    float wz = (float)((double)w * (double)z);
-
-    float ww = (float)((double)w * (double)w);
-    float xx = (float)((double)x * (double)x);
-    float yy = (float)((double)y * (double)y);
-    float zz = (float)((double)z * (double)z);
-
-    float two = 2.0f;
-    float zero = 0.0f;
-
-    m[0] = (float)(((double)xx + (double)ww - (double)yy) - (double)zz);
-    m[3] = (float)(((double)xy - (double)wz) * (double)two);
-    m[6] = (float)(((double)wy + (double)xz) * (double)two);
-
-    m[1] = (float)(((double)wz + (double)xy) * (double)two);
-    float w2x2 = (float)((double)ww - (double)xx);
-    m[4] = (float)(((double)yy + (double)w2x2) - (double)zz);
-    m[7] = (float)(((double)yz - (double)wx) * (double)two);
-
-    m[2] = (float)(((double)xz - (double)wy) * (double)two);
-    m[5] = (float)(((double)wx + (double)yz) * (double)two);
-    m[8] = (float)(((double)w2x2 - (double)yy) + (double)zz);
-
-    m[9] = zero;
-    m[10] = zero;
-    m[11] = zero;
+    m[0] = (float)((double)xx + (double)ww - (double)yy - (double)zz);
+    m[3] = (float)(((double)xy - (double)wz) * 2.0);
+    m[6] = (float)(((double)wy + (double)xz) * 2.0);
+    m[1] = (float)(((double)wz + (double)xy) * 2.0);
+    float w2_x2 = (float)((double)ww - (double)xx);
+    m[4] = (float)((double)yy + (double)w2_x2 - (double)zz);
+    m[7] = (float)(((double)yz - (double)wx) * 2.0);
+    m[2] = (float)(((double)xz - (double)wy) * 2.0);
+    m[5] = (float)(((double)wx + (double)yz) * 2.0);
+    m[8] = (float)(((double)w2_x2 - (double)yy) + (double)zz);
+    m[9] = 0.0f;
+    m[10] = 0.0f;
+    m[11] = 0.0f;
 }

@@ -1,0 +1,3 @@
+00ab29e0	Havok::hk_00ab29e0	PARTIAL	31.5%	outbox/g5/matched/00ab29e0_Havok_hk_00ab29e0.cpp	PARTIAL; m_b8 stores maxLin (520B vs 524B); switch register order differs
+00bc9290	Havok::hk_00bc9290	PARTIAL	45.5%	outbox/g5/matched/00bc9290_Havok_hk_00bc9290.cpp	PARTIAL; first branch exact byte match (521B vs 528B); second branch 1.0f vs double constant ordering
+00a7c300	Havok::hk_00a7c300	PARTIAL	21.1%	outbox/g5/matched/00a7c300_Havok_hk_00a7c300.cpp	PARTIAL; TlsGetValue+rdtsc TtSphereBox agent with sign-bit clamp
