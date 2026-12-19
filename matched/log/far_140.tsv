@@ -1,0 +1,2 @@
+00682830	99.9	420	1	/O2 /Gy /EHsc /arch:SSE2	improved 5.5->99.9% (995/995B); EnabledOOL + inverted if/else tail-merge; 1x test vs and
+0073d2e0	39.1	60	1	/O2 /Gy /EHsc /arch:SSE2	kept baseline 39.1%

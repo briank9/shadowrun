@@ -1,77 +1,128 @@
-// STATUS: 0% first full draft, not yet compiled
-// Net_AuthorizeGameClient: __thiscall on the game client (ecx), one pointer arg (request at esi).
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// STATUS: 99.9% (995/995B; partial LogChannel::Enabled inlining + inverted if/else tail-merge)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GR
+void LogLock();     // 0x471d60
+void LogUnlock();   // 0x471d80
+struct LogCfg { char pad_0[9]; char a, b, c; char pad_c[0x6c - 0xc]; int level; };
+struct LogChannel {
+    LogCfg* cfg;
+    int level;
+    int f8;
+    LogChannel(int on, const char* name);   // 0x473140
+    bool Enabled() { return (cfg->a || cfg->b || cfg->c) && level >= cfg->level; }
+    bool EnabledOOL();                      // 0x43e760
+};
+void Log_FormatMessage(LogChannel* ch, const char* fmt, ...);   // 0x472900
 
-extern unsigned int DAT_0193e248;
-extern int* DAT_0193e24c;
-extern int* DAT_0193e238;
-extern int* DAT_0193e228;
-extern int* DAT_0193e218;
-extern int* DAT_0193e208;
-extern int* DAT_0193e1f8;
-extern int DAT_0193e23c;
-extern int DAT_0193e22c;
-extern int DAT_0193e21c;
-extern int DAT_0193e20c;
-extern int DAT_0193e1fc;
-extern int DAT_0193e1ec;
+extern LogChannel* g_ch0;
+extern LogChannel* g_ch1;
+extern LogChannel* g_ch2;
+extern LogChannel* g_ch3;
+extern LogChannel* g_ch4;
+extern LogChannel* g_ch5;
 
-void CritSect_EnterAddRef();
-void CritSection_ReleaseRef();
-int Obj_HasPendingWork();
-void Log_PrintFormatted(int*, const char*);
-int __RTDynamicCast(int);
-int Record_IsChanged(void*);
+#define LOG_ERR_INL(gptr, msg) do { \
+    LogChannel* ch = gptr; \
+    if (!ch) { \
+        LogLock(); \
+        ch = gptr; \
+        if (!ch) { \
+            static LogChannel s_ch(1, "game-client"); \
+            ch = &s_ch; \
+            gptr = ch; \
+        } \
+        LogUnlock(); \
+    } \
+    if (ch->Enabled()) \
+        Log_FormatMessage(ch, msg); \
+} while (0)
 
-struct PendingTxn {
-  PendingTxn(int, const char*);
-  ~PendingTxn();
+#define LOG_ERR_OOL(gptr, msg) do { \
+    LogChannel* ch = gptr; \
+    if (!ch) { \
+        LogLock(); \
+        ch = gptr; \
+        if (!ch) { \
+            static LogChannel s_ch(1, "game-client"); \
+            ch = &s_ch; \
+            gptr = ch; \
+        } \
+        LogUnlock(); \
+    } \
+    if (ch->EnabledOOL()) \
+        Log_FormatMessage(ch, msg); \
+} while (0)
+
+struct Id {
+    bool IsChanged(const void* other); // 0x6599b0
 };
 
-struct GameClient {
-  char pad_0[0xafc];
-  unsigned int m_afc;
+struct DyconetClient {
+    virtual ~DyconetClient();
+};
 
-  int ScanKey(void* key);
-  int Thunk(void* p, int, void*, void*, int);
-  int Insert(void* item);
-  bool Authorize(char* req);
+struct GameClient : DyconetClient {
+    char pad_4[0xe4 - 4];
+    Id id_e4;
+    char pad_e5[0xb28 - 0xe5];
+    unsigned int flags_b28;
+    int appState_b2c;
+    int gamePhase_b30;
+};
+
+struct Transaction {
+    char pad_0[0x18];
+    char requester_18[0xb8];
+    int op_d0;
+    char clientId_d4[0x48];
+    unsigned int flags_11c;
+    unsigned int mask_120;
+    int appState_124;
+    int gamePhase_128;
+};
+
+struct GameSession {
+    char pad_0[0xafc];
+    Id authority_afc;
+    bool HasClient(const void* id);        // 0x641a60
+    DyconetClient* GetClient(const void* id); // 0x641a70
+    bool AuthorizeGameClient(Transaction* tx);
 };
 
 // FUNCTION: 00682830
-bool GameClient::Authorize(char* req) {
-  bool result = false;
-  int* piVar6;
-  int iVar4;
-
-  if (ScanKey(req + 0xd4)) {
-    int obj = Thunk(req + 0xd4, 0, 0, 0, 0);
-    iVar4 = __RTDynamicCast(obj);
-    if (Record_IsChanged(req + 0x18) == 0 || Record_IsChanged(req + 0x18) == 0) {
-      // fallthrough: request kind dispatch below
+bool GameSession::AuthorizeGameClient(Transaction* tx) {
+    bool result = false;
+    if (!HasClient(tx->clientId_d4)) {
+        LOG_ERR_INL(g_ch0, "unable to authorize game client transaction, game client is not available");
+    } else {
+        GameClient* gc = dynamic_cast<GameClient*>(GetClient(tx->clientId_d4));
+        if (authority_afc.IsChanged(tx->requester_18) && gc->id_e4.IsChanged(tx->requester_18)) {
+            LOG_ERR_INL(g_ch1, "unable to authorize game client transaction, requester is not the authority or the corresponding client");
+        } else {
+            int op = tx->op_d0;
+            if (op == 0) {
+                unsigned int mask = tx->mask_120;
+                unsigned int flags = tx->flags_11c;
+                if (((gc->flags_b28 ^ flags) & mask) == 0) {
+                    LOG_ERR_OOL(g_ch2, "unable to authorize game client set flags transaction, no changes detected");
+                } else {
+                    result = true;
+                }
+            } else if (op == 1) {
+                if (tx->appState_124 == gc->appState_b2c) {
+                    LOG_ERR_OOL(g_ch3, "unable to authorize game client sr application state transaction, no change detected");
+                } else {
+                    result = true;
+                }
+            } else if (op == 2) {
+                if (tx->gamePhase_128 == gc->gamePhase_b30) {
+                    LOG_ERR_OOL(g_ch4, "unable to authorize game client game phase state transaction, no change detected");
+                } else {
+                    result = true;
+                }
+            } else {
+                LOG_ERR_OOL(g_ch5, "unable to authorize game client set flags transaction, unknown change request");
+            }
+        }
     }
     return result;
-  }
-  piVar6 = DAT_0193e24c;
-  if (piVar6 == 0) {
-    CritSect_EnterAddRef();
-    if (DAT_0193e24c == 0) {
-      if ((DAT_0193e248 & 1) == 0) {
-        DAT_0193e248 = DAT_0193e248 | 1;
-        PendingTxn guard(1, "game-client");
-      }
-      DAT_0193e24c = &DAT_0193e23c;
-    }
-    piVar6 = DAT_0193e24c;
-    CritSection_ReleaseRef();
-  }
-  iVar4 = *piVar6;
-  if (*(char*)(iVar4 + 9) == 0 && *(char*)(iVar4 + 10) == 0 && *(char*)(iVar4 + 11) == 0) {
-    return result;
-  }
-  if (piVar6[1] < *(int*)(iVar4 + 0x6c)) {
-    return result;
-  }
-  Log_PrintFormatted(piVar6, "unable to authorize game client transaction, game client is not available");
-  return result;
 }

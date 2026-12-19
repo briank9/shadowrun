@@ -1,0 +1,2 @@
+00802990	54.6	360	1	/O2 /Gy /EHsc /arch:SSE2	improved 19.1->54.6%; FRange by-value Math_LerpWithFactor + Flag442 branch order
+004d82f0	22.7	60	1	/O2 /Gy /EHsc /arch:SSE2	kept baseline 22.7%
