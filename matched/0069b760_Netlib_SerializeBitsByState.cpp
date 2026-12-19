@@ -1,4 +1,5 @@
-// STATUS: 28.6% original hoists the two stack-arg pushes above the state test; ours pushes inside each branch
+// STATUS: 46.9% /O1 /Gy hoists both stack-arg pushes above jne (29B vs 32B); shared ret tail vs separate ret 0xc
+// FLAGS: /O1 /Gy
 void __stdcall BitStream_ReadBitsChecked(int, int);
 void __stdcall Bitstream_WriteBits(int, int);
 struct ByStateSer {

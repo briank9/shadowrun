@@ -1,0 +1,2 @@
+005b40f0	76.8	56	4	/O2 /Gy /EHsc /arch:SSE2 /MD	main already at 76.8%; tested *--last, last[-1], val-first, and /O1 /Gy (75.0%, 25.4%, 76.8%, 37.5%)
+005c33e0	76.8	56	1	/O2 /Gy /EHsc /arch:SSE2 /MD	main already at 76.8%; tested /O1 /Gy (37.5%)
