@@ -1,5 +1,4 @@
-// STATUS: 13.3% register-ABI fastcall copy; original keeps n in memory and rotated test at bottom (/O1 form not exact)
-// FLAGS: /O1 /Gy
+// FLAGS: /O1 /Gy /hotpatch
 // FUNCTION: 00988c43
 char* __fastcall FUN_00988c43(char* dst, const char* src, int n) {
   char* r = dst;

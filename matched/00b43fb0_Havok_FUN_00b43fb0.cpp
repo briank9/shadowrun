@@ -1,22 +1,27 @@
-// STATUS: 13.3% guessed run (setup + log of ctx->next field); the real call chain is not understood
-struct Mgr4;
-struct Cx4 { char pad[0x20]; Cx4* next; int pad2; int fl14; int pad3[0xa]; };
-void Ext_Setup(void* a, int idx, int b);
-void __stdcall Ext_Log(int a, int idx, int b, int c);
+// FLAGS: /O2 /Gy
+struct Entry4 { char pad[0xb0]; char sub; };
+struct Obj4 {
+    char pad[0x20];
+    int sub20;
+    void call_b3e3d0(void* p);
+};
+struct Cx4 {
+    char pad[0x14];
+    int f14;
+};
+void __cdecl Ext_a47fd0(Cx4* c, int f14, int idx, void* p);
 struct Ob4 {
-    char pad[8];
-    int* tbl;
-    char pad2[0x18];
+    char pad[0x8];
+    Entry4** tbl;
+    char padC[0x14];
     Cx4* ctx;
-    void Run(void* a, int idx);
+    void Run(int idx, Obj4* obj);
 };
 
 // FUNCTION: 00b43fb0
-void Ob4::Run(void* a, int idx)
+void Ob4::Run(int idx, Obj4* obj)
 {
+    obj->call_b3e3d0(&tbl[idx]->sub);
     Cx4* c = ctx;
-    Ext_Setup(a, idx, 0);
-    Cx4* n = c->next;
-    int f = n->fl14;
-    Ext_Log(0, idx, 0, f);
+    Ext_a47fd0(c, c->f14, idx, &obj->sub20);
 }

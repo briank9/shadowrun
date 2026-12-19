@@ -1,30 +1,16 @@
-// STATUS: copy of sister 005d49f0, not yet MATCH
-// Vector36_Reserve: allocates n records of 0x24 bytes (length check first), sets begin/end/cap
-void* __stdcall Mem_AllocBytes_5d4630(unsigned n);
-void __cdecl Std_LengthError_5d3ed0();
-
-struct Vector36 {
-  int pad_0;
-  char* begin;  // +4
-  char* end;    // +8
-  char* cap;    // +0xc
+// FUNCTION: 0079e040
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+void* __cdecl Mem_AllocBytes_79d3e0(unsigned n, const void* hint);
+__declspec(noreturn) void __cdecl Std_LengthError_79d2e0();
+struct Vector20 {
+  int pad_0; char* begin; char* end; char* cap;
   bool Reserve(unsigned n);
 };
-
-// FUNCTION: 0079e040
-bool Vector36::Reserve(unsigned n) {
-  begin = 0;
-  end = 0;
-  cap = 0;
-  if (n == 0) {
-    return false;
-  }
-  if (n > 0x71c71c7) {
-    Std_LengthError_5d3ed0();
-  }
-  char* p = (char*)Mem_AllocBytes_5d4630(n);
-  begin = p;
-  end = p;
-  cap = p + n * 0x24;
+bool Vector20::Reserve(unsigned n) {
+  begin = 0; end = 0; cap = 0;
+  if (n == 0) return false;
+  if (n > 0xccccccc) Std_LengthError_79d2e0();
+  char* p = (char*)Mem_AllocBytes_79d3e0(n, 0);
+  begin = p; end = p; cap = p + n * 0x14;
   return true;
 }
