@@ -1,15 +1,13 @@
-// STATUS: MATCH
-struct TableHdr {
-  char pad_0[0x264];
-  int base_264;
-};
-
-struct TableIndex {
-  unsigned short index;
-  void Compute(TableHdr* t, int* out);
-};
-
 // FUNCTION: 0057f620
-void TableIndex::Compute(TableHdr* t, int* out) {
-  *out = (unsigned)index * 0x10 + t->base_264;
+struct Entry10 { int a, b, c, d; };
+struct Table {
+    unsigned char pad[0x264];
+    Entry10* entries;
+};
+struct Obj {
+    unsigned short idx;
+    void Compute(Table* t, Entry10** out);
+};
+void Obj::Compute(Table* t, Entry10** out) {
+    *out = &t->entries[idx];
 }

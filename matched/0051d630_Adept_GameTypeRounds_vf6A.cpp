@@ -1,12 +1,11 @@
-// STATUS: MATCH
-struct GameTypeRounds {
-  char pad_0[0xa8];
-  int field_a8;
-  int vf6A();
-};
-
 // FUNCTION: 0051d630
+struct GameTypeRounds {
+    unsigned char pad[0xa8];
+    int state;
+    int vf6A();
+};
 int GameTypeRounds::vf6A() {
-  if (field_a8 == 3 || field_a8 == 4) return 1;
-  return 0;
+    int s = state;
+    if (s == 3 || s == 4) return 1;
+    return 0;
 }
