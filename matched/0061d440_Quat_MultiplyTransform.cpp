@@ -1,4 +1,4 @@
-// STATUS: 60.9% Translation close, quaternion product register allocation and stores differ
+// STATUS: 61.2% swapped addMul4 order in hkQuaternion::setMul (up from 60.9%); 1370 vs 1372B
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
   hkReal v[4];
@@ -59,8 +59,8 @@ __forceinline void hkQuaternion::setMul(const hkQuaternion& a, const hkQuaternio
 {
   hkVector4 result;
   result.setCross(a.m_vec, b.m_vec);
-  result.addMul4(a.m_vec(3), b.m_vec);
   result.addMul4(b.m_vec(3), a.m_vec);
+  result.addMul4(a.m_vec(3), b.m_vec);
   float dot = a.m_vec.dot3(b.m_vec);
   float real = a.m_vec(3) * b.m_vec(3) - dot;
   m_vec = result;
