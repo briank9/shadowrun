@@ -1,0 +1,5 @@
+007ecc00	78.0	12	1	/O2 /Gy	RB-tree linear scan using unsigned __int64 key (123/123B, eax/ecx swap)
+007ecc80	78.0	8	1	/O2 /Gy	twin of 007ecc00 with offset 0x840
+00b52a10	30.1	6	1	/O2 /Gy	Havok sparse map insert loop diff
+00b94d1c	13.4	5	1	/O2 /Gy	Vec4 InsertRange growth/memmove diff
+00bcfc50	22.8	5	1	/O2 /Gy	2D float-to-byte callback loop diff
