@@ -1,0 +1,20 @@
+00672e10	100.0	57	0		already matched
+0067c610	100.0	57	0		already matched
+006a1200	32.8	57	0		already matched
+006a9100	100.0	57	0		already matched
+006dd5b0	100.0	57	0		already matched
+006dff00	100.0	57	0		already matched
+0072b740	100.0	57	0		already matched
+00779340	42.4	57	0		skipped: dead cmp edx,edx loop diff
+00783a10	100.0	57	0		already matched
+0079df20	100.0	57	0		already matched
+00802640	100.0	57	0		already matched
+0087c430	91.2	57	3	/O2 /Gy	skipped: final call 4th arg eax vs ecx regalloc diff
+008a5c20	100.0	57	0		already matched
+008bd110	100.0	57	0		already matched
+008ea510	100.0	57	0		already matched
+0090e060	100.0	57	0		already matched
+0090e0a0	100.0	57	0		already matched
+0090e0e0	100.0	57	0		already matched
+0091baa0	100.0	57	0		already matched
+0093de80	100.0	57	0		already matched
