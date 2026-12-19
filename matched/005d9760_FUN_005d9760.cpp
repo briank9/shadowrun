@@ -1,11 +1,12 @@
-// STATUS: 33.3% original reads bits as a folded xor operand (xor eax,[ecx]); ours loads it into edx
-// FUN_005d9760: thiscall, sets bit 2 of *this to the low bit of the byte arg.
-struct Flags32 {
-  unsigned bits;
-  void SetBit2(unsigned char b);
+// STATUS: MATCH (100.0%, 19/19 bytes)
+// FUNCTION: 0x005d9760
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+struct S5d9 {
+  unsigned int b0 : 1;
+  unsigned int b1 : 1;
+  unsigned int b2 : 1;
+  void Set(bool v);
 };
-
-// FUNCTION: 005d9760
-void Flags32::SetBit2(unsigned char b) {
-  bits ^= ((((unsigned)b << 2) ^ *(volatile unsigned*)&bits) & 4);
+void S5d9::Set(bool v) {
+  b2 = v;
 }
