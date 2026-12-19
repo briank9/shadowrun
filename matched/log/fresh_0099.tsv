@@ -1,0 +1,5 @@
+00b48880	100.0	43	1	/O2 /Gy /EHsc /arch:SSE2	new file, null-terminated list loop calling vf02(p,0)
+00b4cb40	74.5	43	2	/O2 /Gy /EHsc /arch:SSE2	partial 74.5%, sub_00b4c860 + a->sub_00a4c2c0 + sub_00bdaf60
+00b65d70	48.8	43	2	/O2 /Gy /EHsc	partial 48.8%, x87 base ctor
+00bdb290	100.0	43	2	/O2 /Gy /EHsc /arch:SSE2	new file, for i < m_8+1 uncached bound
+004a4dd0	100.0	44	1	/Od /Gy	new file, scalar deleting dtor
