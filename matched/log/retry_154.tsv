@@ -1,0 +1,3 @@
+00ab7ac0	12.5	550	3	/O2 /Gy	VS2005 draft (553/550B, 4x hkArray<int> copy + dllimport TlsGetValue)
+009e50b0	7.4	551	0	/O2 /Gy	existing partial left untouched
+005446d0	0.0	552	0	/O2 /Gy	deferred SSE2 plane/frustum loop
