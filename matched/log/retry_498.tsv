@@ -1,0 +1,1 @@
+006e9f10	58.4%	10	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 58.4%; RTM 58.4%, /Ox 58.4%, /fp:fast 8.5%, /O1 7.6%, 1310 compile fail (noalias)
