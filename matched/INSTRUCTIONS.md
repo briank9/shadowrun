@@ -1808,3 +1808,55 @@ About 45 of the addresses came from PRs that were not merged yet when this was w
 - Reuse the parameter slot: `int& count = *(int*)&val;` with `do { } while (--count != 0);` (009cb8c0). `Tn(x)` also fixed 009b3190, 009c24e0, 009d3340.
 - Denormal flush in DSP code: reload the global with `*(volatile float*)&g_fAntiDenormal`, /arch:SSE, not SSE2 (009e10e0, 009e14f0).
 - DEAD ENDS: 0098ba90 (eax/ecx between zero and cb), 009c9400 (one extra loop-align nop), 00995690 (7-instruction register cycle), 009e2c10 (fdivr).
+
+## LESSONS FROM THE GEMINI PRs #1532-#1641 (Dec 19 evening; fresh + retry2 queues, each with an address that showed it)
+Condensed from about 240 agent notes. "->" gives the old and new score. Try them, do not assume them.
+### Havok
+- THE destructor recipe (100 on 00ac2b00, 00b4e860, 00b55050, 00b567d0, 00a59550, 00a5ac70; most `~hk*` of 150-430 bytes):
+  inline `virtual ~hkBaseObject() {}`; `signed short m_referenceCount`; `__declspec(dllimport)` TlsGetValue; inline `~hkArray()` with
+  `if ((m_capacityAndFlags & 0x80000000) == 0) { int cap = m_capacityAndFlags & 0x3fffffff; ... }` (the cap local INSIDE the if);
+  `/O2 /Gy /EHs-c-` or no /EHsc. hkSmallArray: `unsigned short` flags, `(cap & 0x8000) == 0`, `(cap & 0x3fff) * size` (00ac2570).
+- Cleanup loops: `int n = m_arr.m_size;` before each loop (00ab7940, 33 -> 100). Countdown `do { off += sizeof(T); n--; } while (n != 0);` (00b4c350).
+  `void* p = m_8; hkMemory* m2 = getMem(); m2->deallocate(p);` as separate statements (00b4e860).
+- hkArray copy: mark `copyFrom` / `operator=` / `setSize` `__forceinline` (00b4e9b0, 2.8 -> 100; 00a83470; 00b43a50, 4 -> 50; 00a6b6e0, 10 -> 58), with
+  `Pair* dst = m_data; const Pair* s = src.m_data; for (i < n) dst[i] = s[i];` or `do { *d++ = *s++; } while (--n != 0);` (00a64f20).
+- 4x unrolled copy loops are made by the compiler: write the plain loop, do not unroll by hand (00a6c1a0, 4.9 -> 83). `float` fields copied one by one
+  give the x87 loop; `int[8]` or a struct copy gives integer movs (00b6fbe0, 1.5 -> 79; 00aba0a0, 7.8 -> 85).
+- Field copies: fld/fstp in the original = one float assignment per field; mov/mov or movq = struct copy (00b44400, 36 -> 100; 00bd38c0, 1.6 -> 100; 00789b10; 00a5c250).
+- Rotated zero/identity: `col0.setZero4()` ... then `col0(0) = 1.0f` through `operator()(int i) { return (&x)[i]; }` keeps the zero stores (00aafe60, 53 -> 100).
+  A 4-float copy in an inline `copyFrom` helper keeps a store that is overwritten right after (00b1ac40).
+- AABB min/max: `__forceinline setMin4/setMax4(const hkVector4&)`, arguments (m_min, aabb.m_min) (00a6adb0, 30 -> 100). `!(a > b)` gives `test ah,5; jnp` (00a61a10).
+- Aligned frame `push ebp; mov ebp,esp; and esp,-16`: one `__declspec(align(16))` Vec4/hkVector4 local, plus `/GS-` when there is no cookie
+  (00ac6760, 00ab2000, 00abfc70 -> 100; 0060bbb0, 0076e920, 5 -> 86; hkSymmetricAgentLinearCast<T>::vf05, 9 clones 7.6 -> 48).
+- `/GS-` alone: 00a75360 and the other hkSymmetricAgent<T>::vf04 clones (9.8 -> 100). Replacing char pads by int arrays also removes the cookie (0061deb0, 00a85380).
+- /arch:SSE2 off for x87 code, with the rest of the flags kept: 00b1af80 (9 -> 100), 00a5c250, 00b69650, 00a90410, 00b3df40; 00b41400 (0.9 -> 97). cmovl in ours and jl in the
+  original is the same sign (00b1fa50).
+- rdtsc timers CAN be written, do not skip them: `#include <intrin.h>`, `e->name = name; _ReadWriteBarrier(); volatile unsigned int t = (unsigned int)__rdtsc();`
+  (00a6b0e0, 00a51de0, 00ad2030 -> 100). Without the barrier rdtsc moves above the name store.
+- Refcount in ctors: `hkReferencedObject() : m_referenceCount(1) {}` (00a4fa00, 46 -> 100; 00ab2190); in 00aaede0 the original sets it in the body instead.
+- Multiple inheritance: `hkShape` (0x10 bytes) then `hkShapeContainer` puts the second vptr at +0x10 (00a59940, 23 -> 100; 00a5b6e0). `__declspec(novtable)` on an empty
+  secondary base removes one vptr store (00bd6cc0). hkCharacterProxy with its 3 bases: 00b5a700, 100 at the first try.
+- hkBool returned by value as a 1-byte struct (00b58550, 40 -> 100; 00bdb210). Call the real member functions instead of function-pointer casts (00b58550, 00a56210).
+  An out parameter by reference plus a hoisted local shares one stack slot (00a62ce0, 59 -> 100).
+- `x * (1.0 / (2.0 * pi))` for fmul where you get fdiv (00b6da70). `return y * sign;` and a repeated subexpression instead of a local avoid a spill (00b6cf70).
+- hkStackTracer::dumpStackTrace (00a4fb70) shows the dbghelp types: IMAGEHLP_LINE64, MaxNameLength 0x7e8.
+- DEAD ENDS: x87 commutative operand order again (00bf2e80, 88; 00ab1e70, 96.9); /fp:fast on Havok compares (00a63880, 85 -> 37).
+### Any VS2005 code
+- SSE2 float maths is double-promoted: `(float)((double)a.x * (double)inv + (double)b.x * (double)t)` with `float inv = (float)(1.0 - (double)t);`
+  (0060da80, 0060e1d0, 00614c00, 0061b690, 006bab30 -> 100). sqrt and 1/sqrt as well (0061bcd0, 98.9).
+- Return value: `return *this;` instead of void gives `mov eax,ecx` at the top (0056a840, 0056a920, 3.8 -> 100; 00aabd30). An extra `mov eax,esi` at the end = make it void (00789b10).
+  `mov eax,1` instead of `mov al,1`: return int (00b48290).
+- `extern "C"` functions count as nothrow under /EHsc: remove it when the SEH frame or a state store is missing (0061cce0 -> 100; 9 RefStr twins, 10 -> 96.5).
+  The other way round, `throw()` on a free function removes an extra `mov [esp+N],-1` (007100f0, 66 -> 100).
+- `__declspec(dllimport)` on Win32/CRT calls gives `call [iat]` and keeps the pointer in a register (00674720, 25 -> 100; 0060d900, 64 -> 100).
+- Global's address or its value: check `push imm32` (00b4cb70, `&g`). A zero loaded by movss from memory = an extern/static float or Vec3, not a literal (0062ca50, 0089eea0).
+- Hoist `float t = g;` or a pointer load above unrelated stores to match the schedule (0083e950, 77 -> 100; 00bd6ed0; 00acb440).
+- Flip compare operands when only cmp order and ja/jb or jg/jl differ (004b5380, 00a4f690, 00a83470).
+- 3-state checks: `else if` chains and one shared return after if/else-if/else change the layout (005fcb90 -> 100; 00412ac0). Splitting `&&` into two early returns (00b589d0).
+- Copy loops: `Elem* src = o.m_data;` hoisted, `Elem& dst = m_data[i]; const Elem& s = src[i];` (00561a60 -> 100). Struct copy instead of two field copies removes a reload (00511980).
+- Template twins: Array<T>::operator= (00458360 -> 00456e70, 00737d70), Resize (004ba7d0 -> 00617170; 00708a30 -> 00511e20; 005799a0 -> 005579b0), makeTag (004a0a60 -> 006de3b0).
+  Pass the inlined call directly as an argument, not through a local (004a0a60).
+- 004e3c90 and the other StrMap::operator[] twins: 49.3 is the best so far; `Mem_Free(...) throw()` and `~RefWStr() throw()` helped.
+- `/O1 /Gy` for 0xb7xxxx-0xb9xxxx: `imul eax,eax,0xc`, `xor eax,eax; inc eax` (00b86de8, 00b99225). `(m_count - idx) * size - size` for `imul; sub` (00b835f9 -> 100).
+- signed vs unsigned division: `imul 0x55555556` = signed `/ 3`, `mul 0xaaaaaaab` = unsigned (00a718f0).
+- Large functions 0076eda0, 0096d3a0, 0053e3a0 need /arch:SSE2; plain /O2 /Gy drops them by 11-33 points.

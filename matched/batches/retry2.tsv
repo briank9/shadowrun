@@ -1032,3 +1032,336 @@ retry2_505	008eafd0	FUN_008eafd0	334	PARTIAL 3.6% 008eafd0_FUN_008eafd0.cpp; las
 retry2_505	008eadd0	FUN_008eadd0	282	PARTIAL 3.5% 008eadd0_FUN_008eadd0.cpp; SISTER 00770660 93% matched/00770660_Ray_SetFromPoints.cpp; last note: skipped Ray SetFromPoints eps diff
 retry2_506	00b02430	Havok_FUN_00b02430	632	Havok: see ref/havok-5.1; PARTIAL 2.7% 00b02430_Havok_FUN_00b02430.cpp; last note: Havok FUN_00b02430 (632B); no existing scratch/source
 retry2_506	009868a0	TnT::UploadManagerBase::vf07	1924	PARTIAL 1.2% 009868a0_TnT_UploadManagerBase_vf07.cpp; last note: partial: SEH+cookie prologue and early-out branches; 1924-byte string-building body not reconstructed (frame 0
+retry2_507	00610040	hkAllCdPointCollector_Dtor	2	NOFILE; skipped earlier, never properly tried
+retry2_507	00f01534	StaticInit_00f01534	25	NOFILE; skipped earlier, never properly tried
+retry2_507	00af3450	Havok_FUN_00af3450	28	NOFILE; skipped earlier, never properly tried
+retry2_507	00aa06d0	Havok_FUN_00aa06d0	34	NOFILE; skipped earlier, never properly tried
+retry2_508	00aa2b10	Havok_FUN_00aa2b10	34	NOFILE; skipped earlier, never properly tried
+retry2_508	006100c0	Havok_FUN_006100c0	40	PARTIAL 26.2% 006100c0_Havok_FUN_006100c0.cpp; skipped earlier, never properly tried
+retry2_508	00412490	std::length_error::vf00	51	PARTIAL 3.9% 00412490_std_length_error_vf00.cpp; skipped earlier, never properly tried
+retry2_508	004124d0	std::out_of_range::vf00	51	PARTIAL 3.9% 004124d0_std_out_of_range_vf00.cpp; skipped earlier, never properly tried
+retry2_509	00416d30	CSettings_Control_Xbox_Thumbsticks::ctor_dtor	51	PARTIAL 33.3% 00416d30_CSettings_Control_Xbox_Thumbsticks_ctor_dtor.cpp; skipped earlier, never properly tried
+retry2_509	00859e40	Vec_MoveRecordsBackward	51	PARTIAL 15.7% 00859e40_Vec_MoveRecordsBackward.cpp; skipped earlier, never properly tried
+retry2_509	00859f00	Array_CopyBackward0xC	51	PARTIAL 15.7% 00859f00_Array_CopyBackward0xC.cpp; skipped earlier, never properly tried
+retry2_509	00aa0be0	Config_SetUserData	58	NOFILE; skipped earlier, never properly tried
+retry2_510	00ab5210	hkPoweredChainData::ctor_dtor	58	NOFILE; skipped earlier, never properly tried
+retry2_510	00ab8ff0	hkMalleableConstraintData::ctor_dtor	58	NOFILE; skipped earlier, never properly tried
+retry2_510	00abf060	Havok_FUN_00abf060	58	PARTIAL 40% 00abf060_Havok_FUN_00abf060.cpp; skipped earlier, never properly tried
+retry2_510	00abf840	hkBreakableConstraintData::ctor_dtor	58	NOFILE; skipped earlier, never properly tried
+retry2_511	00ac0330	hkBallSocketChainData::ctor_dtor	58	NOFILE; skipped earlier, never properly tried
+retry2_511	00ac1e90	Havok_FUN_00ac1e90	58	PARTIAL 40% 00ac1e90_Havok_FUN_00ac1e90.cpp; skipped earlier, never properly tried
+retry2_511	00416720	CPrivateMatchLocal::vf14	59	PARTIAL 3.4% 00416720_CPrivateMatchLocal_vf14.cpp; skipped earlier, never properly tried
+retry2_511	0041a670	CPrivateMatchXboxLive::vf14	59	PARTIAL 3.4% 0041a670_CPrivateMatchXboxLive_vf14.cpp; skipped earlier, never properly tried
+retry2_512	00a99a10	Havok_FUN_00a99a10	64	NOFILE; skipped earlier, never properly tried
+retry2_512	00ac3dc0	Havok::Vec_RemoveZeroEntries	64	NOFILE; skipped earlier, never properly tried
+retry2_512	00acc470	Havok::Array_RemoveZeroEntries	64	NOFILE; skipped earlier, never properly tried
+retry2_512	00a96cd0	Havok_FUN_00a96cd0	66	NOFILE; skipped earlier, never properly tried
+retry2_513	004836a0	FUN_004836a0	67	NOFILE; skipped earlier, never properly tried
+retry2_513	005583a0	Obj_DestroyOwnedFields	67	PARTIAL 25.4% 005583a0_Obj_DestroyOwnedFields.cpp; skipped earlier, never properly tried
+retry2_513	0058b500	gaia::gaiaMapProperties::vf01	67	PARTIAL 46.3% 0058b500_gaia_gaiaMapProperties_vf01.cpp; skipped earlier, never properly tried
+retry2_513	00607220	gaia::AIMap_GridPath::vf04	67	PARTIAL 17.5% 00607220_gaia_AIMap_GridPath_vf04.cpp; skipped earlier, never properly tried
+retry2_514	006ace30	FUN_006ace30	71	PARTIAL 6.8% 006ace30_FUN_006ace30.cpp; skipped earlier, never properly tried
+retry2_514	007c01c0	FUN_007c01c0	71	PARTIAL 28.2% 007c01c0_FUN_007c01c0.cpp; skipped earlier, never properly tried
+retry2_514	00839900	FUN_00839900	71	PARTIAL 14.1% 00839900_FUN_00839900.cpp; skipped earlier, never properly tried
+retry2_514	008a1c30	FUN_008a1c30	71	PARTIAL 12.7% 008a1c30_FUN_008a1c30.cpp; skipped earlier, never properly tried
+retry2_515	008a1c80	FUN_008a1c80	71	PARTIAL 8.1% 008a1c80_FUN_008a1c80.cpp; skipped earlier, never properly tried
+retry2_515	00aa3800	hkMotion::vf02	71	PARTIAL 4.2% 00aa3800_hkMotion_vf02.cpp; skipped earlier, never properly tried
+retry2_515	00accc40	Havok::hk_00accc40	71	NOFILE; skipped earlier, never properly tried
+retry2_515	00accc90	Havok::hk_00accc90	71	NOFILE; skipped earlier, never properly tried
+retry2_516	00925e50	Vec0x10_ResizeZero	72	PARTIAL 9.7% 00925e50_Vec0x10_ResizeZero.cpp; skipped earlier, never properly tried
+retry2_516	00ab0d80	Havok_FUN_00ab0d80	75	PARTIAL 5.1% 00ab0d80_Havok_FUN_00ab0d80.cpp; skipped earlier, never properly tried
+retry2_516	00a3e980	Havok_FUN_00a3e980	77	PARTIAL 24.1% 00a3e980_Havok_FUN_00a3e980.cpp; skipped earlier, never properly tried
+retry2_516	00a5f430	hkMultiSphereShape::vf07	77	PARTIAL 39% 00a5f430_hkMultiSphereShape_vf07.cpp; skipped earlier, never properly tried
+retry2_517	00a85850	Havok_FUN_00a85850	77	PARTIAL 33.8% 00a85850_Havok_FUN_00a85850.cpp; skipped earlier, never properly tried
+retry2_517	00a869a0	Havok_FUN_00a869a0	77	PARTIAL 15.6% 00a869a0_Havok_FUN_00a869a0.cpp; skipped earlier, never properly tried
+retry2_517	00617910	hkBaseObject::ctor_dtor	84	PARTIAL 22.6% 00617910_hkBaseObject_ctor_dtor.cpp; skipped earlier, never properly tried
+retry2_517	008acaa0	sr::ReplyControl::ctor_dtor	84	PARTIAL 9.5% 008acaa0_sr_ReplyControl_ctor_dtor.cpp; skipped earlier, never properly tried
+retry2_518	008c7430	sr::BipedFacialExpression::ctor_dtor	84	PARTIAL 9.5% 008c7430_sr_BipedFacialExpression_ctor_dtor.cpp; skipped earlier, never properly tried
+retry2_518	009d9230	Wwise::Audio_SumPendingBytes	86	NOFILE; skipped earlier, never properly tried
+retry2_518	00a604d0	hkMoppEmbeddedShape::vf04	86	PARTIAL 5.6% 00a604d0_hkMoppEmbeddedShape_vf04.cpp; skipped earlier, never properly tried
+retry2_518	00a99260	Havok_FUN_00a99260	86	NOFILE; skipped earlier, never properly tried
+retry2_519	00ae8310	Havok_FUN_00ae8310	86	PARTIAL 1.2% 00ae8310_Havok_FUN_00ae8310.cpp; skipped earlier, never properly tried
+retry2_519	00af43f0	Havok_FUN_00af43f0	86	NOFILE; skipped earlier, never properly tried
+retry2_519	0048e420	FUN_0048e420	87	PARTIAL 2.3% 0048e420_FUN_0048e420.cpp; skipped earlier, never properly tried
+retry2_519	00b54660	Havok_FUN_00b54660	96	PARTIAL 29.2% 00b54660_Havok_FUN_00b54660.cpp; skipped earlier, never properly tried
+retry2_520	0053d610	FUN_0053d610	97	NOFILE; skipped earlier, never properly tried
+retry2_520	00625fd0	hkBaseObject::ctor_dtor	97	NOFILE; skipped earlier, never properly tried
+retry2_520	006b8570	PixelStorm::ParticleSystemInstance::ctor_dtor	97	NOFILE; skipped earlier, never properly tried
+retry2_520	008209d0	sr::State_Panic::ctor_dtor	97	NOFILE; skipped earlier, never properly tried
+retry2_521	009cb6e0	Wwise::Table_DispatchById	97	NOFILE; skipped earlier, never properly tried
+retry2_521	00a4f350	hkBufferedStreamWriter::ctor_dtor	97	PARTIAL 19.6% 00a4f350_hkBufferedStreamWriter_ctor_dtor.cpp; skipped earlier, never properly tried
+retry2_521	00b6e170	hkVehicleSuspension::vf00	97	NOFILE; skipped earlier, never properly tried
+retry2_521	0080e1a0	sr::Bot_MoveToUncover::ctor_dtor	98	NOFILE; skipped earlier, never properly tried
+retry2_522	00a3fcd0	hkInterleavedSkeletalAnimation::vf06	98	PARTIAL 31.6% 00a3fcd0_hkInterleavedSkeletalAnimation_vf06.cpp; skipped earlier, never properly tried
+retry2_522	00a77010	Havok_FUN_00a77010	98	PARTIAL 3.6% 00a77010_Havok_FUN_00a77010.cpp; skipped earlier, never properly tried
+retry2_522	009d9290	Wwise::Stats_ComputeMaxRunning	104	NOFILE; skipped earlier, never properly tried
+retry2_522	004c0130	Vec4_UnpackSnorm16	105	PARTIAL 2.9% 004c0130_Vec4_UnpackSnorm16.cpp; skipped earlier, never properly tried
+retry2_523	00596a80	FUN_00596a80	105	PARTIAL 5.7% 00596a80_FUN_00596a80.cpp; skipped earlier, never properly tried
+retry2_523	0083bdd0	FUN_0083bdd0	105	NOFILE; skipped earlier, never properly tried
+retry2_523	00980b10	Vec_ShortToFloatNormalize	105	PARTIAL 11.4% 00980b10_Vec_ShortToFloatNormalize.cpp; skipped earlier, never properly tried
+retry2_523	00a74ae0	Havok::hk_00a74ae0	105	PARTIAL 10.5% 00a74ae0_Havok_hk_00a74ae0.cpp; skipped earlier, never properly tried
+retry2_524	00abfa70	hkThinBoxMotion::vf08	105	PARTIAL 44.8% 00abfa70_hkThinBoxMotion_vf08.cpp; skipped earlier, never properly tried
+retry2_524	004be8e0	Convert_Int16x4ToNormalizedFloat	106	PARTIAL 10.5% 004be8e0_Convert_Int16x4ToNormalizedFloat.cpp; skipped earlier, never properly tried
+retry2_524	009c0f60	Wwise::Obj_SetActiveSlotsAndAttach	107	PARTIAL 18.7% 009c0f60_Wwise_Obj_SetActiveSlotsAndAttach.cpp; skipped earlier, never properly tried
+retry2_524	009bf7b0	Wwise::Stream_AdvanceCursorWrap	117	NOFILE; skipped earlier, never properly tried
+retry2_525	00610f30	Havok::Collidable::vf25	118	PARTIAL 8.5% 00610f30_Havok_Collidable_vf25.cpp; skipped earlier, never properly tried
+retry2_525	007aa950	sr::VTV::vf25	118	PARTIAL 8.5% 007aa950_sr_VTV_vf25.cpp; skipped earlier, never properly tried
+retry2_525	008d1750	sr::Projectile::vf25	118	PARTIAL 8.5% 008d1750_sr_Projectile_vf25.cpp; skipped earlier, never properly tried
+retry2_525	00b50f10	Havok::hk_00b50f10	118	NOFILE; skipped earlier, never properly tried
+retry2_526	009c9fe0	Wwise::Mem_FreeAkPoolB	121	NOFILE; skipped earlier, never properly tried
+retry2_526	009afb50	Wwise::Wrap_CallVf148	123	NOFILE; skipped earlier, never properly tried
+retry2_526	009d3a10	Wwise::Audio_SetClampedPowScale	123	NOFILE; skipped earlier, never properly tried
+retry2_526	009a0c40	Wwise::Hash_ForEachCall	124	NOFILE; skipped earlier, never properly tried
+retry2_527	00b90987	XuiChain_ForEachCall	131	NOFILE; skipped earlier, never properly tried
+retry2_527	0057de50	FUN_0057de50	135	PARTIAL 24.5% 0057de50_FUN_0057de50.cpp; skipped earlier, never properly tried
+retry2_527	00ab9030	hkMalleableConstraintData::vf07	135	PARTIAL 13.3% 00ab9030_hkMalleableConstraintData_vf07.cpp; skipped earlier, never properly tried
+retry2_527	00acbc60	hkBaseObject::ctor_dtor	135	PARTIAL 19.3% 00acbc60_hkBaseObject_ctor_dtor.cpp; skipped earlier, never properly tried
+retry2_528	00af3470	Havok_FUN_00af3470	138	NOFILE; skipped earlier, never properly tried
+retry2_528	0061a790	hkBaseObject::ctor_dtor	139	PARTIAL 8.6% 0061a790_hkBaseObject_ctor_dtor.cpp; skipped earlier, never properly tried
+retry2_528	00953600	FUN_00953600	139	PARTIAL 1.4% 00953600_FUN_00953600.cpp; skipped earlier, never properly tried
+retry2_528	00afc7b0	Havok_FUN_00afc7b0	141	NOFILE; skipped earlier, never properly tried
+retry2_529	00b94b38	FUN_00b94b38	148	PARTIAL 16.8% 00b94b38_FUN_00b94b38.cpp; skipped earlier, never properly tried
+retry2_529	00a67c80	Havok_FUN_00a67c80	149	PARTIAL 9.4% 00a67c80_Havok_FUN_00a67c80.cpp; skipped earlier, never properly tried
+retry2_529	00a8de10	Havok_FUN_00a8de10	149	PARTIAL 7.4% 00a8de10_Havok_FUN_00a8de10.cpp; skipped earlier, never properly tried
+retry2_529	00b01f00	Havok_FUN_00b01f00	149	NOFILE; skipped earlier, never properly tried
+retry2_530	006112a0	Havok::Collidable::vf57	150	PARTIAL 12.7% 006112a0_Havok_Collidable_vf57.cpp; skipped earlier, never properly tried
+retry2_530	0097afb0	FUN_0097afb0	154	PARTIAL 17.5% 0097afb0_FUN_0097afb0.cpp; skipped earlier, never properly tried
+retry2_530	0046c5e0	FUN_0046c5e0	155	NOFILE; skipped earlier, never properly tried
+retry2_530	004b5140	Range_AcquireAllLocked	155	NOFILE; skipped earlier, never properly tried
+retry2_531	0060ea00	Havok::AdeptWorldRayCaster::ctor_dtor	155	NOFILE; skipped earlier, never properly tried
+retry2_531	00ac12d0	hkAabbPhantom::ctor_dtor	155	PARTIAL 7.7% 00ac12d0_hkAabbPhantom_ctor_dtor.cpp; skipped earlier, never properly tried
+retry2_531	00a869f0	Havok::hk_00a869f0	156	PARTIAL 13.3% 00a869f0_Havok_hk_00a869f0.cpp; skipped earlier, never properly tried
+retry2_531	00ad1840	hkSimulationIsland::ctor_dtor	156	NOFILE; skipped earlier, never properly tried
+retry2_532	00b4e380	Havok::FUN_00b4e380	156	NOFILE; skipped earlier, never properly tried
+retry2_532	00bef440	Havok_FUN_00bef440	156	NOFILE; skipped earlier, never properly tried
+retry2_532	00a92f20	hkBvAgent::ctor_dtor	159	PARTIAL 37.7% 00a92f20_hkBvAgent_ctor_dtor.cpp; skipped earlier, never properly tried
+retry2_532	00aa3740	Havok::hk_00aa3740	159	PARTIAL 18.5% 00aa3740_Havok_hk_00aa3740.cpp; skipped earlier, never properly tried
+retry2_533	00b47e70	hkBinaryPackfileReader::vf03	159	PARTIAL 33.3% 00b47e70_hkBinaryPackfileReader_vf03.cpp; skipped earlier, never properly tried
+retry2_533	00a9a3c0	Havok::Havok_SetFreeRotationAxis	160	NOFILE; skipped earlier, never properly tried
+retry2_533	00b8798c	Vec_AppendRecord12	160	NOFILE; skipped earlier, never properly tried
+retry2_533	004f7b00	Table_PruneInvalidNodes	164	PARTIAL 7.9% 004f7b00_Table_PruneInvalidNodes.cpp; skipped earlier, never properly tried
+retry2_534	0061cf10	hkArrayStreamWriter::vf06	164	PARTIAL 11.6% 0061cf10_hkArrayStreamWriter_vf06.cpp; skipped earlier, never properly tried
+retry2_534	00aa14d0	Havok_FUN_00aa14d0	164	NOFILE; skipped earlier, never properly tried
+retry2_534	00b49fa0	Havok::hk_00b49fa0	164	NOFILE; skipped earlier, never properly tried
+retry2_534	00b53460	hkSpringAction::vf06	164	PARTIAL 22.9% 00b53460_hkSpringAction_vf06.cpp; skipped earlier, never properly tried
+retry2_535	00a62c30	Havok_FUN_00a62c30	165	NOFILE; skipped earlier, never properly tried
+retry2_535	00b1b060	hkMultiThreadedSimulation::vf05	165	NOFILE; skipped earlier, never properly tried
+retry2_535	00adaa50	Havok_FUN_00adaa50	168	NOFILE; skipped earlier, never properly tried; rdtsc: see _ReadWriteBarrier + volatile __rdtsc lesson
+retry2_535	00bd3080	FUN_00bd3080	168	PARTIAL 28% 00bd3080_FUN_00bd3080.cpp; skipped earlier, never properly tried
+retry2_536	00aded10	Havok::hk_00aded10	169	PARTIAL 1.2% 00aded10_Havok_hk_00aded10.cpp; skipped earlier, never properly tried
+retry2_536	00570fc0	Elemental::List::vf0F	170	PARTIAL 1.8% 00570fc0_Elemental_List_vf0F.cpp; skipped earlier, never properly tried
+retry2_536	00b19860	Havok::hk_00b19860	179	PARTIAL 3.1% 00b19860_Havok_hk_00b19860.cpp; skipped earlier, never properly tried
+retry2_536	00612a30	Havok::SkeletonGlue::vf0F	180	NOFILE; skipped earlier, never properly tried
+retry2_537	006eb850	FUN_006eb850	180	NOFILE; skipped earlier, never properly tried
+retry2_537	00acd080	Havok_FUN_00acd080	180	NOFILE; skipped earlier, never properly tried
+retry2_537	00791280	FUN_00791280	181	NOFILE; skipped earlier, never properly tried
+retry2_537	00adb170	Havok_FUN_00adb170	181	NOFILE; skipped earlier, never properly tried; rdtsc: see _ReadWriteBarrier + volatile __rdtsc lesson
+retry2_538	00767640	sr::srGameTypeCTF::vf1A	182	NOFILE; skipped earlier, never properly tried
+retry2_538	00a40a80	Havok::hk_00a40a80	182	NOFILE; skipped earlier, never properly tried
+retry2_538	00ac3b00	Havok::hk_00ac3b00	182	NOFILE; skipped earlier, never properly tried
+retry2_538	00612970	Havok::SkeletonGlue::vf0E	183	PARTIAL 11.5% 00612970_Havok_SkeletonGlue_vf0E.cpp; skipped earlier, never properly tried
+retry2_539	00612af0	Havok::SkeletonGlue::vf10	183	PARTIAL 9.3% 00612af0_Havok_SkeletonGlue_vf10.cpp; skipped earlier, never properly tried
+retry2_539	0061a050	FUN_0061a050	183	PARTIAL 25.7% 0061a050_FUN_0061a050.cpp; skipped earlier, never properly tried
+retry2_539	00abfb30	hkThinBoxMotion::vf09	183	PARTIAL 8.7% 00abfb30_hkThinBoxMotion_vf09.cpp; skipped earlier, never properly tried
+retry2_539	00ada990	Havok_FUN_00ada990	185	NOFILE; skipped earlier, never properly tried; rdtsc: see _ReadWriteBarrier + volatile __rdtsc lesson
+retry2_540	00bdb120	Havok_FUN_00bdb120	185	PARTIAL 7% 00bdb120_Havok_FUN_00bdb120.cpp; skipped earlier, never properly tried
+retry2_540	005e8eb0	Flags_CopyRangeStride36	186	NOFILE; skipped earlier, never properly tried
+retry2_540	00b17940	Havok::hk_00b17940	186	PARTIAL 6.5% 00b17940_Havok_hk_00b17940.cpp; skipped earlier, never properly tried
+retry2_540	00b1e0e0	Havok_FUN_00b1e0e0	186	NOFILE; skipped earlier, never properly tried
+retry2_541	00a93850	Havok::hk_00a93850	193	NOFILE; skipped earlier, never properly tried; rdtsc: see _ReadWriteBarrier + volatile __rdtsc lesson
+retry2_541	00b3de40	Havok::hk_00b3de40	193	NOFILE; skipped earlier, never properly tried
+retry2_541	004cdad0	Adept::Network::vf04	194	NOFILE; skipped earlier, never properly tried
+retry2_541	0050b3d0	Fatal_NoReturn_0050b3d0	194	NOFILE; skipped earlier, never properly tried
+retry2_542	009481e0	sr::WorldResetChange::vf03	194	NOFILE; skipped earlier, never properly tried
+retry2_542	00aa1c90	Havok::hk_00aa1c90	194	NOFILE; skipped earlier, never properly tried
+retry2_542	006285a0	Havok_FUN_006285a0	195	NOFILE; skipped earlier, never properly tried
+retry2_542	005406c0	Struct64_CopyFields	197	PARTIAL 1.5% 005406c0_Struct64_CopyFields.cpp; skipped earlier, never properly tried
+retry2_543	00a61c70	hkMoppBvTreeShape::vf07	197	NOFILE; skipped earlier, never properly tried
+retry2_543	00acaa20	hkReportContactMgr::vf06	197	NOFILE; skipped earlier, never properly tried
+retry2_543	00455770	FUN_00455770	198	NOFILE; skipped earlier, never properly tried
+retry2_543	00551a70	FUN_00551a70	198	NOFILE; skipped earlier, never properly tried
+retry2_544	005610c0	FUN_005610c0	198	NOFILE; skipped earlier, never properly tried
+retry2_544	006293f0	Havok::CharacterPhantomGlue::vf18	198	NOFILE; skipped earlier, never properly tried
+retry2_544	004f2d00	Registry_RemoveByKey	208	NOFILE; skipped earlier, never properly tried
+retry2_544	00ad1d20	Havok::hk_00ad1d20	208	NOFILE; skipped earlier, never properly tried
+retry2_545	005da1f0	FUN_005da1f0	209	NOFILE; skipped earlier, never properly tried
+retry2_545	00a6ac60	hkConvexListShape::vf0B	209	NOFILE; skipped earlier, never properly tried
+retry2_545	00500f10	FUN_00500f10	210	NOFILE; skipped earlier, never properly tried
+retry2_545	007ed420	FUN_007ed420	210	NOFILE; skipped earlier, never properly tried
+retry2_546	008b73b0	FUN_008b73b0	210	NOFILE; skipped earlier, never properly tried
+retry2_546	00619b90	Havok::hk_00619b90	211	NOFILE; skipped earlier, never properly tried
+retry2_546	008d73e0	Connect_InitParamError	211	NOFILE; skipped earlier, never properly tried
+retry2_546	00b02080	Havok_FUN_00b02080	211	PARTIAL 7.6% 00b02080_Havok_FUN_00b02080.cpp; skipped earlier, never properly tried
+retry2_547	00611340	Havok::Collidable::vf4F	212	NOFILE; skipped earlier, never properly tried
+retry2_547	0061ad40	Havok::HKFootIKData::ctor_dtor	212	PARTIAL 25% 0061ad40_Havok_HKFootIKData_ctor_dtor.cpp; skipped earlier, never properly tried
+retry2_547	00671dc0	Timer_AccumulateAndTick	214	NOFILE; skipped earlier, never properly tried
+retry2_547	004e3c90	StrMap_FindOrInsert	222	PARTIAL 49.3% 004e3c90_StrMap_FindOrInsert.cpp; skipped earlier, never properly tried
+retry2_548	004e3e00	Map_FindOrInsertStringKey	222	NOFILE; skipped earlier, never properly tried
+retry2_548	0057ce50	StrMap_FindOrInsertWide	222	NOFILE; skipped earlier, never properly tried
+retry2_548	00588960	Map_FindOrInsertStringKey	222	NOFILE; skipped earlier, never properly tried
+retry2_548	005a1380	Map_FindWStrKeyRef	222	NOFILE; skipped earlier, never properly tried
+retry2_549	00829df0	StringMap_FindOrInsertWide	222	NOFILE; skipped earlier, never properly tried
+retry2_549	0082be30	Map_FindStringKeyValue	222	NOFILE; skipped earlier, never properly tried
+retry2_549	008b2430	StrMap_FindValuePtr	222	NOFILE; skipped earlier, never properly tried
+retry2_549	00a88360	hkTransformAgent::ctor_dtor	222	NOFILE; skipped earlier, never properly tried
+retry2_550	00a89750	hkShapeCollectionAgent::vf05	223	NOFILE; skipped earlier, never properly tried
+retry2_550	00a89830	hkShapeCollectionAgent::vf03	223	NOFILE; skipped earlier, never properly tried
+retry2_550	00654bf0	Netlib::FriendGameSearch::vf02	224	NOFILE; skipped earlier, never properly tried
+retry2_550	00b1f020	hk3AxisSweep::vf0B	224	NOFILE; skipped earlier, never properly tried
+retry2_551	00b57ed0	hkBaseObject::ctor_dtor	224	NOFILE; skipped earlier, never properly tried
+retry2_551	00b5a620	hkCharacterProxy::vf01	224	NOFILE; skipped earlier, never properly tried
+retry2_551	00a9a070	Havok::Serialize_WriteLinLimitConstraint	236	NOFILE; skipped earlier, never properly tried
+retry2_551	00c1ba80	Havok::Math_TransformThreeVec3ByMatrix	236	PARTIAL 3.5% 00c1ba80_Havok_Math_TransformThreeVec3ByMatrix.cpp; skipped earlier, never properly tried
+retry2_552	00aef560	Havok::Mat_SetFixedPointBounds	237	NOFILE; skipped earlier, never properly tried
+retry2_552	00a80ec0	Havok::hk_00a80ec0	238	NOFILE; skipped earlier, never properly tried
+retry2_552	00abf720	hkBreakableConstraintData::vf07	238	NOFILE; skipped earlier, never properly tried
+retry2_552	00a607b0	hkMoppEmbeddedShape::vf07	239	NOFILE; skipped earlier, never properly tried
+retry2_553	0072efc0	Connect::ParamErrorBase::ctor_dtor	240	NOFILE; skipped earlier, never properly tried
+retry2_553	00b574e0	hkMotorAction::vf02	241	NOFILE; skipped earlier, never properly tried
+retry2_553	0094e5e0	sr::PlayerRespawnSync::vf03	242	PARTIAL 33.6% 0094e5e0_sr_PlayerRespawnSync_vf03.cpp; skipped earlier, never properly tried
+retry2_553	00a54170	hkTriangleShape::vf09	243	PARTIAL 48% 00a54170_hkTriangleShape_vf09.cpp; skipped earlier, never properly tried
+retry2_554	00b1f170	hk3AxisSweep::vf0F	243	NOFILE; skipped earlier, never properly tried
+retry2_554	0094e4e0	sr::PlayerRespawnSync::vf02	245	PARTIAL 40% 0094e4e0_sr_PlayerRespawnSync_vf02.cpp; skipped earlier, never properly tried
+retry2_554	00b694b0	Havok::hk_00b694b0	245	NOFILE; skipped earlier, never properly tried
+retry2_554	00b4a0d0	Havok::hk_00b4a0d0	246	NOFILE; skipped earlier, never properly tried
+retry2_555	00a6afe0	hkConvexListShape::vf07	248	NOFILE; skipped earlier, never properly tried; rdtsc: see _ReadWriteBarrier + volatile __rdtsc lesson
+retry2_555	00a68f50	hkConvexTranslateShape::vf06	249	PARTIAL 8% 00a68f50_hkConvexTranslateShape_vf06.cpp; skipped earlier, never properly tried
+retry2_555	00ade160	Havok::hk_00ade160	249	PARTIAL 17.9% 00ade160_Havok_hk_00ade160.cpp; skipped earlier, never properly tried
+retry2_555	00a85600	hkSymmetricAgentFlipBodyCollector::ctor_dtor	250	NOFILE; skipped earlier, never properly tried; rdtsc: see _ReadWriteBarrier + volatile __rdtsc lesson
+retry2_556	00a85720	hkSimpleClosestContactCollector::ctor_dtor	251	NOFILE; skipped earlier, never properly tried; rdtsc: see _ReadWriteBarrier + volatile __rdtsc lesson
+retry2_556	00ae9230	Havok::Phys_SetupBoundsQuery	252	PARTIAL 8.3% 00ae9230_Havok_Phys_SetupBoundsQuery.cpp; skipped earlier, never properly tried
+retry2_556	0060cc00	Havok::hk_0060cc00	272	NOFILE; skipped earlier, never properly tried
+retry2_557	00616200	Havok::RigidBodyGlue::vf1D	272	NOFILE; skipped earlier, never properly tried
+retry2_557	0061fc80	Havok::hk_0061fc80	272	NOFILE; skipped earlier, never properly tried
+retry2_557	00a4b040	Havok::hk_00a4b040	272	NOFILE; skipped earlier, never properly tried
+retry2_558	00469ab0	Str_GetNthToken	273	NOFILE; skipped earlier, never properly tried
+retry2_558	00a71c00	hkConvexPieceShape::vf0B	273	NOFILE; skipped earlier, never properly tried
+retry2_558	00aa4690	hkNullContactMgr::ctor_dtor	278	NOFILE; skipped earlier, never properly tried
+retry2_559	00bd9b10	Havok::hk_00bd9b10	278	NOFILE; skipped earlier, never properly tried
+retry2_559	00a71e60	hkConvexPieceShape::vf03	279	NOFILE; skipped earlier, never properly tried; rdtsc: see _ReadWriteBarrier + volatile __rdtsc lesson
+retry2_559	0060d7e0	hkAllRayHitCollector::ctor_dtor	280	PARTIAL 26.1% 0060d7e0_hkAllRayHitCollector_ctor_dtor.cpp; skipped earlier, never properly tried
+retry2_560	00ab2270	hkSpatialRigidBodyDeactivator::vf02	280	NOFILE; skipped earlier, never properly tried
+retry2_560	00ab2390	hkSpatialRigidBodyDeactivator::vf03	280	NOFILE; skipped earlier, never properly tried
+retry2_560	00b6bf30	hkVehicleInstance::vf06	281	NOFILE; skipped earlier, never properly tried
+retry2_561	00a68d80	hkConvexTranslateShape::vf09	283	PARTIAL 75.3% 00a68d80_hkConvexTranslateShape_vf09.cpp; skipped earlier, never properly tried
+retry2_561	00b4cc40	hkBaseObject::ctor_dtor	284	NOFILE; skipped earlier, never properly tried
+retry2_561	00a52560	hkCapsuleShape::vf0C	297	NOFILE; skipped earlier, never properly tried
+retry2_562	00abaac0	hkLimitedHingeConstraintData::ctor_dtor	299	PARTIAL 31.8% 00abaac0_hkLimitedHingeConstraintData_ctor_dtor.cpp; skipped earlier, never properly tried
+retry2_562	00a57870	hkStorageSampledHeightFieldShape::ctor_dtor	300	NOFILE; skipped earlier, never properly tried
+retry2_562	00b50a50	hkPlatformObjectWriter::vf02	301	NOFILE; skipped earlier, never properly tried
+retry2_563	00b69310	Havok::hk_00b69310	301	NOFILE; skipped earlier, never properly tried
+retry2_563	00ab2c70	hkRigidBody::vf02	302	NOFILE; skipped earlier, never properly tried
+retry2_563	00a95ec0	hkPredGskfAgent::vf03	304	NOFILE; skipped earlier, never properly tried
+retry2_564	00aca8f0	hkReportContactMgr::vf02	304	PARTIAL 9% 00aca8f0_hkReportContactMgr_vf02.cpp; skipped earlier, never properly tried
+retry2_564	00ad3880	Havok::hk_00ad3880	304	NOFILE; skipped earlier, never properly tried
+retry2_564	00af6700	Havok::hk_00af6700	304	NOFILE; skipped earlier, never properly tried
+retry2_565	004f3c10	Havok::hk_004f3c10	305	NOFILE; skipped earlier, never properly tried
+retry2_565	00a53c20	Havok::hk_00a53c20	305	NOFILE; skipped earlier, never properly tried
+retry2_565	00ab37e0	hkRigidBody::vf05	305	NOFILE; skipped earlier, never properly tried
+retry2_566	00adf990	Havok::hk_00adf990	305	NOFILE; skipped earlier, never properly tried
+retry2_566	006138a0	Havok::SkeletonGlue::vf13	306	NOFILE; skipped earlier, never properly tried
+retry2_566	00a86a90	hkMapPointsToSubShapeContactMgr::vf02	306	PARTIAL 12.7% 00a86a90_hkMapPointsToSubShapeContactMgr_vf02.cpp; skipped earlier, never properly tried
+retry2_567	0062dcf0	Havok::CharacterPhantomGlue::vf13	307	NOFILE; skipped earlier, never properly tried
+retry2_567	00a89b30	Havok::hk_00a89b30	308	NOFILE; skipped earlier, never properly tried
+retry2_567	00b40b10	Havok::hk_00b40b10	314	NOFILE; skipped earlier, never properly tried
+retry2_568	00abffc0	hkThinBoxMotion::vf13	316	NOFILE; skipped earlier, never properly tried
+retry2_568	00a71d20	hkConvexPieceShape::vf07	317	NOFILE; skipped earlier, never properly tried
+retry2_568	00a89d60	Havok::hk_00a89d60	317	NOFILE; skipped earlier, never properly tried
+retry2_569	00a63b40	Havok::hk_00a63b40	334	NOFILE; skipped earlier, never properly tried
+retry2_569	00ab4d20	Havok::hk_00ab4d20	337	NOFILE; skipped earlier, never properly tried
+retry2_569	00b44ad0	Havok::hk_00b44ad0	337	PARTIAL 33.5% 00b44ad0_Havok_hk_00b44ad0.cpp; skipped earlier, never properly tried
+retry2_570	00a7dcd0	hkSphereTriangleAgent::vf02	341	NOFILE; skipped earlier, never properly tried
+retry2_570	00a93640	hkFlagCdBodyPairCollector::ctor_dtor	341	NOFILE; skipped earlier, never properly tried; rdtsc: see _ReadWriteBarrier + volatile __rdtsc lesson
+retry2_570	006143b0	Havok::hk_006143b0	343	PARTIAL 2.3% 006143b0_Havok_hk_006143b0.cpp; skipped earlier, never properly tried
+retry2_571	00acb0f0	hkSimpleConstraintContactMgr::vf06	343	NOFILE; skipped earlier, never properly tried
+retry2_571	00b19700	Havok::hk_00b19700	343	NOFILE; skipped earlier, never properly tried
+retry2_571	00b1ae20	Havok::hk_00b1ae20	344	NOFILE; skipped earlier, never properly tried
+retry2_572	008c95e0	Havok::hk_008c95e0	348	NOFILE; skipped earlier, never properly tried
+retry2_572	00a4be70	Havok::hk_00a4be70	348	NOFILE; skipped earlier, never properly tried
+retry2_572	00a699f0	hkConvexTransformShape::vf0C	349	NOFILE; skipped earlier, never properly tried
+retry2_573	00a7de30	Havok::hk_00a7de30	349	NOFILE; skipped earlier, never properly tried
+retry2_573	00a90180	Havok::hk_00a90180	349	NOFILE; skipped earlier, never properly tried
+retry2_573	005712a0	Elemental::List::vf01	350	NOFILE; skipped earlier, never properly tried
+retry2_574	00b66420	hkCharacterStateJumping::vf05	350	NOFILE; skipped earlier, never properly tried
+retry2_574	00483970	Havok::hk_00483970	352	NOFILE; skipped earlier, never properly tried
+retry2_574	00a41c00	hkDefaultAnimatedReferenceFrame::vf02	352	NOFILE; skipped earlier, never properly tried
+retry2_575	00a91900	hkMultiSphereAgent::vf03	352	NOFILE; skipped earlier, never properly tried
+retry2_575	00612250	Havok::Collidable::ctor_dtor	354	NOFILE; skipped earlier, never properly tried
+retry2_575	00bf2e80	Havok::Physics_IntegrateStep	354	PARTIAL 88.4% 00bf2e80_Havok_Physics_IntegrateStep.cpp; skipped earlier, never properly tried
+retry2_576	00a61a10	hkMoppBvTreeShape::vf0A	356	PARTIAL 87.6% 00a61a10_hkMoppBvTreeShape_vf0A.cpp; skipped earlier, never properly tried
+retry2_576	00a74c70	hkSymmetricAgentLinearCast<hkBvTreeStreamAgent>::vf05	356	PARTIAL 25.6% 00a74c70_hkSymmetricAgentLinearCast_hkBvTreeStreamAgent_vf05.cpp; skipped earlier, never properly tried
+retry2_576	00a74eb0	hkSymmetricAgentLinearCast<hkShapeCollectionAgent>::vf05	356	NOFILE; skipped earlier, never properly tried
+retry2_577	00b69c80	hkVehicleInstance::vf08	356	NOFILE; skipped earlier, never properly tried
+retry2_577	00a67af0	hkConvexVerticesShape::vf0C	357	NOFILE; skipped earlier, never properly tried
+retry2_577	00af19f0	Havok::hk_00af19f0	357	NOFILE; skipped earlier, never properly tried
+retry2_578	00af1b60	Havok::hk_00af1b60	357	NOFILE; skipped earlier, never properly tried
+retry2_578	00af9020	Havok::hk_00af9020	364	NOFILE; skipped earlier, never properly tried
+retry2_578	0061e080	Havok::hk_0061e080	365	NOFILE; skipped earlier, never properly tried
+retry2_579	0060ee00	Havok::World::vf01	366	NOFILE; skipped earlier, never properly tried
+retry2_579	00a69c80	hkConvexTransformShape::vf09	367	NOFILE; skipped earlier, never properly tried
+retry2_579	00a6eb40	hkSampledHeightFieldShape::vf06	367	NOFILE; skipped earlier, never properly tried
+retry2_580	0061fd90	Havok::hk_0061fd90	368	NOFILE; skipped earlier, never properly tried
+retry2_580	00b20ce0	hk3AxisSweep::vf01	368	NOFILE; skipped earlier, never properly tried
+retry2_580	008845f0	Havok::hk_008845f0	369	NOFILE; skipped earlier, never properly tried
+retry2_581	00a84400	hkHeightFieldRayForwardingCollector::vf00	370	PARTIAL 29.7% 00a84400_hkHeightFieldRayForwardingCollector_vf00.cpp; skipped earlier, never properly tried
+retry2_581	00571430	Elemental::List::vf23	382	NOFILE; skipped earlier, never properly tried
+retry2_581	00615ee0	Havok::RigidBodyGlue::vf13	382	NOFILE; skipped earlier, never properly tried
+retry2_582	00a8b280	hkBvTreeAgent::vf07	382	NOFILE; skipped earlier, never properly tried
+retry2_582	00a91a60	Havok::hk_00a91a60	384	NOFILE; skipped earlier, never properly tried
+retry2_582	00b329b0	Havok::Sort_QuickSort20	385	NOFILE; skipped earlier, never properly tried
+retry2_583	00b47be0	Havok::hk_00b47be0	385	NOFILE; skipped earlier, never properly tried
+retry2_583	00a91d50	Havok::hk_00a91d50	389	NOFILE; skipped earlier, never properly tried
+retry2_583	00a8a070	hkShapeCollectionAgent::ctor_dtor	392	NOFILE; skipped earlier, never properly tried
+retry2_584	00af7690	Havok::hk_00af7690	392	NOFILE; skipped earlier, never properly tried
+retry2_584	00b1d590	Havok::hk_00b1d590	392	NOFILE; skipped earlier, never properly tried
+retry2_584	00b1c860	hkMultiThreadedSimulation::vf0B	404	NOFILE; skipped earlier, never properly tried
+retry2_585	00a605e0	hkMoppEmbeddedShape::vf0A	405	NOFILE; skipped earlier, never properly tried
+retry2_585	00a956c0	Havok::hk_00a956c0	405	NOFILE; skipped earlier, never properly tried
+retry2_585	00a931a0	hkBvAgent::vf04	406	NOFILE; skipped earlier, never properly tried; rdtsc: see _ReadWriteBarrier + volatile __rdtsc lesson
+retry2_586	004f2ab0	Model_ConnectFromResource	409	NOFILE; skipped earlier, never properly tried
+retry2_586	00ac4820	Havok::hk_00ac4820	409	NOFILE; skipped earlier, never properly tried
+retry2_586	00a93000	hkBvAgent::vf05	413	NOFILE; skipped earlier, never properly tried; rdtsc: see _ReadWriteBarrier + volatile __rdtsc lesson
+retry2_587	00a3c3b0	Havok::hk_00a3c3b0	414	NOFILE; skipped earlier, never properly tried
+retry2_587	008f0f80	Havok::hk_008f0f80	426	PARTIAL 22.4% 008f0f80_Havok_hk_008f0f80.cpp; skipped earlier, never properly tried
+retry2_587	00b1f490	Havok::hk_00b1f490	427	NOFILE; skipped earlier, never properly tried
+retry2_588	00b66260	hkCharacterStateClimbing::vf05	428	PARTIAL 13.3% 00b66260_hkCharacterStateClimbing_vf05.cpp; skipped earlier, never properly tried
+retry2_588	00ab3270	Havok::hk_00ab3270	429	NOFILE; skipped earlier, never properly tried
+retry2_588	005a3200	Vec3_AverageOfList	430	PARTIAL 16.4% 005a3200_Vec3_AverageOfList.cpp; skipped earlier, never properly tried
+retry2_589	005c2600	Sort_QuickPartition	430	PARTIAL 2.1% 005c2600_Sort_QuickPartition.cpp; skipped earlier, never properly tried
+retry2_589	00974810	Sort_QuickPartitionCmp	430	PARTIAL 2.1% 00974810_Sort_QuickPartitionCmp.cpp; skipped earlier, never properly tried
+retry2_589	00ab9d30	hkLinearParametricCurve::vf08	431	NOFILE; skipped earlier, never properly tried
+retry2_590	00a86100	hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor	435	NOFILE; skipped earlier, never properly tried
+retry2_590	005a33b0	Bounds_ComputeMinMaxAABB	436	NOFILE; skipped earlier, never properly tried
+retry2_590	00a683e0	hkConvexVerticesShape::ctor_dtor	436	NOFILE; skipped earlier, never properly tried
+retry2_591	00ac5d30	hkSimulation::vf03	439	NOFILE; skipped earlier, never properly tried
+retry2_591	00b20e50	hk3AxisSweep::vf0E	439	NOFILE; skipped earlier, never properly tried
+retry2_591	00b6e850	hkVehicleDefaultBrake::vf02	447	NOFILE; skipped earlier, never properly tried
+retry2_592	00a5eb70	Havok::hk_00a5eb70	448	NOFILE; skipped earlier, never properly tried
+retry2_592	00a85410	hkClosestCdPointCollector::ctor_dtor	449	NOFILE; skipped earlier, never properly tried
+retry2_592	0060ddf0	Havok::GroupRayCaster::ctor_dtor	450	NOFILE; skipped earlier, never properly tried
+retry2_593	006146e0	Havok::SkeletonGlue::vf01	451	NOFILE; skipped earlier, never properly tried
+retry2_593	0041a480	CPrivateMatchXboxLive::vf01	457	NOFILE; skipped earlier, never properly tried
+retry2_593	00a89ea0	hkShapeCollectionAgent::vf07	458	NOFILE; skipped earlier, never properly tried
+retry2_594	00a91730	hkMultiSphereAgent::vf05	458	NOFILE; skipped earlier, never properly tried
+retry2_594	0060ec10	Havok::World::ctor_dtor	461	NOFILE; skipped earlier, never properly tried
+retry2_594	00b6e4f0	hkVehicleDefaultEngine::vf02	461	PARTIAL 51% 00b6e4f0_hkVehicleDefaultEngine_vf02.cpp; skipped earlier, never properly tried
+retry2_595	00a5b050	hkSimpleMeshShape::vf06	463	NOFILE; skipped earlier, never properly tried
+retry2_595	00a45810	Havok::hk_00a45810	464	PARTIAL 16.7% 00a45810_Havok_hk_00a45810.cpp; skipped earlier, never properly tried
+retry2_595	0061dc50	Havok::RagDoll::ctor_dtor	466	NOFILE; skipped earlier, never properly tried
+retry2_596	00a8d380	Havok::hk_00a8d380	472	NOFILE; skipped earlier, never properly tried
+retry2_596	00564600	Connect::ParamErrorBase::ctor_dtor	518	NOFILE; skipped earlier, never properly tried
+retry2_596	0056d6b0	Connect::ParamErrorBase::ctor_dtor	518	NOFILE; skipped earlier, never properly tried
+retry2_597	00578270	Connect::ParamErrorBase::ctor_dtor	518	NOFILE; skipped earlier, never properly tried
+retry2_597	0057cf70	Connect::ParamErrorBase::ctor_dtor	518	NOFILE; skipped earlier, never properly tried
+retry2_597	00a8d560	Havok::hk_00a8d560	520	NOFILE; skipped earlier, never properly tried
+retry2_598	00bd6cc0	hkAllCdBodyPairCollector::ctor_dtor	520	PARTIAL 20.1% 00bd6cc0_hkAllCdBodyPairCollector_ctor_dtor.cpp; skipped earlier, never properly tried
+retry2_598	00bdc550	Havok::hk_00bdc550	520	NOFILE; skipped earlier, never properly tried
+retry2_598	00a875c0	hkListAgent::vf05	521	NOFILE; skipped earlier, never properly tried
+retry2_599	00a94ff0	hkGskfAgent::vf05	521	NOFILE; skipped earlier, never properly tried
+retry2_599	00bdc760	Havok::hk_00bdc760	535	NOFILE; skipped earlier, never properly tried
+retry2_599	00a8d770	Havok::hk_00a8d770	536	NOFILE; skipped earlier, never properly tried
+retry2_600	00493ce0	StrVec_Resize	537	NOFILE; skipped earlier, never properly tried
+retry2_600	00b47f10	Havok::hk_00b47f10	537	NOFILE; skipped earlier, never properly tried
+retry2_600	00ad12d0	hkSimulationIsland::vf01	541	NOFILE; skipped earlier, never properly tried
+retry2_601	00616c70	Havok::hk_00616c70	545	NOFILE; skipped earlier, never properly tried
+retry2_601	00b19cd0	Havok::hk_00b19cd0	545	NOFILE; skipped earlier, never properly tried
