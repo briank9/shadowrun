@@ -1,0 +1,3 @@
+00621900	1.8	30	yes	/O2 /Gy /EHsc	970B hkCapsuleShape alloc via TlsGetValue and placement new
+00a95860	0.3	25	yes	/O2 /Gy	971B Havok agent process entry baseline
+00a7bde0	1.2	30	yes	/O2 /Gy	973B hkCapsuleCapsuleAgent::vf05 with __rdtsc timer entry
