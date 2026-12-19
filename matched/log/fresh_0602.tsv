@@ -1,0 +1,3 @@
+00a7da20	48.4	1	yes	/O2 /Gy /EHs-c- /GS-	hkSymmetricAgentLinearCast<hkSphereBoxAgent>::vf05 380/356B clone partial
+00a7ef30	48.4	1	yes	/O2 /Gy /EHs-c- /GS-	hkSymmetricAgentLinearCast<hkSphereTriangleAgent>::vf05 380/356B clone partial
+00a80ca0	48.4	1	yes	/O2 /Gy /EHs-c- /GS-	hkSymmetricAgentLinearCast<hkSphereCapsuleAgent>::vf05 380/356B clone partial
