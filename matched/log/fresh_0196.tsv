@@ -1,0 +1,6 @@
+addr	status	pct	attempts	note
+00aacd60	MATCH	100.0%	1	Sister of 00acda00_Obj_RegisterIndexSlot without flags clear
+00ab0850	PARTIAL	42.0%	9	3-level vtbl init; MSVC drops Base::vtbl store before Mid::vtbl
+00ab20e0	MATCH	100.0%	1	align(16) hkVector4 scale + vf13 call, /O2 /Gy /EHsc /GS-
+00ab4e80	MATCH	100.0%	4	Dropping /arch:SSE2 emits lea 3*n + add edx,edx
+00abfd50	MATCH	100.0%	1	Exact twin of 00ab20e0
