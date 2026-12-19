@@ -1,101 +1,111 @@
-// STATUS: 5.9%
-// FUNCTION: 0x00992f70
+// STATUS: 20.9% esi/edi regalloc swap + sub esp 0xc vs 0x8 (550/541B)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
 #include <string.h>
 
-struct IStream {
-    virtual void V0();
-    virtual void V1();
-    virtual void V2();
-    virtual void V3();
-    virtual int Read(void* pBuf, unsigned int uSize, bool bWait, unsigned char uPriority, float fDeadline, unsigned int* out_puRead); // 0x10
-    virtual void V5();
-    virtual void Cancel(unsigned int* io_p); // 0x18
-    virtual void V7();
-    virtual void V8();
-    virtual void V9();
-    virtual int GetStatus(); // 0x28
+typedef unsigned int u32;
+typedef unsigned char u8;
+
+struct Stream {
+    virtual void v00() = 0;
+    virtual void v04() = 0;
+    virtual void v08() = 0;
+    virtual void v0c() = 0;
+    virtual int Read(void* pBuf, u32 size, int bAsync, u8 prio, float deadline, u32* outRead) = 0;
+    virtual void v14() = 0;
+    virtual void GetInfo(u32* outInfo) = 0;
+    virtual void v1c() = 0;
+    virtual void v20() = 0;
+    virtual void v24() = 0;
+    virtual int GetStatus() = 0;
 };
 
-struct BankOwner {
-    unsigned char pad00[0xdc];
-    unsigned char m_bCancel;
+struct Sub28 {
+    u8 pad[0xdc];
+    char m_dc;
 };
 
-struct BankReader {
-    unsigned char* m_pBuf;         // 0x00
-    unsigned char* m_pReadPos;     // 0x04
-    unsigned int m_uRemaining;     // 0x08
-    unsigned int m_uBufSize;       // 0x0c
-    unsigned int m_uGranularity;   // 0x10
-    unsigned int pad14;            // 0x14
-    unsigned char* m_pMemPos;      // 0x18
-    IStream* m_pStream;            // 0x1c
-    float m_fThroughput;           // 0x20
-    unsigned char m_uPriority;     // 0x24
-    unsigned char pad25[3];
-    BankOwner* m_pOwner;           // 0x28
+struct Reader {
+    void* m_pBuf;       // 0x00
+    u8* m_pCur;         // 0x04
+    u32 m_avail;        // 0x08
+    u32 m_bufSize;      // 0x0c
+    u32 m_blockSize;    // 0x10
+    u32 m_14;           // 0x14
+    u8* m_pMem;         // 0x18
+    Stream* m_pStream;  // 0x1c
+    float m_rate;       // 0x20
+    u8 m_prio;          // 0x24
+    u8 pad25[3];
+    Sub28* m_28;        // 0x28
 
-    int Stream_ReadBytes(void* in_pDst, unsigned int in_uSize, unsigned int* out_puRead);
+    int Stream_ReadBytes(void* pOut, u32 size, u32* outRead);
 };
 
-int BankReader::Stream_ReadBytes(void* in_pDst, unsigned int in_uSize, unsigned int* out_puRead) {
-    *out_puRead = 0;
-    int eRes = 1;
+// FUNCTION: 00992f70
+int Reader::Stream_ReadBytes(void* pOut, u32 size, u32* outRead)
+{
+    *outRead = 0;
+    int res = 1;
+    if (m_pStream)
+    {
+        u8* pDst = (u8*)pOut;
+        u32 left = size;
+        while (left > 0)
+        {
+            if (m_28->m_dc)
+                return 0x35;
 
-    if (m_pStream != 0) {
-        while (in_uSize > 0) {
-            if (m_pOwner->m_bCancel) {
-                eRes = 0x35;
-                break;
+            if (m_avail != 0)
+            {
+                u32 n = left <= m_avail ? left : m_avail;
+                memcpy(pDst, m_pCur, n);
+                m_pCur += n;
+                *outRead += n;
+                pDst += n;
+                left = size - n;
+                m_avail -= n;
+                size = left;
             }
-
-            if (m_uRemaining != 0) {
-                unsigned int uCopy = (m_uRemaining < in_uSize) ? m_uRemaining : in_uSize;
-                memcpy(in_pDst, m_pReadPos, uCopy);
-                m_pReadPos += uCopy;
-                *out_puRead += uCopy;
-                in_pDst = (unsigned char*)in_pDst + uCopy;
-                in_uSize -= uCopy;
-                m_uRemaining -= uCopy;
-            } else {
-                if (in_uSize >= m_uBufSize) {
-                    unsigned int uAligned = (in_uSize / m_uGranularity) * m_uGranularity;
-                    unsigned int uRead;
-                    eRes = m_pStream->Read(in_pDst, uAligned, true, m_uPriority, (float)uAligned / m_fThroughput, &uRead);
-                    if (eRes != 1 || m_pStream->GetStatus() != 1) {
-                        return eRes;
-                    }
-                    in_pDst = (unsigned char*)in_pDst + uRead;
-                    in_uSize -= uRead;
-                    *out_puRead += uRead;
-                    if (in_uSize >= m_uBufSize) {
-                        unsigned int uDummy;
-                        m_pStream->Cancel(&uDummy);
-                        return 2;
-                    }
-                } else {
-                    unsigned int uAligned = (m_uBufSize / m_uGranularity) * m_uGranularity;
-                    eRes = m_pStream->Read(m_pBuf, uAligned, true, m_uPriority, (float)uAligned / m_fThroughput, &m_uRemaining);
-                    if (eRes != 1 || m_pStream->GetStatus() != 1) {
-                        return eRes;
-                    }
-                    m_pReadPos = m_pBuf;
-                    if (m_uRemaining == 0) {
-                        break;
-                    }
+            else if (left < m_bufSize)
+            {
+                u32 toRead = (m_bufSize / m_blockSize) * m_blockSize;
+                res = toRead;
+                int r = m_pStream->Read(m_pBuf, toRead, 1, m_prio, (float)toRead / m_rate, &m_avail);
+                if (r != 1)
+                    return r;
+                if (m_pStream->GetStatus() != 1)
+                    return 1;
+                m_pCur = (u8*)m_pBuf;
+                if (m_avail == 0)
+                    return toRead;
+            }
+            else
+            {
+                u32 toRead = (left / m_blockSize) * m_blockSize;
+                u32 got;
+                int r = m_pStream->Read(pDst, toRead, 1, m_prio, (float)toRead / m_rate, &got);
+                if (r != 1 || m_pStream->GetStatus() != 1)
+                    return r;
+                pDst += got;
+                left -= got;
+                *outRead += got;
+                size = left;
+                if (left >= m_bufSize)
+                {
+                    m_pStream->GetInfo(&size);
+                    return 2;
                 }
             }
         }
-    } else {
-        unsigned int uCopy = (in_uSize < m_uRemaining) ? in_uSize : m_uRemaining;
-        *out_puRead = uCopy;
-        m_uRemaining -= uCopy;
-        memcpy(in_pDst, m_pMemPos, *out_puRead);
-        m_pMemPos += *out_puRead;
+        return res;
     }
 
-    return eRes;
+    u32 n = size < m_avail ? size : m_avail;
+    *outRead = n;
+    m_avail -= n;
+    memcpy(pOut, m_pMem, *outRead);
+    m_pMem += *outRead;
+    return 1;
 }
