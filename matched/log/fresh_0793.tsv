@@ -1,0 +1,3 @@
+008be180	99.4	0	yes	/O2 /Gy /EHs-c-	unchanged 99.4% baseline partial
+008e53c0	99.4	0	yes	/O2 /Gy /EHs-c-	unchanged 99.4% baseline partial
+00ba6dac	99.4	0	yes	/O1 /Oy- /Gy /Gz	unchanged 99.4% baseline partial after 9 variants (void*/void**/cast/locals for CreateTexture arg)
