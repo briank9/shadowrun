@@ -1,0 +1,5 @@
+00859e40	15.7	2	2	default	skipped: STL copy_backward diff-pointer form
+00859f00	15.7	2	2	default	skipped: STL copy_backward diff-pointer form
+00a49dd0	100.0	2	3	/O2 /Gy	matched: stdcall Pool_FreeBlock + hoisted size
+00a5b8e0	84.3	4	4	/O2 /Gy	partial: exact size 51/51, inline indexOf helper
+00a80e40	100.0	3	4	/O2 /Gy	matched: unsigned short param drops extra movzx + virtual dtor(1)

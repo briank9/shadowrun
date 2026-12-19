@@ -1,0 +1,5 @@
+00a94e40	70.0	5	3	/O2 /Gy	partial: exact size 50/50, add ecx,0x34 hoisted before jle
+00ad3780	100.0	1	1	/O2 /Gy	matched
+00b66610	100.0	2	2	/O2 /Gy	matched: m_6=1 in base ctor before derived vptr
+00b68c60	100.0	2	2	/O2 /Gy	matched: align(16) int[8] stack buffer
+00b69080	100.0	1	1	/O2 /Gy	matched
