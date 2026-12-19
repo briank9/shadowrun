@@ -1,0 +1,3 @@
+00a77af0	4.9	1	1	/O2 /Gy /GS-	hkMultiSphereTriangleAgent helper with rdtsc timer, normal compute (00af9020), and distance query loop
+00aa2c30	5.6	1	1	/O2 /Gy	Quantized float array decoder supporting raw LE floats, 8-bit, 16-bit, and variable bit-width bitstream
+00a943e0	5.4	1	1	/O2 /Gy /GS-	hkIterativeLinearCastAgent::vf04 iterative closest-point linear cast with early-out collector
