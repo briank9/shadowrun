@@ -1,35 +1,35 @@
 # Matching progress
 
-_Updated 2026-12-19 12:21 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-19 12:35 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 65,140 | 71,469 | `██████████████████░░` 91.14% |
-| **Code bytes** | 5,057,497 | 8,337,827 | `████████████░░░░░░░░` 60.66% |
-| Close (90-99.9%) | 476 | | |
+| **Functions** | 65,145 | 71,469 | `██████████████████░░` 91.15% |
+| **Code bytes** | 5,058,979 | 8,337,827 | `████████████░░░░░░░░` 60.68% |
+| Close (90-99.9%) | 475 | | |
 
 ## Over time
 
-![history](history.svg?v=65140)
+![history](history.svg?v=65145)
 
-Recent pace: **23 functions/hour** (at this pace the remaining 6,329 would take ~12 days).
+Recent pace: **23 functions/hour** (at this pace the remaining 6,324 would take ~11 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=65140)
+![by function size](sizes.svg?v=65145)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 21,191 | 21,393 | `███████████████` 99.1% |
 | 16-63 | 26,848 | 28,155 | `██████████████░` 95.4% |
-| 64-127 | 8,386 | 9,991 | `█████████████░░` 83.9% |
-| 128-511 | 7,189 | 9,061 | `████████████░░░` 79.3% |
+| 64-127 | 8,387 | 9,991 | `█████████████░░` 83.9% |
+| 128-511 | 7,193 | 9,061 | `████████████░░░` 79.4% |
 | 512-2047 | 1,457 | 2,480 | `█████████░░░░░░` 58.8% |
 | 2048+ | 69 | 389 | `███░░░░░░░░░░░░` 17.7% |
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=65140)
+![top contributors](top_contributors.svg?v=65145)
 
 
 ## By game area (largest 25, by name prefix)
@@ -39,7 +39,7 @@ Recent pace: **23 functions/hour** (at this pace the remaining 6,329 would take 
 | `unnamed (FUN_...)` | 25,650 | 26,741 | `██████████████░` 95.9% |
 | `Havok` | 5,939 | 7,343 | `████████████░░░` 80.9% |
 | `StaticInit` | 7,283 | 7,289 | `███████████████` 99.9% |
-| `Wwise` | 3,636 | 4,262 | `█████████████░░` 85.3% |
+| `Wwise` | 3,640 | 4,262 | `█████████████░░` 85.4% |
 | `Obj` | 1,401 | 1,510 | `██████████████░` 92.8% |
 | `std::bad_alloc` | 1,299 | 1,380 | `██████████████░` 94.1% |
 | `Wrap` | 935 | 971 | `██████████████░` 96.3% |
@@ -64,11 +64,11 @@ Recent pace: **23 functions/hour** (at this pace the remaining 6,329 would take 
 
 ## Who is working on what
 
-_As of 2026-12-19 17:36 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-19 17:35 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank10 | 24: far_469, far_470, far_471, far_472, far_473, far_474, far_475, far_476, far_477, far_478, far_479, far_480 ... | 1,851 |
+| briank10 | 6: far_469, far_470, far_471, retry_139, retry_140, retry_141 | 1,851 |
 | Steve | 31: havok_001, havok_002, havok_009, havok_010, havok_011, havok_012, havok_021, unlisted_8196, unlisted_8197, unlisted_8198, unlisted_8199, unlisted_8200 ... | 71 |
 | BumJamas2 | 5: far_013, far_172, far_173, far_174, near2_104 | 20 |
 | briank9 | 2: far_384, far_385 | 19 |
@@ -77,18 +77,18 @@ _As of 2026-12-19 17:36 UTC (updated with every claim, renew and batch commit; a
 
 | address | function | bytes |
 |---|---|---:|
+| [0099f430](../matched/0099f430_Wwise_Serialize_SwapTypedField.cpp) | `Wwise::Serialize_SwapTypedField` | 380 |
+| [009cadf0](../matched/009cadf0_Wwise_Net_DispatchResultCode.cpp) | `Wwise::Net_DispatchResultCode` | 338 |
+| [009cc770](../matched/009cc770_Wwise_Obj_ReleaseSlotHandles.cpp) | `Wwise::Obj_ReleaseSlotHandles` | 327 |
 | [00990780](../matched/00990780_Wwise_Audio_ProcessSoundInstance.cpp) | `Wwise::Audio_ProcessSoundInstance` | 285 |
 | [005559d0](../matched/005559d0_FUN_005559d0.cpp) | `FUN_005559d0` | 292 |
 | [009c09d0](../matched/009c09d0_Wwise_Param_ApplyCurveModeSwitch.cpp) | `Wwise::Param_ApplyCurveModeSwitch` | 300 |
 | [009d3340](../matched/009d3340_Wwise_Net_BuildStatePacket.cpp) | `Wwise::Net_BuildStatePacket` | 280 |
-| [009bf5f0](../matched/009bf5f0_Wwise_Stream_InitCurveSegment.cpp) | `Wwise::Stream_InitCurveSegment` | 262 |
 | [009a78e0](../matched/009a78e0_Wwise_Class_EmitStatSample.cpp) | `Wwise::Class_EmitStatSample` | 261 |
+| [009bf5f0](../matched/009bf5f0_Wwise_Stream_InitCurveSegment.cpp) | `Wwise::Stream_InitCurveSegment` | 262 |
 | [009b9630](../matched/009b9630_Wwise_Playback_SetRangeValue.cpp) | `Wwise::Playback_SetRangeValue` | 268 |
 | [0098f4f0](../matched/0098f4f0_Wwise_FUN_0098f4f0.cpp) | `Wwise_FUN_0098f4f0` | 268 |
 | [009a4730](../matched/009a4730_Wwise_Track_SumSegmentMetric.cpp) | `Wwise::Track_SumSegmentMetric` | 258 |
 | [009cb8c0](../matched/009cb8c0_Wwise_Table_InitMatrixSlots.cpp) | `Wwise::Table_InitMatrixSlots` | 230 |
 | [009a6910](../matched/009a6910_Wwise_Math_AmplitudeToDecibels_009a6910.cpp) | `Wwise::Math_AmplitudeToDecibels_009a6910` | 231 |
 | [009987d0](../matched/009987d0_Wwise_Resource_LookupOrCreate.cpp) | `Wwise::Resource_LookupOrCreate` | 227 |
-| [00754f20](../matched/00754f20_FUN_00754f20.cpp) | `FUN_00754f20` | 220 |
-| [00998350](../matched/00998350_Wwise_Stream_LoadAndCacheBuffer.cpp) | `Wwise::Stream_LoadAndCacheBuffer` | 214 |
-| [009946b0](../matched/009946b0_Wwise_Audio_ResetPool.cpp) | `Wwise::Audio_ResetPool` | 197 |
