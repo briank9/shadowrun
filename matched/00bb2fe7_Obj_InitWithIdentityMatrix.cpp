@@ -1,13 +1,10 @@
-// STATUS: 34.1% register-ABI guess: ours takes out in ecx and v in eax; original has out in eax, v in edi (edi used as a saved value across the first call)
+// STATUS: MATCH (extern __stdcall Class_AddRefReturn0 makes push edi the arg push under /O1 /Oy- /Gy /GS-)
 // FLAGS: /O1 /Oy- /Gy /GS-
 void __stdcall Mat_SetIdentity(void* m);
 void __stdcall Mat_CopyFromRecordFixed(void* dst, void* src);
+int __stdcall Class_AddRefReturn0(int v);
 
-static __declspec(noinline) int Class_AddRefReturn0(int v) {
-    return v;
-}
-
-// FUNCTION: 00bb2fe7
+// FUNCTION: 00bb2fe7 ?Obj_InitWithIdentityMatrix@@YAHPAHH@Z
 static __declspec(noinline) int Obj_InitWithIdentityMatrix(int* out, int v) {
     Class_AddRefReturn0(v);
     *out = v;

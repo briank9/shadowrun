@@ -1,0 +1,5 @@
+00b8d04e	41.2	43	7	/O1 /Gy	/O1 /O2 cl1310 literals tried (best 48.8%); fld dword vs fcomp qword/fcompp remains
+00b8a250	27.3	44	3	/O1 /Gy	/O1 /O2 cl1310 volatile tried; immediate OR after float stores remains
+00b98c5e	100.0	44	5	/O1 /Oy- /GS- /Gy	MATCH: __thiscall Resource::GetValue + __stdcall helper + CheckHR
+00bb2fe7	100.0	44	1	/O1 /Oy- /Gy /GS-	MATCH: extern __stdcall Class_AddRefReturn0 makes push edi the arg push
+0048f5c0	100.0	45	0	default	already matched
