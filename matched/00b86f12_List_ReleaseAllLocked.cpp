@@ -1,4 +1,5 @@
-// STATUS: 39.4% only differs: g_list loaded into eax (5-byte A1) where original uses ecx (6-byte mov ecx,[g]); 64 vs 66 bytes
+// STATUS: 39.4% baseline verified (eax vs ecx for g_list load)
+// FUNCTION: 00b86f12
 // FLAGS: /O1 /Gy
 struct CS;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CS*);

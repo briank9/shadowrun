@@ -1,30 +1,24 @@
-// STATUS: 14.1% Vector Reserve (0x44 elements): zero-register and result-var forms tried; sister 005d49f0 is 0x24 elements
-void* __cdecl Mem_Alloc2_009137e0(unsigned int heap, unsigned int n);
+// STATUS: 15.2% improved from 14.1% (Mem_Alloc2(n, 0) with /O1 /Gy; 7 variants tested)
+// FUNCTION: 00914ac0
+void* __cdecl Mem_Alloc2_009137e0(unsigned int n, int hint);
 void __cdecl Std_LengthError_00913720();
-
 struct Vec68 {
     int pad_0;
     char* begin;
     char* end;
     char* cap;
-    bool Reserve(unsigned int n);
+    bool _Buy(unsigned int n);
 };
-
-// FUNCTION: 00914ac0
-bool Vec68::Reserve(unsigned int n) {
-    bool r = false;
+// FLAGS: /O1 /Gy
+bool Vec68::_Buy(unsigned int n) {
     begin = 0;
     end = 0;
     cap = 0;
-    if (n != 0) {
-        if (n > 0x3c3c3c3) {
-            Std_LengthError_00913720();
-        }
-        char* p = (char*)Mem_Alloc2_009137e0(0, n);
-        begin = p;
-        end = p;
-        cap = p + n * 0x44;
-        r = true;
-    }
-    return r;
+    if (n == 0) return false;
+    if (n > 0x3c3c3c3) Std_LengthError_00913720();
+    char* p = (char*)Mem_Alloc2_009137e0(n, 0);
+    begin = p;
+    end = p;
+    cap = p + n * 0x44;
+    return true;
 }

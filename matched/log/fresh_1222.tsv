@@ -1,0 +1,5 @@
+00b86f12	List_ReleaseAllLocked	PARTIAL	39.4%	00b86f12_List_ReleaseAllLocked.cpp	baseline verified; 3 variants (19.7-39.4%) did not beat 39.4%
+00453b60	FUN_00453b60	PARTIAL	39.2%	00453b60_FUN_00453b60.cpp	baseline verified; 2 variants (8.0-38.6%) did not beat 39.2%
+00453bb0	FUN_00453bb0	PARTIAL	39.2%	00453bb0_FUN_00453bb0.cpp	baseline verified (sister of 00453b60)
+00453dc0	FUN_00453dc0	PARTIAL	39.2%	00453dc0_FUN_00453dc0.cpp	baseline verified (sister of 00453b60)
+00453e10	FUN_00453e10	PARTIAL	39.2%	00453e10_FUN_00453e10.cpp	baseline verified (sister of 00453b60)

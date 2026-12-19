@@ -1,0 +1,5 @@
+006a20d0	Cmp_TimestampLess	MATCH	100.0%	006a20d0_Cmp_TimestampLess.cpp	improved from 14.3% to 100.0% via bool __stdcall 64-bit unsigned compare
+006fb7e0	Obj_CopyRecordSpan	MATCH	100.0%	006fb7e0_Obj_CopyRecordSpan.cpp	improved from 14.1% to 100.0%
+00914ac0	FUN_00914ac0	PARTIAL	15.2%	00914ac0_FUN_00914ac0.cpp	improved from 14.1% to 15.2%; 7 variants tested
+004eafd0	FUN_004eafd0	PARTIAL	18.0%	004eafd0_FUN_004eafd0.cpp	improved from 14.0% to 18.0%; 5 variants tested
+005d3cd0	FUN_005d3cd0	PARTIAL	97.3%	005d3cd0_FUN_005d3cd0.cpp	improved from 14.0% to 97.3%; 8 variants tested

@@ -1,4 +1,5 @@
-// STATUS: 39.2% bit-compare family: register roles of the byte copies differ (same as 00453b60)
+// STATUS: 39.2% baseline verified (byte bit-compare sister of 00453b60)
+// FUNCTION: 00453dc0
 struct Rec144 {
     char pad_0[0x144];
     unsigned char flags;
