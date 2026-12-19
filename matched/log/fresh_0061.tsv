@@ -1,0 +1,5 @@
+00b58790	100.0	15	1	default	twin of 00b57a70, align(16) 0x40-byte struct with Tag(0)
+00594b00	100.0	20	2	default	tail call via local Item* and int Method(CellRef*) throw()
+00594b50	100.0	5	1	default	clone of 00594b00
+00594be0	100.0	5	1	default	clone of 00594b00
+00594c00	100.0	5	1	default	clone of 00594b00

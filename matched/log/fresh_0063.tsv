@@ -1,0 +1,5 @@
+00a4c020	100.0	10	1	default	by-value hkBool return (sister 0061a720 returned void)
+00463600	100.0	15	4	/O2 /Gy /EHsc /arch:SSE2 /MD	real VS2005 <vector> pop_back with _SECURE_SCL 0
+0046b830	100.0	20	4	default	volatile unsigned __int64 lo:32 bitfield
+00553fc0	73.3	30	12	default	73.3%: Range* r with local lo/hi, ecx vs edx + store order
+00553fe0	73.3	5	1	default	73.3%: clone of 00553fc0

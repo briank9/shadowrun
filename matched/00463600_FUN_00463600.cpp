@@ -1,17 +1,12 @@
-// STATUS: 0.0 partial: original has a 4-byte frame (push ecx / pop ecx) and keeps (end-begin)>>2 as sar + je; plain and volatile local forms give test/0xfffffffc instead
-struct Ctr {
-    int pad0;
-    int begin;
-    int end;
-    void Trim();
+// STATUS: MATCH (real VS2005 std::vector<int>::pop_back with _SECURE_SCL 0 and /MD)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <vector>
+struct Holder {
+    std::vector<int> v;
+    void f();
 };
-
 // FUNCTION: 00463600
-void Ctr::Trim() {
-    if (begin != 0) {
-        int n = (end - begin) >> 2;
-        if (n != 0) {
-            end = end - 4;
-        }
-    }
+void Holder::f() {
+    if (!v.empty()) v.pop_back();
 }
