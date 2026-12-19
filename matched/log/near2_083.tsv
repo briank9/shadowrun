@@ -1,0 +1,3 @@
+00b04e30	98.9	5	1	/O2 /Gy	unchanged: x87 inverse-rotate row-0 x term operand order; tried RTM
+00b417e0	98.9	5	1	/O2 /Gy	unchanged: x87 col1.x setMul4 operand rank; tried RTM
+00abcd90	98.9	5	1	/O2 /Gy	unchanged: x87 mul4 z operand choice; tried RTM
