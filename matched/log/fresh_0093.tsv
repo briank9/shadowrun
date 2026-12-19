@@ -1,0 +1,5 @@
+006100c0	26.2	5	4	default	skipped: known vptr-last ctor twin of 0060ffd0
+006189d0	100.0	1	1	/O2 /Gy	matched
+00a49f80	72.5	12	17	/O2 /Gy	partial: exact size 40/40, _ReadWriteBarrier pinned load order; edx/ecx push diff
+00a4b8f0	100.0	2	2	/O2 /Gy	matched: dllimport fread
+00a51c70	100.0	1	1	/O2 /Gy	matched: x87 fldz loop
