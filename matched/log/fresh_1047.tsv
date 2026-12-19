@@ -1,0 +1,3 @@
+00791250	73.3	73.3	partial	unchanged: tested 3 versions (reverse temp, inline swap helper, two-temp swap)
+00bb95eb	73.3	100.0	match	/O1 /Gy without _ReadWriteBarrier and extern symbols for 0xff4620/0xff5620
+0061a9a0	73.2	73.2	partial	unchanged: tested 2 versions (placement new ctor, direct stores without barrier)

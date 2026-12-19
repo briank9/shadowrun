@@ -1,0 +1,4 @@
+00a8b4e0	22.5	28.7	partial	Obj8Base non-poly + placement new + Havok flags improves 22.5->28.7; tested 6 versions
+00632630	22.4	22.4	partial	unchanged: tested 3 versions (return by value, direct out ptr, struct copy)
+0072a250	22.4	100.0	match	ternary float clamp (f74 > k1) ? f74 : k0
+00a4e1b0	22.4	100.0	match	for (int i = start; i < n && i < end; ++i) with Havok flags
