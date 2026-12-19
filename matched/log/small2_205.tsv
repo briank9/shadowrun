@@ -1,0 +1,20 @@
+004ded30	100.0	55	0		already matched
+00512630	100.0	55	0		already matched
+00544990	100.0	55	0		already matched
+0057ea30	100.0	55	0		already matched
+00584cc0	100.0	55	0		already matched
+00591c90	100.0	55	0		already matched
+005adef0	100.0	55	0		already matched
+005b8fe0	100.0	55	0		already matched
+005b95f0	100.0	55	0		already matched
+005ce9d0	61.8	55	0		skipped: mov eax,ecx regalloc diff
+005e6d50	100.0	55	0		already matched
+005e6d90	100.0	55	0		already matched
+005e6eb0	100.0	55	0		already matched
+005eff90	14.5	55	0		skipped: bit-match mask loop diff
+005f2e00	100.0	55	0		already matched
+0064f590	70.9	55	2	/O2 /Gy	skipped: edi/esi register role swap
+00660fd0	100.0	55	0		already matched
+00678430	100.0	55	0		already matched
+0067b100	100.0	55	0		already matched
+00689a20	10.9	55	0		skipped: Netlib moniker index diff
