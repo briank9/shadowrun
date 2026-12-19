@@ -1,0 +1,5 @@
+00666f80	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	matched FUN_00666f80 (48B): Base(vptr+byte) size 8 + pad08[0x3c]
+00767610	81.2	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	partial sr::srGameTypeCTF::vf51 (48B): exact size, mov [esp+4] scheduled before vtbl load
+0077d5d0	33.3	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	partial FUN_0077d5d0 (48B): original emits redundant m_54=0x80000000 before overwrite
+008835c0	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	matched CustomCachingShapePhantom::vf00 (48B): twin of 00617c50 class 0x2f
+00a3eeb0	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	matched Havok::Buffer_FreeTlsStride64 (48B): twin of 00505a60 sizeof(Elem)==64

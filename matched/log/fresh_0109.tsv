@@ -1,0 +1,5 @@
+00b4c670	78.7	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	partial hkBinaryPackfileWriter::vf03 (47B): reg swap eax/edx and push edi order
+00b65880	19.1	0.0	yes	/O2 /Gy /EHsc /MD	partial hkCharacterContext::ctor_dtor (47B): original spills b to esi, ours keeps in ecx
+004edc40	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	matched Container_InitCriticalSection (48B): Lock wrapper struct puts m_18 relative to &cs
+004f3be0	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	matched Class_InitCriticalSection (48B): Lock wrapper struct puts m_18 relative to &cs
+00645460	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	matched FUN_00645460 (48B): explicit vptr0/vptr1 Base0/Base1 ctors match exact store order

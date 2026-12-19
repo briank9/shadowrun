@@ -1,0 +1,22 @@
+// STATUS: pending
+// FUNCTION: 004f3be0
+struct CRITICAL_SECTION { int pad[6]; };
+extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CRITICAL_SECTION* cs);
+extern void* __cdecl allocState();
+struct Lock {
+    CRITICAL_SECTION cs;
+    int m_18;
+    Lock() {
+        InitializeCriticalSection(&cs);
+        m_18 = 0;
+    }
+};
+struct ClassObj {
+    int m_00;
+    void* m_04;
+    int m_08;
+    int m_0c;
+    Lock m_lock;
+    ClassObj();
+};
+ClassObj::ClassObj() : m_04(allocState()), m_08(0), m_0c(-1), m_lock() {}
