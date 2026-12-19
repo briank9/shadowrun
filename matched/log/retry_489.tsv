@@ -1,0 +1,1 @@
+00909bf0	66.6%	10	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 66.6%; /Ox 66.6%, RTM 66.3%, /O1 14.8%, /fp:fast 12.7%, 1310 compile fail (wchar_t)
