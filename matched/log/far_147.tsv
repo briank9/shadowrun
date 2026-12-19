@@ -1,0 +1,2 @@
+0055f3c0	53.7	1356	30	/O2 /Gy /EHsc /arch:SSE2 /MD	improved 33.7->53.7% (1356/1356B): while (--c >= 0) re-aligns second half
+0077b070	45.2	1639	8	/O2 /Gy /EHsc /arch:SSE2	stuck: TempString/non-inline dtor dropped score; /Ob1 unchanged

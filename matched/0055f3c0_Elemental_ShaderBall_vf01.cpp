@@ -1,4 +1,4 @@
-// STATUS: 33.7% (byte-wise near match) Array<Elem>::Resize copy loop forms src as data+iv+k (2 bytes shorter in ours) and ebx/ebp swap of offset vs elem ptr in the read loop; rest matches
+// STATUS: 53.7% 1356 of 1356 bytes, while (--c >= 0) re-aligns second half; ebx/ebp swap in read loop remains
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 struct Table;
@@ -80,7 +80,7 @@ template<class T> struct Array {
             T* nd = new (g_allocDesc) T[n];
             if (data) {
                 int c = n < capacity ? n : capacity;
-                while (c) { --c; nd[c] = data[c]; }
+                while (--c >= 0) nd[c] = data[c];
                 delete[] data;
             }
             data = nd;
@@ -101,7 +101,7 @@ template<class T> struct Array2 {
             T* nd = new (g_tls) T[n];
             if (data) {
                 int c = n < capacity ? n : capacity;
-                while (c) { --c; nd[c] = data[c]; }
+                while (--c >= 0) nd[c] = data[c];
                 delete[] data;
             }
             data = nd;
