@@ -1,0 +1,1 @@
+00708ad0	66.4%	10	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 66.4%; /Ox 66.4%, RTM 50.2%, /fp:fast 48.6%, 1310 7.3%, /O1 6.1%
