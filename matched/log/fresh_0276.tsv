@@ -1,0 +1,5 @@
+00a98ca0	38.2	0	1	/O2 /Gy /EHsc /arch:SSE2	partial: src passed in eax
+00aa6200	100.0	0	1	/O2 /Gy /EHsc /GS-	MATCH (/GS- + extern float global)
+00ab9120	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	MATCH
+00abf8c0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	MATCH
+00ac1b60	75.9	0	1	/O2 /Gy /EHsc /arch:SSE2	partial: exact 87B, prologue ordering
