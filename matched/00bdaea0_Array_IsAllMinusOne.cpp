@@ -1,16 +1,16 @@
-// FUNCTION: 00bdaea0
+// STATUS: MATCH (return int index i instead of bool under /O2 /Gy)
 // FLAGS: /O2 /Gy
-struct Arr {
-    int* m_data;
-    int m_04;
-    int m_max;
-    int FindFirstNotMinusOne();
+struct Array_IsAllMinusOne_A {
+  int* data_0;
+  char pad_4[4];
+  int count_8;
+  int IsAllMinusOne();
 };
-int Arr::FindFirstNotMinusOne() {
-    int i;
-    for (i = 0; i <= m_max; ++i) {
-        if (m_data[i] != -1)
-            return i;
-    }
-    return i;
+// FUNCTION: 00bdaea0
+int Array_IsAllMinusOne_A::IsAllMinusOne() {
+  int i = 0;
+  for (; i <= count_8; ++i) {
+    if (data_0[i] != -1) break;
+  }
+  return i;
 }
