@@ -1,0 +1,3 @@
+007fd4b0	62.4	0	1	default	unchanged; all flag variants 62.4%
+008c5570	67.4	0	1	default	unchanged; default/md=67.4%, fp=11.2%, o2=9.4%; bool/reorder variants 7.6%-39.7%
+0065ed60	24.2	0	1	default	improved from 18.2% (+6.0%) using standard va_start/va_end twice; exact 66/66 bytes
