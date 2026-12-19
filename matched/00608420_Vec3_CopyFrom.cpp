@@ -1,13 +1,11 @@
-// STATUS: MATCH (returns this)
-struct Vec3i {
-  int x, y, z;
-  Vec3i* CopyFrom(const Vec3i* p);
-};
-
 // FUNCTION: 00608420
-Vec3i* Vec3i::CopyFrom(const Vec3i* p) {
-  x = p->x;
-  y = p->y;
-  z = p->z;
-  return this;
+struct Vec3 {
+    int x, y, z;
+    Vec3& operator=(const Vec3& o);
+};
+Vec3& Vec3::operator=(const Vec3& o) {
+    x = o.x;
+    y = o.y;
+    z = o.z;
+    return *this;
 }

@@ -1,9 +1,8 @@
-// STATUS: MATCH
-void Vec3_Copy(float* a, const float* b);
-
 // FUNCTION: 00609fb0
-void Vec3_Copy(float* a, const float* b) {
-  a[0] = b[0];
-  a[1] = b[1];
-  a[2] = b[2];
+// FLAGS: /O2 /Gy /EHsc
+struct Vec3 { float x, y, z; };
+void __cdecl CopyVec3(Vec3* dst, const Vec3* src) {
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
 }

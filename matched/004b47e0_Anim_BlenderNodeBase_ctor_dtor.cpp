@@ -1,12 +1,9 @@
-// STATUS: MATCH
-void __stdcall SetFieldOff4(int);
-extern char BlenderNodeBase_vftable[];
-struct BlenderNodeBase {
-  BlenderNodeBase* ctor_dtor(int a);
-};
 // FUNCTION: 004b47e0
-BlenderNodeBase* BlenderNodeBase::ctor_dtor(int a) {
-  SetFieldOff4(a);
-  *(void**)this = BlenderNodeBase_vftable;
-  return this;
-}
+struct Base {
+    Base(void* a);
+    virtual void v0();
+};
+struct BlenderNodeBase : public Base {
+    BlenderNodeBase(void* a);
+};
+BlenderNodeBase::BlenderNodeBase(void* a) : Base(a) {}
