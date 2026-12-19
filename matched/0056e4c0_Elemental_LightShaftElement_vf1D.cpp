@@ -1,4 +1,5 @@
-// STATUS: 78.8% SSE2 operand order and register allocation in the inverse and matrix products, some local offsets
+// STATUS: 81.5% VOL_ on f.width/f.height fixes bounds load order; remaining diffs are Frustum stack offset (0x134 vs 0xa4) and SSE2 operand order.
+template<class T> __forceinline volatile T& VOL_(T& x) { return (volatile T&)x; }
 #include <math.h>
 
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, unsigned, const void*, unsigned);
@@ -168,7 +169,7 @@ void LightShaftElement::vf1D(Context* context, void* src, int flags) {
     inv.InverseOf(context->view);
     Projection* projection = context->projection;
     __declspec(align(16)) Frustum f;
-    f.width = projection->width; f.height = projection->height;
+    VOL_(f.width) = projection->width; VOL_(f.height) = projection->height;
     f.nearZ = projection->nearZ; f.farZ = projection->farZ;
     float r = l->distance / l->scale;
     float center = (float)((float)(l->extent / l->scale) * 0.5 + r) / l->scale;
