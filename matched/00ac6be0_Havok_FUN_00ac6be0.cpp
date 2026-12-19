@@ -1,0 +1,44 @@
+// STATUS: 42.6% 132/136B, rdtsc scheduled before label store and arg order
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+#include <intrin.h>
+#pragma intrinsic(__rdtsc)
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
+extern "C" unsigned long g_tls;
+struct ProfEntry {
+    const char* name;
+    volatile unsigned int time;
+    int pad8;
+};
+struct ProfStream {
+    int pad0;
+    ProfEntry* cur;
+    int pad8;
+    ProfEntry* end;
+    void log(const char* s) {
+        ProfEntry* p = cur;
+        if (p < end) {
+            p->name = s;
+            volatile unsigned int t = (unsigned int)__rdtsc();
+            p->time = t;
+            cur = p + 1;
+        }
+    }
+};
+struct Obj {
+    int m_0;
+    char pad4[0xc];
+    unsigned char m_10;
+    char pad11[0x1f];
+    int m_30;
+    char pad34[0x28];
+    char m_5c[1];
+};
+extern "C" void __cdecl fn_b18ab0(Obj* a, char* b, Obj* c);
+// FUNCTION: 00ac6be0
+void __cdecl hk_00ac6be0(Obj* o) {
+    ((ProfStream*)TlsGetValue(g_tls))->log("start_label");
+    o->m_30 = o->m_0 + 0x1b3c;
+    o->m_10 = 0;
+    fn_b18ab0(o, o->m_5c, o);
+    ((ProfStream*)TlsGetValue(g_tls))->log("end_label");
+}

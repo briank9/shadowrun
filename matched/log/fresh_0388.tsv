@@ -1,0 +1,3 @@
+0047cdd0	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2	MATCH: virtual ~Obj() dtor + unrolled 4 members + __stdcall free_node
+006fd330	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2	MATCH: separate bool flags[4] assigns + Elem** e = &m_items[i]
+00884930	47.8	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /GS-	partial 47.8%: same 136B, /GS- removes cookie; esi/edi swap & jb/jae remain
