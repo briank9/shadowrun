@@ -1,4 +1,4 @@
-// STATUS: 45.6% structure/calls/log channels right; r gets a register (orig: memory slot [esp+0x17]) and gu not in ebx; fail block returns const
+// STATUS: 46.8% hoisted bool r = false fixes sub esp 0x10->0x14 and matches prologue 000..180 byte-for-byte (2222B vs 2212B); gu not in ebx at 2cf
 extern "C" void* __cdecl __RTDynamicCast(void*, long, void*, void*, int);
 extern char Netlib_User_RTTI_Type_Descriptor[];
 extern char PCNetwork_GameUser_RTTI_Type_Descriptor[];
@@ -115,13 +115,12 @@ struct GameConn {
     bool TryAdd(Msg* msg);
 };
 
-// FUNCTION: 006851c0
+// FUNCTION: 0x006851c0
 bool GameConn::TryAdd(Msg* msg)
 {
-    bool r;
+    bool r = false;
     int type = msg->type;
     if (type == 0) {
-        r = false;
         Ident* user = &msg->user;
         if (IsLocal(user)) {
             GET_CH(ch, g_ch0, s_ch0)
