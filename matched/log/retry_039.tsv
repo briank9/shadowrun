@@ -1,0 +1,5 @@
+0098ba90	81.9	120	16	/O2 /Gy	COMPILER 1310, 105B exact, eax/ecx swap between zero and cb
+009926b0	56.2	60	3	/O2 /Gy	COMPILER 1310, volatile writePtr branch layout
+009b52c0	49.1	45	1	/O2 /Gy	COMPILER 1310, vtable store scheduling between zero blocks
+009bdcb0	39.3	45	2	/O2 /Gy	COMPILER 1310, stack zeroing imm vs xor reg
+009c0f60	0.0	30	1	/O2 /Gy	COMPILER 1310, dual loop induction variable (18.7% discarded)

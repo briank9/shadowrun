@@ -1,4 +1,4 @@
-// STATUS: 43%
+// STATUS: 43.0% cl 13.10 64-bit add/tail jump merge diff
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 extern "C" void _ReadWriteBarrier(void);

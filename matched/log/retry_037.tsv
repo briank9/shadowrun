@@ -1,0 +1,5 @@
+009dd200	43.0	45	1	/O2 /Gy	COMPILER 1310, 64-bit add/tail jump merge diff
+0099f210	43.6	45	1	/O2 /Gy	COMPILER 1310, vector size check/regalloc diff
+009a0340	0.0	30	0	/O2 /Gy	COMPILER 1310, find/sete/dec mask diff
+009cb670	45.5	45	1	/O2 /Gy	COMPILER 1310, AkKeyArray Exists block order
+009a1570	0.0	45	1	/O2 /Gy	COMPILER 1310, sret regalloc diff (15.7% discarded)
