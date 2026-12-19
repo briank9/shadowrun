@@ -1,0 +1,3 @@
+006146e0	SKIP	-	0	Havok::SkeletonGlue::vf01; deferred
+00a57410	PARTIAL	71.4%	3	hkTransformShape::vf03; align(16) + _ReadWriteBarrier + childBody order exact except m22 fld/fmul
+00a69710	PARTIAL	71.4%	3	hkConvexTransformShape::vf03; twin of 00a57410
