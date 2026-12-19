@@ -1,0 +1,6 @@
+addr	status	pct	attempts	note
+00b52980	MATCH	100.0%	3	hkLocalArray<char>::~hkLocalArray without /EHsc
+00b57b70	MATCH	100.0%	3	m_type(0) initialized in FilterBase ctor
+00b71ef0	MATCH	100.0%	5	hkArray<int> member dtor with (m_cap & 0x80000000)==0 and no /EHsc
+00551140	PARTIAL	38.3%	2	6-arg wrapper with counter update
+00759b30	MATCH	100.0%	1	Sister of 00528ee0 with RefBuf at +0xc

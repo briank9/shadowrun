@@ -1,0 +1,6 @@
+addr	status	pct	attempts	note
+00a55aa0	PARTIAL	35.0%	2	Bit-packed heightfield key step; instruction scheduling differs
+00a6a100	PARTIAL	29.9%	1	Refcounted MI ctor with vptr literals 0xfcda14/0xfcd9f4
+00a6bb60	MATCH	100.0%	1	5-vtbl MI ctor setting m_type = 3
+00a6bd60	PARTIAL	23.0%	1	Refcounted MI ctor with vptr literals
+00a85330	MATCH	100.0%	2	Single v0(1) call after if/else instead of duplicated
