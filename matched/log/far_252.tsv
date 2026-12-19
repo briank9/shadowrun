@@ -1,0 +1,3 @@
+00603e70	13.8	13.8	stuck	SHAPE	Skipped: esi/edi swap and id hoisting
+0042f980	12.3	12.3	stuck	SHAPE	Skipped: ebx/edi register swap (5B shift)
+004ffb60	56.1	91.1	improved	SHAPE	Changed float u = g_One; u -= t; to float u = 1.0f - t; (v2_1f_minus_t), exact 801B

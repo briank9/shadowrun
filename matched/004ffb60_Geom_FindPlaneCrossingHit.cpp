@@ -1,4 +1,4 @@
-// STATUS: 56.1% (all but ~10 instructions match; score low from a 3-byte shift) g_One load is movss+cvtps2pd instead of cvtss2sd [mem], and p.z products pick u/t as destination registers
+// STATUS: 91.1% (exact 801 bytes) Changed u = g_One; u -= t; to u = 1.0f - t; remaining ~15 insn SSE2 scheduling/const diffs around g_One vs __real@3ff0.
 // Table::FindPlaneCrossingHit(a, b): for each slot whose plane the segment a-b crosses, compute the crossing
 // point; if it lies inside the slot's tetra, resolve the owning player and return the object handled by the
 // owner's table at (player id ^ mask).
@@ -66,8 +66,7 @@ void* Table::FindPlaneCrossingHit(const Vec3& a, const Vec3& b) {
     float db = Dist(arr[i].plane, bx, by, bz);
     if ((da <= 0.0f && db > 0.0f) || (db <= 0.0f && da > 0.0f)) {
       float t = Absf(da) / Absf(da - db);
-      float u = g_One;
-      u -= t;
+      float u = 1.0f - t;
       Vec3 p;
       p.x = bx * t + ax * u;
       p.y = by * t + ay * u;
