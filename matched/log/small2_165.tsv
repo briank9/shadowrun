@@ -1,0 +1,20 @@
+00b79b38	100.0	45	0		already matched
+00b7f8bb	100.0	45	0		already matched
+00b813a5	100.0	45	0		already matched
+00b81416	100.0	45	0		already matched
+00b8de93	100.0	45	0		already matched
+00b8f5ea	100.0	45	0		already matched
+00b975f4	100.0	45	1	/O1 /Gy	matched with early return *out = 0
+00b9e87a	100.0	45	0		already matched
+00ba334c	100.0	45	0		already matched
+00ba73c9	100.0	45	0		already matched
+00bb4446	100.0	45	0		already matched
+00bb4473	100.0	45	1	/O1 /Oy- /Gy	matched with Vec4 value params returning Vec4*
+00bb4ae6	100.0	45	0		already matched
+00bbb610	100.0	45	0		already matched
+00bc11d0	100.0	45	0		already matched
+0041c3f0	100.0	46	0		already matched
+0041f880	100.0	46	0		already matched
+004227b0	100.0	46	0		already matched
+00422c00	100.0	46	0		already matched
+0042eba0	100.0	46	0		already matched

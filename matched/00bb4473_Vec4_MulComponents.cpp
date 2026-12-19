@@ -1,11 +1,10 @@
-// STATUS: 82.2% x87 operand order: the original loads b first (fld [ebp+0x1c]) then fmul a; ours loads a first for every operand order tried
-// FLAGS: /O1 /Gy
-// Vec4_MulComponents: component-wise b * a of two Vec4 passed by value (x87), result stored through the pointer.
+// FLAGS: /O1 /Oy- /Gy
 // FUNCTION: 00bb4473
-void __stdcall Vec4_MulComponents(float* out, float a0, float a1, float a2, float a3,
-                                  float b0, float b1, float b2, float b3) {
-  out[0] = b0 * a0;
-  out[1] = b1 * a1;
-  out[2] = b2 * a2;
-  out[3] = b3 * a3;
+struct Vec4 { float x, y, z, w; };
+Vec4* __stdcall Vec4_MulComponents(Vec4* out, Vec4 a, Vec4 b) {
+    out->x = a.x * b.x;
+    out->y = a.y * b.y;
+    out->z = a.z * b.z;
+    out->w = a.w * b.w;
+    return out;
 }
