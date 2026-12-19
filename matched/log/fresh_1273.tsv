@@ -1,0 +1,3 @@
+00737b80	100.0	78	3	default	MATCH: bool flag param with if (!flag) value = 0;
+00489080	29.4	107	5	default	unchanged; 5 variants tested, slot vs this spill unchanged
+00b9c2b2	100.0	34	13	/O1 /Gy	MATCH: int __stdcall returning (r->f & 1) == 1

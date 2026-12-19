@@ -1,4 +1,5 @@
-// STATUS: 73.1% block layout: original puts mov eax,1 before the shared xor-eax zero exit, ours orders the blocks the other way
+// STATUS: MATCH (combined guard returning 1 before shared return 0)
+
 struct LspUploadManager {
     virtual void s0();
     virtual void s1();
@@ -14,19 +15,7 @@ struct LspUploadManager {
 
 // FUNCTION: 00985a50
 int LspUploadManager::vf0D() {
-    if (af == 0) {
-        goto zero;
-    }
-    if (b5 != false) {
+    if (af != 0 && (b5 || (s3() != 0 && b0 == 0)))
         return 1;
-    }
-    if (s3() == 0) {
-        goto zero;
-    }
-    if (b0 != 0) {
-        goto zero;
-    }
-    return 1;
-zero:
     return 0;
 }
