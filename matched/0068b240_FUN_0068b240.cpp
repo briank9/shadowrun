@@ -1,19 +1,23 @@
-// STATUS: 10.0% guessed refresh; the original calls 0x688f80 with 6 args and a pushed flag; not matched
+// STATUS: MATCH (3 separate Flag locals f1,f2,f3; f1.b=0)
+// FLAGS: /O2 /Gy
+// FUNCTION: 0068b240
+// NAME: FUN_0068b240
+
+struct Flag { unsigned char b; };
+extern "C" int __cdecl Q4_Make(int a, int b, int c, Flag f1, Flag f2, Flag f3); // 0x00688f80
+
 struct Q4 {
     char pad0[0xf8c];
     int f8c;
     int f90;
-    void Refresh(int a);
+    void Refresh();
 };
-int __stdcall Q4_Make(int a, int b, int c, int d, int e, int f);
 
-// FUNCTION: 0068b240
-void Q4::Refresh(int a)
-{
+void Q4::Refresh() {
     int cur = f90;
     if (f8c != cur) {
-        unsigned char z = 0;
-        int r = Q4_Make(cur, cur, f8c, z, a, a);
-        f90 = r;
+        Flag f1, f2, f3;
+        f1.b = 0;
+        f90 = Q4_Make(cur, cur, f8c, f1, f2, f3);
     }
 }
