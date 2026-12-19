@@ -1,0 +1,4 @@
+address	name	size	status	pct	file
+009a8250	Wwise_FUN_009a8250	124	MATCH	100.0	matched/009a8250_Wwise_FUN_009a8250.cpp
+009e3270	Wwise::Math_AverageFloatQuads	128	DIFF	10.9	matched/009e3270_Wwise__Math_AverageFloatQuads.cpp
+009c0d80	Wwise::Registry_CreateEntry	130	DIFF	26.9	matched/009c0d80_Wwise__Registry_CreateEntry.cpp

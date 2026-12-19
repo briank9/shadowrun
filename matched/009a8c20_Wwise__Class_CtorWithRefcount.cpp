@@ -1,0 +1,63 @@
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+// FUNCTION: 009a8c20
+// NAME: Wwise::Class_CtorWithRefcount
+
+struct RefObj {
+    void AddRef();
+};
+
+struct Base {
+    virtual void vf00();
+    char pad[0x30];
+    Base(int p1, int p2);
+};
+
+struct Derived : public Base {
+    int m_34;           // +0x34
+    int m_38;           // +0x38
+    unsigned char m_b0 : 1;
+    unsigned char m_b1 : 1;
+    unsigned char m_b2 : 6;
+    unsigned char p3d[3];
+    int m_40;           // +0x40
+    int m_44;           // +0x44
+    RefObj* m_48;       // +0x48
+    int m_4c;           // +0x4c
+    char m_pad50[0x40];
+    int m_90;           // +0x90
+    int m_94;           // +0x94
+    int m_98;           // +0x98
+    int m_9c;           // +0x9c
+    unsigned char m_a0; // +0xa0
+    unsigned char m_a1; // +0xa1
+    unsigned char pa2[2];
+    int m_a4;           // +0xa4
+    int m_a8;           // +0xa8
+
+    Derived(int p1, int p2, RefObj** p3);
+};
+
+Derived::Derived(int p1, int p2, RefObj** p3)
+    : Base(p1, p2)
+    , m_34(0)
+    , m_38(0)
+    , m_b0(0)
+    , m_b1(0)
+{
+    m_48 = *p3;
+    if (m_48) {
+        m_48->AddRef();
+    }
+    m_90 = 0;
+    m_94 = 0;
+    m_98 = 0;
+    m_9c = 0;
+    m_a1 = 0;
+    m_a4 = 0;
+    m_a8 = 0;
+    m_4c = 0;
+    m_40 = 0;
+    m_a0 = 1;
+    m_44 = -1;
+}
