@@ -1,0 +1,5 @@
+00a4ee30	100.0	5	1	default	MATCH: m_14 = m_0c; return 0; ret 4 (11/11B)
+00a538d0	100.0	5	1	default	MATCH: return (m_17 + 1) * 3; (11/11B)
+00a6a8f0	100.0	5	1	default	MATCH: multiple-inheritance Base1* return this (11/11B)
+00a71810	100.0	5	1	default	MATCH: multiple-inheritance Base1* return this (11/11B)
+00acb060	81.8	25	6	default	PARTIAL: edx vs eax on embedded member vcall jmp (11/11B)

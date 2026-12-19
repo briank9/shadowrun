@@ -1,0 +1,5 @@
+00b4bd60	100.0	5	1	default	MATCH: tail-call m_child->v4() (10/10B)
+00b563d0	100.0	5	1	default	MATCH: *out = 1; ret 0x18 (10/10B)
+00b563e0	100.0	5	1	default	MATCH: *out = 1; ret 0x14 (10/10B)
+00b563f0	100.0	5	1	default	MATCH: *out = 1; ret 0x0c (10/10B)
+00b57c50	100.0	5	1	default	MATCH: *out = 1; ret 0x18 (10/10B)
