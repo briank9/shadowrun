@@ -1,0 +1,3 @@
+00664e20	50.3	50.3	stuck	shape	scheduling diff, not explored further
+00636b90	47.9	47.9	stuck	shape	SHAPE -4 bytes, not explored further
+00604010	81.8	81.8	stuck	codegen	4 variants (cache end, Append helper, non-const iter, default flags) <= 81.8%

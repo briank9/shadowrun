@@ -1,4 +1,4 @@
-// STATUS: 46.4% only diff: original loads the capacity global into eax before 'cmp eax,ebx' (ours cmp [mem],ebx), rest identical shifted by 1 byte
+// STATUS: MATCH
 // Globals 0x1279ad0..0x1279ae4: map* (VS2005 std::map, node 0x22 bytes), count, x, buf, cap.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
@@ -43,7 +43,7 @@ struct Arr {
   int size; int x; void* buf; int cap;
   void Clear() {
     if (size > 0) size = 0;
-    if (cap > 0) { Mem_FreeOrRelease(buf, DAT_011e86d8); buf = 0; cap = 0; }
+    int c = cap; if (c != 0) { if (c > 0) { Mem_FreeOrRelease(buf, DAT_011e86d8); buf = 0; cap = 0; } }
     x = 0;
   }
 };
