@@ -1,0 +1,2 @@
+00477df0	30.4	80	15	default	28.2%->30.4% (372/370B): dropped // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD override to defaults; direct left dropped to 12.7%
+0065bca0	76.0	20	2	default	RTM regressed 76.0%->48.2%; unchanged
