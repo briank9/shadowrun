@@ -1,0 +1,2 @@
+0066a0a0	24.8	1	1	/O2 /Gy /EHsc /fp:fast	381/385B; +4.8% from 20.0% via /O2 /Gy /EHsc /fp:fast (vs SSE2 21.6%, do-while 5.2%-8.6%)
+00ba61ea	33.3	1	1	/O1 /Oy- /Gy	tested dropping FLAGS/o2/ob1/md (10.7%), /O1 /Gy (33.3%)

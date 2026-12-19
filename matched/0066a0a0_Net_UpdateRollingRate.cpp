@@ -1,4 +1,5 @@
-// STATUS: 20.0% structure/tail match; original spills cutoff (s+iv) to [esp+0x10] and reloads it for the loop-entry test, ours recomputes add ebx,ecx (2-insn shift)
+// STATUS: 24.8% added // FLAGS: /O2 /Gy /EHsc /fp:fast (+4.8% over 20.0%); original spills cutoff (s+iv) to [esp+0x10]
+// FLAGS: /O2 /Gy /EHsc /fp:fast
 struct Time { unsigned lo; int hi; Time() {} Time(const Time& o) : lo(o.lo), hi(o.hi) {} Time& operator=(const Time& o) { lo = o.lo; hi = o.hi; return *this; }
     void Add(unsigned x) { *(unsigned __int64*)this += x; hi = 0; } };
 Time w_timeGetTime();                   // 0x6325a0
