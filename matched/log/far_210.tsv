@@ -1,0 +1,2 @@
+00980ca0	60.6	5	6	default	DEAD END: extra xor esi,esi unchanged across RTM, swap_ab, ne_ret0 (59.8%); direct u64 cast dropped to 24.8%
+005fe550	30.0	2	1	default	RTM unchanged (30.0%)

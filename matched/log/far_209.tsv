@@ -1,0 +1,2 @@
+0072cde0	36.9	8	10	default	DEAD END: g_193f65c edx/eax swap unchanged across gs_after (36.5%), direct_gs (36.2%), gc_local (36.7%), svc_local, vmethod, qpc/tgt swap, RTM
+0077a8e0	57.1	2	1	default	RTM unchanged (57.1%)
