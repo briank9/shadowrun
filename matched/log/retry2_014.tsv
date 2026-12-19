@@ -1,0 +1,3 @@
+009b8d40	100.0	140	3	/O2 /Gy	COMPILER 1310, Map::Exists break-then-check loop
+009a5690	17.0	145	1	/O2 /Gy	COMPILER 1310, new partial
+009e3640	4.1	145	1	/O2 /Gy /arch:SSE2	COMPILER 1310, new partial
