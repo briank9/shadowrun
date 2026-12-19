@@ -1,0 +1,3 @@
+00515360	51.7	51.7	stuck	CODEGEN	5 valid ref_20c Resolve variants tested (g3_1375) <= 51.7%; local h dropped to 39.2%
+00771390	37.7	37.7	stuck	SHAPE	Skipped: SweepPair movss vs fld and g_game load ordering
+005f9470	64.7	64.7	stuck	SHAPE	Skipped: xmm register allocation in x-component sub/convert
