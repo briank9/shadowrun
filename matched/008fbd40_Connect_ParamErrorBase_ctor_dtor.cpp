@@ -1,4 +1,4 @@
-// STATUS: 45.0% Bot factory 585/584, compiler elides the 8-byte ID stack copy and materializes the log level test before the branch
+// STATUS: 68.7% Hoisted int min = config->level; before flag checks in Enabled() (up from 45.0%); remaining diffs are 8B Id copy elision and setge vs jl.
 void* operator new(unsigned int size, int align);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern void* g_heap;
@@ -29,8 +29,8 @@ struct LogChannel {
     int level, flags;
     LogChannel(int on, const char* name);
     int Enabled() {
-        if (!(config->a || config->b || config->c)) return false;
         int min = config->level;
+        if (!(config->a || config->b || config->c)) return false;
         return level >= min;
     }
 };
