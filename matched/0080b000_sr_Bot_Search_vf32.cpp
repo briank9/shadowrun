@@ -1,4 +1,5 @@
-// STATUS: 58.8% structure/EH/frame/slots match; diffs: Start arg1 reload order (orig pushes R* then reloads [esp+0x2c]), branch-2 &f1d8->f94 computed twice in orig (CSE in ours), vptr/f1d8 load order and eax/ecx/edx naming
+// STATUS: 91.9% improved from 58.8% (725/725 B): J_(&o->f94) branch 1 + Obj94* o with &J_(o)->f94 branch 2; left: branch-1 f1d8 spill vs o+0x94 reload order and branch-2 eax/edx/ecx naming
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // sr::Bot_Search::vf32
 #define V1(n) virtual void v##n();
 #define V10(n) V1(n##0) V1(n##1) V1(n##2) V1(n##3) V1(n##4) V1(n##5) V1(n##6) V1(n##7) V1(n##8) V1(n##9)
@@ -124,13 +125,14 @@ bool Bot_Search::vf32()
           Elem* el = data->Get(Rand_NextWord() % n);
           Obj94* o = a->f1d8;
           R out;
-          a->GetMove()->Start(&o->f94, &el->f14, 0xc, a->MakeR(&out, &tmp, g_f0df2c, 0, 0, 0));
+          a->GetMove()->Start(J_(&o->f94), &el->f14, 0xc, a->MakeR(&out, &tmp, g_f0df2c, 0, 0, 0));
           f50 = false;
         } else if (data->f1a0 == 2) {
           Tmp tmp;
           a->Fill(&tmp);
           R out;
-          a->GetMove()->Start(&a->f1d8->f94, &a->f1d8->f94, 7, a->MakeR(&out, &tmp, g_f2a96c, 0, 0, 0));
+          Obj94* o = a->f1d8;
+          a->GetMove()->Start(&J_(o)->f94, &o->f94, 7, a->MakeR(&out, &tmp, g_f2a96c, 0, 0, 0));
           f50 = false;
           Y* y = a->V19c()->Find();
           if (y)
