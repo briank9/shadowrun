@@ -1,0 +1,5 @@
+00b81d01	MATCH	100.0	00b81d01_Com_CreateInstanceOut.cpp	NOFILE	/O1 COM helper
+00bc0ee0	MATCH	100.0	00bc0ee0_Obj_CreateDefaultDescriptor.cpp	NOFILE	default descriptor init
+00839b50	MATCH	100.0	00839b50_sr_State_MoveToFire_dtor.cpp	NOFILE	Vec member dtor + virtual Base
+008c9230	MATCH	100.0	008c9230_Global_ReleaseObjects_008c9230.cpp	NOFILE	global pair delete+null
+00a4be30	MATCH	100.0	00a4be30_hkDefaultError_ctor.cpp	NOFILE	hkReferencedObject + hkArray member ctor
