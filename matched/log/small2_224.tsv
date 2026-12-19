@@ -1,0 +1,2 @@
+00751ff0	75.0	60	1	/O2 /Gy	original emits sete cl after cmp byte ptr 0x178
+00782f40	70.3	60	6	/O2 /Gy	a load hoisted before c==-1 test in original

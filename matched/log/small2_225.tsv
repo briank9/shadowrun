@@ -1,0 +1,3 @@
+008cf580	43.3	60	3	/O2 /arch:SSE2 /Gy	shift/mask folds to and 0x6000 instead of shr 13 and 3
+008cf5c0	43.3	60	1	/O2 /arch:SSE2 /Gy	sister of 008cf580; shift/mask folds to and 0x6000
+00919bd0	100.0	60	15	/O2 /Gy	matched with valid bool + indirect *it._Ptr->value->ptr and 0x138 offset
