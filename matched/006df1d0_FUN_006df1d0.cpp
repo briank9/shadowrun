@@ -1,9 +1,12 @@
-// STATUS: 20.7% sister copy at 008d8570, not exact
+// STATUS: MATCH (100.0% byte-identical, 67 bytes)
+// FUNCTION: 0x006df1d0
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 inline void* operator new(unsigned, void* p) { return p; }
 void* Alloc(unsigned sz, int tag);
 extern int g_arg;
-struct Base { char pad_4[0x16c]; Base(int x); virtual ~Base(); };
+struct Base { char pad_4[0x44]; Base(int x); virtual ~Base(); };
 struct P { void* d; int c; P() : d(0), c(0) {} };
-struct D : Base { P a, b; D() : Base(g_arg) {} };
+struct Mid : Base { P a, b; Mid() : Base(g_arg) {} };
+struct D : Mid { D() {} };
 // FUNCTION: 006df1d0 ?Create@@YAPAUBase@@H@Z
 Base* Create(int tag) { void* p = Alloc(sizeof(D), tag); return p ? new (p) D : 0; }

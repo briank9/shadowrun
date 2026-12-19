@@ -1,0 +1,4 @@
+005ad640	48.3	29	29	/O2 /Gy /EHsc /arch:SSE2	already 48.3% on main; tried pair/vec2/dbl/ll/ref (max 20.7%)
+005b0c50	48.3	29	29	/O2 /Gy /EHsc /arch:SSE2	already 48.3% on main (twin of 005ad640)
+0085da70	72.4	29	29	/O2 /Gy /EHsc /arch:SSE2	48.3% -> 72.4%: non-polymorphic SubBase sets a/flag before Sub85 vptr
+00b7563a	48.3	89	89	/O1 /Gy	already 48.3% on main; tried /O1 /Gy, /O1 /Gy /EHsc, /O1 /Gy /GS-
