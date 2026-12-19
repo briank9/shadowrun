@@ -1,0 +1,3 @@
+00aa6b30	98.6	10	1	/O2 /Gy /arch:SSE2	existing 98.6% exact 569B; edi reload placement differs by 1 insn
+00bda0e0	98.6	10	1	/O2 /Gy /arch:SSE2	existing 98.6% exact 900B; stack slot numbering differs
+00b0c840	98.6	10	1	/O2 /Gy	existing 98.6% exact 1118B; 3 x87 fmul operand swaps
