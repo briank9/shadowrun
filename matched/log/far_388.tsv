@@ -1,0 +1,3 @@
+006fb7e0	14.1	30	2	default	RTM 14.1%, idx 0.0%, idx_fields 0.6%, /O1 8.0%, /Oy- 5.3%, assign_rec 1.1%
+00489080	29.4	60	3	default	RTM 29.4%, vol_this 8.5%, vol_slotptr 11.8%, vol_pstate 29.4%, for_loop 29.4%, w1..w7 7.8..29.4%
+008c6400	56.1	30	2	default	RTM 56.1%, ternary 23.4%, vol_o 48.9%, resolve_inline 25.7%
