@@ -1,0 +1,5 @@
+00abf290	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	matched hkBreakableConstraintData::vf0A (37B)
+00b49c80	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	matched hkPackfileReader::vf04 (37B): inline v3(a, g_mgr->v2())
+00b56300	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	matched hkEntityListener::vf03 (37B): both v2(a) and v1(a) inside if (a->m_08)
+00b58d10	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	matched hkPhantomListener::vf03 (37B): both v2(a) and v1(a) inside if (a->m_08)
+00b777a4	100.0	0.0	yes	/O1 /Gy /EHsc /Oy- /MD	matched Prop_ForwardAfterLookupB (37B): /O1 emits direct memory pushes

@@ -1,0 +1,5 @@
+00544930	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	matched Obj_UpdateIfFlagsIdleA (38B): __declspec(align(16)) local forces 16-byte stack align prologue
+00544960	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	matched Obj_UpdateIfFlagsIdleB (38B): __declspec(align(16)) local forces 16-byte stack align prologue
+0058b880	0.0	0.0	no		existing partial 0058b880_FUN_0058b880.cpp left untouched (dead push ecx slot)
+00612670	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	matched Havok::SkeletonGlue::vf28 (38B)
+0062dfe0	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	matched Havok::hk_0062dfe0 (38B)
