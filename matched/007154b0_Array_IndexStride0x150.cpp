@@ -1,15 +1,18 @@
-// STATUS: 10.3% original loads p3 into edx before saving esi/edi; the Init(p1,p2,p3,this,p3,flag) shape is not reproduced
-void Array_InitMonikers(int a0, int a1, int a2, void* a3, int a4, int a5);
+// FUNCTION: 007154b0
+// STATUS: MATCH
 
-struct Arr {
-    int IndexStride(int p1, int p2, int p3);
+#include <vector>
+
+struct Elem150 {
+    virtual void v0();
+    char pad[0x14c];
+    Elem150(const Elem150& o);
 };
 
-// FUNCTION: 007154b0
-int Arr::IndexStride(int p1, int p2, int p3) {
-    union { char c; int i; } u;
-    u.c = 0;
-    int k = p3;
-    Array_InitMonikers(p1, p2, k, this, p3, u.i);
-    return p2 * 0x150 + p1;
+struct MyVec150 : std::vector<Elem150> {
+    Elem150* TestUfill(Elem150* p, unsigned n, const Elem150& v);
+};
+
+Elem150* MyVec150::TestUfill(Elem150* p, unsigned n, const Elem150& v) {
+    return _Ufill(p, n, v);
 }

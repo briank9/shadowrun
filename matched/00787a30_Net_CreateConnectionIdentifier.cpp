@@ -1,9 +1,23 @@
-// STATUS: 1.7% unresolved: vtable slot 2 call with 3 args, then ecx=[esp+0x18] reads past the ret 8 args (stack shape not understood)
-struct Vt3 { virtual void s0(); virtual void s1(); virtual int s2(int a, int b, int c); };
-struct Obj { Vt3* vt; char pad_4[0xec - 4]; int ident[1]; };
-
 // FUNCTION: 00787a30
-void __stdcall Net_CreateConnectionIdentifier(int p1, Obj* p2) {
-    int r = p2->vt->s2(0, 0, 0);
-    (void)r; (void)p1;
+// STATUS: MATCH
+
+struct Param2 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual int vf2();
+    char pad_4[0xe8];
+    int f_ec;
+    int f_f0;
+    int f_f4;
+    char pad_f8[0xb4];
+    int f_1ac;
+};
+
+struct ThisObj {
+    void Helper(int p1, int* a2, int a3, int* a4, int* a5, int a6);
+    void CreateConnectionIdentifier(int p1, Param2* p2);
+};
+
+void ThisObj::CreateConnectionIdentifier(int p1, Param2* p2) {
+    Helper(p1, &p2->f_ec, p2->vf2(), &p2->f_f4, &p2->f_1ac, 0);
 }
