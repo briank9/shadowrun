@@ -1,0 +1,16 @@
+00752880	100.0	25	0	-	already matched
+00760360	100.0	25	0	-	already matched
+0076a2c0	100.0	25	0	-	already matched
+0077ba00	100.0	25	3	-	switch with hoisted int r = 0
+0077bc70	100.0	25	0	-	already matched
+007a5fc0	100.0	25	0	-	already matched
+007a5fe0	100.0	25	0	-	already matched
+007ab400	100.0	25	0	-	already matched
+00863390	100.0	25	0	-	already matched
+008bc590	40.0	25	2	-	skipped (16-byte frame before ret 4)
+008c5330	100.0	25	0	-	already matched
+00985de0	100.0	25	0	-	already matched
+00b77c8c	100.0	25	0	-	already matched
+00b80cf3	100.0	25	0	-	already matched
+00b80d0c	100.0	25	0	-	already matched
+00b80d8a	100.0	25	0	-	already matched
