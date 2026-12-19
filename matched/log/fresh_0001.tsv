@@ -1,0 +1,5 @@
+00610040	0.0	5	0	/O2 /Gy	bogus 2-byte truncated entry (push -1)
+00a4c110	100.0	5	1	/O2 /Gy	SP1 MATCH on try 1 (m_section--)
+00a56910	100.0	5	1	/O2 /Gy	SP1 MATCH on try 1 (return m_childShape, 2 int args)
+00aa3e30	100.0	5	1	/O2 /Gy	SP1 MATCH on try 1 (return 0 unsigned short, 6 int args)
+00aab160	100.0	5	1	/O2 /Gy	SP1 MATCH on try 1 (return &m_mgr, 3 int args)
