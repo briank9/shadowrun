@@ -1,15 +1,26 @@
-// STATUS: 7.7% original keeps dst in eax from the start (mov eax,[esp+0xc] before push esi); ours biases eax by +0x4c in every source shape tried
+// STATUS: MATCH (return dst + multiple-inheritance Base2 upcast)
+struct Base1 {
+    int f0;
+    unsigned char f4;
+    char pad[0x43];
+};
+struct Base2 {
+    int a;
+    int b;
+};
+struct Rec58 : Base1, Base2 {
+    int f50;
+    int f54;
+};
+
 // FUNCTION: 00689020
-void __cdecl Vec_CopyRecords58Bytes(unsigned first, unsigned last, unsigned dst) {
-  if (first != last) {
-    do {
-      unsigned p = first != 0 ? first + 0x48 : 0;
-      *(unsigned*)(dst + 0x48) = *(unsigned*)p;
-      *(unsigned*)(dst + 0x4c) = *(unsigned*)(p + 4);
-      *(char*)(dst + 4) = 0;
-      *(unsigned*)(dst + 0x50) = *(unsigned*)(first + 0x50);
-      first = first + 0x58;
-      dst = dst + 0x58;
-    } while (first != last);
-  }
+Rec58* Vec_CopyRecords58Bytes(Rec58* first, Rec58* last, Rec58* dst) {
+    for (; first != last; ++first, ++dst) {
+        const Base2* b = first;
+        dst->a = b->a;
+        dst->b = b->b;
+        dst->f4 = 0;
+        dst->f50 = first->f50;
+    }
+    return dst;
 }
