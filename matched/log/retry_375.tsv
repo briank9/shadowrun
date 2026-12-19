@@ -1,0 +1,3 @@
+0098d240	100.0	152	1	/O2 /Gy (1310)	MATCH (COMPILER 1310, r=0 before switch(n) with break)
+005d1aa0	36.6	41	3	/O2 /Gy /EHsc /arch:SSE2	plateaued; cmp [ecx+0x1a0],0 vs mov eax/test eax (40B vs 41B)
+0048b410	100.0	44	0	-	already matched

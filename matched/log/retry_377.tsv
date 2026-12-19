@@ -1,0 +1,4 @@
+009de2d0	34.4	93	0	-	missing from matched/ on disk; skipped
+009929c0	34.0	104	0	-	missing from matched/ on disk; skipped
+00995460	33.3	48	0	-	missing from matched/ on disk; skipped
+006a1200	49.1	57	3	/O1 /Gy	improved 32.8% -> 49.1% (55B vs 57B); hoisted ListB* q matched prologue exactly
