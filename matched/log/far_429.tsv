@@ -1,0 +1,3 @@
+00409df0	47.1	47.1	stuck	shape	SHAPE -2 bytes, not explored further
+004d32b0	79.2	79.2	stuck	shape	4 variants (drop volatile quit 72.1%, drop volatile flag29 62.8%, both 62.8%, while !quit 79.2%) <= 79.2%
+007acf70	64.7	64.7	stuck	codegen	4 variants (no handle local, obj first, obj != 0, no ab locals) <= 64.7%
