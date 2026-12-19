@@ -1,0 +1,5 @@
+00a4f010	61.1	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	partial hkBaseObject::ctor_dtor (54B): original caches m_08 in edi across TlsGetValue
+00a518f0	64.8	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	partial hkBsdSocket::ctor_dtor (54B): original emits indirect call dword ptr [0xfcb02c] for v3
+00a52700	100.0	0.0	yes	/O2 /Gy /EHsc /MD	matched hkCapsuleShape::vf09 (54B): x87 fld/fstp copy without /arch:SSE2
+00a68bd0	92.6	0.0	yes	/O2 /Gy /EHsc /MD	partial hkConvexTranslateShape::vf0B (54B): single x87 operand order swap on out[0]
+00ab3da0	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	matched hkRigidBody::vf00 (54B): twin of 00617c50 class 0x2b

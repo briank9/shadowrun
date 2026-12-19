@@ -1,0 +1,5 @@
+004b2600	96.4	0.0	yes	/O2 /Gy /EHsc /MD	partial Math_LerpWithFactor (55B): single stack slot [esp+0xc] vs [esp+0x8]
+005449d0	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	matched Obj_ClearModeBitsIfIdle (55B): __declspec(align(16)) local forces 16-byte stack align prologue
+00544a10	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	matched Obj_ClearPendingFlags (55B): __declspec(align(16)) local forces 16-byte stack align prologue
+005851d0	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	matched Havok::BaseGroupRayCaster::vf00 (55B): Buf member dtor + __stdcall myFree
+0058d700	100.0	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	matched gaia::CSoundArea::ctor_dtor (55B): Buf member dtor + __stdcall myFree
