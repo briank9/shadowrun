@@ -1,0 +1,5 @@
+0060e050	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	MATCH
+006151f0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	MATCH
+00628c00	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	MATCH
+007d81a0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	MATCH (4-byte Slot struct)
+007d82c0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	MATCH (4-byte Slot struct)
