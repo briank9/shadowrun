@@ -1,0 +1,2 @@
+0083fe40	61.2	61.2	stuck	CODEGEN	5 variants tested (g3_1359) <= 61.2%; hoisting ctl dropped to 12.3%, manual p dropped to 42.2%
+00754680	71.0	71.0	stuck	CODEGEN	Skipped: EBX/EDI swapped and middle string temp stack slot +3B

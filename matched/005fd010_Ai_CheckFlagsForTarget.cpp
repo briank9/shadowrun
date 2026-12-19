@@ -1,4 +1,4 @@
-// STATUS: 24.2% structure identical; slot word e / id v get edi/eax swapped (3x cmp di vs cmp ax = 3-byte shift)
+// STATUS: 73.9% Declared v = slots[slot] & 0xfff before e = slots[slot] (up from 24.2%); remaining diff is ebx/edx register assignment on id and slot word.
 struct Flags { unsigned b0 : 1; unsigned b1 : 1; unsigned b2 : 1; unsigned b3 : 1; };
 struct Slot { unsigned short id : 12; unsigned short r12 : 2; unsigned short b14 : 1; unsigned short b15 : 1; };
 struct Settings { char pad_0[0x16]; char flag16; };
@@ -27,8 +27,8 @@ bool AiMask::Check(int slot, unsigned id, unsigned* f) {
     if (!(m4 & (1 << slot))) return false;
     return (unsigned short)(slots[slot] & 0xfff) < 0xfef || (unsigned short)(slots[slot] & 0xfff) == 0xff1 || (unsigned short)(slots[slot] & 0xfff) == 0xffe;
   }
+  unsigned short v = slots[slot] & 0xfff;
   unsigned short e = slots[slot];
-  unsigned short v = e & 0xfff;
   if (v == 0xffe || id == 0xffe || v == 0xff1 || id == 0xff1)
     return (m4 & (1 << slot)) != 0;
   if ((((unsigned char)(*f >> 1) & 1) && ((unsigned char)~(unsigned char)(e >> 15) & 1)) || (((unsigned char)(*f >> 2) & 1) && ((unsigned char)~(unsigned char)(e >> 14) & 1)))
