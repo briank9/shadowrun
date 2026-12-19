@@ -1,0 +1,3 @@
+00617240	24.0	15	yes	/O2 /Gy /EHsc /arch:SSE2	partial; ctor EH frame/member init scheduling differs
+00a62ce0	100.0	40	yes	/O2 /Gy /GS-	MATCH 333/333B; monitorBegin + _ReadWriteBarrier + hkBool& hit hoisted outside if
+00a62000	6.0	15	yes	/O2 /Gy	partial; custom/LTCG calling convention (inputs in ecx, eax, esi)
