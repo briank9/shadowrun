@@ -1,0 +1,5 @@
+00be1510	100.0	5	1	default	MATCH: return &c->elems[i]; stride 144 (19/19B)
+00a50f70	90.0	20	5	default	PARTIAL: ecx vs edx before helper call (20/20B)
+00a51ca0	100.0	10	2	/O2 /Gy /EHsc /MD	MATCH: x87 fldz zero vec4 (20/20B)
+00a51cc0	100.0	10	2	/O2 /Gy /EHsc /MD	MATCH: x87 fldz zero vec4 (20/20B)
+00a6c180	100.0	10	2	/O2 /Gy /EHsc /MD	MATCH: x87 fldz zero vec4 (20/20B)
