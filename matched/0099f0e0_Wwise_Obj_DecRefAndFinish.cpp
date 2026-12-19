@@ -1,19 +1,21 @@
-// STATUS: 87.2% ecx/edx reg swap
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-struct Obj {
-    char pad[0x30];
-    unsigned char ref;
-    unsigned char flag;
-};
-int __stdcall Finish(Obj* o);
 // FUNCTION: 0099f0e0
-int __stdcall Obj_DecRefAndFinish(Obj* o) {
-    if (o->ref != 0) {
-        o->ref--;
-    }
-    if (o->ref == 0 && o->flag == 0) {
-        return Finish(o);
-    }
+// STATUS: MATCH
+typedef unsigned char u8;
+struct Item {
+    u8 pad0[0x30];
+    u8 m_30;
+    u8 m_31;
+};
+struct Mgr {
+    int Finish(Item* p);
+    int DecRefAndFinish(Item* p);
+};
+int Mgr::DecRefAndFinish(Item* p) {
+    if (p->m_30 != 0)
+        p->m_30--;
+    if (p->m_30 == 0 && p->m_31 == 0)
+        return Finish(p);
     return 1;
 }

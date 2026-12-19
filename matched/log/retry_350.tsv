@@ -1,0 +1,5 @@
+00551260	89.2	0	0	default	SKIPPED clone of 005511a0
+005512c0	89.2	0	0	default	SKIPPED clone of 005511a0
+007a01f0	88.9	0	0	default	SKIPPED retry note says already MATCH
+00505c40	88.6	20	1	default	PARTIAL 105B; removed custom Vec4::operator= dropped score to 3.8%
+009c6140	45.6	30	1	1310 /O2 /Gy	PARTIAL 79B; multiple-inheritance ctor Base0+Base1
