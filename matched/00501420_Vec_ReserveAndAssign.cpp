@@ -1,7 +1,6 @@
-// STATUS: 23.3% grow path differs: original keeps count and cap in two stack slots and uses mul + seto (overflow flag) for the byte count, not a branch
+// STATUS: 29.6% (226/240B) dropped // FLAGS: override to use defaults (23.3%->29.6%)
 // Vec_ReserveAndAssign: __thiscall on a Vec of 0x40-byte elements, one stack arg (ret 4). Layout: +0 count, +4 cap,
 // +8 data, +0xc alloc. Grows the storage when needed (new block, copy the kept elements, free the old block).
-// FLAGS: /O2 /Gy
 struct Elem {
   char pad_0[0x40];
   void CopyDwords(Elem* src);                       // 0x004ce960, thiscall, one arg
