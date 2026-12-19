@@ -1,4 +1,4 @@
-// STATUS: 45.2% Compiler adds slot base before enabled test and emits redundant null checks
+// STATUS: 47.6% removing local Data* data in the !active branch improved 45.2% -> 47.6% (124/124B)
 struct Manager { char pad[0x1c]; unsigned index; };
 extern Manager* g_manager;
 struct Data { char pad[0x450]; bool busy; };
@@ -29,9 +29,8 @@ void Session::UpdateSlotState()
             return;
         index = slot;
         Slot* s = &g_slots[slot];
-        Data* data = s[1].enabled ? &s->data : 0;
-        if (data && !data->busy) {
-            Begin(data);
+        if (s[1].enabled && !s->data.busy) {
+            Begin(&s->data);
             active = true;
             Start();
         }
