@@ -1,0 +1,2 @@
+00868bd0	55.2	55.2	stuck	SHAPE	4 LengthSq/sqrtf/temp variants tested (g3_1418) <= 55.2%; removing Vec3 t=to dropped to 38.9%
+00554760	82.5	82.5	stuck	CODEGEN	Baseline 82.5% (1031B, insn 86%); skipped

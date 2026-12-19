@@ -1,5 +1,4 @@
-// STATUS: 14.9% same code shape; compiler strength-reduces it+1 (erase source) into a spilled induction var, original recomputes lea ecx,[ebx+4] (likely LTCG; same issue as 0093dcf0)
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// STATUS: 17.0% (was 14.9%) dropped explicit /MD // FLAGS override; strength-reduced erase induction var still differs
 // sr::WeaponUpdate::vf0B: base vf0B, then clear this client's bit in every pending update; updates nobody needs any
 // more are destroyed and erased.
 #define _SECURE_SCL 0
