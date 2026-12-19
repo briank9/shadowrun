@@ -1,0 +1,3 @@
+005adfc0	86.1	86.1	NO_GAIN	CODEGEN	Tried field_b8 in init list (58.3%), field_b8 first in body (86.1%), field_b8 last in body (77.5%).
+0065a260	68.2	84.8	IMPROVED	SHAPE	Wrapped loop in if (n != last) do { ... break; } while (n != last) and fixed pad2[8]; exact 66B instruction/push/pop match, only esi/edi swapped (68.2% -> 84.8%).
+00752550	84.8	84.8	NO_GAIN	CODEGEN	Tried nested for loops instead of do-while (84.8%).

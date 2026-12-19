@@ -1,0 +1,3 @@
+008b3080	70.7	70.7	NO_GAIN	SHAPE	Tried swapping Position()/Rotation() loads (34.1%) and direct camera->position/rotation assignment (6.1%).
+006067c0	84.1	84.1	NO_GAIN	CODEGEN	Tried dropping explicit // FLAGS line (84.1%) and moving field_f0 = 0.0f after sub_f4.Init(p) (72.8%).
+00417be0	76.0	76.0	NO_GAIN	CODEGEN	Tried flags in init list (46.0%) and flags after p = 0 (50.0%).
