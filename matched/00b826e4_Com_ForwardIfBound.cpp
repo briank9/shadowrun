@@ -1,20 +1,12 @@
-// FLAGS: /O1 /Gy
-// STATUS: MATCH
-int __stdcall Thunk_Call751cb_00b75993(void* obj, unsigned a, unsigned b, unsigned c);
-
-struct Forwarder {
-    char pad_0[4];
-    void* target;
-    int Forward(unsigned a, unsigned b, unsigned c);
-};
-
 // FUNCTION: 00b826e4
-int Forwarder::Forward(unsigned a, unsigned b, unsigned c) {
-    int r;
-    if (target == 0) {
-        r = 0x8000ffff;
-    } else {
-        r = Thunk_Call751cb_00b75993(target, a, b, c);
-    }
-    return r;
+// FLAGS: /O1 /Gy /GS-
+extern int __stdcall Forward(void* bound, int a, int b, int c);
+struct Obj {
+    int pad0;
+    void* bound;
+    int Call(int a, int b, int c);
+};
+int Obj::Call(int a, int b, int c) {
+    if (!bound) return (int)0x8000ffffu;
+    return Forward(bound, a, b, c);
 }

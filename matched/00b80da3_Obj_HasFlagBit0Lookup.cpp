@@ -1,14 +1,13 @@
-// STATUS: MATCH
-// FLAGS: /O1 /Gy
-extern int DAT_019871e0;
-int __stdcall Lookup_ResolveHandleToValue(unsigned int h, int table);
-
 // FUNCTION: 00b80da3
-int __stdcall Obj_HasFlagBit0Lookup(unsigned int h) {
-    int v = Lookup_ResolveHandleToValue(h, DAT_019871e0);
-    int r = v;
-    if (v != 0) {
-        r = (*(unsigned int*)(v + 8) & 1) == 1;
-    }
-    return r;
+// FLAGS: /O1 /Gy /GS-
+struct Node {
+    int pad0, pad4;
+    unsigned int flags;
+};
+extern void* g_cls;
+extern Node* __stdcall Lookup(void* h, void* cls);
+int __stdcall HasFlag0(void* h) {
+    Node* n = Lookup(h, g_cls);
+    if (!n) return 0;
+    return (n->flags & 1) == 1;
 }

@@ -1,18 +1,15 @@
-// FLAGS: /O1 /Gy
-// STATUS: MATCH
-void __stdcall Class_ReleaseItemArray(void* p);
-void __stdcall Calc_MaxFieldOfArray(void* p);
-
-struct Obj {
-    char pad_0[0x1c];
-    int b;
-    int a;
-};
-
 // FUNCTION: 00b7f182
-void __stdcall Obj_ResetItemsSetRange(Obj* p, int a, int b) {
-    Class_ReleaseItemArray(p);
-    p->a = a;
-    p->b = b;
-    Calc_MaxFieldOfArray(p);
+// FLAGS: /O1 /Gy /GS-
+struct Obj {
+    unsigned char pad[0x1c];
+    int f1c;
+    int f20;
+};
+extern void __stdcall ResetItems(Obj* o);
+extern int __stdcall UpdateObj(Obj* o);
+int __stdcall ResetAndSet(Obj* o, int a, int b) {
+    ResetItems(o);
+    o->f20 = a;
+    o->f1c = b;
+    return UpdateObj(o);
 }

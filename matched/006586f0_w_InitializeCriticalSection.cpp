@@ -1,20 +1,14 @@
-// STATUS: MATCH
+// FUNCTION: 006586f0
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
-
-struct WCs {
-    char pad_0[0x30];
-    void* f30;
-    int pad_34;
+struct Obj {
+    unsigned char cs[0x30];
+    int f30;
+    int pad34;
     int f38;
     int f3c;
-    WCs* Init();
+    Obj();
 };
-
-// FUNCTION: 006586f0
-WCs* WCs::Init() {
-    f38 = 0;
-    f3c = (int)0x80000000;
+Obj::Obj() : f38(0), f3c(0x80000000) {
     InitializeCriticalSection(this);
     f30 = 0;
-    return this;
 }

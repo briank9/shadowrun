@@ -1,15 +1,17 @@
-// STATUS: MATCH
-// FLAGS: /O1 /Gy
-extern int DAT_01988668;
-void __stdcall SafeFree_Object(int p);
-
 // FUNCTION: 00b85434
-void Global_FreeListChain(void) {
-    int p = DAT_01988668;
-    while (p != 0) {
-        int next = *(int*)(p + 0x14);
-        SafeFree_Object(p);
-        p = next;
+// FLAGS: /O1 /Gy /GS-
+struct Node {
+    unsigned char pad[0x14];
+    Node* next;
+};
+extern Node* g_head;
+extern void __stdcall FreeNode(Node* n);
+void __cdecl FreeListChain() {
+    Node* cur = g_head;
+    while (cur) {
+        Node* next = cur->next;
+        FreeNode(cur);
+        cur = next;
     }
-    DAT_01988668 = 0;
+    g_head = 0;
 }

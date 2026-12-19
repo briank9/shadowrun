@@ -1,14 +1,16 @@
-// STATUS: MATCH
 // FUNCTION: 005c63c0
-struct AITarget {
-  bool Test(int a, float r);
+// FLAGS: /O2 /Gy /EHsc
+struct Target {
+    bool CheckDist(void* p, float d);
 };
-AITarget* Ai_GetActiveTarget();
-bool __stdcall Ai_CheckActiveTargetDist(int param_1)
-{
-  AITarget* t = Ai_GetActiveTarget();
-  if (t != 0) {
-    return t->Test(param_1, 0.0f);
-  }
-  return true;
+struct Ai {
+    Target* GetActiveTarget();
+    bool CheckActiveTargetDist(void* p);
+};
+bool Ai::CheckActiveTargetDist(void* p) {
+    Target* t = GetActiveTarget();
+    if (t) {
+        return t->CheckDist(p, 0.0f);
+    }
+    return true;
 }

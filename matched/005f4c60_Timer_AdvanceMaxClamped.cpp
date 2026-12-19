@@ -1,20 +1,18 @@
-// STATUS: MATCH
 // FUNCTION: 005f4c60
-struct Clock {
-  char pad_0[0x30];
-  double t;
-};
 struct Timer {
-  char pad_0[0x14];
-  Clock* clk;
-  char pad_18[0x1c8 - 0x18];
-  double maxv;
-  void AdvanceMaxClamped(double param_1);
+    unsigned char pad[0x30];
+    double base;
 };
-void Timer::AdvanceMaxClamped(double param_1)
-{
-  double t = clk->t + param_1;
-  if (t > maxv) {
-    maxv = t;
-  }
+struct Obj {
+    unsigned char pad0[0x14];
+    Timer* timer;
+    unsigned char pad1[0x1b0];
+    double maxVal;
+    void Advance(double dt);
+};
+void Obj::Advance(double dt) {
+    double v = timer->base + dt;
+    if (v > maxVal) {
+        maxVal = v;
+    }
 }

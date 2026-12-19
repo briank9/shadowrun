@@ -1,25 +1,23 @@
-// STATUS: MATCH
-struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
-struct Allocator {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void Free(void* p, MemTag tag);
-};
-extern Allocator* g_allocator;
-
-struct NotifyObj {
-    char pad_0[2];
-    unsigned short f2;
-    void* f4;
-    void SendCode13IfSet();
-};
-
 // FUNCTION: 0065eb00
-void NotifyObj::SendCode13IfSet() {
-    if (f2 > 0) {
-        Allocator* a = g_allocator;
-        a->Free(f4, MemTag(0x13));
+struct MsgId {
+    int id;
+    __forceinline MsgId(int v) : id(v) {}
+    __forceinline MsgId(const MsgId& o) : id(o.id) {}
+};
+struct Mgr {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void Free(void* p, MsgId id);
+};
+extern Mgr* g_mgr;
+struct Notify {
+    unsigned short pad0;
+    unsigned short count;
+    void* ptr;
+    void Send();
+};
+void Notify::Send() {
+    if (count > 0) {
+        Mgr* m = g_mgr;
+        m->Free(ptr, MsgId(0x13));
     }
 }
