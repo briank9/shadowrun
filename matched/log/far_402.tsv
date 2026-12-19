@@ -1,0 +1,3 @@
+007d46b0	81.1	81.1	stuck	codegen	4 variants (t before cur, double cur, volatile cur, r after t) <= 63.8%
+0084e570	86.4	86.4	stuck	calls	3 variants (base first, i then e, if state) <= 85.6%
+00b7478e	4.6	4.6	stuck	length	LENGTH ours 13 vs 65, not explored further
