@@ -1,0 +1,5 @@
+00b1f430	PARTIAL	93.4	00b1f430_Havok_hk_00b1f430.cpp	fresh_0286	Havok::hk_00b1f430 near-match (91/91B)
+00484520	PARTIAL	20.7	00484520_Cleanup_FreeLinkedPair.cpp	fresh_0286	Cleanup_FreeLinkedPair partial
+00a4e370	PARTIAL	0.0	00a4e370_Havok_FUN_00a4e370.cpp	fresh_0286	Havok_FUN_00a4e370 unmatched
+00a6bff0	PARTIAL	7.6	00a6bff0_Havok_FUN_00a6bff0.cpp	fresh_0286	Havok_FUN_00a6bff0 partial
+00a76f60	PARTIAL	33.0	00a76f60_Havok_FUN_00a76f60.cpp	fresh_0286	Havok_FUN_00a76f60 partial (operator new null check)
