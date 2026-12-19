@@ -1,0 +1,5 @@
+00992850	97.8	cl 13.10 cmp operand order (cmp edx,[esi+4] vs cmp [esi+4],edx)
+00994430	58.4	cl 13.10 return 0 block placement mid-function vs end
+009bab70	58.4	cl 13.10 identical to 00994430 return 0 block placement
+009d2f00	30.3	cl 13.10 ebp/edi register swap
+00997350	0.0	cl 13.10 AkList2::RemoveItem Free vs freeList branch order
