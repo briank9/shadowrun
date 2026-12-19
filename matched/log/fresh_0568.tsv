@@ -1,0 +1,3 @@
+00bd9b10	SKIP	-	Havok::hk_00bd9b10	TLS/pool ctor boilerplate; deferred
+00a71e60	SKIP	-	hkConvexPieceShape::vf03	TLS rdtsc + stack buffer; deferred
+0060d7e0	PARTIAL	21.4	hkAllRayHitCollector::ctor_dtor	280/280B; s[0..7].reset() matches size; only 0/-1 reg and movss order differ
