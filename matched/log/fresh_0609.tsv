@@ -1,0 +1,3 @@
+00ac6820	hkSimulation::vf0B	PARTIAL	14.6	beats main 4.7%; initial structure for critical-op lock, stepInfo setup, and callbacks
+00aadd60	hkSimpleShapePhantom::vf09	MATCH	100.0	already 100.0% MATCH on main (removed ours 9.3% per rule 2)
+00abed60	Havok::CustomCachingShapePhantom::vf09	MATCH	100.0	already 100.0% MATCH on main (removed ours 9.3% per rule 2)
