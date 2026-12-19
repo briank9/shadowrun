@@ -1,4 +1,4 @@
-// STATUS: 90.8% J_(f->e) join on the loop start; left: mov ecx,ebx / lea eax order and later reg choices
+// STATUS: 93.6% 282/282 B, insn 98.9% 1 diff: mov ebx,[esp+0xc] inside vs after outer loop
 // FLAGS: /O2 /Gy
 // Builds the initial tetrahedron: 4 faces x 3 half-edges linked from a static offset table, then orients it.
 struct __declspec(align(16)) Vec4 {
@@ -38,7 +38,8 @@ void Hull::InitTetra() {
   const Link* t = g_tetraLinks;
   Face* f0 = faces;
   Face* f3 = &faces[3];
-  for (Face* f = faces; f != faces + 4; ++f) {
+  Face* end = faces + 4;
+  for (Face* f = faces; f != end; ++f) {
     f->e[0].next = &f->e[1];
     f->e[1].next = &f->e[2];
     f->x44 = 0;

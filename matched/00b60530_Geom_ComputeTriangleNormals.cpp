@@ -1,6 +1,8 @@
-// STATUS: 92.8% geometry and vertex registers and initial load order differ, all 1063 bytes generated
+// STATUS: 98.0% tri.c load/shl/add scheduling differs by 1 slot at +0x76..+0x8b (3 insns), all 1063 bytes generated
 // FLAGS: /O2 /Gy
 #include <math.h>
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+
 
 struct __declspec(align(16)) hkVector4 {
     float v[4];
@@ -44,12 +46,15 @@ void MassAccum::integrate(const Geometry& geom, const hkVector4& offset) {
 
     for (int i = 0; i < count; ++i) {
         const Triangle& tri = geom.triangles[i];
-        const hkVector4& a = geom.vertices[tri.a];
-        const hkVector4& b = geom.vertices[tri.b];
+        const int ia = J_(tri.a);
+        const int ib = J_(tri.b);
+        const hkVector4& a = geom.vertices[ia];
+        const hkVector4& b = geom.vertices[ib];
         hkVector4 vertices[3];
         const double dx = offset(0);
         vertices[0](0) = float(a(0) + dx);
-        const hkVector4& c = geom.vertices[tri.c];
+        const int ic = tri.c;
+        const hkVector4& c = geom.vertices[ic];
         const double dy = offset(1);
         vertices[0](1) = float(a(1) + dy);
         const double dz = offset(2);
@@ -77,8 +82,8 @@ void MassAccum::integrate(const Geometry& geom, const hkVector4& offset) {
         ac(2) = float(vertices[2](2) - z0);
 
         normal.setCross(ab, ac);
-        const double nx = normal(0), ny = normal(1), nz = normal(2);
-        float length = float(sqrt(float(nx * nx + ny * ny + nz * nz)));
+        const double ny = normal(1), nx = normal(0), nz = normal(2);
+        float length = float(sqrt(float(ny * ny + nx * nx + nz * nz)));
         if (length > 0.0f) {
             const float inv = 1.0f / length;
             normal(0) = float(nx * inv);
@@ -96,7 +101,7 @@ void MassAccum::integrate(const Geometry& geom, const hkVector4& offset) {
             B = (A + 1) % 3;
 
             compFaceIntegrals(vertices, normal);
-            volume += normal(0) * (A == 0 ? Fa : B == 0 ? Fb : Fc);
+            { float f = (A == 0 ? Fa : B == 0 ? Fb : Fc); volume += f * normal(0); }
             first[A] += normal(A) * Faa;
             first[B] += normal(B) * Fbb;
             first[C] += normal(C) * Fcc;

@@ -1,4 +1,4 @@
-// STATUS: 92.2% x87 load and multiply order differs at +0x20 and +0x24
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 struct Vec4 {
     float x, y, z, w;
@@ -6,7 +6,7 @@ struct Vec4 {
         x *= f;
         y *= f;
         z *= f;
-        w *= f;
+        w = (float)(double)(f * w);
     }
 };
 struct Mat3x4 {
@@ -16,6 +16,9 @@ struct Mat3x4 {
 
 // FUNCTION: 00b41c00
 void Mat3x4::ScaleAll(float scale) {
-    for (int i = 0; i < 3; ++i)
+    for (int i = 0; i < 2; ++i)
         rows[i].Scale(scale);
+    const float& q0 = scale;
+    for (int i = 2; i < 3; ++i)
+        rows[i].Scale(q0);
 }
