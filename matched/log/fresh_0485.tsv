@@ -1,0 +1,3 @@
+00ac6760	100.0	0.0	yes	/O2 /Gy /EHsc /GS-	MATCH: __declspec(align(16)) struct Vec4 matches stack alignment and all 190B
+00b4eea0	13.1	0.0	yes	/O2 /Gy /EHsc /GS-	partial 13.1%: hkVersionRegistry dtor releasing refcounted entries
+00bc9ab0	4.2	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /GS-	partial 4.2%: double time compare + slerp fallback
