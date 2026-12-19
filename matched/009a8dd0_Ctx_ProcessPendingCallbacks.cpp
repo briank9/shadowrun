@@ -1,6 +1,5 @@
-// FUNCTION: 009a8dd0
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FUNCTION: 009a8dd0
 
 #define V10(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3(); virtual void v##n##_4(); virtual void v##n##_5(); virtual void v##n##_6(); virtual void v##n##_7(); virtual void v##n##_8(); virtual void v##n##_9();
 
@@ -116,9 +115,7 @@ bool CAkCtx::ProcessPendingCallbacks(unsigned long in_ulKey, GameObj* in_pGameOb
             CAkContinueListItem& item = m_pContList->m_listItems.Last();
             if (item.m_uMultiPlay == 0) {
                 if (item.m_pContainer->FindContainingKeyUpwards(in_ulKey, 0)) {
-                    --m_PlayHistory.arraySize;
-                    while (m_PlayHistory.arraySize && !m_PlayHistory.IsContinuous[m_PlayHistory.arraySize - 1]) {
-                        --m_PlayHistory.arraySize;
+                    while (--m_PlayHistory.arraySize && !m_PlayHistory.IsContinuous[m_PlayHistory.arraySize - 1]) {
                     }
                     m_pContList->m_listItems.RemoveLast();
                 } else {

@@ -1,5 +1,4 @@
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /arch:SSE
 // FUNCTION: 00a06520
 
 extern float g_dbTable[100];

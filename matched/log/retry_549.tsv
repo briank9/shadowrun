@@ -1,0 +1,3 @@
+00b01fa0	13.8%	25	13	/O2 /Gy /EHsc /arch:SSE2 /MD	No matched/ file; scratch gemini_g4_00b01fa0_5.cpp baseline confirmed 13.8% (ties main)
+005591c0	13.5%	20	8	/O2 /Gy /EHsc /arch:SSE2 /MD	No matched/ file; scratch gemini_g4_005591c0.cpp SP1/RTM/Ox/fp:fast all 13.5% (ties main)
+007b4710	21.7%	30	12	/O2 /Gy /EHsc /arch:SSE2 /MD	Improved 13.3% -> 21.7% via while (first != last) { *--dest = *--last; } with /arch:SSE2 /MD
