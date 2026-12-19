@@ -1,0 +1,3 @@
+00a5b470	48.6	74	2	/O2 /Gy	partial; matches main 48.6% baseline
+004f3d50	48.5	68	4	/O2 /Gy	partial; cur kept in edi vs ebx
+00b58cb0	100.0	48	5	/O2 /Gy /fp:fast	matched; float e = g_eps_00f30dc4 with /fp:fast
