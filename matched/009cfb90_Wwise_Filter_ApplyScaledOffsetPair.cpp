@@ -26,13 +26,18 @@ struct Mixer {
 
 // FUNCTION: 009cfb90
 void Mixer::ApplyScaledOffsetPair(MixInput* pIn) {
-    float start0 = pIn->fPrev0;
-    float delta0 = (pIn->fTarget0 - start0) / 512.0f;
-    float* pOut = m_pOutBuf->pOut + 0x800;
-    float start1 = pIn->fPrev1;
-    float delta1 = (pIn->fTarget1 - start1) / 512.0f;
+    struct VolPair {
+        float start;
+        float delta;
+    };
     float* pSrc = pIn->pSamples;
-    Accumulate(&pSrc, &pOut, start0, delta0);
+    float* pOut = m_pOutBuf->pOut + 0x800;
+    VolPair v[2];
+    v[0].delta = (pIn->fTarget0 - pIn->fPrev0) / 512.0f;
+    v[0].start = pIn->fPrev0;
+    v[1].delta = (pIn->fTarget1 - pIn->fPrev1) / 512.0f;
+    v[1].start = pIn->fPrev1;
+    Accumulate(&pSrc, &pOut, v[0].start, v[0].delta);
     pSrc = pIn->pSamples;
-    Accumulate(&pSrc, &pOut, start1, delta1);
+    Accumulate(&pSrc, &pOut, v[1].start, v[1].delta);
 }

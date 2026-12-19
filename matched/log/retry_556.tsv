@@ -1,0 +1,3 @@
+009509a0	9.5	20	1	SP1 /O2 /Gy /EHsc /arch:SSE2 /MD	std::bad_alloc::ctor_dtor 997B unchanged
+009d56d0	9.1	20	1	1310 /O2 /Gy /arch:SSE	Wwise::Audio_AdvanceCursorChunk 293B unchanged
+00a0fde0	9.0	20	1	1310 /O2 /Gy /arch:SSE	Wwise::Curve_ComputeSlopeParams 1206B unchanged
