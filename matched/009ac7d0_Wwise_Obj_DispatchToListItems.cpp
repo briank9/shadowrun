@@ -48,11 +48,16 @@ struct Dispatcher {
 int Dispatcher::Dispatch(DispatchParam* p) {
     int res = 1;
     if (p->flag11) {
-        Vf80(p->type == 2);
+        bool b = false;
+        if (p->type == 2) {
+            b = true;
+        }
+        Vf80(b);
     }
     for (Entry* it = m_begin; it != m_end; ++it) {
-        if (!p->flag10 || !it->pChild->m_field14) {
-            res = it->pChild->Vf1c(p);
+        Child* pChild = it->pChild;
+        if (!p->flag10 || !pChild->m_field14) {
+            res = pChild->Vf1c(p);
             if (res != 1) {
                 break;
             }
