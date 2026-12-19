@@ -1,21 +1,22 @@
-// STATUS: 40.0% volatile self/p locals give frame and stores, but p test is reg not cmp mem; arg a reg differs
-// FLAGS: /O2 /Oy- /Gy
+// FLAGS: /Od /Gy
+struct TransObj {
+  virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+  virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+  virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
+  virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+  virtual void Slot16(unsigned int a, float b);
+};
 namespace Anim {
 struct AnimTransHolderState {
-    char pad_0[0x24];
-    int* object_24;
-    void vf0D(unsigned int a, float b, unsigned int c);
+  char pad_0[0x24];
+  TransObj* object_24;
+  void vf0D(unsigned int a, float b, unsigned int c);
 };
-}
-
 // FUNCTION: 004a3d00
-namespace Anim {
 void AnimTransHolderState::vf0D(unsigned int a, float b, unsigned int c) {
-    AnimTransHolderState* volatile self = this;
-    AnimTransHolderState** pself = (AnimTransHolderState**)&self;
-    int* volatile p = (*pself)->object_24;
-    if (p != 0) {
-        ((void (__thiscall *)(void*, unsigned int, float))(((void**)*p)[16]))(p, a, b);
-    }
+  TransObj* p = object_24;
+  if (p != 0) {
+    p->Slot16(a, b);
+  }
 }
 }

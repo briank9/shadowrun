@@ -1,0 +1,20 @@
+004a2c30	100.0	54	0		already matched
+004a3d00	100.0	54	1	/Od /Gy	matched by removing volatile on self/p
+004a9a00	100.0	54	0		already matched
+004ae010	100.0	54	0		already matched
+004ae050	100.0	54	0		already matched
+004b3940	100.0	54	0		already matched
+004bcb60	100.0	54	0		already matched
+004e72a0	100.0	54	0		already matched
+004eebe0	53.6	54	0		skipped: IAT edi preload and jmp join diff
+004f7df0	100.0	54	0		already matched
+005061f0	100.0	54	0		already matched
+0051dd00	100.0	54	0		already matched
+00536b40	100.0	54	2	/O2 /Gy	matched with virtual vf00(0) and "vs_1_1" literal
+0054b430	100.0	54	0		already matched
+0057e070	100.0	54	0		already matched
+00595210	100.0	54	0		already matched
+00599510	100.0	54	0		already matched
+005c07b0	100.0	54	0		already matched
+005d1ee0	100.0	54	0		already matched
+005d4060	100.0	54	0		already matched
