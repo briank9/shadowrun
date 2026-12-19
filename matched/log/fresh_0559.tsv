@@ -1,0 +1,3 @@
+00a40ca0	10.6	25	yes	/O2 /Gy	partial; 265 vs 263B; hk_00a40ba0 takes self in eax (LTCG convention)
+00bc82a0	12.2	20	yes	/O2 /Gy /arch:SSE2	partial; double-promoted SSE2 lerp scheduling differs
+00615b30	29.7	20	yes	/O2 /Gy /arch:SSE2	partial; SSE2 handle lookup/quat transform layout differs
