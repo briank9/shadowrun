@@ -1645,3 +1645,58 @@ Round 8 (J01-J32, retry of old unmatched clusters with /O1 /Gy; 17 new). Lessons
   different compiler build for Wwise. Try /O1 /Gy once; do not sink time into flag sweeps.
 - Wwise placement-new factory with an out-of-line ctor: `p = pool->Malloc(n); if (p) return new (p) D(); return 0;` /O1 /Gy.
 - Havok float setter whose overwritten float store survives: `_ReadWriteBarrier()` between, no /arch:SSE2.
+
+## LESSONS FROM THE GEMINI PRs #1079-#1110 (Dec 19; far + retry queues, each with the address that showed it)
+These are single-address results unless several addresses are listed: try them, do not assume them.
+### Wwise (cl 13.10, `// COMPILER: 1310`)
+- `_ReadWriteBarrier()` works without <intrin.h>: `extern "C" void _ReadWriteBarrier(void); #pragma intrinsic(_ReadWriteBarrier)`.
+  Put it before a post-loop store / after a search loop to stop epilogue duplication and jump threading (009a8050, 009a1bb0,
+  009c0d10), load hoisting across stores (009c0340, 009ba810), or removal of a null check on `&slots[i]` (009ccc10).
+- `*(volatile int*)&arg` on chosen arguments of a vcall reloads those and hoists only the others (009b4d10, 009aca40);
+  inside a list loop it fixed an a1/a2 register swap (009c4d80, 96.7 -> 100).
+- `Tn(x)` (`template<class T> inline T Tn(T x) { return x ? x : x; }`) also works here: push scheduling (009c2730), drain loops (009ba810).
+- `int slot = 0;` instead of an early `return 1` in an else branch removes a duplicated epilogue (009bbe10).
+- A volatile right-hand field in `if (m->a != m->b)` gives `cmp [mem],eax` (39) instead of `cmp eax,[mem]` (3b) (0098e730).
+- `++i` in place instead of `next = i + 1` removes a `lea` and realigns the registers (009928f0).
+- Scalar deleting dtor with inlined cleanup: `__forceinline virtual ~C() {}`, `static void operator delete(void*, unsigned)`, out-of-line ctor (009a6eb0).
+- Locked float getters (`call [eax+0x14]`, load, `call [edx+0x18]`, `fld [esp+4]`) match with plain `/O2 /Gy`.
+- `Rand_CallVf*` (9 clones): `int r = 0; int mn = m_min; int delta = m_max - mn;` BEFORE `if (delta != 0)` gives ~98%. Open: edi/ebx order.
+- DEAD ENDS: ctor with the vtable store before `xor ecx,ecx` (0099d560, 83.3%); `mov ecx,0xc; lea edi; rep movsd` order (009cd010);
+  redundant post-loop null check (0098ca80, 0098cae0, 009a19e0); AkList2::RemoveItem free-list block order (00994c00 family);
+  `lea eax,[esi+edi]` vs mov+add (009a3290, 009a33f0).
+### By-value structs, calls and conventions
+- `sub esp,N; mov eax,esp; ...; push arg; call; ret 4`: a struct with a user copy ctor passed by value (008bc590, 40 -> 100).
+- `lea ecx,[esp+N]; push ecx; call` then `[eax]` stored back: the callee returns a 4-byte non-POD struct by value (007d54a0).
+- `push ecx` before `mov ecx,esi; call vfunc`: the function passes its own `this`, `p->vf(this)` (005115c0).
+- A forwarder that uses only eax/edx and never touches ecx: function and callee are both __thiscall on `this` (0078cdd0).
+- A virtual listener whose only difference is a missing tail jmp: add the unused `void*` parameter (0062e930, 0062e980, 0062e9d0, 0062ea20, 0062ea70).
+- `push edi` before a call with no `pop edi` = a __stdcall argument (XUI /O1 code, 00bb2fe7). XUI 0xb98xxx getters on ecx are __thiscall
+  and return `CheckHR(hr)`-checked stack ints (00b98c5e).
+- Register-ABI callee: `extern "C" static __declspec(noinline)` with a caller in the same file (00be3af0).
+- `test ecx,ecx; je zero; lea edx,[ecx+0x48]` = a multiple-inheritance upcast `const Base2* b = p;`.
+### Copies, compares and loops
+- Two back-to-back `movq` copies = ONE 16-byte struct assignment (00674c80, 4.7 -> 100).
+- 8-byte Id/Key `operator==` compares as `*(const unsigned __int64*)this == *(const unsigned __int64*)&o` (007c95c0 57.8 -> 99.0, 00455410, 00456360).
+- `__int64 b = base; if (b != (__int64)0x8000000000000000ULL)` with `bool r = false` (0066cb10).
+- std::copy style loops that return `dst` stop the biased pointer (006865c0, 00689020).
+- Backward copy: `while (--c >= 0)` is 2 bytes longer than `while (c) { --c; ... }` (0055f3c0).
+- `volatile` on the tested field blocks jump threading in `do { ... } while (f == 0)` (004eebe0, 53.6 -> 96.3).
+- `if (pw + 128 < endW)` instead of `pw < endW - 128`, and looping on the member count, not a local (00516020, 22 -> 78).
+### Floats
+- Float literals instead of `extern const float` let cl hoist `fld` and fold constants (00934060, 30 -> 99.7).
+- Negate as float (`-g_eps`) before promoting to double, not `-0.0 - x` (00960f90).
+- Load both `double s = g;` and `double t = total;` before the first store (00487da0).
+- Matrix multiply: plain float and `const float* operator[](int) const`, no `(double)` casts (0054d740, 69 -> 100).
+### Layout, ctors and STL
+- Cold short else-block placed at the end: `bool skip = (A && B); if (!skip) { ...; return; } cold();` (0054d740).
+- if/else-if/else with inverted fail branches tail-merges the log calls; a switch reverses the case order (00682830, 33 -> 99.9).
+- Same call inlined at the first sites and out of line later: an inline method plus an extern out-of-line twin (00682830).
+- WString: ctor = inline wrapper around `void Assign(const wchar_t*)`; `const wchar_t* p = L"..."; static size_t len = wcslen(p);`
+  keeps the runtime loop; plain `inline operator new`, not __forceinline (0045ccc0, 26.8 -> 100).
+- Build a local 8-byte Pair BEFORE the pushBack grow check (00b4be30); inline-ctor hkArray members instead of flat stores (00b4c100).
+- Globals used together with interleaved scheduling: put them in one outer struct (0042edb0).
+- `#define _SECURE_SCL 0` with the real <vector>/<list> headers matches clear()/assign() (00779340, 0087c430); `_Ufill` wraps the
+  6-arg `_Uninit_fill_n` family (00689a20, 007154b0, 009154f0).
+- A ctor that stores `this` to [ebp-4] and reloads it before every store is `// FLAGS: /Od /Gy` (004a8590).
+- Static-guard bits shared in one $S1 mask prove the code was written inline in that function (004d7310).
+- DEAD END: 00b7e4ff, 00b7676b call LTCG custom-register helpers.
