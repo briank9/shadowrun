@@ -1,0 +1,3 @@
+00662e10	84.1	84.1	stuck	codegen	4 variants (count local, while count, pos copy, no s ref) <= 84.1%
+0077bcb0	69.5	69.5	stuck	codegen	4 variants (copy all then reset, unroll, two loops, temp slot) <= 69.5%
+00b82549	80.8	80.8	stuck	codegen	block layout diff, not explored further
