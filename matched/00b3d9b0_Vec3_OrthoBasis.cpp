@@ -1,3 +1,4 @@
+// COMPILER: RTM
 // STATUS: 21.6% hkVector4Util::calculatePerpendicularVector; everything identical except our compiler builds the index constants as lea edx,[edi+1]/lea esi,[edi+2]/lea edi,[esi-1] where the original uses mov reg,imm (byte shifts cut the score); flags/types/order tried
 // FLAGS: /O2 /Gy
 #include <math.h>
