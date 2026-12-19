@@ -1,0 +1,2 @@
+005535c0	STUCK	44.0	44.0	1	1276 vs 1261 bytes; SSE2 load order differs in Multiply
+005cbe30	IMPROVED	49.2	99.0	75	IdList::push_id(o) + reuse n for m loop; exact 1340/1340B, 4 stack slots reversed

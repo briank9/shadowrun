@@ -1,4 +1,4 @@
-// STATUS: 49.2% structure/EH/frame/calls match (real STL list+vector, Ctx from 005bcce0); left: c in ebx vs ebp, o not spilled, last-ptr ebp vs loop counter k (constant-0-in-ebx register priority)
+// STATUS: 99.0% exact 1340/1340 bytes; IdList::push_id(o) + reusing n for m loop; only 4 local stack slot offsets (n/cnt/o/i) differ
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <new>
@@ -145,6 +145,7 @@ struct BinTable {
 __forceinline unsigned int Idx(unsigned int* key, const unsigned int& tbl) { return BinTable().FindIndexBinary(key, tbl); }
 
 struct IdList : std::list<int, GameAlloc<int> > {
+  void push_id(Named* o) { push_back(o ? o->id : 0); }
   bool Contains(Named* o);                  // 0x480840
 };
 namespace gaia {
@@ -350,8 +351,8 @@ void AI::vf01(Stream* s, unsigned int* key, Ctx2* c) {
         __debugbreak();
     }
     if (!list1.Contains(o)) {
-      list1.push_back(o ? o->id : 0);
-      list2.push_back(o ? o->id : 0);
+      list1.push_id(o);
+      list2.push_id(o);
       o->Attach(this);
     }
   }
@@ -365,9 +366,8 @@ void AI::vf01(Stream* s, unsigned int* key, Ctx2* c) {
   s->Read(&fb0, 4);
   s->Read(&fc8, 1);
   Stream_ReadWString(s, &fb8);
-  int m;
-  s->Read(&m, 4);
-  for (int k = 0; k < m; k++) {
+  s->Read(&n, 4);
+  for (int k = 0; k < n; k++) {
     WS w;
     Stream_ReadWString(s, &w);
     names.push_back(w);

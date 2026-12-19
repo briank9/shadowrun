@@ -1,0 +1,1 @@
+00897f20	STUCK	73.4	73.4	9	2589 vs 2545B; goto done removes extra vector dtor but drops to 25.7% (reg swap)
