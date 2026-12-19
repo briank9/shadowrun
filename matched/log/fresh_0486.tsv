@@ -1,0 +1,3 @@
+004cef50	16.2	0.0	yes	/O2 /Gy /EHsc /GS-	partial 16.2%: Vec4 resize + __stdcall free_node
+00a61d40	4.1	0.0	yes	/O2 /Gy /EHsc /arch:SSE2 /GS-	partial 4.1%: ProfStream rdtsc wrapper around hk_00af1b60
+00abae80	35.6	0.0	yes	/O2 /Gy /EHsc /GS-	partial 35.6%: 187/191B, Havok ctor with two identity Mat3s and float constants
