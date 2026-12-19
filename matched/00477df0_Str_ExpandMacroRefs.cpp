@@ -1,5 +1,4 @@
-// STATUS: 28.2% structure+calls right (inner copy loop, real map find); original keeps the find iterator in its own 4-byte local and name in the src arg slot, ours reuses arg slots (or spills cap with an int-copy local)
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// STATUS: 30.4% (372/370B) dropped // FLAGS: override to use defaults (28.2%->30.4%); compiler still puts 0 in ebx instead of cap
 #define _SECURE_SCL 0
 #include <map>
 #include <new>
