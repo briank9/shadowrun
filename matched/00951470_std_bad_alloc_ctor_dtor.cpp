@@ -1,5 +1,4 @@
-// STATUS: 53.4% repeated source handle resolution shifts subsequent code by two bytes (real size 895, TSV 890)
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// STATUS: 53.7% dropped // FLAGS: to default (+0.5% over 53.2%); repeated source handle resolution shifts subsequent code by 2B
 #define _SECURE_SCL 0
 #include <list>
 #include <new>
