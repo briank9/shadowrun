@@ -1,0 +1,3 @@
+00b94b38	16.8	60	1	/O1 /Gy	PARTIAL; not saved (wide-string setter alloc/copy reg diff)
+00616060	100.0	120	2	/O2 /Gy /GS-	MATCH; RigidBodyGlue::vf15 without /GS security cookie
+00a67c80	9.4	60	1	/O2 /Gy /EHsc	PARTIAL; not saved (x87 transpose loop reg/stack diff)

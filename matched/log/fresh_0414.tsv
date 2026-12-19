@@ -1,0 +1,3 @@
+00ae3ca0	97.3	60	1	/O2 /Gy	150/150B; 3x hkArray::clearAndDeallocate() reloc-only diffs
+00424140	97.4	60	1	/O2 /Gy /EHsc /arch:SSE2	151/151B; Vignette2 factory new(g_heap, 0) reloc-only diffs
+004241e0	97.4	60	1	/O2 /Gy /EHsc /arch:SSE2	151/151B; Vignette3 factory new(g_heap, 0) reloc-only diffs
