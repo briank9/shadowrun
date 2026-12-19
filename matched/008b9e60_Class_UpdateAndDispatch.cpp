@@ -1,23 +1,25 @@
-// STATUS: MATCH
-struct Obj { void Method(); };
-struct Glob { char pad_0[0x5b]; unsigned char flag; };
-extern Glob* g_glob;
-
-struct Class {
-  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-  virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-  virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-  virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-  virtual void v16(); virtual void v17();
-  Obj* GetObj();
-  void UpdateAndDispatch();
-};
-
 // FUNCTION: 008b9e60
-void Class::UpdateAndDispatch() {
-  Glob* g = g_glob;
-  Obj* o = GetObj();
-  o->Method();
-  v15();
-  if (g->flag != 0) v17();
+struct Mgr {
+    unsigned char pad[0x5b];
+    unsigned char b5b;
+};
+Mgr* g_mgr;
+struct Sub {
+    void Update();
+};
+struct Obj {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b(); virtual void v0c(); virtual void v0d(); virtual void v0e();
+    virtual void vf3C();
+    virtual void v10();
+    virtual void vf44();
+    Sub* GetSub();
+    void UpdateAndDispatch();
+};
+void Obj::UpdateAndDispatch() {
+    Mgr* m = g_mgr;
+    GetSub()->Update();
+    vf3C();
+    if (m->b5b) {
+        vf44();
+    }
 }

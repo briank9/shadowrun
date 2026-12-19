@@ -1,31 +1,22 @@
-// STATUS: MATCH
-// FLAGS: /O1 /Gy
-int __cdecl Obj_ComputeKeyBa42d8();
-int __cdecl Global_GetFlagBit0();
-
-struct ValidObj {
-    char pad_0[0xc];
-    int f0c;
+// FUNCTION: 00ba76f8
+// FLAGS: /O1 /Gy /GS-
+extern int __cdecl GetCur();
+extern int __cdecl IsActive();
+struct Obj {
+    int pad[3];
+    int fc;
     int f10;
     int IsValidForUse();
 };
-
-// FUNCTION: 00ba76f8
-int ValidObj::IsValidForUse() {
-    int r = 0;
-    r++;
-    int t = Obj_ComputeKeyBa42d8();
-    if (f0c != 0) {
-        r = 0;
-    } else if (Global_GetFlagBit0() != 0) {
-        if (f10 == t) {
-            r = 0;
-        } else {
-            t = t - 1;
-            if (f10 == t) {
-                r = 0;
-            }
+int Obj::IsValidForUse() {
+    int ok = 1;
+    int cur = GetCur();
+    if (fc != 0) {
+        ok = 0;
+    } else if (IsActive()) {
+        if (f10 == cur || f10 == cur - 1) {
+            ok = 0;
         }
     }
-    return r;
+    return ok;
 }

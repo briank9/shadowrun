@@ -1,18 +1,16 @@
-// STATUS: MATCH
-__int64 w_QueryPerformanceCounter();
-double Math_ScaleInt64ToFloat(__int64* p);
-
-struct Timer {
-  char pad_0[0x1e8];
-  double f1e8;
-  char pad_1[0x1f6 - 0x1f0];
-  unsigned char f1f6;
-  void StartPerfCounter();
-};
-
 // FUNCTION: 0069b9e0
-void Timer::StartPerfCounter() {
-  f1f6 = 1;
-  __int64 t = w_QueryPerformanceCounter();
-  f1e8 = Math_ScaleInt64ToFloat(&t);
+// FLAGS: /O2 /Gy /EHsc
+extern long long __cdecl GetTicks();
+extern double __cdecl TicksToSec(long long* t);
+struct Timer {
+    unsigned char pad0[0x1e8];
+    double start;
+    unsigned char pad1[0x6];
+    unsigned char running;
+    void Start();
+};
+void Timer::Start() {
+    running = 1;
+    long long now = GetTicks();
+    start = TicksToSec(&now);
 }

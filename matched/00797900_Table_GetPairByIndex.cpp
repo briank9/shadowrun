@@ -1,16 +1,17 @@
-// STATUS: MATCH
-struct Mgr { int RangeToIndex(int x); };
-extern Mgr* g_mgr;
-
-struct Table {
-  char pad_0[0xb0];
-  float* data;
-  void GetPairByIndex(int x, float* a, float* b);
-};
-
 // FUNCTION: 00797900
-void Table::GetPairByIndex(int x, float* a, float* b) {
-  int i = g_mgr->RangeToIndex(x);
-  *a = data[i * 2];
-  *b = data[i * 2 + 1];
+// FLAGS: /O2 /Gy /EHsc
+struct InputMgr {
+    int GetIndex(int id);
+};
+InputMgr* g_input;
+struct PairF { float a, b; };
+struct Table {
+    unsigned char pad[0xb0];
+    PairF* pairs;
+    void GetPair(int id, float* outA, float* outB);
+};
+void Table::GetPair(int id, float* outA, float* outB) {
+    int idx = g_input->GetIndex(id);
+    *outA = pairs[idx].a;
+    *outB = pairs[idx].b;
 }

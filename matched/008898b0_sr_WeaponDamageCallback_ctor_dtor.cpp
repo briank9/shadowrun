@@ -1,21 +1,18 @@
-// STATUS: MATCH
-namespace sr {
-struct WeaponDamageCallback {
-  unsigned f4;
-  unsigned char f8;
-  WeaponDamageCallback(int p2, unsigned char p3);
-  virtual ~WeaponDamageCallback() throw() {}
-};
-}
-
 // FUNCTION: 008898b0
-sr::WeaponDamageCallback::WeaponDamageCallback(int p2, unsigned char p3) {
-  f4 = 0;
-  if (p2 != 0) {
-    f4 = *(unsigned*)(p2 + 4);
-    f8 = p3;
-    return;
-  }
-  f4 = 0;
-  f8 = p3;
+struct Target { int f0; int id; };
+struct WeaponDamageCallback {
+    virtual void v0();
+    int id;
+    unsigned char flag;
+    WeaponDamageCallback(Target* t, unsigned char f);
+};
+WeaponDamageCallback::WeaponDamageCallback(Target* t, unsigned char f) {
+    id = 0;
+    if (t) {
+        id = t->id;
+        flag = f;
+    } else {
+        id = 0;
+        flag = f;
+    }
 }

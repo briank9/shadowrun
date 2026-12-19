@@ -1,38 +1,21 @@
-// STATUS: MATCH
-// Anim::AnimAimPoseHolder::vf0D: thiscall, float arg; calls virtual slot 13 (0x34) of each item with (float, 1); returns false (al = 0).
-struct AimPose {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-    virtual void s6();
-    virtual void s7();
-    virtual void s8();
-    virtual void s9();
-    virtual void s10();
-    virtual void s11();
-    virtual void s12();
-    virtual void Apply(float f, int k);
+// FUNCTION: 004a1fc0
+// FLAGS: /O2 /Gy /EHsc
+struct Pose {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
+    virtual void v0c();
+    virtual void vf34(float f, int flag);
 };
-
-struct AimPoseHolder {
-    int pad_0;
-    int pad_4;
-    AimPose** items_08;
-    int count_0c;
+struct AnimAimPoseHolder {
+    int f0, f4;
+    Pose** items;
+    int count;
     bool vf0D(float f, int unused);
 };
-
-// FUNCTION: 004a1fc0
-bool AimPoseHolder::vf0D(float f, int unused) {
-    int i = 0;
-    if (count_0c > 0) {
-        do {
-            items_08[i]->Apply(f, 1);
-            i = i + 1;
-        } while (i < count_0c);
+bool AnimAimPoseHolder::vf0D(float f, int unused) {
+    for (int i = 0; i < count; i++) {
+        items[i]->vf34(f, 1);
     }
     return false;
 }

@@ -1,16 +1,21 @@
-// STATUS: MATCH
 // FUNCTION: 00416ca0
-extern void* DAT_011e18b8;
-extern int DAT_011e7800;
-extern char CSettings_Control_Xbox_Buttons_vftable[];
-void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
-struct ClearVectorMembers { void Clear(); };
-int __stdcall CSettings_Control_Xbox_Buttons_ctor_dtor(void* p) {
-  if (p != 0) {
-    *(void**)p = CSettings_Control_Xbox_Buttons_vftable;
-    DAT_011e7800 = 0;
-    ((ClearVectorMembers*)((char*)p + 0x58))->Clear();
-    Mem_FreeOrRelease(p, DAT_011e18b8);
-  }
-  return 0;
+extern void __stdcall FreeMem(void* p, void* alloc);
+void* g_alloc;
+void* g_inst;
+struct Sub {
+    void Cleanup();
+};
+struct CSettings_Control_Xbox_Buttons {
+    virtual void v0();
+    unsigned char pad[0x54];
+    Sub sub;
+    __forceinline ~CSettings_Control_Xbox_Buttons() {
+        g_inst = 0;
+        sub.Cleanup();
+    }
+    void operator delete(void* p) { FreeMem(p, g_alloc); }
+};
+int __stdcall DestroyCtrl(CSettings_Control_Xbox_Buttons* p) {
+    delete p;
+    return 0;
 }
