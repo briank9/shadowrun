@@ -1,0 +1,3 @@
+008b8c10	28.8	28.8	stuck	SHAPE	Baseline 28.8% (+8 bytes, insn 90%); skipped
+00808e80	71.2	71.2	stuck	CODEGEN	5 goto/ternary/negation variants tested (g3_1386) <= 71.2% (removing goto dropped to 44.1%)
+00b96112	49.0	39.1	stuck	FLAGS	Baseline 39.1% vs status 49.0%; skipped
