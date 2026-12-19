@@ -1,0 +1,5 @@
+0069ee90	100.0	5	1	default	MATCH: if (m_04 == 2) fnA(b,c); else fnB(b,c); (32/32B)
+00a3c310	100.0	5	1	default	MATCH: v3(f, m_10, b, c); (32/32B)
+00a3fca0	100.0	5	1	default	MATCH: v3(f, m_10, b, c); (32/32B)
+00a40b40	100.0	5	1	default	MATCH: v3(f, m_10, b, c); (32/32B)
+00a4a220	100.0	10	2	default	MATCH: scalar deleting dtor via g_free fn ptr (32/32B)
