@@ -1,0 +1,1 @@
+00ad36b0	51.1	51.1	NO_CHANGE	partial	matched/00ad36b0_Script_ScanOpcodeFlags.cpp SP1 51.1% RTM 51.1% (88/88B); 14 non-volatile switch/flag variants <=23.9% (4.5% under /O1 /Os)
