@@ -1,4 +1,4 @@
-// STATUS: 7.7% list walk shape is right; the global is loaded into ecx (orig eax) and the loop top has an alignment nop the original lacks
+// STATUS: 12.6% (was 7.7%) hoisted `RtpcNode* head = g_RtpcList->head;` before loop; global reg and loop align nop still differ
 // Audio_FlushRtpcList: walks the RTPC list (circular, sentinel at head+4 of the global), pushes the dirty values to
 // AK::SoundEngine::SetRTPCValue, then skips over the entries with the flag at +0x15 set.
 struct RtpcItem {
@@ -34,7 +34,8 @@ void Audio_FlushRtpcList(char param_1) {
   RtpcNode* p5;
   RtpcNode* p3;
   RtpcNode* p4;
-  if (param_1 != 0 && (p5 = g_RtpcList->head->f0) != g_RtpcList->head) {
+  RtpcNode* head = g_RtpcList->head;
+  if (param_1 != 0 && (p5 = head->f0) != head) {
     {
       do {
         RtpcItem* pf = p5->item;
@@ -61,7 +62,7 @@ void Audio_FlushRtpcList(char param_1) {
             p5 = p4;
           }
         }
-      } while (p5 != g_RtpcList->head);
+      } while (p5 != head);
     }
   }
 }
