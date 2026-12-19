@@ -1,0 +1,3 @@
+00b1f890	100.0	120	2	/O2 /Gy /EHsc /arch:SSE2	MATCH; __fastcall with extern growDoubleCopy
+00b90987	0.0	30	0	/O1 /Gy	skipped; custom-reg Xui helper, moved to next batch
+00a4e6b0	100.0	180	4	/O2 /Gy /EHsc /arch:SSE2	MATCH; hkString::operator+ with int* hdr writes
