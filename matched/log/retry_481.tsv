@@ -1,0 +1,2 @@
+00bc45f0	71.4	71.4	NO_CHANGE	partial	g4_1 fails D8016 (/arch:SSE2 /fp:strict); extern const float g_one hits 71.4% 217/217B; 30 variants <=71.4% (early xmm4 m_start[0] schedule diff)
+00bc46d0	71.4	71.4	NO_CHANGE	partial	clone of 00bc45f0; extern const float g_one hits 71.4% 217/217B
