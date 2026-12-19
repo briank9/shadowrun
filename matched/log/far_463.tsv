@@ -1,0 +1,2 @@
+00b064b0	9.5	9.5	NO_GAIN	HAVOK	1906B x87 blend switch; tested COMPILER: RTM (9.5%) and default flags (1.4%).
+00b07330	7.7	7.7	NO_GAIN	HAVOK	1707B x87 segment clip; tested COMPILER: RTM (7.7%) and default flags (3.5%).
