@@ -1,0 +1,1 @@
+00968600	68.0	2814	4	/O2 /Gy	baseline 68.0% (2823B vs 2814B, frame 0x194 vs 0x184); reusing Quat from or removing Vec3 start dropped to 65.3%/62.8%; removing align(16) on Quat kept 68.0%; deferred
