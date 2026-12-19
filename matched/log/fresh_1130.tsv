@@ -1,0 +1,5 @@
+00939c80	92.4	92	7	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 57.6% to 92.4%: /MD flag from sister 0049a6c0; add ecx,1 vs byte ptr [eax+4],0 order differs
+00939d50	92.4	92	1	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 57.6% to 92.4%: /MD flag from sister 0049a6c0
+00939e20	92.4	92	1	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 57.6% to 92.4%: /MD flag from sister 0049a6c0
+00939ef0	92.4	92	1	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 57.6% to 92.4%: /MD flag from sister 0049a6c0
+00939fc0	92.4	92	1	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 57.6% to 92.4%: /MD flag from sister 0049a6c0
