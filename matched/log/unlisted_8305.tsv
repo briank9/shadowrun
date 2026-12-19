@@ -1,0 +1,3 @@
+0051f480	100.0	689	3	-	operator= with ArrPair8 resize and InterlockedIncrement/Decrement RefObj copies
+005dccb0	0.0	691	0	-	skipped (triple loop w/ 7 helper calls + SSE2 double promotion)
+00a43d50	0.0	695	0	-	Havok skipped
