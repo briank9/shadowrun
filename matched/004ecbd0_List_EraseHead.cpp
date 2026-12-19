@@ -1,30 +1,29 @@
-// STATUS: 48.2% original copies nx through edx before the store; ours stores ebx directly
 // FUNCTION: 004ecbd0
-struct ListNode {
-    ListNode* next;
-    ListNode* prev;
-    int count;
+extern void __stdcall FreeMem(void* p, void* alloc);
+void* g_alloc;
+struct Node {
+    Node* next;
+    Node* prev;
 };
-
-struct ListState {
-    ListNode* head;
-    ListNode* cur;
+struct List {
+    int f0;
+    Node* head;
+    int size;
+};
+struct Iter {
+    List* list;
+    Node* cur;
     void EraseHead();
 };
-
-extern void* DAT_011e86d8;
-void __stdcall Mem_FreeOrRelease(void* p, void* alloc);
-
-void ListState::EraseHead()
-{
-    ListNode* node = cur;
-    ListNode* nx = node->next;
-    ListNode* h = head;
-    if (node != h->prev) {
-        node->prev->next = nx;
-        node->next->prev = node->prev;
-        Mem_FreeOrRelease(node, DAT_011e86d8);
-        h->count = h->count - 1;
+void Iter::EraseHead() {
+    Node* n = cur;
+    Node* next = n->next;
+    List* l = list;
+    if (n != l->head) {
+        n->prev->next = n->next;
+        n->next->prev = n->prev;
+        FreeMem(n, g_alloc);
+        --l->size;
     }
-    cur = nx;
+    cur = next;
 }

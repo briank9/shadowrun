@@ -1,24 +1,20 @@
-// STATUS: MATCH
-// Obj_CheckCountSetState3
-struct S_009085f0 {
-  char pad_0[0xd4];
-  int count_d4;
-  char pad_d8[0xe8 - 0xd8];
-  int limit_e8;
-  int state_ec;
-  float f_f0;
-  bool CheckCountSetState3();
-};
 // FUNCTION: 009085f0
-bool S_009085f0::CheckCountSetState3()
-{
-  int c = count_d4;
-  if (c <= -1 || limit_e8 >= c) {
+struct Obj {
+    unsigned char pad0[0xd4];
+    int fd4;
+    unsigned char pad1[0x10];
+    int fe8;
+    int fec;
+    float ff0;
+    bool CheckAndSet();
+};
+bool Obj::CheckAndSet() {
+    if (fd4 > -1 && fe8 < fd4) {
+        if (fec != 3) {
+            fec = 3;
+            ff0 = 0.0f;
+        }
+        return true;
+    }
     return false;
-  }
-  if (state_ec != 3) {
-    state_ec = 3;
-    f_f0 = 0.0f;
-  }
-  return true;
 }

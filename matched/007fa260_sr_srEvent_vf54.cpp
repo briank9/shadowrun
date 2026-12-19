@@ -1,28 +1,18 @@
-// STATUS: MATCH
 // FUNCTION: 007fa260
-struct SlotMgr {
-    int GetSlotValue(int* p);
+struct Mgr {
+    void* Get(int* pidx);
 };
-
-extern SlotMgr* g_1279074;
-
-namespace sr {
+Mgr* g_mgr;
 struct srEvent {
-    char pad_0[0x130];
-    char* f_130;
+    unsigned char pad0[0x130];
+    unsigned char* flags;
     void vf54();
 };
-}
-
-void sr::srEvent::vf54()
-{
-    int i = 0;
-    do {
-        int local = i;
-        int r = g_1279074->GetSlotValue(&local);
-        if (r != 0) {
-            f_130[i] = 1;
+void srEvent::vf54() {
+    for (int i = 0; i < 4; ++i) {
+        int idx = i;
+        if (g_mgr->Get(&idx)) {
+            flags[i] = 1;
         }
-        i = i + 1;
-    } while (i < 4);
+    }
 }

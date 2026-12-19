@@ -1,20 +1,14 @@
-// STATUS: MATCH
 // FUNCTION: 0079df70
-struct E20 {
-    float a;
-    float b;
-    float c;
-    float d;
+struct Item {
+    float a, b, c, d;
     int e;
 };
-
-void Struct_AssignRange20(E20* p, E20* end, const E20* src)
-{
-    for (; p != end; p = p + 1) {
-        p->a = src->a;
-        p->b = src->b;
-        p->c = src->c;
-        p->d = src->d;
-        p->e = src->e;
+void __cdecl AssignRange20(Item* first, Item* last, const Item* val) {
+    for (; first != last; ++first) {
+        first->a = val->a;
+        first->b = val->b;
+        first->c = val->c;
+        first->d = val->d;
+        first->e = val->e;
     }
 }

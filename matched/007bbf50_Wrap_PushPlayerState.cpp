@@ -1,32 +1,25 @@
-// STATUS: MATCH
 // FUNCTION: 007bbf50
-struct PlayerState16 {
-    double key;
-    float value;
+struct Global {
+    unsigned char pad[0x30];
+    double time;
 };
-
-struct Vec16 {
-    void PushBack(PlayerState16* e);
+Global* g_global;
+struct State {
+    double time;
+    float val;
+    int pad;
 };
-
-struct PlayerStateOwner {
-    char pad_0[0xba8];
-    Vec16 vec;
-    void Wrap_PushPlayerState(float* p);
+struct Queue {
+    void Push(const State* s);
 };
-
-struct PlayerStateSource {
-    char pad_0[0x30];
-    double key;
+struct Obj {
+    unsigned char pad[0xba8];
+    Queue q;
+    void PushState(const float* pval);
 };
-
-extern PlayerStateSource* g_0126deec;
-
-void PlayerStateOwner::Wrap_PushPlayerState(float* p)
-{
-    PlayerState16 e;
-    float f = *p;
-    e.value = f;
-    e.key = g_0126deec->key;
-    vec.PushBack(&e);
+void Obj::PushState(const float* pval) {
+    State s;
+    s.val = *pval;
+    s.time = g_global->time;
+    q.Push(&s);
 }

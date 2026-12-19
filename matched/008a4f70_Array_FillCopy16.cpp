@@ -1,26 +1,13 @@
-// STATUS: MATCH
 // FUNCTION: 008a4f70
-struct E24 {
-    int a;
-    int b;
-    int c;
-    int d;
-    int e;
-    int f;
+inline void* operator new(unsigned int, void* p) { return p; }
+struct Item {
+    int f0, f4, f8, fc, f10, f14;
+    Item(const Item& o) : f0(o.f0), f8(o.f8), fc(o.fc), f10(o.f10) {}
 };
-
-void Array_FillCopy16(E24* dst, unsigned int count, E24* src)
-{
-    if (count > 0) {
-        do {
-            if (dst != 0) {
-                dst->a = src->a;
-                dst->c = src->c;
-                dst->d = src->d;
-                dst->e = src->e;
-            }
-            count = count - 1;
-            dst = dst + 1;
-        } while (count > 0);
+void __cdecl FillCopy16(Item* dst, unsigned int count, const Item* val) {
+    for (; count > 0; --count, ++dst) {
+        if (dst) {
+            new (dst) Item(*val);
+        }
     }
 }

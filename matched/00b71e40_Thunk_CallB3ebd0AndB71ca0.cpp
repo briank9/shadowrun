@@ -1,14 +1,14 @@
-// STATUS: MATCH
-// Thunk_CallB3ebd0AndB71ca0
-__declspec(align(16)) struct Buf60 { float m[12]; void Compute(int a); };
-struct S_00b71e40 {
-  void DrawAxes(Buf60* b, float f, int i);
-  void Thunk(int p1, float p2, int p3);
-};
 // FUNCTION: 00b71e40
-void S_00b71e40::Thunk(int p1, float p2, int p3)
-{
-  Buf60 b;
-  b.Compute(p1);
-  DrawAxes(&b, p2, p3);
+struct __declspec(align(16)) Aligned {
+    int d[12];
+    void Init(int a);
+};
+struct Obj {
+    void Call(Aligned* p, float f, int c);
+    void Thunk(int a, float f, int c);
+};
+void Obj::Thunk(int a, float f, int c) {
+    Aligned tmp;
+    tmp.Init(a);
+    Call(&tmp, f, c);
 }
