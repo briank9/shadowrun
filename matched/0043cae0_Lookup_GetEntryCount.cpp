@@ -1,4 +1,4 @@
-// STATUS: 54.5% Output register scheduling and branch offsets differ
+// STATUS: 86.6% Exact 97/97B; non-zero path byte-identical, zero-path store order differs
 struct Entry { int pad; int *begin, *end; };
 struct Table {
     int pad[4];
@@ -15,11 +15,11 @@ extern Preferences* current;
 struct Result { int pad, count; };
 struct Query {
     int pad[2], index;
-    int count(Result*, int*);
+    int count(Result* __restrict, int* __restrict);
 };
 
 // FUNCTION: 0043cae0
-int Query::count(Result* result, int* handled) {
+int Query::count(Result* __restrict result, int* __restrict handled) {
     int n;
     if (!current->ready)
         n = 0;
@@ -27,7 +27,7 @@ int Query::count(Result* result, int* handled) {
         Entry* entry = current->table.lookup(current->table.keys[index]);
         n = entry->begin == 0 ? 0 : entry->end - entry->begin;
     }
-    result->count = n;
     *handled = 1;
+    result->count = n;
     return 0;
 }
