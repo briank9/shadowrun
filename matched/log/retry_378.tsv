@@ -1,0 +1,1 @@
+00953900	32.8	1	Y	/O2 /Gy /EHsc /arch:SSE2 /MD	confirmed 32.8%; RTM/Ox 32.8, /O1 11.7, 1310 compile fail (__thiscall)

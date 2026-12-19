@@ -1,0 +1,1 @@
+005e5ca0	32.1	1	Y	/O2 /Gy /EHsc /arch:SSE2 /MD	confirmed 32.1%; RTM/Ox 32.1, /O1 11.3, 1310 compile fail (noalias)
