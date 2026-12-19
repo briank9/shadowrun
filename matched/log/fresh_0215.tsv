@@ -1,0 +1,5 @@
+00a69e20	MATCH	100.0	00a69e20_hkConvexTransformShape_vf05.cpp	NOFILE	vf05 stride 0x60
+00a718a0	PARTIAL	3.1	00a718a0_hkConvexPieceShape_vf09.cpp	NOFILE	x87 Vec4 copy loop layout diff
+00a85240	MATCH	100.0	00a85240_hkConvexListAgent_vf09.cpp	NOFILE	x87 float dispatch
+00ab2090	MATCH	100.0	00ab2090_hkSphereMotion_vf14.cpp	NOFILE	x87 align(16) Vec4 scale + vf48
+00ab8bb0	MATCH	100.0	00ab8bb0_hkKeyframedRigidMotion_vf19.cpp	NOFILE	hkRefPtr setter +0x120
