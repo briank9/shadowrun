@@ -1,11 +1,8 @@
-// STATUS: 72.7% partial; see log
-extern int g_a_008877c0;
-extern int g_b_008877c0;
-
-struct Pair8877c0 { int a; int b; };
-
+// STATUS: MATCH (return Pair(g_a, g_b) by value)
+// FLAGS: /O2 /Gy
+extern int g_a, g_b;
+struct Pair { int a, b; Pair(int x, int y) : a(x), b(y) {} };
 // FUNCTION: 008877c0
-void Fn_008877c0(Pair8877c0* o) {
-  o->a = g_a_008877c0;
-  o->b = g_b_008877c0;
+Pair __cdecl Fn() {
+    return Pair(g_a, g_b);
 }

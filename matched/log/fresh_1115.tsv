@@ -1,0 +1,4 @@
+004ea930	60.0	60.0	partial	unchanged: tested 6 variants (O2/O1, temporaries, operand orders)
+005063e0	60.0	60.0	partial	unchanged: tested 7 variants (embedded InplaceArr, init list, O1, Havok flags)
+00555610	60.0	60.0	partial	unchanged: tested 7 variants (stdcall, fastcall, cdecl, volatile, 1310, O1, int arg)
+00b56390	60.0	100.0	match	return hkBool by value from FUN_00b56390(const Pair56&, const Pair56&)

@@ -1,0 +1,3 @@
+008877c0	72.7	100.0	match	return Pair(g_a, g_b) by value using constructor
+00974c60	72.7	72.7	partial	unchanged: tested 5 variants (O1, pop_heap style, EHs-c-, last[-1])
+00acbdd0	72.7	77.8	partial	return i inside loop / return -1 after with Havok flags improves 72.7->77.8
