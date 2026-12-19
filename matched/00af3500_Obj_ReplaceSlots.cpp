@@ -1,4 +1,4 @@
-// STATUS: 96.1% Original takes slots in eax, fastcall uses edx. Body matches after setup.
+// STATUS: MATCH
 struct Object {
     virtual ~Object();
     unsigned short size;
@@ -12,11 +12,15 @@ struct Object {
 struct Slot { Object* object; };
 
 // FUNCTION: 00af3500
-void __fastcall Obj_ReplaceSlots(Slot** replacements, Slot*** slots) {
+static __declspec(noinline) void Obj_ReplaceSlots(Slot*** slots, Slot** replacements) {
     for (int i = 0; i < 2; ++i) {
         if (replacements[i]) {
             (*slots[i])->object->Release();
             *slots[i] = replacements[i];
         }
     }
+}
+
+void Obj_ReplaceSlots_Caller(Slot*** a, Slot** b) {
+    Obj_ReplaceSlots(a, b);
 }

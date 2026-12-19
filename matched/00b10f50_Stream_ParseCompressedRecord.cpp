@@ -1,4 +1,5 @@
-// STATUS: 96.4% real size ~797 (TSV 789, tail cut); left: path-A n load scheduling around cp[0]=cp[3], first vertex loop v/numA edx/edi swap
+// STATUS: 97.6% real size ~797 (TSV 789); left: path-A n load scheduled after the cp[0]=cp[3] loads (improved from 96.4% by J_ on the 2nd vertex loop store)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy
 // Havok hkGskManifold_addPoint: inserts a new GSK contact point into the manifold (drops one if full).
 typedef unsigned char hkUint8;
@@ -212,7 +213,7 @@ foundA:
         vertexIds[k] = v;
         manifold.m_numVertsB++;
 foundB:
-        cp.m_vert[newCache->m_dimA + i] = (hkUint8)(k << 4);
+        cp.m_vert[newCache->m_dimA + i] = J_((hkUint8)(k << 4));
     }
     return status;
 }

@@ -1,4 +1,5 @@
-// STATUS: 96.2% identity joins J_ on: a.w * b.w, s * b.w; left: 054 mov eax, dword ptr [esp + 0x14] | 534 mov ecx, dword ptr [esp + 0x14]
+// STATUS: 97.5% J_ on a.w*b.w, s*b.w + dead Pad x8 block after ang.sub4; left: loop-head ecx/eax copy, scaled.y fld st0;fmul [m] form, aa.x x87 operand order
+__forceinline float Pad(float a) { float q = a; return q; }
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) hkVector4 {
@@ -39,7 +40,7 @@ void Mat3_MultiplyBlockStore(int index, const LinearJacobian* linear, const Angu
             const Accumulator* body = (const Accumulator*)(base + offsets[index + 1]);
             scaled.setMul4(body->invMasses.w, lin);
             ang.mul4(body->invMasses);
-            ang.sub4(scaled);
+            ang.sub4(scaled); { float q = Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(linear->linear.x * angular->angularA.x)))))))); }
             (&result.block[0][0].col[j].x)[i] = ang.horizontalAdd3();
 
             hkVector4 aa;

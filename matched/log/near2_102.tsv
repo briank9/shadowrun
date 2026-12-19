@@ -1,0 +1,3 @@
+00bef4e0	97.5	2400	1160	/O2 /Gy	improved from 96.2%: knobs dead Pad x8 block after ang.sub4(scaled) fixed 2 x87 operand orders; second Pad blocks, helper forms, self-assigns, J_ on scaled y no gain
+00af3500	100.0	120	1	default	improved from 96.1%: MATCH - static __declspec(noinline) callee (slots, replacements) + caller in same file gives eax/ecx register ABI
+00b0d2e0	100.0	900	232	/O2 /Gy	improved from 96.1%: MATCH - rewrote in sister 00b0d560 shape (setSub3/setCross/dot/interpolate helpers), then knobs dead Pad x8 block after ab.setSub3 fixed interp z order

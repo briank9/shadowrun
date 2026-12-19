@@ -1,4 +1,4 @@
-// STATUS: 96.3% x87 fld and fmul operand order differs only at the second row x component
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 struct Vec4 {
   float x, y, z, w;
@@ -16,7 +16,9 @@ struct Mat3x4 {
 
 // FUNCTION: 00b41390
 void Mat3x4::ScaleCopy(float scale, const Mat3x4 &m) {
-  a.setMul(scale, m.a);
-  b.setMul(scale, m.b);
-  c.setMul(scale, m.c);
+  const Mat3x4* p = &m;
+  Mat3x4* q = this;
+  q->a.setMul(scale, p->a);
+  q->b.setMul(scale, p->b);
+  q->c.setMul(scale, p->c);
 }

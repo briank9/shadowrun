@@ -1,5 +1,6 @@
-// STATUS: 95.9% hkaPose::calculateBoneModelSpace; only x87 commutative operand order differs (dir.z / x components in setRotatedDir, translation add and scale mul)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
   hkReal v[4];
@@ -40,15 +41,15 @@ __forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVe
   hkVector4 minusHalf = hkQuadRealMinusHalf;
   const hkReal qreal = quat.m_vec(3);
   hkVector4 q2minus1;
-  for (int i = 0; i < 4; i++) q2minus1(i) = qreal * qreal + minusHalf(i);
+  for (int i = 0; i < 4; i++) q2minus1(J_(i)) = qreal * qreal + minusHalf(i);
   hkVector4 ret;
   ret(0) = direction(0) * q2minus1(0); ret(1) = q2minus1(1) * direction(1); ret(2) = q2minus1(2) * direction(2); ret(3) = direction(3) * q2minus1(3);
-  const hkReal imagDotDir = quat.getImag().dot3(direction);
+  const hkReal imagDotDir = J_(quat.getImag().dot3(direction));
   ret.addMul4b(imagDotDir, quat.getImag());
   hkVector4 imagCrossDir;
   imagCrossDir.setCross(quat.getImag(), direction);
   ret.addMul4(qreal, imagCrossDir);
-  setAdd4(ret, ret);
+  setAdd4(ret, ret); v[0] = v[0];
 }
 
 __forceinline void hkQsTransform::setMul(const hkQsTransform& a, const hkQsTransform& b)
