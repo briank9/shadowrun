@@ -1,23 +1,19 @@
-// STATUS: 35.5% register roles swapped: original keeps this in eax and src in ecx
-#pragma pack(push, 4)
-struct Vec2 { float x; float y; };
+// STATUS: 40.6% improved from 35.5% (this=eax fixed; movq xmm0 at +0xc remains)
+// FUNCTION: 0x006acdf0
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+struct Vec2 { float x, y; };
 struct Rec {
-  int a; int b; int c;
-  Vec2 q;
-  int d; int e; float f;
-  char pad_20[0x10];
-  int z;
-  // FUNCTION: 006acdf0
-  void Assign(int x, const Rec* s);
+    int f0; int f4; int f8;
+    Vec2 fc;
+    int f14; int f18;
+    float f1c;
+    char pad[0x10];
+    int f30;
+    Rec(int a, const Rec* s);
 };
-#pragma pack(pop)
-void Rec::Assign(int x, const Rec* s) {
-  a = x;
-  b = s->b;
-  c = s->c;
-  q = s->q;
-  d = s->d;
-  e = s->e;
-  f = s->f;
-  z = 0;
+// FUNCTION: 006acdf0
+Rec::Rec(int a, const Rec* s) {
+    f0 = a; f4 = s->f4; f8 = s->f8;
+    fc = s->fc;
+    f14 = s->f14; f18 = s->f18; f1c = s->f1c; f30 = 0;
 }

@@ -1,14 +1,15 @@
-// STATUS: 23.4% guessed lookup then field check then dispatch; flow and stack args not matched
-struct Ob9 { char pad[0xe0]; unsigned* e0; };
-int __stdcall Lookup9(void* a, void* b);
-extern void* g_tag9;
-int __stdcall Ob9_Do(Ob9* o, void* a, void* b);
-
+// STATUS: MATCH (100.0% byte-identical, 60 bytes)
+// FUNCTION: 0x00b815ff
+// FLAGS: /O1 /Gy
+extern void* g_ctx;
+struct Sub { int pad; };
+struct Obj { char pad[0xe0]; Sub* sub; };
+Obj* __stdcall Lookup(void* a, void* ctx);
+long __stdcall Forward(Sub* sub, void* b, void* c);
 // FUNCTION: 00b815ff
-int __stdcall Ob9_Entry(void* p, void* q)
-{
-    Ob9* o = (Ob9*)Lookup9(g_tag9, p);
-    if (!o) return (int)0x80300016;
-    if (!o->e0) return (int)0x80070057;
-    return Ob9_Do(o, p, q);
+long __stdcall FUN_00b815ff(void* a, void* b, void* c) {
+    Obj* o = Lookup(a, g_ctx);
+    if (!o) return (long)0x80300016;
+    if (!o->sub) return (long)0x80070057;
+    return Forward(o->sub, b, c);
 }

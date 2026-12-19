@@ -1,26 +1,22 @@
+// STATUS: MATCH (100.0% byte-identical, 64 bytes)
+// FUNCTION: 0x00b78330
 // FLAGS: /O1 /Gy
-// STATUS: 37.5% original keeps a separate E_OUTOFMEMORY join with a jmp; the field init and store order differ
+void* __stdcall Alloc(unsigned int sz);
 struct Obj {
-  void* f0;
-  unsigned int f4;
-  unsigned int f8;
-  int fc;
-  unsigned int f10;
-  unsigned int f14;
+    void* p0;
+    int f4;
+    int f8;
+    int fc;
+    int f10;
+    int f14;
+    Obj() : f4(0), fc(-1), f10(0), f8(1), f14(1) {}
+    static void* operator new(unsigned int sz) { return Alloc(sz); }
 };
-void* __stdcall Alloc18(unsigned int n);
 // FUNCTION: 00b78330
-int __stdcall Make(void* a1, Obj** out) {
-  Obj* o = (Obj*)Alloc18(0x18);
-  if (o) {
-    o->f4 = 0;
-    o->fc = -1;
-    o->f8 = 1;
-    o->f10 = 0;
-    o->f14 = 1;
-  }
-  if (!o) return (int)0x8007000e;
-  o->f0 = a1;
-  *out = o;
-  return 0;
+long __stdcall FUN_00b78330(void* p, Obj** out) {
+    Obj* o = new Obj();
+    if (!o) return (long)0x8007000e;
+    o->p0 = p;
+    *out = o;
+    return 0;
 }
