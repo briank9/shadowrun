@@ -1,0 +1,3 @@
+00a7df90	Havok::FUN_00a7df90	PARTIAL	98.8	already 98.8% on main
+00aa96d0	Havok::LthkWorld::getPenetrations	PARTIAL	98.8	already 98.8% on main; stack-slot coloring remains
+00c0bd10	Havok::Physics_SolveContactPair	PARTIAL	98.8	already 98.8% on main; x87 commutative operand order remains

@@ -1,0 +1,3 @@
+00b265f0	Havok::Broadphase_CollectBitPairs	PARTIAL	98.7	already 98.7% on main; two stack reloads swapped
+00bc5900	Physics_IntegrateFrameState	PARTIAL	98.7	already 98.7% on main; SSE operand order remains
+00c17fa0	Havok::Constraint_ComputeResidualTerm	PARTIAL	98.7	already 98.7% on main; 8 horizontalAdd3 order/swap variants tested, max 98.7%
