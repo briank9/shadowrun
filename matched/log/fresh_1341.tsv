@@ -1,0 +1,4 @@
+004390e0	16.7	0	yes	/O2 /Gy /EHsc	unchanged 16.7% baseline after 3 variants (/O1, /O2 /EHs-c-, bool/uchar)
+005910c0	16.7	0	yes	/O2 /Gy /EHsc	unchanged 16.7% baseline after 3 variants (/O1, /O2 /EHs-c-, bool/uchar)
+005d7700	16.7	0	yes	/O1 /Gy	unchanged 16.7% baseline after 3 variants (/O2 /EHs-c-, /O2 /EHsc, /O1 /EHs-c-)
+0077b9f0	100.0	0	yes	/O2 /Gy /EHsc	MATCH: switch (a) { case 0: return 0; case 1: return 0; default: return 0; }
