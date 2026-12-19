@@ -1,0 +1,2 @@
+006a5c30	98.6	98.6	partial	unchanged: existing 98.6% partial kept
+007a8360	98.6	98.6	partial	unchanged: tested 6 head-unlink assignment orders; store vs mov esi,ebp order unchanged
