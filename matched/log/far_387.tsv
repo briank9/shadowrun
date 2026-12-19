@@ -1,0 +1,3 @@
+0098a210	19.7	15	1	default	RTM compile fail (__readeflags/__writeeflags), noflags 5.1%; no improvement
+00ba8d95	76.8	15	1	default	RTM 76.8%, noflags 16.1%; no improvement
+0084b4b0	87.7	15	1	default	RTM 87.7%, noflags 87.7%; no improvement (619B, insn 93%)
