@@ -1,0 +1,1 @@
+00524580	79.7%	10	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	baseline SP1 79.7%; /Ox 79.7%, /fp:fast 79.7%, RTM 74.4%, 1310 5.7%, /O1 3.6%
