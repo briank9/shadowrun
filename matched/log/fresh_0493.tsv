@@ -1,0 +1,3 @@
+00a88e50	PARTIAL	40.0	hkTransformAgent::ctor_dtor exact through 0x48 and sub esp, 0xd4
+00b6f0c0	PARTIAL	20.0	Havok_FUN_00b6f0c0 partial (191 vs 195 bytes)
+00bc89b0	PARTIAL	20.0	FUN_00bc89b0 partial (194 vs 195 bytes)
