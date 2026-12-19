@@ -1,0 +1,5 @@
+00ab1740	MATCH	100.0	00ab1740_hkStiffSpringChainData_vf00.cpp	deleting dtor with hkArray<Item48> class 0x2a
+00ada240	PARTIAL	85.4	00ada240_Havok_FUN_00ada240.cpp	103/103B exact; single instruction reorder on m2/m1c
+00af8af0	MATCH	100.0	00af8af0_Havok_FUN_00af8af0.cpp	x87 1.0f / (float)sqrt((double)v) for 4 floats
+00b55ab0	MATCH	100.0	00b55ab0_Havok_FUN_00b55ab0.cpp	nested hkArray<Outer*>/<Inner*> strcmp search
+00b56760	MATCH	100.0	00b56760_Havok_FUN_00b56760.cpp	MI filter ctor + hkArray<int>
