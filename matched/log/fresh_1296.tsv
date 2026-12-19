@@ -1,0 +1,5 @@
+004b5570	25.0	16	5	/O2 /Gy	partial; sete vs jne/mov al,1/xor al,al
+0065bc20	25.0	72	2	/O2 /Gy	partial; matches main 25.0% baseline
+007ab3c0	100.0	54	4	/O2 /Gy	matched; sqrtf from math.h with /O2 /Gy
+009389e0	25.0	28	2	/O2 /Gy	partial; matches main 25.0% baseline
+00bb7250	25.0	36	2	/O2 /Gy	partial; matches main 25.0% baseline
