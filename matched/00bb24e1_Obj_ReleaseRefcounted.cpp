@@ -1,23 +1,24 @@
-// STATUS: MATCH
-// FLAGS: /O1 /Gy
-int __stdcall Obj_ReleaseRefcounted(int* p);
-void __stdcall Obj_FreeTwoBuffers_00bb65c5(int* p);
-void __stdcall SafeFree_Object(void* p);
-
 // FUNCTION: 00bb24e1
-int __stdcall Obj_ReleaseRefcounted(int* param_1)
-{
-    if (param_1 != 0) {
-        int* piVar1 = param_1 + 1;
-        *piVar1 = *piVar1 - 1;
-        if (*piVar1 == 0) {
-            Obj_ReleaseRefcounted((int*)param_1[0]);
-            if (param_1[0x11] != 0) {
-                SafeFree_Object((void*)param_1[0x11]);
-            }
-            Obj_FreeTwoBuffers_00bb65c5(param_1 + 0x17);
-            SafeFree_Object(param_1);
+// FLAGS: /O1 /Gy /GS-
+extern void __stdcall ReleaseInner(void* p);
+extern void __stdcall FreeObj(void* p);
+extern void __stdcall CleanupList(void* p);
+struct Obj {
+    void* f0;
+    int refcnt;
+    unsigned char pad[0x3c];
+    void* f44;
+    unsigned char pad2[0x14];
+    int f5c;
+};
+int __stdcall ReleaseRef(Obj* p) {
+    if (p && --p->refcnt == 0) {
+        ReleaseInner(p->f0);
+        if (p->f44) {
+            FreeObj(p->f44);
         }
+        CleanupList(&p->f5c);
+        FreeObj(p);
     }
     return 0;
 }

@@ -1,21 +1,23 @@
-// STATUS: MATCH
 // FUNCTION: 00515fe0
-struct Blk {
-    void CopyFromBlock(void* p);
+struct Sub {
+    void Reset(void* arg);
 };
-
-struct ObjResetThree {
-    char pad_0[0x84];
-    unsigned f84;
+struct Obj {
+    unsigned char pad0[0x84];
+    int f84;
+    unsigned char pad1[0x8];
+    Sub f90;
+    unsigned char pad2[0x2f];
+    int fc0;
+    unsigned char pad3[0x2c];
+    Sub ff0;
+    unsigned char pad4[0x15f];
+    Sub* f250;
     void ResetThree();
 };
-
-void ObjResetThree::ResetThree()
-{
-    char* base = (char*)this;
-    void* p = base + 0xc0;
-    ((Blk*)(base + 0xf0))->CopyFromBlock(p);
-    ((Blk*)(base + 0x90))->CopyFromBlock(p);
-    ((Blk*)*(int*)(base + 0x250))->CopyFromBlock(p);
-    f84 = f84 & 0xfffffffd;
+void Obj::ResetThree() {
+    ff0.Reset(&fc0);
+    f90.Reset(&fc0);
+    f250->Reset(&fc0);
+    f84 &= ~2;
 }

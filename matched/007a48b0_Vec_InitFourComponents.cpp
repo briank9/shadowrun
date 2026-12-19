@@ -1,15 +1,18 @@
-// STATUS: MATCH
 // FUNCTION: 007a48b0
-void __cdecl Vec_ResizeElems72(void* v, int n);
-void __cdecl Vec_ResizeStride12(void* v, int n);
-void __cdecl Vec_ResizeRecords0x6c(void* v, int n);
-void __cdecl Vec_ReadStreamRecords32(void* v, int n);
-
-void* Vec_InitFourComponents(void* v, int n)
-{
-    Vec_ResizeElems72(v, n);
-    Vec_ResizeStride12(v, n + 8);
-    Vec_ResizeRecords0x6c(v, n + 0x10);
-    Vec_ReadStreamRecords32(v, n + 0x18);
-    return v;
+extern void __cdecl Init0(void* dst, const void* src);
+extern void __cdecl Init1(void* dst, const void* src);
+extern void __cdecl Init2(void* dst, const void* src);
+extern void __cdecl Init3(void* dst, const void* src);
+struct Src {
+    double f0;
+    double f8;
+    double f10;
+    double f18;
+};
+void* __cdecl InitFour(void* dst, const Src* src) {
+    Init0(dst, &src->f0);
+    Init1(dst, &src->f8);
+    Init2(dst, &src->f10);
+    Init3(dst, &src->f18);
+    return dst;
 }

@@ -1,29 +1,28 @@
-// STATUS: MATCH
-// FLAGS: /O1 /Gy
-// Obj_ReleaseFiveMembers
-void __stdcall Release_427720(int p);
-struct Sub98 { void Finish(); };
-struct S_00b773af {
-  char pad_0[0x4c];
-  int m4c;
-  char pad_50[0x5c - 0x50];
-  int m5c;
-  int m60;
-  int m64;
-  int m68;
-  char pad_6c[0x78 - 0x6c];
-  int m78;
-  char pad_7c[0x98 - 0x7c];
-  Sub98 f98;
-  void ReleaseFiveMembers();
-};
 // FUNCTION: 00b773af
-void S_00b773af::ReleaseFiveMembers()
-{
-  Release_427720(m5c);
-  Release_427720(m64);
-  Release_427720(m68);
-  Release_427720(m78);
-  Release_427720(m4c);
-  f98.Finish();
+// FLAGS: /O1 /Gy /GS-
+extern void __stdcall FreeObj(void* p);
+struct Inner {
+    void Release();
+};
+struct Obj {
+    unsigned char pad0[0x4c];
+    void* f4c;
+    unsigned char pad1[0xc];
+    void* f5c;
+    int f60;
+    void* f64;
+    void* f68;
+    unsigned char pad2[0xc];
+    void* f78;
+    unsigned char pad3[0x1c];
+    Inner f98;
+    void ReleaseFive();
+};
+void Obj::ReleaseFive() {
+    FreeObj(f5c);
+    FreeObj(f64);
+    FreeObj(f68);
+    FreeObj(f78);
+    FreeObj(f4c);
+    f98.Release();
 }

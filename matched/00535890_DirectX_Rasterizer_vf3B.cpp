@@ -1,14 +1,18 @@
-// STATUS: MATCH
 // FUNCTION: 00535890
-struct Rasterizer {
-    char pad_0[4];
-    void* field_04;
-    void vf3B(int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9);
+struct Dev {
+    virtual void __stdcall v00(); virtual void __stdcall v01(); virtual void __stdcall v02(); virtual void __stdcall v03();
+    virtual void __stdcall v04(); virtual void __stdcall v05(); virtual void __stdcall v06(); virtual void __stdcall v07();
+    virtual void __stdcall v08(); virtual void __stdcall v09(); virtual void __stdcall v0A(); virtual void __stdcall v0B();
+    virtual void __stdcall v0C(); virtual void __stdcall v0D(); virtual void __stdcall v0E(); virtual void __stdcall v0F();
+    virtual void __stdcall v10(); virtual void __stdcall v11(); virtual void __stdcall v12(); virtual void __stdcall v13();
+    virtual void __stdcall v14(); virtual void __stdcall v15(); virtual void __stdcall v16(); virtual void __stdcall v17();
+    virtual int __stdcall vf18(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int zero);
 };
-
-void Rasterizer::vf3B(int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9)
-{
-    void* d = field_04;
-    typedef void (__stdcall *Fn)(void*, int, int, int, int, int, int, int, int, int);
-    ((Fn)(*(void***)d)[24])(d, p2, p3, p4, p5, p6, p7, p8, p9, 0);
+struct Rasterizer {
+    int f0;
+    Dev* dev;
+    int vf3B(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
+};
+int Rasterizer::vf3B(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8) {
+    return dev->vf18(a1, a2, a3, a4, a5, a6, a7, a8, 0);
 }
