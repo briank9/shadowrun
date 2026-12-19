@@ -1,0 +1,3 @@
+00a96050	8.8	35	yes	/O2 /Gy	partial; contact response struct layout diffs
+00a5c9e0	4.8	30	yes	/O2 /Gy	partial; packed convex vertices unpack loop
+00a5c320	24.3	50	yes	/O2 /Gy	partial; dllimport TlsGetValue + rdtsc plane raycast

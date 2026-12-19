@@ -1,0 +1,3 @@
+00b3d720	100.0	120	yes	/O2 /Gy	MATCH 641/641B hkQuaternion::setSlerp
+006294c0	17.9	60	yes	/O2 /Gy /arch:SSE2	partial; early-return branch placement diff
+00b434c0	8.4	40	yes	/O2 /Gy	partial; hkQsTransform loop frame/reg diffs
