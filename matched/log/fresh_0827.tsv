@@ -1,0 +1,3 @@
+00b71380	98.4	20	1	/O2 /Gy	unchanged vs main 98.4% (tested e<4 loop, inv*v[i], unrolled normalize3, do-while)
+00bab301	98.4	20	1	/O1 /Oy- /Gy	unchanged vs main 98.4% (params.height matches [esi+0x14] but swaps ebx/edi to 87.7%)
+005beee0	98.3	20	1	/O2 /Gy	unchanged vs main 98.3% (variants 1..4 scored 89.4%-98.3%)
