@@ -1,0 +1,3 @@
+00a4fa00	100.0	4	yes	/O2 /Gy /EHs-c- /GS-	hkStackTracer::ctor_dtor 257/257B match (dllimport + hkReferencedObject base)
+00a952d0	6.6	3	yes	/O2 /Gy /EHs-c- /GS-	hkGskBaseAgent::ctor_dtor 203/257B partial
+00b5e190	9.9	3	yes	/O2 /Gy /EHs-c- /GS-	Havok::hk_00b5e190 motion state init 293/258B partial
