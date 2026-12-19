@@ -1,0 +1,2 @@
+0047a370	35.5	180	6	/O2 /Gy /EHsc /arch:SSE2	kept existing 35.5% (1548B real size; throw() on Directory::Find gave 35.8% and removed EH states 0x14/0x13, but ebp=1/strchr caching and stack slot swap remain)
+008642e0	23.1	300	8	/O2 /Gy /EHsc /arch:SSE2	improved 21.3% -> 23.1%; fixed field_54 offset, volatile ResolveH, 4-arg Connect_RaiseParamError, Str ctor/dtor calls (46->40), new BipedProjectileChange EH states, exact sub esp 0x60

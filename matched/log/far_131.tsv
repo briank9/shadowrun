@@ -1,0 +1,2 @@
+0049fc30	44.8	120	3	/O2 /Gy /EHsc /arch:SSE2	kept existing 44.8% (1853B real size vs 1842B listed); loop base esi (+0x3c vs +0x48) and SSE regs differ
+0045ccc0	100.0	420	13	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH (0.5% -> 100.0%): full decomp from stub; inline WString ctor wrapper, local ptr static wcslen, ~WString local ptr p before g_heap, partial-inline placement new
