@@ -1,0 +1,2 @@
+00a585e0	10.3	10.3	NO_GAIN	HAVOK	1338B MeshShape::vf08; tested COMPILER: RTM (10.3%) and default flags (10.3%).
+00af2980	10.9	10.9	NO_GAIN	HAVOK	1207B hkCapsuleTriangleAgent3::process; tested COMPILER: RTM (7.4%) and default flags (6.5%).

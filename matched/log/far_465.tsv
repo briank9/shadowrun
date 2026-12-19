@@ -1,0 +1,2 @@
+00b4ef60	11.9	11.9	NO_GAIN	HAVOK	1220B hkVersionRegistry::getVersionPath; tested COMPILER: RTM (11.9%) and default flags (7.4%).
+00afe240	15.4	15.4	NO_GAIN	HAVOK	1264B Contact_ProcessPairCheck; tested COMPILER: RTM (15.4%) and default flags (4.1%).
