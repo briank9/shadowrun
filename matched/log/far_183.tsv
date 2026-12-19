@@ -1,0 +1,1 @@
+00638400	73.2	15	25	default	DEAD END: natType (+0xc) CSE into eax unchanged (original cmp ebx,[edi+0xc]; cmp [edi+0xc],3) across int/enum/ulong/gt2/case3/switch/volatile/RTM/flags; 1-byte shift persists

@@ -1,0 +1,1 @@
+00878970	48.7	2	1	default	baseline verified: 1302 vs 1311 bytes, stack frame 0x98 vs 0xa8 (matrix copy/vector spills shape diff)
