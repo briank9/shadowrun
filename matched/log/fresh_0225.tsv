@@ -1,0 +1,5 @@
+00a56330	MATCH	100.0	00a56330_Havok_FUN_00a56330.cpp	fresh_0225	Havok_FUN_00a56330 matched with MidBase ctor before vptr
+00a594e0	MATCH	100.0	00a594e0_Havok_FUN_00a594e0.cpp	fresh_0225	Havok_FUN_00a594e0 matched
+00a5ac00	MATCH	100.0	00a5ac00_Havok_FUN_00a5ac00.cpp	fresh_0225	Havok_FUN_00a5ac00 matched
+00a87b20	PARTIAL	0.0	00a87b20_hkSymmetricAgentLinearCast_hkListAgent_vf03.cpp	fresh_0225	hkSymmetricAgentLinearCast<hkListAgent>::vf03 symbol mismatch/unmatched
+00aae130	PARTIAL	63.2	00aae130_Havok_hk_00aae130.cpp	fresh_0225	Havok::hk_00aae130 partial (swapped ctx.a / ctx.self order)
