@@ -1,0 +1,3 @@
+00a6c610	1.1	15	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	draft partial; hkBoxShape vf07
+00a56380	2.0	15	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	draft partial; hkTriSampledHeightFieldBvTreeShape vf0A
+00a41fe0	0.9	15	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	draft partial; hkDefaultAnimatedReferenceFrame ctor
