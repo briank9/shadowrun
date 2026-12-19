@@ -1,0 +1,3 @@
+00b27ec0	0.0	2456	0	-	deferred large function (2456B)
+00719110	19.1	2701	0	/O2 /Gy	partial wide-string-to-enum parser (v2 2716B vs 2701B; tail-merged out=val vs edi caching)
+00bbdbc0	0.0	3450	0	-	deferred large function (3450B)
