@@ -1,0 +1,20 @@
+006eea90	100.0	58	0		already matched
+007154b0	10.3	58	0		skipped: stride 0x150 index diff
+0073bdd0	49.3	58	0		skipped: 457B switch/jump-table
+0073c070	100.0	58	0		already matched
+0075b160	100.0	58	0		already matched
+00787a30	1.7	58	0		skipped: Net_CreateConnectionIdentifier
+0079d4e0	100.0	58	0		already matched
+0081c6e0	100.0	58	0		already matched
+0081f290	100.0	58	0		already matched
+0084e1d0	100.0	58	0		already matched
+0085fd20	100.0	58	0		already matched
+0085fd60	100.0	58	0		already matched
+0085fda0	100.0	58	0		already matched
+00880f50	100.0	58	0		already matched
+00882bd0	100.0	58	0		already matched
+008c7c00	100.0	58	0		already matched
+008ef340	100.0	58	0		already matched
+009154f0	12.1	58	0		skipped: stride 0x44 index diff
+009534d0	100.0	58	0		already matched
+00988030	100.0	58	0		already matched
