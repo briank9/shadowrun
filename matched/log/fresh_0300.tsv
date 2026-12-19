@@ -1,0 +1,6 @@
+address	name	size	status	pct	file
+00a69210	hkConvexTranslateShape::vf00	95	DIFF	16.8	00a69210_hkConvexTranslateShape__vf00.cpp
+00a69ed0	hkConvexTransformShape::vf00	95	DIFF	16.8	00a69ed0_hkConvexTransformShape__vf00.cpp
+00a6a150	hkBaseObject::ctor_dtor	95	MATCH	100.0	00a6a150_hkBaseObject__ctor_dtor.cpp
+00a6bca0	hkBaseObject::ctor_dtor	95	MATCH	100.0	00a6bca0_hkBaseObject__ctor_dtor.cpp
+00aa0840	Havok_FUN_00aa0840	95	DIFF	91.6	00aa0840_Havok_FUN_00aa0840.cpp

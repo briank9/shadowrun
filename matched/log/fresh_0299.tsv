@@ -1,0 +1,6 @@
+address	name	size	status	pct	file
+00ee2e20	hkBallSocketChainData::ctor_dtor	94	DIFF	49.0	00ee2e20_hkBallSocketChainData__ctor_dtor.cpp
+00a5e8d0	hkPackedConvexVerticesShape::vf00	95	DIFF	24.5	00a5e8d0_hkPackedConvexVerticesShape__vf00.cpp
+00a5ff90	hkMultiRayShape::vf00	95	DIFF	24.5	00a5ff90_hkMultiRayShape__vf00.cpp
+00a61960	hkBaseObject::ctor_dtor	95	MATCH	100.0	00a61960_hkBaseObject__ctor_dtor.cpp
+00a64a20	hkExtendedMeshShape::ctor_dtor	95	MATCH	100.0	00a64a20_hkExtendedMeshShape__ctor_dtor.cpp
