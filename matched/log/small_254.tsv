@@ -1,0 +1,20 @@
+004ece60	100.0	51	0		already matched
+004ee9c0	100.0	51	0		already matched
+004f5780	100.0	51	0		already matched
+00505fe0	17.6	51	0	/O2 /Gy	partial v3 (44B vs 51B; missing edx=ecx-eax induction var)
+0051d9e0	100.0	51	0	/O2 /Gy	MATCH via switch(m_a8) inside if(flag) + explicit case returns
+005289d0	100.0	51	0		already matched
+00535540	100.0	51	0		already matched
+00538a50	100.0	51	0		already matched
+00555b00	100.0	51	0		already matched
+0055c930	100.0	51	0		already matched
+00594550	100.0	51	0		already matched
+005add60	100.0	51	0		already matched
+005bebb0	100.0	51	0		already matched
+005cc8a0	100.0	51	0		already matched
+00608660	100.0	51	0		already matched
+0060dbd0	100.0	51	0		already matched
+00611eb0	100.0	51	0		already matched
+00611ef0	100.0	51	0		already matched
+00645ff0	100.0	51	0		already matched
+0065fea0	100.0	51	0		already matched
