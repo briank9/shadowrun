@@ -64,11 +64,11 @@ Recent pace: **28 functions/hour** (at this pace the remaining 6,362 would take 
 
 ## Who is working on what
 
-_As of 2026-12-19 15:24 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-19 15:25 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank10 | 18: far_238, far_239, far_240, far_241, far_242, far_243, far_244, far_245, far_247, far_248, far_249, far_250 ... | 1,575 |
+| briank10 | 21: far_238, far_239, far_240, far_241, far_242, far_243, far_244, far_245, far_247, far_248, far_249, far_250 ... | 1,575 |
 | Steve | 31: havok_001, havok_002, havok_009, havok_010, havok_011, havok_012, havok_021, unlisted_8196, unlisted_8197, unlisted_8198, unlisted_8199, unlisted_8200 ... | 71 |
 | BumJamas2 | 5: far_013, far_172, far_173, far_174, near2_104 | 20 |
 | briank9 | - | 15 |
