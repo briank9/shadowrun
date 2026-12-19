@@ -1,0 +1,3 @@
+00ab1e70	hkSphereMotion::vf12	PARTIAL	96.9%	00ab1e70_hkSphereMotion_vf12.cpp	291/291B; single swapped instruction pair at prologue (mov eax, [ebp+8] vs fld [ecx+0xdc])
+00b5d530	Havok::hk_00b5d530	PARTIAL	28.0%	00b5d530_Havok_hk_00b5d530.cpp	x87 dot product and two 0x8c95e0 calls need scheduling match
+00b594c0	Havok::hk_00b594c0	PARTIAL	15.8%	00b594c0_Havok_hk_00b594c0.cpp	x87 sqrt and lerp clamp scheduling differ
