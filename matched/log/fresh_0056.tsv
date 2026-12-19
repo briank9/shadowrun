@@ -1,0 +1,5 @@
+00512260	100.0	26	2	/O2 /Gy /EHsc /arch:SSE2	new file, MATCH (o->vf17(this); o->m_flags |= 4;)
+00603b30	96.2	26	6	/O2 /Gy /EHsc /arch:SSE2	new file, 26/26B; arg2 [esp+0x6] vs [esp+0x7]
+00a4a3d0	100.0	26	1	/O2 /Gy /EHsc /arch:SSE2	new file, MATCH (m_w->Write(&b, 1); return this;)
+00a4f7b0	100.0	26	2	/O2 /Gy /EHsc /arch:SSE2	new file, MATCH (int return n > m_18)
+00a513e0	100.0	26	1	/O2 /Gy /EHsc /arch:SSE2	new file, MATCH (base sets m_refCount=1, derived sets m_crc=~init)
