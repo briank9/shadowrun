@@ -1,0 +1,5 @@
+00a5e890	hkBaseObject::ctor_dtor	55	MATCH	__declspec(novtable) subclass + (cap&0x80000000)==0 + masked cap local before getThreadMemory
+00a5ff20	hkBaseObject::ctor_dtor	55	MATCH	twin of 00a5e890 (+0x18/+0x10, cap*32)
+00a896a0	hkSymmetricAgentLinearCast<hkShapeCollectionAgent>::vf06	55	MATCH	Havok vf06
+00a916f0	hkMultiSphereAgent::vf06	55	MATCH	twin of 00a896a0
+00acb020	hkSimpleConstraintContactMgr::vf03	55	MATCH	Havok vf03

@@ -1,0 +1,5 @@
+005b1290	Array_FillVec4	55	MATCH	inline unused helper + do/while pointer loop
+005d4d60	Fill_Dword4Range	55	MATCH	byte-identical twin of 005b1290
+008014f0	Math_Lerp	55	96.4%	96.4% only fstp/fld [esp+0xc] vs [esp+0x8]
+008a0590	FUN_008a0590	55	52.7%	52.7% loads dest/last into ecx/edx early instead of out
+00a4f210	hkBufferedStreamWriter::vf05	55	MATCH	Havok buffered stream writer vf05
