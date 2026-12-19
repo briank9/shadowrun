@@ -1,0 +1,3 @@
+00a53d60	hkTriangleShape::vf06	PARTIAL	99.2	1031/1031B, /O2 /Gy, __thiscall hkVector4::setTransformedPos + strict < / > in setMin4/setMax4; only 2 fld operand swaps left
+00b56ec0	hkMouseSpringAction::vf02	PARTIAL	3.0	initial structure for world grab point, com delta, and inertia query
+00b4a1d0	Havok::hk_00b4a1d0	PARTIAL	4.8	initial hkOArchive section import remap loop

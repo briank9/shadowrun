@@ -1,0 +1,3 @@
+00626710	Havok::hk_00626710	PARTIAL	2.0	initial flag transition, TLS temp array, and child dedup loop
+00a83df0	hkHeightFieldRayForwardingCollector::ctor_dtor	PARTIAL	0.9	initial wrapper with TLS rdtsc timer
+00aef040	Havok::FUN_00aef040	PARTIAL	0.5	initial grid builder setup and 4-wide copy loop
