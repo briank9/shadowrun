@@ -1,0 +1,3 @@
+00af72f0	Havok::hk_00af72f0	PARTIAL	3.2	initial structure for TLS pool node traversal and callback dispatch
+00aff680	Havok::hk_00aff680	PARTIAL	11.7	initial hkBoxBoxManifold::getClosestPoint with OBB separation and feature branches
+00a3ff90	hkInterleavedSkeletalAnimation::vf03	PARTIAL	3.7	initial samplePose with TlsGetValue rdtsc timer and frame copy loop

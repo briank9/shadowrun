@@ -1,0 +1,3 @@
+00a77080	hkMultiSphereTriangleAgent::vf02	PARTIAL	3.7	initial triangle and multi-sphere transform loops
+00bde6a0	Havok::hk_00bde6a0	PARTIAL	4.0	initial command header pack and transform delta loop
+007b2e90	Havok::hk_007b2e90	PARTIAL	2.0	initial linked-list contact scan with dot-product and handle checks
