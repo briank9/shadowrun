@@ -1,0 +1,2 @@
+004275e0	100.0	10	1	/O2 /Gy	Outer42::Fwd 77.8% -> 100.0% MATCH: target 0xb82f00 is 4-arg __stdcall Do42(ptr, a, b, c)
+0066c9a0	77.7	5	0	/O2 /Gy	Already 77.7% on main; kept main version
