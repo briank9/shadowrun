@@ -11825,7 +11825,7 @@ matched/0052a6a0_Table_LookupValueById_0052a6a0.cpp	48bbbd4fcb90	0052a6a0	Table_
 matched/0052a6f0_FUN_0052a6f0.cpp	87905f06db7c	0052a6f0	FUN_0052a6f0	100.0	22
 matched/0052a710_Adept_Entity_Load.cpp	8c2e2479a217	0052a710	Adept::Entity::Load	100.0	405
 matched/0052a8b0_Adept_Entity_Save.cpp	c5f71d7f856b	0052a8b0	Adept::Entity::Save	100.0	150
-matched/0052a950_Archive_ReadPolymorphicObject.cpp	ee0f2bb46e2a	0052a950	Archive_ReadPolymorphicObject	16.2	398
+matched/0052a950_Archive_ReadPolymorphicObject.cpp	12a3dce7cc2c	0052a950	Archive_ReadPolymorphicObject	100.0	398
 matched/0052aae0_Archive_ReadClassObject.cpp	5fc6eb2f32ee	0052aae0	Archive_ReadClassObject	100.0	400
 matched/0052ac70_Packet_BuildAndSend.cpp	003c271bd98a	0052ac70	Packet_BuildAndSend	100.0	377
 matched/0052adf0_Stream_WriteRenderState.cpp	2cb16f3412c3	0052adf0	Stream_WriteRenderState	100.0	375
@@ -19614,7 +19614,7 @@ matched/005fcf30_FUN_005fcf30.cpp	59508f833b73	005fcf30	FUN_005fcf30	100.0	11
 matched/005fcf40_Struct_CopyHeaderFields.cpp	4f5a4459c19f	005fcf40	Struct_CopyHeaderFields	100.0	69
 matched/005fcf90_Struct_CompareShortsAndParts.cpp	d9d968ac9183	005fcf90	Struct_CompareShortsAndParts	100.0	92
 matched/005fcff0_Wrap_NotHelperResult.cpp	56b26d2023b7	005fcff0	Wrap_NotHelperResult	100.0	20
-matched/005fd010_Ai_CheckFlagsForTarget.cpp	9033ae839009	005fd010	Ai_CheckFlagsForTarget	24.2	426
+matched/005fd010_Ai_CheckFlagsForTarget.cpp	2cb56aae2b73	005fd010	Ai_CheckFlagsForTarget	73.9	426
 matched/005fd1c0_Table_FindIdSlot.cpp	a417a00cf48e	005fd1c0	Table_FindIdSlot	100.0	119
 matched/005fd240_Physics_ClosestContactTest.cpp	210897cdcc2d	005fd240	Physics_ClosestContactTest	100.0	218
 matched/005fd320_Phys_ShapeCastHasContact.cpp	383b29f91650	005fd320	Phys_ShapeCastHasContact	100.0	189
