@@ -1,0 +1,5 @@
+00a62b50	100.0	10	1	/O2 /Gy	new file, next key < count ? next : -1
+00a6ac30	100.0	10	1	/O2 /Gy	new file, next key < count ? next : -1
+00a71830	100.0	10	1	/O2 /Gy	new file, next key < count ? next : -1
+00b48980	100.0	10	1	/O2 /Gy	new file, m_map.insert(name, 0)
+00b4bdd0	100.0	10	1	/O2 /Gy	new file, m_child->tell() - m_start

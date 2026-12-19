@@ -1,0 +1,5 @@
+00a4f7d0	100.0	15	2	/O2 /Gy	new file, if (m_mark >= 0) { m_pos = m_mark; return 0; } return 1;
+00a92e40	100.0	10	1	/O2 /Gy	new file, if (m_ptr) m_ptr->vf(a);
+00a92e60	100.0	10	1	/O2 /Gy	new file, if (m_ptr) m_ptr->vf(a);
+00a92e80	100.0	10	1	/O2 /Gy	new file, if (m_ptr) m_ptr->vf(a);
+00b485d0	100.0	30	4	/O2 /Gy	new file, m_member.cleanup(); vtbl = &g_vtbl_00b485d0;
