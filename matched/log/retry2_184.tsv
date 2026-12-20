@@ -1,0 +1,3 @@
+0050f330	96.3	219	yes	/O2 /Gy	kept main 96.3% (tested 3 variants, all 96.3%)
+009b6080	96.2	182	yes	/O2 /Gy	kept main 96.2% (tested 3 variants: a 91.8%, b/c 96.2%)
+009dbd90	100.0	391	yes	/O2 /Gy /EHsc	96.2%->100.0% MATCH (reordered uSizeRead=0; uReqSize; b2=0; pBuffer)
