@@ -1,7 +1,7 @@
-// STATUS: 86.1%
+// STATUS: MATCH
 // FUNCTION: 0x009b2b70
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Ob2 /Gy /G6
 
 extern long g_poolId;
 void* AkNewAlloc(unsigned int sz, long poolId);
@@ -45,11 +45,12 @@ inline void* operator new(unsigned int sz, long poolId) {
 
 Derived* Factory_CreateAcObjectInsert(unsigned int id) {
     Derived* p = new(g_poolId) Derived(id);
-    if (p) {
-        if (p->AddToIndex() == 1) {
-            return p;
-        }
-        p->Release();
+    if (!p) {
+        return 0;
     }
-    return 0;
+    if (p->AddToIndex() != 1) {
+        p->Release();
+        return 0;
+    }
+    return p;
 }

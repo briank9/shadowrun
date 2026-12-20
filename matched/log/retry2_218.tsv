@@ -1,0 +1,3 @@
+009b2b70	Wwise::Factory_CreateAcObjectInsert	108	MATCH	100.0%	COMPILER 1310 /O2 /Ob2 /Gy /G6 early returns
+0098e3a0	Wwise::Queue_ReadHeadIndexLocked	50	PARTIAL	86.0%	unchanged after cmp operand flip and != variants
+00aa4ef0	Havok_FUN_00aa4ef0	164	MATCH	100.0%	dllimport TlsGetValue + _ReadWriteBarrier() before __rdtsc()

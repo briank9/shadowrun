@@ -1,6 +1,6 @@
-// STATUS: 19.9% 161/159B, epilogue register assignment diff on Factory_RegisterAndInit
+// STATUS: 20.3%
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Ob2 /Gy /G6
 // FUNCTION: 0x00994780
 
 struct Plugin {
@@ -36,23 +36,25 @@ int Factory::Factory_RegisterAndInit(int id, int type, int p3, int p4) {
     int res = RemoveById(id);
     if (res == 1) {
         Node* n = m_pool.AllocNode();
-        if (n) {
+        if (n != 0) {
             n->id = id;
             n->type = type;
+            n->plugin = 0;
             n->b = 0;
             n->vol = 1.0f;
-            int r = Callback_LookupAndInvoke(&g_ctx, type, &n->plugin);
-            if (r == res && n->plugin) {
+            if (Callback_LookupAndInvoke(&g_ctx, type, &n->plugin) == 1 && n->plugin != 0) {
                 res = n->plugin->Init(&g_ctx, p3, p4);
                 if (res != 1) {
                     n->plugin->Term(&g_ctx);
                     RemoveById(id);
                 }
-                return res;
+            } else {
+                RemoveById(id);
+                res = 2;
             }
-            RemoveById(id);
+        } else {
+            res = 2;
         }
-        return 2;
     }
     return res;
 }
