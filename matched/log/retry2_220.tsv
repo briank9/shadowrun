@@ -1,0 +1,3 @@
+00b9547f	85.7	PARTIAL	kept on main at 85.7%; tested RTM/1310//O1 /Gy//O1 /Oy- /Gy /GS-
+006ac3c0	85.6	PARTIAL	kept on main at 85.6%; tested 9 variants (swap/plain/swap_all/RTM/cross/dbl_local/rev_sub)
+0066b800	85.4	PARTIAL	kept on main at 85.4%; tested 10 variants (RTM/1310//O1//O2 /EHsc//arch:SSE2/ctor/reorder/rev01/memset)
