@@ -1,0 +1,1 @@
+00878970	93.4	684	31	default	improved from 48.7%: fixed event argument split and vector calculations. Both event sites share a slot. Four SSE register choices and event dispatch scheduling differ at 1311 bytes. Includes 18 grouped builds.

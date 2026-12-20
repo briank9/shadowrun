@@ -1,0 +1,1 @@
+00a6c610	98.3	772	32	/O2 /Gy /GS-	improved from 1.1%: recovered both ray/box slab passes, entry and exit fractions, hit normal, key and timer exits. 1137/1137 B, only stack offsets differ. Includes 18 grouped builds and original C2733 failure.

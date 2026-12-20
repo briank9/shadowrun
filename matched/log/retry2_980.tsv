@@ -1,0 +1,1 @@
+0074a570	98.0	586	24	default	improved from 70.6%: local roster reference, ID slot getter, shared copy helper, branch-local Decode and cached refcount pointer. Same 1174 bytes, only 24 stack offsets differ. Includes 12 grouped runs.

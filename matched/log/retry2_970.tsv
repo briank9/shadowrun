@@ -1,0 +1,1 @@
+00b65da0	99.3	459	20	/O2 /Gy /EHsc	improved from 1.8%: Recovered ground-relative projection, launch flag and context calls. Separate speed local and volatile normalize stores preserve x87 rounding. Two commutative products still load in reverse. 6 standalone and 14 grouped builds.

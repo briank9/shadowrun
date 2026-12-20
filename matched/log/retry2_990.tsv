@@ -1,0 +1,1 @@
+00816c00	65.9	615	25	default	improved from 65.1%: Comparing target and current entries before classification gives targetEntry the intended ebp. 12 differing instructions remain instead of 14. Leader is still in ebx and special initializes early. 8 checks and 17 grouped runs.
