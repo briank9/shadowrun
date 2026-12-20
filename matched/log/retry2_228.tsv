@@ -1,0 +1,3 @@
+00a4c7b0	Havok::Havok_Crc32SerializeTree	76	PARTIAL	82.9%	unchanged (3 versions: 64.5%, 69.7%, 36.8%); main better at 82.9%
+0099eff0	Wwise::Pool_DestroyAllItems	128	PARTIAL	87.5%	82.8% -> 87.5% (128/128B, 3 versions); COMPILER 1310 /O2 /Gy /G6 early return + (*it)->Cleanup()
+009c12b0	Wwise::Curve_EvalInterp	64	PARTIAL	82.8%	unchanged (3 versions: 82.8%, 82.8%, 82.8%); COMPILER 1310 /O2 /Gy /G6 exact 64/64B

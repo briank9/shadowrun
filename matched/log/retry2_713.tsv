@@ -1,0 +1,3 @@
+00b587b0	Havok_FUN_00b587b0	119	MATCH	100.0%	3.4% -> 100.0% MATCH (119/119B); return self + extern char g_XXXX[] for all 11 vtable addresses
+00a4e4b0	Havok_FUN_00a4e4b0	120	PARTIAL	23.3%	22.1% -> 23.3% (3 versions: 15.8%, 23.3%, 18.3%); dllimport TlsGetValue + h->ref -= 1
+004be440	FUN_004be440	126	PARTIAL	17.5%	unchanged (3 versions: 1.6%, 1.6%, 1.6%); main better at 17.5%
