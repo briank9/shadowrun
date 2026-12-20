@@ -1,7 +1,7 @@
-// STATUS: 8.5% (2160/2305 bytes; aligned Mat34 contact block solver, double/float spill schedule + __fastcall ret 0x10 vs caller-clean)
+// STATUS: 9.5% (__stdcall + Havok /GS- flags; aligned Mat34 contact block solver)
 // TARGET: 0x00bdd160
 // FUNCTION: 0x00bdd160
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 // NAME: Havok::Physics_SolveContactBlock
 
 __declspec(align(16)) struct Vec4 {
@@ -65,7 +65,7 @@ static __forceinline float clampMin(float v, float minV) {
 
 static const float kEps = 1.1920929e-07f;
 
-void __fastcall Physics_SolveContactBlock(
+void __stdcall Physics_SolveContactBlock(
     const int* bodyIdx,
     SolverOut* outArr,
     int count,
