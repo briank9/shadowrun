@@ -1,0 +1,1 @@
+009953f0	36.5	40	7	/O2 /Gy	8.7% -> 36.5% (100 vs 104B); do-while inside if(n) sets res=2 before LeaveCriticalSection
