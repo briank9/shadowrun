@@ -1,0 +1,3 @@
+007152b0	100.0	300	3	default	Array<O26>::Assign3(const Array&): if(n>0){if(n!=cap){free,alloc}copy}else if(data){free;cap=0;data=0}
+00a73350	90.3	1500	30	default	Havok agent factory switch(vcall) new D38/D40; reg rotation of arg loads differs
+00b50340	0.0	60	0	default	skipped: Havok hkVersionRegistry-like ctor (3 inline sub-objects + null-terminated vcall loop), no time

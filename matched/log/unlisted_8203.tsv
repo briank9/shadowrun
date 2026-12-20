@@ -1,0 +1,3 @@
+009c45c0	0.0	30	0	/O2 /Gy (COMPILER 1310)	skipped: Wwise (switch on [this+0x14]-0x2000 calling 3 Init helpers); cl 13.10 not installed here so cannot check
+00b26880	100.0	900	10	default	Havok edge/vertex index-list link: add branch uses &arr reference, remove branch accesses obj fields directly; size-- as volatile += -1 then volatile reload
+004cfd20	96.7	700	16	default	Vec<E12 int[3] w/ ctor>::SetCount(n) via sister 00870a80 template; only the duplicated early-exit tail (7 bytes) differs; barrier/volatile/branch-shape variants did not split it

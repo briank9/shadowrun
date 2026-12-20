@@ -1,0 +1,3 @@
+0052f4e0	100.0	120	1	default	out-of-line Array<Elem>::Resize from sister 0052f5e0 body (non-forceinline member)
+0058fc10	0.0	30	0	default	skipped: handle-table loop + x87 float arg + list node insert; too intricate for budget
+008f0dd0	100.0	150	2	default	Box::Extend(V4): mn=(mn<v)?mn:v; mx=(mx>v)?mx:v (reads v.xyzw for both)

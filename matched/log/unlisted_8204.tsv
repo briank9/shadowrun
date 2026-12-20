@@ -1,0 +1,3 @@
+0053dc10	92.9	500	15	default	cdecl out=M^T-style 3x3 transform of Vec3 (sum terms in double); only the eax/ecx/edx assignment of the 3 pointer args differs (M and out swapped); x?x:x sink over 163+92 site combos best 92.9
+00542360	100.0	240	1	default	Array<Elem 0x60>::operator=(const Array&) returning this; template from 005799a0 Array::operator=; Elem::operator= = out-of-line base op= (thiscall, 0x40 bytes) + 8 float copies
+005f9380	92.9	400	8	default	sister of 0053dc10 (row-major 3x3 transform); same eax/edx swap of M and out args; by-value Vec3 return form is much worse (19%)

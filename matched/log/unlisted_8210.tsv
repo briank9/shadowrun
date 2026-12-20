@@ -1,0 +1,3 @@
+009bca00	0.0	60	0	/O2 /Gy (COMPILER 1310)	skipped: Wwise (AkSoundEngine volume-flag setter, vcalls + _ftol); cl 13.10 (VS2003) not installed on this PC so check.py cannot compile
+00a685a0	87.8	1300	9	/O2 /Gy	Havok aabb ctor (data base + virtual dtor class, half-extent/center x87); vptr store placement and tail store order differ
+00692bc0	100.0	600	1	default	Array<Elem0x50>::Grow(i) = if(i>=cap) Resize(i+1); element copy = null-checked base sub-object (Y at +0x48) copy then flag byte=0

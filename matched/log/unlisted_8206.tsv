@@ -1,0 +1,3 @@
+006c0930	100.0	90	1	default	Array<Elem48>::Resize from sister 006c0a20 (Elem has ctor+dtor, delete[] inline else-branch, ??_E in resize path)
+0085bdc0	100.0	60	1	default	9x (1.0/param) stores in shuffled member order
+00ac8a00	40.8	900	14	/O2 /Gy	Havok collide+addToiEvent; structure right, float const as literal; spill order/reg naming differ
