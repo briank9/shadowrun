@@ -1,4 +1,4 @@
-// STATUS: 4.7% original has an EH frame (fs:[0], handler 0xe404a8) plus a /GS cookie and a state slot; one local with a dtor is missing; not reached
+// STATUS: 20.8% improved from 4.7% by adding ScopedGuard local to emit EH frame and /GS cookie
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long DAT_0195b754;
 extern char hkAllCdPointCollector_vftable;
@@ -19,8 +19,10 @@ struct ColorFunction {
 }
 
 // FUNCTION: 00610042
+struct ScopedGuard { ~ScopedGuard(); };
 void PixelStorm::ColorFunction::vf0B()
 {
+    ScopedGuard g;
     vptr = &hkAllCdPointCollector_vftable;
     unsigned v = field_18;
     if ((int)v >= 0) {

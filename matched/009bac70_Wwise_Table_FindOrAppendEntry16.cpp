@@ -1,39 +1,30 @@
-// STATUS: 3.9% partial (cl 13.10)
+// STATUS: 9.1% improved from 3.9% via cl 13.10 /G7 and Value struct copy
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
-struct Entry {
-    int key;
-    int a;
-    int b;
-    int c;
-};
+// FLAGS: /O2 /Gy /G7
+struct Val { int a, b, c; };
+struct Entry { int key; Val val; };
 struct Table {
     unsigned int m_cap;
     Entry* m_begin;
     Entry* m_end;
     char Grow(int n);
-    int* Find(int key) {
+    Val* Find(int key) {
         Entry* p = m_begin;
         Entry* e = m_end;
-        if (p != e) {
-            do {
-                if (p->key == key) break;
-                ++p;
-            } while (p != e);
-            if (p != e) return &p->a;
+        while (p != e) {
+            if (p->key == key) return &p->val;
+            ++p;
         }
         return 0;
     }
-    int* Table_FindOrAppendEntry16(int key, int a, int b, int c);
+    Val* Table_FindOrAppendEntry16(int key, Val val);
 };
 
 // FUNCTION: 009bac70
-int* Table::Table_FindOrAppendEntry16(int key, int a, int b, int c) {
-    int* v = Find(key);
+Val* Table::Table_FindOrAppendEntry16(int key, Val val) {
+    Val* v = Find(key);
     if (v) {
-        v[0] = a;
-        v[1] = b;
-        v[2] = c;
+        *v = val;
         return v;
     }
     unsigned int sz = (unsigned int)(m_end - m_begin);
@@ -41,12 +32,9 @@ int* Table::Table_FindOrAppendEntry16(int key, int a, int b, int c) {
         if (!Grow(4)) return 0;
         if (sz >= m_cap) return 0;
     }
-    Entry* p = m_end;
-    m_end = p + 1;
+    Entry* p = m_end++;
     if (!p) return 0;
     p->key = key;
-    p->a = a;
-    p->b = b;
-    p->c = c;
-    return &p->a;
+    p->val = val;
+    return &p->val;
 }
