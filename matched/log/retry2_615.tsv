@@ -1,0 +1,1 @@
+0060e760	Havok::AdeptWorldRayCaster::ctor_dtor	PARTIAL	5.2	669	669	3 variants tested (/EHsc /GS /arch:SSE2, aligned A60E_Vec4, virtual A60E_Scope); 3.7% -> 5.2%
