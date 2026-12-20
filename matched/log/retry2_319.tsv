@@ -1,0 +1,1 @@
+0055f3c0	53.7%	1356	3	/O2 /Gy /EHsc /arch:SSE2 /MD	Exact 1356/1356B; tested baseline (53.7%), COMPILER: RTM (53.7%), and cached Elem* + countdown for-loop (19.6%); kept main version

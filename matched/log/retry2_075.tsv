@@ -1,0 +1,3 @@
+00bd20e0	10.7%	1359	3	/O2 /Gy /EHsc /arch:SSE2	NOFILE -> 10.7%; full texture mipmap generator with D3D GetSurfaceLevel/LockRect/UnlockRect, AllocPixels throwing std::bad_alloc, ReadSurface/WriteSurface, ResizeBuf/FilterLevel, and BlitSurface
+00b17dd0	4.2%	1352	3	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	NOFILE -> 4.2%; Havok CCD agent dispatch on type 2/4/6 with CalcDelta, GjkQuery (0x00b3d020), StepMotion (0x00b3f820), and vtable EmitFn/ResFn/AddFn callbacks
+00b18550	5.9%	1363	3	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-	NOFILE -> 5.9%; twin Havok CCD agent dispatch on type 2/4/6 (3-arg variant) with GjkQuery, StepMotion, and vtable EmitFn/ResFn/AddFn callbacks
