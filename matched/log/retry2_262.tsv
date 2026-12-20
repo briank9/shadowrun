@@ -1,0 +1,1 @@
+00961cc0	std::bad_alloc::ctor_dtor	PARTIAL	72.4%	5 compiled variants tested (/Ob2 72.4%, /Oi /Ot 72.4%, /GS- 10.3%, /fp:fast 9.1%, /fp:strict 6.2%); kept main
