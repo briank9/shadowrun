@@ -1,0 +1,1 @@
+00b4a6a0	Havok::hk_00b4a6a0	3133	5.8	partial	0.4% placeholder->5.8% (3 variants: v1 5.8%, v2 5.6%, v3 5.6%); full hkPackfileWriter::writeSections rewrite from disassembly (header objs, pending map, section loop, fixup migration, hkOArchive writes)

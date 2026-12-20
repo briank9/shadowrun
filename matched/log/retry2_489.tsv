@@ -1,0 +1,1 @@
+00b353f0	Havok::FUN_00b353f0	3148	11.0	partial	kept main's 11.0% (3140/3148B); 3 variants tested (v1 6.9%, v2 11.0%, v3 7.2%); hoisting op=*code before while regressed; original frame is sub esp,0x240 vs 0x23c
