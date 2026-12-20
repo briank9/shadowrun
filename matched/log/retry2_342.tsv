@@ -1,0 +1,1 @@
+009c1520	50.0	48	7	/O2 /Gy /Op	kept main (missing on disk); COMPILER 1310 _Pow_int(x,2) variants hit 2.1-10.8% due to x87 register order

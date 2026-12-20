@@ -1,0 +1,1 @@
+009c7ba0	82.6	46	11	/O2 /Gy	improved 73.9% -> 82.6% (COMPILER 1310); Base_9c7ba0 without pad_0 aligns all offsets 1:1; only lea ecx,[esi+0x10] vs mov [esi],vtbl swapped
