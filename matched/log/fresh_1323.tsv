@@ -1,0 +1,3 @@
+008e2730	PARTIAL	20.1%	sr::VTV::vf4D (left at main 20.1%)
+00b875c1	PARTIAL	20.1%	Net_ResolveUrlObject (left at main 20.1%)
+00409fb0	PARTIAL	20.0%	tested combined && and early-return variants (2.0%), kept main 20.0%
