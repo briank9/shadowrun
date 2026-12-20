@@ -38,8 +38,7 @@ int AudioNode::SetNodeVolumeById(int id) {
                 float fTarget = pItem->fVol0c;
                 if (pItem->pTrans08 != 0) {
                     g_pTransMgr->SetValue(pItem->pTrans08, 0x10000, fTarget, 0, 1);
-                }
-                if (pItem->pTrans08 == 0) {
+                } else {
                     float fOld = pItem->fVol0c;
                     pItem->fVol0c = fTarget;
                     InvokeVirtual30(fTarget - fOld, 0, 0);

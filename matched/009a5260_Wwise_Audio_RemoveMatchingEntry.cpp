@@ -1,7 +1,7 @@
 // TARGET: 0x009a5260
 // FUNCTION: 0x009a5260
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Gy /G7
 // NAME: Wwise::Audio_RemoveMatchingEntry
 // STATUS: 6.4% (initial cl 13.10 Wwise draft)
 

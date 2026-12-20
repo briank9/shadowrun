@@ -1,0 +1,3 @@
+005970e0	std::bad_alloc::ctor_dtor	6.4%	DIFF	tied main 6.4% (3 compiled: v1_rtm 6.4%, v2_gs 3.6%, v3_ob2 6.4%); omitted duplicate
+009a5260	Wwise::Audio_RemoveMatchingEntry	7.2%	DIFF	1310 /O2 /Gy /G7; main 6.4% -> 7.2% (v1_ob1 6.4%, v2_os 6.1%, v3_g7 7.2%)
+009b3e40	Wwise::Audio_SetNodeVolumeById	7.2%	DIFF	1310 /O2 /Gy; else branch; main 6.0% -> 7.2% (v1_ob1 6.0%, v2_else 7.2%, v3_g7 7.2%)
