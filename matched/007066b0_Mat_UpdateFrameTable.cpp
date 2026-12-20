@@ -1,4 +1,4 @@
-// STATUS: 87.7% Full 3311 bytes. Temporary stack slots and handle lookup scheduling differ.
+// STATUS: 87.7% baseline verified; tested /arch:SSE2 (87.7%), /MD (87.7%), /fp:fast (16.9%)
 // Frame constants for the light manager, through the return at 0x70739c.
 extern "C" void* __cdecl memset(void*, int, unsigned);
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);

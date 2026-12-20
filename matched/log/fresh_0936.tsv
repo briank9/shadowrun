@@ -1,0 +1,1 @@
+007066b0	Mat_UpdateFrameTable	PARTIAL	87.7%	007066b0_Mat_UpdateFrameTable.cpp	baseline verified 87.7%; tested 3 flag variants (/arch:SSE2, /MD tied 87.7%; /fp:fast 16.9%)
