@@ -1,0 +1,3 @@
+00bb7250	30.6%	36	5	/O1 /Gy	25.0%->30.6%; volatile int link0/link1 raised 25.0%->30.6%; inline no-temp=19.4%, typed FreeNode=19.4%, /O2 /Gy=25.0%
+004a8560	100.0%	38	5	/Od /Gy	84.2%->100.0% MATCH; /Od /Gy with bool Unk_IsField0x24Eq6() matched byte-for-byte (/Od+char=97.4%)
+008386c0	100.0%	39	3	/O2 /Gy /EHsc /arch:SSE2	33.3%->100.0% MATCH; #pragma pack(push, 4) around { long long lo; int hi; } matched byte-for-byte
