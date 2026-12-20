@@ -1,0 +1,3 @@
+00ba6083	PARTIAL	95.4%	tried non-volatile usage + direct g_state.device (13.8%); kept main 95.4%
+00839500	PARTIAL	95.3%	tried *next1 = *f1 copy (68.8%); kept main 95.3%
+005274a0	PARTIAL	95.2%	dead end on main (599/599B loop-head reload); kept main 95.2%

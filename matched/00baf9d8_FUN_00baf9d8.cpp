@@ -1,4 +1,4 @@
-// STATUS: 30.8% x87 copy; original shares one 0x80070057 tail and jumps, ours returns separately
+// FLAGS: /O1 /Gy
 // FUNCTION: 00baf9d8 ?Copy@Ctx@@QAEJPBDPAD@Z
 struct Ctx {
     char pad[4];
@@ -10,12 +10,12 @@ long Ctx::Copy(const char* s, char* d) {
     if (s != 0 && d != 0) {
         if (on == 0) hr = 0x8000ffff;
         else {
-        *(float*)(d + 0) = *(const float*)(s + 0x8);
-        *(float*)(d + 0x14) = *(const float*)(s + 0x4);
-        *(float*)(d + 0x4) = *(const float*)(s + 0x1c);
-        *(float*)(d + 0x8) = *(const float*)(s + 0x20);
-        *(float*)(d + 0xc) = *(const float*)(s + 0x14);
-        *(float*)(d + 0x10) = *(const float*)(s + 0x18);
+            *(float*)(d + 0) = *(const float*)(s + 0x8);
+            *(float*)(d + 0x14) = *(const float*)(s + 0x4);
+            *(float*)(d + 0x4) = *(const float*)(s + 0x1c);
+            *(float*)(d + 0x8) = *(const float*)(s + 0x20);
+            *(float*)(d + 0xc) = *(const float*)(s + 0x14);
+            *(float*)(d + 0x10) = *(const float*)(s + 0x18);
             hr = 0;
         }
     } else hr = 0x80070057;

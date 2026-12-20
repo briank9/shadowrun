@@ -1,0 +1,3 @@
+00b9fc52	MATCH	100.0%	_byteswap_ushort(w_14) intrinsic under /O1 /Gy (30.8% -> 100.0% MATCH, 12B)
+00baf9d8	MATCH	100.0%	added // FLAGS: /O1 /Gy to share 0x80070057 tail (30.8% -> 100.0% MATCH, 76B)
+0065c120	PARTIAL	30.7%	tried non-volatile next + current <= last (28.8%); kept main 30.7%
