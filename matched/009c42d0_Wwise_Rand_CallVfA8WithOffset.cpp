@@ -1,68 +1,26 @@
-// STATUS: 97.9% cl 13.10 /O2 /Gy; exact size, 2B m_min/m_base load swap (edi/ebx)
+// STATUS: PARTIAL 97.9%
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 struct Target {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v40();
-    virtual void v41();
-    virtual void VfTarget(int z, int a, int b);
+    virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31(); virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35(); virtual void d36(); virtual void d37(); virtual void d38(); virtual void d39(); virtual void d40(); virtual void d41();
+    virtual void vf(int z, int a, int b);
 };
-struct Obj {
+struct RngObj {
     char pad[0x30];
     int m_base;
     int m_min;
     int m_max;
-    int m_arg;
-    void CallVf(Target* t);
+    int m_id;
+    void Call(Target* t);
 };
-
-// FUNCTION: 009c42d0
-void Obj::CallVf(Target* t) {
-    int r = 0;
-    int mn = m_min;
-    int delta = m_max - mn;
-    if (delta != 0) {
-        r = (int)(((double)rand() * (1.0 / 32767.0)) * delta + 0.5);
+// FUNCTION: 0x009c42d0
+void RngObj::Call(Target* t) {
+    int delta = 0;
+    int range = m_max - m_min;
+    if (range != 0) {
+        double d = (double)rand() * (1.0 / 32767.0);
+        delta = (int)(d * range + 0.5);
     }
-    t->VfTarget(0, m_arg, m_min + m_base + r);
+    t->vf(0, m_id, m_min + m_base + delta);
 }

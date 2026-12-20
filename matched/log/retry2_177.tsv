@@ -1,0 +1,5 @@
+009c2eb0	Wwise::Rand_CallVfA0WithOffset	95	PARTIAL	97.9%	009c2eb0_Wwise_Rand_CallVfA0WithOffset.cpp	COMPILER 1310 /O2 /Gy + dllimport rand (95/95B, 2B edi/ebx swap)
+009c2f80	Wwise::Rand_CallVfA0WithOffsetB	95	PARTIAL	97.9%	009c2f80_Wwise_Rand_CallVfA0WithOffsetB.cpp	COMPILER 1310 /O2 /Gy + dllimport rand (95/95B, clone of 009c2eb0)
+009c34a0	Wwise::Rand_CallVf98WithOffset	95	PARTIAL	97.9%	009c34a0_Wwise_Rand_CallVf98WithOffset.cpp	COMPILER 1310 /O2 /Gy + dllimport rand (95/95B, slot 0x98)
+009c3570	Wwise::Obj_ScheduleWithRandomJitter	95	PARTIAL	97.9%	009c3570_Wwise_Obj_ScheduleWithRandomJitter.cpp	COMPILER 1310 /O2 /Gy + dllimport rand (95/95B, slot 0x98)
+009c39c0	Wwise::Obj_SetRandomizedValue	95	PARTIAL	97.9%	009c39c0_Wwise_Obj_SetRandomizedValue.cpp	COMPILER 1310 /O2 /Gy + dllimport rand (95/95B, slot 0x88)
