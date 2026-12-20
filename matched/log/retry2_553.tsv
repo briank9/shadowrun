@@ -1,0 +1,4 @@
+0072efc0	PARTIAL	45.8	0072efc0_Connect_ParamErrorBase_ctor_dtor.cpp	NOFILE->45.8% reconstructed from disasm (Elem::operator delete[] calling __stdcall FreePool_466680, 0x661c frame)
+00b574e0	PARTIAL	31.1	00b574e0_hkMotorAction_vf02.cpp	NOFILE->31.1% reconstructed from disasm (/O2 /Ob2 x87)
+0094e5e0	MATCH	100.0	0094e5e0_sr_PlayerRespawnSync_vf03.cpp	already 100.0% MATCH on main
+00a54170	PARTIAL	48.0	00a54170_hkTriangleShape_vf09.cpp	kept on main at 48.0% (3 variants tested: RTM, SP1 default, Havok flags)
