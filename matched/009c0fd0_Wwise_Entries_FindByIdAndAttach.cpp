@@ -1,6 +1,6 @@
-// STATUS: 62.5% pop esi order differs
+// STATUS: 64.6%
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Ob2 /Gy
 struct Target {
     void Attach(void* owner);
 };
@@ -17,12 +17,10 @@ struct Obj {
 };
 // FUNCTION: 009c0fd0
 void Obj::FindByIdAndAttach(int id) {
-    Entry* p = begin;
-    while (p != end) {
-        if (p->id == id) break;
-        ++p;
-    }
-    if (p != end) {
-        p->tgt.Attach(this);
+    for (Entry* p = begin; p != end; ++p) {
+        if (p->id == id) {
+            p->tgt.Attach(this);
+            return;
+        }
     }
 }
