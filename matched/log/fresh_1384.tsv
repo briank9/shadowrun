@@ -1,0 +1,3 @@
+006e7080	PARTIAL	7.8%	006e7080_FUN_006e7080.cpp	unchanged at 7.8% (LTCG custom xmm0/xmm1 register args)
+0093ba00	MATCH	100.0%	0093ba00_FUN_0093ba00.cpp	7.7% -> 100.0% (31/31B): #pragma intrinsic(memset) + memset(q, 0, 32) under /O2 /Gy /EHsc /arch:SSE2 emits pxor xmm0 + 4x movq
+00b07330	PARTIAL	7.7%	00b07330_Geom_ClipSegmentWithPlanes.cpp	unchanged at 7.7% (large 1707B Havok)

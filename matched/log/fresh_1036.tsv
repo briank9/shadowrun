@@ -1,0 +1,3 @@
+00559370	PARTIAL	74.9%	00559370_Obj_InitFromParamList.cpp	unchanged at 74.9% (large 1683B)
+00822a00	PARTIAL	74.8%	00822a00_sr_State_Berserk_vf32.cpp	unchanged at 74.8% (large 439B)
+008c8660	PARTIAL	74.7%	008c8660_FUN_008c8660.cpp	unchanged at 74.7% (tested Base inheritance + placement new + volatile vptr: 13.2%-74.7%)
