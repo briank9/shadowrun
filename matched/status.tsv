@@ -20745,7 +20745,7 @@ matched/006139e0_SkeletonGlue_vf14.cpp	6948c5d6e77f	006139e0	Havok::SkeletonGlue
 matched/00613a40_Havok_SkeletonGlue_vf16.cpp	c6d4c7e2dbab	00613a40	Havok::SkeletonGlue::vf16	100.0	161
 matched/00613af0_Havok_SkeletonGlue_vf29.cpp	50ff40753bbe	00613af0	Havok::SkeletonGlue::vf29	100.0	13
 matched/00613af0_Havok_SkeletonGlue_vf29.cpp	50ff40753bbe	00613af0	Havok::SkeletonGlue::vf29	100.0	13
-matched/00613b00_Havok_hk_00613b00.cpp	0e3278e52c80	00613b00	Havok::hk_00613b00	0.6	2193
+matched/00613b00_Havok_hk_00613b00.cpp	a79ee43e9598	00613b00	Havok::hk_00613b00	100.0	2193
 matched/006143a0_Havok_FUN_006143a0.cpp	2c592bea5e53	006143a0	Havok_FUN_006143a0	100.0	16
 matched/006143b0_Havok_hk_006143b0.cpp	1669e5873687	006143b0	Havok::hk_006143b0	25.8	343
 matched/00614510_Class_FreeTwoMembers.cpp	52edf90714eb	00614510	Class_FreeTwoMembers	100.0	45
@@ -53054,7 +53054,7 @@ matched/00a7c300_Havok_hk_00a7c300.cpp	4784ef150a33	00a7c300	Havok::hk_00a7c300	
 matched/00a7c520_hkSphereBoxAgent_vf02.cpp	279b466282a9	00a7c520	hkSphereBoxAgent::vf02	100.0	31
 matched/00a7c540_hkSphereBoxAgent_vf05.cpp	e7e8f125c713	00a7c540	hkSphereBoxAgent::vf05	0.6	1180
 matched/00a7c9e0_hkSphereBoxAgent_vf03.cpp	12b6e6392b08	00a7c9e0	hkSphereBoxAgent::vf03	99.1	1136
-matched/00a7ce50_Havok_hk_00a7ce50.cpp	f9881b66d296	00a7ce50	Havok::hk_00a7ce50	1.7	1128
+matched/00a7ce50_Havok_hk_00a7ce50.cpp	ec330b18738e	00a7ce50	Havok::hk_00a7ce50	99.3	1128
 matched/00a7d2c0_Havok_RegisterAgentCollectors.cpp	6db063e16379	00a7d2c0	Havok_RegisterAgentCollectors	100.0	129
 matched/00a7d350_Havok_FUN_00a7d350.cpp	e979c90ddbd4	00a7d350	Havok_FUN_00a7d350	100.0	30
 matched/00a7d370_Havok_FUN_00a7d370.cpp	e579f4e092ee	00a7d370	Havok_FUN_00a7d370	100.0	7
@@ -55228,7 +55228,7 @@ matched/00abbf30_Havok_FUN_00abbf30.cpp	ac5e088de3e1	00abbf30	Havok_FUN_00abbf30
 matched/00abc030_Phys_AppendContactPoint.cpp	b5e39be3ee65	00abc030	Phys_AppendContactPoint	100.0	169
 matched/00abc0e0_hkGenericConstraintData_ctor_dtor.cpp	c264540e2c38	00abc0e0	hkGenericConstraintData::ctor_dtor	100.0	58
 matched/00abc120_hkBaseObject_ctor_dtor.cpp	4f8f170bff41	00abc120	hkBaseObject::ctor_dtor	100.0	77
-matched/00abc170_Havok_hk_00abc170.cpp	b8eed50b50f4	00abc170	Havok::hk_00abc170	0.0	1720
+matched/00abc170_Havok_hk_00abc170.cpp	4a95c340be02	00abc170	Havok::hk_00abc170	100.0	1720
 matched/00abc830_hkGenericConstraintData_ctor_dtor.cpp	1560321079e3	00abc830	hkGenericConstraintData::ctor_dtor	39.3	61
 matched/00abc870_hkGenericConstraintData_ctor.cpp	ef60d059f137	00abc870	hkGenericConstraintData::ctor_dtor	16.2	74
 matched/00abc8c0_Havok_FUN_00abc8c0.cpp	35f9bf5eb753	00abc8c0	Havok_FUN_00abc8c0	31.2	96
@@ -57028,7 +57028,7 @@ matched/00b18320_FUN_00b18320.cpp	bc191bd4cbad	00b18320	FUN_00b18320	100.0	254
 matched/00b18420_Buf_DrainIntoBlocks.cpp	4898faa87df0	00b18420	Buf_DrainIntoBlocks	100.0	231
 matched/00b18510_Havok_FUN_00b18510.cpp	b1a4993aa517	00b18510	Havok_FUN_00b18510	76.7	59
 matched/00b18550_FUN_00b18550.cpp	9ebe58ed55c3	00b18550	Havok::FUN_00b18550	5.9	1363
-matched/00b18ab0_Havok_hk_00b18ab0.cpp	8b9d6383bff8	00b18ab0	Havok::hk_00b18ab0	0.0	1721
+matched/00b18ab0_Havok_hk_00b18ab0.cpp	ad4ac9be1ece	00b18ab0	Havok::hk_00b18ab0	97.1	1721
 matched/00b19170_Havok_FUN_00b19170.cpp	1f164bef0ebc	00b19170	Havok_FUN_00b19170	100.0	32
 matched/00b19190_Havok_FUN_00b19190.cpp	18cf6e5204df	00b19190	Havok_FUN_00b19190	100.0	10
 matched/00b191a0_Havok_FUN_00b191a0.cpp	a1c310baa82f	00b191a0	Havok_FUN_00b191a0	100.0	10
@@ -57818,7 +57818,7 @@ matched/00b44c30_Havok_FUN_00b44c30.cpp	9d6a3bbfdca5	00b44c30	Havok_FUN_00b44c30
 matched/00b44c80_FUN_00b44c80.cpp	b278ab0a3ec8	00b44c80	FUN_00b44c80	100.0	198
 matched/00b44d50_Havok_hk_00b44d50.cpp	65e9b7e06c7a	00b44d50	Havok::hk_00b44d50	13.2	127
 matched/00b44dd0_Havok_hk_00b44dd0.cpp	5f67f9a85819	00b44dd0	Havok::hk_00b44dd0	8.2	178
-matched/00b44e90_Havok_hk_00b44e90.cpp	11cacabcf347	00b44e90	Havok::hk_00b44e90	0.0	2287
+matched/00b44e90_Havok_hk_00b44e90.cpp	2cbabe4c9c74	00b44e90	Havok::hk_00b44e90	70.6	2287
 matched/00b45780_Havok_hk_00b45780.cpp	6d82420feff4	00b45780	Havok::hk_00b45780	0.0	3428
 matched/00b464f0_Havok_FUN_00b464f0.cpp	483cccf919c1	00b464f0	Havok_FUN_00b464f0	100.0	57
 matched/00b46530_Havok_FUN_00b46530.cpp	994a063d7310	00b46530	Havok_FUN_00b46530	100.0	35

@@ -1,22 +1,22 @@
 # Matching progress
 
-_Updated 2026-12-19 22:56 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-19 22:59 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 66,979 | 71,469 | `███████████████████░` 93.72% |
-| **Code bytes** | 5,238,546 | 8,337,827 | `█████████████░░░░░░░` 62.83% |
-| Close (90-99.9%) | 641 | | |
+| **Functions** | 66,981 | 71,469 | `███████████████████░` 93.72% |
+| **Code bytes** | 5,242,459 | 8,337,827 | `█████████████░░░░░░░` 62.88% |
+| Close (90-99.9%) | 643 | | |
 
 ## Over time
 
-![history](history.svg?v=66979)
+![history](history.svg?v=66981)
 
-Recent pace: **93 functions/hour** (at this pace the remaining 4,490 would take ~2 days).
+Recent pace: **92 functions/hour** (at this pace the remaining 4,488 would take ~2 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=66979)
+![by function size](sizes.svg?v=66981)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
@@ -24,12 +24,12 @@ Recent pace: **93 functions/hour** (at this pace the remaining 4,490 would take 
 | 16-63 | 27,584 | 28,155 | `███████████████` 98.0% |
 | 64-127 | 9,033 | 9,991 | `██████████████░` 90.4% |
 | 128-511 | 7,514 | 9,061 | `████████████░░░` 82.9% |
-| 512-2047 | 1,478 | 2,480 | `█████████░░░░░░` 59.6% |
-| 2048+ | 71 | 389 | `███░░░░░░░░░░░░` 18.3% |
+| 512-2047 | 1,479 | 2,480 | `█████████░░░░░░` 59.6% |
+| 2048+ | 72 | 389 | `███░░░░░░░░░░░░` 18.5% |
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=66979)
+![top contributors](top_contributors.svg?v=66981)
 
 
 ## By game area (largest 25, by name prefix)
@@ -37,7 +37,7 @@ Recent pace: **93 functions/hour** (at this pace the remaining 4,490 would take 
 | area | done | total | |
 |---|---:|---:|---|
 | `unnamed (FUN_...)` | 26,017 | 26,741 | `███████████████` 97.3% |
-| `Havok` | 6,304 | 7,343 | `█████████████░░` 85.9% |
+| `Havok` | 6,306 | 7,343 | `█████████████░░` 85.9% |
 | `StaticInit` | 7,285 | 7,289 | `███████████████` 99.9% |
 | `Wwise` | 3,707 | 4,262 | `█████████████░░` 87.0% |
 | `Obj` | 1,426 | 1,510 | `██████████████░` 94.4% |
@@ -64,13 +64,13 @@ Recent pace: **93 functions/hour** (at this pace the remaining 4,490 would take 
 
 ## Who is working on what
 
-_As of 2026-12-20 03:57 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-20 04:00 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
 | briank10 | 3: retry2_950, retry2_951, retry2_952 | 4,545 |
 | Steve | 31: havok_001, havok_002, havok_009, havok_010, havok_011, havok_012, havok_021, unlisted_8196, unlisted_8197, unlisted_8198, unlisted_8199, unlisted_8200 ... | 71 |
-| FiveDollarBagel | 5: retry2_1010, retry2_1011, retry2_1031, retry2_1033, retry2_971 | 40 |
+| FiveDollarBagel | - | 45 |
 | BumJamas2 | 5: far_013, far_172, far_173, far_174, near2_104 | 20 |
 | briank9 | 2: far_384, far_385 | 19 |
 
@@ -87,8 +87,8 @@ _As of 2026-12-20 03:57 UTC (updated with every claim, renew and batch commit; a
 | [00a85410](../matched/00a85410_hkClosestCdPointCollector_ctor_dtor.cpp) | `hkClosestCdPointCollector::ctor_dtor` | 449 |
 | [00b1d590](../matched/00b1d590_Havok_hk_00b1d590.cpp) | `Havok::hk_00b1d590` | 392 |
 | [00b1ae20](../matched/00b1ae20_Havok_hk_00b1ae20.cpp) | `Havok::hk_00b1ae20` | 344 |
-| [0060cc00](../matched/0060cc00_Havok_hk_0060cc00.cpp) | `Havok::hk_0060cc00` | 272 |
 | [00a85720](../matched/00a85720_hkSimpleClosestContactCollector_ctor_dtor.cpp) | `hkSimpleClosestContactCollector::ctor_dtor` | 251 |
+| [0060cc00](../matched/0060cc00_Havok_hk_0060cc00.cpp) | `Havok::hk_0060cc00` | 272 |
 | [00b20ce0](../matched/00b20ce0_hk3AxisSweep_vf01.cpp) | `hk3AxisSweep::vf01` | 368 |
 | [00aa16d0](../matched/00aa16d0_Havok_FUN_00aa16d0.cpp) | `Havok_FUN_00aa16d0` | 304 |
 | [00a90180](../matched/00a90180_hk_00a90180.cpp) | `Havok::hk_00a90180` | 349 |
