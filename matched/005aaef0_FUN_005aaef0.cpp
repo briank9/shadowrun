@@ -1,4 +1,4 @@
-// STATUS: 87.0% vtable store position relative to zeroed fields differs
+// STATUS: MATCH (*(volatile int*)&o->i60 = 0; keeps vtable store before zeroing +0x60)
 extern "C" void* __cdecl FUN_005aaef0_Alloc(unsigned int size, int tag);
 extern void* vt_005aaef0;
 extern int g_005aaef0_tag;
@@ -20,7 +20,7 @@ Obj005aaef0* FUN_005aaef0(int tag) {
     if (o != 0) {
         o->base.ctor_dtor(g_005aaef0_tag);
         *(void**)o = (void*)&vt_005aaef0;
-        o->i60 = 0;
+        *(volatile int*)&o->i60 = 0;
         o->f5c = 0.0f;
         o->f64 = g_005aaef0_f;
         o->i58 = 0;
