@@ -1,4 +1,5 @@
-// STATUS: 27.5% partial
+// STATUS: 32.5% partial (/O1 /Gy /EHsc)
+// FLAGS: /O1 /Gy /EHsc
 int __stdcall F1_bb73f7(unsigned a2, unsigned a3);
 void __stdcall F2_bb718d(void);
 // FUNCTION: 00bb7732
