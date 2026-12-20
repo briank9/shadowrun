@@ -1,0 +1,4 @@
+addr	variant	score	notes
+00ba92f6	g6_1053_v1	99.2%	ne=0; e=0; (641/641B)
+00ba92f6	g6_1054_v2	99.8%	e=0; ne=0; ties main 99.8% (641/641B)
+00ba92f6	g6_1055_v3	99.2%	e=ne=0; (641/641B)
