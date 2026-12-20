@@ -1,0 +1,4 @@
+00a62c30	Havok_FUN_00a62c30	165	PARTIAL	9.1%	reconstructed missing file (3 tested versions: _a, _b, _c)
+00b1b060	hkMultiThreadedSimulation::vf05	165	MATCH	100.0%	dllimport TlsGetValue + _ReadWriteBarrier() before __rdtsc()
+00adaa50	Havok_FUN_00adaa50	168	MATCH	100.0%	dllimport TlsGetValue + _ReadWriteBarrier() + __rdtsc() + 4-arg (first, self, arg1, arg2)
+00bd3080	FUN_00bd3080	168	PARTIAL	28.0%	unchanged after extern C and /O1 /MD variants

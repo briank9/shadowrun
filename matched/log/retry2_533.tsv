@@ -1,0 +1,4 @@
+00b47e70	hkBinaryPackfileReader::vf03	159	PARTIAL	33.3%	unchanged after Havok flags and flipped cls check variants
+00a9a3c0	Havok::Havok_SetFreeRotationAxis	160	PARTIAL	26.2%	reconstructed missing file (3 tested versions: _a, _b, _c)
+00b8798c	Vec_AppendRecord12	160	MATCH	100.0%	/O1 /Oy- /Gy + __stdcall MyRealloc
+004f7b00	Table_PruneInvalidNodes	164	PARTIAL	7.9%	unchanged after ref entry and early return variants

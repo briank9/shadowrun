@@ -1,0 +1,4 @@
+0061cf10	hkArrayStreamWriter::vf06	164	PARTIAL	11.6%	unchanged after Havok flags and if-else chain variants
+00aa14d0	Havok_FUN_00aa14d0	164	PARTIAL	24.4%	reconstructed missing file (3 tested versions: _a, _b, _c)
+00b49fa0	Havok::hk_00b49fa0	164	PARTIAL	21.3%	reconstructed missing file (3 tested versions: _a, _b, _c)
+00b53460	hkSpringAction::vf06	164	PARTIAL	22.9%	unchanged after Havok flags and ctor assign variants
