@@ -1,20 +1,15 @@
-// STATUS: 28.0% original is a 3-way index select with edx=2 default; ours compiles as switch-like code with a different shape
+// STATUS: MATCH (100.0% byte-identical)
+// FUNCTION: 004cadd0
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct Obj {
     char pad_0[0xac];
     int slots[3];
     int GetFieldByIndexAC(int* p);
 };
-
-// FUNCTION: 004cadd0
-int Obj::GetFieldByIndexAC(int* p)
-{
-    int i = *p;
-    switch (i) {
-    case 0:
-        return slots[0];
-    case 1:
-        return slots[1];
-    default:
-        return slots[2];
-    }
+int Obj::GetFieldByIndexAC(int* p) {
+    int v = *p;
+    int idx = 2;
+    if (v == 0) idx = 0;
+    else if (v == 1) idx = 1;
+    return slots[idx];
 }
