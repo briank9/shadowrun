@@ -1,4 +1,4 @@
-// STATUS: 53.8% partial
+// STATUS: MATCH
 namespace Netlib {
 struct Index {
     int first, second;
@@ -11,10 +11,10 @@ struct Moniker {
 };
 struct UserIdentifier : Index, Moniker {
     unsigned a, b;
-    UserIdentifier(const UserIdentifier* rhs);
+    UserIdentifier(const UserIdentifier* rhs, const unsigned& a_, const unsigned& b_);
 };
 
 // FUNCTION: 00637940
-UserIdentifier::UserIdentifier(const UserIdentifier* rhs)
-    : Index(*rhs), Moniker(*rhs), a(rhs->a), b(rhs->b) {}
+UserIdentifier::UserIdentifier(const UserIdentifier* rhs, const unsigned& a_, const unsigned& b_)
+    : Index(*rhs), Moniker(*rhs), a(a_), b(b_) {}
 }

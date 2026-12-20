@@ -1,0 +1,3 @@
+00605ef0	gaia::AIMap_NodePath::vf03	PARTIAL	50.0%	1093	Unchanged (kept main copy)
+00744980	Obj_DispatchByFlag	PARTIAL	50.0%	32	Unchanged (tested ternary, !=0, member arrays, /O1 /Gy -> 37.5%-50.0%; param load order remains)
+007461e0	Wrap_Fwd_00745e50	PARTIAL	50.0%	32	Unchanged (tested ternary -> 50.0%; same shape as 00744980)
