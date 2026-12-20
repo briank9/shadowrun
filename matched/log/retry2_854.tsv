@@ -1,0 +1,10 @@
+addr	variant	score	notes
+009cf780	g6_1039_v1	54.0%	/O2 /Gy without /arch:SSE (213/215B)
+009cf780	g6_1040_v2	54.0%	/O2 /Ob1 /Gy without /arch:SSE (213/215B)
+009cf780	g6_1041_v3	60.5%	/O2 /Gy /G7 without /arch:SSE (exact 215/215B, beats main 12.7%)
+007bf470	g6_1042_v1	23.5%	COMPILER: RTM on main source (208/217B)
+007bf470	g6_1043_v2	47.9%	unsigned n = count; Helper* h = Resolve(helpers[i]); (exact 217/217B, beats main 23.5%)
+007bf470	g6_1044_v3	23.5%	Entry* e = it.Next() before while (208/217B)
+00691860	g6_1045_v1	47.3%	Msg* pm = &m cached before Fill (222/222B)
+00691860	g6_1046_v2	100.0%	MATCH 222/222B: unsigned short id = a->id; before Fill
+00691860	g6_1047_v3	47.3%	COMPILER: RTM on main source (222/222B)

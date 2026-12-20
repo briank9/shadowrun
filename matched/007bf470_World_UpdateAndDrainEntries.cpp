@@ -1,3 +1,4 @@
+// STATUS: 47.9% improved from 23.5% (exact 217/217 bytes). cached unsigned n = count and Helper* h.
 // STATUS: 23.5% only the zero register differs: original keeps 0 in ebx for the whole function (xor ebx,ebx at entry), ours rematerializes it in the loop (likely LTCG/regalloc)
 struct Helper { void Notify(); };   // 0x7a16c0
 
@@ -50,12 +51,14 @@ struct World {
 
 // FUNCTION: 007bf470
 void World::Update() {
-  unsigned i;
-  Entry* e = 0;
-  for (i = 0; i < count; i++)
-    Resolve(helpers[i])->Notify();
+  unsigned n = count;
+  for (unsigned i = 0; i < n; ++i) {
+    Helper* h = Resolve(helpers[i]);
+    h->Notify();
+  }
   CacheIter it((Cache*)cache);
   it.Reclaim();
+  Entry* e;
   while ((e = it.Next()) != 0) {
     it.ReleaseNodes();
     if (e->tree->IsAncestorOf(g_root))

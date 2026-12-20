@@ -1,6 +1,8 @@
+// STATUS: 60.5% improved from 12.7% (exact 215/215 bytes). /O2 /Gy /G7 without /arch:SSE.
+// FUNCTION: 009cf780
 // STATUS: PARTIAL 12.7%
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /arch:SSE
+// FLAGS: /O2 /Gy /G7
 // FUNCTION: 009cf780
 // NAME: Wwise::Vec4Buffer_ScaleAccumulate
 

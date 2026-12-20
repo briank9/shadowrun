@@ -1,3 +1,4 @@
+// STATUS: MATCH 100.0% (222/222 bytes) improved from 47.3%. unsigned short id = a->id; before Fill.
 // STATUS: 47.3% structure/EH/GS/inline WStr dtor right; original caches &m in edi (push edi; mov ecx,edi; push ecx) and loads the vcall id before the vtable, ours rematerialises lea each time
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
@@ -95,6 +96,8 @@ struct Owner {
 void Owner::DtorCookie(Arg* a) {
   if (GetFlagAF8()) {
     Msg m;
-    Process(m, a);
+    unsigned short id = a->id;
+    if (g_1277b7c->Fill(id, &m))
+      g_10f91ac.Send(MsgRef(&m), a->addr);
   }
 }
