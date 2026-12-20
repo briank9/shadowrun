@@ -1,5 +1,5 @@
-// STATUS: 18.2% helper Array_CompactRemoveZeros tail-jmp is external; loop register order (this in edi vs esi) differs
-// FUNCTION: 00ac3e30
+// STATUS: 41.8% (53/55B) Havok flags + __fastcall Array_CompactRemoveZeros; esi/edi swapped and caller expects array in eax
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 struct ItemBase {
   virtual void vf0();
   virtual void vf1(void* o);
@@ -12,18 +12,14 @@ struct Owner {
   Array items;
   void ReleaseAllItems();
 };
-void Array_CompactRemoveZeros(Array* a);
+void __fastcall Array_CompactRemoveZeros(Array* a);
+// FUNCTION: 00ac3e30
 void Owner::ReleaseAllItems()
 {
-  int i = items.count - 1;
-  if (i >= 0) {
-    do {
-      ItemBase** pp = &items.data[i];
-      if (*pp != 0) {
-        (*pp)->vf2(this);
-      }
-      i = i - 1;
-    } while (i >= 0);
+  for (int i = items.count - 1; i >= 0; --i) {
+    if (items.data[i] != 0) {
+      items.data[i]->vf2(this);
+    }
   }
   Array_CompactRemoveZeros(&items);
 }

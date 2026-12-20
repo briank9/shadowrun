@@ -1,4 +1,4 @@
-// STATUS: 31.6% Havok ctor: inline hkArray + child loop; init-store order and loop shape still differ
+// STATUS: 31.6% baseline verified; tested 2 hkReferencedObject hierarchy variants (23.0%, 29.6%)
 // FLAGS: /O2 /Gy /EHsc
 // Havok ctor: sets vptr and an inline hkArray (size/cap at +0x14/+0x18), then allocates `count` 0x1c-byte
 // children through the thread memory allocator and stores them in the array.

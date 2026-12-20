@@ -1,4 +1,4 @@
-// STATUS: 75.2% register naming only (lea/push arg regs and heap-load reg in a few blocks)
+// STATUS: 75.2% baseline verified (unchanged)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

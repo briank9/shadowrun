@@ -1,4 +1,4 @@
-// STATUS: 90.7% frame 16 bytes short (stack slot layout differs), market in esi vs edi, push ebp scheduling
+// STATUS: 90.7% baseline verified (unchanged)
 // sr::Bot_Purchase: pick the best/second-best purchasable pair entry and try to buy it.
 struct Key {
     int lo, hi;

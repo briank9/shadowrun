@@ -1,0 +1,2 @@
+008122c0	Adept::PlayerIdentifier::ctor_dtor	PARTIAL	90.7%	008122c0_Adept_PlayerIdentifier_ctor_dtor.cpp	baseline verified 90.7%
+0046a350	std::bad_alloc::ctor_dtor	PARTIAL	90.5%	0046a350_std_bad_alloc_ctor_dtor.cpp	baseline verified 90.5%; 6 Release()/loop/throw() variants <= 90.5%
