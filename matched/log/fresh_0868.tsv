@@ -1,0 +1,3 @@
+0069cab0	PARTIAL 95.4%	kept on main (1904B std::bad_alloc ctor_dtor)
+0090efd0	PARTIAL 95.4%	kept on main (611B HUDBinding::vf13)
+00a4e260	MATCH 100.0%	95.4% -> 100.0% MATCH (hkBool hidden return pointer fixes eax/ecx/edx out-ptr swap, 87/87B)

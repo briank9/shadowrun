@@ -1,0 +1,3 @@
+00befc50	PARTIAL 86.2%	kept on main (29/29B; only call relocation symbol differs)
+00519a80	PARTIAL 86.1%	kept on main (151B Adept::Shape::vf0E)
+005294e0	PARTIAL 86.1%	kept on main (1823B Matrix_BuildOrthonormalFrame)
