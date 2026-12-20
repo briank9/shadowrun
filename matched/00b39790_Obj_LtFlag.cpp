@@ -1,11 +1,13 @@
-// STATUS: 81.2% partial (see note in log)
+// FLAGS: /O2 /Gy
+struct BoolRes { bool v; };
 // FUNCTION: 00b39790
 struct Obj {
   char pad_0[0x8];
   int kind;
-  void IsBelow(bool* out);
+  BoolRes IsBelow() const;
 };
-
-void Obj::IsBelow(bool* out) {
-  *out = kind < 0x37;
+BoolRes Obj::IsBelow() const {
+  BoolRes r;
+  r.v = kind < 0x37;
+  return r;
 }
