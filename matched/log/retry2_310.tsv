@@ -1,0 +1,4 @@
+009af960	PARTIAL 57.6%	57.6% unchanged (tested 5 variants incl. if(m_pFree||AllocNode()), flag combos; 99/99B exact insns, return 0 block placed at end in orig)
+009b4890	PARTIAL 57.6%	57.6% unchanged (clone of 009af960, 99/99B; kept on main)
+009c96d0	PARTIAL 57.6%	57.6% unchanged (clone of 009af960, 99/99B; kept on main)
+009a3d40	PARTIAL 57.5%	57.5% unchanged (reconstructed Vec14::AddLast, tested 6 variants incl. /O1 /G7 /Ob1 /O2; 87/87B exact insns, return 0 at end in orig)

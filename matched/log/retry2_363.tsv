@@ -1,0 +1,1 @@
+0099f210	PARTIAL 96.0%	43.6% -> 96.0% (if (o) { ... } else return 0; moves return 0 tail to end, 101/101B exact insns; tested 5 variants)
