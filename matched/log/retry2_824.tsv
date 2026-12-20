@@ -1,0 +1,10 @@
+addr	variant	score	notes
+005c33e0	g6_0992_v1	76.8%	val = *(last - 1) before d = last - 1 (56/56B, tied main 76.8%)
+005c33e0	g6_0993_v2	76.8%	COMPILER: RTM on main source (56/56B, tied main 76.8%)
+005c33e0	g6_0994_v3	75.0%	val = *--last (56/56B)
+00674970	g6_0995_v1	39.3%	dropped Tn(a1), passed r as arg3 (54/56B)
+00674970	g6_0996_v2	39.3%	inverted if (r != 0 && r == a3) block (54/56B)
+00674970	g6_0997_v3	85.7%	COMPILER: RTM on main source (56/56B, tied main 85.7%)
+0070cae0	g6_0998_v1	71.4%	COMPILER: RTM with _ReadWriteBarrier (56/56B, tied main 71.4%)
+0070cae0	g6_0999_v2	26.8%	switch (field_d4) without barrier (51/56B)
+0070cae0	g6_1000_v3	71.4%	explicit /O2 /Gy /EHsc /arch:SSE2 /MD flags (56/56B, tied main 71.4%)
