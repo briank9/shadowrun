@@ -1,0 +1,3 @@
+0057bd00	100.0	60	1	default	sister copy of 00492030 Vec<WS>::SetCount
+005e6f20	100.0	600	4	default	BoundsTable ctor: Bounds e[0xff3] then e[i]=g_default; const& to global gives 3x unroll
+006f60c0	100.0	420	1	default	Display::Apply (sister 006f7490 layout), PostMessage 0x8000 with changed flags

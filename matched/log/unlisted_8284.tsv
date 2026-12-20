@@ -1,0 +1,3 @@
+004fd040	92.0	900	8	default	inverse point transform in double; accumulate-statement form; last term scheduling differs
+0053dd00	100.0	120	1	default	Vec4 * Mat44 in double, returns out ptr
+00a51930	100.0	700	5	/O2 /Gy /arch:SSE2 /GS-	hkBsdSocket::pollForNewClient (Havok 4.5), nfds in a named local
