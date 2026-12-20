@@ -1,0 +1,5 @@
+addr	variant	score	notes
+008d4590	g6_0940_v1	91.1%	hoisted Transform dst next to float dt (3856/3840B, tied main 91.1%)
+008d4590	g6_0941_v2	58.7%	removed float sq cast before sqrt in Normalized() (3827/3840B)
+008d4590	g6_0942_v3	89.9%	reordered previous/end/start = src.pos (3856/3840B)
+008d4590	g6_0943_v4	23.8%	read g_session->enabled directly instead of caching Session* session (3818/3840B)
