@@ -1,0 +1,3 @@
+00678da0	90.3	20	8	/O2 /Gy /arch:SSE2	kept main 90.3%; tested 67_v1-67_v8 (ds order, hoisted d, combined if, color local, direct dev->Clear, ?1:0, /EHsc /MD, SAFE_RELEASE) - ebx/ebp swap persists
+0068bc90	90.1	0	0	default	kept main 90.1% (1385B Netlib::UserIdentifier)
+0087f640	90.1	0	0	default	kept main 90.1% (395B sr::Resurrection::vf23)
