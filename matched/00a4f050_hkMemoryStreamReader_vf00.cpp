@@ -1,42 +1,17 @@
-// STATUS: 32.3% scalar deleting dtor diff
 // FLAGS: /O2 /Gy
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tls;
+struct Tm { void* A(int n, int t); void Fr(void* p, int n, int t); void Gr(int a, int b); void Fs(void* p); char p0[0x34]; int m34; struct { void* h; int n; } fl[17];
+  template<int K> void Fk(void* p) { if (fl[K].n >= m34) Gr(K, 0); ++fl[K].n; *(void**)p = fl[K].h; fl[K].h = p; } };
+inline Tm* GT() { return (Tm*)TlsGetValue(g_tls); }
+inline void FreR(void* p, int n, int t) { Tm* m = GT(); m->Fr(p, n, t); }
+inline void FreS(void* p) { Tm* m = GT(); m->Fs(p); }
+struct RO { virtual ~RO() {} unsigned short sz; short rc; RO() : rc(1) {} RO(const RO&) : rc(1) {} void Ad() { if (sz != 0) ++rc; } void Re() { if (sz != 0) { --rc; if (rc == 0) delete this; } } void operator delete(void*); };
+#define OPS(T) void* operator new(unsigned n) { Tm* t = GT(); void* p = t->A(n, T); ((RO*)p)->sz = (unsigned short)n; return p; } void operator delete(void* p) { Tm* t = GT(); t->Fr(p, ((RO*)p)->sz, T); }
+template<class T> struct Ar { T* d; int n; int c; Ar() : d(0), n(0), c(0x80000000) {} ~Ar() { if ((c & 0x80000000) == 0) { int n = c & 0x3fffffff; Tm* t = GT(); t->Fr(d, n * sizeof(T), 0x15); } } };
+template<int N> struct By { char a[N]; };
+struct V4 { float x, y, z, w; void sA(float f) { x = f; y = f; z = f; w = f; } };
+struct Co : RO { void* s; int q[3]; int k; virtual ~Co() { if (k == 0 || k == 1) FreS(s); } OPS(0x18) };
+void* g_v() { return new Co; }
+// FUNCTION: 00a4f050 ??_GCo@@UAEPAXI@Z
 
-typedef unsigned int DWORD;
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);
-extern DWORD g_tlsIndex;
-
-struct hkMemory {
-    void freeBlock(void* p, unsigned int size, int tag);
-    void freeHeap(void* p);
-};
-
-struct hkBaseObject {
-    virtual ~hkBaseObject() {}
-};
-
-struct hkReferencedObject : hkBaseObject {
-    unsigned short m_memSizeAndFlags;
-    short m_referenceCount;
-
-    static void operator delete(void* p) {
-        hkReferencedObject* obj = (hkReferencedObject*)p;
-        hkMemory* mem = (hkMemory*)TlsGetValue(g_tlsIndex);
-        mem->freeBlock(obj, obj->m_memSizeAndFlags, 0x18);
-    }
-};
-
-struct hkMemoryStreamReader : hkReferencedObject {
-    void* m_buf;
-    char m_pad0c[0x0c];
-    int m_mode;
-
-    virtual ~hkMemoryStreamReader();
-};
-
-// FUNCTION: 00a4f050
-hkMemoryStreamReader::~hkMemoryStreamReader() {
-    if (m_mode == 0 || m_mode == 1) {
-        hkMemory* mem = (hkMemory*)TlsGetValue(g_tlsIndex);
-        mem->freeHeap(m_buf);
-    }
-}

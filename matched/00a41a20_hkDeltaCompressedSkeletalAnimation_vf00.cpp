@@ -1,37 +1,18 @@
-// FUNCTION: 0x00a41a20
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHs-c-
-typedef unsigned long DWORD;
-typedef unsigned short WORD;
+// FLAGS: /O2 /Gy
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tls;
+struct Tm { void* A(int n, int t); void Fr(void* p, int n, int t); void Gr(int a, int b); void Fs(void* p); char p0[0x34]; int m34; struct { void* h; int n; } fl[17];
+  template<int K> void Fk(void* p) { if (fl[K].n >= m34) Gr(K, 0); ++fl[K].n; *(void**)p = fl[K].h; fl[K].h = p; } };
+inline Tm* GT() { return (Tm*)TlsGetValue(g_tls); }
+inline void FreR(void* p, int n, int t) { Tm* m = GT(); m->Fr(p, n, t); }
+inline void FreS(void* p) { Tm* m = GT(); m->Fs(p); }
+struct RO { virtual ~RO() {} unsigned short sz; short rc; RO() : rc(1) {} RO(const RO&) : rc(1) {} void Ad() { if (sz != 0) ++rc; } void Re() { if (sz != 0) { --rc; if (rc == 0) delete this; } } void operator delete(void*); };
+#define OPS(T) void* operator new(unsigned n) { Tm* t = GT(); void* p = t->A(n, T); ((RO*)p)->sz = (unsigned short)n; return p; } void operator delete(void* p) { Tm* t = GT(); t->Fr(p, ((RO*)p)->sz, T); }
+template<class T> struct Ar { T* d; int n; int c; Ar() : d(0), n(0), c(0x80000000) {} ~Ar() { if ((c & 0x80000000) == 0) { int n = c & 0x3fffffff; Tm* t = GT(); t->Fr(d, n * sizeof(T), 0x15); } } };
+template<int N> struct By { char a[N]; };
+struct V4 { float x, y, z, w; void sA(float f) { x = f; y = f; z = f; w = f; } };
+struct Co : RO { char p[84]; void* d; int n; virtual ~Co(); OPS(54) };
+inline Co::~Co() { if (sz != 0) FreR(d, n, 54); }
+void* g_v() { return new Co; }
+// FUNCTION: 00a41a20 ??_GCo@@UAEPAXI@Z
 
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);
-extern DWORD g_hkMemoryTlsSlot;
-
-struct hkMemory {
-    void deallocateChunk(void* p, int nbytes, int cls);
-};
-
-struct hkBaseObject {
-    virtual ~hkBaseObject() {}
-    WORD m_memSizeAndFlags;
-    WORD m_referenceCount;
-};
-
-struct hkDeltaCompressedSkeletalAnimation : public hkBaseObject {
-    char m_pad[0x54];
-    void* m_data;
-    int m_size;
-    virtual ~hkDeltaCompressedSkeletalAnimation();
-    static void operator delete(void* p, unsigned int) {
-        hkBaseObject* obj = (hkBaseObject*)p;
-        hkMemory* mem = (hkMemory*)TlsGetValue(g_hkMemoryTlsSlot);
-        mem->deallocateChunk(p, obj->m_memSizeAndFlags, 0x36);
-    }
-};
-
-hkDeltaCompressedSkeletalAnimation::~hkDeltaCompressedSkeletalAnimation() {
-    if (m_memSizeAndFlags != 0) {
-        hkMemory* mem = (hkMemory*)TlsGetValue(g_hkMemoryTlsSlot);
-        mem->deallocateChunk(m_data, m_size, 0x36);
-    }
-}

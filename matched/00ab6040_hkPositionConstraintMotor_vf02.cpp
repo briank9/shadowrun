@@ -1,66 +1,18 @@
-// FUNCTION: 0x00ab6040
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHs-c-
-typedef unsigned long DWORD;
-typedef unsigned short WORD;
-typedef unsigned char BYTE;
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);
-extern DWORD g_hkMemoryTlsSlot;
-
-struct hkMemory {
-    void* allocateChunk(int nbytes, int cls);
-};
-
-inline void* operator new(unsigned int, hkMemory* mem, int sz, int cls) {
-    return mem->allocateChunk(sz, cls);
-}
-
-struct hkReferencedObject {
-    virtual void dtor();
-    WORD m_memSizeAndFlags;
-    WORD m_referenceCount;
-};
-
-struct hkConstraintMotor : public hkReferencedObject {
-    hkConstraintMotor() {
-        m_memSizeAndFlags = 0x24;
-        m_referenceCount = 1;
-    }
-    BYTE m_type;
-    char m_pad9[3];
-};
-
-struct hkLimitedForceConstraintMotor : public hkConstraintMotor {
-    hkLimitedForceConstraintMotor(const hkLimitedForceConstraintMotor& o)
-        : m_minForce(o.m_minForce)
-        , m_maxForce(o.m_maxForce)
-    {
-        m_type = o.m_type;
-    }
-    float m_minForce;
-    float m_maxForce;
-};
-
-struct hkPositionConstraintMotor : public hkLimitedForceConstraintMotor {
-    float m_tau;
-    float m_damping;
-    float m_proportionalRecoveryVelocity;
-    float m_constantRecoveryVelocity;
-
-    hkPositionConstraintMotor(const hkPositionConstraintMotor& o)
-        : hkLimitedForceConstraintMotor(o)
-        , m_tau(o.m_tau)
-        , m_damping(o.m_damping)
-        , m_proportionalRecoveryVelocity(o.m_proportionalRecoveryVelocity)
-        , m_constantRecoveryVelocity(o.m_constantRecoveryVelocity)
-    {
-    }
-
-    hkPositionConstraintMotor* vf02();
-};
-
-hkPositionConstraintMotor* hkPositionConstraintMotor::vf02() {
-    hkMemory* mem = (hkMemory*)TlsGetValue(g_hkMemoryTlsSlot);
-    return new (mem, 0x24, 0x2a) hkPositionConstraintMotor(*this);
-}
+// FLAGS: /O2 /Gy
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tls;
+struct Tm { void* A(int n, int t); void Fr(void* p, int n, int t); void Gr(int a, int b); void Fs(void* p); char p0[0x34]; int m34; struct { void* h; int n; } fl[17];
+  template<int K> void Fk(void* p) { if (fl[K].n >= m34) Gr(K, 0); ++fl[K].n; *(void**)p = fl[K].h; fl[K].h = p; } };
+inline Tm* GT() { return (Tm*)TlsGetValue(g_tls); }
+inline void FreR(void* p, int n, int t) { Tm* m = GT(); m->Fr(p, n, t); }
+inline void FreS(void* p) { Tm* m = GT(); m->Fs(p); }
+struct RO { virtual ~RO() {} unsigned short sz; short rc; RO() : rc(1) {} RO(const RO&) : rc(1) {} void Ad() { if (sz != 0) ++rc; } void Re() { if (sz != 0) { --rc; if (rc == 0) delete this; } } void operator delete(void*); };
+#define OPS(T) void* operator new(unsigned n) { Tm* t = GT(); void* p = t->A(n, T); ((RO*)p)->sz = (unsigned short)n; return p; } void operator delete(void* p) { Tm* t = GT(); t->Fr(p, ((RO*)p)->sz, T); }
+template<class T> struct Ar { T* d; int n; int c; Ar() : d(0), n(0), c(0x80000000) {} ~Ar() { if ((c & 0x80000000) == 0) { int n = c & 0x3fffffff; Tm* t = GT(); t->Fr(d, n * sizeof(T), 0x15); } } };
+template<int N> struct By { char a[N]; };
+struct V4 { float x, y, z, w; void sA(float f) { x = f; y = f; z = f; w = f; } };
+struct M1 : RO { char t; virtual void a(); };
+struct M2 : M1 { float x, y; virtual void b(); };
+struct Co : M2 { float g0; float g1; float g2; float g3; virtual ~Co(); OPS(0x2a) Co* Cl() const; };
+// FUNCTION: 00ab6040
+Co* Co::Cl() const { return new Co(*this); }

@@ -1,36 +1,18 @@
-// STATUS: 32.3% (from twin 00b48a10)
-// hkClassNameRegistry::vf00: scalar deleting destructor (novtable): string map member at +8 destroyed, base vptr,
-// class operator delete returns the object to hkThreadMemory (class 0x13).
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
-struct hkThreadMemory {
-  void deallocateChunk(void* p, int nbytes, int cls);
-  static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
-};
-struct hkStringMap { ~hkStringMap() throw(); int a, b, c; };
-class hkReferencedObject {
-public:
-  virtual ~hkReferencedObject() throw() {}
-  unsigned short m_memSizeAndFlags;
-  char npad2[12]; short m_referenceCount;
-};
-class __declspec(novtable) hkObj : public hkReferencedObject {
-public:
-  void* operator new(unsigned int, void* p) { return p; }
-  void operator delete(void*, void*) {}
-  void operator delete(void* p) {
-    hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-    hkThreadMemory::getInstance().deallocateChunk(p, b->m_memSizeAndFlags, 0x13);
-  }
-  hkObj() {}
-  virtual ~hkObj() throw() {}
-  __declspec(noinline) void* ScalarDelete(unsigned int flags) {
-    this->hkObj::~hkObj();
-    if (flags & 1) operator delete(this);
-    return this;
-  }
-  hkStringMap m_map;                                   // +0x08
-};
+// FLAGS: /O2 /Gy
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tls;
+struct Tm { void* A(int n, int t); void Fr(void* p, int n, int t); void Gr(int a, int b); void Fs(void* p); char p0[0x34]; int m34; struct { void* h; int n; } fl[17];
+  template<int K> void Fk(void* p) { if (fl[K].n >= m34) Gr(K, 0); ++fl[K].n; *(void**)p = fl[K].h; fl[K].h = p; } };
+inline Tm* GT() { return (Tm*)TlsGetValue(g_tls); }
+inline void FreR(void* p, int n, int t) { Tm* m = GT(); m->Fr(p, n, t); }
+inline void FreS(void* p) { Tm* m = GT(); m->Fs(p); }
+struct RO { virtual ~RO() {} unsigned short sz; short rc; RO() : rc(1) {} RO(const RO&) : rc(1) {} void Ad() { if (sz != 0) ++rc; } void Re() { if (sz != 0) { --rc; if (rc == 0) delete this; } } void operator delete(void*); };
+#define OPS(T) void* operator new(unsigned n) { Tm* t = GT(); void* p = t->A(n, T); ((RO*)p)->sz = (unsigned short)n; return p; } void operator delete(void* p) { Tm* t = GT(); t->Fr(p, ((RO*)p)->sz, T); }
+template<class T> struct Ar { T* d; int n; int c; Ar() : d(0), n(0), c(0x80000000) {} ~Ar() { if ((c & 0x80000000) == 0) { int n = c & 0x3fffffff; Tm* t = GT(); t->Fr(d, n * sizeof(T), 0x15); } } };
+template<int N> struct By { char a[N]; };
+struct V4 { float x, y, z, w; void sA(float f) { x = f; y = f; z = f; w = f; } };
+struct Mb { int q[3]; ~Mb(); };
+struct Co : RO { Mb m, m2; OPS(0x13) };
+void* g_v() { return new Co; }
+// FUNCTION: 00b4e270 ??_GCo@@UAEPAXI@Z
 
-// FUNCTION: 00b4e270 ?ScalarDelete@hkObj@@QAEPAXI@Z
-void* f(hkObj* o, unsigned int fl) { return o->ScalarDelete(fl); }
