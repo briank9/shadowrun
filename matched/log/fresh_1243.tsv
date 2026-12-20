@@ -1,0 +1,1 @@
+00b35310	PARTIAL	35.9	Havok::Class_RegisterChildEntry	00b35310_Class_RegisterChildEntry.cpp	unchanged: tested 7 variants (RTM, Havok flags, /EHsc /arch:SSE2, loop copy, rec, /O1 /Gy, /O2 /Gy /Os); only push edi placement differs
