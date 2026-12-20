@@ -1,5 +1,6 @@
+// STATUS: 92.6% improved from 87.0% (exact 54/54B; only eax/ecx swapped at 01d..02a). volatile int f1e8.
 // STATUS: 87.0% early f14!=0 return and const int& read of f1e8 give the shared xor block; original loads f1e8 into ecx and tests it (cl does cmp [eax],0)
-struct Inner { char pad_0[0x1e8]; int f1e8; };
+struct Inner { char pad_0[0x1e8]; volatile int f1e8; };
 struct Mgr {
   virtual void s0();
   virtual void s1();
@@ -83,7 +84,6 @@ struct OrderFormProjectile {
 int sr::OrderFormProjectile::vf04() {
   if (f14 != 0) return 0;
   Inner* in = g_mgr->GetInner();
-  const int& v = in->f1e8;
-  if (v == 0) return 0;
+  if (in->f1e8 == 0) return 0;
   return Ai_CacheLookupOrError(&f08, f10);
 }
