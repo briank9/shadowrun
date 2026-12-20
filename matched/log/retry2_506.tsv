@@ -1,0 +1,2 @@
+00b02430	4.6	3 versions tested; __cdecl free function beat __thiscall (2.7%->4.6%)
+009868a0	3.4	3 versions tested; added IsOpen/GetTickCount early-out + multipart Str builder (1.2%->3.4%)

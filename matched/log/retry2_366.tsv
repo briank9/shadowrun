@@ -1,0 +1,2 @@
+009da5e0	42.9	5 versions tested; ebx/edi swap and push shrink-wrap unchanged (res=0x34 dropped to 18.2%)
+00606a70	42.4	3 compiled versions tested; loop/grid reloads unchanged (removing volatile dropped to 23.6%)
