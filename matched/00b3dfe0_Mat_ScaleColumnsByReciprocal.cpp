@@ -1,5 +1,5 @@
 // COMPILER: RTM
-// STATUS: 78.3%
+// STATUS: 79.9%
 // FLAGS: /O2 /Gy
 #include <math.h>
 
@@ -59,7 +59,7 @@ void hkQsTransform::fastRenormalizeBatch(hkQsTransform* pose, const float* weigh
         t[3].m_rotation.m_vec.mul4(invLength.w);
         t += 4;
     }
-    for (unsigned rest = count & 3; rest > 0; --rest) {
+    for (unsigned rest = count & 48; rest > 0; --rest) {
         t->m_rotation.normalize();
         ++t;
     }

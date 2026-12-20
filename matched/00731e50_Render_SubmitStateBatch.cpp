@@ -1,4 +1,4 @@
-// STATUS: 78.7%
+// STATUS: 79.0%
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 
@@ -61,9 +61,9 @@ void VideoPass::SubmitStateBatch()
     for (int i = 0; i < 4; ++i) {
         r->SetSamplerState(i, 5, 2);
         r->SetSamplerState(i, 6, 2);
-        r->SetSamplerState(i, 3, 3);
-        r->SetSamplerState(i, 2, 3);
         r->SetSamplerState(i, 1, 3);
+        r->SetSamplerState(i, 2, 3);
+        r->SetSamplerState(i, 3, 3);
     }
     r->SetTexture(0, tex0->handle);
     r->SetTexture(1, tex1->handle);

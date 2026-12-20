@@ -1,4 +1,4 @@
-// STATUS: 68.7%
+// STATUS: 69.9%
 #include <math.h>
 
 extern const float g_epsilon;                     // 0xf1b174
@@ -30,7 +30,7 @@ struct Mat3x4 {
     __forceinline void Multiply(const Mat3x4& a, const Mat3x4& b) {
         float m00 = a.m[8][0];
         double m02 = a.m[0][2];
-        double m01 = a.m[0][1];
+        double m01 = a.m[8][1];
         m[0][0] = b.m[1][0] * m01 + b.m[0][0] * m00 + b.m[2][0] * m02;
         m[1][0] = b.m[1][0] * a.m[1][1] + b.m[0][0] * a.m[1][0] + b.m[2][0] * a.m[1][2];
         m[2][0] = b.m[1][0] * a.m[2][1] + b.m[0][0] * a.m[2][0] + b.m[2][0] * a.m[2][2];

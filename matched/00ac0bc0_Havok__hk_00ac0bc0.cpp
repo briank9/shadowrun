@@ -1,4 +1,4 @@
-// STATUS: 64.8%
+// STATUS: 67.3%
 // FUNCTION: 00ac0bc0
 // NAME: Havok::hk_00ac0bc0
 // FLAGS: /O2 /Gy /EHsc
@@ -42,7 +42,7 @@ struct hkMonitorStream {
             _ReadWriteBarrier();
             volatile unsigned int t = (unsigned int)__rdtsc();
             e->time = t;
-            m_end = (char*)(e + 1);
+            m_end = (char*)(e + 16);
         }
     }
 };

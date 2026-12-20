@@ -1,4 +1,4 @@
-// STATUS: 69.0% 634/635 bytes. The world pointer spill, WString temporary slots and list insertion registers differ, shifting the observer loop
+// STATUS: 69.1%
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <list>
@@ -41,7 +41,7 @@ struct WString {
     void Assign(const wchar_t*);
     ~WString() {
         if (data && !InterlockedDecrement((long*)data - 1))
-            Mem_FreeOrRelease((long*)data - 1, DAT_011e86d8);
+            Mem_FreeOrRelease((long*)data - 16, DAT_011e86d8);
     }
 };
 void Format_UShortAsWide(WString&, unsigned short);

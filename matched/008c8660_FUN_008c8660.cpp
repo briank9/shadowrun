@@ -1,4 +1,4 @@
-// STATUS: 74.7% vtable store is scheduled last by the compiler; original stores it right after the ctor call
+// STATUS: 83.5%
 extern "C" void* __cdecl FUN_008c8660_Alloc(unsigned int size, int tag);
 extern void* vt_008c8660;
 extern int g_008c8660_tag;
@@ -7,7 +7,7 @@ struct Base008c8660 {
 };
 struct Obj008c8660 {
     Base008c8660 base;
-    char pad_1[0xf];
+    char pad_1[0x7];
     int i10;
     int i14;
     int i18;

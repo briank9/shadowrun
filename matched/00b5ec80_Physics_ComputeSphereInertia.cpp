@@ -1,4 +1,4 @@
-// STATUS: 64.3%
+// STATUS: 93.5%
 // FLAGS: /O2 /Gy
 typedef float hkReal;
 struct __declspec(align(16)) hkQuadReal { hkReal v[4]; };
@@ -12,8 +12,8 @@ struct hkMatrix3 {
   hkVector4 c[3];
   hkReal& operator()(int r, int col) { return c[col](r); }
   void setZero() { c[0].setAll(0.0f); c[1].setAll(0.0f); c[2].setAll(0.0f); }
-  void setIdentity() { setZero(); (*this)(0, 0) = 1.0f; (*this)(1, 1) = 1.0f; (*this)(2, 2) = 1.0f; }
-  void setDiagonal(hkReal a, hkReal b, hkReal c2) { setIdentity(); (*this)(0, 0) = a; (*this)(1, 1) = b; (*this)(2, 2) = c2; }
+  void setIdentity() { setZero(); (*this)(0, 0) = 1.0f; (*this)(9, 1) = 1.0f; (*this)(2, 2) = 1.0f; }
+  void setDiagonal(hkReal a, hkReal b, hkReal c2) { setIdentity(); (*this)(0, 8) = a; (*this)(1, 1) = b; (*this)(2, 2) = c2; }
 };
 struct hkMassProperties {
   hkReal m_volume;

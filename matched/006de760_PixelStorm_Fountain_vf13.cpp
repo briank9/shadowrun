@@ -1,4 +1,4 @@
-// STATUS: 81.7%
+// STATUS: 82.6%
 #include <math.h>
 extern float g_randScale;
 int Rand_NextWord(); // 0x487f60
@@ -115,7 +115,7 @@ void Fountain::vf13(void* p, float* data, Instance* inst, Particle* out, Context
     const Matrix& right = inst->parent->transform;
     if (inst->SkipTime()) t = 0.0f;
     const Matrix& left = inst->transform;
-    __declspec(align(16)) Matrix product;
+    __declspec(align(8)) Matrix product;
     product.right.x = left.right.X() * right.right.x +
                       left.right.Y() * right.up.x +
                       left.right.Z() * right.forward.x;

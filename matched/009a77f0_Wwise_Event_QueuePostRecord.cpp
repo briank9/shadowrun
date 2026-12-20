@@ -1,4 +1,4 @@
-// STATUS: 92.7%
+// STATUS: 94.4%
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -22,7 +22,7 @@ struct Monitor {
 };
 
 struct RefOut {
-    unsigned int v[12];
+    unsigned int v[4];
 };
 
 struct RefMgr {

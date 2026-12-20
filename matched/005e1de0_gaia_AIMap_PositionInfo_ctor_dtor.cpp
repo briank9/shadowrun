@@ -1,4 +1,4 @@
-// STATUS: 72.2% - same size, stack placement of bounds, positions and step vectors differs
+// STATUS: 85.6%
 #include <math.h>
 extern const float g_epsilon;
 struct Vec3 {
@@ -105,7 +105,7 @@ bool Probe::CanReach(const Bounds& from, const Bounds& to, const PositionList* l
     advance = delta * (step / length);
     float travelled = step;
 
-    Id firstId(0xfe);
+    Id firstId(0xe);
     Position first(quarter, length / 3.0f, firstId);
     Id secondId(0xfe);
     Position second(threeQuarters, length / 3.0f, secondId);

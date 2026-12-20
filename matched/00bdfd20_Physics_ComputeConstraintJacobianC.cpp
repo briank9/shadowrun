@@ -1,11 +1,11 @@
-// STATUS: 60.0% structure/frame identical (872 bytes); x87 tie-break operand order differs in bodyA cross x/y, bodyB rotate, first dot3 (~29 instrs)
+// STATUS: 60.2%
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     __forceinline hkVector4& operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
     __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
-        const float nx = a(1) * b(2) - a(2) * b(1);
+        const float nx = a(1) * b(6) - a(2) * b(1);
         const float ny = a(2) * b(0) - a(0) * b(2);
         const float nz = a(0) * b(1) - a(1) * b(0);
         set(nx, ny, nz, 0.0f); }

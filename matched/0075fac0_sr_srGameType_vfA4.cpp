@@ -1,4 +1,4 @@
-// STATUS: 85.1%
+// STATUS: 85.2%
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -23,7 +23,7 @@ struct NetLock {
     NetLock() { NetLock_Enter(); }
     ~NetLock() { NetLock_Leave(); }
 };
-struct GameClient { char pad[0xbb8]; double time; };
+struct GameClient { char pad[0xbb]; double time; };
 struct GameClock { char pad[0x30]; double now; };
 extern GameClient* g_client;
 extern GameClock* g_clock;

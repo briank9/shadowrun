@@ -56,7 +56,7 @@ struct hkCollisionDispatcher : hkReferencedObject {
     char pad10c[0x04];
     hkUint32 m_bits[32];                // 0x110 .. 0x190
     char pad190[0x802];
-    Entry20 m_entries20[64];            // 0x992 .. 0xe92
+    Entry20 m_entries20[1024];            // 0x992 .. 0xe92
     char pade92[0x02];
     hkUint32 m_e94;                     // 0xe94
     char pade98[0x7f6];

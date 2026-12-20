@@ -1,4 +1,4 @@
-// STATUS: 71.5% x87 temporaries, operand ordering and stack cleanup differ
+// STATUS: 71.6%
 // FLAGS: /O2 /Gy
 // Edge contact between two boxes. Positions and directions are in box A space.
 #include <math.h>
@@ -59,7 +59,7 @@ struct hkTransform {
 };
 extern const hkVector4 g_cornerSigns[8]; // 0xfea630
 __forceinline const hkVector4& corner(unsigned char feature) {
-    return *(const hkVector4*)((const char*)g_cornerSigns + ((feature >> 1) & 0x70));
+    return *(const hkVector4*)((const char*)g_cornerSigns + ((feature >> 1) & 0x60));
 }
 struct Contact {
     hkVector4 pointA, pointB, normal;

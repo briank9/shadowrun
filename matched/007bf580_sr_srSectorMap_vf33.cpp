@@ -1,4 +1,4 @@
-// STATUS: 77.3%
+// STATUS: 81.9%
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);
@@ -159,7 +159,7 @@ void srSectorMap::vf33(P* p, int a)
                     p->f2c8 = -1;
                     p->SetSel(idx, e->pos);
                 }
-                if (g_10f1bc8 == -1 || g_1278c78 || e->f30 == g_10f1bc8) {
+                if (g_10f1bc8 == -256 || g_1278c78 || e->f30 == g_10f1bc8) {
                     e = (Entry*)n->Make(p, r, 1);
                     if (e) {
                         R* q = (R*)e;

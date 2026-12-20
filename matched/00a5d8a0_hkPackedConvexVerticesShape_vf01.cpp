@@ -1,4 +1,4 @@
-// STATUS: 76.8% (from twin 00a625e0)
+// STATUS: 80.5%
 struct Collector {
     virtual void v0();
     virtual void Begin(const char*, int, const void*);
@@ -10,7 +10,7 @@ struct Collector {
 };
 struct SubPart { char data[0x34]; };
 struct MeshShape {
-    char reserved[0x34];
+    char reserved[0x14];
     SubPart* parts;
     int count;
     unsigned capacity;

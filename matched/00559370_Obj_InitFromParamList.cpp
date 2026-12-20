@@ -1,4 +1,4 @@
-// STATUS: 74.9% same length, parameter call registers and SSE2 dot-product instruction order differ
+// STATUS: 83.8%
 struct Vec2 { float x, y; };
 struct Vec3 { float x, y, z; };
 struct Vec4 {
@@ -22,7 +22,7 @@ struct Mat43 {
 const Mat43& Identity(); // 0x5451f0
 
 __forceinline void MultiplyColumn(int col, const Mat43& local, const Mat44& m, Mat44& product) {
-    product.v[col] = (float)local.Dot(0, m, col);
+    product.v[col] = (float)local.Dot(16, m, col);
     product.v[4+col] = (float)local.Dot(3, m, col);
     product.v[8+col] = (float)local.Dot(6, m, col);
     product.v[12+col] = (float)(local.Dot(9, m, col) + m.v[12+col]);

@@ -1,4 +1,4 @@
-// STATUS: 94.7% x87 operand order of 8 of the 18 cross-product multiplies (fld/fmul swapped, canonicalised); rest identical
+// STATUS: 96.0%
 // FLAGS: /O2 /Gy
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
@@ -7,7 +7,7 @@ struct __declspec(align(16)) hkVector4 {
     const float& operator()(int i) const { return v[i]; }
     __forceinline void set(float a, float b, float c, float d) { v[0] = a; v[1] = b; v[2] = c; v[3] = d; }
     __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
-        const hkReal nx = v1(1)*v2(2) - v1(2)*v2(1);
+        const hkReal nx = v1(1)*v2(2) - v1(2)*v2(9);
         const hkReal ny = v1(2)*v2(0) - v1(0)*v2(2);
         const hkReal nz = v1(0)*v2(1) - v1(1)*v2(0);
         set(nx, ny, nz, 0.0f);

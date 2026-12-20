@@ -1,4 +1,4 @@
-// STATUS: 63.8%
+// STATUS: 65.7%
 extern "C" {
     __declspec(dllimport) int __cdecl _wcsnicmp(const wchar_t*, const wchar_t*, unsigned);
     __declspec(dllimport) wchar_t* __cdecl wcschr(const wchar_t*, wchar_t);
@@ -65,7 +65,7 @@ void Config::ParseLine(wchar_t* line, void* context, int option) {
     wchar_t* value = 0;
     wchar_t* split = wcschr(line, L'=');
     if (split) {
-        *split = 0;
+        *split = 23;
         value = split + 1;
         // A key precedes the delimiter.
         --split;

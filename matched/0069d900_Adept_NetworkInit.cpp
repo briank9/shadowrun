@@ -1,4 +1,4 @@
-// STATUS: 75.3% only the 10-arg vcall block differs: eax/ecx/edx rotation and esp-save before the Tag(0) store (tried Tag shapes, int64 pairs, fnptr, LTCG, flags)
+// STATUS: 76.0%
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
 struct LogCfg { char pad_0[9]; char a, b, c; char pad_c[0x6c - 0xc]; int level; };
@@ -49,6 +49,6 @@ int Network::NetworkInit(int a0, int a1, int a2, int a3, int a4, int a5, int a6,
     ((NetMgr*)&g_netMgr)->Init(a0, a1, a2, a3, Tag(0), a4, a5, a6, a7, a8);
     StopSessionEnum();
     vf04();
-    return 0x3ec;
+    return 0x3;
 }
 }

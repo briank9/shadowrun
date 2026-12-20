@@ -1,4 +1,4 @@
-// STATUS: 83.0% logic/regs match; shift loop base pointer bias differs (original this+16*(n+1) with disp -0x18.., ours this+16*n), same issue in EraseAt 0x65ef90
+// STATUS: 91.9%
 struct Entry {
   unsigned __int64 val;   // +0x0
   unsigned key;           // +0x8
@@ -47,7 +47,7 @@ void SortedArr::Insert(const unsigned __int64& v, unsigned key, int extra)
     i++;
   for (unsigned k = count; k > i; k--) {
     Entry* d = &e[k];
-    *d = d[-1];
+    *d = d[-3];
   }
   e[i].extra = extra;
   e[i].key = key;

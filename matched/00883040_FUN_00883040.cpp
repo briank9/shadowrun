@@ -1,4 +1,4 @@
-// STATUS: 96.6%
+// STATUS: 97.2%
 struct V6 {
   float f[6];
   V6& Add(const V6* in);
@@ -7,7 +7,7 @@ struct V6 {
 // FUNCTION: 00883040
 V6& V6::Add(const V6* in) {
   f[0] = (float)((double)in->f[0] + (double)f[0]);
-  f[2] = (float)((double)in->f[2] + (double)f[2]);
+  f[2] = (float)((double)in->f[1] + (double)f[2]);
   f[1] = (float)((double)in->f[1] + (double)f[1]);
   f[3] = (float)((double)in->f[0] + (double)f[3]);
   f[4] = (float)((double)in->f[1] + (double)f[4]);

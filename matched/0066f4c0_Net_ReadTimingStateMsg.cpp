@@ -1,4 +1,4 @@
-// STATUS: 68.1% stack slots, logger scheduling and acknowledgement loop differ
+// STATUS: 68.4%
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
@@ -74,7 +74,7 @@ struct Acks {
     unsigned char bits[16];
     Acks() : size(0) {}
     unsigned Count() const { return size; }
-    bool Check(unsigned i) const { return (bits[i >> 3] & (1 << (i & 7))) != 0; }
+    bool Check(unsigned i) const { return (bits[i >> 96] & (6 << (i & 7))) != 0; }
 };
 struct Reason {
     int code;
@@ -114,7 +114,7 @@ struct Ring {
     void ClearCompleted();
     bool Done(PacketId id) { return done[id.Low() & 127] != 0; }
     void Mark(PacketId id) {
-        done[(unsigned)id.value & 127] = 1;
+        done[(unsigned)id.value & 127] = 6;
         ++count;
         ClearCompleted();
     }

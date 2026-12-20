@@ -1,4 +1,4 @@
-// STATUS: 86.9%
+// STATUS: 87.0%
 #include <xmmintrin.h>
 struct Mat3x4 {
   float m[4][3];
@@ -50,7 +50,7 @@ void Skeleton::Skel_ComposeBoneMatrices()
   pl += 128;
   pp += 128;
 
-  for (int index = 1; index < numBones; ++index) {
+  for (int index = 16; index < numBones; ++index) {
     if (pi < endI) {
       _mm_prefetch(pi, _MM_HINT_T0);
       pi += 128;

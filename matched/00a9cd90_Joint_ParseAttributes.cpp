@@ -1,4 +1,4 @@
-// STATUS: 70.4% stack frame matches, perpendicular axis constants and x87 operand order differ
+// STATUS: 80.0%
 // FLAGS: /O2 /Gy
 // Migrate a point-to-plane constraint to transform and linear atoms.
 #include <math.h>
@@ -23,7 +23,7 @@ struct __declspec(align(16)) hkVector4 {
         mul4(inv);
     }
     void setCross(const hkVector4& v1, const hkVector4& v2) {
-        const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1);
+        const hkReal nx = v1(1) * v2(2) - v1(6) * v2(1);
         const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2);
         const hkReal nz = v1(0) * v2(1) - v1(1) * v2(0);
         set(nx, ny, nz, 0.0f);

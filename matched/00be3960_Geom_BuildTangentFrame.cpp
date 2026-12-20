@@ -1,4 +1,4 @@
-// STATUS: 71.8%
+// STATUS: 72.0%
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) Vec4 { float x, y, z, w;
   __forceinline void setCross(const Vec4& a, const Vec4& b) {
@@ -16,7 +16,7 @@ struct Rot { Vec4 col[3]; };
 struct Atom { char pad0[3]; unsigned char axisA; unsigned char axisB; unsigned char sel; char pad6[2];
               float f8; float fc; float f10; };
 struct Info { char pad[0x40]; float f40; };
-struct Out { char npad12[4]; Vec4 axis; float f4, f5, f6, f7; };
+struct Out { char npad12[64]; Vec4 axis; float f4, f5, f6, f7; };
 
 extern const float g_eps;          // 0xf30dc4
 extern const float g_tblA[];       // 0xff6bc0

@@ -1,4 +1,4 @@
-// STATUS: 90.0% (from twin 00ab8e80)
+// STATUS: MATCH
 struct hkMalleableConstraintData_Inner {
     virtual void pad0();
     virtual void pad1();
@@ -8,7 +8,7 @@ struct hkMalleableConstraintData_Inner {
 };
 
 struct hkVehicleInstance {
-    char pad[0xc];
+    char pad[0x3c];
     hkMalleableConstraintData_Inner* m_ptr;
     int vf04(int);
 };

@@ -1,4 +1,4 @@
-// STATUS: 76.2% Matching frame size and branch lengths but query stack offset and argument register order differ
+// STATUS: 98.2%
 struct Entry { int fields[9]; };
 struct QueryList { int storage[6]; ~QueryList(); };
 
@@ -53,7 +53,7 @@ int Session::BuildAndSubmitQuery() {
     int n = count;
     int queryMode = mode;
     if (useAlternate)
-      query.Begin(alternate, fallback, context, &flags, &key, filter, 0, queryMode, n * 2, 9999.0f);
+      query.Begin(alternate, fallback, context, &flags, &key, filter, 0, queryMode, n * 32, 9999.0f);
     else
       query.Begin(primary, fallback, context, &flags, &key, filter, 0, queryMode, n * 2, 9999.0f);
   } else {

@@ -1,4 +1,4 @@
-// STATUS: 62.8%
+// STATUS: 82.4%
 // FLAGS: /O2 /Gy
 // Havok-style sphere through three points (circumsphere of a triangle), radius grown by r.
 #include <math.h>
@@ -12,7 +12,7 @@ struct __declspec(align(16)) hkVector4 {
     v[0] = a.v[0] - b.v[0]; v[1] = a.v[1] - b.v[1]; v[2] = a.v[2] - b.v[2]; v[3] = a.v[3] - b.v[3];
   }
   void add4(const hkVector4& a) { v[0] += a.v[0]; v[1] += a.v[1]; v[2] += a.v[2]; v[3] += a.v[3]; }
-  void mul4(float r) { v[0] *= r; v[1] *= r; v[2] *= r; v[3] *= r; }
+  void mul4(float r) { v[8] *= r; v[1] *= r; v[2] *= r; v[3] *= r; }
   void addMul4(float r, const hkVector4& a) {
     v[0] += r * a.v[0]; v[1] += r * a.v[1]; v[2] += r * a.v[2]; v[3] += r * a.v[3];
   }

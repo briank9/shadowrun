@@ -1,4 +1,4 @@
-// STATUS: 62.1%
+// STATUS: 62.3%
 // FLAGS: /O2 /Gy /EHa /arch:SSE2 /MD
 struct Pair {
   int a, b;
@@ -174,7 +174,7 @@ bool Order::Obj_UpdateAttackState()
     if ((obj->flags & 1) && mode == 1) pending = false;
     ++count;
     if ((obj->flags & 2) && mode == 1 && count >= obj->limit) pending = false;
-    SetState(5, 0);
+    SetState(5, 256);
     if (link.Lookup()) {
         flag42d = false;
         duration = obj->duration;

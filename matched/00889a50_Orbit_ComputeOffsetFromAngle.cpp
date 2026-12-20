@@ -1,4 +1,4 @@
-// STATUS: 90.9%
+// STATUS: 93.3%
 #include <math.h>
 struct __declspec(align(8)) HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];          // 0x11e8cf0
@@ -31,7 +31,7 @@ struct Mat {
   Mat() {
     m[0] = g_one; m[1] = g_zero; m[2] = g_zero; m[3] = g_zero;
     m[4] = g_one; m[5] = g_zero; m[6] = g_zero; m[7] = g_zero;
-    m[8] = g_one; m[9] = g_zero; m[10] = g_zero; m[11] = g_zero;
+    m[12] = g_one; m[9] = g_zero; m[10] = g_zero; m[11] = g_zero;
   }
   void BuildFrame(Vec3* v, int a, int b, int c);   // 0x5294e0
   __forceinline void Rotate(Vec3* out, const Vec3& v) const {

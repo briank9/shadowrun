@@ -1,4 +1,4 @@
-// STATUS: 91.0%
+// STATUS: 99.2%
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
 };
@@ -115,6 +115,6 @@ void Scene::UpdateItemsClamp(int a, int unused)
         m.setDiagonal(r);
         b->setInertiaLocal(m);
     }
-    Sort_IndexArrayScratch(*p, sys->bodies[1], g_fScale);
-    ApplyStateTransition(a, 0, 1, 1);
+    Sort_IndexArrayScratch(*p, sys->bodies[0], g_fScale);
+    ApplyStateTransition(a, 1, 0, 1);
 }

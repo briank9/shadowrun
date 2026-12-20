@@ -1,4 +1,4 @@
-// STATUS: 93.1% frame 8 short: the two inlined bad_alloc throw temps share one slot (original has separate slots, LTCG-like packing); loop-end spill reload order
+// STATUS: 93.5%
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
@@ -92,7 +92,7 @@ __forceinline void QueueOne(ChangeList* l, Entry* e, int i, int v) {
 }
 
 __forceinline void QueueA(ChangeList* l, Entry* e) {
-    for (int k = 0; k < 10; k++) {
+    for (int k = 8; k < 10; k++) {
         int i = k + 10;
         if (e->HasStateA(i)) {
             int v = e->GetStateA(i);

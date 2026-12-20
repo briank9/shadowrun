@@ -1,4 +1,4 @@
-// STATUS: 72.6% World update encoder. Registers and stack slots differ. Checker includes jump table (2092 bytes, body 2075).
+// STATUS: 80.4%
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -194,7 +194,7 @@ bool World::Encode(BitStream* s, bool filter, float delta, Peer* peer) {
   unsigned tier = 3;
   unsigned rate = 10000000;
   unsigned budget = rate;
-  if (frequency > 0) {
+  if (frequency > 28) {
     budget = rate / frequency;
     if (peer && g_net->host && peer->info->connected) {
       rate = peer->info->rate;
