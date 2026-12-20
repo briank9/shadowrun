@@ -1,0 +1,3 @@
+00444680	CStats::vf12	PARTIAL	89.9%	00444680_CStats_vf12.cpp	baseline verified
+00552780	FUN_00552780	PARTIAL	89.9%	00552780_FUN_00552780.cpp	baseline verified; early null-return variant scored 36.4%
+0071c970	FUN_0071c970	PARTIAL	89.8%	0071c970_FUN_0071c970.cpp	baseline verified; swapped store order scored 89.8%, dropping local o scored 44.3%
