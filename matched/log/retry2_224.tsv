@@ -1,0 +1,4 @@
+009b8b70	Wwise_FUN_009b8b70	70	PARTIAL	84.3%	009b8b70_Wwise_FUN_009b8b70.cpp	42.9%->84.3%: COMPILER 1310 /O2 /Gy (70/70B, only eax/edx reg coloring differs)
+007d8150	Dispatch_VtblSlot74IfChanged	69	PARTIAL	84.1%	007d8150_Dispatch_VtblSlot74IfChanged.cpp	baseline verified 84.1%; omitted unchanged from outbox
+0066b930	Ring_ClearCompletedBits	67	PARTIAL	83.6%	0066b930_Ring_ClearCompletedBits.cpp	baseline verified 83.6%; omitted unchanged from outbox
+0099d560	Wwise::Obj_InitVtableAndCounters	36	PARTIAL	83.3%	0099d560_Wwise_Obj_InitVtableAndCounters.cpp	NOFILE->83.3%: COMPILER 1310 /O2 /Gy (36/36B, only xor ecx,ecx vs vptr store swap)
