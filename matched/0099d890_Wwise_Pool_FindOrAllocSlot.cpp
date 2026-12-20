@@ -1,4 +1,4 @@
-// STATUS: 7.1% partial
+// STATUS: 18.8% single int* ret return pointer; register schedule differs
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 struct Entry {
@@ -10,31 +10,34 @@ struct Pool {
     Entry* m_begin;
     Entry* m_end;
     char Grow(int n);
-    int* Find(int key) {
-        Entry* p = m_begin;
-        Entry* e = m_end;
-        for (; p != e; ++p) {
-            if (p->key == key) return p->val;
-        }
-        return 0;
-    }
     int* Pool_FindOrAllocSlot(int key);
 };
 
 // FUNCTION: 0099d890
 int* Pool::Pool_FindOrAllocSlot(int key) {
-    int* v = Find(key);
-    if (!v) {
-        unsigned int sz = (unsigned int)(m_end - m_begin);
-        if (sz >= m_cap) {
-            if (!Grow(4)) return 0;
-            if (sz >= m_cap) return 0;
+    Entry* p = m_begin;
+    Entry* e = m_end;
+    int* ret = 0;
+    if (p != e) {
+        do {
+            if (p->key == key) break;
+            ++p;
+        } while (p != e);
+        if (p != e) {
+            ret = p->val;
+            if (ret != 0) return ret;
         }
-        Entry* p = m_end;
-        m_end = p + 1;
-        if (!p) return 0;
-        p->key = key;
-        return p->val;
     }
-    return v;
+    unsigned int sz = (unsigned int)(m_end - m_begin);
+    if (sz >= m_cap) {
+        if (!Grow(4)) return ret;
+        if (sz >= m_cap) return ret;
+    }
+    Entry* n = m_end;
+    m_end = n + 1;
+    if (n != 0) {
+        n->key = key;
+        ret = n->val;
+    }
+    return ret;
 }
