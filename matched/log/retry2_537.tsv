@@ -1,0 +1,4 @@
+006eb850	PARTIAL	NOFILE	35.0	matched/006eb850_FUN_006eb850.cpp	176/180B; custom operator new + std::bad_alloc throw; 3 versions tested
+00acd080	PARTIAL	NOFILE	4.4	matched/00acd080_Havok_FUN_00acd080.cpp	bitfield shift/mask loop over NodeArr; 3 versions tested
+00791280	PARTIAL	NOFILE	37.6	matched/00791280_FUN_00791280.cpp	__thiscall TypeId::IsA + list insert; 3 versions tested (12.2/37.6/37.6)
+00adb170	PARTIAL	NOFILE	89.0	matched/00adb170_Havok_FUN_00adb170.cpp	181/181B instruction-exact; hkMonitorStream + volatile __rdtsc + int n; 3 versions tested (39.1/89.0/89.0)

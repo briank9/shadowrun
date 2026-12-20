@@ -1,41 +1,33 @@
-// FUNCTION: 0x00aa14d0
+// STATUS: 100.0% MATCH
+// FUNCTION: 00aa14d0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-// STATUS: 24.4%
-
-struct Pair8 {
-    int a, b;
-};
-
-struct Prop {
-    Prop(void* a, const char* name);
-    unsigned char* Has(unsigned char* out);
-    Pair8* GetPair(int idx);
-};
-
-struct HkMem {
-    void* alloc(int sz, int type);
-};
-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long g_tlsHkMem;
-
-struct List {
-    virtual void v0();
-    virtual void v4();
-    virtual void add(Pair8* p);
+extern unsigned long g_tlsThreadMemory;
+struct hkMemory { void* allocate(int size, int type); };
+struct hkBool { unsigned char v; };
+struct hkPair { int a, b; };
+struct hkField {
+    int pad[2];
+    hkField(void* obj, const char* name);
+    hkBool isValid();
+    hkPair* getPair(int idx);
 };
-
-void __cdecl Havok_FUN_00aa14d0(void* a, void* b, List* list) {
-    Prop p1(a, "k1");
-    Prop p2(b, "k2");
-    unsigned char flag;
-    if (*p1.Has(&flag) && *p2.Has(&flag)) {
-        HkMem* mem = (HkMem*)TlsGetValue(g_tlsHkMem);
-        Pair8* item = (Pair8*)mem->alloc(8, 5);
-        list->add(item);
-        *item = *p1.GetPair(0);
-        Pair8* dst = p2.GetPair(0);
-        dst->a = (int)item;
-        dst->b = 1;
+struct hkRegistry {
+    virtual void v0(); virtual void v1();
+    virtual void addBlock(void* p);
+};
+void __cdecl Havok_FUN_00aa14d0(void* oldObj, void* newObj, hkRegistry* reg) {
+    hkField f1(oldObj, "field1");
+    hkField f2(newObj, "field2");
+    if (f1.isValid().v && f2.isValid().v) {
+        hkMemory* mem = (hkMemory*)TlsGetValue(g_tlsThreadMemory);
+        hkPair* dst = (hkPair*)mem->allocate(8, 5);
+        reg->addBlock(dst);
+        hkPair* src = f1.getPair(0);
+        dst->a = src->a;
+        dst->b = src->b;
+        hkPair* p2 = f2.getPair(0);
+        p2->a = (int)dst;
+        p2->b = 1;
     }
 }

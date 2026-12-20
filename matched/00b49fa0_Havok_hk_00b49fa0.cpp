@@ -1,50 +1,34 @@
-// FUNCTION: 0x00b49fa0
+// STATUS: 40.2% partial
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-// STATUS: 21.3%
-
-struct StreamW {
-    virtual void v0();
-    virtual void v4();
-    virtual void v8();
-    virtual void write(const void* buf, int size);
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
+// FUNCTION: 00b49fa0
+struct hkStreamWriter {
+    virtual void v0(); virtual void v1(); virtual void v2();
+    virtual void write(const void* buf, int n);
+    virtual void v4(); virtual void v5(); virtual void v6();
     virtual int tell();
 };
-
-struct Writer {
-    char pad0[0x1c];
-    StreamW* m_stream;
-    char pad20[0x10];
-    int m_map[6];
-    unsigned char m_swap;
-
-    int GetId(int p, int flag);
-    int GetSize(int p);
-    void RecordOffset(int p, int off);
-    void Write(int p, int baseOff);
+struct hkCtx { int getHeaderSize(int a); void* getBuf(); };
+struct hkMap { void insert(void* key, int val); };
+extern "C" int __cdecl hkStrLen(const void* p);
+struct hkWriter {
+    char pad0[0x1c]; hkStreamWriter* m_stream;
+    char pad20[0x10]; hkMap m_map;
+    char pad34[0x17]; unsigned char m_byteSwap;
 };
-
-extern "C" int __cdecl GetObjLen(int p);
-
-void Writer::Write(int p, int baseOff) {
-    int id = GetId(p, 0);
-    if (m_swap) {
-        unsigned char* b = (unsigned char*)&id;
-        unsigned char t = b[0]; b[0] = b[3]; b[3] = t;
-        t = b[1]; b[1] = b[2]; b[2] = t;
+struct Rec5 { unsigned int val; unsigned char tag; };
+void __stdcall writeString_00b49fa0(hkWriter* self, hkCtx* ctx, int baseOff) {
+    unsigned int val = ctx->getHeaderSize(0);
+    if (self->m_byteSwap) {
+        unsigned int out = val;
+        unsigned char* b = (unsigned char*)&out;
+        unsigned char* s = (unsigned char*)&val;
+        b[3] = s[0]; b[0] = s[3]; b[1] = s[2]; b[2] = s[1];
+        val = out;
     }
-    struct Packet {
-        int id;
-        unsigned char tag;
-    } pkt;
-    pkt.id = id;
-    pkt.tag = 9;
-    m_stream->write(&pkt, 5);
-    int sz = GetSize(p);
-    int off = m_stream->tell() - baseOff;
-    RecordOffset(sz, off);
-    int len = GetObjLen(sz);
-    m_stream->write((void*)sz, len + 1);
+    Rec5 rec; rec.val = val; rec.tag = 9;
+    self->m_stream->write(&rec, 5);
+    void* s = ctx->getBuf();
+    int off = self->m_stream->tell() - baseOff;
+    self->m_map.insert(s, off);
+    self->m_stream->write(s, hkStrLen(s) + 1);
 }

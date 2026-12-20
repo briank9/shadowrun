@@ -1,32 +1,36 @@
-// FUNCTION: 0x00a9a3c0
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-// STATUS: 26.2%
-
-struct Prop {
-    Prop(void* a, void* b, const char* name);
-    Prop* Find(const char* name, short* out);
-    Prop* GetA();
-    Prop* GetB();
-    short* GetShort(int idx);
-    unsigned char* GetByte(int idx);
+// FUNCTION: 00a9a3c0
+// STATUS: 28.4% partial
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+struct hkClassEnum {
+    void* get0();
 };
-
-struct Holder {
-    void* a;
-    void* b;
+struct hkClassMember {
+    void* m_a;
+    void* m_b;
+    hkClassMember(void* obj, void* cls, const char* name);
+    hkClassEnum* getEnum(const char* name, short* out);
+    short* asInt16(int idx);
+    unsigned char* asUint8(int idx);
 };
-
-static short g_cached = -1;
-
-void __cdecl Havok_SetFreeRotationAxis(Holder* h, unsigned char val) {
-    if (g_cached == -1) {
-        short tmp;
-        Prop p(h->a, h->b, "free");
-        p.Find("axis", &tmp)->GetA()->GetB();
-        g_cached = tmp;
+struct hkEnum {
+    void* step();
+};
+struct hkVariant {
+    void* m_object;
+    void* m_class;
+};
+extern hkVariant* g_var;
+static short s_val = -1;
+void Havok_SetFreeRotationAxis(unsigned char flag) {
+    if (s_val == -1) {
+        short val;
+        hkClassMember m(g_var->m_object, g_var->m_class, (const char*)0x00fc896c);
+        hkClassEnum* e = m.getEnum((const char*)0x00fd1810, &val);
+        e->get0();
+        s_val = val;
     }
-    Prop p1(h->a, h->b, "free");
-    *p1.GetShort(0) = g_cached;
-    Prop p2(h->a, h->b, "rot");
-    *p2.GetByte(0) = val;
+    hkClassMember m1(g_var->m_object, g_var->m_class, (const char*)0x00fc896c);
+    *m1.asInt16(0) = s_val;
+    hkClassMember m2(g_var->m_object, g_var->m_class, (const char*)0x00fd1594);
+    *m2.asUint8(0) = flag;
 }
