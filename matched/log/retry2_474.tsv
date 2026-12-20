@@ -1,0 +1,3 @@
+009b0ed0	14.6	10	3	/O2 /Gy	tied main 14.6% (cl 13.10); /Ox and SP1 both 14.6%
+009c9b60	16.9	10	3	/O2 /Gy	improved 14.5%->16.9% by switching COMPILER: 1310 to SP1
+00422290	14.2	10	3	/O2 /Gy	tied main 14.2%; default/RTM/SSE2 all 14.2%

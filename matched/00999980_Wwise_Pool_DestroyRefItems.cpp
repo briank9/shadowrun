@@ -1,5 +1,5 @@
 // STATUS: 56.4% exact 172/172B, pure esi/edi swap
-// COMPILER: 1310
+// COMPILER: SP1
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x00999980
 
