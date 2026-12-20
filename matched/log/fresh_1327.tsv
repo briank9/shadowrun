@@ -1,0 +1,1 @@
+0092cf20	FUN_0092cf20	19.5	partial	kept on main; sp1/RTM /O2 /Gy /EHsc /arch:SSE2 /MD|/MT 19.5%; /Os 12.3%, no-/EHsc 9.6%, /O1 9.2%, /O2 8.8%; scale_init 12.4%, mul_ret_tmp 17.9%, mul_direct 13.4%, mul_byval 12.5%
