@@ -1,4 +1,4 @@
-// STATUS: 12.1% partial
+// STATUS: 14.5%
 // FUNCTION: 0062d610
 // FLAGS: /O2 /Gy /EHs-c- /arch:SSE2
 #include <math.h>
@@ -8,15 +8,21 @@ extern unsigned int DAT_01279fc0;
 extern unsigned int DAT_012790c4;
 
 extern "C" {
-    int __fastcall Table_FindIndexBinary(unsigned int* table, unsigned int key);
     void* __cdecl Physics_CreatePhantomShape(int a, void* b, int c);
     void* __cdecl hk_0062d0b0(void* shape, void* b, int c, void* d);
     void* __cdecl Serial_CreateObjectFromClass(void* a, int b, int c, unsigned int d);
-    void __cdecl hk_0061b220(void* obj, void* self);
-    void __cdecl hk_00621900(void* obj, int a, int b);
-    void __cdecl hk_00b59040(void* p, void* info);
-    void __cdecl hk_00b59f20(void* p, void* a);
 }
+
+struct D610_Tag {
+    char pad[8];
+    int __thiscall findIndex(unsigned int* table, unsigned int key);
+};
+
+struct D610_Obj8c {
+    void __thiscall setOwner(void* self);
+    void __thiscall initTag(unsigned int tag, int ctx);
+    void __thiscall loadTag(unsigned int tag, int ctx);
+};
 
 struct D610_Stream {
     virtual void vf00();
@@ -37,11 +43,19 @@ struct D610_Base {
     void __thiscall vf01(D610_Stream* s, int idx, int ctx);
 };
 
-struct D610_Cinfo {
-    float pad[10];
+struct D610_Ctrl {
+    void __thiscall setCinfo(void* info);
+    void __thiscall setOwner68(void* a);
+};
+
+struct __declspec(align(16)) D610_Cinfo {
+    float pad[8];
+    float f20;
+    float f24;
     float f28;
     float f2c;
-    float pad2[3];
+    float pad2[2];
+    float f38;
     float f3c;
     float pad3[4];
     float f50;
@@ -61,13 +75,13 @@ struct CharacterPhantomGlue : D610_Base {
     char pad1c[0x02];
     unsigned char m_1e;
     char pad1f[0x29];
-    void* m_ctrl;
+    D610_Ctrl* m_ctrl;
     char pad4c[0x1c];
     void* m_68;
     char pad6c[0x18];
     int m_84;
     float m_invMass;
-    void* m_8c;
+    D610_Obj8c* m_8c;
     char pad90[0x0c];
     int m_9c;
     int m_a0;
@@ -77,20 +91,22 @@ struct CharacterPhantomGlue : D610_Base {
 };
 
 void __thiscall CharacterPhantomGlue::vf01(D610_Stream* s, unsigned int* table, int ctx) {
-    int idx = Table_FindIndexBinary(table, DAT_01279fc4);
+    D610_Tag tagHelper;
+    int idx = tagHelper.findIndex(table, DAT_01279fc4);
     D610_Base::vf01(s, idx, ctx);
     if (*(int*)(ctx + 0xc) < 1) {
         m_phantom = (D610_Ref*)Physics_CreatePhantomShape(0, s, ctx);
         m_phantom->addRef();
-        m_ctrl = hk_0062d0b0(m_phantom, s, ctx, &m_84);
+        m_ctrl = (D610_Ctrl*)hk_0062d0b0(m_phantom, s, ctx, &m_84);
         if ((*table & 0xfff00000) >= 0x200000) {
             char flag;
             s->vf18(&flag, 1);
             if (flag) {
-                m_8c = Serial_CreateObjectFromClass(s, ctx, 4, DAT_01279fc0);
-                hk_0061b220(m_8c, this);
+                m_8c = (D610_Obj8c*)Serial_CreateObjectFromClass(s, ctx, 4, DAT_01279fc0);
+                m_8c->setOwner(this);
                 unsigned int t = DAT_012790c4;
-                hk_00621900(m_8c, t, ctx);
+                m_8c->initTag(t, ctx);
+                m_8c->loadTag(t, ctx);
             }
         }
         if ((*table & 0xfff00000) >= 0x300000) {
@@ -103,9 +119,8 @@ void __thiscall CharacterPhantomGlue::vf01(D610_Stream* s, unsigned int* table, 
         D610_Cinfo ci = {0};
         ci.f28 = 0.1f;
         ci.f50 = 0.05f;
-        ci.pad[8] = 1.0f;
-        ci.pad2[1] = 1.0f;
-        ci.pad3[0] = 0.0f;
+        ci.f20 = 1.0f;
+        ci.f38 = 1.0f;
         ci.f58 = 10.0f;
         ci.f5c = 10.0f;
         ci.i54 = 4;
@@ -114,11 +129,11 @@ void __thiscall CharacterPhantomGlue::vf01(D610_Stream* s, unsigned int* table, 
         ci.f68 = 1.0f;
         ci.i6c = 10;
         ci.b70 = 0;
-        hk_00b59040(m_ctrl, &ci);
-        if (fabsf(ci.f60) > 0.0001f) {
-            m_invMass = 1.0f / ci.f60;
+        m_ctrl->setCinfo(&ci);
+        if ((float)fabs((double)ci.f60) > 0.0001f) {
+            m_invMass = (float)(1.0 / (double)ci.f60);
         }
         m_1e = 1;
-        hk_00b59f20(m_ctrl, m_68);
+        m_ctrl->setOwner68(m_68);
     }
 }
