@@ -1,30 +1,30 @@
-// STATUS: 56.4% partial
-// Vector36_Reserve: allocates n records of 0x24 bytes (length check first), sets begin/end/cap
-void* __stdcall Mem_AllocBytes_5d4630(unsigned n);
-void __cdecl Std_LengthError_5d3ed0();
+// STATUS: MATCH
+void* __stdcall Mem_AllocBytes_91f7d0(unsigned n, void* hint);
+__declspec(noreturn) void __cdecl Std_LengthError_91ed20();
 
-struct Vector36 {
+struct Elem56 { char b[0x38]; };
+struct Vector56 {
   int pad_0;
-  char* begin;  // +4
-  char* end;    // +8
-  char* cap;    // +0xc
+  Elem56* begin;  // +4
+  Elem56* end;    // +8
+  Elem56* cap;    // +0xc
   bool Reserve(unsigned n);
 };
 
 // FUNCTION: 00923da0
-bool Vector36::Reserve(unsigned n) {
+bool Vector56::Reserve(unsigned n) {
   begin = 0;
   end = 0;
   cap = 0;
   if (n == 0) {
     return false;
   }
-  if (n > 0x71c71c7) {
-    Std_LengthError_5d3ed0();
+  if (n > 0x4924924) {
+    Std_LengthError_91ed20();
   }
-  char* p = (char*)Mem_AllocBytes_5d4630(n);
+  Elem56* p = (Elem56*)Mem_AllocBytes_91f7d0(n, 0);
   begin = p;
   end = p;
-  cap = p + n * 0x24;
+  cap = p + n;
   return true;
 }

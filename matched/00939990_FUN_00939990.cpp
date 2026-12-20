@@ -1,3 +1,5 @@
+// STATUS: 92.4% 92/92B /MD + alloc size 0x14 matches std::bad_alloc throw block; only add ecx,1 vs byte [eax+4]=0 ordering differs
+// FLAGS: /O2 /Gy /EHsc /MD
 // FUNCTION: 00939990
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
@@ -13,7 +15,7 @@ struct Obj00939990 : DataObj00939990 {
     char pad[8];
 };
 Obj00939990* __cdecl Obj00939990_Create() {
-    void* p = Mem_AllocWithTlsHeap(0x1c, g_heap);
+    void* p = Mem_AllocWithTlsHeap(0x14, g_heap);
     if (p == 0) throw std::bad_alloc();
     return new (p) Obj00939990();
 }
