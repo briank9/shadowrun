@@ -1,0 +1,3 @@
+0048c0b0	Vec_TruncateReleaseRefs	PARTIAL	82.2	90	tried while loop, pointer arithmetic, flipped condition (4 versions); ebx/edi swap remains
+00526ae0	Connect::ParamErrorBase::ctor_dtor	PARTIAL	82.5	514	changed to static __cdecl ctor_dtor(Param* p) to match trailing ret (515/514B, up from 82.2%)
+009a01f0	Wwise::Pool_AcquireEntry	PARTIAL	95.5	332	single return pEntry merged empty and not-found paths (332/332B, up from 82.2%, COMPILER: 1310)

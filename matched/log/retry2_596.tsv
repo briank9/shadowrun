@@ -1,0 +1,3 @@
+00a8d380	Havok::hk_00a8d380	PARTIAL	11.2	472	new from disassembly; /GS- + 5 args + hkInplaceArray + rdtsc timer + shapeBuf[0x200] (3 versions)
+00564600	Connect::ParamErrorBase::ctor_dtor	PARTIAL	34.2	518	new from disassembly; /EHsc + MapNode::entry.Get() at +0x18 + 0x6630 EH frame (3 versions)
+0056d6b0	Connect::ParamErrorBase::ctor_dtor	PARTIAL	34.2	518	new from disassembly; twin of 00564600 with DAT_01279b64 (3 versions)

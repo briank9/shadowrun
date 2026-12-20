@@ -1,3 +1,4 @@
+// STATUS: 95.5% (332/332B, COMPILER: 1310; single return pEntry merged empty/not-found paths, ecx/edx swap in PushBack)
 // FUNCTION: 009a01f0
 // FLAGS: /O2 /Gy
 // COMPILER: 1310
@@ -47,6 +48,15 @@ struct EntryVec {
     PoolEntry** m_pEnd;
 
     void Vec_RemoveDword(PoolEntry* p);
+    void PushBack(PoolEntry* p) {
+        if ((unsigned long)(m_pEnd - m_pBegin) < m_uCap) {
+            PoolEntry** pSlot = m_pEnd;
+            m_pEnd = pSlot + 1;
+            if (pSlot) {
+                *pSlot = p;
+            }
+        }
+    }
 };
 
 struct EntryPool {
@@ -66,10 +76,9 @@ PoolEntry* EntryPool::Pool_AcquireEntry(PoolReq* pReq, char bFlag, int nKind) {
 
     if ((unsigned long)(pVec->m_pEnd - pVec->m_pBegin) < m_uMax) {
         PoolEntry* pRaw = (PoolEntry*)Wrap_AkMalloc_009c7590(0x3c, m_poolId);
-        if (!pRaw) {
-            return 0;
+        if (pRaw) {
+            pEntry = pRaw->Obj_InitBaseVtblZero();
         }
-        pEntry = pRaw->Obj_InitBaseVtblZero();
     } else {
         float fMax = 0.0f;
         for (PoolEntry** pp = pVec->m_pBegin; pp != pVec->m_pEnd; ++pp) {
@@ -78,39 +87,30 @@ PoolEntry* EntryPool::Pool_AcquireEntry(PoolReq* pReq, char bFlag, int nKind) {
                 pEntry = *pp;
             }
         }
-        if (!pEntry) {
-            return 0;
+        if (pEntry) {
+            pEntry->m_u1c = 0;
+            pEntry->Anim_UpdateFraction(0);
+            pEntry->Obj_ResetFieldsDefault();
+            pVec->Vec_RemoveDword(pEntry);
         }
-        pEntry->m_u1c = 0;
-        pEntry->Anim_UpdateFraction(0);
-        pEntry->Obj_ResetFieldsDefault();
-        pVec->Vec_RemoveDword(pEntry);
     }
 
-    if (!pEntry) {
-        return 0;
-    }
+    if (pEntry) {
+        if (pReq->m_bSwap) {
+            Serialize_SwapTypedField(pReq->m_uType & 0xffff, &pReq->m_8, &pReq->m_c);
+        }
 
-    if (pReq->m_bSwap) {
-        Serialize_SwapTypedField(pReq->m_uType & 0xffff, &pReq->m_8, &pReq->m_c);
-    }
-
-    if (pEntry->Param_ReadTypedRangeValue(pReq, g_pCtx->m_u78) != 2) {
-        if ((unsigned long)(pVec->m_pEnd - pVec->m_pBegin) < pVec->m_uCap) {
-            PoolEntry** pSlot = pVec->m_pEnd;
-            pVec->m_pEnd = pSlot + 1;
-            if (pSlot) {
-                *pSlot = pEntry;
+        if (pEntry->Param_ReadTypedRangeValue(pReq, g_pCtx->m_u78) != 2) {
+            pVec->PushBack(pEntry);
+            if (bFlag) {
+                pEntry->m_u34 = 1;
             }
+        } else {
+            pEntry->Obj_FreeBufferAndReset();
+            delete pEntry;
+            AK::MemoryMgr::Free(m_poolId, pEntry);
+            pEntry = 0;
         }
-        if (bFlag) {
-            pEntry->m_u34 = 1;
-        }
-        return pEntry;
     }
-
-    pEntry->Obj_FreeBufferAndReset();
-    delete pEntry;
-    AK::MemoryMgr::Free(m_poolId, pEntry);
-    return 0;
+    return pEntry;
 }
