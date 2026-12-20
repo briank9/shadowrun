@@ -1,4 +1,4 @@
-// STATUS: 82.0% same Array<E16>::operator= shape as 00517010 (sibling)
+// STATUS: 82.0% baseline verified (unchanged)
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

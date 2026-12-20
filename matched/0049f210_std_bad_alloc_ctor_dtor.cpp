@@ -1,4 +1,4 @@
-// STATUS: 82.0% Bitstream test, AL and DL swapped in diagnostic loops, ours 1119 vs real 1121 bytes and 1106 TSV
+// STATUS: 81.9% baseline verified (unchanged)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 

@@ -1,4 +1,4 @@
-// STATUS: 89.1% same length, EBX and EDI swapped, stack frame 0x24 vs 0x10, x87 spill order
+// STATUS: 89.1% baseline verified (unchanged)
 // FLAGS: /O1 /Oy- /Gy /Oi
 #include <math.h>
 #include <float.h>

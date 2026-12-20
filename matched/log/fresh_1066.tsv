@@ -1,0 +1,3 @@
+00754680	Adept::PlayerIdentifier::ctor_dtor	PARTIAL	71.0%	00754680_Adept_PlayerIdentifier_ctor_dtor.cpp	baseline verified 71.0%
+00a969e0	Havok_FUN_00a969e0	PARTIAL	71.0%	00a969e0_Havok_FUN_00a969e0.cpp	baseline verified 71.0%; 3 variants scored 22.6%-54.8%
+00663c50	FUN_00663c50	PARTIAL	70.8%	00663c50_FUN_00663c50.cpp	baseline verified 70.8%; 3 variants scored 12.5%-70.8%

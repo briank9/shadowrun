@@ -1,0 +1,3 @@
+00579b50	FUN_00579b50	PARTIAL	82.0%	00579b50_FUN_00579b50.cpp	baseline verified 82.0%
+00886960	std::bad_alloc::ctor_dtor	PARTIAL	82.0%	00886960_std_bad_alloc_ctor_dtor.cpp	baseline verified 82.0%
+0049f210	std::bad_alloc::ctor_dtor	PARTIAL	81.9%	0049f210_std_bad_alloc_ctor_dtor.cpp	baseline verified 81.9%

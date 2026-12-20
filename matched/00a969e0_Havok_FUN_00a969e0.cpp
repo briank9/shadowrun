@@ -1,4 +1,4 @@
-// STATUS: 71.0% eax/edx role swap: original keeps value in edx, pointer in eax; volatile read of arg tried, joins/forms tried
+// STATUS: 71.0% baseline verified; tested 3 variants (22.6%-54.8%)
 struct BitSet {
   unsigned* words;
   void SetBit(int i);
