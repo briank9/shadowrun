@@ -1,0 +1,1 @@
+00812040	44.6	606	7	/O2 /Gy /EHsc /arch:SSE2	35.8% -> 44.6% (593/606B): ErrorLog::buf 0x6600 aligns sub esp 0x6630; TableRef : h(0) aligns prologue/stores

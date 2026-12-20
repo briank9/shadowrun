@@ -1,0 +1,1 @@
+0077eef0	94.2	607	14	/O2 /Gy /EHsc /arch:SSE2	607/607B; tested 14 normalization/operator* variants including RTM; only cvtps2pd xmm5 and mulsd xmm1 operand order differ

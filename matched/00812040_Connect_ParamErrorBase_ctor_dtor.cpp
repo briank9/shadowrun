@@ -1,4 +1,4 @@
-// STATUS: 35.8% 595 vs 606 bytes. ErrorLog cleanup and masked unsigned quotient recovered, stack offsets, branch layout and registers differ.
+// STATUS: 44.6% (593/606B) Shrunk ErrorLog::buf 0x6608->0x6600 (exact sub esp 0x6630 and stack offsets) and used TableRef(entry) : h(0) member initializer (35.8% -> 44.6%).
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
 
@@ -16,7 +16,7 @@ struct MsgArray {
 struct ErrorLog {
   MsgArray msgs;
   int count;
-  char buf[0x6608];
+  char buf[0x6600];
   ErrorLog();                                             // 0x485b10
   virtual ~ErrorLog() {}
 };
@@ -47,12 +47,10 @@ struct Params {
 };
 struct TableRef {
     unsigned h;
-    TableRef(Entry* entry) {
+    TableRef(Entry* entry) : h(0) {
         if (entry) {
             h = entry->handle;
             InterlockedIncrement(&entry->refs);
-        } else {
-            h = 0;
         }
     }
     ~TableRef();
