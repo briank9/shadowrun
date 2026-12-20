@@ -1,0 +1,3 @@
+008ffbd0	MATCH 100.0%	91.5% -> 100.0% MATCH (volatile unsigned char m_92 keeps fstp [eax+0x18] before mov [eax+0x92], 0; 106/106B)
+0098e790	PARTIAL 97.6%	91.5% -> 97.6% (m->m_queue.Advance subobject at +0x64 + hoisted unsigned int sz = s.size; 82/82B, only eax vs edx on evt)
+009acc80	PARTIAL 90.6%	90.6% unchanged (tested 3 variants incl. volatile/Length()/m_end>m_begin, max 21.9%; kept on main)
