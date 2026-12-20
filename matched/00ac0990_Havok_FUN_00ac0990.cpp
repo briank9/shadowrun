@@ -1,43 +1,31 @@
-// STATUS: 50.0% fldz must be issued before the first int store; ours sinks it past the barrier
-// FLAGS: /O2 /Gy
-#include <intrin.h>
-struct C202 {
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHs-c-
+// FUNCTION: 0x00ac0990
+struct CfgBase {
     void* vt;
-    char p4[2];
-    short s6;
-    int i8;
-    char p12[4];
-    short s10;
-    char p18[0x20 - 0x12];
-    float f20;
-    float f24;
-    float f28;
-    float f2c;
-    float f30;
-    float f34;
-    float f38;
-    float f3c;
-    short s40;
-    C202* Init();
+    short w4;
+    short w6;
+    int d8;
+    int dc;
+    CfgBase() { w6 = 1; d8 = 0; }
 };
-extern int g_vt202;
-
-// FUNCTION: 00ac0990
-C202* C202::Init() {
-    float z = 0.0f;
-    s6 = 1;
-    i8 = 0;
-    vt = &g_vt202;
-    s10 = 3;
-    s40 = 5;
-    _ReadWriteBarrier();
-    f2c = z;
-    f28 = z;
-    f24 = z;
-    f20 = z;
-    f3c = z;
-    f38 = z;
-    f34 = z;
-    f30 = z;
-    return this;
+struct Vec4 {
+    float x, y, z, w;
+    void setZero4() { w = 0.0f; z = 0.0f; y = 0.0f; x = 0.0f; }
+};
+extern void* g_vt_fe97f0;
+struct Derived_ac0990 : public CfgBase {
+    short w10;
+    char pad[0xe];
+    Vec4 v20;
+    Vec4 v30;
+    short w40;
+    Derived_ac0990();
+};
+Derived_ac0990::Derived_ac0990() {
+    vt = &g_vt_fe97f0;
+    w10 = 3;
+    w40 = 5;
+    v20.setZero4();
+    v30.setZero4();
 }

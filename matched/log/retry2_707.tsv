@@ -1,0 +1,3 @@
+00a129a0	Str_LengthBounded	57	PARTIAL	84.2%	00a129a0_Str_LengthBounded.cpp	baseline 84.2% kept on main (3 variants tested 1.8%-8.8%); omitted from outbox
+00ba46bd	FUN_00ba46bd	58	MATCH	100.0%	00ba46bd_FUN_00ba46bd.cpp	31.2%->100.0%: /O1 /Gy with char pad[0x7c] and __stdcall Alloc_427700 operator new
+0049d560	FUN_0049d560	60	PARTIAL	63.3%	0049d560_FUN_0049d560.cpp	21.7%->63.3%: __stdcall DeleteCriticalSection + Mem_FreeOrRelease

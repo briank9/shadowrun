@@ -1,18 +1,15 @@
-// STATUS: 31.2% original has the error block as fall-through and one shared store+ret tail; ours duplicates the tail
-struct Obj {
-    int pad[31];
-    Obj* Init();
+// STATUS: MATCH
+// FLAGS: /O1 /Gy
+// FUNCTION: 0x00ba46bd
+extern "C" void* __stdcall Alloc_427700(unsigned int n);
+struct Obj7c {
+    char pad[0x7c];
+    Obj7c();
+    void* operator new(unsigned int n) { return Alloc_427700(n); }
 };
-
-void* __stdcall Mem_Alloc124(unsigned size);
-
-// FUNCTION: 00ba46bd
-long __stdcall Obj_Create(Obj** out)
-{
-    if (out == 0) return 0x80070057;
-    Obj* p = 0;
-    void* m = Mem_Alloc124(0x7c);
-    if (m) p = ((Obj*)m)->Init();
+long __stdcall FUN_00ba46bd(Obj7c** out) {
+    if (!out) return (long)0x80070057;
+    Obj7c* p = new Obj7c();
     *out = p;
-    return p ? 0 : 0x8007000e;
+    return p ? 0 : (long)0x8007000e;
 }

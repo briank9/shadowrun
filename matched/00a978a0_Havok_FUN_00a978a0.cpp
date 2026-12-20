@@ -1,20 +1,15 @@
-// STATUS: 47.7% X(node,c) is a cdecl call with node in ecx and c left on the stack (not a thiscall); the rest of the loop matches
-// Havok: loop while node: t = X(node, c) (register ecx arg); if (!Y(t, c)) break; node = node->Next(); *out = node != 0.
-struct Ctx78 { int pad; };
-struct Thing78 { int pad; };
-struct Node78 {
-    Thing78* GetX(Ctx78* c);
-    Node78* Next();
+// STATUS: PARTIAL 95.3%
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// FUNCTION: 0x00a978a0
+struct hkBool { bool v; };
+struct Node_a978a0 {
+    void* GetClass();
+    Node_a978a0* GetParent();
 };
-bool Y78(Thing78* t, Ctx78* c);
-
-// FUNCTION: 00a978a0
-bool __cdecl Havok_FUN_00a978a0(bool* out, Node78* node, Ctx78* c) {
-    while (node) {
-        Thing78* t = node->GetX(c);
-        if (!Y78(t, c)) break;
-        node = node->Next();
+extern "C" int __cdecl IsDerivedFrom(void* a, void* b);
+void __cdecl Havok_FUN_00a978a0(hkBool* out, Node_a978a0* n, void* cls) {
+    while (n && IsDerivedFrom(n->GetClass(), cls)) {
+        n = n->GetParent();
     }
-    *out = node != 0;
-    return *out;
+    out->v = (n != 0);
 }
