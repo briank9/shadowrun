@@ -1,6 +1,6 @@
 // TARGET: 0x00997b90
 // FUNCTION: 0x00997b90
-// COMPILER: 1310
+// COMPILER: SP1
 // FLAGS: /O2 /Gy
 // NAME: Wwise::Queue_RemoveEntriesById
 // STATUS: 32.0% (initial cl 13.10 Wwise draft)
