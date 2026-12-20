@@ -1,0 +1,3 @@
+0048a5b0	88.6	176	0		kept main; large CAS register swap at 88.6%
+0053f4b0	88.6	1989	0		kept main; large 1989B function deferred
+00546ed0	88.6	105	1	/O2 /Gy /arch:SSE2	kept main; 11 SSE2 operand/temp variants stayed 82.9%-88.6%

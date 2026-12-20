@@ -1,0 +1,3 @@
+00662e10	84.1	334	0		kept main; prior count/while/pos variants <= 84.1%
+00acd280	100.0	63	1	/O2 /Gy /EHs-c-	MATCH 63/63B; returning hkBool by value via hidden return pointer ABI
+00648620	84.0	1978	0		kept main; large 1978B function deferred
