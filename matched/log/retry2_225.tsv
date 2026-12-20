@@ -1,0 +1,3 @@
+00b57a90	Havok_FUN_00b57a90	83.3	100.0	00b57a90_Havok_FUN_00b57a90.cpp	MATCH 100.0% (221/221B); volatile unsigned char f30 prevents hoisting before Derived vptr stores
+00744e10	Lookup_GetRangeByIndex	83.1	83.1	00744e10_Lookup_GetRangeByIndex.cpp	5 variants tested (v0 43.5%, v1 83.1%, v2 27.7%, v3 83.1%, v4 83.1%); ecx/edx swap persists
+00744e70	Obj_GetPairByFlag	83.1	83.1	00744e70_Obj_GetPairByFlag.cpp	5 variants tested (v0 43.5%, v1 83.1%, v2 27.7%, v3 83.1%, v4 83.1%); ecx/edx swap persists
