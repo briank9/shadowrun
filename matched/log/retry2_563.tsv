@@ -1,0 +1,3 @@
+00b69310	PARTIAL	35.2%	00b69310_Havok_hk_00b69310.cpp	reconstructed Havok vector init with align(16) Raw4 copy (288/301B, 5 variants)
+00ab2c70	PARTIAL	49.8%	00ab2c70_hkRigidBody_vf02.cpp	reconstructed hkRigidBody::setShape with /GS- (311/302B, 4 variants)
+00a95ec0	PARTIAL	31.9%	00a95ec0_hkPredGskfAgent_vf03.cpp	reconstructed processCollision with cached MonBuf cur + rdtsc barrier (298/304B, 4 variants)

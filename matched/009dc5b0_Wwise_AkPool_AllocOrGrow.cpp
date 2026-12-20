@@ -3,7 +3,6 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // NAME: Wwise::AkPool_AllocOrGrow
-// STATUS: 35.4% (278/302B, unsigned compare + nested markIdx)
 
 typedef unsigned int uint32_t;
 typedef void* HANDLE;
@@ -74,7 +73,8 @@ struct AkStream {
 void* AkStream::AllocOrGrow() {
     EnterCriticalSection(&cs);
     EnterCriticalSection(&parent->cs);
-    void* ptr = AK::MemoryMgr::Malloc(parent->poolId, blockSize);
+    PoolParent* p = parent;
+    void* ptr = AK::MemoryMgr::Malloc(p->poolId, blockSize);
     if (ptr != 0) {
         LeaveCriticalSection(&parent->cs);
         LeaveCriticalSection(&cs);
@@ -83,17 +83,14 @@ void* AkStream::AllocOrGrow() {
     if ((unsigned int)(bufEnd - bufStart) > (unsigned int)minBufs) {
         uint32_t sz = (bufEnd - 1)->size;
         cachedBytes -= sz;
-        ptr = (bufEnd - 1)->ptr;
-        bufEnd--;
+        BufEntry* last = bufEnd - 1;
+        ptr = last->ptr;
+        bufEnd = last;
         flagsC8 |= 8;
         flags88 &= ~0x10;
-        if (markIdx != 0xffff) {
-            if (markIdx > (unsigned int)(bufEnd - bufStart)) {
-                markIdx = 0xffff;
-                curPos = savedPos;
-            }
-        } else {
+        if (markIdx != 0xffff && markIdx > (unsigned int)(bufEnd - bufStart)) {
             markIdx = 0xffff;
+            curPos = savedPos;
         }
         curPos -= sz;
     } else {
