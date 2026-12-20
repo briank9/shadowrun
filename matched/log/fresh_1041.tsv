@@ -1,0 +1,2 @@
+008eb3d0	sr::Damage::ctor_dtor	PARTIAL	74.2%	182	Unchanged (tested Flags ctor and flat body under /O2 /Gy /arch:SSE2 -> 60.4%-67.6%; kept 74.2% main copy)
+00775660	gaia::AIMap_PositionInfo::ctor_dtor	PARTIAL	74.1%	873	Unchanged (kept main copy)
