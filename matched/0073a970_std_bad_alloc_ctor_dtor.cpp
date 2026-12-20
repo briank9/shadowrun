@@ -1,4 +1,4 @@
-// STATUS: 65.2%
+// STATUS: 65.6%
 // sr live session start (mislabelled std::bad_alloc::ctor_dtor): unless the game is in state 7 with the block flag,
 // logs the user, copies the user's id/cache data, creates the game search object (new, 0x3f0 bytes) and the stamp.
 namespace std {
@@ -45,7 +45,7 @@ extern const char* g_userNames[];   // 0x10f5580
 struct Id { int a, b; };
 struct PlayerBase { char pad[0x48]; };
 struct Player : PlayerBase, Id { };
-inline const Id* AsId(const Player* p) { return p; }
+__declspec(noinline) const Id* AsId(const Player* p) { return p; }
 struct Game { char pad[0x38]; Player players[4]; };
 extern Game* g_game;             // 0x1279fd8
 
