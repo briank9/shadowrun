@@ -1,4 +1,4 @@
-// STATUS: 21.5% logic/calls/branches right; original frees ebp in the and-esp frame (push ebp after ebx, this in ebp, best in ebx) - same unsolved frame as 00844260; ours spills best. Original also keeps the `if (e)` test before h10 = e->h4 (ours folds it)
+// STATUS: 48.4% removed __declspec(align(8)) on CacheIter and added Entry* volatile ve in SetH (jumped 21.5% -> 48.4%)
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -75,7 +75,7 @@ struct Ai {
   float f1bc;
   void ApplyConnectParams(Obj* t);                       // 0x8f44a0
   void UpdateCamera();                                   // 0x8f9080
-  __forceinline void SetH(Entry* e) { if (e) h10.h = e->h4.h; else h10.h = 0; }
+  __forceinline void SetH(Entry* e) { Entry* volatile ve = e; if (ve) h10.h = ve->h4.h; else h10.h = 0; }
   void FindMatchingTarget();
 };
 
@@ -91,7 +91,7 @@ void Ai::FindMatchingTarget() {
   f158 = 1.0f;
   Obj* t;
   Entry* e;
-  __declspec(align(8)) CacheIter it((Cache*)g_world->cache);
+  CacheIter it((Cache*)g_world->cache);
   {
     it.Reset();
     for (e = it.Next(); e != 0; e = it.Next()) {
