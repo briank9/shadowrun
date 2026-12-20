@@ -1,0 +1,2 @@
+009bbc20	PARTIAL	17.6%	kept main (10 variants tested: struct assign, /G7, /Ob2, aliases, do-while, volatile; mov eax,[esp+4] stays before push esi)
+004d8d80	PARTIAL	17.5%	kept main (3 variants tested: /arch:SSE2, /Ob2, /GS-)
