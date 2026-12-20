@@ -1,4 +1,4 @@
-// STATUS: 84.1% loop pointer base is &machines[i+1].pos.y (orig .x) and the first count test folds into cmp ebx,[ebp] (orig mov eax,[ebp]; cmp ebx,eax)
+// STATUS: 85.0%
 // Sprocket machine table: drop a reference; when it reaches 0, shift the later entries down.
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
@@ -60,8 +60,8 @@ void MachineTable::DeregisterMachine(unsigned id)
             for (; i < count; ++i) {
                 const Machine& s = machines[i + 1];
                 machines[i].name[0] = 0;
-                machines[i].pos.x = s.pos.x;
                 machines[i].pos.y = s.pos.y;
+                machines[i].pos.x = s.pos.x;
                 machines[i].pos.z = s.pos.z;
                 blobs[i] = blobs[i + 1];
             }

@@ -1,4 +1,4 @@
-// STATUS: 78.8% structure, calls, static default and length exact; only xmm register allocation differs (original keeps the local point in xmm0-2 and accumulates in xmm3-5)
+// STATUS: 79.9%
 struct DVec3 { double x, y, z; };
 struct Vec3 {
   float x, y, z;
@@ -74,7 +74,7 @@ struct Attach {
 Vec3 Attach::GetWorldPosition(int* boneId) {
   *boneId = 0;
   if (onActor) {
-    Actor* a = actor.Get();
+    Actor* const& a = actor.Get();
     if (a) {
       Skel* s = a->skel.Get();
       int idx = a->bones.Table_GetEntryPtrByKey_005bb620()->map[bone];

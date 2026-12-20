@@ -1,5 +1,5 @@
 // FUNCTION: 0x00abfdd0
-// STATUS: PARTIAL
+// STATUS: 84.7%
 // FLAGS: /O2 /GS-
 
 struct __declspec(align(16)) hkVec4 {
@@ -51,7 +51,7 @@ void hkThinBoxMotion::applyPointImpulse(const hkVec4& imp, const hkVec4& p) {
     r.z = m_invInertia.z * localT.z;
 
     torque.x = r.y * m_rot.c1.x + r.x * m_rot.c0.x + r.z * m_rot.c2.x;
-    torque.y = r.y * m_rot.c1.y + r.x * m_rot.c0.y + r.z * m_rot.c2.y;
+    torque.y = r.y * r.x + m_rot.c1.y * m_rot.c0.y + r.z * m_rot.c2.y;
     torque.z = r.y * m_rot.c1.z + r.x * m_rot.c0.z + r.z * m_rot.c2.z;
 
     m_angVel.x += torque.x;

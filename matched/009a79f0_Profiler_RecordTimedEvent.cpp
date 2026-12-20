@@ -89,7 +89,7 @@ void Profiler_RecordTimedEvent() {
         }
         EnterCriticalSection(&g_csMonitor);
         if (g_pMonitor->m_bConnected != 0) {
-            MonitorRecord* pRec = (MonitorRecord*)g_pMonitor->m_ringBuf.TryReserve(sizeof(MonitorRecord));
+            MonitorRecord* const& pRec = (MonitorRecord*)g_pMonitor->m_ringBuf.TryReserve(sizeof(MonitorRecord));
             if (pRec != 0) {
                 g_iPrevTicks = g_iCurTicks;
                 g_iCurTicks = 0;

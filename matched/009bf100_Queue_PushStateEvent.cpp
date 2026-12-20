@@ -54,9 +54,9 @@ struct StateQueue {
     unsigned long m_count;
     unsigned char m_arr148[0x20];
     unsigned char m_arr168[0x20];
+    unsigned long m_190;
     unsigned char pad188[4];
     unsigned long m_18c;
-    unsigned long m_190;
     unsigned char m_194;
 
     void Class_ReleaseResources(int a, int b);
@@ -91,9 +91,9 @@ int StateQueue::Queue_PushStateEvent(unsigned long uVal, unsigned char bFlag, un
     m_arr168[m_count] = 1;
     m_arr148[m_count] = bFlag;
     ++m_count;
-    m_18c = uVal;
     m_194 |= 4;
     m_190 &= 0xfffffff0;
+    m_18c = uVal;
     Class_ReleaseResources(1, 0);
     pLock->Unlock();
     return 1;

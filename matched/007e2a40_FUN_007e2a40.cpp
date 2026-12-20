@@ -1,4 +1,4 @@
-// STATUS: 81.6% float constant regs: zero in xmm2 instead of xmm1 (xorps scheduled late)
+// STATUS: 90.4%
 // FUNCTION: 007e2a40
 extern "C" void* __cdecl Mem_Alloc_46dc70(unsigned int size, int tag);
 extern int g_base_1957ca4;
@@ -13,9 +13,9 @@ struct Obj {
   float b;
   float c;
   float d;
+  float g;
   float e;
   float f;
-  float g;
   void Init(int x);
 };
 Obj* __cdecl New_7e2a40(int tag) {
@@ -23,15 +23,15 @@ Obj* __cdecl New_7e2a40(int tag) {
   if (p != 0) {
     p->Init(g_base_1957ca4);
     float k0 = c_f2dd30;
-    float k1 = c_f1e368;
     *(void**)p = vt_f4cefc;
+    float k1 = c_f1e368;
     p->a = k0;
     p->b = 0.0f;
     p->c = k1;
     p->d = k0;
+    p->g = c_f109cc;
     p->e = 0.0f;
     p->f = k1;
-    p->g = c_f109cc;
     return p;
   }
   return 0;

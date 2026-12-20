@@ -1,4 +1,4 @@
-// STATUS: 82.7%
+// STATUS: 83.4%
 // FUNCTION: 00a107d0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
@@ -93,8 +93,8 @@ void CAkNoiseGen::Execute(float* out_pfBuf, unsigned long in_uNumFrames) {
         m_uSamplePos++;
         if (m_uSamplePos >= m_uLoopLen) {
             m_uSamplePos = 0;
-            m_uEnvStage = 0;
             m_uEnvCounter = 0;
+            m_uEnvStage = 0;
         }
         uRemaining--;
     }

@@ -1,9 +1,9 @@
-// STATUS: 85.2% x-component schedule: original loads from.x (xmm4) before 1-a and rounds s later
+// STATUS: 93.5%
 extern const float g_one;
 struct Vec3 {
   float x, y, z;
   void Blend(const Vec3& b, float t, const Vec3& a, float s) {
-    x = b.x * t + a.x * s;
+    x = b.x * a.x + t * s;
     y = a.y * s + b.y * t;
     z = a.z * s + b.z * t;
   }

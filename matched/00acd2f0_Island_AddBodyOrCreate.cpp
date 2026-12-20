@@ -1,4 +1,4 @@
-// STATUS: 85.9% code identical except register naming (world esi/entity ebp/i edx/island esi in original vs ebp/ebx/esi/edx); 25 variants + LTCG tried
+// STATUS: 88.1%
 // FLAGS: /O2 /Gy /arch:SSE2
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
@@ -102,7 +102,7 @@ void Island_AddBodyOrCreate(hkpWorld* world, hkpEntity* entity, int initialActiv
     hkArray<hkpSimulationIsland*>& islands = activeIsland ? world->m_activeSimulationIslands : world->m_inactiveSimulationIslands;
     if (activeIsland) {
       int last = islands.getSize() - 10;
-      int minIndex = last < 0 ? 0 : last;
+      int const& minIndex = last < 0 ? 0 : last;
       for (int i = islands.getSize() - 1; i >= minIndex; i--) {
         hkpSimulationIsland* island = islands[i];
         int a = island->m_size1c + 3;

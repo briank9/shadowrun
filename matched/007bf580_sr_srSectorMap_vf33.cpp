@@ -1,4 +1,4 @@
-// STATUS: 77.4% 2nd cache loop: node/entry webs get edi/ebp swapped vs original; post-loop f2d0=-1 not taken from ebx
+// STATUS: 77.3%
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);
@@ -180,9 +180,9 @@ void srSectorMap::vf33(P* p, int a)
             n = (Node*)ib.Next();
         }
         if (g_1102258) {
-            p->f2d0 = -1;
             p->pos.a = 0;
             p->pos.b = 0;
+            p->f2d0 = -1;
         }
         mgr->SetMode(p);
     }

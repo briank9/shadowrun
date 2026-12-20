@@ -36,7 +36,7 @@ struct Arr {
 void hk_00b199e0(OutBase* out, Arr* arr) {
     for (int i = 0; i < arr->m_size; ++i) {
         Src* s = arr->m_data[i];
-        Dst* d = (Dst*)(out->m_base + s->m_offset);
+        Dst* const& d = (Dst*)(out->m_base + s->m_offset);
         d->f10 = s->f180;
         d->f14 = s->f184;
         d->f18 = s->f188;

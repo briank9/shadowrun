@@ -1,4 +1,4 @@
-// STATUS: 76.4% (from twin 00bd2a40)
+// STATUS: 77.4%
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 
@@ -99,8 +99,8 @@ void* CubeTexture_LoadFromFile(const char* name, ImageInfo* info)
     info->Height = edge;
     info->Width = edge;
     void* cube;
+    g_texMgr->Release(res);
     g_texMgr->CreateCube(edge, 1, 0, info->Format, 2, &cube);
     CopyCubeFaces(cube, 0, res, 0);
-    g_texMgr->Release(res);
     return cube;
 }

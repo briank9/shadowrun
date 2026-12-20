@@ -1,4 +1,4 @@
-// STATUS: 83.5% whole-function register rotation one step off (lea ecx vs eax from the memset onward)
+// STATUS: 84.5%
 extern "C" __declspec(dllimport) int __stdcall GetComputerNameA(char* buf, unsigned long* size);
 void* __cdecl w_memset(void* p, int v, unsigned int n);          // 0x636b80
 
@@ -74,6 +74,6 @@ void Net_BuildMachineMoniker()
     else
         Str_FormatAppend(&g_moniker, "%s#nouser", name);
     LogObj* l = StatusLog();
-    if (l->level >= l->cfg->level)
+    if (l->cfg->level <= l->level)
         Log_FormatMessage(l, "machine moniker=%s", g_moniker.buf);
 }

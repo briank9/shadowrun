@@ -1,4 +1,4 @@
-// STATUS: 85.6% shared zero w lands in eax (s1 ptr in ecx); original zero in edx, s1 in eax
+// STATUS: 86.7%
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* dst, long xchg, long cmp);
 
 struct Vec3 { float x, y, z; Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; } };
@@ -44,9 +44,9 @@ void Ring::Push(Params* prm, Src* s1, int v3, const Vec3* a, Src* s2, int v6, co
   s->v3 = v3;
   s->a = *a;
   if (s2) w = s2->v;
-  s->s2 = w;
   s->v6 = v6;
   s->b = *b;
+  s->s2 = w;
   s->t = t + d;
   Pack(start, 6, a, b, t, d, prm->a, prm->b);
 }

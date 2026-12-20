@@ -1,4 +1,4 @@
-// STATUS: 82.5% (515/514B; static __cdecl ctor_dtor(Param* p) matches ret, minor reg swap)
+// STATUS: 93.4%
 // FUNCTION: 00526ae0
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
@@ -41,13 +41,13 @@ struct HandleEntry { Target* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
 __forceinline Target* ResolveH(HandleEntry* p, unsigned h) {
+  unsigned hh = h;
   volatile HandleEntry* q = p;
   Target* o = q->obj; unsigned t = q->tag;
-  unsigned hh = h;
   volatile HandleEntry e;
+  unsigned __int64 b = hh;
   e.obj = o; e.tag = t;
   unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
   if (a == b) return ((HandleEntry&)e).obj;
   return 0;
 }
@@ -109,8 +109,8 @@ struct ParamErrorBase {
 };
 
 int __cdecl ParamErrorBase::ctor_dtor(Param* p) {
-  Reader* rd = p->s->reader;
   Owner* owner = p->s->owner;
+  Reader* rd = p->s->reader;
   Target* t;
   while (rd->Remaining() > 0) {
     ErrorLog log;

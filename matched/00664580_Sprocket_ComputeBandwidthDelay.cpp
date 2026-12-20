@@ -1,4 +1,4 @@
-// STATUS: 85.8% stack layout only: original packs TimeStamp d into the x87 cw-save slot (frame 0x1c vs 0x20), all offsets shift by 4
+// STATUS: 87.2%
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -75,8 +75,8 @@ unsigned SimQueue::ComputeBandwidthDelay()
         }
         w_timeGetTime(&now);
         unsigned n = (unsigned)(pkt->bits + 7) >> 3;
-        result = 0;
         unsigned have = (unsigned)bytesF;
+        result = 0;
         if (n > have) {
             unsigned tt = (unsigned)((float)(n - have) / rate * 1000.0);
             volatile unsigned t = tt;

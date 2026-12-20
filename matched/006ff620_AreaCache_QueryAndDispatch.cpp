@@ -1,4 +1,4 @@
-// STATUS: 84.8% lock guard gets its own stack slot (orig reuses the dead Unit* param slot): frame 4 bytes bigger, offsets shift
+// STATUS: 86.2%
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
@@ -86,9 +86,9 @@ void Mgr::QueryAndDispatch(int key, Unit* u, Table* tbl) {
             GetBounds(u, &b);
             float h = g_half;
             Vec3 mid;
+            mid.z = (b.z1 + b.z0) * h;
             mid.x = (b.x0 + b.x1) * h;
             mid.y = (b.y0 + b.y1) * h;
-            mid.z = (b.z0 + b.z1) * h;
             a = FindNearest(&mid);
             e->area = a;
         } else {

@@ -1,4 +1,4 @@
-// STATUS: 78%
+// STATUS: 98.2%
 // FUNCTION: 0x009c3910
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -22,8 +22,8 @@ struct TargetObj {
 
 struct RandomObj {
     unsigned char pad00[0x30];
-    int m_30;
     int m_34;
+    int m_30;
     int m_38;
     unsigned int m_3c;
     int m_40;
@@ -36,7 +36,7 @@ struct RandomObj {
 
 void RandomObj::RandomOffsetCall(TargetObj* pTarget, unsigned int a1) {
     int r1 = 0;
-    int d1 = m_38 - m_34;
+    int const& d1 = m_38 - m_34;
     if (d1 != 0) {
         r1 = (int)(((double)rand() / 32767.0) * d1 + 0.5);
     }

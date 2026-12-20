@@ -10,8 +10,8 @@ struct Mat34 {
 Plane* __cdecl TransformPlane(Plane* out, const Plane* p, const Mat34* m)
 {
     float y = p->y;
-    float x = p->x;
-    float z = p->z;
+    float const& x = p->x;
+    float const& z = p->z;
     double nx = (double)m->m[3] * (double)y + (double)x * (double)m->m[0] + (double)m->m[6] * (double)z;
     double ny = (double)m->m[1] * (double)x + (double)m->m[4] * (double)y + (double)m->m[7] * (double)z;
     double nz = (double)m->m[2] * (double)x + (double)m->m[5] * (double)y + (double)m->m[8] * (double)z;

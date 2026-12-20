@@ -1,4 +1,4 @@
-// STATUS: 94%
+// STATUS: 98.2%
 // FUNCTION: 0x00a11f60
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
@@ -154,12 +154,12 @@ AkInt32 CompressorFX::Audio_InitBufferTables(IAllocator* pAlloc, void* pCtx, ICo
     }
 
     m_fOneOver10ms = 1.0f / ((float)m_uSampleRate * 0.01f);
-    double dGain = pow(10.0, (double)(params.fOutputGain * 0.05f));
+    double const& dGain = pow(10.0, (double)(params.fOutputGain * 0.05f));
     m_uDelayFrames = m_uWindowSize;
     m_f0 = 0.0f;
+    m_1c = 0;
     m_fOutputGain = (float)dGain;
     m_18 = 0;
-    m_1c = 0;
 
     return 1;
 }

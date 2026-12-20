@@ -1,4 +1,4 @@
-// STATUS: 75.0% structure/frame/slots match; one-step register rotation (eax/ecx/edx) from the Raise() arg loads to SetName
+// STATUS: MATCH
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 extern void* g_heap;
@@ -131,7 +131,7 @@ void Strangle::vf37(void* a1, void* a2, int a3, int a4)
   if (!tgt->Check(ResolveMid(tgt->h1c))) return;
   int n = self->count;
   int start = Rand() % n;
-  Hd* tbl = self->table;
+  Hd* const& tbl = self->table;
   int i = start;
   do {
     if (tbl[i] != g_invalidHd) goto found;

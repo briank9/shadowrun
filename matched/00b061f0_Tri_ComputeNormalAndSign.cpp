@@ -1,4 +1,4 @@
-// STATUS: 79.6% one x87 op order in normalize mul4 x term (orig fld s; fld st0; fmul [esi], ours loads x first) shifts the tail by 4 bytes; rest identical
+// STATUS: 84.5%
 // FLAGS: /O2 /Gy
 #include <math.h>
 #pragma intrinsic(sqrt)
@@ -45,7 +45,7 @@ static __declspec(noinline) void Tri_ComputeNormalAndSign(const hkVector4* A, co
     hkVector4 s; s.setAdd4(a2, b2);
     hkReal l = s.horizontalAdd3();
     if (plane.lengthSquared3() * (double)0.001f > l * l) {
-        if (plane.dot3(defNormal) < 0.0f)
+        if (0.0f > plane.dot3(defNormal))
             plane.setNeg4(plane);
         plane.normalize3();
     } else {

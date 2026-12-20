@@ -1,4 +1,4 @@
-// STATUS: 89.7%
+// STATUS: 92.7%
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -55,7 +55,7 @@ void __cdecl Event_QueuePostRecord(__int64 now) {
     unsigned short count = List_SumShortField0C();
     int size = (int)count * 0x28 + 0x14;
     if (g_monitor->active != 0) {
-        Record* rec = (Record*)g_monitor->ring.TryReserve(size);
+        Record* const& rec = (Record*)g_monitor->ring.TryReserve(size);
         if (rec != 0) {
             rec->tag = 0x200000;
             rec->seq = g_seq;

@@ -1,4 +1,4 @@
-// STATUS: 84.9% Enabled() compare comes out `mov edx,[ecx+4]; cmp edx,[eax+0x6c]` vs original `mov eax,[eax+0x6c]; cmp [ecx+4],eax` (same shape unmatched in 0x47b3f0/0x489820/0x4899c0/0x48a0c0); q/st esi/edi swapped; top load order
+// STATUS: 85.2%
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;                 // 0x011e86d8
@@ -28,7 +28,7 @@ struct LogSlot {
   LogSlot(int level, const char* name);
   bool Enabled() const {
     LogObj* o = obj;
-    return (o->f9 != 0 || o->fa != 0 || o->fb != 0) && level >= o->f6c;
+    return (o->f9 != 0 || o->fa != 0 || o->fb != 0) && o->f6c <= level;
   }
   Stream* Begin(unsigned id);                   // 0x472250
   void WriteStr(Stream* s, WS* ps);             // 0x472220

@@ -1,4 +1,4 @@
-// STATUS: 75.3%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /GS
 __declspec(align(16)) struct hkVector4 {
     float x, y, z, w;
@@ -32,8 +32,8 @@ struct hkConvexTranslateShape {
 // FUNCTION: 00a68d80
 const hkVector4* hkConvexTranslateShape::getCollisionSpheres(hkVector4* sphereBuffer) const {
     const hkVector4* src = m_childShape->getCollisionSpheres(sphereBuffer);
-    int n = m_childShape->getNumCollisionSpheres();
     hkVector4* dst = sphereBuffer;
+    int n = m_childShape->getNumCollisionSpheres();
     for (int i = 0; i < n; ++i) {
         dst->setAdd4(*src, m_translation);
         src++;

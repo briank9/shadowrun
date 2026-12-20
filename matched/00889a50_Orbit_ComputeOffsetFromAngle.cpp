@@ -1,4 +1,4 @@
-// STATUS: 87.6% only the final 3x3 rotate differs: xmm load/cvtps2pd scheduling (m[6]/m[7] loads hoisted), source operand order has no effect
+// STATUS: 90.9%
 #include <math.h>
 struct __declspec(align(8)) HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];          // 0x11e8cf0
@@ -35,7 +35,7 @@ struct Mat {
   }
   void BuildFrame(Vec3* v, int a, int b, int c);   // 0x5294e0
   __forceinline void Rotate(Vec3* out, const Vec3& v) const {
-    out->x = v.x * m[0] + v.y * m[3] + v.z * m[6];
+    out->x = v.x * m[0] + (v.y * v.z + m[3] * m[6]);
     out->y = v.x * m[1] + v.y * m[4] + v.z * m[7];
     out->z = v.x * m[2] + v.y * m[5] + v.z * m[8];
   }

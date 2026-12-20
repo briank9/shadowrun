@@ -1,4 +1,4 @@
-// STATUS: 81.6% 634 of 635 bytes, one flag uses AL earlier instead of immediate byte 1, shifting later stores by one byte
+// STATUS: 81.9%
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 
 struct RefObj {
@@ -84,9 +84,9 @@ HighCapacityRenderer::HighCapacityRenderer(int a) : BakedModule(a)
     ref.Release();
     f158 = 1;
     f60 = 1;
-    buffer = 0;
     f134 = 0;
     f138 = 0;
+    buffer = 0;
     f15d = true;
     f12c = 0;
     f130 = 2;

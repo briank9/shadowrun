@@ -1,4 +1,4 @@
-// STATUS: 75.8% structure/frame/stores right; xmm scheduling of a-field reloads and operand registers differ
+// STATUS: 83.3%
 #include <math.h>
 
 extern const float g_zero;
@@ -14,7 +14,7 @@ struct __declspec(align(16)) Quat {
     void Mul(const Quat& a, const Quat& c)
     {
         float nw = c.w, bx = c.x, bz = c.z, by = c.y;
-        x = a.x * nw + a.w * bx + a.y * bz - by * a.z;
+        x = a.x * nw + (a.w * bx + a.y * bz) - by * a.z;
         y = a.w * by + a.y * nw + bx * a.z - a.x * bz;
         z = a.w * bz + nw * a.z + a.x * by - a.y * bx;
         w = a.w * nw - a.x * bx - a.y * by - bz * a.z;

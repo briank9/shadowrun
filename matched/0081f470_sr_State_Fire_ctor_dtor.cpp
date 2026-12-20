@@ -1,4 +1,4 @@
-// STATUS: 79.2% store schedule now matches (zeros after the Rec temp, local Rec r(1.0f)); every float constant sits one xmm register off (orig: zero xmm0 across pi/8, 2.0, 1.0 in xmm1); zero-first orders, ref pins, named zero locals, zeroing sub-structs did not move it
+// STATUS: 87.4%
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -81,9 +81,9 @@ State_Fire::State_Fire(int a) : gaia::State(a) {
     field_104 = 0.0f;
     field_110 = 0.0f;
     field_10c = 0.0f;
+    field_2c = 1000.0f;
     field_fc = 1.0f;
     field_34 = 2;
-    field_2c = 1000.0f;
     recs.resize(7, r);
     SetLast();
 }

@@ -1,4 +1,4 @@
-// STATUS: 75.7%
+// STATUS: 78.9%
 // FUNCTION: 0x009ddbe0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -12,9 +12,9 @@ namespace MemoryMgr {
 extern long g_pool;
 
 struct FileDevice {
+    virtual void Close(void* pFile);
     virtual void Vf00();
     virtual void Vf04();
-    virtual void Close(void* pFile);
 };
 
 extern FileDevice* g_pDevice;

@@ -1,4 +1,4 @@
-// STATUS: 80.1% register allocation: r reloaded via ecx->ebx (orig straight into ebx), tail eax/ecx/edx choices and zero-store vs push scheduling before vf66
+// STATUS: 80.4%
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -97,8 +97,8 @@ void humanPlayer::vf48()
     Target* t = FindNear(r, &v);
     if (!t) return;
     r = 0;
-    int b = 0;
     char c = 0;
+    int b = 0;
     ((ReportFn)(*(void***)this)[0x108 / 4])(this, &v, &r, &b, &c);
     s->Notify(this, 8, t, r, b29a);
   }

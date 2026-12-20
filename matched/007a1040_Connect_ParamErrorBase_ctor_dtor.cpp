@@ -1,4 +1,4 @@
-// STATUS: 87.5% only register choice differs: original reuses eax for the 3rd entry reload and the heap load in the inlined ErrorLog dtor (ours ecx/edx, 1 byte longer)
+// STATUS: 98.3%
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
 void* __cdecl Game_New(unsigned int size);               // 0x447b60
@@ -53,8 +53,8 @@ bool Holder::Load() {
   if (first == 0 && (DAT_01277b08 != h0 || DAT_01277b0c != h4)) {
     Resource* r = new Resource(this, 1, 1);
     entry = Res_Register(r, &log);
-    entry->refs += 1;
     entry->res = r;
+    entry->refs += 1;
     first = entry->first;
     if (log.count > 0) {
       log.Dump();

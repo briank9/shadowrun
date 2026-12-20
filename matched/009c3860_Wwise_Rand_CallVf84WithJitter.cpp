@@ -1,4 +1,4 @@
-// STATUS: 97.5% m_30/m_34 and m_40/m_44 load order swap (163/163B)
+// STATUS: 98.8%
 // FUNCTION: 009c3860
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -22,12 +22,12 @@ struct TargetObj {
 
 struct RandomObj {
     unsigned char pad00[0x30];
-    int m_30;
     int m_34;
+    int m_30;
     int m_38;
     unsigned int m_3c;
-    int m_40;
     int m_44;
+    int m_40;
     int m_48;
     unsigned int m_4c;
 

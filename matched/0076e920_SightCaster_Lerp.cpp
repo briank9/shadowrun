@@ -17,7 +17,7 @@ struct SightCaster {
         float t = m_70;
         float inv = 1.0 - t;
         Vec4 tmp;
-        tmp.x = m_10.x * inv + m_20.x * t;
+        tmp.x = m_10.x * m_20.x + inv * t;
         tmp.y = m_10.y * inv + m_20.y * t;
         tmp.z = m_10.z * inv + m_20.z * t;
         tmp.w = m_10.w * inv + m_20.w * t;

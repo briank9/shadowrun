@@ -1,4 +1,4 @@
-// STATUS: 78.1% only esi/edi swapped (orig this=esi, resolved obj=edi); all instructions otherwise identical
+// STATUS: 89.3%
 struct Key { bool Same(Key* o); };
 struct X { int pad[4]; Key key; };
 struct Slot { int h; X* Get(); };
@@ -68,8 +68,8 @@ void Self::OnMessage(int msg) {
   unsigned* ph = &owner->h;
   Obj* o = Resolve(&g_HandleTable[*ph & 0xffff], *ph);
   if (o == 0) return;
-  if (index == -1) return;
   Notifier* n = o->holder.Get();
+  if (index == -1) return;
   Game* g = g_game;
   Info* info = g->lookup.Find();
   if (info == 0 || msg != 0x53) return;

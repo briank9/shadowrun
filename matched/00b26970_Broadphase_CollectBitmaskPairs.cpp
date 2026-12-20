@@ -1,4 +1,4 @@
-// STATUS: 82.7%
+// STATUS: 83.2%
 struct hkArrayUtil {
     static void _reserveMore(void* array, int elemSize);
 };
@@ -63,8 +63,8 @@ void Broadphase::CollectBitmaskPairs(int key, const unsigned* bits, const Aabb* 
             if (mask & 15) {
                 if (mask & 1) collect(c, key, box, listOnly, pairs, cells);
                 if (mask & 2) collect(c + 1, key, box, listOnly, pairs, cells);
-                if (mask & 4) collect(c + 2, key, box, listOnly, pairs, cells);
                 if (mask & 8) collect(c + 3, key, box, listOnly, pairs, cells);
+                if (mask & 4) collect(c + 2, key, box, listOnly, pairs, cells);
             }
             c += 4;
             mask >>= 4;

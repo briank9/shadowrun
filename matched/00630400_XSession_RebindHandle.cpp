@@ -1,4 +1,4 @@
-// STATUS: 82.1% entry-ptr lea uses edx (orig ecx) + size=0 store/xuid load scheduling; alloc-call eax/edx swapped (volatile flag read needed for mov cl/test cl; non-volatile Slot-copy trick fixes regs but folds xuid lo load)
+// STATUS: 91.3%
 typedef void* HANDLE;
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(HANDLE h);
 // XUserCreateAchievementEnumerator
@@ -43,7 +43,7 @@ void XSession::RebindHandle() {
     int i = idx;
     flag = 1;
     if (IsActive(i)) {
-        SessEntry* e = &entries[i];
+        SessEntry* const& e = &entries[i];
         unsigned long size = 0;
         XUID8 xuid = e->xuid;
         if (Ordinal_5280(0, i, xuid.v, 0x20, 0, 0x32, &size, &h) == 0 && size != 0) {

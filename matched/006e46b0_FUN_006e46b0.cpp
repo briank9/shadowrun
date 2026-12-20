@@ -1,4 +1,4 @@
-// STATUS: 79.9% float zero/constant register roles and vptr order differ (xorps must precede the constant loads)
+// STATUS: 87.6%
 extern "C" char vt_f41464[];
 extern int g_19421c0;
 extern const float g_f0b038;
@@ -24,9 +24,9 @@ Obj88* Obj88::Make(int tag) {
         ((Base88*)p)->Init(g_19421c0);
         float z = 0.0f;
         float k1 = g_f0b038;
-        p->f54 = k1;
         float k2 = g_f414a4;
         p->f58 = k2;
+        p->f54 = k1;
         float k3 = g_f0b0ec;
         *(void* volatile*)p = vt_f41464;
         p->f50 = z;

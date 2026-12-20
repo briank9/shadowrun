@@ -1,4 +1,4 @@
-// STATUS: 84.5% only the scheduling of the three a = k*n - d - c subtractions differs (operands canonicalised; source order, locals, inline helper, C mode, /Ox all identical)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 struct Entry { unsigned char flags; unsigned char b; };
 struct Stats {
@@ -12,9 +12,9 @@ void FUN_00a44e50(const Entry* e, unsigned n, Stats* s);
 
 // FUNCTION: 00a44ef0
 void FUN_00a44ef0(const Entry* e, unsigned n, Stats* s) {
-  s->ratio = 0.0f;
   s->a0 = 0; s->a1 = 0; s->a2 = 0;
   s->c0 = 0; s->c1 = 0; s->c2 = 0;
+  s->ratio = 0.0f;
   for (unsigned i = 0; i < n; i++) {
     if ((e[i].flags & 3) == 2) s->c0 += 3;
     if ((e[i].flags & 0xc) == 8) s->c1 += 4;

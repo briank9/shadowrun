@@ -1,5 +1,5 @@
 // FUNCTION: 0x00a5c180
-// STATUS: PARTIAL
+// STATUS: 86.7%
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
 
 struct Vec4 {
@@ -28,9 +28,9 @@ struct Self_a5c180 {
 
 Self_a5c180::Self_a5c180(const Vec4* v, const Aabb* aabb) {
     m_6 = 1;
+    vtbl = &g_vtbl_fcd3b0;
     m_8 = 0;
     m_c = 0x1a;
-    vtbl = &g_vtbl_fcd3b0;
     m_10.x = v->x;
     m_10.y = v->y;
     m_10.z = v->z;

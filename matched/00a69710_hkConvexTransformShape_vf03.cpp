@@ -1,5 +1,5 @@
 // FUNCTION: 0x00a69710
-// STATUS: 97.1%
+// STATUS: 98.0%
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
 
 extern "C" {
@@ -75,7 +75,7 @@ public:
 };
 
 static __forceinline void transformInversePos1(hkVector4& out, const hkTransform& t, const hkVector4& v) {
-    float dx = v.x - t.tx;
+    float const& dx = v.x - t.tx;
     float dy = v.y - t.ty;
     float dz = v.z - t.tz;
     out.x = dy * t.m[0][1] + dx * t.m[0][0] + dz * t.m[0][2];

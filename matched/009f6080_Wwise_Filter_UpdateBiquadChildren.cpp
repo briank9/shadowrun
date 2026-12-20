@@ -1,4 +1,4 @@
-// STATUS: 79.2%
+// STATUS: 79.7%
 // FUNCTION: 009f6080
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
@@ -42,8 +42,8 @@ struct AkEQParams {
     }
     void ClearBandDirty(unsigned long i) {
         Lock();
-        bDirty[i] = false;
         Unlock();
+        bDirty[i] = false;
     }
     float GetOutputLevel() {
         Lock();

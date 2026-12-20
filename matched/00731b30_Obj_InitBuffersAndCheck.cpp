@@ -1,4 +1,4 @@
-// STATUS: 87.0% only prologue scheduling differs: stores via local base ptr give [eax+N] leas; original uses separate [esi+N] leas with stores kept before the desc loads
+// STATUS: 87.9%
 struct Obj {
   char pad_0[0x6c];
   int buf[4];    // 0x6c
@@ -15,9 +15,9 @@ struct Obj {
 // FUNCTION: 00731b30
 bool Obj::InitBuffers() {
   int* b = buf;
-  b[0] = 0;
   b[2] = 0;
   b[1] = 0;
+  b[0] = 0;
   b[3] = 0;
   if (!Create(d0, 0x32, 0, &b[0], 0, 0, &res[0])) return false;
   if (!Create(d1, 0x32, 0, &b[1], 0, 0, &res[1])) return false;

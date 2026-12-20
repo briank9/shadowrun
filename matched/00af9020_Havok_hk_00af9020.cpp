@@ -1,5 +1,5 @@
 // FUNCTION: 00af9020
-// STATUS: PARTIAL
+// STATUS: 96.2%
 // FLAGS: /O2 /Ob2
 #include <math.h>
 struct __declspec(align(16)) hkVec4 { float x, y, z, w; };
@@ -11,7 +11,7 @@ void __cdecl F_00af9020(const hkVec4* tri, hkVec4* out) {
     b.x = tri[2].x - tri[1].x;
     b.y = tri[2].y - tri[1].y;
     b.z = tri[2].z - tri[1].z;
-    float aa = a.x * a.x + a.y * a.y + a.z * a.z;
+    float aa = a.x * a.x + (a.y * a.y + a.z * a.z);
     float bb = b.x * b.x + b.y * b.y + b.z * b.z;
     float ab = a.x * b.x + a.y * b.y + a.z * b.z;
     float t1 = bb * aa;

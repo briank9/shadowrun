@@ -47,7 +47,7 @@ void __fastcall Havok_hk_00b1f920(char* base, ObjB1F* objA, int id, ObjB1F* objB
         return;
     }
     EntryB1F* e = (EntryB1F*)(base + (f & ~1u));
-    int n = e->m_size;
+    int const& n = e->m_size;
     int idx = 0;
     if (n > 0) {
         short* s = e->m_data;
