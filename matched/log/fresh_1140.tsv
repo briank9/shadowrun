@@ -1,0 +1,3 @@
+00939990	FUN_00939990	92	92.4	00939990_FUN_00939990.cpp	56.5%->92.4% (92/92B) via /MD + alloc size 0x14 matching std::bad_alloc throw block
+00923da0	FUN_00923da0	78	100.0	00923da0_Vector36_Reserve.cpp	MATCH 56.4%->100.0% via __declspec(noreturn) LengthError + 0x38 stride + 2-arg __stdcall allocator
+00a554b0	Havok::FUN_00a554b0	713	56.4	00a554b0_FUN_00a554b0.cpp	unchanged baseline 56.4%
