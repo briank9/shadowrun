@@ -1,6 +1,8 @@
-// STATUS: 54.4% (8-byte copies come out as movq mm0 via __m64; original uses movq xmm0; mmx intrinsics emit EMMS warning)
-#include <mmintrin.h>
-
+// STATUS: MATCH (100.0%, 57/57B)
+// FUNCTION: 0x00453150
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+#include <string.h>
+#pragma intrinsic(memcpy)
 #pragma pack(push, 1)
 struct Obj_CopyRect {
     char pad_0[0x44];
@@ -10,21 +12,17 @@ struct Obj_CopyRect {
     int f4a;
     unsigned char f4e;
     unsigned char f4f;
-    __m64 f50;
-    __m64 f58;
-    void CopyRectAndFlags(int* a, __m64* b);
+    char f50[16];
+    void CopyRectAndFlags(int* a, const void* b);
 };
 #pragma pack(pop)
-
-// FUNCTION: 00453150
-void Obj_CopyRect::CopyRectAndFlags(int* a, __m64* b)
+void Obj_CopyRect::CopyRectAndFlags(int* a, const void* b)
 {
     f44 = 0;
     f46 = a[0];
     f4a = a[1];
     f45 = 0;
     f4e = 0;
-    f50 = b[0];
-    f58 = b[1];
+    memcpy(f50, b, 16);
     f4f = 0;
 }

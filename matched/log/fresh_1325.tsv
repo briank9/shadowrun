@@ -1,0 +1,3 @@
+00beee20	PARTIAL	20.0%	00beee20_Matrix_BuildPowerOfTwoCase.cpp	unchanged at 20.0% (large 915B Havok)
+00959200	PARTIAL	19.9%	00959200_sr_srAIEmotion_vf06.cpp	unchanged at 19.9% (large 768B, jump table)
+005f6390	PARTIAL	19.7%	005f6390_FUN_005f6390.cpp	unchanged at 19.7% (tested 6 variants with /arch:SSE2 and return-this, scored 0.0%-3.3%)
