@@ -1,0 +1,3 @@
+005d9170	48.7	74	1	/O2 /Gy	kept main; tested RTM/O1/Os/SSE2/volatile variants (2.6%-48.7%)
+00878970	48.7	1311	0		kept main; large 1311B function deferred
+00c1e230	48.7	937	0		kept main; large 937B Havok function deferred
