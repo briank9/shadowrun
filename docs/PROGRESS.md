@@ -1,6 +1,6 @@
 # Matching progress
 
-_Updated 2026-12-20 16:48 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-20 16:51 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
@@ -64,7 +64,7 @@ Recent pace: **65 functions/hour** (at this pace the remaining 3,578 would take 
 
 ## Who is working on what
 
-_As of 2026-12-20 21:49 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-20 21:52 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
@@ -78,18 +78,18 @@ _As of 2026-12-20 21:49 UTC (updated with every claim, renew and batch commit; a
 
 | address | function | bytes |
 |---|---|---:|
-| [005797c0](../matched/005797c0_Vec12_PushBackPlain.cpp) | `FUN_005797c0` | 232 |
+| [004eb6c0](../matched/004eb6c0_Vec_SetCount20.cpp) | `FUN_004eb6c0` | 231 |
 | [008d85d0](../matched/008d85d0_Array_Resize0x30.cpp) | `FUN_008d85d0` | 230 |
-| [007152b0](../matched/007152b0_Array_Assign3_104.cpp) | `FUN_007152b0` | 247 |
-| [00b26880](../matched/00b26880_Havok_FUN_00b26880.cpp) | `Havok_FUN_00b26880` | 238 |
-| [004d1130](../matched/004d1130_Array_Assign64.cpp) | `FUN_004d1130` | 254 |
-| [005792a0](../matched/005792a0_FUN_005792a0.cpp) | `FUN_005792a0` | 241 |
-| [00639370](../matched/00639370_OnMessage_StateMap.cpp) | `FUN_00639370` | 253 |
-| [004d0480](../matched/004d0480_Vec_SetCount0x10.cpp) | `FUN_004d0480` | 234 |
-| [00522a80](../matched/00522a80_FUN_00522a80.cpp) | `FUN_00522a80` | 238 |
-| [00aa01a0](../matched/00aa01a0_Havok_FUN_00aa01a0.cpp) | `Havok_FUN_00aa01a0` | 241 |
-| [005da100](../matched/005da100_FUN_005da100.cpp) | `FUN_005da100` | 237 |
+| [004d02b0](../matched/004d02b0_Array_Assign2M16.cpp) | `FUN_004d02b0` | 232 |
 | [00692ad0](../matched/00692ad0_Array_ResizeRec50.cpp) | `FUN_00692ad0` | 231 |
+| [005da100](../matched/005da100_FUN_005da100.cpp) | `FUN_005da100` | 237 |
+| [004d1130](../matched/004d1130_Array_Assign64.cpp) | `FUN_004d1130` | 254 |
+| [00498760](../matched/00498760_Array_Resize0x28.cpp) | `FUN_00498760` | 234 |
+| [00abbf40](../matched/00abbf40_Havok_FillV4.cpp) | `Havok_FUN_00abbf40` | 235 |
+| [005155b0](../matched/005155b0_FUN_005155b0.cpp) | `FUN_005155b0` | 238 |
+| [005798b0](../matched/005798b0_FUN_005798b0.cpp) | `FUN_005798b0` | 238 |
+| [007152b0](../matched/007152b0_Array_Assign3_104.cpp) | `FUN_007152b0` | 247 |
+| [006c7e50](../matched/006c7e50_Ray_SetFromPoints_6c7e50.cpp) | `FUN_006c7e50` | 250 |
 | [00a5ed60](../matched/00a5ed60_Havok_FUN_00a5ed60.cpp) | `Havok_FUN_00a5ed60` | 252 |
-| [0085bdc0](../matched/0085bdc0_FUN_0085bdc0.cpp) | `FUN_0085bdc0` | 240 |
-| [00542360](../matched/00542360_FUN_00542360.cpp) | `FUN_00542360` | 239 |
+| [00aa01a0](../matched/00aa01a0_Havok_FUN_00aa01a0.cpp) | `Havok_FUN_00aa01a0` | 241 |
+| [005797c0](../matched/005797c0_Vec12_PushBackPlain.cpp) | `FUN_005797c0` | 232 |

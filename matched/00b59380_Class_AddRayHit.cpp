@@ -1,4 +1,4 @@
-// STATUS: 14.1% LTCG register convention: original passes only index(eax)/up(edi) in regs, array loaded from stack into ebx; plain cl also puts the array in ebx (shifts all stack offsets); lengthSquared/zero x87 order differ
+// STATUS: 68.0%
 // FLAGS: /O2 /Gy
 #include <math.h>
 typedef float hkReal;
@@ -10,7 +10,7 @@ struct __declspec(align(16)) hkVector4 {
     inline void addMul4(hkReal r, const hkVector4& a) {
         x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w;
     }
-    inline hkReal lengthSquared3() const { return dot3(*this); }
+    inline hkReal lengthSquared3() const { return y * y + x * x + z * z; }
     inline void mul4(hkReal r) { x *= r; y *= r; z *= r; w *= r; }
     __forceinline void normalize3() {
         hkReal l = lengthSquared3();
@@ -45,10 +45,11 @@ template <class T> struct hkArray {
     }
 };
 
-// FUNCTION: 00b59380
-static bool addMaxSlopePlane(hkReal maxSlopeCos, const hkVector4& up, int index,
-                               hkArray<hkSurfaceConstraintInfo>& surfaceConstraintsInOut)
+struct AW { hkArray<hkSurfaceConstraintInfo>* p; };
+// FUNCTION: 00b59380 ?addMaxSlopePlane@@YA_NMABUhkVector4@@HUAW@@@Z
+static __declspec(noinline) bool addMaxSlopePlane(hkReal maxSlopeCos, const hkVector4& up, int index, AW wa)
 {
+    hkArray<hkSurfaceConstraintInfo>& surfaceConstraintsInOut = *wa.p;
     const hkReal surfaceVerticalComponent = surfaceConstraintsInOut[index].m_plane.dot3(up);
     if (surfaceVerticalComponent > 0.01f && surfaceVerticalComponent < maxSlopeCos) {
         hkSurfaceConstraintInfo& newConstraint = surfaceConstraintsInOut.expandOne();
@@ -60,21 +61,4 @@ static bool addMaxSlopePlane(hkReal maxSlopeCos, const hkVector4& up, int index,
     return false;
 }
 
-struct Proxy {
-    char pad[0x10];
-    hkVector4 m_up;
-    hkReal m_maxSlopeCosine;
-    int m_count;
-    virtual void Process(int a, hkSurfaceConstraintInfo* b, hkReal c);
-    int Run(hkArray<hkSurfaceConstraintInfo>& c);
-};
-
-int Proxy::Run(hkArray<hkSurfaceConstraintInfo>& c)
-{
-    int n = m_count;
-    for (int i = 0; i < n; i++) {
-        Process(i, &c[i], m_maxSlopeCosine);
-        if (addMaxSlopePlane(m_maxSlopeCosine, m_up, i, c)) n--;
-    }
-    return n;
-}
+int Use(hkReal m, const hkVector4& u, hkArray<hkSurfaceConstraintInfo>& c) { AW w = {&c}; int n = 0; for (int i = 0; i < c.m_size; i++) if (addMaxSlopePlane(m, u, i, w)) n++; return n; }
