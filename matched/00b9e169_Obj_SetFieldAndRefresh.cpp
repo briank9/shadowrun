@@ -1,11 +1,11 @@
-// STATUS: 42.9% prologue, field stores, ReleaseAll/DestroyAllNodes, clamp blocks match; the 0xb9ab04 call result is kept in ecx (mov eax, ecx) in the original, we reload the local address with lea
+// STATUS: 91.2% static __declspec(noinline) InitTag keeps ecx live (mov eax, ecx), 125/125B; only push 0xbb8 vs mov eax, 0xbb8 differs
 // FLAGS: /O1 /Oy- /GS-
 struct Scratch {
   char pad_0[0x8];
   int field_8;
   char pad_c[0x8];
-  void InitTag14WithValueC(int v);
 };
+static __declspec(noinline) void InitTag(Scratch* s, int v) { s->field_8 = v; }
 
 void __stdcall Resource_InvokeChainForHandle(unsigned int handle, Scratch* s);
 
@@ -31,7 +31,7 @@ int Obj::SetFieldAndRefresh(int param) {
   Scratch s;
   field_24 = param;
   Scratch* p = &s;
-  p->InitTag14WithValueC(3000);
+  InitTag(p, 3000);
   Resource_InvokeChainForHandle(field_0, p);
   if (s.field_8 == 0) {
     ReleaseAll();

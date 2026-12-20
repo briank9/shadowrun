@@ -1,0 +1,3 @@
+0044ee90	42.9	42.9	SKIP	large 1249B Hud_FormatTimerAndCorpLabels deferred
+00b73cc7	42.9	100.0	MATCH	3rd param unsigned* a3 checked for *a3 == 7 and passed a3 + 1 to o->Set (45/45B)
+00b9e169	42.9	91.2	PARTIAL	static __declspec(noinline) InitTag keeps ecx live (mov eax, ecx), 125/125B; only push 0xbb8 vs mov eax, 0xbb8 differs
