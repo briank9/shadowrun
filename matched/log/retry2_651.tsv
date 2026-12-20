@@ -1,0 +1,1 @@
+00ab97c0	PARTIAL	16.5	28.5	4	v1=16.7% v2=28.5% v3=28.5% v4=25.1%; removed dup vtbl, flipped p1>=numPts branch, jnp normalize4, float diff2

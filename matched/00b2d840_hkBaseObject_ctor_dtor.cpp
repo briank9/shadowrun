@@ -1,6 +1,6 @@
-// STATUS: 11.4% partial
-// FUNCTION: 0x00b2d840
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// STATUS: PARTIAL 26.4% (was 11.4% placeholder; real hk_00b2d840 with /GS-, exact sub esp 0x164, jnp normalize3, exact dirs[0..12] layout)
+// COMPILER: SP1
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 
 #include <math.h>
 
@@ -14,7 +14,12 @@ struct hkTempMem {
 
 struct __declspec(align(16)) hkVec4 {
     float x, y, z, w;
+    __forceinline void operator=(const hkVec4& o) {
+        x = o.x; y = o.y; z = o.z; w = o.w;
+    }
 };
+
+extern "C" void __cdecl hkArrayBase_reserve(void* arr, int elemSize); // 0xa4dc60
 
 template <typename T>
 struct hkArray {
@@ -32,11 +37,10 @@ struct hkArray {
     }
     __forceinline void pushBack(const T& v) {
         if (m_size == (int)(m_capacityAndFlags & 0x3fffffffu)) {
-            grow();
+            hkArrayBase_reserve(this, (int)sizeof(T));
         }
         m_data[m_size++] = v;
     }
-    void grow(); // 0xa4dc60
 };
 
 struct hkStridedVertices {
@@ -66,19 +70,25 @@ struct hkConvexVerticesShape {
 
 static __forceinline void normalize3(hkVec4& v) {
     float lenSq = v.x * v.x + v.y * v.y + v.z * v.z;
-    float invLen = (lenSq == 0.0f) ? 0.0f : (1.0f / (float)sqrt(lenSq));
+    float invLen;
+    if (lenSq != 0.0f) {
+        invLen = 1.0f / (float)sqrt(lenSq);
+    } else {
+        invLen = 0.0f;
+    }
     v.x *= invLen;
     v.y *= invLen;
     v.z *= invLen;
     v.w *= invLen;
 }
 
+// FUNCTION: 00b2d840
 void hk_00b2d840(const void* verts, int stride, hkArray<hkVec4>* outPlanes, hkArray<hkVec4>* outPoints) {
     hkVec4 dirs[13] = {
         { 1, 0, 0, 0 }, { 0, 1, 0, 0 }, { 0, 0, 1, 0 },
-        { 1, 1, 0, 0 }, { 1, 0, 1, 0 }, { 0, 1, 1, 0 },
-        { -1, 1, 0, 0 }, { -1, 0, 1, 0 }, { 0, -1, 1, 0 },
-        { 1, 1, 1, 0 }, { -1, 1, 1, 0 }, { 1, -1, 1, 0 }, { -1, -1, 1, 0 }
+        { 0, 1, 1, 0 }, { 1, 0, 1, 0 }, { 1, 1, 0, 0 },
+        { 0, 1, -1, 1 }, { 0, 1, -1, 1 }, { 0, -1, 1, 1 },
+        { 0, 0, 0, 1 }, { 0, 0, -1, 1 }, { 0, -1, -1, 1 }, { 0, -1, 0, 1 }
     };
     for (int i = 0; i < 13; ++i) {
         normalize3(dirs[i]);
@@ -94,13 +104,18 @@ void hk_00b2d840(const void* verts, int stride, hkArray<hkVec4>* outPlanes, hkAr
         hkVec4 p;
         shape.getSupportingVertex(d, p);
         outPoints->pushBack(p);
-        d.w = -(d.x * p.x + d.y * p.y + d.z * p.z);
+        float dot = d.x * p.x + d.y * p.y + d.z * p.z;
+        d.w = -dot;
         outPlanes->pushBack(d);
 
-        hkVec4 nd = { -d.x, -d.y, -d.z, -d.w };
-        shape.getSupportingVertex(nd, p);
+        d.x = -dirs[i].x;
+        d.y = -dirs[i].y;
+        d.z = -dirs[i].z;
+        d.w = -dirs[i].w;
+        shape.getSupportingVertex(d, p);
         outPoints->pushBack(p);
-        nd.w = -(nd.x * p.x + nd.y * p.y + nd.z * p.z);
-        outPlanes->pushBack(nd);
+        float dot2 = d.x * p.x + d.y * p.y + d.z * p.z;
+        d.w = -dot2;
+        outPlanes->pushBack(d);
     }
 }
