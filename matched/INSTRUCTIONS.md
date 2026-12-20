@@ -1917,7 +1917,12 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   009d1a60 (18%), 009d8e70 (5%), 00b4f790 (10%), 00b1f280 (0%), 00bb7dd7 (11%), 00aa07e0 (11%), 00ac3b00 (7%).
 - Helpers that call each other belong in one file with both bodies: 009d1bb0 calls 009d1a60 (8% -> 100%).
 - Add `/GS-` when an inline buffer makes our version start with a security cookie (00ac3b00, 00b4a5e0).
-- Still open: three-argument leaf helpers where the original leaves one argument on the stack (00b2a8e0, 00b2a8b0, 00ab4d20, 00c1cb30).
+- One argument stays on the stack although `eax`/`ecx`/`edx` are free (`mov edx,[esp+4]` at the top): that argument is a pointer
+  wrapped in a small struct passed BY VALUE (`struct VP { const hkVector4* p; };` then `const hkVector4& a = *w.p;`). cl never passes
+  structs in registers; the other arguments still get registers. Argument order still decides operand order (`P a, b, o` for `a + b`).
+  00b2a8e0 and 00b2a8b0 (3% -> 100%), 00a53c20 (33% -> 100%), 00a63b40/00a62000 (12% -> 100%), 00b59380 (14% -> 68%).
+  Not caused by /GL, /LTCG, cl 13.10, /Ob1 or argument order: all of those still use three registers.
+- Still open: 00ab4d20 (right body and stack argument, but `this`-like `out` lands in eax instead of ecx).
 
 ### switch
 - `info.py` used to stop at the first `$LN` label, so functions with a `switch` were shown cut off. Fixed: look again at any you gave up on.

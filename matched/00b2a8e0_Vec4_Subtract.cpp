@@ -1,10 +1,5 @@
-// STATUS: 10.9% x87 body matches in shape; register/stack argument mix (eax=out, ecx=b, a on stack) not reproduced
 // FLAGS: /O2 /Gy
-// FUNCTION: 00b2a8e0
-void __cdecl Vec4_Subtract(float* a, float* out, float* b)
-{
-  out[0] = a[0] - b[0];
-  out[1] = a[1] - b[1];
-  out[2] = a[2] - b[2];
-  out[3] = a[3] - b[3];
-}
+// FUNCTION: 00b2a8e0 ?Op@@YAXPBMPAMUP@@@Z
+struct P { const float* p; };
+static __declspec(noinline) void Op(const float* b, float* o, P a) { o[0] = a.p[0] - b[0]; o[1] = a.p[1] - b[1]; o[2] = a.p[2] - b[2]; o[3] = a.p[3] - b[3]; }
+void Use(float* o, const float* x, const float* y) { P q = {x}; Op(y, o, q); P r = {y}; Op(x, o + 4, r); }

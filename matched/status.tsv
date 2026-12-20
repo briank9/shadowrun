@@ -57436,8 +57436,8 @@ matched/00b2a5d0_Havok_FUN_00b2a5d0.cpp	c4be23a7e183	00b2a5d0	Havok_FUN_00b2a5d0
 matched/00b2a610_Havok_FUN_00b2a610.cpp	0adb8f21cba7	00b2a610	Havok_FUN_00b2a610	100.0	1
 matched/00b2a620_Topo_CompareEdgePairs.cpp	907c2c095b83	00b2a620	Topo_CompareEdgePairs	40.5	560
 matched/00b2a840_Havok_FUN_00b2a840.cpp	8e2131ec3509	00b2a840	Havok_FUN_00b2a840	100.0	108
-matched/00b2a8b0_Havok_FUN_00b2a8b0.cpp	69c1345a4509	00b2a8b0	Havok_FUN_00b2a8b0	15.8	38
-matched/00b2a8e0_Vec4_Subtract.cpp	50cd63732c1a	00b2a8e0	Vec4_Subtract	10.9	38
+matched/00b2a8b0_Havok_FUN_00b2a8b0.cpp	467169a73cb1	00b2a8b0	Havok_FUN_00b2a8b0	100.0	38
+matched/00b2a8e0_Vec4_Subtract.cpp	a589a3c9042d	00b2a8e0	Havok::Vec4_Subtract	100.0	38
 matched/00b2a910_Havok_FUN_00b2a910.cpp	d04ddcfc29e6	00b2a910	Havok_FUN_00b2a910	100.0	37
 matched/00b2a940_Havok_FUN_00b2a940.cpp	36fc65e968f3	00b2a940	Havok_FUN_00b2a940	100.0	37
 matched/00b2a970_Bounds_ComputeFromVertexList.cpp	6820f71b4ca4	00b2a970	Bounds_ComputeFromVertexList	100.0	404
@@ -64181,7 +64181,7 @@ matched/00c1bb70_Physics_BuildJointFrame.cpp	0db07dcad850	00c1bb70	Havok::Physic
 matched/00c1c2c0_Physics_ApplyTransformAccumulate.cpp	b369d1c45aa8	00c1c2c0	Havok::Physics_ApplyTransformAccumulate	34.5	644
 matched/00c1c550_Math_ComputeJacobianRow.cpp	0adbc018576c	00c1c550	Math_ComputeJacobianRow	99.2	505
 matched/00c1c750_Physics_ContactImpulseSolve.cpp	b10323acde4b	00c1c750	Havok::Physics_ContactImpulseSolve	66.9	988
-matched/00c1cb30_Havok_FUN_00c1cb30.cpp	503667eea818	00c1cb30	Havok_FUN_00c1cb30	29.4	34
+matched/00c1cb30_Havok_FUN_00c1cb30.cpp	ceee787a301e	00c1cb30	Havok_FUN_00c1cb30	85.3	34
 matched/00c1cb60_Havok_CheckComponentsEnabled.cpp	423c0469848d	00c1cb60	Havok_CheckComponentsEnabled	100.0	668
 matched/00c1ce00_Havok_FUN_00c1ce00.cpp	9ed6c5d3b2f7	00c1ce00	Havok_FUN_00c1ce00	100.0	8
 matched/00c1ce10_Math_ComputeRelativeDotSum.cpp	b60e0884aeaf	00c1ce10	Havok::Math_ComputeRelativeDotSum	100.0	236

@@ -1,13 +1,5 @@
-// STATUS: 29.4% (strchr-like; original takes c from [esp+4] and s in eax, cl gives c in dl)
-// FUNCTION: 00c1cb30
-static char* FindCh(char* s, char c)
-{
-    char ch = *s;
-    if (ch == c) return s;
-    while (ch) {
-        ch = *++s;
-        if (ch == c) return s;
-    }
-    return 0;
-}
-char* Use_FindCh(char* s, char c) { return FindCh(s, c); }
+// FLAGS: /O2 /Gy
+// FUNCTION: 00c1cb30 ?Find@@YAPADPADUC@@@Z
+struct C { char c; };
+static __declspec(noinline) char* Find(char* s, C k) { char ch = *s; for (;;) { if (ch == k.c) return s; if (!ch) break; ch = *++s; } return 0; }
+char* Use(char* s, char c) { C k = {c}; char* p = Find(s, k); C j = {'.'}; return p ? p : Find(s, j); }
