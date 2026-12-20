@@ -1,4 +1,4 @@
-// STATUS: 14.2%
+// STATUS: 45.6%
 // FUNCTION: 0x00422290
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
@@ -6,43 +6,44 @@ void __cdecl Fn_420970(int a, int b, int c);
 unsigned int __stdcall WaitForSingleObject_422290(void* h, unsigned int ms);
 int __stdcall CloseHandle_422290(void* h);
 
-struct Node_00422290 {
-    Node_00422290* next;
-    Node_00422290* prev;
+struct Node_422b {
+    Node_422b* next;
+    Node_422b* prev;
     void* val;
 };
-struct List_00422290 {
+struct List_422b {
     int pad;
-    Node_00422290* head;
+    Node_422b* head;
     int size;
 };
-struct Arg_00422290 {
+struct Arg_422b {
     int pad;
     void* handle;
 };
-struct Mgr_00422290 {
+struct Mgr_422b {
     char pad[0x68];
-    Arg_00422290* cur;
+    Arg_422b* cur;
 };
-extern Mgr_00422290* g_mgr_00422290;
+extern Mgr_422b* g_mgr_00422290;
 
-struct Obj_00422290 {
+struct Obj_422b {
     char pad0[0x88];
-    List_00422290 list1;
+    List_422b list1;
     char pad1[0x0c];
-    List_00422290 list2;
-    void Remove(Arg_00422290* arg);
+    List_422b list2;
+    void Remove(Arg_422b* arg);
 };
 
-void Obj_00422290::Remove(Arg_00422290* arg) {
-    Node_00422290* n = list1.head->next;
-    while (n != list1.head) {
-        if (n->val == arg->handle) {
+void Obj_422b::Remove(Arg_422b* arg) {
+    Node_422b* head1 = list1.head;
+    for (Node_422b* n = head1->next; n != head1; n = n->next) {
+        void* h = n->val;
+        if (h == arg->handle) {
             if (g_mgr_00422290->cur == arg) {
                 Fn_420970(4, 4, 1);
             }
-            WaitForSingleObject_422290(n->val, 0xffffffff);
-            CloseHandle_422290(n->val);
+            WaitForSingleObject_422290(h, 0xffffffff);
+            CloseHandle_422290(h);
             if (n != list1.head) {
                 n->prev->next = n->next;
                 n->next->prev = n->prev;
@@ -51,16 +52,16 @@ void Obj_00422290::Remove(Arg_00422290* arg) {
             }
             return;
         }
-        n = n->next;
     }
-    n = list2.head->next;
-    while (n != list2.head) {
-        if (n->val == arg->handle) {
+    Node_422b* head2 = list2.head;
+    for (Node_422b* n = head2->next; n != head2; n = n->next) {
+        void* h = n->val;
+        if (h == arg->handle) {
             if (g_mgr_00422290->cur == arg) {
                 Fn_420970(4, 4, 1);
             }
-            WaitForSingleObject_422290(n->val, 0xffffffff);
-            CloseHandle_422290(n->val);
+            WaitForSingleObject_422290(h, 0xffffffff);
+            CloseHandle_422290(h);
             if (n != list2.head) {
                 n->prev->next = n->next;
                 n->next->prev = n->prev;
@@ -69,6 +70,5 @@ void Obj_00422290::Remove(Arg_00422290* arg) {
             }
             return;
         }
-        n = n->next;
     }
 }
