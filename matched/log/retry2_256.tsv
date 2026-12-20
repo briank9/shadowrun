@@ -1,0 +1,3 @@
+005578d0	74.1	60	3	/O2 /Gy /EHsc /GS /MD /arch:SSE2	tied main 74.1% (v1_sp1 9.8%, v2_sse2 74.1%, v3_rtm 74.1%); omitted duplicate
+00579480	74.1	60	3	/O2 /Gy /EHsc /GS /MD /arch:SSE2	tied main 74.1% (twin of 005578d0; v1_sp1 9.8%, v2_sse2 74.1%, v3_rtm 74.1%); omitted duplicate
+00995990	74.0	90	4	/O2 /Gy	tied main 74.0% (v1_dup 74.0%, v2_sp1 68.3%, v3_flip 74.0%, v4_ret 74.0%); exact 123B, cl 13.10 keeps free-list block first
