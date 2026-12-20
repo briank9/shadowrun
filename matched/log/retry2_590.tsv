@@ -1,0 +1,3 @@
+005a33b0	MATCH	100.0%	005a33b0_Bounds_ComputeMinMaxAABB.cpp	NOFILE -> 100.0% MATCH (436/436B, AABB operator= + swapped min double compares)
+00a683e0	PARTIAL	88.1%	00a683e0_hkConvexVerticesShape_ctor_dtor.cpp	NOFILE -> 88.1% (436/436B exact size, 8 variants compiled; +0x10 loop induction shift)
+00a86100	PARTIAL	30.8%	00a86100_hkSymmetricAgent_hkShapeCollectionAgent_ctor_dtor.cpp	NOFILE -> 30.8% (410/435B, 5 variants compiled; all 3 symmetric vtbl stores emitted)
