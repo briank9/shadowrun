@@ -1,0 +1,3 @@
+0083f080	59.0	59.0	skip	1505B sr::State_Close::vf32 not attempted
+00673310	58.7	100.0	match	__declspec(noreturn) Std_LengthError_672460 + __cdecl Mem_AllocBytes_672870(n,0) + 20B elem (75/75B)
+0079d590	58.7	58.7	skip	tested 6 variants; arg order (a,g,d,b,c,e,f) matches semantics at 58.7% (46/46B)
