@@ -38,6 +38,6 @@ hkConvexTranslateShape::hkConvexTranslateShape(hkShape* child, const Vec4& t)
     m_child = child;
     child->addReference();
     m_translation = t;
-    m_translation.w = 0.0f;
-    m_1c = 0;
+    m_translation.w = 0;
+    *(volatile int*)&m_1c = 0;
 }

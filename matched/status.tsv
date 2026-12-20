@@ -7176,7 +7176,7 @@ matched/004acb70_Anim_LimitedSpeedBlendHolderSlot_vf00.cpp	44cefbeb6a7e	004acb70
 matched/004acba0_Anim_AnimLimitedSpeedBlender_vf19.cpp	49d6fe6f4c07	004acba0	Anim::AnimLimitedSpeedBlender::vf19	100.0	1015
 matched/004acfa0_Anim_AnimLimitedSpeedBlender_vf21.cpp	d90273ac1df7	004acfa0	Anim::AnimLimitedSpeedBlender::vf21	100.0	993
 matched/004ad390_std_bad_alloc_ctor_dtor.cpp	5bf44648c829	004ad390	std::bad_alloc::ctor_dtor	100.0	250
-matched/004ad4a0_MaxPair_Update.cpp	da5c6ce51914	004ad4a0	FUN_004ad4a0	99.1	115
+matched/004ad4a0_MaxPair_Update.cpp	c1ff5fc56bdc	004ad4a0	FUN_004ad4a0	100.0	115
 matched/004ad520_Global_ReleaseAndClearB.cpp	6302cffeb92e	004ad520	Global_ReleaseAndClearB	100.0	29
 matched/004ad540_FUN_004ad540.cpp	e751033c2764	004ad540	FUN_004ad540	100.0	1
 matched/004ad550_Anim_SpeedBlendHolderSlot_ctor_dtor.cpp	8eabefd56fcd	004ad550	Anim::SpeedBlendHolderSlot::ctor_dtor	100.0	48
@@ -21408,7 +21408,7 @@ matched/0062c410_CharacterPhantomGlue_dtor.cpp	1c0004d6852c	0062c410	Havok::Char
 matched/0062c4e0_Havok_CharacterPhantomGlue_vf32.cpp	58da61a1fae4	0062c4e0	Havok::CharacterPhantomGlue::vf32	100.0	5
 matched/0062c4f0_CharacterPhantomGlue_vf27.cpp	41d027384b63	0062c4f0	Havok::CharacterPhantomGlue::vf27	73.3	626
 matched/0062c770_BadgerCharacterStateGrapplePulling_ctor_dtor.cpp	233614c222a7	0062c770	Havok::BadgerCharacterStateGrapplePulling::ctor_dtor	20.8	612
-matched/0062c9e0_Havok_CharacterPhantomGlue_vf14.cpp	f4b7419df89d	0062c9e0	Havok::CharacterPhantomGlue::vf14	60.7	112
+matched/0062c9e0_Havok_CharacterPhantomGlue_vf14.cpp	f6a4056a5f0c	0062c9e0	Havok::CharacterPhantomGlue::vf14	100.0	112
 matched/0062ca50_CharacterPhantomGlue_vf15.cpp	7da0eb367d9c	0062ca50	Havok::CharacterPhantomGlue::vf15	100.0	266
 matched/0062cb60_Havok_CharacterPhantomGlue_vf22.cpp	c0ff703ecbdc	0062cb60	Havok::CharacterPhantomGlue::vf22	35.5	920
 matched/0062cf00_hk_0062cf00.cpp	88274004283a	0062cf00	Havok::hk_0062cf00	19.7	426
@@ -40744,7 +40744,7 @@ matched/0089eda0_Global_ReleaseSlot9de0.cpp	453fc902a296	0089eda0	Global_Release
 matched/0089edc0_FUN_0089edc0.cpp	4ebc6bda70e7	0089edc0	FUN_0089edc0	28.8	80
 matched/0089ee10_sr_AIControlsManager_ctor_dtor.cpp	38f7735b18dd	0089ee10	sr::AIControlsManager::ctor_dtor	100.0	116
 matched/0089ee90_FUN_0089ee90.cpp	aef22c1b1e49	0089ee90	FUN_0089ee90	100.0	1
-matched/0089eea0_FUN_0089eea0.cpp	8581d63c40db	0089eea0	FUN_0089eea0	65.2	115
+matched/0089eea0_FUN_0089eea0.cpp	7545c142e1e5	0089eea0	FUN_0089eea0	100.0	115
 matched/0089ef20_sr_AIControlsManager_vf00.cpp	75c252e36fc3	0089ef20	sr::AIControlsManager::vf00	100.0	33
 matched/0089ef50_std_bad_alloc_ctor_dtor.cpp	e3e0a8e158dc	0089ef50	std::bad_alloc::ctor_dtor	100.0	253
 matched/0089f050_sr_AIControlsManager_vf01.cpp	79f20586bb85	0089f050	sr::AIControlsManager::vf01	100.0	173
@@ -42326,7 +42326,7 @@ matched/008c6020_sr_srBipedAnimStateEngine_vf24.cpp	d21e5b511d4c	008c6020	sr::sr
 matched/008c6240_sr_srBipedAnimStateEngine_vf11.cpp	be4b1c2d97ec	008c6240	sr::srBipedAnimStateEngine::vf11	100.0	146
 matched/008c62e0_srBipedAnimStateEngine_vf10.cpp	4385d0c9bf9c	008c62e0	sr::srBipedAnimStateEngine::vf10	100.0	146
 matched/008c6380_sr_srBipedAnimStateEngine_vf21.cpp	bd4c2c3ad226	008c6380	sr::srBipedAnimStateEngine::vf21	100.0	115
-matched/008c6400_sr_srBipedAnimStateEngine_vf15.cpp	8d1adc8aac78	008c6400	sr::srBipedAnimStateEngine::vf15	56.1	171
+matched/008c6400_sr_srBipedAnimStateEngine_vf15.cpp	4b854af88d63	008c6400	sr::srBipedAnimStateEngine::vf15	100.0	171
 matched/008c64b0_srBipedAnimStateEngine_vf12.cpp	bd34832e8983	008c64b0	sr::srBipedAnimStateEngine::vf12	100.0	93
 matched/008c6510_srBipedAnimStateEngine_vf13.cpp	e6683a6cb0b0	008c6510	sr::srBipedAnimStateEngine::vf13	100.0	93
 matched/008c6570_std_bad_alloc_ctor_dtor.cpp	905d6ddc97ec	008c6570	std::bad_alloc::ctor_dtor	100.0	250
@@ -52587,7 +52587,7 @@ matched/00a68d40_hkConvexTranslateShape_vf0A.cpp	0610d7166d54	00a68d40	hkConvexT
 matched/00a68d80_hkConvexTranslateShape_vf09.cpp	d72e27908965	00a68d80	hkConvexTranslateShape::vf09	100.0	283
 matched/00a68ea0_Havok_FUN_00a68ea0.cpp	76c764d01262	00a68ea0	Havok_FUN_00a68ea0	100.0	35
 matched/00a68ed0_Havok_FUN_00a68ed0.cpp	01e5f0df8c5c	00a68ed0	Havok_FUN_00a68ed0	100.0	6
-matched/00a68ee0_hkSingleShapeContainer_ctor_dtor.cpp	865452f7f76c	00a68ee0	hkSingleShapeContainer::ctor_dtor	89.3	112
+matched/00a68ee0_hkSingleShapeContainer_ctor_dtor.cpp	ff0cde71bc84	00a68ee0	hkSingleShapeContainer::ctor_dtor	100.0	112
 matched/00a68f50_hkConvexTranslateShape_vf06.cpp	e764e9d0735a	00a68f50	hkConvexTranslateShape::vf06	100.0	249
 matched/00a69050_hkConvexTranslateShape_vf07.cpp	307aa610ac9a	00a69050	hkConvexTranslateShape::vf07	14.1	262
 matched/00a69160_Havok_FUN_00a69160.cpp	ae6c222b7d19	00a69160	Havok_FUN_00a69160	100.0	31

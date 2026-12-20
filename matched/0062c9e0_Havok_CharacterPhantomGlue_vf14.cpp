@@ -7,12 +7,12 @@ struct RefObj {
 struct ListenerList {
     void Remove(RefObj* obj);
 };
+struct Pool { char c[4]; void ReleaseByKey(void* key); };
 struct World {
     char pad[0x154];
     ListenerList* m_listeners;
     char pad158[0x2c];
-    char m_pool[4];
-    void ReleaseByKey(void* key);
+    Pool m_pool;
 };
 struct Child {
     void Detach(World* w, void* k);
@@ -34,7 +34,7 @@ void CharacterPhantomGlue::vf14(World* w, void* k) {
         __debugbreak();
     }
     BaseDetach(w, k);
-    w->ReleaseByKey(k);
+    w->m_pool.ReleaseByKey(k);
     m_obj->IncRef();
     w->m_listeners->Remove(m_obj);
     m_obj->DecRef();

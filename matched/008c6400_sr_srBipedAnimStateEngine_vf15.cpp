@@ -1,65 +1,13 @@
-// STATUS: 56.1% all code identical except the null-resolve path: original joins (jmp; xor esi,esi; test esi,esi) before the if/else store, ours threads it (same unsolved shape as 008c6240)
-struct Node {
-  bool IsStateSevenOrEight();
-  void Update();
-};
-struct Slots { Node* Lookup(); };
-struct HObj {
-  int pad_0;
-  int f4;                      // +0x4
-  Slots* GetCurrentPtr();
-  bool IsEntryActive();
-  void SignalSlotEvent();
-};
-struct HandleEntry { HObj* obj; unsigned tag; };
-extern HandleEntry g_HandleTable[];
-
-__forceinline HObj* Resolve(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
-  HObj* o = q->obj; unsigned t = q->tag;
-  unsigned hh = h;
-  volatile HandleEntry e;
-  e.obj = o; e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
-  if (a == b) return e.obj;
-  return 0;
-}
-
-struct Ctx {
-  char pad_0[0x34];
-  int f34;                     // +0x34
-  char pad_38[0xac - 0x38];
-  int fac;                     // +0xac
-};
-
-namespace Anim { struct AnimStateEngine { void vf15(Ctx* c); }; }
-
-namespace sr {
-struct srBipedAnimStateEngine : Anim::AnimStateEngine {
-  char pad_0[0x78];
-  unsigned h;                  // +0x78
-  void vf15(Ctx* c);
-};
-
-// FUNCTION: 008c6400
-void srBipedAnimStateEngine::vf15(Ctx* c)
-{
-  Anim::AnimStateEngine::vf15(c);
-  HObj* o = Resolve(&g_HandleTable[h & 0xffff], h);
-  if (o)
-    c->fac = o->f4;
-  else
-    c->fac = 0;
-  if (c->f34 != 0) {
-    Slots* s = o->GetCurrentPtr();
-    if (s) {
-      Node* n = s->Lookup();
-      if (n && n->IsStateSevenOrEight() && !o->IsEntryActive()) {
-        o->SignalSlotEvent();
-        n->Update();
-      }
-    }
-  }
-}
-}
+// FLAGS: /O2 /Gy /arch:SSE2
+struct HE { void* obj; unsigned tag; };
+extern HE g_HT[];
+template<class T> __forceinline T* Rsv(const unsigned& h0) { volatile HE* q = &g_HT[h0 & 0xffff]; void* o = q->obj; unsigned t = q->tag; unsigned hh = h0; volatile HE e; e.obj = o; e.tag = t; unsigned __int64 a = e.tag; unsigned __int64 b = hh; if (a == b) return (T*)e.obj; return 0; }
+struct Nd { bool Is(); void Up(); };
+struct Rr { Nd* G(); };
+struct A { int v; unsigned id; Rr* L(); bool Ac(); void Sg(); };
+struct Hn { unsigned h; void S(A* const& p) { if (p) h = p->id; else h = 0; } void T(A* p) { if (p) h = p->id; else h = 0; } };
+struct Ev { char p[0x34]; int f34; char q[0x74]; Hn ow; };
+struct B { void X(Ev*); };
+struct O : B { char p[0x78]; unsigned h; void X(Ev*); };
+// FUNCTION: 008c6400 ?X@O@@QAEXPAUEv@@@Z
+void O::X(Ev* e) { B::X(e); A* o = Rsv<A>(h); e->ow.S(o); if (e->f34 != 0) { Rr* r = o->L(); if (r) { Nd* n = r->G(); if (n && n->Is() && !o->Ac()) { o->Sg(); n->Up(); } } } }
