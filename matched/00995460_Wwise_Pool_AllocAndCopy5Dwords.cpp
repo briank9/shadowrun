@@ -1,4 +1,4 @@
-// STATUS: 33.3% reg/copy order differs
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 struct Five {
@@ -6,12 +6,13 @@ struct Five {
 };
 struct Pool {
     Five* AppendSlot();
-    void AllocAndCopy(const Five* src);
+    Five* AllocAndCopy(const Five* src);
 };
 // FUNCTION: 00995460
-void Pool::AllocAndCopy(const Five* src) {
+Five* Pool::AllocAndCopy(const Five* src) {
     Five* dst = AppendSlot();
     if (dst != 0) {
         *dst = *src;
     }
+    return dst;
 }

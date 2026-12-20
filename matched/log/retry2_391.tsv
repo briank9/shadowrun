@@ -1,0 +1,3 @@
+00995460	Wwise::Pool_AllocAndCopy5Dwords	48	MATCH	100.0%	returning Five* (return dst;) instead of void matches all 48/48B under COMPILER 1310
+00bc25c0	FUN_00bc25c0	126	PARTIAL	33.3%	unchanged across 10 variants (swapped params, const g_eps, literal, volatile, RTM)
+009c9600	Wwise::List_RemoveNode	77	PARTIAL	35.9%	improved 32.9%->35.9% by moving unlink/return 1 inside if(curr == target) loop body
