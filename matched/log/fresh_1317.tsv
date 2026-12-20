@@ -1,0 +1,3 @@
+004e3db0	100.0	25	4	/O2 /Gy /EHsc /arch:SSE2 /MD	EXACT 66/66B (21.2% -> 100.0%): nested struct Lock { CS cs; volatile long cnt; Acquire()/Release(); } keeps lea [esi+0x18] without CSE
+004a71b0	21.1	10	1	default	kept main 21.1%
+0061d180	21.1	10	1	default	kept main 21.1%
