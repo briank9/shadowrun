@@ -1,0 +1,3 @@
+00953280	76.1	180	1	/O2 /Gy /arch:SSE2	kept main; /arch:SSE2 and /EHsc /arch:SSE2 /MD stay 76.1%
+0065bca0	76.0	1104	0		kept main; large 1104B function deferred
+00b9fa25	100.0	25	1	/O2 /Gy	MATCH 25/25B; returns unsigned min(n, m) in eax instead of void
