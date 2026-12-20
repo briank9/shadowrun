@@ -5,9 +5,9 @@
 <!-- PROGRESS:START -->
 <p align="center"><a href="docs/PROGRESS.md"><img src="docs/progress.svg?v=67353" width="880" alt="94.24% of functions and 63.57% of code bytes matched"></a></p>
 
-<p align="center"><img alt="functions: 94.24%" src="https://img.shields.io/badge/functions-94.24%25-8eb5de?style=for-the-badge&labelColor=0f0f1e"> <img alt="code bytes: 63.57%" src="https://img.shields.io/badge/code%20bytes-63.57%25-e0662a?style=for-the-badge&labelColor=0f0f1e"> <img alt="near: 630 at 90-99.9%" src="https://img.shields.io/badge/near-630%20at%2090--99.9%25-f0a83a?style=for-the-badge&labelColor=0f0f1e"> <img alt="compilers: VS2005 + VS.NET 2003" src="https://img.shields.io/badge/compilers-VS2005%20%2B%20VS.NET%202003-828cb4?style=for-the-badge&labelColor=0f0f1e"> <img alt="match: 100% or nothing" src="https://img.shields.io/badge/match-100%25%20or%20nothing-5cc24a?style=for-the-badge&labelColor=0f0f1e"></p>
+<p align="center"><img alt="functions: 94.24%" src="https://img.shields.io/badge/functions-94.24%25-8eb5de?style=for-the-badge&labelColor=0f0f1e"> <img alt="code bytes: 63.57%" src="https://img.shields.io/badge/code%20bytes-63.57%25-e0662a?style=for-the-badge&labelColor=0f0f1e"> <img alt="near: 632 at 90-99.9%" src="https://img.shields.io/badge/near-632%20at%2090--99.9%25-f0a83a?style=for-the-badge&labelColor=0f0f1e"> <img alt="compilers: VS2005 + VS.NET 2003" src="https://img.shields.io/badge/compilers-VS2005%20%2B%20VS.NET%202003-828cb4?style=for-the-badge&labelColor=0f0f1e"> <img alt="match: 100% or nothing" src="https://img.shields.io/badge/match-100%25%20or%20nothing-5cc24a?style=for-the-badge&labelColor=0f0f1e"></p>
 
-<p align="center"><code>█████████████░░░░░░░</code> <b>63.57%</b> of code bytes (67,353 / 71,469 functions = 94.24%) byte-identical with the original compilers. 630 more within 90-99.9%.<br>
+<p align="center"><code>█████████████░░░░░░░</code> <b>63.57%</b> of code bytes (67,353 / 71,469 functions = 94.24%) byte-identical with the original compilers. 632 more within 90-99.9%.<br>
 <sub>Code = all functions of the exe, including the Havok and Wwise libraries (Wwise was built with VS .NET 2003), except compiler-generated exception funclets and linker stubs. Updated by <code>python3 -I tools/match/progress.py</code> on every commit.</sub></p>
 <!-- PROGRESS:END -->
 

@@ -1,4 +1,4 @@
-// STATUS: 88.6% improved from 8.8% via twin 00a962e0, inline normal rotate, sep local, and subMul4
+// STATUS: 89.0%
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 
 struct hkBool { char m_bool; hkBool(bool b) { m_bool = (char)b; } };
@@ -68,9 +68,9 @@ void ContactAgent::Phys_ComputeContactResponseB(hkBool* outHit, const hkpCdBody&
     gsk.m_dimA = m_dimA;
     gsk.m_z0 = 0;
     gsk.m_dimB = m_dimB;
-    gsk.m_maxDimA = m_maxDimA;
     gsk.m_maxDimB = m_maxDimB;
     gsk.m_z1 = 0;
+    gsk.m_maxDimA = m_maxDimA;
     unsigned short* ids = m_vertices;
     shapeA->convertVertexIdsToVertices(ids, gsk.m_dimA, gsk.m_verticesA);
     shapeB->convertVertexIdsToVertices(ids + gsk.m_dimA, gsk.m_dimB, gsk.m_verticesB);
@@ -98,8 +98,8 @@ void ContactAgent::Phys_ComputeContactResponseB(hkBool* outHit, const hkpCdBody&
         out->m_posB.x = aTb.c0.x * tx + aTb.c0.y * ty + aTb.c0.z * tz;
         out->m_posB.y = aTb.c1.x * tx + aTb.c1.y * ty + aTb.c1.z * tz;
         out->m_posB.z = aTb.c2.x * tx + aTb.c2.y * ty + aTb.c2.z * tz;
-        out->m_posB.w = 0.0f;
         *outHit = true;
+        out->m_posB.w = 0.0f;
     } else {
         *outHit = false;
     }

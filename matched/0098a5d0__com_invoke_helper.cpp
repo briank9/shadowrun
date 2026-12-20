@@ -1,4 +1,4 @@
-// STATUS: 91.2% Real size 1498 incl switch tables (TSV 1168). Return-type switch merges variant stores into different byref targets and shifts tables by four bytes
+// STATUS: 91.3%
 // FLAGS: /O2 /Gy
 #include <ole2.h>
 #include <malloc.h>
@@ -155,8 +155,8 @@ HRESULT __cdecl _com_invoke_helper(IDispatch* object, DISPID id, WORD flags, VAR
         case VT_R8 | VT_BYREF: *(double**)result = (double*)value.byref; break;
         case VT_DATE | VT_BYREF: *(DATE**)result = (DATE*)value.byref; break;
         case VT_CY | VT_BYREF: *(CY**)result = (CY*)value.byref; break;
-        case VT_BSTR | VT_BYREF: *(BSTR**)result = (BSTR*)value.byref; break;
         case VT_DISPATCH | VT_BYREF: *(IDispatch***)result = (IDispatch**)value.byref; break;
+        case VT_BSTR | VT_BYREF: *(BSTR**)result = (BSTR*)value.byref; break;
         case VT_ERROR | VT_BYREF: *(SCODE**)result = (SCODE*)value.byref; break;
         case VT_BOOL | VT_BYREF: *(VARIANT_BOOL**)result = (VARIANT_BOOL*)value.byref; break;
         case VT_VARIANT | VT_BYREF: *(VARIANT**)result = (VARIANT*)value.byref; break;

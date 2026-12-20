@@ -1,4 +1,4 @@
-// STATUS: 92.5% second IsSet pushes edx not ecx (dir); rest mostly reloc/jmp display
+// STATUS: 93.0%
 #include <math.h>
 
 struct Vec3 {
@@ -39,7 +39,7 @@ struct RowTable {
 struct World { char pad[0x3c0]; RowTable** tables; };
 extern World* g_world;
 extern float g_gravity;
-inline float Max(float a, float b) { return a > b ? a : b; }
+inline float Max(float a, float b) { return b < a ? a : b; }
 struct Range { float min, max; };
 struct Probe {
     bool Test(const CellRef& from, const Vec3& velocity, void* context, float time);
@@ -83,8 +83,8 @@ bool Probe::Hit_CheckBoxSweep(const CellRef& from, const CellRef& to, const Rang
         float h1, h2;
         if (dy >= 0.0f) {
             h2 = height + dy;
-            h1 = height;
             down = true;
+            h1 = height;
         } else {
             float drop = -dy;
             h2 = Max(drop + offset, height + offset);

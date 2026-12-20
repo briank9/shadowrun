@@ -37,9 +37,9 @@ struct hkQsTransform {
 
 struct hkSampledOut {
     int a;
-    int b;
     unsigned char c1;
     unsigned char pad1[7];
+    int b;
     unsigned char c2;
     unsigned char pad2[3];
 };

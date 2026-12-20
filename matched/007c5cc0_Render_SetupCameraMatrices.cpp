@@ -1,4 +1,4 @@
-// STATUS: 90.8% final nested Count/Resize call lacks a vtable register copy and later registers differ
+// STATUS: 95.6%
 struct CriticalSection { int data[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);
@@ -162,8 +162,8 @@ void View::SetupCameraMatrices(int arg) {
         if (Resolve<Target>(&g_HandleTable[*h & 0xffff], *h) == target) break;
     }
     if (i == list->Count()) {
-        list->Resize(list->Count() + 1);
         list->Add(*(Target* volatile*)&target);
+        list->Resize(list->Count() + 1);
     }
     target->Update(arg);
     camera->Refresh(-1);

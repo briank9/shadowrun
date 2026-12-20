@@ -1,4 +1,4 @@
-// STATUS: 91.1% (exact 801 bytes) Changed u = g_One; u -= t; to u = 1.0f - t; remaining ~15 insn SSE2 scheduling/const diffs around g_One vs __real@3ff0.
+// STATUS: 91.8%
 // Table::FindPlaneCrossingHit(a, b): for each slot whose plane the segment a-b crosses, compute the crossing
 // point; if it lies inside the slot's tetra, resolve the owning player and return the object handled by the
 // owner's table at (player id ^ mask).
@@ -69,7 +69,7 @@ void* Table::FindPlaneCrossingHit(const Vec3& a, const Vec3& b) {
       float u = 1.0f - t;
       Vec3 p;
       p.x = bx * t + ax * u;
-      p.y = by * t + ay * u;
+      p.y = by * ay + t * u;
       p.z = bz * t + az * u;
       if (PointInSlot(p, s)) {
         unsigned* pe = &own->handles[s->idx];

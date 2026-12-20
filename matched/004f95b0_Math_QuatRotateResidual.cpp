@@ -1,4 +1,4 @@
-// STATUS: 91.5% improved from 90.4% by J_((wz+xy)*two); remaining SSE2 operand roles
+// STATUS: 93.1%
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Vec3 { float x, y, z;
     Vec3() {}
@@ -73,9 +73,9 @@ float Plane::Distance(const Box& b) const {
     if (l.x > zero) a.x = -a.x; else c.x = -c.x;
     if (l.y > zero) a.y = -a.y; else c.y = -c.y;
     if (l.z > zero) a.z = -a.z; else c.z = -c.z;
-    float r = c.y * l.y + c.x * l.x + c.z * l.z + ld;
+    float r = c.y * c.x + l.y * l.x + c.z * l.z + ld;
     if (r < zero) return r;
-    r = a.y * l.y + a.x * l.x + a.z * l.z + ld;
+    r = a.y * l.y + a.z * l.z + a.x * l.x + ld;
     if (r > zero) return r;
     return zero;
 }

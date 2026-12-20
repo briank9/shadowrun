@@ -1,4 +1,4 @@
-// STATUS: 96.2%
+// STATUS: 97.3%
 // COMPILER: SP1
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 #include <new>
@@ -89,10 +89,10 @@ hkBroadPhaseBorder::hkBroadPhaseBorder(hkWorld* world, int type)
     d[1] = b; b = *(const unsigned int*)&w->m_broadPhaseExtents.m_min.w;
     d[2] = a; a = *(const unsigned int*)&w->m_broadPhaseExtents.m_max.x;
     d[3] = b; b = *(const unsigned int*)&w->m_broadPhaseExtents.m_max.y;
-    d[4] = a; a = *(const unsigned int*)&w->m_broadPhaseExtents.m_max.z;
     d[5] = b; b = *(const unsigned int*)&w->m_broadPhaseExtents.m_max.w;
+    d[4] = a; a = *(const unsigned int*)&w->m_broadPhaseExtents.m_max.z;
     d[6] = a;
-    d[8] = b;
+    d[7] = b;
 
     lp.box.setMinMax(lp.extents.m_max.x, lp.extents.m_min.y, lp.extents.m_min.z, lp.extents.m_max.x, lp.extents.m_max.y, lp.extents.m_max.z);
     {

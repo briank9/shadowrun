@@ -1,4 +1,4 @@
-// STATUS: 89.1% baseline verified (unchanged)
+// STATUS: 92.3%
 // FLAGS: /O1 /Oy- /Gy /Oi
 #include <math.h>
 #include <float.h>
@@ -98,8 +98,8 @@ HRESULT XuiList::QuerySize() {
             break;
         case 4:
         case 5:
-            rows = NumRows(ht);
             cols = NumCols(w);
+            rows = NumRows(ht);
             count = rows * *(volatile int*)&cols;
             break;
         default:

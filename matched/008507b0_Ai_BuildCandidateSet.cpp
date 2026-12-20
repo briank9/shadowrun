@@ -1,4 +1,4 @@
-// STATUS: 89.1% only diff: after g0 dies our build caches this in ebx for the tail (original reloads [esp+0x14] into ecx/eax each use); real size 1202 (TSV 1199)
+// STATUS: 94.1%
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -174,9 +174,9 @@ void Ai::BuildCandidateSet()
   Rule* r2 = w->finder->Next(r);
   if (r2) {
     int k = *r2->key;
-    k80 = k;
     g1->SetKey(k);
     float m = r2->frac * n;
+    k80 = k;
     float lo = (float)r2->lo;
     float hi = (float)r2->hi;
     if (m < lo) m = lo;
@@ -184,8 +184,8 @@ void Ai::BuildCandidateSet()
     lim = (int)m;
   } else {
     k80 = 0;
-    g1->SetKeyFrom(&f54);
     lim = n / 2;
+    g1->SetKeyFrom(&f54);
   }
   c = g2->CountNotMatching(1);
   if (lim < 0) lim = 0;

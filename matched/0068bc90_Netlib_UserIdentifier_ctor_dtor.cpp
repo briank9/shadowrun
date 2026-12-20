@@ -1,4 +1,4 @@
-// STATUS: 90.1% vote-result constructor address hoisted before branch, key copy and register order differ
+// STATUS: 90.5%
 extern "C" void* __cdecl __RTDynamicCast(void*, long, void*, void*, int);
 extern char Netlib_User_RTTI_Type_Descriptor[];
 extern char PCNetwork_GameUser_RTTI_Type_Descriptor[];
@@ -196,8 +196,8 @@ void VoteManager::UpdateVote()
             }
         }
         if (winner) {
-            ClientIdentifier id = winner->group;
             Users* others = GetUsers();
+            ClientIdentifier id = winner->group;
             Node* next = others->first;
             while (next != &others->end) {
                 GameUser* user = CastUser(next->user);

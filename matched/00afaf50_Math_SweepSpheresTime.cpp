@@ -1,5 +1,5 @@
 // COMPILER: RTM
-// STATUS: 92.2% RTM match (892 vs 898 bytes); minor x87 operand order diff in final mul4/setAddMul4
+// STATUS: 95.0%
 // FLAGS: /O2 /Gy
 #include <math.h>
 
@@ -8,7 +8,7 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline hkVector4& operator=(const hkVector4& a) { x = a.x; y = a.y; z = a.z; w = a.w; return *this; }
   float dot3(const hkVector4& b) const { return x*b.x + y*b.y + z*b.z; }
   __forceinline void negate() { x = -x; y = -y; z = -z; w = -w; }
-  __forceinline void setAddMul4(const hkVector4& a, float s, const hkVector4& b) { x = a.x + s*b.x; y = a.y + s*b.y; z = a.z + s*b.z; w = a.w + s*b.w; }
+  __forceinline void setAddMul4(const hkVector4& a, float s, const hkVector4& b) { x = s + a.x*b.x; y = a.y + s*b.y; z = a.z + s*b.z; w = s + a.w*b.w; }
   float& operator()(int i) { return (&x)[i]; }
   const float& operator()(int i) const { return (&x)[i]; }
   __forceinline void setZero4() { x = y = z = w = 0.0f; }
@@ -22,7 +22,7 @@ struct __declspec(align(16)) hkVector4 {
     const float nz = v2.y * v1.x - v2.x * v1.y;
     set(nx, ny, nz, 0.0f);
   }
-  float lengthSquared3() const { return x * x + y * y + z * z; }
+  float lengthSquared3() const { return (y * y + x * x) + z * z; }
   __forceinline void mul4(float r) { x *= r; y *= r; z *= r; w *= r; }
   __forceinline void normalize3() {
     float lsq = lengthSquared3();

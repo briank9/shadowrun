@@ -1,4 +1,4 @@
-// STATUS: 91.4% matrix multiply XMM allocation and scheduling
+// STATUS: 94.4%
 struct Mat43 { float m[12]; };
 struct __declspec(align(16)) Mat44 { float m[16]; };
 struct Keyframe {
@@ -44,7 +44,7 @@ bool Track::ComputeKeyframePose(Pool* pool, const Mat43& pose, int index)
         r.m[6] = b[2] * a[3] + b[6] * a[4] + b[10] * a[5];
         r.m[10] = b[2] * a[6] + b[6] * a[7] + b[10] * a[8];
         r.m[14] = b[2] * a[9] + b[6] * a[10] + b[10] * a[11] + b[14];
-        r.m[3] = b[3] * a[0] + b[7] * a[1] + b[11] * a02;
+        r.m[3] = b[3] * a[0] + b[11] * a02 + b[7] * a[1];
         r.m[7] = b[3] * a[3] + b[7] * a[4] + b[11] * a[5];
         r.m[11] = b[3] * a[6] + b[7] * a[7] + b[11] * a[8];
         r.m[15] = b[3] * a[9] + b[7] * a[10] + b[11] * a[11] + b[15];
