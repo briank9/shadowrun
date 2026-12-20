@@ -1,0 +1,2 @@
+addr	name	orig_bytes	best_pct	main_pct	status	notes
+007f76b0	FUN_007f76b0	2405	19.0	19.0	log-only	Tested 3 compiled variants (g6_0911..g6_0913) after baseline g6_0893 (19.0%, 2432/2405B, sub esp 0x128 vs 0x118). v1 remove volatile on origin=12.2% (2399B); v2 v1 + direct local.Identity()=14.3% (2373B); v3 /O2 /Gy + direct local.Identity()=7.5% (2031B, drops EH frame). Main's 19.0% remains best; actor register allocation and matrix stack slots still differ.
