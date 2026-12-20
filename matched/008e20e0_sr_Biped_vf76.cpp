@@ -1,4 +1,4 @@
-// STATUS: 98.4% only owner ebp vs ebx swap left (o gets ebx, m gets ebp); Tn, inline splits, refs, RTM did not move it
+// STATUS: MATCH
 namespace std {
 class exception {
 public:
@@ -17,7 +17,6 @@ public:
 }
 
 void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);   // 0x4665d0
-void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern void* g_heap;                               // 0x1942e4c
 
 struct Pair {
@@ -26,7 +25,10 @@ struct Pair {
 };
 extern Pair g_NoTeam;                              // 0x1277b08
 struct Kind { int v; Kind(); Kind(const Kind& o); };
-void __cdecl Order_Callback();                     // 0x7fc340
+struct Template;
+struct Entity;
+bool __cdecl Entity_CloneFromTemplate(Template*, Entity*, int);  // 0x7fc340
+typedef bool (__cdecl* OrderCallback)(Template*, Entity*, int);
 
 struct Owner {
   char pad_0[0x90];
@@ -55,7 +57,7 @@ struct Hnd { unsigned h; __forceinline void* Get() const { return ResolveMid(&g_
 
 struct Mat { int m[12]; };
 struct Target { char pad_0[0x90]; Mat f90; const Mat& Xf() const { return f90; } };
-struct Ref { Target* Get(); };                     // 0x4ce200
+struct Ref { unsigned h; Target* Get(); };         // 0x4ce200
 
 struct Sub { void Notify(int k); };                // 0x8c8010
 
@@ -68,13 +70,14 @@ struct OrderFormsrEvent {
   char pad_4[0x80];
   int color;                                       // +0x84
   char pad_88[0x78];
-  OrderFormsrEvent(const Pair& team, const Kind& kind, int n, int a, const Mat& m, int b, int c, void (__cdecl* cb)());  // 0x7f9f50
+  OrderFormsrEvent(const Pair& team, const Kind& kind, int n, int a,
+                   const Mat& m, int b, int c, OrderCallback cb);  // 0x7f9f50
   static void* operator new(unsigned size) {
     void* p = Mem_AllocWithTlsHeap(size, g_heap);
     if (p == 0) throw std::bad_alloc();
     return p;
   }
-  static void operator delete(void* p) { Mem_FreeOrRelease(p, g_heap); }
+  static void operator delete(void* p);            // 0x401217
 };
 
 struct Game {
@@ -103,14 +106,12 @@ struct Sink {
 };
 extern Sink* g_sink;                               // 0x1942c1c
 
-int __stdcall Snd_GetValue(int a, int b, float* out);   // 0xbbb572
-int __stdcall Snd_SetValue(int a, int b, unsigned v);   // 0xbbb56c
-
+int __stdcall Ordinal_5020(int a, int b, float* out);   // 0xbbb572
+int __stdcall Ordinal_5021(int a, int b, unsigned v);   // 0xbbb56c
 
 union FU { float f; unsigned u; };
 __forceinline unsigned Enc(unsigned v, unsigned k) { return (~k & v) | (~v & k); }
 __forceinline unsigned Bits(float f) { FU c; c.f = f; return c.u; }
-template<class T> inline T Tn(T x){ return x ? x : x; }
 namespace sr {
 struct Biped {
   V4(a0) V4(a1)
@@ -128,7 +129,7 @@ struct Biped {
   Hnd hOwner;                                      // +0x1c
   char pad_20[0x60 - 0x20];
   Ref ref;                                         // +0x60
-  char pad_61[0x78 - 0x61];
+  char pad_64[0x78 - 0x64];
   int state;                                       // +0x78
   char pad_7c[0x80 - 0x7c];
   int color;                                       // +0x80
@@ -145,11 +146,12 @@ struct Biped {
   unsigned enc;                                    // +0x298
   char pad_29c[0x340 - 0x29c];
   bool synced;                                     // +0x340
+  int GetState() const { return state; }
   Kind MakeKind();                                 // 0x8de190
   __forceinline float GetValue() {
     if (snd) {
       float v;
-      Snd_GetValue(sa, sb, &v);
+      Ordinal_5020(sa, sb, &v);
       return v;
     }
     unsigned a = key, b = enc;
@@ -158,7 +160,7 @@ struct Biped {
   }
   __forceinline void SetValue(float f) {
     if (snd) {
-      Snd_SetValue(sa, sb, Bits(f));
+      Ordinal_5021(sa, sb, Bits(f));
       return;
     }
     enc = Enc(Bits(f), key);
@@ -176,7 +178,7 @@ void Biped::vf76() {
     if (g_watcher)
       g_watcher->OnBiped(this, 1);
     if (o->active) {
-      if (state == 1)
+      if (GetState() == 1)
         SetState(2, 0);
       synced = true;
       fa8 = o->fa8;
@@ -184,7 +186,8 @@ void Biped::vf76() {
   }
   if (!(o->team == g_NoTeam)) {
     const Mat& m = ref.Get()->Xf();
-    OrderFormsrEvent* ev = new OrderFormsrEvent(o->team, MakeKind(), 3, 0, m, 0, 0, Order_Callback);
+    OrderFormsrEvent* ev = new OrderFormsrEvent(
+        o->team, MakeKind(), 3, 0, m, 0, 0, Entity_CloneFromTemplate);
     ev->SetId(GetId(this, this, 0, 0, 0, 0, 0, 0));
     ev->color = color;
     ev->Post();

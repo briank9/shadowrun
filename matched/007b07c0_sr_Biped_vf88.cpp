@@ -1,4 +1,6 @@
-// STATUS: 75.8% resolved handle r stays in memory (original caches it in ecx + home in e.obj slot); dt phi in xmm0 vs xmm1
+// STATUS: 98.1% float and source pointer stack slots exchanged, handle/message reload order and xmm0/xmm1 for the duration check differ.
+#include <intrin.h>
+
 struct Hd {
   unsigned a; unsigned b;
   Hd() : a(0), b(0x80000000) {}
@@ -51,6 +53,8 @@ struct Msg {
   Biped* src;    // +0x30
 };
 struct Clock { char pad_0[0x30]; double now; };
+extern const double kType4Duration;     // 0xf1d628 = 3.0
+extern const double kType24Duration;    // 0xf11c00 = 2.0
 extern Clock* g_clock;   // 0x126deec
 
 int __stdcall Ordinal_5020(int a, int b, float* out);
@@ -105,6 +109,17 @@ struct Biped : BipedBase {
   char pad_f3e[2];
   Source s_f40;          // +0xf40
   HndE self;             // +0xf90
+
+  __forceinline void SelectTimedSource(PlayerIdentifier& pid, Entry* r, double dt) const {
+    // Keep the duration load before the clock read so both cases share the comparison.
+    _ReadWriteBarrier();
+    if (g_clock->now - time < dt) pid.CopyFrom(&s_ee0);
+    else if (r) pid.CopyFrom(&r->src);
+    else {
+      pid.hd.b = 0x80000000;
+      pid.hd.a = 0;
+    }
+  }
   bool CheckThresholdActive(Target* t);   // 0x8dc880
   void vf88(Msg* msg, float t);
 };
@@ -137,15 +152,16 @@ void Biped::vf88(Msg* msg, float t)
     }
   }
   if (src != 0) {
-    double dt;
     int ty = msg->type;
-    if (ty == 4) dt = 3.0;
-    else if (ty == 0x18) dt = 2.0;
-    else {
+    if (ty == 4) {
+      SelectTimedSource(pid, r, kType4Duration);
+    } else if (ty == 0x18) {
+      SelectTimedSource(pid, r, kType24Duration);
+    } else {
       if (src->tr->IsAncestorOf(g_node1)) {
         if (src->target.Resolve()->flag != 0) {
-          lastIdx = src->idx4;
           who = src;
+          lastIdx = src->idx4;
           Biped* o = src->owner.Get();
           if (o) {
             Entry* q = o->self.Get();
@@ -157,18 +173,13 @@ void Biped::vf88(Msg* msg, float t)
         }
       } else if (src->tr->IsAncestorOf(g_node2)) {
         Entry* q = src->e320.Get();
-        if (!q) goto reset;
-        pid.CopyFrom(&q->src);
-        if (msg->type == 2 && q->sub.IsEntryTypeTwo(ent80)) goto reset;
+        if (q) {
+          pid.CopyFrom(&q->src);
+          if (msg->type != 2 || !q->sub.IsEntryTypeTwo(ent80)) goto done;
+        }
+        pid.hd.b = 0x80000000;
+        pid.hd.a = 0;
       }
-      goto done;
-    }
-    if (g_clock->now - time < dt) pid.CopyFrom(&s_ee0);
-    else if (r) pid.CopyFrom(&r->src);
-    else {
-reset:
-      pid.hd.b = 0x80000000;
-      pid.hd.a = 0;
     }
   }
 done:
