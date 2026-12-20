@@ -1,31 +1,30 @@
-// STATUS: 73.9%
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-struct Base {
-    virtual void v0();
-    int f_04;
-    int f_08;
-    Base() { f_04 = 0; f_08 = 0; }
+struct RecordB {
+    RecordB(); // 0x009cf4d0
+    char pad[0x34];
 };
-struct Sub {
-    Sub();
-    int pad[5];
+struct Base_9c7ba0 {
+    int f4;
+    int f8;
+    Base_9c7ba0() : f4(0), f8(0) {}
 };
-struct Obj : Base {
-    int f_0c;
-    Sub sub;
-    int f_24;
-    int pad2[7];
-    int f_44;
-    int f_48;
-    int pad3[10];
-    int f_74;
-    Obj();
+struct WwiseObj_9c7ba0 : Base_9c7ba0 {
+    virtual void dtor(int);
+    int fc;          // +0xc
+    RecordB rec;     // +0x10 .. +0x44
+    int f44;         // +0x44
+    int f48;         // +0x48
+    int pad_4c[10];  // +0x4c .. +0x74
+    int f74;         // +0x74
+    WwiseObj_9c7ba0();
 };
 // FUNCTION: 009c7ba0
-Obj::Obj() : f_0c(0) {
-    f_44 = 0;
-    f_48 = 0;
-    f_74 = 0;
-    f_24 = 0;
+WwiseObj_9c7ba0::WwiseObj_9c7ba0()
+    : fc(0)
+{
+    f44 = 0;
+    f48 = 0;
+    f74 = 0;
+    *(int*)((char*)this + 0x24) = 0;
 }

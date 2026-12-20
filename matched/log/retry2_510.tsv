@@ -1,0 +1,4 @@
+00ab5210	100.0	58	2	/O2 /Gy /EHs-c- /GS-	MATCH (NOFILE -> 100.0%); RefBase ctor sets ref(1) before derived vptr + /GS-
+00ab8ff0	100.0	58	2	/O2 /Gy /EHs-c- /GS-	MATCH (NOFILE -> 100.0%); RefBase ctor sets ref(1) before derived vptr + /GS-
+00abf060	40.0	58	10	/O2 /Gy	kept main; 10 variants hit 17.2-31.7% (js vs jl, m_alloc load scheduling)
+00abf840	100.0	58	2	/O2 /Gy /EHs-c- /GS-	MATCH (NOFILE -> 100.0%); RefBase ctor sets ref(1) before derived vptr + /GS-
