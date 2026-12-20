@@ -1,4 +1,4 @@
-// STATUS: 98.9%
+// STATUS: 100.0% MATCH (189/189B)
 // FUNCTION: 0x009b5cf0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -60,7 +60,7 @@ bool PlayCountNode::Wwise_FUN_009b5cf0(void* p0, unsigned int a1, bool b2, unsig
         ++m_wB8;
         b4 = true;
         if (m_w58 && (m_wB8 - u3 > m_w58)) {
-            bRet = (KillOldestFn(p0, 0, m_u0C) != 0);
+            unsigned int id = m_u0C; bRet = (KillOldestFn(p0, 0, id) != 0);
             ++u3;
         }
     }

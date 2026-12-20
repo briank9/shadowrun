@@ -1,0 +1,3 @@
+00995690	PARTIAL	98.9%	kept main 98.9% (tested 14 variants around CopyPlayU08 and GetA)
+009a74f0	PARTIAL	98.9%	kept main 98.9% (tested 13 variants for 8B stack frame offset diff)
+009b5cf0	MATCH	100.0%	98.9% -> 100.0% MATCH (189/189B): cache unsigned int id = m_u0C before KillOldestFn
