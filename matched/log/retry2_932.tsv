@@ -1,0 +1,4 @@
+addr	variant	score	notes
+007bf580	g6_1091_v1	77.1%	separate R* q instead of reusing e (809/812B, ties main 77.1%)
+007bf580	g6_1092_v2	66.1%	cached int id = e->f30 (813/812B)
+007bf580	g6_1093_v3	77.1%	COMPILER: RTM on main (809/812B, ties main 77.1%)
