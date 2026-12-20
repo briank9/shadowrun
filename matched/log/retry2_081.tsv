@@ -1,0 +1,3 @@
+00ae1060	Havok::FUN_00ae1060	1.3%	new from NOFILE (3 versions: Havok align(16) vec4 buffers + diff/dot)
+00ad9270	Havok::Float_ClassifyHugeNaN	3.3%	new from NOFILE (6 versions: Havok setAbs4 + 4-bit threshold comparison masks)
+00546fa0	FUN_00546fa0	83.2%	new from NOFILE (3 versions: unrolled double-promoted 4x4 matrix multiply /arch:SSE2)
