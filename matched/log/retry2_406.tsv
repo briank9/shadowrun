@@ -1,0 +1,3 @@
+009cfe00	29.4	PARTIAL	kept on main at 29.4%; tested /O1 /Gy (8.6%), /O2 /Ob1 /Gy (29.4%), /O2 /Gy /arch:SSE2 (8.2%)
+0099bdb0	28.7	PARTIAL	kept on main at 28.7%; tested /O1 /Gy (17.2%), /O2 /Ob1 /Gy (28.7%), RTM (24.3%)
+0044a070	28.6	PARTIAL	kept on main at 28.6%; tested RTM (28.6%), /O1 /Gy (14.6%), /O2 /Gy /arch:SSE2 (28.6%)

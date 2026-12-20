@@ -1,0 +1,3 @@
+00b9c226	34.1	PARTIAL	kept on main at 34.1%; tested /O1 /Gy, /O1 /Oy- /Gy, RTM /O1 /Gy, local cur, cur=0 (all 24.4%)
+009929c0	34.0	PARTIAL	kept on main at 34.0%; tested /O1 /Gy (17.3%), /O2 /Ob1 /Gy (34.0%), RTM (8.6%)
+00781c80	33.7	PARTIAL	kept on main at 33.7%; tested RTM (33.7%), /O1 /Gy (23.0%), /O2 /Gy /arch:SSE2 (33.7%)
