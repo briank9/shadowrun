@@ -1,5 +1,5 @@
 // FUNCTION: 00b6ca10 ??4hk_00b6ca10@Havok@@QAEAAU01@ABU01@@Z
-// STATUS: PARTIAL
+// STATUS: 30.3%
 
 typedef unsigned int uint;
 typedef unsigned short ushort;
@@ -75,7 +75,7 @@ hk_00b6ca10& hk_00b6ca10::operator=(const hk_00b6ca10& o) {
         m_50 = (m_50 & 0x40000000u) | (uint)o.m_4c;
     }
     m_4c = o.m_4c;
-    for (int i = 0; i < o.m_4c; ++i) {
+    for (int i = 0; i != o.m_4c; ++i) {
         m_48[i].CopyFrom(o.m_48[i]);
     }
 
@@ -93,7 +93,7 @@ hk_00b6ca10& hk_00b6ca10::operator=(const hk_00b6ca10& o) {
         m_a8 = (m_a8 & 0x40000000u) | (uint)o.m_a4;
     }
     m_a4 = o.m_a4;
-    for (int i = 0; i < o.m_a4; ++i) {
+    for (int i = 0; i != o.m_a4; ++i) {
         m_a0[i] = o.m_a0[i];
     }
 

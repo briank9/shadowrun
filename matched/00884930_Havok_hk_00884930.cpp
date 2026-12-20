@@ -1,4 +1,4 @@
-// STATUS: 47.8% same 136B, esi/edi swap and jb vs jae branch polarity
+// STATUS: 92.6%
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
 struct Val {
     int a;
@@ -40,7 +40,7 @@ Val* __thiscall Map::findOrInsert(const unsigned short* key) {
             cur = cur->left;
         }
     }
-    if (where == head || *key < where->key) {
+    bool b_ = where == head || *key < where->key; if (b_) {
         Entry e;
         e.key = *key;
         e.val.a = 0;

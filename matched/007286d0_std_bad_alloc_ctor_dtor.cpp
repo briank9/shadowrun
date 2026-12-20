@@ -1,4 +1,4 @@
-// STATUS: 37.6% structure/frame/float code match; original keeps the SetCount(0) zero in edx and zeroes slot (esi) after the first loop, ours stores slot early (4-byte shift) and swaps the slot/j80 registers
+// STATUS: 37.7%
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 extern void* g_allocHeap;                             // 0x011e86e0
@@ -137,7 +137,7 @@ void LightManager::Assign() {
         if (it) it->listener->slot = 0;
     }
     for (int j = 0; j < numEntries; j++) {
-        if (slot < g_maxSlots && j < g->items.count) {
+        bool b_ = slot < g_maxSlots && j < g->items.count; if (b_) {
             Entry* e = &entries[j];
             Obj* o = Resolve(&g_HandleTable[e->handle & 0xffff], e->handle);
             if (o && Cam_ComputeFollowPosition(g->items.arr.data[slot]->listener, e, 0x11)) {

@@ -1,7 +1,7 @@
-// STATUS: 41.2% register choice: original loads *(p) and p[1] into ecx/edx (compares via regs), ours compares mem directly
+// STATUS: 44.0%
 struct Vec { int data; int count; };
 void Vec_Remove(Vec* v, int idx);
-__forceinline int Rd(int base, int off) { return *(volatile int*)(base + off); }
+__declspec(noinline) int Rd(int base, int off) { return *(volatile int*)(base + off); }
 // FUNCTION: 00740f40
 void Vector_RemoveMatchingPairs(Vec* v, int a, int b) {
   int i = 0;

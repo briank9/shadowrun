@@ -1,4 +1,4 @@
-// STATUS: 32.7% partial
+// STATUS: 38.8%
 // FUNCTION: 00ac7960
 // FLAGS: /O2 /Ob2 /GS- /EHs-c-
 #include <intrin.h>
@@ -164,7 +164,7 @@ void __thiscall AC79_Sim::hk_00ac7960() {
                 int ag = hk_00ad1d20(cA, cB, inp);
                 if (ag) {
                     inp = m_world->m_dispatch;
-                    float toi = *(float*)(ag + 0x14);
+                    double toi = *(float*)(ag + 0x14);
                     int u4 = *(int*)(ag + 0x18);
                     int entry = *inp + 0x1b00 + *(signed char*)(ag + 0x10) * 0x3c;
                     inp[0xc] = entry;
@@ -214,8 +214,8 @@ void __thiscall AC79_Sim::hk_00ac7960() {
     if (m_world->m_158 != 0) {
         monPush("TtPostCollideCB");
         AC79_StepInfo info;
-        float t0 = m_time - m_dt;
-        float t1 = m_time;
+        double t0 = m_time - m_dt;
+        double t1 = m_time;
         info.t0 = t0;
         info.t1 = t1;
         info.dt = t1 - t0;

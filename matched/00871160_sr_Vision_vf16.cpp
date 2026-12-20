@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (28.4%)
+// STATUS: 28.5%
 // COMPILER: SP1
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
 #include <math.h>
@@ -258,7 +258,7 @@ void Vision::vf16(float dt) {
             --active;
             waves.Erase(n);
             Mem_FreeOrRelease(wave, g_heap);
-            if (user->Active() && active <= 0) vf29(0);
+            bool b_ = user->Active() && active <= 0; if (b_) vf29(0);
         }
     }
     Obj* actor = user;

@@ -1,4 +1,4 @@
-// STATUS: 35.8%
+// STATUS: 36.8%
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" __declspec(dllimport) char* __cdecl strchr(const char*, int);
@@ -42,7 +42,7 @@ struct WString {
 };
 WString String_AssignFromUtf8(const String&);
 int Debug_Report(const wchar_t*, ...);
-bool FileExists(const char*);
+char FileExists(const char*);
 struct BufferedFile {
     int data[0x44 / 4];
     BufferedFile();
@@ -52,10 +52,10 @@ struct BufferedFile {
 int CheckBomMarker(BufferedFile*);
 
 struct Def;
-struct Value { bool Read(Def*); };
+struct Value { char Read(Def*); };
 struct Section {
     Value* Find(const WString&);
-    __forceinline bool Get(const WString& key, Def* result) {
+    __forceinline char Get(const WString& key, Def* result) {
         Value* v = Find(key);
         return v ? v->Read(result) : false;
     }
@@ -79,7 +79,7 @@ struct Directory {
     }
 };
 struct Def {
-    bool dirty;
+    char dirty;
     int mode, lines;
     Directory list;
     String path, folder;

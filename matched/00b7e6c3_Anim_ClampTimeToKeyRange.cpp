@@ -1,4 +1,4 @@
-// STATUS: 47.9% structure, x87 code and callee register ABI match; register allocation differs (values offset kept in memory, 0 cached in ebx; original keeps offset in ebx, next in dead t slot)
+// STATUS: 48.6%
 // FLAGS: /O1 /Oy- /Gy
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
@@ -61,7 +61,7 @@ static __declspec(noinline) int __stdcall Anim_LerpValue(const XUIVariant* from,
     return 1;
 }
 
-static __forceinline float Absf(float d) { return (float)fabs(d); }
+static __declspec(noinline) float Absf(float d) { return (float)fabs(d); }
 
 // FUNCTION: 00b7e6c3
 void __stdcall Anim_ClampTimeToKeyRange(Timeline* tl, float t)

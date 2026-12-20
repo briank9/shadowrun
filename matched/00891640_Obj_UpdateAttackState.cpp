@@ -1,4 +1,5 @@
-// STATUS: 61.9% The success block follows the event and zero-cost branches. The original places it before both.
+// STATUS: 62.1%
+// FLAGS: /O2 /Gy /EHa /arch:SSE2 /MD
 struct Pair {
   int a, b;
   bool operator!=(const Pair& o) const;

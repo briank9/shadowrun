@@ -1,5 +1,5 @@
-// STATUS: 31.2% (from twin 004f7e30)
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// STATUS: 31.6%
+// FLAGS: /O1 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

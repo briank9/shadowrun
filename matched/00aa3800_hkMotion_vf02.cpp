@@ -1,5 +1,5 @@
-// STATUS: 32.4% extra fld st(0)/fstp st(1) on ternary float branch
-// FLAGS: /O2 /Gy
+// STATUS: 38.0%
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /fp:fast
 struct hkMotion {
     virtual void vf00();
     virtual void vf01();

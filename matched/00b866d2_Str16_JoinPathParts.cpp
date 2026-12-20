@@ -1,5 +1,5 @@
-// STATUS: 45.5% everything identical except the first wide-string copy loop: original keeps two pointer IVs (inc ecx/inc edx), ours folds them into one (dst-src offset), 1 byte shorter -> rest shifted
-// FLAGS: /O1 /Oy- /Gy
+// STATUS: 69.6%
+// FLAGS: /O1 /Gy /MD
 #include <string.h>
 #include <wchar.h>
 #pragma intrinsic(wcslen, wcscpy, wcscat)

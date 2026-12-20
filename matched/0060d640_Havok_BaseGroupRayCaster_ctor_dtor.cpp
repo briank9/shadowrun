@@ -1,4 +1,5 @@
-// STATUS: 20.3% (from twin 004d9d10)
+// STATUS: 20.6%
+// FLAGS: /O2 /Gy /EHa /arch:SSE2 /MD
 // Worker_InitCriticalAndEvent (0x60d640): ctor: array of 0x40-byte entries sized n, critical section, event.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

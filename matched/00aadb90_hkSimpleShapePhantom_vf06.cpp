@@ -1,5 +1,5 @@
-// STATUS: 37.2% hkArray grow/push diff
-// FLAGS: /O2 /Gy
+// STATUS: 38.1%
+// FLAGS: /O1 /Gy /MD
 
 struct hkArray {
     void** m_data;

@@ -1,5 +1,5 @@
-// STATUS: 20.9% (score with tools/match/ltcg.py; check.py ~12%) LTCG shape: eps kept in st0 across the call, result ptr in ebx. Missing: fabsf store/reload temp per component (LTCG here will not inline fabsf; a volatile temp breaks stack packing, frame +0x10), inner-loop n>0 guard, i/j/n slot order
-// FLAGS: /O2 /Gy /EHsc
+// STATUS: 31.4%
+// FLAGS: /O2 /Gy /GS- /arch:SSE
 // Havok: validate a convex hull geometry: vertices inside planes, no degenerate / duplicate triangles,
 // every triangle has all three edges shared, and the Euler characteristic holds.
 #include <math.h>

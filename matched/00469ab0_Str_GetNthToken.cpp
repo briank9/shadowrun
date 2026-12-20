@@ -1,5 +1,5 @@
-// STATUS: 27.8% single return path with placement new; EH frame and register allocation differ
-// FLAGS: /O2 /Gy /EHsc /MD
+// STATUS: 28.8%
+// FLAGS: /O2 /Gy /EHa /arch:SSE2 /MD
 inline void* operator new(unsigned int, void* p) { return p; }
 typedef unsigned int size_t;
 extern "C" size_t __cdecl strnlen(const char* str, size_t maxCount);

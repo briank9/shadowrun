@@ -1,6 +1,6 @@
-// STATUS: 24.5%
+// STATUS: 25.3%
 // FUNCTION: 00a4be70
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// FLAGS: /O1 /Gy /GS-
 extern "C" void __cdecl w_vsprintf(char* buf, const char* fmt, int val);
 struct hkBufferedStreamWriter {
     char data[0x200];

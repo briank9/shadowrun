@@ -1,4 +1,4 @@
-// STATUS: 21.4%
+// STATUS: 30.2%
 // FUNCTION: 0x0099c340
 // COMPILER: SP1
 // FLAGS: /O2 /Gy
@@ -47,7 +47,7 @@ struct PendingQueue {
             if (pItem == m_pLast) {
                 m_pLast = 0;
             }
-            if (pItem < m_pMem || pItem >= m_pMem + m_uMaxItems) {
+            bool b_ = pItem < m_pMem || pItem >= m_pMem + m_uMaxItems; if (b_) {
                 m_pFirst = pItem->pNext;
                 AK::MemoryMgr::Free(m_poolId, pItem);
             } else {

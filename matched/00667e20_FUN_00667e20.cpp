@@ -1,4 +1,5 @@
-// STATUS: 21.1% improved from 12.3% (BaseObj ctor for a0/b/vt/c50/c54)
+// STATUS: 22.8%
+// FLAGS: /O1 /Gy /MD
 struct BaseObj {
     int a0; int a4; void* vt; unsigned char b; char pad1[0x43]; int c50; int c54;
     BaseObj() { a0 = 0; b = 0; vt = (void*)0xf0afe0; c50 = 0; c54 = (int)0x80000000u; }

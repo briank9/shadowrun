@@ -1,5 +1,5 @@
-// STATUS: 24.0%
-// FLAGS: /O2 /Gy /EHsc /MD
+// STATUS: 25.3%
+// FLAGS: /O2 /Gy /EHa /arch:SSE2 /MD
 // FUNCTION: 0060ddf0
 extern "C" void* __cdecl operator new[](unsigned size, void* tag);
 extern "C" void __cdecl operator delete[](void* p);

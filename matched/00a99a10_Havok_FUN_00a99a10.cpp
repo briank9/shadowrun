@@ -1,4 +1,4 @@
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// FLAGS: /O1 /Gy /MD
 // FUNCTION: 00a99a10
 extern char g_fc896c[];
 struct Obj { int d0; int d4; };

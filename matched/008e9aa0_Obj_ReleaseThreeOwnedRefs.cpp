@@ -1,4 +1,5 @@
-// STATUS: 25.6% calls/EH states exact; frame 8 vs 4 (orig packs 3 guards + one shared hkBool temp in one dword) and the guard enter/leave g_mgr reload shape (known LTCG lea form)
+// STATUS: 31.4%
+// FLAGS: /O2 /Gy /EHa /arch:SSE2 /MD
 // Obj_ReleaseThreeOwnedRefs: for each of the entities at +0x38/+0x3c/+0x40, under the global sync lock remove it
 // from the world, drop its reference and release its +0x10 user data (0x619570).
 struct hkBool {

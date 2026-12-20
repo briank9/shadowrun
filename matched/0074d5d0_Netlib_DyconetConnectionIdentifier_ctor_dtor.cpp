@@ -1,5 +1,5 @@
-// STATUS: 28.5% Wrapping g_netMode with J_() in entry check improved register allocation (+4.1%); stack slot sharing and frame size still differ.
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+// STATUS: 28.7%
+template<class T> __declspec(noinline) T J_(T x) { return x ? x : x; }
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560
 struct NetLock {

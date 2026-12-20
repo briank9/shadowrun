@@ -1,5 +1,5 @@
-// STATUS: 35.4%
-// FLAGS: /O2 /Gy
+// STATUS: 36.5%
+// FLAGS: /O2 /Gy /GS- /EHsc /arch:SSE2 /MD
 struct hkOstream {
     hkOstream(void* buf, int size, bool own);
     ~hkOstream();

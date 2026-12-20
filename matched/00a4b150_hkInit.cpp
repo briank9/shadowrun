@@ -1,6 +1,6 @@
-// STATUS: 30.9% 249B vs 269B; init sequence differs in __debugbreak/inlined ctor
+// STATUS: 32.7%
 // FUNCTION: 00a4b150
-// FLAGS: /O2 /Gy
+// FLAGS: /O1 /Gy /EHsc /arch:SSE2 /MD
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" __declspec(dllimport) void* __cdecl _aligned_malloc(unsigned int size, unsigned int align);
 extern "C" unsigned long g_tlsIndex;

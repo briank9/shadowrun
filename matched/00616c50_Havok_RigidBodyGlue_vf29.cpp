@@ -1,4 +1,4 @@
-// STATUS: 53.8% reg/sete diff (xor ecx; sete cl; mov al, cl vs sete al)
+// STATUS: 90.9%
 // FLAGS: /O2 /Gy
 struct RigidBodyInner {
     unsigned char m_pad[0xa8];
@@ -7,10 +7,10 @@ struct RigidBodyInner {
 struct RigidBodyGlue {
     unsigned char m_pad[0x18];
     RigidBodyInner* m_body;
-    bool vf29();
+    char vf29();
 };
 // FUNCTION: 00616c50
-bool RigidBodyGlue::vf29() {
+char RigidBodyGlue::vf29() {
     char t = m_body->m_type;
     if (t == 6) {
         return true;

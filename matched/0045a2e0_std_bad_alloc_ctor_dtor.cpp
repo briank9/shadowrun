@@ -1,4 +1,4 @@
-// STATUS: 26.5% full structure (Vec<Peer> SetCount/PushBack x2, ptr Vec SetCount, both loops, EH states, frame) right; inlined ResizeKeep cross-jumps the two delete[] tails (orig keeps them separate, uses ebx in else path) which shifts all rows by 2+; list ptr ebx vs ebp
+// STATUS: 49.7%
 // FLAGS: /O2 /Gy /EHsc /MD
 #include <new>
 struct AllocDesc { void* heap; };
@@ -27,7 +27,7 @@ struct WS {
     WS& operator=(const WS& o) {
         if (s != 0) { if (InterlockedDecrement(Rc()) == 0) Free(Rc()); }
         s = o.s;
-        if (s) InterlockedIncrement(Rc());
+        if (s) { long* r_ = (long*)(Rc()); InterlockedIncrement(r_); }
         return *this;
     }
     void ToLower();                                     // 0x468f90

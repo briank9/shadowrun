@@ -1,5 +1,5 @@
-// STATUS: 80.0% The second wide string comparison became a call. The two branches and a few operand registers differ.
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// STATUS: 78.5%
+// FLAGS: /O2 /Gy /EHsc /MD
 // Per-frame state update with queued sign-in alerts and the idle intro timer.
 #include <string.h>
 #include <wchar.h>

@@ -1,5 +1,5 @@
-// STATUS: 22.0% 163/173B, compiler hoisted cvt/div before branch
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// STATUS: 22.5%
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /fp:fast /MD
 extern "C" double g_off;
 extern "C" double g_div;
 extern "C" double g_mul;

@@ -1,4 +1,4 @@
-// STATUS: 38.4% structure/calls/EH right; original keeps 0 in ebx and 4 in esi (constant regs) + unrotated client loop; ours caches loads, frame 4 bytes larger
+// STATUS: 38.7%
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560
 struct NetLock {
@@ -110,7 +110,7 @@ struct Hive {
 };
 
 struct Bool8 { char v; Bool8(bool b) : v(b) {} operator bool() const { return v != 0; } };
-inline Bool8 IsMode1() { return g_193e52c == 1; }
+__declspec(noinline) Bool8 IsMode1() { return g_193e52c == 1; }
 
 // FUNCTION: 0074e2c0 ?TickAndSendHive@Hive@@QAEXXZ
 void Hive::TickAndSendHive()

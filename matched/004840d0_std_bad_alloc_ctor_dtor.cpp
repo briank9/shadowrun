@@ -1,4 +1,4 @@
-// STATUS: 70.3% register allocation and early count load across append/insert branches
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 extern "C" {
@@ -16,7 +16,7 @@ template<class Char> struct String {
     Char* s;
     long* Rc() const { return (long*)((char*)s - 4); }
     String(const Char*);
-    String(const String& other) : s(other.s) { if (s) InterlockedIncrement(Rc()); }
+    String(const String& other) : s(other.s) { if (s) { long* r_ = (long*)(Rc()); InterlockedIncrement(r_); } }
     String& operator=(const String&) throw();
     ~String() {
         if (s != 0) {

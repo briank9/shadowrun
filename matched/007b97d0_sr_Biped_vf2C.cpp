@@ -1,4 +1,4 @@
-// STATUS: 28.9% Timer registers and vector scheduling diverge, landing order allocation remains out of line.
+// STATUS: 29.9%
 #include <math.h>
 
 namespace std {
@@ -351,7 +351,7 @@ void Biped::vf2C(Frame* frame) {
     if (fabsf(dt) <= g_epsilon) return;
     HandleState(cfg);
     TickState(dt);
-    if (durationA != 0.0f && (elapsedA += dt) >= durationA) durationA = 0.0f;
+    bool b_ = durationA != 0.0f && (elapsedA += dt) >= durationA; if (b_) durationA = 0.0f;
     if (durationB != 0.0f && (elapsedB += dt) >= durationB) durationB = 0.0f;
     if (meter.time < meter.duration) {
         Meter* m = &meter;

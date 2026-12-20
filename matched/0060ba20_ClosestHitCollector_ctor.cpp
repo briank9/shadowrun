@@ -1,5 +1,5 @@
-// STATUS: 35.4% ctor init order diff
-// FLAGS: /O2 /Gy
+// STATUS: 55.6%
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 
 struct hkRayHitCollector {
     virtual ~hkRayHitCollector();

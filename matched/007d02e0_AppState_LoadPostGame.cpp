@@ -1,4 +1,4 @@
-// STATUS: 85.1% only register choice differs: vcall slot 0x118 (ours edx/eax, orig eax/edx) and g_clock load (ours ecx, orig eax)
+// STATUS: 85.6%
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -51,7 +51,7 @@ extern Audio* g_audio;
 
 struct Tm { double d; };
 struct Clock { char pad[0x30]; double t; };
-inline double Now(Clock* c) { return c->t; }
+__declspec(noinline) double Now(Clock* c) { return c->t; }
 extern Clock* g_clock;
 
 struct AppState {

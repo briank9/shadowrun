@@ -1,5 +1,5 @@
-// STATUS: 32.5% structure, frame, constants and branches right; x87 commutative operand order is flipped throughout (lengthSquared loads y before x, interpolate/rotatedDir pair order), same stuck pattern as 00bd82a0
-// FLAGS: /O2 /Gy
+// STATUS: 51.2%
+// FLAGS: /O2 /Gy /GS- /arch:SSE
 // Havok hkSweptTransformUtil::approxTransformAt-style: _lerp2 of the two rotations (normalised half quaternion),
 // setRotation, interpolated center of mass minus the rotated local center (sisters 00b420c0, 00b40f60).
 typedef float hkReal;

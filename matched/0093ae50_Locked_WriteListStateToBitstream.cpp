@@ -1,5 +1,5 @@
-// STATUS: 32.0% structure/EH/calls right; orig keeps list in ebx and reuses the dead list arg slot for Empty() results, 0x55 tag and next-node spill (sharing loop1/loop2 Change* c + volatile m reproduces that, see scratch big_2348_c); FLock slot sharing differs
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// STATUS: 33.1%
+// FLAGS: /O2 /Gy /EHa /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

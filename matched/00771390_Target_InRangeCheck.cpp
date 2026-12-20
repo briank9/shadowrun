@@ -44,7 +44,7 @@ struct Target {
 // FUNCTION: 00771390
 char Target::InRangeCheck(char closeRange) {
   if (GetField0x1D0()->IsStateActive()) {
-    AimData* aim = GetAimData();
+    const AimData* aim = GetAimData();
     Vec3 position;
     position.x = aim->pos.x;
     position.y = aim->pos.y;
@@ -52,13 +52,13 @@ char Target::InRangeCheck(char closeRange) {
     position.y = (float)((double)position.y - (double)body->offsetAt0x14c);
     Vec3 dynamicPos;
     GetField0x1D0()->LookupDynamicPos(&dynamicPos);
-    float threshold = closeRange ? g_two : g_four;
-    FieldData* fd = GetField0x1D0();
+    const float threshold = closeRange ? g_two : g_four;
+    const FieldData* fd = GetField0x1D0();
     if (g_game->motion->svc->Sweep(&position, body->handle, SweepPair(fd->sweepValue, threshold))) {
-      float dx = (float)((double)position.x - (double)dynamicPos.x);
-      float dy = (float)((double)position.y - (double)dynamicPos.y);
-      float dz = (float)((double)position.z - (double)dynamicPos.z);
-      float len2 = (float)(Sq(dy) + Sq(dx) + Sq(dz));
+      const float dx = (float)((double)position.x - (double)dynamicPos.x);
+      const float dy = (float)((double)position.y - (double)dynamicPos.y);
+      const float dz = (float)((double)position.z - (double)dynamicPos.z);
+      const float len2 = (float)(Sq(dy) + Sq(dx) + Sq(dz));
       if ((double)len2 > 25.0)
         return 1;
       if (closeRange) {

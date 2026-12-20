@@ -1,4 +1,4 @@
-// STATUS: 41.0% logic/frame/EH right; original keeps nb.s in ebx across SetName calls (LTCG mod/ref of 0x4b8060), so ours caches the Interlocked imports in ebx instead
+// STATUS: 76.7%
 extern void* g_strHeap;   // 0x11e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
@@ -10,7 +10,7 @@ struct WString {
     WString(const wchar_t* p) { Assign(p); }
     long* Rc() const { return (long*)s - 1; }
     WString(const WString& o) : s(o.s) {
-        if (s != 0) InterlockedIncrement(Rc());
+        if (s != 0) { long* r_ = (long*)(Rc()); InterlockedIncrement(r_); }
     }
     ~WString() {
         if (s != 0 && InterlockedDecrement(Rc()) == 0)
@@ -20,7 +20,7 @@ struct WString {
         if (s != 0 && InterlockedDecrement(Rc()) == 0)
             Mem_FreeOrRelease(Rc(), g_strHeap);
         s = o.s;
-        if (s != 0) InterlockedIncrement(Rc());
+        if (s != 0) { long* r_ = (long*)(Rc()); InterlockedIncrement(r_); }
         return *this;
     }
 };

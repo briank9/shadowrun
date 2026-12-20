@@ -1,5 +1,5 @@
-// STATUS: 23.4% handle table lookup call diff (twin of 00b758af)
-// FLAGS: /O2 /Gy
+// STATUS: 53.5% (from twin 00b758af)
+// FLAGS: /O1 /Gy /MD
 
 struct HandleEntry {
     unsigned short m_gen;

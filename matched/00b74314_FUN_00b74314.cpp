@@ -1,5 +1,5 @@
-// STATUS: 46.6% HRESULT-style bit setter (bits 4..5 from val); original's single-exit layout not reproduced
-// FLAGS: /O2 /Gy /EHsc /c /nologo
+// STATUS: 85.5%
+// FLAGS: /O1 /Gy /MD
 struct Req74314 { int kind; unsigned val; };
 struct Obj74314 { char pad_0[0x84]; unsigned f84; };
 

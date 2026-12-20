@@ -1,5 +1,5 @@
-// STATUS: 24.0% ctor EH frame/member init scheduling differs
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// STATUS: 27.6%
+// FLAGS: /O2 /Gy /EHa /arch:SSE2 /MD
 extern void* g_allocTag;
 extern void* g_freeTag;
 void* operator new[](unsigned int size, void* tag);

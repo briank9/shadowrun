@@ -1,4 +1,5 @@
 // FUNCTION: 0x00a76050
+// FLAGS: /O2 /Gy /MD
 extern void* g_vtbl;
 struct hkArrayU16 {
     unsigned short* m_data;

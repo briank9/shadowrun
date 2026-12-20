@@ -1,6 +1,6 @@
 // FUNCTION: 0x00b53840
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHs-c-
+// STATUS: 27.1%
+// FLAGS: /O1 /Gy /MD
 typedef unsigned long DWORD;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);

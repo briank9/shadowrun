@@ -1,4 +1,4 @@
-// STATUS: 61.2% prefetch cursor spills, age math and ribbon addressing differ
+// STATUS: 61.2%
 #include <xmmintrin.h>
 #include <math.h>
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, unsigned, const void*, unsigned);
@@ -37,7 +37,7 @@ struct Particle {
     float random;
     Particle& operator=(const Particle&); // 006b3c50
 };
-struct State { int index; float inverse; bool alive; };
+struct State { int index; float inverse; char alive; };
 struct HighCapacityComponent;
 struct Ref {
     unsigned id;
@@ -67,16 +67,16 @@ struct Def {
     int kind, width, variants, unused, resource, extra;
     EmitterRef emitter;
     char p14c[0x11];
-    bool distanceScale;
+    char distanceScale;
 };
 struct HighCapacityComponent {
     V4(a); V4(b); V4(c); V4(d); V4(e); V4(f);
     virtual void g0();
     virtual void Restart(Context*);
-    virtual bool vf1A(Context*);
+    virtual char vf1A(Context*);
     virtual void g3();
     virtual void Stop();
-    virtual bool Done();
+    virtual char Done();
     char pad[0xe8];
     float data[16];
     unsigned short count;
@@ -95,7 +95,7 @@ struct HighCapacityComponent {
     short active;
     char p206[0x12];
     float frequency, spawnCount, delay, elapsed;
-    bool started, gotFirst;
+    char started, gotFirst;
     char p22a[0x16];
     Color tint;
     Vec3 start;
@@ -118,7 +118,7 @@ inline void Prefetch(char*& ahead, char* limit) {
 }
 
 // FUNCTION: 006b4740
-bool HighCapacityComponent::vf1A(Context* ctx) {
+char HighCapacityComponent::vf1A(Context* ctx) {
     if (!(flags & 1)) return false;
     Frame frame = parent->transform;
     Bounds bounds;

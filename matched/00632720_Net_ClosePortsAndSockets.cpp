@@ -1,5 +1,5 @@
-// STATUS: 20.9% Compiler uses countdown loop instead of unsigned top-tested loop
-// FLAGS: /O1 /Gy
+// STATUS: 58.2%
+// FLAGS: /O1 /Oy- /Gy
 struct Port {
     char data[0xab010];
     bool active;

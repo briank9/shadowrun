@@ -1,4 +1,5 @@
-// STATUS: PARTIAL
+// STATUS: 48.9%
+// FLAGS: /O1 /Gy /MD
 struct hkMoppEmbeddedShape {
     char pad[8];
     unsigned char* m_08;

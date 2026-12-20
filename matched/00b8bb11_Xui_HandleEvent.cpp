@@ -1,4 +1,4 @@
-// STATUS: 74.6% only E_INVALIDARG block placement differs (original keeps it after the first d.result test, ours sinks it to the end)
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /GS- /Gy
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
@@ -97,7 +97,7 @@ int XuiThing::HandleEvent(int* out1, float* outTime, int* outI, float* outF, int
         if (outI) *outI = d.i1c;
         int n = d.count;
         KeyRange* r = d.ranges;
-        if (n != 0 || r != 0) {
+        bool b_ = n != 0 || r != 0; if (b_) {
             if (d.result == 0) return 0x80070057;
             if (n == 0 || r == 0) return 0x80070057;
             for (int i = 0; i < n; i++) {

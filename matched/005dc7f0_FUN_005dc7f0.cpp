@@ -1,4 +1,5 @@
-// STATUS: 27.3% full translation from disassembly; triple loop, SSE2 pos calc, Box::Init, Item copy/intersect/replace
+// STATUS: 28.1%
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /fp:fast /MD
 struct Vec3 {
     float x, y, z;
 };

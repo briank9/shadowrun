@@ -1,4 +1,4 @@
-// STATUS: 22.7% 578B vs 590B frame 0xe4 vs 0xd4 and reg alloc
+// STATUS: 26.3%
 // FUNCTION: 00a75de0
 // FLAGS: /O2 /Gy /EHs-c-
 #include <intrin.h>
@@ -118,14 +118,14 @@ void __cdecl hk_00a75de0(A75D_Body* b1, A75D_Body* b2, void* input, A75D_Collect
             n--;
             if (col->earlyOut) break;
             const float* m = xf.m;
-            float x0 = rays->from.x, y0 = rays->from.y, z0 = rays->from.z;
+            double x0 = rays->from.x, y0 = rays->from.y, z0 = rays->from.z;
             A75D_Ray local;
             local.from.x = y0 * m[4] + x0 * m[0] + z0 * m[8] + m[12];
             local.from.y = m[13] + m[9] * z0 + m[1] * x0 + m[5] * y0;
             local.from.z = m[14] + z0 * m[10] + m[6] * y0 + m[2] * x0;
             local.from.w = 0.0f;
 
-            float x1 = rays->to.x, y1 = rays->to.y, z1 = rays->to.z;
+            double x1 = rays->to.x, y1 = rays->to.y, z1 = rays->to.z;
             local.to.x = y1 * m[4] + x1 * m[0] + z1 * m[8] + m[12];
             local.to.y = m[9] * z1 + m[1] * x1 + m[5] * y1 + m[13];
             local.to.z = m[6] * y1 + m[2] * x1 + m[10] * z1 + m[14];

@@ -1,4 +1,4 @@
-// STATUS: 90.5% baseline verified; tested 6 Release()/loop/throw() variants (<= 90.5%)
+// STATUS: 99.3%
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 extern "C" {
@@ -20,7 +20,7 @@ struct String {
     long* Count() const { return reinterpret_cast<long*>(data) - 1; }
     void AddRef() {
         if (data)
-            InterlockedIncrement(Count());
+            { long* r_ = (long*)(Count()); InterlockedIncrement(r_); }
     }
     void Release() {
         if (data && InterlockedDecrement(Count()) == 0) {

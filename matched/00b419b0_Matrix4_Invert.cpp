@@ -1,5 +1,5 @@
-// STATUS: 52.4% structure/frame/stores right; 2 cross-product fmul operand orders (r1z, r2y) and the det dot3 term order (y before x, 4 bytes longer) are x87 canonicalised; accessor/permutation variants in scratch/big_1651_g*,h*
-// FLAGS: /O2 /Gy
+// STATUS: 57.4%
+// FLAGS: /O1 /Gy /MD
 struct hkQuadReal { float x, y, z, w; };
 struct __declspec(align(16)) hkVector4 {
     hkQuadReal m_quad;

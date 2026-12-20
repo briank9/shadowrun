@@ -1,4 +1,5 @@
-// STATUS: 20.4% control flow, calls, EH states and object layouts right; frame 0x40 short (orig gives each bad_alloc temp its own slot), so stack offsets and register choice differ
+// STATUS: 21.1%
+// FLAGS: /O2 /Gy /EHsc /MD
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 namespace std {
 class exception {

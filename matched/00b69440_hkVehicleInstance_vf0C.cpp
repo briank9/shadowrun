@@ -1,5 +1,5 @@
-// STATUS: 28.3% (from twin 00ad4d00)
-// FLAGS: /O2 /Gy
+// STATUS: 28.7%
+// FLAGS: /O1 /Gy /Gz
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;
   __forceinline void setZero4() { x = y = z = w = 0.0f; }

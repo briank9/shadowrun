@@ -1,4 +1,4 @@
-// FLAGS: /O1 /Gy /hotpatch
+// FLAGS: /O1 /Oy- /Gy
 // FUNCTION: 00988c43
 char* __fastcall FUN_00988c43(char* dst, const char* src, int n) {
   char* r = dst;

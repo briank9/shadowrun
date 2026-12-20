@@ -1,5 +1,5 @@
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy
+// STATUS: 58.0%
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Havok::hk_00b59040 (00b59040)
 extern "C" double __cdecl acos(double x);
 struct Inner {

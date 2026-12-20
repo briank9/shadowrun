@@ -1,4 +1,4 @@
-// STATUS: 46.7% structure/calls/flow right; frame 8 bytes too big: out2 and float temp t do not reuse the dead name slot (/O1 scoped-local param-slot packing), so hr/ti registers (ebx/esi) swap
+// STATUS: 48.7%
 // FLAGS: /O1 /Oy- /GS- /Gy
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
@@ -181,11 +181,11 @@ int __stdcall Xui_CreateTransition(int h, const wchar_t* name, int a, int b)
         if (Keys_Eval(ti->keys->data, rect, &sx, &sy) >= 0) {
             XuiGetPropertyPair(h, &fx, &fy);
             if (sx > g_zeroF) {
-                float t = rect[0] / sx;
+                double t = rect[0] / sx;
                 rect[0] = t * fx;
             }
             if (sy > g_zeroF) {
-                float t = rect[1] / sy;
+                double t = rect[1] / sy;
                 rect[1] = t * fy;
             }
             Xui_SetBounds(h, rect);

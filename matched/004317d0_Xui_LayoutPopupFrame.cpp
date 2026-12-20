@@ -1,4 +1,4 @@
-// STATUS: 24.3% calls/args/frame (0x30, EH+GS) match; handle loads go straight to ebx where original loads eax then copies to ebx/ebp (LTCG-style load CSE across calls), shifting rows
+// STATUS: 24.4%
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -77,12 +77,12 @@ struct CPrivateMatch_Setup_Advanced : Base {
 extern const float g_183, g_m1, g_40, g_200, g_752_5, g_555, g_300, g_227_5, g_2272_5, g_156, g_196, g_236, g_276,
     g_231, g_316, g_288, g_160, g_15, g_240, g_280, g_320, g_287_5, g_425, g_115, g_600;
 
-__forceinline int CPrivateMatch_Setup_Advanced::Find(const wchar_t* n) { int h = 0; GetChild(n, &h); return h; }
-__forceinline void SetPos(int h, float x, float y) { Vec3 p(x, y, 0.0f); Xui_SetPosition(h, &p); }
-__forceinline void CPrivateMatch_Setup_Advanced::Visual(int h, const wchar_t* v) { SetVisual(h, L"Visual", &v); }
-__forceinline void CPrivateMatch_Setup_Advanced::Color(int h, unsigned c) { SetTextColor(h, L"TextColor", &c); }
-__forceinline void CPrivateMatch_Setup_Advanced::Size(int h, float v) { SetPointSize(h, L"PointSize", &v); }
-__forceinline void CPrivateMatch_Setup_Advanced::Style(int h, int v) { SetTextStyle(h, L"TextStyle", &v); }
+__declspec(noinline) int CPrivateMatch_Setup_Advanced::Find(const wchar_t* n) { int h = 0; GetChild(n, &h); return h; }
+__declspec(noinline) void SetPos(int h, float x, float y) { Vec3 p(x, y, 0.0f); Xui_SetPosition(h, &p); }
+__declspec(noinline) void CPrivateMatch_Setup_Advanced::Visual(int h, const wchar_t* v) { SetVisual(h, L"Visual", &v); }
+__declspec(noinline) void CPrivateMatch_Setup_Advanced::Color(int h, unsigned c) { SetTextColor(h, L"TextColor", &c); }
+__declspec(noinline) void CPrivateMatch_Setup_Advanced::Size(int h, float v) { SetPointSize(h, L"PointSize", &v); }
+__declspec(noinline) void CPrivateMatch_Setup_Advanced::Style(int h, int v) { SetTextStyle(h, L"TextStyle", &v); }
 
 // FUNCTION: 004317d0
 void CPrivateMatch_Setup_Advanced::LayoutPopupFrame()

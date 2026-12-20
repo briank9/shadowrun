@@ -1,5 +1,5 @@
-// STATUS: 22.1% dxerr DXTraceA; original /GS cookie is not xor'ed with ebp (VS2003-built lib, -4 bytes shift), ebx/edi swapped for strFile/strMsg
-// FLAGS: /O1 /Oy- /hotpatch /Gy
+// STATUS: 88.5%
+// FLAGS: /O1 /Gy /MD
 typedef unsigned long DWORD;
 typedef long HRESULT;
 typedef int BOOL;

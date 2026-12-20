@@ -1,5 +1,5 @@
-// STATUS: PARTIAL 22.6%
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /arch:SSE2
+// STATUS: 27.6%
+// FLAGS: /O1 /Gy /Gz
 // FUNCTION: 0x00aa0be0
 struct XmlNode {
     int a, b;

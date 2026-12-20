@@ -1,4 +1,5 @@
-// STATUS: 28.8% (only diff: original keeps 0 in ebx from the start: xor ebx,ebx / state store via ebx / cmp edi,ebx; ours uses immediates + test, shifting 8 bytes)
+// STATUS: 33.3%
+// FLAGS: /O1 /Gy /EHsc /arch:SSE2 /MD
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560
 struct NetLock {

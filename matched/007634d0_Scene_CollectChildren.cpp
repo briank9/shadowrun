@@ -1,4 +1,4 @@
-// STATUS: 22.5% Separating Child* c1 = GetChild(1) from Obj* t improved from 21.5%; frame 0x10 too big and this-in-ebx vs edi still differ.
+// STATUS: 25.0%
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -38,7 +38,7 @@ struct Obj;
 struct Child;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
-__forceinline Obj* Resolve(const unsigned& h) {
+__declspec(noinline) Obj* Resolve(const unsigned& h) {
   volatile HandleEntry* q = &g_HandleTable[h & 0xffff];
   Obj* o = q->obj; unsigned t = q->tag;
   unsigned hh = h;
@@ -61,7 +61,7 @@ struct WS {
 
 struct Vec3 { float x, y, z; Vec3(float a, float b, float c) : x(a), y(b), z(c) {} };
 extern const float g_zero;
-inline const Vec3& Zero() { static Vec3 v(g_zero, g_zero, g_zero); return v; }
+__declspec(noinline) const Vec3& Zero() { static Vec3 v(g_zero, g_zero, g_zero); return v; }
 struct __declspec(align(16)) Color {
   float r, g, b, a;
   Color(float r_, float g_, float b_, float a_) : r(r_), g(g_), b(b_), a(a_) {}
@@ -74,7 +74,7 @@ struct Maker {
   int Make(Obj* f, const WS& name, const void* a, int b, const void* c, const void* d, const void* e, const void* g,
            double x0, double x1, double x2, double x3, int f0, int f1);   // 0x901870
 };
-__forceinline int MakeW(Maker* m, Obj* f, const WS& n, int b, const void* p)
+__declspec(noinline) int MakeW(Maker* m, Obj* f, const WS& n, int b, const void* p)
 {
   return m->Make(f, n, &Zero(), b, p, p, p, p, -1.0, 0.0, -1.0, -1.0, 1, 1);
 }
@@ -137,8 +137,8 @@ struct Scene {
   Obj* FindLevelEntry(unsigned* level);       // 0x4e7010
   void CollectChildren();
   typedef std::vector<Item*, GameAlloc<Item*> > Items;
-  __forceinline void Gather(Items& items, Obj* t, int n);
-  __forceinline void Link(Items& items, Child* c1, int n);
+  __declspec(noinline) void Gather(Items& items, Obj* t, int n);
+  __declspec(noinline) void Link(Items& items, Child* c1, int n);
 };
 
 // FUNCTION: 007634d0

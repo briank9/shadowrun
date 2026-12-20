@@ -1,6 +1,6 @@
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 // FUNCTION: 0x00b01f00
-// STATUS: 22.8%
+// STATUS: 31.5%
 struct Vec4 {
     float x, y, z, w;
     float& operator[](int i) { return (&x)[i]; }
@@ -26,7 +26,7 @@ Vec4* ObjB01::Calc(Vec4* out, const unsigned char* idx, const Desc* d, int) {
         out->x = 0.0f;
         (*out)[*idx] = -d->m_30;
     } else if (type <= 6) {
-        float neg = -d->m_30;
+        double neg = -d->m_30;
         const Vec4& v = m_cols[*idx - 2];
         out->x = v.x * neg;
         out->y = v.y * neg;

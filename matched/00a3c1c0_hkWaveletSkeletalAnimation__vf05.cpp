@@ -1,4 +1,4 @@
-// FLAGS: /O2 /Gy /GS-
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 int __cdecl RoundFloat(float x);
 struct Anim {
   char pad0[0xc];

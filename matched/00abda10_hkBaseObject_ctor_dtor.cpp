@@ -1,5 +1,6 @@
 // FUNCTION: 0x00abda10
-// STATUS: PARTIAL (62.8%)
+// FLAGS: /O1 /Gy /MD
+// STATUS: 63.6%
 extern void* g_baseVtbl;
 extern void* g_derivedVtbl;
 struct Entity {

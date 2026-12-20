@@ -1,4 +1,4 @@
-// STATUS: 44.0% stack slots + statement order match; only the double x87 store of |b|^2 and |a|^2 (fstp/fld/fstp [esp+c]) is missing, which shifts everything after it; *(volatile float*)& gives it but blocks the early p0 loads
+// STATUS: 62.8%
 // FLAGS: /O2 /Gy
 // Havok-style sphere through three points (circumsphere of a triangle), radius grown by r.
 #include <math.h>
@@ -36,15 +36,15 @@ static __declspec(noinline) hkVector4& computeSphere3(hkVector4& out, const hkVe
   hkVector4 sum;
   {
     hkVector4 t; t.setCross(n, a);
-    float lb = b.lengthSquared3();
+    double lb = b.lengthSquared3();
     sum.setZero4(); sum.addMul4(lb, t);
     t.setCross(b, n);
-    float la = a.lengthSquared3();
+    double la = a.lengthSquared3();
     sum.addMul4(la, t);
   }
   {
     hkVector4 c = p0;
-    float inv = 0.5 / n.lengthSquared3();
+    double inv = 0.5 / n.lengthSquared3();
     sum.mul4(inv);
     c.add4(sum);
     out.set(c(0), c(1), c(2), c(3));

@@ -1,4 +1,5 @@
-// STATUS: 32.8% (from twin 006b5990)
+// STATUS: 39.7%
+// FLAGS: /O1 /Oy- /Gy
 namespace PixelStorm {
 struct HighCapacityRenderer;
 struct HighCapacityComponent {

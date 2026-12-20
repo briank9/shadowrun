@@ -1,4 +1,5 @@
-// STATUS: 25.0% structure/frame/dtor sites right; zero cached in ebx instead of CreateDirectoryA ptr (likely LTCG regalloc); heap temps ecx/edx vs eax/ecx
+// STATUS: 25.3%
+// FLAGS: /O2 /Gy /GS- /EHsc /arch:SSE2 /MD
 extern void* g_heap;                                  // 0x011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);

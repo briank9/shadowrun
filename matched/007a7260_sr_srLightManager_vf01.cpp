@@ -1,4 +1,4 @@
-// STATUS: 88.3% flags&0x18 gives cmp al (orig cmp eax, LTCG?), -1 store block placed at end, recs eax/ecx swap
+// STATUS: 97.0%
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
@@ -95,7 +95,7 @@ unsigned sr::srLightManager::vf01(Light* l, int a, int b, int c, int d) {
     }
   }
   int h = -1;
-  if (freeHead == 0xffffffff || skip) {
+  bool b_ = freeHead == 0xffffffff || skip; if (b_) {
     l->handle = h;
   } else {
     ScopedLock g(&lock250);

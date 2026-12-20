@@ -1,4 +1,4 @@
-// STATUS: 49.7% x87 dot product order, later stack slots and distance sorting differ
+// STATUS: 49.9%
 // FLAGS: /O2 /Gy
 #include <math.h>
 #pragma intrinsic(fabs)
@@ -124,11 +124,11 @@ static __declspec(noinline) int Geom_TriangleSweepTest(const hkVector4& point, c
     signedSquares.z = dots.z * absolute.z;
 
     hkVector4& dist = faces.dist;
-    float nx = ax0 * ax0 + ay0 * ay0 + az0 * az0;
+    double nx = ax0 * ax0 + ay0 * ay0 + az0 * az0;
     dist.x = nx ? signedSquares.x / nx : 3.40282e+38f;
-    float ny = ax1 * ax1 + ay1 * ay1 + az1 * az1;
+    double ny = ax1 * ax1 + ay1 * ay1 + az1 * az1;
     dist.y = ny ? signedSquares.y / ny : 3.40282e+38f;
-    float nz = normals[2].lengthSquared3();
+    double nz = normals[2].lengthSquared3();
     dist.z = nz ? signedSquares.z / nz : 3.40282e+38f;
 
     int index = 1;

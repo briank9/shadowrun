@@ -1,4 +1,4 @@
-// STATUS: 36.1% structure, calls and EH all right; only ebx/ebp swap (target +0x4c vs flags +0x54) and e/ev register choice differ
+// STATUS: 42.3%
 struct Key { int v; };
 struct Table {
     bool CheckEntryFlag(const Key& k);           // 0x4e9f30
@@ -38,7 +38,7 @@ struct Kind { int v; Kind(); Kind(const Kind& o); };
 struct HandleP { unsigned h; Owner* Resolve(); };          // 0x71ea70
 struct HandleG { unsigned h; Self* ResolveSelfG(); };       // 0x873050
 struct HandleO { unsigned h; ObjR* ResolveObject(); };      // 0x4ce200
-inline const Mat& MatOf(HandleO& r) { return r.ResolveObject()->mat; }
+__declspec(noinline) const Mat& MatOf(HandleO& r) { return r.ResolveObject()->mat; }
 struct Flags { void ResetStateFlags(int v); };              // 0x7fb8d0
 struct Target {
     char pad_0[4];

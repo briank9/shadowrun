@@ -1,4 +1,4 @@
-// STATUS: 40.9% hkMonitorStream + TransformInversePos operand order
+// STATUS: 64.8%
 // FUNCTION: 00ac0bc0
 // NAME: Havok::hk_00ac0bc0
 // FLAGS: /O2 /Gy /EHsc
@@ -113,7 +113,7 @@ void Owner::hk_00ac0bc0(const RayInput* in, void* collector) {
     LocalInput local;
     local.m_val = in->m_val;
     local.m_filter = 0;
-    if (in->m_flag && m_sub->m_filter) {
+    bool b_ = in->m_flag && m_sub->m_filter; if (b_) {
         local.m_filter = m_sub->m_filter + 0x10;
     } else {
         local.m_filter = 0;

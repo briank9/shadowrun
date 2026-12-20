@@ -1,5 +1,5 @@
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-// STATUS: 29.7% flipped if (obj == 0 || E == 0) + /O2 /Gy /EHsc /arch:SSE2 /MD improved 22.7% -> 29.7%; full control flow, 6 handle resolves, EH states 0-5 right
+// FLAGS: /O2 /Gy /EHsc /MD
+// STATUS: 31.5%
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;                                  // 0x11e86d8

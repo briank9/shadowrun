@@ -1,5 +1,5 @@
-// STATUS: 24.1% original tests *a first (je to the call branch) and loads b0 into cl with xor eax before sete; ours returns the bool with the wrong setcc/xor shape. Partial.
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// STATUS: 25.9%
+// FLAGS: /O1 /Gy /MD
 int __cdecl Mem636b90(const void* a, const void* b, unsigned n);
 struct X453 {
   unsigned char b0;

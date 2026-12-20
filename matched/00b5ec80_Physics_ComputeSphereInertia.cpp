@@ -1,4 +1,4 @@
-// STATUS: 29.8% layout/frame/COM-zero order right; original keeps the dead 0.0 and 1.0 stores of setZero/setIdentity (ours drops one) and puts the success path out of line (jp)
+// STATUS: 64.3%
 // FLAGS: /O2 /Gy
 typedef float hkReal;
 struct __declspec(align(16)) hkQuadReal { hkReal v[4]; };
@@ -27,7 +27,7 @@ enum hkResult { HK_SUCCESS = 0, HK_FAILURE = 1 };
 // FUNCTION: 00b5ec80
 hkResult Physics_ComputeSphereInertia(hkReal radius, hkReal sphereMass, hkMassProperties& result0)
 {
-  if (sphereMass <= 0.0f || radius <= 0.0f) return HK_FAILURE;
+  bool b_ = sphereMass <= 0.0f || radius <= 0.0f; if (b_) return HK_FAILURE;
   __declspec(align(16)) hkMassProperties* pr = &result0; hkMassProperties& result = *pr;
   hkReal k = radius * sphereMass * radius * 0.4;
   result.m_inertiaTensor.setDiagonal(k, k, k);

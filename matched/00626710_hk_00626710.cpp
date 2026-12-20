@@ -1,4 +1,4 @@
-// STATUS: PARTIAL v6 - signed cap check in ~hkArrayBase, store int n before loop
+// STATUS: 44.7%
 // FUNCTION: 0x00626710
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 
@@ -144,7 +144,7 @@ extern const double g_d_f311f8;
 extern const double g_d_f0b010;
 
 void hk_00626710_cls::update(float t, float dt) {
-    float val = (float)((g_d_f0b028 - (double)t) * g_d_f1cd60 + (double)t * g_d_f311f8);
+    double val = (float)((g_d_f0b028 - (double)t) * g_d_f1cd60 + (double)t * g_d_f311f8);
     if (val <= 0.0f && m_flag != 0) {
         FUN_00b44930(m_owner);
         m_flag = 0;
@@ -165,15 +165,15 @@ void hk_00626710_cls::update(float t, float dt) {
             arr.addUnique(h->getTargetA());
             arr.addUnique(h->getTargetB());
             arr.addUnique(h->getTargetC());
-            float w = m_weights[i];
-            float w0 = (float)((double)w * g_d_f0b010);
+            double w = m_weights[i];
+            double w0 = (float)((double)w * g_d_f0b010);
             h->setWeight((float)((double)w0 * (g_d_f0b028 - (double)dt) + (double)w * (double)dt));
             break;
         }
         case 2: {
             arr.addUnique(obj->m_target);
-            float w = m_weights[i];
-            float w0 = (float)((double)w * g_d_f0b010);
+            double w = m_weights[i];
+            double w0 = (float)((double)w * g_d_f0b010);
             obj->m_bc = (float)((double)w0 * (g_d_f0b028 - (double)dt) + (double)w * (double)dt);
             break;
         }

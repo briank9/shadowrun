@@ -1,4 +1,4 @@
-// STATUS: partial 45.8% (fix Obj::scale_984 offset, remove bogus Quat round-trip, Vec3 ops)
+// STATUS: 48.2%
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 
 struct Obj;
@@ -111,7 +111,7 @@ void Hologram::vf17() {
     if (iVar8 != 0 && iVar8->tree_8->IsAncestorOf(DAT_01279330)) local_94 = iVar8;
 
     if (local_90 != 0 && local_94 != 0) {
-      if (local_8c->scale_984 == 1.0f || !FlagIsFieldPositive()) {
+      bool b_ = local_8c->scale_984 == 1.0f || !FlagIsFieldPositive(); if (b_) {
         local_90->SetSlotFlagOrValue(0xffff, 0xffffffff);
         local_94->SetSlotFlagOrValue(0xffff, 0xffffffff);
       } else {

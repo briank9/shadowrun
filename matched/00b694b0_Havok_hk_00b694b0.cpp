@@ -1,4 +1,4 @@
-// STATUS: 22.0% (written from disassembly, Havok loop over m_1c->count)
+// STATUS: 24.1%
 // FUNCTION: 0x00b694b0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 
@@ -50,7 +50,7 @@ void Obj_00b694b0::hk_00b694b0(int a1) {
         dst60->Fn_b3c0c0(a1, &m_34->elems[i].v10);
         hkVec4* dst30 = &eb->v30;
         dst30->Fn_b3bfa0(a1, &m_34->elems[i]);
-        float s = m_34->elems[i].f20 + *(float*)(m_1c->arr88 + i * 0x28);
+        double s = m_34->elems[i].f20 + *(float*)(m_1c->arr88 + i * 0x28);
         eb->v40.x = dst60->x * s + dst30->x;
         eb->v40.y = dst60->y * s + dst30->y;
         eb->v40.z = dst60->z * s + dst30->z;

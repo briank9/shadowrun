@@ -1,6 +1,6 @@
-// STATUS: 26.8% partial
+// STATUS: 27.4%
 // FUNCTION: 0061cf10
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 struct hkArrayBase { char* m_data; int m_size; int m_capacityAndFlags; };
 extern "C" void __cdecl hkArrayBase_reserveExactly(hkArrayBase* arr, int newCap, int elemSize);
 struct hkArrayStreamWriter {

@@ -1,4 +1,5 @@
-// STATUS: 30.3% structure/calls/branches all match; one extra 4-byte frame slot: the Handle450 copy and the new-temp should share the dead slot of param t ([esp+0x28]) but cl gives them a fresh slot, so every esp offset is off by 4 (plus one ecx/eax rotation in the ea8 branch)
+// STATUS: 43.7%
+// FLAGS: /O2 /Gy /EHsc /MD
 // Biped_TryCreateProjectileChange (0x944f80): range/state checks on a target; depending on the target's class either
 // queues a BipedProjectileChange, adds the target's handle to the biped's unique list, or forwards to the net handler.
 struct Node2;

@@ -1,4 +1,4 @@
-// STATUS: 28.7% (Obj8Base non-poly + placement new + Havok flags)
+// STATUS: 33.0%
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 extern "C" __declspec(dllimport) void* __stdcall GetTlsPool(void* key);
 extern void* g_poolKey;
@@ -21,7 +21,7 @@ struct Obj8 : Obj8Base {
         f20 = k; f24 = k; f28 = k; f2c = k;
     }
 };
-inline void* operator new(unsigned int, void* p) { return p; }
+__declspec(noinline) void* operator new(unsigned int, void* p) { return p; }
 // FUNCTION: 00a8b4e0
 Obj8* Make8(int a1, int a2, int a3, int v) {
     Mgr8* mgr = (Mgr8*)GetTlsPool(g_poolKey);

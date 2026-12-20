@@ -1,4 +1,5 @@
-// STATUS: 20.9% removed volatile on c0..c4 (kept on handled/mode/ready); original keeps byte flags in memory
+// STATUS: 24.9%
+// FLAGS: /O2 /Gy /EHsc /MD
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

@@ -1,7 +1,7 @@
 // FUNCTION: 0x00acbcf0
 // NAME: hkSimpleConstraintContactMgr::Factory::vf02
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHs-c-
+// STATUS: 41.2%
+// FLAGS: /O1 /Gy /MD
 typedef unsigned long DWORD;
 typedef void* LPVOID;
 static DWORD& g_tlsSlot = *(DWORD*)0x0195b754;

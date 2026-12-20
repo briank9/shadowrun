@@ -1,4 +1,5 @@
-// STATUS: 25.7% (x87 fill; the original keeps the x87 temp in the dead arg slot and the copies differ)
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /MD
 // Thiscall: loads a[i] (x87) and stores it into all four floats of this.
 struct Vec4Fill {
     float x, y, z, w;

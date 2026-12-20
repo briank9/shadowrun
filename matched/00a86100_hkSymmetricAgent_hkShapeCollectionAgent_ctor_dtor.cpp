@@ -25,7 +25,7 @@ struct hkBody {
 struct hkAgentBase {
     virtual void vf0();
     unsigned short m_memSizeAndFlags;
-    static __forceinline void* AllocAgent(unsigned int n) {
+    static __declspec(noinline) void* AllocAgent(unsigned int n) {
         hkMemory* m = (hkMemory*)TlsGetValue(g_hkTlsIndex);
         hkAgentBase* p = (hkAgentBase*)m->allocateChunk((int)n, 0x1d);
         p->m_memSizeAndFlags = (unsigned short)n;
@@ -48,7 +48,7 @@ struct Agent80 : hkAgentBase {
     Agent80(void* a1, void* a2, hkBody* b, void* mgr); // 0xa94e80
 };
 
-inline void* operator new(unsigned int, void* p) { return p; }
+__declspec(noinline) void* operator new(unsigned int, void* p) { return p; }
 
 // FUNCTION: 00a86100
 void* __cdecl createShapeCollectionAgent(void* a1, void* a2, hkBody* a3, void* mgr) {

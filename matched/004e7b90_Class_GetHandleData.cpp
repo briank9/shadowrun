@@ -1,4 +1,4 @@
-// STATUS: 51.5% (score with tools/match/ltcg.py; LTCG + in-file operator+ keeps a/b in ebp/esi). Left: AddRef reg eax/edx, state-0 store scheduling, push &a not tail-merged before je (5-byte shift = rest)
+// STATUS: MATCH
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
@@ -8,7 +8,7 @@ struct WS {
   char* s;
   long* Rc() const { return (long*)(s - 4); }
   WS() : s(0) {}
-  WS(const WS& o) : s(o.s) { if (s) InterlockedIncrement(Rc()); }
+  WS(const WS& o) : s(o.s) { if (s) { long* r_ = (long*)(Rc()); InterlockedIncrement(r_); } }
   ~WS() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, g_heap); }
   bool IsBlank() const;   // 0x466df0
 };

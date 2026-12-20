@@ -1,7 +1,7 @@
 // FUNCTION: 0x00628b60
 // NAME: Havok::CharacterPhantomGlue::vf0E
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy
+// STATUS: 41.2%
+// FLAGS: /O1 /Gy /MD
 struct PhysMgr {
     void updatePhantomFilter(char* addr, int flag);
 };

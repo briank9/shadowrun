@@ -1,4 +1,4 @@
-// STATUS: 66.1%
+// STATUS: 69.3%
 // FUNCTION: 007fd580
 // FLAGS: /O2 /Gy /EHsc
 
@@ -7,7 +7,7 @@ extern AllocDesc g_allocDesc;
 extern void* g_heap;
 void* operator new[](unsigned int bytes, AllocDesc& d);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
-inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
+__declspec(noinline) void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 
 struct Rec {
     unsigned char f0;

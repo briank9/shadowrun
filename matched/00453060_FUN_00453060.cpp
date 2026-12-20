@@ -1,4 +1,5 @@
-// STATUS: 24.1% bool S::Same: compare path (Cmp8 + sete) right, but the flag path (cl places it at the end, ours uses cmp [mem],al instead of mov cl,[mem]; test cl,cl) differs
+// STATUS: 27.8%
+// FLAGS: /O1 /Gy /MD
 int Cmp8(const char* a, const char* b, int n);
 struct S {
     unsigned char flag;

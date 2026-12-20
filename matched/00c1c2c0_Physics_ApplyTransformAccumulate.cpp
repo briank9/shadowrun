@@ -1,4 +1,4 @@
-// STATUS: 33.7% logic identical; x87 stackifier picks fld st0/fmulp for lin.y (3 extra insns in orig) and acc-first fadd for ang add4; rest matches shifted
+// STATUS: 34.5%
 // FLAGS: /O2 /Gy
 // Havok (FPU hkVector4): apply a rotated impulse to two velocity accumulators (lin +/- m*t, ang +/- R*imp), clear w.
 struct __declspec(align(16)) hkVector4 {
@@ -32,9 +32,9 @@ struct Accum { hkVector4 m_linVel; hkVector4 m_angVel; };
 void Physics_ApplyTransformAccumulate(const Info* info, const hkVector4* imp, Accum* a, Accum* b) {
   {
     hkVector4 t; setRotatedDir(t, info->m_lin, *imp);
-    float ma = info->m_invMassA;
+    double ma = info->m_invMassA;
     a->m_linVel.addMul4(ma, t);
-    float mb = info->m_invMassB;
+    double mb = info->m_invMassB;
     b->m_linVel.subMul4(mb, t);
   }
   {

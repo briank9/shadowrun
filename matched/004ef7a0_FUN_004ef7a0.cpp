@@ -1,4 +1,5 @@
-// STATUS: 20.5% vptr store comes after the p4 store (ours); original stores vptr, zero, then arg; mem-init and body forms and temp-zero variants tried
+// STATUS: 21.6%
+// FLAGS: /O1 /Gy /MD
 struct Rec { int pad; int f; };
 struct S {
     virtual void Vf();

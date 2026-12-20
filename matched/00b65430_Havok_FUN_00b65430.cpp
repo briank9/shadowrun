@@ -1,13 +1,13 @@
-inline void* operator new(unsigned int, void* p) { return p; }
+__declspec(noinline) void* operator new(unsigned int, void* p) { return p; }
 // FUNCTION: 0x00b65430
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
-// STATUS: 23.5%
+// STATUS: 28.8%
 
 struct RefObj {
     virtual void dtor(int del);
     short m_size;
     short m_ref;
-    __forceinline void removeReference() {
+    __declspec(noinline) void removeReference() {
         if (m_size != 0 && --m_ref == 0)
             dtor(1);
     }

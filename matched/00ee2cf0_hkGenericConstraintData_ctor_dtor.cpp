@@ -1,4 +1,5 @@
 // FUNCTION: 0x00ee2cf0
+// FLAGS: /O1 /Gy /GS-
 extern void* g_vtbl;
 extern const char* g_name;
 extern void* g_ctor;

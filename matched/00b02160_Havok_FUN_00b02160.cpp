@@ -1,4 +1,4 @@
-// STATUS: PARTIAL 20.5%
+// STATUS: 20.7%
 // FLAGS: /O2 /Gy
 // FUNCTION: 00b02160
 // NAME: Havok_FUN_00b02160
@@ -51,8 +51,8 @@ void XformCtx::TransformVertex(OutData* out, const PairInfo* p) {
     out->z = m_scale[2] * sgn.z;
     out->w = m_scale[3] * sgn.w;
 
-    float dx = out->x - m_trans[0];
-    float dy = out->y - m_trans[1];
-    float dz = out->z - m_trans[2];
+    double dx = out->x - m_trans[0];
+    double dy = out->y - m_trans[1];
+    double dz = out->z - m_trans[2];
     RotateByInvBasis(&out->px, m_rot, dx, dy, dz);
 }

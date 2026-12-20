@@ -1,4 +1,5 @@
-// STATUS: 31.3% structure right (lock guard, pop free slot, EncodeWordPair, counter wrap); original does the <<32 via __allshl call
+// STATUS: 31.8%
+// FLAGS: /O2 /Gy /EHa /arch:SSE2 /MD
 //   (mov cl,0x20) on a memory-resident 64-bit local; volatile u64 folds the shift, non-volatile bitfield gets __allshl but stays in regs.
 //   Also the original loads the dead high dword of the popped slot (mov edi,[ebx+4]).
 typedef struct _RTL_CRITICAL_SECTION* LPCRITICAL_SECTION;

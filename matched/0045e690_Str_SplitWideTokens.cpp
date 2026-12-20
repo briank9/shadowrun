@@ -1,4 +1,4 @@
-// STATUS: 54.0% structure/EH/calls exact; erase() ret temp lands at ebp-0x20 (orig -0x14) and 2nd WString copy goes straight to esi (orig eax->esi, 2 bytes), rest is register naming
+// STATUS: 80.1%
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -43,7 +43,7 @@ struct WString {
     char* p;
     WString(const wchar_t* s);   // 0x467320
     WString(const WString& o) : p(o.p) {
-        if (p != 0) InterlockedIncrement((long volatile*)(p - 4));
+        if (p != 0) { long* r_ = (long*)((long volatile*)(p - 4)); InterlockedIncrement(r_); }
     }
     ~WString() {
         if (p != 0 && InterlockedDecrement((long volatile*)(p - 4)) == 0)

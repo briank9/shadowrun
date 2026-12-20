@@ -1,5 +1,5 @@
-// STATUS: 46.9% eax/ecx/edx register assignment in x87 lerp4
-// FLAGS: /O2 /Gy /EHsc /fp:precise
+// STATUS: MATCH
+// FLAGS: /O1 /Gy /MD
 struct Vec4 {
     float x, y, z, w;
 };

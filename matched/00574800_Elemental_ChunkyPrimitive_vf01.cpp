@@ -1,5 +1,5 @@
-// STATUS: 95.1%
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// STATUS: 99.6%
+// FLAGS: /O2 /Gy /EHsc /MD
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned, void*);   // 0x4665d0
 struct AllocDesc { void* heap; };

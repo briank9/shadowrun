@@ -1,5 +1,5 @@
 // FUNCTION: 0x00ac1250
-// FLAGS: /O2 /Gy /EHsc /MD
+// FLAGS: /Od /Gy
 
 extern void* g_vftable_aabb;
 

@@ -1,4 +1,5 @@
-// STATUS: 21.8% new[]/delete[] cookie match; regalloc + null check differ
+// STATUS: 62.1%
+// FLAGS: /O2 /Ob1 /Gy /EHsc /arch:SSE2 /MD
 // FUNCTION: 005913a0
 #include <cstddef>
 

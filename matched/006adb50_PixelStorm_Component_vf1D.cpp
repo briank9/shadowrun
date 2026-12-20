@@ -1,4 +1,4 @@
-// STATUS: 23.6% prologue and early-return path match; the 35-byte Ghidra chunk jumps (je/jbe) into the next function Ctx_FindMatchingEntry (0x6adb73), so the length cannot match
+// STATUS: 23.8%
 struct HandleEntry {
     unsigned obj;
     unsigned tag;
@@ -17,12 +17,12 @@ struct Component {
     float f208;
     char pad_20c[8];
     unsigned short f214;
-    bool vf1D();
+    char vf1D();
 };
 }
 
 // FUNCTION: 006adb50
-bool PixelStorm::Component::vf1D() {
+char PixelStorm::Component::vf1D() {
     volatile HandleEntry e;
     if ((flags190 & 1) != 0 && f208 < 1.0f) return false;
     int i = 0;

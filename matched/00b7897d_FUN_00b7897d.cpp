@@ -1,6 +1,6 @@
-// STATUS: 40%
+// STATUS: 42.8%
 // FUNCTION: 0x00b7897d
-// FLAGS: /O1
+// FLAGS: /O2 /Gy /MD
 
 struct Entry_00b7897d {
     int f0, f4, f8, fc;

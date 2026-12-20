@@ -1,5 +1,5 @@
-// STATUS: 34.1% structure, frame, constants, branches right; x87 operand ranking differs: lengthSquared4 loads q.y before q.x (both times), interpolate/mul4/rotatedDir operand order; same stuck pattern as sisters 00b3f820 (32.5%) and 00b40f60
-// FLAGS: /O2 /Gy
+// STATUS: 51.6%
+// FLAGS: /O2 /Gy /GS- /arch:SSE
 // Havok hkSweptTransformUtil::lerp2Ha (sister of 00b3f820/00b40f60, same _lerp2 body): _lerp2 of the two rotations (normalised half quaternion),
 // setRotation, interpolated center of mass minus the rotated local center (sisters 00b420c0, 00b40f60).
 typedef float hkReal;

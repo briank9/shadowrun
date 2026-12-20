@@ -1,5 +1,5 @@
 // FUNCTION: 00af72f0
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// FLAGS: /O2 /Gy /GS- /arch:SSE
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_tls_195b754;

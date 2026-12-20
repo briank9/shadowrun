@@ -1,4 +1,4 @@
-// STATUS: 27.3% xor eax,eax; cmp [g],al; sete al prologue and f4 reg (eax vs ecx) differ; rest matches (1-byte shift). Tried bool/int/char/bitfield/ternary/if forms, member getter, LTCG, flags - no change
+// STATUS: 28.6%
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -27,7 +27,7 @@ static __declspec(noinline) int Wrap_ClearSetValueInvoke(int h, int v) {
     return Send(h, &m);
 }
 extern char g_live;
-inline int Offline() { return g_live == 0; }
+__declspec(noinline) int Offline() { return g_live == 0; }
 extern char g_flag6404;
 extern "C" char __cdecl State_TransitionCheck(unsigned char s);
 int __stdcall XuiA(int v);

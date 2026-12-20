@@ -1,4 +1,5 @@
-// STATUS: 49.4% structure/calls right; diffs: first-loop arg load order, TLS index in ecx, outer-loop spill reload at head (+align pad), eax/edx naming in Sample args
+// STATUS: 67.4%
+// FLAGS: /O2 /Gy /EHsc /MD
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

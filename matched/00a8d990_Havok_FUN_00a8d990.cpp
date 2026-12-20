@@ -1,4 +1,4 @@
-// STATUS: 28.7% improved from 27.5% (Obj9 ctor with const float g_k9b; 3 variants tested)
+// STATUS: 33.0%
 // FUNCTION: 00a8d990
 // FLAGS: /O2 /Gy /EHsc
 extern "C" __declspec(dllimport) void* __stdcall GetTlsPool(void* key);
@@ -22,8 +22,8 @@ struct Obj9 : Obj9Base {
     }
     virtual void v0();
 };
-inline void* operator new(unsigned int, void* p) throw() { return p; }
-inline void operator delete(void*, void*) throw() {}
+__declspec(noinline) void* operator new(unsigned int, void* p) throw() { return p; }
+__declspec(noinline) void operator delete(void*, void*) throw() {}
 Obj9* Make9(int a1, int a2, int a3, int a4) {
     Mgr9* mgr = (Mgr9*)GetTlsPool(g_poolKey);
     void* p = mgr->Alloc(0x40, 0x1d);

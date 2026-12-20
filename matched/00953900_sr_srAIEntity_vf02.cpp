@@ -1,4 +1,4 @@
-// STATUS: 32.8% 3178 vs 3182 bytes. Current() returns a temporary slot here. AL in the original, with different stack slots.
+// STATUS: 33.8%
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -312,7 +312,7 @@ void srAIEntity::vf02()
     }
     Controller* c = p->controller.Get();
     if (c && (!c->v->Restricted(c) || owner->v->Enabled(owner))) {
-        float now = (float)owner->time;
+        double now = (float)owner->time;
         if (last == 0 || now - last >= 1.0) {
             int n = 0;
             if (c->Has(11) && n < 3) {

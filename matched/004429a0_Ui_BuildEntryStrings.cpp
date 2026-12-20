@@ -1,4 +1,5 @@
-// STATUS: 26.2% Register allocation, switch tail merging and jump table length differ.
+// STATUS: 26.6%
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /fp:fast /MD
 extern "C" void* __cdecl memset(void*, int, unsigned);
 extern "C" __declspec(dllimport) int __cdecl wcscpy_s(wchar_t*, unsigned, const wchar_t*);
 #pragma intrinsic(memset)

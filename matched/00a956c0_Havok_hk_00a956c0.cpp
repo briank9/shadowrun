@@ -1,5 +1,5 @@
-// STATUS: PARTIAL (26.7%)
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// STATUS: 27.4%
+// FLAGS: /O2 /Gy /GS- /EHsc /arch:SSE2 /MD
 
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);

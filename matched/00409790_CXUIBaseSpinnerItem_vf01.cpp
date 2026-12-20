@@ -1,5 +1,5 @@
-// STATUS: 72.0% partial (/O1 /Gy, inverted if with hoisted a = e->f10)
-// FLAGS: /O1 /Gy
+// STATUS: 90.0%
+// FLAGS: /O2 /Gy /MD
 struct XEvent { int f0; int type; char p0[8]; int f10; };
 int __stdcall Spinner_Forward1(XEvent* e);
 int __stdcall Spinner_Call2(int a, void* b);

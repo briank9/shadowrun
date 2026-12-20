@@ -1,6 +1,6 @@
-// STATUS: 20.1%
+// STATUS: 23.3%
 // FUNCTION: 0x00bd6cc0
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// FLAGS: /O2 /Gy /EHa /arch:SSE2 /MD
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkMemoryTlsIndex;

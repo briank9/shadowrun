@@ -42,6 +42,12 @@ def variants(s,P,cap):
             t=s
             for m in reversed(hit): t=t[:m.start()]+fmt(m[0],q)+t[m.end():]
             add(t)
+    for p,q in P:                                       # sizes: shifts, index scales, strides
+        for m in lits:
+            v=int(m[0],0 if m[0].startswith('0x') else 10)
+            if p and v*q%p==0 and v*q//p>0: add(s[:m.start()]+fmt(m[0],v*q//p)+s[m.end():])
+            if abs(q-p)<8: w=v<<(q-p) if q>p else v>>(p-q); w>0 and add(s[:m.start()]+fmt(m[0],w)+s[m.end():])
+            if v+q-p>0: add(s[:m.start()]+fmt(m[0],v+q-p)+s[m.end():])
     for d in dict.fromkeys(q-p for p,q in P):
         for m in lits:
             v=int(m[0],0 if m[0].startswith('0x') else 10)

@@ -1,4 +1,4 @@
-// STATUS: 43.5% structure identical; only register swap this=edi/e=ebp (orig ebp/edi) and movzx ecx vs eax
+// STATUS: 45.3%
 struct Checker { bool Check(); };                 // 0x5bfb10
 struct HandleRef { int h; HandleRef() : h(0) {} struct Ent* Get(unsigned id); };  // 0x48e550
 struct Type { bool IsA(unsigned t); };               // 0x488ca0
@@ -81,7 +81,7 @@ struct srAI {
   Checker* checker;        // +0x1d8
   Target* MakeTarget(Item* it, int flags);  // 0x5c0a20
   Target* Attach(Ent* e, int a, float f);   // 0x5c50f0
-  __forceinline bool Related(Item* it) { void* s = Self(); return it->Rel(s)->Lookup() == 1; }
+  __declspec(noinline) bool Related(Item* it) { void* s = Self(); return it->Rel(s)->Lookup() == 1; }
   void vf2E(Msg* m);
 };
 }

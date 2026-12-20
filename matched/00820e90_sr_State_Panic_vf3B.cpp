@@ -1,4 +1,5 @@
-// STATUS: 48.0% (was 46.4%) split delay/flag98/count test before returning score; x87 0.0 lifetime still differs
+// STATUS: 48.1%
+// FLAGS: /O2 /Gy /GS- /arch:SSE
 #define V4(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 #define V16(a) V4(a##0) V4(a##1) V4(a##2) V4(a##3)
 struct Cand {

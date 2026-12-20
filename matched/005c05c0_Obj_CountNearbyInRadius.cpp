@@ -1,4 +1,4 @@
-// STATUS: 49.5% only the first (except==0) branch differs: x/y xmm roles swapped before the tail-merged y*y+x*x (commutative role swap); rest is a 4-byte shift
+// STATUS: 49.7%
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -9,7 +9,7 @@ struct Vec3 {
 struct Sub { char pad_0[0x24]; Vec3 pos; };   // 0x30
 __forceinline float DistSq(const Vec3* a, const Vec3* b) { Vec3 d = *b - *a; return d.LengthSq(); }
 
-struct Cache { bool IsEntryTypeTwo(int k); };   // 0x4e9f90
+struct Cache { char IsEntryTypeTwo(int k); };   // 0x4e9f90
 
 struct Entity {
     virtual void v00();
@@ -22,7 +22,7 @@ struct Entity {
     char b444;          // +0x444
     char pad_445[0x46c - 0x445];
     int state;          // +0x46c
-    bool Flag442();     // 0x5ce750
+    char Flag442();     // 0x5ce750
     __forceinline Sub* GetSub() { if (Flag442() || b444) return &subA; return &subB; }
 };
 
@@ -60,11 +60,11 @@ struct Seeker {
     char pad_4[0x22c - 4];
     Entity** listBegin;   // +0x22c
     Entity** listEnd;     // +0x230
-    bool CountNearbyWithin(Entity* except, float radius, int needed);
+    char CountNearbyWithin(Entity* except, float radius, int needed);
 };
 
 // FUNCTION: 005c05c0
-bool Seeker::CountNearbyWithin(Entity* except, float radius, int needed) {
+char Seeker::CountNearbyWithin(Entity* except, float radius, int needed) {
     int count = 0;
     for (Entity** it = listBegin; it != listEnd; ++it) {
         if (count >= needed) break;

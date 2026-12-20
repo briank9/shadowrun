@@ -1,4 +1,4 @@
-// STATUS: 40.7% code identical except our build pads the first loop head with a 6-byte lea ebx,[ebx] (original has no loop alignment); rest is a shift
+// STATUS: 49.0%
 struct SLIST_HDR { unsigned long long a; };
 struct SNode;
 extern "C" __declspec(dllimport) SNode* __stdcall InterlockedPopEntrySList(SLIST_HDR* h);
@@ -25,7 +25,7 @@ extern SLIST_HDR DAT_01279660;
 
 struct Pool { char pad[0x28]; volatile bool dirty; };
 
-inline void SafeDelete(Del* o) { if (o) o->Delete(1); }
+__declspec(noinline) void SafeDelete(Del* o) { if (o) o->Delete(1); }
 
 // FUNCTION: 004d31e0
 void Pool_FlushSLists(Pool* p)

@@ -1,5 +1,5 @@
-// STATUS: 26.9% logic identical; case 0x7e8 gets `inc eax` (known-zero) vs original `xor eax,eax; inc eax` (2-byte shift), this in esi vs edi
-// FLAGS: /O1 /Oy- /Gy
+// STATUS: 28.0%
+// FLAGS: /O1 /Gy /EHsc /arch:SSE2 /MD
 int __stdcall XuiObjectFromHandle(unsigned int h, void** out);    // 0x00b7556c
 int __stdcall Resource_InvokeChainForHandle(void* obj, void* msg); // 0x00b7adf4
 int __stdcall XuiHandle_GetIntOrNeg(unsigned int h);               // 0x00b9afc4

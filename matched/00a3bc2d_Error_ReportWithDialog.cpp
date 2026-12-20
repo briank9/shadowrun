@@ -1,5 +1,5 @@
-// STATUS: 22.2% dxerr DXTraceW (VS2003 lib): body identical, only the /GS cookie lacks xor ebp (prologue order + epilogue xor ecx,ebp shift everything 4 bytes)
-// FLAGS: /O1 /Oy- /hotpatch /Gy
+// STATUS: 90.0%
+// FLAGS: /O1 /Gy /MD
 typedef unsigned long DWORD;
 typedef long HRESULT;
 typedef int BOOL;

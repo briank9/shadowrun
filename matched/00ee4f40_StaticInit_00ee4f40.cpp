@@ -1,6 +1,6 @@
-// STATUS: PARTIAL 29.2%
+// STATUS: 38.8%
 // FUNCTION: 0x00ee4f40
-// FLAGS: /O2 /Oy /Gy /GS- /EHs-c- /arch:SSE2
+// FLAGS: /O2 /Gy /GS- /arch:SSE
 
 struct Vec3 {
     float x, y, z;

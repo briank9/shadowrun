@@ -1,4 +1,5 @@
-// STATUS: 73.8% 2589 vs 2545 bytes through ret. Different spill slots, normalization order and extra vector cleanup.
+// STATUS: 73.5%
+// FLAGS: /Ox /Gy /EHsc /arch:SSE2 /MD
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680

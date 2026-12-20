@@ -1,4 +1,5 @@
-// STATUS: 28.1% (max branch reg alloc)
+// STATUS: 37.5%
+// FLAGS: /O1 /Gy /MD
 // FUNCTION: 00bdb4c0
 struct hkOffsetOnlyStreamWriter {
     int pad0[2];

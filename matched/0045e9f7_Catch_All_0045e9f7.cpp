@@ -1,5 +1,5 @@
-// STATUS: 21.1% EH catch funclet reading the parent frame; standalone approximation only
-// FLAGS: /O2 /Gy
+// STATUS: 21.4%
+// FLAGS: /O1 /Gy /MD
 struct Holder;
 void __cdecl Holder_Clear(void* p);
 void Catch_All_0045e9f7(void* begin, void* end, void* ctx);

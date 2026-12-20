@@ -1,4 +1,4 @@
-// STATUS: 68.0%
+// STATUS: 91.0%
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
 };
@@ -111,7 +111,7 @@ void Scene::UpdateItemsClamp(int a, int unused)
         hkpRigidBody* b = sys->bodies[i];
         hkMatrix3 m;
         b->motion.getInertiaLocal(m);
-        float r = Min(m.c0.x, Min(m.c1.y, m.c2.z));
+        double r = Min(m.c0.x, Min(m.c1.y, m.c2.z));
         m.setDiagonal(r);
         b->setInertiaLocal(m);
     }

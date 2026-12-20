@@ -1,4 +1,5 @@
-// STATUS: 0.0% catch(...) funclet has no own COFF symbol (lives inside Parent); not matchable as a standalone function
+// STATUS: 28.6%
+// FLAGS: /O1 /Gy /Gz
 struct Buf { int d[4]; };
 
 struct Owner {

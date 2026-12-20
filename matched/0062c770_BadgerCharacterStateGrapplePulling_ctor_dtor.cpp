@@ -1,6 +1,6 @@
-// STATUS: 20.6% 596B vs 612B EH frame and reg alloc diff
+// STATUS: 20.8%
 // FUNCTION: 0062c770
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// FLAGS: /O2 /Gy /EHsc /MD
 #include <new>
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_0195b754;

@@ -1,4 +1,5 @@
 // FUNCTION: 006ae3a0
+// FLAGS: /O1 /Oy- /Gy
 extern void* g_heap_6ae3a0;
 void __stdcall Mem_Free_6ae3a0(void* p, void* heap) throw();
 struct Elem_6ae3a0 {

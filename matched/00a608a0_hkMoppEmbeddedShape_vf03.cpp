@@ -1,5 +1,5 @@
-// STATUS: 25.7% (from twin 0060cc00)
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /arch:SSE2 /MT
+// STATUS: 26.5%
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
 // FUNCTION: 00a608a0
 #include <intrin.h>
 #pragma intrinsic(__rdtsc)

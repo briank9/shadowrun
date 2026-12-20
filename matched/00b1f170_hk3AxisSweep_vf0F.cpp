@@ -1,4 +1,4 @@
-// STATUS: 27.4% (written from disassembly, hk3AxisSweep::vf0F)
+// STATUS: 38.3%
 // FUNCTION: 0x00b1f170
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 
@@ -29,17 +29,17 @@ void hk3AxisSweep::vf0F(const hkVec4& minIn, hkVec4& outNegDelta, int a3) {
     negMin.w = -minIn.w;
     hkVec4 delta;
     vf0E(negMin, delta, a3);
-    float dx = delta.x;
-    float dy = delta.y;
-    float dz = delta.z;
-    float dw = delta.w;
+    double dx = delta.x;
+    double dy = delta.y;
+    double dz = delta.z;
+    double dw = delta.w;
     m_offset.x = m_offset.x + dx;
     m_offset.y = m_offset.y + dy;
     m_offset.z = m_offset.z + dz;
     m_offset.w = m_offset.w + dw;
-    float ix = 1.0f / m_scale.x;
-    float iy = 1.0f / m_scale.y;
-    float iz = 1.0f / m_scale.z;
+    double ix = 1.0f / m_scale.x;
+    double iy = 1.0f / m_scale.y;
+    double iz = 1.0f / m_scale.z;
     m_50.x = m_offset.x + ix;
     m_50.y = m_offset.y + iy;
     m_50.z = m_offset.z + iz;

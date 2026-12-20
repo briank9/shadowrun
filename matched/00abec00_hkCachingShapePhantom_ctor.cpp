@@ -1,5 +1,5 @@
 // FUNCTION: 0x00abec00
-// FLAGS: /O2 /Gy /EHsc /MD
+// FLAGS: /O1 /Gy /MD
 
 extern void* g_vftable_caching;
 

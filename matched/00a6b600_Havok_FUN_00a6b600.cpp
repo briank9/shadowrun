@@ -1,4 +1,4 @@
-// STATUS: 21.5% 92/93B exact RemoveRef add word -1 and jmp edx tail-call
+// STATUS: 23.7%
 // FLAGS: /O2 /Gy
 // FUNCTION: 00a6b600
 // NAME: Havok_FUN_00a6b600
@@ -9,7 +9,7 @@ struct Item {
     short f6;
 };
 
-static inline void RemoveRef(Item* it) {
+static __declspec(noinline) void RemoveRef(Item* it) {
     if (it->f4 != 0) {
         it->f6 -= 1;
         if (it->f6 == 0) {

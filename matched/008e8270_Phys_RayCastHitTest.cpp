@@ -1,4 +1,5 @@
-// STATUS: 37.3% (from twin 0087c860)
+// STATUS: 38.4%
+// FLAGS: /O1 /Gy /EHsc /arch:SSE2 /MD
 // Phys_RayCastHitTest: Havok closest-hit ray cast; returns whether the cast ran, *hit = collector has a hit.
 struct __declspec(align(16)) Vec16 { float v[4]; };
 

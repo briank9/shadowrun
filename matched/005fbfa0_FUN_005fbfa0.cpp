@@ -1,4 +1,5 @@
-// STATUS: 33.3% (from twin 008c5350)
+// STATUS: 42.9%
+// FLAGS: /O1 /Gy /MD
 int Wrap_VCall74NullGuard();
 namespace Anim {
 struct AnimStateEngine {

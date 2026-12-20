@@ -1,5 +1,5 @@
-// STATUS: 38.2% LTCG custom eax calling convention for src
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// STATUS: 43.7%
+// FLAGS: /O1 /Oy- /Gy
 struct Info {
     int __thiscall getStride();
 };

@@ -1,5 +1,5 @@
-// STATUS: 55.0% Havok LTCG arg-promotion diff (b in ebx vs stack, 218B vs 220B)
-// FLAGS: /O2 /Gy
+// STATUS: 95.9%
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 
 struct hkClassMember;
 struct hkClass {

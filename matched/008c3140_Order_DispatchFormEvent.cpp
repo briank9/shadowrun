@@ -1,4 +1,5 @@
-// STATUS: 22.1% structure/calls match (new OrderFormsrEvent(team, ent->GetKind(), 3,0,0,0,0, cb), s9c blocks); regalloc differs: original keeps code in ebp and homes y in the code arg slot, ours code=edi, y=ebp
+// STATUS: 22.3%
+// FLAGS: /O2 /Gy /EHa /arch:SSE2 /MD
 struct Pair {
   int a, b;
   bool operator!=(const Pair& o) const;            // 0x4afad0

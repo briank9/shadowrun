@@ -1,4 +1,4 @@
-// STATUS: 47.8% 642 vs 634 bytes. Font cache and scaled glyph bounds, stack slots and register selection differ during big-endian reads and fixed-point scaling.
+// STATUS: 48.6%
 // FLAGS: /O1 /Oy- /Gy
 #include <string.h>
 #include <math.h>
@@ -58,7 +58,7 @@ static __declspec(noinline) int __stdcall ReadCachedEntry(Font* font, unsigned c
         memcpy(font->data, p, bytes);
         font->code = p ? (Word)code : 0;
         font->glyph = p ? glyph : 0;
-        if (font->code && bytes) {
+        bool b_ = font->code && bytes; if (b_) {
             const Byte* data = font->data;
             short left = Read(data + 2);
             short bottom = Read(data + 4);

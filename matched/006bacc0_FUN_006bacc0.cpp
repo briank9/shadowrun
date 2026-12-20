@@ -1,5 +1,5 @@
-// STATUS: 45.8% if/else if in-place clamp (up from 20.3%)
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /fp:fast /MD
 extern const float g_one_f0b038;
 struct ClampObj {
   char pad[0xcc];

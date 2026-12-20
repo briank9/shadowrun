@@ -1,5 +1,5 @@
-// STATUS: PARTIAL (30.6%)
-// FLAGS: /O1 /Gy
+// STATUS: 38.9%
+// FLAGS: /O2 /Gy /MD
 // FUNCTION: 00bb7250
 struct Owner { char pad_0[0xa4]; int head; };
 struct FreeNode { volatile int link0; volatile int link1; void PushFreeNode(int owner); };

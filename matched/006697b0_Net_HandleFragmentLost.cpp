@@ -1,4 +1,5 @@
-// STATUS: 99.2% only the reload order of the spilled i/this after the fragment log call differs (ebx/edi)
+// STATUS: MATCH
+// FLAGS: /Ox /Gy /EHsc /arch:SSE2 /MD
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

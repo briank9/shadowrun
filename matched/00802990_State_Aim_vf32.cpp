@@ -223,7 +223,7 @@ bool State_Aim::vf32() {
           Target* tg = q->GetSelectActiveBuffer();
           if (tg->field_c < 64.0f) {
             Angle* an = q->GetTargetArg(&d)->Compute();
-            float fv = an->field_4;
+            double fv = an->field_4;
             if (fv > 0.7853982 && 1.5707964 >= fv) {
               y->SetParamsAndEnable(0x26, 0, 1, 1.0f, 1.0f);
               return true;

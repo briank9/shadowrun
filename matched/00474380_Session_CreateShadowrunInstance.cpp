@@ -1,4 +1,4 @@
-// STATUS: 59.5% structure exact; eax/ecx/edx temp rotation one step off from the GetSaveDir arg to the Create vcall (same as sister 00473750)
+// STATUS: MATCH
 extern void* g_heap;                                  // 0x011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
@@ -6,12 +6,12 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 struct WS { char* s;
   long* Rc() const { return (long*)(s - 4); }
   WS() : s(0) {}
-  WS(const WS& o) : s(o.s) { if (s) InterlockedIncrement(Rc()); }
+  WS(const WS& o) : s(o.s) { if (s) { long* r_ = (long*)(Rc()); InterlockedIncrement(r_); } }
   ~WS() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, g_heap); }
   WS& operator=(const WS& o) {
     if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, g_heap);
     s = o.s;
-    if (s) InterlockedIncrement(Rc());
+    if (s) { long* r_ = (long*)(Rc()); InterlockedIncrement(r_); }
     return *this;
   }
   void StripDirectoryPrefix();                        // 0x469300

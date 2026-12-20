@@ -1,4 +1,5 @@
-// STATUS: 29.1% (from twin 005455d0)
+// STATUS: 29.6%
+// FLAGS: /O2 /Gy /EHa /arch:SSE2 /MD
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

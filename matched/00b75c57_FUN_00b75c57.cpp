@@ -1,4 +1,5 @@
-// STATUS: 46.2% Str16_Compare is called with ecx=param_1 and eax=DAT (register ABI, no stack args); ours pushes its second argument; stand-in static helper body is a guess
+// STATUS: 96.1%
+// FLAGS: /O1 /Gy /Gz
 // FUNCTION: 00b75c57
 static int __declspec(noinline) Str16_Compare(int a, int b) {
     return a - b;

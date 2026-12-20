@@ -1,4 +1,4 @@
-// STATUS: 29.7% two movaps before distance comparisons missing, SSE scheduling differences
+// STATUS: 32.0%
 #include <math.h>
 
 struct Vec3 {
@@ -20,7 +20,7 @@ struct Vec3 {
     }
     bool IsZero() const { return x == 0.0f && y == 0.0f && z == 0.0f; }
     float Length() const {
-        float square = x * x + y * y + z * z;
+        double square = x * x + y * y + z * z;
         return sqrtf(square);
     }
 };
@@ -51,7 +51,7 @@ void Seeker::vf0E(float* out, int context, float* age, Vec3* position,
     Vec3 vel = *velocity;
     if (*age > delay && !target->IsZero()) {
         Vec3 dir(target->x - pos.x, target->y - pos.y, target->z - pos.z);
-        float distance = dir.Length();
+        double distance = dir.Length();
         if (distance < radius) {
             *age = 1.0f;
             return;
@@ -59,14 +59,14 @@ void Seeker::vf0E(float* out, int context, float* age, Vec3* position,
         if (distance > 0.1)
             dir *= (float)(1.0 / distance);
         if (turn > 0.0f) {
-            float speed = sqrtf(vel.x * vel.x + vel.y * vel.y + vel.z * vel.z);
+            double speed = sqrtf(vel.x * vel.x + vel.y * vel.y + vel.z * vel.z);
             if (speed > 0.1) {
-                float invSpeed = 1.0 / speed;
+                double invSpeed = 1.0 / speed;
                 vel *= invSpeed;
                 vel.x += dir.x * turn;
                 vel.y += dir.y * turn;
                 vel.z += dir.z * turn;
-                float inv = 1.0 / sqrtf(vel.x * vel.x + vel.y * vel.y + vel.z * vel.z);
+                double inv = 1.0 / sqrtf(vel.x * vel.x + vel.y * vel.y + vel.z * vel.z);
                 vel *= inv;
                 vel *= speed;
             }

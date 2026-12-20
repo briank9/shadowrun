@@ -1,4 +1,5 @@
 // FUNCTION: 0x0062c410
+// FLAGS: /O2 /Gy /EHa /arch:SSE2 /MD
 
 struct hkRef {
     virtual ~hkRef();

@@ -1,4 +1,5 @@
-// STATUS: 26.3% (from twin 0042a110)
+// STATUS: 38.2%
+// FLAGS: /O1 /Gy /MD
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

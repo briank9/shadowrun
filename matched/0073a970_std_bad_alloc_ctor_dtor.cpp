@@ -1,4 +1,4 @@
-// STATUS: 62.3% (2-byte shift) all but one spot match: ours stores user via `lea ecx,[esi+0xc]; mov [ecx],eax` after the 5*idx lea, orig `mov [esi+0xc],eax` first, then g_game load, then lea ecx
+// STATUS: 65.2%
 // sr live session start (mislabelled std::bad_alloc::ctor_dtor): unless the game is in state 7 with the block flag,
 // logs the user, copies the user's id/cache data, creates the game search object (new, 0x3f0 bytes) and the stamp.
 namespace std {
@@ -50,7 +50,7 @@ struct Game { char pad[0x38]; Player players[4]; };
 extern Game* g_game;             // 0x1279fd8
 
 struct CacheEntry { char pad[0xc]; char b0c; char pad_d[3]; int f10; char pad_14[0xc4 - 0x14]; int fc4;
-  char B() const { return b0c; } int F10() const { return f10; } int Fc4() const { return fc4; } };
+  bool B() const { return b0c; } int F10() const { return f10; } int Fc4() const { return fc4; } };
 struct Cache { CacheEntry* GetOrCreate(const unsigned* idx); };   // 0x737990
 extern Cache g_cache;            // 0x1953dcc
 

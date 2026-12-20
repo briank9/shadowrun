@@ -1,4 +1,5 @@
-// STATUS: 29.4% AI position collection with 11 EH states. Constructor inlining, iterator storage and register allocation differ (3155 vs 3050).
+// STATUS: 30.0%
+// FLAGS: /O2 /Ob1 /Gy /EHsc /arch:SSE2 /MD
 #include <float.h>
 #include <math.h>
 

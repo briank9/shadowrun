@@ -1,4 +1,4 @@
-// STATUS: 35.6% x87 scheduling only: cross c0/c1 load n.z into a reg instead of fmul [mem] (+6 bytes), dot/len3 order follows; all control flow/ints match
+// STATUS: 35.7%
 // FLAGS: /O2 /Gy
 #include <math.h>
 
@@ -74,7 +74,7 @@ Face* Hull::WalkNeighbors(Face* start) {
       float tol = len2 * -1e-10;
       if (x * ax < tol) {
         Face* nb = e->twin->face;
-        if (!(start->area > 0.0f) || !(nb->area < start->area * 0.9)) {
+        bool b_ = !(start->area > 0.0f) || !(nb->area < start->area * 0.9); if (b_) {
           prev = f->e[i].twin;
           f = nb;
           done = (nb->flag == 3);

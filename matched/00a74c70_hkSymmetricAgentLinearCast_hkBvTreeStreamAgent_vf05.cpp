@@ -1,4 +1,4 @@
-// STATUS: 25.6%
+// STATUS: 44.7%
 // FLAGS: /O2 /Gy /EHsc /GS
 __declspec(align(16)) struct hkVector4 {
     float x, y, z, w;
@@ -75,7 +75,7 @@ struct hkSymmetricAgent : public Base {
 
 // FUNCTION: 00a74c70
 void hkSymmetricAgent::vf05(const void* a, const void* b, const void* in, hkProcessCollisionOutput* out) {
-    float oldDist = out->m_output.m_distance;
+    double oldDist = out->m_output.m_distance;
     hkContactPoint* p = out->m_next;
     Base::vf05(b, a, in, out);
     while (p < out->m_next) {

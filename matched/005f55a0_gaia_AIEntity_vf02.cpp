@@ -1,4 +1,4 @@
-// STATUS: 42.6% logic complete; original hoists the static's y load above the guard merge (movaps xmm4 copy, LTCG-style inline of 005f4cc0), shifting bytes
+// STATUS: 47.0%
 #include <math.h>
 #pragma intrinsic(sqrt)
 struct Vec3 {
@@ -72,14 +72,14 @@ struct AIEntity {
   int f_1c4;
   double t_1c8;
   void ClampLengthStore(const Vec3& p) {
-    float y = p.y;
-    float x = p.x;
-    float z = p.z;
-    float y0 = 0.0f;
-    float l2 = (float)((double)x * x + (double)y0 * y0 + (double)z * z);
-    float len = (float)sqrt((double)l2);
+    double y = p.y;
+    double x = p.x;
+    double z = p.z;
+    double y0 = 0.0f;
+    double l2 = (float)((double)x * x + (double)y0 * y0 + (double)z * z);
+    double len = (float)sqrt((double)l2);
     if (len > 1.0f) {
-      float inv = (float)(1.0 / len);
+      double inv = (float)(1.0 / len);
       x = (float)((double)inv * x);
       z = (float)((double)inv * z);
     }

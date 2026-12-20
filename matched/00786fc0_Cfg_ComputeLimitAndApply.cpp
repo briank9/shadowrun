@@ -1,4 +1,4 @@
-// STATUS: 72.2% byte-cap branch: original keeps cap in al (movzx twice) so the min tails are not merged; idx lea edx vs eax
+// STATUS: 75.0%
 void __cdecl Net_LockEnter();             // 0x631550
 void __cdecl Network_CheckLockHoldTime(); // 0x631560
 
@@ -8,7 +8,7 @@ struct LockGuard {
     ~LockGuard() { Network_CheckLockHoldTime(); }
 };
 
-inline unsigned Min(unsigned a, unsigned b) { return a < b ? a : b; }
+__declspec(noinline) unsigned Min(unsigned a, unsigned b) { return a < b ? a : b; }
 struct Key { int a, b; };
 struct Entry { char pad_0[0x44]; unsigned limit; };
 struct Table {

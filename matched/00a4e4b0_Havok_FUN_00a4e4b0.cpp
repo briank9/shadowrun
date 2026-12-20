@@ -1,5 +1,6 @@
 // FUNCTION: 0x00a4e4b0
-// STATUS: PARTIAL 23.3%
+// FLAGS: /O1 /Gy /MD
+// STATUS: 24.2%
 struct PoolMem { void* Alloc(int size, int align); void Free(void* p, int size, int align); };
 struct Hdr { int size; int cap; int ref; };
 extern "C" __declspec(dllimport) PoolMem* __stdcall TlsGetValue(unsigned long);

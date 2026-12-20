@@ -1,4 +1,4 @@
-// STATUS: 81.4% structure/EH/frame right; original calls the ErrorLog dtor (0x485b70) out of line on the success path (inline on the failure path; probably LTCG inlining), plus one cmp operand form in the find loop and one SIB base/index order
+// STATUS: 85.9%
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
@@ -128,7 +128,7 @@ __forceinline void Process(Recorder* r, ResId* id, void* a2, int a3, void* a4, v
   key.b = 0;
   ErrorLog log;
   Res* res = Resource_LoadAndPublish(id, &log);
-  if (res == 0 || log.count > 0) return;
+  bool b_ = res == 0 || log.count > 0; if (b_) return;
   key.a = res->ka;
   key.b = res->kb;
   Looked* lk = res->tbl.Table_LookupByHandle();

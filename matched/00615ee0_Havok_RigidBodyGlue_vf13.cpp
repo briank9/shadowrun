@@ -1,6 +1,6 @@
-// STATUS: 21.2% (new file from disassembly) RigidBodyGlue sync
+// STATUS: 29.1%
 // FUNCTION: 00615ee0
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
 __declspec(align(16)) struct Vec4 {
     float x, y, z, w;
 };

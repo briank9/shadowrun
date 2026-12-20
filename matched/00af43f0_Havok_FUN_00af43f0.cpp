@@ -1,5 +1,5 @@
-// STATUS: PARTIAL 66.3%
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// STATUS: 69.8%
+// FLAGS: /O1 /Gy /MD
 // FUNCTION: 0x00af43f0
 struct Shape { char pad[0xc]; int type; };
 struct Body { Shape* shape; };

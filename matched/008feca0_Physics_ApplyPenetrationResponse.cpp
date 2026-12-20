@@ -1,4 +1,5 @@
-// STATUS: 30.1% removed redundant Color base copy -> exact sub esp, 0xe8 frame (3064/3040B)
+// STATUS: 37.5%
+// FLAGS: /O2 /Gy /EHa /arch:SSE2 /MD
 // HUD marker projection, screen-edge arrow, labels and flashing icon tint.
 #include <math.h>
 #pragma intrinsic(fabs)

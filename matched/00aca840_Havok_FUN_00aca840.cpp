@@ -1,5 +1,5 @@
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// STATUS: 24.6%
+// FLAGS: /O1 /Gy /MD
 struct Obj {
     char pad[0x1d4];
     unsigned short count;

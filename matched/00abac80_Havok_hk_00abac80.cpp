@@ -1,4 +1,5 @@
 // FUNCTION: 0x00abac80
+// FLAGS: /O1 /Gy /MD
 struct Obj {
     short m_0;
     char pad2[0x8e];

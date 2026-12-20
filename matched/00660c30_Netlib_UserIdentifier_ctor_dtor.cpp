@@ -1,7 +1,7 @@
-// STATUS: 50.5% slot loop now unrotated via hkBool done-flag do-loop (matches); left: eax/ecx/edx rotation in the tail (g_cfg load in ecx, +1 byte)
+// STATUS: 51.7%
 struct hkBool { char m_bool; hkBool(bool b) { m_bool = (char)b; } operator bool() const { return m_bool != 0; } };
 struct UserId { unsigned a; unsigned b; };
-inline bool operator!=(const UserId& x, const UserId& y) { return x.a != y.a || x.b != y.b; }
+__declspec(noinline) bool operator!=(const UserId& x, const UserId& y) { return x.a != y.a || x.b != y.b; }
 
 extern "C" unsigned __stdcall XUserGetSigninState(unsigned idx);         // 0xbbb35c
 extern "C" unsigned __stdcall XUserGetXUID(unsigned idx, UserId* xuid);  // 0xbbb33e

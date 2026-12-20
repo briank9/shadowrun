@@ -1,7 +1,7 @@
-// STATUS: 36.4%
+// STATUS: 42.6%
 // FUNCTION: 00bc8a80
 // COMPILER: 1400
-// FLAGS: /O2 /Gy /arch:SSE2
+// FLAGS: /O1 /Gy /EHsc /arch:SSE2 /MD
 
 extern void __cdecl SetVal(float v);
 

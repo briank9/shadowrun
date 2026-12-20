@@ -1,5 +1,5 @@
-// STATUS: 21.2% (from twin 00bb65fa)
-// FLAGS: /O1 /Gy /EHsc
+// STATUS: 23.1%
+// FLAGS: /O2 /Gy /MD
 void* __stdcall Alloc_427700(unsigned n);
 void __stdcall Init_bb65a4(int a, void* p);
 // FUNCTION: 00bb2ee7

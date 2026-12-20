@@ -1,5 +1,5 @@
-// STATUS: 26.2% helper call takes args in eax/edi/esi (register ABI) and the out pointer lives in ebx; not reproduced
-// FLAGS: /O1 /Gy
+// STATUS: 28.1%
+// FLAGS: /O1 /Gy /Gz
 
 int __stdcall Mem_AllocWithFloatConst(int size);
 void __stdcall SafeFree_Object2(int p);

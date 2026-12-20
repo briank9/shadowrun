@@ -1,5 +1,5 @@
 // FUNCTION: 0x00626070
-// STATUS: 20.9% (RagDoll dtor partial)
+// STATUS: 30.6%
 // FLAGS: /O2 /Gy /EHsc
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -21,7 +21,7 @@ struct hkRefObj {
     virtual void dtor(int flags);
     unsigned short m_size;
     signed short m_ref;
-    inline void removeReference() {
+    __declspec(noinline) void removeReference() {
         if (m_size != 0 && --m_ref == 0) {
             dtor(1);
         }

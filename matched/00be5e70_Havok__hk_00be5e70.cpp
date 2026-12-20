@@ -1,6 +1,6 @@
-// FLAGS: /O2 /Gy /EHsc
+// FLAGS: /O2 /Gy /GS- /arch:SSE
 // FUNCTION: 0x00be5e70
-// STATUS: PARTIAL (21.0%)
+// STATUS: 23.1%
 struct Src {
     char pad[0x50];
     int a;

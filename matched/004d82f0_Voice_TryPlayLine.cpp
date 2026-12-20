@@ -1,4 +1,5 @@
-// STATUS: 22.7% structure/calls/branches/EH states/log statics right; register allocation differs (orig this=ebp,b=ebx,rep memory-only; frame 8 bytes bigger). ltcg.py (noinline Enabled/Name copies, see matched/scratch/big_2514_yA.cpp) reproduces the idx clamp store/reload exactly but scores 15.4%
+// STATUS: 23.0%
+// FLAGS: /O2 /Gy /EHsc /MD
 struct LogObj {
   char pad_0[9];
   char f9;

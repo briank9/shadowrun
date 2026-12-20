@@ -1,4 +1,5 @@
-// STATUS: 25.4% (from twin 007a11e0)
+// STATUS: 29.1%
+// FLAGS: /O2 /Gy /EHa /arch:SSE2 /MD
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
 

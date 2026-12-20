@@ -1,4 +1,4 @@
-// STATUS: 96.8% (3059/3059B) align(8) HandleEntry + local n,c; minor eax/ecx swap in PackJobTag loops
+// STATUS: 96.9%
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
@@ -30,7 +30,7 @@ template<class C> struct Text {
     long* Count() const { return reinterpret_cast<long*>(data) - 1; }
     Text(const C*);
     Text(const Text& other) : data(other.data) {
-        if (data) InterlockedIncrement(Count());
+        if (data) { long* r_ = (long*)(Count()); InterlockedIncrement(r_); }
     }
     void Release() {
         if (data && InterlockedDecrement(Count()) == 0) Free(Count());
@@ -39,7 +39,7 @@ template<class C> struct Text {
     Text& operator=(const Text& other) {
         Release();
         data = other.data;
-        if (data) InterlockedIncrement(Count());
+        if (data) { long* r_ = (long*)(Count()); InterlockedIncrement(r_); }
         return *this;
     }
     Text Token(int i, const C* sep) const;           // 0x469ab0

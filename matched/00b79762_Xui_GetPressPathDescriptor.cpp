@@ -1,5 +1,5 @@
-// STATUS: 98.8% `push 3`/`xor eax,eax` swapped before the second rep stosd
-// FLAGS: /O1 /Gy
+// STATUS: MATCH
+// FLAGS: /O1 /Gy /Gz
 typedef unsigned long DWORD;
 typedef const wchar_t* LPCWSTR;
 

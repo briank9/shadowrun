@@ -1,5 +1,5 @@
-// STATUS: 21.9% structure exact (free loop, vector clear, handle Resolve, CacheIter walk, new Item, push_back); original keeps 0 in ebx across the loop (this in ebp), ours uses test/imm, shifting all registers and the frame by 4
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// STATUS: 28.2%
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

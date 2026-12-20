@@ -1,5 +1,5 @@
-// STATUS: 34.1% critical section switch dispatch diff
-// FLAGS: /O2 /Gy
+// STATUS: 48.2%
+// FLAGS: /O1 /Gy /MD
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

@@ -1,5 +1,5 @@
-// STATUS: 29.9% structure/blocks/EH states identical; register allocation differs (orig: sz in ebx, 0 in ebp, cs ptr spilled, iterator in arg slot; ours: cs in ebp, sz spilled)
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// STATUS: 30.3%
+// FLAGS: /O2 /Gy /EHa /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

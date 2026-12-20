@@ -1,5 +1,5 @@
 // FUNCTION: 0x00989382
-// FLAGS: /O2 /Gy /EHsc /MD
+// FLAGS: /O1 /Gy /MD
 
 typedef void (__cdecl *FnAtExit)(void (__cdecl *)());
 typedef void (__cdecl *FnFail)(int);

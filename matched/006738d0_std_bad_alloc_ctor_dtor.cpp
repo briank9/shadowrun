@@ -1,5 +1,5 @@
-// STATUS: 57.2% the monitor loop: VS2005 strength-reduces the element pointer to +0xc (original keeps base 0, best in edi); rest matches
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// STATUS: 75.9%
+// FLAGS: /O2 /Gy /EHsc /MD
 // Window_FitToMonitor (0x6738d0, mislabelled std::bad_alloc::ctor_dtor): lazily enumerates the monitors, restores /
 // shows the window as asked, then moves it fully onto the monitor it overlaps most.
 #define _SECURE_SCL 0

@@ -1,6 +1,6 @@
 // FUNCTION: 0x00ab9210
-// STATUS: PARTIAL
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
+// STATUS: 30.6%
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /fp:fast
 
 struct Vec4 {
     float x, y, z, w;

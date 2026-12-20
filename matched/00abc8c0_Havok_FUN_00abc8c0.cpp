@@ -1,6 +1,6 @@
 // FUNCTION: 0x00abc8c0
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHs-c-
+// STATUS: 32.3%
+// FLAGS: /O1 /Gy /MD
 typedef unsigned short WORD;
 
 struct hkReferencedObject {

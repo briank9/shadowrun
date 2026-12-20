@@ -1,4 +1,4 @@
-// STATUS: 76.4%
+// STATUS: 81.8%
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;
@@ -17,7 +17,7 @@ struct Quad { float x, y, z, w; };
 struct WString {
     wchar_t* text;
     long* Count() const { return (long*)text - 1; }
-    WString(const WString& o) : text(o.text) { if (text) InterlockedIncrement(Count()); }
+    WString(const WString& o) : text(o.text) { if (text) { long* r_ = (long*)(Count()); InterlockedIncrement(r_); } }
     ~WString() {
         if (text && !InterlockedDecrement(Count()))
             Mem_FreeOrRelease(Count(), g_heap);

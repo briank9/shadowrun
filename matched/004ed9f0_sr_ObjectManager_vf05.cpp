@@ -1,5 +1,5 @@
-// STATUS: 55.7% structure right; stack-slot packing and loop register choice still differ from the original
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// STATUS: 67.3%
+// FLAGS: /O2 /Gy /EHsc /MD
 #define _SECURE_SCL 0
 #include <list>
 #include <new>
