@@ -1,4 +1,4 @@
-// STATUS: 44.4% partial (compiler cannot reach the original shape yet)
+// FLAGS: /O1 /Gy
 // FUNCTION: 00b89e90
 struct S {
     char pad_0[0xc8];
@@ -7,5 +7,5 @@ struct S {
 };
 int S::FUN_00b89e90()
 {
-    return (f_c8 & 2) >= 2;
+    return (f_c8 & 2) == 2;
 }
