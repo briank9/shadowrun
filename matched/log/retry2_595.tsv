@@ -1,0 +1,3 @@
+00a5b050	hkSimpleMeshShape::vf06	PARTIAL	31.5%	3v; Havok /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT with aligned hkVector4
+00a45810	Havok::hk_00a45810	PARTIAL	29.3%	3v; improved main 16.7% -> 29.3% using do-while and direct ternary under Havok flags
+0061dc50	Havok::RagDoll::ctor_dtor	PARTIAL	9.9%	3v; SEH + /GS + /arch:SSE2 ctor with base Obj_SetField8 and Rand_NextWord % 3
