@@ -1,4 +1,4 @@
-// STATUS: 53.8% Same length. Session-state constant cached, different register choices, HasLevel stays out of line.
+// STATUS: MATCH
 void __cdecl Network_EnterLock();                     // 0x631550
 void __cdecl Network_CheckLockHoldTime();             // 0x631560
 struct LockGuard {
@@ -16,16 +16,19 @@ struct Moniker {
 struct Player { char pad0[8]; Moniker moniker; };
 extern Player* g_players[4];                          // 0x153cdc0
 
-namespace Netlib { struct User { virtual ~User(); }; }
+namespace Netlib { class User { public: virtual ~User(); }; }
 namespace PCNetwork {
-struct PartyUser : Netlib::User {
+class PartyUser : public Netlib::User {
+public:
     char pad4[0x58 - 4];
     Moniker moniker;
 };
-struct GameUser : Netlib::User {
+class GameUser : public Netlib::User {
+public:
     char pad4[0xa8 - 4];
     char clientId[0x18c - 0xa8];
     int team;
+    int GetTeam() const { return team; }
 };
 }
 struct UserNode {
@@ -51,26 +54,27 @@ struct SessionInfo {
     char pad90[8];
     int sequence;
 };
-struct Session;
-struct SessionVtable {
-    void* pad0[5];
-    void (__thiscall* Notify)(Session*, const int&);
-    void* pad18;
-    int (__thiscall* Limit)(Session*);
-};
 struct Session {
-    SessionVtable* vptr;
-    int Limit() { return vptr->Limit(this); }
-    void Notify(const int& code) { vptr->Notify(this, code); }
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void Notify(const int&);
+    virtual void v6();
+    virtual int Limit();
+
     char pad4[0x68 - 4];
     int state;
-    char pad6c[0xe04 - 0x6c];
+    char pad6c[0x6cc - 0x6c];
+    bool flag6cc;
+    char pad6cd[0x6d6 - 0x6cd];
+    bool flag6d6;
+    char pad6d7[0xe04 - 0x6d7];
     bool pending;
 
     unsigned Count();                                // 0x641520
     UserList* GetUsers();                            // 0x63d950
     Netlib::User* GetUser(const Moniker&);            // 0x63d940
-    bool Check();                                    // 0x40f8e0
+    __declspec(noinline) bool Check() {             // 0x40f8e0
+        return !((bool)(flag6cc || flag6d6 ? 1 : 0));
+    }
     SessionInfo* Info();                             // 0x680cd0
     void Update(int, float);                         // 0x68b0a0
     bool HasUser(const Moniker&);                     // 0x63d930
@@ -80,6 +84,8 @@ struct Session {
 };
 extern Session g_party;                              // 0x1940160
 extern Session g_game;                               // 0x193e520
+inline Session* GetParty() { return &g_party; }
+inline Session* GetGame() { return &g_game; }
 extern int g_team;                                    // 0x11b63f4
 extern bool g_online;                                 // 0x11b63dd
 extern bool g_warning;                                // 0x1941768
@@ -109,7 +115,10 @@ void __cdecl Shell_TransitionTo(unsigned, int, int);  // 0x42a920
 struct Level { int value; Level(int); };              // 0x4e8df0
 struct Levels {
     int Count(int);                                   // 0x75b0b0
-    bool HasLevel(int v) { Level level(v); return CountFor(level) > 0; }
+    __forceinline bool HasLevel(int v) {
+        Level level(v);
+        return CountFor(level) > 0;
+    }
     int CountFor(const Level&);                       // 0x75b130
 };
 extern Levels* g_levels;                              // 0x127905c
@@ -143,7 +152,7 @@ struct CPublicLobby : CSRBaseLobby {
             PCNetwork::GameUser* u = dynamic_cast<PCNetwork::GameUser*>(g_game.GetUser(p->moniker));
             if (!u) return;
             n = n->next;
-            if (u->team != g_team) different = true;
+            if (u->GetTeam() != g_team) different = true;
         }
         checked = true;
         if (different) {
@@ -166,7 +175,7 @@ void CPublicLobby::vf12()
     if (!checked) CheckUsers();
     Range* range = g_app->GetRange();
     if (g_game.state != 7) return;
-    int required = range->Select(g_game.Limit());
+    int required = range->Select(GetGame()->Limit());
     int freeSlots = slots.CountFree(1) + slots.CountFree(0);
     if (freeSlots < required && !g_online && !g_game.Check()) {
         Screen* active = g_shell->screen;
@@ -186,7 +195,7 @@ void CPublicLobby::vf12()
     }
     Levels* levels = g_levels;
     if (!levels || !g_online || player >= 4) return;
-    const unsigned volatile& localPlayer = player;
+    const unsigned& localPlayer = player;
     Moniker m(g_players[localPlayer]->moniker);
     if (g_game.state != 7) return;
     bool available = levels->Count(0) > 0 && levels->HasLevel(1);
@@ -204,10 +213,10 @@ void CPublicLobby::vf12()
                 if (previous == info->sequence - offset - 1) {
                     if (g_party.state == 7 && !g_party.pending) {
                         g_party.OnLeaderLeft();
-                        g_party.Notify(0x12);
+                        GetParty()->Notify(0x12);
                     }
                     if (!g_game.pending) {
-                        g_game.Notify(0x12);
+                        GetGame()->Notify(0x12);
                         g_notified = true;
                     }
                 }

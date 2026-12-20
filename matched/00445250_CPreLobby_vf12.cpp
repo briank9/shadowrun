@@ -1,4 +1,4 @@
-// STATUS: 99.8% only the 2nd map find() return temp slot differs (ours [esp+0x1c], orig reuses [esp+0x20]); tried scopes, named temps, inline helpers, iterator copy ctor
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -71,7 +71,7 @@ struct MNode { MNode* l; MNode* p; MNode* r; int key; int val; };
 struct MIter { MNode* _Ptr; };
 struct IntMap {
     int comp; MNode* head; unsigned size;
-    MIter find(const int& k);                            // 0x4451e0
+    __declspec(noalias) MIter find(const int& k);        // 0x4451e0
     MNode* Find(const int& k) { return find(k)._Ptr; }
 };
 struct Sub { char pad[0x20]; Id id; char pad_28[0x70 - 0x28]; IntMap map; };

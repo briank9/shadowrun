@@ -1,4 +1,4 @@
-// STATUS: 71.2% code identical except tail-merge target: shared `return f2c` lands on the wrap-path copy instead of the final FindFlag copy (jump targets/sizes differ)
+// STATUS: MATCH
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 struct Counter { unsigned Count(); };                    // 0x4808c0
@@ -138,14 +138,14 @@ tail:
         Ent* a = o->V248();
         if (a) {
             float q = a->f4e0 / a->f4e4;
-            if (0.8 > q && 100.0 > a->f32c && !near)
+            if (0.8f > q && 100.0 > a->f32c && !near)
                 return f2c;
         }
-        return 0.0f;
+    } else {
+        Flag* fl = o->FindFlag(g_key);
+        if (fl && (fl->b40 || c->b1e9))
+            return f2c;
     }
-    Flag* fl = o->FindFlag(g_key);
-    if (fl && (fl->b40 || c->b1e9))
-        return f2c;
     return 0.0f;
 }
 }
