@@ -1,6 +1,6 @@
-// STATUS: 12.1% SSE2 ramp accumulation scheduling
-// COMPILER: 1310
-// FLAGS: /O2 /Gy /arch:SSE2
+// COMPILER: RTM
+// FLAGS: /O2 /Gy
+// STATUS: 17.0% RTM /O2 /Gy lift from 12.1%
 // FUNCTION: 009cf6b0
 // NAME: Wwise::Mix_AccumulateWeightedVectors
 

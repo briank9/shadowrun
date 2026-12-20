@@ -1,6 +1,6 @@
-// STATUS: 5.1% custom ebx calling convention
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FLAGS: /O1 /Gy
+// STATUS: 5.4% cl 13.10 /O1 /Gy lift from 5.1%
 // FUNCTION: 009d8e70
 // NAME: Wwise::Pool_FindFreeRun
 
