@@ -1,8 +1,6 @@
-// STATUS: 53.8% partial
+// STATUS: MATCH (3-arg UserIdentifier(rhs, a_, b_) ctor matches ret 0xc and 78/78B)
 namespace Netlib {
-struct Index {
-    int first, second;
-};
+struct Index { int first, second; };
 struct Moniker {
     virtual ~Moniker();
     struct Name { char data[64]; } name;
@@ -11,10 +9,9 @@ struct Moniker {
 };
 struct UserIdentifier : Index, Moniker {
     unsigned a, b;
-    UserIdentifier(const UserIdentifier* rhs);
+    UserIdentifier(const UserIdentifier* rhs, const unsigned* a_, const unsigned* b_);
 };
-
 // FUNCTION: 00637e00
-UserIdentifier::UserIdentifier(const UserIdentifier* rhs)
-    : Index(*rhs), Moniker(*rhs), a(rhs->a), b(rhs->b) {}
+UserIdentifier::UserIdentifier(const UserIdentifier* rhs, const unsigned* a_, const unsigned* b_)
+    : Index(*rhs), Moniker(*rhs), a(*a_), b(*b_) {}
 }
