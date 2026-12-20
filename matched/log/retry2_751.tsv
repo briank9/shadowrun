@@ -1,0 +1,1 @@
+0078a2d0	Quad_BuildFromParams	756	PARTIAL	93.3	0078a2d0_Quad_BuildFromParams.cpp	kept on main; 3 variants (/O2 /Gy /arch:SSE2 93.3%, /O2 /Ob2 11.1%, x-first color assign 91.4%) did not beat main

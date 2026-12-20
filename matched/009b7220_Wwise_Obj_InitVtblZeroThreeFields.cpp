@@ -1,7 +1,9 @@
-// STATUS: 54.3%
+// STATUS: MATCH
 // FUNCTION: 0x009b7220
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /EHsc
+// FLAGS: /O2 /Gy /G7
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 
 struct Base {
     Base();
@@ -15,6 +17,7 @@ struct Derived : Base {
 };
 Derived::Derived() {
     f7c = 0;
+    _ReadWriteBarrier();
     f80 = 0;
     f84 = 0;
 }
