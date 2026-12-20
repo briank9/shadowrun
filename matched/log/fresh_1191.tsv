@@ -1,0 +1,3 @@
+004d40a0	46.7	46.7	unchanged	skipped after inspecting: 707B lazy-log template regalloc
+008efe30	46.7	46.7	unchanged	skipped after inspecting: 366B Trigger_CheckAndActivate (314 vs 366B)
+00561990	46.6	46.6	unchanged	skipped after inspecting: 206B EH guard/register allocation

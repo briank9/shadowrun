@@ -1,0 +1,2 @@
+008afa90	90.1	90.1	unchanged	skipped after inspecting: 709B VocalizationTable::Load
+005045d0	90.0	100.0	MATCH	__debugbreak() before return -1 emits int3 and matches all 205B
