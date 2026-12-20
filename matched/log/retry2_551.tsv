@@ -1,0 +1,4 @@
+00b57ed0	100.0	224	7	/O2 /Gy	MATCH MI dtor with inline base dtors + 6th base hkEntityListener + (cap&0x80000000)==0 + dllimport TlsGetValue
+00b5a620	100.0	224	4	/O2 /Gy	MATCH hkCharacterProxy::vf01 with (cap&0x80000000)==0 (js vs jl)
+00a9a070	25.4	236	3	/O2 /Gy	new partial (Havok Serialize_WriteLinLimitConstraint)
+00c1ba80	6.2	236	3	/O2 /Gy	improved 3.5% -> 6.2% (local hkVector4 column copies + do/while)
