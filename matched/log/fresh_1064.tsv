@@ -1,0 +1,3 @@
+00712140	MATCH	100.0	Check_IsServiceAvailable	00712140_Check_IsServiceAvailable.cpp	matched 71.2->100.0% (59/59B): bool return with return (n && n->flag);
+00808e80	PARTIAL	71.2	sr::Bot_Tree::vf3B	00808e80_sr_Bot_Tree_vf3B.cpp	unchanged at 71.2% (838B): kept on main
+00be3960	PARTIAL	71.2	Havok::Geom_BuildTangentFrame	00be3960_Geom_BuildTangentFrame.cpp	unchanged at 71.2% (386B): kept on main
