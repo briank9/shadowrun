@@ -1,0 +1,3 @@
+008fb3e0	89.5	120	4	/O2 /Gy /EHsc /arch:SSE2	73.7%->89.5% exact 38B; _ReadWriteBarrier() before Notify() stops hoisting mov eax,[ecx] between stores
+009cd010	73.3	45	2	/O2 /Gy	tied main 73.3% (memcpy 73.3%, /O1 40.0%); omitted duplicate file
+009920f0	72.9	90	3	/O2 /Gy	tied main 72.9% (cl1310 /O2 72.9%, /O1 11.1%, SP1 63.9%); omitted duplicate file

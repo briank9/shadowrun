@@ -1,0 +1,4 @@
+00afc7b0	79.4	120	3	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	NOFILE->79.4% exact 141B; instructions 04..8c match 1:1, only LTCG eax code arg shifts prologue
+00af3470	2.0	120	3	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	NOFILE->2.0% real 34-line reconstruction; all branches/offsets match, LTCG eax/edx args shift by 7B
+0061a790	8.6	30	1	/O2 /Gy /EHsc /MD /GS	tied main 8.6%; omitted duplicate file
+00953600	1.4	30	1	/O2 /Gy /EHsc /MD /arch:SSE2	tied main 1.4%; omitted duplicate file
