@@ -1,4 +1,5 @@
-// STATUS: 22.7% full control flow, 6 handle resolves, EH states 0-5, list push_back, 2 BleedOut/2 Event new-exprs right; cl uses different regs/slots in loop head and folds Body->base id null-check; bitfield test shape differs
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// STATUS: 29.7% flipped if (obj == 0 || E == 0) + /O2 /Gy /EHsc /arch:SSE2 /MD improved 22.7% -> 29.7%; full control flow, 6 handle resolves, EH states 0-5 right
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;                                  // 0x11e86d8
@@ -414,7 +415,7 @@ void Self::Process(IdList* l, int a2, int a3)
             Finder f;
             Actor* obj = f.Find(l->ids[i]);
             Body* E = (Body*)GetH(obj->hf90);
-            if (E == 0 || obj == 0)
+            if (obj == 0 || E == 0)
                 continue;
             if (Reach(A, obj, 0))
                 continue;

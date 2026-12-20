@@ -1,0 +1,1 @@
+00867f40	29.7	2215	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	improved 22.7% -> 29.7% (flipped obj==0||E==0); tested SP1 (22.7%), RTM (22.7%), flipped+SP1 (29.7%), flipped+RTM (29.7%), drop IdHolder (15.8%), split if (29.7%)
