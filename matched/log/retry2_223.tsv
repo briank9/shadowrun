@@ -1,0 +1,3 @@
+006f5550	84.5	142	3	/O2 /Gy /EHsc /arch:SSE2	kept main (3 variants tested: 10.6%, 7.9%, 24.6%); register rotation v/target/bestDiff
+0076e790	84.4	96	3	/O2 /Gy /EHsc /arch:SSE2	kept main (3 variants tested: 81.2%, 84.4%, 84.4%)
+00a47800	97.3	300	11	/O2 /Gy	improved 84.4% -> 97.3%; inline scaleVec helper, 4 instrs in scale x/y mul order differ
