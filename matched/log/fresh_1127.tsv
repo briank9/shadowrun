@@ -1,0 +1,3 @@
+006c8420	58.4	0	1	default	kept existing main partial (968B PixelStorm::AreaGlowRenderer::vf14)
+00a65660	58.4	0	1	default	kept existing main partial (546B Havok::Math_BuildOrthoBasis)
+008ac190	100.0	20	1	default	MATCH: sizeof 0x30 with float f20, f24 and int i28
