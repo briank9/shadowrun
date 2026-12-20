@@ -1,4 +1,4 @@
-// STATUS: 30.3% MI ctor (four secondary vptrs written twice); the dead first-pass vptr stores and zero-register use still differ
+// FLAGS: /O2 /Gy
 extern void* vt_fcdb1c;
 extern void* vt_fcdb10;
 extern void* vt_fcdb04;
@@ -26,11 +26,11 @@ struct MI {
     unsigned i30;
     unsigned i34;
     unsigned i38;
-    void Init();
+    MI* Init();
 };
 
 // FUNCTION: 00a6b8b0
-void MI::Init() {
+MI* MI::Init() {
     w6 = 1;
     *(void* volatile*)&v8 = (void*)&vt_f30afc;
     *(void* volatile*)&vc = (void*)&vt_f30af0;
@@ -46,4 +46,5 @@ void MI::Init() {
     i30 = z;
     i34 = z;
     i38 = 0x80000000;
+    return this;
 }

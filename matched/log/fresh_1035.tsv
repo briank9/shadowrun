@@ -1,0 +1,3 @@
+0086a7f0	75.0	0	1	/O2 /Gy /EHsc /arch:SSE2	unchanged vs main; skipped further variants this pass
+008b9ea0	75.0	0	1	default	unchanged vs main; skipped further variants this pass
+00a4ed10	75.0	2	1	/O2 /Gy	unchanged vs main; literal counter addr 0x195b90c dropped to 0.0% (reloc diff only with extern int)
