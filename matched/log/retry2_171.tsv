@@ -1,0 +1,3 @@
+00a5e060	PARTIAL	99.1%	kept main (12 variants tested: Havok flags, /GS-, RTM, copy loop orders; 2 stack slots swapped)
+007c95c0	PARTIAL	99.0%	kept main (6 variants tested: local/host/volatile Color orders; only stack-slot displacements differ)
+009bf940	PARTIAL	99.0%	kept main (20 variants tested: comparison polarity, double literals, clamp helpers; 2B jp/jnp & jne/je diff)

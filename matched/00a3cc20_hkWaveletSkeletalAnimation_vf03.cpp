@@ -1,6 +1,6 @@
-// STATUS: 4.8% partial
+// STATUS: 6.4% partial
 // FUNCTION: 00a3cc20
-// FLAGS: /O2 /Gy /EHs-c-
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
 
@@ -15,13 +15,14 @@ extern unsigned long DAT_0195b8f8;
 extern unsigned long DAT_0195b754;
 extern char DAT_00f2f250;
 
-struct A3CC_MonEntry { const char* name; unsigned int tsc; unsigned int pad; };
+struct A3CC_MonEntry { const char* name; unsigned int tsc; unsigned int pad; const char* tag; };
 struct A3CC_Mon { unsigned int pad0; A3CC_MonEntry* cur; unsigned int pad8; A3CC_MonEntry* end; };
-static inline void monPush(const char* name) {
+static inline void monPush(const char* name, const char* tag) {
     A3CC_Mon* m = (A3CC_Mon*)TlsGetValue(DAT_0195b8f8);
     A3CC_MonEntry* e = m->cur;
     if (e < m->end) {
         e->name = name;
+        e->tag = tag;
         _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         e->tsc = t;
@@ -59,14 +60,14 @@ struct hkWaveletSkeletalAnimation {
 };
 
 void __thiscall hkWaveletSkeletalAnimation::vf03(float time, int numTracks, float* out, int cache) {
-    monPush("StStaticW");
+    monPush("StStaticW", "tag1");
     int counts[12];
     int total = m_totalDof;
     if (numTracks != m_numTracks) {
         FUN_00a44e50(m_data + m_staticOff, numTracks, counts);
         total = counts[6] + counts[7] + counts[8];
     }
-    monPush("StDecompressW");
+    monPush("StDecompressW", "tag2");
     int frame = Math_RoundDoubleToInt64((double)time);
     int maxF = m_numFrames - 2;
     if (frame > maxF) frame = maxF;
@@ -90,7 +91,7 @@ void __thiscall hkWaveletSkeletalAnimation::vf03(float time, int numTracks, floa
     } else {
         hk_00a3ca30(this, frame, blk, total);
     }
-    monPush("StInterp");
+    monPush("StInterp", "tag3");
     int off = frame % bs;
     float* dst = (float*)b2;
     if (off + 1 != bs) {
@@ -102,5 +103,5 @@ void __thiscall hkWaveletSkeletalAnimation::vf03(float time, int numTracks, floa
             dst[i] = blk[off] * invFrac;
         }
     }
-    monPush(&DAT_00f2f250);
+    monPush(&DAT_00f2f250, "tag4");
 }
