@@ -1,34 +1,37 @@
-// FLAGS: /O2 /Gy /GS-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long g_hkThreadMemoryTls;
-struct hkThreadMemory {
-  void deallocateChunk(void* p, int nbytes, int cl);
-  static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+// FUNCTION: 00a5e8d0
+// STATUS: 98.9% (from twin 00a5e8d0)
+struct Pool {
+    void FreeBlock(void* p, int size, int tag);
 };
-struct Elem { char d[16]; };
-template <typename T>
+extern unsigned int g_tls;
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
+extern void* g_baseVtbl;
 struct hkArray {
-  T* m_data;
-  int m_size;
-  int m_capacityAndFlags;
-  ~hkArray() {
-    if ((m_capacityAndFlags & 0x80000000) == 0) {
-      hkThreadMemory::getInstance().deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(T), 0x15);
+    char npad2[4]; void* m_data;
+    int m_size;
+    unsigned int m_capAndFlags;
+    ~hkArray() {
+        if ((m_capAndFlags & 0x80000000u) == 0) {
+            int cap = m_capAndFlags & 0x3fffffff;
+            Pool* pool = (Pool*)TlsGetValue(g_tls);
+            pool->FreeBlock(m_data, cap * 0x20, 0x15);
+        }
     }
-  }
 };
-struct hkBaseObject {
-  virtual ~hkBaseObject() {}
-  unsigned short m_memSizeAndFlags;
-  short m_referenceCount;
-  void operator delete(void* p) {
-    hkThreadMemory::getInstance().deallocateChunk(p, ((hkBaseObject*)p)->m_memSizeAndFlags, 0x25);
-  }
+struct hkTraceStream {
+    void* m_vtbl;
+    unsigned short m_memSizeAndFlags;
+    short m_referenceCount;
+    int pad8[2];
+    hkArray m_arr;
+    void* scalar_dtor(unsigned char flags);
 };
-struct hkShape : hkBaseObject {
-  char pad[0x10 - 4];
-  hkArray<Elem> m_elems;
-  virtual ~hkShape();
-};
-// FUNCTION: 00a5e8d0 ??_GhkShape@@UAEPAXI@Z
-hkShape::~hkShape() {}
+void* hkTraceStream::scalar_dtor(unsigned char flags) {
+    m_arr.~hkArray();
+    m_vtbl = &g_baseVtbl;
+    if (flags & 1) {
+        Pool* pool = (Pool*)TlsGetValue(g_tls);
+        pool->FreeBlock(this, m_memSizeAndFlags, 0x25);
+    }
+    return this;
+}

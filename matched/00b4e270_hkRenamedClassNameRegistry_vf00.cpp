@@ -1,26 +1,36 @@
-// FUNCTION: 0x00b4e270
-// STATUS: PARTIAL (18.5%)
-struct Pool {
-    void FreeBlock(void* p, int size, int tag);
+// STATUS: 32.3% (from twin 00b48a10)
+// hkClassNameRegistry::vf00: scalar deleting destructor (novtable): string map member at +8 destroyed, base vptr,
+// class operator delete returns the object to hkThreadMemory (class 0x13).
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
+struct hkThreadMemory {
+  void deallocateChunk(void* p, int nbytes, int cls);
+  static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
 };
-extern unsigned int g_tls;
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
-struct Map {
-    int pad[3];
-    ~Map();
+struct hkStringMap { ~hkStringMap() throw(); int a, b, c; };
+class hkReferencedObject {
+public:
+  virtual ~hkReferencedObject() throw() {}
+  unsigned short m_memSizeAndFlags;
+  char npad2[12]; short m_referenceCount;
 };
-struct hkBaseObject {
-    virtual ~hkBaseObject() {}
-    unsigned short m_memSizeAndFlags;
-    short m_referenceCount;
-    static void operator delete(void* p) {
-        Pool* pool = (Pool*)TlsGetValue(g_tls);
-        pool->FreeBlock(p, ((hkBaseObject*)p)->m_memSizeAndFlags, 0x13);
-    }
+class __declspec(novtable) hkObj : public hkReferencedObject {
+public:
+  void* operator new(unsigned int, void* p) { return p; }
+  void operator delete(void*, void*) {}
+  void operator delete(void* p) {
+    hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+    hkThreadMemory::getInstance().deallocateChunk(p, b->m_memSizeAndFlags, 0x13);
+  }
+  hkObj() {}
+  virtual ~hkObj() throw() {}
+  __declspec(noinline) void* ScalarDelete(unsigned int flags) {
+    this->hkObj::~hkObj();
+    if (flags & 1) operator delete(this);
+    return this;
+  }
+  hkStringMap m_map;                                   // +0x08
 };
-struct hkRenamedClassNameRegistry : public hkBaseObject {
-    Map m_map1;
-    Map m_map2;
-    virtual ~hkRenamedClassNameRegistry();
-};
-hkRenamedClassNameRegistry::~hkRenamedClassNameRegistry() {}
+
+// FUNCTION: 00b4e270 ?ScalarDelete@hkObj@@QAEPAXI@Z
+void* f(hkObj* o, unsigned int fl) { return o->ScalarDelete(fl); }

@@ -1,4 +1,4 @@
-// STATUS: 98.9% identity joins J_ on: s; left: 0dc fld dword ptr [edx + 0x10] | a2c fld dword ptr [esp]
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) V4 {
   float x, y, z, w;
@@ -29,8 +29,8 @@ void Physics_ApplyImpulsePair(float s, const Jac* j, Body* ba, Body* bb, float* 
 {
   const V4& imA = ba->invMass;
   const V4& imB = bb->invMass;
-  const V4& jl = j->lin;
   const V4& ja = j->a;
+  const V4& jl = j->lin;
   const V4& jb = j->b;
   V4& linA = ba->lin;
   V4& linB = bb->lin;

@@ -1,15 +1,10 @@
-// STATUS: 25.6% this kept in eax by original; cl puts the byte-store base in eax (register roles not matched)
+// STATUS: 44.2% (from twin 00ac1e20)
+struct H { char pad_0[0x14]; H* Fn(int p); };
 // FUNCTION: 00ac1f70
-struct O {
-    void Init(int arg);
-};
-void O::Init(int arg)
-{
-    if (arg) {
-        char* b = (char*)this + 0x14;
-        *(unsigned char*)(b + 5) = (unsigned char)((unsigned char)(unsigned)this - (unsigned char)(unsigned)b);
-    }
-    *(int*)((char*)this + 0x24) = 0;
-    *(int*)((char*)this + 0x28) = 0;
-    *(unsigned*)((char*)this + 0x2c) = 0x80000000u;
+H* H::Fn(int p) {
+  if (p) {
+    char* q = (char*)this + 0x14;
+    *(char*)(q + 5) = (char)(int)this - (char)(int)q;
+  }
+  return this;
 }

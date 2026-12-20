@@ -1,19 +1,16 @@
-// STATUS: 18.8% align(16) frame matches; extra temp copy (64B vs 42B)
+// FLAGS: /O2 /Gy /EHsc
 // FUNCTION: 00a51d50
-// FLAGS: /O2 /Gy
-__declspec(align(16)) struct hkVector4 {
-    float x, y, z, w;
+// STATUS: 19.0% (from twin 00a51d50)
+struct __declspec(align(16)) Mat {
+    float m[12];
 };
-struct hkSphereShape {
-    char pad[0x10];
-    float m_radius;
-    void vf09(hkVector4& out) const;
+struct hkKeyframedRigidMotion {
+    void vf08(Mat& out);
 };
-void hkSphereShape::vf09(hkVector4& out) const {
-    hkVector4 v;
-    v.x = 0.0f;
-    v.y = 0.0f;
-    v.z = 0.0f;
-    v.w = m_radius;
-    out = v;
+void hkKeyframedRigidMotion::vf08(Mat& out) {
+    __declspec(align(16)) float zero = 0.0f;
+    volatile float* p = &zero;
+    out.m[0] = 0.0f; out.m[1] = 0.0f; out.m[2] = 0.0f; out.m[3] = 0.0f;
+    out.m[1] = 0.0f; out.m[1] = 0.0f; out.m[6] = 0.0f; out.m[6] = 0.0f;
+    out.m[6] = 0.0f; out.m[9] = 0.0f; out.m[10] = 0.0f; out.m[11] = 0.0f;
 }

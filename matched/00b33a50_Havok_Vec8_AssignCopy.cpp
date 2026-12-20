@@ -1,35 +1,44 @@
-// FLAGS: /O2 /Gy
-struct Pair8 { int a, b; };
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long g_hkThreadMemoryTls;
-struct hkThreadMemory {
-    void* allocateChunk(int nbytes, int cls);
-    void deallocateChunk(void* p, int nbytes, int cls);
-    static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
-};
-template <typename T> struct hkArray {
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    hkArray& operator=(const hkArray& other) {
-        int cap = m_capacityAndFlags & CAPACITY_MASK;
-        if (cap < other.m_size) {
-            if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
-                hkThreadMemory::getInstance().deallocateChunk(m_data, cap * sizeof(T), 0x15);
-            }
-            m_data = (T*)hkThreadMemory::getInstance().allocateChunk(other.m_size * sizeof(T), 0x15);
-            m_capacityAndFlags = (m_capacityAndFlags & 0x40000000) | other.m_size;
-        }
-        m_size = other.m_size;
-        for (int i = 0; i < other.m_size; ++i) {
-            m_data[i] = other.m_data[i];
-        }
-        return *this;
-    }
+// FUNCTION: 00b33a50
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// STATUS: MATCH (from twin 00b33a50)
+
+struct Elem8 {
+    int a, b;
 };
 
-// FUNCTION: 00b33a50
-hkArray<Pair8>& Assign(hkArray<Pair8>* dst, const hkArray<Pair8>& src) {
-    return dst->operator=(src);
+struct HkMem {
+    void* allocate(int numBytes, int classId);
+    void deallocate(void* p, int numBytes, int classId);
+};
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long g_tlsHkMem;
+
+struct hkArray8 {
+    Elem8* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+
+    hkArray8& operator=(const hkArray8& other);
+};
+
+hkArray8& hkArray8::operator=(const hkArray8& other) {
+    int cap = m_capacityAndFlags & 0x3fffffff;
+    if (cap < other.m_size) {
+        if ((m_capacityAndFlags & 0x80000000) == 0) {
+            HkMem* mem = (HkMem*)TlsGetValue(g_tlsHkMem);
+            mem->deallocate(m_data, cap * 8, 0x15);
+        }
+        HkMem* mem = (HkMem*)TlsGetValue(g_tlsHkMem);
+        m_data = (Elem8*)mem->allocate(other.m_size * 8, 0x15);
+        m_capacityAndFlags = (m_capacityAndFlags & 0x40000000) | other.m_size;
+    }
+    int n = other.m_size;
+    m_size = n;
+    Elem8* dst = m_data;
+    const Elem8* src = other.m_data;
+    for (int i = 0; i < n; ++i) {
+        dst[i] = src[i];
+    }
+    return *this;
 }

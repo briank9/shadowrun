@@ -1,4 +1,4 @@
-// STATUS: 98.9% partial
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 #include <math.h>
 
@@ -9,7 +9,7 @@ struct Plane4 {
 
 // FUNCTION: 0061bcd0
 void Plane4::normalize() {
-    float lenSq = (float)((double)x * (double)x + (double)y * (double)y + (double)z * (double)z);
+    float const& lenSq = (float)((double)x * (double)x + (double)y * (double)y + (double)z * (double)z);
     float inv = 0.0f;
     if (lenSq != 0.0f) {
         inv = (float)(1.0 / (double)(float)sqrt((double)lenSq));

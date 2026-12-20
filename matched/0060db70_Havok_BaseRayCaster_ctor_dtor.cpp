@@ -1,20 +1,19 @@
-// STATUS: 67.0% (from twin 0067cef0)
-namespace Havok {
-struct BaseRayCaster {
-  char pad[0x4c];
-  virtual ~BaseRayCaster() {}
+// STATUS: 70.2% (from twin 008640d0)
+namespace sr {
+struct Tech {
+    virtual ~Tech();
 };
 }
-
-namespace PCNetwork {
-struct PartyState {
-  ~PartyState();
-};
-struct PartyStateTransaction : Havok::BaseRayCaster {
-  PartyState state;
-  virtual ~PartyStateTransaction();
+struct TableRef { ~TableRef(); };
+namespace sr {
+struct AntiMagicTech : sr::Tech {
+    char pad[0x4c];
+    TableRef member;
+    virtual ~AntiMagicTech();
 };
 
 // FUNCTION: 0060db70
-PartyStateTransaction::~PartyStateTransaction() {}
+AntiMagicTech::~AntiMagicTech()
+{
+}
 }

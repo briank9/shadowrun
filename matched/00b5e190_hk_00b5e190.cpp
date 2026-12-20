@@ -1,51 +1,54 @@
-// FUNCTION: 0x00b5e190
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHs-c- /GS-
-struct __declspec(align(16)) hkVec4 {
+// STATUS: 61.1% (from twin 00b5e2f0)
+// Havok-style pos/rot interpolation setup (x87): dq = q1*q0^-1, axis*angle*t; `a = getAngle(); a *= t;` fixes the last mul4.
+// FLAGS: /O2 /Gy
+#include <math.h>
+
+namespace hkMath {
+    inline float fabs(float r) { return fabsf(r); }
+}
+
+struct hkVector4 {
     float x, y, z, w;
+    void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    void mul4(float s) { x *= s; y *= s; z *= s; w *= s; }
+    void setZero4() { x = y = z = w = 0.0f; }
 };
 
-struct hkQuat {
-    float x, y, z, w;
-    void setMul(const hkQuat* a, const hkQuat* b); // 0x61c1d0
+struct __declspec(align(16)) hkQuaternion {
+    hkVector4 m_vec;
+    void operator=(const hkQuaternion& q) { m_vec = q.m_vec; }
+    void setMulInverse(const hkQuaternion& a, const hkQuaternion& b);
+    void normalize();
+    void getAxis(hkVector4& axis) const;
+    float getAngle() const;
+    float getReal() const { return m_vec.w; }
 };
 
-struct hkMotionState {
-    hkVec4 m_p0;
-    hkVec4 m_q0;
-    hkVec4 m_dp;
-    hkVec4 m_dq;
-    void init(const hkVec4* p0, const hkVec4* q0, const hkVec4* p1, const hkQuat* q1, float invDt);
+struct Interp {
+    hkVector4 m_pos;
+    hkQuaternion m_rot;
+    hkVector4 m_dpos;
+    hkVector4 m_drot;
+    void set(const hkVector4& p0, const hkQuaternion& q0, const hkVector4& p1, const hkQuaternion& q1, float t);
 };
 
-void hkMotionState::init(const hkVec4* p0, const hkVec4* q0, const hkVec4* p1, const hkQuat* q1, float invDt) {
-    m_p0.x = p0->x;
-    m_p0.y = p0->y;
-    m_p0.z = p0->z;
-    m_p0.w = p0->w;
-    m_dp.x = p1->x - p0->x;
-    m_dp.y = p1->y - p0->y;
-    m_dp.z = p1->z - p0->z;
-    m_dp.w = p1->w - p0->w;
-    m_dp.x *= invDt;
-    m_dp.y *= invDt;
-    m_dp.z *= invDt;
-    m_dp.w *= invDt;
-    m_q0.x = q0->x;
-    m_q0.y = q0->y;
-    m_q0.z = q0->z;
-    m_q0.w = q0->w;
-    hkQuat dq;
-    dq.setMul(q1, (const hkQuat*)q0);
-    float s = invDt + invDt;
-    m_dq.x = dq.x * s;
-    m_dq.y = dq.y * s;
-    m_dq.z = dq.z * s;
-    m_dq.w = dq.w * s;
-    if (dq.w < 0.0f) {
-        m_dq.x = -m_dq.x;
-        m_dq.y = -m_dq.y;
-        m_dq.z = -m_dq.z;
-        m_dq.w = -m_dq.w;
+// FUNCTION: 00b5e190
+void Interp::set(const hkVector4& p0, const hkQuaternion& q0, const hkVector4& p1, const hkQuaternion& q1, float t)
+{
+    m_pos = p0;
+    m_dpos.setSub4(p1, p0);
+    m_dpos.mul4(t);
+    m_rot = q0;
+    hkQuaternion dq;
+    dq.setMulInverse(q1, q0);
+    dq.normalize();
+    if (hkMath::fabs(dq.getReal()) > 0.9999999) {
+        m_drot.setZero4();
+        return;
     }
+    dq.getAxis(m_drot);
+    float a = dq.getAngle();
+    a *= t;
+    m_drot.mul4(a);
 }

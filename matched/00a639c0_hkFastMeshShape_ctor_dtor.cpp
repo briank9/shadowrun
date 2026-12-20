@@ -1,13 +1,13 @@
-// STATUS: 50.0% /GS- removes cookie; xor eax, eax; push eax vs push 0
-// FLAGS: /O2 /Gy /GS-
-struct __declspec(align(16)) Buf_a639c0 {
-    char data[0x50];
-    Buf_a639c0(int a);
-};
-extern void* g_info_a639c0;
+// STATUS: MATCH (from twin 00aadca0)
 // FUNCTION: 00a639c0
-void* __cdecl hkFastMeshShape_ctor_dtor()
-{
-    Buf_a639c0 b(0);
-    return &g_info_a639c0;
+extern int g_class_00a639c0;
+struct Tag { int v; Tag(int x) : v(x) {} };
+struct __declspec(align(16)) Obj_00a639c0 {
+    int first;
+    int pad[0x17];
+    Obj_00a639c0(Tag t);
+};
+void* Create_00a639c0() {
+    Obj_00a639c0 f(Tag(0));
+    return &g_class_00a639c0;
 }

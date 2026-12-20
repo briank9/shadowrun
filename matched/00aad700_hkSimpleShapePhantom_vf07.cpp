@@ -1,17 +1,28 @@
-// STATUS: pending
-// FUNCTION: 00aad700
-struct hkSimpleShapePhantom {
-    char pad00[0x130];
-    int* m_data;
-    int m_size;
-    void vf07(bool& out, int target);
+// STATUS: 98.3% (from twin 0060c780)
+// List_ContainsIntValue: writes 1 to *out if any 16-byte record's first dword equals v, else 0.
+struct ListI {
+  int pad_0[0x130 / 4];
+  int* arr_4c;
+  int count_50;
+  void ContainsIntValue(unsigned char* out, int v);
 };
-void hkSimpleShapePhantom::vf07(bool& out, int target) {
-    for (int i = 0; i < m_size; ++i) {
-        if (m_data[i] == target) {
-            out = true;
-            return;
-        }
-    }
-    out = false;
+
+// FUNCTION: 00aad700
+void ListI::ContainsIntValue(unsigned char* out, int v) {
+  int i = 0;
+  if (0 < count_50) {
+    int* p = arr_4c;
+    do {
+      if (*p == v) {
+        // `x ? x : x` makes the out pointer a two-definition temp: the
+        // tail load then takes eax (dead loop counter) like the original.
+        unsigned char* o = out ? out : out;
+        *o = 1;
+        return;
+      }
+      i = i + 1;
+      p = p + 4;
+    } while (i < count_50);
+  }
+  *out = 0;
 }

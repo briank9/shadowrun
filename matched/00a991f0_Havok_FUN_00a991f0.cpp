@@ -1,25 +1,16 @@
-// STATUS: 46.4% partial (COMPILER 1310; was 32.7% with VS2005)
-// COMPILER: 1310
-// FLAGS: /O2 /Gy /EHsc
-#define K7894 ((const char*)0xfd6bec)
-struct Pool1 {
-    void Init(int a, const char* s);
-    int* Get(int a);
-};
+// STATUS: 55.8% (from twin 00a99260)
 // FUNCTION: 00a991f0
-void Havok_FUN_00a991f0(int a1, int a2) {
-    Pool1 t1;
-    t1.Init(a2, K7894);
-    Pool1 t2;
-    t2.Init(a1, K7894);
-    float* p = (float*)t2.Get(0);
-    unsigned char b;
-    if (0.0f == *p) {
-        b = 1;
-    } else {
-        b = 0;
-    }
-    Pool1 t4;
-    unsigned char* r = (unsigned char*)t4.Get(0);
-    *r = b;
+// FLAGS: /O2 /Gy /EHs-c- /MT
+extern char g_fca2e4[];
+struct hkObjA9 {
+    int pad0;
+    int pad1;
+    hkObjA9(void* p, void* info);
+    unsigned short* get(int idx);
+};
+void __cdecl Havok_FUN_00a991f0(void* src, void* dst) {
+    hkObjA9 b(dst, g_fca2e4);
+    hkObjA9 a(src, g_fca2e4);
+    unsigned short v = *a.get(0);
+    *b.get(0) = (unsigned short)((signed char)(v & 0x10)) >> 4;
 }

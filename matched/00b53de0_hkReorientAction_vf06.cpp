@@ -1,46 +1,42 @@
-// FUNCTION: 0x00b53de0
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHs-c-
-typedef unsigned long DWORD;
-typedef unsigned short WORD;
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);
-extern DWORD g_hkMemoryTlsSlot;
-
-struct hkMemory {
-    void* allocateChunk(int nbytes, int cls);
+// STATUS: 55.7% (from twin 00b589d0)
+// FLAGS: /O2 /Gy /EHsc
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
+extern "C" unsigned long g_tls;
+struct Pool {
+    void* __thiscall alloc(int size, int id);
 };
-
-struct hkVec4 {
-    float x, y, z, w;
+struct Pair {
+    int a;
+    int b;
 };
-
-struct hkEntityPair {
-    void** m_entity;
-    int m_flag;
+struct Arg {
+    Pair* p;
+    int type;
 };
-
 struct hkReorientAction {
-    char m_pad0[0x10];
-    int m_userData;
-    char m_pad14[0xc];
-    hkVec4 m_rotationAxis;
-    hkVec4 m_upAxis;
-    float m_strength;
-    float m_damping;
-
-    hkReorientAction* init(void* entity, const hkVec4& rot, const hkVec4& up, float s, float d);
-    hkReorientAction* vf06(const hkEntityPair* a, const hkEntityPair* b);
+    void* vt;
+    unsigned short m_memSizeAndFlags;
+    short m_refCount;
+    char pad8[8];
+    int m_10;
+    char pad14[0xc];
+    float m_20, m_24, m_28, m_2c, m_30, m_34;
+    hkReorientAction* __thiscall init(int a, int b, int c);
+    hkReorientAction* __thiscall vf06(Arg* a1, Arg* a2);
 };
-
-hkReorientAction* hkReorientAction::vf06(const hkEntityPair* a, const hkEntityPair* b) {
-    if (a->m_flag != 1 || b->m_flag != 0) {
-        return 0;
-    }
-    hkMemory* mem = (hkMemory*)TlsGetValue(g_hkMemoryTlsSlot);
-    hkReorientAction* act = (hkReorientAction*)mem->allocateChunk(0x50, 0x27);
-    *(WORD*)((char*)act + 4) = 0x50;
-    act = act->init(*a->m_entity, m_rotationAxis, m_upAxis, m_strength, m_damping);
-    act->m_userData = m_userData;
-    return act;
+// FUNCTION: 00b53de0
+hkReorientAction* __thiscall hkReorientAction::vf06(Arg* a1, Arg* a2) {
+    if (a1->type != 1) return 0;
+    if (a2->type != 0) return 0;
+    Pool* pool = (Pool*)TlsGetValue(g_tls);
+    hkReorientAction* n = (hkReorientAction*)pool->alloc(0x50, 0x27);
+    n->m_memSizeAndFlags = 0x50;
+    hkReorientAction* r = n->init(a1->p->a, a1->p->b, m_10);
+    r->m_20 = m_20;
+    r->m_24 = m_24;
+    r->m_28 = m_28;
+    r->m_2c = m_2c;
+    r->m_30 = m_30;
+    r->m_34 = m_34;
+    return r;
 }

@@ -1,28 +1,33 @@
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// STATUS: 72.9% (from twin 00acc870)
 struct Listener {
-    virtual void v0(void* ev);
+    virtual void vf00();
+    virtual void Notify(void*);
 };
-struct Arr {
+struct List {
     Listener** data;
-    int size;
+    int count;
 };
-struct World {
-    char pad[0x178];
-    Arr listeners;
-};
-struct Event {
-    char pad[0xc];
-    void* source;
-};
-void compactArr(Arr* a);
-// FUNCTION: 00acc820
-void hk_00acc820(World* w, Event* ev) {
-    ev->source = 0;
-    for (int i = w->listeners.size - 1; i >= 0; --i) {
-        if (w->listeners.data[i]) {
-            w->listeners.data[i]->v0(ev);
+struct Owner { char pad[0x178]; List listeners; };
+
+static __declspec(noinline) void Compact(List* list)
+{
+    for (int i = list->count - 1; i >= 0; --i)
+        if (!list->data[i]) {
+            --list->count;
+            for (int j = i; j < list->count; ++j)
+                list->data[j] = list->data[j + 1];
         }
+}
+
+// FUNCTION: 00acc820
+void Obj_NotifyChildrenWithArg(Owner* owner, int* arg)
+{
+    List* list = &owner->listeners;
+    arg[3] = 0;
+    for (int i = list->count - 1; i >= 0; --i) {
+        Listener** p = &list->data[i];
+        if (*p)
+            (*(Listener* volatile*)p)->Notify(arg);
     }
-    compactArr(&w->listeners);
+    Compact(list);
 }

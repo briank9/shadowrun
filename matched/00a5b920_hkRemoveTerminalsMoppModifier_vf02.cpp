@@ -1,25 +1,18 @@
-// STATUS: PARTIAL
-struct Arr_a5b920 {
-    unsigned int* data;
-    unsigned int size;
-    unsigned int cap;
-    void grow(int elemSize);
-    void push(unsigned int x) {
-        if (size == (cap & 0x3fffffff))
-            grow(4);
-        unsigned int* p = &data[size++];
-        *(unsigned char*)p = 0;
-        *p = (*(unsigned char*)p) | (x << 8);
-    }
+// STATUS: 55.6% (from twin 00b48fa0)
+// hkArray<T*>::pushBack(e) on a member array at +0x18: grow via hkArrayUtil::_reserveMore when full.
+struct hkArrayUtil { static void __cdecl _reserveMore(void* array, int sizeElem); };
+struct hkArray {
+    void** m_data;
+    int m_size;
+    int m_capacityAndFlags;
+    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
+    void pushBack(void* e) { if (m_size == getCapacity()) hkArrayUtil::_reserveMore(this, sizeof(void*)); m_data[m_size++] = e; }
 };
-struct hkRemoveTerminalsMoppModifier {
-    int pad0;
-    Arr_a5b920 m_arr;
-    void vf02(unsigned int x);
+struct X {
+    char pad_0[0x4];
+    hkArray arr;                                       // +0x18
+    void Add(void* e);
 };
 
 // FUNCTION: 00a5b920
-void hkRemoveTerminalsMoppModifier::vf02(unsigned int x)
-{
-    m_arr.push(x);
-}
+void X::Add(void* e) { arr.pushBack(e); }

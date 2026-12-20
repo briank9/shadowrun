@@ -1,28 +1,34 @@
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// STATUS: 72.9% (from twin 00acc330)
 struct Listener {
-    virtual void v0(void* ev);
+    virtual void vf00();
+    virtual void Notify(void*);
 };
-struct SmallArr {
+struct List {
     Listener** data;
-    unsigned short size;
+    unsigned short count;
 };
-struct Entity {
-    char pad[0x1d0];
-    SmallArr listeners;
-};
-struct Event {
-    char pad[0xc];
-    Entity* source;
-};
-void compactShort(SmallArr* a);
-// FUNCTION: 00acc2e0
-void hk_00acc2e0(Entity* e, Event* ev) {
-    ev->source = e;
-    for (int i = e->listeners.size - 1; i >= 0; --i) {
-        if (e->listeners.data[i]) {
-            e->listeners.data[i]->v0(ev);
+struct Owner { char pad[0x1d0]; List listeners; };
+struct Event { int pad[3]; Owner* owner; };
+
+static __declspec(noinline) void Compact(List* list)
+{
+    for (int i = list->count - 1; i >= 0; --i)
+        if (!list->data[i]) {
+            --list->count;
+            for (int j = i; j < list->count; ++j)
+                list->data[j] = list->data[j + 1];
         }
+}
+
+// FUNCTION: 00acc2e0
+void Obj_NotifyChildrenSlot4(Owner* owner, Event* arg)
+{
+    List* list = &owner->listeners;
+    arg->owner = owner;
+    for (int i = list->count - 1; i >= 0; --i) {
+        Listener** p = &list->data[i];
+        if (*p)
+            (*(Listener* volatile*)p)->Notify(arg);
     }
-    compactShort(&e->listeners);
+    Compact(list);
 }

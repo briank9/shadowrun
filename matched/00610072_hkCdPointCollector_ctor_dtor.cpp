@@ -1,20 +1,24 @@
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long g_tls;
-struct Mem {
-  void Free(void* p, int n, int tag);
+// STATUS: 25.3% (from twin 00a92cd0)
+struct MemMgr {
+    void deallocateChunk(void* p, int size, int cls);
 };
+extern unsigned long g_tlsSlot;
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern char g_vt_f2011c[];
 struct Obj {
-  virtual ~Obj();
-  char pad[0xc];
-  void* m_data;
-  int m_size;
-  int m_cap;
+    void* vt;
+    char pad[0x8];
+    void* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+    void dtor();
 };
 // FUNCTION: 00610072
-Obj::~Obj() {
-  if (m_cap >= 0) {
-    ((Mem*)TlsGetValue(g_tls))->Free(m_data, (m_cap & 0x3fffffff) * 0x30, 0x15);
-  }
+void Obj::dtor() {
+    if ((m_capacityAndFlags & 0x80000000) == 0) {
+        int cap = m_capacityAndFlags & 0x3fffffff;
+        MemMgr* mgr = (MemMgr*)TlsGetValue(g_tlsSlot);
+        mgr->deallocateChunk(m_data, cap * 8, 0x15);
+    }
+    vt = g_vt_f2011c;
 }

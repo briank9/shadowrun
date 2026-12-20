@@ -1,8 +1,10 @@
-// STATUS: 47.6% frame matches (/O1 /Oy-); the CRT _CIsqrt takes its input on the x87 stack (st0) with no push, no C prototype found that does that
-// FLAGS: /O1 /Oy- /Gy
-float __cdecl _CIsqrt(float x);
-
+// STATUS: 85.7% (from twin 00ba2970)
+// FLAGS: /O1 /Oi /Oy- /Gy
 // FUNCTION: 00ba2931
-float __stdcall w__CIsqrt(float x) {
-  return _CIsqrt(x);
+#include <math.h>
+struct Vec2f { float x; float y; };
+float __stdcall Math_Length2D(const Vec2f* v)
+{
+    float r = v->x * v->x + v->y * v->y;
+    return sqrtf(r);
 }

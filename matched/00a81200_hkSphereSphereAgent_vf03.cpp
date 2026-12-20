@@ -1,123 +1,117 @@
-// STATUS: 19.4% 470B vs 505B frame 0x44 vs 0x54 and reg alloc
-// FUNCTION: 00a81200
-// FLAGS: /O2 /Gy /EHs-c-
+// STATUS: 99.4% (from twin 00a81400)
+// FLAGS: /O2 /Gy
+// hkpSphereSphereAgent static getClosestPoints-style query: timer "SphereSphere" begin/end around a sphere-sphere
+// distance test that reports one hkpCdPoint to the collector (vf 0x4).
 #include <math.h>
 #include <intrin.h>
-#pragma intrinsic(_ReadWriteBarrier)
-
+#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long DAT_0195b8f8;
-extern const char* s_TtSphereSphere;
-extern char DAT_00f2f250;
-extern float DAT_01164200;
-extern float DAT_01164204;
-extern float DAT_01164208;
+extern unsigned long g_tlsMonitorStream;
 
-struct A812_MonEntry {
+struct TimerCommand {
     const char* name;
-    unsigned int tsc;
-    unsigned int pad;
+    unsigned time;
+    int pad;
+    __forceinline void setTime() { unsigned lo; _ReadWriteBarrier(); *(volatile unsigned*)&lo = (unsigned)__rdtsc(); time = *(volatile unsigned*)&lo; }
 };
-
-struct A812_Mon {
-    unsigned int pad0;
-    A812_MonEntry* cur;
-    unsigned int pad8;
-    A812_MonEntry* end;
+struct MonitorStream {
+    int pad0;
+    char* cur;
+    int pad8;
+    char* end;
+    static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
 };
-
-static inline void monPush(const char* name) {
-    A812_Mon* m = (A812_Mon*)TlsGetValue(DAT_0195b8f8);
-    A812_MonEntry* e = m->cur;
-    if (e < m->end) {
-        e->name = name;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        e->tsc = t;
-        m->cur = e + 1;
+__forceinline void TM_R(const char* n, unsigned& lo) {
+    MonitorStream& s = MonitorStream::getInstance();
+    TimerCommand* h = (TimerCommand*)s.cur;
+    if (h < (TimerCommand*)s.end) {
+        h->name = n;
+        _ReadWriteBarrier(); *(volatile unsigned*)&lo = (unsigned)__rdtsc(); h->time = *(volatile unsigned*)&lo;
+        s.cur = (char*)(h + 1);
     }
 }
 
-struct __declspec(align(16)) A812_Vec4 {
-    float x, y, z, w;
+typedef float hkReal;
+namespace hkMath {
+    inline hkReal sqrt(hkReal r) { return (hkReal)::sqrt(r); }
+    inline hkReal sqrtInverse(hkReal r) { return 1.0f / hkMath::sqrt(r); }
+}
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
+    __forceinline void setMul4(hkReal s, const hkVector4& a) { x = s * a.x; y = s * a.y; z = s * a.z; w = s * a.w; }
+    __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { x = a.x + b.x * r; y = a.y + b.y * r; z = a.z + b.z * r; w = a.w + b.w * r; }
+};
+extern const hkVector4 g_xAxis;   // 0x1164200
+struct hkTransform { hkVector4 rot[3]; hkVector4 t; const hkVector4& getTranslation() const { return t; } };
+struct hkMotionState { hkTransform m_transform; };
+struct hkpSphereShape { char pad_0[0x10]; hkReal m_radius; hkReal getRadius() const { return m_radius; } };
+struct hkCdBody {
+    const hkpSphereShape* m_shape;
+    int m_shapeKey;
+    const hkMotionState* m_motion;
+    const hkpSphereShape* getShape() const { return m_shape; }
+    const hkTransform& getTransform() const { return m_motion->m_transform; }
+};
+struct hkpCollisionInput { int pad_0; hkReal m_tolerance; };
+struct hkContactPoint {
+    hkVector4 m_position;
+    hkVector4 m_separatingNormal;
+    hkVector4& getSeparatingNormal() { return m_separatingNormal; }
+    void setDistance(hkReal d) { m_separatingNormal.w = d; }
+};
+struct hkpCdPoint {
+    hkContactPoint m_contact;
+    const hkCdBody& m_cdBodyA;
+    const hkCdBody& m_cdBodyB;
+    hkpCdPoint(const hkCdBody& a, const hkCdBody& b) : m_cdBodyA(a), m_cdBodyB(b) {}
+};
+struct hkpCdPointCollector {
+    virtual ~hkpCdPointCollector();
+    virtual void addCdPoint(const hkpCdPoint& point);
 };
 
-struct A812_Shape {
-    char pad00[0x10];
-    float m_radius;
-};
+struct hkBool { char m_bool; hkBool(bool b) : m_bool(b) {} operator bool() const { return m_bool != 0; } };
 
-struct A812_Transform {
-    char pad00[0x30];
-    A812_Vec4 m_pos;
-};
-
-struct A812_Body {
-    A812_Shape* m_shape;
-    void* pad04;
-    A812_Transform* m_xform;
-};
-
-struct A812_Input {
-    float pad00;
-    float m_tol;
-};
-
-struct A812_Contact {
-    A812_Vec4 m_pos;
-    A812_Vec4 m_normal;
-};
-
-struct A812_Collector {
-    virtual void vf00();
-    virtual void addContactPoint(const A812_Contact* c);
-};
-
-struct hkSphereSphereAgent {
-    void __thiscall vf03(const A812_Body* bA, const A812_Body* bB, const A812_Input* input, A812_Collector* col);
-};
-
-void __thiscall hkSphereSphereAgent::vf03(const A812_Body* bA, const A812_Body* bB, const A812_Input* input, A812_Collector* col) {
-    monPush("TtSphereSphere");
-
-    const A812_Shape* sA = bA->m_shape;
-    const A812_Shape* sB = bB->m_shape;
-    const A812_Vec4* pA = &bA->m_xform->m_pos;
-    const A812_Vec4* pB = &bB->m_xform->m_pos;
-
-    A812_Vec4 d;
-    d.x = pA->x - pB->x;
-    d.y = pA->y - pB->y;
-    d.z = pA->z - pB->z;
-    d.w = pA->w - pB->w;
-
-    float distSq = d.y * d.y + d.x * d.x + d.z * d.z;
-    float sumR = sA->m_radius + sB->m_radius + input->m_tol;
-    if (distSq < sumR * sumR) {
-        A812_Contact c;
-        float dist;
-        if (distSq > 0.0f) {
-            float inv = 1.0f / sqrtf(distSq);
-            c.m_normal.x = inv * d.x;
-            c.m_normal.y = d.y * inv;
-            c.m_normal.z = d.z * inv;
-            c.m_normal.w = d.w * inv;
-            dist = inv * distSq;
+__forceinline bool getClosestPointInl(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkpCollisionInput& input, hkContactPoint& point, hkReal& distSquared, hkReal& dist)
+{
+    const hkpSphereShape* sA = bodyA.getShape();
+    const hkpSphereShape* sB = bodyB.getShape();
+    const hkVector4& posA = bodyA.getTransform().getTranslation();
+    const hkVector4& posB = bodyB.getTransform().getTranslation();
+    hkVector4 vec; vec.setSub4(posA, posB);
+    distSquared = vec.dot3(vec);
+    hkReal radiusSum = sA->getRadius() + sB->getRadius() + input.m_tolerance;
+    if (distSquared < radiusSum * radiusSum) {
+        if (distSquared > 0.0f) {
+            hkReal invDist = hkMath::sqrtInverse(distSquared);
+            point.getSeparatingNormal().setMul4(invDist, vec);
+            dist = distSquared * invDist;
         } else {
             dist = 0.0f;
-            c.m_normal.x = DAT_01164200;
-            c.m_normal.y = DAT_01164204;
-            c.m_normal.z = DAT_01164208;
+            point.m_separatingNormal.x = g_xAxis.x;
+            point.m_separatingNormal.y = g_xAxis.y;
+            point.m_separatingNormal.z = g_xAxis.z;
         }
-        float rA = sA->m_radius;
-        float rB = sB->m_radius;
-        c.m_pos.x = pB->x + rB * c.m_normal.x;
-        c.m_pos.y = c.m_normal.y * rB + pB->y;
-        c.m_pos.z = c.m_normal.z * rB + pB->z;
-        c.m_pos.w = rB * c.m_normal.w + pB->w;
-        c.m_normal.w = dist - (rA + rB);
-        col->addContactPoint(&c);
+        hkReal rA = sA->getRadius();
+        hkReal rB = sB->getRadius();
+        point.m_position.setAddMul4(posB, point.m_separatingNormal, sB->getRadius());
+        point.setDistance(dist - (rB + rA));
+        return true;
     }
+    return false;
+}
 
-    monPush(&DAT_00f2f250);
+// FUNCTION: 00a81200
+void vf03(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkpCollisionInput& input, hkpCdPointCollector& collector)
+{
+    // one slot shared by both timer rdtsc temps and distSquared/dist (original slot packing)
+    union { unsigned lo; hkReal ds; hkReal d; } u;
+    TM_R("TtSphereSphere", u.lo);
+    hkpCdPoint event(bodyA, bodyB);
+    if (getClosestPointInl(bodyA, bodyB, input, event.m_contact, u.ds, u.d)) {
+        collector.addCdPoint(event);
+    }
+    TM_R("Et", u.lo);
 }

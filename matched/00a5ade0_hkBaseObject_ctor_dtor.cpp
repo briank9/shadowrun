@@ -1,34 +1,43 @@
-// STATUS: 7.7% 4-array destructor, member ordering/flag test differs
-// FLAGS: /O2 /Gy /EHsc /GS-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
-extern "C" unsigned long g_tls_mem;
-struct ThreadMem {
-    void __thiscall freeBlock(void* p, int size, int tag);
+// STATUS: 63.1% (from twin 00a5ac70)
+// FUNCTION: 00a5ade0
+// FLAGS: /O2 /Gy /EHs-c-
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern "C" unsigned long g_tlsIndex;
+
+struct hkMemory {
+    void deallocateChunk(void* p, int nbytes, int cls);
 };
+
 template <typename T>
 struct hkArray {
-    T* data;
-    int size;
-    int capAndFlags;
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+
     ~hkArray() {
-        if (capAndFlags >= 0) {
-            int cap = capAndFlags & 0x3fffffff;
-            ThreadMem* tm = (ThreadMem*)TlsGetValue(g_tls_mem);
-            tm->freeBlock(data, cap * sizeof(T), 0x15);
+        if ((m_capacityAndFlags & 0x80000000) == 0) {
+            int cap = m_capacityAndFlags & 0x3fffffff;
+            hkMemory* mem = (hkMemory*)TlsGetValue(g_tlsIndex);
+            mem->deallocateChunk(m_data, cap * (int)sizeof(T), 0x15);
         }
     }
 };
-struct Base {
-    virtual ~Base();
-    int ref;
+
+struct hkBaseObject {
+    virtual ~hkBaseObject() {}
 };
-struct SubStorage : Base {
-    hkArray<int> a0;
-    hkArray<char> a1;
-    hkArray<int> a2;
-    hkArray<short> a3;
-    ~SubStorage();
+
+struct MeshSubpartStorage : public hkBaseObject {
+    int m_pad;
+    hkArray<int> m_a;
+    hkArray<short> m_b;
+    hkArray<int> m_c;
+    hkArray<char> m_d;
+    hkArray<int> m_e;
+    hkArray<short> m_f;
+
+    virtual ~MeshSubpartStorage();
 };
-// FUNCTION: 00a5ade0
-SubStorage::~SubStorage() {
+
+MeshSubpartStorage::~MeshSubpartStorage() {
 }

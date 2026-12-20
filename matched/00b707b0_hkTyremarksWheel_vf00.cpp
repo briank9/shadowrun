@@ -1,43 +1,50 @@
-// FUNCTION: 0x00b707b0
-extern void* g_vtbl;
-extern void* g_baseVtbl;
-extern unsigned int g_tls;
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
+// STATUS: 52.5% (from twin 00ae3ba0)
+// FLAGS: /O2 /Gy
 
-struct Pool {
-    void FreeBlock(void* p, int size, int tag);
+typedef unsigned int DWORD;
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);
+extern DWORD g_tlsIndex;
+
+struct hkMemory {
+    void freeBlock(void* p, unsigned int size, int tag);
 };
 
-struct hkArray32 {
+struct hkArray {
     void* m_data;
     int m_size;
     int m_capacityAndFlags;
-    ~hkArray32() {
-        int cap = m_capacityAndFlags;
-        if (cap >= 0) {
-            Pool* p = (Pool*)TlsGetValue(g_tls);
-            p->FreeBlock(m_data, (cap & 0x3fffffff) << 5, 0x15);
+
+    ~hkArray() {
+        if ((m_capacityAndFlags & 0x80000000) == 0) {
+            int cap = m_capacityAndFlags & 0x3fffffff;
+            hkMemory* mem = (hkMemory*)TlsGetValue(g_tlsIndex);
+            mem->freeBlock(m_data, cap, 0x15);
         }
     }
 };
 
-struct hkTyremarksWheel {
-    void* m_vtbl;
-    unsigned short m_memSizeAndFlags;
-    short m_ref;
-    char pad8[0x8];
-    hkArray32 m_arr;
-
-    void* vf00(unsigned int flags);
+struct hkBaseObject {
+    virtual ~hkBaseObject() {}
 };
 
-void* hkTyremarksWheel::vf00(unsigned int flags) {
-    m_vtbl = &g_vtbl;
-    m_arr.~hkArray32();
-    m_vtbl = &g_baseVtbl;
-    if (flags & 1) {
-        Pool* p = (Pool*)TlsGetValue(g_tls);
-        p->FreeBlock(this, m_memSizeAndFlags, 0xb);
+struct hkReferencedObject : hkBaseObject {
+    unsigned short m_memSizeAndFlags;
+    short m_referenceCount;
+
+    static void operator delete(void* p) {
+        hkReferencedObject* obj = (hkReferencedObject*)p;
+        hkMemory* mem = (hkMemory*)TlsGetValue(g_tlsIndex);
+        mem->freeBlock(obj, obj->m_memSizeAndFlags, 0x26);
     }
-    return this;
+};
+
+struct hkMoppCode : hkReferencedObject {
+    char m_pad08[0x8];
+    hkArray m_code;
+
+    virtual ~hkMoppCode();
+};
+
+// FUNCTION: 00b707b0
+hkMoppCode::~hkMoppCode() {
 }

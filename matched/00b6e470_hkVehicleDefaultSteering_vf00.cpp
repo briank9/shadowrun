@@ -1,37 +1,37 @@
-// STATUS: PARTIAL
-// hkVehicleDefaultSteering::vf00 (00b6e470)
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long g_hkThreadMemoryTls;
-struct hkThreadMemory {
-  void deallocateChunk(void* p, int size, int tag);
-  static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+// FUNCTION: 00b6e470
+// STATUS: 49.5% (from twin 00b6e470)
+struct Pool {
+    void FreeBlock(void* p, int size, int tag);
 };
-class hkReferencedObject {
-public:
-  virtual ~hkReferencedObject() throw() {}
-  unsigned short m_memSizeAndFlags;
-  short m_referenceCount;
-  static void operator delete(void* p) {
-    hkReferencedObject* o = (hkReferencedObject*)p;
-    hkThreadMemory::getInstance().deallocateChunk(o, o->m_memSizeAndFlags, 0xb);
-  }
-};
+extern unsigned int g_tls;
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
+extern void* g_baseVtbl;
 struct hkArray {
-  void* m_data;
-  int m_size;
-  int m_capacityAndFlags;
-  ~hkArray() {
-    if (m_capacityAndFlags >= 0) {
-      hkThreadMemory::getInstance().deallocateChunk(m_data, m_capacityAndFlags & 0x3fffffff, 0x15);
+    void* m_data;
+    int m_size;
+    unsigned int m_capAndFlags;
+    ~hkArray() {
+        if ((m_capAndFlags & 0x80000000u) == 0) {
+            int cap = m_capAndFlags & 0x3fffffff;
+            Pool* pool = (Pool*)TlsGetValue(g_tls);
+            pool->FreeBlock(m_data, cap * 0x20, 0x15);
+        }
     }
-  }
 };
-class hkVehicleDefaultSteering : public hkReferencedObject {
-public:
-  int m_8;
-  int m_c;
-  hkArray m_10;
-  virtual ~hkVehicleDefaultSteering() throw() {}
+struct hkVehicleDefaultSteering {
+    void* m_vtbl;
+    unsigned short m_memSizeAndFlags;
+    short m_referenceCount;
+    int pad8[2];
+    hkArray m_arr;
+    void* scalar_dtor(unsigned char flags);
 };
-// FUNCTION: 00b6e470 ??_GhkVehicleDefaultSteering@@UAEPAXI@Z
-hkVehicleDefaultSteering* make() { return new hkVehicleDefaultSteering(); }
+void* hkVehicleDefaultSteering::scalar_dtor(unsigned char flags) {
+    m_arr.~hkArray();
+    m_vtbl = &g_baseVtbl;
+    if (flags & 1) {
+        Pool* pool = (Pool*)TlsGetValue(g_tls);
+        pool->FreeBlock(this, m_memSizeAndFlags, 0x16);
+    }
+    return this;
+}

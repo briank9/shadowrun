@@ -1,15 +1,4 @@
-// FUNCTION: 0x006f6990
-// NAME: FUN_006f6990
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy
-struct Elem { unsigned int a; unsigned int b; };
-typedef void (__cdecl *AdjustHeapFn)(Elem*, int, int, Elem, int);
-
-void __cdecl FUN_006f6990(Elem* first, Elem* last, int pred) {
-    if (last - first > 1) {
-        Elem val = last[-1];
-        last[-1] = first[0];
-        AdjustHeapFn adjust = (AdjustHeapFn)0x006f6550;
-        adjust(first, 0, (int)(last - 1 - first), val, pred);
-    }
-}
+// STATUS: 35.3% (from twin 006f68c0)
+void __cdecl Helper_006f6990(int a, int b, int c, int d, int e);
+// FUNCTION: 006f6990
+void __cdecl Range_006f6990(int a, int b, int c) { if (((b - a) & -8) > 8) Helper_006f6990(a, b, c, 0, 0); }

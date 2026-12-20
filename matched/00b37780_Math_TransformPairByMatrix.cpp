@@ -1,4 +1,4 @@
-// STATUS: 96.5% x87 operand form for col1.y/col1.z products (fld mem;fmul st(i) vs fld st(i);fmul mem); source operand order, inline Havok helpers, v[4], names had no effect
+// STATUS: 97.6%
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
@@ -31,7 +31,7 @@ void Shape::getSupport(const hkVector4& dir, Vertex& out)
     n.x = -dir.x; n.y = -dir.y; n.z = -dir.z; n.w = -dir.w;
     hkVector4 d;
     d.x = col0.x * n.x + col0.y * n.y + col0.z * n.z;
-    d.y = col1.x * n.x + col1.y * n.y + col1.z * n.z;
+    d.y = col1.x * n.x + col1.z * n.z + col1.y * n.y;
     d.z = col2.x * n.x + col2.y * n.y + col2.z * n.z;
     d.w = 0.0f;
     shapeB->getSupportingVertex(d, out.b);

@@ -1,11 +1,11 @@
-// STATUS: PARTIAL (93.4%)
+// STATUS: MATCH
 // FUNCTION: 0x00ad3340
 // FLAGS: /O2 /Gy
 
 __declspec(align(16)) struct hkVector4 {
     float x, y, z, w;
     __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, float t) {
-        float s = 1.0f - t;
+        float const& s = 1.0f - t;
         x = a.x * t + s * b.x;
         y = a.y * t + s * b.y;
         z = a.z * t + s * b.z;

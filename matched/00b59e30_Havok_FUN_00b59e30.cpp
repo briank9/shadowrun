@@ -1,26 +1,27 @@
-// FUNCTION: 0x00b59e30
-// 00b59e30  Havok::hk_00b59e30
-// FLAGS: /O2 /Gy /EHsc /MD
-
-struct Obj {
-    char pad_00[0x80];
-    int* m_data;
-    int m_size;
-
-    void remove(int val);
-};
-
-void Obj::remove(int val)
-{
-    int idx;
-    for (idx = 0; idx < m_size; ++idx) {
-        if (m_data[idx] == val) {
-            break;
+// STATUS: 56.8% (from twin 00ac3ef0)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+struct Arr {
+    int* data;
+    int size;
+    int indexOf(int val) const {
+        for (int i = 0; i < size; ++i) {
+            if (data[i] == val) return i;
+        }
+        return -1;
+    }
+    void removeAt(int idx) {
+        --size;
+        for (int i = idx; i < size; ++i) {
+            data[i] = data[i + 1];
         }
     }
-    if (idx == m_size) {
-        idx = -1;
-    }
-    m_size--;
-    m_data[idx] = m_data[m_size];
+};
+struct Foo {
+    char pad0[0x80];
+    Arr arr;
+    void __thiscall vf(int val);
+};
+// FUNCTION: 00b59e30
+void __thiscall Foo::vf(int val) {
+    arr.removeAt(arr.indexOf(val));
 }

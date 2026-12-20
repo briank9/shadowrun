@@ -1,41 +1,42 @@
-// FUNCTION: 0x00b57470
+// STATUS: 54.9% (from twin 00b589d0)
 // FLAGS: /O2 /Gy /EHsc
-extern unsigned int g_tls;
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
-
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
+extern "C" unsigned long g_tls;
 struct Pool {
-    void* Alloc(int size, int tag);
+    void* __thiscall alloc(int size, int id);
 };
-struct Body {
-    void* m_0;
-    int m_4;
+struct Pair {
+    int a;
+    int b;
+};
+struct Arg {
+    Pair* p;
+    int type;
 };
 struct hkMotorAction {
-    void* m_vtbl;
-    unsigned short m_memSize;
-    short m_ref;
-    int pad8;
-    int padc;
+    void* vt;
+    unsigned short m_memSizeAndFlags;
+    short m_refCount;
+    char pad8[8];
     int m_10;
     char pad14[0xc];
-    char m_20[0x10];
-    float m_30;
-    float m_34;
-    unsigned char m_38;
-
-    hkMotorAction* Ctor(void* b, void* v, float f1, float f2);
-    hkMotorAction* vf06(Body* a, Body* b);
+    float m_20, m_24, m_28, m_2c, m_30, m_34;
+    hkMotorAction* __thiscall init(int a, int b, int c);
+    hkMotorAction* __thiscall vf06(Arg* a1, Arg* a2);
 };
-
-hkMotorAction* hkMotorAction::vf06(Body* a, Body* b) {
-    if (a->m_4 != 1 || b->m_4 != 0) {
-        return 0;
-    }
-    Pool* p = (Pool*)TlsGetValue(g_tls);
-    hkMotorAction* obj = (hkMotorAction*)p->Alloc(0x40, 0x27);
-    obj->m_memSize = 0x40;
-    obj = obj->Ctor(*(void**)a->m_0, m_20, m_30, m_34);
-    obj->m_38 = m_38;
-    obj->m_10 = m_10;
-    return obj;
+// FUNCTION: 00b57470
+hkMotorAction* __thiscall hkMotorAction::vf06(Arg* a1, Arg* a2) {
+    if (a1->type != 2) return 0;
+    if (a2->type != 0) return 0;
+    Pool* pool = (Pool*)TlsGetValue(g_tls);
+    hkMotorAction* n = (hkMotorAction*)pool->alloc(0x40, 0x27);
+    n->m_memSizeAndFlags = 0x40;
+    hkMotorAction* r = n->init(a1->p->a, a1->p->b, m_10);
+    r->m_20 = m_20;
+    r->m_24 = m_24;
+    r->m_28 = m_28;
+    r->m_2c = m_2c;
+    r->m_30 = m_30;
+    r->m_34 = m_34;
+    return r;
 }

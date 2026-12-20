@@ -1,38 +1,27 @@
-// FLAGS: /O2 /Gy /GS-
-struct hkFinishLoadedObjectFlag {
-  int m_finishing;
-};
-struct hkSub {
-  void init(void* p);
-};
-struct __declspec(align(16)) hkData {
-  virtual void v0();
-  unsigned short m_memSizeAndFlags;
-  short m_referenceCount;
-  hkSub m_sub;
-  char pad[0x24];
-  hkData(hkFinishLoadedObjectFlag flag) : m_referenceCount(1) {
-    m_sub.init((void*)flag.m_finishing);
-  }
-};
-void* __cdecl createFn(hkFinishLoadedObjectFlag flag);
-void __cdecl finishFn(void* p);
-struct hkTypeInfo {
-  const char* m_typeName;
-  void* m_finishLoadedObjectFunction;
-  void* m_cleanupLoadedObjectFunction;
-  const void* m_vtable;
-};
-extern hkTypeInfo g_typeInfo;
-extern const char g_name[];
+// STATUS: 56.4% (from twin 00ac0330)
 // FUNCTION: 00ee2e20
-void __cdecl registerTypeInfo() {
-  hkFinishLoadedObjectFlag f;
-  hkData obj(f);
-  void* out;
-  obj.m_sub.init(&out);
-  g_typeInfo.m_typeName = g_name;
-  g_typeInfo.m_finishLoadedObjectFunction = (void*)createFn;
-  g_typeInfo.m_cleanupLoadedObjectFunction = (void*)finishFn;
-  g_typeInfo.m_vtable = out;
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+extern void* g_vt_fe97bc;
+struct Sub {
+    int f0;
+    int f4;
+    int f8;
+    void Call(int a);       // 0xad3210
+    void Call(int* out);    // 0xad3210
+};
+struct __declspec(align(16)) HkObj {
+    void* vt;               // +0x00
+    unsigned short memSize; // +0x04
+    unsigned short refCnt;  // +0x06
+    int f08;                // +0x08
+    Sub sub;                // +0x0c
+    char pad[0x28];
+};
+int __cdecl Havok_00ee2e20() {
+    HkObj o;
+    o.refCnt = 1;
+    o.vt = &g_vt_fe97bc;
+    o.sub.Call(o.sub.f8);
+    o.sub.Call((int*)&o);
+    return *(int*)&o;
 }

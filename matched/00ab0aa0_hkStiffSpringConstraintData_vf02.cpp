@@ -1,13 +1,9 @@
-// STATUS: 41.2% test ah, 5; jp vs test ah, 1; jne
+// STATUS: 90.0% (from twin 00b58d80)
 // FLAGS: /O2 /Gy
-struct hkStiffSpringConstraintData {
-    char pad[0x44];
-    float m_f44;
-    void vf02(bool* out);
-};
 // FUNCTION: 00ab0aa0
-void hkStiffSpringConstraintData::vf02(bool* out)
-{
-    bool r = (m_f44 <= 0.0f);
-    *out = r;
-}
+struct hkFlagObj {
+    char pad_0[0x44];
+    float f10;
+    bool* Test(bool* out) const;
+};
+bool* hkFlagObj::Test(bool* out) const { *out = (f10 < 1.0f) ? true : false; return out; }

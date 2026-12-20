@@ -1,98 +1,103 @@
-// FUNCTION: 0x00a89910
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHs-c- /GS-
+// STATUS: 39.6% (from twin 00a89b30)
+// FUNCTION: 00a89910
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 #include <intrin.h>
+#pragma intrinsic(__rdtsc)
+#pragma intrinsic(_ReadWriteBarrier)
 
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long g_tlsSlot; // 0x195b8f8
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long g_tlsTimer;
 
-struct hkTimerEntry {
-    const char* name;
-    unsigned int time;
-    unsigned int pad;
+struct hkTimerStream {
+    char pad0[4];
+    unsigned int* m_cur;
+    char pad8[4];
+    unsigned int* m_end;
 };
-struct hkTimerBuf {
-    int pad;
-    hkTimerEntry* cur;
-    int pad8;
-    hkTimerEntry* end;
-};
-static const char* s_end = "";
 
-struct hkShapeContainer {
-    virtual void v0(); virtual void v1();
-    virtual unsigned int getFirstKey() const; // +0x08
-    virtual unsigned int getNextKey(unsigned int oldKey) const; // +0x0c
-    virtual void v4();
-    virtual const void* getChildShape(unsigned int key, void* buf) const; // +0x14
-};
+static __forceinline void hkTimerEvent(const char* name) {
+    hkTimerStream* s = (hkTimerStream*)TlsGetValue(g_tlsTimer);
+    unsigned int* cur = s->m_cur;
+    if (cur < s->m_end) {
+        *cur = (unsigned int)name;
+        _ReadWriteBarrier();
+        volatile unsigned int t = (unsigned int)__rdtsc();
+        cur[1] = t;
+        s->m_cur = cur + 3;
+    }
+}
+
+struct hkBool { unsigned char m_bool; };
 
 struct hkShape {
-    char m_pad[0xc];
-    int m_type; // +0x0c
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual hkShapeContainer* getContainer(); // +0x10
+    char pad0[0x08];
+    int m_type;
+    virtual void vf00();
+    virtual void vf04();
+    virtual void vf08();
+    virtual void vf0C();
+    virtual const void* getContainer() const;
+};
+
+struct hkShapeContainer {
+    virtual ~hkShapeContainer();
+    virtual int getNumChildShapes() const;
+    virtual unsigned int getFirstKey() const;
+    virtual unsigned int getNextKey(unsigned int) const;
+    virtual unsigned int getCollisionFilterInfo(unsigned int) const;
+    virtual const hkShape* getChildShape(unsigned int key, char* buf) const;
 };
 
 struct hkCdBody {
-    hkShape* m_shape;   // +0x00
-    unsigned int m_key; // +0x04
-    const void* m_motion; // +0x08
-    hkCdBody* m_parent; // +0x0c
+    const hkShape* m_shape;
+    unsigned int m_shapeKey;
+    const void* m_motion;
+    const hkCdBody* m_parent;
 };
 
-struct hkBool {
-    char m_bool;
+struct hkShapeCollectionFilter {
+    virtual hkBool isCollisionEnabled(const void* input, const hkCdBody& a, const hkCdBody& b, const hkShapeContainer& container, unsigned int key) const;
 };
 
-struct hkShapeKeyFilter {
-    virtual hkBool test(void* mgr, const hkCdBody& bodyB, const hkCdBody& bodyA, hkShapeContainer* c, unsigned int key);
+typedef void (*DispatchFn)(const hkCdBody&, const hkCdBody&, const void*, void*, void*);
+
+struct hkCollisionDispatcher {
+    char pad0[0x194];
+    unsigned char m_matrix[32 * 32];
+    char pad594[0x40c];
+    struct Entry {
+        DispatchFn m_fn;
+        char pad[0x10];
+    } m_entries[32];
 };
 
-struct hkDisp {
-    unsigned char m_matrix[32 * 32]; // offset 0x194
-    typedef void (__thiscall *FnProcess)(void* agent, hkCdBody* a, hkCdBody* b, void* mgr, void* out);
-    FnProcess getFn(int tA, int tB);
+struct hkProcessCollisionInput {
+    hkCollisionDispatcher* m_dispatcher;
+    void* m_weld;
+    hkShapeCollectionFilter* m_filter;
 };
 
-struct hkMgr {
-    hkDisp* m_disp; // +0x00
-    int m_pad4;
-    hkShapeKeyFilter* m_filter; // +0x08
+struct __declspec(align(16)) ShapeBuffer {
+    char data[512];
 };
 
-void __cdecl hk_00a89910(hkCdBody* bodyA, hkCdBody* bodyB, hkMgr* mgr, void* out) {
-    hkTimerBuf* tb = (hkTimerBuf*)TlsGetValue(g_tlsSlot);
-    if (tb->cur < tb->end) {
-        tb->cur->name = "TtShapeCollection";
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        tb->cur->time = t;
-        tb->cur++;
-    }
-    hkShapeContainer* container = bodyA->m_shape->getContainer();
+extern "C" void hk_00a89910(hkCdBody* bodyA, hkCdBody* bodyB, hkProcessCollisionInput* input, void* param4, void* param5)
+{
+    hkTimerEvent("TtShapeCollection");
+    const hkShapeContainer* container = (const hkShapeContainer*)bodyA->m_shape->getContainer();
     hkCdBody childBody;
     childBody.m_motion = bodyA->m_motion;
     childBody.m_parent = bodyA;
     int typeB = bodyB->m_shape->m_type;
-    char buf[0x200];
     for (unsigned int key = container->getFirstKey(); key != (unsigned int)-1; key = container->getNextKey(key)) {
-        hkBool ok = mgr->m_filter->test(mgr, *bodyB, *bodyA, container, key);
-        if (ok.m_bool != 0) {
-            const hkShape* cs = (const hkShape*)container->getChildShape(key, buf);
-            childBody.m_shape = (hkShape*)cs;
-            childBody.m_key = key;
-            int idx = mgr->m_disp->m_matrix[cs->m_type * 32 + typeB];
-            void* fn = ((void**)mgr->m_disp)[idx * 5 + 0x7b];
-            ((void (__thiscall *)(void*, hkCdBody*, hkCdBody*, hkMgr*, void*))fn)(&childBody, bodyB, &childBody, mgr, out);
+        if (input->m_filter->isCollisionEnabled(input, *bodyB, *bodyA, *container, key).m_bool) {
+            ShapeBuffer buf;
+            const hkShape* child = container->getChildShape(key, buf.data);
+            childBody.m_shape = child;
+            childBody.m_shapeKey = key;
+            int idx = input->m_dispatcher->m_matrix[child->m_type * 32 + typeB];
+            input->m_dispatcher->m_entries[idx].m_fn(childBody, *bodyB, input, param4, param5);
         }
     }
-    tb = (hkTimerBuf*)TlsGetValue(g_tlsSlot);
-    if (tb->cur < tb->end) {
-        tb->cur->name = s_end;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        tb->cur->time = t;
-        tb->cur++;
-    }
+    hkTimerEvent("");
 }

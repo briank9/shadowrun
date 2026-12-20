@@ -1,65 +1,91 @@
-// STATUS: 4.1% ProfStream rdtsc wrapper around Mopp query
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// STATUS: 13.7% (from twin 00a61c70)
+// FUNCTION: 00a61d40
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
+
 #include <intrin.h>
 #pragma intrinsic(__rdtsc)
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
-extern "C" unsigned long g_tls;
-struct ProfEntry {
-    const char* name;
-    volatile unsigned int time;
-    int pad8;
-};
-struct ProfStream {
+#pragma intrinsic(_ReadWriteBarrier)
+
+extern "C" {
+    __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+}
+
+extern unsigned long g_hkMonitorTlsIndex;
+extern const char g_str_fcd5f0[];
+extern const char g_str_f2f250[];
+
+struct HkMonitorStream {
     int pad0;
-    ProfEntry* cur;
+    char* m_end;
     int pad8;
-    ProfEntry* end;
-    void log(const char* s) {
-        ProfEntry* p = cur;
-        if (p < end) {
-            p->name = s;
-            volatile unsigned int t = (unsigned int)__rdtsc();
-            p->time = t;
-            cur = p + 1;
-        }
-    }
+    char* m_capacity;
 };
-struct Child {
-    char pad0[0x8];
-    int m_8;
+
+struct HkStreamEntry12 {
+    const char* name;
+    unsigned int time;
+    int pad8;
 };
-struct MoppCode {
+
+struct hkShapeRayCastOutput {
+    int depth;
+    char pad4[0x1c];
+    int keys[8];
+    int hitDepth;
+};
+
+struct hkShapeContainer {
     char pad0[0x10];
-    char code[1];
 };
-struct Query {
-    MoppCode* mopp;
-    int pad4;
-    int m_8;
-    Child* child;
-    char pad10[0x40];
-    int m_50;
-    int m_54;
-    char pad58[0x20];
-    void __thiscall run(char* code, void* shape, void* a, Query* self, void* c);
+
+struct hkMoppScratch {
+    __declspec(align(16)) char buf[0x40];
+    int f40;
+    int f44;
+    char pad48[0x20];
+    void __thiscall Call_af19f0(char* out, hkShapeContainer* sc, int f18, int p2, hkShapeRayCastOutput* p3);
 };
+
 struct hkMoppBvTreeShape {
     char pad0[0x14];
-    MoppCode* mopp;
-    void* shape;
-    void __thiscall vf03(void* a, Child* b, void* c);
+    hkShapeContainer* m_child;
+    int m_f18;
+
+    char* vf03(char* out, int p2, hkShapeRayCastOutput* p3);
 };
+
+static __forceinline unsigned int readTsc() {
+    volatile unsigned int t = (unsigned int)__rdtsc();
+    return t;
+}
+
 // FUNCTION: 00a61d40
-void __thiscall hkMoppBvTreeShape::vf03(void* a, Child* b, void* c) {
-    ((ProfStream*)TlsGetValue(g_tls))->log("TtrcMopp");
-    Query q;
-    q.child = b;
-    q.m_8 = b->m_8;
-    q.mopp = mopp;
-    q.m_50 = 0;
-    q.m_54 = 0;
-    q.pad4 = 0;
-    char* code = q.mopp ? q.mopp->code : 0;
-    q.run(code, shape, a, &q, c);
-    ((ProfStream*)TlsGetValue(g_tls))->log("end_label");
+char* hkMoppBvTreeShape::vf03(char* out, int p2, hkShapeRayCastOutput* p3) {
+    HkMonitorStream* ms = (HkMonitorStream*)TlsGetValue(g_hkMonitorTlsIndex);
+    if (ms->m_end < ms->m_capacity) {
+        HkStreamEntry12* e = (HkStreamEntry12*)ms->m_end;
+        e->name = g_str_fcd5f0;
+        _ReadWriteBarrier();
+        e->time = readTsc();
+        ms->m_end = (char*)(e + 1);
+    }
+    p3->hitDepth++;
+    hkMoppScratch sc;
+    sc.f40 = 0;
+    sc.f44 = 0;
+    hkShapeContainer* child = m_child ? (hkShapeContainer*)((char*)m_child + 0x10) : 0;
+    sc.Call_af19f0(out, child, m_f18, p2, p3);
+    p3->hitDepth--;
+    if (*out != 0) {
+        p3->keys[p3->hitDepth] = 0;
+    }
+    HkMonitorStream* ms2 = (HkMonitorStream*)TlsGetValue(g_hkMonitorTlsIndex);
+    if (ms2->m_end < ms2->m_capacity) {
+        HkStreamEntry12* e = (HkStreamEntry12*)ms2->m_end;
+        e->name = g_str_f2f250;
+        _ReadWriteBarrier();
+        e->time = readTsc();
+        ms2->m_end = (char*)(e + 1);
+    }
+    return out;
 }

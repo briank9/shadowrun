@@ -1,33 +1,33 @@
-// STATUS: 34.4% (from twin 006824e0)
+// STATUS: 36.4% (from twin 0068d910)
 namespace Netlib {
 struct Moniker {
-    virtual void apply();
-    struct Name { char buffer[64]; } name;
-    int pad;
-    Moniker(const Moniker& m) : name(m.name) {}
+    virtual void Format();
+    wchar_t name[32];
 };
 struct Id {
-    unsigned low, high;
-    Id(const Id& id) : low(id.low), high(id.high) {}
+    unsigned __int64 key;
 };
 struct UserIdentifier : Id, Moniker {
-    virtual void apply();
+    virtual void Format();
+};
+struct Message {
+    virtual void Dispatch();
+    unsigned type, recipient, flags;
+    Message(unsigned t, unsigned r) : type(t), recipient(r), flags(0) {}
 };
 }
-
 namespace PCNetwork {
-extern int g_messageType;
-struct Header {
-    int type, result, flags;
-    Header(int r) : type(g_messageType), result(r), flags(0) {}
-};
-struct VoteResultMessage : Header {
-    virtual void send();
+extern unsigned messageType;
+struct PartyMemberResponseMessage : Netlib::Message {
     Netlib::UserIdentifier user;
-    VoteResultMessage(int, const Netlib::UserIdentifier&);
+    unsigned result;
+    virtual void Dispatch();
+    PartyMemberResponseMessage(unsigned, const Netlib::UserIdentifier&, const unsigned&);
 };
 
 // FUNCTION: 00682250
-VoteResultMessage::VoteResultMessage(int result, const Netlib::UserIdentifier& id)
-    : Header(result), user(id) {}
+PartyMemberResponseMessage::PartyMemberResponseMessage(
+        unsigned destination, const Netlib::UserIdentifier& id, const unsigned& code)
+    : Message(messageType, destination), user(id), result(code) {
+}
 }

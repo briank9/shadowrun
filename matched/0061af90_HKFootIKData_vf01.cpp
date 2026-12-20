@@ -1,76 +1,75 @@
-// STATUS: 14.7% 327B vs 326B; all 16 stream reads and sin(m_84) temp spill match; 1B shift in prologue
-// FUNCTION: 0061af90
-// FLAGS: /O2 /Gy
-#include <cmath>
+// STATUS: 24.3% (from twin 007e25c0)
+struct Table;
+extern Table* g_1957ca0;
+
+struct Id {
+  unsigned v;
+  Id(const Id& src, Table* t);   // 0x0048dec0 Table_FindIndexBinary
+};
 
 struct Stream {
-    virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void read(void* dst, int size);
+  virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+  virtual void s04(); virtual void s05();
+  virtual void Read(void* dst, int size);   // +0x18
 };
 
-struct Version {
-    int pad[3];
-    int m_c;
+struct Ctx { char pad_0[0xc]; int count; };
+struct Buf { void* p; int n; };
+void Vec4_Resize(Stream* s, Buf* b);        // 0x6bfce0
+
+namespace sr {
+struct TechModel {
+  virtual void vf00();
+  virtual void vf01(Stream* s, const Id& id, Ctx* c);   // 0x007e46b0
+};
+struct GrappleModel : TechModel {
+  virtual void vf01(Stream* s, const Id& id, Ctx* c);
+  char pad_4[0x40 - 4];
+  char fb8[8];
+  float fc0, fc4, fc8, fcc, fd0, fd4, fd8;
+  char fdc[12];
+  char fe8[8];
+  char ff0[8];
+  char ff8[8];
+  char f100[8];
+  char f108[8];
+  char f110[8];
+  char f118[8];
+  char f120[8];
+  char f128[8];
+  char f130[8];
+  char f138[8];
+  Buf b140;
+  Buf b148;
 };
 
-struct Table {
-    int findIndex(void* p2, void* tag, Version* ver);
-};
-
-extern "C" void* g_footIkTag;
-
-struct HKFootIKData {
-    char pad0[0x40];
-    char m_40;
-    char pad41[3];
-    float m_44;
-    float m_48[3];
-    float m_54;
-    float m_58;
-    float m_5c;
-    float m_60;
-    float m_64;
-    float m_68;
-    float m_6c;
-    float m_70;
-    float m_74;
-    float m_78;
-    float m_7c;
-    float m_80;
-    float m_84;
-    float m_88;
-
-    void loadBase(Stream* s, int idx, Version* ver);
-    void vf01(Stream* s, void* p2, Version* ver);
-};
-
-void HKFootIKData::vf01(Stream* s, void* p2, Version* ver) {
-    Table tbl;
-    int idx = tbl.findIndex(p2, g_footIkTag, ver);
-    loadBase(s, idx, ver);
-    if (ver->m_c <= 0) {
-        s->read(&m_40, 1);
-        s->read(&m_80, 4);
-        s->read(&m_84, 4);
-        s->read(&m_44, 4);
-        s->read(m_48, 0xc);
-        s->read(&m_54, 4);
-        s->read(&m_58, 4);
-        s->read(&m_5c, 4);
-        s->read(&m_60, 4);
-        s->read(&m_64, 4);
-        s->read(&m_68, 4);
-        s->read(&m_6c, 4);
-        s->read(&m_70, 4);
-        s->read(&m_74, 4);
-        s->read(&m_78, 4);
-        s->read(&m_7c, 4);
-        float s_val = (float)std::sin(m_84);
-        m_88 = s_val;
-    }
+// FUNCTION: 0061af90
+void GrappleModel::vf01(Stream* s, const Id& id, Ctx* c)
+{
+  TechModel::vf01(s, Id(id, g_1957ca0), c);
+  if (c->count <= 0) {
+    s->Read(fb8, 1);
+    s->Read(&fc0, 4);
+    s->Read(&fc4, 4);
+    s->Read(&fc8, 4);
+    s->Read(&fcc, 4);
+    s->Read(&fd0, 4);
+    s->Read(&fd4, 4);
+    s->Read(&fd8, 4);
+    s->Read(fdc, 12);
+    s->Read(fe8, 8);
+    s->Read(ff0, 8);
+    s->Read(ff8, 8);
+    s->Read(f100, 8);
+    s->Read(f108, 4);
+    s->Read(f110, 8);
+    s->Read(f118, 8);
+    s->Read(f120, 8);
+    s->Read(f128, 8);
+    s->Read(f130, 8);
+    s->Read(f138, 8);
+    Vec4_Resize(s, &b140);
+    Vec4_Resize(s, &b148);
+  }
+}
 }

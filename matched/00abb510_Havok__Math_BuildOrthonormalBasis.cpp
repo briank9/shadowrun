@@ -1,84 +1,91 @@
-// STATUS: 13.9% x87 orthonormal basis temp scheduling
-// FUNCTION: 00abb510
-// NAME: Havok::Math_BuildOrthonormalBasis
-// FLAGS: /O2 /Gy /EHsc
-
+// COMPILER: RTM
+// STATUS: MATCH (from twin 00abb510)
+// FLAGS: /O2 /Gy
+// hkLimitedHingeConstraintData::setInWorldSpace(bodyA, bodyB, pivot, axis)
 #include <math.h>
-
+typedef float hkReal;
+namespace hkMath {
+    inline hkReal fabs(hkReal r) { return fabsf(r); }
+}
+struct hkTransform;
 struct __declspec(align(16)) hkVector4 {
-    float x, y, z, w;
-    float& operator()(int i) { return (&x)[i]; }
-    const float& operator()(int i) const { return (&x)[i]; }
+    hkReal x, y, z, w;
+    hkReal& operator()(int i) { return (&x)[i]; }
+    const hkReal& operator()(int i) const { return (&x)[i]; }
+    void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+    void setZero4() { x = y = z = w = 0.0f; }
+    hkReal lengthSquared3() const { return x * x + y * y + z * z; }
+    void mul4(hkReal s) { x = s * x; y = s * y; z = s * z; w = s * w; }
+    __forceinline void normalize3() {
+        hkReal l2 = lengthSquared3();
+        hkReal inv;
+        if (l2 != 0.0f) inv = 1.0f / (hkReal)sqrt(l2);
+        else inv = 0.0f;
+        mul4(inv);
+    }
+    void setCross(const hkVector4& v1, const hkVector4& v2) {
+        const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1);
+        const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2);
+        const hkReal nz = v1(0) * v2(1) - v1(1) * v2(0);
+        set(nx, ny, nz, 0.0f);
+    }
+    struct hkRotation;
+    void setRotatedInverseDir(const hkRotation& r, const hkVector4& v);        // 0xb3c140
+    void setTransformedInversePos(const hkTransform& t, const hkVector4& v);   // 0xb3c030
 };
+struct hkVector4::hkRotation { hkVector4 col[3]; };
+typedef hkVector4::hkRotation hkRotation;
+struct hkTransform { hkRotation rot; hkVector4 trans; const hkRotation& getRotation() const { return rot; } };
 
-struct hkTransform {
-    float m[4][4];
-    void set(int col, const hkVector4& v);
-};
+__forceinline void calculatePerpendicularVector(const hkVector4& vectorIn, hkVector4& biVectorOut)
+{
+    int min = 0;
+    int ok1 = 1;
+    int ok2 = 2;
 
-struct Helper {
+    hkReal a0 = hkMath::fabs(vectorIn(0));
+    hkReal a1 = hkMath::fabs(vectorIn(1));
+    hkReal a2 = hkMath::fabs(vectorIn(2));
+
+    if (a1 < a0) {
+        ok1 = 0;
+        min = 1;
+        a0 = a1;
+    }
+    if (a2 < a0) {
+        ok2 = min;
+        min = 2;
+    }
+    biVectorOut.setZero4();
+    biVectorOut(ok1) = vectorIn(ok2);
+    biVectorOut(ok2) = -vectorIn(ok1);
+}
+
+struct ConstraintData {
     char pad[0x20];
-    int m_c20[4]; // +0x20
-    int m_c30[4]; // +0x30
-    int m_c40[4]; // +0x40
-    int m_c50[4]; // +0x50
-    int m_c60[4]; // +0x60
-    int m_c70[4]; // +0x70
-    int m_c80[4]; // +0x80
-    int m_c90[4]; // +0x90
-
-    void __stdcall Math_BuildOrthonormalBasis(hkTransform& tA, hkTransform& tB, const hkVector4& pivot, const hkVector4& axis);
+    hkTransform transA;   // 0x20
+    hkTransform transB;   // 0x60
+    void setInWorldSpace(const hkTransform& bodyA, const hkTransform& bodyB, const hkVector4& pivot, const hkVector4& axis);
 };
 
-void CopyVec(void* slot, hkTransform& t, const hkVector4& v);
-void TransformPt(void* slot, hkTransform& t, const hkVector4& p);
-
-void __stdcall Helper::Math_BuildOrthonormalBasis(hkTransform& tA, hkTransform& tB, const hkVector4& pivot, const hkVector4& axis) {
-    float ax = (float)fabs(axis.x);
-    float ay = (float)fabs(axis.y);
-    float az = (float)fabs(axis.z);
-
-    int minIdx = 0;
-    int midIdx = 1;
-    float minVal = ax;
-    if (ax > ay) {
-        minVal = ay;
-        minIdx = 1;
-        midIdx = 0;
-    }
-    int maxIdx = 2;
-    if (minVal > az) {
-        maxIdx = minIdx;
-    }
-
+// FUNCTION: 00abb510
+void ConstraintData::setInWorldSpace(const hkTransform& bodyA, const hkTransform& bodyB, const hkVector4& pivot, const hkVector4& axis)
+{
     hkVector4 perp;
-    perp.x = 0.0f;
-    perp.y = 0.0f;
-    perp.z = 0.0f;
-    perp.w = 0.0f;
-    perp(midIdx) = axis(maxIdx);
-    perp(maxIdx) = -axis(midIdx);
+    calculatePerpendicularVector(axis, perp);
+    perp.normalize3();
+    perp.y = perp.y;
+    perp.x = perp.x;
+    perp.z = perp.z;
+    hkVector4 perp2;
+    perp2.setCross(axis, perp);
 
-    float lenSq = perp.x * perp.x + perp.y * perp.y + perp.z * perp.z;
-    float invLen = (lenSq == 0.0f) ? 0.0f : (1.0f / (float)sqrt(lenSq));
-    perp.x = invLen * perp.x;
-    perp.y = invLen * perp.y;
-    perp.z = invLen * perp.z;
-    perp.w = invLen * perp.w;
-
-    hkVector4 cross;
-    cross.x = perp.z * axis.y - perp.y * axis.z;
-    cross.y = perp.x * axis.z - axis.x * perp.z;
-    cross.z = axis.x * perp.y - perp.x * axis.y;
-    cross.w = 0.0f;
-
-    CopyVec(m_c20, tA, axis);
-    CopyVec(m_c30, tA, perp);
-    CopyVec(m_c40, tA, cross);
-    TransformPt(m_c50, tA, pivot);
-
-    CopyVec(m_c60, tB, axis);
-    CopyVec(m_c70, tB, perp);
-    CopyVec(m_c80, tB, cross);
-    TransformPt(m_c90, tB, pivot);
+    transA.rot.col[0].setRotatedInverseDir(bodyA.getRotation(), axis);
+    transA.rot.col[1].setRotatedInverseDir(bodyA.getRotation(), perp);
+    transA.rot.col[2].setRotatedInverseDir(bodyA.getRotation(), perp2);
+    transA.trans.setTransformedInversePos(bodyA, pivot);
+    transB.rot.col[0].setRotatedInverseDir(bodyB.getRotation(), axis);
+    transB.rot.col[1].setRotatedInverseDir(bodyB.getRotation(), perp);
+    transB.rot.col[2].setRotatedInverseDir(bodyB.getRotation(), perp2);
+    transB.trans.setTransformedInversePos(bodyB, pivot);
 }

@@ -1,10 +1,10 @@
-// STATUS: 98.6% Havok hkQuaternion::setShortestRotation; only the x87 operand order of a.x*b.z in cross.y differs (fld a.x vs fld b.z), every source order tried
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 #include <math.h>
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;
   float& operator()(int i) { return (&x)[i]; }
-  float dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
+  float dot3(const hkVector4& a) const { return z * a.z + (x * a.x + y * a.y); }
   void setCross(const hkVector4& a, const hkVector4& b) {
     x = a.y * b.z - a.z * b.y;
     y = a.z * b.x - b.z * a.x;
@@ -23,9 +23,9 @@ struct hkQuaternion {
 void hkQuaternion::setShortestRotation(const hkVector4& from, const hkVector4& to)
 {
   const float dotProd = from.dot3(to);
-  if (dotProd > 0.99999) {
+  if (dotProd > (double)0.99999f) {
     m_vec.x = 0.0f; m_vec.y = 0.0f; m_vec.z = 0.0f; m_vec.w = 1.0f;
-  } else if (dotProd < -0.99999) {
+  } else if (dotProd < (double)-0.99999f) {
     setFlippedRotation(from);
   } else {
     const float c = (dotProd + 1.0) * 0.5;

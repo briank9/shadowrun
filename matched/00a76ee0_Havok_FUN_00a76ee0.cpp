@@ -1,19 +1,26 @@
-// FUNCTION: 0x00a76ee0
-// STATUS: PARTIAL (63.1%)
-extern void __cdecl hk_00af9020(void* src, void* dst);
-struct hkReferencedObject {
-    unsigned short m_memSizeAndFlags;
-    short m_referenceCount;
-    virtual void v0();
-    hkReferencedObject() : m_referenceCount(1) {}
+// STATUS: 81.7% (from twin 00a77fb0)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+extern char HkThing_vtA[];
+extern char HkThing_vtB[];
+void __cdecl Hk_InitSub(void* a, void* b);
+
+struct HkThing {
+    void* vptr;
+    unsigned char pad4[2];
+    short s6;
+    int f8;
+    char sub[0x10];
+    int f1c, f20, f24, f28;
+    HkThing* Init(void** a1, int a2, int a3, int a4);
 };
-struct Agent : public hkReferencedObject {
-    void* m_mgr;
-    char m_box[0x10];
-    int m_a, m_b, m_c, m_d;
-    Agent(void* p0, void** p1, void* p2, void* mgr);
-};
-Agent::Agent(void* p0, void** p1, void* p2, void* mgr)
-    : m_mgr(mgr), m_a(-1), m_b(-1), m_c(-1), m_d(-1) {
-    hk_00af9020((char*)(*p1) + 0x20, m_box);
+
+// FUNCTION: 00a76ee0
+HkThing* HkThing::Init(void** a1, int a2, int a3, int a4) {
+    f8 = a4;
+    s6 = 1;
+    vptr = HkThing_vtA;
+    { int& q = f1c; q = -1; } f20 = -1; f24 = -1; f28 = -1;
+    Hk_InitSub((char*)*a1 + 0x20, sub);
+    vptr = HkThing_vtB;
+    return this;
 }

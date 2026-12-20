@@ -24,12 +24,12 @@ def amap(a,b,z):
             i=hit[2]+4
         else: i+=1
     return m
-out=sys.argv[2]; os.makedirs(out,exist_ok=True); ms=float(sys.argv[3]) if len(sys.argv)>3 else 97; k=0
+out=sys.argv[2]; os.makedirs(out,exist_ok=True); ms=float(sys.argv[3]) if len(sys.argv)>3 else 97; k=0; N={}
 for r in csv.DictReader(open(sys.argv[1]),delimiter='\t'):
     if float(r['sim1'])<ms: continue
     t,s=r['partial'],r['sister']; src=open(r['sister_file'],errors='replace').read()
     if re.search(r'__asm|_emit|naked',src): continue
-    a,b=int(s,16),int(t,16); m=amap(a,b,min(F[s][1],F[t][1])) if F[s][1]==F[t][1] else {}; m[a]=b
+    N[t]=N.get(t,-1)+1; a,b=int(s,16),int(t,16); m=amap(a,b,min(F[s][1],F[t][1])) if F[s][1]==F[t][1] else {}; m[a]=b
     L=[]
     for l in src.split('\n'):
         f=re.match(r'\s*//\s*FUNCTION:\s*(?:0x)?([0-9a-fA-F]{8})(.*)',l)
@@ -46,7 +46,7 @@ for r in csv.DictReader(open(sys.argv[1]),delimiter='\t'):
     if len(sn)==len(tn):
         for x,y in zip(sn,tn):
             if x!=y and re.fullmatch(r'[A-Za-z_]\w{3,}',x) and re.fullmatch(r'[A-Za-z_]\w+',y) and not re.search(r'\b'+y+r'\b',ren): ren=re.sub(r'\b'+x+r'\b',y,ren)
-    open(f'{out}/{t}_a.cpp','w').write(head+'\n'+ren)
-    if ren!=body: open(f'{out}/{t}_b.cpp','w').write(plain)
+    open(f'{out}/{t}_{chr(97+2*N[t])}.cpp','w').write(head+'\n'+ren)
+    if ren!=body: open(f'{out}/{t}_{chr(98+2*N[t])}.cpp','w').write(plain)
     k+=1
 print('ported',k)

@@ -1,37 +1,21 @@
-// FUNCTION: 0x00b1b010
-// NAME: hkContinuousSimulation::ctor_dtor
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHs-c-
-typedef unsigned long DWORD;
-typedef void* LPVOID;
-static DWORD& g_tlsSlot = *(DWORD*)0x0195b754;
-extern "C" __declspec(dllimport) LPVOID __stdcall TlsGetValue(DWORD slot);
-struct Pool;
-typedef void (__thiscall *FreeFn)(Pool*, void*, int, int);
-
-struct SubObj {
-    virtual ~SubObj();
+// STATUS: 18.4% (from twin 00bd8f10)
+// FUNCTION: 00b1b010
+// FLAGS: /O2 /Gy
+extern "C" unsigned long g_tls;
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+struct hkThreadMemory {
+    void deallocateChunk(void* p, int sz, int cls);
 };
-struct hkBase {
-    void* vtbl;
-    ~hkBase() {
-        ((void (__thiscall*)(hkBase*))0x00ac4740)(this);
-    }
-};
-struct hkContinuousSimulation : hkBase {
-    char pad[0x2c];
+struct hkArrayBase {
     void* m_data;
     int m_size;
-    int m_cap;
-    SubObj* m_sub;
-    ~hkContinuousSimulation();
+    int m_capacityAndFlags;
+    void _deallocate();
 };
-hkContinuousSimulation::~hkContinuousSimulation() {
-    vtbl = (void*)0x00fea90c;
-    if (m_sub) delete m_sub;
-    if (m_cap >= 0) {
-        Pool* pool = (Pool*)TlsGetValue(g_tlsSlot);
-        int n = m_cap & 0x3fffffff;
-        ((FreeFn)0x00a49ce0)(pool, m_data, n << 6, 0x15);
+void hkArrayBase::_deallocate() {
+    if ((m_capacityAndFlags & 0x80000000) == 0) {
+        int cap = m_capacityAndFlags & 0x3fffffff;
+        hkThreadMemory* m = (hkThreadMemory*)TlsGetValue(g_tls);
+        m->deallocateChunk(m_data, cap * 32, 0x15);
     }
 }

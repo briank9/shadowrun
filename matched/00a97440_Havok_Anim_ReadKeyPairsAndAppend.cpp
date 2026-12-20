@@ -1,17 +1,43 @@
-// FUNCTION: 0x00a97440
-struct Pair { int a; int b; };
-struct Reader {
-    Pair* CopyPair(Pair* out);
+// STATUS: MATCH (from twin 00a96c10)
+class hkClass {};
+struct hkVariant {
+    void* m_object;
+    const hkClass* m_class;
 };
-extern void __cdecl AppendTwo(Pair* p1, Pair* p2, int param);
+class hkObjectUpdateTracker;
 
-void Anim_ReadKeyPairsAndAppend(Reader* r1, Reader* r2, int param) {
-    Pair tmp;
-    Pair p1;
-    Pair p2;
-    p1.a = r1->CopyPair(&tmp)->a;
-    p1.b = r1->CopyPair(&tmp)->b;
-    p2.a = r2->CopyPair(&tmp)->a;
-    p2.b = r2->CopyPair(&tmp)->b;
-    AppendTwo(&p1, &p2, param);
+class hkClassMemberAccessor {
+public:
+    hkClassMemberAccessor(hkVariant& v, const char* memberName);
+    hkVariant object();
+private:
+    void* m_address;
+    const void* m_member;
+};
+
+void Serialize_GainParams(hkVariant& oldObj, hkVariant& newObj, hkObjectUpdateTracker& tracker);
+
+// FUNCTION: 00a97440
+static __declspec(noinline) void UpdateMember(hkClassMemberAccessor& oldA, hkClassMemberAccessor& newA, hkObjectUpdateTracker& tracker)
+{
+    hkVariant oldV;
+    oldV.m_object = oldA.object().m_object;
+    oldV.m_class = oldA.object().m_class;
+    hkVariant newV;
+    newV.m_object = newA.object().m_object;
+    newV.m_class = newA.object().m_class;
+    Serialize_GainParams(oldV, newV, tracker);
+}
+
+void Audio_CopyControlDataGains(hkVariant& oldObj, hkVariant& newObj, hkObjectUpdateTracker& tracker)
+{
+    hkClassMemberAccessor oldA(oldObj, "controlData");
+    hkClassMemberAccessor newA(newObj, "controlData");
+    hkVariant oldV;
+    oldV.m_object = oldA.object().m_object;
+    oldV.m_class = oldA.object().m_class;
+    hkVariant newV;
+    newV.m_object = newA.object().m_object;
+    newV.m_class = newA.object().m_class;
+    UpdateMember(hkClassMemberAccessor(oldV, "gains"), hkClassMemberAccessor(newV, "gains"), tracker);
 }

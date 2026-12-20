@@ -1,24 +1,16 @@
-// FUNCTION: 0x00a98e10
-extern const char* g_str1;
-extern const char* g_str2;
-struct Node {
-    int a;
-    int b;
-    void Init(void* src, const char* name);
-    int* GetValPtr(int idx);
-    int GetKey();
+// STATUS: 28.7% (from twin 00a99260)
+// FUNCTION: 00a98e10
+// FLAGS: /O2 /Gy /EHs-c- /MT
+extern char g_fca2e4[];
+struct hkObjA9 {
+    int pad0;
+    int pad1;
+    hkObjA9(void* p, void* info);
+    unsigned short* get(int idx);
 };
-struct Target {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void vf4(int val, int key);
-};
-
-void Havok_FUN_00a98e10(void* dst, void* src, Target* target) {
-    Node n1;
-    Node n2;
-    n1.Init(src, g_str1);
-    n2.Init(dst, g_str2);
-    int val = *n2.GetValPtr(0);
-    *n1.GetValPtr(0) = val;
-    target->vf4(val, n1.GetKey());
+void __cdecl Havok_FUN_00a98e10(void* src, void* dst) {
+    hkObjA9 b(dst, g_fca2e4);
+    hkObjA9 a(src, g_fca2e4);
+    unsigned short v = *a.get(0);
+    *b.get(0) = (unsigned short)((signed char)(v & 0x10)) >> 4;
 }

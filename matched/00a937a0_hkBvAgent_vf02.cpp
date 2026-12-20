@@ -1,4 +1,4 @@
-// STATUS: 88.8% exact 170/170B, local field load/store scheduling differs
+// STATUS: 91.8%
 // FUNCTION: 00a937a0
 // FLAGS: /O2 /Gy /EHs-c-
 #include <intrin.h>
@@ -39,8 +39,8 @@ struct A937_Shape {
 };
 
 struct A937_CdBody {
-    A937_Shape* m_shape;
     int m_shapeKey;
+    A937_Shape* m_shape;
     int m_motion;
 };
 

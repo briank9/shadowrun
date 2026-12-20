@@ -1,7 +1,7 @@
-// FLAGS: /O1 /Gy
-// STATUS: 38.7% EH funclet: reads the parent frame via ebp-0x1c and ebp+8..0x14 and has no frame of its own; plain C++ cannot express this | improved from 16.7% by flags /O1 /Gy (units.py: compilation-unit flags)
-void __cdecl __ArrayUnwind(void* p, unsigned int n, int size, void (__cdecl* dtor)(void*));
+// FLAGS: /O1 /Oy- /Gy
+// STATUS: 43.3% (from twin 00989313)
 // FUNCTION: 00989313
-void Unwind_ArrayCleanup(void* p, unsigned int n, int size, void (__cdecl* dtor)(void*), int flag) {
-    if (flag == 0) __ArrayUnwind(p, n, size, dtor);
+int __stdcall Create_Callee6(int a, int b, int c, int d, int e, int f);
+int __stdcall Unwind_ArrayCleanup(int a, int b, int c, int d, int e) {
+    return Create_Callee6(a, b, c, d, e, a);
 }

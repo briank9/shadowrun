@@ -1,12 +1,13 @@
-// STATUS: 51.6% trying /O1 /GS- /Gy for xor eax, eax; push eax
-// FLAGS: /O1 /GS- /Gy
-struct __declspec(align(16)) hkThinBoxMotion {
-    void* vftable;
-    unsigned char m_pad[0x1fc];
-    hkThinBoxMotion(int flag);
-};
+// STATUS: MATCH (from twin 00b57a70)
 // FUNCTION: 00ac2ff0
-void* hkRigidBody_GetVtable() {
-    hkThinBoxMotion tmp(0);
-    return tmp.vftable;
+struct Tag { int v; Tag(int x) : v(x) {} };
+struct __declspec(align(16)) HkShapeCollectionFilter {
+    int first;
+    int pad[0x7e];
+    HkShapeCollectionFilter(Tag t);
+};
+int Havok_CreateShapeFilter()
+{
+    HkShapeCollectionFilter f(Tag(0));
+    return f.first;
 }

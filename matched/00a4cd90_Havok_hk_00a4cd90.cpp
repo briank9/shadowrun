@@ -11,7 +11,7 @@ struct HashMap {
 
 int HashMap::get(unsigned int key, unsigned int* out)
 {
-    int mask = m_hashMod;
+    int const& mask = m_hashMod;
     unsigned int* elem = m_elem;
     unsigned int i = ((key >> 4) * 0x9e3779b1u) & mask;
     while (elem[i] != 0) {

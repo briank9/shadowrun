@@ -1,50 +1,48 @@
-// STATUS: 57.0% copied from near-twin 009acb30, which matches
-// FUNCTION: 009ac9f0
+// STATUS: 86.1% (from twin 009acc20)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-
 struct Child {
-    char pad[0x14];
-    short m_active;
-    virtual void Vf0() = 0;
-    virtual void Vf1() = 0;
-    virtual void Vf2() = 0;
-    virtual void Vf3() = 0;
-    virtual void Vf4() = 0;
-    virtual void Vf5() = 0;
-    virtual void Vf6() = 0;
-    virtual void Vf7() = 0;
-    virtual void Vf8() = 0;
-    virtual void Vf9() = 0;
-    virtual void Vf10() = 0;
-    virtual void Vf11() = 0;
-    virtual void Vf12() = 0;
-    virtual void Vf13() = 0;
-    virtual void Vf14() = 0;
-    virtual void Vf15() = 0;
-    virtual void Vf16() = 0;
-    virtual void Vf17() = 0;
-    virtual void Vf18(int a, int b, int c) = 0;
-    bool IsActive() const { return m_active != 0; }
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void vf70(int a, int b, int c, int d);
+    char pad_4[0x14];
+    short m_sCount;
 };
 
-struct Entry {
+struct MapItem {
     int key;
     Child* pChild;
 };
 
-struct Parent {
-    char pad[0xa4];
-    Entry* m_pItems;
-    Entry* m_pEnd;
-
-    void Broadcast(int a, int b, int c);
+struct AkMap {
+    MapItem* m_pItems;
+    MapItem* m_pEnd;
+    struct Iterator {
+        MapItem* pItem;
+        Iterator& operator++() { ++pItem; return *this; }
+        bool operator!=(const Iterator& o) const { return pItem != o.pItem; }
+        MapItem& operator*() { return *pItem; }
+    };
+    Iterator Begin() { Iterator it = { m_pItems }; return it; }
+    Iterator End() { Iterator it = { m_pEnd }; return it; }
 };
 
-void Parent::Broadcast(int a, int b, int c) {
-    for (Entry* it = m_pItems; it != m_pEnd; ++it) {
-        Child* p = it->pChild;
-        if (p->IsActive())
-            p->Vf18(a, b, c);
+struct Obj {
+    char pad_0[0xa4];
+    AkMap m_children;
+    void CallVirtual70(int a, int b, int c, int d);
+};
+
+// FUNCTION: 009ac9f0
+void Obj::CallVirtual70(int a, int b, int c, int d) {
+    for (AkMap::Iterator it = m_children.Begin(); it != m_children.End(); ++it) {
+        if ((*it).pChild->m_sCount != 0) {
+            (*it).pChild->vf70(a, b, c, d);
+        }
     }
 }

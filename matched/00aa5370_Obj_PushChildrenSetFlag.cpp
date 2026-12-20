@@ -1,32 +1,40 @@
-// STATUS: 20.7% Extra mov ecx,ebx computing end shifts the loop by two bytes and changes register choices
-// FLAGS: /O2 /Gy
-struct hkBool {
-    char value;
-    hkBool(bool b) : value(b) {}
+// STATUS: 46.8% (from twin 00aa54d0)
+template <class T> struct hkArray {
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+    T* begin() const { return m_data; }
+    T* end() const { return m_data + m_size; }
+    int getSize() const { return m_size; }
+    T& operator[](int i) const { return m_data[i]; }
 };
-template<class T> struct Array {
-    T* data;
-    int size;
-    T* begin() { return data; }
-    T* end() { return data + size; }
+
+struct RefCollector {
+    void add(void* p);           // 0xab7870
 };
+
 struct Child {
-    char pad[0x4c];
-    Array<void*> entries;
+    char pad_0[0x4c];
+    hkArray<void*> m_refs;       // +0x3c
 };
-struct Obj {
-    char pad[0x28];
-    Array<Child*> children;
+
+struct Owner {
+    char pad_0[0x28];
+    hkArray<Child*> m_a;         // +0x28
+    hkArray<Child*> m_b;         // +0x34
 };
-struct Collector { void PushBackNonNull(void*); };
 
 // FUNCTION: 00aa5370
-hkBool Obj_PushChildrenSetFlag(Obj* obj, Collector* out)
+void Cleanup_PushChildRefs(Owner* o, RefCollector* c)
 {
-    for (Child** it = obj->children.begin(); it != obj->children.end(); ++it) {
-        Array<void*>& entries = (*it)->entries;
-        for (int j = 0; j < entries.size; ++j)
-            out->PushBackNonNull(entries.data[j]);
+    for (Child** it = o->m_a.m_data; it != o->m_a.m_data + o->m_a.m_size; ++it) {
+        hkArray<void*>& refs = (*it)->m_refs;
+        for (int i = 0; i < refs.getSize(); i++)
+            c->add(refs[i]);
     }
-    return obj->children.size > 0;
+    for (Child** it = o->m_b.m_data; it != o->m_b.m_data + o->m_b.m_size; ++it) {
+        hkArray<void*>& refs = (*it)->m_refs;
+        for (int i = 0; i < refs.getSize(); i++)
+            c->add(refs[i]);
+    }
 }

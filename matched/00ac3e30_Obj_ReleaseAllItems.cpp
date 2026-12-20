@@ -1,24 +1,44 @@
-// STATUS: 41.8% (53/55B) Havok flags + __fastcall Array_CompactRemoveZeros; esi/edi swapped and caller expects array in eax
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// STATUS: 98.2% (from twin 00ac3eb0)
+// FUNCTION: 00ac3e30
 struct ItemBase {
   virtual void vf0();
   virtual void vf1(void* o);
   virtual void vf2(void* o);
   virtual void vf3(void* o);
 };
-struct Array { ItemBase** data; int count; };
+template <typename T>
+struct hkArray {
+  T* m_data;
+  int m_size;
+  int m_capacityAndFlags;
+  T& operator[](int i) { return m_data[i]; }
+  int getSize() const { return m_size; }
+};
+__declspec(noinline) static void Array_CompactRemoveZeros(hkArray<ItemBase*>* v) {
+  int i = v->m_size - 1;
+  while (i >= 0) {
+    if (v->m_data[i] == 0) {
+      v->m_size = v->m_size - 1;
+      int k = i;
+      if (k < v->m_size) {
+        do {
+          v->m_data[k] = v->m_data[k + 1];
+          k = k + 1;
+        } while (k < v->m_size);
+      }
+    }
+    i = i - 1;
+  }
+}
 struct Owner {
   char pad_0[0x64];
-  Array items;
-  void ReleaseAllItems();
+  hkArray<ItemBase*> items;
+  void DestroyChildrenAndClear();
 };
-void __fastcall Array_CompactRemoveZeros(Array* a);
-// FUNCTION: 00ac3e30
-void Owner::ReleaseAllItems()
-{
-  for (int i = items.count - 1; i >= 0; --i) {
-    if (items.data[i] != 0) {
-      items.data[i]->vf2(this);
+void Owner::DestroyChildrenAndClear() {
+  for (int i = items.getSize() - 1; i >= 0; i--) {
+    if (items[i]) {
+      items[i]->vf3(this);
     }
   }
   Array_CompactRemoveZeros(&items);

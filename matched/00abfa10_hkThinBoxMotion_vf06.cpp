@@ -1,18 +1,17 @@
-// FUNCTION: 0x00abfa10
-// STATUS: PARTIAL (10.8%)
+// STATUS: 32.5% (from twin 00abfae0)
 // FLAGS: /O2 /Gy /EHsc
-struct hkThinBoxMotion {
-    char pad[0xd0];
-    float inv[4];
-    void vf06(const float* m);
+struct Vec4 {
+    float x, y, z, w;
 };
-void hkThinBoxMotion::vf06(const float* m) {
-    float a = 1.0f / m[0];
-    float b = 1.0f / m[5];
-    float c = 1.0f / m[10];
-    float d = inv[3];
-    inv[0] = a;
-    inv[1] = b;
-    inv[2] = c;
-    inv[3] = d;
+static inline void set4(Vec4& out, float a, float b, float c, float d) {
+    out.x = a; out.y = b; out.z = c; out.w = d;
+}
+struct hkMotion {
+    char pad0[0xd0];
+    Vec4 m_d0;
+    void __thiscall vf06(const float* m);
+};
+// FUNCTION: 00abfa10
+void __thiscall hkMotion::vf06(const float* m) {
+    set4(m_d0, m[0], m[5], m[10], m_d0.w);
 }

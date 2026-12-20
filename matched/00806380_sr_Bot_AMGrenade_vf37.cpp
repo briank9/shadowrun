@@ -1,8 +1,9 @@
 // STATUS: MATCH
 // sr::Bot_AMGrenade::vf37: clears a timer, resolves the owner handle (field_20), resets the owner's target
 // (Vec4 at +0x218) to the static FLT_MAX vector with w = 0, then tail-calls the base vf37 (0x5b7df0).
+extern const float g_float_00f1b990;   // 3.4028234663852886e+38f (7f7fffff)
 struct Vec3 { float x, y, z; Vec3() {} Vec3(float a, float b, float c) : x(a), y(b), z(c) {} };
-inline const Vec3& Big() { static Vec3 v(1e30f, 1e30f, 1e30f); return v; }
+inline const Vec3& Big() { static Vec3 v(g_float_00f1b990, g_float_00f1b990, g_float_00f1b990); return v; }
 
 struct Vec4 {
   float x, y, z, w;

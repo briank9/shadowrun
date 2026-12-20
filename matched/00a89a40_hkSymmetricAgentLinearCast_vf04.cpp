@@ -1,100 +1,99 @@
-// FUNCTION: 0x00a89a40
-// FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
-// STATUS: PARTIAL 4.9%
+// FUNCTION: 00a89a40
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
+// STATUS: 59.0% (from twin 00a89a40)
 
-typedef unsigned long DWORD;
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);
-extern DWORD g_tlsIndex;
-extern "C" unsigned __int64 __rdtsc(void);
-#pragma intrinsic(__rdtsc)
+#include <intrin.h>
 
 struct MonitorEntry {
     const char* name;
-    unsigned long time;
-    unsigned long pad;
+    unsigned int ticks;
+    unsigned int pad;
 };
 
 struct MonitorStream {
-    int pad_0;
-    MonitorEntry* m_current; // +0x4
-    int pad_8;
-    MonitorEntry* m_end;     // +0xc
+    int pad0;
+    MonitorEntry* m_cur;
+    int pad1;
+    MonitorEntry* m_end;
 };
 
-struct ShapeContainer {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+extern unsigned int g_tlsMonitor;
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
+
+struct Shape {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vc();
+    virtual void v10();
     virtual void* getChildShape(int key, void* buf);
 };
 
-struct Shape {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual ShapeContainer* getContainer();
-};
-
-struct CdBody {
-    Shape* m_shape;   // +0x0
-    int m_shapeKey;   // +0x4
-    void* m_motion;   // +0x8
-    CdBody* m_parent; // +0xc
+struct Body {
+    Shape* m_shape;
+    int m_key;
+    void* m_motion;
+    const Body* m_parent;
 };
 
 struct Agent {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void vf04(CdBody* a, void* b, void* c, void* d, void* e);
+    virtual void v0(); virtual void v4(); virtual void v8();
+    virtual void vf0c(const Body* body, void* a, void* b, void* c);
 };
 
-struct Entry {
-    int key;      // +0x0
-    Agent* agent; // +0x4
+struct Entry8 {
+    int key;
+    Agent* agent;
+};
+
+struct ShapeGetter {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vc();
+    virtual Shape* getCollection();
 };
 
 struct hkShapeCollectionAgent {
-    char pad_0[0xc];
-    Entry* m_entries; // +0xc
-    int m_count;      // +0x10
-    void vf04(CdBody* a, void* b, void* c, void* d, void* e);
+    char pad0[0xc];
+    Entry8* m_entries;
+    int m_count;
+
+    void vf04(const Body& a, void* b, void* c, void* d);
 };
 
-void hkShapeCollectionAgent::vf04(CdBody* a, void* b, void* c, void* d, void* e) {
+void hkShapeCollectionAgent::vf04(const Body& a, void* b, void* c, void* d) {
     {
-        MonitorStream* ms = (MonitorStream*)TlsGetValue(g_tlsIndex);
-        if (ms->m_current < ms->m_end) {
-            ms->m_current->name = "TtShapeCollection";
-            volatile unsigned long t = (unsigned long)__rdtsc();
-            ms->m_current->time = t;
-            ms->m_current++;
+        MonitorStream* s = (MonitorStream*)TlsGetValue(g_tlsMonitor);
+        MonitorEntry* cur = s->m_cur;
+        if (cur < s->m_end) {
+            cur->name = "Begin";
+            _ReadWriteBarrier();
+            volatile unsigned int t = (unsigned int)__rdtsc();
+            cur->ticks = t;
+            s->m_cur = cur + 1;
         }
     }
-    ShapeContainer* cont = a->m_shape->getContainer();
-    int i = m_count - 1;
-    Entry* cur = m_entries;
-    char buf[0x200];
-    CdBody local;
-    local.m_motion = a->m_motion;
-    local.m_parent = a;
-    for (; i >= 0; --i) {
-        local.m_shapeKey = cur->key;
-        local.m_shape = (Shape*)cont->getChildShape(cur->key, buf);
-        cur->agent->vf04(&local, b, c, d, e);
-        cur++;
+    Shape* col = ((ShapeGetter*)a.m_shape)->getCollection();
+    Body sub;
+    sub.m_motion = a.m_motion;
+    sub.m_parent = &a;
+    __declspec(align(16)) char buf[0x200];
+    int n = m_count - 1;
+    Entry8* e = m_entries;
+    if (n >= 0) {
+        do {
+            int key = e->key;
+            sub.m_shape = (Shape*)col->getChildShape(key, buf);
+            sub.m_key = key;
+            e->agent->vf0c(&sub, b, c, d);
+            ++e;
+            --n;
+        } while (n >= 0);
     }
     {
-        MonitorStream* ms = (MonitorStream*)TlsGetValue(g_tlsIndex);
-        if (ms->m_current < ms->m_end) {
-            ms->m_current->name = "Et";
-            volatile unsigned long t = (unsigned long)__rdtsc();
-            ms->m_current->time = t;
-            ms->m_current++;
+        MonitorStream* s2 = (MonitorStream*)TlsGetValue(g_tlsMonitor);
+        MonitorEntry* cur2 = s2->m_cur;
+        if (cur2 < s2->m_end) {
+            cur2->name = "End";
+            _ReadWriteBarrier();
+            volatile unsigned int t = (unsigned int)__rdtsc();
+            cur2->ticks = t;
+            s2->m_cur = cur2 + 1;
         }
     }
 }

@@ -1,23 +1,15 @@
-// STATUS: 0.0% initial candidate
-// FLAGS: /O2 /Gy
-struct hkArr70 {
-    void* m_data;
-    int m_size;
-    int m_capAndFlags;
+// STATUS: MATCH (from twin 00a628a0)
+struct Rec { int f0; int f4; int f8; };
+
+struct Pool {
+    virtual void s0();
+    virtual void s1();
+    virtual void Do(int a1, int a2, int f0, int y, int x);
+    void Run(int a1, int a2, Rec* r);
 };
-struct Callback {
-    virtual void vf00();
-    virtual void vf01();
-    virtual void vf02(void* a, void* b, void* data, int sizeBytes, int capBytes);
-};
-struct hk_00a65270 {
-    Callback* m_cb;
-    void f(void* a, void* b, hkArr70* arr);
-};
+
 // FUNCTION: 00a65270
-void hk_00a65270::f(void* a, void* b, hkArr70* arr) {
-    if (arr->m_capAndFlags >= 0) {
-        int cap = arr->m_capAndFlags & 0x3fffffff;
-        m_cb->vf02(a, b, arr->m_data, arr->m_size * 0x70, cap * 0x70);
-    }
+void Pool::Run(int a1, int a2, Rec* r) {
+    if (r->f8 & 0x80000000) return;
+    Do(a1, a2, r->f0, r->f4 * 0x70, (r->f8 & 0x3fffffff) * 0x70);
 }

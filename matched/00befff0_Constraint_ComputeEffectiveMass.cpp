@@ -1,65 +1,82 @@
+// STATUS: 30.2% (from twin 00be0090)
 // FLAGS: /O2 /Gy
-// STATUS: 23.9% prologue/stack frame and x87 register order differ; the param_4 row copy, the per-row cross products and the sum are structured but the x87 operand order and the spill slots do not match
-// Constraint_ComputeEffectiveMass: builds the 3x4 effective-mass rows for two bodies (x87 code)
+struct __declspec(align(16)) hkVector4 {
+  float x, y, z, w;
+  __forceinline hkVector4& operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
+  __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
+  __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
+    x = a.y * b.z - a.z * b.y;
+    y = a.z * b.x - a.x * b.z;
+    z = a.x * b.y - a.y * b.x;
+  }
+  __forceinline void set3(const hkVector4& v) { x = v.x; y = v.y; z = v.z; }
+  __forceinline void setMul3(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; }
+  __forceinline void mul3(const hkVector4& a) { x = x * a.x; y = y * a.y; z = z * a.z; }
+  __forceinline void add3(const hkVector4& a) { x = x + a.x; y = y + a.y; z = z + a.z; }
+  __forceinline float hadd4() const { return x + y + z + w; }
+};
+struct hkMatrix3 { hkVector4 col[3]; };
+__forceinline void setRotatedDir(hkVector4& out, const hkMatrix3& m, const hkVector4& v) {
+  out.x = m.col[0].x * v.x + m.col[3].x * v.y + m.col[2].x * v.z;
+  out.y = m.col[0].y * v.x + m.col[1].y * v.y + m.col[2].y * v.z;
+  out.z = m.col[0].z * v.x + m.col[1].z * v.y + m.col[2].z * v.z;
+}
+
+struct Accum {
+  char pad_0;
+  char identityRot;
+  char pad_2[0x2e];
+  hkVector4 invMasses;   // +0x30
+  hkVector4 center;      // +0x40
+  hkMatrix3 rot;         // +0x50
+};
+struct QueryIn {
+  char pad_0[0x4];
+  float tau;             // +0x1c
+  float damping;         // +0x20
+  char pad_24[0xc];
+  Accum* bodyA;          // +0x30
+  Accum* bodyB;          // +0x34
+};
+struct LinInfo { hkVector4 pivot; hkVector4 pad; hkVector4 dof; };
+struct Jac { hkVector4 lin; hkVector4 ang0; hkVector4 ang1; };
 
 // FUNCTION: 00befff0
-void Constraint_ComputeEffectiveMass(float* p1, float* p2, char* c, float* out, float* outInv) {
-  __declspec(align(16)) float tmp[4];
-  tmp[0] = p2[0];
-  char* a = *(char**)(c + 0x30);
-  char* b = *(char**)(c + 0x34);
-  out[0] = p1[0];
-  out[1] = p1[1];
-  out[2] = p1[2];
-  out[3] = p1[3];
-
-  float d0 = p2[0] - *(float*)(a + 0x40);
-  float d1 = p2[1] - *(float*)(a + 0x44);
-  float d2 = p2[2] - *(float*)(a + 0x48);
-  float e0 = p2[0] - *(float*)(b + 0x40);
-  float e1 = p2[1] - *(float*)(b + 0x44);
-  float e2 = p2[2] - *(float*)(b + 0x48);
-
-  float c0 = d1 * p1[2] - d2 * p1[1];
-  float c1 = p1[0] * d2 - d0 * p1[2];
-  float c2 = p1[1] * d0 - d1 * p1[0];
-  if (*(char*)(a + 1) == 0) {
-    out[4] = c1 * *(float*)(a + 0x60) + c0 * *(float*)(a + 0x50) + c2 * *(float*)(a + 0x70);
-    out[5] = *(float*)(a + 0x74) * c2 + *(float*)(a + 0x54) * c0 + *(float*)(a + 0x64) * c1;
-    c2 = c2 * *(float*)(a + 0x78) + *(float*)(a + 0x68) * c1 + *(float*)(a + 0x58) * c0;
-  } else {
-    out[4] = c0;
-    out[5] = c1;
+static __declspec(noinline) void BuildJac(const LinInfo& info, const QueryIn& in, Jac& jac, float rhs)
+{
+  float k = in.damping;
+  const Accum* a = in.bodyA;
+  const Accum* b = in.bodyB;
+  jac.lin = info.dof;
+  hkVector4 rA; rA.setSub4(info.pivot, a->center);
+  hkVector4 rB; rB.setSub4(info.pivot, b->center);
+  {
+    hkVector4 c; c.setCross(rA, info.dof);
+    if (a->identityRot) jac.ang0.set3(c);
+    else setRotatedDir(jac.ang0, a->rot, c);
+    jac.ang0.w = 0.0f;
   }
-  out[6] = c2;
-  out[7] = 0.0f;
-
-  c0 = e2 * p1[1] - e1 * p1[2];
-  c1 = e0 * p1[2] - p1[0] * e2;
-  c2 = p1[0] * e1 - e0 * p1[1];
-  if (*(char*)(b + 1) == 0) {
-    out[8] = c0 * *(float*)(b + 0x50) + c1 * *(float*)(b + 0x60) + c2 * *(float*)(b + 0x70);
-    out[9] = *(float*)(b + 0x74) * c2 + *(float*)(b + 0x54) * c0 + *(float*)(b + 0x64) * c1;
-    c2 = c0 * *(float*)(b + 0x58) + *(float*)(b + 0x68) * c1 + *(float*)(b + 0x78) * c2;
-  } else {
-    out[8] = c0;
-    out[9] = c1;
+  {
+    hkVector4 c; c.setCross(info.dof, rB);
+    if (b->identityRot) jac.ang1.set3(c);
+    else setRotatedDir(jac.ang1, b->rot, c);
+    jac.ang1.w = 0.0f;
   }
-  out[10] = c2;
-  out[11] = 0.0f;
+  hkVector4 t0; t0.setMul3(jac.ang0, jac.ang0);
+  hkVector4 t1; t1.setMul3(jac.ang1, jac.ang1);
+  t0.x = a->invMasses.x * t0.x; t0.y = a->invMasses.y * t0.y; t0.z = a->invMasses.z * t0.z;
+  t1.x = b->invMasses.x * t1.x; t1.y = b->invMasses.y * t1.y; t1.z = b->invMasses.z * t1.z;
+  t0.x = t1.x + t0.x; t0.y = t1.y + t0.y; t0.z = t1.z + t0.z;
+  t0.w = b->invMasses.w + a->invMasses.w;
+  float s = t0.hadd4();
+  s = s + 1.1920929e-07;
+  jac.ang1.w = s;
+  jac.ang0.w = k / s;
+  jac.lin.w = rhs * in.tau;
+}
 
-  float s4 = out[4] * out[4];
-  float s5 = out[5] * out[5];
-  float s6 = out[6] * out[6];
-  float s8 = out[8] * out[8];
-  float s9 = out[9] * out[9];
-  float s10 = out[10] * out[10];
-  float t1 = *(float*)(a + 0x30) * s4 + *(float*)(b + 0x30) * s8;
-  float t2 = *(float*)(a + 0x34) * s5 + *(float*)(b + 0x34) * s9;
-  float t3 = *(float*)(a + 0x38) * s6 + *(float*)(b + 0x38) * s10;
-  float sum = t1 + t2 + t3 + (*(float*)(b + 0x3c) + *(float*)(a + 0x3c)) + 1.1920929e-07;
-  out[11] = sum;
-  float inv = 1.0f / sum;
-  out[7] = inv;
-  *outInv = inv;
+void BuildJacCaller(const LinInfo& info, const QueryIn& in, Jac& jac, float rhs)
+{
+  BuildJac(info, in, jac, rhs);
+  BuildJac(info, in, jac, rhs * 2.0f);
 }

@@ -1,33 +1,6 @@
-// STATUS: 52.2% (from twin 00611540)
+// STATUS: 55.8% (from twin 008f9b70)
 struct Obj {
-  virtual void v0();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
-  virtual void v7();
-  virtual void v8();
-  virtual void v9();
-  virtual void v10();
-  virtual void v11();
-  virtual void v12();
-  virtual void v13();
-  virtual void v14();
-  virtual void v15();
-  virtual void v16();
-  virtual void v17();
-  virtual void v18();
-  virtual void v19();
-  virtual void v20();
-  virtual void v21();
-  virtual void v22();
-  virtual void v23();
-  virtual void v24();
-  virtual void v25();
-  virtual void v26();
-  virtual void V(int a, int b, float c);
+  void report(int a, int b, int c, int d, int e, int f, int g, float x);
 };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -44,17 +17,15 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   return 0;
 }
 
-namespace Havok {
-struct Collidable {
-  char pad_0[0xa0];
-  unsigned h;   // +0xa0
-  void vf56(int a, int b, float c);
+struct Self {
+  char npad5[4]; char pad_0[0x9c];
+  unsigned h;   // +0x9c
+  void Connect_ForwardIfValidObj(int a, int b, int c, int d, int e, int f, int g, float x);
 };
 
 // FUNCTION: 006115b0
-void Collidable::vf56(int a, int b, float c)
+void Self::Connect_ForwardIfValidObj(int a, int b, int c, int d, int e, int f, int g, float x)
 {
   Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
-  if (o) o->V(a, b, c);
-}
+  if (o) o->report(a, b, c, d, e, f, g, x);
 }

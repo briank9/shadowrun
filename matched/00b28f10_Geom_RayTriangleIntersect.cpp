@@ -1,4 +1,4 @@
-// STATUS: 91.1% x87 operand order of 5 cross-product multiplies (canonicalised, source order has no effect), mul4 y operand order, and the index swap lacks the edx/ecx copies
+// STATUS: 91.9%
 // FLAGS: /O2 /Gy
 // Really: intersection point of three planes (Havok convex-hull helper), returns 1 if the planes are degenerate.
 #include <math.h>
@@ -25,7 +25,7 @@ __forceinline void hkVector4::setMul3(const hkMatrix3& r, const hkVector4& v)
 {
     const float v0 = v.x; const float v1 = v.y; const float v2 = v.z;
     x = r.m_col[0].x * v0 + r.m_col[1].x * v1 + r.m_col[2].x * v2;
-    y = r.m_col[0].y * v0 + r.m_col[1].y * v1 + r.m_col[2].y * v2;
+    y = (r.m_col[1].y * v1 + r.m_col[0].y * v0) + r.m_col[2].y * v2;
     z = r.m_col[0].z * v0 + r.m_col[1].z * v1 + r.m_col[2].z * v2;
     w = 0.0f;
 }

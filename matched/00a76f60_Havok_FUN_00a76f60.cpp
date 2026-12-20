@@ -1,38 +1,37 @@
-// STATUS: PARTIAL
-// Havok_FUN_00a76f60 (00a76f60)
+// STATUS: 88.8% (from twin 00a77010)
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// FUNCTION: 00a76f60 ?Havok_FUN_00a76f60@@YAPAUDerived770@@PAUHolder770@@HHPAX@Z
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;
-extern "C" void __cdecl f_af9020(void* dst, void* src);
 struct hkThreadMemory {
-  void* allocateChunk(int size, int tag);
-  static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+    void* allocateChunk(int nbytes, int cls);
+    static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
 };
-class hkReferencedObject {
-public:
-  virtual ~hkReferencedObject() throw() {}
-  unsigned short m_memSizeAndFlags;
-  short m_referenceCount;
+extern void* vt_fce0e4;
+extern void* vt_fce11c;
+extern void InitSub(void* src, void* dst);
+struct Derived770 {
+    void* vptr;
+    unsigned short m_memSizeAndFlags;
+    short m_referenceCount;
+    void* m_ptr;
+    unsigned char m_sub[0x10];
+    int m_a, m_b, m_c, m_d;
 };
-struct Obj : public hkReferencedObject {
-  int m_8;
-  int m_c[4];
-  int m_1c;
-  int m_20;
-  int m_24;
-  int m_28;
-  static void* operator new(unsigned int sz) {
-    return hkThreadMemory::getInstance().allocateChunk((int)sz, 0x1d);
-  }
-  Obj(int* a, int b, int c) {
-    m_8 = c;
-    m_memSizeAndFlags = 0x2c;
-    m_referenceCount = 1;
-    m_1c = -1;
-    m_20 = -1;
-    m_24 = -1;
-    m_28 = -1;
-    f_af9020((char*)(*a) + 0x20, m_c);
-  }
+struct Holder770 {
+    unsigned char* m_p;
 };
-// FUNCTION: 00a76f60 ?createObj@@YAPAUObj@@PAHHH@Z
-Obj* createObj(int* a, int b, int c) { return new Obj(a, b, c); }
+Derived770* Havok_FUN_00a76f60(Holder770* h, int, int, void* p) {
+    Derived770* d = (Derived770*)hkThreadMemory::getInstance().allocateChunk(sizeof(Derived770), 0x1d);
+    d->m_ptr = p;
+    d->m_memSizeAndFlags = 0x2c;
+    d->m_referenceCount = 1;
+    d->vptr = &vt_fce0e4;
+    *(volatile int*)&d->m_a = -1;
+    *(volatile int*)&d->m_b = -1;
+    *(volatile int*)&d->m_c = -1;
+    *(volatile int*)&d->m_d = -1;
+    InitSub(h->m_p + 0x20, d->m_sub);
+    d->vptr = &vt_fce11c;
+    return d;
+}

@@ -1,25 +1,52 @@
-// FUNCTION: 0x00a9b0b0
-extern const char* g_atoms;
-extern const char* g_bridgeAtom;
-extern short g_flag;
-struct Node {
-    int a;
-    int b;
-    void Init(void* src, const char* name);
-    Node* FindChild(Node* out, const char* name, Node** ctx);
-    void CopyPair();
+// STATUS: MATCH (from twin 00a9afd0)
+// FLAGS: /O2 /Gy /EHsc
+struct hkClassMember;
+struct hkClass {
+  int getNumMembers() const;                                                       // 0xa4c480
+  const hkClassMember& getMember(int i) const;                                     // 0xa4c4a0
+  int getObjectSize() const;                                                       // 0xa4c5a0
 };
-extern short GetFlag(Node* n);
-extern void WriteBridgeType(void* out, void* arg);
+struct hkClassMember {
+  const char* name; int pad[3]; short pad2; unsigned short offset;
+  const hkClass& getStructClass() const;                                           // 0xa50040
+};
+struct PtrArg { void* p; };
+struct hkVariant { PtrArg obj; const hkClass* klass; hkVariant() {} };
+struct hkClassMemberAccessor {
+  void* addr; const hkClassMember* m_member;
+  hkClassMemberAccessor(hkVariant& v, const char* name);                          // 0xbd9080
+  const hkClassMember& getClassMember() const;                                     // 0xbd9210
+  hkClassMemberAccessor member(const char* name);                                  // 0xbd9220
+  hkVariant object();                                                              // 0xbd92a0
+};
+extern short g_atomsSize;
 
-void Atoms_AddBridgeAtom(void* arg, void** src) {
-    Node n1;
-    Node n2;
-    n1.Init(src, g_atoms);
-    if (g_flag == -1) {
-        g_flag = GetFlag(&n1);
-    }
-    Node* ctx = (Node*)*src;
-    n1.FindChild(&n2, g_bridgeAtom, &ctx)->CopyPair();
-    WriteBridgeType(&n2, arg);
+static __declspec(noinline) short getAtomsSize(hkClassMemberAccessor& a)
+{
+  const hkClass* k = a.object().klass;
+  const hkClassMember& m = k->getMember(k->getNumMembers() - 1);
+  unsigned short off = a.member(m.name).getClassMember().offset;
+  return (short)(m.getStructClass().getObjectSize() + off);
+}
+
+struct hkObjectUpdateTracker {
+  virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+  virtual void objectPointedBy(void* newObject, void* fromWhere);
+};
+
+void* SetBridgeTypeAndData(void* object, const hkClass* klass, void* data);
+static __declspec(noinline) void HkConstraint_WriteBridgeType(hkVariant& v, hkObjectUpdateTracker& tracker, PtrArg pa)
+{
+    void* data = *(void* volatile*)&pa.p;
+    void* location = SetBridgeTypeAndData(v.obj.p, v.klass, data);
+    tracker.objectPointedBy(data, location);
+}
+
+// FUNCTION: 00a9b0b0
+void Atoms_AddBridgeAtom(hkVariant&, hkVariant& dst, hkObjectUpdateTracker& tracker)
+{
+    hkClassMemberAccessor atoms(dst, "atoms");
+    if (g_atomsSize == -1)
+        g_atomsSize = getAtomsSize(atoms);
+    HkConstraint_WriteBridgeType(atoms.member("bridgeAtom").object(), tracker, dst.obj);
 }

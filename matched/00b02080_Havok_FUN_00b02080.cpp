@@ -1,60 +1,64 @@
-// STATUS: 7.6%
+// STATUS: 16.4% (from twin 00b02240)
+// FLAGS: /O2 /Gy
 // FUNCTION: 00b02080
-// FLAGS: /O2 /Gy /EHsc /MD
+// NAME: Havok_FUN_00b02080
 
 struct Vec4 {
     float x, y, z, w;
 };
 
-struct Mat4 {
-    Vec4 c0, c1, c2, c3;
+struct Transform {
+    float m[4][4];
 };
 
-struct OutB02 {
-    Vec4 pos;
-    Vec4 normal;
-    unsigned int id;
+struct ContactOut {
+    float px, py, pz, pw;   // +0x00
+    float nx, ny, nz, nw;   // +0x10
+    unsigned int m_key;     // +0x20
 };
 
-struct KeyB02 {
-    unsigned char idx;
-    unsigned char pad;
-    unsigned short id;
+struct PairInfo {
+    unsigned char m_idx;    // +0x00
+    unsigned char pad01;
+    unsigned short m_key;   // +0x02
 };
 
-struct InB02 {
-    unsigned char pad00[0x10];
-    Vec4 p;
-    unsigned char pad20[0x10];
-    float dist;
-    float w;
+struct InputData {
+    float x, y, z;          // +0x00
+    unsigned char pad0c[0x24];
+    float m_scale;          // +0x30
+    float m_dist;           // +0x34
 };
 
-struct ObjB02 {
+struct SolverCtx {
     unsigned char pad00[0x14];
-    Vec4* m_normals;
-    Mat4* m_xform;
+    Transform* m_pXform;    // +0x14
+    Vec4* m_pNormals;       // +0x18
 
-    void calc(OutB02* out, const KeyB02* key, const InB02* in);
+    void ComputeContact(ContactOut* out, const PairInfo* pair, const InputData* in);
 };
 
-void ObjB02::calc(OutB02* out, const KeyB02* key, const InB02* in)
-{
-    out->id = key->id;
-    Mat4* m = m_xform;
-    float px = in->p.x;
-    float py = in->p.y;
-    float pz = in->p.z;
-    out->pos.x = m->c0.x * px + m->c1.x * py + m->c2.x * pz + m->c3.x;
-    out->pos.y = m->c0.y * px + m->c1.y * py + m->c2.y * pz + m->c3.y;
-    out->pos.z = m->c0.z * px + m->c1.z * py + m->c2.z * pz + m->c3.z;
-    out->pos.w = 0.0f;
+static inline void ScaleVec4(float* dst, const Vec4& v, float s) {
+    dst[0] = v.x * s;
+    dst[1] = v.y * s;
+    dst[2] = v.z * s;
+    dst[3] = v.w * s;
+}
 
-    float s = -in->dist;
-    const Vec4& n = m_normals[key->idx];
-    out->normal.x = n.x * s;
-    out->normal.y = n.y * s;
-    out->normal.z = n.z * s;
-    out->normal.w = n.w * s;
-    out->normal.w = in->w;
+void SolverCtx::ComputeContact(ContactOut* out, const PairInfo* pair, const InputData* in) {
+    int idx = (int)pair->m_idx - 4;
+    out->m_key = pair->m_key;
+    const Transform& t = *m_pXform;
+    float ix = in->x;
+    float iy = in->y;
+    float iz = in->z;
+
+    out->px = t.m[1][0] * iy + t.m[0][0] * ix + t.m[2][0] * iz + t.m[3][0];
+    out->py = t.m[1][1] * iy + t.m[0][1] * ix + t.m[2][1] * iz + t.m[3][1];
+    out->pz = t.m[1][2] * iy + t.m[0][2] * ix + t.m[2][2] * iz + t.m[3][2];
+    out->pw = 0.0f;
+
+    float s = -in->m_scale;
+    ScaleVec4(&out->nx, m_pNormals[idx], s);
+    out->nw = in->m_dist;
 }

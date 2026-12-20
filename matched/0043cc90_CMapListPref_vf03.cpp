@@ -1,4 +1,4 @@
-// STATUS: 89.3% (score with tools/match/ltcg.py; LTCG needed: callees defined in-file so s.data stays in edi, &g_opt taken so g_opt reload follows the f8 store). Left: s zero store / EH state store scheduling around the f254 load
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -84,8 +84,8 @@ __forceinline void Lst::Update(int i) {
 int CMapListPref::vf03(int id, int* sel, int* h) {
     int i = *sel;
     g_opt->f43c540(i, 0);
-    int v = g_opt->f254[i];
     Str s;
+    int v = g_opt->f254[i];
     Str_Format(&s, s_fmt, v);
     XuiSetText4(g_opt->f27c, s.data, s.data, s.data);
     g_lst->Update(i);

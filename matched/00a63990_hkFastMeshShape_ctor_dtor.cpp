@@ -1,24 +1,16 @@
-// STATUS: 34.0% extra hkShapeContainer vftable store before hkFastMeshShape vftable
-// FLAGS: /O2 /Gy
-inline void* operator new(unsigned int, void* p) { return p; }
-struct hkShapeContainer {
-    virtual void vf00();
+// STATUS: 38.6% (from twin 00ba5e0d)
+// FLAGS: /O1 /Gy
+struct CsObj {
+    void* vt;
+    char pad_4[0x60];
+    void DtorCS();
 };
-struct hkBaseShape {
-    virtual void vf00();
-    int m_pad[2];
-    int m_type;
-    hkBaseShape(int flag);
-};
-struct hkFastMeshShape : hkBaseShape, hkShapeContainer {
-    hkFastMeshShape();
-};
-hkFastMeshShape::hkFastMeshShape() : hkBaseShape(1) {
-    m_type = 0x12;
-}
+void __stdcall SafeFree_Object(void* p);
+
 // FUNCTION: 00a63990
-extern "C" void __cdecl CreateFastMeshShape(void* mem) {
-    if (mem != 0) {
-        new (mem) hkFastMeshShape();
+void __stdcall Obj_CleanupAndFreeB(CsObj* p) {
+    if (p != 0) {
+        p->DtorCS();
+        SafeFree_Object(p);
     }
 }

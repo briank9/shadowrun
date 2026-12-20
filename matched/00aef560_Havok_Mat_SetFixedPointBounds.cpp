@@ -1,51 +1,58 @@
-// STATUS: 94.1% (237/237B; final arg push/store scheduling before hk_00aedbb0)
-// FUNCTION: 0x00aef560
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-struct __declspec(align(16)) hkVec4 {
-    float x, y, z, w;
+// STATUS: MATCH (from twin 00aef470)
+// FLAGS: /O2 /Gy
+struct __declspec(align(16)) hkVector4 {
+  float x, y, z, w;
+  void setZero4() { x = y = z = w = 0.0f; }
+  void setAll(float r) { x = r; y = r; z = r; w = r; }
 };
-struct Input0 {
-    char pad0[0x10];
-    hkVec4 base;
-    void* ptr20;
+struct V3 { float x, y, z; };
+struct __declspec(align(16)) QueryBox { int u0, u1; struct Q {
+  int a, b;
+  int c, d, e;
+  int n;
+} q; hkVector4 offset; hkVector4 scale; };
+struct Src {
+  char pad_0[0x10];
+  float cx, cy, cz;
+  float f1c;
+  int f20;
 };
-struct OutObj {
-    void* ptr0;
-    char pad4[0xc];
-    float invScale;
-    char pad14[0xc];
-    void* volatile ptr20;
-    char pad24[0xc];
-    hkVec4 extent;
-    void SetBounds(Input0* a, const hkVec4* b, void* c, void* d);
-};
-struct SolverCtx { int f0, f4, f8, fc, f10, f14; };
-struct SolverInput { hkVec4 v0; hkVec4 scale; };
-void __stdcall hk_00aedbb0(SolverCtx* ctx, void* p, SolverInput* in);
+struct Quant { hkVector4 offset; hkVector4 scale; };
+inline float Recip(float r) { return 1.0f / r; }
 
-void OutObj::SetBounds(Input0* a, const hkVec4* b, void* c, void* d) {
-    void* p20 = a->ptr20;
-    ptr0 = c;
-    float s = (float)(1.0 / a->base.w);
-    SolverCtx ctx;
-    ctx.f8 = 0; ctx.fc = 0; ctx.f10 = 0;
-    ctx.f0 = 0; ctx.f4 = 0; ctx.f14 = 0x10;
-    invScale = s;
-    SolverInput in;
-    in.v0.w = 0.0f; in.v0.z = 0.0f; in.v0.y = 0.0f; in.v0.x = 0.0f;
-    float s2 = (float)(s * 16777216.0);
-    in.scale.x = s2; in.scale.y = s2; in.scale.z = s2; in.scale.w = s2;
-    hkVec4 diff;
-    diff.x = b->x - a->base.x;
-    diff.y = b->y - a->base.y;
-    diff.z = b->z - a->base.z;
-    diff.x = diff.x + diff.x;
-    diff.y = diff.y + diff.y;
-    diff.z = diff.z + diff.z;
-    extent.x = diff.x;
-    extent.y = diff.y;
-    extent.z = diff.z;
-    extent.w = b->w + b->w;
-    ptr20 = d;
-    hk_00aedbb0(&ctx, p20, &in);
+struct Ctx {
+  int f0;
+  char pad_4[0xc];
+  float f10;
+  char pad_14[0xc];
+  int f20;
+  char pad_24[0xc];
+  float f30, f34, f38, f3c;
+  void Run(QueryBox::Q* q, int h, Quant* v);   // 0xaedbb0
+  void Setup(Src* s, const float* p, int a3, int a4);
+};
+
+// FUNCTION: 00aef560
+void Ctx::Setup(Src* s, const float* p, int a3, int a4) {
+  int h = s->f20;
+  f0 = a3;
+  float inv = Recip(s->f1c);
+  QueryBox qb; QueryBox::Q& q = qb.q;
+  q.c = 0; q.d = 0; q.e = 0;
+  q.a = 0; q.b = 0;
+  q.n = 0x10;
+  f10 = inv;
+  qb.offset.setZero4();
+  qb.scale.setAll(inv * 16777216.0);
+  hkVector4 d;
+  d.x = p[0] - s->cx;
+  d.y = p[1] - s->cy;
+  d.z = p[2] - s->cz;
+  d.x = d.x + d.x;
+  d.y = d.y + d.y;
+  d.z = d.z + d.z;
+  f30 = d.x; f34 = d.y; f38 = d.z;
+  f3c = p[3] + p[3];
+  *(volatile int*)&f20 = a4;
+  Run(&q, h, (Quant*)&qb.offset);
 }

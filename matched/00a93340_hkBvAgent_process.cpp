@@ -1,101 +1,88 @@
-// STATUS: 5.0% rdtsc barrier + nested collision agent dispatch; stack/call layout differs
+// STATUS: 24.0% (from twin 00a85720)
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
 // FUNCTION: 00a93340
-// FLAGS: /O2 /Gy /EHs-c-
 #include <intrin.h>
-#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+#pragma intrinsic(__rdtsc)
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tls_195b8f8;
+extern char g_fce760[];
+extern char g_fce740[];
+extern char g_fce758[];
+extern char g_fc9640[];
+extern char g_f2a7b8[];
+extern const float g_f2a7a4;
 
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern "C" unsigned long g_tlsIndex;
-
-struct TimerBuf {
-    int pad;
-    unsigned int* m_cur;
-    int pad2;
-    unsigned int* m_end;
+struct HkMonStream_b {
+    char* start;
+    char* cur;
+    char* cap;
+    char* end;
 };
 
-struct Shape {
-    char pad0[0xc];
-    int m_type;
-    void* m_bvShape;
-    int pad14;
-    void* m_childShape;
+struct MonRec10_b {
+    const char* s0;
+    unsigned int ts;
+    unsigned int pad8;
+    const char* s1;
 };
 
-struct CdBody {
-    Shape* m_shape;
-    int m_shapeKey;
-    int m_motion;
-    CdBody* m_parent;
+struct MonRec0c_b {
+    const char* s0;
+    unsigned int ts;
+    unsigned int pad8;
 };
 
-struct Collector {
-    virtual ~Collector() {}
-    float m_dist;
-    char m_hit;
-    char pad[0x23];
-    float m_dist2;
+struct __declspec(align(16)) SimpleCol_b {
+    const char* vt;
+    float earlyOut;
+    unsigned char hasHit;
+    char pad[0x43];
+    float f2c;
 };
 
-struct Env {
-    char pad0[0x194];
-    unsigned char m_matrix[32 * 32];
-};
+extern void __cdecl Fn_a94830(void* a0, void* a1, void* a2, SimpleCol_b* c1, SimpleCol_b* c2);
+extern void __cdecl Fn_a86720(void* a0, void* a1, void* a2, void* a3, void* a4);
 
-typedef void (__cdecl *AgentFn)(CdBody*, CdBody*, Env**, Collector*, Collector*);
-
-struct ProcessEnv {
-    Env* m_env;
-};
-
-void hkBvAgent_process(CdBody* a, CdBody* b, ProcessEnv* env, Collector* c1, Collector* c2) {
-    TimerBuf* tb = (TimerBuf*)TlsGetValue(g_tlsIndex);
-    unsigned int* p = tb->m_cur;
-    if (p < tb->m_end) {
-        p[0] = (unsigned int)"LthkBvAgent";
-        p[3] = (unsigned int)"StcheckBvShape";
+void __cdecl hk_00a93340(void* a0, void* a1, void* a2, void* a3, void* a4) {
+    HkMonStream_b* m = (HkMonStream_b*)TlsGetValue(g_tls_195b8f8);
+    if (m->cur < m->end) {
+        MonRec10_b* r = (MonRec10_b*)m->cur;
+        r->s0 = g_fce760;
+        r->s1 = g_fce740;
         _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
-        p[1] = t;
-        tb->m_cur = p + 4;
+        r->ts = t;
+        m->cur = (char*)(r + 1);
     }
-    Shape* s = a->m_shape;
-    CdBody tmp;
-    tmp.m_shape = (Shape*)s->m_bvShape;
-    tmp.m_shapeKey = a->m_shapeKey;
-    tmp.m_motion = a->m_motion;
-    tmp.m_parent = a;
-    int typeB = b->m_shape->m_type;
-    Collector col;
-    col.m_dist = 3.40282e38f;
-    col.m_dist2 = 3.40282e38f;
-    col.m_hit = 0;
-    unsigned char idx = env->m_env->m_matrix[tmp.m_shape->m_type * 32 + typeB];
-    AgentFn fn = *(AgentFn*)((char*)env->m_env + 0x9a0 + idx * 0x14);
-    fn(&tmp, b, &env->m_env, &col, &col);
-    if (col.m_hit != 0) {
-        tb = (TimerBuf*)TlsGetValue(g_tlsIndex);
-        p = tb->m_cur;
-        if (p < tb->m_end) {
-            p[0] = (unsigned int)"Stchild";
+
+    SimpleCol_b col;
+    col.f2c = g_f2a7a4;
+    col.earlyOut = g_f2a7a4;
+    col.vt = g_f2a7b8;
+    col.hasHit = 0;
+
+    Fn_a94830(a0, a1, a2, &col, &col);
+
+    if (col.hasHit != 0) {
+        HkMonStream_b* m2 = (HkMonStream_b*)TlsGetValue(g_tls_195b8f8);
+        if (m2->cur < m2->end) {
+            MonRec0c_b* r2 = (MonRec0c_b*)m2->cur;
+            r2->s0 = g_fce758;
             _ReadWriteBarrier();
-            volatile unsigned int t = (unsigned int)__rdtsc();
-            p[1] = t;
-            tb->m_cur = p + 3;
+            volatile unsigned int t2 = (unsigned int)__rdtsc();
+            r2->ts = t2;
+            m2->cur = (char*)(r2 + 1);
         }
-        tmp.m_shapeKey = tmp.m_parent->m_shapeKey;
-        tmp.m_shape = (Shape*)s->m_childShape;
-        idx = env->m_env->m_matrix[tmp.m_shape->m_type * 32 + typeB];
-        fn = *(AgentFn*)((char*)env->m_env + 0x9a0 + idx * 0x14);
-        fn(&tmp, b, &env->m_env, c1, c2);
+        Fn_a86720(a0, a1, a2, a3, a4);
     }
-    tb = (TimerBuf*)TlsGetValue(g_tlsIndex);
-    p = tb->m_cur;
-    if (p < tb->m_end) {
-        p[0] = (unsigned int)"";
+
+    HkMonStream_b* m3 = (HkMonStream_b*)TlsGetValue(g_tls_195b8f8);
+    if (m3->cur < m3->end) {
+        MonRec0c_b* r3 = (MonRec0c_b*)m3->cur;
+        r3->s0 = g_fc9640;
         _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        p[1] = t;
-        tb->m_cur = p + 3;
+        volatile unsigned int t3 = (unsigned int)__rdtsc();
+        r3->ts = t3;
+        m3->cur = (char*)(r3 + 1);
     }
 }

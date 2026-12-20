@@ -1,9 +1,10 @@
-// STATUS: 90.0% (ecx vs edx)
-// FUNCTION: 00a50f70
-void __stdcall helper(int a, int b, int c);
+// STATUS: MATCH (from twin 00a50fd0)
 struct Obj {
-    void f(int a, int b);
+    int Helper(int a, int k, int b);
+    int Call(int a, int b);
 };
-void Obj::f(int a, int b) {
-    helper(a, 4, b);
+
+// FUNCTION: 00a50f70
+int Obj::Call(int a, int b) {
+    return Helper(a, 4, b);
 }

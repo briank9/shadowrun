@@ -1,97 +1,54 @@
-// FUNCTION: 0x00a642c0
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
-
+// STATUS: 10.6% (from twin 00a61ef0)
+// hkpMeshShape::getNextKey: advance the (subpart, triangle) key, skipping degenerate triangles.
 struct hkBool {
-    char m_bool;
+  char m_bool;
+  hkBool() {}
+  hkBool(bool b) { m_bool = (char)b; }
+  operator bool() const { return m_bool != 0; }
+};
+struct __declspec(align(16)) hkVector4 { float x, y, z, w; };
+struct hkpTriangleShape {
+  char pad_0[0x20];
+  hkVector4 m_vertices[3];
+};
+typedef __declspec(align(16)) int hkpShapeBuffer[128];
+extern const float g_weldTolerance;   // 0x110fe50
+hkBool isTriangleDegenerate(const hkVector4& a, const hkVector4& b, const hkVector4& c, float tol);   // 0xa71400
+
+struct Subpart {
+  char pad_0[0x18];
+  int m_numTriangles;
+  char pad_1c[0x34 - 0x1c];
+};
+typedef unsigned hkpShapeKey;
+
+struct hkpMeshShape {
+  virtual void v0(); virtual void v1(); virtual void v2();
+  virtual hkpShapeKey getNextKey(hkpShapeKey oldKey) const;
+  virtual void v4();
+  virtual const hkpTriangleShape* getChildShape(hkpShapeKey key, hkpShapeBuffer& buf) const;   // slot 5
+  char pad_4[0x1c];
+  int m_numBitsForSubpartIndex;   // +0x20
+  Subpart* m_subparts;            // +0x24
+  int m_numSubparts;              // +0x28
 };
 
-extern "C" float g_110fe50; // 0x110fe50
-extern "C" hkBool __cdecl Geom_SegmentTriangleTest(const void* a, const void* b, const void* c, float eps); // 0xa71400
-
-struct SubPart {
-    int pad[6];
-    int m_numTriangles; // 0x18
-    int pad1c[0x20 / 4];
-}; // size 0x38
-
-struct MeshSubPart {
-    int pad[7];
-    int m_numTriangles; // 0x1c
-    int pad20[0x50 / 4];
-}; // size 0x70
-
-struct ShapeBuf {
-    int pad[3];
-    int m_type; // 0x0c
-    int pad10[4];
-    char v0[0x10]; // 0x20
-    char v1[0x10]; // 0x30
-    char v2[0x10]; // 0x40
-    char rest[0x1bc];
-};
-
-struct hkStorageExtendedMeshShape {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual ShapeBuf* getChildShape(unsigned int key, void* buf); // 0x14
-
-    int pad04[7];          // 0x04..0x1f
-    int m_numBitsForSubpartIndex; // 0x20
-    SubPart* m_trianglesSubparts; // 0x24
-    unsigned int m_numTrianglesSubparts; // 0x28
-    int m_2c;
-    MeshSubPart* m_shapesSubparts; // 0x30
-    unsigned int m_numShapesSubparts; // 0x34
-
-    unsigned int vf03(unsigned int key) {
-        int shift = 32 - m_numBitsForSubpartIndex;
-        unsigned int subpartIdx = (key & 0x7fffffffu) >> shift;
-        unsigned int triIdx = key & (0xffffffffu >> m_numBitsForSubpartIndex);
-        unsigned int isShape = key & 0x80000000u;
-
-        while (true) {
-            triIdx++;
-            if (!isShape) {
-                if ((int)triIdx < m_trianglesSubparts[subpartIdx].m_numTriangles) {
-                    goto found;
-                }
-                subpartIdx++;
-                triIdx = 0;
-                if (subpartIdx < m_numTrianglesSubparts) {
-                    goto found;
-                }
-                if (m_numShapesSubparts == 0) {
-                    return 0xffffffffu;
-                }
-                subpartIdx = 0;
-                triIdx = 0xffffffffu;
-                isShape = 0x80000000u;
-                continue;
-            } else {
-                if ((int)triIdx < m_shapesSubparts[subpartIdx].m_numTriangles) {
-                    goto found;
-                }
-                subpartIdx++;
-                if (subpartIdx >= m_numShapesSubparts) {
-                    return 0xffffffffu;
-                }
-                triIdx = 0;
-            }
-        found:
-            unsigned int nextKey = (subpartIdx << (32 - m_numBitsForSubpartIndex)) | isShape | triIdx;
-            __declspec(align(16)) ShapeBuf buf;
-            ShapeBuf* s = getChildShape(nextKey, &buf);
-            if (s->m_type != 5) {
-                return nextKey;
-            }
-            if (!Geom_SegmentTriangleTest(s->v0, s->v1, s->v2, g_110fe50).m_bool) {
-                return nextKey;
-            }
-        }
+// FUNCTION: 00a642c0
+hkpShapeKey hkpMeshShape::getNextKey(hkpShapeKey oldKey) const {
+  hkpShapeBuffer buffer;
+  unsigned subPart = oldKey >> (32 - m_numBitsForSubpartIndex);
+  int triIndex = oldKey & (~0U >> m_numBitsForSubpartIndex);
+  for (;;) {
+    triIndex++;
+    if (triIndex >= m_subparts[subPart].m_numTriangles) {
+      subPart++;
+      if (subPart >= (unsigned)m_numSubparts)
+        return (hkpShapeKey)-1;
+      triIndex = 0;
     }
-};
-
-unsigned int anchor(hkStorageExtendedMeshShape* m, unsigned int key) { return m->vf03(key); }
+    hkpShapeKey key = (subPart << (32 - m_numBitsForSubpartIndex)) | triIndex;
+    const hkpTriangleShape* tri = getChildShape(key, buffer);
+    if (!isTriangleDegenerate(tri->m_vertices[0], tri->m_vertices[1], tri->m_vertices[2], g_weldTolerance))
+      return key;
+  }
+}

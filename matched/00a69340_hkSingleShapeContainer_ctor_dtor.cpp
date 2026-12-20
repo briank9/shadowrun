@@ -1,43 +1,51 @@
-// FUNCTION: 0x00a69340
-// STATUS: PARTIAL (15.6%)
-// FLAGS: /O2 /Gy /EHsc
-extern void* g_convexVtbl;
-extern void* g_singleVtbl;
-struct Mat4 {
-    void CopyFrom(const void* src);
-    char pad[0x40];
+// FUNCTION: 00a69340
+// STATUS: 17.8% (from twin 00a69340)
+// FLAGS: /O2 /Gy /EHs-c-
+typedef unsigned short WORD;
+
+struct hkRef {
+    virtual void dtor();
+    WORD m_memSizeAndFlags;
+    WORD m_referenceCount;
+    hkRef() : m_referenceCount(1) {}
 };
-struct hkShape {
-    void* m_vtbl;
-    unsigned short m_memSizeAndFlags;
-    short m_referenceCount;
-    int m_userData;
-    int m_type;
-    float m_radius;
+
+struct hkBaseMid : public hkRef {
+    int m_f8;
+    int m_fc;
+    hkBaseMid() : m_f8(0), m_fc(0x1c) {}
 };
-struct hkConvexTransformShape {
-    void* m_vtbl;
-    unsigned short m_memSizeAndFlags;
-    short m_referenceCount;
-    int m_userData;
-    int m_type;
-    float m_radius;
-    void* m_containerVtbl;
-    hkShape* m_childShape;
-    int pad1c;
-    Mat4 m_transform;
-    hkConvexTransformShape(hkShape* child, const void* mat);
+
+struct hkSub1 {
+    virtual void dtor();
 };
-hkConvexTransformShape::hkConvexTransformShape(hkShape* child, const void* mat)
-    : m_radius(child->m_radius),
-      m_referenceCount(1),
-      m_userData(0),
-      m_type(0xd),
-      m_vtbl(&g_convexVtbl),
-      m_containerVtbl(&g_singleVtbl),
-      m_childShape(child) {
-    if (child->m_memSizeAndFlags != 0) {
-        child->m_referenceCount++;
+
+struct hkMat {
+    void init(const void* src);
+};
+
+struct hkWrapper {
+    char m_pad[0x10];
+    void init(const hkMat* m);
+};
+
+struct hkObj_00a69340 : public hkBaseMid {
+    hkSub1 m_sub;
+    hkRef* m_ref;
+    int m_f18;
+    int m_f1c;
+    hkWrapper m_wrap;
+    hkMat m_mat;
+
+    hkObj_00a69340(hkRef* ref, const void* matSrc);
+};
+
+hkObj_00a69340::hkObj_00a69340(hkRef* ref, const void* matSrc)
+    : m_ref(ref)
+{
+    if (ref->m_memSizeAndFlags != 0) {
+        ref->m_referenceCount++;
     }
-    m_transform.CopyFrom(mat);
+    m_mat.init(matSrc);
+    m_wrap.init(&m_mat);
 }

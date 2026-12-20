@@ -1,4 +1,5 @@
 // STATUS: MATCH
+extern const float g_float_00f1b18c;   // 0.0f (00000000)
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -105,7 +106,7 @@ struct World {
 };
 extern World* g_world;
 
-static inline const Vec3& DefaultPos() { static Vec3 s(3.402823466e+38F, 3.402823466e+38F, 3.402823466e+38F); return s; }
+const float zc = g_float_00f1b18c; static inline const Vec3& DefaultPos() { static Vec3 s(zc, zc, zc); return s; }
 
 
 void NetLock_Enter();            // 0x631550

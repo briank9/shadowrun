@@ -1,36 +1,36 @@
+// STATUS: MATCH (from twin 00a99ee0)
+// FLAGS: /O2 /Gy /EHsc
+// Havok versioning helper: sets a constraint data's "type" member to TYPE_LIN (cached) and its "axisIndex" byte.
+// Static function: the variant comes in esi.
+struct hkVariant { void* obj; const void* klass; };
+struct hkClassEnum { int getValueOfName(const char* name, int* val) const; };      // 0xa511c0
+struct hkClassMember { const hkClassEnum& getEnumType() const; };                  // 0xa50050
+struct hkClassMemberAccessor {
+  void* addr; const hkClassMember* member;
+  hkClassMemberAccessor(void* obj, const void* klass, const char* name);           // 0xbd90c0
+  const hkClassMember& getClassMember() const;                                     // 0xbd9210
+  short& asInt16(int i);                                                           // 0xbd9170
+  char& asInt8(int i);                                                             // 0xbd91a0
+};
+extern short g_linType;   // 0x1161ae8, initialised to -1
+
 // FUNCTION: 00a9a3c0
-// STATUS: 28.4% partial
-// FLAGS: /O2 /Gy /GS- /EHs-c-
-struct hkClassEnum {
-    void* get0();
-};
-struct hkClassMember {
-    void* m_a;
-    void* m_b;
-    hkClassMember(void* obj, void* cls, const char* name);
-    hkClassEnum* getEnum(const char* name, short* out);
-    short* asInt16(int idx);
-    unsigned char* asUint8(int idx);
-};
-struct hkEnum {
-    void* step();
-};
-struct hkVariant {
-    void* m_object;
-    void* m_class;
-};
-extern hkVariant* g_var;
-static short s_val = -1;
-void Havok_SetFreeRotationAxis(unsigned char flag) {
-    if (s_val == -1) {
-        short val;
-        hkClassMember m(g_var->m_object, g_var->m_class, (const char*)0x00fc896c);
-        hkClassEnum* e = m.getEnum((const char*)0x00fd1810, &val);
-        e->get0();
-        s_val = val;
-    }
-    hkClassMember m1(g_var->m_object, g_var->m_class, (const char*)0x00fc896c);
-    *m1.asInt16(0) = s_val;
-    hkClassMember m2(g_var->m_object, g_var->m_class, (const char*)0x00fd1594);
-    *m2.asUint8(0) = flag;
+static __declspec(noinline) void Havok_SetFreeRotationAxis(hkVariant& v, char axis)
+{
+  if (g_linType == -1) {
+    int val;
+    hkClassMemberAccessor t(v.obj, v.klass, "type");
+    t.getClassMember().getEnumType().getValueOfName("TYPE_2D_ANG", &val);
+    g_linType = (short)val;
+  }
+  {
+    hkClassMemberAccessor t(v.obj, v.klass, "type");
+    t.asInt16(0) = g_linType;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "freeRotationAxis");
+    l.asInt8(0) = axis;
+  }
 }
+
+void Caller(hkVariant& v, char f) { Havok_SetFreeRotationAxis(v, f); }

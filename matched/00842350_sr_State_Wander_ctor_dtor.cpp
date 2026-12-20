@@ -1,11 +1,12 @@
 // STATUS: MATCH
+extern const float g_float_00f1b18c;   // 0.0f (00000000)
 struct Vec3 {
     float x, y, z;
     Vec3() {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
-    static const Vec3& Zero() { static Vec3 m(1.5f, 1.5f, 1.5f); return m; }
+    static const Vec3& Zero() { static Vec3 m(g_float_00f1b18c, g_float_00f1b18c, g_float_00f1b18c); return m; }
 };
 
 struct Range {

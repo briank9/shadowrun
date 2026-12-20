@@ -1,43 +1,56 @@
-// FUNCTION: 0x00a953e0
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHs-c- /GS-
-struct hkMatrix3 {
-    float m[3][4];
-};
-
-struct hkCdBody {
-    const float* m_shape;
-    int m_shapeKey;
-    const hkMatrix3* m_motion;
-    const hkCdBody* m_parent;
-};
-
-struct __declspec(align(16)) hkTransform {
-    char m_pad[0x4c];
-};
-
+// STATUS: 22.2% (from twin 00a708f0)
+// FLAGS: /O2 /Gy
+typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
-    float x, y, z, w;
+  hkReal v[4];
+  hkReal& operator()(int i) { return v[i]; }
+  const hkReal& operator()(int i) const { return v[i]; }
+  void setRotatedDir(const struct hkMatrix3& a, const hkVector4& b);
 };
-
-extern void __cdecl Havok_ComputeCollisionPair(const float* a, const float* b, hkTransform* t, hkVector4* out); // 0xb09ac0
-
-struct hkLocalTransform {
-    hkTransform m_t;
-    void setMulInverseMul(const hkMatrix3* a, const hkMatrix3* b); // 0xb3d020
+struct hkMatrix3 {
+  hkVector4 col0, col1, col2;
+  const hkReal& operator()(int r, int c) const { return (&col0)[c].v[r]; }
 };
-
-void __cdecl hk_00a953e0(const hkCdBody* bodyA, const hkCdBody* bodyB, int, int, hkVector4* out) {
-    const float* shapeB = bodyB->m_shape;
-    const float* shapeA = bodyA->m_shape;
-    hkLocalTransform lt;
-    lt.setMulInverseMul(bodyA->m_motion, bodyB->m_motion);
-    hkVector4 v;
-    Havok_ComputeCollisionPair(shapeA, shapeB, &lt.m_t, &v);
-    const hkMatrix3* ma = bodyA->m_motion;
-    out->x = v.y * ma->m[1][0] + v.x * ma->m[0][0] + v.z * ma->m[2][0];
-    out->y = ma->m[2][1] * v.z + ma->m[0][1] * v.x + ma->m[1][1] * v.y;
-    out->z = v.z * ma->m[2][2] + ma->m[1][2] * v.y + ma->m[0][2] * v.x;
-    out->w = 0.0f;
-    out->w = (v.w - shapeA[4]) - shapeB[4];
+__forceinline void hkVector4::setRotatedDir(const hkMatrix3& a, const hkVector4& b)
+{
+  const hkReal b0 = b(0);
+  const hkReal b1 = b(1);
+  const hkReal b2 = b(2);
+  v[0] = a(0,0)*b0 + a(0,1)*b1 + a(0,2)*b2;
+  v[1] = a(1,0)*b0 + a(1,1)*b1 + a(1,2)*b2;
+  v[2] = a(2,0)*b0 + a(2,1)*b1 + a(2,2)*b2;
+  v[3] = 0.0f;
 }
+struct hkTransform { hkMatrix3 m_rotation; hkVector4 m_translation; };
+struct hkCdBody {
+  const void* m_shape;
+  unsigned m_shapeKey;
+  const void* m_motion;
+  const hkTransform& getTransform() const { return *(const hkTransform*)m_motion; }
+};
+struct hkShapeRayCastCollectorOutput {
+  hkVector4 m_normal;
+  hkReal m_hitFraction;
+  unsigned m_extraInfo;
+  int pad[2];
+};
+struct hkRayHitCollector {
+  virtual void addRayHit(const hkCdBody& body, const hkShapeRayCastCollectorOutput& out) = 0;
+};
+
+namespace {
+struct RotateNormalHitCollector {
+  virtual void addRayHit(const hkCdBody& body, const hkShapeRayCastCollectorOutput& out);
+  int f4;
+  hkRayHitCollector* m_collector;
+};
+
+// FUNCTION: 00a953e0
+void RotateNormalHitCollector::addRayHit(const hkCdBody& body, const hkShapeRayCastCollectorOutput& hit)
+{
+  hkShapeRayCastCollectorOutput out = hit;
+  out.m_normal.setRotatedDir(body.getTransform().m_rotation, hit.m_normal);
+  m_collector->addRayHit(body, out);
+}
+}
+void* g_use_rnhc() { return new RotateNormalHitCollector; }

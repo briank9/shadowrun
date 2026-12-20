@@ -1,32 +1,53 @@
+// STATUS: 8.0% (from twin 0099a2a0)
+// FUNCTION: 0099da90
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// FUNCTION: 0099da90
-// STATUS: 7.0%
+
 struct Item {
-    int a;
-    int b;
-    int c;
+    int key;
+    int rest[9];
 };
+
+struct Iterator {
+    Item* pItem;
+    Iterator& operator++() { ++pItem; return *this; }
+    bool operator!=(const Iterator& r) const { return pItem != r.pItem; }
+};
+
 struct AkArray {
-    int m_reserved;
-    Item* m_first;
-    Item* m_last;
-    void Erase(Item* it) {
-        if (it != m_last - 1) {
-            Item* end = m_last;
-            for (Item* p = it; p < end - 1; ++p) {
-                *p = *(p + 1);
-            }
+    unsigned int m_uReserved;
+    Item* m_pItems;
+    Item* m_pEnd;
+
+    Iterator Begin() { Iterator it; it.pItem = m_pItems; return it; }
+    Iterator End() { Iterator it; it.pItem = m_pEnd; return it; }
+
+    Iterator FindEx(int in_key) {
+        Iterator it = Begin();
+        Iterator itEnd = End();
+        while (it != itEnd) {
+            if (it.pItem->key == in_key)
+                break;
+            ++it;
         }
-        --m_last;
+        return it;
     }
-    void RemoveMatch(int a, int b);
+
+    void Erase(Iterator& in_rIter) {
+        Item* pItem = in_rIter.pItem;
+        Item* pLast = m_pEnd - 1;
+        while (pItem < pLast) {
+            pItem[0] = pItem[1];
+            ++pItem;
+        }
+        --m_pEnd;
+    }
+
+    void Remove(int in_key);
 };
-void AkArray::RemoveMatch(int a, int b) {
-    for (Item* it = m_first; it != m_last; ++it) {
-        if (it->a == a && it->b == b) {
-            Erase(it);
-            return;
-        }
-    }
+
+void AkArray::Remove(int in_key) {
+    Iterator it = FindEx(in_key);
+    if (it != End())
+        Erase(it);
 }

@@ -1,61 +1,65 @@
-// STATUS: PARTIAL (25.8%)
-// FUNCTION: 006143b0 ?resize@DualArr@@QAEXH@Z
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /Gy /EHs-c- /MT
-// 006143b0  Havok::hk_006143b0
-// SIZE: 343
+// STATUS: 33.0% (from twin 00512c30)
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 
-extern void* operator new[](unsigned int size, void* tag);
-extern void __stdcall FreePool_466680(void* p, void* tag);
-extern void* g_freeTag_11e86d8;
-extern char g_allocTag_11e86e0[];
+struct AllocDesc { int x; };
+extern AllocDesc g_allocDesc;                         // 0x011e86e0
+extern void* g_heap;                                  // 0x011e86d8
+void* operator new[](unsigned int bytes, AllocDesc& d); // 0x004010e1
+void __stdcall Mem_FreeOrRelease(void* p, void* heap);
+inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 
-struct SubArr {
-    int* m_data;
-    int m_cap;
-
-    __forceinline void setCap(int want, int cur) {
-        if (want == m_cap) {
-            return;
-        }
-        if (want > 0) {
-            int* p = new (g_allocTag_11e86e0) int[want];
-            if (m_data != 0) {
-                int cnt = m_cap;
-                if (cur < m_cap) {
-                    cnt = cur;
-                }
-                while (cnt != 0) {
-                    int v = m_data[cnt - 1];
-                    cnt--;
-                    p[cnt] = v;
-                }
-                FreePool_466680(m_data, g_freeTag_11e86d8);
-            }
-            m_data = p;
-        } else {
-            FreePool_466680(m_data, g_freeTag_11e86d8);
-            m_data = 0;
-        }
-        m_cap = want;
-    }
+struct Obj { int f0; unsigned h; int f8; long rc; };
+struct Ref {
+  unsigned h;
+  Ref();
+  ~Ref();
+  void Handle_AssignNodeRefChecked(const Ref* p);
+  Ref& operator=(const Ref& o) { Handle_AssignNodeRefChecked(&o); return *this; }
 };
 
-struct DualArr {
-    int m_size;     // 0x00
-    int m_maxSize;  // 0x04
-    SubArr m_arr1;  // 0x08..0x0c
-    SubArr m_arr2;  // 0x10..0x14
-
-    void resize(int n);
+template<class T> struct Array {
+  T* data;
+  int capacity;
+  T& operator[](int i) { return data[i]; }
+  __forceinline void Append(const T& v) { int n = capacity; Resize(n + 1); data[n] = v; }
+  __forceinline void Resize(int n) { ResizeKeep(n, n); }
+  __forceinline void ResizeKeep(int n, int keep) {
+    if (n != capacity) {
+    if (n > 0) {
+      T* nd = new (g_allocDesc) T[n];
+      if (data) {
+        int c = keep < capacity ? keep : capacity;
+        while (c) { --c; nd[c] = data[c]; }
+        delete[] data;
+      }
+      data = nd;
+    } else {
+      delete[] data;
+      data = 0;
+    }
+    capacity = n;
+    }
+  }
 };
 
-void DualArr::resize(int n) {
-    if (n > m_maxSize) {
-        m_maxSize = n;
+struct Vec4 {
+  int count;
+  int reserved;
+  Array<Ref> refs;
+  Array<int> ids;
+  __forceinline void Reserve(int n) {
+    if (n > reserved) reserved = n;
+    if (n > refs.capacity) {
+      ids.ResizeKeep(reserved, count);
+      refs.ResizeKeep(reserved, count);
     }
-    if (n > m_arr1.m_cap) {
-        m_arr2.setCap(m_maxSize, m_size);
-        m_arr1.setCap(m_maxSize, m_size);
-    }
-    m_size = n;
+  }
+  void GrowAndAssign(int n);
+};
+
+// FUNCTION: 006143b0
+void Vec4::GrowAndAssign(int n)
+{
+  Reserve(n);
+  count = n;
 }

@@ -1,40 +1,34 @@
-// STATUS: 8.6% LTCG eax-register tail-call to compactSmall
-// FLAGS: /O2 /Gy
-
+// STATUS: 98.6% (from twin 00acc330)
 struct Listener {
-    virtual void vf00() = 0;
-    virtual void vf01() = 0;
-    virtual void vf02(void* e) = 0;
-    virtual void vf03(void* e) = 0;
+    virtual void vf00();
+    virtual void Notify(void*);
 };
-
-struct SmallArray {
-    Listener** m_data;
-    unsigned short m_size;
+struct List {
+    Listener** data;
+    unsigned short count;
 };
+struct Owner { char pad[0x1d0]; List listeners; };
+struct Event { int pad[4]; Owner* owner; };
 
-static void __declspec(noinline) compactSmall(SmallArray* arr) {
-    (void)arr;
+static __declspec(noinline) void Compact(List* list)
+{
+    for (int i = list->count - 1; i >= 0; --i)
+        if (!list->data[i]) {
+            --list->count;
+            for (int j = i; j < list->count; ++j)
+                list->data[j] = list->data[j + 1];
+        }
 }
 
-struct Obj {
-    char m_pad00[0x1d0];
-    SmallArray m_listeners;
-};
-
-struct Event {
-    char m_pad00[16];
-    Obj* m_obj;
-};
-
 // FUNCTION: 00acc380
-void __cdecl fire_00acc380(Obj* obj, Event* ev) {
-    SmallArray* arr = &obj->m_listeners;
-    ev->m_obj = obj;
-    for (int i = (int)arr->m_size - 1; i >= 0; --i) {
-        if (arr->m_data[i]) {
-            arr->m_data[i]->vf02(ev);
-        }
+void Obj_NotifyChildrenSlot4(Owner* owner, Event* arg)
+{
+    List* list = &owner->listeners;
+    arg->owner = owner;
+    for (int i = list->count - 1; i >= 0; --i) {
+        Listener** p = &list->data[i];
+        if (*p)
+            (*(Listener* volatile*)p)->Notify(arg);
     }
-    compactSmall(arr);
+    Compact(list);
 }

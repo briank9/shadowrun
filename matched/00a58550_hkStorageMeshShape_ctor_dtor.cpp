@@ -1,67 +1,60 @@
+// STATUS: 87.8% (from twin 00a6b260)
 // FUNCTION: 00a58550
-// STATUS: 42.9% (129/132 bytes; loop exact, tail dealloc reg/shift order differs)
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Gy /EHsc /MD
 
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long g_tlsThreadMemory; // 0x195b754
-
-struct hkMemory {
-    void deallocateChunk(void* p, int size, int memType);
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long g_hkThreadMemoryTls;
+struct hkThreadMemory {
+    void deallocateChunk(void* p, int nbytes, int cls);
+    static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
 };
-
-static __forceinline hkMemory& getMem() {
-    return *(hkMemory*)TlsGetValue(g_tlsThreadMemory);
-}
 
 struct hkReferencedObject {
-    void** vftable;
+    virtual ~hkReferencedObject() throw() {}
     unsigned short m_memSizeAndFlags;
-    unsigned short m_referenceCount;
-
-    void removeReference() {
+    short m_referenceCount;
+    void removeReference() const {
         if (m_memSizeAndFlags != 0) {
-            if (--m_referenceCount == 0) {
-                typedef void (__thiscall *DtorFn)(hkReferencedObject*, int);
-                ((DtorFn)vftable[0])(this, 1);
+            if (--const_cast<short&>(m_referenceCount) == 0) {
+                delete const_cast<hkReferencedObject*>(this);
             }
         }
-    }
+    } char nend1[28];
 };
 
-template <typename T>
-struct hkArray {
+struct hkShape : public hkReferencedObject {
+    unsigned char pad_shape[12];
+};
+
+struct hkShapeContainer {
+    virtual ~hkShapeContainer() throw() {}
+};
+
+
+
+template <typename T> struct hkArray {
+    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
     T* m_data;
     int m_size;
     int m_capacityAndFlags;
-
-    __forceinline void deallocate() {
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            int n = m_capacityAndFlags & 0x3fffffff;
-            getMem().deallocateChunk(m_data, n * (int)sizeof(T), 0x15);
+    ~hkArray() {
+        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
+            int n = m_capacityAndFlags & CAPACITY_MASK;
+            hkThreadMemory& mem = hkThreadMemory::getInstance();
+            mem.deallocateChunk(m_data, n * sizeof(T), 0x15);
         }
     }
 };
 
-struct hkBaseObject {
-    void** vftable;
-    void baseDtor();
+struct hkConvexListShape : public hkShape, public hkShapeContainer {
+    unsigned char pad_mid[0x2c];
+    hkArray<hkReferencedObject*> m_children;
+    ~hkConvexListShape() throw();
 };
 
-struct hkStorageMeshShape : hkBaseObject {
-    char pad4[0xc];
-    void** vftable10;
-    char pad14[0x4c];
-    hkArray<hkReferencedObject*> m_storage;
-
-    ~hkStorageMeshShape();
-};
-
-hkStorageMeshShape::~hkStorageMeshShape() {
-    vftable = (void**)0x00fcd284;
-    vftable10 = (void**)0x00fcd264;
-    for (int i = 0; i < m_storage.m_size; ++i) {
-        m_storage.m_data[i]->removeReference();
+hkConvexListShape::~hkConvexListShape() throw()
+{
+    for (int i = 0; i < m_children.m_size; i++) {
+        m_children.m_data[i]->removeReference();
     }
-    m_storage.deallocate();
-    baseDtor();
 }

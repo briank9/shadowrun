@@ -1,51 +1,36 @@
-// STATUS: 33.5%
-// FUNCTION: 00ab4d20
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-// 00b44ad0  Havok::hk_00b44ad0
-// SIZE: 337
-
+// STATUS: 22.3% (from twin 00ac4600)
+// FLAGS: /O2 /Gy
 struct hkVector4 {
-    float x, y, z, w;
+  float v[4];
+  float& operator()(int i) { return v[i]; }
+  const float& operator()(int i) const { return v[i]; }
+  void set(float a, float b, float c, float d) { v[0] = a; v[1] = b; v[2] = c; v[3] = d; }
+  void setCross(const hkVector4& v1, const hkVector4& v2) {
+    const float nx = v1(1) * v2(2) - v1(2) * v2(1);
+    const float ny = v1(2) * v2(0) - v1(12) * v2(2);
+    const float nz = v1(0) * v2(2) - v1(1) * v2(0);
+    set(nx, ny, nz, 0.0f);
+  }
+  void addMul4(float r, const hkVector4& a) {
+    v[0] += r * a(0); v[1] += r * a(1); v[2] += r * a(2); v[3] += r * a(3);
+  }
+  void subMul4(float r, const hkVector4& a) {
+    v[0] -= r * a(0); v[1] -= r * a(1); v[2] -= r * a(2); v[3] -= r * a(3);
+  }
+  float dot4(const hkVector4& a) const {
+    return v[0] * a(0) + v[1] * a(1) + v[2] * a(2) + v[3] * a(3);
+  }
 };
 
 struct hkQuaternion {
-    hkVector4 m_vec;
-    void fn(const hkQuaternion& q, hkVector4& out) const;
+  hkVector4 m_vec;
+  void setMul(const hkQuaternion& q0, const hkQuaternion& q1);
 };
 
-void hkQuaternion::fn(const hkQuaternion& q, hkVector4& out) const {
-    float y = m_vec.z * q.m_vec.x - m_vec.x * q.m_vec.z;
-    float z = m_vec.x * q.m_vec.y - q.m_vec.x * m_vec.y;
-    out.x = m_vec.y * q.m_vec.z - m_vec.z * q.m_vec.y;
-    out.y = y;
-    out.z = z;
-    out.w = 0.0f;
-
-    float qw = q.m_vec.w;
-    out.x -= m_vec.x * qw;
-    out.y -= m_vec.y * qw;
-    out.z -= m_vec.z * qw;
-    out.w -= m_vec.w * qw;
-
-    float w = m_vec.w;
-    out.x += q.m_vec.x * w;
-    out.y += q.m_vec.y * w;
-    out.z += q.m_vec.z * w;
-    out.w += q.m_vec.w * w;
-
-    float ox = out.x + out.x;
-    out.x = ox;
-    float oy = out.y + out.y;
-    out.y = oy;
-    float oz = out.z + out.z;
-    out.z = oz;
-    float ow = out.w + out.w;
-    out.w = ow;
-
-    if (m_vec.w * q.m_vec.w + m_vec.z * q.m_vec.z + q.m_vec.y * m_vec.y + q.m_vec.x * m_vec.x < 0.0f) {
-        out.x = -ox;
-        out.y = -oy;
-        out.z = -oz;
-        out.w = -ow;
-    }
+// FUNCTION: 00ab4d20
+void hkQuaternion::setMul(const hkQuaternion& q0, const hkQuaternion& q1) {
+  m_vec.setCross(q1.m_vec, q0.m_vec);
+  m_vec.addMul4(q0.m_vec(3), q1.m_vec);
+  m_vec.subMul4(q1.m_vec(3), q0.m_vec);
+  m_vec(3) = q0.m_vec.dot4(q1.m_vec);
 }

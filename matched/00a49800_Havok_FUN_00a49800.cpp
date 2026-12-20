@@ -1,38 +1,48 @@
-// FUNCTION: 0x00a49800
-// NAME: Havok_FUN_00a49800
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHs-c-
-typedef unsigned long DWORD;
-typedef void* LPVOID;
-extern DWORD g_tlsSlot;
-extern "C" __declspec(dllimport) LPVOID __stdcall TlsGetValue(DWORD slot);
-
-struct Pool {
-    void** vtbl;
-    char pad[0x1c];
-    int m20;
-    int m24;
-    int m28;
-    void vf18(int x) { ((void (__thiscall*)(Pool*, int))vtbl[0x18 / 4])(this, x); }
-    void freeBlock(void* p, int size, int id);
+// STATUS: MATCH (from twin 00b52980)
+// FLAGS: /O2 /Gy /arch:SSE2 /GS-
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long g_hkThreadMemoryTls;
+struct hkStackMemory {
+  char* m_current;
+  int pad_24;
+  char* m_base;
+  char* m_end;
 };
-struct Buffer {
-    void* m_data;
-    int m_size;
-    int m_cap;
-    int m_tag;
-    void flush();
+class hkThreadMemory {
+public:
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+  virtual void* onStackOverflow(int nbytes);
+  virtual void onStackUnderflow(void* p);
+  int pad_4[7];
+  hkStackMemory m_stack;
+  static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+  void deallocateChunk(void* p, int nbytes, int cl);
+  void deallocateStack(void* p) {
+    m_stack.m_current = (char*)p;
+    if (p == m_stack.m_base) onStackUnderflow(p);
+  }
 };
-void Buffer::flush() {
-    Pool* p = (Pool*)TlsGetValue(g_tlsSlot);
-    int tag = m_tag;
-    p->m20 = tag;
-    if (tag == p->m28) {
-        p->vf18(tag);
-    }
-    if (m_cap >= 0) {
-        int n = m_cap & 0x3fffffff;
-        Pool* p2 = (Pool*)TlsGetValue(g_tlsSlot);
-        p2->freeBlock(m_data, n, 0x15);
-    }
+template <typename T> inline void hkDeallocateStack(T* p) {
+  hkThreadMemory::getInstance().deallocateStack(p);
 }
+template <typename T> inline void hkDeallocateChunk(T* const& p, int n, int cl) {
+  hkThreadMemory& mem = hkThreadMemory::getInstance();
+  mem.deallocateChunk(p, n * sizeof(T), cl);
+}
+template <typename T> struct hkArray {
+  enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
+  T* m_data;
+  int m_size;
+  int m_capacityAndFlags;
+  ~hkArray() { releaseMemory(); }
+  void releaseMemory() {
+    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
+      hkDeallocateChunk<T>(m_data, m_capacityAndFlags & CAPACITY_MASK, 0x15);
+  }
+};
+template <typename T> struct hkLocalArray : hkArray<T> {
+  ~hkLocalArray() { hkDeallocateStack<T>(m_localMemory); }
+  T* m_localMemory;
+};
+// FUNCTION: 00a49800 ??1?$hkLocalArray@D@@QAE@XZ
+template struct hkLocalArray<char>;

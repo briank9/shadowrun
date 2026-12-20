@@ -1,64 +1,79 @@
-// STATUS: 7.3% partial structure and instruction scheduling diff
+// STATUS: 9.7% (from twin 00a6adb0)
 // FUNCTION: 00a62e30
-// FLAGS: /O2 /Gy /EHs-c-
-struct __declspec(align(16)) A62E_Vec4 {
+// FLAGS: /O2 /Gy
+
+__declspec(align(16)) struct hkVector4 {
     float x, y, z, w;
-};
 
-struct A62E_Aabb {
-    A62E_Vec4 m_min;
-    A62E_Vec4 m_max;
-};
-
-struct A62E_Shape {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void getAabb(const void* t, float tol, A62E_Aabb& out) const;
-};
-
-struct A62E_Child {
-    A62E_Shape* m_shape;
-    int pad[3];
-};
-
-struct hkListShape {
-    char pad00[0x18];
-    A62E_Child* m_children;
-    int m_numChildren;
-    char pad20[0x10];
-    A62E_Vec4 m_aabbHalfExtents;
-
-    void __thiscall hk_00a62940();
-    void __thiscall vf06(const void* t, float tol, A62E_Aabb& out);
-};
-
-static inline float fmin_(float a, float b) { return a < b ? a : b; }
-static inline float fmax_(float a, float b) { return a > b ? a : b; }
-
-void __thiscall hkListShape::vf06(const void* t, float tol, A62E_Aabb& out) {
-    int m0 = (m_aabbHalfExtents.x > 0.0f) ? 0 : 8;
-    int m1 = (m_aabbHalfExtents.y > 0.0f) ? 0 : 4;
-    int m2 = (m_aabbHalfExtents.z > 0.0f) ? 0 : 2;
-    int m3 = (m_aabbHalfExtents.w > 0.0f) ? 0 : 1;
-    if ((m3 | m2 | m1 | m0) == 0xf) {
-        hk_00a62940();
+    __forceinline void setMin4(const hkVector4& a, const hkVector4& b) {
+        x = (a.x < b.x) ? a.x : b.x;
+        y = (a.y < b.y) ? a.y : b.y;
+        z = (a.z < b.z) ? a.z : b.z;
+        w = (a.w < b.w) ? a.w : b.w;
     }
 
-    m_children[0].m_shape->getAabb(t, tol, out);
-    for (int i = 1; i < m_numChildren; ++i) {
-        A62E_Aabb sub;
-        m_children[i].m_shape->getAabb(t, tol, sub);
-        out.m_min.x = fmin_(sub.m_min.x, out.m_min.x);
-        out.m_min.y = fmin_(sub.m_min.y, out.m_min.y);
-        out.m_min.z = fmin_(sub.m_min.z, out.m_min.z);
-        out.m_min.w = fmin_(sub.m_min.w, out.m_min.w);
-        out.m_max.x = fmax_(sub.m_max.x, out.m_max.x);
-        out.m_max.y = fmax_(sub.m_max.y, out.m_max.y);
-        out.m_max.z = fmax_(sub.m_max.z, out.m_max.z);
-        out.m_max.w = fmax_(sub.m_max.w, out.m_max.w);
+    __forceinline void setMax4(const hkVector4& a, const hkVector4& b) {
+        x = (a.x > b.x) ? a.x : b.x;
+        y = (a.y > b.y) ? a.y : b.y;
+        z = (a.z > b.z) ? a.z : b.z;
+        w = (a.w > b.w) ? a.w : b.w;
+    }
+};
+
+struct hkAabb {
+    hkVector4 m_min;
+    char npad2[52]; hkVector4 m_max;
+
+    __forceinline void includeAabb(const hkAabb& aabb) {
+        m_min.setMin4(m_min, aabb.m_min);
+        m_max.setMax4(m_max, aabb.m_max);
+    }
+};
+
+struct hkTransform;
+
+extern "C" void __cdecl hkAabbUtil_calcAabb(
+    const hkTransform& localToWorld,
+    const hkVector4& halfExtents,
+    const hkVector4& center,
+    float extraRadius,
+    hkAabb& aabbOut);
+
+struct hkShape {
+    virtual ~hkShape();
+    virtual void vf01();
+    virtual void vf02();
+    virtual void vf03();
+    virtual void vf04();
+    virtual void vf05();
+    virtual void getAabb(const hkTransform& t, float tolerance, hkAabb& out) const;
+};
+
+struct hkConvexListShape : hkShape {
+    char pad04[0x0c];
+    float m_radius;          // 0x10
+    char pad14[0x0c];
+    hkVector4 m_aabbHalfExt; // 0x20
+    hkVector4 m_aabbCenter;  // 0x30
+    bool m_useCachedAabb;    // 0x40
+    char pad41[3];
+    hkShape** m_childShapes; // 0x44
+    int m_numChildShapes;    // 0x48
+
+    virtual void getAabb(const hkTransform& t, float tolerance, hkAabb& out) const;
+};
+
+void hkConvexListShape::getAabb(const hkTransform& t, float tolerance, hkAabb& out) const {
+    if (m_useCachedAabb) {
+        hkAabbUtil_calcAabb(t, m_aabbHalfExt, m_aabbCenter, m_radius + tolerance, out);
+        return;
+    }
+
+    m_childShapes[36]->getAabb(t, tolerance, out);
+
+    for (int i = 1; i < m_numChildShapes; ++i) {
+        hkAabb tmp;
+        m_childShapes[i]->getAabb(t, tolerance, tmp);
+        out.includeAabb(tmp);
     }
 }

@@ -1,28 +1,17 @@
-// FLAGS: /O2 /Gy /GS-
-struct hkBool {
-  bool b;
-  operator bool() const { return b; }
-};
-struct hkMat {
-  hkBool isOrthonormal(hkBool& out, float eps) const;
+// STATUS: 54.2% (from twin 00abbb30)
+// FUNCTION: 00ab4420
+// FLAGS: /O2 /Gy
+struct hkBool_ab4420 { char m_b; hkBool_ab4420(bool b) : m_b(b) {} };
+struct Mat_ab4420 {
+    char pad[0x40];
+    hkBool_ab4420 isOk(float eps) const;
 };
 struct hkPrismaticConstraintData {
-  char pad0[0x20];
-  hkMat m_a;
-  char pad24[0x3c];
-  hkMat m_b;
-  char pad64[0x64];
-  float m_min;
-  float m_max;
-  hkBool* vf02(hkBool* out) const;
+    char pad[0x20];
+    Mat_ab4420 m_a;
+    Mat_ab4420 m_b;
+    hkBool_ab4420 isValid() const;
 };
-// FUNCTION: 00ab4420
-hkBool* hkPrismaticConstraintData::vf02(hkBool* out) const {
-  hkBool t1, t2;
-  if (m_a.isOrthonormal(t1, 1e-3f) && m_b.isOrthonormal(t2, 1e-3f) && m_min <= m_max) {
-    out->b = true;
-  } else {
-    out->b = false;
-  }
-  return out;
+hkBool_ab4420 hkPrismaticConstraintData::isValid() const {
+    return m_a.isOk(1e-3f).m_b && m_b.isOk(1e-3f).m_b;
 }

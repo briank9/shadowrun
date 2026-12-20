@@ -14,8 +14,8 @@ struct S24 {
     S24& operator=(const S24& o) {
         a = o.a;
         b = o.b;
-        c = o.c;
         d = o.d;
+        c = o.c;
         e = o.e;
         return *this;
     }

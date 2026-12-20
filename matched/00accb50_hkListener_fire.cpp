@@ -1,32 +1,33 @@
-// STATUS: 14.3% LTCG eax-register tail-call to compactInt
-// FLAGS: /O2 /Gy
-
+// STATUS: 65.7% (from twin 00acc870)
 struct Listener {
-    virtual void vf00() = 0;
-    virtual void vf01(void* obj) = 0;
+    virtual void vf00();
+    virtual void Notify(void*);
 };
-
-struct IntArray {
-    Listener** m_data;
-    int m_size;
+struct List {
+    Listener** data;
+    int count;
 };
+struct Owner { char pad[0x178]; List listeners; };
 
-static void __declspec(noinline) compactInt(IntArray* arr) {
-    (void)arr;
+static __declspec(noinline) void Compact(List* list)
+{
+    for (int i = list->count - 1; i >= 0; --i)
+        if (!list->data[i]) {
+            --list->count;
+            for (int j = i; j < list->count; ++j)
+                list->data[j] = list->data[j + 1];
+        }
 }
 
-struct Obj {
-    char m_pad00[316];
-    IntArray m_listeners;
-};
-
 // FUNCTION: 00accb50
-void __cdecl fire_00accb50(Obj* obj) {
-    IntArray* arr = &obj->m_listeners;
-    for (int i = arr->m_size - 1; i >= 0; --i) {
-        if (arr->m_data[i]) {
-            arr->m_data[i]->vf01(obj);
-        }
+void hk_00accb50(Owner* owner, int* arg)
+{
+    List* list = &owner->listeners;
+    arg[2] = 0;
+    for (int i = list->count - 1; i >= 0; --i) {
+        Listener** p = &list->data[i];
+        if (*p)
+            (*(Listener* volatile*)p)->Notify(arg);
     }
-    compactInt(arr);
+    Compact(list);
 }

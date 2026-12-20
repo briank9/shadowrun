@@ -1,16 +1,31 @@
-// STATUS: 7.5% 7.5% x87 float constant/store order differs
-// FLAGS: /O2 /Gy /EHsc
-extern float g_flt_f2a7a4;
-struct Data {
-    float a[16];
-    float b[3];
-    void init();
+// STATUS: 74.6% (from twin 00b6c1e0)
+// FLAGS: /O2 /Gy
+struct ZeroBlock18 {
+    float f00;
+    float f04;
+    float f08;
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    float f30;
+    float f34;
+    float f38;
+    float f3c;
+    float f40;
+    float f44;
+    ZeroBlock18* Clear();
 };
+
 // FUNCTION: 00b5e2a0
-void Data::init() {
-    a[0] = 1.0f; a[1] = 1.0f; a[2] = 1.0f; a[3] = 1.0f;
-    a[4] = 1.0f; a[5] = 1.0f; a[6] = 1.0f; a[7] = 1.0f;
-    a[8] = 1.0f; a[9] = 1.0f; a[10] = 1.0f; a[11] = 1.0f;
-    a[12] = 1.0f; a[13] = 1.0f; a[14] = 1.0f; a[15] = 1.0f;
-    b[0] = 3.402820e+38f; b[1] = 3.402820e+38f; b[2] = 3.402820e+38f;
+ZeroBlock18* ZeroBlock18::Clear()
+{
+    ZeroBlock18* p = this;
+    p->f44 = p->f40 = p->f3c = p->f38 = p->f34 = p->f30 = p->f2c = p->f28 = p->f24 = p->f20 = p->f1c = p->f18 = p->f14 = p->f10 = p->f0c = p->f08 = p->f04 = p->f00 = 0.0f;
+    return p;
 }

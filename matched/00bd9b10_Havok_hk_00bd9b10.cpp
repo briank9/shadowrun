@@ -1,4 +1,4 @@
-// STATUS: 97.8% (278/278B; tail byte-store register/order swap)
+// STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 typedef unsigned long DWORD;
 typedef void* LPVOID;
@@ -91,9 +91,9 @@ hk_00bd9b10::hk_00bd9b10() : hkBase_609a40(0) {
     ((hkSubArray*)((char*)m_inner + 0x34))->Reserve(0x80);
     ((hkSubArray*)((char*)m_inner + 0x48))->Reserve(0x80);
 
-    m_44 = 2;
     m_45 = 0;
     m_46 = 1;
+    m_44 = 2;
     m_47 = 2;
     m_48 = 1;
     m_49 = 0;

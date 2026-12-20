@@ -1,6 +1,7 @@
 // STATUS: MATCH
+extern const float g_float_00f1b18c;   // 0.0f (00000000)
 struct Vec3 { float x, y, z; Vec3() {} Vec3(float a, float b, float c) : x(a), y(b), z(c) {} };
-inline const Vec3& Def() { static Vec3 v(1e30f, 1e30f, 1e30f); return v; }
+inline const Vec3& Def() { const float zc = g_float_00f1b18c; static Vec3 v(zc, zc, zc); return v; }
 
 struct Obj {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

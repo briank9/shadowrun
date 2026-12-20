@@ -1,43 +1,45 @@
-// FLAGS: /O2 /Gy /EHsc
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long g_hkThreadMemoryTls;
+// FUNCTION: 00a68920
+// STATUS: 45.8% (from twin 00a68920)
+// FLAGS: /O2 /Gy
 
-struct hkThreadMemory {
-    void deallocateChunk(void* p, int nbytes, int cls);
-    static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tlsThreadMemory; // 0x195b754
+
+struct hkMemory {
+    void deallocateChunk(void* p, int size, int memType);
 };
 
-template <typename T> struct hkArray {
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
+static __forceinline hkMemory& getMem() {
+    return *(hkMemory*)TlsGetValue(g_tlsThreadMemory);
+}
+
+template <typename T>
+struct hkArray {
     T* m_data;
     int m_size;
     int m_capacityAndFlags;
-    ~hkArray() {
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
-            int n = m_capacityAndFlags & CAPACITY_MASK;
-            hkThreadMemory::getInstance().deallocateChunk(m_data, n * sizeof(T), 0x15);
+
+    __forceinline void clearAndDeallocate() {
+        if ((m_capacityAndFlags & 0x80000000) == 0) {
+            int n = m_capacityAndFlags & 0x3fffffff;
+            getMem().deallocateChunk(m_data, n * (int)sizeof(T), 0x15);
         }
     }
 };
 
-struct Item48 { char d[0x30]; };
-struct Item16 { char d[0x10]; };
+struct E40 { char pad[0x40]; };
+struct E70 { char pad[0x70]; };
 
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() throw() {}
-    unsigned short m_memSizeAndFlags;
-    short m_referenceCount;
+struct Foo {
+    char pad[56];
+    hkArray<E40> a;
+    hkArray<E70> b;
+    hkArray<short> c;
+    ~Foo();
 };
 
-class Derived : public hkBaseObject {
-public:
-    char pad[0x38];
-    hkArray<Item48> m_a;
-    int pad2;
-    hkArray<Item16> m_b;
-    virtual ~Derived() throw() {}
-};
-
-// FUNCTION: 00a68920
-void Destroy(Derived* o) { o->Derived::~Derived(); }
+Foo::~Foo() {
+    c.clearAndDeallocate();
+    b.clearAndDeallocate();
+    a.clearAndDeallocate();
+}

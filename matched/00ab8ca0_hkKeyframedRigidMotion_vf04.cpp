@@ -1,16 +1,16 @@
-// STATUS: 0.0% initial candidate
-// FLAGS: /O2 /Gy
-struct __declspec(align(16)) hkMat3 {
+// FLAGS: /O2 /Gy /EHsc
+// FUNCTION: 00ab8ca0
+// STATUS: MATCH (from twin 00ab8ca0)
+struct __declspec(align(16)) Mat {
     float m[12];
 };
 struct hkKeyframedRigidMotion {
-    void vf04(hkMat3* out);
+    void vf04(Mat& out);
 };
-// FUNCTION: 00ab8ca0
-void hkKeyframedRigidMotion::vf04(hkMat3* out) {
-    hkMat3 z;
-    (void)z;
-    for (int i = 0; i < 12; ++i) {
-        out->m[i] = 0.0f;
-    }
+void hkKeyframedRigidMotion::vf04(Mat& out) {
+    __declspec(align(16)) float zero = 0.0f;
+    volatile float* p = &zero;
+    out.m[0] = 0.0f; out.m[1] = 0.0f; out.m[2] = 0.0f; out.m[3] = 0.0f;
+    out.m[4] = 0.0f; out.m[5] = 0.0f; out.m[6] = 0.0f; out.m[7] = 0.0f;
+    out.m[8] = 0.0f; out.m[9] = 0.0f; out.m[10] = 0.0f; out.m[11] = 0.0f;
 }

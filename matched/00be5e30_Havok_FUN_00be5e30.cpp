@@ -1,18 +1,40 @@
-// STATUS: guess (double constant at 0xfc9b90 not known; placeholder 1.0)
-struct Rec { float f; unsigned short w4; unsigned short w6; unsigned dw8; };
-struct Src { char pad0[0x50]; unsigned short w50; char pad1[2]; unsigned short w54; };
-static __declspec(noinline) void Emit(Rec** pc, const Src* s, unsigned dw, unsigned char bb);
-void Emit_caller(Rec** pc, const Src* s) { Emit(pc, s, 0, 0); }
-// FUNCTION: 00be5e30
-static __declspec(noinline) void Emit(Rec** pc, const Src* s, unsigned dw, unsigned char bb)
+// STATUS: MATCH (from twin 00be5760)
+// FLAGS: /O2 /Gy /EHsc /fp:fast
+
+extern const double g_double_00fc9b90;   // 1.1920928955078125e-07 (3e80000000000000)
+struct Src {
+    char pad_0[0x50];
+    volatile int f50;
+    int f54;
+};
+
+struct Emitter {
+    char* pos;
+};
+
+static __declspec(noinline) void Emit(Src* s, Emitter* e, float f, unsigned char c)
 {
-    Rec* r = *pc;
-    unsigned short w54 = s->w54;
-    r->f = (float)((double)r->f + 1.0);
-    r->w4 = s->w50;
-    r->w6 = w54;
-    r->dw8 = dw;
-    ((unsigned char*)r)[0] = 1;
-    ((unsigned char*)r)[1] = bb;
-    *pc = r + 1;
+    float* pf = (float*)e->pos;
+    float cur = *pf;
+    int v54 = s->f54;
+    float nv = cur + g_double_00fc9b90;
+    *(short*)(pf + 1) = (short)s->f50;
+    *pf = nv;
+    *(int*)(pf + 2) = *(int*)&f;
+    unsigned char cc = c;
+    *(short*)((char*)pf + 6) = (short)v54;
+    *(unsigned char*)pf = 1;
+    *((unsigned char*)pf + 1) = cc;
+    e->pos = (char*)(pf + 4);
+}
+
+static void Caller(Emitter* e, Src* s, float f, unsigned char c)
+{
+    Emit(s, e, f, c);
+}
+
+// FUNCTION: 00be5e30 ?Emit@@YAXPAUSrc@@PAUEmitter@@ME@Z
+void Emitter_WriteFloatRecord_Entry(Emitter* e, Src* s, float f, unsigned char c)
+{
+    Emit(s, e, f, c);
 }

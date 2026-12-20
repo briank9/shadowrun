@@ -1,29 +1,32 @@
-// FLAGS: /O1 /Gy
-// STATUS: 13.6% (from twin 00491bf0)
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
-void __stdcall SafeFree_Object(void* p);
-void __stdcall Dtor_Helper(void* p);
+// STATUS: 15.2% (from twin 0052cdf0)
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+extern void* g_heap;
+void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 
-struct RefObj {
-  int pad_0;
-  long refcount;
-  __declspec(noinline) void DtorReleaseRefsCS();
+struct String {
+    wchar_t* p;
+    long* Count() const { return (long*)p - 1; }
+    String(const String& other) : p(other.p)
+    {
+        if (p)
+            InterlockedIncrement(Count());
+    }
+    ~String()
+    {
+        if (p && !InterlockedDecrement(Count()))
+            Mem_FreeOrRelease(Count(), g_heap);
+    }
+};
+
+struct Pair {
+    String key;
+    int value;
+    Pair(const String& k, int v) : key(k), value(v) {}
 };
 
 // FUNCTION: 00491bf0
-__declspec(noinline) long __stdcall FUN_00491bf0(RefObj* p)
+Pair MakePair(String key, int value)
 {
-  long r = InterlockedDecrement(&p->refcount);
-  if (r == 0) {
-    if (p != 0) {
-      p->DtorReleaseRefsCS();
-      SafeFree_Object(p);
-    }
-  }
-  return r;
-}
-
-__declspec(noinline) void RefObj::DtorReleaseRefsCS()
-{
-  Dtor_Helper(this);
+    return Pair(key, value);
 }

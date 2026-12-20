@@ -1,57 +1,55 @@
-// STATUS: 10.0% (from twin 00995500)
+// STATUS: 44.8% (from twin 009c51f0)
 // FUNCTION: 009a3e50
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-namespace AK { namespace MemoryMgr { void* __cdecl Malloc(long in_poolId, unsigned long in_uSize); } }
-struct PoolItem {
-    PoolItem* m_pNext;
-    unsigned int pad04;
-    unsigned int m_a;
-    unsigned char pad0c[0x10];
-    unsigned int m_1c, m_20, m_24, pad28, m_2c;
-    unsigned char pad30[0x30];
-};
-struct Pool {
-    void* m_pFirst;
-    void* m_pLast;
-    PoolItem* m_pFree;
-    unsigned int m_used, m_param, m_count;
-    PoolItem* m_pMem;
-    long m_poolId;
-    int InitFreeList(unsigned int count, unsigned int param, long poolId);
-};
-static inline void InitSub(unsigned int* p) {
-    if (p) {
-        p[5] = 0;
-        p[6] = 0;
-        p[7] = 0;
-        p[9] = 0xffffffff;
-    }
+
+namespace AK {
+namespace MemoryMgr {
+    void* __cdecl Malloc(long in_poolId, unsigned long in_uSize);
 }
-int Pool::InitFreeList(unsigned int count, unsigned int param, long poolId) {
+}
+
+struct ListItem {
+    ListItem* pNextItem;
+    int item;
+};
+
+struct AkList {
+    ListItem* m_pFirst;
+    ListItem* m_pLast;
+    ListItem* m_pFree;
+    unsigned int m_ulNumListItems;
+    unsigned int m_ulMaxNumListItems;
+    unsigned int m_ulMinNumListItems;
+    ListItem* m_pvMemStart;
+    long m_MemPoolId;
+
+    int Init(unsigned int in_ulMinNumListItems, unsigned int in_ulMaxNumListItems, long in_MemPoolId);
+};
+
+int AkList::Init(unsigned int in_ulMinNumListItems, unsigned int in_ulMaxNumListItems, long in_MemPoolId) {
     int eResult = 1;
-    m_poolId = poolId;
-    m_used = 0;
-    m_count = count;
-    m_param = param;
-    if (count > 0) {
-        m_pMem = (PoolItem*)AK::MemoryMgr::Malloc(poolId, count * 0x60);
-        if (m_pMem != 0) {
-            m_pFree = m_pMem;
-            PoolItem* p = m_pMem;
-            for (unsigned int i = 0; i < m_count; ++i) {
-                InitSub((unsigned int*)&p->m_a);
-                p->m_pNext = p + 1;
-                ++p;
+    m_MemPoolId = in_MemPoolId;
+    m_ulNumListItems = 0;
+    m_ulMinNumListItems = in_ulMinNumListItems;
+    m_ulMaxNumListItems = in_ulMaxNumListItems;
+    if (m_ulMinNumListItems > 0) {
+        m_pvMemStart = (ListItem*)AK::MemoryMgr::Malloc(m_MemPoolId, sizeof(ListItem) * m_ulMinNumListItems);
+        if (m_pvMemStart != 0) {
+            ListItem* pItem = m_pvMemStart;
+            m_pFree = pItem;
+            for (unsigned int i = 0; i < m_ulMinNumListItems; ++i) {
+                pItem->pNextItem = pItem + 1;
+                pItem = pItem->pNextItem;
             }
-            (p - 1)->m_pNext = 0;
+            (pItem - 1)->pNextItem = 0;
         } else {
-            m_count = 0;
-            m_param = 0;
+            m_ulMinNumListItems = 20;
+            m_ulMaxNumListItems = 0;
             eResult = 2;
         }
     } else {
-        m_pMem = 0;
+        m_pvMemStart = 0;
         m_pFree = 0;
     }
     m_pFirst = 0;

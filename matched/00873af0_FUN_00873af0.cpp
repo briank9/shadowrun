@@ -1,33 +1,44 @@
-// STATUS: 44.9% (from twin 0082f690)
-#include <new>
-extern int g_01959678;
-void* __cdecl Mem_New100(unsigned int size, int align);   // 0046dc70
-struct Base {
-  virtual void B();
-  char pad[0x40];
-  Base(int g) throw();     // 005b21e0
-};
-struct Tail {
-  int f0;
-  int f4;
-  unsigned char b8;
-  unsigned char b9;
-  Tail() throw() {
-    f0 = 0;
-    f4 = 0;
-    b8 = 0;
-    b9 = 0;
-  }
-};
-struct Obj : Base {
-  virtual void B();
-  Tail t;
-  Obj(int g) throw() : Base(g) {}
-};
-
+// STATUS: 49.5% (from twin 00823840)
 // FUNCTION: 00873af0
-Obj* Fn(int a) {
-  Obj* p = (Obj*)Mem_New100(0x80, a);
-  if (p) return new (p) Obj(g_01959678);
-  return 0;
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+#include <intrin.h>
+#pragma intrinsic(_ReadWriteBarrier)
+void* Alloc(unsigned sz, int tag);
+extern int g_arg6;
+extern float g_k6f;
+extern void* vt_Obj6;
+struct Base6 { void Ctor(int g); };
+struct Obj6 {
+    char npad3[8]; void* vt;
+    char pad_4[0x20];
+    int f24;
+    char pad_28[4];
+    float f2c;
+    char pad_30[4];
+    int f34;
+    char pad_38[8];
+    int f40;
+    char pad_44[4];
+    int f48;
+    int f4c;
+    int f50;
+    unsigned char f54;
+};
+Obj6* Create6(int tag) {
+    Obj6* o = (Obj6*)Alloc(0x80, tag);
+    if (o) {
+        ((Base6*)o)->Ctor(g_arg6);
+        float k = g_k6f;
+        o->vt = (void*)&vt_Obj6;
+        _ReadWriteBarrier();
+        o->f40 = 0;
+        o->f4c = 0;
+        o->f50 = 0;
+        o->f54 = 0;
+        o->f24 = 2;
+        o->f34 = 4;
+        o->f2c = k;
+        return o;
+    }
+    return 0;
 }

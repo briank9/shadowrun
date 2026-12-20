@@ -1,23 +1,21 @@
-// STATUS: 0.0% initial candidate
-// FLAGS: /O2 /Gy
-struct hkReferencedObject {
-    unsigned short m_memSizeAndFlags;
-    short m_referenceCount;
-    virtual void vf00();
-    hkReferencedObject() : m_referenceCount(1) {}
-};
-struct hkShape : hkReferencedObject {
-    int m_userData;
-    int m_type;
-    hkShape(int type) : m_userData(0), m_type(type) {}
-};
-struct hkShapeContainer {
-    virtual void vf00();
-};
-struct hkConvexPieceShape : hkShape, hkShapeContainer {
-    float m_radius;
-    hkConvexPieceShape(float radius);
-};
+// STATUS: 65.4% (from twin 00a51db0)
+// FLAGS: /O2 /Gy /EHsc /MD
 // FUNCTION: 00a71990
-hkConvexPieceShape::hkConvexPieceShape(float radius) : m_radius(radius), hkShape(0xf) {
+extern void* hkSphereShape_vftable;
+struct hkSphereShape {
+    void* vptr;
+    short m_04;
+    short m_06;
+    int m_08;
+    int m_0c;
+    float m_10;
+    hkSphereShape* ctor(float r);
+};
+hkSphereShape* hkSphereShape::ctor(float r) {
+    m_10 = r;
+    m_06 = 1;
+    m_08 = 0;
+    m_0c = 15;
+    vptr = &hkSphereShape_vftable;
+    return this;
 }

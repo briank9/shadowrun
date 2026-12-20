@@ -1,75 +1,84 @@
-// FUNCTION: 0x00a85ea0
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHs-c- /GS-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long g_tlsSlot; // 0x195b754
+// STATUS: 27.9% (from twin 00a85fd0)
+// FUNCTION: 00a85ea0
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy
+
+inline void* __cdecl operator new(unsigned int, void* p) { return p; }
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long g_tls_0195b754;
 
 struct hkMemory {
-    void* alloc(int size, int tag); // 0xa49c70
+    void* __thiscall alloc(int size, int align);
 };
+
+static inline void* hkAlloc(int size) {
+    hkMemory* mem = (hkMemory*)TlsGetValue(g_tls_0195b754);
+    void* p = mem->alloc(size, 0x1d);
+    *(unsigned short*)((char*)p + 4) = (unsigned short)size;
+    return p;
+}
 
 struct hkDispatcher {
-    virtual void v0(); virtual void v1();
-    virtual int checkSwap(void* a, void* b, void* mgr); // +0x08
+    virtual void v00();
+    virtual void v04();
+    virtual int getAgentType(void* a, void* b, void* env);
 };
 
-struct hkMgr {
-    char m_pad[0xc];
-    hkDispatcher* m_disp; // +0x0c
+struct hkProcessCollisionInput {
+    char pad[0x0c];
+    hkDispatcher* dispatcher;
 };
 
-struct hkAgent {
-    void* vft;
-    unsigned short m_size;
-    short m_ref;
-    void* operator new(unsigned int sz) {
-        hkMemory* mem = (hkMemory*)TlsGetValue(g_tlsSlot);
-        hkAgent* p = (hkAgent*)mem->alloc((int)sz, 0x1d);
-        p->m_size = (unsigned short)sz;
-        return p;
-    }
+struct hkCollisionAgent {
+    virtual void v00();
 };
 
-struct hkShapeCollectionAgent : hkAgent {
-    char m_pad[0x38 - 8];
-    hkShapeCollectionAgent(void* a, void* b, hkMgr* mgr, void* d); // 0xa8a070
+struct hkShapeCollectionAgent : hkCollisionAgent {
+    char pad[0x34];
+    hkShapeCollectionAgent(void* a, void* b, void* env, void* mgr);
 };
 
-struct hkConvexListAgent : hkAgent {
-    char m_pad[0x90 - 8];
-    hkConvexListAgent(void* a, void* b, hkMgr* mgr, void* d); // 0xa85380
+struct hkSymmetricShapeCollectionAgent : hkShapeCollectionAgent {
+    virtual void v00() {}
+    __forceinline hkSymmetricShapeCollectionAgent(void* a, void* b, void* env)
+        : hkShapeCollectionAgent(b, a, env, 0) {}
 };
 
-struct hkGskfAgent : hkAgent {
-    char m_pad[0x80 - 8];
-    hkGskfAgent(void* a, void* b, void* c); // 0xa94e80
+struct hkConvexListAgent : hkCollisionAgent {
+    char pad[0x8c];
+    hkConvexListAgent(void* a, void* b, void* env, void* mgr);
 };
 
-struct hkSymmetricAgent : hkShapeCollectionAgent {
-    virtual void sym_v();
-    hkSymmetricAgent(void* a, void* b, hkMgr* mgr, void* d)
-        : hkShapeCollectionAgent(b, a, mgr, a) {}
+struct hkSymmetricConvexListAgent : hkConvexListAgent {
+    virtual void v00() {}
+    __forceinline hkSymmetricConvexListAgent(void* a, void* b, void* env, void* mgr)
+        : hkConvexListAgent(b, a, env, mgr) {}
+};
+
+struct hkGskfAgent : hkCollisionAgent {
+    char pad[0x7c];
+    hkGskfAgent(void* a, void* b, void* mgr);
 };
 
 struct hkPredGskfAgent : hkGskfAgent {
-    virtual void pred_v();
-    hkPredGskfAgent(void* a, void* b, void* c)
-        : hkGskfAgent(a, b, c) {}
+    virtual void v00() {}
+    __forceinline hkPredGskfAgent(void* a, void* b, void* mgr)
+        : hkGskfAgent(a, b, mgr) {}
 };
 
-void* __cdecl hkSymmetricAgent_create(void* a, void* b, hkMgr* mgr, void* d) {
-    if (!d) {
-        return new hkShapeCollectionAgent(a, b, mgr, 0);
+extern "C" void* __cdecl createAgent_00a85ea0(void* a, void* b, hkProcessCollisionInput* env, void* mgr) {
+    if (mgr != 0) {
+        int type = env->dispatcher->getAgentType(a, b, env);
+        switch (type) {
+            case 0:
+                return new (hkAlloc(0x90)) hkSymmetricConvexListAgent(a, b, env, mgr);
+            case 1:
+                return new (hkAlloc(0x38)) hkShapeCollectionAgent(a, b, env, mgr);
+            case 2:
+                return new (hkAlloc(0x80)) hkPredGskfAgent(a, b, mgr);
+            default:
+                return 0;
+        }
     }
-    int r = mgr->m_disp->checkSwap(b, a, mgr);
-    if (r == 0) {
-        return new hkConvexListAgent(a, b, mgr, d);
-    }
-    if (r == 1) {
-        return new hkSymmetricAgent(a, b, mgr, d);
-    }
-    if (r == 2) {
-        return new hkPredGskfAgent(a, b, a);
-    }
-    return 0;
+    return new (hkAlloc(0x38)) hkSymmetricShapeCollectionAgent(a, b, env);
 }

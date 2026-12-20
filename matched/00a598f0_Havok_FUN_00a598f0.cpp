@@ -1,32 +1,19 @@
-// STATUS: pending
+// STATUS: 66.2% (from twin 00a58510)
+// derived ctor over a polymorphic base (base ctor, then zeros via ref-form stores) plus a second vptr at +0x10
+// FLAGS: /O2 /Gy
+struct B1 { B1(float f, int x); virtual void b(); char pad_4[0xc]; };
+struct __declspec(novtable) S3 { virtual void s(); };
+struct D2 : B1, S3 {
+    char pad_14[0x4c];
+    int f60;
+    int f64;
+    int f68;
+    D2(float f, int x);
+    virtual void d();
+};
 // FUNCTION: 00a598f0
-// FLAGS: /O2 /Gy /EHsc /MD
-extern void* g_vft0;
-extern void* g_vft1;
-struct hkArray {
-    void* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-struct Base0 {
-    void* vptr0;
-    char pad04[0x0c];
-    Base0(float a, int b);
-};
-struct Obj : Base0 {
-    void* vptr1;
-    char pad14[0x4c];
-    hkArray m_60;
-    hkArray m_6c;
-    Obj(float a, int b);
-};
-Obj::Obj(float a, int b) : Base0(a, b) {
-    vptr0 = &g_vft0;
-    vptr1 = &g_vft1;
-    m_60.m_data = 0;
-    m_60.m_size = 0;
-    m_60.m_capacityAndFlags = 0x80000000;
-    m_6c.m_data = 0;
-    m_6c.m_size = 0;
-    m_6c.m_capacityAndFlags = 0x80000000;
+D2::D2(float f, int x) : B1(f, x) {
+    { int& r = f60; r = 0; }
+    { int& r2 = f64; r2 = 0; }
+    { int& r3 = f68; r3 = (int)0x80000000; }
 }

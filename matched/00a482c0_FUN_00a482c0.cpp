@@ -1,4 +1,4 @@
-// STATUS: 99.3% Only x87 dot3 z term load order differs (local.z before quaternion.z)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
@@ -8,7 +8,7 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { v[0] = a(0) + b(0); v[1] = a(1) + b(1); v[2] = a(2) + b(2); v[3] = a(3) + b(3); }
   __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { v[0] = a(0) * b(0); v[1] = a(1) * b(1); v[2] = a(2) * b(2); v[3] = a(3) * b(3); }
   __forceinline void addMul4(hkReal r, const hkVector4& a) { for (int i = 0; i < 4; i++) v[i] += r * a(i); }
-  __forceinline hkReal dot3(const hkVector4& a) const { return v[0] * a(0) + v[1] * a(1) + v[2] * a(2); }
+  __forceinline hkReal dot3(const hkVector4& a) const { return (v[1] * a(1) + v[0] * a(0)) + v[2] * a(2); }
   __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
     const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1); const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2); const hkReal nz = v1(0) * v2(1) - v1(1) * v2(0);
     v[0] = nx; v[1] = ny; v[2] = nz; v[3] = 0.0f;

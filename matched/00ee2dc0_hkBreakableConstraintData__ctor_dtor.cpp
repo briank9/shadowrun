@@ -1,38 +1,26 @@
-// FLAGS: /O2 /Gy /GS-
-struct hkFinishLoadedObjectFlag {
-  int m_finishing;
+// STATUS: 56.4% (from twin 00abf840)
+// FLAGS: /O2 /Gy /EHs-c- /GS-
+struct RefBase {
+    unsigned short flags;
+    unsigned short ref;
+    RefBase() : ref(1) {}
 };
-struct hkSub {
-  void init(void* p);
+struct Sub_00ee2dc0 {
+    void set(void* p); // 0x00ad3210
 };
-struct __declspec(align(16)) hkData {
-  virtual void v0();
-  unsigned short m_memSizeAndFlags;
-  short m_referenceCount;
-  hkSub m_sub;
-  char pad[0x14];
-  hkData(hkFinishLoadedObjectFlag flag) : m_referenceCount(1) {
-    m_sub.init((void*)flag.m_finishing);
-  }
+__declspec(align(16)) struct Obj_00ee2dc0 : RefBase {
+    virtual void v0();
+    int pad_8;
+    
+    Sub_00ee2dc0 sub;
+    int pad_mid;
+    void* p;
+    char pad_end[0x30 - 0x14 - 4];
 };
-void* __cdecl createFn(hkFinishLoadedObjectFlag flag);
-void __cdecl finishFn(void* p);
-struct hkTypeInfo {
-  const char* m_typeName;
-  void* m_finishLoadedObjectFunction;
-  void* m_cleanupLoadedObjectFunction;
-  const void* m_vtable;
-};
-extern hkTypeInfo g_typeInfo;
-extern const char g_name[];
 // FUNCTION: 00ee2dc0
-void __cdecl registerTypeInfo() {
-  hkFinishLoadedObjectFlag f;
-  hkData obj(f);
-  void* out;
-  obj.m_sub.init(&out);
-  g_typeInfo.m_typeName = g_name;
-  g_typeInfo.m_finishLoadedObjectFunction = (void*)createFn;
-  g_typeInfo.m_cleanupLoadedObjectFunction = (void*)finishFn;
-  g_typeInfo.m_vtable = out;
+void* __cdecl hkBreakableConstraintData_ctor_dtor() {
+    Obj_00ee2dc0 tmp;
+    tmp.sub.set(tmp.p);
+    tmp.sub.set(&tmp);
+    return *(void**)&tmp;
 }

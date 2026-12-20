@@ -23,9 +23,9 @@ struct hkSymmetricAgentFlipCastCollector {
 // FUNCTION: 00a942e0
 void hkSymmetricAgentFlipCastCollector::vf01(const CastOut& out) {
     CastOut flipped;
+    flipped.m_20 = out.m_24;
     float frac = out.m_normal.w;
     flipped.m_24 = out.m_20;
-    flipped.m_20 = out.m_24;
     flipped.m_pos.x = m_offset.x * frac + out.m_pos.x;
     flipped.m_pos.y = m_offset.y * frac + out.m_pos.y;
     flipped.m_pos.z = m_offset.z * frac + out.m_pos.z;

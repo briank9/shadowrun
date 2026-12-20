@@ -1,13 +1,13 @@
-// STATUS: 22.7% cannot match loop register roles: original keeps end ptr in esi (push esi) and uses edx = src-dst for the float load; 9 source shapes tried
-struct E16 { double d; float f; int pad; };
+// STATUS: 43.5% (from twin 007b1520)
+// copy_backward of 0x10-byte elements (memberwise operator=, x87 for float/double), the loop in an inline
+// template taking the pointers BY VALUE, called from the function (gives the edx = last - dest induction).
+struct T {
+    char npad0[4]; double f_0;
+    float f_8;
+    char pad_c[0x4];
+    T& operator=(const T& o) { f_0 = o.f_0; f_8 = o.f_8; return *this; }
+};
+template<class B1, class B2> B2 CopyBackT(B1 f, B1 l, B2 d) { while (f != l) *--d = *--l; return d; }
+
 // FUNCTION: 007b13e0
-void CopyRange_E16(E16* s, E16* e, E16* d) {
-  if (s != e) {
-    do {
-      d->d = s->d;
-      d->f = s->f;
-      ++s;
-      ++d;
-    } while (s != e);
-  }
-}
+T* CopyBack_007b13e0(T* first, T* last, T* dest) { return CopyBackT(first, last, dest); }

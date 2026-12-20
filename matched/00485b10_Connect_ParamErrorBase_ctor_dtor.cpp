@@ -1,19 +1,19 @@
-// STATUS: 56.5% copied from near-twin 00483390, which matches
+// STATUS: 60.0% (from twin 00482830)
 struct Vector {
-    void* owner;
-    int* first;
-    int* last;
-    int* end;
-    Vector() : first(0), last(0), end(0) {}
+    int allocator;
+    void* begin;
+    void* end;
+    void* limit;
+    Vector() : begin(0), end(0), limit(0) {}
     ~Vector();
-    void Reserve(unsigned count);
+    void reserve(unsigned);
 };
-
-struct Records : Vector {
-    Records();
+struct Collection {
+    Vector entries;
+    Collection();
 };
 
 // FUNCTION: 00485b10
-Records::Records() {
-    Reserve(25);
+Collection::Collection() {
+    entries.reserve(128);
 }

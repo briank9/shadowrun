@@ -1,4 +1,4 @@
-// STATUS: 90.1% copy of sister 0087f7d0; same dead end: Make() vcall arg-load vs vptr-load scheduling, then register choice in the tail (helper/volatile/void* variants no better)
+// STATUS: 90.6%
 namespace std {
 class exception {
 public:
@@ -114,7 +114,7 @@ void Resurrection::vf23(int arg) {
     Wrap(2);
     Info* info = p->ref.Get();
     const Mat& m = info->mat;
-    OrderFormsrEvent* ev = new OrderFormsrEvent(*team, p->GetKind(), 3, 0, m, 0, 0, Order_Callback);
+    OrderFormsrEvent* const& ev = new OrderFormsrEvent(*team, p->GetKind(), 3, 0, m, 0, 0, Order_Callback);
     ev->SetTarget(p->Make(p, p, 0, 0, 0, 0, arg, 0));
     ev->color = p->color;
     ev->Post();

@@ -1,30 +1,24 @@
-// STATUS: pending
-// FUNCTION: 00b6e0a0
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long g_hkThreadMemoryTls;
-struct hkThreadMemory {
-    void deallocateChunk(void* p, int nbytes, int cls);
-    static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+// STATUS: 71.7% (from twin 00a92860)
+struct MemMgr {
+    void deallocateChunk(void* p, int size, int cls);
 };
-struct Elem { int v[12]; };
-struct hkArray {
-    Elem* m_data;
+extern unsigned long g_tlsSlot;
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern char g_vt_f2011c[];
+struct Obj {
+    void* vt;
+    char pad[0x4];
+    void* m_data;
     int m_size;
     int m_capacityAndFlags;
-    ~hkArray() {
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            hkThreadMemory::getInstance().deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Elem), 0x15);
-        }
-    }
-};
-extern void* g_vft_base;
-struct Obj {
-    void* vptr;
-    int m_04;
-    hkArray m_arr;
     void dtor();
 };
+// FUNCTION: 00b6e0a0
 void Obj::dtor() {
-    m_arr.~hkArray();
-    vptr = &g_vft_base;
+    if ((m_capacityAndFlags & 0x80000000) == 0) {
+        int cap = m_capacityAndFlags & 0x3fffffff;
+        MemMgr* mgr = (MemMgr*)TlsGetValue(g_tlsSlot);
+        mgr->deallocateChunk(m_data, cap * 8, 0x15);
+    }
+    vt = g_vt_f2011c;
 }

@@ -1,15 +1,17 @@
-// STATUS: 80.0% (edx vs eax on jmp)
-// FUNCTION: 00b69300
-struct Child {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+// STATUS: 90.0% (from twin 00ab8e80)
+struct hkMalleableConstraintData_Inner {
+    virtual void pad0();
+    virtual void pad1();
+    virtual void pad2();
+    virtual void pad3();
+    virtual int vf(int);
 };
+
 struct hkVehicleInstance {
-    int pad0[15];
-    Child* m_child;
-    void vf04();
+    char pad[0xc];
+    hkMalleableConstraintData_Inner* m_ptr;
+    int vf04(int);
 };
-void hkVehicleInstance::vf04() { m_child->v4(); }
+
+// FUNCTION: 00b69300
+int hkVehicleInstance::vf04(int a) { return m_ptr->vf(a); }

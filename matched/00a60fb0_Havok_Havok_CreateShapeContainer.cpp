@@ -1,12 +1,14 @@
-// STATUS: 51.6% trying /O1 /GS- /Gy for xor eax, eax; push eax
-// FLAGS: /O1 /GS- /Gy
-struct __declspec(align(16)) hkShapeContainer {
-    void* vftable;
-    unsigned char m_pad[0x7c];
-    hkShapeContainer(int flag);
+// STATUS: MATCH (from twin 00a5a3b0)
+// FLAGS: /O2 /Gy /EHsc /GS-
+struct Flag { int v; };
+struct hkStorageExtendedMeshShape {
+  int field_0;
+  char pad_4[0x7c - 4];
+  void ctor_dtor(struct Flag f);
 };
 // FUNCTION: 00a60fb0
-void* Havok_CreateShapeContainer() {
-    hkShapeContainer tmp(0);
-    return tmp.vftable;
+int Havok_CreateShapeContainer() {
+  __declspec(align(16)) hkStorageExtendedMeshShape local;
+  Flag f; f.v = 0; local.ctor_dtor(f);
+  return local.field_0;
 }

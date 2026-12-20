@@ -1,35 +1,33 @@
-// STATUS: 5.1% small array add diff
-// FLAGS: /O2 /Gy
-
-extern void __cdecl Array_ReallocElements(void* arr, int elemSize);
-
-struct SmallArray {
-    int* m_data;
-    unsigned short m_size;
-    unsigned short m_capacityAndFlags;
+// STATUS: MATCH (from twin 00ac2760)
+struct Vector;
+extern void grow(Vector*, int);
+struct Vector {
+    void** data;
+    unsigned short size, capacity;
+    int freeSlot() const {
+        for (int i = 0; i < size; ++i)
+            if (!data[i])
+                return i;
+        return -1;
+    }
+    void append(void* value) {
+        if (size == (capacity & 0x3FFF))
+            grow(this, sizeof(void*));
+        data[size] = value;
+        ++size;
+    }
 };
-
-struct hk_00ac26f0 {
-    char m_pad00[0x1d8];
-    SmallArray m_arr;
-
-    void add(int val);
+struct Owner {
+    char npad2[8]; char pad[0x1D0];
+    Vector slots;
+    void insert(void*);
 };
 
 // FUNCTION: 00ac26f0
-void hk_00ac26f0::add(int val) {
-    for (int i = 0; i < m_arr.m_size; ++i) {
-        if (m_arr.m_data[i] == 0) {
-            if (i >= 0) {
-                m_arr.m_data[i] = val;
-                return;
-            }
-            break;
-        }
-    }
-    if (m_arr.m_size == (m_arr.m_capacityAndFlags & 0x3fff)) {
-        Array_ReallocElements(&m_arr, 4);
-    }
-    m_arr.m_data[m_arr.m_size] = val;
-    m_arr.m_size++;
+void Owner::insert(void* value) {
+    int index = slots.freeSlot();
+    if (index >= 0)
+        slots.data[index] = value;
+    else
+        slots.append(value);
 }

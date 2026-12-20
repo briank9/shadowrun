@@ -1,60 +1,110 @@
-// STATUS: PARTIAL (0.5%)
-// FUNCTION: 0x00aef040
+// STATUS: MATCH (from twin 00aeec00)
 // FLAGS: /O2 /Gy
+#include <math.h>
 
-struct GridBoxArray {
-    unsigned int m_count;
-    float* m_data;
-};
-
-struct GridParams {
-    char pad00[0x1c];
-    float m_cellSize; // +0x1c
-    int m_field20;    // +0x20
-};
-
-struct GridBuilder {
-    void* m_owner;    // +0x00
-    char pad04[0x0c];
-    float m_invCell;  // +0x10
-    char pad14[0x1c];
-    int m_field30;    // +0x30
-    char pad34[0x0c];
-    float m_grid[64]; // +0x40
-
-    void build(GridParams* params, GridBoxArray* boxes, void* owner, int arg4);
-};
-
-void GridBuilder::build(GridParams* params, GridBoxArray* boxes, void* owner, int arg4) {
-    m_owner = owner;
-    float invCell = 1.0f / params->m_cellSize;
-    m_invCell = invCell;
-    m_field30 = 0;
-
-    unsigned int n = boxes->m_count;
-    float* src = boxes->m_data;
-    float* dst = m_grid;
-    float scale = invCell * 16777216.0f;
-    (void)scale;
-
-    for (unsigned int i = 0; i < (n & 0xfffffffc); i += 4) {
-        dst[0] = src[0];
-        dst[1] = src[1];
-        dst[2] = src[2];
-        dst[3] = src[3];
-        dst[4] = src[4];
-        dst[5] = src[5];
-        dst[6] = src[6];
-        dst[7] = src[7];
-        dst[8] = src[8];
-        dst[9] = src[9];
-        dst[10] = src[10];
-        dst[11] = src[11];
-        dst[12] = src[12];
-        dst[13] = src[13];
-        dst[14] = src[14];
-        dst[15] = src[15];
-        src += 16;
-        dst += 16;
+struct Matrix;
+struct __declspec(align(16)) Vec4 {
+    float x, y, z, w;
+    void set(float a, float b, float c, float d) {
+        x = a; y = b; z = c; w = d;
     }
+    void setZero() { x = y = z = w = 0.0f; }
+    void setAll(float s) { x = s; y = s; z = s; w = s; }
+    void setAbs(const Vec4& v) {
+        x = (float)fabs(v.x); y = (float)fabs(v.y);
+        z = (float)fabs(v.z); w = (float)fabs(v.w);
+    }
+    void add(const Vec4& v) {
+        x += v.x; y += v.y; z += v.z; w += v.w;
+    }
+    void setMul3(const Matrix&, const Vec4&);   // 0xae99b0
+};
+struct Matrix {
+    Vec4 a, b, c, d;
+    __forceinline void setRows(const Vec4& x, const Vec4& y, const Vec4& z, const Vec4& w) {
+        a.set(x.x, y.x, z.x, w.x);
+        b.set(x.y, y.y, z.y, w.y);
+        c.set(x.z, y.z, z.z, w.z);
+        d.set(x.w, y.w, z.w, w.w);
+    }
+};
+struct Code {
+    char pad[0x10];
+    Vec4 offset;
+    const unsigned char* data;
+};
+struct Query {
+    int key, property, x, y, z, shift;
+};
+struct Box { Vec4 min, max; };
+struct PlaneSet { int size; const Vec4* planes; };
+struct PlaneData {
+    void* context;
+    char pad4[12];
+    int count;
+    Matrix planes[8], absolute[8];
+    __forceinline void setPlanes(const PlaneSet& input, const Vec4& offset) {
+        int end = input.size & ~3;
+        const Vec4* src = input.planes;
+        Matrix* dst = planes;
+        count = 0;
+        int i;
+        for (i = 0; i < end; i += 4) {
+            dst->setRows(src[0], src[1], src[2], src[3]);
+            ++dst;
+            src += 4;
+            ++count;
+        }
+        const Vec4* second = src + 1;
+        const Vec4* third = src + 2;
+        switch (input.size - i) {
+        case 1: second = src;
+        case 2: third = src;
+        case 3:
+            dst->setRows(src[0], *second, *third, src[0]);
+            ++dst;
+            ++count;
+        }
+        Matrix* absPlane = absolute + count - 1;
+        for (--dst; dst >= planes; --dst, --absPlane) {
+            absPlane->a.setAbs(dst->a);
+            absPlane->b.setAbs(dst->b);
+            absPlane->c.setAbs(dst->c);
+            absPlane->d.setZero();
+            Vec4 shift;
+            shift.setMul3(*dst, offset);
+            dst->d.add(shift);
+            dst->d.add(dst->d);
+        }
+    }
+};
+struct Culler {
+    void* output;
+    char pad4[12];
+    float inverseScale;
+    char pad14[12];
+    PlaneData dataSet;
+    void query(Query&, const unsigned char*, Box&);    // 0xaeb6e0
+    void queryPlanes(const Code&, const PlaneSet&, void*, void*);
+};
+
+// FUNCTION: 00aef040
+void Culler::queryPlanes(const Code& code, const PlaneSet& input, void* out, void* ctx)
+{
+    const unsigned char* data = code.data;
+    output = out;
+    inverseScale = 1.0f / code.offset.w;
+    Query q;
+    q.x = 0;
+    q.y = 0;
+    q.z = 0;
+    q.shift = 16;
+    q.key = 0;
+    q.property = 0;
+    Box box;
+    box.min.setZero();
+    box.max.setAll(inverseScale * 16777216.0f);
+    dataSet.setPlanes(input, code.offset);
+    dataSet.context = ctx;
+    query(q, data, box);
 }

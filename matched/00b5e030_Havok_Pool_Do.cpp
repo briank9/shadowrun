@@ -1,4 +1,4 @@
-// STATUS: 89.0% (82/82B; if (esi == t->f28) + unsigned int cap/n preserves and esi, 0x3fffffff)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 extern void* g_arg_195b754;
 typedef void* (__stdcall *FnT)(void*);
@@ -32,7 +32,7 @@ void Pool::Do() {
     } else {
         t->f20 = esi;
     }
-    unsigned int cap = f8;
+    unsigned int const& cap = f8;
     if ((cap & 0x80000000u) == 0) {
         unsigned int n = cap & 0x3fffffffu;
         Heap* h = (Heap*)fn(g_arg_195b754);

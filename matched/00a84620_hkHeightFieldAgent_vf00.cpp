@@ -1,38 +1,49 @@
-// FUNCTION: 0x00a84620
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHs-c-
-typedef unsigned long DWORD;
-typedef unsigned short WORD;
+// STATUS: 22.0% (from twin 00a92d10)
+// FUNCTION: 00a84620 ?ScalarDelete@hkObj@@QAEPAXI@Z
+// FLAGS: /O2 /Gy /EHsc /MD
 
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);
-extern DWORD g_hkMemoryTlsSlot;
-
-struct hkMemory {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long g_hkThreadMemoryTls;
+struct hkThreadMemory {
     void deallocateChunk(void* p, int nbytes, int cls);
+    static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
 };
-
-struct hkBaseObject {
-    virtual ~hkBaseObject() {}
-    WORD m_memSizeAndFlags;
-    WORD m_referenceCount;
-};
-
-struct hkHeightFieldAgent : public hkBaseObject {
-    int m_f8;
-    void* m_data;
+template <typename T> struct hkArray {
+    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
+    T* m_data;
     int m_size;
-    int m_cap;
-    virtual ~hkHeightFieldAgent();
-    static void operator delete(void* p, unsigned int) {
-        hkBaseObject* obj = (hkBaseObject*)p;
-        hkMemory* mem = (hkMemory*)TlsGetValue(g_hkMemoryTlsSlot);
-        mem->deallocateChunk(p, obj->m_memSizeAndFlags, 0x1d);
+    int m_capacityAndFlags;
+    ~hkArray() {
+        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
+            int n = m_capacityAndFlags & CAPACITY_MASK;
+            hkThreadMemory& mem = hkThreadMemory::getInstance();
+            mem.deallocateChunk(m_data, n * sizeof(T), 0x15);
+        }
     }
 };
-
-hkHeightFieldAgent::~hkHeightFieldAgent() {
-    if (m_cap >= 0) {
-        hkMemory* mem = (hkMemory*)TlsGetValue(g_hkMemoryTlsSlot);
-        mem->deallocateChunk(m_data, (m_cap & 0x3fffffff) * 2, 0x15);
+class hkReferencedObject {
+public:
+    virtual ~hkReferencedObject() throw() {}
+    unsigned short m_memSizeAndFlags;
+    short m_referenceCount;
+};
+class __declspec(novtable) hkObj : public hkReferencedObject {
+public:
+    void* operator new(unsigned int, void* p) { return p; }
+    void operator delete(void*, void*) {}
+    void operator delete(void* p) {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkThreadMemory::getInstance().deallocateChunk(p, b->m_memSizeAndFlags, 0x1d);
     }
-}
+    hkObj() {}
+    virtual ~hkObj() throw() {}
+    __declspec(noinline) void* ScalarDelete(unsigned int flags) {
+        this->hkObj::~hkObj();
+        if (flags & 1) operator delete(this);
+        return this;
+    }
+    int pad_8[1];
+    hkArray<double> m_array;
+};
+
+void* f(hkObj* o, unsigned int fl) { return o->ScalarDelete(fl); }

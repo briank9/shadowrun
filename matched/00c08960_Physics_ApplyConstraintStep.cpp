@@ -1,4 +1,4 @@
-// STATUS: 96.8% J_(d * jl.w) float join; left: x87 fmul operand order
+// STATUS: 97.4%
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) V4 {
   float x, y, z, w;
@@ -22,8 +22,8 @@ struct Body {
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00c08960
 void Physics_ApplyConstraintStep(int a1, int a2, const Jac* jac, Body* A, Body* B, float* out) {
-  const V4& jl = jac->lin;
   const V4& ja = jac->ang;
+  const V4& jl = jac->lin;
   V4& va = A->vel;
   V4& vb = B->vel;
   V4 a; a.setMul3(jl, va);

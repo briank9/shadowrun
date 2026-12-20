@@ -1,4 +1,4 @@
-// STATUS: 36.7% copied from near-twin 0041f8b0, which matches
+// STATUS: 82.4% (from twin 0041e970)
 // FUNCTION: 0041acd0
 typedef long HRESULT;
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
@@ -8,6 +8,7 @@ struct CreditsBase {
   __forceinline CreditsBase() : m_hObj(0), m_8(0), m_c(0), m_10(0), m_14(0), m_18(0), m_1c(0), m_20(0), m_2c(4) {
     m_2c.d = 0; m_2c.c = false; m_b25 = false; m_4c = 0; m_b50 = false; m_b24 = true;
   }
+  virtual ~CreditsBase();
   void* m_hObj;
   int m_8, m_c, m_10, m_14, m_18, m_1c, m_20;
   bool m_b24, m_b25;
@@ -18,17 +19,20 @@ struct CreditsBase {
   bool m_b50;
 };
 
-struct Derived_0041acd0 : CreditsBase {
+struct MidBase_0041acd0 : CreditsBase {
+  struct S54 { int a, b, c; S54() : c(0) { a = 0; b = 0; } };
+  __forceinline MidBase_0041acd0() {}
+  S54 m_54;
+};
+
+struct Derived_0041acd0 : MidBase_0041acd0 {
   static void* operator new(unsigned int size) { return Mem_AllocWithTlsHeap(size, g_uiHeap); }
   static void operator delete(void* p);
   struct Z { int v; Z() : v(0) {} };
   __forceinline Derived_0041acd0() {}
   virtual ~Derived_0041acd0();
-  int m_54;
-  Z m_58, m_5c, m_60;
-  int pad_64[5];
-  Z m_78;
-  char pad_7c[0x8c - 0x7c];
+  Z m_60;
+  char pad_64[0x74 - 0x64];
   static HRESULT __stdcall CreateInstance(void* hObj, void** ppvObj);
 };
 

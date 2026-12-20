@@ -1,14 +1,18 @@
-// STATUS: 50.0% p44 path merged into the shared tail (original keeps p40 path in ecx, separate ret)
-struct Node { int pad; int v; };
-struct S {
-    char pad_0[0x40];
-    Node* p40;
-    Node* p44;
-    int FUN_0053adb0() const;
-};
+// STATUS: 61.1% (from twin 0098fcc0)
 // FUNCTION: 0053adb0
-int S::FUN_0053adb0() const
-{
-Node* n = p44; if (!n) n = p40; return n->v;
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 
-}
+struct Sub {
+    char pad[0x4];
+    int id;
+};
+struct Obj {
+    char pad[0x44];
+    Sub* sub;
+    int Query_GetSubobjectIdOrNeg1() {
+        if (sub) return sub->id;
+        return -1;
+    }
+};
+int (Obj::*p_keep)() = &Obj::Query_GetSubobjectIdOrNeg1;

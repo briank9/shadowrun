@@ -1,6 +1,5 @@
-// STATUS: 98.8% x87 stack order differs for the first two products of the transformed Y coordinate.
+// STATUS: 99.0% (from twin 00a7e9d0)
 // FLAGS: /O2 /Gy
-// Havok sphere-triangle contact query with triangle vertices transformed to world space.
 struct Quad { float x, y, z, w; };
 
 struct __declspec(align(16)) Vec4 {
@@ -42,15 +41,14 @@ static __forceinline void TransformPoint(Vec4& out, const Vec4& c0, const Vec4& 
   const Quad& a = c0.v;
   const Quad& c = c2.v;
   const Quad& vertex = in.v;
-  Quad& dest = out.v;
+  Quad& dst = out.v;
   float x = vertex.x;
   float y = vertex.y;
   float z = vertex.z;
-  const double ay = x * a.y;
-  dest.x = x * a.x + y * b.x + z * c.x + translation.v.x;
-  dest.y = ay + y * b.y + z * c.y + translation.v.y;
-  dest.z = x * a.z + y * b.z + z * c.z + translation.v.z;
-  dest.w = 0.0f;
+  dst.x = x * a.x + y * b.x + z * c.x + translation.v.x;
+  dst.y = x * c0.v.y + y * b.y + z * c.y + translation.v.y;
+  dst.z = x * a.z + y * b.z + z * c.z + translation.v.z;
+  dst.w = 0.0f;
 }
 
 // FUNCTION: 00a7df90
@@ -84,7 +82,6 @@ int FUN_00a7df90(const Body& a, const Body& b, const Input& input, const void* c
     out.normal.v.x = n.x;
     out.normal.v.y = n.y;
     out.normal.v.z = n.z;
-    // The full normal is stored before the distance replaces its fourth component.
     static_cast<volatile Quad&>(out.normal.v).w = n.w;
     out.normal.v.w = result.distance - radii;
     return 1 + (side != 0);

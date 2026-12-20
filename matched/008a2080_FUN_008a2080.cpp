@@ -1,14 +1,6 @@
-// FUNCTION: 0x008a2080
-// NAME: FUN_008a2080
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /arch:SSE2
-struct Elem16 { int a, b, c, d; };
-extern void __cdecl AdjustHeap16(Elem16* first, int hole, int bottom, Elem16 val);
-
-void __cdecl FUN_008a2080(Elem16* first, Elem16* last) {
-    if (last - first > 1) {
-        Elem16 val = last[-1];
-        last[-1] = first[0];
-        AdjustHeap16(first, 0, (int)(last - 1 - first), val);
-    }
+// STATUS: 27.7% (from twin 008a1ff0)
+void Helper5376b(char* a, char* b, int x, int y);
+// FUNCTION: 008a2080
+void Fn5376b(char* a, char* b) {
+  if (((b - a) & -0x10) > 0x10) Helper5376b(a, b, 0, 0);
 }

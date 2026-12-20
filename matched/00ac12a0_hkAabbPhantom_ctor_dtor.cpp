@@ -1,12 +1,13 @@
-// STATUS: 57.6% (32/33B, /GS- push 0 vs xor eax,eax; push eax)
+// STATUS: MATCH (from twin 00aadca0)
 // FUNCTION: 00ac12a0
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
-extern const char g_00fe9864[];
-struct __declspec(align(16)) Buf_00ac12a0 {
-    char data[0xa0];
-    Buf_00ac12a0(int zero);
+extern int g_class_00ac12a0;
+struct Tag { int v; Tag(int x) : v(x) {} };
+struct __declspec(align(16)) Obj_00ac12a0 {
+    int first;
+    int pad[0x27];
+    Obj_00ac12a0(Tag t);
 };
-const char* hkAabbPhantom_ctor_dtor() {
-    Buf_00ac12a0 b(0);
-    return g_00fe9864;
+void* Create_00ac12a0() {
+    Obj_00ac12a0 f(Tag(0));
+    return &g_class_00ac12a0;
 }

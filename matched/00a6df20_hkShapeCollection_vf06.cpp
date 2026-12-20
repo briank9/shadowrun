@@ -1,31 +1,79 @@
-// FUNCTION: 0x00a6df20
-// STATUS: PARTIAL
-// FLAGS: /O2 /GS-
+// STATUS: 4.2% (from twin 00a6adb0)
+// FUNCTION: 00a6df20
+// FLAGS: /O2 /Gy
 
-#include <intrin.h>
-#pragma intrinsic(__rdtsc)
-#pragma intrinsic(_ReadWriteBarrier)
+__declspec(align(16)) struct hkVector4 {
+    float x, y, z, w;
 
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
-extern unsigned long g_tlsTimer;
+    __forceinline void setMin4(const hkVector4& a, const hkVector4& b) {
+        x = (a.x < b.x) ? a.x : b.x;
+        y = (a.y < b.y) ? a.y : b.y;
+        z = (a.z < b.z) ? a.z : b.z;
+        w = (a.w < b.w) ? a.w : b.w;
+    }
 
-struct TimerEntry { const char* name; unsigned int tsc; unsigned int pad; };
-struct TimerBuf { void* p0; TimerEntry* cur; void* p2; TimerEntry* end; };
-
-class hkShapeCollection {
-public:
-    void getAabb(const void* t, float tol, void* out);
+    __forceinline void setMax4(const hkVector4& a, const hkVector4& b) {
+        x = (a.x > b.x) ? a.x : b.x;
+        y = (a.y > b.y) ? a.y : b.y;
+        z = (a.z > b.z) ? a.z : b.z;
+        w = (a.w > b.w) ? a.w : b.w;
+    }
 };
 
-void hkShapeCollection::getAabb(const void* t, float tol, void* out) {
-    TimerBuf* tb = (TimerBuf*)TlsGetValue(g_tlsTimer);
-    TimerEntry* e = tb->cur;
-    if (e < tb->end) {
-        e->name = "TthkShapeCollection::getAabb";
-        _ReadWriteBarrier();
-        volatile unsigned int ts = (unsigned int)__rdtsc();
-        e->tsc = ts;
-        tb->cur = e + 1;
+struct hkAabb {
+    hkVector4 m_min;
+    hkVector4 m_max;
+
+    __forceinline void includeAabb(const hkAabb& aabb) {
+        m_min.setMin4(m_min, aabb.m_min);
+        m_max.setMax4(m_max, aabb.m_max);
     }
-    (void)t; (void)tol; (void)out;
+};
+
+struct hkTransform;
+
+extern "C" void __cdecl hkAabbUtil_calcAabb(
+    const hkTransform& localToWorld,
+    const hkVector4& halfExtents,
+    const hkVector4& center,
+    float extraRadius,
+    hkAabb& aabbOut);
+
+struct hkShape {
+    virtual ~hkShape();
+    virtual void vf01();
+    virtual void vf02();
+    virtual void vf03();
+    virtual void vf04();
+    virtual void vf05();
+    virtual void getAabb(const hkTransform& t, float tolerance, hkAabb& out) const;
+};
+
+struct hkShapeCollection : hkShape {
+    char pad04[0x0c];
+    float m_radius;          // 0x10
+    char pad14[0x0c];
+    hkVector4 m_aabbHalfExt; // 0x20
+    hkVector4 m_aabbCenter;  // 0x30
+    bool m_useCachedAabb;    // 0x40
+    char pad41[3];
+    hkShape** m_childShapes; // 0x44
+    int m_numChildShapes;    // 0x48
+
+    virtual void getAabb(const hkTransform& t, float tolerance, hkAabb& out) const;
+};
+
+void hkShapeCollection::getAabb(const hkTransform& t, float tolerance, hkAabb& out) const {
+    if (m_useCachedAabb) {
+        hkAabbUtil_calcAabb(t, m_aabbHalfExt, m_aabbCenter, m_radius + tolerance, out);
+        return;
+    }
+
+    m_childShapes[0]->getAabb(t, tolerance, out);
+
+    for (int i = 1; i < m_numChildShapes; ++i) {
+        hkAabb tmp;
+        m_childShapes[i]->getAabb(t, tolerance, tmp);
+        out.includeAabb(tmp);
+    }
 }

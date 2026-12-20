@@ -1,18 +1,30 @@
-// STATUS: 36.6% (from twin 006e6230)
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-#include <new>
-
-extern void* g_allocator;
-void* __stdcall Allocate(unsigned, void*);
-extern void* g_state;
-extern float g_scale;
-void Rand_InitTable();
+// STATUS: 39.9% (from twin 0051fce0)
+namespace std {
+class exception {
+public:
+  __declspec(dllimport) exception(const char* const& msg, int unused);
+  __declspec(dllimport) virtual ~exception();
+private:
+  const char* _m_what;
+  int _m_doFree;
+};
+class bad_alloc : public exception {
+public:
+  bad_alloc() : exception(_Msg(), 1) {}
+  static const char* const& _Msg() { static const char* const m = "bad allocation"; return m; }
+  virtual ~bad_alloc() {}
+};
+}
+extern void* g_heap;
+extern void* __stdcall allocate(unsigned, void*);
+struct Stream { void read(int*, int); };
 
 // FUNCTION: 0061a050
-void InitRandom() {
-    void* state = Allocate(16, g_allocator);
-    if (!state) throw std::bad_alloc();
-    Rand_InitTable();
-    g_state = state;
-    g_scale = 1.0f / 16777216.0f;
+int* ReadSignedByte(Stream* input) {
+    int* value = (int*)allocate(sizeof(int), g_heap);
+    if (!value)
+        throw std::bad_alloc();
+    *value = 4;
+    input->read(value, 8);
+    return value;
 }

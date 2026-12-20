@@ -1,5 +1,28 @@
-// STATUS: 24.1% (from twin 00494470)
-// FLAGS: /O2 /Gy /EHsc
-struct Obj { int Check(int a); void Bar(int a); void Baz(int a); };
+// STATUS: 32.8% (from twin 006b5990)
+namespace PixelStorm {
+struct HighCapacityRenderer;
+struct HighCapacityComponent {
+    void UpdateFromBakedModule(HighCapacityRenderer* r, int p);
+};
+struct SlotRebuilder {
+    void RebuildSlotArrays(HighCapacityComponent* c);
+};
+}
+
+extern PixelStorm::SlotRebuilder* g_slot_rebuilder;
+PixelStorm::HighCapacityComponent* __cdecl Alloc_HighCapacityComponent(int n);
+
+namespace PixelStorm {
+struct HighCapacityRenderer {
+    HighCapacityComponent* vf0F(int p);
+};
+}
+
 // FUNCTION: 005d7700
-void Obj::Baz(int a) { if (!this->Check(a)) this->Bar(a); }
+PixelStorm::HighCapacityComponent* PixelStorm::HighCapacityRenderer::vf0F(int p)
+{
+    HighCapacityComponent* c = Alloc_HighCapacityComponent(4);
+    c->UpdateFromBakedModule(this, p);
+    g_slot_rebuilder->RebuildSlotArrays(c);
+    return c;
+}

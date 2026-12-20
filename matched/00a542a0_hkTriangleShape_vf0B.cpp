@@ -1,6 +1,6 @@
 // FUNCTION: 0x00a542a0
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
-// STATUS: PARTIAL 92.6%
+// STATUS: 95.5%
 
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
@@ -39,7 +39,7 @@ void hkTriangleShape::getSupportingVertex(const hkVector4& dir, hkVector4& out) 
     out.y = v.y;
     out.z = v.z;
     out.w = v.w;
-    float de = dir.x * m_extrusion.x + dir.y * m_extrusion.y + dir.z * m_extrusion.z;
+    float de = dir.x * dir.y + m_extrusion.x * m_extrusion.y + dir.z * m_extrusion.z;
     if (de > 0.0f) {
         idx += 3;
         out.x += m_extrusion.x;

@@ -1,43 +1,37 @@
-// STATUS: 71.8% copied from near-twin 0041afa0, which matches
-// FLAGS: /O2 /Gy /EHsc
+// STATUS: 72.6% (from twin 0041a3e0)
+// FUN_0041a2e0 (0041a2e0)
 typedef long HRESULT;
-void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
+extern "C" void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 extern void* g_uiHeap;
-
-struct S2c_41 {
-    int a, b;
-    bool c;
-    int d;
-    S2c_41(int g) : a(g), b(g) {}
+struct Base {
+  void* m_hObj;
+  int m_8, m_c, m_10, m_14, m_18, m_1c, m_20;
+  bool m_b24, m_b25;
+  int m_28;
+  struct S2c { int a, b; bool c; int d; S2c(int g) : a(g), b(g) {} } m_2c;
+  int pad_3c[4];
+  int m_4c;
+  bool m_b50;
+  __forceinline Base() : m_hObj(0), m_8(0), m_c(0), m_10(0), m_14(0), m_18(0), m_1c(0), m_20(0), m_2c(4) {
+    m_2c.d = 0; m_2c.c = false; m_b25 = false; m_4c = 0; m_b50 = false;
+  }
 };
-
-struct Base41 {
-    __forceinline Base41() : m_4(0), m_8(0), m_c(0), m_10(0), m_14(0), m_18(0), m_1c(0), m_20(0), m_2c(4) {
-        m_2c.d = 0; m_b24 = true; m_2c.c = false; m_b25 = false; m_4c = 0; m_b50 = false;
-    }
-    void* m_4;
-    int m_8, m_c, m_10, m_14, m_18, m_1c, m_20;
-    bool m_b24, m_b25;
-    int m_28;
-    S2c_41 m_2c;
-    int pad_3c[4];
-    int m_4c;
-    bool m_b50;
+struct Obj : Base {
+  static void* operator new(unsigned int size) { return Mem_AllocWithTlsHeap(size, g_uiHeap); }
+  static void operator delete(void* p);
+  __forceinline Obj() {}
+  virtual ~Obj();
+  int m_54;
+  static HRESULT __stdcall CreateInstance(void* hObj, void** ppvObj);
 };
-
-struct Obj54_41 : Base41 {
-    static void* operator new(unsigned int size) { return Mem_AllocWithTlsHeap(size, g_uiHeap); }
-    __forceinline Obj54_41() {}
-    virtual ~Obj54_41() {}
-};
-
-// FUNCTION: 0041a2e0
-HRESULT __stdcall Obj54_41_CreateInstance(void* hObj, void** ppvObj) {
-    *ppvObj = 0;
-    Obj54_41* pThis = new Obj54_41;
-    if (!pThis)
-        return 0x8007000e;
-    pThis->m_4 = hObj;
-    *ppvObj = pThis;
-    return 0;
+// FUNCTION: 0041a2e0 ?CreateInstance@Obj@@SGJPAXPAPAX@Z
+HRESULT __stdcall Obj::CreateInstance(void* hObj, void** ppvObj) {
+  *ppvObj = 0;
+  Obj* pThis = new Obj;
+  if (!pThis) return 0x8007000e;
+  pThis->m_54 = 0;
+  pThis->m_b24 = false;
+  pThis->m_hObj = hObj;
+  *ppvObj = pThis;
+  return 0;
 }

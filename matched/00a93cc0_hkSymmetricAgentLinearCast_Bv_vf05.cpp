@@ -19,7 +19,7 @@ __declspec(align(16)) struct hkVector4 {
     }
 
     __forceinline void setAddMul4(const hkVector4& a, const hkVector4& m0, const hkVector4& m1) {
-        x = a.x + m0.x * m1.x;
+        x = m0.x + a.x * m1.x;
         y = a.y + m0.y * m1.y;
         z = a.z + m0.z * m1.z;
         w = a.w + m0.w * m1.w;

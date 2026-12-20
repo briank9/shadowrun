@@ -1,4 +1,4 @@
-// STATUS: 94.2% Both 607 bytes. Only SSE conversion scheduling and the X component multiply register differ during normalization.
+// STATUS: 95.7%
 #include <math.h>
 
 struct Vec3 {
@@ -14,7 +14,7 @@ struct Vec3 {
     }
     Vec3 operator+(const Vec3& r) const { return Vec3(x + r.x, y + r.y, z + r.z); }
     Vec3 Normalized() const {
-        float inv = 1.0f / sqrtf(x * x + y * y + z * z);
+        float inv = 1.0f / sqrtf(x * x + (y * y + z * z));
         return *this * inv;
     }
 };

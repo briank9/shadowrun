@@ -1,9 +1,13 @@
-// STATUS: 74.6% (from twin 00526e50)
-struct V3 { float x, y, z; V3* Add(const V3* a, const V3* b); };
+// STATUS: 96.8% (from twin 004be4c0)
+struct __declspec(align(16)) Vec4 {
+    float x, y, z, w;
+    Vec4* Mul(const Vec4& a, const Vec4& b);
+};
 // FUNCTION: 004be440
-V3* V3::Add(const V3* a, const V3* b) {
-    x = a->x + b->x;
-    y = a->y + b->y;
-    z = a->z + b->z;
+Vec4* Vec4::Mul(const Vec4& a, const Vec4& b) {
+    x = (float)((double)a.x * (double)b.x);
+    y = (float)((double)a.y * (double)b.y);
+    z = (float)((double)a.z * (double)b.z);
+    w = (float)((double)a.w * (double)b.w);
     return this;
 }

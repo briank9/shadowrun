@@ -1,20 +1,41 @@
-// STATUS: 87.0% (69/69B; non-polymorphic Base87 puts f8/w6 before vptr; only lea eax,[esi+0x10]/mov word [esi+6],1 swapped)
-struct Hd12 { int lo; int hi; unsigned top; Hd12() : lo(0), hi(0), top(0x80000000) {} };
-void __cdecl Init12(Hd12* h);
-struct Base87 {
-  char pad_4[2];
-  unsigned short w6;
-  int f8;
-  Base87(int a4) : f8(a4), w6(1) {}
-};
-struct Obj87 : Base87 {
-  int fc;
-  Hd12 hd;
-  virtual void F();
-  Obj87(int u1, int u2, int* pc, int a4);
-};
+// STATUS: 95.7% (from twin 00a87d50)
 // FUNCTION: 00a87570
-Obj87::Obj87(int u1, int u2, int* pc, int a4) : Base87(a4) {
-  fc = *pc;
-  Init12(&hd);
+// FLAGS: /O2 /Gy /EHsc /MD
+
+struct hkArray {
+    void* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
+};
+
+void __cdecl init_af68b0(hkArray* arr);
+
+struct hkReferencedObject {
+    virtual void vf00();
+    short m_memSizeAndFlags;
+    short m_referenceCount;
+    hkReferencedObject() : m_referenceCount(1) {}
+};
+
+struct Mid : public hkReferencedObject {
+    int m_08;
+    int m_0c;
+    hkArray m_10;
+    Mid(const int* c, int d)
+        : m_08(d)
+    {
+        m_0c = *c;
+        init_af68b0(&m_10);
+    }
+};
+
+struct Derived : public Mid {
+    virtual void vf00();
+    Derived(int a, int b, const int* c, int d);
+};
+
+Derived::Derived(int a, int b, const int* c, int d)
+    : Mid(c, d)
+{
 }

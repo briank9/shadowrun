@@ -1,26 +1,26 @@
-// FUNCTION: 0x00ab0eb0
-// NAME: hkStiffSpringChainData::ctor_dtor
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHs-c-
-typedef void (__thiscall *InitFn)(void*, void*);
-struct hkStiffSpringChainData {
-    void* vtbl;
-    unsigned short m4;
-    unsigned short m6;
-    char pad[0xc];
-    void* m14;
-    int m18;
-    int m1c;
-    hkStiffSpringChainData() {
-        m6 = 1;
-        vtbl = (void*)0x00fe9058;
-        ((InitFn)0x00ad3210)(&m14, m14);
-        m18 = 0;
-        m1c = (int)0x80000000;
-        ((InitFn)0x00ad3210)(&m14, this);
-    }
+// STATUS: 59.2% (from twin 00abf840)
+// FLAGS: /O2 /Gy /EHs-c- /GS-
+struct RefBase {
+    unsigned short flags;
+    unsigned short ref;
+    RefBase() : ref(1) {}
 };
-void* hk_00ab0eb0() {
-    __declspec(align(16)) hkStiffSpringChainData tmp;
-    return tmp.vtbl;
+struct Sub_00ab0eb0 {
+    void set(void* p); // 0x00ad3210
+};
+__declspec(align(16)) struct Obj_00ab0eb0 : RefBase {
+    virtual void v0();
+    int pad_8;
+    
+    Sub_00ab0eb0 sub;
+    int pad_mid;
+    void* p;
+    char pad_end[0x30 - 0x14 - 4];
+};
+// FUNCTION: 00ab0eb0
+void* __cdecl hkBreakableConstraintData_ctor_dtor() {
+    Obj_00ab0eb0 tmp;
+    tmp.sub.set(tmp.p);
+    tmp.sub.set(&tmp);
+    return *(void**)&tmp;
 }

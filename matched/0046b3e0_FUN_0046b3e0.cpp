@@ -1,4 +1,4 @@
-// STATUS: 94.8% same 173B, minor operand/instruction order in twist loop
+// STATUS: 96.0%
 // FLAGS: /O2 /Gy /EHsc /GS-
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
@@ -29,8 +29,8 @@ void __cdecl FUN_0046b3e0() {
     int c = 31;
     unsigned int* p = &g_table[14];
     do {
-        *p = (mask & *p) | bit;
         c--;
+        *p = (mask & *p) | bit;
         mask >>= 1;
         bit >>= 1;
         p += 11;

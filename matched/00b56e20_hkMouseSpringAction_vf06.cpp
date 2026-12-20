@@ -1,46 +1,42 @@
-// FLAGS: /O2 /Gy
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long g_hkThreadMemoryTls;
-struct hkThreadMemory {
-    void* allocateChunk(int nbytes, int cls);
-    static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+// STATUS: 51.3% (from twin 00b589d0)
+// FLAGS: /O2 /Gy /EHsc
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
+extern "C" unsigned long g_tls;
+struct Pool {
+    void* __thiscall alloc(int size, int id);
 };
-struct Vec4 {
-    float x, y, z, w;
-    __forceinline Vec4& operator=(const Vec4& o) {
-        x = o.x; y = o.y; z = o.z; w = o.w;
-        return *this;
-    }
+struct Pair {
+    char npad0[8]; int a;
+    int b;
 };
-struct Arg { void** list; int count; };
-struct hkMouseSpringAction {
-    char pad0[0x4];
+struct Arg {
+    Pair* p;
+    int type;
+};
+struct hkAngularDashpotAction {
+    void* vt;
     unsigned short m_memSizeAndFlags;
     short m_refCount;
-    char pad8[0x8];
-    int m_userData;
+    char pad8[12];
+    int m_10;
     char pad14[0xc];
-    Vec4 m_v20;
-    Vec4 m_v30;
-    Vec4 m_v40;
-    hkMouseSpringAction(void* entity);
-    static void* operator new(unsigned int size) {
-        void* p = hkThreadMemory::getInstance().allocateChunk(size, 0x27);
-        ((hkMouseSpringAction*)p)->m_memSizeAndFlags = (unsigned short)size;
-        return p;
-    }
-    hkMouseSpringAction* vf06(const Arg& a, const Arg& b);
+    float m_20, m_24, m_28, m_2c, m_30, m_34;
+    hkAngularDashpotAction* __thiscall init(int a, int b, int c);
+    hkAngularDashpotAction* __thiscall vf06(Arg* a1, Arg* a2);
 };
-
 // FUNCTION: 00b56e20
-hkMouseSpringAction* hkMouseSpringAction::vf06(const Arg& a, const Arg& b) {
-    if (a.count == 1 && b.count == 0) {
-        hkMouseSpringAction* clone = new hkMouseSpringAction(a.list[0]);
-        clone->m_v20 = m_v20;
-        clone->m_v30 = m_v30;
-        clone->m_v40 = m_v40;
-        clone->m_userData = m_userData;
-        return clone;
-    }
-    return 0;
+hkAngularDashpotAction* __thiscall hkAngularDashpotAction::vf06(Arg* a1, Arg* a2) {
+    if (a1->type != 1) return 0;
+    if (a2->type != 0) return 0;
+    Pool* pool = (Pool*)TlsGetValue(g_tls);
+    hkAngularDashpotAction* n = (hkAngularDashpotAction*)pool->alloc(0x50, 0x27);
+    n->m_memSizeAndFlags = 0x50;
+    hkAngularDashpotAction* r = n->init(a1->p->a, a1->p->b, m_10);
+    r->m_20 = m_20;
+    r->m_24 = m_24;
+    r->m_28 = m_28;
+    r->m_2c = m_2c;
+    r->m_30 = m_30;
+    r->m_34 = m_34;
+    return r;
 }

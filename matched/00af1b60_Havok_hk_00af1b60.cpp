@@ -1,45 +1,74 @@
-// FLAGS: /O2 /Ob2 /fp:fast
-// FUNCTION: 00af1b60
-// STATUS: PARTIAL
-struct __declspec(align(16)) hkVec4 { float x, y, z, w; };
-struct HkObj {
-    char pad00[0x10];
-    int m_p10;
-    float m_inv1c;
-    char pad18[0x08];
-    hkVec4 m_v20;
-    hkVec4 m_v30;
-    char pad40[0x14];
-    int m_54;
-    int m_58;
-    int m_5c;
-    int m_60;
-    int m_64;
-    void __thiscall Run(int p1, int p2, float* p3, int p4, int p5);
+// STATUS: 26.1% (from twin 00af1cd0)
+// FLAGS: /O2 /Gy
+struct __declspec(align(16)) hkVector4 {
+    float x, y, z, w;
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) {
+        x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w;
+    }
+    __forceinline void mul4(float s) {
+        x *= s; y *= s; z *= s; w *= s;
+    }
+    __forceinline void setZero4() { x = y = z = w = 0.0f; }
 };
-void __thiscall HkObj::Run(int p1, int p2, float* p3, int p4, int p5) {
-    m_64 = p1;
-    m_60 = p4;
-    m_5c = p5;
-    m_58 = 0;
-    m_54 = *(int*)(p5 + 4);
-    m_p10 = p2;
-    float s = *(float*)(p2 + 0x1c);
-    m_inv1c = 1.0f / s;
-    float k = s * 1.5258789e-05f;
-    float ox = *(float*)(p2 + 0x10);
-    float oy = *(float*)(p2 + 0x14);
-    float oz = *(float*)(p2 + 0x18);
-    float ow = *(float*)(p2 + 0x1c);
-    hkVec4 lo, hi;
-    lo.x = k * (p3[0] - ox);
-    lo.y = (p3[1] - oy) * k;
-    lo.z = (p3[2] - oz) * k;
-    lo.w = (p3[3] - ow) * k;
-    hi.x = (p3[4] - ox) * k;
-    hi.y = (p3[5] - oy) * k;
-    hi.z = (p3[6] - oz) * k;
-    hi.w = k * (p3[7] - ow);
-    m_v20.x = p3[0]; m_v20.y = p3[1]; m_v20.z = p3[2]; m_v20.w = p3[3];
-    m_v30.x = p3[4]; m_v30.y = p3[5]; m_v30.z = p3[6]; m_v30.w = p3[7];
+struct Grid {
+    char pad_0[0x10];
+    hkVector4 origin;  // +0x10 (w = scale)
+    int f20;           // +0x20
+};
+struct V4 {
+    float x, y, z, w;
+    __forceinline operator const hkVector4&() const { return *(const hkVector4*)this; }
+};
+struct Bounds {
+    V4 lo;
+    V4 hi;
+    int a;
+    int b;
+    __forceinline Bounds& operator=(const Bounds& o) {
+        lo.x = o.lo.x; lo.y = o.lo.y; lo.z = o.lo.z; lo.w = o.lo.w;
+        hi.x = o.hi.x; hi.y = o.hi.y; hi.z = o.hi.z; hi.w = o.hi.w;
+        a = o.a; b = o.b;
+        return *this;
+    }
+};
+struct __declspec(align(16)) FixedQuery {
+    hkVector4 zero;
+    int f10;
+    float scale;
+    int f18;
+    int f1c;
+    __forceinline FixedQuery() { zero.setZero4(); }
+};
+
+struct GridQuery {
+    int pad_0[4];
+    Grid* grid;        // +0x10
+    float invScale;    // +0x14
+    int pad_18[2];
+    Bounds bounds;     // +0x20
+    int pad_48[42];
+    char done;         // +0x50
+    void Run(FixedQuery* q, int d, hkVector4* v, int z);
+    void Setup(Grid* g, const Bounds* p);
+};
+
+// FUNCTION: 00af1b60
+void GridQuery::Setup(Grid* g, const Bounds* p)
+{
+    grid = g;
+    int d = grid->f20;
+    FixedQuery q;
+    invScale = 1.0f / g->origin.w;
+    q.scale = (float)(g->origin.w * (1.0 / 65536.0));
+    hkVector4 v[2];
+    v[0].setSub4(p->lo, g->origin);
+    v[1].setSub4(p->hi, g->origin);
+    v[0].mul4(q.scale);
+    v[1].mul4(q.scale);
+    bounds = *p;
+    done = 0;
+    q.f18 = 0;
+    q.f10 = 0;
+    q.f1c = 0;
+    Run(&q, d, v, 0);
 }

@@ -1,4 +1,4 @@
-// STATUS: 96.6% exact instruction match (146/146B); eax/edx register swap
+// STATUS: 98.6%
 // FLAGS: /O2 /Gy
 struct hkBool {
     char m_bool;
@@ -39,9 +39,9 @@ void Havok_hk_00ad3ec0(hkBool* out, const State_ad3ec0* st, Item_ad3ec0** items,
     Item_ad3ec0** end = items + count;
     while (items < end) {
         Item_ad3ec0* it = *items;
+        int idx = (it->type >= 4) ? 1 : 0;
         Sub28* s = it->sub;
         t2 += s->f18 * 4;
-        int idx = (it->type >= 4) ? 1 : 0;
         total[idx] += s->f14;
         ++items;
     }

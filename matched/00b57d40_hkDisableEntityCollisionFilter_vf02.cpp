@@ -1,20 +1,13 @@
-// STATUS: 26.5% 49B vs 48B; esi/edi register swap on this/entity
+// STATUS: 41.7% (from twin 009a8bf0)
 // FUNCTION: 00b57d40
-// FLAGS: /O2 /Gy
-struct Base {
-    char pad[0x30];
-    void hk_00b57ce0(void** a, void* b);
+struct Cfg { void Apply(); void Release(); };
+struct Eng {
+    Cfg* cur;
+    Eng* Init(Cfg* p);
 };
-struct Entity {
-    void hk_00ac2250(void* p);
-};
-struct Interface {
-    void vf02(Entity* e);
-};
-void Interface::vf02(Entity* e) {
-    if (e) {
-        Base* b = (Base*)((char*)this - 0x30);
-        b->hk_00b57ce0((void**)&e, e);
-        e->hk_00ac2250(b ? this : 0);
-    }
+Eng* Eng::Init(Cfg* p) {
+    if (p) p->Apply();
+    if (cur) cur->Release();
+    cur = p;
+    return this;
 }

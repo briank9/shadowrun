@@ -1,62 +1,81 @@
-// FUNCTION: 0x00b422c0
-// STATUS: PARTIAL
-// FLAGS: /O2 /GS-
-
-#include <math.h>
-
-struct __declspec(align(16)) hkVec4 {
-    float x, y, z, w;
+// STATUS: MATCH (from twin 00b420c0)
+// FLAGS: /O2 /Gy
+// Havok hkSweptTransform::approxTransformAt(time, transformOut): interpolates the rotation (normalised lerp of the
+// two quaternions) and the centre of mass, then shifts by the rotated local centre of mass.
+typedef float hkReal;
+typedef float hkTime;
+extern "C" double __cdecl sqrt(double);
+#pragma intrinsic(sqrt)
+namespace hkMath {
+  __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / (hkReal)sqrt(r); }
+}
+struct __declspec(align(16)) hkVector4 {
+  hkReal x, y, z, w;
+  __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+  __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t)
+  {
+    hkReal s = 1.0f - t;
+    x = s * a.x + t * b.x;
+    y = s * a.y + t * b.y;
+    z = s * a.z + t * b.z;
+    w = s * a.w + t * b.w;
+  }
+  __forceinline hkReal lengthSquared4() const { return x * x + y * y + z * z + w * w; }
+  __forceinline hkReal length4Inverse() const { hkReal len2 = lengthSquared4(); return (len2 != 0.0f) ? hkMath::sqrtInverse(len2) : 0.0f; }
+  __forceinline void normalize4() { mul4(length4Inverse()); }
+  __forceinline void mul4(hkReal s) { x = s * x; y = s * y; z = s * z; w = s * w; }
+  __forceinline void sub4(const hkVector4& v) { x -= v.x; y -= v.y; z -= v.z; w -= v.w; }
+  __forceinline void _setRotatedDir(const struct hkMatrix3& r, const hkVector4& v);
 };
-
+struct hkMatrix3 {
+  hkVector4 m_col0, m_col1, m_col2;
+  __forceinline const hkReal& operator()(int r, int c) const { return (&m_col0)[c](r); }
+};
+struct hkQuaternion {
+  hkVector4 m_vec;
+};
+struct hkRotation : hkMatrix3 {
+  void set(const hkQuaternion& q);                 // 0xb42520
+};
+__forceinline void hkVector4::_setRotatedDir(const hkMatrix3& r, const hkVector4& v)
+{
+  hkReal v0 = v(0);
+  hkReal v1 = v(1);
+  hkReal v2 = v(2);
+  x = r(0,0)*v0 + r(0,1)*v1 + r(0,2)*v2;
+  y = r(1,0)*v0 + r(1,1)*v1 + r(1,2)*v2;
+  z = r(2,0)*v0 + r(2,1)*v1 + r(2,2)*v2;
+  w = 0;
+}
 struct hkTransform {
-    hkVec4 c0, c1, c2, t;
-    void setRotation(const hkVec4& q);
+  hkRotation m_rotation;
+  hkVector4 m_translation;
 };
-
-class hkSweptTransform {
-public:
-    hkVec4 m_centerOfMass0;
-    hkVec4 m_centerOfMass1;
-    hkVec4 m_rotation0;
-    hkVec4 m_rotation1;
-    hkVec4 m_centerOfMassLocal;
-
-    void approxTransformAt(float time, hkTransform& transformOut) const;
+struct hkSweptTransform {
+  hkVector4 m_centerOfMass0;     // +0x00
+  hkVector4 m_centerOfMass1;     // +0x10
+  hkQuaternion m_rotation0;      // +0x20
+  hkQuaternion m_rotation1;      // +0x30
+  hkVector4 m_centerOfMassLocal; // +0x40
+  __forceinline hkReal getInterpolationValue(hkTime t) const { return (t - m_centerOfMass0(3)) * m_centerOfMass1(3); }
+  __forceinline void _approxTransformAt(hkReal t, hkTransform& transformOut) const;
+  void approxTransformAt(hkTime time, hkTransform& transformOut) const;
 };
+__forceinline void hkSweptTransform::_approxTransformAt(hkReal t, hkTransform& transformOut) const
+{
+  hkQuaternion q;
+  q.m_vec.setInterpolate4(m_rotation0.m_vec, m_rotation1.m_vec, t);
+  q.m_vec.normalize4();
+  transformOut.m_rotation.set(q);
+  transformOut.m_translation.setInterpolate4(m_centerOfMass0, m_centerOfMass1, t);
+  hkVector4 centerShift; centerShift._setRotatedDir(transformOut.m_rotation, m_centerOfMassLocal);
+  transformOut.m_translation.sub4(centerShift);
+}
 
-void hkSweptTransform::approxTransformAt(float time, hkTransform& transformOut) const {
-    float t = (time - m_centerOfMass0.w) * m_centerOfMass1.w;
-    float s = 1.0f - t;
-
-    hkVec4 q;
-    q.x = s * m_rotation0.x + t * m_rotation1.x;
-    q.y = s * m_rotation0.y + t * m_rotation1.y;
-    q.z = s * m_rotation0.z + t * m_rotation1.z;
-    q.w = s * m_rotation0.w + t * m_rotation1.w;
-
-    float lenSq = q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w;
-    float invLen = (lenSq != 0.0f) ? (1.0f / (float)sqrt(lenSq)) : 0.0f;
-    q.x *= invLen;
-    q.y *= invLen;
-    q.z *= invLen;
-    q.w *= invLen;
-
-    transformOut.setRotation(q);
-
-    transformOut.t.x = s * m_centerOfMass0.x + t * m_centerOfMass1.x;
-    transformOut.t.y = s * m_centerOfMass0.y + t * m_centerOfMass1.y;
-    transformOut.t.z = s * m_centerOfMass0.z + t * m_centerOfMass1.z;
-    transformOut.t.w = s * m_centerOfMass0.w + t * m_centerOfMass1.w;
-
-    float lx = m_centerOfMassLocal.x;
-    float ly = m_centerOfMassLocal.y;
-    float lz = m_centerOfMassLocal.z;
-    float rx = ly * transformOut.c1.x + lx * transformOut.c0.x + lz * transformOut.c2.x;
-    float ry = ly * transformOut.c1.y + lx * transformOut.c0.y + lz * transformOut.c2.y;
-    float rz = ly * transformOut.c1.z + lx * transformOut.c0.z + lz * transformOut.c2.z;
-
-    transformOut.t.x -= rx;
-    transformOut.t.y -= ry;
-    transformOut.t.z -= rz;
-    transformOut.t.w -= 0.0;
+// FUNCTION: 00b422c0
+void hkSweptTransform::approxTransformAt(hkTime time, hkTransform& transformOut) const
+{
+  hkReal t = getInterpolationValue(time);
+  _approxTransformAt(t, transformOut);
 }

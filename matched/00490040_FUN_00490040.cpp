@@ -1,5 +1,5 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-// STATUS: 88.9% - the original loads b into edx before a into ecx and reloads edx with cc later; the extern vtable store matches, only that register order differs
+// STATUS: MATCH
 extern char g_vt_f1c938;
 struct Rec3 {
   int vt;
@@ -13,9 +13,9 @@ struct Rec3 {
 };
 // FUNCTION: 00490040
 Rec3::Rec3(int a, int b, int cc) {
-  b18 = b;
   c = a;
   a14 = a;
+  b18 = b;
   s10 = a + cc;
   z4 = 0;
   f8 = 0;

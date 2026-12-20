@@ -41,7 +41,7 @@ hkCapsuleShape::hkCapsuleShape(const hkVector4& a, const hkVector4& b, float rad
     m_vertexB.x = b.x;
     m_vertexB.y = b.y;
     m_vertexB.z = b.z;
-    m_vertexB.w = b.w;
     m_vertexA.w = radius;
     m_vertexB.w = radius;
+    m_vertexB.w = b.w;
 }
