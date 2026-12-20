@@ -1,0 +1,3 @@
+0095a9f0	61.6	1770	0		kept main; large 1770B function deferred
+007c27e0	61.5	109	1	/O2 /Gy	kept main; 8 Resolve variants capped at 61.5% (4-byte jmp/xor diff)
+008c3080	100.0	187	1	/O2 /Gy	MATCH 187/187B; goto do_call avoids tail-call optimization on first branch
