@@ -1,4 +1,4 @@
-// STATUS: 21.2% frame/regs: original has no ebx, recomputes lea esi+0x18 for Interlocked inc/dec; ours CSEs it into ebx
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 struct CS { char d[0x18]; };
 extern "C" {
 __declspec(dllimport) void __stdcall EnterCriticalSection(CS*);
@@ -6,20 +6,21 @@ __declspec(dllimport) void __stdcall LeaveCriticalSection(CS*);
 __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 }
-struct M {
-  char pad_0[0xc];
+struct Lock {
   CS cs;
   volatile long cnt;
+  __forceinline void Acquire() { EnterCriticalSection(&cs); InterlockedIncrement(&cnt); }
+  __forceinline void Release() { InterlockedDecrement(&cnt); LeaveCriticalSection(&cs); }
+};
+struct M {
+  char pad_0[0xc];
+  Lock lock;
   unsigned* Find(unsigned key) throw();
   void SetValueLocked(unsigned key, unsigned* val);
 };
 // FUNCTION: 004e3db0
 void M::SetValueLocked(unsigned key, unsigned* val) {
-  CS* c = &cs;
-  EnterCriticalSection(c);
-  InterlockedIncrement((long*)(c + 1));
-  unsigned* p = Find(key);
-  *p = *val;
-  InterlockedDecrement((long*)(c + 1));
-  LeaveCriticalSection(c);
+  lock.Acquire();
+  *Find(key) = *val;
+  lock.Release();
 }
