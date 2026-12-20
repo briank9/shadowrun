@@ -1,36 +1,45 @@
-// STATUS: 45.2% partial
+// FLAGS: /O2 /Gy /G6
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
-namespace AK { namespace MemoryMgr { void* __cdecl Malloc(int poolId, unsigned int size); } }
-struct Node {
-    Node* next;
-    int k1;
-    int k2;
-    long val;
-};
-struct Hash {
-    int poolId;
-    Node* buckets[31];
-    int count;
-    long* GetOrInsert(int k1, int k2);
+// FUNCTION: 0x009a3440
+// STATUS: PARTIAL 94.8%
+extern "C" void* __cdecl AkMalloc(int poolId, unsigned int size);
+
+struct HNode {
+    HNode* next;
+    unsigned int k1;
+    unsigned int k2;
+    int val;
 };
 
-// FUNCTION: 009a3440
-long* Hash::GetOrInsert(int k1, int k2) {
-    unsigned int h = (unsigned int)(k2 + k1) % 31;
-    Node* p = buckets[h];
-    while (p) {
-        if (p->k1 == k1 && p->k2 == k2) {
-            return &p->val;
+struct HashTbl {
+    int m_pool;
+    HNode* m_buckets[31];
+    int m_count;
+    int* GetOrInsert(unsigned int k1, unsigned int k2);
+};
+
+int* HashTbl::GetOrInsert(unsigned int k1, unsigned int k2) {
+    unsigned int idx = (k2 + k1) % 31;
+    HNode* n = m_buckets[idx];
+    int* ret = 0;
+    while (n) {
+        if (n->k1 == k1 && n->k2 == k2) {
+            ret = &n->val;
+            break;
         }
-        p = p->next;
+        n = n->next;
     }
-    Node* n = (Node*)AK::MemoryMgr::Malloc(poolId, 0x10);
-    if (!n) return 0;
-    n->next = buckets[h];
-    n->k1 = k1;
-    n->k2 = k2;
-    buckets[h] = n;
-    ++count;
-    return &n->val;
+    if (!ret) {
+        n = (HNode*)AkMalloc(m_pool, 0x10);
+        if (!n) {
+            return 0;
+        }
+        n->next = m_buckets[idx];
+        n->k1 = k1;
+        n->k2 = k2;
+        m_buckets[idx] = n;
+        m_count++;
+        ret = &n->val;
+    }
+    return ret;
 }
