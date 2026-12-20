@@ -1,0 +1,1 @@
+0047cea0	15.5	35	8	/O2 /Gy /EHsc /arch:SSE2 /MD	kept main 15.5%; tested 8 flag/compiler variants (RTM/Ob2/Oy/GS-/EHs-c- tied 15.5%, fp:fast 6.4%, no SSE2 2.5%)
