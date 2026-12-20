@@ -1,4 +1,5 @@
-// STATUS: 90.9% 559/559 bytes (TSV 551), x87 load order and loop setup differ
+// STATUS: MATCH (100.0% byte-identical with // COMPILER: RTM; 559/559 bytes)
+// COMPILER: RTM
 // FLAGS: /O2 /Gy
 struct hkBool {
     char b;
