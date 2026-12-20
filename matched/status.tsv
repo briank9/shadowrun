@@ -21066,7 +21066,7 @@ matched/0061a6e0_Vector_PushBack.cpp	5f4e73aaca12	0061a6e0	Vector_PushBack	100.0
 matched/0061a720_HavokError_vf04.cpp	bf65c828d82e	0061a720	HavokError::vf04	100.0	29
 matched/0061a750_HavokError_PushBack.cpp	fd7cadf4bb49	0061a750	HavokError::PushBack	100.0	48
 matched/0061a780_HavokError_PopBack.cpp	4f60de975923	0061a780	HavokError::PopBack	100.0	5
-matched/0061a790_hkBaseObject_ctor_dtor.cpp	7dd3e79d539a	0061a790	hkBaseObject::ctor_dtor	65.5	139
+matched/0061a790_hkBaseObject_ctor_dtor.cpp	fd5b1c5b8ea2	0061a790	hkBaseObject::ctor_dtor	100.0	139
 matched/0061a820_HavokError_vf00.cpp	64c6d7adaaec	0061a820	HavokError::vf00	100.0	48
 matched/0061a850_FUN_0061a850.cpp	7a421234707e	0061a850	FUN_0061a850	100.0	29
 matched/0061a870_FUN_0061a870.cpp	56dcb55331e4	0061a870	FUN_0061a870	100.0	1
@@ -51343,7 +51343,7 @@ matched/00a4afc0_Havok_FUN_00a4afc0.cpp	e17cabe104d8	00a4afc0	Havok_FUN_00a4afc0
 matched/00a4afd0_Tls_ShutdownThreadState.cpp	f626a718549e	00a4afd0	Tls_ShutdownThreadState	100.0	61
 matched/00a4b010_Havok_FUN_00a4b010.cpp	82eaed63bf6b	00a4b010	Havok_FUN_00a4b010	100.0	42
 matched/00a4b040_hk_00a4b040.cpp	fed49b798089	00a4b040	Havok::hk_00a4b040	100.0	272
-matched/00a4b150_hkInit.cpp	9108b87b3a30	00a4b150	hkDefaultStreambufFactory::ctor_dtor	32.7	269
+matched/00a4b150_hkInit.cpp	f27c17641608	00a4b150	hkDefaultStreambufFactory::ctor_dtor	100.0	269
 matched/00a4b260_Obj_ReleaseListRefs.cpp	6a78d8bd81dd	00a4b260	Havok::Obj_ReleaseListRefs	100.0	232
 matched/00a4b350_Engine_Shutdown.cpp	4c8f2786c813	00a4b350	Engine_Shutdown	100.0	133
 matched/00a4b3e0_Havok_FUN_00a4b3e0.cpp	de4592b7b035	00a4b3e0	Havok::FUN_00a4b3e0	100.0	72
@@ -51952,7 +51952,7 @@ matched/00a585e0_MeshShape_vf08.cpp	2ac1ee964584	00a585e0	Havok::MeshShape::vf08
 matched/00a58b20_Havok_FUN_00a58b20.cpp	62cdeb884237	00a58b20	Havok_FUN_00a58b20	100.0	36
 matched/00a58b50_Havok_FUN_00a58b50.cpp	50e7ef12b62e	00a58b50	Havok_FUN_00a58b50	100.0	6
 matched/00a58b60_hkStorageMeshShape__ctor_dtor.cpp	040132026c16	00a58b60	hkStorageMeshShape::ctor_dtor	100.0	121
-matched/00a58be0_hkStorageMeshShape_ctor.cpp	df387571b297	00a58be0	hkStorageMeshShape::ctor_dtor	21.9	270
+matched/00a58be0_hkStorageMeshShape_ctor.cpp	61bca63676bf	00a58be0	hkStorageMeshShape::ctor_dtor	100.0	270
 matched/00a58cf0_Havok_FUN_00a58cf0.cpp	41b77a36ec65	00a58cf0	Havok_FUN_00a58cf0	100.0	20
 matched/00a58d10_Physics_CreateStorageMeshShape.cpp	f1548dd5e946	00a58d10	Havok::Physics_CreateStorageMeshShape	100.0	28
 matched/00a58d30_Havok_FUN_00a58d30.cpp	e29d0ef951d9	00a58d30	Havok_FUN_00a58d30	100.0	18
@@ -52463,7 +52463,7 @@ matched/00a64970_hkStorageExtendedMeshShape_vf01.cpp	c988f5295b5b	00a64970	hkSto
 matched/00a64a20_hkExtendedMeshShape__ctor_dtor.cpp	bd72c8dd029e	00a64a20	hkExtendedMeshShape::ctor_dtor	100.0	95
 matched/00a64a80_Havok_FUN_00a64a80.cpp	3e1a7434f321	00a64a80	Havok_FUN_00a64a80	5.7	710
 matched/00a64a80_Havok_FUN_00a64a80.cpp	3e1a7434f321	00a64a80	Havok_FUN_00a64a80	5.7	710
-matched/00a64d50_hkExtendedMeshShape_dtor.cpp	eab9f01f3149	00a64d50	hkBaseObject::ctor_dtor	45.1	295
+matched/00a64d50_hkExtendedMeshShape_dtor.cpp	fae6144ed7a3	00a64d50	hkBaseObject::ctor_dtor	100.0	295
 matched/00a64e80_hkExtendedMeshShape_ctor.cpp	fb2d5ecef614	00a64e80	hkShapeContainer::ctor_dtor	87.1	155
 matched/00a64f20_hkExtendedMeshShape_vf09.cpp	3f52ac6d9cff	00a64f20	hkExtendedMeshShape::vf09	100.0	183
 matched/00a64fe0_Havok_FUN_00a64fe0.cpp	cce69e510450	00a64fe0	Havok_FUN_00a64fe0	100.0	20
@@ -53233,7 +53233,7 @@ matched/00a85720_hkSimpleClosestContactCollector_ctor_dtor.cpp	0694ee30e1fd	00a8
 matched/00a85820_hkConvexListAgent_vf04.cpp	659c3fac2c34	00a85820	hkConvexListAgent::vf04	100.0	36
 matched/00a85850_Havok_FUN_00a85850.cpp	ceacd9e0af77	00a85850	Havok_FUN_00a85850	100.0	77
 matched/00a858a0_hkConvexListAgent_vf05.cpp	3a4bdc9b1a7f	00a858a0	hkConvexListAgent::vf05	8.7	1525
-matched/00a85ea0_hkSymmetricAgent_ctor.cpp	ce8bdf8f5a65	00a85ea0	hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor	27.9	293
+matched/00a85ea0_hkSymmetricAgent_ctor.cpp	e6c8060c575a	00a85ea0	hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor	100.0	293
 matched/00a85fd0_hkSymmetricAgent_ShapeCollection_ctor.cpp	dcdda643b9ef	00a85fd0	hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor	100.0	298
 matched/00a86100_hkSymmetricAgent_hkShapeCollectionAgent_ctor_dtor.cpp	a3e3ec3bf182	00a86100	hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor	100.0	435
 matched/00a862c0_Havok_RegisterShapeAgents.cpp	df88c135f7bc	00a862c0	Havok_RegisterShapeAgents	100.0	188
@@ -57210,7 +57210,7 @@ matched/00b238d0_Havok_hk_00b238d0.cpp	ce532da86b1f	00b238d0	Havok::hk_00b238d0	
 matched/00b23d00_Havok_hk_00b23d00.cpp	15e56f9bf249	00b23d00	Havok::hk_00b23d00	12.2	534
 matched/00b23f20_hk3AxisSweep_vf08.cpp	bb0920598e68	00b23f20	hk3AxisSweep::vf08	0.7	692
 matched/00b241e0_Havok_hk_00b241e0.cpp	67cc45454e7a	00b241e0	Havok::hk_00b241e0	100.0	55
-matched/00b24220_hk3AxisSweep_dtor.cpp	e5494beb1e43	00b24220	hk3AxisSweep::ctor_dtor	65.4	268
+matched/00b24220_hk3AxisSweep_dtor.cpp	0756adeadba0	00b24220	hk3AxisSweep::ctor_dtor	100.0	268
 matched/00b24330_hk3AxisSweep_vf03.cpp	fac788258800	00b24330	hk3AxisSweep::vf03	4.5	1676
 matched/00b24d00_hk3AxisSweep_vf13.cpp	937115db1093	00b24d00	hk3AxisSweep::vf13	0.0	1772
 matched/00b253f0_hk3AxisSweep_vf12.cpp	adb454b0a0e1	00b253f0	hk3AxisSweep::vf12	8.7	231
@@ -58128,7 +58128,7 @@ matched/00b4caa0_hkBaseObject_ctor_dtor.cpp	9ee6f0e0c6c1	00b4caa0	hkBaseObject::
 matched/00b4cb10_hkBinaryPackfileWriter__vf08.cpp	1f94aaa0fc14	00b4cb10	hkBinaryPackfileWriter::vf08	100.0	34
 matched/00b4cb40_hkBinaryPackfileWriter_vf09.cpp	6518a4ad06be	00b4cb40	hkBinaryPackfileWriter::vf09	100.0	43
 matched/00b4cb70_hkPackfileWriter_ctor_dtor.cpp	4782ceea5331	00b4cb70	hkPackfileWriter::ctor_dtor	100.0	205
-matched/00b4cc40_hkBaseObject_ctor_dtor.cpp	caffcbaeeffc	00b4cc40	hkBaseObject::ctor_dtor	42.6	284
+matched/00b4cc40_hkBaseObject_ctor_dtor.cpp	b6d173bf50a1	00b4cc40	hkBaseObject::ctor_dtor	100.0	284
 matched/00b4cd60_FUN_00b4cd60.cpp	c2214ae52f24	00b4cd60	FUN_00b4cd60	100.0	492
 matched/00b4cf50_hkBinaryPackfileWriter_vf02.cpp	c8b8d3554381	00b4cf50	hkBinaryPackfileWriter::vf02	100.0	81
 matched/00b4cfb0_Thunk_AllocZero0x80_00b4cfb0.cpp	a7cab7f741e4	00b4cfb0	Thunk_AllocZero0x80_00b4cfb0	100.0	12
