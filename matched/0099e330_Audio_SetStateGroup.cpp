@@ -1,3 +1,4 @@
+// STATUS: 100.0% MATCH (255/255 bytes, cl 13.10 /O2 /Gy). Improved from 45.1% using break-based Exists() loops and flipped if (pNew) return 1; Release() return 2.
 // FUNCTION: 0099e330
 // FLAGS: /O2 /Gy
 // COMPILER: 1310
@@ -46,10 +47,10 @@ struct SubMap {
         SubEntry* p = m_pFirst;
         while (p != m_pLast) {
             if (p->m_key == key)
-                return &p->m_data;
+                break;
             ++p;
         }
-        return 0;
+        return (p != m_pLast) ? &p->m_data : 0;
     }
 
     EntryData* Pool_FindOrAllocSlot(unsigned long key);
@@ -75,10 +76,10 @@ struct StateMgr {
         GroupEntry* p = m_pFirst;
         while (p != m_pLast) {
             if (p->m_key == key)
-                return &p->m_pObj;
+                break;
             ++p;
         }
-        return 0;
+        return (p != m_pLast) ? &p->m_pObj : 0;
     }
 
     void Table_RemoveNestedEntry(unsigned long groupId, unsigned long stateId);
@@ -100,18 +101,18 @@ int StateMgr::Audio_SetStateGroup(unsigned long groupId, unsigned long stateId, 
     }
 
     EntryData* pNew = (*ppGroup)->m_map.Pool_FindOrAllocSlot(stateId);
-    if (!pNew) {
-        pNode->Release();
-        return 2;
+    if (pNew) {
+        pNew->m_uId = objId;
+        pNew->m_flags &= ~1;
+        pNew->m_pNode = pNode;
+        pNode->Obj_SetIdAndFlagIsZero(0);
+
+        if (Table_LookupWithDefault(groupId) == stateId) {
+            AK::SoundEngine::SetState(groupId, stateId);
+        }
+        return 1;
     }
 
-    pNew->m_uId = objId;
-    pNew->m_flags &= ~1;
-    pNew->m_pNode = pNode;
-    pNode->Obj_SetIdAndFlagIsZero(0);
-
-    if (Table_LookupWithDefault(groupId) == stateId) {
-        AK::SoundEngine::SetState(groupId, stateId);
-    }
-    return 1;
+    pNode->Release();
+    return 2;
 }
