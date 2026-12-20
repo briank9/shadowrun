@@ -1,0 +1,3 @@
+006010c0	8.8%	1066	3	/O2 /Gy /EHsc /arch:SSE2	NOFILE -> 8.8%; implemented full debug-draw box/cell loop using g_world slot lookup, 0x5d5d00, 0x5d89e0, colors 0xffcc1a1a/0xffcc334d; tested fastcall, member drawLine helper, and /GS-
+005fa400	9.2%	1080	3	/O2 /Gy /EHsc /arch:SSE2 /GS	NOFILE -> 9.2%; implemented grid index checks, /GS stack frame, 0x5dafd0/0x5d1e00/0x5f9bf0/0x5e7760/0x5ea290/0x5efdb0/0x608d20/0x5e8660/0x5f99e0 calls, and SSE2/x87 distances; tested v1-v3 with Dist3 helper
+009cd9e0	5.0%	1090	3	COMPILER 1310 /O2 /Gy /GF	NOFILE -> 5.0%; implemented Wwise buffer row copy/alloc with vf04/vf08, 0x99a420 notify, 0x11/0x2d/0x2e handling, AkMalloc, ring buffer advance, and marker update; tested switch, if/else+Ob2, and /GF
