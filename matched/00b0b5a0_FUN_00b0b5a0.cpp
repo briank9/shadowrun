@@ -1,5 +1,5 @@
-// STATUS: 9.0% 83-byte listing truncates a 3092-byte simplex switch, frame and branch layout differ
-// FLAGS: /O2 /Gy /Os
+// STATUS: 8.6% Switching from /Os to /O2 /Gy lifts 6.5%->8.6%; 83-byte listing truncates a 3092-byte simplex switch
+// FLAGS: /O2 /Gy
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
     void set(const Vec4& v) {
