@@ -1,0 +1,2 @@
+00483ff0	FUN_00483ff0	PARTIAL	12.9	217	tried SetSize/SetCapacity helpers, for-loop copy, direct m_size read (4 versions); push ebx shrink-wrap remains
+00983200	FUN_00983200	MATCH	100.0	517	split Entry entries0[9]; Entry entries1[0x120]; with b1..b4 in init list and b0=0; f20=0; in body

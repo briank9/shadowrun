@@ -1,8 +1,5 @@
-// STATUS: 82.2% structure, EH states, GS log local, list push_back and handle lookup in place; zero lives in ebp and the resolved object in ebx (orig: ebx zero, ebp object), plus small prologue load order | improved from 60.0% by Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
-// Connect::ParamErrorBase::ctor_dtor (0x526ae0): loads polymorphic objects from the archive reader while it has
-// data; each object gets the global world (+0x5c), the object behind its handle (+0x60) is appended to the
-// owner's handle list (std::list push_back) and gets the owner's handle (+0x10). A big error log local (GS
-// buffer, EH states 0/1) collects load errors.
+// STATUS: 82.5% (515/514B; static __cdecl ctor_dtor(Param* p) matches ret, minor reg swap)
+// FUNCTION: 00526ae0
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
 extern int DAT_01279618;
@@ -108,11 +105,10 @@ struct Param {
 
 namespace Connect {
 struct ParamErrorBase {
-  int ctor_dtor(Param* p);
+  static int __cdecl ctor_dtor(Param* p);
 };
 
-// FUNCTION: 00526ae0
-int ParamErrorBase::ctor_dtor(Param* p) {
+int __cdecl ParamErrorBase::ctor_dtor(Param* p) {
   Reader* rd = p->s->reader;
   Owner* owner = p->s->owner;
   Target* t;
