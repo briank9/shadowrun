@@ -1,0 +1,3 @@
+00b27980	5.1%	915	3	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-	Wrote full hk3AxisSweep::updateMarker from disassembly (4 marker slide loops, bitmask overlap test, hkArrayBase_reserveMore); NOFILE -> 5.1%
+004c8f80	3.0%	923	3	/O2 /Ob2 /Gy /EHsc /arch:SSE2	Wrote SSE2 grid indexing function from disassembly with explicit double promotions and floor/rounding; NOFILE -> 3.0%
+00a90790	7.5%	939	3	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-	Wrote Havok hkOstream/hkString diagnostic dump from disassembly with g_hkError->sectionBegin/message; NOFILE -> 7.5%

@@ -1,12 +1,12 @@
-// STATUS: 5.8% partial
+// STATUS: PARTIAL (16.8%)
 // FUNCTION: 0060c850
-// FLAGS: /O2 /Gy /EHs-c- /arch:SSE2
+// FLAGS: /O2 /Gy /EHs-c- /GS- /arch:SSE2
 extern unsigned int DAT_01279fc4;
 extern char* DAT_012790c4;
 
 extern "C" {
-    char* __cdecl List_ContainsIntValue(void* out, int val);
-    void __cdecl Table_FindPairByKey(void* out, int val);
+    char* __stdcall List_ContainsIntValue(void* out, int val);
+    void __stdcall Table_FindPairByKey(void* out, int val);
     char __cdecl Tree_IsAncestorOf(unsigned int key);
     void __cdecl Mat4_Copy(void* dst, int src);
 }
@@ -31,10 +31,11 @@ struct A60C_CdBody {
 };
 
 struct A60C_Ray {
-    float from[4];
-    float to[4];
-    int pad20;
-    unsigned int filter;
+    float from[4];      // +0x00
+    float to[4];        // +0x10
+    int pad20;          // +0x20
+    unsigned int filter;// +0x24
+    char pad28[0x18];   // +0x28..0x3f (stride = 0x40)
 };
 
 struct A60C_Anim {
@@ -58,25 +59,24 @@ struct AdeptWorldRayCaster {
     float __thiscall vf01(char* rawBody, int idx);
 };
 
+static __forceinline bool checkFilter(int flt, unsigned int rf, unsigned int bf) {
+    if ((((rf ^ bf) & 0xffff0000u) == 0) && ((rf & 0xffff0000u) != 0)) {
+        unsigned int u7 = (bf >> 10) & 0x1f;
+        unsigned int u8 = (rf >> 10) & 0x1f;
+        if ((((rf >> 5) & 0x1f) == u7) || (((bf >> 5) & 0x1f) == u8) || u7 == 0 || u8 == 0) {
+            return false;
+        }
+    }
+    return (*(unsigned int*)(flt + 0x34 + (rf & 0x1f) * 4) & (1u << (bf & 0x1f))) != 0;
+}
+
 float __thiscall AdeptWorldRayCaster::vf01(char* rawBody, int idx) {
     A60C_CdBody* body = (A60C_CdBody*)(rawBody + (signed char)rawBody[5]);
     char* res = m_results + m_stride * idx;
     A60C_Ray* ray = &m_rays[idx];
     bool handled = false;
     int flt = m_filter ? (m_filter - 0x14) : 0;
-    unsigned int rf = ray->filter;
-    unsigned int bf = body->filter;
-    bool collide = false;
-    if ((((rf ^ bf) & 0xffff0000u) != 0) || ((rf & 0xffff0000u) == 0)) {
-        collide = true;
-    } else {
-        unsigned int u7 = (bf >> 10) & 0x1f;
-        unsigned int u8 = (rf >> 10) & 0x1f;
-        if ((((rf >> 5) & 0x1f) != u7) && (((bf >> 5) & 0x1f) != u8) && u7 != 0 && u8 != 0) {
-            collide = true;
-        }
-    }
-    if (collide && (*(unsigned int*)(flt + 0x34 + (rf & 0x1f) * 4) & (1u << (bf & 0x1f)))) {
+    if (checkFilter(flt, ray->filter, body->filter)) {
         if (body->type == 2) {
             A60C_Entity* ent = (A60C_Entity*)((char*)body + body->offset);
             char tmp;
@@ -90,7 +90,7 @@ float __thiscall AdeptWorldRayCaster::vf01(char* rawBody, int idx) {
             }
         }
         if (body->shape && !handled) {
-            float m[16];
+            __declspec(align(16)) float m[16];
             if (body->type == 1 && (char*)body + body->offset != 0) {
                 float t = *(float*)(*(char**)(*(char**)(DAT_012790c4 + 0x154) + 8) + 0x10);
                 ((A60C_Anim*)((char*)body + body->offset))->Thunk_AnimSlerpTransformPose(t, m);

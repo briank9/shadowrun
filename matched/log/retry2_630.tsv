@@ -1,0 +1,1 @@
+0060c850	16.8%	938	4	/O2 /Gy /EHs-c- /GS- /arch:SSE2	Added /GS- + __declspec(align(16)) float m[16], 0x40 ray stride, __stdcall List_ContainsIntValue/Table_FindPairByKey, and inline checkFilter; exact prologue match and lifted 5.8% -> 16.8% (931/938B)

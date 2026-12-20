@@ -1,0 +1,1 @@
+00a7ae00	11.6%	943	4	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-	Switched to Havok flags + /GS- + __declspec(align(16)) hkVec4/hkMat4 locals for capsule-capsule collision; lifted 2.7% -> 11.6%

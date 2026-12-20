@@ -1,6 +1,6 @@
-// STATUS: 2.7% partial
+// STATUS: PARTIAL (11.6%)
 // FUNCTION: 00a7ae00
-// FLAGS: /O2 /Gy /EHs-c-
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
 
@@ -13,7 +13,7 @@ extern char DAT_00f2f250;
 
 struct A7AE_MonEntry { const char* name; unsigned int tsc; unsigned int pad; };
 struct A7AE_Mon { unsigned int pad0; A7AE_MonEntry* cur; unsigned int pad8; A7AE_MonEntry* end; };
-static inline void monPush(const char* name) {
+static __forceinline void monPush(const char* name) {
     A7AE_Mon* m = (A7AE_Mon*)TlsGetValue(DAT_0195b8f8);
     A7AE_MonEntry* e = m->cur;
     if (e < m->end) {
@@ -25,17 +25,25 @@ static inline void monPush(const char* name) {
     }
 }
 
+__declspec(align(16)) struct hkVec4 {
+    float x, y, z, w;
+};
+
+struct hkMat4 {
+    unsigned int m[16];
+};
+
 struct A7AE_Capsule {
     char pad00[0x10];
     float m_radius;
     char pad14[0x0c];
-    float m_verts[2][4];
+    hkVec4 m_verts[2];
 };
 
 struct A7AE_CdBody {
     A7AE_Capsule* m_shape;
     int pad04;
-    float* m_transform;
+    hkMat4* m_transform;
 };
 
 struct A7AE_Collector {
@@ -45,29 +53,29 @@ struct A7AE_Collector {
 
 void __cdecl hk_00a7ae00(A7AE_CdBody* a, A7AE_CdBody* b, int pad, A7AE_Collector* col) {
     monPush("TtCapsCaps");
-    float vA[2][4], vB[2][4];
-    const float* xfA = a->m_transform;
+    __declspec(align(16)) hkVec4 vA[2], vB[2];
+    __declspec(align(16)) hkMat4 xfA = *a->m_transform;
+    const float* fA = (const float*)&xfA;
     for (int i = 1; i >= 0; --i) {
-        const float* s = a->m_shape->m_verts[i];
-        vA[i][0] = xfA[12] + s[2]*xfA[8] + s[0]*xfA[0] + s[1]*xfA[4];
-        vA[i][1] = xfA[13] + s[2]*xfA[9] + s[0]*xfA[1] + s[1]*xfA[5];
-        vA[i][2] = xfA[14] + s[2]*xfA[10] + s[0]*xfA[2] + s[1]*xfA[6];
-        vA[i][3] = 0.0f;
+        const hkVec4& s = a->m_shape->m_verts[i];
+        vA[i].x = fA[12] + s.z*fA[8] + s.x*fA[0] + s.y*fA[4];
+        vA[i].y = fA[13] + s.z*fA[9] + s.x*fA[1] + s.y*fA[5];
+        vA[i].z = fA[14] + s.z*fA[10] + s.x*fA[2] + s.y*fA[6];
+        vA[i].w = 0.0f;
     }
-    const float* xfB = b->m_transform;
+    const float* fB = (const float*)b->m_transform;
     for (int i = 1; i >= 0; --i) {
-        const float* s = b->m_shape->m_verts[i];
-        vB[i][0] = xfB[12] + s[2]*xfB[8] + s[0]*xfB[0] + s[1]*xfB[4];
-        vB[i][1] = xfB[13] + s[2]*xfB[9] + s[0]*xfB[1] + s[1]*xfB[5];
-        vB[i][2] = xfB[14] + s[2]*xfB[10] + s[0]*xfB[2] + s[1]*xfB[6];
-        vB[i][3] = 0.0f;
+        const hkVec4& s = b->m_shape->m_verts[i];
+        vB[i].x = fB[12] + s.z*fB[8] + s.x*fB[0] + s.y*fB[4];
+        vB[i].y = fB[13] + s.z*fB[9] + s.x*fB[1] + s.y*fB[5];
+        vB[i].z = fB[14] + s.z*fB[10] + s.x*fB[2] + s.y*fB[6];
+        vB[i].w = 0.0f;
     }
-    float dA[4], dB[4], res[16];
-    for (int k = 0; k < 4; ++k) {
-        dA[k] = vA[1][k] - vA[0][k];
-        dB[k] = vB[1][k] - vB[0][k];
-    }
-    Math_ClosestPointsSegments(vA[0], dA, vB[0], dB, res);
+    hkVec4 dA, dB;
+    float res[16];
+    dA.x = vA[1].x - vA[0].x; dA.y = vA[1].y - vA[0].y; dA.z = vA[1].z - vA[0].z; dA.w = vA[1].w - vA[0].w;
+    dB.x = vB[1].x - vB[0].x; dB.y = vB[1].y - vB[0].y; dB.z = vB[1].z - vB[0].z; dB.w = vB[1].w - vB[0].w;
+    Math_ClosestPointsSegments(&vA[0].x, &dA.x, &vB[0].x, &dB.x, res);
     float r = b->m_shape->m_radius + a->m_shape->m_radius;
     if (res[8] < r * r) {
         col->vf04(a, b);
