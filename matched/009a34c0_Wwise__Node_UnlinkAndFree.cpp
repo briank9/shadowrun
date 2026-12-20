@@ -1,35 +1,17 @@
-// FLAGS: /O2 /Gy
 // COMPILER: 1310
-// FUNCTION: 009a34c0 ?Remove@List@@QAE?AUIter@@U2@@Z
-namespace AK { namespace MemoryMgr { extern long Free(long poolId, void* p); } }
-
-struct Node {
-    Node* pNext;
-};
-
-struct Iter {
-    void* pTable;
-    int bucket;
-    Node* pItem;
-    Node* pPrev;
-};
-
-struct List {
-    long m_poolId;
-    Node* m_buckets[0x1f];
-    long m_count;
-
-    Iter Remove(Iter it);
-};
-
-Iter List::Remove(Iter it) {
-    Node* pNext = it.pItem->pNext;
-    if (it.pPrev)
-        it.pPrev->pNext = pNext;
-    else
-        m_buckets[it.bucket] = it.pItem->pNext;
-    AK::MemoryMgr::Free(m_poolId, it.pItem);
-    --m_count;
-    it.pItem = pNext;
-    return it;
+// FLAGS: /O2 /Gy
+namespace AK { namespace MemoryMgr { long __cdecl Free(long pool, void* p); } }
+struct Node { Node* pNext; };
+struct Iter { void* pTable; unsigned uiTable; Node* pItem; Node* pPrev; };
+struct List { long m_poolId; Node* m_table[0x1f]; unsigned m_count; Iter Erase(const Iter& it);
+    void RemoveItem(unsigned t, Node* pItem, Node* pPrev) { if (pPrev) pPrev->pNext = pItem->pNext; else m_table[t] = pItem->pNext; AK::MemoryMgr::Free(m_poolId, pItem); --m_count; } };
+// FUNCTION: 009a34c0
+Iter List::Erase(const Iter& it) {
+    Iter r;
+    r.pTable = it.pTable;
+    r.uiTable = it.uiTable;
+    r.pItem = it.pItem->pNext;
+    r.pPrev = it.pPrev;
+    RemoveItem(it.uiTable, it.pItem, it.pPrev);
+    return r;
 }

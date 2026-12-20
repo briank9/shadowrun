@@ -1,14 +1,6 @@
-// STATUS: 24.6%
-// FLAGS: /O1 /Gy /MD
-struct Obj {
-    char pad[0x1d4];
-    unsigned short count;
-};
-void fireWorld(Obj* a, void* c);
-void fireEntity(Obj* a, void* c);
+// FLAGS: /O2 /Gy
+struct Obj { char pad[0x1d4]; unsigned short count; };
+void fireWorld(Obj*, void*);
+void fireEntity(Obj*, void*);
 // FUNCTION: 00aca840
-void dispatch(Obj* a, Obj* b, void* c) {
-    fireWorld(a, c);
-    if (b->count != 0) fireEntity(b, c);
-    if (a->count != 0) fireEntity(a, c);
-}
+void dispatch(Obj* w, Obj* a, Obj* b, void* c) { fireWorld(w, c); if (a->count) fireEntity(a, c); if (b->count) fireEntity(b, c); }
