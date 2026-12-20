@@ -1,0 +1,3 @@
+0097dd70	PARTIAL	31.2	93	0097dd70_FUN_0097dd70.cpp	Improved 29.0%->31.2% with explicit if/else-if/else over const float&
+008b8c10	PARTIAL	28.8	339	008b8c10_sr_srGameTypeSP_vf13.cpp	Baseline unchanged (28.8%)
+007c4c90	MATCH	100.0	94	007c4c90_FUN_007c4c90.cpp	Sister 00965640 Resolve(&g_HandleTable[h & 0xffff], h) template with unsigned __int64 compare (94/94B)

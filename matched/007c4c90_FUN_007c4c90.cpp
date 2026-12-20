@@ -1,23 +1,33 @@
-// STATUS: 28.7% table predicate; struct copy and zero-compare register order differ
-struct Ent { int a; int b; };
-extern Ent g_tbl2[];
-struct Node {
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+struct Obj {
     char pad_0[0x1b8];
     unsigned char flag;
 };
+struct HandleEntry { Obj* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];
+
+__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
+    volatile HandleEntry* q = p;
+    Obj* o = q->obj; unsigned t = q->tag;
+    unsigned hh = h;
+    volatile HandleEntry e;
+    e.obj = o; e.tag = t;
+    unsigned __int64 a = e.tag;
+    unsigned __int64 b = hh;
+    if (a == b) return e.obj;
+    return 0;
+}
+
 struct Ctx {
     char pad_0[0x2e0];
-    int key;
+    unsigned h;
     int Pred();
 };
 
 // FUNCTION: 007c4c90
 int Ctx::Pred() {
-    volatile Ent e = g_tbl2[key & 0xffff];
-    int a = 0;
-    int b = 0;
-    Node* n = (Node*)e.b;
-    if (e.b == key && a == b && n && n->flag != a)
-        return 1;
+    Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
+    if (o && o->flag != 0) return 1;
     return 0;
 }
