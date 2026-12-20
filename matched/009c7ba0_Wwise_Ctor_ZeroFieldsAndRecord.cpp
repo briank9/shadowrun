@@ -1,30 +1,8 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-struct RecordB {
-    RecordB(); // 0x009cf4d0
-    char pad[0x34];
-};
-struct Base_9c7ba0 {
-    int f4;
-    int f8;
-    Base_9c7ba0() : f4(0), f8(0) {}
-};
-struct WwiseObj_9c7ba0 : Base_9c7ba0 {
-    virtual void dtor(int);
-    int fc;          // +0xc
-    RecordB rec;     // +0x10 .. +0x44
-    int f44;         // +0x44
-    int f48;         // +0x48
-    int pad_4c[10];  // +0x4c .. +0x74
-    int f74;         // +0x74
-    WwiseObj_9c7ba0();
-};
+struct Su { Su(); int x[5]; };
+struct __declspec(novtable) B { virtual void v(); int a, b; B() : a(0), b(0) {} };
+struct M { int c; Su s; M() : c(0) {} };
+struct O : B { M m; int f24; int p[7]; int f44, f48; int q[10]; int f74; O(); virtual void v(); };
 // FUNCTION: 009c7ba0
-WwiseObj_9c7ba0::WwiseObj_9c7ba0()
-    : fc(0)
-{
-    f44 = 0;
-    f48 = 0;
-    f74 = 0;
-    *(int*)((char*)this + 0x24) = 0;
-}
+O::O() { f44 = 0; f48 = 0; f74 = 0; f24 = 0; }

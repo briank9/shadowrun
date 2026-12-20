@@ -1,27 +1,5 @@
-// STATUS: 70.0% (50/50 bytes) agent=g7 - exact size; add ecx,0x34 hoisted before jle
-// FUNCTION: 0x00a94e40
 // FLAGS: /O2 /Gy
-struct Entry_a94e40 {
-    unsigned char a;
-    unsigned char b;
-    short id;
-    int rest;
-};
-struct hkPredGskfAgent {
-    char pad[0x32];
-    unsigned char m_count;
-    char pad2;
-    Entry_a94e40 m_entries[1];
-    void vf0C(short id);
-};
-void hkPredGskfAgent::vf0C(short id) {
-    int n = m_count;
-    Entry_a94e40* p = m_entries;
-    for (int i = 0; i < n; i++, p++) {
-        if (p->id == id) {
-            p->a = 0;
-            p->b = 0;
-            return;
-        }
-    }
-}
+struct E { unsigned char a, b; short id; int c; };
+struct O { char p[0x32]; unsigned char n; char q; E m[1]; void F(short id); };
+// FUNCTION: 00a94e40
+void O::F(short id) { for (int i = 0; i < n; i++) { E& e = m[i]; if (e.id == id) { e.a = 0; e.b = 0; return; } } }

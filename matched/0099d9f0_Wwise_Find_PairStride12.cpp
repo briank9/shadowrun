@@ -1,27 +1,9 @@
-// STATUS: 74.5%
-// FUNCTION: 0x0099d9f0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-
-struct Entry {
-    int k1;
-    int k2;
-    int val;
-};
-
-struct PairArray {
-    int pad0;
-    Entry* begin;
-    Entry* end;
-
-    int* Find(int k1, int k2);
-};
-
-int* PairArray::Find(int k1, int k2) {
-    Entry* p = begin;
-    while (p != end) {
-        if (p->k1 == k1 && p->k2 == k2) break;
-        ++p;
-    }
-    return (p != end) ? &p->val : 0;
-}
+struct K { int a, b; bool operator==(const K& o) const { return a == o.a && b == o.b; } };
+struct E { K k; int v; };
+struct It { E* p; It& operator++() { ++p; return *this; } E& operator*() const { return *p; } bool operator!=(const It& o) const { return p != o.p; } };
+struct O { int r; E* b; E* e; It Begin() const { It r; r.p = b; return r; } It End() const { It r; r.p = e; return r; }
+ It Find(K k) const { It it = Begin(); It en = End(); for (; it != en; ++it) if ((*it).k == k) break; return it; } int* F(K k); };
+// FUNCTION: 0099d9f0
+int* O::F(K k) { It it = Find(k); return (it != End()) ? &(*it).v : 0; }
