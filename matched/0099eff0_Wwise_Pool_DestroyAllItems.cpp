@@ -1,49 +1,42 @@
+// FLAGS: /O2 /Gy /G6
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FUNCTION: 0x0099eff0
+// STATUS: PARTIAL 87.5%
+extern int g_pool2;
+extern "C" int __cdecl AkFree(int poolId, void* p);
+extern "C" int __cdecl DestroyPool(int poolId);
 
-namespace AK {
-namespace MemoryMgr {
-    int Free(long poolId, void* p);
-    int DestroyPool(long poolId);
-}
-}
-
-extern long g_defaultPoolId;
-
-struct PoolItem {
-    void Term();
-    virtual void ScalarDtor(int flags);
+struct Item99e {
+    virtual ~Item99e();
+    void Cleanup();
 };
 
-struct ItemPool {
-    unsigned long pad0;
-    unsigned long m_uReserved;
-    PoolItem** m_pItems;
-    PoolItem** m_pEnd;
-    unsigned long pad10;
-    long m_poolId;
-
+struct Pool99e {
+    int m_00;
+    int m_04;
+    Item99e** m_begin;
+    Item99e** m_end;
+    int m_10;
+    int m_poolId;
     void DestroyAll();
 };
 
-// FUNCTION: 0099eff0
-void ItemPool::DestroyAll() {
-    if (m_poolId != -1) {
-        for (PoolItem** it = m_pItems; it != m_pEnd; ++it) {
-            PoolItem* p = *it;
-            p->Term();
-            if (p) {
-                p->ScalarDtor(1);
-            }
-            AK::MemoryMgr::Free(m_poolId, p);
-        }
-        if (m_pItems) {
-            m_pEnd = m_pItems;
-            AK::MemoryMgr::Free(g_defaultPoolId, m_pItems);
-            m_pItems = 0;
-            m_pEnd = 0;
-            m_uReserved = 0;
-        }
-        AK::MemoryMgr::DestroyPool(m_poolId);
+void Pool99e::DestroyAll() {
+    if (m_poolId == -1) return;
+    Item99e** it = m_begin;
+    for (; it != m_end; ++it) {
+        (*it)->Cleanup();
+        Item99e* p = *it;
+        if (p)
+            delete p;
+        AkFree(m_poolId, p);
     }
+    if (m_begin) {
+        m_end = m_begin;
+        AkFree(g_pool2, m_begin);
+        m_begin = 0;
+        m_end = 0;
+        m_04 = 0;
+    }
+    DestroyPool(m_poolId);
 }
