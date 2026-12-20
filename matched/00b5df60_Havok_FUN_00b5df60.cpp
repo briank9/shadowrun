@@ -1,38 +1,41 @@
-// FUNCTION: 0x00b5df60
-// NAME: Havok_FUN_00b5df60
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHs-c-
-typedef unsigned long DWORD;
-typedef void* LPVOID;
-extern DWORD g_tlsSlot;
-extern "C" __declspec(dllimport) LPVOID __stdcall TlsGetValue(DWORD slot);
-
+// STATUS: 98.8% (from twin 00b5e030)
+// FLAGS: /O2 /Gy
+extern void* g_arg_195b754;
+typedef void* (__stdcall *FnT)(void*);
+extern FnT g_fp_198b184;
+struct Table {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(int x);
+    char pad_4[0x20 - 4];
+    int f20;
+    int f24;
+    int f28;
+};
+struct Heap {
+    void Free(void* p, unsigned int size, int tag);
+};
 struct Pool {
-    void** vtbl;
-    char pad[0x1c];
-    int m20;
-    int m24;
-    int m28;
-    void vf18(int x) { ((void (__thiscall*)(Pool*, int))vtbl[0x18 / 4])(this, x); }
-    void freeBlock(void* p, int size, int id);
+    void* ptr;
+    int pad4;
+    unsigned int f8;
+    int fc;
+    void Do();
 };
-struct Buffer {
-    void* m_data;
-    int m_size;
-    int m_cap;
-    int m_tag;
-    void flush();
-};
-void Buffer::flush() {
-    Pool* p = (Pool*)TlsGetValue(g_tlsSlot);
-    int tag = m_tag;
-    p->m20 = tag;
-    if (tag == p->m28) {
-        p->vf18(tag);
+// FUNCTION: 00b5df60
+void Pool::Do() {
+    int esi = fc;
+    FnT fn = g_fp_198b184;
+    Table* t = (Table*)fn(g_arg_195b754);
+    if (esi == t->f28) {
+        t->f20 = esi;
+        t->v6(esi);
+    } else {
+        t->f20 = esi;
     }
-    if (m_cap >= 0) {
-        int n = m_cap & 0x3fffffff;
-        Pool* p2 = (Pool*)TlsGetValue(g_tlsSlot);
-        p2->freeBlock(m_data, n << 6, 0x15);
+    unsigned int const& cap = f8;
+    if ((cap & 0x80000000u) == 0) {
+        unsigned int n = cap & 0x3fffffffu;
+        Heap* h = (Heap*)fn(g_arg_195b754);
+        h->Free(ptr, n * 16, 0x15);
     }
 }

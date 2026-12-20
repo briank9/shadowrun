@@ -1,45 +1,41 @@
-// STATUS: 69.5% missing and esi, 0x3fffffff before shl
+// STATUS: MATCH (from twin 00b5e030)
 // FLAGS: /O2 /Gy
-
-typedef unsigned int DWORD;
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);
-extern DWORD g_tlsIndex;
-
-struct hkMemory {
-    virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void deallocateStack(void* p);
-    void deallocateChunk(void* p, int nbytes, int tag);
-    char m_pad04[0x1c];
-    void* m_cur;
-    char m_pad24[4];
-    void* m_last;
+extern void* g_arg_195b754;
+typedef void* (__stdcall *FnT)(void*);
+extern FnT g_fp_198b184;
+struct Table {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(int x);
+    char pad_4[0x20 - 4];
+    int f20;
+    int f24;
+    int f28;
 };
-
-struct hkLocalArr_00ae8600 {
-    void* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void* m_initialBuf;
-
-    ~hkLocalArr_00ae8600();
+struct Heap {
+    void Free(void* p, unsigned int size, int tag);
 };
-
+struct Pool {
+    void* ptr;
+    int pad4;
+    unsigned int f8;
+    int fc;
+    void Do();
+};
 // FUNCTION: 00ae8600
-hkLocalArr_00ae8600::~hkLocalArr_00ae8600() {
-    void* p = m_initialBuf;
-    hkMemory* mem = (hkMemory*)TlsGetValue(g_tlsIndex);
-    mem->m_cur = p;
-    if (p == mem->m_last) {
-        mem->deallocateStack(p);
+void Pool::Do() {
+    int esi = fc;
+    FnT fn = g_fp_198b184;
+    Table* t = (Table*)fn(g_arg_195b754);
+    if (esi == t->f28) {
+        t->f20 = esi;
+        t->v6(esi);
+    } else {
+        t->f20 = esi;
     }
-    int cap = m_capacityAndFlags;
-    if ((cap & 0x80000000) == 0) {
-        hkMemory* mem2 = (hkMemory*)TlsGetValue(g_tlsIndex);
-        mem2->deallocateChunk(m_data, (cap & 0x3fffffff) << 4, 0x15);
+    unsigned int const& cap = f8;
+    if ((cap & 0x80000000u) == 0) {
+        unsigned int n = cap & 0x3fffffffu;
+        Heap* h = (Heap*)fn(g_arg_195b754);
+        h->Free(ptr, n * 16, 0x15);
     }
 }

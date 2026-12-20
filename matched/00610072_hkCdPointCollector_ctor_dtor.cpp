@@ -1,24 +1,24 @@
-// STATUS: 25.3% (from twin 00a92cd0)
-struct MemMgr {
-    void deallocateChunk(void* p, int size, int cls);
+// STATUS: 26.7% (from twin 00aa00e0)
+// FLAGS: /O2 /Gy
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+extern unsigned long g_small3_tls_index;
+struct Pool {
+  void FreeBlock(void* p, unsigned size, int tag);
 };
-extern unsigned long g_tlsSlot;
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern char g_vt_f2011c[];
-struct Obj {
-    void* vt;
-    char pad[0x8];
-    void* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void dtor();
+struct TlsSlot {
+  char pad_0[0xc];
+  void* ptr;
+  char pad_1[4];
+  int count;
+  void GetCurrentSlot();
+  void ResetBuffer();
 };
 // FUNCTION: 00610072
-void Obj::dtor() {
-    if ((m_capacityAndFlags & 0x80000000) == 0) {
-        int cap = m_capacityAndFlags & 0x3fffffff;
-        MemMgr* mgr = (MemMgr*)TlsGetValue(g_tlsSlot);
-        mgr->deallocateChunk(m_data, cap * 8, 0x15);
-    }
-    vt = g_vt_f2011c;
+void TlsSlot::ResetBuffer() {
+  if ((count & 0x80000000) == 0) {
+    int cap = count & 0x3fffffff;
+    Pool* pool = (Pool*)TlsGetValue(g_small3_tls_index);
+    pool->FreeBlock(ptr, cap * sizeof(double), 0x15);
+  }
+  GetCurrentSlot();
 }

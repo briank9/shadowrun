@@ -1,45 +1,37 @@
 // FUNCTION: 00a68920
-// STATUS: 45.8% (from twin 00a68920)
-// FLAGS: /O2 /Gy
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long g_tlsThreadMemory; // 0x195b754
-
-struct hkMemory {
-    void deallocateChunk(void* p, int size, int memType);
+// STATUS: 50.5% (from twin 00a68920)
+struct Pool {
+    void FreeBlock(void* p, int size, int tag);
 };
-
-static __forceinline hkMemory& getMem() {
-    return *(hkMemory*)TlsGetValue(g_tlsThreadMemory);
-}
-
-template <typename T>
+extern unsigned int g_tls;
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
+extern void* g_baseVtbl;
 struct hkArray {
-    T* m_data;
+    void* m_data;
     int m_size;
-    int m_capacityAndFlags;
-
-    __forceinline void clearAndDeallocate() {
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            int n = m_capacityAndFlags & 0x3fffffff;
-            getMem().deallocateChunk(m_data, n * (int)sizeof(T), 0x15);
+    unsigned int m_capAndFlags;
+    ~hkArray() {
+        if ((m_capAndFlags & 0x80000000u) == 0) {
+            int cap = m_capAndFlags & 0x3fffffff;
+            Pool* pool = (Pool*)TlsGetValue(g_tls);
+            pool->FreeBlock(m_data, cap * 0x20, 0x15);
         }
     }
 };
-
-struct E40 { char pad[0x40]; };
-struct E70 { char pad[0x70]; };
-
-struct Foo {
-    char pad[56];
-    hkArray<E40> a;
-    hkArray<E70> b;
-    hkArray<short> c;
-    ~Foo();
+struct hkTraceStream {
+    void* m_vtbl;
+    unsigned short m_memSizeAndFlags;
+    short m_referenceCount;
+    int pad8[18];
+    hkArray m_arr;
+    void* scalar_dtor(unsigned char flags);
 };
-
-Foo::~Foo() {
-    c.clearAndDeallocate();
-    b.clearAndDeallocate();
-    a.clearAndDeallocate();
+void* hkTraceStream::scalar_dtor(unsigned char flags) {
+    m_arr.~hkArray();
+    m_vtbl = &g_baseVtbl;
+    if (flags & 1) {
+        Pool* pool = (Pool*)TlsGetValue(g_tls);
+        pool->FreeBlock(this, m_memSizeAndFlags, 0x16);
+    }
+    return this;
 }

@@ -1,14 +1,17 @@
-// STATUS: 25.7% (from twin 008c5330)
+// STATUS: 33.3% (from twin 008c5350)
+int Wrap_VCall74NullGuard();
+namespace Anim {
 struct AnimStateEngine {
-    void* Wrap74NullGuard();
-    void vf1C(int a, void* b);
+    void Obj_GetActiveIndex();
+    void vf1A(int a);
+    void FUN_005fbfa0(int a);
 };
-
-struct Anim : AnimStateEngine {
-    void ForwardStateEngine(int a);
-};
-
+}
 // FUNCTION: 005fbfa0
-void Anim::ForwardStateEngine(int a) {
-    this->vf1C(a, this->Wrap74NullGuard());
+void Anim::AnimStateEngine::FUN_005fbfa0(int a) {
+    int r = Wrap_VCall74NullGuard();
+    if (r == -1) {
+        Obj_GetActiveIndex();
+    }
+    vf1A(a);
 }

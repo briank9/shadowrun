@@ -1,23 +1,19 @@
-// STATUS: 45.5% (store order)
-// FUNCTION: 00ab75f0
-extern void* hkPointToPathConstraintData_vftable;
-struct Sub {
-    int pad0;
-    int pad4;
-    int m_08;
-    void init(int x);
+// STATUS: 66.7% (from twin 00b50800)
+// hkClassNameRegistry::ctor_dtor: constructor: hkReferencedObject base (refcount 1), vptr, string map member at +8.
+struct hkStringMap { hkStringMap() throw(); int a, b, c; };
+class hkReferencedObject {
+public:
+  hkReferencedObject() : m_referenceCount(1) {}
+  virtual ~hkReferencedObject();
+  unsigned short m_memSizeAndFlags;
+  short m_referenceCount;
 };
-struct hkPointToPathConstraintData {
-    void* vptr;
-    short m_04;
-    short m_06;
-    int m_08;
-    Sub m_0c;
-    hkPointToPathConstraintData* ctor(int);
+class hkClassNameRegistry : public hkReferencedObject {
+public:
+  hkClassNameRegistry();
+  virtual ~hkClassNameRegistry();
+  char npad3[4]; hkStringMap m_map;                                   // +0x08
 };
-hkPointToPathConstraintData* hkPointToPathConstraintData::ctor(int) {
-    m_06 = 1;
-    vptr = &hkPointToPathConstraintData_vftable;
-    m_0c.init(m_0c.m_08);
-    return this;
-}
+
+// FUNCTION: 00ab75f0 ??0hkClassNameRegistry@@QAE@XZ
+hkClassNameRegistry::hkClassNameRegistry() {}

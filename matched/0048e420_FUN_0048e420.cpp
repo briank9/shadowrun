@@ -1,7 +1,9 @@
-// STATUS: 13.5% (from twin 008091d0)
+// STATUS: 17.2% (from twin 007fc2e0)
+struct M34 { float m[12]; };
+struct MDst { void Copy(const M34* s); };
 struct Obj {
-  char pad_0[0x1cc];
-  bool f;
+  char pad_0[0x90];
+  M34 m;
 };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -17,21 +19,15 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   return 0;
 }
 
-namespace sr {
-struct Bot_TreeBase {
-  char pad_0[0x20];
-  unsigned h;
-  void vf37();
-};
-struct Bot_Tree : Bot_TreeBase {
-  void vf37();
+struct Self {
+  char pad_0[0x60];
+  unsigned h;   // +0x60
+  void FUN_0048e420();
 };
 
 // FUNCTION: 0048e420
-void Bot_Tree::vf37()
+void Self::FUN_0048e420()
 {
   Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
-  o->f = true;
-  Bot_TreeBase::vf37();
-}
+  (*(MDst*)((char*)this + 0x240)).Copy(&o->m);
 }

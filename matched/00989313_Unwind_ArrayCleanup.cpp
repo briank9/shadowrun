@@ -1,7 +1,13 @@
-// FLAGS: /O1 /Oy- /Gy
-// STATUS: 43.3% (from twin 00989313)
+// STATUS: 60.7% (from twin 00b800f2)
+// FLAGS: /O1 /Gy
+// Thunk: forwards its five stack arguments and this to a stdcall target.
+int __stdcall Anim_InitCurveKeysImpl(void* self, int a1, int a2, int a3, int a4, int a5);
+
+struct Anim {
+  int ForwardAnimInitCurveKeys(int a1, int a2, int a3, int a4, int a5);
+};
+
 // FUNCTION: 00989313
-int __stdcall Create_Callee6(int a, int b, int c, int d, int e, int f);
-int __stdcall Unwind_ArrayCleanup(int a, int b, int c, int d, int e) {
-    return Create_Callee6(a, b, c, d, e, a);
+int Anim::ForwardAnimInitCurveKeys(int a1, int a2, int a3, int a4, int a5) {
+  return Anim_InitCurveKeysImpl(this, a1, a2, a3, a4, a5);
 }

@@ -1,14 +1,13 @@
-// STATUS: 38.6% (from twin 00acc330)
+// STATUS: 44.3% (from twin 00acc870)
 struct Listener {
     virtual void vf00();
     virtual void Notify(void*);
 };
 struct List {
     Listener** data;
-    unsigned short count;
+    int count;
 };
-struct Owner { char pad[0x1d0]; List listeners; };
-struct Event { int pad[2]; Owner* owner; };
+struct Owner { char pad[0x178]; List listeners; };
 
 static __declspec(noinline) void Compact(List* list)
 {
@@ -21,10 +20,10 @@ static __declspec(noinline) void Compact(List* list)
 }
 
 // FUNCTION: 00accbf0
-void hk_00accbf0(Owner* owner, Event* arg)
+void hk_00accbf0(Owner* owner, int* arg)
 {
     List* list = &owner->listeners;
-    arg->owner = owner;
+    arg[2] = 0;
     for (int i = list->count - 1; i >= 0; --i) {
         Listener** p = &list->data[i];
         if (*p)

@@ -1,8 +1,6 @@
-// STATUS: 15.6% (from twin 00b883e5)
+// STATUS: 46.4% (from twin 00c18050)
 // FLAGS: /O2 /Gy /EHsc
+// Register-ABI: output pointer arrives in eax; static helper + in-file caller give the convention.
 // FUNCTION: 00c18060
-struct F4 { float x, y, z, w; F4& Set(float a, float b, float c, float d); };
-F4& F4::Set(float a, float b, float c, float d) {
-    x = a; y = b; z = c; w = d;
-    return *this;
-}
+static void Fn(float a, float b, float* o) { o[0] = a; o[1] = b; }
+void Caller_00c18060(float a, float b, float* o) { Fn(a, b, o); }
