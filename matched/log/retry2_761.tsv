@@ -1,0 +1,1 @@
+007048e0	98.7	918	4	/O2 /Gy /EHsc /arch:SSE2	kept main; 4 tries lower (98.0/96.7/58.4/95.4); stream offset store vs 6*n indexCount schedule
