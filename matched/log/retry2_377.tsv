@@ -1,0 +1,1 @@
+005ad8e0	Array_CopyTwelveByteItems	53	PARTIAL	35.8%	005ad8e0_Array_CopyTwelveByteItems.cpp	32.7%->35.8%: double first field under /arch:SSE2; original emits movq xmm0 vs fld/fstp

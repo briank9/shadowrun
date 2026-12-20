@@ -1,0 +1,4 @@
+00416d30	CSettings_Control_Xbox_Thumbsticks::ctor_dtor	51	MATCH	100.0%	00416d30_CSettings_Control_Xbox_Thumbsticks_ctor_dtor.cpp	33.3%->100.0%: explicit vftable store + __stdcall Mem_FreeOrRelease
+00859e40	Vec_MoveRecordsBackward	51	PARTIAL	84.3%	00859e40_Vec_MoveRecordsBackward.cpp	15.7%->84.3%: explicit diff = (char*)last - (char*)dst matches 51/51B
+00859f00	Array_CopyBackward0xC	51	PARTIAL	84.3%	00859f00_Array_CopyBackward0xC.cpp	15.7%->84.3%: explicit diff = (char*)last - (char*)dst matches 51/51B
+00aa0be0	Config_SetUserData	58	PARTIAL	22.6%	00aa0be0_Config_SetUserData.cpp	4 versions tested; identical body from sub esp,0xc to ret, only LTCG eax first arg differs (62B vs 58B)

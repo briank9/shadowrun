@@ -1,4 +1,4 @@
-// STATUS: 3.9%
+// STATUS: MATCH
 // FUNCTION: 0x004124d0
 struct __declspec(dllimport) MyStr {
     char pad[0x1c];
@@ -9,16 +9,18 @@ struct __declspec(dllimport) MyExc {
     char pad[8];
 };
 extern "C" void* g_heap_4124d0;
-extern "C" void __cdecl Mem_FreeOrRelease(void* p, void* heap);
+extern "C" void __stdcall Mem_FreeOrRelease(void* p, void* heap);
+extern void* vft_logic_error;
 struct MyLogicError : public MyExc {
     MyStr m_str;
-    virtual ~MyLogicError() {
-    }
-    void operator delete(void* p) {
-        Mem_FreeOrRelease(p, g_heap_4124d0);
-    }
+    void* __thiscall scalar_dtor(unsigned int flags);
 };
-MyLogicError* force_emit_4124d0(MyLogicError* p) {
-    delete p;
-    return p;
+void* __thiscall MyLogicError::scalar_dtor(unsigned int flags) {
+    *(void***)this = &vft_logic_error;
+    m_str.~MyStr();
+    this->MyExc::~MyExc();
+    if (flags & 1) {
+        Mem_FreeOrRelease(this, g_heap_4124d0);
+    }
+    return this;
 }

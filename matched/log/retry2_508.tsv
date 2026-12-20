@@ -1,0 +1,4 @@
+00aa2b10	Havok_FUN_00aa2b10	34	PARTIAL	64.7%	00aa2b10_Havok_FUN_00aa2b10.cpp	strchr loop matches 34/34B except LTCG eax first arg
+006100c0	Havok_FUN_006100c0	40	PARTIAL	59.5%	006100c0_Havok_FUN_006100c0.cpp	26.2%->59.5%: /arch:SSE2 + vftable store at end of ctor; only xor ecx,ecx vs mov 0 differs
+00412490	std::length_error::vf00	51	MATCH	100.0%	00412490_std_length_error_vf00.cpp	3.9%->100.0%: explicit scalar_dtor with __stdcall Mem_FreeOrRelease + MyStr/MyExc dtors
+004124d0	std::out_of_range::vf00	51	MATCH	100.0%	004124d0_std_out_of_range_vf00.cpp	3.9%->100.0%: identical scalar_dtor with __stdcall Mem_FreeOrRelease + MyStr/MyExc dtors
