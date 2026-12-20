@@ -1,23 +1,4 @@
-// STATUS: 44.8% (from twin 0065d4c0)
-struct BitStreamW {
-    char pad_0[8];
-    unsigned int* buf;
-    char pad_1[8];
-    unsigned int cursor;
-    unsigned int end;
-    char pad_2[0x15];
-    unsigned char flag;
-    void Bitset_AppendBit(unsigned char* param_1);
-};
-
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+struct B { char pad0[8]; unsigned char* buf; char pad1[8]; unsigned cursor; unsigned end; char pad2[0x15]; bool flag; void F(const bool& p); };
 // FUNCTION: 0065cc60
-void BitStreamW::Bitset_AppendBit(unsigned char* param_1)
-{
-    unsigned int cur = cursor;
-    flag |= (unsigned char)((end - cur) < 1);
-    if (flag == 0) {
-        unsigned int* w = (unsigned int*)((cur >> 3) + (unsigned int)buf);
-        *w |= (unsigned int)*param_1 << (cur & 7);
-        cursor = cursor + 8;
-    }
-}
+void B::F(const bool& p) { unsigned c = cursor; flag |= (end - c) < 1; if (!flag) { unsigned i = c >> 3; if (p) buf[i] |= 1 << (c & 7); cursor += 1; } }
