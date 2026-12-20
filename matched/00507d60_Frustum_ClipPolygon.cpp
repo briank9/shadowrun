@@ -1,10 +1,10 @@
-// STATUS: 21.6% triangle indexing, stack spills and SSE scheduling differ
+// STATUS: 35.3% (1465/1495B) i<count loop + b*t+a*s order, no operator=
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern const float g_one; // 0xf1b190
 struct Vec3 {
     float x, y, z;
     Vec3() {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
-    Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
 };
 struct Positions {
     int alloc;
@@ -22,12 +22,12 @@ struct Plane {
     __forceinline Vec3 Intersect(const Vec3& b, const Vec3& a) const {
         float dist = Distance(a);
         float t = dist / ((a.x - b.x) * normal.x + (a.y - b.y) * normal.y +
-                                 (a.z - b.z) * normal.z);
+                          (a.z - b.z) * normal.z);
         float s = g_one - t;
         Vec3 p;
-        p.x = a.x * s + b.x * t;
-        p.y = a.y * s + b.y * t;
-        p.z = a.z * s + b.z * t;
+        p.x = b.x * t + a.x * s;
+        p.y = b.y * t + a.y * s;
+        p.z = b.z * t + a.z * s;
         return p;
     }
 };
@@ -38,32 +38,33 @@ int __stdcall Frustum_ClipPolygon(const Plane& plane, int count, Positions& inpu
     output.resize(0, Vec3());
     int n = 0;
     int prevStart = -3;
-    for (int i = 0; count > 0; --count, i += 3) {
+    for (int i = 0; i < count; ++i) {
+        int base = i * 3;
         bool outside[3];
         int clipped = 0;
         for (int j = 0; j < 3; ++j) {
-            outside[j] = plane.Distance(input[i + j]) < 0.0f;
+            outside[j] = plane.Distance(input[base + j]) < 0.0f;
             if (outside[j]) ++clipped;
         }
         if (clipped == 3) continue;
         if (!clipped) {
             for (int j = 0; j < 3; ++j)
-                output.push_back(input[i + j]);
+                output.push_back(input[base + j]);
         } else {
             int added = 0;
             for (int j = 0; j < 3; ++j) {
                 int prev = j ? j - 1 : 2;
                 if (outside[j]) {
                     if (!outside[prev]) {
-                        output.push_back(plane.Intersect(input[i + j], input[i + prev]));
+                        output.push_back(plane.Intersect(input[base + j], input[base + prev]));
                         ++added;
                     }
                 } else {
                     if (outside[prev]) {
-                        output.push_back(plane.Intersect(input[i + prev], input[i + j]));
+                        output.push_back(plane.Intersect(input[base + prev], input[base + j]));
                         ++added;
                     }
-                    output.push_back(input[i + j]);
+                    output.push_back(input[base + j]);
                     ++added;
                 }
             }
