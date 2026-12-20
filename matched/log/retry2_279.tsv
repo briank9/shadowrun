@@ -1,0 +1,2 @@
+009e0990	Wwise_FUN_009e0990	67.4	partial	kept on main; if (p) {...} returns 0 at tail (129/132B, 51.5% on sp1/RTM/1310 due to offset shift; only lea ecx,[eax+0x4c] vs lea ecx,[eax+0x34]; add ecx,0x18 differs)
+00a1284f	_StringCopyWorkerA@12	67.2	partial	kept on main; RTM, /GS-, no-early-ret, volatile_hr, neg_check all 67.2% (1-byte diff cmp [ebp+0xc],eax vs 0); 1310 0.0%
