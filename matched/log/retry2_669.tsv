@@ -1,0 +1,1 @@
+00628ca0	100.0	452	26	/O2 /Gy /EHsc /arch:SSE2	improved from 0.0%: separate reference forms per branch keep normalized Z live and match SSE2 cross-product operand order. 9 checks, 17 batch compiles (2 failed, 3465 variants scored).
