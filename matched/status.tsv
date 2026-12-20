@@ -50080,12 +50080,12 @@ matched/009d17c0_Wwise_FUN_009d17c0.cpp	b113cf65afa5	009d17c0	Wwise_FUN_009d17c0
 matched/009d17f0_Wwise_Obj_DestroyRecordArray.cpp	ef5e0c78b1b8	009d17f0	Wwise::Obj_DestroyRecordArray	100.0	119
 matched/009d1870_Mesh_ComputeBoundsAndSums.cpp	8d1e30201465	009d1870	Wwise::Mesh_ComputeBoundsAndSums	100.0	400
 matched/009d1a00_Wwise_Obj_ClampFieldsIfFlag.cpp	eb027184b5d3	009d1a00	Wwise::Obj_ClampFieldsIfFlag	100.0	86
-matched/009d1a60_Wwise_Audio_InitFormatDescriptor.cpp	b214cd346929	009d1a60	Wwise::Audio_InitFormatDescriptor	18.4	154
+matched/009d1a60_Wwise_Audio_InitFormatDescriptor.cpp	d0ce75283313	009d1a60	Wwise::Audio_InitFormatDescriptor	100.0	154
 matched/009d1b00_Wwise_Obj_InitDefaultRange.cpp	b65a61aac036	009d1b00	Wwise::Obj_InitDefaultRange	100.0	73
 matched/009d1b50_Wwise_FUN_009d1b50.cpp	401f667c326d	009d1b50	Wwise_FUN_009d1b50	100.0	6
 matched/009d1b60_Wwise_FUN_009d1b60.cpp	e51a3a99a8cb	009d1b60	Wwise_FUN_009d1b60	100.0	7
 matched/009d1b70_Class_ReleaseTwoObjects.cpp	3eb4519f9040	009d1b70	Wwise::Class_ReleaseTwoObjects	100.0	59
-matched/009d1bb0_Audio_CreateDirectSoundBuffer.cpp	7559d9fee851	009d1bb0	Wwise::Audio_CreateDirectSoundBuffer	8.6	451
+matched/009d1bb0_Audio_CreateDirectSoundBuffer.cpp	ec32ddf48697	009d1bb0	Wwise::Audio_CreateDirectSoundBuffer	100.0	451
 matched/009d1d80_Wwise_FUN_009d1d80.cpp	386fe818517c	009d1d80	Wwise_FUN_009d1d80	100.0	4
 matched/009d1d90_Wwise_FUN_009d1d90.cpp	93b3b8bed5c8	009d1d90	Wwise_FUN_009d1d90	100.0	5
 matched/009d1da0_Wwise_FUN_009d1da0.cpp	64e1ce7c5dd6	009d1da0	Wwise_FUN_009d1da0	100.0	16

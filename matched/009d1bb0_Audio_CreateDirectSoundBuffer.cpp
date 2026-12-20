@@ -1,139 +1,61 @@
-// STATUS: 8.6%
 // COMPILER: 1310
-// FUNCTION: 009d1bb0
-
-typedef unsigned long DWORD;
-typedef unsigned short WORD;
-typedef long HRESULT;
-
-extern "C" void* __cdecl memset(void* dst, int val, unsigned int count);
-
-struct WAVEFORMATEX_9d1 {
-    WORD wFormatTag;
-    WORD nChannels;
-    DWORD nSamplesPerSec;
-    DWORD nAvgBytesPerSec;
-    WORD nBlockAlign;
-    WORD wBitsPerSample;
-    WORD cbSize;
-    WORD pad;
-    DWORD ext[5];
-};
-
-struct DSBUFFERDESC_9d1 {
-    DWORD dwSize;
-    DWORD dwFlags;
-    DWORD dwBufferBytes;
-    DWORD dwReserved;
-    WAVEFORMATEX_9d1* lpwfxFormat;
-    int guid[4];
-};
-
-struct IDSBuf9d1 {
-    virtual HRESULT QueryInterface(const void* iid, void** out) = 0;
-    virtual DWORD AddRef() = 0;
-    virtual DWORD Release() = 0;
-    virtual HRESULT vf0c(const DSBUFFERDESC_9d1* desc, IDSBuf9d1** out, void* unk) = 0;
-    virtual HRESULT vf10() = 0;
-    virtual HRESULT vf14() = 0;
-    virtual HRESULT vf18() = 0;
-    virtual HRESULT vf1c() = 0;
-    virtual HRESULT vf20() = 0;
-    virtual HRESULT vf24() = 0;
-    virtual HRESULT vf28() = 0;
-    virtual HRESULT Lock(DWORD off, DWORD bytes, void** p1, DWORD* s1, void** p2, DWORD* s2, DWORD flags) = 0;
-    virtual HRESULT vf30() = 0;
-    virtual HRESULT vf34() = 0;
-    virtual HRESULT vf38() = 0;
-    virtual HRESULT SetCurrentPosition(DWORD pos) = 0;
-    virtual HRESULT vf40() = 0;
-    virtual HRESULT SetFrequency(DWORD freq) = 0;
-    virtual HRESULT vf48() = 0;
-    virtual HRESULT Unlock(void* p1, DWORD s1, void* p2, DWORD s2) = 0;
-};
-
-extern unsigned char g_flag_195afda;
-extern IDSBuf9d1* g_ds_195b434;
-extern const char g_iid_fef58c[];
-
-void __cdecl InitWfx_9d1a60(WAVEFORMATEX_9d1* wfx, int ch);
-
-struct DSWrapper9d1 {
-    char pad0[0x18];
-    int m_18;         // +0x18
-    int pad1c;
-    IDSBuf9d1* m_20;  // +0x20
-    DWORD m_24;       // +0x24
-    void* m_28;       // +0x28
-    void* m_2c;       // +0x2c
-    int pad30;
-    DWORD m_34;       // +0x34
-    int pad38[3];
-    WORD m_44;        // +0x44
-
-    int Audio_CreateDirectSoundBuffer(int* arg);
-};
-
-int DSWrapper9d1::Audio_CreateDirectSoundBuffer(int* arg) {
-    IDSBuf9d1* pTmp = 0;
-    WAVEFORMATEX_9d1 wfx;
-    DSBUFFERDESC_9d1 desc;
-    memset(&desc, 0, sizeof(desc));
-
-    desc.dwSize = 0x24;
-    desc.dwFlags |= 0x10080;
-    if (g_flag_195afda) {
-        desc.dwFlags |= 0x8000;
+// FLAGS: /O2 /Gy
+// FUNCTION: 009d1bb0 ?Init@Sink@@QAEHABH@Z
+#include <string.h>
+typedef unsigned long DWORD; typedef unsigned short WORD;
+struct AkGuid { unsigned a, b, c, d; };
+extern const AkGuid g_f653fc; extern const AkGuid g_fef58c;
+struct Fmt { WORD wFormatTag; WORD nChannels; DWORD nSamplesPerSec; DWORD nAvgBytesPerSec; WORD nBlockAlign; WORD wBitsPerSample; WORD cbSize; WORD valid; DWORD mask; AkGuid sub; };
+struct Desc { DWORD dwSize, dwFlags, dwBufferBytes, dwReserved; Fmt* lpwfxFormat; AkGuid guid; };
+struct Buf { virtual long __stdcall QI(const AkGuid& iid, void** out) = 0; virtual DWORD __stdcall AddRef() = 0; virtual DWORD __stdcall Release() = 0; virtual long __stdcall Create(const Desc* d, Buf** o, void* u) = 0;
+ virtual void v10() = 0; virtual void v14() = 0; virtual void v18() = 0; virtual void v1c() = 0; virtual void v20() = 0; virtual void v24() = 0; virtual void v28() = 0;
+ virtual long __stdcall Lock(DWORD off, DWORD n, void** p1, DWORD* s1, void** p2, DWORD* s2, DWORD fl) = 0; virtual void v30() = 0; virtual void v34() = 0; virtual void v38() = 0; virtual long __stdcall SetPos(DWORD p) = 0; virtual void v40() = 0; virtual long __stdcall SetFreq(DWORD f) = 0; virtual void v48() = 0; virtual long __stdcall Unlock(void* p1, DWORD s1, void* p2, DWORD s2) = 0; };
+extern bool g_glob; extern Buf* g_ds;
+struct Sink { char p0[0x18]; int cfg; int p1c; Buf* buf; DWORD size; void* p28; void* p2c; int p30; DWORD m34; int p38[3]; WORD m44; int Init(const int& n); };
+static __declspec(noinline) void InitFmt(Fmt* p, WORD ch)
+{
+    memset(p, 0, sizeof(*p));
+    p->nChannels = ch;
+    p->nBlockAlign = ch * 2;
+    p->nSamplesPerSec = 48000;
+    p->wBitsPerSample = 16;
+    p->nAvgBytesPerSec = p->nBlockAlign * 48000;
+    if (ch == 2) { p->cbSize = 0; p->wFormatTag = 1; }
+    else { p->cbSize = 0x16; p->wFormatTag = 0xfffe; p->mask = 0x3f; p->sub = g_f653fc; p->valid = 16; }
+}
+int Sink::Init(const int& n)
+{
+    Buf* tmp = 0;
+    Fmt f;
+    Desc d; memset(&d, 0, sizeof(d));
+    d.dwSize = sizeof(Desc);
+    d.dwFlags |= 0x10080;
+    if (g_glob) d.dwFlags |= 0x8000;
+    d.lpwfxFormat = &f;
+    WORD ch;
+    switch (cfg) {
+    case 3: ch = 2; d.dwBufferBytes = n * 4 * 1024; m44 = 4; break;
+    case 0x3f: ch = 6; d.dwBufferBytes = n * 12 * 1024; m44 = 12; break;
+    default: goto bad;
     }
-    desc.lpwfxFormat = &wfx;
-
-    int ch;
-    DWORD bytes;
-    switch (m_18) {
-    case 3:
-        ch = 2;
-        m_44 = 4;
-        bytes = (*arg) << 12;
-        break;
-    case 0x3f:
-        ch = 6;
-        m_44 = 0xc;
-        bytes = ((*arg) * 3) << 12;
-        break;
-    default:
-        goto fail;
-    }
-
-    desc.dwBufferBytes = bytes;
-    InitWfx_9d1a60(&wfx, ch);
-    m_24 = bytes;
-    m_34 = bytes;
-
-    if (g_ds_195b434->vf0c(&desc, &pTmp, 0) < 0) goto fail;
-    if (pTmp->QueryInterface(g_iid_fef58c, (void**)&m_20) < 0) goto fail;
-
-    void* p1 = 0;
-    void* p2 = 0;
-    DWORD s1 = 0;
-    DWORD s2 = 0;
-    if (m_20->Lock(0, m_24, &p1, &s1, &p2, &s2, 1) < 0) goto fail;
-    m_28 = p1;
-    m_2c = p1;
+    InitFmt(&f, ch);
+    size = d.dwBufferBytes;
+    m34 = d.dwBufferBytes;
+    if (g_ds->Create(&d, &tmp, 0) >= 0) {
+    void *p1 = 0, *p2 = 0; DWORD s1, s2;
+    if (tmp->QI(g_fef58c, (void**)&buf) >= 0 && buf->Lock(0, size, &p1, &s1, &p2, &s2, 1) >= 0) {
+    p28 = p1; p2c = p1;
     memset(p1, 0, s1);
-    if (m_20->Unlock(p1, s1, p2, s2) < 0) goto fail;
-
-    m_20->SetCurrentPosition(0);
-    m_20->SetFrequency(0xbb80);
-    pTmp->Release();
+    if (buf->Unlock(p1, s1, p2, s2) >= 0) {
+    buf->SetPos(0);
+    buf->SetFreq(48000);
+    tmp->Release();
     return 1;
-
-fail:
-    if (m_20) {
-        m_20->Release();
-        m_20 = 0;
     }
-    if (pTmp) {
-        pTmp->Release();
     }
+    }
+bad:
+    if (buf) { buf->Release(); buf = 0; }
+    if (tmp) tmp->Release();
     return 2;
 }
