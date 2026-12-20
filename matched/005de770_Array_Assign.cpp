@@ -1,7 +1,7 @@
-// STATUS: 63.0% partial
+// STATUS: 100.0% MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct AllocDesc { int x; };
-extern AllocDesc g_allocDesc;                         // 0x011e86e0
+extern AllocDesc g_allocDesc;                         // 0x01279c10
 extern void* g_heap;                                  // 0x011e86d8
 void* operator new[](unsigned int bytes, AllocDesc& d); // 0x004010e1
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
@@ -32,8 +32,8 @@ template<class T> struct Array {
 
 struct Self {
     char pad_0[0x130];
-    Array<int> a;   // +0x130
-    Array<int> b;   // +0x138
+    Array<short> a;   // +0x130
+    Array<short> b;   // +0x138
     void List_EraseRange();
 };
 
