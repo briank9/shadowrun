@@ -1,29 +1,10 @@
-// STATUS: 89.2% This and reserved entry use swapped esi and edi registers
-struct Table;
-struct Entry {
-  unsigned short index;
-  void IndexToPtr16(Table* table, void** out);
-};
-struct Table {
-  Entry* ReserveAppend(unsigned short& index, int key, int type, int flags);
-};
-
-struct Slots {
-  char pad[0x8];
-  unsigned short first;
-  unsigned short count;
-  Entry* Class_RegisterSlotCounter(Table* table, int key, void** out, int flags);
-};
+// FLAGS: /O2 /Gy
+struct T; struct V4 { void C(const V4&); float q[4]; };
+struct En { unsigned short i, n; void I(T*, void*); };
+extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, unsigned, const void*, unsigned);
+struct T { char p[0x264]; V4* d; En* R(unsigned short* s, int k, int c, int f); V4& At(En* e) { return d[e->i]; } };
+int __stdcall Rn(int, int, int*, int, int, int);
+struct Rg { int q[2]; unsigned short id, n; void A(unsigned short s) { if (n == 0) id = s; ++n; } En* A3(T* t, int k, int c, int f) { unsigned short s; En* e = t->R(&s, k, c, f); if (e) A(s); return e; } int A4(int a, int b, int& s, int c, int d, int e) { int r = Rn(a, b, &s, c, d, e); if (r) A((unsigned short)s); return r; } En* F(T* t, int k, void* o, int s); En* F2(T* t, int k, const V4& v); V4* F3(T* t, int k, int c); En* F4(T* t, int k, const void* o, int c); int F5(int a, int b, int c, int d, int e, int f); };
 
 // FUNCTION: 005511a0
-Entry* Slots::Class_RegisterSlotCounter(Table* table, int key, void** out, int flags) {
-  unsigned short index;
-  Entry* entry = table->ReserveAppend(index, key, 11, flags);
-  if (entry) {
-    if (!count) first = index;
-    ++count;
-    entry->IndexToPtr16(table, out);
-    return entry;
-  }
-  return 0;
-}
+En* Rg::F(T* t, int k, void* o, int s) { En* e = A3(t, k, 11, s); if (!e) return 0; e->I(t, o); return e; }

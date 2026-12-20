@@ -1,32 +1,7 @@
+// FLAGS: /O2 /Gy
+struct T; struct En { void I(T*, void*); };
+struct T { En* R(unsigned short* s, int k, int c, int f); };
+struct Rg { int q[2]; unsigned short id, n; void A(unsigned short s) { if (n == 0) id = s; ++n; } En* A2(T* t, int k, int c, unsigned short& s) { En* e = t->R(&s, k, c, s); if (e) A(s); return e; } En* A3(T* t, int k, int c, int f) { unsigned short s; En* e = t->R(&s, k, c, f); if (e) A(s); return e; } En* F(T* t, int k, void* o, int s); };
+
 // FUNCTION: 00551200
-// FLAGS: /O2 /Gy /EHsc /MD
-
-struct Node551 {
-    void init(void* a, int c);
-};
-
-struct Mgr551 {
-    Node551* find(void* out, int b, int mode, int d);
-};
-
-struct Tracker551 {
-    unsigned char pad[8];
-    unsigned short m_id;
-    unsigned short m_count;
-
-    Node551* add(Mgr551* a, int b, int c, int d);
-};
-
-Node551* Tracker551::add(Mgr551* a, int b, int c, int d)
-{
-    Node551* n = a->find(&d, b, 3, d);
-    if (n != 0) {
-        if (m_count == 0) {
-            m_id = (unsigned short)d;
-        }
-        m_count++;
-        n->init(a, c);
-        return n;
-    }
-    return 0;
-}
+En* Rg::F(T* t, int k, void* o, int s) { En* e = A3(t, k, 3, s); if (!e) return 0; e->I(t, o); return e; }

@@ -1,53 +1,8 @@
-// STATUS: PARTIAL (67.6%)
-// FLAGS: /O2 /Oy /Gy
-struct hkReferencedObject {
-    virtual ~hkReferencedObject() {}
-    unsigned short m_memSizeAndFlags;
-    unsigned short m_referenceCount;
-
-    hkReferencedObject() : m_referenceCount(1) {}
-    void addReference() const
-    {
-        if (m_memSizeAndFlags != 0) {
-            const_cast<hkReferencedObject*>(this)->m_referenceCount++;
-        }
-    }
-};
-
-struct hkEntity {
-    void __thiscall addReference();
-};
-
-struct hkConstraintInstance : public hkReferencedObject {
-    void* m_owner;
-    hkReferencedObject* m_data;
-    void* m_listeners;
-    hkEntity* m_entities[2];
-    unsigned char m_priority;
-    unsigned char m_wantRuntime;
-    void* m_internal;
-    const char* m_name;
-    unsigned long m_userData;
-
-    hkConstraintInstance(hkEntity* entityA, hkEntity* entityB, hkReferencedObject* data, unsigned char priority);
-};
-
+// FLAGS: /O2 /Gy
+struct RO { virtual void v(); unsigned short sz; short rc; RO() : rc(1) {} void Ad() { if (sz) ++rc; } };
+struct En { void Ad(); };
+enum Pr { A };
+struct He { char s; He(Pr p) : s((char)p) {} };
+struct O : RO { void* ow; RO* da; void* li; En* e[2]; He pr; bool wr; void* in; void* nm; void* ud; O(En* a, En* b, RO* d, Pr p); virtual void v(); };
 // FUNCTION: 00abda60
-hkConstraintInstance::hkConstraintInstance(hkEntity* entityA, hkEntity* entityB, hkReferencedObject* data, unsigned char priority)
-    : m_owner(0),
-      m_data(data),
-      m_priority(priority),
-      m_wantRuntime(0),
-      m_internal(0),
-      m_name(0),
-      m_userData(0)
-{
-    m_entities[0] = entityA;
-    m_entities[1] = entityB;
-    m_listeners = 0;
-    m_entities[0]->addReference();
-    if (m_entities[1]) {
-        m_entities[1]->addReference();
-    }
-    m_data->addReference();
-}
+O::O(En* a, En* b, RO* d, Pr p) : ow(0), da(d), pr(p), wr(false), in(0), nm(0), ud(0) { e[0] = a; e[1] = b; li = 0; e[0]->Ad(); if (e[1]) e[1]->Ad(); da->Ad(); }

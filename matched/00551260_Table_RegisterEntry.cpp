@@ -1,29 +1,7 @@
-// STATUS: 89.2% Correct length and operations, esi and edi exchanged for owner and entry
-struct Table;
-struct Entry {
-  unsigned short index;
-  void IndexToPtr16(Table* table, void** out);
-};
-struct Table {
-  Entry* ReserveAppend(unsigned short& index, int key, int type, int flags);
-};
-
-struct Slots {
-  char pad[0x8];
-  unsigned short first;
-  unsigned short count;
-  Entry* Table_RegisterEntry(Table* table, int key, void** out, int flags);
-};
+// FLAGS: /O2 /Gy
+struct T; struct En { void I(T*, void*); };
+struct T { En* R(unsigned short* s, int k, int c, int f); };
+struct Rg { int q[2]; unsigned short id, n; void A(unsigned short s) { if (n == 0) id = s; ++n; } En* A2(T* t, int k, int c, unsigned short& s) { En* e = t->R(&s, k, c, s); if (e) A(s); return e; } En* A3(T* t, int k, int c, int f) { unsigned short s; En* e = t->R(&s, k, c, f); if (e) A(s); return e; } En* F(T* t, int k, void* o, int s); };
 
 // FUNCTION: 00551260
-Entry* Slots::Table_RegisterEntry(Table* table, int key, void** out, int flags) {
-  unsigned short index;
-  Entry* entry = table->ReserveAppend(index, key, 1, flags);
-  if (entry) {
-    if (!count) first = index;
-    ++count;
-    entry->IndexToPtr16(table, out);
-    return entry;
-  }
-  return 0;
-}
+En* Rg::F(T* t, int k, void* o, int s) { En* e = A3(t, k, 1, s); if (!e) return 0; e->I(t, o); return e; }

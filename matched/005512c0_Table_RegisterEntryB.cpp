@@ -1,29 +1,7 @@
-// STATUS: 89.2% Type 5 registration has the same esi and edi swap as 00551260
-struct Table;
-struct Entry {
-  unsigned short index;
-  void IndexToPtr16(Table* table, void** out);
-};
-struct Table {
-  Entry* ReserveAppend(unsigned short& index, int key, int type, int flags);
-};
-
-struct Slots {
-  char pad[0x8];
-  unsigned short first;
-  unsigned short count;
-  Entry* Table_RegisterEntryB(Table* table, int key, void** out, int flags);
-};
+// FLAGS: /O2 /Gy
+struct T; struct En { void I(T*, void*); };
+struct T { En* R(unsigned short* s, int k, int c, int f); };
+struct Rg { int q[2]; unsigned short id, n; void A(unsigned short s) { if (n == 0) id = s; ++n; } En* A2(T* t, int k, int c, unsigned short& s) { En* e = t->R(&s, k, c, s); if (e) A(s); return e; } En* A3(T* t, int k, int c, int f) { unsigned short s; En* e = t->R(&s, k, c, f); if (e) A(s); return e; } En* F(T* t, int k, void* o, int s); };
 
 // FUNCTION: 005512c0
-Entry* Slots::Table_RegisterEntryB(Table* table, int key, void** out, int flags) {
-  unsigned short index;
-  Entry* entry = table->ReserveAppend(index, key, 5, flags);
-  if (entry) {
-    if (!count) first = index;
-    ++count;
-    entry->IndexToPtr16(table, out);
-    return entry;
-  }
-  return 0;
-}
+En* Rg::F(T* t, int k, void* o, int s) { En* e = A3(t, k, 5, s); if (!e) return 0; e->I(t, o); return e; }

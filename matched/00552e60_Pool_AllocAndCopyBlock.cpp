@@ -1,30 +1,10 @@
-// STATUS: 85.2% Compiler swaps EBX and EDI for record count and table pointer
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-#include <string.h>
-
-struct Record { unsigned values[4]; };
-struct Slot { unsigned short start, count; };
-struct Storage {
-    char reserved[0x264];
-    Record* records;
-    Slot* Reserve(unsigned short*, unsigned, int, unsigned);
-};
-struct Table {
-    char reserved[8];
-    unsigned short first, count;
-    Slot* AppendRecord(Storage*, unsigned, const Record*, unsigned);
-};
+// FLAGS: /O2 /Gy
+struct T; struct V4 { void C(const V4&); float q[4]; };
+struct En { unsigned short i, n; void I(T*, void*); };
+extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, unsigned, const void*, unsigned);
+struct T { char p[0x264]; V4* d; En* R(unsigned short* s, int k, int c, int f); V4& At(En* e) { return d[e->i]; } };
+int __stdcall Rn(int, int, int*, int, int, int);
+struct Rg { int q[2]; unsigned short id, n; void A(unsigned short s) { if (n == 0) id = s; ++n; } En* A3(T* t, int k, int c, int f) { unsigned short s; En* e = t->R(&s, k, c, f); if (e) A(s); return e; } int A4(int a, int b, int& s, int c, int d, int e) { int r = Rn(a, b, &s, c, d, e); if (r) A((unsigned short)s); return r; } En* F(T* t, int k, void* o, int s); En* F2(T* t, int k, const V4& v); V4* F3(T* t, int k, int c); En* F4(T* t, int k, const void* o, int c); int F5(int a, int b, int c, int d, int e, int f); };
 
 // FUNCTION: 00552e60
-Slot* Table::AppendRecord(Storage* storage, unsigned key, const Record* data, unsigned records) {
-    unsigned short index;
-    Slot* slot = storage->Reserve(&index, key, 5, records);
-    if (slot) {
-        if (!count)
-            first = index;
-        ++count;
-        memcpy_s(&storage->records[slot->start], slot->count * sizeof(Record), data, records * sizeof(Record));
-        return slot;
-    }
-    return 0;
-}
+En* Rg::F4(T* t, int k, const void* o, int c) { En* e = A3(t, k, 5, c); if (!e) return 0; memcpy_s(&t->At(e), e->n * 16, o, c * 16); return e; }

@@ -1,28 +1,10 @@
-// STATUS: 89.9% Compiler swaps esi and edi for group and returned entry
-struct Matrix { float data[12]; void copyFrom(const Matrix&); };
-struct Row { float data[4]; };
-struct Entry { unsigned short index; };
-struct Pool {
-    char pad[0x264];
-    Row* rows;
-    Entry* reserve(unsigned*, unsigned, int, int);
-};
-struct Group {
-    int pad[2];
-    unsigned short first, count;
-    Entry* append(Pool*, unsigned, const Matrix&);
-};
+// FLAGS: /O2 /Gy
+struct T; struct V4 { void C(const V4&); float q[4]; };
+struct En { unsigned short i, n; void I(T*, void*); };
+extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, unsigned, const void*, unsigned);
+struct T { char p[0x264]; V4* d; En* R(unsigned short* s, int k, int c, int f); V4& At(En* e) { return d[e->i]; } };
+int __stdcall Rn(int, int, int*, int, int, int);
+struct Rg { int q[2]; unsigned short id, n; void A(unsigned short s) { if (n == 0) id = s; ++n; } En* A3(T* t, int k, int c, int f) { unsigned short s; En* e = t->R(&s, k, c, f); if (e) A(s); return e; } int A4(int a, int b, int& s, int c, int d, int e) { int r = Rn(a, b, &s, c, d, e); if (r) A((unsigned short)s); return r; } En* F(T* t, int k, void* o, int s); En* F2(T* t, int k, const V4& v); V4* F3(T* t, int k, int c); En* F4(T* t, int k, const void* o, int c); int F5(int a, int b, int c, int d, int e, int f); };
 
 // FUNCTION: 00552480
-Entry* Group::append(Pool* pool, unsigned key, const Matrix& m) {
-    unsigned index;
-    Entry* entry = pool->reserve(&index, key, 0, 1);
-    if (entry) {
-        if (!count)
-            first = (unsigned short)index;
-        ++count;
-        ((Matrix*)&pool->rows[entry->index])->copyFrom(m);
-        return entry;
-    }
-    return 0;
-}
+En* Rg::F2(T* t, int k, const V4& v) { En* e = A3(t, k, 0, 1); if (!e) return 0; t->At(e).C(v); return e; }
