@@ -1,0 +1,3 @@
+00b26970	Havok::Broadphase_CollectBitmaskPairs	573	82.2	00b26970_Broadphase_CollectBitmaskPairs.cpp	unchanged baseline 82.2% (573/573B)
+00630400	XSession_RebindHandle	207	82.1	00630400_XSession_RebindHandle.cpp	unchanged baseline 82.1% (207/207B)
+00a60da0	Havok::Bounds_ComputeTransformed	492	82.1	00a60da0_Bounds_ComputeTransformed.cpp	unchanged baseline 82.1% (492/492B)

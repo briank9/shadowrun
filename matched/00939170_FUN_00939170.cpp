@@ -1,30 +1,29 @@
-// STATUS: 38.2% counter g_195a208 is read into the base id and incremented late in the original; the Sub at +0x10 is built after the g store (placement form adds a null check). Partial.
+// STATUS: 69.2% 52/52B flat ctor with cached int g = g_195a208 and sub_flag/sub_vt after g_195a208 = g + 1; only 3 early instructions reordered (xor edx,edx vs mov [eax+8],ecx and add ecx,1 vs flag/vt stores)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern int g_195a208;
-struct Sub170 {
-  virtual void SV();
-  char flag;
-  char pad[0x48 - 5];
-  int a;
-  int b;
-  Sub170();
+extern void* g_vt;
+extern void* g_subvt;
+struct Obj {
+    void* vt;
+    char flag;
+    int id;
+    int padc;
+    void* sub_vt;
+    char sub_flag;
+    char pad15[0x58 - 0x15];
+    int a;
+    int b;
+    Obj();
 };
-struct Base170 {
-  char flag;
-  int id;
-  Base170();
-};
-struct Outer170 : Base170 {
-  char pad4[4];
-  Sub170 sub;
-  Outer170();
-  virtual void OV();
-};
-
-Base170::Base170() { id = g_195a208; flag = 0; }
-Sub170::Sub170() { flag = 0; a = 0; b = 0x80000000; }
-
 // FUNCTION: 00939170
-Outer170::Outer170() : Base170() { g_195a208 = id + 1; }
-void Outer170::OV() {}
-void Sub170::SV() {}
+Obj::Obj() {
+    int g = g_195a208;
+    id = g;
+    flag = 0;
+    vt = &g_vt;
+    a = 0;
+    b = 0x80000000;
+    g_195a208 = g + 1;
+    sub_flag = 0;
+    sub_vt = &g_subvt;
+}
