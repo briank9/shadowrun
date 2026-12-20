@@ -1,0 +1,16 @@
+addr	variant	score	notes
+008cf760	g6_0973_v1	92.6%	volatile int f1e8; exact 54/54B, beats main 87.0%
+008cf760	g6_0974_v2	68.5%	local int v = in->f1e8 (53/54B)
+008cf760	g6_0975_v3	68.5%	direct !g_mgr->GetInner()->f1e8 (53/54B)
+008cf760	g6_0985_v4	92.6%	COMPILER: RTM with volatile int f1e8 (54/54B, tied v1)
+008cf760	g6_0986_v5	25.9%	inverted if (in->f1e8 != 0) return call (54/54B)
+00bcff50	g6_0976_v1	28.8%	intrinsic exp((double)r1) emits call __CIexp (66/54B, beats main 12.3%)
+00bcff50	g6_0977_v2	28.8%	/O2 /Gy /Oi nested exp(r1) (66/54B)
+00bcff50	g6_0978_v3	28.8%	Havok flags + intrinsic exp(r1) (66/54B)
+00bcff50	g6_0982_v4	24.1%	/fp:fast inlines exp via fldl2e/f2xm1/fscale (53/54B)
+00bcff50	g6_0983_v5	12.2%	dropped (float) cast on return (82/54B)
+00bcff50	g6_0984_v6	24.1%	/fp:fast direct expr (53/54B)
+00a3c0d0	g6_0979_v1	12.7%	local float q = g_f0b03c; f14 = q; f18 = ...; f4 = q; (63/55B)
+00a3c0d0	g6_0980_v2	12.7%	Havok flags on local float q (63/55B)
+00a3c0d0	g6_0981_v3	82.0%	chained f4 = f14 = g_f0b03c (61/55B)
+00a3c0d0	g6_0987_v4	87.9%	direct f14 = g_f0b03c; f18 = ...; f4 = f14; (58/55B, tied main 87.9%)

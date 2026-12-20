@@ -1,11 +1,12 @@
-// STATUS: 12.3% x87 callee 0x989b36 takes its float in st0 (register convention) and the temp is spilled into the arg slot; not C-expressible yet.
+// STATUS: 28.8% improved from 12.3% (66/54B). intrinsic exp() emits exact call __CIexp.
 // FLAGS: /O2 /Gy
-float __cdecl Fn989b36(float x);
+extern "C" double __cdecl exp(double);
+#pragma intrinsic(exp)
 extern const double g_0bcff50_k;
 
 // FUNCTION: 00bcff50
 float __cdecl FUN_00bcff50(float a, float b) {
-  float r1 = (a * -a) / (b * (b + b));
-  float r2 = Fn989b36(r1);
+  float r1 = (-a * a) / (b * (b + b));
+  float r2 = (float)exp((double)r1);
   return (float)(((double)r2 * g_0bcff50_k) / b);
 }
