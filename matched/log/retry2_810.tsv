@@ -1,0 +1,3 @@
+00bb31b6	90.9	11	yes	/O2 /Gy /EHsc /arch:SSE2	kept main; 10B real size (call+jmp), RTM and /O1 extern C variants also 90.9%
+007aa870	9.1	22	yes	/O2 /Gy /EHsc /arch:SSE2	kept main; v1..v3 float+SSE2/RTM 9.1% (fld ST0), v4..v5 _mm_load_ss 3.0%
+00bc8950	9.1	22	yes	/O2 /Gy /EHsc /arch:SSE2	kept main; identical bytes to 007aa870, v1..v3 9.1%, v4..v5 _mm_load_ss 3.0%
