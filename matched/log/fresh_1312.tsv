@@ -1,0 +1,3 @@
+00a3bc2d	22.2	20	4	/O1 /Oy- /Gy /Zc:wchar_t	kept main 22.2%; tested cl 13.10 dxw_v1-dxw_v4 (max 16.3%, /GS cookie differs)
+008c3140	22.1	15	3	/O2 /Gy /EHsc /arch:SSE2 /MD	kept main 22.1%; tested c8_v1 (22.1%), c8_v2 (12.7%), c8_v3 (12.6%)
+00a3be0b	22.1	20	3	/O1 /Oy- /Gy	kept main 22.1%; tested cl 13.10 dxa_v1-dxa_v3 (max 16.4%, /hotpatch ignored)
