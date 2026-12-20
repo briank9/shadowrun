@@ -1,26 +1,30 @@
-// FUNCTION: 0x0058cdb0
-// STATUS: 42.2% improved from 37.5% (64/64B exact); /O1 /Gy + nested if (begin != 0) matched block layout
-// FLAGS: /O1 /Gy
-struct HandleItem {
-    void* GetObject();
+// STATUS: MATCH
+struct Obj;
+struct Handle {
+    unsigned h;
+    Obj* Get();
+};
+
+template<class T> struct Vector {
+    int allocator;
+    T* first;
+    T* last;
+    T* end;
+
+    unsigned size() const { return first == 0 ? 0 : (unsigned)(last - first); }
+    T& operator[](unsigned i) { return first[i]; }
 };
 
 struct HandleTable {
-    char pad_0[4];
-    void* Table_GetEntryIfValid(unsigned idx, int sub);
+    char pad_0[0xd0];
+    Vector<Handle> lists[8];
+    Obj* Table_GetEntryIfValid(unsigned idx, int sub);
 };
 
-void* HandleTable::Table_GetEntryIfValid(unsigned idx, int sub)
+// FUNCTION: 0058cdb0
+Obj* HandleTable::Table_GetEntryIfValid(unsigned idx, int sub)
 {
-    char* self = (char*)this;
-    int* e = (int*)(self + (sub + 0xd) * 0x10);
-    int begin = e[1];
-    if (begin != 0) {
-        if (idx < (unsigned)((e[2] - begin) >> 2)) {
-            int* arr = *(int**)(self + sub * 0x10 + 0xd4);
-            HandleItem* item = (HandleItem*)(arr + idx);
-            return item->GetObject();
-        }
-    }
-    return 0;
+    if (idx >= lists[sub].size())
+        return 0;
+    return lists[sub][idx].Get();
 }

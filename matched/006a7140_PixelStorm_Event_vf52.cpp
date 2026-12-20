@@ -1,49 +1,55 @@
-// STATUS: PARTIAL (0.6%)
-// FUNCTION: 0x006a7140
-// FLAGS: /O2 /Gy
-
-struct Matrix3x4 {
-    float m[12];
+// STATUS: MATCH
+struct Matrix {
+    float m[4][3];
+    __forceinline const float* operator[](int row) const { return m[row]; }
 };
 
-struct ITarget {
-    char pad00[0x58];
-    virtual void setMatrix(const float* m);
+struct TransformProvider {
+    const Matrix& Current(); // 00518210
 };
 
-extern "C" const float* __cdecl Class_GetCurrentRowPtr(void* self);
-
-struct PixelStorm_Event {
-    char pad00[0x10];
-    float transform[12];
-
-    virtual void vf52(int a2, void** target);
+struct Target {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
+    virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+    virtual void v14(); virtual void v15();
+    virtual void SetTransform(const Matrix&); // vtable +0x58
 };
 
-void PixelStorm_Event::vf52(int a2, void** target) {
-    const float* p = Class_GetCurrentRowPtr(this);
-    float out[12];
-    float t0 = transform[0], t1 = transform[1], t2 = transform[2];
-    float t3 = transform[3], t4 = transform[4], t5 = transform[5];
-    float t6 = transform[6], t7 = transform[7], t8 = transform[8];
-    float t9 = transform[9], t10 = transform[10], t11 = transform[11];
+namespace PixelStorm {
+struct Event {
+    char pad[0x90];
+    Matrix transform;
+    void vf52(TransformProvider* source, Target* target, Target*);
+};
 
-    out[0] = p[0] * t0 + t1 * p[3] + t2 * p[6];
-    out[3] = t4 * p[3] + p[0] * t3 + t5 * p[6];
-    out[6] = t7 * p[3] + p[0] * t6 + t8 * p[6];
-    out[9] = t10 * p[3] + p[0] * t9 + t11 * p[6] + p[9];
+// Compose the event transform with the current transform, one column at a time.
+// FUNCTION: 006a7140
+void Event::vf52(TransformProvider* source, Target* target, Target*)
+{
+    const Matrix& current = source->Current();
+    const Matrix& a = transform;
+    const Matrix& b = current;
 
-    out[1] = t1 * p[4] + t0 * p[1] + p[7] * t2;
-    out[4] = t4 * p[4] + t3 * p[1] + p[7] * t5;
-    out[7] = t7 * p[4] + t6 * p[1] + p[7] * t8;
-    out[10] = t10 * p[4] + t9 * p[1] + p[7] * t11 + p[10];
+    __declspec(align(16)) Matrix product;
 
-    out[2] = t0 * p[2] + t1 * p[5] + t2 * p[8];
-    out[5] = t3 * p[2] + t4 * p[5] + t5 * p[8];
-    out[8] = t6 * p[2] + t7 * p[5] + t8 * p[8];
-    out[11] = t9 * p[2] + t10 * p[5] + t11 * p[8] + p[11];
+    product.m[0][0] = a[0][0] * b[0][0] + a[0][1] * b[1][0] + a[0][2] * b[2][0];
+    product.m[1][0] = a[1][0] * b[0][0] + a[1][1] * b[1][0] + a[1][2] * b[2][0];
+    product.m[2][0] = a[2][0] * b[0][0] + a[2][1] * b[1][0] + a[2][2] * b[2][0];
+    product.m[3][0] = a[3][0] * b[0][0] + a[3][1] * b[1][0] + a[3][2] * b[2][0] + b.m[3][0];
 
-    typedef void (__thiscall *Fn)(void*, const float*);
-    Fn fn = *(Fn*)(*(char**)target + 0x58);
-    fn(target, out);
+    product.m[0][1] = a[0][0] * b[0][1] + a[0][1] * b[1][1] + a[0][2] * b[2][1];
+    product.m[1][1] = a[1][0] * b[0][1] + a[1][1] * b[1][1] + a[1][2] * b[2][1];
+    product.m[2][1] = a[2][0] * b[0][1] + a[2][1] * b[1][1] + a[2][2] * b[2][1];
+    product.m[3][1] = a[3][0] * b[0][1] + a[3][1] * b[1][1] + a[3][2] * b[2][1] + b.m[3][1];
+
+    product.m[0][2] = a[0][0] * b[0][2] + a[0][1] * b[1][2] + a[0][2] * b[2][2];
+    product.m[1][2] = a[1][0] * b[0][2] + a[1][1] * b[1][2] + a[1][2] * b[2][2];
+    product.m[2][2] = a[2][0] * b[0][2] + a[2][1] * b[1][2] + a[2][2] * b[2][2];
+    product.m[3][2] = a[3][0] * b[0][2] + a[3][1] * b[1][2] + a[3][2] * b[2][2] + b.m[3][2];
+
+    target->SetTransform(product);
+}
 }
