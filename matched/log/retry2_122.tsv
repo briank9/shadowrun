@@ -1,0 +1,1 @@
+00b10260	NOFILE->3.6%	Havok::Dist_ComputeMinMaxSquared	3 versions (3.1%/3.6%/3.2%); x87 Havok /GS- aligned frame, 5-point stride-0x30 min/max distSq + unused cross-area basis selection
