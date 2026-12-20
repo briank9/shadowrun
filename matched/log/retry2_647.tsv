@@ -1,0 +1,2 @@
+batch	address	name	size	status	pct	versions	notes
+retry2_647	00626710	Havok::hk_00626710	1056	PARTIAL	30.9	6	Full translation from disassembly: 2.0% -> 30.9% (1036/1056B); matched prologue, comiss, hkArrayBase/hkLocalArr split, switch order, and signed cap check
