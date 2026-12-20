@@ -1,0 +1,3 @@
+00a3ecf0	100.0	120	2	default	improved from 41.7%: hkArray<T64>::releaseMemory, copy of 00505ed0
+00a443b0	53.4	5400	30	/O2 /Gy	hkaPose::accessBoneLocalSpace; insn 80%; x87 setRotatedDir operand order canonical (source order/leaf form/accumulate form sinks ~1000 variants no gain); 2nd flag loop npad+regs differ
+00a3d7a0	0.0	600	0	-	not attempted: 4500-byte x87 Havok anim routine (unidentified; TLS stack alloc, 6x hkQuaternion::setMul, 2x 0xb3c240, vcalls); x87 operand-order dead end in this family makes budget hopeless; no file written
