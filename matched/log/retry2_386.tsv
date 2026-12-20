@@ -1,0 +1,3 @@
+009bec10	PARTIAL	60.7	009bec10_Wwise_Sound_ResetAndReleaseLocked.cpp	35.0%->60.7% (RefObj* volatile m_pRef)
+007ad770	PARTIAL	34.4	007ad770_FUN_007ad770.cpp	kept on main at 34.4% (3 variants tested)
+009de2d0	PARTIAL	69.9	009de2d0_Wwise_CritSecObj_DestroyD.cpp	34.4%->69.9% (virtual ~Base2(), exact 93/93B)

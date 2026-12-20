@@ -16,7 +16,7 @@ struct Base1 {
     int pad4;
 };
 struct Base2 {
-    virtual void v2();
+    virtual ~Base2() {}
     char pad[0x38];
     Lock m_lock1;
     char pad2[0x3c];
