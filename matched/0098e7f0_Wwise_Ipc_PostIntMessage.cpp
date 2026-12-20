@@ -1,4 +1,4 @@
-// STATUS: 28.6%
+// STATUS: 30.5%
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
@@ -22,12 +22,13 @@ struct Alloc {
 // FUNCTION: 0098e7f0
 void Ipc_PostIntMessage(int p1, int p2) {
     Alloc a(0xf8);
-    if (a.ptr) {
+    if (a.ptr != 0) {
+        Mgr* m = g_mgr;
         a.ptr[0] = 0x40000000;
         a.ptr[1] = g_seq;
         a.ptr[2] = p1;
         a.ptr[3] = p2;
-        g_mgr->queue.Advance(a.ptr, a.cookie);
-        SetEvent(g_mgr->hEvent);
+        m->queue.Advance(a.ptr, a.cookie);
+        SetEvent(m->hEvent);
     }
 }

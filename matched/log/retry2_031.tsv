@@ -1,0 +1,3 @@
+00a4aab0	35.4	256	3	/O2 /Gy	new partial (Havok hkOstream operator<< log formatter)
+009d0090	23.6	250	3	/O2 /Gy	1310; new partial (SSE Interp_ScaleSamplesRamp)
+00b02320	5.0	261	3	/O2 /Gy	new partial (Havok x87 matrix transform)

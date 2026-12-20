@@ -1,0 +1,2 @@
+0098e7f0	30.5	89	3	/O2 /Gy	1310; improved 28.6% -> 30.5% (cached Mgr* m = g_mgr)
+00bc53a0	28.5	263	3	/O2 /Gy /arch:SSE2	kept main (28.5% best across 3v)
