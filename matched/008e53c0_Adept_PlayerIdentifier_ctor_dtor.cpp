@@ -1,4 +1,4 @@
-// STATUS: 99.4% list find-or-add; only ecx/edx swap between clock ptr and copied hd.b in the new-value block
+// STATUS: MATCH (100.0%)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <list>
@@ -162,8 +162,11 @@ Value* Tracker::FindOrAdd(Desc* d)
       return &v;
     }
   }
-  Value nv(pid);
+  Value nv;
   nv.time = g_126deec->time;
+  nv.key.pid.hd.p.a = pid.hd.p.a;
+  nv.key.pid.hd.p.b = pid.hd.p.b;
+  nv.key.pid.name.s[0] = 0;
   nv.amount = d->amount;
   nv.key.handle = obj ? obj->handle : 0;
 
