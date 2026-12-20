@@ -1,0 +1,2 @@
+0054bab0	17.2	1940	yes	/O2 /Gy /EHsc /arch:SSE2	kept main 17.2%; tested 3 variants (v1 volatile ticks 13.5%, v2 flipped zero cmp 9.1%, v3 float zero 13.6%)
+009ce350	31.0	364	yes	/O2 /Gy	17.0%->31.0% (cl 13.10; int bArg + slot.item=item before null check; v1 25.3%, v2 12.4%, v3 16.5%, v4 17.0%, v5 31.0%, v6 17.6%, v7 14.0%)
