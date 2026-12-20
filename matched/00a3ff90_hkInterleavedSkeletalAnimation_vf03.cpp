@@ -1,64 +1,99 @@
-// STATUS: PARTIAL (3.7%)
-// FUNCTION: 0x00a3ff90
-// FLAGS: /O2 /Gy
+// FUNCTION: 00a3ff90
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 
-extern "C" void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long g_tlsSlot;
-extern "C" unsigned __int64 __rdtsc(void);
-#pragma intrinsic(__rdtsc)
+#include <intrin.h>
 
-struct Transform48 {
-    int f[12];
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long g_tls_195b8f8;
+extern const char g_str_fc9844[];
+extern const char g_str_f2f250[];
+
+struct HkTimerEntry {
+    const char* name;
+    unsigned int time;
+    unsigned int pad;
 };
 
-extern "C" void __cdecl hk_00a40570(float t, float dur, int numFrames, int* outIdx, float* outFrac);
-extern "C" void __cdecl hk_blendPose(void* dst, int* a, int* b, int count);
+struct HkTimerMgr {
+    unsigned int pad0;
+    HkTimerEntry* cur;
+    unsigned int pad8;
+    HkTimerEntry* end;
+};
+
+struct hkVec4 {
+    float x, y, z, w;
+    hkVec4& operator=(const hkVec4& o) {
+        x = o.x; y = o.y; z = o.z; w = o.w;
+        return *this;
+    }
+};
+
+struct hkQsTransform {
+    hkVec4 t;
+    hkVec4 r;
+    hkVec4 s;
+};
+
+struct hkSampledOut {
+    int a;
+    int b;
+    unsigned char c1;
+    unsigned char pad1[7];
+    unsigned char c2;
+    unsigned char pad2[3];
+};
+
+extern "C" void __cdecl hk_00a40570(float t, float dur, int numPoses, int* frameOut, float* deltaOut);
+extern "C" void __cdecl hk_00a3fd70(float t, int numTracks, hkQsTransform* out, void* local, int mode);
 
 struct hkInterleavedSkeletalAnimation {
-    char pad00[0x0c];
+    unsigned int pad4;      // +0x04 (vptr at +0x00)
+    unsigned int pad8;      // +0x08
     float m_duration;       // +0x0c
-    int m_numTransforms;    // +0x10
-    char pad14[0x0c];
-    Transform48* m_data;    // +0x20
-    int m_totalTransforms;  // +0x24
+    int m_numTracks;        // +0x10
+    unsigned int pad14[3];  // +0x14..+0x1f
+    hkQsTransform* m_data;  // +0x20
+    int m_numTransforms;    // +0x24
 
     virtual void vf00();
     virtual void vf01();
     virtual void vf02();
-    virtual void samplePose(float time, unsigned int numTracks, Transform48* out);
+    virtual void vf03(float time, unsigned int numTracks, hkQsTransform* out, int extra);
     virtual void vf04();
     virtual void vf05();
-    virtual void sampleSingleFrame(float time, void* out, int mode);
+    virtual void vf06(float time, hkSampledOut* out, int mode);
 };
 
-void hkInterleavedSkeletalAnimation::samplePose(float time, unsigned int numTracks, Transform48* out) {
-    char* tls = (char*)TlsGetValue(g_tlsSlot);
-    unsigned int* p = *(unsigned int**)(tls + 4);
-    if (p < *(unsigned int**)(tls + 0xc)) {
-        p[0] = (unsigned int)"TtsamplePose";
-        p[1] = (unsigned int)__rdtsc();
-        *(unsigned int**)(tls + 4) = p + 3;
+static __forceinline void hkTimerBegin(const char* name) {
+    HkTimerMgr* mgr = (HkTimerMgr*)TlsGetValue(g_tls_195b8f8);
+    HkTimerEntry* e = mgr->cur;
+    if (e < mgr->end) {
+        e->name = name;
+        _ReadWriteBarrier();
+        volatile unsigned int t = (unsigned int)__rdtsc();
+        e->time = t;
+        mgr->cur = e + 1;
     }
+}
 
-    if (time < m_duration) {
-        int frame;
-        float frac;
-        hk_00a40570(time, m_duration, m_totalTransforms / m_numTransforms, &frame, &frac);
-        int tmp[4];
-        sampleSingleFrame(time, tmp, 2);
-        hk_blendPose(out, &frame, tmp, 2);
-    } else {
-        int base = m_totalTransforms - m_numTransforms;
-        for (int i = 0; i < (int)numTracks; ++i) {
-            out[i] = m_data[base + i];
+void hkInterleavedSkeletalAnimation::vf03(float time, unsigned int numTracks, hkQsTransform* out, int extra) {
+    hkTimerBegin(g_str_fc9844);
+
+    if (time >= m_duration) {
+        for (unsigned int i = 0; i < numTracks; ++i) {
+            out[i] = m_data[(m_numTransforms - m_numTracks) + i];
         }
+        return;
     }
 
-    tls = (char*)TlsGetValue(g_tlsSlot);
-    p = *(unsigned int**)(tls + 4);
-    if (p < *(unsigned int**)(tls + 0xc)) {
-        p[0] = (unsigned int)"Et";
-        p[1] = (unsigned int)__rdtsc();
-        *(unsigned int**)(tls + 4) = p + 3;
-    }
+    int frame;
+    float delta;
+    hk_00a40570(time, m_duration, m_numTransforms / m_numTracks, &frame, &delta);
+    hkSampledOut local;
+    local.c1 = 0;
+    local.c2 = 0;
+    vf06(time, &local, 2);
+    hk_00a3fd70(time, numTracks, out, &local, 2);
+    hkTimerBegin(g_str_f2f250);
 }
