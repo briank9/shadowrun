@@ -1,0 +1,4 @@
+0060ea00	14.2	155	3	/O2 /Gy /EHsc /arch:SSE2	improved NOFILE -> 14.2% (nested vcalls; v1 10.3%, v2 14.2%, v3 7.7%)
+00ac12d0	9.0	155	3	/O2 /Gy /EHs-c- /GS-	improved 7.7% -> 9.0% (virtual base + float copy; v1 9.0%, v2 5.8%, v3 9.0%)
+00a869f0	15.8	156	3	/O2 /Gy /EHs-c- /GS-	improved 13.3% -> 15.8% (swapped float compare; v1 13.3%, v2 15.8%, v3 15.8%)
+00ad1840	7.7	156	3	/O2 /Gy /EHs-c- /GS-	improved NOFILE -> 7.7% (non-polymorphic hkRefBase; v1 5.8%, v2 7.7%, v3 7.1%)

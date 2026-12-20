@@ -1,0 +1,3 @@
+009c6480	88.0	75	3	/O2 /Gy	kept main (COMPILER: 1310; 3 versions: 88.0%, 10.7%, 88.0%; Base2 vtbl/m_id store swap)
+0078e610	87.8	139	3	/O2 /Gy	kept main (3 versions: 87.8%, 18.1%, 87.1%; edi/ecx arg swap)
+009a39c0	87.8	156	3	/O2 /Gy	kept main (COMPILER: 1310; 3 versions: 87.8%, 56.4%, 87.8%; ebp load scheduling)

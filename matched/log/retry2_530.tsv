@@ -1,0 +1,4 @@
+006112a0	12.7	150	3	/O2 /Gy	kept main (3 versions: 12.7% across /EHs-c- /GS-, if/else, flagsLo|flagsHi)
+0097afb0	47.4	154	3	/O2 /Gy /arch:SSE2	improved 17.5% -> 47.4% (switch(m_type) + /arch:SSE2; v1 47.4%, v2 17.5%, v3 47.4%)
+0046c5e0	100.0	155	3	/O2 /Gy	MATCH from NOFILE (placement new[] Elem_46c5e0[count]; v1 31.6%, v2 100.0%, v3 100.0%)
+004b5140	33.9	155	3	/O2 /Gy /EHsc	improved NOFILE -> 33.9% (deque range loop; v1 33.9%, v2 33.9%, v3 14.2%)
