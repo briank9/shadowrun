@@ -1,0 +1,3 @@
+00aad7b0	hkSimpleShapePhantom::vf0C	PARTIAL	18.7%	00aad7b0_hkSimpleShapePhantom_vf0C.cpp	3 compiled versions tested (v1=12.9%, v2=18.7%, v3=6.8%)
+00b68ca0	hkVehicleRaycastWheelCollide::vf02	PARTIAL	11.3%	00b68ca0_hkVehicleRaycastWheelCollide_vf02.cpp	3 compiled versions tested (v1=8.9%, v2=11.3%, v3=4.2%)
+00a821c0	Havok::hk_00a821c0	PARTIAL	5.2%	00a821c0_hk_00a821c0.cpp	3 compiled versions tested (v1=5.2%, v2=4.8%, v3=3.6%)
