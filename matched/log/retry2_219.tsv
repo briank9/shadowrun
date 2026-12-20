@@ -1,0 +1,3 @@
+009c37c0	85.9	PARTIAL	kept on main at 85.9%; tested 6 store orders/inlining (5 at 85.9%, read_store 7.6%)
+00b64ca0	85.8	PARTIAL	kept on main at 85.8%; tested RTM/Havok flags//arch:SSE2 (all 85.8%)
+00522ce0	85.7	PARTIAL	kept on main at 85.7%; tested RTM//O1 /Gy//arch:SSE2 (all 85.7%)
