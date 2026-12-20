@@ -1,0 +1,1 @@
+00685a70	63.5	784	5	/O2 /Gy /EHsc /arch:SSE2	kept main 63.5%; tried ss/cs swap (38.3%), StateName() (63.5%), local ss/cs (38.3%), non-volatile gc->state (63.3%), RTM (63.5%); gc/ch0/ss regalloc persists
