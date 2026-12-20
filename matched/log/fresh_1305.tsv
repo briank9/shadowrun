@@ -1,0 +1,3 @@
+0098b1b0	PARTIAL	23.1%	SEH CPUID + MXCSR probe; kept main 23.1%
+00b60e79	PARTIAL	23.1%	Havok 623B BuildConvexHull; kept main 23.1%
+00b8828d	MATCH	100.0%	// FLAGS: /O1 /Gy with int return (f_c & 1) == 1 emits exact 13B dec/neg/sbb/inc tail (23.1% -> 100.0% MATCH)

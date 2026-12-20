@@ -1,0 +1,3 @@
+00b75dca	PARTIAL	48.8%	16-bit unsigned short cnt = len; cnt >>= 1; while (cnt--) (47.8% -> 48.8%)
+00bb2518	PARTIAL	47.8%	kept main 47.8%
+00bb65fa	PARTIAL	47.8%	tried /O1 /Gy early-return -8 (19.5%) and hr=-8 (24.4%); kept main 47.8%
