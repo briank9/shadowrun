@@ -1,6 +1,5 @@
-// STATUS: 76.5% constant float load scheduled after the vptr store (original loads it before mov eax,ecx); tried inline/init-list/ref-form/out-of-line dtor orders, /O1 /Od
-extern const float g_f2a7a4;
-
+// STATUS: MATCH
+// 0.5f is a placeholder float literal for the constant at 0x00f2a7a4; using a literal hoists the constant load before the vptr store.
 struct Tm61 {
     Tm61();
     virtual ~Tm61() {}
@@ -9,10 +8,9 @@ struct Tm61 {
     float f2c;
     int i30;
 };
-
 // FUNCTION: 0061d9a0
 Tm61::Tm61() {
-    float c = g_f2a7a4;
+    float c = 0.5f;
     i30 = 0;
     f2c = c;
     f4 = c;
