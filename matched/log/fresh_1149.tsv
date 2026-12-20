@@ -1,0 +1,3 @@
+00b78103	MATCH	100.0%	00b78103_FUN_00b78103.cpp	54.9% -> 100.0% (51/51B): /O1 /Gy with new Unl6894_N12 + operator new calling Unl6894_Alloc12 and default ctor
+0060ffd0	PARTIAL	54.8%	0060ffd0_FUN_0060ffd0.cpp	unchanged at 54.8% (tested variants dropped to 45.2%)
+0081e8b0	PARTIAL	54.8%	0081e8b0_Obj_UpdateEntityState.cpp	unchanged at 54.8% (large 767B)

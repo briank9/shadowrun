@@ -1,0 +1,3 @@
+00bb9703	MATCH	100.0%	00bb9703_FUN_00bb9703.cpp	36.7% -> 100.0% (59/59B): __stdcall with o->p1c = s->b % 8 under /O1 /Gy
+00a82800	PARTIAL	36.5%	00a82800_FUN_00a82800.cpp	unchanged at 36.5% (large 767B Havok)
+00a8dd10	MATCH	100.0%	00a8dd10_Havok_FUN_00a8dd10.cpp	36.5% -> 100.0% (63/63B): plain backward for-loop dst[i]=src[i] under Havok flags
