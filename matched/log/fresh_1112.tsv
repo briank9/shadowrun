@@ -1,0 +1,3 @@
+0069d440	60.7	20	1	default	kept existing main partial (tried GetNext(ClassNode*), ClassLink casts, while/do-while, sp1; stuck at 60.7%)
+00741e10	60.7	0	1	default	kept existing main partial (1578B Obj_ClampFieldsDefaults)
+00b0c430	60.7	0	1	default	kept existing main partial (1040B Havok::Tri_ComputePlaneEquation)

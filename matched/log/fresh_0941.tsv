@@ -1,0 +1,3 @@
+0064a9e0	87.4	0	1	default	kept existing main partial (1077B Netlib::DyconetConnectionIndex::ctor_dtor)
+0067dd10	87.4	15	1	default	kept existing main partial (tried 8 local reorder/flag/sp1 variants; ebx/ebp swap stuck at 87.4%)
+008720a0	87.4	0	1	default	kept existing main partial (1551B sr::SmartlinkPrimitive::vf13)
