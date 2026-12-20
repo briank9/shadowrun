@@ -1,0 +1,3 @@
+00996100	18.7	PARTIAL	kept on main at 18.7%; tested cl 13.10 /Ob1 (18.7%), /O1 (13.1%), /Oi /Ot (18.7%)
+00979770	18.5	PARTIAL	kept on main at 18.5%; tested ret_this (2.8%), self local (18.5%), /O1 (12.9%), if/else (10.9%)
+0098e850	21.7	PARTIAL	_ReadWriteBarrier() before r->p1 = p1 lifts 18.5% -> 21.7% (7 variants tested)

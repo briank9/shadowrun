@@ -1,10 +1,12 @@
-// STATUS: 18.5% 151/157B, Arr4 lea/store scheduling diff on Event_AllocQueueAndSignal
+// STATUS: 21.7% _ReadWriteBarrier before r->p1 = p1 lifts from 18.5% (151/157B)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x0098e850
 
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* h);
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct Arr9 {
     int v[9];
 };
@@ -57,6 +59,7 @@ void Event_AllocQueueAndSignal(int p1, int p2, int p3, int p4, int p5, int p6, i
         s->b = p4;
         s->c = p5;
         s->d = p6;
+        _ReadWriteBarrier();
         r->p1 = p1;
         r->arr = a;
         r->s44 = s44;

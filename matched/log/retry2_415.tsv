@@ -1,0 +1,3 @@
+00b87547	27.0	PARTIAL	kept on main at 27.0%; tested 12 flag/temp/RTM/GS- variants (max 27.0%)
+009b7360	26.7	PARTIAL	kept on main at 26.7%; tested cl 13.10 /Ob1 (26.7%), /O1 (18.1%), /Oi /Ot (26.7%)
+00998210	26.6	PARTIAL	kept on main at 26.6%; tested cl 13.10 /Ob1 (26.6%), /O1 (12.7%), /Oi /Ot (26.6%)
