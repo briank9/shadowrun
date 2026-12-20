@@ -1,104 +1,182 @@
-// FUNCTION: 0x00a78230
-// STATUS: 0.3% (draft partial; hkMultiSphereTriangleAgent vf05)
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-#include <windows.h>
+// STATUS: 46.6% (1114/1122 bytes, x87 transform ordering, timer spills and stack slots differ)
+// FLAGS: /O2 /Gy
 #include <intrin.h>
+#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tlsMonitorStream; // 0x195b8f8
 
-extern DWORD DAT_0195b8f8;
-extern const char DAT_00f2f250[];
-
-struct hkVec4 { float x, y, z, w; };
-struct hkTransform { hkVec4 r0, r1, r2, t; };
-struct hkCdBody {
-    void* m_shape;
-    unsigned int m_shapeKey;
-    hkTransform* m_motion;
-    hkCdBody* m_parent;
+struct TimerCommand {
+    const char* name;
+    unsigned time;
+    int pad;
+    __forceinline void setTime() {
+        _ReadWriteBarrier();
+        time = (unsigned)__rdtsc();
+    }
 };
-struct hkProcessCollisionInput { float m_stepInfo; float m_tolerance; };
-struct hkContactMgrVtbl {
-    void* f0;
-    void* f1;
-    unsigned short (__stdcall *addContactPoint)(void* a, void* b, void* inp, void* out, int f, void* cp);
-    void* f3;
-    void (__stdcall *removeContactPoint)(unsigned short id, void* col);
-};
-struct hkContactMgr { hkContactMgrVtbl** vtbl; };
-struct hkCollisionOutput { float* m_points; void* m_col; };
-
-void Geom_TriangleSideTest(hkVec4* spheres, hkVec4* tri, void* cache, hkVec4* out);
-
-struct hkMultiSphereTriangleAgent {
-    void* vtbl;
+struct MonitorStream {
     int pad0;
-    hkContactMgr* m_contactMgr;
-    char m_cache[0x10];
-    unsigned short m_contactPointId[8];
-    void vf05(hkCdBody* bodyA, hkCdBody* bodyB, hkProcessCollisionInput* input, hkCollisionOutput* output);
+    char* cur;
+    int pad8;
+    char* end;
+    static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
 };
-
-static void hkTimerEnter(const char* name) {
-    char* tls = (char*)TlsGetValue(DAT_0195b8f8);
-    void** cur = *(void***)(tls + 4);
-    if (cur < *(void***)(tls + 0xc)) {
-        cur[0] = (void*)name;
-        cur[1] = (void*)(unsigned int)__rdtsc();
-        *(void***)(tls + 4) = cur + 3;
+__forceinline void markTime(const char* n) {
+    MonitorStream& s = MonitorStream::getInstance();
+    TimerCommand* h = (TimerCommand*)s.cur;
+    if (h < (TimerCommand*)s.end) {
+        h->name = n;
+        h->setTime();
+        s.cur = (char*)(h + 1);
     }
 }
 
-void hkMultiSphereTriangleAgent::vf05(hkCdBody* bodyA, hkCdBody* bodyB, hkProcessCollisionInput* input, hkCollisionOutput* output) {
-    hkTimerEnter("TtMultiSphereTri");
-    char* triShape = (char*)bodyB->m_shape;
-    hkTransform* tb = bodyB->m_motion;
-    hkVec4 tri[3];
-    for (int i = 2; i >= 0; --i) {
-        hkVec4* v = (hkVec4*)(triShape + 0x20 + i * 16);
-        tri[i].x = tb->t.x + v->x * tb->r0.x + v->y * tb->r1.x + v->z * tb->r2.x;
-        tri[i].y = tb->t.y + v->x * tb->r0.y + v->y * tb->r1.y + v->z * tb->r2.y;
-        tri[i].z = tb->t.z + v->x * tb->r0.z + v->y * tb->r1.z + v->z * tb->r2.z;
-        tri[i].w = 0.0f;
+struct hkQuadReal { float v[4]; };
+struct __declspec(align(16)) hkVector4 {
+    hkQuadReal q;
+    void setAddMul4(const hkVector4& a, const hkVector4& b, float t) {
+        q.v[0] = a(0) + b(0) * t;
+        q.v[1] = a(1) + b(1) * t;
+        q.v[2] = a(2) + b(2) * t;
+        q.v[3] = a(3) + b(3) * t;
     }
-    char* msShape = (char*)bodyA->m_shape;
-    hkTransform* ta = bodyA->m_motion;
-    int num = *(int*)(msShape + 0x10) - 1;
-    hkVec4 spheres[8];
-    for (int i = num; i >= 0; --i) {
-        hkVec4* v = (hkVec4*)(msShape + 0x20 + i * 16);
-        spheres[i].x = ta->t.x + v->x * ta->r0.x + v->y * ta->r1.x + v->z * ta->r2.x;
-        spheres[i].y = ta->t.y + v->x * ta->r0.y + v->y * ta->r1.y + v->z * ta->r2.y;
-        spheres[i].z = ta->t.z + v->x * ta->r0.z + v->y * ta->r1.z + v->z * ta->r2.z;
-        spheres[i].w = 0.0f;
+    hkVector4() {}
+    hkVector4(const hkVector4& o) { q = o.q; }
+    void operator=(const hkVector4& o) {
+        q.v[0] = o(0);
+        q.v[1] = o(1);
+        q.v[2] = o(2);
+        q.v[3] = o(3);
     }
-    for (int i = num; i >= 0; --i) {
-        float* src = (float*)(msShape + 0x2c + i * 16);
-        float sumR = *src + *(float*)(triShape + 0x10);
-        hkVec4 res[2];
-        Geom_TriangleSideTest(&spheres[i], tri, m_cache, res);
-        if (sumR + input->m_tolerance <= res[1].x) {
-            if (m_contactPointId[i] != 0xffff) {
-                (*m_contactMgr->vtbl)->removeContactPoint(m_contactPointId[i], output->m_col);
-                m_contactPointId[i] = 0xffff;
+    float& operator()(int i) { return q.v[i]; }
+    const float& operator()(int i) const { return q.v[i]; }
+};
+struct hkTransform {
+    hkVector4 c[3];
+    hkVector4 t;
+};
+
+static __forceinline void SetTransformedPos(hkVector4& o, const hkVector4& c0, const hkVector4& c1,
+                                              const hkVector4& c2, const hkVector4& tr, const hkVector4& b)
+{
+    float b0 = b(0);
+    float b1 = b(1);
+    float b2 = b(2);
+    o(0) = c0(0) * b0 + c1(0) * b1 + c2(0) * b2 + tr(0);
+    o(1) = c0(1) * b0 + c1(1) * b1 + c2(1) * b2 + tr(1);
+    o(2) = c0(2) * b0 + c1(2) * b1 + c2(2) * b2 + tr(2);
+    o(3) = 0.0f;
+}
+
+static __forceinline void TransformPoints(const hkTransform& t, const hkVector4* in, int n, hkVector4* out)
+{
+    hkVector4 c0 = t.c[0];
+    hkVector4 c1 = t.c[1];
+    hkVector4 c2 = t.c[2];
+    hkVector4 tr = t.t;
+    int i = n - 1;
+    do {
+        SetTransformedPos(out[i], c0, c1, c2, tr, in[i]);
+    } while (--i >= 0);
+}
+
+struct hkTriangleShape {
+    int pad0[4];
+    float radius;
+    hkVector4 vertices[3];
+};
+struct hkMultiSphereShape {
+    int pad0[4];
+    int numSpheres;
+    hkVector4 spheres[8];
+};
+struct hkCdBody {
+    const void* shape;
+    unsigned key;
+    const hkTransform* motion;
+};
+
+struct hkProcessCollisionInput { int pad0; float tolerance; };
+struct hkContactPoint {
+    hkVector4 position;
+    hkVector4 separatingNormal;
+    void setDistance(float d) { separatingNormal(3) = d; }
+};
+struct hkProcessCdPoint {
+    hkContactPoint contact;
+    unsigned id;
+};
+struct hkProcessCollisionOutput {
+    hkProcessCdPoint* next;
+    void* owner;
+    hkProcessCdPoint* reserveContactPoint() { return next; }
+    void commitContactPoint() { ++next; }
+};
+struct hkContactMgr {
+    virtual void v0();
+    virtual void v1();
+    virtual unsigned short addContactPoint(const hkCdBody& a, const hkCdBody& b, const hkProcessCollisionInput& in,
+                                           hkProcessCollisionOutput& out, const void* cache, const hkContactPoint& cp);
+    virtual int reserveContactPoints(int count);
+    virtual void removeContactPoint(unsigned short id, void* owner);
+};
+
+struct PointTriangleDistanceCache { float data[4]; };
+struct Contact { hkVector4 normal; float distance; };
+int Geom_TriangleSideTest(const hkVector4& p, const hkVector4* tri,
+                          const PointTriangleDistanceCache& cache, Contact& contact); // 0xaf95f0
+
+struct hkMultiSphereTriangleAgent {
+    enum { INVALID_CONTACT_ID = 0xffff };
+    int pad0[2];
+    hkContactMgr* mgr;
+    PointTriangleDistanceCache cache;
+    unsigned short ids[8];
+
+    void vf05(const hkCdBody& a, const hkCdBody& b, const hkProcessCollisionInput& in, hkProcessCollisionOutput& output);
+};
+
+// FUNCTION: 00a78230
+void hkMultiSphereTriangleAgent::vf05(const hkCdBody& a, const hkCdBody& b,
+                                      const hkProcessCollisionInput& in, hkProcessCollisionOutput& output)
+{
+    markTime("TtMultiSphereTri");
+    const hkTriangleShape* triangle = (const hkTriangleShape*)b.shape;
+    hkVector4 vertices[3];
+    const hkVector4* tri = triangle->vertices;
+    TransformPoints(*b.motion, tri, 3, vertices);
+
+    const hkMultiSphereShape* multi = (const hkMultiSphereShape*)a.shape;
+    int count = multi->numSpheres;
+    const hkVector4* sphere = multi->spheres;
+    hkVector4 centers[8];
+    TransformPoints(*a.motion, sphere, count, centers);
+
+    // Sphere data advances while contact IDs are visited in reverse order.
+    hkVector4* center = centers;
+    for (int i = count - 1; i >= 0; ++sphere, ++center, --i) {
+        float radius = (*sphere)(3) + triangle->radius;
+        Contact result;
+        Geom_TriangleSideTest(*center, vertices, cache, result);
+
+        const float threshold = radius + in.tolerance;
+        if (result.distance < threshold) {
+            hkProcessCdPoint* cp = output.reserveContactPoint();
+            const float offset = triangle->radius - result.distance;
+            cp->contact.position.setAddMul4(*center, result.normal, offset);
+            cp->contact.separatingNormal = result.normal;
+            cp->contact.setDistance(result.distance - radius);
+            if (ids[i] == INVALID_CONTACT_ID) {
+                ids[i] = mgr->addContactPoint(a, b, in, output, 0, cp->contact);
+                if (ids[i] == INVALID_CONTACT_ID) continue;
             }
-        } else {
-            float d = *(float*)(triShape + 0x10) - res[1].x;
-            float* p = output->m_points;
-            p[0] = spheres[i].x + d * res[0].x;
-            p[1] = spheres[i].y + d * res[0].y;
-            p[2] = spheres[i].z + d * res[0].z;
-            p[3] = spheres[i].w + d * res[0].w;
-            p[4] = res[0].x;
-            p[5] = res[0].y;
-            p[6] = res[0].z;
-            p[7] = res[1].x - sumR;
-            if (m_contactPointId[i] == 0xffff) {
-                unsigned short id = (*m_contactMgr->vtbl)->addContactPoint(bodyA, bodyB, input, output, 0, p);
-                m_contactPointId[i] = id;
-                if (id == 0xffff) continue;
-            }
-            output->m_points += 12;
-            p[8] = (float)(unsigned int)m_contactPointId[i];
+            output.commitContactPoint();
+            cp->id = ids[i];
+        } else if (ids[i] != INVALID_CONTACT_ID) {
+            mgr->removeContactPoint(ids[i], output.owner);
+            ids[i] = INVALID_CONTACT_ID;
         }
     }
-    hkTimerEnter(DAT_00f2f250);
+
+    markTime("Et");
 }

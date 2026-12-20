@@ -1,12 +1,14 @@
-// STATUS: 62.0% Player reference test, register allocation, event branch and lock cleanup differ.
+// STATUS: 90.0% 1320 of 1325 bytes, player lookup registers, lock cleanup and static vector initialization differ
 #define V4(s) virtual void s##a(); virtual void s##b(); virtual void s##c(); virtual void s##d();
 #define V16(s) V4(s##a) V4(s##b) V4(s##c) V4(s##d)
 
 struct Key {
     int a, b;
+    bool IsNull() const volatile;
     bool operator==(const Key& k) const { return a == k.a && b == k.b; }
 };
 extern Key g_nullKey;                              // 0x1277b08
+inline bool Key::IsNull() const volatile { return a == g_nullKey.a && b == g_nullKey.b; }
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -50,17 +52,18 @@ struct ModelRef {
     __forceinline Model* ResolveModel() { return (Model*)Resolve(&g_HandleTable[h & 0xffff], h); }
 };
 
+namespace sr { struct VTV; }
 struct Kind { int v; Kind(); Kind(const Kind&); };
 void __cdecl Order_Callback();                     // 0x7fc340
 struct OrderFormsrEvent {
     virtual void v00(); virtual void v01();
     virtual void Post(); // +0x8
     virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void SetTarget(int); // +0x18
+    virtual void SetTarget(int, sr::VTV*, sr::VTV*, int, int, int, int, int, int); // +0x18, ret 0x24
     char pad_4[0x80];
     int color;
     char pad_88[0x78];
-    OrderFormsrEvent(const Key&, const Kind&, int, int, const Mat&, int, int, void (__cdecl*)());
+    OrderFormsrEvent(const Key&, const Kind&, int, int, const Mat&, int, int, void (__cdecl*)()); // 0x7f9f50
     static void* operator new(unsigned size);       // 0x71e280
     static void operator delete(void*);
 };
@@ -80,7 +83,7 @@ struct Source {
     V16(v21) V4(v31) V4(v35) virtual void v39();
     virtual void Refresh(); // +0xe8
     char pad_4[0x108 - 4];
-    int count;
+    volatile int count;
     int pad_10c;
     PlayerRef* players;
     char pad_114[0x248 - 0x114];
@@ -124,7 +127,7 @@ struct VTV {
     void vf75(int);                                // 0x8e34c0
     V16(v00) V16(v10) V4(v20) virtual void v24();
     virtual void v25();
-    virtual int MakeTarget(VTV*, VTV*, int, int, int, int, int, int); // +0x98
+    virtual int MakeTarget(); // +0x98, the other eight pushes belong to SetTarget
     V16(v27)
     virtual void SetState(int, bool); // +0xdc
     V16(v38) V16(v48) V16(v58) V16(v68)
@@ -182,8 +185,7 @@ void Biped::vf75(int arg)
         src->Refresh();
         if (src->HasPlayers()) {
             int i = GetPlayerIndex();
-            PlayerRef* ref = src->count > i ? &src->players[i] : 0;
-            Player* player = ref ? ref->Get() : 0;
+            Player* player = src->count > i ? src->players[i].Get() : 0;
             if (player) {
                 int id = Connect_EnsureInitAndGet()->GetId();
                 player->Notify(id, 0.0f);
@@ -205,20 +207,23 @@ void Biped::vf75(int arg)
     UpdateState();
     if (!p->f9c9) SetState(8, false);
 
-    if (f988) {
+    bool active = f988;
+    if (active) {
         Game* game = g_game;
-        bool suppress = f988;
+        bool suppress = false;
         if (src) {
-            if (!src->Enabled() || !game->suppress) suppress = src->HasIndex();
-        } else suppress = false;
+            if (src->Enabled() && game->suppress) suppress = true;
+            else suppress = src->HasIndex();
+        }
         if (!suppress) {
             f340 = true;
             fa8 = 0.25f;
             f904 = true;
             if (!(p->effect == g_nullKey)) {
-                const Mat& mat = model.Get()->matrix;
+                Model* body = model.Get();
+                const Mat& mat = body->matrix;
                 OrderFormsrEvent* ev = new OrderFormsrEvent(p->effect, MakeKind(), 3, 0, mat, 0, 0, Order_Callback);
-                ev->SetTarget(MakeTarget(this, this, 0, 0, 0, 0, 0, 0));
+                ev->SetTarget(MakeTarget(), this, this, 0, 0, 0, 0, 0, 0);
                 ev->color = color;
                 ev->Post();
             }
@@ -230,7 +235,7 @@ void Biped::vf75(int arg)
         Model* obj = model.Get();
         if (obj && obj->type->IsA(g_modelType)) {
             if (!(p->key790 == g_nullKey)) obj->AddPair(0x132, p->key790);
-            if (!(p->key788 == g_nullKey)) obj->AddPair(0x131, p->key788);
+            if (!p->key788.IsNull()) obj->AddPair(0x131, p->key788);
         }
     }
     delta = Vec3(0.0f);
