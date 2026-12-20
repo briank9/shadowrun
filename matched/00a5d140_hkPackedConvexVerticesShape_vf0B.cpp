@@ -1,6 +1,6 @@
-// STATUS: 2.1% partial
+// STATUS: 2.6% partial
 // FUNCTION: 0x00a5d140
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// FLAGS: /O2 /Ob2 /GS-
 
 struct hkPackedConvexVerticesShape {
     char pad04[0x1C];
@@ -33,7 +33,7 @@ void hkPackedConvexVerticesShape::vf0B(const float* dir, float* out) {
     float sy = m_scaleY * dir[1];
     float sz = m_scaleZ * dir[2];
 
-    int numBlocks = (m_numVertices & 0xc0ffffff) / 4;
+    int numBlocks = ((int)(m_numVertices & 0xc0ffffff)) / 4;
     float bestDot[4] = { -3.402823466e+38f, -3.402823466e+38f, -3.402823466e+38f, -3.402823466e+38f };
     float bestIdx[4] = { 0.0f, 1.0f, 2.0f, 3.0f };
     float curIdx[4]  = { 0.0f, 1.0f, 2.0f, 3.0f };
