@@ -1,0 +1,3 @@
+00a99500	PARTIAL	21.7%	NOFILE -> 21.7%, reconstructed orthonormal basis from disassembly (3 variants tested)
+005f9e40	PARTIAL	16.8%	NOFILE -> 16.8%, reconstructed 0x498-frame function from disassembly (3 variants tested)
+00ae2040	PARTIAL	97.8%	NOFILE -> 97.8% (725/725B exact size), Havok setFrames c/a/d/b arg order + float s = inv
