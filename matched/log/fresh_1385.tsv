@@ -1,0 +1,3 @@
+00b4a5e0	Buffer_AllocFillBytes	PARTIAL	7.3%	00b4a5e0_Buffer_AllocFillBytes.cpp	baseline verified; 3 variants (3.6-7.3%) did not beat 7.3%
+00bd0cf0	FUN_00bd0cf0	PARTIAL	18.0%	00bd0cf0_FUN_00bd0cf0.cpp	improved from 7.2% to 18.0%; 3 variants tested
+00883ed0	FUN_00883ed0	MATCH	100.0%	00883ed0_FUN_00883ed0.cpp	improved from 7.1% to 100.0% (return this)

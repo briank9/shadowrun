@@ -1,4 +1,5 @@
-// STATUS: 42.3% Camera blend Start with constant speed; switch jump table layout and tail differ (208 vs 196 bytes)
+// STATUS: 42.3% baseline verified (Camera blend Start with zero_f4=0)
+// FUNCTION: 00978bb0
 struct Curve {
   void Init(int mode, float a, float b, float c, float d, int e, int f);
 };

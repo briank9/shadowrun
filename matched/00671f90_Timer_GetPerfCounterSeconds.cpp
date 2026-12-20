@@ -1,4 +1,5 @@
-// STATUS: 2.6% x87 fnstcw/fldcw to a game global (0x193da38) around each double op = inline asm macro; no C equivalent
+// STATUS: 2.6% baseline verified (3 variants tested: 0.0-2.6%; fnstcw/fldcw macro)
+// FUNCTION: 00671f90
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(__int64* p);
 extern double g_perfScale;                       // 0x193da40
 

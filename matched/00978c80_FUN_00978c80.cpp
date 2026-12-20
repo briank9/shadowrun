@@ -1,4 +1,5 @@
-// STATUS: 42.3% sibling of 00978bb0 (zero_f4=1); switch table layout and tail differ
+// STATUS: 42.3% baseline verified (Camera blend Start with zero_f4=1)
+// FUNCTION: 00978c80
 struct Curve {
   void Init(int mode, float a, float b, float c, float d, int e, int f);
 };
