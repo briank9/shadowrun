@@ -1,0 +1,3 @@
+0087ba30	FUN_0087ba30	MATCH	100.0%	0087ba30_FUN_0087ba30.cpp	improved from 21.0% to 100.0% MATCH (thiscall Manager::Update, not stdcall free function)
+00a615b0	Havok::FUN_00a615b0	PARTIAL	21.0%	00a615b0_FUN_00a615b0.cpp	baseline verified; 3 variants tested (v1=4.4%, v2=9.0%, v3=2.9%)
+00b99f33	Parse_SiuxHeaderRecords	PARTIAL	21.0%	00b99f33_Parse_SiuxHeaderRecords.cpp	baseline verified; 3 variants tested (v1=17.2%, v2=16.3%, v3=10.1%)
