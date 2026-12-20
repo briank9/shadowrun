@@ -1,4 +1,4 @@
-// STATUS: 96.1%
+// STATUS: MATCH
 // FUNCTION: 0x009cf080
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -149,16 +149,14 @@ AkInt32 AudioNode::Audio_SetupChannelPointers(OutPacket* pOut) {
     pOut->hdr = m_buf;
 
     float fBusVol;
-    if (m_iBusId == -1) {
-        fBusVol = 1.0f;
-    } else {
+    if (m_iBusId != -1) {
         fBusVol = g_pBusMgr->GetBusVol(m_iBusId);
+    } else {
+        fBusVol = 1.0f;
     }
 
     float fVol = fBusVol * m_fNextVol;
-    if (fVol >= 1.0f) {
-        fVol = 1.0f;
-    }
+    fVol = fVol < 1.0f ? fVol : 1.0f;
     pOut->vol[0] = fVol;
     pOut->vol[1] = fVol;
     pOut->vol[2] = fVol;
@@ -166,9 +164,7 @@ AkInt32 AudioNode::Audio_SetupChannelPointers(OutPacket* pOut) {
     pOut->vol[5] = fVol;
 
     float fPrevVol = m_fPrevBusVol * m_fPrevVol;
-    if (fPrevVol >= 1.0f) {
-        fPrevVol = 1.0f;
-    }
+    fPrevVol = fPrevVol < 1.0f ? fPrevVol : 1.0f;
     pOut->prevVol[0] = fPrevVol;
     pOut->prevVol[1] = fPrevVol;
     pOut->prevVol[2] = fPrevVol;
@@ -176,15 +172,11 @@ AkInt32 AudioNode::Audio_SetupChannelPointers(OutPacket* pOut) {
     pOut->prevVol[5] = fPrevVol;
 
     float fLfe = fBusVol * m_fNextLfe;
-    if (fLfe >= 1.0f) {
-        fLfe = 1.0f;
-    }
+    fLfe = fLfe < 1.0f ? fLfe : 1.0f;
     pOut->vol[3] = fLfe;
 
     float fPrevLfe = m_fPrevLfe * m_fPrevBusVol;
-    if (fPrevLfe >= 1.0f) {
-        fPrevLfe = 1.0f;
-    }
+    fPrevLfe = fPrevLfe < 1.0f ? fPrevLfe : 1.0f;
     pOut->prevVol[3] = fPrevLfe;
 
     m_fPrevBusVol = fBusVol;

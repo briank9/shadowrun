@@ -48028,8 +48028,8 @@ matched/009a5fb0_Wwise_Class_ResetDefaults.cpp	eaf8d98d2ab2	009a5fb0	Wwise::Clas
 matched/009a5fd0_Wwise_FUN_009a5fd0.cpp	929bfe6def74	009a5fd0	Wwise_FUN_009a5fd0	100.0	1
 matched/009a5fe0_Interp_CreateTables.cpp	fa2cd2f04ab8	009a5fe0	Wwise::Interp_CreateTables	100.0	665
 matched/009a6280_Pool_DestroyBuffers.cpp	becdb8832d4d	009a6280	Wwise::Pool_DestroyBuffers	100.0	330
-matched/009a63d0_Wwise_Curve_EvaluateByMode.cpp	2e69b78fb290	009a63d0	Wwise::Curve_EvaluateByMode	99.6	532
-matched/009a65f0_Wwise_Tween_EvaluateEasing.cpp	c42f0b850148	009a65f0	Wwise::Tween_EvaluateEasing	99.6	532
+matched/009a63d0_Wwise_Curve_EvaluateByMode.cpp	36d40f20470f	009a63d0	Wwise::Curve_EvaluateByMode	100.0	532
+matched/009a65f0_Wwise_Tween_EvaluateEasing.cpp	2137cc9914b3	009a65f0	Wwise::Tween_EvaluateEasing	100.0	532
 matched/009a6810_Wwise_Wrap_CurveEvaluateA.cpp	2c05f73a06c5	009a6810	Wwise::Wrap_CurveEvaluateA	100.0	7
 matched/009a6820_Math_ClampNaN.cpp	4ebaf9fb9185	009a6820	Wwise::Math_ClampNaN	100.0	194
 matched/009a68f0_Wwise_Wrap_CurveEvalInterp.cpp	ff82858d5fad	009a68f0	Wwise::Wrap_CurveEvalInterp	100.0	8
@@ -49235,7 +49235,7 @@ matched/009bfbc0_Wwise_FUN_009bfbc0.cpp	f6f4fab192f7	009bfbc0	Wwise_FUN_009bfbc0
 matched/009bfbf0_Obj_ResetFieldsDefault.cpp	342a27af831c	009bfbf0	Wwise::Obj_ResetFieldsDefault	100.0	33
 matched/009bfc20_Wwise_Pool_FreeBufferAndReset.cpp	83cc18f43832	009bfc20	Wwise::Pool_FreeBufferAndReset	100.0	55
 matched/009bfc60_Wwise_Obj_FreeBufferAndReset.cpp	6cd3a9dae67f	009bfc60	Wwise::Obj_FreeBufferAndReset	100.0	56
-matched/009bfca0_Wwise_Param_ReadTypedRangeValue.cpp	c813f8cb80c1	009bfca0	Wwise::Param_ReadTypedRangeValue	93.5	460
+matched/009bfca0_Wwise_Param_ReadTypedRangeValue.cpp	32e4e150fc37	009bfca0	Wwise::Param_ReadTypedRangeValue	100.0	460
 matched/009bfe70_Wwise_FUN_009bfe70.cpp	4595fa1df4f8	009bfe70	Wwise_FUN_009bfe70	100.0	68
 matched/009bfec0_Wwise_FUN_009bfec0.cpp	7bdf7e747e66	009bfec0	Wwise_FUN_009bfec0	100.0	43
 matched/009bfef0_Wwise_FUN_009bfef0.cpp	7ee1ea6955e6	009bfef0	Wwise_FUN_009bfef0	100.0	1
@@ -50021,7 +50021,7 @@ matched/009cecf0_Wwise_FUN_009cecf0.cpp	09f9ec2ff555	009cecf0	Wwise_FUN_009cecf0
 matched/009ced30_Wwise_Timer_GetTicks.cpp	f70cf563d0ca	009ced30	Wwise::Timer_GetTicks	100.0	74
 matched/009ced80_Map_FindOrAllocNode_009ced80.cpp	92abcf76e366	009ced80	Wwise::Map_FindOrAllocNode_009ced80	100.0	67
 matched/009cedd0_AudioStream_SwitchSource.cpp	0994a9375e35	009cedd0	Wwise::AudioStream_SwitchSource	100.0	683
-matched/009cf080_Wwise_Audio_SetupChannelPointers.cpp	6ed6365f59aa	009cf080	Wwise::Audio_SetupChannelPointers	96.1	672
+matched/009cf080_Wwise_Audio_SetupChannelPointers.cpp	20e089013809	009cf080	Wwise::Audio_SetupChannelPointers	100.0	672
 matched/009cf320_Wwise_FUN_009cf320.cpp	8cd35956c339	009cf320	Wwise_FUN_009cf320	100.0	45
 matched/009cf350_Wwise_FUN_009cf350.cpp	934556fcceaf	009cf350	Wwise_FUN_009cf350	100.0	64
 matched/009cf390_Wwise_Curve_ComputeSegmentDeltas.cpp	df7d366b7d12	009cf390	Wwise::Curve_ComputeSegmentDeltas	100.0	121

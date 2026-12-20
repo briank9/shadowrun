@@ -1,4 +1,4 @@
-// STATUS: 99.6% 2B diff in 9-case switch (532/532B exact size)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -48,13 +48,13 @@ float CurveEvaluator::Curve_EvaluateByMode(float t, float start, float end, int 
         if (t < 0.5)
             res = m_c0c->Evaluate(t + t) * 0.5f;
         else
-            res = (1.0f - m_c0c->Evaluate(1.0f - ((t - 0.5f) + (t - 0.5f)))) * 0.5f + 0.5f;
+            { res = (1.0f - m_c0c->Evaluate(1.0f - ((t - 0.5f) + (t - 0.5f)))) * 0.5f; res += 0.5f; }
         break;
     case 3:
         if (t < 0.5)
             res = (1.0f - m_c0c->Evaluate(1.0f - (t + t))) * 0.5f;
         else
-            res = m_c0c->Evaluate((t - 0.5f) + (t - 0.5f)) * 0.5f + 0.5f;
+            { res = m_c0c->Evaluate((t - 0.5f) + (t - 0.5f)) * 0.5f; res += 0.5f; }
         break;
     }
     return (end - start) * res + start;

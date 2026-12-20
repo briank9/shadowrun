@@ -1,4 +1,4 @@
-// STATUS: 93.5% switch/tail diff (460/460B exact size)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -106,11 +106,12 @@ int Target::Param_ReadTypedRangeValue(Param* p, unsigned int now) {
     int id = p->m_id;
     if (m_ids.Find(id) == 0) {
         int* slot = m_ids.AddLast();
-        if (slot == 0) {
+        if (slot) {
+            *slot = id;
+            m_count++;
+        } else {
             return 2;
         }
-        *slot = id;
-        m_count++;
     }
     return res;
 }

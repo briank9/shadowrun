@@ -1,35 +1,35 @@
 # Matching progress
 
-_Updated 2026-12-20 08:30 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-20 08:37 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 67,806 | 71,469 | `███████████████████░` 94.87% |
-| **Code bytes** | 5,354,405 | 8,337,827 | `█████████████░░░░░░░` 64.22% |
-| Close (90-99.9%) | 557 | | |
+| **Functions** | 67,810 | 71,469 | `███████████████████░` 94.88% |
+| **Code bytes** | 5,356,601 | 8,337,827 | `█████████████░░░░░░░` 64.24% |
+| Close (90-99.9%) | 553 | | |
 
 ## Over time
 
-![history](history.svg?v=67806)
+![history](history.svg?v=67810)
 
-Recent pace: **119 functions/hour** (at this pace the remaining 3,663 would take ~1 days).
+Recent pace: **119 functions/hour** (at this pace the remaining 3,659 would take ~1 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=67806)
+![by function size](sizes.svg?v=67810)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 21,305 | 21,393 | `███████████████` 99.6% |
 | 16-63 | 27,784 | 28,155 | `███████████████` 98.7% |
 | 64-127 | 9,421 | 9,991 | `██████████████░` 94.3% |
-| 128-511 | 7,720 | 9,061 | `█████████████░░` 85.2% |
-| 512-2047 | 1,504 | 2,480 | `█████████░░░░░░` 60.6% |
+| 128-511 | 7,721 | 9,061 | `█████████████░░` 85.2% |
+| 512-2047 | 1,507 | 2,480 | `█████████░░░░░░` 60.8% |
 | 2048+ | 72 | 389 | `███░░░░░░░░░░░░` 18.5% |
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=67806)
+![top contributors](top_contributors.svg?v=67810)
 
 
 ## By game area (largest 25, by name prefix)
@@ -39,7 +39,7 @@ Recent pace: **119 functions/hour** (at this pace the remaining 3,663 would take
 | `unnamed (FUN_...)` | 26,188 | 26,741 | `███████████████` 97.9% |
 | `Havok` | 6,447 | 7,343 | `█████████████░░` 87.8% |
 | `StaticInit` | 7,286 | 7,289 | `███████████████` 100.0% |
-| `Wwise` | 3,810 | 4,262 | `█████████████░░` 89.4% |
+| `Wwise` | 3,814 | 4,262 | `█████████████░░` 89.5% |
 | `Obj` | 1,445 | 1,510 | `██████████████░` 95.7% |
 | `std::bad_alloc` | 1,308 | 1,380 | `██████████████░` 94.8% |
 | `Wrap` | 958 | 971 | `███████████████` 98.7% |
@@ -64,7 +64,7 @@ Recent pace: **119 functions/hour** (at this pace the remaining 3,663 would take
 
 ## Who is working on what
 
-_As of 2026-12-20 13:31 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-20 13:38 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
@@ -78,18 +78,18 @@ _As of 2026-12-20 13:31 UTC (updated with every claim, renew and batch commit; a
 
 | address | function | bytes |
 |---|---|---:|
-| [00aaec70](../matched/00aaec70_Havok_FUN_00aaec70.cpp) | `Havok_FUN_00aaec70` | 12 |
-| [00658790](../matched/00658790_FUN_00658790.cpp) | `FUN_00658790` | 10 |
-| [004bc9c0](../matched/004bc9c0_FUN_004bc9c0.cpp) | `FUN_004bc9c0` | 21 |
-| [004b60d0](../matched/004b60d0_IO_ClientUser_EISDActionUser_vf02.cpp) | `IO::ClientUser::EISDActionUser::vf02` | 19 |
-| [004b5ff0](../matched/004b5ff0_IO_ClientUser_EISDInputUser_vf02.cpp) | `IO::ClientUser::EISDInputUser::vf02` | 19 |
 | [00bcfcd0](../matched/00bcfcd0_FUN_00bcfcd0.cpp) | `FUN_00bcfcd0` | 26 |
+| [00658790](../matched/00658790_FUN_00658790.cpp) | `FUN_00658790` | 10 |
+| [004b60d0](../matched/004b60d0_IO_ClientUser_EISDActionUser_vf02.cpp) | `IO::ClientUser::EISDActionUser::vf02` | 19 |
+| [004bc9c0](../matched/004bc9c0_FUN_004bc9c0.cpp) | `FUN_004bc9c0` | 21 |
+| [004b5ff0](../matched/004b5ff0_IO_ClientUser_EISDInputUser_vf02.cpp) | `IO::ClientUser::EISDInputUser::vf02` | 19 |
+| [00aaec70](../matched/00aaec70_Havok_FUN_00aaec70.cpp) | `Havok_FUN_00aaec70` | 12 |
 | [00bc40c0](../matched/00bc40c0_FUN_00bc40c0.cpp) | `FUN_00bc40c0` | 595 |
 | [00564600](../matched/00564600_Connect_ParamErrorBase_ctor_dtor.cpp) | `Connect::ParamErrorBase::ctor_dtor` | 518 |
 | [0056d6b0](../matched/0056d6b0_Connect_ParamErrorBase_ctor_dtor.cpp) | `Connect::ParamErrorBase::ctor_dtor` | 518 |
-| [00a70640](../matched/00a70640_Havok_FUN_00a70640.cpp) | `Havok_FUN_00a70640` | 528 |
 | [00a6e7e0](../matched/00a6e7e0_Havok_FUN_00a6e7e0.cpp) | `Havok_FUN_00a6e7e0` | 528 |
+| [00a70640](../matched/00a70640_Havok_FUN_00a70640.cpp) | `Havok_FUN_00a70640` | 528 |
+| [00a86100](../matched/00a86100_hkSymmetricAgent_hkShapeCollectionAgent_ctor_dtor.cpp) | `hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor` | 435 |
 | [00a683e0](../matched/00a683e0_hkConvexVerticesShape_ctor_dtor.cpp) | `hkConvexVerticesShape::ctor_dtor` | 436 |
 | [005a33b0](../matched/005a33b0_Bounds_ComputeMinMaxAABB.cpp) | `Bounds_ComputeMinMaxAABB` | 436 |
-| [00a86100](../matched/00a86100_hkSymmetricAgent_hkShapeCollectionAgent_ctor_dtor.cpp) | `hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor` | 435 |
 | [0083bdd0](../matched/0083bdd0_FUN_0083bdd0.cpp) | `FUN_0083bdd0` | 105 |
