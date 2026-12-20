@@ -1,0 +1,4 @@
+addr	variant	score	notes
+0042ef40	g6_1094_v1	79.7%	g->Id() directly inside Join (821/818B, ties main 79.7%)
+0042ef40	g6_1095_v2	79.7%	COMPILER: RTM on main (821/818B, ties main 79.7%)
+0042ef40	g6_1096_v3	73.9%	g_1279fd8->f1c inline in Join (832/818B)
