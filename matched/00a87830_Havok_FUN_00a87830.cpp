@@ -1,51 +1,12 @@
-// STATUS: PARTIAL (88.2%)
-// FLAGS: /O2 /Oy /Gy
-struct hkThreadMemory {
-    void* __thiscall allocateChunk(int nbytes, int type);
-};
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long g_tlsIndex;
-
-static inline hkThreadMemory& getThreadMemory()
-{
-    return *(hkThreadMemory*)TlsGetValue(g_tlsIndex);
-}
-
-struct hkArrayBase {
-    void* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-};
-
-extern "C" void __cdecl initArray(hkArrayBase* a);
-
-struct Base {
-    unsigned short m_memSizeAndFlags;
-    unsigned short m_referenceCount;
-    void* m_p1;
-    void* m_p2;
-
-    virtual ~Base() {}
-    Base(void* p1) : m_memSizeAndFlags(0x1c), m_referenceCount(1), m_p1(p1) {}
-};
-
-struct Derived : public Base {
-    hkArrayBase m_arr;
-
-    Derived(void** a, void* b) : Base(b)
-    {
-        m_p2 = *a;
-        initArray(&m_arr);
-    }
-};
-
-// FUNCTION: 00a87830
-Derived* __cdecl create_obj(void** a, void* b)
-{
-    Derived* d = (Derived*)getThreadMemory().allocateChunk(0x1c, 0x1d);
-    d->Derived::Derived(a, b);
-    return d;
-}
+// FLAGS: /O2 /Gy
+struct Po { void* A(int, int); };
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
+extern unsigned g_tls;
+struct RO { virtual void v(); unsigned short sz; short rc; RO() : rc(1) {} __forceinline void* operator new(unsigned n) { Po* q = (Po*)TlsGetValue(g_tls); RO* p = (RO*)q->A(n, 0x1d); p->sz = (unsigned short)n; return p; } void operator delete(void*); };
+struct Ar { void* d; int n; int c; Ar() : d(0), n(0), c(0x80000000) {} };
+void In(Ar*);
+struct Ag : RO { int d; Ag(int m) : d(m) {} virtual void v(); };
+struct A0 : Ag { int x; Ar a; __forceinline A0(const int& c, int y) : Ag(y) { x = c; In(&a); } virtual void v(); };
+struct A1 : A0 { __forceinline A1(const int& c, int y) : A0(c, y) {} virtual void v(); };
+// FUNCTION: 00a87830?F@@YAPAXHHABHH@Z
+void* F(int, int, const int& c, int d) { return new A1(c, d); }

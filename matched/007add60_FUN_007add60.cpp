@@ -1,31 +1,9 @@
-// STATUS: 62.2% handle-table copy: orig reloads handle between the two local stores and uses explicit branches, not 64-bit compare join
-struct HEnt { unsigned first; unsigned second; };
-extern HEnt g_HandleTab[];                 // 0x011e8cf0
-extern int g_flag_1942c1c;
-struct Obj {
-    char pad_0[0xe78];
-    unsigned handle;                       // +0xe78
-    void ClearFlagsAndNotify(unsigned f);  // 0x5481c0
-    void Fn();
-};
-
+// FLAGS: /O2 /Gy /arch:SSE2
+struct HE { void* obj; unsigned tag; };
+extern HE g_HT[];
+template<class T> __forceinline T* Rsv(const unsigned& h0) { volatile HE* q = &g_HT[h0 & 0xffff]; void* o = q->obj; unsigned t = q->tag; volatile HE e; e.obj = o; unsigned hh = h0; e.tag = t; unsigned __int64 a = e.tag; unsigned __int64 b = hh; if (a == b) return (T*)e.obj; return 0; }
+struct Ob { void Cf(unsigned); };
+extern int g_fl;
+struct O { char p[0xe78]; unsigned h; void F(); };
 // FUNCTION: 007add60
-void Obj::Fn() {
-    int fl = g_flag_1942c1c;
-    volatile HEnt e;
-    unsigned idx = handle & 0xffff;
-    HEnt* p = &g_HandleTab[idx];
-    e.first = p->first;
-    unsigned hh = handle;
-    e.second = p->second;
-    unsigned __int64 a = e.second;
-    unsigned __int64 b = hh;
-    Obj* o = 0;
-    if (a == b) o = (Obj*)(unsigned)e.second;
-    if (o != 0) {
-        if (fl != 0) {
-            o->ClearFlagsAndNotify(0x400);
-            handle = 0;
-        }
-    }
-}
+void O::F() { int f = g_fl; Ob* o = Rsv<Ob>(h); if (f && o) { o->Cf(0x400); h = 0; } }

@@ -1,45 +1,9 @@
-// FUNCTION: 0x00a6cb70
-// FLAGS: /O2 /Gy /EHsc
-struct Hit {
-    float a, b, c, d;
-    float m_frac;
-    int m_id;
-};
-struct Node {
-    char pad[0xc];
-    Node* m_parent;
-};
-extern void __cdecl CopyPath(void* dst, int n, Node* node);
-
-struct hkClosestRayHitCollector {
-    void* m_vtbl;
-    float m_earlyOut;
-    char pad8[8];
-    float m_10, m_14, m_18, m_1c, m_20;
-    int m_24;
-    char pad28[8];
-    char m_30[0x30];
-    Node* m_root;
-
-    void vf00(Node* node, const Hit* hit);
-};
-
-void hkClosestRayHitCollector::vf00(Node* node, const Hit* hit) {
-    if (hit->m_frac < m_20) {
-        m_10 = hit->a;
-        m_14 = hit->b;
-        m_18 = hit->c;
-        m_1c = hit->d;
-        m_20 = hit->m_frac;
-        m_24 = hit->m_id;
-        CopyPath(m_30, 8, node);
-        Node* cur = node;
-        Node* p = node->m_parent;
-        while (p != 0) {
-            cur = p;
-            p = p->m_parent;
-        }
-        m_root = cur;
-        m_earlyOut = hit->m_frac;
-    }
-}
+// FLAGS: /O2 /Gy
+struct Nd { int q[3]; Nd* pa; const Nd* Rt() const { const Nd* n = this; while (n->pa) n = n->pa; return n; } };
+struct V4 { float x, y, z, w; V4& operator=(const V4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
+struct Ht { V4 n; float f; int id; };
+void Cp(const Nd*, int, int*);
+void C2(int*, int, const Nd*);
+struct O { int v; float eo; int q[2]; Ht h; int z[2]; int k[12]; const Nd* r; void F(const Nd* n, const Ht& x); };
+// FUNCTION: 00a6cb70
+void O::F(const Nd* n, const Ht& x) { if (x.f < h.f) { h.n = x.n; h.f = x.f; h.id = x.id; C2(k, 8, n); r = n->Rt(); eo = x.f; } }

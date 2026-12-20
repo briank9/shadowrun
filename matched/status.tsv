@@ -7910,7 +7910,7 @@ matched/004be290_FUN_004be290.cpp	724678d8c960	004be290	FUN_004be290	100.0	15
 matched/004be2a0_FUN_004be2a0.cpp	073aa22c46d2	004be2a0	FUN_004be2a0	100.0	16
 matched/004be2b0_FUN_004be2b0.cpp	34170e57db0d	004be2b0	FUN_004be2b0	100.0	8
 matched/004be2c0_FUN_004be2c0.cpp	03e4499a7e17	004be2c0	FUN_004be2c0	100.0	3
-matched/004be2d0_HalfToFloat.cpp	e226e0ad043a	004be2d0	FUN_004be2d0	60.4	106
+matched/004be2d0_HalfToFloat.cpp	1e5194001efd	004be2d0	FUN_004be2d0	100.0	106
 matched/004be340_FUN_004be340.cpp	67638063638a	004be340	FUN_004be340	100.0	48
 matched/004be370_FUN_004be370.cpp	872cb96c2e3e	004be370	FUN_004be370	100.0	31
 matched/004be390_FUN_004be390.cpp	18c8500d8e27	004be390	FUN_004be390	100.0	31
@@ -20676,7 +20676,7 @@ matched/00611420_Havok__Collidable__vf51.cpp	0c378f5c2635	00611420	Havok::Collid
 matched/00611480_Havok__Collidable__vf52.cpp	72bb846ef050	00611480	Havok::Collidable::vf52	100.0	96
 matched/006114e0_Havok_Collidable_vf53.cpp	382041c877e9	006114e0	Havok::Collidable::vf53	100.0	96
 matched/00611540_Havok__Collidable__vf54.cpp	80cf52566da1	00611540	Havok::Collidable::vf54	100.0	101
-matched/006115b0_Havok_Collidable_vf56.cpp	284c84e859bf	006115b0	Havok::Collidable::vf56	55.8	138
+matched/006115b0_Havok_Collidable_vf56.cpp	74b7fa33057e	006115b0	Havok::Collidable::vf56	100.0	138
 matched/00611640_Havok_Collidable_vf55.cpp	356c35a631f9	00611640	Havok::Collidable::vf55	100.0	101
 matched/006116b0_Pose_QueryAndForward.cpp	335debd4182f	006116b0	Pose_QueryAndForward	100.0	259
 matched/006117c0_Havok__Collidable__vf4D.cpp	5b3b5b27f0a9	006117c0	Havok::Collidable::vf4D	100.0	111
@@ -32959,7 +32959,7 @@ matched/007ada00_Class_ComputeBlendFactor.cpp	a8c3271b4a3d	007ada00	Class_Comput
 matched/007adb30_Obj_CheckHandleCode33.cpp	7792d0587ad2	007adb30	Obj_CheckHandleCode33	100.0	101
 matched/007adba0_sr_Biped_vf71.cpp	e8af7bc10359	007adba0	sr::Biped::vf71	100.0	257
 matched/007adcb0_Light_ToggleFlashlight.cpp	caa1438e9104	007adcb0	Light_ToggleFlashlight	100.0	175
-matched/007add60_FUN_007add60.cpp	e832c8ffc0df	007add60	FUN_007add60	62.2	111
+matched/007add60_FUN_007add60.cpp	ece2e3d844ae	007add60	FUN_007add60	100.0	111
 matched/007addd0_FUN_007addd0.cpp	a737311c3756	007addd0	FUN_007addd0	100.0	77
 matched/007ade20_Table_IsEntryActive.cpp	07019455128d	007ade20	Table_IsEntryActive	100.0	97
 matched/007ade90_Table_IsEntryInactive.cpp	335582b3ab0b	007ade90	Table_IsEntryInactive	100.0	13
@@ -49924,7 +49924,7 @@ matched/009cb590_Wwise_Audio_FreeBuffers.cpp	0f9fea1c3fa2	009cb590	Wwise::Audio_
 matched/009cb600_Wwise_Audio_RegisterKeyIfAbsent.cpp	f64e10d82507	009cb600	Wwise::Audio_RegisterKeyIfAbsent	51.4	109
 matched/009cb670_Wwise_Table_LookupAndInsertStatus.cpp	b7e2d38f05ed	009cb670	Wwise::Table_LookupAndInsertStatus	45.5	101
 matched/009cb6e0_Wwise_Table_DispatchById.cpp	202c15c82380	009cb6e0	Wwise::Table_DispatchById	71.1	97
-matched/009cb750_Wwise_Callback_LookupAndInvoke.cpp	34faaeef8bb2	009cb750	Wwise::Callback_LookupAndInvoke	74.8	111
+matched/009cb750_Wwise_Callback_LookupAndInvoke.cpp	a0b450a6f51b	009cb750	Wwise::Callback_LookupAndInvoke	100.0	111
 matched/009cb7c0_Dispatch_InvokeTableEntry.cpp	56a0478ec4b2	009cb7c0	Wwise::Dispatch_InvokeTableEntry	100.0	144
 matched/009cb850_Wwise_FUN_009cb850.cpp	e920a961b874	009cb850	Wwise_FUN_009cb850	100.0	10
 matched/009cb860_Wwise_FUN_009cb860.cpp	3777905ce78c	009cb860	Wwise_FUN_009cb860	100.0	10
@@ -52736,7 +52736,7 @@ matched/00a6ca90_Havok_FUN_00a6ca90.cpp	8b0b4ee07799	00a6ca90	Havok_FUN_00a6ca90
 matched/00a6cb00_Havok_FUN_00a6cb00.cpp	4df812401215	00a6cb00	Havok_FUN_00a6cb00	100.0	24
 matched/00a6cb20_hkBoxShape_vf05.cpp	ed6749d83e37	00a6cb20	hkBoxShape::vf05	100.0	8
 matched/00a6cb30_hkBoxShape_vf00.cpp	a45a9847d31a	00a6cb30	hkBoxShape::vf00	100.0	49
-matched/00a6cb70_hkClosestRayHitCollector_vf00.cpp	94a91c983f11	00a6cb70	hkClosestRayHitCollector::vf00	93.7	111
+matched/00a6cb70_hkClosestRayHitCollector_vf00.cpp	ff01905ccc0e	00a6cb70	hkClosestRayHitCollector::vf00	100.0	111
 matched/00a6cbe0_hkWorldRayCaster_vf01.cpp	6376ba1fa10b	00a6cbe0	hkWorldRayCaster::vf01	11.6	380
 matched/00a6cd60_Havok_RayCastProfiled.cpp	f7ac1bbceb9f	00a6cd60	Havok_RayCastProfiled	100.0	259
 matched/00a6ce70_Raycast_GetCachedTlsEntry.cpp	e4031d63b034	00a6ce70	Raycast_GetCachedTlsEntry	100.0	259
@@ -53314,7 +53314,7 @@ matched/00a87530_hkListAgent_vf02.cpp	d55599c37541	00a87530	hkListAgent::vf02	10
 matched/00a87570_Havok_FUN_00a87570.cpp	2f230535ab68	00a87570	Havok_FUN_00a87570	100.0	69
 matched/00a875c0_hkListAgent_vf05.cpp	af3942891109	00a875c0	hkListAgent::vf05	21.9	521
 matched/00a877d0_Havok_FUN_00a877d0.cpp	bda72408c71b	00a877d0	Havok_FUN_00a877d0	66.7	96
-matched/00a87830_Havok_FUN_00a87830.cpp	6fd26734406c	00a87830	Havok_FUN_00a87830	88.2	102
+matched/00a87830_Havok_FUN_00a87830.cpp	f30ffef4cd0b	00a87830	Havok_FUN_00a87830	100.0	102
 matched/00a878a0_Havok_RegisterFlipAgentsA.cpp	7869b85e7f14	00a878a0	Havok_RegisterFlipAgentsA	100.0	129
 matched/00a87930_hkBaseObject__ctor_dtor_a87930.cpp	8f3007cf6bab	00a87930	hkBaseObject::ctor_dtor	100.0	60
 matched/00a87970_hkBaseObject__ctor_dtor_a87970.cpp	01269674b9ce	00a87970	hkBaseObject::ctor_dtor	100.0	60
