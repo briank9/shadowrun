@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 009dbd90
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /EHsc
@@ -64,10 +65,10 @@ int AkStdStm::Read(void* in_pBuffer, unsigned int in_uReqSize, bool in_bWait, si
     if (in_uReqSize % uBlockSize != 0) {
         return 2;
     }
-    b2 = 0;
-    pBuffer = in_pBuffer;
     uSizeRead = 0;
     uReqSize = in_uReqSize;
+    b2 = 0;
+    pBuffer = in_pBuffer;
     uPriority = in_priority;
 
     AkDevice* dev = pDevice;
