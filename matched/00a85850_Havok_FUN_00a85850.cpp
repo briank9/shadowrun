@@ -1,6 +1,6 @@
-// STATUS: 33.8%
-// FUNCTION: 0x00a85850
+// STATUS: MATCH (placement new (&m_arr) Arr_a85850() emits exact cmp esi, eax / je null check, 77/77B)
 // FLAGS: /O2 /Gy
+inline void* operator new(unsigned, void* p) { return p; }
 struct Arr_a85850 {
     int m_0;
     int m_4;
@@ -22,12 +22,11 @@ struct Havok_a85850 {
     unsigned short m_86;
     void init(int x);
 };
+// FUNCTION: 0x00a85850
 void Havok_a85850::init(int x) {
     fn_b0d1b0(&m_arr, m_8, x);
     m_84 = 0;
-    m_arr.m_0 = 0;
-    m_arr.m_4 = 0;
-    m_arr.m_8 = 0x80000000;
+    new (&m_arr) Arr_a85850();
     fn_af68b0(&m_arr);
     m_3c = 0.0f;
     m_86 = 0x19;
