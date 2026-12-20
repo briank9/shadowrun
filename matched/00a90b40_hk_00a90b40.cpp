@@ -1,5 +1,5 @@
-// STATUS: 1.5% partial struct initializer (282B vs 1025B)
-// FLAGS: /O2 /Gy
+// STATUS: 3.5% partial struct initializer (282B vs 1025B)
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
 
 struct hkContactInfo {
     float f0;
@@ -51,9 +51,11 @@ struct hkObj {
 // FUNCTION: 00a90b40
 void __thiscall hkObj::hk_00a90b40(const hkContactInfo* info) {
     m_d04 = info->f2;
+    hkSubBlock* src = (hkSubBlock*)&m_f0;
     m_d00 = info->f3;
+    float f2 = info->f2;
+    float val = (info->f0 * 0.5f) * f2 * f2;
     m_b76 = info->b1b;
-    float val = info->f0 * 0.5f * info->f2 * info->f2;
     m_f0 = info->f1;
     m_f1 = info->f1;
     m_f3 = info->f1;
@@ -75,7 +77,6 @@ void __thiscall hkObj::hk_00a90b40(const hkContactInfo* info) {
     m_u58 = 0x3f800000;
     m_u5c = 0x3f800000;
     m_u70 = 0x3f800000;
-    hkSubBlock* src = (hkSubBlock*)&m_f0;
     m_b2 = *src;
     m_b0 = *src;
     m_b1 = *src;

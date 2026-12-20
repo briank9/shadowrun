@@ -1,0 +1,1 @@
+00b56ec0	hkMouseSpringAction::vf02	1036	3.0%	3.0%	unchanged; 5 versions tested (Havok, /GS-, /Ob1, fastcall hk_transformPos, larger inertia buf)
