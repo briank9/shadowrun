@@ -1,24 +1,23 @@
-// STATUS: 21.7% guessed reset (IAT sync, helper with temp, free, zero); call order and temp not matched
-struct Blob { int v; };
-void* __stdcall Mem_FreeOrRelease(void* p, int tag);
-extern int g_heapTag2;
-__declspec(dllimport) void __stdcall Imp_Sync(void* p);
-struct Hold {
-    char pad0[4];
-    int* p4;
-    int p8;
-    char cs[0x8];
-    void Helper(int* a, int* out);
-    void Reset();
+// STATUS: PARTIAL 63.3%
+// FLAGS: /O2 /Gy
+// FUNCTION: 0x0049d560
+extern "C" void* g_heap_49d560;
+extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
+extern "C" void __stdcall Mem_FreeOrRelease(void* p, void* heap);
+struct Node { int next; };
+struct Obj_49d560 {
+    int f0;
+    Node* head;
+    int count;
+    char cs[24];
+    void Helper_49c410(int* out, int a, Node* b);
+    void Destroy();
 };
-
-// FUNCTION: 0049d560
-void Hold::Reset()
-{
-    Imp_Sync(&cs[0]);
-    int tmp[2];
-    Helper(p4, tmp);
-    Mem_FreeOrRelease(p4, g_heapTag2);
-    p4 = 0;
-    p8 = 0;
+void Obj_49d560::Destroy() {
+    DeleteCriticalSection(cs);
+    int tmp;
+    Helper_49c410(&tmp, head->next, head);
+    Mem_FreeOrRelease(head, g_heap_49d560);
+    head = 0;
+    count = 0;
 }

@@ -1,0 +1,3 @@
+008cd080	FUN_008cd080	61	PARTIAL	86.9%	008cd080_FUN_008cd080.cpp	baseline 86.9% kept on main (v1/v2 77.0%); omitted from outbox
+00a978a0	Havok_FUN_00a978a0	64	PARTIAL	95.3%	00a978a0_Havok_FUN_00a978a0.cpp	47.7%->95.3%: hkBool* out param + positive while loop
+00bbb660	Sync_ResetEventAndEnter	64	PARTIAL	92.2%	00bbb660_Sync_ResetEventAndEnter.cpp	21.9%->92.2%: dllimport Win32 sync APIs + do-while xor byte mask
