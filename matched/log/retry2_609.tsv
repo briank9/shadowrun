@@ -1,0 +1,1 @@
+00a7e1a0	hkSphereTriangleAgent::vf03	654	12.2%	15.9%	improved; cached TimerEntry* cur with Havok /GS- flags aligns timer prologue (4 versions tested)

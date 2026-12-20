@@ -1,5 +1,6 @@
-// STATUS: 5.8% partial character proxy surface constraint builder
-// FLAGS: /O2 /Gy
+// STATUS: 9.6%
+// FUNCTION: 00b595f0
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
 
 __declspec(align(16)) struct hkVector4 {
     float x, y, z, w;
@@ -16,10 +17,10 @@ struct hkEntity {
     char pad_00[0xa8];
     char m_motionType;
     char pad_a9[0x47];
-    hkVector4 m_centerOfMass;      // +0xf0
-    hkVector4 m_centerOfMassWorld; // +0x100
+    hkVector4 m_centerOfMass;
+    hkVector4 m_centerOfMassWorld;
     char pad_110[0x30];
-    hkVector4 m_angularVelocity;   // +0x140
+    hkVector4 m_angularVelocity;
 
     void __thiscall getPointVelocity(const hkVector4& pt, hkVector4& outVel);
 };
@@ -28,36 +29,38 @@ struct hkRootCdPoint {
     hkVector4 m_position;
     hkVector4 m_normal;
     char pad_20[0x08];
-    hkRigidBody* m_rootCollidableB; // +0x28
+    hkRigidBody* m_rootCollidableB;
 };
 
 struct hkSurfaceConstraintInfo {
     hkVector4 m_plane;
     hkVector4 m_velocity;
-    float m_staticFriction;     // +0x20
-    float m_extraUpStatic;      // +0x24
-    float m_extraDownStatic;    // +0x28
-    float m_dynamicFriction;    // +0x2c
-    int m_priority;             // +0x30
+    float m_staticFriction;
+    float m_extraUpStatic;
+    float m_extraDownStatic;
+    float m_dynamicFriction;
+    int m_priority;
 };
 
 struct hkCharacterProxy {
     char pad_00[0x34];
-    float m_dynamicFriction;    // +0x34
-    float m_staticFriction;     // +0x38
+    float m_dynamicFriction;
+    float m_staticFriction;
     char pad_3c[0x14];
-    float m_extraUpStatic;      // +0x50
-    float m_extraDownStatic;    // +0x54
-    float m_keepDistance;       // +0x58
+    float m_extraUpStatic;
+    float m_extraDownStatic;
+    float m_keepDistance;
     char pad_5c[0x4c];
-    float m_penetrationRecovery;// +0xa8
+    float m_penetrationRecovery;
 
     void __thiscall vf03(const hkRootCdPoint& hit, hkSurfaceConstraintInfo& surfaceOut, float timeStep);
 };
 
-// FUNCTION: 00b595f0
 void __thiscall hkCharacterProxy::vf03(const hkRootCdPoint& hit, hkSurfaceConstraintInfo& surfaceOut, float timeStep) {
-    surfaceOut.m_plane = hit.m_normal;
+    surfaceOut.m_plane.x = hit.m_normal.x;
+    surfaceOut.m_plane.y = hit.m_normal.y;
+    surfaceOut.m_plane.z = hit.m_normal.z;
+    surfaceOut.m_plane.w = hit.m_normal.w;
     surfaceOut.m_plane.w -= m_keepDistance;
     surfaceOut.m_staticFriction = m_staticFriction;
     surfaceOut.m_dynamicFriction = m_dynamicFriction;
@@ -77,15 +80,16 @@ void __thiscall hkCharacterProxy::vf03(const hkRootCdPoint& hit, hkSurfaceConstr
                 entity->getPointVelocity(hit.m_position, surfaceOut.m_velocity);
             } else {
                 float w = entity->m_centerOfMassWorld.w;
-                float wx = w * entity->m_angularVelocity.x;
-                float wy = w * entity->m_angularVelocity.y;
-                float wz = w * entity->m_angularVelocity.z;
-                float rx = hit.m_position.x - entity->m_centerOfMassWorld.x;
-                float ry = hit.m_position.y - entity->m_centerOfMassWorld.y;
-                float rz = hit.m_position.z - entity->m_centerOfMassWorld.z;
-                surfaceOut.m_velocity.x = wy * rz - wz * ry;
-                surfaceOut.m_velocity.y = rx * wz - wx * rz;
-                surfaceOut.m_velocity.z = ry * wx - wy * rx;
+                hkVector4 omega, r;
+                omega.x = w * entity->m_angularVelocity.x;
+                omega.y = w * entity->m_angularVelocity.y;
+                omega.z = w * entity->m_angularVelocity.z;
+                r.x = hit.m_position.x - entity->m_centerOfMassWorld.x;
+                r.y = hit.m_position.y - entity->m_centerOfMassWorld.y;
+                r.z = hit.m_position.z - entity->m_centerOfMassWorld.z;
+                surfaceOut.m_velocity.x = omega.y * r.z - omega.z * r.y;
+                surfaceOut.m_velocity.y = r.x * omega.z - omega.x * r.z;
+                surfaceOut.m_velocity.z = r.y * omega.x - omega.y * r.x;
                 surfaceOut.m_velocity.w = 0.0f;
                 surfaceOut.m_velocity.x += w * (entity->m_centerOfMassWorld.x - entity->m_centerOfMass.x);
                 surfaceOut.m_velocity.y += (entity->m_centerOfMassWorld.y - entity->m_centerOfMass.y) * w;

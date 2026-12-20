@@ -1,5 +1,6 @@
-// STATUS: 12.2% partial sphere-triangle agent with dllimport TlsGetValue + rdtsc
-// FLAGS: /O2 /Gy
+// STATUS: 15.9%
+// FUNCTION: 00a7e1a0
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 
@@ -68,15 +69,16 @@ struct hkSphereTriangleAgent {
     void __thiscall vf03(const hkCdBody& bodyA, const hkCdBody& bodyB, const float* input, hkContactCollector& output);
 };
 
-// FUNCTION: 00a7e1a0
 void __thiscall hkSphereTriangleAgent::vf03(const hkCdBody& bodyA, const hkCdBody& bodyB, const float* input, hkContactCollector& output) {
     TimerStream* s = (TimerStream*)TlsGetValue(g_tlsStream);
-    if (s->cur < s->end) {
-        s->cur->name = "TtSphereTri";
+    TimerEntry* cur = s->cur;
+    if (cur < s->end) {
+        cur->name = "TtSphereTri";
         _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
-        s->cur->time = t;
-        s->cur++;
+        cur->time = t;
+        cur++;
+        s->cur = cur;
     }
 
     const hkTriangleShape* triShape = (const hkTriangleShape*)bodyB.m_shape;
@@ -89,7 +91,7 @@ void __thiscall hkSphereTriangleAgent::vf03(const hkCdBody& bodyA, const hkCdBod
         const hkVector4& v = triShape->m_vertex[i];
         tv[i].x = tb->t.x + v.z * tb->r[8] + v.x * tb->r[0] + v.y * tb->r[4];
         tv[i].y = tb->r[9] * v.z + tb->r[1] * v.x + tb->r[5] * v.y + tb->t.y;
-        tv[i].z = v.z * tb->r[10] + v.x * tb->r[2] + tb->r[6] * v.y + tb->t.z;
+        tv[i].z = v.z * tb->r[10] + v.x * tb->r[2] + v.y * tb->r[6] + tb->t.z;
         tv[i].w = 0.0f;
     }
 
@@ -109,11 +111,13 @@ void __thiscall hkSphereTriangleAgent::vf03(const hkCdBody& bodyA, const hkCdBod
     }
 
     TimerStream* s2 = (TimerStream*)TlsGetValue(g_tlsStream);
-    if (s2->cur < s2->end) {
-        s2->cur->name = "E";
+    TimerEntry* cur2 = s2->cur;
+    if (cur2 < s2->end) {
+        cur2->name = "E";
         _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
-        s2->cur->time = t;
-        s2->cur++;
+        cur2->time = t;
+        cur2++;
+        s2->cur = cur2;
     }
 }

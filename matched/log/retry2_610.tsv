@@ -1,0 +1,1 @@
+00b595f0	hkCharacterProxy::vf03	657	5.8%	9.6%	improved; local align(16) hkVector4 omega,r + lane-by-lane plane copy hits exact sub esp, 0x34 (4 versions tested)
