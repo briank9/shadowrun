@@ -1,0 +1,3 @@
+008b3470	100.0	2	1	/O2 /Gy	MATCH: member initializer list : T8b(o), b4(o.b4), i8(o.i8), m(o.m), b10(o.b10), i14(o.i14) {}
+00944f80	30.3	0	1	/O2 /Gy /EHsc /arch:SSE2	unchanged vs main; skipped further variants this pass
+00a6b8b0	86.5	2	1	/O2 /Gy	improved 30.3%->86.5%: returning this (MI* Init()) emitted mov eax,ecx and xor ecx,ecx
