@@ -1,0 +1,3 @@
+00a4ada0	PARTIAL	77.6%	tested non-volatile flag variants (20.7%), kept main 77.6%
+00a78890	PARTIAL	77.6%	tested inline *p arg and member SubA7 ctor variants (77.6%), matches main 77.6%
+00490670	PARTIAL	77.4%	interlocked ring push with memcpy_s (all flag variants 77.4%, left at main)
