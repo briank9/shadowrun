@@ -1,0 +1,1 @@
+00ae6150	9.1	2205	12	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT	new file from asm (was NOFILE); full x87 centroid/covariance calc, byte-stride i+=4 pr[-8/-4/0] loop lifted 6.6->9.1
