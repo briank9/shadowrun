@@ -1,0 +1,1 @@
+00490fe0	PARTIAL	86.5	Generic::TextLogger::vf01	00490fe0_Generic_TextLogger_vf01.cpp	unchanged: tested 4 variants (nullable p, no /arch:SSE2, while loop, non-volatile stop); inner pop loop rotation remains
