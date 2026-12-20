@@ -1,0 +1,12 @@
+addr	variant	score	notes
+0087aad0	g6_1009_v1	42.0%	items.remove(*it) directly (198/200B)
+0087aad0	g6_1010_v2	13.5%	Item* volatile p = *it (230/200B)
+0087aad0	g6_1011_v3	46.6%	COMPILER: RTM on main source (204/200B, tied main 46.6%)
+00995500	g6_1015_v1	5.5%	inlined InitSub without null check, int eResult = 1 (165/200B)
+00995500	g6_1016_v2	7.0%	/O2 /Ob1 /Gy inlined InitSub (158/200B)
+00995500	g6_1017_v3	6.5%	volatile int eResult = 1 without InitSub (170/200B)
+00995500	g6_1018_v4	9.5%	volatile int eResult = 1 with InitSub (194/200B)
+00995500	g6_1019_v5	100.0%	MATCH 200/200B: int eResult = 1 + flipped if (count > 0) / if (m_pMem != 0) + InitSub
+007ebd70	g6_1006_v1	26.6%	1-arg ResizeKeep(int n) with float a and E16::operator= (218/201B)
+007ebd70	g6_1007_v2	26.6%	COMPILER: RTM on 1-arg ResizeKeep (218/201B)
+007ebd70	g6_1008_v3	25.5%	__forceinline E16::operator= and volatile data load (220/201B)
