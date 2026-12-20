@@ -1,0 +1,3 @@
+00a82610	100.0	0	1	default	already MATCH, verified
+00a8b540	63.4	161250	30	/O2 /Gy	WALL TIME incl. usage-limit pauses. Havok 4.5 hkBvTreeAgent::prepareCollisionPartnersProcess (x87, sister of 00a8e630); all blocks in place, insn 80.9%; left: callee-saved/scratch choice + spill slots in sorted-merge path (out ptr spilled instead of edi), size 2382 vs 2402
+00a8ea10	0.0	600	0	-	not written: 4881-byte x87 hkBvTreeAgent processCollision variant (calcTimInfo + swept AABB min/max + cached-aabb + same partner update as 00a8b540); start from 00a8b540 file for the second half
