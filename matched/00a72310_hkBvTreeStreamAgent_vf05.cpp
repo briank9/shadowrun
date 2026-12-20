@@ -1,12 +1,14 @@
-// STATUS: 3.7% partial
+// STATUS: PARTIAL (5.3%)
 // FUNCTION: 0x00a72310
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS- /fp:strict
 
-extern "C" void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 extern "C" unsigned __int64 __rdtsc(void);
 #pragma intrinsic(__rdtsc)
 
-struct hkVec4 {
+struct __declspec(align(16)) hkVec4 {
     float x, y, z, w;
 };
 
@@ -104,7 +106,7 @@ void hkBvTreeStreamAgent::vf05(hkCdBody* bodyA, hkCdBody* bodyB, hkCollisionInpu
     if (tb->cur < tb->end) {
         tb->cur[0] = (unsigned int)"LtBvTree3";
         tb->cur[3] = (unsigned int)"StQueryTree";
-        tb->cur[1] = (unsigned int)__rdtsc();
+        volatile unsigned int t = (unsigned int)__rdtsc(); tb->cur[1] = t;
         tb->cur += 4;
     }
 
@@ -199,7 +201,7 @@ void hkBvTreeStreamAgent::vf05(hkCdBody* bodyA, hkCdBody* bodyB, hkCollisionInpu
     tb = (hkTimerBuf*)TlsGetValue(g_tlsTimer);
     if (tb->cur < tb->end) {
         tb->cur[0] = (unsigned int)"StNarrow";
-        tb->cur[1] = (unsigned int)__rdtsc();
+        volatile unsigned int t = (unsigned int)__rdtsc(); tb->cur[1] = t;
         tb->cur += 3;
     }
 
@@ -229,7 +231,7 @@ void hkBvTreeStreamAgent::vf05(hkCdBody* bodyA, hkCdBody* bodyB, hkCollisionInpu
     tb = (hkTimerBuf*)TlsGetValue(g_tlsTimer);
     if (tb->cur < tb->end) {
         tb->cur[0] = 0x00FC9640;
-        tb->cur[1] = (unsigned int)__rdtsc();
+        volatile unsigned int t = (unsigned int)__rdtsc(); tb->cur[1] = t;
         tb->cur += 3;
     }
 
