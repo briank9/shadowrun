@@ -1,21 +1,30 @@
-// STATUS: 5.6% partial
 // FUNCTION: 00a765b0
-// FLAGS: /O2 /Gy /EHs-c-
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
 
-extern "C" {
-    __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-    void __cdecl FUN_00b3d020(void* out, void* a, void* b);
-    void __cdecl Mat34_TransformPoint(void* xf, float* p);
-    void __cdecl hk_00b3c1c0_dup(void* xf, float* n);
-}
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_0195b8f8;
 extern char DAT_00f2f250;
+extern const double g_one_f0b028;
+
+struct __declspec(align(16)) A765_Vec4 {
+    float x, y, z, w;
+};
+
+struct __declspec(align(16)) A765_Mat34 {
+    A765_Vec4 c0, c1, c2, c3;
+    void __thiscall setMulInverseMul(const void* a, const void* b);
+};
+
+struct A765_OutVec : A765_Vec4 {
+    void __thiscall setTransformedPos(const void* xf, const A765_Vec4& v);
+    void __thiscall setRotatedDir(const void* xf, const A765_Vec4& v);
+};
 
 struct A765_MonEntry { const char* name; unsigned int tsc; unsigned int pad; };
 struct A765_Mon { unsigned int pad0; A765_MonEntry* cur; unsigned int pad8; A765_MonEntry* end; };
-static inline void monPush(const char* name) {
+__forceinline void monPush(const char* name) {
     A765_Mon* m = (A765_Mon*)TlsGetValue(DAT_0195b8f8);
     A765_MonEntry* e = m->cur;
     if (e < m->end) {
@@ -28,8 +37,8 @@ static inline void monPush(const char* name) {
 }
 
 struct A765_Ray {
-    float from[4];
-    float to[4];
+    A765_Vec4 from;
+    A765_Vec4 to;
 };
 
 struct A765_MultiRay {
@@ -40,9 +49,15 @@ struct A765_MultiRay {
     float m_radius;
 };
 
+struct A765_Res {
+    A765_Vec4 normal;
+    float frac;
+    int keys[8];
+};
+
 struct A765_Shape {
     virtual void vf00();
-    virtual void vf1C(bool* hit, float* ray, float* res);
+    virtual void vf1C(bool* hit, A765_Vec4* ray, A765_Res* res);
 };
 
 struct A765_CdBody {
@@ -57,8 +72,13 @@ struct A765_Mgr {
     virtual void vf10(unsigned int id, void* out);
 };
 
+struct A765_Contact {
+    A765_OutVec pos;
+    A765_OutVec normal;
+};
+
 struct A765_Out {
-    char* cur;
+    A765_Contact* cur;
     void* ctx;
 };
 
@@ -74,48 +94,55 @@ void __thiscall hkMultiRayConvexAgent::vf05(A765_CdBody* bodyA, A765_CdBody* bod
     monPush("TtmultiRay-cvx");
     A765_MultiRay* mr = (A765_MultiRay*)bodyA->shape;
     A765_Shape* cvx = bodyB->shape;
-    float rel[12];
-    FUN_00b3d020(rel, bodyB->transform, bodyA->transform);
-    for (int i = 0; i < mr->m_numRays; ++i) {
-        A765_Ray* r = &mr->m_rays[i];
-        float local[8];
-        local[0] = r->from[0]*rel[0] + r->from[1]*rel[3] + r->from[2]*rel[6] + rel[9];
-        local[1] = r->from[0]*rel[1] + r->from[1]*rel[4] + r->from[2]*rel[7] + rel[10];
-        local[2] = r->from[0]*rel[2] + r->from[1]*rel[5] + r->from[2]*rel[8] + rel[11];
-        local[3] = 0.0f;
-        local[4] = r->to[0]*rel[0] + r->to[1]*rel[3] + r->to[2]*rel[6] + rel[9];
-        local[5] = r->to[0]*rel[1] + r->to[1]*rel[4] + r->to[2]*rel[7] + rel[10];
-        local[6] = r->to[0]*rel[2] + r->to[1]*rel[5] + r->to[2]*rel[8] + rel[11];
-        local[7] = 0.0f;
-        bool hit = false;
-        float res[16];
-        res[4] = 1.0f;
-        *(int*)&res[5] = -1;
-        *(int*)&res[8] = -1;
-        cvx->vf1C(&hit, local, res);
+    A765_Mat34 rel;
+    rel.setMulInverseMul(bodyB->transform, bodyA->transform);
+    A765_Vec4 ray[2];
+    A765_Ray* r = mr->m_rays;
+    int count = mr->m_numRays;
+    for (int i = 0; i < count; ++i, ++r) {
+        float fx = r->from.x, fy = r->from.y, fz = r->from.z;
+        ray[0].x = fy * rel.c1.x + fx * rel.c0.x + fz * rel.c2.x + rel.c3.x;
+        ray[0].y = fy * rel.c1.y + fx * rel.c0.y + fz * rel.c2.y + rel.c3.y;
+        ray[0].z = fy * rel.c1.z + fx * rel.c0.z + fz * rel.c2.z + rel.c3.z;
+        ray[0].w = 0.0f;
+
+        float tx = r->to.x, ty = r->to.y, tz = r->to.z;
+        ray[1].x = ty * rel.c1.x + tx * rel.c0.x + tz * rel.c2.x + rel.c3.x;
+        ray[1].y = ty * rel.c1.y + tx * rel.c0.y + tz * rel.c2.y + rel.c3.y;
+        ray[1].z = ty * rel.c1.z + tx * rel.c0.z + tz * rel.c2.z + rel.c3.z;
+        ray[1].w = 0.0f;
+
+        bool hit;
+        A765_Res res;
+        res.frac = 1.0f;
+        res.keys[0] = -1;
+        res.keys[3] = -1;
+        res.keys[7] = 0;
+        cvx->vf1C(&hit, ray, &res);
         if (!hit) {
-            if (m_ids[i] != 0xffff) {
-                m_mgr->vf10(m_ids[i], out->ctx);
+            unsigned short id = m_ids[i];
+            if (id != 0xffff) {
+                m_mgr->vf10(id, out->ctx);
                 m_ids[i] = 0xffff;
             }
         } else {
-            float t = res[4];
+            A765_Contact* cp = out->cur;
+            float t = res.frac;
             float omt = 1.0f - t;
-            float p[4] = {
-                local[4]*t + local[0]*omt,
-                local[5]*t + local[1]*omt,
-                local[6]*t + local[2]*omt,
-                local[7]*t + local[3]*omt
-            };
-            Mat34_TransformPoint(bodyB->transform, p);
-            hk_00b3c1c0_dup(bodyB->transform, res);
-            *(float*)(out->cur + 0x1c) = (t - 1.0f) * r->from[3] + mr->m_radius;
+            A765_Vec4 p;
+            p.x = ray[1].x * t + ray[0].x * omt;
+            p.y = ray[1].y * t + ray[0].y * omt;
+            p.z = ray[1].z * t + ray[0].z * omt;
+            p.w = ray[1].w * t + ray[0].w * omt;
+            cp->pos.setTransformedPos(bodyB->transform, p);
+            cp->normal.setRotatedDir(bodyB->transform, res.normal);
+            cp->normal.w = (float)(((double)res.frac - g_one_f0b028) * r->from.w + mr->m_radius);
             if (m_ids[i] == 0xffff) {
-                m_ids[i] = m_mgr->vf08(bodyA, bodyB, input, out, 0, out->cur);
+                m_ids[i] = m_mgr->vf08(bodyA, bodyB, input, out, 0, cp);
             }
             if (m_ids[i] != 0xffff) {
-                *(unsigned int*)(out->cur + 0x20) = m_ids[i];
-                out->cur += 0x30;
+                out->cur = cp + 1;
+                *(unsigned int*)((char*)cp + 0x20) = m_ids[i];
             }
         }
     }
