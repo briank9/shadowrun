@@ -1,0 +1,1 @@
+0071fa10	98.5	1570	yes	/O2 /Gy /EHsc /arch:SSE2	kept main 98.5%; tested 3 variants (v1 g_network at Send 27.8%, v2 int thr 97.1%, v3 volatile Network* 98.1%)
