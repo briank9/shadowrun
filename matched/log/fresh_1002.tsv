@@ -1,0 +1,3 @@
+00638060	FUN_00638060	PARTIAL	80.3%	00638060_FUN_00638060.cpp	baseline verified; swapping f48/f4c scored 67.1%
+00b3abf0	Havok::FUN_00b3abf0	PARTIAL	80.3%	00b3abf0_FUN_00b3abf0.cpp	baseline verified
+00660d60	Str_CompareBytes8	PARTIAL	80.2%	00660d60_Str_CompareBytes8.cpp	baseline verified; bool return scored 79.6%
