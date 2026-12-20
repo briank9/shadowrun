@@ -1,0 +1,3 @@
+00ad57c0	PARTIAL	93.1%	00ad57c0_Havok_Unpack4Bytes.cpp	unchanged at 93.1% (tested Havok flags, RTM, volatile w3, &0xff: 79.8%-93.1%)
+00544ce0	PARTIAL	93.0%	00544ce0_Geom_RotateBoxCorners.cpp	unchanged at 93.0% (large 1295B)
+0066d790	PARTIAL	93.0%	0066d790_Conduit_SetConnectionState.cpp	unchanged at 93.0% (large 1119B)
