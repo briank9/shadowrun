@@ -1,0 +1,4 @@
+00a89750	MATCH	100.0%	NOFILE->MATCH (223/223B): /GS- + dllimport TlsGetValue + _ReadWriteBarrier + volatile __rdtsc() + countdown loop
+00a89830	MATCH	100.0%	NOFILE->MATCH (223/223B): /GS- + dllimport TlsGetValue + _ReadWriteBarrier + volatile __rdtsc() + countdown loop
+00b1f020	MATCH	100.0%	NOFILE->MATCH (224/224B): /GS- /fp:precise + volatile stores on outScale.w + double 65534.0 + split += offset
+00654bf0	PARTIAL	86.2%	NOFILE->86.2% (224B): /O2 /Ob1 /EHsc /GS /MT + RAII Guard + static Logger + flipped cfg level compare
