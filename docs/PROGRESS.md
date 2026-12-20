@@ -1,12 +1,12 @@
 # Matching progress
 
-_Updated 2026-12-19 21:55 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-19 22:05 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
 | **Functions** | 66,934 | 71,469 | `███████████████████░` 93.65% |
 | **Code bytes** | 5,229,512 | 8,337,827 | `█████████████░░░░░░░` 62.72% |
-| Close (90-99.9%) | 628 | | |
+| Close (90-99.9%) | 629 | | |
 
 ## Over time
 
@@ -68,7 +68,7 @@ _As of 2026-12-20 03:06 UTC (updated with every claim, renew and batch commit; a
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank10 | 70: fresh_0694, fresh_0695, fresh_0696, fresh_0863, fresh_0873, fresh_0888, fresh_0905, fresh_0928, fresh_0964, fresh_0984, fresh_1070, fresh_1259 ... | 4,413 |
+| briank10 | 49: fresh_0694, fresh_0695, fresh_0696, fresh_0863, fresh_0873, fresh_0888, fresh_0905, fresh_0928, fresh_0964, fresh_0984, fresh_1070, fresh_1259 ... | 4,413 |
 | Steve | 31: havok_001, havok_002, havok_009, havok_010, havok_011, havok_012, havok_021, unlisted_8196, unlisted_8197, unlisted_8198, unlisted_8199, unlisted_8200 ... | 71 |
 | BumJamas2 | 5: far_013, far_172, far_173, far_174, near2_104 | 20 |
 | FiveDollarBagel | 5: retry2_859, retry2_860, retry2_861, retry2_867, retry2_870 | 20 |
