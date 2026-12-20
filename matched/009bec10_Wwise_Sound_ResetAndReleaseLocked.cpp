@@ -12,7 +12,7 @@ struct LockBase {
 
 struct Obj {
     unsigned char pad00[0x140];
-    RefObj* m_pRef;           // +0x140
+    RefObj* volatile m_pRef;           // +0x140
     unsigned char pad144[0x48];
     int m_val;                // +0x18c
     unsigned char pad190[0x4];
