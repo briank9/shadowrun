@@ -1,14 +1,13 @@
-// STATUS: 31.8%
+// STATUS: 79.6% (299/299B) volatile hkVector4 prevents DSE; tail store order differs
 // FUNCTION: 00abaac0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy
 
 struct hkVector4 {
     float x, y, z, w;
-    void setZero4() { x = 0.0f; y = 0.0f; z = 0.0f; w = 0.0f; }
 };
 
 struct hkRotation {
-    hkVector4 c0, c1, c2;
+    volatile hkVector4 c0, c1, c2;
     void setIdentity() {
         c0.x = 0.0f; c0.y = 0.0f; c0.z = 0.0f; c0.w = 0.0f;
         c1.x = 0.0f; c1.y = 0.0f; c1.z = 0.0f; c1.w = 0.0f;

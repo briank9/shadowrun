@@ -1,9 +1,9 @@
+// STATUS: 25.2% (cl 13.10) unsigned loop and pointer loops for ptr/diff
 // TARGET: 0x009e1850
-// FUNCTION: 0x009e1850
+// FUNCTION: 009e1850
 // COMPILER: 1310
 // FLAGS: /O2 /Oi /Gy
 // NAME: Wwise::Table_BuildPrimeIndexes
-// STATUS: 23.3% (initial Wwise cl 13.10 draft)
 
 extern "C" {
     void* __cdecl memset(void* dst, int val, unsigned int count);
@@ -38,29 +38,26 @@ struct PrimeTable {
 };
 
 int PrimeTable::BuildPrimeIndexes(Allocator* alloc, unsigned int count) {
-    int p[6];
+    unsigned int p[6];
     p[0] = 0;
     float fCount = (float)count;
-    for (int i = 1; i < 6; i++) {
+    for (unsigned int i = 1; i < 6; ++i) {
         p[i] = Util_NextPrimeAtLeast((int)(fCount * g_primeFactors[i]));
     }
     total = p[5];
-    buf = (unsigned int*)alloc->Alloc(p[5] * 4);
-    if (!buf) {
+    buf = (unsigned int*)alloc->Alloc(total << 2);
+    if (buf == 0) {
         return 2;
     }
     bufEnd = buf + total;
-    memset(buf, 0, total * 4);
+    memset(buf, 0, total << 2);
     base0 = buf;
-    ptr1 = bufEnd - p[1];
-    ptr2 = bufEnd - p[2];
-    ptr3 = bufEnd - p[3];
-    ptr4 = bufEnd - p[4];
-    diff0 = p[1] - p[0];
-    diff1 = p[2] - p[1];
-    diff2 = p[3] - p[2];
-    diff3 = p[4] - p[3];
-    diff4 = p[5] - p[4];
+    for (int i = 0; i < 4; ++i) {
+        (&ptr1)[i] = bufEnd - p[i + 1];
+    }
+    for (int i = 0; i < 5; ++i) {
+        (&diff0)[i] = p[i + 1] - p[i];
+    }
     ready = 1;
     curDiff = diff0;
     return 1;
