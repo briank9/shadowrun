@@ -1,0 +1,1 @@
+00af5000	Havok::Collision_ProjectHullExtentsB	0.0	6.5	NEW	v1_hk=6.5 v2_o2=6.5 v3_rtm=1.6; full CCD/non-CCD hull AABB projection + expansion + sort
