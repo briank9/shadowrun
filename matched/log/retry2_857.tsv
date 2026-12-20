@@ -1,0 +1,3 @@
+006680d0	NOCHANGE	95.7%	3 compiled versions: reorder handle before b (87.2%), inline FillRest (82.6%), RTM (95.7%); main 95.7% still best
+00659d70	NOCHANGE	95.8%	3 compiled versions: Conn* by value (47.1%), by value + reversed init list (47.1%), RTM (95.8%); main 95.8% still best
+0087ba80	NOCHANGE	35.5%	4 compiled versions: volatile owner_v (31.0%), int arg local (35.5%), o2 local copy (35.5%), RTM (35.5%); main 35.5% still best (v1 C2664)
