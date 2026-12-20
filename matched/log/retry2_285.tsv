@@ -1,0 +1,4 @@
+00b88efa	65.2	46	4	/O1 /Gy /GS-	kept main (4 versions: 25.0%, 19.0%, 65.2%; first call passes custom eax=&local)
+005f76e0	64.9	57	5	/O2 /Gy	kept main (5 versions: 35.6%-64.9%; edx/esi swap for bits vs src)
+009a40f0	64.7	116	4	/O2 /Gy	kept main (COMPILER: 1310; 4 versions: 37.0%-64.7%; return 0 block placement)
+009cec70	64.7	116	4	/O2 /Gy	kept main (COMPILER: 1310; 4 versions: 37.0%-64.7%; return 0 block placement)

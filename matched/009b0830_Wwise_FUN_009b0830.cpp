@@ -8,8 +8,6 @@ struct MapItem {
     unsigned long m_4;
     unsigned long m_8;
     unsigned long m_c;
-
-    MapItem() : b0(0), b1(0), m_4(0), m_8(0), m_c(0) {}
 };
 
 struct MapNode {
@@ -22,9 +20,11 @@ struct MapList {
     MapNode* m_pFirst;
 
     MapItem* Exists(unsigned long key) {
-        for (MapNode* p = m_pFirst; p; p = p->pNext) {
+        MapNode* p = m_pFirst;
+        while (p) {
             if (p->key == key)
                 return &p->item;
+            p = p->pNext;
         }
         return 0;
     }
@@ -46,7 +46,6 @@ int MapOwner::SetField8(unsigned long key, unsigned long val) {
         p->m_8 = val;
         return 1;
     }
-    MapItem item;
-    item.m_8 = val;
+    MapItem item = { 0, 0, 0, 0, val, 0 };
     return m_list.Set(key, item) ? 1 : 2;
 }
