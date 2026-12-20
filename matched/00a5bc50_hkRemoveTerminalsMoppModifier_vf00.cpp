@@ -1,42 +1,14 @@
-// STATUS: 90.2% exact 122B, vt_mod store scheduled after m_cap load
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
-extern "C" unsigned long g_tls;
-extern "C" void* vt_mod[];
-extern "C" void* vt_base[];
-struct Pool {
-    char pad0[0x34];
-    int m_34;
-    char pad38[0x18];
-    void* m_50;
-    int m_54;
-    void __thiscall freeBlock(void* p, int size, int id);
-    void __thiscall grow(int idx, int flag);
-};
-struct hkRemoveTerminalsMoppModifier {
-    void* vt;
-    void* m_data;
-    int m_size;
-    int m_cap;
-    void* __thiscall dtor(unsigned int flags);
-};
-// FUNCTION: 00a5bc50
-void* __thiscall hkRemoveTerminalsMoppModifier::dtor(unsigned int flags) {
-    vt = vt_mod;
-    if ((m_cap & 0x80000000) == 0) {
-        int cap = m_cap & 0x3fffffff;
-        Pool* pool = (Pool*)TlsGetValue(g_tls);
-        pool->freeBlock(m_data, cap * 4, 0x15);
-    }
-    vt = vt_base;
-    if (flags & 1) {
-        Pool* pool = (Pool*)TlsGetValue(g_tls);
-        if (pool->m_54 >= pool->m_34) {
-            pool->grow(3, 0);
-        }
-        pool->m_54++;
-        vt = pool->m_50;
-        pool->m_50 = this;
-    }
-    return this;
-}
+// FLAGS: /O2 /Gy
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tls;
+struct Tm { void* A(int n, int t); void Fr(void* p, int n, int t); void Gr(int a, int b); char p0[0x34]; int m34; char p1[0x18]; void* m50; int m54; };
+inline Tm* GT() { return (Tm*)TlsGetValue(g_tls); }
+struct RO { virtual ~RO() {} unsigned short sz; short rc; RO() : rc(1) {} void Ad() { if (sz != 0) ++rc; } };
+template<class T> struct Ar { T* d; int n; int c; Ar() : d(0), n(0), c(0x80000000) {} ~Ar() { if ((c & 0x80000000) == 0) { int n = c & 0x3fffffff; Tm* t = GT(); t->Fr(d, n * sizeof(T), 0x15); } } };
+struct V16 { int a[4]; };
+struct Px { virtual ~Px() {} void operator delete(void* p) { Tm* t = GT(); if (t->m54 >= t->m34) t->Gr(3, 0); ++t->m54; *(void**)p = t->m50; t->m50 = p; } };
+struct Co : Px { Ar<int> a; virtual ~Co(); };
+inline Co::~Co() {}
+void* g_v() { return new Co; }
+// FUNCTION: 00a5bc50 ??_GCo@@UAEPAXI@Z
+

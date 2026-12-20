@@ -5,10 +5,7 @@ struct S {
     unsigned char sub;
     unsigned char pad[0x1a];
     float m_1c;
-    float m_20;
-    float m_24;
-    float m_28;
-    float m_2c;
+    union { float m_20; struct { float z0, m_24, m_28, m_2c; }; };
     unsigned char m_30[16];
 };
 
@@ -28,12 +25,8 @@ void hk_00b175f0(S* s, Ctx* ctx) {
     }
     case 4: {
         s->m_1c = -1.0f;
-        unsigned char* tbl = ctx->table;
-        s->m_2c = 0.0f;
-        s->m_28 = 0.0f;
-        s->m_24 = 0.0f;
-        s->m_20 = 0.0f;
-        Fn fn = *(Fn*)(tbl + ((unsigned int)s->sub << 6) + 0x16bc);
+{ float* v = &s->m_20; unsigned char* t = ctx->table; v[3] = 0.0f; v[2] = 0.0f; v[1] = 0.0f; v[0] = 0.0f; }
+        Fn fn = *(Fn*)(ctx->table + ((unsigned int)s->sub << 6) + 0x16bc);
         if (fn) fn(s, s->m_30, ctx);
         break;
     }

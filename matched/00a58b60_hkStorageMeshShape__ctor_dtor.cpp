@@ -1,3 +1,4 @@
+// COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 // FUNCTION: 00a58b60 ??0hkStorageMeshShape@@QAE@H@Z
 extern char g_00fcd264[];
