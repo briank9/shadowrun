@@ -1,0 +1,4 @@
+00abfa70	44.8	105	3	/O2 /Gy	kept main (3 versions: 5.7%-6.7% across Havok flags, /arch:SSE2, reverse setZero4)
+004be8e0	19.8	106	3	/O2 /Gy /EHsc /arch:SSE2	improved 10.5% -> 19.8% (float div /arch:SSE2; v1 2.8%, v2 19.8%, v3 2.8%)
+009c0f60	18.7	107	3	/O2 /Gy	kept main (COMPILER: 1310; 3 versions: 11.2%-18.7% across while, /O1, /GS-)
+009bf7b0	20.0	117	3	/O2 /Gy /GS-	improved NOFILE -> 20.0% (COMPILER: 1310; v1 5.1%, v2 6.0%, v3 20.0%)

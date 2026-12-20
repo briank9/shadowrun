@@ -1,0 +1,4 @@
+009cb6e0	71.1	97	3	/O2 /Gy	improved NOFILE -> 71.1% (COMPILER: 1310; v1-v3 71.1%)
+00a4f350	19.6	97	3	/O2 /Gy	kept main (3 versions: 15.5% across /GS-, Havok flags, /O2 /Gy)
+00b6e170	13.7	97	3	/O2 /Gy /EHs-c- /GS-	improved NOFILE -> 13.7% (scalar deleting dtor; v1 0.0%, v2 13.7%, v3 13.7%)
+0080e1a0	100.0	98	3	/O2 /Gy /EHsc	MATCH from NOFILE (pad[0x3c]; v1 0.0%, v2 99.0%, v3 100.0%)
