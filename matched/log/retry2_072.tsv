@@ -1,0 +1,3 @@
+006cb0d0	90.2	1241	yes	/O2 /Gy /arch:SSE2	NOFILE->90.2% (1241/1241B); return float* assigns eax=out, ecx=a, edx=b (5 compiled variants)
+00add340	8.3	1204	yes	/O2 /Gy	NOFILE->8.3%; full switch translation with align(16) SmallMsg (3 compiled variants)
+00a11a50	3.9	1282	yes	/O2 /Gy /arch:SSE	NOFILE->3.9%; Wwise cl 13.10 compressor/limiter DSP block (3 compiled variants)
