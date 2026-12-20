@@ -1,0 +1,1 @@
+008d7080	95.1	650	12	/O2 /Gy /EHsc /arch:SSE2	kept main 95.1%; tried indexing, local k, RTM, J_, bool loop, /Ob2 /Oi /Ot, const, reordered flags, while; ebx/ebp swap persists

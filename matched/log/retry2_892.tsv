@@ -1,0 +1,1 @@
+00bc7e80	29.9	653	5	/O2 /Gy /EHsc /arch:SSE2 /MD	kept main 29.9%; tried direct m_cs, RTM, no HeapTier* local (25.7%), /Ob2 /Oi /Ot /Oy /GF /Gy, &m_cs[0]; cs/sz/0 regalloc persists

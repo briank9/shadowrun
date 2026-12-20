@@ -1,0 +1,1 @@
+006707e0	99.4	652	23	/O2 /Gy /EHsc /arch:SSE2	kept main 99.4%; tried inline SerBits (70.6%), J_(n) (66.4%), arg swap, BitBuf&/int, RTM, barrier, volatile n (70.0%), /Ob1 /Ob2 /Oy; push edi vs lea eax,[ebx+0xc] swap persists
