@@ -1,0 +1,3 @@
+0076eac0	100.0	139	yes	/O2 /Gy /EHsc /arch:SSE2	MATCH 95.0%->100.0% (139/139B); swapped Helper609fb0 args, dropped Tn(), placed tmp[2] at offset 0
+0082bfe0	95.0	480	yes	/O2 /Gy /EHsc /arch:SSE2	kept main partial (95.0%)
+00af9f20	100.0	60	yes	/O2 /Gy	MATCH (60/60B); out-of-line AllLess with x < o.x && y < o.y && z < o.z under x87 /O2 /Gy

@@ -1,0 +1,3 @@
+00b3d020	92.2	371	yes	/O2 /Gy	kept main partial (92.2%)
+007b52f0	92.0	50	yes	/O2 /Gy /EHsc /arch:SSE2	kept main partial (92.0%); tested swapped store order (90.0%)
+008cf830	92.0	616	yes	/O2 /Gy /EHsc /arch:SSE2	kept main partial (92.0%)
