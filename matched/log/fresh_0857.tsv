@@ -1,0 +1,1 @@
+007a2b50	Curve_EvaluateSegmentPoint	PARTIAL	98.2%	matched/007a2b50_Curve_EvaluateSegmentPoint.cpp	Improved 96.3% -> 98.2% (2679/2679B) by declaring Vec4 m[7] right before SH_BuildBandCoefficients; fixed d.z/d.x/d.y store order, only stack slot offsets remain

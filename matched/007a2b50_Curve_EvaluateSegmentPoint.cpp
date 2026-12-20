@@ -1,4 +1,4 @@
-// STATUS: 96.3% volatile start + addr-taken mn/mx used in tx/ty/tz; remaining spill order + first normal z/x/y stores
+// STATUS: 98.2% moved Vec4 m[7] before SH_BuildBandCoefficients (fixed d.z/d.x/d.y stores); remaining stack slot offsets
 #include <math.h>
 
 struct Vec3 {
@@ -70,7 +70,6 @@ inline const Vec4& DcVec() { static Vec4 v(0.0f, 0.0f, 0.0f, 1.0f); return v; }
 // FUNCTION: 007a2b50
 int Curve::Eval(const Vec3& pos, SHCoeffs* out, Sample* s, int volatile start)
 {
-    Vec4 m[7];
     if (tree.count != 0) {
     int idx = tree.Find(pos, start);
     BVHNode* n = &tree.nodes[idx];
@@ -124,6 +123,7 @@ int Curve::Eval(const Vec3& pos, SHCoeffs* out, Sample* s, int volatile start)
     float inv = 1.0 / len;
     d.x = d.x * inv; d.y = d.y * inv; d.z = d.z * inv;
 
+    Vec4 m[7];
     SH_BuildBandCoefficients(&m[0].x, out->rec[0].c, &DcVec().x);
     s->color = Color_ApplyMatrixAndLuma(m, d);
     return idx;
