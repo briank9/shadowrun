@@ -1,0 +1,2 @@
+addr	name	orig_bytes	best_pct	main_pct	status	notes
+00a424a0	hkDefaultAnimatedReferenceFrame::vf03	2397	12.8	12.8	log-only	Tested 5 compiled variants (g6_0905..g6_0909) after baseline g6_0904 (12.8%, 2035/2397B, sub esp 0x194 vs 0x1b4). Tested Havok flags with/without /GS- and COMPILER: RTM (all 12.8%, 2035B), plus explicit float operator= on Vec4/Quat and per-branch tmp locals (7.5%, 2109B, sub esp 0x188). Main's version remains best; full loop tail-copy and invEnd/endRef frame layout still differ.
