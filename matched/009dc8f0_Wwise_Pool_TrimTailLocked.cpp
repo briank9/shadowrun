@@ -1,7 +1,6 @@
-// STATUS: 9.4%
 // FUNCTION: 0x009dc8f0
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Ob1 /Gy
 
 extern "C" {
     __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
@@ -61,9 +60,8 @@ struct StreamPool {
 
 void StreamPool::Pool_TrimTailLocked() {
     if (Length() > m_bCE) {
-        int i = (int)Length() - 1;
         EnterCriticalSection(m_pDev70->m_cs28);
-        for (; i >= (int)m_bCE; --i) {
+        for (int i = (int)Length() - 1; i >= (int)m_bCE; --i) {
             m_uB8 -= m_pBegC4[i].uSize;
             AK::MemoryMgr::Free(m_pDev70->m_poolId74, m_pBegC4[i].pData);
             BufItem* pLast = m_pEndC8 - 1;
