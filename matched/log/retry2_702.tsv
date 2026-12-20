@@ -1,0 +1,3 @@
+005b0c50	PARTIAL	48.3%	005b0c50_FUN_005b0c50.cpp	tested 10 field/memcpy/inner/double/RTM variants (19.4%-48.3%); tied main at 48.3%
+00939880	PARTIAL	77.4%	00939880_FUN_00939880.cpp	tested 16 RTM/MD/Havok/volatile/barrier/order/derived-flag variants (0.0%-77.4%); tied main at 77.4%
+00939950	PARTIAL	77.4%	00939950_FUN_00939950.cpp	tested 3 RTM/MD/Havok flag variants (all 77.4%); tied main at 77.4%

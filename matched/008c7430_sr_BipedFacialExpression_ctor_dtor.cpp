@@ -1,29 +1,15 @@
-// STATUS: 9.5%
+// STATUS: MATCH (100.0% byte-identical)
 // FUNCTION: 008c7430 ??0BipedFacialExpression@@QAE@H@Z
 // FLAGS: /O2 /Gy /EHsc /GS /MD
-
+#define _SECURE_SCL 0
+#include <vector>
 struct Base {
     virtual ~Base();
-    int m_04;
-    int m_08;
-    int m_0c;
+    int m_04, m_08;
     Base(int a);
 };
-
-struct Vec {
-    void* m_begin;
-    void* m_end;
-    void* m_cap;
-    Vec() : m_begin(0), m_end(0), m_cap(0) {}
-    ~Vec();
-};
-
 struct BipedFacialExpression : public Base {
-    Vec m_vec;
+    std::vector<void*> m_vec;
     BipedFacialExpression(int a);
 };
-
-BipedFacialExpression::BipedFacialExpression(int a)
-    : Base(a)
-{
-}
+BipedFacialExpression::BipedFacialExpression(int a) : Base(a) {}
