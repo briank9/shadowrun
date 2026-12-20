@@ -1,0 +1,4 @@
+addr	variant	score	notes
+00a658b0	g6_1107_v1	17.0%	Havok x87 flags + /GS- + aligned hkVec4 (729/861B, beats main 1.0%)
+00a658b0	g6_1108_v2	16.3%	/O2 /Ob2 /GS- + fabs + aligned hkVec4 (721/861B)
+00a658b0	g6_1109_v3	16.3%	Havok x87 flags + /GS- + fabs (721/861B)
