@@ -1,0 +1,5 @@
+0099bc80	19.8	82	16	/O2 /Gy	kept main; COMPILER 1310 16 variants (13.4-19.8%, inverted if/else aligns 000-030, bottom vs top loop test wall)
+0099bce0	19.8	82	2	/O2 /Gy	kept main; stride 20 quintuplet (13.4-19.8%)
+0099dcb0	19.8	82	2	/O2 /Gy	kept main; stride 12 quintuplet (13.4-19.8%)
+009ad430	19.8	82	2	/O2 /Gy	kept main; stride 12 quintuplet (13.4-19.8%)
+009c9ad0	19.8	82	2	/O2 /Gy	kept main; stride 12 quintuplet (13.4-19.8%)
