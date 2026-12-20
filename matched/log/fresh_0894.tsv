@@ -1,0 +1,3 @@
+0059b960	92.2	7	1	/O2 /Gy /EHsc	Handle-loop edx/eax swap (t->name & &s); 6 variants (hoisted tn, Replace direct, chained Assign, __forceinline Free) <= 92.2%
+0072fa80	92.2	8	1	/O2 /Gy /EHsc	7 Key ctor/base/direct-call variants <= 92.2%; eax/ecx keys swap remains
+00afaf50	68.2	1	1	/O2 /Gy /EHsc	Current baseline checks at 68.2% (886/898B); Havok x87 normalization order differs
