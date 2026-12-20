@@ -1,7 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 0098ed30
-// STATUS: 91.7%
+// STATUS: 97.9% improved from 91.7%: load int sz = ai.size; before cmd->c = c; (cl 13.10 /O2 /Gy)
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
 struct Cmd {
     int type;
@@ -35,9 +35,10 @@ void Thread_PostMessage(int a, int b, int c) {
         cmd->seq = g_seq;
         cmd->a = a;
         cmd->b = b;
+        int sz = ai.size;
         cmd->c = c;
         Mgr* m = g_mgr;
-        m->m_queue.AdvanceAlloc(cmd, ai.size);
+        m->m_queue.AdvanceAlloc(cmd, sz);
         SetEvent(m->hEvent);
     }
 }

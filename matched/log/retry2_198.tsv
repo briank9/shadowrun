@@ -1,0 +1,3 @@
+0098eb20	Wwise::Msg_PostEvent4	97.9%	improved 91.7%->97.9% (4 versions: int sz = ai.size; before cmd->b = c;)
+0098ed30	Wwise::Thread_PostMessage	97.9%	improved 91.7%->97.9% (4 versions: int sz = ai.size; before cmd->c = c;)
+004f95b0	Math_QuatRotateResidual	91.5%	unchanged (3 versions: operand swap 91.5%, grouped 85.5%, split 67.0%)
