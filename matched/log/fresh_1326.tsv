@@ -1,0 +1,2 @@
+009804e0	PARTIAL	19.7%	009804e0_sr_ObjectDamageUpdate_vf03.cpp	unchanged at 19.7% (large 720B)
+00a7db90	MATCH	100.0%	00a7db90_Havok_FUN_00a7db90.cpp	19.6% -> 100.0% (56/56B): non-poly HkBase7d(v) + Havok flags + 4-arg ctor + __cdecl Alloc_af9020
