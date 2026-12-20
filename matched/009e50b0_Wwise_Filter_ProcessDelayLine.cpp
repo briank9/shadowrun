@@ -1,4 +1,4 @@
-// STATUS: 7.4%
+// STATUS: 7.8% (reordered tap multiply-add + cached p0 = m_pTap[0])
 // FUNCTION: 0x009e50b0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
@@ -22,7 +22,7 @@ struct DelayFilter {
 };
 
 void DelayFilter::Filter_ProcessDelayLine(float* in_pSrc, float* out_pDst, unsigned int in_uFrames) {
-    float f0 = g_fTap0;
+    float f0 = g_fTap0; float* p0 = m_pTap[0];
     float f1 = g_fTap1;
     float f2 = g_fTap2;
     float f3 = g_fTap3;
@@ -41,7 +41,7 @@ void DelayFilter::Filter_ProcessDelayLine(float* in_pSrc, float* out_pDst, unsig
         do {
             float fOld = *p[0];
             *p[0] = *in_pSrc;
-            float fSum = (*p[1] * f1 + *p[3] * f3) + (*p[2] * f2) + (f4 * *p[4]++) + (fOld * f0);
+            float fSum = ((f1 * *p[1] + f3 * *p[3]) + f2 * *p[2]) + (f4 * *p[4]++) + f0 * fOld;
             *out_pDst++ = fSum;
             in_pSrc++;
             p[0]++;
