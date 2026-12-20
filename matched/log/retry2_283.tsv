@@ -1,0 +1,2 @@
+007fd580	FUN_007fd580	268	PARTIAL	66.1%	007fd580_FUN_007fd580.cpp	5 variants compiled (v1..v5); tied main 66.1% with /EHsc (v1/v2 without /EHsc dropped to 22.5%, v5 default op= 45.1%); kept on main
+006ae5c0	FUN_006ae5c0	317	PARTIAL	65.3%	006ae5c0_FUN_006ae5c0.cpp	4 variants compiled (v1..v4); best 64.0% with /EHsc (v2/v3 without /EHsc dropped to 12.1%); kept on main
