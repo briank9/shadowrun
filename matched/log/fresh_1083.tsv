@@ -1,0 +1,3 @@
+00775350	sr::srAI::vf79	PARTIAL	67.5%	776	Unchanged (kept main copy)
+00b7417e	FUN_00b7417e	MATCH	100.0%	39	MATCH 39/39B (67.5% -> 100.0%): adding // FLAGS: /O1 /Gy merges the return epilogue (jmp shared ret) identically to original
+008c5570	State_IsInActionRange	PARTIAL	67.4%	170	Unchanged (tested /O2 /Gy /arch:SSE2, explicit double casts, bool r, reordered IsActionId -> 7.6%-67.4%)
