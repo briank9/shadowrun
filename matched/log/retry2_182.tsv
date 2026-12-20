@@ -1,0 +1,3 @@
+00b3b620	Havok::Collision_UpdateBestContact	465	PARTIAL	96.6	00b3b620_Collision_UpdateBestContact.cpp	kept on main; 3 variants (Havok flags, dot3/setRotatedInverseDir flip, setTransformedPos flip) all plateaued at 96.6%
+00ae2e20	Havok::Xform_BuildFromAngles	519	PARTIAL	96.5	00ae2e20_Xform_BuildFromAngles.cpp	kept on main; 3 variants (Havok flags, addMul4 flip, setCross flip) all plateaued at 96.5%
+00b115d0	Havok::FUN_00b115d0	520	PARTIAL	96.5	00b115d0_FUN_00b115d0.cpp	kept on main; 3 variants regressed to 18.1% when removing first/second const refs in getCenter

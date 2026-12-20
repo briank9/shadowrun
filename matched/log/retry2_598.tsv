@@ -1,0 +1,3 @@
+00bd6cc0	hkAllCdBodyPairCollector::ctor_dtor	520	PARTIAL	20.1	00bd6cc0_hkAllCdBodyPairCollector_ctor_dtor.cpp	kept on main; 3 variants (Havok flags 6.3%, /GS- 13.3%, /MT 20.1%) did not beat main
+00bdc550	Havok::hk_00bdc550	520	PARTIAL	17.5	00bdc550_hk_00bdc550.cpp	NOFILE->17.5%; 3 compiled variants; /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT without /GS- scored best
+00a875c0	hkListAgent::vf05	521	PARTIAL	21.9	00a875c0_hkListAgent_vf05.cpp	NOFILE->21.9%; 3 compiled variants; Havok flags with /GS- beat /O2 /Gy (18.3%) and no-/GS- (18.3%)
