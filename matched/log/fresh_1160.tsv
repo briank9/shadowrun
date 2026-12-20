@@ -1,0 +1,3 @@
+00865b00	PARTIAL	52.5%	unchanged after 2 variants (ctor, base); duplicated null/non-null tails not reproduced
+00b98d66	PARTIAL	52.5%	unchanged; Init helper takes buffer in eax (register ABI)
+004c9bd0	PARTIAL	52.4%	unchanged (RTM 52.4%)

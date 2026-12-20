@@ -1,0 +1,3 @@
+005954d0	PARTIAL	72.2%	unchanged; 2nd-loop index reg (edi vs ebx) and slot store addr
+0074ba00	MATCH	100.0%	72.2% -> 100.0% return Pair(f_30, f_34) sret matches 18/18B
+00786ba0	MATCH	100.0%	72.2% -> 100.0% return Pair(f_10, f_14) sret matches 18/18B
