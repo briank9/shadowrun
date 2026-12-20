@@ -1,3 +1,5 @@
+// STATUS: PARTIAL (16.8%)
+#include <float.h>
 // STATUS: 11.7% body exact except the inline-asm FPU precision guard (fnstcw [0x193da38] / or 0x300 / fldcw) that shifts everything
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
@@ -43,6 +45,7 @@ extern Generic::FrameClock* g_frameClock;  // 0x126deec
 // FUNCTION: 00671c50
 void Clock_InitGlobals(float rate, float step)
 {
+    _controlfp(_PC_64, _MCW_PC);
     if (g_timerFreq == -1) Timer_QueryFrequency();
     g_invTimerFreq = 1.0 / (double)g_timerFreq;
     g_clock = new Generic::Clock(0);

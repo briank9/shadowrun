@@ -1,0 +1,3 @@
+00489e20	37.0%	387	3	/O2 /Gy /EHsc /arch:SSE2	Kept main 37.0%; RTM=37.0%, &0xffffu=37.0%, (unsigned short)=37.0%
+00adee90	95.9%	393	3	/O2 /Gy /EHsc	Kept main 95.9%; RTM=95.9%, base temp=95.9%, sz temp=95.9%
+00959590	53.3%	394	3	/O2 /Gy /EHsc /arch:SSE2	Kept main 53.3%; RTM=53.3%, f42c=fVar1=53.3%, float literals=53.3%

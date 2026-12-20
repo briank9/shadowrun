@@ -1,3 +1,4 @@
+// STATUS: PARTIAL (16.7%)
 // STATUS: 12.3% logic/layout exact (incl. threaded xor-ebx returns via inline Handled()); only r<->id register swap ebx/edi, so byte cmps use imm 0 instead of bl (5-byte shift)
 struct Mode { int v; Mode(int x) : v(x) {} Mode(const Mode& o) : v(o.v) {} };
 void RaceIdentifier_Start(Mode mode, bool flag, int a3, int a4, bool a5);   // 0x713e40
@@ -32,15 +33,18 @@ int CPrivateMatch_ConnectionType::vf03(int id, int a, int& h) {
         else if (!g_flag) Net_Error(f4, 0x1c);
         else if (f60) { busy = true; RaceIdentifier_Start(Mode(1), false, 0, 0, false); }
         else Net_Error(f4, 0x3f);
-        r = Handled(h);
+        h = 1;
+        return 0;
     } else if (id == f58) {
         if (g_game->IsOffline()) Net_Error(f4, 0x41);
         else { busy = true; RaceIdentifier_Start(Mode(0), false, 0, 0, false); }
-        r = Handled(h);
+        h = 1;
+        return 0;
     } else if (id == f5c) {
         busy = true;
         RaceIdentifier_Start(Mode(3), true, 0, 0, true);
-        r = Handled(h);
+        h = 1;
+        return 0;
     }
     if (h == 0) r = f4285b0(id, a, h);
     return r;
