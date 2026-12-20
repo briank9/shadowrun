@@ -1933,6 +1933,22 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   `hkSimdReal` (a float wrapper, no copy constructor) and `addMul4(hkSimdReal r, ...)` by value took 00ab4d20 from 99.4% to 100%.
   The scalar's extra temporary changes the compiler's internal tie-break between two equally cheap fmul operands.
   (00ab4d20 is estimateAngleTo-shaped, not setMul: cross, addMul4, subMul4, double, negate if dot4 < 0.)
+- A low score on a Havok helper can mean the wrong function, not the wrong code: 00ab4d20 was filed as setMul (its 228-byte
+  twin), but it is 337 bytes. Compare sizes first; if ours is much shorter, find a Havok routine with the right shape (6% -> 59%).
+- In a file-local (noinline static) helper, the ARGUMENT ORDER changes which fmul operand the compiler loads first, even where
+  source operand order does nothing (00ab4d20: out-first 94.7%, to-first 97.6%, wrapped `this` first 99.4%). Try every order.
+- Use the wrapped pointer directly (`(*w.p).getImag()`) instead of binding `const T& from = *w.p;`: the local reference
+  changed register choice (00ab4d20).
+- `x = x + x` doubling plus later negation through float locals (`float x = v(0) + v(0); v(0) = x; ... v(0) = -x;`) gives the
+  `fadd st(0),st; fstp tmp; fld tmp; fst [ecx]` pattern; `mul4(2.0f)` gives an fmul by a constant instead (00ab4d20).
+- An anonymous namespace instead of `static` LOSES the custom register convention (00ab4d20: 5.8%). Always `static __declspec(noinline)`.
+- `hkSimdReal` WITH a copy constructor does not match; leave the copy constructor out (00ab4d20).
+- A loop that stops on two conditions: put both in the `while` (`while (&a[*i] < end && a[*i].n > 0)`), not a `break` inside
+  (009d8d90, 1.7% -> 100%; the 2003 compiler).
+- Calling a virtual with a computed float: plain `if (v != 0.0f) vf03(1.0f / v); else vf03(0.0f);` instead of `?:` (00aa3800, 38% -> 100%).
+- A float function that starts with `and esp,-0x10` needs 16-byte-aligned vector types (`__declspec(align(16))`) for its locals (00b117e0).
+- `matched/scratch/odd.txt` and similar candidate lists go stale; a file whose first line has no `// STATUS:` is already matched.
+- `install.py` refuses any source with `__asm`; a 100% that needs it stays at its old score (009c7950).
 
 ### switch
 - `info.py` used to stop at the first `$LN` label, so functions with a `switch` were shown cut off. Fixed: look again at any you gave up on.
