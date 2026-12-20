@@ -1,0 +1,3 @@
+00ae2790	MATCH	100.0%	nested Sub { unsigned short w; unsigned char b; Sub(unsigned short x) : w(x), b(1) {} } ctor under Havok flags (84.0% -> 100.0% MATCH, 50/50B, no volatile)
+00bd9cb0	PARTIAL	83.8%	1059B Havok Job_GetNextFromQueue; kept main 83.8%
+004ebc10	PARTIAL	83.5%	1029B Vec_Resize12Bytes; kept main 83.5%
