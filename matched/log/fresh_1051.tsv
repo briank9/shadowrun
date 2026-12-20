@@ -1,0 +1,3 @@
+00781750	FUN_00781750	MATCH	100.0%	matched/00781750_FUN_00781750.cpp	Matched 73.0% -> 100.0% (74/74B) by adding int pad4 between d0 and vptr in Dst/Src, int pad4c before klo/khi in Dst, and hoisting unsigned hi = k[1]; before d->vptr = &vt_0xf0afd4
+004795b0	std::bad_alloc::ctor_dtor	PARTIAL	72.8%	matched/004795b0_std_bad_alloc_ctor_dtor.cpp	Large 1661B function left unmodified on main
+00525c50	Adept::Population::vf01	PARTIAL	72.8%	matched/00525c50_Adept_Population_vf01.cpp	739B function left unmodified on main
