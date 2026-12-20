@@ -1,7 +1,5 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// FUNCTION: 009c2d00
-// STATUS: 74.5%
 struct Rec {
     char pad[0x40];
     float f40;
@@ -10,6 +8,7 @@ struct Rec {
     int f4c;
     int Read(unsigned char*& pos, int& remaining);
 };
+// FUNCTION: 009c2d00
 int Rec::Read(unsigned char*& pos, int& remaining) {
     int a = *(int*)pos;
     pos += 4;
