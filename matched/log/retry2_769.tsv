@@ -1,0 +1,1 @@
+005ded50	92.5%	1114	4	/O2 /Gy /EHsc /arch:SSE2	Exact 1114/1114B; tested baseline, reordered down/h1/h2, t1+t2, and COMPILER: RTM; all <= 92.5% (dropping local float drop=-dy fell to 63.2%)
