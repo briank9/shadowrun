@@ -1,62 +1,24 @@
-// STATUS: 15.4% agent factory allocation/init order differs
 // FLAGS: /O2 /Gy
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
-extern unsigned long g_tlsIndex;
-
-struct hkMemory {
-    void* allocateChunk(int size, int cls);
-};
-
-struct hkAgent {
-    void* vtbl;
-    unsigned short m_size;
-};
-
-struct hkBvTreeStreamAgent : public hkAgent {
-    hkBvTreeStreamAgent(void* a, void* b, void* c, void* d);
-};
-
-struct hkShapeCollectionAgent : public hkAgent {
-    hkShapeCollectionAgent(void* a, void* b, void* c, void* d);
-};
-
-void* operator new(unsigned int size, void* p) { return p; }
-
-static inline hkAgent* allocAgent(int size) {
-    hkMemory* mem = (hkMemory*)TlsGetValue(g_tlsIndex);
-    hkAgent* a = (hkAgent*)mem->allocateChunk(size, 0x1d);
-    a->m_size = (unsigned short)size;
-    return a;
-}
-
-struct hkDispatcher {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual int getType(void* a, void* b, void* c) = 0;
-};
-
-struct hkCollisionInput {
-    char pad00[0xc];
-    hkDispatcher* m_dispatcher;
-};
-
-struct hkSymmetricBvTreeAgent : public hkBvTreeStreamAgent {
-    hkSymmetricBvTreeAgent(void* a, void* b, void* c, void* d)
-        : hkBvTreeStreamAgent(b, a, c, d) {}
-};
-
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tls;
+struct Tm { void* A(int n, int t); void Fr(void* p, int n, int t); void Gr(int a, int b); void Fs(void* p); char p0[0x34]; int m34; struct { void* h; int n; } fl[17];
+  template<int K> void Fk(void* p) { if (fl[K].n >= m34) Gr(K, 0); ++fl[K].n; *(void**)p = fl[K].h; fl[K].h = p; } };
+inline Tm* GT() { return (Tm*)TlsGetValue(g_tls); }
+inline void FreR(void* p, int n, int t) { Tm* m = GT(); m->Fr(p, n, t); }
+inline void FreS(void* p) { Tm* m = GT(); m->Fs(p); }
+template<class T> inline void Dea(T* p, int n, int t) { Tm* m = GT(); m->Fr(p, n * sizeof(T), t); }
+template<class T> inline T* All(int n) { Tm* m = GT(); return (T*)m->A(n * sizeof(T), 0x15); }
+struct RO { virtual ~RO() {} unsigned short sz; short rc; RO() : rc(1) {} RO(const RO&) : rc(1) {} void Ad() { if (sz != 0) ++rc; } void Re() { if (sz != 0) { --rc; if (rc == 0) delete this; } } void operator delete(void*); };
+#define OPS(T) void* operator new(unsigned n) { Tm* t = GT(); void* p = t->A(n, T); ((RO*)p)->sz = (unsigned short)n; return p; } void operator delete(void* p) { Tm* t = GT(); t->Fr(p, ((RO*)p)->sz, T); }
+template<class T> struct Ar { __forceinline void CD() { if ((c & 0x80000000) == 0) { int k = c & 0x3fffffff; Tm* t = GT(); t->Fr(d, k * sizeof(T), 0x15); } d = 0; n = 0; c = (c & 0xc0000000) | 0x80000000; }
+  __forceinline Ar& operator=(const Ar& o) { int k = c & 0x3fffffff; if (k < o.n) { if ((c & 0x80000000) == 0) { Tm* t = GT(); t->Fr(d, k * sizeof(T), 0x15); } Tm* t = GT(); d = (T*)t->A(o.n * sizeof(T), 0x15); c = (c & 0x40000000) | o.n; } int m = o.n; n = m; T* p = d; const T* q = o.d; for (int i = 0; i < m; ++i) p[i] = q[i]; return *this; }
+  T* d; int n; int c; Ar() : d(0), n(0), c(0x80000000) {} ~Ar() { if ((c & 0x80000000) == 0) { int n = c & 0x3fffffff; Tm* t = GT(); t->Fr(d, n * sizeof(T), 0x15); } } };
+template<int N> struct By { char a[N]; };
+struct V4 { float x, y, z, w; V4& operator=(const V4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } void sA(float f) { x = f; y = f; z = f; w = f; } };
+struct S { virtual void a(); virtual void b(); virtual int G(int, int, void*); };
+struct I { int q[3]; S* s; };
+struct P { virtual ~P(); unsigned short sz; short rc; int q[14]; P(int, int, I*, int); OPS(0x1d) };
+struct Q { virtual ~Q(); unsigned short sz; short rc; int q[12]; Q(int, int, I*, int); OPS(0x1d) };
+struct D : P { D(int a, int b, I* c, int d) : P(a, b, c, d) {} virtual ~D(); };
 // FUNCTION: 00a73100
-hkAgent* __cdecl hkSymmetricAgent_create(void* a, void* b, hkCollisionInput* c, void* d) {
-    if (d == 0) {
-        return new (allocAgent(0x40)) hkSymmetricBvTreeAgent(a, b, c, 0);
-    }
-    switch (c->m_dispatcher->getType(a, b, c)) {
-    case 0:
-    case 2:
-        return new (allocAgent(0x40)) hkBvTreeStreamAgent(a, b, c, d);
-    case 1:
-        return new (allocAgent(0x38)) hkShapeCollectionAgent(a, b, c, d);
-    default:
-        return 0;
-    }
-}
+void* F(int a, int b, I* c, int d) { if (d) { switch (c->s->G(a, b, c)) { case 0: case 2: return new P(a, b, c, d); case 1: return new Q(a, b, c, d); default: return 0; } } return new D(b, a, c, 0); }
