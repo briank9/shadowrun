@@ -1,0 +1,1 @@
+008cc4e0	92.6	1804	yes	/O2 /Gy /EHsc /arch:SSE2	kept main 92.6%; tested 3 variants (v1 ClimbableContact* temp 92.6%, v2 horizontal.z+x 92.6%, v3 RTM 92.6%)
