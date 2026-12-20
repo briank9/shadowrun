@@ -1,0 +1,3 @@
+0077cf30	PARTIAL	65.2%	0077cf30_Gated_Call0x721b20.cpp	unchanged at 65.2% (tested /Os, RTM, early return, /O2 /Ob2 /Oi /Ot /Oy /GF /Gy: 47.8%-65.2%)
+00ad1940	PARTIAL	65.2%	00ad1940_Havok_FUN_00ad1940.cpp	unchanged at 65.2% (tested flipped ==, local int m, Havok flags: 56.5%)
+00816c00	PARTIAL	65.1%	00816c00_sr_Bot_Resurrection_vf3B.cpp	unchanged at 65.1% (large 1282B)
