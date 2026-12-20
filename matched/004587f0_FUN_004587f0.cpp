@@ -1,8 +1,7 @@
-// STATUS: 20.5% Find (lower_bound + key compare) returns via a different stack/register shape than the original; ours is 51 bytes vs 78
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <map>
-#include <new>
 #include <new>
 
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
@@ -39,11 +38,9 @@ typedef std::map<unsigned __int64, T, std::less<unsigned __int64>, GameAlloc<std
 typedef unsigned __int64 KT;
 struct MX : M {
   T* Find(const KT& k) {
-    iterator it = lower_bound(k);
-    iterator e = end();
-    if (it == e) return 0;
-    if (k < it->first) return 0;
-    return &it->second;
+    iterator it = find(k);
+    if (it != end()) return &it->second;
+    return 0;
   }
 };
 typedef T* (MX::*PFind)(const KT&); PFind U_find() { return &MX::Find; }

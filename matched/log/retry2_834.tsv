@@ -1,0 +1,3 @@
+009536b0	62.7%	75	3	default	Changed element size 0x24 -> 0x14 (limit 0x0ccccccc) and __cdecl Mem_AllocBytes_953080; jumped 58.7% -> 62.7% (2-arg hint overloads dropped to 12.8%)
+00ac1a90	30.9%	76	3	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT	Kept main (30.9%); Havok /GS-, if/else, and nested-if/--m6 variants all stayed at 30.9%
+004587f0	100.0%	78	2	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH (exact 78/78B): replaced manual lower_bound+if with std::map::find(k) and flipped if (it != end()) return &it->second;

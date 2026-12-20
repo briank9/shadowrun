@@ -1,0 +1,3 @@
+006842a0	100.0%	78	1	default	MATCH (exact 78/78B): removed bogus enabled/pad_69 field so identifier sits at +0x68 directly after third
+0068fee0	100.0%	78	1	default	MATCH (exact 78/78B): removed bogus enabled/pad_69 field so identifier sits at +0x68 directly after third
+00bb7dd7	11.4%	78	3	default	Kept main (11.4%); __stdcall ternary (9.0%), Havok if/else (10.3%), and cached src (10.8%) all scored lower
