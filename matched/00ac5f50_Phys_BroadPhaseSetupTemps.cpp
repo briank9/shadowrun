@@ -1,4 +1,4 @@
-// STATUS: 91.0%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
@@ -190,13 +190,15 @@ void Phys_BroadPhaseSetupTemps(hkpEntity** entities, int count, hkpWorld* world)
   float halfTolerance = world->m_collisionInput->m_tolerance * 0.5;
 
   int total = count;
-  hkAabb* box = bounds;
   TimerBegin("StCalcAabbs");
-  int i = 0;
-  for (; --count >= 0; ++i) {
-    hkpCollidable& body = entities[i]->m_collidable;
-    handles[i] = &body.m_handle;
-    body.getShape()->getAabb(body.getTransform(), halfTolerance, *box++);
+  hkpEntity** e = entities;
+  hkAabb* box = bounds;
+  hkpBroadPhaseHandle** h = handles;
+  for (int i = count - 1; i >= 0; --i) {
+    hkpCollidable& body = (*e)->m_collidable;
+    *h = &body.m_handle;
+    body.getShape()->getAabb(body.getTransform(), halfTolerance, *box);
+    ++box; ++e; ++h;
   }
   TimerBegin("St3AxisSweep");
   world->m_broadPhase->updateAabbs(handles, bounds, total, added, removed);

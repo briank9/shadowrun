@@ -3,7 +3,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // NAME: Wwise_FUN_009c47c0
-// STATUS: 99.3% (302/302B, jump-table/nop alignment)
+// STATUS: MATCH
 
 struct GameObjParam {
     unsigned char pad00[0x34];
@@ -41,8 +41,6 @@ int ActionObj::ExecuteAction(GameObjParam* param) {
     switch (type) {
     case 0x3010:
     case 0x3011:
-    case 0x3012:
-    case 0x3013:
         res = DoCaseA(2, gameObj);
         g_rtpcMgr->NotifyA(id, gameObj, flag);
         g_rtpcMgr->NotifyB(id, gameObj, flag);
