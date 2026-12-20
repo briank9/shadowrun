@@ -1,0 +1,3 @@
+00557c80	97.6	25	9	/O2 /Gy	Elem8Vec::Resize 14.8% -> 97.6%: count/size/data/capacity layout; only pop edi / mov [esi+0xc], ebp swapped
+005b6c00	100.0	20	3	/O2 /Gy /EHsc /arch:SSE2 /MD	Owner::Add 14.5% -> 100.0% MATCH: real VS2005 std::vector with _SECURE_SCL 0
+0073df90	27.5	25	9	/O2 /Gy	Obj ctor 14.5% -> 27.5%: non-polymorphic Base {pad0, f4, f8} + virtual F() in derived Obj
