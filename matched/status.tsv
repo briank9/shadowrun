@@ -51849,7 +51849,7 @@ matched/00a538d0_hkTriangleShape_vf08.cpp	46154dcb5496	00a538d0	hkTriangleShape:
 matched/00a538e0_hkTriangleShape_vf0A.cpp	d9fb516ce3a8	00a538e0	hkTriangleShape::vf0A	100.0	30
 matched/00a53900_hkTriangleShape_vf0C.cpp	a6699babb923	00a53900	hkTriangleShape::vf0C	19.2	676
 matched/00a53bb0_hkTriangleShape_vf0E.cpp	2ba05eb6d0fb	00a53bb0	hkTriangleShape::vf0E	100.0	112
-matched/00a53c20_hk_00a53c20.cpp	71a20b8cd974	00a53c20	Havok::hk_00a53c20	32.8	305
+matched/00a53c20_hk_00a53c20.cpp	ff440c35ac79	00a53c20	Havok::hk_00a53c20	100.0	305
 matched/00a53d60_hkTriangleShape_vf06.cpp	3b8bcef138d9	00a53d60	hkTriangleShape::vf06	99.2	1031
 matched/00a54170_hkTriangleShape_vf09.cpp	48b23ae7fbc2	00a54170	hkTriangleShape::vf09	48.0	243
 matched/00a54270_Havok_FUN_00a54270.cpp	55a234decf79	00a54270	Havok_FUN_00a54270	100.0	28
@@ -52405,7 +52405,7 @@ matched/00a61e70_Havok_FUN_00a61e70.cpp	2f0a5cee6507	00a61e70	Havok_FUN_00a61e70
 matched/00a61e80_MeshShape_vf02.cpp	029e57873256	00a61e80	MeshShape::vf02	100.0	108
 matched/00a61ef0_MeshShape_vf03.cpp	f7b38a7ba657	00a61ef0	MeshShape::vf03	100.0	197
 matched/00a61fc0_MeshShape_vf04.cpp	4e3473da140f	00a61fc0	MeshShape::vf04	100.0	63
-matched/00a62000_Havok_hk_00a63b40_dup.cpp	9bf4054a7963	00a62000	Havok::hk_00a63b40_dup	11.6	334
+matched/00a62000_Havok_hk_00a63b40_dup.cpp	80da4487cb4b	00a62000	Havok::hk_00a63b40_dup	100.0	334
 matched/00a62150_MeshShape_vf06.cpp	23b6d7cef33c	00a62150	Havok::MeshShape::vf06	5.1	376
 matched/00a622d0_Havok_FUN_00a622d0.cpp	2964b5617dfe	00a622d0	Havok_FUN_00a622d0	100.0	30
 matched/00a622f0_Mesh_BuildNeighborIndexTable.cpp	adafb0e1d8ca	00a622f0	Mesh_BuildNeighborIndexTable	100.0	268
@@ -52491,7 +52491,7 @@ matched/00a63af0_Havok_FUN_00a63af0.cpp	74ca9f8702c0	00a63af0	Havok_FUN_00a63af0
 matched/00a63b00_Havok_FUN_00a63b00.cpp	e0e5f742228c	00a63b00	Havok_FUN_00a63b00	100.0	3
 matched/00a63b10_Havok_FUN_00a63b10.cpp	d00db99ea964	00a63b10	Havok_FUN_00a63b10	100.0	3
 matched/00a63b20_hkStorageExtendedMeshShape_vf04.cpp	fd3d15367e3f	00a63b20	hkStorageExtendedMeshShape::vf04	100.0	27
-matched/00a63b40_Havok_hk_00a63b40.cpp	414a7875279a	00a63b40	Havok::hk_00a63b40	11.6	334
+matched/00a63b40_Havok_hk_00a63b40.cpp	f3548d43ca46	00a63b40	Havok::hk_00a63b40	100.0	334
 matched/00a63c90_hkStorageExtendedMeshShape_vf06.cpp	cf6d13b0d3ac	00a63c90	hkStorageExtendedMeshShape::vf06	2.0	1123
 matched/00a64100_Havok_FUN_00a64100.cpp	c01f6d083dc6	00a64100	Havok_FUN_00a64100	100.0	30
 matched/00a64120_Table_BuildPrefixIndex.cpp	36ed7b0ab206	00a64120	Table_BuildPrefixIndex	100.0	268
