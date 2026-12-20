@@ -1,14 +1,20 @@
-// STATUS: 72.3% the original zeroes [0],[4] then loads 0x80000000 into edx after them; ours hoists the constant
-struct Trip { int a; int b; int c; };
-struct Quad { Trip t[4]; Quad* Reset(); };
+// STATUS: MATCH (int parameter matches ret 0x4; inline Trip::Clear delays loading 0x80000000 into edx)
+struct Trip {
+    int a;
+    int b;
+    int c;
+    void Clear() { a = 0; b = 0; c = (int)0x80000000; }
+};
+struct Quad {
+    Trip t[4];
+    Quad* Reset(int);
+};
 
 // FUNCTION: 00b4c130
-Quad* Quad::Reset()
-{
-    for (int i = 0; i < 4; i++) {
-        t[i].a = 0;
-        t[i].b = 0;
-        t[i].c = (int)0x80000000;
-    }
+Quad* Quad::Reset(int) {
+    t[0].Clear();
+    t[1].Clear();
+    t[2].Clear();
+    t[3].Clear();
     return this;
 }

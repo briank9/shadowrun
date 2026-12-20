@@ -1,10 +1,11 @@
-// STATUS: 6.2% partial (see note in log)
+// STATUS: MATCH (returning this from Acc::SubShl5 keeps this in eax and arg in ecx)
 // FUNCTION: 0089fd40
 struct Acc {
   int value;
-  void SubShl5(int a);
+  Acc* SubShl5(int a);
 };
 
-void Acc::SubShl5(int a) {
+Acc* Acc::SubShl5(int a) {
   value += (-a) << 5;
+  return this;
 }
