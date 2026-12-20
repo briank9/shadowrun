@@ -1,0 +1,1 @@
+00ae6be0	6.5%	3649	3	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT	Full NOFILE Havok box-fit translation with TLS temp memory, sphere filter, orthonormal basis, AABB corner check (a=6.2%, b=4.7% double/no-/Oy, c=6.5% hkVector4 methods)

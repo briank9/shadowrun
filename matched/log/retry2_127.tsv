@@ -1,0 +1,1 @@
+00b2ca40	13.3%	3577	3	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT	Full NOFILE Havok 2D convex hull / plane-wrap translation with TLS temp memory and 4x-unrolled max-dot loop (a=13.3%, b=12.3% double/no-/Oy, c=8.9% hkVector4 methods)

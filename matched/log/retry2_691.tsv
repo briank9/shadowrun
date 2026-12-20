@@ -1,0 +1,1 @@
+007b59c0	12.7%	3640	4	/O2 /Gy /EHsc /arch:SSE2	Full __thiscall CharacterActor step translation from main 5.4% placeholder; unrolled Mat34 copies and fixed CharacterController vptr/LockScope offsets (a=9.8%, b=10.4%, c=10.2% /GS-, d=12.7%)
