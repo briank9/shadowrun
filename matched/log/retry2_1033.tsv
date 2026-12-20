@@ -1,0 +1,1 @@
+00b44e90	70.6	726	34	/O2 /Gy	improved from 0.0%: Recovered hierarchy transforms, parent blending and center-of-mass targets. Widening the short parent index separately and direct vector dot products restore alignment. x87 order differs. Caller pops four arguments in the original, thiscall callee pops them here. 17 checks and 17 grouped runs.
