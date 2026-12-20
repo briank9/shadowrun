@@ -14,30 +14,50 @@ pe=PE('bin/Shadowrun.exe'); out=sys.argv[1]; os.makedirs(out,exist_ok=True)
 def text(v,f32):
     for n in range(1,18):
         s=f'{v:.{n}g}'
-        if (struct.pack('<f',float(s))==struct.pack('<f',v)) if f32 else float(s)==v: break
+        try:
+            if (struct.pack('<f',float(s))==struct.pack('<f',v)) if f32 else float(s)==v: break
+        except OverflowError: pass
     if 'inf' in s or 'nan' in s: return None
     return (s if re.search(r'[.e]',s) else s+'.0')+('f' if f32 else '')
+DECL=re.compile(r'(?m)^[ \t]*extern\s+(?:"C"\s+)?(?:const\s+)?(float|double)\s+(?:const\s+)?(\w+(?:\s*,\s*\w+)*)\s*;[^\n]*\n')
 def one(f):
     s=open(f,errors='replace').read()
-    D=re.findall(r'(?m)^\s*extern\s+(?:"C"\s+)?(?:const\s+)?(?:float|double)\s+(?:const\s+)?(\w+)\s*;',s)
+    D={n.strip():m[1]=='float' for m in DECL.finditer(s) for n in m[2].split(',')}
     if not D or len(re.findall(r'(?m)^\s*//\s*FUNCTION:',s))!=1: return None
-    t=subprocess.run(['python3','-I',os.path.join(HERE,'check.py'),f],capture_output=True,text=True,errors='replace',stdin=subprocess.DEVNULL).stdout; A={}
+    t=subprocess.run(['python3','-I',os.path.join(HERE,'check.py'),f],capture_output=True,text=True,errors='replace',stdin=subprocess.DEVNULL).stdout
+    votes={}; mine=[]; orig=[]
     for l in t.split('\n'):
-        m=re.search(r';\s+[?_]?(\w+?)(?:@@3[MN][AB])?\s*\|.*\[(?:\S+ \+ )?(0x[0-9a-f]{6,8})\]',l)
-        if m and m[1] in D: A.setdefault(m[1],set()).add(int(m[2],16))
-    # names with the address in them need no diff line
+        if ' | ' not in l: continue
+        L,R=l.split(' | ',1); m=re.search(r';\s+[?_]?(\w+?)(?:@@3[MN][AB])?\s*$',L); o=re.search(r'\[(?:\S+ \+ )?(0x[0-9a-f]{6,8})\]',R)
+        va=int(o[1],16) if o and re.search(r'\b(f\w+|\w+s[sd]|\w+p[sd])\b',R) and exe_read(pe,int(o[1],16),4)[0]=='.rdata' else None
+        if m and m[1] in D:
+            if m[1] not in mine: mine.append(m[1])
+            if va: votes.setdefault(m[1],[]).append(va)
+        if va and va not in orig: orig.append(va)
+    A={}
+    for n,v in votes.items():
+        c=max(set(v),key=v.count)
+        if v.count(c)*2>len(v): A[n]=c
+    if len(mine)==len(orig):                                  # same number of constants: pair them in order
+        for n,v in zip(mine,orig): A.setdefault(n,v)
+    else:                                                     # one left on each side
+        ln=[n for n in mine if n not in A]; lo=[v for v in orig if v not in A.values()]
+        if len(ln)==len(lo)==1: A[ln[0]]=lo[0]
     for n in D:
         h=re.search(r'_0*([0-9a-f]{6})$',n)
-        if h: A[n]={int(h[1],16)}
-    r=s; k=0
-    for n,v in A.items():
-        if len(v)!=1: continue
-        va=v.pop(); f32=bool(re.search(rf'float\s+(?:const\s+)?{n}\s*;',s)); sec,raw=exe_read(pe,va,4 if f32 else 8)
+        if h and exe_read(pe,int(h[1],16),4)[0]=='.rdata': A[n]=int(h[1],16)
+    T={}
+    for n,va in A.items():
+        sec,raw=exe_read(pe,va,4 if D[n] else 8)
         if sec!='.rdata' or not raw: continue
-        x=text(struct.unpack('<f' if f32 else '<d',raw)[0],f32)
-        if not x: continue
-        r=re.sub(rf'(?m)^\s*extern[^;\n]*\b{n}\s*;[^\n]*\n','',r); r=re.sub(rf'\b{n}\b',x if x[0]!='-' else f'({x})',r); k+=1
-    if not k: return None
+        x=text(struct.unpack('<f' if D[n] else '<d',raw)[0],D[n])
+        if x and not re.search(rf'&\s*{n}\b',s): T[n]=x if x[0]!='-' else f'({x})'
+    if not T: return None
+    def decl(m):
+        keep=[n.strip() for n in m[2].split(',') if n.strip() not in T]
+        return f'extern const {m[1]} {", ".join(keep)};\n' if keep else ''
+    r=DECL.sub(decl,s)
+    for n,x in T.items(): r=re.sub(rf'\b{n}\b',x,r)
     a=re.search(r'FUNCTION:\s*(?:0x)?([0-9a-fA-F]{8})',s)[1].lower(); p=f'{out}/{a}_l.cpp'; open(p,'w').write(r); return p
 F=sys.argv[2:]
 if not F:

@@ -1,4 +1,4 @@
-// STATUS: 88.3% cl 13.10 /O2 /Gy; exact 77/77B, final two return blocks swapped
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 extern int g_pool;
@@ -17,15 +17,7 @@ inline void* operator new(unsigned int, void* p) { return p; }
 // FUNCTION: 009accc0
 Obj* Obj::Create(int a, int b) {
     void* mem = AkMalloc(0xf0, g_pool);
-    if (mem) {
-        Obj* p = new (mem) Obj(a, b);
-        if (p) {
-            if (p->Init() != 1) {
-                p->Release();
-                return 0;
-            }
-        }
-        return p;
-    }
-    return 0;
+    Obj* p = mem ? new (mem) Obj(a, b) : 0;
+    if (p && p->Init() != 1) { p->Release(); p = 0; }
+    return p;
 }

@@ -1,4 +1,4 @@
-// STATUS: 83.3% (from twin 009b4ea0)
+// STATUS: MATCH
 // FUNCTION: 009b4cc0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -17,22 +17,22 @@ struct Child {
     virtual void v28();
     virtual void v2c();
     virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3c();
-    virtual void v40();
-    virtual void v44();
-    virtual void v48();
-    virtual void v4c();
-    virtual void v50();
-    virtual void v54();
-    virtual void v58();
-    virtual void v5c();
-    virtual void v60();
-    virtual void v64();
-    virtual void v68();
-    virtual void v6c();
-    virtual void v70(int a1, int a2, int a3, int a4);
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    virtual void v70(int a1, int a2, int a3, bool a4);
     int f04;
     int f08;
     int f0c;
@@ -65,10 +65,10 @@ struct Container {
     char pad[0x68];
     AkMap m_mapChildId;
 
-    void ForEachVf70Active(int a1, int a2, int a3, int a4);
+    void ForEachVf70Active(int a1, int a2, int a3, bool a4);
 };
 
-void Container::ForEachVf70Active(int a1, int a2, int a3, int a4) {
+void Container::ForEachVf70Active(int a1, int a2, int a3, bool a4) {
     for (AkMap::Iterator iter = m_mapChildId.Begin(); iter != m_mapChildId.End(); ++iter) {
         if ((*iter).obj->w18) {
             (*iter).obj->v70(a1, a2, a3, a4);

@@ -1,4 +1,4 @@
-// STATUS: 87.5% (final two return blocks swapped)
+// STATUS: MATCH
 // Wwise::Obj_CreateAndInit140
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -18,16 +18,5 @@ struct Obj {
 // FUNCTION: 009b0390
 Obj* __cdecl CreateAndInit140(int a1) {
     Obj* p = (Obj*)AkMalloc(0x140, g_poolId);
-    if (p) {
-        p = p->Ctor(a1);
-    } else {
-        return 0;
-    }
-    if (p) {
-        if (p->Init() != 1) {
-            p->Release();
-            return 0;
-        }
-    }
-    return p;
+    Obj* q = p ? p->Ctor(a1) : 0; if (q && q->Init() != 1) { q->Release(); q = 0; } return q;
 }

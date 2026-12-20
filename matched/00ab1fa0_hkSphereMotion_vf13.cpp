@@ -1,16 +1,6 @@
-// FUNCTION: 0x00ab1fa0
-// STATUS: PARTIAL (88.9%)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
-struct hkSphereMotion {
-    char pad[0xd0];
-    float a[4];
-    char pade0[0x10];
-    float b[4];
-    void vf13(const float* p);
-};
-void hkSphereMotion::vf13(const float* p) {
-    b[0] += a[0] * p[0];
-    b[1] += a[1] * p[1];
-    b[2] += a[2] * p[2];
-    b[3] += a[3] * p[3];
-}
+// FUNCTION: 00ab1fa0
+struct V4 { float x, y, z, w; inline void addMul4(const V4& a, const V4& b) { x += a.x * b.x; y += a.y * b.y; z += a.z * b.z; w += a.w * b.w; } };
+struct M { char pad[0xd0]; V4 a; char p2[0x10]; V4 b; void vf13(const V4& p); };
+void M::vf13(const V4& p) { b.addMul4(a, p); }

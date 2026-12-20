@@ -3,7 +3,8 @@
 
 Usage: python3 -I tools/match/shuffle.py [--rounds 4] [--max 120] [--secs 900] (--from list.txt | files...)
        (SR_CL_JOBS=n compiler batches at once)
-Every single rewrite is tried: swap operands of + * == != < > & |, regroup a + b + c, swap neighbouring statements
+Every single rewrite is tried: swap operands of + * == != < > & |, regroup a + b + c, send a product through an inline helper, remove a temporary used once, swap if/else,
+change the return type, swap neighbouring statements
 or members declared on neighbouring lines, split `T x = e;` into declaration at the top and assignment, x += y
 <-> x = x + y, int <-> unsigned, `T x = e` -> `const T& x = e`, inline <-> __forceinline, ++i <-> i++. The best one
 is kept and the search repeats from there; when no single helps, random pairs/triples are tried once. A file is
@@ -11,6 +12,7 @@ written only when its score rises. A rewrite may change the meaning of a partial
 """
 import os, re, sys, random, shutil, subprocess, time, uuid
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(os.path.dirname(HERE))
+DEEP='--deep' in sys.argv
 OP=r'(?:[A-Za-z_]\w*(?:(?:\.|->)\w+|\[[^\[\]\n]{1,30}\])*(?:\(\w*\))?|\d[\w.]*)'
 def sites(s):
     """-> [(start, end, new text)]"""
@@ -41,8 +43,43 @@ def sites(s):
         if m.start()>st: E.append((m.start(),m.end(),'unsigned int' if m[1]=='int' else 'int'))
     for m in re.finditer(r'(?<!_)\b(__forceinline|inline)\b',s): E.append((m.start(),m.end(),'inline' if m[1]!='inline' else '__forceinline'))
     for m in re.finditer(r'\+\+(\w+)(?=[;)])|\b(\w+)\+\+(?=[;)])',s): E.append((m.start(),m.end(),f'{m[1]}++' if m[1] else f'++{m[2]}'))
+    # --deep: rewrites that need a helper or look at whole blocks
+    if DEEP:
+        i0=s.find('{',st)
+        for m in re.finditer(rf'(?<![\w.>\])*&/])({OP}) \* ({OP})(?![\w(\[.]|->)',s):
+            if m.start()>i0 and code(m.start()) and ('.' in m[0] or 'f' in m[0]):
+                for h in('MulV_','MulC_'): E.append((m.start(),m.end(),f'{h}({m[1]}, {m[2]})')); E.append((m.start(),m.end(),f'{h}({m[2]}, {m[1]})'))
+        for m in re.finditer(r'(?m)^[ \t]+(?:const )?[A-Za-z_][\w:]*(?: ?\*+|&)? ?(\w+) = ([^;\n]+);\n',s):
+            if m.start()<i0: continue
+            rest=s[m.end():]; e=re.search(r'\n\}',rest); rest=rest[:e.start()] if e else rest; u=[x for x in re.finditer(rf'\b{m[1]}\b',rest)]
+            if len(u)==1: q=m.end()+u[0].start(); E.append((m.start(),q+len(m[1]),s[m.end():q]+f'({m[2]})'))
+        for m in re.finditer(r'\bif \(',s):
+            if m.start()<i0: continue
+            def close(p,o,c):
+                d=0
+                for q in range(p,len(s)):
+                    d+=(s[q]==o)-(s[q]==c)
+                    if d==0: return q
+                return -1
+            q=close(m.end()-1,'(',')'); c=s[m.end():q]; r=re.match(r'\s*\{',s[q+1:]) if q>0 else None
+            if not r: continue
+            b=q+r.end(); e=close(b,'{','}'); g=re.match(r'\s*else\s*\{',s[e+1:]) if e>0 else None
+            neg=c[1:] if re.fullmatch(r'!\w+',c) else re.sub(r' == ',' != ',c) if c.count(' == ')==1 and '&&' not in c and '||' not in c else re.sub(r' != ',' == ',c) if c.count(' != ')==1 and '&&' not in c and '||' not in c else f'!({c})'
+            if g: b2=e+g.end(); e2=close(b2,'{','}'); e2>0 and E.append((m.start(),e2+1,f'if ({neg}) {s[b2:e2+1]} else {s[b:e+1]}'))
+            else: E.append((b,b+1,'{ ;'))
+        for m in re.finditer(r'if \(([^;{}\n]+)\)\s*(?:\{\s*)?return ([^;]+);\s*(?:\}\s*)?return ([^;]+);',s): E+= [(m.start(),m.end(),f'return ({m[1]}) ? {m[2]} : {m[3]};'),(m.start(),m.end(),f'if (!({m[1]})) return {m[3]};\n  return {m[2]};')]
+        for m in re.finditer(r'return ([^;?]+) \? ([^;:]+) : ([^;]+);',s): E+= [(m.start(),m.end(),f'if ({m[1]}) return {m[2]};\n  return {m[3]};')]
+        for m in re.finditer(r'(?m)^([ \t]+)(\*?[\w.>\-\[\]]+) = ([\w.>\-\[\]]+);$',s):
+            if m.start()>i0: E.append((m.start(),m.end(),f'{m[1]}Set_({m[2]}, {m[3]});'))
     return [e for e in dict.fromkeys(E) if s[e[0]:e[1]]!=e[2]]
+HELP={'MulV_(':'inline float MulV_(float a, float b) { return a * b; }\n','MulC_(':'inline float MulC_(const float& a, const float& b) { return a * b; }\n','Set_(':'template<class A, class B> inline void Set_(A& a, const B& b) { a = b; }\n'}
 def app(s,es):
+    r=app0(s,es)
+    if r:
+        for k,h in HELP.items():
+            if k in r and h not in r: q=r.find('// FUNCTION'); r=r[:q]+h+r[q:]
+    return r
+def app0(s,es):
     es=sorted(es,reverse=True); last=len(s)+1
     for a,b,t in es:
         if b>last: return None
