@@ -1,0 +1,3 @@
+005510f0	FUN_005510f0	92.4%	PARTIAL	3	Flipped if (h->Run(...) == 0) { _ReadWriteBarrier(); return; } jumped 60.8% -> 92.4% (exact 79/79B; only eax/ecx and cx/dx register rotation left; v1 55.7%, v2 55.7%, v3 92.4%).
+00ba2151	Timer_StartTimedFade	70.8%	PARTIAL	5	Switching to /O1 /Gy jumped 17.8% -> 70.8% (exact 89/89B; puts 1 in edi and 0xff in ebx, only push ebx placement differs; v1 70.8%, v2 7.3% /Os, v3 70.8% /O1 /Ob1 /Gy /EHs-c-, v4 70.8%, v5 35.5% /Oy-).
+008dbe90	FUN_008dbe90	31.1%	SKIP	3	Main 31.1% still best after 3 constructor rewrites (v1 7.8%, v2 11.9%, v3 7.8% RTM); omitted from outbox.
