@@ -1,0 +1,3 @@
+00b15670	Havok::hk_00b15670	PARTIAL	12.7%	00b15670_hk_00b15670.cpp	3 compiled versions tested (v1=12.7%, v2=5.6%, v3=5.9%)
+00be0640	Havok::hk_00be0640	PARTIAL	39.6%	00be0640_hk_00be0640.cpp	7 versions tested; Vec4 stack order + squared invI chain improved 5.2% -> 39.6%
+00a81ba0	hkBoxBoxAgent::vf05	PARTIAL	11.1%	00a81ba0_hkBoxBoxAgent_vf05.cpp	3 compiled versions tested (v2=11.1%, v3=4.9%, v4=4.5%)
