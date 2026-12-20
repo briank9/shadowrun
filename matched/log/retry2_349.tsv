@@ -1,0 +1,2 @@
+0042fb20	PARTIAL	48.1%	CPrivateMatch_ConnectionType::vf12	27B	Tested 5 variants (int/not/eq0/volatile); sbb+add pattern unchanged at 48.1%
+009c9830	PARTIAL	47.7%	Wwise::List_DestroyAllNodes	153B	Tested 3 variants (RWB/volatile delete); unchanged at 47.7%

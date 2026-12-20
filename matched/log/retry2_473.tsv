@@ -1,0 +1,3 @@
+0067b740	PARTIAL	15.7%	ShadowrunMemory::vf01	43B	Tested 5 variants (/O1, /Os, RTM, RWB, while); top-test loop unchanged at 15.7%
+009908a0	PARTIAL	97.4%	Wwise::Thread_SubmitRequest	152B	Up from 15.2% via local Req* r = req and s8 hoist; 152/152B exact, only push edi / mov [ebx+0x14] swapped
+009b0a70	PARTIAL	65.7%	Wwise::Refs_AcquireById	134B	Up from 14.9% by passing SmartRef by value to Find(SmartRef) and checking == 1; 130 vs 134B
