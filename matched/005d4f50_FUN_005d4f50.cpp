@@ -1,4 +1,4 @@
-// STATUS: 81.4% copied from near-twin 00954aa0, which matches
+// STATUS: MATCH (from twin 00954aa0)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -24,5 +24,6 @@ void U12(M* d) { d->~M(); }
 typedef void (M::*PF8)(unsigned int); PF8 U13() { return &M::resize; }
 void U14(M& v, M::const_iterator a, M::const_iterator b) { v.insert(v.end(), a, b); }
 
-// FUNCTION: 005d4f50 ?clear@?$vector@UE@@V?$allocator@UE@@@std@@@std@@QAEXXZ
-void stl_anchor_00689e00() {}
+struct Own { M v; float f; void Clear(); };
+// FUNCTION: 005d4f50 ?Clear@Own@@QAEXXZ
+void Own::Clear() { v.clear(); f = 0.0f; }

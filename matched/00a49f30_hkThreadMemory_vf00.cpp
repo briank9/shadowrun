@@ -1,8 +1,8 @@
-// STATUS: PARTIAL 97.0% (67/67b, only lea ecx vs edx on [edi+0x10])
+// STATUS: MATCH
 // FUNCTION: 0x00a49f30
 // FLAGS: /O2 /Gy
-extern "C" int __stdcall Alloc_FreeSized(int total, int align);
 struct hkThreadMemory {
+    int Alloc_FreeSized(int total, int align);
     void* vf00(int a, int b, int align);
 };
 void* hkThreadMemory::vf00(int a, int b, int align) {

@@ -1,4 +1,4 @@
-// STATUS: 97.6% (stack slot reuse k2 vs k1)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -11,6 +11,7 @@ struct Iter {
     Iter() {}
 };
 
+struct Key { int a, b; };
 struct Vec12 {
     int m_uReserved;
     Elem12* m_pItems;
@@ -27,12 +28,12 @@ struct Vec12 {
         --m_pEnd;
     }
 
-    void Vec_EraseAt0xc(int k1, int k2);
+    void Vec_EraseAt0xc(Key k);
 };
 
 // FUNCTION: 009bd1b0
-void Vec12::Vec_EraseAt0xc(int k1, int k2) {
-    Iter it = FindEx(k1, k2);
+void Vec12::Vec_EraseAt0xc(Key k) {
+    Iter it = FindEx(k.a, k.b);
     if (it.pItem != m_pEnd) {
         Erase(it);
     }

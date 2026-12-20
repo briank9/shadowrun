@@ -1,4 +1,4 @@
-// STATUS: 95.9%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 
 struct hkClassMember;
@@ -63,14 +63,20 @@ static __declspec(noinline) void Serialize_LocalTranslations(hkVariant& v, const
   }
 }
 
+extern short g_ballSocketType;
 static __declspec(noinline) void Havok_InitAtom(hkVariant& v)
 {
-  int val;
-  hkClassMemberAccessor t(v.obj, v.klass, "type");
-  t.getClassMember().getEnumType().getValueOfName("TYPE_INIT", &val);
-  t.asInt16(0) = (short)val;
+  if (g_ballSocketType == -1) {
+    int val;
+    hkClassMemberAccessor t(v.obj, v.klass, "type");
+    t.getClassMember().getEnumType().getValueOfName("TYPE_BALL_SOCKET", &val);
+    g_ballSocketType = (short)val;
+  }
+  {
+    hkClassMemberAccessor t(v.obj, v.klass, "type");
+    t.asInt16(0) = g_ballSocketType;
+  }
 }
-
 // FUNCTION: 00a9aef0
 void __cdecl Havok_FUN_00a9aef0(hkVariant& oldObj, hkVariant& newObj)
 {
@@ -85,6 +91,6 @@ void __cdecl Havok_FUN_00a9aef0(hkVariant& oldObj, hkVariant& newObj)
     Serialize_LocalTranslations(atoms.member("pivots").object(), pivotInA.asVector4(0), pivotInB.asVector4(0));
   }
   {
-    Havok_InitAtom(atoms.member("atom2").object());
+    Havok_InitAtom(atoms.member("ballSocket").object());
   }
 }

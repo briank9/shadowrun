@@ -1,10 +1,8 @@
-// STATUS: 85.0%
+// STATUS: MATCH
 extern char g_00f4e78c[];
 extern "C" char FOO_vftable[];
 extern "C" void* __cdecl DM_Mem_Alloc(unsigned int size, int tag);
 extern int g_arg_00800240;
-extern float g_f2c_00800240;
-extern float g_f44_00800240;
 struct Base { void ctor_dtor(int x); };
 struct Obj54 {
   Base base;
@@ -27,9 +25,9 @@ Obj54* Obj54::Make(int tag) {
   Obj54* p = (Obj54*)DM_Mem_Alloc(0x54, tag);
   if (p != 0) {
     p->base.ctor_dtor(g_arg_00800240);
-    p->f2c = g_f2c_00800240;
-    p->f44 = g_f44_00800240;
     p->f24 = 1;
+    p->f2c = 1e+03f;
+    p->f44 = 0.5f;
     p->f34 = 1;
     p->b40 = 1;
     *(void**)p = (void*)g_00f4e78c;

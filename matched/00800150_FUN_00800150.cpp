@@ -1,7 +1,5 @@
-// STATUS: 80.5% mov eax,1 is scheduled after the first float store in ours
+// STATUS: MATCH
 extern char k_vt_f4e78c;
-extern const float k_f2cb50;
-extern const float k_f1af88;
 struct Base_00800150 { void BaseInit(int a); };
 struct Obj_00800150 {
     Obj_00800150* Init(int a);
@@ -13,9 +11,9 @@ struct Obj_00800150 {
 Obj_00800150* Obj_00800150::Init(int a) {
     ((Base_00800150*)this)->BaseInit(a);
     int one = 1;
-    f2c = k_f2cb50;
-    f44 = k_f1af88;
     f24 = one;
+    f2c = 1e+03f;
+    f44 = 0.5f;
     f34 = one;
     f40 = (unsigned char)one;
     *(void**)this = &k_vt_f4e78c;

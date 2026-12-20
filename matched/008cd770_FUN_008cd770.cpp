@@ -1,5 +1,4 @@
 // FUNCTION: 008cd770
-extern const float c_f0b038;
 struct Base8cd770 { virtual void vf00(); int pad_4[2]; Base8cd770(int x); };
 struct Obj008cd770 : Base8cd770 {
     float f0c;
@@ -17,7 +16,7 @@ struct Obj008cd770 : Base8cd770 {
     Obj008cd770(int x);
 };
 Obj008cd770::Obj008cd770(int x) : Base8cd770(x) {
-    float c = c_f0b038;
+    float c = 1.0f;
     f0c = c;
     f10 = c;
     f14 = c;

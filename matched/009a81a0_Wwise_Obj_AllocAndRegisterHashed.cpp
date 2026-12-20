@@ -26,11 +26,10 @@ struct BaseObj {
     virtual void Vf0();
 };
 
+struct P3 { void* a; void* b; void* c; P3() : a(0), b(0), c(0) {} };
 struct DerivedObj : public BaseObj {
-    void* m_p10;
-    void* m_p14;
-    void* m_p18;
-    DerivedObj(unsigned long id) : BaseObj(id), m_p10(0), m_p14(0), m_p18(0) {}
+    P3 m;
+    DerivedObj(unsigned long id) : BaseObj(id) {}
     virtual void Vf0();
 };
 

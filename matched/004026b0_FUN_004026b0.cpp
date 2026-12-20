@@ -1,13 +1,13 @@
-// STATUS: 97.0% copied from near-twin 00402730, which matches
+// STATUS: MATCH (from twin 00402730)
 extern float g_mat4_zero;
 
 struct Mat4I {
     float m[16];
-    Mat4I* Ident(int unused);
+    Mat4I* Ident();
 };
 
 // FUNCTION: 004026b0
-Mat4I* Mat4I::Ident(int unused) {
+Mat4I* Mat4I::Ident() {
     float z = g_mat4_zero;
     float o = 1.0f;
     m[0] = o;

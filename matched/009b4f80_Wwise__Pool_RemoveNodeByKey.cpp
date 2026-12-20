@@ -1,4 +1,4 @@
-// STATUS: 99.2% copied from near-twin 0098f410, which matches
+// STATUS: MATCH (from twin 0098f410)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 namespace AK {
@@ -13,6 +13,7 @@ struct Node {
     Node* m_next;
     int m_val;
     int pad8;
+    int more[3];
 };
 
 struct Pool {

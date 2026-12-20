@@ -1,4 +1,4 @@
-// STATUS: 90.6% the switch on f68 is a cmp chain; original uses sub/je/sub/jne and different temp registers in case 1
+// STATUS: MATCH
 unsigned char __cdecl Check_SelectionEmptyByLookup(void* p);
 struct CondOnScreen {
     char pad_0[0x21];
@@ -27,7 +27,7 @@ unsigned char Condition_Sound::vf32() {
     case 2: {
         unsigned char b = Check_SelectionEmptyByLookup(base.f24);
         base.f21 = b;
-        return b;
+        break;
     }
     }
     return base.f21;
