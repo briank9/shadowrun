@@ -1,0 +1,1 @@
+006df570	89.8	787	29	default	improved from 60.9%: matrix output by reference, direct position writes and vector subtraction restored 2344 bytes. Stack offsets, curve setup and SSE2 scheduling still differ. Includes 17 grouped runs.

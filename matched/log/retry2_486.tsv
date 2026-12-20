@@ -1,0 +1,1 @@
+006d4940	98.4	714	29	default	improved from 11.8%: Same 2286 bytes. Aligned rows and shared Vec4 match both projections. Matrix instruction order, XMM operands and UV spill slots differ. 20 grouped compiler runs included.

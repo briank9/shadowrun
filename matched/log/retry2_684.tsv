@@ -1,0 +1,1 @@
+006253e0	100.0	672	28	default	improved from 0.0%: MATCH 2728 bytes. Ragdoll trajectory, pose reset, velocity and soft keyframes for root and torso. In-file noinline Vec3::nearEqual, shared aligned motion state and const-ref zero restored spills and loads. Includes batch compiles.
