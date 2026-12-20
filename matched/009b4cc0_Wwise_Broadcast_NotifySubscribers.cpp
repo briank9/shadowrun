@@ -1,6 +1,6 @@
-// STATUS: 3.8%
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FLAGS: /O1 /Gy
+// STATUS: 3.8%
 struct Sub {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();

@@ -1860,3 +1860,24 @@ Condensed from about 240 agent notes. "->" gives the old and new score. Try them
 - `/O1 /Gy` for 0xb7xxxx-0xb9xxxx: `imul eax,eax,0xc`, `xor eax,eax; inc eax` (00b86de8, 00b99225). `(m_count - idx) * size - size` for `imul; sub` (00b835f9 -> 100).
 - signed vs unsigned division: `imul 0x55555556` = signed `/ 3`, `mul 0xaaaaaaab` = unsigned (00a718f0).
 - Large functions 0076eda0, 0096d3a0, 0053e3a0 need /arch:SSE2; plain /O2 /Gy drops them by 11-33 points.
+Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one function; try, do not assume:
+- Havok prologue `push ebp; mov ebp,esp; and esp,-0x10` without a cookie: `__declspec(align(16))` on the vector/buffer locals
+  plus `/GS-` (with /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT). If the original HAS a cookie and fs:[0], use /EHsc /GS instead.
+- Havok timer functions: `char buf[512]`, not 524 (frame 0x224), `__declspec(dllimport) TlsGetValue`,
+  `volatile unsigned long t = (unsigned long)__rdtsc()`.
+- Havok x87 math: `// FLAGS: /O2 /Ob2` without /arch:SSE2 (00af9020 2.3 -> 80.6%). hkBool returned by value as a 1-byte struct
+  changes which register the epilogue uses (al/cl). hkBroadPhase/hk*Shape: use the real bases, they fix offsets and vptr stores.
+- `_ReadWriteBarrier()` keeps a store in place: before/after the vptr store in a ctor, between two zero stores, between a result
+  local and the call that uses it (stops jump threading). cl 13.10 has no <intrin.h>:
+  `extern "C" void _ReadWriteBarrier(); #pragma intrinsic(_ReadWriteBarrier)`.
+- cl 13.10 also rejects `__thiscall` (C4234: use member functions) and has no wchar_t type (const unsigned short*). Do not use /G7
+  by default (often far worse; 0099a1c0 needed it).
+- Give a class its missing `virtual` base function or virtual dtor when member offsets are 4 off or a vptr store is missing.
+- Functions defined inside the class body emit no symbol (0.0%): define the target function out of line.
+- Cache a member or argument in a local BEFORE the call that uses it to change its register or push order (several 99% -> 100%).
+- Plain if / else if chains beat nested ifs plus goto; flip `if (n <= 0)` vs `if (n > 0)`; keep or split `return` epilogues.
+- A 12-byte struct copied with movq + mov: `#pragma pack(push, 4) struct { long long lo; int hi; };`.
+- Frame 4-8 bytes off: shrink or grow the big local buffer (ErrorLog::buf 0x6600, not 0x6608).
+- `__debugbreak()` instead of `__asm { int 3 }` (HkAlloc family): same bytes, no inline assembly.
+- std::map::find instead of a hand-written lower_bound; `new (tag) T[n]` gives the mul/seto/neg/or overflow check.
+- A score can come from the wrong symbol: check that `sym` is the function itself and not an inline helper (00922570 "44.3%").

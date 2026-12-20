@@ -1,35 +1,25 @@
-// FUNCTION: 00a658b0 ?vf0B@hkCylinderShape@@QBEXPBMPAM@Z
-// STATUS: PARTIAL
-
+// STATUS: 17.0% improved from 1.0% (729/861B). Havok x87 flags + /GS- + aligned hkVec4 matches aligned prologue.
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
 #include <math.h>
-
 typedef unsigned int uint;
 typedef unsigned char uchar;
-
 extern "C" float g_c18;
 extern "C" float g_c1c;
 extern "C" float g_c20;
-
-struct hkVec4 {
-    float x, y, z, w;
-};
-
+struct __declspec(align(16)) hkVec4 { float x, y, z, w; };
 struct hkCylinderShape {
     char pad_00[0x14];
-    float m_radius;   // 0x14
+    float m_radius;
     char pad_18[0x08];
-    hkVec4 m_vA;      // 0x20
-    hkVec4 m_vB;      // 0x30
-    hkVec4 m_perp1;   // 0x40
-    hkVec4 m_perp2;   // 0x50
-
+    hkVec4 m_vA, m_vB, m_perp1, m_perp2;
     void vf0B(const float* dir, float* out) const;
 };
-
+// FUNCTION: 00a658b0 ?vf0B@hkCylinderShape@@QBEXPBMPAM@Z
 void hkCylinderShape::vf0B(const float* dir, float* out) const {
-    float ax = m_vB.x - m_vA.x;
-    float ay = m_vB.y - m_vA.y;
-    float az = m_vB.z - m_vA.z;
+    hkVec4 axis;
+    axis.x = m_vB.x - m_vA.x;
+    axis.y = m_vB.y - m_vA.y;
+    axis.z = m_vB.z - m_vA.z;
 
     float d1 = m_perp1.y * dir[1] + m_perp1.x * dir[0] + m_perp1.z * dir[2];
     float d2 = m_perp2.y * dir[1] + dir[0] * m_perp2.x + m_perp2.z * dir[2];
@@ -54,7 +44,7 @@ void hkCylinderShape::vf0B(const float* dir, float* out) const {
     float minAbs = bSwap ? ad1 : ad2;
     int oct = bSwap ? 0 : 1;
 
-    float axisDot = dir[1] * ay + dir[0] * ax + dir[2] * az;
+    float axisDot = dir[1] * axis.y + dir[0] * axis.x + dir[2] * axis.z;
     int sTop = (axisDot <= 0.0f) ? 1 : 0;
 
     int q = (int)((g_c18 * minAbs - g_c20) + 0.05);
@@ -70,22 +60,19 @@ void hkCylinderShape::vf0B(const float* dir, float* out) const {
         r1 = t;
         r2 = (float)sqrt((double)(1.0f - t * t));
     }
-    if (!((b >> 6) & 1)) {
-        r2 = -r2;
-    }
-    if (!((b >> 5) & 1)) {
-        r1 = -r1;
-    }
+    if (!((b >> 6) & 1)) r2 = -r2;
+    if (!((b >> 5) & 1)) r1 = -r1;
 
     const hkVec4* end = ((char)b < 0) ? &m_vA : &m_vB;
-    float vx = r2 * m_perp2.x + r1 * m_perp1.x;
-    float vy = r2 * m_perp2.y + r1 * m_perp1.y;
-    float vz = r2 * m_perp2.z + r1 * m_perp1.z;
-    float vw = r2 * m_perp2.w + r1 * m_perp1.w;
+    hkVec4 v;
+    v.x = r2 * m_perp2.x + r1 * m_perp1.x;
+    v.y = r2 * m_perp2.y + r1 * m_perp1.y;
+    v.z = r2 * m_perp2.z + r1 * m_perp1.z;
+    v.w = r2 * m_perp2.w + r1 * m_perp1.w;
 
-    out[0] = end->x + m_radius * vx;
-    out[1] = end->y + m_radius * vy;
-    out[2] = end->z + m_radius * vz;
-    out[3] = end->w + m_radius * vw;
+    out[0] = end->x + m_radius * v.x;
+    out[1] = end->y + m_radius * v.y;
+    out[2] = end->z + m_radius * v.z;
+    out[3] = end->w + m_radius * v.w;
     *(uint*)(&out[3]) = id | 0x3f000000u;
 }

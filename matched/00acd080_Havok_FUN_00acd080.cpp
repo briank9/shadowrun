@@ -1,44 +1,45 @@
-// FUNCTION: 00acd080
-// STATUS: 4.4% partial
+// STATUS: 8.9%
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-struct Node {
+// FUNCTION: 00acd080
+struct ArrI_acd {
+    int* data;
+    int size;
+};
+struct Entry_acd {
     char pad0[0x70];
-    unsigned short m_70;
+    unsigned short count70;
     char pad72[0x38];
-    unsigned short m_aa;
-    unsigned short m_ac;
+    unsigned short q_aa;
+    unsigned short q_ac;
 };
-struct NodeArr {
-    Node** m_data;
-    int m_size;
+struct ArrE_acd {
+    Entry_acd** data;
+    int size;
 };
-struct IdxArr {
-    int* m_data;
+struct WrapI_acd {
+    ArrI_acd* arr;
 };
-struct IdxArrPtr {
-    IdxArr* m_arr;
-};
-struct OutArr {
-    int* m_data;
-};
-void __cdecl Havok_FUN_00acd080(IdxArrPtr* idxPtr, NodeArr* nodes, OutArr* outA, OutArr* outB, unsigned char* flags) {
-    for (int i = 0; i < nodes->m_size; ++i) {
-        Node* n = nodes->m_data[i];
-        int idx = idxPtr->m_arr->m_data[i];
-        int a = (int)n->m_ac;
-        if (flags[1] == (a >> 14))
-            a >>= 7;
-        int b = (int)n->m_aa;
-        if (flags[0] == (b >> 14))
-            b >>= 7;
-        a &= 0x7f;
-        b &= 0x7f;
+void __cdecl Havok_FUN_00acd080(WrapI_acd* a0, ArrE_acd* a1, ArrI_acd* a2, ArrI_acd* a3, unsigned char* a4) {
+    for (int i = 0; i < a1->size; ++i) {
+        Entry_acd* e = a1->data[i];
+        int idx = a0->arr->data[i];
+        int q1 = e->q_ac;
+        if (a4[1] == (q1 >> 14)) {
+            q1 >>= 7;
+        }
+        int q2 = e->q_aa;
+        q1 &= 0x7f;
+        if (a4[0] == (q2 >> 14)) {
+            q2 >>= 7;
+        }
+        int b = q2 & 0x7f;
+        int a = q1 & 0x7f;
         int m = (b > a) ? b : a;
         if (m <= 5) {
-            outA->m_data[idx] = 1;
+            a2->data[idx] = 1;
         }
-        int inc = n->m_70;
-        if (inc < 1) inc = 1;
-        outB->m_data[idx] += inc;
+        int c = e->count70;
+        if (c < 1) c = 1;
+        a3->data[idx] += c;
     }
 }

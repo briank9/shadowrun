@@ -573,3 +573,29 @@ State at the end of 2026-12-17: broker and merge loop off, no open PRs, no Gemin
    `call dword ptr [reg+N]`, no /GS cookie), map the 2003 ranges, rescore partials there with 1310.
 8. **libpng 1.0.5** (version string in the exe; a few functions already matched near zlib with `/O1 /Gy /Gz`): match the
    rest from the original libpng 1.0.5 source like zlib. zlib 1.1.4 is now complete (last 5 functions 2026-12-17).
+
+## State 2026-12-19, late evening: Gemini run ended, ready to continue
+66,977 / 71,469 functions (93.71%), 62.80% of bytes, 632 at 90-99.9%. No open PRs, all claims released; `retry2` goes from
+small to large. Agents stopped because the maintainer is low on tokens.
+
+Results by size (1,357 functions worked on from 19:55 to 21:55): under 300 B and not written yet 34% matched; under 300 B at 10-90% 15%;
+300-600 B 7%; over 600 B 1% (4 of 390). The rest mostly got a better partial. So: Gemini for small ones, a stronger model for large ones.
+
+Queue rules that mattered: no function without a file, no placeholders, at least 3 compiled versions for everything under 100%.
+
+### Next steps, best payoff first
+1. **Twin finder** (local script): compare the instruction patterns of all unmatched functions with the matched ones and give
+   each agent the closest solved source.
+2. **Variant search on the 632 near misses** (local + VM): generate and compile variants (declaration order, conditions, types).
+3. **Shared headers from the exe**: collect class sizes, member offsets and vtables for Wwise, Havok and game classes from the functions
+   already matched. Most useful for the large functions.
+4. **Fable test** (agreed idea, not run: no tokens): 12 functions at 5-50%, six of 600-1,500 B and six of 1,500-3,000 B; one Fable and
+   one Opus agent each do all 12 with the same limits; compare matches, points gained and tokens.
+5. **Wrong names**: large functions called `std::bad_alloc::ctor_dtor` (one is 3,434 B) are probably mislabelled.
+
+### Wwise version
+- The bank loader near 00995fd9 checks the bank header for version **14** (0x0E); the exe was linked on 2007-07-24, so the SDK is from
+  2006 to mid-2007. wwiser says it does not support the first two bank versions and names Shadowrun (X360) for one of them.
+- The oldest SDK found so far is 2016.1: use it for names and logic only, take sizes and offsets from the exe.
+- The maintainer asked Audiokinetic for a 2006/2007 SDK on 2026-12-19; waiting for an answer. Keep any SDK files out of the repo
+  until the terms are clear.

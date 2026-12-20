@@ -1,79 +1,51 @@
-// FUNCTION: 0x00970af0
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT /arch:SSE2
-// STATUS: PARTIAL
-
-namespace std {
-class exception {
-public:
-    __declspec(dllimport) exception(const char* const& msg, int unused);
-    __declspec(dllimport) virtual ~exception();
-private:
-    const char* _m_what;
-    int _m_doFree;
-};
-class bad_alloc : public exception {
-public:
-    bad_alloc() : exception(_Msg(), 1) {}
-    static const char* const& _Msg() { static const char* const m = "bad allocation"; return m; }
-    virtual ~bad_alloc() {}
-};
-}
-
+// STATUS: 16.8%
+// FUNCTION: 00970af0
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+#include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
-void __stdcall Mem_FreeOrRelease(void* p, void* heap);
-void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);
-extern void* g_heap_11e86d8;
+struct HeapTag { int x; };
+extern HeapTag* g_heap;
+void* __stdcall Mem_Alloc(unsigned int bytes, HeapTag* heap);
+void __stdcall Mem_Free(void* p, HeapTag* heap);
+inline void* operator new[](unsigned int bytes, HeapTag* heap) { return Mem_Alloc(bytes, heap); }
+inline void operator delete[](void*, HeapTag*) {}
 
-struct Str {
-    char* m_s;
-    void Release() {
-        if (m_s && InterlockedDecrement((long*)(m_s - 4)) == 0) {
-            Mem_FreeOrRelease(m_s - 4, g_heap_11e86d8);
-        }
-    }
-};
-
-Str* __cdecl MakeStr(Str* out, int* src);
-
-struct Node {
-    char pad0[0x10];
-    float m_val;
-};
-
+struct MapNode { int pad[4]; float val; };
 struct Map {
-    void* pad0;
-    Node* m_end;
-    Node** Find(Node** out, Str* key);
+    int pad0;
+    MapNode* end;
+    MapNode** Find(MapNode** out, void* key);
 };
-
-struct ArgObj {
-    char pad0[0x754];
-    Map m_map;
+struct Arg1 {
+    char pad[0x754];
+    Map map;
 };
-
-struct Owner {
+struct Obj {
     char pad0[0x150];
-    int* m_keys;
-    int pad154[2];
-    int m_count;
-
-    int BuildWeights(float** outArr, ArgObj* arg);
+    int* items;     // +0x150
+    char pad1[0x8];
+    int count;      // +0x15c
+    int BuildWeights(float** outArr, Arg1* arg1);
 };
+void* __cdecl Ref_Copy(void** out, int* item); // 0x469880
 
-int Owner::BuildWeights(float** outArr, ArgObj* arg) {
-    int n = m_count;
-    unsigned int bytes = (unsigned int)n * 4u;
-    if ((int)n < 0) bytes = 0xffffffffu;
-    float* arr = (float*)Mem_AllocWithTlsHeap(bytes, g_heap_11e86d8);
+int Obj::BuildWeights(float** outArr, Arg1* arg1) {
+    int n = count;
+    float* arr = new (g_heap) float[n];
     if (!arr) throw std::bad_alloc();
     *outArr = arr;
     for (int i = 0; i < n; ++i) {
-        Str s;
-        Node* it;
+        void* ref = 0;
         float def = 0.0f;
-        arg->m_map.Find(&it, MakeStr(&s, &m_keys[i]));
-        s.Release();
-        float v = (it != arg->m_map.m_end) ? it->m_val : def;
+        Ref_Copy(&ref, &items[i]);
+        MapNode* node = 0;
+        arg1->map.Find(&node, ref);
+        if (ref) {
+            long* rc = (long*)((char*)ref - 4);
+            if (InterlockedDecrement(rc) == 0)
+                Mem_Free(rc, g_heap);
+        }
+        float v = (node != arg1->map.end) ? node->val : def;
         if (v < 0.0f) v = 0.0f;
         else if (v > 1.0f) v = 1.0f;
         (*outArr)[i] = v;
