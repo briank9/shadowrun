@@ -1,0 +1,3 @@
+009a79f0	98.8	516	yes	/O2 /Gy	kept main 98.8% (3 variants; pragma intrinsic _ReadWriteBarrier and volatile u4)
+009a4e30	98.7	891	yes	/O2 /Gy	kept main 98.7% (3 variants; /G7 dropped to 39.6%, swapped pBegin/pEnd kept 98.7%)
+009b4b40	98.7	151	yes	/O2 /Gy	kept main 98.7% (4 variants; inline bool, early return, while loop all dropped regalloc)
