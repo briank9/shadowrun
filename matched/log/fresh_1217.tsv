@@ -1,0 +1,3 @@
+00a803a0	40.7	980	yes	/O2 /Gy	kept main partial (40.7%)
+00ac8c80	67.7	89	yes	/O2 /Gy	improved 40.6%->67.7%; hkBool returned by value + single return expression with int first compare
+00b81987	100.0	64	yes	/O1 /Gy	MATCH 40.6%->100.0% (64/64B); /O1 /Gy with early return if (!r)
