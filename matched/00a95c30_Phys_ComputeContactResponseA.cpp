@@ -1,4 +1,4 @@
-// STATUS: 95.5% only the prologue cache-byte load scheduling differs (maxDimA loaded early into ecx; same residual as sister 00a962e0)
+// STATUS: 98.0% improved from 95.5% by init store order (dimA, dimB, z0, maxDimA, maxDimB, z1); only the m_dimA store is scheduled before the vptr load (orig: after mov ecx,edi)
 // FLAGS: /O2 /Gy
 struct hkBool { char m_bool; hkBool(bool b) { m_bool = (char)b; } };
 
@@ -45,9 +45,9 @@ struct hkpGsk {
     {
         m_dimA = cache.m_dimA;
         m_dimB = cache.m_dimB;
+        m_z0 = 0;
         m_maxDimA = cache.m_maxDimA;
         m_maxDimB = cache.m_maxDimB;
-        m_z0 = 0;
         m_z1 = 0;
         shapeA->convertVertexIdsToVertices(cache.m_vertices, m_dimA, m_verticesA);
         shapeB->convertVertexIdsToVertices(cache.m_vertices + m_dimA, m_dimB, m_verticesB);

@@ -1,4 +1,4 @@
-// STATUS: 71.4% 2547 vs 2548 bytes. Stack slot order, pickup reward spills and SSE load scheduling differ.
+// STATUS: 98.7% two SSE2 load-scheduling spots differ (holder->pos.x load before pos.y in the offset; target.pos.y/z loads hoisted above the offset stores in the timer block).
 void NetLock_Enter();
 void NetLock_Leave();
 struct NetLock {
@@ -12,6 +12,7 @@ struct Clock {
     double Delta() const { return delta; }
 };
 extern Clock* g_clock;
+template<class T> inline T Tn(T x) { return x ? x : x; }
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
@@ -299,13 +300,14 @@ void srGameTypeCTF::vf13()
                 current->SetTeam(TeamId(flagTeam));
                 if (current->HasCarrier()) {
                     lastCarried = g_clock->Now();
-                    Actor* volatile carrier = current->carrier.Get();
+                    Actor* carrier = current->carrier.Get();
                     Player* player = carrier->player.Get();
                     if (player) {
                         player->AddTime(g_clock->delta);
                         if (atHome && !rewarded) {
                             const Identifier& id = player->id;
-                            ReceiveMoney(id, pickupBonus, 0, true, 0xb, Identifier(), 0, 1);
+                            int bonus = pickupBonus;
+                            ReceiveMoney(id, bonus, 0, true, 0xb, Identifier(), 0, 1);
                             rewarded = true;
                             firstCarrier.Copy(id);
                         }
@@ -325,7 +327,8 @@ void srGameTypeCTF::vf13()
                                 actor->DropFlag(current);
                                 current->SetTeam(TeamId(0xff));
                             }
-                            ReceiveMoney(id, captureBonus, 0, true, 0x17, Identifier(), 0, 1);
+                            int bonus2 = captureBonus;
+                            ReceiveMoney(id, bonus2, 0, true, 0x17, Identifier(), 0, 1);
                         }
                     }
                 } else {

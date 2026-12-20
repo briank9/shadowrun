@@ -1,4 +1,4 @@
-// STATUS: 9.6% structure and float math right; original hoists 0.0f into xmm7 (xorps right after Handle::Get), shifting all xmm registers
+// STATUS: 11.7% structure and float math right; original keeps 0.0f in xmm7 from right after Handle::Get (pos in xmm4-6), ours splits/rematerializes the zero; zero locals, dead vel(0,0,0) init, clamp/tail/dt forms all canonicalised (far_174)
 #include <math.h>
 struct Vec3 {
     float x, y, z;
@@ -47,7 +47,8 @@ void Biped::vf5C(float dt) {
     AudioObj* a = g_audio;
     if (a == 0) return;
     Obj* o = handle.Get();
-    Vec3 pos = o->snd.pos;
+    Snd* s = &o->snd;
+    Vec3 pos = s->pos;
     Vec3 vel;
     if (!posInit) {
         posInit = 1;
@@ -74,5 +75,5 @@ void Biped::vf5C(float dt) {
         maxSpeed = maxSpeed - 1.0;
         if (maxSpeed < 0.0f) maxSpeed = 0.0f;
     }
-    a->UpdateSoundPosition(this, &o->snd, &vel);
+    a->UpdateSoundPosition(this, s, &vel);
 }

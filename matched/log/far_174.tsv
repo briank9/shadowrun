@@ -1,0 +1,2 @@
+008db110	11.7	900	8	default	improved from 9.6%: Snd* s = &o->snd before the pos copy (add edi,0x90 early); 0.0f-in-xmm7 hoist still open (zero locals, dead Vec3 vel(0,0,0), clamp/tail/dt forms all no effect)
+00686de0	100.0	172	5	default	improved from 0%: MATCH. 3 local intrusive lists (head/tail sentinel Node{Val;next;prev}, count, +4 pad -> 0xb8), Val : UserId, UserHead (non-poly base first = key stores before name/vptr), Node(next,prev) init-list ctor, IdLocal temp from 00687630, Shuffle as thiscall member
