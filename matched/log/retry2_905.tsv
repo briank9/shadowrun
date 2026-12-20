@@ -1,0 +1,1 @@
+009804e0	PARTIAL	31.0%	5 compiled versions: 19.7% -> 31.0% by caching maxL/ratio, dropping volatile fi, and ordering st stores ratio/level/has/c/below (x87 24.9%, st.has first 18.1%, direct SerBits 17.4%)

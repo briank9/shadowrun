@@ -1,26 +1,17 @@
+// STATUS: 31.0% (up from 19.7%) - cached maxL=o->MaxLevel(r) and ratio=o->Ratio(), dropped volatile fi, ordered st stores ratio/level/has/c/below
 // COMPILER: RTM
-// STATUS: 19.7% (up from 18.6%) - // COMPILER: RTM improved reg alloc slightly
 #include <string.h>
 #pragma intrinsic(memset)
 struct Obj { char pad[0xa4]; float level; };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
-
 __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
-  Obj* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
-  e.obj = o;
-  unsigned hh = h;
-  e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
-  if (a == b) return e.obj;
-  return 0;
+  volatile HandleEntry* q = p; Obj* o = q->obj; unsigned t = q->tag;
+  volatile HandleEntry e; e.obj = o; unsigned hh = h; e.tag = t;
+  unsigned __int64 a = e.tag; unsigned __int64 b = hh;
+  if (a == b) return e.obj; return 0;
 }
-
-int Quant_ToBucketIndex(float v, float a, float b, int bits, bool even);   // 0x4888e0
-
+int Quant_ToBucketIndex(float v, float a, float b, int bits, bool even);
 struct VBase {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
   virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
@@ -52,76 +43,25 @@ struct VBase {
   virtual void v6c(); virtual void v6d(); virtual void v6e(); virtual void v6f();
   virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73();
   virtual void v74(); virtual void v75(); virtual void v76();
-  virtual float MaxLevel(Obj* o);                    // +0x1dc
+  virtual float MaxLevel(Obj* o);
   virtual void v78(); virtual void v79(); virtual void v7a(); virtual void v7b();
   virtual void v7c(); virtual void v7d(); virtual void v7e();
-  virtual float Ratio();                             // +0x1fc
+  virtual float Ratio();
 };
-
-struct Owner : VBase {
-  char pad4[0x18];
-  unsigned handle;                                   // +0x1c
-  char pad20[0x339 - 0x20];
-  char b339;
-  float Level();                                     // 0x8dc580
-  char IsBelowThreshold(Obj* o);                     // 0x8dc7e0
-};
-
+struct Owner : VBase { char pad4[0x18]; unsigned handle; char pad20[0x339 - 0x20]; char b339; float Level(); char IsBelowThreshold(Obj* o); };
 struct Bitstream {
-  virtual void v0(); virtual void v1(); virtual void v2();
-  virtual void Begin(int a);                         // +0xc
-  virtual void End();                                // +0x10
-  virtual void Finish();                             // +0x14
-  int mode;                                          // +4
-  int pad8[3];
-  int position;                                      // +0x14
-  void SetFlagOne4();                                // 0x65d1c0
-  void SetPosition(int p);                           // 0x65dfc0
-  void ReadBool(char* v);                            // 0x65cca0
-  void WriteBool(char* v);                           // 0x65cc60
-  void SerBits(void* p, int bits);                   // 0x65da80
-  void SerBitsU(void* p, int bits);                  // 0x65d700
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void Begin(int a); virtual void End(); virtual void Finish();
+  int mode; int pad8[3]; int position;
+  void SetFlagOne4(); void SetPosition(int p); void ReadBool(char* v); void WriteBool(char* v); void SerBits(void* p, int bits); void SerBitsU(void* p, int bits);
   void SerBool(char* v) { if (mode == 2) ReadBool(v); else WriteBool(v); }
 };
-inline void Ser(Bitstream* s, char* v) { if (s->mode == 2) s->ReadBool(v); else s->WriteBool(v); }
-
-__forceinline int RoundLevel(Owner* o, Obj* r, float f) {
-  int i = (int)f;
-  if (r->level >= (float)i && f > r->level) i++;
-  volatile float fi = (float)i;
-  if (o->MaxLevel(r) >= fi && f > o->MaxLevel(r)) i++;
-  if (i < -512) i = -512;
-  else if (i > 511) i = 511;
-  return i;
-}
-
-struct DmgState {
-  int ratio;
-  int level;
-  char has;
-  char c;
-  char below;
-};
-
+struct DmgState { int ratio; int level; char has; char c; char below; };
 namespace sr {
 struct ObjectDamageUpdate {
-  char pad0[0x70];
-  int q[8];
-  char pad90[0x198 - 0x90];
-  Bitstream bs;
-  char pad1b0[0x1d4 - 0x1b0];
-  int savedPos;
-  char pad1d8[0x272 - 0x1d8];
-  char sent;
-  char pad273[5];
-  char serBelow;                                     // +0x278
-  char serHas;                                       // +0x279
-  char pad27a[2];
-  DmgState st;                                       // +0x27c
-  Owner* GetOwner();                                 // 0x97dab0
-  void vf03(int);
+  char pad0[0x70]; int q[8]; char pad90[0x198 - 0x90]; Bitstream bs; char pad1b0[0x1d4 - 0x1b0]; int savedPos;
+  char pad1d8[0x272 - 0x1d8]; char sent; char pad273[5]; char serBelow; char serHas; char pad27a[2]; DmgState st;
+  Owner* GetOwner(); void vf03(int);
 };
-
 // FUNCTION: 009804e0
 void ObjectDamageUpdate::vf03(int) {
   Owner* o = GetOwner();
@@ -129,32 +69,26 @@ void ObjectDamageUpdate::vf03(int) {
   float f = o->Level();
   DmgState s;
   s.ratio = 0;
-  s.level = RoundLevel(o, r, f);
-  s.has = o->Ratio() > 0.0f;
-  if (s.has)
-    s.ratio = Quant_ToBucketIndex(o->Ratio(), 0.0f, 1.0f, 3, 0);
+  int i = (int)f;
+  if (r->level >= (float)i && f > r->level) i++;
+  float maxL = o->MaxLevel(r);
+  if (maxL >= (float)i && f > maxL) i++;
+  if (i < -512) i = -512;
+  else if (i > 511) i = 511;
+  s.level = i;
+  float ratio = o->Ratio();
+  s.has = ratio > 0.0f;
+  if (s.has) s.ratio = Quant_ToBucketIndex(ratio, 0.0f, 1.0f, 3, 0);
   s.c = o->b339;
   s.below = o->IsBelowThreshold(r);
   if (s.level != st.level || s.has != st.has || s.ratio != st.ratio || s.c != st.c || s.below != st.below || !sent) {
-    st.has = s.has;
-    st.level = s.level;
-    st.ratio = s.ratio;
-    st.c = s.c;
-    st.below = s.below;
-    bs.SetFlagOne4();
-    bs.Begin(0);
-    bs.SetPosition(0);
+    st.ratio = s.ratio; st.level = s.level; st.has = s.has; st.c = s.c; st.below = s.below;
+    bs.SetFlagOne4(); bs.Begin(0); bs.SetPosition(0);
     bs.SerBool(&st.below);
     { int t = st.level; bs.SerBits(&t, 10); }
-    if (serHas) {
-      bs.SerBool(&st.has);
-      if (st.has) { int t = st.ratio; bs.SerBitsU(&t, 3); }
-    }
+    if (serHas) { bs.SerBool(&st.has); if (st.has) { int t = st.ratio; bs.SerBitsU(&t, 3); } }
     if (serBelow) bs.SerBool(&st.c);
-    savedPos = bs.position;
-    sent = 1;
-    bs.End();
-    bs.Finish();
+    savedPos = bs.position; sent = 1; bs.End(); bs.Finish();
     memset(q, 0, sizeof(q));
   }
 }
