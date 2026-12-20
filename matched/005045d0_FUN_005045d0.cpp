@@ -1,4 +1,6 @@
-// STATUS: 90.0% size-class classifier; original uses near jg (0F 8F) where ours uses short jg
+// STATUS: MATCH (__debugbreak() emits the int3 before return -1)
+extern "C" void __cdecl __debugbreak(void);
+#pragma intrinsic(__debugbreak)
 // FUNCTION: 005045d0
 int Havok_FUN_005045d0(int x) {
     if (x <= 8) return 1;
@@ -17,5 +19,6 @@ int Havok_FUN_005045d0(int x) {
     if (x <= 2048) return 14;
     if (x <= 4096) return 15;
     if (x <= 8192) return 16;
+    __debugbreak();
     return -1;
 }
