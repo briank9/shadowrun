@@ -1,8 +1,8 @@
 // TARGET: 0x00ab7ac0
 // FUNCTION: 0x00ab7ac0
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Ob1 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
 // NAME: Havok_FUN_00ab7ac0
-// STATUS: 12.5% VS2005 draft (553/550B, 4x hkArray<int> copy + dllimport TlsGetValue)
+// STATUS: 26.4%
 
 struct Allocator {
     void* Alloc(int size, int tag);              // 0xa49c70
@@ -30,10 +30,7 @@ struct ArrInt {
         size = n;
         int* dst = data;
         const int* src = other.data;
-        while (n > 0) {
-            *dst++ = *src++;
-            --n;
-        }
+        for (int i = 0; i < n; ++i) dst[i] = src[i];
     }
 };
 

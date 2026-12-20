@@ -1,6 +1,6 @@
-// STATUS: 12.6% (partial bucket iterator + Payload struct)
+// STATUS: 22.6%
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Gy /G7
 // FUNCTION: 0x0098e540
 
 typedef void* LPCRITICAL_SECTION;

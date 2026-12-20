@@ -1,7 +1,7 @@
-// STATUS: 9.1%
+// STATUS: 9.3%
 // FUNCTION: 0x009d4ba0
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /arch:SSE
+// FLAGS: /O2 /Gy /G7 /arch:SSE
 
 struct AudioBuf {
     float* pData;
