@@ -1,6 +1,6 @@
-// STATUS: 13.3%
+// STATUS: 15.8% swapped float compare operands (up from 13.3%)
+// FLAGS: /O2 /Gy /EHs-c- /GS-
 // FUNCTION: 00a869f0
-// FLAGS: /O2 /Gy
 
 extern "C" void* __cdecl hk_memcpy(void* dst, const void* src, unsigned int n); // 0x989840
 
@@ -41,12 +41,13 @@ struct Dst {
 };
 
 void Src::apply(Node* a, Node* b, Dst* dst, Listener* listener) {
-    if (m_state.m_val != dst->m_state.m_val) {
-        while (b->m_parent) {
-            b = b->m_parent;
+    if (dst->m_state.m_val != m_state.m_val) {
+        Node* p;
+        while ((p = b->m_parent) != 0) {
+            b = p;
         }
-        while (a->m_parent) {
-            a = a->m_parent;
+        while ((p = a->m_parent) != 0) {
+            a = p;
         }
         listener->onChange(a, b, dst->m_ptr, dst->m_extra);
         dst->m_state.copyFrom(m_state);

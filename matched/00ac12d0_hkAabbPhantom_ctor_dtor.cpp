@@ -1,6 +1,6 @@
-// STATUS: 7.7%
+// STATUS: 9.0% virtual base + float field copy (up from 7.7%)
+// FLAGS: /O2 /Gy /EHs-c- /GS-
 // FUNCTION: 00ac12d0
-// FLAGS: /O2 /Gy
 
 struct hkAabb {
     float minX, minY, minZ, minW;
@@ -15,7 +15,7 @@ struct hkArray {
 };
 
 struct hkWorldObject {
-    void** vftable;
+    virtual void v0() {}
     char pad4[0xc];
     char m_collidable[0x10];
     signed char m_ownerOffset;
@@ -38,7 +38,13 @@ hkAabbPhantom::hkAabbPhantom(const hkAabb& aabb, unsigned int collisionFilterInf
     : hkWorldObject(0, 2)
 {
     m_ownerOffset = (signed char)((char*)this - m_collidable);
-    vftable = (void**)0x00fe9864;
-    m_aabb = aabb;
+    m_aabb.minX = aabb.minX;
+    m_aabb.minY = aabb.minY;
+    m_aabb.minZ = aabb.minZ;
+    m_aabb.minW = aabb.minW;
+    m_aabb.maxX = aabb.maxX;
+    m_aabb.maxY = aabb.maxY;
+    m_aabb.maxZ = aabb.maxZ;
+    m_aabb.maxW = aabb.maxW;
     m_filterInfo = collisionFilterInfo;
 }

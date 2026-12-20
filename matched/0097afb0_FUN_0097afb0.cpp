@@ -1,4 +1,5 @@
-// STATUS: 17.5%
+// STATUS: 47.4% switch(m_type) + /O2 /Gy /arch:SSE2 (up from 17.5%)
+// FLAGS: /O2 /Gy /arch:SSE2
 // FUNCTION: 0097afb0
 
 struct Mat34 {
@@ -36,19 +37,18 @@ struct Obj {
 
 Mat34 Obj::getTransform() {
     Mat34 res;
-    if (m_type == 1) {
-        Sub1* s = m_h1.getSub1();
-        copyMat(&res, s->getMat());
+    switch (m_type) {
+    case 1:
+        copyMat(&res, m_h1.getSub1()->getMat());
+        return res;
+    case 2:
+        m_h2.getSub2()->getMat(&res);
+        return res;
+    default:
+        res.m[0] = 1.0f; res.m[1] = 0.0f; res.m[2] = 0.0f;
+        res.m[3] = 0.0f; res.m[4] = 1.0f; res.m[5] = 0.0f;
+        res.m[6] = 0.0f; res.m[7] = 0.0f; res.m[8] = 1.0f;
+        res.m[9] = 0.0f; res.m[10] = 0.0f; res.m[11] = 0.0f;
         return res;
     }
-    if (m_type == 2) {
-        Sub2* s = m_h2.getSub2();
-        s->getMat(&res);
-        return res;
-    }
-    res.m[0] = 1.0f; res.m[1] = 0.0f; res.m[2] = 0.0f;
-    res.m[3] = 0.0f; res.m[4] = 1.0f; res.m[5] = 0.0f;
-    res.m[6] = 0.0f; res.m[7] = 0.0f; res.m[8] = 1.0f;
-    res.m[9] = 0.0f; res.m[10] = 0.0f; res.m[11] = 0.0f;
-    return res;
 }
