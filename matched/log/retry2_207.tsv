@@ -1,0 +1,1 @@
+00666560	Netlib::PortAddress::ctor_dtor	2555	89.2	unchanged	Kept main's 89.2% (2555/2555B); tested 4 variants (v1 47.5%, v2 87.5%, v3 47.7%, v4 47.5% removing volatile in Name()) - none beat 89.2%
