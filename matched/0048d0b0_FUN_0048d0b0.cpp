@@ -1,4 +1,4 @@
-// STATUS: 39.4%
+// STATUS: MATCH (goto_fail_tmp_new)
 // FUNCTION: 0x0048d0b0
 // FLAGS: /O2 /EHs-c-
 struct IUnk {
@@ -42,30 +42,22 @@ static __forceinline void Cleanup_48d0b0() {
 
 bool __cdecl Init_0048d0b0(void* param, IUnk* cb) {
     Cleanup_48d0b0();
-    if (CoCreateInstance(&g_clsid_48d0b0, 0, 1, &g_iid_48d0b0, (void**)&g_a_48d0b0) < 0) {
-        Cleanup_48d0b0();
-        return false;
-    }
-    if (!g_a_48d0b0) {
-        if (g_b_48d0b0) {
-            g_b_48d0b0->Release();
-            g_b_48d0b0 = 0;
-        }
-        return false;
-    }
-    if (g_a_48d0b0->Init(param, 1) < 0) {
-        Cleanup_48d0b0();
-        return false;
-    }
+    if (CoCreateInstance(&g_clsid_48d0b0, 0, 1, &g_iid_48d0b0, (void**)&g_a_48d0b0) < 0)
+        goto fail;
+    if (!g_a_48d0b0)
+        goto fail;
+    if (g_a_48d0b0->Init(param, 1) < 0)
+        goto fail;
     if (cb) {
         g_b_48d0b0 = cb;
         cb->AddRef();
     } else {
-        g_b_48d0b0 = new DefCb_48d0b0();
+        DefCb_48d0b0* tmp = new DefCb_48d0b0();
+        g_b_48d0b0 = tmp;
     }
-    if (g_a_48d0b0->SetCb(g_b_48d0b0) < 0) {
-        Cleanup_48d0b0();
-        return false;
-    }
-    return true;
+    if (g_a_48d0b0->SetCb(g_b_48d0b0) >= 0)
+        return true;
+fail:
+    Cleanup_48d0b0();
+    return false;
 }
