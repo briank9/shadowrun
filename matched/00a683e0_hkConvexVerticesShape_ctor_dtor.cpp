@@ -1,80 +1,21 @@
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
-extern "C" {
-    extern unsigned int g_hkTlsIndex;
-    __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int dwTlsIndex);
-}
-
-struct hkMemory {
-    void* allocateChunk(int nbytes, int tag);              // 0xa49c70
-    void deallocateChunk(void* p, int nbytes, int tag);    // 0xa49ce0
-};
-
-struct hkVec4 {
-    float x, y, z, w;
-    hkVec4& operator=(const hkVec4& o) {
-        x = o.x; y = o.y; z = o.z; w = o.w;
-        return *this;
-    }
-};
-
-struct hkArrVec4 {
-    hkVec4* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    hkArrVec4() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-    __forceinline void copyFrom(const hkArrVec4& o) {
-        int cap = m_capacityAndFlags & 0x3fffffff;
-        if (cap < o.m_size) {
-            if ((m_capacityAndFlags & 0x80000000) == 0) {
-                hkMemory* m = (hkMemory*)TlsGetValue(g_hkTlsIndex);
-                m->deallocateChunk(m_data, cap * 16, 0x15);
-            }
-            hkMemory* m = (hkMemory*)TlsGetValue(g_hkTlsIndex);
-            m_data = (hkVec4*)m->allocateChunk(o.m_size * 16, 0x15);
-            m_capacityAndFlags = (m_capacityAndFlags & 0x40000000) | o.m_size;
-        }
-        int n = o.m_size;
-        m_size = n;
-        const hkVec4* src = o.m_data;
-        hkVec4* dst = m_data;
-        int i = 0;
-        for (; i < n; ++i) {
-            dst[i].x = src[i].x;
-            dst[i].y = src[i].y;
-            dst[i].z = src[i].z;
-            dst[i].w = src[i].w;
-        }
-    }
-};
-
-struct hkBaseObject {
-    virtual ~hkBaseObject() {}
-};
-
-struct hkReferencedObject : hkBaseObject {
-    unsigned short m_memSizeAndFlags;
-    short m_referenceCount;
-    int m_pad08;
-    int m_type;
-    hkReferencedObject(int t) : m_referenceCount(1), m_pad08(0), m_type(t) {}
-};
-
-struct hkConvexVerticesShape : hkReferencedObject {
-    float m_radius;
-    char pad14[0x2c];
-    hkArrVec4 m_arr40;
-    int pad4c;
-    hkArrVec4 m_verts;
-
-    void init(void* a1, void* a3, void* a2); // 0xa67d20
-    hkConvexVerticesShape(void* a1, void* a2, void* a3, const hkArrVec4& verts, float radius);
-};
-
+// FLAGS: /O2 /Gy
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tls;
+struct Tm { void* A(int n, int t); void Fr(void* p, int n, int t); void Gr(int a, int b); void Fs(void* p); char p0[0x34]; int m34; struct { void* h; int n; } fl[17];
+  template<int K> void Fk(void* p) { if (fl[K].n >= m34) Gr(K, 0); ++fl[K].n; *(void**)p = fl[K].h; fl[K].h = p; } };
+inline Tm* GT() { return (Tm*)TlsGetValue(g_tls); }
+inline void FreR(void* p, int n, int t) { Tm* m = GT(); m->Fr(p, n, t); }
+inline void FreS(void* p) { Tm* m = GT(); m->Fs(p); }
+template<class T> inline void Dea(T* p, int n, int t) { Tm* m = GT(); m->Fr(p, n * sizeof(T), t); }
+template<class T> inline T* All(int n) { Tm* m = GT(); return (T*)m->A(n * sizeof(T), 0x15); }
+struct RO { virtual ~RO() {} unsigned short sz; short rc; RO() : rc(1) {} RO(const RO&) : rc(1) {} void Ad() { if (sz != 0) ++rc; } void Re() { if (sz != 0) { --rc; if (rc == 0) delete this; } } void operator delete(void*); };
+#define OPS(T) __forceinline void* operator new(unsigned n) { Tm* t = GT(); void* p = t->A(n, T); ((RO*)p)->sz = (unsigned short)n; return p; } void operator delete(void* p) { Tm* t = GT(); t->Fr(p, ((RO*)p)->sz, T); }
+template<class T> struct Ar { __forceinline void CD() { if ((c & 0x80000000) == 0) { int k = c & 0x3fffffff; Tm* t = GT(); t->Fr(d, k * sizeof(T), 0x15); } d = 0; n = 0; c = (c & 0xc0000000) | 0x80000000; }
+  __forceinline Ar& operator=(const Ar& o) { int k = c & 0x3fffffff; if (k < o.n) { if ((c & 0x80000000) == 0) { Tm* t = GT(); t->Fr(d, k * sizeof(T), 0x15); } Tm* t = GT(); d = (T*)t->A(o.n * sizeof(T), 0x15); c = (c & 0x40000000) | o.n; } int m = o.n; n = m; const T* q = o.d; T* p = d; for (int i = 0; i < m; ++i) p[i] = q[i]; return *this; }
+  T* d; int n; int c; Ar() : d(0), n(0), c(0x80000000) {} ~Ar() { if ((c & 0x80000000) == 0) { int n = c & 0x3fffffff; Tm* t = GT(); t->Fr(d, n * sizeof(T), 0x15); } } };
+template<int N> struct By { char a[N]; };
+struct V4 { float x, y, z, w; V4& operator=(const V4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } void sA(float f) { x = f; y = f; z = f; w = f; } };
+struct Sh : RO { int u, t; Sh(int x) : u(0), t(x) {} };
+struct Co : Sh { float r; char p[0x2c]; Ar<V4> a; int q; Ar<V4> v; void In(void*, void*, void*); Co(void*, void*, void*, const Ar<V4>&, float); virtual ~Co(); };
 // FUNCTION: 00a683e0
-hkConvexVerticesShape::hkConvexVerticesShape(void* a1, void* a2, void* a3, const hkArrVec4& verts, float radius)
-    : hkReferencedObject(8), m_radius(radius), m_arr40(), m_verts()
-{
-    m_verts.copyFrom(verts);
-    init(a1, a3, a2);
-}
+Co::Co(void* a1, void* a2, void* a3, const Ar<V4>& o, float f) : Sh(8), r(f) { v = o; In(a1, a3, a2); }

@@ -1,89 +1,25 @@
-// STATUS: PARTIAL
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-typedef unsigned long DWORD;
-typedef void* LPVOID;
-extern "C" __declspec(dllimport) LPVOID __stdcall TlsGetValue(DWORD dwTlsIndex);
-extern DWORD g_tlsIndex_0195b754;
-
-struct hkMemMgr {
-    void FreeBlock(void* p, int nbytes, int cls); // 0xa49ce0
-};
-
-struct hkArrayPtr {
-    void** m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    hkArrayPtr() : m_data(0), m_size(0), m_capacityAndFlags((int)0x80000000u) {}
-    ~hkArrayPtr() {
-        int cap = m_capacityAndFlags;
-        if (cap >= 0) {
-            hkMemMgr* mgr = (hkMemMgr*)TlsGetValue(g_tlsIndex_0195b754);
-            int n = (cap & 0x3fffffff) * 4;
-            mgr->FreeBlock(m_data, n, 0x15);
-        }
-    }
-
-    static void __cdecl Grow(hkArrayPtr* self, int elemSize); // 0xa4dc60
-
-    void pushBack(void* p) {
-        if (m_size == (m_capacityAndFlags & 0x3fffffff)) {
-            Grow(this, 4);
-        }
-        m_data[m_size++] = p;
-    }
-
-    void removeAtAndCopyLast(int i) {
-        --m_size;
-        m_data[i] = m_data[m_size];
-    }
-};
-
-struct hkSingletonNode {
-    void* (*createFn)();
-    hkSingletonNode* next;
-    void** pOut;
-};
-
-extern hkSingletonNode* g_head_0195b918;
-
+// FLAGS: /O2 /Gy
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tls;
+struct Tm { void* A(int n, int t); void Fr(void* p, int n, int t); void Gr(int a, int b); void Fs(void* p); char p0[0x34]; int m34; struct { void* h; int n; } fl[17];
+  template<int K> void Fk(void* p) { if (fl[K].n >= m34) Gr(K, 0); ++fl[K].n; *(void**)p = fl[K].h; fl[K].h = p; } };
+inline Tm* GT() { return (Tm*)TlsGetValue(g_tls); }
+inline void FreR(void* p, int n, int t) { Tm* m = GT(); m->Fr(p, n, t); }
+inline void FreS(void* p) { Tm* m = GT(); m->Fs(p); }
+template<class T> inline void Dea(T* p, int n, int t) { Tm* m = GT(); m->Fr(p, n * sizeof(T), t); }
+template<class T> inline T* All(int n) { Tm* m = GT(); return (T*)m->A(n * sizeof(T), 0x15); }
+struct RO { virtual ~RO() {} unsigned short sz; short rc; RO() : rc(1) {} RO(const RO&) : rc(1) {} void Ad() { if (sz != 0) ++rc; } void Re() { if (sz != 0) { --rc; if (rc == 0) delete this; } } void operator delete(void*); };
+#define OPS(T) __forceinline void* operator new(unsigned n) { Tm* t = GT(); void* p = t->A(n, T); ((RO*)p)->sz = (unsigned short)n; return p; } void operator delete(void* p) { Tm* t = GT(); t->Fr(p, ((RO*)p)->sz, T); }
+template<class T> struct Ar { __forceinline void CD() { if ((c & 0x80000000) == 0) { int k = c & 0x3fffffff; Tm* t = GT(); t->Fr(d, k * sizeof(T), 0x15); } d = 0; n = 0; c = (c & 0xc0000000) | 0x80000000; }
+  __forceinline Ar& operator=(const Ar& o) { int k = c & 0x3fffffff; if (k < o.n) { if ((c & 0x80000000) == 0) { Tm* t = GT(); t->Fr(d, k * sizeof(T), 0x15); } Tm* t = GT(); d = (T*)t->A(o.n * sizeof(T), 0x15); c = (c & 0x40000000) | o.n; } int m = o.n; n = m; T* p = d; const T* q = o.d; for (int i = 0; i < m; ++i) p[i] = q[i]; return *this; }
+  T* d; int n; int c; Ar() : d(0), n(0), c(0x80000000) {} ~Ar() { if ((c & 0x80000000) == 0) { int n = c & 0x3fffffff; Tm* t = GT(); t->Fr(d, n * sizeof(T), 0x15); } } };
+template<int N> struct By { char a[N]; };
+struct V4 { float x, y, z, w; V4& operator=(const V4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } void sA(float f) { x = f; y = f; z = f; w = f; } };
+struct N { void* (*fn)(); N* next; void** p; };
+extern N* g_l;
+void Gw(void*, int);
+struct Al : Ar<N*> { void Pu(N* p) { if (n == (c & 0x3fffffff)) Gw(this, 4); d[n] = p; ++n; } };
 // FUNCTION: 00a4b040
-void __cdecl hk_00a4b040() {
-    hkSingletonNode** prevPtr = &g_head_0195b918;
-    hkArrayPtr deferred;
-    hkSingletonNode* cur = g_head_0195b918;
-    if (cur != 0) {
-        do {
-            if (*cur->pOut == 0) {
-                void* obj = cur->createFn();
-                if (obj != 0) {
-                    *cur->pOut = obj;
-                    prevPtr = &cur->next;
-                    cur = *prevPtr;
-                } else {
-                    deferred.pushBack(cur);
-                    hkSingletonNode* next = cur->next;
-                    (*prevPtr)->next = 0;
-                    *prevPtr = next;
-                    cur = next;
-                }
-            } else {
-                prevPtr = &cur->next;
-                cur = *prevPtr;
-            }
-        } while (cur != 0);
-
-        while (deferred.m_size != 0) {
-            for (int i = deferred.m_size - 1; i >= 0; --i) {
-                hkSingletonNode* n = (hkSingletonNode*)deferred.m_data[i];
-                void* obj = n->createFn();
-                if (obj != 0) {
-                    *n->pOut = obj;
-                    *prevPtr = n;
-                    prevPtr = &n->next;
-                    deferred.removeAtAndCopyLast(i);
-                }
-            }
-        }
-    }
-}
+void F() { N** pp = &g_l; Al a;
+  N* p = *pp; while (p) { if (*p->p == 0) { void* r = p->fn(); if (r) *p->p = r; else { a.Pu(p); N* x = p->next; (*pp)->next = 0; *pp = x; p = x; continue; } } pp = &p->next; p = *pp; }
+  while (a.n != 0) { for (int i = a.n - 1; i >= 0; --i) { N* q = a.d[i]; void* r = q->fn(); if (r) { *q->p = r; *pp = q; pp = &q->next; a.d[i] = a.d[--a.n]; } } } }

@@ -51342,7 +51342,7 @@ matched/00a4afa0_Tls_SetSlotAndInit.cpp	b3ab5a99a572	00a4afa0	Tls_SetSlotAndInit
 matched/00a4afc0_Havok_FUN_00a4afc0.cpp	e17cabe104d8	00a4afc0	Havok_FUN_00a4afc0	100.0	13
 matched/00a4afd0_Tls_ShutdownThreadState.cpp	f626a718549e	00a4afd0	Tls_ShutdownThreadState	100.0	61
 matched/00a4b010_Havok_FUN_00a4b010.cpp	82eaed63bf6b	00a4b010	Havok_FUN_00a4b010	100.0	42
-matched/00a4b040_hk_00a4b040.cpp	132031826bc2	00a4b040	Havok::hk_00a4b040	64.3	272
+matched/00a4b040_hk_00a4b040.cpp	fed49b798089	00a4b040	Havok::hk_00a4b040	100.0	272
 matched/00a4b150_hkInit.cpp	9108b87b3a30	00a4b150	hkDefaultStreambufFactory::ctor_dtor	32.7	269
 matched/00a4b260_Obj_ReleaseListRefs.cpp	6a78d8bd81dd	00a4b260	Havok::Obj_ReleaseListRefs	100.0	232
 matched/00a4b350_Engine_Shutdown.cpp	4c8f2786c813	00a4b350	Engine_Shutdown	100.0	133
@@ -52038,7 +52038,7 @@ matched/00a5a3d0_Havok_FUN_00a5a3d0.cpp	a3bdd130f9e2	00a5a3d0	Havok_FUN_00a5a3d0
 matched/00a5a3f0_Havok_FUN_00a5a3f0.cpp	24f7cf7d64b9	00a5a3f0	Havok_FUN_00a5a3f0	100.0	6
 matched/00a5a400_Havok_FUN_00a5a400.cpp	e19f9b05bf48	00a5a400	Havok_FUN_00a5a400	100.0	21
 matched/00a5a420_Havok_FUN_00a5a420.cpp	e61a5dfcfb0d	00a5a420	Havok_FUN_00a5a420	100.0	6
-matched/00a5a430_hkStorageExtendedMeshShape_ctor.cpp	6d3ad68cb8f5	00a5a430	hkStorageExtendedMeshShape::ctor_dtor	17.0	318
+matched/00a5a430_hkStorageExtendedMeshShape_ctor.cpp	597a2f2bd519	00a5a430	hkStorageExtendedMeshShape::ctor_dtor	100.0	318
 matched/00a5a570_Havok_FUN_00a5a570.cpp	9085f5e06829	00a5a570	Havok_FUN_00a5a570	100.0	3
 matched/00a5a580_Havok_FUN_00a5a580.cpp	9c0fe3aa8a04	00a5a580	Havok_FUN_00a5a580	100.0	9
 matched/00a5a590_Havok_FUN_00a5a590.cpp	a9459f7f1d94	00a5a590	Havok_FUN_00a5a590	100.0	3
@@ -52545,7 +52545,7 @@ matched/00a680b0_hkConvexVerticesShape_vf07.cpp	3205d6d29b89	00a680b0	hkConvexVe
 matched/00a68320_hkConvexVerticesShape_vf01.cpp	208100603885	00a68320	hkConvexVerticesShape::vf01	100.0	131
 matched/00a683b0_Havok_FUN_00a683b0.cpp	0db3bd8ce9c2	00a683b0	Havok_FUN_00a683b0	100.0	28
 matched/00a683d0_Havok_FUN_00a683d0.cpp	73b26ce00f40	00a683d0	Havok_FUN_00a683d0	100.0	6
-matched/00a683e0_hkConvexVerticesShape_ctor_dtor.cpp	c029faff5112	00a683e0	hkConvexVerticesShape::ctor_dtor	88.1	436
+matched/00a683e0_hkConvexVerticesShape_ctor_dtor.cpp	ee0c26d70cc9	00a683e0	hkConvexVerticesShape::ctor_dtor	100.0	436
 matched/00a686a0_Havok_FUN_00a686a0.cpp	dcb7420ed912	00a686a0	Havok_FUN_00a686a0	100.0	5
 matched/00a686b0_Havok_FUN_00a686b0.cpp	1ec6173570e8	00a686b0	Havok_FUN_00a686b0	100.0	31
 matched/00a686d0_Havok_FUN_00a686d0.cpp	3213301dab54	00a686d0	Havok_FUN_00a686d0	100.0	31
@@ -53235,7 +53235,7 @@ matched/00a85850_Havok_FUN_00a85850.cpp	ceacd9e0af77	00a85850	Havok_FUN_00a85850
 matched/00a858a0_hkConvexListAgent_vf05.cpp	3a4bdc9b1a7f	00a858a0	hkConvexListAgent::vf05	8.7	1525
 matched/00a85ea0_hkSymmetricAgent_ctor.cpp	ce8bdf8f5a65	00a85ea0	hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor	27.9	293
 matched/00a85fd0_hkSymmetricAgent_ShapeCollection_ctor.cpp	dcdda643b9ef	00a85fd0	hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor	100.0	298
-matched/00a86100_hkSymmetricAgent_hkShapeCollectionAgent_ctor_dtor.cpp	0a6527e7e96e	00a86100	hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor	34.9	435
+matched/00a86100_hkSymmetricAgent_hkShapeCollectionAgent_ctor_dtor.cpp	a3e3ec3bf182	00a86100	hkSymmetricAgent<hkShapeCollectionAgent>::ctor_dtor	100.0	435
 matched/00a862c0_Havok_RegisterShapeAgents.cpp	df88c135f7bc	00a862c0	Havok_RegisterShapeAgents	100.0	188
 matched/00a86380_Havok_hk_00a86380.cpp	14ffc2d64f9b	00a86380	Havok::hk_00a86380	17.9	117
 matched/00a86400_Havok_FUN_00a86400.cpp	f70ddab1528a	00a86400	Havok_FUN_00a86400	100.0	3
@@ -55156,7 +55156,7 @@ matched/00ab9ee0_Vec_AppendAccumulateLength.cpp	8ec4be63cfbc	00ab9ee0	Vec_Append
 matched/00aba020_Havok_FUN_00aba020.cpp	04618cdcef65	00aba020	Havok_FUN_00aba020	100.0	21
 matched/00aba040_Havok_FUN_00aba040.cpp	6bf596faac8d	00aba040	Havok_FUN_00aba040	100.0	6
 matched/00aba050_Havok_FUN_00aba050.cpp	955d6909fca0	00aba050	Havok_FUN_00aba050	100.0	68
-matched/00aba0a0_hkLinearParametricCurve_getPointsToDraw.cpp	5914d00b44ce	00aba0a0	hkLinearParametricCurve::vf0A	85.1	348
+matched/00aba0a0_hkLinearParametricCurve_getPointsToDraw.cpp	85bfc549d395	00aba0a0	hkLinearParametricCurve::vf0A	100.0	348
 matched/00aba200_Havok_FUN_00aba200.cpp	06a005f37aca	00aba200	Havok_FUN_00aba200	100.0	32
 matched/00aba220_hkParametricCurve_vf00.cpp	bf5563426e63	00aba220	hkParametricCurve::vf00	100.0	49
 matched/00aba260_Vec_PushBack16.cpp	b49f7e19ce3d	00aba260	Vec_PushBack16	100.0	73
