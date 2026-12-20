@@ -1,0 +1,4 @@
+00b1f170	27.4	243	4	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	written from disassembly (hk3AxisSweep::vf0F)
+0094e4e0	100.0	245	3	/O2 /Gy /EHsc /arch:SSE2	matched on main
+00b694b0	22.0	245	5	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	written from disassembly (Havok loop over m_1c->count)
+00b4a0d0	18.4	246	3	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT	written from disassembly (Havok /GS-, eax/edi custom reg convention)
