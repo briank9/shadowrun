@@ -1,8 +1,20 @@
-// STATUS: 19.2%
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-struct Target { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual int Call(int a, int b); };
-extern Target* g_target;
-struct Fwd { char pad_0[0x70]; int field_70; int Run(int a); };
+struct ITarget {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6();
+    virtual void v7(int id, int arg);
+};
+extern ITarget* g_pTarget;
+struct WwiseSub {
+    char pad[0x70];
+    int m_id;
+    void Forward(int arg);
+};
 // FUNCTION: 009dae40
-int Fwd::Run(int a) { int f = field_70; Target* t = g_target; return t->Call(f, a); }
+void WwiseSub::Forward(int arg) {
+    int id = m_id;
+    ITarget* t = g_pTarget;
+    t->v7(id, arg);
+}
