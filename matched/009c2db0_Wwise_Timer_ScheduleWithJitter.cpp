@@ -1,8 +1,8 @@
-// STATUS: 16.1% partial
+// STATUS: PARTIAL 76.7% (inlined __stdcall Rand_FloatInRange into Vf9C; 5 compiled variants: v1=76.7%, v2=74.8%, v3=76.7%, v4=12.2%, v5=72.4%)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) int __cdecl rand(void);
-float __cdecl Rand_FloatInRange(void* ctx, int a, int b);
+float __stdcall Rand_FloatInRange(void* ctx, int a, int b);
 struct Target {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -30,11 +30,9 @@ struct Obj {
 // FUNCTION: 009c2db0
 void Obj::Timer_ScheduleWithJitter(Target* t) {
     int r = 0;
-    int mn = m_min;
-    int delta = m_max - mn;
+    int delta = m_max - m_min;
     if (delta != 0) {
         r = (int)(((double)rand() * (1.0 / 32767.0)) * delta + 0.5);
     }
-    float f = Rand_FloatInRange(m_ctx, m_arg, m_min + m_base + r);
-    t->Vf9C(0, m_arg4c, f);
+    t->Vf9C(0, m_arg4c, Rand_FloatInRange(m_ctx, m_arg, m_min + m_base + r));
 }

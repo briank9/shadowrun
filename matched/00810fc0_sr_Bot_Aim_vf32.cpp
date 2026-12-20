@@ -1,4 +1,4 @@
-// STATUS: 51.0% Vector difference reloads use movss and cvtps2pd, final capacity load reused
+// STATUS: PARTIAL 51.2% (hoisted Cfg* c = a->cfg; 3 compiled variants: v1=51.0%, v2=51.2%, v3=51.0%)
 struct Pod3 { float x, y, z; };
 struct Vec3 {
     float x, y, z;
@@ -215,8 +215,8 @@ bool Bot_Aim::vf32()
         }
     }
 
-    if (a->cfg->state <= 2 && (!a->GetStatus() || a->GetStatus()->value < 0.6f)) {
-        Cfg* c = a->cfg;
+    Cfg* c = a->cfg;
+    if (c->state <= 2 && (!a->GetStatus() || a->GetStatus()->value < 0.6f)) {
         if ((float)c->current / (float)c->total < 0.8f && c->reserve >= c->total)
             c->Request();
     }
