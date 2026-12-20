@@ -1,0 +1,3 @@
+00a1288c	94.1	94.1	unchanged	12 loop/type/flag variants tested <= 94.1% (movzx vs mov cx)
+00417be0	94.0	94.0	unchanged	10 ControlBase/Mid/Member variants tested <= 76.0% vs status 94.0%
+007dfa10	94.0	94.0	unchanged	skipped after inspecting: 671B GhostModel ctor constant hoisting

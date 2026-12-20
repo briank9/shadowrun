@@ -1,0 +1,3 @@
+0080a8d0	87.1	87.1	unchanged	2 double-temp/RandUnit variants tested <= 87.1%
+005aaef0	87.0	100.0	MATCH	*(volatile int*)&o->i60 = 0; keeps vtable store before zeroing +0x60
+00677fc0	87.0	87.0	unchanged	skipped after inspecting: 667B PCC compat settings
