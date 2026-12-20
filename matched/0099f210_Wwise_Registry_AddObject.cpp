@@ -1,4 +1,3 @@
-// STATUS: 43.6% cl 13.10 vector size check/regalloc diff
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 void* __cdecl AkMalloc(int sz, int pool);
@@ -19,14 +18,17 @@ Obj* Registry::Add(int p) {
     Obj* o = 0;
     if ((unsigned)(end - begin) < (unsigned)max) {
         o = (Obj*)AkMalloc(0x6c, pool);
-        if (!o) return 0;
-        o = o->Init(p);
         if (o) {
-            Obj** slot = end;
-            if ((unsigned)(slot - begin) < (unsigned)cap) {
-                end = slot + 1;
-                if (slot) *slot = o;
+            o = o->Init(p);
+            if (o) {
+                Obj** slot = end;
+                if ((unsigned)(slot - begin) < (unsigned)cap) {
+                    end = slot + 1;
+                    if (slot) *slot = o;
+                }
             }
+        } else {
+            return 0;
         }
     }
     return o;
