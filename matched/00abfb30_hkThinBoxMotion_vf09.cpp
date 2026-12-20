@@ -1,31 +1,27 @@
-// STATUS: 8.7%
+// STATUS: 38.0% 187/183B; const float& hkSetMul matches c1/c2, c0 fld order differs
 // FUNCTION: 00abfb30
-// FLAGS: /O2 /Gy /EHsc /MD
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 
 struct hkVec4 {
     float x, y, z, w;
 };
 
+static __forceinline void hkSetMul_c0(hkVec4* d, const hkVec4* s, const float& w) {
+    d->x = w * s->x;
+    d->y = s->y * w;
+    d->z = s->z * w;
+    d->w = w * s->w;
+}
+
+static __forceinline void hkSetMul(hkVec4* d, const hkVec4* s, const float& w) {
+    d->x = w * s->x;
+    d->y = w * s->y;
+    d->z = w * s->z;
+    d->w = w * s->w;
+}
+
 struct hkMat3 {
     hkVec4 c0, c1, c2;
-
-    void scaleBy(const hkMat3& m, const hkVec4& s) {
-        float sx = s.x;
-        float sy = s.y;
-        float sz = s.z;
-        c0.x = sx * m.c0.x;
-        c0.y = sx * m.c0.y;
-        c0.z = sx * m.c0.z;
-        c0.w = sx * m.c0.w;
-        c1.x = sy * m.c1.x;
-        c1.y = sy * m.c1.y;
-        c1.z = sy * m.c1.z;
-        c1.w = sy * m.c1.w;
-        c2.x = sz * m.c2.x;
-        c2.y = sz * m.c2.y;
-        c2.z = sz * m.c2.z;
-        c2.w = sz * m.c2.w;
-    }
 };
 
 struct hkMatOut {
@@ -41,9 +37,17 @@ struct hkThinBoxMotion {
     void vf09(hkMatOut* out);
 };
 
-void hkThinBoxMotion::vf09(hkMatOut* out)
-{
+// FUNCTION: 00abfb30
+void hkThinBoxMotion::vf09(hkMatOut* out) {
+    float sx = m_scale.x;
+    float sy = m_scale.y;
+    float sz = m_scale.z;
     __declspec(align(16)) hkMat3 tmp;
-    tmp.scaleBy(m_mat, m_scale);
+    tmp.c0.x = sx * m_mat.c0.x;
+    tmp.c0.y = m_mat.c0.y * sx;
+    tmp.c0.z = m_mat.c0.z * sx;
+    tmp.c0.w = sx * m_mat.c0.w;
+    hkSetMul(&tmp.c1, &m_mat.c1, sy);
+    hkSetMul(&tmp.c2, &m_mat.c2, sz);
     out->transform(&tmp, &m_mat);
 }
