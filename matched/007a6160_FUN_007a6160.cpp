@@ -1,17 +1,8 @@
-// STATUS: 95.2% (from twin 00531680)
-// FUNCTION: 007a6160
-#pragma pack(push, 4)
-struct Q8 { unsigned __int64 v; };
-struct R20 { Q8 b; Q8 c; int d; };
-struct P {
-    unsigned char a;
-    R20 r;
-    P* FUN_007a6160(const unsigned char* pa, const R20* ps);
-};
+// FLAGS: /O2 /Gy /arch:SSE2
+struct Q { double a, b; int c; };
+#pragma pack(push,4)
+struct R { double a, b; int c; };
+struct P { int k; R r; P(const int& a, const R& b); };
 #pragma pack(pop)
-P* P::FUN_007a6160(const unsigned char* pa, const R20* ps)
-{
-    a = *pa;
-    r = *ps;
-    return this;
-}
+// FUNCTION: 007a6160
+P::P(const int& a, const R& b) : k(a), r(b) {}

@@ -19498,7 +19498,7 @@ matched/005eac00_FUN_005eac00.cpp	056eb5d0d270	005eac00	FUN_005eac00	100.0	19
 matched/005eac20_FUN_005eac20.cpp	b0f1ee1e23f4	005eac20	FUN_005eac20	100.0	19
 matched/005eac40_FUN_005eac40.cpp	9189cc256a5e	005eac40	FUN_005eac40	100.0	7
 matched/005eac50_FUN_005eac50.cpp	e1af0c3c30af	005eac50	FUN_005eac50	100.0	7
-matched/005eac60_FUN_005eac60.cpp	523983878146	005eac60	FUN_005eac60	71.4	21
+matched/005eac60_FUN_005eac60.cpp	64273252501a	005eac60	FUN_005eac60	100.0	21
 matched/005eac80_FUN_005eac80.cpp	32a0f5b209d5	005eac80	FUN_005eac80	100.0	12
 matched/005eac90_FUN_005eac90.cpp	6ea9fef544e9	005eac90	FUN_005eac90	100.0	12
 matched/005eaca0_FUN_005eaca0.cpp	8a0cca490574	005eaca0	FUN_005eaca0	100.0	18
@@ -20171,7 +20171,7 @@ matched/00602800_FUN_00602800.cpp	95f42b4a270d	00602800	FUN_00602800	100.0	9
 matched/00602810_FUN_00602810.cpp	8c98ff4d353c	00602810	FUN_00602810	100.0	1
 matched/00602820_FUN_00602820.cpp	29735a287b2c	00602820	FUN_00602820	100.0	1
 matched/00602830_Obj_DestroyAndFreeMember.cpp	f8e66191a55f	00602830	Obj_DestroyAndFreeMember	100.0	32
-matched/00602850_FUN_00602850.cpp	46bb9364a105	00602850	FUN_00602850	66.7	33
+matched/00602850_FUN_00602850.cpp	be57bd968ad0	00602850	FUN_00602850	100.0	33
 matched/00602880_List_ClearAll.cpp	47a93349b614	00602880	List_ClearAll	100.0	57
 matched/006028c0_Obj_DestroyAndFree.cpp	b5a50849302e	006028c0	Obj_DestroyAndFree	100.0	32
 matched/006028e0_FUN_006028e0.cpp	08451519f85c	006028e0	FUN_006028e0	100.0	15
@@ -32478,7 +32478,7 @@ matched/007a6110_FUN_007a6110.cpp	30950e3ad311	007a6110	FUN_007a6110	100.0	1
 matched/007a6120_FUN_007a6120.cpp	5251e1ce8afe	007a6120	FUN_007a6120	100.0	1
 matched/007a6130_FUN_007a6130.cpp	8117f072f651	007a6130	FUN_007a6130	100.0	19
 matched/007a6150_FUN_007a6150.cpp	1ecea745f4e0	007a6150	FUN_007a6150	100.0	9
-matched/007a6160_FUN_007a6160.cpp	144b69e06fee	007a6160	FUN_007a6160	95.2	42
+matched/007a6160_FUN_007a6160.cpp	8551392537b0	007a6160	FUN_007a6160	100.0	42
 matched/007a6190_FUN_007a6190.cpp	60c41f720404	007a6190	FUN_007a6190	100.0	8
 matched/007a61a0_FUN_007a61a0.cpp	c74016899a1a	007a61a0	FUN_007a61a0	100.0	4
 matched/007a61b0_FUN_007a61b0.cpp	d380944cbbe4	007a61b0	FUN_007a61b0	100.0	5
@@ -51245,7 +51245,7 @@ matched/00a49ec0_Havok_FUN_00a49ec0.cpp	775609e12a62	00a49ec0	Havok_FUN_00a49ec0
 matched/00a49ed0_Pool_AllocTaggedBlock.cpp	8a61b04f7123	00a49ed0	Pool_AllocTaggedBlock	100.0	40
 matched/00a49f00_Heap_FreeWithPoison.cpp	9a710c8fc4dc	00a49f00	Havok::Heap_FreeWithPoison	100.0	37
 matched/00a49f30_hkThreadMemory_vf00.cpp	50a758c2a95a	00a49f30	hkThreadMemory::vf00	100.0	67
-matched/00a49f80_hkThreadMemory_vf01.cpp	17fc82492a20	00a49f80	hkThreadMemory::vf01	72.5	40
+matched/00a49f80_hkThreadMemory_vf01.cpp	0ea94d333449	00a49f80	hkThreadMemory::vf01	100.0	40
 matched/00a49fb0_Havok_FUN_00a49fb0.cpp	d50d807ee69b	00a49fb0	Havok_FUN_00a49fb0	100.0	20
 matched/00a49fd0_Havok_FUN_00a49fd0.cpp	b77f35eee5e1	00a49fd0	Havok_FUN_00a49fd0	100.0	16
 matched/00a49fe0_w_TlsAlloc.cpp	43d535fde306	00a49fe0	w_TlsAlloc	100.0	15
@@ -54642,7 +54642,7 @@ matched/00ab0a30_Havok_FUN_00ab0a30.cpp	1c0bfd0eb773	00ab0a30	Havok_FUN_00ab0a30
 matched/00ab0a40_Havok_FUN_00ab0a40.cpp	71c8c61fcaa5	00ab0a40	Havok_FUN_00ab0a40	100.0	13
 matched/00ab0a50_hkStiffSpringConstraintData_vf0A.cpp	47712b3dc50c	00ab0a50	hkStiffSpringConstraintData::vf0A	100.0	22
 matched/00ab0a70_hkStiffSpringConstraintData_vf04.cpp	0bdea26ea7cd	00ab0a70	hkStiffSpringConstraintData::vf04	100.0	43
-matched/00ab0aa0_hkStiffSpringConstraintData_vf02.cpp	fa0f1db353b4	00ab0aa0	hkStiffSpringConstraintData::vf02	90.0	30
+matched/00ab0aa0_hkStiffSpringConstraintData_vf02.cpp	37def16b536f	00ab0aa0	hkStiffSpringConstraintData::vf02	100.0	30
 matched/00ab0ac0_hkStiffSpringConstraintData_vf03.cpp	8797d0e70470	00ab0ac0	hkStiffSpringConstraintData::vf03	100.0	6
 matched/00ab0ad0_Havok_FUN_00ab0ad0.cpp	25bf98376d82	00ab0ad0	Havok_FUN_00ab0ad0	100.0	21
 matched/00ab0af0_Havok_FUN_00ab0af0.cpp	35e2d92b03be	00ab0af0	Havok_FUN_00ab0af0	100.0	6
@@ -54879,7 +54879,7 @@ matched/00ab3df0_Havok_FUN_00ab3df0.cpp	df155d4dee97	00ab3df0	Havok_FUN_00ab3df0
 matched/00ab3e00_Havok_FUN_00ab3e00.cpp	a594d9989d58	00ab3e00	Havok_FUN_00ab3e00	100.0	13
 matched/00ab3e10_hkPulleyConstraintData_vf0A.cpp	c3398fca5de1	00ab3e10	hkPulleyConstraintData::vf0A	100.0	22
 matched/00ab3e30_hkPulleyConstraintData_vf04.cpp	d0626c312d36	00ab3e30	hkPulleyConstraintData::vf04	100.0	43
-matched/00ab3e60_hkPulleyConstraintData__vf02.cpp	5c6917da20aa	00ab3e60	hkPulleyConstraintData::vf02	87.0	46
+matched/00ab3e60_hkPulleyConstraintData__vf02.cpp	80d8cff167b9	00ab3e60	hkPulleyConstraintData::vf02	100.0	46
 matched/00ab3e90_hkPulleyConstraintData_vf03.cpp	ce0d8cece793	00ab3e90	hkPulleyConstraintData::vf03	100.0	6
 matched/00ab3ea0_Havok_FUN_00ab3ea0.cpp	891625683f40	00ab3ea0	Havok_FUN_00ab3ea0	100.0	21
 matched/00ab3ec0_Havok_FUN_00ab3ec0.cpp	786d8b4f6605	00ab3ec0	Havok_FUN_00ab3ec0	100.0	6
@@ -55025,7 +55025,7 @@ matched/00ab7590_Havok_FUN_00ab7590.cpp	047d19df7cea	00ab7590	Havok_FUN_00ab7590
 matched/00ab75a0_Havok_FUN_00ab75a0.cpp	2092cb0d01a9	00ab75a0	Havok_FUN_00ab75a0	100.0	4
 matched/00ab75b0_Havok_FUN_00ab75b0.cpp	5c1b823e3334	00ab75b0	Havok_FUN_00ab75b0	100.0	18
 matched/00ab75d0_Havok_FUN_00ab75d0.cpp	4d365bb6bec1	00ab75d0	Havok_FUN_00ab75d0	100.0	18
-matched/00ab75f0_hkPointToPathConstraintData_ctor.cpp	7488267982a3	00ab75f0	hkPointToPathConstraintData::ctor_dtor	66.7	33
+matched/00ab75f0_hkPointToPathConstraintData_ctor.cpp	f5aae164a871	00ab75f0	hkPointToPathConstraintData::ctor_dtor	100.0	33
 matched/00ab7620_Havok_FUN_00ab7620.cpp	607c731225dc	00ab7620	Havok_FUN_00ab7620	100.0	3
 matched/00ab7630_Havok_FUN_00ab7630.cpp	3af526cdf34f	00ab7630	Havok_FUN_00ab7630	100.0	3
 matched/00ab7640_hkPointToPathConstraintData_vf00.cpp	111bebf8f55c	00ab7640	hkPointToPathConstraintData::vf00	100.0	91
@@ -55699,7 +55699,7 @@ matched/00ac5280_Havok_FUN_00ac5280.cpp	533b1ecb4d69	00ac5280	Havok_FUN_00ac5280
 matched/00ac5330_Havok_hk_00ac5330.cpp	170a972380c9	00ac5330	Havok::hk_00ac5330	5.0	2559
 matched/00ac5d30_hkSimulation_vf03.cpp	d49d81104ffe	00ac5d30	hkSimulation::vf03	5.5	439
 matched/00ac5ef0_Havok_FUN_00ac5ef0.cpp	e408cae5e338	00ac5ef0	Havok_FUN_00ac5ef0	100.0	33
-matched/00ac5f20_hkSimulation_vf07.cpp	f62c52a4b008	00ac5f20	hkSimulation::vf07	62.5	40
+matched/00ac5f20_hkSimulation_vf07.cpp	4c58bcc0a05e	00ac5f20	hkSimulation::vf07	100.0	40
 matched/00ac5f50_Phys_BroadPhaseSetupTemps.cpp	cba6b6d075d0	00ac5f50	Havok::Phys_BroadPhaseSetupTemps	91.0	1150
 matched/00ac63d0_hkSimulation_vf0C.cpp	f210b898044f	00ac63d0	hkSimulation::vf0C	4.8	912
 matched/00ac6760_hkSimulation_vf06.cpp	ea1aae588170	00ac6760	hkSimulation::vf06	100.0	190
@@ -56116,7 +56116,7 @@ matched/00ad18e0_Havok_FUN_00ad18e0.cpp	f7f1a2ec8c83	00ad18e0	Havok_FUN_00ad18e0
 matched/00ad18f0_Havok_FUN_00ad18f0.cpp	997dfb2a7f36	00ad18f0	Havok_FUN_00ad18f0	100.0	39
 matched/00ad1920_Havok_FUN_00ad1920.cpp	f0861a770f0b	00ad1920	Havok_FUN_00ad1920	100.0	3
 matched/00ad1930_Havok_FUN_00ad1930.cpp	da690f61e9a5	00ad1930	Havok_FUN_00ad1930	100.0	3
-matched/00ad1940_Havok_FUN_00ad1940.cpp	a74d8e70d355	00ad1940	Havok_FUN_00ad1940	65.2	23
+matched/00ad1940_Havok_FUN_00ad1940.cpp	25678c6cb4c1	00ad1940	Havok_FUN_00ad1940	100.0	23
 matched/00ad1960_Havok_FUN_00ad1960.cpp	359bc339922a	00ad1960	Havok_FUN_00ad1960	100.0	39
 matched/00ad1990_Havok_FUN_00ad1990.cpp	5ef2198d63c5	00ad1990	Havok_FUN_00ad1990	100.0	54
 matched/00ad19d0_Havok_Mgr_F.cpp	dc62d7c1e4a0	00ad19d0	Havok_FUN_00ad19d0	100.0	63
@@ -59061,7 +59061,7 @@ matched/00b6d8c0_Havok_FUN_00b6d8c0.cpp	fd2f20bb49ae	00b6d8c0	Havok_FUN_00b6d8c0
 matched/00b6d8d0_Havok_FUN_00b6d8d0.cpp	fc4e7ca96c57	00b6d8d0	Havok_FUN_00b6d8d0	100.0	13
 matched/00b6d8e0_Havok_FUN_00b6d8e0.cpp	4ed5cabd7a2e	00b6d8e0	Havok_FUN_00b6d8e0	100.0	73
 matched/00b6d930_hkVehicleDefaultTransmission_vf03.cpp	dcb1f08d1bde	00b6d930	hkVehicleDefaultTransmission::vf03	100.0	55
-matched/00b6d970_hkVehicleDefaultTransmission_vf05.cpp	86cc844d87eb	00b6d970	hkVehicleDefaultTransmission::vf05	79.5	39
+matched/00b6d970_hkVehicleDefaultTransmission_vf05.cpp	1ce8426c2c80	00b6d970	hkVehicleDefaultTransmission::vf05	100.0	39
 matched/00b6d9a0_hkVehicleDefaultTransmission_vf07.cpp	2184e691b1a6	00b6d9a0	hkVehicleDefaultTransmission::vf07	100.0	69
 matched/00b6d9f0_hkVehicleDefaultTransmission_vf02.cpp	628d6a1ea87c	00b6d9f0	hkVehicleDefaultTransmission::vf02	98.4	125
 matched/00b6da70_hkVehicleDefaultTransmission_vf04.cpp	26bd362bf7dd	00b6da70	hkVehicleDefaultTransmission::vf04	100.0	319
@@ -61855,8 +61855,8 @@ matched/00ba280a_FUN_00ba280a.cpp	a206537910fe	00ba280a	FUN_00ba280a	100.0	7
 matched/00ba2811_FUN_00ba2811.cpp	5540f719b39a	00ba2811	FUN_00ba2811	100.0	10
 matched/00ba2820_Struct_CopyAssignVec14.cpp	265ad670cbe4	00ba2820	Struct_CopyAssignVec14	100.0	209
 matched/00ba28f1_Obj_ReleaseItemArray.cpp	06d0e319fcb9	00ba28f1	Obj_ReleaseItemArray	100.0	64
-matched/00ba2931_w__CIsqrt.cpp	a4e54faba0a9	00ba2931	w__CIsqrt	85.7	21
-matched/00ba2946_FUN_00ba2946.cpp	01c685122f77	00ba2946	FUN_00ba2946	83.3	42
+matched/00ba2931_w__CIsqrt.cpp	f7fb2460c157	00ba2931	w__CIsqrt	100.0	21
+matched/00ba2946_FUN_00ba2946.cpp	589a812101f9	00ba2946	FUN_00ba2946	100.0	42
 matched/00ba2970_w__CIsqrt.cpp	0d4641444e9c	00ba2970	w__CIsqrt	100.0	42
 matched/00ba299a_FUN_00ba299a.cpp	2035b4d7ac04	00ba299a	FUN_00ba299a	100.0	29
 matched/00ba29b7_FUN_00ba29b7.cpp	5222499282ae	00ba29b7	FUN_00ba29b7	100.0	10

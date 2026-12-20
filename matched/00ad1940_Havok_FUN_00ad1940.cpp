@@ -1,14 +1,7 @@
-// STATUS: 65.2% out pointer is loaded before the compare; original loads it after sete (cl)
+// FLAGS: /O2 /Gy
+struct hkBool { char m; inline hkBool(bool b) : m(b ? 1 : 0) {} };
 struct Y { int v; };
 struct X { Y* y; };
-struct S {
-    X* x;
-    int n;
-    void Havok_FUN_00ad1940(bool* out);
-};
-
+struct S { X* x; int n; hkBool F(); };
 // FUNCTION: 00ad1940
-void S::Havok_FUN_00ad1940(bool* out)
-{
-    if (x->y->v == -n) *out = true; else *out = false;
-}
+hkBool S::F() { return x->y->v == -n; }
