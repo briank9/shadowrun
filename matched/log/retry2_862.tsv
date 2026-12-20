@@ -1,0 +1,3 @@
+00b866d2	UNCHANGED	45.5%	3 variants scored 44.3%-45.5%; main remains best
+00655830	PARTIAL	94.7%	6 variants; hoisting Peer* p = &s->peer + _ReadWriteBarrier() improved 84.7%->94.7%
+00b8a5b2	UNCHANGED	75.9%	3 variants scored 30.1%-75.9%; main remains best
