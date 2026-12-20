@@ -1,10 +1,8 @@
-// STATUS: 24.8% partial: shutdown of global svc+inner; zero-reg (edi) pinning and 4-byte local not matched
 // FLAGS: /O2 /Gy /EHsc
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void*);
 void* __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern void* DAT_011e86d8;
 struct Svc { virtual ~Svc() {} };
-struct Key { int a; int b; };
 struct Inner {
     void Take(int* out, int k, void* p);
     void* m_0;
@@ -25,6 +23,9 @@ void Shutdown_619fd0() {
         DeleteCriticalSection(&b->crit);
         b->Take(&k, *(int*)b->m_4, b->m_4);
         Mem_FreeOrRelease(b->m_4, DAT_011e86d8);
+        b->m_4 = 0;
+        b->m_8 = 0;
+        Mem_FreeOrRelease(b, DAT_011e86d8);
+        g_inner_fb0 = 0;
     }
-    g_inner_fb0 = 0;
 }
