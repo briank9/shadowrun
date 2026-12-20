@@ -111,11 +111,7 @@ void Scene::UpdateItemsClamp(int a, int unused)
         hkpRigidBody* b = sys->bodies[i];
         hkMatrix3 m;
         b->motion.getInertiaLocal(m);
-        float r = m.c1.y;
-        if (!(m.c2.z > r))
-            r = m.c2.z;
-        if (r > m.c0.x)
-            r = m.c0.x;
+        float r = Min(m.c0.x, Min(m.c1.y, m.c2.z));
         m.setDiagonal(r);
         b->setInertiaLocal(m);
     }

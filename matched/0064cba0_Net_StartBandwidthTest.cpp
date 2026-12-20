@@ -1,36 +1,27 @@
-// STATUS: 28.1% EH frame + cookie now match in shape, but the Guard local (needed to get the frame) adds dtor code and state stores the original does not have; the body logic is right, the locals/state layout still differs
-// Net_StartBandwidthTest: __thiscall on the Net object, two lazily-created log objects, EH frame + /GS cookie
+// VARIANT v2: 0064cba0 with static LogObj (no dtor) + flipped >= compare
 struct CS { void Enter(); void Leave(); };
-extern int g_bwDummy;
-struct Guard { int v; ~Guard() { g_bwDummy = v; } };
-CS* __cdecl GetCS(void);                         // 0x633280
-
 struct LogCfg { char pad_0[0x20c]; int level; };
 struct LogObj {
   char pad_0[4];
-  LogCfg* cfg;                                   // +4
-  int level;                                     // +8
-  void CopyLowerAssign(int, const char*);        // 0x633920 (thiscall)
+  LogCfg* cfg;
+  int level;
+  void CopyLowerAssign(int, const char*);
+  LogObj(int lvl, const char* name) { CopyLowerAssign(lvl, name); }
 };
 void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);
-
-extern LogObj* g_logA;                           // DAT_0153d568
-extern LogObj g_logObjA;                         // DAT_0153d558
-extern LogObj* g_logB;                           // DAT_0153d554
-extern LogObj g_logObjB;                         // DAT_0153d548
-extern int g_logFlags;                           // DAT_0153d564
-extern int g_useNodeValue;                       // DAT_0153df28
-
-struct BwCfg { unsigned Get(); };                // 0x65ee60 (thiscall)
-extern BwCfg g_bwCfg;                            // 0x153df20
-
-void __cdecl w_timeGetTime(unsigned* out);       // 0x6325a0
+CS* __cdecl GetCS(void);
+extern LogObj* g_logA;
+extern LogObj* g_logB;
+extern int g_useNodeValue;
+struct BwCfg { unsigned Get(); };
+extern BwCfg g_bwCfg;
+void __cdecl w_timeGetTime(unsigned* out);
 
 struct Net {
   char pad_0[0x68];
-  int state;                                     // +0x68
+  int state;
   char pad_6c[0x71c - 0x6c];
-  unsigned t71c;                                 // +0x71c
+  unsigned t71c;
   char pad_720[0xef0 - 0x720];
   unsigned char f_ef0;
   unsigned char f_ef1;
@@ -40,13 +31,12 @@ struct Net {
   int f00;
   int f04;
   int f08;
-  void SetTargetBandwidth(unsigned v);           // 0x64c9a0
+  void SetTargetBandwidth(unsigned v);
   void StartBandwidthTest();
 };
 
 // FUNCTION: 0064cba0
 void Net::StartBandwidthTest() {
-  Guard top;
   LogObj* p = g_logA;
   f_ef0 = 1;
   f_ef1 = 0;
@@ -55,16 +45,13 @@ void Net::StartBandwidthTest() {
   if (p == 0) {
     GetCS()->Enter();
     if (g_logA == 0) {
-      if ((g_logFlags & 1) == 0) {
-        g_logFlags |= 1;
-        Guard gA; g_logObjA.CopyLowerAssign(1, "dyconet:bandwidth-test");
-      }
-      g_logA = &g_logObjA;
+      static LogObj s_logObjA(1, "dyconet:bandwidth-test");
+      g_logA = &s_logObjA;
     }
     p = g_logA;
     GetCS()->Leave();
   }
-  if (p->cfg->level <= p->level) {
+  if (p->level >= p->cfg->level) {
     Log_FormatMessage(p, "starting bandwidth test");
   }
   unsigned target;
@@ -79,16 +66,13 @@ void Net::StartBandwidthTest() {
   if (q == 0) {
     GetCS()->Enter();
     if (g_logB == 0) {
-      if ((g_logFlags & 2) == 0) {
-        g_logFlags |= 2;
-        Guard gB; g_logObjB.CopyLowerAssign(1, "dyconet:bandwidth-test");
-      }
-      g_logB = &g_logObjB;
+      static LogObj s_logObjB(1, "dyconet:bandwidth-test");
+      g_logB = &s_logObjB;
     }
     q = g_logB;
     GetCS()->Leave();
   }
-  if (q->cfg->level <= q->level) {
+  if (q->level >= q->cfg->level) {
     Log_FormatMessage(q, "initial bandwidth target = %d kbps", target / 1000);
   }
   SetTargetBandwidth(target);
