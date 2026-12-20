@@ -1,0 +1,3 @@
+00b2dd10	PARTIAL	8.3%	00b2dd10_Havok_FUN_00b2dd10.cpp	3 variants tested (4.9%, 6.3%, 8.3%), NOFILE->8.3%
+00b04fb0	PARTIAL	5.0%	00b04fb0_Havok_Render_TransformRecords.cpp	3 variants tested (5.0%, 4.8%, 4.4%), NOFILE->5.0%
+00b5c2e0	PARTIAL	8.6%	00b5c2e0_Havok_Perf_CheckRdtscSupport.cpp	3 variants tested (7.4%, 8.6%, 7.0%), NOFILE->8.6%
