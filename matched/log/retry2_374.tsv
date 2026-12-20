@@ -1,0 +1,3 @@
+00bc8a80	36.4	127	yes	/O2 /Gy /arch:SSE2	kept main 36.4%; tested 4 variants (no SSE2, sum order, drop t, float mul)
+009d43e0	36.3	708	yes	/O2 /Gy /arch:SSE	kept main 36.3%; tested 3 cl 13.10 variants (/G7, /arch:SSE2, /Ob2)
+00a06b40	36.2	155	yes	/O2 /Gy /arch:SSE2	kept main 36.2%; tested 4 cl 13.10 variants (/G7, no SSE2, mem init list)
