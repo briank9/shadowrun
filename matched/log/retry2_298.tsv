@@ -1,0 +1,3 @@
+009c8a70	Wwise::Obj_InitDefaultsWithVtable	56	PARTIAL	57.1%	reconstructed missing Wwise file (3 versions: 29.5%, 57.1%, 19.6%); exact 56/56B using edi zeroing
+0099a1f0	Wwise::w_DeleteCriticalSection	33	PARTIAL	60.6%	reconstructed missing Wwise file (4 versions: 48.5%, 39.4%, 60.6%, 36.4%); exact 33/33B with dllimport DeleteCriticalSection and inline base dtor
+009c1e90	Wwise::Factory_CreateObj34	94	PARTIAL	45.7%	reconstructed missing Wwise file (4 versions: 13.8%, 18.1%, 20.2%, 45.7%); if(o)-wrapped placement new + Init()

@@ -1,25 +1,29 @@
-// STATUS: 32.2% loop compares against the initial value; original keeps prev in esi and loads the CAS fn pointer after reading p+4 (ours 59 vs 58 bytes)
-typedef long (__stdcall* CasFn)(long volatile* dest, long exchange, long comparand);
-extern CasFn g_casfn;
-struct Ent { long a; long b; };
-extern Ent g_tbl[];
+// FUNCTION: 0x00489170
+// STATUS: PARTIAL 53.4%
+struct Ent {
+    long val;
+    int pad;
+};
+extern Ent g_tbl[4096];
+extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long*, long, long);
 
-struct Holder {
-    int value;
-    void Set(int p);
+struct Obj {
+    int pad;
+    unsigned int idx;
 };
 
-// FUNCTION: 00489170
-void Holder::Set(int p) {
-    value = p;
-    if (p != 0) {
-        unsigned u = *(unsigned*)(p + 4);
-        CasFn f = g_casfn;
-        long* slot = &g_tbl[u & 0xfff].a;
-        long c = *slot;
-        long r = c;
+struct Holder {
+    Obj* m_p;
+    void Set(Obj* o);
+};
+
+void Holder::Set(Obj* o) {
+    m_p = o;
+    if (o) {
+        long* p = &g_tbl[o->idx & 0xfff].val;
+        long oldVal;
         do {
-            r = f(slot, r + 0x1000000, r);
-        } while (r != c);
+            oldVal = *p;
+        } while (InterlockedCompareExchange(p, oldVal + 0x1000000, oldVal) != oldVal);
     }
 }

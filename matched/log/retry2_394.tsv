@@ -1,0 +1,2 @@
+009d2f00	Wwise::Msg_HandleTypeWithCleanup	89	PARTIAL	31.5%	reconstructed missing Wwise file (3 versions: 30.3%, 30.3%, 31.5%); nested if/else return 2
+00489170	w_InterlockedCompareExchange	58	PARTIAL	53.4%	32.2% -> 53.4% (58/58B, 4 versions); dllimport InterlockedCompareExchange with do-while CAS loop

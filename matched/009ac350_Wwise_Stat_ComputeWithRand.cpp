@@ -1,20 +1,22 @@
-// STATUS: 64.5%
+// STATUS: PARTIAL 71.0%
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-extern "C" __declspec(dllimport) int __cdecl rand(void);
-struct StatObj {
-    unsigned char pad00[0xd8];
-    int m_base; int m_min; int m_max;
-    int GetRand() {
-        int off = 0;
-        int diff = m_max - m_min;
-        if (diff != 0) off = (int)((rand() / 32767.0) * diff + 0.5);
-        return m_min + off;
-    }
-    int Stat_ComputeWithRand();
+extern "C" int __cdecl rand(void);
+extern const double g_inv_rand_max;
+struct S9ac {
+    char pad[0xd8];
+    int f_d8;
+    int f_dc;
+    int f_e0;
+    int GetRand();
 };
 // FUNCTION: 009ac350
-int StatObj::Stat_ComputeWithRand() {
-    int res = m_base + GetRand();
-    return (res >= 0) ? res : 0;
+int S9ac::GetRand() {
+    int diff = f_e0 - f_dc;
+    int r = 0;
+    if (diff != 0) {
+        r = (int)((double)rand() * g_inv_rand_max * diff + 0.5);
+    }
+    int v = f_d8 + f_dc + r;
+    return (v < 0) ? 0 : v;
 }

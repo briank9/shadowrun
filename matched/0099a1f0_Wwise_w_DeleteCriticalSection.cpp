@@ -1,8 +1,21 @@
-// STATUS: 60.6%
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FUNCTION: 0x0099a1f0
+// STATUS: PARTIAL 60.6%
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void*);
-struct Base { virtual ~Base() {} };
-struct Derived : Base { int f_4; void* f_8; void* f_c; char cs[24]; virtual ~Derived(); };
-// FUNCTION: 0099a1f0
-Derived::~Derived() { f_c = f_8; DeleteCriticalSection(cs); }
+
+struct Base99a {
+    virtual ~Base99a() {}
+    int m_04;
+    int m_08;
+    int m_0c;
+};
+
+struct Sub99a : Base99a {
+    char m_cs[24];
+    virtual ~Sub99a();
+};
+
+Sub99a::~Sub99a() {
+    m_0c = m_08;
+    DeleteCriticalSection(m_cs);
+}
