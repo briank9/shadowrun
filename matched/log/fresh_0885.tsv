@@ -1,0 +1,3 @@
+00bd9310	PARTIAL	93.2%	00bd9310_Bitmap_SetBitIndex.cpp	tested /O2 /Gy, Havok flags, /O1 /Gy, v!=0, and w*32 (9.8%-11.9%); kept 93.2% baseline
+0069dd10	PARTIAL	93.1%	0069dd10_Netlib_NetworkAddress_ctor_dtor.cpp	unchanged at 93.1% (deferred; manager call register order)
+009506d0	PARTIAL	93.1%	009506d0_std_bad_alloc_ctor_dtor.cpp	unchanged at 93.1% (volatile store/read previously exhausted)
