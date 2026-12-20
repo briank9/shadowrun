@@ -1,4 +1,5 @@
-// STATUS: 19.2% hkVector4Util::calculatePerpendicularVector + setCross + 2x normalize3 + getExtreme pick; ONLY diff: our cl builds the index constants as lea ecx,[edx+1]/lea edi,[edx+2]/lea edx,[edi-1] where the original uses mov reg,imm (2-byte shift kills the score; same stuck shape as 00b3d9b0)
+// STATUS: MATCH
+// COMPILER: RTM
 // FLAGS: /O2 /Gy
 #include <math.h>
 #pragma intrinsic(fabs, sqrt)

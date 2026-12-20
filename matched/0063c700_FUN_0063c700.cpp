@@ -1,4 +1,4 @@
-// STATUS: 0063c700 43.2% partial: the original builds the bool through a constant int temp; shape not yet found
+// STATUS: MATCH
 struct B63c700 {
   char pad_0[0xadc];
   unsigned char fadc;
@@ -8,5 +8,6 @@ struct B63c700 {
 };
 // FUNCTION: 0063c700
 bool B63c700::Query() {
-  return !(fadc != 0 || fae6 != 0);
+  const int b = (fadc != 0 || fae6 != 0);
+  return ((unsigned char)b) ? false : true;
 }

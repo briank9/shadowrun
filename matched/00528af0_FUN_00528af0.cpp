@@ -1,42 +1,23 @@
-// STATUS: 43.0% sr::CreateEmitter copied from 007f73d0 sister shape; not solved
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+#include <intrin.h>
 namespace sr {
 extern int g_emitterType;
 struct Object {
     virtual void Update();
-    int pad[2];
+    char pad[0x4c];
     Object(int) throw();
 };
 struct srEmitter : Object {
     static void* operator new(unsigned, void*);
     static void operator delete(void*, void*);
     virtual void Update();
-    volatile bool active;
-    volatile int a, b;
-    double time;
-    char pad20;
-    bool flag1, flag2;
-    volatile int count;
-    char pad28[0x18];
-    volatile float x, y;
-    int c, d;
+    int f50; int f54; int f58; bool f5c; bool f5d; short pad5e;
     srEmitter() throw() : Object(g_emitterType) {
-        active = false;
-        a = 0;
-        b = 0;
-        count = 0;
-        x = 0;
-        y = 0;
-        c = 0;
-        d = 0;
-        flag1 = false;
-        flag2 = false;
-        time = 0;
+        _ReadWriteBarrier();
+        f50 = 0; f54 = 0; f58 = 0; f5c = false; f5d = false;
     }
 };
-
 // FUNCTION: 00528af0
-srEmitter* CreateEmitter(void* heap)
-{
-    return new(heap) srEmitter;
-}
+srEmitter* CreateEmitter(void* heap) { return new(heap) srEmitter; }
 }
