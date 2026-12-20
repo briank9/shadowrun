@@ -1,0 +1,4 @@
+004836a0	FUN_004836a0	67	MATCH	100.0%	004836a0_FUN_004836a0.cpp	NOFILE->100.0%: #include <new> + throw std::bad_alloc() under /MD /EHsc
+005583a0	Obj_DestroyOwnedFields	67	MATCH	100.0%	005583a0_Obj_DestroyOwnedFields.cpp	25.4%->100.0%: explicit scalar dtor with __stdcall Mem_FreeOrRelease
+0058b500	gaia::gaiaMapProperties::vf01	67	PARTIAL	47.4%	0058b500_gaia_gaiaMapProperties_vf01.cpp	46.3%->47.4%: IdxRes 4-byte hidden return struct for Table::Find
+00607220	gaia::AIMap_GridPath::vf04	67	PARTIAL	17.5%	00607220_gaia_AIMap_GridPath_vf04.cpp	baseline verified 17.5% (4 variants tested 12.9%-14.6%); omitted from outbox

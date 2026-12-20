@@ -1,4 +1,4 @@
-// STATUS: 84.3% partial (cl 13.10.3077, /O2 /Gy; was 42.9%)
+// STATUS: PARTIAL 84.3%
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 struct Out { int a; int b; int c; unsigned char d; };

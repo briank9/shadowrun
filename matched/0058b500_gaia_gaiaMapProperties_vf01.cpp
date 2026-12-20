@@ -1,24 +1,24 @@
-// STATUS: 46.3%
+// STATUS: PARTIAL 47.4%
 // FUNCTION: 0x0058b500
-extern "C" int g_tag_58b500;
-struct Sub_58b500 {
-    void SerializeFields(int a, int b);
+extern "C" void* g_table_1279c2c;
+struct IdxRes { int v; };
+struct Helper_58b500 {
+    void Serialize(void* a, void* b);
 };
-struct Param_58b500 {
-    int pad[3];
-    int m_c;
+struct MapProps {
+    char pad[0xc];
+    Helper_58b500 m_sub;
+    void BaseVf01(void* a, int b);
+    virtual void Vf01(void* a, void* b, int* c);
 };
-struct gaiaMapProperties {
-    int pad[3];
-    Sub_58b500 m_sub;
-    int FindIdx(int a, int tag, Param_58b500* p);
-    void Base_vf01(int a, int idx);
-    void vf01(int a, int b, Param_58b500* p);
+struct Table {
+    IdxRes Find(void* b, void* t, int* c);
 };
-void gaiaMapProperties::vf01(int a, int b, Param_58b500* p) {
-    int idx = FindIdx(b, g_tag_58b500, p);
-    Base_vf01(a, idx);
-    if (p->m_c < 1) {
-        m_sub.SerializeFields(a, b);
+void MapProps::Vf01(void* a, void* b, int* c) {
+    Table* tbl;
+    IdxRes r = tbl->Find(b, g_table_1279c2c, c);
+    BaseVf01(a, r.v);
+    if (c[3] <= 0) {
+        m_sub.Serialize(a, b);
     }
 }

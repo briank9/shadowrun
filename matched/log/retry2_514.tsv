@@ -1,0 +1,4 @@
+006ace30	FUN_006ace30	71	MATCH	100.0%	006ace30_FUN_006ace30.cpp	6.8%->100.0%: #pragma pack(push,4) 12-byte Sub{double,int} under /arch:SSE2
+007c01c0	FUN_007c01c0	71	PARTIAL	28.2%	007c01c0_FUN_007c01c0.cpp	baseline verified 28.2% (variant 16.9%); omitted from outbox
+00839900	FUN_00839900	71	MATCH	100.0%	00839900_FUN_00839900.cpp	14.1%->100.0%: #pragma pack(push,4) 12-byte Vec3{double,int} vector::erase under /arch:SSE2
+008a1c30	FUN_008a1c30	71	PARTIAL	12.7%	008a1c30_FUN_008a1c30.cpp	baseline verified 12.7% (variant tied 12.7%); omitted unchanged from outbox

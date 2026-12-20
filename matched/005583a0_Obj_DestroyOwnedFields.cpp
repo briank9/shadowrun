@@ -1,17 +1,16 @@
-// STATUS: 25.4%
+// STATUS: MATCH
 // FUNCTION: 0x005583a0
 extern "C" void* g_heap_5583a0;
-extern "C" void __cdecl Mem_FreeOrRelease(void* p, void* heap);
+extern "C" void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 struct Obj_5583a0 {
-    void* m_0;
-    int m_4;
-    void* m_8;
-    virtual ~Obj_5583a0();
-    void operator delete(void* p) {
-        Mem_FreeOrRelease(p, g_heap_5583a0);
-    }
+    void* p0;
+    int f4;
+    void* p8;
+    void* __thiscall dtor(unsigned int flags);
 };
-Obj_5583a0::~Obj_5583a0() {
-    if (m_8) Mem_FreeOrRelease(m_8, g_heap_5583a0);
-    if (m_0) Mem_FreeOrRelease(m_0, g_heap_5583a0);
+void* __thiscall Obj_5583a0::dtor(unsigned int flags) {
+    if (p8) Mem_FreeOrRelease(p8, g_heap_5583a0);
+    if (p0) Mem_FreeOrRelease(p0, g_heap_5583a0);
+    if (flags & 1) Mem_FreeOrRelease(this, g_heap_5583a0);
+    return this;
 }
