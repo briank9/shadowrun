@@ -1,0 +1,1 @@
+0061e9c0	Havok::hk_0061e9c0	PARTIAL	0.9%	7 variants tested; replaced placeholder (0.3%) with full handle lookup, aligned Transform3x4 local, 3x4 matmul, and transform chain loop

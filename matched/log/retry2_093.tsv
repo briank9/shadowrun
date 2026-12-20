@@ -1,0 +1,1 @@
+00bd8470	Havok::Physics_JointSolverProfileStep	PARTIAL	10.7%	4 variants tested; reconstructed hkaTwoJointsIkSolver from disassembly with TLS monitor timers, law of cosines, quat hinge/direction steps; /fp:strict boosted 7.4%->10.7%
